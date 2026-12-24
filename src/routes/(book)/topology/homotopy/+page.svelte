@@ -968,7 +968,7 @@
 	<p>
 		The first homology group is the abelianized fundamental group: for a path-connected space,
 		\[ H_1(X) \;\cong\; \pi_1(X)^{\mathrm{ab}}. \]
-		This is the Hurewicz theorem in dimension one, proved in <Ref to="homology/invariance" /> <Cite k="hatcher2002" loc="Thm 2A.1" />. Homology keeps the net count of how often a
+		This is the Hurewicz theorem in dimension one, taken up again in <Ref to="homology/invariance" /> <Cite k="hatcher2002" loc="Thm 2A.1" />. Homology keeps the net count of how often a
 		loop goes round each hole and forgets the order — exactly the information on the grid. For the figure eight, \(H_1 \cong \Z^2\); for
 		the circle and the torus, whose fundamental groups were already abelian, \(H_1\) is \(\Z\) and \(\Z^2\).
 	</p>
