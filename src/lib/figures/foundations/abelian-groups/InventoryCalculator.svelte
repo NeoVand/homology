@@ -3,6 +3,7 @@
 	// as the oriented edges of a triangle. Coefficients are stepped up and down;
 	// sums and differences are computed coefficient by coefficient.
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 
 	type Vec = [number, number, number];
@@ -26,6 +27,7 @@
 	function fullTeX(v: Vec): string {
 		return v.map((k, i) => `${k < 0 ? '(' + k + ')' : k}${names[i]}`).join(' + ');
 	}
+	const par = (k: number) => (k < 0 ? `(${k})` : `${k}`);
 	// is v a nonzero multiple of the loop a + b − c?
 	const loopMult = (v: Vec) => (v[0] !== 0 && v[0] === v[1] && v[2] === -v[0] ? v[0] : 0);
 
@@ -40,6 +42,11 @@
 		[1, 2],
 		[0, 2]
 	]; // a, b, c — oriented from the lower to the higher label
+	const vLabels: [number, number][] = [
+		[8, 124],
+		[153, 124],
+		[80, 4]
+	];
 
 	function step(which: 'X' | 'Y', i: number, d: number) {
 		const T = which === 'X' ? X : Y;
@@ -56,7 +63,7 @@
 </script>
 
 {#snippet tri(v: Vec, title: string, gold: boolean)}
-	<svg viewBox="0 0 160 140" class="tri" role="img" aria-label="{title}: {fullTeX(v)}">
+	<svg viewBox="0 -8 160 148" class="tri" role="img" aria-label="{title}: {fullTeX(v)}">
 		{#each E as [p, q], i (i)}
 			{@const k = v[i]}
 			{@const A = k < 0 ? V[q] : V[p]}
@@ -81,10 +88,11 @@
 					fill="#fbf6e8"
 				/>
 			{/if}
-			<text x={mx + nx * 17} y={my + ny * 17 + 4} text-anchor="middle" class="coef" class:zero={k === 0}>{k === 0 ? names[i] : `${k < 0 ? '−' : ''}${Math.abs(k) === 1 ? '' : Math.abs(k)}${names[i]}`}</text>
+			<text x={mx + nx * 19} y={my + ny * 18 + 4} text-anchor="middle" class="coef" class:zero={k === 0}>{k === 0 ? names[i] : `${k < 0 ? '−' : ''}${Math.abs(k) === 1 ? '' : Math.abs(k)}${names[i]}`}</text>
 		{/each}
 		{#each V as P, j (j)}
 			<circle cx={P[0]} cy={P[1]} r="4.5" fill="url(#inv-v)" />
+			<SvgTeX x={vLabels[j][0]} y={vLabels[j][1]} tex={`v_${j}`} size={12} color="var(--ink-dim)" w={24} h={16} />
 		{/each}
 		<defs>
 			<radialGradient id="inv-v" cx="35%" cy="35%" r="70%">
@@ -135,15 +143,13 @@
 		{@render tri(Z, 'result', loopMult(Z) !== 0)}
 		<div class="expr big"><TeX tex={texOf(Z)} /></div>
 		<div class="work ui">
-			<TeX
-				tex={`(${X[0]}${op === '+' ? '+' : '-'}${Y[0] < 0 ? '(' + Y[0] + ')' : Y[0]})a + (${X[1]}${op === '+' ? '+' : '-'}${Y[1] < 0 ? '(' + Y[1] + ')' : Y[1]})b + (${X[2]}${op === '+' ? '+' : '-'}${Y[2] < 0 ? '(' + Y[2] + ')' : Y[2]})c`}
-			/>
+			{#each names as nm, i (nm)}
+				<div><TeX tex={`(${X[i]} ${op} ${par(Y[i])})\\,${nm} = ${Z[i]}${nm}`} /></div>
+			{/each}
 		</div>
-		{#if loopMult(Z) !== 0}
-			<div class="badge ui">
-				{loopMult(Z) === 1 ? 'once' : loopMult(Z) === -1 ? 'once backwards' : `${Math.abs(loopMult(Z))} times`} around the triangle
-			</div>
-		{/if}
+		<div class="badge ui" class:off={loopMult(Z) === 0}>
+			{loopMult(Z) === 1 ? 'once' : loopMult(Z) === -1 ? 'once backwards' : loopMult(Z) < 0 ? `${-loopMult(Z)} times backwards` : `${loopMult(Z)} times`} around the triangle
+		</div>
 	</div>
 </div>
 <div class="presets ui">
@@ -162,7 +168,7 @@
 	.inv {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
-		align-items: center;
+		align-items: stretch;
 		gap: 0.6rem;
 		padding: 1rem 1rem 0.4rem;
 	}
@@ -227,7 +233,9 @@
 	.expr {
 		font-size: 1.05rem;
 		color: var(--violet);
-		min-height: 1.6rem;
+		height: 1.9rem;
+		display: flex;
+		align-items: center;
 	}
 	.expr.big {
 		font-size: 1.2rem;
@@ -236,25 +244,36 @@
 	.result.loop .expr.big {
 		color: var(--gold-bright);
 	}
+	/* one line for each coefficient, level with the buttons of the other two boxes */
 	.work {
-		font-size: 0.74rem;
-		color: var(--ink-faint);
-		text-align: center;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		font-size: 0.86rem;
+		color: var(--ink-dim);
+		white-space: nowrap;
+	}
+	.work > div {
+		height: 2rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 	}
 	.badge {
-		font-size: 0.68rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		font-size: 0.78rem;
 		color: var(--gold-bright);
-		border: 1px solid rgba(242, 208, 143, 0.5);
-		border-radius: 999px;
-		padding: 0.15rem 0.6rem;
+		text-align: center;
+	}
+	.badge.off {
+		visibility: hidden;
 	}
 	.opcol {
 		display: flex;
+		align-items: center;
 		justify-content: center;
 	}
 	.eq {
+		align-self: center;
 		font-size: 1.4rem;
 		color: var(--ink-dim);
 	}
