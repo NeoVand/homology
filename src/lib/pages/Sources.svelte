@@ -4,7 +4,7 @@
 	import Ornament from '$lib/components/layout/Ornament.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
 	import { sourcesFor } from '$lib/content/sources';
-	import { authorList, bibliography, workLink, type Work } from '$lib/content/bib';
+	import { asSentence, authorList, bibliography, workLink, type Work } from '$lib/content/bib';
 	import { chapterById } from '$lib/content/toc';
 	import { chapterHref } from '$lib/util/paths';
 
@@ -59,8 +59,8 @@
 					<li id="ref-{w.key}">
 						<span class="who">{authorList(w)}</span>
 						<span>({w.year}).</span>
-						<cite>{w.title}.</cite>
-						{#if w.venue}<span>{w.venue}.</span>{/if}
+						<cite>{asSentence(w.title)}</cite>
+						{#if w.venue}<span>{asSentence(w.venue)}</span>{/if}
 						{#if link}<a class="out ui" href={link} target="_blank" rel="noopener noreferrer">{linkLabel(w)}</a>{/if}
 						<span class="where ui">
 							{#each data.citedIn[w.key] as id (id)}

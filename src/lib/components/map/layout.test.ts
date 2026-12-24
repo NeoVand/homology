@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { chapters } from '$lib/content/toc';
 import { setServerLang } from '$lib/i18n';
-import { mapFor, upstream, downstream, nextChapter, W, H, LABEL_Y, LINE, type CourseMap } from './layout';
+import { mapFor, upstream, downstream, nextChapter, visible, W, H, LABEL_Y, LINE, type CourseMap } from './layout';
 
 describe.each(['en', 'fa'] as const)('the course map (%s)', (lang) => {
 	setServerLang(lang);
@@ -21,7 +21,7 @@ describe.each(['en', 'fa'] as const)('the course map (%s)', (lang) => {
 		for (const s of stations) {
 			// an estimate of a line’s width: half an em per character (checked against the browser’s)
 			const size = s.dense ? 13 : 14;
-			for (const l of s.lines) expect(l.length * size * 0.5, `${s.num} “${l}”`).toBeLessThan(2 * s.half);
+			for (const l of s.lines) expect(visible(l) * size * 0.5, `${s.num} “${l}”`).toBeLessThan(2 * s.half);
 		}
 	});
 

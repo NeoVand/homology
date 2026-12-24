@@ -55,8 +55,8 @@
 
 		<section class="card panel">
 			<h2>{t('Torsion', 'تاب')}</h2>
-			<p>{#if isFa()}هر گروه آبلیِ متناهی‌مولد به این شکل است:{:else}Every finitely generated abelian group is{/if}</p>
-			\[ \begin{gathered} \Z^{r} \oplus \Z/d_1 \oplus \cdots \oplus \Z/d_m, \\ \text{with } d_1 \mid d_2 \mid \cdots \mid d_m . \end{gathered} \]
+			<p>{#if isFa()}هر گروه آبلیِ متناهی‌مولد به این شکل است، که در آن هر \(d_i\) عدد بعدی را می‌شمارد:{:else}Every finitely generated abelian group has this form, each \(d_i\) dividing the next:{/if}</p>
+			\[ \begin{gathered} \Z^{r} \oplus \Z/d_1 \oplus \cdots \oplus \Z/d_m, \\ d_1 \mid d_2 \mid \cdots \mid d_m . \end{gathered} \]
 			<p>{#if isFa()}رتبهٔ بخش آزاد از رتبهٔ ماتریس‌های مرزی به دست می‌آید؛ و تابِ \(\Z/d_i\) در \(H_k\) از فرم نرمال اسمیتِ \(\partial_{k+1}\) (درایه‌های قطریِ \(d_i > 1\)).{:else}The free rank is read from ranks of boundary matrices; the torsion \(\Z/d_i\) of \(H_k\) from the Smith normal form of \(\partial_{k+1}\) (diagonal entries \(d_i > 1\)).{/if}</p>
 			{@render go('homology/computing')}
 		</section>
@@ -113,7 +113,11 @@
 
 		<section class="card panel">
 			<h2>{t('de Rham and Stokes', 'دِرام و استوکس')}</h2>
-			\[ \begin{gathered} \int_{\partial M}\omega = \int_M d\omega, \qquad d\circ d = 0, \\[6pt] \begin{aligned} H^k_{\dR}(M) &= \frac{\{\text{closed } k\text{-forms}\}}{\{\text{exact } k\text{-forms}\}} \\[2pt] &\cong H^k(M;\R). \end{aligned} \end{gathered} \]
+			{#if isFa()}
+				\[ \begin{gathered} \int_{\partial M}\omega = \int_M d\omega, \qquad d\circ d = 0, \\[6pt] \begin{aligned} H^k_{\dR}(M) &= \frac{\{\text{فرم‌های بسته}\}}{\{\text{فرم‌های دقیق}\}} \\[2pt] &\cong H^k(M;\R). \end{aligned} \end{gathered} \]
+			{:else}
+				\[ \begin{gathered} \int_{\partial M}\omega = \int_M d\omega, \qquad d\circ d = 0, \\[6pt] \begin{aligned} H^k_{\dR}(M) &= \frac{\{\text{closed } k\text{-forms}\}}{\{\text{exact } k\text{-forms}\}} \\[2pt] &\cong H^k(M;\R). \end{aligned} \end{gathered} \]
+			{/if}
 			<p>{#if isFa()}در صفحهٔ سوراخ‌دار، \(d\theta = (-y\,dx + x\,dy)/(x^2+y^2)\) بسته است اما دقیق نیست: \(\oint_\gamma d\theta = 2\pi\, w(\gamma)\)، که \(w(\gamma)\) عدد پیچشِ \(\gamma\) است.{:else}On the punctured plane, \(d\theta = (-y\,dx + x\,dy)/(x^2+y^2)\) is closed but not exact: \(\oint_\gamma d\theta = {2\pi\cdot(\text{winding number of }\gamma)}\).{/if}</p>
 			{@render go('cohomology/de-rham')}
 		</section>
@@ -160,7 +164,11 @@
 		<section class="card panel">
 			<h2>{t('The axioms', 'اصول موضوع')}</h2>
 			<p>{#if isFa()}آیلنبرگ و استینرود: نظریهٔ همولوژی تابعگونی است روی زوج‌ها، همراه با نگاشت‌های رابطِ \(\partial\)، که در اصل‌های هموتوپی، دقیق‌بودن، برش، بُعد و جمع‌پذیری صدق می‌کند. اگر گروهِ یک نقطه را بدانیم، این پنج اصل آن را روی همبافت‌های متناهی یکتا تعیین می‌کنند؛ با \(H_0(\mathrm{pt}) = \Z\) داریم{:else}Eilenberg and Steenrod: a homology theory is a functor on pairs with connecting maps \(\partial\), satisfying homotopy, exactness, excision, dimension and additivity. Given the group of a point, these five axioms determine it on finite complexes; with \(H_0(\mathrm{pt}) = \Z\),{/if}</p>
-			\[ H_n(S^k) \cong \begin{cases} \Z & n = 0 \text{ or } n = k, \\ 0 & \text{otherwise} \end{cases} \quad (k \ge 1). \]
+			{#if isFa()}
+				\[ H_n(S^k) \cong \begin{cases} \Z & n \in \{0, k\}, \\ 0 & n \notin \{0, k\} \end{cases} \quad (k \ge 1). \]
+			{:else}
+				\[ H_n(S^k) \cong \begin{cases} \Z & n = 0 \text{ or } n = k, \\ 0 & \text{otherwise} \end{cases} \quad (k \ge 1). \]
+			{/if}
 			<p>{#if isFa()}اصل بُعد را کنار بگذارید تا به نظریه‌های تعمیم‌یافته برسید، مانند بوردیسم و K-نظریه.{:else}Drop the dimension axiom and you get the generalized theories, such as bordism and K-theory.{/if}</p>
 			{@render go('big-picture/homological-algebra')}
 		</section>
@@ -183,17 +191,17 @@
 				</thead>
 				<tbody>
 					<tr><td>{#if isFa()}نقطه{:else}point{/if}</td><td>\(\Z\)</td><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td><td>\(1\)</td></tr>
-					<tr><td>{#if isFa()}دایره \(S^1\){:else}circle \(S^1\){/if}</td><td>\(\Z\)</td><td>\(\Z\)</td><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td></tr>
-					<tr><td>{#if isFa()}جمع گوه‌ای \(n\) دایره{:else}wedge of \(n\) circles{/if}</td><td>\(\Z\)</td><td>\(\Z^n\)</td><td>\(0\)</td><td>\(0\)</td><td>\(1-n\)</td></tr>
-					<tr><td>{#if isFa()}کره \(S^2\){:else}sphere \(S^2\){/if}</td><td>\(\Z\)</td><td>\(0\)</td><td>\(\Z\)</td><td>\(0\)</td><td>\(2\)</td></tr>
-					<tr><td>{#if isFa()}کره \(S^n\)، \(n\ge 1\){:else}sphere \(S^n\), \(n\ge 1\){/if}</td><td>\(\Z\)</td><td colspan="3">{#if isFa()}\(\Z\) در درجهٔ \(n\) و \(0\) در بقیه{:else}\(\Z\) in degree \(n\), \(0\) otherwise{/if}</td><td>\(1+(-1)^n\)</td></tr>
-					<tr><td>{#if isFa()}چنبره \(T^2\){:else}torus \(T^2\){/if}</td><td>\(\Z\)</td><td>\(\Z^2\)</td><td>\(\Z\)</td><td>\(0\)</td><td>\(0\)</td></tr>
+					<tr><td>{#if isFa()}دایرهٔ \(S^1\){:else}circle \(S^1\){/if}</td><td>\(\Z\)</td><td>\(\Z\)</td><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td></tr>
+					<tr><td>{#if isFa()}جمع گوه‌ایِ \(n\) دایره{:else}wedge of \(n\) circles{/if}</td><td>\(\Z\)</td><td>\(\Z^n\)</td><td>\(0\)</td><td>\(0\)</td><td>\(1-n\)</td></tr>
+					<tr><td>{#if isFa()}کرهٔ \(S^2\){:else}sphere \(S^2\){/if}</td><td>\(\Z\)</td><td>\(0\)</td><td>\(\Z\)</td><td>\(0\)</td><td>\(2\)</td></tr>
+					<tr><td>{#if isFa()}کرهٔ \(S^n\)، \(n\ge 1\){:else}sphere \(S^n\), \(n\ge 1\){/if}</td><td>\(\Z\)</td><td colspan="3">{#if isFa()}\(\Z\) در درجهٔ \(n\) و \(0\) در بقیه{:else}\(\Z\) in degree \(n\), \(0\) otherwise{/if}</td><td>\(1+(-1)^n\)</td></tr>
+					<tr><td>{#if isFa()}چنبرهٔ \(T^2\){:else}torus \(T^2\){/if}</td><td>\(\Z\)</td><td>\(\Z^2\)</td><td>\(\Z\)</td><td>\(0\)</td><td>\(0\)</td></tr>
 					<tr><td>{#if isFa()}رویهٔ گونهٔ \(g\)، \(\Sigma_g\){:else}genus-\(g\) surface \(\Sigma_g\){/if}</td><td>\(\Z\)</td><td>\(\Z^{2g}\)</td><td>\(\Z\)</td><td>\(0\)</td><td>\(2-2g\)</td></tr>
 					<tr><td>{#if isFa()}بطری کلاین \(K\){:else}Klein bottle \(K\){/if}</td><td>\(\Z\)</td><td>\(\Z\oplus\Z/2\)</td><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td></tr>
 					<tr><td>{#if isFa()}صفحهٔ تصویری \(\RP^2\){:else}projective plane \(\RP^2\){/if}</td><td>\(\Z\)</td><td>\(\Z/2\)</td><td>\(0\)</td><td>\(0\)</td><td>\(1\)</td></tr>
 					<tr><td>{#if isFa()}نوار موبیوس{:else}Möbius band{/if}</td><td>\(\Z\)</td><td>\(\Z\)</td><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td></tr>
-					<tr><td>{#if isFa()}\(n\)-چنبره \(T^n\){:else}\(n\)-torus \(T^n\){/if}</td><td>\(\Z\)</td><td>\(\Z^n\)</td><td>\(\Z^{\binom n2}\)</td><td>\(H_k = \Z^{\binom nk}\)</td><td>\(0\)</td></tr>
-					<tr><td>\(\CP^n\)</td><td>\(\Z\)</td><td>\(0\)</td><td>\(\Z\)</td><td>{#if isFa()}\(\Z\) در درجه‌های زوجِ \(\le 2n\){:else}\(\Z\) in even degrees \(\le 2n\){/if}</td><td>\(n+1\)</td></tr>
+					<tr><td>{#if isFa()}\(n\)-چنبرهٔ \(T^n\){:else}\(n\)-torus \(T^n\){/if}</td><td>\(\Z\)</td><td>\(\Z^n\)</td><td>\(\Z^{\binom n2}\)</td><td>\(H_k = \Z^{\binom nk}\)</td><td>\(0\)</td></tr>
+					<tr><td>\(\CP^n\)</td><td>\(\Z\)</td><td>\(0\)</td><td>\(\Z\)</td><td>{#if isFa()}\(\Z\) در درجه‌های زوج، تا \(2n\){:else}\(\Z\) in even degrees, up to \(2n\){/if}</td><td>\(n+1\)</td></tr>
 				</tbody>
 			</table>
 		</div>

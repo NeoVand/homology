@@ -2,7 +2,7 @@
 	// The works a chapter cites, in order of first citation. The list is built
 	// from the chapter's <Cite> tags when the site is built (see the book layout).
 	import { t } from '$lib/i18n';
-	import { authorList, getWork, workLink, type Work } from '$lib/content/bib';
+	import { asSentence, authorList, getWork, workLink, type Work } from '$lib/content/bib';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import { ArrowRightIcon } from '$lib/icons';
 
@@ -20,8 +20,8 @@
 				<li id="ref-{w.key}">
 					<span class="who">{authorList(w)}</span>
 					<span class="yr">({w.year}).</span>
-					<cite>{w.title}.</cite>
-					{#if w.venue}<span class="venue">{w.venue}.</span>{/if}
+					<cite>{asSentence(w.title)}</cite>
+					{#if w.venue}<span class="venue">{asSentence(w.venue)}</span>{/if}
 					{#if link}
 						<a class="out ui" href={link} target="_blank" rel="noopener noreferrer"
 							>{linkLabel(w)}<Icon icon={ArrowRightIcon} size={12} stroke={1.8} /></a

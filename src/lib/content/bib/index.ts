@@ -81,6 +81,13 @@ export function authorList(w: Work): string {
 	return `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
 }
 
+/** A title or a venue as a sentence of a reference: a capital first, one stop last. */
+export function asSentence(s: string): string {
+	// but “arXiv”, “eLife” and web addresses keep their first letter
+	const first = /^[a-z]+[A-Z.]/.test(s) ? s : s[0].toUpperCase() + s.slice(1);
+	return /[.?!…]$/.test(first) ? first : `${first}.`;
+}
+
 /** the best link for a work: its own url, else its DOI, else arXiv */
 export function workLink(w: Work): string | undefined {
 	if (w.url) return w.url;

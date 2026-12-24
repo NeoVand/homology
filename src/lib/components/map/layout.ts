@@ -38,13 +38,15 @@ export interface Station {
 }
 
 // Break a title into as few lines as greedy filling needs (at most `max`
-// characters each), then even the lines out, so that no word is left alone.
+// characters each, not counting the zero-width ones of Persian), then even the
+// lines out, so that no word is left alone.
+export const visible = (s: string) => s.replace(/\u200c/g, '').length;
 export function wrap(t: string, max = 16): string[] {
 	const words = t.split(' ');
 	let count = 0;
 	let cur = '';
 	for (const w of words) {
-		if ((cur + ' ' + w).trim().length > max && cur) {
+		if (visible((cur + ' ' + w).trim()) > max && cur) {
 			count++;
 			cur = w;
 		} else cur = (cur + ' ' + w).trim();
@@ -57,7 +59,7 @@ export function wrap(t: string, max = 16): string[] {
 	const cut = (start: number, left: number, acc: string[]) => {
 		if (left === 1) {
 			const lines = [...acc, words.slice(start).join(' ')];
-			const score = Math.max(...lines.map((l) => l.length));
+			const score = Math.max(...lines.map(visible));
 			if (score < bestScore) [best, bestScore] = [lines, score];
 			return;
 		}
@@ -78,6 +80,9 @@ function buildStations(mirror: boolean): Station[] {
 			const along = r % 2 === 0 ? t : 1 - t;
 			const x0 = n === 1 ? W / 2 : PAD + span * (n <= 3 ? 0.2 + 0.6 * along : along);
 			const x = mirror ? W - x0 : x0;
+			// a title that would need four lines may be a little wider instead
+			const max = n >= 8 ? 14 : n === 7 ? 16 : 15;
+			const short = wrap(c.title, max);
 			stations.push({
 				id: c.id,
 				num: c.num,
@@ -88,7 +93,7 @@ function buildStations(mirror: boolean): Station[] {
 				y: TOP + r * ROW,
 				row: r,
 				index: stations.length,
-				lines: wrap(c.title, n >= 8 ? 14 : n === 7 ? 16 : 15),
+				lines: short.length > 3 ? wrap(c.title, max + 1) : short,
 				dense: n >= 7,
 				half: Math.min(60, gap / 2)
 			});

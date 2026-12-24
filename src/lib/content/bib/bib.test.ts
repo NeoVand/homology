@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { authorLabel, bibliography, citedKeys, conflicts, shortCite, workLink } from './index';
+import { asSentence, authorLabel, bibliography, citedKeys, conflicts, shortCite, workLink } from './index';
 
 const pages = import.meta.glob<string>('/src/routes/**/+page.svelte', { query: '?raw', import: 'default', eager: true });
 
@@ -41,5 +41,11 @@ describe('the bibliography', () => {
 
 	it('reads cite keys from source in order of first appearance', () => {
 		expect(citedKeys('<Cite k="b" /> x <Cite k="a,b" loc="§1" /> <Cite text k="c" />')).toEqual(['b', 'a', 'c']);
+	});
+
+	it('ends each title and venue with one stop', () => {
+		expect(asSentence('What is algebraic topology?')).toBe('What is algebraic topology?');
+		expect(asSentence('preprint')).toBe('Preprint.');
+		expect(asSentence('arXiv preprint')).toBe('arXiv preprint.');
 	});
 });
