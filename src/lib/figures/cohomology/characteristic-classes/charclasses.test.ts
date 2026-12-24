@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { angleDefects, eulerCharacteristic, icosphere, shapeSphere, shapeTorus, sum, torusGrid, vertexAreas, type TriMesh } from './mesh';
+import { indexAround, isSphere, normalAt, roots, toSurface, vec, zeros as combZeros, type Field } from './comb';
 import { circleLoop, fieldAngle, indexAtInfinity, indexOf, windingAlong, type Zero, type ZeroKind } from './fields';
 import {
 	angleSum,
@@ -115,6 +116,49 @@ describe('indices of zeros of vector fields', () => {
 	});
 	it('on the sphere the zero at infinity always tops the total up to χ(S²) = 2', () => {
 		for (const w of [-3, -1, 0, 1, 2, 5]) expect(w + indexAtInfinity(w)).toBe(2);
+	});
+});
+
+describe('the combed sphere and torus', () => {
+	const fields: Field[] = ['spin', 'flow', 'dipole', 'octa', 'around', 'wind'];
+	it('the field vanishes at every marked zero, and turns there as often as its index says', () => {
+		for (const f of fields)
+			for (const z of combZeros[f]) {
+				expect(Math.hypot(...toSurface(f, z.p).map((x, i) => x - z.p[i]))).toBeLessThan(1e-9);
+				expect(Math.hypot(...vec(f, z.p))).toBeLessThan(1e-9);
+				expect(indexAround(f, z.p)).toBeCloseTo(z.index, 6);
+			}
+	});
+	it('the indices add up to χ, and there are no other zeros', () => {
+		for (const f of fields) {
+			expect(combZeros[f].reduce((s, z) => s + z.index, 0)).toBe(isSphere(f) ? 2 : 0);
+			for (const { p } of roots(f, 4000)) {
+				const near = Math.min(9, ...combZeros[f].map((z) => Math.hypot(z.p[0] - p[0], z.p[1] - p[1], z.p[2] - p[2])));
+				if (near > 0.12) expect(Math.hypot(...vec(f, p))).toBeGreaterThan(0.001);
+			}
+		}
+	});
+	it('the fields are tangent to the surface; sources let the field out and sinks take it in', () => {
+		for (const f of fields)
+			for (const { p } of roots(f, 300)) {
+				const v = vec(f, p);
+				const n = normalAt(f, p);
+				expect(Math.abs(v[0] * n[0] + v[1] * n[1] + v[2] * n[2])).toBeLessThan(1e-9);
+			}
+		for (const f of fields)
+			for (const z of combZeros[f]) {
+				if (z.type !== 'source' && z.type !== 'sink') continue;
+				const n = normalAt(f, z.p);
+				const a = Math.abs(n[1]) < 0.9 ? [0, 0.04, 0] : [0.04, 0, 0];
+				const q = toSurface(f, [z.p[0] + a[0], z.p[1] + a[1], z.p[2] + a[2]]);
+				const v = vec(f, q);
+				const out = v[0] * (q[0] - z.p[0]) + v[1] * (q[1] - z.p[1]) + v[2] * (q[2] - z.p[2]);
+				expect(Math.sign(out)).toBe(z.type === 'source' ? 1 : -1);
+			}
+	});
+	it('the field with 26 zeros is the triangulation field of an octahedron: 6 − 12 + 8', () => {
+		const by = (type: string) => combZeros.octa.filter((z) => z.type === type).length;
+		expect([by('source'), by('saddle'), by('sink')]).toEqual([6, 12, 8]);
 	});
 });
 

@@ -345,12 +345,14 @@
 	find out what the zeros of a field must <em>add up to</em>, counted properly, and why.
 </p>
 
-<Figure num="4.8.2" title="Combing the sphere and the torus" hint="Choose a field · drag to rotate">
+<Figure num="4.8.2" title="Combing the sphere and the torus" hint="Choose a surface and a field · press a zero to see it · drag to rotate">
 	<CombBall />
 	{#snippet caption()}
-		Hairs combed along a tangent vector field, with particles drifting along it. Every field on the sphere has zeros —
-		two centres, a source and a sink, or a single double cowlick — and their indices always add up to \(2\). On the torus
-		the hair can lie flat; a steady wind blowing across a doughnut creates four zeros, whose indices add up to \(0\).
+		Hair combed along a tangent vector field; the glints run the way the comb went. Where the field is zero the hair stands
+		on end. Every field on the sphere has such a place — two centres, a source and a sink, a single double cowlick, or
+		twenty-six zeros at once — and the indices (the numbers in the picture, explained just below) always add up to \(2\). On
+		the torus the hair can lie flat; a steady wind blowing across a doughnut creates four zeros, whose indices add up to
+		\(0\).
 	{/snippet}
 </Figure>
 

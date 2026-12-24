@@ -1,359 +1,311 @@
 <script lang="ts">
-	// Figure: combing a hairy sphere and a hairy torus. Each mode is a tangent
-	// vector field, drawn as combed hairs and as drifting particles. On the
-	// sphere every field has zeros (cowlicks), and their indices always add up
-	// to 2; on the torus the hair can lie flat everywhere, and any zeros that do
-	// appear have indices adding up to 0.
-	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
+	// Figure: a hairy sphere and a hairy torus, combed along tangent vector fields. Where a field
+	// vanishes the hair stands up. On the sphere there is always such a place, and the indices of the
+	// zeros add up to 2; on the torus the hair can lie flat everywhere, and any zeros that do appear
+	// have indices adding up to 0.
+	import Scene3D, { type LabelHandle, type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glassMesh, glowPoint, pointCloud } from '$lib/three/materials';
-	import { sphere as sphereFn, torus as torusFn, surfaceGeometry } from '$lib/three/surfaces';
-	import type * as THREE_NS from 'three';
+	import { glowPoint } from '$lib/three/materials';
+	import { sphere, surfaceGeometry, torus } from '$lib/three/surfaces';
+	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
+	import { num, t } from '$lib/i18n';
+	import type { Group, Vector3 } from 'three';
+	import { isSphere, normalAt, RS, RT, rt, zeros, type Field, type ZeroType } from './comb';
+	import { Hair, scalp } from './hair';
 
-	type Field = 'spin' | 'flow' | 'dipole' | 'around' | 'wind';
-	let field = $state<Field>('spin');
-	const isSphere = (f: Field) => f === 'spin' || f === 'flow' || f === 'dipole';
+	let surface = $state<'sphere' | 'torus'>('sphere');
+	let onSphere = $state<Field>('spin');
+	let onTorus = $state<Field>('around');
+	const field = $derived(surface === 'sphere' ? onSphere : onTorus);
 
-	const RS = 1.25; // sphere radius
-	const RT = 1.35; // torus: centre-line radius
-	const rt = 0.56; // torus: tube radius
+	const hue = (index: number) => (index === 1 ? 'gold' : index === -1 ? 'teal' : 'rose');
+	const signed = (k: number) => (k > 0 ? '+' : '−') + Math.abs(k);
 
-	// zeros (positions on the unit sphere / angles on the torus) and indices
-	const zeros: Record<Field, { p: [number, number, number]; index: number; name: string }[]> = {
-		spin: [
-			{ p: [0, 1, 0], index: 1, name: 'centre' },
-			{ p: [0, -1, 0], index: 1, name: 'centre' }
-		],
-		flow: [
-			{ p: [0, 1, 0], index: 1, name: 'source' },
-			{ p: [0, -1, 0], index: 1, name: 'sink' }
-		],
-		dipole: [{ p: [0, 1, 0], index: 2, name: 'dipole' }],
-		around: [],
-		wind: [
-			{ p: [RT + rt, 0, 0], index: 1, name: 'sink' },
-			{ p: [RT - rt, 0, 0], index: -1, name: 'saddle' },
-			{ p: [-(RT - rt), 0, 0], index: -1, name: 'saddle' },
-			{ p: [-(RT + rt), 0, 0], index: 1, name: 'source' }
-		]
-	};
+	let api: { set(f: Field): void; look(p: [number, number, number]): void } | null = null;
 
-	// the fields, at a point p of the surface (sphere: |p| = RS; torus: on the torus)
-	function vec(f: Field, x: number, y: number, z: number, out: number[]) {
-		if (f === 'spin') {
-			out[0] = z;
-			out[1] = 0;
-			out[2] = -x;
-		} else if (f === 'flow') {
-			const ux = x / RS;
-			const uy = y / RS;
-			const uz = z / RS;
-			out[0] = uy * ux;
-			out[1] = uy * uy - 1;
-			out[2] = uy * uz;
-		} else if (f === 'dipole') {
-			const ux = x / RS;
-			const uy = y / RS;
-			const uz = z / RS;
-			out[0] = 1 - uy - ux * ux;
-			out[1] = ux * (1 - uy);
-			out[2] = -ux * uz;
-		} else if (f === 'around') {
-			const rho = Math.hypot(x, z) || 1;
-			out[0] = -z / rho;
-			out[1] = 0;
-			out[2] = x / rho;
-		} else {
-			// wind along +x, projected to the tangent plane of the torus
-			const rho = Math.hypot(x, z) || 1;
-			const cx = (RT * x) / rho;
-			const cz = (RT * z) / rho;
-			const nx = (x - cx) / rt;
-			const ny = y / rt;
-			const nz = (z - cz) / rt;
-			out[0] = 1 - nx * nx;
-			out[1] = -nx * ny;
-			out[2] = -nx * nz;
-		}
-	}
-	function project(f: Field, p: number[]) {
-		if (isSphere(f)) {
-			const l = Math.hypot(p[0], p[1], p[2]) || 1;
-			p[0] *= RS / l;
-			p[1] *= RS / l;
-			p[2] *= RS / l;
-		} else {
-			const rho = Math.hypot(p[0], p[2]) || 1;
-			const cx = (RT * p[0]) / rho;
-			const cz = (RT * p[2]) / rho;
-			const dx = p[0] - cx;
-			const dy = p[1];
-			const dz = p[2] - cz;
-			const l = Math.hypot(dx, dy, dz) || 1;
-			p[0] = cx + (rt * dx) / l;
-			p[1] = (rt * dy) / l;
-			p[2] = cz + (rt * dz) / l;
-		}
-	}
-	function normalAt(f: Field, p: number[], out: number[]) {
-		if (isSphere(f)) {
-			out[0] = p[0] / RS;
-			out[1] = p[1] / RS;
-			out[2] = p[2] / RS;
-		} else {
-			const rho = Math.hypot(p[0], p[2]) || 1;
-			out[0] = (p[0] - (RT * p[0]) / rho) / rt;
-			out[1] = p[1] / rt;
-			out[2] = (p[2] - (RT * p[2]) / rho) / rt;
-		}
-	}
+	function setup(ctx: SceneContext) {
+		const { scene, THREE, camera, controls, reducedMotion, label, invalidate, onFrame } = ctx;
+		const ball = new THREE.Group();
+		const ring = new THREE.Group();
+		scene.add(ball, ring);
+		ball.add(scalp(surfaceGeometry(sphere(RS * 0.997), 96, 48)));
+		ring.add(scalp(surfaceGeometry(torus(RT, rt * 0.99), 140, 48)));
+		const start = { ball: isSphere(field) ? field : 'spin', ring: isSphere(field) ? 'around' : field } as const;
+		const hair = {
+			ball: new Hair(start.ball, 9000, 0.27, !reducedMotion),
+			ring: new Hair(start.ring, 12000, 0.23, !reducedMotion)
+		};
+		ball.add(hair.ball.mesh);
+		ring.add(hair.ring.mesh);
 
-	// seed points spread over each surface
-	function seeds(f: Field): number[][] {
-		const pts: number[][] = [];
-		if (isSphere(f)) {
-			const n = 1500;
-			const ga = Math.PI * (3 - Math.sqrt(5));
-			for (let i = 0; i < n; i++) {
-				const y = 1 - (2 * (i + 0.5)) / n;
-				const r = Math.sqrt(1 - y * y);
-				pts.push([RS * r * Math.cos(ga * i), RS * y, RS * r * Math.sin(ga * i)]);
+		let marks: Group | null = null;
+		const chips: LabelHandle[] = [];
+		const shown = { ball: start.ball as Field, ring: start.ring as Field };
+		let mix = 1;
+
+		function mark(f: Field) {
+			if (marks) {
+				scene.remove(marks);
+				marks.traverse((o) => (o as unknown as { geometry?: { dispose(): void } }).geometry?.dispose());
 			}
-		} else {
-			const nu = 96;
-			const nv = 30;
-			for (let i = 0; i < nu; i++)
-				for (let j = 0; j < nv; j++) {
-					const u = (2 * Math.PI * (i + (j % 2) * 0.5)) / nu;
-					const v = (2 * Math.PI * j) / nv;
-					const w = RT + rt * Math.cos(v);
-					pts.push([w * Math.cos(u), rt * Math.sin(v), w * Math.sin(u)]);
-				}
-		}
-		return pts;
-	}
-
-	let api: { set(f: Field): void } | null = null;
-
-	function setup({ scene, THREE, invalidate, onFrame, reducedMotion, label }: SceneContext) {
-		const sGroup = new THREE.Group();
-		const tGroup = new THREE.Group();
-		scene.add(sGroup, tGroup);
-		sGroup.add(glassMesh(surfaceGeometry(sphereFn(RS * 0.995), 96, 48), { opacity: 0.9, grid: [24, 12], gridStrength: 0.12, tint: 'blue', tintMix: 0.45, brightness: 0.8 }));
-		tGroup.add(glassMesh(surfaceGeometry(torusFn(RT, rt * 0.99), 140, 48), { opacity: 0.9, grid: [36, 12], gridStrength: 0.12, tint: 'blue', tintMix: 0.45, brightness: 0.8 }));
-
-		let hairs: THREE_NS.LineSegments | null = null;
-		let zeroGroup = new THREE.Group();
-		scene.add(zeroGroup);
-		const zeroLabels: ReturnType<typeof label>[] = [];
-
-		// drifting particles
-		const NP = 900;
-		const pPos = new Float32Array(NP * 3);
-		const life = new Float32Array(NP);
-		const particles = pointCloud(pPos, { color: 'gold', size: 0.05, opacity: 0.95 });
-		particles.frustumCulled = false;
-		scene.add(particles);
-		const pAttr = particles.geometry.attributes.position as THREE_NS.BufferAttribute;
-		const tmp = [0, 0, 0];
-		const nrm = [0, 0, 0];
-		let current: Field = field;
-
-		function respawn(i: number) {
-			// a random point on the current surface
-			if (isSphere(current)) {
-				const y = 2 * Math.random() - 1;
-				const t = 2 * Math.PI * Math.random();
-				const r = Math.sqrt(1 - y * y);
-				tmp[0] = RS * r * Math.cos(t);
-				tmp[1] = RS * y;
-				tmp[2] = RS * r * Math.sin(t);
-			} else {
-				const u = 2 * Math.PI * Math.random();
-				const v = 2 * Math.PI * Math.random();
-				const w = RT + rt * Math.cos(v);
-				tmp[0] = w * Math.cos(u);
-				tmp[1] = rt * Math.sin(v);
-				tmp[2] = w * Math.sin(u);
-			}
-			normalAt(current, tmp, nrm);
-			pPos[3 * i] = tmp[0] + nrm[0] * 0.02;
-			pPos[3 * i + 1] = tmp[1] + nrm[1] * 0.02;
-			pPos[3 * i + 2] = tmp[2] + nrm[2] * 0.02;
-			life[i] = 1.5 + 3.5 * Math.random();
-		}
-
-		function build(f: Field) {
-			current = f;
-			sGroup.visible = isSphere(f);
-			tGroup.visible = !isSphere(f);
-			if (hairs) {
-				scene.remove(hairs);
-				hairs.geometry.dispose();
-				(hairs.material as THREE_NS.Material).dispose();
-			}
-			const pts = seeds(f);
-			const posArr = new Float32Array(pts.length * 6);
-			const colArr = new Float32Array(pts.length * 6);
-			const v = [0, 0, 0];
-			const n = [0, 0, 0];
-			const L = isSphere(f) ? 0.13 : 0.1;
-			const base = new THREE.Color(0x8a6a35);
-			const tip = new THREE.Color(0xfff1d0);
-			pts.forEach((p, i) => {
-				vec(f, p[0], p[1], p[2], v);
-				normalAt(f, p, n);
-				const m = Math.hypot(v[0], v[1], v[2]);
-				const len = L * Math.min(1, m / 0.35);
-				const s = m > 1e-9 ? len / m : 0;
-				const lift = 0.012;
-				posArr.set([p[0] + n[0] * lift, p[1] + n[1] * lift, p[2] + n[2] * lift], 6 * i);
-				posArr.set([p[0] + n[0] * lift + v[0] * s, p[1] + n[1] * lift + v[1] * s, p[2] + n[2] * lift + v[2] * s], 6 * i + 3);
-				colArr.set([base.r, base.g, base.b], 6 * i);
-				colArr.set([tip.r, tip.g, tip.b], 6 * i + 3);
-			});
-			const g = new THREE.BufferGeometry();
-			g.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
-			g.setAttribute('color', new THREE.BufferAttribute(colArr, 3));
-			hairs = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.9 }));
-			scene.add(hairs);
-
-			// zeros
-			scene.remove(zeroGroup);
-			zeroGroup.traverse((o) => (o as THREE_NS.Mesh).geometry?.dispose());
-			zeroGroup = new THREE.Group();
-			scene.add(zeroGroup);
-			zeroLabels.forEach((l) => l.remove());
-			zeroLabels.length = 0;
+			for (const c of chips) c.remove();
+			chips.length = 0;
+			marks = new THREE.Group();
+			const many = zeros[f].length > 6;
 			for (const z of zeros[f]) {
-				const p = isSphere(f) ? [z.p[0] * RS, z.p[1] * RS, z.p[2] * RS] : z.p;
-				const nn = [0, 0, 0];
-				normalAt(f, p, nn);
-				const at: [number, number, number] = [p[0] + nn[0] * 0.03, p[1] + nn[1] * 0.03, p[2] + nn[2] * 0.03];
-				zeroGroup.add(glowPoint(at, { color: 'rose', size: 0.055, halo: 9 }));
-				const lp = new THREE.Vector3(p[0] + nn[0] * 0.32, p[1] + nn[1] * 0.32, p[2] + nn[2] * 0.32);
-				zeroLabels.push(
-					label(lp, `<span class="cb-z">${z.index > 0 ? '+' : '−'}${Math.abs(z.index)}</span>`, {
-						className: 'tag',
-						normal: new THREE.Vector3(nn[0], nn[1], nn[2])
-					})
-				);
+				const p = new THREE.Vector3(...z.p);
+				const n = new THREE.Vector3(...normalAt(f, z.p));
+				marks.add(glowPoint(p.clone().addScaledVector(n, 0.03), { color: hue(z.index), size: many ? 0.035 : 0.045, halo: many ? 5 : 7, xray: 0 }));
+				const el = `<span class="cb-z ${many ? 'cb-many' : ''}" style="color:var(--${hue(z.index)})">${signed(z.index)}</span>`;
+				chips.push(label(p.clone().addScaledVector(n, many ? 0.2 : 0.4), el, { normal: n }));
 			}
-			for (let i = 0; i < NP; i++) respawn(i);
-			pAttr.needsUpdate = true;
+			scene.add(marks);
+		}
+
+		function set(f: Field) {
+			const side = isSphere(f) ? 'ball' : 'ring';
+			ball.visible = side === 'ball';
+			ring.visible = side === 'ring';
+			if (shown[side] !== f) {
+				shown[side] = f;
+				hair[side].set(f);
+				mix = reducedMotion ? 1 : 0;
+				hair[side].progress(mix);
+			}
+			mark(f);
 			invalidate();
 		}
 
-		build(field);
-		api = { set: build };
+		const unfit = fitCamera(ctx, 1.4, 0.8);
+		const centre = controls?.target.clone() ?? new THREE.Vector3();
 
-		if (!reducedMotion) {
-			onFrame((_t, dt) => {
-				const h = Math.min(dt, 0.05);
-				const speed = isSphere(current) ? 0.55 : 0.6;
-				for (let i = 0; i < NP; i++) {
-					life[i] -= h;
-					tmp[0] = pPos[3 * i];
-					tmp[1] = pPos[3 * i + 1];
-					tmp[2] = pPos[3 * i + 2];
-					project(current, tmp);
-					vec(current, tmp[0], tmp[1], tmp[2], nrm);
-					const m = Math.hypot(nrm[0], nrm[1], nrm[2]);
-					if (life[i] <= 0 || m < 1e-3) {
-						respawn(i);
-						continue;
-					}
-					tmp[0] += (nrm[0] / Math.max(m, 0.25)) * speed * h;
-					tmp[1] += (nrm[1] / Math.max(m, 0.25)) * speed * h;
-					tmp[2] += (nrm[2] / Math.max(m, 0.25)) * speed * h;
-					project(current, tmp);
-					normalAt(current, tmp, nrm);
-					pPos[3 * i] = tmp[0] + nrm[0] * 0.02;
-					pPos[3 * i + 1] = tmp[1] + nrm[1] * 0.02;
-					pPos[3 * i + 2] = tmp[2] + nrm[2] * 0.02;
-				}
-				pAttr.needsUpdate = true;
-			});
-		} else {
-			particles.visible = false;
+		// turning the picture until a chosen zero faces the reader
+		let turn: { a: Vector3; b: Vector3; s: number } | null = null;
+		function look(p: [number, number, number]) {
+			const f = isSphere(field) ? shown.ball : shown.ring;
+			const n = new THREE.Vector3(...normalAt(f, p));
+			const from = camera.position.clone().sub(centre);
+			const flat = new THREE.Vector3(from.x, 0, from.z).normalize();
+			const to = n.clone();
+			// tip the poles a little towards the reader; look down into the hole of the torus
+			if (Math.abs(n.y) > 0.9) to.addScaledVector(flat, 0.5);
+			else if (!isSphere(f) && Math.hypot(p[0], p[2]) < RT) to.set(n.x, 0.85, n.z);
+			else to.y += 0.3;
+			turn = { a: from, b: to.setLength(from.length()), s: reducedMotion ? 1 : 0 };
+			if (reducedMotion) place();
+			invalidate();
 		}
+		const A = new THREE.Spherical();
+		const B = new THREE.Spherical();
+		function place() {
+			if (!turn) return;
+			const e = turn.s * turn.s * (3 - 2 * turn.s);
+			A.setFromVector3(turn.a);
+			B.setFromVector3(turn.b);
+			let d = B.theta - A.theta;
+			if (d > Math.PI) d -= 2 * Math.PI;
+			if (d < -Math.PI) d += 2 * Math.PI;
+			camera.position.setFromSphericalCoords(A.radius, A.phi + (B.phi - A.phi) * e, A.theta + d * e).add(centre);
+			camera.lookAt(centre);
+			controls?.update();
+			if (turn.s >= 1) turn = null;
+		}
+
+		set(field);
+		api = { set, look };
+		// a hand on the picture ends the automatic turn
+		const grab = () => (turn = null);
+		ctx.canvas.addEventListener('pointerdown', grab);
+
+		const off = onFrame((_, dt) => {
+			let busy = false;
+			if (mix < 1) {
+				mix = Math.min(1, mix + dt / 1.5);
+				hair[isSphere(field) ? 'ball' : 'ring'].progress(mix);
+				busy = true;
+			}
+			if (turn) {
+				turn.s = Math.min(1, turn.s + dt / 1.3);
+				place();
+				busy = true;
+			}
+			return busy;
+		});
 		return {
 			dispose() {
+				off();
+				unfit();
 				api = null;
-				zeroLabels.forEach((l) => l.remove());
+				ctx.canvas.removeEventListener('pointerdown', grab);
+				for (const c of chips) c.remove();
 			}
 		};
 	}
 
 	$effect(() => {
-		void field;
-		api?.set(field);
+		const f = field;
+		api?.set(f);
 	});
 
+	// ── what the readout says ──
+	const names = (z: ZeroType, n: number): string => {
+		const en: Record<ZeroType, [string, string]> = {
+			source: ['source', 'sources'],
+			sink: ['sink', 'sinks'],
+			centre: ['centre', 'centres'],
+			saddle: ['saddle', 'saddles'],
+			dipole: ['dipole', 'dipoles']
+		};
+		const fa: Record<ZeroType, string> = { source: 'چشمه', sink: 'چاه', centre: 'مرکز', saddle: 'زین', dipole: 'دوقطبی' };
+		return t(en[z][n === 1 ? 0 : 1], fa[z]);
+	};
+	const groups = $derived.by(() => {
+		const out: { type: ZeroType; index: number; at: [number, number, number][] }[] = [];
+		for (const z of zeros[field]) {
+			const g = out.find((o) => o.type === z.type);
+			if (g) g.at.push(z.p);
+			else out.push({ type: z.type, index: z.index, at: [z.p] });
+		}
+		return out;
+	});
+	let turnTo = 0;
+	function show(at: [number, number, number][]) {
+		turnTo += 1;
+		api?.look(at[turnTo % at.length]);
+	}
 	const total = $derived(zeros[field].reduce((s, z) => s + z.index, 0));
-	const sumTeX = $derived(
-		zeros[field].length > 1
-			? zeros[field].map((z, i) => (i === 0 ? '' : z.index < 0 ? ' - ' : ' + ') + (i === 0 && z.index < 0 ? '-' : '') + Math.abs(z.index)).join('') + ` = ${total}`
-			: `${total}`
+	const sum = $derived(
+		groups
+			.map((g, i) => {
+				const n = g.at.length * Math.abs(g.index);
+				const few = zeros[field].length <= 6;
+				const one = few ? Array.from({ length: g.at.length }, () => Math.abs(g.index)).join(g.index < 0 ? ' - ' : ' + ') : String(n);
+				return (i ? (g.index < 0 ? ' - ' : ' + ') : g.index < 0 ? '-' : '') + one;
+			})
+			.join('')
 	);
 </script>
 
 <Scene3D
 	{setup}
-	height={440}
-	camera={{ position: [0, 2.5, 4.3], target: [0, 0, 0], fov: 40 }}
+	height={450}
+	animate
+	camera={{ position: [0, 2.75, 4.75], target: [0, 0.12, 0], fov: 37 }}
 	controls={{ autoRotate: true, autoRotateSpeed: 0.4 }}
-	label="A sphere or torus covered in hairs combed along a tangent vector field, with particles drifting along the field. Zeros of the field are marked with their indices."
+	label={t(
+		'A ball or a ring covered in golden hair, combed along a tangent vector field. Where the field is zero the hair stands on end, and the place is marked with its index.',
+		'توپ یا چنبره‌ای پوشیده از موی طلایی که در امتدادِ میدانی برداری و مماس شانه شده است. هر جا میدان صفر است مو سیخ می‌ایستد و شاخصِ آن نقطه کنارش نوشته شده است.'
+	)}
 />
 
 <div class="readout ui" aria-live="polite">
-	<div>
-		{#if zeros[field].length}
-			Zeros: {zeros[field].map((z) => `${z.name} (${z.index > 0 ? '+' : '−'}${Math.abs(z.index)})`).join(', ')}.
+	<div class="zeros">
+		{#if groups.length}
+			<span>{t('Zeros:', 'صفرها:')}</span>
+			{#each groups as g (g.type)}
+				<button type="button" style="--c:var(--{hue(g.index)})" onclick={() => show(g.at)} title={t('Turn the picture to show it', 'شکل را بچرخان تا دیده شود')}>
+					{num(g.at.length)}
+					{names(g.type, g.at.length)}
+					<b dir="ltr">{signed(g.index)}</b>
+				</button>
+			{/each}
+			<span class="tip">{t('press one to turn it towards you', 'یکی را بزنید تا رو به شما بچرخد')}</span>
 		{:else}
-			No zeros at all: the hair lies flat everywhere.
+			<span>{t('No zeros at all: the hair lies flat everywhere.', 'هیچ صفری نیست: مو همه‌جا خوابیده است.')}</span>
 		{/if}
 	</div>
 	<div class="sum">
-		<TeX tex={`\\text{sum of indices} = ${sumTeX} = \\chi(${isSphere(field) ? 'S^2' : 'T^2'})`} />
+		<TeX tex={`\\text{${t('sum of indices', 'مجموع شاخص‌ها')}} = ${groups.length > 1 || zeros[field].length > 1 ? `${sum} = ` : ''}${total} = \\chi(${isSphere(field) ? 'S^2' : 'T^2'})`} />
 	</div>
 </div>
 
 <Controls>
 	<Segmented
-		bind:value={field}
+		bind:value={surface}
+		label={t('Surface', 'رویه')}
 		options={[
-			{ value: 'spin', label: 'Sphere: spin' },
-			{ value: 'flow', label: 'Sphere: pole to pole' },
-			{ value: 'dipole', label: 'Sphere: one cowlick' },
-			{ value: 'around', label: 'Torus: around' },
-			{ value: 'wind', label: 'Torus: wind' }
+			{ value: 'sphere', label: t('Sphere', 'کره') },
+			{ value: 'torus', label: t('Torus', 'چنبره') }
 		]}
-		label="Vector field"
 	/>
+	{#if surface === 'sphere'}
+		<Segmented
+			bind:value={onSphere}
+			label={t('Vector field', 'میدان برداری')}
+			options={[
+				{ value: 'spin', label: t('Spin', 'چرخش') },
+				{ value: 'flow', label: t('Pole to pole', 'قطب به قطب') },
+				{ value: 'dipole', label: t('One cowlick', 'یک گرداب') },
+				{ value: 'octa', label: t('Twenty-six zeros', 'بیست‌وشش صفر') }
+			]}
+		/>
+	{:else}
+		<Segmented
+			bind:value={onTorus}
+			label={t('Vector field', 'میدان برداری')}
+			options={[
+				{ value: 'around', label: t('Around the hole', 'به دور حفره') },
+				{ value: 'wind', label: t('A steady wind', 'بادی یکنواخت') }
+			]}
+		/>
+	{/if}
 </Controls>
 
 <style>
 	.readout {
-		padding: 0.5rem 1.2rem 0.7rem;
+		padding: 0.55rem 1.2rem 0.75rem;
 		font-size: 0.84rem;
 		display: grid;
-		gap: 0.3rem;
+		gap: 0.45rem;
 		color: var(--ink);
+	}
+	.zeros {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem 0.55rem;
+		min-height: 1.9rem;
+	}
+	.zeros button {
+		font: inherit;
+		color: var(--ink-bright);
+		padding: 0.18rem 0.65rem;
+		border-radius: 999px;
+		border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+		background: color-mix(in srgb, var(--c) 9%, transparent);
+		cursor: pointer;
+		transition: background 0.2s;
+	}
+	.zeros button:hover,
+	.zeros button:focus-visible {
+		background: color-mix(in srgb, var(--c) 24%, transparent);
+	}
+	.zeros b {
+		color: var(--c);
+		unicode-bidi: isolate;
+	}
+	.tip {
+		color: var(--ink-faint);
+		font-size: 0.76rem;
 	}
 	.sum {
 		color: var(--ink-bright);
 	}
 	:global(.cb-z) {
 		display: inline-block;
-		padding: 0.1rem 0.45rem;
+		direction: ltr;
+		padding: 0.05rem 0.45rem;
 		border-radius: 999px;
+		font-family: var(--font-ui);
 		font-size: 0.82rem;
 		font-weight: 700;
-		color: var(--rose);
-		background: rgba(6, 10, 20, 0.82);
+		background: rgba(6, 10, 20, 0.85);
 		border: 1px solid currentColor;
+	}
+	:global(.cb-z.cb-many) {
+		font-size: 0.66rem;
+		padding: 0 0.3rem;
 	}
 </style>
