@@ -11,13 +11,15 @@
 	let step = $state(0);
 	const m = $derived(machines.find((x) => x.id === mid) ?? machines[0]);
 	const s = $derived(m.steps[Math.min(step, m.steps.length - 1)]);
+	let width = $state(720);
+	const lines = $derived(width < 560 && s.tex.includes('@@') ? `\\begin{gathered}${s.tex.replace('@@', '\\\\')}\\end{gathered}` : s.tex.replace('@@', ''));
 	const last = $derived(step >= m.steps.length - 1);
 </script>
 
-<div class="neg">
+<div class="neg" bind:clientWidth={width}>
 	<div class="stage">
 		{#key mid + ':' + step}
-			<div class="line" in:fade={{ duration: 380 }}>{@html tex(s.tex, true)}</div>
+			<div class="line" in:fade={{ duration: 380 }}>{@html tex(lines, true)}</div>
 		{/key}
 	</div>
 	<p class="note" aria-live="polite">{@html renderMathInText(s.note)}</p>
@@ -107,6 +109,19 @@
 	}
 	.rt {
 		font-size: 0.98rem;
+	}
+	/* on a phone the six rules stay in two columns, so that the formula, the rule in use and the buttons fit on one screen */
+	@container figure (max-width: 34rem) {
+		.rules {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			padding-inline: 0.8rem;
+		}
+		.rule {
+			padding: 0.4rem 0.5rem;
+		}
+		.rt {
+			font-size: 0.8rem;
+		}
 	}
 	.rn {
 		font-size: 0.7rem;

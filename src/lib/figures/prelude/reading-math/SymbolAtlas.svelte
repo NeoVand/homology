@@ -92,7 +92,7 @@
 		font-size: 0.8em;
 		color: var(--gold);
 	}
-	/* a capital identical to a Latin letter: shown, but faded, because nobody uses it */
+	/* a capital identical to a Latin letter: shown, but faded, because hardly anybody uses it */
 	.up.latin {
 		opacity: 0.38;
 	}
@@ -137,10 +137,46 @@
 		line-height: 1.45;
 		color: var(--ink-dim);
 	}
+	/* on a phone each symbol is a row, glyph beside words, which halves the length of the list */
+	@container figure (max-width: 34rem) {
+		.grid,
+		.grid.greek {
+			grid-template-columns: 1fr;
+			gap: 0.4rem;
+			padding: 0.9rem 0.7rem 0.8rem;
+		}
+		.cell {
+			display: grid;
+			grid-template-columns: 5.6rem 1fr;
+			column-gap: 0.7rem;
+			row-gap: 0.1rem;
+			padding: 0.5rem 0.7rem;
+		}
+		.glyph {
+			grid-row: 1 / span 2;
+			flex-wrap: wrap;
+			align-content: center;
+			gap: 0 0.6rem;
+			font-size: 1.25rem;
+		}
+		.glyph.big {
+			font-size: 1.7rem;
+		}
+		.say {
+			padding-inline-end: 2rem;
+		}
+		.var {
+			margin-inline-start: 0;
+			align-self: center;
+		}
+		.var :global(.katex) {
+			font-size: 1.15rem;
+		}
+	}
 	.where {
 		position: absolute;
 		top: 0.55rem;
-		right: 0.65rem;
+		inset-inline-end: 0.65rem;
 		font-size: 0.66rem;
 		color: var(--ink-faint);
 		text-decoration: none;

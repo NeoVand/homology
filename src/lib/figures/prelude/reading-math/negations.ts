@@ -16,6 +16,7 @@ export const rules: Rule[] = [
 ];
 
 export interface Step {
+	/** `@@` marks where the line may be broken on a narrow screen */
 	tex: string;
 	/** index into rules, or -1 for "start" / "add ¬" */
 	rule: number;
@@ -81,36 +82,41 @@ export const machines: Machine[] = [
 		label: 'Continuity (boss level)',
 		steps: [
 			{
-				tex: String.raw`\forall\varepsilon>0\ \exists\delta>0\ \forall x:\ \big(\abs{x-a}<\delta\Rightarrow\abs{f(x)-f(a)}<\varepsilon\big)`,
+				tex: String.raw`\forall\varepsilon>0\ \exists\delta>0\ \forall x:@@\ \big(\abs{x-a}<\delta\Rightarrow\abs{f(x)-f(a)}<\varepsilon\big)`,
 				rule: -1,
 				note: 'Start: the definition of “\\(f\\) is continuous at \\(a\\).” You do not need to understand it yet — just push the \\(\\neg\\) through.'
 			},
 			{
-				tex: String.raw`\hole{\neg}\Big(\forall\varepsilon>0\ \exists\delta>0\ \forall x:\ \big(\abs{x-a}<\delta\Rightarrow\abs{f(x)-f(a)}<\varepsilon\big)\Big)`,
+				tex: String.raw`\hole{\neg}\Big(\forall\varepsilon>0\ \exists\delta>0\ \forall x:@@\ \big(\abs{x-a}<\delta\Rightarrow\abs{f(x)-f(a)}<\varepsilon\big)\Big)`,
 				rule: -1,
 				note: 'Negate the whole statement.'
 			},
 			{
-				tex: String.raw`\cyc{\exists\varepsilon>0}\ \hole{\neg}\Big(\exists\delta>0\ \forall x:\ \big(\abs{x-a}<\delta\Rightarrow\abs{f(x)-f(a)}<\varepsilon\big)\Big)`,
+				tex: String.raw`\cyc{\exists\varepsilon>0}\ \hole{\neg}\Big(\exists\delta>0\ \forall x:@@\ \big(\abs{x-a}<\delta\Rightarrow\abs{f(x)-f(a)}<\varepsilon\big)\Big)`,
 				rule: 0,
 				note: 'Flip \\(\\forall\\varepsilon\\) to \\(\\exists\\varepsilon\\). The condition \\(\\varepsilon>0\\) stays as it is!'
 			},
 			{
-				tex: String.raw`\exists\varepsilon>0\ \cyc{\forall\delta>0}\ \hole{\neg}\Big(\forall x:\ \big(\abs{x-a}<\delta\Rightarrow\abs{f(x)-f(a)}<\varepsilon\big)\Big)`,
+				tex: String.raw`\exists\varepsilon>0\ \cyc{\forall\delta>0}\ \hole{\neg}\Big(\forall x:@@\ \big(\abs{x-a}<\delta\Rightarrow\abs{f(x)-f(a)}<\varepsilon\big)\Big)`,
 				rule: 1,
 				note: 'Flip \\(\\exists\\delta\\) to \\(\\forall\\delta\\).'
 			},
 			{
-				tex: String.raw`\exists\varepsilon>0\ \forall\delta>0\ \cyc{\exists x}:\ \hole{\neg}\big(\abs{x-a}<\delta\Rightarrow\abs{f(x)-f(a)}<\varepsilon\big)`,
+				tex: String.raw`\exists\varepsilon>0\ \forall\delta>0\ \cyc{\exists x}:@@\ \hole{\neg}\big(\abs{x-a}<\delta\Rightarrow\abs{f(x)-f(a)}<\varepsilon\big)`,
 				rule: 0,
 				note: 'Flip \\(\\forall x\\) to \\(\\exists x\\).'
 			},
 			{
-				tex: String.raw`\exists\varepsilon>0\ \forall\delta>0\ \exists x:\ \big(\abs{x-a}<\delta\ \cyc{\wedge}\ \abs{f(x)-f(a)}\cyc{\ge}\varepsilon\big)`,
+				tex: String.raw`\exists\varepsilon>0\ \forall\delta>0\ \exists x:@@\ \big(\abs{x-a}<\delta\ \cyc{\wedge}\ \hole{\neg}(\abs{f(x)-f(a)}<\varepsilon)\big)`,
 				rule: 4,
 				note: 'Negate the promise: its “if” holds and its “then” fails.'
+			},
+			{
+				tex: String.raw`\exists\varepsilon>0\ \forall\delta>0\ \exists x:@@\ \big(\abs{x-a}<\delta\ \wedge\ \cyc{\abs{f(x)-f(a)}\ge\varepsilon}\big)`,
+				rule: 5,
+				note: 'Negate the basic fact: not \\(<\\) is \\(\\ge\\).'
 			}
 		],
-		english: 'There is a tolerance \\(\\varepsilon>0\\) such that, however small you choose \\(\\delta>0\\), some \\(x\\) within \\(\\delta\\) of \\(a\\) has \\(f(x)\\) at least \\(\\varepsilon\\) away from \\(f(a)\\): “\\(f\\) jumps at \\(a\\).”'
+		english: 'There is a tolerance \\(\\varepsilon>0\\) such that, however small you choose \\(\\delta>0\\), some \\(x\\) within \\(\\delta\\) of \\(a\\) has \\(f(x)\\) at least \\(\\varepsilon\\) away from \\(f(a)\\). In short, \\(f\\) is not continuous at \\(a\\); a sudden jump there is the simplest way for this to happen.'
 	}
 ];

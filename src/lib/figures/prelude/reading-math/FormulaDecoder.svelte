@@ -21,6 +21,8 @@
 	const active = $derived(Math.min(step, f.tokens.length - 1));
 	const tok = $derived(f.tokens[active]);
 	const html = $derived(tex(buildTeX(f, active), true));
+	/** the last token that is spoken: the full stop follows it */
+	const end = $derived(f.tokens.findLastIndex((x) => x.say));
 	const where = $derived(tok.where ? chapterById.get(tok.where) : undefined);
 
 	function pickFrom(e: Event) {
@@ -44,7 +46,7 @@
 	<div class="card" aria-live="polite">
 		<div class="sym">{@html tex(tok.tex)}</div>
 		<div class="body">
-			<div class="say ui"><span class="k">Say</span> “{tok.say.replace(/[.,]$/, '')}”</div>
+			<div class="say ui"><span class="k">Say</span> {tok.say ? `“${tok.say.replace(/[.,]$/, '')}”` : 'nothing'}</div>
 			<div class="mean">{@html renderMathInText(tok.mean)}</div>
 			{#if where}
 				<a class="where ui" href={chapterHref(where.id)}>Explained in §{where.num} {where.title}<Icon icon={ArrowRightIcon} size={13} stroke={1.8} /></a>
@@ -54,9 +56,7 @@
 
 	<p class="sentence" aria-label="The whole formula read aloud">
 		<span class="k ui">Read aloud</span>
-		{#each f.tokens as t, i (i)}
-			<button class="ph" class:on={i === active} onclick={() => (step = i)}>{t.say}</button>{' '}
-		{/each}
+		{#each f.tokens as t, i (i)}{#if t.say}<button class="ph" class:on={i === active} onclick={() => (step = i)}>{t.say}</button>{i < end ? ' ' : '.'}{/if}{/each}
 	</p>
 	<p class="gloss">{@html renderMathInText(f.gloss)}</p>
 
@@ -96,7 +96,7 @@
 		color: var(--gold-bright);
 		background: rgba(216, 178, 110, 0.16);
 		box-shadow:
-			0 0 0 4px rgba(216, 178, 110, 0.16),
+			0 0 0 2px rgba(216, 178, 110, 0.16),
 			0 0 24px rgba(242, 208, 143, 0.35);
 	}
 	.card {

@@ -25,7 +25,7 @@ export const symbols: Sym[] = [
 	{ tex: '\\vee', say: 'or', mean: 'At least one holds (inclusive “or”). Between spaces, the wedge sum \\(X\\vee Y\\) of §2.2.', cat: 'logic', where: 'prelude/reading-math' },
 	{ tex: '\\neg', say: 'not', mean: 'The statement fails.', cat: 'logic', where: 'prelude/reading-math' },
 	{ tex: '\\Rightarrow', say: 'implies; if … then', mean: 'A promise: whenever the left holds, so does the right.', cat: 'logic', where: 'prelude/reading-math' },
-	{ tex: '\\iff', say: 'if and only if', mean: 'Both directions: the two statements are equivalent.', cat: 'logic', where: 'prelude/reading-math' },
+	{ tex: '\\Longleftrightarrow', say: 'if and only if', mean: 'Both directions: the two statements are equivalent.', cat: 'logic', where: 'prelude/reading-math' },
 	{ tex: '\\forall', say: 'for all', mean: 'For every element (an upside-down A).', cat: 'logic', where: 'prelude/reading-math' },
 	{ tex: '\\exists', say: 'there exists', mean: 'For at least one element (a backwards E).', cat: 'logic', where: 'prelude/reading-math' },
 	{ tex: '\\exists!', say: 'there exists exactly one', mean: 'One, and only one.', cat: 'logic', where: 'prelude/reading-math' },
@@ -74,7 +74,7 @@ export const symbols: Sym[] = [
 export interface Greek {
 	lower: string;
 	upper: string;
-	/** the capital is drawn exactly like a Latin letter, so nobody uses it as a symbol */
+	/** the capital is drawn exactly like a Latin letter, so hardly anybody uses it as a symbol */
 	latin?: string;
 	/** other printed shapes of the same letter */
 	variants?: string[];

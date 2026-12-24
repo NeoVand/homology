@@ -72,7 +72,7 @@
 				{:else}
 					<div class="res" aria-live="polite">
 						<span class="mark"><Mark ok={pick === c.answer} size={13} /></span>
-						<span class="verdict">{c.answer === 'kept' ? 'Kept' : 'Broken'}</span>
+						<span class="verdict">{pick === c.answer ? '' : 'No: '}{c.answer === 'kept' ? 'kept' : 'broken'}</span>
 						<p class="why">{c.why}</p>
 					</div>
 				{/if}
@@ -321,6 +321,24 @@
 		padding: 0.35rem 0.9rem !important;
 		text-align: center !important;
 		border-bottom: 1px solid var(--line-faint);
+	}
+	@container figure (max-width: 34rem) {
+		.tablewrap {
+			padding-inline: 0.5rem;
+		}
+		.tt th,
+		.tt td {
+			padding-inline: 0.42rem !important;
+			white-space: nowrap;
+		}
+		.tt th {
+			font-size: 0.86rem !important;
+		}
+		.cap {
+			font-size: 0.6rem !important;
+			letter-spacing: 0.02em !important;
+			text-transform: none !important;
+		}
 	}
 	.tt th {
 		text-transform: none !important;

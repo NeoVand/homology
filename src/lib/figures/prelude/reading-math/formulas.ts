@@ -5,7 +5,7 @@
 export interface Token {
 	/** TeX of the token */
 	tex: string;
-	/** how to say it aloud (a phrase of the spoken sentence) */
+	/** how to say it aloud (a phrase of the spoken sentence); empty for a silent symbol */
 	say: string;
 	/** what it means here; may contain \( \) math */
 	mean: string;
@@ -110,7 +110,7 @@ export const formulas: Formula[] = [
 			{ tex: '\\mid', say: 'such that', mean: 'The bar reads “**such that**”; what follows is the condition. (Some books use a colon.)' },
 			{ tex: 'n = 2k', say: 'n equals 2k', mean: 'The condition: \\(n\\) is twice something…' },
 			{ tex: '\\text{ for some } k\\in\\Z', say: 'for some integer k', mean: '…where that something is an integer. “For some” is the quantifier \\(\\exists\\).' },
-			{ tex: '\\}', say: '.', mean: 'The closing brace ends the set.' }
+			{ tex: '\\}', say: '', mean: 'The closing brace ends the set. It is not read aloud.' }
 		],
 		gloss: 'The set of all integers that are twice an integer: the even numbers \\(\\{\\dots,-4,-2,0,2,4,\\dots\\}\\).'
 	},
@@ -127,7 +127,7 @@ export const formulas: Formula[] = [
 			{ tex: 'y', say: 'y', mean: 'The variable it governs.' },
 			{ tex: '\\in', say: 'in', mean: '**Is an element of**.' },
 			{ tex: '\\Z\\colon', say: 'Z such that', mean: 'The integers; the colon reads “such that”.' },
-			{ tex: 'x+y=0', say: 'x plus y equals zero.', mean: 'The property \\(y\\) must have. Here \\(y=-x\\) works, so the statement is true.' }
+			{ tex: 'x+y=0', say: 'x plus y equals zero', mean: 'The property \\(y\\) must have. Here \\(y=-x\\) works, so the statement is true.' }
 		],
 		gloss: 'Every integer has a partner that adds up with it to zero. (True: take \\(y=-x\\).)'
 	},
@@ -145,7 +145,7 @@ export const formulas: Formula[] = [
 			{ tex: 'G', say: 'G', mean: 'A **group** \\(G\\), the domain of \\(\\varphi\\).', where: 'foundations/groups' },
 			{ tex: '\\mid', say: 'such that', mean: '“Such that.”' },
 			{ tex: '\\varphi(g)=0', say: 'phi of g is zero', mean: 'The condition: \\(\\varphi\\) sends \\(g\\) to zero.' },
-			{ tex: '\\}', say: '.', mean: 'Closes the set.' }
+			{ tex: '\\}', say: '', mean: 'Closes the set. It is not read aloud.' }
 		],
 		gloss: 'The kernel of \\(\\varphi\\) is the set of all elements \\(g\\) of \\(G\\) that \\(\\varphi\\) sends to zero.'
 	}

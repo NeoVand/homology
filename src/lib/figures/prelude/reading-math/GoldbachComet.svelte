@@ -15,7 +15,7 @@
 	const colour = { three: '#f2d08f', five: '#a493ff', other: '#5fd6cf' };
 
 	let limit = $state(10000);
-	let input = $state('100');
+	let input = $state('1742'); // the year of Goldbach's letter
 	let hover = $state<number | null>(null);
 	let canvas: HTMLCanvasElement | undefined = $state();
 	let svgEl: SVGSVGElement | undefined = $state();
@@ -65,7 +65,7 @@
 	const fs = $derived(width ? Math.max(11, (10.5 * W) / width) : 11);
 	const ML = $derived(fs * 3.1 + 8);
 	const MT = $derived(fs * 1.9);
-	const MB = $derived(fs * 2.9);
+	const MB = $derived(fs * 3.3);
 	const PW = $derived(W - ML - MR);
 	const PH = $derived(H - MT - MB);
 
@@ -134,13 +134,18 @@
 		return String.raw`\(${fmt(focus).replace(/,/g, '{,}')} = ${shown}${more}\): ${fmt(count)} way${count === 1 ? '' : 's'}.`;
 	});
 
-	function onmove(e: PointerEvent) {
-		const svg = e.currentTarget as SVGSVGElement;
-		const rect = svg.getBoundingClientRect();
+	function numberAt(e: PointerEvent): number | null {
+		const rect = (e.currentTarget as SVGSVGElement).getBoundingClientRect();
 		const x = ((e.clientX - rect.left) / rect.width) * W;
-		if (x < ML || x > ML + PW) return (hover = null);
+		if (x < ML || x > ML + PW) return null;
 		const m = Math.round((((x - ML) / PW) * limit) / 2) * 2;
-		hover = Math.min(limit, Math.max(4, m));
+		return Math.min(limit, Math.max(4, m));
+	}
+	const onmove = (e: PointerEvent) => (hover = numberAt(e));
+	/** a click or a tap keeps the number after the pointer has gone */
+	function ondown(e: PointerEvent) {
+		const m = numberAt(e);
+		if (m !== null) input = String(m);
 	}
 </script>
 
@@ -153,6 +158,7 @@
 			role="img"
 			aria-label="Goldbach's comet: for each even number up to {fmt(limit)}, a dot whose height is the number of ways to write it as a sum of two primes. The dots form a rising cloud in several bands, far above zero."
 			onpointermove={onmove}
+			onpointerdown={ondown}
 			onpointerleave={() => (hover = null)}
 		>
 			{#each yTicks as t (t)}

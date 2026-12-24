@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Quantifiers as a game: you play ∃ against a Skeptic who plays ∀.
+	// Quantifiers as a game: you play ∃ against a Sceptic who plays ∀.
 	// The order of the quantifiers decides who has to move first.
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -15,7 +15,7 @@
 	let stmt = $state<Stmt>('sum');
 	let order = $state<Order>('AE');
 	let phase = $state<Phase>('yourMove');
-	let x = $state<number | null>(5); // the Skeptic's number (null = not chosen yet)
+	let x = $state<number | null>(5); // the Sceptic's number (null = not chosen yet)
 	let y = $state(0); // your number
 	let you = $state(0);
 	let skeptic = $state(0);
@@ -60,7 +60,7 @@
 	function submit() {
 		if (phase !== 'yourMove') return;
 		if (order === 'EA') {
-			// the Skeptic sees your y and answers with an x that breaks the claim
+			// the Sceptic sees your y and answers with an x that breaks the claim
 			// sum: any x ≠ −y (one step away); bigger: x = y, since y > y fails
 			x = stmt === 'sum' ? (-y + 1 <= HI ? -y + 1 : -y - 1) : y;
 		}
@@ -76,15 +76,15 @@
 	const narration = $derived.by(() => {
 		const xt = x === null ? '' : x < 0 ? `-${-x}` : String(x);
 		const yt = y < 0 ? `-${-y}` : String(y);
-		const rel = stmt === 'sum' ? String.raw`x+y = ${xt}+(${yt}) = ${(x ?? 0) + y}` : String.raw`y = ${yt} \text{ versus } x = ${xt}`;
+		const rel = stmt === 'sum' ? String.raw`x+y = ${xt}${y < 0 ? yt : `+${yt}`} = ${(x ?? 0) + y}` : String.raw`y = ${yt} \text{ versus } x = ${xt}`;
 		if (order === 'AE') {
-			if (phase === 'yourMove') return String.raw`The Skeptic moves first and picks \(x = ${xt}\). Your move: choose \(y\) (tap the line or use − / +), then answer.`;
+			if (phase === 'yourMove') return String.raw`The Sceptic moves first and picks \(x = ${xt}\). Your move: choose \(y\) (tap the line or use − / +), then answer.`;
 			return holds(x!, y)
-				? String.raw`\(${rel}\). You win this round. Whatever \(x\) the Skeptic picks, you get to answer — that is what “\(\forall x\ \exists y\)” means.`
-				: String.raw`\(${rel}\). The Skeptic wins this round — but you could have won. Try again: there is always a winning reply.`;
+				? String.raw`\(${rel}\). You win this round. Whatever \(x\) the Sceptic picks, you get to answer — that is what “\(\forall x\ \exists y\)” means.`
+				: String.raw`\(${rel}\). The Sceptic wins this round — but you could have won. Try again: there is always a winning reply.`;
 		}
-		if (phase === 'yourMove') return String.raw`This time you must move first: commit to one \(y\) that will work for *every* \(x\). Then the Skeptic replies.`;
-		return String.raw`You committed to \(y=${yt}\); the Skeptic, seeing it, picks \(x = ${xt}\): \(${rel}\). The Skeptic wins — and always will. No single \(y\) works for every \(x\).`;
+		if (phase === 'yourMove') return String.raw`This time you must move first: commit to one \(y\) that will work for *every* \(x\). Then the Sceptic replies.`;
+		return String.raw`You committed to \(y=${yt}\); the Sceptic, seeing it, picks \(x = ${xt}\): \(${rel}\). The Sceptic wins — and always will. No single \(y\) works for every \(x\).`;
 	});
 	const strategy = $derived(
 		order === 'AE'
@@ -92,8 +92,8 @@
 				? String.raw`Your winning strategy: answer \(y = -x\). Since you always win, the statement is **true**.`
 				: String.raw`Your winning strategy: answer \(y = x+1\). Since you always win, the statement is **true**.`
 			: stmt === 'sum'
-				? String.raw`The Skeptic’s winning strategy: reply with any \(x\neq -y\). Since the Skeptic always wins, the statement is **false**.`
-				: String.raw`The Skeptic’s winning strategy: reply with \(x = y\) (or anything bigger). There is no largest integer, so the statement is **false**.`
+				? String.raw`The Sceptic’s winning strategy: reply with any \(x\neq -y\). Since the Sceptic always wins, the statement is **false**.`
+				: String.raw`The Sceptic’s winning strategy: reply with \(x = y\) (or anything bigger). There is no largest integer, so the statement is **false**.`
 	);
 </script>
 
@@ -104,13 +104,13 @@
 	</div>
 	<div class="who ui">
 		{#if order === 'AE'}
-			<span class="tag rose">1 · Skeptic picks x</span><span class="arrow">→</span><span class="tag gold">2 · you pick y</span>
+			<span class="tag rose">1 · Sceptic picks x</span><span class="arrow">→</span><span class="tag gold">2 · you pick y</span>
 		{:else}
-			<span class="tag gold">1 · you pick y</span><span class="arrow">→</span><span class="tag rose">2 · Skeptic picks x</span>
+			<span class="tag gold">1 · you pick y</span><span class="arrow">→</span><span class="tag rose">2 · Sceptic picks x</span>
 		{/if}
 	</div>
 
-	<Svg viewBox="0 0 600 120" maxHeight={150} label="A number line from minus nine to nine, with the Skeptic's x and your y marked">
+	<Svg viewBox="0 0 600 126" maxHeight={158} label="A number line from minus nine to nine, with the Sceptic's x and your y marked">
 		<line x1="18" y1="64" x2="582" y2="64" class="axis" />
 		{#each Array.from({ length: HI - LO + 1 }, (_, i) => LO + i) as v (v)}
 			<g class="tick" role="button" tabindex="-1" aria-label="choose y = {v}" onclick={() => setY(v)}>
@@ -126,8 +126,8 @@
 			</g>
 		{/if}
 		<g class="my" style="transform: translateX({sx(y)}px)">
-			<circle cx="0" cy="104" r="9" class="yd" />
-			<text x="0" y="108" class="ml dark">y</text>
+			<circle cx="0" cy="108" r="10" class="yd" />
+			<text x="0" y="112" class="ml dark">y</text>
 		</g>
 	</Svg>
 
@@ -136,7 +136,7 @@
 	<div class="row">
 		<div class="score ui">
 			<span>You <b class="gold">{you}</b></span>
-			<span>Skeptic <b class="rose">{skeptic}</b></span>
+			<span>Sceptic <b class="rose">{skeptic}</b></span>
 		</div>
 		<div class="hist ui" aria-label="recent rounds">
 			{#each history as h, i (i)}
@@ -285,7 +285,7 @@
 		/* every other number, so that the rest can be drawn at a readable size */
 		.tl {
 			font-size: 25px !important;
-			transform: translateY(6px);
+			transform: translateY(4px);
 		}
 		.tl.odd {
 			display: none;
@@ -294,12 +294,12 @@
 			font-size: 26px !important;
 		}
 		.ml.dark {
-			font-size: 20px !important;
-			transform: translateY(5px);
+			font-size: 21px !important;
+			transform: translateY(3px);
 		}
 		.yd {
-			r: 13px;
-			cy: 108px;
+			r: 14px;
+			cy: 111px;
 		}
 	}
 	.narr {
