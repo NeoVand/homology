@@ -50,7 +50,7 @@
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
-	<Svg viewBox={narrow ? '100 6 440 384' : '0 0 640 400'} maxHeight={400} label={t('A simplicial map shown as a morph: the source is carried vertex by vertex onto its image', 'یک نگاشت سادکی به صورت حرکت: مبدأ رأس به رأس روی نگاره‌اش برده می‌شود')}>
+	<Svg viewBox={narrow ? '100 6 440 384' : '0 0 640 400'} maxHeight={400} label={t('A simplicial map shown as a morph: the source is carried vertex by vertex onto its image', 'یک نگاشت سادکی به‌صورت حرکت: مبدأ رأس به رأس روی نگاره‌اش برده می‌شود')}>
 		{#if ex === 'wrap'}
 			<!-- the target: a hollow triangle -->
 			<polygon points={tri.map((p) => p.join(',')).join(' ')} class="target" />

@@ -242,7 +242,7 @@
 			<TeX tex={`\\binom{${n + 1}}{${k + 1}} = ${total}`} />
 			<span class="prog">{t(`counted ${Math.min(lit, total)} of ${total}`, `${num(Math.min(lit, total))} از ${num(total)} شمرده شد`)}</span>
 		</div>
-		<div class="faces" role="group" aria-label={t('The faces, as sets of vertices', 'وجه‌ها، به صورت مجموعهٔ رأس‌ها')}>
+		<div class="faces" role="group" aria-label={t('The faces, as sets of vertices', 'وجه‌ها، به‌صورت مجموعهٔ رأس‌ها')}>
 			{#each faces as f, i (f.join())}
 				<button class:lit={i < lit} class:on={solo === i} aria-pressed={solo === i} onclick={() => (solo = solo === i ? null : i)}>{`{${f.join(', ')}}`}</button>
 			{/each}

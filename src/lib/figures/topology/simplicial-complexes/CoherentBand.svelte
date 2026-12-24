@@ -196,7 +196,7 @@
 			height={300}
 			camera={{ position: [0.4, 2.7, 4.4], fov: 38 }}
 			controls={{ autoRotate: true, autoRotateSpeed: 0.4 }}
-			label={t('The same six triangles closed up into a band', 'همان شش مثلث که به صورت یک نوار بسته شده‌اند')}
+			label={t('The same six triangles closed up into a band', 'همان شش مثلث که به‌صورت یک نوار بسته شده‌اند')}
 		/>
 	</div>
 </div>

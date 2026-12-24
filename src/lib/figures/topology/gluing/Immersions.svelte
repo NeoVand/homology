@@ -119,7 +119,7 @@
 	>
 		{#if fourD && I.w}
 			<div class="legend ui" aria-hidden="true">
-				<span>{t('fourth coordinate', 'مختص چهارم')}</span>
+				<span>{t('fourth coordinate', 'مختصهٔ چهارم')}</span>
 				<span class="bar"></span>
 				<span class="ends"><i>−1</i><i>+1</i></span>
 			</div>
@@ -129,7 +129,7 @@
 </div>
 <div class="bar2 ui">
 	<Segmented bind:value={which} options={immersionOrder.map((k) => ({ value: k, label: t(...immersions[k].label) }))} label={t('Surface', 'رویه')} />
-	<Toggle bind:checked={fourD} label={I.w ? t('Colour = a fourth coordinate', 'رنگ = مختص چهارم') : t('Fourth coordinate (Klein bottles only)', 'مختص چهارم (فقط برای بطری‌های کلاین)')} />
+	<Toggle bind:checked={fourD} label={I.w ? t('Colour = a fourth coordinate', 'رنگ = مختصهٔ چهارم') : t('Fourth coordinate (Klein bottles only)', 'مختصهٔ چهارم (فقط برای بطری‌های کلاین)')} />
 </div>
 
 <style>

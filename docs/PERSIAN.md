@@ -174,7 +174,7 @@ Use exactly these words, in chapters, figures and glossary alike:
 | coefficient; field; ring; module | ضریب؛ میدان؛ حلقه؛ مدول |
 | **Linear algebra** | |
 | vector, vector space, subspace; scalar | بردار، فضای برداری، زیرفضا؛ اسکالر |
-| linear combination; coordinates; standard basis | ترکیب خطی؛ مختصات؛ پایهٔ استاندارد |
+| linear combination; coordinates (one: coordinate); standard basis | ترکیب خطی؛ مختصات (تکی: مختصه)؛ پایهٔ استاندارد |
 | matrix, entry, row, column | ماتریس، درایه، سطر، ستون |
 | pivot; row reduction; echelon form | درایهٔ محوری؛ کاهش سطری؛ شکل پلکانی |
 | row operation; free variable; reduced row echelon form | عمل سطری؛ متغیر آزاد؛ شکل پلکانیِ کاهش‌یافته |

@@ -75,7 +75,7 @@
 			word: 'abab^{-1} \\ \\to\\ aabb',
 			note: t(
 				'The rose circle, where the neck passes through the wall, is forced by \\(\\R^3\\): in four dimensions the bottle fits without crossing itself. One cut turns its usual word into two cross-caps.',
-				'دایرهٔ صورتی، جایی که گردن از دیواره می‌گذرد، از تنگیِ \\(\\R^3\\) است: در چهار بُعد بطری بی‌آن‌که از خودش بگذرد جا می‌شود. یک برش واژهٔ همیشگی‌اش را به دو کلاهک ضربدری تبدیل می‌کند.'
+				'دایرهٔ صورتی، جایی که گردن از دیواره می‌گذرد، از تنگیِ \\(\\R^3\\) است: در چهار بُعد بطری بی‌آنکه از خودش بگذرد جا می‌شود. یک برش واژهٔ همیشگی‌اش را به دو کلاهک ضربدری تبدیل می‌کند.'
 			)
 		}
 	});
