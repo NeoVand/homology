@@ -25,6 +25,9 @@
 	import Cite from '$lib/components/prose/Cite.svelte';
 	import HexagonMap from '$lib/figures/homology/invariance/HexagonMap.svelte';
 	import ChainLadder from '$lib/figures/homology/invariance/ChainLadder.svelte';
+	import SingularTriangle from '$lib/figures/homology/invariance/SingularTriangle.svelte';
+	import ChopAndSlide from '$lib/figures/homology/invariance/ChopAndSlide.svelte';
+	import MapOnFloor from '$lib/figures/homology/invariance/MapOnFloor.svelte';
 	import PrismSweep from '$lib/figures/homology/invariance/PrismSweep.svelte';
 	import PrismDiagram from '$lib/figures/homology/invariance/PrismDiagram.svelte';
 	import BrouwerStir from '$lib/figures/homology/invariance/BrouwerStir.svelte';
@@ -105,10 +108,10 @@
 	<p>where \(z' = [01] + [12] - [02]\) is the loop once around the triangle. The algebra has counted the winding for us.</p>
 </Example>
 
-<Figure num="3.5.1" title="Wrapping a hexagon around a triangle" hint="Click a vertex to change its image · hover an edge or a matrix column">
+<Figure num="3.5.1" title="Wrapping a hexagon around a triangle" hint="Click a vertex to change its image · hover an edge">
 	<HexagonMap />
 	{#snippet caption()}
-		A simplicial map from the hexagon \(K\) to the hollow triangle \(L\). Each hexagon vertex is labelled with the triangle vertex it goes to. Gold edges step forwards around the triangle, rose edges step backwards, and dashed edges are squashed to a point (so \(f_\#\) sends them to \(0\)). The bead shows the map in motion. On homology, \(f_*\) is multiplication by the net number of turns. Try “There and back”: the forward and backward steps cancel, and the image cycle is zero.
+		A simplicial map from the hexagon \(K\) to the hollow triangle \(L\). Each hexagon vertex is labelled with the triangle vertex it goes to. Gold edges step forwards around the triangle, rose edges step backwards, and dashed edges are squashed to a point (so \(f_\#\) sends them to \(0\)). The bead shows the map in motion. On homology, \(f_*\) is multiplication by the net number of turns. A number like \(1 - 1 = 0\) beside an edge says that the image runs along it once each way. Try “There and back”: every step forwards is undone by a step backwards, and the image cycle is zero.
 	{/snippet}
 </Figure>
 
@@ -139,7 +142,7 @@
 
 <Proof>
 	<p>
-		It suffices to check one oriented simplex \(\sigma = [v_0,\dots,v_k]\). If the images \(f(v_i)\) are all different, \(f\) just renames the vertices, and the boundary formula \(\partial\sigma = \sum_i (-1)^i [v_0,\dots,\widehat{v_i},\dots,v_k]\) is renamed with it. (If renaming spoils the order, re-sorting multiplies \(\sigma\) and all of its faces consistently by the same sign.)
+		It suffices to check one oriented simplex \(\sigma = [v_0,\dots,v_k]\). If the images \(f(v_i)\) are all different, \(f\) just renames the vertices, and the boundary formula \(\partial\sigma = \sum_i (-1)^i [v_0,\dots,\widehat{v_i},\dots,v_k]\) is renamed with it. The new vertices may no longer be in increasing order, but the formula does not need them to be: swapping two vertices changes the sign of \([v_0,\dots,v_k]\) and of the whole sum on the right alike, so it holds for the vertices listed in any order.
 	</p>
 	<p>
 		Now suppose two images coincide, \(f(v_i) = f(v_j)\) with \(i \lt j\). Then \(f_\#\sigma = 0\), so we must show \(f_\#(\partial\sigma) = 0\). Every face that keeps both \(v_i\) and \(v_j\) is squashed too, so it goes to \(0\). Only the two faces that drop \(v_i\) or drop \(v_j\) survive. They have the same image vertices, listed in two orders that differ by moving one vertex across \(j-1-i\) others. That move costs \(j-1-i\) swaps, so the images are equal up to the sign \((-1)^{j-1-i}\). Together with their boundary signs \((-1)^i\) and \((-1)^j\), the two terms are \((-1)^i(-1)^{j-1-i}\tau + (-1)^j\tau = \bigl((-1)^{j-1} + (-1)^j\bigr)\tau = 0\). (If even more vertices coincide, both of those faces are squashed as well, and everything is \(0\).)
@@ -160,10 +163,10 @@
 	The bullet in \(C_\bullet\) is a placeholder meaning “the whole sequence of groups \(C_0, C_1, C_2, \dots\) together with its boundary maps”. It is easiest to <em>see</em> a chain map as a ladder. The two chain complexes are the rails, the maps \(\varphi_k\) are the rungs, and the condition says that in every square of the ladder the two routes from the top-left corner to the bottom-right corner agree. Mathematicians call such a diagram <dfn>commutative</dfn>. This is a different use of the word from \(ab = ba\): here it means “all routes give the same result”.
 </p>
 
-<Figure num="3.5.2" title="A chain map is a ladder" hint="Hover or tap a square">
+<Figure num="3.5.2" title="A chain map is a ladder" hint="Choose an example · tap a square">
 	<ChainLadder />
 	{#snippet caption()}
-		The chain map \(f_\#\) joins the chain complex of \(K\) (top) to that of \(L\) (bottom). In each square, going across and then down (gold, \(f_\#\circ\partial\)) gives the same as going down and then across (teal, \(\partial\circ f_\#\)).
+		The chain map \(f_\#\) joins the chain complex of \(K\) (top) to that of \(L\) (bottom). In each square, going across and then down (gold, \(f_\#\circ\partial\)) gives the same as going down and then across (teal, \(\partial\circ f_\#\)). Below, a single simplex is sent along both routes; its corners carry the labels of the vertices they go to. Watch the squashed simplices: the teal route gives \(0\) at once, the gold one only after a cancellation.
 	{/snippet}
 </Figure>
 
@@ -262,8 +265,15 @@
 </Definition>
 
 <p>
-	Why “singular”? In Hatcher’s words, the word is “used here to express the idea that σ need not be a nice embedding but can have ‘singularities’ where its image does not look at all like a simplex” <Cite k="hatcher2002" loc="§2.1" />. A singular triangle can be crumpled, folded onto a curve, or collapsed to a single point. All that is required is continuity.
+	Why “singular”? In Hatcher’s words, the word is “used here to express the idea that σ need not be a nice embedding but can have ‘singularities’ where its image does not look at all like a simplex” <Cite k="hatcher2002" loc="§2.1" />. A singular triangle can be bent, folded over itself, squashed onto a curve, or collapsed to a single point. All that is required is continuity.
 </p>
+
+<Figure num="3.5.3" title="A singular triangle" hint="Drag the corners and the sides · try the presets">
+	<SingularTriangle />
+	{#snippet caption()}
+		One singular \(2\)-simplex \(\sigma\colon\Delta^2\to X\). The small triangles drawn on \(\Delta^2\) show where each piece of it goes. However badly \(\sigma\) behaves, its boundary is the same three terms: the images of the three sides, with the signs \(+,-,+\). When \(\sigma\) is squashed onto a curve the sides lie on top of each other, but they are still three singular \(1\)-simplices.
+	{/snippet}
+</Figure>
 
 <p>
 	This definition is enormous. A singular \(1\)-simplex in the circle is <em>any</em> continuous path \([0,1] \to S^1\), and there are uncountably many of them, so \(C_1(S^1)\) is a free abelian group with uncountably many generators. Nobody computes singular homology straight from the definition. Its virtue is theoretical. Functoriality is now automatic: a map \(f\colon X\to Y\) acts on singular simplices by composition, \(f_\#(\sigma) = f\circ\sigma\). No exceptions are needed for squashed simplices, because a squashed singular simplex is still a singular simplex. And \(f_\#\) commutes with \(\partial\) because restricting to a face commutes with composing with \(f\).
@@ -276,8 +286,15 @@
 </Theorem>
 
 <p>
-	Why should you believe it? One direction is free. Each simplex of \(K\) <em>is</em> a continuous map \(\Delta^n \to X\), the one that lays the standard simplex onto it, so every simplicial chain is already a singular chain and every simplicial cycle a singular cycle. The danger lies the other way. Singular homology has uncountably many extra cycles, wiggly loops and crumpled triangles that cross the triangulation any old way, and one of them might be a hole the triangulation cannot see. None is. Chop a singular cycle into small enough pieces and each piece lies close to a single simplex; slide each piece onto that simplex by a small homotopy, and you are left with a simplicial cycle in the same class. The same trick, applied to a filling, shows that a simplicial cycle which bounds some crumpled chain also bounds an honest simplicial one. No hole is gained and none is lost. Making the chopping and sliding precise is long rather than deep <Cite k="hatcher2002" loc="Thm 2.27" />, and Hatcher’s proof uses the tools of the next chapter, so we take it on trust.
+	Why should you believe it? One direction is free. Each simplex of \(K\) <em>is</em> a continuous map \(\Delta^n \to X\), the one that lays the standard simplex onto it, so every simplicial chain is already a singular chain and every simplicial cycle a singular cycle. The danger lies the other way. Singular homology has uncountably many extra cycles, wiggly loops and crumpled triangles that cross the triangulation any old way, and one of them might be a hole the triangulation cannot see. None is. Chop a singular cycle into small enough pieces and each piece lies close to a single simplex; slide each piece onto that simplex by a small homotopy, and you are left with a simplicial cycle in the same class. The same trick, applied to a filling, shows that a simplicial cycle which bounds some crumpled chain also bounds an honest simplicial one. No hole is gained and none is lost. Making the chopping and sliding precise is long rather than deep <Cite k="hatcher2002" loc="Thm 2.27" />, and Hatcher’s proof uses the tools of the next chapter, so we take it on trust. In the simplest case, though, you can watch it happen.
 </p>
+
+<Figure num="3.5.4" title="Chop and slide" hint="Play or scrub · take another loop">
+	<ChopAndSlide />
+	{#snippet caption()}
+		A singular \(1\)-cycle, a wiggly loop, in a ring that has been cut into triangles. The white dots chop it into pieces, each with its own nearest corner. Then every point slides towards the nearest corner of the triangle it is in. This is a homotopy, and no point ever leaves its triangle. In the end the loop lies along the edges (a last tiny nudge puts it exactly on them): it has become a simplicial cycle in the same homology class, because, as the next section shows, a homotopy cannot change the class. A loop round the hole ends as a cycle round the hole; one that does not go round it ends as a boundary.
+	{/snippet}
+</Figure>
 
 <p>
 	Now look at what the theorem buys. The definition of singular homology mentions nothing but the space \(X\) and continuous maps into it. No choices, so nothing to depend on: it is a property of \(X\) alone. (And a homeomorphism, which has a continuous inverse, induces isomorphisms on it, by the argument of Section 2 word for word.) The theorem says that every triangulation of \(X\) computes this one choice-free answer. Two triangulations of the torus agree, not because anyone compared them, but because both are computing the same thing. From now on \(H_n(X)\) means singular homology, and we may <em>compute</em> it from any triangulation we like, as in <Ref to="homology/computing" />, or from a cell structure, as in <Ref to="homology/exact-sequences" />.
@@ -313,7 +330,7 @@
 \[ \partial P(z) = g_\#(z) - f_\#(z). \]
 <p>The two image cycles differ by a boundary. They are homologous, so \(f_*[z] = g_*[z]\).</p>
 
-<Figure num="3.5.3" title="A homotopy sweeps out a prism" hint="Play or scrub the homotopy · drag to rotate">
+<Figure num="3.5.5" title="A homotopy sweeps out a prism" hint="Play or scrub the homotopy · drag to rotate">
 	<PrismSweep />
 	{#snippet caption()}
 		A loop on a torus slides and ripples along a homotopy. The swept band (violet) is the chain \(P(z)\). Its boundary is the final loop \(g_\#(z)\) (teal) minus the initial loop \(f_\#(z)\) (gold), so the two loops are homologous.
@@ -330,7 +347,7 @@
 \[ \partial P(\sigma) \;=\; g_\#\sigma \;-\; f_\#\sigma \;-\; P(\partial\sigma). \]
 <p>In words: the boundary of a prism is its top, minus its bottom, minus the prisms over its own boundary (the sides).</p>
 
-<Figure num="3.5.4" title="The prism operator, step by step" hint="Use the arrows or press play">
+<Figure num="3.5.6" title="The prism operator, step by step" hint="Use the arrows or press play">
 	<PrismDiagram />
 	{#snippet caption()}
 		Above an edge \(\sigma\), the prism is a square cut into two triangles. With their signs, both circulate the same way, so the diagonal they share cancels. What is left is top \(-\) bottom \(-\) sides. Above a cycle \(z\) the prisms form an annulus, and each side is shared by two neighbouring prisms with opposite signs. Only the two rims survive: \(\partial P(z) = g_\#z - f_\#z\).
@@ -459,15 +476,15 @@
 	<p>So \(r\) is a retraction of \(D^n\) onto \(S^{n-1}\), which the previous theorem says cannot exist. Therefore \(f\) has a fixed point.</p>
 </Proof>
 
-<Figure num="3.5.5" title="Stirring a disk" hint="Drag the gold handle · play the stirring · try the retraction view">
+<Figure num="3.5.7" title="Stirring a disk" hint="Drag the gold handle · play the stirring · try the retraction view">
 	<BrouwerStir />
 	{#snippet caption()}
-		A “stirring” map of the disk: swirl it, squeeze it, and slide its centre to the gold handle. Each point is coloured by the <em>direction</em> it moves (arrows), and darkened where it barely moves. Going once around the rim, the colours run once through the whole wheel, so somewhere inside they must all meet — at a fixed point (glowing). With strong stirring several fixed points appear, but their indices always add up to \(1\). Turn on the retraction view: the rays from \(f(x)\) through \(x\) push the disk onto its rim, and near a fixed point they spin in every direction. That is where the would-be retraction tears.
+		A “stirring” map of the disk: swirl it, squeeze it, and slide its centre to the gold handle. Each point is coloured by the <em>direction</em> it moves (arrows), and darkened where it barely moves. Going once around the rim, the colours run once through the whole wheel, so somewhere inside they must all meet, at a fixed point (glowing). With strong stirring several fixed points appear, but their indices always add up to \(1\). Turn on the retraction view: the rays from \(f(x)\) through \(x\) push the disk onto its rim, and near a fixed point they spin in every direction. That is where the would-be retraction tears.
 	{/snippet}
 </Figure>
 
 <p>
-	The colouring in Figure 3.5.5 is itself a proof, in two dimensions, using the <em>degree</em> we meet in Section 7. If \(f\) had no fixed point, the direction of \(f(x) - x\) would be a continuous map from the whole disk to the circle of directions. Restricted to any small loop, it would wind zero times. On the rim it winds once, because \(f(x)\) lies inside the disk, so \(f(x) - x\) always points “inwards”. Shrinking the rim continuously to a tiny loop cannot change a winding number. Contradiction.
+	The colouring in Figure 3.5.7 is itself a proof, in two dimensions, using the <em>degree</em> we meet in Section 7. If \(f\) had no fixed point, the direction of \(f(x) - x\) would be a continuous map from the whole disk to the circle of directions. Restricted to any small loop, it would wind zero times. On the rim it winds once, because \(f(x)\) lies inside the disk, so \(f(x) - x\) always points “inwards”. Shrinking the rim continuously to a tiny loop cannot change a winding number. Contradiction.
 </p>
 
 <Example title="Coffee, and a crumpled map">
@@ -479,10 +496,21 @@
 	</p>
 </Example>
 
+<p>
+	If the map is not crumpled but lies flat, we can even see where that point is. The map shows the room; the room now has a map on its floor; so the map shows a smaller map, on which there is a smaller one still. All these copies close in on a single point, and that is the one.
+</p>
+
+<Figure num="3.5.8" title="A map of the room, on the floor of the room" hint="Drag the map · turn it · play to go closer">
+	<MapOnFloor />
+	{#snippet caption()}
+		The paper map shows the room it lies in, itself included. Wherever you drop it, one point of the map lies exactly on the place it shows (the ring). For a flat map, smaller than the room, there is just one such point, and going from copy to copy finds it: this is the special case known as the <em>contraction principle</em>. Brouwer’s theorem goes further. It also covers maps that are crumpled, folded or stretched, where nothing need close in on anything; it still promises a point, but gives no way to find it.
+	{/snippet}
+</Figure>
+
 <Warning title="What Brouwer does not say">
 	<ul>
 		<li>It does not tell you <em>where</em> the fixed point is, or how to find it. The proof is by contradiction.</li>
-		<li>It needs <strong>continuity</strong>. Cut the disk in half and swap the halves: no point stays put, but the map tears.</li>
+		<li>It needs <strong>continuity</strong>. Cut a square down the middle and slide the two halves past each other, so that they trade places. No point stays put, but the map tears along the cut.</li>
 		<li>It needs the <strong>disk</strong>, or a space homeomorphic to it (a square, a triangle, a solid cube). Rotating an annulus or a circle fixes nothing. On the <em>open</em> disk, the map \(x \mapsto \tfrac12(x + e_1)\) pulls everything halfway towards the boundary point \(e_1 = (1,0,\dots,0)\); its only candidate fixed point is \(e_1\) itself, which is not in the open disk.</li>
 	</ul>
 </Warning>
@@ -512,10 +540,10 @@
 	</p>
 </Proof>
 
-<Figure num="3.5.6" title="Puncture a line, a plane, a space">
+<Figure num="3.5.9" title="Puncture a line, a plane, a space" hint="Play or scrub">
 	<DimensionPunctures />
 	{#snippet caption()}
-		Removing a point from \(\R^n\) leaves something that shrinks onto a small sphere \(S^{n-1}\) around the puncture: two points for a line, a circle for a plane, a \(2\)-sphere for space. Homology sees the dimension of that sphere, and hence the dimension of the space.
+		Remove a point from \(\R^n\) and let every other point slide along its ray until its distance from the puncture is \(1\). What is left is a sphere \(S^{n-1}\) around the puncture: two points for a line, a circle for a plane, a \(2\)-sphere for space. Homology sees the dimension of that sphere, and hence the dimension of the space.
 	{/snippet}
 </Figure>
 
@@ -547,7 +575,7 @@
 	which says exactly “two path components”. The proof chops the curve into smaller and smaller arcs and applies the Mayer–Vietoris sequence of the next chapter at each step <Cite k="hatcher2002" loc="Prop. 2B.1" />. We will not reproduce it, but the tool it needs will be fully explained there.
 </p>
 
-<Figure num="3.5.7" title="Inside or outside?" hint="Drag the probe (or use arrow keys)">
+<Figure num="3.5.10" title="Inside or outside?" hint="Drag the probe (or use arrow keys)">
 	<JordanProbe />
 	{#snippet caption()}
 		A Jordan curve shaped like a serpent. Is the probe inside? Count where the dashed ray to the right crosses the curve: odd means inside, even means outside. The <Term t="winding-number">winding number</Term> of the curve around the probe — how many times the curve turns around it — is \(\pm 1\) inside and \(0\) outside. It is the degree of a map of circles (Section 7), so it cannot change while the probe moves without touching the curve.
@@ -603,13 +631,13 @@
 </p>
 \[ \deg f = \sum_{x\in f^{-1}(y)} \pm 1. \]
 <p>
-	The individual preimages come and go as \(y\) moves, but the signed count never changes. Milnor’s little book <em>Topology from the Differentiable Viewpoint</em> builds the whole theory from this formula <Cite k="milnor1965" />. Figure 3.5.8 lets you watch it happen.
+	The individual preimages come and go as \(y\) moves, but the signed count never changes. Milnor’s little book <em>Topology from the Differentiable Viewpoint</em> builds the whole theory from this formula <Cite k="milnor1965" />. Figure 3.5.11 lets you watch it happen.
 </p>
 
-<Figure num="3.5.8" title="Counting preimages with signs" hint="Drag the target point · change n and the wobble · drag elsewhere to rotate">
+<Figure num="3.5.11" title="Counting preimages with signs" hint="Drag the point y · change n and a">
 	<DegreeHelix />
 	{#snippet caption()}
-		The graph of \(f(\theta) = n\theta + a\sin\theta\), a map from the circle to the circle, drawn on a glass cylinder. Height is the position on the domain circle; angle is where \(f\) sends it. Its shadow on the blue target circle winds \(n\) times. The white line rises from a target point \(y\) and meets the graph at every preimage: green where \(f\) runs forwards, rose where it runs backwards. Add wobble and preimages appear in pairs, one of each sign, so the count \(\#(+) - \#(-)\) stays \(n\).
+		A map \(f\) from the circle to the circle, drawn as a graph on a glass cylinder: \(n\) steady turns with a wobble of size \(a\) added, such as \(f(\theta) = n\theta + a\sin\theta\). Height is the position \(\theta\) on the domain circle; the direction from the axis is where \(f\) sends it. The graph’s shadow on the blue target circle winds \(n\) times. The white line rises from a target point \(y\) and meets the graph at every preimage of \(y\): green where \(f\) turns forwards, rose where it turns backwards. Once the wobble is large enough the graph folds back on itself, and preimages appear or vanish in pairs, one of each sign, so the count \(\#(+) - \#(-)\) stays \(n\).
 	{/snippet}
 </Figure>
 
@@ -673,15 +701,15 @@
 	</p>
 </Proof>
 
-<Figure num="3.5.9" title="A hairy ball and a combed doughnut" hint="Drag to rotate · choose a combing">
+<Figure num="3.5.12" title="A hairy ball and a combed doughnut" hint="Drag to rotate · choose a combing">
 	<HairyBall />
 	{#snippet caption()}
-		Tangent vector fields made visible as flowing streaks. However you comb the sphere, a calm spot appears where the field is zero (rose): two for a whirl, two for a north-flowing field, and one — but a doubly strong one — for the cleverest combing. The <em>indices</em> of the zeros always add up to \(2 = \chi(S^2)\), a fact explained in <Ref to="cohomology/characteristic-classes" />. The torus, whose Euler characteristic is \(0\), can be combed with no calm spot at all.
+		Tangent vector fields made visible as flowing streaks. However you comb the sphere, a calm spot appears where the field is zero (rose): two for a whirl, two for a north-flowing field, and one for the cleverest combing, but that one counts double. The <em>indices</em> of the zeros always add up to \(2 = \chi(S^2)\), a fact explained in <Ref to="cohomology/characteristic-classes" />. The torus, whose Euler characteristic is \(0\), can be combed with no calm spot at all.
 	{/snippet}
 </Figure>
 
 <p>
-	So a coconut cannot be combed, and at every moment there is somewhere on Earth where the horizontal wind is calm (assuming the wind is a continuous tangent field on a round Earth). A doughnut, on the other hand, can be combed perfectly, as the last option in Figure 3.5.9 shows. Brush every hair around the hole, all in the same direction.
+	So a coconut cannot be combed, and at every moment there is somewhere on Earth where the horizontal wind is calm (assuming the wind is a continuous tangent field on a round Earth). A doughnut, on the other hand, can be combed perfectly, as the last option in Figure 3.5.12 shows. Brush every hair around the hole, all in the same direction.
 </p>
 
 <h3>A glimpse of Lefschetz’s fixed point theorem</h3>
@@ -704,7 +732,7 @@
 <ul>
 	<li><strong>Contractible \(X\):</strong> only \(H_0 = \Q\) survives, and \(f_*\) is the identity there, so \(\tau(f) = 1 \neq 0\). Every self-map of a contractible finite complex has a fixed point — Brouwer, generalized.</li>
 	<li><strong>Spheres:</strong> \(\tau(f) = 1 + (-1)^n\deg f\). So a map of \(S^2\) with no fixed point must have degree \(-1\), matching property (7) above.</li>
-	<li><strong>Maps homotopic to the identity:</strong> then \(\tau(f) = \tau(\id) = \sum(-1)^n b_n = \chi(X)\), the Euler characteristic. On any space with \(\chi\neq 0\), every map that can be deformed to the identity has a fixed point.</li>
+	<li><strong>Maps homotopic to the identity:</strong> then \(\tau(f) = \tau(\id) = \sum(-1)^n b_n = \chi(X)\), the Euler characteristic. So if \(\chi(X)\neq 0\), every map \(X \to X\) that can be deformed to the identity has a fixed point.</li>
 </ul>
 
 <p>
@@ -784,25 +812,25 @@
 	</p>
 </KeyIdea>
 
-<Figure num="3.5.10" title="Fill it if you can" hint="Choose a space and a test · play or scrub the filling · drag to rotate">
+<Figure num="3.5.13" title="Fill it if you can" hint="Choose a space and a test · play or scrub the filling · drag to rotate">
 	<FillTest />
 	{#snippet caption()}
-		The loop is drawn as the edge of a triangle: three sides and three corners. On the plane it bounds a disk, so it shrinks and it is a boundary. Around the cylinder it bounds nothing at all. Around the waist of a two-holed surface it bounds no disk, but it bounds the whole right half, a surface with one handle. The idea of testing a space by trying to fill the edge of a triangle is the “big idea” of David Farrell’s video series <em>You Could Have Invented Homology</em>; the two-holed surface with its waist is a picture André Henriques draws in his Oxford lectures.
+		The loop is drawn as the edge of a triangle: three sides and three corners. On the plane it bounds a disk, so it shrinks and it is a boundary. Around the cylinder it bounds nothing at all: a disk has to leave the surface, and a band along the surface ends in a second edge. Around the waist of a two-holed surface it bounds no disk, but it bounds a whole half of the surface, a piece with one handle. The idea of testing a space by trying to fill the edge of a triangle is the “big idea” of David Farrell’s video series <em>You Could Have Invented Homology</em>; the two-holed surface with its waist is a picture André Henriques draws in his Oxford lectures.
 	{/snippet}
 </Figure>
 
 <p>
-	The extra freedom, any surface instead of a disk, makes homology coarser than homotopy, but also far more computable. For instance, the homotopy groups \(\pi_i(S^2)\) are nonzero for infinitely many \(i\), and nobody knows them all, while \(H_i(S^2) = 0\) for every \(i \gt 2\).
+	The extra freedom, any surface instead of a disk, makes homology coarser than homotopy, but also far more computable. For instance, the homotopy groups \(\pi_i(S^2)\) are nonzero for <em>every</em> \(i \ge 2\) <Cite k="ivanov2016" />, and nobody knows them all, while \(H_i(S^2) = 0\) for every \(i \gt 2\).
 </p>
 
 <p>
 	A punctured torus shows the same phenomenon with a loop you can move by hand. The punctured torus deformation retracts onto the figure eight \(a\vee b\), so its \(\pi_1\) is the free group on \(a\) and \(b\). The loop that runs around the edge of the gluing square, \(aba^{-1}b^{-1}\), is a commutator. It can be slid onto the rim of the hole. There it is the <em>boundary of the whole punctured torus</em>, a surface with one handle, so in \(H_1\) it is zero. But in \(\pi_1\) it is not the identity: the hole is in the way, and no amount of sliding will shrink it to a point.
 </p>
 
-<Figure num="3.5.11" title="A loop that bounds but cannot shrink" hint="Drag the teal loop · drag elsewhere to rotate">
+<Figure num="3.5.14" title="A loop that bounds but cannot shrink" hint="Drag the teal loop, on the torus or on the square">
 	<CommutatorTorus />
 	{#snippet caption()}
-		On a torus with a hole (rim in rose), the teal loop runs along \(a\), then \(b\), then \(a\) backwards, then \(b\) backwards — follow the white bead. Drag it towards the hole. At every stage it is the boundary of the shaded teal surface, so it is \(0\) in \(H_1\). Yet it is the commutator \(aba^{-1}b^{-1}\neq 1\) in \(\pi_1\): it hugs the hole and cannot be shrunk.
+		A torus with a hole (rim in rose), and beside it the same torus cut open along \(a\) and \(b\). The teal loop runs along \(a\), then \(b\), then \(a\) backwards, then \(b\) backwards; follow the white bead. Drag it towards the hole. At every stage it is the boundary of the shaded teal surface, so it is \(0\) in \(H_1\). Yet it is the commutator \(aba^{-1}b^{-1}\neq 1\) in \(\pi_1\): it hugs the hole and cannot be shrunk.
 	{/snippet}
 </Figure>
 
@@ -985,7 +1013,7 @@
 			title: 'You Could Have Invented Homology, Parts 1–3',
 			author: 'David Farrell (Boarbarktree)',
 			url: 'https://www.youtube.com/watch?v=pSjahcOnJvU',
-			note: 'An animated series that motivates homology from scratch: study a space by mapping simple shapes into it, and ask whether the edge of a triangle can be filled. It stops at that “big idea” (Part 3), which is the test of Figure 3.5.10.',
+			note: 'An animated series that motivates homology from scratch: study a space by mapping simple shapes into it, and ask whether the edge of a triangle can be filled. It stops at that “big idea” (Part 3), which is the test of Figure 3.5.13.',
 			kind: 'video',
 			free: true
 		},
