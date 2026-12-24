@@ -1,9 +1,9 @@
 <script lang="ts">
 	// ℤ² modulo the sublattice H spanned by two draggable integer vectors v, w.
 	// Every lattice point is coloured by its coset; the shaded tile (a
-	// fundamental domain) holds exactly one point of each colour, and the number
+	// fundamental domain) owns exactly one point of each colour, and the number
 	// of colours is |det(v w)|. The quotient group is computed by the Smith
-	// normal form.
+	// normal form, and drawn beside the lattice with one dot for each coset.
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
@@ -45,13 +45,13 @@
 		const [c0, c1] = q.coords(p[0], p[1]);
 		return c0 === 0 && c1 === 0;
 	};
-	// lattice points in the half-open tile {s v + t w : 0 ≤ s, t < 1}
+	// lattice points in the half-open tile {a v + b w : 0 ≤ a, b < 1}
 	function inTile(p: V2): boolean {
 		if (!finite) return false;
 		const D = q.det;
-		const s = (p[0] * w[1] - p[1] * w[0]) / D;
-		const t = (v[0] * p[1] - v[1] * p[0]) / D;
-		return s >= -1e-9 && s < 1 - 1e-9 && t >= -1e-9 && t < 1 - 1e-9;
+		const a = (p[0] * w[1] - p[1] * w[0]) / D;
+		const b = (v[0] * p[1] - v[1] * p[0]) / D;
+		return a >= -1e-9 && a < 1 - 1e-9 && b >= -1e-9 && b < 1 - 1e-9;
 	}
 	const X = (p: V2) => p[0] * U;
 	const Y = (p: V2) => -p[1] * U;
@@ -96,6 +96,14 @@
 		if (dragging === 'v') v = p;
 		else w = p;
 	}
+	function onKey(e: KeyboardEvent, name: 'v' | 'w') {
+		const d = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] } as Record<string, V2>)[e.key];
+		if (!d) return;
+		e.preventDefault();
+		moving = name;
+		const p = name === 'v' ? v : w;
+		setTo([p[0] + d[0], p[1] + d[1]]);
+	}
 	function setTo(p: V2) {
 		if (Math.abs(p[0]) > L || Math.abs(p[1]) > L) return;
 		if (moving === 'v') v = [p[0], p[1]];
@@ -116,26 +124,53 @@
 		`\\begin{pmatrix} ${snf.diag[0] ?? 0} & 0 \\\\ 0 & ${snf.diag[1] ?? 0} \\end{pmatrix}`
 	);
 
-	// the collapsed picture: one dot per coset
-	const collapsed = $derived.by(() => {
-		if (!finite) return null;
+	// The two arrows, the longer one first so that the shorter stays visible when they
+	// overlap. The names stand on the outer sides of the arrows, away from each other.
+	const arrows = $derived.by(() => {
+		const side = q.det < 0 ? -1 : 1;
+		const make = (name: 'v' | 'w', P: V2, col: string, mk: string, out: number) => {
+			const len = Math.hypot(X(P), Y(P));
+			const ux = len ? X(P) / len : 0;
+			const uy = len ? Y(P) / len : -1;
+			return { name, P, col, mk, len, tx: ux * (len - 11), ty: uy * (len - 11), lx: X(P) - uy * out * 20 + ux * 5, ly: Y(P) + ux * out * 20 + uy * 5 };
+		};
+		return [make('v', v, '#f2d08f', 'gold', side), make('w', w, '#5fd6cf', 'teal', -side)].sort((a, b) => b.len - a.len);
+	});
+
+	// The quotient, with one dot per coset: a ring when it is cyclic, otherwise a
+	// table; rows that run on for ever end in dots.
+	const quotient = $derived.by(() => {
 		const d0 = q.d[0] || 1;
-		const d1 = q.d[1] || 1;
-		const dots: { x: number; y: number; c: string }[] = [];
-		if (d0 === 1) {
-			const n = d1;
-			const r = n === 1 ? 0 : 34;
-			for (let i = 0; i < n; i++) {
-				const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
-				dots.push({ x: 50 + r * Math.cos(a), y: 50 + r * Math.sin(a), c: N === 1 ? residueColor(0, 3) : residueColor(i * d0, N) });
+		const dots: { x: number; y: number; r: number; c: string; zero: boolean }[] = [];
+		const lines: [number, number, number, number][] = [];
+		const more: [number, number][] = [];
+		if (finite && d0 === 1) {
+			const r = N === 1 ? 0 : 42;
+			const size = Math.min(7, N === 1 ? 7 : (0.42 * 2 * Math.PI * r) / N);
+			for (let i = 0; i < N; i++) {
+				const a = -Math.PI / 2 + (2 * Math.PI * i) / N;
+				dots.push({ x: 90 + r * Math.cos(a), y: 60 + r * Math.sin(a), r: size, c: N === 1 ? residueColor(0, 3) : residueColor(i, N), zero: i === 0 });
 			}
-		} else {
-			const gap = Math.min(20, 84 / Math.max(d0, d1));
-			for (let i = 0; i < d0; i++)
-				for (let j = 0; j < d1; j++)
-					dots.push({ x: 50 + (j - (d1 - 1) / 2) * gap, y: 50 + (i - (d0 - 1) / 2) * gap, c: residueColor(i + d0 * j, N) });
+			return { dots, lines, more, ring: r };
 		}
-		return dots;
+		// rows: the first coordinate; columns: the second
+		const rows = finite || q.rank === 1 ? d0 : 5;
+		const cols = finite ? q.d[1] : 7;
+		const gap = Math.min(rows * cols < 7 ? 40 : 24, 104 / rows, 150 / cols);
+		const r0 = q.rank === 0 ? -2 : 0;
+		const c0 = finite ? 0 : -3;
+		for (let i = 0; i < rows; i++) {
+			const y = 60 + (i - (rows - 1) / 2) * gap;
+			const x0 = 90 - ((cols - 1) / 2) * gap;
+			lines.push([x0, y, 180 - x0, y]);
+			if (!finite) more.push([x0 - 13, y], [193 - x0, y]);
+			for (let j = 0; j < cols; j++) {
+				const c = [r0 + i, c0 + j];
+				const col = finite ? residueColor(c[0] + d0 * c[1], N) : q.rank === 1 ? residueColor(mod(c[1], 6) * d0 + c[0], 6 * d0) : residueColor(mod(c[0] + 3 * c[1], 7), 7);
+				dots.push({ x: x0 + j * gap, y, r: Math.min(6.5, gap * 0.34), c: col, zero: c[0] === 0 && c[1] === 0 });
+			}
+		}
+		return { dots, lines, more, ring: 0 };
 	});
 </script>
 
@@ -152,8 +187,8 @@
 					<line x1={i * U} y1={-G * U - 10} x2={i * U} y2={G * U + 10} stroke="rgba(235,229,213,0.05)" />
 					<line x1={-G * U - 10} y1={i * U} x2={G * U + 10} y2={i * U} stroke="rgba(235,229,213,0.05)" />
 				{/each}
-				{#each tiles as t, i (i)}
-					<polygon points={t.map((p) => `${X(p)},${Y(p)}`).join(' ')} fill="none" stroke="rgba(164,147,255,0.22)" stroke-width="1" />
+				{#each tiles as tile, i (i)}
+					<polygon points={tile.map((p) => `${X(p)},${Y(p)}`).join(' ')} fill="none" stroke="rgba(164,147,255,0.22)" stroke-width="1" />
 				{/each}
 				{#if finite}
 					<polygon
@@ -178,10 +213,10 @@
 				{/if}
 				{#each pts as p (p[0] * 100 + p[1])}
 					{@const h = inH(p)}
-					{@const tile = inTile(p)}
+					{@const owned = inTile(p)}
 					<g class="pt" role="button" tabindex="-1" aria-label="lattice point ({p[0]}, {p[1]})" onclick={() => setTo(p)} onkeydown={() => {}}>
 						<circle cx={X(p)} cy={Y(p)} r="12" fill="transparent" />
-						{#if tile}<circle cx={X(p)} cy={Y(p)} r="9.5" fill="none" stroke="#fbf6e8" stroke-width="1.4" />{/if}
+						{#if owned}<circle cx={X(p)} cy={Y(p)} r="9.5" fill="none" stroke="#fbf6e8" stroke-width="1.4" />{/if}
 						<circle cx={X(p)} cy={Y(p)} r={h ? 6.4 : 4.8} fill={colorOf(p)} stroke={h ? '#fff8e6' : '#0b1020'} stroke-width={h ? 1.4 : 0.8} filter={h ? 'url(#glow)' : undefined} />
 					</g>
 				{/each}
@@ -189,28 +224,29 @@
 			<!-- axes -->
 			<circle cx="0" cy="0" r="2.5" fill="#fbf6e8" />
 			<!-- the two vectors -->
-			{#each [['v', v, '#f2d08f', 'gold'], ['w', w, '#5fd6cf', 'teal']] as [name, vec, col, mk] (name)}
-				{@const P = vec as V2}
-				{#if P[0] !== 0 || P[1] !== 0}
-					<line x1="0" y1="0" x2={X(P)} y2={Y(P)} stroke={col as string} stroke-width="3" marker-end="url(#arrow-{mk})" filter="url(#glow)" />
+			{#each arrows as { name, P, col, mk, len, tx, ty, lx, ly } (name)}
+				{#if len > 0}
+					<line x1="0" y1="0" x2={tx} y2={ty} stroke={col} stroke-width="3" marker-end="url(#arrow-{mk})" filter="url(#glow)" />
 				{/if}
 				<g
 					class="handle"
 					class:active={dragging === name}
 					role="slider"
 					tabindex="0"
-					aria-label="vector {name} = ({P[0]}, {P[1]}); drag to move"
+					aria-label="vector {name} = ({P[0]}, {P[1]}); drag it, or use the arrow keys"
 					aria-valuenow={P[0]}
+					aria-valuetext="({P[0]}, {P[1]})"
 					onpointerdown={(e) => {
-						dragging = name as 'v' | 'w';
-						moving = name as 'v' | 'w';
+						dragging = name;
+						moving = name;
 						e.preventDefault();
 					}}
+					onkeydown={(e) => onKey(e, name)}
 				>
 					<circle cx={X(P)} cy={Y(P)} r="18" fill="transparent" />
-					<circle cx={X(P)} cy={Y(P)} r="9" fill="none" stroke={col as string} stroke-width="2" />
+					<circle cx={X(P)} cy={Y(P)} r="9.5" fill="none" stroke={col} stroke-width="2" />
 				</g>
-				<text x={X(P) + 12} y={Y(P) - 10} class="vlbl" style="fill:{col}">{name}</text>
+				<text x={lx} y={ly + 5} text-anchor="middle" class="vlbl" style="fill:{col}">{name}</text>
 			{/each}
 		</Svg>
 		<div class="tap ui">
@@ -226,10 +262,10 @@
 		</div>
 		<div class="row">
 			{#if finite}
-				Number of cosets (colours) <TeX tex={`= |\\det| = ${N}`} />. The shaded tile contains exactly one point of each
+				Number of cosets (colours) <TeX tex={`= |\\det| = ${N}`} />. The shaded tile owns exactly one point of each
 				colour (ringed).
 			{:else}
-				<TeX tex="\\det = 0" />: the vectors lie on one line, so there are <b>infinitely many</b> cosets (the colours
+				<TeX tex={'\\det = 0'} />: the vectors lie on one line, so there are <b>infinitely many</b> cosets (the colours
 				repeat).
 			{/if}
 		</div>
@@ -239,16 +275,22 @@
 		<div class="row result">
 			<TeX tex={`\\mathbb{Z}^2 / H \\;\\cong\\; ${q.tex}`} />
 		</div>
-		{#if collapsed}
-			<div class="collapse">
-				<svg viewBox="0 0 100 100" width="96" height="96" aria-label="one dot per coset">
-					{#each collapsed as d, i (i)}
-						<circle cx={d.x} cy={d.y} r={collapsed.length > 16 ? 3.6 : 5} fill={d.c} />
-					{/each}
-				</svg>
-				<span class="dim">Collapse each colour to one dot: this is the quotient group.</span>
-			</div>
-		{/if}
+		<div class="collapse">
+			<svg viewBox="0 0 180 120" aria-label="the quotient group, one dot for each coset" role="img">
+				{#if quotient.ring}<circle cx="90" cy="60" r={quotient.ring} fill="none" stroke="rgba(235,229,213,0.16)" stroke-width="1.2" />{/if}
+				{#each quotient.lines as [x1, y1, x2, y2], i (i)}
+					<line {x1} {y1} {x2} {y2} stroke="rgba(235,229,213,0.16)" stroke-width="1.2" />
+				{/each}
+				{#each quotient.more as [x, y], i (i)}
+					<text {x} y={y + 4} text-anchor="middle" class="more">⋯</text>
+				{/each}
+				{#each quotient.dots as d, i (i)}
+					<circle cx={d.x} cy={d.y} r={d.r} fill={d.c} />
+					{#if d.zero}<circle cx={d.x} cy={d.y} r={d.r + 3} fill="none" stroke="#fff8e6" stroke-width="1.4" />{/if}
+				{/each}
+			</svg>
+			<span class="dim">Collapse each colour to one dot: this is the quotient group. The ringed dot is <TeX tex="H" />, its zero.</span>
+		</div>
 		<div class="presets">
 			{#each presets as pr (pr.label)}
 				<button
@@ -270,7 +312,7 @@
 		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
 		gap: 1rem 1.6rem;
 		padding: 1rem 1.3rem 1.2rem;
-		align-items: center;
+		align-items: start;
 	}
 	@media (max-width: 760px) {
 		.lq {
@@ -283,6 +325,7 @@
 		flex-direction: column;
 		gap: 0.5rem;
 		touch-action: pan-y;
+		align-self: center;
 	}
 	.pt {
 		cursor: pointer;
@@ -301,6 +344,9 @@
 		font-weight: 700;
 		font-size: 17px !important;
 		pointer-events: none;
+		paint-order: stroke;
+		stroke: #0b1122;
+		stroke-width: 5px;
 	}
 	.tap {
 		display: flex;
@@ -333,7 +379,15 @@
 	.collapse {
 		display: flex;
 		align-items: center;
-		gap: 0.8rem;
+		gap: 0.9rem;
+	}
+	.collapse svg {
+		width: 11.5rem;
+		flex: none;
+	}
+	.more {
+		fill: var(--ink-faint);
+		font-size: 13px;
 	}
 	.dim {
 		color: var(--ink-faint);
