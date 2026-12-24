@@ -191,7 +191,7 @@
 			<TeX tex={`\\varphi\\colon \\mathbb{Z}/12 \\to \\mathbb{Z}/12, \\qquad \\varphi(x) = ${k}x`} />
 		{:else if isFa()}
 			{#if step === 1}
-				همرنگ یعنی با نگارهٔ یکسان. طلایی هسته است: <TeX tex={`\\ker\\varphi = ${setTeX(ker)}`} />.
+				هم‌رنگ یعنی با نگارهٔ یکسان. طلایی هسته است: <TeX tex={`\\ker\\varphi = ${setTeX(ker)}`} />.
 			{:else if step === 2}
 				تفاوتِ عضوهایی که نگارهٔ یکسان دارند عضوی از هسته است، پس با هم یک هم‌دستهٔ <TeX tex={'x + \\ker\\varphi'} /> می‌سازند.
 				اینجا {num(img.length)} هم‌دسته داریم، هر یک با {num(g)} عضو.

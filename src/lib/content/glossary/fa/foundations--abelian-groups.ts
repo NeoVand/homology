@@ -104,7 +104,7 @@ export const entries: Record<string, GlossaryText> = {
 	'classification-of-abelian-groups': {
 		term: 'رده‌بندی گروه‌های آبلیِ متناهی‌مولد',
 		en: 'Classification of finitely generated abelian groups',
-		def: 'هر گروه آبلیِ متناهی‌مولد به شکل \\(\\Z^r \\oplus \\Z/d_1 \\oplus \\dots \\oplus \\Z/d_k\\) با \\(d_1 \\mid d_2 \\mid \\dots \\mid d_k\\) است و خودِ گروه عددهای \\(r, d_1, \\dots, d_k\\) را تعیین می‌کند. پس هر گروه همولوژیِ یک شکل متناهی فهرستی از عددهاست.'
+		def: 'هر گروه آبلیِ متناهی‌مولد به شکل \\(\\Z^r \\oplus \\Z/d_1 \\oplus \\dots \\oplus \\Z/d_k\\) با \\(d_1 \\mid d_2 \\mid \\dots \\mid d_k\\) است که همگی دست‌کم \\(2\\) هستند، و خودِ گروه عددهای \\(r, d_1, \\dots, d_k\\) را تعیین می‌کند. پس هر گروه همولوژیِ یک شکل متناهی فهرستی از عددهاست.'
 	},
 	'torsion-element': {
 		term: 'عضو تابدار',

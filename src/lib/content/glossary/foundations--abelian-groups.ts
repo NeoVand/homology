@@ -166,7 +166,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'classification-of-abelian-groups',
 		term: 'Classification of finitely generated abelian groups',
-		def: 'Every finitely generated abelian group is \\(\\Z^r \\oplus \\Z/d_1 \\oplus \\dots \\oplus \\Z/d_k\\) with \\(d_1 \\mid d_2 \\mid \\dots \\mid d_k\\), and the numbers \\(r, d_1, \\dots, d_k\\) are determined by the group. So every homology group of a finite shape is a list of numbers.',
+		def: 'Every finitely generated abelian group is \\(\\Z^r \\oplus \\Z/d_1 \\oplus \\dots \\oplus \\Z/d_k\\) with \\(d_1 \\mid d_2 \\mid \\dots \\mid d_k\\), each at least \\(2\\), and the numbers \\(r, d_1, \\dots, d_k\\) are determined by the group. So every homology group of a finite shape is a list of numbers.',
 		chapter,
 		anchor: 'thm-classification',
 		see: ['rank-of-an-abelian-group', 'torsion-subgroup', 'invariant-factors']

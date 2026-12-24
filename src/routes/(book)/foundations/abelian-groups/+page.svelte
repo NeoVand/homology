@@ -121,7 +121,7 @@
 <h2 id="cosets">Shifted copies: cosets</h2>
 
 <p>
-	From now on every group is abelian and written additively, as agreed in <Ref to="foundations/groups" hash="abelian" />.
+	In this chapter every group is abelian and written additively, as announced in <Ref to="foundations/groups" hash="abelian" />.
 	Start with the integers \(\Z\) and the subgroup of multiples of three,
 	\[ 3\Z = \{\dots, -6, -3, 0, 3, 6, 9, \dots\} . \]
 	Now <em>shift</em> it: add \(1\) to every element. You get
@@ -398,8 +398,8 @@
 	\(\R/\Z\) “seven tenths of a turn plus half a turn is a fifth of a turn”. This is why \(\R/\Z\) is called the
 	<dfn>circle group</dfn>. Conrad’s sentence at the top of this chapter uses the same circle with a different
 	circumference, <span class="nw">\(\R/2\pi\Z\):</span> the real numbers with multiples of \(2\pi\) declared zero, which is how angles in
-	radians behave. Gluing the ends of an interval to make a circle is also your first example of building a
-	<em>shape</em> as a quotient — the subject of <Ref to="topology/gluing" />.
+	radians behave. You made the same circle in <Ref to="foundations/equivalence" hash="gluing" />, by gluing the ends of an
+	interval; it is the simplest example of a <em>shape</em> built as a quotient — the subject of <Ref to="topology/gluing" />.
 </p>
 
 <h3 id="lattice-quotients">Collapsing a lattice</h3>
@@ -575,8 +575,8 @@
 
 <p>
 	A direct sum inherits orders in a simple way: the multiple \(k\cdot(g, h)\) is zero exactly when \(kg = 0\) and <span class="nw">\(kh =
-	0\).</span> So the order of \((g, h)\) is the smallest number that is a multiple of both orders: their <dfn>least common
-	multiple</dfn>, <span class="nw">\(\operatorname{lcm}\).</span> For instance in \(\Z/4 \oplus \Z/6\) the element \((1, 1)\) has order
+	0\).</span> So, when \(g\) and \(h\) have finite order, the order of \((g, h)\) is the smallest positive number that is a multiple
+	of both orders: their <dfn>least common multiple</dfn>, <span class="nw">\(\operatorname{lcm}\).</span> For instance in \(\Z/4 \oplus \Z/6\) the element \((1, 1)\) has order
 	<span class="nw">\(\operatorname{lcm}(4, 6) = 12\).</span>
 </p>
 
@@ -607,8 +607,8 @@
 <Proof>
 	<p>
 		The element \((1, 1)\) has order <span class="nw">\(\operatorname{lcm}(m, n)\).</span> If <span class="nw">\(\gcd(m, n) = 1\),</span> then <span class="nw">\(\operatorname{lcm}(m,
-		n) = mn\),</span> the number of elements of the group; so the multiples of \((1, 1)\) are all different and fill the whole
-		group, which is therefore cyclic of order <span class="nw">\(mn\),</span> that is, isomorphic to <span class="nw">\(\Z/mn\).</span>
+		n) = mn\),</span> the number of elements of the group; so the first \(mn\) multiples of \((1, 1)\) are all different and fill the
+		whole group, which is therefore cyclic of order <span class="nw">\(mn\),</span> that is, isomorphic to <span class="nw">\(\Z/mn\).</span>
 	</p>
 	<p>
 		If <span class="nw">\(\gcd(m, n) = d > 1\),</span> then \(L = \operatorname{lcm}(m, n) = mn/d\) is smaller than <span class="nw">\(mn\).</span> Every element
@@ -892,8 +892,9 @@
 <p>
 	<em>Why it is true.</em> Existence is what you just watched: present \(G\) by generators and relations (a finite list
 	suffices, by the fact about subgroups of \(\Z^m\) quoted earlier), and diagonalise the relation matrix. Uniqueness —
-	that two different lists can never give isomorphic groups — needs a separate argument, by counting how many elements
-	of each order the group has; we will not prove it here. You will find the theorem in <Cite
+	that two different lists can never give isomorphic groups — needs a separate argument: counting the
+	elements of each finite order finds the numbers <span class="nw">\(d_i\),</span> and then the number of elements of \(G/2G\) finds
+	<span class="nw">\(r\).</span> We will not carry it out here. You will find the theorem in <Cite
 		k="judson2025"
 		loc="Thm 13.1.10"
 		text
@@ -1121,8 +1122,8 @@
 		\(\dots \to C_2 \xrightarrow{\partial_2} C_1 \xrightarrow{\partial_1} C_0 \to 0\) in which doing two maps in a row
 		always gives zero (“the boundary of a boundary is zero”). So the image of each map lies inside the kernel of the
 		next — the boundaries lie inside the cycles. The homology group \(H_1 = \ker\partial_1 / \im\partial_2\) is exactly
-		the leftover of the last figure: it measures how far the sequence of chains is from being exact, and a hole in the
-		shape is precisely a failure of exactness.
+		the leftover of the last figure: it measures how far the sequence of chains is from being exact at <span class="nw">\(C_1\),</span>
+		and a hole in the shape shows itself as a failure of exactness.
 	</p>
 </KeyIdea>
 
@@ -1137,7 +1138,7 @@
 	{#snippet solution()}
 		<p>
 			There are four: <span class="nw">\(\{0, 4, 8\}\),</span> <span class="nw">\(\{1, 5, 9\}\),</span> <span class="nw">\(\{2, 6, 10\}\),</span> \(\{3, 7, 11\}\) — as Lagrange predicts, <span class="nw">\(12/3
-			= 4\).</span> The coset \(1 + H\) generates the quotient, since \(4 \cdot 1 = 4 \in H\) and no smaller multiple of \(1\)
+			= 4\).</span> The coset \(1 + H\) generates the quotient, since \(4 \cdot 1 = 4 \in H\) and no smaller positive multiple of \(1\)
 			lies in <span class="nw">\(H\);</span> so \((\Z/12)/H\) is cyclic of order four, <span class="nw">\(\cong \Z/4\).</span> (By the First Isomorphism Theorem, this is
 			also because reduction \(\Z/12 \to \Z/4\) is surjective with kernel <span class="nw">\(H\).)</span>
 		</p>
@@ -1294,7 +1295,7 @@
 		<li>
 			The <strong>quotient group</strong> \(G/H\) has the cosets as its elements, each treated as one object, added
 			through representatives — which is well defined. It is \(G\) with \(H\) declared zero: \(\Z/n\Z\) is clock
-			arithmetic, \(\R/\Z\) is a circle, and \(\Z^2/H\) has \(|\det|\) elements.
+			arithmetic, \(\R/\Z\) is a circle, and \(\Z^2/H\) has \(|\det|\) elements when the determinant is not zero.
 		</li>
 		<li>
 			<strong>First Isomorphism Theorem:</strong> <span class="nw">\(G/\ker\varphi \cong \im\varphi\).</span> Collapse what \(\varphi\) cannot see,
