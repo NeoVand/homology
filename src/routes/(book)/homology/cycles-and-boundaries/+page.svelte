@@ -28,6 +28,7 @@
 	import HomologousBand from '$lib/figures/homology/cycles-and-boundaries/HomologousBand.svelte';
 	import SphereVoid from '$lib/figures/homology/cycles-and-boundaries/SphereVoid.svelte';
 	import HoleGallery from '$lib/figures/homology/cycles-and-boundaries/HoleGallery.svelte';
+	import LayFlat from '$lib/figures/homology/cycles-and-boundaries/LayFlat.svelte';
 	import HolesByDimension from '$lib/figures/homology/cycles-and-boundaries/HolesByDimension.svelte';
 </script>
 
@@ -127,7 +128,7 @@
 
 <p>
 	A <dfn>closed walk</dfn> is what you would get by putting a pencil on a vertex, moving along edges, and stopping back where you started — for instance \(a
-	\to b \to c \to a\), which runs around the left triangle. Closed walks are the obvious candidates for “loops”. But a walk carries baggage we do not want:
+	\to b \to c \to a\), which runs around one of the triangles. Closed walks are the obvious candidates for “loops”. But a walk carries baggage we do not want:
 	a starting point, a direction, and the freedom to wander back and forth along the same edge. The walks \(a \to b \to c \to a\) and \(b \to c \to a \to b\)
 	trace exactly the same loop, starting at different places. Allen Hatcher’s textbook describes what happens when you stop caring about where a loop starts:
 	“Thus loops become cycles, without a chosen basepoint.” <Cite k="hatcher2002" loc="p. 99" />
@@ -176,8 +177,8 @@
 <p>
 	A few things you may have discovered. A single edge is not a cycle: it has two loose ends, one at each end. A path \(a \to b \to d\) has loose ends
 	exactly at its two endpoints, \(a\) and \(d\) — the middle vertex \(b\) has degree 2. Close the path up with the edges \(dc\) and \(ca\) and the loose ends
-	vanish. And there are cycles that are not single circles: choose the rim of the left diamond (\(ab, bd, dc, ca\)) and the rim of the right diamond
-	(\(de, eg, gf, fd\)) together. Every vertex has degree 2, except \(d\), which has degree 4 — even, so this “figure eight” passes the test.
+	vanish. And there are cycles that are not single circles: choose the rims of both diamonds (\(ab, bd, dc, ca\) and
+	\(de, eg, gf, fd\)) together. Every vertex has degree 2, except \(d\), which has degree 4 — even, so this “figure eight” passes the test.
 </p>
 
 <Question>
@@ -223,7 +224,7 @@
 
 <Example title="Two triangles make a diamond">
 	<p>
-		In the bow-tie, \(f_1\) is the rim of the left triangle, \(f_1 = \set{ab, bc, ca}\), and \(f_2 = \set{bc, cd, db}\) is the rim of the triangle next to it.
+		In the bow-tie, \(f_1\) is the rim of one triangle, \(f_1 = \set{ab, bc, ca}\), and \(f_2 = \set{bc, cd, db}\) is the rim of the triangle next to it.
 		They share the edge \(bc\). So
 	</p>
 	\[ f_1 + f_2 = \set{ab, ca, cd, db}, \]
@@ -275,7 +276,7 @@
 <p>
 	Notice what the face rims do together with the outer rim: they use every edge exactly twice. An inner edge borders two faces, and an
 	edge on the outside borders one face and the outside. Whether every network has a list of cycles with this property was one of the
-	best-known open problems of graph theory until a few months before this chapter was written.
+	best-known open problems of graph theory for half a century, until the summer of 2026.
 </p>
 
 <Conjecture k="cycle-double-cover">
@@ -400,8 +401,8 @@
 
 <History title="Kirchhoff’s loops" people="kirchhoff">
 	<p>
-		Born in Königsberg, the city of Euler’s bridges, he was still a student there when he announced his laws for the currents in an
-		electrical network. His voltage law gives one equation for every loop of wires — but loops that are sums of other loops give equations that are sums of
+		Gustav Kirchhoff was born in Königsberg, the city of Euler’s bridges, and was still a student there when, in 1845, he announced his laws for
+		the currents in an electrical network. His voltage law gives one equation for every loop of wires — but loops that are sums of other loops give equations that are sums of
 		other equations, and so carry no new information. In 1847 he showed how to choose independent loops, exactly as we did: remove wires until no closed
 		loop is left (what remains is a spanning tree), and let each removed wire close up its own loop <Cite k="kirchhoff1847" />. He never counted trees,
 		although the theorem that counts them is often given his name <Cite k="kirby2016" />. Later, working with Robert Bunsen in Heidelberg, he read the
@@ -462,8 +463,8 @@
 </Figure>
 
 <p>
-	Spend a minute with Figure 3.1.3. The “small loop” runs around one filled triangle: it glows teal — it is the boundary of that triangle. The “tight loop
-	on the left” runs around the empty triangle \(h_1\): no set of filled triangles has it as a rim, so it is a hole. Now switch to filling mode, tap \(h_1\)
+	Spend a minute with Figure 3.1.3. The “small loop” runs around one filled triangle: it glows teal — it is the boundary of that triangle. The “tight loop”
+	runs around the empty triangle \(h_1\): no set of filled triangles has it as a rim, so it is a hole. Now switch to filling mode, tap \(h_1\)
 	to fill it, and look again. Same loop, new verdict: it has become a boundary. <strong>Filling in a triangle kills a hole.</strong> Empty a triangle and you
 	create one.
 </p>
@@ -490,7 +491,7 @@
 <h2 id="homologous">Homologous cycles: the same hole, seen twice</h2>
 
 <p>
-	In Figure 3.1.3, choose the “wider loop on the left”. It also surrounds \(h_1\) — but it encloses three filled triangles as well. Is it a different hole
+	In Figure 3.1.3, choose the “wider loop”. It also surrounds \(h_1\) — but it encloses three filled triangles as well. Is it a different hole
 	from the tight loop, or the same hole seen from further away? Intuition says the same hole. Here is why the mathematics agrees. Add the two loops. Each
 	edge they share cancels, and what is left is exactly the rim of the three filled triangles between them. The two loops <em>together</em> bound a region,
 	even though neither bounds alone.
@@ -597,8 +598,8 @@
 	<TorusLoops />
 	{#snippet caption()}
 		A small loop is the rim of a teal disk; it can shrink away. The meridian, the longitude, and every \((p, q)\) loop (going \(p\) times around the hole and
-		\(q\) times around the tube) bound nothing. Turn on “cut along the loop”: for the small loop the disk lifts off — two pieces — while for the others the
-		torus stays in one piece.
+		\(q\) times around the tube) with \(p\) and \(q\) coprime bound nothing. Turn on “cut along the loop”: for the small loop the disk lifts off — two
+		pieces — while for the others the torus stays in one piece. What happens for \((2, 2)\), and for \((3, 3)\)?
 	{/snippet}
 </Figure>
 
@@ -647,7 +648,7 @@
 <Definition id="def-k-cycle" title="Cycles, boundaries and holes in each dimension">
 	<p>
 		A <dfn>2-cycle</dfn> is a set of triangles in which every edge is a side of an even number of them: no loose edges. A <dfn>2-boundary</dfn> is the
-		outer skin of a set of filled solid tetrahedra. A <dfn>void</dfn>, or 2-dimensional hole, is a 2-cycle that is not a 2-boundary.
+		outer skin of a set of filled solid tetrahedra: the triangles that are faces of an odd number of them. A <dfn>void</dfn>, or 2-dimensional hole, is a 2-cycle that is not a 2-boundary.
 	</p>
 	<p>
 		In general, a <dfn>\(k\)-cycle</dfn> is a collection of \(k\)-dimensional pieces with no loose \((k-1)\)-dimensional pieces, a \(k\)-boundary is the rim of a
@@ -731,6 +732,25 @@
 	is homologous to the sum of the other two, and only two are independent: \(b_1 = 2\). A T-shirt has four openings — neck, waist and two sleeves — and \(b_1 =
 	3\). In general, a sphere with \(k\) disks removed has \(b_1 = k - 1\). Different numbers of holes: Richeson’s justification that a shirt is not a pair of
 	trousers.
+</p>
+
+<p>
+	If “one fewer” still feels like a bookkeeping trick, do it with your hands. Take hold of the waistband, imagine that the cloth stretches as far as you
+	like, and pull it wide until the trousers lie flat on the table. Nothing has been cut and nothing glued. But where is the third opening now?
+</p>
+
+<Figure num="3.1.9" title="Lay it flat" hint="Choose an object · play or drag the slider · drag to rotate">
+	<LayFlat />
+	{#snippet caption()}
+		One rim is pulled wide until the cloth is a flat disk. That rim has become the outer edge of the disk; the other openings are left as the holes in it. So
+		a straw is a disk with one hole, trousers a disk with two and a T-shirt a disk with three.
+	{/snippet}
+</Figure>
+
+<p>
+	The waist was an opening like the others until we decided to stretch it. We could just as well have pulled a cuff wide, and then the waist would be one of
+	the two holes. Which rim plays the outer edge is up to you; that one of them must is not. The relation \(\text{waist} \sim \text{left cuff} +
+	\text{right cuff}\) says the same thing without having to choose.
 </p>
 
 <p>
