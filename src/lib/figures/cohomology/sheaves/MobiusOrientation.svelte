@@ -209,8 +209,10 @@
 					const mid = (P.a + P.b) / 2;
 					const pm = [0, 0, 0];
 					point(kind, mid, 0, pm);
-					const out = new THREE.Vector3(pm[0], 0, pm[2]).normalize().multiplyScalar(0.78);
-					patchLbls[k].position.set(pm[0] + out.x, pm[1] + 0.12, pm[2] + out.z);
+					// on the cylinder the arrows point outwards: the front patch has its name below the rim, clear of them
+					const below = kind === 'cylinder' && k === 0;
+					const out = new THREE.Vector3(pm[0], 0, pm[2]).normalize().multiplyScalar(below ? 0.3 : 0.78);
+					patchLbls[k].position.set(pm[0] + out.x, pm[1] + (below ? -0.95 : 0.12), pm[2] + out.z);
 				});
 				// overlap signs
 				const ov = [120 * deg, 240 * deg, 0];
@@ -296,7 +298,7 @@
 	controls={{ autoRotate: false }}
 	label={t(
 		'A Möbius band (or a cylinder) covered by three overlapping patches. Arrows show a chosen orientation on each patch; signs on the overlaps say whether neighbouring choices agree. A golden arrow is carried around the band.',
-		'یک نوار موبیوس (یا یک استوانه) که با سه وصلهٔ هم‌پوشان پوشانده شده است. پیکان‌ها جهتِ انتخاب‌شده روی هر وصله را نشان می‌دهند و علامت‌های روی هم‌پوشانی‌ها می‌گویند انتخاب‌های همسایه یکی هستند یا نه. یک پیکان طلایی هم دورِ نوار حمل می‌شود.'
+		'یک نوار موبیوس (یا یک استوانه) که با سه وصلهٔ هم‌پوشان پوشانده شده است. پیکان‌ها جهت انتخاب‌شده روی هر وصله را نشان می‌دهند و علامت‌های روی هم‌پوشانی‌ها می‌گویند انتخاب‌های همسایه یکی هستند یا نه. یک پیکان طلایی هم دور نوار حمل می‌شود.'
 	)}
 />
 
@@ -314,13 +316,13 @@
 		{:else}
 			{t(
 				'On the cylinder you can make all three signs +1: the local orientations glue to a global one.',
-				'روی استوانه می‌شود هر سه علامت را مثبت کرد: جهت‌های موضعی به هم می‌چسبند و یک جهتِ سراسری می‌سازند.'
+				'روی استوانه می‌شود هر سه علامت را مثبت کرد: جهت‌های موضعی به هم می‌چسبند و یک جهت سراسری می‌سازند.'
 			)}
 		{/if}
 		{#if kind === 'mobius' && carry > 0.98 && carry < 1.02}
-			<strong class="flip">{t('The carried arrow is back at the start, pointing the other way.', 'پیکانِ طلایی به جای اولش برگشته، ولی وارونه.')}</strong>
+			<strong class="flip">{t('The carried arrow is back at the start, pointing the other way.', 'پیکان طلایی به جای اولش برگشته، ولی وارونه.')}</strong>
 		{:else if kind === 'mobius' && carry > 1.98}
-			<strong class="flip">{t('After a second lap it points the original way again.', 'بعد از دورِ دوم دوباره همان جهتِ اول را دارد.')}</strong>
+			<strong class="flip">{t('After a second lap it points the original way again.', 'بعد از دور دوم دوباره همان جهت اول را دارد.')}</strong>
 		{/if}
 	</div>
 </div>
@@ -334,10 +336,10 @@
 		]}
 		label={t('Surface', 'رویه')}
 	/>
-	<Button onclick={() => flip(0)}>{t('Flip', 'برگرداندنِ')} <bdi>U₁</bdi></Button>
-	<Button onclick={() => flip(1)}>{t('Flip', 'برگرداندنِ')} <bdi>U₂</bdi></Button>
-	<Button onclick={() => flip(2)}>{t('Flip', 'برگرداندنِ')} <bdi>U₃</bdi></Button>
-	<Timeline bind:value={carry} min={0} max={2} duration={8} from={t('start', 'آغاز')} to={t('two laps', 'دو دور')} label={t('Carrying the gold arrow around the band', 'حملِ پیکانِ طلایی به دورِ نوار')} />
+	<Button onclick={() => flip(0)}>{t('Flip', 'برگرداندن')} <bdi>U₁</bdi></Button>
+	<Button onclick={() => flip(1)}>{t('Flip', 'برگرداندن')} <bdi>U₂</bdi></Button>
+	<Button onclick={() => flip(2)}>{t('Flip', 'برگرداندن')} <bdi>U₃</bdi></Button>
+	<Timeline bind:value={carry} min={0} max={2} duration={8} from={t('start', 'آغاز')} to={t('two laps', 'دو دور')} label={t('Carrying the gold arrow around the band', 'حمل پیکان طلایی به دور نوار')} />
 </Controls>
 
 <style>

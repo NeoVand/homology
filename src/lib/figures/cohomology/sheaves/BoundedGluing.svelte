@@ -62,7 +62,7 @@
 		maxHeight={420}
 		label={t(
 			'The line covered by overlapping intervals, with one function on their union. A ceiling and a floor at the same distance from the axis; the parts of the function beyond them are drawn in rose.',
-			'خط راست با بازه‌هایی پوشانده شده که هم‌پوشانی دارند، و یک تابع روی اجتماعشان. سقف و کفی به یک فاصله از محور کشیده شده و بخش‌هایی از تابع که از آن‌ها بیرون می‌زند به رنگ سرخابی است.'
+			'خط راست با بازه‌هایی پوشانده شده که هم‌پوشانی دارند، و یک تابع روی اجتماعشان. سقف و کفی به یک فاصله از محور کشیده شده و بخش‌هایی از تابع که از آن‌ها بیرون می‌زند به رنگ صورتی است.'
 		)}
 	>
 		<defs>
@@ -136,7 +136,7 @@
 				x={sx(-XMAX) + 16}
 				y={top}
 				r={9}
-				label={t('height of the ceiling', 'ارتفاعِ سقف')}
+				label={t('height of the ceiling', 'ارتفاع سقف')}
 				valuetext={num(ceiling.toFixed(1))}
 				ondrag={(p) => setCeiling(uy(p[1]))}
 				onkey={(dx, dy) => setCeiling(ceiling + (dx - dy) * 0.1)}
@@ -154,7 +154,7 @@
 				{isolateMath(
 					t(
 						'Each piece of x ↦ x fits into a box of its own (the outlined boxes), so each piece is bounded.',
-						'هر تکه از x ↦ x در کادرِ خودش جا می‌شود (کادرهای خط‌کشیده)، پس هر تکه کران‌دار است.'
+						'هر تکه از x ↦ x در کادر خودش جا می‌شود (کادرهای خط‌کشیده)، پس هر تکه کران‌دار است.'
 					)
 				)}
 			</p>
@@ -162,12 +162,12 @@
 				{#if broken.length}
 					{t(
 						`But ${broken.length} of the ${pieces.length} pieces drawn break through your ceiling. Raise it over all of them, then add more pieces: no ceiling holds for good.`,
-						`ولی از ${num(pieces.length)} تکهٔ رسم‌شده، ${num(broken.length)} تکه از سقفِ شما بیرون زده است. سقف را از همه بالاتر ببرید و بعد باز تکه اضافه کنید: هیچ سقفی تا آخر دوام نمی‌آورد.`
+						`ولی از ${num(pieces.length)} تکهٔ رسم‌شده، ${num(broken.length)} تکه از سقف شما بیرون زده است. سقف را از همه بالاتر ببرید و بعد باز تکه اضافه کنید: هیچ سقفی تا آخر دوام نمی‌آورد.`
 					)}
 				{:else}
 					{t(
 						'Your ceiling holds for the pieces drawn so far. Add more pieces on each side, and it will be broken.',
-						'سقفِ شما برای تکه‌هایی که تا اینجا رسم شده کافی است. از دو طرف تکه‌های بیشتری اضافه کنید تا شکسته شود.'
+						'سقف شما برای تکه‌هایی که تا اینجا رسم شده کافی است. از دو طرف تکه‌های بیشتری اضافه کنید تا شکسته شود.'
 					)}
 				{/if}
 			</p>
@@ -194,7 +194,7 @@
 			bind:value={mode}
 			options={[
 				{ value: 'bounded', label: t('Bounded', 'کران‌دار') },
-				{ value: 'one', label: t('Bounded by 1', 'کران‌دار به ۱') }
+				{ value: 'one', label: t('Bounded by 1', 'با کران ثابت ۱') }
 			]}
 			label={t('Property', 'ویژگی')}
 		/>

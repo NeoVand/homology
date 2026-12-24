@@ -127,7 +127,7 @@
 		{#if narrow}
 			<text x={L.W - 6} y={Y[1] + 14} class="word halo" text-anchor="end" style:font-size="{L.word}px">{t('one step', 'یک‌باره')}</text>
 		{:else}
-			<text x={L.W - 84} y={Y[1] - 24} class="word" text-anchor="start" style:font-size="{L.word}px">{t('in one step', 'یک‌باره')}</text>
+			<text x={L.W - 79} y={Y[1] - 24} class="word" text-anchor="start" style:font-size="{L.word}px">{t('in one step', 'یک‌باره')}</text>
 		{/if}
 
 		<!-- U is fixed; the ends of V and W can be dragged -->
@@ -140,7 +140,7 @@
 				y={Y[1]}
 				r={8}
 				color="var(--blue)"
-				label={j === 0 ? t('left end of V', 'سرِ چپِ V') : t('right end of V', 'سرِ راستِ V')}
+				label={j === 0 ? t('left end of V', 'سرِ چپ V') : t('right end of V', 'سرِ راست V')}
 				valuetext={v[j].toFixed(1)}
 				ondrag={(p) => setV(j, ux(p[0]))}
 				onkey={(dx) => setV(j, v[j] + (6 * dx) / px)}
@@ -152,7 +152,7 @@
 				y={Y[2]}
 				r={8}
 				color="var(--teal)"
-				label={j === 0 ? t('left end of W', 'سرِ چپِ W') : t('right end of W', 'سرِ راستِ W')}
+				label={j === 0 ? t('left end of W', 'سرِ چپ W') : t('right end of W', 'سرِ راست W')}
 				valuetext={w[j].toFixed(1)}
 				ondrag={(p) => setW(j, ux(p[0]))}
 				onkey={(dx) => setW(j, w[j] + (6 * dx) / px)}

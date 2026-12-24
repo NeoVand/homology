@@ -109,7 +109,7 @@
 					S.root.visible = on;
 					S.dirs.forEach((d, i) => {
 						S.pieces[i].position.copy(d).multiplyScalar(apart * FAR[k]);
-						S.names[i].position.copy(d).multiplyScalar((apart * FAR[k] + R + 0.26) * S.root.scale.x);
+						S.names[i].position.copy(d).multiplyScalar((apart * FAR[k] + R + (d.y < -0.9 ? 0.44 : 0.26)) * S.root.scale.x);
 						S.names[i].show(on);
 					});
 					S.nerve.visible = apart > 0.12;
@@ -142,7 +142,7 @@
 	controls={{ autoRotate: false }}
 	label={t(
 		'A sphere covered by overlapping pieces that can be pulled apart, with the nerve of the cover between them: two caps give a segment, four enlarged faces of a tetrahedron give a hollow tetrahedron.',
-		'کره‌ای با تکه‌هایی پوشانده شده که هم‌پوشانی دارند و می‌شود از هم دورشان کرد؛ عصبِ پوشش میان آن‌هاست: دو کلاهک یک پاره‌خط می‌دهند و چهار وجهِ بزرگ‌شدهٔ یک چهاروجهی، یک چهاروجهیِ توخالی.'
+		'کره‌ای با تکه‌هایی پوشانده شده که هم‌پوشانی دارند و می‌شود از هم دورشان کرد؛ عصب پوشش میان آن‌هاست: دو کلاهک یک پاره‌خط می‌دهند و چهار وجه بزرگ‌شدهٔ یک چهاروجهی، یک چهاروجهی توخالی.'
 	)}
 />
 
@@ -157,7 +157,7 @@
 		<p>
 			{t(
 				'The one overlap is a band round the equator, and the rose loop in it cannot be shrunk to a point: the cover is not good.',
-				'تنها هم‌پوشانی، نواری دور استواست و طوقهٔ سرخابیِ درونش به یک نقطه جمع نمی‌شود: پوشش خوب نیست.'
+				'تنها هم‌پوشانی، نواری دور استواست و طوقهٔ صورتی درونش به یک نقطه جمع نمی‌شود: پوشش خوب نیست.'
 			)}
 		</p>
 	{:else}
@@ -185,7 +185,7 @@
 		]}
 		label={t('Cover', 'پوشش')}
 	/>
-	<Timeline bind:value={apart} duration={1.6} from={t('together', 'کنار هم')} to={t('apart', 'جدا از هم')} label={t('Pulling the pieces apart', 'دور کردنِ تکه‌ها از هم')} />
+	<Timeline bind:value={apart} duration={1.6} from={t('together', 'کنار هم')} to={t('apart', 'جدا از هم')} label={t('Pulling the pieces apart', 'دور کردن تکه‌ها از هم')} />
 </Controls>
 
 <style>

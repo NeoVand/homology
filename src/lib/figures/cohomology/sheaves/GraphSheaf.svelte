@@ -117,7 +117,7 @@
 <div class="wrap" bind:clientWidth={width}>
 	<Svg viewBox={narrow ? '0 0 640 404' : '0 0 640 360'} maxHeight={400} label={t(
 		'Four currencies joined by exchange rates. Each node holds the price of a coffee in its currency; each edge checks whether the two prices agree after conversion.',
-		'چهار ارز که با نرخ‌های تبدیل به هم وصل شده‌اند. هر رأس قیمتِ یک قهوه را به ارزِ خودش نگه می‌دارد و هر یال وارسی می‌کند که دو قیمت بعد از تبدیل با هم بخوانند.'
+		'چهار ارز که با نرخ‌های تبدیل به هم وصل شده‌اند. هر رأس قیمت یک قهوه را به ارز خودش نگه می‌دارد و هر یال وارسی می‌کند که دو قیمت بعد از تبدیل با هم بخوانند.'
 	)}>
 		<!-- edges -->
 		{#each edgeList as [u, v], i (i)}
@@ -146,7 +146,7 @@
 			text-anchor="middle"
 			class="sect"
 			style:font-size={fs(narrow ? 23 : 15)}
-			style:fill={isSection ? 'var(--green)' : 'var(--rose)'}>{isSection ? t('a global section', 'یک مقطعِ سراسری') : t('not a global section', 'مقطعِ سراسری نیست')}</text
+			style:fill={isSection ? 'var(--green)' : 'var(--rose)'}>{isSection ? t('a global section', 'یک مقطع سراسری') : t('not a global section', 'مقطع سراسری نیست')}</text
 		>
 	</Svg>
 
@@ -155,26 +155,26 @@
 			{#each names as n, i (n)}
 				<div class="st">
 					<span class="nm">{n}</span>
-					<button aria-label={t(`lower the ${n} price`, `کم‌کردنِ قیمتِ ${n}`)} onclick={() => nudge(i, -0.1)}><Icon icon={MinusIcon} size={14} stroke={1.8} /></button>
+					<button aria-label={t(`lower the ${n} price`, `کم‌کردن قیمت ${n}`)} onclick={() => nudge(i, -0.1)}><Icon icon={MinusIcon} size={14} stroke={1.8} /></button>
 					<span class="pv nums">{money(prices[i])}</span>
-					<button aria-label={t(`raise the ${n} price`, `زیادکردنِ قیمتِ ${n}`)} onclick={() => nudge(i, 0.1)}><Icon icon={PlusIcon} size={14} stroke={1.8} /></button>
+					<button aria-label={t(`raise the ${n} price`, `زیادکردن قیمت ${n}`)} onclick={() => nudge(i, 0.1)}><Icon icon={PlusIcon} size={14} stroke={1.8} /></button>
 				</div>
 			{/each}
 		</div>
 		<div class="facts">
-			<span>{t('Around the triangle:', 'دورِ مثلث:')} <TeX tex={`1.10 \\times 0.80 \\div ${rates[2].toFixed(2)} = ${loop.toFixed(3)}`} /></span>
-			<span><TeX tex={`\\dim H^0 = ${dims.h0}`} /> <span class="dim">{t('(consistent price lists)', '(فهرست‌های سازگارِ قیمت)')}</span></span>
+			<span>{t('Around the triangle:', 'دور مثلث:')} <TeX tex={`1.10 \\times 0.80 \\div ${rates[2].toFixed(2)} = ${loop.toFixed(3)}`} /></span>
+			<span><TeX tex={`\\dim H^0 = ${dims.h0}`} /> <span class="dim">{t('(consistent price lists)', '(فهرست‌های سازگار قیمت)')}</span></span>
 			<span><TeX tex={`\\dim H^1 = ${dims.h1}`} /></span>
 		</div>
 		<div class="verdict" class:ok={dims.h0 > 0}>
 			{#if dims.h0 > 0}
 				{t(
 					'The rates are consistent around the loop, so consistent price lists exist: pick the euro price and every other price is forced.',
-					'نرخ‌ها دورِ حلقه با هم سازگارند، پس فهرستِ سازگارِ قیمت وجود دارد: قیمتِ یورو را که انتخاب کنید، بقیهٔ قیمت‌ها ناچار تعیین می‌شوند.'
+					'نرخ‌ها دور حلقه با هم سازگارند، پس فهرست سازگار قیمت وجود دارد: قیمت یورو را که انتخاب کنید، بقیهٔ قیمت‌ها ناچار تعیین می‌شوند.'
 				)}
 			{:else if isFa()}
-				آربیتراژ: تبدیلِ پول در یک دورِ کاملِ مثلث، آن را <TeX tex={loop.toFixed(3)} /> برابر می‌کند. در این حالت تنها فهرستی که همه‌جا با خودش
-				می‌خواند فهرستِ صفر است. بگذارید قیمت‌ها آرام بگیرند و ببینید چطور ته می‌کشند.
+				آربیتراژ: تبدیل پول در یک دور کامل مثلث، آن را <TeX tex={loop.toFixed(3)} /> برابر می‌کند. در این حالت تنها فهرستی که همه‌جا با خودش
+				می‌خواند فهرست صفر است. بگذارید قیمت‌ها آرام بگیرند و ببینید چطور ته می‌کشند.
 			{:else}
 				Arbitrage: converting around the triangle multiplies money by <TeX tex={loop.toFixed(3)} />. Then the only price list that agrees
 				everywhere is the zero list. Let the prices settle and watch them drain away.
@@ -191,8 +191,8 @@
 			]}
 			label={t('Exchange rates', 'نرخ‌های تبدیل')}
 		/>
-		<Button icon={running ? PauseIcon : PlayIcon} onclick={settle} active={running}>{running ? t('Stop', 'ایست') : t('Let prices settle', 'آرام‌گرفتنِ قیمت‌ها')}</Button>
-		<Button icon={ShuffleIcon} onclick={scramble}>{t('Scramble prices', 'به‌هم‌ریختنِ قیمت‌ها')}</Button>
+		<Button icon={running ? PauseIcon : PlayIcon} onclick={settle} active={running}>{running ? t('Stop', 'ایست') : t('Let prices settle', 'آرام‌گرفتن قیمت‌ها')}</Button>
+		<Button icon={ShuffleIcon} onclick={scramble}>{t('Scramble prices', 'به‌هم‌ریختن قیمت‌ها')}</Button>
 	</Controls>
 </div>
 
@@ -262,7 +262,7 @@
 	.steps {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.5rem 1.2rem;
+		gap: 0.5rem 1.5rem;
 	}
 	.st {
 		direction: ltr;
@@ -281,6 +281,7 @@
 		color: var(--gold-bright);
 		font-weight: 600;
 		min-width: 2rem;
+		text-align: right;
 	}
 	.st button {
 		display: inline-grid;

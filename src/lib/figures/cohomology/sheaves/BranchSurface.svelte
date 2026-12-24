@@ -161,7 +161,7 @@
 				setRange(baseTrail, th / (2 * TAU), 6);
 				const lap = th < TAU - 1e-6 ? 1 : 2;
 				lblSheet.position.set(lift.position.x * 1.16, y - 0.34, lift.position.z * 1.16);
-				lblSheet.set(mode === 'sqrt' ? t(`sheet ${lap}`, `برگِ ${num(lap)}`) : t(`turn ${lap}`, `دورِ ${num(lap)}`));
+				lblSheet.set(mode === 'sqrt' ? t(`sheet ${lap}`, `برگ ${num(lap)}`) : t(`turn ${lap}`, `دور ${num(lap)}`));
 				invalidate();
 			}
 		};
@@ -261,11 +261,11 @@
 	<Scene3D
 		{setup}
 		height={460}
-		camera={{ position: [4.9, 2.9, 5.5], target: [0, -0.55, 0], fov: 38 }}
+		camera={{ position: [5.2, 2.95, 5.84], target: [0, -0.72, 0], fov: 38 }}
 		controls={{ autoRotate: false }}
 		label={t(
 			'A point walks around the origin of the plane; it can be dragged by hand. Above it, the value of the square root (two crossing sheets) or of the logarithm (a spiral ramp) is followed continuously; after one full turn the point is back where it started but its value is not.',
-			'نقطه‌ای دورِ مبدأِ صفحه راه می‌رود و می‌شود آن را با دست کشید. بالای آن، مقدارِ ریشهٔ دوم (دو برگ که از هم می‌گذرند) یا لگاریتم (یک سطحِ مارپیچ) پیوسته دنبال می‌شود؛ بعد از یک دورِ کامل، نقطه به جای اولش برگشته ولی مقدارش نه.'
+			'نقطه‌ای دور مبدأ صفحه راه می‌رود و می‌شود آن را با دست کشید. بالای آن، مقدار ریشهٔ دوم (دو برگ که از هم می‌گذرند) یا لگاریتم (یک سطح مارپیچ) پیوسته دنبال می‌شود؛ بعد از یک دور کامل، نقطه به جای اولش برگشته ولی مقدارش نه.'
 		)}
 	/>
 	<div
@@ -307,27 +307,27 @@
 				</marker>
 			</defs>
 		</svg>
-		<span class="cap">{mode === 'sqrt' ? t('the value', 'مقدارِ') : t('the angle', 'زاویهٔ')} <TeX tex={mode === 'sqrt' ? '\\sqrt z' : '\\theta'} /></span>
+		<span class="cap">{mode === 'sqrt' ? t('the value', 'مقدار') : t('the angle', 'زاویهٔ')} <TeX tex={mode === 'sqrt' ? '\\sqrt z' : '\\theta'} /></span>
 	</div>
 	<div class="nums-col">
 		<div>
 			<span class="k">{t('walked', 'پیموده‌شده')}</span> <span class="nums v">{t(`${deg}°`, `${num(deg)} درجه`)}</span>
-			{#if deg >= 360}<span class="past">{t('past one full turn', 'بیش از یک دورِ کامل')}</span>{/if}
+			{#if deg >= 360}<span class="past">{deg === 360 ? t('one full turn', 'یک دور کامل') : deg === 720 ? t('two full turns', 'دو دور کامل') : t('past one full turn', 'بیش از یک دور کامل')}</span>{/if}
 		</div>
 		{#if mode === 'sqrt'}
 			<div>
 				<span class="k">{t('value', 'مقدار')}</span>
-				<TeX tex={`\\sqrt{z} = ${tx(sq[0])} ${sq[1] < 0 ? '-' : '+'} ${tx(Math.abs(sq[1]))}\\,i`} />
+				<TeX tex={`\\sqrt{z} = ${tx(sq[0])} ${sq[1] < -0.005 ? '-' : '+'} ${tx(Math.abs(sq[1]))}\\,i`} />
 			</div>
 			<div class="note">
 				{#if deg < 355}
 					{t('Back at the start after 360°, the arrow will have turned only half a turn.', 'وقتی بعد از ۳۶۰ درجه به آغاز برگردید، پیکان فقط نیم دور چرخیده است.')}
 				{:else if deg < 365}
-					{t('Back where we started, but the value is now the negative of the starting value.', 'به جای اول برگشته‌ایم، ولی مقدار حالا قرینهٔ مقدارِ آغازی است.')}
+					{t('Back where we started, but the value is now the negative of the starting value.', 'به جای اول برگشته‌ایم، ولی مقدار حالا قرینهٔ مقدار آغازی است.')}
 				{:else if deg < 715}
-					{t('On the second sheet. One more turn will bring the original value back.', 'روی برگِ دوم هستیم. یک دورِ دیگر مقدارِ اول را برمی‌گرداند.')}
+					{t('On the second sheet. One more turn will bring the original value back.', 'روی برگ دوم هستیم. یک دور دیگر مقدار اول را برمی‌گرداند.')}
 				{:else}
-					{t('Two full turns: the original square root again.', 'دو دورِ کامل: دوباره همان ریشهٔ اول.')}
+					{t('Two full turns: the original square root again.', 'دو دور کامل: دوباره همان ریشهٔ اول.')}
 				{/if}
 			</div>
 		{:else}
@@ -337,7 +337,7 @@
 			</div>
 			<div class="note">
 				{#if isFa()}
-					هر دورِ کامل <TeX tex={'2\\pi i'} /> به لگاریتم اضافه می‌کند: این سطحِ مارپیچ هرگز بسته نمی‌شود.
+					هر دور کامل <TeX tex={'2\\pi i'} /> به لگاریتم اضافه می‌کند: این سطح مارپیچ هرگز بسته نمی‌شود.
 				{:else}
 					Every full turn adds <TeX tex={'2\\pi i'} /> to the logarithm: the ramp never closes up.
 				{/if}
@@ -350,12 +350,12 @@
 	<Segmented
 		bind:value={mode}
 		options={[
-			{ value: 'sqrt', label: '√z' },
+			{ value: 'sqrt', label: t('√z', '\u2066√z\u2069') },
 			{ value: 'log', label: 'log z' }
 		]}
 		label={t('Function', 'تابع')}
 	/>
-	<Timeline bind:value={angle} min={0} max={2 * TAU} duration={10} from={t('start', 'آغاز')} to={t('two turns', 'دو دور')} label={t('Walking twice around 0', 'دو بار گشتن به دورِ ۰')} />
+	<Timeline bind:value={angle} min={0} max={2 * TAU} duration={10} from={t('start', 'آغاز')} to={t('two turns', 'دو دور')} label={t('Walking twice around 0', 'دو بار گشتن به دور ۰')} />
 </Controls>
 
 <style>

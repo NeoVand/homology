@@ -40,7 +40,14 @@
 		// frame. The eye must not move (the illusion only works from that one point), so this
 		// changes the lens, not the camera's position.
 		const baseFov = camera.fov;
-		const designAspect = 1.6;
+		const designAspect = 1.12;
+		// the view from the side is wider: there the camera is free, and steps back for the rest
+		const sideAspect = 1.6;
+		const stepBack = () => {
+			const r = container.getBoundingClientRect();
+			const a = r.width && r.height ? r.width / r.height : sideAspect;
+			return Math.max(1, sideAspect / a) / Math.max(1, designAspect / a);
+		};
 		const fitLens = () => {
 			const r = container.getBoundingClientRect();
 			if (!r.width || !r.height) return;
@@ -137,11 +144,11 @@
 		};
 		const eyeLbl = label(toV(towardsEye).addScaledVector(upward, 0.8), t('towards the eye', 'به سوی چشم'), { className: 'rose small' });
 		const names = [
-			label(beside([N, 0.5, 0.5], [0.5, 0.5, 0.5], -1.9), t('beam A', 'تیرِ A'), { className: 'small' }),
-			label(beside([N + 0.5, 0.5, 0.5], [N + 0.5, N + 0.5, 0.5], 1.9), t('beam B', 'تیرِ B'), { className: 'small' }),
-			label(beside([N + 0.5, N + 0.5, 0.5], [N + 0.5, N + 0.5, N + 0.5], 1.9), t('beam C', 'تیرِ C'), { className: 'small' })
+			label(beside([N, 0.5, 0.5], [0.5, 0.5, 0.5], -1.9), t('beam A', 'تیر A'), { className: 'small' }),
+			label(beside([N + 0.5, 0.5, 0.5], [N + 0.5, N + 0.5, 0.5], 1.9), t('beam B', 'تیر B'), { className: 'small' }),
+			label(beside([N + 0.5, N + 0.5, 0.5], [N + 0.5, N + 0.5, N + 0.5], 1.9), t('beam C', 'تیر C'), { className: 'small' })
 		];
-		const gl = label(beside(shrink([N, 0.5, 0.5]), shrink([0.5, 0.5, 0.5]), 1.5), t('U<sub>3</sub>’s beam A', 'تیرِ A از دیدِ U<sub>3</sub>'), { className: 'gold small' });
+		const gl = label(toV(shrink([N + 0.5, 0.5, 0.5])).addScaledVector(upward, -1.3), t('U<sub>3</sub>’s beam A', 'تیر A از دیدِ U<sub>3</sub>'), { className: 'gold small' });
 		// labels only make sense once you have moved away from the eye
 		const eyeV = new THREE.Vector3(...eyeScene);
 		const syncLabels = () => {
@@ -171,7 +178,7 @@
 			});
 		};
 		const home = () => fly(new THREE.Vector3(...eyeScene), new THREE.Vector3(...tgt));
-		const aside = () => fly(sideTarget.clone().addScaledVector(sideDir, 58), sideTarget);
+		const aside = () => fly(sideTarget.clone().addScaledVector(sideDir, 58 * stepBack()), sideTarget);
 		api = {
 			home,
 			aside,
@@ -204,14 +211,14 @@
 	controls={{ autoRotate: false, zoom: true, minDistance: 8, maxDistance: 95 }}
 	label={t(
 		'Three straight beams forming an open chain. Seen from one particular point, the eye, the end of the last beam lies exactly in front of the start of the first, and the chain looks like a closed impossible triangle.',
-		'سه تیرِ راست که زنجیره‌ای باز ساخته‌اند. از یک نقطهٔ خاص، یعنی چشم، سرِ تیرِ آخر درست جلوی سرِ تیرِ اول می‌افتد و زنجیره مثل یک مثلثِ بستهٔ ناممکن دیده می‌شود.'
+		'سه تیر راست که زنجیره‌ای باز ساخته‌اند. از یک نقطهٔ خاص، یعنی چشم، سرِ تیر آخر درست جلوی سرِ تیر اول می‌افتد و زنجیره مثل یک مثلث بستهٔ ناممکن دیده می‌شود.'
 	)}
 />
 
 <Controls>
 	<Button onclick={() => api?.aside()}>{t('Step aside', 'یک قدم کنار')}</Button>
 	<Button onclick={() => api?.home()}>{t('Back to the eye', 'برگشت به چشم')}</Button>
-	<Toggle bind:checked={showGhost} label={t('Show U₃’s version of beam A', 'نمایشِ تیرِ A از دیدِ U₃')} />
+	<Toggle bind:checked={showGhost} label={t('Show U₃’s version of beam A', 'نمایش تیر A از دیدِ U₃')} />
 	<span class="mu" dir="ltr"><TeX tex={`\\mu \\approx ${mu.toFixed(3)}`} /></span>
 </Controls>
 

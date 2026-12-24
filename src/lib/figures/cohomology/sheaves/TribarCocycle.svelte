@@ -148,7 +148,7 @@
 		maxHeight={514}
 		label={t(
 			'The Penrose impossible triangle drawn as three overlapping pieces, each a genuine three-dimensional corner. The pieces can be pulled apart.',
-			'مثلثِ ناممکنِ پنروز، ساخته از سه تکهٔ هم‌پوشان که هر کدام یک گوشهٔ واقعیِ سه‌بعدی است. تکه‌ها را می‌شود از هم دور کرد.'
+			'مثلث ناممکن پنروز، ساخته از سه تکهٔ هم‌پوشان که هر کدام یک گوشهٔ واقعی سه‌بعدی است. تکه‌ها را می‌شود از هم دور کرد.'
 		)}
 	>
 		<defs>
@@ -204,7 +204,7 @@
 		<p class="head">
 			{t(
 				'How far from the eye each piece puts the stretch of beam that it shares with its neighbour:',
-				'هر تکه بخشِ مشترک با همسایه‌اش را چقدر دور از چشم می‌بیند:'
+				'هر تکه بخش مشترک با همسایه‌اش را چقدر دور از چشم می‌بیند:'
 			)}
 		</p>
 		<div class="rows">
@@ -228,20 +228,20 @@
 		</div>
 		<div class="product">
 			<TeX tex={`d_{12}\\,d_{23}\\,d_{31} = ${f3(d.product)} \\neq 1`} />
-			<span class="note">{t('No rescaling of the pieces can change this product.', 'هیچ تغییرِ مقیاسی این حاصل‌ضرب را عوض نمی‌کند.')}</span>
+			<span class="note">{t('No rescaling of the pieces can change this product.', 'هیچ تغییر مقیاسی این حاصل‌ضرب را عوض نمی‌کند.')}</span>
 		</div>
 	</div>
 
 	<Controls>
-		<Timeline bind:value={explode} duration={1.2} from={t('together', 'کنار هم')} to={t('apart', 'جدا از هم')} label={t('Pulling the pieces apart', 'دور کردنِ تکه‌ها از هم')} />
+		<Timeline bind:value={explode} duration={1.2} from={t('together', 'کنار هم')} to={t('apart', 'جدا از هم')} label={t('Pulling the pieces apart', 'دور کردن تکه‌ها از هم')} />
 		<Button onclick={matchTwo}>{t('Agree on two overlaps', 'توافق روی دو هم‌پوشانی')}</Button>
-		<Button onclick={spread}>{t('Spread the blame', 'تقسیمِ اختلاف')}</Button>
+		<Button onclick={spread}>{t('Spread the blame', 'تقسیم اختلاف')}</Button>
 	</Controls>
 	<Controls>
 		<span class="lead">{t('Rescale a piece about the eye: its drawing does not change', 'تکه‌ای را نسبت به چشم بزرگ یا کوچک کنید: نقاشی‌اش عوض نمی‌شود')}</span>
-		<Slider bind:value={l1} min={-1} max={1} step={0.01} label={t('Rescale U₁ about the eye', 'تغییرِ مقیاسِ U₁ نسبت به چشم')} labelSnippet={u1} format={(v) => `×${(2 ** v).toFixed(2)}`} />
-		<Slider bind:value={l2} min={-1} max={1} step={0.01} label={t('Rescale U₂ about the eye', 'تغییرِ مقیاسِ U₂ نسبت به چشم')} labelSnippet={u2} format={(v) => `×${(2 ** v).toFixed(2)}`} />
-		<Slider bind:value={l3} min={-1} max={1} step={0.01} label={t('Rescale U₃ about the eye', 'تغییرِ مقیاسِ U₃ نسبت به چشم')} labelSnippet={u3} format={(v) => `×${(2 ** v).toFixed(2)}`} />
+		<Slider bind:value={l1} min={-1} max={1} step={0.01} label={t('Rescale U₁ about the eye', 'تغییر مقیاس U₁ نسبت به چشم')} labelSnippet={u1} format={(v) => `×${(2 ** v).toFixed(2)}`} />
+		<Slider bind:value={l2} min={-1} max={1} step={0.01} label={t('Rescale U₂ about the eye', 'تغییر مقیاس U₂ نسبت به چشم')} labelSnippet={u2} format={(v) => `×${(2 ** v).toFixed(2)}`} />
+		<Slider bind:value={l3} min={-1} max={1} step={0.01} label={t('Rescale U₃ about the eye', 'تغییر مقیاس U₃ نسبت به چشم')} labelSnippet={u3} format={(v) => `×${(2 ** v).toFixed(2)}`} />
 	</Controls>
 </div>
 
