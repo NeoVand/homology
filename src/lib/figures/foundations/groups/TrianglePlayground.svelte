@@ -285,8 +285,8 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
 		gap: 1.2rem 1.6rem;
-		padding: 1rem 1.3rem 1.2rem;
-		align-items: start;
+		padding: 1rem 1.3rem 0.9rem;
+		align-items: center;
 	}
 	@container figure (max-width: 46rem) {
 		.tp {
@@ -433,10 +433,10 @@
 	}
 	.tfoot {
 		display: flex;
-		justify-content: space-between;
+		justify-content: center;
 		align-items: center;
 		flex-wrap: wrap;
-		gap: 0.3rem 0.8rem;
+		gap: 0 0.8rem;
 		font-size: 0.76rem;
 		color: var(--ink-dim);
 		max-width: 22rem;
@@ -449,19 +449,9 @@
 	.btns {
 		display: inline-flex;
 		gap: 0.2rem;
-		margin-inline-end: -0.8rem;
-	}
-	@container figure (max-width: 26rem) {
-		/* the count and the two buttons take a line each: centre both */
-		.tfoot {
-			justify-content: center;
-		}
-		.btns {
-			margin-inline-end: 0;
-		}
 	}
 	.news {
-		min-height: 3.2rem;
+		min-height: 2.6rem;
 		font-size: 0.84rem;
 		line-height: 1.5;
 		text-align: center;

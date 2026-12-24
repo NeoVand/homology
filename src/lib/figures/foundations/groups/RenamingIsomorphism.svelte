@@ -46,8 +46,10 @@
 						<circle cx="-58" cy="-30" r="5" fill="#f2d08f" />
 						<line x1="-74" y1="0" x2="74" y2="0" stroke="#f28db6" stroke-dasharray="4 4" stroke-width="1.3" />
 						<line x1="0" y1="-46" x2="0" y2="46" stroke="#a493ff" stroke-dasharray="4 4" stroke-width="1.3" />
+						<path d="M 20 -9 A 22 22 0 1 0 -20 9" fill="none" stroke="#f2d08f" stroke-width="1.5" marker-end="url(#arrow-gold)" />
 						<text x="68" y="-6" class="t">h</text>
 						<text x="6" y="-48" class="t">v</text>
+						<text x="-32" y="-12" class="t">t</text>
 					{/if}
 				</Svg>
 			</div>
@@ -214,7 +216,7 @@
 		position: absolute;
 		right: 3px;
 		bottom: 1px;
-		font-size: 0.6rem;
+		font-size: 0.68rem;
 		color: var(--ink-dim);
 		font-weight: 500;
 	}

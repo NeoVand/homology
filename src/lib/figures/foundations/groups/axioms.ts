@@ -105,7 +105,7 @@ export const candidates: Candidate[] = [
 		fmt: fmtNum,
 		closure: { ok: true, why: 'The sum of two real numbers is a real number.' },
 		assoc: { ok: true, why: 'Addition is associative.' },
-		identity: { ok: true, why: '\\(0\\).' },
+		identity: { ok: true, why: 'The number \\(0\\) does nothing.' },
 		inverses: { ok: true, why: 'The inverse of \\(a\\) is \\(-a\\).' },
 		abelian: true,
 		note: 'A continuous cousin of \\(\\Z\\): it will reappear wrapped around a circle.'
@@ -137,7 +137,7 @@ export const candidates: Candidate[] = [
 		fmt: fmtNum,
 		closure: { ok: true, why: 'A product of two nonzero numbers is never zero.' },
 		assoc: { ok: true, why: 'Multiplication is associative.' },
-		identity: { ok: true, why: '\\(1\\).' },
+		identity: { ok: true, why: 'The number \\(1\\) does nothing.' },
 		inverses: { ok: true, why: 'The inverse of \\(a\\) is \\(1/a\\), which is nonzero.' },
 		abelian: true,
 		note: 'Same numbers, different operation, different group.'
@@ -169,7 +169,7 @@ export const candidates: Candidate[] = [
 		fmt: (x) => (x === 1 ? '+1' : '-1'),
 		closure: { ok: true, why: 'All four products are \\(\\pm 1\\).' },
 		assoc: { ok: true, why: 'Multiplication is associative.' },
-		identity: { ok: true, why: '\\(+1\\).' },
+		identity: { ok: true, why: 'The sign \\(+1\\) does nothing.' },
 		inverses: { ok: true, why: 'Each sign is its own inverse: \\((-1)(-1) = +1\\).' },
 		abelian: true,
 		note: 'Two elements. Its table has the same pattern as \\(\\Z/2\\).'
@@ -185,7 +185,7 @@ export const candidates: Candidate[] = [
 		fmt: fmtNum,
 		closure: { ok: true, why: 'Clock addition never leaves the clock.' },
 		assoc: { ok: true, why: 'It is inherited from ordinary addition: add, then reduce.' },
-		identity: { ok: true, why: '\\(0\\).' },
+		identity: { ok: true, why: 'The number \\(0\\) does nothing.' },
 		inverses: { ok: true, why: 'The inverse of \\(a\\) is \\(6 - a\\) (and \\(0\\) is its own inverse).' },
 		abelian: true,
 		note: 'A finite group: six elements.'
@@ -201,10 +201,10 @@ export const candidates: Candidate[] = [
 		fmt: fmtNum,
 		closure: { ok: false, why: '\\(2 \\cdot 3 = 6 = 0\\) in \\(\\Z/6\\), and \\(0\\) has been removed.' },
 		assoc: { ok: true, why: 'Inherited from ordinary multiplication.' },
-		identity: { ok: true, why: '\\(1\\).' },
+		identity: { ok: true, why: 'The number \\(1\\) does nothing.' },
 		inverses: { ok: false, why: '\\(2 \\cdot x\\) is always \\(0\\), \\(2\\) or \\(4\\) in \\(\\Z/6\\), never \\(1\\): \\(2\\) has no inverse.' },
 		abelian: true,
-		note: 'Compare with mod 5 below: 6 is not prime.'
+		note: 'Compare with \\(\\Z/5 \\setminus \\{0\\}\\): \\(5\\) is prime, \\(6\\) is not.'
 	},
 	{
 		id: 'Z5x',
@@ -217,7 +217,7 @@ export const candidates: Candidate[] = [
 		fmt: fmtNum,
 		closure: { ok: true, why: '5 is prime, so a product of numbers not divisible by 5 is not divisible by 5.' },
 		assoc: { ok: true, why: 'Inherited from ordinary multiplication.' },
-		identity: { ok: true, why: '\\(1\\).' },
+		identity: { ok: true, why: 'The number \\(1\\) does nothing.' },
 		inverses: { ok: true, why: '\\(1\\cdot 1 = 1\\), \\(2 \\cdot 3 = 6 = 1\\), \\(4 \\cdot 4 = 16 = 1\\).' },
 		abelian: true,
 		note: 'A group of four elements: the powers of 2 are 2, 4, 3, 1.'
@@ -233,7 +233,7 @@ export const candidates: Candidate[] = [
 		fmt: fmtNum,
 		closure: { ok: true, why: 'The product of two integers is an integer.' },
 		assoc: { ok: true, why: 'Multiplication is associative.' },
-		identity: { ok: true, why: '\\(1\\).' },
+		identity: { ok: true, why: 'The number \\(1\\) does nothing.' },
 		inverses: { ok: false, why: '\\(2 \\cdot x = 1\\) needs \\(x = \\tfrac12\\), which is not an integer.' },
 		abelian: true,
 		note: 'Only \\(1\\) and \\(-1\\) have inverses.'
@@ -268,7 +268,7 @@ export const candidates: Candidate[] = [
 		identity: { ok: true, why: 'The do-nothing move \\(e\\).' },
 		inverses: { ok: true, why: 'Rotations are undone by rotating back; each flip undoes itself.' },
 		abelian: false,
-		note: 'A group, but not abelian: try \\(a = r\\), \\(b = f_1\\).'
+		note: 'Try \\(a = r\\), \\(b = f_1\\) on the test bench.'
 	}
 ];
 
