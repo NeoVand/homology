@@ -153,7 +153,7 @@
 			: u > 0.98
 				? t('The roles are swapped: now each corner of the first solid is the middle of a face of its partner.', 'نقش‌ها عوض شده‌اند: حالا هر گوشهٔ جسم اول وسط یک وجهِ جفتش است.')
 				: Math.abs(u - 0.5) < 0.03
-					? t('Every edge crosses its partner at a right angle, middle to middle.', 'هر یال جفت خود را با زاویهٔ قائمه می‌بُرد و هر دو در وسط یکدیگر.')
+					? t('Every edge crosses its partner at a right angle, middle to middle.', 'هر یال جفت خود را با زاویهٔ قائمه قطع می‌کند، وسط به وسط.')
 					: t('Every corner points at the middle of a face, and every edge lies across its partner.', 'هر گوشه رو به وسط یک وجه است و هر یال عمود بر جفت خود.')
 	);
 </script>

@@ -365,7 +365,7 @@
 	Where do the signs come from? Each dual cell needs an orientation, and it has to be chosen in a way
 	that fits with the orientation of \(\sigma\) <em>and</em> the orientation of the manifold. On an oriented
 	surface there is a natural recipe: the dual edge \(e^*\) is the edge \(e\) turned a quarter-turn
-	counterclockwise, and each dual face is oriented counterclockwise. A direct computation on the \(3\times3\)
+	counterclockwise, and each triangle and each dual face is oriented counterclockwise. A direct computation on the \(3\times3\)
 	torus confirms that this works: with these choices the boundary matrices of the dual complex are exactly the
 	transposes of the original ones (one of them up to an overall minus sign), that is, the coboundary matrices. On a
 	<em>non-orientable</em> surface “counterclockwise” cannot be chosen consistently, and the signs cannot be
@@ -841,7 +841,7 @@
 		In Alexander duality the degrees \(i\) and \(n-i-1\) add up to \(n-1\), not \(n\). Picture a knot in 3-space: the
 		knot is 1-dimensional, and the loop that detects it is also 1-dimensional; \(1+1=2=3-1\). The missing
 		dimension is the “linking” direction: a loop and a knot can link in \(\R^3\) precisely because their dimensions
-		add up to one less than the dimension of the space. One dimension down, two pairs of points can be “linked” on a
+		add up to one less than the dimension of the space. With points in place of loops, two pairs of points can be “linked” on a
 		circle: when they alternate around it, neither pair can be slid off to one side of the other without the two
 		colliding. Here \(0 + 0 = 1 - 1\).
 	</p>
@@ -928,8 +928,8 @@
 		<p>
 			Here \(n=3\), so \(\tilde H_i(S^3\setminus K)\cong\tilde H^{2-i}(K)\). The space \(K\) has two components, so
 			\(\tilde H^0(K)=\Z\), and \(H^1(K)=\Z^2\). Hence \(\tilde H_0=\tilde H^2(K)=0\) (the complement is connected),
-			\(H_1=H^1(K)=\Z^2\) (one meridian around each circle), and \(H_2=\tilde H^0(K)=\Z\) (a sphere enclosing one circle
-			but not the other). Notice the answer is the same whether the circles are linked or not. The cup product does see the difference: the
+			\(H_1=H^1(K)=\Z^2\) (one meridian around each circle), and \(H_2=\tilde H^0(K)=\Z\) (the surface of a thin tube around
+			one circle, with that circle inside and the other outside). Notice the answer is the same whether the circles are linked or not. The cup product sees more: the
 			measurements “linking number with the first circle” and “linking number with the second” have product zero exactly when the
 			circles have linking number zero (<Ref to="cohomology/cup-product" />).
 		</p>
