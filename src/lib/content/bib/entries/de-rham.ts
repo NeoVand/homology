@@ -31,7 +31,7 @@ export const works: Work[] = [
 		year: 2013,
 		title: 'A glimpse of the de Rham era',
 		venue: 'Notices of the International Congress of Chinese Mathematicians 1(2), 117–137',
-		url: 'https://webspace.maths.qmul.ac.uk/c.chu/deRham.pdf',
+		url: 'https://intlpress.com/site/pub/files/_fulltext/journals/iccm/2013/0001/0002/ICCM-2013-0001-0002-a014.pdf',
 		free: true,
 		kind: 'paper'
 	},
