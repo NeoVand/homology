@@ -101,7 +101,7 @@ export function divisorCategory(): SmallCategory {
 	const place: Record<string, Partial<CatArrow>> = {
 		'1|4': { bend: 0.4 },
 		'3|12': { bend: -0.4 },
-		'1|12': { at: 0.78, side: -1 },
+		'1|12': { at: 0.64, side: -1 },
 		'2|6': { at: 0.3, side: -1 },
 		'1|6': { side: -1, at: 0.32 },
 		'2|12': { side: 1 },

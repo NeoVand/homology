@@ -231,7 +231,7 @@
 		</Svg>
 		<div class="readout ui tall">
 			{#if allGood}
-				<span class="ok"><Mark ok /> {t('Both triangles commute:', 'هر دو مثلث جابه‌جایی‌اند:')} <TeX tex={'p_1\\circ h = f,\\; p_2\\circ h = g'} /></span>
+				<span class="ok"><Mark ok /> {t('Both triangles commute:', 'هر دو مثلث جابه‌جایی‌اند:')} <span style="white-space:nowrap"><TeX tex={'p_1\\circ h = f,\\; p_2\\circ h = g'} /></span></span>
 				<span>
 					{#if isFa()}
 						{num(216)} تابع از <TeX tex="X" /> به <TeX tex={'A\\times B'} /> هست ({num(6)} انتخاب برای هر یک از {num(3)} عضو) و فقط همین یکی از پس این کار برمی‌آید. تابعِ دیگری را امتحان کنید: روی عضوی از <TeX tex="X" /> بزنید و بعد روی یک زوج.
@@ -240,7 +240,7 @@
 					{/if}
 				</span>
 			{:else}
-				<span class="bad"><Mark ok={false} /> {t('A triangle breaks:', 'مثلثی خراب شد:')} {#each faults as x, i (x)}{#if i}<br />{/if}<TeX tex={x} />{/each}</span>
+				<span class="bad"><Mark ok={false} /> {t('Does not commute:', 'جابه‌جایی نیست:')} {#each faults as x, i (x)}{#if i}<br />{/if}<span style="white-space:nowrap"><TeX tex={x} /></span>{/each}</span>
 				<Button variant="subtle" onclick={resetH}>{#if isFa()}برگرداندنِ <TeX tex="h" />{:else}Put <TeX tex="h" /> right{/if}</Button>
 			{/if}
 		</div>
