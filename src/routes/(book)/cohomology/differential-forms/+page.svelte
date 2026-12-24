@@ -25,9 +25,11 @@
 	import FieldExplorer from '$lib/figures/cohomology/differential-forms/FieldExplorer.svelte';
 	import TilesFigure from '$lib/figures/cohomology/differential-forms/TilesFigure.svelte';
 	import GreenFigure from '$lib/figures/cohomology/differential-forms/GreenFigure.svelte';
+	import Planimeter from '$lib/figures/cohomology/differential-forms/Planimeter.svelte';
 	import Flux3D from '$lib/figures/cohomology/differential-forms/Flux3D.svelte';
 	import SheetsPath from '$lib/figures/cohomology/differential-forms/SheetsPath.svelte';
 	import WedgeFigure from '$lib/figures/cohomology/differential-forms/WedgeFigure.svelte';
+	import Shadows3D from '$lib/figures/cohomology/differential-forms/Shadows3D.svelte';
 	import SheetEnds from '$lib/figures/cohomology/differential-forms/SheetEnds.svelte';
 	import DLadder from '$lib/figures/cohomology/differential-forms/DLadder.svelte';
 	import PullbackFigure from '$lib/figures/cohomology/differential-forms/PullbackFigure.svelte';
@@ -162,7 +164,7 @@
 
 <Figure title="Why the inside talks to the boundary" hint="Step through, or press play" num="4.3.3">
 	<TilesFigure />
-	{#snippet caption()}Tile a region with small squares, each walked counterclockwise. An edge shared by two tiles is walked once in each direction, so it cancels; only the outer boundary is left. This is the same cancellation that makes the boundary of a sum of triangles in <Ref to="homology/chains" /> lose all its interior edges.{/snippet}
+	{#snippet caption()}Tile a region with small squares, each walked counterclockwise. An edge shared by two tiles (teal) is walked once in each direction, so it cancels; only the outer boundary (gold) is left. This is the same cancellation that makes the boundary of a sum of triangles in <Ref to="homology/chains" /> lose all its interior edges.{/snippet}
 </Figure>
 
 <Theorem id="thm-green" title="Green’s theorem">
@@ -181,8 +183,13 @@
 <Example title="How the planimeter knows the area">
 	<p>Now the puzzle from the start of the chapter. Take the field \(\mathbf F = (0, x)\), so that \(P = 0\) and \(Q = x\). Its curl is \(\tfrac{\partial Q}{\partial x} - \tfrac{\partial P}{\partial y} = 1\) everywhere, so Green’s theorem says that for every region \(R\)</p>
 	\[ \oint_{\partial R} x\,dy \;=\; \iint_R 1\,dA \;=\; \text{the area of } R . \]
-	<p>A walk around the edge, adding up \(x\) times each small northward step, measures the area inside. A planimeter does this kind of sum mechanically. Its wheel is mounted on the tracer arm with its axle along the arm, so it rolls when the arm moves sideways and merely skids when the arm slides lengthways: as the pointer travels, the wheel adds up the sideways part of each small step. That is the line integral of a field built from the geometry of the two arms, and a calculation with that geometry shows that its curl is the same at every point, \(1/L\), where \(L\) is the length of the tracer arm <Cite k="gatterdam1981" />. By Green’s theorem, the wheel’s total roll is the area divided by \(L\). The instrument does not need to visit the inside, because Green’s theorem has already moved the inside onto the edge.</p>
+	<p>A walk around the edge, adding up \(x\) times each small northward step, measures the area inside. A planimeter does this kind of sum mechanically. Its wheel is mounted on the tracer arm with its axle along the arm, so it rolls when the arm moves sideways and merely skids when the arm slides lengthways: as the pointer travels, the wheel adds up the sideways part of each small step. That is the line integral of a field built from the geometry of the two arms, and a calculation with that geometry shows that its curl is the same at every point, \(1/L\), where \(L\) is the length of the tracer arm <Cite k="gatterdam1981" />. By Green’s theorem, the wheel’s total roll is the area divided by \(L\). The instrument does not need to visit the inside, because Green’s theorem has already moved the inside onto the edge. Figure 4.3.5 lets you use one.</p>
 </Example>
+
+<Figure title="A polar planimeter at work" hint="Press play, or drag the bar · move the violet pivot" num="4.3.5">
+	<Planimeter />
+	{#snippet caption()}A planimeter seen from above, on squares of one centimetre. The outline turns gold where the wheel rolls forwards and rose where it rolls backwards, and stays faint where the wheel only skids. Put the pivot elsewhere beside the region and the wheel rolls quite differently on the way, but once round, the total roll times the length \(L\) of the tracer arm is always the area.{/snippet}
+</Figure>
 
 <h3 id="in-three-dimensions">In three dimensions</h3>
 
@@ -190,7 +197,7 @@
 \[ \oint_{\partial S} \mathbf F\cdot d\mathbf r = \iint_S (\operatorname{curl}\mathbf F)\cdot\mathbf n\,dA \quad\text{(Kelvin–Stokes)}, \qquad \iint_{\partial V} \mathbf F\cdot\mathbf n\,dA = \iiint_V \operatorname{div}\mathbf F\,dV \quad\text{(Gauss)}. \]
 <p>In the first, \(S\) is a surface with boundary curve \(\partial S\), and \(\mathbf n\) is a unit arrow perpendicular to \(S\), always on the same side; walk along \(\partial S\) standing on that side, and \(S\) must be on your left. In the second, \(V\) is a solid with boundary surface \(\partial V\), and \(\mathbf n\) points outward. The second one is the <dfn>divergence theorem</dfn>: what flows out through the skin is what was created inside.</p>
 
-<Figure title="The divergence theorem in space" hint="Drag the sphere to move it, its rim to resize · drag elsewhere to rotate" num="4.3.5">
+<Figure title="The divergence theorem in space" hint="Drag the sphere to move it, its rim to resize · drag elsewhere to rotate" num="4.3.6">
 	<Flux3D />
 	{#snippet caption()}The glowing blob is a source: the field’s divergence is concentrated there. Arrows on the glass sphere show the flow through its surface (gold out, teal in). Both totals are computed independently, by adding up over the sphere’s surface and over its solid inside. Drag the sphere off the blob and the flux drops to zero; switch on the wind and arrows point inward on one side and outward on the other, but the total does not change, because a uniform wind creates nothing.{/snippet}
 </Figure>
@@ -278,7 +285,7 @@
 <p>In the stack picture, \(\int_\gamma\omega\) is the net number of sheets the path crosses (forwards minus backwards), each sheet worth \(\varepsilon\); the count is a little off when \(\varepsilon\) is large, and becomes exact as the sheets get finer. For \(\omega = df\), crossing level curves from \(f(A)\) to \(f(B)\) gives the gradient theorem in its most memorable form:</p>
 \[ \int_\gamma df \;=\; f(B) - f(A) \qquad\text{(count the contour lines you climb).} \]
 
-<Figure title="A 1-form as a stack of sheets" hint="Drag the endpoints A, B and the middle of the path" num="4.3.6">
+<Figure title="A 1-form as a stack of sheets" hint="Drag the endpoints A, B and the middle of the path" num="4.3.7">
 	<SheetsPath />
 	{#snippet caption()}Teal curves are the sheets of \(\omega = df\) (the small arrows show which way across counts as \(+1\)). Green dots mark forward crossings, rose rings backward ones. Bend the path as much as you like: the net count — and so the integral — depends only on the endpoints. Drag \(B\) close to \(A\) to see a covector measuring a single short arrow.{/snippet}
 </Figure>
@@ -295,7 +302,7 @@
 
 <p>The parallelogram spanned by \(\mathbf u = (u_1, u_2)\) and \(\mathbf v = (v_1, v_2)\) has area \(\abs{u_1 v_2 - u_2 v_1}\). Drop the absolute value and you get the <dfn>signed area</dfn> \(u_1 v_2 - u_2 v_1\), the <em>determinant</em> of the matrix with columns \(\mathbf u\) and \(\mathbf v\) from <Ref to="foundations/linear-algebra" />. Its sign records an orientation: it is positive when turning from \(\mathbf u\) to \(\mathbf v\) is a counterclockwise turn, and negative when it is clockwise. Three rules make the signed area tick: swapping \(\mathbf u\) and \(\mathbf v\) flips its sign; if \(\mathbf v\) is parallel to \(\mathbf u\) the area is \(0\); and it is linear in each arrow separately.</p>
 
-<Figure title="The wedge product measures oriented area" hint="Drag the tips of u and v · swap them" num="4.3.7">
+<Figure title="The wedge product measures oriented area" hint="Drag the tips of u and v · swap them" num="4.3.8">
 	<WedgeFigure />
 	{#snippet caption()}The signed area of the parallelogram spanned by \(\mathbf u\) and \(\mathbf v\). When \(\mathbf v\) lies counterclockwise from \(\mathbf u\) the area is positive (gold); push \(\mathbf v\) past the line of \(\mathbf u\) and it turns negative (hatched rose). The dashed square is the unit of area.{/snippet}
 </Figure>
@@ -320,6 +327,12 @@
 	<li><strong>2-forms</strong> \(A\,dy\wedge dz + B\,dz\wedge dx + C\,dx\wedge dy\) measure parallelograms. Each basic piece measures a <em>shadow</em>: \(dx\wedge dy\) gives the signed area of the parallelogram’s shadow on the floor (the \(xy\)-plane), \(dy\wedge dz\) its shadow on the \(yz\)-wall, \(dz\wedge dx\) on the \(zx\)-wall. They are integrated over surfaces.</li>
 	<li><strong>3-forms</strong> \(f\,dx\wedge dy\wedge dz\) measure boxes: \(dx\wedge dy\wedge dz\) gives the signed volume of the box spanned by three arrows, the \(3\times 3\) determinant. They are integrated over solids.</li>
 </ul>
+
+<Figure title="Three shadows of one parallelogram" hint="Tilt and turn the piece · swap its arrows · drag to look around" num="4.3.9">
+	<Shadows3D />
+	{#snippet caption()}A parallelogram of area \(3\) in the corner of a room ruled in unit squares, and what the three basic 2-forms say about it. Seen from inside the room, a shadow counts as positive (gold) when turning from the shadow of \(\mathbf u\) to the shadow of \(\mathbf v\) is a counterclockwise turn, and as negative (rose) when it is clockwise. As the piece turns, its shadows trade area: one can shrink only if another grows.{/snippet}
+</Figure>
+
 <p>Counting the basic pieces gives \(1, 3, 3, 1\) in degrees \(0, 1, 2, 3\): a row of Pascal’s triangle. In \(n\) dimensions a <dfn>k-form</dfn> measures tiny oriented \(k\)-dimensional parallelepipeds, the parallelogram’s cousins in dimension \(k\). There are \(\binom{n}{k}\) basic ones (read “\(n\) choose \(k\)”: the number of ways to choose \(k\) of the \(n\) coordinates), and there are no nonzero \(k\)-forms with \(k > n\), because some \(dx_i\) would have to appear twice and \(dx_i\wedge dx_i = 0\). The space of \(k\)-forms on \(U\) is written \(\Omega^k(U)\).</p>
 
 <KeyIdea>
@@ -350,7 +363,7 @@
 	<p>Picture a 1-form as a field of sheets. Wherever sheets begin or end, leave a dot, with a sign recording whether the count goes up or down there. The dots are the 2-form \(d\omega\). This picture comes from an informal note by Dan Piponi; Duarte Maia retells it with many drawings <Cite k="maia2025" />. It explains Stokes’ theorem at a glance: the net number of sheets crossing the boundary of a region equals the number of sheet-ends inside it, because every sheet that enters must either leave again or end inside.</p>
 </Intuition>
 
-<Figure title="Where the sheets end" hint="Pick a form · drag the rectangle, or its corner to resize" num="4.3.8">
+<Figure title="Where the sheets end" hint="Pick a form · drag the rectangle, or its corner to resize" num="4.3.10">
 	<SheetEnds />
 	{#snippet caption()}Each 1-form is drawn as co-oriented curves (ticks mark the side that counts \(+1\)); dots mark where curves begin — gold for positive, rose rings for negative — and together the dots are \(d\omega\). For every rectangle, the net number of curves piercing its counterclockwise boundary equals the signed number of dots inside: Stokes’ theorem as pure counting. The form \(d\theta = \frac{x\,dy - y\,dx}{x^2+y^2}\), on the plane with the origin removed, has no dots at all, yet curves stream out of any rectangle around the origin.{/snippet}
 </Figure>
@@ -363,9 +376,9 @@
 \[ d(A\,dy\wedge dz + B\,dz\wedge dx + C\,dx\wedge dy) = (A_x + B_y + C_z)\,dx\wedge dy\wedge dz . \]
 <p>Read the coefficients: the first line is the gradient, the second the curl, the third the divergence. The three operators of vector calculus, each with its own formula to memorise, are one and the same \(d\), applied to forms of degree \(0\), \(1\) and \(2\).</p>
 
-<Figure title="The de Rham ladder" num="4.3.9">
+<Figure title="The de Rham ladder" hint="Choose a rung, or press a square of the ladder" num="4.3.11">
 	<DLadder />
-	{#snippet caption()}Top row: forms on \(\R^3\), with \(d\) raising the degree. Bottom row: the pieces they are integrated over, with the boundary operator \(\partial\) lowering the dimension. Integration pairs each column. Stokes’ theorem says that taking \(d\) on top and taking \(\partial\) underneath give the same number.{/snippet}
+	{#snippet caption()}Top row: forms on \(\R^3\), with \(d\) raising the degree. The little pictures show \(dx\) as a stack of sheets, \(dx\wedge dy\) as two stacks that cross and make tubes, and \(dx\wedge dy\wedge dz\) as three that make boxes. Bottom row: the pieces they are integrated over, with the boundary operator \(\partial\) lowering the dimension; the boundary of the lit piece is teal. Integration pairs each column. In every square, taking \(d\) on top and taking \(\partial\) underneath give the same number: that is Stokes’ theorem.{/snippet}
 </Figure>
 
 <h3 id="d-squared">d of d is zero</h3>
@@ -383,7 +396,7 @@
 <p>In the language of vector calculus, \(d\circ d = 0\) on functions says \(\operatorname{curl}(\operatorname{grad} f) = 0\), and on 1-forms says \(\operatorname{div}(\operatorname{curl}\mathbf F) = 0\). In the sheet picture it says something lovely: <em>the ends of sheets have no ends</em>. And it should ring a bell. In <Ref to="homology/chains" /> you proved \(\partial\circ\partial = 0\), “the boundary of a boundary is empty”, and in <Ref to="cohomology/cochains" /> its mirror image \(\delta\circ\delta = 0\). The exterior derivative belongs to the same family. Whenever an operator squares to zero, its image sits inside its kernel, and the gap between them — the things killed by \(d\) that are not produced by \(d\) — is going to measure something.</p>
 
 <Remark title="A preview of the next chapter">
-	<p>A form with \(d\omega = 0\) is called <em>closed</em>, and a form \(\omega = d\eta\) is called <em>exact</em>. Because \(d\circ d = 0\), every exact form is closed. Is every closed form exact — is every curl-free field a gradient? Figure 4.3.8 has already hinted at the answer. The form \(d\theta = \frac{x\,dy - y\,dx}{x^2+y^2}\) on the punctured plane is the vortex field of Figure 4.3.2 written as a form. It is closed, yet a walk round a circle about the origin crosses all of its sheets, the rays from the origin, in the same direction, while a walk round any loop crosses the contour lines of a function as often backwards as forwards. Its name is a warning, not a promise: near any point it is \(d\) of the polar angle \(\theta\), but no single function on the whole punctured plane has it as its \(d\). That gap is where cohomology lives.</p>
+	<p>A form with \(d\omega = 0\) is called <em>closed</em>, and a form \(\omega = d\eta\) is called <em>exact</em>. Because \(d\circ d = 0\), every exact form is closed. Is every closed form exact — is every curl-free field a gradient? Figure 4.3.10 has already hinted at the answer. The form \(d\theta = \frac{x\,dy - y\,dx}{x^2+y^2}\) on the punctured plane is the vortex field of Figure 4.3.2 written as a form. It is closed, yet a walk round a circle about the origin crosses all of its sheets, the rays from the origin, in the same direction, while a walk round any loop crosses the contour lines of a function as often backwards as forwards. Its name is a warning, not a promise: near any point it is \(d\) of the polar angle \(\theta\), but no single function on the whole punctured plane has it as its \(d\). That gap is where cohomology lives.</p>
 </Remark>
 
 <p>One last rule, for computing: \(d\) satisfies a product rule, \(d(f\,\omega) = df\wedge\omega + f\,d\omega\), and more generally \(d(\alpha\wedge\beta) = d\alpha\wedge\beta + (-1)^k\,\alpha\wedge d\beta\) when \(\alpha\) is a \(k\)-form. You will not need it often in this book.</p>
@@ -405,10 +418,10 @@
 <Example title="Polar coordinates">
 	<p>Back to the disk and \(\varphi(r, \theta) = (r\cos\theta,\, r\sin\theta)\). Substituting \(x = r\cos\theta\) and \(y = r\sin\theta\) gives \(dx = \cos\theta\,dr - r\sin\theta\,d\theta\) and \(dy = \sin\theta\,dr + r\cos\theta\,d\theta\). (The slopes of \(\cos\theta\) and \(\sin\theta\) are \(-\sin\theta\) and \(\cos\theta\): they are the velocity \((-\sin t, \cos t)\) of the walker round the unit circle in the rotation-field example.) Wedge them together, remembering \(dr\wedge dr = d\theta\wedge d\theta = 0\) and \(d\theta\wedge dr = -dr\wedge d\theta\):</p>
 	\[ \varphi^*(dx\wedge dy) = \big(\cos\theta\cdot r\cos\theta - (-r\sin\theta)\sin\theta\big)\,dr\wedge d\theta = r\,dr\wedge d\theta . \]
-	<p>So the area of a disk of radius \(R\) is \(\int_0^{2\pi}\int_0^R r\,dr\,d\theta = 2\pi\cdot\tfrac{R^2}{2} = \pi R^2\), where \(\int_0^R r\,dr = \tfrac{R^2}{2}\) is the fundamental theorem at work: \(\tfrac{r^2}{2}\) has slope \(r\). Calculus books call the factor \(r\) the “Jacobian” of polar coordinates; Figure 4.3.10 shows where it comes from.</p>
+	<p>So the area of a disk of radius \(R\) is \(\int_0^{2\pi}\int_0^R r\,dr\,d\theta = 2\pi\cdot\tfrac{R^2}{2} = \pi R^2\), where \(\int_0^R r\,dr = \tfrac{R^2}{2}\) is the fundamental theorem at work: \(\tfrac{r^2}{2}\) has slope \(r\). Calculus books call the factor \(r\) the “Jacobian” of polar coordinates; Figure 4.3.12 shows where it comes from.</p>
 </Example>
 
-<Figure title="Pulling back area" hint="Drag the highlighted cell in either picture · arrow keys" num="4.3.10">
+<Figure title="Pulling back area" hint="Drag the highlighted cell in either picture · arrow keys" num="4.3.12">
 	<PullbackFigure />
 	{#snippet caption()}A grid cell in the \((r, \theta)\) rectangle is carried by \(\varphi\) to a curved cell in the plane. Its area there is exactly \(\bar r\,\Delta r\,\Delta\theta\), where \(\bar r\) is the cell’s middle radius: cells farther out are stretched more. That stretching factor is why \(\varphi^*(dx\wedge dy) = r\,dr\wedge d\theta\).{/snippet}
 </Figure>
@@ -456,7 +469,7 @@
 	</table>
 </div>
 
-<p>Why is it true? You have already seen both reasons. The first is the tiling argument of Figure 4.3.3: chop \(M\) into tiny cubes; for a single tiny cube the theorem is the fundamental theorem of calculus applied in each direction; and when the cubes are put back together, every interior face is counted twice with opposite orientations and cancels, leaving only \(\partial M\). The second is the sheet picture of Figure 4.3.8: \(\int_{\partial M}\omega\) counts the sheets of \(\omega\) entering and leaving through the boundary, each sheet that enters must leave again or end inside, and the ends inside are what \(d\omega\) counts.</p>
+<p>Why is it true? You have already seen both reasons. The first is the tiling argument of Figure 4.3.3: chop \(M\) into tiny cubes; for a single tiny cube the theorem is the fundamental theorem of calculus applied in each direction; and when the cubes are put back together, every interior face is counted twice with opposite orientations and cancels, leaving only \(\partial M\). The second is the sheet picture of Figure 4.3.10: \(\int_{\partial M}\omega\) counts the sheets of \(\omega\) entering and leaving through the boundary, each sheet that enters must leave again or end inside, and the ends inside are what \(d\omega\) counts.</p>
 
 <p>Spivak’s verdict, in the epigraph of this chapter, is that the theorem is <em>trivial</em> — “because the terms appearing in it have been properly defined”. He goes on: “Since this entire chapter was little more than a series of definitions which made the statement and proof of Stokes’ theorem possible, the reader should be willing to grant the first two of these attributes to Stokes’ theorem” <Cite k="spivak1965" loc="p. 104" />. The difficulty was never in the theorem. It was in finding the right objects — forms, \(d\), oriented chains — for which it becomes a single honest line.</p>
 
@@ -526,7 +539,7 @@
 <Exercise level={3} title="A closed form that refuses to be exact">
 	<p>On the plane with the origin removed, let \(\omega = \dfrac{-y\,dx + x\,dy}{x^2 + y^2}\). Show that \(d\omega = 0\), and that \(\oint\omega = 2\pi\) around the unit circle. Explain why \(\omega\) cannot equal \(df\) for any smooth function \(f\) on the punctured plane.</p>
 	{#snippet hint()}<p>With \(P = -y/(x^2+y^2)\) and \(Q = x/(x^2+y^2)\), compute \(Q_x\) and \(P_y\) with the quotient rule. For the circle use \(x = \cos t\), \(y = \sin t\).</p>{/snippet}
-	{#snippet solution()}<p>By the quotient rule, \(Q_x = \dfrac{(x^2+y^2) - x\cdot 2x}{(x^2+y^2)^2} = \dfrac{y^2 - x^2}{(x^2+y^2)^2}\) and \(P_y = \dfrac{-(x^2+y^2) + y\cdot 2y}{(x^2+y^2)^2} = \dfrac{y^2 - x^2}{(x^2+y^2)^2}\), so \(d\omega = (Q_x - P_y)\,dx\wedge dy = 0\). On the unit circle, \(x^2 + y^2 = 1\), \(dx = -\sin t\,dt\) and \(dy = \cos t\,dt\), so \(\omega = (\sin^2 t + \cos^2 t)\,dt = dt\), and \(\oint\omega = 2\pi\). If \(\omega\) were \(df\), the integral around any closed loop would be \(f(\text{end}) - f(\text{start}) = 0\). This is the form \(d\theta\) of Figure 4.3.8 and the vortex of Figure 4.3.2, and it is the hero of <Ref to="cohomology/de-rham" />.</p>{/snippet}
+	{#snippet solution()}<p>By the quotient rule, \(Q_x = \dfrac{(x^2+y^2) - x\cdot 2x}{(x^2+y^2)^2} = \dfrac{y^2 - x^2}{(x^2+y^2)^2}\) and \(P_y = \dfrac{-(x^2+y^2) + y\cdot 2y}{(x^2+y^2)^2} = \dfrac{y^2 - x^2}{(x^2+y^2)^2}\), so \(d\omega = (Q_x - P_y)\,dx\wedge dy = 0\). On the unit circle, \(x^2 + y^2 = 1\), \(dx = -\sin t\,dt\) and \(dy = \cos t\,dt\), so \(\omega = (\sin^2 t + \cos^2 t)\,dt = dt\), and \(\oint\omega = 2\pi\). If \(\omega\) were \(df\), the integral around any closed loop would be \(f(\text{end}) - f(\text{start}) = 0\). This is the form \(d\theta\) of Figure 4.3.10 and the vortex of Figure 4.3.2, and it is the hero of <Ref to="cohomology/de-rham" />.</p>{/snippet}
 </Exercise>
 
 <h2 id="summary">Summary</h2>
@@ -605,7 +618,7 @@
 			title: 'On the Visualization of Differential Forms',
 			author: 'Duarte Maia',
 			url: 'https://math.uchicago.edu/~dmaia/documents/visualizing_diff_forms.pdf',
-			note: 'Informal notes, based on a note by Dan Piponi, that draw forms as sheets whose ends are the exterior derivative, with Stokes’ theorem as counting. The idea behind Figure 4.3.8, worked out at length.',
+			note: 'Informal notes, based on a note by Dan Piponi, that draw forms as sheets whose ends are the exterior derivative, with Stokes’ theorem as counting. The idea behind Figure 4.3.10, worked out at length.',
 			kind: 'notes',
 			free: true
 		},
