@@ -7,6 +7,7 @@
 	import StepControls from '$lib/components/ui/StepControls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { SimplicialComplex } from '$lib/math/complex';
+	import { t } from '$lib/i18n';
 	import { barycentricSubdivision, type V2 } from './data';
 
 	const basePos: V2[] = [
@@ -55,21 +56,19 @@
 	// the flag behind the hovered small triangle: the simplices of the previous stage
 	const flag = $derived.by(() => {
 		if (hover === null || !st.origin) return null;
-		const t = st.K.simplices[2][hover];
-		return t.map((v) => st.origin![v]).sort((a, b) => a.length - b.length);
+		return st.K.simplices[2][hover].map((v) => st.origin![v]).sort((a, b) => a.length - b.length);
 	});
 	const dur = $derived(reduced ? 0 : 650);
-	const flagName = (s: number[]) => (s.length === 1 ? 'a vertex' : s.length === 2 ? 'an edge' : 'a triangle');
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
-	<Svg viewBox="60 60 540 310" maxHeight={380} label="A triangle with an edge attached, and its barycentric subdivisions">
+	<Svg viewBox="60 60 540 310" maxHeight={380} label={t('A triangle with an edge attached, and its barycentric subdivisions', 'مثلثی که یالی به آن وصل است، و زیرتقسیم‌های گرانیگاهی آن')}>
 		{#key step}
 			<g>
-				{#each st.K.simplices[2] ?? [] as t, i (i)}
+				{#each st.K.simplices[2] ?? [] as T, i (i)}
 					<!-- svelte-ignore a11y_no_static_element_interactions -->
 					<polygon
-						points={t.map((v) => P(v).join(',')).join(' ')}
+						points={T.map((v) => P(v).join(',')).join(' ')}
 						class="tri"
 						class:hot={hover === i}
 						onpointerenter={() => (hover = i)}
@@ -106,23 +105,23 @@
 		</div>
 		{#if flag}
 			<div class="flagtxt">
-				This small triangle has corners at the centres of {flagName(flag[0])}, {flagName(flag[1])} and {flagName(flag[2])}, each inside
-				the next: <span class="g">vertex</span> ⊂ <span class="t">edge</span> ⊂ <span class="vio">triangle</span>.
+				{t('The corners of this small triangle are the centres of a vertex, an edge and a triangle, each inside the next:', 'گوشه‌های این مثلث کوچک مرکزهای یک رأس، یک یال و یک مثلث‌اند، هر کدام درون بعدی:')}
+				<span class="chain"><span class="g">{t('vertex', 'رأس')}</span> ⊂ <span class="t">{t('edge', 'یال')}</span> ⊂ <span class="vio">{t('triangle', 'مثلث')}</span></span>
 			</div>
 		{:else if step > 0}
-			<div class="flagtxt dim">Hover or tap a small triangle to see the chain of faces it comes from.</div>
+			<div class="flagtxt dim">{t('Hover or tap a small triangle to see the chain of faces it comes from.', 'روی یک مثلث کوچک بروید یا بزنید تا زنجیرهٔ وجه‌هایی را ببینید که از آن‌ها آمده است.')}</div>
 		{:else}
-			<div class="flagtxt dim">A triangle with an edge attached. Step forward to subdivide.</div>
+			<div class="flagtxt dim">{t('A triangle with an edge attached. Step forward to subdivide.', 'مثلثی که یالی به آن وصل است. یک گام جلو بروید تا زیرتقسیم شود.')}</div>
 		{/if}
 		<div class="legend">
-			<span><i style="background:var(--gold-bright)"></i>old vertex</span>
-			<span><i style="background:var(--teal)"></i>centre of an edge</span>
-			<span><i style="background:var(--violet)"></i>centre of a triangle</span>
+			<span><i style="background:var(--gold-bright)"></i>{t('old vertex', 'رأس قدیمی')}</span>
+			<span><i style="background:var(--teal)"></i>{t('centre of an edge', 'مرکز یک یال')}</span>
+			<span><i style="background:var(--violet)"></i>{t('centre of a triangle', 'مرکز یک مثلث')}</span>
 		</div>
 	</div>
 </div>
 <div class="bar ui">
-	<StepControls bind:step count={3} labels={['The complex K', 'One barycentric subdivision', 'Two subdivisions']} interval={2200} />
+	<StepControls bind:step count={3} labels={[t('The complex K', 'همبافت K'), t('One barycentric subdivision', 'یک زیرتقسیم گرانیگاهی'), t('Two subdivisions', 'دو زیرتقسیم')]} interval={2200} />
 </div>
 
 <style>
@@ -187,7 +186,10 @@
 	}
 	.flagtxt {
 		max-width: 38rem;
-		min-height: 2.8em;
+		min-height: 3.5em;
+	}
+	.chain {
+		white-space: nowrap;
 	}
 	.flagtxt.dim {
 		color: var(--ink-faint);

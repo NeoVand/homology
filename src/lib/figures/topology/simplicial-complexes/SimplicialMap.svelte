@@ -7,6 +7,7 @@
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { isFa, t } from '$lib/i18n';
 
 	type P = [number, number];
 	let ex = $state<'wrap' | 'collapse'>('wrap');
@@ -15,11 +16,7 @@
 	const narrow = $derived(cw < 560);
 	const k = $derived(narrow ? 1.3 : 1);
 	const nk = $derived(narrow ? 1.6 : 1); // vertex numbers
-	let t = $state(0);
-	$effect(() => {
-		void ex;
-		t = 0;
-	});
+	let s = $state(0); // how far the source has travelled towards its image
 
 	const colours = ['#f2d08f', '#5fd6cf', '#a493ff'];
 	const C: P = [320, 198];
@@ -29,7 +26,7 @@
 	// the second lap sits slightly outside the first, so you can see it is there twice
 	const tri2: P[] = [polar(108, 90), polar(108, -30), polar(108, 210)];
 	const hex: P[] = Array.from({ length: 6 }, (_, i) => polar(150, 90 - i * 60));
-	const lerp = (a: P, b: P, s: number): P => [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s];
+	const lerp = (a: P, b: P, x: number): P => [a[0] + (b[0] - a[0]) * x, a[1] + (b[1] - a[1]) * x];
 
 	// collapse example
 	const sq: P[] = [
@@ -39,13 +36,21 @@
 	];
 	const sqImg: P[] = [sq[0], sq[1], sq[1]];
 
-	const s = $derived(t);
+	/** where the numbers of the six vertices end up beside their images, clear of the dots */
+	const landed: P[] = [
+		[-20, 8],
+		[20, -12],
+		[20, 14],
+		[20, -8],
+		[-20, 14],
+		[-20, -12]
+	];
 	const hexNow = $derived(hex.map((p, i) => lerp(p, (i < 3 ? tri : tri2)[i % 3], s)));
 	const colNow = $derived(sq.map((p, i) => lerp(p, sqImg[i], s)));
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
-	<Svg viewBox={narrow ? '100 6 440 384' : '0 0 640 400'} maxHeight={400} label="A simplicial map shown as a morph: the source is carried vertex by vertex onto its image">
+	<Svg viewBox={narrow ? '100 6 440 384' : '0 0 640 400'} maxHeight={400} label={t('A simplicial map shown as a morph: the source is carried vertex by vertex onto its image', 'یک نگاشت سادکی به صورت حرکت: مبدأ رأس به رأس روی تصویرش برده می‌شود')}>
 		{#if ex === 'wrap'}
 			<!-- the target: a hollow triangle -->
 			<polygon points={tri.map((p) => p.join(',')).join(' ')} class="target" />
@@ -59,7 +64,8 @@
 			{/each}
 			{#each hexNow as p, i (i)}
 				<circle cx={p[0]} cy={p[1]} r={8 * Math.sqrt(k)} fill={colours[i % 3]} class="dot" />
-				<SvgTeX x={p[0] + (hex[i][0] - C[0]) * 0.16} y={p[1] + (hex[i][1] - C[1]) * 0.16} tex={`${i}`} color="var(--ink-bright)" size={14 * nk} w={24 * nk} h={22 * nk} />
+				{@const off = lerp([(hex[i][0] - C[0]) * 0.16, (hex[i][1] - C[1]) * 0.16], landed[i], s)}
+				<SvgTeX x={p[0] + off[0]} y={p[1] + off[1]} tex={`${i}`} color="var(--ink-bright)" size={14 * nk} w={24 * nk} h={22 * nk} />
 			{/each}
 		{:else}
 			<line x1={sq[0][0]} y1={sq[0][1]} x2={sq[1][0]} y2={sq[1][1]} class="target thick" />
@@ -72,7 +78,7 @@
 			{/each}
 			{#each colNow as p, i (i)}
 				<circle cx={p[0]} cy={p[1]} r={8 * Math.sqrt(k)} fill={colours[i === 0 ? 0 : 1]} class="dot" />
-				<SvgTeX x={p[0] + (i === 2 ? 18 : i === 0 ? -16 : 16)} y={p[1] - 18} tex={`${i}`} color="var(--ink-bright)" size={14 * nk} w={24 * nk} h={22 * nk} />
+				<SvgTeX x={p[0] + (i === 2 ? 18 : i === 0 ? -16 : 16)} y={p[1] - 18 - (i === 2 ? 20 * nk * s : 0)} tex={`${i}`} color="var(--ink-bright)" size={14 * nk} w={24 * nk} h={22 * nk} />
 			{/each}
 		{/if}
 	</Svg>
@@ -84,13 +90,21 @@
 				<span><TeX tex={'f(1)=f(4)=\\textcolor{#5fd6cf}{w_1},'} /></span>
 				<span><TeX tex={'f(2)=f(5)=\\textcolor{#a493ff}{w_2}'} /></span></span
 			>
-			<span>Every edge <TeX tex={'[i,\\,i+1]'} /> lands on an edge of the triangle, so the hexagon goes round the triangle twice.</span>
+			{#if isFa()}
+				<span>هر یال <TeX tex={'[i,\\,i+1]'} /> روی یکی از یال‌های مثلث می‌نشیند، پس شش‌ضلعی دو بار مثلث را دور می‌زند.</span>
+			{:else}
+				<span>Every edge <TeX tex={'[i,\\,i+1]'} /> lands on an edge of the triangle, so the hexagon goes round the triangle twice.</span>
+			{/if}
 		{:else}
 			<span class="eqs"
 				><span><TeX tex={'f(0)=\\textcolor{#f2d08f}{w_0},'} /></span>
 				<span><TeX tex={'f(1)=f(2)=\\textcolor{#5fd6cf}{w_1}'} /></span></span
 			>
-			<span>The triangle <TeX tex="[0,1,2]" /> lands on the edge <TeX tex="[w_0,w_1]" />: a simplicial map may squash a simplex flat.</span>
+			{#if isFa()}
+				<span>مثلث <TeX tex="[0,1,2]" /> روی یال <TeX tex="[w_0,w_1]" /> می‌نشیند: نگاشت سادکی می‌تواند سادکی را له کند.</span>
+			{:else}
+				<span>The triangle <TeX tex="[0,1,2]" /> lands on the edge <TeX tex="[w_0,w_1]" />: a simplicial map may squash a simplex flat.</span>
+			{/if}
 		{/if}
 	</div>
 </div>
@@ -98,12 +112,13 @@
 	<Segmented
 		bind:value={ex}
 		options={[
-			{ value: 'wrap', label: 'Wrap twice' },
-			{ value: 'collapse', label: 'Collapse' }
+			{ value: 'wrap', label: t('Wrap twice', 'دو بار پیچیدن') },
+			{ value: 'collapse', label: t('Collapse', 'له شدن') }
 		]}
-		label="Example"
+		label={t('Example', 'مثال')}
+		onchange={() => (s = 0)}
 	/>
-	<Timeline bind:value={t} duration={2} from="source" to="image" label="Carrying the source along the map" />
+	<Timeline bind:value={s} duration={2} from={t('source', 'مبدأ')} to={t('image', 'تصویر')} label={t('Carrying the source along the map', 'بردن مبدأ با نگاشت')} />
 </div>
 
 <style>

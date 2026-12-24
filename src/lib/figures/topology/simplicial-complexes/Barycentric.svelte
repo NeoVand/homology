@@ -7,17 +7,19 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
+	import { isolateMath, t } from '$lib/i18n';
 
 	type P = [number, number];
 	const V: P[] = [
-		[110, 352],
-		[530, 352],
-		[320, 66]
+		[110, 356],
+		[530, 356],
+		[320, 76]
 	];
 	const col = ['var(--gold-bright)', 'var(--teal)', 'var(--violet)'];
 	const hex = ['#f2d08f', '#5fd6cf', '#a493ff'];
 
-	let t = $state<[number, number, number]>([0.25, 0.35, 0.4]);
+	/** the three weights */
+	let w = $state<[number, number, number]>([0.25, 0.35, 0.4]);
 	let showAreas = $state(true);
 	let svgEl = $state<SVGSVGElement>();
 	let dragging = $state(false);
@@ -27,11 +29,11 @@
 
 	const area2 = (a: P, b: P, c: P) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
 	const A = area2(V[0], V[1], V[2]);
-	const toPoint = (w: number[]): P => [
-		w[0] * V[0][0] + w[1] * V[1][0] + w[2] * V[2][0],
-		w[0] * V[0][1] + w[1] * V[1][1] + w[2] * V[2][1]
+	const toPoint = (x: number[]): P => [
+		x[0] * V[0][0] + x[1] * V[1][0] + x[2] * V[2][0],
+		x[0] * V[0][1] + x[1] * V[1][1] + x[2] * V[2][1]
 	];
-	const p = $derived(toPoint(t));
+	const p = $derived(toPoint(w));
 
 	function bary(q: P): [number, number, number] {
 		const a0 = area2(q, V[1], V[2]) / A;
@@ -40,8 +42,8 @@
 	}
 
 	/** snap to corners and sides when close, so faces are easy to land on */
-	function snap(w: [number, number, number]): [number, number, number] {
-		const q = toPoint(w);
+	function snap(x: [number, number, number]): [number, number, number] {
+		const q = toPoint(x);
 		for (let i = 0; i < 3; i++) {
 			if (Math.hypot(q[0] - V[i][0], q[1] - V[i][1]) < 16) return [0, 1, 2].map((j) => (j === i ? 1 : 0)) as [number, number, number];
 		}
@@ -50,15 +52,15 @@
 			const j = (i + 1) % 3;
 			const k = (i + 2) % 3;
 			const h = Math.abs(A) / Math.hypot(V[j][0] - V[k][0], V[j][1] - V[k][1]);
-			if (Math.abs(w[i] * h) < 9 && w[j] >= -0.02 && w[k] >= -0.02) {
-				const s = Math.min(1, Math.max(0, w[j] / (w[j] + w[k] || 1)));
+			if (Math.abs(x[i] * h) < 9 && x[j] >= -0.02 && x[k] >= -0.02) {
+				const s = Math.min(1, Math.max(0, x[j] / (x[j] + x[k] || 1)));
 				const out: [number, number, number] = [0, 0, 0];
 				out[j] = s;
 				out[k] = 1 - s;
 				return out;
 			}
 		}
-		return w;
+		return x;
 	}
 
 	function svgPoint(e: PointerEvent): P | null {
@@ -66,11 +68,11 @@
 		const m = svgEl.getScreenCTM();
 		if (!m) return null;
 		const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
-		return [Math.min(630, Math.max(10, pt.x)), Math.min(410, Math.max(10, pt.y))];
+		return [Math.min(630, Math.max(10, pt.x)), Math.min(420, Math.max(10, pt.y))];
 	}
 	function moveTo(e: PointerEvent) {
 		const q = svgPoint(e);
-		if (q) t = snap(bary(q));
+		if (q) w = snap(bary(q));
 	}
 	function down(e: PointerEvent) {
 		dragging = true;
@@ -88,38 +90,62 @@
 		const s = d[e.key];
 		if (!s) return;
 		e.preventDefault();
-		t = snap(bary([p[0] + s[0], p[1] + s[1]]));
+		w = snap(bary([p[0] + s[0], p[1] + s[1]]));
 	}
 
 	const fmt = (x: number) => (Math.abs(x) < 0.005 ? '0' : x.toFixed(2));
 	const where = $derived.by(() => {
-		const zero = t.map((x) => Math.abs(x) < 0.005);
-		const neg = t.map((x) => x < -0.005);
+		const zero = w.map((x) => Math.abs(x) < 0.005);
+		const neg = w.map((x) => x < -0.005);
+		const S = '₀₁₂';
 		if (neg.some(Boolean)) {
 			const i = neg.indexOf(true);
-			return { kind: 'outside', text: `outside the triangle, because t${'₀₁₂'[i]} is negative` };
+			return {
+				kind: 'outside',
+				text: t(`The point is outside the triangle, because t${S[i]} is negative.`, isolateMath(`نقطه بیرون مثلث است، چون t${S[i]} منفی است.`))
+			};
 		}
 		const nz = zero.filter(Boolean).length;
 		if (nz === 2) {
 			const i = zero.indexOf(false);
-			return { kind: 'vertex', text: `at the corner v${'₀₁₂'[i]}: a 0-dimensional face`, face: [i] };
+			return {
+				kind: 'vertex',
+				text: t(`The point is at the corner v${S[i]}: a 0-dimensional face.`, isolateMath(`نقطه روی گوشهٔ v${S[i]} است: وجهی با بُعد صفر.`)),
+				face: [i]
+			};
 		}
 		if (nz === 1) {
 			const i = zero.indexOf(true);
 			const f = [0, 1, 2].filter((j) => j !== i);
-			return { kind: 'edge', text: `on the edge [v${'₀₁₂'[f[0]]}, v${'₀₁₂'[f[1]]}]: a 1-dimensional face (t${'₀₁₂'[i]} = 0)`, face: f };
+			const e = `[v${S[f[0]]}, v${S[f[1]]}]`;
+			return {
+				kind: 'edge',
+				text: t(`The point is on the edge ${e}: a 1-dimensional face (t${S[i]} = 0).`, isolateMath(`نقطه روی یال ${e} است: وجهی یک‌بعدی (t${S[i]} = 0).`)),
+				face: f
+			};
 		}
-		return { kind: 'inside', text: 'inside the triangle: all three coordinates are positive' };
+		return { kind: 'inside', text: t('The point is inside the triangle: all three coordinates are positive.', 'نقطه درون مثلث است: هر سه مختصه مثبت‌اند.') };
 	});
+	/** a term of the sum, "+ 0.35 v₁", with the sign of its weight */
+	const term = (i: number) => {
+		const x = fmt(Math.abs(w[i]));
+		const sign = w[i] < -0.005 ? '-' : i ? '+' : '';
+		return `${sign} ${x}\\,\\textcolor{${hex[i]}}{v_${i}} `;
+	};
 	const sub = (i: number): P[] => V.map((v, j) => (j === i ? p : v));
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 640 420" maxHeight={430} bind:svg={svgEl} label="A triangle with a draggable point and its three barycentric coordinates">
+	<Svg viewBox="0 0 640 {k > 1 ? 424 : 442}" maxHeight={440} bind:svg={svgEl} label={t('A triangle with a draggable point and its three barycentric coordinates', 'مثلثی با نقطه‌ای که می‌شود آن را کشید، و سه مختصهٔ گرانیگاهی آن')}>
 		<!-- the three sub-triangles: each has area proportional to the weight of the opposite corner -->
 		{#if showAreas && where.kind !== 'outside'}
 			{#each [0, 1, 2] as i (i)}
-				<polygon points={sub(i).map((q) => q.join(',')).join(' ')} fill={hex[i]} fill-opacity="0.13" stroke="none" />
+				{@const T = sub(i)}
+				<polygon points={T.map((q) => q.join(',')).join(' ')} fill={hex[i]} fill-opacity="0.17" stroke="none" />
+				<!-- its share of the area, written inside it while there is room -->
+				{#if w[i] > (k > 1 ? 0.16 : 0.09)}
+					<text x={(T[0][0] + T[1][0] + T[2][0]) / 3} y={(T[0][1] + T[1][1] + T[2][1]) / 3 + 5 * k} class="share" style="font-size:{17 * k}px !important; fill:{col[i]} !important">{fmt(w[i])}</text>
+				{/if}
 			{/each}
 		{/if}
 		<polygon points={V.map((q) => q.join(',')).join(' ')} class="tri" />
@@ -133,12 +159,11 @@
 		{/each}
 		<!-- weights hung at the corners -->
 		{#each V as v, i (i)}
-			{@const w = Math.max(0, t[i])}
-			<circle cx={v[0]} cy={v[1]} r={8 + 30 * Math.sqrt(w)} fill={hex[i]} fill-opacity="0.16" stroke={hex[i]} stroke-opacity="0.55" stroke-width="1.2" class="mass" />
+			<circle cx={v[0]} cy={v[1]} r={8 + 26 * Math.sqrt(Math.max(0, w[i]))} fill={hex[i]} fill-opacity="0.16" stroke={hex[i]} stroke-opacity="0.55" stroke-width="1.2" class="mass" />
 			<circle cx={v[0]} cy={v[1]} r="7" fill={hex[i]} class:hot={where.kind === 'vertex' && where.face?.[0] === i} />
 			<SvgTeX
 				x={v[0] + (i === 2 ? 0 : i === 0 ? -6 : 6) * k}
-				y={v[1] + (i === 2 ? -40 : 40) * (k > 1 ? 1.1 : 1)}
+				y={v[1] + (i === 2 ? -48 : 47)}
 				tex={`v_${i}`}
 				color={col[i]}
 				size={19 * k}
@@ -148,9 +173,9 @@
 			{#if k === 1}
 				<SvgTeX
 					x={v[0] + (i === 2 ? 92 : i === 0 ? -6 : 6)}
-					y={v[1] + (i === 2 ? -40 : 64)}
-					tex={`t_${i} = ${fmt(t[i])}`}
-					color={t[i] < -0.005 ? 'var(--rose)' : col[i]}
+					y={v[1] + (i === 2 ? -48 : 71)}
+					tex={`t_${i} = ${fmt(w[i])}`}
+					color={w[i] < -0.005 ? 'var(--rose)' : col[i]}
 					size={16}
 					w={130}
 					h={28}
@@ -163,11 +188,11 @@
 			class:dragging
 			role="slider"
 			tabindex="0"
-			aria-label="Point inside the triangle; use arrow keys to move"
+			aria-label={t('Point inside the triangle; use arrow keys to move', 'نقطهٔ درون مثلث؛ با کلیدهای جهت حرکتش دهید')}
 			aria-valuemin={0}
 			aria-valuemax={100}
-			aria-valuenow={Math.round(t[0] * 100)}
-			aria-valuetext={`t0 ${fmt(t[0])}, t1 ${fmt(t[1])}, t2 ${fmt(t[2])}`}
+			aria-valuenow={Math.round(w[0] * 100)}
+			aria-valuetext={`t0 ${fmt(w[0])}, t1 ${fmt(w[1])}, t2 ${fmt(w[2])}`}
 			onpointerdown={down}
 			onpointermove={move}
 			onpointerup={up}
@@ -178,23 +203,23 @@
 			<circle cx={p[0]} cy={p[1]} r={14 * k} class="ring" />
 			<circle cx={p[0]} cy={p[1]} r={7.5 * k} class="dot" />
 		</g>
-		<SvgTeX x={p[0] + 26} y={p[1] - 22} tex="p" color="var(--ink-bright)" size={19 * k} w={30 * k} h={30 * k} anchor="start" />
+		<SvgTeX x={p[0] + 15 * k} y={p[1] - 26 * k} tex="p" color="var(--ink-bright)" size={19 * k} w={30 * k} h={30 * k} />
 	</Svg>
 	<div class="readout ui" aria-live="polite">
 		<div class="eq">
-			<TeX tex={`p = ${fmt(t[0])}\\,\\textcolor{#f2d08f}{v_0} + ${fmt(t[1])}\\,\\textcolor{#5fd6cf}{v_1} + ${fmt(t[2])}\\,\\textcolor{#a493ff}{v_2}`} />
+			<TeX tex={`p = ${[0, 1, 2].map(term).join('')}`} />
 		</div>
 		<div class="sum">
-			<TeX tex={`t_0 + t_1 + t_2 = ${fmt(t[0] + t[1] + t[2])}`} />
+			<TeX tex={`t_0 + t_1 + t_2 = ${fmt(w[0] + w[1] + w[2])}`} />
 		</div>
-		<div class="where" class:out={where.kind === 'outside'}>The point is {where.text}.</div>
+		<div class="where" class:out={where.kind === 'outside'}>{where.text}</div>
 	</div>
 </div>
 <div class="bar ui">
-	<Button variant="ghost" onclick={() => (t = [1 / 3, 1 / 3, 1 / 3])}>Centre</Button>
-	<Button variant="ghost" onclick={() => (t = [0.5, 0.5, 0])}>Midpoint of an edge</Button>
-	<Button variant="ghost" onclick={() => (t = [0, 0, 1])}>A corner</Button>
-	<Toggle bind:checked={showAreas} label="Show areas" />
+	<Button variant="ghost" onclick={() => (w = [1 / 3, 1 / 3, 1 / 3])}>{t('Centre', 'مرکز')}</Button>
+	<Button variant="ghost" onclick={() => (w = [0.5, 0.5, 0])}>{t('Midpoint of an edge', 'وسط یک یال')}</Button>
+	<Button variant="ghost" onclick={() => (w = [0, 0, 1])}>{t('A corner', 'یک گوشه')}</Button>
+	<Toggle bind:checked={showAreas} label={t('Show areas', 'نمایش مساحت‌ها')} />
 </div>
 
 <style>
@@ -206,6 +231,12 @@
 		stroke: rgba(235, 229, 213, 0.65);
 		stroke-width: 2;
 		stroke-linejoin: round;
+	}
+	.share {
+		font-family: var(--font-ui);
+		font-weight: 600;
+		text-anchor: middle;
+		pointer-events: none;
 	}
 	.face-glow {
 		stroke: var(--gold-bright);

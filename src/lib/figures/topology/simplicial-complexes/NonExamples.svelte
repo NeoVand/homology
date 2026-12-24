@@ -2,12 +2,13 @@
 	// Figure: which pictures obey the two rules of a simplicial complex?
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Mark from '$lib/components/ui/Mark.svelte';
+	import { t } from '$lib/i18n';
 
 	type P = [number, number];
 	interface Panel {
 		ok: boolean;
-		title: string;
-		why: string;
+		title: [en: string, fa: string];
+		why: [en: string, fa: string];
 		tris: P[][];
 		edges?: [P, P][];
 		missing?: [P, P][];
@@ -18,8 +19,8 @@
 	const panels: Panel[] = [
 		{
 			ok: true,
-			title: 'Glued along an edge',
-			why: 'They meet in a whole common edge.',
+			title: ['Glued along an edge', 'چسبیده در یک یال'],
+			why: ['They meet in a whole common edge.', 'برخوردشان یک یال کامل و مشترک است.'],
 			tris: [
 				[
 					[30, 130],
@@ -41,8 +42,8 @@
 		},
 		{
 			ok: true,
-			title: 'Glued at a corner',
-			why: 'They meet in a single common vertex.',
+			title: ['Glued at a corner', 'چسبیده در یک گوشه'],
+			why: ['They meet in a single common vertex.', 'برخوردشان فقط یک رأس مشترک است.'],
 			tris: [
 				[
 					[24, 120],
@@ -65,8 +66,8 @@
 		},
 		{
 			ok: false,
-			title: 'A missing edge',
-			why: 'Rule 1 fails: a face of the triangle is not in the list.',
+			title: ['A missing edge', 'یک یال کم است'],
+			why: ['Rule 1 fails: a face of the triangle is not in the list.', 'قاعدهٔ ۱ برقرار نیست: یکی از وجه‌های مثلث در فهرست نیست.'],
 			tris: [
 				[
 					[40, 130],
@@ -88,8 +89,8 @@
 		},
 		{
 			ok: false,
-			title: 'A corner on an edge',
-			why: 'Rule 2 fails: they meet in a point that is a vertex of one but not of the other.',
+			title: ['A corner on an edge', 'گوشه‌ای روی یک یال'],
+			why: ['Rule 2 fails: they meet in a point that is a vertex of one but not of the other.', 'قاعدهٔ ۲ برقرار نیست: نقطهٔ برخورد رأسِ یکی هست ولی رأس دیگری نیست.'],
 			tris: [
 				[
 					[20, 130],
@@ -114,8 +115,8 @@
 		},
 		{
 			ok: false,
-			title: 'Overlapping triangles',
-			why: 'Rule 2 fails: they share a whole region that is not a face of either.',
+			title: ['Overlapping triangles', 'مثلث‌های روی هم افتاده'],
+			why: ['Rule 2 fails: they share a whole region that is not a face of either.', 'قاعدهٔ ۲ برقرار نیست: ناحیهٔ مشترکشان وجه هیچ‌کدام نیست.'],
 			tris: [
 				[
 					[25, 130],
@@ -133,7 +134,6 @@
 				[101.0, 101.5],
 				[86.5, 79.8]
 			],
-			bad: [[85.8, 92.1]],
 			verts: [
 				[25, 130],
 				[120, 130],
@@ -145,8 +145,8 @@
 		},
 		{
 			ok: false,
-			title: 'Edges that cross',
-			why: 'Rule 2 fails: two edges meet at a point that is not a vertex.',
+			title: ['Edges that cross', 'یال‌هایی که همدیگر را می‌برند'],
+			why: ['Rule 2 fails: two edges meet at a point that is not a vertex.', 'قاعدهٔ ۲ برقرار نیست: دو یال در نقطه‌ای به هم می‌رسند که رأس نیست.'],
 			tris: [],
 			edges: [
 				[
@@ -172,17 +172,14 @@
 <div class="grid">
 	{#each panels as pnl, i (i)}
 		<div class="cell" class:bad={!pnl.ok}>
-			<Svg viewBox="0 0 190 160" maxHeight={170} label="{pnl.title}: {pnl.ok ? 'allowed' : 'not allowed'}. {pnl.why}">
-				{#each pnl.tris as t, j (j)}
-					<polygon points={t.map((q) => q.join(',')).join(' ')} class="tri" class:second={j === 1} />
+			<Svg viewBox="0 0 190 160" maxHeight={170} label="{t(...pnl.title)}: {pnl.ok ? t('allowed', 'مجاز') : t('not allowed', 'غیرمجاز')}. {t(...pnl.why)}">
+				{#each pnl.tris as T, j (j)}
+					<polygon points={T.map((q) => q.join(',')).join(' ')} class="tri" class:second={j === 1} />
 				{/each}
-				{#if pnl.overlap}
-					<polygon points={pnl.overlap.map((q) => q.join(',')).join(' ')} class="ov" />
-				{/if}
-				{#each pnl.tris as t, j (j)}
+				{#each pnl.tris as T, j (j)}
 					{#each [0, 1, 2] as a (a)}
-						{@const p = t[a]}
-						{@const q = t[(a + 1) % 3]}
+						{@const p = T[a]}
+						{@const q = T[(a + 1) % 3]}
 						{@const isMissing =
 							pnl.missing?.some(
 								([m1, m2]) =>
@@ -191,6 +188,9 @@
 						<line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} class="edge" class:missing={isMissing} />
 					{/each}
 				{/each}
+				{#if pnl.overlap}
+					<polygon points={pnl.overlap.map((q) => q.join(',')).join(' ')} class="ov" />
+				{/if}
 				{#each pnl.edges ?? [] as [p, q], j (j)}
 					<line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} class="edge solo" />
 				{/each}
@@ -203,9 +203,9 @@
 			</Svg>
 			<div class="lbl ui">
 				<span class="mark"><Mark ok={pnl.ok} /></span>
-				<span class="t">{pnl.title}</span>
+				<span class="t">{t(...pnl.title)}</span>
 			</div>
-			<div class="why">{pnl.why}</div>
+			<div class="why">{t(...pnl.why)}</div>
 		</div>
 	{/each}
 </div>
@@ -237,7 +237,11 @@
 		fill: rgba(164, 147, 255, 0.16);
 	}
 	.ov {
-		fill: rgba(242, 141, 182, 0.45);
+		fill: rgba(242, 141, 182, 0.55);
+		stroke: var(--rose);
+		stroke-width: 2;
+		stroke-linejoin: round;
+		filter: url(#glow);
 	}
 	.edge {
 		stroke: rgba(235, 229, 213, 0.75);

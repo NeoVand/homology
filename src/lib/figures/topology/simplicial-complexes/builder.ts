@@ -254,27 +254,28 @@ export function checkDrawing(D: Drawing, tol = 4): Problem[] {
 	return problems;
 }
 
-/** A plain-words description of a problem, for the readout. */
-export function describe(p: Problem, name: (s: number[]) => string): string {
-	const [a, b] = p.parts;
+/** A plain-words description of a problem, for the readout: [English, Persian]. */
+export function describe(p: Problem, name: (s: number[]) => string): [en: string, fa: string] {
+	const a = name(p.parts[0]);
+	const b = p.parts[1] ? name(p.parts[1]) : '';
 	switch (p.kind) {
 		case 'missing-face':
-			return `Rule 1: the edge ${name(a)} of triangle ${name(b)} is missing.`;
+			return [`Rule 1: the edge ${a} of triangle ${b} is missing.`, `قاعدهٔ ۱: یال ${a} از مثلث ${b} کم است.`];
 		case 'vertex-on-edge':
-			return `Rule 2: vertex ${name(a)} sits on edge ${name(b)}, which is not one of its faces.`;
+			return [`Rule 2: vertex ${a} sits on edge ${b}, but is not one of its faces.`, `قاعدهٔ ۲: رأس ${a} روی یال ${b} نشسته، ولی وجه آن نیست.`];
 		case 'vertex-in-triangle':
-			return `Rule 2: vertex ${name(a)} sits inside triangle ${name(b)}.`;
+			return [`Rule 2: vertex ${a} sits inside triangle ${b}.`, `قاعدهٔ ۲: رأس ${a} درون مثلث ${b} است.`];
 		case 'edges-cross':
-			return `Rule 2: edges ${name(a)} and ${name(b)} cross at a point that is not a vertex.`;
+			return [`Rule 2: edges ${a} and ${b} cross at a point that is not a vertex.`, `قاعدهٔ ۲: یال‌های ${a} و ${b} در نقطه‌ای همدیگر را می‌برند که رأس نیست.`];
 		case 'edges-overlap':
-			return `Rule 2: edges ${name(a)} and ${name(b)} lie on top of each other.`;
+			return [`Rule 2: edges ${a} and ${b} lie on top of each other.`, `قاعدهٔ ۲: یال‌های ${a} و ${b} روی هم افتاده‌اند.`];
 		case 'edge-through-triangle':
-			return `Rule 2: edge ${name(a)} runs through the inside of triangle ${name(b)}.`;
+			return [`Rule 2: edge ${a} runs through the inside of triangle ${b}.`, `قاعدهٔ ۲: یال ${a} از درون مثلث ${b} می‌گذرد.`];
 		case 'triangles-overlap':
-			return `Rule 2: triangles ${name(a)} and ${name(b)} overlap.`;
+			return [`Rule 2: triangles ${a} and ${b} overlap.`, `قاعدهٔ ۲: مثلث‌های ${a} و ${b} روی هم افتاده‌اند.`];
 		case 'flat-triangle':
-			return `Triangle ${name(a)} is squashed flat: its corners lie on one line.`;
+			return [`Triangle ${a} is squashed flat: its corners lie on one line.`, `مثلث ${a} تخت شده است: گوشه‌هایش روی یک خط‌اند.`];
 		case 'same-point':
-			return `Vertices ${name(a)} and ${name(b)} sit on the same spot.`;
+			return [`Vertices ${a} and ${b} sit on the same spot.`, `رأس‌های ${a} و ${b} روی یک نقطه‌اند.`];
 	}
 }

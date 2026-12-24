@@ -2,6 +2,7 @@
 	// Pascal's triangle, rows 0–5. Row n+1 counts the faces of the n-simplex:
 	// entry k+1 of that row is the number of k-dimensional faces.
 	import Svg from '$lib/components/svg/Svg.svelte';
+	import { num, t } from '$lib/i18n';
 	import { binom } from './data';
 
 	let {
@@ -21,7 +22,7 @@
 	const pos = (m: number, j: number) => [x0 + (j - m / 2) * dx, y0 + m * dy] as const;
 </script>
 
-<Svg viewBox="0 0 {W} {y0 + (rows - 1) * dy + 28}" maxHeight={300} label="Pascal's triangle; row n+1 counts the faces of the n-simplex">
+<Svg viewBox="0 0 {W} {y0 + (rows - 1) * dy + 28}" maxHeight={300} label={t('Pascal’s triangle; row n+1 counts the faces of the n-simplex', 'مثلث پاسکال؛ سطر n+1 وجه‌های سادک n‌بعدی را می‌شمارد')}>
 	<!-- the active row -->
 	{#if n + 1 < rows}
 		{@const [ax] = pos(n + 1, 0)}
@@ -43,7 +44,7 @@
 				class:pickable
 				role={pickable ? 'button' : undefined}
 				tabindex={pickable ? 0 : undefined}
-				aria-label={pickable ? `${binom(m, j)} faces of dimension ${j - 1} in the ${m - 1}-simplex` : undefined}
+				aria-label={pickable ? t(`${binom(m, j)} faces of dimension ${j - 1} in the ${m - 1}-simplex`, `${num(binom(m, j))} وجه ${num(j - 1)}‌بعدی در ${num(m - 1)}-سادک`) : undefined}
 				onclick={() => {
 					if (!pickable) return;
 					n = m - 1;
@@ -58,7 +59,7 @@
 				}}
 			>
 				<circle cx={x} cy={y} r={active ? 17 : 15} class="disc" />
-				<text {x} y={y + 5} text-anchor="middle" class="num">{binom(m, j)}</text>
+				<text {x} y={y + 5} text-anchor="middle" class="num">{num(binom(m, j))}</text>
 			</g>
 		{/each}
 	{/each}

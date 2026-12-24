@@ -8,6 +8,7 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { checkDrawing, closeUnderFaces, describe, segDist, type Pt } from './builder';
 	import Mark from '$lib/components/ui/Mark.svelte';
+	import { num, t } from '$lib/i18n';
 
 	type Tool = 'move' | 'vertex' | 'edge' | 'triangle' | 'erase';
 	interface Vtx {
@@ -19,9 +20,9 @@
 	const W = 640;
 	const H = 400;
 
-	const presets: Record<string, { name: string; verts: Vtx[]; gens: number[][] }> = {
+	const presets: Record<string, { name: [en: string, fa: string]; verts: Vtx[]; gens: number[][] }> = {
 		glued: {
-			name: 'Good complex',
+			name: ['Good complex', 'همبافت درست'],
 			verts: [
 				{ id: 0, x: 120, y: 300 },
 				{ id: 1, x: 270, y: 310 },
@@ -39,7 +40,7 @@
 			])
 		},
 		hollow: {
-			name: 'Hollow triangle',
+			name: ['Hollow triangle', 'مثلث توخالی'],
 			verts: [
 				{ id: 0, x: 200, y: 320 },
 				{ id: 1, x: 440, y: 320 },
@@ -52,7 +53,7 @@
 			]
 		},
 		tjunction: {
-			name: 'Corner on an edge',
+			name: ['Corner on an edge', 'گوشه‌ای روی یک یال'],
 			verts: [
 				{ id: 0, x: 140, y: 320 },
 				{ id: 1, x: 340, y: 320 },
@@ -67,7 +68,7 @@
 			])
 		},
 		crossing: {
-			name: 'Crossing edges',
+			name: ['Crossing edges', 'یال‌های متقاطع'],
 			verts: [
 				{ id: 0, x: 170, y: 300 },
 				{ id: 1, x: 470, y: 110 },
@@ -110,7 +111,26 @@
 	);
 	const badKeys = $derived(new Set(problems.flatMap((p) => p.parts.map(key))));
 	const missing = $derived(problems.filter((p) => p.kind === 'missing-face').map((p) => p.parts[0]));
-	const name = (s: number[]) => (s.length === 1 ? `${s[0]}` : `[${s.join(',')}]`);
+	// [0,1] typed inside a sentence keeps its order in Persian text too
+	const name = (s: number[]) => (s.length === 1 ? num(s[0]) : `\u2066[${s.join(',')}]\u2069`);
+
+	/** where the number of a vertex goes: the direction that stays farthest from the edges meeting there */
+	const labelDir = $derived.by(() => {
+		const out = new Map<number, Pt>();
+		for (const v of verts) {
+			const ends = gens.flatMap((g) => (g.includes(v.id) ? g.filter((w) => w !== v.id) : []));
+			const angles = ends.map((w) => Math.atan2(P(w)[1] - v.y, P(w)[0] - v.x));
+			let best = -Math.PI / 4;
+			let room = -1;
+			for (let i = 0; i < 24; i++) {
+				const a = -Math.PI / 4 + (i * Math.PI) / 12;
+				const free = Math.min(Math.PI, ...angles.map((b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)))));
+				if (free > room + 1e-9) [best, room] = [a, free];
+			}
+			out.set(v.id, [Math.cos(best), Math.sin(best)]);
+		}
+		return out;
+	});
 
 	function load(k: string) {
 		verts = structuredClone(presets[k].verts);
@@ -195,12 +215,12 @@
 			}
 		}
 		if (be) return { kind: 'edge', s: be };
-		for (const t of tris) {
-			const [a, b, c] = t.map(P);
+		for (const T of tris) {
+			const [a, b, c] = T.map(P);
 			const s1 = (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
 			const s2 = (c[0] - b[0]) * (p[1] - b[1]) - (c[1] - b[1]) * (p[0] - b[0]);
 			const s3 = (a[0] - c[0]) * (p[1] - c[1]) - (a[1] - c[1]) * (p[0] - c[0]);
-			if ((s1 > 0 && s2 > 0 && s3 > 0) || (s1 < 0 && s2 < 0 && s3 < 0)) return { kind: 'triangle', s: t };
+			if ((s1 > 0 && s2 > 0 && s3 > 0) || (s1 < 0 && s2 < 0 && s3 < 0)) return { kind: 'triangle', s: T };
 		}
 		return null;
 	}
@@ -266,20 +286,22 @@
 		pending = [];
 	});
 
-	const tools = [
-		{ value: 'move' as Tool, label: 'Move' },
-		{ value: 'vertex' as Tool, label: '+ Vertex' },
-		{ value: 'edge' as Tool, label: '+ Edge' },
-		{ value: 'triangle' as Tool, label: '+ Triangle' },
-		{ value: 'erase' as Tool, label: 'Erase' }
-	];
-	const hints: Record<Tool, string> = {
-		move: 'Drag a vertex to move it.',
-		vertex: 'Tap empty space to add a vertex.',
-		edge: 'Tap two vertices (or empty space) to join them by an edge.',
-		triangle: 'Tap three vertices (or empty space) to fill a triangle.',
-		erase: 'Tap a vertex, edge or triangle to delete it.'
-	};
+	const tools = $derived([
+		{ value: 'move' as Tool, label: t('Move', 'جابه‌جایی') },
+		{ value: 'vertex' as Tool, label: t('+ Vertex', '+ رأس') },
+		{ value: 'edge' as Tool, label: t('+ Edge', '+ یال') },
+		{ value: 'triangle' as Tool, label: t('+ Triangle', '+ مثلث') },
+		{ value: 'erase' as Tool, label: t('Erase', 'پاک‌کن') }
+	]);
+	const hint = $derived(
+		{
+			move: t('Drag a vertex to move it.', 'رأس را بکشید تا جابه‌جا شود.'),
+			vertex: t('Tap empty space to add a vertex.', 'روی جای خالی بزنید تا رأسی اضافه شود.'),
+			edge: t('Tap two vertices (or empty space) to join them by an edge.', 'روی دو رأس (یا جای خالی) بزنید تا یالی آن‌ها را به هم وصل کند.'),
+			triangle: t('Tap three vertices (or empty space) to fill a triangle.', 'روی سه رأس (یا جای خالی) بزنید تا مثلثی پر شود.'),
+			erase: t('Tap a vertex, edge or triangle to delete it.', 'روی یک رأس، یال یا مثلث بزنید تا پاک شود.')
+		}[tool]
+	);
 	const nE = $derived(edges.length);
 	const nT = $derived(tris.length);
 </script>
@@ -290,20 +312,20 @@
 			viewBox="0 0 {W} {H}"
 			maxHeight={420}
 			bind:svg={svgEl}
-			label="A drawing board for building a simplicial complex from vertices, edges and triangles"
+			label={t('A drawing board for building a simplicial complex from vertices, edges and triangles', 'صفحه‌ای برای ساختن همبافت سادکی از رأس، یال و مثلث')}
 			onpointerdown={down}
 			onpointermove={move}
 			onpointerup={up}
 			onpointerleave={() => (hoverKey = null)}
 		>
 			<rect x="0" y="0" width={W} height={H} fill="transparent" />
-			{#each tris as t (key(t))}
-				{@const pts = t.map(P)}
+			{#each tris as T (key(T))}
+				{@const pts = T.map(P)}
 				<polygon
 					points={pts.map((q) => q.join(',')).join(' ')}
 					class="tri"
-					class:bad={badKeys.has(key(t))}
-					class:hov={tool === 'erase' && hoverKey === key(t)}
+					class:bad={badKeys.has(key(T))}
+					class:hov={tool === 'erase' && hoverKey === key(T)}
 				/>
 			{/each}
 			{#each missing as m (key(m))}
@@ -330,43 +352,44 @@
 				<circle cx={pr.at[0]} cy={pr.at[1]} r="10" class="marker amber" />
 			{/each}
 			{#each verts as v (v.id)}
+				{@const [dx, dy] = labelDir.get(v.id) ?? [0.7, -0.7]}
 				<g class="vtx" class:pending={pending.includes(v.id)} class:bad={badKeys.has(String(v.id))} class:hov={hoverKey === String(v.id)}>
 					<circle cx={v.x} cy={v.y} r={Math.max(20, 16 * u)} class="vhit" />
 					<circle cx={v.x} cy={v.y} r={(pending.includes(v.id) ? 9 : 7) * vs} class="vdot" />
-					<text x={v.x + 11 * ls} y={v.y - 9 * ls} class="vlbl" style="font-size:{12 * ls}px">{v.id}</text>
+					<text x={v.x + 17 * ls * dx} y={v.y + 17 * ls * dy + 4.5 * ls} class="vlbl" style="font-size:{13 * ls}px !important">{v.id}</text>
 				</g>
 			{/each}
 		</Svg>
 	</div>
 	<div class="side ui" aria-live="polite">
 		<div class="fv">
-			<div><span class="k">vertices</span><span class="n">{verts.length}</span></div>
-			<div><span class="k">edges</span><span class="n">{nE}</span></div>
-			<div><span class="k">triangles</span><span class="n">{nT}</span></div>
+			<div><span class="k">{t('vertices', 'رأس')}</span><span class="n">{num(verts.length)}</span></div>
+			<div><span class="k">{t('edges', 'یال')}</span><span class="n">{num(nE)}</span></div>
+			<div><span class="k">{t('triangles', 'مثلث')}</span><span class="n">{num(nT)}</span></div>
 		</div>
 		<div class="fvec"><TeX tex={`(n_0, n_1, n_2) = (${verts.length}, ${nE}, ${nT})`} /></div>
 		{#if problems.length === 0}
-			<div class="status ok"><Mark ok /> This is a simplicial complex.</div>
+			<div class="status ok"><Mark ok /> {t('This is a simplicial complex.', 'این یک همبافت سادکی است.')}</div>
 		{:else}
-			<div class="status bad"><Mark ok={false} /> Not a simplicial complex ({problems.length} {problems.length === 1 ? 'problem' : 'problems'})</div>
+			<div class="status bad"><Mark ok={false} /> {t(`Not a simplicial complex (${problems.length} ${problems.length === 1 ? 'problem' : 'problems'})`, `همبافت سادکی نیست (${num(problems.length)} ایراد)`)}</div>
 			<ul class="probs">
 				{#each problems.slice(0, 3) as pr, i (i)}
-					<li class:amber={pr.kind === 'missing-face'}>{describe(pr, name)}</li>
+					<li class:amber={pr.kind === 'missing-face'}>{t(...describe(pr, name))}</li>
 				{/each}
-				{#if problems.length > 3}<li class="more">…and {problems.length - 3} more.</li>{/if}
+				{#if problems.length > 3}<li class="more">{t(`…and ${problems.length - 3} more.`, `… و ${num(problems.length - 3)} تای دیگر.`)}</li>{/if}
 			</ul>
 		{/if}
-		<div class="hint">{hints[tool]}</div>
+		<div class="hint">{hint}</div>
 	</div>
 </div>
 <div class="bar ui">
-	<Segmented bind:value={tool} options={tools} label="Tool" />
-	<Toggle bind:checked={autofill} label="Fill in missing faces (rule 1)" />
+	<Segmented bind:value={tool} options={tools} label={t('Tool', 'ابزار')} />
+	<Toggle bind:checked={autofill} label={t('Fill in missing faces (rule 1)', 'پر کردن وجه‌های جاافتاده (قاعدهٔ ۱)')} />
 </div>
 <div class="bar presets ui">
-	<span class="plabel">Start from:</span>
+	<span class="plabel">{t('Start from:', 'شروع از:')}</span>
 	{#each Object.entries(presets) as [k, p] (k)}
-		<Button variant="subtle" onclick={() => load(k)}>{p.name}</Button>
+		<Button variant="subtle" onclick={() => load(k)}>{t(...p.name)}</Button>
 	{/each}
 	<Button
 		variant="subtle"
@@ -374,7 +397,7 @@
 			verts = [];
 			gens = [];
 			pending = [];
-		}}>Clear</Button
+		}}>{t('Clear', 'پاک کردن')}</Button
 	>
 </div>
 
@@ -461,7 +484,8 @@
 	}
 	.vlbl {
 		font-family: var(--font-ui);
-		fill: var(--ink-faint) !important;
+		fill: var(--ink-dim) !important;
+		text-anchor: middle;
 		pointer-events: none;
 	}
 	.moving .vtx {

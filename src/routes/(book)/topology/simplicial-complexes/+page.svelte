@@ -257,12 +257,13 @@
 	\(n+1\) of Pascal’s triangle lists the faces of the \(n\)-simplex, dimension by dimension. Try it in the figure.
 </p>
 
-<Figure num="2.5.1" title="The simplices and their faces" hint="Drag to rotate · tap a count or an entry">
+<Figure num="2.5.1" title="The simplices and their faces" hint="Drag to rotate · tap a count or a set">
 	<SimplexGallery />
 	{#snippet caption()}
 		Choose a simplex \(\Delta^0, \dots, \Delta^4\) below, then a kind of face; the faces light up one at a time while they are
-		counted, and the count appears in Pascal’s triangle. (\(\Delta^4\) does not fit in space: what you see is its shadow, and the
-		edge through the middle does not really meet the triangle it passes.)
+		counted, each with its set of vertices, and the count appears in Pascal’s triangle. Tap a set to see that face alone.
+		(\(\Delta^4\) does not fit in space: what you see is its shadow, and the edge through the middle does not really meet the triangle
+		it passes.)
 	{/snippet}
 </Figure>
 
@@ -308,8 +309,8 @@
 <Figure num="2.5.2" title="Barycentric coordinates" hint="Drag the point · use arrow keys">
 	<Barycentric />
 	{#snippet caption()}
-		Drag \(p\) around. The discs at the corners show the weights \(t_0, t_1, t_2\); the shaded pieces show the same numbers as shares
-		of the area. Slide \(p\) onto an edge and the coordinate of the opposite corner becomes \(0\); push it outside and a coordinate
+		Drag \(p\) around. The discs at the corners show the weights \(t_0, t_1, t_2\); the three shaded pieces show the same numbers as
+		shares of the area, each opposite its own corner. Slide \(p\) onto an edge and the coordinate of the opposite corner becomes \(0\); push it outside and a coordinate
 		turns negative.
 	{/snippet}
 </Figure>
@@ -735,8 +736,9 @@
 <Figure num="2.5.8" title="Orientations" hint="Press the buttons">
 	<Orientation />
 	{#snippet caption()}
-		Rearrange the vertices of the edge and the triangle. The arrows show the direction each order describes: an even number of swaps
-		(gold) keeps the triangle anticlockwise, an odd number (violet) turns it clockwise. Notice that a rotation is two swaps.
+		Rearrange the vertices of the edge and the triangle. The arrows show the direction each order describes. The six orders of the
+		triangle fall into two groups of three: an even number of swaps (gold) keeps it anticlockwise, an odd number (violet) turns it
+		clockwise. A single swap always crosses to the other group; a rotation is two swaps and stays.
 	{/snippet}
 </Figure>
 
@@ -838,10 +840,10 @@
 	vertex, and a triangle containing that edge — a <em>flag</em> \(v \subset e \subset t\).
 </p>
 
-<Figure num="2.5.11" title="Barycentric subdivision" hint="Step forward · hover a small triangle">
+<Figure num="2.5.11" title="Barycentric subdivision" hint="Step forward · tap a small triangle">
 	<Subdivision />
 	{#snippet caption()}
-		A triangle with an edge attached, subdivided once and twice. Each triangle becomes six and each edge two. Hover a small triangle to
+		A triangle with an edge attached, subdivided once and twice. Each triangle becomes six and each edge two. Tap a small triangle to
 		see the flag — vertex, edge, triangle — it was built from. The quantity \(V - E + F\) never changes.
 	{/snippet}
 </Figure>
@@ -897,9 +899,9 @@
 <Figure num="2.5.12" title="Three Δ-complexes">
 	<DeltaComplexes />
 	{#snippet caption()}
-		Not simplicial complexes, but legitimate Δ-complexes. A circle from one edge whose two ends are the same vertex. A sphere from two
-		triangles glued along their whole boundaries, so they have the same three corners. A torus from two triangles \(U\) and \(L\): the
-		square cut by one diagonal \(c\), with all four corners glued into one vertex.
+		Not simplicial complexes, but legitimate Δ-complexes: the pieces, and what they glue up to. A circle from one edge whose two ends
+		are the same vertex. A sphere from two triangles glued along their whole boundaries, so they have the same three corners. A torus
+		from two triangles \(U\) and \(L\): the square cut by one diagonal \(c\), with all four corners glued into one vertex.
 	{/snippet}
 </Figure>
 
