@@ -93,6 +93,11 @@
 	const f2 = (x: number) => (x < -0.005 ? '-' : '') + Math.abs(x).toFixed(2);
 </script>
 
+{#snippet bead(at: P, label: string, tex: string, color: string, dy: number, ondrag: (q: P) => void, onkey: (dx: number, dy: number) => void)}
+	<Handle x={at[0]} y={at[1]} r={8} {color} {label} {ondrag} {onkey} />
+	<SvgTeX x={at[0]} y={at[1] + dy} {tex} size={15} {color} w={50} h={20} />
+{/snippet}
+
 <div bind:clientWidth={cw}>
 	<Svg
 		viewBox="0 0 {VW} {VH}"
@@ -139,10 +144,6 @@
 		<SvgTeX x={H.x + H.w - 24} y={H.edge + 18} tex={'\\partial\\mathbb H^2'} size={14} color="var(--teal)" w={50} h={22} />
 		<text x={D.x} y={D.y - D.r - 13} class="gone-label">{t('missing from this chart', 'در این کارت نیست')}</text>
 
-		{#snippet bead(at: P, label: string, tex: string, color: string, dy: number, ondrag: (q: P) => void, onkey: (dx: number, dy: number) => void)}
-			<Handle x={at[0]} y={at[1]} r={8} {color} {label} {ondrag} {onkey} />
-			<SvgTeX x={at[0]} y={at[1] + dy} {tex} size={15} {color} w={50} h={20} />
-		{/snippet}
 		{@const keyP = (dx: number, dy: number) => moveP([fp[0] + 0.05 * dx, fp[1] - 0.05 * dy])}
 		{@const keyQ = (dx: number) => moveQ(fq[0] + 0.05 * dx)}
 		{@render bead(inDisk(p), t('The interior point p', 'نقطهٔ درونی p'), 'p', 'var(--violet)', -20, dragPDisk, keyP)}
