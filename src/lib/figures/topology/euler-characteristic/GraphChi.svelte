@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Figure: the Euler characteristic of a graph, V − E, and what it counts:
 	// (number of pieces) − (number of independent loops). Every new edge either
-	// joins two pieces or closes a new loop.
+	// joins two pieces or closes a new loop; tap a gold edge to see the loop it closes.
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
@@ -9,6 +9,7 @@
 	import { analyseGraph, fundamentalLoop, type Edge } from './graph';
 	import { segDist, type Pt } from '../simplicial-complexes/builder';
 	import Mark from '$lib/components/ui/Mark.svelte';
+	import { num, t } from '$lib/i18n';
 
 	interface Vtx {
 		id: number;
@@ -17,9 +18,11 @@
 	}
 	const W = 600;
 	const H = 360;
-	const presets: Record<string, { name: string; verts: Vtx[]; edges: Edge[] }> = {
+	const ek = (e: Edge) => (e[0] < e[1] ? `${e[0]},${e[1]}` : `${e[1]},${e[0]}`);
+	const presetName = (k: string) =>
+		k === 'theta' ? t('Theta', 'تتا') : k === 'eight' ? t('Figure eight', 'هشتِ لاتین') : k === 'tree' ? t('A tree', 'یک درخت') : k === 'k4' ? 'K₄' : t('Two pieces', 'دو تکه');
+	const presets: Record<string, { verts: Vtx[]; edges: Edge[] }> = {
 		theta: {
-			name: 'Theta',
 			verts: [
 				{ id: 0, x: 170, y: 180 },
 				{ id: 1, x: 430, y: 180 },
@@ -36,8 +39,24 @@
 				[4, 1]
 			]
 		},
+		eight: {
+			verts: [
+				{ id: 0, x: 300, y: 180 },
+				{ id: 1, x: 130, y: 85 },
+				{ id: 2, x: 130, y: 275 },
+				{ id: 3, x: 470, y: 85 },
+				{ id: 4, x: 470, y: 275 }
+			],
+			edges: [
+				[0, 1],
+				[1, 2],
+				[0, 2],
+				[0, 3],
+				[3, 4],
+				[0, 4]
+			]
+		},
 		tree: {
-			name: 'A tree',
 			verts: [
 				{ id: 0, x: 120, y: 260 },
 				{ id: 1, x: 220, y: 170 },
@@ -55,7 +74,6 @@
 			]
 		},
 		k4: {
-			name: 'K₄',
 			verts: [
 				{ id: 0, x: 300, y: 60 },
 				{ id: 1, x: 160, y: 290 },
@@ -72,7 +90,6 @@
 			]
 		},
 		two: {
-			name: 'Two pieces',
 			verts: [
 				{ id: 0, x: 110, y: 120 },
 				{ id: 1, x: 230, y: 90 },
@@ -96,31 +113,59 @@
 	let mode = $state<'add' | 'move' | 'delete'>('add');
 	let sel = $state<number | null>(null);
 	let hoverEdge = $state<number | null>(null);
+	/** the edge that was tapped, named by its ends */
+	let tapped = $state<string | null>(null);
 	let dragId = $state<number | null>(null);
 	let nextId = $state(5);
-	let lastMsg = $state('');
+	type Msg = '' | 'joined' | 'loop' | 'vertex' | 'unedge' | 'unvertex' | 'bridge' | 'shows';
+	let last = $state<Msg>('');
+	const msg = $derived(
+		{
+			'': t('Each gold edge closes a loop. Tap one to see its loop.', 'هر یالِ طلایی یک طوقه را می‌بندد. روی یکی بزنید تا طوقه‌اش را ببینید.'),
+			joined: t(
+				'That edge joined two pieces into one: E went up by 1 and the number of pieces went down by 1.',
+				'آن یال دو تکه را یکی کرد: یک یال بیشتر، یک تکه کمتر.'
+			),
+			loop: t(
+				'That edge closed a new loop: E went up by 1 and the number of independent loops went up by 1.',
+				'آن یال طوقهٔ تازه‌ای را بست: یک یال بیشتر، یک طوقهٔ مستقل بیشتر.'
+			),
+			vertex: t(
+				'A new vertex on its own is a new piece: V and the number of pieces both went up by 1.',
+				'رأسِ تازه‌ای که تنها باشد خودش یک تکه است: یک رأس بیشتر، یک تکه بیشتر.'
+			),
+			unedge: t('Removed an edge.', 'یک یال برداشته شد.'),
+			unvertex: t('Removed a vertex and its edges.', 'یک رأس با یال‌هایش برداشته شد.'),
+			bridge: t('This edge belongs to the tree that holds its piece together. The gold ones close loops.', 'این یال جزوِ درختی است که تکه‌اش را به هم پیوسته نگه می‌دارد. یال‌های طلایی‌اند که طوقه می‌بندند.'),
+			shows: t('This is the loop that the gold edge closes, with edges of the tree.', 'این طوقه‌ای است که یالِ طلایی همراه با یال‌های درخت می‌بندد.')
+		}[last]
+	);
 	let svgEl = $state<SVGSVGElement>();
 	let cw = $state(600);
 	const u = $derived(W / Math.max(cw, 1));
 	const vs = $derived(Math.max(1, 0.78 * u));
 
 	const A = $derived(analyseGraph(verts.map((v) => v.id), edges));
-	const loopSet = $derived(
-		hoverEdge !== null && !A.inTree[hoverEdge] ? new Set(fundamentalLoop(edges, A.inTree, hoverEdge)) : new Set<number>()
-	);
+	const shown = $derived.by(() => {
+		if (hoverEdge !== null && hoverEdge < edges.length) return hoverEdge;
+		const i = edges.findIndex((e) => ek(e) === tapped);
+		return i < 0 ? null : i;
+	});
+	const loopSet = $derived(shown !== null && !A.inTree[shown] ? new Set(fundamentalLoop(edges, A.inTree, shown)) : new Set<number>());
 	const pieceCols = ['#74a9ff', '#5fd6cf', '#a493ff', '#f28db6', '#84d9a2', '#f4b55f'];
 	const P = (id: number): Pt => {
 		const v = verts.find((x) => x.id === id)!;
 		return [v.x, v.y];
 	};
-	const ek = (e: Edge) => (e[0] < e[1] ? `${e[0]},${e[1]}` : `${e[1]},${e[0]}`);
 
 	function load(k: string) {
 		verts = structuredClone(presets[k].verts);
 		edges = structuredClone(presets[k].edges);
 		nextId = Math.max(-1, ...verts.map((v) => v.id)) + 1;
 		sel = null;
-		lastMsg = '';
+		tapped = null;
+		hoverEdge = null;
+		last = '';
 	}
 	function svgPoint(e: PointerEvent): Pt | null {
 		if (!svgEl) return null;
@@ -159,19 +204,19 @@
 		const i = edges.findIndex((e) => ek(e) === key);
 		if (i >= 0) {
 			edges = edges.filter((_, j) => j !== i);
-			lastMsg = 'Removed that edge.';
+			last = 'unedge';
 			return;
 		}
 		const joins = A.pieceOf.get(a) !== A.pieceOf.get(b);
 		edges = [...edges, [a, b]];
-		lastMsg = joins
-			? 'That edge joined two pieces into one: E went up by 1 and the number of pieces went down by 1.'
-			: 'That edge closed a new loop: E went up by 1 and the number of independent loops went up by 1.';
+		last = joins ? 'joined' : 'loop';
+		if (!joins) tapped = key;
 	}
 	function down(e: PointerEvent) {
 		if (e.button !== 0) return;
 		const p = svgPoint(e);
 		if (!p) return;
+		if (e.pointerType !== 'mouse') hoverEdge = null;
 		const v = hitVertex(p);
 		if (mode === 'move') {
 			if (v !== null) {
@@ -185,23 +230,31 @@
 			if (v !== null) {
 				verts = verts.filter((x) => x.id !== v);
 				edges = edges.filter((ed) => !ed.includes(v));
-				lastMsg = 'Removed a vertex and its edges.';
+				last = 'unvertex';
 			} else {
 				const i = hitEdge(p);
 				if (i !== null) {
 					edges = edges.filter((_, j) => j !== i);
-					lastMsg = 'Removed an edge.';
+					hoverEdge = null;
+					last = 'unedge';
 				}
 			}
 			return;
 		}
 		// add mode
 		if (v === null) {
-			if (hitEdge(p) !== null) return;
+			const i = hitEdge(p);
+			if (i !== null) {
+				// a tap on an edge: show the loop it closes
+				sel = null;
+				tapped = tapped === ek(edges[i]) ? null : ek(edges[i]);
+				last = tapped === null ? '' : A.inTree[i] ? 'bridge' : 'shows';
+				return;
+			}
 			const id = nextId;
 			nextId += 1;
 			verts = [...verts, { id, x: p[0], y: p[1] }];
-			lastMsg = 'A new vertex on its own is a new piece: V and the number of pieces both went up by 1.';
+			last = 'vertex';
 			if (sel !== null) {
 				addEdge(sel, id);
 				sel = id;
@@ -222,7 +275,7 @@
 			verts = verts.map((v) => (v.id === dragId ? { ...v, x: p[0], y: p[1] } : v));
 			return;
 		}
-		hoverEdge = hitVertex(p) === null ? hitEdge(p) : null;
+		hoverEdge = e.pointerType === 'mouse' && hitVertex(p) === null ? hitEdge(p) : null;
 	}
 	$effect(() => {
 		void mode;
@@ -236,7 +289,7 @@
 			viewBox="0 0 {W} {H}"
 			maxHeight={380}
 			bind:svg={svgEl}
-			label="A graph you can edit; its pieces and loops are counted"
+			label={t('A graph you can edit; its pieces and loops are counted', 'گرافی که می‌توانید ویرایشش کنید؛ تکه‌ها و طوقه‌هایش شمرده می‌شوند')}
 			onpointerdown={down}
 			onpointermove={move}
 			onpointerup={() => (dragId = null)}
@@ -254,7 +307,7 @@
 					class="edge"
 					class:extra={!tree}
 					class:inloop={loopSet.has(i)}
-					class:hov={hoverEdge === i}
+					class:hov={shown === i}
 					style={tree ? `stroke:${pieceCols[(A.pieceOf.get(e[0]) ?? 0) % pieceCols.length]}` : ''}
 				/>
 			{/each}
@@ -274,29 +327,29 @@
 	<div class="side ui" aria-live="polite">
 		<div class="row"><TeX tex={`\\chi = V - E = ${A.V} - ${A.E} = ${A.chi}`} /></div>
 		<div class="stats">
-			<div><span class="n">{A.pieces}</span><span class="k">pieces <TeX tex="b_0" /></span></div>
-			<div><span class="n gold">{A.loops}</span><span class="k">independent loops <TeX tex="b_1" /></span></div>
+			<div><span class="n">{num(A.pieces)}</span><span class="k">{t(A.pieces === 1 ? 'piece' : 'pieces', 'تکه')} <TeX tex="b_0" /></span></div>
+			<div><span class="n gold">{num(A.loops)}</span><span class="k">{t(A.loops === 1 ? 'independent loop' : 'independent loops', 'طوقهٔ مستقل')} <TeX tex="b_1" /></span></div>
 		</div>
 		<div class="row small">
-			<TeX tex={`b_0 - b_1 = ${A.pieces} - ${A.loops} = ${A.pieces - A.loops}`} />
-			<span class="ok">= χ <Mark ok /></span>
+			<TeX tex={`b_0 - b_1 = ${A.pieces} - ${A.loops} = ${A.pieces - A.loops} = \\chi`} />
+			<span class="ok"><Mark ok /></span>
 		</div>
-		<p class="msg">{lastMsg || 'Each gold edge closes a loop. Hover one to see its loop.'}</p>
+		<p class="msg">{msg}</p>
 	</div>
 </div>
 <div class="bar ui">
 	<Segmented
 		bind:value={mode}
 		options={[
-			{ value: 'add', label: 'Add' },
-			{ value: 'move', label: 'Move' },
-			{ value: 'delete', label: 'Delete' }
+			{ value: 'add', label: t('Add', 'افزودن') },
+			{ value: 'move', label: t('Move', 'جابه‌جایی') },
+			{ value: 'delete', label: t('Delete', 'حذف') }
 		]}
-		label="Editing mode"
+		label={t('Editing mode', 'شیوهٔ ویرایش')}
 	/>
 	<div class="presets">
-		{#each Object.entries(presets) as [k, p] (k)}
-			<Button variant="subtle" onclick={() => load(k)}>{p.name}</Button>
+		{#each Object.keys(presets) as k (k)}
+			<Button variant="subtle" onclick={() => load(k)}>{presetName(k)}</Button>
 		{/each}
 		<Button
 			variant="subtle"
@@ -304,8 +357,9 @@
 				verts = [];
 				edges = [];
 				sel = null;
-				lastMsg = '';
-			}}>Clear</Button
+				tapped = null;
+				last = '';
+			}}>{t('Clear', 'پاک کردن')}</Button
 		>
 	</div>
 </div>
@@ -410,7 +464,7 @@
 		font-size: 0.78rem;
 		color: var(--ink-dim);
 		margin: 0 !important;
-		min-height: 3.2em;
+		min-height: 4.8em;
 	}
 	.bar {
 		display: flex;
