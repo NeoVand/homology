@@ -9,6 +9,7 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { isFa, t } from '$lib/i18n';
 
 	type FnId = 'smooth' | 'jump' | 'steep';
 	let fn = $state<FnId>('jump');
@@ -16,12 +17,12 @@
 	let eps = $state(0.3);
 	let delta = $state(0.35);
 
-	const fns: Record<FnId, { label: string; f: (x: number) => number; tex: string }> = {
-		smooth: { label: 'Smooth', f: (x) => 1 + 0.55 * Math.sin(1.3 * x) + 0.12 * x, tex: 'f \\text{ smooth}' },
-		jump: { label: 'With a jump', f: (x) => (x < 2 ? 0.55 + 0.18 * Math.sin(1.5 * x) : 1.6 + 0.18 * Math.sin(1.5 * x)), tex: 'f \\text{ jumps at } 2' },
-		steep: { label: 'Steep but unbroken', f: (x) => 1.1 + 0.75 * Math.tanh(5 * (x - 2)), tex: 'f \\text{ steep}' }
+	const fns: Record<FnId, (x: number) => number> = {
+		smooth: (x) => 1 + 0.55 * Math.sin(1.3 * x) + 0.12 * x,
+		jump: (x) => (x < 2 ? 0.55 : 1.6) + 0.18 * Math.sin(1.5 * x),
+		steep: (x) => 1.1 + 0.75 * Math.tanh(5 * (x - 2))
 	};
-	const F = $derived(fns[fn].f);
+	const F = $derived(fns[fn]);
 
 	// plot frame: x ∈ [0, 4] → [60, 580], y ∈ [−0.2, 2.4] → [330, 20];
 	// on narrow plates the frame is narrower (x → [60, 380]), so the drawing is not shrunk as much
@@ -142,7 +143,7 @@
 </script>
 
 <div class="ed" bind:clientWidth={cw}>
-	<Svg viewBox={narrow ? '0 0 400 374' : '0 0 600 374'} maxHeight={410} label="The graph of a function with a horizontal epsilon band around f(a) and a vertical delta window around a">
+	<Svg viewBox={narrow ? '0 0 400 374' : '0 0 600 374'} maxHeight={410} label={t('The graph of a function with a horizontal epsilon band around f(a) and a vertical delta window around a', 'نمودار یک تابع، با نواری افقی به پهنای اپسیلون در دو طرفِ f(a) و پنجره‌ای عمودی به پهنای دلتا در دو طرفِ a')}>
 		<!-- axes -->
 		<line x1={X0} y1={Y0} x2={X1 + 8} y2={Y0} stroke="rgba(200,192,170,0.45)" stroke-width="1.4" marker-end="url(#arrow-dim)" />
 		<line x1={X0} y1={Y0} x2={X0} y2={Y1 - 6} stroke="rgba(200,192,170,0.45)" stroke-width="1.4" marker-end="url(#arrow-dim)" />
@@ -205,7 +206,7 @@
 			y={epsY}
 			r={7.5}
 			color="var(--teal)"
-			label="ε, the challenger’s tolerance: drag the edge of the band up or down, or use the arrow keys"
+			label={t('ε, the challenger’s tolerance: drag the edge of the band up or down, or use the arrow keys', 'ε، رواداریِ حریف: لبهٔ نوار را بالا و پایین بکشید یا کلیدهای جهت‌دار را بزنید')}
 			valuetext={`ε = ${eps.toFixed(2)}`}
 			ondrag={([, py]) => setEps(Math.abs(uy(py) - fa))}
 			onkey={(_, dy) => setEps(eps + (epsUp ? -dy : dy) * 0.01)}
@@ -215,7 +216,7 @@
 			y={Y1}
 			r={7.5}
 			color="var(--violet)"
-			label="δ, your window: drag the edge of the window left or right, or use the arrow keys"
+			label={t('δ, your window: drag the edge of the window left or right, or use the arrow keys', 'δ، پنجرهٔ شما: لبهٔ پنجره را به چپ و راست بکشید یا کلیدهای جهت‌دار را بزنید')}
 			valuetext={`δ = ${delta.toFixed(3)}`}
 			ondrag={([px]) => setDelta(Math.abs(ux(px) - a))}
 			onkey={(dx) => setDelta(delta + (deltaRight ? dx : -dx) * 0.005)}
@@ -224,7 +225,7 @@
 			x={sx(a)}
 			y={Y0}
 			r={7.5}
-			label="The point a: drag it along the x-axis, or use the arrow keys"
+			label={t('The point a: drag it along the x-axis, or use the arrow keys', 'نقطهٔ a: آن را روی محور افقی بکشید یا کلیدهای جهت‌دار را بزنید')}
 			valuetext={`a = ${a.toFixed(2)}`}
 			ondrag={([px]) => setA(ux(px))}
 			onkey={(dx) => setA(a + dx * 0.01)}
@@ -233,8 +234,12 @@
 </div>
 <div class="bar ui">
 	<div class="row">
-		<Segmented bind:value={fn} options={(Object.keys(fns) as FnId[]).map((k) => ({ value: k, label: fns[k].label }))} label="Function" />
-		<Button variant="ghost" onclick={challenge}>Challenger: smaller ε!</Button>
+		<Segmented bind:value={fn} options={[
+				{ value: 'smooth', label: t('Smooth', 'هموار') },
+				{ value: 'jump', label: t('With a jump', 'دارای پرش') },
+				{ value: 'steep', label: t('Steep but unbroken', 'تند، اما بی‌گسست') }
+			]} label={t('Function', 'تابع')} />
+		<Button variant="ghost" onclick={challenge}>{t('Challenger: smaller ε!', 'حریف: ε کوچک‌تر!')}</Button>
 		<span class="vals nums" aria-hidden="true">
 			<span><i class="a">a</i> = {a.toFixed(2)}</span>
 			<span><i class="e">ε</i> = {eps.toFixed(2)}</span>
@@ -242,18 +247,34 @@
 		</span>
 	</div>
 	<p class="verdict" aria-live="polite">
-		{#if windowPts.ok}
-			<strong class="ok">You win this round:</strong> every input within <TeX tex={'\\delta'} /> of <TeX tex="a" /> lands within
-			<TeX tex={'\\varepsilon'} /> of <TeX tex="f(a)" />.
+		{#if isFa()}
+			{#if windowPts.ok}
+				<strong class="ok">این دور را بردید:</strong> هر ورودی‌ای که فاصله‌اش از <TeX tex="a" /> کمتر از <TeX tex={'\\delta'} /> باشد، خروجی‌ای دارد که فاصله‌اش از
+				<TeX tex="f(a)" /> کمتر از <TeX tex={'\\varepsilon'} /> است.
+			{:else}
+				<strong class="no">این <TeX tex={'\\delta'} /> نشد:</strong> بخشی از نمودار که بالای پنجره است از نوار بیرون می‌زند (صورتی).
+			{/if}
+			{#if bestDelta === Infinity}
+				<span class="hint">اینجا هر <TeX tex={'\\delta'} />‌ای کار می‌کند: کلِ نمودار درون نوار می‌ماند.</span>
+			{:else if bestDelta > 0}
+				<span class="hint">بزرگ‌ترین <TeX tex={'\\delta'} />‌ای که اینجا کار می‌کند تقریباً <TeX tex={bestDelta.toFixed(3)} /> است.</span>
+			{:else}
+				<span class="hint bad">برای این <TeX tex={'\\varepsilon'} /> هیچ <TeX tex={'\\delta'} />‌ای کار نمی‌کند: هرقدر هم به <TeX tex="a" /> نزدیک شوید، نمودار باز می‌پرد. تابع در <TeX tex="a" /> پیوسته نیست.</span>
+			{/if}
 		{:else}
-			<strong class="no">Not this δ:</strong> part of the graph over the window escapes the band (shown in rose).
-		{/if}
-		{#if bestDelta === Infinity}
-			<span class="hint">Any δ works here: the whole graph stays inside the band.</span>
-		{:else if bestDelta > 0}
-			<span class="hint">The largest δ that works here is about <TeX tex={bestDelta.toFixed(3)} />.</span>
-		{:else}
-			<span class="hint bad">No δ at all works for this ε: arbitrarily close to <TeX tex="a" /> the graph jumps away. The function is not continuous at <TeX tex="a" />.</span>
+			{#if windowPts.ok}
+				<strong class="ok">You win this round:</strong> every input within <TeX tex={'\\delta'} /> of <TeX tex="a" /> lands within
+				<TeX tex={'\\varepsilon'} /> of <TeX tex="f(a)" />.
+			{:else}
+				<strong class="no">Not this <TeX tex={'\\delta'} />:</strong> part of the graph over the window escapes the band (shown in rose).
+			{/if}
+			{#if bestDelta === Infinity}
+				<span class="hint">Any <TeX tex={'\\delta'} /> works here: the whole graph stays inside the band.</span>
+			{:else if bestDelta > 0}
+				<span class="hint">The largest <TeX tex={'\\delta'} /> that works here is about <TeX tex={bestDelta.toFixed(3)} />.</span>
+			{:else}
+				<span class="hint bad">No <TeX tex={'\\delta'} /> at all works for this <TeX tex={'\\varepsilon'} />: arbitrarily close to <TeX tex="a" /> the graph jumps away. The function is not continuous at <TeX tex="a" />.</span>
+			{/if}
 		{/if}
 	</p>
 </div>
@@ -276,6 +297,7 @@
 		margin-bottom: 0.6rem;
 	}
 	.vals {
+		direction: ltr;
 		display: flex;
 		gap: 1.1rem;
 		margin-inline-start: auto;

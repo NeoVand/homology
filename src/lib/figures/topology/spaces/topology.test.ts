@@ -1,35 +1,17 @@
 import { describe, expect, it } from 'vitest';
+import { isTopology, topologies } from './topologies';
 
 // Claims made in §2.1, checked by brute force.
 
-/** Is a collection of subsets of an n-point set (as bit masks) a topology? */
-function isTopology(sets: number[], n: number) {
-	const S = new Set(sets);
-	const full = (1 << n) - 1;
-	if (!S.has(0) || !S.has(full)) return false;
-	for (const A of S)
-		for (const B of S) {
-			if (!S.has(A | B) || !S.has(A & B)) return false;
-		}
-	return true;
-}
-
-function countTopologies(n: number) {
-	const subsets = 1 << n;
-	let count = 0;
-	for (let mask = 0; mask < 1 << subsets; mask++) {
-		const sets: number[] = [];
-		for (let s = 0; s < subsets; s++) if (mask & (1 << s)) sets.push(s);
-		if (isTopology(sets, n)) count++;
-	}
-	return count;
-}
-
 describe('topologies on small sets', () => {
 	it('there are 1, 4 and 29 topologies on sets of 1, 2 and 3 points', () => {
-		expect(countTopologies(1)).toBe(1);
-		expect(countTopologies(2)).toBe(4);
-		expect(countTopologies(3)).toBe(29);
+		expect(topologies(1).length).toBe(1);
+		expect(topologies(2).length).toBe(4);
+		expect(topologies(3).length).toBe(29);
+	});
+	it('with 2, 3, 4, 5, 6 and 8 open sets: 1, 6, 9, 6, 6 and 1 of the 29 (the groups in the tray of Figure 2.1.4)', () => {
+		const sizes = topologies(3).map((T) => T.length);
+		expect([2, 3, 4, 5, 6, 8].map((n) => sizes.filter((s) => s === n).length)).toEqual([1, 6, 9, 6, 6, 1]);
 	});
 	it('{∅, {a}, {b}, X} is not a topology on {a, b, c}', () => {
 		expect(isTopology([0, 1, 2, 7], 3)).toBe(false);

@@ -1,12 +1,15 @@
 <script lang="ts">
 	// Build a topology on the three-point set X = {a, b, c}: click subsets to
 	// declare them open; the checker tests the three axioms and names the culprit.
+	// The topologies found so far collect in a tray, one small picture for each of the 29.
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { SvelteSet } from 'svelte/reactivity';
 	import Mark from '$lib/components/ui/Mark.svelte';
+	import { isFa, num, t } from '$lib/i18n';
+	import { topologies } from './topologies';
 
 	// subsets as bit masks: a = 1, b = 2, c = 4
 	const names = ['a', 'b', 'c'];
@@ -15,6 +18,8 @@
 		if (m === 7) return 'X';
 		return '\\{' + names.filter((_, i) => m & (1 << i)).join(',') + '\\}';
 	}
+	/** the same in plain characters, for screen readers */
+	const plain = (m: number) => (m === 0 ? '∅' : m === 7 ? 'X' : `{${names.filter((_, i) => m & (1 << i)).join(', ')}}`);
 	const pos: Record<number, [number, number]> = {
 		0: [300, 296],
 		1: [140, 210],
@@ -65,21 +70,24 @@
 		return { ok, t1, t2, t3, bad: new Set(bad), culprits: new Set(t2 ? [t2.a, t2.b] : t3 ? [t3.a, t3.b] : []) };
 	});
 
+	const id = (S: Iterable<number>) => [...S].sort((x, y) => x - y).join(',');
 	$effect(() => {
-		if (check.ok) {
-			const key = [...open].sort((x, y) => x - y).join(',');
-			if (!found.has(key)) found.add(key);
-		}
+		if (check.ok) found.add(id(open));
 	});
+	// the tray: the 29 topologies on three points, grouped by how many open sets they have
+	const all = topologies(3);
+	const tray = [2, 3, 4, 5, 6, 8].map((n) => ({ n, list: all.filter((T) => T.length === n) }));
+	/** the place of a subset in a small picture, the same as in the large one */
+	const dot = (m: number) => [(pos[m][0] - 140) / 26.7 + 4, (pos[m][1] - 38) / 11.7 + 4];
 
 	const nameOf = $derived.by(() => {
 		if (!check.ok) return '';
-		if (open.size === 8) return 'the discrete topology: every subset is open';
-		if (open.size === 2) return 'the indiscrete topology: only the two compulsory sets';
+		if (open.size === 8) return t('This is the discrete topology: every subset is open.', 'این توپولوژیِ گسسته است: همهٔ زیرمجموعه‌ها بازند.');
+		if (open.size === 2) return t('This is the indiscrete topology: only the two compulsory sets are open.', 'این توپولوژیِ ناگسسته است: فقط همان دو مجموعهٔ اجباری بازند.');
 		const S = [...open].sort((x, y) => popcount(x) - popcount(y));
 		const chain = S.every((A, i) => i === 0 || (S[i - 1] & A) === S[i - 1]);
-		if (chain) return 'a nested topology: each open set contains the smaller ones';
-		return 'a perfectly good topology';
+		if (chain) return t('Its open sets are nested: each contains all the smaller ones.', 'مجموعه‌های بازش تودرتویند: هر کدام همهٔ کوچک‌ترها را در بر دارد.');
+		return t('All three rules hold.', 'هر سه قاعده برقرار است.');
 	});
 
 	function key(e: KeyboardEvent, m: number) {
@@ -91,7 +99,7 @@
 </script>
 
 <div class="tb" bind:clientWidth={cw}>
-	<Svg viewBox={narrow ? '0 0 380 330' : '0 0 600 330'} maxHeight={360} label="The eight subsets of a three-point set arranged by inclusion; click a subset to make it open">
+	<Svg viewBox={narrow ? '0 0 380 330' : '0 0 600 330'} maxHeight={360} label={t('The eight subsets of a three-point set arranged by inclusion; click a subset to make it open', 'هشت زیرمجموعهٔ یک مجموعهٔ سه‌عضوی، چیده بر پایهٔ شمول؛ روی هر کدام بزنید تا باز شود')}>
 		{#each links as [A, B] (A + ':' + B)}
 			<line
 				x1={X(pos[A][0])}
@@ -115,7 +123,7 @@
 				class:culprit
 				role="checkbox"
 				aria-checked={on}
-				aria-label="the subset {texOf(m).replace(/\\/g, '')}"
+				aria-label={t(`the subset ${plain(m)}`, `زیرمجموعهٔ ${plain(m)}`)}
 				tabindex="0"
 				onclick={() => toggle(m)}
 				onkeydown={(e) => key(e, m)}
@@ -127,35 +135,69 @@
 	</Svg>
 	<div class="panel ui" aria-live="polite">
 		<ol class="axioms">
-			<li class:pass={check.t1} class:fail={!check.t1}>
-				<span class="mark"><Mark ok={check.t1} /></span>
-				<TeX tex={'\\varnothing'} /> and <TeX tex="X" /> are open
+			<li class:fail={!check.t1}>
+				<span class="mark"><Mark ok={check.t1} label={check.t1 ? t('holds', 'برقرار است') : t('fails', 'برقرار نیست')} /></span>
+				{#if isFa()}<span><TeX tex={'\\varnothing'} /> و <TeX tex="X" /> بازند</span>{:else}<span><TeX tex={'\\varnothing'} /> and <TeX tex="X" /> are open</span>{/if}
 			</li>
-			<li class:pass={!check.t2} class:fail={!!check.t2}>
-				<span class="mark"><Mark ok={!check.t2} /></span>
-				unions of open sets are open
-				{#if check.t2}<span class="why"
-						>— but <TeX tex={`${texOf(check.t2.a)} \\cup ${texOf(check.t2.b)} = ${texOf(check.t2.r)}`} /> is missing</span
-					>{/if}
+			<li class:fail={!!check.t2}>
+				<span class="mark"><Mark ok={!check.t2} label={!check.t2 ? t('holds', 'برقرار است') : t('fails', 'برقرار نیست')} /></span>
+				<span>
+					{t('unions of open sets are open', 'اجتماعِ مجموعه‌های باز، باز است')}{#if check.t2}<span class="why"
+							>{#if isFa()}، اما <TeX tex={`${texOf(check.t2.a)} \\cup ${texOf(check.t2.b)} = ${texOf(check.t2.r)}`} /> کم است{:else}, but <TeX tex={`${texOf(check.t2.a)} \\cup ${texOf(check.t2.b)} = ${texOf(check.t2.r)}`} /> is missing{/if}
+						</span>
+					{/if}
+				</span>
 			</li>
-			<li class:pass={!check.t3} class:fail={!!check.t3}>
-				<span class="mark"><Mark ok={!check.t3} /></span>
-				intersections of two open sets are open
-				{#if check.t3}<span class="why"
-						>— but <TeX tex={`${texOf(check.t3.a)} \\cap ${texOf(check.t3.b)} = ${texOf(check.t3.r)}`} /> is missing</span
-					>{/if}
+			<li class:fail={!!check.t3}>
+				<span class="mark"><Mark ok={!check.t3} label={!check.t3 ? t('holds', 'برقرار است') : t('fails', 'برقرار نیست')} /></span>
+				<span>
+					{t('intersections of two open sets are open', 'اشتراکِ هر دو مجموعهٔ باز، باز است')}{#if check.t3}<span class="why"
+							>{#if isFa()}، اما <TeX tex={`${texOf(check.t3.a)} \\cap ${texOf(check.t3.b)} = ${texOf(check.t3.r)}`} /> کم است{:else}, but <TeX tex={`${texOf(check.t3.a)} \\cap ${texOf(check.t3.b)} = ${texOf(check.t3.r)}`} /> is missing{/if}
+						</span>
+					{/if}
+				</span>
 			</li>
 		</ol>
 		<p class="verdict">
-			{#if check.ok}<strong class="ok">A topology!</strong> This is {nameOf}.{:else}<strong class="no">Not a topology yet.</strong>{/if}
+			{#if check.ok}<strong class="ok">{t('A topology!', 'یک توپولوژی!')}</strong> {nameOf}{:else}<strong class="no">{t('Not a topology yet.', 'هنوز توپولوژی نیست.')}</strong>{/if}
 		</p>
-		<div class="foot">
-			<span class="count">You have found <b>{found.size}</b> of the 29 topologies on three points.</span>
-			<span class="btns">
-				<Button variant="subtle" onclick={() => (open = new Set([0, 7]))}>Indiscrete</Button>
-				<Button variant="subtle" onclick={() => (open = new Set([0, 1, 2, 3, 4, 5, 6, 7]))}>Discrete</Button>
-				<Button variant="subtle" onclick={() => (open = new Set())}>Clear</Button>
-			</span>
+		<div class="tray">
+			<div class="row">
+				<p class="count">
+					{#if isFa()}<b>{num(found.size)}</b> تا از {num(29)} توپولوژیِ یک مجموعهٔ سه‌عضوی را پیدا کرده‌اید{:else}You have found <b>{found.size}</b> of the 29 topologies on three points{/if}
+				</p>
+				<span class="btns">
+					<Button variant="subtle" onclick={() => (open = new Set([0, 7]))}>{t('Indiscrete', 'ناگسسته')}</Button>
+					<Button variant="subtle" onclick={() => (open = new Set([0, 1, 2, 3, 4, 5, 6, 7]))}>{t('Discrete', 'گسسته')}</Button>
+					<Button variant="subtle" onclick={() => (open = new Set())}>{t('Clear', 'پاک کردن')}</Button>
+				</span>
+			</div>
+			<div class="groups">
+				{#each tray as g (g.n)}
+					<div class="group" role="group" aria-label={t(`${g.n} open sets`, `${num(g.n)} مجموعهٔ باز`)}>
+						{#each g.list as T (id(T))}
+							{@const has = found.has(id(T))}
+							<button
+								type="button"
+								class="mini"
+								class:has
+								class:now={check.ok && id(open) === id(T)}
+								disabled={!has}
+								aria-label={has ? t(`Show the topology ${T.map(plain).join(', ')}`, `نمایش توپولوژیِ ${T.map(plain).join('، ')}`) : t('not found yet', 'هنوز پیدا نشده')}
+								onclick={() => (open = new Set(T))}
+							>
+								<svg viewBox="0 0 20 30" aria-hidden="true">
+									{#if has}
+										{#each order as m (m)}
+											<circle cx={dot(m)[0]} cy={dot(m)[1]} r={T.includes(m) ? 2.6 : 1.1} class:in={T.includes(m)} />
+										{/each}
+									{/if}
+								</svg>
+							</button>
+						{/each}
+					</div>
+				{/each}
+			</div>
 		</div>
 	</div>
 </div>
@@ -210,15 +252,18 @@
 		display: grid;
 		gap: 0.2rem;
 	}
+	.axioms li {
+		display: flex;
+		gap: 0.4rem;
+		margin: 0;
+		line-height: 1.6;
+	}
 	.axioms li::before {
 		display: none;
 	}
 	.mark {
-		display: inline-block;
-		width: 1.2rem;
-		font-weight: 700;
-	}
-	.pass .mark {
+		flex: none;
+		width: 1.1rem;
 		color: var(--green);
 	}
 	.fail {
@@ -230,8 +275,15 @@
 	.why {
 		color: var(--rose);
 	}
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.2rem 0.8rem;
+	}
 	.verdict {
-		margin: 0.3rem 0 0.5rem;
+		margin: 0;
 		color: var(--ink);
 	}
 	.ok {
@@ -240,19 +292,64 @@
 	.no {
 		color: var(--rose);
 	}
-	.foot {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.5rem;
-	}
-	.count b {
-		color: var(--gold-bright);
-	}
 	.btns {
 		display: inline-flex;
 		flex-wrap: wrap;
 		gap: 0.3rem;
+	}
+	.tray {
+		margin-top: 0.5rem;
+		padding-top: 0.35rem;
+		border-top: 1px solid var(--line-faint);
+	}
+	.count {
+		margin: 0;
+		font-size: 0.8rem;
+	}
+	.count b {
+		color: var(--gold-bright);
+	}
+	.groups {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem 0.62rem;
+		margin-top: 0.45rem;
+		direction: ltr;
+	}
+	.group {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2.5px;
+	}
+	.mini {
+		width: 1.17rem;
+		height: 1.7rem;
+		padding: 0;
+		border: 1px dashed rgba(200, 192, 170, 0.22);
+		border-radius: 5px;
+		background: transparent;
+	}
+	.mini.has {
+		border: 1px solid rgba(216, 178, 110, 0.4);
+		background: rgba(216, 178, 110, 0.07);
+		cursor: pointer;
+	}
+	.mini.has:hover {
+		background: rgba(216, 178, 110, 0.18);
+	}
+	.mini.now {
+		border-color: var(--gold-bright);
+		box-shadow: 0 0 8px -1px var(--gold-glow);
+	}
+	.mini svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+	.mini circle {
+		fill: rgba(200, 192, 170, 0.45);
+	}
+	.mini circle.in {
+		fill: var(--gold-bright);
 	}
 </style>
