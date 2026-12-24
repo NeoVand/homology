@@ -1,7 +1,7 @@
 // Runtime KaTeX helpers (used by <TeX> and by build-time endpoints).
 import katex from 'katex';
 import { katexOptions } from './macros.js';
-import { attachPunctuation, labelKatex } from './a11y.js';
+import { inPersian, joinTail, labelKatex, mathTail } from './a11y.js';
 
 const cache = new Map<string, string>();
 
@@ -58,11 +58,11 @@ export function renderMathInText(s: string): string {
 		if (display) {
 			out += `<span class="math-block">${tex(body, true)}</span>`;
 		} else {
-			// punctuation right after inline math stays with it (see attachPunctuation)
-			let k = i;
-			while (k < s.length && /[.,;:!?)’”]/.test(s[k])) k++;
-			out += k > i ? attachPunctuation(tex(body, false), s.slice(i, k)) : tex(body, false);
-			i = k;
+			// punctuation right after inline math stays with it (see joinTail)
+			const rtl = inPersian(s, start, i);
+			const tail = mathTail(s.slice(i, i + 60), rtl);
+			out += joinTail(tex(body, false), tail, rtl);
+			i += tail.length;
 		}
 	}
 	return out;

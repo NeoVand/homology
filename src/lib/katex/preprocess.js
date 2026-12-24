@@ -13,14 +13,12 @@
 
 import katex from 'katex';
 import { katexOptions } from './macros.js';
-import { attachPunctuation, labelKatex } from './a11y.js';
+import { inPersian, joinTail, labelKatex, mathTail } from './a11y.js';
 
 const OPEN_INLINE = '\\(';
 const CLOSE_INLINE = '\\)';
 const OPEN_DISPLAY = '\\[';
 const CLOSE_DISPLAY = '\\]';
-// punctuation that should stay glued to the inline math it follows
-const TRAILING_PUNCT = /[.,;:!?)’”]/;
 
 // top-level commands whose effect would be lost if a formula were cut in pieces
 const STYLE_SWITCH = /^\\(?:color|displaystyle|textstyle|scriptstyle|scriptscriptstyle|rm|bf|it|sf|tt|cal|tiny|small|normalsize|large|Large|LARGE|huge|Huge)$/;
@@ -235,14 +233,15 @@ function transform(src, filename) {
 				const msg = e instanceof Error ? e.message : String(e);
 				throw new Error(`[katex] ${filename}:${lineOf(src, i)} — ${msg}\n    in: ${tex}`);
 			}
-			// Punctuation that directly follows inline math goes inside the formula's
-			// last box, so a line never starts with a stray full stop or comma. (A
-			// nowrap wrapper is not enough: browsers allow a break after KaTeX's
-			// inline-block boxes whatever the wrapper says.) Breaks inside the
-			// formula, after = or +, are still allowed.
+			// Punctuation or a word that directly follows inline math stays on its
+			// line, so no line starts with a stray full stop or with "-chain".
 			let k = end + 2;
-			if (isInline) while (k < n && TRAILING_PUNCT.test(src[k])) k++;
-			if (k > end + 2) html = attachPunctuation(html, src.slice(end + 2, k));
+			if (isInline) {
+				const rtl = inPersian(src, i, k);
+				const tail = mathTail(src.slice(k, k + 60), rtl);
+				html = joinTail(html, tail, rtl);
+				k += tail.length;
+			}
 			out += `{@html ${JSON.stringify(html)}}`;
 			i = k;
 			continue;

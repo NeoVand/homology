@@ -44,3 +44,55 @@ export function attachPunctuation(html, text) {
 	const esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 	return html.slice(0, -tail.length) + `<span class="mpunct">${esc}</span>` + tail;
 }
+
+// What may follow inline math without a space, and must not begin a line:
+//   English   \(x\).   \(X\)’s   \(k\)-chain   \(n\)th
+//   Persian   \(x\)،   \(k\)-زنجیر   \(n\)ام
+const TAIL_LTR = /^(?:[-‑–]?[A-Za-z]+|[.,;:!?)’”]+s?(?![A-Za-z]))/;
+const TAIL_RTL = /^(?:[-‑–]?[\u200c\u0620-\u065f\u0670-\u06d3]+)?[.,;:!?)’”،؛؟»…]*/;
+
+/**
+ * The text that belongs on the same line as the inline math it follows.
+ * @param {string} rest the source right after the closing delimiter
+ * @param {boolean} rtl
+ */
+export function mathTail(rest, rtl) {
+	return (rtl ? TAIL_RTL : TAIL_LTR).exec(rest)?.[0] ?? '';
+}
+
+/**
+ * Is the formula between `from` and `to` part of right-to-left text? Pages of the
+ * Persian edition are; in a component that holds both languages, look for Persian
+ * letters in the same element.
+ * @param {string} src
+ * @param {number} from
+ * @param {number} to
+ */
+export function inPersian(src, from, to) {
+	const edge = /\{[#:/@][^}]*\}|<\/?(?:p|li|td|th|tr|div|h[1-6]|figcaption|blockquote|label|button|dd|dt)\b[^>]*>|\n\n/g;
+	const before = src.slice(Math.max(0, from - 600), from).split(edge).pop() ?? '';
+	const after = src.slice(to, to + 600).split(edge)[0];
+	return /[\u0620-\u06d3]/.test(before + after);
+}
+
+// Browsers may break a line after KaTeX's inline boxes even before a full stop.
+// Only `white-space: nowrap` around the whole formula stops them, so formulas
+// short enough for a phone's column get that (.mj in app.css).
+const SHORT = 24;
+
+/**
+ * Inline math together with the text that must stay on its line.
+ * @param {string} html
+ * @param {string} tail from mathTail()
+ * @param {boolean} rtl
+ */
+export function joinTail(html, tail, rtl) {
+	if (!tail) return html;
+	const word = /[A-Za-z\u0620-\u06d3]{2}/.test(tail);
+	// in a left-to-right line, punctuation can sit inside the formula's last box:
+	// then even a long formula, which may break after = or +, keeps it
+	if (!rtl && !word) return attachPunctuation(html, tail);
+	const esc = tail.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+	const length = html.replace(/<[^>]*>/g, '').replace(/&[a-z]+;/g, '.').length;
+	return length <= SHORT ? `<span class="mj">${html}${esc}</span>` : html + esc;
+}

@@ -58,6 +58,19 @@ describe('the KaTeX preprocessor', () => {
 		expect(run('<p>\\(x\\) — and</p>')).not.toContain('mpunct');
 	});
 
+	it('keeps a word joined to a short formula on its line', () => {
+		expect(run('<p>a \\(k\\)-chain is</p>')).toMatch(/<span class=\\"mj\\">.*-chain<\/span>"\} is/);
+		expect(run('<p>the \\(n\\)th</p>')).toMatch(/th<\/span>"\}/);
+		expect(run('<p>\\(X\\)’s</p>')).toContain('<span class=\\"mpunct\\">’s</span>');
+	});
+
+	it('sets punctuation after the formula in Persian text, on its left', () => {
+		expect(run('<p>برای \\(x\\)، داریم</p>')).toMatch(/<span class=\\"mj\\">.*،<\/span>"\} داریم/);
+		expect(run('<p>یک \\(k\\)-زنجیر.</p>')).toMatch(/-زنجیر\.<\/span>"\}/);
+		// the language is read from the same element, not from its neighbours
+		expect(run('{#if fa}<p>فارسی</p>{:else}<p>so \\(x\\).</p>{/if}')).toContain('mpunct');
+	});
+
 	it('gives every formula an accessible name', () => {
 		const code = run('<p>\\(\\cyc{z} = \\partial c\\)</p>');
 		expect(code).toContain('role=\\"math\\" aria-label=\\"{z} = \\\\partial c\\"');
