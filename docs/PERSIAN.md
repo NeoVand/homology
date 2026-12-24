@@ -352,6 +352,14 @@ Use exactly these words, in chapters, figures and glossary alike:
 | local, global; obstruction | موضعی، سراسری؛ مانع |
 | vector / line / tangent bundle; fibre | کلاف برداری / خطی / مماس؛ تار |
 | connection; curvature; holonomy | التصاق؛ انحنا؛ هولونومی |
+| base, total space, rank of a bundle; twisted bundle | پایه، فضای کل، رتبهٔ کلاف؛ کلاف پیچ‌خورده (never تاب‌خورده: تاب is torsion) |
+| index of a zero; source, sink, saddle, dipole, monkey saddle | شاخصِ صفر؛ چشمه، چاه، زین، دوقطبی، زینِ میمون |
+| turning number; total turning; normal line, normal curvature | عدد چرخش؛ چرخش کل؛ خط قائم، انحنای قائم |
+| principal, Gaussian, total curvature; geodesic; angle excess | انحناهای اصلی، انحنای گاوسی، انحنای کل؛ ژئودزیک؛ مازاد زاویه |
+| Euler class; first Chern class; Chern number; Chern–Weil theory | ردهٔ اویلر؛ نخستین ردهٔ چرن؛ عدد چرن؛ نظریهٔ چرن–وِی |
+| complex, tautological line bundle; obstruction cocycle | کلاف خطیِ مختلط، کلاف توتولوژیک؛ هم‌دورِ مانع |
+| phase; wavefunction; vector potential; magnetic monopole | فاز؛ تابع موج؛ پتانسیل برداری؛ تک‌قطبیِ مغناطیسی |
+| Dirac quantisation; Berry phase, curvature; quantum Hall effect; topological insulator | کوانتشِ دیراک؛ فاز، انحنای بِری؛ اثر کوانتومیِ هال؛ عایق توپولوژیکی |
 | characteristic class; vector field | ردهٔ مشخصه؛ میدان برداری |
 | hairy ball theorem; fixed point | قضیهٔ توپ مودار؛ نقطهٔ ثابت |
 | **Knots** | |

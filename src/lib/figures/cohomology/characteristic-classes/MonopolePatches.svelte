@@ -182,7 +182,7 @@
 	<Svg
 		viewBox="0 0 {W} 78"
 		maxHeight={104}
-		label={t('The phase drawn as an arrow on a row of clocks, from longitude 0 to longitude 2π.', 'فاز به صورتِ عقربه‌ای روی ردیفی از ساعت‌ها، از طول جغرافیاییِ صفر تا یک دورِ کامل.')}
+		label={t('The phase drawn as an arrow on a row of clocks, from longitude 0 to longitude 2π.', 'فاز به‌صورتِ عقربه‌ای روی ردیفی از ساعت‌ها، از طول جغرافیاییِ صفر تا یک دورِ کامل.')}
 	>
 		<line x1={X(0)} x2={X(STEPS)} y1="26" y2="26" stroke="rgba(235,229,213,0.25)" />
 		{#each clocks as c, k (k)}
