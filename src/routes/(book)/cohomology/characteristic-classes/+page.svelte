@@ -147,7 +147,7 @@
 	divided by \(2\pi\). The bookkeeping that makes these facts precise is a family of cohomology classes, the
 	<em>characteristic classes</em>, which measure how a family of vector spaces twists over a space. They also give a
 	famous argument for why electric charge should come in whole units, and they explain why certain electrical
-	measurements are exact integers.
+	measurements come out, again and again, as exact whole multiples of one unit.
 </p>
 
 <Ahead>
@@ -210,19 +210,20 @@
 
 <p>
 	Local triviality is where the previous chapter comes in. Cover the base by open sets \(U_i\) over which the bundle is a
-	product, with coordinates chosen on each. On an overlap \(U_i \cap U_j\) a fibre gets two coordinate systems, related by an
-	invertible linear map \(g_{ij}(b)\), an invertible \(n\times n\) matrix depending continuously on \(b\). These <dfn
-		>transition functions</dfn
-	> satisfy \(g_{ik} = g_{ij}\,g_{jk}\) on triple overlaps — a Čech cocycle condition, written multiplicatively. For a line
-	bundle each \(g_{ij}(b)\) is a nonzero number. For the Möbius band, covered by two arcs whose overlap has two pieces, we
-	can take \(g = +1\) on one piece and \(g = -1\) on the other; for the cylinder, \(+1\) on both. Changing coordinates on
-	the pieces changes \(g\) by a coboundary, exactly as in <Ref to="cohomology/sheaves" />.
+	product, with coordinates chosen on each. Over a point \(b\) of an overlap \(U_i \cap U_j\) every vector of the fibre is
+	described twice, by a column of coordinates \(x_i\) and by a column \(x_j\), and the two are related by an invertible
+	matrix, \(x_i = g_{ij}(b)\,x_j\), which depends continuously on \(b\). These <dfn>transition functions</dfn> satisfy
+	\(g_{ik} = g_{ij}\,g_{jk}\) on triple overlaps — a Čech cocycle condition, written multiplicatively. For a line bundle each
+	\(g_{ij}(b)\) is a nonzero number. For the Möbius band, covered by two arcs whose overlap has two pieces, we can take
+	\(g = +1\) on one piece and \(g = -1\) on the other; for the cylinder, \(+1\) on both. Changing coordinates on the
+	pieces changes \(g\) by a coboundary, exactly as in <Ref to="cohomology/sheaves" />. (Larger matrices do not commute, so for
+	bundles of higher rank the classes of cocycles form only a set, not a group. The idea is the same.)
 </p>
 
 <KeyIdea>
 	<p>
 		A vector bundle is assembled from trivial pieces glued by transition functions, and the transition functions form a Čech
-		cocycle. Twisting is a cohomology class.
+		cocycle. Up to a change of coordinates, the twist <em>is</em> a cohomology class.
 	</p>
 </KeyIdea>
 
@@ -263,7 +264,7 @@
 		Above, the bundle: each blue segment is a fibre, a copy of \(\R\) whose midpoint is \(0\); the golden curve is a
 		section. Below, the same band cut open along one fibre and laid flat. For the cylinder the two cut edges are glued
 		directly; for the Möbius band they are glued upside down, so a curve that starts above the middle must arrive below it.
-		Zeros of the section glow red.
+		The zeros of the section are marked in rose.
 	{/snippet}
 </Figure>
 
@@ -306,8 +307,15 @@
 </Definition>
 
 <p>
-	For the Möbius band, \(w_1\) is the nonzero element of \(H^1(S^1;\Z/2)\cong\Z/2\) — the very class you met as the
-	orientation sheaf’s obstruction in <Ref to="cohomology/sheaves" />. In fact real line bundles over a reasonable space
+	Read as a cochain, \(w_1\) answers a question about loops: carry an orientation of the fibre once around the loop, and
+	\(w_1\) is \(0\) if it comes home unchanged and \(1\) if it comes home reversed. (For the tangent bundle of a surface this is
+	the class in Wu’s formula \(x\smile x = w_1\smile x\), at the end of <Ref to="cohomology/cup-product" />.) For the Möbius band,
+	\(w_1\) is the nonzero element of \(H^1(S^1;\Z/2)\cong\Z/2\) — the very class you met as the orientation sheaf’s
+	obstruction in <Ref to="cohomology/sheaves" />.
+</p>
+
+<p>
+	In fact real line bundles over a reasonable space
 	\(B\) correspond exactly to elements of \(H^1(B;\Z/2)\) <Cite k="hatcher-vbkt2017" loc="Prop. 3.10" />: there are
 	\(2\) over a circle (the cylinder and the Möbius band), \(4\) over a torus (\(H^1(T^2;\Z/2) \cong (\Z/2)^2\)), and only
 	the trivial one over a sphere.
@@ -371,7 +379,8 @@
 	<p>
 		The <dfn>index</dfn> of an isolated zero of a vector field in the plane is the number of anticlockwise turns made by
 		the field’s arrow as you go once anticlockwise around a small loop enclosing the zero (and no other). On a surface, use
-		coordinates near the zero and do the same.
+		coordinates near the zero and do the same. (It does not matter which: coordinates that reverse the orientation reverse the
+		walk and the turning together, and the index stays the same.)
 	</p>
 </Definition>
 
@@ -388,7 +397,7 @@
 	<IndexExplorer />
 	{#snippet caption()}
 		The colour shows the direction of the field (gold points right, violet up-left, teal down-left…), so around a zero of
-		index \(k\) the colours go round \(k\) times — backwards for negative \(k\). In the playground, the winding number of
+		index \(k\) the colours go round \(|k|\) times — backwards when \(k\) is negative. In the playground, the winding number of
 		the dashed loop is always the sum of the indices of the zeros inside it, and a zero at infinity tops the total up to
 		\(2\).
 	{/snippet}
@@ -401,7 +410,7 @@
 	stranger. Think of the plane as a sphere with one point missing — stereographic projection from <Ref
 		to="topology/manifolds"
 	/> — and fill that point back in. The field acquires one more zero, at infinity, and its index is \(2 - w\) where \(w\) is
-	the sum of the finite indices. However you arrange the zeros, the total on the sphere is \(2\).
+	the sum of the finite indices. (When \(w = 2\) this is \(0\): the field need not vanish at infinity at all.) However you arrange the zeros, the total on the sphere is \(2\).
 </p>
 
 <h2 id="poincare-hopf">Poincaré–Hopf: the zeros know the shape</h2>
@@ -459,9 +468,9 @@
 
 <p>
 	This field has one zero at each vertex with index \(+1\), one at each edge with index \(-1\) and one at each face with
-	index \(+1\). So its total
-	index is \(V - E + F\), which is \(\chi(M)\) by <Ref to="topology/euler-characteristic" />. By the first part, every field
-	has the same total. That is Poincaré–Hopf.
+	index \(+1\). So its total index is \(V - E + F\), which is \(\chi(M)\) by <Ref to="topology/euler-characteristic" />. By the
+	first part, every field has the same total. That is Poincaré–Hopf. (You have already seen such a field: the sphere with
+	twenty-six zeros in Figure 4.8.2 is this one, for the octahedron, and its indices add up to \(6 - 12 + 8 = 2\).)
 </p>
 
 <Example title="Consequences">
@@ -475,8 +484,8 @@
 			bottle — there is a field with no zeros at all (Hopf).
 		</li>
 		<li>
-			<strong>A surface with \(\chi \lt 0\)</strong> needs zeros of negative index, saddles: a double torus cannot be combed
-			without at least one saddle-like parting.
+			<strong>A surface with \(\chi \lt 0\)</strong> needs zeros of negative index: a double torus cannot be combed
+			without at least one saddle, or a more complicated parting such as a monkey saddle.
 		</li>
 	</ul>
 </Example>
@@ -487,7 +496,7 @@
 	Poincaré–Hopf says that the number “sum of indices of a section” does not depend on the section. Nothing in that idea
 	needs the planes to be tangent planes: any family of planes over a surface has sections, their zeros have indices, and
 	the same count can be made. The total is the first example of a characteristic class, and it turns the question “is
-	there a nowhere-zero section?” into arithmetic. Here it is for oriented bundles of rank \(2\) over a closed oriented
+	there a nowhere-zero section?” into arithmetic. Here it is for oriented bundles of rank \(2\) over a closed, connected, oriented
 	surface \(M\) (the tangent bundle of an orientable surface is one).
 </p>
 
@@ -549,7 +558,7 @@
 	<p>
 		For a smooth closed plane curve that never stops (its velocity is never zero), \(\oint \kappa\,ds = 2\pi k\), where the
 		<dfn>turning number</dfn> \(k\) is an integer. If the curve is simple (does not cross itself), then \(k = \pm 1\)
-		(the <em>Umlaufsatz</em> of <Cite k="hopf1935" text />).
+		(the <em>Umlaufsatz</em>; the classic proof is that of <Cite k="hopf1935" text />).
 	</p>
 </Theorem>
 
@@ -609,9 +618,9 @@
 		>Theorema Egregium</dfn
 	> (“remarkable theorem”) says that \(K\), although we defined it by looking at the surface from outside, can be measured
 	by an ant who lives <em>in</em> the surface and only measures lengths and angles there. It explains why a slice of pizza
-	stiffens when you fold it across (once bent one way, \(K = 0\) forbids bending the other way too), and why no flat map of
-	the Earth can be perfect: the sphere has \(K \gt 0\), the paper \(K = 0\), and no amount of bending without stretching can
-	change that.
+	stiffens when you curl up its crust into a U: dough hardly stretches, so \(K = k_1k_2\) stays \(0\); once the slice is bent
+	across, it cannot bend along its length too, and the tip no longer droops. And it explains why no flat map of the Earth can be
+	perfect: the sphere has \(K \gt 0\), the paper \(K = 0\), and no amount of bending without stretching can change that.
 </p>
 
 <h3>Triangles on curved surfaces</h3>
@@ -634,7 +643,10 @@
 </Figure>
 
 <Theorem label="Theorem (Gauss, 1827)" id="thm-angle-excess">
-	<p>For a geodesic triangle \(T\) on a surface,</p>
+	<p>
+		Let \(T\) be a disk-shaped piece of a surface bounded by three geodesic arcs, a geodesic triangle, with angles
+		\(\alpha, \beta, \gamma\). Then
+	</p>
 	<p>
 		\[ \alpha + \beta + \gamma - \pi = \iint_T K\, dA. \]
 	</p>
@@ -699,7 +711,10 @@
 <p>
 	For surfaces made of flat triangles, all the curvature is concentrated at the vertices, and Gauss–Bonnet becomes exact
 	arithmetic. At a vertex of a polyhedron, the triangles meeting there have angles adding up to less than \(2\pi\) (on a
-	convex corner) or more (on a saddle-like corner).
+	convex corner) or more (on a saddle-like corner). The difference is the angle defect that you met with Descartes in <Ref
+		to="topology/euler-characteristic"
+		hash="eulers-formula"
+	/>, now in radians.
 </p>
 
 <Definition title="Angle defect" id="def-angle-defect">
@@ -734,10 +749,10 @@
 </Proof>
 
 <p>
-	Nothing in the proof used the shape: only that the triangles are flat and fit together into a closed surface. The angle
-	defect at a vertex, divided by the area around the vertex, is a good estimate of the Gaussian curvature there, and as the
-	triangles get finer the sum of defects becomes the integral \(\iint K\,dA\) <Cite k="crane-ddg" loc="§5.5" />. Now
-	play.
+	Nothing in the proof used the shape: only that the triangles are flat and fit together into a closed surface. On a fine
+	mesh of well-shaped triangles inscribed in a smooth surface, the angle defect at a vertex, divided by the area around the
+	vertex, is a good estimate of the Gaussian curvature there, and the sum of the defects over a region approaches the integral
+	\(\iint K\,dA\) over it <Cite k="crane-ddg" loc="§5.5" />. Now play.
 </p>
 
 <Figure num="4.8.7" title="The Gauss–Bonnet sculptor" hint="Play the deformation · click the surface to push or pull it · drag to rotate">
@@ -760,7 +775,8 @@
 	<p>
 		For a surface with boundary, Gauss–Bonnet picks up the turning of the boundary curve:
 		\[ \iint_M K\,dA + \oint_{\partial M} k_g\,ds = 2\pi\chi(M), \]
-		where \(k_g\) is the geodesic curvature (how much the boundary bends within the surface); if the boundary has
+		where \(k_g\) is the geodesic curvature (how much the boundary bends within the surface, positive where it bends towards
+		\(M\)); if the boundary has
 		corners, their exterior angles join the left-hand side. For a geodesic triangle, a disk with \(\chi = 1\) and
 		straight sides, this is Gauss’s angle-excess theorem:
 		\[ \iint_T K\,dA + (\pi - \alpha) + (\pi - \beta) + (\pi - \gamma) = 2\pi. \]
@@ -803,7 +819,7 @@
 	<p>
 		In dimension \(2\), \(n = 1\) and the conjecture says \(-\chi\gt0\) for negatively curved surfaces, which Gauss–Bonnet proves in one
 		line: the integral of a negative function is negative. From dimension \(6\) on, the expression Chern integrates no longer has a sign
-		that curvature controls, and nobody has found another way.
+		that curvature controls, and no other way is known that works in general.
 	</p>
 </Conjecture>
 
@@ -812,7 +828,7 @@
 		Taught mathematics as a boy by his father, a lawyer with a classical Confucian education, he was one of a class of four mathematics
 		students at Nankai University in Tianjin. In Paris in 1936–37 he worked with Élie Cartan, from whom, he remembered, a letter usually
 		came the day after each meeting: “After you left, I thought more about your questions …”. He came home in 1937 to a country at war with
-		Japan, and taught at a university that had fled to Kunming. Invited to Princeton, he was given a seat on an almost empty US Air Force plane from Calcutta to Miami; the trip
+		Japan, and taught at a university that had fled to Kunming. Invited to Princeton, he was given a seat on an almost empty US military plane from Calcutta to Miami; the trip
 		took a week, through Africa and South America. Both pieces of work above belong to the two years that followed, 1943–45, in Princeton
 		<Cite k="oconnor-robertson-chern" />.
 	</p>
@@ -887,7 +903,7 @@
 				<td>Pontryagin \(p_i\)</td>
 				<td>real bundles</td>
 				<td>\(H^{4i}(B;\Z)\)</td>
-				<td>for a closed 4-manifold, \(\langle p_1(TM), [M]\rangle\) is three times the signature</td>
+				<td>for a closed oriented 4-manifold, \(\langle p_1(TM), [M]\rangle\) is three times the signature</td>
 			</tr>
 		</tbody>
 	</table>
@@ -903,8 +919,8 @@
 	Characteristic classes also forbid structures. A manifold is <dfn>almost complex</dfn> if each of its tangent spaces can be made
 	into a complex vector space, smoothly from point to point; then its tangent bundle has Chern classes, and they must satisfy
 	conditions that many manifolds fail. Among the spheres, only \(S^2\) and \(S^6\) pass. The 2-sphere is even a genuine complex
-	manifold, the Riemann sphere, with complex coordinates that fit together. Whether \(S^6\) is one was a question for almost eighty
-	years.
+	manifold, the Riemann sphere, with complex coordinates that fit together. Whether \(S^6\) is one too has been a question since the
+	1940s, and in August 2026 an answer was put forward.
 </p>
 
 <Conjecture k="s6-complex">
@@ -928,20 +944,59 @@
 	around the equator. It must be an integer because \(g_{NS}\) has to return to its starting value after a full turn.
 </p>
 
+<p>
+	What is the cohomology class? We already have it. A complex line is a plane, and it comes with an orientation: multiplying a
+	vector \(v\) by \(i\) is a quarter turn, and we call that direction anticlockwise. So a complex line bundle is an oriented
+	bundle of rank \(2\), with an Euler class.
+</p>
+
 <Definition title="First Chern class and Chern number" id="def-chern">
 	<p>
-		The <dfn>first Chern class</dfn> \(c_1(L)\in H^2(B;\Z)\) of a complex line bundle \(L\) is its basic characteristic
-		class. Over a closed oriented surface such as \(S^2\), it is a single integer, the <dfn>Chern number</dfn>; for the
-		bundle built from \(g_{NS}(\varphi) = e^{in\varphi}\) it is \(n\) (or \(-n\): the sign depends on conventions that
-		books do not share). Complex line bundles over a reasonable space correspond exactly to elements of \(H^2(B;\Z)\) —
-		over the sphere, one for each integer <Cite k="hatcher-vbkt2017" loc="Prop. 3.10" />.
+		The <dfn>first Chern class</dfn> \(c_1(L)\in H^2(B;\Z)\) of a complex line bundle \(L\) is the Euler class of \(L\), seen as
+		an oriented real bundle of rank \(2\). Over a closed, connected, oriented surface it is a single integer, the <dfn
+			>Chern number</dfn
+		>: the number of zeros of a section, counted with their indices.
 	</p>
 </Definition>
 
 <p>
-	The tangent bundle of the sphere, with each tangent plane regarded as a copy of \(\C\) (rotating by \(90^\circ\) is
-	multiplying by \(i\)), is a complex line bundle with Chern number \(2\) — once more, \(\chi(S^2)\). And Chern–Weil theory
-	says that \(c_1\) can be computed from a curvature, just as Gauss–Bonnet computes \(e\): a way of comparing phases in
+	For the bundle over the sphere with \(g_{NS}(\varphi) = e^{in\varphi}\) the Chern number is \(n\). To see it, take the
+	section that is constantly \(1\) in the southern coordinates; it has no zeros on \(U_S\). In the northern coordinates the same
+	section is \(x_N = g_{NS}\cdot 1 = e^{in\varphi}\), so as you walk east along the equator, anticlockwise around the northern
+	patch, its arrow turns \(n\) times. Continue it over the northern patch any way you like: the indices of the zeros you are
+	forced to make there add up to \(n\). (Books that define the transition functions the other way round, by \(x_S = g\,x_N\),
+	find \(-n\).) Over a reasonable space complex line bundles correspond exactly to elements of \(H^2(B;\Z)\) — over the
+	sphere, one for each integer <Cite k="hatcher-vbkt2017" loc="Prop. 3.10" />.
+</p>
+
+<Example title="Three bundles over the sphere" id="ex-three-bundles">
+	<ul>
+		<li><strong>The trivial bundle</strong> \(S^2\times\C\) has the constant section \(1\), no zeros, and Chern number \(0\).</li>
+		<li>
+			<strong>The tangent bundle</strong> \(TS^2\), with each tangent plane regarded as a copy of \(\C\) (rotating by
+			\(90^\circ\), anticlockwise as seen from outside, is multiplying by \(i\)), has Chern number \(2\) — once more,
+			\(\chi(S^2)\).
+		</li>
+		<li>
+			<strong>The bundle of lines.</strong> Every point of the Riemann sphere, a complex number \(z\) or \(\infty\), stands for a complex
+			line through the origin of \(\C^2\): \(z\) for the line through \((1, z)\), and \(\infty\) for the line through
+			\((0, 1)\). Attach to each point the line that it stands for. In this <em>tautological</em> bundle choose the vector
+			\((1, z)\) over \(z\): never zero. Near \(\infty\) put \(w = 1/z\); the same line contains \((w, 1)\), and our vector is
+			\((1, z) = \frac1w\,(w, 1)\). Shrink it by the positive factor \(|w|^2\) and it becomes \(\bar w\,(w, 1)\), which is
+			\(0\) at \(\infty\) and nowhere else, and turns once <em>backwards</em> around it. The Chern number is \(-1\).
+		</li>
+	</ul>
+	<p>
+		Every unit vector of \(\C^2\) lies in exactly one of these lines, so the unit vectors of the last bundle fill the whole sphere
+		\(S^3\), and sending each of them to its line is a map \(S^3\to S^2\) whose fibres are circles: the <Ref
+			to="big-picture/horizons"
+			hash="hopf-fibration">Hopf fibration</Ref
+		>. That any two of its circles are linked is one more trace of the twist.
+	</p>
+</Example>
+
+<p>
+	Chern–Weil theory says that \(c_1\), too, can be computed from a curvature, just as Gauss–Bonnet computes \(e(TM)\): a way of comparing phases in
 	nearby fibres (a <em>connection</em>) has a curvature \(2\)-form \(F\), and \(\frac{1}{2\pi}\iint F\) is the Chern number.
 	We have not defined connections in this book; think of \(F\) as a curvature density, like \(K\,dA\). Physicists know it
 	better as a magnetic field.
@@ -978,8 +1033,10 @@
 	and another, \(\mathbf A_S\), on the southern patch. On the overlap, the two describe the same field, so they differ by a
 	gradient,
 	\[ \mathbf A_N - \mathbf A_S = \nabla\chi, \qquad \chi = 2g\varphi, \]
-	(here \(\chi\) is a function, not the Euler characteristic) and the wavefunctions of a particle of charge \(q\) in the two
-	descriptions differ by the phase \(e^{iq\chi/\hbar}\) (in units where the speed of light is \(1\)).
+	(here \(\chi\) is a function, not the Euler characteristic). The gradient has one value at each point, but \(\chi\) itself
+	grows by \(4\pi g\), exactly the flux of the monopole, each time you go around the equator. The wavefunctions of a particle of
+	charge \(q\) in the two descriptions differ by a phase, \(\psi_N = e^{iq\chi/\hbar}\,\psi_S\) (in units where the speed of
+	light is \(1\)).
 </p>
 
 <Figure num="4.8.8" title="A monopole in two patches" hint="Change the charge · let it take any value · drag to rotate">
@@ -1029,7 +1086,7 @@
 	Take a quantum system that depends on some external knobs — a spin sitting in a magnetic field whose direction you can
 	turn. Turn the knobs slowly around a loop and back. The system ends where it started, except for a phase, and in 1984
 	Michael Berry showed that part of this phase is <em>geometric</em>: it depends only on the loop of knob settings, not on
-	how fast you went around <Cite k="berry1984" />. For a spin-\(\frac12\) particle it is half the solid angle swept out
+	how fast you went around <Cite k="berry1984" />. For a spin-\(\frac12\) particle it is, up to sign, half the solid angle swept out
 	by the direction of the field. Barry Simon recognised in 1983, having seen Berry’s work before publication, that this
 	phase is the <em>holonomy</em> of a connection on a complex line bundle over the space of knob settings: the phase a
 	fibre picks up when it is carried around a loop <Cite k="simon1983" />. Its curvature, the <dfn>Berry curvature</dfn>,
@@ -1066,8 +1123,8 @@
 <KeyIdea title="Why physicists care">
 	<p>
 		An integer cannot change a little. If a physical quantity is a characteristic class — a Chern number, a winding number
-		— then impurities, imperfections and noise, which deform the system only slightly, cannot change it at all. That is why
-		the quantum Hall plateaus are exact, and why topology has become a design principle for robust physics.
+		— then impurities, imperfections and noise, as long as they deform the system only slightly, cannot change it at all. That is
+		why the quantum Hall plateaus are flat, and why topology has become a design principle for robust physics.
 	</p>
 </KeyIdea>
 
@@ -1175,7 +1232,7 @@
 
 <Exercise level={3} title="Dirac’s argument">
 	<p>
-		Suppose a monopole of strength \(g\) exists and particles of charges \(q_1\) and \(q_2\) both satisfy Dirac’s condition
+		Suppose a monopole of strength \(g \neq 0\) exists and particles of charges \(q_1\) and \(q_2\) both satisfy Dirac’s condition
 		\(2q_k g/\hbar \in \Z\). Show that every charge is a whole multiple of a smallest unit, and identify the unit. Why does
 		the argument need only <em>one</em> monopole in the whole universe?
 	</p>
@@ -1236,7 +1293,7 @@
 		</li>
 		<li>
 			<strong>Chern classes</strong>: complex line bundles over \(S^2\) are classified by the winding number \(n\) of a
-			transition function \(e^{in\varphi}\). Physics: Dirac’s monopole (charge quantisation), Berry’s phase, and the quantum
+			transition function \(e^{in\varphi}\), their Chern number: the count of zeros of a section. Physics: Dirac’s monopole (charge quantisation), Berry’s phase, and the quantum
 			Hall effect, where the measured conductance, in units of \(e^2/h\), is a sum of Chern numbers.
 		</li>
 	</ul>

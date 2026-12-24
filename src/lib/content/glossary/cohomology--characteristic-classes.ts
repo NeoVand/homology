@@ -41,7 +41,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'transition-function',
 		term: 'Transition function',
-		def: 'For a bundle trivialised over overlapping open sets \\(U_i\\), the invertible linear maps \\(g_{ij}(b)\\) comparing the two coordinate systems on \\(U_i\\cap U_j\\). They satisfy the cocycle condition \\(g_{ik} = g_{ij}g_{jk}\\).',
+		def: 'For a bundle trivialised over overlapping open sets \\(U_i\\), the invertible matrices \\(g_{ij}(b)\\) with \\(x_i = g_{ij}(b)\\,x_j\\) that compare the two coordinate systems over \\(U_i\\cap U_j\\). They satisfy the cocycle condition \\(g_{ik} = g_{ij}g_{jk}\\).',
 		chapter
 	},
 	{
@@ -54,7 +54,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'stiefel-whitney-class',
 		term: 'Stiefel–Whitney class w₁',
-		def: 'The class \\(w_1(E)\\in H^1(B;\\Z/2)\\) of the signs of the transition functions of a real bundle. It vanishes exactly when the bundle is orientable; for the Möbius band it is nonzero.',
+		def: 'The class \\(w_1(E)\\in H^1(B;\\Z/2)\\) of the signs of the determinants of the transition functions of a real bundle: \\(0\\) on a loop that brings an orientation of the fibre home unchanged, \\(1\\) on a loop that reverses it. It vanishes exactly when the bundle is orientable; for the Möbius band it is nonzero.',
 		chapter,
 		anchor: 'def-w1'
 	},
@@ -89,14 +89,14 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'chern-class',
 		term: 'First Chern class',
-		def: 'The characteristic class \\(c_1(L)\\in H^2(B;\\Z)\\) of a complex line bundle. Complex line bundles are classified by it; over the sphere it is a single integer, the Chern number.',
+		def: 'The class \\(c_1(L)\\in H^2(B;\\Z)\\) of a complex line bundle: the Euler class of \\(L\\) seen as an oriented bundle of real planes. Complex line bundles are classified by it; over the sphere it is a single integer, the Chern number.',
 		chapter,
 		anchor: 'def-chern'
 	},
 	{
 		key: 'chern-number',
 		term: 'Chern number',
-		def: 'The integer obtained by evaluating a Chern class on a closed surface — for a bundle over the sphere, the winding number \\(n\\) of its transition function \\(e^{in\\varphi}\\).',
+		def: 'The integer that a first Chern class becomes on a closed oriented surface: the number of zeros of a section, counted with their indices. For the bundle over the sphere with transition function \\(e^{in\\varphi}\\) it is \\(n\\).',
 		chapter,
 		anchor: 'def-chern'
 	},
@@ -115,7 +115,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'principal-curvatures',
 		term: 'Principal curvatures',
-		def: 'The largest and smallest curvatures \\(k_1, k_2\\) of the curves cut out of a surface by planes through its normal line at a point.',
+		def: 'The largest and smallest signed curvatures \\(k_1, k_2\\) of the curves cut out of a surface by planes through its normal line at a point.',
 		chapter
 	},
 	{
