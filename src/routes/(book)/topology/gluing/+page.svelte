@@ -127,9 +127,9 @@
 <Figure num="2.2.1" title="Flight on a glued square" hint="Click the square and steer with the arrow keys, or use the buttons · try all three gluings">
 	<FlatTorusGame />
 	{#snippet caption()}
-		Left: the arrows on the edges say which edges are glued, and which way round. In torus mode, opposite edges are glued straight
+		On the square, the arrows on the edges say which edges are glued, and which way round. In torus mode, opposite edges are glued straight
 		across. In the other two modes some gluings flip the ship over, and it comes back as its own mirror image: watch the rose
-		stripe on its wing. Right: the same flight on the glued surface, where the edges of the square are only lines painted on it, and the
+		stripe on its wing. Beside it is the same flight on the glued surface, where the edges of the square are only lines painted on it, and the
 		path of the ship is never broken.
 	{/snippet}
 </Figure>
@@ -137,7 +137,7 @@
 <p>
 	What shape is this universe? Picture the screen as a sheet of rubber. Gluing the left edge to the right edge rolls the sheet
 	into an upright tube. Gluing the top edge to the bottom edge then bends the tube round until its two end circles meet. The result is the
-	surface of a doughnut, the <strong>torus</strong>. The right half of the figure shows the same flight on it. On the square, the
+	surface of a doughnut, the <strong>torus</strong>. The picture beside the square shows the same flight on it. On the square, the
 	ship’s path is cut into pieces by the edges; on the doughnut it is a single curve, winding round and round.
 </p>
 <p>
@@ -321,8 +321,8 @@
 <h3>The gluing workshop</h3>
 
 <p>
-	Figure 2.2.4 is the heart of this chapter. Pick a gluing; the square on the left shows the diagram, its equivalence relation,
-	its word and its corner classes. On the right, a rubber sheet with the same grid and the same coloured edges bends — never
+	Figure 2.2.4 is the heart of this chapter. Pick a gluing; the flat square shows the diagram, its equivalence relation,
+	its word and its corner classes. Beside it, a rubber sheet with the same grid and the same coloured edges bends — never
 	tearing — into the glued surface. Watch for the moment when edges of the same colour meet: their chevrons line up, because the
 	arrows match.
 </p>

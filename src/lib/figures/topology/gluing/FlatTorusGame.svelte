@@ -419,6 +419,7 @@
 		font-size: 0.8rem;
 	}
 	.pad {
+		direction: ltr; /* the key that turns left stays on the left */
 		display: flex;
 		gap: 0.4rem;
 		flex: 0 1 13rem;

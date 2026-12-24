@@ -241,6 +241,13 @@ Book and article titles in citations stay in English, in `dir="ltr"` elements.
   page. In component styles use logical properties (`margin-inline-start`,
   `inset-inline-end`, `text-align: start`), unless a thing is placed over a
   drawing by its coordinates.
+- "Left" and "right" in the prose: two panels side by side in HTML change places
+  in Persian (the first one stands on the right), while everything inside one
+  drawing stays where it is; on a phone the panels stand one above the other. So
+  look at the Persian figure before writing «سمت چپ», and name the panel by
+  what it shows («روی مربع … کنارش …») rather than by its side. Do the same in
+  the English. Controls whose place has a meaning (turn left, turn right) get
+  `direction: ltr`.
 - SVG text: a Persian label lays itself out from right to left by itself;
   `text-anchor` keeps its left-to-right meaning (`start` = left end). A label
   that mixes Persian with a formula is best split: words in `<text>`, formula in
