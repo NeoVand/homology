@@ -184,13 +184,15 @@
 		margin-inline-end: 0.35rem;
 	}
 	.badge.teal {
-		color: #062320;
-		background: var(--teal);
+		color: var(--teal);
+		background: color-mix(in srgb, var(--teal) 15%, transparent);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--teal) 50%, transparent);
 	}
 	.badge.gold {
-		color: #1a1206;
-		background: linear-gradient(180deg, #f6dca0, #d2a95f);
+		color: var(--gold-bright);
+		background: color-mix(in srgb, var(--gold) 15%, transparent);
 		text-transform: none;
 		letter-spacing: 0;
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 50%, transparent);
 	}
 </style>

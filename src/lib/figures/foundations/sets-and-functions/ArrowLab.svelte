@@ -350,12 +350,14 @@
 		color: var(--ink-dim);
 	}
 	.badge.ok .ic {
-		background: var(--green);
-		color: #07140c;
+		background: color-mix(in srgb, var(--green) 15%, transparent);
+		color: var(--green);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 50%, transparent);
 	}
 	.badge.no .ic {
-		background: var(--rose);
-		color: #1a0d14;
+		background: color-mix(in srgb, var(--rose) 15%, transparent);
+		color: var(--rose);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rose) 50%, transparent);
 	}
 	.nm {
 		font-size: 0.68rem;

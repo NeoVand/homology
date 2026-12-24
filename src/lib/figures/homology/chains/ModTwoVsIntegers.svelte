@@ -228,12 +228,14 @@
 		margin-inline-end: 0.3rem;
 	}
 	.badge.gold {
-		color: #1a1206;
-		background: linear-gradient(180deg, #f6dca0, #d2a95f);
+		color: var(--gold-bright);
+		background: color-mix(in srgb, var(--gold) 15%, transparent);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 50%, transparent);
 	}
 	.badge.rose {
-		color: #2a0816;
-		background: var(--rose);
+		color: var(--rose);
+		background: color-mix(in srgb, var(--rose) 15%, transparent);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rose) 50%, transparent);
 	}
 	.presets {
 		display: inline-flex;

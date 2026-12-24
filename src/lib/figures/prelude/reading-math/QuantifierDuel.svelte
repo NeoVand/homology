@@ -384,12 +384,14 @@
 		border-radius: 50%;
 		font-size: 0.7rem;
 		font-weight: 700;
-		background: var(--rose);
-		color: #1a0d14;
+		background: color-mix(in srgb, var(--rose) 15%, transparent);
+		color: var(--rose);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rose) 50%, transparent);
 	}
 	.h.win {
-		background: var(--green);
-		color: #07140c;
+		background: color-mix(in srgb, var(--green) 15%, transparent);
+		color: var(--green);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 50%, transparent);
 	}
 	.strategy {
 		margin: 0 1.3rem 0.9rem !important;

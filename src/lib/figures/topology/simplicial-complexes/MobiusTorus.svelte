@@ -370,8 +370,8 @@
 		transition: all 0.2s var(--ease);
 	}
 	.keys button.on {
-		background: var(--c);
-		color: #10131d;
+		background: color-mix(in srgb, var(--c) 22%, transparent);
+		color: var(--c);
 		box-shadow: 0 0 12px color-mix(in srgb, var(--c) 60%, transparent);
 	}
 	.readout {

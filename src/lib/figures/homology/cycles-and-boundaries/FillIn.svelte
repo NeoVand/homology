@@ -191,15 +191,15 @@
 		color: var(--red);
 	}
 	.badge.teal {
-		color: #062320;
-		background: var(--teal);
-		border-color: transparent;
+		color: var(--teal);
+		background: color-mix(in srgb, var(--teal) 15%, transparent);
+		border-color: color-mix(in srgb, var(--teal) 50%, transparent);
 		box-shadow: 0 0 12px -2px rgba(95, 214, 207, 0.6);
 	}
 	.badge.rose {
-		color: #2a0816;
-		background: var(--rose);
-		border-color: transparent;
+		color: var(--rose);
+		background: color-mix(in srgb, var(--rose) 15%, transparent);
+		border-color: color-mix(in srgb, var(--rose) 50%, transparent);
 		box-shadow: 0 0 12px -2px rgba(242, 141, 182, 0.6);
 	}
 	b.t {

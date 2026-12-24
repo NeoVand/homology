@@ -266,11 +266,12 @@
 		width: 1.25rem;
 		height: 1.25rem;
 		border-radius: 50%;
-		background: #f0d9a8;
-		color: #0b1122;
+		background: color-mix(in srgb, var(--gold) 15%, transparent);
+		color: var(--gold-bright);
 		font-size: 0.72rem;
 		font-weight: 650;
 		font-style: normal;
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 50%, transparent);
 	}
 	.nw {
 		white-space: nowrap;

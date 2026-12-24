@@ -366,9 +366,10 @@
 		color: var(--ink);
 	}
 	td.kh {
-		color: #0b1122;
-		background: var(--gold-bright);
+		color: var(--gold-bright);
+		background: color-mix(in srgb, var(--gold) 15%, transparent);
 		font-weight: 700;
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 50%, transparent);
 	}
 	.sum {
 		font-size: 0.84rem;

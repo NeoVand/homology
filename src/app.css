@@ -6,8 +6,8 @@
 @import '@fontsource-variable/cinzel';
 @import '@fontsource-variable/cormorant-garamond';
 @import '@fontsource-variable/cormorant-garamond/wght-italic.css';
-@import '@fontsource-variable/source-serif-4/opsz.css';
-@import '@fontsource-variable/source-serif-4/opsz-italic.css';
+@import '@fontsource-variable/source-sans-3';
+@import '@fontsource-variable/source-sans-3/wght-italic.css';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
 @import '@fontsource-variable/vazirmatn';
@@ -39,6 +39,14 @@
 	--line-strong: rgba(216, 178, 110, 0.5);
 	--line-faint: rgba(216, 178, 110, 0.12);
 
+	/* the one main button of a place: gold glass with the light behind it, not a block of gold */
+	--glass: linear-gradient(180deg, rgba(244, 215, 156, 0.2), rgba(216, 178, 110, 0.09));
+	--glass-hover: linear-gradient(180deg, rgba(244, 215, 156, 0.3), rgba(216, 178, 110, 0.16));
+	--glass-line: rgba(238, 205, 140, 0.6);
+	--glass-ink: #fdeecb;
+	--glass-glow: 0 0 22px -6px rgba(242, 205, 135, 0.45), inset 0 1px 0 rgba(255, 244, 214, 0.18);
+	--glass-glow-hover: 0 0 30px -4px rgba(242, 205, 135, 0.6), inset 0 1px 0 rgba(255, 244, 214, 0.26);
+
 	/* semantic accents — used consistently in prose AND figures
 	   gold   = cycles / the thing being measured
 	   teal   = boundaries / exact things
@@ -67,7 +75,7 @@
 	/* type */
 	--font-display: 'Cinzel Variable', 'Cinzel', 'Trajan Pro', Georgia, serif;
 	--font-elegant: 'Cormorant Garamond Variable', 'Cormorant Garamond', Garamond, Georgia, serif;
-	--font-body: 'Source Serif 4 Variable', 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+	--font-body: 'Source Sans 3 Variable', 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', system-ui, sans-serif;
 	--font-ui: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	--font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
@@ -120,8 +128,8 @@ body {
 	margin: 0;
 	min-height: 100vh;
 	font-family: var(--font-body);
-	font-size: 1.1875rem;
-	line-height: 1.72;
+	font-size: 1.21875rem;
+	line-height: 1.68;
 	font-weight: 400;
 	font-optical-sizing: auto;
 	/* the heading face has old-style figures by default, whose 0 reads as an o and whose 1 as an ı */
@@ -136,14 +144,14 @@ body {
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 	text-rendering: optimizeLegibility;
-	font-feature-settings: 'kern', 'liga', 'onum';
+	font-feature-settings: 'kern', 'liga';
 	overflow-x: hidden;
 }
 
 @media (max-width: 640px) {
 	body {
-		font-size: 1.0625rem;
-		line-height: 1.68;
+		font-size: 1.125rem;
+		line-height: 1.62;
 	}
 }
 
@@ -221,11 +229,9 @@ blockquote {
 }
 
 .prose p.lead {
-	font-size: 1.22em;
-	line-height: 1.6;
+	font-size: 1.15em;
+	line-height: 1.58;
 	color: var(--ink-bright);
-	font-family: var(--font-elegant);
-	font-weight: 500;
 }
 
 .prose a,
@@ -556,6 +562,26 @@ button {
 	color: inherit;
 }
 
+/* ── from page to page (started in routes/+layout.svelte) ─────────────── */
+
+::view-transition-old(root) {
+	animation: page-out 0.16s ease both;
+}
+::view-transition-new(root) {
+	animation: page-in 0.36s var(--ease) 0.08s both;
+}
+@keyframes page-out {
+	to {
+		opacity: 0;
+	}
+}
+@keyframes page-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+}
+
 /* ── Persian edition ──────────────────────────────────────────────────────
    Everything under /fa/ has <html lang="fa" dir="rtl">. The layout turns round
    by itself, because the styles use logical properties; what is left is type
@@ -582,7 +608,7 @@ html[lang='fa'] {
 
 	--font-display: 'Markazi Book', 'Cinzel Variable', 'Vazirmatn Variable', serif;
 	--font-elegant: 'Markazi Book', 'Cormorant Garamond Variable', 'Vazirmatn Variable', serif;
-	--font-body: 'Vazirmatn Variable', 'Source Serif 4 Variable', Tahoma, sans-serif;
+	--font-body: 'Vazirmatn Variable', 'Source Sans 3 Variable', Tahoma, sans-serif;
 	--font-ui: 'Vazirmatn Variable', 'Inter Variable', Tahoma, sans-serif;
 }
 
@@ -610,7 +636,7 @@ html[lang='fa'] body {
 html[lang='fa'] :lang(en) {
 	--font-elegant: 'Cormorant Garamond Variable', Garamond, Georgia, serif;
 	--font-display: 'Cinzel Variable', Georgia, serif;
-	--font-body: 'Source Serif 4 Variable', Georgia, serif;
+	--font-body: 'Source Sans 3 Variable', system-ui, sans-serif;
 	--font-ui: 'Inter Variable', system-ui, sans-serif;
 	font-synthesis: weight style small-caps;
 }
@@ -632,6 +658,8 @@ html[lang='fa'] .prose h4 {
 }
 
 html[lang='fa'] .prose p.lead {
+	font-family: var(--font-elegant);
+	font-weight: 500;
 	font-size: 1.3em;
 	line-height: 1.75;
 }
@@ -692,7 +720,7 @@ svg text {
 html[lang='fa'] svg {
 	--font-elegant: 'Cormorant Garamond Variable', 'Markazi Book', serif;
 	--font-display: 'Cinzel Variable', 'Markazi Book', serif;
-	--font-body: 'Source Serif 4 Variable', 'Vazirmatn Variable', serif;
+	--font-body: 'Source Sans 3 Variable', 'Vazirmatn Variable', sans-serif;
 	--font-ui: 'Inter Variable', 'Vazirmatn Variable', sans-serif;
 	font-synthesis: weight;
 }

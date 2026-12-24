@@ -187,9 +187,9 @@
 		border-color: var(--line);
 	}
 	.chip.on {
-		color: #1a1206;
-		background: linear-gradient(180deg, #f6dca0, #d2a95f);
-		border-color: transparent;
+		color: var(--gold-pale);
+		background: color-mix(in srgb, var(--gold) 22%, transparent);
+		border-color: color-mix(in srgb, var(--gold) 75%, transparent);
 		box-shadow: 0 2px 12px -2px rgba(216, 178, 110, 0.6);
 	}
 	.card {

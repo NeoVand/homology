@@ -236,9 +236,9 @@
 		border-style: dashed;
 	}
 	.chip.on {
-		background: var(--violet);
-		color: #160f33;
-		border-color: transparent;
+		background: color-mix(in srgb, var(--violet) 22%, transparent);
+		color: var(--violet);
+		border-color: color-mix(in srgb, var(--violet) 75%, transparent);
 		font-weight: 700;
 	}
 </style>

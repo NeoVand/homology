@@ -95,7 +95,7 @@
 				Built with <a href="https://svelte.dev/docs/kit" target="_blank" rel="noopener noreferrer">SvelteKit</a>,
 				<a href="https://threejs.org" target="_blank" rel="noopener noreferrer">three.js</a> and custom GLSL shaders, and
 				<a href="https://katex.org" target="_blank" rel="noopener noreferrer">KaTeX</a> (all mathematics is typeset when
-				the site is built). Type is set in Cinzel, Cormorant Garamond, Source Serif 4 and Inter. Every homology group,
+				the site is built). Type is set in Cinzel, Cormorant Garamond, Source Sans 3 and Inter. Every homology group,
 				barcode and decomposition shown in an interactive figure is computed live by a small, tested engine written for
 				this book.
 			</p>

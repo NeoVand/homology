@@ -257,9 +257,9 @@
 		font-size: 0.78rem;
 	}
 	.b.gold {
-		border: 0;
-		background: linear-gradient(180deg, #f6dca0, #d2a95f);
-		color: #1a1206;
+		border-color: color-mix(in srgb, var(--gold) 75%, transparent);
+		background: color-mix(in srgb, var(--gold) 22%, transparent);
+		color: var(--gold-pale);
 		font-weight: 650;
 	}
 	.b:disabled {

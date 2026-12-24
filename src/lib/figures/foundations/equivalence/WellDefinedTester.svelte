@@ -179,12 +179,14 @@
 		font-family: var(--font-ui);
 		font-weight: 700;
 		font-size: 0.8rem;
-		color: #07140c;
-		background: var(--green);
+		color: var(--green);
+		background: color-mix(in srgb, var(--green) 15%, transparent);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 50%, transparent);
 	}
 	.row.bad .mark {
-		color: #1a0d14;
-		background: var(--rose);
+		color: var(--rose);
+		background: color-mix(in srgb, var(--rose) 15%, transparent);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rose) 50%, transparent);
 	}
 	.verdict {
 		margin: 0.8rem 1.4rem 1rem !important;

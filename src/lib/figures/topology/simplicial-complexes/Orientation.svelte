@@ -251,8 +251,9 @@
 		border-radius: 7px;
 	}
 	.order.now {
-		color: #1a1206;
-		background: var(--gold-bright);
+		color: var(--gold-pale);
+		background: color-mix(in srgb, var(--gold) 22%, transparent);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 75%, transparent);
 	}
 	.odd .order.now {
 		background: var(--violet);

@@ -48,8 +48,7 @@
 			color 0.15s var(--ease),
 			background 0.15s var(--ease),
 			border-color 0.15s var(--ease),
-			box-shadow 0.15s var(--ease),
-			filter 0.15s var(--ease);
+			box-shadow 0.15s var(--ease);
 	}
 	.btn:disabled {
 		opacity: 0.38;
@@ -70,14 +69,19 @@
 		background: rgba(216, 178, 110, 0.16);
 	}
 	.gold {
-		border: 1px solid #e9c780;
-		color: #1b1407;
-		font-weight: 650;
-		background: linear-gradient(180deg, #f5dba2, #d4aa62);
-		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+		border: 1px solid var(--glass-line);
+		color: var(--glass-ink);
+		font-weight: 600;
+		background: var(--glass);
+		box-shadow: var(--glass-glow);
 	}
 	.gold:hover:not(:disabled) {
-		filter: brightness(1.07);
+		background: var(--glass-hover);
+		border-color: var(--gold-bright);
+		box-shadow: var(--glass-glow-hover);
+	}
+	.gold:disabled {
+		box-shadow: none;
 	}
 	.subtle {
 		border: 1px solid transparent;

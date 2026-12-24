@@ -329,9 +329,9 @@
 		border-color: var(--gold);
 	}
 	.chip.on {
-		background: linear-gradient(180deg, #f6dca0, #d2a95f);
-		color: #1a1206;
-		border-color: transparent;
+		background: color-mix(in srgb, var(--gold) 22%, transparent);
+		color: var(--gold-pale);
+		border-color: color-mix(in srgb, var(--gold) 75%, transparent);
 		font-weight: 650;
 	}
 	.chip.build {

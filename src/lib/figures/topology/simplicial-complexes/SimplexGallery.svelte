@@ -312,9 +312,9 @@
 		border-color: var(--line);
 	}
 	.fv button.on {
-		color: #1a1206;
-		background: linear-gradient(180deg, #f6dca0, #d2a95f);
-		border-color: transparent;
+		color: var(--gold-pale);
+		background: color-mix(in srgb, var(--gold) 22%, transparent);
+		border-color: color-mix(in srgb, var(--gold) 75%, transparent);
 		font-weight: 600;
 	}
 	.num {
@@ -362,8 +362,9 @@
 		border-color: rgba(242, 208, 143, 0.4);
 	}
 	.faces button.on {
-		color: #1a1206;
-		background: var(--gold-bright);
+		color: var(--gold-pale);
+		background: color-mix(in srgb, var(--gold) 22%, transparent);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 75%, transparent);
 	}
 	.cap {
 		font-size: 0.74rem;

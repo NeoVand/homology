@@ -154,9 +154,9 @@
 		color: var(--ink-faint);
 	}
 	.ok .badge {
-		color: #1a1206;
-		background: linear-gradient(180deg, #f6dca0, #d2a95f);
-		border-color: transparent;
+		color: var(--gold-bright);
+		background: color-mix(in srgb, var(--gold) 15%, transparent);
+		border-color: color-mix(in srgb, var(--gold) 50%, transparent);
 		box-shadow: 0 0 14px -2px var(--gold-glow);
 	}
 	.bad .badge {

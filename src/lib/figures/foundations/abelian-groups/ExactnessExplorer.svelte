@@ -233,10 +233,10 @@
 		font-size: 0.76rem;
 	}
 	.kb.on {
-		background: linear-gradient(180deg, #f6dca0, #d2a95f);
-		color: #1a1206;
+		background: color-mix(in srgb, var(--gold) 22%, transparent);
+		color: var(--gold-pale);
 		font-weight: 700;
-		border-color: transparent;
+		border-color: color-mix(in srgb, var(--gold) 75%, transparent);
 	}
 	.kb:disabled {
 		opacity: 0.2;

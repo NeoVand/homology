@@ -319,9 +319,10 @@
 		border-radius: 10px;
 	}
 	.row.first .badge {
-		background: var(--green);
-		color: #0b1122;
+		background: color-mix(in srgb, var(--green) 15%, transparent);
+		color: var(--green);
 		font-weight: 700;
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 50%, transparent);
 	}
 	.kh {
 		width: 100%;

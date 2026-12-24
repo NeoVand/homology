@@ -297,8 +297,9 @@
 		transition: all 0.2s var(--ease);
 	}
 	.keys button.on {
-		background: var(--gold-bright);
-		color: #10131d;
+		background: color-mix(in srgb, var(--gold) 22%, transparent);
+		color: var(--gold-pale);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 75%, transparent);
 	}
 	.note {
 		text-align: center;

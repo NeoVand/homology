@@ -455,13 +455,13 @@
 		font-family: var(--font-ui);
 		font-weight: 700;
 		font-size: 0.9rem;
-		color: #1a0d14;
-		background: var(--rose);
+		color: var(--rose);
+		background: color-mix(in srgb, var(--rose) 15%, transparent);
 		box-shadow: 0 0 12px rgba(242, 141, 182, 0.5);
 	}
 	.light.ok .badge {
-		color: #07140c;
-		background: var(--green);
+		color: var(--green);
+		background: color-mix(in srgb, var(--green) 15%, transparent);
 		box-shadow: 0 0 12px rgba(132, 217, 162, 0.5);
 	}
 	.nm {
