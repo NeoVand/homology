@@ -1,7 +1,7 @@
 // The knots and links the book draws, each with a way to build it in space.
 // Braid words follow KnotInfo (σᵢ written i, σᵢ⁻¹ written −i). The known
 // values are the ones the tests check our computations against.
-import type { V3 } from './diagram';
+import type { PD, V3 } from './diagram';
 import { borromean, braidClosure, plat, sampleClosed, unknot } from './curves';
 import { mirror } from './diagram';
 import shapes from './shapes.json';
@@ -59,3 +59,15 @@ export const knotById = new Map(knots.map((k) => [k.id, k]));
 export const tangledUnknot = () => settled('unknot-tangled');
 /** the same loop drawn flat, as the closed braid it comes from: four crossings, and still the unknot */
 export const tangledUnknotFlat = () => braidClosure(3, [1, -2, -1, 2]);
+
+/** two knots of the "arms race" that have no simple braid or plat: their PD codes, from KnotInfo (knotinfo.org) */
+export const pdCodes: Record<string, PD[]> = {
+	'9_46': [[2, 10, 3, 9], [3, 14, 4, 15], [6, 17, 7, 18], [8, 11, 9, 12], [10, 2, 11, 1], [13, 4, 14, 5], [15, 13, 16, 12], [16, 7, 17, 8], [18, 5, 1, 6]],
+	'10_132': [[1, 8, 2, 9], [3, 18, 4, 19], [5, 12, 6, 13], [7, 10, 8, 11], [9, 2, 10, 3], [11, 6, 12, 7], [14, 20, 15, 19], [16, 14, 17, 13], [17, 4, 18, 5], [20, 16, 1, 15]]
+};
+
+/** the settled shape of any knot in invariants.json; a star at the end of an id means the mirror image */
+export function shapeOf(id: string): V3[][] {
+	if (id.endsWith('*')) return mirror(shapeOf(id.slice(0, -1)));
+	return id === 'unknot' ? unknot() : settled(id);
+}

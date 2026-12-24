@@ -15,7 +15,8 @@
 // closed braid, the shadow of its shape in space) and keeps the one that ends lowest. A torus knot
 // starts as its star and keeps its symmetry.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { knots } from '../src/lib/knots/table';
+import { knots, pdCodes } from '../src/lib/knots/table';
+import { planarKnot } from '../src/lib/knots/planar';
 import { braidClosure, torusKnot } from '../src/lib/knots/curves';
 import { relax } from '../src/lib/knots/relax';
 import { repulse } from '../src/lib/knots/repulse';
@@ -80,6 +81,14 @@ for (const k of knots) {
 	console.log(k.id, best.map((c) => c.length).join('+'), tried.join(', '), `${((Date.now() - t) / 1000).toFixed(0)} s`);
 	writeFileSync(file, JSON.stringify(out));
 }
+// the knots known only by their PD codes: laid out in the plane, then settled flat
+if (flat)
+	for (const [id, pd] of Object.entries(pdCodes)) {
+		if (only && !only.includes(id)) continue;
+		out[id] = round(repulse(planarKnot(pd), { points: 300, slab: 0.07, steps: env('STEPS', 1500), alpha: env('ALPHA', 3), beta: env('BETA', 6), tolerance: env('TOL', 1e-8), nudge: 0.02 }));
+		console.log(id);
+		writeFileSync(file, JSON.stringify(out));
+	}
 // a loop that looks tangled but is an unknot (it comes undone without passing through itself): it must
 // stay tangled, so it only relaxes a little
 if (!only) {

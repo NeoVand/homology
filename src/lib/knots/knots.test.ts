@@ -4,7 +4,8 @@ import { diagramOf, mirror } from './diagram';
 import { torusKnot, figureEight, unknot, borromean, braidClosure, sampleClosed, plat } from './curves';
 import { jones, alexander, determinant, colourings, linkingNumber, seifertGenus, loopsOf } from './invariants';
 import { khovanov, eulerCharacteristic } from './khovanov';
-import { knots, knotById, tangledUnknot, roundTrefoil } from './table';
+import { knots, knotById, pdCodes, shapeOf, tangledUnknot, roundTrefoil } from './table';
+import { facesOf, planarKnot } from './planar';
 import { untie } from './untie';
 import { draw } from './draw';
 import { bestView } from './view';
@@ -276,6 +277,30 @@ describe('meridian and longitude', () => {
 			expect(Math.round(Math.abs(lk(K, meridianAt(K, 40, 0.15))))).toBe(1);
 			const base = Math.round(lk(K, pushOff(K, 0.15, 0)));
 			expect(Math.abs(Math.round(lk(K, pushOff(K, 0.15, -base))))).toBe(0);
+		}
+	});
+});
+
+describe('the drawings of the arms race', () => {
+	const rows = invariantsTable as unknown as { id: string; crossings: number; jones: string; alexander: string }[];
+	it('show the knots whose invariants stand under them, with the fewest crossings', () => {
+		for (const k of rows) {
+			const D = diagramOf(shapeOf(k.id));
+			expect(D.pd.length, k.id).toBe(k.crossings);
+			if (!k.crossings) continue;
+			expect(L.tex(jones(D)), k.id).toBe(k.jones);
+			expect(L.tex(alexander(D)), k.id).toBe(k.alexander);
+		}
+	});
+	it('can be laid out in the plane from a PD code alone', () => {
+		for (const [id, pd] of Object.entries(pdCodes)) {
+			const faces = facesOf(pd);
+			// Euler: a connected diagram with n crossings has 2n edges, so n + 2 faces
+			expect(faces.length, id).toBe(pd.length + 2);
+			expect(faces.reduce((a, f) => a + f.length, 0)).toBe(4 * pd.length);
+			const D = diagramOf(planarKnot(pd));
+			expect(D.pd.length, id).toBe(pd.length);
+			expect(L.tex(jones(D)), id).toBe(rows.find((r) => r.id === id)!.jones);
 		}
 	});
 });
