@@ -125,8 +125,8 @@
 		“a boundary has no boundary”. Orientation decides whether the top homology group of a closed surface is \(\Z\) or \(0\) (<Ref
 			to="homology/computing"
 		/>). Differential forms and de Rham cohomology (<Ref to="cohomology/differential-forms" />, <Ref to="cohomology/de-rham" />) live on
-		the smooth manifolds and tangent spaces built here. Poincaré duality (<Ref to="cohomology/poincare-duality" />) is a symmetry that
-		only closed manifolds possess. And the classification of surfaces gives us a complete catalogue of two-dimensional test cases, on
+		the smooth manifolds and tangent spaces built here. Poincaré duality (<Ref to="cohomology/poincare-duality" />) is a symmetry of
+		closed manifolds, which other spaces need not have. And the classification of surfaces gives us a complete catalogue of two-dimensional test cases, on
 		which homology will rediscover the classification all by itself.
 	</p>
 </Ahead>
@@ -165,7 +165,8 @@
 	pushing the two ends off to infinity, and \(s \mapsto s/(1 + \abs{s})\) undoes it. In the same way \(x \mapsto x/(1 - \abs{x})\) is a
 	homeomorphism from the open unit ball of \(\R^n\) onto all of \(\R^n\), where \(\abs{x}\) is the distance from \(x\) to the origin.
 	So “every point has a neighbourhood homeomorphic to \(\R^n\)”, “… to an open ball in \(\R^n\)” and “… to an open subset of
-	\(\R^n\)” all say the same thing.
+	\(\R^n\)” all say the same thing: an open subset of \(\R^n\) contains a small open ball around each of its points, and that ball is
+	a copy of the whole of \(\R^n\).
 </p>
 
 <h3 id="small-sphere-test">The small-sphere test</h3>
@@ -316,7 +317,8 @@
 <Example title="Manifolds in every dimension">
 	<ul>
 		<li>
-			<strong>Dimension 0.</strong> Any set of isolated points: each point is its own neighbourhood, and \(\R^0\) is a single point.
+			<strong>Dimension 0.</strong> A finite or countable set of isolated points: each point is its own neighbourhood, and \(\R^0\) is
+			a single point. (Condition 3 rules out uncountably many.)
 		</li>
 		<li>
 			<strong>Dimension 1.</strong> The line, any open interval, the circle \(S^1\). In fact every connected 1-manifold is homeomorphic
@@ -331,7 +333,7 @@
 		<li>
 			<strong>Dimension 3.</strong> Ordinary space \(\R^3\); the 3-sphere \(S^3\), the points of \(\R^4\) at distance 1 from the
 			origin; the 3-torus, a cube whose opposite faces are glued, so that leaving through one wall brings you back through the opposite
-			one — the world of old video games, upgraded to three dimensions. And the space around a knot: remove a knotted string
+			one — the world of old video games, upgraded to three dimensions. And the space around a knot: remove a knotted loop of string
 			from \(\R^3\) and what is left is a 3-manifold, whose shape records the knot (<Ref to="homology/knots" />).
 		</li>
 		<li><strong>Dimension 4.</strong> The spacetime of general relativity: three dimensions of space and one of time.</li>
@@ -348,8 +350,8 @@
 
 <Question>
 	<p>
-		Which capital letters, drawn as thin curves in a plain font, are 1-manifolds? Which fail, and at which points? (You will check your
-		answer in the exercises.)
+		Which capital letters, drawn as thin curves in a plain font, are 1-manifolds? Which fail, and at which points? (The first
+		exercise checks some of them.)
 	</p>
 </Question>
 
@@ -395,7 +397,7 @@
 <Figure num="2.4.3" title="An atlas of the sphere" hint="Hover or tap the globe · click a map">
 	<SphereCharts />
 	{#snippet caption()}
-		The six hemisphere charts of the sphere. The gold point lies in two or three of them (the coloured caps), and each of those flat maps
+		The six hemisphere charts of the sphere. The gold point lies in up to three of them (the coloured caps), and each of those flat maps
 		shows its coordinates. A point on the rim of a hemisphere is missing from that chart — every chart is an open set — but another
 		chart always picks it up. The readout shows the transition map between two charts that both contain the point.
 	{/snippet}
@@ -440,16 +442,16 @@
 
 <p>
 	The same argument shows that no compact manifold of positive dimension fits on a single page. Every flat map of the whole Earth must
-	cheat somewhere; the Mercator projection, for instance, leaves out the poles.
+	cheat somewhere; the Mercator projection, for instance, leaves out the two poles and cuts the globe open along a meridian.
 </p>
 
 <h3 id="stereographic">Stereographic projection: two charts are enough</h3>
 
 <p>
 	Six charts are more than we need. A classical construction, used since antiquity to draw maps of the stars, covers the sphere with two.
-	Start one dimension down, with the circle \(S^1 = \setb{(x, y)}{x^2 + y^2 = 1}\). Stand at the north pole \(N = (0, 1)\) and shine a
-	light through a point \(P\) of the circle. The ray hits the horizontal line \(y = 0\) at a single point, and the position of that point
-	is a number \(\varphi_N(P)\): the coordinate of \(P\) as seen from the north pole.
+	Start one dimension down, with the circle \(S^1 = \setb{(x, y)}{x^2 + y^2 = 1}\). Take the north pole \(N = (0, 1)\) and any other point \(P\)
+	of the circle, and draw the straight line through them. It meets the horizontal line \(y = 0\) at a single point, and the position of
+	that point is a number \(\varphi_N(P)\): the coordinate of \(P\) as seen from the north pole.
 </p>
 
 <Figure num="2.4.4" title="Stereographic projection" hint="Drag P around the circle">
@@ -633,9 +635,9 @@
 
 <Theorem title="Regular level sets" id="thm-level-sets">
 	<p>
-		Let \(F\colon \R^3 \to \R\) be smooth and let \(c\) be a number. If the gradient
+		Let \(F\) be a smooth real-valued function on an open subset of \(\R^3\), and let \(c\) be a number. If the gradient
 		\(\nabla F = \bigl(\tfrac{\partial F}{\partial x}, \tfrac{\partial F}{\partial y}, \tfrac{\partial F}{\partial z}\bigr)\) is nonzero
-		at every point where \(F = c\), then the level set \(\setb{(x, y, z)}{F(x, y, z) = c}\) is a smooth surface. (The same holds in
+		at every point where \(F = c\), then the level set \(\setb{(x, y, z)}{F(x, y, z) = c}\) is a smooth surface, unless it is empty. (The same holds in
 		any dimension: a level set in \(\R^{n+1}\) with nonzero gradient is a smooth \(n\)-manifold.) <Cite k="lee2013" loc="Ch. 5" />
 	</p>
 </Theorem>
@@ -645,8 +647,9 @@
 	for one of the three coordinates as a smooth function of the other two, which presents the surface locally as a graph — and a graph is a
 	chart, as the northern hemisphere was. The sphere is the level set \(x^2 + y^2 + z^2 = 1\), and \(\nabla F = (2x, 2y, 2z)\) is
 	nonzero on it. The torus is the level set \(\bigl(\sqrt{x^2 + y^2} - R\bigr)^2 + z^2 = r^2\), with \(0 < r < R\): the points at
-	distance \(r\) from a circle of radius \(R\). The pretzel surfaces in the gallery at the end of this chapter were drawn by the computer in
-	exactly this way, as the level set \(F = 0\) of a function that blends several tori together.
+	distance \(r\) from a circle of radius \(R\). Its left-hand side is smooth away from the \(z\)-axis, which the torus does not meet,
+	and its gradient has length \(2r\) at every point of the torus. The pretzel surfaces in the gallery at the end of this chapter were
+	drawn by the computer in the same way, as the level set \(F = 0\) of a function that blends several tori together.
 </p>
 
 <Warning title="The cone, revisited">
@@ -685,9 +688,10 @@
 </Definition>
 
 <p>
-	Why is \(T_pM\) a plane? Use a chart. Near \(p\), write the surface as \(X(u, v)\), a smooth parametrization with
-	\(X(u_0, v_0) = p\) (the inverse of a chart, made smooth). A curve in the surface is \(\gamma(t) = X\bigl(u(t), v(t)\bigr)\), and by the
-	chain rule its velocity at time \(0\) is
+	Why is \(T_pM\) a plane? Use a chart. Near \(p\) the surface is a graph: one coordinate is a smooth function \(h\) of the other two,
+	say \(z = h(x, y)\). So it can be written as \(X(u, v) = \bigl(u, v, h(u, v)\bigr)\), with \(X(u_0, v_0) = p\). A smooth curve in the
+	surface is \(\gamma(t) = X\bigl(u(t), v(t)\bigr)\), where \(u(t)\) and \(v(t)\) are its first two coordinates, and by the chain rule its
+	velocity at time \(0\) is
 </p>
 
 \[ \gamma'(0) = u'(0)\,\frac{\partial X}{\partial u} + v'(0)\,\frac{\partial X}{\partial v}. \]
@@ -695,7 +699,8 @@
 <p>
 	So every velocity is a combination of the two <em>coordinate velocities</em> \(\partial X/\partial u\) and \(\partial X/\partial v\),
 	and every combination occurs (take \(u(t) = u_0 + at\) and \(v(t) = v_0 + bt\)). Hence \(T_pM\) is the plane spanned by these two
-	vectors, which are linearly independent because \(X\) is a genuine parametrization.
+	vectors. They are linearly independent, since they are \((1, 0, \partial h/\partial u)\) and \((0, 1, \partial h/\partial v)\). Any other
+	smooth parametrization with independent coordinate velocities describes the same plane; the usual one of the torus is in the exercises.
 </p>
 
 <Example title="Tangent planes of the sphere">
@@ -828,10 +833,12 @@
 </Proof>
 
 <p>
-	A loop along which a traveller comes home mirror-reversed is called an <dfn>orientation-reversing loop</dfn>. A thin strip around such
-	a loop is a Möbius band. Conversely, on a connected surface on which no loop reverses orientation, choose an orientation at one point and carry it along paths to
-	every other point; two paths to the same point together form a loop, which does not reverse orientation, so the result does not depend on
-	the path, and we have built an orientation. This gives a practical test.
+	A loop along which a traveller comes home mirror-reversed is called an <dfn>orientation-reversing loop</dfn>. If the loop does not
+	cross itself, a thin strip around it is a Möbius band. If it does, split it at a crossing into two shorter loops; one of the two must
+	reverse orientation, and after finitely many splittings we reach a loop without crossings. Conversely, on a connected surface on which no loop reverses
+	orientation, choose an orientation at one point and carry it along paths to every other point; two paths to the same point together
+	form a loop, which does not reverse orientation, so the result does not depend on the path, and we have built an orientation. This gives
+	a practical test.
 </p>
 
 <Proposition title="The Möbius band test" id="prop-mobius-test">
@@ -893,7 +900,7 @@
 
 <p>
 	Its one-dimension-lower cousin, the Jordan curve theorem, appears in <Ref to="homology/invariance" />, and both can be proved with
-	homology <Cite k="hatcher2002" loc="Cor. 3.45–3.46" />. The consequence is striking: the Klein bottle and the projective plane cannot be built in ordinary space without passing
+	homology <Cite k="hatcher2002" loc="§2.B and Cor. 3.45" />. The consequence is striking: the Klein bottle and the projective plane cannot be built in ordinary space without passing
 	through themselves. Every glass Klein bottle you have seen is an <Term t="immersion">immersion</Term>, with a circle along which the
 	surface crosses itself, and <Term t="boys-surface">Boy’s surface</Term> is an immersion of the projective plane. With a fourth
 	dimension to move in, the crossings can be avoided: the Klein bottle embeds in \(\R^4\). Hassler Whitney proved in 1944 that every
@@ -950,10 +957,11 @@
 
 <Example title="Two projective planes make a Klein bottle">
 	<p>
-		By the last item, \(\RP^2 \mathbin{\#} \RP^2\) is two Möbius bands glued along their boundary circles. That is the Klein bottle: cut a
-		Klein bottle along a suitable circle and it falls apart into two Möbius bands. (Try it on the gluing square: cut along the two lines
-		that run from one twisted edge to the other, a third and two thirds of the way across (any two lines placed symmetrically about the middle will do). The middle strip and the two outer strips,
-		which join up across the straight gluing, each have their ends glued with a twist.) So \(K \cong \RP^2 \mathbin{\#} \RP^2\).
+		By the last item, \(\RP^2 \mathbin{\#} \RP^2\) is two Möbius bands glued along their boundary circles. And that is the Klein bottle.
+		On its gluing square, draw two lines from one twisted edge to the other, placed symmetrically about the middle. Together they make one
+		circle, and the bottle falls apart along it into two pieces: the middle strip, and the two outer strips, which join up across the
+		straight gluing. Each piece is a strip whose ends are glued with a twist, a Möbius band. (This was an exercise in
+		<Ref to="topology/gluing" hash="ex-two-mobius" />.) So \(K \cong \RP^2 \mathbin{\#} \RP^2\).
 	</p>
 </Example>
 
@@ -966,7 +974,9 @@
 
 <p>
 	Dyck’s theorem means that mixing handles and cross-caps never produces anything new: any mixture with at least one cross-cap is a
-	connected sum of projective planes alone.
+	connected sum of projective planes alone. It also shows that a connected sum cannot be “cancelled”: by the example above,
+	\(K \mathbin{\#} \RP^2\) is three cross-caps too, so \(T^2 \mathbin{\#} \RP^2 \cong K \mathbin{\#} \RP^2\), although \(T^2\) and \(K\) are
+	different.
 </p>
 
 <Remark title="Euler characteristic almost adds">
@@ -1086,15 +1096,16 @@
 	<p>
 		A loop that can be shrunk to a point is the subject of <Ref to="topology/homotopy" />, where a space with this property is
 		called <Term t="simply-connected">simply connected</Term>. Among closed surfaces, only the sphere is simply connected; the
-		conjecture says the same is true one dimension up. Perelman’s proof is part of William Thurston’s programme for describing all
-		3-manifolds by geometry <Cite k="perelman2003" />.
+		conjecture says the same is true one dimension up. Perelman proved it on the way to something larger, William Thurston’s
+		description of all closed 3-manifolds by pieces with a geometry of their own <Cite k="perelman2003" />.
 	</p>
 </Conjecture>
 
 <p>
 	In dimension four no complete list is possible, in a precise sense: in 1958 A. A. Markov proved that no algorithm can decide whether
-	two given closed 4-manifolds are homeomorphic <Cite k="markov1958" />. And dimension four keeps one version of Poincaré’s question
-	open, a version that asks for more than a homeomorphism.
+	two given closed 4-manifolds are homeomorphic <Cite k="markov1958" />. Poincaré’s question has a sharper version, which asks for more
+	than a homeomorphism, and in dimension four that version resisted for more than half a century. In December 2026 an answer was
+	claimed; experts are still checking it.
 </p>
 
 <Conjecture k="smooth-poincare-4">

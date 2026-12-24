@@ -78,7 +78,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'stereographic-projection',
 		term: 'Stereographic projection',
-		def: 'Projecting a sphere from its north pole onto a plane through its equator: each point \\(P \\neq N\\) goes to where the ray from \\(N\\) through \\(P\\) meets the plane. It shows that a sphere minus one point is homeomorphic to \\(\\R^n\\); for the circle it is \\((x, y) \\mapsto x/(1-y)\\).',
+		def: 'Projecting a sphere from its north pole onto a plane through its equator: each point \\(P \\neq N\\) goes to where the line through \\(N\\) and \\(P\\) meets the plane. It shows that a sphere minus one point is homeomorphic to \\(\\R^n\\); for the circle it is \\((x, y) \\mapsto x/(1-y)\\).',
 		chapter,
 		anchor: 'stereographic',
 		see: ['chart', 'atlas']
@@ -126,7 +126,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'regular-level-set',
 		term: 'Regular level set',
-		def: 'A solution set \\(F = c\\) of a smooth function \\(F\\colon \\R^{n+1} \\to \\R\\) on which the gradient \\(\\nabla F\\) never vanishes. By the implicit function theorem it is a smooth \\(n\\)-manifold; the sphere \\(x^2 + y^2 + z^2 = 1\\) is an example.',
+		def: 'A solution set \\(F = c\\), not empty, of a smooth function \\(F\\) on an open subset of \\(\\R^{n+1}\\), on which the gradient \\(\\nabla F\\) never vanishes. By the implicit function theorem it is a smooth \\(n\\)-manifold; the sphere \\(x^2 + y^2 + z^2 = 1\\) is an example.',
 		chapter,
 		anchor: 'thm-level-sets',
 		see: ['smooth-manifold']
