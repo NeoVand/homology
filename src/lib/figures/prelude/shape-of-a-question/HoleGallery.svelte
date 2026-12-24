@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { isolateMath, t } from '$lib/i18n';
 	// A first look at Betti numbers: a point, a circle, a sphere and a torus,
 	// with their holes of each dimension lit up on demand. Dragging turns all
 	// four shapes in place (sideways only on touch screens, so the page still scrolls).
@@ -20,11 +21,12 @@
 	type Mode = 'b0' | 'b1' | 'b2';
 	let mode = $state<Mode>('b1');
 
+	// (the figure is set up anew in each language, so these may be read once)
 	const shapes = [
-		{ name: 'point', b: [1, 0, 0] },
-		{ name: 'circle', b: [1, 1, 0] },
-		{ name: 'sphere', b: [1, 0, 1] },
-		{ name: 'torus', b: [1, 2, 1] }
+		{ name: t('point', 'نقطه'), b: [1, 0, 0] },
+		{ name: t('circle', 'دایره'), b: [1, 1, 0] },
+		{ name: t('sphere', 'کره'), b: [1, 0, 1] },
+		{ name: t('torus', 'چنبره'), b: [1, 2, 1] }
 	];
 
 	let api: { set(m: Mode): void } | null = null;
@@ -125,8 +127,8 @@
 			const k = m === 'b0' ? 0 : m === 'b1' ? 1 : 2;
 			shapes.forEach((s, i) => {
 				const parts = [0, 1, 2].map((j) => {
-					const t = `b_${j}=${s.b[j]}`;
-					return j === k ? `\\htmlClass{tx-gold}{${t}}` : `\\htmlClass{tx-dim}{${t}}`;
+					const b = `b_${j}=${s.b[j]}`;
+					return j === k ? `\\htmlClass{tx-gold}{${b}}` : `\\htmlClass{tx-dim}{${b}}`;
 				});
 				bettiLabels[i].set(tex(parts.join('\\;\\;')));
 			});
@@ -146,9 +148,9 @@
 		set(mode);
 		api = { set };
 		return {
-			update(t: number) {
-				sph.rotation.y = t * 0.15;
-				torGroup.rotation.z = t * 0.12;
+			update(time: number) {
+				sph.rotation.y = time * 0.15;
+				torGroup.rotation.z = time * 0.12;
 			},
 			dispose: () => {
 				api = null;
@@ -166,10 +168,22 @@
 		api?.set(v);
 	});
 
-	const captions: Record<Mode, string> = {
-		b0: 'Each shape is a single connected piece, so each has exactly one “0-dimensional hole”: b₀ = 1.',
-		b1: 'The circle has one loop that encloses nothing; the torus has two independent ones — around the hole and around the tube.',
-		b2: 'The sphere and the torus each enclose a hollow cavity — a 2-dimensional hole. The point and the circle enclose nothing.'
+	const captions: Record<Mode, () => string> = {
+		b0: () =>
+			t(
+				'Each shape is a single connected piece, so each has exactly one “0-dimensional hole”: b₀ = 1.',
+				isolateMath('هر یک از این شکل‌ها یک تکهٔ به‌هم‌پیوسته است، پس هرکدام دقیقاً یک «حفرهٔ ۰-بعدی» دارد: b₀ = 1.')
+			),
+		b1: () =>
+			t(
+				'The circle is itself a loop that bounds nothing; the torus has two independent ones — around the hole and around the tube.',
+				'دایره خودش طوقه‌ای است که مرزِ چیزی نیست؛ چنبره دو طوقهٔ مستقل از این دست دارد: یکی دور حفره و یکی دور لوله.'
+			),
+		b2: () =>
+			t(
+				'The sphere and the torus each enclose a hollow cavity — a 2-dimensional hole. The point and the circle enclose nothing.',
+				'کره و چنبره هر یک کاواکی توخالی را در بر می‌گیرند که حفره‌ای ۲-بعدی است. نقطه و دایره چیزی را در بر نمی‌گیرند.'
+			)
 	};
 </script>
 
@@ -178,19 +192,19 @@
 	height={narrow ? 520 : 360}
 	camera={narrow ? { position: [0, 0.5, 15], fov: 36 } : { position: [0, 0.5, 10.6], fov: 36 }}
 	controls={false}
-	label="A point, a circle, a sphere and a torus, with their holes of each dimension highlighted"
+	label={t('A point, a circle, a sphere and a torus, with their holes of each dimension highlighted', 'یک نقطه، یک دایره، یک کره و یک چنبره که حفره‌های هر بُعدشان برجسته شده است')}
 />
 <Controls align="between">
 	<Segmented
 		bind:value={mode}
 		options={[
-			{ value: 'b0', label: 'pieces (b₀)' },
-			{ value: 'b1', label: 'loops (b₁)' },
-			{ value: 'b2', label: 'cavities (b₂)' }
+			{ value: 'b0', label: t('pieces (b₀)', 'تکه‌ها (b₀)') },
+			{ value: 'b1', label: t('loops (b₁)', 'طوقه‌ها (b₁)') },
+			{ value: 'b2', label: t('cavities (b₂)', 'کاواک‌ها (b₂)') }
 		]}
-		label="Which kind of hole to show"
+		label={t('Which kind of hole to show', 'کدام نوع حفره نشان داده شود')}
 	/>
-	<span class="cap">{captions[mode]}</span>
+	<span class="cap">{captions[mode]()}</span>
 </Controls>
 
 <style>

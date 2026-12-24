@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { num, t } from '$lib/i18n';
 	// Stretch and squeeze a sphere and a torus as much as you like: their
 	// geometry changes completely, but the number of tunnels and cavities never
 	// does. The shapes knead themselves; press and hold on one to pull its
@@ -9,7 +10,6 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import { glassMesh } from '$lib/three/materials';
 	import { sphere, torus, surfaceGeometry } from '$lib/three/surfaces';
-	import { tex } from '$lib/katex/render';
 	import { PauseIcon, PlayIcon } from '$lib/icons';
 	import type * as THREE_NS from 'three';
 
@@ -23,25 +23,28 @@
 		api?.wake();
 	});
 
+	const counts = (tunnels: number, cavities: number) =>
+		`<span class="tag">${t('tunnels', 'تونل:')} ${num(tunnels)}&ensp;${t('cavities', 'کاواک:')} ${num(cavities)}</span>`;
+
 	function setup(ctx: SceneContext) {
 		const { THREE, scene, label, onFrame, canvas, controls, pick, reducedMotion } = ctx;
 		// on narrow plates the torus sits below the sphere instead of beside it
 		const at = (k: number): [number, number] => (narrow ? [0, k === 0 ? 2.45 : -2.45] : [k === 0 ? -2.35 : 2.35, 0]);
 		const s = glassMesh(surfaceGeometry(sphere(1.35), 96, 64), { opacity: 0.9, grid: [36, 18], gridStrength: 0.2, hue: 0.05, wobble: true });
-		const t = glassMesh(surfaceGeometry(torus(1.35, 0.55), 128, 56), { opacity: 0.9, grid: [48, 18], gridStrength: 0.2, hue: 0.55, wobble: true });
+		const tor = glassMesh(surfaceGeometry(torus(1.35, 0.55), 128, 56), { opacity: 0.9, grid: [48, 18], gridStrength: 0.2, hue: 0.55, wobble: true });
 		s.position.set(...at(0), 0);
-		t.position.set(...at(1), 0);
-		t.rotation.x = 0.95;
-		scene.add(s, t);
-		label([at(0)[0], at(0)[1] - 2.05, 0], `<span class="tag">sphere</span>`, { className: 'tag small' });
-		label([at(1)[0], at(1)[1] - 2.05, 0], `<span class="tag">torus</span>`, { className: 'tag small' });
-		label([at(0)[0], at(0)[1] + 2.05, 0], tex('\\text{tunnels } 0 \\quad \\text{cavities } 1'), { className: 'small gold' });
-		label([at(1)[0], at(1)[1] + 2.05, 0], tex('\\text{tunnels } 1 \\quad \\text{cavities } 1'), { className: 'small gold' });
+		tor.position.set(...at(1), 0);
+		tor.rotation.x = 0.95;
+		scene.add(s, tor);
+		label([at(0)[0], at(0)[1] - 2.05, 0], `<span class="tag">${t('sphere', 'کره')}</span>`, { className: 'tag small' });
+		label([at(1)[0], at(1)[1] - 2.05, 0], `<span class="tag">${t('torus', 'چنبره')}</span>`, { className: 'tag small' });
+		label([at(0)[0], at(0)[1] + 2.05, 0], counts(0, 1), { className: 'small gold' });
+		label([at(1)[0], at(1)[1] + 2.05, 0], counts(1, 1), { className: 'small gold' });
 
 		type Shape = { g: THREE_NS.Group; m: THREE_NS.ShaderMaterial; amp: number; max: number };
 		const shapes: Shape[] = [
 			{ g: s, m: (s.userData.materials as THREE_NS.ShaderMaterial[])[0], amp: 0, max: 0.7 },
-			{ g: t, m: (t.userData.materials as THREE_NS.ShaderMaterial[])[0], amp: 0, max: 0.42 }
+			{ g: tor, m: (tor.userData.materials as THREE_NS.ShaderMaterial[])[0], amp: 0, max: 0.42 }
 		];
 		shapes[0].m.uniforms.uPokeR.value = 0.55;
 		shapes[1].m.uniforms.uPokeR.value = 0.42;
@@ -96,7 +99,7 @@
 			if (moving) {
 				time += dt * 0.6;
 				s.rotation.y += dt * 0.12;
-				t.rotation.z += dt * 0.1;
+				tor.rotation.z += dt * 0.1;
 			}
 			let settled = true;
 			for (const sh of shapes) {
@@ -136,12 +139,15 @@
 		height={narrow ? 600 : 380}
 		camera={narrow ? { position: [0, -0.35, 15.4], target: [0, -0.35, 0], fov: 38 } : { position: [0, 0.6, 9.2], fov: 38 }}
 		controls={{ autoRotate: false }}
-		label="A sphere and a torus being stretched and squeezed into lumpy shapes; the sphere never gains a tunnel and the torus never loses its tunnel"
+		label={t(
+			'A sphere and a torus being stretched and squeezed into lumpy shapes; the sphere never gains a tunnel and the torus never loses its tunnel',
+			'کره و چنبره‌ای که کشیده و فشرده و کج‌وکوله می‌شوند؛ کره هرگز تونلی پیدا نمی‌کند و چنبره هرگز تونلش را از دست نمی‌دهد'
+		)}
 	/>
 </div>
 <Controls>
-	<Button icon={kneading ? PauseIcon : PlayIcon} onclick={() => (kneading = !kneading)}>{kneading ? 'Pause the kneading' : 'Knead again'}</Button>
-	<span class="tip ui">Press and hold on a shape to pull it out</span>
+	<Button icon={kneading ? PauseIcon : PlayIcon} onclick={() => (kneading = !kneading)}>{kneading ? t('Pause the kneading', 'توقفِ ورز دادن') : t('Knead again', 'ورز دادنِ دوباره')}</Button>
+	<span class="tip ui">{t('Press and hold on a shape to pull it out', 'روی یک شکل فشار دهید و نگه دارید تا بیرون کشیده شود')}</span>
 </Controls>
 
 <style>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/i18n';
 	// Pull rubber bands tight. On the sphere every band slides off and shrinks
 	// to a point (it bounds a cap). On the torus, a small band shrinks too —
 	// but the band around the tube cannot: it encircles a hole.
@@ -33,8 +34,8 @@
 		tGroup.add(glassMesh(surfaceGeometry(tf, 140, 60), { opacity: 0.78, grid: [42, 16], gridStrength: 0.16, hue: 0.5 }));
 		scene.add(tGroup);
 
-		const stuckLabel = label([at(1)[0], at(1)[1] - 1.75, 0], 'this band is stuck', { className: 'tag small rose' });
-		const shrinkLabel = label([at(0)[0], at(0)[1] - 1.75, 0], 'shrinks to a point', { className: 'tag small teal' });
+		const stuckLabel = label([at(1)[0], at(1)[1] - 1.75, 0], t('this band is stuck', 'این کش گیر کرده است'), { className: 'tag small rose' });
+		const shrinkLabel = label([at(0)[0], at(0)[1] - 1.75, 0], t('shrinks to a point', 'به یک نقطه جمع می‌شود'), { className: 'tag small teal' });
 
 		let dyn: THREE.Object3D[] = [];
 		const clear = () => {
@@ -51,7 +52,7 @@
 			const colat = (Math.PI / 2) * (1 - p) + 0.0001;
 			const v = colat / Math.PI;
 			if (p < 0.995) {
-				const band = glowTube(new SurfaceCurve(sf, (t) => [t, v], 0.015), { color: 'teal', radius: 0.03, closed: true, segments: 120 });
+				const band = glowTube(new SurfaceCurve(sf, (s) => [s, v], 0.015), { color: 'teal', radius: 0.03, closed: true, segments: 120 });
 				sGroup.add(band);
 				dyn.push(band);
 			}
@@ -68,7 +69,7 @@
 			const r0 = 0.065 * (1 - p);
 			if (r0 > 0.002) {
 				const small = glowTube(
-					new SurfaceCurve(tf, (t) => [0.62 + r0 * Math.cos(2 * Math.PI * t), 0.24 + 2.2 * r0 * Math.sin(2 * Math.PI * t)], 0.015),
+					new SurfaceCurve(tf, (s) => [0.62 + r0 * Math.cos(2 * Math.PI * s), 0.24 + 2.2 * r0 * Math.sin(2 * Math.PI * s)], 0.015),
 					{ color: 'teal', radius: 0.026, closed: true, segments: 90 }
 				);
 				tGroup.add(small);
@@ -77,7 +78,7 @@
 			// … and the band around the tube, which can slide but never shrink
 			const u = 0.1 + 0.18 * p;
 			const wobble = 0.03 * Math.sin(p * Math.PI * 6);
-			const stuck = glowTube(new SurfaceCurve(tf, (t) => [u + wobble * Math.sin(2 * Math.PI * t), t], 0.015), {
+			const stuck = glowTube(new SurfaceCurve(tf, (s) => [u + wobble * Math.sin(2 * Math.PI * s), s], 0.015), {
 				color: p > 0.6 ? 'rose' : 'gold',
 				radius: 0.032,
 				closed: true,
@@ -110,9 +111,12 @@
 		{setup}
 		height={narrow ? 540 : 360}
 		camera={narrow ? { position: [0, -0.75, 12.6], target: [0, -0.75, 0], fov: 38 } : { position: [0, 0.3, 8.4], fov: 38 }}
-		label="Rubber bands on a sphere and on a torus. As they are pulled tight, the band on the sphere and a small band on the torus shrink to points, while the band around the torus's tube cannot shrink."
+		label={t(
+			'Rubber bands on a sphere and on a torus. As they are pulled tight, the band on the sphere and a small band on the torus shrink to points, while the band around the torus’s tube cannot shrink.',
+			'کش‌هایی روی کره و چنبره. وقتی کشیده می‌شوند، کشِ روی کره و کشِ کوچکِ روی چنبره به یک نقطه جمع می‌شوند، اما کشی که دور لولهٔ چنبره است نمی‌تواند جمع شود.'
+		)}
 	/>
 </div>
 <Controls>
-	<Timeline bind:value={pull} duration={2.8} from="loose" to="pulled tight" label="Pulling the rubber bands tight" />
+	<Timeline bind:value={pull} duration={2.8} from={t('loose', 'شل')} to={t('pulled tight', 'کشیده')} label={t('Pulling the rubber bands tight', 'کشیدنِ کش‌ها')} />
 </Controls>

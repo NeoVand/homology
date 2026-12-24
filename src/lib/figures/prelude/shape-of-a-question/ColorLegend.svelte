@@ -1,16 +1,17 @@
 <script lang="ts">
-	const items = [
-		{ c: 'var(--gold-bright)', name: 'Gold', role: 'cycles — the loops and surfaces we are measuring; the main highlight', tex: '\\cyc{z}' },
-		{ c: 'var(--teal)', name: 'Teal', role: 'boundaries and exact things — “this one bounds”', tex: '\\bdy{b}' },
-		{ c: 'var(--violet)', name: 'Violet', role: 'chains and general elements — whatever you have selected', tex: '\\chn{c}' },
-		{ c: 'var(--rose)', name: 'Rose', role: 'holes, obstructions and non-trivial classes', tex: '\\hole{h}' },
-		{ c: 'var(--blue)', name: 'Blue', role: 'neutral structure and examples', tex: '' },
-		{ c: 'var(--green)', name: 'Green', role: 'exercises, and anything consistent or solved', tex: '' }
-	];
+	import { t } from '$lib/i18n';
+	const items = $derived([
+		{ c: 'var(--gold-bright)', name: t('Gold', 'طلایی'), role: t('cycles — the loops and surfaces we are measuring; the main highlight', 'دورها، یعنی طوقه‌ها و رویه‌هایی که اندازه می‌گیریم؛ رنگِ اصلیِ برجسته‌سازی') },
+		{ c: 'var(--teal)', name: t('Teal', 'فیروزه‌ای'), role: t('boundaries and exact things — “this one bounds”', 'مرزها و چیزهای دقیق: «این یکی مرزِ چیزی است»') },
+		{ c: 'var(--violet)', name: t('Violet', 'بنفش'), role: t('chains and general elements — whatever you have selected', 'زنجیرها و عضوهای دلخواه: هر آنچه انتخاب کرده‌اید') },
+		{ c: 'var(--rose)', name: t('Rose', 'صورتی'), role: t('holes, obstructions and non-trivial classes', 'حفره‌ها، مانع‌ها و رده‌های نابدیهی') },
+		{ c: 'var(--blue)', name: t('Blue', 'آبی'), role: t('neutral structure and examples', 'ساختارِ خنثی و مثال‌ها') },
+		{ c: 'var(--green)', name: t('Green', 'سبز'), role: t('exercises, and anything consistent or solved', 'تمرین‌ها، و هر چیزِ سازگار یا حل‌شده') }
+	]);
 </script>
 
 <ul class="legend">
-	{#each items as it (it.name)}
+	{#each items as it (it.c)}
 		<li style="--c:{it.c}">
 			<span class="sw" aria-hidden="true"></span>
 			<span class="nm ui">{it.name}</span>

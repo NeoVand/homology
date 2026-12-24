@@ -1,49 +1,50 @@
 <script lang="ts">
+	import { num, t } from '$lib/i18n';
 	import { chapterHref } from '$lib/util/paths';
 	import { chapterById } from '$lib/content/toc';
 
-	const apps = [
+	const apps = $derived([
 		{
-			title: 'Fixed points',
-			text: 'Stir a cup of coffee: some point always ends up where it began (Brouwer).',
+			title: t('Fixed points', 'نقطه‌های ثابت'),
+			text: t('Stir a cup of coffee: some point always ends up where it began (Brouwer).', 'فنجان قهوه را هم بزنید: همیشه نقطه‌ای هست که به جای نخستش برمی‌گردد (براوئر).'),
 			ch: 'homology/invariance',
 			icon: 'swirl'
 		},
 		{
-			title: 'The shape of data',
-			text: 'Persistent homology finds loops and voids hidden in clouds of data points.',
+			title: t('The shape of data', 'شکلِ داده‌ها'),
+			text: t('Persistent homology finds loops and voids hidden in clouds of data points.', 'همولوژی پایا حلقه‌ها و فضاهای خالیِ پنهان در ابر نقاط را پیدا می‌کند.'),
 			ch: 'homology/persistence',
 			icon: 'cloud'
 		},
 		{
-			title: 'Sensor networks',
-			text: 'Detect holes in coverage knowing only which sensors can hear each other.',
+			title: t('Sensor networks', 'شبکه‌های حسگر'),
+			text: t('Detect holes in coverage knowing only which sensors can hear each other.', 'یافتن حفره‌های پوشش، تنها با دانستن اینکه کدام حسگرها صدای هم را می‌شنوند.'),
 			ch: 'cohomology/sheaves',
 			icon: 'sensors'
 		},
 		{
-			title: 'Impossible figures',
-			text: 'Penrose’s stairs and triangle are cohomology classes in disguise.',
+			title: t('Impossible figures', 'شکل‌های ناممکن'),
+			text: t('Penrose’s stairs and triangle are cohomology classes in disguise.', 'پلکان و مثلثِ پنروز در واقع رده‌های کوهمولوژی‌اند.'),
 			ch: 'cohomology/cochains',
 			icon: 'stairs'
 		},
 		{
-			title: 'Rankings',
-			text: 'Separate a consistent ranking from the cycles of “A beats B beats C beats A”.',
+			title: t('Rankings', 'رتبه‌بندی'),
+			text: t('Separate a consistent ranking from the cycles of “A beats B beats C beats A”.', 'جدا کردنِ یک رتبه‌بندیِ سازگار از چرخه‌هایی مثل «الف از ب می‌بَرد، ب از پ، و پ از الف».'),
 			ch: 'big-picture/horizons',
 			icon: 'rank'
 		},
 		{
-			title: 'Physics',
-			text: 'Magnetic monopoles, quantised conductance and topological materials.',
+			title: t('Physics', 'فیزیک'),
+			text: t('Magnetic monopoles, quantised conductance and topological materials.', 'تک‌قطبی‌های مغناطیسی، رسانندگیِ کوانتیده و مواد توپولوژیک.'),
 			ch: 'cohomology/characteristic-classes',
 			icon: 'field'
 		}
-	];
+	]);
 </script>
 
 <div class="apps">
-	{#each apps as a (a.title)}
+	{#each apps as a (a.icon)}
 		<a class="app" href={chapterHref(a.ch)}>
 			<svg viewBox="0 0 48 48" aria-hidden="true" class="ic">
 				{#if a.icon === 'swirl'}
@@ -74,7 +75,7 @@
 			</svg>
 			<span class="t">{a.title}</span>
 			<span class="d">{a.text}</span>
-			<span class="where ui">§{chapterById.get(a.ch)?.num} {chapterById.get(a.ch)?.title}</span>
+			<span class="where ui">§{num(chapterById.get(a.ch)?.num ?? '')} {chapterById.get(a.ch)?.title}</span>
 		</a>
 	{/each}
 </div>
@@ -138,5 +139,26 @@
 		font-size: 0.72rem;
 		letter-spacing: 0.04em;
 		color: var(--gold);
+	}
+	/* phones: the picture stands beside the title, which keeps the cards low */
+	@container figure (max-width: 520px) {
+		.apps {
+			gap: 0.7rem;
+			padding: 0.9rem;
+		}
+		.app {
+			display: grid;
+			grid-template-columns: auto 1fr;
+			column-gap: 0.8rem;
+			align-items: center;
+			padding: 0.8rem 0.95rem;
+		}
+		.ic {
+			margin: 0;
+		}
+		.d,
+		.where {
+			grid-column: 1 / -1;
+		}
 	}
 </style>
