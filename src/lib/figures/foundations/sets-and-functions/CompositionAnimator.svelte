@@ -19,12 +19,12 @@
 	let traced = $state<number | null>(null);
 	const travel = new Tween(0, { duration: 2200, easing: cubicInOut });
 
-	const CX = [62, 200, 338];
+	const CX = [56, 200, 344];
 	const PW = 66;
 	const PH = 26;
-	const yX = (i: number) => 58 + i * 52;
-	const yY = (j: number) => 58 + j * 52;
-	const yZ = (k: number) => 84 + k * 52;
+	const yX = (i: number) => 74 + i * 48;
+	const yY = (j: number) => 74 + j * 48;
+	const yZ = (k: number) => 98 + k * 48;
 
 	type Pt = [number, number];
 	function bez(a: Pt, b: Pt, s: number): Pt {
@@ -70,39 +70,55 @@
 			const i = traced;
 			return String.raw`\((g\circ f)(\text{${X[i]}}) = g\big(f(\text{${X[i]}})\big) = g(\text{${Y[f[i]]}}) = \text{${Z[gf[i]]}}\). First \(f\), then \(g\): read right to left.`;
 		}
-		return [
+		return (
+			[
 			String.raw`People \(X\), cities \(Y\), countries \(Z\). Tap a person at any time to trace them.`,
 			String.raw`\(f\colon X\to Y\) sends each person to the city they live in. Every person has exactly one arrow.`,
 			String.raw`\(g\colon Y\to Z\) sends each city to its country. Notice that \(f\) lands in \(Y\), which is exactly where \(g\) starts.`,
 			String.raw`Follow the arrows: each person travels along \(f\), then along \(g\).`,
 			String.raw`The composite \(g\circ f\colon X\to Z\), read “\(g\) after \(f\)”: \((g\circ f)(x) = g(f(x))\). It sends each person straight to their country.`
-		][step];
+			][step] ?? ''
+		);
 	});
 </script>
 
 <div class="comp">
-	<Svg viewBox="0 0 400 270" maxHeight={380} label="People, cities and countries with arrows f and g and their composite g after f">
-		<text x={CX[0]} y="24" class="cap">X · people</text>
-		<text x={CX[1]} y="24" class="cap" style="opacity:{midFade}">Y · cities</text>
-		<text x={CX[2]} y="24" class="cap">Z · countries</text>
-
+	<Svg viewBox="0 -26 400 286" maxHeight={390} label="People, cities and countries with arrows f and g and their composite g after f">
+		<!-- the three sets, and the maps between them as they are met -->
+		<text x={CX[0]} y="27" class="cap">X</text>
+		<text x={CX[1]} y="27" class="cap" style="opacity:{midFade}">Y</text>
+		<text x={CX[2]} y="27" class="cap">Z</text>
+		<text x={CX[0]} y="45" class="sub">people</text>
+		<text x={CX[1]} y="45" class="sub" style="opacity:{midFade}">cities</text>
+		<text x={CX[2]} y="45" class="sub">countries</text>
 		{#if showF}
-			{#each X as _, i (i)}
-				<path d={curve(fFrom(i), fTo(i))} class="arr f" class:hot={traced === i} marker-end={traced === i ? 'url(#arrow-gold)' : 'url(#arrow-blue)'} />
-			{/each}
-			<text x={(CX[0] + CX[1]) / 2} y="252" class="mapname f">f</text>
+			<line x1={CX[0] + 22} x2={CX[1] - 22} y1="21" y2="21" class="big f" marker-end="url(#arrow-blue)" />
+			<text x={(CX[0] + CX[1]) / 2} y="11" class="mapname f">f</text>
 		{/if}
 		{#if showG}
-			{#each Y as _, j (j)}
-				<path d={curve(gFrom(j), gTo(j))} class="arr g" class:hot={traced !== null && f[traced] === j} marker-end={traced !== null && f[traced] === j ? 'url(#arrow-gold)' : 'url(#arrow-violet)'} />
-			{/each}
-			<text x={(CX[1] + CX[2]) / 2} y="252" class="mapname g">g</text>
+			<line x1={CX[1] + 22} x2={CX[2] - 22} y1="21" y2="21" class="big g" marker-end="url(#arrow-violet)" />
+			<text x={(CX[1] + CX[2]) / 2} y="11" class="mapname g">g</text>
 		{/if}
 		{#if showH}
+			<path d="M {CX[0] + 20} 15 C {CX[0] + 70} -4, {CX[2] - 70} -4, {CX[2] - 20} 15" class="big h" marker-end="url(#arrow-gold)" />
+			<text x={CX[1]} y="-8" class="mapname h">g ∘ f</text>
+		{/if}
+
+		{#each X as _, i (i)}
+			{#if showF || (traced === i && !showH)}
+				<path d={curve(fFrom(i), fTo(i))} class="arr f" class:hot={traced === i} marker-end={traced === i ? 'url(#arrow-gold)' : 'url(#arrow-blue)'} />
+			{/if}
+		{/each}
+		{#each Y as _, j (j)}
+			{@const hot = traced !== null && f[traced] === j}
+			{#if showG || (hot && !showH)}
+				<path d={curve(gFrom(j), gTo(j))} class="arr g" class:hot marker-end={hot ? 'url(#arrow-gold)' : 'url(#arrow-violet)'} />
+			{/if}
+		{/each}
+		{#if showH}
 			{#each X as _, i (i)}
-				<path d={curve(fFrom(i), hTo(i))} class="arr h" class:hot={traced === i} marker-end="url(#arrow-gold)" />
+				<path d={curve(fFrom(i), hTo(i))} class="arr h" class:dim={traced !== null && traced !== i} class:hot={traced === i} marker-end="url(#arrow-gold)" />
 			{/each}
-			<text x={CX[1]} y="252" class="mapname h">g ∘ f</text>
 		{/if}
 
 		{#each X as name, i (name)}
@@ -142,12 +158,33 @@
 		padding: 0.8rem 0.4rem 0;
 	}
 	.cap {
-		font-family: var(--font-ui);
-		font-size: 10.5px !important;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
+		font-family: var(--font-elegant);
+		font-style: italic;
+		font-size: 21px !important;
 		fill: var(--gold) !important;
 		text-anchor: middle;
+		transition: opacity 0.4s;
+	}
+	.sub {
+		font-family: var(--font-ui);
+		font-size: 11px !important;
+		letter-spacing: 0.03em;
+		fill: var(--ink-dim) !important;
+		text-anchor: middle;
+		transition: opacity 0.4s;
+	}
+	.big {
+		fill: none;
+		stroke-width: 1.8;
+	}
+	.big.f {
+		stroke: var(--blue);
+	}
+	.big.g {
+		stroke: var(--violet);
+	}
+	.big.h {
+		stroke: var(--gold-bright);
 	}
 	.arr {
 		fill: none;
@@ -164,6 +201,9 @@
 		stroke: var(--gold-bright);
 		stroke-width: 2;
 	}
+	.arr.dim {
+		opacity: 0.4;
+	}
 	.arr.hot {
 		stroke: var(--gold-bright);
 		stroke-width: 2.8;
@@ -171,7 +211,7 @@
 	.mapname {
 		font-family: var(--font-elegant);
 		font-style: italic;
-		font-size: 18px !important;
+		font-size: 19px !important;
 		text-anchor: middle;
 	}
 	.mapname.f {
@@ -182,6 +222,9 @@
 	}
 	.mapname.h {
 		fill: var(--gold-bright) !important;
+	}
+	.pill {
+		transition: opacity 0.4s;
 	}
 	.pill rect {
 		fill: rgba(20, 28, 52, 0.95);
@@ -226,12 +269,15 @@
 		font-size: 0.95rem;
 		color: var(--ink-dim);
 		min-height: 3em;
+		text-wrap: balance;
 	}
 	/* phones: the diagram shrinks, so its lettering grows */
 	@container figure (max-width: 34rem) {
 		.cap {
-			font-size: 12.5px !important;
-			letter-spacing: 0.06em;
+			font-size: 23px !important;
+		}
+		.sub {
+			font-size: 13px !important;
 		}
 		.pill text {
 			font-size: 13px !important;

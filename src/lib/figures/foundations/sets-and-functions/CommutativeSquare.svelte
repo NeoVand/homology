@@ -1,10 +1,11 @@
 <script lang="ts">
 	// A square of functions ℤ → ℤ. It commutes when both roads from the
 	// top-left corner to the bottom-right corner give the same answer, for every x.
+	// The strip below the square runs through the values of x: green where the roads
+	// agree, rose where they do not. One rose value is enough to spoil the square.
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
-	import Stepper from '$lib/components/ui/Stepper.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { renderMathInText, tex } from '$lib/katex/render';
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
@@ -25,10 +26,12 @@
 	const g = (v: number) => 2 * v;
 	const h = (v: number) => 2 * v;
 
-	const A: [number, number] = [90, 64];
-	const B: [number, number] = [286, 64];
-	const C: [number, number] = [90, 236];
-	const D: [number, number] = [286, 236];
+	const A: [number, number] = [112, 58];
+	const B: [number, number] = [296, 58];
+	const C: [number, number] = [112, 214];
+	const D: [number, number] = [296, 214];
+	const XS = Array.from({ length: 11 }, (_, i) => i - 5);
+	const agrees = (v: number) => g(f(v)) === k.fn(h(v));
 
 	const top = $derived(g(f(x)));
 	const bottom = $derived(k.fn(h(x)));
@@ -44,6 +47,10 @@
 	const v2 = $derived(t.current < 1 ? x : t.current < 2 ? h(x) : bottom);
 	const arrived = $derived(t.current >= 1.999);
 
+	function choose(v: number) {
+		x = v;
+		run();
+	}
 	function run() {
 		t.set(0, { duration: 0 });
 		t.set(2, { duration: prefersReducedMotion.current ? 0 : 1800 });
@@ -64,22 +71,34 @@
 </script>
 
 <div class="cs">
-	<Svg viewBox="0 0 400 300" maxHeight={380} label="A commutative square: four copies of the integers joined by four functions">
+	<Svg viewBox="0 0 412 272" maxHeight={380} label="A square of maps: four copies of the integers joined by four functions">
 		<!-- arrows -->
-		<line x1={A[0] + 28} y1={A[1]} x2={B[0] - 30} y2={B[1]} class="arr top" marker-end="url(#arrow-blue)" />
+		<line x1={A[0] + 28} y1={A[1]} x2={B[0] - 28} y2={B[1]} class="arr top" marker-end="url(#arrow-blue)" />
 		<line x1={B[0]} y1={B[1] + 26} x2={D[0]} y2={D[1] - 28} class="arr top" marker-end="url(#arrow-blue)" />
 		<line x1={A[0]} y1={A[1] + 26} x2={C[0]} y2={C[1] - 28} class="arr bot" marker-end="url(#arrow-violet)" />
-		<line x1={C[0] + 28} y1={C[1]} x2={D[0] - 30} y2={D[1]} class="arr bot" marker-end="url(#arrow-violet)" />
+		<line x1={C[0] + 28} y1={C[1]} x2={D[0] - 28} y2={D[1]} class="arr bot" marker-end="url(#arrow-violet)" />
 		<SvgTeX x={(A[0] + B[0]) / 2} y={A[1] - 22} tex={String.raw`f:\ x\mapsto x+1`} size={15} color="var(--blue)" w={160} h={24} />
-		<SvgTeX x={B[0] + 12} y={150} tex={String.raw`g:\ x\mapsto 2x`} size={15} color="var(--blue)" w={110} h={24} anchor="start" />
-		<SvgTeX x={A[0] - 12} y={150} tex={String.raw`h:\ x\mapsto 2x`} size={15} color="var(--violet)" w={110} h={24} anchor="end" />
-		<SvgTeX x={(C[0] + D[0]) / 2} y={C[1] + 26} tex={`k:\\ ${k.tex}`} size={15} color="var(--violet)" w={170} h={24} />
+		<SvgTeX x={B[0] + 12} y={136} tex={String.raw`g:\ y\mapsto 2y`} size={15} color="var(--blue)" w={90} h={24} anchor="start" />
+		<SvgTeX x={A[0] - 12} y={136} tex={String.raw`h:\ x\mapsto 2x`} size={15} color="var(--violet)" w={90} h={24} anchor="end" />
+		<SvgTeX x={(C[0] + D[0]) / 2} y={C[1] + 24} tex={`k:\\ ${k.tex}`} size={15} color="var(--violet)" w={160} h={24} />
 
 		<!-- corners -->
 		{#each [A, B, C, D] as P, i (i)}
-			<circle cx={P[0]} cy={P[1]} r="24" class="corner" class:goal={i === 3 && arrived} class:ok={i === 3 && arrived && agreeHere} class:bad={i === 3 && arrived && !agreeHere} />
+			<circle cx={P[0]} cy={P[1]} r="24" class="corner" class:ok={i === 3 && arrived && agreeHere} class:bad={i === 3 && arrived && !agreeHere} />
 			<SvgTeX x={P[0]} y={P[1]} tex={String.raw`\Z`} size={18} color="var(--ink-bright)" w={30} h={30} />
 		{/each}
+
+		<!-- the values left behind half-way -->
+		{#if t.current >= 1}
+			<g class="tok one fixed">
+				<rect x={B[0] + 30} y={B[1] - 13} width="46" height="26" rx="13" />
+				<text x={B[0] + 53} y={B[1] + 4.5}>{num(f(x))}</text>
+			</g>
+			<g class="tok two fixed">
+				<rect x={C[0] - 76} y={C[1] - 13} width="46" height="26" rx="13" />
+				<text x={C[0] - 53} y={C[1] + 4.5}>{num(h(x))}</text>
+			</g>
+		{/if}
 
 		<!-- travelling values -->
 		{#if t.current > 0.001 && !arrived}
@@ -94,20 +113,31 @@
 		{/if}
 		{#if arrived}
 			<g class="tok one fixed">
-				<rect x={D[0] + 30} y={D[1] - 36} width="50" height="26" rx="13" />
-				<text x={D[0] + 55} y={D[1] - 18.5}>{num(top)}</text>
+				<rect x={D[0] + 30} y={D[1] - 38} width="46" height="26" rx="13" />
+				<text x={D[0] + 53} y={D[1] - 20.5}>{num(top)}</text>
 			</g>
 			<g class="tok two fixed">
-				<rect x={D[0] + 30} y={D[1] + 10} width="50" height="26" rx="13" />
-				<text x={D[0] + 55} y={D[1] + 27.5}>{num(bottom)}</text>
+				<rect x={D[0] + 30} y={D[1] + 12} width="46" height="26" rx="13" />
+				<text x={D[0] + 53} y={D[1] + 29.5}>{num(bottom)}</text>
 			</g>
-			<text x={D[0] + 92} y={D[1] + 5} class="eqsign" class:ok={agreeHere}>{agreeHere ? '=' : '≠'}</text>
+			<text x={D[0] + 53} y={D[1] + 6.5} class="eqsign" class:ok={agreeHere}>{agreeHere ? '=' : '≠'}</text>
 		{/if}
 		<g class="tok start">
-			<rect x={A[0] - 78} y={A[1] - 13} width="44" height="26" rx="13" />
-			<text x={A[0] - 56} y={A[1] + 4.5}>{num(x)}</text>
+			<rect x={A[0] - 76} y={A[1] - 13} width="46" height="26" rx="13" />
+			<text x={A[0] - 53} y={A[1] + 4.5}>{num(x)}</text>
 		</g>
 	</Svg>
+
+	<div class="every ui">
+		<span class="pl" id="cs-x">do the roads agree at x = …</span>
+		<div class="xs" role="radiogroup" aria-labelledby="cs-x">
+			{#each XS as v (v)}
+				<button class="xv" class:ok={agrees(v)} class:on={v === x} role="radio" aria-checked={v === x} aria-label="x = {num(v)}: {agrees(v) ? 'the roads agree' : 'the roads disagree'}" onclick={() => choose(v)}>
+					<span>{num(v)}</span><i aria-hidden="true">{agrees(v) ? '=' : '≠'}</i>
+				</button>
+			{/each}
+		</div>
+	</div>
 
 	<div class="readout" aria-live="polite">
 		<div class="main">{@html renderMathInText(readout.main)}</div>
@@ -115,9 +145,8 @@
 	</div>
 
 	<Controls>
-		<Stepper bind:value={x} min={-5} max={5} label="starting number x" onchange={run} />
 		<div class="kpick" role="radiogroup" aria-label="Choose the bottom map k">
-			<span class="pl ui">bottom map k:</span>
+			<span class="pl ui">{@html tex('k:')}</span>
 			{#each Object.entries(ks) as [id, kk] (id)}
 				<button class="kb" class:on={id === kId} role="radio" aria-checked={id === kId} onclick={() => ((kId = id as typeof kId), run())}>{@html tex(kk.tex)}</button>
 			{/each}
@@ -187,12 +216,64 @@
 	}
 	.eqsign {
 		font-family: var(--font-ui);
-		font-size: 20px !important;
+		font-size: 19px !important;
+		text-anchor: middle;
 		font-weight: 700;
 		fill: var(--rose) !important;
 	}
 	.eqsign.ok {
 		fill: var(--green) !important;
+	}
+	.every {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.5rem 0.6rem 0.2rem;
+	}
+	.xs {
+		direction: ltr;
+		display: flex;
+		gap: 3px;
+	}
+	.xv {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 0.05rem;
+		width: clamp(1.7rem, 7.6cqi, 2.3rem);
+		height: 2.6rem;
+		padding: 0;
+		border-radius: 8px;
+		border: 1px solid rgba(242, 141, 182, 0.35);
+		background: rgba(242, 141, 182, 0.07);
+		color: var(--rose);
+		font-size: 0.8rem;
+		font-weight: 650;
+		line-height: 1.1;
+		cursor: pointer;
+		transition:
+			background 0.25s,
+			border-color 0.25s,
+			color 0.25s;
+	}
+	.xv i {
+		font-style: normal;
+		font-size: 0.78rem;
+		opacity: 0.85;
+	}
+	.xv.ok {
+		border-color: rgba(132, 217, 162, 0.45);
+		background: rgba(132, 217, 162, 0.1);
+		color: var(--green);
+	}
+	.xv:hover,
+	.xv.on {
+		border-color: var(--gold-bright);
+	}
+	.xv.on {
+		box-shadow: 0 0 0 1px var(--gold-bright);
 	}
 	.readout {
 		padding: 0.5rem 1.2rem 0.8rem;
@@ -207,6 +288,7 @@
 		font-size: 0.98rem;
 		color: var(--rose);
 		margin-top: 0.25rem;
+		text-wrap: balance;
 	}
 	.verdict.ok {
 		color: var(--green);
