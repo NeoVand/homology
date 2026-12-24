@@ -143,7 +143,11 @@ Use exactly these words, in chapters, figures and glossary alike:
 | commutative diagram; diagram chase | نمودار جابه‌جایی؛ تعقیب نموداری |
 | universal coefficient theorem | قضیهٔ ضرایب جهانی |
 | tensor product; free resolution | ضرب تانسوری؛ تحلیل آزاد |
-| derived functor; spectral sequence | تابعگون مشتق‌شده؛ دنبالهٔ طیفی |
+| derived functor; spectral sequence (Serre’s) | تابعگون مشتق‌شده؛ دنبالهٔ طیفی (سر) |
+| left, right exact; extension problem; filtered, double complex | دقیق از چپ، از راست؛ مسئلهٔ توسیع؛ همبافت پالایش‌دار، دوگانه |
+| dimension axiom; additivity; coefficient group; generalized homology theory | اصل بُعد؛ جمع‌پذیری؛ گروه ضرایب؛ نظریهٔ همولوژی تعمیم‌یافته |
+| Künneth theorem; Poincaré polynomial; principal ideal domain | قضیهٔ کونت؛ چندجمله‌ای پوانکاره؛ دامنهٔ ایده‌آل اصلی |
+| bordism; cobordism | بوردیسم؛ کوبوردیسم |
 | **Algebra** | |
 | group, subgroup; identity, inverse | گروه، زیرگروه؛ عضو همانی، وارون |
 | abelian, cyclic, dihedral group | گروه آبلی، دوری، دووجهی |

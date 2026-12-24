@@ -153,7 +153,7 @@
 					<div class="line"><TeX tex={homLine} display /></div>
 					<p class="ui small">
 						{#if isFa()}
-							هم‌هستهٔ نگاشت آخر، که از تکهٔ <TeX tex={'G/dG'} /> به ازای هر <TeX tex={'\\Z/d'} /> در <TeX tex="A" /> ساخته می‌شود،
+							هم‌هستهٔ نگاشت آخر، که از تکهٔ <TeX tex={'G/dG'} /> به‌ازای هر <TeX tex={'\\Z/d'} /> در <TeX tex="A" /> ساخته می‌شود،
 							{extZero ? 'اینجا صفر است: نگاشت پوشا می‌ماند و' : 'صفر نیست: نگاشت دیگر پوشا نیست و'}
 						{:else}
 							The cokernel of the last map is made of one piece <TeX tex={'G/dG'} /> for each <TeX tex={'\\Z/d'} /> in <TeX tex="A" />.
