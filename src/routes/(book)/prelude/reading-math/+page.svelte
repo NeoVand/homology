@@ -228,11 +228,11 @@
 	claimed proofs, of several well-known open problems, some of which appear in boxes later in this book. A claim is not yet a
 	theorem. It becomes one when experts have checked it, or when it has been verified line by line by a proof assistant, a program
 	that accepts a proof only if every step follows from the rules; and even then mathematicians want to understand <em>why</em> it is
-	true. The Riemann hypothesis is the extreme case. In November 2026 Levent Alpöge announced a proof of it, found with the AI model
-	Claude and written not for people but for the proof assistant Lean, in some seventeen million lines. The Lean community rebuilt it
-	and reported that it checks <Cite k="lean-rh2026" />; but when this page was last revised, in December 2026, it had not appeared
-	in a journal, and mathematicians were still working out what it says. The boxes in this book tell you, for each problem, how far
-	such checking has got.
+	true. The Riemann hypothesis is the extreme case. In November 2026 Levent Alpöge, a mathematician at the company Anthropic, announced a proof
+	of it, found with that company’s AI model Claude and written not for people but for the proof assistant Lean, in some seventeen
+	million lines. The Lean community rebuilt it and reported that it checks <Cite k="lean-rh2026" />; but when this page was last
+	revised, in December 2026, it had not appeared in a journal, and mathematicians were still working out what it says. The boxes in
+	this book tell you, for each problem, how far such checking has got.
 </p>
 
 <Warning title="Evidence is not proof">
@@ -786,8 +786,9 @@
 <Figure title="Points forward, measurements back" hint="Switch direction · replay" num="0.2.10">
 	<PushPull />
 	{#snippet caption()}
-		The same map \(f\colon X\to Y\) carries points forward and measurements backward. The numbers in the second view are temperatures. Homology is built from things made of points
-		and uses subscripts, \(H_n\) and \(f_*\); cohomology is built from measurements and uses superscripts, \(H^n\) and \(f^*\).
+		The same map \(f\colon X\to Y\) carries points forward and measurements backward. The numbers in the second view
+		are temperatures. Homology is built from things made of points and uses subscripts, \(H_n\) and \(f_*\); cohomology is built from
+		measurements and uses superscripts, \(H^n\) and \(f^*\).
 	{/snippet}
 </Figure>
 
