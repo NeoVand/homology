@@ -125,16 +125,24 @@
 		const h = 0.001;
 		let reach = Infinity;
 		for (const dir of [-1, 1]) {
-			for (let k = 1; k * h < reach; k++) {
+			for (let k = 1; (k - 1) * h < reach; k++) {
 				const x = a + dir * k * h;
 				if (x < 0 || x > 4) break;
 				if (Math.abs(F(x) - fa) >= eps) {
-					reach = (k - 1) * h;
+					// halve the last step again and again, to find where the graph leaves
+					let near = (k - 1) * h;
+					let far = k * h;
+					for (let i = 0; i < 30; i++) {
+						const m = (near + far) / 2;
+						if (Math.abs(F(a + dir * m) - fa) >= eps) far = m;
+						else near = m;
+					}
+					reach = Math.min(reach, far);
 					break;
 				}
 			}
 		}
-		return reach === Infinity ? reach : Math.floor(reach / 0.005 + 1e-9) * 0.005;
+		return reach === Infinity ? reach : Math.floor(reach / 0.005 + 1e-6) * 0.005;
 	});
 
 	function challenge() {

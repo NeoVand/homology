@@ -913,7 +913,7 @@
 <Figure num="2.1.11" title="The Letter Lab" hint="Pick a letter · click a point of it to remove that point">
 	<LetterLab />
 	{#snippet caption()}
-		Removing a junction of T leaves three pieces, but no single point of O leaves more than one. The numbers of free ends, of
+		Removing the junction of T leaves three pieces, but no single point of O leaves more than one. The numbers of free ends, of
 		three-way and four-way junctions, and of loops are invariants, and in this font they sort the 26 capitals into eight
 		classes. In other fonts the answer can change: if K’s arms met its stem at two different points, K would be like H instead
 		of X.
