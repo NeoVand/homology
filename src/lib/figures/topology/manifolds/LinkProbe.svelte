@@ -8,12 +8,12 @@
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
 	import { glowPoint, glowTube } from '$lib/three/materials';
-	import { surfaceGeometry } from '$lib/three/surfaces';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Stepper from '$lib/components/ui/Stepper.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
-	import { glass } from '../homotopy/glass';
+	import { num, t } from '$lib/i18n';
+	import { ParamSheet, layeredSheetMesh } from '../gluing/sheet';
 	import { linkOfCurve, linkOfPatch, polylineGap, type Patch, type Polyline, type V3 } from './link';
 
 	type Key = 'eight' | 'cone' | 'double' | 'planes' | 'disk';
@@ -30,11 +30,12 @@
 	const BETA = 0.5; // the crossing line runs diagonally, so the "open book" is seen from an angle
 	const LD: V3 = [Math.cos(BETA), 0, -Math.sin(BETA)];
 	const MD: V3 = [Math.sin(BETA), 0, Math.cos(BETA)];
-	const onLine = (t: number): V3 => [t * LD[0], 0, t * LD[2]];
+	const onLine = (x: number): V3 => [x * LD[0], 0, x * LD[2]];
+	const RD = 1.2; // the double cone ends at this radius and height
 	const eight = (s: number): V3 => {
-		const t = TAU * s;
-		const d = 1 + Math.sin(t) ** 2;
-		return [(1.9 * Math.cos(t)) / d, (1.9 * Math.sin(t) * Math.cos(t)) / d, 0];
+		const a = TAU * s;
+		const d = 1 + Math.sin(a) ** 2;
+		return [(1.9 * Math.cos(a)) / d, (1.9 * Math.sin(a) * Math.cos(a)) / d, 0];
 	};
 	const patches: Record<Exclude<Key, 'eight'>, Patch[]> = {
 		cone: [
@@ -49,16 +50,16 @@
 		double: [1, -1].map((s) => ({
 			periodicU: true,
 			fn: (u: number, v: number): V3 => {
-				const r = 1.3 * v;
+				const r = RD * v;
 				return [r * Math.cos(TAU * u), s * r, r * Math.sin(TAU * u)];
 			}
 		})),
 		planes: [A, -A].map((a) => ({
 			fn: (u: number, v: number): V3 => {
-				const t = (u - 0.5) * 3.2;
+				const x = (u - 0.5) * 3.2;
 				const s = (v - 0.5) * 2.7;
 				const c = s * Math.cos(a);
-				return [t * LD[0] + c * MD[0], s * Math.sin(a), t * LD[2] + c * MD[2]];
+				return [x * LD[0] + c * MD[0], s * Math.sin(a), x * LD[2] + c * MD[2]];
 			}
 		})),
 		disk: [
@@ -78,77 +79,143 @@
 	const ordinary: Record<Key, V3> = {
 		eight: eight(0.08),
 		cone: [0, -0.85 + 1.15 * 0.85, 0.85],
-		double: [0, 0.8, 0.8],
+		double: [0, 0.7, 0.7],
 		planes: [0.2 * LD[0] + 0.75 * Math.cos(A) * MD[0], 0.75 * Math.sin(A), 0.2 * LD[2] + 0.75 * Math.cos(A) * MD[2]],
 		disk: [0.35, 0, 0.45]
 	};
 	function distSpecial(k: Key, p: V3): number {
 		if (k === 'planes') {
-			const t = p[0] * LD[0] + p[2] * LD[2];
-			return Math.hypot(p[0] - t * LD[0], p[1], p[2] - t * LD[2]);
+			const x = p[0] * LD[0] + p[2] * LD[2];
+			return Math.hypot(p[0] - x * LD[0], p[1], p[2] - x * LD[2]);
 		}
 		if (k === 'disk') return Math.abs(Math.hypot(p[0], p[2]) - 1.55) + Math.abs(p[1]);
 		const s = special[k];
 		return Math.hypot(p[0] - s[0], p[1] - s[1], p[2] - s[2]);
 	}
-	const specialName: Record<Key, string> = {
-		eight: 'the crossing',
-		cone: 'the tip',
-		double: 'the tip',
-		planes: 'the crossing line',
-		disk: 'the edge'
-	};
+	const reach = (k: Key) =>
+		({
+			eight: t('the crossing', 'تقاطع'),
+			cone: t('the tip', 'نوک'),
+			double: t('the tip', 'نوک'),
+			planes: t('the crossing line', 'خط تقاطع'),
+			disk: t('the edge', 'لبه')
+		})[k];
 
-	function judge(k: Key, p: V3, r: number, links: Polyline[], beads: number) {
+	function judge(k: Key, p: V3, r: number, links: Polyline[], beads: number): typeof verdict {
 		const on = distSpecial(k, p) < 0.04;
-		const shrink = `Your sphere is big enough to reach ${specialName[k]}. Shrink it: being a manifold is about <em>small</em> neighbourhoods, and close up this point is ordinary.`;
+		const shrink = t(
+			`Your sphere is big enough to reach ${reach(k)}. Shrink it: being a manifold is about <em>small</em> neighbourhoods, and close up this point is ordinary.`,
+			`کرهٔ شما آن‌قدر بزرگ است که به ${reach(k)} می‌رسد. کوچکش کنید: خمینه بودن به همسایگی‌های <em>کوچک</em> مربوط است، و از نزدیک این نقطه معمولی است.`
+		);
 		if (k === 'eight') {
-			if (beads === 2) return { kind: 'ok' as const, title: 'Two points', text: 'Near this point the figure eight looks like a line: a small neighbourhood is an open interval, with two ends.' };
+			if (beads === 2)
+				return {
+					kind: 'ok',
+					title: t('Two points', 'دو نقطه'),
+					text: t(
+						'Near this point the figure eight looks like a line: a small neighbourhood is an open interval, with two ends.',
+						'نزدیک این نقطه، هشتِ لاتین مثل خط است: همسایگیِ کوچکش بازه‌ای باز است، با دو سر.'
+					)
+				};
 			if (beads === 4 && on)
 				return {
-					kind: 'bad' as const,
-					title: 'Four points',
-					text: 'Four branches meet here. Remove the point from any small neighbourhood and four pieces remain — an interval would leave two. No neighbourhood of the crossing is a line.'
+					kind: 'bad',
+					title: t('Four points', 'چهار نقطه'),
+					text: t(
+						'Four branches meet here. Remove the point from a small neighbourhood and four pieces remain; an interval would leave two.',
+						'چهار شاخه اینجا به هم می‌رسند. نقطه را که از همسایگیِ کوچکی بردارید چهار تکه می‌ماند؛ از یک بازه دو تکه می‌ماند.'
+					)
 				};
-			return { kind: 'warn' as const, title: `${beads} points`, text: shrink };
+			return { kind: 'warn', title: t(`${beads} points`, `${num(beads)} نقطه`), text: shrink };
 		}
 		const closed = links.filter((l) => l.closed).length;
 		const open = links.length - closed;
 		if (open > 0 && k !== 'disk')
-			return { kind: 'warn' as const, title: 'Off the edge of the picture', text: 'Your sphere pokes out past the edge of the drawing. Move the point inwards or shrink the sphere.' };
+			return {
+				kind: 'warn',
+				title: t('Off the edge of the picture', 'بیرون از لبهٔ شکل'),
+				text: t(
+					'Your sphere pokes out past the edge of the drawing. Move the point inwards or shrink the sphere.',
+					'کرهٔ شما از لبهٔ شکل بیرون زده است. نقطه را به میانهٔ شکل ببرید یا کره را کوچک کنید.'
+				)
+			};
 		if (k === 'disk' && open === 1 && closed === 0)
 			return on
 				? {
-						kind: 'edge' as const,
-						title: 'An arc with two ends',
-						text: 'This is how a point on the edge of a half-plane looks: a <strong>boundary point</strong>. The disk is a manifold <em>with boundary</em>.'
+						kind: 'edge',
+						title: t('An arc with two ends', 'کمانی با دو سر'),
+						text: t(
+							'This is how a point on the edge of a half-plane looks: a <strong>boundary point</strong>. The disk is a manifold <em>with boundary</em>.',
+							'نقطه‌ای روی لبهٔ یک نیم‌صفحه همین شکل را دارد: این یک <strong>نقطهٔ مرزی</strong> است. قرص خمینه‌ای <em>مرزدار</em> است.'
+						)
 					}
-				: { kind: 'warn' as const, title: 'An arc', text: shrink };
+				: { kind: 'warn', title: t('An arc', 'یک کمان'), text: shrink };
 		if (closed === 1 && open === 0) {
 			if (k === 'cone' && on)
 				return {
-					kind: 'ok' as const,
-					title: 'One circle — even at the tip',
-					text: 'Surprise: topologically the tip of a cone is an ordinary point (squash the cone flat and it becomes a disk). It fails only the <em>smooth</em> test: there is no tangent plane there.'
+					kind: 'ok',
+					title: t('One circle, even at the tip', 'یک دایره، حتی در نوک'),
+					text: t(
+						'Topologically the tip of a cone is an ordinary point: squash the cone flat and it becomes a disk. It fails only the <em>smooth</em> test, for there is no tangent plane there.',
+						'از نگاه توپولوژی، نوکِ مخروط نقطه‌ای معمولی است: مخروط را که تخت کنید قرص می‌شود. فقط در آزمونِ <em>هموار بودن</em> رد می‌شود، چون آنجا صفحهٔ مماسی نیست.'
+					)
 				};
-			return { kind: 'ok' as const, title: 'One circle', text: 'Just like a point of the plane: a small neighbourhood is a disk.' };
+			return {
+				kind: 'ok',
+				title: t('One circle', 'یک دایره'),
+				text: t('Just like a point of the plane: a small neighbourhood is a disk.', 'درست مثل نقطه‌ای از صفحه: همسایگیِ کوچکش یک قرص است.')
+			};
 		}
 		if (closed === 2 && links.length === 2) {
 			const crossing = polylineGap(links[0].points, links[1].points) < 0.04;
-			if (!on) return { kind: 'warn' as const, title: 'Two circles', text: shrink };
+			if (!on) return { kind: 'warn', title: t('Two circles', 'دو دایره'), text: shrink };
 			if (crossing)
 				return {
-					kind: 'bad' as const,
-					title: 'Two circles that cross',
-					text: 'Four half-planes meet along the line, like the pages of a book with four leaves. A point of a plane would give a single circle.'
+					kind: 'bad',
+					title: t('Two circles that cross', 'دو دایره که همدیگر را می‌برند'),
+					text: t(
+						'Four half-planes meet along the line, like four leaves at the spine of a book. A point of a plane would give a single circle.',
+						'چهار نیم‌صفحه در امتداد این خط به هم می‌رسند، مثل چهار برگ در عطف یک کتاب. از نقطهٔ یک صفحه فقط یک دایره به دست می‌آید.'
+					)
 				};
 			return {
-				kind: 'bad' as const,
-				title: 'Two separate circles',
-				text: 'Remove the tip from a small neighbourhood and it falls into two pieces, upper and lower. A disk with its centre removed stays in one piece, so the tip has no disk neighbourhood.'
+				kind: 'bad',
+				title: t('Two separate circles', 'دو دایرهٔ جدا از هم'),
+				text: t(
+					'Remove the tip from a small neighbourhood and it falls into two pieces, upper and lower. A disk with its centre removed stays in one piece.',
+					'نوک را که از همسایگیِ کوچکی بردارید، آن همسایگی دو تکه می‌شود، بالایی و پایینی. قرصی که مرکزش برداشته شده یکپارچه می‌ماند.'
+				)
 			};
 		}
-		return { kind: 'warn' as const, title: 'Something complicated', text: 'Shrink the sphere until the picture is simple.' };
+		return {
+			kind: 'warn',
+			title: t('Something complicated', 'چیزی پیچیده'),
+			text: t('Shrink the sphere until the picture is simple.', 'کره را آن‌قدر کوچک کنید که شکل ساده شود.')
+		};
+	}
+
+	/** several sheets in one geometry, so that glass that crosses glass is painted in the right order */
+	function joined(THREE: SceneContext['THREE'], sheets: ParamSheet[]) {
+		const g = new THREE.BufferGeometry();
+		for (const [name, size] of [['position', 3], ['normal', 3], ['stretch', 2], ['w4', 1], ['uv', 2]] as const) {
+			const parts = sheets.map((s) => s.geometry.attributes[name].array as Float32Array);
+			const all = new Float32Array(parts.reduce((n, a) => n + a.length, 0));
+			let at = 0;
+			for (const a of parts) {
+				all.set(a, at);
+				at += a.length;
+			}
+			g.setAttribute(name, new THREE.BufferAttribute(all, size));
+		}
+		const index: number[] = [];
+		let base = 0;
+		for (const s of sheets) {
+			for (const i of s.geometry.index!.array) index.push(base + i);
+			base += s.geometry.attributes.position.count;
+			s.geometry.dispose();
+		}
+		g.setIndex(index);
+		return g;
 	}
 
 	function setup(ctx: SceneContext) {
@@ -166,6 +233,8 @@
 			disk: new THREE.Group()
 		};
 		const pickables: Record<Key, InstanceType<typeof THREE.Object3D>[]> = { eight: [], cone: [], double: [], planes: [], disk: [] };
+		const arrange: Partial<Record<Key, () => void>> = {};
+		ctx.beforeRender(() => arrange[key]?.());
 		const hlMats: InstanceType<typeof THREE.ShaderMaterial>[] = [];
 		const hlMat = () => {
 			const m = new THREE.ShaderMaterial({
@@ -184,15 +253,23 @@
 			return m;
 		};
 		for (const k of ['cone', 'double', 'planes', 'disk'] as const) {
-			for (const pt of patches[k]) {
-				const geo = surfaceGeometry((u, v, t) => t.set(...pt.fn(u, v)), 120, 60);
-				const g = glass(geo, { opacity: 0.78, grid: k === 'planes' ? [16, 14] : [36, 10], gridStrength: 0.3 });
-				groups[k].add(g);
-				pickables[k].push(g.children[1]);
-				const hl = new THREE.Mesh(geo, hlMat());
-				hl.renderOrder = 3;
-				groups[k].add(hl);
-			}
+			// the double cone is one sheet that passes through its tip
+			const fns: Patch['fn'][] =
+				k === 'double' ? [(u, v) => [RD * (2 * v - 1) * Math.cos(TAU * u), RD * (2 * v - 1), RD * (2 * v - 1) * Math.sin(TAU * u)]] : patches[k].map((pt) => pt.fn);
+			const wrap = k !== 'planes';
+			const sheets = fns.map((fn) => {
+				const sheet = wrap ? new ParamSheet(120, k === 'double' ? 80 : 48) : new ParamSheet(64, 56);
+				sheet.update((u, v, out) => ([out.x, out.y, out.z] = fn(wrap && u === 1 ? 0 : u, v)), wrap);
+				return sheet;
+			});
+			const geo = sheets.length > 1 ? joined(THREE, sheets) : sheets[0].geometry;
+			const mesh = layeredSheetMesh(geo, { opacity: 0.6, grid: k === 'planes' ? [16, 14] : [24, k === 'double' ? 14 : 8], gridStrength: 0.36 });
+			arrange[k] = () => mesh.arrange(camera);
+			groups[k].add(mesh.group);
+			pickables[k].push(mesh.group);
+			const hl = new THREE.Mesh(geo, hlMat());
+			hl.renderOrder = 3;
+			groups[k].add(hl);
 		}
 		// figure eight and special loci
 		const eightCurve = new THREE.CatmullRomCurve3(
@@ -271,7 +348,7 @@
 							l.points.map((q) => new THREE.Vector3(...q)),
 							l.closed
 						);
-						linkGroup.add(glowTube(curve, { color: 'teal', closed: l.closed, radius: 0.02, segments: Math.max(32, l.points.length * 2) }));
+						linkGroup.add(glowTube(curve, { color: 'teal', closed: l.closed, radius: 0.024, segments: Math.max(32, l.points.length * 2) }));
 					}
 				}
 				verdict = judge(k, c, r, links, beads);
@@ -375,50 +452,79 @@
 		rho = Math.round(Math.min(RMAX, Math.max(RMIN, k * 0.06)) * 100) / 100;
 	}
 
-	const options: { value: Key; label: string }[] = [
-		{ value: 'eight', label: 'Figure eight' },
-		{ value: 'double', label: 'Double cone' },
-		{ value: 'planes', label: 'Two planes' },
-		{ value: 'cone', label: 'Cone' },
-		{ value: 'disk', label: 'Disk' }
-	];
+	const options = $derived<{ value: Key; label: string }[]>([
+		{ value: 'eight', label: t('Figure eight', 'هشتِ لاتین') },
+		{ value: 'double', label: t('Double cone', 'مخروط دوگانه') },
+		{ value: 'planes', label: t('Two planes', 'دو صفحه') },
+		{ value: 'cone', label: t('Cone', 'مخروط') },
+		{ value: 'disk', label: t('Disk', 'قرص') }
+	]);
 </script>
 
 <div class="wrap">
 	<Scene3D
 		{setup}
 		height={420}
-		camera={{ position: [0.5, 1.6, 4.7], fov: 40 }}
+		camera={{ position: [0.55, 1.75, 5.1], fov: 40 }}
 		controls={{ autoRotate: false }}
-		label="A shape with a small glass sphere around one of its points; where the sphere meets the shape is drawn in teal"
+		label={t(
+			'A shape with a small glass sphere around one of its points; where the sphere meets the shape is drawn in teal',
+			'شکلی با یک کرهٔ شیشه‌ایِ کوچک دور یکی از نقطه‌هایش؛ جایی که کره شکل را می‌بُرد فیروزه‌ای است'
+		)}
 	/>
 	<div class="verdict ui {verdict.kind}" aria-live="polite">
-		<span class="badge">{verdict.kind === 'ok' ? 'looks flat' : verdict.kind === 'bad' ? 'not locally flat' : verdict.kind === 'edge' ? 'boundary point' : 'zoom in'}</span>
-		<strong>{verdict.title}.</strong>
-		<span>{@html verdict.text}</span>
+		<span class="head">
+			<span class="badge">
+				{verdict.kind === 'ok'
+					? t('ordinary point', 'نقطهٔ معمولی')
+					: verdict.kind === 'bad'
+						? t('not a manifold here', 'اینجا خمینه نیست')
+						: verdict.kind === 'edge'
+							? t('boundary point', 'نقطهٔ مرزی')
+							: t('zoom in', 'نزدیک‌تر بروید')}
+			</span>
+			<strong>{verdict.title}</strong>
+		</span>
+		<span class="why">{@html verdict.text}</span>
 	</div>
 	<Controls>
-		<Segmented bind:value={key} {options} label="Which space" onchange={(k) => (centre = special[k])} />
-		<Stepper value={sizeIx} min={2} max={10} label="Sphere radius" format={() => rho.toFixed(2)} onchange={(k) => resize(k > sizeIx ? 1 : -1)} />
-		<Button onclick={() => (centre = special[key])}>Probe {specialName[key]}</Button>
-		<Button onclick={() => (centre = ordinary[key])}>Probe an ordinary point</Button>
+		<Segmented bind:value={key} {options} label={t('Which space', 'کدام فضا')} onchange={(k) => (centre = special[k])} />
+		<Stepper
+			value={sizeIx}
+			min={2}
+			max={10}
+			label={t('Sphere radius', 'شعاع کره')}
+			format={() => num(rho.toFixed(2)).replace('.', t('.', '٫'))}
+			onchange={(k) => resize(k > sizeIx ? 1 : -1)}
+		/>
+		<Button onclick={() => (centre = special[key])}>{t(`Probe ${reach(key)}`, `آزمودن ${reach(key)}`)}</Button>
+		<Button onclick={() => (centre = ordinary[key])}>{t('Probe an ordinary point', 'آزمودن نقطه‌ای معمولی')}</Button>
 	</Controls>
 </div>
 
 <style>
 	.verdict {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.35rem 0.6rem;
-		align-items: baseline;
 		padding: 0.7rem 1.2rem 0.75rem;
 		font-size: 0.86rem;
 		color: var(--ink-dim);
 		border-top: 1px solid var(--line-faint);
-		min-height: 3.6rem;
+		/* room for the longest verdict, so that the buttons below stay where they are */
+		min-height: 6.3rem;
+	}
+	.head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.3rem 0.6rem;
+		margin-bottom: 0.3rem;
 	}
 	.verdict strong {
 		color: var(--ink-bright);
+	}
+	@container figure (max-width: 30rem) {
+		.verdict {
+			min-height: 8.6rem;
+		}
 	}
 	.badge {
 		font-size: 0.68rem;
