@@ -11,22 +11,24 @@
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
-	import { groupTeX } from '$lib/math/homology';
+	import { groupTeX, type HomologyGroup } from '$lib/math/homology';
+	import { isFa, num, t } from '$lib/i18n';
+	import { chevron, polygonGeometry } from './polygon';
 	import { identifySurface, ladder, ladderHomology, parseWord, polygonComplex, polygonHomology, wordTeX, type LadderSpace } from './cellular';
 
 	let mode = $state<'word' | 'ladder'>('word');
 	let input = $state('abab^-1');
-	const presets: { label: string; word: string }[] = [
-		{ label: 'Torus', word: 'aba^-1b^-1' },
-		{ label: 'Klein bottle', word: 'abab^-1' },
+	const presets = $derived([
+		{ label: t('Torus', 'چنبره'), word: 'aba^-1b^-1' },
+		{ label: t('Klein bottle', 'بطری کلاین'), word: 'abab^-1' },
 		{ label: 'ℝP² (aa)', word: 'aa' },
 		{ label: 'ℝP² (abab)', word: 'abab' },
-		{ label: 'Sphere', word: 'aa^-1' },
-		{ label: 'Genus 2', word: 'a1b1a1^-1b1^-1a2b2a2^-1b2^-1' },
-		{ label: 'Three cross-caps', word: 'aabbcc' },
-		{ label: 'Dunce cap', word: 'aaa^-1' },
-		{ label: 'Möbius band', word: 'abcb' }
-	];
+		{ label: t('Sphere', 'کره'), word: 'aa^-1' },
+		{ label: t('Genus 2', 'گونهٔ ۲'), word: 'a1b1a1^-1b1^-1a2b2a2^-1b2^-1' },
+		{ label: t('Three cross-caps', 'سه کلاهک ضربدری'), word: 'aabbcc' },
+		{ label: t('Dunce cap', 'کلاه بوقی'), word: 'aaa^-1' },
+		{ label: t('Möbius band', 'نوار موبیوس'), word: 'abcb' }
+	]);
 
 	const parsed = $derived(parseWord(input));
 	const P = $derived(parsed.error ? null : polygonComplex(parsed.letters));
@@ -36,59 +38,17 @@
 	const edgeColors = ['#f4d79c', '#5fd6cf', '#a493ff', '#f28db6', '#74a9ff', '#84d9a2', '#f4b55f', '#ebe5d5'];
 	const vertexColors = ['#fff1d0', '#74a9ff', '#f28db6', '#84d9a2', '#a493ff', '#5fd6cf', '#f4b55f', '#ebe5d5'];
 	const vName = (i: number) => 'PQRSTUVWXYZ'[i] ?? `v_{${i}}`;
+	const isZero = (g: HomologyGroup) => g.rank === 0 && g.torsion.length === 0;
+	const power = (n: number) => (n === 1 ? '\\mathbb Z' : `\\mathbb Z^{${n}}`);
 	const eTeX = (name: string) => {
 		const m = name.match(/^([a-z])(\d*)$/);
 		return m ? m[1] + (m[2] ? `_{${m[2]}}` : '') : name;
 	};
 
-	// ── polygon geometry ──
-	type Pt = [number, number];
+	// ── the polygon ──
 	const CX = 180;
-	const CY = 175;
-	const RAD = 118;
-	const geom = $derived.by(() => {
-		if (!P) return null;
-		const m = P.letters.length;
-		const corners: Pt[] = [];
-		const edges: { d: string; mid: Pt; tan: Pt; out: Pt }[] = [];
-		if (m === 1) {
-			corners.push([CX, CY + RAD]);
-			edges.push({
-				d: `M ${CX} ${CY + RAD} A ${RAD} ${RAD} 0 1 0 ${CX} ${CY - RAD} A ${RAD} ${RAD} 0 1 0 ${CX} ${CY + RAD}`,
-				mid: [CX, CY - RAD],
-				tan: [-1, 0],
-				out: [0, -1]
-			});
-		} else if (m === 2) {
-			const c0: Pt = [CX - RAD, CY];
-			const c1: Pt = [CX + RAD, CY];
-			corners.push(c0, c1);
-			const lo: Pt = [CX, CY + 1.15 * RAD];
-			const hi: Pt = [CX, CY - 1.15 * RAD];
-			edges.push({ d: `M ${c0} Q ${lo} ${c1}`, mid: [(c0[0] + 2 * lo[0] + c1[0]) / 4, (c0[1] + 2 * lo[1] + c1[1]) / 4], tan: [1, 0], out: [0, 1] });
-			edges.push({ d: `M ${c1} Q ${hi} ${c0}`, mid: [(c1[0] + 2 * hi[0] + c0[0]) / 4, (c1[1] + 2 * hi[1] + c0[1]) / 4], tan: [-1, 0], out: [0, -1] });
-		} else {
-			for (let i = 0; i < m; i++) {
-				const th = -Math.PI / 2 - Math.PI / m + (2 * Math.PI * i) / m;
-				corners.push([CX + RAD * Math.cos(th), CY - RAD * Math.sin(th)]);
-			}
-			for (let i = 0; i < m; i++) {
-				const a = corners[i];
-				const b = corners[(i + 1) % m];
-				const mid: Pt = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-				const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
-				const tan: Pt = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
-				const oL = Math.hypot(mid[0] - CX, mid[1] - CY) || 1;
-				edges.push({ d: `M ${a} L ${b}`, mid, tan, out: [(mid[0] - CX) / oL, (mid[1] - CY) / oL] });
-			}
-		}
-		return { corners, edges, m };
-	});
-	function chevron(mid: Pt, tan: Pt, dir: number, size = 8): string {
-		const ux = tan[0] * dir;
-		const uy = tan[1] * dir;
-		return `M ${mid[0] - ux * size - uy * size * 0.75} ${mid[1] - uy * size + ux * size * 0.75} L ${mid[0] + ux * size * 0.5} ${mid[1] + uy * size * 0.5} L ${mid[0] - ux * size + uy * size * 0.75} ${mid[1] - uy * size - ux * size * 0.75}`;
-	}
+	const CY = 172;
+	const geom = $derived(P ? polygonGeometry(P.letters.length, CX, CY, P.letters.length <= 2 ? 108 : 128) : null);
 
 	// ── ladder mode ──
 	let space = $state<LadderSpace>('RP');
@@ -108,9 +68,9 @@
 	<div class="modebar">
 		<Segmented
 			bind:value={mode}
-			label="Calculator mode"
+			label={t('Calculator mode', 'حالت ماشین‌حساب')}
 			options={[
-				{ value: 'word', label: 'Polygon words' },
+				{ value: 'word', label: t('Polygon words', 'واژهٔ چندضلعی') },
 				{ value: 'ladder', label: 'ℝPⁿ, ℂPⁿ, Sⁿ' }
 			]}
 		/>
@@ -119,13 +79,15 @@
 	{#if mode === 'word'}
 		<div class="inrow ui">
 			<label class="in">
-				<span class="lbl">word</span>
-				<input type="text" bind:value={input} spellcheck="false" autocomplete="off" aria-label="edge word, e.g. aba^-1b^-1" />
+				<span class="lbl">{t('word', 'واژه')}</span>
+				<input type="text" dir="ltr" bind:value={input} spellcheck="false" autocomplete="off" aria-label={t('edge word, e.g. aba^-1b^-1', 'واژهٔ یال‌ها، مثلاً aba^-1b^-1')} />
 			</label>
-			<span class="hintx">inverse: <code>a^-1</code>, <code>a'</code>, <code>a⁻¹</code> or <code>A</code> · subscripts: <code>a1</code></span>
+			<span class="hintx"
+				>{t('inverse:', 'وارون:')} <code>a^-1</code>{t(',', '،')} <code>a'</code>{t(',', '،')} <code>a⁻¹</code> {t('or', 'یا')} <code>A</code> · {t('subscripts:', 'اندیس:')} <code>a1</code></span
+			>
 		</div>
 		<div class="presets">
-			{#each presets as p (p.label)}
+			{#each presets as p (p.word)}
 				<Button variant="ghost" active={input === p.word} onclick={() => (input = p.word)}>{p.label}</Button>
 			{/each}
 		</div>
@@ -135,70 +97,64 @@
 		{:else}
 			<div class="body">
 				<div class="poly">
-					<Svg viewBox="0 0 360 350" maxHeight={360} label="The polygon with its sides labelled by the word">
-						<defs>
-							<radialGradient id="cc-face" cx="50%" cy="45%" r="65%">
-								<stop offset="0" stop-color="#8f7cf7" stop-opacity="0.2" />
-								<stop offset="1" stop-color="#6fd6e8" stop-opacity="0.08" />
-							</radialGradient>
-						</defs>
-						{#if geom.m >= 3}
-							<polygon points={geom.corners.map((c) => c.join(',')).join(' ')} fill="url(#cc-face)" />
-						{:else if geom.m === 2}
-							<path d="{geom.edges[0].d} {geom.edges[1].d.replace(/^M [^Q]*/, '')}" fill="url(#cc-face)" />
-						{:else}
-							<circle cx={CX} cy={CY} r={RAD} fill="url(#cc-face)" />
-						{/if}
+					<Svg viewBox="0 0 360 344" maxHeight={360} label={t('The polygon with its sides labelled by the word', 'چندضلعی‌ای که حرف‌های واژه روی ضلع‌هایش نوشته شده است')}>
+						<path d={geom.outline} class="face" />
 						<SvgTeX x={CX} y={CY} tex={'e^2'} size={20} color="var(--violet)" w={40} h={30} />
 						{#each P.letters as l, i (i)}
-							{@const e = geom.edges[i]}
-							{@const ei = P.edges.indexOf(l.name)}
-							{@const col = edgeColors[ei % edgeColors.length]}
+							{@const e = geom.sides[i]}
+							{@const col = edgeColors[P.edges.indexOf(l.name) % edgeColors.length]}
 							<path d={e.d} fill="none" stroke={col} stroke-width="3" stroke-linecap="round" class="side" />
 							<path d={chevron(e.mid, e.tan, l.exp)} fill="none" stroke={col} stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-							<SvgTeX x={e.mid[0] + e.out[0] * 22} y={e.mid[1] + e.out[1] * 22} tex={eTeX(l.name)} size={geom.m > 12 ? 13 : 16} color={col} w={40} h={24} />
+							<SvgTeX x={e.mid[0] + e.out[0] * 22} y={e.mid[1] + e.out[1] * 22} tex={eTeX(l.name)} size={P.letters.length > 12 ? 14 : 18} color={col} w={40} h={24} />
 						{/each}
 						{#each geom.corners as c, i (i)}
 							{@const vc = P.cornerClass[i]}
-							<circle cx={c[0]} cy={c[1]} r="10" fill={vertexColors[vc % vertexColors.length]} stroke="#060912" stroke-width="1.5" />
-							<text x={c[0]} y={c[1] + 4} text-anchor="middle" class="vl">{vName(vc)}</text>
+							<circle cx={c[0]} cy={c[1]} r="10.5" fill={vertexColors[vc % vertexColors.length]} stroke="#060912" stroke-width="1.5" />
+							<text x={c[0]} y={c[1] + 4.4} text-anchor="middle" class="vl">{vName(vc)}</text>
 						{/each}
 					</Svg>
 					<div class="wordtex"><TeX tex={wordTeX(P.letters)} /></div>
 				</div>
 				<div class="alg">
 					<div class="cells ui">
-						<span><b>{P.nVertices}</b> vertex class{P.nVertices === 1 ? '' : 'es'}</span>
-						<span><b>{P.edges.length}</b> edge{P.edges.length === 1 ? '' : 's'}</span>
-						<span><b>1</b> face</span>
+						<span><b>{num(P.nVertices)}</b> {t(P.nVertices === 1 ? 'vertex' : 'vertices', 'رأس')}</span>
+						<span><b>{num(P.edges.length)}</b> {t(P.edges.length === 1 ? 'edge' : 'edges', 'یال')}</span>
+						<span><b>{num(1)}</b> {t('face', 'وجه')}</span>
 						<span class="chi"><TeX tex={`\\chi = ${P.nVertices} - ${P.edges.length} + 1 = ${info.chi}`} /></span>
 					</div>
 					<div class="cx">
-						<TeX tex={`0\\to\\mathbb Z \\xrightarrow{\\ \\partial_2\\ } \\mathbb Z^{${P.edges.length}} \\xrightarrow{\\ \\partial_1\\ } \\mathbb Z^{${P.nVertices}} \\to 0`} />
+						<TeX tex={`0\\to\\mathbb Z \\xrightarrow{\\ d_2\\ } ${power(P.edges.length)} \\xrightarrow{\\ d_1\\ } ${power(P.nVertices)} \\to 0`} />
 					</div>
 					<div class="mats">
 						<div class="mat">
-							<MatrixView M={P.d2} rowLabels={P.edges.map(eTeX)} colLabels={['e^2']} caption={'\\partial_2 ='} cellClass={(_, __) => 'gold'} />
-							<div class="why ui">exponent sum of each letter</div>
+							<MatrixView M={P.d2} rowLabels={P.edges.map(eTeX)} colLabels={['e^2']} caption={'d_2 ='} cellClass={() => 'gold'} />
+							<div class="why ui">{t('exponent sum of each letter', 'جمع نماهای هر حرف')}</div>
 						</div>
 						<div class="mat">
-							<MatrixView M={P.d1} rowLabels={Array.from({ length: P.nVertices }, (_, i) => vName(i))} colLabels={P.edges.map(eTeX)} caption={'\\partial_1 ='} />
-							<div class="why ui">end − start of each edge</div>
+							<MatrixView M={P.d1} rowLabels={Array.from({ length: P.nVertices }, (_, i) => vName(i))} colLabels={P.edges.map(eTeX)} caption={'d_1 ='} />
+							<div class="why ui">{t('end − start of each edge', 'انتها منهای ابتدای هر یال')}</div>
 						</div>
 					</div>
 					<div class="res">
 						{#each [0, 1, 2] as k (k)}
 							<div class="hk" class:tors={H[k].torsion.length > 0}>
-								<TeX tex={`H_{${k}} = ${groupTeX(H[k])}`} />
+								<TeX tex={`H_{${k}} ${isZero(H[k]) ? '=' : '\\cong'} ${groupTeX(H[k])}`} />
 							</div>
 						{/each}
 					</div>
 					<div class="ident ui">
-						{#if info.closed}
+						{#if isFa()}
+							{#if info.closed}
+								رویه‌ای بسته: <b>{info.name}</b>
+								{#if info.tex}<TeX tex={`(${info.tex})`} />{/if}، {info.orientable ? 'جهت‌پذیر' : 'جهت‌ناپذیر'}.
+							{:else}
+								این‌طور نیست که هر حرف درست دو بار آمده باشد: این <b>{info.name}</b> است.
+							{/if}
+						{:else if info.closed}
 							A closed surface: <b>{info.name}</b>
-							{#if info.tex}<TeX tex={`(${info.tex})`} />{/if} — {info.orientable ? 'orientable' : 'non-orientable'}.
+							{#if info.tex}<TeX tex={`(${info.tex})`} />{/if}, {info.orientable ? 'orientable' : 'non-orientable'}.
 						{:else}
-							Some edge appears only once, so it is a free boundary edge: this is <b>{info.name}</b>.
+							Not every letter occurs exactly twice: this is <b>{info.name}</b>.
 						{/if}
 					</div>
 				</div>
@@ -208,15 +164,21 @@
 		<div class="ladder">
 			<div class="lhead">
 				<TeX tex={spaceTeX} />
-				<span class="ui sub">{space === 'RP' ? `one cell in each dimension 0 … ${n}` : space === 'CP' ? `one cell in each even dimension 0, 2, … ${2 * n}` : `one 0-cell and one ${n}-cell`}</span>
+				<span class="ui sub">
+					{space === 'RP'
+						? t(`one cell in each dimension from 0 to ${n}`, `یک سلول در هر بعد از ۰ تا ${num(n)}`)
+						: space === 'CP'
+							? t(`one cell in each even dimension from 0 to ${2 * n}`, `یک سلول در هر بعد زوج از ۰ تا ${num(2 * n)}`)
+							: t(`one 0-cell and one ${n}-cell`, `یک ۰-سلول و یک ${num(n)}-سلول`)}
+				</span>
 			</div>
 			<div class="chips">
 				<span class="zero"><TeX tex={'0\\to'} /></span>
 				{#each ks as k, i (k)}
 					<div class="chip" class:empty={!L.cells[k]}>
 						<div class="c"><TeX tex={L.cells[k] ? `C_{${k}} = ${mod2 ? '\\mathbb Z/2' : '\\mathbb Z'}` : `C_{${k}} = 0`} /></div>
-						<div class="h" class:t={LH[k].torsion.length > 0} class:z={LH[k].rank === 0 && LH[k].torsion.length === 0}>
-							<TeX tex={`H_{${k}} = ${groupTeX(LH[k], mod2 ? 'Z2' : 'Z')}`} />
+						<div class="h" class:t={LH[k].torsion.length > 0} class:z={isZero(LH[k])}>
+							<TeX tex={`H_{${k}} ${isZero(LH[k]) ? '=' : '\\cong'} ${groupTeX(LH[k], mod2 ? 'Z2' : 'Z')}`} />
 						</div>
 					</div>
 					{#if i < ks.length - 1}
@@ -229,10 +191,18 @@
 				<span class="zero"><TeX tex={'\\to 0'} /></span>
 			</div>
 			<p class="explain ui">
-				{#if space === 'RP'}
-					The boundary of the \(k\)-cell wraps twice around \(\RP^{k-1}\): once by the identity, once by the antipodal map of degree \((-1)^k\). So \(d_k = 1 + (-1)^k\): it is \(\times 2\) when \(k\) is even and \(0\) when \(k\) is odd.
+				{#if isFa()}
+					{#if space === 'RP'}
+						مرزِ سلولِ \(k\)بعدی دو بار دور \(\RP^{k-1}\) پیچیده می‌شود: یک بار با نگاشت همانی و یک بار با نگاشت روبه‌رو، که درجه‌اش \((-1)^k\) است. پس \(d_k = 1 + (-1)^k\): برای \(k\)ی زوج \(\times 2\) و برای \(k\)ی فرد \(0\). به پیمانهٔ \(2\) همه صفر می‌شوند.
+					{:else if space === 'CP'}
+						در بعدهای فرد سلولی نیست، پس هر نگاشت مرزی یا از \(0\) می‌آید یا به \(0\) می‌رود. همهٔ آن‌ها صفرند، و هر سلول یک گروه همولوژی از آنِ خودش دارد.
+					{:else}
+						با یک \(0\)-سلول و یک \(n\)-سلول، مرز جایی برای رفتن ندارد (وقتی \(n = 1\) است، دو سرِ یال یک رأس‌اند، پس \(d_1 = 0\)).
+					{/if}
+				{:else if space === 'RP'}
+					The boundary of the \(k\)-cell wraps twice around \(\RP^{k-1}\): once by the identity, once by the antipodal map, of degree \((-1)^k\). So \(d_k = 1 + (-1)^k\): it is \(\times 2\) when \(k\) is even and \(0\) when \(k\) is odd. Modulo \(2\) all of them vanish.
 				{:else if space === 'CP'}
-					There are no cells in odd dimensions, so every boundary map goes to or from \(0\). Every boundary map vanishes, and \(H_{2k}\cong\Z\) for \(0\le k\le n\).
+					There are no cells in odd dimensions, so every boundary map goes to or from \(0\). All of them vanish, and every cell gets a homology group of its own.
 				{:else}
 					With only a \(0\)-cell and an \(n\)-cell there is nothing for the boundary to hit (for \(n = 1\) the edge’s two ends are the same vertex, so \(d_1 = 0\)).
 				{/if}
@@ -241,7 +211,7 @@
 		<Controls>
 			<Segmented
 				bind:value={space}
-				label="Space"
+				label={t('Space', 'فضا')}
 				options={[
 					{ value: 'RP', label: 'ℝPⁿ' },
 					{ value: 'CP', label: 'ℂPⁿ' },
@@ -249,7 +219,7 @@
 				]}
 			/>
 			<Stepper bind:value={n} min={1} max={maxN} label="n" />
-			<Toggle bind:checked={mod2} label="Coefficients ℤ/2" />
+			<Toggle bind:checked={mod2} label={t('Coefficients ℤ/2', 'ضرایب \u2066ℤ/2\u2069')} />
 		</Controls>
 	{/if}
 </div>
@@ -335,12 +305,15 @@
 		margin-top: -0.4rem;
 		overflow-x: auto;
 	}
+	.face {
+		fill: rgba(143, 124, 247, 0.14);
+	}
 	.side {
 		transition: stroke 0.3s;
 	}
 	.vl {
 		font-family: var(--font-ui);
-		font-size: 11px;
+		font-size: 12px;
 		font-weight: 700;
 		fill: #0b1020 !important;
 	}
@@ -371,6 +344,7 @@
 		overflow-x: auto;
 	}
 	.mats {
+		direction: ltr;
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.4rem 1rem;
@@ -430,6 +404,7 @@
 		color: var(--ink-faint);
 	}
 	.chips {
+		direction: ltr;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;

@@ -1,6 +1,7 @@
 // Cellular homology engine for §3.6: polygon words (one 2-cell attached along a
 // word in edge letters), and the cell ladders of Sⁿ, ℝPⁿ and ℂPⁿ.
 // Checked against the simplicial engine in cellular.test.ts.
+import { num, t } from '$lib/i18n';
 import { smith } from '$lib/math/linalg';
 import type { HomologyGroup } from '$lib/math/homology';
 
@@ -27,7 +28,7 @@ export function parseWord(src: string): { letters: Letter[]; error?: string } {
 			i++;
 			continue;
 		}
-		if (!/[A-Za-z]/.test(c)) return { letters, error: `I don't understand “${c}” (position ${i + 1}).` };
+		if (!/[A-Za-z]/.test(c)) return { letters, error: t(`I don't understand “${c}” (position ${i + 1}).`, `«${c}» را نمی‌فهمم (جایگاه ${num(i + 1)}).`) };
 		let name = c.toLowerCase();
 		let exp: 1 | -1 = c === c.toUpperCase() ? -1 : 1;
 		i++;
@@ -66,8 +67,8 @@ export function parseWord(src: string): { letters: Letter[]; error?: string } {
 		}
 		letters.push({ name, exp });
 	}
-	if (!letters.length) return { letters, error: 'Type a word, for example aba⁻¹b⁻¹.' };
-	if (letters.length > 24) return { letters, error: 'Please keep the word to at most 24 letters.' };
+	if (!letters.length) return { letters, error: t('Type a word, for example aba⁻¹b⁻¹.', 'واژه‌ای بنویسید، مثلاً \u2066aba⁻¹b⁻¹\u2069.') };
+	if (letters.length > 24) return { letters, error: t('Please keep the word to at most 24 letters.', 'واژه باید حداکثر ۲۴ حرف داشته باشد.') };
 	return { letters };
 }
 
@@ -174,7 +175,7 @@ export interface SurfaceInfo {
 	chi: number;
 	closed: boolean;
 	orientable: boolean | null;
-	/** plain-text name, e.g. "torus" */
+	/** plain-text name in the language of the page, e.g. "the torus" */
 	name: string;
 	/** TeX symbol, e.g. "T^2" */
 	tex: string;
@@ -191,21 +192,21 @@ export function identifySurface(P: PolygonComplex): SurfaceInfo {
 			chi,
 			closed,
 			orientable: null,
-			name: contractible ? 'a space with the homology of a point (e.g. a disk)' : 'a 2-complex that is not a closed surface',
+			name: contractible ? t('a space with the homology of a point', 'فضایی با همولوژی یک نقطه') : t('a 2-complex that is not a closed surface', '۲-همبافتی که رویهٔ بسته نیست'),
 			tex: ''
 		};
 	}
 	const orientable = P.edges.every((name) => P.letters.filter((l) => l.name === name).reduce((s, l) => s + l.exp, 0) === 0);
 	if (orientable) {
 		const g = (2 - chi) / 2;
-		if (g === 0) return { chi, closed, orientable, name: 'the sphere', tex: 'S^2' };
-		if (g === 1) return { chi, closed, orientable, name: 'the torus', tex: 'T^2' };
-		return { chi, closed, orientable, name: `the genus-${g} surface`, tex: `\\Sigma_{${g}}` };
+		if (g === 0) return { chi, closed, orientable, name: t('the sphere', 'کره'), tex: 'S^2' };
+		if (g === 1) return { chi, closed, orientable, name: t('the torus', 'چنبره'), tex: 'T^2' };
+		return { chi, closed, orientable, name: t(`the genus-${g} surface`, `رویهٔ گونهٔ ${num(g)}`), tex: `\\Sigma_{${g}}` };
 	}
 	const k = 2 - chi;
-	if (k === 1) return { chi, closed, orientable, name: 'the projective plane', tex: '\\RP^2' };
-	if (k === 2) return { chi, closed, orientable, name: 'the Klein bottle', tex: 'K' };
-	return { chi, closed, orientable, name: `the connected sum of ${k} projective planes`, tex: `N_{${k}}` };
+	if (k === 1) return { chi, closed, orientable, name: t('the projective plane', 'صفحهٔ تصویری'), tex: '\\RP^2' };
+	if (k === 2) return { chi, closed, orientable, name: t('the Klein bottle', 'بطری کلاین'), tex: 'K' };
+	return { chi, closed, orientable, name: t(`the connected sum of ${k} projective planes`, `جمع همبند ${num(k)} صفحهٔ تصویری`), tex: `N_{${k}}` };
 }
 
 // ── cell ladders: Sⁿ, ℝPⁿ, ℂPⁿ ────────────────────────────────────────────
