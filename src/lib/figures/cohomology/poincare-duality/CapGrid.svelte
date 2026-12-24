@@ -329,6 +329,7 @@
 	}
 	.side {
 		display: grid;
+		justify-items: start;
 		gap: 0.7rem;
 		align-content: center;
 	}

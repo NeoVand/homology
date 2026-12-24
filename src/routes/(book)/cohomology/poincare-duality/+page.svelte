@@ -173,9 +173,9 @@
 	Now try to orient all the top simplices compatibly, as in <Ref to="homology/computing" />: neighbouring
 	simplices should induce <em>opposite</em> orientations on the face they share, so that in the
 	boundary of the sum, every face appears once with a plus sign and once with a minus sign. If this can
-	be done, the sum
+	be done, the sum over all top simplices
 </p>
-\[ [M] \;=\; \sum_{\sigma \text{ top-dimensional}} \pm\,\sigma \]
+\[ [M] \;=\; \sum_{\sigma} \pm\,\sigma \]
 <p>
 	has boundary zero: it is an \(n\)-cycle, and it uses every top simplex exactly once. Being able to choose
 	the signs consistently is exactly what it means for the triangulated manifold to be orientable.
@@ -456,8 +456,9 @@
 		<Ref to="homology/homology-groups" /> works over any field): \(\chi = \sum_k (-1)^k b_k\). Pair the term
 		for \(k\) with the term for \(n-k\). They have equal Betti numbers by the first corollary, but since \(n\)
 		is odd, \(k\) and \(n-k\) have opposite parity, so the two terms have opposite signs and cancel. For
-		\(n=3\): \(\chi = b_0 - b_1 + b_2 - b_3 = (b_0-b_3) - (b_1-b_2) = 0\).
+		\(n=3\):
 	</p>
+	\[ \chi = b_0 - b_1 + b_2 - b_3 = (b_0-b_3) - (b_1-b_2) = 0. \]
 </Proof>
 
 <Example title="The projective plane, both ways">
@@ -611,8 +612,9 @@
 		turns the fence of \(C_1\) back into the loop \(C_1\), as we saw on the torus:
 	</p>
 	\[ \begin{aligned}
-	\ip{\mathrm{PD}[C_1]\smile\mathrm{PD}[C_2]}{[M]} &= \ip{\mathrm{PD}[C_2]}{[M]\frown\mathrm{PD}[C_1]} \\
-	&= \ip{\mathrm{PD}[C_2]}{C_1} = C_1\cdot C_2.
+	&\ip{\mathrm{PD}[C_1]\smile\mathrm{PD}[C_2]}{[M]} \\
+	&\qquad = \ip{\mathrm{PD}[C_2]}{[M]\frown\mathrm{PD}[C_1]} \\
+	&\qquad = \ip{\mathrm{PD}[C_2]}{C_1} = C_1\cdot C_2.
 	\end{aligned} \]
 </Proof>
 
@@ -631,7 +633,7 @@
 	it is <em>perfect</em>. With coefficients in a field this means that every nonzero class is met a nonzero number of times by some class of
 	the complementary dimension. Over \(\Z\), once torsion is ignored, it means even more: a class that is not a multiple
 	\(2x, 3x,\dots\) of another one is met <em>exactly once</em> by some class
-	<Cite k="hatcher2002" loc="Proposition 3.38 and Corollary 3.39, phrased with cup products" />. In other words, a hole in one dimension can always
+	<Cite k="hatcher2002" loc="Proposition 3.38 and Corollary 3.39" /> (stated there with cup products). In other words, a hole in one dimension can always
 	be detected by a hole in the complementary dimension that passes through it.
 </p>
 
