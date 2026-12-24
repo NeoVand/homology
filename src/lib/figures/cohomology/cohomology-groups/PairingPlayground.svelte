@@ -8,6 +8,7 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { t, isolateMath } from '$lib/i18n';
 	import OGraphView from '$lib/figures/cohomology/cochains/OGraphView.svelte';
 	import { gradient, signed, type Pt } from '$lib/figures/cohomology/cochains/graph';
 
@@ -28,7 +29,6 @@
 		[2, 4]
 	];
 	const g = { n: 5, edges };
-	const edgeName = (e: number) => `${edges[e][0]}${edges[e][1]}`;
 	const f = [0, 2, 1, 4, 1];
 	const phiFree = [3, 1, -2, 1, 1, 2, -2];
 	const phiExact = gradient(g, f);
@@ -40,9 +40,9 @@
 
 	const boundary = $derived.by(() => {
 		const b = new Array(5).fill(0);
-		edges.forEach(([t, h], e) => {
-			b[h] += c[e];
-			b[t] -= c[e];
+		edges.forEach(([tail, head], e) => {
+			b[head] += c[e];
+			b[tail] -= c[e];
 		});
 		return b;
 	});
@@ -91,29 +91,30 @@
 		if (sel === null) return;
 		c[sel] += d;
 	}
-	const presets: { label: string; c: number[] }[] = [
-		{ label: 'A path 0 → 3', c: [1, 1, 1, 0, 0, 0, 0] },
-		{ label: 'A loop', c: [1, 0, 0, -1, 0, 1, 0] },
-		{ label: 'Another loop', c: [0, 1, 0, 0, 0, -1, 1] },
-		{ label: 'Clear', c: [0, 0, 0, 0, 0, 0, 0] }
-	];
+	const presets = $derived([
+		{ id: 'path', label: t('A path 0 → 3', 'مسیری از ۰ به ۳'), c: [1, 1, 1, 0, 0, 0, 0] },
+		{ id: 'loop', label: t('A loop', 'یک طوقه'), c: [1, 0, 0, -1, 0, 1, 0] },
+		{ id: 'loop2', label: t('Another loop', 'طوقه‌ای دیگر'), c: [0, 1, 0, 0, 0, -1, 1] },
+		{ id: 'clear', label: t('Clear', 'پاک کردن'), c: [0, 0, 0, 0, 0, 0, 0] }
+	]);
 </script>
 
 <Controls>
 	<Segmented
 		bind:value={which}
 		options={[
-			{ value: 'free', label: 'φ: any cochain' },
-			{ value: 'exact', label: 'φ = δf: a coboundary' }
+			{ value: 'free', label: t('φ: any cochain', 'φ: هم‌زنجیری دلخواه') },
+			{ value: 'exact', label: t('φ = δf: a coboundary', `${isolateMath('φ = δf')}: یک هم‌مرز`) }
 		]}
-		label="Which cochain"
+		label={t('Which cochain', 'کدام هم‌زنجیر')}
 	/>
 </Controls>
 <div class="pp">
-	<Svg viewBox="30 30 420 260" maxHeight={360} label="A graph with a cochain on its edges and a chain built by tapping edges">
+	<Svg viewBox="30 30 420 260" maxHeight={360} label={t('A graph with a cochain on its edges and a chain built by tapping edges', 'گرافی با یک هم‌زنجیر روی یال‌هایش و زنجیری که با زدن روی یال‌ها ساخته می‌شود')}>
 		<OGraphView
 			{pos}
 			{edges}
+			autoPlace
 			vertexRadius={12}
 			vertexText={(v) => String(v)}
 			vertexLabel={(v) => (which === 'exact' ? `f = ${f[v]}` : boundary[v] ? `∂: ${signed(boundary[v])}` : null)}
@@ -132,11 +133,11 @@
 </div>
 <Controls>
 	<div class="row">
-		<span class="ui lbl">Edge {sel === null ? '—' : `[${edges[sel][0]},${edges[sel][1]}]`} in the chain:</span>
+		<span class="ui lbl">{t('Edge', 'ضریبِ یالِ')} <span dir="ltr">{sel === null ? '—' : `[${edges[sel][0]},${edges[sel][1]}]`}</span> {t('in the chain:', 'در زنجیر:')}</span>
 		<Button onclick={() => nudge(-1)} disabled={sel === null}>−1</Button>
 		<Button onclick={() => nudge(1)} disabled={sel === null}>+1</Button>
 		<span class="sp"></span>
-		{#each presets as p (p.label)}
+		{#each presets as p (p.id)}
 			<Button variant="subtle" onclick={() => (c = [...p.c])}>{p.label}</Button>
 		{/each}
 	</div>
@@ -145,7 +146,7 @@
 		<div class="line val"><TeX tex={pairTeX} /></div>
 		<div class="line">
 			<TeX tex={bdTeX} />
-			{#if isCycle && !isZeroChain}<span class="tag cyc">a cycle</span>{/if}
+			{#if isCycle && !isZeroChain}<span class="tag cyc">{t('a cycle', 'یک دور')}</span>{/if}
 		</div>
 		{#if which === 'exact'}
 			<div class="line stokes"><TeX tex={stokesTeX} /></div>

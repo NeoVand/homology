@@ -1,8 +1,9 @@
 <script lang="ts">
-	// Figure: the map f(z) = zᵏ from a circle to a circle. A point going once round
-	// the left circle goes k times round the right one: chains push forward,
-	// f_*[S¹] = k[S¹]. A fence on the right circle pulls back to |k| fences on the
-	// left one: measurements pull back, f*[φ] = k[φ]. The arrows point opposite ways.
+	// Figure: the map f(z) = zᵏ from a circle X to a circle Y. A point going once
+	// round X has an image going k times round Y: chains push forward,
+	// f_*[S¹] = k[S¹]. A fence on Y pulls back to |k| fences on X: measurements
+	// pull back, f*[φ] = k[φ]. Chains are gold, measurements teal, and the two
+	// arrows point opposite ways.
 	import { onMount } from 'svelte';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
@@ -10,9 +11,10 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { t } from '$lib/i18n';
 
 	let k = $state(2);
-	let fenceAngle = $state(0.9); // radians, on the right-hand circle
+	let fenceAngle = $state(0.9); // radians, on Y
 	let playing = $state(true);
 	let s = $state(0.15); // position of the moving point, in turns
 	let reduced = false;
@@ -52,7 +54,7 @@
 		};
 	});
 
-	// drag the fence around the right circle
+	// drag the fence round Y
 	let dragging = false;
 	function angleFrom(e: PointerEvent) {
 		const svg = (e.currentTarget as SVGElement).ownerSVGElement ?? (e.currentTarget as SVGSVGElement);
@@ -100,43 +102,52 @@
 	const phiAt = $derived(at(R, fenceAngle, R.r + 42 + 8 * (kz - 1)));
 	const P = $derived(at(L, 2 * Math.PI * s));
 	const Q = $derived(at(R, imgAngle));
-	const preTicks = $derived(pre.map((a) => ({ t: tick(L, a), lab: at(L, a, L.r + 28 + 10 * (kz - 1)) })));
+	const zAt = $derived(at(L, 2 * Math.PI * s, L.r + 17 + 6 * (kz - 1)));
+	const fzAt = $derived(at(R, imgAngle, R.r - 28 - 14 * (kz - 1)));
+	const preTicks = $derived(pre.map((a) => ({ bar: tick(L, a), lab: at(L, a, L.r - 32 - 8 * (kz - 1)) })));
 </script>
 
 <div class="cv" bind:this={host} bind:clientWidth={width}>
-	<Svg viewBox={kz > 1.2 ? '20 6 600 358' : '20 30 600 300'} maxHeight={340} label="A map from a circle to a circle that wraps around k times; chains are pushed forward and a fence is pulled back">
-		<!-- the two circles -->
-		<circle cx={L.x} cy={L.y} r={L.r} class="circ src" />
-		<circle cx={R.x} cy={R.y} r={R.r} class="circ dst" />
-		<SvgTeX x={L.x} y={L.y + L.r + 30} tex="X = S^1" size={16 * kz} color="var(--ink-dim)" w={100 * kz} h={26 * kz} />
-		<SvgTeX x={R.x} y={R.y + R.r + 30} tex="Y = S^1" size={16 * kz} color="var(--ink-dim)" w={100 * kz} h={26 * kz} />
+	<Svg
+		viewBox={kz > 1.2 ? '20 6 600 358' : '20 34 600 282'}
+		maxHeight={340}
+		label={t(
+			'A map from a circle X to a circle Y that wraps around k times; chains are pushed forward from X to Y, and a fence on Y is pulled back to X',
+			'نگاشتی از دایرهٔ X به دایرهٔ Y که k بار دورش می‌پیچد؛ زنجیرها از X به Y پیش رانده می‌شوند و پرچینِ روی Y به X پس کشیده می‌شود'
+		)}
+	>
+		<!-- the two circles, named at their centres -->
+		<circle cx={L.x} cy={L.y} r={L.r} class="circ" />
+		<circle cx={R.x} cy={R.y} r={R.r} class="circ" />
+		<SvgTeX x={L.x} y={L.y} tex="X" size={22 * kz} color="var(--ink-dim)" w={60 * kz} h={34 * kz} />
+		<SvgTeX x={R.x} y={R.y} tex="Y" size={22 * kz} color="var(--ink-dim)" w={60 * kz} h={34 * kz} />
 
 		<!-- forward arrow (chains) and backward arrow (measurements) -->
 		<path d="M 266 140 C 302 112, 338 112, 374 140" class="arr gold" marker-end="url(#arrow-gold)" />
 		<SvgTeX x={320} y={72 - 6 * (kz - 1)} tex={`f(z) = z^{${k}}`} size={16 * kz} color="var(--gold-bright)" w={140 * kz} h={28 * kz} />
 		<!-- on a phone the two captions sit above and below the whole drawing, where there is room for larger text -->
-		<text x="320" y={kz > 1.2 ? 26 : 100} class="t-ui mini" class:big={kz > 1.2}>CHAINS PUSH FORWARD</text>
+		<text x="320" y={kz > 1.2 ? 24 : 100} class="mini" class:big={kz > 1.2}>{t('chains push forward', 'زنجیرها پیش رانده می‌شوند')}</text>
 		<path d="M 374 212 C 338 240, 302 240, 266 212" class="arr teal" marker-end="url(#arrow-teal)" />
-		<text x="320" y={kz > 1.2 ? 352 : 258} class="t-ui mini" class:big={kz > 1.2}>MEASUREMENTS PULL BACK</text>
-		<SvgTeX x={320} y={280 + 4 * (kz - 1)} tex={'f^{*}'} size={17 * kz} color="var(--teal)" w={60 * kz} h={28 * kz} />
+		<text x="320" y={kz > 1.2 ? 352 : 258} class="mini" class:big={kz > 1.2}>{t('measurements pull back', 'اندازه‌گیری‌ها پس کشیده می‌شوند')}</text>
+		<SvgTeX x={320} y={282 + 2 * (kz - 1)} tex={'f^{*}'} size={17 * kz} color="var(--teal)" w={60 * kz} h={28 * kz} />
 
-		<!-- pulled-back fences on the left -->
-		{#each preTicks as { t, lab }, j (j)}
-			<line x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} class="fence teal" />
-			<SvgTeX x={lab[0]} y={lab[1]} tex={k > 0 ? '+1' : '-1'} size={13 * kz} color="var(--teal)" w={36 * kz} h={22 * kz} />
+		<!-- the pulled-back fences on X, each with the sign of its crossing -->
+		{#each preTicks as { bar, lab }, j (j)}
+			<line x1={bar.x1} y1={bar.y1} x2={bar.x2} y2={bar.y2} class="fence" />
+			<text x={lab[0]} y={lab[1]} class="sign" class:neg={k < 0} style="font-size:{14 * kz}px">{k > 0 ? '+1' : '−1'}</text>
 		{/each}
 
-		<!-- the fence on the right, draggable -->
-		<line x1={tf.x1} y1={tf.y1} x2={tf.x2} y2={tf.y2} class="fence rose" />
+		<!-- the fence on Y, draggable -->
+		<line x1={tf.x1} y1={tf.y1} x2={tf.x2} y2={tf.y2} class="fence" />
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 		<circle
 			cx={handle[0]}
 			cy={handle[1]}
-			r="11"
+			r={10 * Math.min(kz, 1.4)}
 			class="handle"
 			role="slider"
 			tabindex="0"
-			aria-label="Fence position"
+			aria-label={t('Position of the fence on Y, in degrees', 'جای پرچین روی Y، به درجه')}
 			aria-valuenow={Math.round((fenceAngle * 180) / Math.PI)}
 			onpointerdown={down}
 			onpointermove={move}
@@ -144,18 +155,18 @@
 			onpointercancel={up}
 			onkeydown={key}
 		/>
-		<SvgTeX x={phiAt[0]} y={phiAt[1]} tex={'\\varphi'} size={17 * kz} color="var(--rose)" w={30 * kz} h={26 * kz} />
+		<SvgTeX x={phiAt[0]} y={phiAt[1]} tex={'\\varphi'} size={17 * kz} color="var(--teal)" w={30 * kz} h={26 * kz} />
 
 		<!-- the moving point and its image -->
 		<circle cx={P[0]} cy={P[1]} r="7" class="pt" />
 		<circle cx={Q[0]} cy={Q[1]} r="7" class="pt" />
-		<circle cx={L.x} cy={L.y} r="3" class="ctr" />
-		<circle cx={R.x} cy={R.y} r="3" class="ctr" />
+		<SvgTeX x={zAt[0]} y={zAt[1]} tex="z" size={15 * kz} color="var(--gold-bright)" w={30 * kz} h={24 * kz} />
+		<SvgTeX x={fzAt[0]} y={fzAt[1]} tex="f(z)" size={15 * kz} color="var(--gold-bright)" w={60 * kz} h={24 * kz} />
 	</Svg>
 </div>
 <Controls>
 	<div class="row">
-		<span class="ui lbl">Wrapping number k</span>
+		<span class="ui lbl">{t('How many times round: k', 'تعداد دورها: k')}</span>
 		<Segmented
 			bind:value={k}
 			options={[
@@ -165,9 +176,9 @@
 				{ value: 2, label: '2' },
 				{ value: 3, label: '3' }
 			]}
-			label="Wrapping number"
+			label={t('How many times the map wraps', 'نگاشت چند بار می‌پیچد')}
 		/>
-		<Toggle bind:checked={playing} label="Move the point" />
+		<Toggle bind:checked={playing} label={t('Move the point', 'حرکتِ نقطه')} />
 	</div>
 	<div class="read">
 		<span class="gold"><TeX tex={fwd} /></span>
@@ -182,14 +193,9 @@
 	}
 	.circ {
 		fill: none;
-		stroke-width: 3.2;
-	}
-	.circ.src {
 		stroke: var(--gold-bright);
-		filter: drop-shadow(0 0 5px rgba(242, 208, 143, 0.5));
-	}
-	.circ.dst {
-		stroke: rgba(242, 208, 143, 0.65);
+		stroke-width: 3;
+		opacity: 0.85;
 	}
 	.arr {
 		fill: none;
@@ -202,29 +208,33 @@
 		stroke: var(--teal);
 	}
 	.mini {
-		font-size: 9.5px !important;
+		font-family: var(--font-ui);
+		font-size: 12px !important;
+		fill: var(--ink-dim) !important;
 		text-anchor: middle;
-		letter-spacing: 0.16em !important;
 	}
 	.mini.big {
-		font-size: 19px !important;
-		letter-spacing: 0.08em !important;
+		font-size: 20px !important;
 	}
 	.fence {
-		stroke-width: 3.4;
+		stroke: var(--teal);
+		stroke-width: 3.6;
 		stroke-linecap: round;
 	}
-	.fence.rose {
-		stroke: var(--rose);
-		filter: drop-shadow(0 0 4px rgba(242, 141, 182, 0.8));
+	.sign {
+		font-family: var(--font-ui);
+		font-weight: 700;
+		fill: var(--ink-bright) !important;
+		text-anchor: middle;
+		dominant-baseline: central;
+		direction: ltr;
 	}
-	.fence.teal {
-		stroke: var(--teal);
-		filter: drop-shadow(0 0 4px rgba(95, 214, 207, 0.8));
+	.sign.neg {
+		fill: var(--rose) !important;
 	}
 	.handle {
-		fill: rgba(242, 141, 182, 0.25);
-		stroke: var(--rose);
+		fill: rgba(95, 214, 207, 0.22);
+		stroke: var(--teal);
 		stroke-width: 1.5;
 		cursor: grab;
 		touch-action: none;
@@ -236,9 +246,6 @@
 	.pt {
 		fill: #fff3d6;
 		filter: drop-shadow(0 0 6px rgba(242, 208, 143, 0.95));
-	}
-	.ctr {
-		fill: var(--ink-ghost);
 	}
 	.row {
 		display: flex;

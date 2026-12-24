@@ -8,6 +8,7 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
+	import { t, isFa, isolateMath } from '$lib/i18n';
 
 	let which = $state<'circle' | 'torus'>('circle');
 	let step = $state(0);
@@ -16,8 +17,18 @@
 		step = 0;
 	});
 
-	const circleLabels = ['The cochains', 'δ₀ as a matrix', 'H⁰: constants', 'Every 1-cochain is a cocycle', 'The coboundaries', 'H¹ ≅ ℤ'];
-	const torusLabels = ['The cell structure', 'δ₀ = 0', 'δ₁ as a matrix', 'The cocycles', 'H¹ ≅ ℤ²', 'H² ≅ ℤ'];
+	const labels = $derived(
+		which === 'circle'
+			? [
+					t('The cochains', 'هم‌زنجیرها'),
+					t('δ₀ as a matrix', `${isolateMath('δ₀')} به شکل ماتریس`),
+					t('H⁰: the constants', `${isolateMath('H⁰')}: ثابت‌ها`),
+					t('Every 1-cochain is a cocycle', 'هر ۱-هم‌زنجیر هم‌دور است'),
+					t('The coboundaries', 'هم‌مرزها'),
+					'H¹ ≅ ℤ'
+				]
+			: [t('The cell structure', 'ساختار سلولی'), 'δ₀ = 0', t('δ₁ as a matrix', `${isolateMath('δ₁')} به شکل ماتریس`), t('The cocycles', 'هم‌دورها'), 'H¹ ≅ ℤ²', 'H² ≅ ℤ']
+	);
 
 	// circle picture
 	const cp: [number, number][] = [
@@ -59,7 +70,7 @@
 		return null;
 	}
 	const cEdgeColor = (e: number) =>
-		step === 4 ? 'var(--teal)' : step === 5 && e === 0 ? 'var(--rose)' : step === 3 ? 'var(--gold-bright)' : 'rgba(206,198,176,0.6)';
+		step === 4 ? 'var(--teal)' : step === 5 && e === 0 ? 'var(--gold-bright)' : step === 3 ? 'var(--gold-bright)' : 'rgba(206,198,176,0.6)';
 
 	// torus square: (x0, y0) top-left in SVG, size S
 	const x0 = 90;
@@ -67,22 +78,33 @@
 	const S = 210;
 	const BL: [number, number] = [x0, y0 + S];
 	const TR: [number, number] = [x0 + S, y0];
+	/** teeth of a fence between two points, on its left as seen from the first: the way a crossing counts +1 */
+	function teeth(A: [number, number], B: [number, number], n: number): string {
+		const l = Math.hypot(B[0] - A[0], B[1] - A[1]);
+		const [ux, uy] = [(B[0] - A[0]) / l, (B[1] - A[1]) / l];
+		return Array.from({ length: n }, (_, i) => {
+			const [x, y] = [A[0] + ((i + 0.5) / n) * (B[0] - A[0]), A[1] + ((i + 0.5) / n) * (B[1] - A[1])];
+			return `M ${x - ux * 3.6} ${y - uy * 3.6} L ${x + uy * 8} ${y - ux * 8} L ${x + ux * 3.6} ${y + uy * 3.6} Z`;
+		}).join(' ');
+	}
+	const AX = x0 + S * 0.27; // the fence α stands here
+	const BY = y0 + S * 0.32; // and the fence β here
 </script>
 
 <Controls>
 	<Segmented
 		bind:value={which}
 		options={[
-			{ value: 'circle', label: 'The circle' },
-			{ value: 'torus', label: 'The torus' }
+			{ value: 'circle', label: t('The circle', 'دایره') },
+			{ value: 'torus', label: t('The torus', 'چنبره') }
 		]}
-		label="Which space"
+		label={t('Which space', 'کدام فضا')}
 	/>
 </Controls>
 <div class="steps">
 	<div class="pic">
 		{#if which === 'circle'}
-			<Svg viewBox="40 20 320 260" maxHeight={300} label="A hollow triangle: the circle as a simplicial complex">
+			<Svg viewBox="40 20 320 260" maxHeight={300} label={t('A hollow triangle: the circle as a simplicial complex', 'یک مثلث توخالی: دایره در قالب همبافت سادکی')}>
 				{#each cEdges as [a, b], e (e)}
 					{@const A = cp[a]}
 					{@const B = cp[b]}
@@ -93,14 +115,16 @@
 					<line x1={A[0]} y1={A[1]} x2={B[0]} y2={B[1]} class="edge" style="stroke:{cEdgeColor(e)}" />
 					<path d="M {mx - ux * 7 - uy * 6} {my - uy * 7 + ux * 6} L {mx + ux * 5} {my + uy * 5} L {mx - ux * 7 + uy * 6} {my - uy * 7 - ux * 6}" class="chev" style="stroke:{cEdgeColor(e)}" />
 					{#if cEdgeLabel(e)}
-						{@const [lx, ly] = mid(A, B, e === 1 ? -22 : 22)}
-						<SvgTeX x={lx} y={ly} tex={cEdgeLabel(e) ?? ''} size={17} color={step === 4 ? 'var(--teal)' : step === 5 ? (e === 0 ? 'var(--rose)' : 'var(--ink-faint)') : 'var(--gold-bright)'} w={70} h={30} />
+						{@const [hx, hy] = mid(A, B, e === 1 ? -22 : 22)}
+						{@const [lx, ly] = step === 5 && e === 0 ? [hx + ux * 34, hy + uy * 34] : [hx, hy]}
+						<SvgTeX x={lx} y={ly} tex={cEdgeLabel(e) ?? ''} size={17} color={step === 4 ? 'var(--teal)' : step === 5 ? (e === 0 ? 'var(--gold-bright)' : 'var(--ink-faint)') : 'var(--gold-bright)'} w={70} h={30} />
 					{/if}
 				{/each}
 				{#if step === 5}
 					<!-- the fence across edge [0,1] -->
-					{@const [mx, my] = mid(cp[0], cp[1])}
-					<line x1={mx - 34} y1={my - 20} x2={mx + 34} y2={my + 20} class="fence" />
+					{@const P = [cp[0][0] + 0.36 * (cp[1][0] - cp[0][0]), cp[0][1] + 0.36 * (cp[1][1] - cp[0][1])]}
+					<line x1={P[0] - 32} y1={P[1] - 20} x2={P[0] + 32} y2={P[1] + 20} class="fence" />
+					<path d={teeth([P[0] - 32, P[1] - 20], [P[0] + 32, P[1] + 20], 5)} class="tooth" />
 				{/if}
 				{#each cp as [x, y], v (v)}
 					<circle cx={x} cy={y} r="9" class="vdot" class:green={step === 2} />
@@ -111,7 +135,7 @@
 				{/each}
 			</Svg>
 		{:else}
-			<Svg viewBox="40 0 320 300" maxHeight={300} label="The torus as a square with one vertex, three edges and two triangles">
+			<Svg viewBox="40 0 320 300" maxHeight={300} label={t('The torus as a square with one vertex, three edges and two triangles', 'چنبره به شکل مربعی با یک رأس، سه یال و دو مثلث')}>
 				<GluingSquare preset="torus" x={x0} y={y0} size={S} fill={false} />
 				<!-- triangles -->
 				<polygon points="{BL.join(',')} {x0 + S},{y0 + S} {TR.join(',')}" class="tri" class:on={step === 5} />
@@ -121,14 +145,16 @@
 				<path d="M {x0 + S / 2 - 9} {y0 + S / 2 + 1} L {x0 + S / 2 + 3} {y0 + S / 2 - 3} L {x0 + S / 2 - 1} {y0 + S / 2 + 9}" class="chev" style="stroke:var(--violet)" />
 				<SvgTeX x={x0 + S / 2 + 18} y={y0 + S / 2 + 10} tex="c" size={18} color="var(--violet)" w={30} h={26} />
 				<SvgTeX x={x0 + S * 0.73} y={y0 + S * 0.72} tex={step === 5 ? 'L: p' : 'L'} size={17} color={step === 5 ? 'var(--violet)' : 'var(--ink-dim)'} w={70} h={28} />
-				<SvgTeX x={x0 + S * 0.27} y={y0 + S * 0.28} tex={step === 5 ? 'U: q' : 'U'} size={17} color={step === 5 ? 'var(--violet)' : 'var(--ink-dim)'} w={70} h={28} />
 				{#if step === 3 || step === 4}
-					<!-- α: a vertical fence, crossing a and c; β: a horizontal fence, crossing b and c -->
-					<line x1={x0 + S * 0.42} y1={y0 - 8} x2={x0 + S * 0.42} y2={y0 + S + 8} class="fence" />
-					<line x1={x0 - 8} y1={y0 + S * 0.36} x2={x0 + S + 8} y2={y0 + S * 0.36} class="fence b" />
-					<SvgTeX x={x0 + S * 0.42 + 14} y={y0 - 12} tex="\alpha" size={18} color="var(--rose)" w={30} h={26} />
-					<SvgTeX x={x0 + S + 22} y={y0 + S * 0.36 - 12} tex="\beta" size={18} color="var(--amber)" w={30} h={26} />
+					<!-- α: a fence parallel to b, crossing a and c; β: a fence parallel to a, crossing b and c -->
+					<line x1={AX} y1={y0} x2={AX} y2={y0 + S} class="fence" />
+					<path d={teeth([AX, y0], [AX, y0 + S], 15)} class="tooth" />
+					<line x1={x0} y1={BY} x2={x0 + S} y2={BY} class="fence b" />
+					<path d={teeth([x0, BY], [x0 + S, BY], 15)} class="tooth b" />
+					<SvgTeX x={AX} y={y0 + S + 22} tex="\alpha" size={18} color="var(--gold-bright)" w={30} h={26} />
+					<SvgTeX x={x0 + S + 22} y={BY} tex="\beta" size={18} color="var(--teal)" w={30} h={26} />
 				{/if}
+				<SvgTeX x={x0 + S * (step === 3 || step === 4 ? 0.5 : 0.27)} y={y0 + S * (step === 3 || step === 4 ? 0.14 : 0.28)} tex={step === 5 ? 'U: q' : 'U'} size={17} color={step === 5 ? 'var(--violet)' : 'var(--ink-dim)'} w={70} h={28} />
 				{#each [BL, [x0 + S, y0 + S], TR, [x0, y0]] as c, i (i)}
 					<circle cx={c[0]} cy={c[1]} r="7" class="vdot" />
 				{/each}
@@ -137,71 +163,137 @@
 		{/if}
 	</div>
 	<div class="text">
-		{#if which === 'circle'}
-			{#if step === 0}
+		{#if isFa()}
+			{#if which === 'circle'}
+				{#if step === 0}
+					<p>
+						مثلث توخالی سه رأس دارد و سه یال، و هیچ مثلثِ پُری ندارد. هر \(0\)-هم‌زنجیر سه عدد است، \(f_0, f_1, f_2\)؛ هر \(1\)-هم‌زنجیر هم سه
+						عدد، \(\psi_{01}, \psi_{02}, \psi_{12}\)؛ و \(2\)-هم‌زنجیری در کار نیست:
+					</p>
+					<p class="eq">\(C^0 \cong \Z^3, \quad C^1 \cong \Z^3, \quad C^2 = 0.\)</p>
+				{:else if step === 1}
+					<p>هر سطرِ \(\delta_0\) مال یک یال است و «انتها منهای ابتدا» را می‌نویسد. این همان ترانهادهٔ ماتریس مرزیِ \(\partial_1\) است.</p>
+					<MatrixView M={delta0} rowLabels={['[0,1]', '[0,2]', '[1,2]']} colLabels={['0', '1', '2']} caption={'\\delta_0 ='} />
+				{:else if step === 2}
+					<p>
+						\(\delta f = 0\) یعنی \(f_1 - f_0 = f_2 - f_0 = f_2 - f_1 = 0\): هر سه ارتفاع برابرند. پس \(0\)-هم‌دورها همان ثابت‌ها هستند و
+					</p>
+					<p class="eq">\(H^0 = Z^0 = \set{(c, c, c)} \cong \Z.\)</p>
+				{:else if step === 3}
+					<p>
+						مثلثِ پُری نداریم، پس \(\delta_1\colon C^1 \to C^2 = 0\) صفر است و هر \(1\)-هم‌زنجیر هم‌دور است: \(Z^1 = C^1 \cong \Z^3\). هر سه
+						عددی که بگذارید قبول است.
+					</p>
+				{:else if step === 4}
+					<p>
+						هم‌مرزها همان گرادیان‌های \(\delta f\) هستند. برای ارتفاع‌های \(0, 2, 5\) می‌شوند \(2, 5, 3\). یک برچسب‌گذاری درست وقتی هم‌مرز است
+						که مجموعِ دور طوقه‌اش صفر شود:
+					</p>
+					<p class="eq">\(B^1 = \setb{\psi}{\psi_{01} + \psi_{12} - \psi_{02} = 0}.\)</p>
+					<p>این‌جا هم \(2 + 3 - 5 = 0\).</p>
+				{:else}
+					<p>مجموعِ دور طوقه، \(\psi \mapsto \psi_{01} + \psi_{12} - \psi_{02}\)، درست روی \(B^1\) صفر می‌شود و هر عدد صحیحی را هم می‌گیرد. پس نشان می‌دهد که</p>
+					<p class="eq">\(H^1 = Z^1 / B^1 \cong \Z.\)</p>
+					<p>مولدش ردهٔ «\(1\) روی \([0,1]\) و \(0\) روی بقیه» است: یک پرچینِ تنها سرِ راهِ طوقه.</p>
+				{/if}
+			{:else if step === 0}
 				<p>
-					The hollow triangle has three vertices, three edges and no triangles. A 0-cochain is three numbers \(f_0, f_1, f_2\), a 1-cochain is
-					three numbers \(\psi_{01}, \psi_{02}, \psi_{12}\), and there are no 2-cochains:
+					یال‌های مربع را دو به دو به هم بچسبانید (\(a\) به \(a\) و \(b\) به \(b\)) و قطر \(c\) را بکشید. هر چهار گوشه یک رأس می‌شوند،
+					\(v\)؛ سه یال داریم و دو مثلث، \(L\) (پایینی) و \(U\) (بالایی):
 				</p>
-				<p class="eq">\(C^0 \cong \Z^3, \quad C^1 \cong \Z^3, \quad C^2 = 0.\)</p>
+				<p class="eq">\(C^0 \cong \Z, \quad C^1 \cong \Z^3, \quad C^2 \cong \Z^2.\)</p>
 			{:else if step === 1}
-				<p>Each row of \(\delta_0\) is an edge, and lists “head minus tail”. It is the transpose of the boundary matrix \(\partial_1\).</p>
-				<MatrixView M={delta0} rowLabels={['[0,1]', '[0,2]', '[1,2]']} colLabels={['0', '1', '2']} caption={'\\delta_0 ='} />
+				<p>
+					ابتدا و انتهای هر یال همان یک رأسِ \(v\) است، پس \((\delta f)(e) = f(v) - f(v) = 0\)، یعنی \(\delta_0 = 0\). در نتیجه
+					\(H^0 = C^0 \cong \Z\)، و در درجهٔ \(1\) هم‌مرزی جز صفر نیست: \(B^1 = 0\).
+				</p>
 			{:else if step === 2}
-				<p>
-					\(\delta f = 0\) says \(f_1 - f_0 = f_2 - f_0 = f_2 - f_1 = 0\): all three heights are equal. The 0-cocycles are the constants, so
-				</p>
-				<p class="eq">\(H^0 = Z^0 = \set{(c, c, c)} \cong \Z.\)</p>
+				<p>\(\partial L = \partial U = a + b - c\)، پس هر دو سطرِ \(\delta_1 = \partial_2^{\mathsf T}\) می‌گویند «\(\varphi(a) + \varphi(b) - \varphi(c)\)»:</p>
+				<MatrixView M={delta1T} rowLabels={['L', 'U']} colLabels={['a', 'b', 'c']} caption={'\\delta_1 ='} />
 			{:else if step === 3}
-				<p>
-					There are no triangles, so \(\delta_1\colon C^1 \to C^2 = 0\) is zero and every 1-cochain is a cocycle: \(Z^1 = C^1 \cong \Z^3\). Any
-					three numbers will do.
-				</p>
+				<p>یک \(1\)-هم‌زنجیر درست وقتی هم‌دور است که \(\varphi(c) = \varphi(a) + \varphi(b)\). دو انتخابِ آزاد داریم، پس \(Z^1 \cong \Z^2\)، با پایهٔ</p>
+				<p class="eq">\(\alpha = (1, 0, 1), \qquad \beta = (0, 1, 1)\)</p>
+				<p>(مقدارها روی \(a, b, c\)). به شکل پرچین: \(\alpha\) از \(a\) و \(c\) می‌گذرد، و \(\beta\) از \(b\) و \(c\).</p>
 			{:else if step === 4}
-				<p>
-					The coboundaries are the gradients \(\delta f\). For the heights \(0, 2, 5\) they are \(2, 5, 3\). A labelling is a coboundary exactly
-					when it goes around the loop to zero:
-				</p>
-				<p class="eq">\(B^1 = \setb{\psi}{\psi_{01} + \psi_{12} - \psi_{02} = 0}, \qquad 2 + 3 - 5 = 0.\)</p>
+				<p>چون \(B^1 = 0\)، چیزی کنار گذاشته نمی‌شود:</p>
+				<p class="eq">\(H^1 = Z^1 \cong \Z^2 = \Z\alpha \oplus \Z\beta.\)</p>
+				<p>\(\alpha\) می‌شمارد طوقه چند بار از پرچین طلایی می‌گذرد، یعنی چند دور در راستای \(a\) می‌زند. \(\beta\) دورهای راستای \(b\) را می‌شمارد.</p>
 			{:else}
-				<p>The loop sum \(\psi \mapsto \psi_{01} + \psi_{12} - \psi_{02}\) is zero exactly on \(B^1\) and takes every integer value, so it identifies</p>
-				<p class="eq">\(H^1 = Z^1 / B^1 \cong \Z,\)</p>
-				<p>generated by the class of “\(1\) on \([0,1]\), \(0\) elsewhere”: a fence across one edge.</p>
+				<p>
+					هر \(2\)-هم‌زنجیر یک جفتِ \((p, q)\) است: مقدارها روی \(L\) و \(U\). همهٔ \(2\)-هم‌زنجیرها هم‌دورند (چیزی از بُعد \(3\) نداریم)، و
+					هم‌مرزهای \(\delta_1\varphi = (t, t)\) همان جفت‌هایی هستند که در آن‌ها \(p = q\). پس نگاشتِ \((p, q) \mapsto p - q\) نشان می‌دهد که
+				</p>
+				<p class="eq">\(H^2 = \Z^2 / \set{(t, t)} \cong \Z,\)</p>
+				<p>و \(p - q\) همان مقدار روی دورِ بنیادیِ \([T] = L - U\) است.</p>
 			{/if}
-		{:else if step === 0}
-			<p>
-				Glue the square’s edges in pairs (\(a\) to \(a\), \(b\) to \(b\)) and draw the diagonal \(c\). All four corners become one vertex
-				\(v\); there are three edges and two triangles \(L\) (lower) and \(U\) (upper):
-			</p>
-			<p class="eq">\(C^0 \cong \Z, \quad C^1 \cong \Z^3, \quad C^2 \cong \Z^2.\)</p>
-		{:else if step === 1}
-			<p>
-				Every edge starts and ends at the single vertex \(v\), so \((\delta f)(e) = f(v) - f(v) = 0\): \(\delta_0 = 0\). Hence
-				\(H^0 = C^0 \cong \Z\), and there are no coboundaries in degree 1: \(B^1 = 0\).
-			</p>
-		{:else if step === 2}
-			<p>\(\partial L = \partial U = a + b - c\), so both rows of \(\delta_1 = \partial_2^{\mathsf T}\) read “\(\varphi(a) + \varphi(b) - \varphi(c)\)”:</p>
-			<MatrixView M={delta1T} rowLabels={['L', 'U']} colLabels={['a', 'b', 'c']} caption={'\\delta_1 ='} />
-		{:else if step === 3}
-			<p>A 1-cochain is a cocycle exactly when \(\varphi(c) = \varphi(a) + \varphi(b)\). Two free choices, so \(Z^1 \cong \Z^2\), with basis</p>
-			<p class="eq">\(\alpha = (1, 0, 1), \qquad \beta = (0, 1, 1)\)</p>
-			<p>(values on \(a, b, c\)). Drawn as fences: \(\alpha\) crosses \(a\) and \(c\); \(\beta\) crosses \(b\) and \(c\).</p>
-		{:else if step === 4}
-			<p>Since \(B^1 = 0\), nothing is divided out:</p>
-			<p class="eq">\(H^1 = Z^1 \cong \Z^2 = \Z\alpha \oplus \Z\beta.\)</p>
-			<p>\(\alpha\) counts how often a loop crosses the vertical fence — trips in the \(a\) direction; \(\beta\) counts trips in the \(b\) direction.</p>
 		{:else}
-			<p>
-				A 2-cochain is a pair \((p, q)\): values on \(L\) and \(U\). Every 2-cochain is a cocycle (there are no 3-cells), and the coboundaries
-				\(\delta_1\varphi = (t, t)\) are the pairs with \(p = q\). So \((p, q) \mapsto p - q\) identifies
-			</p>
-			<p class="eq">\(H^2 = \Z^2 / \set{(t, t)} \cong \Z,\)</p>
-			<p>and \(p - q\) is the value on the fundamental cycle \([T] = L - U\).</p>
+			{#if which === 'circle'}
+				{#if step === 0}
+					<p>
+						The hollow triangle has three vertices, three edges and no triangles. A 0-cochain is three numbers \(f_0, f_1, f_2\), a 1-cochain is
+						three numbers \(\psi_{01}, \psi_{02}, \psi_{12}\), and there are no 2-cochains:
+					</p>
+					<p class="eq">\(C^0 \cong \Z^3, \quad C^1 \cong \Z^3, \quad C^2 = 0.\)</p>
+				{:else if step === 1}
+					<p>Each row of \(\delta_0\) is an edge, and lists “head minus tail”. It is the transpose of the boundary matrix \(\partial_1\).</p>
+					<MatrixView M={delta0} rowLabels={['[0,1]', '[0,2]', '[1,2]']} colLabels={['0', '1', '2']} caption={'\\delta_0 ='} />
+				{:else if step === 2}
+					<p>
+						\(\delta f = 0\) says \(f_1 - f_0 = f_2 - f_0 = f_2 - f_1 = 0\): all three heights are equal. The 0-cocycles are the constants, so
+					</p>
+					<p class="eq">\(H^0 = Z^0 = \set{(c, c, c)} \cong \Z.\)</p>
+				{:else if step === 3}
+					<p>
+						There are no triangles, so \(\delta_1\colon C^1 \to C^2 = 0\) is zero and every 1-cochain is a cocycle: \(Z^1 = C^1 \cong \Z^3\). Any
+						three numbers will do.
+					</p>
+				{:else if step === 4}
+					<p>
+						The coboundaries are the gradients \(\delta f\). For the heights \(0, 2, 5\) they are \(2, 5, 3\). A labelling is a coboundary exactly
+						when its sum round the loop is zero:
+					</p>
+					<p class="eq">\(B^1 = \setb{\psi}{\psi_{01} + \psi_{12} - \psi_{02} = 0}.\)</p>
+					<p>Here \(2 + 3 - 5 = 0\).</p>
+				{:else}
+					<p>The loop sum \(\psi \mapsto \psi_{01} + \psi_{12} - \psi_{02}\) is zero exactly on \(B^1\) and takes every integer value, so it identifies</p>
+					<p class="eq">\(H^1 = Z^1 / B^1 \cong \Z,\)</p>
+					<p>generated by the class of “\(1\) on \([0,1]\), \(0\) elsewhere”: a single fence across the loop.</p>
+				{/if}
+			{:else if step === 0}
+				<p>
+					Glue the square’s edges in pairs (\(a\) to \(a\), \(b\) to \(b\)) and draw the diagonal \(c\). All four corners become one vertex
+					\(v\); there are three edges and two triangles \(L\) (lower) and \(U\) (upper):
+				</p>
+				<p class="eq">\(C^0 \cong \Z, \quad C^1 \cong \Z^3, \quad C^2 \cong \Z^2.\)</p>
+			{:else if step === 1}
+				<p>
+					Every edge starts and ends at the single vertex \(v\), so \((\delta f)(e) = f(v) - f(v) = 0\): \(\delta_0 = 0\). Hence
+					\(H^0 = C^0 \cong \Z\), and there are no coboundaries in degree 1: \(B^1 = 0\).
+				</p>
+			{:else if step === 2}
+				<p>\(\partial L = \partial U = a + b - c\), so both rows of \(\delta_1 = \partial_2^{\mathsf T}\) read “\(\varphi(a) + \varphi(b) - \varphi(c)\)”:</p>
+				<MatrixView M={delta1T} rowLabels={['L', 'U']} colLabels={['a', 'b', 'c']} caption={'\\delta_1 ='} />
+			{:else if step === 3}
+				<p>A 1-cochain is a cocycle exactly when \(\varphi(c) = \varphi(a) + \varphi(b)\). Two free choices, so \(Z^1 \cong \Z^2\), with basis</p>
+				<p class="eq">\(\alpha = (1, 0, 1), \qquad \beta = (0, 1, 1)\)</p>
+				<p>(values on \(a, b, c\)). Drawn as fences: \(\alpha\) crosses \(a\) and \(c\); \(\beta\) crosses \(b\) and \(c\).</p>
+			{:else if step === 4}
+				<p>Since \(B^1 = 0\), nothing is divided out:</p>
+				<p class="eq">\(H^1 = Z^1 \cong \Z^2 = \Z\alpha \oplus \Z\beta.\)</p>
+				<p>\(\alpha\) counts how often a loop crosses the gold fence: its trips in the \(a\) direction. \(\beta\) counts trips in the \(b\) direction.</p>
+			{:else}
+				<p>
+					A 2-cochain is a pair \((p, q)\): values on \(L\) and \(U\). Every 2-cochain is a cocycle (there is nothing of dimension 3), and the coboundaries
+					\(\delta_1\varphi = (t, t)\) are the pairs with \(p = q\). So \((p, q) \mapsto p - q\) identifies
+				</p>
+				<p class="eq">\(H^2 = \Z^2 / \set{(t, t)} \cong \Z,\)</p>
+				<p>and \(p - q\) is the value on the fundamental cycle \([T] = L - U\).</p>
+			{/if}
 		{/if}
 	</div>
 </div>
 <Controls>
-	<StepControls bind:step count={6} labels={which === 'circle' ? circleLabels : torusLabels} interval={3800} />
+	<StepControls bind:step count={6} {labels} interval={3800} />
 </Controls>
 
 <style>
@@ -272,13 +364,17 @@
 		stroke-linecap: round;
 	}
 	.fence {
-		stroke: var(--rose);
-		stroke-width: 3;
+		stroke: var(--gold-bright);
+		stroke-width: 3.2;
 		stroke-linecap: round;
-		filter: drop-shadow(0 0 4px rgba(242, 141, 182, 0.7));
 	}
 	.fence.b {
-		stroke: var(--amber);
-		filter: drop-shadow(0 0 4px rgba(244, 181, 95, 0.7));
+		stroke: var(--teal);
+	}
+	.tooth {
+		fill: var(--gold-bright);
+	}
+	.tooth.b {
+		fill: var(--teal);
 	}
 </style>

@@ -7,11 +7,19 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { spaces, tableFor } from './coefficients';
+	import { t, num, isFa, isolateMath } from '$lib/i18n';
 
 	let id = $state('rp2');
 	const T = $derived(tableFor(id));
 	const S = $derived(spaces.find((s) => s.id === id)!);
 	const K = $derived(S.make());
+	const minus = (n: number) => String(n).replace('-', '−');
+	/** how many cells of each dimension, in words */
+	const count = $derived(
+		K.fVector
+			.map((n, k) => [t(`${n} vertices`, `${num(n)} رأس`), t(`${n} edges`, `${num(n)} یال`), t(`${n} triangles`, `${num(n)} مثلث`)][k])
+			.join(t(', ', '، '))
+	);
 	const degrees = $derived(T.hom.map((_, k) => k));
 	const chi = $derived(T.betti.reduce((acc, b, k) => acc + (k % 2 ? -b : b), 0));
 	const chiTeX = $derived(
@@ -28,12 +36,12 @@
 </script>
 
 <Controls>
-	<Segmented bind:value={id} options={spaces.map((s) => ({ value: s.id, label: s.label }))} label="Choose a space" />
+	<Segmented bind:value={id} options={spaces.map((s) => ({ value: s.id, label: t(s.label, s.labelFa) }))} label={t('Choose a space', 'یک فضا انتخاب کنید')} />
 </Controls>
 <div class="ct">
 	<div class="meta ui">
-		<span class="nm">{S.label}</span>
-		<span class="note">{S.note} · triangulated with {K.fVector.join(', ')} vertices, edges, triangles · χ = {K.eulerCharacteristic()}</span>
+		<span class="nm">{t(S.label, S.labelFa)}</span>
+		<span class="note">{t(S.note, S.noteFa)} · {t('a triangulation with', 'یک مثلث‌بندی با')} {count} · {isolateMath(`χ = ${minus(K.eulerCharacteristic())}`)}</span>
 	</div>
 	<div class="table-wrap">
 		<table>
@@ -58,17 +66,30 @@
 		</table>
 	</div>
 	<p class="foot ui">
-		{#if shift >= 0}
-			<span class="rose">Torsion:</span> the <TeX tex={torTeX} /> in homology degree {shift} reappears in integer cohomology degree
-			{shift + 1}; the free parts match degree by degree.
+		{#if isFa()}
+			{#if shift >= 0}
+				<span class="rose">تاب:</span> <TeX tex={torTeX} /> که در همولوژی در درجهٔ {num(shift)} بود، در کوهمولوژی با ضرایب صحیح در درجهٔ {num(shift + 1)} پیدا می‌شود؛ بخش‌های آزاد درجه به
+				درجه یکی‌اند.
+			{:else}
+				تابی در کار نیست: در هر درجه، کوهمولوژی با ضرایب صحیح با همولوژی یک‌ریخت است.
+			{/if}
+			مشخصهٔ اویلر از روی بُعدهای حقیقی: <TeX tex={chiTeX} />، همان <span class="nw">\(V - E + F\)</span>.
 		{:else}
-			No torsion: integer cohomology has the same free part as homology in each degree.
+			{#if shift >= 0}
+				<span class="rose">Torsion:</span> the <TeX tex={torTeX} /> in homology degree {shift} reappears in integer cohomology degree
+				{shift + 1}; the free parts match degree by degree.
+			{:else}
+				No torsion: in each degree integer cohomology is isomorphic to homology.
+			{/if}
+			Euler characteristic from the real dimensions: <TeX tex={chiTeX} />, the same as <span class="nw">\(V - E + F\)</span>.
 		{/if}
-		Euler characteristic from the real dimensions: <TeX tex={chiTeX} />, the same as \(V - E + F\).
 	</p>
 </div>
 
 <style>
+	.nw {
+		white-space: nowrap;
+	}
 	.ct {
 		padding: 0.9rem 1.1rem 0.8rem;
 	}
@@ -85,8 +106,8 @@
 		color: var(--gold-bright);
 	}
 	.note {
-		font-size: 0.76rem;
-		color: var(--ink-faint);
+		font-size: 0.8rem;
+		color: var(--ink-dim);
 	}
 	table {
 		width: 100%;
