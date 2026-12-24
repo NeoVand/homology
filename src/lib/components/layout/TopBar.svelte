@@ -101,7 +101,7 @@
 		</button>
 		<a class="hide-xs" href={href('/map/')} class:active={is('/map/')}>{t('Map', 'نقشه')}</a>
 		<a class="hide-sm" href={href('/problems/')} class:active={is('/problems/')}>{t('Problems', 'مسئله‌ها')}</a>
-		<a href={href('/glossary/')} class:active={is('/glossary/')}>{t('Glossary', 'واژه‌نامه')}</a>
+		<a class="hide-xs" href={href('/glossary/')} class:active={is('/glossary/')}>{t('Glossary', 'واژه‌نامه')}</a>
 		<a class="hide-sm" href={href('/notation/')} class:active={is('/notation/')}>{t('Notation', 'نمادها')}</a>
 		<a class="hide-sm" href={href('/sources/')} class:active={is('/sources/')}>{t('Sources', 'منابع')}</a>
 		<a class="lang" href={otherHref} hreflang={other} lang={other} title={t('این صفحه به فارسی', 'This page in English')}>{t('فارسی', 'English')}</a>
@@ -323,13 +323,11 @@
 			margin-inline-end: 0.2rem;
 		}
 	}
-	/* the smallest phones: the map is one tap away in the menu */
-	@media (max-width: 360px) {
+	/* phones: the search and the other edition stay; the map and the glossary are
+	   one tap away in the menu */
+	@media (max-width: 460px) {
 		.hide-xs {
 			display: none;
-		}
-		.links a {
-			padding: 0.4rem 0.35rem;
 		}
 	}
 </style>
