@@ -12,21 +12,24 @@
 	import { paddedViewBox } from './flat';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from '$lib/icons';
+	import { isolateMath, num, t } from '$lib/i18n';
 
 	const examples: Example[] = [twoPoints(), hollowTriangle(), filledTriangle(), figureEight(), hollowTetrahedron(), torusGrid()];
-	const short: Record<string, string> = {
-		'two-points': 'Two points',
-		circle: 'Circle',
-		disk: 'Disk',
-		'figure-eight': 'Figure eight',
-		sphere: 'Sphere',
-		torus: 'Torus'
-	};
+	const short: Record<string, string> = $derived({
+		'two-points': t('Two points', 'دو نقطه'),
+		circle: t('Circle', 'دایره'),
+		disk: t('Disk', 'قرص'),
+		'figure-eight': t('Figure eight', 'هشتِ لاتین'),
+		sphere: t('Sphere', 'کره'),
+		torus: t('Torus', 'چنبره')
+	});
+	const size = (v: string) => examples.find((e) => e.id === v)!.K.fVector.reduce((a, b) => a + b, 0);
 	let id = $state('sphere');
 	const ex = $derived(examples.find((e) => e.id === id)!);
 	const events = $derived(ledger(ex.K));
 	const N = $derived(events.length);
-	let s = $state(0); // number of simplices added
+	// number of simplices added; the figure opens on the finished ledger, and Play starts again from nothing
+	let s = $state(size('sphere'));
 	let playing = $state(false);
 	let timer: ReturnType<typeof setInterval> | undefined;
 	let hoverEv = $state<number | null>(null);
@@ -34,7 +37,8 @@
 	function choose(v: string) {
 		stop();
 		id = v;
-		s = 0;
+		s = size(v);
+		hoverEv = null;
 	}
 	function play() {
 		if (playing) return stop();
@@ -80,16 +84,24 @@
 		if (focus.partner && focus.partner.dim === dim && focus.partner.index === index) return focus.partner.positive ? 'var(--gold)' : 'var(--teal)';
 		return null;
 	};
-	const name = (dim: number, index: number) => `[${ex.K.simplices[dim][index].join(',')}]`;
+	const name = (dim: number, index: number) => {
+		const s = `[${ex.K.simplices[dim][index].join(',')}]`;
+		return t(s, isolateMath(s));
+	};
 	const what = $derived.by(() => {
-		if (!last) return 'Start: nothing has been built yet. Press play, or scrub.';
+		if (!last) return t('Start: nothing has been built yet. Press play, or scrub.', 'آغاز: هنوز چیزی ساخته نشده است. دکمهٔ پخش را بزنید یا لغزنده را بکشید.');
 		const nm = name(last.dim, last.index);
-		if (last.dim === 0) return `Vertex ${nm} appears: a new piece. b₀ goes up by one.`;
+		if (last.dim === 0) return t(`Vertex ${nm} appears: a new piece. b₀ goes up by one.`, `رأسِ ${nm} پیدا می‌شود: یک تکهٔ تازه. b₀ یکی زیاد می‌شود.`);
 		if (last.positive)
 			return last.dim === 1
-				? `Edge ${nm} joins two vertices that were already connected, closing a loop. b₁ goes up by one.`
-				: `Triangle ${nm} completes a closed shell around a cavity. b₂ goes up by one.`;
-		return last.dim === 1 ? `Edge ${nm} joins two separate pieces into one. b₀ goes down by one.` : `Triangle ${nm} fills in a loop. b₁ goes down by one.`;
+				? t(
+						`Edge ${nm} joins two vertices that were already connected, closing a loop. b₁ goes up by one.`,
+						`یالِ ${nm} دو رأسی را به هم وصل می‌کند که از پیش به هم راه داشتند، پس طوقه‌ای بسته می‌شود. b₁ یکی زیاد می‌شود.`
+					)
+				: t(`Triangle ${nm} completes a closed shell around a cavity. b₂ goes up by one.`, `مثلثِ ${nm} پوسته‌ای بسته را دورِ یک کاواک کامل می‌کند. b₂ یکی زیاد می‌شود.`);
+		return last.dim === 1
+			? t(`Edge ${nm} joins two separate pieces into one. b₀ goes down by one.`, `یالِ ${nm} دو تکهٔ جدا را یکی می‌کند. b₀ یکی کم می‌شود.`)
+			: t(`Triangle ${nm} fills in a loop. b₁ goes down by one.`, `مثلثِ ${nm} طوقه‌ای را پُر می‌کند. b₁ یکی کم می‌شود.`);
 	});
 	const chiN = $derived(alternating(counts));
 	const chiB = $derived(alternating(betti));
@@ -98,11 +110,11 @@
 
 <div class="ep">
 	<div class="top ui">
-		<Segmented value={id} options={examples.map((e) => ({ value: e.id, label: short[e.id] }))} onchange={choose} label="Choose a complex" />
+		<Segmented value={id} options={examples.map((e) => ({ value: e.id, label: short[e.id] }))} onchange={choose} label={t('Choose a complex', 'یک همبافت انتخاب کنید')} />
 	</div>
 	<div class="grid">
 		<div class="pic">
-			<Svg viewBox={paddedViewBox(ex.L, 330, 300)} maxHeight={320} label="The complex being built one simplex at a time">
+			<Svg viewBox={paddedViewBox(ex.L, 330, 300)} maxHeight={320} label={t('The complex being built one simplex at a time', 'همبافت، که سادک‌به‌سادک ساخته می‌شود')}>
 				<g class="ghost"><FlatComplex L={ex.L} showLabels={false} /></g>
 				<FlatComplex
 					L={ex.L}
@@ -124,18 +136,18 @@
 					<tr>
 						<th></th>
 						{#each dims as k (k)}<th class="kh"><TeX tex={`k=${k}`} /></th>{/each}
-						<th class="kh">alt. sum</th>
+						<th class="kh">{t('alt. sum', 'جمع متناوب')}</th>
 					</tr>
 				</thead>
 				<tbody>
 					<tr>
-						<td class="rh">simplices <TeX tex="n_k" /></td>
-						{#each dims as k (k)}<td>{counts[k]}</td>{/each}
+						<td class="rh">{t('simplices', 'سادک‌ها')} <TeX tex="n_k" /></td>
+						{#each dims as k (k)}<td><TeX tex={String(counts[k])} /></td>{/each}
 						<td class="sum"><TeX tex={`\\chi = ${chiN}`} /></td>
 					</tr>
 					<tr>
-						<td class="rh">Betti <TeX tex="b_k" /></td>
-						{#each dims as k (k)}<td class="bet">{betti[k]}</td>{/each}
+						<td class="rh">{t('Betti', 'عدد بتی')} <TeX tex="b_k" /></td>
+						{#each dims as k (k)}<td class="bet"><TeX tex={String(betti[k])} /></td>{/each}
 						<td class="sum"><TeX tex={`${chiB}`} /></td>
 					</tr>
 				</tbody>
@@ -145,7 +157,7 @@
 			</div>
 		</div>
 	</div>
-	<div class="cells ui" aria-label="Every simplex added so far: gold creates a class, teal kills one">
+	<div class="cells ui" role="group" aria-label={t('Every simplex added so far: gold creates a class, teal kills one', 'همهٔ سادک‌هایی که تا اینجا اضافه شده‌اند: طلایی رده‌ای می‌سازد و فیروزه‌ای رده‌ای را از میان می‌برد')}>
 		{#each dims as k (k)}
 			<div class="crow">
 				<span class="ck"><TeX tex={`C_${k}`} /></span>
@@ -159,7 +171,7 @@
 								class:killed={e.positive && killedBy.has(n)}
 								class:neg={!e.positive}
 								class:hot={hoverEv === n || (focus && (focus.e === e || focus.partner === e))}
-								aria-label={`${name(e.dim, e.index)}: ${e.positive ? 'creates a class' : 'kills a class'}`}
+								aria-label={`${name(e.dim, e.index)}: ${e.positive ? t('creates a class', 'رده‌ای می‌سازد') : t('kills a class', 'رده‌ای را از میان می‌برد')}`}
 								onpointerenter={() => n < s && (hoverEv = n)}
 								onpointerleave={() => (hoverEv = null)}
 								onfocus={() => n < s && (hoverEv = n)}
@@ -171,19 +183,19 @@
 			</div>
 		{/each}
 		<div class="legend">
-			<span><i class="cell added pos"></i> creates a class that is still alive, counted in <TeX tex="b_k" /></span>
-			<span><i class="cell added pos killed"></i> created a class, later killed</span>
-			<span><i class="cell added neg"></i> kills a class one dimension down</span>
+			<span><i class="cell added pos"></i> {t('creates a class that is still alive, counted in', 'رده‌ای می‌سازد که هنوز زنده است؛ شمرده شده در')} <TeX tex="b_k" /></span>
+			<span><i class="cell added pos killed"></i> {t('created a class, later killed', 'رده‌ای ساخت که بعداً از میان رفت')}</span>
+			<span><i class="cell added neg"></i> {t('kills a class one dimension down', 'رده‌ای را یک بُعد پایین‌تر از میان می‌برد')}</span>
 		</div>
 	</div>
 	<div class="ctl ui">
-		<button class="b" aria-label="Previous" disabled={s === 0} onclick={() => (stop(), s--)}><Icon icon={ChevronLeftIcon} size={16} stroke={1.8} /></button>
-		<button class="b play" aria-label={playing ? 'Pause' : 'Play'} onclick={play}>
+		<button class="b" aria-label={t('Previous', 'قبلی')} disabled={s === 0} onclick={() => (stop(), s--)}><Icon icon={ChevronLeftIcon} size={16} stroke={1.8} /></button>
+		<button class="b play" aria-label={playing ? t('Pause', 'توقف') : t('Play', 'پخش')} onclick={play}>
 			<Icon icon={playing ? PauseIcon : PlayIcon} size={15} stroke={1.8} />
 		</button>
-		<button class="b" aria-label="Next" disabled={s >= N} onclick={() => (stop(), s++)}><Icon icon={ChevronRightIcon} size={16} stroke={1.8} /></button>
-		<input type="range" min="0" max={N} step="1" bind:value={s} oninput={stop} aria-label="Number of simplices added" style="--p:{(s / N) * 100}%" />
-		<span class="count">{s} / {N}</span>
+		<button class="b" aria-label={t('Next', 'بعدی')} disabled={s >= N} onclick={() => (stop(), s++)}><Icon icon={ChevronRightIcon} size={16} stroke={1.8} /></button>
+		<input type="range" min="0" max={N} step="1" bind:value={s} oninput={stop} aria-label={t('Number of simplices added', 'تعداد سادک‌های اضافه‌شده')} style="--p:{(s / N) * 100}%" />
+		<span class="count">{num(s)} / {num(N)}</span>
 	</div>
 </div>
 
@@ -216,14 +228,15 @@
 		gap: 0.6rem;
 	}
 	.event {
-		min-height: 3.4rem;
+		min-height: 5rem;
 		font-size: 0.86rem;
 		line-height: 1.5;
 		color: var(--ink);
 		padding: 0.55rem 0.8rem;
 		border-inline-start: 2px solid var(--gold);
 		background: rgba(216, 178, 110, 0.06);
-		border-radius: 0 8px 8px 0;
+		border-start-end-radius: 8px;
+		border-end-end-radius: 8px;
 	}
 	.tbl {
 		margin: 0 !important;
@@ -271,7 +284,9 @@
 		flex-direction: column;
 		gap: 0.35rem;
 	}
+	/* the squares stand in the order in which the simplices come, from left to right like the bar below them */
 	.crow {
+		direction: ltr;
 		display: grid;
 		grid-template-columns: 2.2rem 1fr;
 		align-items: center;
@@ -337,6 +352,7 @@
 		height: 11px;
 	}
 	.ctl {
+		direction: ltr;
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;

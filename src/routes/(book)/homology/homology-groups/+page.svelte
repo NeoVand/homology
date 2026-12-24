@@ -32,6 +32,7 @@
 	import ComponentCounter from '$lib/figures/homology/homology-groups/ComponentCounter.svelte';
 	import EulerPoincare from '$lib/figures/homology/homology-groups/EulerPoincare.svelte';
 	import TorusKleinPair from '$lib/figures/homology/homology-groups/TorusKleinPair.svelte';
+	import RankBudget from '$lib/figures/homology/homology-groups/RankBudget.svelte';
 	import Gallery from '$lib/figures/homology/homology-groups/Gallery.svelte';
 	import FlatComplex from '$lib/figures/homology/homology-groups/FlatComplex.svelte';
 	import { hollowTriangle, filledTriangle, hollowTetrahedron, torusGrid, kleinGrid } from '$lib/figures/homology/homology-groups/complexes';
@@ -130,7 +131,7 @@
 <p>Read \(H_k(K)\) aloud as “H \(k\) of \(K\)”, and \(Z_k/B_k\) as “Z \(k\) modulo B \(k\)”. Over the integers, “together they bound” needs a direction, and the minus sign supplies it: \(z - z'\) is \(z\) run forwards and \(z'\) run backwards. Take the annulus, with its outer rim \(z\) and inner rim \(z'\) both running counterclockwise. Reverse the inner one, and the pair is exactly the rim of the ring between them: \(z - z' = \partial(\text{ring})\). So the two rims are homologous, and \([z] = [z']\). One hole, seen twice.</p>
 
 <KeyIdea>
-	<p>Two \(k\)-cycles are the same element of \(H_k\) when, with one of them reversed, together they are the rim of something: \(z - z' = \partial c\). A cycle that is a rim all by itself is the zero class. Each non-zero class is a hole, or a combination of holes, and it is never a single cycle but a whole family of them, any two of which cobound.</p>
+	<p>Two \(k\)-cycles are the same element of \(H_k\) when, with one of them reversed, together they are the rim of something: \(z - z' = \partial c\). A cycle that is a rim all by itself is the zero class. Each non-zero class is a hole, or a combination of holes. It is usually not a single cycle but a whole family of them, any two of which cobound.</p>
 </KeyIdea>
 
 <History title="Every road to analysis situs" people="poincare">
@@ -138,7 +139,7 @@
 </History>
 
 <Warning title="Cycles first, then divide">
-	<p>A tempting shortcut is to divide all the chains by the boundaries, \(C_k/B_k\). Try it on the filled triangle. There \(C_1 \cong \Z^3\) and \(B_1 = \Z z\), so \(C_1/B_1 \cong \Z^2\): two “holes” in a disk. The impostors are open paths such as the single edge \([0,1]\). It is not zero modulo \(B_1\), but it is not a cycle either, so it was never a candidate for a hole. Homology keeps only the cycles first, and then divides. The slip is natural enough that a popular video on the subject makes it, twelve minutes in, and carries the correction in its description: “You take n-cycles/(n+1)-boundaries not n-chains” <Cite k="aleph0-2025" />.</p>
+	<p>A tempting shortcut is to divide all the chains by the boundaries, \(C_k/B_k\). Try it on the filled triangle. There \(C_1 \cong \Z^3\) and \(B_1 = \Z z\), so \(C_1/B_1 \cong \Z^2\): two “holes” in a disk. The impostors are open paths such as the single edge \([0,1]\). It is not zero modulo \(B_1\), but it is not a cycle either, so it was never a candidate for a hole. Homology keeps only the cycles first, and then divides. The slip is a natural one: a popular video on the subject makes it, and corrects it in its description <Cite k="aleph0-2025" />.</p>
 </Warning>
 
 <p>The group operation is inherited from chains: \([z] + [z'] = [z + z']\). This is <em>well defined</em> (<Ref to="prelude/reading-math" />): if we replace \(z\) by a homologous cycle \(z + \partial c\) and \(z'\) by \(z' + \partial c'\), the sum changes by \(\partial(c + c')\), another boundary, so its class does not change. That is precisely the reason \(B_k\) had to be a subgroup, and the reason the general construction of quotient groups in <Ref to="foundations/abelian-groups" /> works. The zero element is the class \([0] = B_k\) of all boundaries, and the negative of \([z]\) is \([-z]\), the same cycle run backwards.</p>
@@ -147,7 +148,7 @@
 
 <Figure num="3.3.2" title="Cycles modulo boundaries" hint="Click triangles · switch spaces">
 	<HomologousCycles />
-	{#snippet caption()}Pushing a cycle \(z\) across triangles. After any number of pushes the new cycle is \(z' = z + \partial c\), where the violet 2-chain \(c\) records every triangle you crossed (darker means a larger coefficient: crossed more often in the same direction). Since \(z' - z = \partial c\) is a boundary, \([z'] = [z]\), and the badge never changes. On the annulus, start from “Inner − outer” to meet two loops that together bound. On the triangle with a hole, shrink-wrap the rim \(\rho\) onto the three-edge loop \(\eta\) around the hole; when you arrive, \(c\) is all fifteen triangles, and \(\rho - \eta\) is the boundary of the whole region.{/snippet}
+	{#snippet caption()}Pushing a cycle \(z\) across triangles. After any number of pushes the new cycle is \(z' = z + \partial c\), where the violet 2-chain \(c\) records every triangle you crossed (a stronger shade, with a number, marks a triangle crossed several times in the same direction). Since \(z' - z = \partial c\) is a boundary, \([z'] = [z]\), and the badge never changes. On the annulus, start from “Inner − outer” to meet two loops that together bound. On the triangle with a hole, shrink-wrap the rim \(\rho\) onto the three-edge loop \(\eta\) around the hole; when you arrive, \(c\) is all fifteen triangles, and \(\rho - \eta\) is the boundary of the whole region.{/snippet}
 </Figure>
 
 <p>Play with it for a minute. Three things stand out. However wildly you push, the badge stays the same, because every push adds a boundary. The violet region \(c\) is the surface swept out between the old cycle and the new one: \(z' - z = \partial c\) says that \(z\) and \(z'\) together form the rim of \(c\). And no amount of pushing makes “once around” zero. To collapse the loop you would have to push it across the hole, and the hole contains no triangles.</p>
@@ -180,7 +181,7 @@
 
 <h2 id="betti-numbers">Betti numbers and the rank formula</h2>
 
-<p>Now back to the washer’s twice-round loop. How many holes does a space have? Not the number of classes: even the hollow triangle has infinitely many, \([z], 2[z], -[z], \dots\), all made from the single class \([z]\). \(2[z]\) is the old hole walked twice, \(-[z]\) the old hole walked backwards. On a figure eight, the loop that goes around both lobes is not a third hole either: it is the sum of the loops around each, as <Ref to="homology/cycles-and-boundaries" /> found for the diagonal loop on the torus. Classes add up, and so the honest count of holes is the number of classes you need to build all the others: the size of a basis. For every space in this chapter, each homology group will turn out to be a <Term t="free-abelian-group">free abelian group</Term> \(\Z^b\): a lattice of \(b\) independent directions (<Ref to="foundations/abelian-groups" />), one for each independent hole.</p>
+<p>Now back to the washer’s twice-round loop. How many holes does a space have? Not the number of classes: even the hollow triangle has infinitely many, \([z], 2[z], -[z], \dots\), all made from the single class \([z]\). \(2[z]\) is the old hole walked twice, \(-[z]\) the old hole walked backwards. On a figure eight, the loop that goes around both lobes is not a third hole either: it is the sum of the loops around each, as <Ref to="homology/cycles-and-boundaries" /> found for the diagonal loop on the torus. Classes add up, and so the honest count of holes is the number of classes you need to build all the others: the size of a basis. For each of the seven test spaces below, every homology group will turn out to be a <Term t="free-abelian-group">free abelian group</Term> \(\Z^b\): a lattice of \(b\) independent directions (<Ref to="foundations/abelian-groups" />), one for each independent hole.</p>
 
 <Definition id="def-betti">
 	{#snippet head()}Betti numbers \(b_k\){/snippet}
@@ -190,7 +191,7 @@
 <p>In data science the Betti numbers are often written \(\beta_k\). Roughly: \(b_0\) counts pieces, \(b_1\) counts independent loops that bound nothing, \(b_2\) counts enclosed cavities, and so on up the dimensions.</p>
 
 <Warning title="Groups are not always lattices">
-	<p>In general \(H_k(K) \cong \Z^{b_k} \oplus T\), where \(T\) is a finite group called the <em>torsion</em> (recall the classification of finitely generated abelian groups in <Ref to="foundations/abelian-groups" />). Torsion never appears in this chapter’s examples, but it is the star of the next one, where it is exactly what tells a torus from a Klein bottle. The rank \(b_k\) ignores \(T\).</p>
+	<p>In general \(H_k(K) \cong \Z^{b_k} \oplus T\), where \(T\) is a finite group called the <em>torsion</em> (recall the classification of finitely generated abelian groups in <Ref to="foundations/abelian-groups" />). None of the seven test spaces below has any, but torsion is the star of the next chapter, where it is exactly what tells a torus from a Klein bottle. The rank \(b_k\) ignores \(T\).</p>
 </Warning>
 
 <p>Over a field, computing Betti numbers needs nothing but the ranks of the boundary matrices. Write \(n_k\) for the number of \(k\)-simplices of \(K\).</p>
@@ -209,7 +210,14 @@
 	<p>Read the formula as a budget. You have \(n_k\) independent directions in \(C_k\), one per \(k\)-simplex. Exactly \(\rank\partial_k\) of them are “spent going down”: they have a non-zero boundary, so they are not cycles. Of the \(\dim Z_k\) directions that remain, exactly \(\rank \partial_{k+1}\) are “filled in from above”: they are boundaries. What is left over, \(b_k\) directions, are the holes.</p>
 </Intuition>
 
-<p>The formula is older than the groups. Poincaré wrote it down in 1899 in terms of the ranks of his incidence matrices, which are our boundary matrices; his Betti number \(P_k\) is our \(b_k + 1\) <Cite k="poincare1899" loc="p. 299" />.</p>
+<p>Figure 3.3.3 draws the budget. Each chain group is a column of \(n_k\) unit squares, one for each independent direction (not for one particular simplex). What \(\partial_k\) takes out of the column \(C_k\), it delivers to the next column as boundaries: a ribbon joins the violet squares of \(C_k\) to exactly as many teal squares of \(C_{k-1}\). Rose squares are what no ribbon touches.</p>
+
+<Figure num="3.3.3" title="The budget, drawn" hint="Choose a space · point at a ribbon · take the ribbons away">
+	<RankBudget />
+	{#snippet caption()}Where the directions of each chain group go. The gold bracket marks the cycles \(Z_k\): the boundaries (teal) and the holes (rose). The violet squares are what is not a cycle, and the ribbon \(\partial_k\) carries them to the boundaries of the next column; its height is \(\rank\partial_k\) at both ends. The rose squares are counted by \(b_k\).{/snippet}
+</Figure>
+
+<p>The formula is older than the groups. Poincaré wrote it down in 1899 in terms of the ranks of his incidence matrices, which are our boundary matrices; his Betti number \(P_k\) is our \(b_k + 1\) <Cite k="poincare1899" />.</p>
 
 <p>For the hollow triangle, \(n_0 = 3\), \(n_1 = 3\), and the boundary matrix \(\partial_1\) has rank \(2\), so \(b_0 = 3 - 0 - 2 = 1\) and \(b_1 = 3 - 2 - 0 = 1\). Fill the triangle in and \(\partial_2\) has rank \(1\), so \(b_1 = 3 - 2 - 1 = 0\) and \(b_2 = 1 - 1 - 0 = 0\). Computing Betti numbers is nothing more than computing ranks of matrices, something you practised in <Ref to="foundations/linear-algebra" /> and something a computer does in a blink. Next, we do it by hand.</p>
 
@@ -221,7 +229,7 @@
 
 <p>Here are seven test spaces, from a single point to a torus. For each one we write down the chain groups and the boundary matrices, find the cycles and the boundaries, and take the quotient. Read the first three slowly; after that the pattern repeats.</p>
 
-<Figure num="3.3.3" title="Seven test complexes">
+<Figure num="3.3.4" title="Seven test complexes">
 	<Gallery />
 	{#snippet caption()}The complexes computed in this section, with their homology. Labels on the torus repeat because the square’s opposite sides are glued: the four corners are all vertex \(0\). The hollow tetrahedron is drawn as its net; fold the three flaps up and their tips meet at vertex \(3\).{/snippet}
 </Figure>
@@ -280,9 +288,9 @@
 
 <p>Filling the triangle killed the hole: the loop \(z\) is now the rim of something. In dimension 2, \(\partial_2(n[0,1,2]) = nz\), which is zero only for \(n = 0\); so \(Z_2 = 0\) and \(H_2 = 0\). Dimension 0 is unchanged, because \(\partial_1\) did not change. <strong>Result:</strong> \(H_0 \cong \Z\), \(H_1 = 0\), \(H_2 = 0\), the same as a point. That is no coincidence. A disk can be shrunk continuously to a point (<Ref to="topology/homotopy" />), and in <Ref to="homology/invariance" /> we will prove that homology cannot tell such spaces apart.</p>
 
-<p>Before the bigger examples, step through the computations in Figure 3.3.4. Hovering over a column of a boundary matrix lights up its simplex in the picture; hovering over an entry lights up the face it records.</p>
+<p>Before the bigger examples, step through the computations in Figure 3.3.5. Hovering over a column of a boundary matrix lights up its simplex in the picture; hovering over an entry lights up the face it records.</p>
 
-<Figure num="3.3.4" title="Computing homology, step by step" hint="Step through · hover the matrix">
+<Figure num="3.3.5" title="Computing homology, step by step" hint="Step through · hover the matrix">
 	<ComputationPlayer />
 	{#snippet caption()}The computation of \(H_*\) for the circle, the disk, the sphere and the torus, one idea per step. The matrices are the boundary matrices \(\partial_k\), with rows indexed by \((k-1)\)-simplices and columns by \(k\)-simplices; each column lists the boundary of one simplex.{/snippet}
 </Figure>
@@ -301,7 +309,7 @@
 
 \[ S = [0,1,2] - [0,1,3] + [0,2,3] - [1,2,3] \quad\text{satisfies}\quad \partial S = 0. \]
 
-<p>Check one edge to see why: \([0,1]\) appears in \(\partial[0,1,2]\) with coefficient \(+1\) and in \(\partial[0,1,3]\) with coefficient \(+1\), and \(S\) takes these two triangles with opposite signs, so \([0,1]\) cancels. Geometrically, \(S\) is the whole shell with every face oriented consistently (all counterclockwise in the net of Figure 3.3.3), so every edge is crossed once in each direction. Since there are no 3-simplices, \(B_2 = 0\) and</p>
+<p>Any other relation is a multiple of this one, since the rank leaves room for only one; and an integer multiple, since the coefficients of \(S\) are \(\pm 1\). Check one edge to see why \(\partial S = 0\): \([0,1]\) appears in \(\partial[0,1,2]\) with coefficient \(+1\) and in \(\partial[0,1,3]\) with coefficient \(+1\), and \(S\) takes these two triangles with opposite signs, so \([0,1]\) cancels. Geometrically, \(S\) is the whole shell with every face oriented consistently (all counterclockwise in the net of Figure 3.3.4), so every edge is walked twice, once in each direction. Since there are no 3-simplices, \(B_2 = 0\) and</p>
 
 \[ H_2 = Z_2 = \Z S \cong \Z. \]
 
@@ -327,7 +335,7 @@
 
 <h3>The torus</h3>
 
-<p>Finally the 3×3 torus of <Ref to="topology/simplicial-complexes" />: a square divided into nine small squares, each cut into two triangles, with opposite sides glued. The vertex at grid position \((i, j)\) has label \(i + 3j\) (\(i\) counts columns, \(j\) counts rows from the bottom), and labels repeat around the rim because those points are glued. There are \(9\) vertices, \(27\) edges and \(18\) triangles. The boundary matrices are \(9 \times 27\) and \(27 \times 18\), too big to row-reduce comfortably by hand. A computer (or the player in Figure 3.3.4) finds the ranks; a cleverer cutting, after this subsection, will let us do without one.</p>
+<p>Finally the 3×3 torus of <Ref to="topology/simplicial-complexes" />: a square divided into nine small squares, each cut into two triangles, with opposite sides glued. The vertex at grid position \((i, j)\) has label \(i + 3j\) (\(i\) counts columns, \(j\) counts rows from the bottom), and labels repeat around the rim because those points are glued. There are \(9\) vertices, \(27\) edges and \(18\) triangles. The boundary matrices are \(9 \times 27\) and \(27 \times 18\), too big to row-reduce comfortably by hand. A computer (or the player in Figure 3.3.5) finds the ranks; a cleverer cutting, after this subsection, will let us do without one.</p>
 
 \[ \rank\partial_1 = 8, \qquad \rank\partial_2 = 17, \]
 
@@ -339,24 +347,24 @@
 	<p>For a 1-chain \(x\), let \(\varphi(x)\) be the signed number of times \(x\) crosses the right-hand seam of the square: each edge leaving column \(2\) to the right counts \(+1\) for each time \(x\) runs along it rightward and \(-1\) for each time leftward. Define \(\psi(x)\) the same way for the top seam, counting upward crossings. Both are homomorphisms to \(\Z\). The boundary of any triangle crosses each seam either not at all or once in each direction, so \(\varphi(\partial t) = \psi(\partial t) = 0\), and therefore \(\varphi\) and \(\psi\) vanish on every boundary. But \(\varphi(a) = 1\), \(\psi(a) = 0\), \(\varphi(b) = 0\), \(\psi(b) = 1\). If \(ma + nb = \partial c\), applying \(\varphi\) gives \(m = 0\) and applying \(\psi\) gives \(n = 0\).</p>
 </Proof>
 
-<p>So \([z] \mapsto (\varphi(z), \psi(z))\) is a homomorphism \(H_1 \to \Z^2\) that sends \([a]\) and \([b]\) to the two basis vectors. It is onto, and since \(H_1\) has rank \(2\) and no torsion (the Smith normal form check of <Ref to="homology/computing" />), it is an isomorphism:</p>
+<p>So \([z] \mapsto (\varphi(z), \psi(z))\) is a homomorphism \(H_1 \to \Z^2\) that sends \([a]\) and \([b]\) to the two basis vectors. It is onto. It is also one-to-one: \(H_1\) has rank \(2\), so the kernel has rank \(2 - 2 = 0\), and since \(H_1\) has no torsion (the Smith normal form check of <Ref to="homology/computing" />), a subgroup of rank \(0\) is trivial. So it is an isomorphism:</p>
 
 \[ H_1(T^2) \;=\; \Z[a] \oplus \Z[b] \;\cong\; \Z^2. \]
 
 <p>The seam-crossing counts \(\varphi\) and \(\psi\) deserve a second look: they are functions on edges that vanish on every boundary. They are our first <em>cocycles</em>, and Part IV is built on them.</p>
 
-<p><strong>The whole surface.</strong> Orient all 18 triangles counterclockwise in the picture and add them up: \(T = \sum \pm t\), with the signs that make each triangle counterclockwise. Every interior edge is shared by two triangles that run along it in opposite directions, so it cancels. The rim edges cancel too, because the glued sides of the square are traversed in opposite directions (the bottom left to right, the top right to left). So \(\partial T = 0\). The 2-cycles form a group of rank \(18 - 17 = 1\), generated by \(T\), and \(B_2 = 0\), so</p>
+<p><strong>The whole surface.</strong> Orient all 18 triangles counterclockwise in the picture and add them up: \(T = \sum \pm t\), with the signs that make each triangle counterclockwise. Every interior edge is shared by two triangles that run along it in opposite directions, so it cancels. The rim edges cancel too, because the glued sides of the square are traversed in opposite directions (the bottom left to right, the top right to left). So \(\partial T = 0\). The 2-cycles form a group of rank \(18 - 17 = 1\), generated by \(T\) (as for the sphere: the coefficients of \(T\) are \(\pm 1\)), and \(B_2 = 0\), so</p>
 
 \[ H_0(T^2) \cong \Z, \qquad H_1(T^2) \cong \Z^2, \qquad H_2(T^2) \cong \Z. \]
 
-<Figure num="3.3.5" title="The torus and its generators" hint="Drag to rotate · pick a view">
+<Figure num="3.3.6" title="The torus and its generators" hint="Drag to rotate · pick a view">
 	<TorusGenerators3D />
-	{#snippet caption()}The 3×3 torus wrapped onto a doughnut. The gold loop \(a\) runs once around the hole and the rose loop \(b\) once around the tube; their classes generate \(H_1 \cong \Z^2\). “Slide \(a\) to \(a'\)” shows the middle row \(a'\) and the strip of six triangles between the two rows: \(a - a' = \partial(\text{strip})\), so \([a'] = [a]\). “The 2-cycle” orients all 18 triangles coherently; their sum \(T\) has no boundary and generates \(H_2 \cong \Z\).{/snippet}
+	{#snippet caption()}The 3×3 torus wrapped onto a doughnut. The gold loop \(a\) runs once around the hole and the rose loop \(b\) once around the tube; their classes generate \(H_1 \cong \Z^2\). “Slide \(a\) to \(a'\)” pushes the gold loop from the bottom row to the middle row \(a'\) of the grid. The strip that it sweeps, six triangles painted violet, has the two loops as its rim: \(a - a' = \partial(\text{strip})\), so \([a'] = [a]\). “The 2-cycle” orients all 18 triangles coherently; their sum \(T\) has no boundary and generates \(H_2 \cong \Z\).{/snippet}
 </Figure>
 
 <h3 id="six-cells">The torus again, from six cells</h3>
 
-<p>Fifty-four simplices is a lot of bookkeeping for one doughnut, and “a computer finds” is an unsatisfying end to a computation. So cut the same torus more cleverly. Glue the square’s opposite sides as before, but cut it along one diagonal only. All four corners become a single vertex \(v\). The sides become two edges, \(a\) along the bottom and top and \(b\) up the left and right, and the diagonal is a third edge \(c\). There are two triangles, \(L\) below the diagonal and \(U\) above it: six cells in all. This is not a simplicial complex, since all three corners of each triangle are the same point, but it is a Δ-complex (<Ref to="topology/simplicial-complexes" hash="delta-complexes" />), and chains, boundaries and homology work exactly as before <Cite k="hatcher2002" loc="Example 2.3" />. Here is the whole computation; Figure 3.3.6 takes it one step at a time.</p>
+<p>Fifty-four simplices is a lot of bookkeeping for one doughnut, and “a computer finds” is an unsatisfying end to a computation. So cut the same torus more cleverly. Glue the square’s opposite sides as before, but cut it along one diagonal only. All four corners become a single vertex \(v\). The sides become two edges, \(a\) along the bottom and top and \(b\) up the left and right, and the diagonal is a third edge \(c\). There are two triangles, \(L\) below the diagonal and \(U\) above it: six cells in all. This is not a simplicial complex, since all three corners of each triangle are the same point, but it is a Δ-complex (<Ref to="topology/simplicial-complexes" hash="delta-complexes" />), and chains, boundaries and homology work exactly as before <Cite k="hatcher2002" loc="Example 2.3" />. Here is the whole computation; Figure 3.3.7 takes it one step at a time.</p>
 
 <p><strong>Degree 0.</strong> Every edge starts and ends at \(v\), so \(\partial a = v - v = 0\), and the same goes for \(b\) and \(c\). So \(\partial_1 = 0\): every 1-chain is a cycle, \(Z_1 = C_1 \cong \Z^3\), and \(H_0 = C_0 \cong \Z\).</p>
 
@@ -366,9 +374,9 @@
 
 <p>so the boundaries are the multiples of a single chain, \(B_1 = \Z\,(a + b - c)\), and \(H_1 = \Z^3 / \Z\,(a + b - c)\). To recognise this group, send \(xa + yb + zc\) to \((x + z,\, y + z)\). This homomorphism \(C_1 \to \Z^2\) is onto, and its kernel is exactly the multiples of \(a + b - c\), because \(x + z = y + z = 0\) forces \(x = y = -z\). By the first isomorphism theorem, \(H_1 \cong \Z^2\), with basis \([a]\) and \([b]\).</p>
 
-<p><strong>Degree 2.</strong> \(\partial(pL + qU) = (p + q)(a + b - c)\), which vanishes exactly when \(q = -p\). There are no 3-cells, so \(H_2 = Z_2 = \Z\,(L - U) \cong \Z\). In \(L - U\) both triangles turn the same way round; the diagonal is crossed once in each direction, each pair of glued sides cancels, and what is left is the whole torus.</p>
+<p><strong>Degree 2.</strong> \(\partial(pL + qU) = (p + q)(a + b - c)\), which vanishes exactly when \(q = -p\). There are no 3-cells, so \(H_2 = Z_2 = \Z\,(L - U) \cong \Z\). In \(L - U\) both triangles turn the same way round; the diagonal is walked once in each direction and cancels, each pair of glued sides cancels, and what is left is the whole torus.</p>
 
-<Figure num="3.3.6" title="The torus by hand" hint="Step through · drag the diagonal">
+<Figure num="3.3.7" title="The torus by hand" hint="Step through · drag the diagonal">
 	<TorusSixCells />
 	{#snippet caption()}Hatcher’s two-triangle torus, labelled as in Figures 2.5.11 and 4.2.3. One vertex makes \(\partial_1\) zero; the two triangles share one rim, so \(\partial_2\) has two equal columns; one relation turns \(\Z^3\) into \(\Z^2\). In step 4, push the diagonal \(c\) across \(L\) and it becomes \(a\) followed by \(b\): \([c] = [a] + [b]\).{/snippet}
 </Figure>
@@ -377,18 +385,19 @@
 
 <p>Two different cuttings of one torus gave the same groups. Luck? No: in <Ref to="homology/invariance" /> we will see that homology depends only on the space, never on how it was cut, and that is what licenses shortcuts like this one. Aleph 0’s fourteen-minute video <em>What is algebraic topology?</em> does this computation on a single notebook page and then turns to exactly that worry <Cite k="aleph0-2025" />.</p>
 
-<p>Look at the seven results side by side (they are under the pictures in Figure 3.3.3). A point and a disk: \(\Z, 0, 0\). Two points: \(\Z^2\). A circle: \(\Z, \Z\). A figure eight: \(\Z, \Z^2\). A sphere: \(\Z, 0, \Z\). A torus: \(\Z, \Z^2, \Z\). In every case the numbers match what the eye sees: pieces, loops, cavities. The difference is that now they are theorems, computed by a procedure that works for any complex whatsoever.</p>
+<p>Look at the seven results side by side (they are under the pictures in Figure 3.3.4). A point and a disk: \(\Z, 0, 0\). Two points: \(\Z^2\). A circle: \(\Z, \Z\). A figure eight: \(\Z, \Z^2\). A sphere: \(\Z, 0, \Z\). A torus: \(\Z, \Z^2, \Z\). In every case the numbers match what the eye sees: pieces, loops, cavities. The difference is that now they are theorems, computed by a procedure that works for any complex whatsoever.</p>
 
 <p>
-	Add up the Betti numbers of each answer. A point has total \(1\), a circle \(1 + 1 = 2\), a torus \(1 + 2 + 1 = 4\); each extra
-	circle factor doubles the total, so a product of \(r\) circles, an \(r\)-dimensional torus, has total \(2^r\). That doubling sits
+	Add up the Betti numbers of each answer. A point has total \(1\), a circle \(1 + 1 = 2\), a torus \(1 + 2 + 1 = 4\). The doubling goes on: each extra
+	circle factor doubles the total, as the Künneth theorem of <Ref to="big-picture/homological-algebra" hash="kunneth" /> will show, so a
+	product of \(r\) circles, an \(r\)-dimensional torus, has total \(2^r\). That number sits
 	at the heart of an open conjecture about how much symmetry a space with few holes can carry.
 </p>
 
 <Conjecture k="toral-rank">
 	<p>
 		A torus can rotate itself: turn each circle factor by its own angle, and every point moves unless all the angles are whole turns.
-		The conjecture says that a space admitting such an \(r\)-fold rotation, with no point stuck, needs at least as many holes as the
+		The conjecture says that a space admitting such an \(r\)-fold rotation, in which no point is held in place by more than finitely many of the rotations, needs at least as many holes as the
 		torus itself has, counted by the total of its Betti numbers.
 	</p>
 </Conjecture>
@@ -409,7 +418,7 @@
 	<p><em>Step 2: different pieces are independent.</em> For each component \(K_i\) let \(\varepsilon_i\) be “the sum of the coefficients on \(K_i\)”: \(\varepsilon_i\big(\sum_v a_v [v]\big) = \sum_{v \in K_i} a_v\). Each edge lies inside a single component, and \(\partial[u,v] = [v] - [u]\) has coefficient sum \(0\) there, so every \(\varepsilon_i\) vanishes on \(B_0\). Hence \(\varepsilon = (\varepsilon_1, \dots, \varepsilon_c)\) gives a well-defined homomorphism \(H_0(K) \to \Z^c\). It sends \([p_i]\) to the \(i\)-th basis vector, so it is onto. And it is one-to-one: by Step 1 every class is \(\sum n_i [p_i]\), whose image is \((n_1, \dots, n_c)\), which is zero only if every \(n_i = 0\).</p>
 </Proof>
 
-<Figure num="3.3.7" title="H₀ counts pieces" hint="Click edges · click two vertices">
+<Figure num="3.3.8" title="H₀ counts pieces" hint="Click edges · click two vertices">
 	<ComponentCounter />
 	{#snippet caption()}Each piece of the graph gets its own colour, and \(H_0 \cong \Z^c\). The rank formula agrees: \(b_0 = n_0 - \rank\partial_1\). Click two vertices in the same piece and the figure shows an edge path between them, a 1-chain whose boundary is their difference; in different pieces no such chain exists.{/snippet}
 </Figure>
@@ -476,13 +485,15 @@
 	<p>In the last sum each \(r_j\) appears exactly twice: once as \(r_k\) with \(k = j\), with sign \((-1)^j\), and once as \(r_{k+1}\) with \(k = j - 1\), with sign \((-1)^{j-1}\). The two cancel. The end terms vanish too, since \(r_0 = 0\) and \(r_{N+1} = 0\) beyond the top dimension \(N\). So the last sum is \(0\).</p>
 </Proof>
 
-<p>The proof is pure bookkeeping, and Figure 3.3.8 turns the bookkeeping into a picture. Build a complex one simplex at a time, always adding faces before the simplices they bound. Each new \(k\)-simplex does exactly one of two things. Either its boundary was already a boundary, and then it creates a new \(k\)-cycle (\(b_k\) goes up by one), or its boundary was a cycle that did not yet bound, and then it fills that cycle in (\(b_{k-1}\) goes down by one). In both cases \(\chi\) changes by \((-1)^k\), and so does \(b_0 - b_1 + b_2 - \cdots\). The two alternating sums start equal (both \(0\) for the empty complex) and change in lockstep, so they are always equal.</p>
+<p>You can watch the cancellation in Figure 3.3.3. Every ribbon joins squares of one column to equally many squares of the next, and neighbouring columns count with opposite signs. So take all the ribbons away, together with the squares they join (the figure has a switch for it): the alternating sum does not change, and only the holes are left.</p>
+
+<p>Figure 3.3.9 tells the same story as a film. Build a complex one simplex at a time, always adding faces before the simplices they bound. Each new \(k\)-simplex does exactly one of two things. Either its boundary was already a boundary, and then it creates a new \(k\)-cycle (\(b_k\) goes up by one), or its boundary was a cycle that did not yet bound, and then it fills that cycle in (\(b_{k-1}\) goes down by one). In both cases \(\chi\) changes by \((-1)^k\), and so does \(b_0 - b_1 + b_2 - \cdots\). The two alternating sums start equal (both \(0\) for the empty complex) and change in lockstep, so they are always equal.</p>
 
 <p>The ledger is also an algorithm. Cecil Delfinado and Herbert Edelsbrunner used it to compute Betti numbers one simplex at a time <Cite k="delfinado-edelsbrunner1995" />, and pairing each killer with the class it kills is where persistent homology begins (<Ref to="homology/persistence" />).</p>
 
-<Figure num="3.3.8" title="Euler–Poincaré as a ledger" hint="Play or drag · hover the squares">
+<Figure num="3.3.9" title="Euler–Poincaré as a ledger" hint="Play or drag · hover the squares">
 	<EulerPoincare />
-	{#snippet caption()}Building a complex one simplex at a time. Each square in row \(C_k\) is one \(k\)-simplex. A gold square created a new class; a teal square killed a class one dimension lower. A creator that was later killed is drawn hollow, and hovering over it shows the teal simplex that killed it. Each such pair cancels in the alternating sum, and the solid gold squares that remain are exactly the Betti numbers.{/snippet}
+	{#snippet caption()}Building a complex one simplex at a time. Each square in row \(C_k\) is one \(k\)-simplex. A gold square created a new class; a teal square killed a class one dimension lower. A creator that was later killed is drawn hollow, and hovering over it shows the teal simplex that killed it. Each such pair cancels in the alternating sum, and the solid gold squares that remain are exactly the Betti numbers. When the building is finished, row \(C_k\) is the column \(C_k\) of Figure 3.3.3 again: \(\rank\partial_k\) teal squares, \(\rank\partial_{k+1}\) hollow ones, and \(b_k\) solid ones.{/snippet}
 </Figure>
 
 <p>Some consequences, each a small triumph.</p>
@@ -503,19 +514,19 @@
 
 <p>Take the 3×3 grid again, but this time glue the top of the square to the bottom <em>with a flip</em>: the top row reads \(0, 2, 1, 0\) instead of \(0, 1, 2, 0\). The left and right sides are still glued straight. The result is the <Term t="klein-bottle">Klein bottle</Term> \(K\) of <Ref to="topology/gluing" />, the surface that cannot be built in ordinary space without passing through itself.</p>
 
-<Figure num="3.3.9" title="The Klein bottle grid">
+<Figure num="3.3.10" title="The Klein bottle grid">
 	<div class="kgrid">
 		<div>
-			<Svg viewBox={torus.L.viewBox} maxHeight={250} label="The 3 by 3 torus grid">
+			<Svg viewBox={torus.L.viewBox} maxHeight={250} label="The 3 by 3 torus grid, with the bottom row in gold and the left column in rose">
 				<FlatComplex L={torus.L} edgeCoef={(e) => ta[e] || tb[e]} coefColor={(e) => (ta[e] ? 'var(--gold-bright)' : 'var(--rose)')} labelSize={1.1} />
 			</Svg>
-			<p class="kcap ui">torus: top row 0 1 2 0</p>
+			<p class="kcap ui">torus: top row \(0, 1, 2, 0\)</p>
 		</div>
 		<div>
-			<Svg viewBox={klein.L.viewBox} maxHeight={250} label="The 3 by 3 Klein bottle grid; the top row is the bottom row reversed">
+			<Svg viewBox={klein.L.viewBox} maxHeight={250} label="The 3 by 3 Klein bottle grid, with the bottom row in gold and the left column in rose; the top row is the bottom row reversed">
 				<FlatComplex L={klein.L} edgeCoef={(e) => ka[e] || kb[e]} coefColor={(e) => (ka[e] ? 'var(--gold-bright)' : 'var(--rose)')} labelSize={1.1} />
 			</Svg>
-			<p class="kcap ui">Klein bottle: top row 0 2 1 0</p>
+			<p class="kcap ui">Klein bottle: top row \(0, 2, 1, 0\)</p>
 		</div>
 	</div>
 	{#snippet caption()}Two gluings of the same grid. In the first the top row repeats the bottom row, giving the torus; in the second it repeats it backwards, giving the Klein bottle. Gold: the bottom row \(a\). Rose: the left column \(b\).{/snippet}
@@ -527,12 +538,12 @@
 
 <p>exactly the torus’s \(1, 2, 1\). The bottom row \(a\) and the left column \(b\) generate \(H_1(K;\Z/2) \cong (\Z/2)^2\), and the set of all 18 triangles is a mod-2 2-cycle, because every edge is a face of exactly two of them, an even number. Even the Euler characteristics agree: \(\chi = 0\) for both.</p>
 
-<Figure num="3.3.10" title="Same numbers, different surfaces" hint="Drag to rotate">
+<Figure num="3.3.11" title="Same numbers, different surfaces" hint="Drag to rotate">
 	<TorusKleinPair lens="Z2" />
 	{#snippet caption()}The torus and the Klein bottle, each built from the 3×3 grid. Through the \(\Z/2\) lens they look identical: one piece, two independent loops \(a\) and \(b\), and the sum of all triangles (violet) as a 2-cycle. Yet one surface is orientable and the other is not.{/snippet}
 </Figure>
 
-<p>So here are two surfaces that <Ref to="topology/manifolds" /> proved to be different. One is orientable and the other is not; one sits happily in space and the other cannot. And yet they have the same Euler characteristic and the same mod-2 Betti numbers. Has homology failed us?</p>
+<p>So here are two surfaces that <Ref to="topology/manifolds" /> showed to be different. One is orientable and the other is not; one sits happily in space and the other cannot. And yet they have the same Euler characteristic and the same mod-2 Betti numbers. Has homology failed us?</p>
 
 <p>Not quite. Working mod 2, we threw away the signs, and the signs are exactly where orientation lives. In the next chapter we redo the Klein bottle over the integers, where we are no longer allowed to divide, and something new appears: a class that is not zero, but whose double is. Homology will tell the torus and the Klein bottle apart after all.</p>
 
@@ -558,7 +569,7 @@
 <Exercise level={2} title="Homologous or not?">
 	<p>On the 3×3 torus, let \(a\) be the bottom row and \(b\) the left column, as in the text. (a) Is the middle row \(a' = [3,4] + [4,5] - [3,5]\) homologous to \(a\)? (b) Is \(a + b\) homologous to \(a - b\)? (c) Is the loop \(0 \to 1 \to 4 \to 0\) homologous to zero?</p>
 	{#snippet solution()}
-		<p>(a) Yes. The six triangles of the bottom strip, each oriented counterclockwise in the picture, form a 2-chain whose boundary is \(a - a'\): the vertical and diagonal edges inside the strip cancel in pairs, the strip’s two short sides are glued and cancel, and what is left is the bottom row run rightward and the middle row run leftward. (Figure 3.3.5 shows this strip.) (b) No. Their difference is \(2b\), and the seam-crossing count \(\psi\) gives \(\psi(2b) = 2\), while \(\psi\) of every boundary is \(0\). (c) Yes: it is \(\partial[0,1,4]\), the boundary of a single triangle. As a chain it is \([0,1] + [1,4] - [0,4]\), exactly \(\partial[0,1,4]\).</p>
+		<p>(a) Yes. The six triangles of the bottom strip, each oriented counterclockwise in the picture, form a 2-chain whose boundary is \(a - a'\): the vertical and diagonal edges inside the strip cancel in pairs, the strip’s two short sides are glued and cancel, and what is left is the bottom row run rightward and the middle row run leftward. (Figure 3.3.6 shows this strip.) (b) No. Their difference is \(2b\), and the seam-crossing count \(\psi\) gives \(\psi(2b) = 2\), while \(\psi\) of every boundary is \(0\). (c) Yes: it is \(\partial[0,1,4]\), the boundary of a single triangle. As a chain it is \([0,1] + [1,4] - [0,4]\), exactly \(\partial[0,1,4]\).</p>
 	{/snippet}
 </Exercise>
 
@@ -642,7 +653,7 @@
 			title: 'Computational Topology: An Introduction',
 			author: 'Herbert Edelsbrunner and John Harer',
 			url: 'https://doi.org/10.1090/mbk/069',
-			note: 'Homology from the algorithmic side (chapters IV–V), leading into persistence; includes the incremental "creator or killer" view of Figure 3.3.8.',
+			note: 'Homology from the algorithmic side (chapters IV–V), leading into persistence; includes the incremental "creator or killer" view of Figure 3.3.9.',
 			kind: 'book'
 		},
 		{
