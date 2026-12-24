@@ -970,11 +970,11 @@
 	</ul>
 </Example>
 
-<Figure num="1.3.5" title="Wrapping the integers around a clock" hint="Drag to rotate · change n">
+<Figure num="1.3.5" title="Wrapping the integers around a clock" hint="Drag to rotate · look straight down · change n">
 	<HelixWrap />
 	{#snippet caption()}
-		The number line is coiled into a spring with \(n\) integers per turn; looking straight down, each integer lands on
-		one of the \(n\) positions of the dial below. This is the homomorphism <span class="nw">\(\varphi\colon \Z \to \Z/n\).</span> The gold beads
+		The number line is coiled into a spring with \(n\) integers per turn. Look straight down, and the whole spring closes
+		up onto the dial: each integer lands on one of its \(n\) positions. This is the homomorphism <span class="nw">\(\varphi\colon \Z \to \Z/n\).</span> The gold beads
 		are everything that lands on \(0\) — the multiples of \(n\) — and they stack up in a single column. Choose a
 		nonzero \(a\) to light up, in teal, the integers that land on <span class="nw">\(a\):</span> another column, the gold one shifted by <span class="nw">\(a\).</span>
 	{/snippet}
