@@ -1,5 +1,5 @@
 // The names of the solids of §2.6, in the language of the page. (Call it where the name is drawn.)
-import { t } from '$lib/i18n';
+import { isolateMath, t } from '$lib/i18n';
 
 export function solidName(k: string): string {
 	switch (k) {
@@ -42,4 +42,12 @@ export function solidFaces(k: string): string {
 		default:
 			return t('Twelve pentagons and twenty hexagons, sewn together.', 'دوازده پنج‌ضلعی و بیست شش‌ضلعی که به هم دوخته شده‌اند.');
 	}
+}
+
+/**
+ * isolateMath for Persian sentences that also hold sums of bare numbers, "−1 + 2 − 1 = 0":
+ * it leaves those alone, since they have no letters, and the browser would turn them round.
+ */
+export function isolateSums(fa: string): string {
+	return isolateMath(fa).replace(/([\u0600-\u06ff:] )(−?\d+(?: [−+=] −?\d+)+)/g, '$1\u2066$2\u2069');
 }

@@ -147,10 +147,10 @@
 	<div class="readout ui" aria-live="polite">
 		<div class="eq">
 			<span class="teal">{t(`${nTeal} teal edges`, `${num(nTeal)} یال فیروزه‌ای`)}</span>
-			+ <span class="violet">{t(`${nViolet} crossed edges`, `${num(nViolet)} یال با گذرگاه بنفش`)}</span>
+			+ <span class="violet">{t(`${nViolet} crossed edges`, `${num(nViolet)} یال با مسیر بنفش`)}</span>
 			<span class="nw">= {t('12 edges', '۱۲ یال')}</span>
 		</div>
-		<div class="eq2">
+		<div class="eq2" class:ltr={extra === null}>
 			<!-- two unbreakable halves, so a narrow plate wraps at the arrow -->
 			{#if extra === null}
 				<span class="nw"><TeX tex={`E = (V - 1) + (F - 1)`} /></span>
@@ -170,7 +170,7 @@
 						: 'are'} cut off from the outside, and the violet tree has fallen in two. Tap any edge of the loop to take it away, and both are trees again.
 				{/if}
 			{:else if isFa()}
-				فیروزه‌ای: درختی فراگیر که با ۷ یال به هر ۸ گوشه می‌رسد و طوقه‌ای ندارد. بنفش: گذرگاه‌هایی که یال‌های باقی‌مانده را قطع می‌کنند و ۶ وجه را
+				فیروزه‌ای: درختی فراگیر که با ۷ یال به هر ۸ گوشه می‌رسد و طوقه‌ای ندارد. بنفش: مسیرهایی که از روی یال‌های باقی‌مانده می‌گذرند و ۶ وجه را
 				(بیرون هم یکی از آن‌هاست) با ۵ یال به شکل یک درخت به هم وصل می‌کنند. روی یکی از یال‌های خاکستری بزنید.
 			{:else}
 				Teal: a spanning tree — it reaches all 8 corners, with no loops, using 7 edges. Violet: paths across the edges it leaves out, joining the 6
@@ -290,6 +290,9 @@
 	}
 	.eq2 {
 		color: var(--ink-bright);
+	}
+	.eq2.ltr {
+		direction: ltr;
 	}
 	.teal {
 		color: var(--teal);

@@ -5,6 +5,7 @@ import { solids, counts, angleDefects, edgesOf, normalized, type Polyhedron } fr
 import { cornerOf, unfold } from './corner';
 import { cubeView } from './cube';
 import { network, take } from './removal';
+import { isolateSums } from './names';
 import { addCrossCap, addHandle, chiOf } from './surfaces';
 import { splitEdge, starFace, addDiagonal, meshCounts, isClosedOrientedSurface, bestDiagonal, type PolyMesh } from './mesh';
 import { cavityBox, crestedCube, pictureFrame, tunnelSlab, tunnelWalls, slab } from './tunnels';
@@ -484,5 +485,14 @@ describe('the chart of closed surfaces', () => {
 			expect(chiOf(addCrossCap(s))).toBe(chiOf(s) - 1);
 			expect(addCrossCap(addHandle(s))).toEqual(addHandle(addCrossCap(s)));
 		}
+	});
+});
+
+describe('Persian messages', () => {
+	it('keeps sums of bare numbers in one left-to-right piece, and formulas with letters too', () => {
+		expect(isolateSums('مثلث کم شد: −1 + 2 − 1 = 0، پس V − E + F عوض نشد.')).toBe(
+			'مثلث کم شد: \u2066−1 + 2 − 1 = 0\u2069، پس \u2066V − E + F\u2069 عوض نشد.'
+		);
+		expect(isolateSums('حالا V − E + F = 2 − 1 = 1 است.')).toBe('حالا \u2066V − E + F = 2 − 1 = 1\u2069 است.');
 	});
 });

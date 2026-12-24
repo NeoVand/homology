@@ -12,7 +12,8 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { isolateMath, num, t } from '$lib/i18n';
+	import { num, t } from '$lib/i18n';
+	import { isolateSums } from './names';
 	import { cubeFaces, cubeEdges, removedFace, triangles, removalOrder } from './cauchy';
 	import { cubeView } from './cube';
 	import { network, take } from './removal';
@@ -88,7 +89,7 @@
 		if (m === 'proof') step = 2;
 	}
 
-	const say = (en: string, fa: string) => t(en, isolateMath(fa)).replaceAll('V − E + F', 'V\u00a0−\u00a0E\u00a0+\u00a0F');
+	const say = (en: string, fa: string) => t(en, isolateSums(fa)).replaceAll('V − E + F', 'V\u00a0−\u00a0E\u00a0+\u00a0F');
 	const labels = $derived([
 		t('A cube', 'یک مکعب'),
 		t('Remove one face; stretch the rest flat', 'یک وجه را بردارید و بقیه را پهن کنید'),
@@ -111,7 +112,7 @@
 			if (now.pinched)
 				return say(
 					'Careful! V − E + F is still 1, but two parts now hang together at a single corner. Take away the wrong triangle at that corner, and the network falls apart.',
-					'مواظب باشید! V − E + F هنوز ۱ است، ولی حالا دو بخشِ شبکه فقط از یک گوشه به هم آویزان‌اند. اگر در آن گوشه مثلثِ نادرستی را بردارید، شبکه از هم جدا می‌شود.'
+					'مواظب باشید: V − E + F هنوز ۱ است، ولی حالا دو بخشِ شبکه فقط از یک گوشه به هم آویزان‌اند. اگر در آن گوشه مثلثِ نادرستی را بردارید، شبکه از هم جدا می‌شود.'
 				);
 			if (view.F === 1)
 				return say('One triangle is left, and 3 − 3 + 1 = 1. Your order works too. Try another one!', 'یک مثلث مانده و 3 − 3 + 1 = 1 است. ترتیبِ شما هم جواب داد. یکی دیگر را امتحان کنید!');
