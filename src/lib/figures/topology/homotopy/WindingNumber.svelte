@@ -392,7 +392,7 @@
 		{#if film === 1}
 			<span class="done">
 				{#if isFa()}
-					ترفیع حالا یک سطح شیب‌دارِ راست است، و سایه‌اش طوقهٔ <TeX tex={`\\omega_{${winding}}`} />{winding === 0 ? '، یعنی طوقهٔ ثابت' : ''}.
+					ترفیع حالا سربالاییِ راستی است، و سایه‌اش طوقهٔ <TeX tex={`\\omega_{${winding}}`} />{winding === 0 ? '، یعنی طوقهٔ ثابت' : ''}.
 				{:else}
 					The lift is now a straight ramp, and its shadow is the loop <TeX tex={`\\omega_{${winding}}`} />{winding === 0 ? ', which stays at home' : ''}.
 				{/if}
