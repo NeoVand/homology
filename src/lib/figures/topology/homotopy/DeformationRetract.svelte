@@ -8,6 +8,7 @@
 	import { glass as glassGroup } from './glass';
 	import { SurfaceCurve, surfaceNormal } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
+	import { t as tr } from '$lib/i18n';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
@@ -20,12 +21,12 @@
 	let t = $state(0);
 	let api: { set(m: Mode, t: number): void } | null = null;
 
-	const options: { value: Mode; label: string }[] = [
-		{ value: 'disk', label: 'Disk → point' },
-		{ value: 'annulus', label: 'Annulus → circle' },
-		{ value: 'mobius', label: 'Möbius band → circle' },
-		{ value: 'torus', label: 'Punctured torus → figure eight' }
-	];
+	const options = $derived<{ value: Mode; label: string }[]>([
+		{ value: 'disk', label: tr('Disk onto a point', 'قرص به یک نقطه') },
+		{ value: 'annulus', label: tr('Annulus onto a circle', 'تاج دایره به دایره') },
+		{ value: 'mobius', label: tr('Möbius band onto a circle', 'نوار موبیوس به دایره') },
+		{ value: 'torus', label: tr('Punctured torus onto a figure eight', 'چنبرهٔ سوراخ‌شده به هشتِ لاتین') }
+	]);
 
 	// the flat model used for the inset (shares the torus model's square map)
 	const torusFlat = puncturedTorusModel();
@@ -36,7 +37,7 @@
 		ctx.camera.far = 60;
 		ctx.camera.updateProjectionMatrix();
 		// on narrow canvases pull the camera back so the whole torus stays in frame
-		const unfit = fitCamera(ctx, 1.5, 0.75);
+		const unfit = fitCamera(ctx, 1.62, 0.72);
 		const groups: Record<Mode, InstanceType<typeof THREE.Group>> = {
 			disk: new THREE.Group(),
 			annulus: new THREE.Group(),
@@ -56,7 +57,7 @@
 		groups.disk.add(diskMesh);
 		const diskRim = new DynTube(160, { color: 'teal', closed: true, radius: 0.022 });
 		groups.disk.add(diskRim.group, glowPoint([0, 0, 0], { color: 'gold', size: 0.07 }));
-		labels.disk.push(ctx.label([0, 0.42, 0], tex(String.raw`\text{a point}`), { className: 'gold' }));
+		labels.disk.push(ctx.label([0, -0.5, 0], tr('a point', 'یک نقطه'), { className: 'gold' }));
 
 		// ── annulus → circle
 		const ann = annulusModel();
@@ -72,7 +73,7 @@
 		const annIn = new DynTube(200, { color: 'teal', closed: true, radius: 0.02 });
 		const annOut = new DynTube(200, { color: 'teal', closed: true, radius: 0.02 });
 		groups.annulus.add(annIn.group, annOut.group);
-		labels.annulus.push(ctx.label([0, 0.25, -ann.rc - 0.32], tex('S^1'), { className: 'gold' }));
+		labels.annulus.push(ctx.label([0, 0, 0], tex('S^1'), { className: 'gold' }));
 
 		// ── Möbius band → core circle
 		const mob = mobiusModel();
@@ -87,7 +88,7 @@
 		);
 		const mobEdge = new DynTube(400, { color: 'teal', closed: true, radius: 0.02 });
 		groups.mobius.add(mobEdge.group);
-		labels.mobius.push(ctx.label([0, 0.3, -mob.R - 0.15], tex(String.raw`\text{core circle}`), { className: 'gold' }));
+		labels.mobius.push(ctx.label([0, 0, 0], tr('core circle', 'دایرهٔ مرکزی'), { className: 'gold' }));
 
 		// ── punctured torus → figure eight
 		const tor = puncturedTorusModel();
@@ -95,17 +96,17 @@
 		groups.torus.add(torMesh);
 		const [ou, ov] = tor.offset;
 		groups.torus.add(
-			glowTube(new SurfaceCurve(tor.f, (s) => [s + ou, ov], -0.016), { color: 'gold', closed: true, radius: 0.03, segments: 260 }),
-			glowTube(new SurfaceCurve(tor.f, (s) => [ou, s + ov], -0.016), { color: 'teal', closed: true, radius: 0.03, segments: 160 })
+			glowTube(new SurfaceCurve(tor.f, (s) => [s + ou, ov], -0.016), { color: 'gold', closed: true, radius: 0.034, segments: 160 }),
+			glowTube(new SurfaceCurve(tor.f, (s) => [ou, s + ov], -0.016), { color: 'teal', closed: true, radius: 0.034, segments: 260 })
 		);
 		const rim = new DynTube(320, { color: 'rose', closed: true, radius: 0.02 });
 		groups.torus.add(rim.group);
 		const ptA = new THREE.Vector3();
-		tor.f(0.5 + ou, ((ov % 1) + 1) % 1, ptA);
-		labels.torus.push(ctx.label([ptA.x, ptA.y - 0.3, ptA.z], tex('a'), { className: 'gold' }));
+		tor.f(0.75, ((ov % 1) + 1) % 1, ptA);
+		labels.torus.push(ctx.label([ptA.x, ptA.y + 0.24, ptA.z - 0.1], tex('a'), { className: 'gold' }));
 		const ptB = new THREE.Vector3();
-		tor.f(((ou % 1) + 1) % 1, 0.62, ptB);
-		labels.torus.push(ctx.label([ptB.x - 0.35, ptB.y + 0.1, ptB.z], tex('b'), { className: 'teal' }));
+		tor.f(((ou % 1) + 1) % 1, 0.25, ptB);
+		labels.torus.push(ctx.label([ptB.x, ptB.y - 0.42, ptB.z + 0.1], tex('b'), { className: 'teal' }));
 
 		function fillRing(tube: DynTube, fn: (s: number, target: InstanceType<typeof THREE.Vector3>) => void, lift = 0) {
 			const n = tube.samples;
@@ -122,7 +123,8 @@
 			set(m, tt) {
 				for (const k of Object.keys(groups) as Mode[]) {
 					groups[k].visible = k === m;
-					for (const l of labels[k]) l.show(k === m);
+					// the name of what is left appears once most of the space is out of its way
+					for (const l of labels[k]) l.show(k === m && (m !== 'disk' || tt > 0.6));
 				}
 				if (m === 'disk') {
 					disk.setT(tt);
@@ -132,11 +134,14 @@
 				} else if (m === 'annulus') {
 					ann.setT(tt);
 					annMesh.visible = tt < 0.995;
+					// at the very end only the gold circle is left
+					annIn.visible = annOut.visible = tt < 0.985;
 					fillRing(annIn, (s, p) => ann.point(s, 0, tt, p), 0.006);
 					fillRing(annOut, (s, p) => ann.point(s, 1, tt, p), 0.006);
 				} else if (m === 'mobius') {
 					mob.setT(tt);
 					mobMesh.visible = tt < 0.995;
+					mobEdge.visible = tt < 0.985;
 					fillRing(mobEdge, (s, p) => {
 						const x = s * 2;
 						mob.point(x < 1 ? x : x - 1, x < 1 ? 0 : 1, tt, p);
@@ -144,6 +149,7 @@
 				} else {
 					tor.setT(tt);
 					torMesh.visible = tt < 0.997;
+					rim.visible = tt < 0.985;
 					const n = rim.samples;
 					for (let i = 0; i < n; i++) {
 						const [u, v] = tor.square(i / n, 0, tt);
@@ -190,21 +196,27 @@
 		}
 		return d + 'Z';
 	});
-	const describe: Record<Mode, string> = {
-		disk: 'f_t(x) = (1-t)\\,x',
-		annulus: 'f_t(r,\\theta) = \\bigl((1-t)\\,r + t\\,r_c,\\ \\theta\\bigr)',
-		mobius: '\\text{squeeze each fibre to its midpoint}',
-		torus: '\\text{slide outward from the puncture}'
-	};
+	const ended = $derived(t > 0.985);
+	const describe = $derived(
+		mode === 'disk'
+			? tex('f_t(x) = (1-t)\\,x')
+			: mode === 'annulus'
+				? tex('f_t(r,\\theta) = \\bigl((1-t)\\,r + t\\,r_c,\\ \\theta\\bigr)')
+				: mode === 'mobius'
+					? tr('every crosswise segment is squeezed to its midpoint', 'هر پاره‌خطِ عرضی به نقطهٔ میانی‌اش جمع می‌شود')
+					: ended
+						? tr('the rim of the puncture has become the loop ', 'لبهٔ سوراخ حالا این طوقه است: ') + tex('a\\,b\\,a^{-1}b^{-1}')
+						: tr('every point slides straight away from the puncture', 'هر نقطه راست از سوراخ دور می‌شود')
+	);
 </script>
 
 <div class="wrap">
 	<Scene3D
 		{setup}
 		height={460}
-		camera={{ position: [1.9, 3.5, 5.5], fov: 40 }}
+		camera={{ position: [1.55, 3.05, 4.65], fov: 40 }}
 		controls={{ autoRotate: false }}
-		label="A space sliding continuously onto a subspace: a disk onto its centre, an annulus onto its middle circle, a Möbius band onto its core circle, or a torus with a hole onto a figure eight"
+		label={tr('A space sliding continuously onto a subspace: a disk onto its centre, an annulus onto its middle circle, a Möbius band onto its core circle, or a torus with a hole onto a figure eight', 'فضایی که پیوسته روی زیرفضایی از خودش می‌لغزد: قرص روی مرکزش، تاج دایره روی دایرهٔ میانی‌اش، نوار موبیوس روی دایرهٔ مرکزی‌اش، یا چنبره‌ای با یک سوراخ روی هشتِ لاتین')}
 	>
 		<div class="inset ui" aria-hidden="true">
 			<svg viewBox="0 0 120 124" width="100%" height="100%">
@@ -244,16 +256,16 @@
 					<path d={holePath} fill="#070b15" stroke="#f28db6" stroke-width="1.6" />
 				{/if}
 			</svg>
-			<span class="cap">flat picture</span>
+			<span class="cap">{tr('flat picture', 'تصویر تخت')}</span>
 		</div>
 	</Scene3D>
 	<Controls>
-		<Segmented bind:value={mode} {options} label="Which deformation retraction" />
-		<Timeline bind:value={t} from="t = 0" to="t = 1" label="The deformation retraction" duration={2.8} />
+		<Segmented bind:value={mode} {options} label={tr('Which deformation retraction', 'کدام درون‌بری دگردیسی')} />
+		<Timeline bind:value={t} from="t = 0" to="t = 1" label={tr('The deformation retraction', 'درون‌بری دگردیسی')} duration={2.8} />
 	</Controls>
 	<p class="formula ui">
-		<span class="lbl">at time <em>t</em>:</span>
-		{@html tex(describe[mode])}
+		<span class="lbl">{#if ended}{tr('at time', 'در زمان')}{' '}{@html tex('t = 1')}{:else}{tr('at time', 'در زمان')}{' '}{@html tex('t')}{/if}:</span>
+		{@html describe}
 	</p>
 </div>
 

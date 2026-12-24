@@ -118,15 +118,17 @@ export function mobiusModel(R = 1.6, width = 1.15) {
  * Punctured torus retracting onto the figure eight a ∪ b (the image of the
  * boundary of the gluing square). Work in the square [0,1]² with the puncture
  * at its centre; points slide outward along rays from the puncture until they
- * hit the square's boundary. `offset` rotates the square on the torus so the
- * puncture faces the viewer.
+ * hit the square's boundary. As in Chapter 2.2, a (along the square's bottom,
+ * u) runs round the tube and b (up its side, v) round the hole. `offset` turns
+ * the square on the torus so that the puncture faces the viewer.
  */
-export function puncturedTorusModel(R = 1.5, r = 0.62, offset: [number, number] = [-0.25, -0.25]) {
-	const f: SurfaceFn = torusFn(R, r);
-	// a round hole of (3D) radius ρ near the top of the tube: elliptical in (u, v)
+export function puncturedTorusModel(R = 1.5, r = 0.62, offset: [number, number] = [0.25, -0.25]) {
+	const T: SurfaceFn = torusFn(R, r);
+	const f: SurfaceFn = (u, v, p) => T(v, (((-u) % 1) + 1) % 1, p);
+	// a round hole of (3D) radius ρ on top of the tube: elliptical in (u, v)
 	const rho = 0.32;
-	const ku = rho / (TAU * (R + r * Math.cos(TAU * (0.5 + offset[1]))));
-	const kv = rho / (TAU * r);
+	const ku = rho / (TAU * r);
+	const kv = rho / (TAU * (R + r * Math.cos(TAU * (0.5 + offset[0]))));
 	const square = (a: number, b: number, t: number): [number, number] => {
 		const al = TAU * a;
 		const du = ku * Math.cos(al);
