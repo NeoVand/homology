@@ -136,13 +136,22 @@ Use exactly these words, in chapters, figures and glossary alike:
 | up to isomorphism; renaming | با تقریبِ یک‌ریختی؛ نام‌گذاریِ دوباره |
 | coefficient; field; ring; module | ضریب؛ میدان؛ حلقه؛ مدول |
 | **Linear algebra** | |
-| vector, vector space, subspace | بردار، فضای برداری، زیرفضا |
+| vector, vector space, subspace; scalar | بردار، فضای برداری، زیرفضا؛ اسکالر |
+| linear combination; coordinates; standard basis | ترکیب خطی؛ مختصات؛ پایهٔ استاندارد |
 | matrix, entry, row, column | ماتریس، درایه، سطر، ستون |
 | pivot; row reduction; echelon form | درایهٔ محوری؛ کاهش سطری؛ شکل پلکانی |
+| row operation; free variable; reduced row echelon form | عمل سطری؛ متغیر آزاد؛ شکل پلکانیِ کاهش‌یافته |
+| augmented matrix; particular solution; homogeneous | ماتریس افزوده؛ جواب خصوصی؛ همگن |
+| identity matrix; column space; null space; nullity | ماتریس همانی؛ فضای ستونی؛ فضای پوچ؛ پوچی |
 | Smith normal form | فرم نرمال اسمیت |
 | rank–nullity theorem | قضیهٔ رتبه–پوچی |
 | span; linear independence; dimension | فضای تولیدشده؛ استقلال خطی؛ بُعد |
-| dual space; transpose; functional | فضای دوگان؛ ترانهاده؛ تابعک |
+| dual space; transpose; (linear) functional | فضای دوگان؛ ترانهاده؛ تابعک (خطی) |
+| covector; dual basis; dual map; annihilator | هم‌بردار؛ پایهٔ دوگان؛ نگاشت دوگان؛ پوچ‌ساز |
+| exchange lemma; degrees of freedom | لم تعویض؛ درجه‌های آزادی |
+| shear; Hadamard matrix | کج کردن؛ ماتریس آدامار |
+| certificate (that something is impossible) | گواهی |
+| Lights Out; parity test; quiet pattern; configuration | بازی چراغ‌ها؛ آزمون زوجیت؛ الگوی بی‌اثر؛ آرایش |
 | determinant; eigenvalue, eigenvector | دترمینان؛ ویژه‌مقدار، ویژه‌بردار |
 | orthogonal; inner product; norm | متعامد (عمود)؛ ضرب داخلی؛ نرم |
 | **Sets and logic** | |

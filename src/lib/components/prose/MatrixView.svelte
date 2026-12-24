@@ -137,6 +137,8 @@
 	}
 	/* every rule below that changes a cell keeps the doubled .mv.mv, or this base colour would win */
 	.mv.mv td {
+		/* (the Persian face has a very short minus sign) */
+		font-family: 'Inter Variable', var(--font-ui);
 		min-width: 2.1rem;
 		text-align: center;
 		padding: 0.32rem 0.4rem;
