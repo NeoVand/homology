@@ -356,7 +356,7 @@
 <h3>Graphs</h3>
 <p>
 	A graph has no triangles, so \(\delta_1 = 0\) and every 1-cochain is a cocycle. The last chapter did the rest: \(H^0 = G^{c}\), one value
-	per connected piece, and \(H^1 = C^1/\im\delta_0 \cong G^{E - V + c}\), one free value per edge outside a spanning tree — the loop sums of
+	per connected piece, and \(H^1 = C^1/\im\delta_0 \cong G^{E - V + c}\), one free value per edge outside a spanning forest — the loop sums of
 	the fundamental loops. With \(G = \Z\): \(H^0 \cong \Z^{b_0}\) and \(H^1 \cong \Z^{b_1}\).
 </p>
 <p>
