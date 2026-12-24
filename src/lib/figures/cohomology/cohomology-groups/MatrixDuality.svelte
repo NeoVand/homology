@@ -93,6 +93,7 @@
 				vertexRadius={13}
 				vertexTextSize={13}
 				vertexText={(v) => String(v)}
+				vertexName={(v) => v}
 				vertexFill={(v) => paint(0, v) ?? '#a59f8f'}
 				vertexLabel={(v) => (k === 0 && v === unit ? '1' : null)}
 				edgeColor={(e) => paint(1, e) ?? 'rgba(206,198,176,0.5)'}

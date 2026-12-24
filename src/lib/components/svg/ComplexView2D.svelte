@@ -3,6 +3,7 @@
 	// Indices refer to K.simplices[k] — the same indexing the math engine uses.
 	import type { SimplicialComplex } from '$lib/math/complex';
 	import { tex as renderTeX } from '$lib/katex/render';
+	import { t as say } from '$lib/i18n';
 
 	type Pt = [number, number];
 	type Hit = 'vertex' | 'edge' | 'triangle';
@@ -97,7 +98,7 @@
 			style={c ? `--tc:${c}` : ''}
 			role={isOn('triangle') ? 'button' : undefined}
 			tabindex={isOn('triangle') ? 0 : undefined}
-			aria-label={isOn('triangle') ? `triangle ${t.join('')}` : undefined}
+			aria-label={isOn('triangle') ? say(`triangle ${t.join('')}`, `مثلث ${t.join('')}`) : undefined}
 			onclick={() => isOn('triangle') && onpick?.('triangle', i)}
 			onkeydown={(e) => isOn('triangle') && key(e, 'triangle', i)}
 			onpointerenter={() => isOn('triangle') && setHover('triangle', i)}
@@ -145,7 +146,7 @@
 					class="hit"
 					role="button"
 					tabindex="0"
-					aria-label="edge {e.join('')}"
+					aria-label={say(`edge ${e.join('')}`, `یال ${e.join('')}`)}
 					onclick={() => onpick?.('edge', i)}
 					onkeydown={(ev) => key(ev, 'edge', i)}
 					onpointerenter={() => setHover('edge', i)}
@@ -209,7 +210,7 @@
 				style={c ? `fill:${c}` : ''}
 				role={isOn('vertex') ? 'button' : undefined}
 				tabindex={isOn('vertex') ? 0 : undefined}
-				aria-label={isOn('vertex') ? `vertex ${v}` : undefined}
+				aria-label={isOn('vertex') ? say(`vertex ${v}`, `رأس ${v}`) : undefined}
 				onclick={() => isOn('vertex') && onpick?.('vertex', i)}
 				onkeydown={(ev) => isOn('vertex') && key(ev, 'vertex', i)}
 				onpointerenter={() => isOn('vertex') && setHover('vertex', i)}

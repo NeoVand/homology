@@ -103,6 +103,9 @@ Use exactly these words, in chapters, figures and glossary alike:
 | sign (of a reordering); with signs | علامت (تغییر ترتیب)؛ با علامت |
 | chain complex, chain map, chain homotopy | همبافت زنجیری، نگاشت زنجیری، هموتوپی زنجیری |
 | cochain, cocycle, coboundary | هم‌زنجیر، هم‌دور، هم‌مرز |
+| cochain complex; cohomologous; coface | همبافت هم‌زنجیری؛ کوهمولوگ؛ هم‌وجه |
+| indicator cochain; Kronecker pairing; torsion shift | هم‌زنجیر نشانگر؛ جفت‌سازی کرونکر؛ جابه‌جاییِ تاب |
+| to wiggle (a curve); transversely; Hom(A, B), aloud | پیچ‌وتاب دادن؛ به‌طور عرضی؛ هُمِ A به B |
 | coboundary operator | عملگر هم‌مرزی |
 | homology class; homologous | ردهٔ همولوژی؛ همولوگ |
 | Betti number; torsion | عدد بتی؛ تاب (تابدار، بی‌تاب) |
