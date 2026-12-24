@@ -110,7 +110,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'exterior-derivative',
 		term: 'Exterior derivative',
-		def: 'The operator \\(d\\colon \\Omega^k \\to \\Omega^{k+1}\\) with \\(d(f\\,dx_I) = df\\wedge dx_I\\). In \\(\\R^3\\) it is the gradient, curl and divergence; pictorially it marks where the sheets of a form end.',
+		def: 'The operator \\(d\\colon \\Omega^k \\to \\Omega^{k+1}\\) with \\(d(f\\,dx_I) = df\\wedge dx_I\\), where \\(dx_I\\) is any wedge of basic forms \\(dx_i\\). In \\(\\R^3\\) it is the gradient, curl and divergence; pictorially it marks where the sheets of a form end.',
 		chapter,
 		anchor: 'def-d',
 		see: ['d-squared-zero']
@@ -141,7 +141,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'signed-area',
 		term: 'Signed area',
-		def: 'The area of the parallelogram spanned by \\(\\mathbf u\\) and \\(\\mathbf v\\), with a plus sign if \\(\\mathbf v\\) is counterclockwise from \\(\\mathbf u\\) and a minus sign otherwise: the determinant \\(u_1v_2 - u_2v_1\\).',
+		def: 'The area of the parallelogram spanned by \\(\\mathbf u\\) and \\(\\mathbf v\\), with a plus sign if \\(\\mathbf v\\) is counterclockwise from \\(\\mathbf u\\) and a minus sign if it is clockwise: the determinant \\(u_1v_2 - u_2v_1\\).',
 		chapter,
 		anchor: 'oriented-area'
 	},
