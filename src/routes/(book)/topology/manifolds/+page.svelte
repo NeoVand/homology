@@ -729,13 +729,13 @@
 	</p>
 </Example>
 
-<Figure num="2.4.7" title="Tangent planes" hint="Drag in the tangent plane to turn the velocity · click the surface to move the point · try the microscope">
+<Figure num="2.4.7" title="Tangent planes" hint="Drag the arrow round · click the surface to move p · play the microscope">
 	<TangentPlane />
 	{#snippet caption()}
-		A curve (teal) through a point \(p\) of a sphere or a torus, and its velocity arrow, which always lies in the glassy tangent plane.
-		Turn the direction of the curve and the arrow sweeps out the whole plane; on the sphere the readout checks that each velocity is
-		perpendicular to the radius, and on the torus it writes the velocity as a combination of the two coordinate velocities. The
-		microscope zooms in until the surface and its tangent plane can no longer be told apart.
+		A curve \(\gamma\) (teal) through a point \(p\) of a sphere or a torus, and its velocity arrow, which always lies in the tangent plane: the
+		golden square is a piece of it. Turn the direction of the curve and the arrow sweeps out the whole plane. On the unit sphere the
+		readout checks that each velocity is perpendicular to the radius, and on the torus it writes the velocity as a combination of the two
+		coordinate velocities. The microscope magnifies the surface, not the square, until the two can no longer be told apart.
 	{/snippet}
 </Figure>
 
@@ -776,7 +776,8 @@
 	<PlaneOrientation />
 	{#snippet caption()}
 		The parallelogram is green when the pair \((u, v)\) is positive (turning from \(u\) to \(v\) is anticlockwise) and rose when it is
-		negative. Swapping the two vectors, reversing one of them, or reflecting the whole picture in a line flips the sign of the
+		negative. The letter F is carried from the unit square by the matrix with columns \(u\) and \(v\): a negative pair turns it into its
+		mirror image. Swapping the two vectors, reversing one of them, or reflecting the whole picture in a line flips the sign of the
 		determinant; rotating the pair does not.
 	{/snippet}
 </Figure>
