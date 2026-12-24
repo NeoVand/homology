@@ -14,6 +14,7 @@
 	import { push, support, triBoundary } from './homologous';
 	import { mulberry32 } from '$lib/math/persistence';
 	import { ResetIcon, ShuffleIcon, UndoIcon } from '$lib/icons';
+	import { isFa, isolateMath, num, t } from '$lib/i18n';
 
 	// ── the annulus ────────────────────────────────────────────────────────
 	const A = annulus();
@@ -34,25 +35,25 @@
 	const holePts = T.hole.map((v) => T.L.verts.find((d) => d.v === v)!.p);
 
 	type SpaceId = 'annulus' | 'triangle';
-	const spaces = {
+	const spaces = $derived({
 		annulus: {
 			ex: A,
 			ccw: ccwA,
 			winding: (z: Chain) => annulusWinding(A.K, z),
 			starts: [
-				{ value: 'middle', label: 'Once around', z: middle, tex: '\\gamma' },
-				{ value: 'small', label: 'A small loop', z: smallLoop, tex: '\\sigma' },
-				{ value: 'pair', label: 'Inner − outer', z: addChains(inner, outer, -1), tex: '\\gamma_{\\text{in}} - \\gamma_{\\text{out}}' },
-				{ value: 'twice', label: 'Twice around', z: middle.map((x) => 2 * x), tex: '2\\gamma' }
+				{ value: 'middle', label: t('Once around', 'یک بار دورِ حفره'), z: middle, tex: '\\gamma' },
+				{ value: 'small', label: t('A small loop', 'طوقه‌ای کوچک'), z: smallLoop, tex: '\\sigma' },
+				{ value: 'pair', label: t('Inner − outer', 'درونی منهای بیرونی'), z: addChains(inner, outer, -1), tex: '\\gamma_{\\text{in}} - \\gamma_{\\text{out}}' },
+				{ value: 'twice', label: t('Twice around', 'دو بار دورِ حفره'), z: middle.map((x) => 2 * x), tex: '2\\gamma' }
 			]
 		},
 		triangle: {
 			ex: T,
 			ccw: ccwT,
 			winding: (z: Chain) => windingAround(T.L, z, T.holeCentre),
-			starts: [{ value: 'rim', label: 'The rim', z: rim, tex: '\\rho' }]
+			starts: [{ value: 'rim', label: t('The rim', 'لبه'), z: rim, tex: '\\rho' }]
 		}
-	};
+	});
 
 	let spaceId = $state<SpaceId>('annulus');
 	const sp = $derived(spaces[spaceId]);
@@ -114,120 +115,154 @@
 	const hugged = $derived(spaceId === 'triangle' && z.every((x, i) => x === hug[i]));
 	const badge = $derived(
 		w === 0
-			? { text: 'bounds — the zero class', cls: 'zero' }
+			? { text: t('a boundary: the zero class', 'مرز است: ردهٔ صفر'), cls: 'zero' }
 			: {
-					text: `${Math.abs(w) === 1 ? 'once' : Math.abs(w) === 2 ? 'twice' : Math.abs(w) + ' times'} around the hole${w < 0 ? ', clockwise' : ''}`,
+					text: t(
+						`${Math.abs(w) === 1 ? 'once' : Math.abs(w) === 2 ? 'twice' : Math.abs(w) + ' times'} around the hole${w < 0 ? ', clockwise' : ''}`,
+						`${Math.abs(w) === 1 ? 'یک' : Math.abs(w) === 2 ? 'دو' : num(Math.abs(w))} بار دورِ حفره${w < 0 ? '، ساعتگرد' : ''}`
+					),
 					cls: 'hole'
 				}
 	);
 	const gen = $derived(spaceId === 'annulus' ? '\\gamma' : '\\rho');
 	const classTeX = $derived(w === 0 ? '[z] = 0' : `[z] = ${w === 1 ? '' : w === -1 ? '-' : w}[${gen}]`);
-	const maxC = $derived(Math.max(1, ...c.map((x) => Math.abs(x))));
+	/** how strongly a triangle is shaded: stronger for each time the cycle has crossed it */
+	const shade = (t: number) => Math.min(0.72, 0.1 + 0.17 * Math.abs(c[t]));
+	/** the triangles crossed more than once, where the count is written too */
+	const counted = $derived(sp.ex.L.tris.filter((d) => showC && Math.abs(c[d.t]) > 1));
 </script>
+
+{#snippet counts()}
+	{#each counted as d (d.t)}
+		{@const p = [d.a, d.b, d.c].map((j) => sp.ex.L.verts[j].p)}
+		<text x={(p[0][0] + p[1][0] + p[2][0]) / 3} y={(p[0][1] + p[1][1] + p[2][1]) / 3 + 5} class="times">{Math.abs(c[d.t])}</text>
+	{/each}
+{/snippet}
 
 <div class="hc">
 	<div class="space-pick">
 		<Segmented
 			value={spaceId}
 			options={[
-				{ value: 'annulus', label: 'Annulus' },
-				{ value: 'triangle', label: 'Triangle with a hole' }
+				{ value: 'annulus', label: t('Annulus', 'تاج دایره') },
+				{ value: 'triangle', label: t('Triangle with a hole', 'مثلثی با یک حفره') }
 			]}
 			onchange={(v) => setSpace(v as SpaceId)}
-			label="Which space"
+			label={t('Which space', 'کدام فضا')}
 		/>
 	</div>
 	<div class="pic">
 		{#if spaceId === 'annulus'}
-			<Svg viewBox={A.L.viewBox} maxHeight={470} label="A triangulated annulus around a central hole, with a gold cycle drawn on its edges. Clicking a triangle pushes the cycle across it.">
+			<Svg viewBox={A.L.viewBox} maxHeight={470} label={t('A triangulated annulus around a central hole, with a gold cycle drawn on its edges. Clicking a triangle pushes the cycle across it.', 'تاج دایره‌ای مثلث‌بندی‌شده به دور یک حفره، با دوری طلایی روی یال‌هایش. با زدن روی هر مثلث، دور از روی آن رد می‌شود.')}>
 				<circle cx="0" cy="0" r={A.L.scale * 1.05} class="hole-disk" />
-				<SvgTeX x={0} y={-14} tex={'\\text{hole}'} size={19} color="var(--rose)" w={80} />
+				<SvgTeX x={0} y={-14} tex={`\\text{${t('hole', 'حفره')}}`} size={19} color="var(--rose)" w={80} />
 				<!-- two short lines, so the note can be drawn at a readable size inside the hole -->
-				<SvgTeX x={0} y={10} tex={'\\text{not part}'} size={14} color="var(--ink-dim)" w={100} />
-				<SvgTeX x={0} y={28} tex={'\\text{of } K'} size={14} color="var(--ink-dim)" w={100} />
+				{#if isFa()}
+					<text x="0" y="13" class="note">جزو <tspan class="k">K</tspan></text>
+					<text x="0" y="32" class="note">نیست</text>
+				{:else}
+					<SvgTeX x={0} y={10} tex={'\\text{not part}'} size={14} color="var(--ink-dim)" w={100} />
+					<SvgTeX x={0} y={28} tex={'\\text{of } K'} size={14} color="var(--ink-dim)" w={100} />
+				{/if}
 				<FlatComplex
 					L={A.L}
 					edgeCoef={(e) => z[e]}
 					triFill={(t) => (showC && c[t] ? 'var(--violet)' : null)}
-					triOpacity={(t) => 0.16 + (0.3 * Math.abs(c[t])) / maxC}
+					triOpacity={shade}
 					interactive={['tri']}
 					onpick={pick}
 					{pulseTri}
 					{pulseKey}
 					showLabels={false}
-					ariaName="annulus"
+					ariaName={t('annulus', 'تاج دایره')}
 				/>
+				{@render counts()}
 			</Svg>
 		{:else}
-			<Svg viewBox={T.L.viewBox} maxHeight={470} label="A big triangle cut into sixteen small ones, with one small triangle near the middle missing: the hole. A gold cycle runs around the rim. Clicking a triangle pushes the cycle across it.">
+			<Svg viewBox={T.L.viewBox} maxHeight={470} label={t('A big triangle cut into sixteen small ones, with one small triangle near the middle missing: the hole. A gold cycle runs around the rim. Clicking a triangle pushes the cycle across it.', 'مثلثی بزرگ که به شانزده مثلث کوچک بریده شده و یکی از مثلث‌های نزدیکِ وسطش برداشته شده است: حفره. دوری طلایی لبه را می‌پیماید. با زدن روی هر مثلث، دور از روی آن رد می‌شود.')}>
 				<polygon points={holePts.map((p) => p.join(',')).join(' ')} class="hole-tri" />
 				<FlatComplex
 					L={T.L}
 					edgeCoef={(e) => z[e]}
 					coefColor={hugged ? 'var(--green)' : 'var(--gold-bright)'}
 					triFill={(t) => (showC && c[t] ? 'var(--violet)' : null)}
-					triOpacity={(t) => 0.16 + (0.3 * Math.abs(c[t])) / maxC}
+					triOpacity={shade}
 					interactive={['tri']}
 					onpick={pick}
 					{pulseTri}
 					{pulseKey}
 					showLabels={false}
-					ariaName="holed triangle"
+					ariaName={t('holed triangle', 'مثلثِ حفره‌دار')}
 				/>
+				{@render counts()}
 			</Svg>
 		{/if}
 	</div>
 	<div class="side ui">
 		<div class="badge {badge.cls}">
-			<span class="b-k">class</span>
+			<span class="b-k">{t('class', 'رده')}</span>
 			<span class="b-v"><TeX tex={classTeX} /></span>
 			<span class="b-t">{badge.text}</span>
 		</div>
 		{#if spaceId === 'triangle'}
 			<div class="goal" class:won={hugged}>
-				<span class="b-k">goal</span>
+				<span class="b-k">{t('goal', 'هدف')}</span>
 				{#if hugged}
-					<span class="g-t">Done in {history.length} push{history.length === 1 ? '' : 'es'}. The violet 2-chain is all {area} triangles:</span>
-					<span class="g-m"><TeX tex={'\\rho - \\eta = \\partial(\\text{everything})'} /></span>
+					<span class="g-t"
+						>{t(
+							`Done in ${history.length} push${history.length === 1 ? '' : 'es'}. The violet 2-chain is all ${area} triangles:`,
+							`با ${num(history.length)} حرکت رسیدید. ۲-زنجیرِ بنفش همهٔ ${num(area)} مثلث است:`
+						)}</span
+					>
+					<span class="g-m"><TeX tex={`\\rho - \\eta = \\partial(\\text{${t('everything', 'همه چیز')}})`} /></span>
 				{:else}
-					<span class="g-t">Shrink-wrap the rim onto the hole: a loop of 3 edges. Now {len} edges, after {history.length} push{history.length === 1 ? '' : 'es'}.</span>
+					<span class="g-t"
+						>{t(
+							`Shrink-wrap the rim onto the hole: a loop of 3 edges. Now ${len} edges, after ${history.length} push${history.length === 1 ? '' : 'es'}.`,
+							`لبه را آن‌قدر جمع کنید که چسبِ حفره شود: طوقه‌ای با ۳ یال. اکنون ${num(len)} یال، پس از ${num(history.length)} حرکت.`
+						)}</span
+					>
 				{/if}
 			</div>
 		{/if}
 		<dl class="facts">
 			<div>
-				<dt>start</dt>
+				<dt>{t('start', 'آغاز')}</dt>
 				<dd><TeX tex={`z = ${start.tex}`} /></dd>
 			</div>
 			<div>
-				<dt>now</dt>
+				<dt>{t('now', 'اکنون')}</dt>
 				<dd><TeX tex={area ? `z' = z + \\partial c` : `z' = z`} /></dd>
 			</div>
 			<div>
-				<dt>cycle?</dt>
-				<dd class:ok={closed}>{closed ? '∂z′ = 0 — still a cycle' : 'not a cycle'}</dd>
+				<dt>{t('cycle?', 'دور است؟')}</dt>
+				<dd class:ok={closed}>{closed ? t('∂z′ = 0: still a cycle', isolateMath('∂z′ = 0') + '؛ هنوز دور است') : t('not a cycle', 'دور نیست')}</dd>
 			</div>
 			<div>
-				<dt>size</dt>
-				<dd>{len} edges · c covers {area} triangle{area === 1 ? '' : 's'}</dd>
+				<dt>{t('size', 'اندازه')}</dt>
+				<dd>{t(`${len} edges · c covers ${area} triangle${area === 1 ? '' : 's'}`, `${num(len)} یال · c روی ${num(area)} مثلث`)}</dd>
 			</div>
 		</dl>
 		{#if history.length}
 			<p class="last">
-				Last push added <TeX tex={lastSign > 0 ? '+\\partial t' : '-\\partial t'} /> for the flashing triangle <TeX tex="t" />.
+				{#if isFa()}
+					آخرین حرکت <TeX tex={lastSign > 0 ? '+\\partial t' : '-\\partial t'} /> را اضافه کرد؛ <TeX tex="t" /> مثلثی است که چشمک زد.
+				{:else}
+					Last push added <TeX tex={lastSign > 0 ? '+\\partial t' : '-\\partial t'} /> for the flashing triangle <TeX tex="t" />.
+				{/if}
 			</p>
 		{:else}
-			<p class="last">Click any triangle to push the cycle across it.</p>
+			<p class="last">{t('Click any triangle to push the cycle across it.', 'روی هر مثلثی بزنید تا دور از روی آن رد شود.')}</p>
 		{/if}
 		<div class="row">
-			<Button onclick={undo} disabled={!history.length} icon={UndoIcon}>Undo</Button>
-			<Button onclick={() => reset()} icon={ResetIcon}>Reset</Button>
-			<Button onclick={wiggle} icon={ShuffleIcon}>Six random pushes</Button>
+			<Button onclick={undo} disabled={!history.length} icon={UndoIcon}>{t('Undo', 'یک گام به عقب')}</Button>
+			<Button onclick={() => reset()} icon={ResetIcon}>{t('Reset', 'از نو')}</Button>
+			<Button onclick={wiggle} icon={ShuffleIcon}>{t('Six random pushes', 'شش حرکتِ تصادفی')}</Button>
 		</div>
-		<label class="chk"><input type="checkbox" bind:checked={showC} /> shade the 2-chain <TeX tex="c" /></label>
+		<label class="chk"><input type="checkbox" bind:checked={showC} /> {t('shade the 2-chain', 'سایه زدنِ ۲-زنجیرِ')} <TeX tex="c" /></label>
 		{#if sp.starts.length > 1}
 			<div class="starts">
-				<span class="lbl">start from</span>
+				<span class="lbl">{t('start from', 'شروع از')}</span>
 				<Segmented bind:value={startId} options={sp.starts.map((s) => ({ value: s.value, label: s.label }))} onchange={(v) => reset(v)} />
 			</div>
 		{/if}
@@ -263,6 +298,28 @@
 		stroke: var(--rose);
 		stroke-width: 1.8;
 		stroke-dasharray: 5 4;
+	}
+	.note {
+		font-family: var(--font-ui);
+		font-size: 14px;
+		text-anchor: middle;
+		fill: var(--ink-dim);
+	}
+	.note .k {
+		font-family: KaTeX_Math, serif;
+		font-style: italic;
+		font-size: 17px;
+	}
+	.times {
+		font-family: var(--font-ui);
+		font-weight: 700;
+		font-size: 14px;
+		text-anchor: middle;
+		fill: var(--ink-bright);
+		paint-order: stroke;
+		stroke: rgba(4, 6, 12, 0.6);
+		stroke-width: 2.5px;
+		pointer-events: none;
 	}
 	.side {
 		display: flex;

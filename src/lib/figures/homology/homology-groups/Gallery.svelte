@@ -3,7 +3,7 @@
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import FlatComplex from './FlatComplex.svelte';
-	import { point, twoPoints, hollowTriangle, filledTriangle, hollowTetrahedron, figureEight, torusGrid } from './complexes';
+	import { exampleName, point, twoPoints, hollowTriangle, filledTriangle, hollowTetrahedron, figureEight, torusGrid } from './complexes';
 	import { homology, groupTeX } from '$lib/math/homology';
 	import { paddedViewBox } from './flat';
 
@@ -22,11 +22,11 @@
 	{#each items as { ex, H } (ex.id)}
 		<div class="card">
 			<div class="pic">
-				<Svg viewBox={paddedViewBox(ex.L, 250, 236)} maxHeight={narrow ? 150 : 118} label={ex.name}>
+				<Svg viewBox={paddedViewBox(ex.L, 250, 236)} maxHeight={narrow ? 150 : 118} label={exampleName(ex)}>
 					<FlatComplex L={ex.L} triFill={() => 'var(--blue)'} triOpacity={() => 0.16} labelSize={narrow ? 1.9 : 1.55} />
 				</Svg>
 			</div>
-			<div class="nm ui">{ex.name}</div>
+			<div class="nm ui">{exampleName(ex)}</div>
 			<div class="sp"><TeX tex={ex.space} /></div>
 			{#if showHomology}
 				<div class="hh">
@@ -40,25 +40,25 @@
 </div>
 
 <style>
+	/* four in a row and three below them, in the middle; on a phone two in a row */
 	.gal {
-		display: grid;
-		grid-template-columns: repeat(7, minmax(0, 1fr));
-		gap: 0.6rem;
+		--n: 4;
+		--gap: 0.6rem;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--gap);
 		padding: 1rem 1.1rem 1.1rem;
 	}
-	@media (max-width: 1100px) {
+	@container figure (max-width: 520px) {
 		.gal {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
-	}
-	@media (max-width: 520px) {
-		.gal {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			--n: 2;
 			padding: 0.7rem;
-			gap: 0.6rem;
 		}
 	}
 	.card {
+		flex: 0 0 calc((100% - (var(--n) - 1) * var(--gap)) / var(--n) - 0.01px);
+		min-width: 0;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
