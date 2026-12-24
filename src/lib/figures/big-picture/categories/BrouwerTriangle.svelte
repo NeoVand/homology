@@ -14,7 +14,7 @@
 	const labels = $derived([
 		t('The rim sits inside the disk', 'لبه درونِ قرص می‌نشیند'),
 		isolateMath(t('Suppose a retraction r exists', 'فرض کنید درون‌بریِ r وجود دارد')),
-		isolateMath(t('Then r ∘ i is the identity', 'آن‌گاه r ∘ i نگاشت همانی است')),
+		isolateMath(t('Then r ∘ i is the identity', 'آنگاه r ∘ i نگاشت همانی است')),
 		isolateMath(t('Apply the functor H₁', 'تابعگونِ H₁ را اثر دهید')),
 		t('Follow the generator 1', 'مولدِ ۱ را دنبال کنید'),
 		t('Contradiction: no retraction', 'تناقض: درون‌بری‌ای نیست')

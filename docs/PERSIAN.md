@@ -213,7 +213,7 @@ Use exactly these words, in chapters, figures and glossary alike:
 | reflexive, symmetric, transitive | بازتابی، متقارن، تراگذری (متعدی) |
 | well-defined; the check for it | خوش‌تعریف؛ آزمونِ خوش‌تعریفی |
 | representative; fibre; block, pile | نماینده؛ تار؛ بلوک، دسته |
-| up to …; declare the same | با چشم‌پوشی از …؛ یکی اعلام کردن |
+| up to …; declare the same | با چشم‌پوشی از …، با تقریبِ یک‌ریختی (هموتوپی)؛ یکی اعلام کردن |
 | generated equivalence relation | رابطهٔ هم‌ارزیِ تولیدشده |
 | constant on classes; factors through | ثابت روی رده‌ها؛ از راه … تجزیه می‌شود |
 | collapse (a pile to a point; a subspace A) | فشردن؛ فروکاستن |
@@ -366,12 +366,32 @@ Use exactly these words, in chapters, figures and glossary alike:
 | persistent Betti number; half-open interval | عدد بتیِ پایا؛ بازهٔ نیم‌باز |
 | minimum spanning tree; single linkage | درخت فراگیر کمینه؛ پیوند تکی |
 | grid cell; outlier; cosmic web | سلول شبکه‌ای؛ نقطهٔ پرت؛ شبکهٔ کیهانی |
+| **Sheaves and covers** | |
+| open cover; piece; overlap; refinement | پوشش باز؛ تکه؛ هم‌پوشانی؛ تظریف |
+| nerve theorem; Leray cover; paracompact | قضیهٔ عصب؛ پوشش لوره؛ پیرافشرده |
+| Čech cochain, coboundary; cocycle condition; loop test | هم‌زنجیر چِک، عملگر هم‌مرزی چِک؛ شرط هم‌دوری؛ آزمون طوقه |
+| presheaf, sheaf; section; global section | پیش‌بافه، بافه؛ مقطع؛ مقطع سراسری |
+| restriction map; stalk; germ | نگاشت تحدید؛ ساقه؛ جوانه |
+| locality axiom; gluing axiom | اصل موضعی بودن؛ اصل چسباندن |
+| locally constant; constant sheaf; orientation sheaf | موضعاً ثابت؛ بافهٔ ثابت؛ بافهٔ جهت‌ها |
+| cellular sheaf; sheaf Laplacian; heat equation | بافهٔ سلولی؛ لاپلاسی بافه؛ معادلهٔ گرما |
+| monodromy; branch; sheet; Riemann surface | مونودرومی؛ شاخه؛ برگ؛ رویهٔ ریمانی |
+| sensor; altimeter; offset; arbitrage; rescaling; consensus | حسگر؛ ارتفاع‌سنج؛ اختلاف؛ آربیتراژ؛ تغییر مقیاس؛ اجماع |
 | **Categories** | |
 | category, object, morphism (arrow) | رسته، شیء، ریختار (پیکان) |
-| functor; natural transformation | تابعگون؛ تبدیل طبیعی |
+| source, target; hom-set; identity arrow | مبدأ، مقصد؛ مجموعهٔ ریختارها؛ پیکان همانی |
+| homotopy category; opposite category; small category | رستهٔ هموتوپی؛ رستهٔ مقابل؛ رستهٔ کوچک |
+| poset; antisymmetric | مجموعهٔ مرتب جزئی؛ پادمتقارن |
+| functor; forgetful, free functor; based space | تابعگون؛ تابعگون فراموشکار، آزاد؛ فضای نقطه‌دار |
+| natural transformation; naturality; component | تبدیل طبیعی؛ طبیعی بودن؛ مؤلفه |
+| natural isomorphism; equivalence of categories | یک‌ریختی طبیعی؛ هم‌ارزی رسته‌ها |
+| double dual; evaluation | دوگان دوم؛ مقداریابی |
 | covariant, contravariant | هم‌وردا، پادوردا |
 | universal property; product, coproduct | ویژگی جهانی؛ حاصل‌ضرب، هم‌ضرب |
 | adjoint; limit, colimit | الحاقی؛ حد، هم‌حد |
+| additive, abelian category; zero object | رستهٔ جمعی، آبلی؛ شیء صفر |
+| greatest lower / least upper bound; lcm | بزرگ‌ترین کران پایین / کوچک‌ترین کران بالا؛ ک.م.م |
+| group extension | توسیع گروه |
 
 *Statement* in the logical sense is «گزاره»; where a chapter also uses
 *proposition* for a minor theorem, the callout label tells them apart.
