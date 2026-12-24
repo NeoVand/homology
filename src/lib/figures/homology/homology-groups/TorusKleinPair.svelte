@@ -6,12 +6,13 @@
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	
+	import { isFa, t } from '$lib/i18n';
 	import { surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import { torusGrid, kleinGrid } from './complexes';
 	import { counterclockwise, type Pt } from './flat';
-	import { buildFlat3D, mappedLoop, torusMap, kleinMap, glassUnderlay, type SurfaceMap } from './surface3d';
+	import { buildFlat3D, mappedLoop, torusMap, kleinMap, type SurfaceMap } from './surface3d';
+	import { layeredSheetMesh } from '$lib/figures/topology/gluing/sheet';
 	import type * as THREE from 'three';
 	import { untrack } from 'svelte';
 
@@ -24,12 +25,16 @@
 	const apis: ({ set(l: Lens): void } | null)[] = [null, null];
 
 	function makeSetup(which: 0 | 1) {
-		return function setup({ scene, label, container }: SceneContext) {
+		return function setup({ scene, label, container, camera, beforeRender, invalidate }: SceneContext) {
 			// a phone-width canvas has no room beside the bottle for the long label
 			const narrow = container.clientWidth < 520;
 			const ex = which === 0 ? T : Kb;
 			const map: SurfaceMap = which === 0 ? torusMap(1.45, 0.58) : kleinMap(0.2);
-			scene.add(glassUnderlay(surfaceGeometry(map.fn, 170, 70), { opacity: 0.5, grid: [0, 0], brightness: 0.95 }));
+			// Glass painted from the farthest triangle to the nearest: the Klein bottle has no outside, and its
+			// neck passes through its own wall. Edges and loops are drawn first, so a wall in front tints them.
+			const glass = layeredSheetMesh(surfaceGeometry(map.fn, 150, 60), { opacity: 0.5, grid: [0, 0], brightness: 0.95 });
+			beforeRender(() => glass.arrange(camera));
+			scene.add(glass.group);
 			const cx = buildFlat3D(ex.L, map, { edgeRadius: 0.0085, lift: 0.012, vertexSize: 0.028 });
 			scene.add(cx.group);
 			const row: Pt[] = [0, 1, 2, 3].map((i) => [i, 0]);
@@ -44,7 +49,7 @@
 				p.y += up;
 				return p;
 			};
-			const aAt = which === 0 ? at(1, 0.2).multiplyScalar(1.08) : at(1, -0.28);
+			const aAt = which === 0 ? at(1, -0.06).multiplyScalar(1.13) : at(1, -0.28);
 			const lA = label(aAt, tex('a'), { className: 'gold' });
 			// the long ℤ-lens label hangs off to the right of the bottle, not across it
 			const aLongAt = aAt.clone().add({ x: 0.62, y: -0.05, z: 0 } as THREE.Vector3);
@@ -52,8 +57,8 @@
 			const eps = counterclockwise(ex.L);
 			apis[which] = {
 				set(l) {
-					const all = ex.K.simplices[2].map((_, t) => t);
-					for (const t of all) cx.setTri(t, l === 'Z2' ? 'violet' : null, 0.16);
+					// mod 2 the sum of all triangles is a 2-cycle on both surfaces: the whole glass turns violet
+					glass.setUniform('uW4', l === 'Z2' ? 0.55 : 0);
 					cx.setOrientation(l === 'Z' ? eps : null, 'violet');
 					seam.visible = which === 1 && l === 'Z';
 					loopA.visible = !(which === 1 && l === 'Z');
@@ -63,6 +68,7 @@
 					lA.el.className = 'lbl3d ' + (which === 1 && l === 'Z' ? 'rose' : 'gold');
 					lA.show(true);
 					lB.show(true);
+					invalidate();
 				}
 			};
 			apis[which]!.set(lens);
@@ -93,8 +99,8 @@
 <div class="pair">
 	<div class="scenes">
 		<div class="one">
-			<Scene3D setup={setupTorus} height={330} animate controls={{ autoRotate: true, autoRotateSpeed: 0.5 }} camera={{ position: [0, 3.1, 5.2] }} label="A triangulated torus with loops a and b" />
-			<div class="name ui">Torus <TeX tex="T^2" /> · orientable</div>
+			<Scene3D setup={setupTorus} height={330} animate controls={{ autoRotate: true, autoRotateSpeed: 0.5 }} camera={{ position: [0, 3.1, 5.2] }} label={t('A triangulated torus with loops a and b', 'چنبره‌ای مثلث‌بندی‌شده با طوقه‌های a و b')} />
+			<div class="name ui">{t('Torus', 'چنبره')} <TeX tex="T^2" /> · {t('orientable', 'جهت‌پذیر')}</div>
 		</div>
 		<div class="one">
 			<Scene3D
@@ -103,9 +109,12 @@
 				animate
 				controls={{ autoRotate: true, autoRotateSpeed: 0.5 }}
 				camera={{ position: [-0.17, 0.8, 6.6], target: [-0.17, 0, 0] }}
-				label="A triangulated Klein bottle, immersed in space with a self-intersection, with loops a and b"
+				label={t(
+					'A triangulated Klein bottle, immersed in space with a self-intersection, with loops a and b',
+					'بطری کلاینی مثلث‌بندی‌شده که در فضا غوطه‌ور شده است و خودش را قطع می‌کند، با طوقه‌های a و b'
+				)}
 			/>
-			<div class="name ui">Klein bottle <TeX tex="K" /> · non-orientable</div>
+			<div class="name ui">{t('Klein bottle', 'بطری کلاین')} <TeX tex="K" /> · {t('non-orientable', 'جهت‌ناپذیر')}</div>
 		</div>
 	</div>
 	<div class="bottom ui">
@@ -113,10 +122,10 @@
 			<Segmented
 				bind:value={lens}
 				options={[
-					{ value: 'Z2', label: 'coefficients ℤ/2' },
-					{ value: 'Z', label: 'coefficients ℤ' }
+					{ value: 'Z2', label: t('coefficients ℤ/2', 'ضرایب \u2066ℤ/2\u2069') },
+					{ value: 'Z', label: t('coefficients ℤ', 'ضرایب ℤ') }
 				]}
-				label="Coefficients"
+				label={t('Coefficients', 'ضرایب')}
 			/>
 		{/if}
 		<table class="ht">
@@ -135,9 +144,13 @@
 		</table>
 		<div class="verdict" class:same={lens === 'Z2'}>
 			{#if lens === 'Z2'}
-				Same numbers: <TeX tex="1,\ 2,\ 1" /> for both.
+				{#if isFa()}
+					عددها برای هر دو یکی است: <TeX tex="1,\ 2,\ 1" />.
+				{:else}
+					Same numbers: <TeX tex="1,\ 2,\ 1" /> for both.
+				{/if}
 			{:else}
-				Different groups: the Klein bottle has torsion.
+				{t('Different groups: the Klein bottle has torsion.', 'گروه‌ها فرق دارند: بطری کلاین تاب دارد.')}
 			{/if}
 		</div>
 	</div>
@@ -167,7 +180,7 @@
 	}
 	.name {
 		position: absolute;
-		left: 0.9rem;
+		inset-inline-start: 0.9rem;
 		top: 0.7rem;
 		font-size: 0.72rem;
 		letter-spacing: 0.12em;
