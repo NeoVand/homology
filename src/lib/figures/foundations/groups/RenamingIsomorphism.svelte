@@ -5,6 +5,7 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Svg from '$lib/components/svg/Svg.svelte';
+	import { t, num, isFa } from '$lib/i18n';
 	import { residueColor } from './zn';
 	import { fourGroups, renamings, compare, type FourGroup } from './renaming';
 
@@ -24,10 +25,10 @@
 		<Segmented
 			bind:value={kind}
 			options={[
-				{ value: 'square', label: 'Rotations of a square' },
-				{ value: 'rect', label: 'Symmetries of a rectangle' }
+				{ value: 'square', label: t('Rotations of a square', 'چرخش‌های مربع') },
+				{ value: 'rect', label: t('Symmetries of a rectangle', 'تقارن‌های مستطیل') }
 			]}
-			label="Which group"
+			label={t('Which group', 'کدام گروه')}
 			onchange={() => (ri = 0)}
 		/>
 	</div>
@@ -35,7 +36,9 @@
 	<div class="panes">
 		<div class="pane">
 			<div class="shape">
-				<Svg viewBox="-80 -62 160 124" maxHeight={120} label={kind === 'square' ? 'A square with a quarter-turn arrow' : 'A rectangle with its two mirror axes and a half-turn arrow'}>
+				<Svg viewBox="-80 -62 160 124" maxHeight={120} label={kind === 'square'
+					? t('A square with a quarter-turn arrow', 'مربعی با پیکانِ یک ربع‌دور')
+					: t('A rectangle with its two mirror axes and a half-turn arrow', 'مستطیلی با دو محور آینه و پیکانِ یک نیم‌دور')}>
 					{#if kind === 'square'}
 						<rect x="-40" y="-40" width="80" height="80" rx="3" fill="rgba(164,147,255,0.18)" stroke="#b9b0ff" stroke-width="1.8" />
 						<circle cx="-40" cy="-40" r="5" fill="#f2d08f" />
@@ -53,7 +56,7 @@
 					{/if}
 				</Svg>
 			</div>
-			<div class="cap ui">Its own table (names)</div>
+			<div class="cap ui">{t('Its own table (names)', 'جدول خودش (با نام‌ها)')}</div>
 			<div class="grid">
 				<div class="h"><TeX tex={'\\circ'} /></div>
 				{#each G.names as nm, j (j)}<div class="h"><TeX tex={nm} /></div>{/each}
@@ -68,7 +71,7 @@
 		</div>
 
 		<div class="arrow ui" aria-hidden="true">
-			<span>rename</span>
+			<span>{t('rename', 'نام‌گذاری دوباره')}</span>
 			<svg viewBox="0 0 60 20" width="60" height="20"><path d="M2 10 H 52" stroke="#d8b26e" stroke-width="1.5" /><path d="M48 5 L 56 10 L 48 15" fill="none" stroke="#d8b26e" stroke-width="1.5" /></svg>
 		</div>
 
@@ -78,8 +81,8 @@
 					<span class="mp"><TeX tex={`${nm} \\mapsto ${name[el]}`} /></span>
 				{/each}
 			</div>
-			<button class="next ui" onclick={() => (ri = (ri + 1) % 6)}>Try another renaming ({ri + 1}/6)</button>
-			<div class="cap ui">After renaming, compared with <TeX tex={'\\mathbb{Z}/4'} /></div>
+			<button class="next ui" onclick={() => (ri = (ri + 1) % 6)}>{t(`Try another renaming (${ri + 1}/6)`, `یک نام‌گذاریِ دیگر (${num(ri + 1)} از ۶)`)}</button>
+			<div class="cap ui">{t('After renaming, compared with', 'پس از نام‌گذاری دوباره، در مقایسه با')} <TeX tex={'\\mathbb{Z}/4'} /></div>
 			<div class="grid">
 				<div class="h"><TeX tex={'+'} /></div>
 				{#each [0, 1, 2, 3] as q (q)}<div class="h">{q}</div>{/each}
@@ -97,7 +100,19 @@
 	</div>
 
 	<div class="verdict ui" class:iso>
-		{#if iso}
+		{#if isFa()}
+			{#if iso}
+				هر ۱۶ خانه با <TeX tex={'\\mathbb{Z}/4'} /> یکی است: این نام‌گذاری یک <b>یک‌ریختی</b> است.
+			{:else}
+				{num(matches)} خانه از ۱۶ تا یکی است.
+				{#if kind === 'rect'}
+					هیچ نام‌گذاری‌ای جواب نمی‌دهد: هر تقارن مستطیل را که دو بار انجام دهیم <TeX tex={'e'} /> می‌شود، ولی در
+					<TeX tex={'\\mathbb{Z}/4'} /> داریم <span class="nw"><TeX tex={'1 + 1 = 2 \\neq 0'} />.</span>
+				{:else}
+					این یکی نشد؛ یک نام‌گذاریِ دیگر را امتحان کنید.
+				{/if}
+			{/if}
+		{:else if iso}
 			All 16 entries agree with <span class="nw"><TeX tex={'\\mathbb{Z}/4'} />:</span> this renaming is an <b>isomorphism</b>.
 		{:else}
 			{matches} of 16 entries agree.
@@ -136,10 +151,6 @@
 		.panes {
 			grid-template-columns: minmax(0, 1fr);
 		}
-		.arrow {
-			transform: rotate(90deg);
-			justify-self: center;
-		}
 	}
 	.pane {
 		display: flex;
@@ -172,10 +183,27 @@
 		color: var(--gold);
 		padding-bottom: 4.5rem;
 	}
+	/* the second table is on the left in Persian */
+	:global([dir='rtl']) .arrow svg {
+		transform: scaleX(-1);
+	}
+	/* on a phone the second table is below the first */
 	@media (max-width: 680px) {
 		.arrow {
+			flex-direction: row;
+			justify-content: center;
+			gap: 0.2rem;
 			padding: 0;
+			height: 3.6rem;
 		}
+		.arrow svg,
+		:global([dir='rtl']) .arrow svg {
+			transform: rotate(90deg);
+		}
+	}
+	.grid,
+	.mapping {
+		direction: ltr;
 	}
 	.grid {
 		display: grid;

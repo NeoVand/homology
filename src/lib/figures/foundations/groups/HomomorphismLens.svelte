@@ -5,7 +5,8 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import Stepper from '$lib/components/ui/Stepper.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
-	import { homImages, homKernel, homImage, mod, setTeX } from './zn';
+	import { t, isFa } from '$lib/i18n';
+	import { homImages, homKernel, homImage, ltr, mod, setTeX } from './zn';
 
 	let m = $state(6);
 	let n = $state(6);
@@ -44,7 +45,7 @@
 </script>
 
 <div class="lens" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 {W} 268" maxHeight={330} label="Arrows from the elements of Z/m to their images in Z/n">
+	<Svg viewBox="0 0 {W} 268" maxHeight={330} label={t('Arrows from the elements of Z/m to their images in Z/n', 'پیکان‌هایی از عضوهای Z/m به نگارهٔ آن‌ها در Z/n')}>
 		<text x={xName} y={yTop + 5} text-anchor="end" class="rowlbl">ℤ/{m}</text>
 		<text x={xName} y={yBot + 5} text-anchor="end" class="rowlbl">ℤ/{n}</text>
 		{#each Array.from({ length: m }, (_, x) => x) as x (x)}
@@ -68,7 +69,7 @@
 				class="pt"
 				role="button"
 				tabindex="0"
-				aria-label="element {x}, sent to {phi(x)}"
+				aria-label={t(`element ${x}, sent to ${phi(x)}`, `عضو ${x} که به ${phi(x)} می‌رود`)}
 				onpointerenter={(e) => e.pointerType === 'mouse' && (hover = x)}
 				onpointerleave={(e) => e.pointerType === 'mouse' && (hover = null)}
 				onfocus={() => (hover = x)}
@@ -115,33 +116,47 @@
 			<span class="teal"><TeX tex={`\\im\\varphi = ${setTeX(img)}`} /></span>
 		</div>
 		<div class="facts">
-			<span class:yes={ker.length === 1}>{ker.length === 1 ? 'injective (kernel is just 0)' : 'not injective (kernel is bigger than 0)'}</span>
-			<span class:yes={img.length === n}>{img.length === n ? 'surjective' : 'not surjective'}</span>
+			<span class:yes={ker.length === 1}>{ker.length === 1
+					? t('injective (the kernel is just 0)', 'یک‌به‌یک (هسته فقط ۰ است)')
+					: t('not injective (the kernel is more than just 0)', 'یک‌به‌یک نیست (هسته چیزی جز ۰ هم دارد)')}</span>
+			<span class:yes={img.length === n}>{img.length === n ? t('surjective', 'پوشا') : t('not surjective', 'پوشا نیست')}</span>
 			<span class="count"><TeX tex={`|\\ker\\varphi| \\cdot |\\im\\varphi| = ${ker.length} \\cdot ${img.length} = ${m}`} /></span>
 		</div>
 		<div class="hov">
 			{#if hover !== null}
-				Everything that lands where <TeX tex={String(hover)} /> lands: <TeX tex={sibTeX} />
+				{#if isFa()}
+					هرچه به همان جایی می‌رود که <TeX tex={String(hover)} /> می‌رود: <TeX tex={sibTeX} />
+				{:else}
+					Everything that lands where <TeX tex={String(hover)} /> lands: <TeX tex={sibTeX} />
+				{/if}
 			{:else}
-				Hover or tap a top dot to see which elements share its image.
+				{t('Hover over a top dot, or tap it, to see which elements share its image.', 'نشانگر را روی یک نقطهٔ بالایی ببرید یا آن را بزنید تا ببینید کدام عضوها نگارهٔ یکسانی با آن دارند.')}
 			{/if}
 		</div>
 	</div>
 </div>
 <Controls>
-	<Stepper bind:value={m} min={2} max={12} label="m (domain ℤ/m)" />
-	<Stepper bind:value={n} min={2} max={12} label="n (target ℤ/n)" />
+	<Stepper bind:value={m} min={2} max={12} label="m">
+		{#snippet labelSnippet()}<TeX tex="m" /> ({t('domain', 'دامنه')} <TeX tex={'\\mathbb{Z}/m'} />){/snippet}
+	</Stepper>
+	<Stepper bind:value={n} min={2} max={12} label="n">
+		{#snippet labelSnippet()}<TeX tex="n" /> ({t('target', 'مقصد')} <TeX tex={'\\mathbb{Z}/n'} />){/snippet}
+	</Stepper>
 	<div class="ks ui">
-		<span class="kl">choose <TeX tex={'\\varphi(1)'} />:</span>
-		{#each Array.from({ length: n }, (_, y) => y) as y (y)}
-			<button
-				class="kb"
-				class:on={y === k}
-				disabled={!valid.includes(y)}
-				onclick={() => (k = y)}
-				title={valid.includes(y) ? `φ(1) = ${y}` : `not allowed: ${m}·${y} is not 0 in ℤ/${n}`}>{y}</button
-			>
-		{/each}
+		<span class="kl">{t('choose', 'انتخابِ')} <TeX tex={'\\varphi(1)'} />:</span>
+		<div class="kbs">
+			{#each Array.from({ length: n }, (_, y) => y) as y (y)}
+				<button
+					class="kb"
+					class:on={y === k}
+					disabled={!valid.includes(y)}
+					onclick={() => (k = y)}
+					title={valid.includes(y)
+						? `φ(1) = ${y}`
+						: t(`not allowed: ${m}·${y} is not 0 in ℤ/${n}`, `مجاز نیست: ${ltr(`${m}·${y}`)} در ${ltr(`ℤ/${n}`)} صفر نمی‌شود`)}>{y}</button
+				>
+			{/each}
+		</div>
 	</div>
 </Controls>
 
@@ -225,6 +240,22 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.3rem;
+	}
+	/* the choices 0, 1, 2, … in the order of the dots above */
+	.kbs {
+		direction: ltr;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem;
+	}
+	@container figure (max-width: 30rem) {
+		.ks {
+			flex-wrap: nowrap;
+			align-items: baseline;
+		}
+		.kl {
+			flex: none;
+		}
 	}
 	.kl {
 		font-size: 0.76rem;

@@ -94,3 +94,8 @@ export function fmtInt(x: number): string {
 export function setTeX(xs: number[]): string {
 	return '\\{' + xs.join(', ') + '\\}';
 }
+
+/** Keep a typed number such as −3 left to right, so that its sign stays in front of it in Persian text. */
+export function ltr(s: string): string {
+	return `\u2066${s}\u2069`;
+}

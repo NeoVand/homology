@@ -10,7 +10,8 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import type * as THREE_NS from 'three';
-	import { mod, fmtInt } from './zn';
+	import { t } from '$lib/i18n';
+	import { mod, fmtInt, ltr } from './zn';
 	import { FnCurve } from './fncurve';
 
 	let n = $state(4);
@@ -82,7 +83,7 @@
 				group.add(glowPoint(pos(m), { color, size, halo: kernel ? 10 : fibre ? 8 : 5 }));
 				if (kernel || fibre) {
 					const bead = pos(m);
-					const handle = label(bead.clone(), fmtInt(m), { className: `${kernel ? 'gold' : 'teal'} small` });
+					const handle = label(bead.clone(), ltr(fmtInt(m)), { className: `${kernel ? 'gold' : 'teal'} small` });
 					labels.push(handle);
 					// what the label must keep clear of: the coil near the bead and its column
 					const near: THREE_NS.Vector3[] = [];
@@ -235,7 +236,10 @@
 	height={500}
 	controls={{ autoRotate: true, autoRotateSpeed: 0.45 }}
 	camera={{ position: eye(SIDE.polar, SIDE.azimuth), target: TARGET, fov: FOV }}
-	label="The integers placed on a helix with n integers per turn; below it a dial with n positions. The multiples of n line up above position 0."
+	label={t(
+		'The integers placed on a helix with n integers per turn; below it a dial with n positions. The multiples of n line up above position 0.',
+		'عددهای صحیح روی یک مارپیچ با n عدد در هر دور؛ زیرِ آن صفحهٔ ساعتی با n جایگاه. مضرب‌های n درست بالای جایگاه ۰ روی هم می‌افتند.'
+	)}
 >
 	<div class="map" class:hide={above} aria-hidden="true">
 		<TeX tex={'\\mathbb{Z}'} />
@@ -252,13 +256,13 @@
 	{/if}
 </div>
 <Controls>
-	<Stepper bind:value={n} min={2} max={8} label="n, integers per turn">
-		{#snippet labelSnippet()}<TeX tex="n" /> <span class="long">(integers per turn)</span>{/snippet}
+	<Stepper bind:value={n} min={2} max={8} label={t('n, integers per turn', 'n، تعداد عددها در هر دور')}>
+		{#snippet labelSnippet()}<TeX tex="n" /> <span class="long">{t('(integers per turn)', '(تعداد عددها در هر دور)')}</span>{/snippet}
 	</Stepper>
-	<Stepper bind:value={a} min={0} max={n - 1} label="highlight what lands on a">
-		{#snippet labelSnippet()}<span class="long">highlight what lands on</span> <TeX tex="a" />{/snippet}
+	<Stepper bind:value={a} min={0} max={n - 1} label={t('highlight what lands on a', 'روشن کردن آنچه روی a می‌افتد')}>
+		{#snippet labelSnippet()}<span class="long">{t('highlight what lands on', 'روشن کردن هرچه می‌افتد روی')}</span> <TeX tex="a" />{/snippet}
 	</Stepper>
-	<Button onclick={() => api?.look(!above)}>{above ? 'Back to the side' : 'Look straight down'}</Button>
+	<Button onclick={() => api?.look(!above)}>{above ? t('Back to the side', 'برگشت به نمای پهلو') : t('Look straight down', 'نگاه از بالا')}</Button>
 </Controls>
 
 <style>

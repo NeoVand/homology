@@ -6,7 +6,8 @@
 	import Stepper from '$lib/components/ui/Stepper.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
-	import { cycleOf, gcd, divisors, generators, mod } from './zn';
+	import { t, num, isFa } from '$lib/i18n';
+	import { cycleOf, gcd, divisors, generators } from './zn';
 
 	let n = $state(12);
 	let k = $state(5);
@@ -52,7 +53,7 @@
 
 <div class="gen">
 	<div class="ringbox">
-		<Svg viewBox="-150 -150 300 300" maxHeight={360} label="The elements of Z/n on a circle, with the walk 0, k, 2k, … drawn as a star polygon">
+		<Svg viewBox="-150 -150 300 300" maxHeight={360} label={t('The elements of Z/n on a circle, with the walk 0, k, 2k, … drawn as a star polygon', 'عضوهای Z/n روی یک دایره، و پیمایش ۰، k، ۲k، … که به شکل یک ستاره کشیده شده است')}>
 			<defs>
 				<radialGradient id="ge-bg" cx="50%" cy="50%" r="50%">
 					<stop offset="0" stop-color="#2b2a66" stop-opacity="0.45" />
@@ -85,7 +86,7 @@
 					class="dot"
 					role="button"
 					tabindex="0"
-					aria-label="choose k = {j}"
+					aria-label={t(`choose k = ${j}`, `انتخاب k = ${j}`)}
 					onclick={() => (k = j)}
 					onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (k = j)}
 				/>
@@ -97,33 +98,39 @@
 	<div class="info ui">
 		<div class="line big"><TeX tex={`\\langle ${k} \\rangle = ${listTeX}`} /></div>
 		<div class="line">
-			The order of <TeX tex={String(k)} /> is the number of dots visited:
+			{t('The order of', 'مرتبهٔ')} <TeX tex={String(k)} /> {t('is the number of dots visited:', 'یعنی تعداد نقطه‌هایی که به آن‌ها سر زده‌ایم:')}
 			<div class="formula">
 				<TeX tex={`\\operatorname{order}(${k}) = \\dfrac{${n}}{\\gcd(${n}, ${k})} = \\dfrac{${n}}{${g}} = ${ord}`} />
 			</div>
 		</div>
 		<div class="line verdict" class:yes={ord === n}>
 			{#if ord === n}
-				<TeX tex={String(k)} /> generates all of <TeX tex={`\\mathbb{Z}/${n}`} />.
+				<TeX tex={String(k)} /> {t('generates all of', 'همهٔ')} <TeX tex={`\\mathbb{Z}/${n}`} />{t('.', ' را تولید می‌کند.')}
 			{:else if k === 0}
-				<TeX tex={'0'} /> generates only the trivial subgroup <TeX tex={'\\{0\\}'} />.
+				<TeX tex={'0'} /> {t('generates only the trivial subgroup', 'فقط زیرگروه بدیهیِ')} <TeX tex={'\\{0\\}'} />{t('.', ' را تولید می‌کند.')}
 			{:else}
-				<TeX tex={String(k)} /> generates a subgroup with only {ord} of the {n} elements.
+				<TeX tex={String(k)} />
+				{t(`generates a subgroup with only ${ord} of the ${n} elements.`, `زیرگروهی تولید می‌کند که از ${num(n)} عضو فقط ${num(ord)} تا را دارد.`)}
 			{/if}
 		</div>
 		<div class="subs">
-			<span class="slabel">All subgroups of <TeX tex={`\\mathbb{Z}/${n}`} />:</span>
+			<span class="slabel">{t('All subgroups of', 'همهٔ زیرگروه‌های')} <TeX tex={`\\mathbb{Z}/${n}`} />:</span>
 			{#each subs as s (s.d)}
-				<button class="sub" class:on={walk.length === s.size} onclick={() => (k = s.d)} title="{s.size} {s.size === 1 ? 'element' : 'elements'}">
+				<button class="sub" class:on={walk.length === s.size} onclick={() => (k = s.d)} title={t(`${s.size} ${s.size === 1 ? 'element' : 'elements'}`, `${num(s.size)} عضو`)}>
 					<TeX tex={`\\langle ${s.d} \\rangle`} /><span class="sz">{s.size}</span>
 				</button>
 			{/each}
 		</div>
-		<div><Toggle bind:checked={showGens} label="show all generators" /></div>
+		<div><Toggle bind:checked={showGens} label={t('show all generators', 'نمایش همهٔ مولدها')} /></div>
 		{#if showGens}
 			<div class="line gl">
-				Generators (teal rings): <TeX tex={'\\{' + [...gens].join(', ') + '\\}'} /> — exactly the
-				<TeX tex={'k'} /> with <TeX tex={`\\gcd(k, ${n}) = 1`} />.
+				{#if isFa()}
+					مولدها (حلقه‌های فیروزه‌ای): <TeX tex={'\\{' + [...gens].join(', ') + '\\}'} />، یعنی درست همان مقدارهای
+					<TeX tex={'k'} /> که برایشان <TeX tex={`\\gcd(k, ${n}) = 1`} />.
+				{:else}
+					Generators (teal rings): <TeX tex={'\\{' + [...gens].join(', ') + '\\}'} /> — exactly the
+					<TeX tex={'k'} /> with <TeX tex={`\\gcd(k, ${n}) = 1`} />.
+				{/if}
 			</div>
 		{/if}
 	</div>

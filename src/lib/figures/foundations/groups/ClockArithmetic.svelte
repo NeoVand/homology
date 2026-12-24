@@ -10,6 +10,7 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { PlayIcon } from '$lib/icons';
+	import { t, isFa } from '$lib/i18n';
 	import { mod, residueColor } from './zn';
 
 	let n = $state(12);
@@ -66,7 +67,7 @@
 
 <div class="clock-fig" bind:clientWidth={width}>
 	<div class="clockbox">
-		<Svg viewBox="-150 -150 300 300" maxHeight={340} label="A clock face with n positions showing the addition a + b in ℤ/n">
+		<Svg viewBox="-150 -150 300 300" maxHeight={340} label={t('A clock face with n positions showing the addition a + b in ℤ/n', 'صفحهٔ ساعتی با n جایگاه که جمع a + b را در ℤ/n نشان می‌دهد')}>
 			<defs>
 				<radialGradient id="ca-face" cx="50%" cy="45%" r="55%">
 					<stop offset="0" stop-color="#1d2750" stop-opacity="0.85" />
@@ -130,15 +131,18 @@
 		</Svg>
 		<div class="readout ui">
 			{#if wrapped}
-				<TeX tex={`${a} + ${b} = ${sum} = ${n} + ${res}`} />, so in <TeX tex={`\\mathbb{Z}/${n}`} />:
+				<TeX tex={`${a} + ${b} = ${sum} = ${n} + ${res}`} />{t(', so in', '، پس در')} <TeX tex={`\\mathbb{Z}/${n}`} />:
 				<span class="big"><TeX tex={`${a} + ${b} = ${res}`} /></span>
 			{:else}
 				<span class="big"><TeX tex={`${a} + ${b} = ${res}`} /></span>
-				<span class="dim">(no wrap needed)</span>
+				<span class="dim">{t('(no wrap needed)', '(از ۰ رد نمی‌شویم)')}</span>
 			{/if}
 			<div class="inv">
 				{#if a === 0}
-					<TeX tex={'0'} /> is its own inverse: <TeX tex={'0 + 0 = 0'} />.
+					<TeX tex={'0'} /> {t('is its own inverse:', 'وارونِ خودش است:')} <TeX tex={'0 + 0 = 0'} />.
+				{:else if isFa()}
+					وارونِ <TeX tex={String(a)} />: <TeX tex={`-${a} = ${mod(-a, n)}`} />، چون روی این ساعت
+					<TeX tex={`${a} + ${mod(-a, n)} = ${n} = 0`} />.
 				{:else}
 					Inverse of <TeX tex={String(a)} />: <TeX tex={`-${a} = ${mod(-a, n)}`} />, because
 					<TeX tex={`${a} + ${mod(-a, n)} = ${n} = 0`} /> on this clock.
@@ -148,7 +152,9 @@
 	</div>
 
 	<div class="tablebox">
-		<div class="cap ui">Addition table of <TeX tex={`\\mathbb{Z}/${n}`} /> — tap a cell</div>
+		<div class="cap ui">
+			{t('Addition table of', 'جدول جمع')} <TeX tex={`\\mathbb{Z}/${n}`} />{t(' — tap a cell', '؛ روی یک خانه بزنید')}
+		</div>
 		<div class="grid" style="--n:{n + 1}">
 			<div class="h plus"><TeX tex={'+'} /></div>
 			{#each Array.from({ length: n }, (_, k) => k) as j (j)}
@@ -167,7 +173,7 @@
 							a = i;
 							b = j;
 						}}
-						aria-label="{i} plus {j} is {v}">{v}</button
+						aria-label={t(`${i} plus ${j} is ${v}`, `${i} به‌اضافهٔ ${j} می‌شود ${v}`)}>{v}</button
 					>
 				{/each}
 			{/each}
@@ -175,8 +181,8 @@
 	</div>
 </div>
 <Controls>
-	<Stepper bind:value={n} min={2} max={12} label="clock size n">
-		{#snippet labelSnippet()}<span class="long">clock size&nbsp;</span><TeX tex="n" />{/snippet}
+	<Stepper bind:value={n} min={2} max={12} label={t('clock size n', 'اندازهٔ ساعت، n')}>
+		{#snippet labelSnippet()}<span class="long">{t('clock size', 'اندازهٔ ساعت')}&nbsp;</span><TeX tex="n" />{/snippet}
 	</Stepper>
 	<Stepper bind:value={a} min={0} max={n - 1} label="a">
 		{#snippet labelSnippet()}<TeX tex="a" />{/snippet}
@@ -184,8 +190,8 @@
 	<Stepper bind:value={b} min={0} max={n - 1} label="b">
 		{#snippet labelSnippet()}<TeX tex="b" />{/snippet}
 	</Stepper>
-	<Toggle bind:checked={showInv} label={width < 480 ? 'inverses' : 'show inverses'} />
-	<Button icon={PlayIcon} onclick={play} title="Replay the walk"><span class="long">Replay</span></Button>
+	<Toggle bind:checked={showInv} label={width < 480 ? t('inverses', 'وارون‌ها') : t('show inverses', 'نمایش وارون‌ها')} />
+	<Button icon={PlayIcon} onclick={play} title={t('Replay the walk', 'پخش دوبارهٔ پیمایش')}><span class="long">{t('Replay', 'پخش دوباره')}</span></Button>
 </Controls>
 
 <style>
@@ -255,6 +261,7 @@
 		margin-bottom: 0.45rem;
 	}
 	.grid {
+		direction: ltr;
 		display: grid;
 		grid-template-columns: repeat(var(--n), minmax(0, 1fr));
 		gap: 2px;

@@ -3,15 +3,13 @@
 
 export type FourGroup = 'square' | 'rect';
 
-export const fourGroups: Record<FourGroup, { names: string[]; words: string[]; table: number[][] }> = {
+export const fourGroups: Record<FourGroup, { names: string[]; table: number[][] }> = {
 	square: {
 		names: ['e', '\\rho', '\\rho^2', '\\rho^3'],
-		words: ['do nothing', 'quarter turn', 'half turn', 'three-quarter turn'],
 		table: [0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => (i + j) % 4))
 	},
 	rect: {
 		names: ['e', 'h', 'v', 't'],
-		words: ['do nothing', 'flip top↔bottom', 'flip left↔right', 'half turn'],
 		// e, h, v, t: each squares to e; any two different non-identity ones give the third
 		table: [
 			[0, 1, 2, 3],

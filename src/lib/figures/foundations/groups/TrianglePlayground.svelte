@@ -7,6 +7,7 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { ResetIcon } from '$lib/icons';
+	import { t, num, isFa } from '$lib/i18n';
 	import { D3, compose, cayleyTable, matrixOf, partialMove, mul, apply, det, slot, type Mat2 } from './d3';
 
 	const R = 92;
@@ -39,7 +40,7 @@
 		return null;
 	});
 
-	const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+	const ease = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
 
 	function press(g: number) {
 		queue.push(g);
@@ -71,9 +72,9 @@
 		}
 		const t0 = performance.now();
 		const step = (now: number) => {
-			const t = Math.min(1, (now - t0) / dur);
-			pose = mul(partialMove(g, ease(t)), base);
-			if (t < 1) raf = requestAnimationFrame(step);
+			const u = Math.min(1, (now - t0) / dur);
+			pose = mul(partialMove(g, ease(u)), base);
+			if (u < 1) raf = requestAnimationFrame(step);
 			else finish();
 		};
 		raf = requestAnimationFrame(step);
@@ -122,7 +123,7 @@
 
 <div class="tp">
 	<div class="stage">
-		<Svg viewBox="-160 -160 320 252" maxHeight={330} label="An equilateral triangle with corners A, B, C sitting in a triangular slot, with three mirror axes">
+		<Svg viewBox="-160 -160 320 252" maxHeight={330} label={t('An equilateral triangle with corners A, B, C sitting in a triangular slot, with three mirror axes', 'مثلثی متساوی‌الاضلاع با گوشه‌های A و B و C که در قالبی مثلثی نشسته است، همراه با سه محور آینه')}>
 			<defs>
 				<radialGradient id="tp-up" cx="40%" cy="30%" r="80%">
 					<stop offset="0" stop-color="#8f86ff" stop-opacity="0.55" />
@@ -206,28 +207,32 @@
 			{/each}
 		</Svg>
 		<div class="side ui">
-			<span class="pill" class:down={!faceUp}>{faceUp ? 'face up' : 'face down'}</span>
+			<span class="pill" class:down={!faceUp}>{faceUp ? t('face up', 'به رو') : t('face down', 'به پشت')}</span>
 			{#if word}
-				<span class="word">Net move: <TeX tex={word} /></span>
+				<span class="word">{t('Net move:', 'حاصل حرکت‌ها:')} <TeX tex={word} /></span>
 			{:else}
-				<span class="word dim">Press a move below.</span>
+				<span class="word dim">{t('Press a move below.', 'یکی از حرکت‌های پایین را بزنید.')}</span>
 			{/if}
 		</div>
-		<div class="moves ui" role="group" aria-label="Symmetry moves">
+		<div class="moves ui" role="group" aria-label={t('Symmetry moves', 'حرکت‌های تقارنی')}>
 			{#each D3 as g (g.id)}
 				<button class="mv" style="--c:{g.color}" onclick={() => press(g.id)} title={g.words} aria-label="{g.label}: {g.words}">
 					<TeX tex={g.tex} />
 				</button>
 			{/each}
-			<Button icon={ResetIcon} onclick={reset} title="Put the triangle back to the start">Reset</Button>
+			<Button icon={ResetIcon} onclick={reset} title={t('Put the triangle back to the start', 'مثلث را به حالت آغازین برگردان')}>{t('Reset', 'از نو')}</Button>
 		</div>
 	</div>
 
 	<div class="tablebox">
 		<div class="thead ui">
-			<span>Cayley table: row \(g\), column \(h\) holds \(g \circ h\)</span>
+			{#if isFa()}
+				<span>جدول کیلی: در سطر \(g\) و ستون \(h\) حاصلِ \(g \circ h\) نشسته است</span>
+			{:else}
+				<span>Cayley table: row \(g\), column \(h\) holds \(g \circ h\)</span>
+			{/if}
 		</div>
-		<div class="grid" role="table" aria-label="Cayley table of the triangle symmetries">
+		<div class="grid" role="table" aria-label={t('Cayley table of the triangle symmetries', 'جدول کیلیِ تقارن‌های مثلث')}>
 			<div class="cell corner-cell" role="columnheader"><TeX tex={'\\circ'} /></div>
 			{#each D3 as h (h.id)}
 				<div class="cell head" role="columnheader" style="--c:{h.color}"><TeX tex={h.tex} /></div>
@@ -246,7 +251,9 @@
 						class:clash={isClash}
 						style="--c:{D3[v].color}"
 						onclick={() => playCell(g.id, h.id)}
-						aria-label={k ? `${g.label} after ${h.label} is ${D3[v].label}` : `${g.label} after ${h.label}: not yet discovered; click to play`}
+						aria-label={k
+							? t(`${g.label} after ${h.label} is ${D3[v].label}`, `${g.label} پس از ${h.label} می‌شود ${D3[v].label}`)
+							: t(`${g.label} after ${h.label}: not yet discovered; click to play`, `${g.label} پس از ${h.label}: هنوز کشف نشده؛ برای پخش بزنید`)}
 					>
 						{#if k}<TeX tex={D3[v].tex} />{:else}<span class="q">·</span>{/if}
 					</button>
@@ -254,10 +261,10 @@
 			{/each}
 		</div>
 		<div class="tfoot ui">
-			<span class="count"><b>{discovered}</b> of 36 products discovered</span>
+			<span class="count">{#if isFa()}<b>{num(discovered)}</b> حاصل از ۳۶ تا کشف شده{:else}<b>{discovered}</b> of 36 products discovered{/if}</span>
 			<span class="btns">
-				<Button variant="subtle" onclick={fillAll} disabled={discovered === 36}>Fill in the rest</Button>
-				<Button variant="subtle" onclick={clearTable} disabled={discovered === 0}>Clear</Button>
+				<Button variant="subtle" onclick={fillAll} disabled={discovered === 36}>{t('Fill in the rest', 'بقیه را پر کن')}</Button>
+				<Button variant="subtle" onclick={clearTable} disabled={discovered === 0}>{t('Clear', 'پاک کردن')}</Button>
 			</span>
 		</div>
 		<div class="news ui" aria-live="polite">
@@ -265,16 +272,22 @@
 				{@const a = D3[clash.g].tex}
 				{@const b = D3[clash.h].tex}
 				<p class="warn">
-					<TeX tex={`${a}\\circ ${b} = ${D3[table[clash.g][clash.h]].tex}`} /> but
-					<TeX tex={`${b}\\circ ${a} = ${D3[table[clash.h][clash.g]].tex}`} />: the order matters!
+					<TeX tex={`${a}\\circ ${b} = ${D3[table[clash.g][clash.h]].tex}`} />
+					{t('but', 'ولی')}
+					<TeX tex={`${b}\\circ ${a} = ${D3[table[clash.h][clash.g]].tex}`} />{t(': the order matters!', '؛ ترتیب مهم است!')}
 				</p>
 			{:else if last}
 				<p>
-					New entry: <TeX tex={`${D3[last.g].tex} \\circ ${D3[last.h].tex} = ${D3[table[last.g][last.h]].tex}`} />
-					<span class="dim">(first <TeX tex={D3[last.h].tex} />, then <TeX tex={D3[last.g].tex} />)</span>
+					{t('New entry:', 'خانهٔ تازه:')} <TeX tex={`${D3[last.g].tex} \\circ ${D3[last.h].tex} = ${D3[table[last.g][last.h]].tex}`} />
+					<span class="dim">({t('first', 'اول')} <TeX tex={D3[last.h].tex} />{t(', then', '، بعد')} <TeX tex={D3[last.g].tex} />)</span>
 				</p>
 			{:else}
-				<p class="dim">Each move you make from the current position fills in one entry. Tap any cell to watch that product.</p>
+				<p class="dim">
+					{t(
+						'Each move you make from the current position fills in one entry. Tap any cell to watch that product.',
+						'هر حرکتی که از وضعیت کنونی انجام دهید یک خانه را پر می‌کند. روی هر خانه بزنید تا همان ترکیب را ببینید.'
+					)}
+				</p>
 			{/if}
 		</div>
 	</div>
@@ -374,6 +387,11 @@
 		color: var(--ink-faint);
 		letter-spacing: 0.02em;
 		text-align: center;
+	}
+	/* a table of formulas runs from left to right in both languages, and the moves in the order of its columns */
+	.grid,
+	.moves {
+		direction: ltr;
 	}
 	.grid {
 		display: grid;

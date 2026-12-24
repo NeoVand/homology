@@ -8,6 +8,7 @@
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { ChevronLeftIcon, ChevronRightIcon } from '$lib/icons';
+	import { t, isFa } from '$lib/i18n';
 
 	let ci = $state(1);
 	let shown = $state<boolean[]>([false, false, false, false]);
@@ -27,11 +28,11 @@
 		ic = Math.min(1, k - 1);
 	}
 
-	const rows = $derived<{ name: string; v: Verdict; what: string }[]>([
-		{ name: 'Closure', v: c.closure, what: 'combining two elements stays inside the set' },
-		{ name: 'Associativity', v: c.assoc, what: 'brackets do not matter' },
-		{ name: 'Identity', v: c.identity, what: 'some element does nothing' },
-		{ name: 'Inverses', v: c.inverses, what: 'every element can be undone' }
+	const rows = $derived<{ id: string; name: string; v: Verdict; what: string }[]>([
+		{ id: 'closure', name: t('Closure', 'بسته بودن'), v: c.closure, what: t('combining two elements stays inside the set', 'ترکیب دو عضو درون مجموعه می‌ماند') },
+		{ id: 'assoc', name: t('Associativity', 'شرکت‌پذیری'), v: c.assoc, what: t('brackets do not matter', 'جای پرانتزها مهم نیست') },
+		{ id: 'identity', name: t('Identity', 'عضو همانی'), v: c.identity, what: t('some element does nothing', 'عضوی هست که هیچ کاری نمی‌کند') },
+		{ id: 'inverses', name: t('Inverses', 'وارون‌ها'), v: c.inverses, what: t('every element can be undone', 'هر عضو را می‌توان خنثی کرد') }
 	]);
 
 	const allShown = $derived(shown.every(Boolean));
@@ -50,7 +51,7 @@
 </script>
 
 <div class="ax">
-	<div class="chips ui" role="radiogroup" aria-label="Candidate set and operation">
+	<div class="chips ui" role="radiogroup" aria-label={t('Candidate set and operation', 'مجموعه و عملِ نامزد')}>
 		{#each candidates as cand, i (cand.id)}
 			<button class="chip" class:on={i === ci} role="radio" aria-checked={i === ci} onclick={() => choose(i)}>
 				<TeX tex={`(${cand.set},\\, ${cand.op})`} />
@@ -65,22 +66,22 @@
 		</div>
 
 		<div class="rows">
-			{#each rows as r, i (r.name)}
+			{#each rows as r, i (r.id)}
 				<div class="row" class:open={shown[i]}>
 					<button
 						class="rowhead ui"
 						onclick={() => (shown[i] = true)}
 						aria-expanded={shown[i]}
-						aria-label="Check {r.name}"
+						aria-label={t(`Check ${r.name}`, `بررسیِ ${r.name}`)}
 					>
 						<span class="ax-name">{r.name}</span>
 						<span class="what">{r.what}</span>
 						{#if shown[i]}
 							<span class="mark" class:ok={r.v.ok === true} class:bad={r.v.ok === false} class:na={r.v.ok === null}>
-								{#if r.v.ok === true}<Mark ok /> holds{:else if r.v.ok === false}<Mark ok={false} /> fails{:else}not applicable{/if}
+								{#if r.v.ok === true}<Mark ok label="" /> {t('holds', 'برقرار است')}{:else if r.v.ok === false}<Mark ok={false} label="" /> {t('fails', 'برقرار نیست')}{:else}{t('not applicable', 'بی‌معنا')}{/if}
 							</span>
 						{:else}
-							<span class="mark ask">check?</span>
+							<span class="mark ask">{t('check?', 'بررسی؟')}</span>
 						{/if}
 					</button>
 					{#if shown[i]}
@@ -93,34 +94,36 @@
 		<div class="verdict ui">
 			{#if allShown}
 				{#if isGroup}
-					<span class="ok">A group{c.abelian ? ' — and an abelian one' : ' — but not an abelian one'}.</span>
+					<span class="ok">{c.abelian
+							? t('A group — and an abelian one.', 'گروه است، آن هم گروهی آبلی.')
+							: t('A group — but not an abelian one.', 'گروه است، ولی آبلی نیست.')}</span>
 				{:else}
-					<span class="bad">Not a group.</span>
+					<span class="bad">{t('Not a group.', 'گروه نیست.')}</span>
 				{/if}
 				<span class="note">{@html renderMathInText(c.note)}</span>
 			{:else}
-				<span class="dim">Predict each axiom, then tap it to check.</span>
-				<Button variant="subtle" onclick={() => (shown = [true, true, true, true])}>Reveal all</Button>
+				<span class="dim">{t('Predict each axiom, then tap it to check.', 'دربارهٔ هر اصل حدس بزنید، بعد روی آن بزنید تا بررسی شود.')}</span>
+				<Button variant="subtle" onclick={() => (shown = [true, true, true, true])}>{t('Reveal all', 'همه را نشان بده')}</Button>
 			{/if}
 		</div>
 	</div>
 
 	<div class="bench">
-		<div class="bench-title ui">Test bench — choose elements:</div>
+		<div class="bench-title ui">{t('Test bench — choose elements:', 'میز آزمایش؛ عضوها را انتخاب کنید:')}</div>
 		<div class="pickers ui">
 			{#each [['a', ia], ['b', ib], ['c', ic]] as [lbl, idx], k (lbl)}
 				<span class="picker">
 					<span class="pl"><TeX tex={String(lbl)} /><span class="eq">&nbsp;=</span></span>
 					<button
 						class="st"
-						aria-label="previous value for {lbl}"
+						aria-label={t(`previous value for ${lbl}`, `مقدار پیشینِ ${lbl}`)}
 						onclick={() => (k === 0 ? (ia = cycle(ia, -1)) : k === 1 ? (ib = cycle(ib, -1)) : (ic = cycle(ic, -1)))}
 						><Icon icon={ChevronLeftIcon} size={15} stroke={1.8} /></button
 					>
 					<span class="pv"><TeX tex={c.fmt(c.sample[idx as number])} /></span>
 					<button
 						class="st"
-						aria-label="next value for {lbl}"
+						aria-label={t(`next value for ${lbl}`, `مقدار بعدیِ ${lbl}`)}
 						onclick={() => (k === 0 ? (ia = cycle(ia, 1)) : k === 1 ? (ib = cycle(ib, 1)) : (ic = cycle(ic, 1)))}
 						><Icon icon={ChevronRightIcon} size={15} stroke={1.8} /></button
 					>
@@ -130,20 +133,20 @@
 		<div class="tests">
 			<div class="t">
 				<TeX tex={`${c.fmt(A)} ${c.op} ${arg(B)} = ${c.fmt(ab)}`} />
-				<span class="tag" class:ok={c.inSet(ab)} class:bad={!c.inSet(ab)}>{c.inSet(ab) ? 'in the set' : 'outside the set!'}</span>
+				<span class="tag" class:ok={c.inSet(ab)} class:bad={!c.inSet(ab)}>{c.inSet(ab) ? t('in the set', 'درون مجموعه') : t('outside the set!', 'بیرون از مجموعه!')}</span>
 			</div>
 			<div class="t">
 				<TeX tex={`(${c.fmt(A)} ${c.op} ${arg(B)}) ${c.op} ${arg(C)} = ${c.fmt(left)}`} />
-				<span class="sep">vs</span>
+				<span class="sep">{t('vs', 'در برابر')}</span>
 				<TeX tex={`${c.fmt(A)} ${c.op} (${c.fmt(B)} ${c.op} ${arg(C)}) = ${c.fmt(right)}`} />
 				<span class="tag" class:ok={sameValue(left, right)} class:bad={!sameValue(left, right)}
-					>{sameValue(left, right) ? 'same' : 'different!'}</span
+					>{sameValue(left, right) ? t('same', 'یکسان') : t('different!', 'متفاوت!')}</span
 				>
 			</div>
 			<div class="t">
 				<TeX tex={`${c.fmt(B)} ${c.op} ${arg(A)} = ${c.fmt(ba)}`} />
 				<span class="tag" class:ok={sameValue(ab, ba)} class:warn={!sameValue(ab, ba)}
-					>{sameValue(ab, ba) ? 'same as' : 'differs from'} <TeX tex={`a ${c.op} b`} /></span
+					>{#if isFa()}{sameValue(ab, ba) ? 'برابر با' : 'نابرابر با'}{:else}{sameValue(ab, ba) ? 'same as' : 'differs from'}{/if} <TeX tex={`a ${c.op} b`} /></span
 				>
 			</div>
 		</div>
@@ -331,7 +334,9 @@
 		gap: 0.5rem 1.2rem;
 		margin-bottom: 0.6rem;
 	}
+	/* "a = 2" reads from left to right in both languages */
 	.picker {
+		direction: ltr;
 		display: inline-flex;
 		align-items: center;
 		gap: 0.3rem;
@@ -386,6 +391,13 @@
 		}
 		.pv {
 			min-width: 2.3rem;
+		}
+	}
+	/* very small phones: no room for three */
+	@container figure (max-width: 21rem) {
+		.pickers {
+			grid-template-columns: repeat(2, auto);
+			justify-content: space-evenly;
 		}
 	}
 	.tests {
