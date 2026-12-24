@@ -19,7 +19,9 @@
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
 	import Cite from '$lib/components/prose/Cite.svelte';
+	import HikersRing from '$lib/figures/cohomology/sheaves/HikersRing.svelte';
 	import CoverNerve from '$lib/figures/cohomology/sheaves/CoverNerve.svelte';
+	import SphereCovers from '$lib/figures/cohomology/sheaves/SphereCovers.svelte';
 	import CechCircle from '$lib/figures/cohomology/sheaves/CechCircle.svelte';
 	import RestrictionMaps from '$lib/figures/cohomology/sheaves/RestrictionMaps.svelte';
 	import BoundedGluing from '$lib/figures/cohomology/sheaves/BoundedGluing.svelte';
@@ -177,6 +179,15 @@
 	</p>
 </Question>
 
+<Figure num="4.7.1" title="Three hikers, three zeros" hint="Slide a hiker’s zero · line the profiles up · then try the drifting altimeter">
+	<HikersRing />
+	{#snippet caption()}
+		The profile that each hiker drew floats above her own stretch of the trail, at the height her altimeter reads. The bars
+		show how much higher the next hiker’s numbers run, walking the way the arrows point. Raising a hiker’s zero slides
+		her whole profile down: one of her two bars grows, the other shrinks, and the sum of the three stays what it was.
+	{/snippet}
+</Figure>
+
 <p>
 	Try it with numbers. Walk once round the ring, and each time you pass from one hiker’s stretch into the next, note how
 	much higher the new hiker’s numbers run: say \(+40\), then \(+25\), then \(-65\). These add up to zero, and that settles
@@ -299,7 +310,7 @@
 	</p>
 </Example>
 
-<Figure num="4.7.1" title="A cover and its nerve" hint="Drag the disks · change their range · add or remove sensors">
+<Figure num="4.7.2" title="A cover and its nerve" hint="Drag the disks · change their range · add or remove sensors">
 	<CoverNerve />
 	{#snippet caption()}
 		Each disk is a piece of the cover. The nerve is drawn on top: a gold dot for each disk, an edge for each overlap, and a
@@ -361,6 +372,15 @@
 		hollow tetrahedron — a sphere, as it should be (Exercise 2).
 	</p>
 </Warning>
+
+<Figure num="4.7.3" title="Two covers of the sphere" hint="Pull the pieces apart · switch the cover · drag to rotate">
+	<SphereCovers />
+	{#snippet caption()}
+		Pull the pieces apart and the nerve appears between them. Two caps overlap in a band, and the band holds a loop (rose)
+		that cannot shrink, so the cover is not good: its nerve is a mere segment. Four enlarged faces of a tetrahedron form a
+		good cover, and their nerve is a hollow tetrahedron, which is a sphere again.
+	{/snippet}
+</Figure>
 
 <h3>Holes in sensor networks</h3>
 
@@ -444,7 +464,7 @@
 	the least we could ask of honest data.
 </p>
 
-<Figure num="4.7.2" title="Čech cohomology of the circle" hint="Use − and + to set the offsets · switch between three and two arcs">
+<Figure num="4.7.4" title="Čech cohomology of the circle" hint="Use − and + to set the offsets · switch between three and two arcs">
 	<CechCircle />
 	{#snippet caption()}
 		Three arcs cover the circle; the gold arcs are their overlaps, labelled with the offsets \(c_{ij}\). On the right, the
@@ -578,7 +598,7 @@
 	</p>
 </Definition>
 
-<Figure num="4.7.3" title="A presheaf in one picture">
+<Figure num="4.7.5" title="A presheaf in one picture">
 	<RestrictionMaps />
 	{#snippet caption()}
 		Open sets shrink as you go down the page, \(W \subseteq V\subseteq U\); a section \(s\) over \(U\) restricts to sections
@@ -672,7 +692,7 @@
 	</li>
 </ul>
 
-<Figure num="4.7.4" title="Bounded, versus bounded by 1" hint="Add pieces · switch the property">
+<Figure num="4.7.6" title="Bounded, versus bounded by 1" hint="Add pieces · switch the property">
 	<BoundedGluing />
 	{#snippet caption()}
 		The line is covered by overlapping intervals \(U_n\). Each piece of \(x\mapsto x\) is bounded, but the bound grows with
@@ -762,7 +782,7 @@
 	following a local solution around a loop and coming back to a different one — is called <dfn>monodromy</dfn>.
 </p>
 
-<Figure num="4.7.5" title="Following a branch around the puncture" hint="Drag the gold point to walk · play the walk · drag elsewhere to rotate">
+<Figure num="4.7.7" title="Following a branch around the puncture" hint="Drag the gold point to walk · play the walk · drag elsewhere to rotate">
 	<BranchSurface />
 	{#snippet caption()}
 		The walker circles the origin in the plane below; play the walk, or drag the walker around \(0\) yourself. Above
@@ -813,7 +833,7 @@
 	<Term t="orientable">orientable</Term> exactly when its orientation sheaf has a global section.
 </p>
 
-<Figure num="4.7.6" title="The orientation sheaf of the Möbius band" hint="Drag to rotate · flip patches · carry the arrow">
+<Figure num="4.7.8" title="The orientation sheaf of the Möbius band" hint="Drag to rotate · flip patches · carry the arrow">
 	<MobiusOrientation />
 	{#snippet caption()}
 		Three overlapping patches cover the band; each has its own consistent choice of normal arrow. On each overlap the two
@@ -861,7 +881,7 @@
 	\[ d_{12}\, d_{23}\, d_{31} = 1. \]
 </p>
 
-<Figure num="4.7.7" title="Penrose’s cocycle" hint="Pull the pieces apart · rescale them">
+<Figure num="4.7.9" title="Penrose’s cocycle" hint="Pull the pieces apart · rescale them">
 	<TribarCocycle />
 	{#snippet caption()}
 		The impossible triangle is three overlapping pieces, each a genuine corner — pull them apart to check. Rescaling a piece
@@ -882,7 +902,7 @@
 	exactly the right point: the end of the last beam then sits in front of the start of the first, and the gap closes.
 </p>
 
-<Figure num="4.7.8" title="Possible — from one eye only" hint="Step aside, or drag to look from elsewhere · zoom">
+<Figure num="4.7.10" title="Possible — from one eye only" hint="Step aside, or drag to look from elsewhere · zoom">
 	<TribarEye />
 	{#snippet caption()}
 		Three real beams. From the eye (where the view starts) they form a closed triangle; step aside and the gap opens. The rose
@@ -1047,7 +1067,7 @@
 	/>. The point of a sheaf is that the maps need not be identities.
 </p>
 
-<Figure num="4.7.9" title="A sheaf of prices" hint="Change prices with − and + · let them settle · try both rate tables">
+<Figure num="4.7.11" title="A sheaf of prices" hint="Change prices with − and + · let them settle · try both rate tables">
 	<GraphSheaf />
 	{#snippet caption()}
 		Each vertex holds the price of the same coffee in its own currency; each edge converts one price into the other’s

@@ -4,7 +4,10 @@ import { absorb2, absorb3, arcIntersection, cechCircle, delta2, delta3, deltaNai
 import { coboundaryMatrix, delta, diffuse, explain, loopFactor, safeStep, sheafDims, type GraphSheaf } from './cellular';
 import { rankReal, norm } from './reals';
 import { eyeModel, project, ratios, tribarFaces, N } from './tribar';
+import { bettiNumbers } from '$lib/math/homology';
 import { circlePath, principalSqrt, trackLog, trackSqrt } from './branches';
+import { BASE, DRIFT, gaps } from './hikers';
+import { centres, inPiece, nerveOfCover, piecePoint } from './sphereCovers';
 
 describe('nerves of disk covers', () => {
 	it('three mutually overlapping disks with a common point give a filled triangle', () => {
@@ -252,5 +255,42 @@ describe('branches of √z and log z', () => {
 		const L = trackLog(loop, 0);
 		expect(L[L.length - 1][1] - L[0][1]).toBeCloseTo(2 * Math.PI, 9);
 		expect(L[L.length - 1][0]).toBeCloseTo(Math.log(1.5), 9);
+	});
+});
+
+describe('the three hikers', () => {
+	it('the offsets are those of the text, and lining the zeros up removes them', () => {
+		expect(gaps([0, 0, 0], false)).toEqual([40, 25, -65]);
+		expect(gaps([0, BASE[1], BASE[2]], false).map(Math.abs)).toEqual([0, 0, 0]);
+	});
+	it('with a drifting altimeter the last offset is -35, and no choice of zeros changes the sum', () => {
+		expect(gaps([0, 0, 0], true)).toEqual([40, 25, -35]);
+		for (const f of [[0, 40, 65], [0, 10, 90], [5, 70, 35]]) {
+			const [a, b, c] = gaps(f, true);
+			expect(a + b + c).toBeCloseTo(DRIFT, 6);
+		}
+	});
+});
+
+describe('two covers of the sphere', () => {
+	it('two caps: every point is covered, and the nerve is a segment', () => {
+		const K = nerveOfCover('caps');
+		expect([K.count(0), K.count(1), K.count(2)]).toEqual([2, 1, 0]);
+		expect(bettiNumbers(K)).toEqual([1, 0]);
+	});
+	it('four enlarged faces: the nerve is the hollow tetrahedron, with the homology of the sphere', () => {
+		const K = nerveOfCover('faces');
+		expect([K.count(0), K.count(1), K.count(2), K.count(3)]).toEqual([4, 6, 4, 0]);
+		expect(bettiNumbers(K)).toEqual([1, 0, 1]);
+	});
+	it('the drawn pieces are the pieces: inside up to the rim, outside beyond it', () => {
+		for (const kind of ['caps', 'faces'] as const)
+			centres(kind).forEach((_, i) => {
+				const at = piecePoint(kind, i);
+				for (let phi = 0.1; phi < 6.28; phi += 0.37) {
+					expect(inPiece(kind, i, at(phi, 0.98))).toBe(true);
+					expect(inPiece(kind, i, at(phi, 1.02))).toBe(false);
+				}
+			});
 	});
 });
