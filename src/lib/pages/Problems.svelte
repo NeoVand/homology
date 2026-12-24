@@ -59,7 +59,7 @@
 				'هر شاخه از دانش تا زمانی که مسئله‌های فراوان پیش می‌نهد زنده است؛ کمبود مسئله از مرگ آن یا از توقفِ پیشرفتِ مستقلش خبر می‌دهد.'
 			)}
 		</p>
-		<footer class="ui">{t('— David Hilbert, Paris, 1900, translated by Mary Winston Newson', '— داوید هیلبرت، پاریس، ۱۹۰۰')}</footer>
+		<footer class="ui">{t('— David Hilbert, Paris, 1900, translated by Mary Winston Newson', '— داویت هیلبرت، پاریس، ۱۹۰۰')}</footer>
 	</blockquote>
 
 	<p class="lead">
