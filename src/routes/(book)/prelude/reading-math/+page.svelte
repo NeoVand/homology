@@ -190,17 +190,18 @@
 	<Term t="conjecture">conjecture</Term>, and conjectures are where much of mathematics happens: they tell a field what to try to
 	prove next. George Pólya put it this way: “mathematics in the making resembles any other human knowledge in the making. You have
 	to guess a mathematical theorem before you prove it; you have to guess the idea of the proof before you carry through the
-	details” <Cite k="polya1954" loc="vol. I, p. vi" />. There is also a saying among mathematicians, often repeated and never traced to a source, that ranks the work: a
+	details” <Cite k="polya1954" loc="vol. I, p. vi" />. There is also a saying among mathematicians, often repeated but seldom with a source, that ranks the work: a
 	mathematician proves theorems, a good mathematician makes conjectures, and a great one creates definitions. It is unfair to
 	proofs, which are the only way a guess becomes knowledge. But it is right that knowing <em>what</em> to prove is much of the art,
 	and that the deepest contributions are often new ways of seeing, written down as definitions.
 </p>
 
 <p>
-	Bernhard Riemann made both kinds. In 1854 he gave a lecture defining what we now call a manifold, a space that looks like flat
-	space near each of its points <Cite k="riemann1854" />; this book uses that definition from <Ref to="topology/manifolds" /> on.
-	In 1859, in an eight-page paper on counting primes, he guessed that the zeros of a certain function all lie on one line in the
-	plane <Cite k="riemann1859" />. That guess, the Riemann hypothesis, is still the most famous open problem in mathematics.
+	Bernhard Riemann made both kinds. In 1854 he gave a lecture that introduced what we now call manifolds, spaces that look like flat
+	space near each of their points <Cite k="riemann1854" />; you will meet them, with a modern definition, in <Ref to="topology/manifolds" />.
+	In 1859, in a paper of barely ten pages on counting primes, he guessed that the zeros of a certain function, apart from some that
+	are easy to find, all lie on one line in the plane <Cite k="riemann1859" />. That guess, the Riemann hypothesis, went on to become
+	the most famous open problem in mathematics.
 </p>
 
 <p>A conjecture can end in four ways.</p>
@@ -212,14 +213,14 @@
 	</li>
 	<li>
 		<strong>Disproved.</strong> In 1769 Leonhard Euler conjectured that a fifth power cannot be a sum of fewer than five fifth powers,
-		and similarly for higher powers. In 1966 Leon Lander and Thomas Parkin found, by computer search, that
+		and similarly for the other powers from the third on. In 1966 Leon Lander and Thomas Parkin found, by computer search, that
 		\(27^5 + 84^5 + 110^5 + 133^5 = 144^5\) <Cite k="lander-parkin1966" />.
 	</li>
 	<li>
 		<strong>Undecidable.</strong> Some questions cannot be settled by the usual axioms of mathematics at all. The first famous
 		example is about sizes of infinity, and it appears in <Ref to="foundations/sets-and-functions" />.
 	</li>
-	<li><strong>Still open.</strong> Like the Riemann hypothesis, and like the conjecture in the box below.</li>
+	<li><strong>Still open.</strong> Like Goldbach’s conjecture, in the box below, which has been waiting since 1742.</li>
 </ul>
 
 <p>
@@ -227,7 +228,11 @@
 	claimed proofs, of several well-known open problems, some of which appear in boxes later in this book. A claim is not yet a
 	theorem. It becomes one when experts have checked it, or when it has been verified line by line by a proof assistant, a program
 	that accepts a proof only if every step follows from the rules; and even then mathematicians want to understand <em>why</em> it is
-	true. The boxes in this book say, for each problem, how far that checking has got.
+	true. The Riemann hypothesis is the extreme case. In November 2026 Levent Alpöge announced a proof of it, found with the AI model
+	Claude and written not for people but for the proof assistant Lean, in some seventeen million lines. The Lean community rebuilt it
+	and reported that it checks <Cite k="lean-rh2026" />; but when this page was last revised, in December 2026, it had not appeared
+	in a journal, and mathematicians were still working out what it says. The boxes in this book tell you, for each problem, how far
+	such checking has got.
 </p>
 
 <Warning title="Evidence is not proof">
@@ -235,7 +240,7 @@
 		In 1919 George Pólya conjectured that, for every \(n\ge2\), at least half of the numbers from \(1\) to \(n\) have an odd number
 		of prime factors, counted with repetition (so \(12 = 2\cdot2\cdot3\) counts three). It holds for every \(n\) you are likely to
 		try, and it held for every \(n\) anyone tried for decades. It is false: the smallest counterexample is \(n = 906{,}150{,}257\)
-		<Cite k="haselgrove1958,tanaka1980" />. A conjecture checked a billion times is still a conjecture.
+		<Cite k="haselgrove1958,tanaka1980" />. A conjecture checked in almost a billion cases is still a conjecture.
 	</p>
 </Warning>
 
@@ -250,7 +255,7 @@
 		For each even number, a dot whose height counts the ways to write it as a sum of two primes \(p + q\) with \(p\le q\). The cloud
 		rises and never comes near zero, which is why nobody doubts Goldbach’s conjecture; but no picture, however large, is a proof.
 		The bands are real: an even number divisible by \(3\) has noticeably more ways than its neighbours, and one divisible by \(5\)
-		somewhat more.
+		somewhat more. (The figure opens on \(1742\), the year of Goldbach’s letter.)
 	{/snippet}
 </Figure>
 
@@ -474,7 +479,7 @@
 </p>
 
 <p>
-	This is best understood as a game. You play \(\exists\): your job is to find the values that make the statement true. A Skeptic
+	This is best understood as a game. You play \(\exists\): your job is to find the values that make the statement true. A Sceptic
 	plays \(\forall\): their job is to choose values that make it false. The quantifiers, read left to right, say who moves when. The
 	statement is true exactly when you have a strategy that always wins.
 </p>
@@ -482,8 +487,8 @@
 <Figure title="The quantifier duel" hint="Play several rounds · then swap the order of the quantifiers" num="0.2.4">
 	<QuantifierDuel />
 	{#snippet caption()}
-		With \(\forall x\ \exists y\), the Skeptic chooses \(x\) first and you reply — and you can always win, with \(y=-x\). With
-		\(\exists y\ \forall x\), you must commit to \(y\) first, and the Skeptic always finds an \(x\) that defeats it. Same symbols,
+		With \(\forall x\ \exists y\), the Sceptic chooses \(x\) first and you reply — and you can always win, with \(y=-x\). With
+		\(\exists y\ \forall x\), you must commit to \(y\) first, and the Sceptic always finds an \(x\) that defeats it. Same symbols,
 		different order, opposite truth values. (Try the property \(y>x\) too: there is no largest integer.)
 	{/snippet}
 </Figure>
@@ -491,7 +496,7 @@
 <Remark title="Why this matters later">
 	<p>
 		Some of the most important definitions in mathematics are long chains of alternating quantifiers. The definition of
-		continuity, “\(\forall\varepsilon>0\ \exists\delta>0\ \forall x\ \dots\)”, is a three-move game between you and a Skeptic. Once
+		continuity, “\(\forall\varepsilon>0\ \exists\delta>0\ \forall x\ \dots\)”, is a three-move game between you and a Sceptic. Once
 		you see quantifiers as moves in a game, such definitions stop being frightening.
 	</p>
 </Remark>
@@ -615,7 +620,7 @@
 		The discovery is credited to the Pythagoreans, though probably not to Pythagoras himself. Aristotle, who came to Plato’s Academy
 		at seventeen and stayed twenty years, called logic “analytics”, and in his <em>Prior Analytics</em> this argument
 		is already the example of a proof “through the impossible”: if the side and the diagonal of a square could both be measured in
-		whole numbers of some common unit, he says, odd numbers would equal even ones.<Cite k="aristotle-prior-analytics" loc="I.23, 41a" />
+		whole numbers of some common unit, he says, odd numbers would equal even ones <Cite k="aristotle-prior-analytics" loc="I.23, 41a" />.
 	</p>
 </History>
 
@@ -645,8 +650,9 @@
 <Figure title="Odd numbers make squares" hint="Change n with − and +" num="0.2.6">
 	<InductionSquares />
 	{#snippet caption()}
-		Each odd number \(2n-1\) is an L-shaped layer that turns an \((n-1)\times(n-1)\) square into an \(n\times n\) square. That
-		picture <em>is</em> the inductive step of the proof below.
+		Each odd number is an L-shaped layer; the number written in its corner counts its squares. The \(n\)-th layer has \(2n-1\) of
+		them and turns an \((n-1)\times(n-1)\) square into an \(n\times n\) square. That picture <em>is</em> the inductive step of the
+		proof below.
 	{/snippet}
 </Figure>
 
@@ -673,7 +679,7 @@
 	numerator too: \(\tfrac12\) becomes \(\tfrac22\) and \(\tfrac24\) becomes \(\tfrac44\), and both answers are \(1\). Using a
 	choice is allowed; the answer must not depend on it. Such checks are everywhere once we start “declaring things the same” in <Ref
 		to="foundations/equivalence"
-	/>, and every map between homology groups must pass one.
+	/>, and every rule that defines a map on homology classes has to pass one.
 </p>
 
 <h2 id="symbols">A dictionary of symbols</h2>
@@ -706,7 +712,7 @@
 	{#snippet caption()}
 		All twenty-four letters, small and capital, with the second shapes some of them have in print (\(\epsilon\) and
 		\(\varepsilon\) are the same letter). Thirteen of the capitals are faded: they are drawn exactly like Latin letters
-		(\(\Alpha\) is A, \(\Chi\) is X), so no one uses them as symbols. These are habits, not laws: a letter can be used for anything, but a writer
+		(\(\Alpha\) is A, \(\Chi\) is X), so hardly anyone uses them as symbols. These are habits, not laws: a letter can be used for anything, but a writer
 		who uses \(\varepsilon\) for a large number is being unkind.
 	{/snippet}
 </Figure>
@@ -721,7 +727,7 @@
 	<table>
 		<thead><tr><th>Symbol</th><th>Meanings</th></tr></thead>
 		<tbody>
-			<tr><td>\(f^{-1}\)</td><td>the inverse of a function (only when it has one); the preimage of a set (always); \(1/f\) in calculus</td></tr>
+			<tr><td>\(f^{-1}\)</td><td>the inverse of a function (only when it has one); the preimage \(f^{-1}(B)\) of a set (always); but for a number, \(x^{-1}\) means \(1/x\)</td></tr>
 			<tr><td>\(\partial\)</td><td>the boundary map of homology; the boundary of a shape; a partial derivative</td></tr>
 			<tr><td>\(\wedge\)</td><td>“and” in logic; the wedge product of differential forms</td></tr>
 			<tr><td>\(\vee\)</td><td>“or” in logic; the wedge sum \(X\vee Y\) of two spaces joined at a point</td></tr>
@@ -743,12 +749,12 @@
 	very generous one.
 </p>
 
-<Figure title="Levels of sameness" num="0.2.9">
+<Figure title="Levels of sameness" hint="Choose a pair · see which signs may stand between them" num="0.2.9">
 	<SamenessLadder />
 	{#snippet caption()}
-		From strict to loose: equal, isomorphic (for spaces, homeomorphic), homotopy equivalent. Each looser notion forgets more, so
-		more things count as the same. The definition sign \(:=\) and the equivalence sign \(\sim\) do different jobs: one names, the
-		other declares a chosen kind of sameness.
+		From strict to loose: equal, isomorphic (for spaces, homeomorphic), homotopy equivalent. A pair that passes one test passes
+		every looser one too, and each looser test forgets more, so more things count as the same. The definition sign \(:=\) and the
+		equivalence sign \(\sim\) do different jobs: one names, the other declares a chosen kind of sameness.
 	{/snippet}
 </Figure>
 
@@ -780,7 +786,7 @@
 <Figure title="Points forward, measurements back" hint="Switch direction · replay" num="0.2.10">
 	<PushPull />
 	{#snippet caption()}
-		The same map \(f\colon X\to Y\) carries points forward and measurements backward. Homology is built from things made of points
+		The same map \(f\colon X\to Y\) carries points forward and measurements backward. The numbers in the second view are temperatures. Homology is built from things made of points
 		and uses subscripts, \(H_n\) and \(f_*\); cohomology is built from measurements and uses superscripts, \(H^n\) and \(f^*\).
 	{/snippet}
 </Figure>
@@ -960,9 +966,9 @@
 	{#snippet solution()}
 		<ol type="a">
 			<li>True: reply to \(x\) with \(y = x+1\).</li>
-			<li>False: whatever \(y\) you commit to, the Skeptic plays \(x = y\).</li>
+			<li>False: whatever \(y\) you commit to, the Sceptic plays \(x = y\).</li>
 			<li>True: \(x = 0\) is at most every natural number. (Remember that in this book \(\N\) starts at \(0\).)</li>
-			<li>False: whatever \(x\) you choose, the Skeptic plays \(y = x-1\). The integers have no smallest element.</li>
+			<li>False: whatever \(x\) you choose, the Sceptic plays \(y = x-1\). The integers have no smallest element.</li>
 		</ol>
 	{/snippet}
 </Exercise>

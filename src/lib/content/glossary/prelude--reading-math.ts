@@ -46,7 +46,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'proof',
 		term: 'Proof',
-		def: 'An argument, each step justified by definitions, earlier results or logic, that convinces a careful skeptic. Its end is marked ∎.',
+		def: 'An argument, each step justified by definitions, earlier results or logic, that convinces a careful sceptic. Its end is marked ∎.',
 		chapter,
 		anchor: 'proofs',
 		see: ['proof-by-contradiction', 'induction']
