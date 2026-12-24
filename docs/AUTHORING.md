@@ -486,6 +486,8 @@ radius r = L/2 — convert in the UI.
 - Portraits in history boxes (`people="bott,hirzebruch"`): a new drawing in `static/portraits` also needs an
   entry in `$lib/content/people` and its three numbers (crown, chin, middle of the head) in
   `$lib/content/portraits`; from these every portrait is framed inside the box with heads of the same size.
+  People who share a box are then drawn once more together, as one plate, so that they match:
+  `scripts/portrait-plates.py` has the steps (sheet, draw, cut) and the prompt.
 - History boxes: dates and names must be right; prefer one vivid, accurate
   detail over a list.
 - Further reading: real books, papers, notes and videos with working URLs, taken

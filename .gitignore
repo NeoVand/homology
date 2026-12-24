@@ -13,3 +13,6 @@ vite.config.ts.timestamp-*
 
 # agent worktrees (local only)
 /.claude/
+
+# work files of scripts/portrait-plates.py
+.plates/

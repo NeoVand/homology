@@ -3,12 +3,13 @@
 	// top of the box, fading down into it, each with its name and dates beneath.
 	// Every portrait has a frame of its own, inside the box, and is laid into it
 	// so that people side by side have heads of the same size at the same height
-	// (the numbers are in $lib/content/portraits). The drawings are on black and
+	// (the numbers are in $lib/content/portraits; people who share a box were drawn
+	// together by scripts/portrait-plates.py). The drawings are on black and
 	// blend with the screen mode, so the black vanishes and only the gold shows.
 	import { t } from '$lib/i18n';
 	import { asset } from '$app/paths';
 	import { people, biographyLink } from '$lib/content/people';
-	import { FRAME, heads, place, trims } from '$lib/content/portraits';
+	import { FRAME, heads, place } from '$lib/content/portraits';
 
 	let { keys }: { keys: string[] } = $props();
 
@@ -17,7 +18,7 @@
 			const p = people[k];
 			if (!p) throw new Error(`[Portraits] unknown person "${k}"`);
 			const at = place(heads[k], keys.length > 1);
-			const css = `width:${100 * at.size}%;left:${100 * at.left}%;top:${(100 * at.top) / FRAME.height}%${trims[k] ? `;clip-path:${trims[k]}` : ''}`;
+			const css = `width:${100 * at.size}%;left:${100 * at.left}%;top:${(100 * at.top) / FRAME.height}%`;
 			return { ...p, css };
 		})
 	);
@@ -71,6 +72,10 @@
 		-webkit-mask-composite: source-in;
 		mask-composite: intersect;
 	}
+	/* people drawn together as one plate already dissolve into black at the sides */
+	.many .frame {
+		--fade: linear-gradient(to bottom, #000 62%, transparent 97%);
+	}
 	/* a shoulder or a sleeve cut off by the edge of the picture fades out before it */
 	.frame img {
 		position: absolute;
@@ -82,6 +87,10 @@
 		mask-image: var(--fade);
 		-webkit-mask-composite: source-in;
 		mask-composite: intersect;
+	}
+	.many img {
+		-webkit-mask-image: none;
+		mask-image: none;
 	}
 	.who {
 		position: relative;
