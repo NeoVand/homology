@@ -240,7 +240,9 @@
 					{@const hot = hoverEdge !== null && images[hoverEdge]?.tri === r}
 					{@const from = zPrime[r] > 0 ? p : q}
 					{@const to = zPrime[r] > 0 ? q : p}
-					{@const lp = edgeLabelPos(p, q, TX, 24)}
+					<!-- a sum such as 1 − 1 = 0 beside a slanting edge needs more room than a single number -->
+					{@const wide = traffic[r].fwd > 0 && traffic[r].bwd > 0 && Math.abs(p[1] - q[1]) > 1}
+					{@const lp = edgeLabelPos(p, q, TX, wide ? 46 : 24)}
 					{#if used > 0}
 						<line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} class="halo" style="stroke:{c === 0 ? 'var(--ink-faint)' : 'var(--gold-bright)'}; stroke-width:{8 + 4 * used}" />
 					{/if}

@@ -52,10 +52,10 @@ export function faDigits(s: string | number): string {
  */
 export function num(x: string | number): string {
 	if (!isFa()) return String(x);
-	if (typeof x === 'string') return faDigits(x);
-	const s = faDigits(String(x).replace('.', '٫'));
+	// a string keeps its point: it may be the number of a chapter, "3.5"
+	const s = faDigits(typeof x === 'string' ? x : String(x).replace('.', '٫'));
 	// an isolate keeps the minus sign on the left of its number inside Persian text
-	return s.startsWith('-') ? `\u2066−${s.slice(1)}\u2069` : s;
+	return /^[-−]/.test(s) ? `\u2066−${s.slice(1)}\u2069` : s;
 }
 
 /**
