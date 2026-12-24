@@ -25,7 +25,7 @@
 			title: t('The projective plane as a hexagon', 'صفحهٔ تصویری به شکل شش‌ضلعی'),
 			body: t(
 				'The ten triangles of the six-vertex \\(\\RP^2\\), spread out flat. Opposite points of the rim are glued, so the rim labels read \\(4, 5, 6\\) and then \\(4, 5, 6\\) again. The gold arrows follow the loop \\(c = [4,5] + [5,6] - [4,6]\\), that is, \\(4 \\to 5 \\to 6 \\to 4\\).',
-				'ده مثلثِ \\(\\RP^2\\)ِ شش‌رأسی که روی صفحه پهن شده‌اند. نقطه‌های روبه‌روی لبه به هم چسبیده‌اند، پس برچسب‌های لبه \\(4, 5, 6\\) و بعد دوباره \\(4, 5, 6\\) خوانده می‌شوند. پیکان‌های طلایی طوقهٔ \\(c = [4,5] + [5,6] - [4,6]\\) را دنبال می‌کنند، یعنی \\(4 \\to 5 \\to 6 \\to 4\\).'
+				'ده مثلثِ صفحهٔ تصویریِ شش‌رأسی، \\(\\RP^2\\)، که روی صفحه پهن شده‌اند. نقطه‌های روبه‌روی لبه به هم چسبیده‌اند، پس برچسب‌های لبه \\(4, 5, 6\\) و بعد دوباره \\(4, 5, 6\\) خوانده می‌شوند. پیکان‌های طلایی طوقهٔ \\(c = [4,5] + [5,6] - [4,6]\\) را دنبال می‌کنند، یعنی \\(4 \\to 5 \\to 6 \\to 4\\).'
 			)
 		},
 		{
@@ -54,7 +54,7 @@
 		},
 		{
 			label: t('c alone?', isolateMath('c به‌تنهایی؟')),
-			title: t('But c on its own bounds nothing', isolateMath('ولی c به‌تنهایی مرز هیچ چیزی نیست')),
+			title: t('But c on its own bounds nothing', isolateMath('ولی c به‌تنهایی مرز هیچ چیز نیست')),
 			body: t(
 				'Click triangles to choose a set \\(S\\) and watch its mod-2 boundary (teal). Can you make it equal \\(c\\) (dashed gold)? You cannot: a computer checks all \\(2^{10} = 1024\\) sets of triangles and none works. An integer chain with boundary \\(c\\) would give such a set by reducing mod 2, so \\(c\\) is not a boundary over \\(\\Z\\) either. Hence \\([c] \\ne 0\\) but \\(2[c] = 0\\).',
 				'روی مثلث‌ها بزنید تا مجموعهٔ \\(S\\) را بسازید و مرزِ آن را به پیمانهٔ ۲ (فیروزه‌ای) ببینید. می‌توانید کاری کنید که مرزش برابر \\(c\\) (خط‌چین طلایی) شود؟ نمی‌توانید: رایانه هر \\(2^{10} = 1024\\) مجموعهٔ مثلث‌ها را امتحان می‌کند و هیچ‌کدام جواب نمی‌دهد. زنجیری صحیح با مرزِ \\(c\\)، پس از کاهش به پیمانهٔ ۲، چنین مجموعه‌ای به دست می‌داد، پس \\(c\\) روی \\(\\Z\\) هم مرز نیست. بنابراین \\([c] \\ne 0\\) ولی \\(2[c] = 0\\).'
@@ -133,7 +133,7 @@
 					<p class="note">
 						{#if isFa()}
 							هر ده مثلث: مرز به پیمانهٔ ۲ تهی است، پس کلِ رویه به پیمانهٔ ۲ یک ۲-دور است. این همان
-							\(H_2(\RP^2;\Z/2) \cong \Z/2\)ِ «اضافی» است.
+							گروهِ «اضافیِ» \(H_2(\RP^2;\Z/2) \cong \Z/2\) است.
 						{:else}
 							All ten triangles: mod 2 the boundary is empty, so the whole surface is a mod-2 2-cycle. That is the “extra”
 							\(H_2(\RP^2;\Z/2) \cong \Z/2\).

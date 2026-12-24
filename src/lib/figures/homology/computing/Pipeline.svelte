@@ -18,7 +18,7 @@
 		rp2: t('Projective plane', 'صفحهٔ تصویری')
 	});
 	const captions = $derived([
-		t('the complex', 'مجتمع'),
+		t('the complex', 'همبافت'),
 		t('boundary matrices', 'ماتریس‌های مرزی'),
 		t('normal forms', 'فرم‌های نرمال'),
 		t('homology', 'همولوژی')

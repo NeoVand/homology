@@ -16,7 +16,7 @@
 	import { exampleName, type Example } from '../homology-groups/complexes';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import { ExerciseIcon } from '$lib/icons';
-	import { isFa, isolateMath, num, t } from '$lib/i18n';
+	import { isFa, num, t } from '$lib/i18n';
 	import MatrixGrid from './MatrixGrid.svelte';
 	import VertexDiscs from './VertexDiscs.svelte';
 
@@ -43,7 +43,7 @@
 		!ex
 			? ''
 			: mode === 'build'
-				? t('Your complex', 'مجتمع شما')
+				? t('Your complex', 'همبافت شما')
 				: ex.id === 'wrap3'
 					? t('Triple-wrapped disk', 'قرصی که لبه‌اش سه بار پیچیده است')
 					: exampleName(ex)
@@ -214,7 +214,7 @@
 
 			<div class="facts ui">
 				<div class="row">
-					<span class="lb">{t('f-vector', isolateMath('بردار f'))}</span>
+					<span class="lb">{#if isFa()}بردار <span class="f">f</span>{:else}<span class="f">f</span>-vector{/if}</span>
 					<span><TeX tex={`(${S.f.join(', ')})`} /></span>
 				</div>
 				<div class="row">
@@ -271,7 +271,7 @@
 					{/each}
 				</div>
 				{#if mode === 'gallery'}
-					<div class="edit"><Button variant="subtle" icon={ExerciseIcon} onclick={editCopy}>{t('Edit a copy of this complex', 'ویرایشِ یک رونوشت از این مجتمع')}</Button></div>
+					<div class="edit"><Button variant="subtle" icon={ExerciseIcon} onclick={editCopy}>{t('Edit a copy of this complex', 'ویرایشِ یک رونوشت از این همبافت')}</Button></div>
 				{/if}
 			</div>
 		</div>
@@ -458,6 +458,11 @@
 		letter-spacing: 0.14em;
 		text-transform: uppercase;
 		color: var(--ink-faint);
+	}
+	/* a letter with a meaning keeps its case */
+	.f {
+		text-transform: none;
+		font-size: 1.15em;
 	}
 	.yes {
 		color: var(--green);

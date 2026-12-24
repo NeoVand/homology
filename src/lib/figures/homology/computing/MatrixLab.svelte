@@ -83,7 +83,7 @@
 				say: big.length
 					? t(
 							`The rose \\(${big[0]}\\) is an invariant factor bigger than \\(1\\): it leaves the torsion \\(\\Z/${big[0]}\\) in \\(H_1\\).`,
-							`\\(${big[0]}\\)ِ صورتی عامل ناوردایی بزرگ‌تر از \\(1\\) است: تابِ \\(\\Z/${big[0]}\\) را در \\(H_1\\) به جا می‌گذارد.`
+							`عددِ صورتیِ \\(${big[0]}\\) عامل ناوردایی بزرگ‌تر از \\(1\\) است: تابِ \\(\\Z/${big[0]}\\) را در \\(H_1\\) به جا می‌گذارد.`
 						)
 					: t(
 							'No invariant factor exceeds \\(1\\), so \\(H_1\\) has no torsion. The golden column is zero: a 2-cycle.',

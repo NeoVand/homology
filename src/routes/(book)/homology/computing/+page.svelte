@@ -75,7 +75,7 @@
 
 <p>Did you see the last step? <em>The same matrix has rank \(9\) over \(\Z/2\) and rank \(10\) over \(\Q\).</em> The two runs go step for step alike until the very end, when the last pivot turns out to be a \(2\). Over \(\Q\) we may divide by \(2\), so it is a pivot like any other. Over \(\Z/2\), \(2 = 0\), and the whole column is wiped out. Feed the two ranks into the rank formula (with \(n_1 = 15\), \(n_2 = 10\) and \(\rank\partial_1 = 5\) in both cases):</p>
 
-\[ \text{over } \Z/2: \quad b_1 = 15 - 5 - 9 = 1, \quad b_2 = 10 - 9 = 1; \qquad \text{over } \Q: \quad b_1 = 15 - 5 - 10 = 0, \quad b_2 = 0. \]
+\[ \begin{aligned} \Z/2\colon \quad & b_1 = 15 - 5 - 9 = 1, & b_2 & = 10 - 9 = 1; \\ \Q\colon \quad & b_1 = 15 - 5 - 10 = 0, & b_2 & = 10 - 10 = 0. \end{aligned} \]
 
 <p>So which is right: does \(\RP^2\) have a non-bounding loop or not? Both answers are correct. They answer different questions, because “bounding” depends on what coefficients the filling chain may have. To see the whole truth at once we must work over the integers, and over the integers we may not divide at all.</p>
 
@@ -186,9 +186,9 @@
 
 <h3>Where the 2 comes from</h3>
 
-<p>The grid tells the same story, one small triangle at a time. Orient all eighteen triangles counterclockwise in the square picture and add them up. Every edge inside the square is shared by two triangles that run along it in opposite directions, so it cancels. The left and right sides are glued straight; walking counterclockwise, the left side is traversed downwards and the right side upwards, so after gluing these two copies also cancel. But the top is glued to the bottom <em>reversed</em>. Walking counterclockwise, the bottom row is traversed left to right, \(0 \to 1 \to 2 \to 0\); the top row is traversed right to left along labels \(0, 1, 2, 0\), which reads \(0 \to 1 \to 2 \to 0\) again. The two copies of the seam run in the <em>same</em> direction and add up instead of cancelling:</p>
+<p>The grid tells the same story, one small triangle at a time. Orient all eighteen triangles counterclockwise in the square picture and add them up. Every edge inside the square is shared by two triangles that run along it in opposite directions, so it cancels. The left and right sides are glued straight; walking counterclockwise, the left side is traversed downwards and the right side upwards, so after gluing these two copies also cancel. But the top is glued to the bottom <em>reversed</em>. Walking counterclockwise, the bottom row is traversed left to right, \(0 \to 1 \to 2 \to 0\); the top row is traversed right to left along labels \(0, 1, 2, 0\), which reads \(0 \to 1 \to 2 \to 0\) again. The two copies of the seam run in the <em>same</em> direction and add up instead of cancelling. Summed over all eighteen triangles \(t\),</p>
 
-\[ \partial\Big(\sum_{18 \text{ triangles}} \pm\, t\Big) = 2a, \qquad a = [0,1] + [1,2] - [0,2]. \]
+\[ \partial\Big(\sum_{t} \pm\, t\Big) = 2a, \qquad a = [0,1] + [1,2] - [0,2]. \]
 
 <Figure num="3.4.5" title="Orienting both grids" hint="Step through · compare the seams">
 	<SeamStory />
@@ -220,18 +220,18 @@
 
 <p>Recall from <Ref to="topology/gluing" /> that \(\RP^2\) is a disk whose opposite boundary points are glued. Our triangulation can be drawn exactly that way: a hexagon whose rim reads \(4, 5, 6, 4, 5, 6\), with opposite rim points identified, and three vertices \(1, 2, 3\) inside. Inside a flat hexagon nothing stops us orienting every triangle counterclockwise. Then all interior edges cancel, and the boundary of the sum is the rim of the hexagon. Going once around the rim we read \(4 \to 5 \to 6 \to 4\), and then, past the gluing, \(4 \to 5 \to 6 \to 4\) again.</p>
 
-<Figure num="3.4.7" title="Twice c bounds" hint="Step through · in the last step click triangles">
+<Figure num="3.4.7" title="A loop that bounds when doubled" hint="Step through · in the last step click triangles">
 	<ProjectivePlaneDisk />
 	{#snippet caption()}The six-vertex projective plane as a hexagon with opposite rim points glued. All ten triangles oriented counterclockwise have boundary \(2c\), where \(c = 4\to5\to6\to4\) is half the rim. In the last step, try to find a set of triangles whose mod-2 boundary is \(c\) alone.{/snippet}
 </Figure>
 
 <p>In symbols, with \(c = [4,5] + [5,6] - [4,6]\),</p>
 
-\[ \partial\Big(\sum_{10\text{ triangles}} \pm\, t\Big) \;=\; 2c. \]
+\[ \partial\Big(\sum_{t} \pm\, t\Big) \;=\; 2c. \]
 
 <p>And \(c\) is not a boundary. Over \(\Z/2\) a 2-chain is a set of triangles, and there are only \(2^{10} = 1024\) of them; a computer (or a patient reader) checks that no set has boundary \(c\). An integer chain \(x\) with \(\partial x = c\) would give such a set by reducing mod 2, so none exists. Hence \([c]\) generates \(H_1(\RP^2) \cong \Z/2\). In fact each of the ten triangles of edges that are <em>not</em> faces, such as \(1 \to 2 \to 4 \to 1\), is a cycle in this same class. They play the part of the projective lines, the loops that cross the hexagon from a rim point to its opposite.</p>
 
-<Figure num="3.4.8" title="The loop c on Boy’s surface" hint="Walk round the rim · drag to rotate">
+<Figure num="3.4.8" title="Round the rim on Boy’s surface" hint="Walk round the rim · drag to rotate">
 	<BoySurface3D />
 	{#snippet caption()}Boy’s surface, a model of \(\RP^2\) in space that is allowed to pass through itself, carrying the same ten triangles. The gold loop is \(c\). On the hexagon it was half of the rim; here the two halves of the rim land on the same curve. A walker who keeps just inside the rim and goes round it once (teal) runs along \(c\) twice, the second time on the other side of it. That is \(\partial(\sum \pm t) = 2c\), made visible.{/snippet}
 </Figure>
@@ -246,7 +246,8 @@
 
 <Theorem id="thm-top-homology" label="Theorem (orientability and top homology)">
 	<p>Let \(S\) be a triangulated closed connected surface. Then</p>
-	\[ H_2(S) \cong \begin{cases} \Z & \text{if } S \text{ is orientable,} \\ 0 & \text{if } S \text{ is not,} \end{cases} \qquad\text{while}\qquad H_2(S;\Z/2) \cong \Z/2 \text{ always.} \]
+	\[ H_2(S) \cong \begin{cases} \Z & \text{if the surface is orientable,} \\ 0 & \text{if it is not,} \end{cases} \]
+	<p>while \(H_2(S;\Z/2) \cong \Z/2\) always.</p>
 </Theorem>
 
 <Proof>
