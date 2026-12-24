@@ -8,6 +8,7 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { renderMathInText } from '$lib/katex/render';
 	import { cupSpaces, crossingsFor, entryTeX, type CupSpace } from './spaces';
+	import { isFa, num, t } from '$lib/i18n';
 	import { boxMap, coChevrons, midArrow, pathD, type Map2, type Pt } from './draw';
 
 	const spaces = cupSpaces();
@@ -64,15 +65,43 @@
 		});
 	}
 
+	// The two circles of the wedge, as petals through the common point P: a petal is
+	// r = L cos(2.5 (φ − φ₀)), so each stays on its own side and they meet at P alone.
+	const P: Pt = [210, 164];
+	const LEN = 150;
+	const TILT = (50 * Math.PI) / 180;
+	const onPetal = (side: 1 | -1, r: number, phi: number): Pt => [P[0] + side * r * Math.cos(phi), P[1] - r * Math.sin(phi)];
+	const petal = (side: 1 | -1) =>
+		Array.from({ length: 73 }, (_, i) => {
+			const d = (i / 72 - 0.5) * (Math.PI / 2.5);
+			return onPetal(side, LEN * Math.cos(2.5 * d), TILT + d);
+		})
+			.map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(2)} ${q[1].toFixed(2)}`)
+			.join(' ') + ' Z';
+	const petals = ([[-1, 0], [1, 1]] as [1 | -1, number][]).map(([side, i]) => ({
+		i,
+		d: petal(side),
+		from: onPetal(side, LEN - 11, TILT),
+		to: onPetal(side, LEN + 11, TILT),
+		name: onPetal(side, LEN + 30, TILT)
+	}));
+
+	const signedSum = $derived(crossings.reduce((a, c) => a + c.sign, 0));
+	const crossingNote = $derived(
+		t(`${crossings.length} crossing${crossings.length === 1 ? '' : 's'}`, `${num(crossings.length)} تقاطع`) +
+			(S.coeff === 'Z' && crossings.length ? t(` (signed sum ${num(signedSum).replace('-', '−')})`, ` (جمع با علامت: ${num(signedSum)})`) : '') +
+			(cell[0] === cell[1] ? t(' with a pushed-off copy', ' با نسخهٔ کنارزده') : '')
+	);
+
 	const isOn = (i: number) => cell[0] === i || cell[1] === i;
 
 	/** a spot inside the picture near the end of a fence, on the left of its direction */
 	function labelSpot(arc: Pt[], m: Map2): Pt {
 		const a = m(arc[0]);
 		const b = m(arc[arc.length - 1]);
-		const t = 0.84;
-		const x = a[0] + (b[0] - a[0]) * t;
-		const y = a[1] + (b[1] - a[1]) * t;
+		const s = 0.84;
+		const x = a[0] + (b[0] - a[0]) * s;
+		const y = a[1] + (b[1] - a[1]) * s;
 		const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
 		// left of travel in SVG coordinates (y down) is (uy, −ux)
 		return [x + ((b[1] - a[1]) / l) * 15, y - ((b[0] - a[0]) / l) * 15];
@@ -84,17 +113,20 @@
 		<Segmented
 			bind:value={id}
 			onchange={pickSpace}
-			label="Choose a space"
+			label={t('Choose a space', 'یک فضا انتخاب کنید')}
 			options={spaces.map((s) => ({
 				value: s.id,
-				label: { torus: 'T²', wedge: 'S¹∨S¹∨S²', genus2: 'Σ₂', rp2: 'ℝP² mod 2', klein: 'K mod 2', torus2: 'T² mod 2' }[s.id] ?? s.name
+				label: { torus: 'T²', wedge: 'S¹∨S¹∨S²', genus2: 'Σ₂', rp2: t('ℝP² mod 2', '\u2066ℝP²\u2069 به پیمانهٔ ۲'), klein: t('K mod 2', 'K به پیمانهٔ ۲'), torus2: t('T² mod 2', '\u2066T²\u2069 به پیمانهٔ ۲') }[s.id] ?? s.name
 			}))}
 		/>
 	</div>
 	<div class="body">
 		<div class="pic">
-			<Svg viewBox="0 0 420 380" maxHeight={400} label="The chosen surface drawn as a polygon with glued sides, with one coloured fence for each basis class of its first cohomology; the selected product's fences and their crossing points are highlighted.">
-<defs>
+			<Svg viewBox="0 0 420 380" maxHeight={400} label={t(
+				"The chosen surface drawn as a polygon with glued sides, with one coloured fence for each basis class of its first cohomology; the selected product's fences and their crossing points are highlighted.",
+				'رویهٔ انتخاب‌شده به شکل چندضلعی‌ای با ضلع‌های چسبیده، با یک پرچین رنگی برای هر ردهٔ پایهٔ کوهمولوژی اولش؛ پرچین‌های ضربِ انتخاب‌شده و نقطه‌های تقاطعشان پررنگ‌اند.'
+			)}>
+			<defs>
 				<filter id="ct-glow" filterUnits="userSpaceOnUse" x="-40" y="-40" width="500" height="460">
 					<feGaussianBlur stdDeviation="2.6" result="b" />
 					<feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
@@ -158,24 +190,29 @@
 							<stop offset="1" stop-color="#ee8fbf" stop-opacity="0.12" />
 						</radialGradient>
 					</defs>
-					<circle cx="210" cy="250" r="92" fill="url(#ct-sph)" stroke="rgba(200,192,170,0.5)" stroke-width="1.5" />
-					<ellipse cx="210" cy="250" rx="92" ry="22" fill="none" stroke="rgba(200,192,170,0.25)" stroke-dasharray="4 5" />
-					<circle cx="146" cy="115" r="68" class="wloop" style="--c:var(--gold-bright)" />
-					<circle cx="274" cy="115" r="68" class="wloop" style="--c:var(--teal)" />
-					<circle cx="210" cy="158" r="6" fill="url(#vertex-fill)" stroke="#060912" />
-					<!-- gates (fences on circles) -->
-					<line x1="68" y1="100" x2="88" y2="104" class="gate" class:on={isOn(0)} style="--c:var(--gold-bright)" />
-					<line x1="352" y1="100" x2="332" y2="104" class="gate" class:on={isOn(1)} style="--c:var(--teal)" />
-					<SvgTeX x={52} y={78} tex={'\\alpha'} color="var(--gold-bright)" size={17} w={30} h={24} />
-					<SvgTeX x={368} y={78} tex={'\\beta'} color="var(--teal)" size={17} w={30} h={24} />
-					<SvgTeX x={210} y={250} tex={'S^2'} color="var(--ink-dim)" size={17} w={40} h={24} />
-					<text x="210" y="368" class="t-ui note-t">fences on different circles never meet</text>
+					<circle cx="210" cy="256" r="92" fill="url(#ct-sph)" stroke="rgba(200,192,170,0.5)" stroke-width="1.5" />
+					<ellipse cx="210" cy="256" rx="92" ry="22" fill="none" stroke="rgba(200,192,170,0.25)" stroke-dasharray="4 5" />
+					{#each petals as q (q.i)}
+						{@const c = S.classes[q.i]}
+						<path d={q.d} class="wloop" style="--c:{c.color}" />
+						<!-- a gate: the fence of a class on a circle is a single point to pass -->
+						<line x1={q.from[0]} y1={q.from[1]} x2={q.to[0]} y2={q.to[1]} class="gate" class:on={isOn(q.i)} style="--c:{c.color}" />
+						<SvgTeX x={q.name[0]} y={q.name[1]} tex={c.tex} color={c.color} size={17} w={30} h={24} />
+					{/each}
+					<circle cx={P[0]} cy={P[1]} r="6" fill="url(#vertex-fill)" stroke="#060912" />
+					<SvgTeX x={210} y={300} tex={'S^2'} color="var(--ink-dim)" size={17} w={40} h={24} />
 				{/if}
 			</Svg>
 		</div>
 		<div class="info ui">
 			<div class="groups"><TeX tex={`H^0 = ${S.groups[0]},\\quad H^1 = ${S.groups[1]},\\quad H^2 = ${S.groups[2]}`} /></div>
-			<div class="coef">coefficients <TeX tex={S.coeff === 'Z' ? '\\Z' : '\\Z/2'} />; <TeX tex={S.gen} /> generates <TeX tex="H^2" /></div>
+			<div class="coef">
+				{#if isFa()}
+					ضرایب در <TeX tex={S.coeff === 'Z' ? '\\Z' : '\\Z/2'} />؛ <TeX tex={S.gen} /> مولد <TeX tex="H^2" /> است
+				{:else}
+					coefficients <TeX tex={S.coeff === 'Z' ? '\\Z' : '\\Z/2'} />; <TeX tex={S.gen} /> generates <TeX tex="H^2" />
+				{/if}
+			</div>
 			<table class="mt">
 				<thead>
 					<tr>
@@ -195,7 +232,7 @@
 										class="cellb"
 										class:sel={cell[0] === i && cell[1] === j}
 										class:nz={v !== 0}
-										aria-label="product of class {i + 1} and class {j + 1}"
+										aria-label={t(`product of class ${i + 1} and class ${j + 1}`, `حاصل‌ضرب ردهٔ ${num(i + 1)} در ردهٔ ${num(j + 1)}`)}
 										onclick={() => (cell = [i, j])}><TeX tex={entryTeX(v, S.gen)} /></button
 									>
 								</td>
@@ -207,11 +244,7 @@
 			<div class="pick">
 				<TeX tex={cellTeX} />
 				{#if S.fences}
-					<span class="cnt"
-						>{crossings.length} crossing{crossings.length === 1 ? '' : 's'}{S.coeff === 'Z' && crossings.length
-							? ` (signed sum ${crossings.reduce((a, c) => a + c.sign, 0)})`
-							: ''}{cell[0] === cell[1] ? ' with a pushed-off copy' : ''}</span
-					>
+					<span class="cnt">{crossingNote}</span>
 				{/if}
 			</div>
 			<p class="moral">{@html renderMathInText(S.moral)}</p>
@@ -234,7 +267,7 @@
 		gap: 0.6rem 1.4rem;
 		align-items: center;
 	}
-	@container figure (max-width: 760px) {
+	@container figure (max-width: 700px) {
 		.body {
 			grid-template-columns: minmax(0, 1fr);
 		}
@@ -304,10 +337,6 @@
 	.gate.on {
 		opacity: 1;
 		filter: url(#ct-glow);
-	}
-	.note-t {
-		text-anchor: middle;
-		font-size: 11px;
 	}
 	.info {
 		display: grid;

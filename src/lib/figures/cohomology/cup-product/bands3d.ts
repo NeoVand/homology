@@ -8,14 +8,13 @@ import { surfaceNormal, torus, type SurfaceFn } from '$lib/three/surfaces';
 export type UV = [number, number];
 
 /**
- * The torus seen from outside with the standard orientation: the flat square
- * (x to the right, y up) is wrapped so that x runs around the hole and y around
- * the tube, and "counterclockwise in the square" is counterclockwise when the
- * surface is viewed from outside.
+ * The square rolled up into a torus as everywhere in the book: x (the side a)
+ * runs round the tube and y (the side b) round the hole. Counterclockwise in the
+ * square is counterclockwise on the torus seen from outside.
  */
 export function orientedTorus(R = 1.6, r = 0.62): SurfaceFn {
 	const f = torus(R, r);
-	return (x, y, t) => f(((x % 1) + 1) % 1, ((((1 - y) % 1) + 1) % 1), t);
+	return (x, y, t) => f(((y % 1) + 1) % 1, ((x % 1) + 1) % 1, t);
 }
 
 const bandVertex = /* glsl */ `
@@ -110,8 +109,9 @@ export interface BandFrame {
 	B: THREE.Vector3;
 	/** outward unit normal */
 	N: THREE.Vector3;
-	/** the parameter-space vector that maps to B */
+	/** the parameter-space vectors that map to B and to T */
 	Bp: UV;
+	Tp: UV;
 }
 
 /** The moving frame of a curve c(t) (in flat coordinates) drawn on surface f. */
@@ -122,7 +122,10 @@ export function frameAt(f: SurfaceFn, c: (t: number) => UV, t: number, dt = 1e-4
 	const tp: UV = [(x1 - x0) / (2 * dt), (y1 - y0) / (2 * dt)];
 	const [Jx, Jy] = jacobian(f, x, y);
 	const N = new THREE.Vector3().crossVectors(Jx, Jy).normalize();
-	const T = new THREE.Vector3().copy(Jx).multiplyScalar(tp[0]).addScaledVector(Jy, tp[1]).normalize();
+	const T = new THREE.Vector3().copy(Jx).multiplyScalar(tp[0]).addScaledVector(Jy, tp[1]);
+	const speed = T.length();
+	const Tp: UV = [tp[0] / speed, tp[1] / speed];
+	T.divideScalar(speed);
 	// right of travel when viewed from outside: T × N
 	const B = new THREE.Vector3().crossVectors(T, N).normalize();
 	// parameter-space vector mapping to B: solve (JᵀJ) w = Jᵀ B
@@ -135,7 +138,7 @@ export function frameAt(f: SurfaceFn, c: (t: number) => UV, t: number, dt = 1e-4
 	const Bp: UV = [(g22 * r1 - g12 * r2) / det, (g11 * r2 - g12 * r1) / det];
 	const P = new THREE.Vector3();
 	f(x, y, P);
-	return { P, T, B, N, Bp };
+	return { P, T, B, N, Bp, Tp };
 }
 
 /**
@@ -200,14 +203,28 @@ export function crossingPatch(f: SurfaceFn, cA: (t: number) => UV, tA: number, c
 	const B = frameAt(f, cB, tB);
 	const sAB = B.T.dot(A.B);
 	const sBA = A.T.dot(B.B);
-	const mu = w / (Math.abs(sAB) < 0.25 ? 0.25 * Math.sign(sAB || 1) : sAB);
-	const la = w / (Math.abs(sBA) < 0.25 ? 0.25 * Math.sign(sBA || 1) : sBA);
+	// where the bands run almost side by side their overlap is long: show its middle
+	const mu = w / (Math.abs(sAB) < 0.45 ? 0.45 * Math.sign(sAB || 1) : sAB);
+	const la = w / (Math.abs(sBA) < 0.45 ? 0.45 * Math.sign(sBA || 1) : sBA);
 	const X = A.P.clone().addScaledVector(A.N, 0.02);
-	const corner = (i: number, j: number) => X.clone().addScaledVector(A.T, i * la).addScaledVector(B.T, j * mu);
-	const pts = [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)];
+	const [x0, y0] = cA(tA);
+	// a small sheet that follows the surface
+	const n = 8;
+	const pos: number[] = [];
+	const idx: number[] = [];
+	for (let i = 0; i <= n; i++)
+		for (let j = 0; j <= n; j++) {
+			const [a, b] = [la * ((2 * i) / n - 1), mu * ((2 * j) / n - 1)];
+			const { P } = liftPoint(f, x0 + a * A.Tp[0] + b * B.Tp[0], y0 + a * A.Tp[1] + b * B.Tp[1], 0.02);
+			pos.push(P.x, P.y, P.z);
+			if (i < n && j < n) {
+				const k = i * (n + 1) + j;
+				idx.push(k, k + 1, k + n + 1, k + 1, k + n + 2, k + n + 1);
+			}
+		}
 	const geo = new THREE.BufferGeometry();
-	geo.setAttribute('position', new THREE.Float32BufferAttribute(pts.flatMap((p) => [p.x, p.y, p.z]), 3));
-	geo.setIndex([0, 1, 2, 0, 2, 3]);
+	geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+	geo.setIndex(idx);
 	const mat = new THREE.MeshBasicMaterial({
 		color: color(col),
 		transparent: true,
@@ -217,7 +234,64 @@ export function crossingPatch(f: SurfaceFn, cA: (t: number) => UV, tA: number, c
 	});
 	const mesh = new THREE.Mesh(geo, mat);
 	mesh.renderOrder = 7;
-	return { mesh, center: X, normal: A.N };
+	return { mesh, center: X, normal: A.N, corner: A.T.clone().add(B.T).normalize() };
+}
+
+/**
+ * The fence α on the torus of radii R, r: a loop round the hole at height x = u of
+ * the tube, with a fold near y = y0. The fold is a bend whose heading swings out
+ * and back, θ(s) = 2.6·bend·sin²(πs/L): at bend 0 the loop is straight, at 1 it
+ * runs forwards, back and forwards again, so it passes y0 three times.
+ */
+export function foldedLoop(u: number, y0: number, bend: number, R = 1.6, r = 0.62): (t: number) => UV {
+	const L = 1.8;
+	const hole = 2 * Math.PI * (R + r * Math.cos(2 * Math.PI * u));
+	const tube = 2 * Math.PI * r;
+	const N = 400;
+	const h = L / N;
+	const theta = (s: number) => 2.6 * bend * Math.sin((Math.PI * s) / L) ** 2;
+	// positions along the fold, by Simpson's rule
+	const X = [0];
+	const Z = [0];
+	for (let i = 0; i < N; i++) {
+		const [a, m, b] = [theta(i * h), theta((i + 0.5) * h), theta((i + 1) * h)];
+		X.push(X[i] + (h / 6) * (Math.cos(a) + 4 * Math.cos(m) + Math.cos(b)));
+		Z.push(Z[i] + (h / 6) * (Math.sin(a) + 4 * Math.sin(m) + Math.sin(b)));
+	}
+	const [dX, dZ] = [X[N], Z[N]];
+	const rest = hole - dX;
+	const total = L + rest;
+	return (t) => {
+		const turns = Math.floor(t);
+		const s = (t - turns) * total;
+		let x: number;
+		let z: number;
+		if (s < L) {
+			// cubic interpolation with the known headings, so that the tangent is smooth
+			const i = Math.min(N - 1, Math.floor(s / h));
+			const f = s / h - i;
+			const [a, b] = [theta(i * h), theta((i + 1) * h)];
+			const mix = (p: number, m: number, q: number, n: number) =>
+				p * (2 * f ** 3 - 3 * f ** 2 + 1) + m * h * (f ** 3 - 2 * f ** 2 + f) + q * (3 * f ** 2 - 2 * f ** 3) + n * h * (f ** 3 - f ** 2);
+			x = mix(X[i], Math.cos(a), X[i + 1], Math.cos(b));
+			z = mix(Z[i], Math.sin(a), Z[i + 1], Math.sin(b));
+		} else {
+			// the long way back, returning gently to the height where the fold began
+			const f = (s - L) / rest;
+			x = dX + s - L;
+			z = dZ * (1 - f * f * f * (10 - 15 * f + 6 * f * f));
+		}
+		return [u + (z - dZ / 2) / tube, turns + y0 + (x - dX / 2) / hole];
+	};
+}
+
+/** The same loop pushed off itself towards its co-oriented side, a distance d along the surface. */
+export function pushedOff(f: SurfaceFn, c: (t: number) => UV, d: number): (t: number) => UV {
+	return (t) => {
+		const [x, y] = c(t);
+		const { Bp } = frameAt(f, c, t);
+		return [x + d * Bp[0], y + d * Bp[1]];
+	};
 }
 
 /** Solve c(t) ≈ p for t on a sampled curve (nearest sample, then refine). */

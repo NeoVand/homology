@@ -116,7 +116,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'push-off',
 		term: 'Push-off',
-		def: 'A copy of a curve moved slightly to one side. The square \\(\\alpha\\smile\\alpha\\) of a class on a surface counts the crossings of its fence with a push-off; on a torus a push-off never crosses, on \\(\\RP^2\\) it must cross once.',
+		def: 'A copy of a curve moved slightly to one side. The square \\(\\alpha\\smile\\alpha\\) of a class on a surface counts the crossings of its fence with a push-off; on a torus a push-off can always avoid the fence, on \\(\\RP^2\\) it must cross it.',
 		chapter,
 		anchor: 'mod-two',
 		see: ['fence', 'cup-square']

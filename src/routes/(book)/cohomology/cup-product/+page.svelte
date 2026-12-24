@@ -28,6 +28,7 @@
 	import CupTable from '$lib/figures/cohomology/cup-product/CupTable.svelte';
 	import PushOff from '$lib/figures/cohomology/cup-product/PushOff.svelte';
 	import SignShuffle from '$lib/figures/cohomology/cup-product/SignShuffle.svelte';
+	import ThreeWalls from '$lib/figures/cohomology/cup-product/ThreeWalls.svelte';
 
 	const reading = [
 		{
@@ -58,7 +59,7 @@
 			title: 'Differential Forms in Algebraic Topology',
 			author: 'Raoul Bott and Loring Tu (Springer GTM 82, 1982)',
 			url: 'https://link.springer.com/book/10.1007/978-1-4757-3951-0',
-			note: 'Builds the whole subject from wedge products of forms, exactly the smooth picture of our second section. The Künneth formula and the cohomology of projective spaces appear early. Graduate level.',
+			note: 'Builds the whole subject from wedge products of forms, exactly the smooth picture of our third section. The Künneth formula and the cohomology of projective spaces appear early. Graduate level.',
 			kind: 'book' as const
 		},
 		{
@@ -393,7 +394,8 @@
 
 <Warning title="Not commutative on the nose">
 	<p>
-		In the figure, set \(\varphi\) to \(2,1,3\) and \(\psi\) to \(-1,3,2\) on the three edges. Then
+		In the figure, give \(\varphi\) the values \(2,1,3\) and \(\psi\) the values \(-1,3,2\) on the front, back and
+		long edge, in that order. Then
 		\((\varphi\smile\psi)(\sigma)=2\cdot 3 = 6\) but \((\psi\smile\varphi)(\sigma) = (-1)\cdot 1 = -1\).
 		At the level of cochains the order of the factors matters. What survives in cohomology is subtler,
 		and more interesting: we will see that the order matters <em>only up to a sign</em>.
@@ -661,10 +663,12 @@
 <h3 id="bands">The same computation on a round torus</h3>
 
 <p>
-	Here is the same story on a round, glassy torus. The gold band is the fence \(\alpha\), running around
-	the tube; the teal band is \(\beta\), running around the hole. The little chevrons on each band point in
-	the direction in which crossing it counts \(+1\). Where the bands cross, a rose patch glows: that is the
-	support of \(\alpha\smile\beta\).
+	Now roll the square up into a round, glassy torus, the way we did in <Ref to="topology/gluing" />: the side \(a\) goes
+	around the tube and the side \(b\) around the hole. The fence \(\alpha\) stands upright in the square, parallel
+	to \(b\), so it becomes the gold band that runs around the <em>hole</em>. What it counts is trips around the <em>tube</em>:
+	nobody can go around the tube once without crossing it. The teal band is \(\beta\). It is parallel to \(a\), so it runs around the tube,
+	and it counts trips around the hole. The little chevrons on each band point in the direction in which crossing it
+	counts \(+1\). Where the bands cross, a rose patch glows: that is the support of \(\alpha\smile\beta\).
 </p>
 
 <Figure num="4.5.4" title="Bands on a torus" hint="Drag a band to slide it · drag elsewhere to rotate · play the bend">
@@ -806,7 +810,9 @@
 	<p>
 		With coefficients in a field \(F\) (such as \(\Q\), \(\R\), \(\Z/2\)) and spaces built from finitely many
 		cells, the cross products of basis elements form a basis of the cohomology of the product:
-		\(H^*(X\times Y;F)\cong H^*(X;F)\otimes H^*(Y;F)\), and this is an isomorphism of rings.
+		\(H^*(X\times Y;F)\cong H^*(X;F)\otimes H^*(Y;F)\). It is an isomorphism of rings, once the right-hand side is multiplied
+		with the usual sign for changing the order of two factors:
+		\((a\otimes b)(c\otimes d) = (-1)^{|b||c|}\,ac\otimes bd\), where \(|b|\) and \(|c|\) are the degrees of \(b\) and \(c\).
 		<Cite k="hatcher2002" loc="Theorem 3.15" />
 	</p>
 </Theorem>
@@ -924,7 +930,7 @@
 <Remark>
 	<p>
 		The squaring map detects one-sidedness. A fence whose square is nonzero is one whose thin neighbourhood
-		is a Möbius band rather than a ribbon — that is exactly why its push-off cannot escape. This is the
+		is a Möbius band rather than an untwisted ribbon — that is exactly why its push-off cannot escape. This is the
 		first glimpse of <em>Wu’s formula</em>, \(x\smile x = w_1\smile x\) on a closed surface, where \(w_1\) is the
 		class that measures orientability; we meet \(w_1\) in <Ref to="cohomology/characteristic-classes" />.
 	</p>
@@ -936,7 +942,7 @@
 	The projective plane is the first of a family. The real projective space \(\RP^n\) is the set of lines
 	through the origin in \(\R^{n+1}\), and the complex projective space \(\CP^n\) is the set of complex
 	lines through the origin in \(\C^{n+1}\) — a space of real dimension \(2n\). Their cohomology rings are as
-	simple as rings can be, and we state them without proof (Hatcher proves them in three different ways <Cite k="hatcher2002" loc="Theorem 3.19" />):
+	simple as rings can be, and we state them without proof (Hatcher gives more than one proof <Cite k="hatcher2002" loc="Theorem 3.19" />):
 </p>
 \[ H^*(\RP^n;\Z/2) = \Z/2[x]/(x^{n+1}),\ \ |x|=1, \qquad\qquad H^*(\CP^n;\Z) = \Z[x]/(x^{n+1}),\ \ |x|=2. \]
 <p>
@@ -999,10 +1005,23 @@
 	dual to intersection of submanifolds”, and adds: “This is arguably the most important thing to know about
 	cup product.” <Cite k="hutchings2011" /> In an \(n\)-dimensional manifold, a class of degree \(p\) can often be drawn as an
 	\((n-p)\)-dimensional “wall” (a fence is the case \(n=2\), \(p=1\)), and to multiply two classes you
-	intersect their walls. On the three-dimensional torus, for instance, each degree-1 class \(\alpha_i\) is a
-	wall \(x_i=\text{constant}\), a whole 2-torus. Two such walls meet in a circle, and the circle pierces the third
-	wall in a single point — which is why \(\alpha_1\smile\alpha_2\smile\alpha_3\) generates \(H^3(T^3)\). Daniel
-	Tubbenhauer, in his video on the cohomology ring, packs this into a slogan: codimension \(k\) meets codimension
+	intersect their walls. The three-dimensional torus shows it well. It is a solid cube whose opposite faces are
+	glued, so that whatever leaves through one face comes back through the opposite one. The degree-1 class \(\alpha_i\)
+	is the wall \(x_i=\text{constant}\), a slice of the cube; the gluing closes it up into a whole 2-torus.
+</p>
+
+<Figure num="4.5.8" title="Walls in the 3-torus" hint="Choose a product · slide the walls · drag to rotate">
+	<ThreeWalls />
+	{#snippet caption()}
+		The cube is the 3-torus \(T^3\): opposite faces are glued. Two walls meet in a line which, because the top is glued
+		to the bottom, is a circle. That circle meets the third wall in exactly one point, wherever the walls stand. A wall
+		and a pushed-off copy of it never meet, so \(\alpha_1\smile\alpha_1=0\).
+	{/snippet}
+</Figure>
+
+<p>
+	Two walls meet in a circle, and the circle pierces the third wall in a single point — which is why
+	\(\alpha_1\smile\alpha_2\smile\alpha_3\) generates \(H^3(T^3)\). Daniel Tubbenhauer, in his video on the cohomology ring, packs this into a slogan: codimension \(k\) meets codimension
 	\(l\) in codimension \(k+l\). The slogan needs the walls to cross cleanly, the way two lines cross in an “×”.
 	Two curves that merely touch, tangent to each other, give no honest count until one of them is nudged, which
 	is why the key idea above asks for fences “in general position”. Making all this precise — saying exactly

@@ -10,40 +10,38 @@
 	import { glassMesh, glowPoint, disposeTree } from '$lib/three/materials';
 	import { surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
-	import { bandMesh, crossingPatch, fovFitter, nearestParam, orientedTorus, liftPoint, type UV } from './bands3d';
+	import { bandMesh, crossingPatch, foldedLoop, fovFitter, nearestParam, orientedTorus, pushedOff, liftPoint, type UV } from './bands3d';
 	import { arcCrossings, fenceCochain, samplePath, squareModel, wrapToSquare } from './flat';
 	import { cup11, evaluate, orientTriangles } from './cup';
+	import { t as say } from '$lib/i18n';
 
 	type Mode = 'ab' | 'ba' | 'aa' | 'bb';
 	let mode = $state<Mode>('ab');
-	let uA = $state(0.25);
-	let vB = $state(0.86);
+	// α sits at x = uA (a height on the tube), β at y = vB (a place along the hole)
+	let uA = $state(0.15);
+	let vB = $state(0.25);
 	let wiggle = $state(0);
 	const frac = (x: number) => x - Math.floor(x);
 
 	const grid = squareModel('torus', 12);
 	const T = orientTriangles(grid.D)!;
 
-	// the fences as curves in the flat square (x around the hole, y around the tube)
-	function alphaCurve(u: number, w: number, shift = 0): (t: number) => UV {
-		const A = 2.6 * w;
-		const B = 0.055 * w;
-		const wl = Math.hypot(B, A / (4 * Math.PI)) || 1;
-		const dir: UV = w > 0 ? [-B / wl, A / (4 * Math.PI) / wl] : [1, 0];
-		return (t) => [
-			u + 0.0013 - B * Math.sin(4 * Math.PI * t) + shift * dir[0],
-			0.0371 + t + (A / (4 * Math.PI)) * Math.sin(4 * Math.PI * t) + shift * dir[1]
-		];
-	}
-	function betaCurve(v: number, shift = 0): (t: number) => UV {
-		return (t) => [0.0007 + 1 - t, v + 0.0011 + shift];
-	}
+	const R0 = 1.6;
+	const r0 = 0.62;
+	const surfaceFn = orientedTorus(R0, r0);
+	/** how far a copy is pushed off its fence */
+	const PUSH = 0.18;
+
+	// the fences as curves in the flat square (x round the tube, y round the hole):
+	// α runs up the square, so it goes round the hole; β runs across it, round the tube
+	const alphaCurve = (u: number, w: number) => foldedLoop(u + 0.0013, 0.2537, w, R0, r0);
+	const betaCurve = (v: number): ((t: number) => UV) => (t) => [0.0007 + 1 - t, v + 0.0011];
 
 	const sim = $derived.by(() => {
 		const a = alphaCurve(uA, wiggle);
 		const b = betaCurve(vB);
-		const a2 = alphaCurve(uA, wiggle, 0.034);
-		const b2 = betaCurve(vB, 0.13);
+		const a2 = pushedOff(surfaceFn, a, PUSH);
+		const b2 = pushedOff(surfaceFn, b, PUSH);
 		const curves =
 			mode === 'aa'
 				? [
@@ -79,18 +77,16 @@
 		const s = sim.crossings.map((c) => (c.sign > 0 ? '(+1)' : '(-1)'));
 		const total = sim.crossings.reduce((x, c) => x + c.sign, 0);
 		const t = total > 0 ? `+${total}` : `${total}`;
-		if (!s.length) return '\\text{no crossings} \\;\\Rightarrow\\; 0';
+		if (!s.length) return `\\text{${say('no crossings', 'بی‌تقاطع')}} \\;\\Rightarrow\\; 0`;
 		return s.length === 1 ? t : `${s.join('+')} = ${t}`;
 	});
 
 	let api: { rebuild(): void } | null = null;
-	const R0 = 1.6;
-	const r0 = 0.62;
 	const W = 0.1;
 
 	function setup(ctx: SceneContext) {
 		const { scene, THREE } = ctx;
-		const f = orientedTorus(R0, r0);
+		const f = surfaceFn;
 		const surf = glassMesh(surfaceGeometry(f, 180, 72), { opacity: 0.74, grid: [48, 18], gridStrength: 0.18, brightness: 0.85 });
 		scene.add(surf);
 		const dynamic = new THREE.Group();
@@ -105,7 +101,7 @@
 			labels = [];
 			const s = sim;
 			for (const [k, cv] of s.curves.entries()) {
-				const mesh = bandMesh(f, cv.c, W, cv.col, { opacity: k === 1 && (mode === 'aa' || mode === 'bb') ? 0.8 : 1, anim, segments: 320 });
+				const mesh = bandMesh(f, cv.c, mode === 'aa' || mode === 'bb' ? 0.065 : W, cv.col, { opacity: k === 1 && (mode === 'aa' || mode === 'bb') ? 0.8 : 1, anim, segments: 320 });
 				dynamic.add(mesh);
 			}
 			ctx.camera.updateMatrixWorld();
@@ -117,7 +113,7 @@
 				dynamic.add(patch.mesh);
 				const dot = glowPoint(patch.center.clone().addScaledVector(patch.normal, 0.01), { color: 'rose', size: 0.035, halo: 8 });
 				dynamic.add(dot);
-				const lp = patch.center.clone().addScaledVector(patch.normal, 0.26);
+				const lp = patch.center.clone().addScaledVector(patch.normal, 0.08).addScaledVector(patch.corner, 0.3);
 				labels.push(ctx.label(lp, c.sign > 0 ? '+1' : '−1', { className: 'rose sign3d', normal: patch.normal }));
 				taken.push(ctx.project(lp));
 			}
@@ -175,7 +171,7 @@
 			if (fit()) ctx.invalidate();
 		});
 
-		// ── grab a band and slide it: α around the hole, β around the tube ──
+		// ── grab a band and slide it: α round the tube, β along the hole ──
 		const { canvas, controls } = ctx;
 		const surface = surf.children[1];
 		const onSurface = (e: PointerEvent) => {
@@ -269,13 +265,16 @@
 			animate
 			camera={{ position: [0.2, 3.3, 5.5], fov: 38 }}
 			controls={{ autoRotate: false }}
-			label="A glassy torus with a gold band running around its tube and a teal band running around its hole; either band can be dragged along the surface. Where the bands cross, a small rose patch glows; signs +1 or −1 mark each crossing."
+			label={say(
+				'A glassy torus with a gold band running around its hole and a teal band running around its tube; either band can be dragged along the surface. Where the bands cross, a small rose patch glows; signs +1 or −1 mark each crossing.',
+				'چنبره‌ای شیشه‌ای با نواری طلایی به دور حفره و نواری فیروزه‌ای به دور لوله؛ هر دو نوار را می‌شود روی سطح کشید. جایی که نوارها به هم می‌رسند تکه‌ای صورتی می‌درخشد و علامت ‎+1‎ یا ‎−1‎ کنار آن است.'
+			)}
 		/>
 		<div
 			class="keys"
 			role="slider"
 			tabindex="0"
-			aria-label="Band α: arrow keys slide it around the hole"
+			aria-label={say('Band α: arrow keys slide it around the tube', 'نوار α: کلیدهای جهت آن را دورِ لوله می‌لغزانند')}
 			aria-valuemin={0}
 			aria-valuemax={99}
 			aria-valuenow={Math.round(uA * 100)}
@@ -285,7 +284,7 @@
 			class="keys"
 			role="slider"
 			tabindex="0"
-			aria-label="Band β: arrow keys slide it around the tube"
+			aria-label={say('Band β: arrow keys slide it along the hole', 'نوار β: کلیدهای جهت آن را دورِ حفره می‌لغزانند')}
 			aria-valuemin={0}
 			aria-valuemax={99}
 			aria-valuenow={Math.round(vB * 100)}
@@ -294,21 +293,21 @@
 	</div>
 	<div class="readout ui" aria-live="polite">
 		<div class="row">
-			<span class="k">Signed crossings</span>
+			<span class="k">{say('Signed crossings', 'تقاطع‌ها با علامت')}</span>
 			<span class="v"><TeX tex={`\\langle ${pairTeX}, [T^2]\\rangle = ${sumTeX}`} /></span>
 		</div>
 		<div class="row">
-			<span class="k">Front face × back face</span>
+			<span class="k">{say('Front face × back face', 'وجه جلویی × وجه پشتی')}</span>
 			<span class="v"
 				><TeX tex={`\\textstyle\\sum_\\sigma \\pm(${pairTeX})(\\sigma) = ${sim.cupValue > 0 ? '+' : ''}${sim.cupValue}`} />
-				<span class="small">on a 12 × 12 triangulation</span></span
+				<span class="small">{say('on a 12 × 12 triangulation', 'روی مثلث‌بندیِ ۱۲ در ۱۲')}</span></span
 			>
 		</div>
 	</div>
 	<div class="ctl ui">
 		<Segmented
 			bind:value={mode}
-			label="Which product"
+			label={say('Which product', 'کدام ضرب')}
 			options={[
 				{ value: 'ab', label: 'α ⌣ β' },
 				{ value: 'ba', label: 'β ⌣ α' },
@@ -316,7 +315,7 @@
 				{ value: 'bb', label: 'β ⌣ β' }
 			]}
 		/>
-		<Timeline bind:value={wiggle} from="α straight" to="α bent" duration={3} label="Bending α into an S" />
+		<Timeline bind:value={wiggle} from={say('α straight', 'α راست')} to={say('α bent', 'α خمیده')} duration={3} label={say('Bending α into an S', 'خم کردن α به شکل S')} />
 	</div>
 </div>
 

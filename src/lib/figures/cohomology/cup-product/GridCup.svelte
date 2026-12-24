@@ -9,6 +9,7 @@
 	import { squareModel, fenceCochain, type Pt } from './flat';
 	import { cup11 } from './cup';
 	import { boxMap, coChevrons, midArrow, pathD } from './draw';
+	import { isolateMath, num, t as say } from '$lib/i18n';
 
 	const n = 3;
 	const M = squareModel('torus', n);
@@ -56,7 +57,7 @@
 		const t = sel;
 		const [f, b] = D.tris[t];
 		const kind = eps[t] > 0 ? 'L' : 'U';
-		return `(${Lname}\\smile${Rname})(\\sigma_{${kind}}) = ${Lname}(\\text{front})\\cdot${Rname}(\\text{back}) = ${L[f]}\\cdot ${R[b]} = ${prod[t]}`;
+		return `(${Lname}\\smile${Rname})(\\sigma_{${kind}}) = ${Lname}(\\text{${say('front', 'جلو')}})\\cdot${Rname}(\\text{${say('back', 'پشت')}}) = ${L[f]}\\cdot ${R[b]} = ${prod[t]}`;
 	});
 	const totalTeX = $derived(
 		`\\langle ${Lname}\\smile${Rname},[T^2]\\rangle = \\textstyle\\sum_{L}-\\sum_{U} = ${sumL} - ${sumU} = ${total > 0 ? '+' : ''}${total}`
@@ -66,6 +67,12 @@
 		const [a, b, c] = M.triPts[t];
 		return [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3];
 	};
+	/** where v₀, v₁, v₂ are written: just outside the corners of the triangle */
+	function vertexSpot(v: number[], tri: number[][], lower: boolean, i: number): [number, number] {
+		const d = 13;
+		const side = lower ? [[-1, 1], [1, 1], [1, -1]][i] : [[-1, 1], [-1, -1], [1, -1]][i];
+		return [v[0] + side[0] * d, v[1] + side[1] * d * 0.95];
+	}
 	const edgeKind = (e: number) => {
 		const s = M.edgeSegs[e][0];
 		return s.a[1] === s.b[1] ? 'h' : s.a[0] === s.b[0] ? 'v' : 'd';
@@ -114,8 +121,11 @@
 
 <div class="gc">
 	<div class="pic" bind:clientWidth={width} style="--k:{k}">
-		<Svg bind:svg viewBox="0 0 440 400" maxHeight={420} label="The torus as a square cut into 3 by 3 cells, each cell split into a lower triangle L and an upper triangle U. A gold vertical fence alpha and a teal horizontal fence beta cross in one cell; the cup product is nonzero only on one triangle there.">
-<defs>
+		<Svg bind:svg viewBox="0 0 440 400" maxHeight={420} label={say(
+				'The torus as a square cut into 3 by 3 cells, each cell split into a lower triangle L and an upper triangle U. A gold vertical fence alpha and a teal horizontal fence beta cross in one cell; the cup product is nonzero only on one triangle there.',
+				'چنبره به شکل مربعی با ۳ در ۳ خانه، هر خانه بریده به یک مثلث پایینی L و یک مثلث بالایی U. پرچین عمودی و طلاییِ آلفا و پرچین افقی و فیروزه‌ایِ بتا در یک خانه همدیگر را قطع می‌کنند؛ ضرب کاپ فقط روی یک مثلثِ همان خانه ناصفر است.'
+			)}>
+			<defs>
 				<filter id="gc-glow" filterUnits="userSpaceOnUse" x="-40" y="-40" width="520" height="480">
 					<feGaussianBlur stdDeviation="2.6" result="b" />
 					<feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
@@ -143,7 +153,7 @@
 					class:sel={t === sel}
 					role="button"
 					tabindex="0"
-					aria-label="triangle {t}: product {v}"
+					aria-label={say(`triangle ${t}: product ${v}`, `مثلث ${num(t)}: حاصل‌ضرب ${num(v)}`)}
 					onclick={() => (picked = t)}
 					onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (picked = t)}
 				/>
@@ -167,9 +177,10 @@
 				<line x1={P0[0]} y1={P0[1]} x2={P1[0]} y2={P1[1]} stroke={Lcol} stroke-width="5" stroke-linecap="round" opacity="0.9" />
 				<line x1={P1[0]} y1={P1[1]} x2={P2[0]} y2={P2[1]} stroke={Rcol} stroke-width="5" stroke-linecap="round" opacity="0.9" />
 				<circle cx={P0[0]} cy={P0[1]} r="4" fill="#fff6dc" />
-				<text x={P0[0] + (P0[0] < 200 ? -14 : 14)} y={P0[1] + 16} class="t-ui vl">v₀</text>
-				<text x={P1[0] + 8} y={P1[1] - 8} class="t-ui vl">v₁</text>
-				<text x={P2[0] + 8} y={P2[1] - 6} class="t-ui vl">v₂</text>
+				{#each [P0, P1, P2] as v, i (i)}
+					{@const at = vertexSpot(v, [P0, P1, P2], eps[sel] > 0, i)}
+					<SvgTeX x={at[0]} y={at[1]} tex={`v_${i}`} color="var(--ink-bright)" size={14 * k} w={30} h={22} />
+				{/each}
 			{/if}
 			<!-- fences -->
 			{#if showAlpha}
@@ -178,11 +189,11 @@
 					class:held={held === 'a'}
 					role="slider"
 					tabindex="0"
-					aria-label="Fence α: drag it sideways, or use the left and right arrow keys"
+					aria-label={say('Fence α: drag it sideways, or use the left and right arrow keys', 'پرچین α: به چپ و راست بکشید، یا کلیدهای جهتِ چپ و راست را بزنید')}
 					aria-valuemin={1}
 					aria-valuemax={n}
 					aria-valuenow={col + 1}
-					aria-valuetext="column {col + 1}"
+					aria-valuetext={say(`column ${col + 1}`, `ستون ${num(col + 1)}`)}
 					onpointerdown={(e) => grab(e, 'a')}
 					onpointermove={slide}
 					onpointerup={() => (held = null)}
@@ -202,11 +213,11 @@
 					class:held={held === 'b'}
 					role="slider"
 					tabindex="0"
-					aria-label="Fence β: drag it up or down, or use the up and down arrow keys"
+					aria-label={say('Fence β: drag it up or down, or use the up and down arrow keys', 'پرچین β: به بالا و پایین بکشید، یا کلیدهای جهتِ بالا و پایین را بزنید')}
 					aria-valuemin={1}
 					aria-valuemax={n}
 					aria-valuenow={row + 1}
-					aria-valuetext="row {row + 1}"
+					aria-valuetext={say(`row ${row + 1}`, `سطر ${num(row + 1)}`)}
 					onpointerdown={(e) => grab(e, 'b')}
 					onpointermove={slide}
 					onpointerup={() => (held = null)}
@@ -230,7 +241,7 @@
 	<div class="side ui">
 		<Segmented
 			bind:value={mode}
-			label="Which product"
+			label={say('Which product', 'کدام ضرب')}
 			options={[
 				{ value: 'ab', label: 'α ⌣ β' },
 				{ value: 'ba', label: 'β ⌣ α' },
@@ -239,15 +250,16 @@
 			]}
 		/>
 		<div class="read">
-			<div class="k">selected triangle</div>
+			<div class="k">{say('selected triangle', 'مثلثِ انتخاب‌شده')}</div>
 			<TeX tex={selTeX} />
-			<div class="k">the whole torus</div>
+			<div class="k">{say('the whole torus', 'همهٔ چنبره')}</div>
 			<TeX tex={totalTeX} />
 		</div>
 		<p class="legend">
-			Gold edges cross α (value 1), teal edges cross β (value 1). Every lower triangle L runs
-			right then up; every upper triangle U runs up then right. Drag a fence to another column or
-			row, or tap any triangle.
+			{say(
+				'Gold edges cross α (value 1), teal edges cross β (value 1), pale edges cross both. Every lower triangle L runs right then up; every upper triangle U runs up then right. Drag a fence to another column or row, or tap any triangle.',
+				isolateMath('یال‌های طلایی از α می‌گذرند (مقدار ۱)، یال‌های فیروزه‌ای از β (مقدار ۱) و یال‌های روشن از هر دو. هر مثلث پایینیِ L اول به راست می‌رود و بعد به بالا؛ هر مثلث بالاییِ U اول به بالا و بعد به راست. پرچین‌ها را به ستون یا سطر دیگری بکشید، یا روی هر مثلثی بزنید.')
+			)}
 		</p>
 	</div>
 </div>
@@ -260,7 +272,7 @@
 		padding: 0.6rem 1.1rem 1rem;
 		align-items: center;
 	}
-	@container figure (max-width: 760px) {
+	@container figure (max-width: 700px) {
 		.gc {
 			grid-template-columns: minmax(0, 1fr);
 		}
@@ -342,11 +354,6 @@
 		fill: var(--rose);
 		font-size: 20px;
 		font-weight: 700;
-	}
-	.vl {
-		font-size: calc(13px * var(--k, 1)) !important;
-		fill: var(--ink-bright);
-		pointer-events: none;
 	}
 	.side {
 		display: grid;

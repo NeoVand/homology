@@ -7,6 +7,7 @@
 	import { sphere, surfaceGeometry, SurfaceCurve } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import { bandMesh, crossingPatch, orientedTorus, type UV } from './bands3d';
+	import { t as say } from '$lib/i18n';
 	import type { Vector3 } from 'three';
 
 	let view = $state<'groups' | 'products'>('groups');
@@ -21,15 +22,16 @@
 		const f = orientedTorus(1.0, 0.4);
 		T.add(glassMesh(surfaceGeometry(f, 150, 60), { opacity: 0.8, grid: [40, 16], gridStrength: 0.18 }));
 		const loopsT = new THREE.Group();
-		loopsT.add(glowTube(new SurfaceCurve(f, (t) => [t, 0.86], 0.012), { color: 'gold', closed: true, radius: 0.026 }));
-		loopsT.add(glowTube(new SurfaceCurve(f, (t) => [0.34, t], 0.012), { color: 'teal', closed: true, radius: 0.026 }));
+		loopsT.add(glowTube(new SurfaceCurve(f, (t) => [t, 0.34], 0.012), { color: 'gold', closed: true, radius: 0.026 }));
+		loopsT.add(glowTube(new SurfaceCurve(f, (t) => [0.14, t], 0.012), { color: 'teal', closed: true, radius: 0.026 }));
 		T.add(loopsT);
 		const prodT = new THREE.Group();
-		const ca = (t: number): UV => [0.3413, t];
-		const cb = (t: number): UV => [1.0007 - t, 0.8611];
-		prodT.add(bandMesh(f, ca, 0.06, 'gold', { anim, segments: 160 }));
-		prodT.add(bandMesh(f, cb, 0.06, 'teal', { anim, segments: 220 }));
-		const patch = crossingPatch(f, ca, 0.8611 - 0.0, cb, 1.0007 - 0.3413, 0.06);
+		// each fence crosses the loop of its own colour once: α runs along b, β along a
+		const ca = (t: number): UV => [0.1413, t];
+		const cb = (t: number): UV => [1.0007 - t, 0.3411];
+		prodT.add(bandMesh(f, ca, 0.06, 'gold', { anim, segments: 240 }));
+		prodT.add(bandMesh(f, cb, 0.06, 'teal', { anim, segments: 160 }));
+		const patch = crossingPatch(f, ca, 0.3411, cb, 1.0007 - 0.1413, 0.06);
 		prodT.add(patch.mesh);
 		prodT.add(glowPoint(patch.center.clone().addScaledVector(patch.normal, 0.01), { color: 'rose', size: 0.032, halo: 8 }));
 		T.add(prodT);
@@ -42,15 +44,20 @@
 		sph.position.set(0, -0.32, 0);
 		Wg.add(sph);
 		const P = new THREE.Vector3(0, -0.32 + rs, 0);
+		// Two rings through P. One leans towards the viewer and the other away (a half-turn
+		// about the vertical axis carries one to the other), so that P is their only common point.
+		const LEAN = 0.6;
 		const circlePts = (d: Vector3, rho: number) => {
-			const w = new THREE.Vector3().crossVectors(d, new THREE.Vector3(0, 0, 1)).normalize();
+			const flat = new THREE.Vector3().crossVectors(d, new THREE.Vector3(0, 0, 1)).normalize();
+			const deep = new THREE.Vector3().crossVectors(d, flat).normalize();
+			const w = flat.multiplyScalar(Math.cos(LEAN)).addScaledVector(deep, Math.sin(LEAN) * Math.sign(d.x));
 			const C = P.clone().addScaledVector(d, rho);
 			return {
 				at: (t: number) => C.clone().addScaledVector(d, -rho * Math.cos(t)).addScaledVector(w, rho * Math.sin(t)),
 				tangent: (t: number) => d.clone().multiplyScalar(rho * Math.sin(t)).addScaledVector(w, rho * Math.cos(t)).normalize()
 			};
 		};
-		const dirs = [new THREE.Vector3(-0.78, 0.6, 0.18).normalize(), new THREE.Vector3(0.78, 0.6, 0.18).normalize()];
+		const dirs = [new THREE.Vector3(-0.8, 0.6, 0), new THREE.Vector3(0.8, 0.6, 0)];
 		const circles = dirs.map((d) => circlePts(d, 0.46));
 		const loopsW = new THREE.Group();
 		const cols = ['gold', 'teal'] as const;
@@ -103,7 +110,7 @@
 			} else {
 				T.position.set(-1.75, 0.05, 0);
 				Wg.position.set(1.85, 0.05, 0);
-				camera.position.set(0, 1.45, 6.6);
+				camera.position.set(0, 1.35, 5.95);
 			}
 			camera.lookAt(0, s ? -0.4 : -0.15, 0);
 			ctx.controls?.target.set(0, s ? -0.4 : -0.15, 0);
@@ -156,17 +163,20 @@
 	{setup}
 	height={400}
 	animate
-	camera={{ position: [0, 1.45, 6.6], fov: 36 }}
+	camera={{ position: [0, 1.35, 5.95], fov: 36 }}
 	controls={{ autoRotate: true, autoRotateSpeed: 0.35 }}
-	label="Left: a glassy torus with a gold loop around its hole and a teal loop around its tube. Right: a glassy sphere with a gold circle and a teal circle attached at its north pole. In the product view, the torus shows two crossing fence bands, while the circles each carry a small ring that never meets the other."
+	label={say(
+		'A glassy torus with a gold loop around its tube and a teal loop around its hole, beside a glassy sphere with a gold circle and a teal circle attached at its north pole. In the product view, the torus shows two crossing fence bands, while the circles each carry a small ring that never meets the other.',
+		'چنبره‌ای شیشه‌ای با طوقه‌ای طلایی به دور لوله و طوقه‌ای فیروزه‌ای به دور حفره، در کنار کره‌ای شیشه‌ای که دایره‌ای طلایی و دایره‌ای فیروزه‌ای در قطب شمالش به آن چسبیده‌اند. در نمای ضرب، دو نوارِ پرچین روی چنبره یکدیگر را قطع می‌کنند، اما هر دایره حلقهٔ کوچکی دارد که هرگز به حلقهٔ دیگری نمی‌رسد.'
+	)}
 />
 <div class="cmp ui">
 	<Segmented
 		bind:value={view}
-		label="What to show"
+		label={say('What to show', 'چه چیزی نشان داده شود')}
 		options={[
-			{ value: 'groups', label: 'Count: the groups' },
-			{ value: 'products', label: 'Multiply: the products' }
+			{ value: 'groups', label: say('Count: the groups', 'شمردن: گروه‌ها') },
+			{ value: 'products', label: say('Multiply: the products', 'ضرب: حاصل‌ضرب‌ها') }
 		]}
 	/>
 	<table class="tab">
@@ -187,7 +197,7 @@
 			{/each}
 			<tr class="prod" class:on={view === 'products'}>
 				<td class="h"><TeX tex={'\\alpha\\smile\\beta'} /></td>
-				<td class="rose"><TeX tex={'\\gamma \\;(\\text{generates } H^2)'} /></td>
+				<td class="rose"><TeX tex={`\\gamma \\;(\\text{${say('generates $H^2$', 'مولد $H^2$')}})`} /></td>
 				<td><TeX tex="0" /></td>
 			</tr>
 		</tbody>

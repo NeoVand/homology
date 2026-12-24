@@ -2,6 +2,7 @@
 // Every multiplication table shown in the chapter is computed here, from the
 // fences, by the front-face/back-face formula (see cup.test.ts / spaces.test.ts).
 import { bettiMod, BIG_PRIME, cup11, delta1, evaluate, fromOrderedTriangles, fundamentalCycle, mod, orientTriangles, type Delta2 } from './cup';
+import { t } from '$lib/i18n';
 import { arcCrossings, chord, fenceCochain, genus2Model, squareModel, type FlatModel, type Pt } from './flat';
 
 /**
@@ -104,7 +105,7 @@ function torusSpace(coeff: 'Z' | 'Z2'): CupSpace {
 	const Z = coeff === 'Z';
 	return {
 		id: Z ? 'torus' : 'torus2',
-		name: Z ? 'Torus' : 'Torus, mod 2',
+		name: Z ? t('Torus', 'چنبره') : t('Torus, mod 2', 'چنبره، به پیمانهٔ ۲'),
 		tex: 'T^2',
 		coeff,
 		groups: Z ? ['\\Z', '\\Z^2', '\\Z'] : ['\\Z/2', '(\\Z/2)^2', '\\Z/2'],
@@ -120,8 +121,14 @@ function torusSpace(coeff: 'Z' | 'Z2'): CupSpace {
 		pushoffs,
 		cochains,
 		moral: Z
-			? 'The two fences cross once, so \\(\\alpha\\smile\\beta=\\gamma\\) generates \\(H^2\\); swapping the order flips the sign; each fence can be slid off itself, so the squares vanish.'
-			: 'Mod 2 the signs disappear: \\(\\alpha\\beta=\\beta\\alpha=\\gamma\\), and still every square is zero.'
+			? t(
+					'The two fences cross once, so \\(\\alpha\\smile\\beta=\\gamma\\) generates \\(H^2\\); swapping the order flips the sign; each fence can be slid off itself, so the squares vanish.',
+					'دو پرچین یک بار همدیگر را قطع می‌کنند، پس \\(\\alpha\\smile\\beta=\\gamma\\) مولد \\(H^2\\) است؛ با عوض شدن ترتیب، علامت عوض می‌شود؛ هر پرچین را می‌شود از روی خودش کنار زد، پس توان‌های دوم صفرند.'
+				)
+			: t(
+					'Mod 2 the signs disappear: \\(\\alpha\\beta=\\beta\\alpha=\\gamma\\), and still every square is zero.',
+					'به پیمانهٔ ۲ علامت‌ها ناپدید می‌شوند: \\(\\alpha\\beta=\\beta\\alpha=\\gamma\\)، و توان دومِ هر رده همچنان صفر است.'
+				)
 	};
 }
 
@@ -133,7 +140,7 @@ function wedgeSpace(): CupSpace {
 	const S = orientTriangles(D)!;
 	return {
 		id: 'wedge',
-		name: 'Sphere with two circles',
+		name: t('Sphere with two circles', 'کره با دو دایره'),
 		tex: 'S^1\\vee S^1\\vee S^2',
 		coeff: 'Z',
 		groups: ['\\Z', '\\Z^2', '\\Z'],
@@ -145,7 +152,10 @@ function wedgeSpace(): CupSpace {
 		gen: '\\gamma',
 		table: tableOf(D, cochains, S, 'Z'),
 		cochains,
-		moral: 'The fences live on different circles and never meet, and the sphere carries no degree-1 class at all: every product is \\(0\\). Same groups as the torus, different ring.'
+		moral: t(
+			'The gates (fences on a circle) stand on different circles and never meet, and the sphere carries no degree-1 class at all: every product is \\(0\\). Same groups as the torus, different ring.',
+			'دروازه‌ها (پرچین‌های روی دایره) روی دو دایرهٔ جدا ایستاده‌اند و هرگز به هم نمی‌رسند، و کره اصلاً ردهٔ درجهٔ ۱ ندارد: همهٔ ضرب‌ها \\(0\\) است. همان گروه‌های چنبره، با حلقه‌ای دیگر.'
+		)
 	};
 }
 
@@ -160,7 +170,7 @@ function genus2Space(): CupSpace {
 	check(M.D, cochains, 'Z');
 	return {
 		id: 'genus2',
-		name: 'Genus two',
+		name: t('Genus two', 'گونهٔ دو'),
 		tex: '\\Sigma_2',
 		coeff: 'Z',
 		groups: ['\\Z', '\\Z^4', '\\Z'],
@@ -177,7 +187,10 @@ function genus2Space(): CupSpace {
 		fences,
 		pushoffs,
 		cochains,
-		moral: 'Two copies of the torus table, one for each handle. Fences on different handles never meet, so their products vanish.'
+		moral: t(
+			'Two copies of the torus table, one for each handle. Fences on different handles never meet, so their products vanish.',
+			'دو نسخه از جدول چنبره، برای هر دسته یکی. پرچین‌های دسته‌های جدا هرگز به هم نمی‌رسند، پس حاصل‌ضربشان صفر است.'
+		)
 	};
 }
 
@@ -189,7 +202,7 @@ function rp2Space(): CupSpace {
 	check(M.D, cochains, 'Z2');
 	return {
 		id: 'rp2',
-		name: 'Projective plane, mod 2',
+		name: t('Projective plane, mod 2', 'صفحهٔ تصویری، به پیمانهٔ ۲'),
 		tex: '\\RP^2',
 		coeff: 'Z2',
 		groups: ['\\Z/2', '\\Z/2', '\\Z/2'],
@@ -201,7 +214,10 @@ function rp2Space(): CupSpace {
 		fences,
 		pushoffs,
 		cochains,
-		moral: 'Every copy of the fence crosses the original once (two “lines” always meet), so \\(x\\smile x = \\gamma \\neq 0\\): a square that survives.'
+		moral: t(
+			'Every copy of the fence crosses the original once (two “lines” always meet), so \\(x\\smile x = \\gamma \\neq 0\\): a square that survives.',
+			'هر نسخهٔ پرچین یک بار خودِ پرچین را قطع می‌کند (دو «خط» همیشه به هم می‌رسند)، پس \\(x\\smile x = \\gamma \\neq 0\\): توان دومی که زنده می‌ماند.'
+		)
 	};
 }
 
@@ -213,7 +229,7 @@ function kleinSpace(): CupSpace {
 	check(M.D, cochains, 'Z2');
 	return {
 		id: 'klein',
-		name: 'Klein bottle, mod 2',
+		name: t('Klein bottle, mod 2', 'بطری کلاین، به پیمانهٔ ۲'),
 		tex: 'K',
 		coeff: 'Z2',
 		groups: ['\\Z/2', '(\\Z/2)^2', '\\Z/2'],
@@ -228,7 +244,10 @@ function kleinSpace(): CupSpace {
 		fences,
 		pushoffs,
 		cochains,
-		moral: 'The same groups as the torus mod 2 — but the fence \\(\\beta\\) runs through the twist and cannot be slid off itself, so \\(\\beta\\smile\\beta=\\gamma\\neq 0\\).'
+		moral: t(
+			'The same groups as the torus mod 2 — but the fence \\(\\beta\\) runs through the twist and cannot be slid off itself, so \\(\\beta\\smile\\beta=\\gamma\\neq 0\\).',
+			'همان گروه‌های چنبره به پیمانهٔ ۲؛ اما پرچین \\(\\beta\\) از پیچِ چسباندن می‌گذرد و نمی‌شود آن را از روی خودش کنار زد، پس \\(\\beta\\smile\\beta=\\gamma\\neq 0\\).'
+		)
 	};
 }
 

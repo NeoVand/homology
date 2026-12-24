@@ -20,7 +20,8 @@ import {
 	signedMod,
 	type Delta2
 } from './cup';
-import { arcCrossings, chord, fenceCochain, genus2Model, squareModel, torusLine, wrapToSquare, type Pt } from './flat';
+import { arcCrossings, chord, fenceCochain, genus2Model, samplePath, squareModel, torusLine, wrapToSquare, type Pt } from './flat';
+import { foldedLoop, orientedTorus, pushedOff, type UV } from './bands3d';
 import { wedgeDelta } from './spaces';
 
 /** normalise −0 to 0 so that exact comparisons are about values only */
@@ -459,5 +460,28 @@ describe('algebraic laws', () => {
 		const ba = cup11(D, b, a);
 		expect(ab.some((x, i) => x !== -ba[i])).toBe(true); // not antisymmetric as cochains
 		expect(evaluate(ab, T) + evaluate(ba, T)).toBe(0); // but [α][β] = −[β][α]
+	});
+});
+
+describe('the bands on the round torus', () => {
+	const f = orientedTorus(1.6, 0.62);
+	const flat = (c: (t: number) => UV) => wrapToSquare(samplePath(c, 360));
+	// β at the place y = v, drawn going left and co-oriented upwards
+	const beta = (v: number) => (t: number): UV => [1.0007 - t, v];
+
+	it.each([0.15, 0.4, 0.62, 0.9])('α through x = %s, straight or folded, crosses β once in all', (u) => {
+		for (const bend of [0, 0.2, 0.4, 0.6, 0.8, 1]) {
+			const signs = arcCrossings(flat(foldedLoop(u + 0.0013, 0.2537, bend)), flat(beta(0.2511))).map((x) => x.sign);
+			expect(signs.length % 2).toBe(1);
+			expect(signs.reduce((a, b) => a + b, 0)).toBe(1);
+			if (bend === 1) expect(signs).toHaveLength(3);
+		}
+	});
+
+	it('a copy of α pushed off itself never meets it, however far α is folded', () => {
+		for (let bend = 0; bend <= 1.001; bend += 0.1) {
+			const alpha = foldedLoop(0.1513, 0.2537, bend);
+			expect(arcCrossings(flat(alpha), flat(pushedOff(f, alpha, 0.18)))).toHaveLength(0);
+		}
 	});
 });

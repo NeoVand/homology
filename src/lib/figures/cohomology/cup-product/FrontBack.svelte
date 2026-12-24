@@ -8,7 +8,8 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import { MinusIcon, PlusIcon } from '$lib/icons';
-	import { midArrow, num } from './draw';
+	import { midArrow } from './draw';
+	import { num, t } from '$lib/i18n';
 
 	// values on [v0,v1], [v1,v2], [v0,v2]
 	let phi = $state([2, 1, 3]);
@@ -32,6 +33,7 @@
 	const rightCol = $derived(order === 'pp' ? 'var(--teal)' : 'var(--gold-bright)');
 	const product = $derived(left[0] * right[1]);
 	const p = (n: number) => (n < 0 ? `(${n})` : `${n}`);
+	const greek = (which: 'phi' | 'psi') => (which === 'phi' ? 'φ' : 'ψ');
 	const resultTeX = $derived(`(${leftName}\\smile ${rightName})(\\sigma) = ${p(left[0])}\\cdot ${p(right[1])} = ${product}`);
 	const dphi = $derived(phi[1] - phi[2] + phi[0]);
 	const dpsi = $derived(psi[1] - psi[2] + psi[0]);
@@ -49,12 +51,15 @@
 	const rx = $derived(narrow ? 520 : 398);
 	const ly = $derived(narrow ? 26 : 150);
 	const edgeNames = ['[v_0,v_1]', '[v_1,v_2]', '[v_0,v_2]'];
-	const edgeRoles = ['front', 'back', 'long'];
+	const edgeRoles = $derived([t('front', 'جلویی'), t('back', 'پشتی'), t('long', 'بلند')]);
 </script>
 
 <div class="fb">
 	<div class="pic" bind:clientWidth={width}>
-		<Svg viewBox="0 0 524 {330 + 8 * (k - 1)}" maxHeight={340} label="A triangle with vertices v0, v1, v2. The edge from v0 to v1 is the front face, the edge from v1 to v2 is the back face; the cup product multiplies the first measurement on the front face by the second on the back face.">
+		<Svg viewBox="0 0 524 {330 + 8 * (k - 1)}" maxHeight={340} label={t(
+				'A triangle with vertices v0, v1, v2. The edge from v0 to v1 is the front face, the edge from v1 to v2 is the back face; the cup product multiplies the first measurement on the front face by the second on the back face.',
+				'مثلثی با رأس‌های v0 و v1 و v2. یال v0 تا v1 وجه جلویی است و یال v1 تا v2 وجه پشتی؛ ضرب کاپ اندازه‌گیریِ اول روی وجه جلویی را در اندازه‌گیریِ دوم روی وجه پشتی ضرب می‌کند.'
+			)}>
 			<defs>
 				<linearGradient id="fb-fill" x1="0" y1="0" x2="1" y2="1">
 					<stop offset="0" stop-color="#6fd6e8" stop-opacity="0.13" />
@@ -86,20 +91,20 @@
 			<SvgTeX x={V1[0]} y={V1[1] - 24 - 4 * (k - 1)} tex={'v_1'} size={18 * k} w={40 * k} h={40 * k} />
 			<SvgTeX x={V2[0] + 6} y={V2[1] + 26 + 4 * (k - 1)} tex={'v_2'} size={18 * k} w={40 * k} h={40 * k} />
 			<!-- edge readouts -->
-			<SvgTeX x={lx} y={ly} w={220} h={30 * k} anchor={narrow ? 'start' : 'end'} tex={`${leftName}([v_0,v_1]) = ${num(left[0]).replace('−', '-')}`} color={leftCol} size={16 * k} />
-			<SvgTeX x={rx} y={ly} w={220} h={30 * k} anchor={narrow ? 'end' : 'start'} tex={`${rightName}([v_1,v_2]) = ${num(right[1]).replace('−', '-')}`} color={rightCol} size={16 * k} />
-			<text x={lx} y={ly + (narrow ? 32 * k : 24)} text-anchor={narrow ? 'start' : 'end'} class="t-ui role" style:font-size={narrow ? `${13 * k}px` : null}>front face</text>
-			<text x={rx} y={ly + (narrow ? 32 * k : 24)} text-anchor={narrow ? 'end' : 'start'} class="t-ui role" style:font-size={narrow ? `${13 * k}px` : null}>back face</text>
-			<text x="262" y={306 + 8 * (k - 1)} text-anchor="middle" class="t-ui role" style:font-size={narrow ? `${12 * k}px` : null}>long edge — never consulted</text>
+			<SvgTeX x={lx} y={ly} w={220} h={30 * k} anchor={narrow ? 'start' : 'end'} tex={`${leftName}([v_0,v_1]) = ${left[0]}`} color={leftCol} size={16 * k} />
+			<SvgTeX x={rx} y={ly} w={220} h={30 * k} anchor={narrow ? 'end' : 'start'} tex={`${rightName}([v_1,v_2]) = ${right[1]}`} color={rightCol} size={16 * k} />
+			<text x={lx} y={ly + (narrow ? 32 * k : 24)} text-anchor={narrow ? 'start' : 'end'} class="t-ui role" style:font-size={narrow ? `${13 * k}px` : null}>{t('front face', 'وجه جلویی')}</text>
+			<text x={rx} y={ly + (narrow ? 32 * k : 24)} text-anchor={narrow ? 'end' : 'start'} class="t-ui role" style:font-size={narrow ? `${13 * k}px` : null}>{t('back face', 'وجه پشتی')}</text>
+			<text x="262" y={306 + 8 * (k - 1)} text-anchor="middle" class="t-ui role" style:font-size={narrow ? `${12 * k}px` : null}>{t('long edge — never consulted', 'یال بلند؛ هرگز به کار نمی‌آید')}</text>
 			<!-- the product -->
 			<SvgTeX x={262} y={212} w={320} h={44} tex={`${product}`} color="var(--rose)" size={34} />
 		</Svg>
 		<div class="result"><TeX tex={resultTeX} /></div>
 	</div>
-	<div class="panel ui">
+	<div class="side ui">
 		<Segmented
 			bind:value={order}
-			label="Order of the factors"
+			label={t('Order of the factors', 'ترتیب عامل‌ها')}
 			options={[
 				{ value: 'pp', label: 'φ ⌣ ψ' },
 				{ value: 'qp', label: 'ψ ⌣ φ' }
@@ -123,9 +128,9 @@
 						{#each arr as v, i (i)}
 							<td>
 								<span class="step">
-									<button aria-label="Decrease {which === 'phi' ? 'φ' : 'ψ'} on the {edgeRoles[i]} edge" disabled={v <= -5} onclick={() => bump(which, i, -1)}><Icon icon={MinusIcon} size={14} stroke={1.8} /></button>
-									<span class="n nums" aria-live="polite">{num(v)}</span>
-									<button aria-label="Increase {which === 'phi' ? 'φ' : 'ψ'} on the {edgeRoles[i]} edge" disabled={v >= 5} onclick={() => bump(which, i, 1)}><Icon icon={PlusIcon} size={14} stroke={1.8} /></button>
+									<button aria-label={t(`Decrease ${greek(which)} on the ${edgeRoles[i]} edge`, `کم کردن ${greek(which)} روی یال ${edgeRoles[i]}`)} disabled={v <= -5} onclick={() => bump(which, i, -1)}><Icon icon={MinusIcon} size={14} stroke={1.8} /></button>
+									<span class="n nums" aria-live="polite">{num(v).replace('-', '−')}</span>
+									<button aria-label={t(`Increase ${greek(which)} on the ${edgeRoles[i]} edge`, `زیاد کردن ${greek(which)} روی یال ${edgeRoles[i]}`)} disabled={v >= 5} onclick={() => bump(which, i, 1)}><Icon icon={PlusIcon} size={14} stroke={1.8} /></button>
 								</span>
 							</td>
 						{/each}
@@ -134,12 +139,18 @@
 			</tbody>
 		</table>
 		<p class="note">
-			Change the long-edge values, or ψ on the front edge: the product does not move. Only
-			the left factor on the front edge and the right factor on the back edge matter.
+			{t(
+				'Change the values on the long edge: the product does not move. Only the left factor on the front edge and the right factor on the back edge matter.',
+				'مقدارهای یال بلند را عوض کنید: حاصل‌ضرب تکان نمی‌خورد. فقط عامل اول روی یال جلویی و عامل دوم روی یال پشتی مهم‌اند.'
+			)}
 		</p>
 		<p class="note small">
 			<TeX tex={`(\\delta\\varphi)(\\sigma) = ${dphi}, \\quad (\\delta\\psi)(\\sigma) = ${dpsi}`} />
-			<span class="tag" class:ok={dphi === 0 && dpsi === 0}>{dphi === 0 && dpsi === 0 ? 'both add up to 0 around the triangle' : 'not both 0 around the triangle'}</span>
+			<span class="tag" class:ok={dphi === 0 && dpsi === 0}
+				>{dphi === 0 && dpsi === 0
+					? t('both add up to 0 around the triangle', 'هر دو دورِ مثلث جمعشان صفر می‌شود')
+					: t('not both 0 around the triangle', 'دست‌کم یکی دورِ مثلث صفر نمی‌شود')}</span
+			>
 		</p>
 	</div>
 </div>
@@ -152,7 +163,7 @@
 		padding: 0.9rem 1.1rem 1rem;
 		align-items: center;
 	}
-	@container figure (max-width: 760px) {
+	@container figure (max-width: 700px) {
 		.fb {
 			grid-template-columns: minmax(0, 1fr);
 		}
@@ -168,7 +179,7 @@
 		letter-spacing: 0.14em;
 		text-transform: uppercase;
 	}
-	.panel {
+	.side {
 		display: grid;
 		gap: 0.7rem;
 		justify-items: start;

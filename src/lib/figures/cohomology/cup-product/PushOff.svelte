@@ -12,6 +12,7 @@
 	import { arcCrossings, type Pt } from './flat';
 	import { boxMap, pathD } from './draw';
 	import { cupSpaces } from './spaces';
+	import { isolateMath, num, t } from '$lib/i18n';
 
 	let which = $state<'alpha' | 'beta'>('beta');
 	// how far the copy is pushed off the fence
@@ -128,15 +129,17 @@
 </script>
 
 <div class="po">
-	<div class="panels">
+	<div class="pair">
 		{#each data as d (d.id)}
-			<div class="panel">
+			<div>
 				<Svg
 					viewBox="0 0 320 352"
 					maxHeight={360}
 					label={d.id === 'torus'
-						? 'The torus as a gluing square, with a fence and a dashed pushed-off copy that does not cross it.'
-						: 'The Klein bottle as a gluing square, with the fence through the twisted gluing and a dashed pushed-off copy that crosses it once.'}
+						? t('The torus as a gluing square, with a fence and a dashed pushed-off copy that does not cross it.', 'چنبره به شکل مربعِ چسباندن، با یک پرچین و نسخهٔ کنارزدهٔ خط‌چینش که آن را قطع نمی‌کند.')
+						: which === 'alpha'
+							? t('The Klein bottle as a gluing square, with the fence across the straight gluing and a dashed pushed-off copy that does not cross it.', 'بطری کلاین به شکل مربعِ چسباندن، با پرچینی که از چسباندنِ ساده می‌گذرد و نسخهٔ کنارزدهٔ خط‌چینش که آن را قطع نمی‌کند.')
+							: t('The Klein bottle as a gluing square, with the fence through the twisted gluing and a dashed pushed-off copy that crosses it once.', 'بطری کلاین به شکل مربعِ چسباندن، با پرچینی که از چسباندنِ پیچ‌خورده می‌گذرد و نسخهٔ کنارزدهٔ خط‌چینش که یک بار آن را قطع می‌کند.')}
 				>
 					<defs>
 						<filter id="po-glow-{d.id}" filterUnits="userSpaceOnUse" x="-40" y="-40" width="400" height="432">
@@ -164,15 +167,31 @@
 						y={b[1]}
 						color={col}
 						r={8}
-						label="The pushed-off copy of {which === 'alpha' ? 'α' : 'β'} on the {d.id === 'torus' ? 'torus' : 'Klein bottle'}: drag it, or use the arrow keys"
-						valuetext="pushed {eps.toFixed(2)} away, {d.cr.length} {d.cr.length === 1 ? 'crossing' : 'crossings'}"
+						label={t(
+							`The pushed-off copy of ${which === 'alpha' ? 'α' : 'β'} on the ${d.id === 'torus' ? 'torus' : 'Klein bottle'}: drag it, or use the arrow keys`,
+							`نسخهٔ کنارزدهٔ ${which === 'alpha' ? 'α' : 'β'} روی ${d.id === 'torus' ? 'چنبره' : 'بطری کلاین'}: آن را بکشید، یا کلیدهای جهت را بزنید`
+						)}
+						valuetext={t(
+							`pushed ${eps.toFixed(2)} away, ${d.cr.length} ${d.cr.length === 1 ? 'crossing' : 'crossings'}`,
+							`به اندازهٔ ${num(Number(eps.toFixed(2)))} کنار رفته، ${num(d.cr.length)} تقاطع`
+						)}
 						ondrag={(p) => dragTo(d.id, p)}
 						onkey={(dx, dy) => step(d.id, dx, dy)}
 					/>
 					<SvgTeX x={X + SZ / 2} y={Y + SZ + 48} tex={d.name} size={22} w={60} h={30} />
-					<text x={X + SZ / 2} y={Y + SZ + 80} class="t-ui cnt" class:hit={d.cr.length % 2 === 1}
-						>{d.cr.length} crossing{d.cr.length === 1 ? '' : 's'} → {which === 'alpha' ? 'α²' : 'β²'} = {d.cr.length % 2}</text
+					<text x={X + SZ / 2 - 14} y={Y + SZ + 81} class="t-ui cnt" class:hit={d.cr.length % 2 === 1}
+						>{t(`${d.cr.length} crossing${d.cr.length === 1 ? '' : 's'}`, `${num(d.cr.length)} تقاطع`)}</text
 					>
+					<SvgTeX
+						x={X + SZ / 2 - 4}
+						y={Y + SZ + 76}
+						anchor="start"
+						tex={`\\Rightarrow\\ \\${which}^2 = ${d.cr.length % 2}`}
+						color={d.cr.length % 2 ? 'var(--rose)' : 'var(--ink-dim)'}
+						size={15}
+						w={110}
+						h={26}
+					/>
 				</Svg>
 			</div>
 		{/each}
@@ -180,10 +199,10 @@
 	<div class="ctl ui">
 		<Segmented
 			bind:value={which}
-			label="Which fence to square"
+			label={t('Which fence to square', 'کدام پرچین به توان دو برسد')}
 			options={[
-				{ value: 'alpha', label: 'square α (crosses a)' },
-				{ value: 'beta', label: 'square β (crosses b)' }
+				{ value: 'alpha', label: t('square α (crosses a)', isolateMath('توان دوم α (از a می‌گذرد)')) },
+				{ value: 'beta', label: t('square β (crosses b)', isolateMath('توان دوم β (از b می‌گذرد)')) }
 			]}
 		/>
 	</div>
@@ -195,14 +214,14 @@
 </div>
 
 <style>
-	.panels {
+	.pair {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 0.4rem 1rem;
 		padding: 0.6rem 1rem 0.2rem;
 	}
 	@container figure (max-width: 560px) {
-		.panels {
+		.pair {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
@@ -234,7 +253,7 @@
 		stroke-width: 1.2;
 	}
 	.cnt {
-		text-anchor: middle;
+		text-anchor: end;
 		font-size: 14px;
 	}
 	.cnt.hit {

@@ -5,6 +5,7 @@
 	import Stepper from '$lib/components/ui/Stepper.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { isolateMath, num, t } from '$lib/i18n';
 
 	let p = $state(2);
 	let q = $state(3);
@@ -42,19 +43,28 @@
 		return out;
 	});
 	const sign = $derived(step % 2 === 0 ? '+' : '-');
-	const labels = $derived(Array.from({ length: total + 1 }, (_, k) => (k === 0 ? 'start: α ∧ β' : k === total ? `done: ${k} ${k === 1 ? 'swap' : 'swaps'}` : `swap ${k}`)));
+	const swaps = (k: number) => t(`${k} ${k === 1 ? 'swap' : 'swaps'}`, `${num(k)} جابه‌جایی`);
+	const labels = $derived(
+		Array.from({ length: total + 1 }, (_, k) =>
+			k === 0
+				? t('start: α ∧ β', isolateMath('شروع: α ∧ β'))
+				: k === total
+					? t(`done: ${swaps(k)}`, `تمام شد: ${swaps(k)}`)
+					: t(`swap ${k}`, `جابه‌جاییِ ${num(k)}`)
+		)
+	);
 </script>
 
 <div class="ss ui">
 	<div class="degs">
-		<Stepper bind:value={p} min={1} max={3} label="degree p of α" />
-		<Stepper bind:value={q} min={1} max={3} label="degree q of β" color="var(--teal)" />
+		<Stepper bind:value={p} min={1} max={3} label={t('degree p of α', isolateMath('درجهٔ α: p'))} />
+		<Stepper bind:value={q} min={1} max={3} label={t('degree q of β', isolateMath('درجهٔ β: q'))} color="var(--teal)" />
 	</div>
-	<div class="row" aria-live="polite">
+	<div class="row" dir="ltr" aria-live="polite">
 		<span class="sg" class:neg={sign === '-'}>{sign === '+' ? '+' : '−'}</span>
-		{#each arrangement as t, i (t.id)}
+		{#each arrangement as w, i (w.id)}
 			<span class="cell" animate:flip={{ duration: 450 }}>
-				<span class="tok" class:a={t.kind === 'a'} class:b={t.kind === 'b'}><TeX tex={t.tex} /></span>
+				<span class="tok" class:a={w.kind === 'a'} class:b={w.kind === 'b'}><TeX tex={w.tex} /></span>
 				<span class="wedge" class:hide={i === arrangement.length - 1} aria-hidden="true"><TeX tex={'\\wedge'} /></span>
 			</span>
 		{/each}
@@ -62,7 +72,9 @@
 	<StepControls bind:step count={total + 1} {labels} interval={900} />
 	<div class="res">
 		<TeX tex={`\\alpha\\wedge\\beta = (-1)^{${p}\\cdot ${q}}\\,\\beta\\wedge\\alpha = ${(p * q) % 2 ? '-' : '+'}\\,\\beta\\wedge\\alpha`} />
-		<span class="note">{p * q} {p * q === 1 ? 'swap' : 'swaps'} of neighbouring 1-forms, each one a factor −1</span>
+		<span class="note"
+			>{t(`${swaps(p * q)} of neighbouring 1-forms, each one a factor −1`, `${swaps(p * q)}ِ ۱-فرم‌های همسایه، هر کدام با یک ضریبِ \u2066−1\u2069`)}</span
+		>
 	</div>
 </div>
 
