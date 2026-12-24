@@ -5,6 +5,7 @@
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
+	import { t, isolateMath } from '$lib/i18n';
 	import { residueColor, mod, fmtInt } from '../groups/zn';
 
 	let n = $state(3);
@@ -28,7 +29,7 @@
 </script>
 
 <div class="ses" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 {W} 412" maxHeight={440} label="The short exact sequence zero to Z to Z to Z mod n to zero, drawn as three columns of dots with arrows">
+	<Svg viewBox="0 0 {W} 412" maxHeight={440} label={t('The short exact sequence zero to Z to Z to Z mod n to zero, drawn as three columns of dots with arrows', isolateMath('دنبالهٔ دقیق کوتاهی از صفر به Z، از Z به Z، از Z به Z/n و از آنجا به صفر، به شکل سه ستون نقطه که پیکان‌ها به هم وصلشان می‌کنند'))}>
 		<!-- end zeros -->
 		<circle cx={z0} cy={yMid} r="5" fill="#fbf6e8" />
 		<line x1={z0 + 10} y1={yMid} x2={xL - 30} y2={yMid} stroke="rgba(235,229,213,0.4)" stroke-width="1.3" marker-end="url(#arrow-ivory)" />

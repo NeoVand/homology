@@ -4,6 +4,7 @@
 	// sums and differences are computed coefficient by coefficient.
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
+	import { t, num, isolateMath } from '$lib/i18n';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 
 	type Vec = [number, number, number];
@@ -31,6 +32,14 @@
 	// is v a nonzero multiple of the loop a + b − c?
 	const loopMult = (v: Vec) => (v[0] !== 0 && v[0] === v[1] && v[2] === -v[0] ? v[0] : 0);
 
+	function around(k: number): string {
+		const times = Math.abs(k);
+		return t(
+			`${times === 1 ? 'once' : `${times} times`}${k < 0 ? ' backwards' : ''} around the triangle`,
+			`${times === 1 ? 'یک' : num(times)} دور گرد مثلث${k < 0 ? '، رو به عقب' : ''}`
+		);
+	}
+
 	// triangle geometry: vertices 0 (bottom-left), 1 (bottom-right), 2 (top)
 	const V: [number, number][] = [
 		[22, 112],
@@ -55,15 +64,15 @@
 		else Y[i] = v;
 	}
 
-	const presets: { label: string; X: Vec; Y: Vec; op: '+' | '-' }[] = [
-		{ label: '(2a − b + 3c) + (a + b − 3c)', X: [2, -1, 3], Y: [1, 1, -3], op: '+' },
-		{ label: 'around the triangle', X: [1, 0, 0], Y: [0, 1, -1], op: '+' },
-		{ label: 'everything cancels', X: [1, 2, -1], Y: [1, 2, -1], op: '-' }
+	const presets: { en: string; fa: string; X: Vec; Y: Vec; op: '+' | '-' }[] = [
+		{ en: '(2a − b + 3c) + (a + b − 3c)', fa: isolateMath('(2a − b + 3c) + (a + b − 3c)'), X: [2, -1, 3], Y: [1, 1, -3], op: '+' },
+		{ en: 'around the triangle', fa: 'یک دور گرد مثلث', X: [1, 0, 0], Y: [0, 1, -1], op: '+' },
+		{ en: 'everything cancels', fa: 'همه‌چیز خط می‌خورد', X: [1, 2, -1], Y: [1, 2, -1], op: '-' }
 	];
 </script>
 
 {#snippet tri(v: Vec, title: string, gold: boolean)}
-	<svg viewBox="0 -8 160 148" class="tri" role="img" aria-label="{title}: {fullTeX(v)}">
+	<svg viewBox="0 -8 160 148" class="tri" role="img" aria-label="{title}: {isolateMath(fullTeX(v))}">
 		{#each E as [p, q], i (i)}
 			{@const k = v[i]}
 			{@const A = k < 0 ? V[q] : V[p]}
@@ -106,9 +115,9 @@
 	<div class="steppers ui">
 		{#each names as nm, i (nm)}
 			<span class="st">
-				<button aria-label="decrease the coefficient of {nm}" onclick={() => step(which, i, -1)}>−</button>
+				<button aria-label={t(`decrease the coefficient of ${nm}`, `کم کردنِ ضریبِ ${nm}`)} onclick={() => step(which, i, -1)}>−</button>
 				<span class="val" class:neg={v[i] < 0} class:zero={v[i] === 0}>{v[i] < 0 ? '−' + Math.abs(v[i]) : v[i]}<i>{nm}</i></span>
-				<button aria-label="increase the coefficient of {nm}" onclick={() => step(which, i, 1)}>+</button>
+				<button aria-label={t(`increase the coefficient of ${nm}`, `زیاد کردنِ ضریبِ ${nm}`)} onclick={() => step(which, i, 1)}>+</button>
 			</span>
 		{/each}
 	</div>
@@ -116,8 +125,8 @@
 
 <div class="inv">
 	<div class="box">
-		<div class="ptitle ui">first inventory</div>
-		{@render tri(X, 'first inventory', false)}
+		<div class="ptitle ui">{t('first inventory', 'سیاههٔ اول')}</div>
+		{@render tri(X, t('first inventory', 'سیاههٔ اول'), false)}
 		<div class="expr"><TeX tex={texOf(X)} /></div>
 		{@render stepper('X', X)}
 	</div>
@@ -128,19 +137,19 @@
 				{ value: '+', label: '+' },
 				{ value: '-', label: '−' }
 			]}
-			label="Add or subtract"
+			label={t('Add or subtract', 'جمع یا تفریق')}
 		/>
 	</div>
 	<div class="box">
-		<div class="ptitle ui">second inventory</div>
-		{@render tri(Y, 'second inventory', false)}
+		<div class="ptitle ui">{t('second inventory', 'سیاههٔ دوم')}</div>
+		{@render tri(Y, t('second inventory', 'سیاههٔ دوم'), false)}
 		<div class="expr"><TeX tex={texOf(Y)} /></div>
 		{@render stepper('Y', Y)}
 	</div>
 	<div class="eq ui" aria-hidden="true">=</div>
 	<div class="box result" class:loop={loopMult(Z) !== 0}>
-		<div class="ptitle ui">result</div>
-		{@render tri(Z, 'result', loopMult(Z) !== 0)}
+		<div class="ptitle ui">{t('result', 'حاصل')}</div>
+		{@render tri(Z, t('result', 'حاصل'), loopMult(Z) !== 0)}
 		<div class="expr big"><TeX tex={texOf(Z)} /></div>
 		<div class="work ui">
 			{#each names as nm, i (nm)}
@@ -148,24 +157,26 @@
 			{/each}
 		</div>
 		<div class="badge ui" class:off={loopMult(Z) === 0}>
-			{loopMult(Z) === 1 ? 'once' : loopMult(Z) === -1 ? 'once backwards' : loopMult(Z) < 0 ? `${-loopMult(Z)} times backwards` : `${loopMult(Z)} times`} around the triangle
+			{around(loopMult(Z))}
 		</div>
 	</div>
 </div>
 <div class="presets ui">
-	{#each presets as p (p.label)}
+	{#each presets as p (p.en)}
 		<button
 			onclick={() => {
 				X = [...p.X];
 				Y = [...p.Y];
 				op = p.op;
-			}}>{p.label}</button
+			}}>{t(p.en, p.fa)}</button
 		>
 	{/each}
 </div>
 
 <style>
+	/* the three boxes are one long sum: it runs from left to right in any language */
 	.inv {
+		direction: ltr;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
 		align-items: stretch;

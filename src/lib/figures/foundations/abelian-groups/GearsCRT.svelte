@@ -12,6 +12,7 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import Stepper from '$lib/components/ui/Stepper.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
+	import { t, isFa, num, isolateMath } from '$lib/i18n';
 	import { gcd, lcm, residueColor } from '../groups/zn';
 
 	let m = $state(2);
@@ -115,7 +116,7 @@
 </script>
 
 <div class="gears" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 {W} {Hh}" maxHeight={narrow ? 520 : 340} label="Two clock dials with m and n hours ticking together, and the path of (k mod m, k mod n) on an m by n grid">
+	<Svg viewBox="0 0 {W} {Hh}" maxHeight={narrow ? 520 : 340} label={t('Two clock dials with m and n hours ticking together, and the path of (k mod m, k mod n) on an m by n grid', isolateMath('دو ساعت با m و n ساعت که با هم تیک‌تاک می‌کنند، و مسیری که باقی‌مانده‌های k بر m و بر n روی جدولی با m سطر و n ستون می‌پیمایند'))}>
 		{#each [[dial1, m, 'a'], [dial2, n, 'b']] as [c, hours, nm] (nm)}
 			{@const C = c as [number, number]}
 			{@const H = hours as number}
@@ -166,18 +167,29 @@
 	</Svg>
 	<div class="read ui" aria-live="polite">
 		<div>
-			after <b>{k}</b> step{k === 1 ? '' : 's'}: <TeX tex={`${k}\\cdot(1, 1) = (${k % m}, ${k % n})`} />
+			{#if isFa()}پس از <b>{num(k)}</b> گام:{:else}after <b>{k}</b> step{k === 1 ? '' : 's'}:{/if} <TeX tex={`${k}\\cdot(1, 1) = (${k % m}, ${k % n})`} />
 		</div>
 		{#if !home}
 			<div class="dim">
-				Will the walk reach all {m * n} cells before both hands are back at 0?
+				{t(
+					`Will the walk reach all ${m * n} cells before both hands are back at 0?`,
+					`آیا این پیمایش پیش از آنکه هر دو عقربه به ۰ برگردند به هر ${num(m * n)} خانه می‌رسد؟`
+				)}
 			</div>
 		{:else}
 			<div class="dim">
-				Both hands are back at 0 for the first time, after <TeX tex={`\\operatorname{lcm}(${m}, ${n}) = ${L}`} /> steps.
+				{t('Both hands are back at 0 for the first time, after', 'هر دو عقربه برای نخستین بار به ۰ برگشته‌اند، پس از')} <TeX tex={`\\operatorname{lcm}(${m}, ${n}) = ${L}`} /> {t('steps.', 'گام.')}
 			</div>
 			<div class="verdict" class:yes={cyclic}>
-				{#if cyclic}
+				{#if isFa()}
+					{#if cyclic}
+						به هر {num(m * n)} زوج رسیدیم، پس <TeX tex="(1,1)" /> همه را تولید می‌کند:
+						<TeX tex={`\\mathbb{Z}/${m} \\oplus \\mathbb{Z}/${n} \\cong \\mathbb{Z}/${m * n}`} />.
+					{:else}
+						از {num(m * n)} زوج تنها به {num(L)} تا رسیدیم. مرتبهٔ هیچ عضوی از {num(L)} بیشتر نیست، پس
+						<TeX tex={`\\mathbb{Z}/${m} \\oplus \\mathbb{Z}/${n}`} /> دوری <em>نیست</em>.
+					{/if}
+				{:else if cyclic}
 					All {m * n} pairs were reached, so <TeX tex="(1,1)" /> generates everything:
 					<TeX tex={`\\mathbb{Z}/${m} \\oplus \\mathbb{Z}/${n} \\cong \\mathbb{Z}/${m * n}`} />.
 				{:else}
@@ -189,9 +201,9 @@
 	</div>
 </div>
 <Controls>
-	<button class="b ui" onclick={stepOnce} disabled={k >= L}>Step</button>
-	<button class="b ui gold" onclick={play}>{playing ? 'Pause' : 'Play'}</button>
-	<button class="b ui" onclick={reset}>Reset</button>
+	<button class="b ui" onclick={stepOnce} disabled={k >= L}>{t('Step', 'یک گام')}</button>
+	<button class="b ui gold" onclick={play}>{playing ? t('Pause', 'توقف') : t('Play', 'پخش')}</button>
+	<button class="b ui" onclick={reset}>{t('Reset', 'از نو')}</button>
 	<Stepper bind:value={m} min={2} max={8} label="m" />
 	<Stepper bind:value={n} min={2} max={8} label="n" />
 </Controls>

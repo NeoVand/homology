@@ -10,6 +10,7 @@
 	import StepControls from '$lib/components/ui/StepControls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
+	import { t, isFa, num, isolateMath } from '$lib/i18n';
 	import { residueColor, gcd, setTeX } from '../groups/zn';
 
 	const n = 12;
@@ -40,8 +41,8 @@
 	/** index of x inside its coset (0 for the smallest representative) */
 	const slot = (x: number) => Array.from({ length: n }, (_, y) => y).filter((y) => phi(y) === phi(x)).indexOf(x);
 
-	const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-	const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+	const ease = (u: number) => (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2);
+	const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
 	const pileGap = $derived(Math.min(23, 96 / Math.max(1, g - 1)));
 
 	function posOf(x: number, s: number): [number, number] {
@@ -51,11 +52,11 @@
 		const p2: [number, number] = [xs[y], yTok];
 		if (s <= 1) return p0;
 		if (s <= 2) {
-			const t = ease(s - 1);
-			return [lerp(p0[0], p1[0], t), lerp(p0[1], p1[1], t)];
+			const u = ease(s - 1);
+			return [lerp(p0[0], p1[0], u), lerp(p0[1], p1[1], u)];
 		}
-		const t = ease(Math.min(1, s - 2));
-		return [lerp(p1[0], p2[0], t), lerp(p1[1], p2[1], t)];
+		const u = ease(Math.min(1, s - 2));
+		return [lerp(p1[0], p2[0], u), lerp(p1[1], p2[1], u)];
 	}
 
 	const sv = $derived(sTw.current);
@@ -72,20 +73,20 @@
 		})
 	);
 
-	const labels = [
-		'The homomorphism',
-		'Colour by image',
-		'Pile up the cosets',
-		'Collapse each pile',
-		'A one-to-one match'
-	];
+	const labels = $derived([
+		t('The homomorphism', 'خودِ هم‌ریختی'),
+		t('Colour by image', 'رنگ کردن بر پایهٔ نگاره'),
+		t('Pile up the cosets', 'روی هم چیدن هم‌دسته‌ها'),
+		t('Collapse each pile', 'فشردن هر ستون'),
+		t('A one-to-one match', 'تناظر یک‌به‌یک')
+	]);
 </script>
 
 <div class="fit" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 {W} 352" maxHeight={430} label="The First Isomorphism Theorem: cosets of the kernel collapse to points that match the image one-to-one">
-		<text x="6" y="12" class="rowlbl">domain ℤ/12</text>
-		<text x="6" y={yTok - 54} class="rowlbl" opacity={Math.min(1, Math.max(0, (sv - 2.5) * 2))}>quotient</text>
-		<text x="6" y={yCod + 46} class="rowlbl">target ℤ/12</text>
+	<Svg viewBox="0 0 {W} 352" maxHeight={430} label={t('The First Isomorphism Theorem: cosets of the kernel collapse to points that match the image one-to-one', 'قضیهٔ اول یک‌ریختی: هم‌دسته‌های هسته به نقطه‌هایی فشرده می‌شوند که با نگاره تناظر یک‌به‌یک دارند')}>
+		<text x="6" y="12" class="rowlbl">{t('domain ℤ/12', isolateMath('دامنه: ℤ/12'))}</text>
+		<text x="6" y={yTok - 54} class="rowlbl" opacity={Math.min(1, Math.max(0, (sv - 2.5) * 2))}>{t('quotient', 'خارج‌قسمت')}</text>
+		<text x="6" y={yCod + 46} class="rowlbl">{t('target ℤ/12', isolateMath('هم‌دامنه: ℤ/12'))}</text>
 
 		<!-- per-element arrows (steps 0–1) -->
 		{#if perElementArrows > 0.01}
@@ -188,6 +189,18 @@
 	<div class="read ui" aria-live="polite">
 		{#if step === 0}
 			<TeX tex={`\\varphi\\colon \\mathbb{Z}/12 \\to \\mathbb{Z}/12, \\qquad \\varphi(x) = ${k}x`} />
+		{:else if isFa()}
+			{#if step === 1}
+				همرنگ یعنی با نگارهٔ یکسان. طلایی هسته است: <TeX tex={`\\ker\\varphi = ${setTeX(ker)}`} />.
+			{:else if step === 2}
+				تفاوتِ عضوهایی که نگارهٔ یکسان دارند عضوی از هسته است، پس با هم یک هم‌دستهٔ <TeX tex={'x + \\ker\\varphi'} /> می‌سازند.
+				اینجا {num(img.length)} هم‌دسته داریم، هر یک با {num(g)} عضو.
+			{:else if step === 3}
+				هر هم‌دسته را به یک نقطه بفشارید: این {num(img.length)} نقطه گروه خارج‌قسمتیِ <TeX tex={'(\\mathbb{Z}/12)/\\ker\\varphi'} /> است.
+			{:else}
+				حالا هر نقطه به جایی <em>متفاوت</em> می‌رود و به همهٔ نقطه‌های <TeX tex={`\\im\\varphi = ${setTeX(img)}`} /> هم می‌رسیم:
+				<span class="res"><TeX tex={`(\\mathbb{Z}/12)/\\ker\\varphi \\;\\cong\\; \\im\\varphi \\;\\cong\\; \\mathbb{Z}/${img.length}`} /></span>
+			{/if}
 		{:else if step === 1}
 			Same colour = same image. Gold is the kernel: <TeX tex={`\\ker\\varphi = ${setTeX(ker)}`} />.
 		{:else if step === 2}
@@ -206,11 +219,11 @@
 <Controls>
 	<StepControls bind:step count={5} {labels} interval={2200} />
 	<span class="kpick ui">
-		<span class="kl"><TeX tex={'\\varphi(x) = kx'} />, k =</span>
+		<span class="kl"><TeX tex={'\\varphi(x) = kx'} />{t(', k =', '، k:')}</span>
 		<Segmented
 			bind:value={k}
 			options={[2, 3, 4, 6, 8, 9].map((v) => ({ value: v, label: String(v) }))}
-			label="Choose k"
+			label={t('Choose k', isolateMath('انتخاب k'))}
 		/>
 	</span>
 </Controls>

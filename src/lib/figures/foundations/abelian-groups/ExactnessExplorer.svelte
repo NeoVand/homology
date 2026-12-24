@@ -6,6 +6,7 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
+	import { t, isFa, isolateMath } from '$lib/i18n';
 	import { setTeX } from '../groups/zn';
 
 	let n = $state(8);
@@ -40,8 +41,13 @@
 	const yC = 268;
 </script>
 
+{#snippet dot(x: number, y: number, fill: string, dark: boolean)}
+	<circle cx={xs[x]} cy={y} r={rad} {fill} stroke="#0b1020" stroke-width="1" />
+	<text x={xs[x]} y={y + 4.4} text-anchor="middle" class="num" class:dark>{x}</text>
+{/snippet}
+
 <div class="ex" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 {W} 296" maxHeight={380} label="Three copies of Z/n connected by multiplication maps; the image of the first map and the kernel of the second are highlighted in the middle copy">
+	<Svg viewBox="0 0 {W} 296" maxHeight={380} label={t('Three copies of Z/n connected by multiplication maps; the image of the first map and the kernel of the second are highlighted in the middle copy', isolateMath('سه رونوشت از Z/n که نگاشت‌های ضرب آن‌ها را به هم وصل می‌کنند؛ نگارهٔ نگاشت اول و هستهٔ نگاشت دوم در رونوشت میانی مشخص شده‌اند'))}>
 		<text x="6" y={yA + 4} class="rowlbl">A</text>
 		<text x="6" y={yB + 4} class="rowlbl">B</text>
 		<text x="6" y={yC + 4} class="rowlbl">C</text>
@@ -72,10 +78,6 @@
 			/>
 		{/each}
 
-		{#snippet dot(x: number, y: number, fill: string, dark: boolean)}
-			<circle cx={xs[x]} cy={y} r={rad} {fill} stroke="#0b1020" stroke-width="1" />
-			<text x={xs[x]} y={y + 4.4} text-anchor="middle" class="num" class:dark>{x}</text>
-		{/snippet}
 		{#each els as x (x)}
 			{@const inIm = imSet.has(x)}
 			{@const inKer = kerSet.has(x)}
@@ -93,11 +95,18 @@
 			<span class="gold"><TeX tex={`\\ker g = ${setTeX(ker)}`} /></span>
 		</div>
 		<div class="dim">
-			Always <TeX tex={'\\im f \\subseteq \\ker g'} /> here, since <TeX tex={`g(f(x)) = ${b}\\cdot ${a}\\,x = ${a * b}\\,x = 0`} /> in
-			<TeX tex={`\\mathbb{Z}/${n}`} />.
+			{t('Always', 'اینجا همیشه')} <TeX tex={'\\im f \\subseteq \\ker g'} />{t(' here, since', '، چون')}
+			<span class="whole"><TeX tex={`g(f(x)) = ${b}\\cdot ${a}\\,x = ${a * b}\\,x = 0`} /></span> {t('in', 'در')} <TeX tex={`\\mathbb{Z}/${n}`} />.
 		</div>
 		<div class="verdict" class:yes={exact}>
-			{#if exact}
+			{#if isFa()}
+				{#if exact}
+					<TeX tex={'\\im f = \\ker g'} />: دنباله در <TeX tex="B" /> <b>دقیق</b> است.
+				{:else}
+					دقیق نیست: عضوهای صورتی را <TeX tex="g" /> به صفر می‌برد، ولی <TeX tex="f" /> به آن‌ها نمی‌رسد. آنچه می‌ماند
+					<TeX tex={`\\ker g / \\im f \\cong \\mathbb{Z}/${q}`} /> است: نخستین نگاه به همولوژی.
+				{/if}
+			{:else if exact}
 				<TeX tex={'\\im f = \\ker g'} />: the sequence is <b>exact</b> at <TeX tex="B" />.
 			{:else}
 				Not exact: the rose elements are killed by <TeX tex="g" /> but not produced by <TeX tex="f" />. What is left over is
@@ -114,20 +123,20 @@
 			label="n"
 		/></span
 	>
-	<span class="pick ui">
+	<span class="pick eq ui">
 		f = ×
 		{#each els as x (x)}
 			<button class="kb" class:on={x === a} onclick={() => (a = x)}>{x}</button>
 		{/each}
 	</span>
-	<span class="pick ui">
+	<span class="pick eq ui">
 		g = ×
 		{#each els as x (x)}
 			<button
 				class="kb"
 				class:on={x === b}
 				disabled={!validB(a, x)}
-				title={validB(a, x) ? '' : `g∘f would not be zero: ${a}·${x} is not 0 in ℤ/${n}`}
+				title={validB(a, x) ? '' : t(`g∘f would not be zero: ${a}·${x} is not 0 in ℤ/${n}`, isolateMath(`آن وقت g∘f صفر نمی‌شد: ${a}·${x} در ℤ/${n} صفر نیست`))}
 				onclick={() => (b = x)}>{x}</button
 			>
 		{/each}
@@ -135,6 +144,9 @@
 </Controls>
 
 <style>
+	.whole {
+		white-space: nowrap;
+	}
 	.ex {
 		padding: 0.6rem 0.8rem 0.2rem;
 	}
@@ -204,6 +216,10 @@
 		gap: 0.25rem;
 		font-size: 0.78rem;
 		color: var(--ink-dim);
+	}
+	/* reads as a formula, “f = × 4”, in any language */
+	.pick.eq {
+		direction: ltr;
 	}
 	.kb {
 		min-width: 2rem;

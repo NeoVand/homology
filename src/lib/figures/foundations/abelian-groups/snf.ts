@@ -6,6 +6,8 @@
 // relation, so the group it presents is ℤ^m / (column span of A). We find
 // unimodular U (m×m) and V (k×k) with U·A·V = D diagonal, d₁ | d₂ | … .
 
+import { t as tr, num } from '$lib/i18n';
+
 export type Matrix = number[][];
 
 export interface SnfStep {
@@ -45,24 +47,25 @@ export function snfFull(A0: Matrix, record = true): SnfFull {
 	const V = eye(k);
 	const steps: SnfStep[] = [];
 	const diag: number[] = [];
-	const R = (i: number) => `row ${i + 1}`;
-	const C = (j: number) => `column ${j + 1}`;
+	const R = (i: number) => tr(`row ${i + 1}`, `سطر ${num(i + 1)}`);
+	const C = (j: number) => tr(`column ${j + 1}`, `ستون ${num(j + 1)}`);
+	const times = (q: number, line: string) => (q === 1 ? line : tr(`${q} × ${line}`, `${num(q)} برابرِ ${line}`));
 	const log = (text: string, extra: Omit<SnfStep, 'text' | 'M'> = {}) => {
 		if (record) steps.push({ text, M: clone(A), ...extra });
 	};
-	log('Start: one row for each generator, one column for each relation.');
+	log(tr('Start: one row for each generator, one column for each relation.', 'آغاز: برای هر مولد یک سطر و برای هر رابطه یک ستون.'));
 
 	const swapRows = (i: number, j: number, t: number) => {
 		if (i === j) return;
 		[A[i], A[j]] = [A[j], A[i]];
 		[U[i], U[j]] = [U[j], U[i]];
-		log(`Swap ${R(i)} and ${R(j)} (re-order the generators).`, { pivot: [t, t], rows: [i, j] });
+		log(tr(`Swap ${R(i)} and ${R(j)} (re-order the generators).`, `جای ${R(i)} و ${R(j)} را عوض کنید (تغییر ترتیب مولدها).`), { pivot: [t, t], rows: [i, j] });
 	};
 	const swapCols = (i: number, j: number, t: number) => {
 		if (i === j) return;
 		for (const row of A) [row[i], row[j]] = [row[j], row[i]];
 		for (const row of V) [row[i], row[j]] = [row[j], row[i]];
-		log(`Swap ${C(i)} and ${C(j)} (re-order the relations).`, { pivot: [t, t], cols: [i, j] });
+		log(tr(`Swap ${C(i)} and ${C(j)} (re-order the relations).`, `جای ${C(i)} و ${C(j)} را عوض کنید (تغییر ترتیب رابطه‌ها).`), { pivot: [t, t], cols: [i, j] });
 	};
 	// row_i ← row_i − q·row_t
 	const subRow = (i: number, t: number, q: number, piv: number) => {
@@ -70,8 +73,8 @@ export function snfFull(A0: Matrix, record = true): SnfFull {
 		for (let c = 0; c < m; c++) U[i][c] -= q * U[t][c];
 		log(
 			q > 0
-				? `Subtract ${q === 1 ? R(t) : `${q} × ${R(t)}`} from ${R(i)} (a change of generators).`
-				: `Add ${q === -1 ? R(t) : `${-q} × ${R(t)}`} to ${R(i)} (a change of generators).`,
+				? tr(`Subtract ${times(q, R(t))} from ${R(i)} (a change of generators).`, `${times(q, R(t))} را از ${R(i)} کم کنید (تغییر مولدها).`)
+				: tr(`Add ${times(-q, R(t))} to ${R(i)} (a change of generators).`, `${times(-q, R(t))} را به ${R(i)} بیفزایید (تغییر مولدها).`),
 			{ pivot: [piv, piv], rows: [i] }
 		);
 	};
@@ -81,23 +84,26 @@ export function snfFull(A0: Matrix, record = true): SnfFull {
 		for (let r = 0; r < k; r++) V[r][j] -= q * V[r][t];
 		log(
 			q > 0
-				? `Subtract ${q === 1 ? C(t) : `${q} × ${C(t)}`} from ${C(j)} (combine the relations).`
-				: `Add ${q === -1 ? C(t) : `${-q} × ${C(t)}`} to ${C(j)} (combine the relations).`,
+				? tr(`Subtract ${times(q, C(t))} from ${C(j)} (combine the relations).`, `${times(q, C(t))} را از ${C(j)} کم کنید (ترکیب رابطه‌ها).`)
+				: tr(`Add ${times(-q, C(t))} to ${C(j)} (combine the relations).`, `${times(-q, C(t))} را به ${C(j)} بیفزایید (ترکیب رابطه‌ها).`),
 			{ pivot: [piv, piv], cols: [j] }
 		);
 	};
 	const addRow = (t: number, i: number) => {
 		for (let c = 0; c < k; c++) A[t][c] += A[i][c];
 		for (let c = 0; c < m; c++) U[t][c] += U[i][c];
-		log(`Add ${R(i)} to ${R(t)}, so that the corner entry must divide everything (a change of generators).`, {
-			pivot: [t, t],
-			rows: [t]
-		});
+		log(
+			tr(
+				`Add ${R(i)} to ${R(t)}, so that the corner entry must divide everything (a change of generators).`,
+				`${R(i)} را به ${R(t)} بیفزایید تا سرانجام همهٔ درایه‌ها بر درایهٔ گوشه بخش‌پذیر شوند (تغییر مولدها).`
+			),
+			{ pivot: [t, t], rows: [t] }
+		);
 	};
 	const negRow = (t: number) => {
 		for (let c = 0; c < k; c++) A[t][c] = -A[t][c] + 0;
 		for (let c = 0; c < m; c++) U[t][c] = -U[t][c] + 0;
-		log(`Multiply ${R(t)} by −1 to make the corner entry positive.`, { pivot: [t, t], rows: [t] });
+		log(tr(`Multiply ${R(t)} by −1 to make the corner entry positive.`, `${R(t)} را در ${num(-1)} ضرب کنید تا درایهٔ گوشه مثبت شود.`), { pivot: [t, t], rows: [t] });
 	};
 
 	let t = 0;
@@ -160,7 +166,7 @@ export function snfFull(A0: Matrix, record = true): SnfFull {
 	}
 	if (record) {
 		steps.push({
-			text: 'Done: the matrix is diagonal, and each diagonal entry divides the next.',
+			text: tr('Done: the matrix is diagonal, and each diagonal entry divides the next.', 'پایان: ماتریس قطری شده است و هر درایهٔ قطر بر درایهٔ پیش از خود بخش‌پذیر است.'),
 			M: clone(A),
 			rows: [],
 			cols: []

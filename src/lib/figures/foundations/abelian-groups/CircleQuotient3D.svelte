@@ -8,6 +8,7 @@
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { t, isFa, isolateMath } from '$lib/i18n';
 	import type * as THREE_NS from 'three';
 	import { FnCurve } from '../groups/fncurve';
 	import { fitToWidth } from '../groups/fit';
@@ -47,8 +48,8 @@
 			gold.push(g);
 			teal.push(c);
 		}
-		const lblInts: LabelHandle[] = ks.map((k) => label([0, 0, 0], k < 0 ? '−' + Math.abs(k) : String(k), { className: 'teal small' }));
-		const lblZero = label([0, 0, 0], '0 + ℤ', { className: 'teal small' });
+		const lblInts: LabelHandle[] = ks.map((k) => label([0, 0, 0], k < 0 ? `\u2066−${Math.abs(k)}\u2069` : String(k), { className: 'teal small' }));
+		const lblZero = label([0, 0, 0], '\u20660 + ℤ\u2069', { className: 'teal small' });
 		const lblCoset = label([0, 0, 0], '', { className: 'gold small' });
 		const lblEnds = [-1, 1].map(() => label([0, 0, 0], '⋯', { className: 'small' })); // the line goes on
 		const tmp = new THREE.Vector3();
@@ -65,7 +66,7 @@
 				place(t0 + k, w, gold[i].position);
 				place(k, w, teal[i].position);
 				place(k, w, tmp);
-				lblInts[i].position.set(tmp.x, tmp.y - 0.28, tmp.z);
+				lblInts[i].position.set(tmp.x, tmp.y - 0.36, tmp.z);
 				lblInts[i].show(w < 0.6);
 			});
 			lblEnds.forEach((l, i) => {
@@ -80,7 +81,7 @@
 			outside(0, 0.5, lblZero.position);
 			lblZero.show(w > 0.85 && t0 > 0.03 && t0 < 0.97);
 			outside(t0, 0.75, lblCoset.position);
-			lblCoset.set(`${t0.toFixed(2)} + ℤ`);
+			lblCoset.set(`\u2066${t0.toFixed(2)} + ℤ\u2069`);
 			lblCoset.show(w > 0.85);
 			invalidate();
 		}
@@ -111,24 +112,31 @@
 	height={430}
 	controls={{ autoRotate: false }}
 	camera={{ position: [0.4, 5.2, 6.9], target: [0, -0.1, 0] }}
-	label="The real line coils into a helix and flattens into a circle; the points t0 + k for every integer k end up at a single point of the circle."
+	label={t(
+		'The real line coils into a helix and flattens into a circle; the points t0 + k for every integer k end up at a single point of the circle.',
+		isolateMath('خط حقیقی به شکل فنر می‌پیچد و سپس تخت می‌شود و دایره می‌شود؛ نقطه‌های t0 + k، برای همهٔ عددهای صحیحِ k، سرانجام به یک نقطهٔ دایره می‌رسند.')
+	)}
 />
 <div class="read ui">
 	<div class="g"><TeX tex={listTeX} /></div>
 	<div class="dim">
 		{#if wrap > 0.97}
-			Every gold bead now sits at the same point: the whole coset has become <em>one</em> point of the circle
-			<TeX tex={'\\mathbb{R}/\\mathbb{Z}'} />.
+			{#if isFa()}
+				حالا همهٔ مهره‌های طلایی روی یک نقطه‌اند: کل هم‌دسته <em>یک</em> نقطه از دایرهٔ <TeX tex={'\\mathbb{R}/\\mathbb{Z}'} /> شده است.
+			{:else}
+				Every gold bead now sits at the same point: the whole coset has become <em>one</em> point of the circle
+				<TeX tex={'\\mathbb{R}/\\mathbb{Z}'} />.
+			{/if}
 		{:else if wrap < 0.03}
-			The real line, with the integers in teal and one coset in gold. Press play, or scrub.
+			{t('The real line, with the integers in teal and one coset in gold. Press play, or scrub.', 'خط حقیقی، با عددهای صحیح به رنگ فیروزه‌ای و یک هم‌دسته به رنگ طلایی. دکمهٔ پخش را بزنید یا لغزنده را بکشید.')}
 		{:else}
-			Coiling: one unit of length becomes one full turn…
+			{t('Coiling: one unit of length becomes one full turn…', 'در حال پیچیدن: هر یک واحد طول یک دور کامل می‌شود…')}
 		{/if}
 	</div>
 </div>
 <Controls>
-	<Timeline bind:value={wrap} from="line" to="circle" duration={3.2} label="Wrapping the line around the circle" />
-	<Slider bind:value={t0} min={0} max={0.99} step={0.01} label="the coset t₀ + ℤ" format={(v) => v.toFixed(2)} />
+	<Timeline bind:value={wrap} from={t('line', 'خط')} to={t('circle', 'دایره')} duration={3.2} label={t('Wrapping the line around the circle', 'پیچیدن خط دور دایره')} />
+	<Slider bind:value={t0} min={0} max={0.99} step={0.01} label={t('the coset t₀ + ℤ', isolateMath('هم‌دستهٔ t₀ + ℤ'))} format={(v) => v.toFixed(2)} />
 </Controls>
 
 <style>

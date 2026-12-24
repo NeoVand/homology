@@ -7,6 +7,7 @@
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
+	import { t, isFa, isolateMath } from '$lib/i18n';
 	import { latticeQuotient, snfFull } from './snf';
 	import { residueColor, mod, gcd } from '../groups/zn';
 
@@ -178,7 +179,7 @@
 
 <div class="lq">
 	<div class="stage">
-		<Svg bind:svg={svgEl} viewBox="{-G * U - 16} {-G * U - 16} {2 * G * U + 32} {2 * G * U + 32}" maxHeight={430} label="The integer lattice coloured by cosets of the sublattice spanned by v and w">
+		<Svg bind:svg={svgEl} viewBox="{-G * U - 16} {-G * U - 16} {2 * G * U + 32} {2 * G * U + 32}" maxHeight={430} label={t('The integer lattice coloured by cosets of the sublattice spanned by v and w', isolateMath('شبکهٔ صحیح که بر پایهٔ هم‌دسته‌های زیرشبکهٔ ساخته‌شده از v و w رنگ شده است'))}>
 			<defs>
 				<clipPath id="lq-clip"><rect x={-G * U - 10} y={-G * U - 10} width={2 * G * U + 20} height={2 * G * U + 20} rx="10" /></clipPath>
 			</defs>
@@ -214,7 +215,7 @@
 				{#each pts as p (p[0] * 100 + p[1])}
 					{@const h = inH(p)}
 					{@const owned = inTile(p)}
-					<g class="pt" role="button" tabindex="-1" aria-label="lattice point ({p[0]}, {p[1]})" onclick={() => setTo(p)} onkeydown={() => {}}>
+					<g class="pt" role="button" tabindex="-1" aria-label="{t('lattice point', 'نقطهٔ شبکه')} ({p[0]}, {p[1]})" onclick={() => setTo(p)} onkeydown={() => {}}>
 						<circle cx={X(p)} cy={Y(p)} r="12" fill="transparent" />
 						{#if owned}<circle cx={X(p)} cy={Y(p)} r="9.5" fill="none" stroke="#fbf6e8" stroke-width="1.4" />{/if}
 						<circle cx={X(p)} cy={Y(p)} r={h ? 6.4 : 4.8} fill={colorOf(p)} stroke={h ? '#fff8e6' : '#0b1020'} stroke-width={h ? 1.4 : 0.8} filter={h ? 'url(#glow)' : undefined} />
@@ -233,7 +234,7 @@
 					class:active={dragging === name}
 					role="slider"
 					tabindex="0"
-					aria-label="vector {name} = ({P[0]}, {P[1]}); drag it, or use the arrow keys"
+					aria-label={t(`vector ${name} = (${P[0]}, ${P[1]}); drag it, or use the arrow keys`, isolateMath(`بردار ${name} = (${P[0]}, ${P[1]})؛ آن را بکشید یا از کلیدهای جهت‌نما استفاده کنید`))}
 					aria-valuenow={P[0]}
 					aria-valuetext="({P[0]}, {P[1]})"
 					onpointerdown={(e) => {
@@ -250,8 +251,8 @@
 			{/each}
 		</Svg>
 		<div class="tap ui">
-			<span>Drag the arrow tips, or tap a point to move</span>
-			<Segmented bind:value={moving} options={[{ value: 'v', label: 'v' }, { value: 'w', label: 'w' }]} label="Which vector to move" />
+			<span>{t('Drag the arrow tips, or tap a point to move', 'نوک پیکان‌ها را بکشید، یا روی نقطه‌ای بزنید تا نوکِ این بردار به آنجا برود:')}</span>
+			<Segmented bind:value={moving} options={[{ value: 'v', label: 'v' }, { value: 'w', label: 'w' }]} label={t('Which vector to move', 'کدام بردار جابه‌جا شود')} />
 		</div>
 	</div>
 
@@ -261,7 +262,13 @@
 			<TeX tex={`\\det ${matTeX} = ${q.det}`} />
 		</div>
 		<div class="row">
-			{#if finite}
+			{#if isFa()}
+				{#if finite}
+					تعداد هم‌دسته‌ها (رنگ‌ها) برابر است با <TeX tex={`|\\det| = ${N}`} />. کاشیِ سایه‌دار از هر رنگ درست صاحب یک نقطه است (نقطه‌های حلقه‌دار).
+				{:else}
+					<TeX tex={'\\det = 0'} />: دو بردار روی یک خط‌اند، پس <b>بی‌نهایت</b> هم‌دسته داریم (رنگ‌ها تکرار می‌شوند).
+				{/if}
+			{:else if finite}
 				Number of cosets (colours) <TeX tex={`= |\\det| = ${N}`} />. The shaded tile owns exactly one point of each
 				colour (ringed).
 			{:else}
@@ -270,13 +277,13 @@
 			{/if}
 		</div>
 		<div class="row">
-			Smith normal form: <TeX tex={diagTeX} />
+			{t('Smith normal form:', 'فرم نرمال اسمیت:')} <TeX tex={diagTeX} />
 		</div>
 		<div class="row result">
 			<TeX tex={`\\mathbb{Z}^2 / H \\;\\cong\\; ${q.tex}`} />
 		</div>
 		<div class="collapse">
-			<svg viewBox="0 0 180 120" aria-label="the quotient group, one dot for each coset" role="img">
+			<svg viewBox="0 0 180 120" aria-label={t('the quotient group, one dot for each coset', 'گروه خارج‌قسمتی، برای هر هم‌دسته یک نقطه')} role="img">
 				{#if quotient.ring}<circle cx="90" cy="60" r={quotient.ring} fill="none" stroke="rgba(235,229,213,0.16)" stroke-width="1.2" />{/if}
 				{#each quotient.lines as [x1, y1, x2, y2], i (i)}
 					<line {x1} {y1} {x2} {y2} stroke="rgba(235,229,213,0.16)" stroke-width="1.2" />
@@ -289,7 +296,13 @@
 					{#if d.zero}<circle cx={d.x} cy={d.y} r={d.r + 3} fill="none" stroke="#fff8e6" stroke-width="1.4" />{/if}
 				{/each}
 			</svg>
-			<span class="dim">Collapse each colour to one dot: this is the quotient group. The ringed dot is <TeX tex="H" />, its zero.</span>
+			<span class="dim">
+				{#if isFa()}
+					هر رنگ را به یک نقطه بفشارید: این همان گروه خارج‌قسمتی است. نقطهٔ حلقه‌دار <TeX tex="H" /> است، صفرِ آن.
+				{:else}
+					Collapse each colour to one dot: this is the quotient group. The ringed dot is <TeX tex="H" />, its zero.
+				{/if}
+			</span>
 		</div>
 		<div class="presets">
 			{#each presets as pr (pr.label)}
@@ -299,7 +312,7 @@
 					onclick={() => {
 						v = [...pr.v];
 						w = [...pr.w];
-					}}>{pr.label}</button
+					}}><bdi dir="ltr">{pr.label}</bdi></button
 				>
 			{/each}
 		</div>

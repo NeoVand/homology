@@ -12,6 +12,7 @@
 	import Stepper from '$lib/components/ui/Stepper.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
+	import { t, isFa, num, isolateMath } from '$lib/i18n';
 	import { residueColor, mod, fmtInt } from '../groups/zn';
 
 	let n = $state(3);
@@ -43,18 +44,18 @@
 		const ang = -Math.PI / 2 + (2 * Math.PI * r) / n;
 		return [W / 2 + ringR * Math.cos(ang), H / 2 + ringR * Math.sin(ang)];
 	};
-	const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+	const ease = (u: number) => (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2);
 	function pos(k: number, sv: number): [number, number] {
 		const r = mod(k, n);
 		const p0: [number, number] = [x0Of(k), H / 2];
 		const p1: [number, number] = [x1Of(k), rowY(r)];
 		const p2 = tokenPos(r);
 		if (sv <= 1) {
-			const t = ease(Math.max(0, sv));
-			return [p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t];
+			const u = ease(Math.max(0, sv));
+			return [p0[0] + (p1[0] - p0[0]) * u, p0[1] + (p1[1] - p0[1]) * u];
 		}
-		const t = ease(Math.min(1, sv - 1));
-		return [p1[0] + (p2[0] - p1[0]) * t, p1[1] + (p2[1] - p1[1]) * t];
+		const u = ease(Math.min(1, sv - 1));
+		return [p1[0] + (p2[0] - p1[0]) * u, p1[1] + (p2[1] - p1[1]) * u];
 	}
 
 	const sv = $derived(s.current);
@@ -105,7 +106,10 @@
 </script>
 
 <div class="cc" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 {W} {H}" maxHeight={360} label="The integers coloured by coset of nZ, sorted into rows and collapsed into the n elements of Z/nZ">
+	<Svg viewBox="0 0 {W} {H}" maxHeight={360} label={t(
+			'The integers coloured by coset of nZ, sorted into rows and collapsed into the n elements of Z/nZ',
+			isolateMath('عددهای صحیح که بر پایهٔ هم‌دستهٔ nZ رنگ شده‌اند، در سطرها مرتب می‌شوند و هر سطر به یکی از n عضوِ Z/nZ فشرده می‌شود')
+		)}>
 		<defs>
 			<radialGradient id="cc-glow" cx="50%" cy="50%" r="50%">
 				<stop offset="0" stop-color="#2b2f6e" stop-opacity="0.5" />
@@ -210,7 +214,7 @@
 				class="dot"
 				role="button"
 				tabindex="0"
-				aria-label="integer {k}, in the coset {r} + {n}Z"
+				aria-label={t(`integer ${k}, in the coset ${r} + ${n}Z`, isolateMath(`عدد صحیح ${num(k)}، در هم‌دستهٔ ${r} + ${n}Z`))}
 				onclick={() => (sv > 1.5 ? pickPile(r) : pick(k))}
 				onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (sv > 1.5 ? pickPile(r) : pick(k))}
 			>
@@ -241,20 +245,36 @@
 	<div class="read ui" aria-live="polite">
 		{#if a === null}
 			<span class="dim">
-				{#if stage === 2}Tap two of the dots of \(\Z/n\Z\) to add them.{:else if stage === 0}Gold: the subgroup <TeX tex={`${n}\\mathbb{Z}`} />. Tap an integer to choose \(a\), then another to choose \(b\).{:else}Tap an integer to choose \(a\), then another to choose \(b\).{/if}
+				{#if isFa()}
+					{#if stage === 2}
+						روی دو تا از نقطه‌های \(\Z/n\Z\) بزنید تا با هم جمع شوند.
+					{:else}
+						{#if stage === 0}طلایی: زیرگروهِ <TeX tex={`${n}\\mathbb{Z}`} />.{/if}
+						روی یک عدد صحیح بزنید تا \(a\) شود و روی یکی دیگر تا \(b\) شود.
+					{/if}
+				{:else if stage === 2}
+					Tap two of the dots of \(\Z/n\Z\) to add them.
+				{:else}
+					{#if stage === 0}Gold: the subgroup <TeX tex={`${n}\\mathbb{Z}`} />.{/if}
+					Tap an integer to choose \(a\), then another to choose \(b\).
+				{/if}
 			</span>
 		{:else if b === null}
-			<TeX tex={`a = ${a} \\in ${cosetTeX(mod(a, n))}`} />. Now choose <TeX tex="b" />.
+			<span
+				><TeX tex={`a = ${a} \\in ${cosetTeX(mod(a, n))}`} />. {t('Now choose', 'حالا')} <TeX tex="b" />{t('.', ' را انتخاب کنید.')}</span
+			>
 		{:else if sum !== null}
 			{#if stage === 2}
 				<span class="sumline"
 					><TeX tex={`${bracketed(mod(a, n))} + ${bracketed(mod(b, n))} = ${cosetTeX(mod(sum, n))}`} /></span
 				>
-				<span class="dim">computed with the representatives <TeX tex={`${a}`} /> and <TeX tex={`${b}`} />: <TeX class="nb" tex={sumTeX} /></span>
+				<span class="dim">{t('computed with the representatives', 'با نماینده‌های')} <TeX tex={`${a}`} /> {t('and', 'و')} <TeX tex={`${b}`} />: <TeX class="nb" tex={sumTeX} /></span>
 			{:else}
 				<span class="sumline"><TeX tex={`a + b = ${sumTeX} \\in ${cosetTeX(mod(sum, n))}`} /></span>
 				<span class="dim">
-					{#if stage === 0}Pick other integers of the same two colours: the answer’s colour never changes.{:else}Pick other representatives of the same two rows: the answer’s row never changes.{/if}
+					{stage === 0
+						? t('Pick other integers of the same two colours: the answer’s colour never changes.', 'از همین دو رنگ عددهای دیگری بردارید: رنگ جواب هرگز عوض نمی‌شود.')
+						: t('Pick other representatives of the same two rows: the answer’s row never changes.', 'از همین دو سطر نماینده‌های دیگری بردارید: سطر جواب هرگز عوض نمی‌شود.')}
 				</span>
 			{/if}
 		{/if}
@@ -264,14 +284,14 @@
 	<Segmented
 		bind:value={stage}
 		options={[
-			{ value: 0, label: narrow ? '1 · Line' : '1 · Number line' },
-			{ value: 1, label: narrow ? '2 · Cosets' : '2 · Sort into cosets' },
-			{ value: 2, label: '3 · Collapse' }
+			{ value: 0, label: narrow ? t('1 · Line', '۱ · محور') : t('1 · Number line', '۱ · محور عددها') },
+			{ value: 1, label: narrow ? t('2 · Cosets', '۲ · هم‌دسته') : t('2 · Sort into cosets', '۲ · مرتب کردن در هم‌دسته‌ها') },
+			{ value: 2, label: t('3 · Collapse', '۳ · فشردن') }
 		]}
-		label="Stage"
+		label={t('Stage', 'مرحله')}
 	/>
 	<Stepper bind:value={n} min={2} max={5} label="n" />
-	<button class="again ui" onclick={reroll} disabled={a === null}>Other representatives</button>
+	<button class="again ui" onclick={reroll} disabled={a === null}>{t('Other representatives', 'نماینده‌های دیگر')}</button>
 </Controls>
 
 <style>

@@ -5,6 +5,7 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import MatrixView from '$lib/components/prose/MatrixView.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
+	import { t, num, isolateMath } from '$lib/i18n';
 	import { snfFull, groupTeX, type Matrix } from './snf';
 
 	const gens = ['a', 'b', 'c'];
@@ -52,14 +53,14 @@
 		return `\\left\\langle ${gens.slice(0, m).join(', ')} \\;\\middle|\\; ${body} \\right\\rangle`;
 	});
 
-	const presets: { label: string; tex?: string; A: Matrix }[] = [
-		{ label: 'the lattice example', A: [[2, 1], [1, 2]] },
-		{ label: 'Klein bottle, H₁', A: [[2], [0]] },
-		{ label: 'torus, H₁', A: [[0], [0]] },
-		{ label: 'projective plane, H₁', A: [[2]] },
-		{ label: 'ℤ/4 ⊕ ℤ/6', tex: '\\mathbb{Z}/4 \\oplus \\mathbb{Z}/6', A: [[4, 0], [0, 6]] },
-		{ label: 'ℤ/12 ⊕ ℤ/18', tex: '\\mathbb{Z}/12 \\oplus \\mathbb{Z}/18', A: [[12, 0], [0, 18]] },
-		{ label: 'a 3 × 3 example', A: [[2, 4, 4], [-6, 6, 12], [10, -4, -16]] }
+	const presets: { en: string; fa?: string; tex?: string; A: Matrix }[] = [
+		{ en: 'the lattice example', fa: 'مثال شبکه', A: [[2, 1], [1, 2]] },
+		{ en: 'Klein bottle, H₁', fa: isolateMath('بطری کلاین، H₁'), A: [[2], [0]] },
+		{ en: 'torus, H₁', fa: isolateMath('چنبره، H₁'), A: [[0], [0]] },
+		{ en: 'projective plane, H₁', fa: isolateMath('صفحهٔ تصویری، H₁'), A: [[2]] },
+		{ en: 'ℤ/4 ⊕ ℤ/6', tex: '\\mathbb{Z}/4 \\oplus \\mathbb{Z}/6', A: [[4, 0], [0, 6]] },
+		{ en: 'ℤ/12 ⊕ ℤ/18', tex: '\\mathbb{Z}/12 \\oplus \\mathbb{Z}/18', A: [[12, 0], [0, 18]] },
+		{ en: 'a 3 × 3 example', fa: 'یک مثال ۳ در ۳', A: [[2, 4, 4], [-6, 6, 12], [10, -4, -16]] }
 	];
 </script>
 
@@ -67,22 +68,22 @@
 	<div class="left">
 		<div class="sizes ui">
 			<span class="size">
-				<span class="what">generators</span>
+				<span class="what">{t('generators', 'مولدها')}</span>
 				{#each [1, 2, 3] as r (r)}
-					<button class="sz" class:on={m === r} aria-pressed={m === r} onclick={() => resize(r, k)}>{r}</button>
+					<button class="sz" class:on={m === r} aria-pressed={m === r} onclick={() => resize(r, k)}>{num(r)}</button>
 				{/each}
 			</span>
 			<span class="size">
-				<span class="what">relations</span>
+				<span class="what">{t('relations', 'رابطه‌ها')}</span>
 				{#each [1, 2, 3] as c (c)}
-					<button class="sz" class:on={k === c} aria-pressed={k === c} onclick={() => resize(m, c)}>{c}</button>
+					<button class="sz" class:on={k === c} aria-pressed={k === c} onclick={() => resize(m, c)}>{num(c)}</button>
 				{/each}
 			</span>
 		</div>
 		<div class="editor" style="--k:{k}">
 			<span class="corner"></span>
 			{#each Array.from({ length: k }, (_, j) => j) as j (j)}
-				<span class="colh ui">rel. {j + 1}</span>
+				<span class="colh ui">{t('rel.', 'رابطهٔ')} {num(j + 1)}</span>
 			{/each}
 			{#each A as row, i (i)}
 				<span class="rowh"><TeX tex={gens[i]} /></span>
@@ -91,7 +92,7 @@
 						type="number"
 						inputmode="numeric"
 						value={val}
-						aria-label="coefficient of {gens[i]} in relation {j + 1}"
+						aria-label={t(`coefficient of ${gens[i]} in relation ${j + 1}`, `ضریب ${gens[i]} در رابطهٔ ${num(j + 1)}`)}
 						oninput={(e) => setEntry(i, j, (e.currentTarget as HTMLInputElement).value)}
 					/>
 				{/each}
@@ -99,8 +100,8 @@
 		</div>
 		<div class="pres"><TeX tex={presTeX} /></div>
 		<div class="presets ui">
-			{#each presets as p (p.label)}
-				<button onclick={() => (A = p.A.map((r) => r.slice()))}>{#if p.tex}<TeX tex={p.tex} />{:else}{p.label}{/if}</button>
+			{#each presets as p (p.en)}
+				<button onclick={() => (A = p.A.map((r) => r.slice()))}>{#if p.tex}<TeX tex={p.tex} />{:else}{t(p.en, p.fa ?? p.en)}{/if}</button>
 			{/each}
 		</div>
 	</div>
@@ -118,14 +119,14 @@
 		<StepControls bind:step count={res.steps.length} interval={1300} />
 		<div class="result">
 			<div class="diag ui">
-				nonzero diagonal entries: <TeX tex={res.diag.length ? res.diag.join(',\\ ') : '\\text{none}'} />
-				{#if res.diag.some((d) => d === 1)}<span class="dim">(each 1 contributes nothing)</span>{/if}
+				{t('nonzero diagonal entries:', 'درایه‌های ناصفرِ قطر:')} {#if res.diag.length}<TeX tex={res.diag.join(',\\ ')} />{:else}{t('none', 'هیچ')}{/if}
+				{#if res.diag.some((d) => d === 1)}<span class="dim">{t('(each 1 contributes nothing)', '(هر ۱ سهمی در گروه ندارد)')}</span>{/if}
 			</div>
 			<div class="grp"><TeX tex={`\\cong\\; ${groupTeX(free, torsion)}`} /></div>
 			<div class="facts ui">
-				<span>rank (free part): <b>{free}</b></span>
-				<span>torsion: <TeX tex={torsion.length ? torsion.map((d) => `\\mathbb{Z}/${d}`).join(' \\oplus ') : '0'} /></span>
-				{#if torsion.length}<span>torsion has {order} elements</span>{/if}
+				<span>{t('rank (free part):', 'رتبه (بخش آزاد):')} <b>{num(free)}</b></span>
+				<span>{t('torsion:', 'تاب:')} <TeX tex={torsion.length ? torsion.map((d) => `\\mathbb{Z}/${d}`).join(' \\oplus ') : '0'} /></span>
+				{#if torsion.length}<span>{t(`torsion has ${order} elements`, `زیرگروه تاب ${num(order)} عضو دارد`)}</span>{/if}
 			</div>
 		</div>
 	</div>
@@ -184,12 +185,16 @@
 		font-weight: 700;
 		border-color: transparent;
 	}
+	/* laid out like the matrix in the other box: columns run from left to right in any language */
 	.editor {
+		direction: ltr;
 		display: grid;
 		grid-template-columns: 2rem repeat(var(--k), 4.2rem);
 		gap: 0.35rem;
 		align-items: center;
 		justify-content: start;
+		width: max-content;
+		max-width: 100%;
 	}
 	.colh {
 		font-size: 0.66rem;
