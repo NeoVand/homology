@@ -25,7 +25,7 @@
 		t('The sphere', 'کره'),
 		t('U: the northern cap', '\u2066U\u2069: کلاهک شمالی'),
 		t('V: the southern cap', '\u2066V\u2069: کلاهک جنوبی'),
-		t('U ∩ V: a band', '\u2066U ∩ V\u2069: یک نوار'),
+		t('U ∩ V: a band', '\u2066U ∩ V\u2069: یک کمربند'),
 		t('The sphere is connected', 'کره همبند است'),
 		t('Exactness gives H₂', 'دقیق بودن \u2066H₂\u2069 را می‌دهد'),
 		t('And H₁', 'و \u2066H₁\u2069')
@@ -159,7 +159,7 @@
 	animate
 	controls={{ autoRotate: false }}
 	camera={{ position: [0, 1.4, 6], target: [0, 0, 0] }}
-	label={t('A sphere split into a northern cap U, a southern cap V and their overlap, a band around the equator', 'کره‌ای که به کلاهک شمالی U، کلاهک جنوبی V و اشتراکشان، نواری دور استوا، تقسیم شده است')}
+	label={t('A sphere split into a northern cap U, a southern cap V and their overlap, a band around the equator', 'کره‌ای که به کلاهک شمالی U، کلاهک جنوبی V و اشتراکشان، کمربندی دور استوا، تقسیم شده است')}
 />
 <MVTable {rows} heads={['H_n(U\\cap V)', 'H_n(U)\\oplus H_n(V)', 'H_n(S^2)']} hlConnect={step === 5 ? 2 : step === 6 ? 1 : null} />
 <div class="note">

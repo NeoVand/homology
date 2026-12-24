@@ -252,7 +252,7 @@
 
 <Theorem id="thm-good-pairs" label="Theorem (good pairs)">
 	<p>For a good pair \((X,A)\), crushing \(A\) to a point induces isomorphisms</p>
-	\[ H_n(X,A)\;\cong\;\tilde H_n(X/A)\quad\text{for all } n. \]
+	\[ H_n(X,A)\;\cong\;\tilde H_n(X/A)\quad\text{for all $n$.} \]
 </Theorem>
 
 <p>
@@ -289,7 +289,7 @@
 	<p>
 		Let \(Z\subseteq A\subseteq X\), with the closure of \(Z\) contained in the interior of \(A\). Then the inclusion \((X\setminus Z,\,A\setminus Z)\hookrightarrow(X,A)\) induces isomorphisms
 	</p>
-	\[ H_n(X\setminus Z,\,A\setminus Z)\;\cong\;H_n(X,A)\quad\text{for all } n. \]
+	\[ H_n(X\setminus Z,\,A\setminus Z)\;\cong\;H_n(X,A)\quad\text{for all $n$.} \]
 </Theorem>
 
 <p>
@@ -417,7 +417,7 @@
 	</p>
 	\[ 0\to\operatorname{coker}\Phi_n\xrightarrow{\ \Psi\ }H_n(X)\xrightarrow{\ \partial\ }\ker\Phi_{n-1}\to0, \]
 	<p>
-		where \(\Phi_n\) is the map \(H_n(U\cap V)\to H_n(U)\oplus H_n(V)\) and \(\operatorname{coker}\Phi_n = (H_n(U)\oplus H_n(V))/\im\Phi_n\). The cokernel holds the cycles that already live in \(U\) or \(V\), modulo those that the overlap identifies. The kernel holds the overlap cycles that become boundaries on both sides — the ones that get “closed up” into new cycles of \(X\) running through both pieces. So the recipe is: pick the pieces, work out \(\Phi\) geometrically (how does each cycle of the overlap sit in \(U\) and in \(V\)?), then take kernels and cokernels.
+		where \(\Phi_n\) is the map \(H_n(U\cap V)\to H_n(U)\oplus H_n(V)\) and \(\operatorname{coker}\Phi_n = {(H_n(U)\oplus H_n(V))/\im\Phi_n}\). The cokernel holds the cycles that already live in \(U\) or \(V\), modulo those that the overlap identifies. The kernel holds the overlap cycles that become boundaries on both sides — the ones that get “closed up” into new cycles of \(X\) running through both pieces. So the recipe is: pick the pieces, work out \(\Phi\) geometrically (how does each cycle of the overlap sit in \(U\) and in \(V\)?), then take kernels and cokernels.
 	</p>
 </KeyIdea>
 
@@ -513,6 +513,9 @@
 	\[ 0\to\underbrace{H_1(S^2\setminus\{p,q\})}_{\Z}\xrightarrow{\ \partial\ }\tilde H_0(S^2\setminus C)\to0 \]
 	<p>
 		is exact, and \(\tilde H_0(S^2\setminus C)\cong\Z\). That says exactly that \(S^2\setminus C\) has two path components. Remove the point at infinity to return to the plane. A connected open set stays connected when it loses one point, so there are still two pieces: an unbounded one, which had the point at infinity in it, and a bounded one, which did not.
+	</p>
+	<p>
+		The curve is also the edge of both pieces, as the theorem claims. Take a point \(x\) of \(C\) and this time let \(A\) be a short arc of \(C\) around \(x\), as short as you like, and \(B\) the rest of the curve. By the lemma, some path in \(S^2\setminus B\) runs from an inside point to an outside point. It has to meet \(C\), and it can only do so on \(A\). Just before the first meeting it is still inside, so there are inside points as close to \(x\) as you like. Follow the path from its other end, and the same holds for outside points.
 	</p>
 </Proof>
 
@@ -759,11 +762,11 @@
 <p>
 	To find \(d_k\), apply the cellular boundary formula <Cite k="hatcher2002" loc="Ex. 2.42" />. After collapsing \(\RP^{k-2}\), the attaching map covers the \((k-1)\)-sphere twice: once by its northern hemisphere, which is the identity, and once by its southern hemisphere, which differs from the northern one by the antipodal map of \(S^{k-1}\), of degree \((-1)^k\). So
 </p>
-\[ d_k = 1 + (-1)^k = \begin{cases} 2 & k \text{ even},\\ 0 & k\text{ odd}.\end{cases} \]
+\[ d_k = 1 + (-1)^k = \begin{cases} 2 & \text{if $k$ is even},\\ 0 & \text{if $k$ is odd}.\end{cases} \]
 <p>The cellular chain complex alternates between \(\times2\) and \(0\):</p>
 \[ \cdots\xrightarrow{\ \times 2\ }\Z\xrightarrow{\ 0\ }\Z\xrightarrow{\ \times2\ }\Z\xrightarrow{\ 0\ }\Z\to0, \]
 <p>which gives</p>
-\[ H_k(\RP^n) \cong \begin{cases} \Z & k = 0, \text{ or } k = n \text{ odd},\\ \Z/2 & k \text{ odd},\ 0 \lt k \lt n,\\ 0 & \text{otherwise.}\end{cases} \]
+\[ H_k(\RP^n) \cong \begin{cases} \Z & \text{if $k = 0$, or if $k = n$ is odd},\\ \Z/2 & \text{if $k$ is odd and $0 \lt k \lt n$},\\ 0 & \text{otherwise.}\end{cases} \]
 <p>
 	So \(\RP^3\) has \(H_3\cong\Z\): it is orientable, like every odd-dimensional projective space. With \(\Z/2\) coefficients every \(d_k\) becomes \(0\), and \(H_k(\RP^n;\Z/2)\cong\Z/2\) for every \(0\le k\le n\). Try both in the second mode of the calculator.
 </p>

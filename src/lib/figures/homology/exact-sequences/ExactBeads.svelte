@@ -162,8 +162,7 @@
 			{/if}
 		{:else}
 			{#if isFa()}
-				همبافت زنجیری هست، ولی دقیق نیست. شکافِ وسط <TeX tex={m === 0 ? `\\ker/\\im = ${k === 1 ? '' : k}\\mathbb Z / 0 \\cong \\mathbb Z` : `\\ker/\\im = ${k === 1 ? '' : k}\\mathbb Z/${m}\\mathbb Z \\cong \\mathbb Z/${m / k}`} /> است{#if !exactLeft}
-					و شکافِ ستون اول <TeX tex={'\\mathbb Z/0 \\cong \\mathbb Z'} />{/if}. شکاف یعنی گروه همولوژی.
+				همبافت زنجیری هست، ولی دقیق نیست. شکافِ وسط <TeX tex={m === 0 ? `\\ker/\\im = ${k === 1 ? '' : k}\\mathbb Z / 0 \\cong \\mathbb Z` : `\\ker/\\im = ${k === 1 ? '' : k}\\mathbb Z/${m}\\mathbb Z \\cong \\mathbb Z/${m / k}`} /> است{#if !exactLeft}،{' '}و شکافِ ستون اول <TeX tex={'\\mathbb Z/0 \\cong \\mathbb Z'} />{/if}. شکاف یعنی گروه همولوژی.
 			{:else}
 				A chain complex, but not exact. The gap in the middle is <TeX tex={m === 0 ? `\\ker/\\im = ${k === 1 ? '' : k}\\mathbb Z / 0 \\cong \\mathbb Z` : `\\ker/\\im = ${k === 1 ? '' : k}\\mathbb Z/${m}\\mathbb Z \\cong \\mathbb Z/${m / k}`} />{#if !exactLeft}, and the gap in the first column is <TeX tex={'\\mathbb Z/0 \\cong \\mathbb Z'} />{/if}. A gap is a homology group.
 			{/if}
