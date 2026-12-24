@@ -63,7 +63,7 @@
 		const tags = [
 			label([0, RS + 0.3, 0], tex('U_N'), { className: 'violet' }),
 			label([0, -RS - 0.3, 0], tex('U_S'), { className: 'teal' }),
-			label([RE + 0.42, 0.02, 0], tex('\\varphi = 0'), { className: 'small' })
+			label([RE + 0.62, -0.16, 0], tex('\\varphi = 0'), { className: 'small' })
 		];
 		scene.add(glowPoint([0, 0, 0], { color: 'gold', size: 0.1, halo: 10 }));
 
