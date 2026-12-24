@@ -491,7 +491,7 @@
 </p>
 
 <Lemma id="lem-same-class">
-	{#snippet head()}Equal classes are equivalent elements{/snippet}
+	{#snippet head()}Equal classes mean equivalent elements{/snippet}
 	<p>For all \(x, y\in X\): \([x]=[y]\) if and only if \(x\sim y\).</p>
 </Lemma>
 
