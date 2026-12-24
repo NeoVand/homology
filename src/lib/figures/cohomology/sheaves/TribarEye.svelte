@@ -8,10 +8,12 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
+	import TeX from '$lib/components/prose/TeX.svelte';
 	import { glowTube, glowPoint } from '$lib/three/materials';
 	import type * as THREE_NS from 'three';
 	import { N, eyeModel, type Vec3 } from './tribar';
 	import { ease } from './svgutil';
+	import { t } from '$lib/i18n';
 
 	const { E, P0, P3, mu } = eyeModel(30);
 	let showGhost = $state(true);
@@ -31,7 +33,7 @@
 	// the camera's target: the centre of the picture, on the line of sight
 	const tgt: [number, number, number] = [0, 0, toScene(P0)[2] * 0.5 + toScene(P3)[2] * 0.5];
 
-	let api: { home(): void; aside(): void; ghost(on: boolean): void } | null = null;
+	let api: { home(): void; aside(): void; ghost(): void } | null = null;
 
 	function setup({ scene, THREE, camera, controls, invalidate, onFrame, label, container }: SceneContext) {
 		// On a narrow (portrait) canvas, widen the field of view so the whole triangle stays in
@@ -58,9 +60,9 @@
 		const toV = (p: Vec3) => new THREE.Vector3(...toScene(p));
 
 		const shade = {
-			x: new THREE.MeshBasicMaterial({ color: 0xc9a25d }),
-			y: new THREE.MeshBasicMaterial({ color: 0x6d5129 }),
-			z: new THREE.MeshBasicMaterial({ color: 0xf4e2b8 })
+			x: new THREE.MeshBasicMaterial({ color: 0xc9a25d, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
+			y: new THREE.MeshBasicMaterial({ color: 0x6d5129, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
+			z: new THREE.MeshBasicMaterial({ color: 0xf4e2b8, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })
 		};
 		const edgeMat = new THREE.LineBasicMaterial({ color: 0x24190b });
 
@@ -113,29 +115,48 @@
 		const far = toV([P0[0] - 2, P0[1] - 2, P0[2] - 2]);
 		world.add(glowTube(new THREE.LineCurve3(toV(E as Vec3), far), { color: 'rose', radius: 0.03, segments: 1, intensity: 0.7 }));
 		world.add(glowPoint(toV(E as Vec3), { color: 'rose', size: 0.25, halo: 6 }));
-		label(toV([E[0], E[1], E[2]]).add(new THREE.Vector3(0, 0.9, 0)), 'eye', { className: 'rose tag' });
+		// the view from the side: everything that matters, centred
+		const sideDir = new THREE.Vector3(0.82, 0.32, 0.48).normalize();
+		const right = new THREE.Vector3(0, 1, 0).cross(sideDir).normalize();
+		const upward = sideDir.clone().cross(right);
+		const shrink = (p: Vec3) => [0, 1, 2].map((k) => E[k] + mu * (p[k] - E[k])) as Vec3;
+		const towardsEye: Vec3 = [P3[0] + 3.4, P3[1] + 3.4, P3[2] + 3.4];
+		const show = [[0, 0, 0], [N + 1, 0, 0], [N + 1, 0, 1], [N + 1, N + 1, 0], [N + 1, N + 1, N + 1], shrink([N + 1, 0, 0]), towardsEye] as Vec3[];
+		const xs = show.map((p) => toV(p).dot(right));
+		const ys = show.map((p) => toV(p).dot(upward));
+		const sideTarget = right
+			.clone()
+			.multiplyScalar((Math.min(...xs) + Math.max(...xs)) / 2)
+			.addScaledVector(upward, (Math.min(...ys) + Math.max(...ys)) / 2);
+		/** a point beside the middle of a beam, as seen from the side */
+		const beside = (a: Vec3, b: Vec3, off: number) => {
+			const [p, q] = [toV(a), toV(b)];
+			const [dx, dy] = [q.clone().sub(p).dot(right), q.clone().sub(p).dot(upward)];
+			const l = Math.hypot(dx, dy) || 1;
+			return p.add(q).multiplyScalar(0.5).addScaledVector(right, (-dy / l) * off).addScaledVector(upward, (dx / l) * off);
+		};
+		const eyeLbl = label(toV(towardsEye).addScaledVector(upward, 0.8), t('towards the eye', 'به سوی چشم'), { className: 'rose small' });
 		const names = [
-			label(toV([N / 2, -1.2, -0.4]), 'beam A', { className: 'small' }),
-			label(toV([N + 2.2, N / 2, 0.5]), 'beam B', { className: 'small' }),
-			label(toV([N + 2.0, N + 2.0, N / 2]), 'beam C', { className: 'small' })
+			label(beside([N, 0.5, 0.5], [0.5, 0.5, 0.5], -1.9), t('beam A', 'تیرِ A'), { className: 'small' }),
+			label(beside([N + 0.5, 0.5, 0.5], [N + 0.5, N + 0.5, 0.5], 1.9), t('beam B', 'تیرِ B'), { className: 'small' }),
+			label(beside([N + 0.5, N + 0.5, 0.5], [N + 0.5, N + 0.5, N + 0.5], 1.9), t('beam C', 'تیرِ C'), { className: 'small' })
 		];
-		const gl = label(new THREE.Vector3(), 'U₃’s beam A', { className: 'gold small' });
-		const mid = [0, 1, 2].map((k) => E[k] + mu * ([N / 2, 2.2, 1.6][k] - E[k])) as Vec3;
-		gl.position.copy(toV(mid));
+		const gl = label(beside(shrink([N, 0.5, 0.5]), shrink([0.5, 0.5, 0.5]), 1.5), t('U<sub>3</sub>’s beam A', 'تیرِ A از دیدِ U<sub>3</sub>'), { className: 'gold small' });
 		// labels only make sense once you have moved away from the eye
 		const eyeV = new THREE.Vector3(...eyeScene);
 		const syncLabels = () => {
 			const away = camera.position.distanceTo(eyeV) > 1.5;
-			names.forEach((l) => l.show(away));
+			for (const l of [...names, eyeLbl]) l.show(away);
 			gl.show(away && showGhost);
+			// from the eye itself nothing gets in the way of the illusion
+			ghostGroup.visible = away && showGhost;
 		};
 		controls?.addEventListener('change', syncLabels);
 		syncLabels();
 
-		const fly = (p1: THREE_NS.Vector3) => {
+		const fly = (p1: THREE_NS.Vector3, t1: THREE_NS.Vector3) => {
 			const p0 = camera.position.clone();
 			const t0 = controls ? controls.target.clone() : new THREE.Vector3(...tgt);
-			const t1 = new THREE.Vector3(...tgt);
 			let s = 0;
 			const off = onFrame((_t, dt) => {
 				s = Math.min(1, s + dt / 0.9);
@@ -149,18 +170,17 @@
 				}
 			});
 		};
-		const home = () => fly(new THREE.Vector3(...eyeScene));
-		const aside = () => fly(new THREE.Vector3(...tgt).add(new THREE.Vector3(0.82, 0.32, 0.48).normalize().multiplyScalar(64)));
+		const home = () => fly(new THREE.Vector3(...eyeScene), new THREE.Vector3(...tgt));
+		const aside = () => fly(sideTarget.clone().addScaledVector(sideDir, 58), sideTarget);
 		api = {
 			home,
 			aside,
-			ghost(on) {
-				ghostGroup.visible = on;
+			ghost() {
 				syncLabels();
 				invalidate();
 			}
 		};
-		api.ghost(showGhost);
+		api.ghost();
 		return {
 			dispose() {
 				lensObserver.disconnect();
@@ -173,7 +193,7 @@
 
 	$effect(() => {
 		void showGhost;
-		api?.ghost(showGhost);
+		api?.ghost();
 	});
 </script>
 
@@ -182,19 +202,22 @@
 	height={460}
 	camera={{ position: eyeScene, target: tgt, fov: 15 }}
 	controls={{ autoRotate: false, zoom: true, minDistance: 8, maxDistance: 95 }}
-	label="Three straight beams forming an open chain. Seen from one particular point, the eye, the end of the last beam lies exactly in front of the start of the first, and the chain looks like a closed impossible triangle."
+	label={t(
+		'Three straight beams forming an open chain. Seen from one particular point, the eye, the end of the last beam lies exactly in front of the start of the first, and the chain looks like a closed impossible triangle.',
+		'سه تیرِ راست که زنجیره‌ای باز ساخته‌اند. از یک نقطهٔ خاص، یعنی چشم، سرِ تیرِ آخر درست جلوی سرِ تیرِ اول می‌افتد و زنجیره مثل یک مثلثِ بستهٔ ناممکن دیده می‌شود.'
+	)}
 />
 
 <Controls>
-	<Button onclick={() => api?.aside()}>Step aside</Button>
-	<Button onclick={() => api?.home()}>Back to the eye</Button>
-	<Toggle bind:checked={showGhost} label="Show U₃’s version of beam A" />
-	<span class="mu ui">μ = |EP₃| / |EP₀| ≈ {mu.toFixed(3)}</span>
+	<Button onclick={() => api?.aside()}>{t('Step aside', 'یک قدم کنار')}</Button>
+	<Button onclick={() => api?.home()}>{t('Back to the eye', 'برگشت به چشم')}</Button>
+	<Toggle bind:checked={showGhost} label={t('Show U₃’s version of beam A', 'نمایشِ تیرِ A از دیدِ U₃')} />
+	<span class="mu" dir="ltr"><TeX tex={`\\mu \\approx ${mu.toFixed(3)}`} /></span>
 </Controls>
 
 <style>
 	.mu {
-		font-size: 0.8rem;
+		font-size: 0.95rem;
 		color: var(--ink-dim);
 	}
 </style>

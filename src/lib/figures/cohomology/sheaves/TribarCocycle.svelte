@@ -10,6 +10,7 @@
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { t } from '$lib/i18n';
 	import { tribarFaces, project, eyeModel, ratios, corners, type Vec3, type Axis } from './tribar';
 
 	const faces = tribarFaces();
@@ -107,6 +108,16 @@
 		return p.map(([x, y]) => `${(x + dx).toFixed(1)},${(y + dy).toFixed(1)}`).join(' ');
 	};
 
+	// how far from the eye each of its two pieces puts the shared stretch of an overlap (first piece, second piece),
+	// in units of its distance in the undisturbed drawing; the ratio of the two is d
+	const depths = $derived([
+		[lam[0], lam[1]],
+		[lam[1], lam[2]],
+		[lam[2] * mu, lam[0]]
+	]);
+	const EYE = 16;
+	let lineW = $state(300); // the lines of sight are as long as there is room
+	const at = (r: number) => EYE + ((lineW - EYE - 12) / 2) * r;
 	const okColour = (x: number) => (Math.abs(Math.log(x)) < 0.004 ? 'var(--green)' : 'var(--rose)');
 	const f3 = (x: number) => x.toFixed(3);
 
@@ -135,7 +146,10 @@
 	<Svg
 		viewBox="0 0 {W} {H}"
 		maxHeight={514}
-		label="The Penrose impossible triangle drawn as three overlapping pieces, each a genuine three-dimensional corner. The pieces can be pulled apart."
+		label={t(
+			'The Penrose impossible triangle drawn as three overlapping pieces, each a genuine three-dimensional corner. The pieces can be pulled apart.',
+			'مثلثِ ناممکنِ پنروز، ساخته از سه تکهٔ هم‌پوشان که هر کدام یک گوشهٔ واقعیِ سه‌بعدی است. تکه‌ها را می‌شود از هم دور کرد.'
+		)}
 	>
 		<defs>
 			<linearGradient id="tb-z" x1="0" y1="0" x2="1" y2="1">
@@ -186,40 +200,48 @@
 		{/if}
 	</Svg>
 
-	<div class="panel ui">
+	<div class="readout ui">
+		<p class="head">
+			{t(
+				'How far from the eye each piece puts the stretch of beam that it shares with its neighbour:',
+				'هر تکه بخشِ مشترک با همسایه‌اش را چقدر دور از چشم می‌بیند:'
+			)}
+		</p>
 		<div class="rows">
 			{#each [0, 1, 2] as o (o)}
 				{@const val = dv[o]}
-				{@const gap = Math.max(-1, Math.min(1, Math.log(val) / 0.5))}
+				{@const [a, b] = depths[o]}
 				<div class="row">
 					<span class="lbl"><TeX tex={overlapLabel[o]} /></span>
-					<svg viewBox="-100 -14 200 28" class="line" aria-hidden="true">
-						<line x1="-96" y1="0" x2="96" y2="0" stroke="rgba(235,229,213,0.18)" />
-						<line x1="0" y1="-9" x2="0" y2="9" stroke="rgba(235,229,213,0.25)" />
-						<circle cx={-gap * 40} cy="0" r="6" fill={pieceColour[o]} />
-						<circle cx={gap * 40} cy="0" r="6" fill={pieceColour[(o + 1) % 3]} />
-						<line x1={-gap * 40} y1="0" x2={gap * 40} y2="0" stroke={okColour(val)} stroke-width="2.5" />
-					</svg>
+					<div class="line" bind:clientWidth={lineW}><svg viewBox="0 -13 {lineW} 26" aria-hidden="true">
+						<!-- the eye, and the line of sight -->
+						<path d="M 1 0 Q 7 -6.5 13 0 Q 7 6.5 1 0 Z" fill="none" stroke="var(--ink-dim)" stroke-width="1.3" />
+						<circle cx="7" cy="0" r="2" fill="var(--ink-dim)" />
+						<line x1={EYE} y1="0" x2={lineW - 4} y2="0" stroke="rgba(235,229,213,0.2)" stroke-dasharray="2 4" />
+						<line x1={at(a)} y1="0" x2={at(b)} y2="0" stroke={okColour(val)} stroke-width="3" />
+						<circle cx={at(a)} cy="0" r="7" fill="#0b1020" stroke={pieceColour[o]} stroke-width="2.4" />
+						<circle cx={at(b)} cy="0" r="3.8" fill={pieceColour[(o + 1) % 3]} />
+					</svg></div>
 					<span class="dv nums" style="color:{okColour(val)}"><TeX tex={`${dLabel[o]} = ${f3(val)}`} /></span>
 				</div>
 			{/each}
 		</div>
 		<div class="product">
 			<TeX tex={`d_{12}\\,d_{23}\\,d_{31} = ${f3(d.product)} \\neq 1`} />
-			<span class="note">— no rescaling of the pieces can change this product.</span>
+			<span class="note">{t('No rescaling of the pieces can change this product.', 'هیچ تغییرِ مقیاسی این حاصل‌ضرب را عوض نمی‌کند.')}</span>
 		</div>
 	</div>
 
 	<Controls>
-		<Timeline bind:value={explode} duration={1.2} from="together" to="apart" label="Pulling the pieces apart" />
-		<Button onclick={matchTwo}>Agree on two overlaps</Button>
-		<Button onclick={spread}>Spread the blame</Button>
+		<Timeline bind:value={explode} duration={1.2} from={t('together', 'کنار هم')} to={t('apart', 'جدا از هم')} label={t('Pulling the pieces apart', 'دور کردنِ تکه‌ها از هم')} />
+		<Button onclick={matchTwo}>{t('Agree on two overlaps', 'توافق روی دو هم‌پوشانی')}</Button>
+		<Button onclick={spread}>{t('Spread the blame', 'تقسیمِ اختلاف')}</Button>
 	</Controls>
 	<Controls>
-		<span class="lead">Rescale a piece about the eye — its drawing does not change</span>
-		<Slider bind:value={l1} min={-1} max={1} step={0.01} label="Rescale U₁ about the eye" labelSnippet={u1} format={(v) => `×${(2 ** v).toFixed(2)}`} />
-		<Slider bind:value={l2} min={-1} max={1} step={0.01} label="Rescale U₂ about the eye" labelSnippet={u2} format={(v) => `×${(2 ** v).toFixed(2)}`} />
-		<Slider bind:value={l3} min={-1} max={1} step={0.01} label="Rescale U₃ about the eye" labelSnippet={u3} format={(v) => `×${(2 ** v).toFixed(2)}`} />
+		<span class="lead">{t('Rescale a piece about the eye: its drawing does not change', 'تکه‌ای را نسبت به چشم بزرگ یا کوچک کنید: نقاشی‌اش عوض نمی‌شود')}</span>
+		<Slider bind:value={l1} min={-1} max={1} step={0.01} label={t('Rescale U₁ about the eye', 'تغییرِ مقیاسِ U₁ نسبت به چشم')} labelSnippet={u1} format={(v) => `×${(2 ** v).toFixed(2)}`} />
+		<Slider bind:value={l2} min={-1} max={1} step={0.01} label={t('Rescale U₂ about the eye', 'تغییرِ مقیاسِ U₂ نسبت به چشم')} labelSnippet={u2} format={(v) => `×${(2 ** v).toFixed(2)}`} />
+		<Slider bind:value={l3} min={-1} max={1} step={0.01} label={t('Rescale U₃ about the eye', 'تغییرِ مقیاسِ U₃ نسبت به چشم')} labelSnippet={u3} format={(v) => `×${(2 ** v).toFixed(2)}`} />
 	</Controls>
 </div>
 
@@ -244,17 +266,21 @@
 	}
 	.lead {
 		flex-basis: 100%;
-		font-size: 0.76rem;
+		font-size: 0.84rem;
 		color: var(--ink-dim);
-		letter-spacing: 0.02em;
 	}
-	.panel {
+	.readout {
 		padding: 0.4rem 1.2rem 0.7rem;
 		display: grid;
 		gap: 0.5rem;
-		font-size: 0.84rem;
+		font-size: 0.86rem;
+	}
+	.head {
+		margin: 0;
+		color: var(--ink-dim);
 	}
 	.rows {
+		direction: ltr;
 		display: grid;
 		gap: 0.2rem;
 	}
@@ -267,7 +293,8 @@
 	.lbl {
 		color: var(--gold-bright);
 	}
-	.line {
+	.line svg {
+		display: block;
 		width: 100%;
 		height: 26px;
 	}

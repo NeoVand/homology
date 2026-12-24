@@ -14,16 +14,17 @@
 	import { surfaceGeometry, type SurfaceFn } from '$lib/three/surfaces';
 	import type * as THREE_NS from 'three';
 	import { fmt } from './svgutil';
+	import { isFa, num, t } from '$lib/i18n';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
 
 	type Mode = 'sqrt' | 'log';
 	let mode = $state<Mode>('sqrt');
-	let t = $state(0); // angle travelled, radians, 0 … 4π
+	let angle = $state(0); // angle travelled, radians, 0 … 4π
 	let rho = $state(1.5);
 
 	const TAU = Math.PI * 2;
 	const RMAX = 2.3;
-	const BASE = -1.95; // height of the base plane
+	const BASE = -2.2; // height of the base plane
 	const S = 1.12; // vertical scale of Re √z
 	const K = 3.1 / (2 * TAU); // helicoid rise per radian (two turns ≈ 3.1 units)
 	const LOG0 = -1.45; // helicoid height at θ = 0
@@ -45,7 +46,7 @@
 
 		// base plane: a soft disk with polar grid lines
 		const baseFn: SurfaceFn = (u, v, tt) => tt.set(RMAX * 1.08 * v * Math.cos(TAU * u), BASE, -RMAX * 1.08 * v * Math.sin(TAU * u));
-		const base = glassMesh(surfaceGeometry(baseFn, 96, 16), { opacity: 0.22, grid: [24, 8], gridStrength: 0.4, tint: 'blue', tintMix: 0.5, brightness: 0.6, rim: 0.2 });
+		const base = glassMesh(surfaceGeometry(baseFn, 96, 16), { opacity: 0.3, grid: [24, 8], gridStrength: 0.45, tint: 'blue', tintMix: 0.7, brightness: 0.75, rim: 0.2 });
 		scene.add(base);
 
 		// the puncture: a rose axis through the origin
@@ -64,8 +65,8 @@
 			const r = 0.04 + (RMAX - 0.04) * v;
 			tt.set(r * Math.cos(th), hSqrt(r, th), -r * Math.sin(th));
 		};
-		const s1 = glassMesh(surfaceGeometry(sheet(0), 160, 36), { opacity: 0.62, grid: [24, 9], tint: 'violet', tintMix: 0.78, brightness: 0.95 });
-		const s2 = glassMesh(surfaceGeometry(sheet(1), 160, 36), { opacity: 0.62, grid: [24, 9], tint: 'teal', tintMix: 0.78, hue: 0.3, brightness: 0.95 });
+		const s1 = glassMesh(surfaceGeometry(sheet(0), 160, 36), { opacity: 0.5, grid: [24, 9], gridStrength: 0.16, tint: 'violet', tintMix: 0.8, brightness: 1, inner: { brightness: 0.85, tint: 'violet', tintMix: 0.8 } });
+		const s2 = glassMesh(surfaceGeometry(sheet(1), 160, 36), { opacity: 0.5, grid: [24, 9], gridStrength: 0.16, tint: 'teal', tintMix: 0.8, hue: 0.3, brightness: 0.95, inner: { brightness: 0.8, tint: 'teal', tintMix: 0.8 } });
 		groupSqrt.add(s1, s2);
 		// where the two sheets pass through each other in this 3D picture (the negative real axis)
 		const cross = glowTube(new THREE.LineCurve3(new THREE.Vector3(-0.04, 0, 0), new THREE.Vector3(-RMAX, 0, 0)), {
@@ -136,15 +137,15 @@
 			});
 		}
 
-		const lblStart = label([rho, 0, 0], 'start', { className: 'tag' });
-		const lblSheet = label([0, 0, 0], '', { className: 'tag' });
+		const lblStart = label([rho, 0, 0], t('start', 'آغاز'), { className: 'small' });
+		const lblSheet = label([0, 0, 0], '', { className: 'gold small' });
 
 		api = {
 			update() {
 				groupSqrt.visible = mode === 'sqrt';
 				groupLog.visible = mode === 'log';
 				buildTrails();
-				const th = t;
+				const th = angle;
 				const y = mode === 'sqrt' ? hSqrt(rho, th) : hLog(th);
 				const y0 = mode === 'sqrt' ? hSqrt(rho, 0) : hLog(0);
 				foot.position.set(rho * Math.cos(th), BASE, -rho * Math.sin(th));
@@ -160,7 +161,7 @@
 				setRange(baseTrail, th / (2 * TAU), 6);
 				const lap = th < TAU - 1e-6 ? 1 : 2;
 				lblSheet.position.set(lift.position.x * 1.16, y - 0.34, lift.position.z * 1.16);
-				lblSheet.set(mode === 'sqrt' ? `sheet ${lap}` : `turn ${lap}`);
+				lblSheet.set(mode === 'sqrt' ? t(`sheet ${lap}`, `برگِ ${num(lap)}`) : t(`turn ${lap}`, `دورِ ${num(lap)}`));
 				invalidate();
 			}
 		};
@@ -191,7 +192,7 @@
 			if (e.button !== 0) return;
 			held = grabbable(e);
 			if (!held) return;
-			lastAngle = t;
+			lastAngle = angle;
 			controlsWere = controls?.enabled ?? false;
 			if (controls) controls.enabled = false;
 			canvas.setPointerCapture(e.pointerId);
@@ -207,9 +208,9 @@
 			const a = Math.atan2(-q.z, q.x);
 			// follow the angle continuously, as the walker does, between the start and two full turns
 			const d = a - lastAngle - TAU * Math.round((a - lastAngle) / TAU);
-			const next = Math.max(0, Math.min(2 * TAU, t + d));
-			lastAngle += next - t;
-			t = next;
+			const next = Math.max(0, Math.min(2 * TAU, angle + d));
+			lastAngle += next - angle;
+			angle = next;
 			if (held === 'foot') rho = Math.max(RHO_MIN, Math.min(RHO_MAX, Math.hypot(q.x, q.z)));
 		};
 		const onUp = () => {
@@ -245,33 +246,37 @@
 
 	$effect(() => {
 		void mode;
-		void t;
+		void angle;
 		void rho;
 		api?.update();
 	});
 
 	// readouts
-	const sq = $derived([Math.sqrt(rho) * Math.cos(t / 2), Math.sqrt(rho) * Math.sin(t / 2)]);
-	const deg = $derived(Math.round((t * 180) / Math.PI));
+	const sq = $derived([Math.sqrt(rho) * Math.cos(angle / 2), Math.sqrt(rho) * Math.sin(angle / 2)]);
+	const tx = (v: number) => fmt(v).replace('−', '-');
+	const deg = $derived(Math.round((angle * 180) / Math.PI));
 </script>
 
 <div class="stage">
 	<Scene3D
 		{setup}
 		height={460}
-		camera={{ position: [5.4, 1.7, 5.3], target: [0, -0.45, 0], fov: 38 }}
+		camera={{ position: [4.9, 2.9, 5.5], target: [0, -0.55, 0], fov: 38 }}
 		controls={{ autoRotate: false }}
-		label="A point walks around the origin of the plane; it can be dragged by hand. Above it, the value of the square root (two crossing sheets) or of the logarithm (a spiral ramp) is followed continuously; after one full turn the point is back where it started but its value is not."
+		label={t(
+			'A point walks around the origin of the plane; it can be dragged by hand. Above it, the value of the square root (two crossing sheets) or of the logarithm (a spiral ramp) is followed continuously; after one full turn the point is back where it started but its value is not.',
+			'نقطه‌ای دورِ مبدأِ صفحه راه می‌رود و می‌شود آن را با دست کشید. بالای آن، مقدارِ ریشهٔ دوم (دو برگ که از هم می‌گذرند) یا لگاریتم (یک سطحِ مارپیچ) پیوسته دنبال می‌شود؛ بعد از یک دورِ کامل، نقطه به جای اولش برگشته ولی مقدارش نه.'
+		)}
 	/>
 	<div
 		class="keys"
 		role="slider"
 		tabindex="0"
-		aria-label="Distance of the walker from 0: arrow keys change it"
+		aria-label={t('Distance of the walker from 0: arrow keys change it', 'فاصلهٔ رونده از ۰: با کلیدهای جهت‌دار عوض می‌شود')}
 		aria-valuemin={RHO_MIN}
 		aria-valuemax={RHO_MAX}
 		aria-valuenow={rho}
-		aria-valuetext={rho.toFixed(2)}
+		aria-valuetext={num(rho.toFixed(2))}
 		onkeydown={keyRho}
 	></div>
 </div>
@@ -287,14 +292,14 @@
 				<line
 					x1="0"
 					y1="0"
-					x2={44 * Math.cos(t / 2)}
-					y2={-44 * Math.sin(t / 2)}
+					x2={44 * Math.cos(angle / 2)}
+					y2={-44 * Math.sin(angle / 2)}
 					stroke="var(--gold-bright)"
 					stroke-width="3"
 					marker-end="url(#bs-arrow)"
 				/>
 			{:else}
-				<line x1="0" y1="0" x2={44 * Math.cos(t)} y2={-44 * Math.sin(t)} stroke="var(--gold-bright)" stroke-width="3" marker-end="url(#bs-arrow)" />
+				<line x1="0" y1="0" x2={44 * Math.cos(angle)} y2={-44 * Math.sin(angle)} stroke="var(--gold-bright)" stroke-width="3" marker-end="url(#bs-arrow)" />
 			{/if}
 			<defs>
 				<marker id="bs-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -302,33 +307,40 @@
 				</marker>
 			</defs>
 		</svg>
-		<span class="cap">{mode === 'sqrt' ? 'the value √z' : 'the angle θ'}</span>
+		<span class="cap">{mode === 'sqrt' ? t('the value', 'مقدارِ') : t('the angle', 'زاویهٔ')} <TeX tex={mode === 'sqrt' ? '\\sqrt z' : '\\theta'} /></span>
 	</div>
 	<div class="nums-col">
-		<div><span class="k">walked</span> <span class="nums v">{deg}°</span> {#if deg >= 360}<span class="tag">past one full turn</span>{/if}</div>
+		<div>
+			<span class="k">{t('walked', 'پیموده‌شده')}</span> <span class="nums v">{t(`${deg}°`, `${num(deg)} درجه`)}</span>
+			{#if deg >= 360}<span class="past">{t('past one full turn', 'بیش از یک دورِ کامل')}</span>{/if}
+		</div>
 		{#if mode === 'sqrt'}
 			<div>
-				<span class="k">value</span>
-				<TeX tex={`\\sqrt{z} = ${fmt(sq[0])} ${sq[1] < 0 ? '-' : '+'} ${fmt(Math.abs(sq[1]))}\\,i`} />
+				<span class="k">{t('value', 'مقدار')}</span>
+				<TeX tex={`\\sqrt{z} = ${tx(sq[0])} ${sq[1] < 0 ? '-' : '+'} ${tx(Math.abs(sq[1]))}\\,i`} />
 			</div>
 			<div class="note">
 				{#if deg < 355}
-					Back at the start after 360°, the arrow will have turned only half a turn.
+					{t('Back at the start after 360°, the arrow will have turned only half a turn.', 'وقتی بعد از ۳۶۰ درجه به آغاز برگردید، پیکان فقط نیم دور چرخیده است.')}
 				{:else if deg < 365}
-					Back where we started — but the value is now the <em>negative</em> of the starting value.
+					{t('Back where we started, but the value is now the negative of the starting value.', 'به جای اول برگشته‌ایم، ولی مقدار حالا قرینهٔ مقدارِ آغازی است.')}
 				{:else if deg < 715}
-					On the second sheet. One more turn will bring the original value back.
+					{t('On the second sheet. One more turn will bring the original value back.', 'روی برگِ دوم هستیم. یک دورِ دیگر مقدارِ اول را برمی‌گرداند.')}
 				{:else}
-					Two full turns: the original square root again.
+					{t('Two full turns: the original square root again.', 'دو دورِ کامل: دوباره همان ریشهٔ اول.')}
 				{/if}
 			</div>
 		{:else}
 			<div>
-				<span class="k">value</span>
-				<TeX tex={`\\log z = \\ln ${fmt(rho)} + ${fmt(t)}\\,i`} />
+				<span class="k">{t('value', 'مقدار')}</span>
+				<TeX tex={`\\log z = \\ln ${tx(rho)} + ${tx(angle)}\\,i`} />
 			</div>
 			<div class="note">
-				Every full turn adds <TeX tex={'2\\pi i'} /> to the logarithm: the ramp never closes up.
+				{#if isFa()}
+					هر دورِ کامل <TeX tex={'2\\pi i'} /> به لگاریتم اضافه می‌کند: این سطحِ مارپیچ هرگز بسته نمی‌شود.
+				{:else}
+					Every full turn adds <TeX tex={'2\\pi i'} /> to the logarithm: the ramp never closes up.
+				{/if}
 			</div>
 		{/if}
 	</div>
@@ -341,9 +353,9 @@
 			{ value: 'sqrt', label: '√z' },
 			{ value: 'log', label: 'log z' }
 		]}
-		label="Function"
+		label={t('Function', 'تابع')}
 	/>
-	<Timeline bind:value={t} min={0} max={2 * TAU} duration={10} from="start" to="two turns" label="Walking twice around 0" />
+	<Timeline bind:value={angle} min={0} max={2 * TAU} duration={10} from={t('start', 'آغاز')} to={t('two turns', 'دو دور')} label={t('Walking twice around 0', 'دو بار گشتن به دورِ ۰')} />
 </Controls>
 
 <style>
@@ -375,9 +387,8 @@
 		gap: 0.1rem;
 	}
 	.cap {
-		font-size: 0.7rem;
-		color: var(--ink-faint);
-		letter-spacing: 0.05em;
+		font-size: 0.8rem;
+		color: var(--ink-dim);
 	}
 	.nums-col {
 		display: grid;
@@ -393,12 +404,9 @@
 		color: var(--gold-bright);
 		font-weight: 600;
 	}
-	.tag {
+	.past {
 		margin-inline-start: 0.5rem;
-		font-size: 0.7rem;
 		color: var(--rose);
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
 	}
 	.note {
 		color: var(--ink-dim);

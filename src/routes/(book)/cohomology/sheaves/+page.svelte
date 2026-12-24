@@ -597,11 +597,12 @@
 	</p>
 </Definition>
 
-<Figure num="4.7.5" title="A presheaf in one picture">
+<Figure num="4.7.5" title="A presheaf in one picture" hint="Drag the ends of V and W">
 	<RestrictionMaps />
 	{#snippet caption()}
-		Open sets shrink as you go down the page, \(W \subseteq V\subseteq U\); a section \(s\) over \(U\) restricts to sections
-		over \(V\) and \(W\). The inclusions point up, the restrictions point down: a presheaf reverses arrows.
+		Open sets shrink as you go down the page, \(W \subseteq V\subseteq U\); a section \(s\) over \(U\) is cut down to a
+		section over \(V\), and that one to a section over \(W\). Cutting \(s\) down to \(W\) in one step gives the same thing. The
+		inclusions point up, the restrictions point down: a presheaf reverses arrows.
 	{/snippet}
 </Figure>
 
@@ -691,12 +692,12 @@
 	</li>
 </ul>
 
-<Figure num="4.7.6" title="Bounded, versus bounded by 1" hint="Add pieces · switch the property">
+<Figure num="4.7.6" title="Bounded, versus bounded by 1" hint="Drag the ceiling · add pieces · switch the property">
 	<BoundedGluing />
 	{#snippet caption()}
-		The line is covered by overlapping intervals \(U_n\). Each piece of \(x\mapsto x\) is bounded, but the bound grows with
-		the piece and the glued function is unbounded. A bound fixed in advance, such as \(|f|\le 1\), can be checked point by
-		point, so it survives gluing.
+		The line is covered by overlapping intervals \(U_n\). Each piece of \(x\mapsto x\) stays inside a box of its own, but the
+		boxes grow, and whatever common ceiling \(B\) you choose, some piece breaks through it (rose): the glued function is
+		unbounded. A bound fixed in advance, such as \(|f|\le 1\), can be checked point by point, so it survives gluing.
 	{/snippet}
 </Figure>
 
@@ -843,8 +844,8 @@
 <Figure num="4.7.8" title="The orientation sheaf of the Möbius band" hint="Drag to rotate · flip patches · carry the arrow">
 	<MobiusOrientation />
 	{#snippet caption()}
-		Three overlapping patches cover the band; each has its own consistent choice of normal arrow. On each overlap the two
-		choices agree (\(+1\)) or disagree (\(-1\)). Flipping a patch changes two signs at once, so the product of the three
+		Three overlapping patches cover the band; each has its own consistent choice of normal arrow. On each overlap an arrow of
+		either patch stands side by side, and the two agree (\(+1\)) or disagree (\(-1\)). Flipping a patch changes two signs at once, so the product of the three
 		signs never changes: \(-1\) on the Möbius band, \(+1\) on the cylinder. The gold arrow, carried once around, comes back
 		upside down.
 	{/snippet}
@@ -891,8 +892,9 @@
 <Figure num="4.7.9" title="Penrose’s cocycle" hint="Pull the pieces apart · rescale them">
 	<TribarCocycle />
 	{#snippet caption()}
-		The impossible triangle is three overlapping pieces, each a genuine corner — pull them apart to check. Rescaling a piece
-		about the eye does not change its drawing, but it changes the depth ratios on its two overlaps. You can make any two
+		The impossible triangle is three overlapping pieces, each a genuine corner — pull them apart to check. Rescaling a piece about the eye does not change its drawing, but it moves the piece along the line of sight, and so it
+		changes the depth ratios on its two overlaps. The ring and the dot show where the two pieces of an overlap put the beam
+		they share. You can make any two
 		overlaps agree; the product \(d_{12}d_{23}d_{31}\) stays put, so the third overlap always disagrees.
 	{/snippet}
 </Figure>
@@ -914,7 +916,8 @@
 	<TribarEye />
 	{#snippet caption()}
 		Three real beams. From the eye (where the view starts) they form a closed triangle; step aside and the gap opens. The rose
-		line is the line of sight through the start of beam A and the end of beam C. The gold ghost is how piece \(U_3\) reads beam
+		line is the line of sight through the start of beam A and the end of beam C. The gold ghost, visible from
+		the side, is how piece \(U_3\) reads beam
 		A, as a genuine corner: beam A shrunk towards the eye by the factor \(\mu\). In this model that single factor is the
 		product \(d_{12}d_{23}d_{31}\), and it is why no single object fits all three pieces.
 	{/snippet}

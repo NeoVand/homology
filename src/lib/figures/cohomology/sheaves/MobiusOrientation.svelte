@@ -1,8 +1,8 @@
 <script lang="ts">
 	// Figure: the orientation sheaf of the Möbius band. A local orientation is
 	// drawn as a normal arrow (right-hand rule). Each of three overlapping patches
-	// carries its own consistent choice; on each overlap the two choices either
-	// agree (+1) or disagree (−1). Flipping a patch changes two signs at once, so
+	// carries its own consistent choice; on each overlap an arrow of either patch
+	// stands side by side, and the two either agree (+1) or disagree (−1). Flipping a patch changes two signs at once, so
 	// the product of the three signs never changes: −1 for the Möbius band, +1
 	// for the cylinder. A golden arrow carried once around comes back reversed.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
@@ -12,9 +12,10 @@
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glassMesh, glowCore, glowTube, glowPoint, palette } from '$lib/three/materials';
+	import { faceMaterial, glassMesh, glowCore, glowTube, palette } from '$lib/three/materials';
 	import { surfaceGeometry, type SurfaceFn } from '$lib/three/surfaces';
 	import type * as THREE_NS from 'three';
+	import { t } from '$lib/i18n';
 
 	type Kind = 'mobius' | 'cylinder';
 	let kind = $state<Kind>('mobius');
@@ -31,7 +32,19 @@
 		{ a: 100 * deg, b: 260 * deg, colour: 'blue' as const },
 		{ a: 220 * deg, b: 380 * deg, colour: 'teal' as const }
 	];
-	const lanes = [-0.27, 0, 0.27];
+	// four arrows on each patch, the outer two in the middles of its overlaps; the lane says how far off
+	// the core circle they stand, so that the two arrows of an overlap never coincide
+	const spots = [-60, -20, 20, 60].map((d) => d * deg);
+	const LANE = 0.23;
+	function lane(k: Kind, patch: number, i: number): number {
+		if (i < 2) return LANE;
+		// one lap on, the Möbius band has swapped its two edges
+		return patch === 2 && k === 'mobius' ? LANE : -LANE;
+	}
+	// each patch is drawn a little narrower than the one before: nested frames show the overlaps
+	const half = [0.475, 0.43, 0.385];
+	/** the carried arrow sets out from the middle of the first patch */
+	const START = 60 * deg;
 
 	// point of the band at angle θ (continued: any real θ) and offset s across it
 	function point(k: Kind, th: number, s: number, out: number[]) {
@@ -58,7 +71,7 @@
 		const u = [a[0] - p[0], a[1] - p[1], a[2] - p[2]];
 		const v = [b[0] - p[0], b[1] - p[1], b[2] - p[2]];
 		const n: [number, number, number] = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
-		const l = Math.hypot(...n);
+		const l = Math.hypot(...n) * (k === 'cylinder' ? -1 : 1); // outwards on the cylinder
 		return [n[0] / l, n[1] / l, n[2] / l];
 	}
 
@@ -113,16 +126,16 @@
 		}
 
 		// the travelling arrow
-		const traveller = makeArrow('gold', 0.62);
-		traveller.scale.setScalar(1.25);
-		const ghost = makeArrow('ivory', 0.62);
-		ghost.scale.setScalar(1.25);
+		const traveller = makeArrow('gold', 0.6);
+		traveller.scale.setScalar(1.2);
+		const ghost = makeArrow('ivory', 0.6);
+		ghost.scale.setScalar(1.2);
 		const ghostMat = glowCore('ivory', 0.7, 0.45);
 		ghost.traverse((o) => {
 			if ((o as THREE_NS.Mesh).isMesh) (o as THREE_NS.Mesh).material = ghostMat;
 		});
 		scene.add(traveller, ghost);
-		const startLbl = label([0, 0, 0], 'start', { className: 'tag' });
+		const startLbl = label([0, 0, 0], t('start', 'آغاز'), { className: 'small' });
 		const signLbls = [0, 1, 2].map(() => label([0, 0, 0], '', { className: 'tag' }));
 		const patchLbls = [0, 1, 2].map((k) => label([0, 0, 0], `U<sub>${k + 1}</sub>`, { className: ['violet', 'blue', 'teal'][k] }));
 
@@ -139,12 +152,36 @@
 		api = {
 			rebuild() {
 				disposeGroup(band);
-				const fn: SurfaceFn = (u, v, t) => {
+				const fn: SurfaceFn = (u, v, q) => {
 					const p = [0, 0, 0];
 					point(kind, TAU * u, (v - 0.5) * WID, p);
-					t.set(p[0], p[1], p[2]);
+					q.set(p[0], p[1], p[2]);
 				};
-				band.add(glassMesh(surfaceGeometry(fn, 180, 12), { opacity: 0.55, grid: [36, 4], tint: 'blue', tintMix: 0.18 }));
+				band.add(glassMesh(surfaceGeometry(fn, 180, 12), { opacity: 0.4, grid: [36, 4], gridStrength: 0.12, brightness: 0.6, tint: 'blue', tintMix: 0.3 }));
+				// the three patches, as coloured films with a bright frame
+				patches.forEach((P, k) => {
+					const at = (th: number, side: number, q: THREE_NS.Vector3) => {
+						const p = [0, 0, 0];
+						point(kind, th, side, p);
+						return q.set(p[0], p[1], p[2]);
+					};
+					const film = faceMaterial(P.colour, 0.2);
+					film.polygonOffset = true;
+					film.polygonOffsetFactor = -1 - k;
+					film.polygonOffsetUnits = -1 - k;
+					const m = new THREE.Mesh(
+						surfaceGeometry((u, v, q) => void at(P.a + (P.b - P.a) * u, (2 * v - 1) * half[k], q), 90, 6),
+						film
+					);
+					m.renderOrder = 4 + k;
+					const rim: THREE_NS.Vector3[] = [];
+					const v3 = () => new THREE.Vector3();
+					for (let i = 0; i < 60; i++) rim.push(at(P.a + ((P.b - P.a) * i) / 60, half[k], v3()));
+					for (let i = 0; i < 10; i++) rim.push(at(P.b, half[k] * (1 - i / 5), v3()));
+					for (let i = 0; i < 60; i++) rim.push(at(P.b - ((P.b - P.a) * i) / 60, -half[k], v3()));
+					for (let i = 0; i < 10; i++) rim.push(at(P.a, half[k] * (i / 5 - 1), v3()));
+					band.add(m, glowTube(new THREE.CatmullRomCurve3(rim, true, 'catmullrom', 0.1), { color: P.colour, radius: 0.012, closed: true, segments: 420, halo: false }));
+				});
 				// the core circle
 				const core: THREE_NS.Vector3[] = [];
 				for (let i = 0; i <= 200; i++) {
@@ -159,30 +196,20 @@
 				disposeGroup(arrows);
 				disposeGroup(marks);
 				patches.forEach((P, k) => {
-					const n = 7;
-					for (let i = 0; i <= n; i++) {
-						const th = P.a + ((P.b - P.a) * i) / n;
+					spots.forEach((d0, i) => {
+						const th = (P.a + P.b) / 2 + d0;
+						const sd = lane(kind, k, i);
 						const p = [0, 0, 0];
-						point(kind, th, lanes[k], p);
-						const nn = normal(kind, th, lanes[k]);
-						const d: [number, number, number] = [nn[0] * eps[k], nn[1] * eps[k], nn[2] * eps[k]];
+						point(kind, th, sd, p);
+						const nn = normal(kind, th, sd);
 						const a = makeArrow(P.colour);
-						place(a, p, d);
+						place(a, p, [nn[0] * eps[k], nn[1] * eps[k], nn[2] * eps[k]]);
 						arrows.add(a);
-					}
-					// a coloured arc along the patch's lane, outside the band, to show its extent
-					const arc: THREE_NS.Vector3[] = [];
-					for (let i = 0; i <= 40; i++) {
-						const th = P.a + ((P.b - P.a) * i) / 40;
-						const p = [0, 0, 0];
-						point(kind, th, lanes[k], p);
-						arc.push(new THREE.Vector3(p[0], p[1], p[2]));
-					}
-					marks.add(glowTube(new THREE.CatmullRomCurve3(arc), { color: P.colour, radius: 0.02, segments: 60, intensity: 1.1 }));
+					});
 					const mid = (P.a + P.b) / 2;
 					const pm = [0, 0, 0];
 					point(kind, mid, 0, pm);
-					const out = new THREE.Vector3(pm[0], 0, pm[2]).normalize().multiplyScalar(0.72);
+					const out = new THREE.Vector3(pm[0], 0, pm[2]).normalize().multiplyScalar(0.78);
 					patchLbls[k].position.set(pm[0] + out.x, pm[1] + 0.12, pm[2] + out.z);
 				});
 				// overlap signs
@@ -192,23 +219,31 @@
 					const p = [0, 0, 0];
 					point(kind, th, 0, p);
 					const ok = sg[k] > 0;
-					const ring = glowPoint([p[0], p[1], p[2]], { color: ok ? 'green' : 'rose', size: 0.06, halo: 8 });
-					marks.add(ring);
+					// a bar joining the feet of the two arrows to compare
+					const [p0, p1] = [-LANE, LANE].map((sd) => {
+						const q = [0, 0, 0];
+						point(kind, th, sd, q);
+						return new THREE.Vector3(q[0], q[1], q[2]);
+					});
+					marks.add(glowTube(new THREE.LineCurve3(p0, p1), { color: ok ? 'green' : 'rose', radius: 0.026, segments: 1 }));
 					const out = new THREE.Vector3(p[0], 0, p[2]).normalize();
-					signLbls[k].position.set(p[0] - out.x * 0.55, p[1] + 0.02, p[2] - out.z * 0.55);
+					signLbls[k].position.set(p[0] - out.x * 0.74, p[1] + 0.02, p[2] - out.z * 0.74);
 					signLbls[k].set(`<span class="mo-sign ${ok ? 'ok' : 'bad'}">${ok ? '+1' : '−1'}</span>`);
 				});
 				this.carry();
 			},
 			carry() {
-				const th = TAU * carry;
+				const th = START + TAU * carry;
 				const p = [0, 0, 0];
 				point(kind, th, 0, p);
 				place(traveller, p, normal(kind, th, 0), 0.03);
 				const p0 = [0, 0, 0];
-				point(kind, 0, 0, p0);
-				place(ghost, p0, normal(kind, 0, 0), 0.03);
-				startLbl.position.set(p0[0] + 0.5, p0[1] - 0.05, p0[2]);
+				point(kind, START, 0, p0);
+				const n0 = normal(kind, START, 0);
+				place(ghost, p0, n0, 0.03);
+				startLbl.position.set(p0[0] + 1.12 * n0[0], p0[1] + 1.12 * n0[1], p0[2] + 1.12 * n0[2]);
+				ghost.visible = carry > 0.02;
+				startLbl.show(carry > 0.02);
 				invalidate();
 			}
 		};
@@ -257,9 +292,12 @@
 <Scene3D
 	{setup}
 	height={460}
-	camera={{ position: [0.6, 2.0, 4.6], target: [0, -0.15, 0], fov: 40 }}
+	camera={{ position: [0.5, 2.5, 4.35], target: [0, -0.22, 0], fov: 41 }}
 	controls={{ autoRotate: false }}
-	label="A Möbius band (or a cylinder) covered by three overlapping patches. Arrows show a chosen orientation on each patch; signs on the overlaps say whether neighbouring choices agree. A golden arrow is carried around the band."
+	label={t(
+		'A Möbius band (or a cylinder) covered by three overlapping patches. Arrows show a chosen orientation on each patch; signs on the overlaps say whether neighbouring choices agree. A golden arrow is carried around the band.',
+		'یک نوار موبیوس (یا یک استوانه) که با سه وصلهٔ هم‌پوشان پوشانده شده است. پیکان‌ها جهتِ انتخاب‌شده روی هر وصله را نشان می‌دهند و علامت‌های روی هم‌پوشانی‌ها می‌گویند انتخاب‌های همسایه یکی هستند یا نه. یک پیکان طلایی هم دورِ نوار حمل می‌شود.'
+	)}
 />
 
 <div class="readout ui">
@@ -269,15 +307,20 @@
 	</div>
 	<div class="note">
 		{#if kind === 'mobius'}
-			Flip any patch you like: two signs change together, and the product stays −1. There is no way to choose
-			orientations that agree everywhere.
+			{t(
+				'Flip any patch you like: two signs change together, and the product stays −1. There is no way to choose orientations that agree everywhere.',
+				'هر وصله‌ای را خواستید برگردانید: دو علامت با هم عوض می‌شوند و حاصل‌ضرب همان منفی یک می‌ماند. هیچ راهی نیست که جهت‌ها همه‌جا با هم بخوانند.'
+			)}
 		{:else}
-			On the cylinder you can make all three signs +1 — the local orientations glue to a global one.
+			{t(
+				'On the cylinder you can make all three signs +1: the local orientations glue to a global one.',
+				'روی استوانه می‌شود هر سه علامت را مثبت کرد: جهت‌های موضعی به هم می‌چسبند و یک جهتِ سراسری می‌سازند.'
+			)}
 		{/if}
 		{#if kind === 'mobius' && carry > 0.98 && carry < 1.02}
-			<strong class="flip">The carried arrow is back at the start — pointing the other way.</strong>
+			<strong class="flip">{t('The carried arrow is back at the start, pointing the other way.', 'پیکانِ طلایی به جای اولش برگشته، ولی وارونه.')}</strong>
 		{:else if kind === 'mobius' && carry > 1.98}
-			<strong class="flip">After a second lap it points the original way again.</strong>
+			<strong class="flip">{t('After a second lap it points the original way again.', 'بعد از دورِ دوم دوباره همان جهتِ اول را دارد.')}</strong>
 		{/if}
 	</div>
 </div>
@@ -286,15 +329,15 @@
 	<Segmented
 		bind:value={kind}
 		options={[
-			{ value: 'mobius', label: 'Möbius band' },
-			{ value: 'cylinder', label: 'Cylinder' }
+			{ value: 'mobius', label: t('Möbius band', 'نوار موبیوس') },
+			{ value: 'cylinder', label: t('Cylinder', 'استوانه') }
 		]}
-		label="Surface"
+		label={t('Surface', 'رویه')}
 	/>
-	<Button onclick={() => flip(0)}>Flip U₁</Button>
-	<Button onclick={() => flip(1)}>Flip U₂</Button>
-	<Button onclick={() => flip(2)}>Flip U₃</Button>
-	<Timeline bind:value={carry} min={0} max={2} duration={8} from="start" to="two laps" label="Carrying the gold arrow around the band" />
+	<Button onclick={() => flip(0)}>{t('Flip', 'برگرداندنِ')} <bdi>U₁</bdi></Button>
+	<Button onclick={() => flip(1)}>{t('Flip', 'برگرداندنِ')} <bdi>U₂</bdi></Button>
+	<Button onclick={() => flip(2)}>{t('Flip', 'برگرداندنِ')} <bdi>U₃</bdi></Button>
+	<Timeline bind:value={carry} min={0} max={2} duration={8} from={t('start', 'آغاز')} to={t('two laps', 'دو دور')} label={t('Carrying the gold arrow around the band', 'حملِ پیکانِ طلایی به دورِ نوار')} />
 </Controls>
 
 <style>
@@ -332,7 +375,6 @@
 		border-radius: 999px;
 		font-size: 0.8rem;
 		font-weight: 700;
-		letter-spacing: 0.02em;
 		background: rgba(6, 10, 20, 0.82);
 		border: 1px solid currentColor;
 	}
