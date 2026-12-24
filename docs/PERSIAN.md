@@ -146,7 +146,7 @@ Use exactly these words, in chapters, figures and glossary alike:
 | proof by contradiction; double inclusion | برهان خلف؛ شمول دوطرفه |
 | induction: base case, inductive step | استقرا: پایهٔ استقرا، گام استقرا |
 | non-example; undecidable; proof assistant | نامثال؛ تصمیم‌ناپذیر؛ دستیار اثبات |
-| subscript / superscript; tilde | اندیس پایین / اندیس بالا؛ مَدَک |
+| subscript / superscript; tilde | اندیس پایین / اندیس بالا؛ تیلدا |
 | tolerance | رواداری |
 | pigeonhole principle; diagonal argument | اصل لانهٔ کبوتری؛ استدلال قطری |
 | cardinality; same cardinality | عدد اصلی؛ هم‌توان |
@@ -157,13 +157,18 @@ Use exactly these words, in chapters, figures and glossary alike:
 | inclusion; projection (quotient map) | نگاشت شمول؛ نگاشت تصویر |
 | equivalence relation; class; partition | رابطهٔ هم‌ارزی؛ رده؛ افراز |
 | reflexive, symmetric, transitive | بازتابی، متقارن، تراگذری (متعدی) |
-| well-defined; representative | خوش‌تعریف؛ نماینده |
+| well-defined; the check for it | خوش‌تعریف؛ آزمونِ خوش‌تعریفی |
+| representative; fibre; block, pile | نماینده؛ تار؛ بلوک، دسته |
+| up to …; declare the same | با چشم‌پوشی از …؛ یکی اعلام کردن |
+| generated equivalence relation | رابطهٔ هم‌ارزیِ تولیدشده |
+| constant on classes; factors through | ثابت روی رده‌ها؛ از راه … تجزیه می‌شود |
+| collapse (a pile to a point; a subspace A) | فشردن؛ فروکاستن |
+| parity; witness; shortcut | زوجیت؛ شاهد؛ میان‌بُر |
 | countable / uncountable | شمارا / ناشمارا |
 | statement, theorem, proposition, lemma, corollary | گزاره، قضیه، گزاره، لم، نتیجه |
 | proof; conjecture; axiom; counterexample | اثبات؛ حدس؛ اصل موضوع؛ مثال نقض |
 | implication, converse, contrapositive | استلزام، عکس، عکس نقیض |
-| contradiction (proof by); induction | برهان خلف؛ استقرا |
-| vacuously true | درست به انتفای مقدم |
+| contradiction | تناقض |
 | if and only if | اگر و تنها اگر |
 | **Topology** | |
 | topological space; open, closed set | فضای توپولوژیک؛ مجموعهٔ باز، بسته |
