@@ -248,7 +248,7 @@
 			controls={{ autoRotate: true, autoRotateSpeed: 0.4 }}
 			label={say(
 				'A glowing gold knot (a trefoil or a round circle) with a thin teal loop near it that can be dragged along the knot. The loop goes once or twice around the knot’s strand, or sits beside it without linking. For the round circle, a glassy disk spans it and rose points mark where the loop pierces the disk.',
-				'گرهی طلایی و درخشان (گرهٔ سه‌پَر یا دایره‌ای گرد) و کنارش طوقه‌ای باریک و فیروزه‌ای که می‌شود آن را در طول گره کشید. طوقه یک یا دو بار دور رشتهٔ گره می‌گردد، یا کنار آن است و به آن پیوند نخورده. در دایرهٔ گرد، قرصی شیشه‌ای درون آن را پر می‌کند و نقطه‌های صورتی جاهایی را نشان می‌دهند که طوقه از قرص می‌گذرد.'
+				'گرهی طلایی و درخشان (گرهِ سه‌پَر یا دایره‌ای گرد) و کنارش طوقه‌ای باریک و فیروزه‌ای که می‌شود آن را در طول گره کشید. طوقه یک یا دو بار دور رشتهٔ گره می‌گردد، یا کنار آن است و به آن پیوند نخورده. در دایرهٔ گرد، قرصی شیشه‌ای درون آن را پر می‌کند و نقطه‌های صورتی جاهایی را نشان می‌دهند که طوقه از قرص می‌گذرد.'
 			)}
 		/>
 		<!-- the keyboard way to move the loop: focus the picture and use the arrow keys -->
@@ -280,8 +280,8 @@
 			bind:value={knot}
 			label={say('Which knot', 'کدام گره')}
 			options={[
-				{ value: 'trefoil', label: say('Trefoil', 'گرهٔ سه‌پَر') },
-				{ value: 'unknot', label: say('Unknot (with a disk)', 'گرهٔ بدیهی (با قرص)') }
+				{ value: 'trefoil', label: say('Trefoil', 'گرهِ سه‌پَر') },
+				{ value: 'unknot', label: say('Unknot (with a disk)', 'گرهِ بدیهی (با قرص)') }
 			]}
 		/>
 		<Segmented
