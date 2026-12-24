@@ -9,16 +9,17 @@
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { t } from '$lib/i18n';
 	import { fitCamera, isNarrow } from '../invariance/three-fit';
 	import { FnCurve } from '../invariance/curves';
 	import type * as THREE_NS from 'three';
 
-	let t = $state(0.55);
+	let crush = $state(0.55);
 	let narrow = $state(false);
 	onMount(() => {
 		narrow = isNarrow();
 	});
-	let api: { setT(v: number): void } | null = null;
+	let api: { setCrush(v: number): void } | null = null;
 
 	const L = 1.9; // radius of the flat disk = arc length from centre to rim
 	const NR = 40;
@@ -68,10 +69,10 @@
 		scene.add(pole);
 		const lblDisk = label([0, 0, 0], tex('D^2'), { className: 'violet' });
 		const lblRim = label([0, 0, 0], tex('A = S^1'), { className: 'gold' });
-		const lblPt = label([0, 0, 0], tex('A/A = \\text{point}'), { className: 'gold small' });
+		const lblPt = label([0, 0, 0], `${tex('A/A')} = ${t('one point', 'یک نقطه')}`, { className: 'gold small' });
 		const lblS2 = label([0, 0, 0], tex('D^2/S^1 \\cong S^2'), { className: 'violet' });
 
-		function setT(s: number) {
+		function setCrush(s: number) {
 			let k = 0;
 			let q = 0;
 			for (let i = 0; i <= NR; i++) {
@@ -106,18 +107,18 @@
 			pole.position.set(0, rimPt.y, 0);
 			pole.visible = s > 0.6;
 			pole.scale.setScalar(Math.max(0.01, (s - 0.6) / 0.4));
-			lblDisk.position.copy(top).add(new THREE.Vector3(0, 0.35, 0));
+			lblDisk.position.set(-rimPt.x - 0.45, top.y + 0.2, 0);
 			lblDisk.show(s < 0.45);
 			lblRim.position.copy(rimPt).add(new THREE.Vector3(0.58, -0.1, 0));
 			lblRim.show(s < 0.85);
-			lblPt.position.set(0.7, rimPt.y - 0.4, 0);
+			lblPt.position.set(1.05, rimPt.y - 0.38, 0);
 			lblPt.show(s > 0.9);
 			lblS2.position.copy(top).add(new THREE.Vector3(0, 0.4, 0));
 			lblS2.show(s > 0.9);
 			invalidate();
 		}
-		setT(t);
-		api = { setT };
+		setCrush(crush);
+		api = { setCrush };
 
 		return {
 			dispose: () => {
@@ -129,8 +130,8 @@
 	$effect(() => {
 		// read the state first: `api?.f(x)` would skip reading x while api is null,
 		// and the effect would then never re-run
-		const v = t;
-		api?.setT(v);
+		const v = crush;
+		api?.setCrush(v);
 	});
 </script>
 
@@ -140,10 +141,10 @@
 	animate
 	controls={{ autoRotate: false }}
 	camera={{ position: [0, 2.4, 6.2], target: [0, 0, 0] }}
-	label="A flat disk whose gold boundary circle shrinks to a single point; the disk curls up into a sphere"
+	label={t('A flat disk whose gold boundary circle shrinks to a single point; the disk curls up into a sphere', 'قرصی تخت که دایرهٔ طلایی مرزش جمع می‌شود تا یک نقطه شود؛ قرص خم می‌شود و کره می‌سازد')}
 />
 <Controls>
-	<Timeline bind:value={t} from="disk" to="sphere" label="Crushing the rim to a point" duration={3} />
+	<Timeline bind:value={crush} from={t('disk', 'قرص')} to={t('sphere', 'کره')} label={t('Crushing the rim to a point', 'فشردن لبه به یک نقطه')} duration={3} />
 	<span class="eq"><TeX tex={String.raw`H_2(D^2,S^1)\cong \tilde H_2(D^2/S^1) = \tilde H_2(S^2)\cong\mathbb Z`} /></span>
 </Controls>
 
