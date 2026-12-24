@@ -7,7 +7,7 @@
 export function norm(s: string): string {
 	return s
 		.normalize('NFD')
-		.replace(/[\u0300-\u036f\u064b-\u0654\u0670\u0640\u2066-\u2069]/g, '')
+		.replace(/[\u0300-\u036f\u064b-\u0654\u0670\u0640\u2060\u2066-\u2069]/g, '')
 		.normalize('NFC')
 		.replace(/[يى]/g, 'ی')
 		.replace(/ك/g, 'ک')
