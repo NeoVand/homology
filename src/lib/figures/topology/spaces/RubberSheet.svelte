@@ -1,368 +1,247 @@
 <script lang="ts">
-	// A rubber sheet with a loop, two points and a curve drawn on it. Drag the
-	// gold pins to stretch it: lengths, areas and angles change; "inside",
-	// "outside", "closed" and "crosses twice" do not — unless you tear or glue.
+	// A rubber sheet with a loop, two points and a curve drawn on it. Pull it
+	// anywhere (the gold pins are for fingers and keyboards): lengths, areas and
+	// angles change, but the loop stays one closed curve, "inside" stays inside and
+	// the curve goes on crossing it twice, unless the sheet is torn or glued.
+	// The deformation itself is in rubber.ts.
 	import Svg from '$lib/components/svg/Svg.svelte';
+	import Handle from '$lib/components/svg/Handle.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
+	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Mark from '$lib/components/ui/Mark.svelte';
+	import { num, t } from '$lib/i18n';
+	import { onDestroy } from 'svelte';
+	import {
+		Sheet, FRAME, TEAR, tear, tearLine, glue, gap, inFrame, GLUE,
+		loopRest, curveRest, inRest, outRest, pinsRest, lengthOf, areaOf, winding, crossings, type P
+	} from './rubber';
 
-	const W = 640;
-	const H = 400;
-	const SX0 = 24,
-		SX1 = 616,
-		SY0 = 18,
-		SY1 = 382;
-	const SIG = 115;
-
-	type P = [number, number];
-	const restPins: P[] = [
-		[140, 112],
-		[338, 108],
-		[530, 196],
-		[232, 318],
-		[452, 318]
-	];
-	const anchors: P[] = [
-		[SX0, SY0],
-		[(SX0 + SX1) / 2, SY0],
-		[SX1, SY0],
-		[SX1, (SY0 + SY1) / 2],
-		[SX1, SY1],
-		[(SX0 + SX1) / 2, SY1],
-		[SX0, SY1],
-		[SX0, (SY0 + SY1) / 2]
-	];
-	let pins = $state<P[]>(restPins.map((p) => [...p] as P));
-	let mode = $state<'stretch' | 'tear' | 'glue'>('stretch');
-	let amount = $state(0); // how far the tear/glue has progressed (animated)
+	type Mode = 'stretch' | 'tear' | 'glue';
+	let sheet = new Sheet();
+	let version = $state(0); // goes up whenever the sheet has been pulled
+	let mode = $state<Mode>('stretch');
+	let shown = $state<Mode>('stretch'); // what is being torn or glued, also while it heals
+	let amount = $state(0);
 	let svg = $state<SVGSVGElement>();
-	let drag = -1;
+	let cw = $state(800);
+	const narrow = $derived(cw < 520);
 
-	// shapes in rest position
-	const loopRest: P[] = Array.from({ length: 180 }, (_, i) => {
-		const a = (i / 180) * Math.PI * 2;
-		const r = 104 + 13 * Math.sin(3 * a) + 7 * Math.cos(2 * a);
-		return [228 + r * Math.cos(a), 202 + r * Math.sin(a)];
-	});
-	const inRest: P = [222, 196];
-	const outRest: P = [478, 104];
-	const curveRest: P[] = Array.from({ length: 70 }, (_, i) => {
-		const s = i / 69;
-		const x = 96 + 262 * s;
-		const y = 64 + 280 * s + 16 * Math.sin(s * Math.PI * 3);
-		return [x, y];
+	/** where a point of the sheet at rest is now */
+	const place = $derived.by(() => {
+		void version;
+		const a = amount;
+		if (shown === 'tear' && a > 0) return (p: P, side = 0) => sheet.at(tear(p, a, side));
+		if (shown === 'glue' && a > 0) return (p: P) => sheet.at(glue(p, a));
+		return (p: P) => sheet.at(p);
 	});
 
-	// solve the Gaussian RBF interpolation for the pin displacements
-	const centers: P[] = [...restPins, ...anchors];
-	const phi = (d2: number) => Math.exp(-d2 / (2 * SIG * SIG));
-	function solve(M: number[][], b: number[]) {
-		const n = b.length;
-		const A = M.map((r, i) => [...r, b[i]]);
-		for (let c = 0; c < n; c++) {
-			let piv = c;
-			for (let r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv = r;
-			[A[c], A[piv]] = [A[piv], A[c]];
-			for (let r = 0; r < n; r++) {
-				if (r === c) continue;
-				const f = A[r][c] / A[c][c];
-				for (let k = c; k <= n; k++) A[r][k] -= f * A[c][k];
-			}
-		}
-		return A.map((r, i) => r[n] / r[i]);
-	}
-	const Phi = centers.map((a) => centers.map((b) => phi((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2)));
-	const weights = $derived.by(() => {
-		const dx = centers.map((_, i) => (i < pins.length ? pins[i][0] - restPins[i][0] : 0));
-		const dy = centers.map((_, i) => (i < pins.length ? pins[i][1] - restPins[i][1] : 0));
-		return { wx: solve(Phi, dx), wy: solve(Phi, dy) };
-	});
-
-	// tear: a slit through the top of the loop; glue: pinch the loop's two sides together
-	const SLIT = { x: 228, y0: 64, y1: 148 };
-	const G1: P = loopRest[90]; // left side of the loop
-	const G2: P = loopRest[0]; // right side
-	const GM: P = [(G1[0] + G2[0]) / 2, (G1[1] + G2[1]) / 2];
-
-	function warp(p: P): P {
-		let x = p[0];
-		let y = p[1];
-		const { wx, wy } = weights;
-		for (let i = 0; i < centers.length; i++) {
-			const f = phi((p[0] - centers[i][0]) ** 2 + (p[1] - centers[i][1]) ** 2);
-			x += wx[i] * f;
-			y += wy[i] * f;
-		}
-		if (mode === 'tear' && amount > 0) {
-			// push the two sides of the slit apart
-			const dy = p[1] < SLIT.y0 ? SLIT.y0 - p[1] : p[1] > SLIT.y1 ? p[1] - SLIT.y1 : 0;
-			const fall = Math.exp(-(dy * dy) / (2 * 22 * 22)) * Math.exp(-((p[0] - SLIT.x) ** 2) / (2 * 60 * 60));
-			x += Math.sign(p[0] - SLIT.x || 1) * 26 * amount * fall;
-		}
-		if (mode === 'glue' && amount > 0) {
-			const f1 = Math.exp(-((p[0] - G1[0]) ** 2 + (p[1] - G1[1]) ** 2) / (2 * 70 * 70));
-			const f2 = Math.exp(-((p[0] - G2[0]) ** 2 + (p[1] - G2[1]) ** 2) / (2 * 70 * 70));
-			x += amount * ((GM[0] - G1[0]) * f1 + (GM[0] - G2[0]) * f2);
-			y += amount * ((GM[1] - G1[1]) * f1 + (GM[1] - G2[1]) * f2);
-		}
-		return [x, y];
-	}
+	const path = (pts: P[]) => 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+	const between = (a: P, b: P, n: number): P[] => Array.from({ length: n + 1 }, (_, k) => [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]);
+	const { x0, x1, y0, y1 } = FRAME;
 
 	const NX = 16;
 	const NY = 10;
-	const grid = $derived.by(() => {
-		const lines: string[] = [];
-		for (let i = 0; i <= NX; i++) {
-			const x = SX0 + ((SX1 - SX0) * i) / NX;
-			lines.push(pathOf(Array.from({ length: 41 }, (_, k) => warp([x, SY0 + ((SY1 - SY0) * k) / 40]))));
-		}
-		for (let j = 0; j <= NY; j++) {
-			const y = SY0 + ((SY1 - SY0) * j) / NY;
-			lines.push(pathOf(Array.from({ length: 61 }, (_, k) => warp([SX0 + ((SX1 - SX0) * k) / 60, y]))));
-		}
-		return lines;
+	const X = (i: number) => x0 + ((x1 - x0) * i) / NX;
+	const Y = (j: number) => y0 + ((y1 - y0) * j) / NY;
+	const lines = $derived([
+		...Array.from({ length: NX - 1 }, (_, i) => path(between([X(i + 1), y0], [X(i + 1), y1], 40).map((p) => place(p)))),
+		...Array.from({ length: NY - 1 }, (_, j) => path(between([x0, Y(j + 1)], [x1, Y(j + 1)], 64).map((p) => place(p))))
+	]);
+	// the cells of the sheet: thin where the rubber is stretched, dense where it is bunched up
+	const cellArea = ((x1 - x0) / NX) * ((y1 - y0) / NY);
+	const cells = $derived(
+		Array.from({ length: NX * NY }, (_, k) => {
+			const i = k % NX;
+			const j = (k - i) / NX;
+			const [A, B, C, D]: P[] = [[X(i), Y(j)], [X(i + 1), Y(j)], [X(i + 1), Y(j + 1)], [X(i), Y(j + 1)]];
+			const pts = [...between(A, B, 4), ...between(B, C, 4), ...between(C, D, 4), ...between(D, A, 4)].map((p) => place(p));
+			const ratio = Math.max(0.02, areaOf(pts) / cellArea);
+			const h = (i / NX + j / NY) / 2;
+			return { d: path(pts) + 'Z', fill: `hsl(${195 + 130 * h} 78% 72%)`, o: Math.min(0.42, Math.max(0.035, 0.11 * Math.pow(ratio, -0.75))) };
+		})
+	);
+
+	const loop = $derived(loopRest.map((p) => place(p)));
+	const curve = $derived(curveRest.map((p) => place(p)));
+	const inside = $derived(place(inRest));
+	const outside = $derived(place(outRest));
+	const pins = $derived(pinsRest.map((p) => place(p)));
+
+	// the gap of the tear, between its two jagged sides
+	const hole = $derived.by(() => {
+		if (shown !== 'tear' || amount === 0) return null;
+		const ys = Array.from({ length: 81 }, (_, k) => TEAR.y + ((k - 40) / 40) * TEAR.half);
+		const open = ys.filter((y) => gap(y, amount) > 0);
+		const side = (s: number) => open.map((y) => place([tearLine(y), y], s));
+		return path([...side(-1), ...side(1).reverse()]) + 'Z';
 	});
-	const outline = $derived.by(() => {
-		const top = Array.from({ length: 61 }, (_, k) => warp([SX0 + ((SX1 - SX0) * k) / 60, SY0]));
-		const right = Array.from({ length: 41 }, (_, k) => warp([SX1, SY0 + ((SY1 - SY0) * k) / 40]));
-		const bottom = Array.from({ length: 61 }, (_, k) => warp([SX1 - ((SX1 - SX0) * k) / 60, SY1]));
-		const left = Array.from({ length: 41 }, (_, k) => warp([SX0, SY1 - ((SY1 - SY0) * k) / 40]));
-		return pathOf([...top, ...right, ...bottom, ...left]) + ' Z';
-	});
-	// fold check: does any little cell of the sheet turn over?
-	const folds = $derived.by(() => {
-		const bad: string[] = [];
-		const n = 32;
-		const m = 20;
-		const pts: P[][] = [];
-		for (let j = 0; j <= m; j++) {
-			pts.push([]);
-			for (let i = 0; i <= n; i++) pts[j].push(warp([SX0 + ((SX1 - SX0) * i) / n, SY0 + ((SY1 - SY0) * j) / m]));
-		}
-		for (let j = 0; j < m; j++)
-			for (let i = 0; i < n; i++) {
-				const a = pts[j][i],
-					b = pts[j][i + 1],
-					c = pts[j + 1][i + 1],
-					d = pts[j + 1][i];
-				const s1 = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-				const s2 = (c[0] - a[0]) * (d[1] - a[1]) - (c[1] - a[1]) * (d[0] - a[0]);
-				if (s1 <= 0 || s2 <= 0) bad.push(pathOf([a, b, c, d]) + ' Z');
-			}
-		return bad;
+	// the loop, broken where the tear crosses it
+	const loopPath = $derived.by(() => {
+		if (!hole) return path(loop) + 'Z';
+		const k = loopRest.findIndex((p, i) => p[1] < TEAR.y + 20 && p[0] < tearLine(p[1]) && loopRest[(i + 1) % loopRest.length][0] >= tearLine(p[1]));
+		const y = loopRest[k][1];
+		const n = loopRest.length;
+		return path([place([tearLine(y), y], 1), ...Array.from({ length: n }, (_, i) => loop[(k + 1 + i) % n]), place([tearLine(y), y], -1)]);
 	});
 
-	const loopW = $derived(loopRest.map(warp));
-	const curveW = $derived(curveRest.map(warp));
-	const inW = $derived(warp(inRest));
-	const outW = $derived(warp(outRest));
-	const pinsW = $derived(pins);
-
-	// the loop as drawn: broken at the slit when torn
-	const loopPaths = $derived.by(() => {
-		if (mode !== 'tear' || amount < 0.05) return [pathOf([...loopW, loopW[0]])];
-		// find the samples near the top crossing of the slit and leave a gap
-		const idx = loopRest.map((p, i) => ({ i, d: Math.abs(p[0] - SLIT.x) + (p[1] < 150 ? 0 : 1e9) })).sort((a, b) => a.d - b.d)[0].i;
-		const pts: P[] = [];
-		for (let k = 1; k < loopW.length - 1; k++) pts.push(loopW[(idx + k) % loopW.length]);
-		return [pathOf(pts)];
-	});
-
-	function pathOf(pts: P[]) {
-		return 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L');
-	}
-	function lengthOf(pts: P[], closed = true) {
-		let s = 0;
-		for (let i = 0; i < pts.length - (closed ? 0 : 1); i++) {
-			const a = pts[i];
-			const b = pts[(i + 1) % pts.length];
-			s += Math.hypot(b[0] - a[0], b[1] - a[1]);
-		}
-		return s;
-	}
-	function areaOf(pts: P[]) {
-		let s = 0;
-		for (let i = 0; i < pts.length; i++) {
-			const a = pts[i];
-			const b = pts[(i + 1) % pts.length];
-			s += a[0] * b[1] - b[0] * a[1];
-		}
-		return Math.abs(s) / 2;
-	}
-	function winding(pts: P[], q: P) {
-		let w = 0;
-		for (let i = 0; i < pts.length; i++) {
-			const a = pts[i];
-			const b = pts[(i + 1) % pts.length];
-			if (a[1] <= q[1]) {
-				if (b[1] > q[1] && (b[0] - a[0]) * (q[1] - a[1]) - (q[0] - a[0]) * (b[1] - a[1]) > 0) w++;
-			} else if (b[1] <= q[1] && (b[0] - a[0]) * (q[1] - a[1]) - (q[0] - a[0]) * (b[1] - a[1]) < 0) w--;
-		}
-		return w;
-	}
-	function crossings(A: P[], B: P[]) {
-		let n = 0;
-		for (let i = 0; i < A.length; i++) {
-			const a = A[i];
-			const b = A[(i + 1) % A.length];
-			for (let j = 0; j < B.length - 1; j++) {
-				const c = B[j];
-				const d = B[j + 1];
-				const d1 = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-				const d2 = (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]);
-				const d3 = (d[0] - c[0]) * (a[1] - c[1]) - (d[1] - c[1]) * (a[0] - c[0]);
-				const d4 = (d[0] - c[0]) * (b[1] - c[1]) - (d[1] - c[1]) * (b[0] - c[0]);
-				if (d1 * d2 < 0 && d3 * d4 < 0) n++;
-			}
-		}
-		return n;
-	}
 	const L0 = lengthOf(loopRest);
 	const A0 = areaOf(loopRest);
-	const stats = $derived.by(() => ({
-		len: lengthOf(loopW) / L0,
-		area: areaOf(loopW) / A0,
-		inside: winding(loopW, inW) !== 0,
-		outside: winding(loopW, outW) === 0,
-		cross: crossings(loopW, curveW)
-	}));
-	const torn = $derived(mode === 'tear' && amount > 0.05);
-	const glued = $derived(mode === 'glue' && amount > 0.95);
+	const torn = $derived(shown === 'tear' && amount > 0.02);
+	const glued = $derived(shown === 'glue' && amount === 1);
+	const facts = $derived.by(() => {
+		const n = crossings(loop, curve);
+		const isIn = winding(loop, inside) !== 0;
+		const isOut = winding(loop, outside) === 0;
+		return [
+			torn
+				? { ok: false, s: t('the loop is torn open', 'طوقه پاره شده است') }
+				: glued
+					? { ok: false, s: t('the loop is stuck to itself: its inside is now two rooms', 'طوقه به خودش چسبیده و درونش دو قسمت شده است') }
+					: { ok: true, s: t('the loop is one simple closed curve', 'طوقه یک خمِ بستهٔ ساده است') },
+			torn ? { ok: false, s: t('the rose point is no longer shut in', 'نقطهٔ صورتی دیگر در محاصره نیست') } : { ok: isIn, s: t('the rose point is inside the loop', 'نقطهٔ صورتی درون طوقه است') },
+			{ ok: isOut, s: t('the teal point is outside it', 'نقطهٔ فیروزه‌ای بیرون آن است') },
+			{ ok: n === 2, s: t(`the violet curve crosses it ${n} times`, `خمِ بنفش ${num(n)} بار از آن می‌گذرد`) }
+		];
+	});
 
-	// animate tear / glue
+	function pull(a: P, b: P) {
+		sheet.pull(a, b);
+		version++;
+	}
+
+	// tearing, gluing, and undoing either
 	let raf = 0;
-	function animateTo(m: 'tear' | 'glue' | 'stretch') {
+	onDestroy(() => raf && cancelAnimationFrame(raf));
+	function run(to: number, ms: number, done?: () => void) {
 		cancelAnimationFrame(raf);
-		if (m === 'stretch') {
-			const from = amount;
-			const t0 = performance.now();
-			const step = (now: number) => {
-				const k = Math.min(1, (now - t0) / 500);
-				amount = from * (1 - k * k * (3 - 2 * k));
-				if (k < 1) raf = requestAnimationFrame(step);
-				else mode = 'stretch';
-			};
-			raf = requestAnimationFrame(step);
-			return;
-		}
-		mode = m;
-		amount = 0;
-		const t0 = performance.now();
+		const from = amount;
+		const start = performance.now();
+		const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		const step = (now: number) => {
-			const k = Math.min(1, (now - t0) / 700);
-			amount = k * k * (3 - 2 * k);
+			const k = still ? 1 : Math.min(1, Math.max(0, (now - start) / ms));
+			amount = k === 1 ? to : from + (to - from) * k * k * (3 - 2 * k);
 			if (k < 1) raf = requestAnimationFrame(step);
+			else done?.();
 		};
 		raf = requestAnimationFrame(step);
 	}
+	function change(m: Mode) {
+		const next = () => {
+			shown = m;
+			if (m !== 'stretch') run(1, 900);
+		};
+		if (amount > 0) run(0, 450, next);
+		else next();
+	}
+	function reset() {
+		sheet = new Sheet();
+		version++;
+		mode = 'stretch';
+		change('stretch');
+	}
 
+	// a mouse can take hold of the sheet anywhere
+	let hold = $state<P | null>(null);
 	function local(e: PointerEvent): P | null {
-		if (!svg) return null;
-		const m = svg.getScreenCTM();
+		const m = svg?.getScreenCTM();
 		if (!m) return null;
 		const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
 		return [p.x, p.y];
 	}
-	function down(e: PointerEvent, i: number) {
-		drag = i;
-		(e.currentTarget as Element).setPointerCapture?.(e.pointerId);
+	function down(e: PointerEvent) {
+		if (e.pointerType !== 'mouse' || e.button !== 0) return;
+		const p = local(e);
+		if (!p || p[0] < x0 || p[0] > x1 || p[1] < y0 || p[1] > y1) return;
+		svg?.setPointerCapture(e.pointerId);
+		hold = p;
 	}
 	function move(e: PointerEvent) {
-		if (drag < 0) return;
-		const p = local(e);
-		if (!p) return;
-		const next = pins.map((q) => [...q] as P);
-		next[drag] = [Math.max(SX0 + 20, Math.min(SX1 - 20, p[0])), Math.max(SY0 + 20, Math.min(SY1 - 20, p[1]))];
-		pins = next;
+		const p = hold && local(e);
+		if (!hold || !p) return;
+		pull(hold, p);
+		hold = p;
 	}
-	function up() {
-		drag = -1;
-	}
-	function key(e: KeyboardEvent, i: number) {
-		const d: Record<string, P> = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] };
-		const v = d[e.key];
-		if (!v) return;
-		e.preventDefault();
-		const next = pins.map((q) => [...q] as P);
-		next[i] = [next[i][0] + v[0], next[i][1] + v[1]];
-		pins = next;
-	}
-	const pct = (x: number) => `${Math.round(x * 100)}%`;
+	const pct = (x: number) => t(`${Math.round(x * 100)}%`, `${num(Math.round(x * 100))}٪`);
 </script>
 
-<div class="rs">
-	<Svg bind:svg viewBox="0 0 {W} {H}" maxHeight={430} label="A rubber sheet with a gold loop, a rose point inside it, a teal point outside it and a violet curve crossing it; gold pins stretch the sheet" onpointermove={move} onpointerup={up} onpointerleave={up}>
-		<defs>
-			<linearGradient id="rs-sheet" x1="0" y1="0" x2="1" y2="1">
-				<stop offset="0" stop-color="#6fd6e8" stop-opacity="0.09" />
-				<stop offset="0.5" stop-color="#8f7cf7" stop-opacity="0.08" />
-				<stop offset="1" stop-color="#ee8fbf" stop-opacity="0.09" />
-			</linearGradient>
-		</defs>
-		<path d={outline} fill="url(#rs-sheet)" />
-		{#each grid as d, i (i)}
-			<path {d} fill="none" stroke="rgba(191,228,255,0.16)" stroke-width="1" />
+<div class="rs" class:held={hold} bind:clientWidth={cw}>
+	<Svg
+		bind:svg
+		viewBox="0 0 640 400"
+		maxHeight={430}
+		label={t(
+			'A rubber sheet with a gold loop, a rose point inside it, a teal point outside it and a violet curve crossing it. Five gold pins stretch the sheet',
+			'یک ورقهٔ لاستیکی با یک طوقهٔ طلایی، یک نقطهٔ صورتی درون آن، یک نقطهٔ فیروزه‌ای بیرون آن و خمی بنفش که از آن می‌گذرد. با پنج سنجاقِ طلایی می‌شود ورقه را کشید'
+		)}
+		onpointerdown={down}
+		onpointermove={move}
+		onpointerup={() => (hold = null)}
+	>
+		{#each cells as c, i (i)}
+			<path d={c.d} fill={c.fill} fill-opacity={c.o} />
 		{/each}
-		{#each folds as d, i (i)}
-			<path {d} fill="rgba(242,141,182,0.35)" />
+		{#each lines as d, i (i)}
+			<path {d} fill="none" stroke="rgba(200,230,255,0.2)" stroke-width="1" />
 		{/each}
-		<path d={pathOf(curveW)} fill="none" stroke="var(--violet)" stroke-width="3" stroke-linecap="round" filter="url(#glow)" />
-		{#each loopPaths as d, i (i)}
-			<path {d} fill="none" stroke="var(--gold-bright)" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)" />
-		{/each}
-		{#if mode === 'glue' && amount > 0.02}
-			<circle cx={warp(G1)[0]} cy={warp(G1)[1]} r={4 + 3 * amount} fill="var(--rose)" filter="url(#glow)" />
-			<circle cx={warp(G2)[0]} cy={warp(G2)[1]} r={4 + 3 * amount} fill="var(--rose)" filter="url(#glow)" />
+		<rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} fill="none" stroke="rgba(200,230,255,0.42)" stroke-width="1.4" />
+		{#if version > 0 || amount > 0}
+			<path d={path(loopRest) + 'Z'} fill="none" stroke="rgba(244,215,156,0.3)" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round" />
 		{/if}
-		<circle cx={inW[0]} cy={inW[1]} r="7" fill="var(--rose)" stroke="#060912" stroke-width="1.5" filter="url(#glow)" />
-		<circle cx={outW[0]} cy={outW[1]} r="7" fill="var(--teal)" stroke="#060912" stroke-width="1.5" filter="url(#glow)" />
-		{#each pinsW as p, i (i)}
-			<g class="pin" role="button" tabindex="0" aria-label="Pin {i + 1}: drag, or use the arrow keys, to stretch the sheet" onpointerdown={(e) => down(e, i)} onkeydown={(e) => key(e, i)}>
-				<circle cx={p[0]} cy={p[1]} r="20" fill="transparent" />
-				<circle cx={p[0]} cy={p[1]} r="8.5" fill="url(#vertex-fill)" stroke="#060912" stroke-width="1.6" />
-				<circle cx={p[0]} cy={p[1]} r="13" fill="none" stroke="rgba(244,215,156,0.45)" stroke-width="1.2" />
-			</g>
+		{#if hole}
+			<path d={hole} fill="#080d1a" stroke="var(--rose)" stroke-width="1.6" stroke-linejoin="round" filter="url(#glow)" />
+		{/if}
+		<path d={path(curve)} fill="none" stroke="var(--violet)" stroke-width={narrow ? 4 : 3} stroke-linecap="round" filter="url(#glow)" />
+		<path d={loopPath} fill="none" stroke="var(--gold-bright)" stroke-width={narrow ? 4.8 : 3.6} stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)" />
+		{#if shown === 'glue' && amount > 0}
+			{#each [GLUE.left, GLUE.right] as g, i (i)}
+				{@const p = place(g)}
+				<circle cx={p[0]} cy={p[1]} r={narrow ? 9 : 6} fill="var(--amber)" stroke="#060912" stroke-width="1.5" filter="url(#glow)" />
+			{/each}
+		{/if}
+		<circle cx={inside[0]} cy={inside[1]} r={narrow ? 10 : 7} fill="var(--rose)" stroke="#060912" stroke-width="1.5" filter="url(#glow)" />
+		<circle cx={outside[0]} cy={outside[1]} r={narrow ? 10 : 7} fill="var(--teal)" stroke="#060912" stroke-width="1.5" filter="url(#glow)" />
+		{#each pins as p, i (i)}
+			<Handle
+				x={p[0]}
+				y={p[1]}
+				r={narrow ? 12 : 8.5}
+				label={t(`Pin ${i + 1}: drag it, or use the arrow keys, to stretch the sheet`, `سنجاقِ ${num(i + 1)}: برای کشیدنِ ورقه آن را بکشید یا کلیدهای جهت‌دار را بزنید`)}
+				ondrag={(q) => pull(p, inFrame(q))}
+				onkey={(dx, dy) => pull(p, [p[0] + 8 * Math.sign(dx), p[1] + 8 * Math.sign(dy)])}
+			/>
 		{/each}
 	</Svg>
 	<div class="panel ui">
 		<div class="cols">
 			<div class="col">
-				<h4>Changes when you stretch</h4>
+				<h4>{t('Changes when you stretch', 'با کشیدن تغییر می‌کند')}</h4>
 				<ul>
-					<li>length of the loop <b>{pct(stats.len)}</b></li>
-					<li>area inside it <b>{pct(stats.area)}</b></li>
-					<li>shapes, angles, straightness</li>
+					<li>{t('length of the loop', 'طولِ طوقه:')} <b>{pct(lengthOf(loop) / L0)}</b></li>
+					<li>{t('area inside it', 'مساحتِ درونش:')} <b>{torn ? '—' : pct(areaOf(loop) / A0)}</b></li>
+					<li>{t('angles, straightness, roundness', 'زاویه‌ها، راستیِ خط‌ها، گردی')}</li>
 				</ul>
 			</div>
-			<div class="col">
-				<h4>Survives any stretching</h4>
+			<div class="col" aria-live="polite">
+				<h4>{t('Survives any stretching', 'از هر کشیدنی جان به در می‌برد')}</h4>
 				<ul>
-					<li class:ok={!torn && stats.inside} class:bad={torn}>
-						<Mark ok={!torn && stats.inside} />
-				{torn ? 'the loop is broken: nothing is enclosed any more' : stats.inside ? 'the rose point is inside the loop' : 'the rose point has escaped'}
-					</li>
-					<li class:ok={stats.outside}><Mark ok={stats.outside} /> {stats.outside ? 'the teal point is outside it' : 'the teal point is inside'}</li>
-					<li class:ok={!glued && stats.cross === 2} class:bad={glued}>
-						<Mark ok={!glued} />
-				{glued ? 'the loop now touches itself: its inside has split in two' : `the violet curve crosses the loop ${stats.cross} times`}
-					</li>
+					{#each facts as f, i (i)}
+						<li class:ok={f.ok} class:bad={!f.ok}><Mark ok={f.ok} label={f.ok ? t('yes', 'بله') : t('no', 'نه')} /> {f.s}</li>
+					{/each}
 				</ul>
 			</div>
 		</div>
-		{#if folds.length && mode === 'stretch'}
-			<p class="warn">The sheet has folded over itself (rose): now two points sit in the same spot. A rubber sheet may stretch but not fold through itself — ease off a little.</p>
-		{/if}
 		<div class="btns">
-			<Button variant={mode === 'stretch' ? 'gold' : 'ghost'} onclick={() => animateTo('stretch')}>Stretch only</Button>
-			<Button variant={mode === 'tear' ? 'gold' : 'ghost'} onclick={() => animateTo('tear')}>Tear it</Button>
-			<Button variant={mode === 'glue' ? 'gold' : 'ghost'} onclick={() => animateTo('glue')}>Glue two points</Button>
-			<Button
-				variant="subtle"
-				onclick={() => {
-					pins = restPins.map((p) => [...p] as P);
-					animateTo('stretch');
-				}}>Reset</Button
-			>
+			<Segmented
+				bind:value={mode}
+				onchange={change}
+				label={t('What to do to the sheet', 'با ورقه چه کنیم')}
+				options={[
+					{ value: 'stretch', label: t('Only stretch', 'فقط کشیدن') },
+					{ value: 'tear', label: t('Tear it', 'پاره کردن') },
+					{ value: 'glue', label: t('Glue two points', 'چسباندن دو نقطه') }
+				]}
+			/>
+			<Button variant="subtle" onclick={reset}>{t('Reset', 'از نو')}</Button>
 		</div>
 	</div>
 </div>
@@ -371,13 +250,13 @@
 	.rs {
 		padding: 0.5rem 0.5rem 0;
 	}
-	.pin {
-		cursor: grab;
-		outline: none;
-	}
-	.pin:focus-visible circle:nth-child(3) {
-		stroke: var(--gold-bright);
-		stroke-width: 2.5;
+	@media (hover: hover) {
+		.rs :global(svg.svg) {
+			cursor: grab;
+		}
+		.rs.held :global(svg.svg) {
+			cursor: grabbing;
+		}
 	}
 	.panel {
 		padding: 0.75rem 1rem 0.9rem;
@@ -389,7 +268,7 @@
 	.cols {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-		gap: 0.4rem 1.4rem;
+		gap: 0.6rem 1.4rem;
 	}
 	h4 {
 		margin: 0 0 0.3rem !important;
@@ -415,13 +294,10 @@
 	li.bad {
 		color: var(--rose);
 	}
-	.warn {
-		color: var(--amber);
-		margin: 0.5rem 0 0;
-	}
 	.btns {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		gap: 0.4rem;
 		margin-top: 0.7rem;
 	}
