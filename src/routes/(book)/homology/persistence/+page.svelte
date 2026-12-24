@@ -80,8 +80,9 @@
 	\[ P = \set{p_1, p_2, \dots, p_n} \]
 	in some space \(\R^d\), together with the distances between them. Here \(\R^d\) (read “R d”) is the space of lists of \(d\) real
 	numbers: a point of \(\R^2\) is a pair \((x, y)\), a point of \(\R^3\) a triple, and a point of \(\R^{9}\) a list of nine numbers. The
-	distance between two points is computed by Pythagoras’ theorem, one coordinate at a time:
-	\[ \abs{p - q} = \sqrt{(p_1 - q_1)^2 + (p_2 - q_2)^2 + \dots + (p_d - q_d)^2}, \]
+	distance between two points \(p = (x_1, \dots, x_d)\) and \(q = (y_1, \dots, y_d)\) is computed by Pythagoras’ theorem, from the
+	differences of their coordinates:
+	\[ \abs{p - q} = \sqrt{(x_1 - y_1)^2 + (x_2 - y_2)^2 + \dots + (x_d - y_d)^2}, \]
 	read “the distance from \(p\) to \(q\)”. (Distances, balls and metric spaces were introduced in <Ref to="topology/spaces" />.) The
 	examples of the opening all fit. A station measuring \(d\) quantities produces one point of \(\R^d\) per reading. A \(3 \times 3\)
 	patch of a grey photograph is nine brightness values, a point of \(\R^{9}\), and a thousand photographs give millions of them. The
@@ -319,8 +320,8 @@
 	<p>
 		In this book \(r\) is always the <strong>radius</strong> of the balls, so a Rips edge appears when two points are at distance at most
 		\(2r\). Many books and programs instead use a “diameter” or “proximity” parameter \(\varepsilon = 2r\): an edge when the distance is
-		at most \(\varepsilon\). Ghrist and Chazal–Michel use that convention for Rips <Cite k="ghrist2008,chazal-michel2021" />, and at least one survey uses both. Our numbers are
-		half of theirs. Every readout in this chapter shows both \(r\) and \(2r\), and bars are half-open intervals \([b, d)\).
+		at most \(\varepsilon\). Ghrist and Chazal–Michel use that convention for Rips <Cite k="ghrist2008,chazal-michel2021" />, so our numbers are
+		half of theirs. (The playground of Figure 3.8.6 shows both \(r\) and \(2r\).) Bars are always half-open intervals \([b, d)\).
 	</p>
 </Notation>
 
@@ -442,8 +443,9 @@
 	triangle whose boundary was already a boundary — the last face of a hollow tetrahedron, say — is positive: it closes a hollow. Notice
 	that adding a \(k\)-simplex changes the alternating sum of Betti numbers \(\sum_i (-1)^i b_i\) by exactly \((-1)^k\), in both cases —
 	and it changes \(\sum_i (-1)^i n_i\), where \(n_i\) is the number of \(i\)-simplices, by the same \((-1)^k\). Building any complex
-	one simplex at a time, the two sums therefore stay equal, which proves the Euler–Poincaré formula \(\chi = \sum_i (-1)^i b_i\) of
-	<Ref to="homology/homology-groups" /> over \(\Z/2\).
+	one simplex at a time, the two sums therefore stay equal, and that is the Euler–Poincaré formula \(\chi = \sum_i (-1)^i b_i\). You
+	have seen this ledger before: it is Figure 3.3.9 in <Ref to="homology/homology-groups" />, where a positive simplex was called a creator
+	and a negative one a killer. Persistence adds one entry to every line of it: <em>which</em> earlier creator the killer undoes.
 </p>
 
 <Figure id="fig-flipbook" num="3.8.4" title="A filtration, one simplex at a time" hint="Press play, or step with the arrows">
@@ -484,7 +486,7 @@
 
 <p>
 	The phrase “merges into an older class” hides a convention, and it is worth seeing why it is the right one. When two classes merge,
-	only one of them can continue. Which one should we say has died? Herbert Edelsbrunner and John Harer gave the rule a name:
+	only one of them can continue. Which one should we say has died? In the words of Herbert Edelsbrunner and John Harer:
 </p>
 <blockquote>
 	“Elder Rule. At a juncture, the older of the two merging paths continues and the younger path ends.”
@@ -702,7 +704,7 @@
 		\(\sigma_j\). If that boundary is zero, the chain is a new cycle: \(\sigma_j\) created a class. If it is not zero, its lowest entry
 		\(i\) tells you that this boundary — a cycle — was completed exactly when \(\sigma_i\) arrived, and was filled in exactly when
 		\(\sigma_j\) arrived. Because all the lows end up different, each death is assigned to the youngest class that could have died:
-		the elder rule is built into the word “lowest”. A theorem of Edelsbrunner and Harer, their Pairing Lemma, guarantees that the pairs do not depend on the order in which you perform the additions <Cite k="edelsbrunnerharer2010" loc="§VII.1" />.
+		the elder rule is built into the word “lowest”. A theorem known as the Pairing Lemma guarantees that the pairs do not depend on the order in which you perform the additions <Cite k="edelsbrunnerharer2010" loc="§VII.1" />.
 	</p>
 </Intuition>
 
@@ -790,9 +792,10 @@
 <p>
 	That is the precise sense in which “long bars are robust”. Weinberger suggests a thought experiment <Cite k="weinberger2011" loc="p. 37" />: compare the function \(x^2\) with
 	\(x^2 + \sin(10000x)\). They never differ by more than \(1\), so their diagrams are within distance \(\delta = 1\): the big valley is
-	still there, its floor moved by at most \(1\). But the second function wiggles about sixteen hundred times per unit of length, and almost
-	every wiggle makes a small valley of its own — a flood of new bars, each of length at most about \(2 = 2\delta\), exactly the
-	most the theorem allows to appear out of nothing.
+	still there, its floor moved by at most \(1\). But the second function wiggles about sixteen hundred times per unit of length, and as
+	long as \(\abs{x} \lt 5000\) every wiggle makes a small valley of its own. (Farther out the parabola is steeper than the wiggles, and
+	they no longer make valleys.) That is a flood of some sixteen million new bars, each of length at most \(2 = 2\delta\), exactly the most
+	the theorem allows to appear out of nothing.
 </p>
 
 <Warning title="Moving points is not adding points">
@@ -831,7 +834,8 @@
 		\(3 \times 3\) patches cut from photographs, normalised for brightness and contrast, and kept the densest ones. The \(H_1\) barcode
 		has one long bar: the patches crowd around a circle of “edge” patches, one for each angle of a straight light–dark edge. At finer
 		density settings three circles appear, and \(H_2\), computed with \(\Z/2\) and \(\Z/3\) coefficients, points to a Klein bottle
-		containing them. A curious by-product, in Ghrist’s words: “the axis of pixellation appears less relevant than the axis of gravity in natural image data” <Cite k="ghrist2008" loc="p. 71" /> — horizontal and vertical edges are special because of the world, not because of the camera.
+		containing them. (Why two kinds of coefficients? Over \(\Z/2\) a Klein bottle and a torus have the same Betti numbers, \(1, 2, 1\).
+		Over \(\Z/3\) the torus keeps them, but the Klein bottle has \(1, 1, 0\): the torsion of <Ref to="homology/computing" /> at work.) A curious by-product, in Ghrist’s words: “the axis of pixellation appears less relevant than the axis of gravity in natural image data” <Cite k="ghrist2008" loc="p. 71" /> — horizontal and vertical edges are special because of the world, not because of the camera.
 	</li>
 	<li>
 		<strong>Evolution.</strong> Joseph Chan, Gunnar Carlsson and Raul Rabadán <Cite k="chan2013" /> observed that pure descent draws a tree, and a tree
@@ -841,15 +845,19 @@
 	<li>
 		<strong>Neuroscience.</strong> Chad Giusti, Eva Pastalkova, Carina Curto and Vladimir Itskov <Cite k="giusti2015" /> computed Betti curves of the
 		clique complexes of neural correlation matrices, and could tell activity organised by an underlying geometry — such as hippocampal
-		place cells — from random structure.
+		place cells — from random structure. In 2022 Richard Gardner and colleagues <Cite k="gardner2022" /> recorded hundreds of <em>grid cells</em>, the
+		neurons with which a rat’s brain keeps track of its position, all at once, and took the joint activity of one group of them at each
+		moment as a point. The barcode had one long bar in dimension \(0\), two in dimension \(1\) and one in dimension \(2\). Those are the
+		Betti numbers of a torus: the doughnut of Figure 3.8.1, found in a brain.
 	</li>
 	<li>
 		<strong>Materials.</strong> Yasuaki Hiraoka and colleagues <Cite k="hiraoka2016" /> used persistence diagrams of atomic configurations to distinguish
 		liquid, glass and crystal, and to describe the hierarchy of rings formed by the atoms of amorphous solids.
 	</li>
 	<li>
-		<strong>Cosmology and biology.</strong> Pratyush Pranav and colleagues <Cite k="pranav2017" /> measured the “cosmic web” of galaxies — clusters,
-		filaments and voids — with persistent Betti numbers. Kelin Xia and Guo-Wei Wei <Cite k="xia-wei2014" /> analysed protein structure, flexibility and
+		<strong>Cosmology and biology.</strong> Galaxies are not scattered evenly through space: they gather in clusters, filaments and walls
+		around enormous voids, the “cosmic web”. Pratyush Pranav and colleagues <Cite k="pranav2017" /> computed persistent Betti numbers of mathematical
+		models of such a web, and showed that each of these features leaves its own trace in the persistence diagrams. Kelin Xia and Guo-Wei Wei <Cite k="xia-wei2014" /> analysed protein structure, flexibility and
 		folding with persistent homology. Other studies range from “political islands” in voting maps <Cite k="feng-porter2021" /> to the shape of
 		brain arteries and the flocking of animals.
 	</li>
@@ -865,16 +873,15 @@
 
 <History title="Three discoveries at once">
 	<p>
-		The idea of persistence emerged around the turn of the century in three places independently: with Patrizio Frosini, Massimo Ferri
+		The idea of persistence emerged in the 1990s and around the turn of the century in three places independently: with Patrizio Frosini, Massimo Ferri
 		and collaborators in Bologna, in the doctoral work of Vanessa Robins in Boulder, and in Herbert Edelsbrunner’s group at Duke. As
 		Edelsbrunner and Harer recall, “all three developments happened roughly simultaneously” <Cite k="edelsbrunner-harer2008" loc="p. 257" />.
 	</p>
 	<p>
 		The complex itself is much older. Leopold Vietoris — the Vietoris of the Mayer–Vietoris sequence, who lived to within two months
-		of his 111th birthday — introduced it in 1927
-		<Cite k="vietoris1927" />, and until the Second World War it was standard knowledge among topologists. Then it was forgotten.
-		Eliyahu Rips reinvented it around 1980 to study hyperbolic groups, Mikhail Gromov used it in his foundational work on such groups, and in 1995 Jean-Claude Hausmann,
-		noticing that the idea went back to Vietoris, gave it the double name it carries today <Cite k="hausmann1995,reitberger2002" />.
+		of his 111th birthday — introduced it in 1927 <Cite k="vietoris1927" />. Decades later Eliyahu Rips used the same complex to study
+		hyperbolic groups, and Mikhail Gromov made it widely known in his long essay of 1987 on such groups, as the “Rips complex”. In 1995
+		Jean-Claude Hausmann, noticing that the idea went back to Vietoris, gave it the double name it carries today <Cite k="hausmann1995,reitberger2002" />.
 	</p>
 </History>
 
@@ -1013,8 +1020,8 @@
 			Lakes are born at \(t = 0\), \(1\), \(2\) (the third, first and second valleys). At \(t = 5\) the first two lakes meet; the one
 			with floor \(2\) is younger and dies, giving \([2, 5)\). At \(t = 6\) the merged lake (floor \(1\)) meets the lake with floor
 			\(0\), which is older, so the bar \([1, 6)\) ends. The deepest lake never dies. The barcode is \([0, \infty)\), \([1, 6)\),
-			\([2, 5)\). Notice that the bar that ends at the higher pass belongs to the <em>first</em> valley, not to the valley next to that
-			pass.
+			\([2, 5)\). Notice that the bar that ends at the higher pass belongs to the <em>first</em> valley, not to the second, although it is
+			the second that lies beside that pass.
 		</p>
 	{/snippet}
 </Exercise>
@@ -1045,8 +1052,9 @@
 			By the stability theorem there is a matching in which nothing moves by more than \(0.05\). The point \((0.20, 1.10)\) is at
 			distance \(0.45\) from the diagonal, so it cannot be matched to the diagonal: the new diagram has a point with birth between
 			\(0.15\) and \(0.25\) and death between \(1.05\) and \(1.15\) — the big loop survives. The point \((0.30, 0.38)\) is only \(0.04\)
-			from the diagonal, so it may disappear. Any other new point must lie within \(0.05\) of the diagonal, so it represents a bar of
-			length at most \(0.1\).
+			from the diagonal, so it may disappear; or it survives with each end moved by at most \(0.05\), as a bar of length at most
+			\(0.18\). Any other new point must be matched to the diagonal, so it lies within \(0.05\) of it and represents a bar of length at
+			most \(0.1\).
 		</p>
 	{/snippet}
 </Exercise>

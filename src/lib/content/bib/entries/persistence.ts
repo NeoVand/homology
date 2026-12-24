@@ -126,6 +126,17 @@ export const works: Work[] = [
 		kind: 'paper'
 	},
 	{
+		key: 'gardner2022',
+		authors: ['Richard J. Gardner', 'Erik Hermansen', 'Marius Pachitariu', 'Yoram Burak', 'Nils A. Baas', 'Benjamin A. Dunn', 'May-Britt Moser', 'Edvard I. Moser'],
+		year: 2022,
+		title: 'Toroidal topology of population activity in grid cells',
+		venue: 'Nature 602, 123–128',
+		doi: '10.1038/s41586-021-04268-7',
+		url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8810387/',
+		free: true,
+		kind: 'paper'
+	},
+	{
 		key: 'pranav2017',
 		authors: ['Pratyush Pranav', 'Herbert Edelsbrunner', 'Rien van de Weygaert', 'Gert Vegter', 'Michael Kerber', 'Bernard J. T. Jones', 'Mathijs Wintraecken'],
 		year: 2017,
