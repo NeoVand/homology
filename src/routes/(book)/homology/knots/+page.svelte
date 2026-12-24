@@ -535,8 +535,9 @@
 </p>
 \[
 	\begin{aligned}
-		m(v_+\otimes v_+) &= v_+, & m(v_+\otimes v_-) = m(v_-\otimes v_+) &= v_-, & m(v_-\otimes v_-) &= 0,\\
-		\Delta(v_+) &= v_+\otimes v_- + v_-\otimes v_+, & \Delta(v_-) &= v_-\otimes v_-.
+		m(v_+\otimes v_+) &= v_+, & \Delta(v_+) &= v_+\otimes v_- + v_-\otimes v_+,\\
+		m(v_+\otimes v_-) = m(v_-\otimes v_+) &= v_-, & \Delta(v_-) &= v_-\otimes v_-.\\
+		m(v_-\otimes v_-) &= 0,
 	\end{aligned}
 \]
 <p>
@@ -551,7 +552,7 @@
 </Theorem>
 
 <p>
-	For the trefoil, the \(8\) states carry \(30\) basis vectors in all, and only four survive in homology, one each in bidegrees \((0,1)\), \((0,3)\), \((2,5)\) and \((3,9)\). The Euler characteristic is \(q + q^{3} + q^{5} - q^{9} = (q + q^{-1})(q^2 + q^6 - q^8)\), which is \(q + q^{-1}\) times \(V_{3_1}(q^2)\). This is the Euler–Poincaré theorem of <Ref to="homology/homology-groups" hash="euler-poincare" />, that the Euler characteristic of a chain complex equals that of its homology, now with a second grading.
+	For the trefoil, the \(8\) states carry \(30\) basis vectors in all, and only four survive in homology, one each in bidegrees \((0,1)\), \((0,3)\), \((2,5)\) and \((3,9)\). The Euler characteristic is \(q + q^{3} + q^{5} - q^{9} = {(q + q^{-1})(q^2 + q^6 - q^8)}\), which is \(q + q^{-1}\) times \(V_{3_1}(q^2)\). This is the Euler–Poincaré theorem of <Ref to="homology/homology-groups" hash="euler-poincare" />, that the Euler characteristic of a chain complex equals that of its homology, now with a second grading.
 </p>
 
 <Figure num="3.7.9" title="The Khovanov cube" hint="Choose a diagram · switch between chain groups and homology">
@@ -618,7 +619,7 @@
 		<strong>Proteins.</strong> Some proteins fold into knots. In 2000 William Taylor found a deep figure-eight knot in a plant enzyme <Cite k="taylor2000" />.
 	</li>
 	<li>
-		<strong>Molecules.</strong> Chemists tie knots on purpose: a molecular trefoil in 1989 <Cite k="dietrich-buchecker-sauvage1989" />, made by Christiane Dietrich-Buchecker and Jean-Pierre Sauvage, who shared the 2016 Nobel Prize in Chemistry for molecular machines; and in 2017 a molecule knotted as \(8_{19}\), with eight crossings, braided from three strands <Cite k="danon2017" />.
+		<strong>Molecules.</strong> Chemists tie knots on purpose: a molecular trefoil in 1989 <Cite k="dietrich-buchecker-sauvage1989" />, made by Christiane Dietrich-Buchecker and Jean-Pierre Sauvage (Sauvage later shared the 2016 Nobel Prize in Chemistry, for molecular machines); and in 2017 a molecule knotted as \(8_{19}\), with eight crossings, braided from three strands <Cite k="danon2017" />.
 	</li>
 	<li>
 		<strong>Fluids.</strong> In 2013 Dustin Kleckner and William Irvine made knotted and linked vortex loops in water with 3D-printed hydrofoils and watched them move <Cite k="kleckner-irvine2013" />, close to what Kelvin had imagined.
