@@ -320,6 +320,14 @@ Use exactly these words, in chapters, figures and glossary alike:
 | knot, link, braid, strand, crossing | گره، پیوند، گیس، رشته، تقاطع |
 | linking number; knot complement | عدد پیوندی؛ متمم گره |
 | unknot, trefoil, figure-eight knot | گرهٔ بدیهی، گرهٔ سه‌پَر، گرهٔ هشت |
+| knot diagram; arc; undercrossing, over-strand | نمودار گره؛ کمان؛ زیرگذر، رشتهٔ رویی |
+| crossing number; crossing change; unknotting number | عدد تقاطع؛ تغییرِ تقاطع؛ عدد گره‌گشایی |
+| writhe; kink; alternating; chiral / amphichiral | پیچ‌وتاب؛ پیچ؛ متناوب؛ دست‌سان / نادست‌سان |
+| prime, torus, wild knot; split link; tangle | گرهٔ اول، چنبره‌ای، وحشی؛ پیوند گسسته؛ تنیده |
+| Kauffman bracket; state; smoothing; cube of resolutions | کروشهٔ کافمن؛ حالت؛ هموارسازی؛ مکعبِ هموارسازی‌ها |
+| skein relation; Seifert surface, matrix, circles | رابطهٔ کلافی؛ رویه، ماتریس، دایره‌های زایفرت |
+| closure (of a braid); pure braid; Markov moves | بستار؛ گیس محض؛ حرکت‌های مارکوف |
+| bigraded; graded Euler characteristic; categorification | دومدرج؛ مشخصهٔ اویلرِ مدرج؛ رسته‌ای‌سازی |
 | Seifert surface; mirror image; colouring | رویهٔ زایفرت؛ تصویر آینه‌ای؛ رنگ‌آمیزی |
 | **Persistence** | |
 | persistent homology; persistence | همولوژی پایا؛ پایایی |
@@ -393,7 +401,7 @@ Book and article titles in citations stay in English, in `dir="ltr"` elements.
   `<SvgTeX>`. Typed formulas inside a Persian string go through `isolateMath()`.
 - Words inside a formula, `\text{…}`, run from right to left as one phrase. Write
   the mathematics that belongs to the phrase inside it, between dollar signs:
-  `\text{برای هر $k$.}`, with its full stop, not `\text{برای هر } k.` (there the
+  `\text{برای هر $k$.}`, with its full stop (under a brace write `$\scriptstyle k$`), not `\text{برای هر } k.` (there the
   k would stand on the wrong side). Leave a `\quad` before such a phrase. Only in
   set-builder notation, one left-to-right run, `n = 2k \text{ برای یک } k\in\Z` stays.
 - Never letterspace or slant Persian; `app.css` switches both off. Numbered
