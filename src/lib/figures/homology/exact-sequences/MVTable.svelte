@@ -5,7 +5,7 @@
 		/** reveal the value? (otherwise a question mark is shown) */
 		shown: boolean;
 		/** emphasise this cell */
-		hl?: 'gold' | 'teal' | 'rose' | 'violet' | 'green';
+		hl?: 'gold' | 'blue' | 'violet' | 'green';
 	}
 	export interface MVRow {
 		n: number;
@@ -18,6 +18,7 @@
 	// read left to right, then down to the next row (the connecting map ∂).
 	// Column headers are shown once; each cell holds just the group.
 	import { tex as render } from '$lib/katex/render';
+	import { t } from '$lib/i18n';
 
 	let {
 		rows,
@@ -35,7 +36,7 @@
 	} = $props();
 </script>
 
-<div class="mvt ui" role="table" aria-label="Mayer–Vietoris sequence">
+<div class="mvt ui" role="table" aria-label={t('Mayer–Vietoris sequence', 'دنبالهٔ مایر–ویتوریس')}>
 	<div class="row head" role="row">
 		<span class="deg" role="columnheader"></span>
 		{#each heads as h, j (j)}
@@ -67,6 +68,7 @@
 
 <style>
 	.mvt {
+		direction: ltr; /* an exact sequence runs from left to right in both languages */
 		display: flex;
 		flex-direction: column;
 		padding: 0.6rem 0.9rem 0.8rem;
@@ -121,13 +123,9 @@
 		background: rgba(216, 178, 110, 0.12);
 		color: var(--gold-bright);
 	}
-	.cell.teal {
-		border-color: rgba(95, 214, 207, 0.7);
-		background: rgba(95, 214, 207, 0.1);
-	}
-	.cell.rose {
-		border-color: rgba(242, 141, 182, 0.7);
-		background: rgba(242, 141, 182, 0.1);
+	.cell.blue {
+		border-color: rgba(116, 169, 255, 0.7);
+		background: rgba(116, 169, 255, 0.1);
 	}
 	.cell.violet {
 		border-color: rgba(164, 147, 255, 0.7);

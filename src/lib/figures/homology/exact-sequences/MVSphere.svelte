@@ -9,8 +9,8 @@
 	import { tex } from '$lib/katex/render';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
-	import TeX from '$lib/components/prose/TeX.svelte';
 	import MVTable, { type MVRow } from './MVTable.svelte';
+	import { isFa, t } from '$lib/i18n';
 	import { fitCamera, isNarrow } from '../invariance/three-fit';
 	import type * as THREE_NS from 'three';
 
@@ -21,23 +21,23 @@
 	});
 	let api: { setStep(s: number): void } | null = null;
 
-	const labels = ['The sphere', 'U: the northern cap', 'V: the southern cap', 'U ∩ V: a band', 'What we know', 'Exactness gives H₂', 'And H₁'];
-	const notes = [
-		String.raw`X = S^2,\ \text{cut into two overlapping caps.}`,
-		String.raw`U \text{ is a disk, so contractible: } H_0(U) = \mathbb Z,\ \text{all else } 0.`,
-		String.raw`V \text{ is a disk too: } H_0(V)=\mathbb Z,\ \text{all else } 0.`,
-		String.raw`U\cap V \text{ is an annulus} \simeq S^1:\ H_0 = H_1 = \mathbb Z.`,
-		String.raw`\text{Fill in everything except } H_*(S^2).`,
-		String.raw`0 \to H_2(S^2) \xrightarrow{\ \partial\ } H_1(U\cap V)\cong\mathbb Z \to 0:\ \ H_2(S^2)\cong\mathbb Z.`,
-		String.raw`0 \to H_1(S^2) \xrightarrow{\ \partial\ } H_0(U\cap V) \xrightarrow{\ \Phi\ } \mathbb Z^2 \text{ with } \Phi \text{ injective: } H_1(S^2) = 0.`
-	];
+	const labels = $derived([
+		t('The sphere', 'کره'),
+		t('U: the northern cap', '\u2066U\u2069: کلاهک شمالی'),
+		t('V: the southern cap', '\u2066V\u2069: کلاهک جنوبی'),
+		t('U ∩ V: a band', '\u2066U ∩ V\u2069: یک نوار'),
+		t('The sphere is connected', 'کره همبند است'),
+		t('Exactness gives H₂', 'دقیق بودن \u2066H₂\u2069 را می‌دهد'),
+		t('And H₁', 'و \u2066H₁\u2069')
+	]);
 
+	// while only U is known, its group stands next to a question mark for V
 	const rows = $derived<MVRow[]>([
 		{
 			n: 2,
 			cells: [
-				{ tex: '0', shown: step >= 4 },
-				{ tex: '0', shown: step >= 4 },
+				{ tex: '0', shown: step >= 3 },
+				{ tex: step === 1 ? '0\\oplus {?}' : '0', shown: step >= 1 },
 				{ tex: '\\mathbb Z', shown: step >= 5, hl: step === 5 ? 'gold' : undefined }
 			]
 		},
@@ -45,25 +45,30 @@
 			n: 1,
 			cells: [
 				{ tex: '\\mathbb Z', shown: step >= 3, hl: step === 3 || step === 5 ? 'gold' : undefined },
-				{ tex: '0', shown: step >= 4 },
+				{ tex: step === 1 ? '0\\oplus {?}' : '0', shown: step >= 1 },
 				{ tex: '0', shown: step >= 6, hl: step === 6 ? 'green' : undefined }
 			]
 		},
 		{
 			n: 0,
 			cells: [
-				{ tex: '\\mathbb Z', shown: step >= 3, hl: step === 6 ? 'teal' : undefined },
-				{ tex: '\\mathbb Z^2', shown: step >= 1, hl: step === 1 || step === 2 ? 'violet' : undefined },
-				{ tex: '\\mathbb Z', shown: step >= 4 }
+				{ tex: '\\mathbb Z', shown: step >= 3, hl: step === 3 || step === 6 ? 'gold' : undefined },
+				{ tex: step === 1 ? '\\mathbb Z\\oplus {?}' : '\\mathbb Z^2', shown: step >= 1, hl: step === 1 ? 'blue' : step === 2 ? 'violet' : step === 6 ? 'gold' : undefined },
+				{ tex: '\\mathbb Z', shown: step >= 4, hl: step === 4 ? 'green' : undefined }
 			]
 		}
 	]);
 
-	const RS = 1.35;
+	const RS = 1.2;
+	// the caps end at these colatitudes (as fractions of π); between them lies the overlap
+	const LO = 0.42;
+	const HI = 0.58;
+	/** how far a cap moves so that it clears the band */
+	const APART = 2 * RS * Math.cos(LO * Math.PI) + 0.12;
 	function setup(ctx: SceneContext) {
 		const { scene, THREE, invalidate, label, onFrame, reducedMotion } = ctx;
 		const unfit = fitCamera(ctx, 1.4);
-		const cap = (v0: number, v1: number, r: number) => (u: number, v: number, t: THREE_NS.Vector3) => sphere(r)(u, v0 + (v1 - v0) * v, t);
+		const cap = (v0: number, v1: number, r: number) => (u: number, v: number, out: THREE_NS.Vector3) => sphere(r)(u, v0 + (v1 - v0) * v, out);
 		const mk = (fn: ReturnType<typeof cap>, tint: string, nv: number) => {
 			const g = new THREE.Group();
 			const geo = surfaceGeometry(fn, 96, nv);
@@ -74,20 +79,28 @@
 			g.add(back, front);
 			return { g, mats: [back.material as THREE_NS.ShaderMaterial, front.material as THREE_NS.ShaderMaterial] };
 		};
-		const U = mk(cap(0, 0.62, RS), 'blue', 40);
-		const V = mk(cap(0.38, 1, RS * 1.004), 'violet', 40);
-		const B = mk(cap(0.38, 0.62, RS * 1.01), 'gold', 16);
+		const U = mk(cap(0, HI, RS), 'blue', 40);
+		const V = mk(cap(LO, 1, RS * 1.004), 'violet', 40);
+		const B = mk(cap(LO, HI, RS * 1.01), 'gold', 12);
 		scene.add(U.g, V.g, B.g);
 		const eq = glowTube(new SurfaceCurve(sphere(RS * 1.012), (q) => [q, 0.5], 0), { color: 'gold', closed: true, radius: 0.022 });
 		scene.add(eq);
-		const lU = label([1.25, 1.35, 0.4], tex('U'), { className: 'blue' });
-		const lV = label([1.25, -1.35, 0.4], tex('V'), { className: 'violet' });
-		const lB = label([1.95, 0, 0.3], tex('U\\cap V'), { className: 'gold' });
-		const lD = label([-1.2, 0.2, 1.3], tex('\\partial u = \\text{equator}'), { className: 'gold small' });
+		const lU = label([1.25, 0, 0.4], tex('U'), { className: 'blue' });
+		const lV = label([1.25, 0, 0.4], tex('V'), { className: 'violet' });
+		const lB = label([1.8, 0, 0.3], tex('U\\cap V'), { className: 'gold' });
+		const lD = label([-1.75, 0.1, 0.9], `${tex('\\partial u')} = ${t('equator', 'استوا')}`, { className: 'gold small' });
 
-		// animated state
-		let explode = 0;
-		let target = { explode: 0, u: 0.5, v: 0.5, b: 0.35, eq: 0 };
+		// Animated state: how far apart, and how strongly U, V, the band and the equator show
+		const T = [
+			{ apart: 0, u: 0.42, v: 0.42, b: 0.0, eq: 0 },
+			{ apart: 1, u: 0.62, v: 0.12, b: 0.0, eq: 0 },
+			{ apart: 1, u: 0.2, v: 0.62, b: 0.0, eq: 0 },
+			{ apart: 1, u: 0.12, v: 0.12, b: 0.75, eq: 1 },
+			{ apart: 0, u: 0.42, v: 0.42, b: 0.0, eq: 0 },
+			{ apart: 0, u: 0.7, v: 0.12, b: 0.0, eq: 1 },
+			{ apart: 0, u: 0.4, v: 0.4, b: 0.3, eq: 0.5 }
+		];
+		let target = T[0];
 		const cur = { ...target };
 		const setOpacity = (o: { mats: THREE_NS.ShaderMaterial[] }, a: number, tint: number) => {
 			for (const m of o.mats) {
@@ -96,20 +109,11 @@
 			}
 		};
 		function setStep(s: number) {
-			const T = [
-				{ explode: 0, u: 0.42, v: 0.42, b: 0.0, eq: 0 },
-				{ explode: 0.55, u: 0.62, v: 0.12, b: 0.0, eq: 0 },
-				{ explode: 0.55, u: 0.14, v: 0.62, b: 0.0, eq: 0 },
-				{ explode: 0.55, u: 0.14, v: 0.14, b: 0.75, eq: 1 },
-				{ explode: 0.55, u: 0.42, v: 0.42, b: 0.6, eq: 1 },
-				{ explode: 0, u: 0.7, v: 0.12, b: 0.0, eq: 1 },
-				{ explode: 0, u: 0.4, v: 0.4, b: 0.3, eq: 0.5 }
-			];
-			target = T[s] ?? T[0];
+			target = T[s];
 			if (reducedMotion) Object.assign(cur, target);
-			lU.show(s >= 1 && s !== 3);
-			lV.show(s >= 2 && s !== 5 && s !== 3);
-			lB.show(s >= 3 && s <= 4);
+			lU.show(s === 1 || s === 2 || s === 5);
+			lV.show(s === 2);
+			lB.show(s === 3);
 			lD.show(s === 5);
 			invalidate();
 		}
@@ -118,14 +122,11 @@
 
 		const stop = onFrame((_t, dt) => {
 			const k = 1 - Math.exp(-dt * 5);
-			cur.explode += (target.explode - cur.explode) * k;
-			cur.u += (target.u - cur.u) * k;
-			cur.v += (target.v - cur.v) * k;
-			cur.b += (target.b - cur.b) * k;
-			cur.eq += (target.eq - cur.eq) * k;
-			explode = cur.explode;
-			U.g.position.y = explode;
-			V.g.position.y = -explode;
+			for (const key of ['apart', 'u', 'v', 'b', 'eq'] as const) cur[key] += (target[key] - cur[key]) * k;
+			U.g.position.y = APART * cur.apart;
+			V.g.position.y = -APART * cur.apart;
+			lU.position.y = 0.95 + APART * cur.apart;
+			lV.position.y = -0.95 - APART * cur.apart;
 			setOpacity(U, 0.12 + 0.6 * cur.u, 0.25 + 0.55 * cur.u);
 			setOpacity(V, 0.12 + 0.6 * cur.v, 0.25 + 0.55 * cur.v);
 			setOpacity(B, 0.05 + 0.75 * cur.b, 0.3 + 0.6 * cur.b);
@@ -152,33 +153,58 @@
 	});
 </script>
 
-<div class="mvs">
-	<div class="grid">
-		<div class="scene">
-			<Scene3D
-				{setup}
-				height={narrow ? 320 : 400}
-				animate
-				controls={{ autoRotate: false }}
-				camera={{ position: [0, 1.3, 5.5], target: [0, 0, 0] }}
-				label="A sphere split into a northern cap U, a southern cap V and their overlap, a band around the equator"
-			/>
-		</div>
-	</div>
-	<MVTable {rows} heads={['H_n(U\\cap V)', 'H_n(U)\\oplus H_n(V)', 'H_n(S^2)']} hlConnect={step === 5 ? 2 : step === 6 ? 1 : null} />
-	<div class="note"><TeX tex={notes[step]} /></div>
-	<Controls>
-		<StepControls bind:step count={labels.length} {labels} interval={2800} />
-	</Controls>
+<Scene3D
+	{setup}
+	height={narrow ? 320 : 400}
+	animate
+	controls={{ autoRotate: false }}
+	camera={{ position: [0, 1.4, 6], target: [0, 0, 0] }}
+	label={t('A sphere split into a northern cap U, a southern cap V and their overlap, a band around the equator', 'کره‌ای که به کلاهک شمالی U، کلاهک جنوبی V و اشتراکشان، نواری دور استوا، تقسیم شده است')}
+/>
+<MVTable {rows} heads={['H_n(U\\cap V)', 'H_n(U)\\oplus H_n(V)', 'H_n(S^2)']} hlConnect={step === 5 ? 2 : step === 6 ? 1 : null} />
+<div class="note">
+	{#if isFa()}
+		{#if step === 0}
+			\(X = S^2\) را به دو کلاهک می‌بریم که روی هم می‌افتند.
+		{:else if step === 1}
+			\(U\) قرص است، پس انقباض‌پذیر است: \(H_0(U) \cong \Z\) و بقیه صفرند.
+		{:else if step === 2}
+			\(V\) هم قرص است: \(H_0(V) \cong \Z\) و بقیه صفرند.
+		{:else if step === 3}
+			\(U \cap V\) تاج دایره است و \(\simeq S^1\)، پس \(H_0 \cong H_1 \cong \Z\).
+		{:else if step === 4}
+			کره همبند مسیری است، پس \(H_0(S^2) \cong \Z\). فقط \(H_2(S^2)\) و \(H_1(S^2)\) نامعلوم مانده‌اند.
+		{:else if step === 5}
+			\(0 \to H_2(S^2) \xrightarrow{\ \partial\ } H_1(U\cap V) \to 0\) دقیق است، پس \(H_2(S^2) \cong \Z\).
+		{:else}
+			\(0 \to H_1(S^2) \xrightarrow{\ \partial\ } H_0(U\cap V) \xrightarrow{\ \Phi\ } \Z^2\) دقیق و \(\Phi\) یک‌به‌یک است، پس \(H_1(S^2) = 0\).
+		{/if}
+	{:else if step === 0}
+		\(X = S^2\), cut into two overlapping caps.
+	{:else if step === 1}
+		\(U\) is a disk, so it is contractible: \(H_0(U) \cong \Z\), and the rest is \(0\).
+	{:else if step === 2}
+		\(V\) is a disk too: \(H_0(V) \cong \Z\), and the rest is \(0\).
+	{:else if step === 3}
+		\(U \cap V\) is an annulus \(\simeq S^1\), so \(H_0 \cong H_1 \cong \Z\).
+	{:else if step === 4}
+		The sphere is path-connected, so \(H_0(S^2) \cong \Z\). Only \(H_2(S^2)\) and \(H_1(S^2)\) are still unknown.
+	{:else if step === 5}
+		\(0 \to H_2(S^2) \xrightarrow{\ \partial\ } H_1(U\cap V) \to 0\) is exact, so \(H_2(S^2) \cong \Z\).
+	{:else}
+		\(0 \to H_1(S^2) \xrightarrow{\ \partial\ } H_0(U\cap V) \xrightarrow{\ \Phi\ } \Z^2\) is exact and \(\Phi\) is injective, so \(H_1(S^2) = 0\).
+	{/if}
 </div>
+<Controls>
+	<StepControls bind:step count={labels.length} {labels} interval={3400} />
+</Controls>
 
 <style>
 	.note {
 		text-align: center;
 		padding: 0 1rem 0.7rem;
-		min-height: 2.2rem;
+		min-height: 3.6rem;
 		font-size: 0.98rem;
 		color: var(--ink-bright);
-		overflow-x: auto;
 	}
 </style>
