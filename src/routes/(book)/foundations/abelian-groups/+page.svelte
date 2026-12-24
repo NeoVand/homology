@@ -489,8 +489,12 @@
 		0\), that is, <span class="nw">\(\varphi(a) = \varphi(a')\).</span>
 	</p>
 	<p>
-		<em>A homomorphism.</em> \(\bar\varphi\big((a + K) + (b + K)\big) = \bar\varphi\big((a + b) + K\big) = \varphi(a +
-		b) = \varphi(a) + \varphi(b) = \bar\varphi(a + K) + \bar\varphi(b + K)\).
+		<em>A homomorphism.</em> \[ \begin{aligned}
+			&\bar\varphi\big((a + K) + (b + K)\big) \\
+			&\qquad = \bar\varphi\big((a + b) + K\big) = \varphi(a + b) \\
+			&\qquad = \varphi(a) + \varphi(b) \\
+			&\qquad = \bar\varphi(a + K) + \bar\varphi(b + K) .
+		\end{aligned} \]
 	</p>
 	<p>
 		<em>Injective.</em> By the theorem of <Ref to="foundations/groups" hash="injective" />, it is enough to show that the
@@ -1216,8 +1220,14 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			By the rule for homomorphisms on a basis, \(\partial(a + b - c) = (v_1 - v_0) + (v_2 - v_1) - (v_2 - v_0) = 0\),
-			and \(\partial(a + b) = (v_1 - v_0) + (v_2 - v_1) = v_2 - v_0\). The walk \(a + b - c\) goes once around the
+			By the rule for homomorphisms on a basis,
+			\[ \begin{aligned}
+				\partial(a + b - c) &= (v_1 - v_0) + (v_2 - v_1) \\
+				&\phantom{{}={}} {} - (v_2 - v_0) = 0, \\
+				\partial(a + b) &= (v_1 - v_0) + (v_2 - v_1) \\
+				&= v_2 - v_0 .
+			\end{aligned} \]
+			The walk \(a + b - c\) goes once around the
 			triangle and has no end and no start: its “boundary” is zero, so it lies in the kernel of <span class="nw">\(\partial\).</span> The walk
 			\(a + b\) starts at \(v_0\) and ends at <span class="nw">\(v_2\),</span> and its boundary records exactly that. This \(\partial\) is the
 			boundary map of <Ref to="homology/chains" />, and its kernel will be called the cycles.
