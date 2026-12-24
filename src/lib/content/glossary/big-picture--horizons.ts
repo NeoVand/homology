@@ -6,7 +6,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'hodge-laplacian',
 		term: 'Hodge Laplacian',
-		def: 'On differential forms, \\(\\Delta = dd^* + d^*d\\); on the edges of a simplicial complex, \\(L_1 = \\delta_0\\delta_0^{\\mathsf T} + \\delta_1^{\\mathsf T}\\delta_1\\). Its kernel is the space of harmonic forms or flows, one dimension for each independent cohomology class.',
+		def: 'On the differential forms of a closed Riemannian manifold, \\(\\Delta = dd^* + d^*d\\); on the edges of a simplicial complex, \\(L_1 = \\delta_0\\delta_0^{\\mathsf T} + \\delta_1^{\\mathsf T}\\delta_1\\). Its kernel is the space of harmonic forms or flows, one dimension for each independent cohomology class.',
 		chapter,
 		anchor: 'def-hodge-laplacian',
 		see: ['harmonic-form', 'hodge-decomposition', 'hodge-theorem']

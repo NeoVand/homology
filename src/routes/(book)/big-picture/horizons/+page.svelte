@@ -274,7 +274,7 @@
 	cohomology by hand, and the last two chapters showed you the machine they run on. Now we look outward, at a few of the places that
 	machine has been taken. In one, a sports league has results that look fine for every team against its neighbours, and yet no
 	ranking fits them; the obstruction is a cohomology class. In another, the 3-sphere turns out to be made entirely of circles, every
-	two of them linked once — a fact that homology cannot see at all.
+	two of them linked once, and the map that shrinks each circle to a point is one that homology cannot see at all.
 </p>
 
 <p>
@@ -746,8 +746,8 @@
 		form, says
 		\[ \dim H^0(L) - \dim H^1(L) = d + 1 - g . \]
 		The left side counts global solutions and the obstructions to finding more; the right side contains the genus, a purely topological
-		number. Since \(\dim H^1(L)\) is never negative, counting holes guarantees functions: at least \(d+1-g\) independent ones with the
-		prescribed poles.
+		number. Since \(\dim H^1(L)\) is never negative, counting holes guarantees functions: at least \(d+1-g\) independent ones, with
+		poles only where they are allowed.
 	</p>
 </Example>
 
