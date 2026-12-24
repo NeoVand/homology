@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Points push forward along a map; measurements pull back.
 	// The reflex behind subscripts (homology, f_*) and superscripts (cohomology, f^*).
+	// The map f itself never changes: only what is carried along it does.
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -15,126 +16,145 @@
 	let mode = $state<Mode>('push');
 	let width = $state(720);
 	const narrow = $derived(width < 560);
-	const p = new Tween(1, { duration: 1400, easing: cubicInOut });
+	const p = new Tween(1, { duration: 1500, easing: cubicInOut });
 
-	// positions in the wide layout
-	const cX: Pt = [150, 132];
-	const cY: Pt = [450, 132];
-	// six points of X, ordered from top to bottom, and five of Y: the map keeps
-	// that order (so no arrows cross) and sends the middle two points of X to
-	// the same point of Y
-	const xs: Pt[] = [
-		[118, 80],
-		[180, 96],
-		[126, 124],
-		[184, 150],
-		[120, 176],
-		[176, 196]
-	];
-	const ys: Pt[] = [
-		[430, 84],
-		[480, 108],
-		[440, 146],
-		[478, 172],
-		[432, 196]
-	];
+	// Six points of X and five of Y. The map keeps their order (so no arrows
+	// cross) and sends two neighbours in X to the same point of Y. On a phone
+	// the two sets lie one above the other and the order runs left to right.
 	const f = [0, 1, 2, 2, 3, 4];
+	/** the measurement g: a temperature at each point of Y */
+	const g = [31, 24, 18, 11, 4];
+	const wide = {
+		box: '0 0 620 322',
+		cX: [150, 134] as Pt,
+		cY: [470, 134] as Pt,
+		rx: 112,
+		ry: 112,
+		X: [[116, 54], [186, 78], [118, 108], [190, 142], [116, 170], [180, 206]] as Pt[],
+		Y: [[446, 58], [504, 92], [448, 126], [506, 164], [452, 204]] as Pt[]
+	};
+	const tall = {
+		box: '0 0 360 440',
+		cX: [180, 96] as Pt,
+		cY: [180, 336] as Pt,
+		rx: 146,
+		ry: 68,
+		X: [[66, 90], [108, 124], [152, 72], [200, 118], [246, 74], [292, 106]] as Pt[],
+		Y: [[72, 326], [124, 362], [176, 310], [234, 360], [288, 328]] as Pt[]
+	};
+	const L = $derived(narrow ? tall : wide);
 
-	const nX: Pt = [180, 104];
-	const nY: Pt = [180, 340];
-	const place = (q: Pt, from: Pt, to: Pt): Pt => [q[0] - from[0] + to[0], q[1] - from[1] + to[1]];
-	const X = $derived(narrow ? xs.map((q) => place(q, cX, nX)) : xs);
-	const Y = $derived(narrow ? ys.map((q) => place(q, cY, nY)) : ys);
-	const CX = $derived(narrow ? nX : cX);
-	const CY = $derived(narrow ? nY : cY);
-
-	// a "temperature" on Y: gold at the top, violet at the bottom
-	function temp(q: Pt): string {
-		const t = Math.min(1, Math.max(0, (q[1] - (CY[1] - 80)) / 160));
-		const a = [242, 208, 143];
-		const b = [164, 147, 255];
-		const c = a.map((v, i) => Math.round(v + (b[i] - v) * t));
-		return `rgb(${c[0]},${c[1]},${c[2]})`;
+	function mix(u: number): string {
+		const stops = [
+			[242, 208, 143],
+			[95, 214, 207],
+			[164, 147, 255]
+		];
+		const k = u < 0.5 ? 0 : 1;
+		const s = u * 2 - k;
+		return `rgb(${stops[k].map((v, i) => Math.round(v + (stops[k + 1][i] - v) * s)).join(',')})`;
 	}
+	const temp = (j: number) => mix(j / (g.length - 1));
 
 	function run(m: Mode) {
 		mode = m;
 		p.set(0, { duration: 0 });
-		p.set(1, { duration: prefersReducedMotion.current ? 0 : 1400 });
+		p.set(1, { duration: prefersReducedMotion.current ? 0 : 1500 });
 	}
-	const lerp = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-	function curve(a: Pt, b: Pt) {
+	/** control points of the arrow from a to b */
+	function bezier(a: Pt, b: Pt): [Pt, Pt, Pt, Pt] {
 		if (narrow) {
-			const my = (a[1] + b[1]) / 2;
-			return `M ${a[0]} ${a[1]} C ${a[0]} ${my}, ${b[0]} ${my}, ${b[0]} ${b[1]}`;
+			const m = (a[1] + b[1]) / 2;
+			return [a, [a[0], m], [b[0], m], b];
 		}
-		const mx = (a[0] + b[0]) / 2;
-		return `M ${a[0]} ${a[1]} C ${mx} ${a[1]}, ${mx} ${b[1]}, ${b[0]} ${b[1]}`;
+		const m = (a[0] + b[0]) / 2;
+		return [a, [m, a[1]], [m, b[1]], b];
 	}
-	function shorten(a: Pt, b: Pt, d: number): Pt {
-		const dx = b[0] - a[0];
-		const dy = b[1] - a[1];
-		const l = Math.hypot(dx, dy) || 1;
-		return [b[0] - (dx / l) * d, b[1] - (dy / l) * d];
+	function along(a: Pt, b: Pt, s: number): Pt {
+		const [q0, q1, q2, q3] = bezier(a, b);
+		const r = 1 - s;
+		const at = (i: 0 | 1) => r * r * r * q0[i] + 3 * r * r * s * q1[i] + 3 * r * s * s * q2[i] + s * s * s * q3[i];
+		return [at(0), at(1)];
+	}
+	/** the arrow, from the edge of one disc to just short of the other */
+	function curve(from: Pt, b: Pt, gap: number) {
+		const a: Pt = narrow ? [from[0], from[1] + gap - 3] : [from[0] + gap - 3, from[1]];
+		const end: Pt = narrow ? [b[0], b[1] - gap] : [b[0] - gap, b[1]];
+		const q = bezier(a, end);
+		return `M ${q[0].join(' ')} C ${q[1].join(' ')}, ${q[2].join(' ')}, ${q[3].join(' ')}`;
 	}
 
 	const text = $derived(
 		mode === 'push'
-			? String.raw`**Points push forward.** A point \(x\) of \(X\) goes to the point \(f(x)\) of \(Y\), along the arrow. Two points may land together; information can be lost. Homology works this way: a map \(f\colon X\to Y\) gives \(f_*\colon H_n(X)\to H_n(Y)\), in the same direction — with a subscript.`
-			: String.raw`**Measurements pull back.** A temperature \(g\) on \(Y\) gives a temperature on \(X\): just read \(g\) where each point lands, \(g\circ f\). Points travel forward, but the measurement travels backward, from \(Y\) to \(X\). Cohomology works this way: \(f^*\colon H^n(Y)\to H^n(X)\), against the arrow — with a superscript.`
+			? String.raw`**Points push forward.** A point \(x\) of \(X\) goes to the point \(f(x)\) of \(Y\), along the arrow. Two points may land together, so information can be lost. Homology works this way: a map \(f\colon X\to Y\) gives \(f_*\colon H_n(X)\to H_n(Y)\), in the same direction, with a subscript.`
+			: String.raw`**Measurements pull back.** A temperature \(g\) on \(Y\) gives a temperature on \(X\): at each point, read \(g\) where that point lands. This is \(g\circ f\). The map still goes from \(X\) to \(Y\), but the measurement has travelled from \(Y\) to \(X\). Cohomology works this way: \(f^*\colon H^n(Y)\to H^n(X)\), against the arrow, with a superscript.`
 	);
 </script>
 
 <div class="pp" bind:clientWidth={width}>
-	<Svg viewBox={narrow ? '0 0 360 450' : '0 0 600 270'} maxHeight={narrow ? 560 : 330} label="Two sets X and Y with a map f between them; points move forward, a colouring moves backward">
+	<Svg viewBox={L.box} maxHeight={narrow ? 560 : 380} label="Two sets X and Y with a map f between them; points move forward along f, a temperature on Y moves backward to X">
 		<defs>
-			<linearGradient id="pp-temp" x1="0" y1="0" x2="0" y2="1">
-				<stop offset="0" stop-color="#f2d08f" stop-opacity="0.55" />
-				<stop offset="1" stop-color="#a493ff" stop-opacity="0.55" />
+			<linearGradient id="pp-temp" x1="0" y1="0" x2={narrow ? 1 : 0} y2={narrow ? 0 : 1}>
+				<stop offset="0.08" stop-color="#f2d08f" stop-opacity="0.4" />
+				<stop offset="0.5" stop-color="#5fd6cf" stop-opacity="0.32" />
+				<stop offset="0.92" stop-color="#a493ff" stop-opacity="0.45" />
 			</linearGradient>
 		</defs>
-		<!-- blobs -->
-		<ellipse cx={CX[0]} cy={CX[1]} rx="92" ry="84" class="blob" />
-		<ellipse cx={CY[0]} cy={CY[1]} rx="92" ry="84" class="blob" class:temp={mode === 'pull'} />
-		<SvgTeX x={CX[0] + (narrow ? -112 : -70)} y={CX[1] + (narrow ? 0 : -96)} tex="X" size={22} color="var(--ink-bright)" w={30} h={30} />
-		<SvgTeX x={CY[0] + (narrow ? -112 : 70)} y={CY[1] + (narrow ? 0 : -96)} tex="Y" size={22} color="var(--ink-bright)" w={30} h={30} />
-		{#if mode === 'pull'}
-			<SvgTeX x={CY[0] + (narrow ? 110 : 0)} y={CY[1] + (narrow ? 0 : 104)} tex={String.raw`g\colon Y\to\R`} size={14} color="var(--ink-dim)" w={100} h={24} />
-		{/if}
-
-		<!-- the big arrow f -->
+		<ellipse cx={L.cX[0]} cy={L.cX[1]} rx={L.rx} ry={L.ry} class="blob" />
+		<ellipse cx={L.cY[0]} cy={L.cY[1]} rx={L.rx} ry={L.ry} class="blob" class:temp={mode === 'pull'} />
 		{#if narrow}
-			<path d={mode === 'push' ? `M 300 ${CX[1] + 40} V ${CY[1] - 40}` : `M 300 ${CY[1] - 40} V ${CX[1] + 40}`} class="big" class:back={mode === 'pull'} marker-end="url(#arrow-{mode === 'push' ? 'blue' : 'rose'})" />
-			<SvgTeX x={318} y={(CX[1] + CY[1]) / 2} tex={mode === 'push' ? 'f' : 'g\\circ f'} size={18} color={mode === 'push' ? 'var(--blue)' : 'var(--rose)'} w={60} h={30} anchor="start" />
+			<SvgTeX x={24} y={34} tex="X" size={24} color="var(--ink-bright)" w={34} h={30} />
+			<SvgTeX x={24} y={404} tex="Y" size={24} color="var(--ink-bright)" w={34} h={30} />
 		{:else}
-			<path d={mode === 'push' ? `M ${CX[0] + 110} 250 H ${CY[0] - 110}` : `M ${CY[0] - 110} 250 H ${CX[0] + 110}`} class="big" class:back={mode === 'pull'} marker-end="url(#arrow-{mode === 'push' ? 'blue' : 'rose'})" />
-			<SvgTeX x={300} y={232} tex={mode === 'push' ? 'f\\colon X\\to Y' : 'g\\ \\mapsto\\ g\\circ f'} size={15} color={mode === 'push' ? 'var(--blue)' : 'var(--rose)'} w={160} h={26} />
+			<SvgTeX x={42} y={34} tex="X" size={24} color="var(--ink-bright)" w={34} h={30} />
+			<SvgTeX x={578} y={34} tex="Y" size={24} color="var(--ink-bright)" w={34} h={30} />
 		{/if}
 
-		<!-- arrows of f -->
-		{#each X as x, i (i)}
-			{@const y = Y[f[i]]}
-			<path d={curve(x, shorten(x, y, 9))} class="arr" class:dashed={mode === 'pull'} marker-end={mode === 'push' ? 'url(#arrow-blue)' : undefined} />
+		<!-- the map f, always pointing the same way -->
+		{#each L.X as x, i (i)}
+			<path d={curve(x, L.Y[f[i]], mode === 'pull' ? 18 : 11)} class="arr" class:dim={mode === 'pull'} marker-end="url(#arrow-blue)" />
 		{/each}
-
-		<!-- points of Y -->
-		{#each Y as y, j (j)}
-			<circle cx={y[0]} cy={y[1]} r="7" class="ypt" style={mode === 'pull' ? `fill:${temp(y)}` : ''} />
-		{/each}
-
-		<!-- points of X, travelling (push) or taking colour (pull) -->
-		{#each X as x, i (i)}
-			{@const y = Y[f[i]]}
-			{#if mode === 'push'}
-				{@const q = lerp(x, y, p.current)}
-				<circle cx={x[0]} cy={x[1]} r="7" class="xpt ghost" />
-				<circle cx={q[0]} cy={q[1]} r="7.5" class="xpt" />
+		{#if narrow}
+			<path d="M 344 152 V 268" class="big" marker-end="url(#arrow-blue)" />
+			<SvgTeX x={326} y={208} tex="f" size={20} color="var(--blue)" w={24} h={30} />
+		{:else}
+			<path d="M 214 268 H 402" class="big" marker-end="url(#arrow-blue)" />
+			<SvgTeX x={310} y={250} tex={'f\\colon X\\to Y'} size={16} color="var(--blue)" w={160} h={26} />
+		{/if}
+		{#if mode === 'pull'}
+			{#if narrow}
+				<path d="M 16 268 V 152" class="big back" marker-end="url(#arrow-rose)" />
+				<SvgTeX x={24} y={208} tex={'g\\circ f'} size={16} color="var(--rose)" w={60} h={30} anchor="start" />
+				<SvgTeX x={180} y={422} tex={'g\\colon Y\\to\\R'} size={16} color="var(--ink-dim)" w={120} h={24} />
 			{:else}
-				<circle cx={x[0]} cy={x[1]} r="8" class="xpt pulled" style="fill:{temp(y)}; fill-opacity:{0.15 + 0.85 * p.current}" />
-				{#if p.current < 0.98}
-					{@const q = lerp(y, x, p.current)}
-					<circle cx={q[0]} cy={q[1]} r="4" class="drop" style="fill:{temp(y)}" />
-				{/if}
+				<path d="M 402 306 H 214" class="big back" marker-end="url(#arrow-rose)" />
+				<SvgTeX x={310} y={290} tex={'g\\ \\mapsto\\ g\\circ f'} size={16} color="var(--rose)" w={160} h={26} />
+				<SvgTeX x={470} y={268} tex={'g\\colon Y\\to\\R'} size={16} color="var(--ink-dim)" w={120} h={24} />
+			{/if}
+		{/if}
+
+		<!-- points of Y; in the second mode each shows its temperature -->
+		{#each L.Y as y, j (j)}
+			{#if mode === 'pull'}
+				<circle cx={y[0]} cy={y[1]} r="14" class="val" style="fill:{temp(j)}" />
+				<text x={y[0]} y={y[1] + 5} class="num">{g[j]}</text>
+			{:else}
+				<circle cx={y[0]} cy={y[1]} r="8" class="ypt" />
+			{/if}
+		{/each}
+
+		<!-- points of X, travelling forward, or receiving a temperature -->
+		{#each L.X as x, i (i)}
+			{@const y = L.Y[f[i]]}
+			{#if mode === 'push'}
+				{@const q = along(x, y, p.current)}
+				<circle cx={x[0]} cy={x[1]} r="8" class="xpt ghost" />
+				<circle cx={q[0]} cy={q[1]} r="8" class="xpt" />
+			{:else}
+				{@const q = along(x, y, 1 - p.current)}
+				<circle cx={x[0]} cy={x[1]} r="8" class="xpt ghost" />
+				<circle cx={q[0]} cy={q[1]} r="14" class="val" style="fill:{temp(f[i])}" />
+				<text x={q[0]} y={q[1] + 5} class="num">{g[f[i]]}</text>
 			{/if}
 		{/each}
 	</Svg>
@@ -161,7 +181,6 @@
 		fill: rgba(116, 169, 255, 0.06);
 		stroke: rgba(116, 169, 255, 0.35);
 		stroke-width: 1.3;
-		transition: fill 0.4s;
 	}
 	.blob.temp {
 		fill: url(#pp-temp);
@@ -176,18 +195,16 @@
 	}
 	.arr {
 		fill: none;
-		stroke: rgba(116, 169, 255, 0.55);
+		stroke: rgba(116, 169, 255, 0.6);
 		stroke-width: 1.4;
 	}
-	.arr.dashed {
-		stroke: rgba(242, 141, 182, 0.55);
-		stroke-dasharray: 4 4;
+	.arr.dim {
+		stroke: rgba(116, 169, 255, 0.4);
 	}
 	.ypt {
 		fill: rgba(20, 28, 52, 0.95);
 		stroke: rgba(200, 192, 170, 0.55);
 		stroke-width: 1.2;
-		transition: fill 0.4s;
 	}
 	.xpt {
 		fill: #f2d08f;
@@ -196,23 +213,27 @@
 		filter: drop-shadow(0 0 5px rgba(242, 208, 143, 0.8));
 	}
 	.xpt.ghost {
-		fill: none;
-		stroke: rgba(242, 208, 143, 0.35);
+		fill: rgba(9, 14, 27, 0.7);
+		stroke: rgba(242, 208, 143, 0.5);
 		stroke-dasharray: 2 2;
 		filter: none;
 	}
-	.xpt.pulled {
-		stroke: rgba(255, 255, 255, 0.7);
-		filter: none;
+	.val {
+		stroke: rgba(255, 255, 255, 0.85);
+		stroke-width: 1.2;
 	}
-	.drop {
-		opacity: 0.9;
+	.num {
+		font-family: var(--font-ui);
+		font-size: 13.5px !important;
+		font-weight: 650;
+		fill: #0b1122 !important;
+		text-anchor: middle;
 	}
 	.readout {
-		margin: 0.4rem 1.3rem 0.9rem !important;
+		margin: 0.6rem 1.3rem 0.9rem !important;
 		text-align: center;
 		font-size: 0.95rem;
 		color: var(--ink-dim);
-		min-height: 4.5em;
+		min-height: 6em;
 	}
 </style>
