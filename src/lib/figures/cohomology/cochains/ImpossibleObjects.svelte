@@ -3,6 +3,7 @@
 	// seen through an orthographic camera from the one "magic" direction in which
 	// their far end hides exactly in front of their near end. Turn them to find
 	// the cliff — the one place where the heights must jump.
+	import { num, t as say } from '$lib/i18n';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
@@ -10,7 +11,8 @@
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import type * as THREE_NS from 'three';
 	import { glowPoint } from '$lib/three/materials';
-	import { penroseStairs, penroseTribar, type Box, type V3 } from './impossible';
+	import { penroseStairs, penroseTribar, unionOutline, unionSkin, type Box, type V3 } from './impossible';
+	import { ltr } from './graph';
 
 	let which = $state<'stairs' | 'tribar'>('stairs');
 	let colour = $state(true);
@@ -28,10 +30,10 @@
 	let api = $state.raw<Api | null>(null);
 
 	const STAIRS = penroseStairs([4, 4, 4, 4], { ws: [1.25, 1.25, 0.55, 0.55], W: 1.3, k: 1.8, thickness: 1.3 });
-	const TRIBAR = penroseTribar(4.2, 1);
+	const TRIBAR = penroseTribar(4, 1);
 
 	function setup(ctx: SceneContext) {
-		const { THREE, scene, camera, controls, invalidate, onFrame } = ctx;
+		const { THREE, scene, camera, controls, invalidate, onFrame, beforeRender, label } = ctx;
 		// half-extents (in world units) the view must show, measured in the magic view
 		let need = { h: 6, w: 6 };
 		const cam = camera;
@@ -56,17 +58,19 @@
 		// face order of BoxGeometry: +x, −x, +y, −y, +z, −z
 		const shade = [0.74, 0.5, 1.0, 0.38, 0.56, 0.46];
 		const neutralStairs = new THREE.Color(0.86, 0.83, 0.78);
-		const tribarBase = new THREE.Color(0.72, 0.66, 1.0);
 
 		const edgeMat = new THREE.LineBasicMaterial({ color: 0x070b16, transparent: true, opacity: 0.9 });
 
-		function boxMesh(b: Box, base: THREE_NS.Color, tones?: THREE_NS.Color[]) {
+		function boxMesh(b: Box, base: THREE_NS.Color) {
 			const geo = new THREE.BoxGeometry(...b.size);
 			const mats = shade.map(
-				(f, i) =>
+				(f) =>
 					new THREE.MeshBasicMaterial({
-						color: tones ? tones[i].clone() : base.clone().multiplyScalar(f),
-						visible: !(b.openPlusX && i === 0)
+						color: base.clone().multiplyScalar(f),
+						// push the faces back a little, so that the outlines drawn on them stay whole
+						polygonOffset: true,
+						polygonOffsetFactor: 1,
+						polygonOffsetUnits: 2
 					})
 			);
 			const m = new THREE.Mesh(geo, mats);
@@ -121,12 +125,17 @@
 
 		// ── the tribar ──
 		const tribar = new THREE.Group();
-		const tc: V3 = [2.6, 2.6, 2.6];
-		for (const b of TRIBAR.boxes) {
-			// no outlines here: overlapping boxes would show their internal seams
-			const { mesh } = boxMesh(b, tribarBase, triTones);
-			tribar.add(mesh);
-		}
+		const tc: V3 = [2.5, 2.5, 2.5];
+		unionSkin(TRIBAR.boxes, 0.5, TRIBAR.seam[1]).forEach((skin, i) => {
+			const geo = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(skin, 3));
+			tribar.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: triTones[i], polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 })));
+		});
+		// one skin and one outline for the whole object; the two cut ends show only once it is turned
+		const lines = (segs: [V3, V3][]) =>
+			new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(segs.flat(2), 3)), edgeMat);
+		const outline = unionOutline(TRIBAR.boxes, 0.5, TRIBAR.seam);
+		const seamLines = lines(outline.seam);
+		tribar.add(lines(outline.edges), seamLines);
 		const inner = new THREE.Group();
 		inner.add(tribar);
 		tribar.position.set(-tc[0], -tc[1], -tc[2]);
@@ -157,7 +166,6 @@
 			const n = dir.clone().normalize();
 			const r = up.clone().cross(n).normalize();
 			const u = n.clone().cross(r);
-			const box = new THREE.Box3();
 			let r0 = Infinity;
 			let r1 = -Infinity;
 			let u0 = Infinity;
@@ -166,9 +174,9 @@
 			group.traverse((o) => {
 				const m = o as THREE_NS.Mesh;
 				if (!m.isMesh) return;
-				box.setFromObject(m);
-				for (let i = 0; i < 8; i++) {
-					v.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z);
+				const p = m.geometry.attributes.position;
+				for (let i = 0; i < p.count; i++) {
+					v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld);
 					r0 = Math.min(r0, v.dot(r));
 					r1 = Math.max(r1, v.dot(r));
 					u0 = Math.min(u0, v.dot(u));
@@ -248,6 +256,41 @@
 			stairs: measure(stairs, magicDir('stairs'), upOf('stairs')),
 			tribar: measure(inner, magicDir('tribar'), upOf('tribar'))
 		};
+
+		// ── the hidden gap: a dashed line from the end back to the start, along the line of sight ──
+		const gapMat = new THREE.MeshBasicMaterial({ color: 0xf28db6, transparent: true, opacity: 0, depthTest: false });
+		function gap(parent: THREE_NS.Object3D, a: V3, b: V3, every: number) {
+			const [A, B] = [new THREE.Vector3(...a), new THREE.Vector3(...b)];
+			const n = Math.max(3, Math.round(A.distanceTo(B) / every));
+			const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize());
+			const dash = new THREE.CylinderGeometry(0.055, 0.055, (A.distanceTo(B) / n) * 0.5, 8);
+			for (let i = 0; i < n; i++) {
+				const m = new THREE.Mesh(dash, gapMat);
+				m.position.lerpVectors(A, B, (i + 0.5) / n);
+				m.quaternion.copy(q);
+				m.renderOrder = 5;
+				parent.add(m);
+			}
+			return parent.localToWorld(A.lerp(B, 0.5));
+		}
+		stairs.updateMatrixWorld(true);
+		inner.updateMatrixWorld(true);
+		const x = (i: number): V3 => [STAIRS.steps[i].center[0], STAIRS.steps[i].top, STAIRS.steps[i].center[2]];
+		const TL = TRIBAR.shift[0];
+		const cliff = label(gap(stairs, x(STAIRS.N - 1), x(0), 0.42), `<span class="io-gap" dir="ltr">−${STAIRS.N - 1}</span>`);
+		const split = label(gap(tribar, [TRIBAR.seam[1], TL, TL], [TRIBAR.seam[0], 0, 0], 0.75), `<span class="io-gap">${say('gap', 'شکاف')}</span>`);
+		const look = new THREE.Vector3();
+		beforeRender(() => {
+			look.copy(cam.position).sub(target).normalize();
+			const off = Math.acos(Math.min(1, look.dot(magicDir(current))));
+			const seen = Math.max(0, Math.min(1, (off - 0.1) / 0.22));
+			gapMat.opacity = 0.95 * seen;
+			gapMat.visible = seen > 0;
+			seamLines.visible = off > 0.02;
+			cliff.show(current === 'stairs' && seen > 0.3);
+			split.show(current === 'tribar' && seen > 0.3);
+		});
+
 		function frameObject(w: 'stairs' | 'tribar') {
 			need = extents[w];
 			cam.updateProjectionMatrix();
@@ -279,8 +322,8 @@
 						s.theta += 0.95;
 						s.phi = Math.min(Math.PI / 2 - 0.12, s.phi + 0.32);
 					} else {
-						s.theta += 0.34;
-						s.phi -= 0.1;
+						s.theta += 0.5;
+						s.phi -= 0.16;
 					}
 					goTo(fromSph(s), 1.4);
 				} else goTo(m, 1.2);
@@ -326,63 +369,96 @@
 	height={460}
 	camera={{ position: [32, 40, 32], target: [0, 0, 0], fov: 30 }}
 	controls={{ zoom: false, pan: false }}
-	label="A Penrose staircase built as a real three-dimensional object, seen from the single direction in which it appears to climb forever; turning it reveals a hidden cliff. A second mode shows the Penrose tribar built the same way."
+	label={say(
+		'A Penrose staircase built as a real three-dimensional object, seen from the single direction in which it appears to climb forever; turning it reveals a hidden cliff. A second mode shows the Penrose tribar built the same way.',
+		'پلکان پنروز که به شکل جسمی سه‌بعدی و واقعی ساخته شده و از تنها جهتی دیده می‌شود که انگار تا ابد بالا می‌رود؛ وقتی بچرخد پرتگاهِ پنهانش پیدا می‌شود. حالت دوم سه‌تیرِ پنروز را نشان می‌دهد که به همین شیوه ساخته شده است.'
+	)}
 >
-	<div class="hud ui">
-		{#if which === 'stairs'}
-			<div class="big nums">↑ {climbed}</div>
-			<div class="small">steps climbed — every step is +1</div>
-			<div class="small">one lap = {STAIRS.N} steps, loop sum = +{STAIRS.N}</div>
-		{:else}
-			<div class="small strong">Three right-angled corners.</div>
-			<div class="small">Each is a perfectly good joint;</div>
-			<div class="small">together they are impossible.</div>
-		{/if}
-	</div>
+	{#if which === 'stairs'}
+		<div class="hud ui">
+			<span class="big nums" dir="ltr">↑ {num(climbed)}</span>
+			<span class="small">{say('steps climbed', 'پله بالا رفته')}</span>
+		</div>
+	{/if}
 </Scene3D>
 <Controls>
 	<Segmented
 		bind:value={which}
 		options={[
-			{ value: 'stairs', label: 'Staircase' },
-			{ value: 'tribar', label: 'Tribar' }
+			{ value: 'stairs', label: say('Staircase', 'پلکان') },
+			{ value: 'tribar', label: say('Tribar', 'سه‌تیر') }
 		]}
-		label="Which impossible object"
+		label={say('Which impossible object', 'کدام شیء ناممکن')}
 	/>
 	<Button variant={turned ? 'ghost' : 'gold'} onclick={() => ((turned = !turned), api?.turn(turned))}>
-		{turned ? 'Back to the magic view' : 'Turn it to find the trick'}
+		{turned ? say('Back to the magic view', 'برگشت به زاویهٔ جادویی') : say('Turn it to find the trick', 'بچرخانید تا حقه پیدا شود')}
 	</Button>
 	{#if which === 'stairs'}
-		<Toggle bind:checked={colour} label="Colour by height" />
-		<Toggle bind:checked={walking} label="Walk" />
+		<Toggle bind:checked={colour} label={say('Colour by height', 'رنگ بر پایهٔ ارتفاع')} />
+		<Toggle bind:checked={walking} label={say('Walk', 'راه رفتن')} />
 	{/if}
+	<p class="says ui" aria-live="polite">
+		{#if which === 'stairs' && !turned}
+			{say(
+				`Every step you can see is +1, and one lap has ${STAIRS.N} of them: the loop sum looks like +${STAIRS.N}.`,
+				`هر پله‌ای که می‌بینید ${ltr('+1')} است و یک دور ${num(STAIRS.N)} پله دارد: مجموع دور حلقه انگار ${ltr(`+${STAIRS.N}`)} است.`
+			)}
+		{:else if which === 'stairs'}
+			{say(
+				`Really there are ${STAIRS.N - 1} steps of +1 and one cliff of −${STAIRS.N - 1}: the loop sum is 0.`,
+				`در واقع ${num(STAIRS.N - 1)} پلهٔ ${ltr('+1')} هست و یک پرتگاهِ ${ltr(`−${STAIRS.N - 1}`)}: مجموع دور حلقه 0 است.`
+			)}
+		{:else if !turned}
+			{say('Three right-angled corners. Each is a perfectly good joint; together they are impossible.', 'سه گوشهٔ راست. هر کدام به‌تنهایی اتصالی بی‌عیب است؛ هر سه با هم ناممکن‌اند.')}
+		{:else}
+			{say('All three corners are honest. One of the beams is cut, and its two ends lie on one line of sight.', 'هر سه گوشه راستکی‌اند. یکی از تیرها بریده است و دو سرِ بریده‌اش روی یک خط دید قرار دارند.')}
+		{/if}
+	</p>
 </Controls>
 
 <style>
 	.hud {
 		position: absolute;
-		left: 1rem;
-		top: 0.9rem;
-		padding: 0.55rem 0.8rem 0.6rem;
+		inset-inline-start: 1rem;
+		top: 0.8rem;
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
+		padding: 0.35rem 0.75rem 0.4rem;
 		border-radius: 10px;
 		background: rgba(6, 10, 20, 0.62);
 		border: 1px solid var(--line-faint);
 		backdrop-filter: blur(4px);
 		pointer-events: none;
-		max-width: 15rem;
 	}
 	.big {
-		font-size: 1.5rem;
+		font-size: 1.25rem;
 		font-weight: 700;
 		color: var(--gold-bright);
 		line-height: 1.1;
 	}
 	.small {
-		font-size: 0.72rem;
+		font-size: 0.74rem;
 		color: var(--ink-dim);
-		line-height: 1.45;
 	}
-	.strong {
-		color: var(--ink-bright);
+	.says {
+		width: 100%;
+		margin: 0;
+		min-height: 1.5em;
+		border-top: 1px solid var(--line-faint);
+		padding-top: 0.6rem;
+		font-size: 0.84rem;
+		line-height: 1.5;
+		color: var(--ink-dim);
+	}
+	:global(.io-gap) {
+		font-family: var(--font-ui);
+		font-size: 0.95rem;
+		font-weight: 750;
+		color: var(--rose);
+		padding: 0.05em 0.5em 0.1em;
+		border-radius: 999px;
+		background: rgba(7, 11, 22, 0.86);
+		border: 1px solid rgba(242, 141, 182, 0.5);
 	}
 </style>

@@ -108,8 +108,9 @@ export function virtualNext(st: Stairs): V3 {
  * thickness a, so the far end sits at start + L·(1, 1, 1) — on top of the start
  * when seen along (1, 1, 1). The seam is cut in the middle of the x-beam; the
  * piece that ends at the seam is left open (its +x end would face the camera).
+ * `seam` gives the x coordinate of the two cut ends.
  */
-export function penroseTribar(L = 4, a = 1): { boxes: Box[]; shift: V3; view: V3 } {
+export function penroseTribar(L = 4, a = 1): { boxes: Box[]; seam: [number, number]; shift: V3; view: V3 } {
 	const P0: V3 = [0, 0, 0];
 	const P1: V3 = [L, 0, 0];
 	const P2: V3 = [L, L, 0];
@@ -127,7 +128,102 @@ export function penroseTribar(L = 4, a = 1): { boxes: Box[]; shift: V3; view: V3
 	boxes.push({ center: [(x0 + x1) / 2, P3[1], P3[2]], size: [x1 - x0, a, a], index: 3, top: 0, openPlusX: true });
 	void P0;
 	void P2;
-	return { boxes, shift: [L, L, L], view: [1, 1, 1] };
+	return { boxes, seam: [L / 2, x1], shift: [L, L, L], view: [1, 1, 1] };
+}
+
+/** The little cubes of side `unit` that fill a union of boxes, as grid positions. */
+function cubes(boxes: Box[], unit: number) {
+	const full = new Map<string, V3>();
+	const lo: V3 = [Infinity, Infinity, Infinity];
+	const hi: V3 = [-Infinity, -Infinity, -Infinity];
+	for (const b of boxes) {
+		const a = b.center.map((c, k) => Math.round((c - b.size[k] / 2) / unit));
+		const z = b.center.map((c, k) => Math.round((c + b.size[k] / 2) / unit));
+		for (let k = 0; k < 3; k++) {
+			lo[k] = Math.min(lo[k], a[k]);
+			hi[k] = Math.max(hi[k], z[k]);
+		}
+		for (let i = a[0]; i < z[0]; i++) for (let j = a[1]; j < z[1]; j++) for (let l = a[2]; l < z[2]; l++) full.set(`${i},${j},${l}`, [i, j, l]);
+	}
+	return { full, lo, hi };
+}
+
+/**
+ * The visible skin of a union of boxes: for each of the six directions
+ * (+x, −x, +y, −y, +z, −z) the triangles that face that way, as a flat list of
+ * coordinates. Faces in the plane x = `open` that look towards +x are left out.
+ */
+export function unionSkin(boxes: Box[], unit: number, open?: number): number[][] {
+	const { full } = cubes(boxes, unit);
+	const out: number[][] = [[], [], [], [], [], []];
+	for (const c of full.values()) {
+		for (let axis = 0; axis < 3; axis++) {
+			for (const s of [1, -1]) {
+				const d: V3 = [...c];
+				d[axis] += s;
+				if (full.has(d.join(','))) continue;
+				const level = c[axis] + (s > 0 ? 1 : 0);
+				if (axis === 0 && s > 0 && open !== undefined && Math.abs(level * unit - open) < 1e-9) continue;
+				const [p, q] = [(axis + 1) % 3, (axis + 2) % 3];
+				const corner = (u: number, v: number) => {
+					const x: V3 = [0, 0, 0];
+					x[axis] = level * unit;
+					x[p] = (c[p] + u) * unit;
+					x[q] = (c[q] + v) * unit;
+					return x;
+				};
+				const quad = [corner(0, 0), corner(1, 0), corner(1, 1), corner(0, 1)];
+				if (s < 0) quad.reverse();
+				out[2 * axis + (s > 0 ? 0 : 1)].push(...[0, 1, 2, 0, 2, 3].flatMap((i) => quad[i]));
+			}
+		}
+	}
+	return out;
+}
+
+/**
+ * The edges of a union of boxes whose corners lie on a grid of the given unit,
+ * without the lines where two boxes merely touch or overlap. `cut` names planes
+ * x = const whose edges are returned apart (the two sides of a seam).
+ */
+export function unionOutline(boxes: Box[], unit: number, cut: number[] = []): { edges: [V3, V3][]; seam: [V3, V3][] } {
+	const { full, lo, hi } = cubes(boxes, unit);
+	const edges: [V3, V3][] = [];
+	const seam: [V3, V3][] = [];
+	for (let axis = 0; axis < 3; axis++) {
+		const [p, q] = [(axis + 1) % 3, (axis + 2) % 3];
+		for (let i = lo[p]; i <= hi[p]; i++) {
+			for (let j = lo[q]; j <= hi[q]; j++) {
+				let from: number | null = null;
+				for (let k = lo[axis]; k <= hi[axis]; k++) {
+					const at = (di: number, dj: number) => {
+						const c: V3 = [0, 0, 0];
+						c[axis] = k;
+						c[p] = i + di;
+						c[q] = j + dj;
+						return full.has(c.join(','));
+					};
+					const around = [at(-1, -1), at(0, -1), at(0, 0), at(-1, 0)];
+					const n = around.filter(Boolean).length;
+					const sharp = n === 1 || n === 3 || (n === 2 && around[0] === around[2]);
+					if (sharp && from === null) from = k;
+					if (!sharp && from !== null) {
+						const [A, B]: [V3, V3] = [
+							[0, 0, 0],
+							[0, 0, 0]
+						];
+						A[axis] = from * unit;
+						B[axis] = k * unit;
+						A[p] = B[p] = i * unit;
+						A[q] = B[q] = j * unit;
+						(cut.some((x) => Math.abs(A[0] - x) < 1e-9 && Math.abs(B[0] - x) < 1e-9) ? seam : edges).push([A, B]);
+						from = null;
+					}
+				}
+			}
+		}
+	}
+	return { edges, seam };
 }
 
 /** Orthographic projection onto the plane perpendicular to `view` (2D coordinates). */
