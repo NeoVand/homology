@@ -129,7 +129,7 @@
 
 <p class="lead">
 	An atlas of the Earth is a book of flat maps. Every page is perfectly trustworthy, and where two pages overlap they agree.
-	Yet no single flat page can show the whole globe without tearing or stretching it. Local truth, global impossibility.
+	Yet no single flat page can show the whole globe without tearing it. Local truth, global impossibility.
 </p>
 
 <p>
@@ -192,9 +192,10 @@
 	Try it with numbers. Walk once round the ring, and each time you pass from one hiker’s stretch into the next, note how
 	much higher the new hiker’s numbers run: say \(+40\), then \(+25\), then \(-65\). These add up to zero, and that settles
 	it. Fix the first hiker’s zero, and the other two are forced: the second must move her zero up by \(40\) metres, the
-	third by \(65\). Now suppose the last offset had been \(-60\). Stitch the profiles together as you walk, and by the time
-	you are back where you started, the stitched profile disagrees with itself by \(5\) metres: the trail has become an
-	Escher staircase, climbing for ever and yet returning to its start. No shifting of zeros can help. Moving one hiker’s
+	third by \(65\). Now suppose the third altimeter loses height while its owner walks
+	alone, so that the last offset comes out as \(-35\). Stitch the profiles together as you walk, and by the time you are
+	back where you started, the stitched profile lies \(30\) metres below its own beginning: the trail has become an Escher
+	staircase, descending for ever (climbing, if you walk the other way) and yet returning to its start. No shifting of zeros can help. Moving one hiker’s
 	zero raises one of her two offsets and lowers the other by the same amount, so the sum around the ring never changes.
 	You met exactly this test in <Ref to="cohomology/cochains" />: a labelling of the edges of a loop is a gradient exactly
 	when its sum around the loop is zero.
@@ -451,8 +452,8 @@
 		The <dfn>Čech cohomology</dfn> of the cover is
 		\[ \check H^p(\mathcal U; G) = \frac{\ker\big(\delta\colon \check C^p \to \check C^{p+1}\big)}{\im\big(\delta\colon
 		\check C^{p-1} \to \check C^{p}\big)}. \]
-		The little accent on \(\check H\) (a háček, an upside-down hat) is read “Čech”, after the Czech mathematician Eduard
-		Čech.
+		The little hook on \(\check H\) is the accent on the name of the Czech mathematician Eduard Čech (pronounced “check”), and
+		\(\check H\) is read “Čech \(H\)”.
 	</p>
 </Definition>
 
@@ -467,8 +468,7 @@
 <Figure num="4.7.4" title="Čech cohomology of the circle" hint="Use − and + to set the offsets · switch between three and two arcs">
 	<CechCircle />
 	{#snippet caption()}
-		Three arcs cover the circle; the gold arcs are their overlaps, labelled with the offsets \(c_{ij}\). On the right, the
-		nerve: the figure tries \(f_0 = 0\), \(f_1 = c_{01}\), \(f_2 = c_{02}\), which fixes two overlaps, and checks the
+		Three arcs cover the circle; the gold arcs are their overlaps, labelled with the offsets \(c_{ij}\). The triangle is the nerve, where the figure tries \(f_0 = 0\), \(f_1 = c_{01}\), \(f_2 = c_{02}\), which fixes two overlaps, and checks the
 		third. The loop glows green when the offsets come from a global zero and rose when a class survives in
 		\(\check H^1\). Switch to two arcs to see the overlap fall apart into two pieces.
 	{/snippet}
@@ -502,8 +502,8 @@
 
 <p>
 	For the hikers, \(c_{01} = 40\), \(c_{12} = 25\) and \(c_{02} = 65\). The loop test gives \(40 + 25 - 65 = 0\), and
-	\(f = (0, 40, 65)\) is the shift we found by hand. Had \(c_{02}\) been \(60\), the loop test would give \(5\), and the
-	class \([c]\in\check H^1 \cong G\) would be exactly those stray \(5\) metres.
+	\(f = (0, 40, 65)\) is the shift we found by hand. With the altimeter that drifts, \(c_{02}\) is \(35\), the loop test
+	gives \(30\), and the class \([c]\in\check H^1 \cong G\) is exactly those stray \(30\) metres.
 </p>
 
 <p>
@@ -515,7 +515,7 @@
 
 <Theorem label="Theorem (Čech = simplicial, for good covers)">
 	<p>
-		If \(\mathcal U\) is a good cover of \(X\), then \(\check H^p(\mathcal U;G)\) is the simplicial cohomology of the nerve,
+		If \(\mathcal U\) is a good cover of a reasonable space \(X\), then \(\check H^p(\mathcal U;G)\) is the simplicial cohomology of the nerve,
 		and therefore (by the nerve theorem) it is the cohomology \(H^p(X;G)\) you already know.
 	</p>
 </Theorem>
@@ -564,8 +564,7 @@
 		theatre. Back in Moscow, he introduced the nerve of a cover in the 1920s, as a way to approximate a compact space by
 		polyhedra <Cite k="alexandroff1928,oconnor-robertson-alexandrov" />. In 1932 Eduard Čech used the nerves of finer and finer covers to
 		define homology for arbitrary spaces, however wild — spaces that cannot be triangulated at all <Cite k="cech1932" />. After the
-		Germans closed the Czech universities, his topology seminar in Brno went on meeting in a student’s flat, until
-		the Gestapo arrested the student in 1941 <Cite k="oconnor-robertson-cech" />. Cohomology itself would only be invented three years
+		Germans closed the Czech universities, his topology seminar in Brno went on meeting in the flat of one of its members, Bedřich Pospíšil, until the Gestapo arrested Pospíšil in 1941 <Cite k="oconnor-robertson-cech" />. Cohomology itself would only be invented three years
 		after Čech’s paper; the Čech theory we use today is its dual, built on the same nerves.
 	</p>
 </History>
@@ -715,8 +714,16 @@
 <p>
 	The word <em>section</em> comes from a picture you will see properly in <Ref to="cohomology/characteristic-classes" />:
 	above each point of \(X\) stands a “stalk” of possible values, and a section over \(U\) slices through the stalks above
-	\(U\), picking one value above each point. (The French word Leray chose, <em>faisceau</em>, is a sheaf of wheat: a bundle
-	of stalks tied together.)
+	\(U\), picking one value above each point. (Leray’s own word, <em>faisceau</em>, is French for a bundle, of
+	sticks or of rays. English made it a sheaf, as of wheat, and so its parts became stalks.)
+</p>
+
+<p>
+	What exactly are those values? For the sheaf of continuous functions, more than the number \(s(x)\). The <dfn>stalk</dfn>
+	of \(F\) at a point \(x\) consists of the <em>germs</em> at \(x\): take the sections defined near \(x\), and count two of
+	them as the same if they agree on some smaller neighbourhood of \(x\). A germ remembers how a section behaves near \(x\),
+	however closely you look, and forgets everything further away. For locally constant functions a germ is just a value, and
+	the stalk is \(G\).
 </p>
 
 <Definition title="Global sections">
@@ -807,7 +814,7 @@
 <p>
 	The logarithm behaves the same way with a different group. Its values on a small disk are \(\ln r + i\theta\) with
 	\(\theta\) determined up to adding a multiple of \(2\pi\). Two local choices differ by a constant \(2\pi i k\) with
-	\(k\in\Z\), and the loop test gives \(2\pi i\) times the number of times the loop winds around \(0\): a class in
+	\(k\in\Z\), and up to a sign fixed by our conventions, the loop test gives \(2\pi i\) times the number of times the loop winds around \(0\): a class in
 	\(\check H^1(S^1; 2\pi i\,\Z)\cong \Z\). The imaginary part of \(\log z\) is the angle \(\theta\), and this class is our
 	old friend from <Ref to="cohomology/de-rham" />, the class of \(d\theta\).
 </p>
@@ -891,8 +898,9 @@
 </Figure>
 
 <p>
-	For the tribar the product is not \(1\). Going around the triangle, each corner tells you that the next beam recedes from
-	you, so the depth ratios compound instead of cancelling. The drawing is a nonzero class in \(\check H^1\) of an annulus
+	For the tribar the product is not \(1\). Go around the triangle one way, and every corner tells you
+	that the next beam comes closer to you; go around the other way, and every next beam lies further off. In both directions
+	the depth ratios compound instead of cancelling. The drawing is a nonzero class in \(\check H^1\) of an annulus
 	(the shape of the drawing) with coefficients in the positive real numbers. Penrose’s analysis gives a new meaning to the
 	slogan of this chapter: an impossible figure is a <em>locally consistent</em> picture whose consistency fails to glue.
 </p>
@@ -970,8 +978,9 @@
 
 <p>
 	Here is the recipe behind every example so far, and it shows how \(\check H^1\) arises from a <em>failure to glue</em>.
-	Suppose every point has a neighbourhood on which some equation can be solved, and any two local solutions differ by a
-	section of a sheaf of abelian groups \(A\). Pick local solutions \(s_i\) on a cover; on each overlap \(s_j - s_i =
+	Suppose every point has a neighbourhood on which some equation can be solved, that any two solutions on the same open set
+	differ by a section of a sheaf of abelian groups \(A\), and that adding a section of \(A\) to a solution always gives a
+	solution again. Pick local solutions \(s_i\) on a cover; on each overlap \(s_j - s_i =
 	c_{ij}\) is a section of \(A\); these differences automatically satisfy \(c_{ik} = c_{ij} + c_{jk}\), so \(c\) is a
 	cocycle; and a global solution exists exactly when \([c] = 0\) in \(\check H^1(X; A)\). (If \(c = \delta a\), the
 	corrected solutions \(s_i - a_i\) agree on every overlap and glue.) The hikers, the logarithm and the depth readings are
@@ -1293,8 +1302,7 @@
 			Label the new pieces \(U_0 = U\), \(U_1 = V_1\) (containing \(W_1\)), \(U_2 = V_2\) (containing \(W_2\)). On
 			\(U_{01} = W_1\) use \(c_1\); on \(U_{02} = W_2\) use \(c_2\); and on \(U_{12}\), which lies inside \(V\) where the
 			old cochain has a single zero, use \(0\). The loop test is \(c_{01} + c_{12} - c_{02} = c_1 + 0 - c_2 = -(c_2 -
-			c_1)\). So the two covers give the same group \(G\), and the classes match up to the orientation of the loop: refining
-			a Leray cover does not change Čech cohomology.
+			c_1)\). So the two covers give the same group \(G\), and the classes match up to the orientation of the loop: replacing a Leray cover by another Leray cover, finer or not, does not change Čech cohomology.
 		</p>
 	{/snippet}
 </Exercise>

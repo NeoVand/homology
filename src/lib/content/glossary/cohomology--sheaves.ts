@@ -132,7 +132,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'stalk',
 		term: 'Stalk',
-		def: 'The data a sheaf attaches at a single place: in a cellular sheaf, the vector space on one vertex or edge.',
+		def: 'The data a sheaf attaches at a single place. At a point \\(x\\) of a space it consists of the *germs* at \\(x\\): sections defined near \\(x\\), two of them counted the same when they agree on a smaller neighbourhood of \\(x\\). In a cellular sheaf it is the vector space on one vertex or edge.',
 		chapter,
 		anchor: 'def-cellular-sheaf'
 	},
