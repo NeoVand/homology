@@ -47,7 +47,7 @@ export const entries: Record<string, GlossaryText> = {
 	},
 	excision: {
 		term: 'برش',
-		def: 'اگر \\(Z\\subseteq A\\subseteq X\\) و بستارِ \\(Z\\) درونِ \\(A\\) باشد، آنگاه \\(H_n(X\\setminus Z, A\\setminus Z)\\cong H_n(X,A)\\): آنچه در عمقِ \\(A\\) می‌گذرد اهمیتی ندارد. همین ویژگی همولوژی را موضعی می‌کند.'
+		def: 'اگر \\(Z\\subseteq A\\subseteq X\\) و بستارِ \\(Z\\) در درونِ \\(A\\) باشد، آنگاه \\(H_n(X\\setminus Z, A\\setminus Z)\\cong H_n(X,A)\\): آنچه در عمقِ \\(A\\) می‌گذرد اهمیتی ندارد. همین ویژگی همولوژی را موضعی می‌کند.'
 	},
 	'mayer-vietoris-sequence': {
 		term: 'دنبالهٔ مایر–ویتوریس',

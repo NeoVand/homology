@@ -429,7 +429,7 @@
 
 <History title="Two Austrians and a union" people="mayer,vietoris">
 	<p>
-		Vietoris, the younger of the two, finished his doctoral thesis as an Italian prisoner of war in 1919, published his last paper at 103, and lived to within two months of his 111th birthday <Cite k="oconnor-robertson-vietoris" />. In his Vienna lectures of 1926–27 he defined homology groups, independently of Emmy Noether (<Ref to="homology/homology-groups" />), and he put them in print <Cite k="vietoris1927" />. A new lecturer, Mayer, sat in. Vietoris told him about a problem on the homology of a union, the answer he expected, and a way to prove it. Mayer solved it for Betti numbers in 1929 <Cite k="mayer1929" />, and Vietoris finished the job for the full homology groups in 1930 <Cite k="vietoris1930,reitberger2002" />. By then Mayer, who as a Jew had little hope of a career in Vienna, had become Albert Einstein’s mathematical assistant in Berlin; in 1933 he escaped with the Einsteins to Princeton <Cite k="lessel2023" />.
+		Vietoris, the younger of the two, finished his doctoral thesis as a prisoner of war in Italy in 1919, published his last paper at 103, and lived to within two months of his 111th birthday <Cite k="oconnor-robertson-vietoris" />. In his Vienna lectures of 1926–27 he defined homology groups, independently of Emmy Noether (<Ref to="homology/homology-groups" />), and he put them in print <Cite k="vietoris1927" />. A new lecturer, Mayer, sat in. Vietoris told him about a problem on the homology of a union, the answer he expected, and a way to prove it. Mayer solved it for Betti numbers in 1929 <Cite k="mayer1929" />, and Vietoris finished the job for the full homology groups in 1930 <Cite k="vietoris1930,reitberger2002" />. By then Mayer, who as a Jew had little hope of a career in Vienna, had become Albert Einstein’s mathematical assistant in Berlin; in 1933 he escaped with the Einsteins to Princeton <Cite k="lessel2023" />.
 	</p>
 </History>
 
@@ -527,7 +527,7 @@
 <h2 id="torus-and-klein">Doughnuts and bottles</h2>
 
 <p>
-	The torus and the Klein bottle are made from the same square (<Ref to="topology/gluing" />). Here we turn that square a quarter turn, so that in both spaces the top and bottom are glued straight, and the left and right sides are glued straight for the torus and with a flip for the Klein bottle. Mayer–Vietoris sees the difference through one tiny number.
+	The torus and the Klein bottle are made from the same square (<Ref to="topology/gluing" />). Here we turn that square a quarter turn, so that in both spaces the top and bottom, which we again call \(a\), are glued straight, and the left and right sides are glued straight for the torus and with a flip for the Klein bottle. Mayer–Vietoris sees the difference through one tiny number.
 </p>
 
 <p>
