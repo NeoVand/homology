@@ -119,7 +119,7 @@
 	}
 	const snap = (v: number, s: number) => Math.round(v / s) * s;
 	const clampB = (v: number) => Math.max(-1.5, Math.min(5.25, snap(v, 0.25)));
-	const clampA = (v: number) => Math.round(Math.max(-2.5, Math.min(2.5, v)) * 10) / 10;
+	const clampA = (v: number) => Math.round(Math.max(-2.4, Math.min(2.4, v)) * 10) / 10; // 2.4² is still in the picture
 	/** move the whole interval so that its lower end is at v */
 	function slideB(v: number) {
 		const len = hi - lo;
@@ -128,7 +128,7 @@
 	}
 	function slideA(v: number) {
 		const len = A1 - A0;
-		const p = Math.max(-2.5, Math.min(2.5 - len, v));
+		const p = Math.max(-2.4, Math.min(2.4 - len, v));
 		[a, b] = [clampA(p), clampA(p + len)];
 	}
 	function down(e: PointerEvent, h: Handle) {
