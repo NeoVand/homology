@@ -1,146 +1,184 @@
 <script lang="ts">
-	// Hatcher's thick letters: each thick letter deformation-retracts onto its
-	// thin skeleton (the thick stroke shrinks evenly onto its centre line), and
-	// the skeletons sort into three homotopy types. Tap a letter to shrink it.
+	// Hatcher's thick letters, in three states: thick; shrunk evenly onto the
+	// centre line (a deformation retraction); and as small as the letter can get,
+	// when loose ends are reeled in and loops rounded off: a point, a circle or a
+	// figure eight. Tap a letter to take it one step on, or move them all at once.
+	import { onMount } from 'svelte';
+	import { t } from '$lib/i18n';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
+	import Segmented from '$lib/components/ui/Segmented.svelte';
+	import Toggle from '$lib/components/ui/Toggle.svelte';
+	import { pathD } from './geom';
+	import { letters, order, root, skeleton, type Kind } from './letters';
 
-	type Kind = 0 | 1 | 2; // ≃ point, ≃ circle, ≃ figure eight
-	interface Glyph {
-		ch: string;
-		/** centre line of the letter, in a 100 × 140 box */
-		d: string;
-		kind: Kind;
-	}
-	// The thick letter is this centre line stroked at width THICK; every counter
-	// (the holes of A, B, D, O, P, R) stays open at that width.
-	const glyphs: Glyph[] = [
-		{ ch: 'A', kind: 1, d: 'M10 134 L50 8 L90 134 M24.6 100 L75.4 100' },
-		{ ch: 'B', kind: 2, d: 'M20 8 L20 134 M20 8 L54 8 C84 8 84 68 54 68 L20 68 M20 68 L58 68 C90 68 90 134 58 134 L20 134' },
-		{ ch: 'C', kind: 0, d: 'M84 32 C68 4 16 6 16 71 C16 136 68 138 84 110' },
-		{ ch: 'D', kind: 1, d: 'M20 8 L20 134 L46 134 C96 134 96 8 46 8 Z' },
-		{ ch: 'E', kind: 0, d: 'M82 8 L20 8 L20 134 L82 134 M20 71 L72 71' },
-		{ ch: 'O', kind: 1, d: 'M50 8 C90 8 90 134 50 134 C10 134 10 8 50 8 Z' },
-		{ ch: 'P', kind: 1, d: 'M20 134 L20 8 L54 8 C88 8 88 76 54 76 L20 76' },
-		{ ch: 'R', kind: 1, d: 'M20 134 L20 8 L54 8 C88 8 88 76 54 76 L20 76 M50 76 L86 134' },
-		{ ch: 'T', kind: 0, d: 'M10 8 L90 8 M50 8 L50 134' },
-		{ ch: 'X', kind: 0, d: 'M14 8 L86 134 M86 8 L14 134' }
-	];
 	const THICK = 20;
-	const THIN = 3.2;
-
-	const S = 0.64; // letter scale
+	const THIN = 3.4;
+	const S = 0.72; // letter scale
 	const LW = 100 * S;
 	const LH = 140 * S;
+	const W = 720;
+	const H = 372;
 
-	let melted = $state<Record<string, boolean>>({});
+	// on a phone the drawing shrinks to about half size, so its labels grow
+	let cw = $state(800);
+	const lk = $derived(cw < 520 ? 1.55 : 1);
+
+	type Stage = 0 | 1 | 2;
+	// where each letter is on its way from thick (0) to thin (1) to as small as possible (2)
+	let target = $state<Record<string, Stage>>(Object.fromEntries(order.map((c) => [c, 0])));
+	let at = $state<Record<string, number>>(Object.fromEntries(order.map((c) => [c, 0])));
 	let sorted = $state(false);
-	const allMelted = $derived(glyphs.every((g) => melted[g.ch]));
+	/** the stage all letters are at, or '' when they differ */
+	const all = $derived.by((): Stage | '' => (order.every((c) => target[c] === target.A) ? target.A : ''));
 
-	function toggle(ch: string) {
-		melted[ch] = !melted[ch];
+	let raf = 0;
+	let last = 0;
+	function tick(now: number) {
+		const dt = Math.min(0.05, (now - last) / 1000);
+		last = now;
+		let moving = false;
+		for (const c of order) {
+			const d = target[c] - at[c];
+			if (!d) continue;
+			const step = dt * 1.15;
+			at[c] = Math.abs(d) <= step ? target[c] : at[c] + Math.sign(d) * step;
+			if (at[c] !== target[c]) moving = true;
+		}
+		raf = moving ? requestAnimationFrame(tick) : 0;
 	}
-	function meltAll() {
-		const to = !allMelted;
-		for (const g of glyphs) melted[g.ch] = to;
+	function go() {
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			for (const c of order) at[c] = target[c];
+			return;
+		}
+		if (raf) return;
+		last = performance.now();
+		raf = requestAnimationFrame(tick);
+	}
+	onMount(() => () => cancelAnimationFrame(raf));
+
+	function tap(c: string) {
+		target[c] = ((target[c] + 1) % 3) as Stage;
+		go();
+	}
+	function setAll(v: Stage) {
+		for (const c of order) target[c] = v;
+		go();
 	}
 
-	// mixed layout: two rows of five
-	function mixedPos(i: number): [number, number] {
-		const row = i < 5 ? 0 : 1;
-		const col = i % 5;
-		return [360 + (col - 2) * 130 - LW / 2, 46 + row * 142];
-	}
-	// sorted layout: three columns
-	const colX = [118, 360, 602];
-	const groupSlots: Record<Kind, [number, number][]> = {
+	const ease = (x: number) => x * x * (3 - 2 * x);
+	const width = (p: number) => THICK + (THIN - THICK) * ease(Math.min(1, p));
+	const bones = (c: string, p: number) =>
+		skeleton(c, Math.max(0, p - 1))
+			.map((s) => pathD(s))
+			.join('');
+
+	// mixed: two rows of five; sorted: three columns
+	const colX = [122, 368, 610];
+	const slots: Record<Kind, [number, number][]> = {
 		0: [
-			[-44, 0],
-			[44, 0],
-			[-44, 114],
-			[44, 114]
+			[-48, 0],
+			[48, 0],
+			[-48, 128],
+			[48, 128]
 		],
 		1: [
-			[-80, 0],
+			[-82, 0],
 			[0, 0],
-			[80, 0],
-			[-40, 114],
-			[40, 114]
+			[82, 0],
+			[-41, 128],
+			[41, 128]
 		],
-		2: [[0, 57]]
+		2: [[0, 64]]
 	};
-	function sortedPos(i: number): [number, number] {
-		const g = glyphs[i];
-		const k = glyphs.slice(0, i).filter((h) => h.kind === g.kind).length;
-		const [dx, dy] = groupSlots[g.kind][k];
-		return [colX[g.kind] + dx - LW / 2, 62 + dy];
+	function place(i: number): [number, number] {
+		if (!sorted) return [W / 2 + ((i % 5) - 2) * 134 - LW / 2, 26 + Math.floor(i / 5) * 162];
+		const { kind } = letters[order[i]];
+		const k = order.slice(0, i).filter((c) => letters[c].kind === kind).length;
+		const [dx, dy] = slots[kind][k];
+		return [colX[kind] + dx - LW / 2, 82 + dy];
 	}
 
-	const types = [String.raw`\simeq \text{point}`, String.raw`\simeq S^1`, String.raw`\simeq S^1 \vee S^1`];
-	const heads = [String.raw`\simeq \text{a point}`, String.raw`\simeq S^1`, String.raw`\simeq S^1 \vee S^1`];
+	const types = $derived([`\\simeq \\text{${t('a point', 'یک نقطه')}}`, String.raw`\simeq S^1`, String.raw`\simeq S^1 \vee S^1`]);
+	const next = $derived([t('shrink it onto its skeleton', 'جمعش کنید روی اسکلتش'), t('make it as small as it can get', 'تا جایی که می‌شود کوچکش کنید'), t('make it thick again', 'دوباره ضخیمش کنید')]);
 </script>
 
-<div class="wrap">
-	<Svg viewBox="0 0 720 340" maxHeight={440} label="Ten thick capital letters; each can shrink onto its thin skeleton, and the letters sort into three homotopy types">
+<div class="wrap" bind:clientWidth={cw}>
+	<Svg viewBox="0 0 {W} {H}" maxHeight={460} label={t('Ten thick capital letters. Each can shrink onto its thin skeleton and then to a point, a circle or a figure eight; the letters sort into these three families', 'ده حرف بزرگ و ضخیم لاتین. هر یک می‌تواند روی اسکلت نازکش و سپس تا یک نقطه، یک دایره یا یک هشتِ لاتین جمع شود؛ حرف‌ها در همین سه خانواده جا می‌گیرند')}>
 		<defs>
-			<linearGradient id="lm-fill" x1="0" y1="0" x2="1" y2="1">
-				<stop offset="0" stop-color="#6fd6e8" stop-opacity="0.62" />
-				<stop offset="0.5" stop-color="#8f7cf7" stop-opacity="0.56" />
-				<stop offset="1" stop-color="#ee8fbf" stop-opacity="0.58" />
+			<linearGradient id="lm-fill" x1="0" y1="0" x2="100" y2="140" gradientUnits="userSpaceOnUse">
+				<stop offset="0" stop-color="#58a9c0" />
+				<stop offset="0.5" stop-color="#6f61c4" />
+				<stop offset="1" stop-color="#b66f9b" />
+			</linearGradient>
+			<linearGradient id="lm-rim" x1="0" y1="0" x2="100" y2="140" gradientUnits="userSpaceOnUse">
+				<stop offset="0" stop-color="#a6ecf5" />
+				<stop offset="0.5" stop-color="#b9adff" />
+				<stop offset="1" stop-color="#f7bad8" />
 			</linearGradient>
 		</defs>
 
-		<!-- group headings and model spaces (visible when sorted) -->
+		<!-- the three families (named when sorted) -->
 		<g class="groups" class:on={sorted} aria-hidden={!sorted}>
-			{#each heads as h, k (k)}
-				<SvgTeX x={colX[k]} y={26} tex={h} size={17} color="var(--gold-bright)" w={150} h={30} />
+			{#each types as h, k (k)}
+				<SvgTeX x={colX[k]} y={32} tex={h} size={20 * Math.min(lk, 1.4)} color="var(--gold-bright)" w={230} h={34} />
 			{/each}
-			<line x1="239" x2="239" y1="14" y2="326" stroke="rgba(216,178,110,0.14)" />
-			<line x1="481" x2="481" y1="14" y2="326" stroke="rgba(216,178,110,0.14)" />
-			<g filter="url(#glow)">
-				<circle cx={colX[0]} cy={310} r="4.5" fill="var(--gold-bright)" />
-				<circle cx={colX[1]} cy={310} r="12" fill="none" stroke="var(--gold-bright)" stroke-width="2.4" />
-				<circle cx={colX[2] - 11} cy={310} r="11" fill="none" stroke="var(--gold-bright)" stroke-width="2.4" />
-				<circle cx={colX[2] + 11} cy={310} r="11" fill="none" stroke="var(--gold-bright)" stroke-width="2.4" />
-			</g>
+			<line x1="243" x2="243" y1="16" y2={H - 16} stroke="rgba(216,178,110,0.18)" />
+			<line x1="493" x2="493" y1="16" y2={H - 16} stroke="rgba(216,178,110,0.18)" />
 		</g>
 
-		{#each glyphs as g, i (g.ch)}
-			{@const p = sorted ? sortedPos(i) : mixedPos(i)}
-			{@const on = !!melted[g.ch]}
+		{#each order as c, i (c)}
+			{@const p = place(i)}
+			{@const s = at[c]}
+			{@const kind = letters[c].kind}
+			{@const w = width(s)}
+			{@const d = bones(c, s)}
 			<g
 				class="glyph"
-				class:on
 				style="transform: translate({p[0]}px, {p[1]}px)"
 				role="button"
 				tabindex="0"
-				aria-pressed={on}
-				aria-label="Letter {g.ch}: {on ? 'thicken it again' : 'shrink it onto its skeleton'}"
-				onclick={() => toggle(g.ch)}
+				aria-label={t(`Letter ${c}: ${next[target[c]]}`, `حرف ${c}: ${next[target[c]]}`)}
+				onclick={() => tap(c)}
 				onkeydown={(e) => {
 					if (e.key === 'Enter' || e.key === ' ') {
 						e.preventDefault();
-						toggle(g.ch);
+						tap(c);
 					}
 				}}
 			>
-				<rect class="hit" x="-10" y="-8" width={LW + 20} height={LH + 16} rx="10" />
+				<rect class="hit" x="-12" y="-14" width={LW + 24} height={LH + 28} rx="10" />
 				<g transform="scale({S})">
-					<path class="rim" d={g.d} style="stroke-width: {on ? 0 : THICK + 3}px" />
-					<path class="body" d={g.d} style="stroke-width: {on ? THIN : THICK}px" />
-					<path class="bone" d={g.d} />
+					{#if s < 1}
+						<path {d} stroke="url(#lm-rim)" style="stroke-width: {w + 3}px" />
+						<path {d} stroke="url(#lm-fill)" style="stroke-width: {w}px" />
+					{/if}
+					<path {d} class="bone" style="stroke-width: {s < 1 ? 2 + s : THIN}px; opacity: {0.55 + 0.45 * Math.min(1, s)}" filter={s >= 1 ? 'url(#glow)' : undefined} />
+					{#if kind === 0 && s > 1.02}
+						{@const o = root(c, s - 1)}
+						<circle cx={o[0]} cy={o[1]} r={3 + 3.5 * (s - 1)} fill="var(--gold-bright)" filter="url(#glow)" />
+					{/if}
 				</g>
-				<g class="type" class:show={on && !sorted}>
-					<SvgTeX x={LW / 2} y={LH + 16} tex={types[g.kind]} size={13} color="var(--gold)" w={110} h={22} />
+				<g class="type" class:show={target[c] === 2 && !sorted}>
+					<SvgTeX x={LW / 2} y={LH + 24} tex={types[kind]} size={16 * lk} color="var(--gold)" w={150} h={34} />
 				</g>
 			</g>
 		{/each}
 	</Svg>
 	<Controls>
-		<Button variant="gold" onclick={meltAll}>{allMelted ? 'Thicken all' : 'Shrink all'}</Button>
-		<Button active={sorted} onclick={() => (sorted = !sorted)}>{sorted ? 'Unsort' : 'Sort by homotopy type'}</Button>
+		<Segmented
+			value={all}
+			options={[
+				{ value: 0, label: t('Thick', 'ضخیم') },
+				{ value: 1, label: t('Thin', 'نازک') },
+				{ value: 2, label: t('As small as possible', 'هرچه کوچک‌تر') }
+			]}
+			label={t('Size of the letters', 'اندازهٔ حرف‌ها')}
+			onchange={(v) => v !== '' && setAll(v as Stage)}
+		/>
+		<Toggle bind:checked={sorted} label={t('Sort by homotopy type', 'دسته‌بندی بر اساس نوع هموتوپی')} />
 	</Controls>
 </div>
 
@@ -151,7 +189,12 @@
 	.glyph {
 		cursor: pointer;
 		outline: none;
-		transition: transform 0.8s var(--ease);
+		transition: transform 0.9s var(--ease);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.glyph {
+			transition: none;
+		}
 	}
 	.hit {
 		fill: transparent;
@@ -170,23 +213,8 @@
 		stroke-linecap: round;
 		stroke-linejoin: round;
 	}
-	.rim {
-		stroke: rgba(164, 147, 255, 0.6);
-		transition: stroke-width 0.9s var(--ease);
-	}
-	.body {
-		stroke: url(#lm-fill);
-		transition: stroke-width 0.9s var(--ease);
-	}
 	.bone {
 		stroke: #f4d79c;
-		stroke-width: 2.4px;
-		opacity: 0.45;
-		transition: opacity 0.6s var(--ease);
-	}
-	.glyph.on .bone {
-		opacity: 1;
-		filter: url(#glow);
 	}
 	.type {
 		opacity: 0;
@@ -194,7 +222,7 @@
 	}
 	.type.show {
 		opacity: 1;
-		transition-delay: 0.5s;
+		transition-delay: 0.6s;
 	}
 	.groups {
 		opacity: 0;
