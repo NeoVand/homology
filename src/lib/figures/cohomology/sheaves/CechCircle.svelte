@@ -10,6 +10,7 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import Stepper from '$lib/components/ui/Stepper.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { isFa, t } from '$lib/i18n';
 	import { absorb2, absorb3 } from './cech';
 
 	type Mode = 'three' | 'two';
@@ -35,7 +36,7 @@
 	const R = 104;
 	const deg = Math.PI / 180;
 	// math angle (counterclockwise, y up) → screen point
-	const P = (t: number, r = R) => [CX + r * Math.cos(t), CY - r * Math.sin(t)] as const;
+	const P = (th: number, r = R) => [CX + r * Math.cos(th), CY - r * Math.sin(th)] as const;
 	function arc(a: number, b: number, r: number) {
 		// counterclockwise from a to b (b > a)
 		const [x0, y0] = P(a, r);
@@ -142,23 +143,21 @@
 			{#each twoOverlaps as O, k (O.key)}
 				<path d={arc(O.a, O.b, R)} stroke="var(--gold-bright)" stroke-width="9" fill="none" stroke-linecap="round" />
 				{@const m = (O.a + O.b) / 2}
-				{@const q = P(m, R - 38)}
+				{@const q = P(m, R - 42)}
 				<g class="pill">
-					<rect x={q[0] - 26} y={q[1] - 15} width="52" height="30" rx="15" />
-					<SvgTeX x={q[0]} y={q[1]} tex={sgn(k === 0 ? w1 : w2)} size={18} color="var(--gold-bright)" w={48} />
+					<rect x={q[0] - 33} y={q[1] - 15} width="66" height="30" rx="15" />
+					<SvgTeX x={q[0]} y={q[1]} tex={`${O.key}{:}\\,${sgn(k === 0 ? w1 : w2)}`} size={16} color="var(--gold-bright)" w={62} />
 				</g>
-				<SvgTeX x={P(m, R + 64)[0]} y={P(m, R + 64)[1]} tex={O.key} size={17} color="var(--gold-bright)" w={44} />
 			{/each}
-			<SvgTeX x={CX} y={CY} tex={'S^1'} size={20} color="var(--ink-dim)" w={50} />
+			<SvgTeX x={CX} y={CY + 52} tex={'S^1'} size={20} color="var(--ink-dim)" w={50} />
 		{/if}
-
 	</g>
 {/snippet}
 
 {#snippet nervePanel()}
 	<g>
 		{#if mode === 'three'}
-			<text x="478" y="30" text-anchor="middle" class="t-ui">THE NERVE</text>
+			<text x="478" y="30" text-anchor="middle" class="cap">{t('the nerve', 'عصب')}</text>
 			{@const e = [
 				{ a: NV.U0, b: NV.U1, v: c01, k: 'c_{01}', lx: -62, ly: 0, bad: false },
 				{ a: NV.U1, b: NV.U2, v: c12, k: 'c_{12}', lx: 0, ly: 30, bad: hol !== 0 },
@@ -190,29 +189,29 @@
 				<SvgTeX x={pt[0] + (dx as number)} y={pt[1] + (dy as number)} tex={`${n} = ${sgn(fv as number)}`} size={15} color={c as string} w={90} />
 			{/each}
 			{#if hol !== 0}
-				<SvgTeX x={478} y={322} tex={`\\text{but } f_2 - f_1 = ${sgn(three.f[2] - three.f[1])}`} size={15} color="var(--rose)" w={220} />
+				<SvgTeX x={478} y={322} tex={`f_2 - f_1 = ${sgn(three.f[2] - three.f[1])} \\neq c_{12}`} size={15} color="var(--rose)" w={220} />
 			{:else}
-				<text x="478" y="326" text-anchor="middle" class="t-ui">A HOLLOW TRIANGLE ≃ A CIRCLE</text>
+				<text x="478" y="326" text-anchor="middle" class="cap">{t('a hollow triangle: the shape of a circle', 'مثلثِ توخالی، هم‌شکلِ دایره')}</text>
 			{/if}
 		{:else}
-			<text x="440" y="30" text-anchor="middle" class="t-ui">HONEST ČECH DATA</text>
-			<circle cx="440" cy="92" r="9" fill="var(--violet)" stroke="#fff6dc" stroke-width="1" />
-			<circle cx="440" cy="268" r="9" fill="var(--teal)" stroke="#fff6dc" stroke-width="1" />
-			<path d="M 446 100 C 500 140, 500 220, 446 260" stroke="var(--gold-bright)" stroke-width="2.6" fill="none" />
-			<path d="M 434 100 C 380 140, 380 220, 434 260" stroke="var(--gold-bright)" stroke-width="2.6" fill="none" />
-			<SvgTeX x={440} y={70} tex="U" size={17} color="var(--violet)" w={30} />
-			<SvgTeX x={440} y={292} tex="V" size={17} color="var(--teal)" w={30} />
-			<SvgTeX x={512} y={180} tex={`W_1{:}\\,${sgn(w1)}`} size={15} color="var(--gold-bright)" w={80} />
-			<SvgTeX x={368} y={180} tex={`W_2{:}\\,${sgn(w2)}`} size={15} color="var(--gold-bright)" w={80} />
-			<text x="440" y="326" text-anchor="middle" class="t-ui">ONE NUMBER PER PIECE</text>
+			<text x="432" y="30" text-anchor="middle" class="cap">{t('Čech data', 'داده‌های چِک')}</text>
+			<circle cx="432" cy="92" r="9" fill="var(--violet)" stroke="#fff6dc" stroke-width="1" />
+			<circle cx="432" cy="268" r="9" fill="var(--teal)" stroke="#fff6dc" stroke-width="1" />
+			<path d="M 438 100 C 486 140, 486 220, 438 260" stroke="var(--gold-bright)" stroke-width="2.6" fill="none" />
+			<path d="M 426 100 C 378 140, 378 220, 426 260" stroke="var(--gold-bright)" stroke-width="2.6" fill="none" />
+			<SvgTeX x={432} y={70} tex="U" size={17} color="var(--violet)" w={30} />
+			<SvgTeX x={432} y={292} tex="V" size={17} color="var(--teal)" w={30} />
+			<SvgTeX x={499} y={180} tex={`W_1{:}\\,${sgn(w1)}`} size={15} color="var(--gold-bright)" w={60} />
+			<SvgTeX x={365} y={180} tex={`W_2{:}\\,${sgn(w2)}`} size={15} color="var(--gold-bright)" w={60} />
+			<text x="432" y="326" text-anchor="middle" class="cap">{t('one number per piece', 'هر تکه یک عدد')}</text>
 			<!-- the naive nerve -->
-			<g opacity="0.75">
-				<text x="584" y="30" text-anchor="middle" class="t-ui">NERVE</text>
-				<line x1="584" y1="110" x2="584" y2="250" stroke="var(--ink-faint)" stroke-width="2.4" stroke-dasharray="5 5" />
-				<circle cx="584" cy="110" r="7" fill="var(--violet)" />
-				<circle cx="584" cy="250" r="7" fill="var(--teal)" />
-				<path d="M 568 166 L 600 198 M 600 166 L 568 198" stroke="var(--rose)" stroke-width="3" stroke-linecap="round" />
-				<text x="584" y="326" text-anchor="middle" class="t-ui">ONE EDGE ≄ CIRCLE</text>
+			<g opacity="0.8">
+				<text x="580" y="30" text-anchor="middle" class="cap">{t('the nerve', 'عصب')}</text>
+				<line x1="580" y1="92" x2="580" y2="268" stroke="var(--ink-faint)" stroke-width="2.4" stroke-dasharray="5 5" />
+				<circle cx="580" cy="92" r="8" fill="var(--violet)" />
+				<circle cx="580" cy="268" r="8" fill="var(--teal)" />
+				<path d="M 566 166 L 594 194 M 594 166 L 566 194" stroke="var(--rose)" stroke-width="3" stroke-linecap="round" />
+				<text x="580" y="326" text-anchor="middle" class="cap">{t('one edge: no hole', 'یک یال، بی‌حفره')}</text>
 			</g>
 		{/if}
 	</g>
@@ -220,17 +219,20 @@
 
 <div class="wrap" bind:clientWidth={width}>
 	{#if narrow}
-		<Svg viewBox="-12 4 366 356" maxHeight={420} label="A circle covered by open arcs, with numbers on the overlaps.">
+		<Svg viewBox="-12 4 366 356" maxHeight={420} label={t('A circle covered by open arcs, with numbers on the overlaps.', 'دایره‌ای که با کمان‌های باز پوشانده شده، با عددهایی روی هم‌پوشانی‌ها.')}>
 			{@render circlePanel()}
 		</Svg>
-		<Svg viewBox="330 8 310 340" maxHeight={340} label="The nerve of the cover, with the numbers on its vertices and edges.">
+		<Svg viewBox="330 8 310 340" maxHeight={340} label={t('The nerve of the cover, with the numbers on its vertices and edges.', 'عصبِ پوشش، با عددها روی رأس‌ها و یال‌هایش.')}>
 			{@render nervePanel()}
 		</Svg>
 	{:else}
 		<Svg
 			viewBox="0 0 640 360"
 			maxHeight={420}
-			label="A circle covered by open arcs, with numbers on the overlaps, and beside it the nerve of the cover."
+			label={t(
+				'A circle covered by open arcs, with numbers on the overlaps, and beside it the nerve of the cover.',
+				'دایره‌ای که با کمان‌های باز پوشانده شده، با عددهایی روی هم‌پوشانی‌ها، و کنارش عصبِ پوشش.'
+			)}
 		>
 			{@render circlePanel()}
 			<line x1="352" y1="24" x2="352" y2="336" stroke="rgba(216,178,110,0.18)" />
@@ -241,23 +243,27 @@
 	<div class="readout ui" aria-live="polite">
 		{#if mode === 'three'}
 			<div class="formula">
-				<span class="k">Loop test</span>
+				<span class="k">{t('Loop test', 'آزمونِ حلقه')}</span>
 				<TeX tex={`c_{01} + c_{12} - c_{02} = ${sgn(c01)} + ${c12 < 0 ? `(${sgn(c12)})` : c12} - ${c02 < 0 ? `(${sgn(c02)})` : c02} = ${sgn(three.holonomy)}`} />
 			</div>
 		{:else}
 			<div class="formula">
-				<span class="k">Class</span>
+				<span class="k">{t('Class', 'رده')}</span>
 				<TeX tex={`c_{W_2} - c_{W_1} = ${sgn(w2)} - ${w1 < 0 ? `(${sgn(w1)})` : w1} = ${sgn(two.holonomy)}`} />
 			</div>
 		{/if}
 		<div class="verdict" class:ok={hol === 0}>
 			{#if hol === 0}
-				Consistent: the numbers on the overlaps are differences of numbers on the arcs (a coboundary), so local
-				readings glue to one global reading.
+				{t(
+					'Consistent: the numbers on the overlaps are differences of numbers on the arcs (a coboundary), so local readings glue to one global reading.',
+					'سازگار است: عددهای روی هم‌پوشانی‌ها تفاضلِ عددهای روی کمان‌ها هستند (یک هم‌مرز)، پس خوانده‌های موضعی به هم می‌چسبند و یک خواندهٔ سراسری می‌سازند.'
+				)}
+			{:else if isFa()}
+				هیچ انتخابی از عددها روی کمان‌ها این اختلاف‌ها را از بین نمی‌برد: در یک دورِ کامل، مجموعشان <TeX tex={sgn(hol)} /> می‌شود.
+				این عدد همان رده‌ای است که در <TeX tex={'\\check H^1'} /> باقی می‌ماند.
 			{:else}
-				No choice of numbers on the arcs absorbs these corrections: going once around, they add up to {hol < 0
-					? '−' + Math.abs(hol)
-					: hol}. This number is the class that survives in Ȟ¹.
+				No choice of numbers on the arcs absorbs these offsets: going once around, they add up to <TeX tex={sgn(hol)} />. This
+				number is the class that survives in <TeX tex={'\\check H^1'} />.
 			{/if}
 		</div>
 	</div>
@@ -266,25 +272,31 @@
 		<Segmented
 			bind:value={mode}
 			options={[
-				{ value: 'three', label: 'Three arcs' },
-				{ value: 'two', label: 'Two arcs' }
+				{ value: 'three', label: t('Three arcs', 'سه کمان') },
+				{ value: 'two', label: t('Two arcs', 'دو کمان') }
 			]}
-			label="Cover"
+			label={t('Cover', 'پوشش')}
 		/>
 		{#if mode === 'three'}
 			<Stepper bind:value={c01} label="c₀₁" labelSnippet={l01} />
 			<Stepper bind:value={c12} label="c₁₂" labelSnippet={l12} />
 			<Stepper bind:value={c02} label="c₀₂" labelSnippet={l02} />
 		{:else}
-			<Stepper bind:value={w1} label="c on W₁" labelSnippet={lw1} />
-			<Stepper bind:value={w2} label="c on W₂" labelSnippet={lw2} />
+			<Stepper bind:value={w1} label={t('c on W₁', 'c روی W₁')} labelSnippet={lw1} />
+			<Stepper bind:value={w2} label={t('c on W₂', 'c روی W₂')} labelSnippet={lw2} />
 		{/if}
-		<Button onclick={makeConsistent}>Make it glue</Button>
-		<Button onclick={staircase}>Staircase</Button>
+		<Button onclick={makeConsistent}>{t('Make it glue', 'کاری کنید بچسبد')}</Button>
+		<Button onclick={staircase}>{t('Staircase', 'پلکان')}</Button>
 	</Controls>
 </div>
 
 <style>
+	.wrap text.cap {
+		font-family: var(--font-ui);
+		font-size: 13px;
+		letter-spacing: 0;
+		fill: var(--ink-dim);
+	}
 	.wrap {
 		padding-top: 0.5rem;
 	}
@@ -314,7 +326,6 @@
 	}
 	.k {
 		color: var(--ink-dim);
-		letter-spacing: 0.03em;
 	}
 	.verdict {
 		color: var(--rose);

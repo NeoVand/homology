@@ -10,6 +10,7 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { num, t } from '$lib/i18n';
 	import { nerveOf, holesOf, type Disk } from './nerve';
 	import { svgPoint, clamp } from './svgutil';
 	import { PlusIcon, MinusIcon } from '$lib/icons';
@@ -23,8 +24,8 @@
 		ring: {
 			r: 62,
 			pts: Array.from({ length: 7 }, (_, k) => {
-				const t = (2 * Math.PI * k) / 7 - Math.PI / 2;
-				return [320 + 128 * Math.cos(t), 210 + 118 * Math.sin(t)] as [number, number];
+				const a = (2 * Math.PI * k) / 7 - Math.PI / 2;
+				return [320 + 128 * Math.cos(a), 210 + 118 * Math.sin(a)] as [number, number];
 			})
 		},
 		field: {
@@ -127,7 +128,7 @@
 		if (pts.length > 1) pts = pts.slice(0, -1);
 	}
 
-	const tri = (t: [number, number, number]) => t.map((i) => pts[i].join(',')).join(' ');
+	const tri = (T: [number, number, number]) => T.map((i) => pts[i].join(',')).join(' ');
 	const agree = $derived(nerve.b1 === holes.length);
 </script>
 
@@ -136,7 +137,10 @@
 		bind:svg
 		viewBox="0 0 {W} {H}"
 		maxHeight={470}
-		label="Disks covering part of a field; the nerve of the cover is drawn on top: a vertex for each disk, an edge for each overlap, a filled triangle for each triple overlap. Uncovered pockets enclosed by disks are shaded as holes."
+		label={t(
+			'Disks covering part of a field; the nerve of the cover is drawn on top: a vertex for each disk, an edge for each overlap, a filled triangle for each triple overlap. Uncovered pockets enclosed by disks are shaded as holes.',
+			'دیسک‌هایی که بخشی از یک دشت را می‌پوشانند؛ عصبِ پوشش رویشان کشیده شده: یک رأس برای هر دیسک، یک یال برای هر هم‌پوشانی، یک مثلثِ توپُر برای هر هم‌پوشانیِ سه‌تایی. جاهای پوشیده‌نشدهٔ محصور میان دیسک‌ها به شکلِ حفره رنگ شده‌اند.'
+		)}
 		onpointermove={move}
 		onpointerup={up}
 		onpointerleave={up}
@@ -176,7 +180,7 @@
 						class:active={dragging === i}
 						role="button"
 						tabindex="0"
-						aria-label="Disk {i + 1}: drag or use the arrow keys to move it"
+						aria-label={t(`Disk ${i + 1}: drag or use the arrow keys to move it`, `دیسکِ ${num(i + 1)}: با کشیدن یا کلیدهای جهت‌دار جابه‌جایش کنید`)}
 						onpointerdown={(e) => down(i, e)}
 						onkeydown={(e) => key(i, e)}
 					/>
@@ -186,8 +190,8 @@
 
 		{#if showNerve}
 			<g class="nerve" pointer-events="none">
-				{#each nerve.triangles as t, k (k)}
-					<polygon points={tri(t)} class="tri" />
+				{#each nerve.triangles as T, k (k)}
+					<polygon points={tri(T)} class="tri" />
 				{/each}
 				{#each nerve.edges as [a, b], k (k)}
 					<line x1={pts[a][0]} y1={pts[a][1]} x2={pts[b][0]} y2={pts[b][1]} class="edge" />
@@ -207,24 +211,27 @@
 
 	<div class="readout ui" aria-live="polite">
 		<div class="row">
-			<span class="k">Nerve</span>
+			<span class="k">{t('Nerve', 'عصب')}</span>
 			<span class="v nums">
-				{pts.length} vertices · {nerve.edges.length} edges · {nerve.triangles.length} triangles
+				{t(
+					`${pts.length} vertices · ${nerve.edges.length} edges · ${nerve.triangles.length} triangles`,
+					`${num(pts.length)} رأس · ${num(nerve.edges.length)} یال · ${num(nerve.triangles.length)} مثلث`
+				)}
 			</span>
 		</div>
 		<div class="row">
-			<span class="k">Its homology</span>
+			<span class="k">{t('Its homology', 'همولوژیِ عصب')}</span>
 			<span class="v"><TeX tex={`b_0 = ${nerve.b0},\\quad \\htmlClass{tx-gold}{b_1 = ${nerve.b1}}`} /></span>
 		</div>
 		<div class="row">
-			<span class="k">Holes in the covered region</span>
-			<span class="v nums"><span class="tx-rose">{holes.length}</span></span>
+			<span class="k">{t('Holes in the covered region', 'حفره‌های ناحیهٔ پوشیده')}</span>
+			<span class="v nums"><span class="tx-rose">{num(holes.length)}</span></span>
 		</div>
 		<div class="verdict" class:ok={agree}>
 			{#if agree}
-				The nerve’s loops that bound nothing match the holes one for one — the nerve theorem at work.
+				{t('The nerve’s loops that bound nothing match the holes one for one: the nerve theorem at work.', 'حلقه‌هایی از عصب که مرزِ چیزی نیستند، یک به یک با حفره‌ها جور درمی‌آیند: قضیهٔ عصب در عمل.')}
 			{:else}
-				Two disks are exactly tangent here; nudge one and the counts agree again.
+				{t('Two disks are exactly tangent here; nudge one and the counts agree again.', 'اینجا دو دیسک درست بر هم مماس‌اند؛ یکی را کمی جابه‌جا کنید تا دو عدد باز برابر شوند.')}
 			{/if}
 		</div>
 	</div>
@@ -233,18 +240,18 @@
 		<Segmented
 			bind:value={preset}
 			options={[
-				{ value: 'ring', label: 'Ring' },
-				{ value: 'field', label: 'Sensor field' },
-				{ value: 'islands', label: 'Islands' }
+				{ value: 'ring', label: t('Ring', 'حلقه') },
+				{ value: 'field', label: t('Sensor field', 'دشتِ حسگرها') },
+				{ value: 'islands', label: t('Islands', 'جزیره‌ها') }
 			]}
-			label="Starting configuration"
+			label={t('Starting configuration', 'چیدمانِ آغازی')}
 			onchange={(v) => load(v)}
 		/>
-		<Slider bind:value={radius} min={30} max={110} step={1} label="Sensor range" format={(v) => `${v}`} />
-		<Button icon={PlusIcon} onclick={addDisk}>Add sensor</Button>
-		<Button icon={MinusIcon} onclick={removeDisk} disabled={pts.length <= 1}>Remove sensor</Button>
-		<Toggle bind:checked={showDisks} label="Disks" />
-		<Toggle bind:checked={showNerve} label="Nerve" />
+		<Slider bind:value={radius} min={30} max={110} step={1} label={t('Sensor range', 'بُردِ حسگر')} format={(v) => num(v)} />
+		<Button icon={PlusIcon} onclick={addDisk}>{t('Add sensor', 'یک حسگرِ دیگر')}</Button>
+		<Button icon={MinusIcon} onclick={removeDisk} disabled={pts.length <= 1}>{t('Remove sensor', 'یک حسگر کمتر')}</Button>
+		<Toggle bind:checked={showDisks} label={t('Disks', 'دیسک‌ها')} />
+		<Toggle bind:checked={showNerve} label={t('Nerve', 'عصب')} />
 	</Controls>
 </div>
 
@@ -294,7 +301,7 @@
 		display: grid;
 		gap: 0.3rem;
 		padding: 0.6rem 1.2rem 0.8rem;
-		font-size: 0.82rem;
+		font-size: 0.86rem;
 	}
 	.row {
 		display: flex;
@@ -306,7 +313,6 @@
 	}
 	.k {
 		color: var(--ink-dim);
-		letter-spacing: 0.03em;
 	}
 	.v {
 		color: var(--ink-bright);
@@ -314,7 +320,6 @@
 	.verdict {
 		margin-top: 0.25rem;
 		color: var(--amber);
-		font-size: 0.8rem;
 	}
 	.verdict.ok {
 		color: var(--green);

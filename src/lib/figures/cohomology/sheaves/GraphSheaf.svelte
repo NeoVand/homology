@@ -6,11 +6,11 @@
 	// heat equation, which flows to the nearest global section.
 	import { onMount } from 'svelte';
 	import Svg from '$lib/components/svg/Svg.svelte';
-	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { isFa, t } from '$lib/i18n';
 	import { delta, diffuse, safeStep, sheafDims, type GraphSheaf } from './cellular';
 	import { prefersReducedMotion } from './svgutil';
 	import Icon from '$lib/components/ui/Icon.svelte';
@@ -112,11 +112,13 @@
 	}
 
 	const money = (v: number) => v.toFixed(2);
-	const sym = (i: number) => (names[i] === 'CHF' ? 'CHF\\,' : names[i] === '€' ? '\\text{€}' : names[i] === '£' ? '\\pounds' : '\\$');
 </script>
 
 <div class="wrap" bind:clientWidth={width}>
-	<Svg viewBox={narrow ? '0 0 640 404' : '0 0 640 360'} maxHeight={400} label="Four currencies joined by exchange rates. Each node holds the price of a coffee in its currency; each edge checks whether the two prices agree after conversion.">
+	<Svg viewBox={narrow ? '0 0 640 404' : '0 0 640 360'} maxHeight={400} label={t(
+		'Four currencies joined by exchange rates. Each node holds the price of a coffee in its currency; each edge checks whether the two prices agree after conversion.',
+		'چهار ارز که با نرخ‌های تبدیل به هم وصل شده‌اند. هر رأس قیمتِ یک قهوه را به ارزِ خودش نگه می‌دارد و هر یال وارسی می‌کند که دو قیمت بعد از تبدیل با هم بخوانند.'
+	)}>
 		<!-- edges -->
 		{#each edgeList as [u, v], i (i)}
 			{@const a = pos[u]}
@@ -127,9 +129,9 @@
 			<line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} class="edge" class:ok />
 			<g class="tag" class:ok>
 				<rect x={mx - Z.cw / 2} y={my - Z.ch / 2} width={Z.cw} height={Z.ch} rx="12" />
-				<text x={mx} y={my + Z.dy[0]} text-anchor="middle" class="rate" style:font-size={fs(Z.rate)}>1 {names[u]} = {rates[i].toFixed(2)} {names[v]}</text>
-				<text x={mx} y={my + Z.dy[1]} text-anchor="middle" class="cmp" style:font-size={fs(Z.cmp)}>{money(prices[u])} vs {money(prices[v] / rates[i])}</text>
-				<text x={mx} y={my + Z.dy[2]} text-anchor="middle" class="cur" style:font-size={fs(Z.cur)}>(in {names[u]})</text>
+				<text x={mx} y={my + Z.dy[0]} text-anchor="middle" class="rate" direction="ltr" style:font-size={fs(Z.rate)}>1 {names[u]} = {rates[i].toFixed(2)} {names[v]}</text>
+				<text x={mx} y={my + Z.dy[1]} text-anchor="middle" class="cmp" direction="ltr" style:font-size={fs(Z.cmp)} style:fill={ok ? 'var(--green)' : 'var(--rose)'}>{money(prices[u])} {ok ? '=' : '≠'} {money(prices[v] / rates[i])}</text>
+				<text x={mx} y={my + Z.dy[2]} text-anchor="middle" class="cur" style:font-size={fs(Z.cur)}>{t(`(in ${names[u]})`, `(به ${names[u]})`)}</text>
 			</g>
 		{/each}
 		<!-- vertices -->
@@ -138,7 +140,14 @@
 			<text x={p[0]} y={p[1] + Z.ny[0]} text-anchor="middle" class="cur-big" style:font-size={fs(Z.big)}>{names[i]}</text>
 			<text x={p[0]} y={p[1] + Z.ny[1]} text-anchor="middle" class="price" style:font-size={fs(Z.price)}>{money(prices[i])}</text>
 		{/each}
-		<SvgTeX x={narrow ? 470 : 560} y={narrow ? 384 : 226} tex={isSection ? '\\text{a global section}' : '\\text{not a global section}'} size={narrow ? 24 : 16} color={isSection ? 'var(--green)' : 'var(--rose)'} w={narrow ? 320 : 200} h={narrow ? 36 : 40} />
+		<text
+			x={narrow ? 470 : 548}
+			y={narrow ? 392 : 232}
+			text-anchor="middle"
+			class="sect"
+			style:font-size={fs(narrow ? 23 : 15)}
+			style:fill={isSection ? 'var(--green)' : 'var(--rose)'}>{isSection ? t('a global section', 'یک مقطعِ سراسری') : t('not a global section', 'مقطعِ سراسری نیست')}</text
+		>
 	</Svg>
 
 	<div class="readout ui">
@@ -146,24 +155,29 @@
 			{#each names as n, i (n)}
 				<div class="st">
 					<span class="nm">{n}</span>
-					<button aria-label="lower the {n} price" onclick={() => nudge(i, -0.1)}><Icon icon={MinusIcon} size={14} stroke={1.8} /></button>
+					<button aria-label={t(`lower the ${n} price`, `کم‌کردنِ قیمتِ ${n}`)} onclick={() => nudge(i, -0.1)}><Icon icon={MinusIcon} size={14} stroke={1.8} /></button>
 					<span class="pv nums">{money(prices[i])}</span>
-					<button aria-label="raise the {n} price" onclick={() => nudge(i, 0.1)}><Icon icon={PlusIcon} size={14} stroke={1.8} /></button>
+					<button aria-label={t(`raise the ${n} price`, `زیادکردنِ قیمتِ ${n}`)} onclick={() => nudge(i, 0.1)}><Icon icon={PlusIcon} size={14} stroke={1.8} /></button>
 				</div>
 			{/each}
 		</div>
 		<div class="facts">
-			<span>Around the triangle: <TeX tex={`1.10 \\times 0.80 \\div ${rates[2].toFixed(2)} = ${loop.toFixed(3)}`} /></span>
-			<span><TeX tex={`\\dim H^0 = ${dims.h0}`} /> <span class="dim">(consistent price lists)</span></span>
+			<span>{t('Around the triangle:', 'دورِ مثلث:')} <TeX tex={`1.10 \\times 0.80 \\div ${rates[2].toFixed(2)} = ${loop.toFixed(3)}`} /></span>
+			<span><TeX tex={`\\dim H^0 = ${dims.h0}`} /> <span class="dim">{t('(consistent price lists)', '(فهرست‌های سازگارِ قیمت)')}</span></span>
 			<span><TeX tex={`\\dim H^1 = ${dims.h1}`} /></span>
 		</div>
 		<div class="verdict" class:ok={dims.h0 > 0}>
 			{#if dims.h0 > 0}
-				The rates are consistent around the loop, so consistent price lists exist: pick the euro price and every other
-				price is forced.
+				{t(
+					'The rates are consistent around the loop, so consistent price lists exist: pick the euro price and every other price is forced.',
+					'نرخ‌ها دورِ حلقه با هم سازگارند، پس فهرستِ سازگارِ قیمت وجود دارد: قیمتِ یورو را که انتخاب کنید، بقیهٔ قیمت‌ها ناچار تعیین می‌شوند.'
+				)}
+			{:else if isFa()}
+				آربیتراژ: تبدیلِ پول در یک دورِ کاملِ مثلث، آن را <TeX tex={loop.toFixed(3)} /> برابر می‌کند. در این حالت تنها فهرستی که همه‌جا با خودش
+				می‌خواند فهرستِ صفر است. بگذارید قیمت‌ها آرام بگیرند و ببینید چطور ته می‌کشند.
 			{:else}
-				Arbitrage: converting around the triangle multiplies money by {loop.toFixed(3)}. Then the only price list that
-				agrees everywhere is the zero list — let the prices settle and watch them drain away.
+				Arbitrage: converting around the triangle multiplies money by <TeX tex={loop.toFixed(3)} />. Then the only price list that agrees
+				everywhere is the zero list. Let the prices settle and watch them drain away.
 			{/if}
 		</div>
 	</div>
@@ -172,13 +186,13 @@
 		<Segmented
 			bind:value={rateSet}
 			options={[
-				{ value: 'honest', label: 'Honest rates' },
-				{ value: 'arbitrage', label: 'Arbitrage' }
+				{ value: 'honest', label: t('Honest rates', 'نرخ‌های سازگار') },
+				{ value: 'arbitrage', label: t('Arbitrage', 'آربیتراژ') }
 			]}
-			label="Exchange rates"
+			label={t('Exchange rates', 'نرخ‌های تبدیل')}
 		/>
-		<Button icon={running ? PauseIcon : PlayIcon} onclick={settle} active={running}>{running ? 'Stop' : 'Let prices settle'}</Button>
-		<Button icon={ShuffleIcon} onclick={scramble}>Scramble prices</Button>
+		<Button icon={running ? PauseIcon : PlayIcon} onclick={settle} active={running}>{running ? t('Stop', 'ایست') : t('Let prices settle', 'آرام‌گرفتنِ قیمت‌ها')}</Button>
+		<Button icon={ShuffleIcon} onclick={scramble}>{t('Scramble prices', 'به‌هم‌ریختنِ قیمت‌ها')}</Button>
 	</Controls>
 </div>
 
@@ -202,21 +216,17 @@
 	.tag.ok rect {
 		stroke: rgba(132, 217, 162, 0.6);
 	}
-	.rate {
+	.wrap text.rate {
 		font-family: var(--font-ui);
 		font-size: 12.5px;
 		fill: var(--ink-dim);
 	}
-	.cmp {
+	.wrap text.cmp {
 		font-family: var(--font-ui);
 		font-size: 14px;
 		font-weight: 600;
-		fill: var(--rose);
 	}
-	.tag.ok .cmp {
-		fill: var(--green);
-	}
-	.cur {
+	.wrap text.cur {
 		font-family: var(--font-ui);
 		font-size: 10.5px;
 		fill: var(--ink-faint);
@@ -227,13 +237,17 @@
 		stroke-width: 2;
 		filter: drop-shadow(0 0 8px rgba(242, 205, 135, 0.35));
 	}
-	.cur-big {
+	.wrap text.sect {
+		font-family: var(--font-ui);
+		font-size: 15px;
+	}
+	.wrap text.cur-big {
 		font-family: var(--font-ui);
 		font-size: 15px;
 		font-weight: 600;
 		fill: var(--gold-bright);
 	}
-	.price {
+	.wrap text.price {
 		font-family: var(--font-ui);
 		font-size: 17px;
 		font-weight: 700;
@@ -251,9 +265,17 @@
 		gap: 0.5rem 1.2rem;
 	}
 	.st {
+		direction: ltr;
 		display: inline-flex;
 		align-items: center;
 		gap: 0.35rem;
+	}
+	@media (max-width: 560px) {
+		.steps {
+			display: grid;
+			grid-template-columns: repeat(2, max-content);
+			justify-content: space-between;
+		}
 	}
 	.nm {
 		color: var(--gold-bright);
@@ -288,7 +310,6 @@
 	}
 	.dim {
 		color: var(--ink-faint);
-		font-size: 0.78rem;
 	}
 	.verdict {
 		color: var(--rose);
