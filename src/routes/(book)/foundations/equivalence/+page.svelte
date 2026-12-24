@@ -1074,7 +1074,11 @@
 	{#snippet solution()}
 		<p>Equivalence relations correspond to partitions, and \(\set{1,2,3}\) has five partitions:</p>
 		\[
-		\set{\set1,\set2,\set3},\quad \set{\set{1,2},\set3},\quad \set{\set{1,3},\set2},\quad \set{\set{2,3},\set1},\quad \set{\set{1,2,3}}.
+		\begin{gathered}
+		\set{\set1,\set2,\set3},\\
+		\set{\set{1,2},\set3},\quad \set{\set{1,3},\set2},\quad \set{\set{2,3},\set1},\\
+		\set{\set{1,2,3}}.
+		\end{gathered}
 		\]
 		<p>The first is equality; the last is “everything is related.” So there are five equivalence relations.</p>
 	{/snippet}
