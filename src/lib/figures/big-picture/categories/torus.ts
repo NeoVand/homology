@@ -79,23 +79,16 @@ export function torusGrid(T: TorusView, nu = 18, nv = 8): Seg[] {
 	return out;
 }
 
-/** A closed curve winding w times around a circle (a "coil"), or a small contractible loop if w = 0. */
+/** The point at time t (0 to 1) of a closed curve that winds w times around a circle, starting at the top; clockwise if w > 0. */
+export function coilPoint(cx: number, cy: number, rho: number, w: number, t: number, amp = 9): [number, number] {
+	const a = 2 * Math.PI * t;
+	// winding number 0: a small loop that can shrink, drawn at the top of the circle
+	if (w === 0) return [cx + amp * 1.4 * Math.sin(a), cy - rho - amp * 1.4 * Math.cos(a) + amp * 0.6];
+	const rr = rho + amp * Math.cos(a) * (Math.abs(w) > 1 ? 1 : 0);
+	return [cx + rr * Math.sin(w * a), cy - rr * Math.cos(w * a)];
+}
+
+/** The whole of that curve as an SVG path. */
 export function coil(cx: number, cy: number, rho: number, w: number, amp = 9, n = 360): string {
-	const pts: string[] = [];
-	for (let k = 0; k <= n; k++) {
-		const t = (2 * Math.PI * k) / n;
-		let x: number;
-		let y: number;
-		if (w === 0) {
-			x = cx + rho * Math.cos(-Math.PI / 2) + amp * 1.4 * Math.cos(t);
-			y = cy + rho * Math.sin(-Math.PI / 2) + amp * 1.4 * Math.sin(t) + amp * 0.6;
-		} else {
-			const a = w * t - Math.PI / 2;
-			const rr = rho + amp * Math.cos(t) * (Math.abs(w) > 1 ? 1 : 0.35);
-			x = cx + rr * Math.cos(a);
-			y = cy + rr * Math.sin(a);
-		}
-		pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
-	}
-	return 'M' + pts.join(' L') + ' Z';
+	return 'M' + Array.from({ length: n + 1 }, (_, k) => coilPoint(cx, cy, rho, w, k / n, amp).map((x) => x.toFixed(1)).join(',')).join(' L') + ' Z';
 }
