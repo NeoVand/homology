@@ -540,7 +540,7 @@
 	</p>
 </Proof>
 
-<Figure num="3.5.9" title="Puncture a line, a plane, a space" hint="Play or scrub">
+<Figure num="3.5.9" title="Puncture a line, a plane, a space" hint="Play or scrub · drag to turn">
 	<DimensionPunctures />
 	{#snippet caption()}
 		Remove a point from \(\R^n\) and let every other point slide along its ray until its distance from the puncture is \(1\). What is left is a sphere \(S^{n-1}\) around the puncture: two points for a line, a circle for a plane, a \(2\)-sphere for space. Homology sees the dimension of that sphere, and hence the dimension of the space.

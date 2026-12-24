@@ -897,7 +897,7 @@
 	The \(2 \times 2\) grid torus, illegal before, is a perfectly good Δ-complex — and so is something much smaller.
 </p>
 
-<Figure num="2.5.12" title="Three Δ-complexes">
+<Figure num="2.5.12" title="Three Δ-complexes" hint="Drag to turn">
 	<DeltaComplexes />
 	{#snippet caption()}
 		Not simplicial complexes, but legitimate Δ-complexes: the pieces, and what they glue up to. A circle from one edge whose two ends

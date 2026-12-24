@@ -1,149 +1,159 @@
 <script lang="ts">
-	// Figure 3.1.7 (static) — holes in dimensions 0, 1 and 2: points in
-	// different pieces, a loop around an empty disk, a sphere around an empty
-	// ball. Three panels that sit in a row on wide screens and wrap on phones.
-	import Svg from '$lib/components/svg/Svg.svelte';
-	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
+	// Figure 3.1.7 — holes in dimensions 0, 1 and 2: points in different pieces, a
+	// loop around an empty disk, a sphere around an empty ball. The three things
+	// stand side by side in one scene (one below the other on a phone), each
+	// turning about its own centre.
+	import type * as THREE_NS from 'three';
+	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { num, t } from '$lib/i18n';
+	import { tex } from '$lib/katex/render';
+	import { color, dotTexture, faceMaterial, glassMesh, glowPoint, glowTube } from '$lib/three/materials';
+	import { shelf } from '$lib/three/shelf';
+	import { curveOf, flatCircle, sphere, surfaceGeometry } from '$lib/three/surfaces';
+
+	const panels = [
+		{
+			b: 'b_0 = 2',
+			what: () => t('two pieces', 'دو تکه'),
+			say: () =>
+				t(
+					'Dimension 0: a triangle and a separate edge; a gold point p on the triangle and a gold point q on the edge cannot be joined by a path.',
+					'بُعد ۰: یک مثلث و یک یال جدا از آن؛ نقطهٔ طلایی p روی مثلث و نقطهٔ طلایی q روی یال را با هیچ مسیری نمی‌توان به هم وصل کرد.'
+				)
+		},
+		{ b: 'b_1 = 1', what: () => t('one loop', 'یک طوقه'), say: () => t('Dimension 1: a gold loop around an empty disk.', 'بُعد ۱: طوقه‌ای طلایی دور قرصی خالی.') },
+		{ b: 'b_2 = 1', what: () => t('one void', 'یک کاواک'), say: () => t('Dimension 2: a gold sphere around an empty glowing ball.', 'بُعد ۲: کره‌ای طلایی دور گویی خالی و درخشان.') }
+	];
+	let cw = $state(800);
+	const narrow = $derived(cw < 560);
+
+	function setup(ctx: SceneContext) {
+		const { THREE, reducedMotion } = ctx;
+		const { slots, label, update } = shelf(ctx, 3, (w) =>
+			[0, 1, 2].map((i) => (w < 560 ? { x: 0.3, y: (0.92 * (i + 0.5)) / 3, size: Math.min(50, (0.25 * w) / 1.6) } : { x: (i + 0.5) / 3, y: 0.44, size: Math.min(62, w / 3 / 3.6) }))
+		);
+		const [pieces, ring, ball] = slots;
+		const V = (x: number, z: number) => new THREE.Vector3(x, 0, z);
+		const line = (a: THREE_NS.Vector3, b: THREE_NS.Vector3) =>
+			pieces.add(glowTube(new THREE.LineCurve3(a, b), { color: 0xb9b19c, radius: 0.022, segments: 2, halo: false, intensity: 0.85, xray: 0 }));
+
+		// ── two pieces: a triangle and an edge, with p on one and q on the other
+		const [A, B, P, Q, E] = [V(-1.3, 0.25), V(-0.55, -0.8), V(-0.1, 0.62), V(0.62, -0.45), V(1.3, 0.55)];
+		line(A, B);
+		line(B, P);
+		line(P, A);
+		line(Q, E);
+		for (const v of [A, B, E]) pieces.add(glowPoint(v, { color: 'ivory', size: 0.07, halo: 4, xray: 0 }));
+		for (const v of [P, Q]) pieces.add(glowPoint(v, { color: 'goldBright', size: 0.09, halo: 8, xray: 0 }));
+		// the path that cannot be: dots from p towards q, broken by a cross
+		const way = new THREE.QuadraticBezierCurve3(P, V(0.75, 0.5), Q);
+		for (let k = 2; k <= 11; k++) if (Math.abs(k - 6.5) > 1) pieces.add(glowPoint(way.getPoint(k / 13), { color: 'rose', size: 0.026, halo: 3, xray: 0 }));
+		const x = way.getPoint(0.5);
+		label(0, [x.x, 0, x.z], '✗', { className: 'rose cross' });
+		label(0, [P.x - 0.04, 0, P.z + 0.42], tex('p'), { className: 'gold' });
+		label(0, [Q.x - 0.02, 0, Q.z - 0.46], tex('q'), { className: 'gold' });
+
+		// ── one loop, around an empty disk
+		ring.add(glowTube(flatCircle(1.12), { color: 'goldBright', radius: 0.04, closed: true, haloScale: 2.8, xray: 0 }));
+		ring.add(new THREE.Mesh(new THREE.CircleGeometry(1.08, 72).rotateX(-Math.PI / 2), faceMaterial('rose', 0.1)));
+		label(1, [0, 0, 0], t('empty', 'خالی'), { className: 'rose' });
+
+		// ── one void, inside a sphere
+		const R = 1.12;
+		const glow = new THREE.Sprite(
+			new THREE.SpriteMaterial({ map: dotTexture(), color: color('rose'), transparent: true, opacity: 0.62, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending })
+		);
+		glow.scale.setScalar(2.5);
+		glow.renderOrder = 1;
+		ball.add(glow, glassMesh(surfaceGeometry(sphere(R), 96, 64), { layers: 'all', opacity: 0.42, grid: [24, 12], gridStrength: 0.34, gridColor: 'goldPale', tint: 'gold', tintMix: 0.7, film: 0.12, brightness: 1.1 }));
+		// three hoops of gold hold the outline together from every side
+		const hoops: ((a: number, p: THREE_NS.Vector3) => THREE_NS.Vector3)[] = [
+			(a, p) => p.set(R * Math.cos(a), 0, R * Math.sin(a)),
+			(a, p) => p.set(R * Math.cos(a), R * Math.sin(a), 0),
+			(a, p) => p.set(0, R * Math.sin(a), R * Math.cos(a))
+		];
+		for (const f of hoops) ball.add(glowTube(curveOf((s, p) => f(2 * Math.PI * s, p)), { color: 'goldBright', radius: 0.016, closed: true, haloScale: 3, xray: 0 }));
+		label(2, [0, 0, 0], t('void', 'کاواک'), { className: 'rose' });
+
+		let time = 0;
+		return {
+			update(_: number, dt: number) {
+				if (!reducedMotion) {
+					time += dt;
+					slots.forEach((g) => (g.userData.turn = 0.4 * Math.sin(time * 0.45)));
+				}
+				update();
+				return reducedMotion ? false : undefined;
+			}
+		};
+	}
 </script>
 
-<div class="panels">
-	<div class="dimpanel">
-		<Svg viewBox="0 0 220 262" maxHeight={314} label={t('Dimension 0: a triangle and a separate edge; a gold point p on the triangle and a gold point q on the edge cannot be joined by a path.', 'بُعد ۰: یک مثلث و یک یال جدا از آن؛ نقطهٔ طلایی p روی مثلث و نقطهٔ طلایی q روی یال را با هیچ مسیری نمی‌توان به هم وصل کرد.')}>
-			<line x1="34" y1="150" x2="82" y2="104" class="e" />
-			<line x1="82" y1="104" x2="106" y2="160" class="e" />
-			<line x1="34" y1="150" x2="106" y2="160" class="e" />
-			<line x1="146" y1="112" x2="186" y2="164" class="e" />
-			<path d="M 113 154 Q 148 152 144 120" class="gap" />
-			<path d="M 129 132 l 8 8 m 0 -8 l -8 8" class="cross" />
-			<circle cx="34" cy="150" r="6" class="v" />
-			<circle cx="82" cy="104" r="6" class="v" />
-			<circle cx="106" cy="160" r="10" class="halo" />
-			<circle cx="106" cy="160" r="6.5" class="v gold" />
-			<circle cx="146" cy="112" r="10" class="halo" />
-			<circle cx="146" cy="112" r="6.5" class="v gold" />
-			<circle cx="186" cy="164" r="6" class="v" />
-			<SvgTeX x={106} y={186} tex="p" color="var(--gold-bright)" size={19} />
-			<SvgTeX x={146} y={88} tex="q" color="var(--gold-bright)" size={19} />
-			<text x="110" y="37" class="w dim">{t('dimension', 'بُعد')} {num(0)}</text>
-			<SvgTeX x={110} y={218} tex="b_0 = 2" color="var(--ink-bright)" size={19} w={210} />
-			<text x="110" y="248" class="w">{t('two pieces', 'دو تکه')}</text>
-		</Svg>
-	</div>
-	<div class="dimpanel">
-		<Svg viewBox="0 0 220 262" maxHeight={314} label={t('Dimension 1: a gold loop around an empty disk.', 'بُعد ۱: طوقه‌ای طلایی دور قرصی خالی.')}>
-			<circle cx="110" cy="128" r="58" fill="url(#hbd-disk)" />
-			<circle cx="110" cy="128" r="64" class="ring-halo" />
-			<circle cx="110" cy="128" r="64" class="ring" />
-			<text x="110" y="133" class="w rose">{t('empty', 'خالی')}</text>
-			<text x="110" y="37" class="w dim">{t('dimension', 'بُعد')} {num(1)}</text>
-			<SvgTeX x={110} y={218} tex="b_1 = 1" color="var(--ink-bright)" size={19} w={210} />
-			<text x="110" y="248" class="w">{t('one loop', 'یک طوقه')}</text>
-			<defs>
-				<radialGradient id="hbd-disk" cx="0.5" cy="0.5" r="0.5">
-					<stop offset="0" stop-color="#f28db6" stop-opacity="0.22" />
-					<stop offset="1" stop-color="#f28db6" stop-opacity="0.04" />
-				</radialGradient>
-			</defs>
-		</Svg>
-	</div>
-	<div class="dimpanel">
-		<Svg viewBox="0 0 220 262" maxHeight={314} label={t('Dimension 2: a gold sphere around an empty glowing ball.', 'بُعد ۲: کره‌ای طلایی دور گویی خالی و درخشان.')}>
-			<defs>
-				<radialGradient id="hbd-void" cx="0.5" cy="0.5" r="0.5">
-					<stop offset="0" stop-color="#f28db6" stop-opacity="0.34" />
-					<stop offset="0.7" stop-color="#f28db6" stop-opacity="0.12" />
-					<stop offset="1" stop-color="#f28db6" stop-opacity="0" />
-				</radialGradient>
-				<radialGradient id="hbd-sphere" cx="0.36" cy="0.32" r="0.75">
-					<stop offset="0" stop-color="#fff1c8" stop-opacity="0.35" />
-					<stop offset="0.45" stop-color="#d8b26e" stop-opacity="0.16" />
-					<stop offset="1" stop-color="#8f7cf7" stop-opacity="0.12" />
-				</radialGradient>
-			</defs>
-			<circle cx="110" cy="128" r="64" fill="url(#hbd-sphere)" />
-			<circle cx="110" cy="128" r="52" fill="url(#hbd-void)" />
-			<ellipse cx="110" cy="120" rx="64" ry="18" class="lat" />
-			<circle cx="110" cy="128" r="64" class="ring-halo" />
-			<circle cx="110" cy="128" r="64" class="ring" />
-			<text x="110" y="161" class="w rose">{t('void', 'کاواک')}</text>
-			<text x="110" y="37" class="w dim">{t('dimension', 'بُعد')} {num(2)}</text>
-			<SvgTeX x={110} y={218} tex="b_2 = 1" color="var(--ink-bright)" size={19} w={210} />
-			<text x="110" y="248" class="w">{t('one void', 'یک کاواک')}</text>
-		</Svg>
-	</div>
+<div class="holes" class:narrow dir="ltr" bind:clientWidth={cw}>
+	{#key narrow}
+		<Scene3D
+			{setup}
+			height={narrow ? 500 : 300}
+			camera={{ position: [0, 11.5, 17.4], target: [0, 0, 0], fov: 9 }}
+			label={panels.map((p) => p.say()).join(' ')}
+		>
+			<div class="words">
+				{#each panels as p, i (i)}
+					<div class="col" dir="auto">
+						<span class="dim">{t('dimension', 'بُعد')} {num(i)}</span>
+						<div class="is">
+							<span class="b">{@html tex(p.b)}</span>
+							<span>{p.what()}</span>
+						</div>
+					</div>
+				{/each}
+			</div>
+		</Scene3D>
+	{/key}
 </div>
 
 <style>
-	.panels {
+	.words {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		pointer-events: none !important;
+	}
+	.col {
 		display: flex;
-		flex-wrap: wrap;
+		flex-direction: column;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.8rem 0 0.7rem;
+		color: var(--ink);
+	}
+	.dim {
+		color: var(--ink-dim);
+	}
+	.is {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.15rem;
+	}
+	.b {
+		font-size: 1.12rem;
+		color: var(--ink-bright);
+	}
+	.narrow .words {
+		grid-template-columns: 1fr;
+		grid-template-rows: repeat(3, 1fr);
+		padding-left: 60%;
+		padding-bottom: 40px;
+	}
+	.narrow .col {
 		justify-content: center;
-		gap: 0 0.5rem;
-		padding: 0.6rem 0.8rem 0.2rem;
+		gap: 0.35rem;
+		padding: 0;
 	}
-	.dimpanel {
-		flex: 1 1 150px;
-		max-width: 230px;
-	}
-	.w {
-		font-family: var(--font-body);
-		font-size: 16px;
-		fill: var(--ink);
-		text-anchor: middle;
-	}
-	.w.dim {
-		fill: var(--ink-dim);
-	}
-	.w.rose {
-		fill: var(--rose);
-	}
-	.e {
-		stroke: rgba(206, 198, 176, 0.55);
-		stroke-width: 2.2;
-		stroke-linecap: round;
-	}
-	.v {
-		fill: url(#vertex-fill);
-		stroke: rgba(6, 9, 18, 0.9);
-		stroke-width: 1.4;
-	}
-	.v.gold {
-		fill: var(--gold-bright);
-	}
-	.halo {
-		fill: var(--gold-bright);
-		opacity: 0.3;
-		filter: blur(3px);
-	}
-	.gap {
-		fill: none;
-		stroke: var(--rose);
-		stroke-width: 2;
-		stroke-dasharray: 2 5;
-		stroke-linecap: round;
-	}
-	.cross {
-		stroke: var(--rose);
-		stroke-width: 2.2;
-		stroke-linecap: round;
-	}
-	.ring {
-		fill: none;
-		stroke: var(--gold-bright);
-		stroke-width: 3.4;
-	}
-	.ring-halo {
-		fill: none;
-		stroke: var(--gold-bright);
-		stroke-width: 11;
-		opacity: 0.22;
-		filter: blur(3px);
-	}
-	.lat {
-		fill: none;
-		stroke: rgba(244, 215, 156, 0.4);
-		stroke-width: 1.2;
-		stroke-dasharray: 4 4;
+	.holes :global(.lbl3d.cross) {
+		font-family: var(--font-ui);
+		font-weight: 700;
 	}
 </style>

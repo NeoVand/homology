@@ -6,14 +6,18 @@
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import GluingSquare from '$lib/components/svg/GluingSquare.svelte';
+	import type * as THREE_NS from 'three';
+	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { t } from '$lib/i18n';
+	import { tex } from '$lib/katex/render';
+	import { arrowHead, faceMaterial, glassMesh, glowPoint, glowTube } from '$lib/three/materials';
+	import { shelf } from '$lib/three/shelf';
+	import { curveOf, flatCircle, sphere, surfaceGeometry, torus } from '$lib/three/surfaces';
 
 	let cw = $state(700);
-	// one below the other on wide plates, side by side on a phone
+	// the pieces above and the spaces below on wide plates; side by side on a phone
 	const side = $derived(cw < 560);
-	const box = $derived(side ? '0 0 430 178' : '0 0 220 346');
-	const place = $derived(side ? 'translate(215 0)' : 'translate(0 178)');
-	const arrow = $derived(side ? 'M 206 90 h 20 m -7 -6 l 7 6 l -7 6' : 'M 110 166 v 18 m -6 -7 l 6 7 l 6 -7');
+	const box = $derived(side ? '0 0 226 172' : '0 0 220 182');
 
 	type P = [number, number];
 	/** a chevron at p, pointing along the direction d */
@@ -24,24 +28,9 @@
 		return `M ${x - ux * s - uy * s * 0.85} ${y - uy * s + ux * s * 0.85} L ${x} ${y} L ${x - ux * s + uy * s * 0.85} ${y - uy * s - ux * s * 0.85}`;
 	}
 	const chev = (a: P, b: P, s = 7) => chevAt([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], [b[0] - a[0], b[1] - a[1]], s);
-	const path = (ps: P[]) => ps.map((p, i) => `${i ? 'L' : 'M'} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
-
-	/** cut a curve into its stretches in front (drawn solid) and behind (drawn faint) */
-	function stretches(at: (s: number) => { p: P; front: boolean }, n = 160): { d: string; front: boolean }[] {
-		const out: { ps: P[]; front: boolean }[] = [];
-		for (let i = 0; i <= n; i++) {
-			const { p, front } = at(i / n);
-			const last = out.at(-1);
-			if (last && last.front === front) last.ps.push(p);
-			else out.push({ ps: last ? [last.ps.at(-1)!, p] : [p], front });
-		}
-		return out.map((s) => ({ d: path(s.ps), front: s.front }));
-	}
-	const rad = Math.PI / 180;
-
 	const cols = ['var(--gold-bright)', 'var(--teal)', 'var(--violet)'];
 
-	// ── the sphere: two triangles, then a ball with their edges round its equator
+	// the two triangles of the sphere
 	const sphereTri = (ox: number): P[] => [
 		[ox + 15, 124],
 		[ox + 95, 124],
@@ -53,67 +42,129 @@
 		[1, 2],
 		[0, 2]
 	];
-	const B = { x: 110, y: 82, r: 58, q: 20 };
-	const eq = (deg: number): P => [B.x + B.r * Math.cos(deg * rad), B.y - B.q * Math.sin(deg * rad)];
-	const corner = [218, 322, 90];
-	const equator = [
-		[218, 322],
-		[322, 450],
-		[218, 90]
-	].map(([a, b], i) => {
-		const mid = [270, 402, 138][i];
-		const e = 1 * Math.sign(b - a);
-		return {
-			col: cols[i],
-			parts: stretches((s) => {
-				const deg = a + (b - a) * s;
-				return { p: eq(deg), front: Math.sin(deg * rad) <= 0 };
-			}),
-			chev: chevAt(eq(mid), [eq(mid + e)[0] - eq(mid - e)[0], eq(mid + e)[1] - eq(mid - e)[1]], 6)
-		};
-	});
 
-	// ── the torus, seen from outside and above, with the curves a, b, c of the square on it
-	const T = { x: 110, y: 86, R: 62, r: 27, s: 0.74 };
-	const c = Math.sqrt(1 - T.s * T.s);
-	/** the point of the square with coordinates (x, y), 0 ≤ x, y ≤ 1: a runs round the tube, b round the hole, as in 2.2 */
-	function onTorus(x: number, y: number): { p: P; front: boolean } {
-		const u = -118 * rad + 2 * Math.PI * y;
-		const v = 62 * rad - 2 * Math.PI * x;
-		const w = T.R + T.r * Math.cos(v);
+	function setup(ctx: SceneContext) {
+		const { THREE, reducedMotion } = ctx;
+		const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+		const [GOLD, TEAL, VIOLET] = ['goldBright', 'teal', 'violet'] as const;
+		// in a row under the pieces; one below the other, beside them, on a phone
+		const { slots, label, update } = shelf(ctx, 3, (w) =>
+			[0, 1, 2].map((i) => (w < 330 ? { x: 0.5, y: (i + 0.45) / 3, size: Math.min(54, w / 3.3) } : { x: (i + 0.5) / 3, y: 0.5, size: Math.min(60, w / 3 / 3.4) }))
+		);
+		const things = slots.map((slot) => {
+			const g = new THREE.Group();
+			slot.add(g);
+			return g;
+		});
+		const edge = (g: THREE_NS.Group, c: THREE_NS.Curve<THREE_NS.Vector3>, color: 'goldBright' | 'teal' | 'violet', at: number, closed = false) =>
+			g.add(glowTube(c, { color, radius: 0.026, segments: 160, closed, haloScale: 2.6, xray: 0.34 }), arrowHead(c, at, { color, size: 0.25, xray: 0.3 }));
+		const vertex = (g: THREE_NS.Group, p: THREE_NS.Vector3) => g.add(glowPoint(p, { color: 0xf6efdc, size: 0.062, halo: 4.5 }));
+		/** a coloured skin on a surface: a grid of points, two triangles to each little square */
+		function skin(g: THREE_NS.Group, f: (a: number, b: number) => THREE_NS.Vector3, colour: 'blue' | 'rose', n = 64) {
+			const geo = new THREE.PlaneGeometry(1, 1, n, n);
+			const pos = geo.attributes.position;
+			for (let j = 0; j <= n; j++)
+				for (let i = 0; i <= n; i++) {
+					const p = f(i / n, j / n);
+					pos.setXYZ(j * (n + 1) + i, p.x, p.y, p.z);
+				}
+			const m = new THREE.Mesh(geo, faceMaterial(colour, 0.34));
+			m.renderOrder = 3;
+			g.add(m);
+		}
+		const GLASS = { opacity: 0.62, grid: [0, 0] as [number, number], brightness: 0.75, film: 0.3 };
+
+		// ── a circle: the edge a, its two ends at the vertex v
+		const ring = flatCircle(1.05);
+		const [circle, ball, tyre] = things;
+		// from the vertex, at the front, all the way round
+		const a0 = curveOf((s, p) => ring.getPoint(0.25 - s, p));
+		edge(circle, a0, GOLD, 0.5, true);
+		vertex(circle, a0.getPoint(0));
+		label(0, [0, 0, 1.4], tex('v'));
+		label(0, [0, 0, -0.68], tex('a'), { className: 'gold' });
+
+		// ── a sphere: the two triangles are its halves, their three edges run round the equator
+		const R = 1.12;
+		ball.add(glassMesh(surfaceGeometry(sphere(R), 96, 64), GLASS));
+		for (const up of [1, -1])
+			skin(
+				ball,
+				(u, v) => {
+					const [th, h] = [2 * Math.PI * u, (Math.PI / 2) * v];
+					return V(Math.cos(h) * Math.cos(th), up * Math.sin(h), Math.cos(h) * Math.sin(th)).multiplyScalar(R + 0.004);
+				},
+				up > 0 ? 'blue' : 'rose'
+			);
+		const rad = Math.PI / 180;
+		const equator = (deg: number, r = R) => V(r * Math.cos(deg * rad), 0, -r * Math.sin(deg * rad));
+		const corner = [218, 322, 450];
+		// the corners in order round the equator; the edge from 0 to 2 goes the other way
+		([
+			[218, 322, GOLD],
+			[322, 450, TEAL],
+			[218, 90, VIOLET]
+		] as const).forEach(([from, to, colour]) => edge(ball, curveOf((s, p) => p.copy(equator(from + (to - from) * s))), colour, 0.52));
+		corner.forEach((deg, i) => {
+			const p = equator(deg);
+			vertex(ball, p);
+			const q = equator(deg, R + 0.36);
+			label(1, [q.x, i === 2 ? 0 : -0.16, q.z], tex(String(i)));
+		});
+
+		// ── the torus, with the curves a, b, c of the square on it
+		const [RR, r] = [1, 0.43];
+		/** the point of the square with coordinates (x, y), 0 ≤ x, y ≤ 1: a runs round the tube, b round the hole, as in 2.2 */
+		const at = (x: number, y: number, lift = 0) => {
+			const u = -118 * rad + 2 * Math.PI * y;
+			const v = 62 * rad - 2 * Math.PI * x;
+			const w = RR + (r + lift) * Math.cos(v);
+			return V(w * Math.cos(u), (r + lift) * Math.sin(v), -w * Math.sin(u));
+		};
+		tyre.add(glassMesh(surfaceGeometry(torus(RR, r), 128, 56), GLASS));
+		skin(tyre, (s, k) => at(s * k, k, 0.004), 'blue', 96); // U, above the diagonal
+		skin(tyre, (s, k) => at(k, s * k, 0.004), 'rose', 96); // L, below it
+		edge(tyre, curveOf((s, p) => p.copy(at(s, 0))), GOLD, 0.16, true);
+		edge(tyre, curveOf((s, p) => p.copy(at(0, s))), TEAL, 0.2, true);
+		edge(tyre, curveOf((s, p) => p.copy(at(s, s))), VIOLET, 0.24, true);
+		vertex(tyre, at(0, 0));
+		for (const [name, x, y, className] of [
+			['a', 0.2, -0.045, 'gold'],
+			['b', -0.07, 0.17, 'teal'],
+			['c', 0.31, 0.24, 'violet']
+		] as const) {
+			const p = at(x, y, 0.03);
+			const n = at(x, y, 1).sub(p);
+			label(2, [p.x, p.y, p.z], tex(name), { className, out: [n.x, n.y, n.z] });
+		}
+
+		let time = 0;
 		return {
-			p: [T.x + w * Math.cos(u), T.y - (w * Math.sin(u) * T.s + T.r * Math.sin(v) * c)],
-			front: Math.sin(v) * T.s - Math.cos(v) * Math.sin(u) * c > 0
+			update(_: number, dt: number) {
+				if (!reducedMotion) {
+					time += dt;
+					slots.forEach((g) => (g.userData.turn = 0.3 * Math.sin(time * 0.5)));
+				}
+				update();
+				return reducedMotion ? false : undefined;
+			}
 		};
 	}
-	/** the outline: the ellipse of the core circle, pushed out (or in) by r along its normal */
-	const outline = (sgn: 1 | -1) =>
-		path(
-			Array.from({ length: 121 }, (_, i): P => {
-				const a = (i / 120) * 2 * Math.PI;
-				const [nx, ny] = [Math.cos(a) * T.s, Math.sin(a)];
-				const L = Math.hypot(nx, ny);
-				return [T.x + T.R * Math.cos(a) + (sgn * T.r * nx) / L, T.y + T.R * T.s * Math.sin(a) + (sgn * T.r * ny) / L];
-			})
-		) + ' Z';
-	const torusCurve = (at: (s: number) => [number, number], mid: number, col: string) => {
-		const q = (s: number) => onTorus(...at(s));
-		const [m, n] = [q(mid - 0.01).p, q(mid + 0.01).p];
-		return { col, parts: stretches(q), chev: chevAt(q(mid).p, [n[0] - m[0], n[1] - m[1]], 6), at: q(mid).p };
-	};
-	const curves = [torusCurve((s) => [s, 0], 0.12, cols[0]), torusCurve((s) => [0, s], 0.2, cols[1]), torusCurve((s) => [s, s], 0.24, cols[2])];
 </script>
 
-{#snippet curve(k: { col: string; parts: { d: string; front: boolean }[]; chev: string })}
-	{#each k.parts as s, i (i)}
-		<path d={s.d} class="e" class:behind={!s.front} style="stroke:{k.col}" />
-	{/each}
-	<path d={k.chev} class="chev" style="stroke:{k.col}" />
+{#snippet words(name: string, count: string)}
+	<div class="words" dir="auto">
+		<div class="t ui">{name}</div>
+		<div class="c ui">{count}</div>
+	</div>
+{/snippet}
+{#snippet arrow()}
+	<path d={side ? 'M 206 86 h 18 m -7 -6 l 7 6 l -7 6' : 'M 110 160 v 18 m -6 -7 l 6 7 l 6 -7'} class="to" />
 {/snippet}
 
 <div class="grid" class:side bind:clientWidth={cw}>
-	<div class="cell">
-		<Svg viewBox={box} maxHeight={380} label={t('One edge whose two ends are glued to one vertex, which gives a circle', 'یک یال که دو سرش به یک رأس چسبیده‌اند و دایره‌ای می‌سازد')}>
+	<div class="cell one">
+		<Svg viewBox={box} maxHeight={200} label={t('One edge whose two ends are glued to one vertex, which gives a circle', 'یک یال که دو سرش به یک رأس چسبیده‌اند و دایره‌ای می‌سازد')}>
 			<line x1="40" y1="90" x2="180" y2="90" class="e" style="stroke:{cols[0]}" />
 			<path d={chev([40, 90], [180, 90], 8)} class="chev" style="stroke:{cols[0]}" />
 			{#each [40, 180] as x (x)}
@@ -121,20 +172,12 @@
 				<SvgTeX {x} y={113} tex="v" size={17} w={30} h={26} />
 			{/each}
 			<SvgTeX x={110} y={66} tex="a" size={18} color={cols[0]} w={30} h={28} />
-			<path d={arrow} class="to" />
-			<g transform={place}>
-				<circle cx="110" cy="82" r="52" class="e" style="stroke:{cols[0]}" />
-				<path d={chevAt([110, 30], [-1, 0], 8)} class="chev" style="stroke:{cols[0]}" />
-				<circle cx="110" cy="134" r="6" class="v" />
-				<SvgTeX x={110} y={156} tex="v" size={17} w={30} h={26} />
-				<SvgTeX x={110} y={52} tex="a" size={18} color={cols[0]} w={30} h={28} />
-			</g>
+			{@render arrow()}
 		</Svg>
-		<div class="t ui">{t('A circle', 'دایره')}</div>
-		<div class="c ui">{t('1 vertex, 1 edge', '۱ رأس، ۱ یال')}</div>
+		{#if side}{@render words(t('A circle', 'دایره'), t('1 vertex, 1 edge', '۱ رأس، ۱ یال'))}{/if}
 	</div>
-	<div class="cell">
-		<Svg viewBox={box} maxHeight={380} label={t('Two triangles glued along their whole boundaries, which gives a sphere with the three edges round its equator', 'دو مثلث که سراسر مرزهایشان به هم چسبیده است و کره‌ای می‌سازند با سه یال دور استوایش')}>
+	<div class="cell two">
+		<Svg viewBox={box} maxHeight={200} label={t('Two triangles glued along their whole boundaries, which gives a sphere with the three edges round its equator', 'دو مثلث که سراسر مرزهایشان به هم چسبیده است و کره‌ای می‌سازند با سه یال دور استوایش')}>
 			{#each [0, 110] as ox, k (k)}
 				{@const Q = sphereTri(ox)}
 				<polygon points={Q.map((p) => p.join(',')).join(' ')} class="tri" class:second={k === 1} />
@@ -148,24 +191,12 @@
 					<SvgTeX x={p[0]} y={p[1] + (i === 2 ? -16 : 18)} tex={String(i)} size={15} w={24} h={22} />
 				{/each}
 			{/each}
-			<path d={arrow} class="to" />
-			<g transform={place}>
-				<path d="M {B.x - B.r} {B.y} A {B.r} {B.r} 0 0 1 {B.x + B.r} {B.y} A {B.r} {B.q} 0 0 1 {B.x - B.r} {B.y}" class="tri top" />
-				<path d="M {B.x - B.r} {B.y} A {B.r} {B.r} 0 0 0 {B.x + B.r} {B.y} A {B.r} {B.q} 0 0 1 {B.x - B.r} {B.y}" class="tri second top" />
-				<circle cx={B.x} cy={B.y} r={B.r} class="rim" />
-				{#each equator as k, i (i)}{@render curve(k)}{/each}
-				{#each corner as deg, i (i)}
-					{@const p = eq(deg)}
-					<circle cx={p[0]} cy={p[1]} r="5.5" class="v" class:far={i === 2} />
-					<SvgTeX x={p[0]} y={p[1] + (i === 2 ? -15 : 18)} tex={String(i)} size={15} w={24} h={22} />
-				{/each}
-			</g>
+			{@render arrow()}
 		</Svg>
-		<div class="t ui">{t('A sphere', 'کره')}</div>
-		<div class="c ui">{t('3 vertices, 3 edges, and 2 triangles with the same three corners', '۳ رأس، ۳ یال و ۲ مثلث با همان سه گوشه')}</div>
+		{#if side}{@render words(t('A sphere', 'کره'), t('3 vertices, 3 edges, and 2 triangles with the same three corners', '۳ رأس، ۳ یال و ۲ مثلث با همان سه گوشه'))}{/if}
 	</div>
-	<div class="cell">
-		<Svg viewBox={box} maxHeight={380} label={t('A square with opposite sides glued, cut by one diagonal into two triangles, and the torus it gives with the three edges on it; all four corners are one vertex', 'مربعی که ضلع‌های روبه‌رویش به هم چسبیده‌اند و یک قطر آن را دو مثلث کرده است، و چنبره‌ای که از آن به دست می‌آید با سه یال رویش؛ هر چهار گوشه یک رأس‌اند')}>
+	<div class="cell three">
+		<Svg viewBox={box} maxHeight={200} label={t('A square with opposite sides glued, cut by one diagonal into two triangles, and the torus it gives with the three edges on it; all four corners are one vertex', 'مربعی که ضلع‌های روبه‌رویش به هم چسبیده‌اند و یک قطر آن را دو مثلث کرده است، و چنبره‌ای که از آن به دست می‌آید با سه یال رویش؛ هر چهار گوشه یک رأس‌اند')}>
 			<polygon points="56,24 164,24 56,132" class="tri" />
 			<polygon points="164,24 164,132 56,132" class="tri second" />
 			<GluingSquare preset="torus" x={56} y={24} size={108} corners />
@@ -174,33 +205,54 @@
 			<SvgTeX x={128} y={82} tex="c" size={17} color={cols[2]} w={24} h={24} />
 			<SvgTeX x={82} y={52} tex="U" size={17} color="var(--ink-dim)" w={24} h={24} />
 			<SvgTeX x={140} y={108} tex="L" size={17} color="var(--ink-dim)" w={24} h={24} />
-			<path d={arrow} class="to" />
-			<g transform={place}>
-				<path d="{outline(1)} {outline(-1)}" class="body" />
-				{#each curves as k, i (i)}{@render curve(k)}{/each}
-				<circle cx={onTorus(0, 0).p[0]} cy={onTorus(0, 0).p[1]} r="5.5" class="v" />
-				<SvgTeX x={curves[0].at[0] - 14} y={curves[0].at[1] + 1} tex="a" size={17} color={cols[0]} w={24} h={24} />
-				<SvgTeX x={curves[1].at[0] + 14} y={curves[1].at[1] + 10} tex="b" size={17} color={cols[1]} w={24} h={24} />
-				<SvgTeX x={curves[2].at[0] - 4} y={curves[2].at[1] + 15} tex="c" size={17} color={cols[2]} w={24} h={24} />
-			</g>
+			{@render arrow()}
 		</Svg>
-		<div class="t ui">{t('A torus', 'چنبره')}</div>
-		<div class="c ui">{t('1 vertex, 3 edges, 2 triangles', '۱ رأس، ۳ یال، ۲ مثلث')}</div>
+		{#if side}{@render words(t('A torus', 'چنبره'), t('1 vertex, 3 edges, 2 triangles', '۱ رأس، ۳ یال، ۲ مثلث'))}{/if}
 	</div>
+	<div class="scene" dir="ltr">
+		{#key side}
+			<Scene3D
+				{setup}
+				height={side ? 570 : 215}
+				camera={{ position: [0, 11.5, 17.4], target: [0, 0, 0], fov: 9 }}
+				label={t('What the pieces glue up to: a circle, a sphere with three edges round its equator, and a torus with three curves on it. Drag to turn them.', 'آنچه از چسباندنِ تکه‌ها به دست می‌آید: دایره، کره‌ای با سه یال دور استوایش، و چنبره‌ای با سه خم رویش. بکشید تا بچرخند.')}
+			/>
+		{/key}
+	</div>
+	{#if !side}
+		{@render words(t('A circle', 'دایره'), t('1 vertex, 1 edge', '۱ رأس، ۱ یال'))}
+		{@render words(t('A sphere', 'کره'), t('3 vertices, 3 edges, and 2 triangles with the same three corners', '۳ رأس، ۳ یال و ۲ مثلث با همان سه گوشه'))}
+		{@render words(t('A torus', 'چنبره'), t('1 vertex, 3 edges, 2 triangles', '۱ رأس، ۳ یال، ۲ مثلث'))}
+	{/if}
 </div>
 
 <style>
 	.grid {
+		direction: ltr;
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 0.6rem;
+		gap: 0 0.6rem;
 		padding: 1rem 1rem 0.9rem;
 	}
-	.grid.side {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 1.2rem;
+	.scene {
+		grid-column: 1 / -1;
+		margin-inline: -0.9rem;
 	}
-	.cell {
+	.grid.side {
+		grid-template-columns: 50% minmax(0, 1fr);
+		grid-template-rows: repeat(3, 190px);
+		padding-right: 0.2rem;
+	}
+	.side .scene {
+		grid-column: 2;
+		grid-row: 1 / span 3;
+		margin-inline: 0;
+	}
+	.side .cell {
+		justify-content: center;
+	}
+	.cell,
+	.words {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -218,32 +270,10 @@
 	.tri.second {
 		fill: rgba(242, 141, 182, 0.12);
 	}
-	.tri.top {
-		fill: rgba(116, 169, 255, 0.2);
-	}
-	.tri.second.top {
-		fill: rgba(242, 141, 182, 0.18);
-	}
-	.rim {
-		fill: none;
-		stroke: rgba(200, 214, 245, 0.45);
-		stroke-width: 1.2;
-	}
-	.body {
-		fill: rgba(116, 169, 255, 0.16);
-		fill-rule: evenodd;
-		stroke: rgba(200, 214, 245, 0.45);
-		stroke-width: 1.2;
-	}
 	.e {
 		fill: none;
 		stroke-width: 2.6;
 		stroke-linecap: round;
-	}
-	.e.behind {
-		opacity: 0.4;
-		stroke-width: 1.8;
-		stroke-dasharray: 3 5;
 	}
 	.to {
 		fill: none;
@@ -256,9 +286,6 @@
 		fill: url(#vertex-fill);
 		stroke: #060912;
 		stroke-width: 1.2;
-	}
-	.v.far {
-		opacity: 0.65;
 	}
 	.t {
 		font-size: 0.82rem;

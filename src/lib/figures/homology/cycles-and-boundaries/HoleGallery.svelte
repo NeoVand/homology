@@ -310,7 +310,7 @@
 		// the object sways, showing that it is solid, and holds still under the pointer
 		let sway = 0;
 		return {
-			update(_, dt) {
+			update(_: number, dt: number) {
 				let changed = false;
 				for (const [m, want] of tints) {
 					const u = m.uniforms.uTintMix;

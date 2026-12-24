@@ -259,7 +259,7 @@
 
 <p>The figure below shows what the overlap has to do with it. Take one closed 1-form on the circle. On the arc \(U\) alone it has a potential, drawn as a ramp over \(U\), and on the arc \(V\) alone it has another. Where the arcs overlap the two potentials have the same differential, so they differ by a constant on each piece of the overlap. Can you raise or lower one ramp until the two join up?</p>
 
-<Figure title="The circle from two arcs" hint="Pick a form · raise the ramp over V and try to close both gaps" num="4.4.5">
+<Figure title="The circle from two arcs" hint="Pick a form · raise the ramp over V and try to close both gaps · drag to turn" num="4.4.5">
 	<MayerVietoris />
 	{#snippet caption()}The circle lies on the floor, covered by two arcs: \(U\) at the back, \(V\) in front. They overlap in two separate pieces, \(W_1\) and \(W_2\) (violet). Heights are potentials of one 1-form, measured in whole turns, and \(c_1\), \(c_2\) are the gaps from the ramp over \(U\) up to the ramp over \(V\). Raising a ramp changes both gaps equally, so their difference \(c_2 - c_1\) is what remains: it is the integral around the circle, and it is \(0\) only if the form is exact. Below the picture, the same story as an exact sequence.{/snippet}
 </Figure>

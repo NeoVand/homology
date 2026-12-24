@@ -5,63 +5,160 @@
 	// W₁, W₂ the ramps differ by constants c₁, c₂. Raising the ramp over V moves
 	// both gaps together, so c₂ − c₁, which is ∮ω, is the obstruction to a single
 	// potential. Below the picture stands the exact sequence that says the same.
-	import Svg from '$lib/components/svg/Svg.svelte';
-	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
+	import type * as THREE_NS from 'three';
+	import Scene3D, { type LabelHandle, type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Slider from '$lib/components/ui/Slider.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { isFa, isolateMath, t } from '$lib/i18n';
+	import { tex } from '$lib/katex/render';
+	import { faceMaterial, glowCore, glowPoint, glowTube } from '$lib/three/materials';
+	import { curveOf } from '$lib/three/surfaces';
 	import { ARC_U, ARC_V, circleForms, jumps, potU, potV, type CircleForm } from './derham';
 
 	let form = $state<CircleForm>('angle');
 	let b = $state(0);
-	// on a narrow figure the drawing is scaled down, and its lettering grows a little
-	let width = $state(640);
-	const kz = $derived(Math.min(1.3, Math.max(1, 600 / (width || 600))));
-
-	// ── the drawing: a circle seen from above and in front ──
-	const W = 640;
-	const H = 400;
-	const cx = W / 2;
-	const cy = 306; // the floor
-	const RX = 196;
-	const RY = 62;
-	const UP = 92; // height of one whole turn
-	const BASE = 1.05; // the floor stands for this many turns below 0
-	const rad = Math.PI / 180;
-	/** the point of the picture above the angle `deg`, at height h (in turns) */
-	const at = (deg: number, h: number): [number, number] => [cx + RX * Math.cos(deg * rad), cy - RY * Math.sin(deg * rad) - (h + BASE) * UP];
-	const floor = (deg: number): [number, number] => at(deg, -BASE);
-	const path = (pts: [number, number][]) => 'M ' + pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' L ');
-	const range = (a0: number, a1: number, n = 90) => Array.from({ length: n + 1 }, (_, i) => a0 + ((a1 - a0) * i) / n);
-
-	function ramp(arc: [number, number], posts: number[], f: (deg: number) => number) {
-		const ds = range(...arc);
-		const top = ds.map((d) => at(d, f(d)));
-		const bottom = ds.map(floor);
-		return {
-			top: path(top),
-			wall: path([...top, ...bottom.toReversed()]) + ' Z',
-			posts: [arc[0], ...posts, arc[1]].map((d) => ({ p: floor(d), q: at(d, f(d)) }))
-		};
-	}
-	const U = $derived(ramp(ARC_U, range(36, 144, 6), (d) => potU(form, d)));
-	const V = $derived(ramp(ARC_V, range(216, 324, 6), (d) => potV(form, d, b)));
 	const gaps = $derived(jumps(form, 0, b));
 	const closed = $derived(gaps.map((g) => Math.abs(g) < 1e-9));
 	const turn = $derived(gaps[1] - gaps[0]);
 
-	const W1 = path(range(145, 215, 30).map(floor));
-	const W2 = path(range(-35, 35, 30).map(floor));
-	const ring = path(range(0, 360, 120).map(floor));
+	// ── the scene: the circle lies on the floor, heights are in whole turns ──
+	const R = 2.05;
+	const UP = 1.02; // height of one whole turn
+	const BASE = 1.05; // the floor stands for this many turns below 0
+	const rad = Math.PI / 180;
+	let cw = $state(800);
+	const narrow = $derived(cw < 560);
+	let draw: (() => void) | null = null;
+	$effect(() => {
+		void [form, b];
+		draw?.();
+	});
 
-	// the gap over W₁ stands at the angle 180° (the far left), the one over W₂ at 0°
-	const marks = $derived([
-		{ x: at(180, 0)[0], y0: at(180, potU(form, 180))[1], y1: at(180, potV(form, 180, b))[1], c: gaps[0], side: -1, name: 'c_1' },
-		{ x: at(0, 0)[0], y0: at(0, potU(form, 0))[1], y1: at(360, potV(form, 360, b))[1], c: gaps[1], side: 1, name: 'c_2' }
-	]);
+	function setup({ THREE, scene, camera, label, invalidate }: SceneContext) {
+		/** the point above the angle `deg` (degrees), at height h (turns); 90° is at the back */
+		const at = (deg: number, h: number, p = new THREE.Vector3(), r = R) => p.set(r * Math.cos(deg * rad), (h + BASE) * UP - 1.12, -r * Math.sin(deg * rad));
+		const along = (a0: number, a1: number, f: (deg: number) => number, r = R) => curveOf((s, p) => at(a0 + (a1 - a0) * s, f(a0 + (a1 - a0) * s), p, r));
+		const flat = () => -BASE;
+
+		// the floor, the circle, and the two overlaps
+		const floor = new THREE.Mesh(new THREE.CircleGeometry(R, 96).rotateX(-Math.PI / 2), faceMaterial('blue', 0.06));
+		floor.position.y = at(0, -BASE).y - 0.004;
+		floor.renderOrder = -1;
+		scene.add(floor, glowTube(along(0, 360, flat), { color: 0xc9c2b0, radius: 0.014, closed: true, halo: false, intensity: 0.7 }));
+		for (const [a0, a1] of [
+			[145, 215],
+			[-35, 35]
+		])
+			scene.add(glowTube(along(a0, a1, flat), { color: 'violet', radius: 0.042, segments: 60 }));
+
+		// the ramps: a translucent wall from the floor up to the potential, its edge a glowing curve
+		const N = 90;
+		const ramps = [
+			{ arc: ARC_U, posts: [36, 54, 72, 90, 108, 126, 144], colour: 'goldBright' as const, f: (d: number) => potU(form, d) },
+			{ arc: ARC_V, posts: [216, 234, 252, 270, 288, 306, 324], colour: 'teal' as const, f: (d: number) => potV(form, d, b) }
+		].map((r) => {
+			const wall = new THREE.PlaneGeometry(1, 1, N, 1);
+			const mesh = new THREE.Mesh(wall, faceMaterial(r.colour, 0.15));
+			mesh.frustumCulled = false;
+			const posts = [r.arc[0], ...r.posts, r.arc[1]];
+			const lines = new THREE.BufferGeometry();
+			lines.setAttribute('position', new THREE.BufferAttribute(new Float32Array(posts.length * 6), 3));
+			const m = new THREE.LineBasicMaterial({ color: (mesh.material as THREE_NS.MeshBasicMaterial).color, transparent: true, opacity: 0.34, depthWrite: false });
+			const seg = new THREE.LineSegments(lines, m);
+			seg.frustumCulled = false;
+			const top = new THREE.Group();
+			scene.add(mesh, seg, top);
+			return { ...r, wall, posts, lines, top };
+		});
+		// what is thrown away and drawn again: the top edges and the marks of the gaps
+		const marks = new THREE.Group();
+		scene.add(marks);
+		const empty = (g: THREE_NS.Group) => {
+			g.traverse((o) => {
+				const m = o as THREE_NS.Mesh;
+				m.geometry?.dispose?.();
+				(m.material as THREE_NS.Material | undefined)?.dispose?.();
+			});
+			g.clear();
+		};
+		const names = {
+			U: label([0, 0, 0], tex('U'), { className: 'gold big' }),
+			V: label([0, 0, 0], tex('V'), { className: 'teal big' }),
+			W1: label(at(180, -BASE, undefined, R + 0.34), tex('W_1'), { className: 'violet' }),
+			W2: label(at(0, -BASE, undefined, R + 0.34), tex('W_2'), { className: 'violet' })
+		};
+		const cs: LabelHandle[] = [0, 1].map(() => label([0, 0, 0], '', { className: 'violet' }));
+		const rings: THREE_NS.Object3D[] = [];
+		const p = new THREE.Vector3();
+
+		draw = () => {
+			for (const r of ramps) {
+				const pos = r.wall.attributes.position;
+				for (let i = 0; i <= N; i++) {
+					const d = r.arc[0] + ((r.arc[1] - r.arc[0]) * i) / N;
+					at(d, r.f(d), p);
+					pos.setXYZ(i, p.x, p.y, p.z);
+					at(d, -BASE, p);
+					pos.setXYZ(N + 1 + i, p.x, p.y, p.z);
+				}
+				pos.needsUpdate = true;
+				const lp = r.lines.attributes.position;
+				r.posts.forEach((d, i) => {
+					at(d, -BASE, p);
+					lp.setXYZ(2 * i, p.x, p.y, p.z);
+					at(d, r.f(d), p);
+					lp.setXYZ(2 * i + 1, p.x, p.y, p.z);
+				});
+				lp.needsUpdate = true;
+				empty(r.top);
+				r.top.add(glowTube(along(r.arc[0], r.arc[1], r.f), { color: r.colour, radius: 0.034, segments: 120 }));
+			}
+			at(90, potU(form, 90), names.U.position).y += 0.27;
+			at(270, potV(form, 270, b), names.V.position).y += 0.27;
+
+			// the gap over W₁ stands at the angle 180° (the far left), the one over W₂ at 0°
+			empty(marks);
+			rings.length = 0;
+			[
+				[180, potU(form, 180), potV(form, 180, b)],
+				[0, potU(form, 0), potV(form, 360, b)]
+			].forEach(([d, h0, h1], i) => {
+				if (closed[i]) {
+					const ring = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.018, 10, 40), glowCore('green', 1.1));
+					ring.renderOrder = 12;
+					at(d, h0, ring.position);
+					marks.add(ring);
+					rings.push(ring);
+				} else {
+					for (const h of [h0, h1]) marks.add(glowPoint(at(d, h), { color: 'violet', size: 0.05, halo: 5 }));
+					const n = Math.max(1, Math.round((Math.abs(h1 - h0) * UP) / 0.085));
+					for (let k = 1; k < n; k++) {
+						const bead = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 6), glowCore('violet', 1.1));
+						at(d, h0 + ((h1 - h0) * k) / n, bead.position);
+						marks.add(bead);
+					}
+				}
+				at(d, (h0 + h1) / 2, cs[i].position, R + (narrow ? 0.78 : 0.52));
+				cs[i].set(tex(`c_${i + 1} = ${val(gaps[i])}`));
+				cs[i].el.style.color = closed[i] ? 'var(--green)' : '';
+			});
+			invalidate();
+		};
+		draw();
+		return {
+			update() {
+				for (const r of rings) r.quaternion.copy(camera.quaternion);
+				return false;
+			},
+			dispose() {
+				draw = null;
+			}
+		};
+	}
+
 	const val = (v: number) => {
 		const r = Math.round(v * 100) / 100;
 		return r === 0 ? '0' : r > 0 ? `+${r}` : `${r}`;
@@ -93,55 +190,20 @@
 	]);
 </script>
 
-<div class="mv" bind:clientWidth={width}>
-	<Svg
-		viewBox="0 26 {W} {H - 50}"
-		maxHeight={430}
-		label={t(
-			'A circle on the floor covered by two arcs U and V. Above each arc stands a ramp, a potential of the same 1-form. Over the two overlaps the ramps differ by constant gaps c1 and c2.',
-			isolateMath('دایره‌ای روی کف که دو کمانِ U و V آن را پوشانده‌اند. بالای هر کمان سطح شیب‌داری ایستاده است: پتانسیلی از همان یک ۱-فرم. روی دو هم‌پوشانی، دو سطح به اندازهٔ شکاف‌های ثابتِ c₁ و c₂ با هم فاصله دارند.')
-		)}
-	>
-		<path d={ring} class="ring" />
-		<!-- the ramp over U stands at the back -->
-		<path d={U.wall} class="wall u" />
-		{#each U.posts as p, i (i)}
-			<line x1={p.p[0]} y1={p.p[1]} x2={p.q[0]} y2={p.q[1]} class="post u" />
-		{/each}
-		<path d={U.top} class="top u" />
-		<path d={W1} class="w" />
-		<path d={W2} class="w" />
-		<!-- the ramp over V stands in front -->
-		<path d={V.wall} class="wall v" />
-		{#each V.posts as p, i (i)}
-			<line x1={p.p[0]} y1={p.p[1]} x2={p.q[0]} y2={p.q[1]} class="post v" />
-		{/each}
-		<path d={V.top} class="top v" />
-
-		{#each marks as m, i (i)}
-			{#if closed[i]}
-				<circle cx={m.x} cy={m.y0} r="11" class="ok" />
-			{:else}
-				<line x1={m.x} y1={m.y0} x2={m.x} y2={m.y1} class="gap" />
-				<circle cx={m.x} cy={m.y0} r="4" class="gapdot" />
-				<circle cx={m.x} cy={m.y1} r="4" class="gapdot" />
-			{/if}
-			<SvgTeX
-				x={m.x + m.side * 18}
-				y={(m.y0 + m.y1) / 2}
-				tex={`${m.name} = ${val(m.c)}`}
-				color={closed[i] ? 'var(--green)' : 'var(--violet)'}
-				size={19 * kz}
-				w={96}
-				h={28}
-				anchor={m.side > 0 ? 'start' : 'end'}
-			/>
-		{/each}
-		<SvgTeX x={at(90, 0)[0]} y={at(90, potU(form, 90))[1] - 20} tex="U" color="var(--gold-bright)" size={21 * kz} w={40} h={28} />
-		<SvgTeX x={at(270, 0)[0]} y={at(270, potV(form, 270, b))[1] - 20} tex="V" color="var(--teal)" size={21 * kz} w={40} h={28} />
-		<SvgTeX x={floor(180)[0] - 26} y={floor(180)[1] + 14} tex="W_1" color="var(--violet)" size={18 * kz} w={44} h={26} />
-		<SvgTeX x={floor(0)[0] + 26} y={floor(0)[1] + 14} tex="W_2" color="var(--violet)" size={18 * kz} w={44} h={26} />
-	</Svg>
+<div class="mv" bind:clientWidth={cw}>
+	{#key narrow}
+		<Scene3D
+			{setup}
+			height={narrow ? 290 : 410}
+			animate
+			camera={{ position: narrow ? [0, 5.7, 16.4] : [0, 4.1, 11.8], target: [0, -0.02, 0], fov: 21 }}
+			controls={{ autoRotate: false, minPolarAngle: 0.25, maxPolarAngle: 1.5 }}
+			label={t(
+				'A circle on the floor covered by two arcs U and V. Above each arc stands a ramp, a potential of the same 1-form. Over the two overlaps the ramps differ by constant gaps c1 and c2.',
+				isolateMath('دایره‌ای روی کف که دو کمانِ U و V آن را پوشانده‌اند. بالای هر کمان سطح شیب‌داری ایستاده است: پتانسیلی از همان یک ۱-فرم. روی دو هم‌پوشانی، دو سطح به اندازهٔ شکاف‌های ثابتِ c₁ و c₂ با هم فاصله دارند.')
+			)}
+		/>
+	{/key}
 
 	<Controls>
 		<Segmented
@@ -219,59 +281,8 @@
 </div>
 
 <style>
-	.ring {
-		fill: rgba(116, 169, 255, 0.05);
-		stroke: rgba(235, 229, 213, 0.4);
-		stroke-width: 1.6;
-	}
-	.wall {
-		stroke: none;
-	}
-	.wall.u {
-		fill: rgba(242, 196, 108, 0.1);
-	}
-	.wall.v {
-		fill: rgba(95, 214, 207, 0.1);
-	}
-	.post {
-		stroke-width: 1;
-		opacity: 0.32;
-	}
-	.post.u,
-	.top.u {
-		stroke: var(--gold-bright);
-	}
-	.post.v,
-	.top.v {
-		stroke: var(--teal);
-	}
-	.top {
-		fill: none;
-		stroke-width: 4;
-		stroke-linecap: round;
-		stroke-linejoin: round;
-	}
-	.w {
-		fill: none;
-		stroke: var(--violet);
-		stroke-width: 5;
-		stroke-linecap: round;
-	}
-	.gap {
-		stroke: var(--violet);
-		stroke-width: 3;
-		stroke-dasharray: 2 6;
-		stroke-linecap: round;
-	}
-	.gapdot {
-		fill: var(--violet);
-		stroke: #090e1b;
-		stroke-width: 1.5;
-	}
-	.ok {
-		fill: none;
-		stroke: var(--green);
-		stroke-width: 2.4;
+	.mv :global(.lbl3d.big) {
+		font-size: 1.3rem;
 	}
 	.readout {
 		display: grid;

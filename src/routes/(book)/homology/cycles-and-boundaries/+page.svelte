@@ -673,7 +673,7 @@
 	of pieces, \(b_0 = c\). That is why the number of pieces belongs in the same family as the number of holes.
 </p>
 
-<Figure num="3.1.7" title="Holes in dimensions 0, 1 and 2">
+<Figure num="3.1.7" title="Holes in dimensions 0, 1 and 2" hint="Drag to turn">
 	<HolesByDimension />
 	{#snippet caption()}
 		Dimension 0: \(p\) and \(q\) lie in different pieces, so no path has them as its ends — \(b_0\) counts the pieces. Dimension 1: a loop
@@ -711,7 +711,7 @@
 	ask the figure whether they bound.
 </p>
 
-<Figure num="3.1.8" title="How many holes?" hint="Choose an object · tap rims and loops">
+<Figure num="3.1.8" title="How many holes?" hint="Choose an object · tap rims and loops · drag to turn">
 	<HoleGallery />
 	{#snippet caption()}
 		Each opening of a straw, trousers or T-shirt has a rim, and every rim is a cycle that bounds nothing on its own. But all the rims of an object together
