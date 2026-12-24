@@ -5,6 +5,7 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import { renderMathInText } from '$lib/katex/render';
+	import { num, t } from '$lib/i18n';
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import { cubicInOut } from 'svelte/easing';
 	import { rotate4 } from './relations';
@@ -107,20 +108,29 @@
 			const cl = classes[sel];
 			const how =
 				cl.length === 1
-					? 'This class has 1 member: a quarter turn leaves it unchanged.'
+					? t('This class has 1 member: a quarter turn leaves it unchanged.', 'این رده یک عضو دارد: چرخشِ ۹۰ درجه‌ای تغییری در آن نمی‌دهد.')
 					: cl.length === 2
-						? 'This class has 2 members: a quarter turn swaps them.'
-						: 'This class has 4 members: each quarter turn carries one to the next.';
-			return `${how} As an element of the quotient, the whole class is a single necklace.`;
+						? t('This class has 2 members: a quarter turn swaps them.', 'این رده دو عضو دارد: چرخشِ ۹۰ درجه‌ای آن دو را به هم بدل می‌کند.')
+						: t('This class has 4 members: each quarter turn carries one to the next.', 'این رده چهار عضو دارد: هر چرخشِ ۹۰ درجه‌ای یکی را به بعدی می‌برد.');
+			return `${how} ${t('As an element of the quotient, the whole class is a single necklace.', 'همهٔ این رده، به‌عنوان عضوی از مجموعهٔ خارج‌قسمتی، تنها یک گردنبند است.')}`;
 		}
-		if (stage === 0) return String.raw`Each corner is gold or violet: two choices at each of four corners make \(2^4 = 16\) colourings. Declare two colourings the same when a rotation turns one into the other.`;
-		if (stage === 1) return String.raw`Sorted into classes (piles): \(1+4+4+2+4+1 = 16\). Six piles.`;
-		return String.raw`The quotient set has 6 elements: there are exactly 6 different necklaces with 4 beads in 2 colours.`;
+		if (stage === 0) return t(
+				'Each corner is gold or violet: two choices at each of four corners make \\(2^4 = 16\\) colourings. Declare two colourings the same when a rotation turns one into the other.',
+				'هر گوشه طلایی یا بنفش است: دو انتخاب در هر یک از چهار گوشه، روی هم \\(2^4 = 16\\) رنگ‌آمیزی می‌دهد. دو رنگ‌آمیزی را یکی اعلام می‌کنیم اگر با یک چرخش به هم بدل شوند.'
+			);
+		if (stage === 1) return t(
+				'Sorted into classes (piles); ↻ is a quarter turn clockwise. Six piles, and \\(1+4+4+2+4+1 = 16\\).',
+				'رنگ‌آمیزی‌ها رده‌رده (دسته‌دسته) شده‌اند؛ ↻ یعنی چرخشِ ۹۰ درجه‌ای در جهت ساعت. شش دسته داریم و \\(1+4+4+2+4+1 = 16\\).'
+			);
+		return t(
+			'The quotient set has 6 elements: there are exactly 6 different necklaces with 4 beads in 2 colours.',
+			'مجموعهٔ خارج‌قسمتی ۶ عضو دارد: با ۴ مهره و ۲ رنگ دقیقاً ۶ گردنبندِ متفاوت می‌توان ساخت.'
+		);
 	});
 </script>
 
 <div class="nk" bind:clientWidth={width}>
-	<Svg viewBox="0 0 {geo.W} {geo.H}" maxHeight={narrow ? 520 : 360} label="Sixteen colourings of the corners of a square, sorted into six rotation classes">
+	<Svg viewBox="0 0 {geo.W} {geo.H}" maxHeight={narrow ? 520 : 360} label={t('Sixteen colourings of the corners of a square, sorted into six rotation classes', 'شانزده رنگ‌آمیزیِ گوشه‌های یک مربع که با چرخش در شش رده جا گرفته‌اند')}>
 		{#if cur > 0.02}
 			{#each classes as cl, k (k)}
 				{@const p = L[1].pos[cl[0]]}
@@ -129,6 +139,20 @@
 				{:else}
 					<rect x={p[0] - 38} y={p[1] - 31} width={L[1].pos[cl[cl.length - 1]][0] - p[0] + 76} height="62" rx="16" class="pile" class:hot={sel === k} style="opacity:{Math.min(1, cur) * (1 - collapseAmt)}" />
 				{/if}
+				<!-- one quarter turn (clockwise) leads from each member to the next -->
+				{#each cl.slice(1) as c, i (c)}
+					{@const a = L[1].pos[cl[i]]}
+					{@const b = L[1].pos[c]}
+					<g
+						class="turn"
+						class:hot={sel === k}
+						transform="translate({(a[0] + b[0]) / 2} {(a[1] + b[1]) / 2})"
+						style="opacity:{Math.max(0, Math.min(1, cur) * 3 - 2) * (1 - collapseAmt) * (sel === null || sel === k ? 1 : 0.3)}"
+					>
+						<path d="M 2.75 -4.76 A 5.5 5.5 0 1 1 -3.54 -4.21" />
+						<path d="M -0.6 -6.7 L -5.4 -6.4 L -1.7 -2 Z" class="tip" />
+					</g>
+				{/each}
 			{/each}
 		{/if}
 		{#each Array(16) as _, c (c)}
@@ -143,7 +167,7 @@
 				style="opacity:{op}"
 				role="button"
 				tabindex={isRep ? 0 : -1}
-				aria-label="colouring {c}, class {k + 1}"
+				aria-label={t(`colouring ${c + 1}, class ${k + 1}`, `رنگ‌آمیزی ${num(c + 1)}، ردهٔ ${num(k + 1)}`)}
 				onclick={() => (sel = sel === k ? null : k)}
 				onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), (sel = sel === k ? null : k))}
 			>
@@ -156,7 +180,7 @@
 				{#if isRep && collapseAmt > 0.05}
 					<g style="opacity:{collapseAmt}">
 						<circle cx="0" cy="0" r="29" class="tok-ring" />
-						<text x="0" y="46" class="cnt">×{classes[k].length}</text>
+						<text x="0" y="46" class="cnt">×{num(classes[k].length)}</text>
 					</g>
 				{/if}
 			</g>
@@ -167,11 +191,11 @@
 		<Segmented
 			bind:value={stage}
 			options={[
-				{ value: 0, label: 'All 16 colourings' },
-				{ value: 1, label: 'Sort into classes' },
-				{ value: 2, label: 'One point per class' }
+				{ value: 0, label: t('All 16 colourings', 'هر ۱۶ رنگ‌آمیزی') },
+				{ value: 1, label: t('Sort into classes', 'رده‌بندی') },
+				{ value: 2, label: t('One point per class', 'هر رده یک نقطه') }
 			]}
-			label="Stage"
+			label={t('Stage', 'مرحله')}
 			onchange={(v) => go(v)}
 		/>
 	</Controls>
@@ -190,6 +214,22 @@
 	.pile.hot {
 		fill: rgba(242, 208, 143, 0.07);
 		stroke: rgba(242, 208, 143, 0.6);
+	}
+	.turn path {
+		fill: none;
+		stroke: rgba(180, 168, 255, 0.85);
+		stroke-width: 1.3;
+	}
+	.turn .tip {
+		fill: rgba(180, 168, 255, 0.85);
+		stroke: none;
+	}
+	.turn.hot path {
+		stroke: var(--gold-bright);
+	}
+	.turn.hot .tip {
+		fill: var(--gold-bright);
+		stroke: none;
 	}
 	.neck {
 		cursor: pointer;

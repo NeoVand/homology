@@ -8,6 +8,7 @@
 	import { classColor } from './palette';
 	import { checkRule, representatives, rules } from './relations';
 	import Mark from '$lib/components/ui/Mark.svelte';
+	import { t } from '$lib/i18n';
 
 	let n = $state(6);
 	let ruleId = $state('mod4');
@@ -23,28 +24,31 @@
 	);
 	const result = $derived(checkRule(rule, n));
 
-	function num(x: number) {
-		return x < 0 ? `−${-x}` : String(x);
-	}
+	const minus = (x: number) => (x < 0 ? `−${-x}` : String(x));
 	const verdict = $derived.by(() => {
 		if (result.ok)
-			return String.raw`Well defined on \(\Z/${n}\): every class gives a single answer, so \(${rule.tex}\) is a genuine function on classes.`;
+			return t(
+				`Well defined on \\(\\Z/${n}\\): every class gives a single answer, so \\(${rule.tex}\\) is a genuine function on classes.`,
+				`روی \\(\\Z/${n}\\) خوش‌تعریف است: هر رده تنها یک پاسخ می‌دهد، پس \\(${rule.tex}\\) به‌راستی تابعی روی رده‌هاست.`
+			);
 		const row = rows[result.badClass ?? 0];
 		// find two representatives that disagree
 		const i = 1;
 		const j = row.outs.findIndex((o) => o !== row.outs[i]);
 		const a = row.reps[i];
 		const b = row.reps[j];
-		const ta = (x: number) => (x < 0 ? `-${-x}` : String(x));
-		return String.raw`Not well defined: \([${ta(a)}]=[${ta(b)}]\) in \(\Z/${n}\), yet the representative \(${ta(a)}\) gives \(${rule.outTeX(a, n)}\) while \(${ta(b)}\) gives \(${rule.outTeX(b, n)}\).`;
+		return t(
+			`Not well defined: \\([${a}]=[${b}]\\) in \\(\\Z/${n}\\), yet the representative \\(${a}\\) gives \\(${rule.outTeX(a, n)}\\) while \\(${b}\\) gives \\(${rule.outTeX(b, n)}\\).`,
+			`خوش‌تعریف نیست: در \\(\\Z/${n}\\) داریم \\([${a}]=[${b}]\\)، اما نمایندهٔ \\(${a}\\) پاسخِ \\(${rule.outTeX(a, n)}\\) می‌دهد و نمایندهٔ \\(${b}\\) پاسخِ \\(${rule.outTeX(b, n)}\\).`
+		);
 	});
 </script>
 
 <div class="wd">
 	<div class="head">
-		<span class="lbl ui">The rule</span>
+		<span class="lbl ui">{t('The rule', 'قاعدهٔ')}</span>
 		<span class="rule"><TeX tex={rule.tex} /></span>
-		<span class="onl ui">on</span>
+		<span class="onl ui">{t('on', 'روی')}</span>
 		<span class="rule"><TeX tex={String.raw`\Z/${n}`} /></span>
 	</div>
 
@@ -55,13 +59,13 @@
 				<span class="reps">
 					{#each r.reps as x, i (i)}
 						<span class="chip" class:clash={r.outs[i] !== r.first}>
-							<span class="x">{num(x)}</span>
+							<span class="x">{minus(x)}</span>
 							<span class="to">↦</span>
 							<span class="y">{@html tex(rule.outTeX(x, n))}</span>
 						</span>
 					{/each}
 				</span>
-				<span class="mark"><Mark ok={r.ok} label={r.ok ? 'consistent' : 'inconsistent'} /></span>
+				<span class="mark"><Mark ok={r.ok} label={r.ok ? t('consistent', 'سازگار') : t('inconsistent', 'ناسازگار')} /></span>
 			</div>
 		{/each}
 	</div>
@@ -69,14 +73,14 @@
 	<p class="verdict" class:ok={result.ok} aria-live="polite">{@html renderMathInText(verdict)}</p>
 
 	<Controls>
-		<div class="rulepick" role="radiogroup" aria-label="Choose a rule">
+		<div class="rulepick" role="radiogroup" aria-label={t('Choose a rule', 'قاعده را انتخاب کنید')}>
 			{#each rules as r (r.id)}
 				<button class="rbtn" class:on={r.id === ruleId} role="radio" aria-checked={r.id === ruleId} onclick={() => (ruleId = r.id)}>
 					{@html tex(r.tex)}
 				</button>
 			{/each}
 		</div>
-		<Stepper bind:value={n} min={2} max={12} label="n (we work in ℤ/n)" />
+		<Stepper bind:value={n} min={2} max={12} label={t("n (we work in ℤ/n)", "n (در ℤ/n کار می‌کنیم)")} />
 	</Controls>
 </div>
 
@@ -129,16 +133,19 @@
 		font-size: 1.02rem;
 		text-align: center;
 	}
+	/* four in a line, or two and two */
 	.reps {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.3rem;
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 0.25rem;
+		direction: ltr;
 	}
 	.chip {
-		display: inline-flex;
+		display: flex;
 		align-items: baseline;
-		gap: 0.22rem;
-		padding: 0.12rem 0.45rem;
+		justify-content: center;
+		gap: 0.18rem;
+		padding: 0.12rem 0.2rem;
 		border-radius: 999px;
 		background: rgba(255, 255, 255, 0.04);
 		border: 1px solid rgba(255, 255, 255, 0.07);
@@ -188,6 +195,11 @@
 	}
 	.verdict.ok {
 		color: var(--green);
+	}
+	@container figure (max-width: 34rem) {
+		.reps {
+			grid-template-columns: repeat(2, 1fr);
+		}
 	}
 	.rulepick {
 		display: flex;

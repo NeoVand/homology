@@ -6,6 +6,7 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import { renderMathInText } from '$lib/katex/render';
+	import { t } from '$lib/i18n';
 
 	let g = $state(0);
 	// on narrow plates the drawing shrinks to about half size, so its labels grow
@@ -15,7 +16,9 @@
 	const W = 600;
 	const H = 300;
 	const cx = 300;
-	const cy = 246;
+	// the bottom of the bend: in the middle of the plate while the interval is straight,
+	// lower down as the circle grows
+	const cy = $derived(150 + 96 * Math.min(1, 1.6 * g));
 
 	/** point of the bent interval at parameter s ∈ [0, 1] */
 	function pt(s: number, gg: number): [number, number] {
@@ -52,18 +55,28 @@
 
 	const readout = $derived(
 		glued
-			? String.raw`Glued. The classes are \(\{0,1\}\) and \(\{x\}\) for each \(0<x<1\). The quotient \([0,1]/(0\sim1)\) is a circle.`
+			? t(
+					'Glued. The classes are \\(\\{0,1\\}\\) and \\(\\{x\\}\\) for each \\(0<x<1\\). The quotient \\([0,1]/(0\\sim1)\\) is a circle.',
+					'چسبید. رده‌ها \\(\\{0,1\\}\\) و برای هر \\(0<x<1\\) مجموعهٔ تک‌عضوی \\(\\{x\\}\\) هستند. خارج‌قسمتِ \\([0,1]/(0\\sim1)\\) یک دایره است.'
+				)
 			: g < 0.01
-				? String.raw`The interval \([0,1]\). Every point is alone in its class: \(0\) and \(1\) are different points.`
-				: String.raw`Bending is not gluing: until the ends meet, \(0\) and \(1\) are still different points.`
+				? t(
+						'The interval \\([0,1]\\). Every point is alone in its class: \\(0\\) and \\(1\\) are different points.',
+						'بازهٔ \\([0,1]\\). هر نقطه در ردهٔ خود تنهاست: \\(0\\) و \\(1\\) دو نقطهٔ متفاوت‌اند.'
+					)
+				: t(
+						'Bending is not gluing: until the ends meet, \\(0\\) and \\(1\\) are still different points.',
+						'خم کردن هنوز چسباندن نیست: تا وقتی دو سر به هم نرسیده‌اند، \\(0\\) و \\(1\\) همچنان دو نقطهٔ متفاوت‌اند.'
+					)
 	);
 </script>
 
 <div class="ic" bind:clientWidth={cw}>
 	<!-- on narrow plates, room above the circle for the larger "0 ∼ 1" -->
-	<Svg viewBox={k > 1 ? `0 -44 ${W} ${H + 44}` : `0 0 ${W} ${H}`} maxHeight={340} label="The interval from 0 to 1 bends until its two ends meet and it becomes a circle">
+	<Svg viewBox={k > 1 ? `0 -44 ${W} ${H + 44}` : `0 0 ${W} ${H}`} maxHeight={340} label={t('The interval from 0 to 1 bends until its two ends meet and it becomes a circle', 'بازهٔ ۰ تا ۱ خم می‌شود تا دو سرش به هم برسند و دایره شود')}>
 		<defs>
-			<linearGradient id="ic-grad" x1="0" y1="0" x2="1" y2="0">
+			<!-- in user space: a straight horizontal line has a bounding box of height 0, on which no gradient can be drawn -->
+			<linearGradient id="ic-grad" gradientUnits="userSpaceOnUse" x1={cx - 215 + 116 * g} y1="0" x2={cx + 215 - 116 * g} y2="0">
 				<stop offset="0" stop-color="#5fd6cf" />
 				<stop offset="0.5" stop-color="#a493ff" />
 				<stop offset="1" stop-color="#f28db6" />
@@ -78,7 +91,7 @@
 			<SvgTeX x={p[0] + nn[0] * 24 * k} y={p[1] + nn[1] * 24 * k} tex={tickTeX[i]} size={13 * k} color="var(--ink-dim)" w={40 * k} h={26 * k} />
 		{/each}
 		{#if glued}
-			<circle cx={end0[0]} cy={end0[1]} r="22" class="spark" />
+			<circle cx={end0[0]} cy={end0[1]} r="14" class="spark" />
 		{/if}
 		<circle cx={end0[0]} cy={end0[1]} r="7.5" class="end" />
 		<circle cx={end1[0]} cy={end1[1]} r="7.5" class="end" />
@@ -91,7 +104,7 @@
 	</Svg>
 	<p class="readout" aria-live="polite">{@html renderMathInText(readout)}</p>
 	<Controls>
-		<Timeline bind:value={g} duration={2} from="interval" to="circle" label="Bending the interval until 0 meets 1" />
+		<Timeline bind:value={g} duration={2} from={t('interval', 'بازه')} to={t('circle', 'دایره')} label={t('Bending the interval until 0 meets 1', 'خم کردن بازه تا ۰ به ۱ برسد')} />
 	</Controls>
 </div>
 
@@ -120,17 +133,20 @@
 		stroke: #060912;
 		stroke-width: 1.5;
 	}
+	/* a ring around the new point */
 	.spark {
-		fill: rgba(242, 208, 143, 0.25);
-		filter: url(#glow-strong);
-		animation: pulse 1.6s ease-in-out infinite;
+		fill: none;
+		stroke: var(--gold-bright);
+		stroke-width: 1.6;
+		opacity: 0.75;
+		animation: pulse 2.2s ease-in-out infinite;
 		transform-box: fill-box;
 		transform-origin: center;
 	}
 	@keyframes pulse {
 		50% {
-			transform: scale(1.25);
-			opacity: 0.6;
+			transform: scale(1.3);
+			opacity: 0.25;
 		}
 	}
 	.readout {

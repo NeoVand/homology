@@ -11,8 +11,8 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import { glassMesh, glowTube, glowPoint, disposeTree } from '$lib/three/materials';
 	import { cylinder, disk, surfaceGeometry } from '$lib/three/surfaces';
-	import { tex } from '$lib/katex/render';
-	import { renderMathInText } from '$lib/katex/render';
+	import { renderMathInText, tex } from '$lib/katex/render';
+	import { t } from '$lib/i18n';
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import { cubicInOut } from 'svelte/easing';
 	import { classColor } from './palette';
@@ -23,16 +23,19 @@
 	let n = $state(5);
 	let tval = $state(0.08);
 	let dropped = $state(false);
+	// on phones the drawing sits higher, clear of the “Tap to rotate” button
+	let cw = $state(800);
+	const narrow = $derived(cw < 560);
 	const drop = new Tween(0, { duration: 1100, easing: cubicInOut });
 
 	const RC = 1.25; // cylinder radius
-	const Y_BOT = -1.45;
+	const Y_BOT = -1.12;
 	const Y_TOP = 1.95;
 	const Y_BASE = -2.15; // the "floor" where the quotient circle lives
 	const TURNS = 3;
 	const ANG0 = Math.PI / 2; // angle facing the camera
 
-	let api: { rebuild(mode: Mode, n: number): void; setDrop(p: number): void; setT(t: number): void } | null = null;
+	let api: { rebuild(mode: Mode, n: number): void; setDrop(p: number): void; setT(x: number): void } | null = null;
 
 	function setup(ctx: SceneContext) {
 		const { scene, invalidate, label } = ctx;
@@ -52,7 +55,7 @@
 		});
 		cyl.position.y = (Y_TOP + Y_BOT) / 2;
 		scene.add(cyl);
-		const floor = glassMesh(surfaceGeometry(disk(RC + 0.55), 64, 6), { opacity: 0.07, grid: [24, 3], gridStrength: 0.1, rim: 0 });
+		const floor = glassMesh(surfaceGeometry(disk(RC + 0.55), 64, 6), { opacity: 0.07, grid: [24, 3], gridStrength: 0.1, rim: 0, layers: 'all' });
 		floor.position.y = Y_BASE - 0.002;
 		scene.add(floor);
 
@@ -122,16 +125,18 @@
 				const p = glowPoint([RC * Math.cos(a), y, RC * Math.sin(a)], { color: classColor(cls), size: 0.058 });
 				dynamic.add(p);
 				pointObjs.push({ obj: p, y0: y });
-				if (k === 0 || k === n || k === -n || k === 1) {
-					const lbl = label([(RC + 0.3) * Math.cos(a), y, (RC + 0.3) * Math.sin(a)], tex(String(k)), {
+				// every number when there is room, otherwise one class and the first steps from 0
+				if (n <= 7 || cls === 0 || k === 1 || k === 2) {
+					const lbl = label([(RC + 0.08) * Math.cos(a), y + 0.21, (RC + 0.08) * Math.sin(a)], tex(String(k)), {
 						className: 'small',
 						normal: [Math.cos(a), 0, Math.sin(a)]
 					});
+					lbl.el.style.color = classColor(cls);
 					labels.push(lbl);
 				}
 			}
-			labels.push(label([0, Y_TOP + 0.45, 0], tex(String.raw`\Z`), { className: 'gold' }));
-			labels.push(label([0, Y_BASE - 0.55, RC + 0.2], tex(String.raw`\Z/${n}`), { className: 'teal' }));
+			labels.push(label([0, Y_TOP + 0.5, 0], tex(String.raw`\Z`), { className: 'gold' }));
+			labels.push(label([0, Y_BASE, 0], tex(String.raw`\Z/${n}`), { className: 'teal' }));
 		}
 
 		function buildReal() {
@@ -145,12 +150,12 @@
 				helix.add(tick);
 			}
 			dynamic.add(helix);
-			labels.push(label([0, Y_TOP + 0.45, 0], tex(String.raw`\R`), { className: 'gold' }));
-			labels.push(label([0, Y_BASE - 0.55, RC + 0.2], tex(String.raw`\R/\Z`), { className: 'teal' }));
+			labels.push(label([0, Y_TOP + 0.5, 0], tex(String.raw`\R`), { className: 'gold' }));
+			labels.push(label([0, Y_BASE, 0], tex(String.raw`\R/\Z`), { className: 'teal' }));
 			placeReal(tNow);
 		}
 
-		function placeReal(t: number) {
+		function placeReal(x0: number) {
 			// remove previous class markers
 			for (const o of realBits.pts) {
 				dynamic.remove(o);
@@ -167,13 +172,13 @@
 			realBits.lbls.forEach((l) => l.remove());
 			realBits = { pts: [], fibre: null, base: null, lbls: [] };
 			pointObjs = [];
-			const a = ANG0 + 2 * Math.PI * t;
+			const a = ANG0 + 2 * Math.PI * x0;
 			const x = RC * Math.cos(a);
 			const z = RC * Math.sin(a);
 			realBits.fibre = vertical(x, z, Y_BASE, Y_TOP + 0.15, '#f28db6', 0.009, 0.8);
 			dynamic.add(realBits.fibre);
 			for (let k = -2; k <= 2; k++) {
-				const s = t + k;
+				const s = x0 + k;
 				if (s < -1.5 || s > 1.5) continue;
 				const y = Y_BOT + ((s + 1.5) / TURNS) * (Y_TOP - Y_BOT);
 				const p = glowPoint([(RC + 0.02) * Math.cos(a), y, (RC + 0.02) * Math.sin(a)], { color: 'rose', size: 0.07 });
@@ -182,7 +187,7 @@
 				pointObjs.push({ obj: p, y0: y });
 				const val = Math.round(s * 100) / 100;
 				realBits.lbls.push(
-					label([(RC + 0.42) * Math.cos(a), y, (RC + 0.42) * Math.sin(a)], tex(val.toFixed(2).replace('-', '−')), {
+					label([(RC + 0.1) * Math.cos(a), y + 0.24, (RC + 0.1) * Math.sin(a)], tex(val.toFixed(2).replace('-', '−')), {
 						className: 'rose small',
 						normal: [Math.cos(a), 0, Math.sin(a)]
 					})
@@ -190,7 +195,7 @@
 			}
 			realBits.base = glowPoint([x, Y_BASE, z], { color: 'rose', size: 0.09 });
 			dynamic.add(realBits.base);
-			const frac = (((t % 1) + 1) % 1).toFixed(2);
+			const frac = (((x0 % 1) + 1) % 1).toFixed(2);
 			realBits.lbls.push(label([(RC + 0.48) * Math.cos(a), Y_BASE - 0.05, (RC + 0.48) * Math.sin(a)], tex(`[${frac}]`), { className: 'rose small' }));
 			applyDrop(dropP);
 		}
@@ -219,9 +224,9 @@
 				applyDrop(dropP);
 			},
 			setDrop: applyDrop,
-			setT(t) {
-				tNow = t;
-				if (current.mode === 'real') placeReal(t);
+			setT(x) {
+				tNow = x;
+				if (current.mode === 'real') placeReal(x);
 			}
 		};
 		api.rebuild(mode, n);
@@ -240,8 +245,8 @@
 		api?.rebuild(m, nn);
 	});
 	$effect(() => {
-		const t = tval;
-		api?.setT(t);
+		const x = tval;
+		api?.setT(x);
 	});
 	$effect(() => {
 		const p = drop.current;
@@ -255,19 +260,25 @@
 
 	const caption = $derived(
 		mode === 'int'
-			? String.raw`Integers \(k\) and \(k+${n}\) sit on the same vertical line: they are one class of \(\Z/${n}\). Dropping every point straight down is the projection \(q\colon \Z\to\Z/${n}\).`
-			: String.raw`The numbers \(t\), \(t\pm1\), \(t\pm2,\dots\) sit on one vertical line: one point of the circle \(\R/\Z\). Squashing the spring flat is the projection \(q\colon\R\to\R/\Z\).`
+			? t(
+					`Integers \\(k\\) and \\(k+${n}\\) sit on the same vertical line: they are one element of \\(\\Z/${n}\\). Dropping every point straight down is the projection \\(q\\colon \\Z\\to\\Z/${n}\\).`,
+					`عددهای \\(k\\) و \\(k+${n}\\) روی یک خط عمودی‌اند: هر دو یک عضوِ \\(\\Z/${n}\\) هستند. پایین انداختنِ همهٔ نقطه‌ها، راست به سوی کف، همان نگاشت تصویرِ \\(q\\colon \\Z\\to\\Z/${n}\\) است.`
+				)
+			: t(
+					'The numbers \\(t\\), \\(t\\pm1\\), \\(t\\pm2,\\dots\\) sit on one vertical line: one point of the circle \\(\\R/\\Z\\). Squashing the spring flat is the projection \\(q\\colon\\R\\to\\R/\\Z\\).',
+					'عددهای \\(t\\)، \\(t\\pm1\\)، \\(t\\pm2,\\dots\\) روی یک خط عمودی‌اند: یک نقطه از دایرهٔ \\(\\R/\\Z\\). فشردن فنر تا تخت شود همان نگاشت تصویرِ \\(q\\colon\\R\\to\\R/\\Z\\) است.'
+				)
 	);
 </script>
 
-<div class="hx">
+<div class="hx" bind:clientWidth={cw}>
 	<Scene3D
 		{setup}
-		height={460}
+		height={narrow ? 490 : 460}
 		controls={{ autoRotate: true, autoRotateSpeed: 0.45, minPolarAngle: 0.35, maxPolarAngle: 1.75 }}
-		camera={{ position: [0, 1.6, 8.1], target: [0, -0.3, 0] }}
+		camera={narrow ? { position: [0, 1.65, 9], target: [0, -0.32, 0] } : { position: [0, 1.9, 8.3], target: [0, -0.02, 0] }}
 		animate
-		label="A helix wound around a glass cylinder; points of the same class lie on one vertical line above a circle on the floor"
+		label={t('A helix wound around a glass cylinder; points of the same class lie on one vertical line above a circle on the floor', 'مارپیچی که دور یک استوانهٔ شیشه‌ای پیچیده است؛ نقطه‌های هر رده روی یک خط عمودی‌اند، بالای دایره‌ای که روی کف است')}
 	/>
 	<p class="readout" aria-live="polite">{@html renderMathInText(caption)}</p>
 	<Controls>
@@ -277,14 +288,14 @@
 				{ value: 'int', label: 'ℤ → ℤ/n' },
 				{ value: 'real', label: 'ℝ → ℝ/ℤ' }
 			]}
-			label="Which quotient"
+			label={t('Which quotient', 'کدام خارج‌قسمت')}
 		/>
 		{#if mode === 'int'}
-			<Stepper bind:value={n} min={2} max={12} label="n (points per turn)" />
+			<Stepper bind:value={n} min={2} max={12} label={t('n (points per turn)', 'n (نقطه در هر دور)')} />
 		{:else}
 			<div class="sl"><Slider bind:value={tval} min={-0.5} max={0.5} step={0.01} label="t" /></div>
 		{/if}
-		<Button variant="gold" onclick={toggleDrop}>{dropped ? 'Lift the helix back up' : 'Project: drop everything to the floor'}</Button>
+		<Button variant="gold" onclick={toggleDrop}>{dropped ? t('Lift the helix back up', 'بالا بردن دوبارهٔ مارپیچ') : t('Project: drop everything to the floor', 'تصویر کردن: پایین آوردن همه‌چیز روی کف')}</Button>
 	</Controls>
 </div>
 

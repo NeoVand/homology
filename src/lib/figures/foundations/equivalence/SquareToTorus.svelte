@@ -13,6 +13,7 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { glowPoint } from '$lib/three/materials';
 	import { tex } from '$lib/katex/render';
+	import { num, t } from '$lib/i18n';
 	import { presets, edgeSpecs } from '$lib/figures/topology/gluing/morphs';
 	import { ParamSheet, sheetMesh, type P3 } from '$lib/figures/topology/gluing/sheet';
 	import { fade } from 'svelte/transition';
@@ -24,7 +25,7 @@
 	const PV = 0.78;
 	const QU = 0.78;
 
-	let t = $state(0);
+	let time = $state(0);
 	let cw = $state(800);
 	const narrow = $derived(cw < 560);
 
@@ -32,18 +33,24 @@
 	let counts = $state({ corners: 4, p: 2, q: 2 });
 
 	const stage = $derived(
-		t < 0.015
-			? 'The square. Points of the same colour will become one point.'
-			: t < 0.42
-				? 'Roll: each point of the left side closes in on its partner on the right.'
-				: t < 0.5
-					? 'The b-sides are glued: a tube. The two p’s are one point, and the corners have paired up.'
-					: t < 0.985
-						? 'Bend: the two end circles (the a-sides) close in on each other.'
-						: 'Glued: a torus. The two q’s are one point, and all four corners are the single point v.'
+		time < 0.015
+			? t('The square. Points of the same colour will become one point.', 'مربع. نقطه‌های هم‌رنگ یک نقطه خواهند شد.')
+			: time < 0.42
+				? t('Roll: each point of the left side closes in on its partner on the right.', 'لوله کردن: هر نقطهٔ ضلع چپ به جفتش در ضلع راست نزدیک می‌شود.')
+				: time < 0.5
+					? t(
+							'The b-sides are glued: a tube. The two p’s are one point, and the corners have paired up.',
+							'ضلع‌های \u2066b\u2069 به هم چسبیدند: یک لوله. دو \u2066p\u2069 یک نقطه شده‌اند و گوشه‌ها دوبه‌دو یکی شده‌اند.'
+						)
+					: time < 0.985
+						? t('Bend: the two end circles (the a-sides) close in on each other.', 'خم کردن: دو دایرهٔ دو سر لوله (ضلع‌های \u2066a\u2069) به هم نزدیک می‌شوند.')
+						: t(
+								'Glued: a torus. The two q’s are one point, and all four corners are the single point v.',
+								'چسبید: یک چنبره. دو \u2066q\u2069 یک نقطه شده‌اند و هر چهار گوشه همان تک‌نقطهٔ \u2066v\u2069 هستند.'
+							)
 	);
 
-	let api: { render(t: number): void } | null = null;
+	let api: { render(tt: number): void } | null = null;
 
 	function setup(ctx: SceneContext) {
 		const { THREE, scene, camera, invalidate } = ctx;
@@ -71,13 +78,19 @@
 			holder.add(g);
 			return g;
 		});
-		const labA: LabelHandle = ctx.label([0, 0, 0], tex('a'), { className: 'gold' });
-		const labB: LabelHandle = ctx.label([0, 0, 0], tex('b'), { className: 'teal' });
-		const labP: LabelHandle = ctx.label([0, 0, 0], tex('p'), { className: 'small' });
-		const labQ: LabelHandle = ctx.label([0, 0, 0], tex('q'), { className: 'small' });
+		// each name appears twice, once on each of the two sides that are glued;
+		// the two copies meet and become one
+		const twice = (name: string, className: string, color = '') =>
+			[0, 1].map(() => {
+				const l = ctx.label([0, 0, 0], tex(name), { className });
+				if (color) l.el.style.color = color;
+				return l;
+			});
+		const labA = twice('a', 'gold');
+		const labB = twice('b', 'teal');
+		const labP = twice('p', 'small', 'var(--rose)');
+		const labQ = twice('q', 'small', 'var(--violet)');
 		const labV: LabelHandle = ctx.label([0, 0, 0], tex('v'), { className: 'small' });
-		labP.el.style.color = 'var(--rose)';
-		labQ.el.style.color = 'var(--violet)';
 
 		const p: P3 = { x: 0, y: 0, z: 0 };
 		const tmp = new THREE.Vector3();
@@ -89,6 +102,18 @@
 			tmp.multiplyScalar(push / len / scale);
 			label.position.set(p.x + tmp.x, p.y + tmp.y, p.z + tmp.z);
 			label.position.applyMatrix4(holder.matrixWorld);
+		}
+		/** x from 0 to 1: how much of the label is seen */
+		function show(label: LabelHandle, x: number) {
+			const el = label.el.firstElementChild as HTMLElement | null;
+			const s = Math.min(1, Math.max(0, x));
+			if (el) el.style.opacity = String(s * s * (3 - 2 * s));
+		}
+		/** both copies of a name; the second fades away as it reaches the first */
+		function pair(labels: LabelHandle[], first: [number, number], second: [number, number], tt: number, push: number) {
+			place(labels[0], ...first, tt, push);
+			place(labels[1], ...second, tt, push);
+			show(labels[1], (labels[0].position.distanceTo(labels[1].position) - 0.15) / 0.45);
 		}
 		const at = (g: THREE_NS.Object3D, u: number, v: number, tt: number) => {
 			f(u, v, tt, p);
@@ -140,21 +165,19 @@
 				const next = { corners: distinct(cp), p: distinct(pp), q: distinct(qp) };
 				if (next.corners !== counts.corners || next.p !== counts.p || next.q !== counts.q) counts = next;
 
-				place(labA, 0.3, 0, tt, 0.34);
-				place(labB, 0, 0.3, tt, 0.34);
-				place(labP, 0, PV, tt, 0.3);
-				place(labQ, QU, 0, tt, 0.3);
+				pair(labA, [0.3, 0], [0.3, 1], tt, 0.34);
+				pair(labB, [0, 0.3], [1, 0.3], tt, 0.34);
+				pair(labP, [0, PV], [1, PV], tt, 0.3);
+				pair(labQ, [QU, 0], [QU, 1], tt, 0.3);
 				place(labV, 0, 0, tt, 0.3);
 				// v fades in as the four corners close in on one point
 				let spread = 0;
 				for (const a of cp) for (const b of cp) spread = Math.max(spread, a.distanceTo(b));
-				const vx = Math.min(1, Math.max(0, 1 - spread / 0.6));
-				const vEl = labV.el.firstElementChild as HTMLElement | null;
-				if (vEl) vEl.style.opacity = String(vx * vx * (3 - 2 * vx));
+				show(labV, 1 - spread / 0.6);
 				invalidate();
 			}
 		};
-		api.render(t);
+		api.render(time);
 		return {
 			dispose() {
 				api = null;
@@ -163,12 +186,12 @@
 	}
 
 	$effect(() => {
-		// read t first, so the effect subscribes to it even before the scene exists
-		const tt = t;
+		// read the time first, so the effect subscribes to it even before the scene exists
+		const tt = time;
 		api?.render(tt);
 	});
 
-	const plural = (n: number) => (n === 1 ? 'point' : 'points');
+	const points = (n: number) => t(n === 1 ? 'point' : 'points', 'نقطه');
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
@@ -177,7 +200,10 @@
 		height={narrow ? 400 : 460}
 		camera={{ position: [0, 1.1, 7.6], fov: 38 }}
 		controls={{ autoRotate: false }}
-		label="A flexible square sheet with its sides marked a and b and a few marked points; the sheet rolls into a tube, gluing the b-sides, then bends into a torus, gluing the a-sides, and the marked points meet"
+		label={t(
+			'A flexible square sheet with its sides marked a and b and a few marked points; the sheet rolls into a tube, gluing the b-sides, then bends into a torus, gluing the a-sides, and the marked points meet',
+			'ورقهٔ مربعیِ نرمی با ضلع‌های a و b و چند نقطهٔ نشان‌دار؛ ورقه لوله می‌شود و ضلع‌های b به هم می‌چسبند، سپس خم می‌شود و به چنبره بدل می‌شود و ضلع‌های a به هم می‌چسبند، و نقطه‌های نشان‌دار به هم می‌رسند'
+		)}
 	/>
 	{#if !narrow}
 		<div class="stage ui" aria-live="polite">
@@ -190,11 +216,11 @@
 		<div class="stage-line" aria-live="polite">{#key stage}<span in:fade={{ duration: 450 }}>{stage}</span>{/key}</div>
 	{/if}
 	<div class="classes" aria-live="polite">
-		<span class="cl"><span class="dot ivory"></span>corners: <b>{counts.corners}</b> {plural(counts.corners)}</span>
-		<span class="cl"><span class="dot rose"></span><TeX tex="p" />: <b>{counts.p}</b> {plural(counts.p)}</span>
-		<span class="cl"><span class="dot violet"></span><TeX tex="q" />: <b>{counts.q}</b> {plural(counts.q)}</span>
+		<span class="cl"><span class="dot ivory"></span>{t('corners', 'گوشه‌ها')}: <b>{num(counts.corners)}</b> {points(counts.corners)}</span>
+		<span class="cl"><span class="dot rose"></span><TeX tex="p" />: <b>{num(counts.p)}</b> {points(counts.p)}</span>
+		<span class="cl"><span class="dot violet"></span><TeX tex="q" />: <b>{num(counts.q)}</b> {points(counts.q)}</span>
 	</div>
-	<Timeline bind:value={t} duration={7} from="square" to="torus" label="Gluing the square into a torus" />
+	<Timeline bind:value={time} duration={7} from={t('square', 'مربع')} to={t('torus', 'چنبره')} label={t('Gluing the square into a torus', 'چسباندن مربع و ساختن چنبره')} />
 </div>
 
 <style>
