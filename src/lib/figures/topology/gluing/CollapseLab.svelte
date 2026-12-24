@@ -6,11 +6,12 @@
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { glowPoint } from '$lib/three/materials';
+	import { t } from '$lib/i18n';
 	import { ParamSheet, sheetMesh, DynamicTube, type P3 } from './sheet';
 	import { collapses, collapseOrder, type CollapseId } from './collapses';
 
 	let which = $state<CollapseId>('disk');
-	let t = $state(0);
+	let at = $state(0); // how far the collapse has got
 	const C = $derived(collapses[which]);
 
 	let api: { render(id: CollapseId, t: number): void } | null = null;
@@ -34,24 +35,27 @@
 		});
 		const pts = new Float32Array(97 * 3);
 		const p: P3 = { x: 0, y: 0, z: 0 };
-		let scale = 1;
-		let fixedFor: CollapseId | null = null;
+		// how far each example reaches from its centre at the moments k/STEPS, so that it fills the frame all the way
+		const STEPS = 8;
+		const reach = new Map<CollapseId, number[]>();
 		api = {
 			render(id, tt) {
 				const c = collapses[id];
-				// framing: fix the scale per example, large enough for every stage of
-				// the morph, so the collapse reads as a collapse and nothing leaves the frame
-				if (fixedFor !== id) {
-					fixedFor = id;
-					let m = 0;
-					for (const s of [0, 0.25, 0.5, 0.75, 1]) {
-						sheet.update((u, v, o) => c.f(u, v, s, o));
+				let m = reach.get(id);
+				if (!m) {
+					m = Array.from({ length: STEPS + 1 }, (_, k) => {
+						sheet.update((u, v, o) => c.f(u, v, k / STEPS, o));
 						const g = sheet.geometry.attributes.position.array as Float32Array;
 						const { x, y, z } = sheet.center;
-						for (let i = 0; i < g.length; i += 3) m = Math.max(m, Math.hypot(g[i] - x, g[i + 1] - y, g[i + 2] - z));
-					}
-					scale = 1.75 / Math.max(m, 1e-3);
+						let r = 1e-3;
+						for (let i = 0; i < g.length; i += 3) r = Math.max(r, Math.hypot(g[i] - x, g[i + 1] - y, g[i + 2] - z));
+						return r;
+					});
+					reach.set(id, m);
 				}
+				const k = Math.min(STEPS - 1, Math.floor(tt * STEPS));
+				const size = m[k] + (m[k + 1] - m[k]) * (tt * STEPS - k);
+				const scale = 1.75 / size;
 				sheet.update((u, v, o) => c.f(u, v, tt, o));
 				mesh.setOutward(sheet.outward);
 				holder.scale.setScalar(scale);
@@ -81,7 +85,7 @@
 				invalidate();
 			}
 		};
-		api.render(which, t);
+		api.render(which, at);
 		return {
 			dispose() {
 				api = null;
@@ -91,7 +95,7 @@
 
 	$effect(() => {
 		const id = which;
-		const tt = t;
+		const tt = at;
 		api?.render(id, tt);
 	});
 </script>
@@ -102,16 +106,19 @@
 		height={400}
 		camera={{ position: [0, 2.6, 6.6], fov: 38 }}
 		controls={{ autoRotate: false }}
-		label="A surface with a gold circle on it; as the collapse plays, the gold circle shrinks to a single point and the surface becomes a new space"
+		label={t(
+			'A surface with a gold circle on it; as the collapse plays, the gold circle shrinks to a single point and the surface becomes a new space',
+			'رویه‌ای با یک دایرهٔ طلایی روی آن؛ دایره کم‌کم جمع می‌شود تا یک نقطه شود و رویه به فضایی تازه تبدیل می‌شود'
+		)}
 	/>
 	<div class="res ui" aria-live="polite">
-		<span>Collapsing {C.what}:</span>
+		<span>{t(...C.what)}:</span>
 		<TeX tex={C.result} />
 	</div>
 </div>
 <div class="bar ui">
-	<Segmented bind:value={which} options={collapseOrder.map((k) => ({ value: k, label: collapses[k].label }))} label="Example" />
-	<Timeline bind:value={t} duration={3.6} from="as is" to="collapsed" label="Shrinking the gold set to a point" />
+	<Segmented bind:value={which} options={collapseOrder.map((k) => ({ value: k, label: t(...collapses[k].label) }))} label={t('Example', 'مثال')} />
+	<Timeline bind:value={at} duration={3.6} from={t('as is', 'دست‌نخورده')} to={t('collapsed', 'فروکاسته')} label={t('Shrinking the gold set to a point', 'جمع شدن مجموعهٔ طلایی تا یک نقطه')} />
 </div>
 
 <style>

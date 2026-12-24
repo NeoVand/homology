@@ -381,7 +381,116 @@ export function sheetMaterial(o: SheetMaterialOptions = {}, side: THREE.Side = T
 	});
 }
 
-/** Two-pass glass (back faces, then front faces) for a sheet, with an edge API. */
+/**
+ * Keeps the triangles of a sheet in order from the farthest to the nearest, so that glass laid over
+ * glass is painted in the right order. A closed two-sided surface can do with "far walls, then near walls";
+ * a one-sided surface has no such walls (its normals flip somewhere), and one that crosses itself
+ * has more than two layers.
+ */
+export class FarToNear {
+	private static readonly BINS = 4096;
+	private geometry: THREE.BufferGeometry;
+	private tris: Uint32Array;
+	private depth: Float32Array;
+	private start = new Uint32Array(FarToNear.BINS + 1);
+	private eye = new THREE.Vector3(NaN, NaN, NaN);
+	private version = -1;
+
+	constructor(geometry: THREE.BufferGeometry) {
+		this.geometry = geometry;
+		this.tris = Uint32Array.from(geometry.index!.array);
+		this.depth = new Float32Array(this.tris.length / 3);
+		const index = new THREE.BufferAttribute(this.tris.slice(), 1);
+		index.setUsage(THREE.DynamicDrawUsage);
+		geometry.setIndex(index);
+	}
+
+	/** eye: where the camera is, in the coordinates of the geometry */
+	arrange(eye: THREE.Vector3) {
+		const position = this.geometry.attributes.position as THREE.BufferAttribute;
+		if (position.version === this.version && this.eye.distanceToSquared(eye) < 1e-8) return;
+		this.version = position.version;
+		this.eye.copy(eye);
+		const { tris, depth, start } = this;
+		const p = position.array;
+		const n = depth.length;
+		let lo = Infinity;
+		let hi = 0;
+		for (let i = 0; i < n; i++) {
+			const a = 3 * tris[3 * i];
+			const b = 3 * tris[3 * i + 1];
+			const c = 3 * tris[3 * i + 2];
+			const x = (p[a] + p[b] + p[c]) / 3 - eye.x;
+			const y = (p[a + 1] + p[b + 1] + p[c + 1]) / 3 - eye.y;
+			const z = (p[a + 2] + p[b + 2] + p[c + 2]) / 3 - eye.z;
+			const d = Math.sqrt(x * x + y * y + z * z);
+			depth[i] = d;
+			if (d < lo) lo = d;
+			if (d > hi) hi = d;
+		}
+		// a counting sort: how many triangles in each slice of depth, where each slice begins, then fill
+		const B = FarToNear.BINS;
+		const f = (B - 1) / Math.max(1e-9, hi - lo);
+		start.fill(0);
+		for (let i = 0; i < n; i++) start[((hi - depth[i]) * f) | 0]++;
+		for (let b = 0, sum = 0; b <= B; b++) {
+			const k = start[b];
+			start[b] = sum;
+			sum += k;
+		}
+		const index = this.geometry.index!;
+		const out = index.array;
+		for (let i = 0; i < n; i++) {
+			const k = 3 * start[((hi - depth[i]) * f) | 0]++;
+			out[k] = tris[3 * i];
+			out[k + 1] = tris[3 * i + 1];
+			out[k + 2] = tris[3 * i + 2];
+		}
+		index.needsUpdate = true;
+	}
+}
+
+/**
+ * The glass of a one-sided or self-crossing sheet: one mesh whose triangles are painted from far to near.
+ * Hand `arrange` to the scene's beforeRender.
+ */
+export function layeredSheetMesh(geometry: THREE.BufferGeometry, o: SheetMaterialOptions = {}) {
+	const material = sheetMaterial(o, THREE.DoubleSide);
+	material.forceSinglePass = true;
+	const mesh = new THREE.Mesh(geometry, material);
+	mesh.renderOrder = 1;
+	mesh.frustumCulled = false;
+	const order = new FarToNear(geometry);
+	const eye = new THREE.Vector3();
+	const group = new THREE.Group();
+	group.add(mesh);
+	return {
+		group,
+		materials: [material],
+		arrange(camera: THREE.Camera) {
+			mesh.updateWorldMatrix(true, false);
+			order.arrange(mesh.worldToLocal(eye.copy(camera.position)));
+		},
+		setEdges: (edges: [EdgeSpec, EdgeSpec, EdgeSpec, EdgeSpec]) => paintEdges(material, edges),
+		setUniform(name: string, value: number) {
+			material.uniforms[name].value = value;
+		}
+	};
+}
+
+/** the four edges, in the order left, right, bottom, top */
+function paintEdges(m: THREE.ShaderMaterial, edges: [EdgeSpec, EdgeSpec, EdgeSpec, EdgeSpec]) {
+	const u = m.uniforms;
+	u.uEdgeOn.value.set(edges[0].on, edges[1].on, edges[2].on, edges[3].on);
+	u.uEdgeDir.value.set(edges[0].dir ?? 1, edges[1].dir ?? 1, edges[2].dir ?? 1, edges[3].dir ?? 1);
+	u.uEdgeMarks.value.set(edges[0].marks ?? 1, edges[1].marks ?? 1, edges[2].marks ?? 1, edges[3].marks ?? 1);
+	u.uEdgeColL.value.copy(shaderColor(edges[0].color ?? 'teal'));
+	u.uEdgeColR.value.copy(shaderColor(edges[1].color ?? 'teal'));
+	u.uEdgeColB.value.copy(shaderColor(edges[2].color ?? 'gold'));
+	u.uEdgeColT.value.copy(shaderColor(edges[3].color ?? 'gold'));
+}
+
+/** Two-pass glass (back faces, then front faces) for a two-sided sheet, with an edge API. */
 export function sheetMesh(geometry: THREE.BufferGeometry, o: SheetMaterialOptions = {}) {
 	const group = new THREE.Group();
 	const back = sheetMaterial({ ...o, brightness: (o.brightness ?? 1) * 0.8 }, THREE.BackSide);
@@ -399,16 +508,7 @@ export function sheetMesh(geometry: THREE.BufferGeometry, o: SheetMaterialOption
 		materials: mats,
 		/** edges in the order left, right, bottom, top */
 		setEdges(edges: [EdgeSpec, EdgeSpec, EdgeSpec, EdgeSpec]) {
-			for (const m of mats) {
-				const u = m.uniforms;
-				u.uEdgeOn.value.set(edges[0].on, edges[1].on, edges[2].on, edges[3].on);
-				u.uEdgeDir.value.set(edges[0].dir ?? 1, edges[1].dir ?? 1, edges[2].dir ?? 1, edges[3].dir ?? 1);
-				u.uEdgeMarks.value.set(edges[0].marks ?? 1, edges[1].marks ?? 1, edges[2].marks ?? 1, edges[3].marks ?? 1);
-				u.uEdgeColL.value.copy(shaderColor(edges[0].color ?? 'teal'));
-				u.uEdgeColR.value.copy(shaderColor(edges[1].color ?? 'teal'));
-				u.uEdgeColB.value.copy(shaderColor(edges[2].color ?? 'gold'));
-				u.uEdgeColT.value.copy(shaderColor(edges[3].color ?? 'gold'));
-			}
+			for (const m of mats) paintEdges(m, edges);
 		},
 		setTime(t: number) {
 			for (const m of mats) m.uniforms.uTime.value = t;
@@ -580,10 +680,11 @@ export class CurveLines {
 	readonly group = new THREE.Group();
 	private pool: DynamicTube[] = [];
 	private buf: Float32Array;
-	private o: { color: PaletteName | number | string; radius: number; segments: number };
+	private o: { color: PaletteName | number | string; radius: number; segments: number; under: boolean };
 
-	constructor(o: { color?: PaletteName | number | string; radius?: number; segments?: number } = {}) {
-		this.o = { color: o.color ?? 'rose', radius: o.radius ?? 0.016, segments: o.segments ?? 360 };
+	/** under: draw the lines before the glass, so that a wall in front of one tints it (otherwise they shine through) */
+	constructor(o: { color?: PaletteName | number | string; radius?: number; segments?: number; under?: boolean } = {}) {
+		this.o = { color: o.color ?? 'rose', radius: o.radius ?? 0.016, segments: o.segments ?? 360, under: o.under ?? false };
 		this.buf = new Float32Array(3 * (this.o.segments + 1));
 	}
 
@@ -594,7 +695,7 @@ export class CurveLines {
 			const t = new DynamicTube({ segments: this.o.segments, radial: 8, radius: this.o.radius, color: this.o.color, halo: false });
 			// drawn after the glass (which writes no depth), so that a curve inside the surface shows through it
 			t.group.traverse((m) => {
-				if (m instanceof THREE.Mesh) (m.material as THREE.Material).transparent = true;
+				if (m instanceof THREE.Mesh) (m.material as THREE.Material).transparent = !this.o.under;
 			});
 			this.pool.push(t);
 			this.group.add(t.group);

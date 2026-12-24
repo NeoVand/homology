@@ -9,25 +9,26 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { glowPoint, setGlowColor } from '$lib/three/materials';
 	import { tex } from '$lib/katex/render';
+	import { isolateMath, num, t } from '$lib/i18n';
 	import { presets, presetOrder, edgeSpecs, rp2Stages, rp2Place, type PresetId } from './morphs';
-	import { ParamSheet, sheetMesh, CurveLines, type P3 } from './sheet';
+	import { ParamSheet, layeredSheetMesh, CurveLines, type P3 } from './sheet';
 	import { doubleCurveOf, immersions } from './immersions';
 	import { traceFrom, type DoubleCurve } from './doubleCurve';
 
 	let preset = $state<PresetId>('torus');
-	let t = $state(0);
+	let at = $state(0); // how far the gluing has got
 
 	const P = $derived(presets[preset]);
 	// the surface's name mid-sentence: proper names keep their capital
-	const noun = $derived(/^(Klein|Möbius)/.test(P.label) ? P.label : P.label[0].toLowerCase() + P.label.slice(1));
+	const noun = $derived(t(/^(Klein|Möbius)/.test(P.label[0]) ? P.label[0] : P.label[0].toLowerCase(), P.label[1]));
 	const classColors = ['#fbf6e8', '#f28db6', '#a493ff'];
 	const classColor3 = ['ivory', 'rose', 'violet'] as const;
 	const nClasses = $derived(new Set(P.corners).size);
 	const rules = $derived(P.rule.split(',\\ '));
 	const stage = $derived.by(() => {
 		let s = P.stages[0].label;
-		for (const st of P.stages) if (t >= st.at) s = st.label;
-		return s;
+		for (const st of P.stages) if (at >= st.at) s = st.label;
+		return t(s[0], isolateMath(s[1]));
 	});
 
 	let api: { render(id: PresetId, t: number): void } | null = null;
@@ -35,7 +36,8 @@
 	function setup(ctx: SceneContext) {
 		const { THREE, scene, camera, invalidate } = ctx;
 		const sheet = new ParamSheet(120, 120);
-		const mesh = sheetMesh(sheet.geometry, { opacity: 0.8, grid: [8, 8], gridStrength: 0.32 });
+		const mesh = layeredSheetMesh(sheet.geometry, { opacity: 0.74, grid: [8, 8], gridStrength: 0.32 });
+		ctx.beforeRender(() => mesh.arrange(camera));
 		const holder = new THREE.Group();
 		holder.add(mesh.group);
 		scene.add(holder);
@@ -173,7 +175,6 @@
 				holder.scale.setScalar(scale);
 				holder.position.set(-c.x * scale, -c.y * scale, -c.z * scale);
 				mesh.setUniform('uEdgeW', 0.03 / scale);
-				mesh.setOutward(sheet.outward);
 				if (id === 'rp2') lines.show(boyArcs(tt), 1 / scale);
 				else if (id === 'klein') {
 					const k = kleinCurve(tt);
@@ -210,7 +211,7 @@
 				invalidate();
 			}
 		};
-		api.render(preset, t);
+		api.render(preset, at);
 		return {
 			dispose() {
 				api = null;
@@ -221,11 +222,11 @@
 	$effect(() => {
 		// read the state first so the effect subscribes to it even before the scene exists
 		const id = preset;
-		const tt = t;
+		const tt = at;
 		api?.render(id, tt);
 	});
 
-	const options = presetOrder.map((id) => ({ value: id, label: presets[id].label }));
+	const options = $derived(presetOrder.map((id) => ({ value: id, label: t(...presets[id].label) })));
 	// corner positions in the diagram (BL, BR, TR, TL)
 	const S0 = 46;
 	const SZ = 168;
@@ -241,7 +242,7 @@
 
 <div class="workshop" bind:clientWidth={ww}>
 	<div class="panel2d">
-		<Svg viewBox={ww < 520 ? '12 12 236 236' : '0 0 260 260'} maxHeight={300} label="The square with arrows showing how its edges are glued for the {P.label}">
+		<Svg viewBox={ww < 520 ? '12 12 236 236' : '0 0 260 260'} maxHeight={300} label={t(`The square with arrows showing how its edges are glued for the ${noun}`, `مربعی که پیکان‌هایش نشان می‌دهد یال‌ها برای ساختن ${noun} چگونه به هم می‌چسبند`)}>
 			{#each [1, 2, 3, 4, 5, 6, 7] as k (k)}
 				<line x1={S0 + (k * SZ) / 8} y1={S0} x2={S0 + (k * SZ) / 8} y2={S0 + SZ} class="grid" />
 				<line x1={S0} y1={S0 + (k * SZ) / 8} x2={S0 + SZ} y2={S0 + (k * SZ) / 8} class="grid" />
@@ -253,26 +254,24 @@
 		</Svg>
 		<dl class="facts ui">
 			<div>
-					<dt>Rule</dt>
-					<dd>
-						<!-- one relation per unbreakable piece, so a long rule wraps at its comma -->
-						{#each rules as r, i (i)}<span class="rel"><TeX tex={i < rules.length - 1 ? r + ',' : r} /></span>{' '}{/each}
-					</dd>
-				</div>
-			<div>
-				<dt>Word</dt>
-				<dd>{#if P.word}<TeX tex={P.word} />{:else}<span class="dim">has free edges</span>{/if}</dd>
+				<dt>{t('Rule', 'قاعده')}</dt>
+				<!-- one relation per unbreakable piece, so a long rule wraps at its comma -->
+				<dd class="rule">{#each rules as r, i (i)}<span class="rel"><TeX tex={i < rules.length - 1 ? r + ',' : r} /></span>{' '}{/each}</dd>
 			</div>
 			<div>
-				<dt>Corners</dt>
+				<dt>{t('Word', 'واژه')}</dt>
+				<dd>{#if P.word}<TeX tex={P.word} />{:else}<span class="dim">{t('has free edges', 'یال آزاد دارد')}</span>{/if}</dd>
+			</div>
+			<div>
+				<dt>{t('Corners', 'گوشه‌ها')}</dt>
 				<dd>
 					{#each Array.from(new Set(P.corners)) as c (c)}<span class="dot" style="background:{classColors[c]}"></span>{/each}
-					{nClasses} {nClasses === 1 ? 'point' : 'points'}
+					{t(`${nClasses} ${nClasses === 1 ? 'point' : 'points'}`, `${num(nClasses)} نقطه`)}
 				</dd>
 			</div>
 			<div>
-				<dt>In 3D?</dt>
-				<dd class:no={!P.embeds}>{P.embeds ? 'fits without crossing itself' : 'must pass through itself'}</dd>
+				<dt>{t('In 3D?', 'در سه بُعد؟')}</dt>
+				<dd class:no={!P.embeds}>{P.embeds ? t('fits without crossing itself', 'بی‌آنکه از خود بگذرد جا می‌شود') : t('must pass through itself', 'ناچار از خودش می‌گذرد')}</dd>
 			</div>
 		</dl>
 	</div>
@@ -282,14 +281,14 @@
 			height={430}
 			camera={{ position: [0, 1.1, 7.6], fov: 38 }}
 			controls={{ autoRotate: false }}
-			label="A flexible iridescent sheet with coloured edges that bends into the glued surface: a cylinder, Möbius band, torus, Klein bottle, sphere or projective plane"
+			label={t('A flexible iridescent sheet with coloured edges that bends into the glued surface: a cylinder, Möbius band, torus, Klein bottle, sphere or projective plane', 'ورقه‌ای نرم و رنگین‌تاب با یال‌های رنگی که خم می‌شود و به رویهٔ چسبیده می‌رسد: استوانه، نوار موبیوس، چنبره، بطری کلاین، کره یا صفحهٔ تصویری')}
 		/>
 		<div class="stage ui" aria-live="polite">{stage}</div>
 	</div>
 </div>
 <div class="bar ui">
-	<Segmented bind:value={preset} {options} label="Surface" />
-	<Timeline bind:value={t} duration={5.2} from="square" to={noun} label="Gluing the square into a {noun}" />
+	<Segmented bind:value={preset} {options} label={t('Surface', 'رویه')} />
+	<Timeline bind:value={at} duration={5.2} from={t('square', 'مربع')} to={noun} label={t(`Gluing the square into a ${noun}`, `چسباندن مربع و ساختن ${noun}`)} />
 </div>
 
 <style>
@@ -354,6 +353,13 @@
 	dd {
 		margin: 0;
 		color: var(--ink);
+	}
+	.rule {
+		direction: ltr;
+		text-align: start;
+	}
+	:global(html[dir='rtl']) .rule {
+		text-align: end;
 	}
 	.rel {
 		white-space: nowrap;

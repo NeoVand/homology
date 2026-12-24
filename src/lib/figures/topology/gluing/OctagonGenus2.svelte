@@ -8,25 +8,27 @@
 	import Scene3D, { type SceneContext, type LabelHandle } from '$lib/components/three/Scene3D.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import { tex } from '$lib/katex/render';
+	import { isolateMath, t } from '$lib/i18n';
 	import { ParamSheet, sheetMesh, CurveLines, type P3 } from './sheet';
 	import { G2, Genus2, genus2Stages } from './genus2';
 	import { seg } from './morphs';
 	import type { PaletteName } from '$lib/three/materials';
 
-	let t = $state(0);
+	let at = $state(0); // how far the gluing has got
 	// a narrow plate gets a shorter picture: the shape is wide, and would leave the rest empty
 	let cw = $state(800);
 
+	const say = (en: string, fa: string) => t(en, isolateMath(fa));
 	const stage = $derived.by(() => {
-		const s = genus2Stages(t);
-		if (t < 0.05) return 'The octagon, and its diagonal c';
-		if (s.ring <= 0) return 'Cut it along c';
-		if (s.curl <= 0) return 'Bend each half round until its edge c closes up into a circle';
-		if (s.roll <= 0) return '…and open each circle out into a hole';
-		if (s.bend <= 0) return 'Roll: each b meets its partner — a tube';
-		if (s.join <= 0) return 'Bend: each a meets its partner — a torus with a hole';
-		if (t < 0.985) return 'Draw the two holes out into a neck, and glue along c…';
-		return '…a surface with two handles, Σ₂';
+		const s = genus2Stages(at);
+		if (at < 0.05) return say('The octagon, and its diagonal c', 'هشت‌ضلعی و قطر آن، c');
+		if (s.ring <= 0) return say('Cut it along c', 'آن را در امتداد c ببُرید');
+		if (s.curl <= 0) return say('Bend each half round until its edge c closes up into a circle', 'هر نیمه را آن‌قدر خم کنید که یال c بسته شود و دایره‌ای بسازد');
+		if (s.roll <= 0) return say('…and open each circle out into a hole', '…و هر دایره را باز کنید تا سوراخی شود');
+		if (s.bend <= 0) return say('Roll: each b meets its partner — a tube', 'لوله کنید: هر b به جفتش می‌رسد و لوله‌ای ساخته می‌شود');
+		if (s.join <= 0) return say('Bend: each a meets its partner — a torus with a hole', 'خم کنید: هر a به جفتش می‌رسد؛ چنبره‌ای با یک سوراخ');
+		if (at < 0.985) return say('Draw the two holes out into a neck, and glue along c…', 'لبهٔ دو سوراخ را مثل گردنی بیرون بکشید و در امتداد c بچسبانید…');
+		return say('…a surface with two handles, Σ₂', '…رویه‌ای با دو دسته، Σ₂');
 	});
 
 	let api: { render(t: number): void } | null = null;
@@ -162,8 +164,8 @@
 				const cy = (lo[1] + hi[1]) / 2;
 				const cz = (lo[2] + hi[2]) / 2;
 				const aspect = camera.aspect || 1.6;
-				const half = Math.max((hi[1] - lo[1]) / 2, (hi[0] - lo[0]) / 2 / Math.min(1.5, aspect * 0.92));
-				scale = 1.75 / Math.max(half, 1e-3);
+				const half = Math.max((hi[1] - lo[1]) / 2, (hi[0] - lo[0]) / 2 / Math.min(1.9, aspect * 0.92));
+				scale = 2 / Math.max(half, 1e-3);
 				holder.scale.setScalar(scale);
 				holder.position.set(-cx * scale, -cy * scale, -cz * scale);
 				holder.updateMatrixWorld();
@@ -195,7 +197,7 @@
 				invalidate();
 			}
 		};
-		api.render(t);
+		api.render(at);
 		return {
 			dispose() {
 				api = null;
@@ -204,7 +206,7 @@
 	}
 
 	$effect(() => {
-		const tt = t;
+		const tt = at;
 		api?.render(tt);
 	});
 </script>
@@ -215,12 +217,15 @@
 		height={cw < 520 ? 320 : 440}
 		camera={{ position: [0, 0.6, 9], fov: 36 }}
 		controls={{ autoRotate: false }}
-		label="An octagon with edges a1, b1, a1 inverse, b1 inverse, a2, b2, a2 inverse, b2 inverse is cut along a diagonal c; each half curls up, rolls and bends into a torus with a hole, and the two holes are joined by a neck whose waist is c: a surface with two handles"
+		label={t(
+			'An octagon with edges a1, b1, a1 inverse, b1 inverse, a2, b2, a2 inverse, b2 inverse is cut along a diagonal c; each half curls up, rolls and bends into a torus with a hole, and the two holes are joined by a neck whose waist is c: a surface with two handles',
+			'هشت‌ضلعی‌ای با یال‌های a1، b1، وارون a1، وارون b1، a2، b2، وارون a2 و وارون b2 در امتداد قطر c بریده می‌شود؛ هر نیمه خم و لوله می‌شود و به چنبره‌ای با یک سوراخ می‌رسد، و دو سوراخ با گردنی که کمرش c است به هم می‌پیوندند: رویه‌ای با دو دسته'
+		)}
 	/>
 	<div class="stage ui" aria-live="polite">{stage}</div>
 </div>
 <div class="bar ui">
-	<Timeline bind:value={t} duration={13} from="octagon" to="two handles" label="Gluing the octagon into a surface with two handles" />
+	<Timeline bind:value={at} duration={13} from={t('octagon', 'هشت‌ضلعی')} to={t('two handles', 'دو دسته')} label={t('Gluing the octagon into a surface with two handles', 'چسباندن هشت‌ضلعی و ساختن رویه‌ای با دو دسته')} />
 </div>
 
 <style>

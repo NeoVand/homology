@@ -6,26 +6,44 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import { glowPoint } from '$lib/three/materials';
-	import { ParamSheet, sheetMesh, CurveLines, type P3 } from './sheet';
+	import { t } from '$lib/i18n';
+	import { ParamSheet, layeredSheetMesh, CurveLines, type P3 } from './sheet';
 	import { immersions, immersionOrder, doubleCurveOf, type ImmersionId } from './immersions';
 
 	let which = $state<ImmersionId>('bottle');
 	let fourD = $state(false);
 	const I = $derived(immersions[which]);
 
-	const notes: Record<ImmersionId, string> = {
-		bottle: 'The neck passes through the wall along the rose circle.',
-		fig8: 'A figure-eight tube with a half twist; it crosses itself along the rose circle.',
-		boy: 'Three sheets meet at the bright triple point; the double curve is three rose loops.',
-		crosscap: 'Opposite rim points are zipped together along the rose segment, which ends in two pinch points.'
-	};
+	const note = $derived(
+		fourD && I.w
+			? t(
+					'Where two sheets cross, their colours differ: in four dimensions they do not meet.',
+					'هر جا دو لایه از هم می‌گذرند رنگشان فرق دارد: در چهار بُعد به هم نمی‌رسند.'
+				)
+			: {
+					bottle: t('The neck passes through the wall along the rose circle.', 'گردن بطری در امتداد دایرهٔ صورتی از دیواره می‌گذرد.'),
+					fig8: t(
+						'A figure-eight tube with a half twist; it crosses itself along the rose circle.',
+						'لوله‌ای با مقطعی به شکل هشتِ لاتین و نیم‌دور پیچش؛ در امتداد دایرهٔ صورتی از خودش می‌گذرد.'
+					),
+					boy: t(
+						'Three sheets meet at the bright triple point; the double curve is three rose loops.',
+						'در نقطهٔ سه‌تایی روشن سه لایه به هم می‌رسند؛ خم دوتایی سه طوقهٔ صورتی است.'
+					),
+					crosscap: t(
+						'Opposite rim points are zipped together along the rose segment, which ends in two pinch points.',
+						'نقطه‌های روبه‌روی لبه در امتداد پاره‌خط صورتی مثل زیپ به هم بسته شده‌اند؛ دو سرش دو نقطهٔ نیشگون است.'
+					)
+				}[which]
+	);
 
 	let api: { show(id: ImmersionId, fourD: boolean): void } | null = null;
 
 	function setup(ctx: SceneContext) {
 		const { THREE, scene, camera, invalidate } = ctx;
-		const sheet = new ParamSheet(110, 110);
-		const mesh = sheetMesh(sheet.geometry, { opacity: 0.78, grid: [24, 12], gridStrength: 0.26 });
+		const sheet = new ParamSheet(200, 160);
+		const mesh = layeredSheetMesh(sheet.geometry, { opacity: 0.7, grid: [24, 12], gridStrength: 0.26 });
+		ctx.beforeRender(() => mesh.arrange(camera));
 		const holder = new THREE.Group();
 		holder.add(mesh.group);
 		scene.add(holder);
@@ -45,7 +63,6 @@
 					sheet.update(im.f);
 					if (im.w) sheet.setW(im.w);
 					for (const m of mesh.materials) m.uniforms.uGrid.value.set(im.grid[0], im.grid[1]);
-					mesh.setOutward(sheet.outward);
 					// frame it
 					const c = sheet.center;
 					const g = sheet.geometry.attributes.position.array as Float32Array;
@@ -95,21 +112,24 @@
 		height={430}
 		camera={{ position: [0, 1.4, 7.4], fov: 38 }}
 		controls={{ autoRotate: true, autoRotateSpeed: 0.7 }}
-		label="Surfaces that cross themselves in ordinary space: a Klein bottle, a figure-eight Klein bottle, Boy's surface and a cross-cap, with their lines of self-intersection drawn in rose"
+		label={t(
+			'Surfaces that cross themselves in ordinary space: a Klein bottle, a figure-eight Klein bottle, Boy’s surface and a cross-cap, with their lines of self-intersection drawn in rose',
+			'رویه‌هایی که در فضای معمولی از خودشان می‌گذرند: بطری کلاین، بطری کلاین به شکل هشتِ لاتین، رویهٔ بوی و کلاهک ضربدری؛ خط‌های برخورد با خود به رنگ صورتی است'
+		)}
 	>
 		{#if fourD && I.w}
 			<div class="legend ui" aria-hidden="true">
-				<span>fourth coordinate</span>
+				<span>{t('fourth coordinate', 'مختص چهارم')}</span>
 				<span class="bar"></span>
 				<span class="ends"><i>−1</i><i>+1</i></span>
 			</div>
 		{/if}
 	</Scene3D>
-	<div class="note ui" aria-live="polite">{notes[which]}</div>
+	<div class="note ui" aria-live="polite">{note}</div>
 </div>
 <div class="bar2 ui">
-	<Segmented bind:value={which} options={immersionOrder.map((k) => ({ value: k, label: immersions[k].label }))} label="Surface" />
-	<Toggle bind:checked={fourD} label={I.w ? 'Colour = a fourth coordinate' : 'Fourth coordinate (Klein bottles only)'} />
+	<Segmented bind:value={which} options={immersionOrder.map((k) => ({ value: k, label: t(...immersions[k].label) }))} label={t('Surface', 'رویه')} />
+	<Toggle bind:checked={fourD} label={I.w ? t('Colour = a fourth coordinate', 'رنگ = مختص چهارم') : t('Fourth coordinate (Klein bottles only)', 'مختص چهارم (فقط برای بطری‌های کلاین)')} />
 </div>
 
 <style>
@@ -147,6 +167,7 @@
 		position: absolute;
 		top: 0.8rem;
 		left: 0.9rem;
+		direction: ltr;
 		display: flex;
 		flex-direction: column;
 		gap: 0.25rem;

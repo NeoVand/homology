@@ -350,17 +350,31 @@ export function rp2Place(raw: P3, rho: number, eB: number, o: P3) {
 }
 const RD = 1.6;
 
+const _d: [number, number] = [0, 0];
+/**
+ * The square [−1, 1]² rounded off into the unit disk; opposite points stay opposite. On the way out through
+ * an edge the angle stands still, so that a path which leaves through one edge and comes back through the
+ * opposite one runs straight on across the glued rim, without a corner.
+ */
+export function squareToDisk(x: number, y: number, o: [number, number] = [0, 0]): [number, number] {
+	const r = Math.sqrt(Math.max(0, x * x + y * y - x * x * y * y));
+	const a = Math.sin((Math.PI / 2) * x);
+	const b = Math.sin((Math.PI / 2) * y);
+	const n = Math.hypot(a, b);
+	o[0] = n > 1e-12 ? (r * a) / n : 0;
+	o[1] = n > 1e-12 ? (r * b) / n : 0;
+	return o;
+}
+
 /** Square → round disk → a disk growing into Boy's surface (rim points w, −w meet at the end). */
 function rp2(u: number, v: number, t: number, o: P3) {
 	const { eA, eB, rho } = rp2Stages(t);
 	const x = 2 * u - 1;
 	const y = 2 * v - 1;
-	const m = Math.max(Math.abs(x), Math.abs(y));
-	const n = Math.hypot(x, y);
-	const f = n > 1e-12 ? m / n : 0;
-	// stage A: square → disk of radius RD (a radial squash; opposite points stay opposite)
-	const dx = mix((x * L) / 2, x * f * RD, eA);
-	const dy = mix((y * L) / 2, y * f * RD, eA);
+	squareToDisk(x, y, _d);
+	// stage A: square → disk of radius RD
+	const dx = mix((x * L) / 2, _d[0] * RD, eA);
+	const dy = mix((y * L) / 2, _d[1] * RD, eA);
 	if (eB <= 0) {
 		o.x = dx;
 		o.y = dy;
@@ -368,7 +382,7 @@ function rp2(u: number, v: number, t: number, o: P3) {
 		return;
 	}
 	// stage B: show the part |w| ≤ ρ of Boy's surface, rescaled by 1/ρ
-	boyRaw(x * f * rho, y * f * rho, _b1);
+	boyRaw(_d[0] * rho, _d[1] * rho, _b1);
 	rp2Place(_b1, rho, eB, o);
 }
 const BOY_TILT = -1.2;
@@ -383,11 +397,12 @@ export interface SideSpec {
 	free?: boolean;
 }
 
+/** a text in English and in Persian */
+export type Both = [en: string, fa: string];
+
 export interface GluePreset {
 	id: PresetId;
-	label: string;
-	/** TeX for the surface's name */
-	name: string;
+	label: Both;
 	/** TeX: the gluing rule as an equivalence relation */
 	rule: string;
 	/** TeX: the edge word read counter-clockwise from the bottom-left corner (closed surfaces only) */
@@ -399,7 +414,7 @@ export interface GluePreset {
 	/** can it sit in ordinary 3D space without passing through itself? */
 	embeds: boolean;
 	/** labelled milestones of the morph */
-	stages: { at: number; label: string }[];
+	stages: { at: number; label: Both }[];
 	f: (u: number, v: number, t: number, o: P3) => void;
 }
 
@@ -412,102 +427,96 @@ const FREE: SideSpec = { free: true };
 export const presets: Record<PresetId, GluePreset> = {
 	cylinder: {
 		id: 'cylinder',
-		label: 'Cylinder',
-		name: 'S^1 \\times I',
+		label: ['Cylinder', 'استوانه'],
 		rule: '(0,y)\\sim(1,y)',
 		word: null,
 		sides: { bottom: FREE, top: FREE, left: B(1), right: B(1) },
 		corners: [0, 0, 1, 1],
 		embeds: true,
 		stages: [
-			{ at: 0, label: 'The flat square' },
-			{ at: 0.03, label: 'Roll it up: the two b-edges come together' },
-			{ at: 0.97, label: 'Glued: a cylinder, with two boundary circles' }
+			{ at: 0, label: ['The flat square', 'مربعِ تخت'] },
+			{ at: 0.03, label: ['Roll it up: the two b-edges come together', 'آن را لوله کنید: دو یال b به هم می‌رسند'] },
+			{ at: 0.97, label: ['Glued: a cylinder, with two boundary circles', 'چسبیده: استوانه، با دو دایرهٔ مرزی'] }
 		],
 		f: cylinder
 	},
 	mobius: {
 		id: 'mobius',
-		label: 'Möbius band',
-		name: '\\text{Möbius band}',
+		label: ['Möbius band', 'نوار موبیوس'],
 		rule: '(0,y)\\sim(1,1-y)',
 		word: null,
 		sides: { bottom: FREE, top: FREE, left: B(1), right: B(-1) },
 		corners: [0, 1, 0, 1],
 		embeds: true,
 		stages: [
-			{ at: 0, label: 'The flat square' },
-			{ at: 0.03, label: 'Roll it up with a half twist (stretching is allowed)' },
-			{ at: 0.97, label: 'Glued: a Möbius band, with one boundary circle' }
+			{ at: 0, label: ['The flat square', 'مربعِ تخت'] },
+			{ at: 0.03, label: ['Roll it up with a half twist (stretching is allowed)', 'با نیم‌دور پیچش لوله‌اش کنید (کش آمدن مجاز است)'] },
+			{ at: 0.97, label: ['Glued: a Möbius band, with one boundary circle', 'چسبیده: نوار موبیوس، با یک دایرهٔ مرزی'] }
 		],
 		f: mobius
 	},
 	torus: {
 		id: 'torus',
-		label: 'Torus',
-		name: 'T^2',
+		label: ['Torus', 'چنبره'],
 		rule: '(x,0)\\sim(x,1),\\ (0,y)\\sim(1,y)',
 		word: 'aba^{-1}b^{-1}',
 		sides: { bottom: A(1), top: A(1), left: B(1), right: B(1) },
 		corners: [0, 0, 0, 0],
 		embeds: true,
 		stages: [
-			{ at: 0, label: 'The flat square' },
-			{ at: 0.02, label: 'Roll: the b-edges come together — a tube' },
-			{ at: 0.48, label: 'Bend: the tube’s two end circles (a) come together' },
-			{ at: 0.98, label: 'Glued: a torus' }
+			{ at: 0, label: ['The flat square', 'مربعِ تخت'] },
+			{ at: 0.02, label: ['Roll: the b-edges come together — a tube', 'لوله کنید: دو یال b به هم می‌رسند و لوله‌ای ساخته می‌شود'] },
+			{ at: 0.48, label: ['Bend: the tube’s two end circles (a) come together', 'خم کنید: دو دایرهٔ سر لوله، یعنی a، به هم می‌رسند'] },
+			{ at: 0.98, label: ['Glued: a torus', 'چسبیده: چنبره'] }
 		],
 		f: torus
 	},
 	klein: {
 		id: 'klein',
-		label: 'Klein bottle',
-		name: 'K',
+		label: ['Klein bottle', 'بطری کلاین'],
 		rule: '(x,0)\\sim(1-x,1),\\ (0,y)\\sim(1,y)',
 		word: 'abab^{-1}',
 		sides: { bottom: A(1), top: A(-1), left: B(1), right: B(1) },
 		corners: [0, 0, 0, 0],
 		embeds: false,
 		stages: [
-			{ at: 0, label: 'The flat square' },
-			{ at: 0.02, label: 'Roll: the b-edges come together — a tube' },
-			{ at: 0.4, label: 'Bend the tube over…' },
-			{ at: 0.68, label: '…and push its end through the wall, to meet the other end from inside' },
-			{ at: 0.98, label: 'Glued (crossing itself): a Klein bottle' }
+			{ at: 0, label: ['The flat square', 'مربعِ تخت'] },
+			{ at: 0.02, label: ['Roll: the b-edges come together — a tube', 'لوله کنید: دو یال b به هم می‌رسند و لوله‌ای ساخته می‌شود'] },
+			{ at: 0.4, label: ['Bend the tube over…', 'لوله را خم کنید…'] },
+			{ at: 0.68, label: ['…and push its end through the wall, to meet the other end from inside', '…و سرش را از دیواره بگذرانید تا از درون به سر دیگر برسد'] },
+			{ at: 0.98, label: ['Glued (crossing itself): a Klein bottle', 'چسبیده، با گذشتن از خودش: بطری کلاین'] }
 		],
 		f: klein
 	},
 	sphere: {
 		id: 'sphere',
-		label: 'Sphere',
-		name: 'S^2',
+		label: ['Sphere', 'کره'],
 		rule: '(x,0)\\sim(0,x),\\ (x,1)\\sim(1,x)',
 		word: 'abb^{-1}a^{-1}',
 		sides: { bottom: A(1), left: A(1), top: B(1), right: B(1) },
 		corners: [0, 1, 2, 1],
 		embeds: true,
 		stages: [
-			{ at: 0, label: 'The flat square' },
-			{ at: 0.02, label: 'Stand the square on a corner' },
-			{ at: 0.26, label: 'Fold along the diagonal and zip the edges together' },
-			{ at: 0.98, label: 'Glued: a sphere' }
+			{ at: 0, label: ['The flat square', 'مربعِ تخت'] },
+			{ at: 0.02, label: ['Stand the square on a corner', 'مربع را روی یک گوشه‌اش بایستانید'] },
+			{ at: 0.26, label: ['Fold along the diagonal and zip the edges together', 'از روی قطر تا کنید و یال‌ها را مثل زیپ به هم ببندید'] },
+			{ at: 0.98, label: ['Glued: a sphere', 'چسبیده: کره'] }
 		],
 		f: sphere
 	},
 	rp2: {
 		id: 'rp2',
-		label: 'Projective plane',
-		name: '\\RP^2',
+		label: ['Projective plane', 'صفحهٔ تصویری'],
 		rule: '(x,0)\\sim(1-x,1),\\ (0,y)\\sim(1,1-y)',
 		word: 'abab',
 		sides: { bottom: A(1), top: A(-1), left: B(-1), right: B(1) },
 		corners: [0, 1, 0, 1],
 		embeds: false,
 		stages: [
-			{ at: 0, label: 'The flat square' },
-			{ at: 0.02, label: 'Round the square into a disk' },
-			{ at: 0.28, label: 'Grow it, letting it pass through itself…' },
-			{ at: 0.98, label: '…until opposite rim points meet: Boy’s surface' }
+			{ at: 0, label: ['The flat square', 'مربعِ تخت'] },
+			{ at: 0.02, label: ['Round the square into a disk', 'مربع را گرد کنید تا قرص شود'] },
+			{ at: 0.28, label: ['Grow it, letting it pass through itself…', 'بزرگش کنید و بگذارید از خودش بگذرد…'] },
+			{ at: 0.98, label: ['…until opposite rim points meet: Boy’s surface', '…تا نقطه‌های روبه‌روی لبه به هم برسند: رویهٔ بوی'] }
 		],
 		f: rp2
 	}

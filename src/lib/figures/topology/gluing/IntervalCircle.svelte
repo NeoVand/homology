@@ -6,6 +6,7 @@
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { isFa, t } from '$lib/i18n';
 
 	let g = $state(0.72);
 	let which = $state<'good' | 'bad'>('good');
@@ -45,7 +46,7 @@
 </script>
 
 <div class="ic" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 600 300" maxHeight={330} label="An interval bending round until its two ends meet, with a highlighted set near the ends">
+	<Svg viewBox="0 0 600 300" maxHeight={330} label={t('An interval bending round until its two ends meet, with a highlighted set near the ends', 'بازه‌ای که خم می‌شود تا دو سرش به هم برسند؛ مجموعه‌ای نزدیک دو سر آن پررنگ شده است')}>
 		<polyline points={poly(0, 1, g)} fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" />
 		<polyline points={poly(0, eps, g)} fill="none" stroke={which === 'good' ? 'var(--teal)' : 'var(--rose)'} stroke-width="8" stroke-linecap="round" filter="url(#glow)" />
 		{#if which === 'good'}
@@ -65,18 +66,26 @@
 </div>
 <div class="bar ui">
 	<div class="row">
-		<Timeline bind:value={g} duration={2.4} from="interval" to="circle" label="Gluing the ends together" />
+		<Timeline bind:value={g} duration={2.4} from={t('interval', 'بازه')} to={t('circle', 'دایره')} label={t('Gluing the ends together', 'چسباندن دو سر بازه')} />
 		<Segmented
 			bind:value={which}
 			options={[
-				{ value: 'good', label: 'An arc around the glued point' },
-				{ value: 'bad', label: 'A one-sided arc' }
+				{ value: 'good', label: t('An arc around the glued point', 'کمانی گرداگرد نقطهٔ چسبیده') },
+				{ value: 'bad', label: t('A one-sided arc', 'کمانی یک‌طرفه') }
 			]}
-			label="Which set"
+			label={t('Which set', 'کدام مجموعه')}
 		/>
 	</div>
 	<p class="read" aria-live="polite">
-		{#if which === 'good'}
+		{#if isFa()}
+			{#if which === 'good'}
+				این مجموعه پیش از چسباندن <TeX tex={'[0,\\varepsilon)\\cup(1-\\varepsilon,1]'} /> بود که در <TeX tex={'[0,1]'} /> باز است، چون هر نقطه‌اش درون <TeX tex={'[0,1]'} /> کمی
+				جا دارد. پس بعد از چسباندن هم <b class="ok">باز</b> است: نقطهٔ چسبیده از هر دو سو جا دارد.
+			{:else}
+				این مجموعه نقطهٔ چسبیده را در بر دارد، پس پیش از چسباندن <TeX tex={'[0,\\varepsilon)\\cup\\{1\\}'} /> بود. نقطهٔ تنهای <TeX tex="1" /> هیچ جایی دور خود
+				ندارد، پس مجموعه <b class="no">باز نیست</b>؛ همان که شکل هم می‌گوید: کمان درست در نقطهٔ چسبیده یکباره تمام می‌شود.
+			{/if}
+		{:else if which === 'good'}
 			Before gluing, this set is <TeX tex={'[0,\\varepsilon)\\cup(1-\\varepsilon,1]'} />: open in <TeX tex={'[0,1]'} />, since every point of it has some room
 			inside <TeX tex={'[0,1]'} />. So after gluing it is <b class="ok">open</b> — the glued point has room on both sides.
 		{:else}

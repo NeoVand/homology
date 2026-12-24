@@ -2,7 +2,7 @@
 // themselves, as maps of the unit square, plus (for the two Klein bottles) a
 // "fourth coordinate" w that pulls the crossing sheets apart in 4D.
 import type { P3 } from './sheet';
-import { presets, boyRaw } from './morphs';
+import { presets, boyRaw, type Both } from './morphs';
 import { traceDoubleCurves, type DoubleCurve } from './doubleCurve';
 
 const TAU = Math.PI * 2;
@@ -11,7 +11,7 @@ export type ImmersionId = 'bottle' | 'fig8' | 'boy' | 'crosscap';
 
 export interface Immersion {
 	id: ImmersionId;
-	label: string;
+	label: Both;
 	f: (u: number, v: number, o: P3) => void;
 	/** fourth coordinate in [−1, 1], continuous on the glued surface (null: not offered) */
 	w: ((u: number, v: number) => number) | null;
@@ -30,10 +30,11 @@ const R8 = 2.0;
 export const immersions: Record<ImmersionId, Immersion> = {
 	bottle: {
 		id: 'bottle',
-		label: 'Klein bottle',
+		label: ['Klein bottle', 'بطری کلاین'],
 		// the bottle from the gluing workshop: (x, 0) ~ (1 − x, 1), (0, y) ~ (1, y)
 		f: (u, v, o) => presets.klein.f(u, v, 1, o),
-		w: (_u, v) => Math.cos(TAU * v + 2.1),
+		// the wall and the neck that cross differ by more than two thirds of the whole range (tested)
+		w: (_u, v) => Math.cos(TAU * v),
 		marks: [],
 		wrap: (p, k) => {
 			p[k] -= Math.floor(p[k]);
@@ -46,7 +47,7 @@ export const immersions: Record<ImmersionId, Immersion> = {
 	},
 	fig8: {
 		id: 'fig8',
-		label: 'Klein bottle, figure-8',
+		label: ['Klein bottle, figure-8', 'بطری کلاین، هشتِ لاتین'],
 		// a figure-eight cross-section that turns half a revolution on the way round
 		f: (u, v, o) => {
 			const th = u * TAU;
@@ -71,7 +72,7 @@ export const immersions: Record<ImmersionId, Immersion> = {
 	},
 	boy: {
 		id: 'boy',
-		label: 'Boy’s surface',
+		label: ['Boy’s surface', 'رویهٔ بوی'],
 		// the unit disk w = v·e^{2πiu}; opposite rim points meet
 		f: (u, v, o) => {
 			const r = Math.min(v, 0.99995);
@@ -84,7 +85,7 @@ export const immersions: Record<ImmersionId, Immersion> = {
 	},
 	crosscap: {
 		id: 'crosscap',
-		label: 'Cross-cap',
+		label: ['Cross-cap', 'کلاهک ضربدری'],
 		// a hemisphere whose rim is zipped shut along a segment (antipodal rim points meet)
 		f: (u, v, o) => {
 			const ph = (v * Math.PI) / 2;

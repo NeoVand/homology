@@ -124,24 +124,26 @@
 	it has no boundary anywhere: wherever the ship is, space continues in every direction.
 </p>
 
-<Figure num="2.2.1" title="Flight on a glued square" hint="Arrow keys or the buttons to steer · try all three gluings">
+<Figure num="2.2.1" title="Flight on a glued square" hint="Click the square and steer with the arrow keys, or use the buttons · try all three gluings">
 	<FlatTorusGame />
 	{#snippet caption()}
-		The arrows on the edges say which edges are glued, and which way round. In torus mode, opposite edges are glued straight
-		across; the faint neighbouring copies show what the pilot would see — the same square repeated forever. In the other two
-		modes some gluings flip the ship over, and it comes back as its own mirror image.
+		Left: the arrows on the edges say which edges are glued, and which way round. In torus mode, opposite edges are glued straight
+		across. In the other two modes some gluings flip the ship over, and it comes back as its own mirror image: watch the rose
+		stripe on its wing. Right: the same flight on the glued surface, where the edges of the square are only lines painted on it, and the
+		path of the ship is never broken.
 	{/snippet}
 </Figure>
 
 <p>
-	What shape is this universe? Picture the screen as a sheet of rubber. Gluing the top edge to the bottom edge rolls the sheet
-	into a tube. Gluing the left edge to the right edge then bends the tube round until its two end circles meet. The result is the
-	surface of a doughnut, the <strong>torus</strong>. The ship’s straight flight paths become loops wound around the doughnut.
+	What shape is this universe? Picture the screen as a sheet of rubber. Gluing the left edge to the right edge rolls the sheet
+	into an upright tube. Gluing the top edge to the bottom edge then bends the tube round until its two end circles meet. The result is the
+	surface of a doughnut, the <strong>torus</strong>. The right half of the figure shows the same flight on it. On the square, the
+	ship’s path is cut into pieces by the edges; on the doughnut it is a single curve, winding round and round.
 </p>
 <p>
-	There is another way to see the same thing, and the neighbouring copies in the figure show it. Instead of gluing, imagine the
-	square repeated in every direction, like tiles on a floor, with a copy of the ship in every tile. Looking right, the pilot sees
-	the back of their own ship one tile away. This tiled picture is often the easiest way to think about straight lines on a torus,
+	There is another way to see the same thing: switch on the neighbouring copies in the figure. Instead of gluing, imagine the
+	square repeated in every direction, like tiles on a floor, with a copy of the ship in every tile. A pilot who flies to the right sees,
+	straight ahead, the back of their own ship, one tile away. This tiled picture is often the easiest way to think about straight lines on a torus,
 	and it is how a flat torus appears from the inside.
 </p>
 <p>
@@ -480,7 +482,8 @@
 <p>
 	The pictures in the workshop are immersions. Each little patch of the Klein bottle looks just like a patch of a smooth surface,
 	but the neck passes through the wall. The crossing is a defect of the picture, not of the surface: an ant living on the Klein
-	bottle would never notice it, any more than the pilot in the game notices an edge.
+	bottle would never notice it, any more than the pilot in the game notices an edge. (Fly the ship through the rose circle in Figure 2.2.1:
+	on the square, nothing whatever happens there.)
 </p>
 
 <Theorem title="No room in three dimensions" id="thm-no-embedding">
@@ -573,8 +576,8 @@
 <Figure num="2.2.6" title="Collapsing a subspace" hint="Pick an example · play or scrub the collapse · drag to turn">
 	<CollapseLab />
 	{#snippet caption()}
-		In each example the gold set \(A\) shrinks to a single point. Collapsing the rim of a disk gives a sphere. Collapsing the top
-		circle of a cylinder gives a cone; collapsing both ends gives a sphere again. Collapsing the equator of a sphere pinches it
+		In each example a gold circle shrinks to a single point. Collapsing the rim of a disk gives a sphere. Collapsing the top
+		circle of a cylinder gives a cone; collapsing both end circles, each to a point of its own, gives a sphere again. Collapsing the equator of a sphere pinches it
 		into two spheres touching at a point, \(S^2 \vee S^2\). Collapsing one circle around the tube of a torus gives a “pinched
 		torus”, which is a sphere with its north and south poles glued together.
 	{/snippet}
@@ -601,8 +604,8 @@
 	<Constructions />
 	{#snippet caption()}
 		A wedge sum glues two spaces at a single point. A cone collapses the top \(X \times \set{1}\) of the cylinder over \(X\); a
-		suspension collapses the bottom as well. The cone on anything is “solid” — a disk, a triangle, a filled shape — while the
-		suspension of a sphere is a sphere one dimension up.
+		suspension collapses the bottom as well. A cone fills its space in — the cone on a circle is a disk,
+		on an interval a triangle, on two points a segment — while the suspension of a sphere is a sphere one dimension up.
 	{/snippet}
 </Figure>
 
@@ -837,7 +840,7 @@
 		</li>
 		<li>
 			<strong>Wedge sums</strong> join spaces at a point; <strong>collapsing</strong> \(A\) gives \(X/A\), with \(D^2/\partial D^2 \cong
-			S^2\); <strong>cones</strong> are solid and <strong>suspensions</strong> raise dimension: \(\Sigma S^n \cong S^{n+1}\).
+			S^2\); <strong>cones</strong> fill a space in and <strong>suspensions</strong> raise dimension: \(\Sigma S^n \cong S^{n+1}\).
 		</li>
 		<li>
 			A \(4g\)-gon with word \(a_1b_1a_1^{-1}b_1^{-1}\cdots a_gb_ga_g^{-1}b_g^{-1}\) gives the surface with \(g\) holes, and

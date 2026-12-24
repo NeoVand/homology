@@ -34,7 +34,7 @@ describe('immersions', () => {
 			}
 			expect(pairs.length).toBeGreaterThan(10);
 			// the two sheets through every crossing point get clearly different colours
-			expect(worst).toBeGreaterThan(0.3);
+			expect(worst).toBeGreaterThan(1.3);
 		});
 	}
 

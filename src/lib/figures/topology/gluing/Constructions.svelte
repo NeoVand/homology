@@ -4,13 +4,14 @@
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
+	import { t } from '$lib/i18n';
 
 	type Kind = 'wedge' | 'cone' | 'susp';
 	type XId = 's0' | 'i' | 's1';
 	let kind = $state<Kind>('cone');
 	let X = $state<XId>('s1');
 	let wedgeWith = $state<'circle' | 'sphere'>('circle');
-	let t = $state(0.75);
+	let at = $state(0.75); // how far the gluing has got
 	const top = 70;
 	const bot = 250;
 	const cx = 300;
@@ -22,8 +23,8 @@
 	const mix = (a: number, b: number, s: number) => a + (b - a) * s;
 
 	// how much the top (and, for the suspension, the bottom) has shrunk
-	const sTop = $derived(kind === 'wedge' ? 0 : t);
-	const sBot = $derived(kind === 'susp' ? t : 0);
+	const sTop = $derived(kind === 'wedge' ? 0 : at);
+	const sBot = $derived(kind === 'susp' ? at : 0);
 	const wTop = $derived(half * (1 - sTop));
 	const wBot = $derived(half * (1 - sBot));
 	// the heights of the two ends, X × {1} and X × {0}, and of the middle copy X × {½}:
@@ -36,25 +37,33 @@
 	const side = (sg: number) => `M ${cx + sg * wBot} ${yBot} L ${cx + sg * wMid} ${yMid} L ${cx + sg * wTop} ${yTop}`;
 
 	const resultTeX = $derived.by(() => {
-		if (kind === 'wedge') return wedgeWith === 'circle' ? 'S^1\\vee S^1 \\;(\\text{a figure eight})' : 'S^1\\vee S^2';
+		// until the points meet, or an end has shrunk to a point, it is still the old space
+		const done = at > 0.97;
+		if (kind === 'wedge') {
+			const Y = wedgeWith === 'circle' ? 'S^1' : 'S^2';
+			return `${done ? '' : `S^1\\sqcup ${Y}\\;\\longrightarrow\\;`}S^1\\vee ${Y}`;
+		}
 		const name = { s0: 'S^0', i: 'I', s1: 'S^1' }[X];
-		if (kind === 'cone') return `C${name} \\cong ${{ s0: 'I', i: 'D^2', s1: 'D^2' }[X]}`;
-		return `\\Sigma ${name} \\cong ${{ s0: 'S^1', i: 'D^2', s1: 'S^2' }[X]}`;
+		const before = done ? '' : `${name}\\times I\\;\\longrightarrow\\;`;
+		if (kind === 'cone') return `${before}C${name} \\cong ${{ s0: 'I', i: 'D^2', s1: 'D^2' }[X]}`;
+		return `${before}\\Sigma ${name} \\cong ${{ s0: 'S^1', i: 'D^2', s1: 'S^2' }[X]}`;
 	});
 
 	// wedge: two shapes slide together until their base points meet
-	const gapW = $derived(mix(150, 0, t));
+	const gapW = $derived(mix(150, 0, at));
 	const R = 66;
+	// above the two shapes, where the space between them is wide enough for the names of the points
+	const labelY = 100;
 </script>
 
 <div class="cons" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 600 320" maxHeight={340} label="Building new spaces: a cylinder over a space whose top (and bottom) shrink to points, or two spaces sliding together until two chosen points touch">
+	<Svg viewBox="0 0 600 320" maxHeight={340} label={t('Building new spaces: a cylinder over a space whose top (and bottom) shrink to points, or two spaces sliding together until two chosen points touch', 'ساختن فضاهای تازه: استوانه‌ای روی یک فضا که بالای آن (و پایینش) به یک نقطه جمع می‌شود، یا دو فضا که به هم نزدیک می‌شوند تا دو نقطهٔ برگزیده‌شان به هم برسند')}>
 		{#if kind === 'wedge'}
 			{@const lx = cx - R - gapW / 2}
 			{@const rx = cx + R + gapW / 2}
-			<circle cx={lx} cy={165} r={R} fill="rgba(116,169,255,0.06)" stroke="var(--blue)" stroke-width="3" />
+			<circle cx={lx} cy={165} r={R} fill="none" stroke="var(--blue)" stroke-width="3" />
 			{#if wedgeWith === 'circle'}
-				<circle cx={rx} cy={165} r={R} fill="rgba(116,169,255,0.06)" stroke="var(--blue)" stroke-width="3" />
+				<circle cx={rx} cy={165} r={R} fill="none" stroke="var(--blue)" stroke-width="3" />
 			{:else}
 				<defs>
 					<radialGradient id="cons-sph" cx="38%" cy="35%" r="70%">
@@ -68,11 +77,12 @@
 			{/if}
 			<circle cx={lx + R} cy={165} r="7" fill="url(#vertex-fill)" stroke="#060912" filter="url(#glow)" />
 			<circle cx={rx - R} cy={165} r="7" fill="url(#vertex-fill)" stroke="#060912" filter="url(#glow)" />
-			{#if t < 0.98}
-				<SvgTeX x={lx + R - 12} y={140} tex="x_0" size={15 * k} w={30 * k} h={20 * k} color="var(--gold-bright)" />
-				<SvgTeX x={rx - R + 12} y={140} tex="y_0" size={15 * k} w={30 * k} h={20 * k} color="var(--gold-bright)" />
+			{#if at <= 0.97}
+				{@const apart = Math.max(0, 15 * k - gapW / 2)}
+				<SvgTeX x={lx + R - apart} y={labelY} tex="x_0" size={15 * k} w={30 * k} h={20 * k} color="var(--gold-bright)" />
+				<SvgTeX x={rx - R + apart} y={labelY} tex="y_0" size={15 * k} w={30 * k} h={20 * k} color="var(--gold-bright)" />
 			{:else}
-				<SvgTeX x={cx} y={140} tex={'x_0=y_0'} size={15 * k} w={70 * k} h={20 * k} color="var(--gold-bright)" />
+				<SvgTeX x={cx} y={labelY} tex={'x_0=y_0'} size={15 * k} w={70 * k} h={20 * k} color="var(--gold-bright)" />
 			{/if}
 		{:else if X === 's0'}
 			<!-- two points × I: two segments; their tops (and bottoms) are pulled together -->
@@ -135,39 +145,43 @@
 		<Segmented
 			bind:value={kind}
 			options={[
-				{ value: 'wedge', label: 'Wedge sum' },
-				{ value: 'cone', label: 'Cone' },
-				{ value: 'susp', label: 'Suspension' }
+				{ value: 'wedge', label: t('Wedge sum', 'جمع گوه‌ای') },
+				{ value: 'cone', label: t('Cone', 'مخروط') },
+				{ value: 'susp', label: t('Suspension', 'تعلیق') }
 			]}
-			label="Construction"
+			label={t('Construction', 'ساخت')}
 		/>
 		{#if kind === 'wedge'}
 			<Segmented
 				bind:value={wedgeWith}
 				options={[
-					{ value: 'circle', label: 'circle + circle' },
-					{ value: 'sphere', label: 'circle + sphere' }
+					{ value: 'circle', label: t('circle + circle', 'دایره + دایره') },
+					{ value: 'sphere', label: t('circle + sphere', 'دایره + کره') }
 				]}
-				label="Spaces"
+				label={t('Spaces', 'فضاها')}
 			/>
 		{:else}
 			<Segmented
 				bind:value={X}
 				options={[
-					{ value: 's0', label: 'X = two points' },
-					{ value: 'i', label: 'X = interval' },
-					{ value: 's1', label: 'X = circle' }
+					{ value: 's0', label: t('X = two points', 'X = دو نقطه') },
+					{ value: 'i', label: t('X = interval', 'X = بازه') },
+					{ value: 's1', label: t('X = circle', 'X = دایره') }
 				]}
 				label="X"
 			/>
 		{/if}
 	</div>
 	<Timeline
-		bind:value={t}
+		bind:value={at}
 		duration={2.4}
-		from={kind === 'wedge' ? 'apart' : 'cylinder'}
-		to={kind === 'wedge' ? 'wedged' : kind === 'cone' ? 'cone' : 'suspension'}
-		label={kind === 'wedge' ? 'Bringing the base points together' : kind === 'cone' ? 'Collapsing the top to a point' : 'Collapsing the top and the bottom, each to a point'}
+		from={kind === 'wedge' ? t('apart', 'جدا') : t('cylinder', 'استوانه')}
+		to={kind === 'wedge' ? t('wedged', 'چسبیده') : kind === 'cone' ? t('cone', 'مخروط') : t('suspension', 'تعلیق')}
+		label={kind === 'wedge'
+			? t('Bringing the base points together', 'رساندن دو نقطهٔ برگزیده به هم')
+			: kind === 'cone'
+				? t('Collapsing the top to a point', 'فروکاستن بالا به یک نقطه')
+				: t('Collapsing the top and the bottom, each to a point', 'فروکاستن بالا و پایین، هر یک به یک نقطه')}
 	/>
 </div>
 
