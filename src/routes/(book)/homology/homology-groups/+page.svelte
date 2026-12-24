@@ -378,7 +378,7 @@
 
 <Figure num="3.3.7" title="The torus by hand" hint="Step through · drag the diagonal">
 	<TorusSixCells />
-	{#snippet caption()}Hatcher’s two-triangle torus, labelled as in Figures 2.5.11 and 4.2.3. One vertex makes \(\partial_1\) zero; the two triangles share one rim, so \(\partial_2\) has two equal columns; one relation turns \(\Z^3\) into \(\Z^2\). In step 4, push the diagonal \(c\) across \(L\) and it becomes \(a\) followed by \(b\): \([c] = [a] + [b]\).{/snippet}
+	{#snippet caption()}Hatcher’s two-triangle torus, labelled as in Figures 2.5.12 and 4.2.3. One vertex makes \(\partial_1\) zero; the two triangles share one rim, so \(\partial_2\) has two equal columns; one relation turns \(\Z^3\) into \(\Z^2\). In step 4, push the diagonal \(c\) across \(L\) and it becomes \(a\) followed by \(b\): \([c] = [a] + [b]\).{/snippet}
 </Figure>
 
 <p>Six cells, a few lines, and the same answer as fifty-four simplices: \(\Z, \Z^2, \Z\). The single relation deserves a picture of its own. In \(H_1\) it says \([c] = [a] + [b]\). The diagonal loop, which goes once around the hole and once around the tube, is homologous to “once around \(a\), then once around \(b\)”, because \(c - (a + b) = -\partial L\): push \(c\) across \(L\) and it becomes \(a\) followed by \(b\). That settles the claim about the \((1, 1)\) loop in <Ref to="homology/cycles-and-boundaries" />.</p>

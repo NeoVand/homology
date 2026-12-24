@@ -1,6 +1,6 @@
 <script lang="ts">
 	// The torus from six cells — one vertex v, three edges a, b, c and two
-	// triangles L, U (Hatcher's Δ-complex, with the labels of Figures 2.5.11 and
+	// triangles L, U (Hatcher's Δ-complex, with the labels of Figures 2.5.12 and
 	// 4.2.3) — and its homology computed entirely by hand, one idea per step.
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
