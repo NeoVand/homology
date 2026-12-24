@@ -260,6 +260,7 @@ Use exactly these words, in chapters, figures and glossary alike:
 | Boy’s surface; cross-cap; figure eight | رویهٔ بوی؛ کلاهک ضربدری؛ هشتِ لاتین |
 | one-sided; opposite (antipodal) points | یک‌رویه؛ نقطه‌های روبه‌رو |
 | rim; edge (of a polygon); corner | لبه؛ یال؛ گوشه |
+| gold, teal, rose, violet, blue (the book's colours) | طلایی، فیروزه‌ای، صورتی، بنفش، آبی |
 | sphere, ball, disk, circle, annulus, cylinder | کره، گوی، قرص، دایره، تاج دایره، استوانه |
 | torus, Klein bottle, Möbius band, projective plane | چنبره، بطری کلاین، نوار موبیوس، صفحهٔ تصویری |
 | surface; manifold; boundary (of one) | رویه؛ خمینه؛ مرز |
@@ -392,6 +393,16 @@ Use exactly these words, in chapters, figures and glossary alike:
 | additive, abelian category; zero object | رستهٔ جمعی، آبلی؛ شیء صفر |
 | greatest lower / least upper bound; lcm | بزرگ‌ترین کران پایین / کوچک‌ترین کران بالا؛ ک.م.م |
 | group extension | توسیع گروه |
+| **Horizons** | |
+| Hodge Laplacian; harmonic form; co-closed | لاپلاسیِ هاج؛ فرم همساز؛ «هم‌بسته» (with the English at first use) |
+| cobordism, cobordant; pair of pants | کوبوردیسم، کوبوردانت؛ شلوار |
+| K-theory; Bott periodicity; generalized cohomology theory | K-نظریه؛ تناوب بات؛ نظریهٔ کوهمولوژی تعمیم‌یافته |
+| homotopy group; Eilenberg–MacLane space; spectrum; Hopf invariant | گروه هموتوپی؛ فضای آیلنبرگ–مک‌لین؛ طیف؛ ناوردای هوپف |
+| circular coordinates; persistent cohomology | مختصات دایره‌ای؛ کوهمولوژی پایا |
+| topological complexity; configuration space; robot | پیچیدگی توپولوژیکی؛ فضای پیکربندی؛ ربات |
+| TQFT; gauge theory; index theorem | نظریهٔ میدان‌های کوانتومیِ توپولوژیکی؛ نظریهٔ پیمانه‌ای؛ قضیهٔ شاخص |
+| étale cohomology; Riemann–Roch; standard conjectures | کوهمولوژی اِتال؛ قضیهٔ ریمان–روخ؛ حدس‌های استاندارد |
+| knot Floer homology; rising sea; HodgeRank | همولوژی فلورِ گره؛ دریایی که بالا می‌آید؛ HodgeRank (Latin) |
 
 *Statement* in the logical sense is «گزاره»; where a chapter also uses
 *proposition* for a minor theorem, the callout label tells them apart.
