@@ -22,7 +22,6 @@ export interface Gen {
 
 export interface Filtered {
 	id: string;
-	title: string;
 	gens: Gen[];
 }
 
@@ -136,20 +135,19 @@ export function pageDims(F: Filtered, S: Spectral, r: number): Map<string, numbe
 export const toys: Record<string, Filtered> = {
 	disks: {
 		id: 'disks',
-		title: 'Two disks on a segment',
 		gens: [
 			{ name: 'v', tex: 'v', dim: 0, filt: 0 },
 			{ name: 'w', tex: 'w', dim: 0, filt: 0 },
 			{ name: 'c', tex: 'c', dim: 1, filt: 0 },
 			{ name: 't', tex: 't', dim: 1, filt: 1, bd: { w: 1, v: -1 } },
 			{ name: 'b', tex: 'b', dim: 1, filt: 1 },
-			{ name: 'e', tex: 'e', dim: 2, filt: 2, bd: { c: 1 } },
-			{ name: 'f', tex: 'f', dim: 2, filt: 2, bd: { b: 1 } }
+			// f before e: on the grid it stands on the left, clear of the arrow f → b
+			{ name: 'f', tex: 'f', dim: 2, filt: 2, bd: { b: 1 } },
+			{ name: 'e', tex: 'e', dim: 2, filt: 2, bd: { c: 1 } }
 		]
 	},
 	torus: {
 		id: 'torus',
-		title: 'Torus, cell by cell',
 		gens: [
 			{ name: 'v', tex: 'v', dim: 0, filt: 0 },
 			{ name: 'a', tex: 'a', dim: 1, filt: 1 },
@@ -159,7 +157,6 @@ export const toys: Record<string, Filtered> = {
 	},
 	rp2: {
 		id: 'rp2',
-		title: 'Projective plane, cell by cell',
 		gens: [
 			{ name: 'v', tex: 'v', dim: 0, filt: 0 },
 			{ name: 'a', tex: 'a', dim: 1, filt: 1 },
