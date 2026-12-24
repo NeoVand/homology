@@ -410,7 +410,7 @@ export function statusText(p: Problem): string {
 	const settled = num(String(p.settled?.year ?? ''));
 	switch (p.status) {
 		case 'open':
-			return t(`Open since ${posed}`, `باز از سال ${posed}`);
+			return t(`Open since ${posed}`, /^\d+$/.test(String(p.posed.year)) ? `باز از سال ${posed}` : `باز از ${posed}`);
 		case 'proved':
 			return p.kind === 'conjecture' ? t(`Proved in ${settled}`, `اثبات‌شده در ${settled}`) : t(`Solved in ${settled}`, `حل‌شده در ${settled}`);
 		case 'disproved':
