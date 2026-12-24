@@ -306,15 +306,15 @@
 
 <Warning title="Two definitions of a hole">
 	<p>
-		Look up “hole” in Wolfram MathWorld and you will read that a hole is “a topological structure which prevents the
-		object from being continuously shrunk to a point” <Cite k="weisstein-hole" />. That is the rubber-band test, and
-		most popular accounts teach it. Homology uses the more generous test of bounding: a loop goes around a hole if it is
+		Most popular accounts say that a loop goes around a hole when it cannot be shrunk to a point. That is the
+		rubber-band test. Homology uses the more generous test of bounding: a loop goes around a hole if it is
 		not the edge of any piece of the shape. On the sphere and the torus the two tests agree, but they are different
 		tests. On a surface with two handles, a band around the waist cannot shrink — there is a handle in the way on each
 		side — yet it is the edge of either half. Homology says it surrounds no hole. <Ref
 			to="homology/invariance"
 			hash="hurewicz"
-		/> draws a loop like this and explains why the generous test is the one we can compute.
+		/> draws a loop like this and explains why the generous test is the one we can compute. Neither test is wrong. As
+		Wolfram MathWorld’s entry on holes puts it, “There are many ways to measure holes in a space” <Cite k="weisstein-hole" />.
 	</p>
 </Warning>
 

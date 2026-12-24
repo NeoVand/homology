@@ -18,7 +18,7 @@ export const works: Work[] = [
 		authors: ['Eric W. Weisstein'],
 		year: 2026,
 		title: 'Hole',
-		venue: 'MathWorld — A Wolfram Resource (accessed October 2026)',
+		venue: 'MathWorld — A Wolfram Resource (accessed December 2026)',
 		url: 'https://mathworld.wolfram.com/Hole.html',
 		free: true,
 		kind: 'web'
