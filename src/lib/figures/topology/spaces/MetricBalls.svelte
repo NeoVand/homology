@@ -58,7 +58,7 @@
 		maxHeight={narrow ? 760 : 380}
 		label={t(
 			`A street grid. From A to B it is ${d2.toFixed(2)} blocks in a straight line, ${a + b} by taxi and ${Math.max(a, b)} moves of a chess king. Beside it, the open balls of radius 1 of the three distances: a diamond inside a disk inside a square`,
-			`چپ: شبکه‌ای از خیابان‌ها. از A تا B در خط راست ${num(+d2.toFixed(2))} بلوک، با تاکسی ${num(a + b)} بلوک و با شاهِ شطرنج ${num(Math.max(a, b))} حرکت راه است. راست: گوی‌های بازِ به شعاع ۱ برای این سه فاصله: لوزی درون قرص و قرص درون مربع`
+			`شبکه‌ای از خیابان‌ها. از A تا B در خط راست ${num(+d2.toFixed(2))} بلوک، با تاکسی ${num(a + b)} بلوک و با شاهِ شطرنج ${num(Math.max(a, b))} حرکت راه است. کنار آن، گوی‌های بازِ به شعاع ۱ برای این سه فاصله: لوزی درون قرص و قرص درون مربع`
 		)}
 	>
 		<!-- the city -->

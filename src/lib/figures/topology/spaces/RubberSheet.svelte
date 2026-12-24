@@ -171,7 +171,7 @@
 		maxHeight={430}
 		label={t(
 			'A rubber sheet with a gold loop, a rose point inside it, a teal point outside it and a violet curve crossing it. Five gold pins stretch the sheet',
-			'یک ورقهٔ لاستیکی با یک طوقهٔ طلایی، یک نقطهٔ صورتی درون آن، یک نقطهٔ فیروزه‌ای بیرون آن و خمی بنفش که از آن می‌گذرد. با پنج سنجاقِ طلایی می‌شود ورقه را کشید'
+			'یک صفحهٔ لاستیکی با یک طوقهٔ طلایی، یک نقطهٔ صورتی درون آن، یک نقطهٔ فیروزه‌ای بیرون آن و خمی بنفش که از آن می‌گذرد. با پنج سنجاقِ طلایی می‌شود صفحه را کشید'
 		)}
 		onpointerdown={down}
 		onpointermove={move}
@@ -205,7 +205,7 @@
 				x={p[0]}
 				y={p[1]}
 				r={narrow ? 12 : 8.5}
-				label={t(`Pin ${i + 1}: drag it, or use the arrow keys, to stretch the sheet`, `سنجاقِ ${num(i + 1)}: برای کشیدنِ ورقه آن را بکشید یا کلیدهای جهت‌دار را بزنید`)}
+				label={t(`Pin ${i + 1}: drag it, or use the arrow keys, to stretch the sheet`, `سنجاقِ ${num(i + 1)}: برای کشیدنِ صفحه آن را بکشید یا کلیدهای جهت‌دار را بزنید`)}
 				ondrag={(q) => pull(p, inFrame(q))}
 				onkey={(dx, dy) => pull(p, [p[0] + 8 * Math.sign(dx), p[1] + 8 * Math.sign(dy)])}
 			/>
@@ -234,7 +234,7 @@
 			<Segmented
 				bind:value={mode}
 				onchange={change}
-				label={t('What to do to the sheet', 'با ورقه چه کنیم')}
+				label={t('What to do to the sheet', 'با صفحه چه کنیم')}
 				options={[
 					{ value: 'stretch', label: t('Only stretch', 'فقط کشیدن') },
 					{ value: 'tear', label: t('Tear it', 'پاره کردن') },

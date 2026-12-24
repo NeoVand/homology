@@ -52,10 +52,12 @@
 		<!-- nine evenly spaced points and their shadows -->
 		{#each marks as u (u)}
 			{@const b = bent(u)}
-			<line x1={CX} y1={CY} x2={CX + shadow(u) * UNIT} y2={LINE} stroke="rgba(242,208,143,0.13)" stroke-width="1" />
+			{@const sx = CX + shadow(u) * UNIT}
+			{@const k = Math.min(1, ((view[1] - view[0]) / 2) / Math.abs(sx - CX || 1))}
+			<line x1={CX} y1={CY} x2={CX + k * (sx - CX)} y2={CY + k * UNIT} stroke="rgba(242,208,143,0.13)" stroke-width="1" />
 			<circle cx={flat(u)} cy={FLAT} r="2.6" fill="var(--ink-faint)" />
 			<circle cx={b[0]} cy={b[1]} r="2.6" fill="var(--ink-faint)" />
-			<circle cx={CX + shadow(u) * UNIT} cy={LINE} r="2.6" fill="var(--teal)" fill-opacity="0.7" />
+			{#if k === 1}<circle cx={sx} cy={LINE} r="2.6" fill="var(--teal)" fill-opacity="0.7" />{/if}
 		{/each}
 
 		<!-- the interval, flat -->
@@ -76,7 +78,7 @@
 
 		<!-- the line -->
 		<line x1={view[0]} y1={LINE} x2={view[1]} y2={LINE} stroke="var(--teal)" stroke-width="3" />
-		{#each [-2, -1, 0, 1, 2] as k (k)}
+		{#each narrow ? [-1, 0, 1] : [-2, -1, 0, 1, 2] as k (k)}
 			<line x1={CX + k * UNIT} y1={LINE - 6} x2={CX + k * UNIT} y2={LINE + 6} stroke="var(--teal)" stroke-width="1.4" />
 			<SvgTeX x={CX + k * UNIT} y={LINE + 21} tex={String(k)} size={14} w={26} h={18} color="var(--ink-dim)" />
 		{/each}

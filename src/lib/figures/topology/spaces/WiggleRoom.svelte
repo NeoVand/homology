@@ -259,7 +259,7 @@
 				{:else if fit.r === Infinity}
 					<p><strong class="teal">تا بخواهید جا هست.</strong> هر گویی به مرکز <TeX tex="x" />، هرقدر هم بزرگ، در صفحه جا می‌شود.</p>
 				{:else}
-					<p><strong class="teal">جای تکان خوردن هست.</strong> با فاصلهٔ {ruler}، بزرگ‌ترین گوی به مرکز <TeX tex="x" /> که درون مجموعه می‌ماند شعاع <TeX tex={`r \\approx ${(fit.r / U).toFixed(2)}`} /> دارد.</p>
+					<p><strong class="teal">جای تکان خوردن هست.</strong> با فاصلهٔ {ruler}، بزرگ‌ترین گوی به مرکز <TeX tex="x" /> که درون مجموعه می‌ماند شعاع <span class="nb"><TeX tex={`r \\approx ${(fit.r / U).toFixed(2)}`} /></span> دارد.</p>
 				{/if}
 			{:else}
 				{#if !inside}
@@ -269,7 +269,7 @@
 				{:else if fit.r === Infinity}
 					<p><strong class="teal">All the room in the world.</strong> Every ball around <TeX tex="x" />, however large, stays inside the plane.</p>
 				{:else}
-					<p><strong class="teal">Wiggle room.</strong> The largest {ruler} ball around <TeX tex="x" /> that stays inside has radius <TeX tex={`r \\approx ${(fit.r / U).toFixed(2)}`} />.</p>
+					<p><strong class="teal">Wiggle room.</strong> The largest {ruler} ball around <TeX tex="x" /> that stays inside has radius <span class="nb"><TeX tex={`r \\approx ${(fit.r / U).toFixed(2)}`} /></span>.</p>
 				{/if}
 			{/if}
 			<p class="verdict">
@@ -308,6 +308,9 @@
 		margin: 0.15rem 0;
 		color: var(--ink-dim);
 		line-height: 1.6;
+	}
+	.nb {
+		white-space: nowrap;
 	}
 	.teal {
 		color: var(--teal);
