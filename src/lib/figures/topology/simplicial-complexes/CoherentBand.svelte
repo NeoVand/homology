@@ -206,11 +206,11 @@
 	{:else}
 		<b>{t(count === 1 ? '1 clash' : `${count} clashes`, `${num(count)} ناسازگاری`)}</b>
 		{#if shape === 'straight'}
-			{t('(rose). Tap triangles to turn them round until none is left.', '(سرخابی). روی مثلث‌ها بزنید و برشان گردانید تا هیچ ناسازگاری‌ای نماند.')}
+			{t('(rose). Tap triangles to turn them round until none is left.', '(صورتی). روی مثلث‌ها بزنید و برشان گردانید تا هیچ ناسازگاری‌ای نماند.')}
 		{:else}
 			{t(
 				'(rose). Turning a triangle changes two of the shared edges, so the number of clashes stays odd: it can never be 0.',
-				'(سرخابی). برگرداندن هر مثلث وضع دو یال مشترک را عوض می‌کند، پس تعداد ناسازگاری‌ها همیشه فرد می‌ماند و هرگز صفر نمی‌شود.'
+				'(صورتی). برگرداندن هر مثلث وضع دو یال مشترک را عوض می‌کند، پس تعداد ناسازگاری‌ها همیشه فرد می‌ماند و هرگز صفر نمی‌شود.'
 			)}
 		{/if}
 	{/if}

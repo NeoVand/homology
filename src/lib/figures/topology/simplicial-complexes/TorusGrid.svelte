@@ -272,8 +272,8 @@
 	{#if n === 2 && current}
 		<p class="bad">
 			{current.kind === 'edge'
-				? t('Two different edges (rose and violet) have the same endpoints', 'دو یال متفاوت (سرخابی و بنفش) دو سر یکسان دارند')
-				: t('Two different triangles (rose and violet) have the same corners', 'دو مثلث متفاوت (سرخابی و بنفش) گوشه‌های یکسان دارند')}{t(':', ':')}
+				? t('Two different edges (rose and violet) have the same endpoints', 'دو یال متفاوت (صورتی و بنفش) دو سر یکسان دارند')
+				: t('Two different triangles (rose and violet) have the same corners', 'دو مثلث متفاوت (صورتی و بنفش) گوشه‌های یکسان دارند')}{t(':', ':')}
 			<TeX tex={set((current.kind === 'edge' ? pieces.edges : pieces.triangles)[current.ids[0]].labels)} />
 			<Mark ok={false} />
 		</p>

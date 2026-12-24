@@ -50,7 +50,7 @@
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
-	<Svg viewBox={narrow ? '100 6 440 384' : '0 0 640 400'} maxHeight={400} label={t('A simplicial map shown as a morph: the source is carried vertex by vertex onto its image', 'یک نگاشت سادکی به صورت حرکت: مبدأ رأس به رأس روی تصویرش برده می‌شود')}>
+	<Svg viewBox={narrow ? '100 6 440 384' : '0 0 640 400'} maxHeight={400} label={t('A simplicial map shown as a morph: the source is carried vertex by vertex onto its image', 'یک نگاشت سادکی به صورت حرکت: مبدأ رأس به رأس روی نگاره‌اش برده می‌شود')}>
 		{#if ex === 'wrap'}
 			<!-- the target: a hollow triangle -->
 			<polygon points={tri.map((p) => p.join(',')).join(' ')} class="target" />
@@ -113,12 +113,12 @@
 		bind:value={ex}
 		options={[
 			{ value: 'wrap', label: t('Wrap twice', 'دو بار پیچیدن') },
-			{ value: 'collapse', label: t('Collapse', 'له شدن') }
+			{ value: 'collapse', label: t('Collapse', 'فروکاستن') }
 		]}
 		label={t('Example', 'مثال')}
 		onchange={() => (s = 0)}
 	/>
-	<Timeline bind:value={s} duration={2} from={t('source', 'مبدأ')} to={t('image', 'تصویر')} label={t('Carrying the source along the map', 'بردن مبدأ با نگاشت')} />
+	<Timeline bind:value={s} duration={2} from={t('source', 'مبدأ')} to={t('image', 'نگاره')} label={t('Carrying the source along the map', 'بردن مبدأ با نگاشت')} />
 </div>
 
 <style>
@@ -171,6 +171,7 @@
 		background: rgba(5, 8, 16, 0.45);
 	}
 	.eqs {
+		direction: ltr;
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;

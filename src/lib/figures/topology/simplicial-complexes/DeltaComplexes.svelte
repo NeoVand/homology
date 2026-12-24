@@ -118,7 +118,7 @@
 			<path d={chev([40, 90], [180, 90], 8)} class="chev" style="stroke:{cols[0]}" />
 			{#each [40, 180] as x (x)}
 				<circle cx={x} cy="90" r="6" class="v" />
-				<SvgTeX {x} y={113} tex="v" size={17} />
+				<SvgTeX {x} y={113} tex="v" size={17} w={30} h={26} />
 			{/each}
 			<SvgTeX x={110} y={66} tex="a" size={18} color={cols[0]} w={30} h={28} />
 			<path d={arrow} class="to" />
@@ -126,7 +126,7 @@
 				<circle cx="110" cy="82" r="52" class="e" style="stroke:{cols[0]}" />
 				<path d={chevAt([110, 30], [-1, 0], 8)} class="chev" style="stroke:{cols[0]}" />
 				<circle cx="110" cy="134" r="6" class="v" />
-				<SvgTeX x={110} y={156} tex="v" size={17} />
+				<SvgTeX x={110} y={156} tex="v" size={17} w={30} h={26} />
 				<SvgTeX x={110} y={52} tex="a" size={18} color={cols[0]} w={30} h={28} />
 			</g>
 		</Svg>

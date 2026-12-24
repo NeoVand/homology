@@ -214,10 +214,10 @@
 	<p>
 		Let \(v_0, v_1, \dots, v_n\) be \(n+1\) points in general position in some \(\R^N\). The <strong>\(n\)-simplex</strong> they
 		span is the set of all points you can reach by filling in between them — precisely, the points
-		\[ t_0 v_0 + t_1 v_1 + \dots + t_n v_n \qquad\text{with every } t_i \ge 0 \text{ and } t_0 + t_1 + \dots + t_n = 1. \]
-		The points \(v_i\) are its <strong>vertices</strong> (the corners), and \(n\) is its <strong>dimension</strong>. We name the
-		simplex by listing its vertices, \([v_0, v_1, \dots, v_n]\), and use Greek letters such as \(\sigma\) (“sigma”) or \(\tau\)
-		(“tau”) for simplices in general.
+		\[ t_0 v_0 + t_1 v_1 + \dots + t_n v_n \]
+		with every \(t_i \ge 0\) and \(t_0 + t_1 + \dots + t_n = 1\). The points \(v_i\) are its <strong>vertices</strong> (the
+		corners), and \(n\) is its <strong>dimension</strong>. We name the simplex by listing its vertices, \([v_0, v_1, \dots, v_n]\),
+		and use Greek letters such as \(\sigma\) (“sigma”) or \(\tau\) (“tau”) for simplices in general.
 	</p>
 </Definition>
 
@@ -247,9 +247,10 @@
 	So the faces of a triangle \([v_0, v_1, v_2]\) are its three vertices \([v_0]\), \([v_1]\), \([v_2]\); its three edges \([v_0,
 	v_1]\), \([v_0, v_2]\), \([v_1, v_2]\); and the triangle itself. How many \(k\)-faces does an \(n\)-simplex have? A \(k\)-face is
 	determined by choosing which \(k+1\) of the \(n+1\) vertices it uses, and every choice works (any vertices of a simplex are in
-	general position). So the number of \(k\)-faces is the number of ways to choose \(k+1\) things from \(n+1\):
+	general position). So the number of \(k\)-faces of an \(n\)-simplex is the number of ways to choose \(k+1\) things
+	from \(n+1\):
 </p>
-\[ \#\{k\text{-faces of an } n\text{-simplex}\} \;=\; \binom{n+1}{k+1}, \]
+\[ \binom{n+1}{k+1}, \]
 <p>
 	read “\(n+1\) choose \(k+1\)”. For the tetrahedron (\(n = 3\)) this gives \(\binom{4}{1} = 4\) vertices, \(\binom{4}{2} = 6\)
 	edges, \(\binom{4}{3} = 4\) triangles and \(\binom{4}{4} = 1\) tetrahedron. These binomial numbers are exactly the entries of
@@ -310,8 +311,8 @@
 	<Barycentric />
 	{#snippet caption()}
 		Drag \(p\) around. The discs at the corners show the weights \(t_0, t_1, t_2\); the three shaded pieces show the same numbers as
-		shares of the area, each opposite its own corner. Slide \(p\) onto an edge and the coordinate of the opposite corner becomes \(0\); push it outside and a coordinate
-		turns negative.
+		shares of the area, each opposite its own corner. Slide \(p\) onto an edge and the coordinate of the opposite corner becomes
+		\(0\); push it outside and a coordinate turns negative.
 	{/snippet}
 </Figure>
 
@@ -1174,7 +1175,8 @@
 			grid fails), Möbius’s 7-vertex torus and Császár’s polyhedron, the 6-vertex projective plane.
 		</li>
 		<li>
-			An orientation is an ordering of the vertices up to an even number of swaps; each simplex has two. Default: increasing labels.
+			An orientation is an ordering of the vertices up to an even number of swaps; every simplex except a point has two. Default:
+			increasing labels.
 		</li>
 		<li>
 			Simplicial maps send simplices to simplices; barycentric subdivision refines a complex without changing its shape.

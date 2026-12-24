@@ -19,7 +19,7 @@
 	const hex = ['#f2d08f', '#5fd6cf', '#a493ff'];
 
 	/** the three weights */
-	let w = $state<[number, number, number]>([0.25, 0.35, 0.4]);
+	let w = $state<[number, number, number]>([0.35, 0.25, 0.4]);
 	let showAreas = $state(true);
 	let svgEl = $state<SVGSVGElement>();
 	let dragging = $state(false);
