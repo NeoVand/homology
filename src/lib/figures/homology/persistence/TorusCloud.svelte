@@ -6,6 +6,7 @@
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import { glassMesh, pointCloud } from '$lib/three/materials';
 	import { torus, surfaceGeometry } from '$lib/three/surfaces';
+	import { num, t } from '$lib/i18n';
 	import { mulberry32 } from '$lib/math/persistence';
 	import type * as THREE_NS from 'three';
 
@@ -100,20 +101,20 @@
 	height={400}
 	controls={{ autoRotate: true, autoRotateSpeed: 0.5 }}
 	camera={{ position: narrow ? [0, 4.9, 8.9] : [0, 3.3, 6.0] }}
-	label="A cloud of points sampled from the surface of a doughnut (torus), slowly rotating"
+	label={t('A cloud of points sampled from the surface of a doughnut (torus), slowly rotating', 'ابری از نقطه‌ها که از رویهٔ یک دونات (چنبره) برداشته شده‌اند و آرام می‌چرخد')}
 />
 <div class="controls ui">
 	<Segmented
 		bind:value={count}
-		label="Number of points"
+		label={t('Number of points', 'تعداد نقطه‌ها')}
 		options={[
-			{ value: 50, label: '50 points' },
-			{ value: 200, label: '200' },
-			{ value: 800, label: '800' },
-			{ value: MAXN, label: String(MAXN) }
+			{ value: 50, label: t('50 points', '۵۰ نقطه') },
+			{ value: 200, label: num(200) },
+			{ value: 800, label: num(800) },
+			{ value: MAXN, label: num(MAXN) }
 		]}
 	/>
-	<Toggle bind:checked={showSurface} label="Reveal the surface" />
+	<Toggle bind:checked={showSurface} label={t('Reveal the surface', 'نشان دادن رویه')} />
 </div>
 
 <style>

@@ -1150,7 +1150,7 @@
 <!-- ─────────────────────────────────────────────────────────────────────── -->
 <h2 id="further-reading">Further reading</h2>
 
-<FurtherReading items={readings} />
+<FurtherReading items={readings()} />
 
 <style>
 	.cite {

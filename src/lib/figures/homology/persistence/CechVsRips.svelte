@@ -6,24 +6,23 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { cechFiltration, ripsFiltration, reduce, barsOf, bettiAt, complexAt, dist, type Pt, type FSimplex } from './ph';
+	import { t } from '$lib/i18n';
 	import type { Box } from './draw';
 
 	type Kind = 'triangle' | 'hexagon' | 'five';
 	const s3 = Math.sqrt(3);
-	const presets: Record<Kind, { pts: Pt[]; r: number; label: string }> = {
+	const presets: Record<Kind, { pts: Pt[]; r: number }> = {
 		triangle: {
 			pts: [
 				[-1, -1 / s3],
 				[1, -1 / s3],
 				[0, 2 / s3]
 			],
-			r: 1.03,
-			label: 'Three points'
+			r: 1.03
 		},
 		hexagon: {
 			pts: Array.from({ length: 6 }, (_, k) => [Math.cos((Math.PI * k) / 3), Math.sin((Math.PI * k) / 3)] as Pt),
-			r: 0.93,
-			label: 'Hexagon'
+			r: 0.93
 		},
 		five: {
 			pts: [
@@ -33,10 +32,14 @@
 				[0.75, 1.0],
 				[-0.85, 0.85]
 			],
-			r: 0.9,
-			label: 'Five points'
+			r: 0.9
 		}
 	};
+	const options = $derived<{ value: Kind; label: string }[]>([
+		{ value: 'triangle', label: t('Three points', 'سه نقطه') },
+		{ value: 'hexagon', label: t('Hexagon', 'شش‌ضلعی') },
+		{ value: 'five', label: t('Five points', 'پنج نقطه') }
+	]);
 	const box: Box = { x0: -2.35, x1: 2.35, y0: -2.15, y1: 2.35 };
 
 	let kind = $state<Kind>('triangle');
@@ -73,10 +76,10 @@
 	// spots that are enclosed by a Rips triangle but covered by no disc
 	const gaps = $derived.by(() => {
 		const out: Pt[] = [];
-		const inC = new Set(C.tris.map((t) => t.join(',')));
-		for (const t of R.tris) {
-			if (inC.has(t.join(','))) continue;
-			const [a, b, c] = t.map((i) => pts[i]);
+		const inC = new Set(C.tris.map((f) => f.join(',')));
+		for (const f of R.tris) {
+			if (inC.has(f.join(','))) continue;
+			const [a, b, c] = f.map((i) => pts[i]);
 			const d = 2 * (a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1]));
 			if (Math.abs(d) < 1e-12) continue;
 			const a2 = a[0] ** 2 + a[1] ** 2;
@@ -91,10 +94,10 @@
 	const labels = $derived(pts.map((_, i) => String(i)));
 	const bt = (b: number[]) => `b_0 = ${b[0]},\\;\\; b_1 = ${b[1]},\\;\\; b_2 = ${b[2]}`;
 	const verdict = $derived.by(() => {
-		if (rB[2] > 0 && cB[2] === 0) return 'Rips has a hollow 2-dimensional void that the discs do not have.';
-		if (cB[1] > rB[1]) return 'The discs leave a gap (rose dot): Čech sees the hole, Rips has filled it in.';
-		if (cB.every((v, i) => v === rB[i])) return 'Here the two complexes have the same Betti numbers.';
-		return 'The two complexes disagree here.';
+		if (rB[2] > 0 && cB[2] === 0) return t('Rips has a hollow 2-dimensional void that the discs do not have.', 'ریپس کاواکی دوبعدی دارد که قرص‌ها ندارند.');
+		if (cB[1] > rB[1]) return t('The discs leave a gap (rose dot): Čech sees the hole, Rips has filled it in.', 'میان قرص‌ها شکافی مانده است (نقطهٔ صورتی): چِک حفره را می‌بیند، ریپس پُرش کرده است.');
+		if (cB.every((v, i) => v === rB[i])) return t('Here the two complexes have the same Betti numbers.', 'اینجا عددهای بتیِ دو همبافت یکی است.');
+		return t('The two complexes disagree here.', 'اینجا دو همبافت با هم نمی‌خوانند.');
 	});
 </script>
 
@@ -102,15 +105,15 @@
 	<div class="top ui">
 		<Segmented
 			value={kind}
-			label="Configuration"
-			options={(Object.keys(presets) as Kind[]).map((k) => ({ value: k, label: presets[k].label }))}
+			label={t('Configuration', 'چیدمان نقطه‌ها')}
+			{options}
 			onchange={load}
 		/>
 	</div>
 	<div class="pair">
 		<div class="side">
-			<div class="name ui">Čech complex</div>
-			<div class="rule ui">a simplex when the discs share a point</div>
+			<div class="name ui">{t('Čech complex', 'همبافت چِک')}</div>
+			<div class="rule ui">{t('a simplex when the discs share a point', 'سادک، وقتی قرص‌ها نقطهٔ مشترک دارند')}</div>
 			<CloudSvg
 				{pts}
 				{box}
@@ -122,7 +125,7 @@
 				onmove={moveTo}
 				maxHeight={330}
 				labelSize={22}
-				label="The Čech complex of the points at the chosen radius"
+				label={t('The Čech complex of the points at the chosen radius', 'همبافت چِکِ نقطه‌ها در شعاع انتخاب‌شده')}
 			>
 				{#snippet overlay(X, Y)}
 					{#each gaps as g, k (k)}
@@ -134,8 +137,8 @@
 			<div class="betti" class:diff={cB.some((v, i) => v !== rB[i])}><TeX tex={bt(cB)} /></div>
 		</div>
 		<div class="side">
-			<div class="name ui">Vietoris–Rips complex</div>
-			<div class="rule ui">a simplex when the discs meet in pairs</div>
+			<div class="name ui">{t('Vietoris–Rips complex', 'همبافت ویتوریس–ریپس')}</div>
+			<div class="rule ui">{t('a simplex when the discs meet in pairs', 'سادک، وقتی قرص‌ها دوبه‌دو به هم می‌رسند')}</div>
 			<CloudSvg
 				{pts}
 				{box}
@@ -147,14 +150,14 @@
 				onmove={moveTo}
 				maxHeight={330}
 				labelSize={22}
-				label="The Vietoris–Rips complex of the same points at the same radius"
+				label={t('The Vietoris–Rips complex of the same points at the same radius', 'همبافت ویتوریس–ریپسِ همان نقطه‌ها در همان شعاع')}
 			/>
 			<div class="betti" class:diff={cB.some((v, i) => v !== rB[i])}><TeX tex={bt(rB)} /></div>
 		</div>
 	</div>
 	<p class="verdict ui">{verdict}</p>
 	<div class="controls ui">
-		<Timeline bind:value={r} min={0} max={1.4} duration={7} label="Growing the radius" readout={(v) => `r = ${v.toFixed(2)}`} />
+		<Timeline bind:value={r} min={0} max={1.4} duration={7} label={t('Growing the radius', 'بزرگ شدن شعاع')} readout={(v) => `r = ${v.toFixed(2)}`} />
 	</div>
 </div>
 

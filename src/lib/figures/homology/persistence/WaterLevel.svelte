@@ -6,6 +6,7 @@
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { t } from '$lib/i18n';
 	import { sublevelBars } from './ph';
 
 	// control points (x, height): valley floors and passes, joined by smooth cosine arcs
@@ -27,8 +28,8 @@
 		while (k < ctrl.length - 2 && x > ctrl[k + 1][0]) k++;
 		const [x0, y0] = ctrl[k];
 		const [x1, y1] = ctrl[k + 1];
-		const t = (x - x0) / (x1 - x0);
-		return y0 + ((y1 - y0) * (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, t))))) / 2;
+		const u = (x - x0) / (x1 - x0);
+		return y0 + ((y1 - y0) * (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, u))))) / 2;
 	});
 	const lbars = sublevelBars(f);
 	// name the valleys left to right
@@ -46,7 +47,8 @@
 		tag: letter(b.minIdx)
 	}));
 
-	let t = $state(0.5);
+	/** the water level, called t in the text */
+	let level = $state(0.5);
 
 	const W = 600;
 	const H = 250;
@@ -65,22 +67,22 @@
 		const out: { d: string; color: string; x0: number; x1: number }[] = [];
 		let i = 0;
 		while (i < N) {
-			if (f[i] > t) {
+			if (f[i] > level) {
 				i++;
 				continue;
 			}
 			let j = i;
 			let low = i;
-			while (j + 1 < N && f[j + 1] <= t) {
+			while (j + 1 < N && f[j + 1] <= level) {
 				j++;
 				if (f[j] < f[low]) low = j;
 			}
 			// exact shoreline by linear interpolation
-			const left = i > 0 ? xs[i - 1] + ((t - f[i - 1]) / (f[i] - f[i - 1])) * (xs[i] - xs[i - 1]) : 0;
-			const right = j < N - 1 ? xs[j] + ((t - f[j]) / (f[j + 1] - f[j])) * (xs[j + 1] - xs[j]) : 1;
-			let d = `M ${X(left)} ${Y(t)}`;
+			const left = i > 0 ? xs[i - 1] + ((level - f[i - 1]) / (f[i] - f[i - 1])) * (xs[i] - xs[i - 1]) : 0;
+			const right = j < N - 1 ? xs[j] + ((level - f[j]) / (f[j + 1] - f[j])) * (xs[j + 1] - xs[j]) : 1;
+			let d = `M ${X(left)} ${Y(level)}`;
 			for (let k = i; k <= j; k++) d += ` L ${X(xs[k])} ${Y(f[k])}`;
-			d += ` L ${X(right)} ${Y(t)} Z`;
+			d += ` L ${X(right)} ${Y(level)} Z`;
 			// the elder of this lake is the deepest valley in it
 			let elder = low;
 			let best = Infinity;
@@ -102,7 +104,7 @@
 		if (!svgEl) return;
 		const rect = svgEl.getBoundingClientRect();
 		const py = ((e.clientY - rect.top) / rect.height) * H;
-		t = Math.min(1, Math.max(0.05, 1 - (py - padT) / (H - padT - padB)));
+		level = Math.min(1, Math.max(0.05, 1 - (py - padT) / (H - padT - padB)));
 	}
 </script>
 
@@ -112,7 +114,10 @@
 		bind:this={svgEl}
 		viewBox="0 0 {W} {H}"
 		role="img"
-		aria-label="A landscape with lakes filling the valleys up to a water level that you can drag"
+		aria-label={t(
+			'A landscape with lakes filling the valleys up to a water level that you can drag',
+			'چشم‌اندازی از کوه و دره که دره‌هایش تا سطحی از آب پُر شده و دریاچه شده‌اند؛ سطح آب را می‌توان با کشیدن جابه‌جا کرد'
+		)}
 		onpointerdown={(e) => {
 			dragging = true;
 			svgEl?.setPointerCapture(e.pointerId);
@@ -133,15 +138,15 @@
 			</linearGradient>
 		</defs>
 		<path d={terrain} fill="url(#wl-rock)" />
-		{#each lakes as l, k (k)}
+		{#each lakes as l, i (i)}
 			<path d={l.d} fill={l.color} fill-opacity="0.55" />
 			<path d={l.d} fill="url(#wl-sheen)" />
-			<line x1={X(l.x0)} x2={X(l.x1)} y1={Y(t)} y2={Y(t)} stroke={l.color} stroke-width="2" />
+			<line x1={X(l.x0)} x2={X(l.x1)} y1={Y(level)} y2={Y(level)} stroke={l.color} stroke-width="2" />
 		{/each}
 		<path d={ridge} fill="none" stroke="rgba(235, 229, 213, 0.75)" stroke-width="1.8" />
 		<!-- water level line -->
-		<line x1={padL} x2={W - padR} y1={Y(t)} y2={Y(t)} class="level" />
-		<SvgTeX x={padL - 14 - 2 * (k - 1)} y={Y(t)} tex="t" size={15 * k} color="var(--gold-bright)" w={20 * k} h={20 * k} />
+		<line x1={padL} x2={W - padR} y1={Y(level)} y2={Y(level)} class="level" />
+		<SvgTeX x={padL - 14 - 2 * (k - 1)} y={Y(level)} tex="t" size={15 * k} color="var(--gold-bright)" w={20 * k} h={20 * k} />
 		<!-- valley labels -->
 		{#each minima as m (m)}
 			<SvgTeX x={X(xs[m])} y={Y(f[m]) + 13 * k} tex={letter(m)} size={13 * k} color={colorOf.get(m) ?? 'var(--ink)'} w={20 * k} h={18 * k} />
@@ -149,14 +154,14 @@
 	</svg>
 	</div>
 	<div class="readout ui">
-		<span class="chip"><TeX tex={`t = ${t.toFixed(2)}`} /></span>
-		<span class="chip teal"><span class="k">lakes</span> <TeX tex={`b_0 = ${count}`} /></span>
+		<span class="chip"><TeX tex={`t = ${level.toFixed(2)}`} /></span>
+		<span class="chip teal"><span class="k">{t('lakes', 'دریاچه‌ها')}</span> <TeX tex={`b_0 = ${count}`} /></span>
 	</div>
 	<div class="code">
-		<Barcode {bars} xmax={1} now={t} height={130} dims={[0]} axis="t" label="Barcode of the lakes" onscrub={(v) => (t = Math.max(0.05, v))} />
+		<Barcode {bars} xmax={1} now={level} height={130} dims={[0]} axis="t" label={t('Barcode of the lakes', 'بارکد دریاچه‌ها')} onscrub={(v) => (level = Math.max(0.05, v))} />
 	</div>
 	<div class="controls ui">
-		<Timeline bind:value={t} min={0.05} max={1} duration={7} from="dry" to="flooded" label="Raising the water level" />
+		<Timeline bind:value={level} min={0.05} max={1} duration={7} from={t('dry', 'خشک')} to={t('flooded', 'غرق')} label={t('Raising the water level', 'بالا بردن سطح آب')} />
 	</div>
 </div>
 

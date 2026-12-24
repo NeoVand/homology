@@ -23,7 +23,7 @@
 			text: t(
 				'High-contrast 3×3 patches cut from photographs crowd around a circle of “edge” patches — one long H₁ bar. At finer settings three circles appear, and the evidence points to a Klein bottle that contains them.',
 				isolateMath(
-					'تکه‌های 3×3 و پُرکنتراستی که از عکس‌ها بریده شده‌اند گرد دایره‌ای از تکه‌های «لبه‌دار» جمع می‌شوند: یک میلهٔ بلند در H₁. با تنظیم‌های ظریف‌تر سه دایره پیدا می‌شود و شواهد به بطری کلاینی اشاره می‌کنند که هر سه را در بر دارد.'
+					'تکه‌های ۳ در ۳ و پُرکنتراستی که از عکس‌ها بریده شده‌اند گرد دایره‌ای از تکه‌های «لبه‌دار» جمع می‌شوند: یک میلهٔ بلند در H₁. با تنظیم‌های ظریف‌تر سه دایره پیدا می‌شود و شواهد به بطری کلاینی اشاره می‌کنند که هر سه را در بر دارد.'
 				)
 			),
 			cite: 'Carlsson, Ishkhanov, de Silva & Zomorodian, Int. J. Computer Vision 76 (2008)'
@@ -44,7 +44,7 @@
 			title: t('Geometry in neural activity', 'هندسه در فعالیت مغز'),
 			text: t(
 				'From correlations between neurons alone, the Betti curves of the clique complexes they generate tell geometrically organised activity — such as hippocampal place cells — from random structure.',
-				'فقط از روی همبستگیِ میان نورون‌ها، نمودار عددهای بتیِ همبافت‌های خوشه‌ای‌شان فعالیتی را که سامانی هندسی دارد، مانند فعالیت سلول‌های مکانِ هیپوکامپ، از ساختار تصادفی بازمی‌شناسد.'
+				'فقط از روی همبستگیِ میان نورون‌ها، منحنی‌های بتیِ همبافت‌های خوشه‌ای‌شان فعالیتی را که سامانی هندسی دارد، مانند فعالیت سلول‌های مکانِ هیپوکامپ، از ساختار تصادفی بازمی‌شناسد.'
 			),
 			cite: 'Giusti, Pastalkova, Curto & Itskov, PNAS 112 (2015)'
 		},
