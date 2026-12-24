@@ -157,7 +157,7 @@ Use exactly these words, in chapters, figures and glossary alike:
 | **Sets and logic** | |
 | set, element, subset, empty set | مجموعه، عضو، زیرمجموعه، مجموعهٔ تهی |
 | union, intersection, complement | اجتماع، اشتراک، متمم |
-| difference; disjoint; disjoint union | تفاضل؛ جدا از هم؛ اجتماع مجزا |
+| difference; symmetric difference; disjoint; disjoint union | تفاضل؛ تفاضل متقارن؛ جدا از هم؛ اجتماع مجزا |
 | power set; proper subset; universe | مجموعهٔ توانی؛ زیرمجموعهٔ سره؛ مجموعهٔ مرجع |
 | Venn diagram; arrow diagram | نمودار ون؛ نمودار پیکانی |
 | graph of a function | نمودار تابع |
