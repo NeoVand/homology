@@ -40,11 +40,9 @@ export function t(en: string, fa: string): string {
 	return isFa() ? fa : en;
 }
 
-const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
-
-/** "2.2.1" → "۲.۲.۱" */
+/** "2.2.1" → "۲.۲.۱". Data files call this while they load, so it leans on no constant of this file. */
 export function faDigits(s: string | number): string {
-	return String(s).replace(/\d/g, (d) => FA_DIGITS[+d]);
+	return String(s).replace(/\d/g, (d) => String.fromCharCode(0x06f0 + +d));
 }
 
 /**
