@@ -6,6 +6,8 @@
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { renderMathInText } from '$lib/katex/render';
+	import { isolateMath, t } from '$lib/i18n';
 
 	type Lens = 'Z' | 'Q' | 'Z2';
 	let lens = $state<Lens>('Z');
@@ -13,35 +15,55 @@
 	// on narrow plates the number lines are drawn tighter, so the drawing (and its numbers) shrink less
 	let cw = $state(800);
 	const narrow = $derived(cw < 560);
-	const W = $derived(narrow ? 440 : 760);
-	const y0 = 70;
-	const y1 = 215;
-	const xs = (v: number) => W / 2 + v * (narrow ? 30 : 52);
-	// ℤ/2 mode: the two dots on each side
-	const z2 = $derived(narrow ? { l: W / 2 - 150, d: 90, r: W / 2 + 60, lab: W / 2 - 95 } : { l: W / 2 - 170, d: 120, r: W / 2 + 110, lab: W / 2 - 110 });
+	const W = $derived(narrow ? 452 : 760);
+	const unit = $derived(narrow ? 29 : 52);
+	const mid = $derived(narrow ? 246 : 394);
+	const y0 = 66;
+	const y1 = 211;
+	// ℤ/2 has only two numbers, so they stand further apart
+	const xs = (v: number) => (lens === 'Z2' ? mid + (v - 0.5) * 4 * unit : mid + v * unit);
+	const start = $derived(xs(lens === 'Z2' ? 0 : -6) - 22);
+	const end = $derived(xs(lens === 'Z2' ? 1 : 6) + 22);
+
 	const dom: Record<Lens, number[]> = {
 		Z: [-3, -2, -1, 0, 1, 2, 3],
 		Q: [-3, -2.5, -2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2, 2.5, 3],
 		Z2: [0, 1]
 	};
-	const cod = [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6];
-	const hit = (lensv: Lens, v: number) => (lensv === 'Z' ? v % 2 === 0 : true);
-	const num = (v: number) => (v < 0 ? '−' + -v : String(v));
-
-	const read: Record<Lens, { tex: string; text: string }> = {
-		Z: {
-			tex: '\\im(\\times 2) = 2\\Z, \\qquad \\Z / 2\\Z \\cong \\Z/2',
-			text: 'One-to-one, but only the even numbers are reached. What is left over, even versus odd, is a group with two elements. Torsion.'
-		},
-		Q: {
-			tex: '\\times 2 \\text{ is invertible: } x = \\tfrac{y}{2}, \\qquad \\rank = 1',
-			text: 'Every number is twice something (3 = 2 · 3/2), so nothing is left over. Division destroys the torsion.'
-		},
-		Z2: {
-			tex: '2 = 0 \\text{ in } \\Z/2: \\quad \\times 2 = 0, \\qquad \\rank = 0',
-			text: 'Modulo 2, doubling sends everything to 0: the map is zero. The 2 has become invisible.'
-		}
+	const cod: Record<Lens, number[]> = {
+		Z: [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6],
+		Q: [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6],
+		Z2: [0, 1]
 	};
+	const twice = (v: number) => (lens === 'Z2' ? (2 * v) % 2 : 2 * v);
+	const hit = $derived(new Set(dom[lens].map(twice)));
+	const digits = (v: number) => (v < 0 ? '−' + -v : String(v));
+
+	const read = $derived(
+		{
+			Z: {
+				tex: '\\im(\\times 2) = 2\\Z, \\qquad \\Z / 2\\Z \\cong \\Z/2',
+				text: t(
+					'One-to-one, but only the even numbers are reached. What is left over, even versus odd, is a group with two elements: torsion.',
+					'یک‌به‌یک است، ولی فقط به عددهای زوج می‌رسد. آنچه باقی می‌ماند، یعنی فرقِ زوج و فرد، گروهی است با دو عضو: تاب.'
+				)
+			},
+			Q: {
+				tex: 'y = 2x \\iff x = \\tfrac{y}{2}, \\qquad \\rank(\\times 2) = 1',
+				text: t(
+					'Invertible. Every number is twice something, \\(3 = 2 \\cdot \\tfrac32\\) for instance, so nothing is left over. Division destroys the torsion.',
+					'وارون‌پذیر است. هر عددی دو برابرِ چیزی است، مثلاً \\(3 = 2 \\cdot \\tfrac32\\)، پس چیزی باقی نمی‌ماند. تقسیم تاب را از میان می‌برد.'
+				)
+			},
+			Z2: {
+				tex: '2 \\cdot 1 = 2 = 0, \\qquad \\rank(\\times 2) = 0',
+				text: t(
+					'Modulo 2, doubling sends everything to 0: the map is zero. The 2 has become invisible.',
+					'به پیمانهٔ ۲، دو برابر کردن همه چیز را به ۰ می‌فرستد: نگاشت صفر است. عدد ۲ ناپدید شده است.'
+				)
+			}
+		}[lens]
+	);
 </script>
 
 <div class="t2" bind:clientWidth={cw}>
@@ -49,49 +71,44 @@
 		<Segmented
 			bind:value={lens}
 			options={[
-				{ value: 'Z', label: 'over ℤ' },
-				{ value: 'Q', label: 'over ℚ' },
-				{ value: 'Z2', label: 'over ℤ/2' }
+				{ value: 'Z', label: t('over ℤ', isolateMath('روی ℤ')) },
+				{ value: 'Q', label: t('over ℚ', isolateMath('روی ℚ')) },
+				{ value: 'Z2', label: t('over ℤ/2', isolateMath('روی ℤ/2')) }
 			]}
-			label="Number system"
+			label={t('Number system', 'دستگاه عددها')}
 		/>
 	</div>
-	<Svg viewBox="0 0 {W} 270" maxHeight={300} label="The doubling map drawn as arrows from one number line to another">
-		{#if lens !== 'Z2'}
-			<line x1="40" y1={y0} x2={W - 40} y2={y0} class="axis" />
-			<line x1="40" y1={y1} x2={W - 40} y2={y1} class="axis" />
-			<SvgTeX x={30} y={y0} tex="x" size={20} color="var(--ink-dim)" w={30} anchor="end" />
-			<SvgTeX x={30} y={y1} tex="2x" size={20} color="var(--ink-dim)" w={40} anchor="end" />
-			{#each dom[lens] as v (v)}
-				{@const t = 2 * v}
-				{#if Math.abs(t) <= 6}
-					<line x1={xs(v)} y1={y0 + 8} x2={xs(t)} y2={y1 - 10} class="arr" class:half={!Number.isInteger(v)} marker-end="url(#arrow-violet)" />
-				{/if}
-			{/each}
-			{#each dom[lens] as v (v)}
-				<circle cx={xs(v)} cy={y0} r={Number.isInteger(v) ? 6 : 4.5} class="dot" class:half={!Number.isInteger(v)} />
-				{#if Number.isInteger(v)}<text x={xs(v)} y={y0 - 16} class="num">{num(v)}</text>{/if}
-			{/each}
-			{#each cod as v (v)}
-				<circle cx={xs(v)} cy={y1} r="7" class="tgt" class:hit={hit(lens, v)} class:miss={!hit(lens, v)} />
-				<text x={xs(v)} y={y1 + 30} class="num" class:missn={!hit(lens, v)}>{num(v)}</text>
-			{/each}
-		{:else}
-			<!-- ℤ/2: a two-hour clock -->
-			{#each [0, 1] as v (v)}
-				{@const cx = z2.l + v * z2.d}
-				<circle cx={cx} cy={y0 + 30} r="9" class="dot" />
-				<text x={cx} y={y0 + 2} class="num">{v}</text>
-				<circle cx={z2.r + v * z2.d} cy={y1 - 20} r="9" class="tgt" class:hit={v === 0} class:miss={v !== 0} />
-				<text x={z2.r + v * z2.d} y={y1 + 14} class="num" class:missn={v !== 0}>{v}</text>
-				<path d="M {cx + 10} {y0 + 36} Q {W / 2} {y0 + 70} {z2.r - 10} {y1 - 24}" class="arr" marker-end="url(#arrow-violet)" />
-			{/each}
-			<SvgTeX x={z2.lab} y={y1 + 6} tex={'0 \\mapsto 0,\\quad 1 \\mapsto 2 = 0'} size={20} color="var(--ink)" w={260} />
-		{/if}
+	<Svg viewBox="0 0 {W} 262" maxHeight={300} label={t('The doubling map drawn as arrows from one row of numbers to another', 'نگاشت دو برابر کردن، به شکل پیکان‌هایی از یک ردیف عدد به ردیفی دیگر')}>
+		<line x1={start} y1={y0} x2={end} y2={y0} class="axis" />
+		<line x1={start} y1={y1} x2={end} y2={y1} class="axis" />
+		<SvgTeX x={start - 10} y={y0} tex="x" size={20} color="var(--ink-dim)" w={30} anchor="end" />
+		<SvgTeX x={start - 10} y={y1} tex="2x" size={20} color="var(--ink-dim)" w={40} anchor="end" />
+		{#each dom[lens] as v (v)}
+			{@const x1 = xs(v)}
+			{@const x2 = xs(twice(v))}
+			{@const len = Math.hypot(x2 - x1, y1 - y0)}
+			<line
+				x1={x1 + ((x2 - x1) * 9) / len}
+				y1={y0 + ((y1 - y0) * 9) / len}
+				x2={x2 - ((x2 - x1) * 12) / len}
+				y2={y1 - ((y1 - y0) * 12) / len}
+				class="arr"
+				class:half={!Number.isInteger(v)}
+				marker-end="url(#arrow-violet)"
+			/>
+		{/each}
+		{#each dom[lens] as v (v)}
+			<circle cx={xs(v)} cy={y0} r={Number.isInteger(v) ? 6.5 : 4.5} class="dot" class:half={!Number.isInteger(v)} />
+			{#if Number.isInteger(v)}<text x={xs(v)} y={y0 - 16} class="num">{digits(v)}</text>{/if}
+		{/each}
+		{#each cod[lens] as v (v)}
+			<circle cx={xs(v)} cy={y1} r="7.5" class="tgt" class:hit={hit.has(v)} class:miss={!hit.has(v)} />
+			<text x={xs(v)} y={y1 + 31} class="num" class:missn={!hit.has(v)}>{digits(v)}</text>
+		{/each}
 	</Svg>
 	<div class="read">
-		<div class="f"><TeX tex={read[lens].tex} /></div>
-		<p>{read[lens].text}</p>
+		<div class="f"><TeX tex={read.tex} /></div>
+		<p>{@html renderMathInText(read.text)}</p>
 	</div>
 </div>
 
@@ -133,7 +150,7 @@
 		stroke-width: 2;
 	}
 	.num {
-		font-family: var(--font-ui);
+		font-family: 'Inter Variable', var(--font-ui);
 		font-size: 15px;
 		text-anchor: middle;
 		fill: var(--ink-dim) !important;
@@ -154,6 +171,7 @@
 		max-width: 36rem;
 		font-size: 0.95rem;
 		color: var(--ink-dim);
+		min-height: 3.2em;
 	}
 	@container figure (max-width: 560px) {
 		.num {

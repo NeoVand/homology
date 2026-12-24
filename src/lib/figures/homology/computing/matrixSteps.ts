@@ -3,7 +3,11 @@
 //  • the Smith normal form over ℤ, following exactly the algorithm of
 //    $lib/math/linalg.smith (so the final diagonal can be checked against it).
 // Each step records the matrix *after* the step, what was done, and which
-// rows/columns changed.
+// rows/columns changed. The notes are written in the language of the page, so
+// call these functions in a $derived. Operations are written as in §1.5:
+// R₂ ← R₂ − R₁ for rows, C₂ ← C₂ − C₁ for columns.
+
+import { num, t as tr } from '$lib/i18n';
 
 export type Field = 'Z2' | 'Q';
 
@@ -41,19 +45,71 @@ export interface MatStep {
 	done: [number, number][];
 	/** one-line description (may contain \( … \) math) */
 	note: string;
-	/** list of elementary operations performed in this step */
+	/** the elementary operations of this step, in TeX, equal ones on several rows gathered in one */
 	ops: string[];
 	/** original row / column index now sitting at each position */
 	rowOrder: number[];
 	colOrder: number[];
 }
 
+// ── writing operations ──────────────────────────────────────────────────────
+
+/** One operation: exchange of i and j, sign change of i, or line i ← line i + k · line j. */
+interface Op {
+	on: 'R' | 'C';
+	kind: 'swap' | 'neg' | 'add';
+	i: number;
+	j: number;
+	/** the multiple, as TeX without its sign ("" for 1) */
+	k: string;
+	sign: '+' | '-';
+}
+const add = (on: 'R' | 'C', i: number, j: number, f: Frac): Op => ({
+	on,
+	kind: 'add',
+	i,
+	j,
+	sign: f.n < 0 ? '-' : '+',
+	k: f.d === 1 ? (Math.abs(f.n) === 1 ? '' : String(Math.abs(f.n))) : `\\tfrac{${Math.abs(f.n)}}{${f.d}}`
+});
+const swap = (on: 'R' | 'C', i: number, j: number): Op => ({ on, kind: 'swap', i, j, k: '', sign: '+' });
+const neg = (on: 'R' | 'C', i: number): Op => ({ on, kind: 'neg', i, j: i, k: '', sign: '-' });
+
+/**
+ * TeX for a list of operations. Multiples of one and the same line are added to several others in any
+ * order, so those that do the same thing are gathered into one entry.
+ */
+function opsTeX(ops: Op[]): string[] {
+	const out: string[] = [];
+	for (let a = 0; a < ops.length; ) {
+		const o = ops[a];
+		if (o.kind !== 'add') {
+			out.push(
+				o.kind === 'swap' ? `${o.on}_{${o.i + 1}} \\leftrightarrow ${o.on}_{${o.j + 1}}` : `${o.on}_{${o.i + 1}} \\leftarrow -${o.on}_{${o.i + 1}}`
+			);
+			a++;
+			continue;
+		}
+		let b = a;
+		const groups = new Map<string, number[]>();
+		for (; b < ops.length && ops[b].kind === 'add' && ops[b].on === o.on && ops[b].j === o.j; b++) {
+			const what = `${ops[b].sign} ${ops[b].k}${o.on}_{${o.j + 1}}`;
+			groups.set(what, [...(groups.get(what) ?? []), ops[b].i + 1]);
+		}
+		for (const [what, lines] of groups) {
+			const line = lines.length === 1 ? String(lines[0]) : 'i';
+			out.push(`${o.on}_{${line}} \\leftarrow ${o.on}_{${line}} ${what}` + (lines.length > 1 ? `\\quad (i = ${lines.join(', ')})` : ''));
+		}
+		a = b;
+	}
+	return out;
+}
+
 // ── row reduction ───────────────────────────────────────────────────────────
 
-export function rowReduceSteps(M0: number[][], field: Field, rowNames?: string[]): MatStep[] {
+export function rowReduceSteps(M0: number[][], field: Field): MatStep[] {
 	const R = M0.length;
 	const Cn = R ? M0[0].length : 0;
-	void rowNames;
 	const perm = Array.from({ length: R }, (_, i) => i);
 	const cperm = Array.from({ length: Cn }, (_, i) => i);
 	const A: Frac[][] = M0.map((row) => row.map((x) => (field === 'Z2' ? frac(((x % 2) + 2) % 2) : frac(x))));
@@ -73,8 +129,14 @@ export function rowReduceSteps(M0: number[][], field: Field, rowNames?: string[]
 		done: [],
 		note:
 			field === 'Z2'
-				? 'The matrix with every entry read modulo 2: each \\(-1\\) becomes \\(1\\), because \\(-1 = 1\\) in \\(\\Z/2\\).'
-				: 'The matrix over \\(\\Q\\): we may add rational multiples of one row to another.',
+				? tr(
+						'Every entry is read modulo 2: each \\(-1\\) has become \\(1\\), because \\(-1 = 1\\) in \\(\\Z/2\\).',
+						'همهٔ درایه‌ها به پیمانهٔ ۲ خوانده شده‌اند: هر \\(-1\\) به \\(1\\) تبدیل شده است، چون در \\(\\Z/2\\) داریم \\(-1 = 1\\).'
+					)
+				: tr(
+						'The matrix over \\(\\Q\\): we may add any fraction of one row to another.',
+						'ماتریس روی \\(\\Q\\): هر مضرب گویایی از یک سطر را می‌شود به سطری دیگر افزود.'
+					),
 		ops: []
 	});
 	let r = 0;
@@ -90,12 +152,12 @@ export function rowReduceSteps(M0: number[][], field: Field, rowNames?: string[]
 			break;
 		}
 		if (p < 0) continue;
-		const ops: string[] = [];
+		const ops: Op[] = [];
 		const touched: number[] = [];
 		if (p !== r) {
 			[A[p], A[r]] = [A[r], A[p]];
 			[perm[p], perm[r]] = [perm[r], perm[p]];
-			ops.push(`swap rows ${p + 1} and ${r + 1}`);
+			ops.push(swap('R', r, p));
 			touched.push(p, r);
 		}
 		for (let i = r + 1; i < R; i++) {
@@ -106,10 +168,7 @@ export function rowReduceSteps(M0: number[][], field: Field, rowNames?: string[]
 				if (field === 'Z2') A[i][j] = frac(((A[i][j].n % 2) + 2) % 2);
 			}
 			touched.push(i);
-			if (field === 'Z2') ops.push(`row ${i + 1} += row ${r + 1}`);
-			else if (f.n === f.d) ops.push(`row ${i + 1} −= row ${r + 1}`);
-			else if (f.n === -f.d) ops.push(`row ${i + 1} += row ${r + 1}`);
-			else ops.push(`row ${i + 1} −= ${fstr(f)}·row ${r + 1}`);
+			ops.push(add('R', i, r, field === 'Z2' ? frac(1) : frac(-f.n, f.d)));
 		}
 		done.push([r, c]);
 		steps.push({
@@ -118,8 +177,16 @@ export function rowReduceSteps(M0: number[][], field: Field, rowNames?: string[]
 			rows: [...new Set(touched)],
 			cols: [c],
 			done: done.slice(),
-			note: `Pivot ${done.length} in column ${c + 1}: clear every entry below it.`,
-			ops
+			note: ops.some((o) => o.kind === 'add')
+				? tr(
+						`Pivot ${done.length}, in column ${c + 1}: every entry below it is cleared.`,
+						`درایهٔ محوریِ ${num(done.length)}، در ستون ${num(c + 1)}: همهٔ درایه‌های زیر آن پاک می‌شوند.`
+					)
+				: tr(
+						`Pivot ${done.length}, in column ${c + 1}: there is nothing left to clear below it.`,
+						`درایهٔ محوریِ ${num(done.length)}، در ستون ${num(c + 1)}: زیر آن چیزی برای پاک کردن نمانده است.`
+					),
+			ops: opsTeX(ops)
 		});
 		r++;
 	}
@@ -129,7 +196,10 @@ export function rowReduceSteps(M0: number[][], field: Field, rowNames?: string[]
 		rows: [],
 		cols: [],
 		done: done.slice(),
-		note: `Echelon form: ${done.length} pivots, so the rank over \\(${field === 'Z2' ? '\\Z/2' : '\\Q'}\\) is \\(${done.length}\\).`,
+		note: tr(
+			`Echelon form: ${done.length} pivots, so the rank over \\(${field === 'Z2' ? '\\Z/2' : '\\Q'}\\) is \\(${done.length}\\).`,
+			`شکل پلکانی: ${num(done.length)} درایهٔ محوری، پس رتبه روی \\(${field === 'Z2' ? '\\Z/2' : '\\Q'}\\) برابر \\(${done.length}\\) است.`
+		),
 		ops: []
 	});
 	return steps;
@@ -165,7 +235,18 @@ export function smithSteps(M0: number[][]): SmithStepResult {
 		rowOrder: rperm.slice(),
 		colOrder: cperm.slice()
 	});
-	steps.push({ ...snap(), pivot: null, rows: [], cols: [], done: [], note: 'The integer matrix. Allowed moves: swap two rows or columns, negate one, add an integer multiple of one row (or column) to another.', ops: [] });
+	steps.push({
+		...snap(),
+		pivot: null,
+		rows: [],
+		cols: [],
+		done: [],
+		note: tr(
+			'The integer matrix. Allowed moves: swap two rows or columns, change the sign of one, add an integer multiple of one row (or column) to another.',
+			'ماتریس صحیح. حرکت‌های مجاز: جابه‌جا کردن دو سطر یا دو ستون، عوض کردنِ علامت یکی، افزودن مضربی صحیح از یک سطر (یا ستون) به سطری (یا ستونی) دیگر.'
+		),
+		ops: []
+	});
 
 	const swapRows = (i: number, j: number) => {
 		const tmp = A[i];
@@ -183,7 +264,7 @@ export function smithSteps(M0: number[][]): SmithStepResult {
 	};
 	let t = 0;
 	while (t < Math.min(m, n)) {
-		const ops: string[] = [];
+		const ops: Op[] = [];
 		const rowsT = new Set<number>();
 		const colsT = new Set<number>();
 		let best = 0;
@@ -202,12 +283,12 @@ export function smithSteps(M0: number[][]): SmithStepResult {
 		if (bi === -1) break;
 		if (bi !== t) {
 			swapRows(t, bi);
-			ops.push(`swap rows ${t + 1} and ${bi + 1}`);
+			ops.push(swap('R', t, bi));
 			rowsT.add(t).add(bi);
 		}
 		if (bj !== t) {
 			swapCols(t, bj);
-			ops.push(`swap columns ${t + 1} and ${bj + 1}`);
+			ops.push(swap('C', t, bj));
 			colsT.add(t).add(bj);
 		}
 		for (;;) {
@@ -218,7 +299,7 @@ export function smithSteps(M0: number[][]): SmithStepResult {
 				const q = Math.trunc(A[i][t] / p);
 				if (q) {
 					for (let j = t; j < n; j++) A[i][j] -= q * A[t][j];
-					ops.push(q === 1 ? `row ${i + 1} −= row ${t + 1}` : q === -1 ? `row ${i + 1} += row ${t + 1}` : `row ${i + 1} −= ${q}·row ${t + 1}`);
+					ops.push(add('R', i, t, frac(-q)));
 					rowsT.add(i);
 				}
 				if (A[i][t]) clean = false;
@@ -228,7 +309,7 @@ export function smithSteps(M0: number[][]): SmithStepResult {
 				const q = Math.trunc(A[t][j] / p);
 				if (q) {
 					for (let i = t; i < m; i++) A[i][j] -= q * A[i][t];
-					ops.push(q === 1 ? `col ${j + 1} −= col ${t + 1}` : q === -1 ? `col ${j + 1} += col ${t + 1}` : `col ${j + 1} −= ${q}·col ${t + 1}`);
+					ops.push(add('C', j, t, frac(-q)));
 					colsT.add(j);
 				}
 				if (A[t][j]) clean = false;
@@ -241,12 +322,12 @@ export function smithSteps(M0: number[][]): SmithStepResult {
 				for (let j = t + 1; j < n; j++) if (A[t][j] && Math.abs(A[t][j]) < sm) [sm, si, sj] = [Math.abs(A[t][j]), t, j];
 				if (si !== t) {
 					swapRows(t, si);
-					ops.push(`swap rows ${t + 1} and ${si + 1} (smaller remainder)`);
+					ops.push(swap('R', t, si));
 					rowsT.add(t).add(si);
 				}
 				if (sj !== t) {
 					swapCols(t, sj);
-					ops.push(`swap columns ${t + 1} and ${sj + 1} (smaller remainder)`);
+					ops.push(swap('C', t, sj));
 					colsT.add(t).add(sj);
 				}
 				continue;
@@ -256,7 +337,7 @@ export function smithSteps(M0: number[][]): SmithStepResult {
 				for (let j = t + 1; j < n; j++)
 					if (A[i][j] % p !== 0) {
 						for (let k = t; k < n; k++) A[t][k] += A[i][k];
-						ops.push(`row ${t + 1} += row ${i + 1} (divisibility)`);
+						ops.push(add('R', t, i, frac(1)));
 						rowsT.add(t);
 						fixed = true;
 						break;
@@ -266,7 +347,7 @@ export function smithSteps(M0: number[][]): SmithStepResult {
 		const d = Math.abs(A[t][t]);
 		if (A[t][t] < 0) {
 			for (let j = t; j < n; j++) A[t][j] = -A[t][j] || 0;
-			ops.push(`negate row ${t + 1}`);
+			ops.push(neg('R', t));
 			rowsT.add(t);
 		}
 		diag.push(d);
@@ -279,9 +360,15 @@ export function smithSteps(M0: number[][]): SmithStepResult {
 			done: done.slice(),
 			note:
 				d === 1
-					? `Pivot ${t + 1}: a \\(1\\) in the corner, and its row and column cleared.`
-					: `Pivot ${t + 1}: the smallest entry left is \\(${d}\\). Integer moves cannot shrink it further: an invariant factor \\(${d}\\).`,
-			ops
+					? tr(
+							`Pivot ${t + 1}: a \\(1\\) is brought to the corner, and its row and column are cleared.`,
+							`درایهٔ محوریِ ${num(t + 1)}: یک \\(1\\) به گوشه می‌آید و سطر و ستونش پاک می‌شوند.`
+						)
+					: tr(
+							`Pivot ${t + 1}: the smallest entry left is \\(${d}\\), and integer moves cannot shrink it further. It is an invariant factor.`,
+							`درایهٔ محوریِ ${num(t + 1)}: کوچک‌ترین درایه‌ای که مانده \\(${d}\\) است و حرکت‌های صحیح نمی‌توانند کوچک‌ترش کنند. این یک عامل ناورداست.`
+						),
+			ops: opsTeX(ops)
 		});
 		t++;
 	}
@@ -293,10 +380,10 @@ export function smithSteps(M0: number[][]): SmithStepResult {
 		rows: [],
 		cols: [],
 		done: done.slice(),
-		note:
-			`Smith normal form: ${ones} entr${ones === 1 ? 'y' : 'ies'} equal to \\(1\\)` +
-			(big.length ? ` and ${big.map((d) => `one \\(${d}\\)`).join(', ')}` : '') +
-			`, rank \\(${diag.length}\\).`,
+		note: tr(
+			`Smith normal form: ${ones} ${ones === 1 ? 'entry' : 'entries'} equal to \\(1\\)${big.length ? ` and ${big.map((d) => `one \\(${d}\\)`).join(', ')}` : ''}, so the rank is \\(${diag.length}\\).`,
+			`فرم نرمال اسمیت: ${num(ones)} درایهٔ برابر \\(1\\)${big.length ? ` و ${big.map((d) => `یک \\(${d}\\)`).join('، ')}` : ''}، پس رتبه \\(${diag.length}\\) است.`
+		),
 		ops: []
 	});
 	return { steps, diagonal: diag };
