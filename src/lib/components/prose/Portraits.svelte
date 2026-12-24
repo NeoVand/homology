@@ -3,8 +3,8 @@
 	// top of the box, fading down into it, each with its name and dates beneath.
 	// Every portrait has a frame of its own, inside the box, and is laid into it
 	// so that people side by side have heads of the same size at the same height
-	// (the numbers are in $lib/content/portraits; people who share a box were drawn
-	// together by scripts/portrait-plates.py). The drawings are on black and
+	// (the numbers are in $lib/content/portraits; the drawings come from
+	// scripts/portrait-plates.py). The drawings are on black and
 	// blend with the screen mode, so the black vanishes and only the gold shows.
 	import { t } from '$lib/i18n';
 	import { asset } from '$app/paths';
@@ -32,8 +32,8 @@
 					src={asset(`/portraits/${p.key}.webp`)}
 					alt={t(`Drawing of ${p.name}${p.imagined ? ', after a later imagined likeness' : ''}`, `نقاشیِ چهرهٔ ${p.name}${p.imagined ? '، از روی چهره‌ای خیالی متعلق به دوره‌های بعد' : ''}`)}
 					style={p.css}
-					width="560"
-					height="560"
+					width="640"
+					height="640"
 					loading="lazy"
 					decoding="async"
 				/>
@@ -60,37 +60,22 @@
 		flex-direction: column;
 		align-items: center;
 	}
-	/* the blend is on the frame, not on the picture: a mask closes off what is inside it */
+	/* The drawings dissolve into black at the sides; the frame fades them out under the name.
+	   The blend is on the frame, not on the picture: a mask closes off what is inside it. */
 	.frame {
 		position: relative;
 		width: 100%;
 		overflow: hidden;
 		mix-blend-mode: screen;
-		--fade: linear-gradient(to right, transparent, #000 13%, #000 87%, transparent), linear-gradient(to bottom, #000 62%, transparent 97%);
+		--fade: linear-gradient(to bottom, #000 62%, transparent 97%);
 		-webkit-mask-image: var(--fade);
 		mask-image: var(--fade);
-		-webkit-mask-composite: source-in;
-		mask-composite: intersect;
 	}
-	/* people drawn together as one plate already dissolve into black at the sides */
-	.many .frame {
-		--fade: linear-gradient(to bottom, #000 62%, transparent 97%);
-	}
-	/* a shoulder or a sleeve cut off by the edge of the picture fades out before it */
 	.frame img {
 		position: absolute;
 		max-width: none;
 		height: auto;
 		aspect-ratio: 1;
-		--fade: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, #000 74%, transparent 99%);
-		-webkit-mask-image: var(--fade);
-		mask-image: var(--fade);
-		-webkit-mask-composite: source-in;
-		mask-composite: intersect;
-	}
-	.many img {
-		-webkit-mask-image: none;
-		mask-image: none;
 	}
 	.who {
 		position: relative;

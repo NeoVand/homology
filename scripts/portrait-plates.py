@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Draws the people of one history box as one plate, so that they match, and cuts it into portraits.
+"""Draws two or three people as one plate, so that they match, and cuts it into portraits.
+People who share a history box belong on one plate; the others go in any pairs.
 
     python3 scripts/portrait-plates.py sheet bott,hirzebruch,atiyah        # 1. the reference
     IMAGE_MODEL=... python3 scripts/portrait-plates.py draw bott,hirzebruch,atiyah ["a note"]
@@ -12,7 +13,7 @@
    A note says what is special ("ancient marble busts, blank eyes"). Look at the plate beside the sheet:
    every face must still be that person's.
 3. `cut` slices the plate into one square per person and saves them over static/portraits/<key>.webp.
-   Their numbers in portraits.ts are then all [.100, .630, .500].
+   Their numbers in portraits.ts are then all [.100, .630, .500]; measure a head that came out smaller.
 
 Work files go to .plates/ (not committed). Needs Pillow and curl.
 """
