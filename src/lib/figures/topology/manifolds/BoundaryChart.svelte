@@ -1,124 +1,233 @@
 <script lang="ts">
-	// Interior points and boundary points of the closed disk. A chart sends a
-	// small neighbourhood of an interior point onto an open disk inside the
-	// half-plane, and a small neighbourhood of a boundary point onto a half-disk
-	// whose flat side lies on the edge of the half-plane. On narrow screens the
-	// half-plane is drawn below the disk instead of beside it.
+	// Interior and boundary points of the closed disk, seen through one real chart:
+	// (x, y) ↦ (2x, 1 − x² − y²) / (x² + (1 − y)²) takes the closed disk without its
+	// top point onto the closed half-plane, the rim onto the edge, and circles to
+	// circles. Drag p or q, in the disk or in the half-plane.
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
+	import Handle from '$lib/components/svg/Handle.svelte';
+	import TeX from '$lib/components/prose/TeX.svelte';
+	import { num, t } from '$lib/i18n';
+	import { diskChart, diskChartInverse } from './charts';
+
+	type P = [number, number];
+	const TAU = 2 * Math.PI;
 
 	let cw = $state(0);
 	const narrow = $derived(cw > 0 && cw < 560);
+	const uid = $props.id();
 
-	const D = { x: 160, y: 130, r: 92 };
-	const p = { x: 128, y: 112 };
-	const a = (20 * Math.PI) / 180;
-	const q = { x: D.x + D.r * Math.cos(a), y: D.y + D.r * Math.sin(a) };
-	const nr = 27;
-	// the half-plane panel: its left edge, top, width and the height of its edge line
-	const H = $derived(narrow ? { x: 25, y: 290, w: 270, ax: 450 } : { x: 360, y: 20, w: 270, ax: 196 });
-	const P2 = $derived({ x: H.x + 92, y: H.ax - 84 });
-	const Q2 = $derived({ x: H.x + 206, y: H.ax });
-	const phiPath = $derived(
-		narrow
-			? `M ${p.x - 30} ${p.y + 22} C 40 230, 60 300, ${P2.x - 30} ${P2.y - 22}`
-			: `M ${p.x + 34} ${p.y - 18} C 260 40, 360 40, ${P2.x - 36} ${P2.y - 14}`
-	);
-	const psiPath = $derived(
-		narrow
-			? `M ${q.x + 18} ${q.y + 26} C 300 250, 310 340, ${Q2.x + 34} ${Q2.y - 26}`
-			: `M ${q.x + 30} ${q.y + 22} C 340 250, 470 250, ${Q2.x - 34} ${Q2.y + 10}`
-	);
+	// ── the two pictures ──
+	const VW = $derived(narrow ? 340 : 640);
+	const VH = $derived(narrow ? 552 : 300);
+	const D = $derived(narrow ? { x: 170, y: 142, r: 108 } : { x: 146, y: 158, r: 114 });
+	const S = 62; // pixels per unit in the half-plane
+	const H = $derived(narrow ? { x: 14, w: 312, top: 304, edge: 512 } : { x: 326, w: 300, top: 44, edge: 258 });
+	const smax = $derived((H.w / 2 - 14) / S);
+	const hmax = $derived((H.edge - H.top - 18) / S);
+	const inDisk = (z: P): P => [D.x + D.r * z[0], D.y - D.r * z[1]];
+	const inHalf = (w: P): P => [H.x + H.w / 2 + S * w[0], H.edge - S * w[1]];
+	const path = (pts: P[], close = false) => pts.map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join('') + (close ? 'Z' : '');
+
+	// ── the two points ──
+	let p = $state<P>([-0.42, 0.12]);
+	/** q sits on the rim at this angle */
+	let a = $state(-0.42);
+	const q = $derived<P>([Math.cos(a), Math.sin(a)]);
+	const fp = $derived(diskChart(p[0], p[1]));
+	const fq = $derived<P>([diskChart(q[0], q[1])[0], 0]);
+
+	const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
+	/** p stays in the open disk, and its image in the picture */
+	function moveP(w: P) {
+		p = diskChartInverse(clamp(w[0], -smax, smax), clamp(w[1], 0.16, hmax));
+	}
+	function moveQ(s: number) {
+		const z = diskChartInverse(clamp(s, -smax, smax), 0);
+		a = Math.atan2(z[1], z[0]);
+	}
+	const dragPDisk = ([x, y]: P) => {
+		let z: P = [(x - D.x) / D.r, (D.y - y) / D.r];
+		const n = Math.hypot(...z);
+		if (n > 0.93) z = [(z[0] * 0.93) / n, (z[1] * 0.93) / n];
+		moveP(diskChart(z[0], z[1]));
+	};
+	const dragPHalf = ([x, y]: P) => moveP([(x - H.x - H.w / 2) / S, (H.edge - y) / S]);
+	const dragQDisk = ([x, y]: P) => {
+		const b = Math.atan2(D.y - y, x - D.x);
+		// near the missing point the image is out of the picture: go no nearer than its edge
+		const s = Math.cos(b) / Math.max(1e-6, 1 - Math.sin(b));
+		moveQ(s);
+	};
+	const dragQHalf = ([x]: P) => moveQ((x - H.x - H.w / 2) / S);
+
+	// ── the neighbourhoods, and their images point by point ──
+	const discRound = $derived.by(() => {
+		const r = Math.min(0.24, 0.9 * (1 - Math.hypot(...p)));
+		return Array.from({ length: 96 }, (_, i): P => [p[0] + r * Math.cos((i * TAU) / 96), p[1] + r * Math.sin((i * TAU) / 96)]);
+	});
+	const halfRound = $derived.by(() => {
+		const r = Math.min(0.3, 0.75 * Math.hypot(q[0], 1 - q[1]));
+		// the circle of radius r round q meets the rim at the angles a ± b
+		const b = 2 * Math.asin(r / 2);
+		const rim: P[] = Array.from({ length: 33 }, (_, i) => [Math.cos(a - b + (i * b) / 16), Math.sin(a - b + (i * b) / 16)]);
+		const c0 = Math.atan2(Math.sin(a + b) - q[1], Math.cos(a + b) - q[0]);
+		const c1 = Math.atan2(Math.sin(a - b) - q[1], Math.cos(a - b) - q[0]);
+		const sweep = (((c1 - c0) % TAU) + TAU) % TAU;
+		const arc: P[] = Array.from({ length: 65 }, (_, i) => [q[0] + r * Math.cos(c0 + (i * sweep) / 64), q[1] + r * Math.sin(c0 + (i * sweep) / 64)]);
+		return { rim, arc };
+	});
+	const image = (pts: P[]) => pts.map((z) => inHalf(diskChart(z[0], z[1])));
+
+	// ── a polar grid on the disk, and what the chart makes of it ──
+	const grid: P[][] = [
+		...[0.25, 0.5, 0.75].map((r) => Array.from({ length: 121 }, (_, i): P => [r * Math.cos((i * TAU) / 120), r * Math.sin((i * TAU) / 120)])),
+		...Array.from({ length: 12 }, (_, k) =>
+			Array.from({ length: 41 }, (_, i): P => {
+				const b = (k * TAU) / 12;
+				const r = 0.25 + (0.75 * i) / 40;
+				return [r * Math.cos(b), r * Math.sin(b)];
+			}).filter(([x, y]) => Math.hypot(x, y - 1) > 0.02)
+		)
+	];
+	const f2 = (x: number) => (x < -0.005 ? '-' : '') + Math.abs(x).toFixed(2);
 </script>
 
 <div bind:clientWidth={cw}>
 	<Svg
-		viewBox={narrow ? '0 0 320 490' : '0 0 640 262'}
-		maxHeight={narrow ? 560 : 330}
-		label="A closed disk with an interior point and a boundary point, and their neighbourhoods drawn again in the upper half-plane: a full disk and a half-disk"
+		viewBox="0 0 {VW} {VH}"
+		maxHeight={narrow ? 600 : 350}
+		label={t(
+			'A closed disk with an interior point p and a boundary point q, and a chart that flattens the disk without its top point onto the half-plane: the disk around p goes to a disk, and the half-disk at q to a half-disk on the edge',
+			'قرصی بسته با نقطهٔ درونی p و نقطهٔ مرزی q، و کارتی که قرصِ بدون بالاترین نقطه‌اش را روی نیم‌صفحه تخت می‌کند: قرص دور p به یک قرص می‌رود و نیم‌قرصِ q به نیم‌قرصی روی لبه'
+		)}
 	>
 		<defs>
-			<clipPath id="bc-disk"><circle cx={D.x} cy={D.y} r={D.r} /></clipPath>
-			<clipPath id="bc-half"><rect x={H.x} y={H.y} width={H.w} height={H.ax - H.y} /></clipPath>
+			<clipPath id="{uid}-half"><rect x={H.x} y={H.top} width={H.w} height={H.edge - H.top + 1} /></clipPath>
 		</defs>
+
 		<!-- the closed disk -->
-		<circle cx={D.x} cy={D.y} r={D.r} class="disk" />
+		<circle cx={D.x} cy={D.y} r={D.r} class="space" />
+		{#each grid as line, i (i)}<path d={path(line.map(inDisk))} class="grid" />{/each}
+		<path d={path(discRound.map(inDisk), true)} class="nb violet" />
+		<path d={path([...halfRound.rim, ...halfRound.arc].map(inDisk), true)} class="nb amber" />
 		<circle cx={D.x} cy={D.y} r={D.r} class="rim" />
-		<circle cx={p.x} cy={p.y} r={nr} class="nb violet" />
-		<circle cx={q.x} cy={q.y} r={nr} class="nb amber" clip-path="url(#bc-disk)" />
-		<circle cx={p.x} cy={p.y} r="4.5" class="pt violet" />
-		<circle cx={q.x} cy={q.y} r="4.5" class="pt amber" />
-		<SvgTeX x={p.x - 6} y={p.y - 40} tex="p" size={15} color="var(--violet)" w={20} h={20} />
-		<SvgTeX x={q.x + 26} y={q.y + 6} tex="q" size={15} color="var(--amber)" w={20} h={20} />
-		<SvgTeX x={narrow ? D.x + 36 : D.x - 64} y={D.y + D.r + (narrow ? 14 : 4)} tex={'\\partial D^2 = S^1'} size={13} color="var(--gold-bright)" w={90} h={20} />
-		<text x={D.x} y="22" class="t-ui">THE CLOSED DISK D²</text>
+		<path d={path(halfRound.rim.map(inDisk))} class="part" />
+		<circle cx={D.x} cy={D.y - D.r} r="4.6" class="gone" />
 
 		<!-- the half-plane -->
-		<rect x={H.x} y={H.y} width={H.w} height={H.ax - H.y} class="half" />
-		<line x1={H.x} y1={H.ax} x2={H.x + H.w} y2={H.ax} class="edge" />
-		<circle cx={P2.x} cy={P2.y} r={nr} class="nb violet" />
-		<circle cx={Q2.x} cy={Q2.y} r={nr} class="nb amber" clip-path="url(#bc-half)" />
-		<circle cx={P2.x} cy={P2.y} r="4.5" class="pt violet" />
-		<circle cx={Q2.x} cy={Q2.y} r="4.5" class="pt amber" />
-		<SvgTeX x={P2.x} y={P2.y - 40} tex={'\\varphi(p)'} size={14} color="var(--violet)" w={50} h={20} />
-		<SvgTeX x={Q2.x} y={Q2.y - 40} tex={'\\psi(q)'} size={14} color="var(--amber)" w={50} h={20} />
-		<SvgTeX x={H.x + H.w - 24} y={H.ax + 20} tex={'\\partial\\mathbb H^2'} size={13} color="var(--gold-bright)" w={50} h={22} />
-		<text x={H.x + H.w / 2} y={H.y - 6} class="t-ui">THE HALF-PLANE ℍ²</text>
+		<rect x={H.x} y={H.top} width={H.w} height={H.edge - H.top} class="space" />
+		<g clip-path="url(#{uid}-half)">
+			{#each grid as line, i (i)}<path d={path(image(line))} class="grid" />{/each}
+			<path d={path(image(discRound), true)} class="nb violet" />
+			<path d={path(image([...halfRound.rim, ...halfRound.arc]), true)} class="nb amber" />
+		</g>
+		<line x1={H.x} y1={H.edge} x2={H.x + H.w} y2={H.edge} class="rim" />
+		<path d={path(image(halfRound.rim))} class="part" clip-path="url(#{uid}-half)" />
 
-		<!-- the charts -->
-		<path d={phiPath} class="map" marker-end="url(#arrow-violet)" />
-		<SvgTeX x={narrow ? 26 : 300} y={narrow ? 262 : 50} tex={'\\varphi'} size={14} color="var(--violet)" w={20} h={20} />
-		<path d={psiPath} class="map" marker-end="url(#arrow-amber)" />
-		<SvgTeX x={narrow ? 300 : 402} y={narrow ? 286 : 238} tex={'\\psi'} size={14} color="var(--amber)" w={20} h={20} />
+		<!-- the chart -->
+		{#if narrow}
+			<path d="M170 258V292" class="map" marker-end="url(#arrow-ivory)" />
+			<SvgTeX x={188} y={273} tex={'\\varphi'} size={17} w={24} h={24} />
+		{:else}
+			<path d="M272 158H316" class="map" marker-end="url(#arrow-ivory)" />
+			<SvgTeX x={294} y={143} tex={'\\varphi'} size={17} w={24} h={24} />
+		{/if}
+
+		<SvgTeX x={D.x - D.r * 0.82} y={D.y - D.r * 0.86} tex={'D^2'} size={16} color="var(--ink)" w={40} h={24} />
+		<SvgTeX x={H.x + 20} y={H.top + 16} tex={'\\mathbb H^2'} size={16} color="var(--ink)" w={40} h={24} />
+		<SvgTeX x={H.x + H.w - 24} y={H.edge + 18} tex={'\\partial\\mathbb H^2'} size={14} color="var(--teal)" w={50} h={22} />
+		<text x={D.x} y={D.y - D.r - 13} class="gone-label">{t('missing from this chart', 'در این کارت نیست')}</text>
+
+		{#snippet bead(at: P, label: string, tex: string, color: string, dy: number, ondrag: (q: P) => void, onkey: (dx: number, dy: number) => void)}
+			<Handle x={at[0]} y={at[1]} r={8} {color} {label} {ondrag} {onkey} />
+			<SvgTeX x={at[0]} y={at[1] + dy} {tex} size={15} {color} w={50} h={20} />
+		{/snippet}
+		{@const keyP = (dx: number, dy: number) => moveP([fp[0] + 0.05 * dx, fp[1] - 0.05 * dy])}
+		{@const keyQ = (dx: number) => moveQ(fq[0] + 0.05 * dx)}
+		{@render bead(inDisk(p), t('The interior point p', 'نقطهٔ درونی p'), 'p', 'var(--violet)', -20, dragPDisk, keyP)}
+		{@render bead(inHalf(fp), t('The image of p', 'تصویر p'), '\\varphi(p)', 'var(--violet)', -20, dragPHalf, keyP)}
+		{@render bead(
+			[inDisk(q)[0], inDisk(q)[1]],
+			t('The boundary point q', 'نقطهٔ مرزی q'),
+			'q',
+			'var(--amber)',
+			q[1] > 0.5 ? -20 : 20,
+			dragQDisk,
+			keyQ
+		)}
+		{@render bead(inHalf(fq), t('The image of q', 'تصویر q'), '\\varphi(q)', 'var(--amber)', 22, dragQHalf, keyQ)}
 	</Svg>
+	<div class="readout ui" aria-live="polite">
+		<span class="p"><TeX tex={`\\varphi(p) = (${f2(fp[0])},\\ ${f2(fp[1])})`} /> <span class="say">{t('above the edge: an interior point', 'بالای لبه: نقطه‌ای درونی')}</span></span>
+		<span class="q"><TeX tex={`\\varphi(q) = (${f2(fq[0])},\\ 0)`} /> <span class="say">{t('on the edge: a boundary point', 'روی لبه: نقطه‌ای مرزی')}</span></span>
+	</div>
 </div>
 
 <style>
-	.disk {
-		fill: rgba(116, 169, 255, 0.1);
+	.space {
+		fill: rgba(116, 169, 255, 0.09);
+	}
+	.grid {
+		fill: none;
+		stroke: rgba(235, 229, 213, 0.13);
+		stroke-width: 1;
 	}
 	.rim {
 		fill: none;
-		stroke: var(--gold-bright);
+		stroke: var(--teal);
 		stroke-width: 2.4;
 		filter: url(#glow);
 	}
-	.half {
-		fill: rgba(116, 169, 255, 0.1);
-	}
-	.edge {
-		stroke: var(--gold-bright);
-		stroke-width: 2.4;
-		filter: url(#glow);
+	.part {
+		fill: none;
+		stroke: var(--amber);
+		stroke-width: 3.4;
+		stroke-linecap: round;
 	}
 	.nb {
 		stroke-width: 1.4;
 	}
 	.nb.violet {
-		fill: rgba(164, 147, 255, 0.22);
+		fill: rgba(164, 147, 255, 0.26);
 		stroke: var(--violet);
 	}
 	.nb.amber {
-		fill: rgba(244, 181, 95, 0.22);
+		fill: rgba(244, 181, 95, 0.24);
 		stroke: var(--amber);
 	}
-	.pt.violet {
-		fill: var(--violet);
+	.gone {
+		fill: #0b1020;
+		stroke: var(--ink-dim);
+		stroke-width: 1.4;
 	}
-	.pt.amber {
-		fill: var(--amber);
+	text.gone-label {
+		fill: var(--ink-dim);
+		font-family: var(--font-ui);
+		font-size: 11.5px;
+		text-anchor: middle;
 	}
 	.map {
 		fill: none;
 		stroke: var(--ink-dim);
-		stroke-width: 1.3;
-		stroke-dasharray: 4 4;
+		stroke-width: 1.5;
 	}
-	.t-ui {
-		fill: var(--ink-faint);
-		font-family: var(--font-ui);
-		font-size: 10px;
-		letter-spacing: 0.14em;
-		text-anchor: middle;
+	.readout {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 1.8rem;
+		padding: 0.6rem 1.2rem 0.75rem;
+		border-top: 1px solid var(--line-faint);
+		font-size: 0.86rem;
+	}
+	.p {
+		color: var(--violet);
+	}
+	.q {
+		color: var(--amber);
+	}
+	.say {
+		margin-inline-start: 0.5rem;
+		color: var(--ink-dim);
 	}
 </style>

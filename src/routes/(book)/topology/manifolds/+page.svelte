@@ -257,12 +257,13 @@
 	<Ref to="topology/gluing" />.
 </p>
 
-<Figure num="2.4.2" title="The line with two origins">
+<Figure num="2.4.2" title="The line with two origins" hint="Drag the ends of U₁ and U₂ · play the gluing">
 	<TwoOrigins />
 	{#snippet caption()}
 		Take two copies of \(\R\) and glue each point \(x \neq 0\) of the first to the same point of the second, leaving the two zeros
 		unglued. Each origin has neighbourhoods that are open intervals (\(U_1\) in gold, \(U_2\) in teal), so the space is locally
-		Euclidean. But any neighbourhood of \(0_1\) meets any neighbourhood of \(0_2\): they cannot be separated.
+		Euclidean. But make \(U_1\) and \(U_2\) as small as you like: they still share the points close to the origins, shown in violet. The
+		two origins cannot be separated.
 	{/snippet}
 </Figure>
 
@@ -552,12 +553,13 @@
 	</p>
 </Definition>
 
-<Figure num="2.4.6" title="Interior and boundary points">
+<Figure num="2.4.6" title="Interior and boundary points" hint="Drag p or q, in either picture">
 	<BoundaryChart />
 	{#snippet caption()}
-		In the closed disk, an interior point \(p\) has a neighbourhood that a chart \(\varphi\) flattens onto an open disk inside the
-		half-plane, away from its edge. A boundary point \(q\) only has neighbourhoods shaped like half-disks, and a chart \(\psi\) sends
-		\(q\) to the edge of the half-plane. The boundary of the disk is the circle: \(\partial D^2 = S^1\).
+		One chart \(\varphi\) flattens the whole closed disk, except its top point, onto the half-plane. It carries the rim to the edge, and small
+		circles to circles. An interior point \(p\) has a round neighbourhood, which lands in the half-plane as a round disk away from the edge.
+		A boundary point \(q\) only has neighbourhoods shaped like half-disks, and it lands on the edge itself. The boundary of the disk is the
+		circle: \(\partial D^2 = S^1\).
 	{/snippet}
 </Figure>
 
