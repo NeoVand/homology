@@ -118,6 +118,8 @@
 		<span class="note">
 			{#if !glued}
 				{t('Two separate lines: the two neighbourhoods have nothing in common.', 'دو خطِ جدا: دو همسایگی هیچ نقطهٔ مشترکی ندارند.')}
+			{:else if terms && outside === 0}
+				{t('All the terms of 1, 1/2, 1/3, … lie in both neighbourhoods.', 'همهٔ جمله‌های دنباله در هر دو همسایگی‌اند.')}
 			{:else if terms}
 				{t(
 					`All terms of 1, 1/2, 1/3, … after the first ${outside} lie in both neighbourhoods.`,
