@@ -4,6 +4,7 @@
 import type { Chain, Cochain, Delta2 } from '../cup-product/cup';
 import { triVerts } from '../cup-product/cup';
 import { glueFlat, type FlatModel, type Pt } from '../cup-product/flat';
+import { t } from '$lib/i18n';
 
 // ── cap products (front face is eaten by the cochain, back face is kept) ──────
 
@@ -105,7 +106,8 @@ export function hexPatch(r = 2, scale = 1): FlatModel {
 
 export interface BettiEntry {
 	id: string;
-	name: string;
+	/** its name, in the language of the page */
+	name: () => string;
 	/** TeX name */
 	tex: string;
 	/** dimension of the space (top degree) */
@@ -116,25 +118,117 @@ export interface BettiEntry {
 	b2?: number[];
 	closed: boolean;
 	orientable: boolean;
-	/** one sentence (may contain \( \) math) */
-	note: string;
+	/** one sentence (may contain \( \) math), in the language of the page */
+	note: () => string;
 }
 
 export const bettiCatalogue: BettiEntry[] = [
-	{ id: 's2', name: 'Sphere', tex: 'S^2', n: 2, b: [1, 0, 1], closed: true, orientable: true, note: 'One component, no loops, one enclosed void.' },
-	{ id: 't2', name: 'Torus', tex: 'T^2', n: 2, b: [1, 2, 1], closed: true, orientable: true, note: 'The middle number is matched with itself: the two loops cross once, so the fence of each one detects the other.' },
-	{ id: 'g2', name: 'Genus two', tex: '\\Sigma_2', n: 2, b: [1, 4, 1], closed: true, orientable: true, note: 'In general \\(\\Sigma_g\\) has \\(1, 2g, 1\\): the middle number is matched with itself.' },
-	{ id: 'rp2', name: 'Projective plane', tex: '\\RP^2', n: 2, b: [1, 0, 0], b2: [1, 1, 1], closed: true, orientable: false, note: 'Not orientable: over \\(\\Q\\) the mirror fails (\\(1,0,0\\)), but over \\(\\Z/2\\) it holds (\\(1,1,1\\)).' },
-	{ id: 'klein', name: 'Klein bottle', tex: 'K', n: 2, b: [1, 1, 0], b2: [1, 2, 1], closed: true, orientable: false, note: 'Over \\(\\Q\\): \\(1,1,0\\) — no mirror. Over \\(\\Z/2\\): \\(1,2,1\\), a perfect palindrome.' },
-	{ id: 's3', name: '3-sphere', tex: 'S^3', n: 3, b: [1, 0, 0, 1], closed: true, orientable: true, note: 'Odd dimension: the alternating sum \\(1-0+0-1\\) cancels in pairs.' },
-	{ id: 't3', name: '3-torus', tex: 'T^3', n: 3, b: [1, 3, 3, 1], closed: true, orientable: true, note: 'Three loops, three “walls”: \\(b_1 = b_2 = 3\\).' },
-	{ id: 's1s2', name: 'S¹ × S²', tex: 'S^1\\times S^2', n: 3, b: [1, 1, 1, 1], closed: true, orientable: true, note: 'The loop \\(S^1\\times\\{pt\\}\\) meets the sphere \\(\\{pt\\}\\times S^2\\) once, so \\(b_1\\) and \\(b_2\\) detect each other.' },
-	{ id: 'rp3', name: 'Projective 3-space', tex: '\\RP^3', n: 3, b: [1, 0, 0, 1], b2: [1, 1, 1, 1], closed: true, orientable: true, note: 'Orientable, with torsion \\(H_1 = \\Z/2\\) hiding from the rational Betti numbers.' },
-	{ id: 'cp2', name: 'Complex projective plane', tex: '\\CP^2', n: 4, b: [1, 0, 1, 0, 1], closed: true, orientable: true, note: 'One cell in each even dimension. The middle class has self-intersection \\(1\\).' },
-	{ id: 's2s2', name: 'S² × S²', tex: 'S^2\\times S^2', n: 4, b: [1, 0, 2, 0, 1], closed: true, orientable: true, note: 'The spheres \\(S^2\\times\\{pt\\}\\) and \\(\\{pt\\}\\times S^2\\) meet once, and each can be pushed off itself: \\(b_2 = 2\\) is matched with itself.' },
-	{ id: 't4', name: '4-torus', tex: 'T^4', n: 4, b: [1, 4, 6, 4, 1], closed: true, orientable: true, note: 'Binomial coefficients \\(\\binom{4}{k}\\) — a row of Pascal’s triangle, symmetric by nature.' },
-	{ id: 'wedge', name: 'Two spheres touching', tex: 'S^2\\vee S^2', n: 2, b: [1, 0, 2], closed: false, orientable: true, note: 'Not a manifold (the touching point has no disk neighbourhood): \\(1,0,2\\) is no palindrome.' },
-	{ id: 'disk', name: 'Disk', tex: 'D^2', n: 2, b: [1, 0, 0], closed: false, orientable: true, note: 'A manifold with boundary: duality needs the boundary taken into account (Lefschetz duality, below).' }
+	{
+		id: 's2', tex: 'S^2', n: 2, b: [1, 0, 1], closed: true, orientable: true,
+		name: () => t('Sphere', 'کره'),
+		note: () => t('One component, no loops, one enclosed void.', 'یک مؤلفه دارد، هیچ حفرهٔ یک‌بعدی ندارد و یک کاواک را در میان گرفته است.')
+	},
+	{
+		id: 't2', tex: 'T^2', n: 2, b: [1, 2, 1], closed: true, orientable: true,
+		name: () => t('Torus', 'چنبره'),
+		note: () => t(
+			'The middle number is matched with itself: the two loops cross once, so the fence of each one detects the other.',
+			'عدد وسط با خودش جفت می‌شود: دو طوقه یک بار از هم می‌گذرند، پس پرچینِ هر کدام آن دیگری را آشکار می‌کند.'
+		)
+	},
+	{
+		id: 'g2', tex: '\\Sigma_2', n: 2, b: [1, 4, 1], closed: true, orientable: true,
+		name: () => t('Surface with two handles', 'رویه‌ای با دو دسته'),
+		note: () => t(
+			'In general \\(\\Sigma_g\\) has \\(1, 2g, 1\\): the middle number is matched with itself.',
+			'در حالت کلی، عددهای بتیِ \\(\\Sigma_g\\) برابرند با \\(1, 2g, 1\\): عدد وسط با خودش جفت می‌شود.'
+		)
+	},
+	{
+		id: 'rp2', tex: '\\RP^2', n: 2, b: [1, 0, 0], b2: [1, 1, 1], closed: true, orientable: false,
+		name: () => t('Projective plane', 'صفحهٔ تصویری'),
+		note: () => t(
+			'Not orientable: over \\(\\Q\\) the mirror fails (\\(1,0,0\\)), but over \\(\\Z/2\\) it holds (\\(1,1,1\\)).',
+			'جهت‌پذیر نیست: روی \\(\\Q\\) آینه درست کار نمی‌کند (\\(1,0,0\\))، ولی روی \\(\\Z/2\\) درست کار می‌کند (\\(1,1,1\\)).'
+		)
+	},
+	{
+		id: 'klein', tex: 'K', n: 2, b: [1, 1, 0], b2: [1, 2, 1], closed: true, orientable: false,
+		name: () => t('Klein bottle', 'بطری کلاین'),
+		note: () => t(
+			'Over \\(\\Q\\): \\(1,1,0\\) — no mirror. Over \\(\\Z/2\\): \\(1,2,1\\), a perfect palindrome.',
+			'روی \\(\\Q\\): \\(1,1,0\\)، بی هیچ تقارنی. روی \\(\\Z/2\\): \\(1,2,1\\)، که از هر دو سو یکی خوانده می‌شود.'
+		)
+	},
+	{
+		id: 's3', tex: 'S^3', n: 3, b: [1, 0, 0, 1], closed: true, orientable: true,
+		name: () => t('3-sphere', 'کرهٔ سه‌بعدی'),
+		note: () => t(
+			'Odd dimension: the alternating sum \\(1-0+0-1\\) cancels in pairs.',
+			'بُعد فرد است: جمله‌های جمع متناوبِ \\(1-0+0-1\\) دوبه‌دو یکدیگر را حذف می‌کنند.'
+		)
+	},
+	{
+		id: 't3', tex: 'T^3', n: 3, b: [1, 3, 3, 1], closed: true, orientable: true,
+		name: () => t('3-torus', 'چنبرهٔ سه‌بعدی'),
+		note: () => t('Three loops, three “walls”: \\(b_1 = b_2 = 3\\).', 'سه طوقه و سه «دیوار»: \\(b_1 = b_2 = 3\\).')
+	},
+	{
+		id: 's1s2', tex: 'S^1\\times S^2', n: 3, b: [1, 1, 1, 1], closed: true, orientable: true,
+		name: () => t('Circle times sphere', 'حاصل‌ضرب دایره در کره'),
+		note: () => t(
+			'The loop \\(S^1\\times\\{\\text{pt}\\}\\) meets the sphere \\(\\{\\text{pt}\\}\\times S^2\\) once, so each detects the other: \\(b_1 = b_2 = 1\\).',
+			'طوقهٔ \\(S^1\\times\\{\\text{pt}\\}\\) یک بار از کرهٔ \\(\\{\\text{pt}\\}\\times S^2\\) می‌گذرد، پس هر کدام دیگری را آشکار می‌کند: \\(b_1 = b_2 = 1\\).'
+		)
+	},
+	{
+		id: 'rp3', tex: '\\RP^3', n: 3, b: [1, 0, 0, 1], b2: [1, 1, 1, 1], closed: true, orientable: true,
+		name: () => t('Projective 3-space', 'فضای تصویری سه‌بعدی'),
+		note: () => t(
+			'Orientable, with torsion \\(H_1 = \\Z/2\\) hiding from the rational Betti numbers.',
+			'جهت‌پذیر است و تابی دارد، \\(H_1 = \\Z/2\\)، که از چشم عددهای بتیِ گویا پنهان می‌ماند.'
+		)
+	},
+	{
+		id: 'cp2', tex: '\\CP^2', n: 4, b: [1, 0, 1, 0, 1], closed: true, orientable: true,
+		name: () => t('Complex projective plane', 'صفحهٔ تصویری مختلط'),
+		note: () => t(
+			'One cell in each even dimension. The middle class meets itself: its self-intersection is \\(1\\).',
+			'در هر بُعد زوج یک سلول دارد. ردهٔ وسط با خودش برخورد می‌کند: عدد تقاطعی‌اش با خودش \\(1\\) است.'
+		)
+	},
+	{
+		id: 's2s2', tex: 'S^2\\times S^2', n: 4, b: [1, 0, 2, 0, 1], closed: true, orientable: true,
+		name: () => t('Sphere times sphere', 'حاصل‌ضرب دو کره'),
+		note: () => t(
+			'The spheres \\(S^2\\times\\{\\text{pt}\\}\\) and \\(\\{\\text{pt}\\}\\times S^2\\) meet once, and each can be pushed off itself: \\(b_2 = 2\\) is matched with itself.',
+			'کره‌های \\(S^2\\times\\{\\text{pt}\\}\\) و \\(\\{\\text{pt}\\}\\times S^2\\) در یک نقطه به هم می‌رسند و هر کدام را می‌توان از روی خودش کنار زد: \\(b_2 = 2\\) با خودش جفت می‌شود.'
+		)
+	},
+	{
+		id: 't4', tex: 'T^4', n: 4, b: [1, 4, 6, 4, 1], closed: true, orientable: true,
+		name: () => t('4-torus', 'چنبرهٔ چهاربعدی'),
+		note: () => t(
+			'Binomial coefficients \\(\\binom{4}{k}\\) — a row of Pascal’s triangle, symmetric by nature.',
+			'ضریب‌های دوجمله‌ایِ \\(\\binom{4}{k}\\)، یعنی یک سطر از مثلث خیام–پاسکال که خودبه‌خود متقارن است.'
+		)
+	},
+	{
+		id: 'wedge', tex: 'S^2\\vee S^2', n: 2, b: [1, 0, 2], closed: false, orientable: true,
+		name: () => t('Two spheres touching', 'دو کرهٔ چسبیده در یک نقطه'),
+		note: () => t(
+			'Not a manifold (the touching point has no disk neighbourhood): \\(1,0,2\\) is no palindrome.',
+			'خمینه نیست، چون نقطهٔ تماس هیچ همسایگی‌ای به شکل قرص ندارد: \\(1,0,2\\) از دو سو یکی خوانده نمی‌شود.'
+		)
+	},
+	{
+		id: 'disk', tex: 'D^2', n: 2, b: [1, 0, 0], closed: false, orientable: true,
+		name: () => t('Disk', 'قرص'),
+		note: () => t(
+			'A manifold with boundary: duality needs the boundary taken into account (Lefschetz duality, below).',
+			'خمینهٔ مرزدار است: برای دوگانی باید مرز را هم به حساب آورد (دوگانی لفشتز، پایین‌تر در همین فصل).'
+		)
+	}
 ];
 
 export function isPalindrome(b: number[]): boolean {

@@ -6,7 +6,9 @@
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import GluingSquare from '$lib/components/svg/GluingSquare.svelte';
 	import Handle from '$lib/components/svg/Handle.svelte';
+	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { isFa, isolateMath, num, t } from '$lib/i18n';
 	import Stepper from '$lib/components/ui/Stepper.svelte';
 	import { untrack } from 'svelte';
 	import { arcCrossings, fenceCochain, squareModel, torusLine, type Pt } from '../cup-product/flat';
@@ -27,7 +29,7 @@
 	const grid = squareModel('torus', 7);
 	const T = orientTriangles(grid.D)!;
 
-	const C1 = $derived(torusLine(p1, q1, 0.137, 0.291));
+	const C1 = $derived(torusLine(p1, q1, 0.23, 0.301));
 	// (the tiny irrational offset keeps the curve off the vertices of the hidden 7 × 7 triangulation)
 	const C2 = $derived(torusLine(p2, q2, at[0] + 0.000731, at[1] + 0.000419));
 	const cross = $derived(arcCrossings(C1, C2));
@@ -65,6 +67,33 @@
 				for (const a of avoid) clear = Math.min(clear, Math.hypot(x - a[0], y - a[1]));
 				if (clear > top) ((top = clear), (best = i / 120));
 			}
+			return best;
+		});
+	});
+	/** a point beside a curve running in the direction (p, q), on its upper side */
+	function beside([x, y]: [number, number], p: number, q: number, d = 19): [number, number] {
+		const L = Math.hypot(p, q) || 1;
+		const n: [number, number] = [q / L, p / L];
+		const s = n[1] > 1e-9 || (Math.abs(n[1]) <= 1e-9 && n[0] < 0) ? -d : d;
+		return [x + s * n[0], y + s * n[1]];
+	}
+	// the name of the gold curve stands where it has most room, chosen afresh only when the classes change
+	const name1 = $derived.by((): [number, number] | null => {
+		void [p1, q1, p2, q2];
+		return untrack(() => {
+			const ink = C2.flatMap((arc) => Array.from({ length: 40 }, (_, i): Pt => [0, 1].map((k) => arc[0][k] + ((arc[arc.length - 1][k] - arc[0][k]) * i) / 39) as Pt)).map(map);
+			const avoid = [...ink, ...C1.map((a) => map([(a[0][0] + a[a.length - 1][0]) / 2, (a[0][1] + a[a.length - 1][1]) / 2]))];
+			let best: [number, number] | null = null;
+			let top = -1;
+			for (const arc of C1)
+				for (let i = 1; i < 24; i++) {
+					const a = arc[0];
+					const z = arc[arc.length - 1];
+					const at = beside(map([a[0] + ((z[0] - a[0]) * i) / 24, a[1] + ((z[1] - a[1]) * i) / 24]), p1, q1);
+					let clear = 1.3 * Math.min(at[0] - X, X + S - at[0], at[1] - Y, Y + S - at[1]);
+					for (const o of avoid) clear = Math.min(clear, Math.hypot(at[0] - o[0], at[1] - o[1]));
+					if (clear > top) ((top = clear), (best = at));
+				}
 			return best;
 		});
 	});
@@ -138,7 +167,10 @@
 
 <div class="ig">
 	<div class="pic">
-		<Svg viewBox="0 0 460 400" maxHeight={420} label="The torus as a square with opposite sides glued, carrying two straight closed curves, a gold one and a teal one. Their crossing points are marked with plus or minus signs.">
+		<Svg viewBox="0 0 460 400" maxHeight={420} label={t(
+				'The torus as a square with opposite sides glued, carrying two straight closed curves, a gold one and a teal one. Their crossing points are marked with plus or minus signs.',
+				'چنبره به شکل مربعی با ضلع‌های روبه‌روی به‌هم‌چسبیده، و روی آن دو خم بستهٔ راست، یکی طلایی و یکی فیروزه‌ای. نقطه‌های تقاطعشان با علامت مثبت یا منفی مشخص شده است.'
+			)}>
 			<defs>
 				<filter id="ig-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="460" height="400">
 					<feGaussianBlur stdDeviation="2.4" result="g" />
@@ -174,9 +206,12 @@
 			{#each cross as c, k (k)}
 				{@const pt = map(c.p)}
 				<circle cx={pt[0]} cy={pt[1]} r="10" class="halo" />
-				<circle cx={pt[0]} cy={pt[1]} r="4.8" class="dot" class:neg={c.sign < 0} />
-				<text x={pt[0] + 15 * signDir[0]} y={pt[1] + 15 * signDir[1]} class="sgn" class:neg={c.sign < 0}>{c.sign > 0 ? '+' : '−'}</text>
+				<circle cx={pt[0]} cy={pt[1]} r="5" class="dot" class:neg={c.sign < 0} />
+				<text x={pt[0] + 17 * signDir[0]} y={pt[1] + 17 * signDir[1]} class="sgn" class:neg={c.sign < 0}>{c.sign > 0 ? '+' : '−'}</text>
 			{/each}
+			{#if name1}
+				<SvgTeX x={name1[0]} y={name1[1]} tex="C_1" size={18} w={40} h={24} color="var(--gold-bright)" />
+			{/if}
 			{#if !zero2}
 				{@const h = map(beadAt(beadS))}
 				<Handle
@@ -184,11 +219,13 @@
 					y={h[1]}
 					color="var(--teal)"
 					r={8}
-					label="Teal curve C₂: drag or use the arrow keys to slide it"
-					valuetext={zero1 ? undefined : `${cross.length} ${cross.length === 1 ? 'crossing' : 'crossings'}, signed sum ${fmt(signedSum)}`}
+					label={t('Teal curve C₂: drag or use the arrow keys to slide it', isolateMath('خم فیروزه‌ای C₂: آن را بکشید یا با کلیدهای جهت‌دار بلغزانید'))}
+					valuetext={zero1 ? undefined : t(`${cross.length} ${cross.length === 1 ? 'crossing' : 'crossings'}, signed sum ${fmt(signedSum)}`, `${num(cross.length)} تقاطع، جمع با علامت: ${num(signedSum)}`)}
 					ondrag={dragBead}
 					onkey={(dx, dy) => nudge(dx * 4, dy * 4)}
 				/>
+				{@const n2 = beside([h[0], h[1]], p2, q2, 22)}
+				<SvgTeX x={n2[0]} y={n2[1]} tex="C_2" size={18} w={40} h={24} color="var(--teal)" />
 			{/if}
 		</Svg>
 	</div>
@@ -200,19 +237,30 @@
 			<Stepper bind:value={q2} min={-3} max={3} label="q₂" color="var(--teal)" />
 		</div>
 		<p class="lg">
-			<span class="gold">Gold</span> curve \(C_1\) goes \(p_1\) times around horizontally and \(q_1\) times vertically;
-			<span class="teal">teal</span> \(C_2\) likewise with \(p_2, q_2\). Drag the teal curve to slide it around the torus.
+			{#if isFa()}
+				خم <span class="gold">طلاییِ</span> \(C_1\) از ردهٔ \(p_1a+q_1b\) است: \(p_1\) بار در جهت افقی دور می‌زند و \(q_1\) بار در
+				جهت عمودی؛ خم <span class="teal">فیروزه‌ایِ</span> \(C_2\) هم همین‌طور با \(p_2\) و \(q_2\). خم فیروزه‌ای را بکشید تا دور چنبره بلغزد.
+			{:else}
+				The <span class="gold">gold</span> curve \(C_1\) has the class \(p_1a+q_1b\): it goes \(p_1\) times around horizontally and \(q_1\) times vertically;
+				the <span class="teal">teal</span> \(C_2\) likewise with \(p_2\) and \(q_2\). Drag the teal curve to slide it around the torus.
+			{/if}
 		</p>
 		{#if zero1 || zero2}
-			<p class="warn">Choose a nonzero class for both curves.</p>
+			<p class="warn">{t('Choose a nonzero class for both curves.', 'برای هر دو خم رده‌ای ناصفر انتخاب کنید.')}</p>
 		{:else}
 			<div class="read" aria-live="polite">
-				<div class="k">crossings</div>
-				<div>{cross.length} in all: <span class="pos">{pos} positive</span>, <span class="negc">{neg} negative</span> → signed sum <strong>{fmt(signedSum)}</strong></div>
-				<div class="k">intersection number</div>
+				<div class="k">{t('crossings', 'تقاطع‌ها')}</div>
+				<div>
+					{#if isFa()}
+						در کل {num(cross.length)} تقاطع: <span class="pos">{num(pos)} مثبت</span> و <span class="negc">{num(neg)} منفی</span>؛ جمع با علامت: <strong>{num(signedSum)}</strong>
+					{:else}
+						{cross.length} in all: <span class="pos">{pos} positive</span>, <span class="negc">{neg} negative</span>; signed sum <strong>{fmt(signedSum)}</strong>
+					{/if}
+				</div>
+				<div class="k">{t('intersection number', 'عدد تقاطعی')}</div>
 				<TeX tex={detTeX} />
-				<div class="k">cup product of the duals (7 × 7 triangulation)</div>
-				<TeX tex={`\\langle \\mathrm{PD}[C_1]\\smile\\mathrm{PD}[C_2],\\,[T^2]\\rangle = ${cupValue}`} />
+				<div class="k">{t('cup product of the duals (7 × 7 triangulation)', 'ضرب کاپِ دوگان‌ها (مثلث‌بندیِ ۷ در ۷)')}</div>
+				<TeX tex={`\\ip{\\mathrm{PD}[C_1]\\smile\\mathrm{PD}[C_2]}{[T^2]} = ${cupValue}`} />
 			</div>
 		{/if}
 	</div>
@@ -271,10 +319,14 @@
 		stroke: var(--rose);
 		stroke-width: 2;
 	}
-	.sgn {
+	.ig text.sgn {
 		font-family: var(--font-ui);
-		font-weight: 700;
-		font-size: 15px;
+		font-weight: 800;
+		font-size: 21px;
+		stroke: #0a0f1d;
+		stroke-width: 4px;
+		stroke-linejoin: round;
+		paint-order: stroke;
 		fill: var(--rose);
 		text-anchor: middle;
 		dominant-baseline: central;

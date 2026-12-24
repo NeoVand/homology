@@ -14,7 +14,7 @@ import {
 	rankMod,
 	triVerts
 } from '../cup-product/cup';
-import { fenceCochain, squareModel, type Pt } from '../cup-product/flat';
+import { arcCrossings, fenceCochain, squareModel, torusLine, type Pt } from '../cup-product/flat';
 import { bettiCatalogue, cap20, cap21, dualCells, euler, hexPatch, isPalindrome } from './duality';
 
 const z = (a: number[]) => a.map((x) => x || 0);
@@ -85,6 +85,26 @@ describe('cap product with the fundamental class (torus grid)', () => {
 			const psi = D.edges.map(r);
 			expect(evaluate(phi, cap21(D, c, psi))).toBe(evaluate(cup11(D, psi, phi), c));
 		}
+	});
+});
+
+describe('intersection numbers (Figure 4.6.6)', () => {
+	it('crossings, determinant and cup product agree for all classes the reader can choose', () => {
+		const M = squareModel('torus', 7);
+		const T = orientTriangles(M.D)!;
+		const range = [-3, -2, -1, 0, 1, 2, 3];
+		const classes = range.flatMap((p) => range.map((q) => [p, q] as const)).filter(([p, q]) => p || q);
+		const fence1 = classes.map(([p, q]) => fenceCochain(M, torusLine(p, q, 0.23, 0.301)));
+		const fence2 = classes.map(([p, q]) => fenceCochain(M, torusLine(p, q, 0.793731, 0.457419)));
+		classes.forEach(([p1, q1], i) =>
+			classes.forEach(([p2, q2], j) => {
+				const det = p1 * q2 - p2 * q1 || 0;
+				const signs = arcCrossings(torusLine(p1, q1, 0.23, 0.301), torusLine(p2, q2, 0.793731, 0.457419)).map((c) => c.sign);
+				expect(signs.length).toBe(Math.abs(det)); // straight curves: all crossings with the same sign
+				expect(signs.reduce((s: number, x) => s + x, 0)).toBe(det);
+				expect(z([evaluate(cup11(M.D, fence1[i], fence2[j]), T)])).toEqual(z([det]));
+			})
+		);
 	});
 });
 

@@ -11,8 +11,9 @@
 	import { knotGaps } from '$lib/three/gaps';
 	import { disk, surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
+	import { isolateMath, num, t as say } from '$lib/i18n';
 	import { fovFitter } from '../cup-product/bands3d';
-	import { diskPiercings, linkingNumber, loopAround, sample, trefoil, unknot, type Curve3, type V3 } from './knots';
+	import { diskPiercings, linkingNumber, loopAround, sample, throughDisk, trefoil, unknot, type Curve3, type V3 } from './knots';
 
 	let knot = $state<'unknot' | 'trefoil'>('trefoil');
 	let kind = $state<'meridian' | 'double' | 'far'>('meridian');
@@ -26,7 +27,8 @@
 		// orient the loops so that the meridian links the knot positively
 		const mer = sample(loopAround(K, t0, 'meridian'), 240);
 		const flip = linkingNumber(pts, mer) < 0;
-		const base = loopAround(K, t0, kind);
+		// (inside the round circle, the loop that links nothing goes through the disk and back)
+		const base = kind === 'far' && knot === 'unknot' ? throughDisk(t0) : loopAround(K, t0, kind);
 		const loop: Curve3 = flip ? (s) => base(1 - s) : base;
 		const lp = sample(loop, 300);
 		const lk = linkingNumber(pts, lp);
@@ -61,7 +63,7 @@
 				fixed.add(glassMesh(surfaceGeometry(disk(1.35), 96, 24), { opacity: 0.42, grid: [36, 6], gridStrength: 0.16, hue: 0.55, brightness: 0.9 }));
 			}
 			const kp = s.K(0.62);
-			knotLabel = ctx.label(v3([kp[0], kp[1] + 0.32, kp[2]]), tex('K'), { className: 'gold' });
+			knotLabel = ctx.label(v3([kp[0], kp[1] + 0.36, kp[2]]), tex('K'), { className: 'gold name3d' });
 			ctx.invalidate();
 		}
 		function buildLoop() {
@@ -82,12 +84,38 @@
 				dyn.add(glowPoint(v3(p.p), { color: 'rose', size: 0.04, halo: 9 }));
 				labels.push(ctx.label(v3([p.p[0], p.p[1] + 0.22, p.p[2]]), p.sign > 0 ? '+1' : '−1', { className: 'rose sign3d' }));
 			}
-			const gp = s.loop(0.25);
-			labels.push(ctx.label(v3([gp[0], gp[1] + 0.2, gp[2]]), tex('\\gamma'), { className: 'teal' }));
+			name = ctx.label(new THREE.Vector3(), tex('\\gamma'), { className: 'teal name3d' });
+			labels.push(name);
+			nameAt = -1;
+			placeName();
 			placeBeads(time);
 			ctx.invalidate();
 		}
+		// γ is named just outside the loop, where the name is clear of everything drawn from where the reader now looks
+		let name: LabelHandle | null = null;
+		let nameAt = -1;
+		function placeName() {
+			if (!name) return;
+			ctx.camera.updateMatrixWorld();
+			const pts = sim.lp.filter((_, i) => i % 10 === 0).map(v3);
+			const mid = pts.reduce((m, p) => m.add(p), new THREE.Vector3()).divideScalar(pts.length);
+			const signs = sim.pierce.map((p) => v3([p.p[0], p.p[1] + 0.22, p.p[2]]));
+			const ink = [...pts, ...sim.pts.filter((_, i) => i % 6 === 0).map(v3), ...signs].map((p) => ctx.project(p));
+			let best = 0;
+			let top = -Infinity;
+			const places = pts.map((p) => p.clone().add(p.clone().sub(mid).setLength(0.2)));
+			places.forEach((p, i) => {
+				const q = ctx.project(p);
+				let clear = 34;
+				for (const k of ink) clear = Math.min(clear, Math.hypot(k.x - q.x, k.y - q.y));
+				if (i === nameAt) clear += 8;
+				if (clear > top) ((top = clear), (best = i));
+			});
+			nameAt = best;
+			name.position.copy(places[best]);
+		}
 		let time = 0;
+		let named = 0;
 		function placeBeads(t: number) {
 			for (const b of beads) {
 				const u = frac(b.phase + t * 0.12 * anim);
@@ -99,6 +127,10 @@
 			time = t;
 			fit();
 			placeBeads(t);
+			if (t - named > 0.3) {
+				named = t;
+				placeName();
+			}
 		});
 		api = { knot: buildKnot, loop: buildLoop };
 		buildKnot();
@@ -214,28 +246,31 @@
 			animate
 			camera={{ position: [0, 2.35, 4.1], fov: 40 }}
 			controls={{ autoRotate: true, autoRotateSpeed: 0.4 }}
-			label="A glowing gold knot (a trefoil or a round circle) with a thin teal loop near it that can be dragged along the knot. The loop goes once or twice around the knot's strand, or sits beside it without linking. For the round circle, a glassy disk spans it and rose points mark where the loop pierces the disk."
+			label={say(
+				'A glowing gold knot (a trefoil or a round circle) with a thin teal loop near it that can be dragged along the knot. The loop goes once or twice around the knot’s strand, or sits beside it without linking. For the round circle, a glassy disk spans it and rose points mark where the loop pierces the disk.',
+				'گرهی طلایی و درخشان (گرهٔ سه‌پَر یا دایره‌ای گرد) و کنارش طوقه‌ای باریک و فیروزه‌ای که می‌شود آن را در طول گره کشید. طوقه یک یا دو بار دور رشتهٔ گره می‌گردد، یا کنار آن است و به آن پیوند نخورده. در دایرهٔ گرد، قرصی شیشه‌ای درون آن را پر می‌کند و نقطه‌های صورتی جاهایی را نشان می‌دهند که طوقه از قرص می‌گذرد.'
+			)}
 		/>
 		<!-- the keyboard way to move the loop: focus the picture and use the arrow keys -->
 		<div
 			class="keys"
 			role="slider"
 			tabindex="0"
-			aria-label="The loop γ: arrow keys move it along the knot"
+			aria-label={say('The loop γ: arrow keys move it along the knot', isolateMath('طوقهٔ γ: با کلیدهای جهت‌دار در طول گره جابه‌جا می‌شود'))}
 			aria-valuemin={0}
 			aria-valuemax={99}
 			aria-valuenow={Math.round(t0 * 100)}
-			aria-valuetext="{Math.round(t0 * 100)}% of the way along the knot; linking number {lkInt}"
+			aria-valuetext={say(`${Math.round(t0 * 100)}% of the way along the knot; linking number ${lkInt}`, `${num(Math.round(t0 * 100))} درصد از راه در طول گره؛ عدد پیوندی: ${num(lkInt)}`)}
 			onkeydown={key}
 		></div>
 	</div>
 	<div class="read ui" aria-live="polite">
-		<div class="row"><span class="k">Gauss linking integral</span><TeX tex={`\\mathrm{lk}(\\gamma, K) = ${sim.lk.toFixed(3)}`} /></div>
-		<div class="row"><span class="k">class of the loop</span><TeX tex={classTeX} /></div>
+		<div class="row"><span class="k">{say('Gauss linking integral', 'انتگرال پیوندیِ گاوس')}</span><TeX tex={`\\mathrm{lk}(\\gamma, K) = ${sim.lk.toFixed(3).replace('-0.000', '0.000')}`} /></div>
+		<div class="row"><span class="k">{say('class of the loop', 'ردهٔ طوقه')}</span><TeX tex={classTeX} /></div>
 		{#if knot === 'unknot'}
 			<div class="row">
-				<span class="k">piercings of the disk</span><TeX
-					tex={sim.pierce.length ? sim.pierce.map((p) => (p.sign > 0 ? '(+1)' : '(-1)')).join('+') + ` = ${sim.pierce.reduce((a, p) => a + p.sign, 0)}` : '\\text{none} \\Rightarrow 0'}
+				<span class="k">{say('piercings of the disk', 'گذرها از قرص')}</span><TeX
+					tex={sim.pierce.length ? sim.pierce.map((p) => (p.sign > 0 ? '(+1)' : '(-1)')).join('+') + ` = ${sim.pierce.reduce((a, p) => a + p.sign, 0)}` : `0\\quad(\\text{${say('none', 'هیچ')}})`}
 				/>
 			</div>
 		{/if}
@@ -243,19 +278,19 @@
 	<div class="ctl ui">
 		<Segmented
 			bind:value={knot}
-			label="Which knot"
+			label={say('Which knot', 'کدام گره')}
 			options={[
-				{ value: 'trefoil', label: 'Trefoil' },
-				{ value: 'unknot', label: 'Unknot (with a disk)' }
+				{ value: 'trefoil', label: say('Trefoil', 'گرهٔ سه‌پَر') },
+				{ value: 'unknot', label: say('Unknot (with a disk)', 'گرهٔ بدیهی (با قرص)') }
 			]}
 		/>
 		<Segmented
 			bind:value={kind}
-			label="Which loop"
+			label={say('Which loop', 'کدام طوقه')}
 			options={[
-				{ value: 'meridian', label: 'once around' },
-				{ value: 'double', label: 'twice around' },
-				{ value: 'far', label: 'not linked' }
+				{ value: 'meridian', label: say('once around', 'یک بار دور گره') },
+				{ value: 'double', label: say('twice around', 'دو بار دور گره') },
+				{ value: 'far', label: say('not linked', 'پیوندنخورده') }
 			]}
 		/>
 	</div>
@@ -271,6 +306,13 @@
 		background: rgba(20, 8, 16, 0.72);
 		border: 1px solid rgba(242, 141, 182, 0.55);
 		text-shadow: none;
+	}
+	.kl :global(.lbl3d.name3d) {
+		font-size: 1.25rem;
+		text-shadow:
+			0 0 4px #060912,
+			0 0 9px #060912,
+			0 0 16px #060912;
 	}
 	.stage {
 		position: relative;

@@ -1,7 +1,7 @@
 <script lang="ts">
 	// The duality map D(φ) = [T²] ⌢ φ on the 3×3 torus: each triangle hands its
-	// back edge the value of φ on its front edge. A fence becomes a loop running
-	// right beside it. Tap vertices to add coboundaries: the loop changes, but
+	// back edge the value of φ on its front edge (the thin arrows). A fence becomes
+	// a loop running right beside it. Tap vertices to add coboundaries: the loop changes, but
 	// only by a boundary, so its homology class stays put.
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import GluingSquare from '$lib/components/svg/GluingSquare.svelte';
@@ -11,6 +11,7 @@
 	import { squareModel, fenceCochain, type Pt } from '../cup-product/flat';
 	import { boundary1, delta0, evaluate, orientTriangles } from '../cup-product/cup';
 	import { boxMap, coChevrons, pathD } from '../cup-product/draw';
+	import { isFa, t } from '$lib/i18n';
 	import { cap21 } from './duality';
 
 	const n = 3;
@@ -46,8 +47,8 @@
 
 	const term = (k: number, s: string) => (k === 0 ? '' : k === 1 ? `+${s}` : k === -1 ? `-${s}` : `${k > 0 ? '+' : ''}${k}${s}`);
 	const classTeX = $derived.by(() => {
-		const t = `${term(ca, 'a')}${term(cb, 'b')}`.replace(/^\+/, '');
-		return t || '0';
+		const sum = `${term(ca, 'a')}${term(cb, 'b')}`.replace(/^\+/, '');
+		return sum || '0';
 	});
 	const nameTeX = $derived(which === 'a' ? '\\alpha' : which === 'b' ? '\\beta' : '\\alpha+\\beta');
 	const phiTeX = $derived(touched ? `${nameTeX}+\\delta f` : nameTeX);
@@ -57,6 +58,36 @@
 	}
 	const fmt = (x: number) => (x < 0 ? `−${-x}` : `${x}`);
 	const mid = (a: Pt, b: Pt): Pt => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+	/** where a value of φ stands: on its edge, near the tail, clear of the fence in the middle */
+	const chipAt = (s: { a: Pt; b: Pt }): Pt => map([s.a[0] + 0.27 * (s.b[0] - s.a[0]), s.a[1] + 0.27 * (s.b[1] - s.a[1])]);
+	/** what each triangle hands over: from the middle of its front edge to the middle of its back edge */
+	const handed = $derived(
+		D.tris.flatMap(([front], k) => {
+			const x = T[k] * phi[front];
+			if (!x) return [];
+			const [p0, p1, p2] = M.triPts[k].map(map);
+			const A = mid(p0, p1);
+			const B = mid(p1, p2);
+			// bent a little towards the corner between the two edges, and stopping short of both
+			const C: Pt = [(A[0] + B[0]) / 2 + (p1[0] - (A[0] + B[0]) / 2) * 0.35, (A[1] + B[1]) / 2 + (p1[1] - (A[1] + B[1]) / 2) * 0.35];
+			const at = (u: number): Pt => [0, 1].map((i) => (1 - u) ** 2 * A[i] + 2 * u * (1 - u) * C[i] + u * u * B[i]) as Pt;
+			const [s, e, back] = [at(0.12), at(0.82), at(0.7)];
+			const L = Math.hypot(e[0] - back[0], e[1] - back[1]);
+			const [ux, uy] = [(e[0] - back[0]) / L, (e[1] - back[1]) / L];
+			const num = at(0.42);
+			const out = Math.hypot(num[0] - p1[0], num[1] - p1[1]);
+			return [
+				{
+					k,
+					x,
+					line: `M${s[0]} ${s[1]} Q${C[0]} ${C[1]} ${e[0]} ${e[1]}`,
+					head: `M${e[0] - ux * 7 - uy * 4.5} ${e[1] - uy * 7 + ux * 4.5} L${e[0]} ${e[1]} L${e[0] - ux * 7 + uy * 4.5} ${e[1] - uy * 7 - ux * 4.5}`,
+					// its number, on the side away from the corner
+					num: [num[0] + ((num[0] - p1[0]) / out) * 11, num[1] + ((num[1] - p1[1]) / out) * 11] as Pt
+				}
+			];
+		})
+	);
 	/** an arrow at the middle of a flat edge, pointing along the chain's direction */
 	function chainArrow(a: Pt, b: Pt, c: number): string {
 		const A = map(c > 0 ? a : b);
@@ -71,7 +102,10 @@
 
 <div class="cg">
 	<div class="pic">
-		<Svg viewBox="0 0 460 400" maxHeight={420} label="The 3 by 3 torus grid with a fence and the loop produced from it by the cap product with the fundamental class; tapping vertices adds coboundaries to the cocycle.">
+		<Svg viewBox="0 0 460 400" maxHeight={420} label={t(
+				'The 3 by 3 torus grid with a fence and the loop produced from it by the cap product with the fundamental class; tapping vertices adds coboundaries to the cocycle.',
+				'شبکهٔ ۳ در ۳ چنبره با یک پرچین و طوقه‌ای که ضرب کَپ با ردهٔ بنیادی از آن می‌سازد؛ زدن روی رأس‌ها به هم‌دور هم‌مرز اضافه می‌کند.'
+			)}>
 			<GluingSquare
 				preset="torus"
 				x={X}
@@ -84,7 +118,7 @@
 					right: { label: 'b', dir: 1, marks: 2, color: 'rgba(235,229,213,0.75)' }
 				}}
 			/>
-			{#each M.triPts as tri, t (t)}
+			{#each M.triPts as tri, k (k)}
 				<polygon points={tri.map((p) => map(p).join(',')).join(' ')} class="tri" />
 			{/each}
 			<!-- the cocycle φ: edges where it is nonzero -->
@@ -119,12 +153,20 @@
 					{/each}
 				{/if}
 			{/each}
-			<!-- φ's values -->
+			<!-- each triangle hands the value on its front edge to its back edge -->
+			{#each handed as h (h.k)}
+				<path d={h.line} class="hand" />
+				<path d={h.head} class="hand" />
+				<text x={h.num[0]} y={h.num[1]} class="handval">{h.x > 0 ? '+' : ''}{fmt(h.x)}</text>
+			{/each}
+			<!-- φ's values, on the edges -->
 			{#each M.edgeSegs as segs, e (e)}
 				{#if phi[e] !== 0}
-					{@const s = segs[0]}
-					{@const m = map(mid(s.a, s.b))}
-					<text x={m[0] - 9} y={m[1] + 14} class="phival">{fmt(phi[e])}</text>
+					{#each segs as s, k (k)}
+						{@const m = chipAt(s)}
+						<rect x={m[0] - 9} y={m[1] - 8.5} width="18" height="17" rx="5" class="chip" />
+						<text x={m[0]} y={m[1]} class="phival">{fmt(phi[e])}</text>
+					{/each}
 				{/if}
 			{/each}
 			<!-- vertices: tap to add δ of an indicator function -->
@@ -139,7 +181,7 @@
 						class:on={f[v] !== 0}
 						role="button"
 						tabindex="0"
-						aria-label="vertex {v}: add the coboundary of its indicator"
+						aria-label={t('vertex: add the coboundary of the function that is 1 here', 'رأس: افزودن هم‌مرزِ تابعی که اینجا ۱ است')}
 						onclick={() => toggle(v)}
 						onkeydown={(ev) => (ev.key === 'Enter' || ev.key === ' ') && toggle(v)}
 					/>
@@ -150,7 +192,7 @@
 	<div class="side ui">
 		<Segmented
 			bind:value={which}
-			label="Which class"
+			label={t('Which class', 'کدام رده')}
 			options={[
 				{ value: 'a', label: 'α' },
 				{ value: 'b', label: 'β' },
@@ -158,21 +200,26 @@
 			]}
 		/>
 		<div class="read" aria-live="polite">
-			<div class="k">the cocycle</div>
+			<div class="k">{t('the cocycle (numbers on the edges)', 'هم‌دور (عددهای روی یال‌ها)')}</div>
 			<TeX tex={`\\varphi = ${phiTeX}`} />
-			<div class="k">its dual, a 1-chain (rose)</div>
-			<TeX tex={`D(\\varphi) = [T^2]\\frown\\varphi = \\textstyle\\sum_\\sigma \\pm\\,\\varphi(\\text{front})\\cdot\\text{back}`} />
-			<div class="k">is it a cycle?</div>
-			<div>{isCycle ? 'yes — its boundary is zero' : 'no'}</div>
-			<div class="k">its homology class</div>
+			<div class="k">{t('its dual, a 1-chain (rose)', 'دوگانش، یک زنجیر یک‌بعدی (صورتی)')}</div>
+			<TeX tex={`D(\\varphi) = [T^2]\\frown\\varphi = \\textstyle\\sum_\\sigma \\pm\\,\\varphi(\\text{${t('front', 'جلویی')}})\\cdot\\text{${t('back', 'پشتی')}}`} />
+			<div class="k">{t('is it a cycle?', 'آیا دور است؟')}</div>
+			<div>{isCycle ? t('yes: its boundary is zero', 'بله: مرزش صفر است') : t('no', 'نه')}</div>
+			<div class="k">{t('its homology class', 'ردهٔ همولوژی‌اش')}</div>
 			<TeX tex={`[D(\\varphi)] = ${classTeX} \\in H_1(T^2)`} />
 		</div>
 		<div class="btns">
-			<Button onclick={() => (f = f.map(() => 0))} variant="subtle" disabled={!touched}>Remove the coboundaries</Button>
+			<Button onclick={() => (f = f.map(() => 0))} variant="subtle" disabled={!touched}>{t('Remove the coboundaries', 'برداشتن هم‌مرزها')}</Button>
 		</div>
 		<p class="lg">
-			Tap vertices to add \(\delta f\), where \(f\) is \(1\) on the tapped vertices. The rose cycle changes, yet its
-			class does not: duality is well defined on classes.
+			{#if isFa()}
+				روی رأس‌ها بزنید تا \(\delta f\) اضافه شود؛ \(f\) روی رأس‌هایی که زده‌اید \(1\) است. دور صورتی عوض می‌شود، ولی
+				رده‌اش نه: دوگانی روی رده‌ها خوش‌تعریف است.
+			{:else}
+				Tap vertices to add \(\delta f\), where \(f\) is \(1\) on the tapped vertices. The rose cycle changes, yet its
+				class does not: duality is well defined on classes.
+			{/if}
 		</p>
 	</div>
 </div>
@@ -228,17 +275,44 @@
 		stroke-linecap: round;
 		stroke-linejoin: round;
 	}
-	.mult {
+	.cg text.mult {
 		font-family: var(--font-ui);
 		font-weight: 700;
 		font-size: 13px;
 		fill: var(--rose);
 	}
-	.phival {
+	.hand {
+		fill: none;
+		stroke: var(--rose);
+		stroke-width: 1.6;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.cg text.handval {
 		font-family: var(--font-ui);
-		font-size: 11px;
-		fill: var(--gold-pale);
+		font-size: 13.5px;
+		font-weight: 650;
+		fill: var(--rose);
 		text-anchor: middle;
+		dominant-baseline: central;
+		stroke: #0a0f1d;
+		stroke-width: 4px;
+		stroke-linejoin: round;
+		paint-order: stroke;
+		pointer-events: none;
+	}
+	.chip {
+		fill: #0c1222;
+		stroke: rgba(242, 208, 143, 0.7);
+		stroke-width: 1.1;
+	}
+	.cg text.phival {
+		font-family: var(--font-ui);
+		font-size: 13.5px;
+		font-weight: 650;
+		fill: var(--gold-bright);
+		text-anchor: middle;
+		dominant-baseline: central;
 		pointer-events: none;
 	}
 	.vert {

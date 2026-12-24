@@ -10,11 +10,12 @@
 	import GluingSquare from '$lib/components/svg/GluingSquare.svelte';
 	import { squareModel, type FlatModel, type Pt } from '../cup-product/flat';
 	import { boxMap, type Map2 } from '../cup-product/draw';
+	import { num, t } from '$lib/i18n';
 	import { dualCells, hexPatch } from './duality';
 
 	type Sel = { kind: 'v' | 'e' | 't'; i: number } | null;
 	let mode = $state<'patch' | 'torus'>('patch');
-	let t = $state(0.3);
+	let fade = $state(0.3); // 0: the triangulation in front, 1: its dual
 	let svgEl = $state<SVGSVGElement>();
 
 	const VB = { w: 520, h: 440 };
@@ -57,7 +58,7 @@
 			const u = Math.max(0, Math.min(1, ((q[0] - a[0]) * vx + (q[1] - a[1]) * vy) / L));
 			return Math.hypot(q[0] - a[0] - u * vx, q[1] - a[1] - u * vy);
 		};
-		const primal = t < 0.5;
+		const primal = fade < 0.5;
 		let best: Sel = null;
 		let bd = 13;
 		if (primal) {
@@ -108,33 +109,42 @@
 	}
 
 	const describe = $derived.by(() => {
-		if (!sel) return { tex: '', text: '' };
-		if (sel.kind === 'v')
+		if (!sel) return { a: '', b: '', text: '' };
+		if (sel.kind === 'v') {
+			const sides = C.dualFace[sel.i].length;
 			return {
-				tex: '\\text{vertex (0-cell)}\\ \\longleftrightarrow\\ \\text{dual face (2-cell)}',
+				a: t('vertex (0-cell)', 'رأس (سلول صفربعدی)'),
+				b: t('dual face (2-cell)', 'وجه دوگان (سلول دوبعدی)'),
 				text: isFull(sel.i)
-					? `The dual face around this vertex is a ${C.dualFace[sel.i].length}-sided region: one side for each edge at the vertex, one corner for each triangle.`
-					: 'This vertex lies on the edge of the patch, so its dual face is cut off by the border.'
+					? t(
+							`The dual face around this vertex is a ${sides}-sided region: one side for each edge at the vertex, one corner for each triangle.`,
+							`وجه دوگانِ دور این رأس ناحیه‌ای ${num(sides)}ضلعی است: برای هر یالِ این رأس یک ضلع دارد و برای هر مثلثِ آن یک گوشه.`
+						)
+					: t('This vertex lies on the rim of the patch, so its dual face is cut off there.', 'این رأس روی لبهٔ تکه است، پس وجه دوگانش همان‌جا بریده می‌شود.')
 			};
+		}
 		if (sel.kind === 'e')
 			return {
-				tex: '\\text{edge (1-cell)}\\ \\longleftrightarrow\\ \\text{dual edge (1-cell)}',
+				a: t('edge (1-cell)', 'یال (سلول یک‌بعدی)'),
+				b: t('dual edge (1-cell)', 'یال دوگان (سلول یک‌بعدی)'),
 				text: edgeFull(sel.i)
-					? 'The dual edge joins the centres of the two triangles on either side and crosses the edge once, at its midpoint.'
-					: 'A border edge has only one triangle beside it, so its dual edge stops at the border.'
+					? t(
+							'The dual edge joins the centres of the two triangles on either side and crosses the edge once, at its midpoint.',
+							'یال دوگان مرکز دو مثلثِ دو سوی این یال را به هم وصل می‌کند و یک بار، در وسط یال، از آن می‌گذرد.'
+						)
+					: t('An edge on the rim has only one triangle beside it, so its dual edge stops there.', 'کنار یالی که روی لبه است فقط یک مثلث هست، پس یال دوگانش همان‌جا تمام می‌شود.')
 			};
 		return {
-			tex: '\\text{triangle (2-cell)}\\ \\longleftrightarrow\\ \\text{dual vertex (0-cell)}',
-			text: 'The dual vertex is the centre of the triangle. Its three dual edges cross the three sides of the triangle.'
+			a: t('triangle (2-cell)', 'مثلث (سلول دوبعدی)'),
+			b: t('dual vertex (0-cell)', 'رأس دوگان (سلول صفربعدی)'),
+			text: t(
+				'The dual vertex is the centre of the triangle. Its three dual edges cross the three sides of the triangle.',
+				'رأس دوگان مرکز مثلث است. سه یالِ دوگانِ آن از سه ضلع مثلث می‌گذرند.'
+			)
 		};
 	});
-	const counts = $derived(
-		mode === 'torus'
-			? `V=${D.nV},\\ E=${D.edges.length},\\ F=${D.tris.length} \\quad\\longleftrightarrow\\quad F^*=${D.nV},\\ E^*=${D.edges.length},\\ V^*=${D.tris.length}`
-			: `\\text{7 interior vertices} \\longleftrightarrow \\text{7 complete hexagons}`
-	);
-	const primalOp = $derived(1 - 0.78 * t);
-	const dualOp = $derived(0.18 + 0.82 * t);
+	const primalOp = $derived(1 - 0.78 * fade);
+	const dualOp = $derived(0.18 + 0.82 * fade);
 	const hue = (v: number) => ['rgba(164,147,255,0.16)', 'rgba(116,169,255,0.14)', 'rgba(242,141,182,0.12)'][v % 3];
 </script>
 
@@ -142,16 +152,19 @@
 	<div class="top ui">
 		<Segmented
 			bind:value={mode}
-			label="Which triangulation"
+			label={t('Which triangulation', 'کدام مثلث‌بندی')}
 			options={[
-				{ value: 'patch', label: 'A patch of the plane' },
-				{ value: 'torus', label: 'The torus (3 × 3)' }
+				{ value: 'patch', label: t('A patch of the plane', 'تکه‌ای از صفحه') },
+				{ value: 'torus', label: t('The torus (3 × 3)', 'چنبره (۳ در ۳)') }
 			]}
 		/>
 	</div>
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div class="pic" onpointermove={(e) => e.pointerType === 'mouse' && locate(e)} onpointerdown={locate}>
-		<Svg bind:svg={svgEl} viewBox="0 0 {VB.w} {VB.h}" maxHeight={460} label="A triangulated surface drawn together with its dual cell decomposition. Pointing at a vertex, edge or triangle highlights the dual face, dual edge or dual vertex that corresponds to it.">
+		<Svg bind:svg={svgEl} viewBox="0 0 {VB.w} {VB.h}" maxHeight={460} label={t(
+				'A triangulated surface drawn together with its dual cell decomposition. Pointing at a vertex, edge or triangle highlights the dual face, dual edge or dual vertex that corresponds to it.',
+				'رویه‌ای مثلث‌بندی‌شده همراه با تجزیهٔ آن به سلول‌های دوگان. با اشاره به هر رأس، یال یا مثلث، وجه، یال یا رأس دوگانِ متناظرش روشن می‌شود.'
+			)}>
 			{#if mode === 'torus'}
 				<GluingSquare preset="torus" x={90} y={40} size={340} fill={false} />
 			{/if}
@@ -204,12 +217,18 @@
 		</Svg>
 	</div>
 	<div class="ctl ui">
-		<Timeline bind:value={t} from="original" to="dual" duration={2.4} label="Fading from the triangulation to its dual" />
+		<Timeline bind:value={fade} from={t('original', 'اصلی')} to={t('dual', 'دوگان')} duration={2.4} label={t('Fading from the triangulation to its dual', 'گذر از مثلث‌بندی به دوگانش')} />
 	</div>
 	<div class="read ui" aria-live="polite">
-		<div class="pair"><TeX tex={describe.tex} /></div>
+		<div class="pair"><span class="own">{describe.a}</span> <span aria-hidden="true">⟷</span> <span class="its">{describe.b}</span></div>
 		<p>{describe.text}</p>
-		<div class="counts"><TeX tex={counts} /></div>
+		<div class="counts">
+			{#if mode === 'torus'}
+				<TeX tex={`V=${D.nV},\\ E=${D.edges.length},\\ F=${D.tris.length} \\quad\\longleftrightarrow\\quad F^*=${D.nV},\\ E^*=${D.edges.length},\\ V^*=${D.tris.length}`} />
+			{:else}
+				{t('7 vertices inside the patch ⟷ 7 complete hexagons', '۷ رأس درون تکه ⟷ ۷ شش‌ضلعیِ کامل')}
+			{/if}
+		</div>
 	</div>
 </div>
 
@@ -299,6 +318,12 @@
 		font-size: 0.92rem;
 		color: var(--ink-dim);
 		line-height: 1.5;
+	}
+	.own {
+		color: var(--gold-bright);
+	}
+	.its {
+		color: var(--teal);
 	}
 	.counts {
 		font-size: 0.9rem;

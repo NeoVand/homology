@@ -10,11 +10,13 @@
 	import { glassMesh, glowPoint, glowTube, disposeTree } from '$lib/three/materials';
 	import { surfaceGeometry, SurfaceCurve } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
+	import { isolateMath, num, t as say } from '$lib/i18n';
 	import { bandMesh, crossingPatch, fovFitter, liftPoint, nearestParam, orientedTorus, type UV } from '../cup-product/bands3d';
 	import { arcCrossings, samplePath, wrapToSquare } from '../cup-product/flat';
 
 	type Cls = '1,0' | '0,1' | '1,1' | '1,-1' | '2,1';
 	let view = $state<'loop' | 'fence'>('loop');
+	// classes as pairs (p, q), for p a + q b: a runs round the tube, b round the hole
 	let cls = $state<Cls>('0,1');
 	let tst = $state<Cls>('1,0');
 	// a point of the square that γ passes through
@@ -46,16 +48,17 @@
 		return { C, G, crossings, det: r * q - s * p, p, q, r, s };
 	});
 	const signedSum = $derived(sim.crossings.reduce((a, c) => a + c.sign, 0));
-	const readTeX = $derived.by(() => {
+	/** k₁ x + k₂ y as TeX */
+	function combo(k1: number, x: string, k2: number, y: string): string {
+		const term = (k: number, z: string) => (k === 0 ? '' : `${k < 0 ? '-' : '+'}${Math.abs(k) === 1 ? '' : Math.abs(k)}${z}`);
+		return `${term(k1, x)}${term(k2, y)}`.replace(/^\+/, '') || '0';
+	}
+	const loopTeX = $derived(`[C] = ${combo(sim.p, 'a', sim.q, 'b')} \\in H_1(T^2)`);
+	const fenceTeX = $derived(`\\mathrm{PD}[C] = ${combo(sim.q, '\\alpha', -sim.p, '\\beta')} \\in H^1(T^2)`);
+	const countTeX = $derived.by(() => {
 		const terms = sim.crossings.map((c) => (c.sign > 0 ? '(+1)' : '(-1)'));
-		const sum = signedSum;
-		const lhs = view === 'fence' ? `\\langle \\mathrm{PD}[C],\\gamma\\rangle` : `\\gamma\\cdot C`;
-		const mid = terms.length > 1 ? `${terms.join('+')} = ` : '';
-		return `${lhs} = ${mid}${sum > 0 ? '+' : ''}${sum}`;
+		return `\\ip{\\mathrm{PD}[C]}{\\gamma} = ${terms.length > 1 ? `${terms.join('+')} = ` : ''}${signedSum}`;
 	});
-	const detTeX = $derived(
-		`\\det\\begin{pmatrix} ${sim.r} & ${sim.s} \\\\ ${sim.p} & ${sim.q}\\end{pmatrix} = ${sim.r}\\cdot ${sim.q} - ${sim.s}\\cdot ${sim.p} = ${sim.det}`
-	);
 
 	let api: { rebuild(): void } | null = null;
 
@@ -86,7 +89,9 @@
 					movers.push({ obj: bead, c: s.C, phase: k / 4 });
 				}
 			} else {
-				dyn.add(bandMesh(f, s.C, 0.1, 'teal', { anim, segments: 420 }));
+				// the fence runs along the same curve, which stays visible in the middle of the band
+				dyn.add(bandMesh(f, s.C, 0.13, 'gold', { anim, segments: 420 }));
+				dyn.add(glowTube(new SurfaceCurve(f, s.C, 0.016), { color: 'gold', closed: true, radius: 0.011, segments: 400, halo: false }));
 			}
 			dyn.add(glowTube(new SurfaceCurve(f, s.G, 0.02), { color: 'violet', closed: true, radius: 0.022, segments: 400 }));
 			for (let k = 0; k < 3; k++) {
@@ -106,7 +111,7 @@
 			for (const c of s.crossings) {
 				const tC = nearestParam(s.C, c.p);
 				const tG = nearestParam(s.G, c.p);
-				const patch = crossingPatch(f, s.C, tC, s.G, tG, view === 'fence' ? 0.1 : 0.05);
+				const patch = crossingPatch(f, s.C, tC, s.G, tG, view === 'fence' ? 0.13 : 0.05);
 				if (view === 'fence') dyn.add(patch.mesh);
 				dyn.add(glowPoint(patch.center.clone().addScaledVector(patch.normal, 0.012), { color: 'rose', size: 0.04, halo: 8 }));
 				const at = patch.center.clone().addScaledVector(patch.normal, 0.27);
@@ -114,9 +119,9 @@
 				taken.push(ctx.project(at));
 			}
 			const lc = spot('C', s.C, ink, taken);
-			labels.push(ctx.label(lc.P, tex('C'), { className: view === 'loop' ? 'gold' : 'teal', normal: lc.N }));
+			labels.push(ctx.label(lc.P, tex('C'), { className: 'gold name3d', normal: lc.N }));
 			const lg = spot('γ', s.G, ink, taken);
-			labels.push(ctx.label(lg.P, tex('\\gamma'), { className: 'violet', normal: lg.N }));
+			labels.push(ctx.label(lg.P, tex('\\gamma'), { className: 'violet name3d', normal: lg.N }));
 			placeMovers(0);
 			ctx.invalidate();
 		}
@@ -249,11 +254,11 @@
 	const offset = $derived(Math.round(frac(sim.r * base[1] - sim.s * base[0]) * 100));
 
 	const opts = [
-		{ value: '1,0' as Cls, label: '(1,0)' },
-		{ value: '0,1' as Cls, label: '(0,1)' },
-		{ value: '1,1' as Cls, label: '(1,1)' },
-		{ value: '1,-1' as Cls, label: '(1,−1)' },
-		{ value: '2,1' as Cls, label: '(2,1)' }
+		{ value: '1,0' as Cls, label: 'a' },
+		{ value: '0,1' as Cls, label: 'b' },
+		{ value: '1,1' as Cls, label: 'a + b' },
+		{ value: '1,-1' as Cls, label: 'a − b' },
+		{ value: '2,1' as Cls, label: '2a + b' }
 	];
 </script>
 
@@ -264,41 +269,51 @@
 			height={440}
 			animate
 			camera={{ position: [0.2, 3.4, 5.4], fov: 38 }}
-			label="A glassy torus carrying a curve C, drawn either as a gold loop with beads gliding along it, or as a teal fence band with chevrons, together with a violet test loop gamma that can be dragged across the surface. Their crossings glow rose with signs."
+			label={say(
+				'A glassy torus carrying a gold curve C, drawn either as a loop with beads gliding along it, or as a fence band with chevrons, together with a violet test loop gamma that can be dragged across the surface. Their crossings glow rose with signs.',
+				'چنبره‌ای شیشه‌ای با یک خم طلایی، C، که یا به شکل طوقه‌ای با مهره‌های لغزان کشیده شده یا به شکل پرچینی با پیکانک، همراه با طوقهٔ آزمونِ بنفش، گاما، که می‌شود آن را روی رویه کشید. تقاطع‌هایشان صورتی و با علامت می‌درخشند.'
+			)}
 		/>
 		<!-- the keyboard way to move γ: focus the picture and use the arrow keys -->
 		<div
 			class="keys"
 			role="slider"
 			tabindex="0"
-			aria-label="Test loop γ: arrow keys slide it sideways across the torus"
+			aria-label={say('Test loop γ: arrow keys slide it sideways across the torus', isolateMath('طوقهٔ آزمون γ: با کلیدهای جهت‌دار روی چنبره به پهلو می‌لغزد'))}
 			aria-valuemin={0}
 			aria-valuemax={99}
 			aria-valuenow={offset}
-			aria-valuetext="γ crosses C {sim.crossings.length} {sim.crossings.length === 1 ? 'time' : 'times'}, signed count {signedSum}"
+			aria-valuetext={say(
+				`γ crosses C ${sim.crossings.length} ${sim.crossings.length === 1 ? 'time' : 'times'}, signed count ${signedSum}`,
+				isolateMath(`γ ${num(sim.crossings.length)} بار از C می‌گذرد؛ شمارش با علامت: `) + num(signedSum)
+			)}
 			onkeydown={key}
 		></div>
 	</div>
 	<div class="read ui" aria-live="polite">
-		<div class="row"><span class="k">signed crossings</span><TeX tex={readTeX} /></div>
-		<div class="row"><span class="k">intersection number</span><TeX tex={detTeX} /></div>
+		<div class="row" class:dim={view !== 'loop'}><span class="k">{say('as a loop', 'به چشم طوقه')}</span><TeX tex={loopTeX} /></div>
+		<div class="row" class:dim={view !== 'fence'}><span class="k">{say('as a fence', 'به چشم پرچین')}</span><TeX tex={fenceTeX} /></div>
+		<div class="row"><span class="k">{say('signed crossings', 'تقاطع‌ها با علامت')}</span><TeX tex={countTeX} /></div>
 	</div>
 	<div class="ctl ui">
-		<Segmented
-			bind:value={view}
-			label="See C as"
-			options={[
-				{ value: 'loop', label: 'C as a loop (homology)' },
-				{ value: 'fence', label: 'C as a fence (cohomology)' }
-			]}
-		/>
 		<div class="pick">
-			<span class="lbl">class of C</span>
-			<Segmented bind:value={cls} label="Class of C" options={opts} />
+			<span class="lbl">{say('See C as', isolateMath('C را ببینید'))}</span>
+			<Segmented
+				bind:value={view}
+				label={say('See C as', isolateMath('C را ببینید'))}
+				options={[
+					{ value: 'loop', label: say('a loop (homology)', 'به چشم طوقه (همولوژی)') },
+					{ value: 'fence', label: say('a fence (cohomology)', 'به چشم پرچین (کوهمولوژی)') }
+				]}
+			/>
 		</div>
 		<div class="pick">
-			<span class="lbl">class of γ</span>
-			<Segmented bind:value={tst} label="Class of the test loop" options={opts} />
+			<span class="lbl">{say('class of C', isolateMath('ردهٔ C'))}</span>
+			<Segmented bind:value={cls} label={say('Class of C', isolateMath('ردهٔ C'))} options={opts} />
+		</div>
+		<div class="pick">
+			<span class="lbl">{say('class of γ', isolateMath('ردهٔ γ'))}</span>
+			<Segmented bind:value={tst} label={say('Class of the test loop', 'ردهٔ طوقهٔ آزمون')} options={opts} />
 		</div>
 	</div>
 </div>
@@ -313,6 +328,13 @@
 		background: rgba(20, 8, 16, 0.72);
 		border: 1px solid rgba(242, 141, 182, 0.55);
 		text-shadow: none;
+	}
+	.lf :global(.lbl3d.name3d) {
+		font-size: 1.3rem;
+		text-shadow:
+			0 0 4px #060912,
+			0 0 9px #060912,
+			0 0 16px #060912;
 	}
 	.stage {
 		position: relative;
@@ -341,8 +363,11 @@
 		align-items: baseline;
 		gap: 0.2rem 0.9rem;
 	}
+	.dim {
+		opacity: 0.55;
+	}
 	.k {
-		min-width: 11rem;
+		min-width: 9rem;
 		font-size: 0.66rem;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;

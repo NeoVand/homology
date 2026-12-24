@@ -65,6 +65,19 @@ export function loopAround(K: Curve3, t0: number, kind: 'meridian' | 'double' | 
 	};
 }
 
+/**
+ * An upright circle inside the unknot, near its point K(t0): it goes down through
+ * the disk and comes up through it again, so it links nothing.
+ */
+export function throughDisk(t0: number): Curve3 {
+	const [x, , z] = unknot(t0);
+	return (s) => {
+		const a = TAU * s;
+		const k = 0.5 + 0.24 * Math.cos(a);
+		return [k * x, 0.05 + 0.33 * Math.sin(a), k * z];
+	};
+}
+
 export function sample(K: Curve3, n: number): V3[] {
 	return Array.from({ length: n }, (_, i) => K(i / n));
 }

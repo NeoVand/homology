@@ -1,13 +1,15 @@
 <script lang="ts">
 	// Betti numbers of closed manifolds read the same backwards. Pick a space,
-	// reflect its bar chart in the mirror, and compare.
+	// reflect its bar chart in the mirror, and compare. Under the axis every
+	// degree k is tied to its partner n − k.
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { renderMathInText } from '$lib/katex/render';
-	import { bettiCatalogue, euler, isPalindrome } from './duality';
+	import { isFa, isolateMath, t } from '$lib/i18n';
+	import { bettiCatalogue, euler, isPalindrome, type BettiEntry } from './duality';
 
 	let id = $state('t2');
 	let coeff = $state<'Q' | 'Z2'>('Q');
@@ -17,37 +19,62 @@
 	const pal = $derived(isPalindrome(b));
 	const n = $derived(E.n);
 
-	$effect(() => {
-		void id;
+	function pick(e: BettiEntry) {
+		id = e.id;
 		flipped = false;
-		if (!bettiCatalogue.find((e) => e.id === id)!.b2) coeff = 'Q';
-	});
+		if (!e.b2) coeff = 'Q';
+	}
+	const manifolds = bettiCatalogue.filter((e) => e.closed);
+	const others = bettiCatalogue.filter((e) => !e.closed);
 
 	// a narrower drawing in a narrow figure, so that labels stay legible on a phone
 	let cw = $state(640);
 	const W = $derived(cw < 520 ? 380 : 600);
-	const H = 300;
-	const base = 236;
-	const unit = $derived(Math.min(48, 168 / Math.max(1, ...b)));
-	const slot = $derived(Math.min(96, (W - 120) / (n + 1)));
+	const H = 318;
+	const base = 206;
+	const unit = $derived(Math.min(46, 138 / Math.max(1, ...b)));
+	const slot = $derived(Math.min(96, (W - 60) / (n + 1)));
 	const x0 = $derived(W / 2 - (slot * (n + 1)) / 2);
 	const cx = (k: number) => x0 + slot * (k + 0.5);
 	const mirrorX = $derived(W / 2);
+
+	// the ties between partners: nested brackets, the outermost pair lowest
+	const tieTop = base + 38;
+	const ties = $derived(
+		Array.from({ length: Math.floor((n + 1) / 2) }, (_, k) => {
+			const y = tieTop + (n % 2 ? 14 : 32) + 26 * (Math.floor((n - 1) / 2) - k);
+			const [a, z] = [cx(k), cx(n - k)];
+			return { k, y, d: `M${a} ${tieTop} V${y - 9} Q${a} ${y} ${a + 9} ${y} H${z - 9} Q${z} ${y} ${z} ${y - 9} V${tieTop}`, ok: b[k] === b[n - k] };
+		})
+	);
 	const chiTeX = $derived(
 		`\\chi = ${b.map((x, k) => (k === 0 ? `${x}` : `${k % 2 ? '-' : '+'} ${x}`)).join(' ')} = ${euler(b)}`
 	);
 	const seqTeX = $derived(`(${b.map((x, k) => `b_${k}`).join(',\\,')}) = (${b.join(',\\,')})`);
 </script>
 
+{#snippet chip(e: BettiEntry)}
+	<button class="chip" class:on={e.id === id} class:off={!e.closed} role="radio" aria-checked={e.id === id} aria-label={e.name()} title={e.name()} onclick={() => pick(e)}>
+		<TeX tex={e.tex} />
+	</button>
+{/snippet}
+
 <div class="bm" bind:clientWidth={cw}>
-	<div class="chips ui" role="radiogroup" aria-label="Choose a space">
-		{#each bettiCatalogue as e (e.id)}
-			<button class="chip" class:on={e.id === id} class:off={!e.closed} role="radio" aria-checked={e.id === id} onclick={() => (id = e.id)}>
-				<TeX tex={e.tex} />
-			</button>
-		{/each}
+	<div class="chips ui" role="radiogroup" aria-label={t('Choose a space', 'انتخاب فضا')}>
+		{#each manifolds as e (e.id)}{@render chip(e)}{/each}
+		<span class="others">
+			<span class="cap">{t('not closed manifolds:', 'خمینهٔ بسته نیستند:')}</span>
+			{#each others as e (e.id)}{@render chip(e)}{/each}
+		</span>
 	</div>
-	<Svg viewBox="0 0 {W} {H}" maxHeight={320} label="A bar chart of the Betti numbers of the chosen space, with a mirror line in the middle. Reflecting the chart shows whether the sequence reads the same backwards.">
+	<Svg
+		viewBox="0 0 {W} {H}"
+		maxHeight={330}
+		label={t(
+			'A bar chart of the Betti numbers of the chosen space, with a mirror line in the middle and a bracket joining each degree to its partner. Reflecting the chart shows whether the sequence reads the same backwards.',
+			'نمودار میله‌ایِ عددهای بتیِ فضای انتخاب‌شده، با خط آینه در وسط و قلابی که هر درجه را به جفتش وصل می‌کند. بازتابِ نمودار نشان می‌دهد که دنباله از دو سو یکی خوانده می‌شود یا نه.'
+		)}
+	>
 		<defs>
 			<linearGradient id="bm-bar" x1="0" y1="0" x2="0" y2="1">
 				<stop offset="0" stop-color="#fff1d0" />
@@ -59,15 +86,14 @@
 				<feMerge><feMergeNode in="g" /><feMergeNode in="SourceGraphic" /></feMerge>
 			</filter>
 		</defs>
-		<line x1="40" y1={base} x2={W - 40} y2={base} class="axis" />
+		<line x1="30" y1={base} x2={W - 30} y2={base} class="axis" />
 		<!-- the mirror -->
-		<line x1={mirrorX} y1="22" x2={mirrorX} y2={base + 6} class="mirror" />
-		<text x={mirrorX} y="16" class="t-ui mlabel" style:font-size={cw < 520 ? '14px' : null}>mirror  k ↔ {n} − k</text>
+		<line x1={mirrorX} y1="30" x2={mirrorX} y2={base} class="mirror" />
+		<text x={mirrorX + (isFa() ? 5 : -5)} y="17" class="t-ui mlabel" class:fa={isFa()} class:small={cw < 520}>{t('mirror', 'آینه')}</text>
+		<SvgTeX x={mirrorX + (isFa() ? -5 : 5)} y={13} tex={`k \\leftrightarrow ${n}-k`} size={15} w={110} h={22} color="var(--violet)" anchor={isFa() ? 'end' : 'start'} />
 		<g class="bars" class:flipped style="transform-origin: {mirrorX}px 0px">
 			{#each b as x, k (k)}
-				{@const h = x * unit}
-				<rect x={cx(k) - slot * 0.3} y={base - h} width={slot * 0.6} height={Math.max(h, 0.001)} rx="5" fill="url(#bm-bar)" filter="url(#bm-glow)" opacity={x ? 1 : 0} />
-				<text x={cx(k)} y={base - h - 8} class="val">{x}</text>
+				<rect x={cx(k) - slot * 0.3} y={base - x * unit} width={slot * 0.6} height={Math.max(x * unit, 0.001)} rx="5" fill="url(#bm-bar)" filter="url(#bm-glow)" opacity={x ? 1 : 0} />
 			{/each}
 		</g>
 		<!-- the reflection, as outlines -->
@@ -84,28 +110,46 @@
 				opacity={xr || xr !== b[k] ? 1 : 0}
 			/>
 		{/each}
+		<!-- the values, above whatever bar now stands there -->
+		{#key `${id}${coeff}${flipped}`}
+			<g class="vals" class:late={flipped}>
+				{#each b as _, k (k)}
+					{@const v = flipped ? b[n - k] : b[k]}
+					<text x={cx(k)} y={base - v * unit - 11} class="val">{v}</text>
+				{/each}
+			</g>
+		{/key}
 		{#each b as _, k (k)}
-			<SvgTeX x={cx(k)} y={base + 22} tex={`b_{${k}}`} size={cw < 520 ? 18 : 16} w={50} h={26} color="var(--ink-dim)" />
+			<SvgTeX x={cx(k)} y={base + 21} tex={`b_{${k}}`} size={18} w={50} h={26} color="var(--ink-dim)" />
 		{/each}
+		<!-- who is matched with whom -->
+		{#each ties as tie (tie.k)}
+			<path d={tie.d} class="tie" class:bad={!tie.ok} />
+			<circle cx={mirrorX} cy={tie.y} r="10" class="seal" class:bad={!tie.ok} />
+			<path d="M{mirrorX - 5} {tie.y - 2.6} h10 M{mirrorX - 5} {tie.y + 2.6} h10{tie.ok ? '' : ` M${mirrorX - 3.5} ${tie.y + 7} L${mirrorX + 3.5} ${tie.y - 7}`}" class="eq" class:bad={!tie.ok} />
+		{/each}
+		{#if n % 2 === 0}
+			<path d="M{mirrorX - 7} {tieTop - 4} C{mirrorX - 15} {tieTop + 15} {mirrorX + 15} {tieTop + 15} {mirrorX + 7} {tieTop - 4}" class="tie" />
+		{/if}
 	</Svg>
 	<div class="ctl ui">
-		<Button onclick={() => (flipped = !flipped)} variant="ghost">{flipped ? 'Reflect back' : 'Reflect in the mirror'}</Button>
+		<Button onclick={() => (flipped = !flipped)} variant="ghost">{flipped ? t('Reflect back', 'برگرداندن') : t('Reflect in the mirror', 'بازتاب در آینه')}</Button>
 		{#if E.b2}
 			<Segmented
 				bind:value={coeff}
-				label="Coefficients"
+				label={t('Coefficients', 'ضرایب')}
 				options={[
-					{ value: 'Q', label: 'over ℚ' },
-					{ value: 'Z2', label: 'over ℤ/2' }
+					{ value: 'Q', label: t('over ℚ', isolateMath('روی ℚ')) },
+					{ value: 'Z2', label: t('over ℤ/2', isolateMath('روی ℤ/2')) }
 				]}
 			/>
 		{/if}
-		<span class="verdict" class:yes={pal} class:no={!pal}>{pal ? 'reads the same backwards' : 'not a palindrome'}</span>
+		<span class="verdict" class:yes={pal} class:no={!pal}>{pal ? t('reads the same backwards', 'از هر دو سو یکی خوانده می‌شود') : t('not a palindrome', 'از دو سو یکی خوانده نمی‌شود')}</span>
 	</div>
 	<div class="read ui" aria-live="polite">
-		<div class="row"><TeX tex={`${E.tex}:\\quad ${seqTeX}`} /></div>
+		<div class="row"><strong>{E.name()}</strong> <TeX tex={`${E.tex}:\\quad ${seqTeX}`} /></div>
 		<div class="row"><TeX tex={chiTeX} /></div>
-		<p>{@html renderMathInText(E.note)}</p>
+		<p>{@html renderMathInText(E.note())}</p>
 	</div>
 </div>
 
@@ -117,8 +161,21 @@
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
+		align-items: center;
 		gap: 0.35rem;
-		margin-bottom: 0.4rem;
+		margin-bottom: 0.5rem;
+	}
+	.others {
+		display: inline-flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		gap: 0.35rem;
+		margin-inline-start: 0.6rem;
+	}
+	.cap {
+		font-size: 0.72rem;
+		color: var(--ink-dim);
 	}
 	.chip {
 		min-height: 2.1rem;
@@ -152,10 +209,16 @@
 		stroke-width: 1.5;
 		stroke-dasharray: 5 5;
 	}
-	.mlabel {
-		text-anchor: middle;
-		font-size: 12px;
+	.bm text.mlabel {
+		text-anchor: end;
+		font-size: 13px;
 		fill: var(--violet);
+	}
+	.bm text.mlabel.fa {
+		text-anchor: start;
+	}
+	.bm text.mlabel.small {
+		font-size: 15px;
 	}
 	.bars {
 		transition: transform 0.85s var(--ease);
@@ -163,15 +226,27 @@
 	.bars.flipped {
 		transform: scaleX(-1);
 	}
-	.bars.flipped .val {
-		display: none;
+	.vals {
+		animation: come 0.3s both;
 	}
-	.val {
+	.vals.late {
+		animation-delay: 0.6s;
+	}
+	@keyframes come {
+		from {
+			opacity: 0;
+		}
+	}
+	.bm text.val {
 		text-anchor: middle;
 		font-family: var(--font-ui);
 		font-weight: 650;
-		font-size: 15px;
+		font-size: 16px;
 		fill: var(--gold-bright);
+		stroke: #0a0f1d;
+		stroke-width: 7px;
+		stroke-linejoin: round;
+		paint-order: stroke;
 	}
 	.ghost {
 		fill: none;
@@ -182,6 +257,31 @@
 	.ghost.bad {
 		stroke: var(--rose);
 		stroke-width: 2.4;
+	}
+	.tie {
+		fill: none;
+		stroke: var(--green);
+		stroke-width: 1.5;
+		opacity: 0.7;
+	}
+	.tie.bad {
+		stroke: var(--rose);
+	}
+	.seal {
+		fill: #0a0f1d;
+		stroke: var(--green);
+		stroke-width: 1.4;
+	}
+	.seal.bad {
+		stroke: var(--rose);
+	}
+	.eq {
+		stroke: var(--green);
+		stroke-width: 1.8;
+		stroke-linecap: round;
+	}
+	.eq.bad {
+		stroke: var(--rose);
 	}
 	.ctl {
 		display: flex;
@@ -213,6 +313,10 @@
 		color: var(--ink-dim);
 		font-size: 0.92rem;
 		line-height: 1.5;
+	}
+	.read strong {
+		font-weight: 600;
+		margin-inline-end: 0.6rem;
 	}
 	.row {
 		overflow-x: auto;
