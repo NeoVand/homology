@@ -4,7 +4,8 @@
 	// exactly once, so the quotient is "a copy of a line": ℝ²/W ≅ ℝ.
 	// Colours: W plays the part of a kernel (V/ker A ≅ im A comes next), so it is
 	// gold, and its cosets are faint gold lines (W itself is the zero coset).
-	// p is violet, q blue and their sum p + q green.
+	// p is violet, q blue and their sum p + q green. The number at each crossing
+	// point is the address of that line, and the addresses add as the lines do.
 	import { onMount } from 'svelte';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
@@ -21,7 +22,7 @@
 	// f(x, y) = x − 2y vanishes exactly on W, so it labels each parallel line
 	const f = (v: V2) => v[0] - 2 * v[1];
 
-	let p = $state<V2>([-1, 1]);
+	let p = $state<V2>([1, 2]);
 	let q = $state<V2>([3, -1]);
 	let raf = 0;
 	// on narrow plates the drawing shrinks, so its labels grow
@@ -51,9 +52,9 @@
 		cancelAnimationFrame(raf);
 		const from: V2 = [...p];
 		// slide by a multiple of (2, 1) that keeps p inside the canvas, so it stays on its line
-		const inside = (v: V2) => lim(v)[0] === v[0] && lim(v)[1] === v[1];
 		const steps = [1.5, -1.5, 1, -1, 0.5, -0.5].map((k) => add(from, mul(k, W)));
-		const to = steps.find(inside) ?? from;
+		// best is a slide that keeps the sum in sight as well
+		const to = steps.find((s) => onCanvas(s) && onCanvas(add(s, q))) ?? steps.find(onCanvas) ?? from;
 		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		const dur = reduced ? 0 : 1100;
 		const t0 = performance.now();
@@ -67,10 +68,28 @@
 		raf = requestAnimationFrame(step);
 	}
 	const xs = (c: number) => view.X(c);
+	const onCanvas = (v: V2) => lim(v)[0] === v[0] && lim(v)[1] === v[1];
+	function joinP() {
+		// a point q ≠ p on p's own line, on the canvas (a point clamped to the canvas could leave the line)
+		q = [1, -1, 1.5, -1.5, 0.5, -0.5].map((k) => add(p, mul(k, W))).find(onCanvas) ?? [...p];
+	}
+	// the label p + q: above the green line and to the right, clear of the sides of the parallelogram,
+	// unless the axis or its numbers would run through it
+	const sumOff = $derived<V2>(pq[1] > 0.05 || pq[1] < -0.95 ? [12, -20] : pq[1] > -0.25 ? [-26, -15] : [22, 16]);
+	const ticks = Array.from({ length: 13 }, (_, i) => i - 6).filter((n) => n !== 0);
+	// the numbers written on the axis; a line that repeats an earlier one is not numbered twice
+	const feet = $derived(
+		[
+			{ c: f(p), color: C.violet },
+			{ c: f(q), color: C.blue },
+			{ c: f(pq), color: C.green },
+			{ c: 0, color: C.gold }
+		].filter((a, i, all) => Math.abs(a.c) <= 6.25 && all.findIndex((b) => Math.abs(b.c - a.c) < 1e-9) === i)
+	);
 </script>
 
 <div class="qp" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 {view.w} {view.h}" maxHeight={380} bind:svg label="The plane filled with faint gold lines, all parallel to a bold gold line W through the origin. Two draggable points p and q pick out a violet and a blue line; their sum p plus q picks out a green line. Each line meets the horizontal axis exactly once.">
+	<Svg viewBox="0 0 {view.w} {view.h}" maxHeight={380} bind:svg label="The plane filled with faint gold lines, all parallel to a bold gold line W through the origin. Two draggable points p and q pick out a violet and a blue line; their sum p plus q picks out a green line. Each line meets the horizontal axis exactly once, at a point marked with its number, and the numbers of the first two lines add up to the number of the third.">
 		<!-- the family of cosets -->
 		{#each family as o (o.c)}
 			{@const s = seg(o.l)}
@@ -79,6 +98,9 @@
 		<!-- the transversal: the horizontal axis, a faithful copy of ℝ²/W -->
 		<line x1="0" y1={view.Y(0)} x2={view.w} y2={view.Y(0)} class="axis" />
 		<line x1={view.X(0)} y1="0" x2={view.X(0)} y2={view.h} class="axis faint" />
+		{#each ticks as n (n)}
+			<line x1={xs(n)} y1={view.Y(0) - 3.5} x2={xs(n)} y2={view.Y(0) + 3.5} class="axis" />
+		{/each}
 
 		<line {...lw} class="w-halo" />
 		<line {...lw} class="w" />
@@ -87,16 +109,25 @@
 		{#if lq}<line {...lq} class="c-halo blue" /><line {...lq} class="c blue" />{/if}
 		{#if lp}<line {...lp} class="c-halo violet" /><line {...lp} class="c violet" />{/if}
 
+		<!-- the parallelogram that adds p and q -->
+		<polygon class="para" points="{view.P([0, 0])} {view.P(p)} {view.P(pq)} {view.P(q)}" />
+
 		<!-- where each coset crosses the axis: its "address" in ℝ²/W -->
+		<circle cx={xs(0)} cy={view.Y(0)} r="5" class="foot gold" />
 		<circle cx={xs(f(pq))} cy={view.Y(0)} r="5" class="foot green" />
 		<circle cx={xs(f(q))} cy={view.Y(0)} r="5" class="foot blue" />
 		<circle cx={xs(f(p))} cy={view.Y(0)} r="5" class="foot violet" />
 
-		<SvgTeX x={view.X(4.6)} y={view.Y(2.75)} tex={'W'} color={C.gold} size={17 * k} w={30 * k} />
+		{#each feet as a (a.color)}
+			<SvgTeX x={xs(a.c) + 11 * k} y={view.Y(0) + 15 * k} tex={tfmt(a.c)} color={a.color} size={14 * k} w={36 * k} />
+		{/each}
 
-		<circle cx={view.X(pq[0])} cy={view.Y(pq[1])} r="5" class="pt green" />
-		<!-- just below the green line (which rises to the right), so the label does not sit on it -->
-		<SvgTeX x={view.X(pq[0]) - 18 * k} y={view.Y(pq[1]) + 28 * k} tex={'\\mathbf p+\\mathbf q'} color={C.green} size={14 * k} w={60 * k} />
+		<SvgTeX x={view.X(-5.4)} y={view.Y(-2.7) - 19 * k} tex={'W'} color={C.gold} size={17 * k} w={30 * k} />
+
+		{#if onCanvas(pq)}
+			<circle cx={view.X(pq[0])} cy={view.Y(pq[1])} r="6" class="pt green" />
+			<SvgTeX x={view.X(pq[0]) + sumOff[0] * k} y={view.Y(pq[1]) + sumOff[1] * k} tex={'\\mathbf p+\\mathbf q'} color={C.green} size={14 * k} w={60 * k} />
+		{/if}
 
 		<Handle {view} {svg} pos={q} color={C.blue} label="the point q" onmove={setQ} />
 		<Handle {view} {svg} pos={p} color={C.violet} label="the point p" onmove={setP} />
@@ -118,19 +149,23 @@
 			<TeX tex={'\\mathbf p + W = \\mathbf q + W'} />: in the quotient they are one and the same element.
 		{:else}
 			Each line parallel to <TeX tex={'W'} /> is <em>one</em> element of <TeX tex={'\\mathbb R^2/W'} />, and each crosses the
-			horizontal axis exactly once, at <TeX tex={'x - 2y'} />. Adding lines adds those crossing points, so the quotient
-			behaves exactly like the number line: <TeX tex={'\\mathbb R^2/W \\cong \\mathbb R'} />.
+			horizontal axis exactly once: the line through <TeX tex={'(x, y)'} /> crosses at the number <TeX tex={'x - 2y'} />.
+			Adding lines adds these numbers, so the quotient behaves exactly like the number line: <TeX tex={'\\mathbb R^2/W \\cong \\mathbb R'} />.
 		{/if}
 	</p>
 </div>
 <Controls>
 	<Button variant="subtle" onclick={slide}>Slide p along its line</Button>
-	<Button variant="subtle" onclick={() => (q = snap2(lim(add(p, [2, 1])), 0.5))}>Put q on p’s line</Button>
+	<Button variant="subtle" onclick={joinP}>Put q on p’s line</Button>
 </Controls>
 
 <style>
 	.qp {
 		padding: 0.9rem 1rem 0.2rem;
+	}
+	/* a sum far away must not draw outside the plate */
+	.qp :global(svg) {
+		overflow: hidden;
 	}
 	/* the cosets of W: faint copies of W's gold */
 	.fam {
@@ -173,6 +208,12 @@
 	.c-halo.green {
 		stroke: var(--green);
 	}
+	.para {
+		fill: rgba(132, 217, 162, 0.06);
+		stroke: rgba(235, 229, 213, 0.38);
+		stroke-width: 1.2;
+		stroke-dasharray: 4 4;
+	}
 	.foot {
 		stroke: #0b1122;
 		stroke-width: 1.5;
@@ -183,6 +224,9 @@
 	}
 	.foot.blue {
 		fill: var(--blue);
+	}
+	.foot.gold {
+		fill: var(--gold-bright);
 	}
 	.foot.green,
 	.pt.green {
