@@ -5,19 +5,22 @@
 	import Barcode, { type BarDatum } from './Barcode.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
 	import { renderMathInText } from '$lib/katex/render';
+	import { isolateMath, t } from '$lib/i18n';
 	import { flipbook, pentagon } from './flipbook';
 	import type { Box } from './draw';
 
-	const { simplices, reduction, steps, stop } = flipbook(pentagon);
+	const { simplices, reduction, stop } = flipbook(pentagon);
+	const steps = $derived(flipbook(pentagon).steps);
 	const box: Box = { x0: -1.75, x1: 1.85, y0: -1.55, y1: 1.45 };
 	const XMAX = 1;
-	const bars: BarDatum[] = reduction.pairs
-		.filter((p) => p.death - p.birth > 1e-12)
-		.map((p, i) => ({ id: i, dim: p.dim, birth: p.birth, death: p.death }))
-		.sort((a, b) => a.dim - b.dim || b.death - a.death);
+	const drawn = reduction.pairs.filter((p) => p.death - p.birth > 1e-12).sort((a, b) => a.dim - b.dim || b.death - a.death);
 
 	let step = $state(0);
 	const cur = $derived(steps[step]);
+	// several simplices share the last radius: a bar stays alive until the very step that kills it
+	const bars: BarDatum[] = $derived(
+		drawn.map((p, i) => ({ id: i, dim: p.dim, birth: p.birth, death: p.deathIdx >= 0 && p.deathIdx <= cur.upto ? p.death : Infinity }))
+	);
 	const present = $derived(simplices.slice(0, cur.upto + 1));
 	const edges = $derived(
 		present.filter((s, k) => s.verts.length === 2 && k !== cur.added).map((s) => [s.verts[0], s.verts[1]] as [number, number])
@@ -28,14 +31,14 @@
 	const hiTris = $derived(addedS && addedS.verts.length === 3 ? [addedS.verts] : []);
 	const hiColor = $derived(cur.kind === 'merge' ? 'var(--teal)' : 'var(--gold-bright)');
 	const labels = pentagon.map((_, i) => String(i));
-	const kindLabel: Record<string, string> = {
-		start: 'birth of five pieces',
-		merge: 'an H₀ bar ends',
-		loop: 'an H₁ bar begins',
-		'instant-loop': 'a loop closes…',
-		'instant-fill': '…and is filled at once',
-		fill: 'an H₁ bar ends'
-	};
+	const kindLabel = $derived({
+		start: t('birth of five pieces', 'تولد پنج تکه'),
+		merge: t('an H₀ bar ends', isolateMath('پایان یک میلهٔ H₀')),
+		loop: t('an H₁ bar begins', isolateMath('آغاز یک میلهٔ H₁')),
+		'instant-loop': t('a loop closes…', 'طوقه‌ای بسته می‌شود…'),
+		'instant-fill': t('…and is filled at once', '… و در دم پُر می‌شود'),
+		fill: t('an H₁ bar ends', isolateMath('پایان یک میلهٔ H₁'))
+	});
 </script>
 
 <div class="fb">
@@ -58,11 +61,11 @@
 				maxHeight={300}
 				labelSize={21}
 				pointRadius={5.5}
-				label="Five points and the Vietoris–Rips complex built so far"
+				label={t('Five points and the Vietoris–Rips complex built so far', 'پنج نقطه و همبافت ویتوریس–ریپس، تا جایی که ساخته شده')}
 			/>
 		</div>
 		<div class="code">
-			<div class="ptitle ui">The barcode so far</div>
+			<div class="ptitle ui">{t('The barcode so far', 'بارکد تا اینجا')}</div>
 			<Barcode {bars} xmax={XMAX} now={cur.r} growing height={170} ticks={[0, 0.2, 0.4, 0.6, 0.8, 1]} />
 			<div class="kind ui k-{cur.kind}">{kindLabel[cur.kind]}</div>
 		</div>
@@ -71,7 +74,7 @@
 	<div class="controls ui">
 		<StepControls bind:step count={steps.length} labels={steps.map((s) => s.title)} interval={2600} />
 	</div>
-	<span class="sr-only">The film stops at r = {stop.toFixed(2)}.</span>
+	<span class="sr-only">{t(`The film stops at r = ${stop.toFixed(2)}.`, isolateMath(`فیلم در r = ${stop.toFixed(2)} می‌ایستد.`))}</span>
 </div>
 
 <style>
