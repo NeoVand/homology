@@ -28,7 +28,7 @@
 		proved: 'اثبات از',
 		disproved: 'رد شده به دست',
 		independent: 'اثباتِ تصمیم‌ناپذیری از',
-		claimed: 'ادعای اثبات از'
+		claimed: 'ادعای حل از'
 	};
 </script>
 
@@ -46,7 +46,7 @@
 	<p class="cj-statement">{@html renderMathInText(p.statement)}</p>
 	{#if children}{@render children()}{/if}
 	{#if p.settled}
-		<p><span class="cj-h">{t('How it was settled.', 'چگونه حل شد.')}</span> {@html renderMathInText(p.settled.how)}</p>
+		<p><span class="cj-h">{p.status === 'claimed' ? t('What is claimed.', 'چه ادعایی شده است.') : t('How it was settled.', 'چگونه حل شد.')}</span> {@html renderMathInText(p.settled.how)}</p>
 	{/if}
 	<p><span class="cj-h">{p.status === 'open' || p.status === 'claimed' ? t('What is known.', 'آنچه می‌دانیم.') : t('Before and after.', 'پیش و پس از آن.')}</span> {@html renderMathInText(p.known)}</p>
 	{#if p.wayIn}

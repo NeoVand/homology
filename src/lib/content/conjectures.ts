@@ -6,8 +6,8 @@
 import { localized, num, t } from '$lib/i18n';
 import { problemsFa } from './conjectures.fa';
 
-export const ASOF = 'October 2026';
-export const ASOF_FA = 'اکتبر ۲۰۲۶ (مهر ۱۴۰۵)';
+export const ASOF = 'December 2026';
+export const ASOF_FA = 'دسامبر ۲۰۲۶ (دی ۱۴۰۵)';
 
 export type ProblemStatus = 'open' | 'proved' | 'disproved' | 'independent' | 'claimed';
 
@@ -111,7 +111,7 @@ const source: Problem[] = [
 		posed: { by: 'Raymond Paley', year: 1933 },
 		statement: 'For every multiple of \\(4\\) there is a square table of \\(+1\\)s and \\(-1\\)s of that size whose rows are pairwise orthogonal: any two different rows agree in exactly half of their places.',
 		status: 'open',
-		known: 'Hadamard showed in 1893 that the size must be \\(1\\), \\(2\\) or a multiple of \\(4\\); the conjecture, usually credited to Paley, is the converse. Constructions cover infinitely many sizes, every power of \\(2\\) among them. For two decades the smallest size nobody could construct was \\(668\\). In August 2026 Levent Alpöge, Philippe Voinov and Saul Reynolds-Haertle, working with the AI model Claude, posted matrices for all twelve missing sizes below \\(2000\\), \\(668\\) included; anyone can check them in a few lines of code. The conjecture, for every multiple of \\(4\\), remains open.',
+		known: 'Hadamard showed in 1893 that the size must be \\(1\\), \\(2\\) or a multiple of \\(4\\); the conjecture, usually credited to Paley, is the converse. Constructions cover infinitely many sizes, every power of \\(2\\) among them. For two decades the smallest size nobody could construct was \\(668\\). In August 2026 Levent Alpöge, Philippe Voinov and Saul Reynolds-Haertle, working with the AI model Claude, posted matrices for all twelve missing sizes below \\(2000\\), \\(668\\) included; anyone can check them in a few lines of code, and specialists have. The conjecture, for every multiple of \\(4\\), remains open.',
 		wayIn: 'Build Sylvester’s matrices: start with the \\(1\\times1\\) matrix \\((1)\\) and repeatedly replace \\(H\\) by \\(\\begin{pmatrix}H & H\\\\ H & -H\\end{pmatrix}\\). Check that the rows stay orthogonal. Then look for one of size \\(12\\), by hand or by random search, and notice how quickly blind search runs out of luck.',
 		chapter: 'foundations/linear-algebra',
 		cite: ['hadamard1893', 'paley1933', 'oeis-a007299']
@@ -166,11 +166,16 @@ const source: Problem[] = [
 		name: 'The smooth Poincaré conjecture in dimension 4',
 		kind: 'conjecture',
 		posed: { by: '', year: 'the 1960s' },
-		statement: 'Every 4-dimensional manifold that is homotopy equivalent to the 4-sphere \\(S^4\\) is the 4-sphere not only up to homeomorphism but up to smooth deformation: \\(S^4\\) has no *exotic* smooth structure.',
-		status: 'open',
-		known: 'Freedman proved the version with homeomorphisms in 1982. In every other dimension it is known which spheres carry exotic smooth structures; Milnor found the first, in dimension \\(7\\), in 1956. Dimension \\(4\\) is the only one where nobody knows, and many proposed exotic 4-spheres have turned out, after years of work, to be the ordinary one.',
+		statement: 'Every smooth 4-dimensional manifold that is homotopy equivalent to the 4-sphere \\(S^4\\) is the 4-sphere, not only up to homeomorphism but up to diffeomorphism: \\(S^4\\) has no *exotic* smooth structure.',
+		status: 'claimed',
+		settled: {
+			by: 'OpenAI, with an unreleased AI model',
+			year: 2026,
+			how: 'On 4 December 2026 OpenAI posted manuscripts claiming that the conjecture is false, and that there are infinitely many exotic 4-spheres. One route tells them apart with an invariant built from Khovanov homology, the refined knot homology of Chapter 3.7; another uses equations from physics. Part of the work comes with a proof for the Lean proof assistant. Topologists have only begun to read the papers, and as of this writing nobody outside OpenAI has confirmed the result.'
+		},
+		known: 'Freedman proved the version with homeomorphisms in 1982. From dimension \\(5\\) on, each sphere has only finitely many smooth structures, and counting them is a problem of homotopy theory: there is just one in dimensions \\(5\\) and \\(6\\), but \\(28\\) in dimension \\(7\\), counted with orientation, where Milnor found the first exotic ones in 1956. Those methods say nothing in dimension \\(4\\), and many proposed exotic 4-spheres had turned out, after years of work, to be the ordinary one.',
 		chapter: 'topology/manifolds',
-		cite: ['freedman1982', 'milnor1956', 'freedman-gompf-morrison-walker2010']
+		cite: ['freedman1982', 'milnor1956', 'freedman-gompf-morrison-walker2010', 'openai2026exotic']
 	},
 	{
 		key: 'triangulation',
@@ -211,7 +216,7 @@ const source: Problem[] = [
 		settled: {
 			by: 'GPT-5.6 Sol Ultra, an AI model of OpenAI',
 			year: 2026,
-			how: 'In July 2026 OpenAI posted a three-page proof which, by its own statement, was found entirely by the model. Graph theorists checked it within days and found it correct, and it has been formalized in the Lean proof assistant; as of October 2026 it has not yet appeared in a journal. The proof turns a classical theorem about flows with values in \\((\\Z/2)^3\\) into a double cover by solving a system of linear equations over \\(\\Z/2\\): linear algebra of the kind in this chapter.'
+			how: 'In July 2026 OpenAI posted a three-page proof which, by its own statement, was found entirely by the model. Graph theorists checked it within days and found it correct, and it has been formalized in the Lean proof assistant; as of December 2026 we know of no journal version. The proof turns a classical theorem about flows with values in \\((\\Z/2)^3\\) into a double cover by solving a system of linear equations over \\(\\Z/2\\): linear algebra of the kind in this chapter.'
 		},
 		known: 'Before 2026 it was known for networks that can be drawn in the plane, where the face boundaries do the job, and for networks that do not contain a subdivided Petersen graph (Alspach, Goddyn and Zhang, 1994); a smallest counterexample would have had to be a snark, a network with three lines at every dot whose lines cannot be coloured with three colours so that each dot sees all three. Stronger relatives, such as the conjecture that five cycles always suffice, are not settled by the new proof.',
 		wayIn: 'Find a double cover of the Petersen graph by hand: it has ten dots and fifteen lines, cannot be drawn in the plane without crossings, and can be covered twice by six cycles of length five. Then read the three-page proof; everything in it is linear algebra over \\(\\Z/2\\).',
@@ -226,7 +231,7 @@ const source: Problem[] = [
 		statement: 'If an \\(r\\)-dimensional torus \\((S^1)^r\\) acts continuously on a finite cell complex \\(X\\) so that each point is left fixed by only finitely many of its elements, then the Betti numbers of \\(X\\) add up to at least \\(2^r\\): \\(\\sum_k b_k(X)\\ge2^r\\).',
 		status: 'open',
 		known: 'The bound would be the best possible: the torus acting on itself has exactly \\(2^r\\). The conjecture is known when \\(r\\le3\\), when \\(X\\) has dimension at most \\(7\\), and for important classes of spaces such as compact Kähler manifolds and homogeneous spaces; in general only bounds growing linearly in \\(r\\) are known, such as \\(\\sum_k b_k\\ge2r\\). A similar-sounding statement in commutative algebra, the total rank conjecture, was largely proved by Mark Walker in 2017, but it implies the toral rank conjecture only under extra hypotheses.',
-		wayIn: 'A circle acts on the 3-sphere \\(S^3\\subset\\C^2\\) by \\((z, w)\\mapsto(e^{i\\theta}z, e^{i\\theta}w)\\) without fixing any point, and the Betti numbers of \\(S^3\\) add up to \\(2 = 2^1\\). Find an action of a 2-dimensional torus on \\(S^3\\times S^3\\), whose Betti numbers add up to \\(4\\), that fixes no point. The conjecture, which is proved for \\(r = 2\\), says that no such action exists on \\(S^3\\) itself.',
+		wayIn: 'A circle acts on the 3-sphere \\(S^3\\subset\\C^2\\) by \\((z, w)\\mapsto(e^{i\\theta}z, e^{i\\theta}w)\\); only its identity element leaves any point where it is, and the Betti numbers of \\(S^3\\) add up to \\(2 = 2^1\\). Find an action of a 2-dimensional torus with the same property on \\(S^3\\times S^3\\), whose Betti numbers add up to \\(4\\). The conjecture, which is proved for \\(r = 2\\), says that \\(S^3\\) itself has none. The obvious candidate, \\((z, w)\\mapsto(e^{i\\alpha}z, e^{i\\beta}w)\\), indeed fails: which points are fixed by a whole circle of its elements?',
 		chapter: 'homology/homology-groups',
 		cite: ['halperin1985', 'walker2017', 'zoller2024']
 	},
@@ -236,11 +241,16 @@ const source: Problem[] = [
 		kind: 'problem',
 		posed: { by: '', year: 1969 },
 		statement: 'Can two \\(n\\times n\\) matrices be multiplied with roughly \\(n^{2+\\varepsilon}\\) arithmetic operations, for every \\(\\varepsilon\\gt0\\)? In other words, is the exponent \\(\\omega\\) of matrix multiplication equal to \\(2\\)?',
-		status: 'open',
-		known: 'The school method uses about \\(n^3\\) multiplications. In 1969 Volker Strassen multiplied \\(2\\times2\\) matrices with \\(7\\) multiplications instead of \\(8\\); applied recursively to blocks, this gives \\(\\omega\\le\\log_2 7\\approx2.807\\). A long series of improvements brought the bound below \\(2.3714\\) by 2024, and a team using Google DeepMind’s AlphaEvolve lowered it a little further in August 2026. In October 2026 OpenAI released manuscripts, written by an unreleased AI model and partly checked in the Lean proof assistant, claiming \\(\\omega\\le9/4\\) over the complex numbers; as of this writing the claim has not been independently confirmed. From below, nothing better than \\(\\omega\\ge2\\) is known.',
+		status: 'claimed',
+		settled: {
+			by: 'OpenAI, with an unreleased AI model',
+			year: 2026,
+			how: 'Two manuscripts claim that the answer is no, and that \\(\\omega\\) is exactly \\(9/4\\). The first, of 2 October 2026, proves \\(\\omega\\le9/4\\) over the complex numbers; other mathematicians have since written their own accounts of the proof and extended it to every field. The second, of 24 November, claims the matching lower bound: every method needs about \\(n^{9/4}\\) multiplications. A version of it has been checked in the Lean proof assistant, but as of December 2026 we know of no expert outside OpenAI who has confirmed the lower bound.'
+		},
+		known: 'The school method uses about \\(n^3\\) multiplications. In 1969 Volker Strassen multiplied \\(2\\times2\\) matrices with \\(7\\) multiplications instead of \\(8\\); applied recursively to blocks, this gives \\(\\omega\\le\\log_2 7\\approx2.807\\). A long series of improvements brought the bound below \\(2.3714\\) by 2024, and a team using Google DeepMind’s AlphaEvolve lowered it a little further in August 2026. From below, nothing better than the obvious \\(\\omega\\ge2\\) was known, and most experts expected the answer to be \\(2\\).',
 		wayIn: 'Find Strassen’s seven products for \\(2\\times2\\) matrices (or look them up and check them), and see why using them on blocks of a large matrix gives about \\(n^{2.807}\\) operations. Then notice that the record algorithms are useless in practice: their savings appear only for astronomically large matrices.',
 		chapter: 'homology/computing',
-		cite: ['strassen1969', 'alman2025', 'dupont2026', 'openai2026omega']
+		cite: ['strassen1969', 'alman2025', 'dupont2026', 'openai2026omega', 'openai2026ninefourths']
 	},
 	{
 		key: 'inscribed-square',
@@ -264,12 +274,12 @@ const source: Problem[] = [
 		settled: {
 			by: 'OpenAI, with an unreleased AI model',
 			year: 2026,
-			how: 'On 8 September 2026 OpenAI announced a proof, checked in the Lean proof assistant, that a fluid initially at rest and pushed by a suitable smooth force can develop a singularity in finite time. That is one of the four alternatives in the Clay Mathematics Institute’s official statement of the problem. Charles Fefferman, who wrote that statement, said he was thrilled that the problem was solved, and credited the method of Diego Córdoba and Luis Martínez-Zoroa on which the construction builds. Others point out that the force must have special properties (it cannot be analytic, by work of Constantin, Ignatova and Vicol), and the Clay Institute still lists the problem as open.'
+			how: 'On 8 September 2026 OpenAI announced a proof, checked in the Lean proof assistant, that a fluid initially at rest and pushed by a suitable smooth force can develop a singularity in finite time. That is one of the four alternatives in the Clay Mathematics Institute’s official statement of the problem. Charles Fefferman, who wrote that statement, said he was thrilled that the problem was solved, and credited the method of Diego Córdoba and Luis Martínez-Zoroa on which the construction builds. Others point out that the force must have special properties (it cannot be analytic, by work of Constantin, Ignatova and Vicol), and the Clay Institute, which still lists the problem as open, has promised an unhurried and rigorous evaluation. OpenAI has said that it will not claim the prize.'
 		},
 		known: 'The question has been one of the seven Millennium Prize Problems of the Clay Mathematics Institute since 2000. In two dimensions smooth solutions last forever. In three, Leray proved in 1934 that weaker solutions always exist, and Caffarelli, Kohn and Nirenberg showed in 1982 that their singularities, if there are any, are rare. Whether a smooth flow can blow up with no driving force at all is still open.',
 		wayIn: 'Write the velocity of the fluid as \\(\\mathbf u\\). Incompressibility says \\(\\operatorname{div}\\mathbf u = 0\\), which by the divergence theorem means that as much fluid flows into any ball as flows out. What can concentrate is the swirl, \\(\\operatorname{curl}\\mathbf u\\): in three dimensions a spinning tube of fluid can be stretched thinner and spin faster, which cannot happen in a flat, two-dimensional flow.',
 		chapter: 'cohomology/differential-forms',
-		cite: ['leray1934', 'fefferman2000', 'constantin-ignatova-vicol2026']
+		cite: ['leray1934', 'fefferman2000', 'quanta2026ns', 'constantin-ignatova-vicol2026']
 	},
 	{
 		key: 'eleven-eighths',
@@ -293,12 +303,12 @@ const source: Problem[] = [
 		settled: {
 			by: 'Levent Alpöge, working with the AI model Claude',
 			year: 2026,
-			how: 'On 23 August 2026 Alpöge, a mathematician at Anthropic, posted a 108-page manuscript, written with Claude, that builds a complex structure on \\(S^6\\) out of a family of complex 2-dimensional tori lying over a sphere, completed over three special points. Within weeks other geometers had used it to construct further complex structures on \\(S^6\\). As of October 2026 it has not been refereed.'
+			how: 'On 23 August 2026 Alpöge, a mathematician at Anthropic, posted a 108-page manuscript, written with Claude, that builds a complex structure on \\(S^6\\) out of a family of complex 2-dimensional tori lying over a sphere, completed over three special points. The manuscript is hard to read, by its author’s own account. Within weeks the geometer Philip Engel had checked the argument and written out a clearer one, a version of the statement had been proved in the Lean proof assistant, and others were building further complex structures on \\(S^6\\). As of December 2026 the signs are good, but it has not been refereed.'
 		},
-		known: 'Using characteristic classes, Borel and Serre showed in 1953 that among all spheres only \\(S^2\\) and \\(S^6\\) admit even an almost complex structure, a rotation \\(J\\) of every tangent space with \\(J^2 = -1\\). The 2-sphere is a complex manifold, the Riemann sphere. The 6-sphere has an almost complex structure coming from the octonions, but it does not come from complex coordinates, and LeBrun showed in 1987 that no complex structure can fit the round shape of the sphere. Michael Atiyah announced a proof that none exists at all in 2016; it was not accepted, and the 2026 construction, if correct, shows the answer is yes.',
+		known: 'Using characteristic classes, Borel and Serre showed in 1953 that among all spheres only \\(S^2\\) and \\(S^6\\) admit even an almost complex structure, a rotation \\(J\\) of every tangent space with \\(J^2 = -1\\). The 2-sphere is a complex manifold, the Riemann sphere. The 6-sphere has an almost complex structure coming from the octonions, but it does not come from complex coordinates, and LeBrun showed in 1987 that no complex structure can fit the round shape of the sphere. In 2016 Michael Atiyah announced a proof that none exists at all; it was not accepted, and the 2026 construction, if correct, shows the answer is yes.',
 		wayIn: 'Give the 2-sphere complex coordinates: use stereographic projection from the north pole and from the south pole, and check that the change of coordinates between the two charts is \\(z\\mapsto1/z\\), which is complex-differentiable where both charts apply. The question was whether anything like this can be done for \\(S^6\\).',
 		chapter: 'cohomology/characteristic-classes',
-		cite: ['borel-serre1953', 'alpoge2026s6', 'viaclovsky2026']
+		cite: ['borel-serre1953', 'alpoge2026s6', 'quanta2026s6', 'viaclovsky2026']
 	},
 	{
 		key: 'hopf-sign',
@@ -307,7 +317,7 @@ const source: Problem[] = [
 		posed: { by: 'Heinz Hopf', year: 'the 1930s' },
 		statement: 'If a closed manifold \\(M\\) of dimension \\(2n\\) has a metric whose curvature is negative in every direction (negative sectional curvature), then \\((-1)^n\\chi(M)\\gt0\\); if the curvature is only nonpositive, then \\((-1)^n\\chi(M)\\ge0\\).',
 		status: 'open',
-		known: 'For surfaces it follows at once from Gauss–Bonnet, and in dimension \\(4\\) from Chern’s version of it, whose integrand then has the right sign. It is known for several special classes, such as Kähler manifolds of negative curvature (Gromov, 1991), and open from dimension \\(6\\) on. Hopf also asked whether positive curvature forces \\(\\chi\\gt0\\), and whether \\(S^2\\times S^2\\) can be curved positively in every direction; in August 2026 Simon Brendle and Pei-Ken Hung posted a metric of positive curvature on \\(S^2\\times S^2\\), which experts are now checking.',
+		known: 'For surfaces it follows at once from Gauss–Bonnet, and in dimension \\(4\\) from Chern’s version of it, whose integrand then has the right sign. It is known for several special classes, such as Kähler manifolds of negative curvature (Gromov, 1991), and open from dimension \\(6\\) on. Hopf also asked whether positive curvature forces \\(\\chi\\gt0\\), and whether \\(S^2\\times S^2\\) can be curved positively in every direction; in August 2026 Simon Brendle and Pei-Ken Hung posted a metric of positive curvature on \\(S^2\\times S^2\\), and by December other geometers had posted constructions of their own; none of this work has been refereed yet.',
 		wayIn: 'Check the surfaces: a round sphere (positive curvature, \\(\\chi = 2\\)), a flat torus (\\(\\chi = 0\\)) and a surface of genus \\(2\\) with negative curvature (\\(\\chi = -2\\)). In dimension \\(4\\), the product of two surfaces of genus \\(2\\) has nonpositive curvature; compute its Euler characteristic with \\(\\chi(M\\times N) = \\chi(M)\\,\\chi(N)\\) and compare with the prediction.',
 		chapter: 'cohomology/characteristic-classes',
 		cite: ['chern1944', 'brendle-hung2026']
@@ -324,7 +334,7 @@ const source: Problem[] = [
 			year: 2024,
 			how: 'Browder showed in 1969 that only the dimensions \\(2^{j+1} - 2\\), that is \\(2, 6, 14, 30, 62, 126, 254, \\ldots\\), are possible, and examples were known in dimensions \\(2, 6, 14, 30\\) and \\(62\\). In 2009 Hill, Hopkins and Ravenel showed with equivariant homotopy theory that there are none beyond \\(126\\). In 2024 Lin, Wang and Xu showed, with a large computer calculation of the Adams spectral sequence, that dimension \\(126\\) has one. The answer: exactly the dimensions \\(2, 6, 14, 30, 62\\) and \\(126\\).'
 		},
-		known: 'Framed manifolds, up to cobordism, are the same thing as the stable homotopy groups of spheres, so the problem is about which classes survive a spectral sequence to its last page. As of October 2026 the Lin–Wang–Xu paper is a preprint, widely accepted by experts.',
+		known: 'Framed manifolds, up to cobordism, are the same thing as the stable homotopy groups of spheres, so the problem is about which classes survive a spectral sequence to its last page. As of December 2026 the Lin–Wang–Xu paper is a preprint, widely accepted by experts.',
 		chapter: 'big-picture/homological-algebra',
 		cite: ['hill-hopkins-ravenel2016', 'lin-wang-xu2024']
 	},
@@ -335,7 +345,7 @@ const source: Problem[] = [
 		posed: { by: 'W. V. D. Hodge', year: 1950 },
 		statement: 'On a smooth complex projective variety, every rational cohomology class of type \\((p,p)\\) is a rational combination of the classes of algebraic subvarieties.',
 		status: 'open',
-		known: 'It is one of the seven Millennium Prize Problems of the Clay Mathematics Institute. It holds for classes of degree \\(2\\), by the Lefschetz \\((1,1)\\) theorem of 1924, and hence for all varieties of dimension at most \\(3\\); with integer instead of rational coefficients it is false (Atiyah and Hirzebruch, 1962). In 2025 Eyal Markman proved it for abelian varieties of dimension \\(4\\), and in 2026 further cases were announced, some of them by AI systems, a few of which have since been withdrawn. The general conjecture is open.',
+		known: 'It is one of the seven Millennium Prize Problems of the Clay Mathematics Institute. It holds for classes of degree \\(2\\), by the Lefschetz \\((1,1)\\) theorem of 1924, and hence for all varieties of dimension at most \\(3\\); with integer instead of rational coefficients it is false (Atiyah and Hirzebruch, 1962). In 2025 Eyal Markman proved it for abelian varieties of dimension \\(4\\), and in October 2026 OpenAI posted further cases found by an AI model, three of which it withdrew within days because of a sign error. The general conjecture is open.',
 		wayIn: 'On a complex curve, every class of degree \\(2\\) is a multiple of the class of a point, and a point is an algebraic subvariety, so there is nothing to prove. The first real case is degree \\(2\\) on a surface, where Lefschetz’s theorem follows from the long exact sequence of \\(0\\to\\Z\\to\\mathcal O\\to\\mathcal O^*\\to0\\), a sequence of sheaves like those of Chapter 4.7.',
 		chapter: 'big-picture/horizons',
 		cite: ['hodge1950', 'deligne2000', 'markman2025']
@@ -359,7 +369,7 @@ const source: Problem[] = [
 		posed: { by: '', year: 1961 },
 		statement: 'Is there an algorithm that decides whether a knot diagram with \\(n\\) crossings shows the unknot, in a number of steps bounded by a fixed power of \\(n\\)?',
 		status: 'open',
-		known: 'Wolfgang Haken gave the first algorithm in 1961, using surfaces inside the knot complement; it is extremely slow. Hass, Lagarias and Pippenger showed in 1999 that whenever a knot is the unknot there is a short certificate of it that a computer can check quickly, and Lackenby showed in 2021 that the same holds for certificates that a knot is knotted. He also proved that a diagram of the unknot can always be untangled with a number of Reidemeister moves bounded by a fixed power of \\(n\\) (2015). In 2021 he announced an algorithm that runs in quasi-polynomial time, roughly \\(n^{c\\log n}\\) steps; as of October 2026 it has been presented in talks but not yet published.',
+		known: 'Wolfgang Haken gave the first algorithm in 1961, using surfaces inside the knot complement; it is extremely slow. Hass, Lagarias and Pippenger showed in 1999 that whenever a knot is the unknot there is a short certificate of it that a computer can check quickly, and Lackenby showed in 2021 that the same holds for certificates that a knot is knotted. He also proved that a diagram of the unknot can always be untangled with a number of Reidemeister moves bounded by a fixed power of \\(n\\) (2015). In 2021 he announced an algorithm that runs in quasi-polynomial time, roughly \\(n^{c\\log n}\\) steps; as of December 2026 it has been presented in talks but, as far as we know, not yet published.',
 		wayIn: 'Draw a tangled diagram of the unknot and try to simplify it using only moves that reduce the number of crossings. Some diagrams get stuck and must first become more complicated before they can be simplified, which is why “just try Reidemeister moves” is not obviously a fast algorithm.',
 		chapter: 'homology/knots',
 		cite: ['haken1961', 'hass-lagarias-pippenger1999', 'lackenby2015', 'lackenby2021']
@@ -408,7 +418,9 @@ export function statusText(p: Problem): string {
 		case 'independent':
 			return t('Neither provable nor disprovable', 'نه اثبات‌پذیر، نه ردپذیر');
 		case 'claimed':
-			return t(`Solution claimed in ${settled}`, `ادعای حل در ${settled}`);
+			return p.kind === 'conjecture'
+				? t(`Disproof claimed in ${settled}`, `ادعای رد در ${settled}`)
+				: t(`Solution claimed in ${settled}`, `ادعای حل در ${settled}`);
 	}
 }
 

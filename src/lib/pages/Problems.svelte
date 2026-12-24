@@ -35,9 +35,9 @@
 		<p class="statement">{@html renderMathInText(p.statement)}</p>
 		<p class="meta ui">
 			{#if isFa()}
-				{#if p.posed.by}طرح از {p.posed.by}، {num(String(p.posed.year))}{:else}پرسشی از {num(String(p.posed.year))}{/if}{#if p.settled}؛ حل از {p.settled.by}، {num(String(p.settled.year))}{/if}
+				{#if p.posed.by}طرح از {p.posed.by}، {num(String(p.posed.year))}{:else}پرسشی از {num(String(p.posed.year))}{/if}{#if p.settled}؛ {p.status === 'claimed' ? 'ادعای حل از' : 'حل از'} {p.settled.by}، {num(String(p.settled.year))}{/if}
 			{:else}
-				{#if p.posed.by}Posed by {p.posed.by}, {p.posed.year}{:else}Asked since {p.posed.year}{/if}{#if p.settled}; settled by {p.settled.by}, {p.settled.year}{/if}
+				{#if p.posed.by}Posed by {p.posed.by}, {p.posed.year}{:else}Asked since {p.posed.year}{/if}{#if p.settled}; {p.status === 'claimed' ? 'claimed by' : 'settled by'} {p.settled.by}, {p.settled.year}{/if}
 			{/if}
 			{#if ch}<a class="where" href={chapterHref(p.chapter, `cj-${p.key}`)}>§{num(ch.num)} {ch.title}</a>{/if}
 		</p>
@@ -64,8 +64,8 @@
 
 	<p class="lead">
 		{t(
-			'Every exercise in this book has an answer that someone already knows. These questions do not. Each sits in the chapter that gives you the ideas to understand it, usually with something small you can try. Some are centuries old, some only a few decades. A few were settled in 2026, some of them by AI systems, and the claims are still being checked; each box says how far the checking has got.',
-			'هر تمرینِ این کتاب پاسخی دارد که کسی از پیش آن را می‌داند. این پرسش‌ها چنین نیستند. هرکدام در فصلی آمده که ایده‌های لازم برای فهمیدنش را به شما می‌دهد، و بیشترشان همراه با کارِ کوچکی است که می‌توانید امتحان کنید. بعضی چند قرن سابقه دارند و بعضی فقط چند دهه. چندتایشان در سال ۲۰۲۶ حل شدند، برخی به دستِ سامانه‌های هوش مصنوعی، و درستیِ این ادعاها هنوز در دست بررسی است؛ در هر کادر گفته‌ایم که بررسی تا کجا پیش رفته است.'
+			'Every exercise in this book has an answer that someone already knows. These questions do not. Each sits in the chapter that gives you the ideas to understand it, usually with something small you can try. Some are centuries old, some only a few decades. For a few, answers were announced in 2026, most of them found with AI systems. Some of these are now accepted and others are still being checked; each box says how far the checking has got.',
+			'هر تمرینِ این کتاب پاسخی دارد که کسی از پیش آن را می‌داند. این پرسش‌ها چنین نیستند. هرکدام در فصلی آمده که ایده‌های لازم برای فهمیدنش را به شما می‌دهد، و بیشترشان همراه با کارِ کوچکی است که می‌توانید امتحان کنید. بعضی چند قرن سابقه دارند و بعضی فقط چند دهه. برای چندتایشان در سال ۲۰۲۶ پاسخی اعلام شد، بیشتر به کمک سامانه‌های هوش مصنوعی. بعضی از این پاسخ‌ها اکنون پذیرفته شده‌اند و بعضی هنوز در دست بررسی‌اند؛ در هر کادر گفته‌ایم که بررسی تا کجا پیش رفته است.'
 		)}
 	</p>
 

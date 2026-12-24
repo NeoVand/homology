@@ -274,6 +274,46 @@ export const works: Work[] = [
 		kind: 'paper'
 	},
 	{
+		key: 'openai2026ninefourths',
+		authors: ['OpenAI'],
+		year: 2026,
+		title: 'The matrix multiplication exponent is nine fourths',
+		venue: 'manuscript produced by an AI model, 24 November 2026, in the repository github.com/openai/math',
+		url: 'https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026',
+		free: true,
+		kind: 'notes'
+	},
+	{
+		key: 'openai2026exotic',
+		authors: ['OpenAI'],
+		year: 2026,
+		title: 'Exotic four-spheres detected by Khovanov homology',
+		venue: 'manuscript produced by an AI model, 4 December 2026, in the repository github.com/openai/math',
+		url: 'https://github.com/openai/math',
+		free: true,
+		kind: 'notes'
+	},
+	{
+		key: 'quanta2026ns',
+		authors: ['Quanta Magazine'],
+		year: 2026,
+		title: 'AI has solved one of math’s $1 million Millennium Prize problems',
+		venue: 'Quanta Magazine, 8 September 2026',
+		url: 'https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/',
+		free: true,
+		kind: 'web'
+	},
+	{
+		key: 'quanta2026s6',
+		authors: ['Quanta Magazine'],
+		year: 2026,
+		title: 'Elusive complex structure found for S⁶, the six-dimensional sphere',
+		venue: 'Quanta Magazine, 2026',
+		url: 'https://www.quantamagazine.org/updates/transformation/elusive-complex-structure-found-for-s6-the-six-dimensional-sphere/',
+		free: true,
+		kind: 'web'
+	},
+	{
 		key: 'openai2026cdc',
 		authors: ['OpenAI'],
 		year: 2026,
