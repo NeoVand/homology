@@ -96,7 +96,7 @@
 			title: 'Leray in Oflag XVIIA: The Origins of Sheaf Theory, Sheaf Cohomology, and Spectral Sequences',
 			author: 'Haynes Miller',
 			url: 'https://math.mit.edu/~hrm/papers/ss.pdf',
-			note: 'How a prisoner-of-war camp produced two of the tools in this chapter: a historian’s account with the mathematics explained (Gazette des Mathématiciens, 2000).',
+			note: 'How a prisoner-of-war camp produced two of the tools in this chapter: a topologist’s historical account, with the mathematics explained (Gazette des Mathématiciens, 2000).',
 			kind: 'paper',
 			free: true
 		},
@@ -310,9 +310,8 @@
 <p>
 	A <dfn>short exact sequence of chain complexes</dfn> \(0\to A\xrightarrow{i}B\xrightarrow{p}C\to 0\) is a pair of chain maps that is
 	short exact in every degree: \(0\to A_n\to B_n\to C_n\to 0\) exact for each \(n\). You met two in <Ref to="homology/exact-sequences" />:
-	the chains of a subspace, of the whole space, and of the pair; and the <Term t="mayer-vietoris-sequence">Mayer–Vietoris sequence</Term>
-	of chains of \(U\cap V\), of \(U\) and
-	\(V\), and of \(U\cup V\).
+	the chains of a subspace, of the whole space, and of the pair; and, behind the <Term t="mayer-vietoris-sequence">Mayer–Vietoris
+	sequence</Term>, the chains of \(U\cap V\), the pairs made of a chain in \(U\) and a chain in \(V\), and the sums of such pairs.
 </p>
 
 <Theorem id="thm-les" label="Theorem (long exact sequence)">
@@ -499,7 +498,7 @@
 
 <p>
 	Free abelian groups are the easy case: if \(F\) is free, then \(\Hom(F,-)\) and \(-\otimes F\) preserve all exactness, because \(F\) is
-	a sum of copies of \(\Z\), and both operations do nothing to \(\Z\). So here is the plan: describe any group by free groups — its
+	a sum of copies of \(\Z\), and for \(\Z\) itself both operations change nothing. So here is the plan: describe any group by free groups — its
 	generators and its relations — and do the measuring there. The failure of exactness then shows up as the homology of a small
 	complex built from those free groups, which we know how to compute.
 </p>
@@ -613,8 +612,8 @@
 </Proposition>
 <Proof>
 	<p>
-		<em>Resolving all three at once.</em> Take free resolutions \(0\to P_1\to P_0\to A\to 0\) and \(0\to Q_1\to Q_0\to C\to 0\). Lift
-		each basis element of \(Q_0\) from \(C\) to \(B\). Together with \(P_0\to A\to B\) this gives a map \(P_0\oplus Q_0\to B\), which
+		<em>Resolving all three at once.</em> Take free resolutions \(0\to P_1\to P_0\to A\to 0\) and \(0\to Q_1\to Q_0\to C\to 0\). For
+		each basis element of \(Q_0\), lift its image in \(C\) to \(B\). Together with \(P_0\to A\to B\) this gives a map \(P_0\oplus Q_0\to B\), which
 		is onto, and by the snake lemma its kernel \(K\) sits in a short exact sequence \(0\to P_1\to K\to Q_1\to 0\). Since \(Q_1\) is
 		free, this one splits: \(K\cong P_1\oplus Q_1\). So \(B\) has a free resolution \(0\to P_1\oplus Q_1\to P_0\oplus Q_0\to B\to 0\).
 	</p>
@@ -788,7 +787,7 @@
 </p>
 
 <p>
-	Start with cells. If \(X\) and \(Y\) are cell complexes, then \(X\times Y\) is one too: its cells are products \(e^i\times e^j\) of an
+	Start with cells. If \(X\) and \(Y\) are finite cell complexes, then \(X\times Y\) is one too: its cells are products \(e^i\times e^j\) of an
 	\(i\)-cell of \(X\) and a \(j\)-cell of \(Y\), of dimension \(i+j\). The circle has a 0-cell and a 1-cell, so the torus gets cells of
 	dimension \(0+0\), \(0+1\), \(1+0\) and \(1+1\): one vertex, two edges, one face, the familiar square with opposite sides glued. The
 	cellular chain complex of the product is the tensor product of the two chain complexes, with boundary given by a Leibniz rule,

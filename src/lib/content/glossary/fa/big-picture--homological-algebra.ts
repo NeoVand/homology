@@ -47,7 +47,7 @@ export const entries: Record<string, GlossaryText> = {
 	},
 	'universal-coefficient-theorems': {
 		term: 'قضیه‌های ضرایب جهانی',
-		def: '\\(H_n(X;G)\\cong(H_n(X)\\otimes G)\\oplus\\Tor(H_{n-1}(X),G)\\) و \\(H^n(X;G)\\cong\\Hom(H_n(X),G)\\oplus\\Ext(H_{n-1}(X),G)\\). همولوژی با ضرایب صحیح (کو)همولوژی با هر ضرایب دیگری را تعیین می‌کند؛ این جمع‌ها شکافته می‌شوند، اما نه به شکلی طبیعی.'
+		def: '\\(H_n(X;G)\\cong(H_n(X)\\otimes G)\\oplus\\Tor(H_{n-1}(X),G)\\) و \\(H^n(X;G)\\cong\\Hom(H_n(X),G)\\oplus\\Ext(H_{n-1}(X),G)\\). همولوژی با ضرایب صحیح (کو)همولوژی با هر ضرایب دیگری را تعیین می‌کند؛ چنین تجزیه‌ای به جمع مستقیم همیشه هست، اما طبیعی نیست.'
 	},
 	'kunneth-theorem': {
 		term: 'قضیهٔ کونت',

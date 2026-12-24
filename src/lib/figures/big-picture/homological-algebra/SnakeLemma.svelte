@@ -20,6 +20,7 @@
 	let step = $state(0);
 	let xi = $state(1); // index into ker c
 	const d = $derived(gcd(m, n));
+	const Zd = $derived(d === 1 ? '0' : `\\Z/${d}`); // ker c, and coker c
 	const kerC = $derived(Array.from({ length: d }, (_, k) => (k * m) / d));
 	const x = $derived(kerC[Math.min(xi, kerC.length - 1)] ?? 0);
 	const y = $derived(x);
@@ -143,7 +144,7 @@
 				};
 			default:
 				return {
-					tex: `0\\to 0\\to\\Z/${d}\\xrightarrow{\\;\\delta\\;}\\Z/${n}\\xrightarrow{\\times ${m}}\\Z/${n}\\to\\Z/${d}\\to 0`,
+					tex: `0\\to 0\\to 0\\to ${Zd}\\xrightarrow{\\;\\delta\\;}\\Z/${n}\\xrightarrow{\\times ${m}}\\Z/${n}\\to ${Zd}\\to 0`,
 					text: t(
 						`The snake sequence is exact, and here zeros can be put at both ends. δ sends ${kerC.map(image).join(', ')}.`,
 						`دنبالهٔ مار دقیق است و اینجا می‌شود دو سرش صفر گذاشت. ⁦δ⁩ چنین عمل می‌کند: ${kerC.map((v) => `\u2066${image(v)}\u2069`).join('، ')}.`
@@ -212,7 +213,7 @@
 		{/each}
 
 		<!-- nodes -->
-		{#each [['kerA', '0'], ['kerB', '0'], ['kerC', d === 1 ? '0' : `\\Z/${d}`], ['A', '\\Z'], ['B', '\\Z'], ['C', `\\Z/${m}`], ['A2', '\\Z'], ['B2', '\\Z'], ['C2', `\\Z/${m}`], ['cokA', `\\Z/${n}`], ['cokB', `\\Z/${n}`], ['cokC', d === 1 ? '0' : `\\Z/${d}`]] as [key, name] (key)}
+		{#each [['kerA', '0'], ['kerB', '0'], ['kerC', Zd], ['A', '\\Z'], ['B', '\\Z'], ['C', `\\Z/${m}`], ['A2', '\\Z'], ['B2', '\\Z'], ['C2', `\\Z/${m}`], ['cokA', `\\Z/${n}`], ['cokB', `\\Z/${n}`], ['cokC', Zd]] as [key, name] (key)}
 			{@const p = P[key]}
 			{@const small = key.startsWith('ker') || key.startsWith('cok')}
 			{@const hw = 30 * kb}
