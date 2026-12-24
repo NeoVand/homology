@@ -29,9 +29,9 @@
 			[q[0] - u[0] * db, q[1] - u[1] * db]
 		];
 	};
-	const toMid = midpoints.map((m) => piece([0, 0], m, 15, 15));
+	const toMid = midpoints.map((m) => piece([0, 0], m, 15, 18.5));
 	// each vertex answers for three of its six edges, so that no edge is drawn twice
-	const toCentre = [0, 1, 2].flatMap((k) => [piece(midpoints[k], centres[k], 14, 13), piece(midpoints[k], centres[(k + 5) % 6], 14, 13)]);
+	const toCentre = [0, 1, 2].flatMap((k) => [piece(midpoints[k], centres[k], 17, 14), piece(midpoints[k], centres[(k + 5) % 6], 17, 14)]);
 
 	// ── the lattice in the window ──
 	const vertices: P[] = [];
@@ -89,15 +89,15 @@
 
 		{#each vertices.filter(inside) as [x, y], i (i)}
 			<circle cx={x} cy={y} r="14" fill="#0a0f1c" stroke="var(--gold-bright)" stroke-width="2.2" />
-			<text {x} y={y + 4.6} text-anchor="middle" class="lab" style="fill:var(--gold-bright)">+1</text>
+			<text {x} {y} dy="0.36em" text-anchor="middle" class="lab" style="fill:var(--gold-bright)">+1</text>
 		{/each}
 		{#each edgeMarks as [x, y], i (i)}
-			<rect x={x - 10.5} y={y - 10.5} width="21" height="21" rx="4.5" fill="#0a0f1c" stroke="var(--teal)" stroke-width="2" transform="rotate(45 {x} {y})" />
-			<text {x} y={y + 4.4} text-anchor="middle" class="lab" style="fill:var(--teal)">−1</text>
+			<rect x={x - 12} y={y - 12} width="24" height="24" rx="5" fill="#0a0f1c" stroke="var(--teal)" stroke-width="2" transform="rotate(45 {x} {y})" />
+			<text {x} {y} dy="0.36em" text-anchor="middle" class="lab" style="fill:var(--teal)">−1</text>
 		{/each}
 		{#each faceMarks as [x, y], i (i)}
-			<circle cx={x} cy={y} r="12.5" fill="#1a1838" stroke="var(--violet)" stroke-width="2" />
-			<text {x} y={y + 4.4} text-anchor="middle" class="lab" style="fill:#d4ccff">+1</text>
+			<circle cx={x} cy={y} r="13" fill="#1a1838" stroke="var(--violet)" stroke-width="2" />
+			<text {x} {y} dy="0.36em" text-anchor="middle" class="lab" style="fill:#d4ccff">+1</text>
 		{/each}
 	</Svg>
 	<div class="legend ui">
@@ -142,7 +142,7 @@
 	}
 	.lab {
 		font-family: var(--font-ui);
-		font-size: 12.5px;
+		font-size: 10.5px;
 		font-weight: 700;
 	}
 	.legend {

@@ -95,7 +95,7 @@
 		],
 		torus: [
 			{ name: 's', d: 'M 65 18 H 145 V 98 H 65 Z', fill: true, label: [105, 58] },
-			{ name: 'a', d: 'M 65 18 H 145 M 65 98 H 145', label: [105, 114], arrow: `${arrowHead(107, 18, 0)} ${arrowHead(107, 98, 0)}` },
+			{ name: 'a', d: 'M 65 18 H 145 M 65 98 H 145', label: [105, 112], arrow: `${arrowHead(107, 18, 0)} ${arrowHead(107, 98, 0)}` },
 			{ name: 'b', d: 'M 65 98 V 18 M 145 98 V 18', label: [164, 58], arrow: `${arrowHead(65, 56, -Math.PI / 2)} ${arrowHead(145, 56, -Math.PI / 2)}` },
 			{ name: 'v', d: [dot(65, 18), dot(145, 18), dot(65, 98), dot(145, 98)].join(' '), label: [48, 108] }
 		],
@@ -158,10 +158,10 @@
 <div class="ss">
 	<!-- the filtration F₀ ⊂ F₁ ⊂ F₂ -->
 	<div class="film" bind:clientWidth={filmW}>
-		<Svg viewBox="0 {-10 * (kf - 1)} {FW} {128 + 14 * (kf - 1)}" maxHeight={150} label={t('The space after stage 0, after stage 1 and after stage 2', 'فضا پس از مرحلهٔ ۰، پس از مرحلهٔ ۱ و پس از مرحلهٔ ۲')}>
+		<Svg viewBox="0 {-10 * (kf - 1)} {FW} {130 + 20 * (kf - 1)}" maxHeight={150} label={t('The space after stage 0, after stage 1 and after stage 2', 'فضا پس از مرحلهٔ ۰، پس از مرحلهٔ ۱ و پس از مرحلهٔ ۲')}>
 			{#each [0, 1, 2] as p (p)}
 				<g transform="translate({p * 240} 4)">
-					<rect x="0" y="-2" width="210" height="124" rx="12" class="frame" />
+					<rect x="0" y="-2" width="210" height="{126 + 6 * (kf - 1)}" rx="12" class="frame" />
 					{#each cells.filter((c) => c.stage <= p) as c (c.name)}
 						<g class="cell {c.stage === p ? cls(c.i) : 'old'}">
 							<path d={c.d} class={c.fill ? 'fill' : ['v', 'w'].includes(c.name) ? 'pt' : 'line'} />
@@ -217,7 +217,7 @@
 					{@const pos = dotPos.get(i)!}
 					<g class="dot {cls(i)}" transform="translate({pos[0]} {pos[1]})">
 						<circle r={12 * kd} class="d" />
-						<SvgTeX x={0} y={0} tex={g.tex} size={15 * kd} color={alive.has(i) ? '#0b1122' : 'var(--ink-ghost)'} w={22 * kd} h={22 * kd} />
+						<SvgTeX x={0} y={0} tex={g.tex} size={13.5 * kd} color={alive.has(i) ? '#0b1122' : 'var(--ink-ghost)'} w={22 * kd} h={22 * kd} />
 					</g>
 				{/each}
 			</Svg>

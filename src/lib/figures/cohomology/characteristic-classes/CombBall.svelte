@@ -299,7 +299,7 @@
 		direction: ltr;
 		padding: 0.05rem 0.45rem;
 		border-radius: 999px;
-		font-family: var(--font-ui);
+		font-family: 'Inter Variable', var(--font-ui); /* always Latin digits */
 		font-size: 0.82rem;
 		font-weight: 700;
 		background: rgba(6, 10, 20, 0.85);

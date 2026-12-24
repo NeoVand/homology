@@ -43,8 +43,8 @@
 	];
 	const Z = $derived(
 		narrow
-			? { cw: 190, ch: 86, r: 42, rate: 20, cmp: 22, cur: 17, big: 22, price: 24, dy: [-20, 8, 30], ny: [-9, 19] }
-			: { cw: 124, ch: 60, r: 34, rate: 12.5, cmp: 14, cur: 10.5, big: 15, price: 17, dy: [-12, 8, 23], ny: [-6, 15] }
+			? { cw: 190, ch: 92, r: 45, rate: 19, cmp: 21, cur: 16, big: 20, price: 23, dy: [-19, 7, 30], ny: [-8, 18] }
+			: { cw: 126, ch: 64, r: 35, rate: 12, cmp: 13.5, cur: 10, big: 14, price: 16, dy: [-12, 6, 21], ny: [-6, 14] }
 	);
 	const fs = (n: number) => (n ? `${n}px` : null);
 	// rates[e] = units of v's currency for one unit of u's currency

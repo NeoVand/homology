@@ -31,7 +31,7 @@
 
 <svg
 	bind:this={svg}
-	class="svg {cls}"
+	class="svg homology-svg {cls}"
 	{viewBox}
 	role="img"
 	aria-label={label}
@@ -55,7 +55,8 @@
 		font-family: var(--font-body);
 		touch-action: manipulation;
 	}
-	.svg :global(text) {
+	/* only a default: with :where() it never outranks the size or colour a figure gives its own labels */
+	:global(:where(.homology-svg text)) {
 		fill: var(--ink);
 		font-size: 15px;
 	}

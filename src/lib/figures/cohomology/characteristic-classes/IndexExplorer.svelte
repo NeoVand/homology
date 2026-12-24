@@ -108,7 +108,7 @@
 				const px = ((i + 0.5) / nx) * W;
 				const py = ((j + 0.5) / ny) * H;
 				if (Math.abs(Math.hypot(px - toX(L.x), py - toY(L.y)) - L.r * S) < 13) continue;
-				if (zeros.some((z) => Math.hypot(px - toX(z.x), py - toY(z.y)) < 19)) continue;
+				if (zeros.some((z) => Math.hypot(px - toX(z.x), py - toY(z.y)) < 20)) continue;
 				const [vx, vy] = fieldAt(zeros, fromX(px), fromY(py));
 				const m = Math.hypot(vx, vy);
 				if (m < 1e-9) continue;
@@ -286,8 +286,8 @@
 				{#if mode === 'play'}
 					<circle r="24" fill="transparent" class="hit" role="button" tabindex="-1" aria-label={t('Move this zero', 'جابه‌جا کردن این صفر')} onpointerdown={(e) => start('zero', i, e)} />
 				{/if}
-				<circle r="13" fill="rgba(6,10,20,0.85)" stroke={zeroColour[z.kind]} stroke-width="2.4" pointer-events="none" />
-				<text y="5" text-anchor="middle" class="idx" fill={zeroColour[z.kind]} pointer-events="none">{sgn(indexOf[z.kind])}</text>
+				<circle r="14" fill="rgba(6,10,20,0.85)" stroke={zeroColour[z.kind]} stroke-width="2.4" pointer-events="none" />
+				<text dy="0.36em" text-anchor="middle" class="idx" fill={zeroColour[z.kind]} pointer-events="none">{sgn(indexOf[z.kind])}</text>
 			</g>
 		{/each}
 
@@ -402,7 +402,7 @@
 	}
 	.idx {
 		font-family: var(--font-ui);
-		font-size: 13px;
+		font-size: 11.5px;
 		font-weight: 700;
 	}
 	.readout {

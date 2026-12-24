@@ -105,19 +105,20 @@
 				{@const k = [x + c.tail[0], y + c.tail[1]]}
 				{@const ang = (Math.atan2(k[1] - h[1], k[0] - h[0]) * 180) / Math.PI}
 				{@const len = Math.hypot(k[0] - h[0], k[1] - h[1])}
+				{@const tw = signs ? 46 : 38}
 				<rect
-					x={-len / 2 - 24}
+					x={-len / 2 - tw / 2 - 5}
 					y="-22"
-					width={len + 48}
+					width={len + tw + 10}
 					height="44"
 					rx="22"
 					class="pair"
 					transform="translate({(h[0] + k[0]) / 2} {(h[1] + k[1]) / 2}) rotate({ang})"
 				/>
-				<rect x={h[0] - 19} y={h[1] - 12} width="38" height="24" rx="12" class="term" />
-				<rect x={k[0] - 19} y={k[1] - 12} width="38" height="24" rx="12" class="term" class:minus={signs} />
-				<SvgTeX x={h[0]} y={h[1]} tex={signs ? `+[${c.v}]` : `[${c.v}]`} size={14.5} color="var(--gold-pale)" w={40} />
-				<SvgTeX x={k[0]} y={k[1]} tex={signs ? `-[${c.v}]` : `[${c.v}]`} size={14.5} color={signs ? 'var(--rose)' : 'var(--gold-pale)'} w={40} />
+				<rect x={h[0] - tw / 2} y={h[1] - 12.5} width={tw} height="25" rx="12.5" class="term" />
+				<rect x={k[0] - tw / 2} y={k[1] - 12.5} width={tw} height="25" rx="12.5" class="term" class:minus={signs} />
+				<SvgTeX x={h[0]} y={h[1]} tex={signs ? `+[${c.v}]` : `[${c.v}]`} size={13.5} color="var(--gold-pale)" w={40} />
+				<SvgTeX x={k[0]} y={k[1]} tex={signs ? `-[${c.v}]` : `[${c.v}]`} size={13.5} color={signs ? 'var(--rose)' : 'var(--gold-pale)'} w={40} />
 			{/each}
 			<SvgTeX x={120} y={246} tex={String.raw`\cyc{\partial\partial\sigma = 0}`} size={17} w={236} />
 		</Svg>

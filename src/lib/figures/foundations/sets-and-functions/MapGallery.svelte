@@ -51,13 +51,13 @@
 					<path d={arrowPath(a[0], a[1], p.m, p.n)} class="arr" class:warn={collide} class:extra marker-end="url(#arrow-{collide ? 'amber' : extra ? 'rose' : 'ivory'})" />
 				{/each}
 				{#each Array(p.m) as _, i (i)}
-					<circle cx={LX} cy={yAt(i, p.m)} r="8.5" class="pt" class:rose={c.noArrow.includes(i) || c.manyArrows.includes(i)} />
-					<text x={LX} y={yAt(i, p.m) + 3.8} class="lb">{xs[i]}</text>
+					<circle cx={LX} cy={yAt(i, p.m)} r="9" class="pt" class:rose={c.noArrow.includes(i) || c.manyArrows.includes(i)} />
+					<text x={LX} y={yAt(i, p.m)} dy="0.35em" class="lb">{xs[i]}</text>
 				{/each}
 				{#each Array(p.n) as _, j (j)}
 					{@const missed = p.tone === 'good' && c.missed.includes(j)}
-					<circle cx={RX} cy={yAt(j, p.n)} r="8.5" class="pt" class:missed />
-					<text x={RX} y={yAt(j, p.n) + 3.8} class="lb">{ys[j]}</text>
+					<circle cx={RX} cy={yAt(j, p.n)} r="9" class="pt" class:missed />
+					<text x={RX} y={yAt(j, p.n)} dy="0.35em" class="lb">{ys[j]}</text>
 				{/each}
 				<text x={LX} y="13" class="setname">X</text>
 				<text x={RX} y="13" class="setname">Y</text>
@@ -126,7 +126,7 @@
 	}
 	.lb {
 		font-family: var(--font-ui);
-		font-size: 9.5px !important;
+		font-size: 9px !important;
 		font-weight: 700;
 		fill: #120d05 !important;
 		text-anchor: middle;
@@ -144,8 +144,7 @@
 	/* phones: two small panels per row, so their lettering grows */
 	@container figure (max-width: 34rem) {
 		.lb {
-			font-size: 11.5px !important;
-			transform: translateY(0.6px);
+			font-size: 10px !important;
 		}
 		.setname {
 			font-size: 15px !important;

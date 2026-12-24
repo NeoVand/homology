@@ -344,7 +344,7 @@
 	}
 	.vnum {
 		font-family: var(--font-ui);
-		font-size: 10px !important;
+		font-size: 9.3px !important;
 		font-weight: 700;
 		fill: #1a1206 !important;
 		text-anchor: middle;

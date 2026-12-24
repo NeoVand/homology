@@ -347,7 +347,7 @@
 		text-anchor: middle;
 		font-family: var(--font-ui);
 		font-size: calc(13px * var(--k, 1));
-		fill: var(--ink-ghost);
+		fill: var(--ink-faint);
 		pointer-events: none;
 	}
 	.val.nz {

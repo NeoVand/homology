@@ -307,6 +307,16 @@ distance between neighbours, so that no two ever touch; let colour or a flow tex
 the field and let the arrows only say which way. Leave out the arrows that would lie under
 a loop, a zero or a handle.
 
+**Numbers in discs, diamonds and pills.** Leave air: the ink of the label reaches about 60%
+of the way from the centre to the edge. `fitLabel(r, '+1')` from
+`$lib/components/svg/fit` gives the size; centre it with `dy="0.36em"` and
+`text-anchor="middle"`. A diamond has to be larger than a disc for the same label.
+
+**Focus.** The focus ring is for the keyboard. Never style `:focus` in a figure, only
+`:focus-visible`, and never let `onfocus` switch on a highlight that a mouse click would leave
+behind (test `e.currentTarget.matches(':focus-visible')` first). `app.css` and the root layout
+keep the rings of clicked shapes away.
+
 ### 3D (`three/` and `$lib/three/*`)
 
 ```svelte

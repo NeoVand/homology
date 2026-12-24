@@ -3,6 +3,7 @@
 	// im(×a) ⊆ ker(×b). Exact in the middle when the two are equal; otherwise the
 	// leftover ker/im (rose) is a first taste of homology.
 	import Svg from '$lib/components/svg/Svg.svelte';
+	import { fitLabel } from '$lib/components/svg/fit';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -36,6 +37,7 @@
 	const xs = $derived(els.map((x) => x0 + ((W - x0 - 24) * x) / Math.max(1, n - 1)));
 	// the numbers are written on the dots, which shrink when twelve must fit on a phone
 	const rad = $derived(Math.min(12, (0.4 * (W - x0 - 24)) / Math.max(1, n - 1)));
+	const size = $derived(fitLabel(rad, n - 1, 12.5));
 	const yA = 24;
 	const yB = 146;
 	const yC = 268;
@@ -43,7 +45,7 @@
 
 {#snippet dot(x: number, y: number, fill: string, dark: boolean)}
 	<circle cx={xs[x]} cy={y} r={rad} {fill} stroke="#0b1020" stroke-width="1" />
-	<text x={xs[x]} y={y + 4.4} text-anchor="middle" class="num" class:dark>{x}</text>
+	<text x={xs[x]} {y} dy="0.36em" text-anchor="middle" class="num" class:dark style="font-size:{size}px">{x}</text>
 {/snippet}
 
 <div class="ex" bind:clientWidth={cw}>
@@ -169,7 +171,6 @@
 	}
 	.num {
 		font-family: var(--font-ui);
-		font-size: 12.5px !important;
 		font-weight: 600;
 		fill: var(--ink-dim) !important;
 	}
@@ -243,9 +244,6 @@
 	}
 	/* phones: the drawing is scaled down, so its labels grow */
 	@container figure (max-width: 34rem) {
-		.num {
-			font-size: 12px !important;
-		}
 		.maplbl {
 			font-size: 13px !important;
 		}

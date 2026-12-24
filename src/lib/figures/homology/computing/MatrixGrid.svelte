@@ -46,6 +46,8 @@
 	// long names of columns stand on end
 	const longest = $derived(Math.max(1, ...colNames.map((c) => c.length)));
 	const upright = $derived(longest * 7.6 < w - 3);
+	/** an entry on a coloured chip needs air around it, above all a negative one */
+	const size = (v: string, chip: boolean) => (chip ? Math.min(fs, (w - 13) / (0.6 * v.length), (h - 3) * 0.74) : fs);
 	const left = $derived(20 + 8 * Math.max(1, ...rowNames.map((r) => r.length)));
 	const top = $derived(upright ? 26 : 12 + 8 * longest);
 	const W = $derived(left + C * w + 14);
@@ -121,7 +123,7 @@
 						<circle class="zero" class:gold={free.has(j)} r={C <= 5 ? 2 : 1.5} />
 					{:else}
 						{#key v}
-							<text class="v {k ?? ''}" y={fs * 0.35} style="font-size:{fs}px">{v}</text>
+							<text class="v {k ?? ''}" dy="0.36em" style="font-size:{size(v, !!k)}px">{v}</text>
 						{/key}
 					{/if}
 				</g>

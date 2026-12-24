@@ -413,7 +413,7 @@
 		}
 	}
 	.tf :global(.lbl3d.sign3d) {
-		font-family: var(--font-ui);
+		font-family: 'Inter Variable', var(--font-ui); /* always Latin digits; the Persian font would seat them too high */
 		font-weight: 700;
 		font-size: 0.82rem;
 		padding: 0.05rem 0.4rem;

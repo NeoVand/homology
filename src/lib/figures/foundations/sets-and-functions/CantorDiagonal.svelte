@@ -76,7 +76,7 @@
 			<text x={X0 - 30} y={yR(i) + 5.5} class="d">0.</text>
 			{#each Array.from({ length: N + 1 }, (_, j) => j) as j (j)}
 				{@const on = i === j}
-				{#if on}<circle cx={xC(j)} cy={yR(i)} r="12" class="ring" class:done={i < step} class:now={i === step - 1} />{/if}
+				{#if on}<circle cx={xC(j)} cy={yR(i)} r="13.2" class="ring" class:done={i < step} class:now={i === step - 1} />{/if}
 				<text x={xC(j)} y={yR(i) + 5.5} class="d" class:diag={on && i < step}>{list[i][j]}</text>
 			{/each}
 			<text x={xC(N + 1) - 6} y={yR(i) + 5.5} class="d faint">…</text>

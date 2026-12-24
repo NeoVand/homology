@@ -153,7 +153,7 @@
 					{#if h.length === 2}<path d={chevron(h[0], h[1])} class="chev" />{/if}
 					{#each h as p, i (i)}
 						<circle cx={p[0]} cy={p[1]} r="11" style="fill:{tone[now.v[i][1]]}" class="ring" />
-						<text x={p[0]} y={p[1] + 4.5} text-anchor="middle" class="n">{now.v[i][1]}</text>
+						<text x={p[0]} y={p[1]} dy="0.36em" text-anchor="middle" class="n">{now.v[i][1]}</text>
 						<SvgTeX x={i === 2 ? p[0] + 24 : p[0]} y={i === 2 ? p[1] : p[1] + 22} tex={now.v[i][0]} size={13} color="var(--ink-dim)" w={30} h={18} />
 					{/each}
 					<SvgTeX x={149} y={52} tex="f" size={17} color="var(--gold-bright)" w={24} h={22} />
@@ -171,7 +171,7 @@
 					{#if image.length === 1}<circle cx={L[image[0]][0]} cy={L[image[0]][1]} r="17" class="here" />{/if}
 					{#each L as p, i (i)}
 						<circle cx={p[0]} cy={p[1]} r="11" style="fill:{tone[i]}" class="ring" />
-						<text x={p[0]} y={p[1] + 4.5} text-anchor="middle" class="n">{i}</text>
+						<text x={p[0]} y={p[1]} dy="0.36em" text-anchor="middle" class="n">{i}</text>
 					{/each}
 				</Svg>
 			</div>

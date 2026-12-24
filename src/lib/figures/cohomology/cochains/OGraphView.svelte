@@ -635,10 +635,10 @@
 	}
 	.pill {
 		display: inline-block;
-		padding: 0.05em 0.42em 0.08em;
+		padding: 0.14em 0.55em;
 		border-radius: 999px;
 		font-family: var(--font-ui);
-		font-size: calc(13px * var(--ls, 1));
+		font-size: calc(12.5px * var(--ls, 1));
 		font-weight: 650;
 		line-height: 1.35;
 		font-variant-numeric: tabular-nums;
@@ -658,14 +658,18 @@
 	.pill :global(.katex) {
 		font-size: 1.05em;
 	}
+	/* a fraction is twice as tall as a digit */
+	.pill:has(:global(.mfrac)) {
+		padding: 0.42em 0.62em;
+	}
 	.vpill {
-		font-size: calc(12.5px * var(--ls, 1));
+		font-size: calc(12px * var(--ls, 1));
 	}
 	.small2 {
-		font-size: calc(11.5px * var(--ls, 1));
-		padding: 0 0.38em 0.04em;
+		font-size: calc(11px * var(--ls, 1));
+		padding: 0.1em 0.5em;
 	}
 	.tri-pill {
-		font-size: calc(12px * var(--ls, 1));
+		font-size: calc(11.5px * var(--ls, 1));
 	}
 </style>

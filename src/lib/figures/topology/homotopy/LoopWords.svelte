@@ -189,8 +189,8 @@
 				<path d={p.d} fill="none" stroke={colorOf(p.x)} stroke-width="2.2" stroke-opacity={off ? 0.4 : 1} stroke-dasharray={off ? '5 4' : undefined} filter={off ? undefined : 'url(#glow)'} />
 				<line x1={p.arrow[0][0]} y1={p.arrow[0][1]} x2={p.arrow[1][0]} y2={p.arrow[1][1]} stroke={colorOf(p.x)} stroke-width="2" marker-end="url(#arrow-{isA(p.x) ? 'gold' : 'teal'})" />
 				{#if word.length <= 8}
-					<circle cx={p.mid[0]} cy={p.mid[1]} r="8" fill="#0b1122" stroke={colorOf(p.x)} stroke-width="1.2" />
-					<text x={p.mid[0]} y={p.mid[1] + 3.6} text-anchor="middle" class="num">{p.i + 1}</text>
+					<circle cx={p.mid[0]} cy={p.mid[1]} r="8.5" fill="#0b1122" stroke={colorOf(p.x)} stroke-width="1.2" />
+					<text x={p.mid[0]} y={p.mid[1]} dy="0.36em" text-anchor="middle" class="num">{p.i + 1}</text>
 				{/if}
 			{/each}
 			<circle cx={FX} cy={FY} r="5.5" fill="url(#vertex-fill)" stroke="#060912" stroke-width="1.2" />
@@ -354,7 +354,7 @@
 	}
 	.num {
 		font-family: var(--font-ui);
-		font-size: 10px;
+		font-size: 9.5px;
 		font-weight: 600;
 		fill: var(--ink-bright);
 	}

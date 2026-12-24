@@ -230,7 +230,7 @@
 			>
 				<circle cx={p[0]} cy={p[1]} r="16" class="hit" />
 				<circle cx={p[0]} cy={p[1]} r="12.5" class="dot" />
-				<text x={p[0]} y={p[1] + 4.5} class="num">{x}</text>
+				<text x={p[0]} y={p[1]} dy="0.36em" class="num">{x}</text>
 			</g>
 		{/each}
 	</Svg>
@@ -403,8 +403,10 @@
 	/* phones: the diagram shrinks, so its numbers grow */
 	@container figure (max-width: 34rem) {
 		.num {
-			font-size: 14px !important;
-			transform: translateY(0.8px);
+			font-size: 13px !important;
+		}
+		.dot {
+			r: 14.5px;
 		}
 	}
 </style>

@@ -217,7 +217,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.3rem;
-		padding: 0.25rem 0.55rem;
+		padding: 0.3rem 0.7rem;
 		border-radius: 999px;
 		border: 1px solid rgba(164, 147, 255, 0.5);
 		background: rgba(164, 147, 255, 0.14);

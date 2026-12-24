@@ -59,7 +59,7 @@
 				}}
 			>
 				<circle cx={x} cy={y} r={active ? 17 : 15} class="disc" />
-				<text {x} y={y + 5} text-anchor="middle" class="num">{num(binom(m, j))}</text>
+				<text {x} {y} dy="0.36em" text-anchor="middle" class="num">{num(binom(m, j))}</text>
 			</g>
 		{/each}
 	{/each}
@@ -79,7 +79,7 @@
 	}
 	.num {
 		font-family: var(--font-ui);
-		font-size: 14px !important;
+		font-size: 12.5px !important;
 		fill: var(--ink-dim) !important;
 		pointer-events: none;
 		font-variant-numeric: tabular-nums;

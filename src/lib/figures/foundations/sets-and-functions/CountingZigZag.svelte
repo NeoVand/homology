@@ -16,7 +16,7 @@
 	const X0 = 210;
 	const DX = 35;
 	const Y = 104;
-	const R = 13;
+	const R = 14;
 	const xOf = (z: number) => X0 + z * DX;
 	const ints = Array.from({ length: N }, (_, i) => i - M);
 	const list = Array.from({ length: N }, (_, k) => zigzag(k));
@@ -70,7 +70,7 @@
 		>
 			<rect x={xOf(z) - DX / 2} y={Y - 22} width={DX} height="44" class="hit" />
 			<circle cx={xOf(z)} cy={Y} r={R} class="disc" />
-			<text x={xOf(z)} y={Y + 4.5} class="n">{minus(z)}</text>
+			<text x={xOf(z)} y={Y} dy="0.36em" class="n">{minus(z)}</text>
 		</g>
 	{/each}
 
@@ -132,7 +132,7 @@
 	}
 	.n {
 		font-family: var(--font-ui);
-		font-size: 12.5px !important;
+		font-size: 11.5px !important;
 		font-weight: 650;
 		fill: var(--ink-dim) !important;
 		text-anchor: middle;
@@ -203,7 +203,9 @@
 	}
 	/* phones: the strip shrinks, so its numbers grow */
 	@container figure (max-width: 34rem) {
-		.n,
+		.n {
+			font-size: 12.5px !important;
+		}
 		.k,
 		.z {
 			font-size: 15px !important;

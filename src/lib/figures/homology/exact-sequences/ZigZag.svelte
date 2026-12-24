@@ -131,7 +131,7 @@
 				{@const T = tri(x, y + 12)}
 				{@const active = !!(st.fill || st.loop || st.zero)}
 				<rect x={x - W / 2} y={y - H / 2} width={W} height={H} rx="12" class="cell" class:active class:end={step === 6 && (key === '0-2' || key === '1-0')} />
-				<SvgTeX x={x} y={y - H / 2 + 16 + 2 * (k - 1)} tex={groupTeX[key]} size={15 * k} color={active ? 'var(--gold-pale)' : 'var(--ink-dim)'} w={W} h={22 * k} />
+				<SvgTeX x={x} y={y - H / 2 + 18 + 4 * (k - 1)} tex={groupTeX[key]} size={15 * k} color={active ? 'var(--gold-pale)' : 'var(--ink-dim)'} w={W} h={22 * k} />
 				<!-- the underlying complex, faint -->
 				{#if kind[c] !== 'A'}
 					<polygon points={pts(T)} class="tri-faint" class:xa={kind[c] === 'XA'} />

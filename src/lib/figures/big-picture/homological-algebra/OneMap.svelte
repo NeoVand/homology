@@ -3,6 +3,7 @@
 	// Its kernel is Tor(ℤ/d, G) and also Hom(ℤ/d, G); its cokernel G/dG is ℤ/d ⊗ G and also Ext(ℤ/d, G).
 	import { t, num, isolateMath } from '$lib/i18n';
 	import Svg from '$lib/components/svg/Svg.svelte';
+	import { fitLabel } from '$lib/components/svg/fit';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -25,6 +26,7 @@
 	const cx = $derived(narrow ? W / 2 + 26 : W / 2 + 40);
 	const X = $derived((v: number) => cx + (kind === 'Z' ? v : v - (n - 1) / 2) * step);
 	const r = $derived(Math.min(13.5, step * 0.42));
+	const size = $derived(fitLabel(r, M.elements.some((v) => v < 0 || v > 9) ? '−9' : '9'));
 	const Y = { top: 40, bot: 190, cok: 292 };
 	const XC = $derived((c: number) => cx + (c - (g - 1) / 2) * Math.min(narrow ? 44 : 62, (W - 110) / g));
 
@@ -147,11 +149,11 @@
 			>
 				<rect x={-step / 2} y="-26" width={step} height="52" fill="transparent" />
 				<circle {r} />
-				<text text-anchor="middle" dy="4.5">{v < 0 ? `−${-v}` : v}</text>
+				<text text-anchor="middle" dy="0.36em" style="font-size:{size}px">{v < 0 ? `−${-v}` : v}</text>
 			</g>
 			<g transform="translate({X(v)} {Y.bot})" class="tgt" class:hit={M.classOf(v) === 0} class:on={picked !== null && M.image(picked) === v} style="--h:{hue(v)}">
 				<circle {r} />
-				<text text-anchor="middle" dy="4.5">{v < 0 ? `−${-v}` : v}</text>
+				<text text-anchor="middle" dy="0.36em" style="font-size:{size}px">{v < 0 ? `−${-v}` : v}</text>
 			</g>
 		{/each}
 		{#each Array.from({ length: g }, (_, c) => c) as c (c)}

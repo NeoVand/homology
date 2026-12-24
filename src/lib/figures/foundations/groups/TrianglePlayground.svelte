@@ -202,7 +202,7 @@
 				<g transform="translate({p[0]},{p[1]})">
 					<circle r="15" fill={corners[i].fill} fill-opacity="0.18" />
 					<circle r="11.5" fill={corners[i].fill} stroke="#0b1020" stroke-width="1.2" />
-					<text class="corner" text-anchor="middle" dy="4.6">{corners[i].name}</text>
+					<text class="corner" text-anchor="middle" dy="0.36em">{corners[i].name}</text>
 				</g>
 			{/each}
 		</Svg>

@@ -195,7 +195,7 @@
 			vertexStroke={(v) => (f[v] === null ? 'rgba(206,198,176,0.6)' : undefined)}
 			vertexText={(v) => (f[v] === null ? '?' : null)}
 			vertexTextColor={() => 'var(--gold-pale)'}
-			vertexTextSize={13}
+			vertexTextSize={12}
 			vertexLabel={(v) => (f[v] === null ? null : signed(f[v]!, false))}
 			vertexLabelColor={(v) => (current?.v === v ? 'var(--teal)' : 'var(--gold-bright)')}
 			selectedVertex={run ? null : selected}

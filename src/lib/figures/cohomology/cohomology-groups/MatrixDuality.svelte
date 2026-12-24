@@ -91,7 +91,7 @@
 				{tris}
 				autoPlace
 				vertexRadius={13}
-				vertexTextSize={13}
+				vertexTextSize={12}
 				vertexText={(v) => String(v)}
 				vertexNumber={(v) => v}
 				vertexFill={(v) => paint(0, v) ?? '#a59f8f'}

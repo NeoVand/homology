@@ -158,7 +158,7 @@
 					{#each pathsIn(s.st, at.x, at.y) as p, i (i)}
 						<path d={p.d} class="ln" style="stroke:{p.c}" />
 					{/each}
-					<text x={at.x + CW / 2} y={at.y + CH - 5} class="dim" class:big={narrow}>{narrow ? '' : t(`${s.k} circle${s.k === 1 ? '' : 's'} · `, `${num(s.k)} حلقه · `)}{t('dim', 'بُعد')} {num(2 ** s.k)}</text>
+					<text x={at.x + CW / 2} y={at.y + CH - 7} class="dim" class:big={narrow}>{narrow ? '' : t(`${s.k} circle${s.k === 1 ? '' : 's'} · `, `${num(s.k)} حلقه · `)}{t('dim', 'بُعد')} {num(2 ** s.k)}</text>
 				</g>
 			{/each}
 		</svg>

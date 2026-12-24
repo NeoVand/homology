@@ -145,7 +145,7 @@
 		{#each L.Y as y, j (j)}
 			{#if mode === 'pull'}
 				<circle cx={y[0]} cy={y[1]} r="14" class="val" style="fill:{temp(j)}" />
-				<text x={y[0]} y={y[1] + 5} class="num">{g[j]}</text>
+				<text x={y[0]} y={y[1]} dy="0.36em" class="num">{g[j]}</text>
 			{:else}
 				<circle cx={y[0]} cy={y[1]} r="8" class="ypt" />
 			{/if}
@@ -162,7 +162,7 @@
 				{@const q = along(x, y, 1 - p.current)}
 				<circle cx={x[0]} cy={x[1]} r="8" class="xpt ghost" />
 				<circle cx={q[0]} cy={q[1]} r="14" class="val" style="fill:{temp(f[i])}" />
-				<text x={q[0]} y={q[1] + 5} class="num">{g[f[i]]}</text>
+				<text x={q[0]} y={q[1]} dy="0.36em" class="num">{g[f[i]]}</text>
 			{/if}
 		{/each}
 	</Svg>
@@ -232,7 +232,7 @@
 	}
 	.num {
 		font-family: var(--font-ui);
-		font-size: 13.5px !important;
+		font-size: 12.5px !important;
 		font-weight: 650;
 		fill: #0b1122 !important;
 		text-anchor: middle;

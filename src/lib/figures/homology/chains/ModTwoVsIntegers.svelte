@@ -111,7 +111,7 @@
 		{/each}
 		{#if both || shared}
 			<rect x={badge[0] - 20} y={badge[1] - 15} width="40" height="30" rx="15" class="badge-bg" class:zero={!shared} class:single={!both} />
-			<SvgTeX x={badge[0]} y={badge[1]} tex={shared ? fmt(shared) : '0'} size={19} color={!shared ? 'var(--gold-bright)' : both ? 'var(--rose)' : 'var(--teal)'} w={50} />
+			<SvgTeX x={badge[0]} y={badge[1]} tex={shared ? fmt(shared) : '0'} size={17.5} color={!shared ? 'var(--gold-bright)' : both ? 'var(--rose)' : 'var(--teal)'} w={50} />
 		{/if}
 	</Svg>
 

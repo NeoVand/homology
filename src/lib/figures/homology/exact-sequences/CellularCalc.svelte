@@ -110,7 +110,7 @@
 						{#each geom.corners as c, i (i)}
 							{@const vc = P.cornerClass[i]}
 							<circle cx={c[0]} cy={c[1]} r="10.5" fill={vertexColors[vc % vertexColors.length]} stroke="#060912" stroke-width="1.5" />
-							<text x={c[0]} y={c[1] + 4.4} text-anchor="middle" class="vl">{vName(vc)}</text>
+							<text x={c[0]} y={c[1]} dy="0.36em" text-anchor="middle" class="vl">{vName(vc)}</text>
 						{/each}
 					</Svg>
 					<div class="wordtex"><TeX tex={wordTeX(P.letters)} /></div>

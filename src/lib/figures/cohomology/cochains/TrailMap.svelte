@@ -219,6 +219,11 @@
 	.painter {
 		padding: 0.6rem 0.6rem 0.2rem;
 	}
+	@media (max-width: 560px) {
+		.painter {
+			padding-top: 1.1rem; /* the highest label hangs over the edge of the map */
+		}
+	}
 	.layer {
 		pointer-events: none;
 	}

@@ -163,8 +163,8 @@
 			</g>
 		{/if}
 		<g class="my" style="transform: translateX({sx(y)}px)">
-			<circle cx="0" cy="108" r="10" class="yd" />
-			<text x="0" y="112" class="ml dark">y</text>
+			<circle cx="0" cy="108" r="11" class="yd" />
+			<text x="0" y="110.8" class="ml dark">y</text>
 		</g>
 	</Svg>
 
@@ -334,11 +334,11 @@
 			font-size: 26px !important;
 		}
 		.ml.dark {
-			font-size: 21px !important;
-			transform: translateY(3px);
+			font-size: 19px !important;
+			transform: translateY(4px);
 		}
 		.yd {
-			r: 14px;
+			r: 15px;
 			cy: 111px;
 		}
 	}

@@ -185,9 +185,9 @@
 		{#each annulusEdges as [i, j], k (k)}
 			{@const on = edgeOn(i, j)}
 			{@const m = lerp(i, j, 0.47)}
-			{@const wide = form === 'angle' ? 34 : 54}
-			<rect x={m[0] - wide / 2} y={m[1] - 16} width={wide} height="32" rx="16" class="plate" class:on />
-			<SvgTeX x={m[0]} y={m[1]} tex={valueTeX(cochain[k])} color={on ? 'var(--gold-bright)' : 'var(--ink)'} size={form === 'angle' ? 20 : 18.5} w={64} h={32} />
+			{@const wide = form === 'angle' ? (cochain[k] < 0 ? 48 : 36) : 60}
+			<rect x={m[0] - wide / 2} y={m[1] - 18} width={wide} height="36" rx="18" class="plate" class:on />
+			<SvgTeX x={m[0]} y={m[1]} tex={valueTeX(cochain[k])} color={on ? 'var(--gold-bright)' : 'var(--ink)'} size={form === 'angle' ? 17 : 16.5} w={64} h={32} />
 		{/each}
 		{#each annulusPos as p, v (v)}
 			{@const q = px(p)}
