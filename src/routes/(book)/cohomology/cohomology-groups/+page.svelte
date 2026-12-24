@@ -72,7 +72,7 @@
 		{
 			title: 'History of Homological Algebra',
 			author: 'Charles Weibel',
-			url: 'https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
+			url: 'https://web.archive.org/web/20250302144919/https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
 			note: 'How cohomology was discovered in 1935, who named the coboundary, and how the universal coefficient problem was solved. Readable history with exact references.',
 			kind: 'paper' as const,
 			free: true

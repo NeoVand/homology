@@ -100,7 +100,7 @@
 		{
 			title: 'History of Homological Algebra',
 			author: 'Charles A. Weibel',
-			url: 'https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
+			url: 'https://web.archive.org/web/20250302144919/https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
 			note: 'A forty-page history with exact dates and references (in I. M. James, ed., History of Topology, 1999). Among much else it tells how Eilenberg and Mac Lane invented functors and natural isomorphisms in 1942 while making sense of the universal coefficient theorem.',
 			kind: 'paper',
 			free: true

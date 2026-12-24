@@ -87,7 +87,7 @@
 		{
 			title: 'History of Homological Algebra',
 			author: 'Charles A. Weibel',
-			url: 'https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
+			url: 'https://web.archive.org/web/20250302144919/https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
 			note: 'اینکه ⁦Tor⁩ و ⁦Ext⁩، اصل‌ها، رسته‌های آبلی و دنباله‌های طیفی از کجا آمدند، با تاریخ‌های دقیق و آدم‌هایی که در کار بودند (در کتاب ⁦History of Topology⁩، به ویراستاریِ ⁦I. M. James⁩، ۱۹۹۹).',
 			kind: 'paper',
 			free: true

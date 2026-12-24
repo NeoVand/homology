@@ -72,7 +72,7 @@
 		{
 			title: 'History of Homological Algebra',
 			author: 'Charles Weibel',
-			url: 'https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
+			url: 'https://web.archive.org/web/20250302144919/https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
 			note: 'اینکه کوهمولوژی چطور در ۱۹۳۵ کشف شد، چه کسی نامِ هم‌مرز را گذاشت، و مسئلهٔ ضرایب جهانی چطور حل شد. تاریخی خواندنی با مرجع‌های دقیق.',
 			kind: 'paper' as const,
 			free: true

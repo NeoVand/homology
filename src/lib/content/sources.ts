@@ -488,7 +488,7 @@ export const sources: SourceGroup[] = [
 			{
 				title: 'History of Homological Algebra',
 				author: 'Charles Weibel',
-				url: 'https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
+				url: 'https://web.archive.org/web/20250302144919/https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
 				note: 'Who did what, and when: de Rham, Čech, Whitney, Leray, Cartan, Eilenberg, Grothendieck.',
 				kind: 'paper',
 				free: true

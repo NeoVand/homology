@@ -99,7 +99,7 @@
 		{
 			title: 'History of Homological Algebra',
 			author: 'Charles A. Weibel',
-			url: 'https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
+			url: 'https://web.archive.org/web/20250302144919/https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
 			note: 'تاریخی چهل‌صفحه‌ای با تاریخ‌ها و مرجع‌های دقیق (در کتاب ⁦History of Topology⁩، ویراستهٔ ⁦I. M. James⁩، ۱۹۹۹). از جمله تعریف می‌کند که آیلنبرگ و مک‌لین در سال ۱۹۴۲، وقتی می‌خواستند از قضیهٔ ضرایب جهانی سر دربیاورند، چگونه تابعگون‌ها و یک‌ریختی‌های طبیعی را ابداع کردند.',
 			kind: 'paper',
 			free: true

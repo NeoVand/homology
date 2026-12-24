@@ -87,7 +87,7 @@
 		{
 			title: 'History of Homological Algebra',
 			author: 'Charles A. Weibel',
-			url: 'https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
+			url: 'https://web.archive.org/web/20250302144919/https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
 			note: 'Where Tor, Ext, the axioms, abelian categories and spectral sequences came from, with exact dates and the people involved (in I. M. James, ed., History of Topology, 1999).',
 			kind: 'paper',
 			free: true
@@ -291,7 +291,7 @@
 		The snake lemma has an unusual distinction: it has been proved in a feature film. <em>It’s My Turn</em> (1980) opens
 		with Jill Clayburgh, as a mathematics professor, chasing exactly this diagram on a blackboard: “Let me just show you how to
 		construct the map … which is the fun of the lemma anyhow.” A student objects that the lift is “not unique”, and she answers that it
-		is unique “up to an element of the image of \(f\)” (her \(f\) is our \(i\)) — the very check in the second paragraph of the proof
+		is unique “up to an element in the image of \(f\)” (her \(f\) is our \(i\)) — the very check in the second paragraph of the proof
 		above. The construction ends, as it should, with the words “And that’s the snake” <Cite k="its-my-turn1980" />.
 	</p>
 </History>

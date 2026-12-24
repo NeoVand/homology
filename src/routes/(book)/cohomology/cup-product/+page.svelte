@@ -73,7 +73,7 @@
 		{
 			title: 'History of Homological Algebra',
 			author: 'Charles Weibel',
-			url: 'https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
+			url: 'https://web.archive.org/web/20250302144919/https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
 			note: 'Where the history box of this chapter comes from: Alexander and Kolmogorov in Moscow in 1935, and Whitney naming “cup” and “cap”.',
 			kind: 'paper' as const,
 			free: true

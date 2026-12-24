@@ -73,7 +73,7 @@
 		{
 			title: 'History of Homological Algebra',
 			author: 'Charles Weibel',
-			url: 'https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
+			url: 'https://web.archive.org/web/20250302144919/https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
 			note: 'سرچشمهٔ کادرِ تاریخیِ این فصل: الکساندر و کولموگوروف در مسکوِ ۱۹۳۵، و ویتنی که نام‌های «کاپ» و «کَپ» را گذاشت.',
 			kind: 'paper' as const,
 			free: true
