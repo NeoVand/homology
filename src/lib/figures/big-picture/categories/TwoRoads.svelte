@@ -84,7 +84,7 @@
 {/snippet}
 
 <div class="roads" bind:clientWidth={width}>
-	<Svg viewBox="0 0 640 410" maxHeight={450} label={t('A square of temperature conversions with a thermometer at each corner; both routes from the top left to the bottom right give the same reading', 'مربعی از تبدیل‌های دما با یک دماسنج در هر گوشه؛ هر دو راه از گوشهٔ بالا چپ به گوشهٔ پایین راست یک دما به دست می‌دهند')}>
+	<Svg viewBox="0 0 640 410" maxHeight={450} label={t('A square of temperature conversions with a thermometer at each corner; two routes lead from the top left to the bottom right', 'مربعی از تبدیل‌های دما با یک دماسنج در هر گوشه؛ دو راه از گوشهٔ بالا چپ به گوشهٔ پایین راست می‌رسند')}>
 		<!-- arrows -->
 		<path d="M {TL[0] + W / 2 + 8} {TL[1]} L {TR[0] - W / 2 - 10} {TR[1]}" class="ar a" marker-end="url(#arrow-gold)" />
 		<path d="M {TR[0]} {TR[1] + H / 2 + 8} L {BR[0]} {BR[1] - H / 2 - 10}" class="ar a" class:odd={!commutes && arrived} marker-end="url(#arrow-gold)" />

@@ -287,7 +287,7 @@
 	</li>
 </ul>
 
-<p>Those are all “sets with structure, and functions that respect it”. Now three categories of a different flavour.</p>
+<p>Apart from \(\mathsf{hTop}\), whose arrows are classes of functions, those are all “sets with structure, and functions that respect it”. Now three categories of a different flavour.</p>
 
 <Example title="A partially ordered set is a category">
 	<p>
