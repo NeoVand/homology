@@ -4,6 +4,7 @@ import { katexOptions } from '$lib/katex/macros.js';
 import { buildTeX, formulas } from './formulas';
 import { machines, rules } from './negations';
 import { greek, symbols } from './symbols';
+import { pairs } from './sameness';
 
 const render = (s: string) => katex.renderToString(s, { ...katexOptions, throwOnError: true });
 
@@ -34,7 +35,8 @@ describe('negation machine data', () => {
 		for (const r of rules) expect(() => render(r.tex)).not.toThrow();
 		for (const m of machines) {
 			for (const s of m.steps) {
-				expect(() => render(s.tex)).not.toThrow();
+				expect(() => render(s.tex.replace('@@', ''))).not.toThrow();
+				expect(() => render(`\\begin{gathered}${s.tex.replace('@@', '\\\\')}\\end{gathered}`)).not.toThrow();
 				for (const x of inlineMath(s.note)) expect(() => render(x)).not.toThrow();
 				expect(s.rule).toBeLessThan(rules.length);
 			}
@@ -70,6 +72,19 @@ describe('symbol dictionary data', () => {
 			'nu', 'xi', 'omicron', 'pi', 'rho', 'sigma', 'tau', 'upsilon', 'phi', 'chi', 'psi', 'omega'
 		]);
 		for (const g of greek) expect(g.upper.length, g.name).toBeGreaterThan(1);
+	});
+});
+
+describe('the ladder of sameness', () => {
+	it('whatever passes a strict test passes the looser ones', () => {
+		for (const p of pairs) {
+			const [eq, iso, ho] = p.holds;
+			expect(!eq || iso, p.id).toBe(true);
+			expect(!iso || ho, p.id).toBe(true);
+		}
+	});
+	it('each step of the ladder is shown to be a real step', () => {
+		expect(new Set(pairs.map((p) => p.holds.filter(Boolean).length))).toEqual(new Set([0, 1, 2, 3]));
 	});
 });
 
