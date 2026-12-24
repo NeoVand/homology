@@ -178,8 +178,14 @@
 		color: var(--ink-dim);
 	}
 	.chip {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
 		min-height: 2.1rem;
-		padding: 0.2rem 0.65rem;
+		/* only formulas in here: measured by their own font they sit in the middle, in both languages */
+		font-family: KaTeX_Main;
+		line-height: 1;
+		padding: 0.34rem 0.65rem 0.16rem;
 		border-radius: 999px;
 		border: 1px solid var(--line);
 		background: rgba(216, 178, 110, 0.05);
