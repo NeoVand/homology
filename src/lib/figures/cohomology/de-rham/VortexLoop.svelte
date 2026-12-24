@@ -122,9 +122,9 @@
 	</FieldView>
 	<Controls>
 		<span class="lbl ui">{t('Loop:', 'طوقه:')}</span>
-		<Button variant="subtle" onclick={() => (points = shapes.once())}>{t('Once around', 'یک بار دورِ سوراخ')}</Button>
-		<Button variant="subtle" onclick={() => (points = shapes.twice())}>{t('Twice around', 'دو بار دورِ سوراخ')}</Button>
-		<Button variant="subtle" onclick={() => (points = shapes.off())}>{t('Not around', 'کنار سوراخ')}</Button>
+		<Button variant="subtle" onclick={() => (points = shapes.once())}>{t('Once around', 'یک بار دورِ حفره')}</Button>
+		<Button variant="subtle" onclick={() => (points = shapes.twice())}>{t('Twice around', 'دو بار دورِ حفره')}</Button>
+		<Button variant="subtle" onclick={() => (points = shapes.off())}>{t('Not around', 'کنار حفره')}</Button>
 		<Button variant="subtle" onclick={() => (points = shapes.back())}>{t('Backwards', 'وارونه')}</Button>
 		<Segmented
 			bind:value={overlay}

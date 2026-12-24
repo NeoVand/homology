@@ -145,7 +145,7 @@
 		}
 		sol.add(heads(aHeads, violet, 0.13));
 		scene.add(sol);
-		const lblIn = label([0, 2.62, 0], tex(`\\mathbf B \\ne 0 \\text{ ${t('inside', 'درون')}}`), { className: 'teal small' });
+		const lblIn = label([-1.32, 1.72, 0], tex(`\\mathbf B \\ne 0 \\text{ ${t('inside', 'درون')}}`), { className: 'teal small' });
 		const lblOut = label([1.75, -1.75, 0], tex('\\mathbf B = 0,\\ \\mathbf A = \\tfrac{\\Phi}{2\\pi}\\,d\\theta'), { className: 'violet small' });
 
 		// ── particles carried by the field: B around the wire or the ring; B inside and A outside the solenoid ──
@@ -333,8 +333,7 @@
 	<div class="readout">
 		{#if mode === 'solenoid'}
 			<div class="eqs">
-				<TeX tex={String.raw`\text{${t('phase', 'فاز')}} = \frac{q}{\hbar}\oint_\gamma \mathbf A\cdot d\mathbf l`} />
-				<TeX tex={String.raw`= ${value}\;\frac{q}{\hbar}\Phi`} />
+				<TeX tex={String.raw`\text{${t('phase', 'فاز')}} = \frac{q}{\hbar}\oint_\gamma \mathbf A\cdot d\mathbf l = ${value}\;\frac{q}{\hbar}\Phi`} />
 				<span class="ui">{t('computed along the loop', 'محاسبه‌شده روی طوقه')}</span>
 			</div>
 			<p class="note">

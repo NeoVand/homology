@@ -204,7 +204,7 @@
 			options={[
 				{ value: 'angle', label: 'dθ' },
 				{ value: 'xdy', label: 'x dy' },
-				{ value: 'exact', label: 'd(½(x²+y²))' }
+				{ value: 'exact', label: '\u2066d(½(x²+y²))\u2069' }
 			]}
 		/>
 		<Button variant="subtle" onclick={() => (selected = { kind: 'inner', path: innerLoop })}>{t('Inner loop', 'طوقهٔ درونی')}</Button>
@@ -223,7 +223,7 @@
 			{#if form === 'angle'}
 				{t(
 					'Each edge carries the angle it subtends at the missing point, as a fraction of a full turn. The faint rays are 1/24 of a turn apart. Every triangle sums to 0 — the cochain is a cocycle because dθ is closed — yet each loop around the hole sums to one whole turn.',
-					isolateMath('عددِ هر یال زاویه‌ای است که آن یال از نقطهٔ برداشته‌شده دیده می‌شود، به‌صورت کسری از یک دور کامل. فاصلهٔ پرتوهای کم‌رنگ 1/24 دور است. جمعِ دورِ هر مثلث صفر است (این هم‌زنجیر هم‌دور است، چون dθ بسته است)، ولی جمعِ هر طوقهٔ دورِ سوراخ یک دورِ کامل می‌شود.')
+					isolateMath('عددِ هر یال زاویه‌ای است که آن یال از نقطهٔ برداشته‌شده دیده می‌شود، به‌صورت کسری از یک دور کامل. فاصلهٔ پرتوهای کم‌رنگ یک‌بیست‌وچهارمِ دور است. جمعِ دورِ هر مثلث صفر است (این هم‌زنجیر هم‌دور است، چون dθ بسته است)، ولی جمعِ هر طوقهٔ دورِ حفره یک دورِ کامل می‌شود.')
 				)}
 			{:else if form === 'xdy'}
 				{t(
@@ -233,7 +233,7 @@
 			{:else}
 				{t(
 					'The exact form df, with f = ½(x² + y²), gives the coboundary of the vertex values of f: each edge carries the difference of f between its ends. The faint circles are level curves of f, 0.3 apart. Every closed path, even around the hole, sums to 0.',
-					isolateMath('فرم دقیق df، با f = ½(x² + y²)، هم‌مرزِ مقدارهای f در رأس‌ها را می‌دهد: عددِ هر یال اختلافِ f در دو سرِ آن است. دایره‌های کم‌رنگ خم‌های تراز f‌اند، با فاصلهٔ 0.3. جمعِ هر مسیر بسته‌ای صفر است، حتی دورِ سوراخ.')
+					isolateMath('فرم دقیق df، با f = ½(x² + y²)، هم‌مرزِ مقدارهای f در رأس‌ها را می‌دهد: عددِ هر یال اختلافِ f در دو سرِ آن است. دایره‌های کم‌رنگ خم‌های تراز f‌اند، با فاصلهٔ ۰٫۳. جمعِ هر مسیر بسته‌ای صفر است، حتی دورِ سوراخ.')
 				)}
 			{/if}
 		</p>

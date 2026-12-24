@@ -44,7 +44,7 @@ const vortexAt = (c: Vec2, s = 1) => (x: number, y: number): Vec2 => {
 export const gallery: Record<string, GalleryForm> = {
 	bowl: {
 		key: 'bowl',
-		label: 'x dx + y dy',
+		label: '\u2066x dx + y dy\u2069',
 		tex: String.raw`\omega = x\,dx + y\,dy`,
 		PQ: (x, y) => [x, y],
 		g: () => 0,
@@ -65,7 +65,7 @@ export const gallery: Record<string, GalleryForm> = {
 	},
 	swirl: {
 		key: 'swirl',
-		label: '−y dx + x dy',
+		label: '\u2066−y dx + x dy\u2069',
 		tex: String.raw`\omega = -y\,dx + x\,dy`,
 		PQ: (x, y) => [-y, x],
 		g: () => 2,
@@ -98,7 +98,7 @@ export const gallery: Record<string, GalleryForm> = {
 		get blurb() {
 			return t(
 				'Closed but not exact on the punctured plane: loops beside the hole give 0, loops once around it give 2π.',
-				isolateMath('روی صفحهٔ سوراخ‌دار بسته است ولی دقیق نیست: طوقه‌های کنار سوراخ صفر می‌دهند و طوقه‌هایی که یک بار دورِ آن می‌گردند 2π.')
+				isolateMath('روی صفحهٔ سوراخ‌دار بسته است ولی دقیق نیست: طوقه‌های کنار حفره صفر می‌دهند و طوقه‌هایی که یک بار دورِ آن می‌گردند 2π.')
 			);
 		}
 	},
@@ -139,7 +139,7 @@ export const gallery: Record<string, GalleryForm> = {
 	},
 	dipole: {
 		key: 'dipole',
-		label: 'd(x / r²)',
+		label: '\u2066d(x / r²)\u2069',
 		tex: String.raw`\omega = d\Big(\frac{x}{x^2+y^2}\Big)`,
 		PQ: (x, y) => {
 			const r2 = x * x + y * y;
@@ -163,7 +163,7 @@ export const gallery: Record<string, GalleryForm> = {
 		get blurb() {
 			return t(
 				'Also defined only on the punctured plane, and its arrows leave the hole and come back to it. Yet it is exact, so every loop gives 0.',
-				isolateMath('این هم فقط روی صفحهٔ سوراخ‌دار تعریف شده است و پیکان‌هایش از سوراخ بیرون می‌آیند و به آن برمی‌گردند. با این همه دقیق است، پس هر طوقه‌ای صفر می‌دهد.')
+				isolateMath('این هم فقط روی صفحهٔ سوراخ‌دار تعریف شده است و پیکان‌هایش از حفره بیرون می‌آیند و به آن برمی‌گردند. با این همه دقیق است، پس هر طوقه‌ای صفر می‌دهد.')
 			);
 		}
 	}

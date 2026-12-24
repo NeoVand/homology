@@ -265,7 +265,7 @@
 				controls={{ minPolarAngle: 0.2, maxPolarAngle: 2.9 }}
 				label={t(
 					'The same torus in space, with the level lines of the form, a gold loop a round its tube and a teal loop b round its hole.',
-					'همان چنبره در فضا، با خم‌های ترازِ فرم، طوقهٔ طلاییِ a دورِ لوله‌اش و طوقهٔ فیروزه‌ایِ b دورِ سوراخش.'
+					'همان چنبره در فضا، با خم‌های ترازِ فرم، طوقهٔ طلاییِ a دورِ لوله‌اش و طوقهٔ فیروزه‌ایِ b دورِ حفرهش.'
 				)}
 			/>
 		</div>
@@ -307,7 +307,7 @@
 		<div class="eqs">
 			<div><TeX tex={omegaTeX} /></div>
 			<div class="ga"><TeX tex={String.raw`\oint_a \omega = ${num2(intA)}`} /><span class="ui">{t('round the tube', 'دورِ لوله')}</span></div>
-			<div class="te"><TeX tex={String.raw`\oint_b \omega = ${num2(intB)}`} /><span class="ui">{t('round the hole', 'دورِ سوراخ')}</span></div>
+			<div class="te"><TeX tex={String.raw`\oint_b \omega = ${num2(intB)}`} /><span class="ui">{t('round the hole', 'دورِ حفره')}</span></div>
 			<p class="note">
 				{#if p === 0 && q === 0}
 					{t(

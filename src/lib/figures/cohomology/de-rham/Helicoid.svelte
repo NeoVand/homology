@@ -203,8 +203,8 @@
 			bind:value={mode}
 			label={t('Loop', 'طوقه')}
 			options={[
-				{ value: 'around', label: t('Around the hole', 'دورِ سوراخ') },
-				{ value: 'beside', label: t('Beside the hole', 'کنار سوراخ') }
+				{ value: 'around', label: t('Around the hole', 'دورِ حفره') },
+				{ value: 'beside', label: t('Beside the hole', 'کنار حفره') }
 			]}
 		/>
 		<Timeline bind:value={laps} min={0} max={2} duration={6.4} from={t('start', 'آغاز')} to={t('two laps', 'دو دور')} label={t('Walking the loop twice', 'دو دور راه رفتن روی طوقه')} />

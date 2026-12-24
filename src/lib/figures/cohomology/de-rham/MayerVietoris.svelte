@@ -150,7 +150,7 @@
 			options={[
 				{ value: 'angle', label: 'dθ' },
 				{ value: 'cos', label: 'cos θ dθ' },
-				{ value: 'both', label: '(1 + cos θ) dθ' }
+				{ value: 'both', label: '\u2066(1 + cos θ) dθ\u2069' }
 			]}
 		/>
 		<Slider

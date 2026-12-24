@@ -304,7 +304,7 @@
 			<p class="note">
 				{t(
 					'Rays from c that would cross the hole are blocked (hatched shadow). Going around instead, the two routes from c to q disagree by exactly 2π, wherever you put c and q — so no single potential can exist.',
-					isolateMath('پرتوهایی که از c به سوراخ می‌خورند پشت آن را نمی‌بینند (سایهٔ هاشورخورده). اگر سوراخ را دور بزنیم، دو راهِ c به q درست 2π با هم اختلاف دارند، هر جا که c و q را بگذارید؛ پس پتانسیل یکتایی در کار نیست.')
+					isolateMath('پرتوهایی که از c به حفره می‌خورند پشت آن را نمی‌بینند (سایهٔ هاشورخورده). اگر حفره را دور بزنیم، دو راهِ c به q درست 2π با هم اختلاف دارند، هر جا که c و q را بگذارید؛ پس پتانسیل یکتایی در کار نیست.')
 				)}
 			</p>
 		{/if}
@@ -402,10 +402,14 @@
 		overflow-x: auto;
 	}
 	.eqs {
+		direction: ltr;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
 		gap: 0.3rem 1.6rem;
+	}
+	:global([dir='rtl']) .eqs {
+		justify-content: flex-end;
 	}
 	.eqs span {
 		white-space: nowrap;
