@@ -1,4 +1,5 @@
-// Works cited in §4.4 de Rham cohomology. DOIs checked against Crossref, urls opened.
+// Works cited in §4.4 de Rham cohomology. DOIs checked against Crossref and urls opened, except for the works
+// of 1952, 1980, 1999, 2001 and 2013, which were confirmed by web search.
 import type { Work } from '../index';
 
 export const works: Work[] = [
@@ -10,6 +11,55 @@ export const works: Work[] = [
 		title: 'Sur l’analysis situs des variétés à n dimensions',
 		venue: 'Journal de Mathématiques Pures et Appliquées, 9e série, 10, 115–200 (his thesis)',
 		url: 'https://numdam.org/item/JMPA_1931_9_10__115_0/',
+		free: true,
+		kind: 'paper'
+	},
+	{
+		key: 'derham1980',
+		authors: ['Georges de Rham'],
+		label: 'de Rham',
+		year: 1980,
+		title: 'Quelques souvenirs des années 1925–1950',
+		venue: 'Cahiers du séminaire d’histoire des mathématiques 1, 19–36',
+		url: 'https://www.numdam.org/item/CSHM_1980__1__19_0/',
+		free: true,
+		kind: 'paper'
+	},
+	{
+		key: 'chatterji-ojanguren2013',
+		authors: ['Srishti Chatterji', 'Manuel Ojanguren'],
+		year: 2013,
+		title: 'A glimpse of the de Rham era',
+		venue: 'Notices of the International Congress of Chinese Mathematicians 1(2), 117–137',
+		url: 'https://webspace.maths.qmul.ac.uk/c.chu/deRham.pdf',
+		free: true,
+		kind: 'paper'
+	},
+	{
+		key: 'samelson2001',
+		authors: ['Hans Samelson'],
+		year: 2001,
+		title: 'Differential forms, the early days; or the stories of Deahna’s theorem and of Volterra’s theorem',
+		venue: 'The American Mathematical Monthly 108(6), 522–530',
+		url: 'https://www.jstor.org/stable/2695706',
+		kind: 'paper'
+	},
+	{
+		key: 'weil1952',
+		authors: ['André Weil'],
+		year: 1952,
+		title: 'Sur les théorèmes de de Rham',
+		venue: 'Commentarii Mathematici Helvetici 26, 119–145',
+		doi: '10.1007/BF02564296',
+		kind: 'paper'
+	},
+	{
+		key: 'borel1999',
+		authors: ['Armand Borel'],
+		year: 1999,
+		title: 'André Weil and algebraic topology',
+		venue: 'Notices of the American Mathematical Society 46(4), 422–427',
+		url: 'https://www.ams.org/notices/199904/borel.pdf',
 		free: true,
 		kind: 'paper'
 	},

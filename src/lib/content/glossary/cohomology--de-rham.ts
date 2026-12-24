@@ -6,7 +6,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'closed-form',
 		term: 'Closed form',
-		def: 'A differential form \\(\\omega\\) with \\(d\\omega = 0\\). A closed 1-form in the plane is one with zero curl; its integral around every small loop that bounds a region is zero.',
+		def: 'A differential form \\(\\omega\\) with \\(d\\omega = 0\\). A closed 1-form in the plane is one with zero curl; its integral is zero around every loop that bounds a region on which the form is defined.',
 		chapter,
 		anchor: 'def-closed-exact',
 		see: ['exact-form']
@@ -22,7 +22,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'de-rham-cohomology',
 		term: 'de Rham cohomology',
-		def: 'The vector space \\(H^k_{\\dR}(M)\\) of closed \\(k\\)-forms on \\(M\\) modulo exact ones: it measures how far closed forms are from being exact, which happens exactly when \\(M\\) has holes.',
+		def: 'The vector space \\(H^k_{\\dR}(M)\\) of closed \\(k\\)-forms on \\(M\\) modulo exact ones: it measures how far closed forms are from being exact, and so detects the holes of \\(M\\).',
 		chapter,
 		anchor: 'def-de-rham',
 		see: ['closed-form', 'exact-form', 'de-rham-theorem']
@@ -83,7 +83,7 @@ export const entries: GlossaryEntry[] = [
 		term: 'Period',
 		def: 'The integral \\(\\int_z \\omega\\) of a closed form over a cycle. By Stokes’ theorem it depends only on the cohomology class of \\(\\omega\\) and the homology class of \\(z\\); a closed form is exact exactly when all its periods vanish.',
 		chapter,
-		anchor: 'de-rhams-theorem'
+		anchor: 'periods'
 	},
 	{
 		key: 'de-rham-map',
@@ -95,7 +95,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'de-rham-theorem',
 		term: 'de Rham’s theorem',
-		def: 'For every smooth manifold \\(M\\), integration over chains gives an isomorphism \\(H^k_{\\dR}(M)\\cong H^k(M;\\R)\\): the smooth and the combinatorial cohomology agree (with real coefficients).',
+		def: 'For every smooth manifold \\(M\\), integration over smooth chains gives an isomorphism \\(H^k_{\\dR}(M)\\cong H^k(M;\\R)\\): the smooth and the combinatorial cohomology agree (with real coefficients).',
 		chapter,
 		anchor: 'thm-de-rham',
 		see: ['de-rham-map']
@@ -110,7 +110,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'vector-potential',
 		term: 'Vector potential',
-		def: 'A field \\(\\mathbf A\\) with \\(\\mathbf B = \\operatorname{curl}\\mathbf A\\); as forms, a 1-form \\(A\\) with \\(B = dA\\). Outside a solenoid \\(B = 0\\), so \\(A\\) is closed — but it is not exact.',
+		def: 'A field \\(\\mathbf A\\) with \\(\\mathbf B = \\operatorname{curl}\\mathbf A\\); as forms, a 1-form \\(A\\) with \\(B = dA\\). Outside a solenoid \\(B = 0\\), so \\(A\\) is closed there; but if the solenoid carries a flux, \\(A\\) is not exact.',
 		chapter,
 		anchor: 'aharonov-bohm'
 	},
