@@ -197,7 +197,7 @@
 			{:else}
 				{say(
 					`While the point goes once round the first circle, its image goes ${times(p)} round the tube, ${times(q)} round the hole, and ${times(w)} round the last circle.`,
-					`وقتی نقطه یک بار دایرهٔ اول را دور می‌زند، تصویرش ${times(p)} دورِ لوله، ${times(q)} دورِ حفره و ${times(w)} دورِ دایرهٔ آخر می‌گردد.`
+					`وقتی نقطه یک بار دایرهٔ اول را دور می‌زند، نگاره‌اش ${times(p)} دورِ لوله، ${times(q)} دورِ حفره و ${times(w)} دورِ دایرهٔ آخر می‌گردد.`
 				)}
 			{/if}
 		</p>

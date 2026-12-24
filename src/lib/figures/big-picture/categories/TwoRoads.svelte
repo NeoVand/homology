@@ -142,7 +142,7 @@
 			<span class:ok={commutes} class:no={!commutes}
 				>{commutes
 					? t('Every starting temperature gives the same answer both ways: move the slider and see.', 'از هر دمایی که شروع کنید، هر دو راه یک پاسخ می‌دهند: لغزنده را حرکت دهید و ببینید.')
-					: isolateMath(t('Warming by 10°F lifts the liquid less than warming by 10°C.', 'گرم کردن به اندازهٔ 10°F مایع را کمتر از گرم کردن به اندازهٔ 10°C بالا می‌برد.'))}</span
+					: isolateMath(t('Warming by 10°F lifts the liquid less than warming by 10°C.', 'گرم کردن به اندازهٔ ۱۰°F مایع را کمتر از گرم کردن به اندازهٔ ۱۰°C بالا می‌برد.'))}</span
 			>
 		{:else}
 			<span>{t('Converting only changes the scale beside the tube; warming lifts the liquid.', 'تبدیل کردن فقط درجه‌بندیِ کنارِ لوله را عوض می‌کند؛ گرم کردن مایع را بالا می‌برد.')}</span>

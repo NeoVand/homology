@@ -90,7 +90,7 @@
 </script>
 
 <div class="brouwer" bind:clientWidth={width}>
-	<Svg viewBox="0 0 640 520" maxHeight={560} label={t('The triangle of spaces S¹ to D² to S¹, and its image under H₁: ℤ to 0 to ℤ', 'مثلث فضاها از S¹ به D² و به S¹، و تصویرش زیر H₁: از ℤ به 0 و به ℤ')}>
+	<Svg viewBox="0 0 640 520" maxHeight={560} label={t('The triangle of spaces S¹ to D² to S¹, and its image under H₁: ℤ to 0 to ℤ', 'مثلث فضاها از S¹ به D² و به S¹، و نگاره‌اش زیر H₁: از ℤ به گروهِ صفر و به ℤ')}>
 		<defs>
 			<radialGradient id="bt-disk" cx="45%" cy="40%" r="65%">
 				<stop offset="0" stop-color="#5fd6cf" stop-opacity="0.34" />

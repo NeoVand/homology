@@ -125,7 +125,7 @@
 		maxHeight={620}
 		label={t(
 			'A naturality square with a picture at each corner: a vector v, its image Tv, a measurement made from v, and at the last corner the two answers',
-			'مربعِ طبیعی بودن با تصویری در هر گوشه: بردارِ v، تصویرش Tv، اندازه‌گیری‌ای که از v ساخته می‌شود، و در گوشهٔ آخر دو پاسخ'
+			'مربعِ طبیعی بودن با تصویری در هر گوشه: بردارِ v، نگاره‌اش Tv، اندازه‌گیری‌ای که از v ساخته می‌شود، و در گوشهٔ آخر دو پاسخ'
 		)}
 		bind:svg={svgEl}
 		onpointermove={(e) => dragging && drag(e)}
