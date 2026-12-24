@@ -6,6 +6,8 @@
 	// flat. However wildly the colours change, the total angle defect stays
 	// exactly 2π·χ: 4π for the sphere, 0 for the torus.
 	import { onMount } from 'svelte';
+	import { t } from '$lib/i18n';
+	import { dec } from './say';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -19,18 +21,18 @@
 
 	type Mode = 'sphere' | 'torus';
 	let mode = $state<Mode>('sphere');
-	// one deformation, played like a film: bumps grow, ripples spread, the
-	// surface squashes one way and the other and twists — the total stays put
-	let deform = $state(0);
-	const strength = $derived(1 + 0.5 * deform);
-	const waves = $derived(0.06 + 0.14 * deform);
+	// one deformation, played like a film: from the round surface bumps grow, ripples spread, the
+	// whole squashes one way and the other and twists — the total stays put
+	let deform = $state(0.5);
+	const strength = $derived(1.4 * deform);
+	const waves = $derived(0.2 * deform);
 	const squash = $derived(1 - 0.45 * Math.sin(2 * Math.PI * deform));
 	const twist = $derived(1.3 * deform);
 	let clickMode = $state<'pull' | 'push'>('pull');
 	let wobble = $state(false);
 	let clicks = $state<Bump[]>([]);
 	// counts for the default sphere (icosphere level 5), so the readout is right before WebGL starts
-	let stats = $state({ total: 2, pos: 0, neg: 0, V: 10242, E: 30720, F: 20480 });
+	let stats = $state({ total: 2, pos: 2, neg: 0, V: 10242, E: 30720, F: 20480 });
 	let live = $state(false);
 
 	const TAU = Math.PI * 2;
@@ -80,7 +82,7 @@
 			float ndv = clamp(dot(N, V), 0.0, 1.0);
 			float t = clamp(vK, -1.0, 1.0);
 			vec3 neutral = vec3(0.17, 0.18, 0.40);
-			vec3 base = t >= 0.0 ? mix(neutral, warm(t), smoothstep(0.0, 0.85, t)) : mix(neutral, cool(-t), smoothstep(0.0, 0.85, -t));
+			vec3 base = t >= 0.0 ? mix(neutral, warm(t), smoothstep(0.0, 0.6, t)) : mix(neutral, cool(-t), smoothstep(0.0, 0.6, -t));
 			vec3 L1 = normalize(vec3(0.5, 0.9, 0.6));
 			vec3 L2 = normalize(vec3(-0.7, 0.25, -0.5));
 			float diff = 0.32 + 0.62 * max(dot(N, L1), 0.0) + 0.22 * max(dot(N, L2), 0.0);
@@ -124,15 +126,6 @@
 		let areas: Float64Array = new Float64Array();
 		let builtMode: Mode | null = null;
 
-		// a faint "floor" glow under the shape, for depth
-		const floor = new THREE.Mesh(
-			new THREE.CircleGeometry(2.6, 64),
-			new THREE.MeshBasicMaterial({ color: 0x5a4bb0, transparent: true, opacity: 0.07, depthWrite: false })
-		);
-		floor.rotation.x = -Math.PI / 2;
-		floor.position.y = -1.95;
-		scene.add(floor);
-
 		function build() {
 			if (mesh) {
 				scene.remove(mesh);
@@ -170,7 +163,7 @@
 			const s = strength;
 			// while wobbling, each bump breathes in and out with its own phase
 			const wob = (i: number) => (wobble ? 0.45 * Math.sin(wobblePhase + 1.9 * i) : 0);
-			const bumps = [...presetBumps[mode].map((b, i) => ({ ...b, amp: b.amp * s * (1 + wob(i)) })), ...clicks];
+			const bumps = [...presetBumps[mode].map((b, i) => ({ ...b, amp: b.amp * (s + Math.max(s, 0.6) * wob(i)) })), ...clicks];
 			if (mode === 'sphere') shapeSphere(basePos, pos, { R: 1.3, bumps, waves, squash, twist });
 			else shapeTorus(uv, pos, { R: 1.45, r: 0.55, bumps, waves, squash, twist });
 			angleDefects({ pos, tri }, defects);
@@ -236,9 +229,9 @@
 		let offFrame: (() => void) | null = null;
 		const setWobble = (on: boolean) => {
 			if (on && !offFrame)
-				offFrame = onFrame((t) => {
-					wobblePhase = t * 1.3;
-					material.uniforms.uTime.value = t;
+				offFrame = onFrame((now) => {
+					wobblePhase = now * 1.3;
+					material.uniforms.uTime.value = now;
 					reshape();
 				});
 			if (!on && offFrame) {
@@ -289,37 +282,42 @@
 	}
 	onMount(() => () => (api = null));
 
-	// no "−0.000": a value that rounds to zero is shown without a sign
-	const fmt = (v: number) => (v < -0.0005 ? '−' : '') + Math.abs(v).toFixed(3);
 	const chi = $derived(mode === 'sphere' ? 2 : 0);
-	const barMax = $derived(Math.max(1, stats.pos, -stats.neg));
+	// the balance: the positive part is laid off from 0, the negative part back from its end, on a
+	// scale that changes only when it must
+	const top = $derived([4, 6, 9, 14, 22, 40].find((m) => stats.pos < 0.97 * m) ?? 80);
+	const at = $derived((v: number) => (100 * (v + 0.06 * top)) / (1.06 * top));
 </script>
 
 <Scene3D
 	{setup}
 	height={480}
-	camera={{ position: [0, 1.2, 5.4], target: [0, -0.1, 0], fov: 40 }}
+	camera={{ position: [0, 1.5, 5.6], target: [0, 0, 0], fov: 40 }}
 	controls={{ autoRotate: true, autoRotateSpeed: 0.5 }}
-	label="A sculpted sphere or torus coloured by Gaussian curvature: gold where it curves like a ball, teal where it curves like a saddle, a bright line where the curvature changes sign. A readout shows that the total curvature does not change."
+	label={t(
+		'A sculpted sphere or torus coloured by Gaussian curvature: gold where it curves like a ball, teal where it curves like a saddle, a bright line where the curvature changes sign. A readout shows that the total curvature does not change.',
+		'کره یا چنبره‌ای که پستی و بلندی گرفته و به رنگ انحنای گاوسی‌اش درآمده است: طلایی جایی که مثل توپ خم شده، فیروزه‌ای جایی که مثل زین خم شده و خطی روشن جایی که علامت انحنا عوض می‌شود. عددها نشان می‌دهند که انحنای کل تغییر نمی‌کند.'
+	)}
 />
 
 <div class="readout ui" aria-live="polite">
 	<div class="big">
-		<span class="lbl">total curvature ÷ 2π</span>
-		<span class="num nums">{fmt(stats.total)}</span>
-		<span class="eq">= χ = {chi}</span>
+		<span class="lbl">{t('total curvature ÷ 2π', 'انحنای کل، بخش بر \u20662π\u2069')}</span>
+		<span class="total nums">{dec(stats.total, 3)}</span>
+		<span class="eq"><TeX tex={`= \\chi = ${chi}`} /></span>
 	</div>
-	<div class="bars">
-		<div class="bar">
-			<span class="k">positive part</span>
-			<span class="track"><span class="fill warm" style="width:{(100 * stats.pos) / barMax}%"></span></span>
-			<span class="v nums">{live ? '+' + stats.pos.toFixed(2) : '—'}</span>
-		</div>
-		<div class="bar">
-			<span class="k">negative part</span>
-			<span class="track"><span class="fill cool" style="width:{(100 * -stats.neg) / barMax}%"></span></span>
-			<span class="v nums">{live ? (stats.neg < 0 ? '−' : '') + Math.abs(stats.neg).toFixed(2) : '—'}</span>
-		</div>
+	<!-- on this line numbers grow to the right in both editions -->
+	<div class="balance" dir="ltr" aria-hidden="true">
+		<i class="tick" style="left:{at(0)}%"></i>
+		<span class="fill warm" style="left:{at(0)}%; width:{at(stats.pos) - at(0)}%"></span>
+		<span class="fill cool" style="left:{at(stats.pos + stats.neg)}%; width:{at(stats.pos) - at(stats.pos + stats.neg)}%"></span>
+		<i class="goal" style="left:{at(chi)}%"></i>
+		<b class="z" style="left:{at(0)}%" class:hide={chi === 0}>0</b>
+		<b class="g" style="left:{at(chi)}%">χ</b>
+	</div>
+	<div class="parts">
+		<span><i class="sw warm"></i>{t('positive part', 'بخشِ مثبت')} <strong class="nums">{live ? dec(stats.pos) : '—'}</strong></span>
+		<span><i class="sw cool"></i>{t('negative part', 'بخشِ منفی')} <strong class="nums">{live ? dec(stats.neg) : '—'}</strong></span>
 	</div>
 	<div class="count">
 		<TeX tex={`V - E + F = ${stats.V} - ${stats.E} + ${stats.F} = ${stats.V - stats.E + stats.F}`} />
@@ -330,23 +328,23 @@
 	<Segmented
 		value={mode}
 		options={[
-			{ value: 'sphere', label: 'Sphere' },
-			{ value: 'torus', label: 'Torus' }
+			{ value: 'sphere', label: t('Sphere', 'کره') },
+			{ value: 'torus', label: t('Torus', 'چنبره') }
 		]}
-		label="Surface"
+		label={t('Surface', 'رویه')}
 		onchange={(v) => setMode(v)}
 	/>
-	<Timeline bind:value={deform} loop duration={6} from="round" to="sculpted" label="Deforming the surface" />
+	<Timeline bind:value={deform} loop duration={6} from={t('round', 'گِرد')} to={t('sculpted', 'تراشیده')} label={t('Deforming the surface', 'تغییر شکل دادن رویه')} />
 	<Segmented
 		bind:value={clickMode}
 		options={[
-			{ value: 'pull', label: 'Click pulls out' },
-			{ value: 'push', label: 'Click pushes in' }
+			{ value: 'pull', label: t('Click pulls out', 'کلیک بیرون می‌کشد') },
+			{ value: 'push', label: t('Click pushes in', 'کلیک فرو می‌برد') }
 		]}
-		label="Click to sculpt"
+		label={t('Click to sculpt', 'کلیک برای تراشیدن')}
 	/>
-	<Button icon={wobble ? PauseIcon : PlayIcon} onclick={() => (wobble = !wobble)} active={wobble}>{wobble ? 'Stop' : 'Wobble'}</Button>
-	<Button onclick={reset} icon={ResetIcon}>Reset</Button>
+	<Button icon={wobble ? PauseIcon : PlayIcon} onclick={() => (wobble = !wobble)} active={wobble}>{wobble ? t('Stop', 'توقف') : t('Wobble', 'لرزش')}</Button>
+	<Button onclick={reset} icon={ResetIcon}>{t('Round again', 'دوباره گِرد')}</Button>
 </Controls>
 
 <style>
@@ -366,7 +364,7 @@
 		color: var(--ink-dim);
 		letter-spacing: 0.04em;
 	}
-	.num {
+	.total {
 		font-size: 1.6rem;
 		font-weight: 700;
 		color: var(--gold-bright);
@@ -376,44 +374,82 @@
 		color: var(--ink-bright);
 		font-size: 1rem;
 	}
-	.bars {
-		display: grid;
-		gap: 0.25rem;
+	.balance {
+		position: relative;
+		height: 3.1rem;
+		margin: 0 0.4rem;
 	}
-	.bar {
-		display: grid;
-		grid-template-columns: 7.5rem 1fr 3.5rem;
-		align-items: center;
-		gap: 0.6rem;
-	}
-	.k {
-		color: var(--ink-dim);
-	}
-	.track {
-		height: 8px;
-		border-radius: 8px;
-		background: rgba(255, 255, 255, 0.06);
-		overflow: hidden;
+	.fill,
+	.tick,
+	.goal {
+		position: absolute;
 	}
 	.fill {
-		display: block;
-		height: 100%;
-		border-radius: 8px;
-		transition: width 0.25s var(--ease);
+		height: 0.62rem;
+		border-radius: 3px;
 	}
 	.fill.warm {
-		background: linear-gradient(90deg, #d8b26e, #f9d78f);
-		box-shadow: 0 0 10px rgba(242, 205, 135, 0.5);
+		top: 0.2rem;
+		background: linear-gradient(90deg, #b98a45, #f4d08a);
 	}
 	.fill.cool {
-		background: linear-gradient(90deg, #3fb5ae, #8fe9e2);
-		box-shadow: 0 0 10px rgba(95, 214, 207, 0.5);
+		top: 1.02rem;
+		background: linear-gradient(90deg, #6fe3da, #2f8f96);
 	}
-	.v {
-		text-align: end;
+	.tick {
+		top: 0;
+		height: 1.85rem;
+		border-left: 1px solid rgba(235, 229, 213, 0.45);
+	}
+	.goal {
+		top: -0.1rem;
+		height: 2.05rem;
+		width: 2px;
+		margin-left: -1px;
+		background: #fff6dc;
+		box-shadow: 0 0 8px rgba(255, 240, 200, 0.8);
+	}
+	.balance b {
+		position: absolute;
+		top: 1.95rem;
+		transform: translateX(-50%);
+		font-size: 0.78rem;
+		font-weight: 600;
+		color: var(--ink-dim);
+	}
+	.balance b.g {
+		color: #fff6dc;
+		font-size: 0.95rem;
+	}
+	.balance b.hide {
+		display: none;
+	}
+	.parts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 1.6rem;
+		color: var(--ink-dim);
+	}
+	.parts strong {
 		color: var(--ink-bright);
+		font-weight: 600;
+	}
+	.sw {
+		display: inline-block;
+		width: 0.7rem;
+		height: 0.7rem;
+		border-radius: 3px;
+		margin-inline-end: 0.45rem;
+		vertical-align: -0.05rem;
+	}
+	.sw.warm {
+		background: #f0c67a;
+	}
+	.sw.cool {
+		background: #55cfc8;
 	}
 	.count {
-		color: var(--ink);
+		color: var(--ink-dim);
+		overflow-x: auto;
 	}
 </style>

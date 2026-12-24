@@ -10,7 +10,9 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { glassMesh, glowPoint, glowTube } from '$lib/three/materials';
 	import { sphere as sphereFn, surfaceGeometry } from '$lib/three/surfaces';
+	import { t } from '$lib/i18n';
 	import type * as THREE_NS from 'three';
+	import { dec } from './say';
 	import { fromAngles, slerp, sphericalAngle, sphericalArea, type V3 } from './geometry';
 
 	const R = 1.5;
@@ -31,6 +33,12 @@
 	const sum = $derived(ang[0] + ang[1] + ang[2]);
 	const area = $derived(sphericalArea(pts[0], pts[1], pts[2]));
 	const deg = (r: number) => (r * 180) / Math.PI;
+	// the three angles to a tenth of a degree, the last one rounded so that they add up as printed
+	const shown = $derived.by(() => {
+		const total = Math.round(10 * deg(sum));
+		const [a, b] = [Math.round(10 * deg(ang[0])), Math.round(10 * deg(ang[1]))];
+		return [a, b, total - a - b, total].map((x) => (x / 10).toFixed(1));
+	});
 
 	let api: { update(): void } | null = null;
 
@@ -51,7 +59,7 @@
 			return g;
 		});
 		const names = ['α', 'β', 'γ'];
-		const labels = [0, 1, 2].map((k) => label([0, 0, 0], '', { className: 'teal' }));
+		const labels = [0, 1, 2].map((k) => label([0, 0, 0], '', { className: 'angle' }));
 		const fillMat = new THREE.MeshBasicMaterial({ color: 0xf2d08f, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false });
 
 		const v = (p: V3, s = 1) => new THREE.Vector3(p[0] * R * s, p[1] * R * s, p[2] * R * s);
@@ -120,9 +128,11 @@
 				}
 				dyn.add(glowTube(new THREE.CatmullRomCurve3(arc), { color: 'teal', radius: 0.012, segments: 32, halo: false, intensity: 1.2 }));
 				const mid = tq.clone().add(ts).normalize();
-				const lp = p.clone().multiplyScalar(R * 1.01).add(mid.multiplyScalar(0.6));
-				labels[k].position.copy(lp);
-				labels[k].normal = p.clone();
+				// each angle is written outside its own corner: inside a small triangle there is no room, and
+				// a label would land next to another corner
+				labels[k].position.copy(p.clone().multiplyScalar(R * 1.18).addScaledVector(mid, -0.24));
+				// readable as long as the triangle at that corner can be seen
+				labels[k].normal = p.clone().addScaledVector(mid, 0.5);
 				labels[k].set(`${names[k]} = ${deg(theta).toFixed(0)}°`);
 			});
 			beads.forEach((b, k) => b.position.copy(v(pts[k], 1.006)));
@@ -153,7 +163,9 @@
 			next[dragging] = [p.x, p.y, p.z];
 			// keep the triangle from collapsing
 			const others = next.filter((_, i) => i !== dragging);
-			if (others.every((o) => Math.hypot(o[0] - p.x, o[1] - p.y, o[2] - p.z) > 0.12)) pts = next;
+			const far = (o: V3) => Math.hypot(o[0] - p.x, o[1] - p.y, o[2] - p.z);
+			// (nor may two corners come opposite each other, where no single arc joins them)
+			if (others.every((o) => far(o) > 0.12 && far(o) < 1.98)) pts = next;
 		};
 		const onUp = (e: PointerEvent) => {
 			if (dragging < 0) return;
@@ -191,22 +203,25 @@
 	height={440}
 	camera={{ position: [3.3, 2.6, 3.3], target: [0, 0.1, 0], fov: 40 }}
 	controls={{ autoRotate: false }}
-	label="A triangle on a sphere whose sides are arcs of great circles. Its three angles are shown; they add up to more than 180 degrees, by exactly the area of the triangle divided by the square of the radius."
+	label={t(
+		'A triangle on a sphere whose sides are arcs of great circles. Its three angles are shown; they add up to more than 180 degrees, by exactly the area of the triangle divided by the square of the radius.',
+		'مثلثی روی کره که ضلع‌هایش کمان‌هایی از دایره‌های عظیمه‌اند. سه زاویه‌اش نوشته شده است. مجموعشان از ۱۸۰ درجه بیشتر است و مازادش درست برابر است با مساحت مثلث بخش بر مربع شعاع.'
+	)}
 />
 
 <div class="readout ui" aria-live="polite">
-	<div class="row">
-		<TeX tex={`\\alpha + \\beta + \\gamma = ${deg(ang[0]).toFixed(1)}^\\circ + ${deg(ang[1]).toFixed(1)}^\\circ + ${deg(ang[2]).toFixed(1)}^\\circ = ${deg(sum).toFixed(1)}^\\circ`} />
-	</div>
-	<div class="row">
-		<span class="k">excess</span>
+	<div class="row"><TeX tex={`\\alpha + \\beta + \\gamma = ${shown[0]}^\\circ + ${shown[1]}^\\circ + ${shown[2]}^\\circ = ${shown[3]}^\\circ`} /></div>
+	<div class="two">
+		<span class="k">{t('excess', 'مازاد زاویه')}</span>
 		<TeX tex={`\\alpha+\\beta+\\gamma-\\pi = ${(sum - Math.PI).toFixed(3)}`} />
-		<span class="k">area ÷ R²</span>
-		<TeX tex={`\\text{area}/R^2 = \\iint_T K\\,dA = ${area.toFixed(3)}`} />
+		<span class="k">{t('total curvature', 'انحنای کل')}</span>
+		<TeX tex={`\\iint_T K\\,dA = \\text{${t('area', 'مساحت')}}/R^2 = ${area.toFixed(3)}`} />
 	</div>
 	<div class="note">
-		The triangle covers {((100 * area) / (4 * Math.PI)).toFixed(1)}% of the sphere. Drag a corner: the two numbers move together,
-		always equal.
+		{t('The triangle covers', 'این مثلث')} {dec((100 * area) / (4 * Math.PI), 1)}{t(
+			'% of the sphere. The two numbers move together, always equal.',
+			'٪ از کره را می‌پوشاند. دو عددِ بالا با هم تغییر می‌کنند و همیشه برابرند.'
+		)}
 	</div>
 </div>
 
@@ -214,17 +229,23 @@
 	<Segmented
 		bind:value={preset}
 		options={[
-			{ value: 'octant', label: 'Three right angles' },
-			{ value: 'small', label: 'Small' },
-			{ value: 'large', label: 'Large' }
+			{ value: 'octant', label: t('Three right angles', 'سه زاویهٔ قائمه') },
+			{ value: 'small', label: t('Small', 'کوچک') },
+			{ value: 'large', label: t('Large', 'بزرگ') }
 		]}
-		label="Triangle"
+		label={t('Triangle', 'مثلث')}
 		onchange={(v) => load(v)}
 	/>
-	<span class="hint ui">Drag a gold corner to move it · drag elsewhere to turn the sphere</span>
 </Controls>
 
 <style>
+	:global(.labels .lbl3d.angle) {
+		color: #9ff0ea;
+		font-weight: 600;
+		text-shadow:
+			0 0 4px #050a16,
+			0 0 8px #050a16;
+	}
 	.readout {
 		display: grid;
 		gap: 0.35rem;
@@ -238,14 +259,17 @@
 		gap: 0.3rem 0.9rem;
 		color: var(--ink-bright);
 	}
+	.two {
+		display: grid;
+		grid-template-columns: max-content 1fr;
+		align-items: baseline;
+		gap: 0.3rem 1rem;
+		color: var(--ink-bright);
+	}
 	.k {
 		color: var(--ink-dim);
 	}
 	.note {
 		color: var(--ink-dim);
-	}
-	.hint {
-		font-size: 0.75rem;
-		color: var(--ink-faint);
 	}
 </style>

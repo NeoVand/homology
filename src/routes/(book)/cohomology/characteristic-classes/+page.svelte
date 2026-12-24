@@ -776,14 +776,15 @@
 	{#snippet caption()}
 		A sphere made of 20,480 flat triangles (or a torus of 28,800), coloured by curvature — angle defect per unit area:
 		gold where the surface curves like a ball, teal where it curves like a saddle, a bright line where the curvature
-		changes sign. Pull out bumps, ripple it, squash it, twist it: the colours change everywhere, the positive and negative
-		parts swell and shrink, and the total stays exactly \(2\pi\chi\): \(4\pi\) for the sphere, where \(\chi = 2\), and \(0\) for the torus.
+		changes sign. Start from the round surface, let bumps and ripples grow, squash it, twist it: the colours change
+		everywhere, the positive and negative parts swell and shrink, and the total stays exactly \(2\pi\chi\): \(4\pi\) for the sphere, where \(\chi = 2\), and \(0\) for the torus.
 	{/snippet}
 </Figure>
 
 <p>
-	Watch the two bars under the figure. Pulling out a bump adds positive curvature at its tip and creates a ring of negative
-	curvature around its base; the two changes cancel exactly, to the last decimal place. Only a change of topology — which
+	Watch the two bars under the figure. The golden one is all the positive curvature, laid off from \(0\); the teal one is all
+	the negative curvature, laid off backwards from its end. Pulling out a bump adds positive curvature at its tip and creates a
+	ring of negative curvature around its base: both bars grow, and the second always ends at the mark \(\chi\). Only a change of topology — which
 	no amount of pushing, pulling or twisting can make — could change the total.
 </p>
 
@@ -1058,10 +1059,11 @@
 <Figure num="4.8.9" title="A monopole in two patches" hint="Change the charge · let it take any value · drag to rotate">
 	<MonopolePatches />
 	{#snippet caption()}
-		Field lines stream out of the monopole. The northern patch (violet) and southern patch (teal) overlap in a band where
-		the two descriptions are related by the phase \(e^{in\varphi}\), drawn as a ribbon that twists \(n\) times around the
-		equator. For a whole number \(n\) the ribbon closes up; let \(n\) take other values and it tears — the phase is no longer
-		single-valued.
+		Field lines stream out of the monopole. The northern patch (violet) and the southern patch (teal) overlap in a band where
+		the two descriptions are related by the phase \(e^{in\varphi}\). The phase is drawn as an arrow, which turns as the
+		longitude \(\varphi\) runs east around the equator and sweeps out a ribbon; the row of clocks shows the same arrow from
+		\(\varphi = 0\) to \(2\pi\). For a whole number \(n\) the arrow comes home as it left. Let \(n\) take other values and the
+		ribbon is torn: the phase is no longer single-valued.
 	{/snippet}
 </Figure>
 

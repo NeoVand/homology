@@ -134,6 +134,19 @@ export function phaseMismatch(n: number): number {
 	return Math.min(t, 2 * Math.PI - t);
 }
 
+/** The point of the unit equator at longitude φ. It runs east: anticlockwise seen from above the north pole (y up). */
+export const east = (phi: number): V3 => [Math.cos(phi), 0, -Math.sin(phi)];
+
+/**
+ * The tip of the arrow that draws the phase e^{i n φ} at longitude φ: it is attached to the circle of
+ * radius r, points outwards for the phase 1 and up for the phase i.
+ */
+export function phaseTip(n: number, phi: number, r: number, len: number): V3 {
+	const [x, , z] = east(phi);
+	const out = r + len * Math.cos(n * phi);
+	return [out * x, len * Math.sin(n * phi), out * z];
+}
+
 // ── sections of line bundles over the circle ───────────────────────────────
 
 /**

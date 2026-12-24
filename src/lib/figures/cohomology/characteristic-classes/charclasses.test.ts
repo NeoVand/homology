@@ -8,8 +8,10 @@ import {
 	angleSum,
 	circulation,
 	closedSpline,
+	east,
 	fromAngles,
 	phaseMismatch,
+	phaseTip,
 	sectionValue,
 	sectionZeros,
 	sphericalArea,
@@ -290,6 +292,30 @@ describe('the monopole', () => {
 		for (const n of [-2, -1, 0, 1, 3]) expect(phaseMismatch(n)).toBeLessThan(1e-12);
 		expect(phaseMismatch(0.5)).toBeCloseTo(Math.PI, 12);
 		expect(phaseMismatch(1.25)).toBeCloseTo(Math.PI / 2, 12);
+	});
+});
+
+describe('the phase around the equator', () => {
+	it('runs east: anticlockwise seen from above', () => {
+		const [a, b] = [east(0), east(0.1)];
+		// the turn from a to b about the y-axis (up) is positive
+		expect(a[2] * b[0] - a[0] * b[2]).toBeGreaterThan(0);
+	});
+	it('the arrow comes home as it left exactly when n is whole; a half-integer brings it home reversed', () => {
+		const gap = (n: number) => Math.hypot(...phaseTip(n, TAU, 1.6, 0.25).map((x, i) => x - phaseTip(n, 0, 1.6, 0.25)[i]));
+		for (const n of [-3, -1, 0, 1, 2]) expect(gap(n)).toBeLessThan(1e-12);
+		expect(gap(0.5)).toBeCloseTo(0.5, 12);
+		expect(gap(0.95)).toBeGreaterThan(0.07);
+	});
+	it('the Chern numbers of the example: a section 1 in the south turns n times in the north; 1/w turns −1 times', () => {
+		const turns = (f: (a: number) => [number, number]) =>
+			windingAlong((x, y) => {
+				const [u, v] = f(Math.atan2(y, x));
+				return Math.atan2(v, u);
+			}, circleLoop(0, 0, 1));
+		for (const n of [-2, 0, 3]) expect(turns((a) => [Math.cos(n * a), Math.sin(n * a)])).toBeCloseTo(n, 9);
+		// (1, z) = (1/w)·(w, 1), and |w|²·(1/w) is the conjugate of w
+		expect(turns((a) => [Math.cos(a), -Math.sin(a)])).toBeCloseTo(-1, 9);
 	});
 });
 
