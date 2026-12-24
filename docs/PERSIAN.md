@@ -1,0 +1,252 @@
+# The Persian edition
+
+How the Persian text of this book is written and how it fits into the code.
+Read `AUTHORING.md` first: everything there (voice, anatomy, honesty about
+proofs, colour semantics) holds in Persian too.
+
+## 1. The voice
+
+The reader is a curious Persian speaker who may never have read mathematics in
+Persian before. Write as a good Iranian teacher would explain it at a table:
+clear, warm, exact.
+
+- **Rewrite, do not transpose.** Take in the whole English paragraph, then say
+  the same thing the way Persian says it. Persian puts the verb last, prefers
+  short clauses, and rarely needs the passive. Split long English sentences.
+  Turn asides between em dashes into commas, parentheses, or a sentence of
+  their own.
+- **Nothing lost, nothing added.** Every claim, number, hedge, link and joke of
+  the English is there; no new claim appears.
+- «شما» for the reader, «ما» for author and reader together. Written, not
+  colloquial, Persian: «می‌خواهیم», never «می‌خوایم». No stiff bureaucratic
+  words: «انجام دادن» not «به انجام رساندن», «است» not «می‌باشد», «باید» not
+  «می‌بایست», «برای» not «جهتِ», «دربارهٔ» not «پیرامون».
+- Avoid the marks of machine translation: «این یک … است که»، «به‌طور …ی»
+  adverbs in a row, «توسط» for the agent of a passive, «آن» repeated for *it*,
+  «می‌تواند … باشد» for *may be*, «یک» before every noun, «داشته باشید» for
+  *have*. Read the paragraph aloud: if no Persian speaker would say it, rewrite.
+- Idioms are replaced by a Persian idiom or said plainly. Wordplay that depends
+  on English is explained in a few words or replaced.
+- Examples stay the same. Units are metric already.
+
+## 2. Spelling and typography
+
+- Half-space (ZWNJ, U+200C) in می‌شود، نمی‌داند، کتاب‌ها، بزرگ‌تر، خانه‌ای،
+  هم‌ریختی، یک‌به‌یک، به‌طور، به‌ویژه، بی‌نهایت، پیش‌نگاره. Write «ها» attached
+  with a half-space, never with a space.
+- Ezafe after silent ه is «هٔ» (ه + U+0654): «نظریهٔ گره», «ردهٔ همولوژی». Not
+  «ه‌ی» and not «ۀ».
+- Persian letters only: ی and ک (never ي or ك). Persian digits in prose, as
+  typed characters: ۱۲۳. Decimal mark «٫» (۲٫۵), thousands «٬».
+- Punctuation: «،» «؛» «؟» «…» and quotation marks «». No space before a mark,
+  one after it. An em dash is rare; when it is needed it is set « — ».
+- Mark a short vowel (شکلِ، بُعد، کُره) only where a reader could stumble. The
+  ezafe kasra is written after a formula or name only when needed for sense:
+  «گروهِ \(G\)». Do not sprinkle it on every word.
+- Figure numbers: «شکل ۲.۲.۱», made by the components. In a page keep the prop
+  `num="2.2.1"` in Latin digits.
+- Emphasis: `<em>` is shown by weight, not slant. Use it as sparingly as the
+  English does.
+
+## 3. Mathematics
+
+- Formulas are the same as in the English page: Latin and Greek letters, Latin
+  digits, left to right, inside `\( \)` and `\[ \]`. Numbers that are part of
+  the mathematics (coefficients, Betti numbers, group orders as symbols) stay
+  in math; numbers that are part of the sentence are Persian: «سه رأس»,
+  «۱۲ دقیقه», but `\(b_1 = 2\)`.
+- A negative number or any expression with a sign or bracket goes in math:
+  `\(-1\)`, never «−۱» typed in prose.
+- Words inside a formula (`\text{…}`) are translated; keep them short:
+  `\text{اگر}`، `\text{در غیر این صورت}`. Better still, move the words out of the
+  formula.
+- Compounds with a symbol: `\(k\)-زنجیر`، `\(n\)-خمینه`، «`\(n\)`-بعدی».
+  Ordinals: `\(k\)-اُم` (`\(k\)-اُمین` before a noun).
+- «:» after the sentence that leads into a display, as in English.
+- Two formulas are never set side by side with only «،» between them if a word
+  can stand there: «`\(a\)` و `\(b\)`».
+- Theorem names: «قضیهٔ اویلر», «فرمول کونت», «لم مار».
+
+## 4. Terms
+
+At its first definition (inside `<dfn>`), a term is followed by its English
+name in parentheses: `<dfn>همسان‌ریختی</dfn> (homeomorphism)`. After that only
+the Persian is used. Acronyms and program names stay in Latin letters.
+Use exactly these words, in chapters, figures and glossary alike:
+
+| English | فارسی |
+| --- | --- |
+| **Homology** | |
+| homology / cohomology | همولوژی / کوهمولوژی |
+| chain, cycle, boundary | زنجیر، دور، مرز |
+| boundary operator (map) | عملگر مرزی |
+| chain complex, chain map, chain homotopy | همبافت زنجیری، نگاشت زنجیری، هموتوپی زنجیری |
+| cochain, cocycle, coboundary | هم‌زنجیر، هم‌دور، هم‌مرز |
+| coboundary operator | عملگر هم‌مرزی |
+| homology class; homologous | ردهٔ همولوژی؛ همولوگ |
+| Betti number; torsion | عدد بتی؛ تاب (تابدار، بی‌تاب) |
+| reduced / relative / local homology | همولوژی کاهیده / نسبی / موضعی |
+| exact sequence (short, long) | دنبالهٔ دقیق (کوتاه، بلند) |
+| connecting map; excision | هم‌ریختی رابط؛ برش |
+| snake lemma, five lemma | لم مار، لم پنج |
+| commutative diagram; diagram chase | نمودار جابه‌جایی؛ تعقیب نموداری |
+| universal coefficient theorem | قضیهٔ ضرایب جهانی |
+| tensor product; free resolution | ضرب تانسوری؛ تحلیل آزاد |
+| derived functor; spectral sequence | تابعگون مشتق‌شده؛ دنبالهٔ طیفی |
+| **Algebra** | |
+| group, subgroup; identity, inverse | گروه، زیرگروه؛ عضو همانی، وارون |
+| abelian, cyclic, dihedral group | گروه آبلی، دوری، دووجهی |
+| permutation; symmetric group | جایگشت؛ گروه متقارن |
+| generator, relation, presentation | مولد، رابطه، نمایش |
+| order; commutator; conjugate | مرتبه؛ جابه‌جاگر؛ مزدوج |
+| associative, commutative, distributive | شرکت‌پذیر، جابه‌جایی، پخشی |
+| homomorphism, isomorphism, automorphism | هم‌ریختی، یک‌ریختی، خودریختی |
+| isomorphic | یک‌ریخت |
+| kernel, image, preimage, cokernel | هسته، نگاره، پیش‌نگاره، هم‌هسته |
+| coset; quotient; normal subgroup | هم‌دسته؛ خارج‌قسمت؛ زیرگروه نرمال |
+| quotient group / set / space | گروه / مجموعهٔ / فضای خارج‌قسمتی |
+| modulo | به پیمانهٔ |
+| free (abelian) group; basis; rank | گروه (آبلیِ) آزاد؛ پایه؛ رتبه |
+| direct sum; formal sum; summand | جمع مستقیم؛ جمع صوری؛ جمعوند |
+| finitely generated | متناهی‌مولد |
+| coefficient; field; ring; module | ضریب؛ میدان؛ حلقه؛ مدول |
+| **Linear algebra** | |
+| vector, vector space, subspace | بردار، فضای برداری، زیرفضا |
+| matrix, entry, row, column | ماتریس، درایه، سطر، ستون |
+| pivot; row reduction; echelon form | درایهٔ محوری؛ کاهش سطری؛ شکل پلکانی |
+| Smith normal form | فرم نرمال اسمیت |
+| rank–nullity theorem | قضیهٔ رتبه–پوچی |
+| span; linear independence; dimension | فضای تولیدشده؛ استقلال خطی؛ بُعد |
+| dual space; transpose; functional | فضای دوگان؛ ترانهاده؛ تابعک |
+| determinant; eigenvalue, eigenvector | دترمینان؛ ویژه‌مقدار، ویژه‌بردار |
+| orthogonal; inner product; norm | متعامد (عمود)؛ ضرب داخلی؛ نرم |
+| **Sets and logic** | |
+| set, element, subset, empty set | مجموعه، عضو، زیرمجموعه، مجموعهٔ تهی |
+| union, intersection, complement | اجتماع، اشتراک، متمم |
+| Cartesian product; ordered pair | حاصل‌ضرب دکارتی؛ زوج مرتب |
+| function; map; domain, codomain | تابع؛ نگاشت؛ دامنه، هم‌دامنه |
+| injective, surjective, bijective | یک‌به‌یک، پوشا، دوسویی |
+| composition; identity map; restriction | ترکیب؛ نگاشت همانی؛ تحدید |
+| inclusion; projection (quotient map) | نگاشت شمول؛ نگاشت تصویر |
+| equivalence relation; class; partition | رابطهٔ هم‌ارزی؛ رده؛ افراز |
+| reflexive, symmetric, transitive | بازتابی، متقارن، تراگذری (متعدی) |
+| well-defined; representative | خوش‌تعریف؛ نماینده |
+| countable / uncountable | شمارا / ناشمارا |
+| statement, theorem, proposition, lemma, corollary | گزاره، قضیه، گزاره، لم، نتیجه |
+| proof; conjecture; axiom; counterexample | اثبات؛ حدس؛ اصل موضوع؛ مثال نقض |
+| implication, converse, contrapositive | استلزام، عکس، عکس نقیض |
+| contradiction (proof by); induction | برهان خلف؛ استقرا |
+| vacuously true | درست به انتفای مقدم |
+| if and only if | اگر و تنها اگر |
+| **Topology** | |
+| topological space; open, closed set | فضای توپولوژیک؛ مجموعهٔ باز، بسته |
+| neighbourhood; interior, closure | همسایگی؛ درون، بستار |
+| continuous; compact; connected | پیوسته؛ فشرده؛ همبند |
+| path-connected; component | همبند مسیری؛ مؤلفه |
+| homeomorphism, homeomorphic | همسان‌ریختی، همسان‌ریخت |
+| diffeomorphism | وابرسانی |
+| homotopy, homotopic | هموتوپی، هموتوپ |
+| homotopy equivalence; homotopy equivalent | هم‌ارزی هموتوپی؛ هم‌ارز هموتوپی |
+| contractible; retraction, retract | انقباض‌پذیر؛ درون‌بری، درون‌بر |
+| deformation retraction | درون‌بری دگردیسی |
+| path; loop; base point | مسیر؛ طوقه؛ نقطهٔ پایه |
+| winding number; degree | عدد پیچش؛ درجه |
+| fundamental group; simply connected | گروه بنیادی؛ همبند ساده |
+| covering space; lift | فضای پوششی؛ ترفیع |
+| gluing; embedding; immersion | چسباندن؛ نشاندن؛ غوطه‌وری |
+| wedge sum; cone; suspension | جمع گوه‌ای؛ مخروط؛ تعلیق |
+| sphere, ball, disk, circle, annulus, cylinder | کره، گوی، قرص، دایره، تاج دایره، استوانه |
+| torus, Klein bottle, Möbius band, projective plane | چنبره، بطری کلاین، نوار موبیوس، صفحهٔ تصویری |
+| surface; manifold; boundary (of one) | رویه؛ خمینه؛ مرز |
+| chart, atlas, transition map | کارت، اطلس، تابع گذار |
+| smooth; tangent space | هموار؛ فضای مماس |
+| orientable, orientation, oriented | جهت‌پذیر، جهت، جهت‌دار |
+| connected sum; genus; handle | جمع همبند؛ گونه؛ دسته |
+| simplex, face, vertex, edge | سادک، وجه، رأس، یال |
+| triangle, tetrahedron, polyhedron | مثلث، چهاروجهی، چندوجهی |
+| simplicial complex / map | همبافت / نگاشت سادکی |
+| triangulation; barycentric subdivision | مثلث‌بندی؛ زیرتقسیم گرانیگاهی |
+| skeleton; geometric realization | اسکلت؛ تحقق هندسی |
+| CW complex; cell; attaching map | همبافت CW؛ سلول؛ نگاشت چسباندن |
+| Euler characteristic; invariant | مشخصهٔ اویلر؛ ناوردا |
+| graph; tree; spanning tree | گراف؛ درخت؛ درخت فراگیر |
+| **Cohomology and geometry** | |
+| differential form, `\(k\)`-form | فرم دیفرانسیل، `\(k\)`-فرم |
+| wedge product; exterior derivative | ضرب گوه‌ای؛ مشتق خارجی |
+| closed form, exact form | فرم بسته، فرم دقیق |
+| pullback, pushforward | پس‌کشی، پیش‌رانی |
+| line integral; gradient, curl, divergence | انتگرال خط؛ گرادیان، کرل، دیورژانس |
+| flux; potential; vortex; flow | شار؛ پتانسیل؛ گرداب؛ جریان |
+| harmonic; Laplacian; Hodge decomposition | همساز؛ لاپلاسی؛ تجزیهٔ هاج |
+| cup product; cap product | ضرب کاپ؛ ضرب کَپ |
+| intersection number / form; signature | عدد / فرم تقاطعی؛ علامت |
+| fundamental class; duality; dual cell | ردهٔ بنیادی؛ دوگانی؛ سلول دوگان |
+| sheaf, presheaf, stalk, germ, section | بافه، پیش‌بافه، ساقه، جوانه، مقطع |
+| cover, good cover; nerve | پوشش، پوشش خوب؛ عصب |
+| local, global; obstruction | موضعی، سراسری؛ مانع |
+| vector / line / tangent bundle; fibre | کلاف برداری / خطی / مماس؛ تار |
+| connection; curvature; holonomy | التصاق؛ انحنا؛ هولونومی |
+| characteristic class; vector field | ردهٔ مشخصه؛ میدان برداری |
+| hairy ball theorem; fixed point | قضیهٔ توپ مودار؛ نقطهٔ ثابت |
+| **Knots** | |
+| knot, link, braid, strand, crossing | گره، پیوند، گیس، رشته، تقاطع |
+| linking number; knot complement | عدد پیوندی؛ متمم گره |
+| unknot, trefoil, figure-eight knot | گرهٔ بدیهی، گرهٔ سه‌پَر، گرهٔ هشت |
+| Seifert surface; mirror image; colouring | رویهٔ زایفرت؛ تصویر آینه‌ای؛ رنگ‌آمیزی |
+| **Persistence** | |
+| persistent homology; persistence | همولوژی پایا؛ پایایی |
+| barcode; persistence diagram; filtration | بارکد؛ نمودار پایایی؛ پالایش |
+| point cloud; birth, death; stability; noise | ابر نقاط؛ تولد، مرگ؛ پایداری؛ نویز |
+| bottleneck distance | فاصلهٔ گلوگاهی |
+| **Categories** | |
+| category, object, morphism (arrow) | رسته، شیء، ریختار (پیکان) |
+| functor; natural transformation | تابعگون؛ تبدیل طبیعی |
+| covariant, contravariant | هم‌وردا، پادوردا |
+| universal property; product, coproduct | ویژگی جهانی؛ حاصل‌ضرب، هم‌ضرب |
+| adjoint; limit, colimit | الحاقی؛ حد، هم‌حد |
+
+*Statement* in the logical sense is «گزاره»; where a chapter also uses
+*proposition* for a minor theorem, the callout label tells them apart.
+
+Names of people: as in `src/lib/content/people.fa.ts`; at first mention in a
+chapter the Persian spelling is enough (the portrait or citation has the
+Latin). Others: کونت، ریپس، کافمن، ترستن، پرلمان، میلنور، خووانوف، رایدمایستر،
+زایفرت، لوره، هچر، فریدمن، اسمیل، سر، لی، ماکسول، امپر، فارادی، گرین.
+Book and article titles in citations stay in English, in `dir="ltr"` elements.
+
+## 5. How it is built
+
+- The address decides the language: `/…` is English, `/fa/…` Persian.
+  `$lib/i18n` has `t(en, fa)`, `isFa()`, `num()`, `faDigits()`,
+  `isolateMath()`.
+- A chapter is two files with the same skeleton:
+  `src/routes/(book)/<part>/<slug>/+page.svelte` and
+  `src/routes/fa/(book)/<part>/<slug>/+page.svelte`. The Persian file has the
+  **same** `<h2 id>`s, ids of definitions and theorems, `<Figure num>`s,
+  `<Term t>`, `<Cite k>`, `<Ref>`s, exercises and imports, in the same order.
+  `src/lib/content/parity.test.ts` compares them. When one page changes, change
+  the other in the same commit.
+- Figures (`src/lib/figures/…`) are **shared**. Every string a reader can see or
+  hear in them is written `t('Clear', 'پاک کردن')`, next to the English, or a
+  whole block `{#if isFa()} … {:else} … {/if}` when it holds markup or math.
+  `t()` must run when the text is drawn: in the template, in a `$derived` or in
+  a function, never in a module-level constant. Numbers in HTML text go
+  through `num()`; numbers on axes and in formulas stay Latin.
+- Glossary: `src/lib/content/glossary/fa/<part>--<slug>.ts` exports `entries`,
+  keyed like the English entries: `{ term, def }`, and `en` where the English term
+  beside it should differ from the English entry's `term` (for instance without
+  a parenthesis).
+- Drawings, matrices, sliders, timelines and formulas run left to right in both
+  languages (`svg`, `.katex` are LTR in `app.css`). HTML around them follows the
+  page. In component styles use logical properties (`margin-inline-start`,
+  `inset-inline-end`, `text-align: start`), unless a thing is placed over a
+  drawing by its coordinates.
+- SVG text: a Persian label lays itself out from right to left by itself;
+  `text-anchor` keeps its left-to-right meaning (`start` = left end). A label
+  that mixes Persian with a formula is best split: words in `<text>`, formula in
+  `<SvgTeX>`. Typed formulas inside a Persian string go through `isolateMath()`.
+- Never letterspace or slant Persian; `app.css` switches both off.
+- `node scripts/persian.mjs [file…]` checks spelling conventions (Arabic
+  letters, missing half-spaces, Latin digits and marks in Persian prose) and
+  lists formulas that stand in only one of the two editions of a page, which is
+  how a slip of the pen in a formula shows itself.

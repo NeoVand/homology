@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { people, biographyLink } from './people';
 
-const pages = import.meta.glob<string>('/src/routes/**/+page.svelte', { query: '?raw', import: 'default', eager: true });
+// (the Persian pages show the same boxes; parity.test.ts compares them)
+const pages = import.meta.glob<string>(['/src/routes/**/+page.svelte', '!/src/routes/fa/**'], { query: '?raw', import: 'default', eager: true });
 const portraits = Object.keys(import.meta.glob('/static/portraits/*.webp')).map((f) => f.replace(/^.*\/(.*)\.webp$/, '$1'));
 
 const usedKeys = () => {
