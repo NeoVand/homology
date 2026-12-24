@@ -158,7 +158,7 @@
 	.wedge.hide {
 		visibility: hidden;
 		width: 0;
-		margin-left: -0.35rem;
+		margin-inline-start: -0.35rem;
 	}
 	.res {
 		display: flex;

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { isFa, lang, t, type Lang } from '$lib/i18n';
+	import { norm } from '$lib/util/text';
 	import { goto } from '$app/navigation';
 	import { href } from '$lib/util/paths';
 	import { ui } from '$lib/stores/ui.svelte';
@@ -22,18 +24,16 @@
 	let sel = $state(0);
 	let input = $state<HTMLInputElement>();
 
-	const norm = (s: string) =>
-		s
-			.normalize('NFD')
-			.replace(/[\u0300-\u036f]/g, '')
-			.toLowerCase();
-
+	// the index of the edition being read; switching editions loads the other one
+	let loaded: Lang | null = null;
 	async function load() {
-		if (items) return;
+		const l = lang();
+		if (items && loaded === l) return;
+		items = null;
+		loaded = l;
 		try {
 			const r = await fetch(href('/search.json'));
-			const data: Item[] = await r.json();
-			items = data.map((d) => ({ ...d }));
+			items = (await r.json()) as Item[];
 		} catch {
 			items = [];
 		}
@@ -46,14 +46,14 @@
 		if (!toks.length) return items.filter((i) => i.type === 'chapter').slice(0, 8);
 		const scored: { it: Item; s: number }[] = [];
 		for (const it of items) {
-			const t = norm(it.title);
+			const title = norm(it.title);
 			const b = norm(it.text);
 			let s = 0;
 			let ok = true;
 			for (const tok of toks) {
-				if (t.startsWith(tok)) s += 6;
-				else if (t.split(/[\s\-–—(),.:]+/).some((w) => w.startsWith(tok))) s += 4;
-				else if (t.includes(tok)) s += 3;
+				if (title.startsWith(tok)) s += 6;
+				else if (title.split(/[\s\-–—(),.:،؛«»]+/).some((w) => w.startsWith(tok))) s += 4;
+				else if (title.includes(tok)) s += 3;
 				else if (b.includes(tok)) s += 1;
 				else {
 					ok = false;
@@ -129,20 +129,26 @@
 			open(results[sel]);
 		}
 	}
-	const labels = { chapter: 'Chapter', section: 'Section', term: 'Glossary', symbol: 'Symbol', problem: 'Problem' };
+	const labels = $derived({
+		chapter: t('Chapter', 'فصل'),
+		section: t('Section', 'بخش'),
+		term: t('Glossary', 'واژه'),
+		symbol: t('Symbol', 'نماد'),
+		problem: t('Problem', 'مسئله')
+	});
 </script>
 
 {#if ui.searchOpen}
 	<div class="scrim" transition:fade={{ duration: 150 }} onclick={() => (ui.searchOpen = false)} aria-hidden="true"></div>
-	<div class="dialog" role="dialog" aria-modal="true" aria-label="Search the book" transition:scale={{ start: 0.97, duration: 180 }}>
+	<div class="dialog" role="dialog" aria-modal="true" aria-label={t('Search the book', 'جست‌وجو در کتاب')} transition:scale={{ start: 0.97, duration: 180 }}>
 		<div class="bar ui">
 			<Icon icon={SearchIcon} size={19} />
 			<input
 				bind:this={input}
 				bind:value={q}
 				onkeydown={onKey}
-				placeholder="Search chapters, sections, terms, symbols…"
-				aria-label="Search the book"
+				placeholder={t('Search chapters, sections, terms, symbols…', 'جست‌وجو در فصل‌ها، بخش‌ها، اصطلاح‌ها و نمادها…')}
+				aria-label={t('Search the book', 'جست‌وجو در کتاب')}
 				role="combobox"
 				aria-expanded="true"
 				aria-controls="search-results"
@@ -154,11 +160,11 @@
 			<kbd>esc</kbd>
 		</div>
 		{#if !items}
-			<p class="empty ui">Loading…</p>
+			<p class="empty ui">{t('Loading…', 'در حال بارگذاری…')}</p>
 		{:else if !results.length}
-			<p class="empty ui">Nothing found for “{q}”.</p>
+			<p class="empty ui">{t(`Nothing found for “${q}”.`, `چیزی برای «${q}» پیدا نشد.`)}</p>
 		{/if}
-		<ul class="results" role="listbox" id="search-results" aria-label="Results" bind:this={list}>
+		<ul class="results" role="listbox" id="search-results" aria-label={t('Results', 'نتیجه‌ها')} bind:this={list}>
 			{#each results as it, i (it.type + it.path + (it.hash ?? '') + it.title)}
 				<li role="presentation">
 					<button
@@ -188,7 +194,11 @@
 			{/each}
 		</ul>
 		<div class="foot ui">
-			<kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>enter</kbd> to open · <kbd>/</kbd> or <kbd>ctrl k</kbd> to search anywhere
+			{#if isFa()}
+				<kbd>↑</kbd><kbd>↓</kbd> برای جابه‌جایی · <kbd>enter</kbd> برای باز کردن · <kbd>/</kbd> یا <kbd>ctrl k</kbd> برای جست‌وجو از هر جا
+			{:else}
+				<kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>enter</kbd> to open · <kbd>/</kbd> or <kbd>ctrl k</kbd> to search anywhere
+			{/if}
 		</div>
 	</div>
 {/if}
@@ -264,7 +274,7 @@
 		display: flex;
 		gap: 0.8rem;
 		align-items: flex-start;
-		text-align: left;
+		text-align: start;
 		padding: 0.6rem 0.75rem;
 		border: 0;
 		border-radius: 10px;

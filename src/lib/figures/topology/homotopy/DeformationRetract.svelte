@@ -291,7 +291,7 @@
 		background: rgba(5, 8, 16, 0.45);
 	}
 	.formula .lbl {
-		margin-right: 0.5rem;
+		margin-inline-end: 0.5rem;
 		color: var(--ink-faint);
 	}
 	@container figure (max-width: 560px) {

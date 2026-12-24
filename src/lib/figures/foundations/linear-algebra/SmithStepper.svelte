@@ -220,11 +220,11 @@
 	.ok {
 		color: var(--green);
 		font-size: 0.74rem;
-		margin-left: 0.5rem;
+		margin-inline-start: 0.5rem;
 	}
 	.tor {
 		color: var(--rose);
-		margin-left: 0.3rem;
+		margin-inline-start: 0.3rem;
 	}
 	.ctl {
 		display: flex;

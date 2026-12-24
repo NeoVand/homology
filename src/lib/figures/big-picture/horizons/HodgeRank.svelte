@@ -250,7 +250,7 @@
 		background: rgba(95, 214, 207, 0.45);
 	}
 	.rv {
-		text-align: right;
+		text-align: end;
 		color: var(--teal);
 		font-variant-numeric: tabular-nums;
 	}
@@ -267,7 +267,7 @@
 		width: 0.7rem;
 		height: 0.7rem;
 		border-radius: 3px;
-		margin-right: 0.4rem;
+		margin-inline-end: 0.4rem;
 		vertical-align: -1px;
 	}
 	.sw.g {

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { num, partNumeral, t } from '$lib/i18n';
 	import { parts } from '$lib/content/toc';
 	import { chapterHref } from '$lib/util/paths';
 	import { progress } from '$lib/stores/progress.svelte';
@@ -38,11 +39,11 @@
 	});
 </script>
 
-<nav class="toc ui" aria-label="Table of contents" bind:this={nav}>
+<nav class="toc ui" aria-label={t('Table of contents', 'فهرست مطالب')} bind:this={nav}>
 	{#each parts as part (part.id)}
 		<section class="part" style="--pc:{part.color}">
 			<div class="part-head">
-				<span class="numeral">{part.numeral}</span>
+				<span class="numeral">{partNumeral(part.numeral)}</span>
 				<span class="part-title">{part.title}</span>
 			</div>
 			<ol>
@@ -55,7 +56,7 @@
 							aria-current={current === ch.id ? 'page' : undefined}
 							onclick={(e) => choose(e, ch.id)}
 						>
-							<span class="num nums">{ch.num}</span>
+							<span class="num nums">{num(ch.num)}</span>
 							<span class="t">{ch.title}</span>
 							{#if progress.visited[ch.id] && current !== ch.id}
 								<Icon icon={VisitedIcon} size={13} stroke={2} class="seen" label="visited" />
@@ -141,13 +142,13 @@
 		color: var(--ink-bright);
 	}
 	a.active {
-		background: linear-gradient(90deg, rgba(216, 178, 110, 0.15), rgba(216, 178, 110, 0.03));
+		background: linear-gradient(var(--toward-end), rgba(216, 178, 110, 0.15), rgba(216, 178, 110, 0.03));
 		color: var(--gold-pale);
 	}
 	a.active::before {
 		content: '';
 		position: absolute;
-		left: 0;
+		inset-inline-start: 0;
 		top: 0.45rem;
 		bottom: 0.45rem;
 		width: 2px;
@@ -173,9 +174,10 @@
 		opacity: 0.55;
 	}
 	.sections {
-		margin: 0.2rem 0 0.55rem 1.45rem;
-		padding-left: 0.65rem;
-		border-left: 1px solid var(--line-faint);
+		margin-block: 0.2rem 0.55rem;
+		margin-inline: 1.45rem 0;
+		padding-inline-start: 0.65rem;
+		border-inline-start: 1px solid var(--line-faint);
 	}
 	a.sec {
 		display: block;
@@ -196,7 +198,7 @@
 	a.sec.on::before {
 		content: '';
 		position: absolute;
-		left: calc(-0.65rem - 1px);
+		inset-inline-start: calc(-0.65rem - 1px);
 		top: 0.3rem;
 		bottom: 0.3rem;
 		width: 1px;

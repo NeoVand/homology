@@ -214,7 +214,7 @@
 		width: 0.6rem;
 		height: 0.6rem;
 		border-radius: 50%;
-		margin-right: 0.35rem;
+		margin-inline-end: 0.35rem;
 		vertical-align: -0.05rem;
 	}
 	.bar {

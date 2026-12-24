@@ -385,7 +385,8 @@
 		align-items: stretch;
 	}
 	.canvas {
-		padding: 0.6rem 0.4rem 0.4rem 0.8rem;
+		padding-block: 0.6rem 0.4rem;
+		padding-inline: 0.8rem 0.4rem;
 		touch-action: pan-y;
 		user-select: none;
 	}
@@ -467,7 +468,8 @@
 		cursor: grab;
 	}
 	.side {
-		padding: 1rem 1.1rem 0.8rem 0.6rem;
+		padding-block: 1rem 0.8rem;
+		padding-inline: 0.6rem 1.1rem;
 		display: flex;
 		flex-direction: column;
 		gap: 0.6rem;
@@ -515,7 +517,7 @@
 	}
 	.probs {
 		margin: 0;
-		padding-left: 1.1em !important;
+		padding-inline-start: 1.1em !important;
 		color: var(--ink-dim);
 		font-size: 0.78rem;
 		line-height: 1.45;
@@ -555,7 +557,7 @@
 	.plabel {
 		font-size: 0.72rem;
 		color: var(--ink-faint);
-		margin-right: 0.3rem;
+		margin-inline-end: 0.3rem;
 	}
 	@media (max-width: 760px) {
 		.builder {

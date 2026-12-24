@@ -457,7 +457,7 @@
 		grid-template-columns: 4.6rem minmax(0, 1fr) auto;
 		gap: 0.5rem;
 		align-items: center;
-		text-align: left;
+		text-align: start;
 		padding: 0.45rem 0.7rem;
 		border-radius: 8px;
 		border: 1px solid rgba(255, 255, 255, 0.08);

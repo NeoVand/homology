@@ -6,6 +6,7 @@
 	// way and q times the other, with its homology class written underneath.
 	// Everything moves by small steps each frame (never by absolute time), so
 	// nothing jumps when the scene wakes up again.
+	import { t } from '$lib/i18n';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { glassMesh, glowCore, glowHalo, ghostCore, dotTexture, color } from '$lib/three/materials';
 	import { torus, surfaceGeometry } from '$lib/three/surfaces';
@@ -651,7 +652,7 @@
 		label="An iridescent torus with its two fundamental loops glowing in gold, and a third loop winding around it; drag to spin it, or grab the surface to stretch it"
 	>
 		{#if box.ready}
-			<div class="hint ui" class:on={hintOn} style="left:{box.cx}px; top:{box.top}px">Drag to spin it · grab the surface to stretch it</div>
+			<div class="hint ui" class:on={hintOn} style="left:{box.cx}px; top:{box.top}px">{t('Drag to spin it · grab the surface to stretch it', 'بکشید تا بچرخد · سطح را بگیرید تا کش بیاید')}</div>
 			<div class="cls" class:on={classOn} aria-live="polite" style="left:{box.cx}px; top:{box.bottom}px">{@html classHtml}</div>
 		{/if}
 	</Scene3D>

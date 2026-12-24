@@ -229,7 +229,7 @@
 		font-weight: 600;
 	}
 	.from {
-		margin-left: 0.3em;
+		margin-inline-start: 0.3em;
 		color: var(--ink-faint);
 	}
 	.spark {

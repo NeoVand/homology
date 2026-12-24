@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { isFa, t } from '$lib/i18n';
 	import { page } from '$app/state';
 	import { fade, fly } from 'svelte/transition';
 	import { chapterIdFromRoute } from '$lib/content/toc';
@@ -48,31 +49,31 @@
 		class="drawer"
 		role="dialog"
 		aria-modal="true"
-		aria-label="Table of contents"
+		aria-label={t('Table of contents', 'فهرست مطالب')}
 		bind:this={drawer}
-		transition:fly={{ x: -320, duration: 260, opacity: 1 }}
+		transition:fly={{ x: isFa() ? 320 : -320, duration: 260, opacity: 1 }}
 	>
 		<div class="drawer-head">
 			<a class="home ui" href={href('/')} onclick={() => (ui.navOpen = false)}>
 				<Logo size={34} />
 				<span class="names">
-					<span class="eyebrow">An illustrated journey</span>
-					<span class="ttl gold-text">Homology &amp; Cohomology</span>
+					<span class="eyebrow">{t('An illustrated journey', 'سفری مصور')}</span>
+					<span class="ttl gold-text">{t('Homology & Cohomology', 'همولوژی و کوهمولوژی')}</span>
 				</span>
 			</a>
-			<button class="close" aria-label="Close the contents" onclick={() => (ui.navOpen = false)}>
+			<button class="close" aria-label={t('Close the contents', 'بستن فهرست')} onclick={() => (ui.navOpen = false)}>
 				<Icon icon={CloseIcon} size={18} />
 			</button>
 		</div>
 		<div class="drawer-body">
 			<TocList {current} />
 			<div class="extras ui">
-				<a href={href('/map/')} onclick={() => (ui.navOpen = false)}>Map of the journey</a>
-				<a href={href('/cheatsheet/')} onclick={() => (ui.navOpen = false)}>The whole story on one page</a>
-				<a href={href('/problems/')} onclick={() => (ui.navOpen = false)}>Open problems</a>
-				<a href={href('/glossary/')} onclick={() => (ui.navOpen = false)}>Glossary</a>
-				<a href={href('/notation/')} onclick={() => (ui.navOpen = false)}>Notation</a>
-				<a href={href('/sources/')} onclick={() => (ui.navOpen = false)}>Sources &amp; further reading</a>
+				<a href={href('/map/')} onclick={() => (ui.navOpen = false)}>{t('Map of the journey', 'نقشهٔ سفر')}</a>
+				<a href={href('/cheatsheet/')} onclick={() => (ui.navOpen = false)}>{t('The whole story on one page', 'همهٔ داستان در یک صفحه')}</a>
+				<a href={href('/problems/')} onclick={() => (ui.navOpen = false)}>{t('Open problems', 'مسئله‌های باز')}</a>
+				<a href={href('/glossary/')} onclick={() => (ui.navOpen = false)}>{t('Glossary', 'واژه‌نامه')}</a>
+				<a href={href('/notation/')} onclick={() => (ui.navOpen = false)}>{t('Notation', 'نمادها')}</a>
+				<a href={href('/sources/')} onclick={() => (ui.navOpen = false)}>{t('Sources & further reading', 'منابع و مطالعهٔ بیشتر')}</a>
 			</div>
 		</div>
 	</div>
@@ -91,12 +92,12 @@
 		z-index: 61;
 		top: 0;
 		bottom: 0;
-		left: 0;
+		inset-inline-start: 0;
 		width: min(22rem, 88vw);
 		display: flex;
 		flex-direction: column;
 		background: linear-gradient(180deg, #0b1122, #070b16);
-		border-right: 1px solid var(--line);
+		border-inline-end: 1px solid var(--line);
 		box-shadow: 30px 0 80px -30px rgba(0, 0, 0, 0.9);
 	}
 	.drawer-head {
@@ -104,7 +105,8 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.75rem;
-		padding: 1rem 0.9rem 0.9rem 1.1rem;
+		padding-block: 1rem 0.9rem;
+		padding-inline: 1.1rem 0.9rem;
 		border-bottom: 1px solid var(--line-faint);
 	}
 	.home {

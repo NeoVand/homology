@@ -364,7 +364,7 @@
 		color: var(--ink-dim);
 	}
 	.readout strong {
-		margin-left: 0.3rem;
+		margin-inline-start: 0.3rem;
 		color: var(--gold-bright);
 	}
 	.big {

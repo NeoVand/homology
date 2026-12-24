@@ -52,6 +52,7 @@
 </script>
 
 <script lang="ts">
+	import { t } from '$lib/i18n';
 	import { onMount, type Snippet } from 'svelte';
 	import * as THREE from 'three';
 	import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -65,7 +66,7 @@
 		height = 420,
 		camera: camOpts = {},
 		controls: ctlOpts = {},
-		label = 'Interactive 3D figure',
+		label = t('Interactive 3D figure', 'شکل سه‌بعدی تعاملی'),
 		animate = false,
 		children
 	}: {
@@ -418,7 +419,7 @@
 	<div class="labels" class:shown bind:this={labelLayer} aria-hidden="true"></div>
 	{#if status === 'error'}
 		<div class="fallback ui">
-			<p>This interactive figure needs WebGL, which your browser could not start.</p>
+			<p>{t('This interactive figure needs WebGL, which your browser could not start.', 'این شکل تعاملی به WebGL نیاز دارد که مرورگر شما نتوانست آن را اجرا کند.')}</p>
 			<p class="what">{label}</p>
 		</div>
 	{/if}
@@ -431,7 +432,7 @@
 					onclick={() => {
 						engaged = !engaged;
 						setEngaged?.(engaged);
-					}}>{engaged ? 'Done' : 'Tap to rotate'}</button
+					}}>{engaged ? t('Done', 'تمام') : t('Tap to rotate', 'برای چرخاندن بزنید')}</button
 				>
 			{/if}
 			<button class="tool" title="Reset view" aria-label="Reset view" onclick={() => resetView?.()}>

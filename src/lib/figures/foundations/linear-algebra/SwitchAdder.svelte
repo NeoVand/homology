@@ -94,7 +94,7 @@
 		}
 	}
 	.name {
-		text-align: right;
+		text-align: end;
 		font-size: 1.05rem;
 	}
 	.cells {
@@ -170,13 +170,15 @@
 		color: var(--ink-dim);
 	}
 	.op {
-		margin: 0.15rem 0 0.15rem 1.6rem;
+		margin-block: 0.15rem;
+		margin-inline: 1.6rem 0;
 		color: var(--ink-faint);
 		font-size: 1.1rem;
 	}
 	.rule {
 		height: 1px;
-		margin: 0.6rem 0 0.7rem 5rem;
+		margin-block: 0.6rem 0.7rem;
+		margin-inline: 5rem 0;
 		max-width: 16rem;
 		background: linear-gradient(90deg, var(--line-strong), transparent);
 	}

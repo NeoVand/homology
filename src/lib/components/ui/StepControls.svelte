@@ -1,5 +1,6 @@
 <script lang="ts">
 	// Previous / play / next for step-by-step figures, with one dot per step.
+	import { num, t } from '$lib/i18n';
 	import { onDestroy } from 'svelte';
 	import Icon from './Icon.svelte';
 	import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from '$lib/icons';
@@ -34,13 +35,13 @@
 
 <div class="steps ui">
 	<div class="btns">
-		<button type="button" class="b" aria-label="Previous step" disabled={step === 0} onclick={() => (stop(), step--)}>
+		<button type="button" class="b" aria-label={t('Previous step', 'گام قبلی')} disabled={step === 0} onclick={() => (stop(), step--)}>
 			<Icon icon={ChevronLeftIcon} size={16} stroke={1.8} />
 		</button>
-		<button type="button" class="b play" class:on={playing} aria-label={playing ? 'Pause' : 'Play'} onclick={play}>
+		<button type="button" class="b play" class:on={playing} aria-label={playing ? t('Pause', 'توقف') : t('Play', 'پخش')} onclick={play}>
 			<Icon icon={playing ? PauseIcon : PlayIcon} size={15} stroke={1.8} />
 		</button>
-		<button type="button" class="b" aria-label="Next step" disabled={step >= count - 1} onclick={() => (stop(), step++)}>
+		<button type="button" class="b" aria-label={t('Next step', 'گام بعدی')} disabled={step >= count - 1} onclick={() => (stop(), step++)}>
 			<Icon icon={ChevronRightIcon} size={16} stroke={1.8} />
 		</button>
 	</div>
@@ -51,7 +52,7 @@
 				class="dot"
 				class:on={i === step}
 				class:done={i < step}
-				aria-label={labels[i] ? `Step ${i + 1}: ${labels[i]}` : `Step ${i + 1}`}
+				aria-label={t('Step', 'گام') + ` ${num(i + 1)}` + (labels[i] ? `: ${labels[i]}` : '')}
 				aria-current={i === step ? 'step' : undefined}
 				onclick={() => (stop(), (step = i))}
 			></button>
@@ -69,6 +70,11 @@
 		align-items: center;
 		gap: 0.5rem 0.9rem;
 		min-height: 2rem;
+	}
+	/* transport controls run left to right in either edition */
+	.btns,
+	.dots {
+		direction: ltr;
 	}
 	.btns {
 		display: flex;
@@ -124,7 +130,8 @@
 		inset: 50% auto auto 50%;
 		width: 7px;
 		height: 7px;
-		margin: -3.5px 0 0 -3.5px;
+		margin-block: -3.5px 0;
+		margin-inline: -3.5px 0;
 		border-radius: 50%;
 		border: 1px solid rgba(216, 178, 110, 0.55);
 		transition:

@@ -469,8 +469,8 @@
 	}
 	.hl {
 		margin: 0.5rem 0 0.1rem;
-		padding-left: 0.7rem;
-		border-left: 2px solid var(--rose);
+		padding-inline-start: 0.7rem;
+		border-inline-start: 2px solid var(--rose);
 		color: var(--ink-dim);
 	}
 	@media (pointer: coarse) {

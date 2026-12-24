@@ -1,6 +1,11 @@
 // The table of contents: the single source of truth for parts, chapters,
 // their URLs, ordering, and prerequisites. Layouts, navigation, the map,
-// and prev/next links are all derived from this file.
+// and prev/next links are all derived from this file. The Persian titles are in
+// toc.fa.ts; they are merged below, so title, subtitle, blurb and tagline answer
+// in the language being read.
+
+import { localized } from '$lib/i18n';
+import { chaptersFa, partsFa } from './toc.fa';
 
 export interface Chapter {
 	/** stable id, e.g. "homology/chains" — equals the route path without slashes at the ends */
@@ -26,7 +31,7 @@ export interface Part {
 	chapters: Chapter[];
 }
 
-export const parts: Part[] = [
+const source: Part[] = [
 	{
 		id: 'prelude',
 		numeral: '0',
@@ -403,16 +408,22 @@ export const parts: Part[] = [
 	}
 ];
 
-export const chapters: (Chapter & { part: Part; index: number })[] = parts.flatMap((part) =>
-	part.chapters.map((c) => ({ ...c, part }))
-).map((c, index) => ({ ...c, index }));
+export type ChapterEntry = Chapter & { part: Part; index: number };
+
+export const parts: Part[] = source.map((p) => ({ ...p, chapters: p.chapters.map((c) => localized(c, chaptersFa[c.id])) })).map((p) => localized(p, partsFa[p.id]));
+
+/** every chapter in reading order, with its part and its position */
+export const chapters: ChapterEntry[] = parts
+	.flatMap((part) => part.chapters.map((c) => ({ c, part })))
+	.map(({ c, part }, index) => Object.defineProperties({ part, index } as ChapterEntry, Object.getOwnPropertyDescriptors(c)));
 
 export const chapterById = new Map(chapters.map((c) => [c.id, c]));
 
-/** Route id like "/(book)/homology/chains" → chapter id "homology/chains". */
+/** Route id like "/(book)/homology/chains" or "/fa/(book)/homology/chains" → chapter id "homology/chains". */
 export function chapterIdFromRoute(routeId: string | null | undefined): string {
 	if (!routeId) return '';
 	return routeId
+		.replace(/^\/fa(?=\/)/, '')
 		.split('/')
 		.filter((seg) => seg && !(seg.startsWith('(') && seg.endsWith(')')))
 		.join('/');

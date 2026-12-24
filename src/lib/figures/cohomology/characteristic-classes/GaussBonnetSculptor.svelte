@@ -410,7 +410,7 @@
 		box-shadow: 0 0 10px rgba(95, 214, 207, 0.5);
 	}
 	.v {
-		text-align: right;
+		text-align: end;
 		color: var(--ink-bright);
 	}
 	.count {

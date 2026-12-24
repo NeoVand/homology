@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/i18n';
 	import type { Snippet } from 'svelte';
 
 	let {
@@ -20,12 +21,12 @@
 		children: Snippet;
 	} = $props();
 
-	const levelName = $derived(['', 'Warm-up', 'Practice', 'Challenge'][level]);
+	const levelName = $derived(['', t('Warm-up', 'دست‌گرمی'), t('Practice', 'تمرین'), t('Challenge', 'چالش')][level]);
 </script>
 
 <aside class="exercise" {id}>
 	<div class="x-head ui">
-		<span class="badge">Exercise</span>
+		<span class="badge">{t('Exercise', 'تمرین')}</span>
 		<span class="lvl" title={levelName} aria-label={levelName}>
 			{#each [1, 2, 3] as i (i)}
 				<span class="pip" class:on={i <= level}></span>
@@ -40,13 +41,13 @@
 	</div>
 	{#if hint}
 		<details class="reveal hint">
-			<summary class="ui"><span>Hint</span></summary>
+			<summary class="ui"><span>{t('Hint', 'راهنمایی')}</span></summary>
 			<div class="r-body">{@render hint()}</div>
 		</details>
 	{/if}
 	{#if solution}
 		<details class="reveal sol">
-			<summary class="ui"><span>Solution</span></summary>
+			<summary class="ui"><span>{t('Solution', 'حل')}</span></summary>
 			<div class="r-body">{@render solution()}</div>
 		</details>
 	{/if}
@@ -122,13 +123,13 @@
 		content: '';
 		width: 0.5rem;
 		height: 0.5rem;
-		border-right: 1.5px solid currentColor;
+		border-inline-end: 1.5px solid currentColor;
 		border-bottom: 1.5px solid currentColor;
-		transform: rotate(-45deg);
+		transform: rotate(var(--chevron, -45deg));
 		transition: transform 0.2s var(--ease);
 	}
 	details[open] > summary::before {
-		transform: rotate(45deg);
+		transform: rotate(calc(-1 * var(--chevron, -45deg)));
 	}
 	.hint summary {
 		color: var(--teal);
@@ -138,9 +139,10 @@
 		text-underline-offset: 0.2em;
 	}
 	.r-body {
-		padding: 0.2rem 0 0.6rem 1rem;
-		border-left: 1px solid rgba(132, 217, 162, 0.25);
-		margin-left: 0.2rem;
+		padding-block: 0.2rem 0.6rem;
+		padding-inline: 1rem 0;
+		border-inline-start: 1px solid rgba(132, 217, 162, 0.25);
+		margin-inline-start: 0.2rem;
 		font-size: 0.97em;
 	}
 	.r-body :global(> p:last-child) {

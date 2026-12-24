@@ -273,7 +273,7 @@
 		height: 0;
 		border-top: 2px solid;
 		vertical-align: middle;
-		margin-right: 0.35rem;
+		margin-inline-end: 0.35rem;
 	}
 	.sw.down {
 		border-color: rgba(95, 214, 207, 0.9);
@@ -313,7 +313,7 @@
 	.r {
 		color: var(--ink-faint);
 		font-size: 0.72rem;
-		margin-right: 0.3rem;
+		margin-inline-end: 0.3rem;
 	}
 	.verdict {
 		font-weight: 650;

@@ -1,6 +1,9 @@
 // The notation index: every symbol used in the book, how to read it aloud,
 // what it means, and where it is introduced.
 
+import { localized } from '$lib/i18n';
+import { notationFa } from './notation.fa';
+
 export interface NotationRow {
 	tex: string;
 	read: string;
@@ -13,7 +16,7 @@ export interface NotationGroup {
 	rows: NotationRow[];
 }
 
-export const notation: NotationGroup[] = [
+const source: NotationGroup[] = [
 	{
 		title: 'Logic',
 		rows: [
@@ -25,7 +28,7 @@ export const notation: NotationGroup[] = [
 			{ tex: '\\forall x', read: 'for all x', meaning: 'universal quantifier', chapter: 'prelude/reading-math' },
 			{ tex: '\\exists x', read: 'there exists an x', meaning: 'existential quantifier', chapter: 'prelude/reading-math' },
 			{ tex: ':=', read: 'is defined to be', meaning: 'introduces a new name', chapter: 'prelude/reading-math' },
-			{ tex: '\\blacksquare \\;\\text{or}\\; \\square', read: 'end of proof', meaning: 'the argument is complete', chapter: 'prelude/reading-math' }
+			{ tex: '\\blacksquare,\\ \\square', read: 'end of proof', meaning: 'the argument is complete', chapter: 'prelude/reading-math' }
 		]
 	},
 	{
@@ -175,7 +178,7 @@ export const notation: NotationGroup[] = [
 		title: 'Horizons',
 		rows: [
 			{ tex: '\\pi_n(X)', read: 'the n-th homotopy group of X', meaning: 'maps of the n-sphere into X, up to homotopy', chapter: 'big-picture/horizons' },
-			{ tex: 'K(G, n)', read: 'an Eilenberg–MacLane space', meaning: 'a space whose only homotopy group is G, in degree n', chapter: 'big-picture/horizons' },
+			{ tex: 'K(G, n)', read: 'an Eilenberg–MacLane space', meaning: 'a space whose only non-trivial homotopy group is G, in degree n', chapter: 'big-picture/horizons' },
 			{ tex: '[X, S^1]', read: 'maps from X to the circle, up to homotopy', meaning: 'the same as H¹(X; ℤ)', chapter: 'big-picture/horizons' },
 			{ tex: '\\Delta = dd^* + d^*d', read: 'the Hodge Laplacian', meaning: 'its kernel, the harmonic forms, picks one form in each class', chapter: 'big-picture/horizons' },
 			{ tex: '\\mathcal H^k', read: 'harmonic k-forms', meaning: 'forms with Δω = 0; isomorphic to de Rham cohomology', chapter: 'big-picture/horizons' },
@@ -183,3 +186,8 @@ export const notation: NotationGroup[] = [
 		]
 	}
 ];
+
+/** the index; its text answers in the language being read (see notation.fa.ts) */
+export const notation: NotationGroup[] = source.map((g, i) =>
+	localized({ ...g, rows: g.rows.map((r, k) => localized(r, notationFa[i]?.rows[k])) }, notationFa[i] && { title: notationFa[i].title })
+);

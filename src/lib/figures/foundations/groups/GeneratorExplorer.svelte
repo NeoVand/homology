@@ -226,8 +226,8 @@
 	.sz {
 		font-size: 0.68rem;
 		color: var(--ink-faint);
-		border-left: 1px solid var(--line-faint);
-		padding-left: 0.35rem;
+		border-inline-start: 1px solid var(--line-faint);
+		padding-inline-start: 0.35rem;
 	}
 	.gl {
 		color: #b8f0eb;

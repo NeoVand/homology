@@ -278,7 +278,7 @@
 	.vals {
 		display: flex;
 		gap: 1.1rem;
-		margin-left: auto;
+		margin-inline-start: auto;
 		color: var(--ink-dim);
 		white-space: nowrap;
 	}

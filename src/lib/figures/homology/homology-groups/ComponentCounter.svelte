@@ -199,7 +199,7 @@
 		color: var(--ink-faint);
 	}
 	.h {
-		margin-left: auto;
+		margin-inline-start: auto;
 		font-size: 1.25rem;
 		color: var(--ink-bright);
 	}

@@ -254,7 +254,8 @@
 		align-items: center;
 	}
 	.side {
-		padding: 1rem 1.2rem 0.6rem 0.4rem;
+		padding-block: 1rem 0.6rem;
+		padding-inline: 0.4rem 1.2rem;
 		display: flex;
 		flex-direction: column;
 		gap: 0.55rem;

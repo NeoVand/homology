@@ -296,7 +296,8 @@
 		align-items: center;
 	}
 	.flat {
-		padding: 0.6rem 0.4rem 0 0.8rem;
+		padding-block: 0.6rem 0;
+		padding-inline: 0.8rem 0.4rem;
 	}
 	.home {
 		fill: rgba(242, 208, 143, 0.09);

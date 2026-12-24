@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { isFa, num, partName, t } from '$lib/i18n';
 	import type { Chapter, Part } from '$lib/content/toc';
 	import { chapterById } from '$lib/content/toc';
 	import { chapterHref } from '$lib/util/paths';
@@ -12,24 +13,24 @@
 
 <header class="ch-head" style="--pc:{chapter.part.color}">
 	<div class="eyebrow">
-		<span>Part {chapter.part.numeral}</span>
+		<span>{isFa() ? `بخش ${partName(chapter.part.numeral)}` : `Part ${chapter.part.numeral}`}</span>
 		<span class="dot">·</span>
 		<span>{chapter.part.title}</span>
 	</div>
-	<div class="chnum ui nums">Chapter {chapter.num}</div>
+	<div class="chnum ui nums">{t('Chapter', 'فصل')} {num(chapter.num)}</div>
 	<h1 class="title gold-text">{chapter.title}</h1>
 	<p class="subtitle">{chapter.subtitle}</p>
 	<Ornament width={240} class="orn" />
 	<div class="meta ui">
 		<span class="time">
 			<Icon icon={ClockIcon} size={15} />
-			about {chapter.minutes} min
+			{t(`about ${chapter.minutes} min`, `حدود ${num(chapter.minutes)} دقیقه`)}
 		</span>
 		{#if prereqs.length}
 			<span class="pre">
-				<span class="lbl">Builds on</span>
+				<span class="lbl">{t('Builds on', 'پیش‌نیازها')}</span>
 				{#each prereqs as p (p.id)}
-					<a class="chip" href={chapterHref(p.id)}><span class="nums">{p.num}</span> {p.title}</a>
+					<a class="chip" href={chapterHref(p.id)}><span class="nums">{num(p.num)}</span> {p.title}</a>
 				{/each}
 			</span>
 		{/if}

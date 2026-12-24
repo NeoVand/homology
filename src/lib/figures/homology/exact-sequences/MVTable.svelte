@@ -94,8 +94,8 @@
 	.deg {
 		color: var(--ink-faint);
 		font-size: 0.78rem;
-		text-align: right;
-		padding-right: 0.2rem;
+		text-align: end;
+		padding-inline-end: 0.2rem;
 	}
 	.cell {
 		display: flex;
@@ -196,7 +196,7 @@
 		}
 		.deg {
 			white-space: nowrap;
-			padding-right: 0.1rem;
+			padding-inline-end: 0.1rem;
 		}
 		.h {
 			font-size: 0.74rem;

@@ -2,10 +2,14 @@
 //   src/lib/content/glossary/homology--chains.ts  (chapter id with "/" → "--")
 // each exporting `entries: GlossaryEntry[]`. This keeps parallel authors from
 // ever editing the same file.
-import type { GlossaryEntry } from './types';
+//
+// The Persian text of each file is in ./fa/ under the same file name, keyed by
+// the entry's key; glossaryFor('fa') lays it over the English entries.
+import type { GlossaryEntry, GlossaryText } from './types';
 import { chapterById } from '../toc';
+import type { Lang } from '$lib/i18n';
 
-export type { GlossaryEntry };
+export type { GlossaryEntry, GlossaryText };
 
 const modules = import.meta.glob<{ entries: GlossaryEntry[] }>('./*--*.ts', { eager: true });
 
@@ -28,3 +32,15 @@ export const glossary: GlossaryEntry[] = all.filter((e) => {
 });
 
 export const glossaryByKey = new Map(glossary.map((e) => [e.key, e]));
+
+const faModules = import.meta.glob<{ entries: Record<string, GlossaryText> }>('./fa/*--*.ts', { eager: true });
+export const glossaryFa: Record<string, GlossaryText> = Object.assign({}, ...Object.values(faModules).map((m) => m.entries));
+
+/** The glossary in one language. Persian entries carry the English term in `en`. */
+export function glossaryFor(lang: Lang): (GlossaryEntry & { en?: string })[] {
+	if (lang === 'en') return glossary;
+	return glossary.map((e) => {
+		const fa = glossaryFa[e.key];
+		return fa ? { ...e, term: fa.term, def: fa.def, en: fa.en ?? e.term } : e;
+	});
+}

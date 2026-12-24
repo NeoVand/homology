@@ -6,12 +6,36 @@
 	import SearchDialog from '$lib/components/layout/SearchDialog.svelte';
 	import SvgDefs from '$lib/components/svg/SvgDefs.svelte';
 
+	import { browser } from '$app/environment';
+	import { page } from '$app/state';
+	import { isFa, langOfRoute, setServerLang, t } from '$lib/i18n';
+	import { editionPath } from '$lib/util/paths';
+
 	let { children } = $props();
+
+	// The address decides the language (see $lib/i18n). When prerendering, say so
+	// before anything below is rendered; in the browser, keep <html> in step when
+	// the reader switches editions without a page load.
+	if (!browser) setServerLang(langOfRoute(page.route.id));
+	$effect(() => {
+		document.documentElement.lang = isFa() ? 'fa' : 'en';
+		document.documentElement.dir = isFa() ? 'rtl' : 'ltr';
+	});
+
+	const SITE = 'https://neovand.github.io/homology';
+	const path = $derived(editionPath(page.url.pathname));
 </script>
 
 <svelte:head>
 	<meta property="og:type" content="website" />
-	<meta property="og:site_name" content="Homology & Cohomology — an illustrated journey" />
+	<meta property="og:site_name" content={t('Homology & Cohomology — an illustrated journey', 'همولوژی و کوهمولوژی — سفری مصور')} />
+	<meta property="og:locale" content={t('en_US', 'fa_IR')} />
+	{#if page.route.id}
+		<link rel="canonical" href="{SITE}{t('', '/fa')}{path}" />
+		<link rel="alternate" hreflang="en" href="{SITE}{path}" />
+		<link rel="alternate" hreflang="fa" href="{SITE}/fa{path}" />
+		<link rel="alternate" hreflang="x-default" href="{SITE}{path}" />
+	{/if}
 	<meta property="og:image" content="https://neovand.github.io/homology/og.png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
@@ -19,7 +43,7 @@
 	<meta name="twitter:image" content="https://neovand.github.io/homology/og.png" />
 </svelte:head>
 
-<a class="skip ui" href="#main">Skip to content</a>
+<a class="skip ui" href="#main">{t('Skip to content', 'رفتن به متن')}</a>
 <SvgDefs />
 <Starfield />
 <TopBar />
@@ -37,7 +61,7 @@
 	}
 	.skip {
 		position: absolute;
-		left: -999px;
+		inset-inline-start: -999px;
 		top: 0.5rem;
 		z-index: 100;
 		background: var(--bg-3);
@@ -47,6 +71,6 @@
 		border: 1px solid var(--line);
 	}
 	.skip:focus {
-		left: 0.5rem;
+		inset-inline-start: 0.5rem;
 	}
 </style>

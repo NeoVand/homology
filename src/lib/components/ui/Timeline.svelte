@@ -2,6 +2,7 @@
 	// A media-style control for figures that morph from one state to another:
 	// play/pause, and a scrub bar with the two end states named at its ends.
 	// It owns the animation, so a figure only binds `value`.
+	import { num, t } from '$lib/i18n';
 	import { onDestroy } from 'svelte';
 	import Icon from './Icon.svelte';
 	import { PauseIcon, PlayIcon, ResetIcon } from '$lib/icons';
@@ -87,7 +88,7 @@
 </script>
 
 <div class="timeline ui" role="group" aria-label={label}>
-	<button type="button" class="play" aria-label={playing ? 'Pause' : atEnd && !loop ? 'Play again' : 'Play'} onclick={toggle}>
+	<button type="button" class="play" aria-label={playing ? t('Pause', 'توقف') : atEnd && !loop ? t('Play again', 'پخشِ دوباره') : t('Play', 'پخش')} onclick={toggle}>
 		<Icon icon={playing ? PauseIcon : atEnd && !loop ? ResetIcon : PlayIcon} size={15} stroke={1.8} />
 	</button>
 	{#if from}<span class="end">{from}</span>{/if}
@@ -98,8 +99,8 @@
 		step="any"
 		bind:value
 		oninput={() => playing && stop()}
-		aria-label="{label}: scrub"
-		aria-valuetext={readout ? readout(value) : from && to ? `${Math.round(pct)}% of the way from ${from} to ${to}` : `${Math.round(pct)}%`}
+		aria-label={t(`${label}: scrub`, `${label}: جابه‌جایی در زمان`)}
+		aria-valuetext={readout ? readout(value) : from && to ? t(`${Math.round(pct)}% of the way from ${from} to ${to}`, `${num(Math.round(pct))}٪ از راهِ ${from} تا ${to}`) : `${Math.round(pct)}%`}
 		style="--p:{pct}%"
 	/>
 	{#if to}<span class="end">{to}</span>{/if}
@@ -109,6 +110,8 @@
 <style>
 	.timeline {
 		--thumb: 13px;
+		/* like any player, it runs left to right in either edition */
+		direction: ltr;
 		display: flex;
 		align-items: center;
 		gap: 0.7rem;
@@ -137,10 +140,11 @@
 		min-width: 4.2em;
 		font-size: 0.8rem;
 		color: var(--gold-bright);
-		text-align: right;
+		text-align: end;
 		white-space: nowrap;
 	}
 	.end {
+		unicode-bidi: plaintext;
 		flex: none;
 		font-size: 0.72rem;
 		letter-spacing: 0.03em;

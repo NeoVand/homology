@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { chapters } from '$lib/content/toc';
-import { edges, stations, stationById, upstream, downstream, nextChapter, W, H, LABEL_Y, LINE } from './layout';
+import { setServerLang } from '$lib/i18n';
+import { mapFor, upstream, downstream, nextChapter, W, H, LABEL_Y, LINE, type CourseMap } from './layout';
 
-describe('the course map', () => {
+describe.each(['en', 'fa'] as const)('the course map (%s)', (lang) => {
+	setServerLang(lang);
+	const { stations, stationById, edges }: CourseMap = mapFor(lang);
+	setServerLang('en');
+
 	it('has a station for every chapter, inside the map', () => {
 		expect(stations.map((s) => s.id)).toEqual(chapters.map((c) => c.id));
 		for (const s of stations) {

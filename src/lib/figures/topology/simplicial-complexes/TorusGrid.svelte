@@ -270,7 +270,8 @@
 		align-items: center;
 	}
 	.flat {
-		padding: 0.8rem 0.4rem 0.2rem 0.8rem;
+		padding-block: 0.8rem 0.2rem;
+		padding-inline: 0.8rem 0.4rem;
 	}
 	.g {
 		stroke: rgba(235, 229, 213, 0.42);

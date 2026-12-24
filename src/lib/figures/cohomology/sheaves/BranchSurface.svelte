@@ -387,14 +387,14 @@
 	}
 	.k {
 		color: var(--ink-dim);
-		margin-right: 0.4rem;
+		margin-inline-end: 0.4rem;
 	}
 	.v {
 		color: var(--gold-bright);
 		font-weight: 600;
 	}
 	.tag {
-		margin-left: 0.5rem;
+		margin-inline-start: 0.5rem;
 		font-size: 0.7rem;
 		color: var(--rose);
 		letter-spacing: 0.06em;

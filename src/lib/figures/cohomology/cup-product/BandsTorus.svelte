@@ -359,7 +359,7 @@
 	.small {
 		font-size: 0.72rem;
 		color: var(--ink-faint);
-		margin-left: 0.4rem;
+		margin-inline-start: 0.4rem;
 	}
 	.ctl {
 		display: flex;

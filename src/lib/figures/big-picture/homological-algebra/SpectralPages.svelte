@@ -266,7 +266,7 @@
 	}
 	.stages {
 		margin: 0.3rem 0 0.6rem;
-		padding-left: 1.1rem;
+		padding-inline-start: 1.1rem;
 		font-size: 0.78rem;
 		color: var(--ink-dim);
 	}

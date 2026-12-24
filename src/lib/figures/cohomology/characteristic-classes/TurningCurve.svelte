@@ -159,11 +159,11 @@
 		display: flex;
 		align-items: center;
 		gap: 0.2rem;
-		padding-left: 0.8rem;
+		padding-inline-start: 0.8rem;
 	}
 	.readrow .readout {
 		flex: 1;
-		padding-left: 0.4rem;
+		padding-inline-start: 0.4rem;
 	}
 	.dialsvg {
 		flex: none;

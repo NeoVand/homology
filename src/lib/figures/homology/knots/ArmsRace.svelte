@@ -159,7 +159,7 @@
 	td {
 		padding: 0.45rem 0.6rem;
 		border-bottom: 1px solid var(--line-faint);
-		text-align: left;
+		text-align: start;
 		vertical-align: middle;
 	}
 	thead th {
@@ -167,7 +167,7 @@
 		font-weight: 500;
 	}
 	.cn {
-		margin-left: 0.4rem;
+		margin-inline-start: 0.4rem;
 		font-family: var(--font-ui);
 		font-size: 0.68rem;
 		color: var(--ink-faint);

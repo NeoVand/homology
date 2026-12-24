@@ -3,7 +3,11 @@
 // together on the Open Problems page. Text fields may hold inline math \\( … \\)
 // and *emphasis*. Statuses are as of `ASOF`; check them again before changing it.
 
+import { localized, num, t } from '$lib/i18n';
+import { problemsFa } from './conjectures.fa';
+
 export const ASOF = 'October 2026';
+export const ASOF_FA = 'اکتبر ۲۰۲۶ (مهر ۱۴۰۵)';
 
 export type ProblemStatus = 'open' | 'proved' | 'disproved' | 'independent' | 'claimed';
 
@@ -29,7 +33,7 @@ export interface Problem {
 	cite: string[];
 }
 
-export const problems: Problem[] = [
+const source: Problem[] = [
 	{
 		key: 'goldbach',
 		name: 'Goldbach’s conjecture',
@@ -379,27 +383,32 @@ export const problems: Problem[] = [
 	}
 ];
 
+/** every record; its text answers in the language being read (see conjectures.fa.ts) */
+export const problems: Problem[] = source.map((p) => localized(p, problemsFa[p.key]));
+
 export const problemByKey = new Map(problems.map((p) => [p.key, p]));
 
 /** the label on the box: Conjecture, Open problem, Problem */
 export function problemLabel(p: Problem): string {
-	if (p.kind === 'conjecture') return 'Conjecture';
-	return p.status === 'open' ? 'Open problem' : 'Problem';
+	if (p.kind === 'conjecture') return t('Conjecture', 'حدس');
+	return p.status === 'open' ? t('Open problem', 'مسئلهٔ باز') : t('Problem', 'مسئله');
 }
 
 /** the badge: "Open since 1742", "Proved in 2003", … */
 export function statusText(p: Problem): string {
+	const posed = num(String(p.posed.year));
+	const settled = num(String(p.settled?.year ?? ''));
 	switch (p.status) {
 		case 'open':
-			return `Open since ${p.posed.year}`;
+			return t(`Open since ${posed}`, `باز از سال ${posed}`);
 		case 'proved':
-			return p.kind === 'conjecture' ? `Proved in ${p.settled?.year}` : `Solved in ${p.settled?.year}`;
+			return p.kind === 'conjecture' ? t(`Proved in ${settled}`, `اثبات‌شده در ${settled}`) : t(`Solved in ${settled}`, `حل‌شده در ${settled}`);
 		case 'disproved':
-			return `Disproved in ${p.settled?.year}`;
+			return t(`Disproved in ${settled}`, `ردشده در ${settled}`);
 		case 'independent':
-			return 'Neither provable nor disprovable';
+			return t('Neither provable nor disprovable', 'نه اثبات‌پذیر، نه ردپذیر');
 		case 'claimed':
-			return `Solution claimed in ${p.settled?.year}`;
+			return t(`Solution claimed in ${settled}`, `ادعای حل در ${settled}`);
 	}
 }
 

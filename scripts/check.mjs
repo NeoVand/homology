@@ -3,7 +3,9 @@
 // svelte-check does not run our KaTeX markup preprocessor, so TeX braces such as
 // \partial_{n+1} look like Svelte {expressions} to it. This wrapper runs
 // svelte-check, finds the \( … \) and \[ … \] ranges of each .svelte file, and
-// drops diagnostics that fall inside them. Everything else is reported as usual.
+// drops diagnostics that fall inside them. For the same reason it sees nothing in
+// a component full of TeX when another file imports it ("has no default export").
+// Everything else is reported as usual.
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -74,6 +76,8 @@ for (const line of lines) {
 		const off = offsetOf(src, +ln, +col);
 		if (ranges.some(([a, b]) => off >= a && off <= b)) continue;
 	}
+	const empty = /^Module '\\?"(.+\.svelte)\\?"' has no default export\.$/.exec(msg.replace(/\\'/g, "'"));
+	if (empty && mathRanges(empty[1]).ranges.length) continue;
 	if (kind === 'ERROR') errors++;
 	else warnings++;
 	out.push(`${kind === 'ERROR' ? '✖' : '⚠'} ${file}:${ln}:${col}\n    ${JSON.parse('"' + msg.replace(/\\'/g, "'") + '"').replace(/\n/g, '\n    ')}`);

@@ -2,6 +2,9 @@
 // is a drawing made with an image model from a historical portrait (references
 // from the MacTutor History of Mathematics archive), in the book's gold-line style.
 
+import { faDigits, localized } from '$lib/i18n';
+import { peopleFa } from './people.fa';
+
 export interface Person {
 	key: string;
 	name: string;
@@ -15,13 +18,10 @@ export interface Person {
 	imagined?: boolean;
 }
 
-const P = (key: string, name: string, dates: string, mactutor?: string, extra: Partial<Person> = {}): Person => ({
-	key,
-	name,
-	dates,
-	mactutor,
-	...extra
-});
+const datesFa = (dates: string) => faDigits(dates).replaceAll('c.', 'حدود').replace('BC', 'پ.م.');
+
+const P = (key: string, name: string, dates: string, mactutor?: string, extra: Partial<Person> = {}): Person =>
+	localized({ key, name, dates, mactutor, ...extra }, { name: peopleFa[key], dates: datesFa(dates) });
 
 export const people: Record<string, Person> = Object.fromEntries(
 	[

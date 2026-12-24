@@ -2,6 +2,8 @@
 	// An icon from the Hugeicons free set (MIT), rendered straight into the markup
 	// so that it is present in the prerendered HTML (no flash while scripts load).
 	// Import icons from '$lib/icons'.
+	import { ArrowLeftIcon, ArrowRightIcon } from '$lib/icons';
+	import { isFa } from '$lib/i18n';
 	type IconNode = readonly (readonly [string, Readonly<Record<string, string | number>>])[];
 
 	let {
@@ -31,6 +33,10 @@
 		strokeOpacity: 'stroke-opacity'
 	};
 
+	// "onward" and "back" point the other way in a right-to-left page (the
+	// chevrons of step controls do not: a timeline runs left to right everywhere)
+	const mirrored = $derived(isFa() && (icon === ArrowRightIcon || icon === ArrowLeftIcon));
+
 	const nodes = $derived(
 		icon.map(([tag, attrs]) => {
 			const out: Record<string, string | number> = {};
@@ -45,6 +51,7 @@
 
 <svg
 	class="icon {cls}"
+	class:mirrored
 	viewBox="0 0 24 24"
 	width={size}
 	height={size}
@@ -64,5 +71,8 @@
 		display: inline-block;
 		flex: none;
 		vertical-align: middle;
+	}
+	.mirrored {
+		scale: -1 1;
 	}
 </style>

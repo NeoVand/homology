@@ -157,11 +157,11 @@
 		position: relative;
 	}
 	.one + .one {
-		border-left: 1px solid var(--line-faint);
+		border-inline-start: 1px solid var(--line-faint);
 	}
 	@media (max-width: 700px) {
 		.one + .one {
-			border-left: 0;
+			border-inline-start: 0;
 			border-top: 1px solid var(--line-faint);
 		}
 	}

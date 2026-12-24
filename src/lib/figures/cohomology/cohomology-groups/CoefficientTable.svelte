@@ -112,7 +112,7 @@
 	.ct.ct .rh {
 		font-family: var(--font-body);
 		font-size: 1rem;
-		text-align: left;
+		text-align: start;
 		white-space: nowrap;
 		color: var(--ink-dim);
 		font-weight: 400;

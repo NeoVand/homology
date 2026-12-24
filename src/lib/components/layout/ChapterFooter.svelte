@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { num, t } from '$lib/i18n';
 	import { neighbours } from '$lib/content/toc';
 	import { chapterHref, href } from '$lib/util/paths';
 	import Ornament from './Ornament.svelte';
@@ -13,29 +14,29 @@
 	<Ornament width={200} class="orn" />
 	{#if nb.next}
 		<a class="next panel" href={chapterHref(nb.next.id)}>
-			<span class="eyebrow">Continue the journey</span>
-			<span class="nnum nums">Chapter {nb.next.num}</span>
+			<span class="eyebrow">{t('Continue the journey', 'ادامهٔ سفر')}</span>
+			<span class="nnum nums">{t('Chapter', 'فصل')} {num(nb.next.num)}</span>
 			<span class="ntitle gold-text">{nb.next.title}</span>
 			<span class="nblurb">{nb.next.blurb}</span>
 			<Icon icon={ArrowRightIcon} size={26} stroke={1.3} class="arrow" />
 		</a>
 	{:else}
 		<a class="next panel" href={href('/map/')}>
-			<span class="eyebrow">You have reached the end</span>
-			<span class="ntitle gold-text">Look back over the map</span>
-			<span class="nblurb">See how every idea in the book connects — and where to go next.</span>
+			<span class="eyebrow">{t('You have reached the end', 'به پایان رسیدید')}</span>
+			<span class="ntitle gold-text">{t('Look back over the map', 'نگاهی دوباره به نقشه')}</span>
+			<span class="nblurb">{t('See how every idea in the book connects — and where to go next.', 'ببینید ایده‌های کتاب چگونه به هم می‌پیوندند — و از اینجا به کجا می‌توان رفت.')}</span>
 			<Icon icon={ArrowRightIcon} size={26} stroke={1.3} class="arrow" />
 		</a>
 	{/if}
 	<div class="row">
 		{#if nb.prev}
 			<a class="prev" href={chapterHref(nb.prev.id)}
-				><Icon icon={ArrowLeftIcon} size={15} /><span class="nums">{nb.prev.num}</span> {nb.prev.title}</a
+				><Icon icon={ArrowLeftIcon} size={15} /><span class="nums">{num(nb.prev.num)}</span> {nb.prev.title}</a
 			>
 		{:else}
-			<a class="prev" href={href('/')}><Icon icon={ArrowLeftIcon} size={15} />Home</a>
+			<a class="prev" href={href('/')}><Icon icon={ArrowLeftIcon} size={15} />{t('Home', 'خانه')}</a>
 		{/if}
-		<a class="prev" href={href('/map/')}>Map of the journey</a>
+		<a class="prev" href={href('/map/')}>{t('Map of the journey', 'نقشهٔ سفر')}</a>
 	</div>
 </footer>
 
@@ -52,7 +53,8 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.35rem;
-		padding: 1.6rem 3.6rem 1.6rem 1.7rem;
+		padding-block: 1.6rem;
+		padding-inline: 1.7rem 3.6rem;
 		text-decoration: none;
 		color: var(--ink);
 		transition:
@@ -84,7 +86,7 @@
 	}
 	.next :global(.arrow) {
 		position: absolute;
-		right: 1.3rem;
+		inset-inline-end: 1.3rem;
 		top: 50%;
 		transform: translateY(-50%);
 		color: var(--gold);

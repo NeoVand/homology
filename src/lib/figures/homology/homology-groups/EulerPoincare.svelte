@@ -221,7 +221,7 @@
 		line-height: 1.5;
 		color: var(--ink);
 		padding: 0.55rem 0.8rem;
-		border-left: 2px solid var(--gold);
+		border-inline-start: 2px solid var(--gold);
 		background: rgba(216, 178, 110, 0.06);
 		border-radius: 0 8px 8px 0;
 	}
@@ -235,7 +235,7 @@
 		text-align: center !important;
 	}
 	.tbl .rh {
-		text-align: left !important;
+		text-align: start !important;
 		color: var(--ink-dim);
 		white-space: nowrap;
 	}
@@ -426,6 +426,6 @@
 		color: var(--ink-dim);
 		font-variant-numeric: tabular-nums;
 		min-width: 3.4rem;
-		text-align: right;
+		text-align: end;
 	}
 </style>

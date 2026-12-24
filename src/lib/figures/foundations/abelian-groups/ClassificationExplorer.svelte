@@ -157,7 +157,7 @@
 		color: var(--ink-faint);
 	}
 	.sep {
-		margin-left: 0.8rem;
+		margin-inline-start: 0.8rem;
 	}
 	.sz {
 		width: 2rem;

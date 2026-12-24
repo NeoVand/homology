@@ -227,7 +227,7 @@
 	}
 	.h {
 		color: var(--ink-dim) !important;
-		text-align: right !important;
+		text-align: end !important;
 	}
 	.prod td {
 		opacity: 0.35;

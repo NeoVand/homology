@@ -197,7 +197,7 @@
 		width: 0.8rem;
 		height: 0.8rem;
 		border-radius: 3px;
-		margin-right: 0.35rem;
+		margin-inline-end: 0.35rem;
 		vertical-align: -0.1rem;
 	}
 	.sw.pivot {

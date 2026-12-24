@@ -76,14 +76,18 @@
 		font-size: 1.1em;
 	}
 	.val {
+		direction: ltr;
+		unicode-bidi: plaintext;
 		flex: none;
 		min-width: 2.6em;
-		text-align: right;
+		text-align: end;
 		color: var(--gold-pale);
 		font-weight: 600;
 		letter-spacing: 0.02em;
 	}
+	/* numbers grow to the right in either edition, as on a number line */
 	.rail {
+		direction: ltr;
 		position: relative;
 		flex: 1;
 		min-width: 5rem;

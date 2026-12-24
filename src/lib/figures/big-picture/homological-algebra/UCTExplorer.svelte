@@ -208,7 +208,7 @@
 		vertical-align: middle;
 	}
 	tbody th {
-		text-align: left !important;
+		text-align: start !important;
 		font-family: var(--font-body) !important;
 		text-transform: none !important;
 		letter-spacing: 0 !important;

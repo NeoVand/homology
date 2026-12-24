@@ -1,6 +1,7 @@
 <script lang="ts">
 	// A compact integer stepper: label, −, value, +. For small whole numbers
 	// this is clearer than a slider: every value is one deliberate press away.
+	import { t } from '$lib/i18n';
 	import type { Snippet } from 'svelte';
 	import Icon from './Icon.svelte';
 	import { MinusIcon, PlusIcon } from '$lib/icons';
@@ -37,11 +38,11 @@
 <div class="stepper ui" role="group" aria-label={label || undefined}>
 	<span class="lbl">{#if labelSnippet}{@render labelSnippet()}{:else}{label}{/if}</span>
 	<span class="box">
-		<button type="button" class="b" aria-label="Decrease {label}" disabled={value <= min} onclick={() => set(value - 1)}>
+		<button type="button" class="b" aria-label={t(`Decrease ${label}`, `کم کردنِ ${label}`)} disabled={value <= min} onclick={() => set(value - 1)}>
 			<Icon icon={MinusIcon} size={14} stroke={1.8} />
 		</button>
 		<span class="v nums" style="color:{color}" aria-live="polite">{format(value)}</span>
-		<button type="button" class="b" aria-label="Increase {label}" disabled={value >= max} onclick={() => set(value + 1)}>
+		<button type="button" class="b" aria-label={t(`Increase ${label}`, `زیاد کردنِ ${label}`)} disabled={value >= max} onclick={() => set(value + 1)}>
 			<Icon icon={PlusIcon} size={14} stroke={1.8} />
 		</button>
 	</span>
@@ -63,6 +64,7 @@
 		font-size: 1.1em;
 	}
 	.box {
+		direction: ltr;
 		display: inline-flex;
 		align-items: center;
 		padding: 2px;

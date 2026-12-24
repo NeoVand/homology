@@ -225,7 +225,7 @@
 	.kl {
 		font-size: 0.76rem;
 		color: var(--ink-dim);
-		margin-right: 0.3rem;
+		margin-inline-end: 0.3rem;
 	}
 	.kb {
 		min-width: 2rem;

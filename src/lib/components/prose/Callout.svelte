@@ -36,30 +36,31 @@
 
 	type IconNode = typeof RemarkIcon;
 
-	export const calloutMeta: Record<CalloutKind, { label: string; color: string; icon: IconNode | null }> = {
-		definition: { label: 'Definition', color: 'var(--gold)', icon: DefinitionIcon },
-		theorem: { label: 'Theorem', color: 'var(--violet)', icon: TheoremIcon },
-		proposition: { label: 'Proposition', color: 'var(--violet)', icon: TheoremIcon },
-		lemma: { label: 'Lemma', color: 'var(--violet)', icon: TheoremIcon },
-		corollary: { label: 'Corollary', color: 'var(--violet)', icon: TheoremIcon },
-		example: { label: 'Example', color: 'var(--blue)', icon: ExampleIcon },
-		intuition: { label: 'Intuition', color: 'var(--teal)', icon: IntuitionIcon },
-		key: { label: 'Key idea', color: 'var(--gold-bright)', icon: KeyIdeaIcon },
-		warning: { label: 'Careful', color: 'var(--amber)', icon: WarningIcon },
-		remark: { label: 'Remark', color: 'var(--ink-faint)', icon: RemarkIcon },
-		history: { label: 'A little history', color: '#c9a77a', icon: HistoryIcon },
-		recap: { label: 'Recap', color: 'var(--gold)', icon: RecapIcon },
-		question: { label: 'Pause and ponder', color: 'var(--rose)', icon: QuestionIcon },
-		notation: { label: 'Notation', color: 'var(--blue)', icon: NotationIcon },
-		ahead: { label: 'Where this is going', color: 'var(--teal)', icon: AheadIcon },
-		conjecture: { label: 'Conjecture', color: 'var(--rose)', icon: ConjectureIcon },
-		proof: { label: 'Proof', color: 'var(--ink-dim)', icon: null }
+	export const calloutMeta: Record<CalloutKind, { label: string; fa: string; color: string; icon: IconNode | null }> = {
+		definition: { label: 'Definition', fa: 'تعریف', color: 'var(--gold)', icon: DefinitionIcon },
+		theorem: { label: 'Theorem', fa: 'قضیه', color: 'var(--violet)', icon: TheoremIcon },
+		proposition: { label: 'Proposition', fa: 'گزاره', color: 'var(--violet)', icon: TheoremIcon },
+		lemma: { label: 'Lemma', fa: 'لم', color: 'var(--violet)', icon: TheoremIcon },
+		corollary: { label: 'Corollary', fa: 'نتیجه', color: 'var(--violet)', icon: TheoremIcon },
+		example: { label: 'Example', fa: 'مثال', color: 'var(--blue)', icon: ExampleIcon },
+		intuition: { label: 'Intuition', fa: 'شهود', color: 'var(--teal)', icon: IntuitionIcon },
+		key: { label: 'Key idea', fa: 'ایدهٔ کلیدی', color: 'var(--gold-bright)', icon: KeyIdeaIcon },
+		warning: { label: 'Careful', fa: 'دقت کنید', color: 'var(--amber)', icon: WarningIcon },
+		remark: { label: 'Remark', fa: 'نکته', color: 'var(--ink-faint)', icon: RemarkIcon },
+		history: { label: 'A little history', fa: 'کمی تاریخ', color: '#c9a77a', icon: HistoryIcon },
+		recap: { label: 'Recap', fa: 'جمع‌بندی', color: 'var(--gold)', icon: RecapIcon },
+		question: { label: 'Pause and ponder', fa: 'کمی درنگ کنید', color: 'var(--rose)', icon: QuestionIcon },
+		notation: { label: 'Notation', fa: 'نمادگذاری', color: 'var(--blue)', icon: NotationIcon },
+		ahead: { label: 'Where this is going', fa: 'این راه به کجا می‌رود', color: 'var(--teal)', icon: AheadIcon },
+		conjecture: { label: 'Conjecture', fa: 'حدس', color: 'var(--rose)', icon: ConjectureIcon },
+		proof: { label: 'Proof', fa: 'اثبات', color: 'var(--ink-dim)', icon: null }
 	};
 </script>
 
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
+	import { t } from '$lib/i18n';
 
 	let {
 		kind = 'remark',
@@ -85,7 +86,7 @@
 <aside class="callout k-{kind}" style="--c:{meta.color}" {id}>
 	<div class="c-head ui">
 		{#if meta.icon}<Icon icon={meta.icon} size={17} class="c-icon" />{/if}
-		<span class="label">{label ?? meta.label}</span>
+		<span class="label">{label ?? t(meta.label, meta.fa)}</span>
 		{#if head || title}
 			<span class="title">
 				{#if head}{@render head()}{:else}{title}{/if}
@@ -101,10 +102,11 @@
 	.callout {
 		position: relative;
 		margin: 1.8rem 0;
-		padding: 1.05rem 1.3rem 0.35rem 1.35rem;
+		padding-block: 1.05rem 0.35rem;
+		padding-inline: 1.35rem 1.3rem;
 		border-radius: var(--radius-sm);
 		background:
-			linear-gradient(90deg, color-mix(in srgb, var(--c) 9%, transparent), transparent 55%),
+			linear-gradient(var(--toward-end), color-mix(in srgb, var(--c) 9%, transparent), transparent 55%),
 			rgba(10, 15, 29, 0.72);
 		border: 1px solid color-mix(in srgb, var(--c) 26%, transparent);
 		box-shadow: 0 10px 40px -24px rgba(0, 0, 0, 0.9);
@@ -118,7 +120,7 @@
 	.callout::before {
 		content: '';
 		position: absolute;
-		left: -1px;
+		inset-inline-start: -1px;
 		top: 0.9rem;
 		bottom: 0.9rem;
 		width: 2px;
@@ -179,7 +181,7 @@
 
 	.k-key {
 		background:
-			radial-gradient(120% 140% at 0% 0%, rgba(242, 208, 143, 0.13), transparent 60%),
+			radial-gradient(120% 140% at var(--start) 0%, rgba(242, 208, 143, 0.13), transparent 60%),
 			rgba(12, 17, 32, 0.8);
 		border-color: rgba(242, 208, 143, 0.42);
 	}
@@ -203,8 +205,8 @@
 	/* an open question: a faint glow from the summit not yet climbed */
 	.k-conjecture {
 		background:
-			radial-gradient(110% 120% at 100% 0%, rgba(242, 141, 182, 0.09), transparent 60%),
-			linear-gradient(90deg, color-mix(in srgb, var(--c) 7%, transparent), transparent 55%),
+			radial-gradient(110% 120% at var(--end) 0%, rgba(242, 141, 182, 0.09), transparent 60%),
+			linear-gradient(var(--toward-end), color-mix(in srgb, var(--c) 7%, transparent), transparent 55%),
 			rgba(12, 14, 30, 0.78);
 	}
 
@@ -218,8 +220,8 @@
 	}
 	.k-proof .c-body :global(> :last-child::after) {
 		content: '∎';
-		float: right;
+		float: inline-end;
 		color: var(--gold);
-		margin-left: 1em;
+		margin-inline-start: 1em;
 	}
 </style>

@@ -6,6 +6,7 @@
 	//   <Cite k="poincare1895" text />           → Poincaré (1895)
 	// Each name links to the chapter's reference list; with a mouse or the
 	// keyboard, a card with the full reference opens on the spot.
+	import { t } from '$lib/i18n';
 	import { authorLabel, authorList, getWork, workLink, type Work } from '$lib/content/bib';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import { ArrowRightIcon } from '$lib/icons';
@@ -38,7 +39,7 @@
 		card.style.setProperty('--dx', `${dx}px`);
 		if (r.top < 64) card.classList.add('below');
 	}
-	const linkLabel = (w: Work) => (w.free ? 'Read it free' : w.url ? 'Publisher’s page' : w.doi ? 'DOI' : 'arXiv');
+	const linkLabel = (w: Work) => (w.free ? t('Read it free', 'خواندنِ رایگان') : w.url ? t('Publisher’s page', 'صفحهٔ ناشر') : w.doi ? 'DOI' : 'arXiv');
 </script>
 
 {#snippet one(w: Work, last: boolean)}
@@ -67,7 +68,8 @@
 	>
 {/snippet}
 
-<span class="cite"
+<!-- the works are in English, so a citation reads left to right in either edition -->
+<span class="cite" dir="ltr"
 	>{#if !text}({/if}{#each works as w, i (w.key)}{#if i > 0}{'; '}{/if}{@render one(w, i === works.length - 1)}{/each}{#if !text}{#if loc}, {loc}{/if}){/if}</span
 >
 
@@ -108,7 +110,7 @@
 		font-size: 0.78rem;
 		line-height: 1.45;
 		white-space: normal;
-		text-align: left;
+		text-align: start;
 		color: var(--ink-dim);
 	}
 	.c-card:global(.below) {

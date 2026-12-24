@@ -1305,7 +1305,7 @@
 		text-align: center;
 		color: var(--gold-bright);
 		font-style: italic;
-		border-left: 1px solid var(--line-faint);
+		border-inline-start: 1px solid var(--line-faint);
 		background: rgba(216, 178, 110, 0.05);
 	}
 </style>

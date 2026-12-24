@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { chapterById, chapterIdFromRoute } from '$lib/content/toc';
-	import { href } from '$lib/util/paths';
+	import { isFa, num, t } from '$lib/i18n';
+	import { editionPath, href } from '$lib/util/paths';
 	import { ui, setSidebar, syncSidebar } from '$lib/stores/ui.svelte';
 	import Logo from './Logo.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
@@ -10,7 +11,7 @@
 	const id = $derived(chapterIdFromRoute(page.route.id));
 	const chapter = $derived(chapterById.get(id));
 	/** chapter pages have a sidebar on wide screens; other pages use the drawer */
-	const book = $derived(page.route.id?.startsWith('/(book)') ?? false);
+	const book = $derived(page.route.id?.includes('/(book)/') ?? false);
 
 	// Reading progress. The page height is measured only when the page actually
 	// changes size (a ResizeObserver reports after layout), never by forcing a
@@ -45,14 +46,23 @@
 	});
 
 	const is = (path: string) => page.url.pathname.endsWith(path);
+
+	const sidebarLabel = $derived(ui.sidebarOpen ? t('Hide the contents', 'پنهان کردن فهرست') : t('Show the contents', 'نشان دادن فهرست'));
+
+	// The language switch leads to the same page of the other edition, and to the
+	// same section of it: section ids are shared by both.
+	const other = $derived(isFa() ? 'en' : 'fa');
+	const otherHref = $derived(
+		href(editionPath(page.url.pathname), other) + (book && ui.activeSection && ui.progress > 0.01 ? `#${ui.activeSection}` : '')
+	);
 </script>
 
 <header class="topbar ui" class:scrolled>
 	{#if book}
 		<button
 			class="tool t-sidebar"
-			aria-label={ui.sidebarOpen ? 'Hide the contents' : 'Show the contents'}
-			title={ui.sidebarOpen ? 'Hide the contents' : 'Show the contents'}
+			aria-label={sidebarLabel}
+			title={sidebarLabel}
 			aria-controls="chapter-sidebar"
 			aria-expanded={ui.sidebarOpen}
 			onclick={() => setSidebar(!ui.sidebarOpen)}
@@ -63,37 +73,38 @@
 	<button
 		class="tool t-drawer"
 		class:book
-		aria-label="Open the contents"
+		aria-label={t('Open the contents', 'باز کردن فهرست')}
 		aria-expanded={ui.navOpen}
 		onclick={() => (ui.navOpen = true)}
 	>
 		<Icon icon={MenuIcon} size={19} />
 	</button>
 
-	<a class="brand" href={href('/')} aria-label="Homology & Cohomology — home">
+	<a class="brand" href={href('/')} aria-label={t('Homology & Cohomology — home', 'همولوژی و کوهمولوژی — صفحهٔ اصلی')}>
 		<Logo size={28} />
-		<span class="wordmark">Homology</span>
+		<span class="wordmark">{t('Homology', 'همولوژی')}</span>
 	</a>
 
 	{#if chapter}
 		<div class="where" aria-hidden="true">
 			<span class="sep"></span>
-			<span class="num nums">{chapter.num}</span>
+			<span class="num nums">{num(chapter.num)}</span>
 			<span class="title">{chapter.title}</span>
 		</div>
 	{/if}
 
-	<nav class="links" aria-label="Site">
-		<button class="search" onclick={() => (ui.searchOpen = true)} aria-label="Search the book (press / or Ctrl K)">
+	<nav class="links" aria-label={t('Site', 'بخش‌های سایت')}>
+		<button class="search" onclick={() => (ui.searchOpen = true)} aria-label={t('Search the book (press / or Ctrl K)', 'جست‌وجو در کتاب (کلید / یا Ctrl K)')}>
 			<Icon icon={SearchIcon} size={15} stroke={1.8} />
-			<span class="hide-md">Search</span>
+			<span class="hide-md">{t('Search', 'جست‌وجو')}</span>
 			<kbd class="hide-md">/</kbd>
 		</button>
-		<a class="hide-xs" href={href('/map/')} class:active={is('/map/')}>Map</a>
-		<a class="hide-sm" href={href('/problems/')} class:active={is('/problems/')}>Problems</a>
-		<a href={href('/glossary/')} class:active={is('/glossary/')}>Glossary</a>
-		<a class="hide-sm" href={href('/notation/')} class:active={is('/notation/')}>Notation</a>
-		<a class="hide-sm" href={href('/sources/')} class:active={is('/sources/')}>Sources</a>
+		<a class="hide-xs" href={href('/map/')} class:active={is('/map/')}>{t('Map', 'نقشه')}</a>
+		<a class="hide-sm" href={href('/problems/')} class:active={is('/problems/')}>{t('Problems', 'مسئله‌ها')}</a>
+		<a href={href('/glossary/')} class:active={is('/glossary/')}>{t('Glossary', 'واژه‌نامه')}</a>
+		<a class="hide-sm" href={href('/notation/')} class:active={is('/notation/')}>{t('Notation', 'نمادها')}</a>
+		<a class="hide-sm" href={href('/sources/')} class:active={is('/sources/')}>{t('Sources', 'منابع')}</a>
+		<a class="lang" href={otherHref} hreflang={other} lang={other} title={t('این صفحه به فارسی', 'This page in English')}>{t('فارسی', 'English')}</a>
 	</nav>
 
 	<div class="bar" style="transform: scaleX({ui.progress})" aria-hidden="true"></div>
@@ -110,7 +121,8 @@
 		display: flex;
 		align-items: center;
 		gap: 0.7rem;
-		padding: 0 max(1rem, env(safe-area-inset-right)) 0 max(0.75rem, env(safe-area-inset-left));
+		padding-block: 0;
+		padding-inline: max(0.75rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
 		background: linear-gradient(180deg, rgba(5, 8, 15, 0.82), rgba(5, 8, 15, 0.6));
 		backdrop-filter: blur(14px) saturate(140%);
 		-webkit-backdrop-filter: blur(14px) saturate(140%);
@@ -161,7 +173,7 @@
 		display: flex;
 		align-items: center;
 		gap: 0.6rem;
-		margin-left: 0.15rem;
+		margin-inline-start: 0.15rem;
 		text-decoration: none;
 	}
 	.wordmark {
@@ -187,7 +199,8 @@
 		align-self: center;
 		width: 1px;
 		height: 1rem;
-		margin: 0 0.35rem 0 0.2rem;
+		margin-block: 0;
+		margin-inline: 0.2rem 0.35rem;
 		background: var(--line);
 	}
 	.where .num {
@@ -200,7 +213,7 @@
 		text-overflow: ellipsis;
 	}
 	.links {
-		margin-left: auto;
+		margin-inline-start: auto;
 		display: flex;
 		align-items: center;
 		gap: 0.2rem;
@@ -231,8 +244,9 @@
 		background: rgba(255, 255, 255, 0.03);
 		border: 1px solid var(--line-faint);
 		border-radius: 9px;
-		padding: 0 0.55rem 0 0.6rem;
-		margin-right: 0.45rem;
+		padding-block: 0;
+		padding-inline: 0.6rem 0.55rem;
+		margin-inline-end: 0.45rem;
 		cursor: pointer;
 		transition:
 			color 0.18s var(--ease),
@@ -262,14 +276,30 @@
 			justify-content: center;
 		}
 	}
+	/* the other edition, named in its own language */
+	.links a.lang {
+		margin-inline-start: 0.35rem;
+		padding-block: 0.28rem;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		color: var(--gold-pale);
+		letter-spacing: 0;
+	}
+	.links a.lang:hover {
+		border-color: var(--line-strong);
+		background: rgba(216, 178, 110, 0.08);
+	}
+	.links a.lang:lang(fa) {
+		font-family: 'Vazirmatn Variable', var(--font-ui);
+	}
 	.bar {
 		position: absolute;
 		left: 0;
 		right: 0;
 		bottom: -1px;
 		height: 2px;
-		transform-origin: 0 50%;
-		background: linear-gradient(90deg, #a5803f, #f4d79c, #fff1cf);
+		transform-origin: var(--start) 50%;
+		background: linear-gradient(var(--toward-end), #a5803f, #f4d79c, #fff1cf);
 		box-shadow: 0 0 10px rgba(244, 215, 156, 0.6);
 		pointer-events: none;
 	}
@@ -290,7 +320,7 @@
 			padding: 0.4rem 0.5rem;
 		}
 		.search {
-			margin-right: 0.2rem;
+			margin-inline-end: 0.2rem;
 		}
 	}
 	/* the smallest phones: the map is one tap away in the menu */

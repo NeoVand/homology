@@ -15,3 +15,13 @@ export interface GlossaryEntry {
 	/** related glossary keys */
 	see?: string[];
 }
+
+/** The Persian text of an entry (files in ./fa/, keyed by the entry's key). */
+export interface GlossaryText {
+	/** the Persian term */
+	term: string;
+	/** the definition in Persian; same markup as the English `def` */
+	def: string;
+	/** the English term to show beside it, when it should differ from the English entry's `term` */
+	en?: string;
+}

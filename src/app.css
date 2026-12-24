@@ -10,6 +10,7 @@
 @import '@fontsource-variable/source-serif-4/opsz-italic.css';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/vazirmatn';
 @import 'katex/dist/katex.min.css';
 
 :root {
@@ -78,6 +79,14 @@
 	--shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.75), 0 2px 0 rgba(255, 255, 255, 0.02) inset;
 	--ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 	--topbar-h: 3.5rem;
+
+	/* direction, for the few things CSS has no logical property for; the
+	   Persian edition turns them round (see "Persian edition" below) */
+	--start: 0%;
+	--end: 100%;
+	--toward-end: 90deg;
+	--sign: 1;
+	--counter: decimal-leading-zero;
 }
 
 *,
@@ -166,7 +175,7 @@ h4 {
 
 .prose h2 .sec-num {
 	color: var(--gold-deep);
-	margin-right: 0.55em;
+	margin-inline-end: 0.55em;
 	font-weight: 500;
 }
 
@@ -257,7 +266,7 @@ a.link:hover {
 .prose ul,
 .prose ol {
 	margin: 0 0 1.2em;
-	padding-left: 1.35em;
+	padding-inline-start: 1.35em;
 }
 
 .prose li {
@@ -276,7 +285,7 @@ a.link:hover {
 .prose ul > li::before {
 	content: '';
 	position: absolute;
-	left: -1.05em;
+	inset-inline-start: -1.05em;
 	top: 0.72em;
 	width: 0.36em;
 	height: 0.36em;
@@ -296,8 +305,9 @@ a.link:hover {
 
 .prose blockquote {
 	margin: 1.6em 0;
-	padding: 0.2em 0 0.2em 1.2em;
-	border-left: 2px solid var(--line-strong);
+	padding-block: 0.2em;
+	padding-inline: 1.2em 0;
+	border-inline-start: 2px solid var(--line-strong);
 	font-family: var(--font-elegant);
 	font-size: 1.18em;
 	font-style: italic;
@@ -344,7 +354,7 @@ code {
 .prose th,
 .prose td {
 	padding: 0.55em 0.8em;
-	text-align: left;
+	text-align: start;
 	border-bottom: 1px solid var(--line-faint);
 }
 
@@ -387,6 +397,11 @@ code {
 	font-family: var(--font-body);
 	font-size: calc(1em / 1.08);
 	font-style: inherit;
+}
+
+/* a short formula and the word or mark that must stay on its line */
+.mj {
+	white-space: nowrap;
 }
 
 /* Display math (built by src/lib/katex/preprocess.js). Each formula set side
@@ -531,4 +546,158 @@ code {
 button {
 	font: inherit;
 	color: inherit;
+}
+
+/* ── Persian edition ──────────────────────────────────────────────────────
+   Everything under /fa/ has <html lang="fa" dir="rtl">. The layout turns round
+   by itself, because the styles use logical properties; what is left is type
+   and the parts of a page that are read from left to right in any language.  */
+
+/* Markazi Text is drawn small; adjusted, it can stand in for Cormorant
+   everywhere without a second set of font sizes */
+@font-face {
+	font-family: 'Markazi Book';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 400 700;
+	size-adjust: 122%;
+	src: url('@fontsource-variable/markazi-text/files/markazi-text-arabic-wght-normal.woff2') format('woff2-variations');
+	unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+html[lang='fa'] {
+	--start: 100%;
+	--end: 0%;
+	--toward-end: 270deg;
+	--sign: -1;
+	--counter: persian;
+
+	--font-display: 'Markazi Book', 'Cinzel Variable', 'Vazirmatn Variable', serif;
+	--font-elegant: 'Markazi Book', 'Cormorant Garamond Variable', 'Vazirmatn Variable', serif;
+	--font-body: 'Vazirmatn Variable', 'Source Serif 4 Variable', Tahoma, sans-serif;
+	--font-ui: 'Vazirmatn Variable', 'Inter Variable', Tahoma, sans-serif;
+}
+
+html[lang='fa'] body {
+	font-size: 1.09375rem;
+	line-height: 2.05;
+	font-feature-settings: normal;
+}
+
+@media (max-width: 640px) {
+	html[lang='fa'] body {
+		font-size: 1.03125rem;
+		line-height: 1.98;
+	}
+}
+
+/* Joined letters must touch, so nothing is letterspaced; and the script has no
+   italics, so nothing is slanted by the browser either. */
+:lang(fa) {
+	letter-spacing: normal !important;
+	font-synthesis: weight;
+}
+
+/* an English passage inside the Persian edition, such as a cited title */
+html[lang='fa'] :lang(en) {
+	--font-elegant: 'Cormorant Garamond Variable', Garamond, Georgia, serif;
+	--font-display: 'Cinzel Variable', Georgia, serif;
+	--font-body: 'Source Serif 4 Variable', Georgia, serif;
+	--font-ui: 'Inter Variable', system-ui, sans-serif;
+	font-synthesis: weight style small-caps;
+}
+
+html[lang='fa'] .prose h2 {
+	font-weight: 700;
+	font-size: clamp(1.6rem, 1.25rem + 1.4vw, 2.15rem);
+	line-height: 1.45;
+}
+
+html[lang='fa'] .prose h3 {
+	font-weight: 700;
+	font-size: clamp(1.4rem, 1.2rem + 0.7vw, 1.65rem);
+	line-height: 1.5;
+}
+
+html[lang='fa'] .prose h4 {
+	font-size: 0.95rem;
+}
+
+html[lang='fa'] .prose p.lead {
+	font-size: 1.3em;
+	line-height: 1.75;
+}
+
+/* emphasis: a heavier weight and a brighter ink instead of a slant */
+:lang(fa):is(.prose em, .prose i) {
+	font-style: normal;
+	font-weight: 560;
+	color: var(--ink-bright);
+}
+
+/* the gradient is clipped to the text's box, which must hold the letters that
+   reach far below the line (ج ع ی) */
+html[lang='fa'] .gold-text {
+	line-height: 1.4;
+	padding-block: 0.12em 0.3em;
+	margin-block-end: 0.2rem;
+}
+
+html[lang='fa'] :is(.sub, .subtitle) {
+	line-height: 1.7;
+}
+
+html[lang='fa'] .prose blockquote {
+	font-style: normal;
+	line-height: 1.75;
+}
+
+html[lang='fa'] .prose table {
+	line-height: 1.8;
+}
+
+html[lang='fa'] .prose th {
+	font-size: 0.86rem;
+}
+
+html[lang='fa'] .prose ul > li::before {
+	top: 0.86em;
+}
+
+html[lang='fa'] .eyebrow {
+	font-size: 0.86rem;
+	font-weight: 500;
+}
+
+/* Figures, formulas and code keep their own direction. In an <svg>, Latin
+   faces come first so that labels such as x and γ look as they do in formulas;
+   a label of Persian words falls through to the Persian faces, and is set from
+   right to left because its first letter is Persian. */
+svg {
+	direction: ltr;
+}
+
+svg text {
+	unicode-bidi: plaintext;
+}
+
+html[lang='fa'] svg {
+	--font-elegant: 'Cormorant Garamond Variable', 'Markazi Book', serif;
+	--font-display: 'Cinzel Variable', 'Markazi Book', serif;
+	--font-body: 'Source Serif 4 Variable', 'Vazirmatn Variable', serif;
+	--font-ui: 'Inter Variable', 'Vazirmatn Variable', sans-serif;
+	font-synthesis: weight;
+}
+
+.katex,
+.math-block,
+pre,
+code {
+	direction: ltr;
+	unicode-bidi: isolate;
+}
+
+/* words inside a formula: \text{…} */
+html[lang='fa'] .katex .text {
+	font-family: KaTeX_Main, 'Vazirmatn Variable', serif;
 }

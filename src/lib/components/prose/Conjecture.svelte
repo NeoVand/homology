@@ -3,10 +3,11 @@
 	//   <Conjecture k="goldbach">…a sentence or two tying it to this section…</Conjecture>
 	// The record supplies the statement, its status, what is known, a way in,
 	// and the sources (which join the chapter's reference list).
+	import { isFa, num, t } from '$lib/i18n';
 	import type { Snippet } from 'svelte';
 	import Callout from './Callout.svelte';
 	import Cite from './Cite.svelte';
-	import { ASOF, problemByKey, problemLabel, statusColor, statusText, type Problem } from '$lib/content/conjectures';
+	import { ASOF, ASOF_FA, problemByKey, problemLabel, statusColor, statusText, type Problem } from '$lib/content/conjectures';
 	import { renderMathInText } from '$lib/katex/render';
 	import { href } from '$lib/util/paths';
 
@@ -23,28 +24,38 @@
 		independent: 'shown undecidable by',
 		claimed: 'claimed by'
 	};
+	const settledFa: Record<string, string> = {
+		proved: 'اثبات از',
+		disproved: 'رد شده به دست',
+		independent: 'اثباتِ تصمیم‌ناپذیری از',
+		claimed: 'ادعای اثبات از'
+	};
 </script>
 
 <Callout kind="conjecture" label={problemLabel(p)} title={p.name} id="cj-{p.key}">
 	<div class="cj-status ui" style="--s:{statusColor[p.status]}">
 		<span class="badge">{statusText(p)}</span>
 		<span class="who">
-			{#if p.posed.by}Posed by {p.posed.by}, {p.posed.year}{:else}Asked since {p.posed.year}{/if}{#if p.settled}; {settledVerb[p.status]} {p.settled.by}, {p.settled.year}{/if}
+			{#if isFa()}
+				{#if p.posed.by}طرح از {p.posed.by}، {num(String(p.posed.year))}{:else}پرسشی از {num(String(p.posed.year))}{/if}{#if p.settled}؛ {settledFa[p.status]} {p.settled.by}، {num(String(p.settled.year))}{/if}
+			{:else}
+				{#if p.posed.by}Posed by {p.posed.by}, {p.posed.year}{:else}Asked since {p.posed.year}{/if}{#if p.settled}; {settledVerb[p.status]} {p.settled.by}, {p.settled.year}{/if}
+			{/if}
 		</span>
 	</div>
 	<p class="cj-statement">{@html renderMathInText(p.statement)}</p>
 	{#if children}{@render children()}{/if}
 	{#if p.settled}
-		<p><span class="cj-h">How it was settled.</span> {@html renderMathInText(p.settled.how)}</p>
+		<p><span class="cj-h">{t('How it was settled.', 'چگونه حل شد.')}</span> {@html renderMathInText(p.settled.how)}</p>
 	{/if}
-	<p><span class="cj-h">{p.status === 'open' || p.status === 'claimed' ? 'What is known.' : 'Before and after.'}</span> {@html renderMathInText(p.known)}</p>
+	<p><span class="cj-h">{p.status === 'open' || p.status === 'claimed' ? t('What is known.', 'آنچه می‌دانیم.') : t('Before and after.', 'پیش و پس از آن.')}</span> {@html renderMathInText(p.known)}</p>
 	{#if p.wayIn}
-		<p><span class="cj-h">A way in.</span> {@html renderMathInText(p.wayIn)}</p>
+		<p><span class="cj-h">{t('A way in.', 'از کجا شروع کنیم.')}</span> {@html renderMathInText(p.wayIn)}</p>
 	{/if}
 	<p class="cj-foot ui">
 		<span><Cite k={p.cite.join(',')} /></span>
-		<span>Status as of {ASOF}</span>
-		<a href={href('/problems/')}>All open problems</a>
+		<span>{t(`Status as of ${ASOF}`, `وضعیت تا ${ASOF_FA}`)}</span>
+		<a href={href('/problems/')}>{t('All open problems', 'همهٔ مسئله‌های باز')}</a>
 	</p>
 </Callout>
 
@@ -83,7 +94,7 @@
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
 		color: color-mix(in srgb, var(--rose) 75%, var(--ink));
-		margin-right: 0.3rem;
+		margin-inline-end: 0.3rem;
 	}
 	.cj-foot {
 		display: flex;

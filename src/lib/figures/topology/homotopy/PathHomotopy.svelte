@@ -252,8 +252,9 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.3rem;
-		margin-right: 0.5rem;
-		padding: 0.05rem 0.55rem 0.05rem 0.4rem;
+		margin-inline-end: 0.5rem;
+		padding-block: 0.05rem;
+		padding-inline: 0.4rem 0.55rem;
 		border-radius: 999px;
 		font-size: 0.72rem;
 		font-weight: 600;

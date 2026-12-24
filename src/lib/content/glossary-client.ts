@@ -1,7 +1,10 @@
+import { lang, type Lang } from '$lib/i18n';
 import { href } from '$lib/util/paths';
 
 export interface GlossaryPopEntry {
 	term: string;
+	/** the English term, in the Persian edition */
+	en?: string;
 	html: string;
 	chapter: string;
 	num: string;
@@ -9,14 +12,15 @@ export interface GlossaryPopEntry {
 	anchor?: string;
 }
 
-let promise: Promise<Record<string, GlossaryPopEntry>> | null = null;
+const promises: Partial<Record<Lang, Promise<Record<string, GlossaryPopEntry>>>> = {};
 
+/** The glossary of the edition being read, fetched once per language. */
 export function loadGlossary(): Promise<Record<string, GlossaryPopEntry>> {
-	promise ??= fetch(href('/glossary.json'))
+	const l = lang();
+	return (promises[l] ??= fetch(href('/glossary.json'))
 		.then((r) => (r.ok ? r.json() : {}))
 		.catch(() => {
-			promise = null;
+			delete promises[l];
 			return {};
-		});
-	return promise;
+		}));
 }

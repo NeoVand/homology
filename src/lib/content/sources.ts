@@ -1,5 +1,7 @@
 // The bibliography: what this book draws on, and where to go next.
 import type { Reading } from '$lib/components/prose/FurtherReading.svelte';
+import type { Lang } from '$lib/i18n';
+import { sourcesFa } from './sources.fa';
 
 export interface SourceGroup {
 	title: string;
@@ -396,7 +398,7 @@ export const sources: SourceGroup[] = [
 			{
 				title: 'What is… persistent homology?',
 				author: 'Shmuel Weinberger (Notices AMS, 2011)',
-				note: 'Two pages of perfect intuition.',
+				note: 'A few pages of perfect intuition.',
 				kind: 'paper'
 			},
 			{
@@ -614,3 +616,13 @@ export const sources: SourceGroup[] = [
 		]
 	}
 ];
+
+/** The bibliography in one language: titles and authors stay as printed, the notes are translated. */
+export function sourcesFor(lang: Lang): SourceGroup[] {
+	if (lang === 'en') return sources;
+	return sources.map((g, i) => ({
+		title: sourcesFa[i]?.title ?? g.title,
+		intro: sourcesFa[i]?.intro ?? g.intro,
+		items: g.items.map((r, k) => ({ ...r, note: sourcesFa[i]?.notes[k] ?? r.note }))
+	}));
+}

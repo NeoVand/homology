@@ -97,7 +97,7 @@
 		opacity: 0.38;
 	}
 	.var {
-		margin-left: auto;
+		margin-inline-start: auto;
 		align-self: flex-start;
 		font-size: 0.68rem;
 		color: var(--ink-faint);
@@ -108,7 +108,7 @@
 		color: var(--gold-pale);
 	}
 	.tag {
-		margin-left: -0.35rem;
+		margin-inline-start: -0.35rem;
 		align-self: flex-end;
 		padding-bottom: 0.35rem;
 		font-size: 0.66rem;
@@ -152,6 +152,6 @@
 	.count {
 		font-size: 0.74rem;
 		color: var(--ink-faint);
-		margin-left: auto;
+		margin-inline-start: auto;
 	}
 </style>

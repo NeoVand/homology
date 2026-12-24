@@ -272,7 +272,7 @@
 		height: 26px;
 	}
 	.dv {
-		text-align: right;
+		text-align: end;
 	}
 	.product {
 		display: flex;

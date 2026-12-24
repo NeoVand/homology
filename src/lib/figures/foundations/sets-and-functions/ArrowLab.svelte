@@ -440,6 +440,6 @@
 	.pl {
 		font-size: 0.74rem;
 		color: var(--ink-faint);
-		margin-right: 0.2rem;
+		margin-inline-end: 0.2rem;
 	}
 </style>

@@ -8,8 +8,9 @@
 <style>
 	.aside {
 		margin: 1.4rem 0;
-		padding: 0.2rem 0 0.2rem 1rem;
-		border-left: 1px solid var(--line-strong);
+		padding-block: 0.2rem;
+		padding-inline: 1rem 0;
+		border-inline-start: 1px solid var(--line-strong);
 		font-size: 0.92em;
 		color: var(--ink-dim);
 	}

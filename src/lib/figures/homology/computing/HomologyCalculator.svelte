@@ -359,7 +359,7 @@
 		letter-spacing: 0.14em;
 		text-transform: uppercase;
 		color: var(--ink-faint);
-		margin-right: 0.2rem;
+		margin-inline-end: 0.2rem;
 	}
 	.g {
 		border: 1px solid color-mix(in srgb, var(--gc) 55%, transparent);
@@ -381,7 +381,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.3rem;
-		margin-left: auto;
+		margin-inline-start: auto;
 		color: var(--ink-faint);
 		cursor: pointer;
 	}

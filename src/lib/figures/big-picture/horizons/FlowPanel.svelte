@@ -135,7 +135,7 @@
 		letter-spacing: 0;
 		font-weight: 400;
 		font-size: 1.15em;
-		margin-left: 0.45em;
+		margin-inline-start: 0.45em;
 	}
 	.tri {
 		fill: rgba(116, 169, 255, 0.05);

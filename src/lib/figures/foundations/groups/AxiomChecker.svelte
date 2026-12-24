@@ -232,7 +232,7 @@
 		border: 0;
 		padding: 0.5rem 0.75rem;
 		cursor: pointer;
-		text-align: left;
+		text-align: start;
 		color: var(--ink);
 		min-height: 2.4rem;
 	}

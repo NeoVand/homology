@@ -139,7 +139,7 @@
 		letter-spacing: 0.16em;
 		text-transform: uppercase;
 		color: var(--gold);
-		margin-right: 0.4rem;
+		margin-inline-end: 0.4rem;
 	}
 	.mean {
 		font-size: 0.98rem;

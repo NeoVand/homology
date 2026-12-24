@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/i18n';
 	import type { Snippet } from 'svelte';
 	let { author, source = '', children }: { author: string; source?: string; children: Snippet } = $props();
 </script>
@@ -7,7 +8,7 @@
 	<p class="q">{@render children()}</p>
 	<footer class="ui">
 		<span class="dash">—</span>
-		<span class="who">{author}</span>{#if source}<span class="src">, {source}</span>{/if}
+		<span class="who">{author}</span>{#if source}<span class="src">{t(', ', '، ')}{source}</span>{/if}
 	</footer>
 </blockquote>
 
@@ -28,6 +29,9 @@
 		color: #e8dfc9;
 		margin: 0 0 0.6rem;
 		quotes: '“' '”';
+	}
+	.q:lang(fa) {
+		quotes: '«' '»';
 	}
 	.q::before {
 		content: open-quote;
@@ -51,6 +55,6 @@
 	}
 	.dash {
 		color: var(--gold-deep);
-		margin-right: 0.4em;
+		margin-inline-end: 0.4em;
 	}
 </style>

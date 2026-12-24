@@ -2,6 +2,7 @@
 	// A cross-reference to another chapter (optionally a section within it).
 	// <Ref to="homology/chains" /> renders "§3.2 Chains and the Boundary Operator".
 	// <Ref to="homology/chains" hash="boundary-of-a-boundary">this argument</Ref> uses your text.
+	import { num } from '$lib/i18n';
 	import type { Snippet } from 'svelte';
 	import { chapterById } from '$lib/content/toc';
 	import { chapterHref } from '$lib/util/paths';
@@ -12,7 +13,7 @@
 
 {#if ch}
 	<a class="ref" href={chapterHref(ch.id, hash)}
-		>{#if children}{@render children()}{:else}<span class="n">§{ch.num}</span> {ch.title}{/if}</a
+		>{#if children}{@render children()}{:else}<span class="n">§{num(ch.num)}</span> {ch.title}{/if}</a
 	>
 {:else}
 	<span class="ref missing" title="Unknown chapter: {to}">{#if children}{@render children()}{:else}{to}{/if}</span>

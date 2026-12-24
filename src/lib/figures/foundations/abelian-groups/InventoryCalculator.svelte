@@ -293,7 +293,7 @@
 	}
 	.val i {
 		font-family: var(--font-body);
-		margin-left: 0.1em;
+		margin-inline-start: 0.1em;
 	}
 	.val.neg {
 		color: #d7c6ff;

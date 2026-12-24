@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { num as digits, t } from '$lib/i18n';
 	import type { Snippet } from 'svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import { HintIcon, TapIcon } from '$lib/icons';
@@ -47,7 +48,7 @@
 	</div>
 	{#if caption}
 		<figcaption>
-			{#if num}<span class="f-num ui">Figure {num}</span>{/if}
+			{#if num}<span class="f-num ui">{t('Figure', 'شکل')} {digits(num)}</span>{/if}
 			{@render caption()}
 		</figcaption>
 	{/if}
@@ -57,7 +58,8 @@
 	.figure {
 		--w: min(var(--plate), 100cqi);
 		width: var(--w);
-		margin: 2.5rem 0 2.6rem calc((100% - var(--w)) / 2);
+		margin-block: 2.5rem 2.6rem;
+		margin-inline: calc((100% - var(--w)) / 2) 0;
 		container: figure / inline-size;
 	}
 	.frame {
@@ -130,7 +132,7 @@
 		gap: 0.4rem;
 		min-width: 0;
 		color: var(--ink-faint);
-		text-align: right;
+		text-align: end;
 	}
 	.f-hint :global(.icon) {
 		align-self: center;
@@ -155,7 +157,7 @@
 			padding: 0.75rem 1rem 0;
 		}
 		.f-hint {
-			text-align: left;
+			text-align: start;
 		}
 	}
 	.f-body {
@@ -170,7 +172,7 @@
 		color: var(--ink-dim);
 	}
 	.f-num {
-		margin-right: 0.6rem;
+		margin-inline-end: 0.6rem;
 		font-size: 0.7rem;
 		font-weight: 650;
 		letter-spacing: 0.16em;

@@ -556,7 +556,7 @@
 		color: var(--ink-faint);
 	}
 	.dim {
-		margin-left: 0.5rem;
+		margin-inline-start: 0.5rem;
 		font-size: 0.78rem;
 		color: var(--ink-faint);
 	}
@@ -591,7 +591,8 @@
 		align-items: center;
 		gap: 0.3rem;
 		min-height: 2.1rem;
-		padding: 0.2rem 0.65rem 0.2rem 0.45rem;
+		padding-block: 0.2rem;
+		padding-inline: 0.45rem 0.65rem;
 		border-radius: 9px;
 		border: 1px solid rgba(216, 178, 110, 0.32);
 		background: rgba(216, 178, 110, 0.04);
@@ -653,7 +654,7 @@
 	.rl {
 		font-size: 0.78rem;
 		color: var(--ink-faint);
-		margin-right: 0.2rem;
+		margin-inline-end: 0.2rem;
 	}
 	@media (pointer: coarse) {
 		.gen,

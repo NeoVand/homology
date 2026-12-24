@@ -1,24 +1,28 @@
 <script lang="ts">
+	import { num, t } from '$lib/i18n';
 	import { page } from '$app/state';
 	import { href } from '$lib/util/paths';
 	import Ornament from '$lib/components/layout/Ornament.svelte';
 </script>
 
-<svelte:head><title>Lost in space · Homology &amp; Cohomology</title></svelte:head>
+<svelte:head><title>{t('Lost in space · Homology & Cohomology', 'گم‌شده در فضا · همولوژی و کوهمولوژی')}</title></svelte:head>
 
 <main class="err">
-	<p class="eyebrow">{page.status}</p>
-	<h1 class="gold-text">This page is a hole</h1>
+	<p class="eyebrow">{num(String(page.status))}</p>
+	<h1 class="gold-text">{t('This page is a hole', 'این صفحه یک حفره است')}</h1>
 	<p class="sub">
-		A cycle with nothing inside it. The page you were looking for does not exist — but every chapter is one click away.
+		{t(
+			'A cycle with nothing inside it. The page you were looking for does not exist — but every chapter is one click away.',
+			'دوری که درونش خالی است. صفحه‌ای که دنبالش بودید وجود ندارد — اما همهٔ فصل‌ها فقط یک کلیک با شما فاصله دارند.'
+		)}
 	</p>
 	<Ornament width={200} />
 	<p class="links ui">
-		<a href={href('/')}>Home</a>
+		<a href={href('/')}>{t('Home', 'خانه')}</a>
 		<span>·</span>
-		<a href={href('/map/')}>Map of the journey</a>
+		<a href={href('/map/')}>{t('Map of the journey', 'نقشهٔ سفر')}</a>
 		<span>·</span>
-		<a href={href('/glossary/')}>Glossary</a>
+		<a href={href('/glossary/')}>{t('Glossary', 'واژه‌نامه')}</a>
 	</p>
 </main>
 

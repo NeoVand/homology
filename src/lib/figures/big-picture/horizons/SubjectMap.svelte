@@ -420,7 +420,7 @@
 	}
 	.refs {
 		margin: 0 0 0.4rem !important;
-		padding-left: 1.1rem !important;
+		padding-inline-start: 1.1rem !important;
 		font-size: 0.8rem;
 	}
 	.legend {
@@ -437,6 +437,6 @@
 		width: 0.6rem;
 		height: 0.6rem;
 		border-radius: 50%;
-		margin-right: 0.35rem;
+		margin-inline-end: 0.35rem;
 	}
 </style>

@@ -175,7 +175,7 @@
 	}
 	.ok {
 		color: var(--green);
-		margin-left: 0.4rem;
+		margin-inline-start: 0.4rem;
 	}
 	.bad {
 		color: var(--rose);

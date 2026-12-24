@@ -81,7 +81,9 @@
 </div>
 
 <style>
+	/* a matrix is mathematics: it reads left to right in either edition */
 	.mv {
+		direction: ltr;
 		display: flex;
 		align-items: center;
 		gap: 0.8rem;

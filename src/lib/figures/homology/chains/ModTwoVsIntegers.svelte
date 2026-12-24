@@ -181,7 +181,7 @@
 		text-transform: uppercase;
 		padding: 0.15rem 0.5rem;
 		border-radius: 999px;
-		margin-right: 0.3rem;
+		margin-inline-end: 0.3rem;
 	}
 	.badge.gold {
 		color: #1a1206;

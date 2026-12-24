@@ -13,11 +13,19 @@
 
 <script lang="ts">
 	import Icon from '$lib/components/ui/Icon.svelte';
+	import { t } from '$lib/i18n';
 	import { BookIcon, InteractiveIcon, NotesIcon, PaperIcon, VideoIcon, WebIcon } from '$lib/icons';
 
 	let { items }: { items: Reading[] } = $props();
 	const icons = { book: BookIcon, paper: PaperIcon, notes: NotesIcon, video: VideoIcon, web: WebIcon, interactive: InteractiveIcon };
-	const kinds = { book: 'Book', paper: 'Paper', notes: 'Lecture notes', video: 'Video', web: 'Web page', interactive: 'Interactive' };
+	const kinds = $derived({
+		book: t('Book', 'کتاب'),
+		paper: t('Paper', 'مقاله'),
+		notes: t('Lecture notes', 'درس‌نامه'),
+		video: t('Video', 'ویدیو'),
+		web: t('Web page', 'صفحهٔ وب'),
+		interactive: t('Interactive', 'تعاملی')
+	});
 </script>
 
 <ul class="reading">
@@ -26,9 +34,9 @@
 			<span class="kind"><Icon icon={icons[r.kind ?? 'web']} size={17} label={kinds[r.kind ?? 'web']} /></span>
 			<div class="body">
 				<div class="head">
-					{#if r.url}<a href={r.url} target="_blank" rel="noopener noreferrer">{r.title}</a>{:else}<span class="t">{r.title}</span>{/if}
-					<span class="by">— {r.author}</span>
-					{#if r.free}<span class="free ui">free</span>{/if}
+					{#if r.url}<a href={r.url} target="_blank" rel="noopener noreferrer"><bdi>{r.title}</bdi></a>{:else}<bdi class="t">{r.title}</bdi>{/if}
+					<span class="by">— <bdi>{r.author}</bdi></span>
+					{#if r.free}<span class="free ui">{t('free', 'رایگان')}</span>{/if}
 				</div>
 				<div class="note">{r.note}</div>
 			</div>

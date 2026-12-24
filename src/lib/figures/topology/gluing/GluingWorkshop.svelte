@@ -304,7 +304,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.4rem;
-		padding-left: 0.4rem;
+		padding-inline-start: 0.4rem;
 	}
 	.grid {
 		stroke: rgba(191, 228, 255, 0.13);
@@ -369,7 +369,7 @@
 		width: 0.62rem;
 		height: 0.62rem;
 		border-radius: 50%;
-		margin-right: 0.25rem;
+		margin-inline-end: 0.25rem;
 		vertical-align: -0.05rem;
 		box-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
 	}

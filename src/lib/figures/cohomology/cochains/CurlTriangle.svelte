@@ -126,7 +126,7 @@
 		width: 100%;
 	}
 	.formula {
-		margin-left: auto;
+		margin-inline-start: auto;
 		font-size: 0.95rem;
 		color: var(--rose);
 		overflow-x: auto;

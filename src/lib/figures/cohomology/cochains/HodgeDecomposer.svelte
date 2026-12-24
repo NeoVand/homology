@@ -170,7 +170,7 @@
 	}
 	.sign {
 		font-size: 1rem;
-		margin-right: 0.35rem;
+		margin-inline-end: 0.35rem;
 		color: var(--ink-dim);
 	}
 	.pnote {
@@ -214,7 +214,7 @@
 		color: var(--ink-dim);
 	}
 	.energy-lbl {
-		margin-left: auto;
+		margin-inline-start: auto;
 		font-size: 0.82rem;
 		color: var(--ink-dim);
 	}

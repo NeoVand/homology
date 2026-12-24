@@ -179,8 +179,9 @@
 		line-height: 1.55;
 	}
 	.ops {
-		border-left: 2px solid rgba(116, 169, 255, 0.5);
-		padding: 0.2rem 0 0.2rem 0.7rem;
+		border-inline-start: 2px solid rgba(116, 169, 255, 0.5);
+		padding-block: 0.2rem;
+		padding-inline: 0.7rem 0;
 	}
 	.ops-h {
 		font-size: 0.66rem;

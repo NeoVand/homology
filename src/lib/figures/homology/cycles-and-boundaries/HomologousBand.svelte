@@ -174,7 +174,7 @@
 		text-transform: uppercase;
 		padding: 0.15rem 0.5rem;
 		border-radius: 999px;
-		margin-right: 0.35rem;
+		margin-inline-end: 0.35rem;
 	}
 	.badge.teal {
 		color: #062320;

@@ -1,12 +1,13 @@
 <script lang="ts">
 	// A glossary term: hover (or tap) to see its definition.
+	import { num, t } from '$lib/i18n';
 	import type { Snippet } from 'svelte';
 	import { loadGlossary, type GlossaryPopEntry } from '$lib/content/glossary-client';
 	import { chapterHref, href } from '$lib/util/paths';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import { ArrowRightIcon } from '$lib/icons';
 
-	let { t, children }: { t: string; children?: Snippet } = $props();
+	let { t: key, children }: { t: string; children?: Snippet } = $props();
 	const popId = $props.id();
 
 	let open = $state(false);
@@ -23,7 +24,7 @@
 		open = true;
 		if (!entry && !missing) {
 			const g = await loadGlossary();
-			entry = g[t] ?? null;
+			entry = g[key] ?? null;
 			missing = !entry;
 		}
 		requestAnimationFrame(place);
@@ -77,29 +78,29 @@
 		aria-expanded={open}
 		aria-controls={open ? popId : undefined}
 		onclick={() => (open ? (open = false) : show())}
-		onkeydown={onKey}>{#if children}{@render children()}{:else}{t}{/if}</span
+		onkeydown={onKey}>{#if children}{@render children()}{:else}{key}{/if}</span
 	>{#if open}<span
 			class="pop ui"
 			class:below
 			id={popId}
 			bind:this={pop}
 			role="group"
-			aria-label={entry ? `Definition of ${entry.term}` : 'Definition'}
+			aria-label={entry ? t(`Definition of ${entry.term}`, `تعریفِ ${entry.term}`) : t('Definition', 'تعریف')}
 			style="--shift:{shift}px"
 		>
 			{#if entry}
-				<span class="p-term">{entry.term}</span>
+				<span class="p-term">{entry.term}{#if entry.en}<bdi class="p-en" lang="en">{entry.en}</bdi>{/if}</span>
 				<span class="p-def">{@html entry.html}</span>
 				<span class="p-links">
 					{#if entry.num}
 						<a href={chapterHref(entry.chapter, entry.anchor)}
-							>Introduced in {entry.num} {entry.title}<Icon icon={ArrowRightIcon} size={13} stroke={1.8} /></a
+							>{t('Introduced in', 'معرفی در')} {num(entry.num)} {entry.title}<Icon icon={ArrowRightIcon} size={13} stroke={1.8} /></a
 						>
 					{/if}
-					<a href={href('/glossary/') + '#' + t}>Glossary</a>
+					<a href={href('/glossary/') + '#' + key}>{t('Glossary', 'واژه‌نامه')}</a>
 				</span>
 			{:else if missing}
-				<span class="p-def">See the glossary.</span>
+				<span class="p-def">{t('See the glossary.', 'واژه‌نامه را ببینید.')}</span>
 			{:else}
 				<span class="p-def">…</span>
 			{/if}
@@ -141,7 +142,7 @@
 		box-shadow:
 			0 20px 50px -14px rgba(0, 0, 0, 0.95),
 			0 0 0 1px rgba(0, 0, 0, 0.4);
-		text-align: left;
+		text-align: start;
 		font-size: 0.86rem;
 		line-height: 1.5;
 		color: var(--ink);
@@ -168,6 +169,13 @@
 		font-weight: 600;
 		letter-spacing: 0.05em;
 		color: var(--gold-bright);
+	}
+	.p-en {
+		margin-inline-start: 0.6em;
+		font-family: var(--font-ui);
+		font-size: 0.8em;
+		font-weight: 400;
+		color: var(--ink-faint);
 	}
 	.p-def {
 		font-family: var(--font-body);

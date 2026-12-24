@@ -1,6 +1,7 @@
 <script lang="ts">
 	// What the map's panel says about the station in focus: the chapter, and the
 	// chapters on either side of it in the prerequisite graph.
+	import { num, partName, t } from '$lib/i18n';
 	import { chapterById } from '$lib/content/toc';
 	import { chapterHref } from '$lib/util/paths';
 	import Icon from '$lib/components/ui/Icon.svelte';
@@ -32,51 +33,51 @@
 
 <div class="sc ui" style="--pc:{ch.part.color}">
 	{#if mode === 'tap' && onclose}
-		<button class="x" type="button" aria-label="Close" onclick={onclose}><Icon icon={CloseIcon} size={16} /></button>
+		<button class="x" type="button" aria-label={t('Close', 'بستن')} onclick={onclose}><Icon icon={CloseIcon} size={16} /></button>
 	{/if}
 	<div class="main">
-		<div class="where">{ch.part.numeral === '0' ? 'Prelude' : `Part ${ch.part.numeral} · ${ch.part.title}`}</div>
-		<h2 class="title"><span class="num nums">{ch.num}</span>{ch.title}</h2>
+		<div class="where">{ch.part.numeral === '0' ? ch.part.title : t(`Part ${ch.part.numeral} · ${ch.part.title}`, `بخش ${partName(ch.part.numeral)} · ${ch.part.title}`)}</div>
+		<h2 class="title"><span class="num nums">{num(ch.num)}</span>{ch.title}</h2>
 		<p class="sub">{ch.subtitle}</p>
 		<p class="blurb">{ch.blurb}</p>
 		<p class="facts">
-			about {ch.minutes} minutes
-			{#if visited}<span class="seen"><Icon icon={VisitedIcon} size={13} stroke={2.2} /> visited</span>{/if}
+			{t(`about ${ch.minutes} minutes`, `حدود ${num(ch.minutes)} دقیقه`)}
+			{#if visited}<span class="seen"><Icon icon={VisitedIcon} size={13} stroke={2.2} /> {t('visited', 'خوانده‌شده')}</span>{/if}
 		</p>
 		{#if mode === 'tap'}
-			<a class="go" href={chapterHref(id)}>Open the chapter <Icon icon={ArrowRightIcon} size={16} /></a>
+			<a class="go" href={chapterHref(id)}>{t('Open the chapter', 'رفتن به فصل')} <Icon icon={ArrowRightIcon} size={16} /></a>
 		{/if}
 	</div>
 
 	<div class="rel">
 		<section class="anc">
-			<h3><i></i>Builds on</h3>
+			<h3><i></i>{t('Builds on', 'پیش‌نیازها')}</h3>
 			{#if before.length}
 				<ul>
 					{#each before as c (c.id)}
-						<li><span class="n nums">{c.num}</span>{c.title}</li>
+						<li><span class="n nums">{num(c.num)}</span>{c.title}</li>
 					{/each}
 				</ul>
-				{#if up.size > before.length}<p class="more">and {up.size - before.length} more further back</p>{/if}
+				{#if up.size > before.length}<p class="more">{t(`and ${up.size - before.length} more further back`, `و ${num(up.size - before.length)} فصلِ دیگر، عقب‌تر`)}</p>{/if}
 			{:else}
-				<p class="more">Nothing: a place to start.</p>
+				<p class="more">{t('Nothing: a place to start.', 'هیچ: از همین‌جا می‌توان شروع کرد.')}</p>
 			{/if}
 		</section>
 		<section class="desc">
-			<h3><i></i>Leads to</h3>
+			<h3><i></i>{t('Leads to', 'راه می‌برد به')}</h3>
 			{#if after.length}
 				<ul>
 					{#each after as c (c.id)}
-						<li><span class="n nums">{c.num}</span>{c.title}</li>
+						<li><span class="n nums">{num(c.num)}</span>{c.title}</li>
 					{/each}
 				</ul>
-				{#if down.size > after.length}<p class="more">and {down.size - after.length} more further on</p>{/if}
+				{#if down.size > after.length}<p class="more">{t(`and ${down.size - after.length} more further on`, `و ${num(down.size - after.length)} فصلِ دیگر، جلوتر`)}</p>{/if}
 			{:else}
-				<p class="more">Nothing further in this book.</p>
+				<p class="more">{t('Nothing further in this book.', 'در این کتاب، دیگر هیچ.')}</p>
 			{/if}
 		</section>
 		{#if mode !== 'tap'}
-			<p class="how">{mode === 'key' ? 'Press Enter to open it.' : 'Click the station to open it.'}</p>
+			<p class="how">{mode === 'key' ? t('Press Enter to open it.', 'برای باز کردن، Enter را بزنید.') : t('Click the station to open it.', 'برای باز کردن، روی ایستگاه کلیک کنید.')}</p>
 		{/if}
 	</div>
 </div>
@@ -91,7 +92,7 @@
 		position: relative;
 	}
 	.where {
-		padding-right: 1.6rem;
+		padding-inline-end: 1.6rem;
 		font-size: 0.68rem;
 		letter-spacing: 0.16em;
 		text-transform: uppercase;
@@ -102,7 +103,7 @@
 		position: absolute;
 		z-index: 1;
 		top: -0.45rem;
-		right: -0.55rem;
+		inset-inline-end: -0.55rem;
 		display: grid;
 		place-items: center;
 		width: 1.9rem;
@@ -132,7 +133,7 @@
 		font-weight: 600;
 		letter-spacing: 0;
 		color: var(--pc);
-		margin-right: 0.5rem;
+		margin-inline-end: 0.5rem;
 		vertical-align: 0.15em;
 	}
 	.sub {

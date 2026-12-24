@@ -3,6 +3,7 @@
 	// of the box, fading down into it, each with its name and dates beneath.
 	// The drawings are on pure black and blend with the screen mode, so the
 	// black vanishes into the box and only the gold drawing shows.
+	import { t } from '$lib/i18n';
 	import { asset } from '$app/paths';
 	import { people, biographyLink } from '$lib/content/people';
 
@@ -22,13 +23,13 @@
 		<div class="col">
 			<img
 				src={asset(`/portraits/${p.key}.webp`)}
-				alt="Drawing of {p.name}{p.imagined ? ', after a later imagined likeness' : ''}"
+				alt={t(`Drawing of ${p.name}${p.imagined ? ', after a later imagined likeness' : ''}`, `نقاشیِ چهرهٔ ${p.name}${p.imagined ? '، از روی چهره‌ای خیالی متعلق به دوره‌های بعد' : ''}`)}
 				width="560"
 				height="560"
 				loading="lazy"
 				decoding="async"
 			/>
-			<a class="who" href={biographyLink(p)} target="_blank" rel="noopener" title="Biography of {p.name}">
+			<a class="who" href={biographyLink(p)} target="_blank" rel="noopener" title={t(`Biography of ${p.name}`, `زندگی‌نامهٔ ${p.name}`)}>
 				<span class="nm">{p.name}</span>
 				<span class="dt ui">{p.dates}</span>
 			</a>
@@ -40,7 +41,8 @@
 	.pt {
 		display: flex;
 		justify-content: center;
-		margin: -0.4rem -1.3rem 1rem -1.35rem;
+		margin-block: -0.4rem 1rem;
+		margin-inline: -1.35rem -1.3rem;
 	}
 	.col {
 		flex: 0 1 17rem;

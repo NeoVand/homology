@@ -48,14 +48,14 @@
 	.knob {
 		position: absolute;
 		top: 50%;
-		left: 2px;
+		inset-inline-start: 2px;
 		width: 10px;
 		height: 10px;
 		border-radius: 50%;
 		background: var(--ink-faint);
 		transform: translateY(-50%);
 		transition:
-			left 0.18s var(--ease),
+			inset-inline-start 0.18s var(--ease),
 			background 0.18s var(--ease);
 	}
 	.toggle:hover .track {
@@ -66,7 +66,7 @@
 		border-color: rgba(216, 178, 110, 0.8);
 	}
 	input:checked + .track .knob {
-		left: calc(100% - 12px);
+		inset-inline-start: calc(100% - 12px);
 		background: var(--gold-bright);
 	}
 	input:focus-visible + .track {

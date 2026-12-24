@@ -1,7 +1,11 @@
 // The geometry of the course map: one row of stations per part, snaking left to
 // right and back along the reading order, with the prerequisite graph drawn over
 // it. Pure, so that map.test.ts can check it.
+//
+// The Persian map is the same map seen in a mirror, so that it too is read from
+// its first station onwards: mapFor('fa') runs from right to left.
 import { parts, chapters } from '$lib/content/toc';
+import type { Lang } from '$lib/i18n';
 
 /** the map's own units (the SVG viewBox) */
 export const W = 1000;
@@ -63,48 +67,52 @@ export function wrap(t: string, max = 16): string[] {
 	return best;
 }
 
-export const stations: Station[] = [];
-parts.forEach((p, r) => {
-	const n = p.chapters.length;
-	const span = W - 2 * PAD;
-	const gap = n <= 1 ? span : n <= 3 ? (0.6 * span) / (n - 1) : span / (n - 1);
-	p.chapters.forEach((c, i) => {
-		const t = n === 1 ? 0.5 : i / (n - 1);
-		const along = r % 2 === 0 ? t : 1 - t;
-		const x = n === 1 ? W / 2 : PAD + span * (n <= 3 ? 0.2 + 0.6 * along : along);
-		stations.push({
-			id: c.id,
-			num: c.num,
-			title: c.title,
-			part: p.id,
-			color: p.color,
-			x,
-			y: TOP + r * ROW,
-			row: r,
-			index: stations.length,
-			lines: wrap(c.title, n >= 8 ? 14 : n === 7 ? 16 : 15),
-			dense: n >= 7,
-			half: Math.min(60, gap / 2)
+function buildStations(mirror: boolean): Station[] {
+	const stations: Station[] = [];
+	parts.forEach((p, r) => {
+		const n = p.chapters.length;
+		const span = W - 2 * PAD;
+		const gap = n <= 1 ? span : n <= 3 ? (0.6 * span) / (n - 1) : span / (n - 1);
+		p.chapters.forEach((c, i) => {
+			const t = n === 1 ? 0.5 : i / (n - 1);
+			const along = r % 2 === 0 ? t : 1 - t;
+			const x0 = n === 1 ? W / 2 : PAD + span * (n <= 3 ? 0.2 + 0.6 * along : along);
+			const x = mirror ? W - x0 : x0;
+			stations.push({
+				id: c.id,
+				num: c.num,
+				title: c.title,
+				part: p.id,
+				color: p.color,
+				x,
+				y: TOP + r * ROW,
+				row: r,
+				index: stations.length,
+				lines: wrap(c.title, n >= 8 ? 14 : n === 7 ? 16 : 15),
+				dense: n >= 7,
+				half: Math.min(60, gap / 2)
+			});
 		});
 	});
-});
-export const stationById = new Map(stations.map((s) => [s.id, s]));
+	return stations;
+}
+
 
 /** the reading path through every station, with rounded turns between rows */
-export const route = (() => {
+function buildRoute(stations: Station[], mirror: boolean): string {
 	let d = `M ${stations[0].x} ${stations[0].y}`;
 	for (let i = 1; i < stations.length; i++) {
 		const a = stations[i - 1];
 		const b = stations[i];
 		if (a.row === b.row) d += ` L ${b.x} ${b.y}`;
 		else {
-			const side = a.row % 2 === 0 ? 1 : -1; // turn on the right after even rows
+			const side = (a.row % 2 === 0) !== mirror ? 1 : -1; // turn on the right after even rows
 			const cx = side > 0 ? Math.max(a.x, b.x) + 105 : Math.min(a.x, b.x) - 105;
 			d += ` C ${cx} ${a.y}, ${cx} ${b.y}, ${b.x} ${b.y}`;
 		}
 	}
 	return d;
-})();
+}
 
 type Pt = [number, number];
 export interface Edge {
@@ -153,7 +161,7 @@ export function edgeCurve(a: Pick<Station, 'x' | 'y'>, b: Pick<Station, 'x' | 'y
 const fmt = (n: number) => Math.round(n * 10) / 10;
 const pathOf = (p: Pt[]) => `M ${fmt(p[0][0])} ${fmt(p[0][1])} C ${p.slice(1).map((q) => `${fmt(q[0])} ${fmt(q[1])}`).join(', ')}`;
 
-export const edges: Edge[] = chapters.flatMap((c) =>
+const buildEdges = (stationById: Map<string, Station>): Edge[] => chapters.flatMap((c) =>
 	c.prereqs.map((from) => {
 		const a = stationById.get(from)!;
 		const b = stationById.get(c.id)!;
@@ -168,6 +176,23 @@ export const edges: Edge[] = chapters.flatMap((c) =>
 		return { key: `${from}>${c.id}`, from, to: c.id, d: pathOf(p), back: pathOf([...p].reverse()), len };
 	})
 );
+
+export interface CourseMap {
+	stations: Station[];
+	stationById: Map<string, Station>;
+	route: string;
+	edges: Edge[];
+}
+
+const maps: Partial<Record<Lang, CourseMap>> = {};
+/** The map of one edition. Call it while that edition is the one being read: the labels are its titles. */
+export function mapFor(lang: Lang): CourseMap {
+	return (maps[lang] ??= (() => {
+		const stations = buildStations(lang === 'fa');
+		const stationById = new Map(stations.map((s) => [s.id, s]));
+		return { stations, stationById, route: buildRoute(stations, lang === 'fa'), edges: buildEdges(stationById) };
+	})());
+}
 
 const prereqsOf = new Map(chapters.map((c) => [c.id, c.prereqs]));
 const builtOnBy = new Map<string, string[]>(chapters.map((c) => [c.id, []]));

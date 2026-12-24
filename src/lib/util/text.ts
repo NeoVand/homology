@@ -1,0 +1,18 @@
+/**
+ * Text as search compares it: lower case, without accents or Persian vowel
+ * marks, with the zero-width non-joiner as a space and with one form of the
+ * letters that Persian and Arabic keyboards type differently (ی/ي, ک/ك, ه/ة).
+ */
+export function norm(s: string): string {
+	return s
+		.normalize('NFD')
+		.replace(/[\u0300-\u036f\u064b-\u0652\u0654\u0670\u0640\u2066-\u2069]/g, '')
+		.normalize('NFC')
+		.replace(/[يى]/g, 'ی')
+		.replace(/ك/g, 'ک')
+		.replace(/ة/g, 'ه')
+		.replace(/[أإ]/g, 'ا')
+		.replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
+		.replace(/\u200c/g, ' ')
+		.toLowerCase();
+}

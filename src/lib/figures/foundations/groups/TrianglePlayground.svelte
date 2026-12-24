@@ -449,7 +449,7 @@
 	.btns {
 		display: inline-flex;
 		gap: 0.2rem;
-		margin-right: -0.8rem;
+		margin-inline-end: -0.8rem;
 	}
 	@container figure (max-width: 26rem) {
 		/* the count and the two buttons take a line each: centre both */
@@ -457,7 +457,7 @@
 			justify-content: center;
 		}
 		.btns {
-			margin-right: 0;
+			margin-inline-end: 0;
 		}
 	}
 	.news {
