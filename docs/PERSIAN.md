@@ -400,6 +400,7 @@ Use exactly these words, in chapters, figures and glossary alike:
 | homotopy group; Eilenberg–MacLane space; spectrum; Hopf invariant | گروه هموتوپی؛ فضای آیلنبرگ–مک‌لین؛ طیف؛ ناوردای هوپف |
 | circular coordinates; persistent cohomology | مختصات دایره‌ای؛ کوهمولوژی پایا |
 | topological complexity; configuration space; robot | پیچیدگی توپولوژیکی؛ فضای پیکربندی؛ ربات |
+| computer; computer science | رایانه؛ علوم کامپیوتر (the usual name of the field) |
 | TQFT; gauge theory; index theorem | نظریهٔ میدان‌های کوانتومیِ توپولوژیکی؛ نظریهٔ پیمانه‌ای؛ قضیهٔ شاخص |
 | étale cohomology; Riemann–Roch; standard conjectures | کوهمولوژی اِتال؛ قضیهٔ ریمان–روخ؛ حدس‌های استاندارد |
 | knot Floer homology; rising sea; HodgeRank | همولوژی فلورِ گره؛ دریایی که بالا می‌آید؛ HodgeRank (Latin) |

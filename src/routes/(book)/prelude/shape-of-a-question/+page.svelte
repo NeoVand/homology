@@ -198,7 +198,7 @@
 	<p>
 		The word “hole” is a helpful picture, but it will not survive close inspection unchanged. The swimming ring has
 		one hole you can point at, yet it takes two necklaces. In the same way, the skin of a doughnut with \(g\) holes has
-		\(b_1 = 2g\), not \(g\), because each handle carries two independent loops. The precise definition of homology
+		\(b_1 = 2g\), not \(g\), because each hole brings two independent loops, one around it and one through it. The precise definition of homology
 		replaces holes with something you can calculate with: <em>cycles that are not boundaries</em>. We will get there
 		step by step.
 	</p>
