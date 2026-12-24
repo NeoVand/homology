@@ -58,7 +58,7 @@
 			title: 'Quotient Groups',
 			author: 'Keith Conrad',
 			url: 'https://kconrad.math.uconn.edu/blurbs/grouptheory/quotientgroups.pdf',
-			note: 'A careful expository note that stresses well-definedness and the “wrapping ℝ onto a circle” picture. A good bridge to §1.4.',
+			note: 'Builds the integers modulo m first and explains with care why one may compute with classes through their representatives. A good bridge to §1.4.',
 			kind: 'notes' as const,
 			free: true
 		},
@@ -266,7 +266,8 @@
 		A relation on \(\set{1,2,3,4}\), drawn as a table and as arrows. The three lights test the rules; when one
 		fails, a <em>witness</em> is highlighted: the gold arrows exist, the dashed rose arrow is the one the rule demands but which is
 		missing. “Close it up” adds exactly the pairs the rules force (shown in violet). Try <span class="nw">“\(|x-y|\le 1\)”:</span> it is
-		reflexive and symmetric, yet fails transitivity, just like “close to.”
+		reflexive and symmetric, yet fails transitivity, just like “close to.” When all three lights are green, the numbers fall into
+		piles; we come to those in the next section.
 	{/snippet}
 </Figure>
 
@@ -274,14 +275,21 @@
 
 <p>
 	Fix a whole number \(n\ge1\). Two integers are <em>congruent modulo \(n\)</em> if they leave the same remainder when divided by
-	\(n\). With \(n = 3\): \(7\) and \(13\) are congruent (both leave remainder \(1\)), while \(7\) and \(8\) are not.
+	\(n\). With \(n = 3\): \(7\) and \(13\) are congruent (both leave remainder \(1\)), while \(7\) and \(8\) are not. Negative
+	numbers have remainders too, and a remainder is always one of \(0,1,\dots,n-1\): since \(-1 = 3\cdot(-1)+2\), the remainder of
+	\(-1\) is \(2\).
 </p>
 
 <p>
 	There is a neater way to say this that avoids talking about remainders. Two integers leave the same remainder when divided by
-	\(n\) exactly when their difference is a multiple of \(n\): \(13 - 7 = 6 = 3\cdot 2\). We write \(n\mid m\), read “\(n\)
-	divides \(m\),” to mean that \(m = nk\) for some integer \(k\). (Careful: \(n \mid m\) is a statement, true or false; it is not
-	the fraction \(n/m\).)
+	\(n\) exactly when their difference is a multiple of \(n\): \(13 - 7 = 6 = 3\cdot 2\). To see why, write the numbers as
+	\(x = nq + r\) and \(y = nq' + r'\), with remainders \(r\) and \(r'\). Then \(x - y = n(q-q') + (r-r')\), and the remainders differ
+	by less than \(n\); so \(x-y\) is a multiple of \(n\) only if \(r - r' = 0\).
+</p>
+
+<p>
+	We write \(n\mid m\), read “\(n\) divides \(m\),” to mean that \(m = nk\) for some integer \(k\). (Careful: \(n \mid m\) is a
+	statement, true or false; it is not the fraction \(n/m\).)
 </p>
 
 <Notation title="Congruence">
@@ -363,8 +371,8 @@
 </p>
 \[ x\sim x' \iff f(x) = f(x') \]
 <p>
-	is an equivalence relation on \(X\): “same output.” Every function quietly sorts its inputs into groups, one group for each
-	output it actually produces. Remember this; it comes back at the end of the chapter.
+	is an equivalence relation on \(X\): “same output.” Every function quietly sorts its inputs into piles, one pile for each
+	output it actually produces. Remember this; it comes back in the last exercise of the chapter.
 </p>
 
 <h3>Non-examples, each failing exactly one rule</h3>
@@ -542,7 +550,7 @@
 
 <Proof>
 	<p>
-		The first half is the theorem above. For the second, start with a partition and define \(x\sim y\) when \(x\) and \(y\) are in
+		The first half is the theorem above; no class is empty, because \(x\in[x]\). For the second, start with a partition and define \(x\sim y\) when \(x\) and \(y\) are in
 		the same block. This is a “same answer to a question” relation (the question being “which block are you in?” — there is
 		exactly one answer, because the blocks are disjoint and cover \(X\)), so it is an equivalence relation, and the class of \(x\)
 		is the block containing \(x\). Finally, starting from an equivalence relation, forming its partition into classes, and then
@@ -553,24 +561,24 @@
 <Intuition title="Piles and surveys">
 	<p>
 		Imagine handing a survey with one question to everyone in a room — “what colour is your shirt?” — and asking people to stand
-		together with those who gave the same answer. The groups that form are the classes. Nobody stands in two groups, nobody is
+		together with those who gave the same answer. The clusters that form are the classes. Nobody stands in two clusters, nobody is
 		left out, and two people are “equivalent” exactly when they stand together. An equivalence relation is the survey; the
 		partition is the room after everyone has moved.
 	</p>
 </Intuition>
 
 <p>
-	The next figure lets you choose a relation and paints each element with the colour of its class. Ignore the “Collapse” button
-	for a moment; it is the subject of the next section.
+	The next figure lets you choose a relation and paints each element with the colour of its class. Press <em>Gather</em>, and the
+	elements walk to their piles. Leave <em>Collapse</em> alone for a moment; it is the subject of the next section.
 </p>
 
-<Figure title="The partition painter" hint="Choose a relation · tap a point to see its class · then collapse" num="1.2.2">
+<Figure title="The partition painter" hint="Choose a relation · tap an element to see its class · gather, then collapse" num="1.2.2">
 	<PartitionPainter />
 	{#snippet caption()}
 		Three equivalence relations, each painting its set by classes: integers with the same remainder modulo \(n\) (try several
-		\(n\)), marbles of the same colour, and lattice points at the same distance from \(0\). Tap any element to light up its whole
-		class. Then press <em>Collapse</em>: each class flies together into a single point, and the arrows show where every element
-		went — the projection \(q\) onto the quotient set \(X/{\sim}\).
+		\(n\)), marbles of the same colour, and points with whole-number coordinates at the same distance from \(0\). Tap any element to
+		light up its whole class. <em>Gather</em> sorts the elements into piles; <em>Collapse</em> turns every pile into a single
+		point of the quotient set \(X/{\sim}\), and the arrows show the projection \(q\) on the class you picked.
 	{/snippet}
 </Figure>
 
@@ -622,7 +630,8 @@
 	</p>
 	\[ \Z/n = \set{[0],[1],[2],\dots,[n-1]}, \]
 	<p>
-		because every integer leaves one of the remainders \(0,1,\dots,n-1\). Other books write \(\Z/n\Z\) or \(\Z_n\); in this book we
+		because every integer leaves exactly one of the remainders \(0,1,\dots,n-1\), and numbers with different remainders lie in
+		different classes. Other books write \(\Z/n\Z\) or \(\Z_n\); in this book we
 		write \(\Z/n\), and keep \(\Z/n\Z\) for the moment in <Ref to="foundations/abelian-groups" /> when it is rebuilt as a
 		quotient group and shown to be the same thing. The two-element set \(\Z/2 = \set{[0],[1]} = \set{\text{even},\text{odd}}\) will be a hero of later
 		chapters, where it is also written \(\mathbb F_2\).
@@ -630,10 +639,10 @@
 </Notation>
 
 <p>
-	Look back at the partition painter and press <em>Collapse</em>. Each pile shrinks to a single point; the arrows that remain are
-	\(q\). In the first mode you get \(\Z/n\), sitting on a clock face. In the third mode the collapse has a geometric meaning:
-	every lattice point swings round its circle to the positive \(x\)-axis, so points at the same distance land on the same spot,
-	and the quotient becomes a row of points on a ray, one per distance.
+	Look back at the partition painter and press <em>Collapse</em>. Each pile shrinks to a single point, and the arrows are
+	\(q\). In the first mode you get \(\Z/n\), sitting on a clock face. In the third mode the piles are circles and the collapse has
+	a geometric meaning: every point swings round its circle to the positive \(x\)-axis, so points at the same distance land on the
+	same spot, and the quotient becomes a row of points on a ray, one per distance.
 </p>
 
 <KeyIdea>
@@ -680,8 +689,8 @@
 	<p>
 		It is tempting to say “\(\Z/3\) is just \(\set{0,1,2}\).” As a <em>shorthand</em> this is fine, and we will often write \(0, 1,
 		2\) for \([0],[1],[2]\). But the elements of \(\Z/3\) are classes, not the integers \(0, 1, 2\). The difference shows up the
-		moment you compute: in \(\Z/3\), \([2]+[2] = [4] = [1]\), whereas the integer \(2+2\) is \(4\), which is not one of \(0,1,2\)
-		at all. The integers \(0,1,2\) are merely convenient representatives, one from each envelope.
+		moment you compute as on a clock (the rule is \([x]+[y]=[x+y]\), and we check it below): in \(\Z/3\),
+		\([2]+[2] = [4] = [1]\), whereas the integer \(2+2\) is \(4\), which is not one of \(0,1,2\) at all. The integers \(0,1,2\) are merely convenient representatives, one from each envelope.
 	</p>
 </Warning>
 
@@ -705,8 +714,8 @@
 	</p>
 	<p>
 		The quotient set \(P/{\sim}\) <em>is</em> the set of rational numbers \(\Q\), and the fraction \(\tfrac12\) <em>is</em> the
-		class \([(1,2)] = \set{(1,2),(2,4),(3,6),(-1,-2),\dots}\). Writing a fraction “in lowest terms” is choosing a favourite
-		representative.
+		class \([(1,2)] = \set{(1,2),(2,4),(3,6),(-1,-2),\dots}\). Writing a fraction “in lowest terms,” with a positive
+		bottom, is choosing a favourite representative.
 	</p>
 </Example>
 
@@ -821,8 +830,9 @@
 	<p>
 		Let \(\sim\) be an equivalence relation on \(X\), with projection \(q\colon X\to X/{\sim}\), and let \(F\colon X\to Y\) be
 		constant on classes. Then there is exactly one function \(f\colon X/{\sim}\to Y\) with \(f\circ q = F\), namely \(f([x]) =
-		F(x)\). In a picture, the following square of arrows <Term t="commutative-diagram">commutes</Term>: both paths from the top-left
-		corner to the bottom-right corner give the same result.
+		F(x)\). In a picture, the following square <Term t="commutative-diagram">commutes</Term>: both paths from the top-left
+		corner to the bottom-right corner give the same result. (The double line on the right means “equal”: nothing happens to
+		\(Y\).)
 	</p>
 	\[
 	\begin{CD}
@@ -843,7 +853,7 @@
 
 <p>
 	Read the theorem as a recipe for building functions on a quotient: <em>find a function on the original set that ignores
-	exactly the differences you declared unimportant, and it automatically becomes a function on the classes.</em> This is how
+	at least the differences you declared unimportant, and it automatically becomes a function on the classes.</em> This is how
 	almost every function on a quotient in this book will be built, including the maps between homology groups in <Ref
 		to="homology/invariance"
 	/>.
@@ -941,6 +951,12 @@
 		step following a pair of \(R\) in either direction.
 	</p>
 </Definition>
+
+<p>
+	Why is this the smallest one? “You can walk from \(x\) to \(y\)” obeys the three rules: stay where you are, walk back, or join
+	two walks. And no smaller relation will do: an equivalence relation that contains \(R\) contains every step, in both directions,
+	and by transitivity every walk made of such steps.
+</p>
 
 <p>
 	Now watch the corners. The bottom-left corner is glued to the bottom-right corner (left side to right side, at the bottom). It is
