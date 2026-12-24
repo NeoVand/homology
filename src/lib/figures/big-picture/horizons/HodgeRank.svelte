@@ -126,7 +126,7 @@
 			{#each order as x, i (x.short)}
 				<div class="rrow">
 					<span class="rk">{num(i + 1)}</span>
-					<span class="nm"><i class="chip" dir="ltr">{x.short}</i>{x.name}</span>
+					<span class="nm"><span class="chip" dir="ltr">{x.short}</span>{x.name}</span>
 					<span class="barwrap"><span class="bar" class:neg={x.r < 0} style="width:{(50 * Math.abs(x.r)) / rMax}%; {x.r < 0 ? 'right:50%' : 'left:50%'}"></span></span>
 					<span class="rv" dir="ltr">{fmt(x.r)}</span>
 				</div>

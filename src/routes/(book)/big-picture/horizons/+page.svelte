@@ -396,7 +396,7 @@
 	</p>
 	<div class="table-wrap">
 		<table>
-			<thead><tr><th>part</th><th>on 12, 23, 13, 34, 14</th><th>what it is</th></tr></thead>
+			<thead><tr><th>part</th><th>on \((12, 23, 13, 34, 14)\)</th><th>what it is</th></tr></thead>
 			<tbody>
 				<tr><td>gradient</td><td>\((1, 1, 2, -1, 1)\)</td><td>differences of the potential \(s = (0, 1, 2, 1)\)</td></tr>
 				<tr><td>curl</td><td>\((1, 1, -1, 0, 0)\)</td><td>one unit circulating around the filled triangle \(1\to 2\to 3\to 1\)</td></tr>
@@ -1043,6 +1043,11 @@
 	.spheres th {
 		text-align: center !important;
 		white-space: nowrap;
+	}
+	/* the k of the head row is mathematics: no capitals */
+	.spheres th {
+		text-transform: none;
+		letter-spacing: normal;
 	}
 	.spheres tr.pi td {
 		color: var(--gold-bright);

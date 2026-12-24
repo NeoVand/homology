@@ -33,7 +33,7 @@
 		},
 		{
 			id: 'homalg',
-			label: t('Homological algebra', 'جبر همولوژیکی'),
+			label: t('Homological algebra', 'جبر همولوژیک'),
 			x: 330,
 			y: 180,
 			p: [62, 148],
@@ -72,14 +72,14 @@
 		},
 		{
 			id: 'gencoh',
-			label: t('K-theory & cobordism', 'K-نظریه و کوبوردیسم'),
+			label: t('K-theory & cobordism', '\u200FK-نظریه و کوبوردیسم'),
 			x: 820,
 			y: 120,
 			p: [298, 42],
 			group: 'pure',
 			text: t(
 				'Generalized cohomology theories: all the Eilenberg–Steenrod axioms except dimension. Topological K-theory (Atiyah and Hirzebruch, 1961) is built from vector bundles; cobordism (Thom, 1954) from manifolds. Each is represented by a spectrum.',
-				'نظریه‌های کوهمولوژی تعمیم‌یافته: همهٔ اصول آیلنبرگ–استینراد جز اصل بُعد. K-نظریهٔ توپولوژیکی (عطیه و هیرتسبروخ، ۱۹۶۱) از کلاف‌های برداری ساخته می‌شود و کوبوردیسم (توم، ۱۹۵۴) از خمینه‌ها. هر کدام را یک طیف نمایش می‌دهد.'
+				'نظریه‌های کوهمولوژی تعمیم‌یافته: همهٔ اصول آیلنبرگ–استینرود جز اصل بُعد. K-نظریهٔ توپولوژیکی (عطیه و هیرتسبروخ، ۱۹۶۱) از کلاف‌های برداری ساخته می‌شود و کوبوردیسم (توم، ۱۹۵۴) از خمینه‌ها. هر کدام را یک طیف نمایش می‌دهد.'
 			),
 			refs: [{ title: 'Hatcher, Vector Bundles and K-Theory', url: 'https://pi.math.cornell.edu/~hatcher/VBKT/VBpage.html', free: true }, { title: 'Atiyah, K-Theory (1967 lecture notes)' }]
 		},
@@ -131,7 +131,7 @@
 			group: 'pure',
 			text: t(
 				'Khovanov homology (2000) assigns to a knot a homology theory whose graded Euler characteristic is the Jones polynomial — a categorification; it detects the unknot (Kronheimer–Mrowka, 2011). Floer homologies, an infinite-dimensional Morse theory, play a similar role for 3- and 4-manifolds.',
-				'همولوژی خووانوف (۲۰۰۰) به هر گره همولوژی‌ای نسبت می‌دهد که مشخصهٔ اویلرِ مدرجش چندجمله‌ای جونز است، یعنی چندجمله‌ای را رسته‌ای می‌کند؛ گرهٔ بدیهی را هم تشخیص می‌دهد (کرونهایمر و مروفکا، ۲۰۱۱). همولوژی‌های فلور، نوعی نظریهٔ مورسِ بی‌نهایت‌بعدی، همین نقش را برای خمینه‌های سه‌بعدی و چهاربعدی دارند.'
+				'همولوژی خووانوف (۲۰۰۰) به هر گره همولوژی‌ای نسبت می‌دهد که مشخصهٔ اویلرِ مدرجش چندجمله‌ای جونز است، یعنی چندجمله‌ای را رسته‌ای می‌کند؛ گرهٔ بدیهی را هم تشخیص می‌دهد (کرون‌هایمر و مروفکا، ۲۰۱۱). همولوژی‌های فلور، نوعی نظریهٔ مورسِ بی‌نهایت‌بعدی، همین نقش را برای خمینه‌های سه‌بعدی و چهاربعدی دارند.'
 			),
 			refs: [{ title: 'Bar-Natan, On Khovanov’s categorification of the Jones polynomial', url: 'https://arxiv.org/abs/math/0201043', free: true }, { title: 'Khovanov, A categorification of the Jones polynomial', url: 'https://arxiv.org/abs/math/9908171', free: true }]
 		},
@@ -209,7 +209,7 @@
 			group: 'applied',
 			text: t(
 				'HodgeRank splits pairwise comparisons into a global ranking plus local and global inconsistencies, using the Hodge decomposition on a graph (Jiang, Lim, Yao and Ye, 2011).',
-				'هاج‌رنک مقایسه‌های دوبه‌دو را، با تجزیهٔ هاج روی یک گراف، به یک رتبه‌بندیِ سراسری و ناسازگاری‌های موضعی و سراسری تقسیم می‌کند (جیانگ، لیم، یائو و یه، ۲۰۱۱).'
+				'روشِ HodgeRank مقایسه‌های دوبه‌دو را، با تجزیهٔ هاج روی یک گراف، به یک رتبه‌بندیِ سراسری و ناسازگاری‌های موضعی و سراسری تقسیم می‌کند (جیانگ، لیم، یائو و یه، ۲۰۱۱).'
 			),
 			refs: [{ title: 'Jiang, Lim, Yao and Ye, Statistical ranking and combinatorial Hodge theory', url: 'https://arxiv.org/abs/0811.1067', free: true }]
 		},
