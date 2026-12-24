@@ -28,6 +28,8 @@
 	import CupToDonut from '$lib/figures/topology/spaces/CupToDonut.svelte';
 	import LetterLab from '$lib/figures/topology/spaces/LetterLab.svelte';
 	import OneCircleManyKnots from '$lib/figures/topology/spaces/OneCircleManyKnots.svelte';
+	import FiniteCover from '$lib/figures/topology/spaces/FiniteCover.svelte';
+	import IntervalToLine from '$lib/figures/topology/spaces/IntervalToLine.svelte';
 
 	const reading = [
 		{
@@ -56,7 +58,7 @@
 			title: 'What Does Compactness Really Mean?',
 			author: 'Evelyn Lamb (Scientific American blog, 2017)',
 			url: 'https://www.scientificamerican.com/blog/roots-of-unity/what-does-compactness-really-mean/',
-			note: 'A friendly essay on the most slippery idea in this chapter, with good pictures in words: compact sets are like jelly, non-compact ones like rice pudding.',
+			note: 'A friendly essay on the most slippery idea in this chapter: what open covers have to do with being small, and how adding points to a set can make it compact.',
 			kind: 'web' as const,
 			free: true
 		},
@@ -102,7 +104,7 @@
 		output</strong>. That makes homology a <em>topological invariant</em> — a tool for proving that two spaces are different. Along
 		the way, three ideas from this chapter will come back again and again: <em>continuity defined through preimages</em> (the
 		“reversed arrows” of §1.1 and §1.5 again, which drive cohomology in Part IV), <em>connectedness</em> (which becomes the
-		zeroth homology group \(H_0\)), and <em>compactness</em> (which is why our spaces can be built from finitely many pieces).
+		zeroth homology group \(H_0\)), and <em>compactness</em> (which every space built from finitely many simple pieces has, and those are the spaces we will compute with).
 	</p>
 </Ahead>
 
@@ -120,12 +122,12 @@
 	stick. Try it in Figure 2.1.1.
 </p>
 
-<Figure num="2.1.1" title="A rubber sheet" hint="Drag the gold pins to stretch · then try Tear and Glue">
+<Figure num="2.1.1" title="A rubber sheet" hint="Pull the sheet anywhere, or by the gold pins · then tear it or glue it">
 	<RubberSheet />
 	{#snippet caption()}
-		Stretching changes every measurement under “changes when you stretch”, but none of the facts under “survives any stretching”. Tearing the loop open
-		destroys “inside”, and gluing two of its points together splits the inside in two. If you pull too hard the sheet folds over
-		itself; that is not allowed either, because two different points would end up in the same place.
+		Pull as you like: the measurements change, the four facts stay. The other two buttons break the rules. A tear through the
+		loop opens it, and the dot inside can get out without crossing anything; two points of the loop glued together pinch it into
+		a figure-eight, with two insides instead of one.
 	{/snippet}
 </Figure>
 
@@ -195,17 +197,18 @@
 	anything.
 </p>
 
-<Figure num="2.1.2" title="Three rulers for the plane">
+<Figure num="2.1.2" title="Three rulers for the plane" hint="Drag A and B to other corners">
 	<MetricBalls />
 	{#snippet caption()}
-		The taxi ride: from \(A\) to \(B\) it is \(5\) blocks as the crow flies but \(7\) by taxi, and every staircase route is
-		equally long. The balls: the points at distance less than \(1\) from \(x\) form a diamond for the taxicab distance, a disk for the
-		straight-line distance and a square for the max distance. Each fits inside the next.
+		The city: at first \(B\) is \(5\) blocks from \(A\) as the crow flies, \(7\) by taxi and \(4\) king’s moves. Every
+		taxi route that never turns back is equally long. The balls, all the points at distance less than \(1\) from \(x\): a diamond for the
+		taxicab distance, a disk for the straight-line distance, a square for the max distance, each inside the next. The rims are
+		dashed because they do not belong to the balls.
 	{/snippet}
 </Figure>
 
 <p>
-	The right half of Figure 2.1.2 introduces the most important shape in this chapter. The <dfn>open ball</dfn> of radius \(r\)
+	The balls of Figure 2.1.2 are the most important shape in this chapter. The <dfn>open ball</dfn> of radius \(r\)
 	around a point \(x\) is the set of all points less than \(r\) away from \(x\):
 </p>
 \[ B(x, r) = \setb{y \in X}{d(y, x) < r}. \]
@@ -261,6 +264,12 @@
 	</p>
 </Example>
 
+<p id="balls-are-open">
+	And an open ball is an open set, as its name promises. Take a point \(y\) in \(B(x, r)\). Its distance to \(x\) is less than
+	\(r\), so \(s = r - d(x, y)\) is positive, and that is room enough: if \(d(y, z) < s\), then the triangle inequality gives
+	\(d(x, z) \le d(x, y) + d(y, z) < r\). So \(B(y, s)\) lies inside \(B(x, r)\), whatever the metric.
+</p>
+
 <p>Two facts about open sets are easy to check, and they will turn out to be the whole story.</p>
 
 <Proposition title="Unions and intersections" id="prop-union">
@@ -300,8 +309,8 @@
 	Read the middle inequality, \(d_2 \le d_1\), as a statement about balls: anything within taxicab distance \(r\) of \(x\) is
 	also within straight-line distance \(r\), so the diamond of radius \(r\) sits inside the disk of radius \(r\). In the other
 	direction, \(d_1 \le \sqrt2\, d_2\) (you will prove this in <a href="#ex-two-rulers">an exercise</a>), so anything within straight-line distance \(r/\sqrt2\)
-	is within taxicab distance \(r\): a smaller disk sits inside every diamond. Either way, <em>whenever a ball of one kind fits
-	around a point, a ball of the other kind fits too</em>.
+	is within taxicab distance \(r\): a smaller disk sits inside every diamond. The two outer inequalities settle the max distance in
+	the same way. So <em>whenever a ball of one kind fits around a point, a ball of each other kind fits too</em>.
 </p>
 
 <KeyIdea>
@@ -401,8 +410,9 @@
 	The second answer gives more insight into the strange asymmetry — any union, but only finite intersections. Think of an open
 	set as a <em>property you can confirm by a finite measurement</em>. Suppose you want to know whether a number \(x\), which you
 	can measure to any precision you like, lies in the open interval \((0, 1)\). If it does, then a precise enough measurement
-	will eventually show it: once you know \(x\) to within a small enough error, you can be sure. (If \(x\) is exactly \(1\), on
-	the other hand, no finite measurement can ever confirm that \(x < 1\) — which is why \((0, 1]\) is not open.) Now:
+	will eventually show it: once you know \(x\) to within a small enough error, you can be sure. (For
+	\((0, 1]\) this fails: if \(x\) is exactly \(1\), no finite measurement can confirm that \(x \le 1\), because \(x\) might
+	still be a hair more. That is why \((0, 1]\) is not open.) Now:
 </p>
 <ul>
 	<li>
@@ -453,15 +463,15 @@
 
 <p id="neighbourhoods">
 	A last piece of vocabulary. If \(x\) is a point of a topological space, an open set containing \(x\) is called a
-	<dfn>neighbourhood</dfn> of \(x\). In a metric space, “\(U\) is a neighbourhood of \(x\)” means “\(U\) is open and contains a
-	ball around \(x\)” — a region that gives \(x\) some room.
+	<dfn>neighbourhood</dfn> of \(x\): a region that gives \(x\) some room. In a metric space every neighbourhood of \(x\)
+	contains a ball around \(x\), by the definition of “open”.
 </p>
 
 <h3>New spaces from old: subspaces and products</h3>
 
 <p>
 	The circle and the sphere are the most important spaces in this book, so we had better be able to say what their topologies
-	are. They are not open subsets of anything; they are thin shapes sitting inside a bigger space. The rule is: <em>an open set
+	are. They are not open subsets of the plane or of space, but thin shapes sitting inside them, with no wiggle room at all. The rule is: <em>an open set
 	of the small space is what you see of an open set of the big space when you look only at the small space</em>.
 </p>
 
@@ -475,8 +485,8 @@
 <p>
 	The unit circle \(S^1\) is the set of points \((x_1, x_2)\) in the plane with \(x_1^2 + x_2^2 = 1\). An open disk in the plane
 	that crosses the circle meets it in an <em>open arc</em> — an arc without its two end points — and these open arcs (and their
-	unions) are the open sets of \(S^1\). In the same way the sphere \(S^2\) sits in \(\R^3\), and its open sets are the open
-	patches you cut out of it with open balls. The circle and the sphere are named after their dimension: \(S^1\) is
+	unions) are the open sets of \(S^1\). In the same way the sphere \(S^2\) sits in \(\R^3\), and its open sets are the round
+	patches you cut out of it with open balls, and their unions. The circle and the sphere are named after their dimension: \(S^1\) is
 	one-dimensional (an ant on it can only walk forwards or backwards) and \(S^2\) is two-dimensional, a surface. The Warning box
 	above was the same idea: \([0, \tfrac12)\) is open in the subspace \([0, 1]\) because it equals \((-\tfrac12, \tfrac12) \cap
 	[0, 1]\).
@@ -526,12 +536,12 @@
 	\(\varepsilon\) you were given. Play the game below.
 </p>
 
-<Figure num="2.1.5" title="The ε–δ game" hint="Drag the teal ε, then the violet δ · drag a along the axis · press “smaller ε!”">
+<Figure num="2.1.5" title="The epsilon–delta game" hint="Drag the teal ε, then the violet δ · drag a along the axis · press “smaller ε!”">
 	<EpsilonDelta />
 	{#snippet caption()}
 		Teal: the band of outputs within \(\varepsilon\) of \(f(a)\). Violet: the window of inputs within \(\delta\) of \(a\). You win
-		if the graph over the window stays in the band (green). At the jump, once \(\varepsilon\) is smaller than half the jump, no
-		window works, however narrow; the steep function needs very narrow windows, but some window always works.
+		if the graph over the window stays in the band (green). At the jump, no window works, however narrow, as soon as
+		\(\varepsilon\) is smaller than the jump itself; the steep function needs very narrow windows, but some window always works.
 	{/snippet}
 </Figure>
 
@@ -557,7 +567,7 @@
 <Theorem title="Continuity without distances" id="thm-preimage">
 	<p>
 		For a function \(f \colon X \to Y\) between metric spaces, the following are equivalent: (a) \(f\) satisfies the ε–δ
-		condition at every point; (b) for every open set \(V \subseteq Y\), the preimage \(f^{-1}(V)\) is open in \(X\).
+		condition at every point, with \(d(x, a) < \delta\) and \(d(f(x), f(a)) < \varepsilon\) in place of the absolute values; (b) for every open set \(V \subseteq Y\), the preimage \(f^{-1}(V)\) is open in \(X\).
 	</p>
 </Theorem>
 
@@ -568,7 +578,7 @@
 		is, \(B(a, \delta) \subseteq f^{-1}(V)\). So every point of \(f^{-1}(V)\) has room: it is open.
 	</p>
 	<p>
-		(b) ⇒ (a): given \(a\) and \(\varepsilon\), the ball \(V = B(f(a), \varepsilon)\) is open, so by (b) its preimage is open
+		(b) ⇒ (a): given \(a\) and \(\varepsilon\), the ball \(V = B(f(a), \varepsilon)\) is open (<a href="#balls-are-open">as every ball is</a>), so by (b) its preimage is open
 		and contains \(a\). Hence some ball \(B(a, \delta)\) lies inside \(f^{-1}(V)\), which is exactly the ε–δ condition.
 	</p>
 </Proof>
@@ -651,12 +661,13 @@
 	Why insist that the inverse be continuous? Isn’t a continuous bijection enough? Figure 2.1.6 shows why not.
 </p>
 
-<Figure num="2.1.6" title="A continuous bijection that tears when reversed">
+<Figure num="2.1.6" title="A continuous bijection that tears when reversed" hint="Play it forwards · then drag the slider back">
 	<WrapTear />
 	{#snippet caption()}
 		Wrapping the half-open interval \([0, 1)\) once around the circle is continuous and pairs points perfectly. But the small
-		open arc \(U\) around \(p\) comes from two separate pieces at opposite ends of the interval. Run backwards, the map would
-		rip \(U\) in two at \(p\): its inverse is not continuous, and indeed \([0, 1)\) and the circle are not homeomorphic.
+		open arc \(U\) around \(p\) comes from two separate pieces at opposite ends of the interval. Run backwards, the map rips
+		\(U\) in two at \(p\) and carries its neighbour \(q\) far away: the inverse is not continuous, and indeed \([0, 1)\) and the
+		circle are not homeomorphic.
 	{/snippet}
 </Figure>
 
@@ -668,8 +679,8 @@
 		</li>
 		<li>
 			Even more surprisingly, \((0, 1) \cong \R\). The function \(x \mapsto \tan\!\big(\pi(x - \tfrac12)\big)\) stretches the
-			short interval along the entire line, faster and faster near the ends. Topology cannot see length — not even the
-			difference between finite and infinite length.
+			short interval along the entire line, faster and faster near the ends (Figure 2.1.10 below draws it). Topology cannot see
+			length — not even the difference between finite and infinite length.
 		</li>
 		<li>
 			A square (with its inside) is homeomorphic to a disk: push each point towards or away from the centre until the square’s
@@ -683,7 +694,7 @@
 	Figure 2.1.7 the mug deforms continuously into a doughnut: first the dent that holds the coffee fills in (a dent is not a hole —
 	it does not go all the way through), then the body shrinks into the handle while the handle thickens. At every moment the
 	deformation is a perfect, reversible stretching. The gold loop threading the handle is a hint of what is to come: it can
-	never be pulled free, not by any stretching, because the hole it goes around is never destroyed.
+	never be pulled free, not by any stretching, because the hole it passes through never closes.
 </p>
 
 <Figure num="2.1.7" title="From coffee mug to doughnut" hint="Play or scrub the deformation · drag the picture to turn it">
@@ -791,8 +802,8 @@
 </p>
 <p id="path-components">
 	A space that is not path-connected falls apart into <dfn>path components</dfn>: two points lie in the same path component when
-	some path joins them. (Being joined by a path is an equivalence relation — run one path and then the other — and the path
-	components are its classes.) A homeomorphism carries paths to paths, so it matches up the path components of the two spaces
+	some path joins them. (Being joined by a path is an equivalence relation: stand still, walk a path backwards, or run one path
+	and then another. The path components are its classes.) A homeomorphism carries paths to paths, so it matches up the path components of the two spaces
 	one for one: the number of path components is an invariant too.
 </p>
 
@@ -826,17 +837,40 @@
 <p>
 	The interval \((0, 1)\) is not compact: the open intervals \((\tfrac12, 1)\), \((\tfrac13, 1)\), \((\tfrac14, 1)\), … cover it
 	(every point \(x > 0\) lies in one of them), but any finitely many of them only cover \((\tfrac1n, 1)\) for the largest
-	\(n\) used, leaving out the points near \(0\). The leak lets the cover escape. For subsets of \(\R^n\) there is a simple test,
-	the <strong>Heine–Borel theorem</strong>: a subset of \(\R^n\) is compact exactly when it is closed and bounded (fits inside
+	\(n\) used, leaving out the points near \(0\). The leak lets the cover escape. In \([0, 1]\) the same trick fails, as
+	Figure 2.1.9 shows: some patch must cover the point \(0\), and it covers a little more, which is all that was missing.
+</p>
+
+<Figure num="2.1.9" title="Finitely many patches" hint="Move N as far as you like · then close the interval">
+	<FiniteCover />
+	{#snippet caption()}
+		The patches \(U_n = (\tfrac1n, 1)\) together cover \((0, 1)\), but \(U_2\) to \(U_N\) alone never do: the lens, which grows
+		with \(N\), shows the same gap (rose) every time. To cover \([0, 1]\), add one patch around \(0\) and one around \(1\)
+		(violet). However short the patch at \(0\) is, some \(\tfrac1N\) is shorter, and then three patches are enough.
+	{/snippet}
+</Figure>
+
+<p>
+	One cover proves nothing about all the others, of course. For subsets of \(\R^n\) there is a simple test, the <strong>Heine–Borel theorem</strong>: a subset of \(\R^n\) is compact exactly when it is closed and bounded (fits inside
 	some big ball) <Cite k="munkres2000" loc="Thm 27.3" />. So \([0, 1]\), the circle, the sphere, the torus and the solid doughnut are compact; \((0, 1)\), \(\R\) and the
 	open disk are not.
 </p>
 <p>
 	Compactness is an invariant, because a continuous image of a compact space is compact. (Pull the cover back with preimages,
 	choose finitely many, and push forward again.) So \((0, 1) \not\cong [0, 1]\). Notice that boundedness on its own is <em>not</em>
-	an invariant: \((0, 1)\) is bounded and \(\R\) is not, and yet they are homeomorphic. What compactness detects is not size but
-	the absence of escape routes — to infinity, or to a missing edge.
+	an invariant: \((0, 1)\) is bounded and \(\R\) is not, and yet they are homeomorphic, as Figure 2.1.10 shows. What
+	compactness detects is not size but the absence of escape routes — to infinity, or to a missing edge.
 </p>
+
+<Figure num="2.1.10" title="A short interval, an endless line" hint="Drag x towards an end · or drag y along the line">
+	<IntervalToLine />
+	{#snippet caption()}
+		The interval \((0, 1)\), bent into a half circle, casts its shadow on the line from a lamp at the centre: \(x\) goes to
+		\(\tan\big(\pi(x - \tfrac12)\big)\), and every point of \(\R\) is the shadow of exactly one \(x\). The missing ends could not
+		take part: their rays run parallel to the line. The way out of the interval at \(1\) and the way out of the line to infinity are
+		one and the same escape route.
+	{/snippet}
+</Figure>
 
 <h3>Cut points</h3>
 
@@ -872,11 +906,11 @@
 <p>
 	The alphabet is a perfect playground. Think of each capital letter as a space — a shape made of thin strokes. Which letters
 	are homeomorphic? Removing points tells them apart: an end of a stroke is never a cut point; a point in the middle of a stroke
-	that lies on no loop cuts the letter in two; a junction where three strokes meet can cut it into three. In Figure 2.1.9, snip
+	that lies on no loop cuts the letter in two; a junction where three strokes meet can cut it into three. In Figure 2.1.11, snip
 	points out of letters and count.
 </p>
 
-<Figure num="2.1.9" title="The Letter Lab" hint="Pick a letter · click a point of it to remove that point">
+<Figure num="2.1.11" title="The Letter Lab" hint="Pick a letter · click a point of it to remove that point">
 	<LetterLab />
 	{#snippet caption()}
 		Removing a junction of T leaves three pieces, but no single point of O leaves more than one. The numbers of free ends, of
@@ -896,8 +930,8 @@
 
 <Definition title="Hausdorff space" id="def-hausdorff">
 	<p>
-		A space is <dfn>Hausdorff</dfn> if any two different points have disjoint neighbourhoods: open sets \(U \ni x\) and \(V \ni
-		y\) with \(U \cap V = \varnothing\).
+		A space is <dfn>Hausdorff</dfn> if any two different points \(x\) and \(y\) have disjoint neighbourhoods: there are
+		open sets \(U\) and \(V\) with \(x \in U\), \(y \in V\) and \(U \cap V = \varnothing\).
 	</p>
 </Definition>
 
@@ -918,7 +952,7 @@
 </p>
 <p>
 	The difference is a hole. On the torus there is a loop — the gold loop of Figure 2.1.7 — that cannot be shrunk away or
-	pulled free, because it goes around the hole. On the sphere every loop can be shrunk to a point.
+	pulled free, because it goes round the tube and through the hole. On the sphere every loop can be shrunk to a point.
 </p>
 <p>
 	Here is a way to hunt for holes with nothing but this chapter’s tools. We cannot list all spaces, but we can map simple shapes into
@@ -1131,7 +1165,8 @@
 		</li>
 		<li>
 			To prove spaces <em>different</em>, use <strong>invariants</strong>: connectedness, compactness, cut points, the Hausdorff
-			property. They tell the letters of the alphabet apart, but not the sphere from the torus — for that we need holes.
+			property. They sort the capital letters into eight classes, but they cannot tell the sphere from the torus. For that we need
+			holes.
 		</li>
 	</ul>
 </Recap>

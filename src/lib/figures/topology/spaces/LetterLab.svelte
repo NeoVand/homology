@@ -3,6 +3,7 @@
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { letters, letterByChar, edgePoints, degrees, signature, cutLetter, armsAt, classes, type Cut, type Pt, type Letter } from './letters';
+	import { isFa, num, t } from '$lib/i18n';
 
 	let current = $state('A');
 	let cut = $state<Cut | null>(null);
@@ -80,7 +81,7 @@
 		return [P[0] + (Q[0] - P[0]) * cut.t, P[1] + (Q[1] - P[1]) * cut.t];
 	});
 
-	function locate(e: PointerEvent): { x: number; y: number } | null {
+	function locate(e: MouseEvent): { x: number; y: number } | null {
 		if (!svgEl) return null;
 		const m = svgEl.getScreenCTM();
 		if (!m) return null;
@@ -98,11 +99,11 @@
 				const dx = bx - ax;
 				const dy = by - ay;
 				const len2 = dx * dx + dy * dy || 1;
-				const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / len2));
-				const px = ax + t * dx;
-				const py = ay + t * dy;
+				const u = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / len2));
+				const px = ax + u * dx;
+				const py = ay + u * dy;
 				const d = Math.hypot(x - px, y - py);
-				if (!best || d < best.d) best = { cut: { kind: 'edge', edge: i, seg: s, t }, d, at: [px, py] };
+				if (!best || d < best.d) best = { cut: { kind: 'edge', edge: i, seg: s, t: u }, d, at: [px, py] };
 			}
 		});
 		// snap to ends and branch points, and avoid "edge" cuts sitting on a node
@@ -120,7 +121,7 @@
 		const n = nearest(p.x, p.y, L);
 		hover = n && n.d < 12 ? { x: n.at[0], y: n.at[1] } : null;
 	}
-	function onDown(e: PointerEvent) {
+	function onPick(e: MouseEvent) {
 		const p = locate(e);
 		if (!p) return;
 		const n = nearest(p.x, p.y, L);
@@ -138,13 +139,15 @@
 		cut = opts[(k + 1) % opts.length];
 	}
 
-	const pieceWord = (k: number) => (k === 1 ? 'one piece' : `${['', 'one', 'two', 'three', 'four', 'five'][k] ?? k} pieces`);
+	const words = $derived(t('zero one two three four five', 'صفر یک دو سه چهار پنج').split(' '));
+	const pieceWord = (k: number) => t(k === 1 ? 'one piece' : `${words[k]} pieces`, `${words[k]} تکه`);
+	const arms = $derived(cut ? armsAt(L, cut) : 0);
 </script>
 
 <div class="lab">
-	<div class="strip" role="toolbar" aria-label="Choose a letter">
+	<div class="strip" role="toolbar" aria-label={t('Choose a letter', 'یک حرف انتخاب کنید')}>
 		{#each letters as l (l.ch)}
-			<button class="glyph" class:on={l.ch === current} aria-label="Letter {l.ch}" aria-pressed={l.ch === current} onclick={() => choose(l.ch)}>
+			<button class="glyph" class:on={l.ch === current} aria-label={t(`Letter ${l.ch}`, `حرف ${l.ch}`)} aria-pressed={l.ch === current} onclick={() => choose(l.ch)}>
 				<svg viewBox="-14 -12 128 164" aria-hidden="true">
 					{#each l.edges as _, i (i)}
 						<path d={path(edgePoints(l, i))} />
@@ -161,10 +164,13 @@
 				viewBox="-24 -18 148 176"
 				role="button"
 				tabindex="0"
-				aria-label="The letter {current}, drawn as thin strokes. Click a point of it to remove that point; or press Enter to step through its special points."
+				aria-label={t(
+					`The letter ${current}, drawn as thin strokes. Click a point of it to remove that point; or press Enter to step through its special points.`,
+					`حرف ${current} با خط‌های نازک. روی نقطه‌ای از آن بزنید تا برداشته شود؛ یا با کلید Enter نقطه‌های خاصش را یکی‌یکی امتحان کنید.`
+				)}
 				onpointermove={onMove}
 				onpointerleave={() => (hover = null)}
-				onpointerdown={onDown}
+				onclick={onPick}
 				onkeydown={onKey}
 			>
 				{#each strokes as s, i (i)}
@@ -177,7 +183,7 @@
 							<circle cx={n[0]} cy={n[1]} r="4.2" class="end" />
 						{:else if deg[v] >= 3}
 							<circle cx={n[0]} cy={n[1]} r="5.4" class="branch" />
-							<text x={n[0] + 8} y={n[1] - 7} class="deg">{deg[v]}</text>
+							<text x={n[0] + 8} y={n[1] - 7} class="deg">{num(deg[v])}</text>
 						{/if}
 					{/each}
 				{/if}
@@ -193,29 +199,36 @@
 			<div class="big-ch">{current}</div>
 			{#if result && cut}
 				<p class="verdict">
-					Removing this point leaves <strong style="color:{result.pieces > 1 ? 'var(--gold-bright)' : 'var(--teal)'}">{pieceWord(result.pieces)}</strong>.
+					{#if isFa()}با برداشتنِ این نقطه، <strong class={result.pieces > 1 ? 'many' : 'one'}>{pieceWord(result.pieces)}</strong> می‌ماند.{:else}Removing this point leaves
+						<strong class={result.pieces > 1 ? 'many' : 'one'}>{pieceWord(result.pieces)}</strong>.{/if}
 				</p>
-				<p class="sub">{armsAt(L, cut)} arms meet at this point.</p>
-				<Button variant="subtle" onclick={() => (cut = null)}>Put the point back</Button>
+				<p class="sub">
+					{arms === 1
+						? t('It is a free end: one arm ends here.', 'سرِ آزاد است: یک شاخه اینجا تمام می‌شود.')
+						: arms === 2
+							? t('It lies inside a stroke: two arms meet here.', 'وسطِ یک خط است: دو شاخه اینجا به هم می‌رسند.')
+							: t(`It is a junction: ${words[arms]} arms meet here.`, `محل انشعاب است: ${words[arms]} شاخه اینجا به هم می‌رسند.`)}
+				</p>
+				<Button variant="subtle" onclick={() => (cut = null)}>{t('Put the point back', 'نقطه را برگردان')}</Button>
 			{:else}
-				<p class="verdict">Click a point of the letter to remove it.</p>
-				<p class="sub">Try the junctions — and a point on a loop.</p>
+				<p class="verdict">{t('Click a point of the letter to remove it.', 'روی نقطه‌ای از حرف بزنید تا برداشته شود.')}</p>
+				<p class="sub">{t('Try the junctions, and a point on a loop.', 'محل‌های انشعاب را امتحان کنید، و نقطه‌ای روی یک حلقه را.')}</p>
 			{/if}
 			<dl class="fp">
-				<div><dt>free ends</dt><dd>{sig.ends}</dd></div>
-				<div><dt>3-way points</dt><dd>{sig.b3}</dd></div>
-				<div><dt>4-way points</dt><dd>{sig.b4}</dd></div>
-				<div><dt>loops</dt><dd>{sig.loops}</dd></div>
+				<div><dt>{t('free ends', 'سرِ آزاد')}</dt><dd>{num(sig.ends)}</dd></div>
+				<div><dt>{t('3-way points', 'سه‌راهی')}</dt><dd>{num(sig.b3)}</dd></div>
+				<div><dt>{t('4-way points', 'چهارراهی')}</dt><dd>{num(sig.b4)}</dd></div>
+				<div><dt>{t('loops', 'حلقه')}</dt><dd>{num(sig.loops)}</dd></div>
 			</dl>
 			{#if showClasses}
-				<p class="sub">Same shape as: <strong>{[...myClass.members].join(' ')}</strong></p>
+				<p class="sub">{t('Homeomorphic in this font:', 'همسان‌ریخت در این قلم:')} <strong><bdi>{[...myClass.members].join(' ')}</bdi></strong></p>
 			{/if}
 		</div>
 	</div>
 
 	<div class="toggles ui">
-		<Toggle bind:checked={showPoints} label="Mark ends and branch points" />
-		<Toggle bind:checked={showClasses} label="Sort the whole alphabet" />
+		<Toggle bind:checked={showPoints} label={t('Mark ends and junctions', 'نشان دادنِ سرهای آزاد و انشعاب‌ها')} />
+		<Toggle bind:checked={showClasses} label={t('Sort the whole alphabet', 'دسته‌بندیِ همهٔ الفبا')} />
 	</div>
 
 	{#if showClasses}
@@ -224,7 +237,7 @@
 				<div class="cls" class:mine={c.members.includes(current)}>
 					<div class="cls-letters">
 						{#each [...c.members] as ch (ch)}
-							<button class="mini" class:on={ch === current} onclick={() => choose(ch)} aria-label="Letter {ch}">
+							<button class="mini" class:on={ch === current} onclick={() => choose(ch)} aria-label={t(`Letter ${ch}`, `حرف ${ch}`)}>
 								<svg viewBox="-14 -12 128 164" aria-hidden="true">
 									{#each letterByChar.get(ch)!.edges as _, i (i)}
 										<path d={path(edgePoints(letterByChar.get(ch)!, i))} />
@@ -233,7 +246,7 @@
 							</button>
 						{/each}
 					</div>
-					<div class="cls-name ui">{c.name}</div>
+					<div class="cls-name ui">{t(c.name, c.fa)}</div>
 				</div>
 			{/each}
 		</div>
@@ -245,6 +258,7 @@
 		padding: 0.6rem 0.9rem 0.9rem;
 	}
 	.strip {
+		direction: ltr;
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
@@ -300,7 +314,7 @@
 		display: block;
 		width: 100%;
 		max-height: 330px;
-		touch-action: none;
+		touch-action: manipulation;
 		cursor: crosshair;
 		outline: none;
 	}
@@ -366,6 +380,12 @@
 		font-size: 0.95rem;
 		margin: 0 0 0.3rem;
 	}
+	.many {
+		color: var(--gold-bright);
+	}
+	.one {
+		color: var(--teal);
+	}
 	.sub {
 		margin: 0 0 0.5rem;
 	}
@@ -417,6 +437,7 @@
 		background: rgba(216, 178, 110, 0.07);
 	}
 	.cls-letters {
+		direction: ltr;
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.15rem;
@@ -427,7 +448,8 @@
 		padding: 0.1rem;
 	}
 	.cls-name {
-		font-size: 0.68rem;
+		font-size: 0.72rem;
+		line-height: 1.5;
 		color: var(--ink-faint);
 		margin-top: 0.25rem;
 		letter-spacing: 0.03em;

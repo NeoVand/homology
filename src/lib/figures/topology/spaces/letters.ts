@@ -453,13 +453,13 @@ export function armsAt(l: Letter, cut: Cut) {
 	return cut.kind === 'node' ? degrees(l)[cut.node] : 2;
 }
 
-export const classes: { name: string; members: string; tex: string }[] = [
-	{ name: 'a single stroke', members: 'CGIJLMNSUVWZ', tex: '\\text{like }\\mathsf{I}' },
-	{ name: 'a loop', members: 'DO', tex: '\\text{like }\\mathsf{O}' },
-	{ name: 'a loop with one tail', members: 'PQ', tex: '\\text{like }\\mathsf{P}' },
-	{ name: 'a loop with two tails', members: 'AR', tex: '\\text{like }\\mathsf{A}' },
-	{ name: 'two loops sharing a bar', members: 'B', tex: '\\text{like }\\mathsf{B}' },
-	{ name: 'three arms from one point', members: 'EFTY', tex: '\\text{like }\\mathsf{T}' },
-	{ name: 'four arms from one point', members: 'KX', tex: '\\text{like }\\mathsf{X}' },
-	{ name: 'two branch points, four ends', members: 'H', tex: '\\text{like }\\mathsf{H}' }
+export const classes: { name: string; fa: string; members: string }[] = [
+	{ name: 'a single stroke', fa: 'یک خط ساده', members: 'CGIJLMNSUVWZ' },
+	{ name: 'a loop', fa: 'یک حلقه', members: 'DO' },
+	{ name: 'a loop with one tail', fa: 'یک حلقه با یک دُم', members: 'PQ' },
+	{ name: 'a loop with two tails', fa: 'یک حلقه با دو دُم', members: 'AR' },
+	{ name: 'two loops sharing a bar', fa: 'دو حلقه با یک خط مشترک', members: 'B' },
+	{ name: 'three arms from one point', fa: 'سه شاخه از یک نقطه', members: 'EFTY' },
+	{ name: 'four arms from one point', fa: 'چهار شاخه از یک نقطه', members: 'KX' },
+	{ name: 'two branch points, four ends', fa: 'دو سه‌راهی و چهار سر آزاد', members: 'H' }
 ];
