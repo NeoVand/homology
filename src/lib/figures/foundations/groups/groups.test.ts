@@ -179,6 +179,16 @@ describe('facts quoted in the exercises and figures', () => {
 		expect(ok('square')).toBe(2);
 		expect(ok('rect')).toBe(0);
 	});
+	it('subtraction on a 3-hour clock is a Latin square but not associative', () => {
+		const sub = (a: number, b: number) => mod(a - b, 3);
+		const N = [0, 1, 2];
+		for (const a of N) {
+			expect(new Set(N.map((b) => sub(a, b))).size).toBe(3);
+			expect(new Set(N.map((b) => sub(b, a))).size).toBe(3);
+		}
+		expect(sub(sub(0, 0), 1)).toBe(2);
+		expect(sub(0, sub(0, 1))).toBe(1);
+	});
 	it('homomorphisms ℤ/4 → ℤ/6 are x ↦ 0 and x ↦ 3x', () => {
 		expect(homImages(4, 6)).toEqual([0, 3]);
 	});

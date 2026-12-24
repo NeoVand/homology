@@ -47,10 +47,10 @@
 			kind: 'book' as const
 		},
 		{
-			title: 'Group Explorer 3.0',
-			author: 'Nathan Carter and contributors',
+			title: 'Group Explorer',
+			author: 'Nathan Carter, Ray Ellis and contributors',
 			url: 'https://nathancarter.github.io/group-explorer/',
-			note: 'A free web app: every group up to order 20, with linked Cayley diagrams, tables and cycle graphs. Find D₃ (called S₃ there) and compare its table with ours.',
+			note: 'A free web app: every group up to order 20 and some notable larger ones, with Cayley diagrams, multiplication tables and cycle graphs. Find D₃ (called S₃ there) and compare its table with ours.',
 			kind: 'interactive' as const,
 			free: true
 		},
@@ -106,8 +106,8 @@
 		triangles of a shape, such as “this edge plus that edge minus a third”, and chains form a group. The
 		<em>boundary</em> operation will be a homomorphism; its <em>kernel</em> will be the <em>cycles</em> (the chains
 		with no boundary) and its <em>image</em> will be the <em>boundaries</em>. Homology will then be a
-		<em>quotient group</em>, cycles modulo boundaries — the subject of <Ref to="foundations/abelian-groups" />. Every
-		technical word in this paragraph is born in this chapter or the next.
+		<em>quotient group</em>, cycles modulo boundaries — the subject of <Ref to="foundations/abelian-groups" />. The
+		algebra in this paragraph (group, homomorphism, kernel, image, quotient) is all born in this chapter or the next.
 	</p>
 </Ahead>
 
@@ -136,7 +136,7 @@
 	</li>
 	<li>rotate it by two thirds of a turn, \(240^\circ\) — which is the same as doing \(r\) twice, so we call it <span class="nw">\(r^2\);</span></li>
 	<li>
-		flip the card over, turning it about one of the three dashed mirror lines of the slot. Call the three flips
+		flip the card over, turning it about one of the three mirror lines of the slot (they are dashed in Figure 1.3.1). Call the three flips
 		<span class="nw">\(f_1\),</span> <span class="nw">\(f_2\),</span> <span class="nw">\(f_3\):</span> \(f_1\) turns the card about the vertical line through the top of the slot, \(f_2\)
 		about the line through the bottom-left corner of the slot, and \(f_3\) about the line through the bottom-right
 		corner.
@@ -152,9 +152,8 @@
 <p>
 	Why exactly six moves? Because a move is completely decided by two pieces of information: where corner \(A\) ends up
 	(three possible places) and whether the card ends up face up or face down (two possibilities). Once you know those,
-	the positions of \(B\) and \(C\) are forced. Three times two is six. Since a move is decided by where it sends the three
-	corners, and each of the six ways of rearranging \(A, B, C\) happens exactly once, the triangle group is also the group \(S_3\)
-	of all permutations of three things. Try it for yourself:
+	the positions of \(B\) and \(C\) are forced. Three times two is six, and our list has six different moves, so nothing
+	is missing from it. Try them for yourself:
 </p>
 
 <Figure num="1.3.1" title="The six symmetries of a triangle" hint="Press the moves · tap a table cell to replay it">
@@ -223,11 +222,16 @@
 </Question>
 
 <p>
-	Here is one way to see it. Rotating and then flipping is like walking forward and then turning left; flipping and
-	then rotating is like turning left and then walking forward. Both sequences use the same two actions, but you end up
-	in different places. In everyday life, “first put on your socks, then your shoes” is famously different from the
-	opposite order. Order mattering is natural, then; it is the triangle’s way of telling us that symmetries are a richer
-	kind of arithmetic than the arithmetic of numbers.
+	Here is one way to see it: follow the corner \(A\), which starts at the top. Rotate first, and \(A\) goes to the
+	bottom left; the flip \(f_1\) then carries it across to the bottom right. Flip first, and \(A\) stays at the top, because
+	it sits on the mirror line; the rotation then takes it to the bottom left. The same two moves, in the two orders, leave
+	\(A\) in different places.
+</p>
+
+<p>
+	There is nothing strange about this. Walking forward and then turning left is not the same as turning left and then
+	walking forward, and “first put on your socks, then your shoes” is famously different from the opposite order. It is
+	the triangle’s way of telling us that symmetries have a richer arithmetic than numbers do.
 </p>
 
 <p>
@@ -457,8 +461,8 @@
 	entry in row \(g\) and column \(h\) is <span class="nw">\(gh\).</span> Such a table is called a <dfn>Cayley table</dfn>. In both of our tables
 	you may have noticed that <em>every element appears exactly once in every row and exactly once in every column</em>,
 	like the digits of a Sudoku. It is no coincidence. Cayley, in the 1854 paper that introduced such tables, already
-	observed that “each line as each column of the square will contain all the symbols” <Cite k="cayley1854" />. Here
-	is why.
+	observed that “as well each line as each column of the square will contain all the symbols” <Cite k="cayley1854" />:
+	every row, and every column too. Here is why.
 </p>
 
 <Proposition title="The cancellation law">
@@ -486,8 +490,9 @@
 <Warning title="The Sudoku property is necessary, not sufficient">
 	<p>
 		Every group table is a Latin square, but not every Latin square is a group table: a table can have the Sudoku
-		property and still fail associativity. Associativity is a genuinely separate condition, and checking it means
-		checking every triple of elements.
+		property and still fail associativity. Subtraction on a 3-hour clock is an example. Every row and every column of its
+		table contains \(0\), \(1\) and \(2\) once each, and yet \((0 - 0) - 1 = 2\) while <span class="nw">\(0 - (0 - 1) = 1\).</span>
+		Associativity is a genuinely separate condition, and in general it has to be checked for every triple of elements.
 	</p>
 </Warning>
 
@@ -495,12 +500,12 @@
 	<p>
 		The word “group” (<em>groupe</em>) was first used in this sense by Évariste Galois, who used groups of permutations
 		to decide which polynomial equations can be solved by a formula. A paper he sent to the Academy was lost when Fourier,
-		its secretary, died. Galois died after a duel in May 1832, aged twenty; the night before, he wrote to his friend
-		Auguste Chevalier summarising his discoveries <Cite k="neumann2011" />, and his papers waited until 1846 for print.
-		Twenty-two years after the duel Arthur Cayley, then a practising lawyer, gave the first abstract definition of a group
-		(this chapter’s epigraph) and displayed his groups as tables, which now carry his name. In his fourteen years
-		at the bar he published about 250 papers. He paid his debt in a footnote: “The idea of a group as applied to
-		permutations or substitutions is due to Galois” <Cite k="cayley1854" />.
+		its secretary, died. Galois died after a duel in May 1832, aged twenty; the night before, he wrote a long letter to his
+		friend Auguste Chevalier summarising his discoveries <Cite k="neumann2011" />. Chevalier had the letter printed within
+		months, but the main papers waited until 1846. Twenty-two years after the duel Arthur Cayley, then a practising lawyer,
+		gave the first abstract definition of a group (this chapter’s epigraph) and displayed his groups as tables, which now
+		carry his name. In his fourteen years at the bar he published about 250 papers. He paid his debt in a footnote: “The
+		idea of a group as applied to permutations or substitutions is due to Galois” <Cite k="cayley1854" />.
 	</p>
 </History>
 
@@ -536,7 +541,10 @@
 	</li>
 	<li>
 		<strong>\(D_3\)</strong>, the six symmetries of the triangle, under composition. The name means “dihedral group”:
-		<em>di-hedral</em>, “two faces”, because a flip shows the other face of the card.
+		<em>di-hedral</em>, “two faces”, because a flip shows the other face of the card. A symmetry of the triangle is
+		decided by where it sends the three corners, and each of the six ways of rearranging \(A, B, C\) happens exactly once.
+		So this is also the group of all rearrangements, or <em>permutations</em>, of three things, and in that role it is
+		written \(S_3\) and called a <em>symmetric group</em>.
 	</li>
 	<li>
 		<strong>The rotations of a square</strong>, <span class="nw">\(\{e, \rho, \rho^2, \rho^3\}\),</span> where \(\rho\) (the Greek letter rho)
@@ -549,7 +557,8 @@
 	</li>
 	<li>
 		<strong>Braids on three strands.</strong> Hang three strings from a bar and let them cross over and under each other on
-		the way down to a second bar. Two braids combine by hanging one below the other, the braid with straight strings does
+		the way down to a second bar. Two braids count as the same if one can be wiggled into the other while the bars hold the
+		ends still. Braids combine by hanging one below the other, the braid with straight strings does
 		nothing, and every braid is undone by its reflection in a horizontal mirror. Unlike the symmetries above, this group is
 		infinite: twisting two strands around each other again and again never brings you back to the start. Braids, and the
 		knots they close up into, return in <Ref to="homology/knots" />.
@@ -689,10 +698,11 @@
 		and from the next chapter on almost all our groups will be abelian and written additively.
 	</p>
 	<p>
-		Non-abelian groups will appear in this book mainly once more, as the <em>fundamental group</em> of a shape in
-		<Ref to="topology/homotopy" />, which records how loops can be combined. For a figure-eight that group is not
-		abelian, and a theorem of Witold Hurewicz (<Ref to="homology/invariance" />) says that, for a connected shape, the
-		first homology group is exactly “the fundamental group made abelian” <Cite k="hatcher2002" loc="Thm 2A.1" />.
+		Non-abelian groups will still have their say, among knots and braids (<Ref to="homology/knots" />) and above all in
+		the <em>fundamental group</em> of a shape, which records how loops can be combined (<Ref to="topology/homotopy" />).
+		For a figure-eight that group is not abelian. A theorem of Witold Hurewicz (<Ref to="homology/invariance" />) says
+		that, for a shape in which any two points can be joined by a path, the first homology group is exactly “the
+		fundamental group made abelian” <Cite k="hatcher2002" loc="Thm 2A.1" />.
 	</p>
 </KeyIdea>
 
@@ -794,8 +804,8 @@
 <p>
 	On a clock, keep adding the same number and you must eventually come back to <span class="nw">\(0\).</span> On a 12-hour clock, starting
 	from \(0\) and adding \(3\) each time gives <span class="nw">\(3, 6, 9, 12 = 0\):</span> four steps. That count will matter in
-	homology. A Klein bottle carries a loop that is not the edge of any region, yet the same loop traced twice
-	<em>is</em> one: in homology it behaves like a clock hand that returns after two steps
+	homology. A Klein bottle carries a loop that is not the edge of any piece of the surface, yet the same loop traced twice
+	<em>is</em> the edge of a piece. In homology it behaves like a clock hand that returns after two steps
 	(<Ref to="homology/computing" />).
 </p>
 
@@ -817,7 +827,7 @@
 	whole number that divides both \(n\) and <span class="nw">\(k\);</span> for example \(\gcd(12, 9) = 3\) and <span class="nw">\(\gcd(12, 5) = 1\).</span> Then the
 	order of \(k\) in \(\Z/n\) is
 	\[ \operatorname{order}(k) = \frac{n}{\gcd(n, k)} . \]
-	(The walk \(0, k, 2k, \dots\) returns to \(0\) the first time it reaches a common multiple of \(k\) and <span class="nw">\(n\),</span> and the
+	(For <span class="nw">\(k \ge 1\),</span> the walk \(0, k, 2k, \dots\) returns to \(0\) the first time it reaches a common multiple of \(k\) and <span class="nw">\(n\),</span> and the
 	smallest such is <span class="nw">\(nk / \gcd(n,k)\),</span> reached after \(n/\gcd(n,k)\) steps; <Cite
 		k="judson2025"
 		loc="Thm 4.1.13"
@@ -836,10 +846,12 @@
 </Figure>
 
 <p>
-	In a finite group every element has finite order, since the walk \(e, a, a^2, \dots\) must eventually repeat. In 1902 William
+	In a finite group every element has finite order: the walk \(e, a, a^2, \dots\) must eventually repeat, and if \(a^i = a^j\) with
+	<span class="nw">\(i < j\),</span> cancelling gives <span class="nw">\(a^{j-i} = e\).</span> In 1902 William
 	Burnside asked about the converse. Suppose a group is generated by finitely many elements and every element has finite order; must
 	the group be finite? In general the answer is no, as Evgeny Golod and Igor Shafarevich showed in 1964. But Burnside also asked a
-	sharper version, with one fixed order for everything, and one small case of it has resisted for more than a century.
+	sharper version, in which one fixed number \(n\) works for everybody, \(g^n = e\) for every element <span class="nw">\(g\),</span> and one small case of it has
+	resisted for more than a century.
 </p>
 
 <Conjecture k="burnside">
@@ -1060,8 +1072,9 @@
 		In homology, the boundary operation \(\partial\) (read “del” or “boundary”) will be a homomorphism. Its
 		<strong>kernel</strong> will be the <span class="tx-gold">cycles</span> — the chains with no boundary, like a loop
 		— and its <strong>image</strong> will be the <span class="tx-teal">boundaries</span> — the chains that are the edge
-		of something filled in. A hole is a cycle that is not a boundary. Kernel and image are the two words homology is
-		built from.
+		of something filled in. (There will be one \(\partial\) for each dimension; the cycles are the kernel of one of them
+		and the boundaries are the image of the next one up.) A hole is a cycle that is not a boundary. Kernel and image are
+		the two words homology is built from.
 	</p>
 </KeyIdea>
 
@@ -1165,8 +1178,9 @@
 </Figure>
 
 <p>
-	How can we be sure that <em>no</em> renaming turns the rectangle’s table into that of <span class="nw">\(\Z/4\)?</span> Trying all six is one
-	way, but there is a better one. An isomorphism preserves every property that can be stated in terms of the operation
+	How can we be sure that <em>no</em> renaming turns the rectangle’s table into that of <span class="nw">\(\Z/4\)?</span> A homomorphism sends the
+	identity to the identity, so \(e\) must become <span class="nw">\(0\),</span> and the other three names can be handed out in six ways. Trying all
+	six is one way to be sure, but there is a better one. An isomorphism preserves every property that can be stated in terms of the operation
 	— being abelian, the number of subgroups, the orders of elements <Cite k="judson2025" loc="Thm 9.1.6" />. In \(\Z/4\) the element \(1\) has order <span class="nw">\(4\).</span> In
 	the rectangle group every element has order \(1\) or <span class="nw">\(2\):</span> every symmetry of a rectangle, done twice, is
 	<span class="nw">\(e\).</span> An isomorphism would have to send \(1\) to an element of order <span class="nw">\(4\),</span> and there is none. So the two groups are
@@ -1296,7 +1310,8 @@
 			Applying \(\varphi\) to \(1 + 1 + 1 + 1 = 0\) gives \(4\varphi(1) = \varphi(0) = 0\) in <span class="nw">\(\Z/6\).</span> With
 			\(\varphi(1) = 1\) this would say \(4 = 0\) on a 6-hour clock, which is false. In general a homomorphism is
 			determined by \(k = \varphi(1)\) (then <span class="nw">\(\varphi(x) = kx\)),</span> and the only condition is \(4k = 0\) in <span class="nw">\(\Z/6\),</span>
-			i.e. \(4k\) is a multiple of <span class="nw">\(6\).</span> Checking <span class="nw">\(k = 0, \dots, 5\):</span> <span class="nw">\(4k = 0, 4, 8, 12, 16, 20\),</span> and only
+			i.e. \(4k\) is a multiple of <span class="nw">\(6\).</span> (The condition is enough, too: when \(4k = 0\), wrapping \(x\) around the 4-hour
+			clock does not change <span class="nw">\(kx\),</span> so <span class="nw">\(k(x + y) = kx + ky\)</span> survives the wrapping.) Checking <span class="nw">\(k = 0, \dots, 5\):</span> <span class="nw">\(4k = 0, 4, 8, 12, 16, 20\),</span> and only
 			\(0\) and \(12\) are multiples of 6. So there are exactly two homomorphisms: \(x \mapsto 0\) and <span class="nw">\(x \mapsto 3x\).</span>
 			Figure 1.3.6 with <span class="nw">\(m = 4\),</span> \(n = 6\) shows the same two choices.
 		</p>
