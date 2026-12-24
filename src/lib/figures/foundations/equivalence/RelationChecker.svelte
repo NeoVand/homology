@@ -16,23 +16,25 @@
 		type Matrix
 	} from './relations';
 	import Mark from '$lib/components/ui/Mark.svelte';
+	import { t } from '$lib/i18n';
 
 	const N = 4;
 	const names = ['1', '2', '3', '4'];
 
 	interface Preset {
 		id: string;
-		label: string;
+		/** button text; may hold \( … \) */
+		label: () => string;
 		make: () => Matrix;
 	}
 	const presets: Preset[] = [
-		{ id: 'eq', label: '=', make: () => fromPredicate(N, (i, j) => i === j) },
-		{ id: 'le', label: '≤', make: () => fromPredicate(N, (i, j) => i <= j) },
-		{ id: 'near', label: '|x − y| ≤ 1', make: () => fromPredicate(N, (i, j) => Math.abs(i - j) <= 1) },
-		{ id: 'parity', label: 'same parity', make: () => fromPredicate(N, (i, j) => (i - j) % 2 === 0) },
-		{ id: 'lonely', label: 'only 1 ∼ 1', make: () => fromPredicate(N, (i, j) => i === 0 && j === 0) },
-		{ id: 'all', label: 'everything', make: () => fromPredicate(N, () => true) },
-		{ id: 'none', label: 'empty', make: () => fromPredicate(N, () => false) }
+		{ id: 'eq', label: () => '\\(=\\)', make: () => fromPredicate(N, (i, j) => i === j) },
+		{ id: 'le', label: () => '\\(\\le\\)', make: () => fromPredicate(N, (i, j) => i <= j) },
+		{ id: 'near', label: () => '\\(|x-y|\\le 1\\)', make: () => fromPredicate(N, (i, j) => Math.abs(i - j) <= 1) },
+		{ id: 'parity', label: () => t('same parity', 'زوجیتِ یکسان'), make: () => fromPredicate(N, (i, j) => (i - j) % 2 === 0) },
+		{ id: 'lonely', label: () => t('only \\(1\\sim 1\\)', 'فقط \\(1\\sim 1\\)'), make: () => fromPredicate(N, (i, j) => i === 0 && j === 0) },
+		{ id: 'all', label: () => t('everything', 'همه با همه'), make: () => fromPredicate(N, () => true) },
+		{ id: 'none', label: () => t('empty', 'تهی'), make: () => fromPredicate(N, () => false) }
 	];
 
 	let M = $state<Matrix>(presets[2].make());
@@ -63,9 +65,9 @@
 	}
 
 	// ── what to highlight ──
-	type Mark = 'culprit' | 'missing';
+	type Tone = 'culprit' | 'missing';
 	const marks = $derived.by(() => {
-		const m = new Map<string, Mark>();
+		const m = new Map<string, Tone>();
 		if (!refl.ok) for (const i of refl.missing) m.set(`${i},${i}`, 'missing');
 		else if (!sym.ok && sym.bad) {
 			const [i, j] = sym.bad;
@@ -80,28 +82,27 @@
 		return m;
 	});
 
-	const reason = $derived.by(() => {
-		const n = (i: number) => names[i];
-		return {
-			refl: refl.ok
-				? String.raw`every \(x\sim x\)`
-				: String.raw`missing ${refl.missing.map((i) => `\(${n(i)}\sim ${n(i)}\)`).join(', ')}`,
-			sym:
-				sym.ok || !sym.bad
-					? String.raw`every arrow has a partner coming back`
-					: String.raw`\(${n(sym.bad[0])}\sim ${n(sym.bad[1])}\) but not \(${n(sym.bad[1])}\sim ${n(sym.bad[0])}\)`,
-			trans:
-				trans.ok || !trans.bad
-					? String.raw`every two-step path has a shortcut`
-					: String.raw`\(${n(trans.bad[0])}\sim ${n(trans.bad[1])}\) and \(${n(trans.bad[1])}\sim ${n(trans.bad[2])}\), but not \(${n(trans.bad[0])}\sim ${n(trans.bad[2])}\)`
-		};
+	/** the formula "i ∼ j", for the elements with these indices */
+	const rel = (i: number, j: number) => `\\(${names[i]}\\sim ${names[j]}\\)`;
+	const reason = $derived({
+		refl: refl.ok
+			? t('every \\(x\\sim x\\) is there', 'هر \\(x\\sim x\\) هست')
+			: t('missing ', 'کم دارد: ') + refl.missing.map((i) => rel(i, i)).join(t(', ', '، ')),
+		sym:
+			sym.ok || !sym.bad
+				? t('every arrow has a partner coming back', 'هر پیکان جفتی دارد که برمی‌گردد')
+				: t(
+						`${rel(sym.bad[0], sym.bad[1])} but not ${rel(sym.bad[1], sym.bad[0])}`,
+						`${rel(sym.bad[0], sym.bad[1])} هست اما ${rel(sym.bad[1], sym.bad[0])} نیست`
+					),
+		trans:
+			trans.ok || !trans.bad
+				? t('every two-step path has a shortcut', 'هر راهِ دوگامی میان‌بُر دارد')
+				: t(
+						`${rel(trans.bad[0], trans.bad[1])} and ${rel(trans.bad[1], trans.bad[2])}, but not ${rel(trans.bad[0], trans.bad[2])}`,
+						`${rel(trans.bad[0], trans.bad[1])} و ${rel(trans.bad[1], trans.bad[2])} هست اما ${rel(trans.bad[0], trans.bad[2])} نیست`
+					)
 	});
-
-	const verdict = $derived(
-		isEq
-			? String.raw`An equivalence relation! Its classes: ${classes.map((c) => `\(\{${c.map((i) => names[i]).join(',')}\}\)`).join(', ')}.`
-			: String.raw`Not an equivalence relation. Try “close it up”: it adds exactly the pairs that the three rules force.`
-	);
 
 	// ── graph geometry ──
 	const P: [number, number][] = [
@@ -113,7 +114,7 @@
 	const C: [number, number] = [120, 120];
 	const R = 15;
 
-	function edgePath(i: number, j: number, bend: number): { d: string } {
+	function edgePath(i: number, j: number, bend: number): string {
 		const [x1, y1] = P[i];
 		const [x2, y2] = P[j];
 		const dx = x2 - x1;
@@ -130,7 +131,7 @@
 		const sy = y1 + Math.sin(a) * (R + 2);
 		const ex = x2 + Math.cos(b) * (R + 3);
 		const ey = y2 + Math.sin(b) * (R + 3);
-		return { d: `M ${sx} ${sy} Q ${mx} ${my} ${ex} ${ey}` };
+		return `M ${sx} ${sy} Q ${mx} ${my} ${ex} ${ey}`;
 	}
 	function loopPath(i: number): string {
 		const [x, y] = P[i];
@@ -139,9 +140,7 @@
 		const l = Math.hypot(ox, oy);
 		const ux = ox / l;
 		const uy = oy / l;
-		const cx = x + ux * (R + 11);
-		const cy = y + uy * (R + 11);
-		// a small circle tangent-ish to the node, drawn as two arcs
+		// a teardrop that leaves the node and comes back to it
 		const r = 11;
 		const px = -uy;
 		const py = ux;
@@ -149,8 +148,6 @@
 		const sy = y + uy * R + py * 6;
 		const ex = x + ux * R - px * 6;
 		const ey = y + uy * R - py * 6;
-		void cx;
-		void cy;
 		return `M ${sx} ${sy} C ${sx + ux * 2.4 * r + px * r} ${sy + uy * 2.4 * r + py * r}, ${ex + ux * 2.4 * r - px * r} ${ey + uy * 2.4 * r - py * r}, ${ex} ${ey}`;
 	}
 	const arrows = $derived.by(() => {
@@ -167,7 +164,7 @@
 					// bend the arrow when its reverse is also drawn (present, or a dashed "missing" ghost)
 					const reverseDrawn = M[j][i] || marks.get(`${j},${i}`) === 'missing';
 					const selfDrawn = present || mk === 'missing';
-					out.push({ key, d: edgePath(i, j, reverseDrawn && selfDrawn ? 14 : 0).d, kind });
+					out.push({ key, d: edgePath(i, j, reverseDrawn && selfDrawn ? 14 : 0), kind });
 				}
 			}
 		return out;
@@ -179,8 +176,8 @@
 <div class="rc">
 	<div class="panes">
 		<div class="pane">
-			<div class="cap ui">The relation as a table: row \(x\), column \(y\)</div>
-			<table class="grid ui" aria-label="Relation table: click a cell to toggle whether row is related to column">
+			<div class="cap ui">{@html renderMathInText(t('As a table: row \\(x\\), column \\(y\\)', 'به‌صورت جدول: سطرِ \\(x\\)، ستونِ \\(y\\)'))}</div>
+			<table class="grid ui" aria-label={t('The relation as a table: press a cell to add or remove a pair', 'رابطه به‌صورت جدول: برای افزودن یا برداشتنِ یک زوج روی خانه بزنید')}>
 				<thead>
 					<tr>
 						<th class="corner">∼</th>
@@ -202,7 +199,7 @@
 										class:culprit={mk === 'culprit'}
 										class:missing={mk === 'missing'}
 										aria-pressed={M[i][j]}
-										aria-label="{rn} related to {cn}: {M[i][j] ? 'yes' : 'no'}"
+										aria-label={t(`${rn} related to ${cn}: ${M[i][j] ? 'yes' : 'no'}`, `${rn} با ${cn} رابطه دارد: ${M[i][j] ? 'بله' : 'نه'}`)}
 										onclick={() => toggle(i, j)}
 									>
 										{#if M[i][j]}<span class="dot"></span>{/if}
@@ -215,9 +212,9 @@
 			</table>
 		</div>
 		<div class="pane">
-			<div class="cap ui">The same relation as arrows: \(x \to y\) when \(x\sim y\)</div>
+			<div class="cap ui">{@html renderMathInText(t('As arrows: \\(x\\to y\\) when \\(x\\sim y\\)', 'به‌صورت پیکان: \\(x\\to y\\) وقتی \\(x\\sim y\\)'))}</div>
 			<div class="graph">
-				<Svg viewBox="0 0 240 240" maxHeight={250} label="The relation drawn as arrows between the elements 1, 2, 3, 4">
+				<Svg viewBox="0 0 240 240" maxHeight={250} label={t('The relation drawn as arrows between the elements 1, 2, 3, 4', 'رابطه به‌صورت پیکان‌هایی میان عضوهای 1، 2، 3 و 4')}>
 					{#each arrows as a (a.key)}
 						{#if a.kind === 'culprit'}<path d={a.d} class="arr-halo" />{/if}
 						<path d={a.d} class="arr {a.kind}" marker-end={markerFor(a.kind)} />
@@ -234,31 +231,47 @@
 
 	<div class="lights">
 		<div class="light" class:ok={refl.ok}>
-			<span class="badge"><Mark ok={refl.ok} size={12} /></span>
-			<span class="nm">Reflexive</span>
+			<span class="badge"><Mark ok={refl.ok} size={12} label={refl.ok ? t('holds', 'برقرار است') : t('fails', 'برقرار نیست')} /></span>
+			<span class="nm">{t('Reflexive', 'بازتابی')}</span>
 			<span class="why">{@html renderMathInText(reason.refl)}</span>
 		</div>
 		<div class="light" class:ok={sym.ok}>
-			<span class="badge"><Mark ok={sym.ok} size={12} /></span>
-			<span class="nm">Symmetric</span>
+			<span class="badge"><Mark ok={sym.ok} size={12} label={sym.ok ? t('holds', 'برقرار است') : t('fails', 'برقرار نیست')} /></span>
+			<span class="nm">{t('Symmetric', 'متقارن')}</span>
 			<span class="why">{@html renderMathInText(reason.sym)}</span>
 		</div>
 		<div class="light" class:ok={trans.ok}>
-			<span class="badge"><Mark ok={trans.ok} size={12} /></span>
-			<span class="nm">Transitive</span>
+			<span class="badge"><Mark ok={trans.ok} size={12} label={trans.ok ? t('holds', 'برقرار است') : t('fails', 'برقرار نیست')} /></span>
+			<span class="nm">{t('Transitive', 'تراگذری')}</span>
 			<span class="why">{@html renderMathInText(reason.trans)}</span>
 		</div>
 	</div>
-	<p class="verdict" class:yes={isEq} aria-live="polite">{@html renderMathInText(verdict)}</p>
+	<div class="verdict" class:yes={isEq} aria-live="polite">
+		{#if isEq}
+			<span>{t('An equivalence relation! It sorts the numbers into piles:', 'این یک رابطهٔ هم‌ارزی است و عددها را دسته‌بندی می‌کند:')}</span>
+			<span class="piles">
+				{#each classes as c (c[0])}
+					<span class="pile">{#each c as i (i)}<span class="ball">{names[i]}</span>{/each}</span>
+				{/each}
+			</span>
+		{:else}
+			<span
+				>{t(
+					'Not an equivalence relation. Press “Close it up”: it adds exactly the pairs that the three rules force.',
+					'این رابطهٔ هم‌ارزی نیست. دکمهٔ «کامل کردن» را بزنید تا درست همان زوج‌هایی اضافه شوند که سه قاعده لازم دارند.'
+				)}</span
+			>
+		{/if}
+	</div>
 
 	<Controls>
 		<div class="presets">
-			<span class="pl ui">Try:</span>
+			<span class="pl ui">{t('Try:', 'امتحان کنید:')}</span>
 			{#each presets as p (p.id)}
-				<Button variant="ghost" active={active === p.id} onclick={() => load(p)}>{p.label}</Button>
+				<Button variant="ghost" active={active === p.id} onclick={() => load(p)}><span>{@html renderMathInText(p.label())}</span></Button>
 			{/each}
 		</div>
-		<Button variant="gold" onclick={closeUp} disabled={isEq}>Close it up</Button>
+		<Button variant="gold" onclick={closeUp} disabled={isEq}>{t('Close it up', 'کامل کردن')}</Button>
 	</Controls>
 </div>
 
@@ -282,9 +295,10 @@
 		letter-spacing: 0.04em;
 		color: var(--ink-faint);
 		text-align: center;
-		max-width: 16rem;
 	}
 	.grid {
+		/* the first row and column stay on the left, as in every matrix of the book */
+		direction: ltr;
 		border-collapse: separate;
 		border-spacing: 4px;
 		margin: 0;
@@ -420,6 +434,7 @@
 		grid-template-rows: auto auto;
 		column-gap: 0.55rem;
 		align-items: center;
+		align-content: center;
 		padding: 0.55rem 0.75rem;
 		border-radius: 10px;
 		border: 1px solid rgba(242, 141, 182, 0.35);
@@ -462,14 +477,51 @@
 		color: var(--ink-dim);
 		line-height: 1.4;
 	}
+	.why :global(.katex) {
+		white-space: nowrap;
+	}
 	.verdict {
-		margin: 0.5rem 1.2rem 0.9rem !important;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.45rem 0.7rem;
+		min-height: 3.4rem;
+		padding: 0.5rem 1.2rem 0.7rem;
 		text-align: center;
 		font-size: 0.95rem;
+		line-height: 1.5;
 		color: var(--ink-dim);
 	}
 	.verdict.yes {
 		color: var(--green);
+	}
+	.piles {
+		direction: ltr;
+		display: inline-flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.45rem;
+	}
+	.pile {
+		display: inline-flex;
+		gap: 0.25rem;
+		padding: 0.22rem 0.3rem;
+		border-radius: 999px;
+		border: 1px solid rgba(132, 217, 162, 0.55);
+		background: rgba(132, 217, 162, 0.08);
+	}
+	.ball {
+		display: grid;
+		place-items: center;
+		width: 1.55rem;
+		height: 1.55rem;
+		border-radius: 50%;
+		background: radial-gradient(circle at 35% 35%, #fffaf0, #f2d08f 55%, #a5803f);
+		color: #120d05;
+		font-family: var(--font-ui);
+		font-size: 0.8rem;
+		font-weight: 700;
 	}
 	.presets {
 		display: flex;
