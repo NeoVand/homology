@@ -155,12 +155,15 @@
 	.mv.mv td.first,
 	.mv.mv td.last {
 		position: relative;
+		/* the tint of a highlighted cell stops short of the parenthesis (set tints with background-color: the
+		   shorthand would reset this) */
+		background-clip: padding-box;
 	}
 	.mv.mv td.first {
-		padding-left: 0.65rem;
+		border-left: 0.25rem solid transparent;
 	}
 	.mv.mv td.last {
-		padding-right: 0.65rem;
+		border-right: 0.25rem solid transparent;
 	}
 	.mv.mv tbody tr:first-child td.first::before,
 	.mv.mv tbody tr:first-child td.last::after {
@@ -172,21 +175,21 @@
 		pointer-events: none;
 	}
 	.mv.mv tbody tr:first-child td.first::before {
-		left: 0;
+		left: -0.25rem;
 		border-left: 1.7px solid var(--ink-dim);
 		border-radius: 9px 0 0 9px / min(1.5rem, 50%) 0 0 min(1.5rem, 50%);
 	}
 	.mv.mv tbody tr:first-child td.last::after {
-		right: 0;
+		right: -0.25rem;
 		border-right: 1.7px solid var(--ink-dim);
 		border-radius: 0 9px 9px 0 / 0 min(1.5rem, 50%) min(1.5rem, 50%) 0;
 	}
 	.mv.mv td.rowhl,
 	.mv.mv td.colhl {
-		background: rgba(216, 178, 110, 0.08);
+		background-color: rgba(216, 178, 110, 0.08);
 	}
 	.mv.mv td.rowhl.colhl {
-		background: rgba(216, 178, 110, 0.22);
+		background-color: rgba(216, 178, 110, 0.22);
 	}
 	.mv.mv td.gold {
 		color: var(--gold-bright);
@@ -205,9 +208,19 @@
 		font-weight: 650;
 	}
 	.mv.mv td.pivot {
-		background: rgba(216, 178, 110, 0.28);
+		background-color: rgba(216, 178, 110, 0.28);
 		color: var(--gold-pale);
 		font-weight: 700;
 		border-radius: 4px;
+	}
+	/* the radius is measured outside the transparent border */
+	.mv.mv td.pivot.first {
+		border-radius: 8px 4px 4px 8px;
+	}
+	.mv.mv td.pivot.last {
+		border-radius: 4px 8px 8px 4px;
+	}
+	.mv.mv td.pivot.first.last {
+		border-radius: 8px;
 	}
 </style>
