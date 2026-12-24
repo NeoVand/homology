@@ -83,7 +83,7 @@
 <p>
 	زنجیر جمعی صوری از سادک‌های جهت‌دار است (<Ref to="homology/chains" />). چون \(f\) سادک‌ها را به سادک‌ها می‌برد، باید بتواند زنجیرها را هم به زنجیرها ببرد. روی یک سادکِ جهت‌دار، \(f\) را روی رأس‌هایش اثر بدهید:
 </p>
-\[ f_\#[v_0,\dots,v_k] \;=\; \begin{cases} [f(v_0),\dots,f(v_k)] & \text{اگر } f(v_i)\text{‌ها متمایز باشند،}\\[2pt] 0 & \text{اگر دو تا از آن‌ها یکی باشند.} \end{cases} \]
+\[ f_\#[v_0,\dots,v_k] \;=\; \begin{cases} [f(v_0),\dots,f(v_k)] & \text{اگر $f(v_i)$ها متمایز باشند،}\\[2pt] 0 & \text{اگر دو تا از آن‌ها یکی باشند.} \end{cases} \]
 <p>
 	بعد آن را به جمع‌ها گسترش دهید: \(f_\#\bigl(\sum n_i \sigma_i\bigr) = \sum n_i\, f_\#(\sigma_i)\). نماد \(f_\#\) را «\(f\) دیِز» می‌خوانیم (همان علامتِ دیِز در موسیقی). این علامت نشان می‌دهد که با نگاشتی روی <em>زنجیرها</em> سروکار داریم، نه با نگاشتِ \(f_*\) («\(f\) ستاره») روی همولوژی که تا چند لحظهٔ دیگر می‌سازیم.
 </p>
@@ -156,7 +156,7 @@
 	<p>
 		\(C_\bullet\) و \(C'_\bullet\) را دو <Term t="chain-complex">همبافت زنجیری</Term> بگیرید. <dfn>نگاشت زنجیریِ</dfn> (chain map) \(\varphi\colon C_\bullet \to C'_\bullet\) یعنی برای هر \(k\) یک هم‌ریختیِ \(\varphi_k\colon C_k \to C'_k\)، چنان‌که
 	</p>
-	\[ \partial'_k \circ \varphi_k = \varphi_{k-1} \circ \partial_k \quad\text{برای هر } k. \]
+	\[ \partial'_k \circ \varphi_k = \varphi_{k-1} \circ \partial_k \quad\text{برای هر $k$.} \]
 </Definition>
 
 <p>

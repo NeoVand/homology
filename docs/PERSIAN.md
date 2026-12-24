@@ -376,6 +376,11 @@ Book and article titles in citations stay in English, in `dir="ltr"` elements.
   `text-anchor` keeps its left-to-right meaning (`start` = left end). A label
   that mixes Persian with a formula is best split: words in `<text>`, formula in
   `<SvgTeX>`. Typed formulas inside a Persian string go through `isolateMath()`.
+- Words inside a formula, `\text{…}`, run from right to left as one phrase. Write
+  the mathematics that belongs to the phrase inside it, between dollar signs:
+  `\text{برای هر $k$.}`, with its full stop, not `\text{برای هر } k.` (there the
+  k would stand on the wrong side). Leave a `\quad` before such a phrase. Only in
+  set-builder notation, one left-to-right run, `n = 2k \text{ برای یک } k\in\Z` stays.
 - Never letterspace or slant Persian; `app.css` switches both off. Numbered
   lists count ۱، ۲، ۳ by themselves, and `<ol type="a">` counts الف، ب، پ.
 - `node scripts/persian.mjs [file…]` checks spelling conventions (Arabic

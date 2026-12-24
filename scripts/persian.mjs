@@ -59,7 +59,7 @@ const formulas = (src) => {
 	const s = src.replace(/<!--[\s\S]*?-->/g, '');
 	return [...s.matchAll(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g)].map((m) =>
 		(m[1] ?? m[2])
-			.replace(/\\(text|textit|textbf|textrm|mbox)\s*\{(?:[^{}]|\{[^{}]*\})*\}/g, '')
+			.replace(/\\(text|textit|textbf|textrm|mbox)\s*\{(?:[^{}]|\{[^{}]*\})*\}/g, (m) => [...m.matchAll(/\$([^$]*)\$/g)].map((x) => x[1]).join(''))
 			.replace(/\s+/g, '')
 			.replace(/[.,;:]$/, '')
 	);

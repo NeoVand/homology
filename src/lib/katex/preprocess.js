@@ -13,7 +13,7 @@
 
 import katex from 'katex';
 import { katexOptions } from './macros.js';
-import { inPersian, joinTail, labelKatex, mathTail } from './a11y.js';
+import { inPersian, joinTail, labelKatex, mathTail, persianWords } from './a11y.js';
 
 const OPEN_INLINE = '\\(';
 const CLOSE_INLINE = '\\)';
@@ -66,15 +66,15 @@ export function splitDisplay(tex) {
  * @param {boolean} display
  */
 export function renderTeX(tex, display) {
-	if (!display) return labelKatex(katex.renderToString(tex, { ...katexOptions, displayMode: false }), tex);
+	if (!display) return labelKatex(katex.renderToString(persianWords(tex), { ...katexOptions, displayMode: false }), tex);
 	const pieces = splitDisplay(tex).map((t) => {
 		let html;
 		try {
-			html = katex.renderToString(`\\displaystyle ${t}`, { ...katexOptions, displayMode: false });
+			html = katex.renderToString(`\\displaystyle ${persianWords(t)}`, { ...katexOptions, displayMode: false });
 		} catch (e) {
 			// a few environments (CD diagrams) exist only in display mode; they cannot break anyway
 			if (!(e instanceof Error) || !/display mode/i.test(e.message)) throw e;
-			return labelKatex(katex.renderToString(t, { ...katexOptions, displayMode: true }), t);
+			return labelKatex(katex.renderToString(persianWords(t), { ...katexOptions, displayMode: true }), t);
 		}
 		return `<span class="katex-display">${labelKatex(html, t)}</span>`;
 	});

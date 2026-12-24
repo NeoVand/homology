@@ -12,10 +12,45 @@ const COLOUR_MACROS = /\\(?:cyc|bdy|chn|hole|hlb|hlg)\b/g;
 export function spokenTeX(tex) {
 	return tex
 		.replace(COLOUR_MACROS, '')
+		.replace(/\$/g, '')
 		.replace(/\\(?:,|;|:|!|quad|qquad)/g, ' ')
 		.replace(/\\(?:left|right|bigl|bigr|Bigl|Bigr|big|Big|displaystyle|textstyle|allowbreak|nobreak)\b/g, '')
 		.replace(/\s+/g, ' ')
 		.trim();
+}
+
+const FA = /[\u0620-\u06d3]/;
+
+/**
+ * Persian words inside a formula, \text{…}, run from right to left, and so does
+ * the mathematics written among them with dollar signs: in
+ * \text{برای هر $k$} the k stands to the left of the words. Spaces at the ends
+ * of the text go outside it, where they keep their place in the formula.
+ * @param {string} tex
+ */
+export function persianWords(tex) {
+	if (!FA.test(tex)) return tex;
+	let out = '';
+	let i = 0;
+	while (true) {
+		const at = tex.indexOf('\\text{', i);
+		if (at === -1) return out + tex.slice(i);
+		let end = at + 6;
+		for (let depth = 1; depth > 0 && end < tex.length; ) {
+			const c = tex[end];
+			if (c === '\\') end++;
+			else if (c === '{') depth++;
+			else if (c === '}') depth--;
+			end++;
+		}
+		const body = tex.slice(at + 6, end - 1);
+		out += tex.slice(i, at);
+		if (FA.test(body)) {
+			const words = body.trim().replace(/(^|[^\\])\$([^$]+)\$/g, (_, before, math) => `${before}$\\htmlClass{fa-math}{${math}}$`);
+			out += `${/^\s/.test(body) ? '\\ ' : ''}\\htmlClass{fa-text}{\\text{${words}}}${/\s$/.test(body) ? '\\ ' : ''}`;
+		} else out += tex.slice(at, end);
+		i = end;
+	}
 }
 
 /** @param {string} s */

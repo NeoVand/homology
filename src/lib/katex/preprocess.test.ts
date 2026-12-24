@@ -76,6 +76,13 @@ describe('the KaTeX preprocessor', () => {
 		expect(run('<p>سال‌های ۱۸۹۵-۱۹۰۴</p>')).toBe('<p>سال‌های ۱۸۹۵-۱۹۰۴</p>');
 	});
 
+	it('sets Persian words in a formula from right to left, with the mathematics among them', () => {
+		const code = run('<p>\\[ a = b \\quad \\text{برای هر $k_{i_1}$ } c \\]</p>');
+		expect(code).toMatch(/fa-text.*برای.*fa-math.*k/);
+		expect(code).toContain('\\\\text{برای هر k_{i_1} }');
+		expect(run('<p>\\(a \\text{ for } b\\)</p>')).not.toContain('fa-text');
+	});
+
 	it('gives every formula an accessible name', () => {
 		const code = run('<p>\\(\\cyc{z} = \\partial c\\)</p>');
 		expect(code).toContain('role=\\"math\\" aria-label=\\"{z} = \\\\partial c\\"');

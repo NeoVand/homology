@@ -703,6 +703,16 @@ html[lang='fa'] .katex .text {
 	font-family: KaTeX_Main, 'Vazirmatn Variable', serif;
 	unicode-bidi: isolate;
 }
+/* Persian words run from right to left, together with the mathematics written
+   among them, \text{برای هر $k$} (see persianWords in katex/a11y.js) */
+html[lang='fa'] .katex .fa-text > .text {
+	unicode-bidi: isolate;
+	direction: rtl;
+}
+html[lang='fa'] .katex .fa-math {
+	unicode-bidi: isolate;
+	direction: ltr;
+}
 
 /* numbered lists: ۱، ۲، ۳; and <ol type="a">: الف، ب، پ */
 html[lang='fa'] .prose ol {

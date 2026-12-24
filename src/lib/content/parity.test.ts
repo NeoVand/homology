@@ -15,10 +15,10 @@ const translated = Object.keys(all).filter((id) => !all[id].includes('AwaitingTr
 
 const markup = (src: string) => src.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<!--[\s\S]*?-->/g, '');
 const list = (src: string, re: RegExp) => [...src.matchAll(re)].map((m) => m.slice(1).join(' ').replace(/\s+/g, ' ').trim());
-/** words inside a formula are translated, and so is the full stop or comma that ends it */
+/** words inside a formula are translated (mathematics among them, \\text{برای هر $k$}, counts), and so is the full stop or comma that ends it */
 const formula = (s: string) =>
 	s
-		.replace(/\\(text|textit|textbf|textrm|mbox)\s*\{(?:[^{}]|\{[^{}]*\})*\}/g, '')
+		.replace(/\\(text|textit|textbf|textrm|mbox)\s*\{(?:[^{}]|\{[^{}]*\})*\}/g, (m) => [...m.matchAll(/\$([^$]*)\$/g)].map((x) => x[1]).join(''))
 		.replace(/\\(quad|qquad|,|;|:|!| )/g, '')
 		.replace(/[\s.,،؛;]/g, '');
 
