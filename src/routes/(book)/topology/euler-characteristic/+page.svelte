@@ -220,14 +220,14 @@
 </p>
 
 <p>
-	Euler’s formula is one relation among the numbers of vertices, edges and faces. Finding all such relations, for polytopes of every
-	dimension, is still an active subject, and some of its simplest questions are open.
+	Euler’s formula is one relation among the numbers of vertices, edges and faces. Finding all such relations, for polytopes (the
+	analogues of polyhedra in every dimension), is still an active subject, and some of its simplest questions are open.
 </p>
 
 <Conjecture k="kalai-3d">
 	<p>
 		Count everything: a cube has \(8\) vertices, \(12\) edges, \(6\) faces and \(1\) solid, \(27 = 3^3\) in all, and the octahedron,
-		with \(6 + 12 + 8 + 1\), also has \(27\). Among solids that are symmetric about their centre, none has fewer. The conjecture
+		with \(6 + 12 + 8 + 1\), also has \(27\). Among convex polyhedra that are symmetric about their centre, none has fewer. The conjecture
 		says that the same happens in every dimension.
 	</p>
 </Conjecture>
