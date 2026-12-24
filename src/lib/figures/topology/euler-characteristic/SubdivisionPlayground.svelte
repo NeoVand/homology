@@ -13,6 +13,7 @@
 	import { buildPolyView, type PolyView } from './poly3d';
 	import { onCanvasClick, fitCamera } from '../simplicial-complexes/kit3d';
 	import { rng } from './graph';
+	import { isolateMath, num, t } from '$lib/i18n';
 
 	const start = (): PolyMesh => {
 		const P = normalized(solids.cube.make(), 1.6);
@@ -21,8 +22,8 @@
 	let mesh = $state.raw<PolyMesh>(start());
 	let history = $state.raw<PolyMesh[]>([]);
 	let tool = $state<Move>('split-edge');
-	let last = $state<{ dV: number; dE: number; dF: number; what: string } | null>(null);
-	let note = $state('');
+	let last = $state<{ dV: number; dE: number; dF: number; what: Move } | null>(null);
+	let stuck = $state(false);
 	let busy = $state(false);
 	let reduced = false;
 	let seed = 11;
@@ -30,9 +31,9 @@
 
 	const c = $derived(meshCounts(mesh));
 
-	function apply(next: PolyMesh | null, what: string) {
+	function apply(next: PolyMesh | null, what: Move) {
 		if (!next) {
-			note = 'That face is already a triangle — it has no diagonal. Try another face, or another tool.';
+			stuck = true;
 			return;
 		}
 		const a = meshCounts(mesh);
@@ -40,14 +41,14 @@
 		history = [...history.slice(-40), mesh];
 		mesh = next;
 		last = { dV: b.V - a.V, dE: b.E - a.E, dF: b.F - a.F, what };
-		note = '';
+		stuck = false;
 	}
 	function doMove(kind: Move, index: number) {
 		if (kind === 'split-edge') {
 			const e = meshEdges(mesh)[index];
-			if (e) apply(splitEdge(mesh, e[0], e[1]), 'split an edge');
-		} else if (kind === 'diagonal') apply(addDiagonal(mesh, index), 'cut a face along a diagonal');
-		else apply(starFace(mesh, index), 'added a vertex inside a face');
+			if (e) apply(splitEdge(mesh, e[0], e[1]), kind);
+		} else if (kind === 'diagonal') apply(addDiagonal(mesh, index), kind);
+		else apply(starFace(mesh, index), kind);
 	}
 	function undo() {
 		if (!history.length) return;
@@ -60,9 +61,9 @@
 		busy = true;
 		const r = rng(seed++);
 		for (let k = 0; k < 10; k++) {
-			const t = r();
-			if (t < 0.4) doMove('split-edge', Math.floor(r() * meshEdges(mesh).length));
-			else if (t < 0.75) {
+			const x = r();
+			if (x < 0.4) doMove('split-edge', Math.floor(r() * meshEdges(mesh).length));
+			else if (x < 0.75) {
 				// pick a face that has a diagonal
 				const cands = mesh.faces.map((f, i) => (f.length >= 4 ? i : -1)).filter((i) => i >= 0);
 				if (cands.length) doMove('diagonal', cands[Math.floor(r() * cands.length)]);
@@ -77,8 +78,8 @@
 	let api = $state.raw<Api | null>(null);
 	$effect(() => {
 		const m = mesh;
-		const t = tool;
-		api?.show(m, t);
+		const tl = tool;
+		api?.show(m, tl);
 	});
 
 	function setup(ctx: SceneContext) {
@@ -109,20 +110,20 @@
 			return hit ? { kind: 'face', i: hit.object.userData.index } : null;
 		}
 		const offClick = onCanvasClick(canvas, (e) => {
-			const t = target(e);
-			if (!t || !view) return;
-			if (t.kind === 'edge') {
-				const [p, q] = view.edgeList[t.i];
-				apply(splitEdge(mesh, p, q), 'split an edge');
-			} else doMove(curTool, t.i);
+			const hit = target(e);
+			if (!hit || !view) return;
+			if (hit.kind === 'edge') {
+				const [p, q] = view.edgeList[hit.i];
+				apply(splitEdge(mesh, p, q), 'split-edge');
+			} else doMove(curTool, hit.i);
 		});
 		const onMove = (e: PointerEvent) => {
 			if (e.pointerType !== 'mouse') return;
-			const t = target(e);
-			if (t?.kind === hot?.kind && t?.i === hot?.i) return;
-			hot = t;
+			const under = target(e);
+			if (under?.kind === hot?.kind && under?.i === hot?.i) return;
+			hot = under;
 			paintHot();
-			canvas.style.cursor = t ? 'pointer' : '';
+			canvas.style.cursor = under ? 'pointer' : '';
 		};
 		canvas.addEventListener('pointermove', onMove);
 
@@ -153,11 +154,21 @@
 		};
 	}
 
-	const tools = [
-		{ value: 'split-edge' as Move, label: 'Split an edge' },
-		{ value: 'diagonal' as Move, label: 'Cut a face' },
-		{ value: 'star' as Move, label: 'Vertex in a face' }
-	];
+	const tools = $derived([
+		{ value: 'split-edge' as Move, label: t('Split an edge', 'نصف کردن یال') },
+		{ value: 'diagonal' as Move, label: t('Cut a face', 'بریدن وجه') },
+		{ value: 'star' as Move, label: t('Vertex in a face', 'رأسی درون وجه') }
+	]);
+	const did = $derived(
+		last === null
+			? ''
+			: last.what === 'split-edge'
+				? t('You split an edge:', 'یک یال را نصف کردید:')
+				: last.what === 'diagonal'
+					? t('You cut a face along a diagonal:', 'یک وجه را در امتداد یک قطر بریدید:')
+					: t('You added a vertex inside a face:', 'یک رأس درون یک وجه گذاشتید:')
+	);
+	const net = $derived(last ? last.dV - last.dE + last.dF : 0);
 	const sign = (x: number) => (x > 0 ? `+${x}` : `${x}`);
 </script>
 
@@ -168,43 +179,46 @@
 			height={400}
 			camera={{ position: [0, 0.3, 5.8], fov: 38 }}
 			controls={{ autoRotate: false }}
-			label="A cube that you can subdivide by clicking its edges and faces; the counts of vertices, edges and faces are shown"
+			label={t(
+				'A cube that you can subdivide by tapping its edges and faces, with its numbers of vertices, edges and faces',
+				'مکعبی که با زدن روی یال‌ها و وجه‌هایش می‌توانید ریزترش کنید، همراه با تعداد رأس‌ها، یال‌ها و وجه‌هایش'
+			)}
 		/>
 	</div>
 	<div class="side ui" aria-live="polite">
 		<div class="counts">
-			<div><span class="n v">{c.V}</span><span class="k">vertices</span></div>
-			<div><span class="n e">{c.E}</span><span class="k">edges</span></div>
-			<div><span class="n f">{c.F}</span><span class="k">faces</span></div>
+			<div><span class="n v">{num(c.V)}</span><span class="k">{t('vertices', 'رأس')}</span></div>
+			<div><span class="n e">{num(c.E)}</span><span class="k">{t('edges', 'یال')}</span></div>
+			<div><span class="n f">{num(c.F)}</span><span class="k">{t('faces', 'وجه')}</span></div>
 		</div>
 		<div class="chi">
-			<span class="lbl">V − E + F</span>
-			<span class="big">{c.chi}</span>
+			<TeX tex={`\\textcolor{#f2d08f}{V} - \\textcolor{#5fd6cf}{E} + \\textcolor{#a493ff}{F} = ${c.V} - ${c.E} + ${c.F} = ${c.chi}`} />
 		</div>
 		{#if last}
 			<div class="delta">
-				You {last.what}:
-				<TeX tex={`\\Delta V = ${sign(last.dV)},\\ \\Delta E = ${sign(last.dE)},\\ \\Delta F = ${sign(last.dF)}`} />
-				<span class="ok">so V − E + F changes by {last.dV - last.dE + last.dF === 0 ? '0' : last.dV - last.dE + last.dF}.</span>
+				{did}
+				<TeX tex={`\\Delta V = ${sign(last.dV)},\\ \\Delta E = ${sign(last.dE)},\\ \\Delta F = ${sign(last.dF)}`} />{t(',', '،')}
+				<span class="ok">{net === 0 ? t('so V − E + F stays the same.', isolateMath('پس V − E + F همان می‌ماند.')) : t(`so V − E + F changes by ${net}.`, isolateMath(`پس V − E + F به اندازهٔ ${net} عوض می‌شود.`))}</span>
 			</div>
 		{:else}
-			<div class="delta dim">Choose a tool, then click an edge or a face of the cube. Drag to turn it.</div>
+			<div class="delta dim">{t('Choose a move, then tap an edge or a face of the cube. Drag to turn it.', 'یک حرکت را انتخاب کنید و بعد روی یک یال یا وجهِ مکعب بزنید. برای چرخاندن، مکعب را بکشید.')}</div>
 		{/if}
-		{#if note}<div class="note">{note}</div>{/if}
+		{#if stuck}<div class="note">{t('That face is already a triangle: it has no diagonal. Try another face, or another move.', 'این وجه از پیش مثلث است و قطری ندارد. وجه یا حرکتِ دیگری را امتحان کنید.')}</div>{/if}
 	</div>
 </div>
 <div class="bar ui">
-	<Segmented bind:value={tool} options={tools} label="Subdivision move" />
+	<Segmented bind:value={tool} options={tools} label={t('Subdivision move', 'حرکت زیرتقسیم')} />
 	<div class="btns">
-		<Button variant="ghost" onclick={randomMoves} disabled={busy}>Ten random moves</Button>
-		<Button variant="subtle" onclick={undo} disabled={!history.length}>Undo</Button>
+		<Button variant="ghost" onclick={randomMoves} disabled={busy}>{t('Ten random moves', 'ده حرکت تصادفی')}</Button>
+		<Button variant="subtle" onclick={undo} disabled={!history.length}>{t('Undo', 'یک گام به عقب')}</Button>
 		<Button
 			variant="subtle"
 			onclick={() => {
 				mesh = start();
 				history = [];
 				last = null;
-			}}>Reset</Button
+				stuck = false;
+			}}>{t('Reset', 'از نو')}</Button
 		>
 	</div>
 </div>
@@ -261,22 +275,13 @@
 		align-items: baseline;
 		justify-content: center;
 		gap: 1rem;
-		padding: 0.5rem;
+		padding: 0.7rem 0.4rem;
+		white-space: nowrap;
+		font-size: 1.05rem;
+		color: var(--ink-bright);
 		border-radius: 12px;
 		background: radial-gradient(120% 120% at 50% 0%, rgba(242, 208, 143, 0.14), transparent 70%);
 		border: 1px solid rgba(242, 208, 143, 0.35);
-	}
-	.chi .lbl {
-		font-size: 0.85rem;
-		color: var(--ink-dim);
-		letter-spacing: 0.05em;
-	}
-	.chi .big {
-		font-family: var(--font-display);
-		font-size: 2.6rem;
-		line-height: 1;
-		color: var(--gold-bright);
-		text-shadow: 0 0 18px rgba(242, 205, 135, 0.65);
 	}
 	.delta {
 		font-size: 0.8rem;

@@ -1,13 +1,15 @@
 <script lang="ts">
 	// Figure: a gallery of polyhedra with live counts of vertices, edges and faces.
-	// Whatever the solid, V − E + F = 2; and the angle defects add up to 720°.
+	// Whatever the solid, V − E + F = 2.
 	import { onMount } from 'svelte';
 	import * as THREE from 'three';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { disposeTree } from '$lib/three/materials';
-	import { solids, counts, angleDefects, normalized, type Polyhedron } from './polyhedra';
+	import { num, t } from '$lib/i18n';
+	import { solids, counts, normalized, type Polyhedron } from './polyhedra';
+	import { solidFaces, solidName } from './names';
 	import { buildPolyView, type PolyView } from './poly3d';
 	import { fitCamera } from '../simplicial-complexes/kit3d';
 
@@ -25,15 +27,6 @@
 	}
 	const P = $derived(get(which));
 	const c = $derived(counts(P));
-	const defects = $derived(angleDefects(P).map((d) => (d * 180) / Math.PI));
-	const defectText = $derived.by(() => {
-		const min = Math.min(...defects);
-		const max = Math.max(...defects);
-		const fmt = (x: number) => (Math.abs(x - Math.round(x)) < 0.05 ? String(Math.round(x)) : x.toFixed(1));
-		return Math.abs(max - min) < 0.05
-			? `every corner falls ${fmt(min)}° short of a flat 360°, and ${c.V} × ${fmt(min)}° = 720°`
-			: `the corners fall between ${fmt(min)}° and ${fmt(max)}° short of a flat 360°, and together they fall short by exactly 720°`;
-	});
 	const total = $derived(count === 'V' ? c.V : count === 'E' ? c.E : count === 'F' ? c.F : 0);
 
 	$effect(() => {
@@ -86,16 +79,19 @@
 					const poly = get(k);
 					view = buildPolyView(poly.verts, poly.faces, {
 						edgeRadius: k === 'soccer' ? 0.014 : 0.019,
-						vertexSize: k === 'soccer' ? 0.035 : 0.05
+						vertexSize: k === 'soccer' ? 0.035 : 0.05,
+						faceOpacity: k === 'soccer' ? 0.3 : 0.42
 					});
 					holder.add(view.group);
 					built = k;
 				}
 				const v = view!;
 				v.reset();
+				// on the football the pentagons stand out from the hexagons
+				if (k === 'soccer') get(k).faces.forEach((f, i) => f.length === 5 && v.setFace(i, 'gold', 0.34));
 				if (mode === 'V') for (let i = 0; i < Math.min(n, v.verts.length); i++) v.setVertex(i, i === n - 1 ? 'goldPale' : 'gold', i === n - 1 ? 1.9 : 1.35);
 				if (mode === 'E') for (let i = 0; i < Math.min(n, v.edges.length); i++) v.setEdge(i, i === n - 1 ? 'ivory' : 'teal', i === n - 1 ? 2.4 : 1.6);
-				if (mode === 'F') for (let i = 0; i < Math.min(n, v.faces.length); i++) v.setFace(i, 'violet', i === n - 1 ? 0.55 : 0.28);
+				if (mode === 'F') for (let i = 0; i < Math.min(n, v.faces.length); i++) v.setFace(i, 'violet', i === n - 1 ? 0.5 : 0.2);
 				invalidate();
 			}
 		};
@@ -108,7 +104,7 @@
 		};
 	}
 
-	const options = (Object.keys(solids) as Key[]).map((k) => ({ value: k, label: solids[k].name }));
+	const options = $derived((Object.keys(solids) as Key[]).map((k) => ({ value: k, label: solidName(k) })));
 </script>
 
 <div class="wrap">
@@ -118,20 +114,23 @@
 			height={400}
 			camera={{ position: [0, 0.4, 5.6], fov: 38 }}
 			controls={{ autoRotate: true, autoRotateSpeed: 0.7 }}
-			label="A polyhedron with glowing edges and vertices; its numbers of vertices, edges and faces are shown beside it"
+			label={t(
+				'A polyhedron with glowing edges and vertices, and its numbers of vertices, edges and faces',
+				'یک چندوجهی با یال‌ها و رأس‌های درخشان، همراه با تعداد رأس‌ها، یال‌ها و وجه‌هایش'
+			)}
 		/>
 	</div>
 	<div class="side ui" aria-live="polite">
-		<div class="name">{solids[which].name}</div>
+		<div class="name">{solidName(which)}</div>
 		<div class="counts">
 			<button class="cnt v" class:on={count === 'V'} onclick={() => (count = count === 'V' ? 'none' : 'V')}>
-				<span class="n">{count === 'V' ? lit : c.V}</span><span class="k">vertices</span>
+				<span class="n">{num(count === 'V' ? lit : c.V)}</span><span class="k">{t('vertices', 'رأس')}</span>
 			</button>
 			<button class="cnt e" class:on={count === 'E'} onclick={() => (count = count === 'E' ? 'none' : 'E')}>
-				<span class="n">{count === 'E' ? lit : c.E}</span><span class="k">edges</span>
+				<span class="n">{num(count === 'E' ? lit : c.E)}</span><span class="k">{t('edges', 'یال')}</span>
 			</button>
 			<button class="cnt f" class:on={count === 'F'} onclick={() => (count = count === 'F' ? 'none' : 'F')}>
-				<span class="n">{count === 'F' ? lit : c.F}</span><span class="k">faces</span>
+				<span class="n">{num(count === 'F' ? lit : c.F)}</span><span class="k">{t('faces', 'وجه')}</span>
 			</button>
 		</div>
 		<div class="formula">
@@ -140,12 +139,12 @@
 				display
 			/>
 		</div>
-		<p class="defect">Angle defects: {defectText}.</p>
-		<p class="tip">Tap a count to watch it being counted.</p>
+		<p class="made">{solidFaces(which)}</p>
+		<p class="tip">{t('Tap a count to watch it being counted.', 'روی یکی از عددها بزنید تا شمرده شدنش را ببینید.')}</p>
 	</div>
 </div>
 <div class="bar ui">
-	<Segmented bind:value={which} {options} label="Choose a polyhedron" />
+	<Segmented bind:value={which} {options} label={t('Choose a polyhedron', 'انتخاب چندوجهی')} />
 </div>
 
 <style>
@@ -219,7 +218,7 @@
 	.formula :global(.math-block) {
 		margin: 0.2rem 0;
 	}
-	.defect {
+	.made {
 		font-size: 0.78rem;
 		color: var(--ink-dim);
 		margin: 0 !important;
