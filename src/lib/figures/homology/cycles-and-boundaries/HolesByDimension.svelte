@@ -4,11 +4,12 @@
 	// ball. Three panels that sit in a row on wide screens and wrap on phones.
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
+	import { num, t } from '$lib/i18n';
 </script>
 
 <div class="panels">
 	<div class="dimpanel">
-		<Svg viewBox="0 0 220 250" maxHeight={300} label="Dimension 0: a triangle and a separate edge; a gold point p in the triangle and a gold point q on the edge cannot be joined by a path.">
+		<Svg viewBox="0 0 220 262" maxHeight={314} label={t('Dimension 0: a triangle and a separate edge; a gold point p on the triangle and a gold point q on the edge cannot be joined by a path.', 'بُعد ۰: یک مثلث و یک یال جدا از آن؛ نقطهٔ طلایی p روی مثلث و نقطهٔ طلایی q روی یال را با هیچ مسیری نمی‌توان به هم وصل کرد.')}>
 			<line x1="34" y1="150" x2="82" y2="104" class="e" />
 			<line x1="82" y1="104" x2="106" y2="160" class="e" />
 			<line x1="34" y1="150" x2="106" y2="160" class="e" />
@@ -24,18 +25,20 @@
 			<circle cx="186" cy="164" r="6" class="v" />
 			<SvgTeX x={106} y={186} tex="p" color="var(--gold-bright)" size={19} />
 			<SvgTeX x={146} y={88} tex="q" color="var(--gold-bright)" size={19} />
-			<SvgTeX x={110} y={32} tex={String.raw`\text{dimension }0`} color="var(--ink-dim)" size={17} w={200} />
-			<SvgTeX x={110} y={222} tex={String.raw`b_0 = 2 \text{ pieces}`} color="var(--ink)" size={19} w={210} />
+			<text x="110" y="37" class="w dim">{t('dimension', 'بُعد')} {num(0)}</text>
+			<SvgTeX x={110} y={218} tex="b_0 = 2" color="var(--ink-bright)" size={19} w={210} />
+			<text x="110" y="248" class="w">{t('two pieces', 'دو تکه')}</text>
 		</Svg>
 	</div>
 	<div class="dimpanel">
-		<Svg viewBox="0 0 220 250" maxHeight={300} label="Dimension 1: a gold loop around an empty disk.">
+		<Svg viewBox="0 0 220 262" maxHeight={314} label={t('Dimension 1: a gold loop around an empty disk.', 'بُعد ۱: طوقه‌ای طلایی دور قرصی خالی.')}>
 			<circle cx="110" cy="128" r="58" fill="url(#hbd-disk)" />
 			<circle cx="110" cy="128" r="64" class="ring-halo" />
 			<circle cx="110" cy="128" r="64" class="ring" />
-			<SvgTeX x={110} y={128} tex={String.raw`\text{empty}`} color="var(--rose)" size={17} />
-			<SvgTeX x={110} y={32} tex={String.raw`\text{dimension }1`} color="var(--ink-dim)" size={17} w={200} />
-			<SvgTeX x={110} y={222} tex={String.raw`b_1 = 1 \text{ loop}`} color="var(--ink)" size={19} w={210} />
+			<text x="110" y="133" class="w rose">{t('empty', 'خالی')}</text>
+			<text x="110" y="37" class="w dim">{t('dimension', 'بُعد')} {num(1)}</text>
+			<SvgTeX x={110} y={218} tex="b_1 = 1" color="var(--ink-bright)" size={19} w={210} />
+			<text x="110" y="248" class="w">{t('one loop', 'یک طوقه')}</text>
 			<defs>
 				<radialGradient id="hbd-disk" cx="0.5" cy="0.5" r="0.5">
 					<stop offset="0" stop-color="#f28db6" stop-opacity="0.22" />
@@ -45,7 +48,7 @@
 		</Svg>
 	</div>
 	<div class="dimpanel">
-		<Svg viewBox="0 0 220 250" maxHeight={300} label="Dimension 2: a gold sphere around an empty glowing ball.">
+		<Svg viewBox="0 0 220 262" maxHeight={314} label={t('Dimension 2: a gold sphere around an empty glowing ball.', 'بُعد ۲: کره‌ای طلایی دور گویی خالی و درخشان.')}>
 			<defs>
 				<radialGradient id="hbd-void" cx="0.5" cy="0.5" r="0.5">
 					<stop offset="0" stop-color="#f28db6" stop-opacity="0.34" />
@@ -63,9 +66,10 @@
 			<ellipse cx="110" cy="120" rx="64" ry="18" class="lat" />
 			<circle cx="110" cy="128" r="64" class="ring-halo" />
 			<circle cx="110" cy="128" r="64" class="ring" />
-			<SvgTeX x={110} y={156} tex={String.raw`\text{void}`} color="var(--rose)" size={17} />
-			<SvgTeX x={110} y={32} tex={String.raw`\text{dimension }2`} color="var(--ink-dim)" size={17} w={200} />
-			<SvgTeX x={110} y={222} tex={String.raw`b_2 = 1 \text{ void}`} color="var(--ink)" size={19} w={210} />
+			<text x="110" y="161" class="w rose">{t('void', 'کاواک')}</text>
+			<text x="110" y="37" class="w dim">{t('dimension', 'بُعد')} {num(2)}</text>
+			<SvgTeX x={110} y={218} tex="b_2 = 1" color="var(--ink-bright)" size={19} w={210} />
+			<text x="110" y="248" class="w">{t('one void', 'یک کاواک')}</text>
 		</Svg>
 	</div>
 </div>
@@ -81,6 +85,18 @@
 	.dimpanel {
 		flex: 1 1 150px;
 		max-width: 230px;
+	}
+	.w {
+		font-family: var(--font-body);
+		font-size: 16px;
+		fill: var(--ink);
+		text-anchor: middle;
+	}
+	.w.dim {
+		fill: var(--ink-dim);
+	}
+	.w.rose {
+		fill: var(--rose);
 	}
 	.e {
 		stroke: rgba(206, 198, 176, 0.55);

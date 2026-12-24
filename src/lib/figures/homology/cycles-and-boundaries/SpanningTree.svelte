@@ -9,6 +9,7 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import GraphCanvas from './GraphCanvas.svelte';
 	import { bowtie, bowtieLabelOffsets, bfsOrder, componentCount, spanningForest, treePath, transposePts } from './graphs';
+	import { num, t } from '$lib/i18n';
 
 	const G = bowtie;
 	const n = G.pos.length;
@@ -28,9 +29,9 @@
 		let a = s * 2654435761;
 		const rnd = () => {
 			a = (a + 0x6d2b79f5) | 0;
-			let t = Math.imul(a ^ (a >>> 15), 1 | a);
-			t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-			return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+			let r = Math.imul(a ^ (a >>> 15), 1 | a);
+			r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+			return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
 		};
 		const idx = G.edges.map((_, i) => i);
 		for (let i = idx.length - 1; i > 0; i--) {
@@ -108,14 +109,20 @@
 </script>
 
 <div class="wrap" bind:clientWidth={width}>
-	<Svg viewBox={portrait ? '0 30 340 510' : '20 0 532 340'} maxHeight={portrait ? 560 : 420} label="The bow-tie graph with a spanning tree drawn in blue and the edges it leaves out drawn dashed and numbered.">
+	<Svg viewBox={portrait ? '0 30 340 510' : '20 0 532 340'} maxHeight={portrait ? 560 : 420} label={t(
+			'The bow-tie graph with a spanning tree drawn in blue and the edges it leaves out drawn dashed and numbered.',
+			'همان گراف پاپیونی؛ یک درخت فراگیر به رنگ آبی، و یال‌هایی که بیرون درخت مانده‌اند خط‌چین و شماره‌دار.'
+		)}>
 		<GraphCanvas
 			{pos}
 			edges={G.edges}
 			interactive={['edge']}
 			onpick={(_, i) => pick(i)}
 			edgeName={(i) =>
-				`edge ${edgeTeX(i)}: ${!alive(i) ? 'cut' : tree[i] ? 'tree edge' : `left out, number ${tagOf(i)}`}`}
+				t(
+					`edge ${edgeTeX(i)}: ${!alive(i) ? 'cut' : tree[i] ? 'tree edge' : `left out, number ${tagOf(i)}`}`,
+					`یال ${edgeTeX(i)}: ${!alive(i) ? 'بریده‌شده' : tree[i] ? 'یالِ درخت' : `بیرون درخت، شمارهٔ ${num(tagOf(i))}`}`
+				)}
 			edgeLook={(i) => {
 				if (!alive(i)) return { color: 'rgba(255,127,127,0.5)', width: 1.6, dash: '2 7', opacity: 0.8 };
 				if (inCycle.has(i)) return { color: 'var(--gold-bright)', width: 4.4, glow: true };
@@ -147,20 +154,34 @@
 		</div>
 		<div class="facts">
 			{#if mode === 'tree'}
-				<span class="fact"><span class="key blue"></span>tree: {E - nonTree.length} edges <span class="dim">(= V − c)</span></span>
-				<span class="fact"><span class="key gold"></span>left out: {nonTree.length} edges</span>
-				{#if c > 1}<span class="fact">{c} pieces, so the “tree” is a forest: one tree per piece</span>{/if}
+				<span class="fact"
+					><span class="key blue"></span>{t(`tree: ${E - nonTree.length} edges`, `درخت: ${num(E - nonTree.length)} یال`)}
+					<span class="dim"><TeX tex="(= V - c)" /></span></span
+				>
+				<span class="fact"
+					><span class="key gold"></span>{t(`left out: ${nonTree.length} edge${nonTree.length === 1 ? '' : 's'}`, `بیرون مانده: ${num(nonTree.length)} یال`)}</span
+				>
+				{#if c > 1}<span class="fact"
+						>{t(`${c} pieces, so the “tree” is a forest: one tree per piece`, `${num(c)} تکه؛ پس «درخت» در واقع جنگل است: برای هر تکه یک درخت`)}</span
+					>{/if}
 			{:else}
-				<span class="fact">cut {cut.length} edge{cut.length === 1 ? '' : 's'} · pieces: <b>{c}</b> · independent cycles: <b>{b1}</b></span>
+				<span class="fact"
+					>{t(`${cut.length} edge${cut.length === 1 ? '' : 's'} cut`, `${num(cut.length)} یال بریده شده`)} · {t('pieces:', 'تکه‌ها:')} <b>{num(c)}</b> ·
+					{t('independent cycles:', 'دورهای مستقل:')} <b>{num(b1)}</b></span
+				>
 			{/if}
 		</div>
 		{#if mode === 'tree'}
 			<div class="cyc">
 				{#if pickedValid !== null}
-					Fundamental cycle of edge <TeX tex={edgeTeX(pickedValid)} /> (number {tagOf(pickedValid)}):
+					{t('Fundamental cycle of edge', 'دورِ بنیادیِ یالِ')} <TeX tex={edgeTeX(pickedValid)} />
+					{t(`(number ${tagOf(pickedValid)}):`, `(شمارهٔ ${num(tagOf(pickedValid))}):`)}
 					<TeX tex={cycleTeX} />
 				{:else}
-					Tap a numbered (dashed) edge to see the one cycle it closes up with the tree.
+					{t(
+						'Tap a numbered (dashed) edge to see the one cycle it closes up with the tree.',
+						'روی یک یالِ شماره‌دار (خط‌چین) بزنید تا تنها دوری را که با درخت می‌بندد ببینید.'
+					)}
 				{/if}
 			</div>
 		{/if}
@@ -169,18 +190,18 @@
 	<Controls>
 		<Segmented
 			bind:value={mode}
-			label="What a tap does"
+			label={t('What a tap does', 'کارِ هر ضربه')}
 			options={[
-				{ value: 'tree', label: 'Show fundamental cycles' },
-				{ value: 'cut', label: 'Cut edges' }
+				{ value: 'tree', label: t('Show fundamental cycles', 'نمایش دورهای بنیادی') },
+				{ value: 'cut', label: t('Cut edges', 'بریدن یال‌ها') }
 			]}
 		/>
-		<Button variant="ghost" onclick={() => ((seed += 1), (picked = null))}>Another spanning tree</Button>
+		<Button variant="ghost" onclick={() => ((seed += 1), (picked = null))}>{t('Another spanning tree', 'یک درخت فراگیر دیگر')}</Button>
 		{#if seed !== 0}
-			<Button variant="subtle" onclick={() => ((seed = 0), (picked = null))}>First tree again</Button>
+			<Button variant="subtle" onclick={() => ((seed = 0), (picked = null))}>{t('First tree again', 'برگشت به درخت اول')}</Button>
 		{/if}
 		{#if cut.length}
-			<Button variant="subtle" onclick={() => (cut = [])}>Restore all edges</Button>
+			<Button variant="subtle" onclick={() => (cut = [])}>{t('Restore all edges', 'برگرداندن همهٔ یال‌ها')}</Button>
 		{/if}
 	</Controls>
 </div>

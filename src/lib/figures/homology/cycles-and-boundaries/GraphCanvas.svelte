@@ -47,6 +47,7 @@
 	// Draws a graph or a 2-dimensional complex in the plane with per-element
 	// looks. Indices are positions in the `edges` / `tris` arrays passed in.
 	import { tex as renderTeX } from '$lib/katex/render';
+	import { num, t } from '$lib/i18n';
 	import { onMount } from 'svelte';
 
 	type Pt = [number, number];
@@ -62,9 +63,9 @@
 		onhover,
 		hit = 30,
 		vertexRadius = 7.5,
-		edgeName = (i: number) => `edge ${i}`,
-		triName = (i: number) => `triangle ${i}`,
-		vertexName = (v: number) => `vertex ${v}`
+		edgeName = (i: number) => t(`edge ${i}`, `یال ${num(i)}`),
+		triName = (i: number) => t(`triangle ${i}`, `مثلث ${num(i)}`),
+		vertexName = (v: number) => t(`vertex ${v}`, `رأس ${num(v)}`)
 	}: {
 		pos: Pt[];
 		edges: [number, number][];
@@ -101,7 +102,7 @@
 		}
 	}
 	const isHot = (kind: Kind, i: number) => hover?.kind === kind && hover.i === i;
-	const centroid = (t: number[]): Pt => [t.reduce((s, v) => s + pos[v][0], 0) / t.length, t.reduce((s, v) => s + pos[v][1], 0) / t.length];
+	const centroid = (vs: number[]): Pt => [vs.reduce((s, v) => s + pos[v][0], 0) / vs.length, vs.reduce((s, v) => s + pos[v][1], 0) / vs.length];
 	// edge labels are drawn larger on narrow figures (see the @container rule below), so they sit further from their edge
 	let labelGap = $state(19);
 	let root: SVGGElement;
@@ -116,12 +117,12 @@
 
 <g class="gc" bind:this={root}>
 	<!-- triangles -->
-	{#each tris as t, i (t.join(','))}
+	{#each tris as tri, i (tri.join(','))}
 		{@const L = triLook?.(i) ?? {}}
 		{@const hot = isHot('tri', i)}
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 		<polygon
-			points={t.map((v) => pos[v].join(',')).join(' ')}
+			points={tri.map((v) => pos[v].join(',')).join(' ')}
 			class="tri"
 			class:empty={L.empty}
 			class:hot
@@ -136,7 +137,7 @@
 			onpointerleave={() => on('tri') && leave()}
 		/>
 		{#if L.glow}
-			<polygon points={t.map((v) => pos[v].join(',')).join(' ')} class="tri-glow" style="stroke:{L.fill}" />
+			<polygon points={tri.map((v) => pos[v].join(',')).join(' ')} class="tri-glow" style="stroke:{L.fill}" />
 		{/if}
 	{/each}
 
@@ -194,10 +195,10 @@
 	{/each}
 
 	<!-- triangle labels -->
-	{#each tris as t, i (t.join(','))}
+	{#each tris as tri, i (tri.join(','))}
 		{@const L = triLook?.(i)}
 		{#if L?.label}
-			{@const [cx, cy] = centroid(t)}
+			{@const [cx, cy] = centroid(tri)}
 			<foreignObject x={cx - 50} y={cy - 15} width="100" height="30" class="fo">
 				<div class="lbl tri-lbl" style="color:{L.labelColor ?? 'var(--ink-dim)'}">{@html renderTeX(L.label)}</div>
 			</foreignObject>

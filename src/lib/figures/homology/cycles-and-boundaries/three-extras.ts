@@ -64,7 +64,7 @@ export function bandMaterial(c: PaletteName | number | string = 'teal', opacity 
 	});
 }
 
-/** A filled elliptical patch on a surface around (uc, vc) with half-widths (du, dv) in parameter space. */
+/** A filled elliptical patch on a surface around (uc, vc) with half-widths (du, dv) in parameter space, lifted off by `offset` (to the outside of a torus). */
 export function patchGeometry(f: SurfaceFn, uc: number, vc: number, du: number, dv: number, offset = 0.01, scale = 1): THREE.BufferGeometry {
 	const n = new THREE.Vector3();
 	const a = new THREE.Vector3();
@@ -81,7 +81,7 @@ export function patchGeometry(f: SurfaceFn, uc: number, vc: number, du: number, 
 			a.sub(target);
 			b.sub(target);
 			n.crossVectors(a, b).normalize();
-			target.addScaledVector(n, offset);
+			target.addScaledVector(n, offset * (f.normalSign ?? 1));
 		},
 		48,
 		12
@@ -110,6 +110,17 @@ export function cutTorusGeometry(f: SurfaceFn, p: number, q: number, r: number, 
 	return g;
 }
 
+/**
+ * The place beside a horizontal ring (radius r, height y, around the y-axis)
+ * that is at its right-hand end as the reader sees it, whichever way the scene
+ * has been turned.
+ */
+export function besideRing(camera: THREE.Camera, r: number, y: number, out: THREE.Vector3): THREE.Vector3 {
+	out.setFromMatrixColumn(camera.matrixWorld, 0);
+	out.y = 0;
+	return out.normalize().multiplyScalar(r).setY(y);
+}
+
 /** Ease in-out (cubic). */
 export const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
@@ -119,7 +130,7 @@ export const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * 
  * sight. Call once from a Scene3D setup.
  */
 export function fitOnNarrow(
-	ctx: { camera: THREE.PerspectiveCamera; controls: { target: THREE.Vector3 } | null; onFrame(cb: (t: number, dt: number) => void): () => void },
+	ctx: { camera: THREE.PerspectiveCamera; controls: { target: THREE.Vector3 } | null; onFrame(cb: (t: number, dt: number) => boolean | void): () => void },
 	wideAspect = 1.5
 ) {
 	const origin = new THREE.Vector3();
@@ -135,6 +146,8 @@ export function fitOnNarrow(
 		if (Math.abs(d - want) > 1e-3) {
 			tmp.setLength(want);
 			ctx.camera.position.copy(t).add(tmp);
+			return true;
 		}
+		return false;
 	});
 }

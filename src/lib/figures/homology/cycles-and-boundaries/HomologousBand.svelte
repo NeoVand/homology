@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Figure 3.1.5 — two loops around a straw. Neither bounds on its own, but
+	// Figure 3.1.4 — two loops around a straw. Neither bounds on its own, but
 	// together they are the rim of the teal band between them: they are
 	// homologous. Play or scrub the second loop along the straw (and wiggle it); the band follows.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
@@ -10,29 +10,25 @@
 	import { glassMesh, glowTube } from '$lib/three/materials';
 	import { cylinder, surfaceGeometry, SurfaceCurve } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
-	import { bandMaterial, ease, fitOnNarrow } from './three-extras';
+	import { isFa, t } from '$lib/i18n';
+	import { bandMaterial, besideRing, fitOnNarrow } from './three-extras';
 	import type * as THREE_NS from 'three';
 
 	const VA = 0.1;
 	const H = 3.4;
 	const RAD = 0.78;
+	const WIGGLE = 0.05;
 
 	let vB = $state(0.62);
 	let wiggly = $state(true);
-	const wiggle = $derived(wiggly ? 0.05 : 0);
-	// loop B is moved by the timeline below; the figure's own sweep stays off
-	const auto = false;
 	let showBand = $state(true);
+	const wiggle = $derived(wiggly ? WIGGLE : 0);
+	const atTop = $derived(vB > 0.955 && !wiggly);
 
-	const atTop = $derived(vB > 0.955 && wiggle < 0.001);
-
-	interface Api {
-		set(vB: number, wiggle: number, band: boolean, auto: boolean): void;
-	}
-	let api = $state.raw<Api | null>(null);
+	let api = $state.raw<{ set(vB: number, wiggle: number, band: boolean): void } | null>(null);
 
 	function setup(ctx: SceneContext) {
-		const { scene, THREE, invalidate, onFrame, reducedMotion, label } = ctx;
+		const { scene, camera, THREE, invalidate, onFrame, beforeRender, reducedMotion, label } = ctx;
 		fitOnNarrow(ctx, 0.75);
 		const f = cylinder(RAD, H);
 		const geo = surfaceGeometry(f, 120, 40);
@@ -43,83 +39,65 @@
 		scene.add(band);
 		const U = (band.material as THREE_NS.ShaderMaterial).uniforms;
 		U.uA.value = VA;
+		U.uFreq.value = 3;
 
-		const loopA = glowTube(new SurfaceCurve(f, (t) => [t, VA], 0.02), { color: 'gold', closed: true, radius: 0.03, segments: 160 });
-		scene.add(loopA);
-		label([RAD + 0.32, (VA - 0.5) * H, 0.25], tex('A'), { className: 'gold' });
-		const lblB = label([RAD + 0.32, 0, 0.25], tex('B'), { className: 'gold' });
+		scene.add(glowTube(new SurfaceCurve(f, (s) => [s, VA], 0.012), { color: 'gold', closed: true, radius: 0.026, segments: 160 }));
+		const lblA = label([0, 0, 0], tex('A'), { className: 'gold' });
+		const lblB = label([0, 0, 0], tex('B'), { className: 'gold' });
 
-		// loop B is built at v = 0.5 and moved rigidly along the axis
+		// loop B is built at v = 0.5, straight and wiggly, and moved along the axis
 		const bGroup = new THREE.Group();
 		scene.add(bGroup);
-		let bTube: THREE_NS.Group | null = null;
-		let builtWiggle = -1;
-		const buildB = (w: number) => {
-			if (Math.abs(w - builtWiggle) < 1e-4 && bTube) return;
-			if (bTube) {
-				bGroup.remove(bTube);
-				bTube.traverse((o) => {
-					const m = o as THREE_NS.Mesh;
-					m.geometry?.dispose();
-					(m.material as THREE_NS.Material | undefined)?.dispose?.();
-				});
-			}
-			bTube = glowTube(new SurfaceCurve(f, (t) => [t, 0.5 + w * Math.sin(2 * Math.PI * 3 * t)], 0.02), {
+		const [straight, wavy] = [0, WIGGLE].map((w) => {
+			const tube = glowTube(new SurfaceCurve(f, (s) => [s, 0.5 + w * Math.sin(2 * Math.PI * 3 * s)], 0.012), {
 				color: 'gold',
 				closed: true,
-				radius: 0.03,
+				radius: 0.026,
 				segments: 200
 			});
-			bGroup.add(bTube);
-			builtWiggle = w;
-		};
+			bGroup.add(tube);
+			return tube;
+		});
 
-		let target = { vB: 0.62, wiggle: 0.05, band: true, auto: true };
-		let shown = 0.62;
-		let t0 = performance.now();
-
-		const place = (v0: number) => {
-			const v = Math.min(v0, 0.997 - target.wiggle);
+		const target = { vB, wiggle };
+		let shown = vB;
+		const place = () => {
+			const v = Math.min(shown, 0.997 - target.wiggle);
 			bGroup.position.y = (v - 0.5) * H;
 			U.uB.value = v;
-			lblB.position.set(RAD + 0.32, (v - 0.5) * H, 0.25);
 		};
-
+		beforeRender(() => {
+			besideRing(camera, RAD + 0.34, (VA - 0.5) * H, lblA.position);
+			besideRing(camera, RAD + 0.34, bGroup.position.y, lblB.position);
+		});
 		onFrame(() => {
-			if (target.auto && !reducedMotion) {
-				const T = 9;
-				const x = (((performance.now() - t0) / 1000) % T) / T; // 0..1
-				const s = x < 0.5 ? ease(x * 2) : 1 - ease((x - 0.5) * 2);
-				shown = VA + 0.03 + s * (0.97 - VA - 0.03);
-			} else {
-				shown += (target.vB - shown) * (reducedMotion ? 1 : 0.15);
-			}
-			place(shown);
+			if (Math.abs(target.vB - shown) < 1e-4) return false;
+			shown += (target.vB - shown) * (reducedMotion ? 1 : 0.25);
+			place();
+			return true;
 		});
 
 		api = {
-			set(vB, wiggle, bandOn, auto) {
-				const wasAuto = target.auto;
-				target = { vB, wiggle, band: bandOn, auto };
-				if (auto && !wasAuto) t0 = performance.now();
-				if (!auto && wasAuto) shown = vB;
-				buildB(wiggle);
-				U.uAmp.value = wiggle;
-				U.uFreq.value = 3;
-				U.uOn.value = bandOn ? 1 : 0;
+			set(v, w, on) {
+				target.vB = v;
+				target.wiggle = w;
+				straight.visible = w === 0;
+				wavy.visible = w > 0;
+				U.uAmp.value = w;
+				U.uOn.value = on ? 1 : 0;
+				place();
 				invalidate();
 			}
 		};
-		api.set(vB, wiggle, showBand, auto);
+		api.set(vB, wiggle, showBand);
 		return { dispose: () => (api = null) };
 	}
 
 	$effect(() => {
 		const v = vB,
 			w = wiggle,
-			b = showBand,
-			a = auto;
-		api?.set(v, w, b, a);
+			b = showBand;
+		api?.set(v, w, b);
 	});
 </script>
 
@@ -127,29 +105,52 @@
 	<Scene3D
 		{setup}
 		height={440}
-		animate
 		controls={{ autoRotate: false }}
 		camera={{ position: [0, 2.1, 6.4], fov: 38 }}
-		label="A transparent straw (an open cylinder) with two gold loops around it, A near the bottom and B higher up, and the band of straw between them shaded teal."
+		label={t(
+			'A transparent straw (an open cylinder) with two gold loops around it, A near the bottom and B higher up, and the band of straw between them shaded teal.',
+			'یک نیِ شفاف (استوانه‌ای دو سر باز) با دو طوقهٔ طلایی به دورش، A نزدیک پایین و B بالاتر؛ نوارِ میانشان فیروزه‌ای است.'
+		)}
 	/>
 
 	<div class="readout ui" aria-live="polite">
 		<p>
 			{#if atTop}
-				<span class="badge teal">ends</span> B is now the top end of the straw. The two <b>ends</b> of a straw are homologous: together they are the rim of
-				the whole wall. One hole, seen from two ends.
+				<span class="badge teal">{t('two ends, one hole', 'دو سر، یک حفره')}</span>
+				{#if isFa()}
+					حالا <TeX tex="B" /> خودِ سرِ بالاییِ نی است. اگر <TeX tex="A" /> را هم تا پایین ببرید، <b>دو سرِ</b> نی با هم لبهٔ همهٔ دیواره‌اند: یک حفره، که از دو
+					سر دیده می‌شود.
+				{:else}
+					<TeX tex="B" /> is now the top end of the straw. Slide <TeX tex="A" /> to the bottom in your mind, and the two <b>ends</b> together are the rim of
+					the whole wall: one hole, seen from two ends.
+				{/if}
 			{:else}
-				<span class="badge gold">A ∼ B</span>
-				Neither loop bounds anything on the straw. But together they are the whole rim of the teal band:
-				<TeX tex={String.raw`\cyc{A} + \cyc{B} = \bdy{\text{rim of the band}}`} />. So <b>A</b> and <b>B</b> are homologous.
+				<span class="badge gold"><TeX tex={String.raw`A \sim B`} /></span>
+				{#if isFa()}
+					هیچ‌کدام از دو طوقه به‌تنهایی مرزِ چیزی روی نی نیست. اما با هم درست لبهٔ نوار فیروزه‌ای‌اند:
+					<TeX tex={String.raw`\cyc{A} + \cyc{B}`} /> <span class="b">لبهٔ نوار</span> است. پس <TeX tex="A" /> و <TeX tex="B" /> <b>همولوگ</b>‌اند.
+				{:else}
+					Neither loop bounds anything on the straw. But together they are the whole rim of the teal band:
+					<TeX tex={String.raw`\cyc{A} + \cyc{B}`} /> is the <span class="b">rim of the band</span>. So <TeX tex="A" /> and <TeX tex="B" /> are
+					<b>homologous</b>.
+				{/if}
 			{/if}
 		</p>
 	</div>
 
 	<Controls>
-		<Timeline bind:value={vB} min={0.14} max={0.97} loop duration={4} from="near A" to="the top" label="Sliding loop B along the straw" />
-		<Toggle bind:checked={wiggly} label="Wiggle B" />
-		<Toggle bind:checked={showBand} label="Shade the band" />
+		<Timeline
+			bind:value={vB}
+			min={0.2}
+			max={0.97}
+			loop
+			duration={4}
+			from={t('near A', 'نزدیک A')}
+			to={t('the top', 'سرِ بالا')}
+			label={t('Sliding loop B along the straw', 'لغزاندن طوقهٔ B در طول نی')}
+		/>
+		<Toggle bind:checked={wiggly} label={t('Wiggle B', 'موج انداختن در B')} />
+		<Toggle bind:checked={showBand} label={t('Shade the band', 'رنگ کردن نوار')} />
 	</Controls>
 </div>
 
@@ -167,6 +168,12 @@
 	.readout b {
 		color: var(--gold-bright);
 	}
+	.readout :global(.katex) {
+		white-space: nowrap;
+	}
+	.readout .b {
+		color: var(--teal);
+	}
 	.badge {
 		font-size: 0.68rem;
 		font-weight: 650;
@@ -183,5 +190,7 @@
 	.badge.gold {
 		color: #1a1206;
 		background: linear-gradient(180deg, #f6dca0, #d2a95f);
+		text-transform: none;
+		letter-spacing: 0;
 	}
 </style>

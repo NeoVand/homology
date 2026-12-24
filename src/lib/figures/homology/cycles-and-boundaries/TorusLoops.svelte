@@ -1,7 +1,9 @@
 <script lang="ts">
-	// Figure 3.1.4 — loops on a torus. A small loop bounds a disk (teal) and can
-	// shrink away; the meridian, the longitude and every (p, q) loop bound
-	// nothing: cutting along them leaves the torus in one piece.
+	// Figure 3.1.6 — loops on a torus. A small loop bounds a disk (teal) and can
+	// shrink away; the meridian, the longitude and every (p, q) loop with
+	// p and q coprime bound nothing: cutting along them leaves the torus in one
+	// piece. If g = gcd(p, q) > 1 the loop runs g times around a simpler one, and
+	// mod 2 only the parity of g counts.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
@@ -12,6 +14,7 @@
 	import { torus, surfaceGeometry, SurfaceCurve, surfaceNormal } from '$lib/three/surfaces';
 	import { patchGeometry, cutTorusGeometry, ease, fitOnNarrow } from './three-extras';
 	import { gcd, unimodularPartner } from './graphs';
+	import { isFa, num, t } from '$lib/i18n';
 	import type * as THREE_NS from 'three';
 
 	type Kind = 'small' | 'meridian' | 'longitude' | 'diag' | 'pq';
@@ -26,6 +29,11 @@
 	);
 	const g = $derived(gcd(pq[0], pq[1]));
 	const degenerate = $derived(kind === 'pq' && p === 0 && q === 0);
+	/** the loop once round, without the repetition */
+	const prim = $derived<[number, number]>(g ? [pq[0] / g, pq[1] / g] : [0, 0]);
+	const cancels = $derived(g > 0 && g % 2 === 0);
+	const times = (n: number) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
+	const bar = (n: number) => (n === 0 ? 'هیچ بار' : `${num(n)} بار`);
 
 	interface Api {
 		show(kind: Kind, p: number, q: number, cut: boolean): void;
@@ -52,7 +60,7 @@
 		const small: THREE_NS.Group[] = [];
 		for (let k = 0; k < FRAMES; k++) {
 			const s = 1 - (k / (FRAMES - 1)) * 0.94;
-			const curve = new SurfaceCurve(f, (t) => [U0 + s * du * Math.cos(2 * Math.PI * t), V0 + s * dv * Math.sin(2 * Math.PI * t)], 0.016);
+			const curve = new SurfaceCurve(f, (a) => [U0 + s * du * Math.cos(2 * Math.PI * a), V0 + s * dv * Math.sin(2 * Math.PI * a)], 0.016);
 			const tube = glowTube(curve, { color: 'teal', closed: true, radius: 0.026 - 0.008 * (k / FRAMES), segments: 96 });
 			tube.visible = false;
 			small.push(tube);
@@ -69,11 +77,11 @@
 		const lifted = new THREE.Group();
 		const liftedDisk = new THREE.Mesh(patchGeometry(f, U0, V0, du, dv, 0.009), faceMaterial('teal', 0.6));
 		const liftedRim = glowTube(
-			new SurfaceCurve(f, (t) => [U0 + du * Math.cos(2 * Math.PI * t), V0 + dv * Math.sin(2 * Math.PI * t)], 0.016),
+			new SurfaceCurve(f, (a) => [U0 + du * Math.cos(2 * Math.PI * a), V0 + dv * Math.sin(2 * Math.PI * a)], 0.016),
 			{ color: 'teal', closed: true, radius: 0.022, segments: 96 }
 		);
 		lifted.add(liftedDisk, liftedRim);
-		const nrm = surfaceNormal(f, U0, V0, new THREE.Vector3());
+		const nrm = surfaceNormal(f, U0, V0, new THREE.Vector3()).multiplyScalar(f.normalSign ?? 1); // outwards
 		scene.add(lifted);
 
 		// essential loops, built on demand and cached
@@ -82,7 +90,7 @@
 			const k = `${pp},${qq}`;
 			if (!loops.has(k)) {
 				const segs = 160 * Math.max(1, Math.abs(pp) + Math.abs(qq));
-				const tube = glowTube(new SurfaceCurve(f, (t) => [U0 + pp * t, V0 + qq * t], 0.016), {
+				const tube = glowTube(new SurfaceCurve(f, (a) => [U0 + pp * a, V0 + qq * a], 0.016), {
 					color: 'rose',
 					closed: true,
 					radius: 0.026,
@@ -103,7 +111,7 @@
 				group.add(glassMesh(cutTorusGeometry(f, pp, qq, rr, ss, U0, V0, 0.03), { opacity: 0.82, grid: [24, 12] }));
 				for (const b of [0.03, 0.97]) {
 					group.add(
-						glowTube(new SurfaceCurve(f, (t) => [U0 + pp * t + b * rr, V0 + qq * t + b * ss], 0.012), {
+						glowTube(new SurfaceCurve(f, (a) => [U0 + pp * a + b * rr, V0 + qq * a + b * ss], 0.012), {
 							color: 'rose',
 							closed: true,
 							radius: 0.02,
@@ -126,22 +134,23 @@
 			const { kind, p, q, cut } = current;
 			const isSmall = kind === 'small';
 			const ok = !isSmall && !(p === 0 && q === 0);
-			const coprime = ok && gcd(p, q) === 1;
-			for (const t of loops.values()) t.visible = false;
+			const g = ok ? gcd(p, q) : 1;
+			for (const l of loops.values()) l.visible = false;
 			for (const c of cuts.values()) c.visible = false;
-			small.forEach((t) => (t.visible = false));
+			small.forEach((l) => (l.visible = false));
 			disk.visible = isSmall && !cut;
 			hole.visible = isSmall && cut;
 			lifted.visible = isSmall && cut;
 			liftTarget = isSmall && cut ? 1 : 0;
-			const showCut = cut && coprime;
+			const showCut = cut && ok;
 			glass.visible = !showCut;
 			if (isSmall) {
 				small[0].visible = !cut;
 				shrinkStart = performance.now();
 			} else if (ok) {
-				if (showCut) cutFor(p, q).visible = true;
-				else loopFor(p, q).visible = true;
+				// a loop that runs g times round a simpler one is drawn, and cut, along that one
+				if (showCut) cutFor(p / g, q / g).visible = true;
+				else loopFor(p / g, q / g).visible = true;
 			}
 			invalidate();
 		}
@@ -149,7 +158,7 @@
 		onFrame(() => {
 			// shrinking small loop (loops forever unless motion is reduced)
 			if (current.kind === 'small' && !current.cut) {
-				small.forEach((t) => (t.visible = false));
+				small.forEach((l) => (l.visible = false));
 				if (reducedMotion) small[0].visible = true;
 				else {
 					const T = 3.6;
@@ -190,31 +199,68 @@
 		animate
 		controls={{ autoRotate: true, autoRotateSpeed: 0.35 }}
 		camera={{ position: [0, 3.3, 6.0], fov: 38 }}
-		label="A see-through torus with one highlighted loop: a small loop on top that shrinks to a point, a meridian around the tube, a longitude around the hole, or a (p, q) loop winding around both. In cut mode the torus is shown cut open along the loop."
+		label={t(
+			'A see-through torus with one highlighted loop: a small loop on top that shrinks to a point, a meridian around the tube, a longitude around the hole, or a (p, q) loop winding around both. In cut mode the torus is shown cut open along the loop.',
+			'چنبره‌ای شفاف با یک طوقهٔ درخشان: طوقه‌ای کوچک در بالا که تا یک نقطه جمع می‌شود، نصف‌النهاری دورِ لوله، طوقه‌ای طولی دورِ حفره، یا طوقه‌ای از نوع (p, q) که دور هر دو می‌پیچد. در حالت برش، چنبره در امتداد همان طوقه بریده شده است.'
+		)}
 	/>
 
 	<div class="readout ui" aria-live="polite">
-		{#if kind === 'small'}
+		{#if degenerate}
+			<p>{t('Choose p and q not both zero.', 'دست‌کم یکی از p و q را ناصفر بگیرید.')}</p>
+		{:else if isFa()}
+			{#if kind === 'small'}
+				<p>
+					<span class="badge teal">مرز است</span> این طوقه لبهٔ قرص فیروزه‌ای است. روی همان قرص می‌لغزد و تا یک نقطه جمع می‌شود.
+					{#if cut}اگر چنبره را در امتداد آن ببرید <b>دو</b> تکه می‌شود: قرص از جا بلند می‌شود.{/if}
+				</p>
+			{:else}
+				<p>
+					{#if cancels}<span class="badge blue">دورِ صفر</span>{:else}<span class="badge rose">مرزِ هیچ چیز نیست</span>{/if}
+					{#if kind === 'meridian'}نصف‌النهار یک بار دورِ لوله می‌گردد.
+					{:else if kind === 'longitude'}طوقهٔ طولی یک بار دورِ حفره می‌گردد.
+					{:else}این طوقه <b>{bar(pq[0])}</b> دورِ حفره و <b>{bar(pq[1])}</b> دورِ لوله می‌گردد{#if kind === 'diag'}: یک نصف‌النهار و یک طوقهٔ طولی در هم آمیخته{/if}.
+					{/if}
+					{#if g > 1}
+						چون <TeX tex={String.raw`\gcd(${pq[0]},${pq[1]}) = ${g}`} />، این مسیر {bar(g)} روی طوقهٔ ساده‌ترِ <TeX tex={`(${prim.join(',')})`} /> می‌رود.
+						{#if cancels}
+							در شمارشِ به پیمانهٔ ۲، {bar(g)} رفتن روی همان یال‌ها یعنی هیچ: همه با هم خط می‌خورند و دور صفر می‌ماند.
+						{:else}
+							در شمارشِ به پیمانهٔ ۲، {bar(g)} رفتن با یک بار رفتن فرقی ندارد، و هیچ ناحیه‌ای از چنبره نیست که همهٔ لبه‌اش همین طوقه باشد.
+						{/if}
+					{:else}
+						هیچ ناحیه‌ای از چنبره نیست که همهٔ لبه‌اش همین طوقه باشد.
+					{/if}
+					{#if cut}
+						{g > 1 ? 'در امتداد طوقهٔ ساده‌تر ببریدش' : 'در امتداد آن ببریدش'}: چنبره <b>یک‌تکه</b> می‌ماند و لوله‌ای می‌شود که دو سرش، هر دو صورتی، دو لبهٔ برش‌اند.
+					{/if}
+				</p>
+			{/if}
+		{:else if kind === 'small'}
 			<p>
-				<span class="badge teal">bounds</span> This loop is the rim of the teal disk. It can shrink to a point, sweeping across the disk.
+				<span class="badge teal">boundary</span> This loop is the rim of the teal disk. It can shrink to a point, sweeping across the disk.
 				{#if cut}Cutting along it splits the torus into <b>two</b> pieces: the disk lifts right off.{/if}
 			</p>
-		{:else if degenerate}
-			<p>Choose p and q not both zero.</p>
 		{:else}
 			<p>
-				<span class="badge rose">bounds nothing</span>
+				{#if cancels}<span class="badge blue">zero cycle</span>{:else}<span class="badge rose">bounds nothing</span>{/if}
 				{#if kind === 'meridian'}The meridian goes once around the tube.
 				{:else if kind === 'longitude'}The longitude goes once around the hole.
-				{:else}This loop goes <b>{pq[0]}</b> time{pq[0] === 1 ? '' : 's'} around the hole and <b>{pq[1]}</b> time{pq[1] === 1 ? '' : 's'} around the
-					tube{#if kind === 'diag'}: a meridian and a longitude rolled into one{/if}.
+				{:else}This loop goes <b>{pq[0] === 0 ? 'zero times' : times(pq[0])}</b> around the hole and <b>{pq[1] === 0 ? 'zero times' : times(pq[1])}</b> around
+					the tube{#if kind === 'diag'}: a meridian and a longitude rolled into one{/if}.
 				{/if}
-				No region of the torus has it as its whole rim.
-				{#if cut && g === 1}Cut along it: the torus stays in <b>one</b> piece (a twisted tube) — the cut has two edges, both rose.{/if}
 				{#if g > 1}
-					Since <TeX tex={String.raw`\gcd(${pq[0]},${pq[1]}) = ${g}`} />, the path runs {g} times around the simpler <TeX
-						tex={String.raw`(${pq[0] / g},${pq[1] / g})`}
-					/> loop.
+					Since <TeX tex={String.raw`\gcd(${pq[0]},${pq[1]}) = ${g}`} />, the path runs {times(g)} along the simpler <TeX tex={`(${prim.join(',')})`} /> loop.
+					{#if cancels}
+						Counted mod 2, running {times(g)} along the same edges is nothing at all: they cancel, and the zero cycle is left.
+					{:else}
+						Counted mod 2, that is the same as once, and no region of the torus has that loop as its whole rim.
+					{/if}
+				{:else}
+					No region of the torus has it as its whole rim.
+				{/if}
+				{#if cut}
+					Cut along {g > 1 ? 'the simpler loop' : 'it'}: the torus stays in <b>one</b> piece, a tube whose two ends, both rose, are the two edges of the cut.
 				{/if}
 			</p>
 		{/if}
@@ -223,20 +269,20 @@
 	<Controls>
 		<Segmented
 			bind:value={kind}
-			label="Which loop"
+			label={t('Which loop', 'کدام طوقه')}
 			options={[
-				{ value: 'small', label: 'Small loop' },
-				{ value: 'meridian', label: 'Around the tube' },
-				{ value: 'longitude', label: 'Around the hole' },
-				{ value: 'diag', label: 'Both: (1, 1)' },
-				{ value: 'pq', label: 'Your own (p, q)' }
+				{ value: 'small', label: t('Small loop', 'طوقهٔ کوچک') },
+				{ value: 'meridian', label: t('Around the tube', 'دورِ لوله') },
+				{ value: 'longitude', label: t('Around the hole', 'دورِ حفره') },
+				{ value: 'diag', label: t('Both: (1, 1)', 'هر دو: (1, 1)') },
+				{ value: 'pq', label: t('Your own (p, q)', 'به انتخاب شما: (p, q)') }
 			]}
 		/>
-		<Toggle bind:checked={cut} label="Cut along the loop" />
+		<Toggle bind:checked={cut} label={t('Cut along the loop', 'برش در امتداد طوقه')} />
 		{#if kind === 'pq'}
 			<div class="sliders">
-				<Stepper bind:value={p} min={0} max={4} label="p: around the hole" />
-				<Stepper bind:value={q} min={0} max={4} label="q: around the tube" />
+				<Stepper bind:value={p} min={0} max={4} label={t('p: around the hole', 'p: دورِ حفره')} />
+				<Stepper bind:value={q} min={0} max={4} label={t('q: around the tube', 'q: دورِ لوله')} />
 			</div>
 		{/if}
 	</Controls>
@@ -247,7 +293,7 @@
 		padding: 0.3rem 1.2rem 0.6rem;
 		font-size: 0.86rem;
 		color: var(--ink-dim);
-		min-height: 3.6rem;
+		min-height: 5rem;
 	}
 	.readout p {
 		margin: 0;
@@ -268,6 +314,10 @@
 	.badge.teal {
 		color: #062320;
 		background: var(--teal);
+	}
+	.badge.blue {
+		color: #06122a;
+		background: var(--blue);
 	}
 	.badge.rose {
 		color: #2a0816;
