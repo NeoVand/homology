@@ -189,7 +189,7 @@
 	<Toggle bind:checked={mod2} label={t('Reduce the entries mod 2', 'درایه‌ها به پیمانهٔ ۲')} />
 	<span class="note"
 		>{#if mod2}{#if isFa()}به پیمانهٔ ۲ هر \(\pm 1\) به \(1\) تبدیل می‌شود و حاصل‌ضرب باز هم صفر است.{:else}Mod 2 every \(\pm 1\) becomes \(1\), and the
-				product is still zero.{/if}{:else if isFa()}با اعداد صحیح: \(+1\) طلایی، \(-1\) صورتی.{:else}Over \(\Z\): \(+1\) gold, \(-1\) rose.{/if}</span
+				product is still zero.{/if}{:else if isFa()}با عددهای صحیح: \(+1\) طلایی، \(-1\) صورتی.{:else}Over \(\Z\): \(+1\) gold, \(-1\) rose.{/if}</span
 	>
 </Controls>
 

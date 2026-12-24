@@ -148,7 +148,7 @@
 			label={t('Coefficients', 'ضریب‌ها')}
 			options={[
 				{ value: 'z2', label: t('mod 2', 'به پیمانهٔ ۲') },
-				{ value: 'z', label: t('integers', 'اعداد صحیح') }
+				{ value: 'z', label: t('integers', 'عددهای صحیح') }
 			]}
 		/>
 		{#if mode === 'z'}

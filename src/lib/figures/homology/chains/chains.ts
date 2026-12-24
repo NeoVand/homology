@@ -28,7 +28,7 @@ export const fan = {
 		[0, 1],
 		[1, 6]
 	]),
-	// vertex 0 in the middle; 1 bottom-left, then clockwise on screen: 2 bottom-right, 3 right, 4 top-right, 5 top-left, 6 left
+	// vertex 0 in the middle; 1 bottom-left, then anticlockwise on screen: 2 bottom-right, 3 right, 4 top-right, 5 top-left, 6 left
 	pos: [[300, 180] as Pt, hex(2, 140, 300, 180), hex(1, 140, 300, 180), hex(0, 140, 300, 180), hex(5, 140, 300, 180), hex(4, 140, 300, 180), hex(3, 140, 300, 180)]
 };
 
