@@ -296,6 +296,7 @@ export const works: Work[] = [
 	{
 		key: 'quanta2026ns',
 		authors: ['Quanta Magazine'],
+		label: 'Quanta',
 		year: 2026,
 		title: 'AI has solved one of math’s $1 million Millennium Prize problems',
 		venue: 'Quanta Magazine, 8 September 2026',
@@ -304,8 +305,32 @@ export const works: Work[] = [
 		kind: 'web'
 	},
 	{
+		key: 'sciam2026ns',
+		authors: ['Scientific American'],
+		label: 'Scientific American',
+		year: 2026,
+		title: 'AI just solved the ‘real’ Navier-Stokes problem',
+		venue: 'Scientific American, November 2026',
+		url: 'https://www.scientificamerican.com/article/ai-just-solved-the-real-navier-stokes-problem/',
+		free: true,
+		kind: 'web'
+	},
+	{
+		key: 'lei-ren2026',
+		authors: ['Zhen Lei', 'Xiao Ren'],
+		label: 'Lei & Ren',
+		year: 2026,
+		title: 'A simplified proof of finite-time blowup of Navier–Stokes with smooth forcing',
+		venue: 'preprint',
+		arxiv: '2611.41379',
+		url: 'https://arxiv.org/abs/2611.41379',
+		free: true,
+		kind: 'paper'
+	},
+	{
 		key: 'quanta2026s6',
 		authors: ['Quanta Magazine'],
+		label: 'Quanta',
 		year: 2026,
 		title: 'Elusive complex structure found for S⁶, the six-dimensional sphere',
 		venue: 'Quanta Magazine, 2026',
