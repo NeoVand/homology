@@ -218,7 +218,11 @@
 	.k-proof::before {
 		display: none;
 	}
-	/* the end mark closes the last line, also when that line is a list item */
+	/* the end mark closes the last line, also when that line is a list item; when
+	   the line is full it takes the next one, inside the box */
+	.k-proof .c-body :global(> :is(p, ul, ol):last-child) {
+		display: flow-root;
+	}
 	.k-proof .c-body :global(> :last-child:not(ul, ol)::after),
 	.k-proof .c-body :global(> :is(ul, ol):last-child > li:last-child::after) {
 		content: '∎';

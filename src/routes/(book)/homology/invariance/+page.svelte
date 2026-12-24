@@ -619,7 +619,7 @@
 </Definition>
 
 <p>
-	Why must a homomorphism \(\varphi\colon\Z\to\Z\) be “multiplication by \(d\)”? Because \(\varphi(k) = \varphi(1 + 1 + \dots + 1) = \varphi(1) + \dots + \varphi(1) = k\,\varphi(1)\) for \(k\) positive (and similarly for negative \(k\)). So \(d = \varphi(1)\). The degree is just “where the generator goes”.
+	Why must a homomorphism \(\varphi\colon\Z\to\Z\) be “multiplication by \(d\)”? Because \(\varphi(k) = \varphi({1 + 1 + \dots + 1}) = \varphi(1) + \dots + \varphi(1) = k\,\varphi(1)\) for \(k\) positive (and similarly for negative \(k\)). So \(d = \varphi(1)\). The degree is just “where the generator goes”.
 </p>
 
 <p>

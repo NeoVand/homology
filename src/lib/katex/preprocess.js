@@ -245,7 +245,7 @@ function transform(src, filename) {
 			// line, so no line starts with a stray full stop or with "-chain".
 			let k = end + 2;
 			if (isInline) {
-				const rtl = inPersian(src, i, k);
+				const rtl = /[\\/]routes[\\/]fa[\\/]/.test(filename) || inPersian(src, i, k);
 				const tail = mathTail(src.slice(k, k + 60), rtl);
 				html = joinTail(html, tail, rtl);
 				k += tail.length;
