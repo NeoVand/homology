@@ -1,5 +1,7 @@
 // Step-by-step homology computations for the circle, disk, sphere and torus.
-// Every number in the step texts is computed from the complex itself.
+// Every number in the step texts is computed from the complex itself. The texts
+// are written in the language of the page, so call players() where they are used.
+import { t } from '$lib/i18n';
 import { smith } from '$lib/math/linalg';
 import { counterclockwise } from './flat';
 import { hollowTriangle, filledTriangle, hollowTetrahedron, torusGrid, type Example } from './complexes';
@@ -11,7 +13,7 @@ export interface PlayerStep {
 	/** text with \( … \) math */
 	body: string;
 	/** boundary matrix to display (k), with highlights */
-	matrix?: { k: number; highlightCols?: number[]; highlightRows?: number[] };
+	matrix: { k: number; highlightCols?: number[] };
 	/** picture highlights */
 	chains?: { chain: Chain; color: string }[];
 	triOrient?: number[];
@@ -36,7 +38,18 @@ function ranksOf(ex: Example) {
 	return Array.from({ length: K.dim + 2 }, (_, k) => (k === 0 || k > K.dim ? 0 : rank(K.boundaryMatrix(k))));
 }
 
-const sumsToZero = '\\(B_0\\) consists of the 0-chains whose coefficients add up to \\(0\\)';
+/** a label made of symbols only, kept in its own left-to-right order inside a Persian line */
+const symbol = (s: string) => t(s, `\u2066${s}\u2069`);
+// phrases that several examples share
+const chainsLabel = () => t('Chains', 'زنجیرها');
+const chainsTitle = () => t('The chain groups', 'گروه‌های زنجیرها');
+const resultLabel = () => t('Result', 'نتیجه');
+const resultTitle = () => t('The answer', 'پاسخ');
+const headings = () =>
+	t(
+		'In the matrix below, the vertices name the rows and the edges name the columns; the next step reads it.',
+		'در ماتریسِ زیر هر سطر به نام یک رأس است و هر ستون به نام یک یال؛ در گام بعد آن را می‌خوانیم.'
+	);
 
 export function circlePlayer(): PlayerExample {
 	const ex = hollowTriangle();
@@ -46,47 +59,68 @@ export function circlePlayer(): PlayerExample {
 	const f = K.fVector;
 	return {
 		id: 'circle',
-		label: 'Circle',
+		label: t('Circle', 'دایره'),
 		ex,
 		facts: { f, ranks: r, betti: [f[0] - r[0] - r[1], f[1] - r[1] - r[2]] },
 		steps: [
 			{
-				label: 'Chains',
-				title: 'The chain groups',
-				body: `Three vertices and three edges, each edge oriented from its smaller label to its larger one. So \\(C_0 \\cong \\Z^{${f[0]}}\\) and \\(C_1 \\cong \\Z^{${f[1]}}\\). There are no triangles: \\(C_2 = 0\\).`,
-				showOrientation: true
-			},
-			{
-				label: '∂₁',
-				title: 'The boundary matrix',
-				body: `Column \\(j\\) of \\(\\partial_1\\) is the boundary of the \\(j\\)-th edge: \\(\\partial[0,1] = [1]-[0]\\), and so on. Its rank is \\(${r[1]}\\). Hover over a column to see its edge.`,
+				label: chainsLabel(),
+				title: chainsTitle(),
+				body: t(
+					`Three vertices and three edges, each edge oriented from its smaller label to its larger one. So \\(C_0 \\cong \\Z^{${f[0]}}\\) and \\(C_1 \\cong \\Z^{${f[1]}}\\). There are no triangles: \\(C_2 = 0\\). ${headings()}`,
+					`سه رأس و سه یال، که هر یال از برچسبِ کوچک‌ترش به سوی برچسبِ بزرگ‌ترش جهت دارد. پس \\(C_0 \\cong \\Z^{${f[0]}}\\) و \\(C_1 \\cong \\Z^{${f[1]}}\\). مثلثی در کار نیست: \\(C_2 = 0\\). ${headings()}`
+				),
 				matrix: { k: 1 },
 				showOrientation: true
 			},
 			{
-				label: 'Z₁',
-				title: 'The cycles: solve \\(\\partial_1 x = 0\\)',
-				body: `By rank–nullity, \\(Z_1 = \\ker\\partial_1\\) has rank \\(${f[1]} - ${r[1]} = ${f[1] - r[1]}\\). Solving gives \\(x = t\\,(1,-1,1)\\): every cycle is a multiple of \\(z = ${chainTeX(K, 1, z)}\\), the walk \\(0\\to1\\to2\\to0\\).`,
+				label: symbol('∂₁'),
+				title: t('The boundary matrix', 'ماتریس مرزی'),
+				body: t(
+					`Column \\(j\\) of \\(\\partial_1\\) is the boundary of the \\(j\\)-th edge: \\(\\partial[0,1] = [1]-[0]\\), and so on. Its rank is \\(${r[1]}\\). Hover over a column, or tap it, to see its edge.`,
+					`ستون \\(j\\)-اُمِ \\(\\partial_1\\) مرزِ یال \\(j\\)-اُم است: \\(\\partial[0,1] = [1]-[0]\\) و به همین ترتیب. رتبهٔ آن \\(${r[1]}\\) است. نشانگر را روی یک ستون ببرید، یا آن را لمس کنید، تا یالش را ببینید.`
+				),
+				matrix: { k: 1 },
+				showOrientation: true
+			},
+			{
+				label: symbol('Z₁'),
+				title: t('The cycles: solve \\(\\partial_1 x = 0\\)', 'دورها: حلِ معادلهٔ \\(\\partial_1 x = 0\\)'),
+				body: t(
+					`By rank–nullity, \\(Z_1 = \\ker\\partial_1\\) has rank \\(${f[1]} - ${r[1]} = ${f[1] - r[1]}\\). Solving gives \\(x = t\\,(1,-1,1)\\): every cycle is a multiple of \\(z = ${chainTeX(K, 1, z)}\\), the walk \\(0\\to1\\to2\\to0\\).`,
+					`بنا بر قضیهٔ رتبه–پوچی، رتبهٔ \\(Z_1 = \\ker\\partial_1\\) برابر \\(${f[1]} - ${r[1]} = ${f[1] - r[1]}\\) است. از حل معادله به \\(x = t\\,(1,-1,1)\\) می‌رسیم: هر دور مضربی از \\(z = ${chainTeX(K, 1, z)}\\) است، یعنی همان گشتِ \\(0\\to1\\to2\\to0\\).`
+				),
 				matrix: { k: 1, highlightCols: [0, 1, 2] },
 				chains: [{ chain: z, color: 'var(--gold-bright)' }]
 			},
 			{
-				label: 'B₁',
-				title: 'The boundaries: nothing is filled in',
-				body: `There are no triangles, so \\(B_1 = \\im\\partial_2 = 0\\). Therefore \\(H_1 = Z_1/B_1 = Z_1 \\cong \\Z\\), generated by the class \\([z]\\): the hole.`,
+				label: symbol('B₁'),
+				title: t('The boundaries: nothing is filled in', 'مرزها: هیچ چیز پُر نشده است'),
+				body: t(
+					`There are no triangles, so \\(B_1 = \\im\\partial_2 = 0\\). Therefore \\(H_1 = Z_1/B_1 = Z_1 \\cong \\Z\\), generated by the class \\([z]\\): the hole.`,
+					`مثلثی نداریم، پس \\(B_1 = \\im\\partial_2 = 0\\). بنابراین \\(H_1 = Z_1/B_1 = Z_1 \\cong \\Z\\) که مولدش ردهٔ \\([z]\\) است: خودِ حفره.`
+				),
+				matrix: { k: 1 },
 				chains: [{ chain: z, color: 'var(--gold-bright)' }]
 			},
 			{
-				label: 'H₀',
-				title: 'Dimension 0',
-				body: `Every 0-chain is a cycle, so \\(Z_0 = C_0 \\cong \\Z^3\\). The image of \\(\\partial_1\\) is spanned by \\([1]-[0]\\), \\([2]-[0]\\), \\([2]-[1]\\); ${sumsToZero}. Hence \\(H_0 = \\Z^3/B_0 \\cong \\Z\\): all vertices are homologous, and the class of a 0-chain is the sum of its coefficients.`,
+				label: symbol('H₀'),
+				title: t('Dimension 0', 'بُعد صفر'),
+				body: t(
+					`Every 0-chain is a cycle, so \\(Z_0 = C_0 \\cong \\Z^3\\). The image of \\(\\partial_1\\) is spanned by \\([1]-[0]\\), \\([2]-[0]\\), \\([2]-[1]\\); \\(B_0\\) consists of the 0-chains whose coefficients add up to \\(0\\). Hence \\(H_0 = \\Z^3/B_0 \\cong \\Z\\): all vertices are homologous, and the class of a 0-chain is the sum of its coefficients.`,
+					`هر ۰-زنجیر دور است، پس \\(Z_0 = C_0 \\cong \\Z^3\\). نگارهٔ \\(\\partial_1\\) را \\([1]-[0]\\) و \\([2]-[0]\\) و \\([2]-[1]\\) تولید می‌کنند؛ یعنی \\(B_0\\) از ۰-زنجیرهایی ساخته شده است که جمع ضریب‌هایشان \\(0\\) می‌شود. در نتیجه \\(H_0 = \\Z^3/B_0 \\cong \\Z\\): همهٔ رأس‌ها با هم همولوگ‌اند، و ردهٔ هر ۰-زنجیر همان جمعِ ضریب‌های آن است.`
+				),
 				matrix: { k: 1 },
 				vertexColor: 'var(--gold-bright)'
 			},
 			{
-				label: 'Result',
-				title: 'The answer',
-				body: `\\(H_0 \\cong \\Z\\), \\(H_1 \\cong \\Z\\). Betti numbers \\(b_0 = ${f[0]} - 0 - ${r[1]} = 1\\) and \\(b_1 = ${f[1]} - ${r[1]} - 0 = 1\\): one piece, one hole.`,
+				label: resultLabel(),
+				title: resultTitle(),
+				body: t(
+					`\\(H_0 \\cong \\Z\\), \\(H_1 \\cong \\Z\\). Betti numbers \\(b_0 = ${f[0]} - 0 - ${r[1]} = 1\\) and \\(b_1 = ${f[1]} - ${r[1]} - 0 = 1\\): one piece, one hole.`,
+					`\\(H_0 \\cong \\Z\\) و \\(H_1 \\cong \\Z\\). عددهای بتی \\(b_0 = ${f[0]} - 0 - ${r[1]} = 1\\) و \\(b_1 = ${f[1]} - ${r[1]} - 0 = 1\\) هستند: یک تکه، یک حفره.`
+				),
+				matrix: { k: 1 },
 				chains: [{ chain: z, color: 'var(--gold-bright)' }],
 				vertexColor: 'var(--gold-bright)'
 			}
@@ -102,51 +136,72 @@ export function diskPlayer(): PlayerExample {
 	const f = K.fVector;
 	return {
 		id: 'disk',
-		label: 'Disk',
+		label: t('Disk', 'قرص'),
 		ex,
 		facts: { f, ranks: r, betti: [f[0] - r[0] - r[1], f[1] - r[1] - r[2], f[2] - r[2] - r[3]] },
 		steps: [
 			{
-				label: 'Chains',
-				title: 'The chain groups',
-				body: `The same three vertices and edges, plus one triangle \\([0,1,2]\\): \\(C_0 \\cong \\Z^3\\), \\(C_1 \\cong \\Z^3\\), \\(C_2 \\cong \\Z\\).`,
+				label: chainsLabel(),
+				title: chainsTitle(),
+				body: t(
+					`The same three vertices and edges, plus one triangle \\([0,1,2]\\): \\(C_0 \\cong \\Z^3\\), \\(C_1 \\cong \\Z^3\\), \\(C_2 \\cong \\Z\\). The matrix below is \\(\\partial_1\\), the same as for the circle.`,
+					`همان سه رأس و سه یال، به‌اضافهٔ یک مثلث، \\([0,1,2]\\). پس \\(C_0 \\cong \\Z^3\\) و \\(C_1 \\cong \\Z^3\\) و \\(C_2 \\cong \\Z\\). ماتریسِ زیر \\(\\partial_1\\) است، درست همان که برای دایره داشتیم.`
+				),
+				matrix: { k: 1 },
 				showOrientation: true,
 				triOrient: [1]
 			},
 			{
-				label: 'Z₁',
-				title: 'The cycles are unchanged',
-				body: `\\(\\partial_1\\) is the same matrix as for the circle, so \\(Z_1 \\cong \\Z\\) is still generated by \\(z = ${chainTeX(K, 1, z)}\\).`,
-				matrix: { k: 1 },
+				label: symbol('Z₁'),
+				title: t('The cycles are unchanged', 'دورها همان‌اند که بودند'),
+				body: t(
+					`\\(\\partial_1\\) has not changed, so \\(Z_1 \\cong \\Z\\) is still generated by \\(z = ${chainTeX(K, 1, z)}\\).`,
+					`\\(\\partial_1\\) عوض نشده است، پس مولدِ \\(Z_1 \\cong \\Z\\) هنوز \\(z = ${chainTeX(K, 1, z)}\\) است.`
+				),
+				matrix: { k: 1, highlightCols: [0, 1, 2] },
 				chains: [{ chain: z, color: 'var(--gold-bright)' }]
 			},
 			{
-				label: '∂₂',
-				title: 'But now there is something to fill',
-				body: `\\(\\partial_2[0,1,2] = [1,2]-[0,2]+[0,1] = z\\). The single column of \\(\\partial_2\\) is exactly the cycle we found. So \\(B_1 = \\im\\partial_2 = \\Z\\,z\\).`,
+				label: symbol('∂₂'),
+				title: t('But now there is something to fill', 'اما این بار چیزی درونش را پُر کرده است'),
+				body: t(
+					`\\(\\partial_2[0,1,2] = [1,2]-[0,2]+[0,1] = z\\). The single column of \\(\\partial_2\\) is exactly the cycle we found. So \\(B_1 = \\im\\partial_2 = \\Z\\,z\\).`,
+					`\\(\\partial_2[0,1,2] = [1,2]-[0,2]+[0,1] = z\\). تنها ستونِ \\(\\partial_2\\) درست همان دوری است که پیدا کردیم. پس \\(B_1 = \\im\\partial_2 = \\Z\\,z\\).`
+				),
 				matrix: { k: 2, highlightCols: [0] },
 				chains: [{ chain: z, color: 'var(--teal)' }],
 				triOrient: [1],
 				triFill: { tris: [0], color: 'var(--violet)' }
 			},
 			{
-				label: 'H₁',
-				title: 'Filling kills the hole',
-				body: `Every cycle is a multiple of \\(z\\), and \\(z\\) is a boundary: \\(B_1 = Z_1\\). Hence \\(H_1 = Z_1/B_1 = 0\\).`,
+				label: symbol('H₁'),
+				title: t('Filling kills the hole', 'پُر کردن، حفره را از میان می‌برد'),
+				body: t(
+					`Every cycle is a multiple of \\(z\\), and \\(z\\) is a boundary: \\(B_1 = Z_1\\). Hence \\(H_1 = Z_1/B_1 = 0\\).`,
+					`هر دور مضربی از \\(z\\) است و \\(z\\) مرز است: \\(B_1 = Z_1\\). در نتیجه \\(H_1 = Z_1/B_1 = 0\\).`
+				),
+				matrix: { k: 2, highlightCols: [0] },
 				chains: [{ chain: z, color: 'var(--teal)' }],
 				triFill: { tris: [0], color: 'var(--violet)' }
 			},
 			{
-				label: 'H₂',
-				title: 'Dimension 2',
-				body: `\\(\\partial_2(n\\,[0,1,2]) = n\\,z\\), which is \\(0\\) only when \\(n = 0\\). So \\(Z_2 = 0\\) and \\(H_2 = 0\\).`,
+				label: symbol('H₂'),
+				title: t('Dimension 2', 'بُعد دو'),
+				body: t(
+					`\\(\\partial_2(n\\,[0,1,2]) = n\\,z\\), which is \\(0\\) only when \\(n = 0\\). So \\(Z_2 = 0\\) and \\(H_2 = 0\\).`,
+					`\\(\\partial_2(n\\,[0,1,2]) = n\\,z\\)، و این فقط وقتی \\(0\\) است که \\(n = 0\\) باشد. پس \\(Z_2 = 0\\) و \\(H_2 = 0\\).`
+				),
 				matrix: { k: 2 },
 				triOrient: [1]
 			},
 			{
-				label: 'Result',
-				title: 'The answer',
-				body: `\\(H_0 \\cong \\Z\\), \\(H_1 = 0\\), \\(H_2 = 0\\): one piece and no holes of any dimension. Betti numbers \\(1, 0, 0\\).`,
+				label: resultLabel(),
+				title: resultTitle(),
+				body: t(
+					`\\(H_0 \\cong \\Z\\), \\(H_1 = 0\\), \\(H_2 = 0\\): one piece and no holes of any dimension. Betti numbers \\(1, 0, 0\\).`,
+					`\\(H_0 \\cong \\Z\\) و \\(H_1 = 0\\) و \\(H_2 = 0\\): یک تکه، بی هیچ حفره‌ای در هیچ بُعدی. عددهای بتی: \\(1, 0, 0\\).`
+				),
+				matrix: { k: 2 },
 				vertexColor: 'var(--gold-bright)',
 				triFill: { tris: [0], color: 'var(--violet)' }
 			}
@@ -174,51 +229,72 @@ export function spherePlayer(): PlayerExample {
 	], [1, -1]);
 	return {
 		id: 'sphere',
-		label: 'Sphere',
+		label: t('Sphere', 'کره'),
 		ex,
 		facts: { f, ranks: r, betti: [f[0] - r[0] - r[1], f[1] - r[1] - r[2], f[2] - r[2] - r[3]] },
 		steps: [
 			{
-				label: 'Chains',
-				title: 'The chain groups',
-				body: `The hollow tetrahedron, unfolded into its net: fold the three outer flaps up and their tips meet at vertex \\(3\\). Four vertices, six edges, four triangles: \\(C_0 \\cong \\Z^4\\), \\(C_1 \\cong \\Z^6\\), \\(C_2 \\cong \\Z^4\\). The solid inside is *not* included.`,
-				showOrientation: true
-			},
-			{
-				label: '∂₁',
-				title: 'Dimension 0 and the cycles',
-				body: `\\(\\partial_1\\) is a \\(4\\times6\\) matrix of rank \\(${r[1]}\\). So \\(b_0 = 4 - 0 - ${r[1]} = 1\\) (one piece), and \\(Z_1\\) has rank \\(6 - ${r[1]} = ${6 - r[1]}\\).`,
+				label: chainsLabel(),
+				title: chainsTitle(),
+				body: t(
+					`The hollow tetrahedron, unfolded into its net: fold the three outer flaps up and their tips meet at vertex \\(3\\). Four vertices, six edges, four triangles: \\(C_0 \\cong \\Z^4\\), \\(C_1 \\cong \\Z^6\\), \\(C_2 \\cong \\Z^4\\). The solid inside is *not* included.`,
+					`چهاروجهیِ توخالی که باز و گسترده شده است: سه مثلثِ بیرونی را بالا بیاورید تا نوک‌هایشان در رأس \\(3\\) به هم برسند. چهار رأس، شش یال و چهار مثلث دارد: \\(C_0 \\cong \\Z^4\\) و \\(C_1 \\cong \\Z^6\\) و \\(C_2 \\cong \\Z^4\\). درونِ توپُرِ آن جزو همبافت *نیست*.`
+				),
 				matrix: { k: 1 },
 				showOrientation: true
 			},
 			{
-				label: '∂₂',
-				title: 'Every loop bounds',
-				body: `\\(\\partial_2\\) is \\(6\\times4\\) of rank \\(${r[2]}\\), so \\(B_1\\) has rank \\(${r[2]}\\), the same as \\(Z_1\\). In fact \\(B_1 = Z_1\\) (no cycle has a multiple that bounds without bounding itself; §3.4 checks this with the Smith normal form), so \\(H_1 = 0\\). For example the square \\(0\\to1\\to3\\to2\\to0\\) is \\(\\partial([0,1,3]-[0,2,3])\\).`,
+				label: symbol('∂₁'),
+				title: t('Dimension 0 and the cycles', 'بُعد صفر، و دورها'),
+				body: t(
+					`\\(\\partial_1\\) is a \\(4\\times6\\) matrix of rank \\(${r[1]}\\). So \\(b_0 = 4 - 0 - ${r[1]} = 1\\) (one piece), and \\(Z_1\\) has rank \\(6 - ${r[1]} = ${6 - r[1]}\\).`,
+					`\\(\\partial_1\\) ماتریسی \\(4\\times6\\) با رتبهٔ \\(${r[1]}\\) است. پس \\(b_0 = 4 - 0 - ${r[1]} = 1\\) (یک تکه) و رتبهٔ \\(Z_1\\) برابر \\(6 - ${r[1]} = ${6 - r[1]}\\) است.`
+				),
+				matrix: { k: 1 },
+				showOrientation: true
+			},
+			{
+				label: symbol('∂₂'),
+				title: t('Every loop bounds', 'هر طوقه مرزِ چیزی است'),
+				body: t(
+					`\\(\\partial_2\\) is \\(6\\times4\\) of rank \\(${r[2]}\\), so \\(B_1\\) has rank \\(${r[2]}\\), the same as \\(Z_1\\). In fact \\(B_1 = Z_1\\) (no cycle has a multiple that bounds without bounding itself; §3.4 checks this with the Smith normal form), so \\(H_1 = 0\\). For example the square \\(0\\to1\\to3\\to2\\to0\\) is \\(\\partial([0,1,3]-[0,2,3])\\).`,
+					`\\(\\partial_2\\) ماتریسی \\(6\\times4\\) با رتبهٔ \\(${r[2]}\\) است، پس رتبهٔ \\(B_1\\) برابر \\(${r[2]}\\) است، درست مثل \\(Z_1\\). در واقع \\(B_1 = Z_1\\) است (هیچ دوری نیست که مضربی از آن مرز باشد و خودش نباشد؛ فصل ۳.۴ این را با فرم نرمال اسمیت وارسی می‌کند) و در نتیجه \\(H_1 = 0\\). برای نمونه، چهارضلعیِ \\(0\\to1\\to3\\to2\\to0\\) همان \\(\\partial([0,1,3]-[0,2,3])\\) است.`
+				),
 				matrix: { k: 2, highlightCols: [1, 2] },
 				chains: [{ chain: square, color: 'var(--teal)' }],
 				triFill: { tris: sq2.flatMap((x, i) => (x ? [i] : [])), color: 'var(--violet)' },
 				triOrient: sq2
 			},
 			{
-				label: 'Z₂',
-				title: 'A 2-cycle: the whole shell',
-				body: `\\(Z_2 = \\ker\\partial_2\\) has rank \\(4 - ${r[2]} = ${4 - r[2]}\\). It is generated by \\(S = ${chainTeX(K, 2, S)}\\): every face oriented counterclockwise in the net. Each edge then appears twice, with opposite signs, so \\(\\partial S = 0\\).`,
+				label: symbol('Z₂'),
+				title: t('A 2-cycle: the whole shell', 'یک ۲-دور: تمامِ پوسته'),
+				body: t(
+					`\\(Z_2 = \\ker\\partial_2\\) has rank \\(4 - ${r[2]} = ${4 - r[2]}\\). It is generated by \\(S = ${chainTeX(K, 2, S)}\\): every face oriented counterclockwise in the net. Each edge then appears twice, with opposite signs, so \\(\\partial S = 0\\).`,
+					`رتبهٔ \\(Z_2 = \\ker\\partial_2\\) برابر \\(4 - ${r[2]} = ${4 - r[2]}\\) است و مولدش \\(S = ${chainTeX(K, 2, S)}\\) است: همهٔ وجه‌ها، هر کدام با جهتِ پادساعتگرد در این گسترده. آن وقت هر یال دو بار و با علامت‌های مخالف ظاهر می‌شود، پس \\(\\partial S = 0\\).`
+				),
 				matrix: { k: 2, highlightCols: [0, 1, 2, 3] },
 				triOrient: eps,
 				triFill: { tris: [0, 1, 2, 3], color: 'var(--violet)' }
 			},
 			{
-				label: 'H₂',
-				title: 'An enclosed void',
-				body: `There are no 3-simplices, so \\(B_2 = \\im\\partial_3 = 0\\) and \\(H_2 = Z_2 \\cong \\Z\\), generated by \\([S]\\). If we filled in the solid tetrahedron, \\(S = -\\partial[0,1,2,3]\\) would become a boundary and \\(H_2\\) would vanish.`,
+				label: symbol('H₂'),
+				title: t('An enclosed void', 'کاواکی در محاصره'),
+				body: t(
+					`There are no 3-simplices, so \\(B_2 = \\im\\partial_3 = 0\\) and \\(H_2 = Z_2 \\cong \\Z\\), generated by \\([S]\\). If we filled in the solid tetrahedron, \\(S = -\\partial[0,1,2,3]\\) would become a boundary and \\(H_2\\) would vanish.`,
+					`۳-سادکی نداریم، پس \\(B_2 = \\im\\partial_3 = 0\\) و \\(H_2 = Z_2 \\cong \\Z\\) که مولدش \\([S]\\) است. اگر درونِ چهاروجهی را پُر می‌کردیم، \\(S = -\\partial[0,1,2,3]\\) مرز می‌شد و \\(H_2\\) از میان می‌رفت.`
+				),
+				matrix: { k: 2 },
 				triOrient: eps,
 				triFill: { tris: [0, 1, 2, 3], color: 'var(--rose)' }
 			},
 			{
-				label: 'Result',
-				title: 'The answer',
-				body: `\\(H_0 \\cong \\Z\\), \\(H_1 = 0\\), \\(H_2 \\cong \\Z\\). Betti numbers \\(1, 0, 1\\): one piece, no loops that refuse to bound, one enclosed cavity.`,
+				label: resultLabel(),
+				title: resultTitle(),
+				body: t(
+					`\\(H_0 \\cong \\Z\\), \\(H_1 = 0\\), \\(H_2 \\cong \\Z\\). Betti numbers \\(1, 0, 1\\): one piece, no loops that refuse to bound, one enclosed cavity.`,
+					`\\(H_0 \\cong \\Z\\) و \\(H_1 = 0\\) و \\(H_2 \\cong \\Z\\). عددهای بتی \\(1, 0, 1\\) هستند: یک تکه، هیچ طوقه‌ای که مرزِ چیزی نباشد، و یک کاواکِ محصور.`
+				),
+				matrix: { k: 2 },
 				triOrient: eps,
 				vertexColor: 'var(--gold-bright)'
 			}
@@ -235,48 +311,70 @@ export function torusPlayer(): PlayerExample {
 	const eps = counterclockwise(ex.L);
 	return {
 		id: 'torus',
-		label: 'Torus',
+		label: t('Torus', 'چنبره'),
 		ex,
 		facts: { f, ranks: r, betti: [f[0] - r[0] - r[1], f[1] - r[1] - r[2], f[2] - r[2] - r[3]] },
 		steps: [
 			{
-				label: 'Chains',
-				title: 'The chain groups',
-				body: `The square with opposite sides glued (labels on the rim repeat because those points are the same). \\(${f[0]}\\) vertices, \\(${f[1]}\\) edges, \\(${f[2]}\\) triangles: \\(C_0 \\cong \\Z^{${f[0]}}\\), \\(C_1 \\cong \\Z^{${f[1]}}\\), \\(C_2 \\cong \\Z^{${f[2]}}\\).`,
+				label: chainsLabel(),
+				title: chainsTitle(),
+				body: t(
+					`The square with opposite sides glued (labels on the rim repeat because those points are the same). \\(${f[0]}\\) vertices, \\(${f[1]}\\) edges, \\(${f[2]}\\) triangles: \\(C_0 \\cong \\Z^{${f[0]}}\\), \\(C_1 \\cong \\Z^{${f[1]}}\\), \\(C_2 \\cong \\Z^{${f[2]}}\\).`,
+					`مربعی که ضلع‌های روبه‌رویش به هم چسبیده‌اند (برچسب‌های لبه تکرار می‌شوند، چون آن نقطه‌ها یکی‌اند). \\(${f[0]}\\) رأس، \\(${f[1]}\\) یال و \\(${f[2]}\\) مثلث دارد: \\(C_0 \\cong \\Z^{${f[0]}}\\) و \\(C_1 \\cong \\Z^{${f[1]}}\\) و \\(C_2 \\cong \\Z^{${f[2]}}\\).`
+				),
+				matrix: { k: 1 },
 				showOrientation: true
 			},
 			{
-				label: '∂₁',
-				title: 'Dimension 0',
-				body: `\\(\\partial_1\\) is \\(${f[0]}\\times${f[1]}\\) of rank \\(${r[1]}\\). So \\(b_0 = ${f[0]} - ${r[1]} = ${f[0] - r[1]}\\), and \\(Z_1\\) has rank \\(${f[1]} - ${r[1]} = ${f[1] - r[1]}\\). Already by hand this is tedious; a computer does it instantly.`,
+				label: symbol('∂₁'),
+				title: t('Dimension 0', 'بُعد صفر'),
+				body: t(
+					`\\(\\partial_1\\) is \\(${f[0]}\\times${f[1]}\\) of rank \\(${r[1]}\\). So \\(b_0 = ${f[0]} - ${r[1]} = ${f[0] - r[1]}\\), and \\(Z_1\\) has rank \\(${f[1]} - ${r[1]} = ${f[1] - r[1]}\\). Already by hand this is tedious; a computer does it instantly.`,
+					`\\(\\partial_1\\) ماتریسی \\(${f[0]}\\times${f[1]}\\) با رتبهٔ \\(${r[1]}\\) است. پس \\(b_0 = ${f[0]} - ${r[1]} = ${f[0] - r[1]}\\) و رتبهٔ \\(Z_1\\) برابر \\(${f[1]} - ${r[1]} = ${f[1] - r[1]}\\) است. همین‌جا هم حساب با دست کسالت‌بار شده است؛ رایانه در یک چشم به هم زدن حسابش می‌کند.`
+				),
 				matrix: { k: 1 }
 			},
 			{
-				label: '∂₂',
-				title: 'The boundaries',
-				body: `\\(\\partial_2\\) is \\(${f[1]}\\times${f[2]}\\) of rank \\(${r[2]}\\). So \\(B_1\\) has rank \\(${r[2]}\\), two short of \\(Z_1\\), and \\(Z_2\\) has rank \\(${f[2]} - ${r[2]} = ${f[2] - r[2]}\\).`,
+				label: symbol('∂₂'),
+				title: t('The boundaries', 'مرزها'),
+				body: t(
+					`\\(\\partial_2\\) is \\(${f[1]}\\times${f[2]}\\) of rank \\(${r[2]}\\). So \\(B_1\\) has rank \\(${r[2]}\\), two short of \\(Z_1\\), and \\(Z_2\\) has rank \\(${f[2]} - ${r[2]} = ${f[2] - r[2]}\\).`,
+					`\\(\\partial_2\\) ماتریسی \\(${f[1]}\\times${f[2]}\\) با رتبهٔ \\(${r[2]}\\) است. پس رتبهٔ \\(B_1\\) برابر \\(${r[2]}\\) است، دو تا کمتر از \\(Z_1\\)، و رتبهٔ \\(Z_2\\) برابر \\(${f[2]} - ${r[2]} = ${f[2] - r[2]}\\).`
+				),
 				matrix: { k: 2 }
 			},
 			{
-				label: 'H₁',
-				title: 'Two independent holes',
-				body: `\\(H_1 = Z_1/B_1\\) has rank \\(${f[1] - r[1]} - ${r[2]} = ${f[1] - r[1] - r[2]}\\). Generators: \\(a = ${chainTeX(K, 1, a)}\\) (the bottom row, gold) and \\(b = ${chainTeX(K, 1, b)}\\) (the left column, rose). So \\(H_1 \\cong \\Z^2 = \\Z[a] \\oplus \\Z[b]\\).`,
+				label: symbol('H₁'),
+				title: t('Two independent holes', 'دو حفرهٔ مستقل'),
+				body: t(
+					`\\(H_1 = Z_1/B_1\\) has rank \\(${f[1] - r[1]} - ${r[2]} = ${f[1] - r[1] - r[2]}\\). Generators: \\(a = ${chainTeX(K, 1, a)}\\) (the bottom row, gold) and \\(b = ${chainTeX(K, 1, b)}\\) (the left column, rose). So \\(H_1 \\cong \\Z^2 = \\Z[a] \\oplus \\Z[b]\\).`,
+					`رتبهٔ \\(H_1 = Z_1/B_1\\) برابر \\(${f[1] - r[1]} - ${r[2]} = ${f[1] - r[1] - r[2]}\\) است. مولدها: \\(a = ${chainTeX(K, 1, a)}\\) (سطر پایین، طلایی) و \\(b = ${chainTeX(K, 1, b)}\\) (ستون چپ، صورتی). پس \\(H_1 \\cong \\Z^2 = \\Z[a] \\oplus \\Z[b]\\).`
+				),
+				matrix: { k: 2 },
 				chains: [
 					{ chain: a, color: 'var(--gold-bright)' },
 					{ chain: b, color: 'var(--rose)' }
 				]
 			},
 			{
-				label: 'H₂',
-				title: 'The whole surface is a 2-cycle',
-				body: `Orient all ${f[2]} triangles counterclockwise in the picture. Interior edges cancel in pairs, and so do the glued edges on the rim (they are traversed in opposite directions). So \\(T = \\sum \\pm t\\) is a 2-cycle, and \\(H_2 = Z_2 \\cong \\Z\\), generated by \\([T]\\).`,
+				label: symbol('H₂'),
+				title: t('The whole surface is a 2-cycle', 'تمامِ رویه یک ۲-دور است'),
+				body: t(
+					`Orient all \\(${f[2]}\\) triangles counterclockwise in the picture. Interior edges cancel in pairs, and so do the glued edges on the rim (they are traversed in opposite directions). So \\(T = \\sum \\pm t\\) is a 2-cycle, and \\(H_2 = Z_2 \\cong \\Z\\), generated by \\([T]\\).`,
+					`هر \\(${f[2]}\\) مثلث را در تصویر پادساعتگرد جهت بدهید. یال‌های درونی دوبه‌دو خط می‌خورند، و یال‌های چسبیدهٔ لبه هم همین‌طور (چون در دو جهتِ مخالف پیموده می‌شوند). پس \\(T = \\sum \\pm t\\) یک ۲-دور است و \\(H_2 = Z_2 \\cong \\Z\\) که مولدش \\([T]\\) است.`
+				),
+				matrix: { k: 2 },
 				triOrient: eps,
 				triFill: { tris: K.simplices[2].map((_, i) => i), color: 'var(--violet)' }
 			},
 			{
-				label: 'Result',
-				title: 'The answer',
-				body: `\\(H_0 \\cong \\Z\\), \\(H_1 \\cong \\Z^2\\), \\(H_2 \\cong \\Z\\). Betti numbers \\(1, 2, 1\\): one piece, two independent loops, one enclosed cavity.`,
+				label: resultLabel(),
+				title: resultTitle(),
+				body: t(
+					`\\(H_0 \\cong \\Z\\), \\(H_1 \\cong \\Z^2\\), \\(H_2 \\cong \\Z\\). Betti numbers \\(1, 2, 1\\): one piece, two independent loops, one enclosed cavity.`,
+					`\\(H_0 \\cong \\Z\\) و \\(H_1 \\cong \\Z^2\\) و \\(H_2 \\cong \\Z\\). عددهای بتی \\(1, 2, 1\\) هستند: یک تکه، دو طوقهٔ مستقل، و یک کاواکِ محصور.`
+				),
+				matrix: { k: 2 },
 				chains: [
 					{ chain: a, color: 'var(--gold-bright)' },
 					{ chain: b, color: 'var(--rose)' }

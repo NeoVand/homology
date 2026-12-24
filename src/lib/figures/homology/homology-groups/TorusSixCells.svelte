@@ -12,15 +12,17 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
+	import { isFa, num, t } from '$lib/i18n';
 
 	type P = [number, number];
 
 	let step = $state(0);
 	let lit = $state<'L' | 'U'>('L');
 	/** step 4: how far the diagonal c has been pushed across L (0 = c, 1 = a then b) */
-	let t = $state(0);
+	let pushed = $state(0);
 
-	const labels = ['Six cells', '∂₁ = 0', 'One rim, twice', 'H₁ ≅ ℤ²', 'H₂ ≅ ℤ'];
+	const symbol = (s: string) => t(s, `\u2066${s}\u2069`);
+	const labels = $derived([t('Six cells', 'شش سلول'), symbol('∂₁ = 0'), t('One rim, twice', 'یک لبه، دو بار'), symbol('H₁ ≅ ℤ²'), symbol('H₂ ≅ ℤ')]);
 
 	// the square, in SVG units (y grows downward)
 	const x0 = 70;
@@ -79,12 +81,12 @@
 	const rimTeX = { L: '\\partial L = a + b - c', U: '\\partial U = b + a - c = a + b - c' };
 
 	// step 4: the loop c, pushed across L; its middle slides from the centre to the corner BR
-	const M = $derived(lerp(mid, BR, t));
+	const M = $derived(lerp(mid, BR, pushed));
 	function dragPush([x, y]: P) {
 		// project onto the segment mid → BR
 		const dx = BR[0] - mid[0];
 		const dy = BR[1] - mid[1];
-		t = Math.max(0, Math.min(1, ((x - mid[0]) * dx + (y - mid[1]) * dy) / (dx * dx + dy * dy)));
+		pushed = Math.max(0, Math.min(1, ((x - mid[0]) * dx + (y - mid[1]) * dy) / (dx * dx + dy * dy)));
 	}
 
 	const d1 = [[0, 0, 0]];
@@ -101,9 +103,127 @@
 	];
 </script>
 
+{#snippet matrix1()}
+	<MatrixView M={d1} rowLabels={['v']} colLabels={['a', 'b', 'c']} caption={'\\partial_1 ='} />
+{/snippet}
+{#snippet matrix2()}
+	<MatrixView M={d2} rowLabels={['a', 'b', 'c']} colLabels={['L', 'U']} caption={'\\partial_2 ='} highlightCols={[lit === 'L' ? 0 : 1]} />
+	<p class="eq"><TeX tex={rimTeX[lit]} /></p>
+{/snippet}
+<!-- one unbreakable piece per group, so a narrow plate wraps between them -->
+{#snippet groups()}
+	<p class="eq">
+		<span class="nw">\(C_0 = \Z\langle v\rangle,\)</span>
+		<span class="nw">\(C_1 = \Z\langle a, b, c\rangle,\)</span>
+		<span class="nw">\(C_2 = \Z\langle L, U\rangle.\)</span>
+	</p>
+{/snippet}
+
+{#snippet english(i: number)}
+	{#if i === 0}
+		<p>
+			Cut the square along its diagonal \(c\) and glue opposite sides. What is left is six cells: one vertex \(v\) (all four corners are glued
+			into one point), three edges \(a, b, c\) and two triangles \(L\) and \(U\).
+		</p>
+		{@render groups()}
+		<p>As a check, \(\chi = 1 - 3 + 2 = 0\), the same as the 3×3 grid’s \(9 - 27 + 18\).</p>
+	{:else if i === 1}
+		<p>
+			Every edge starts and ends at the one vertex, so \(\partial a = v - v = 0\), and the same for \(b\) and \(c\). The whole of \(\partial_1\) is
+			zero:
+		</p>
+		{@render matrix1()}
+		<p>
+			So every 1-chain is a cycle, \(Z_1 = C_1 \cong \Z^3\), and in degree 0 only \(0\) is a boundary: \(H_0 = C_0 \cong \Z\).
+		</p>
+	{:else if i === 2}
+		<p>
+			Tap a triangle to walk its rim. \(L\): along \(a\), up \(b\), back down the diagonal. \(U\): up \(b\), along \(a\), back down the
+			diagonal. The same rim, twice:
+		</p>
+		{@render matrix2()}
+		<p>So the boundaries are the multiples of one chain: \(B_1 = \Z\,(a + b - c)\).</p>
+	{:else if i === 3}
+		<p>
+			\(H_1 = \Z^3 / \Z(a + b - c)\). In the quotient \(c = a + b\): drag the diagonal across \(L\) and it becomes \(a\) followed by \(b\). So every
+			class is \(x[a] + y[b]\), and the map \((x, y, z) \mapsto (x + z,\, y + z)\), which is onto with kernel exactly \(\Z(1, 1, -1)\), shows that
+			all of these are different:
+		</p>
+		<p class="eq">\(H_1 \cong \Z^2\), with basis \([a]\), \([b]\).</p>
+		<p class="read" class:done={pushed >= 0.999}>
+			{#if pushed >= 0.999}
+				<TeX tex={'c - (a + b) = -\\partial L'} />, so <TeX tex={'[c] = [a] + [b]'} />
+			{:else}
+				Drag the violet bead, or press play.
+			{/if}
+		</p>
+	{:else}
+		<p>
+			\(\partial(pL + qU) = (p + q)(a + b - c)\) is zero exactly when \(q = -p\). So the 2-cycles are the multiples of \(L - U\), and with no
+			3-cells there is nothing to divide by:
+		</p>
+		<p class="eq">\(H_2 = \Z\,(L - U) \cong \Z.\)</p>
+		<p>
+			In \(L - U\) both triangles turn the same way. The diagonal is walked once in each direction and cancels; \(a\) runs forwards along the
+			bottom and backwards along the top, the very same edge, and cancels; so does \(b\). Nothing is left over: the whole torus, with no rim.
+		</p>
+	{/if}
+{/snippet}
+
+{#snippet persian(i: number)}
+	{#if i === 0}
+		<p>
+			مربع را در امتداد قطرش، \(c\)، ببُرید و ضلع‌های روبه‌رو را به هم بچسبانید. آنچه می‌ماند شش سلول است: یک رأس \(v\) (هر چهار گوشه به هم
+			چسبیده و یک نقطه شده‌اند)، سه یالِ \(a\) و \(b\) و \(c\)، و دو مثلثِ \(L\) و \(U\).
+		</p>
+		{@render groups()}
+		<p>برای وارسی: \(\chi = 1 - 3 + 2 = 0\)، برابر با همان \(9 - 27 + 18\) که از شبکهٔ ۳×۳ به دست می‌آید.</p>
+	{:else if i === 1}
+		<p>
+			هر یال از همین یک رأس شروع می‌شود و به همین یک رأس می‌رسد؛ پس \(\partial a = v - v = 0\)، و برای \(b\) و \(c\) هم همین‌طور. تمامِ
+			\(\partial_1\) صفر است:
+		</p>
+		{@render matrix1()}
+		<p>
+			پس هر ۱-زنجیر دور است، \(Z_1 = C_1 \cong \Z^3\)، و در درجهٔ صفر فقط خودِ \(0\) مرز است: \(H_0 = C_0 \cong \Z\).
+		</p>
+	{:else if i === 2}
+		<p>
+			روی یک مثلث بزنید تا لبه‌اش پیموده شود. \(L\): روی \(a\)، بعد روی \(b\) رو به بالا، و از روی قطر به پایین. \(U\): روی \(b\) رو به بالا،
+			بعد روی \(a\)، و از روی قطر به پایین. یک لبه، دو بار:
+		</p>
+		{@render matrix2()}
+		<p>پس مرزها همان مضرب‌های یک زنجیرند: \(B_1 = \Z\,(a + b - c)\).</p>
+	{:else if i === 3}
+		<p>
+			\(H_1 = \Z^3 / \Z(a + b - c)\). در این خارج‌قسمت \(c = a + b\) است: قطر را از روی \(L\) بکشید تا به \(a\) و سپس \(b\) تبدیل شود. پس هر
+			رده به شکلِ \(x[a] + y[b]\) است، و نگاشتِ \((x, y, z) \mapsto (x + z,\, y + z)\)، که پوشاست و هسته‌اش درست \(\Z(1, 1, -1)\) است، نشان
+			می‌دهد که این رده‌ها همه با هم فرق دارند:
+		</p>
+		<p class="eq">\(H_1 \cong \Z^2\) با پایهٔ \([a]\) و \([b]\).</p>
+		<p class="read" class:done={pushed >= 0.999}>
+			{#if pushed >= 0.999}
+				<TeX tex={'c - (a + b) = -\\partial L'} />، پس <TeX tex={'[c] = [a] + [b]'} />
+			{:else}
+				مهرهٔ بنفش را بکشید، یا دکمهٔ پخش را بزنید.
+			{/if}
+		</p>
+	{:else}
+		<p>
+			\(\partial(pL + qU) = (p + q)(a + b - c)\) درست وقتی صفر است که \(q = -p\) باشد. پس ۲-دورها مضرب‌های \(L - U\) هستند، و چون ۳-سلولی
+			نداریم، چیزی هم نیست که خارج‌قسمت را بر آن بگیریم:
+		</p>
+		<p class="eq">\(H_2 = \Z\,(L - U) \cong \Z.\)</p>
+		<p>
+			در \(L - U\) هر دو مثلث در یک جهت می‌چرخند. قطر یک بار در هر جهت پیموده می‌شود و خط می‌خورد؛ \(a\) در پایینِ مربع رو به جلو و در بالای آن
+			رو به عقب پیموده می‌شود، که هر دو یک یال‌اند، و خط می‌خورد؛ \(b\) هم همین‌طور. هیچ چیز باقی نمی‌ماند: تمامِ چنبره، بی هیچ لبه‌ای.
+		</p>
+	{/if}
+{/snippet}
+
 <div class="six">
 	<div class="pic">
-		<Svg viewBox="0 0 360 296" maxHeight={330} label="The torus as a square with opposite sides glued, cut by its diagonal c into a lower triangle L and an upper triangle U. All four corners are the single vertex v.">
+		<Svg viewBox="0 0 360 296" maxHeight={330} label={t('The torus as a square with opposite sides glued, cut by its diagonal c into a lower triangle L and an upper triangle U. All four corners are the single vertex v.', 'چنبره به شکل مربعی که ضلع‌های روبه‌رویش به هم چسبیده‌اند و قطرش، c، آن را به مثلث پایینیِ L و مثلث بالاییِ U می‌بُرد. هر چهار گوشه یک رأس‌اند: v.')}>
 			<GluingSquare preset="torus" x={x0} y={y0} size={S} fill={false} />
 			<!-- the two triangles -->
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -114,7 +234,7 @@
 				class:clickable={step === 2}
 				role={step === 2 ? 'button' : undefined}
 				tabindex={step === 2 ? 0 : undefined}
-				aria-label={step === 2 ? 'Light the rim of L' : undefined}
+				aria-label={step === 2 ? t('Light the rim of L', 'لبهٔ L را روشن کن') : undefined}
 				onclick={() => step === 2 && (lit = 'L')}
 				onkeydown={(e) => step === 2 && (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), (lit = 'L'))}
 			/>
@@ -126,13 +246,13 @@
 				class:clickable={step === 2}
 				role={step === 2 ? 'button' : undefined}
 				tabindex={step === 2 ? 0 : undefined}
-				aria-label={step === 2 ? 'Light the rim of U' : undefined}
+				aria-label={step === 2 ? t('Light the rim of U', 'لبهٔ U را روشن کن') : undefined}
 				onclick={() => step === 2 && (lit = 'U')}
 				onkeydown={(e) => step === 2 && (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), (lit = 'U'))}
 			/>
 
 			<!-- step 4: the region of L swept so far -->
-			{#if step === 3 && t > 0}
+			{#if step === 3 && pushed > 0}
 				<polygon points={pts(BL, M, TR)} class="swept" />
 			{/if}
 
@@ -145,7 +265,8 @@
 			{:else}
 				<path d={chev(BL, TR)} class="chev" style="stroke:var(--violet)" />
 			{/if}
-			<SvgTeX x={mid[0] + 16} y={mid[1] + 12} tex="c" size={18} color="var(--violet)" w={30} h={26} />
+			<!-- the label stands on the side that the lit rim leaves free -->
+			<SvgTeX x={mid[0] + (step === 2 && lit === 'L' ? -14 : 16)} y={mid[1] + (step === 2 && lit === 'L' ? -14 : 12)} tex="c" size={18} color="var(--violet)" w={30} h={26} />
 
 			<!-- triangle names -->
 			{#if step !== 3}
@@ -184,10 +305,12 @@
 					y={M[1]}
 					r={8}
 					color="var(--violet)"
-					label="Push the loop c across the triangle L"
-					valuetext={t >= 0.999 ? 'c has become a followed by b' : `pushed ${Math.round(t * 100)} percent of the way`}
+					label={t('Push the loop c across the triangle L', 'طوقهٔ c را از روی مثلث L رد کنید')}
+					valuetext={pushed >= 0.999
+						? t('c has become a followed by b', 'c به a و سپس b تبدیل شده است')
+						: t(`pushed ${Math.round(pushed * 100)} percent of the way`, `${num(Math.round(pushed * 100))} درصد راه پیموده شده است`)}
 					ondrag={dragPush}
-					onkey={(dx, dy) => (t = Math.max(0, Math.min(1, t + (dx + dy) / 60)))}
+					onkey={(dx, dy) => (pushed = Math.max(0, Math.min(1, pushed + (dx + dy) / 60)))}
 				/>
 			{/if}
 
@@ -207,80 +330,39 @@
 		</div>
 	</div>
 
-	<div class="text">
-		<div class="kicker ui">Step {step + 1} of {labels.length} · {labels[step]}</div>
-		{#if step === 0}
-			<p>
-				Cut the square along its diagonal \(c\) and glue opposite sides. What is left is six cells: one vertex \(v\) (all four corners are glued
-				into one point), three edges \(a, b, c\) and two triangles \(L\) and \(U\).
-			</p>
-			<!-- one unbreakable piece per group, so a narrow plate wraps between them -->
-			<p class="eq">
-				<span class="nw">\(C_0 = \Z\langle v\rangle,\)</span>
-				<span class="nw">\(C_1 = \Z\langle a, b, c\rangle,\)</span>
-				<span class="nw">\(C_2 = \Z\langle L, U\rangle.\)</span>
-			</p>
-			<p>As a check, \(\chi = 1 - 3 + 2 = 0\), the same as the 3×3 grid’s \(9 - 27 + 18\).</p>
-		{:else if step === 1}
-			<p>
-				Every edge starts and ends at the one vertex, so \(\partial a = v - v = 0\), and the same for \(b\) and \(c\). The whole of \(\partial_1\) is
-				zero:
-			</p>
-			<MatrixView M={d1} rowLabels={['v']} colLabels={['a', 'b', 'c']} caption={'\\partial_1 ='} />
-			<p>
-				So every 1-chain is a cycle, \(Z_1 = C_1 \cong \Z^3\), and nothing in degree 0 is a boundary: \(H_0 = C_0 \cong \Z\).
-			</p>
-		{:else if step === 2}
-			<p>
-				Tap a triangle to walk its rim. \(L\): along \(a\), up \(b\), back down the diagonal. \(U\): up \(b\), along \(a\), back down the
-				diagonal. The same rim, twice:
-			</p>
-			<MatrixView M={d2} rowLabels={['a', 'b', 'c']} colLabels={['L', 'U']} caption={'\\partial_2 ='} highlightCols={[lit === 'L' ? 0 : 1]} />
-			<p class="eq"><TeX tex={rimTeX[lit]} /></p>
-			<p>So the boundaries are the multiples of one chain: \(B_1 = \Z\,(a + b - c)\).</p>
-		{:else if step === 3}
-			<p>
-				\(H_1 = \Z^3 / \Z(a + b - c)\). In the quotient \(c = a + b\): drag the diagonal across \(L\) and it becomes \(a\) followed by \(b\). So every
-				class is \(x[a] + y[b]\), and the map \((x, y, z) \mapsto (x + z,\, y + z)\), which is onto with kernel exactly \(\Z(1, 1, -1)\), shows that
-				all of these are different:
-			</p>
-			<p class="eq">\(H_1 \cong \Z^2, \text{ with basis } [a], [b].\)</p>
-			<p class="read" class:done={t >= 0.999}>
-				{#if t >= 0.999}
-					<TeX tex={'c - (a + b) = -\\partial L, \\text{ so } [c] = [a] + [b]'} />
-				{:else}
-					Drag the violet bead, or press play.
-				{/if}
-			</p>
-		{:else}
-			<p>
-				\(\partial(pL + qU) = (p + q)(a + b - c)\) is zero exactly when \(q = -p\). So the 2-cycles are the multiples of \(L - U\), and with no
-				3-cells there is nothing to divide by:
-			</p>
-			<p class="eq">\(H_2 = \Z\,(L - U) \cong \Z.\)</p>
-			<p>
-				In \(L - U\) both triangles turn the same way. The diagonal is crossed once in each direction and cancels; \(a\) runs forwards along the
-				bottom and backwards along the top, the very same edge, and cancels; so does \(b\). Nothing is left over: the whole torus, with no edge.
-			</p>
-		{/if}
+	<!-- all five texts lie on one another and one shows, so that playing the steps never moves the page -->
+	<div class="stack">
+		{#each labels as label, i (i)}
+			<div class="text" class:off={i !== step} aria-hidden={i !== step}>
+				<div class="kicker ui">{t(`Step ${i + 1} of ${labels.length}`, `گام ${num(i + 1)} از ${num(labels.length)}`)} · {label}</div>
+				{#if isFa()}{@render persian(i)}{:else}{@render english(i)}{/if}
+			</div>
+		{/each}
 	</div>
 </div>
 <Controls align="between">
 	<StepControls bind:step count={labels.length} {labels} interval={4200} />
-	{#if step === 2}
-		<Segmented
-			bind:value={lit}
-			options={[
-				{ value: 'L', label: 'rim of L' },
-				{ value: 'U', label: 'rim of U' }
-			]}
-			label="Which triangle's rim"
-		/>
-	{:else if step === 3}
-		<div class="tl">
-			<Timeline bind:value={t} from="c" to="a then b" label="Pushing the loop c across the triangle L" duration={2.6} />
-		</div>
-	{/if}
+	<!-- the place of the second control is kept in every step -->
+	<div class="tl">
+		{#if step === 2}
+			<Segmented
+				bind:value={lit}
+				options={[
+					{ value: 'L', label: t('rim of L', 'لبهٔ L') },
+					{ value: 'U', label: t('rim of U', 'لبهٔ U') }
+				]}
+				label={t('Which triangle’s rim', 'لبهٔ کدام مثلث')}
+			/>
+		{:else if step === 3}
+			<Timeline
+				bind:value={pushed}
+				from="c"
+				to={t('a then b', 'a و سپس b')}
+				label={t('Pushing the loop c across the triangle L', 'رد کردنِ طوقهٔ c از روی مثلث L')}
+				duration={2.6}
+			/>
+		{/if}
+	</div>
 </Controls>
 
 <style>
@@ -321,12 +403,16 @@
 	.text {
 		font-size: 0.95rem;
 		line-height: 1.6;
-		min-height: 15.5rem;
+		grid-area: 1 / 1;
+		min-width: 0;
 	}
-	@container figure (max-width: 46rem) {
-		.text {
-			min-height: 0;
-		}
+	.stack {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+	}
+	.off {
+		visibility: hidden;
 	}
 	.text p {
 		margin: 0 0 0.6em;
@@ -355,6 +441,10 @@
 	.tl {
 		flex: 1 1 15rem;
 		min-width: 0;
+		min-height: 2.6rem;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
 	}
 	.tri {
 		fill: rgba(116, 169, 255, 0.07);
