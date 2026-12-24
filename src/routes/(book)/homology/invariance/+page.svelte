@@ -53,7 +53,7 @@
 
 <Ahead>
 	<p>
-		Maps are where homology starts paying its way. The induced homomorphisms \(f_*\) built here make homology into what mathematicians call a <em>functor</em> — a faithful translation of shapes and maps into groups and homomorphisms — and that idea runs through the rest of the book. Homotopy invariance (Section 4) is what makes homology an honest invariant of spaces. The exact sequences of <Ref to="homology/exact-sequences" /> are built entirely out of induced maps. In Part IV the arrows reverse: cohomology is pulled back, \(f^*\), instead of pushed forward. And <Ref to="big-picture/categories" /> gives “functor” its formal definition.
+		Maps are where homology starts paying its way. The induced homomorphisms \(f_*\) built here make homology into what mathematicians call a <em>functor</em> — a consistent translation of shapes and maps into groups and homomorphisms — and that idea runs through the rest of the book. Homotopy invariance (Section 4) is what makes homology an honest invariant of spaces. The exact sequences of <Ref to="homology/exact-sequences" /> are built entirely out of induced maps. In Part IV the arrows reverse: cohomology is pulled back, \(f^*\), instead of pushed forward. And <Ref to="big-picture/categories" /> gives “functor” its formal definition.
 	</p>
 </Ahead>
 
@@ -228,7 +228,7 @@
 
 <Warning>
 	<p>
-		The induced map remembers a lot, but not everything. Different maps can induce the same homomorphism: “there and back” and the constant map both induce \(0\) on \(H_1\). And \(f_*\) can be an isomorphism without \(f\) being anything like a homeomorphism: the inclusion of a circle into an annulus induces isomorphisms on all homology groups.
+		The induced map remembers a lot, but not everything. Different maps can induce the same homomorphism: “there and back” and the constant map both induce \(0\) on \(H_1\). And \(f_*\) can be an isomorphism without \(f\) being anything like a homeomorphism: the inclusion of the core circle into an annulus induces isomorphisms on all homology groups.
 	</p>
 </Warning>
 
@@ -503,7 +503,7 @@
 <Figure num="3.5.8" title="A map of the room, on the floor of the room" hint="Drag the map · turn it · play to go closer">
 	<MapOnFloor />
 	{#snippet caption()}
-		The paper map shows the room it lies in, itself included. Wherever you drop it, one point of the map lies exactly on the place it shows (the ring). For a flat map, smaller than the room, there is just one such point, and going from copy to copy finds it: this is the special case known as the <em>contraction principle</em>. Brouwer’s theorem goes further. It also covers maps that are crumpled, folded or stretched, where nothing need close in on anything; it still promises a point, but gives no way to find it.
+		The paper map shows the room it lies in, itself included. Wherever you drop it, one point of the map lies exactly on the place it shows (the ring). For a flat map, smaller than the room, there is just one such point, and going from copy to copy finds it: this is the <em>contraction principle</em> at work. Brouwer’s theorem goes further. It also covers maps that are crumpled, folded or stretched, where nothing need close in on anything; it still promises a point, but gives no way to find it.
 	{/snippet}
 </Figure>
 
@@ -808,7 +808,7 @@
 
 <KeyIdea title="Shrink versus fill">
 	<p>
-		A loop can be <strong>shrunk</strong> to a point exactly when it can be filled by a <strong>disk</strong>: a map of a whole triangle into the space whose edge is the loop. It is <strong>zero in \(H_1\)</strong> exactly when it can be filled by <strong>some surface</strong>: a compact, orientable surface, perhaps with handles, whose only edge is the loop. (A loop that is a product of \(g\) commutators needs \(g\) handles.) Homotopy asks for a disk; homology accepts any surface.
+		A loop can be <strong>shrunk</strong> to a point exactly when it can be filled by a <strong>disk</strong>: a map of a whole triangle into the space whose edge is the loop. It is <strong>zero in \(H_1\)</strong> exactly when it can be filled by <strong>some surface</strong>: a compact, orientable surface, perhaps with handles, whose only edge is the loop. (A loop that is a product of \(g\) commutators can be filled by a surface with \(g\) handles.) Homotopy asks for a disk; homology accepts any surface.
 	</p>
 </KeyIdea>
 
