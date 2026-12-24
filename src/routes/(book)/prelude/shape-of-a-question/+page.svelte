@@ -396,7 +396,7 @@
 	and his son Roger, then a young mathematician, published in 1958 <Cite k="penrose1958" />, and that M. C. Escher
 	made famous two years later in his lithograph <em>Ascending and Descending</em>, where monks climb for ever around
 	a square stairway. Every small part of the picture is a perfectly good staircase. The impossibility lives only in
-	the whole loop. It is, quite literally, a nonzero cohomology class, and in 1992 Roger Penrose wrote a paper
+	the whole loop. It is, quite literally, a nonzero cohomology class, and in 1991 Roger Penrose published a paper
 	analysing impossible figures in exactly these terms <Cite k="penrose1992" />.
 </p>
 
