@@ -221,7 +221,23 @@ Königsberg bridges, letters of the alphabet, the coffee cup and doughnut.
 
 **Rolling up the square.** Everywhere in the book the horizontal side a (gold) of the
 glued square runs round the *tube* of the torus and the vertical side b (teal, in some
-figures rose) round the *hole*, as chapter 2.2 introduces it.
+figures rose) round the *hole*, as chapter 2.2 introduces it. On the round torus this is
+the map `(x, y) ↦ torus(u = y, v = x)`, which keeps the orientation: counterclockwise in the
+square is counterclockwise seen from outside (`torusMap` in
+`src/lib/figures/homology/homology-groups/surface3d.ts`, `orientedTorus` in
+`src/lib/figures/cohomology/cup-product/bands3d.ts`; use one of these). A class of degree 1
+is drawn as a *fence*, the curve whose crossings it counts. The fence of α (gold, α(a) = 1)
+is parallel to b: it runs round the hole and counts trips round the tube. The fence of β
+(teal, β(b) = 1) runs round the tube and counts trips round the hole.
+
+**Two editions.** The book exists in English (`/…`) and in Persian (`/fa/…`). Each chapter has
+one page per language with the same skeleton, and the two share their figures, whose words go
+through `t(english, persian)` from `$lib/i18n`. A change to one page is a change to both:
+`src/lib/content/parity.test.ts` compares headings, figures, theorems, exercises, citations and
+formulas. In Persian the page runs from right to left, and panels that stand side by side in
+HTML change places (on a phone they stand one above the other), so neither edition may say
+“on the left” or “on the right” about a panel: name it by what it shows. `docs/PERSIAN.md`
+has the voice, the typography and the word list.
 
 ## 6. Colour semantics (prose *and* figures)
 
