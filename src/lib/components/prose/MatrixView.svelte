@@ -39,7 +39,7 @@
 	const hc = $derived(new Set(highlightCols));
 </script>
 
-<div class="mv ui">
+<div class="mv ui" style="--rows:{M.length}">
 	{#if caption}
 		<div class="cap">{@html renderTeX(caption)}</div>
 	{/if}
@@ -148,32 +148,36 @@
 	.mv.mv td.zero {
 		color: var(--ink-ghost);
 	}
+	/* parentheses, like those of a matrix in the text: each is one tall box hung in a corner cell of the
+	   first row (the rows are equally high), whose single border thins out along its rounded corners */
+	.mv.mv td.first,
+	.mv.mv td.last {
+		position: relative;
+	}
 	.mv.mv td.first {
-		border-left: 1.5px solid var(--ink-dim);
+		padding-left: 0.65rem;
 	}
 	.mv.mv td.last {
-		border-right: 1.5px solid var(--ink-dim);
+		padding-right: 0.65rem;
 	}
-	/* the bracket bends in at the top and bottom, like the parentheses of a matrix in the text:
-	   a rounded corner whose other side is transparent fades the line out along the curve
-	   (the whole first and last rows get the transparent edge, so their entries stay level) */
-	.mv.mv tbody tr:first-child td {
-		border-top: 1.5px solid transparent;
+	.mv.mv tbody tr:first-child td.first::before,
+	.mv.mv tbody tr:first-child td.last::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		width: 9px;
+		height: calc(var(--rows) * 100%);
+		pointer-events: none;
 	}
-	.mv.mv tbody tr:last-child td {
-		border-bottom: 1.5px solid transparent;
+	.mv.mv tbody tr:first-child td.first::before {
+		left: 0;
+		border-left: 1.7px solid var(--ink-dim);
+		border-radius: 9px 0 0 9px / min(1.5rem, 50%) 0 0 min(1.5rem, 50%);
 	}
-	.mv.mv tbody tr:first-child td.first {
-		border-top-left-radius: 9px;
-	}
-	.mv.mv tbody tr:first-child td.last {
-		border-top-right-radius: 9px;
-	}
-	.mv.mv tbody tr:last-child td.first {
-		border-bottom-left-radius: 9px;
-	}
-	.mv.mv tbody tr:last-child td.last {
-		border-bottom-right-radius: 9px;
+	.mv.mv tbody tr:first-child td.last::after {
+		right: 0;
+		border-right: 1.7px solid var(--ink-dim);
+		border-radius: 0 9px 9px 0 / 0 min(1.5rem, 50%) min(1.5rem, 50%) 0;
 	}
 	.mv.mv td.rowhl,
 	.mv.mv td.colhl {

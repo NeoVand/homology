@@ -390,8 +390,9 @@
 		}
 
 		const io = new IntersectionObserver(
-			([e]) => {
-				visible = e.isIntersecting;
+			(entries) => {
+				// several can queue up while the page is busy: the last one is the present state
+				visible = entries[entries.length - 1].isIntersecting;
 				if (visible && !live) create();
 				if (live) {
 					live.visible = visible;
@@ -475,11 +476,14 @@
 	.host.orbit :global(canvas:active) {
 		cursor: grabbing;
 	}
+	/* a label finds its direction from its own text: "−1" keeps its sign on the left, Persian words run from the right */
 	.labels {
 		pointer-events: none;
 		overflow: hidden;
+		direction: ltr;
 	}
 	.labels :global(.lbl3d) {
+		unicode-bidi: plaintext;
 		position: absolute;
 		left: 0;
 		top: 0;
