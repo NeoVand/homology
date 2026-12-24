@@ -56,7 +56,37 @@
 	function toggleArrow(x: number, y: number) {
 		arrows = has(x, y) ? arrows.filter(([a, b]) => !(a === x && b === y)) : [...arrows, [x, y]];
 	}
+	// ── drawing an arrow by dragging from a dot of X to a dot of Y ──
+	let svgEl = $state<SVGSVGElement>();
+	let from: { i: number; x: number; y: number } | null = null;
+	let tip = $state<[number, number] | null>(null); // the loose end of the arrow being drawn
+	let dragged = false; // the click that ends a drag is not a tap
+	function toSvg(e: PointerEvent): [number, number] {
+		const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(svgEl!.getScreenCTM()!.inverse());
+		return [q.x, q.y];
+	}
+	const nearY = (p: [number, number]) => Array.from({ length: n }, (_, j) => j).find((j) => Math.hypot(p[0] - RX, p[1] - yY(j)) < 26);
+	function dragStart(e: PointerEvent, i: number) {
+		dragged = false;
+		if (mode === 'draw') from = { i, x: e.clientX, y: e.clientY };
+	}
+	function dragMove(e: PointerEvent) {
+		if (!from || (!tip && Math.hypot(e.clientX - from.x, e.clientY - from.y) < 8)) return;
+		pending = from.i;
+		tip = toSvg(e);
+	}
+	function dragEnd(e: PointerEvent) {
+		if (from && tip) {
+			const j = nearY(toSvg(e));
+			if (j !== undefined) toggleArrow(from.i, j);
+			pending = null;
+			dragged = true;
+		}
+		from = tip = null;
+	}
+
 	function clickX(i: number) {
+		if (dragged) return void (dragged = false);
 		if (mode === 'draw') pending = pending === i ? null : i;
 		else if (mode === 'image') A = A.includes(i) ? A.filter((x) => x !== i) : [...A, i];
 	}
@@ -93,15 +123,13 @@
 	const nameY = (j: number) => ys[j];
 	const setTeX = (els: string[]) => (els.length ? String.raw`\{${els.join(',')}\}` : String.raw`\varnothing`);
 
+	const listed = (names: string[], one: string, many: string) => `${names.join(', ')} ${names.length === 1 ? one : many}`;
 	const badges = $derived.by(() => {
-		const fn = cls.isFunction
-			? { ok: true, why: 'every element of X has exactly one arrow' }
-			: {
-					ok: false,
-					why: cls.noArrow.length
-						? `${cls.noArrow.map(nameX).join(', ')} ${cls.noArrow.length === 1 ? 'has' : 'have'} no arrow`
-						: `${cls.manyArrows.map(nameX).join(', ')} ${cls.manyArrows.length === 1 ? 'has' : 'have'} two arrows`
-				};
+		const faults = [
+			cls.noArrow.length ? listed(cls.noArrow.map(nameX), 'has no arrow', 'have no arrow') : '',
+			cls.manyArrows.length ? listed(cls.manyArrows.map(nameX), 'has too many', 'have too many') : ''
+		].filter(Boolean);
+		const fn = cls.isFunction ? { ok: true, why: 'every element of X has exactly one arrow' } : { ok: false, why: faults.join('; ') };
 		const inj = !cls.isFunction
 			? { ok: null, why: 'only asked of functions' }
 			: cls.injective
@@ -111,12 +139,12 @@
 			? { ok: null, why: 'only asked of functions' }
 			: cls.surjective
 				? { ok: true, why: 'every element of Y is hit' }
-				: { ok: false, why: `${cls.missed.map(nameY).join(', ')} ${cls.missed.length === 1 ? 'is' : 'are'} never hit` };
+				: { ok: false, why: listed(cls.missed.map(nameY), 'is never hit', 'are never hit') };
 		const bij = !cls.isFunction
 			? { ok: null, why: 'only asked of functions' }
 			: cls.bijective
 				? { ok: true, why: 'a perfect matching' }
-				: { ok: false, why: 'needs both of the above' };
+				: { ok: false, why: 'it must be injective and surjective' };
 		return [
 			{ name: 'Function', ...fn },
 			{ name: 'Injective', ...inj },
@@ -128,7 +156,7 @@
 	const readout = $derived.by(() => {
 		if (mode === 'draw')
 			return pending === null
-				? 'Tap an element of \\(X\\), then an element of \\(Y\\), to draw (or erase) an arrow.'
+				? 'Drag from an element of \\(X\\) to an element of \\(Y\\), or tap one and then the other, to draw or erase an arrow.'
 				: `Now tap where \\(${nameX(pending)}\\) should go.`;
 		if (!cls.isFunction) return 'This diagram is not a function yet: every element of \\(X\\) needs exactly one arrow. Fix it in “Draw” mode, or load a preset.';
 		if (mode === 'image') {
@@ -152,7 +180,7 @@
 		{/each}
 	</div>
 
-	<Svg viewBox="0 0 380 {H}" maxHeight={460} label="An arrow diagram from the set X on the left to the set Y on the right">
+	<Svg bind:svg={svgEl} viewBox="0 0 380 {H}" maxHeight={460} label="An arrow diagram from the set X on the left to the set Y on the right" onpointermove={dragMove} onpointerup={dragEnd} onpointerleave={() => (from && tip && (pending = null), (from = tip = null))}>
 		<rect x={LX - 30} y="30" width="60" height={H - 50} rx="30" class="set" />
 		<rect x={RX - 30} y="30" width="60" height={H - 50} rx="30" class="set" />
 		<text x={LX} y="22" class="sname">X</text>
@@ -162,16 +190,19 @@
 			{@const fromA = mode === 'image' && A.includes(a[0])}
 			{@const intoB = mode === 'preimage' && B.includes(a[1])}
 			{@const doubled = mode === 'draw' && cls.manyArrows.includes(a[0])}
-			{@const collides = mode === 'draw' && cls.isFunction && !cls.injective && cls.collision !== null && a[1] === cls.collision[2]}
-			<g class="arrow" class:gold={fromA} class:teal={intoB} class:amber={doubled || collides}>
+			{@const collides = mode === 'draw' && cls.isFunction && cls.crowded.includes(a[1])}
+			<g class="arrow" class:gold={fromA} class:teal={intoB} class:amber={collides} class:rose={doubled}>
 				<path d={path(a[0], a[1])} class="hit" role="button" tabindex="-1" aria-label="arrow from {nameX(a[0])} to {nameY(a[1])}" onclick={() => mode === 'draw' && toggleArrow(a[0], a[1])} />
 				<path
 					d={path(a[0], a[1])}
 					class="line"
-					marker-end={fromA ? 'url(#arrow-gold)' : intoB ? 'url(#arrow-teal)' : doubled || collides ? 'url(#arrow-amber)' : 'url(#arrow-ivory)'}
+					marker-end="url(#arrow-{fromA ? 'gold' : intoB ? 'teal' : collides ? 'amber' : doubled ? 'rose' : 'ivory'})"
 				/>
 			</g>
 		{/each}
+		{#if tip && pending !== null}
+			<line x1={LX + 15} y1={yX(pending)} x2={tip[0]} y2={tip[1]} class="loose" marker-end="url(#arrow-gold)" />
+		{/if}
 
 		{#each Array(m) as _, i (i)}
 			{@const inA = mode === 'image' && A.includes(i)}
@@ -186,6 +217,7 @@
 				role="button"
 				tabindex="0"
 				aria-label="element {nameX(i)} of X"
+				onpointerdown={(e) => dragStart(e, i)}
 				onclick={() => clickX(i)}
 				onkeydown={(e) => key(e, () => clickX(i))}
 			>
@@ -198,7 +230,7 @@
 			{@const inB = mode === 'preimage' && B.includes(j)}
 			{@const inImg = mode === 'image' && cls.isFunction && fA.includes(j)}
 			{@const missed = mode === 'draw' && cls.isFunction && cls.missed.includes(j)}
-			{@const hitTwice = mode === 'draw' && cls.isFunction && cls.collision !== null && cls.collision[2] === j}
+			{@const hitTwice = mode === 'draw' && cls.isFunction && cls.crowded.includes(j)}
 			<g
 				class="pt"
 				class:teal={inB}
@@ -249,15 +281,16 @@
 <style>
 	.badges {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 0.45rem;
 		padding: 1rem 1.1rem 0.2rem;
 	}
 	.badge {
 		display: grid;
 		grid-template-columns: auto 1fr;
+		grid-template-rows: auto 1fr;
 		column-gap: 0.5rem;
-		align-items: center;
+		align-items: start;
 		padding: 0.4rem 0.6rem;
 		border-radius: 10px;
 		border: 1px solid rgba(255, 255, 255, 0.08);
@@ -271,8 +304,15 @@
 		border-color: rgba(242, 141, 182, 0.4);
 		background: rgba(242, 141, 182, 0.06);
 	}
+	@container figure (max-width: 40rem) {
+		.badges {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			padding-inline: 0.7rem;
+		}
+	}
 	.ic {
 		grid-row: span 2;
+		align-self: center;
 		display: grid;
 		place-items: center;
 		width: 1.45rem;
@@ -309,6 +349,8 @@
 		color: var(--ink-faint);
 	}
 	.lab > :global(svg) {
+		user-select: none;
+		-webkit-user-select: none;
 		padding: 0.2rem 0.5rem 0;
 	}
 	.set {
@@ -351,8 +393,20 @@
 		stroke: var(--amber);
 		stroke-width: 2.2;
 	}
+	.arrow.rose .line {
+		stroke: var(--rose);
+		stroke-width: 2.2;
+	}
+	.loose {
+		stroke: var(--gold-bright);
+		stroke-width: 2.2;
+		stroke-dasharray: 5 4;
+		pointer-events: none;
+	}
 	.pt {
 		cursor: pointer;
+		/* a sideways drag draws an arrow; an up-and-down one still scrolls the page */
+		touch-action: pan-y;
 	}
 	.pt:focus {
 		outline: none;
@@ -424,6 +478,7 @@
 		font-size: 0.95rem;
 		color: var(--ink-dim);
 		min-height: 3em;
+		text-wrap: balance;
 	}
 	.sizes {
 		display: flex;

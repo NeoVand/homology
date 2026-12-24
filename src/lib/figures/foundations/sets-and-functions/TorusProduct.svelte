@@ -2,6 +2,8 @@
 	// S¹ × S¹: a point of the torus is an ordered pair of points, one on each circle.
 	// Turn the two dials; the gold circle (θ varies) and the teal circle (φ varies)
 	// are the "row" and "column" through the chosen pair, exactly as in the grid A × B.
+	// The little square beside the dials is that grid: θ across, φ up. The θ dial is
+	// the torus seen from above, so its knob and the point move together.
 	import * as THREE from 'three';
 	import Scene3D, { type SceneContext, type LabelHandle } from '$lib/components/three/Scene3D.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -9,7 +11,7 @@
 	import { torus, surfaceGeometry, SurfaceCurve } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 
-	let theta = $state(62); // degrees, on the first circle (90° faces the camera)
+	let theta = $state(300); // degrees, on the first circle (270° faces the camera)
 	let phi = $state(48); // degrees, on the second circle (upper, outer side)
 
 	let api: { set(th: number, ph: number): void } | null = null;
@@ -26,14 +28,14 @@
 
 		let rowTube: THREE.Object3D | null = null;
 		let colTube: THREE.Object3D | null = null;
-		const dot = glowPoint([0, 0, 0], { color: 'rose', size: 0.075 });
+		const dot = glowPoint([0, 0, 0], { color: 'ivory', size: 0.08 });
 		scene.add(dot);
-		const lbl: LabelHandle = label([0, 0, 0], '', { className: 'rose small' });
+		const lbl: LabelHandle = label([0, 0, 0], '', {});
 		const p = new THREE.Vector3();
 		const nrm = new THREE.Vector3();
 
 		function set(th: number, ph: number) {
-			const u = th / 360;
+			const u = 1 - th / 360; // anticlockwise as the camera sees it from above
 			const v = ph / 360;
 			for (const t of [rowTube, colTube]) {
 				if (t) {
@@ -50,7 +52,8 @@
 			const R = 1.6;
 			nrm.set(Math.cos(2 * Math.PI * u), 0, Math.sin(2 * Math.PI * u));
 			const out = new THREE.Vector3().copy(p).sub(nrm.clone().multiplyScalar(R)).normalize();
-			lbl.position.copy(p).addScaledVector(out, 0.42);
+			lbl.position.copy(p).addScaledVector(out, 0.5);
+			lbl.position.y += 0.16;
 			lbl.normal = out;
 			lbl.set(tex(String.raw`(\theta,\varphi)`));
 			invalidate();
@@ -76,8 +79,8 @@
 		const y = e.clientY - (r.top + r.height / 2);
 		let deg = (Math.atan2(-y, x) * 180) / Math.PI;
 		if (deg < 0) deg += 360;
-		if (which === 'theta') theta = Math.round(deg);
-		else phi = Math.round(deg);
+		if (which === 'theta') theta = Math.round(deg) % 360;
+		else phi = Math.round(deg) % 360;
 	}
 	function dialKey(e: KeyboardEvent, which: 'theta' | 'phi') {
 		const d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 5 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -5 : 0;
@@ -86,6 +89,22 @@
 		if (which === 'theta') theta = (theta + d + 360) % 360;
 		else phi = (phi + d + 360) % 360;
 	}
+	// ── the square of all pairs (θ, φ) ──
+	const S = 64; // its side
+	function squarePointer(e: PointerEvent) {
+		const el = e.currentTarget as SVGSVGElement;
+		if (e.type === 'pointerdown') el.setPointerCapture(e.pointerId);
+		if (e.type === 'pointermove' && !el.hasPointerCapture(e.pointerId)) return;
+		const r = el.getBoundingClientRect();
+		const along = (v: number) => Math.max(0, Math.min(359, Math.round(((v * 80 - (80 - S) / 2) / S) * 360)));
+		theta = along((e.clientX - r.left) / r.width);
+		phi = along((r.bottom - e.clientY) / r.height);
+	}
+	function squareKey(e: KeyboardEvent) {
+		dialKey(e, e.key === 'ArrowLeft' || e.key === 'ArrowRight' ? 'theta' : 'phi');
+	}
+	const across = $derived(-S / 2 + (theta / 360) * S);
+	const up = $derived(S / 2 - (phi / 360) * S);
 	const rad = (d: number) => (d * Math.PI) / 180;
 </script>
 
@@ -96,10 +115,35 @@
 		controls={{ autoRotate: false }}
 		camera={{ position: [0, 3.4, 5.6], target: [0, -0.1, 0] }}
 		animate
-		label="A torus. A gold circle and a teal circle cross at one rose point, which corresponds to a pair of angles (theta, phi)."
+		label="A torus. A gold circle and a teal circle cross at one bright point, which corresponds to a pair of angles (theta, phi)."
 	/>
 	<Controls align="center">
-		{#each [{ k: 'theta' as const, v: theta, c: 'var(--gold-bright)', t: '\\theta', name: 'first circle' }, { k: 'phi' as const, v: phi, c: 'var(--teal)', t: '\\varphi', name: 'second circle' }] as d (d.k)}
+		<div class="row">
+			{#each [{ k: 'theta' as const, v: theta, c: 'var(--gold-bright)', t: '\\theta', name: 'around the hole' }, { k: 'phi' as const, v: phi, c: 'var(--teal)', t: '\\varphi', name: 'around the tube' }] as d (d.k)}
+				<div class="dial">
+					<svg
+						viewBox="-40 -40 80 80"
+						width="84"
+						height="84"
+						role="slider"
+						tabindex="0"
+						aria-label="angle {d.name}"
+						aria-valuemin={0}
+						aria-valuemax={359}
+						aria-valuenow={d.v}
+						onpointerdown={(e) => dialPointer(e, d.k)}
+						onpointermove={(e) => dialPointer(e, d.k)}
+						onkeydown={(e) => dialKey(e, d.k)}
+					>
+						<circle r="28" class="track" style="stroke:{d.c}" />
+						<line x1="0" y1="0" x2="28" y2="0" class="zero" />
+						<line x1="0" y1="0" x2={28 * Math.cos(rad(d.v))} y2={-28 * Math.sin(rad(d.v))} class="spoke" />
+						<circle cx={28 * Math.cos(rad(d.v))} cy={-28 * Math.sin(rad(d.v))} r="7" class="knob" style="fill:{d.c}" />
+					</svg>
+					<span class="tx">{@html tex(`${d.t} = ${d.v}^\\circ`)}</span>
+					<span class="nm">{d.name}</span>
+				</div>
+			{/each}
 			<div class="dial">
 				<svg
 					viewBox="-40 -40 80 80"
@@ -107,33 +151,42 @@
 					height="84"
 					role="slider"
 					tabindex="0"
-					aria-label="angle on the {d.name}"
-					aria-valuemin={0}
-					aria-valuemax={359}
-					aria-valuenow={d.v}
-					onpointerdown={(e) => dialPointer(e, d.k)}
-					onpointermove={(e) => dialPointer(e, d.k)}
-					onkeydown={(e) => dialKey(e, d.k)}
+					aria-label="the pair of angles as a point of a square, theta across and phi up"
+					aria-valuenow={theta}
+					aria-valuetext="{theta}°, {phi}°"
+					onpointerdown={squarePointer}
+					onpointermove={squarePointer}
+					onkeydown={squareKey}
 				>
-					<circle r="28" class="track" style="stroke:{d.c}" />
-					<line x1="0" y1="0" x2={28 * Math.cos(rad(d.v))} y2={-28 * Math.sin(rad(d.v))} class="spoke" />
-					<circle cx={28 * Math.cos(rad(d.v))} cy={-28 * Math.sin(rad(d.v))} r="7" class="knob" style="fill:{d.c}" />
+					<rect x={-S / 2} y={-S / 2} width={S} height={S} rx="3" class="square" />
+					<line x1={-S / 2} x2={S / 2} y1={up} y2={up} class="line gold" />
+					<line x1={across} x2={across} y1={-S / 2} y2={S / 2} class="line teal" />
+					<circle cx={across} cy={up} r="4.6" class="point" />
 				</svg>
-				<div class="dl ui">
-					<span class="tx">{@html tex(`${d.t} = ${d.v}^\\circ`)}</span>
-					<span class="nm">{d.name}</span>
-				</div>
+				<span class="tx">{@html tex(String.raw`(\theta,\varphi)`)}</span>
+				<span class="nm">the pair</span>
 			</div>
-		{/each}
-		<div class="eq">{@html tex(String.raw`(\theta,\varphi)\in S^1\times S^1`)}</div>
+		</div>
 	</Controls>
 </div>
 
 <style>
+	.row {
+		display: flex;
+		justify-content: center;
+		gap: 0.4rem 2.6rem;
+	}
 	.dial {
 		display: flex;
+		flex-direction: column;
 		align-items: center;
-		gap: 0.6rem;
+		width: 6.6rem;
+		text-align: center;
+	}
+	@container figure (max-width: 30rem) {
+		.row {
+			gap: 0.2rem;
+		}
 	}
 	.dial svg {
 		cursor: grab;
@@ -143,12 +196,37 @@
 	.dial svg:focus {
 		outline: none;
 	}
-	.dial svg:focus-visible .track {
+	.dial svg:focus-visible :is(.track, .square) {
 		stroke-width: 3.5;
 	}
 	.track {
 		fill: rgba(255, 255, 255, 0.03);
 		stroke-width: 2.2;
+	}
+	.zero {
+		stroke: rgba(235, 229, 213, 0.22);
+		stroke-width: 1;
+		stroke-dasharray: 2 3;
+	}
+	.square {
+		fill: rgba(255, 255, 255, 0.03);
+		stroke: rgba(200, 192, 170, 0.45);
+		stroke-width: 1.4;
+	}
+	.line {
+		stroke-width: 2.2;
+	}
+	.line.gold {
+		stroke: var(--gold-bright);
+	}
+	.line.teal {
+		stroke: var(--teal);
+	}
+	.point {
+		fill: #fffdf6;
+		stroke: #060912;
+		stroke-width: 1.2;
+		filter: drop-shadow(0 0 5px rgba(255, 250, 230, 0.9));
 	}
 	.spoke {
 		stroke: rgba(235, 229, 213, 0.35);
@@ -159,11 +237,6 @@
 		stroke-width: 1.5;
 		filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
 	}
-	.dl {
-		display: flex;
-		flex-direction: column;
-		gap: 0.1rem;
-	}
 	.tx {
 		color: var(--ink-bright);
 		font-size: 1rem;
@@ -172,9 +245,5 @@
 		font-size: 0.72rem;
 		color: var(--ink-faint);
 		letter-spacing: 0.06em;
-	}
-	.eq {
-		color: var(--ink-dim);
-		font-size: 1.02rem;
 	}
 </style>

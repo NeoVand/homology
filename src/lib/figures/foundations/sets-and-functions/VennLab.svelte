@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Venn diagrams with live set notation. Regions are drawn exactly with
-	// clip-paths (inside a circle) and masks (outside a circle).
+	// clip-paths (inside a circle) and masks (outside a circle). Tapping a number
+	// asks the definition about it: is it in A, is it in B, so is it in the set?
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -19,6 +20,7 @@
 
 	let three = $state(false);
 	let exprId = $state('union');
+	let asked = $state<number | null>(null);
 
 	const W = 440;
 	const H = 330;
@@ -29,38 +31,38 @@
 
 	const circles = $derived(
 		three
-			? { A: [178, 140, 96], B: [262, 140, 96], C: [220, 214, 96] }
+			? { A: [175, 126, 96], B: [265, 126, 96], C: [220, 204, 96] }
 			: { A: [175, 165, 104], B: [265, 165, 104], C: [220, 214, 0] }
 	);
 
 	// element positions, chosen by hand to sit inside their regions
 	const pos2: Record<number, [number, number]> = {
-		2: [110, 122],
-		4: [98, 166],
-		8: [112, 210],
-		10: [146, 166],
-		3: [330, 140],
-		9: [330, 190],
-		6: [220, 140],
-		12: [220, 190],
+		2: [128, 108],
+		4: [112, 146],
+		8: [112, 184],
+		10: [128, 222],
+		3: [326, 144],
+		9: [326, 186],
+		6: [220, 142],
+		12: [220, 188],
 		1: [44, 40],
 		5: [396, 40],
-		7: [44, 292],
-		11: [396, 292]
+		7: [44, 290],
+		11: [396, 290]
 	};
 	const pos3: Record<number, [number, number]> = {
-		8: [124, 96],
-		10: [112, 142],
-		9: [318, 116],
-		1: [196, 276],
-		5: [244, 276],
-		6: [220, 64],
-		12: [220, 100],
-		2: [150, 202],
-		4: [172, 228],
-		3: [290, 202],
-		7: [40, 296],
-		11: [400, 296]
+		8: [122, 90],
+		10: [112, 130],
+		9: [322, 108],
+		1: [198, 266],
+		5: [242, 266],
+		6: [204, 84],
+		12: [236, 84],
+		2: [147, 176],
+		4: [170, 203],
+		3: [286, 188],
+		7: [44, 290],
+		11: [396, 290]
 	};
 
 	const exprs: Expr[] = [
@@ -71,6 +73,8 @@
 		{ id: 'Ac', tex: String.raw`A^{c}`, pred: (a) => !a, def: String.raw`\setb{x\in U}{x\notin A}` },
 		{ id: 'unionc', tex: String.raw`(A\cup B)^{c}`, pred: (a, b) => !(a || b) },
 		{ id: 'demorgan', tex: String.raw`A^{c}\cap B^{c}`, pred: (a, b) => !a && !b },
+		{ id: 'interc', tex: String.raw`(A\cap B)^{c}`, pred: (a, b) => !(a && b) },
+		{ id: 'demorgan2', tex: String.raw`A^{c}\cup B^{c}`, pred: (a, b) => !a || !b },
 		{ id: 'dist1', tex: String.raw`A\cap(B\cup C)`, pred: (a, b, c) => a && (b || c), three: true },
 		{ id: 'dist2', tex: String.raw`(A\cap B)\cup(A\cap C)`, pred: (a, b, c) => (a && b) || (a && c), three: true },
 		{ id: 'triple', tex: String.raw`A\cap B\cap C`, pred: (a, b, c) => a && b && c, three: true },
@@ -97,12 +101,24 @@
 		})
 	);
 
+	/** the definition at work on one number: "6 ∈ A and 6 ∈ B, so 6 ∈ A ∪ B" */
+	const verdict = $derived.by(() => {
+		if (asked === null) return '';
+		const x = asked;
+		const [a, b, c] = member(x);
+		const say = (yes: boolean, name: string) => String.raw`\(${x}${yes ? String.raw`\in` : String.raw`\notin`} ${name}\)`;
+		const facts = three ? `${say(a, 'A')}, ${say(b, 'B')} and ${say(c, 'C')}` : `${say(a, 'A')} and ${say(b, 'B')}`;
+		return `${facts}, so ${say(inside.includes(x), expr.tex)}.`;
+	});
+
 	const readout = $derived.by(() => {
 		const list = inside.length ? String.raw`\{${inside.join(',')}\}` : String.raw`\varnothing`;
 		const main = String.raw`\(${expr.tex} = ${list}\)`;
 		let note = expr.def ? String.raw`Definition: \(${expr.tex} = ${expr.def}\).` : '';
 		if (expr.id === 'unionc' || expr.id === 'demorgan')
-			note = String.raw`Compare \((A\cup B)^c\) with \(A^c\cap B^c\): the same region, every time. (De Morgan’s law.)`;
+			note = String.raw`Compare \((A\cup B)^c\) with \(A^c\cap B^c\): the same region, every time. (De Morgan’s first law.)`;
+		if (expr.id === 'interc' || expr.id === 'demorgan2')
+			note = String.raw`Compare \((A\cap B)^c\) with \(A^c\cup B^c\): the same region, every time. (De Morgan’s second law.)`;
 		if (expr.id === 'dist1' || expr.id === 'dist2')
 			note = String.raw`Compare \(A\cap(B\cup C)\) with \((A\cap B)\cup(A\cap C)\): the same region (the distributive law).`;
 		if (expr.id === 'triple')
@@ -136,8 +152,8 @@
 			{/each}
 			<clipPath id="{id}-U"><rect x="12" y="12" width={W - 24} height={H - 24} rx="16" /></clipPath>
 			<pattern id="{id}-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
-				<rect width="7" height="7" fill="rgba(244, 215, 156, 0.16)" />
-				<line x1="0" y1="0" x2="0" y2="7" stroke="rgba(250, 226, 170, 0.55)" stroke-width="1.6" />
+				<rect width="7" height="7" fill="rgba(242, 200, 120, 0.2)" />
+				<line x1="0" y1="0" x2="0" y2="7" stroke="rgba(244, 205, 130, 0.42)" stroke-width="1.4" />
 			</pattern>
 		</defs>
 
@@ -171,18 +187,29 @@
 		<circle cx={circles.B[0]} cy={circles.B[1]} r={circles.B[2]} class="ring b" />
 		{#if three}
 			<circle cx={circles.C[0]} cy={circles.C[1]} r={circles.C[2]} class="ring c" />
-			<text x="220" y="166" class="empty">∅</text>
+			<text x="220" y="157" class="empty">∅</text>
 		{/if}
-		<SvgTeX x={three ? 98 : 84} y={three ? 50 : 62} tex="A" size={20} color="var(--blue)" w={30} h={30} />
-		<SvgTeX x={three ? 342 : 356} y={three ? 50 : 62} tex="B" size={20} color="var(--violet)" w={30} h={30} />
-		{#if three}<SvgTeX x={318} y={292} tex="C" size={20} color="var(--teal)" w={30} h={30} />{/if}
+		<SvgTeX x={three ? 92 : 84} y={three ? 46 : 62} tex="A" size={20} color="var(--blue)" w={30} h={30} />
+		<SvgTeX x={three ? 348 : 356} y={three ? 46 : 62} tex="B" size={20} color="var(--violet)" w={30} h={30} />
+		{#if three}<SvgTeX x={312} y={280} tex="C" size={20} color="var(--teal)" w={30} h={30} />{/if}
 		<SvgTeX x={34} y={H / 2} tex="U" size={18} color="var(--ink-faint)" w={30} h={30} />
 
 		<!-- elements -->
 		{#each Array.from({ length: U }, (_, i) => i + 1) as x (x)}
 			{@const p = (three ? pos3 : pos2)[x]}
 			{@const on = inside.includes(x)}
-			<g class="el" class:on>
+			<g
+				class="el"
+				class:on
+				class:asked={asked === x}
+				role="button"
+				tabindex="0"
+				aria-pressed={asked === x}
+				aria-label="the number {x}"
+				onclick={() => (asked = asked === x ? null : x)}
+				onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), (asked = asked === x ? null : x))}
+			>
+				<circle cx={p[0]} cy={p[1]} r="16" class="hit" />
 				<circle cx={p[0]} cy={p[1]} r="12.5" class="dot" />
 				<text x={p[0]} y={p[1] + 4.5} class="num">{x}</text>
 			</g>
@@ -191,7 +218,11 @@
 
 	<div class="readout" aria-live="polite">
 		<div class="main">{@html renderMathInText(readout.main)}</div>
-		{#if readout.note}<div class="note">{@html renderMathInText(readout.note)}</div>{/if}
+		{#if asked !== null}
+			<div class="note asked">{@html renderMathInText(verdict)}</div>
+		{:else if readout.note}
+			<div class="note">{@html renderMathInText(readout.note)}</div>
+		{/if}
 	</div>
 
 	<Controls>
@@ -259,9 +290,18 @@
 		stroke: var(--teal);
 	}
 	.empty {
-		font-size: 15px !important;
+		font-size: 17px !important;
 		fill: var(--ink-faint) !important;
 		text-anchor: middle;
+	}
+	.el {
+		cursor: pointer;
+	}
+	.el:focus {
+		outline: none;
+	}
+	.hit {
+		fill: transparent;
 	}
 	.dot {
 		fill: rgba(20, 28, 52, 0.95);
@@ -287,6 +327,15 @@
 	.el.on .num {
 		fill: #120d05 !important;
 	}
+	.el:hover .dot,
+	.el:focus-visible .dot {
+		stroke: #fff;
+	}
+	.el.asked .dot {
+		stroke: #fff;
+		stroke-width: 3;
+		filter: drop-shadow(0 0 6px rgba(255, 246, 220, 0.9));
+	}
 	.readout {
 		padding: 0.5rem 1.2rem 0.8rem;
 		text-align: center;
@@ -300,12 +349,16 @@
 		font-size: 0.9rem;
 		color: var(--ink-dim);
 		margin-top: 0.2rem;
+		text-wrap: balance;
+	}
+	.note.asked {
+		color: var(--ink);
 	}
 	.chips {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.35rem;
-		flex: 1 1 20rem;
+		flex: 1 1 100%;
 	}
 	.chip {
 		padding: 0.3rem 0.65rem;

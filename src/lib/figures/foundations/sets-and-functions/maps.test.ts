@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+	cantorDigits,
 	classify,
 	compose,
 	countFunctions,
@@ -9,6 +10,7 @@ import {
 	squareImage,
 	squarePreimage,
 	zigzag,
+	zigzagPosition,
 	type Arrow
 } from './maps';
 
@@ -52,6 +54,16 @@ describe('arrow diagrams', () => {
 		expect(classify(sur, 3, 2)).toMatchObject({ isFunction: true, injective: false, surjective: true, collision: [0, 1, 0] });
 		expect(classify(bij, 3, 3)).toMatchObject({ bijective: true });
 		expect(classify(neither, 3, 3)).toMatchObject({ injective: false, surjective: false });
+	});
+	it('finds every point where arrows collide, not only the first', () => {
+		const f: Arrow[] = [
+			[0, 2],
+			[1, 2],
+			[2, 0],
+			[3, 0],
+			[4, 1]
+		];
+		expect(classify(f, 5, 4)).toMatchObject({ crowded: [0, 2], missed: [3], injective: false });
 	});
 	it('image and preimage; the preimage exists without an inverse', () => {
 		const f: Arrow[] = [
@@ -105,6 +117,19 @@ describe('counting', () => {
 		expect(seen.size).toBe(201);
 		for (let z = -100; z <= 100; z++) expect(seen.has(z)).toBe(true);
 		expect([0, 1, 2, 3, 4, 5, 6].map(zigzag)).toEqual([0, 1, -1, 2, -2, 3, -3]);
+	});
+	it('zigzagPosition is the inverse of zigzag', () => {
+		for (let k = 0; k < 200; k++) expect(zigzagPosition(zigzag(k))).toBe(k);
+		for (let k = 1; k < 50; k++) {
+			expect(zigzag(2 * k - 1)).toBe(k);
+			expect(zigzag(2 * k)).toBe(-k);
+		}
+	});
+	it('Cantor’s number differs from the n-th number of the list in the n-th digit, and uses only 4 and 5', () => {
+		const list = Array.from({ length: 12 }, (_, i) => Array.from({ length: 12 }, (_, j) => (i * j + 3 * i + j + 5) % 10));
+		const c = cantorDigits(list);
+		c.forEach((d, n) => expect(d).not.toBe(list[n][n]));
+		expect(new Set(c)).toEqual(new Set([4, 5]));
 	});
 });
 

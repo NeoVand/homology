@@ -23,8 +23,8 @@
 	const ys = ['a', 'b', 'c', 'd'];
 	const LX = 34;
 	const RX = 126;
-	const top = (k: number) => 70 - ((k - 1) * 26) / 2;
-	const yAt = (i: number, k: number) => top(k) + i * 26;
+	const GAP = 24;
+	const yAt = (i: number, k: number) => 73 + (i - (k - 1) / 2) * GAP;
 
 	function arrowPath(x: number, y: number, m: number, n: number) {
 		const x1 = LX + 10;
@@ -41,11 +41,12 @@
 		{@const c = classify(p.arrows, p.m, p.n)}
 		<div class="panel" class:bad={p.tone === 'bad'}>
 			<Svg viewBox="0 0 160 140" maxHeight={150} label="{p.title}: {p.motto}">
-				<rect x="16" y="20" width="36" height="104" rx="18" class="set" />
-				<rect x="108" y="20" width="36" height="104" rx="18" class="set" />
+				<rect x="16" y="19" width="36" height="108" rx="18" class="set" />
+				<rect x="108" y="19" width="36" height="108" rx="18" class="set" />
 				{#each p.arrows as a, i (i)}
-					{@const collide = c.collision !== null && p.tone === 'good' && a[1] === c.collision[2]}
-					<path d={arrowPath(a[0], a[1], p.m, p.n)} class="arr" class:warn={collide || c.manyArrows.includes(a[0])} marker-end={collide || c.manyArrows.includes(a[0]) ? 'url(#arrow-amber)' : 'url(#arrow-ivory)'} />
+					{@const collide = p.tone === 'good' && c.crowded.includes(a[1])}
+					{@const extra = c.manyArrows.includes(a[0])}
+					<path d={arrowPath(a[0], a[1], p.m, p.n)} class="arr" class:warn={collide} class:extra marker-end="url(#arrow-{collide ? 'amber' : extra ? 'rose' : 'ivory'})" />
 				{/each}
 				{#each Array(p.m) as _, i (i)}
 					<circle cx={LX} cy={yAt(i, p.m)} r="8.5" class="pt" class:rose={c.noArrow.includes(i) || c.manyArrows.includes(i)} />
@@ -56,8 +57,8 @@
 					<circle cx={RX} cy={yAt(j, p.n)} r="8.5" class="pt" class:missed />
 					<text x={RX} y={yAt(j, p.n) + 3.8} class="lb">{ys[j]}</text>
 				{/each}
-				<text x={LX} y="14" class="setname">X</text>
-				<text x={RX} y="14" class="setname">Y</text>
+				<text x={LX} y="13" class="setname">X</text>
+				<text x={RX} y="13" class="setname">Y</text>
 			</Svg>
 			<div class="cap ui">
 				<span class="t">{p.title}</span>
@@ -103,6 +104,9 @@
 	}
 	.arr.warn {
 		stroke: var(--amber);
+	}
+	.arr.extra {
+		stroke: var(--rose);
 	}
 	.pt {
 		fill: url(#vertex-fill);
