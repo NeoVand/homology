@@ -10,15 +10,21 @@
 	import { disposeTree } from '$lib/three/materials';
 	import * as THREE from 'three';
 	import type { Example } from '../homology-groups/complexes';
+	import { fitCamera } from '../invariance/three-fit';
+	import { ParamSheet, layeredSheetMesh } from '../../topology/gluing/sheet';
+	import { t as tr } from '$lib/i18n';
 	import type { View3D } from './calculator';
 
 	let {
 		ex,
+		name,
 		view,
 		edges = new Map(),
 		tris = new Map()
 	}: {
 		ex: Example;
+		/** what to call it, in the language of the page */
+		name: string;
 		view: View3D;
 		/** abstract edge index → colour name */
 		edges?: Map<number, string>;
@@ -27,7 +33,9 @@
 
 	let api: { paint(e: Map<number, string>, t: Map<number, string>): void } | null = null;
 
-	function setup({ scene }: SceneContext) {
+	function setup(ctx: SceneContext) {
+		const { scene, camera } = ctx;
+		const unfit = fitCamera(ctx, 1.25, 0.85);
 		if (view === 'sphere' || view === 'ball') {
 			const pos = solids.tetrahedron(1.5);
 			const cx = buildComplex3D(ex.K, pos, { edgeRadius: 0.02, vertexSize: 0.05, faceOpacity: view === 'ball' ? 0.22 : 0.12 });
@@ -44,7 +52,21 @@
 			const map: SurfaceMap =
 				view === 'torus' ? torusMap(1.5, 0.58) : view === 'klein' ? kleinMap(0.19) : view === 'rp2' ? boyMap(2.2, 1.15) : mobiusMap(1.15, 1.5, 1.0);
 			const fn = view === 'mobius' ? mobiusFn(1.5, 1.0) : map.fn;
-			scene.add(glassUnderlay(surfaceGeometry(fn, 180, 70), { opacity: 0.45, grid: [0, 0], brightness: 0.95 }));
+			if (view === 'torus') scene.add(glassUnderlay(surfaceGeometry(fn, 180, 70), { opacity: 0.45, grid: [0, 0], brightness: 0.95 }));
+			else {
+				// one-sided surfaces: glass painted from far to near
+				const sheet = new ParamSheet(180, 120);
+				const p = new THREE.Vector3();
+				sheet.update((u, v, o) => {
+					fn(u, v, p);
+					o.x = p.x;
+					o.y = p.y;
+					o.z = p.z;
+				});
+				const glass = layeredSheetMesh(sheet.geometry, { opacity: 0.42, grid: [0, 0] });
+				ctx.beforeRender(() => glass.arrange(camera));
+				scene.add(glass.group);
+			}
 			const cx = buildFlat3D(ex.L, map, { edgeRadius: 0.009, lift: 0.012, vertexSize: 0.028 });
 			scene.add(cx.group);
 			let overlay: THREE.Group | null = null;
@@ -59,14 +81,19 @@
 					overlay = new THREE.Group();
 					e.forEach((c, i) => {
 						const pts = cx.edgePoints(i);
-						if (pts) overlay!.add(tubeAlong(pts, { color: c, radius: 0.024, halo: true, intensity: 1, haloIntensity: 0.6 }));
+						if (pts) overlay!.add(tubeAlong(pts, { color: c, radius: 0.024, halo: view === 'torus', intensity: 1, haloIntensity: 0.6, xray: 0.6 }));
 					});
 					scene.add(overlay);
 				}
 			};
 		}
 		api.paint(edges, tris);
-		return { dispose: () => (api = null) };
+		return {
+			dispose: () => {
+				unfit();
+				api = null;
+			}
+		};
 	}
 	$effect(() => {
 		const e = edges;
@@ -75,7 +102,7 @@
 	});
 	const camera = $derived(
 		view === 'klein'
-			? { position: [-0.17, 0.7, 6.3] as [number, number, number], target: [-0.17, 0, 0] as [number, number, number] }
+			? { position: [-0.17, 0.6, 5.1] as [number, number, number], target: [-0.17, 0, 0] as [number, number, number] }
 			: view === 'rp2'
 				? { position: [0, 0.6, 4.4] as [number, number, number], target: [0, -0.45, 0] as [number, number, number] }
 				: view === 'mobius'
@@ -86,4 +113,4 @@
 	);
 </script>
 
-<Scene3D {setup} height={360} animate {camera} controls={{ autoRotate: true, autoRotateSpeed: 0.5 }} label="A 3D model of {ex.name} with its generators highlighted" />
+<Scene3D {setup} height={360} animate {camera} controls={{ autoRotate: true, autoRotateSpeed: 0.5 }} label={tr(`A 3D model of the space “${name}” with its generators highlighted`, `مدل سه‌بعدیِ «${name}» که مولدهایش پررنگ شده‌اند`)} />

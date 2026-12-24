@@ -7,30 +7,32 @@ import { mulberry32 } from '$lib/math/persistence';
 import * as C from '../homology-groups/complexes';
 import { buildFlat, type DV, type FlatLayout, type Pt } from '../homology-groups/flat';
 import { bettiModP } from '../homology-groups/chains';
+import { num, t } from '$lib/i18n';
 import { wrappedDisk } from './spaces';
 
 export type View3D = 'torus' | 'klein' | 'rp2' | 'mobius' | 'sphere' | 'ball';
 
 export interface CalcEntry {
 	id: string;
-	label: string;
+	/** English and Persian */
+	label: [string, string];
 	make: () => C.Example;
 	view3d?: View3D;
 }
 
 export const gallery: CalcEntry[] = [
-	{ id: 'point', label: 'Point', make: C.point },
-	{ id: 'circle', label: 'Circle', make: C.hollowTriangle },
-	{ id: 'disk', label: 'Disk', make: C.filledTriangle },
-	{ id: 'figure-eight', label: 'Figure eight', make: C.figureEight },
-	{ id: 'sphere', label: 'Sphere', make: C.hollowTetrahedron, view3d: 'sphere' },
-	{ id: 'torus', label: 'Torus', make: C.torusGrid, view3d: 'torus' },
-	{ id: 'klein', label: 'Klein bottle', make: C.kleinGrid, view3d: 'klein' },
-	{ id: 'rp2', label: 'ℝP²', make: C.projectivePlane, view3d: 'rp2' },
-	{ id: 'mobius', label: 'Möbius band', make: C.mobiusBand, view3d: 'mobius' },
-	{ id: 'genus2', label: 'Genus 2', make: C.genus2 },
-	{ id: 'ball', label: 'Ball', make: C.solidTetrahedron, view3d: 'ball' },
-	{ id: 'wrap3', label: 'Triple wrap', make: () => wrappedDisk(3) }
+	{ id: 'point', label: ['Point', 'نقطه'], make: C.point },
+	{ id: 'circle', label: ['Circle', 'دایره'], make: C.hollowTriangle },
+	{ id: 'disk', label: ['Disk', 'قرص'], make: C.filledTriangle },
+	{ id: 'figure-eight', label: ['Figure eight', 'هشتِ لاتین'], make: C.figureEight },
+	{ id: 'sphere', label: ['Sphere', 'کره'], make: C.hollowTetrahedron, view3d: 'sphere' },
+	{ id: 'torus', label: ['Torus', 'چنبره'], make: C.torusGrid, view3d: 'torus' },
+	{ id: 'klein', label: ['Klein bottle', 'بطری کلاین'], make: C.kleinGrid, view3d: 'klein' },
+	{ id: 'rp2', label: ['Projective plane', 'صفحهٔ تصویری'], make: C.projectivePlane, view3d: 'rp2' },
+	{ id: 'mobius', label: ['Möbius band', 'نوار موبیوس'], make: C.mobiusBand, view3d: 'mobius' },
+	{ id: 'genus2', label: ['Genus 2', 'گونهٔ ۲'], make: C.genus2 },
+	{ id: 'ball', label: ['Ball', 'گوی'], make: C.solidTetrahedron, view3d: 'ball' },
+	{ id: 'wrap3', label: ['Triple wrap', 'پیچشِ سه‌باره'], make: () => wrappedDisk(3) }
 ];
 
 // ── parsing ────────────────────────────────────────────────────────────────
@@ -46,6 +48,7 @@ export interface Parsed {
  * as numbers separated by spaces ("10 11 12"), or in brackets ("[10,11,12]").
  */
 export function parseFacets(text: string, limits = { vertices: 40, simplices: 400, dim: 3 }): Parsed {
+	const no = (en: string, fa: string): Parsed => ({ facets: [], error: t(en, fa) });
 	const facets: number[][] = [];
 	let rest = text.replace(/\[([^\]]*)\]/g, (_, inner: string) => {
 		const nums = inner
@@ -57,20 +60,24 @@ export function parseFacets(text: string, limits = { vertices: 40, simplices: 40
 	});
 	rest = rest.replace(/[()]/g, ' ');
 	for (const chunk of rest.split(/[,;\n]+/)) {
-		const t = chunk.trim();
-		if (!t) continue;
-		if (/\s/.test(t)) facets.push(t.split(/\s+/).map(Number));
-		else if (/^\d+$/.test(t)) facets.push(t.split('').map(Number));
-		else return { facets: [], error: `I could not read "${t}". Write facets like 012, 0 1 2 or [10,11,12].` };
+		const s = chunk.trim();
+		if (!s) continue;
+		if (/\s/.test(s)) facets.push(s.split(/\s+/).map(Number));
+		else if (/^\d+$/.test(s)) facets.push(s.split('').map(Number));
+		else
+			return no(
+				`I could not read “${s}”. Write simplices like 012, 0 1 2 or [10,11,12].`,
+				`نتوانستم «\u2066${s}\u2069» را بخوانم. سادک‌ها را به شکل \u2066012\u2069، \u20660 1 2\u2069 یا \u2066[10,11,12]\u2069 بنویسید.`
+			);
 	}
 	for (const f of facets) {
-		if (f.some((x) => !Number.isInteger(x) || x < 0)) return { facets: [], error: 'Vertex labels must be whole numbers 0, 1, 2, …' };
-		if (new Set(f).size !== f.length) return { facets: [], error: `A simplex cannot repeat a vertex: [${f.join(',')}].` };
-		if (f.length - 1 > limits.dim) return { facets: [], error: `Dimension at most ${limits.dim}, please: [${f.join(',')}] is too big.` };
+		if (f.some((x) => !Number.isInteger(x) || x < 0)) return no('Vertices are numbered 0, 1, 2, …: whole numbers only.', 'شمارهٔ رأس‌ها ۰، ۱، ۲، … است: فقط عددهای طبیعی و صفر.');
+		if (new Set(f).size !== f.length) return no(`A simplex cannot repeat a vertex: [${f.join(',')}].`, `هیچ سادکی رأسِ تکراری ندارد: \u2066[${f.join(',')}]\u2069.`);
+		if (f.length - 1 > limits.dim) return no(`Dimension at most ${limits.dim}, please: [${f.join(',')}] is too big.`, `بُعد حداکثر ${num(limits.dim)} باشد: \u2066[${f.join(',')}]\u2069 بزرگ‌تر از آن است.`);
 	}
 	const verts = new Set(facets.flat());
-	if (verts.size > limits.vertices) return { facets: [], error: `At most ${limits.vertices} vertices, please.` };
-	if (!facets.length) return { facets: [], error: 'Type at least one simplex.' };
+	if (verts.size > limits.vertices) return no(`At most ${limits.vertices} vertices, please.`, `حداکثر ${num(limits.vertices)} رأس بنویسید.`);
+	if (!facets.length) return no('Type at least one simplex.', 'دست‌کم یک سادک بنویسید.');
 	return { facets };
 }
 
