@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { glossaryPage } from './loads.server';
-	import { isFa, num, t } from '$lib/i18n';
+	import { isFa, keepDimension, num, t } from '$lib/i18n';
 	import { indexKey, norm } from '$lib/util/text';
 	import Ornament from '$lib/components/layout/Ornament.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
@@ -16,8 +16,8 @@
 			: data.entries
 	);
 	const letterOf = (term: string) => (indexKey(term, isFa())[0] ?? '#').toUpperCase();
-	// a term whose chapter is not translated yet is still in English
-	const foreign = (term: string) => (isFa() && !/[آ-ی]/.test(term) ? 'ltr' : undefined);
+	// a name without Persian words, "∂∘∂ = 0", keeps its own direction
+	const direction = (term: string) => (isFa() && !/[آ-ی]/.test(term) ? 'ltr' : undefined);
 	const groups = $derived.by(() => {
 		const m = new Map<string, typeof data.entries>();
 		for (const e of filtered) {
@@ -64,8 +64,8 @@
 			<h2 class="letter">{L}</h2>
 			<dl>
 				{#each items as e (e.key)}
-					<div class="entry" id={e.key} dir={foreign(e.term)}>
-						<dt>{e.term}{#if e.en}<bdi class="en" lang="en">{e.en}</bdi>{/if}</dt>
+					<div class="entry" id={e.key}>
+						<dt><span dir={direction(e.term)}>{keepDimension(e.term)}</span>{#if e.en}<bdi class="en" lang="en">{e.en}</bdi>{/if}</dt>
 						<dd>
 							<div class="def">{@html e.html}</div>
 							<div class="meta ui">
@@ -209,6 +209,10 @@
 		font-variant-numeric: lining-nums;
 		color: var(--gold-bright);
 		margin-bottom: 0.25rem;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 0.7rem;
 	}
 	dd {
 		margin: 0;
@@ -233,9 +237,8 @@
 		color: var(--gold-pale);
 		text-decoration: underline;
 	}
-	/* the English name after a Persian one: it reads left to right, so its near side is the right */
+	/* the English name after a Persian one */
 	.en {
-		margin-right: 0.7em;
 		font-family: var(--font-ui);
 		font-size: 0.72em;
 		font-weight: 400;

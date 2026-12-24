@@ -1,5 +1,6 @@
 // Runtime KaTeX helpers (used by <TeX> and by build-time endpoints).
 import katex from 'katex';
+import { keepDimension } from '$lib/i18n';
 import { katexOptions } from './macros.js';
 import { inPersian, joinTail, labelKatex, mathTail, persianWords } from './a11y.js';
 
@@ -69,7 +70,7 @@ export function renderMathInText(s: string): string {
 }
 
 function inline(t: string): string {
-	return escapeHtml(t)
+	return escapeHtml(keepDimension(t))
 		.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
 		.replace(/\*(.+?)\*/g, '<em>$1</em>');
 }

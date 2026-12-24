@@ -37,7 +37,16 @@ export function isFa(): boolean {
 
 /** The string for the current language. */
 export function t(en: string, fa: string): string {
-	return isFa() ? fa : en;
+	return isFa() ? keepDimension(fa) : en;
+}
+
+/**
+ * "۲-خمینه" stays on one line: a line that ended after the hyphen would seem to
+ * end in "−۲". (An invisible word joiner; the pages' markup gets the same in
+ * katex/preprocess.js.)
+ */
+export function keepDimension(s: string): string {
+	return s.includes('-') ? s.replace(/([۰-۹])-(?=[\u0620-\u06d3])/g, '$1-\u2060') : s;
 }
 
 /** "2.2.1" → "۲.۲.۱". Data files call this while they load, so it leans on no constant of this file. */
