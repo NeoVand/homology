@@ -134,8 +134,8 @@
 <Controls>
 	<div class="row">
 		<span class="ui lbl">{t('Edge', 'ضریبِ یالِ')} <span dir="ltr">{sel === null ? '—' : `[${edges[sel][0]},${edges[sel][1]}]`}</span> {t('in the chain:', 'در زنجیر:')}</span>
-		<Button onclick={() => nudge(-1)} disabled={sel === null}>−1</Button>
-		<Button onclick={() => nudge(1)} disabled={sel === null}>+1</Button>
+		<Button onclick={() => nudge(-1)} disabled={sel === null}><span dir="ltr">−1</span></Button>
+		<Button onclick={() => nudge(1)} disabled={sel === null}><span dir="ltr">+1</span></Button>
 		<span class="sp"></span>
 		{#each presets as p (p.id)}
 			<Button variant="subtle" onclick={() => (c = [...p.c])}>{p.label}</Button>

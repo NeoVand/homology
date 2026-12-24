@@ -170,7 +170,7 @@
 		<Segmented
 			bind:value={k}
 			options={[
-				{ value: -1, label: '−1' },
+				{ value: -1, label: '\u2066−1\u2069' },
 				{ value: 0, label: '0' },
 				{ value: 1, label: '1' },
 				{ value: 2, label: '2' },

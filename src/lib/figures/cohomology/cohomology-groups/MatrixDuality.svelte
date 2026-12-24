@@ -111,8 +111,8 @@
 		</Svg>
 		<p class="note ui">
 			{k === 0
-				? t('Tap a vertex to put a 1 on it: its coboundary is ±1 on the edges it is a face of.', 'روی یک رأس بزنید تا مقدار ۱ بگیرد: هم‌مرزش روی یال‌هایی که این رأس وجهشان است ‎±1‎ می‌شود.')
-				: t('Tap an edge to put a 1 on it: its coboundary is ±1 on the triangles it is a face of.', 'روی یک یال بزنید تا مقدار ۱ بگیرد: هم‌مرزش روی مثلث‌هایی که این یال وجهشان است ‎±1‎ می‌شود.')}
+				? t('Tap a vertex to put a 1 on it: its coboundary is ±1 on the edges it is a face of.', 'روی یک رأس بزنید تا مقدارش ۱ شود: هم‌مرزش روی یال‌هایی که این رأس وجهشان است، ۱ یا منفیِ ۱ می‌شود.')
+				: t('Tap an edge to put a 1 on it: its coboundary is ±1 on the triangles it is a face of.', 'روی یک یال بزنید تا مقدارش ۱ شود: هم‌مرزش روی مثلث‌هایی که این یال وجهشان است، ۱ یا منفیِ ۱ می‌شود.')}
 		</p>
 		<div class="unit"><TeX tex={unitTeX} /></div>
 	</div>
