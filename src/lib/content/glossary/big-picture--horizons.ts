@@ -54,7 +54,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'k-theory',
 		term: 'K-theory',
-		def: 'A generalized cohomology theory built from vector bundles: \\(K^0(X)\\) consists of formal differences \\([E]-[F]\\) of complex vector bundles over \\(X\\), up to stable equivalence. Created by Atiyah and Hirzebruch in 1959–61, after Grothendieck’s algebraic version.',
+		def: 'A generalized cohomology theory built from vector bundles: \\(K^0(X)\\) consists of formal differences \\([E]-[F]\\) of complex vector bundles over \\(X\\), two bundles counting as the same when adding one trivial bundle to both makes them isomorphic. Created by Atiyah and Hirzebruch in 1959–61, after Grothendieck’s algebraic version.',
 		chapter,
 		anchor: 'k-theory',
 		see: ['bott-periodicity', 'generalized-cohomology-theory']
@@ -62,7 +62,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'bott-periodicity',
 		term: 'Bott periodicity',
-		def: 'Complex K-theory repeats with period two: \\(K^n(\\mathrm{pt})\\) is \\(\\Z\\) for even \\(n\\) and \\(0\\) for odd \\(n\\). Proved by Raoul Bott in 1959.',
+		def: 'Complex K-theory repeats with period two: \\(K^n(\\mathrm{pt})\\) is \\(\\Z\\) for even \\(n\\) and \\(0\\) for odd \\(n\\). Announced by Raoul Bott in 1957 and proved in full in 1959.',
 		chapter,
 		anchor: 'k-theory',
 		see: ['k-theory']
@@ -94,7 +94,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'homotopy-group',
 		term: 'Homotopy group',
-		def: '\\(\\pi_n(X)\\) is the group of homotopy classes of maps from the \\(n\\)-sphere into \\(X\\) that send a chosen point to a chosen point. \\(\\pi_1\\) is the fundamental group; \\(\\pi_n\\) is abelian for \\(n\\ge 2\\). Unlike homology, \\(\\pi_k(S^2)\\) is nonzero for infinitely many \\(k\\).',
+		def: '\\(\\pi_n(X)\\) is the group of homotopy classes of maps from the \\(n\\)-sphere into \\(X\\) that send a chosen point to a chosen point. \\(\\pi_1\\) is the fundamental group; \\(\\pi_n\\) is abelian for \\(n\\ge 2\\). Unlike the homology of \\(S^2\\), which stops at degree 2, \\(\\pi_k(S^2)\\) is nonzero for every \\(k\\ge 2\\).',
 		chapter,
 		anchor: 'homotopy-groups',
 		see: ['fundamental-group', 'hopf-fibration', 'hurewicz-theorem']
@@ -110,7 +110,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'hopf-invariant',
 		term: 'Hopf invariant',
-		def: 'For a map \\(S^3\\to S^2\\), the linking number of the preimages of two points. It does not change under homotopy, and it equals 1 for the Hopf map.',
+		def: 'For a map \\(S^3\\to S^2\\), the linking number of the preimages of two points in general position. It does not change under homotopy, and it equals 1 for the Hopf map.',
 		chapter,
 		anchor: 'hopf-fibration',
 		see: ['hopf-fibration', 'linking-number']
