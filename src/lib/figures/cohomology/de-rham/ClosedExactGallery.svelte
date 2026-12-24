@@ -1,13 +1,15 @@
 <script lang="ts">
 	// Figure: closed versus exact. A gallery of 1-forms on the plane or the
-	// punctured plane, drawn by their arrows. Drag the circle (centre and rim):
-	// the loop integral is computed along it, and compared with the integral of
-	// dω over the disk inside.
+	// punctured plane, drawn by their arrows and, when they are closed, by the level
+	// lines of their local potentials (teal). Drag the circle (centre and rim): the
+	// loop integral is computed along it, and compared with the integral of dω over
+	// the disk inside.
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { circlePoly, clamp, fmt, lineIntegral, regionIntegral, type Vec2 } from '$lib/figures/cohomology/differential-forms/calc';
+	import { isolateMath, t } from '$lib/i18n';
 	import { gallery, TAU } from './derham';
 
 	const W = 640;
@@ -52,6 +54,12 @@
 			}
 		return out;
 	});
+
+	const levelD = $derived(
+		(F.levels ?? [])
+			.map((line) => 'M ' + line.map((p) => px(p).map((v) => v.toFixed(1)).join(' ')).join(' L '))
+			.join(' ')
+	);
 
 	const circleD = $derived.by(() => {
 		const q = px(c);
@@ -115,18 +123,22 @@
 </script>
 
 <div class="gallery">
-	<Svg bind:svg viewBox="0 0 {W} {H}" maxHeight={480} label="Arrows of a 1-form and a circular loop that can be moved and resized.">
+	<Svg bind:svg viewBox="0 0 {W} {H}" maxHeight={480} label={t('Arrows of a 1-form and a circular loop that can be moved and resized.', 'پیکان‌های یک ۱-فرم و طوقه‌ای دایره‌ای که می‌شود جابه‌جایش کرد و اندازه‌اش را عوض کرد.')}>
 		<defs>
 			<clipPath id="gal-clip"><rect x="0" y="0" width={W} height={H} /></clipPath>
 		</defs>
 		<g clip-path="url(#gal-clip)">
 			<path d={circleD} class="disk" class:open={holesIn.length > 0} />
+			{#if levelD}<path d={levelD} class="levels" />{/if}
 			{#each arrows as a, i (i)}
 				<path d={a.d} class="arrow" style="opacity:{a.o}" />
 			{/each}
 			{#each F.holes as h, i (i)}
 				{@const q = px(h)}
 				<circle cx={q[0]} cy={q[1]} r="7" class="hole" />
+				{#if F.holes.length > 1}
+					<text x={q[0]} y={q[1] - 14} class="hole-name">{i ? 'b' : 'a'}</text>
+				{/if}
 			{/each}
 			<path d={circleD} class="loop-halo" />
 			<path d={circleD} class="loop" />
@@ -139,7 +151,7 @@
 			transform="translate({ctr[0]} {ctr[1]})"
 			role="slider"
 			tabindex="0"
-			aria-label="Centre of the loop (arrow keys move it)"
+			aria-label={t('Centre of the loop (arrow keys move it)', 'مرکز طوقه (با کلیدهای جهت جابه‌جا می‌شود)')}
 			aria-valuenow={c[0]}
 			onpointerdown={(e) => down(e, 'c')}
 			onpointermove={move}
@@ -155,7 +167,7 @@
 			transform="translate({rim[0]} {rim[1]})"
 			role="slider"
 			tabindex="0"
-			aria-label="Radius of the loop (arrow keys change it)"
+			aria-label={t('Radius of the loop (arrow keys change it)', 'شعاع طوقه (با کلیدهای جهت عوض می‌شود)')}
 			aria-valuenow={r}
 			onpointerdown={(e) => down(e, 'r')}
 			onpointermove={move}
@@ -168,7 +180,7 @@
 		</g>
 	</Svg>
 	<Controls>
-		<Segmented bind:value={key} label="The 1-form" options={Object.values(gallery).map((g) => ({ value: g.key, label: g.label }))} />
+		<Segmented bind:value={key} label={t('The 1-form', '۱-فرم')} options={Object.values(gallery).map((g) => ({ value: g.key, label: g.label }))} />
 	</Controls>
 	<div class="readout">
 		<div class="forms">
@@ -178,26 +190,29 @@
 		</div>
 		<div class="nums">
 			<div class="row">
-				<span class="cap ui gold">around the loop</span>
+				<span class="cap ui gold">{t('around the loop', 'دورِ طوقه')}</span>
 				{#if isFinite(loop)}
 					<TeX tex={String.raw`\oint_\gamma \omega = ${fmt(loop, 3).replace('−', '-')}${turnsTeX}`} />
 				{:else}
-					<span class="warn ui">the loop runs through a missing point</span>
+					<span class="warn ui">{t('the loop runs through a missing point', 'طوقه از نقطه‌ای می‌گذرد که در صفحه نیست')}</span>
 				{/if}
 			</div>
 			<div class="row">
-				<span class="cap ui violet">inside the disk, where the form is defined</span>
+				<span class="cap ui violet">{t('inside the disk, where the form is defined', 'درون قرص، هر جا که فرم تعریف شده است')}</span>
 				<TeX tex={String.raw`\iint_D d\omega = ${fmt(inside, 3).replace('−', '-')}`} />
-				{#if holesIn.length}<span class="warn ui">The disk contains {holesIn.length === 1 ? 'a missing point' : 'missing points'}.</span>{/if}
+				{#if holesIn.length}<span class="warn ui">{holesIn.length === 1 ? t('The disk contains a missing point.', 'یک نقطهٔ برداشته‌شده در قرص هست.') : t('The disk contains both missing points.', 'هر دو نقطهٔ برداشته‌شده در قرص‌اند.')}</span>{/if}
 			</div>
 			<div class="chips ui">
-				<span class="chip" class:yes={F.closed}>{F.closed ? 'closed' : 'not closed'}</span>
-				<span class="chip" class:yes={F.exact}>{F.exact ? 'exact' : 'not exact'}</span>
+				<span class="chip" class:yes={F.closed}>{F.closed ? t('closed', 'بسته') : t('not closed', 'نابسته')}</span>
+				<span class="chip" class:yes={F.exact}>{F.exact ? t('exact', 'دقیق') : t('not exact', 'نادقیق')}</span>
 			</div>
 		</div>
 		<p class="note">
 			{#if holesIn.length && isFinite(loop) && Math.abs(loop - inside) > 1e-3}
-				The two numbers disagree, and that is no contradiction: the disk is not inside the domain of ω, so Green’s theorem does not apply to it.
+				{t(
+					'The two numbers disagree, and that is no contradiction: the disk is not inside the domain of ω, so Green’s theorem does not apply to it.',
+					isolateMath('این دو عدد یکی نیستند و تناقضی هم در کار نیست: قرص درون دامنهٔ ω جا نمی‌گیرد، پس قضیهٔ گرین دربارهٔ آن چیزی نمی‌گوید.')
+				)}
 			{:else}
 				{F.blurb}
 			{/if}
@@ -212,6 +227,11 @@
 	.disk.open {
 		fill: rgba(242, 141, 182, 0.08);
 	}
+	.levels {
+		fill: none;
+		stroke: rgba(95, 214, 207, 0.34);
+		stroke-width: 1.1;
+	}
 	.arrow {
 		fill: none;
 		stroke: #e9e2cf;
@@ -223,6 +243,16 @@
 		fill: #0a0f22;
 		stroke: var(--rose);
 		stroke-width: 2.2;
+	}
+	.hole-name {
+		fill: var(--rose);
+		font-family: var(--font-body);
+		font-style: italic;
+		font-size: 18px;
+		text-anchor: middle;
+		paint-order: stroke;
+		stroke: rgba(4, 6, 14, 0.9);
+		stroke-width: 4px;
 	}
 	.loop-halo {
 		fill: none;

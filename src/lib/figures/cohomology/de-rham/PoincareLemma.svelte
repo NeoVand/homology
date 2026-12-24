@@ -8,6 +8,7 @@
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { clamp, fmt, type Vec2 } from '$lib/figures/cohomology/differential-forms/calc';
+	import { isolateMath, t } from '$lib/i18n';
 	import { TAU, conePotential, hiddenPQ, segmentAvoidsDisk, starR } from './derham';
 
 	const W = 640;
@@ -29,7 +30,7 @@
 	let field: Float32Array | null = null; // potential per canvas pixel (NaN outside / blocked)
 	let shadow: Uint8Array | null = null;
 
-	function palette(t: number): [number, number, number] {
+	function palette(v: number): [number, number, number] {
 		// deep blue → violet → rose → gold
 		const stops: [number, number, number][] = [
 			[22, 36, 96],
@@ -37,7 +38,7 @@
 			[214, 112, 168],
 			[246, 214, 150]
 		];
-		const x = clamp(t, 0, 1) * 3;
+		const x = clamp(v, 0, 1) * 3;
 		const i = Math.min(2, Math.floor(x));
 		const f = x - i;
 		const a = stops[i];
@@ -138,8 +139,8 @@
 				// ray from c until it leaves the outer circle
 				const b = c[0] * u[0] + c[1] * u[1];
 				const cc = c[0] * c[0] + c[1] * c[1] - R1 * R1;
-				const t = -b + Math.sqrt(b * b - cc);
-				const end: Vec2 = [c[0] + u[0] * t, c[1] + u[1] * t];
+				const far = -b + Math.sqrt(b * b - cc);
+				const end: Vec2 = [c[0] + u[0] * far, c[1] + u[1] * far];
 				const blocked = !segmentAvoidsDisk(c, end, R0);
 				const a0 = px(c);
 				const a1 = px(end);
@@ -159,9 +160,9 @@
 		else while (dth >= 0) dth -= TAU;
 		const pts: string[] = [];
 		for (let i = 0; i <= 80; i++) {
-			const t = i / 80;
-			const r = rc + (rq - rc) * t;
-			const th = tc + dth * t;
+			const f = i / 80;
+			const r = rc + (rq - rc) * f;
+			const th = tc + dth * f;
 			const p = px([r * Math.cos(th), r * Math.sin(th)]);
 			pts.push(`${p[0].toFixed(1)} ${p[1].toFixed(1)}`);
 		}
@@ -216,7 +217,7 @@
 <div class="poincare">
 	<div class="stage">
 		<canvas bind:this={canvas} width={CW} height={CH} aria-hidden="true"></canvas>
-		<svg bind:this={svg} viewBox="0 0 {W} {H}" role="img" aria-label="A region coloured by a potential built along rays from a centre point.">
+		<svg bind:this={svg} viewBox="0 0 {W} {H}" role="img" aria-label={t('A region coloured by a potential built along rays from a centre point.', 'ناحیه‌ای که با پتانسیلی رنگ شده که در راستای پرتوهای یک مرکز ساخته شده است.')}>
 			{#if mode === 'star'}
 				<path d={starOutline} class="outline" />
 				{#each rays as r, i (i)}
@@ -239,7 +240,7 @@
 					transform="translate({cp[0]} {cp[1]})"
 					role="slider"
 					tabindex="0"
-					aria-label="The centre c (arrow keys move it)"
+					aria-label={t('The centre c (arrow keys move it)', isolateMath('مرکز c (با کلیدهای جهت جابه‌جا می‌شود)'))}
 					aria-valuenow={c[0]}
 					onpointerdown={(e) => pdown(e, 'c')}
 					onpointermove={pmove}
@@ -256,7 +257,7 @@
 					transform="translate({qp[0]} {qp[1]})"
 					role="slider"
 					tabindex="0"
-					aria-label="The point q (arrow keys move it)"
+					aria-label={t('The point q (arrow keys move it)', isolateMath('نقطهٔ q (با کلیدهای جهت جابه‌جا می‌شود)'))}
 					aria-valuenow={q[0]}
 					onpointerdown={(e) => pdown(e, 'q')}
 					onpointermove={pmove}
@@ -274,28 +275,38 @@
 	<Controls>
 		<Segmented
 			bind:value={mode}
-			label="Region"
+			label={t('Region', 'ناحیه')}
 			options={[
-				{ value: 'star', label: 'Star-shaped region' },
-				{ value: 'annulus', label: 'Annulus with dθ' }
+				{ value: 'star', label: t('Star-shaped region', 'ناحیهٔ ستاره‌ای') },
+				{ value: 'annulus', label: t('Annulus with dθ', isolateMath('تاج دایره با dθ')) }
 			]}
 		/>
-		<Timeline bind:value={reveal} duration={3} from="centre" to="whole region" label="Integrating outwards along the rays" />
+		<Timeline bind:value={reveal} duration={3} from={t('centre', 'مرکز')} to={t('whole region', 'همهٔ ناحیه')} label={t('Integrating outwards along the rays', 'انتگرال‌گیری از مرکز به بیرون، روی پرتوها')} />
 	</Controls>
 	<div class="readout">
 		{#if mode === 'star'}
 			<div class="eqs">
 				<span><TeX tex={String.raw`f(p) = \int_0^1 \omega_{tp}(p)\,dt`} /></span>
-				<span><TeX tex={String.raw`\Longrightarrow\quad df = \omega \ \ \text{(because } d\omega = 0\text{)}`} /></span>
+				<span><TeX tex={String.raw`\Longrightarrow\quad df = \omega \ \ ${t('\\text{(because $d\\omega = 0$)}', '\\text{(چون $d\\omega = 0$)}')}`} /></span>
 			</div>
-			<p class="note">Each point gets the integral of ω along the straight ray from the centre. The coloured map is the resulting potential, with its level lines; since every ray stays inside the region, every point gets a value.</p>
+			<p class="note">
+				{t(
+					'Each point gets the integral of ω along the straight ray from the centre. The coloured map is the resulting potential, with its level lines; since every ray stays inside the region, every point gets a value.',
+					isolateMath('عددِ هر نقطه انتگرال ω روی پرتوِ راستی است که از مرکز به آن می‌رسد. نقشهٔ رنگی همان پتانسیلی است که به دست می‌آید، با خم‌های ترازش؛ چون همهٔ پرتوها درون ناحیه می‌مانند، هیچ نقطه‌ای بی‌عدد نمی‌ماند.')
+				)}
+			</p>
 		{:else}
 			<div class="routes">
-				<span class="r up"><TeX tex={String.raw`\int_{\text{counterclockwise}} d\theta = ${fmt(up.value, 3).replace('−', '-')}`} /></span>
-				<span class="r down"><TeX tex={String.raw`\int_{\text{clockwise}} d\theta = ${fmt(down.value, 3).replace('−', '-')}`} /></span>
-				<span class="r diff"><TeX tex={String.raw`\text{difference} = ${fmt(up.value - down.value, 4)} = 2\pi`} /></span>
+				<span class="r up"><TeX tex={String.raw`\int_{\text{${t('counterclockwise', 'پادساعتگرد')}}} d\theta = ${fmt(up.value, 3).replace('−', '-')}`} /></span>
+				<span class="r down"><TeX tex={String.raw`\int_{\text{${t('clockwise', 'ساعتگرد')}}} d\theta = ${fmt(down.value, 3).replace('−', '-')}`} /></span>
+				<span class="r diff"><TeX tex={String.raw`\text{${t('difference', 'اختلاف')}} = ${fmt(up.value - down.value, 4)} = 2\pi`} /></span>
 			</div>
-			<p class="note">Rays from c that would cross the hole are blocked (hatched shadow). Going around instead, the two routes from c to q disagree by exactly 2π, wherever you put c and q — so no single potential can exist.</p>
+			<p class="note">
+				{t(
+					'Rays from c that would cross the hole are blocked (hatched shadow). Going around instead, the two routes from c to q disagree by exactly 2π, wherever you put c and q — so no single potential can exist.',
+					isolateMath('پرتوهایی که از c به سوراخ می‌خورند پشت آن را نمی‌بینند (سایهٔ هاشورخورده). اگر سوراخ را دور بزنیم، دو راهِ c به q درست 2π با هم اختلاف دارند، هر جا که c و q را بگذارید؛ پس پتانسیل یکتایی در کار نیست.')
+				)}
+			</p>
 		{/if}
 	</div>
 </div>

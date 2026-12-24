@@ -15,6 +15,7 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { fmt } from '$lib/figures/cohomology/differential-forms/calc';
+	import { t } from '$lib/i18n';
 	import { TAU } from './derham';
 
 	const C = 0.25; // height per radian
@@ -26,9 +27,9 @@
 	let laps = $state(1.35);
 	let innerWidth = $state(1000);
 
-	/** the loop in the plane, t ∈ [0, 1] one lap; returns (X, Y) */
-	function loopXY(m: Mode, t: number): [number, number] {
-		const a = TAU * t;
+	/** the loop in the plane, u ∈ [0, 1] one lap; returns (X, Y) */
+	function loopXY(m: Mode, u: number): [number, number] {
+		const a = TAU * u;
 		if (m === 'around') {
 			const r = 1.35 + 0.22 * Math.sin(3 * a + 0.5);
 			const ph = a + 0.12 * Math.sin(2 * a);
@@ -63,10 +64,10 @@
 		const th0 = -0.6;
 		const th1 = 2 * TAU + 0.6;
 		const helicoid = surfaceGeometry(
-			(u, v, t) => {
+			(u, v, target) => {
 				const r = 0.2 + 1.8 * u;
 				const th = th0 + (th1 - th0) * v;
-				t.set(r * Math.cos(th), Y0 + C * th, -r * Math.sin(th));
+				target.set(r * Math.cos(th), Y0 + C * th, -r * Math.sin(th));
 			},
 			28,
 			220
@@ -83,21 +84,29 @@
 
 		// the base plane: a faint disk with a ring grid
 		const base = glassMesh(
-			surfaceGeometry((u, v, t) => {
+			surfaceGeometry((u, v, target) => {
 				const r = 0.08 + 2.0 * v;
 				const a = TAU * u;
-				t.set(r * Math.cos(a), YB, -r * Math.sin(a));
+				target.set(r * Math.cos(a), YB, -r * Math.sin(a));
 			}, 72, 12),
 			{ opacity: 0.22, grid: [16, 6], gridStrength: 0.25, tint: 'blue', tintMix: 0.35 }
 		);
 		scene.add(base);
 		scene.add(glowPoint([0, YB, 0], { color: 'rose', size: 0.045, halo: 8 }));
 
-		// level labels on the axis
+		// where the angle is a whole number of turns: one landing on every storey, all above the same ray of the floor
 		for (let k = 0; k <= 2; k++) {
 			const y = Y0 + C * TAU * k;
-			label([0.32, y, 0], tex(k === 0 ? '\\theta = 0' : k === 1 ? '\\theta = 2\\pi' : '\\theta = 4\\pi'), {
-				className: 'rose small'
+			scene.add(
+				glowTube(new THREE.LineCurve3(new THREE.Vector3(0.2, y, 0), new THREE.Vector3(2, y, 0)), {
+					color: 'ivory',
+					radius: 0.01,
+					segments: 8,
+					intensity: 0.7
+				})
+			);
+			label([2.38, y, 0], tex(k === 0 ? '\\theta = 0' : k === 1 ? '\\theta = 2\\pi' : '\\theta = 4\\pi'), {
+				className: 'small'
 			});
 		}
 
@@ -181,25 +190,28 @@
 	<Scene3D
 		{setup}
 		height={innerWidth < 640 ? 400 : 500}
-		camera={{ position: [4.6, 1.5, 5.4], target: [0, -0.05, 0], fov: 40 }}
+		camera={{ position: [4.4, 2.1, 6.2], target: [0.15, -0.14, 0], fov: 40 }}
 		controls={{ autoRotate: false, minPolarAngle: 0.25, maxPolarAngle: 2.3 }}
 		animate
-		label="A spiral staircase surface (a helicoid) over the punctured plane, with a loop in the plane and its lift onto the staircase."
+		label={t(
+			'A spiral staircase surface (a helicoid) over the punctured plane, with a loop in the plane and its lift onto the staircase.',
+			'رویه‌ای مانند پلکان مارپیچ (مارپیچ‌واره) بالای صفحهٔ سوراخ‌دار، با طوقه‌ای در صفحه و ترفیع آن روی پلکان.'
+		)}
 	/>
 	<Controls>
 		<Segmented
 			bind:value={mode}
-			label="Loop"
+			label={t('Loop', 'طوقه')}
 			options={[
-				{ value: 'around', label: 'Around the hole' },
-				{ value: 'beside', label: 'Beside the hole' }
+				{ value: 'around', label: t('Around the hole', 'دورِ سوراخ') },
+				{ value: 'beside', label: t('Beside the hole', 'کنار سوراخ') }
 			]}
 		/>
-		<Timeline bind:value={laps} min={0} max={2} duration={6.4} from="start" to="two laps" label="Walking the loop twice" />
+		<Timeline bind:value={laps} min={0} max={2} duration={6.4} from={t('start', 'آغاز')} to={t('two laps', 'دو دور')} label={t('Walking the loop twice', 'دو دور راه رفتن روی طوقه')} />
 	</Controls>
 	<div class="readout">
-		<span class="lbl">angle followed continuously:</span>
-		<span class="eq"><TeX tex={String.raw`\theta_{\text{now}} - \theta_{\text{start}} = ${fmt(swept, 2).replace('−', '-')} \;=\; ${fmt(swept / TAU, 2).replace('−', '-')}\times 2\pi`} /></span>
+		<span class="lbl">{t('angle followed continuously:', 'زاویه، که پیوسته دنبال شده است:')}</span>
+		<span class="eq"><TeX tex={String.raw`\theta_{\text{${t('now', 'اکنون')}}} - \theta_{\text{${t('start', 'آغاز')}}} = ${fmt(swept, 2).replace('−', '-')} \;=\; ${fmt(swept / TAU, 2).replace('−', '-')}\times 2\pi`} /></span>
 	</div>
 </div>
 

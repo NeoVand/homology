@@ -19,6 +19,7 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { isFa, isolateMath, num, t } from '$lib/i18n';
 	import { gallery, TAU } from './derham';
 
 	const ring = (c: Vec2, r: number, n = 6, ph = 0.35, wob = 0.12): Vec2[] =>
@@ -102,7 +103,10 @@
 		{height}
 		extent={2.05}
 		particleOptions={{ count: 520, maxSpeed: 1.6, speed: 0.5 }}
-		label="The swirling field of the angle form around a missing point, with a draggable closed loop."
+		label={t(
+			'The swirling field of the angle form around a missing point, with a draggable closed loop.',
+			'میدان چرخان فرم زاویه دورِ نقطه‌ای که در صفحه نیست، با طوقه‌ای که می‌شود شکلش را عوض کرد.'
+		)}
 	>
 		{#snippet fg(v)}
 			{@const o = v.toPx([0, 0])}
@@ -112,41 +116,46 @@
 				<path d={odometer(v.toPx)} class="odo" />
 				<circle cx={o[0]} cy={o[1]} r="7" class="hole" />
 				<LoopEditor bind:points view={v} {bead} fill={false} moverOffset={[0.55, -0.55]} />
-				<text x={o[0] - 14} y={o[1] + 24} text-anchor="end" class="hole-lbl">0 (missing)</text>
+				<text x={o[0] - 14} y={o[1] + 24} text-anchor="end" class="hole-lbl">{t('0 (missing)', 'مبدأ (برداشته‌شده)')}</text>
 			</svg>
 		{/snippet}
 	</FieldView>
 	<Controls>
-		<span class="lbl ui">Loop:</span>
-		<Button variant="subtle" onclick={() => (points = shapes.once())}>Once around</Button>
-		<Button variant="subtle" onclick={() => (points = shapes.twice())}>Twice around</Button>
-		<Button variant="subtle" onclick={() => (points = shapes.off())}>Not around</Button>
-		<Button variant="subtle" onclick={() => (points = shapes.back())}>Backwards</Button>
+		<span class="lbl ui">{t('Loop:', 'طوقه:')}</span>
+		<Button variant="subtle" onclick={() => (points = shapes.once())}>{t('Once around', 'یک بار دورِ سوراخ')}</Button>
+		<Button variant="subtle" onclick={() => (points = shapes.twice())}>{t('Twice around', 'دو بار دورِ سوراخ')}</Button>
+		<Button variant="subtle" onclick={() => (points = shapes.off())}>{t('Not around', 'کنار سوراخ')}</Button>
+		<Button variant="subtle" onclick={() => (points = shapes.back())}>{t('Backwards', 'وارونه')}</Button>
 		<Segmented
 			bind:value={overlay}
-			label="Show"
+			label={t('Show', 'نمایش')}
 			options={[
-				{ value: 0, label: 'Flow' },
-				{ value: 3, label: 'Angle rays' }
+				{ value: 0, label: t('Flow', 'جریان') },
+				{ value: 3, label: t('Angle rays', 'پرتوهای زاویه') }
 			]}
 		/>
 	</Controls>
 	<div class="readout">
 		<div class="cell">
-			<span class="cap ui">winding number</span>
-			<span class="big">{w}</span>
+			<span class="cap ui">{t('winding number', 'عدد پیچش')}</span>
+			<span class="big">{isFa() ? num(w) : String(w).replace('-', '−')}</span>
 		</div>
 		<div class="cell">
-			<span class="cap ui">computed along the curve</span>
+			<span class="cap ui">{t('computed along the curve', 'محاسبه‌شده روی خم')}</span>
 			<TeX tex={String.raw`\oint_\gamma d\theta = ${fmt(integral, 4).replace('−', '-')}`} />
 		</div>
 		<div class="cell">
-			<span class="cap ui">prediction</span>
+			<span class="cap ui">{t('prediction', 'پیش‌بینی')}</span>
 			<TeX tex={String.raw`2\pi\cdot w = ${wTeX(w)} = ${fmt(TAU * w, 4).replace('−', '-')}`} />
 		</div>
 		<p class="note">
 			{#if minR < 0.06}
-				Careful — the loop is almost touching the missing point, where dθ is not defined.
+				{t(
+					'Careful — the loop is almost touching the missing point, where dθ is not defined.',
+					isolateMath('مراقب باشید: طوقه نزدیک است به نقطهٔ برداشته‌شده بخورد، و dθ آنجا تعریف نشده است.')
+				)}
+			{:else if isFa()}
+				مهره تا اینجا <b>{num(+swept.toFixed(2))}</b> رادیان چرخیده است (مارپیچِ مرکز همین را نشان می‌دهد). حاصل برای هر طوقه‌ای عدد صحیحی دور است.
 			{:else}
 				The bead has swept <b>{fmt(swept, 2)}</b> radians so far (the spiral at the centre). Every loop gives a whole number of turns.
 			{/if}
@@ -179,8 +188,8 @@
 		font-size: 11px;
 		letter-spacing: 0.06em;
 		paint-order: stroke;
-		stroke: rgba(4, 6, 14, 0.85);
-		stroke-width: 3px;
+		stroke: rgba(4, 6, 14, 0.92);
+		stroke-width: 4px;
 	}
 	.lbl {
 		font-size: 0.76rem;
