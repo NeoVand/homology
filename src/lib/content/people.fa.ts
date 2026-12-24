@@ -42,7 +42,7 @@ export const peopleFa: Record<string, string> = {
 	alexander: 'جیمز وادل الکساندر',
 	vietoris: 'لئوپولت ویتوریس',
 	reidemeister: 'کورت رایدمایستر',
-	cech: 'ادوارد چک',
+	cech: 'ادوارد چِک',
 	hopf: 'هاینتس هوپف',
 	alexandrov: 'پاول الکساندروف',
 	'lionel-penrose': 'لایونل پنروز',

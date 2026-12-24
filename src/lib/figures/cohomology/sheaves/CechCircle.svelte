@@ -159,9 +159,9 @@
 		{#if mode === 'three'}
 			<text x="478" y="30" text-anchor="middle" class="cap">{t('the nerve', 'عصب')}</text>
 			{@const e = [
-				{ a: NV.U0, b: NV.U1, v: c01, k: 'c_{01}', lx: -62, ly: 0, bad: false },
+				{ a: NV.U0, b: NV.U1, v: c01, k: 'c_{01}', lx: -51, ly: 0, bad: false },
 				{ a: NV.U1, b: NV.U2, v: c12, k: 'c_{12}', lx: 0, ly: 30, bad: hol !== 0 },
-				{ a: NV.U0, b: NV.U2, v: c02, k: 'c_{02}', lx: 62, ly: 0, bad: false }
+				{ a: NV.U0, b: NV.U2, v: c02, k: 'c_{02}', lx: 51, ly: 0, bad: false }
 			]}
 			{#each e as E (E.k)}
 				{@const col = E.bad ? 'var(--rose)' : 'var(--gold-bright)'}
@@ -243,7 +243,7 @@
 	<div class="readout ui" aria-live="polite">
 		{#if mode === 'three'}
 			<div class="formula">
-				<span class="k">{t('Loop test', 'آزمون حلقه')}</span>
+				<span class="k">{t('Loop test', 'آزمون طوقه')}</span>
 				<TeX tex={`c_{01} + c_{12} - c_{02} = ${sgn(c01)} + ${c12 < 0 ? `(${sgn(c12)})` : c12} - ${c02 < 0 ? `(${sgn(c02)})` : c02} = ${sgn(three.holonomy)}`} />
 			</div>
 		{:else}
