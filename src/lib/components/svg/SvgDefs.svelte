@@ -46,11 +46,13 @@
 				<path d="M1,1.4 L8.4,5 L1,8.6 L2.8,5 Z" fill={c} />
 			</marker>
 		{/each}
-		<filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+		<!-- the region is given in drawing units: measured by the bounding box, it would be empty for an exactly
+		     horizontal or vertical line, and the line would vanish -->
+		<filter id="glow" filterUnits="userSpaceOnUse" x="-5000" y="-5000" width="10000" height="10000">
 			<feGaussianBlur stdDeviation="3" result="b" />
 			<feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
 		</filter>
-		<filter id="glow-strong" x="-50%" y="-50%" width="200%" height="200%">
+		<filter id="glow-strong" filterUnits="userSpaceOnUse" x="-5000" y="-5000" width="10000" height="10000">
 			<feGaussianBlur stdDeviation="6" result="b" />
 			<feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
 		</filter>
