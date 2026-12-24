@@ -3,7 +3,7 @@
 // onto a doughnut, the hexagon of ℝP² onto Boy's surface, and so on.
 import * as THREE from 'three';
 import type { FlatLayout, Pt } from './flat';
-import { glowCore, glowHalo, glowPoint, faceMaterial, setGlowColor, color, shaderColor, glassMesh, type PaletteName } from '$lib/three/materials';
+import { ghostCore, glowCore, glowHalo, glowPoint, faceMaterial, setGlowColor, color, shaderColor, glassMesh, type PaletteName } from '$lib/three/materials';
 import { torus, kleinBottle, boy, mobius, surfaceNormal, type SurfaceFn } from '$lib/three/surfaces';
 
 type Col = PaletteName | number | string;
@@ -75,10 +75,11 @@ export function glassUnderlay(geometry: THREE.BufferGeometry, o: Parameters<type
 	return g;
 }
 
+/** the point for the layout point q, moved by `lift` off the surface (to its outer side, where it has one) */
 export function mapPoint(m: SurfaceMap, q: Pt, lift = 0, target = new THREE.Vector3()) {
 	const [u, v] = m.uv(q);
 	m.fn(u, v, target);
-	if (lift) target.addScaledVector(surfaceNormal(m.fn, Math.min(0.9999, Math.max(1e-4, u)), Math.min(0.9999, Math.max(1e-4, v)), nrm), lift);
+	if (lift) target.addScaledVector(surfaceNormal(m.fn, Math.min(0.9999, Math.max(1e-4, u)), Math.min(0.9999, Math.max(1e-4, v)), nrm), lift * (m.fn.normalSign ?? 1));
 	return target;
 }
 
@@ -106,7 +107,16 @@ class Polyline3 extends THREE.Curve<THREE.Vector3> {
 
 export function tubeAlong(
 	pts: THREE.Vector3[],
-	o: { color?: Col; radius?: number; halo?: boolean; intensity?: number; haloIntensity?: number; haloScale?: number } = {}
+	o: {
+		color?: Col;
+		radius?: number;
+		halo?: boolean;
+		intensity?: number;
+		haloIntensity?: number;
+		haloScale?: number;
+		/** opacity of the parts hidden behind a surface, drawn faintly as in a line drawing (default 0: hidden) */
+		xray?: number;
+	} = {}
 ) {
 	const curve = new Polyline3(pts);
 	const segs = Math.max(8, (pts.length - 1) * 2);
@@ -122,6 +132,11 @@ export function tubeAlong(
 		);
 		halo.renderOrder = 6;
 		g.add(halo);
+	}
+	if (o.xray) {
+		const ghost = new THREE.Mesh(core.geometry, ghostCore(o.color ?? 'gold', o.xray));
+		ghost.renderOrder = 9;
+		g.add(ghost);
 	}
 	return g;
 }
@@ -325,7 +340,7 @@ export function buildFlat3D(
 		triNormal(t) {
 			const { A, B, C } = triGeo[t];
 			const [u, v] = m.uv([(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3]);
-			return surfaceNormal(m.fn, u, v, new THREE.Vector3());
+			return surfaceNormal(m.fn, u, v, new THREE.Vector3()).multiplyScalar(m.fn.normalSign ?? 1);
 		},
 		edgePoints: (e) => edgePts[e]
 	};
@@ -333,7 +348,7 @@ export function buildFlat3D(
 }
 
 /** A thick glowing loop through a list of drawn-vertex layout points (for generators). */
-export function mappedLoop(m: SurfaceMap, pts: Pt[], o: { color?: Col; radius?: number; lift?: number; closed?: boolean } = {}) {
+export function mappedLoop(m: SurfaceMap, pts: Pt[], o: { color?: Col; radius?: number; lift?: number; closed?: boolean; xray?: number } = {}) {
 	const all: THREE.Vector3[] = [];
 	const n = pts.length;
 	const segs = o.closed === false ? n - 1 : n;
@@ -345,5 +360,5 @@ export function mappedLoop(m: SurfaceMap, pts: Pt[], o: { color?: Col; radius?: 
 		all.push(...seg);
 	}
 	const c = o.color ?? 'gold';
-	return tubeAlong(all, { color: c, radius: o.radius ?? 0.026, halo: true, intensity: 1, haloIntensity: 0.6 });
+	return tubeAlong(all, { color: c, radius: o.radius ?? 0.026, halo: true, intensity: 1, haloIntensity: 0.6, xray: o.xray });
 }

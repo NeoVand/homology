@@ -1,6 +1,7 @@
 // The labelled complexes used in chapters 3.3 and 3.4, each with a flat picture.
 // Conventions (AUTHORING §4): integer vertex labels, simplices oriented by
 // increasing label, ∂[v0,…,vk] = Σ (−1)^i [v0,…,v̂i,…,vk].
+import { t } from '$lib/i18n';
 import { SimplicialComplex } from '$lib/math/complex';
 import { buildFlat, type DV, type FlatLayout, type Pt } from './flat';
 import { loopChain, type Chain } from './chains';
@@ -23,6 +24,28 @@ export interface Example {
 	L: FlatLayout;
 	/** a few named cycles worth highlighting */
 	cycles?: NamedCycle[];
+}
+
+/** the name of an example in the language of the page (call it where the name is shown) */
+export function exampleName(ex: { id: string; name: string }): string {
+	const fa: Record<string, string> = {
+		point: 'یک نقطه',
+		'two-points': 'دو نقطه',
+		interval: 'یک یال',
+		circle: 'مثلث توخالی',
+		disk: 'مثلث پُر',
+		sphere: 'چهاروجهی توخالی',
+		'figure-eight': 'هشتِ لاتین',
+		ball: 'چهاروجهی توپُر',
+		torus: 'چنبره (شبکهٔ ۳×۳)',
+		klein: 'بطری کلاین (شبکهٔ ۳×۳)',
+		rp2: 'صفحهٔ تصویری (۶ رأس)',
+		mobius: 'نوار موبیوس (۵ رأس)',
+		genus2: 'رویه با گونهٔ ۲',
+		annulus: 'تاج دایره',
+		'holed-triangle': 'مثلثی با یک حفره'
+	};
+	return t(ex.name, fa[ex.id] ?? ex.name);
 }
 
 const SQ3 = Math.sqrt(3);
