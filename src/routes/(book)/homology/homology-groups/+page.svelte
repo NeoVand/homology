@@ -56,7 +56,7 @@
 
 <p class="lead">This chapter turns both observations into arithmetic. The machine is already assembled: <Ref to="homology/chains" /> gave us chains, the boundary operator \(\partial\), and the one law that makes everything work, \(\partial\partial = 0\). What we have not yet done is turn the crank. The result is the <em>homology group</em>, and its definition fits on one line: \(H_k = Z_k / B_k\), “cycles modulo boundaries”.</p>
 
-<p>Once that line makes sense in pictures, the rest is payoff. The holes of a space become the elements of a group, and counting them, twice-round loops and all, becomes computing the ranks of matrices. Seven test spaces, from a single point to a torus, give up their homology to a few lines of arithmetic. The Euler characteristic of <Ref to="topology/euler-characteristic" /> turns out to have been homology in disguise. And the last surface we try sets a puzzle that only the integers can solve.</p>
+<p>Once that line makes sense in pictures, the rest is payoff. The holes of a space become the elements of a group, and counting them, twice-round loops and all, becomes computing the ranks of matrices. Seven test spaces, from a single point to a torus, give up their homology to a few lines of arithmetic. The Euler characteristic of <Ref to="topology/euler-characteristic" /> turns out to have been homology in disguise. And the last surface we try sets a puzzle that arithmetic mod 2 cannot solve.</p>
 
 <Ahead>
 	<p>This is the central definition of the book, and every later chapter leans on it. In <Ref to="homology/invariance" /> continuous maps push homology classes around, which proves the fixed-point theorems. In <Ref to="homology/exact-sequences" /> we compute homology by cutting spaces into pieces. Persistent homology (<Ref to="homology/persistence" />) watches classes being born and dying as data grows. And all of cohomology, Part IV, is this same construction with the arrows reversed. If you read one chapter of the book slowly, make it this one.</p>
@@ -153,7 +153,7 @@
 
 <p>Play with it for a minute. Three things stand out. However wildly you push, the badge stays the same, because every push adds a boundary. The violet region \(c\) is the surface swept out between the old cycle and the new one: \(z' - z = \partial c\) says that \(z\) and \(z'\) together form the rim of \(c\). And no amount of pushing makes “once around” zero. To collapse the loop you would have to push it across the hole, and the hole contains no triangles.</p>
 
-<p>Now switch to the triangle with a hole, a picture borrowed from Daniel Tubbenhauer’s short video lecture <em>What is…homology intuitively?</em> <Cite k="tubbenhauer2021" />. Start from the rim, twelve edges long, and shrink-wrap it onto the hole one push at a time, until it is a loop of three edges. It takes at least fifteen pushes, one for each triangle: when you arrive, the violet chain covers every triangle exactly once, so rim minus hug is the boundary of everything in between. Then try to make the little loop vanish. You cannot, and the hole is the reason.</p>
+<p>Now switch to the triangle with a hole, a picture borrowed from Daniel Tubbenhauer’s short video lecture <em>What is…homology intuitively?</em> <Cite k="tubbenhauer2021" />. Start from the rim, twelve edges long, and shrink-wrap it onto the hole one push at a time, until it is a loop of three edges. It takes at least fifteen pushes, one for each triangle: when you arrive, the violet chain covers every triangle exactly once, so the rim minus the little loop is the boundary of everything in between. Then try to make the little loop vanish. You cannot, and the hole is the reason.</p>
 
 <p>So there are three ways to hold a homology class in your head, and each is useful at different moments.</p>
 
@@ -191,7 +191,7 @@
 <p>In data science the Betti numbers are often written \(\beta_k\). Roughly: \(b_0\) counts pieces, \(b_1\) counts independent loops that bound nothing, \(b_2\) counts enclosed cavities, and so on up the dimensions.</p>
 
 <Warning title="Groups are not always lattices">
-	<p>In general \(H_k(K) \cong \Z^{b_k} \oplus T\), where \(T\) is a finite group called the <em>torsion</em> (recall the classification of finitely generated abelian groups in <Ref to="foundations/abelian-groups" />). None of the seven test spaces below has any, but torsion is the star of the next chapter, where it is exactly what tells a torus from a Klein bottle. The rank \(b_k\) ignores \(T\).</p>
+	<p>In general \(H_k(K) \cong \Z^{b_k} \oplus T\), where \(T\) is a finite group called the <em>torsion</em> (recall the classification of finitely generated abelian groups in <Ref to="foundations/abelian-groups" />). None of the seven test spaces below has any, but torsion is the star of the next chapter, where it tells a torus from a Klein bottle. The rank \(b_k\) ignores \(T\).</p>
 </Warning>
 
 <p>Over a field, computing Betti numbers needs nothing but the ranks of the boundary matrices. Write \(n_k\) for the number of \(k\)-simplices of \(K\).</p>
@@ -487,7 +487,7 @@
 
 <p>You can watch the cancellation in Figure 3.3.3. Every ribbon joins squares of one column to equally many squares of the next, and neighbouring columns count with opposite signs. So take all the ribbons away, together with the squares they join (the figure has a switch for it): the alternating sum does not change, and only the holes are left.</p>
 
-<p>Figure 3.3.9 tells the same story as a film. Build a complex one simplex at a time, always adding faces before the simplices they bound. Each new \(k\)-simplex does exactly one of two things. Either its boundary was already a boundary, and then it creates a new \(k\)-cycle (\(b_k\) goes up by one), or its boundary was a cycle that did not yet bound, and then it fills that cycle in (\(b_{k-1}\) goes down by one). In both cases \(\chi\) changes by \((-1)^k\), and so does \(b_0 - b_1 + b_2 - \cdots\). The two alternating sums start equal (both \(0\) for the empty complex) and change in lockstep, so they are always equal.</p>
+<p>Figure 3.3.9 tells the same story as a film. Build a complex one simplex at a time, always adding faces before the simplices they bound. With coefficients in a field, each new \(k\)-simplex does exactly one of two things. Either its boundary was already a boundary, and then it creates a new \(k\)-cycle (\(b_k\) goes up by one), or its boundary was a cycle that did not yet bound, and then it fills that cycle in (\(b_{k-1}\) goes down by one). In both cases \(\chi\) changes by \((-1)^k\), and so does \(b_0 - b_1 + b_2 - \cdots\). The two alternating sums start equal (both \(0\) for the empty complex) and change in lockstep, so they are always equal.</p>
 
 <p>The ledger is also an algorithm. Cecil Delfinado and Herbert Edelsbrunner used it to compute Betti numbers one simplex at a time <Cite k="delfinado-edelsbrunner1995" />, and pairing each killer with the class it kills is where persistent homology begins (<Ref to="homology/persistence" />).</p>
 
@@ -611,7 +611,7 @@
 		<li>Point \(\Z\); two points \(\Z^2\); circle \(\Z, \Z\); disk \(\Z, 0, 0\); sphere \(\Z, 0, \Z\); figure eight \(\Z, \Z^2\); torus \(\Z, \Z^2, \Z\).</li>
 		<li>\(H_0 \cong \Z^c\), where \(c\) is the number of pieces. Reduced homology removes one \(\Z\) from \(H_0\), so that a point has no homology at all and \(\tilde H_k(S^n)\) is \(\Z\) exactly in degree \(n\).</li>
 		<li>Euler–Poincaré: \(\chi = \sum (-1)^k n_k = \sum (-1)^k b_k\). Every simplex either creates or kills one class.</li>
-		<li>Mod 2, the torus and the Klein bottle both have Betti numbers \(1, 2, 1\). Telling them apart needs integer coefficients and torsion, the subject of the next chapter.</li>
+		<li>Mod 2, the torus and the Klein bottle both have Betti numbers \(1, 2, 1\). Integer coefficients tell them apart, and the difference comes from torsion, the subject of the next chapter.</li>
 	</ul>
 </Recap>
 
