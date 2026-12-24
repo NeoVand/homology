@@ -26,8 +26,10 @@
 	import ExcisionPicture from '$lib/figures/homology/exact-sequences/ExcisionPicture.svelte';
 	import CircleArcs from '$lib/figures/homology/exact-sequences/CircleArcs.svelte';
 	import MVSphere from '$lib/figures/homology/exact-sequences/MVSphere.svelte';
+	import SliceSurfaces from '$lib/figures/homology/exact-sequences/SliceSurfaces.svelte';
 	import MVSquares from '$lib/figures/homology/exact-sequences/MVSquares.svelte';
 	import MobiusDouble from '$lib/figures/homology/exact-sequences/MobiusDouble.svelte';
+	import RimWalk from '$lib/figures/homology/exact-sequences/RimWalk.svelte';
 	import CellularCalc from '$lib/figures/homology/exact-sequences/CellularCalc.svelte';
 </script>
 
@@ -89,7 +91,7 @@
 
 <Question>
 	<p>
-		Suppose \(0\to\Z\to G\to\Z/2\to0\) is exact. What can \(G\) be? Since \(G/\Z\cong\Z/2\), the group \(G\) is built from one copy of \(\Z\) and one “half step”. The two examples above show both possibilities. Either \(G\cong\Z\), and the half step is a new element whose double is the generator of the old \(\Z\) (the old \(\Z\) sits inside the new one as the even numbers); or \(G\cong\Z\oplus\Z/2\), and the half step is an element of order two. These are the only two. Exactness narrows things down; it does not always decide.
+		Suppose \(0\to\Z\to G\to\Z/2\to0\) is an exact sequence of abelian groups. What can \(G\) be? Since \(G/\Z\cong\Z/2\), the group \(G\) is built from one copy of \(\Z\) and one “half step”. The two examples above show both possibilities. Either \(G\cong\Z\), and the half step is a new element whose double is the generator of the old \(\Z\) (the old \(\Z\) sits inside the new one as the even numbers); or \(G\cong\Z\oplus\Z/2\), and the half step is an element of order two. These are the only two. Exactness narrows things down; it does not always decide.
 	</p>
 </Question>
 
@@ -99,7 +101,7 @@
 
 <KeyIdea>
 	<p>
-		A chain complex is exact exactly when all its homology groups are zero. <strong>Homology measures the failure of exactness</strong>: the gap between “killed by the next map” and “produced by the previous one”. In Figure 3.6.1, teal beads are killed and gold rings are produced. Exactness means every teal bead wears a ring and every ring sits on a teal bead.
+		A chain complex is exact exactly when all its homology groups are zero. <strong>Homology measures the failure of exactness</strong>: the gap between “killed by the next map” and “produced by the previous one”. In Figure 3.6.1 a coloured bead is killed by the next map, and a gold ring marks what the previous map produced. Exactness means that every coloured bead wears a ring and every ring sits on a coloured bead. A coloured bead without a ring is a gap, and the figure paints it rose.
 	</p>
 </KeyIdea>
 
@@ -115,10 +117,10 @@
 	<li>\(G\xrightarrow{\ g\ }H\xrightarrow{\ h\ }K\) with \(h\circ g = 0\). The homology at \(H\) is \(\ker h/\im g\), which vanishes exactly when every element that \(h\) kills comes from \(G\).</li>
 </ul>
 
-<Figure num="3.6.1" title="Exactness, bead by bead" hint="Change m and k · hover a bead in the middle column">
+<Figure num="3.6.1" title="Exactness, bead by bead" hint="Change m and k · touch a bead to follow it">
 	<ExactBeads />
 	{#snippet caption()}
-		The sequence \(0\to\Z\xrightarrow{\times m}\Z\xrightarrow{\bmod k}\Z/k\to0\), with each group drawn as beads. Teal beads lie in the <em>kernel</em> of the next map, and gold rings mark the <em>image</em> of the previous one. With \(m = k\) the sequence is exact. With \(m = 4\), \(k = 2\) the beads \(\pm2,\pm6\) are teal but unringed: a gap \(2\Z/4\Z\cong\Z/2\), which is a homology group. With \(m = 2\), \(k = 4\) the ringed bead \(2\) is not even in the kernel, so this is not a chain complex at all.
+		The sequence \(0\to\Z\xrightarrow{\times m}\Z\xrightarrow{\bmod k}\Z/k\to0\), with each group drawn as beads. Coloured beads lie in the <em>kernel</em> of the next map, and gold rings mark the <em>image</em> of the previous one. With \(m = k\) the sequence is exact. With \(m = 4\), \(k = 2\) the beads \(\pm2,\pm6\) are in the kernel but wear no ring, so they turn rose: the gap \(2\Z/4\Z\cong\Z/2\) is a homology group. With \(m = 2\), \(k = 4\) the ringed bead \(2\) is not even in the kernel, so this is not a chain complex at all.
 	{/snippet}
 </Figure>
 
@@ -183,7 +185,7 @@
 <Figure num="3.6.2" title="The zig-zag, with real chains" hint="Step through, or press play">
 	<ZigZag />
 	{#snippet caption()}
-		The connecting map for \(X\) = a filled triangle and \(A\) = its boundary circle, where \(C_n(X,A) = C_n(X)/C_n(A)\) (Section 3). Start with the whole triangle, a relative cycle in the top-right cell. Lift it, take its boundary, and pull back to \(A\). The answer is the loop around the triangle. So \(\partial_*\) sends “the disk” to “its rim”, giving \(H_2(X,A)\cong H_1(A)\cong\Z\).
+		The connecting map for \(X\) = a filled triangle and \(A\) = its boundary circle, where \(C_n(X,A) = C_n(X)/C_n(A)\) (Section 3). Start with the whole triangle, a relative cycle in the top-right cell. Lift it, take its boundary, and pull back to \(A\). The answer is the loop around the triangle. In \(X\) it is a boundary (teal), but in \(A\) it is a cycle that bounds nothing (gold). So \(\partial_*\) sends “the disk” to “its rim”, giving \(H_2(X,A)\cong H_1(A)\cong\Z\).
 	{/snippet}
 </Figure>
 
@@ -237,14 +239,14 @@
 <Figure num="3.6.3" title="Crushing the rim" hint="Play or scrub the crush · drag to rotate">
 	<CrushDisk />
 	{#snippet caption()}
-		A disk \(D^2\) whose gold boundary circle \(A = S^1\) is squeezed to a single point. The disk curls up into a sphere, \(D^2/S^1\cong S^2\). The whole disk, a relative \(2\)-cycle of \((D^2,S^1)\), becomes the \(2\)-cycle that fills the sphere. Relative homology is homology after crushing: \(H_n(D^2,S^1)\cong\tilde H_n(S^2)\).
+		A disk \(D^2\) whose gold boundary circle \(A = S^1\) is squeezed to a single point. The disk curls up into a sphere, \(D^2/S^1\cong S^2\). The whole disk, a relative \(2\)-cycle of \((D^2,S^1)\), becomes a \(2\)-cycle that covers the whole sphere once. Relative homology is homology after crushing: \(H_n(D^2,S^1)\cong\tilde H_n(S^2)\).
 	{/snippet}
 </Figure>
 
 <Definition id="def-good-pair">
 	{#snippet head()}Good pair{/snippet}
 	<p>
-		A pair \((X,A)\) is <dfn>good</dfn> if \(A\) is a nonempty closed subspace of \(X\) that is a <Term t="deformation-retraction">deformation retract</Term> of some neighbourhood of itself in \(X\). Every subcomplex of a simplicial or cell complex qualifies: it can be thickened slightly, and the thickening shrinks back onto it.
+		A pair \((X,A)\) is <dfn>good</dfn> if \(A\) is a nonempty closed subspace of \(X\) that is a <Term t="deformation-retraction">deformation retract</Term> of some neighbourhood of itself in \(X\). Every nonempty subcomplex of a simplicial or cell complex qualifies: it can be thickened slightly, and the thickening shrinks back onto it.
 	</p>
 </Definition>
 
@@ -273,15 +275,9 @@
 	</p>
 	\[ 0 = \tilde H_k(D^n)\to H_k(D^n,S^{n-1})\xrightarrow{\ \partial_*\ }\tilde H_{k-1}(S^{n-1})\to\tilde H_{k-1}(D^n) = 0. \]
 	<p>
-		By the first pattern in the conveyor-belt box, \(\partial_*\) is an isomorphism: \(H_k(D^n,S^{n-1})\cong\tilde H_{k-1}(S^{n-1})\). In particular \(H_n(D^n,S^{n-1})\cong\Z\), generated by the whole disk, whose boundary is the whole sphere.
+		By the first pattern in the conveyor-belt box, \(\partial_*\) is an isomorphism: \(H_k(D^n,S^{n-1})\cong\tilde H_{k-1}(S^{n-1})\). In particular \(H_n(D^n,S^{n-1})\cong\tilde H_{n-1}(S^{n-1})\cong\Z\), generated by the whole disk, whose boundary is the whole sphere. (That \(\tilde H_{n-1}(S^{n-1})\cong\Z\) for every \(n\) is proved in Section 5; you have already computed the first few cases.)
 	</p>
 </Example>
-
-<Remark title="Local homology, and a promise kept">
-	<p>
-		The groups \(H_k(\R^n,\R^n\setminus\{0\})\) are the <dfn>local homology</dfn> of \(\R^n\) at a point. By the same long exact sequence they equal \(\tilde H_{k-1}(\R^n\setminus\{0\})\cong\tilde H_{k-1}(S^{n-1})\), which is \(\Z\) for \(k = n\) and \(0\) otherwise. Local homology only depends on a neighbourhood of the point (by excision, next). So a homeomorphism between open subsets of \(\R^m\) and \(\R^n\) forces \(m = n\) — the local version of invariance of dimension promised in <Ref to="homology/invariance" hash="dimension-and-jordan" />.
-	</p>
-</Remark>
 
 <h3>Excision</h3>
 
@@ -296,22 +292,59 @@
 	\[ H_n(X\setminus Z,\,A\setminus Z)\;\cong\;H_n(X,A)\quad\text{for all } n. \]
 </Theorem>
 
-<Figure num="3.6.4" title="Excision">
+<p>
+	For a simplicial complex this is a tautology. Let \(A\) be a subcomplex of \(X\). A chain of \(X\) modulo chains of \(A\) is a combination of the simplices of \(X\) that do <em>not</em> lie in \(A\), and nothing else. Now cut away simplices of \(A\), any you like, as long as what is left is still a complex. The simplices outside \(A\) are all still there, with the same boundaries, so the relative chain complex is not merely equivalent to the old one: it is the old one. Try to spoil it.
+</p>
+
+<Figure num="3.6.4" title="Cut away what does not count" hint="Cut triangles by clicking, or drag across several · try a blue one too">
 	<ExcisionPicture />
 	{#snippet caption()}
-		Relative homology ignores everything in \(A\). So cutting out a piece \(Z\) that sits deep inside \(A\), away from its edge, changes nothing: \(H_n(X\setminus Z, A\setminus Z)\cong H_n(X,A)\).
+		\(X\) is the whole triangulated disk and \(A\) is the teal collar, including the gold rim where it meets the blue part. Relative homology counts only the blue simplices, the ones outside \(A\). Cut away as much of the collar as you like, and \(H_2(X\setminus Z, A\setminus Z)\cong\Z\) stays, generated by the sum of the blue triangles. Cut a single blue triangle and it is gone.
 	{/snippet}
 </Figure>
 
 <p>
-	As a statement this is almost a tautology; as a proof it has one genuine idea. A singular simplex may be large, straddling both \(Z\) and the outside of \(A\). But it can be chopped by repeated barycentric subdivision into simplices so small that each one lies either inside \(A\) or outside \(Z\), and chopping does not change homology classes. That is an honest sketch; the details take a few pages <Cite k="hatcher2002" loc="Thm 2.20" />.
+	For singular homology the same statement needs one genuine idea. A singular simplex may be large, straddling both \(Z\) and the outside of \(A\), and then no cut respects it. The cure is to chop it up by repeated barycentric subdivision (<Ref to="topology/simplicial-complexes" hash="barycentric-subdivision" />) until each piece lies either inside \(A\) or outside \(Z\). Compactness guarantees that this happens after finitely many rounds. If it did not, there would be ever smaller pieces lying in neither set, and they would accumulate at some point of the simplex. That point has a whole neighbourhood which maps into the interior of \(A\) or to the outside of the closure of \(Z\), and the neighbourhood swallows all sufficiently small pieces near the point. Finally, chopping changes a cycle only by a boundary. That is an honest sketch; the details take a few pages <Cite k="hatcher2002" loc="Thm 2.20" />.
 </p>
 
 <Warning>
 	<p>
-		The hypothesis matters: \(Z\) must stay away from the edge of \(A\). If you excise a set that touches the frontier of \(A\), you can change the relative homology. Excision is what makes homology <em>local</em>: it lets us study a space one region at a time. That is exactly what the next section exploits.
+		The hypothesis matters: \(Z\) must stay away from the edge of \(A\). Take the disk \(X = D^2\) with \(A = S^1\), and cut out all of \(A\), so that \(Z = A\). What remains is an open disk relative to the empty set, with \(H_2 = 0\), while \(H_2(D^2,S^1)\cong\Z\). The disk has lost its rim, and its boundary no longer has anywhere to go. (In the figure you could cut right up to the gold rim, because the rim itself always stayed.)
 	</p>
 </Warning>
+
+<h3 id="local-homology">Local homology: a space seen from one point</h3>
+
+<p>
+	Excision is what makes homology <em>local</em>: it lets us study a space one region at a time. Push that to the extreme and look at a single point \(x\), by ignoring every chain that misses it.
+</p>
+
+<Definition id="def-local">
+	{#snippet head()}Local homology{/snippet}
+	<p>The <dfn>local homology</dfn> groups of \(X\) at a point \(x\) are the relative groups \(H_k(X,\,X\setminus\{x\})\).</p>
+</Definition>
+
+<p>
+	They depend only on what \(X\) looks like near \(x\). If \(N\) is a neighbourhood of \(x\), excising everything outside \(N\) gives \(H_k(N, N\setminus\{x\})\cong H_k(X, X\setminus\{x\})\). (Here we assume that the single point \(\{x\}\) is a closed set, as it is in every space of this book.) In a triangulated space we can choose \(N\) to be a small cone with its tip at \(x\), over a base \(L\) that consists of the points at a small fixed distance from \(x\). The cone is contractible, and without its tip it deformation retracts onto \(L\). So the long exact sequence of the pair \((N, N\setminus\{x\})\) gives
+</p>
+\[ H_k(X,\,X\setminus\{x\})\;\cong\;\tilde H_{k-1}(L). \]
+<p>
+	This \(L\) is the small sphere of the small-sphere test (<Ref to="topology/manifolds" hash="small-sphere-test" />), and now the test is a proof:
+</p>
+<ul>
+	<li><strong>A point of \(\R^n\)</strong>, or of any \(n\)-manifold without boundary: \(L\) is a sphere \(S^{n-1}\), and the local homology is \(\Z\) in degree \(n\) and \(0\) in every other degree.</li>
+	<li><strong>A point on the rim</strong> of a manifold with boundary: \(L\) is half a sphere, which is contractible, so all local homology vanishes. No homeomorphism can take a rim point to an interior point.</li>
+	<li><strong>A point where two planes cross</strong> in space: \(L\) is two circles that meet in two points, a connected graph with \(2\) vertices and \(4\) edges, so the local homology is \(\tilde H_1(L)\cong\Z^3\) in degree \(2\). That happens at no point of any manifold. The crossing planes are not a manifold, however you bend them.</li>
+</ul>
+
+<Corollary id="cor-local-dimension">
+	{#snippet head()}Dimension is a local matter{/snippet}
+	<p>If a nonempty open subset of \(\R^m\) is homeomorphic to an open subset of \(\R^n\), then \(m = n\).</p>
+</Corollary>
+
+<p>
+	A homeomorphism preserves local homology, and the degree in which it is \(\Z\) is \(m\) on one side and \(n\) on the other. This is the local version of invariance of dimension promised in <Ref to="homology/invariance" hash="dimension-and-jordan" />, and it is why a manifold has a well-defined dimension.
+</p>
 
 <!-- ───────────────────────────────────────────────────────────────────── -->
 <h2 id="mayer-vietoris">The Mayer–Vietoris sequence</h2>
@@ -345,12 +378,15 @@
 </p>
 \[ 0\to C_\bullet(U\cap V)\xrightarrow{\ x\mapsto(x,-x)\ }C_\bullet(U)\oplus C_\bullet(V)\xrightarrow{\ (u,v)\mapsto u+v\ }C_\bullet(U+V)\to0. \]
 <p>
-	The zig-zag lemma makes it long. Then the subdivision argument behind excision shows that the “small” chains \(C_\bullet(U+V)\) have the same homology as all of \(C_\bullet(X)\). Again, that last step is a sketch; the full proof is in <Cite k="hatcher2002" loc="§2.2" text />.
+	Check the exactness. The first map is injective, and the second is surjective by the definition of \(C_n(U+V)\). A pair \((u,v)\) goes to \(0\) exactly when \(v = -u\), and then \(u\) is a chain in \(U\) and also in \(V\), so it comes from \(U\cap V\). The zig-zag lemma now makes the sequence long, and its connecting map is the \(\partial[z] = [\partial u]\) of the theorem: lift \(z\) to \((u,v)\), take boundaries, and recognize \((\partial u,\partial v) = (\partial u,-\partial u)\) as the image of \(\partial u\).
+</p>
+<p>
+	What is left is to compare \(C_\bullet(U+V)\) with all of \(C_\bullet(X)\). If \(X\) is a simplicial complex and \(U\) and \(V\) are subcomplexes that cover it, every simplex lies in one of the two, so the complexes are equal and the proof is complete. For open sets and singular chains, the subdivision argument behind excision does the work. Every cycle can be chopped until each simplex lies in \(U\) or in \(V\), without changing its class, so the “small” chains have the same homology as all chains <Cite k="hatcher2002" loc="Prop. 2.21" />.
 </p>
 
 <Warning>
 	<p>
-		The hypothesis that the interiors cover \(X\) is not decoration. Split the interval \(X = [0,1]\) as \(U = [0,\tfrac12]\) and \(V = (\tfrac12,1]\). Their union is \(X\) and their intersection is empty, so the sequence would read \(0\to H_0(U)\oplus H_0(V)\to H_0(X)\to 0\) and predict \(H_0(X)\cong\Z^2\): two pieces. But the interval is connected. What went wrong is that neither \(U\) nor \(V\) contains a neighbourhood of the point \(\tfrac12\), so nothing records how the two halves touch. Overlapping open sets, or subcomplexes of a simplicial complex, are always safe.
+		The hypothesis that the interiors cover \(X\) is not decoration. Split the interval \(X = [0,1]\) as \(U = [0,\tfrac12]\) and \(V = (\tfrac12,1]\). Their union is \(X\) and their intersection is empty, so the sequence would read \(0\to H_0(U)\oplus H_0(V)\to H_0(X)\to 0\) and predict \(H_0(X)\cong\Z^2\): two pieces. But the interval is connected. What went wrong is that neither \(U\) nor \(V\) contains a neighbourhood of the point \(\tfrac12\), so nothing records how the two halves touch. Two open sets that cover \(X\) are always safe, and so are two subcomplexes that cover a simplicial complex.
 	</p>
 </Warning>
 
@@ -360,18 +396,18 @@
 	</p>
 	\[ \underbrace{H_1(U)\oplus H_1(V)}_{0}\to H_1(S^1)\xrightarrow{\ \partial\ }\underbrace{H_0(U\cap V)}_{\Z^2}\xrightarrow{\ \Phi\ }\underbrace{H_0(U)\oplus H_0(V)}_{\Z^2}\to H_0(S^1)\to 0. \]
 	<p>
-		Each of \(p\) and \(q\) is a point of \(U\) and of \(V\), so \(\Phi(x[p] + y[q]) = (x+y,\,-(x+y))\). Its kernel consists of the multiples of \([p]-[q]\), a copy of \(\Z\). Exactness on the left makes \(\partial\) injective, and exactness in the middle makes its image equal to \(\ker\Phi\). Therefore
+		Each of \(p\) and \(q\) is a point of \(U\) and of \(V\), so \(\Phi(x[p] + y[q]) = (x+y,\,-(x+y))\). Its kernel consists of the multiples of \([p]-[q]\), a copy of \(\Z\). Exactness at \(H_1(S^1)\) makes \(\partial\) injective, because the group before it is \(0\), and exactness at \(H_0(U\cap V)\) makes the image of \(\partial\) equal to \(\ker\Phi\). Therefore
 	</p>
 	\[ H_1(S^1)\;\cong\;\ker\Phi\;\cong\;\Z. \]
 	<p>
-		The generator is the loop \(z\) that runs up through \(U\) and back down through \(V\): cutting it as \(z = u + v\) gives \(\partial u = p - q\). So the circle’s hole is detected as a mismatch: the two pieces of the overlap are joined to each other through \(U\), and again through \(V\), but not inside the overlap itself. The Euler count at the start of the chapter got the number right; the sequence points at the loop.
+		The generator is the loop \(z\) that runs from \(q\) over the top to \(p\), inside \(U\), and back along the bottom, inside \(V\): cutting it as \(z = u + v\) gives \(\partial u = p - q\). So the circle’s hole is detected as a mismatch: the two pieces of the overlap are joined to each other through \(U\), and again through \(V\), but not inside the overlap itself. The Euler count at the start of the chapter got the number right; the sequence points at the loop.
 	</p>
 </Example>
 
-<Figure num="3.6.5" title="A circle from two arcs">
+<Figure num="3.6.5" title="A circle from two arcs" hint="Pull the arcs apart · drag p and q">
 	<CircleArcs />
 	{#snippet caption()}
-		The upper arc \(U\) (blue) and the lower arc \(V\) (violet) overlap in two short pieces (gold). The loop \(z\) splits as \(u + v\). The loose ends of \(u\) are the points \(p\) and \(q\), in different pieces of the overlap, and the connecting map sends \([z]\) to \([\partial u] = [p] - [q]\).
+		The upper arc \(U\) (blue) and the lower arc \(V\) (violet) overlap in two short pieces (gold). The loop \(z\) splits as \(u + v\). Pull the arcs apart and the loose ends of \(u\) appear, at \(p\) and \(q\), in different pieces of the overlap. The connecting map sends \([z]\) to \([\partial u] = [p] - [q]\). Drag the two points: cutting somewhere else moves \(p\) and \(q\) inside their pieces, but never changes this class.
 	{/snippet}
 </Figure>
 
@@ -398,7 +434,7 @@
 </History>
 
 <p>
-	Neither of them wrote down an exact sequence. The word “exact” was coined in 1947 by John Kelley and Everett Pitcher, who also proved the zig-zag lemma of Section 2 <Cite k="kelley-pitcher1947" />, and the Mayer–Vietoris sequence took its modern form in Eilenberg and Steenrod’s <em>Foundations of Algebraic Topology</em> <Cite k="eilenberg-steenrod1952,weibel1999" />. Hatcher calls it “the analog for homology of van Kampen’s theorem” for the fundamental group <Cite k="hatcher2002" loc="Ch. 2 introduction" />.
+	Neither of them wrote down an exact sequence. The idea goes back to Witold Hurewicz in 1941. The word “exact” first appeared in print in 1947, in a paper by John Kelley and Everett Pitcher that also proves the zig-zag lemma of Section 2 <Cite k="kelley-pitcher1947" />, and the Mayer–Vietoris sequence took its modern form in Eilenberg and Steenrod’s <em>Foundations of Algebraic Topology</em> <Cite k="eilenberg-steenrod1952,weibel1999" />. Hatcher calls it “the analog for homology of van Kampen’s theorem” for the fundamental group <Cite k="hatcher2002" loc="Ch. 2 introduction" />.
 </p>
 
 <!-- ───────────────────────────────────────────────────────────────────── -->
@@ -445,6 +481,45 @@
 	</p>
 </Question>
 
+<h3 id="jordan-curve">The Jordan curve theorem, as promised</h3>
+
+<p>
+	A simple closed curve \(C\) in the plane has an inside and an outside, however wild it is. The last chapter stated this theorem (<Ref to="homology/invariance" hash="dimension-and-jordan" />) and owed you the proof. Mayer–Vietoris pays the debt in two steps <Cite k="hatcher2002" loc="Prop. 2B.1" />. It is easier to work on the sphere \(S^2\), the plane with one point added at infinity. An <em>arc</em> in \(S^2\) means a subset homeomorphic to \([0,1]\).
+</p>
+
+<Lemma id="lem-arc">
+	{#snippet head()}An arc does not separate the sphere{/snippet}
+	<p>If \(B\subset S^2\) is an arc, then \(\tilde H_k(S^2\setminus B) = 0\) for every \(k\). In particular \(S^2\setminus B\) is path-connected.</p>
+</Lemma>
+
+<Proof>
+	<p>
+		Suppose some cycle \(z\) in \(S^2\setminus B\) is not a boundary there (for \(k = 0\), take \(z\) with coefficients adding up to \(0\)). Cut \(B\) at its midpoint \(m\) into two halves \(B_1\) and \(B_2\), and use the open sets \(U = S^2\setminus B_1\) and \(V = S^2\setminus B_2\). Their intersection is \(S^2\setminus B\). Their union is \(S^2\setminus\{m\}\), a copy of the plane, which is contractible. So the Mayer–Vietoris sequence says that
+	</p>
+	\[ \tilde H_k(S^2\setminus B)\to\tilde H_k(S^2\setminus B_1)\oplus\tilde H_k(S^2\setminus B_2) \]
+	<p>
+		is an isomorphism. Hence \(z\) is still not a boundary in the complement of at least one of the halves. Keep that half, cut it in two, and repeat. The result is a sequence of shorter and shorter arcs, each inside the one before, shrinking to a single point \(x\), and \(z\) is not a boundary in the complement of any of them.
+	</p>
+	<p>
+		But the complement of the point \(x\) is contractible, so there \(z = \partial w\) for some chain \(w\). The finitely many simplices of \(w\) fill a compact set that misses \(x\), so it misses a whole neighbourhood of \(x\), and therefore misses the arcs from some stage on. In the complement of those arcs \(z\) <em>is</em> a boundary. This contradiction proves the lemma.
+	</p>
+</Proof>
+
+<Proof>
+	{#snippet head()}The Jordan curve theorem{/snippet}
+	<p>
+		Choose two points \(p\) and \(q\) on \(C\). They cut it into two arcs \(A\) and \(B\) with common ends \(p\) and \(q\). Take \(U = S^2\setminus A\) and \(V = S^2\setminus B\). Now \(U\cap V = S^2\setminus C\), and \(U\cup V = S^2\setminus\{p,q\}\) is the sphere with two punctures, which is homotopy equivalent to a circle. By the lemma, \(U\) and \(V\) have no reduced homology, so
+	</p>
+	\[ 0\to\underbrace{H_1(S^2\setminus\{p,q\})}_{\Z}\xrightarrow{\ \partial\ }\tilde H_0(S^2\setminus C)\to0 \]
+	<p>
+		is exact, and \(\tilde H_0(S^2\setminus C)\cong\Z\). That says exactly that \(S^2\setminus C\) has two path components. Remove the point at infinity to return to the plane. A connected open set stays connected when it loses one point, so there are still two pieces: an unbounded one, which had the point at infinity in it, and a bounded one, which did not.
+	</p>
+</Proof>
+
+<p>
+	(The reduced sequence needs \(U\cap V\) to be nonempty. It is: an arc or a closed curve falls apart when two suitable points are removed, and the sphere does not, so neither fills the sphere.) Notice what the connecting map did. In the simplest case a small loop around the puncture \(p\) crosses \(C\) twice, once through \(A\) and once through \(B\). Cut the loop between the crossings, and its two cut points are a point inside the curve and a point outside.
+</p>
+
 <!-- ───────────────────────────────────────────────────────────────────── -->
 <h2 id="torus-and-klein">Doughnuts and bottles</h2>
 
@@ -463,10 +538,21 @@
 </ul>
 <p>In both cases each of \(U\), \(V\) and each piece of \(U\cap V\) deformation retracts onto a circle.</p>
 
-<Figure num="3.6.7" title="Cutting a torus and a Klein bottle" hint="Choose a surface · step through">
+<p>
+	You can make this cut with a bread knife. Slice the torus the way you slice a bagel, and saw the bottle along its plane of symmetry. Then follow the edge of the cut with a finger.
+</p>
+
+<Figure num="3.6.7" title="Slice the bagel, saw the bottle" hint="Choose a surface · open and close it · drag to rotate">
+	<SliceSurfaces />
+	{#snippet caption()}
+		The two halves of each surface, opened like a book. The halves \(U\) (blue) and \(V\) (violet) of the torus are cylinders, and the cut consists of two gold circles. The halves of the Klein bottle are Möbius bands, mirror images of each other, and the cut is a single gold circle, which the white bead travels in one go. Thicken each half a little beyond the cut, and the overlap \(U\cap V\) is a thin annulus around each gold circle. (In space the bottle has to pass through itself, so each band crosses itself where the neck enters the body.)
+	{/snippet}
+</Figure>
+
+<Figure num="3.6.8" title="The same cut on the square" hint="Choose a surface · step through">
 	<MVSquares />
 	{#snippet caption()}
-		The same cut on the same square. \(U\) is the middle strip (blue), \(V\) is the top and bottom strips (violet), and the overlap is two thin strips (gold). For the torus the overlap is two circles. For the Klein bottle the flip joins them (matching dots are the same point) into one circle that goes twice around. In the table, everything but the last column is known, and exactness does the rest.
+		\(U\) is the middle strip (blue), \(V\) is the top and bottom strips (violet), and the overlap is two thin strips (gold). For the torus the overlap is two circles. For the Klein bottle the flip joins them (matching dots are the same point) into one circle that takes two laps to close. In the table, everything but the last column is known, and exactness does the rest.
 	{/snippet}
 </Figure>
 
@@ -493,7 +579,7 @@
 </p>
 \[ \Phi_1\colon\Z\to\Z^2,\qquad 1\mapsto(2,\,-2). \]
 
-<Figure num="3.6.8" title="The boundary of a Möbius band goes around twice" hint="Play the walk, or drag the white bead · drag to rotate">
+<Figure num="3.6.9" title="The boundary of a Möbius band goes around twice" hint="Play the walk, or drag the white bead · drag to rotate">
 	<MobiusDouble />
 	{#snippet caption()}
 		A bead walks once along the teal boundary of a Möbius band, which is a single closed curve. Its shadow on the gold core circle goes around <em>twice</em>. That factor \(2\) is the \(\Phi_1(1) = (2,-2)\) of the Klein bottle computation, and it is where the torsion \(\Z/2\) comes from.
@@ -526,12 +612,17 @@
 	Mayer–Vietoris is flexible, but for spaces built from cells there is something faster still. Recall the <Term t="cw-complex">CW complexes</Term> of <Ref to="topology/simplicial-complexes" />, introduced by J. H. C. Whitehead in 1949 <Cite k="whitehead1949" />: start with points, attach edges by their endpoints, attach disks by maps of their boundary circles, attach balls by maps of their boundary spheres, and so on. The \(n\)-skeleton \(X^n\) is everything built after the \(n\)-dimensional cells have been attached. A torus needs only one vertex, two edges and one face; a triangulation needs at least \(7 + 21 + 14\) simplices.
 </p>
 
-<p>The theory of this chapter gives two facts about skeleta:</p>
+<p>The theory of this chapter gives three facts about skeleta:</p>
 <ol>
 	<li>
-		\(H_k(X^n,X^{n-1})\) is zero unless \(k = n\), and \(H_n(X^n,X^{n-1})\) is free abelian with one generator for each \(n\)-cell. The pair is good, and \(X^n/X^{n-1}\) is a wedge of \(n\)-spheres, one for each \(n\)-cell, whose homology we now know.
+		<strong>Each step adds its cells and nothing else.</strong> \(H_k(X^n,X^{n-1})\) is zero unless \(k = n\), and \(H_n(X^n,X^{n-1})\) is free abelian with one generator for each \(n\)-cell. The pair is good, and \(X^n/X^{n-1}\) is a wedge of \(n\)-spheres, one for each \(n\)-cell, whose homology we now know. (For \(n = 0\), read \(X^{-1}\) as empty: \(H_0(X^0)\) is free on the points.)
 	</li>
-	<li>Gluing on cells of dimension higher than \(n+1\) does not change \(H_n\).</li>
+	<li>
+		<strong>There is nothing above the top.</strong> \(H_k(X^n) = 0\) for \(k\gt n\). By fact 1 and the long exact sequence of the pair, \(H_k(X^{n-1})\) maps onto \(H_k(X^n)\). Go down one skeleton at a time until you reach a set of points, which has no \(H_k\) with \(k\gt0\).
+	</li>
+	<li>
+		<strong>High cells do not matter.</strong> Attaching cells of dimension higher than \(n+1\) does not change \(H_n\), so \(H_n(X^{n+1})\cong H_n(X)\). For \(m\gt n+1\) the groups on both sides of \(H_n(X^{m-1})\to H_n(X^m)\), namely \(H_{n+1}(X^m,X^{m-1})\) and \(H_n(X^m,X^{m-1})\), are zero by fact 1. (If there are cells of every dimension, use that a single chain, being compact, only ever meets finitely many cells.)
+	</li>
 </ol>
 
 <Definition id="def-cellular">
@@ -541,7 +632,7 @@
 	</p>
 	\[ H_n(X^n,X^{n-1})\xrightarrow{\ \partial_*\ }H_{n-1}(X^{n-1})\to H_{n-1}(X^{n-1},X^{n-2}) \]
 	<p>
-		of a connecting map and an induced map. The homology of \((C^{\mathrm{CW}}_\bullet, d)\) is the <dfn>cellular homology</dfn> of \(X\).
+		of a connecting map and an induced map. Two of these in a row give zero, because \(d_{n}\circ d_{n+1}\) contains two consecutive maps \(H_n(X^n)\to H_n(X^n,X^{n-1})\to H_{n-1}(X^{n-1})\) of the exact sequence of a pair. The homology of \((C^{\mathrm{CW}}_\bullet, d)\) is the <dfn>cellular homology</dfn> of \(X\).
 	</p>
 </Definition>
 
@@ -568,10 +659,30 @@
 	<p>\(H_n^{\mathrm{CW}}(X)\cong H_n(X)\) for every CW complex \(X\) and every \(n\).</p>
 </Theorem>
 
-<p>The proof is a diagram chase through the long exact sequences of the skeleta <Cite k="hatcher2002" loc="Thm 2.35" />; the example above is that chase in miniature.</p>
+<Proof>
+	<p>
+		Write \(\partial_n\colon H_n(X^n,X^{n-1})\to H_{n-1}(X^{n-1})\) for the connecting map and \(j_n\colon H_n(X^n)\to H_n(X^n,X^{n-1})\) for the induced map, so that \(d_n = j_{n-1}\circ\partial_n\).
+	</p>
+	<p>
+		<em>The cycles.</em> In the sequence of the pair \((X^n,X^{n-1})\) the group before \(H_n(X^n)\) is \(H_n(X^{n-1}) = 0\), by fact 2. So every \(j_n\) is injective, and its image is \(\ker\partial_n\). Since \(j_{n-1}\) is injective too, \(\ker\partial_n = \ker(j_{n-1}\circ\partial_n) = \ker d_n\). Thus \(j_n\) identifies \(H_n(X^n)\) with the cellular cycles \(\ker d_n\).
+	</p>
+	<p>
+		<em>The boundaries.</em> The next pair, \((X^{n+1},X^n)\), gives the exact sequence
+	</p>
+	\[ H_{n+1}(X^{n+1},X^n)\xrightarrow{\ \partial_{n+1}\ }H_n(X^n)\to H_n(X^{n+1})\to H_n(X^{n+1},X^n) = 0, \]
+	<p>
+		so \(H_n(X^{n+1})\cong H_n(X^n)/\im\partial_{n+1}\). The identification \(j_n\) takes \(\im\partial_{n+1}\) to \(\im(j_n\circ\partial_{n+1}) = \im d_{n+1}\). With fact 3, \(H_n(X)\cong H_n(X^{n+1})\cong\ker d_n/\im d_{n+1}\).
+	</p>
+</Proof>
+
+<Remark title="Simplicial equals singular, a promise kept">
+	<p>
+		A simplicial complex is a CW complex whose \(n\)-cells are its \(n\)-simplices. The group \(H_n(\Delta^n,\partial\Delta^n)\cong\Z\) is generated by the simplex itself <Cite k="hatcher2002" loc="Ex. 2.23" />, so \(H_n(X^n,X^{n-1})\) is the free abelian group on the \(n\)-simplices, and \(d_n\) takes a simplex to its boundary, the alternating sum of its faces. The cellular chain complex <em>is</em> the simplicial one. So the theorem just proved contains another: the simplicial homology of <Ref to="homology/homology-groups" /> agrees with singular homology. <Ref to="homology/invariance" /> asked you to take that on trust, and nothing in our argument has used it.
+	</p>
+</Remark>
 
 <p>
-	To use it, we need to compute \(d_n\) on each cell. The answer is a degree, in the sense of <Ref to="homology/invariance" hash="degree" />. The <dfn>cellular boundary formula</dfn> says
+	To use it, we need to compute \(d_n\) on each cell. The answer is a degree, in the sense of <Ref to="homology/invariance" hash="degree" />. For \(n\ge2\) the <dfn>cellular boundary formula</dfn> says
 </p>
 \[ d_n(e^n_\alpha) = \sum_\beta d_{\alpha\beta}\,e^{n-1}_\beta, \]
 <p>
@@ -585,6 +696,13 @@
 		<strong>Faces glued along a word:</strong> if a disk is attached along a word in the edge letters, then the coefficient of an edge \(a\) in \(d_2(\text{face})\) is the <dfn>exponent sum</dfn> of \(a\) in the word. Each occurrence of \(a\) counts \(+1\), and each \(a^{-1}\) counts \(-1\).
 	</li>
 </ul>
+
+<Figure num="3.6.10" title="Around the rim, letter by letter" hint="Play the walk · choose a word">
+	<RimWalk />
+	{#snippet caption()}
+		Why the degree is an exponent sum. A bead walks once around the rim of the face, and its image runs through the loops of the \(1\)-skeleton: along the arrow for a letter, against it for an inverse. Collapse every loop except \(a\) and only the trips along \(a\) remain, a map from a circle to a circle. The graph counts its net turns. It ends at the degree, which is the coefficient of \(a\) in \(d_2(e^2)\).
+	{/snippet}
+</Figure>
 
 <p>Two corollaries come for free.</p>
 <Corollary id="cor-cellular">
@@ -604,7 +722,7 @@
 
 <h3>Surfaces from words</h3>
 <p>
-	Every closed surface is a polygon with its sides glued in pairs according to a word (<Ref to="topology/gluing" />). Its cell structure has one face, one edge for each letter, and one vertex for each class of corners that the gluing identifies. Then:
+	Every connected closed surface is a polygon with its sides glued in pairs according to a word (<Ref to="topology/gluing" />). Its cell structure has one face, one edge for each letter, and one vertex for each class of corners that the gluing identifies. Then:
 </p>
 <ul>
 	<li>
@@ -627,10 +745,10 @@
 	</p>
 </Warning>
 
-<Figure num="3.6.9" title="A cellular homology calculator" hint="Type a word or pick a preset · switch modes for ℝPⁿ and ℂPⁿ">
+<Figure num="3.6.11" title="A cellular homology calculator" hint="Type a word or pick a preset · switch modes for ℝPⁿ and ℂPⁿ">
 	<CellularCalc />
 	{#snippet caption()}
-		Type any word in edge letters (a capital letter or a <code>^-1</code> marks an inverse). The polygon is drawn with its arrows, and its corners are coloured by which vertex of the glued space they become. Alongside it are the cellular chain complex — \(\partial_2\) holds the exponent sums, \(\partial_1\) the ends minus the starts — and the homology, computed with the Smith normal form. Rose groups contain torsion. Try the dunce cap \(aaa^{-1}\): the space is contractible. The second mode shows the cell ladders of \(\RP^n\), \(\CP^n\) and \(S^n\).
+		Type any word in edge letters (a capital letter or a <code>^-1</code> marks an inverse). The polygon is drawn with its arrows, and its corners are coloured by which vertex of the glued space they become. Alongside it are the cellular chain complex, where \(d_2\) holds the exponent sums and \(d_1\) the ends minus the starts, and the homology, computed with the Smith normal form. Rose groups contain torsion. Try the dunce cap \(aaa^{-1}\): the space is contractible. The second mode shows the cell ladders of \(\RP^n\), \(\CP^n\) and \(S^n\).
 	{/snippet}
 </Figure>
 
@@ -639,7 +757,7 @@
 	The real projective space \(\RP^n\) is the sphere \(S^n\) with each pair of opposite points identified, or equivalently the set of lines through the origin in \(\R^{n+1}\). We met \(\RP^2\) in <Ref to="topology/gluing" />. Building it up one dimension at a time gives a cell structure with exactly one cell in each dimension \(0,1,\dots,n\). The \(k\)-cell is attached by the map \(S^{k-1}\to\RP^{k-1}\) that identifies opposite points.
 </p>
 <p>
-	To find \(d_k\), apply the cellular boundary formula <Cite k="hatcher2002" loc="Ex. 2.42" />. After collapsing \(\RP^{k-2}\), the attaching map covers the \(k-1\) sphere twice: once by its northern hemisphere, which is the identity, and once by its southern hemisphere, which differs from the northern one by the antipodal map of \(S^{k-1}\), of degree \((-1)^k\). So
+	To find \(d_k\), apply the cellular boundary formula <Cite k="hatcher2002" loc="Ex. 2.42" />. After collapsing \(\RP^{k-2}\), the attaching map covers the \((k-1)\)-sphere twice: once by its northern hemisphere, which is the identity, and once by its southern hemisphere, which differs from the northern one by the antipodal map of \(S^{k-1}\), of degree \((-1)^k\). So
 </p>
 \[ d_k = 1 + (-1)^k = \begin{cases} 2 & k \text{ even},\\ 0 & k\text{ odd}.\end{cases} \]
 <p>The cellular chain complex alternates between \(\times2\) and \(0\):</p>
@@ -652,7 +770,7 @@
 
 <h3>Complex projective space</h3>
 <p>
-	The complex projective space \(\CP^n\) is the set of complex lines through the origin in \(\C^{n+1}\), a space of real dimension \(2n\). Its natural cell structure has one cell in each <em>even</em> dimension \(0,2,4,\dots,2n\), and no others. Since no two cells sit in adjacent dimensions, every boundary map is zero. So
+	The complex projective space \(\CP^n\) is the set of complex lines through the origin in \(\C^{n+1}\), a space of real dimension \(2n\). A line that does not lie in the hyperplane \(z_n = 0\) contains exactly one point with last coordinate \(z_n = 1\), so these lines form a copy of \(\C^n\): an open cell of dimension \(2n\). The other lines lie in \(\C^n\) and form \(\CP^{n-1}\). Repeat, and \(\CP^n\) has one cell in each <em>even</em> dimension \(0,2,4,\dots,2n\), and no others. Since no two cells sit in adjacent dimensions, every boundary map is zero. So
 </p>
 \[ H_{2k}(\CP^n)\cong\Z\ \ (0\le k\le n),\qquad H_{\text{odd}}(\CP^n) = 0, \]
 <p>
@@ -697,13 +815,28 @@
 	{/snippet}
 </Exercise>
 
-<Exercise level={2} title="Suspension">
+<Exercise level={2} title="A sphere with holes">
 	<p>
-		The suspension \(SX\) is the union of two cones \(C_+X\) and \(C_-X\) on \(X\), glued along their bases. Show that \(\tilde H_{k+1}(SX)\cong\tilde H_k(X)\) for every \(k\), and deduce the homology of spheres again.
+		Cut \(k\ge1\) small round disks out of a sphere, and let \(F\) be the surface that is left, with its \(k\) rims \(c_1,\dots,c_k\). Apply Mayer–Vietoris to \(S^2 = F\,\cup\) (the \(k\) disks) to compute \(H_1(F)\). Conclude that every \(1\)-cycle on \(F\) is homologous to a combination of rims.
 	</p>
 	{#snippet solution()}
 		<p>
-			Thicken the two cones slightly so that their interiors cover \(SX\). Each cone is contractible (slide everything to the tip), and their intersection deformation retracts onto the base, a copy of \(X\). In the reduced Mayer–Vietoris sequence the cone terms vanish, so \(0\to\tilde H_{k+1}(SX)\xrightarrow{\partial}\tilde H_k(X)\to0\), and \(\partial\) is an isomorphism. Since \(S^{n} = S(S^{n-1})\), induction from \(\tilde H_0(S^0) = \Z\) gives \(\tilde H_n(S^n)\cong\Z\) and all other reduced groups zero.
+			Let \(U\) be the \(k\) disks and \(V\) be \(F\), both slightly enlarged, so that \(U\cap V\) is \(k\) thin annuli around the rims and \(H_1(U\cap V)\cong\Z^k\), generated by \(c_1,\dots,c_k\). Orient each \(c_i\) as the boundary of its disk. Since \(H_1(U) = 0\) and \(H_1(S^2) = 0\), the sequence contains
+		</p>
+		\[ H_2(S^2)\xrightarrow{\ \partial\ }\Z^k\xrightarrow{\ \Phi\ }H_1(F)\to0. \]
+		<p>
+			So \(H_1(F)\) is generated by the rims, which is the last claim, and the only relations are the multiples of \(\partial[S^2]\). Cut the whole sphere into \(u\) = the disks and \(v\) = the rest: \(\partial u = c_1 + \dots + c_k\). Hence \(H_1(F)\cong\Z^k/\langle(1,\dots,1)\rangle\cong\Z^{k-1}\). For \(k = 1\), a disk, it is \(0\); for \(k = 2\), a cylinder, it is \(\Z\). This is the fact that <Ref to="homology/cycles-and-boundaries" /> asked you to believe.
+		</p>
+	{/snippet}
+</Exercise>
+
+<Exercise level={2} title="A Möbius band with a lid">
+	<p>
+		The projective plane is a Möbius band \(M\) with a disk \(D\) glued along its single rim (<Ref to="topology/gluing" />). Compute \(H_1(\RP^2)\) and \(H_2(\RP^2)\) by Mayer–Vietoris.
+	</p>
+	{#snippet solution()}
+		<p>
+			Enlarge both pieces a little, so that they overlap in a thin annulus around the rim. The only map that matters is \(\Phi_1\colon H_1(M\cap D)\to H_1(M)\oplus H_1(D)\), that is, \(\Z\to\Z\oplus0\). The rim runs twice around the core of the band, so \(\Phi_1(1) = (2,0)\). It is injective, so \(H_2(\RP^2)\cong\ker\Phi_1 = 0\). In degree \(0\) the overlap is connected and \(\Phi_0\) is injective, so \(H_1(\RP^2)\cong\operatorname{coker}\Phi_1 = \Z/2\). The lid turns “twice around the core” into a boundary, and once around stays a loop that bounds nothing.
 		</p>
 	{/snippet}
 </Exercise>
@@ -747,10 +880,10 @@
 		<li><strong>Exactness</strong>, \(\im = \ker\), means nothing lost and nothing extra. A chain complex is exact exactly when its homology vanishes; homology measures the failure of exactness.</li>
 		<li>A short exact sequence of chain complexes gives a <strong>long exact sequence</strong> in homology. The connecting map \(\partial_*\) is the zig-zag: lift, take the boundary, pull back.</li>
 		<li><strong>Relative homology</strong> \(H_n(X,A)\) uses chains modulo chains in \(A\). For good pairs it equals \(\tilde H_n(X/A)\): homology after crushing \(A\). The pair gives a long exact sequence \(\cdots\to H_n(A)\to H_n(X)\to H_n(X,A)\to H_{n-1}(A)\to\cdots\).</li>
-		<li><strong>Excision:</strong> cutting out a piece deep inside \(A\) does not change \(H_n(X,A)\). Homology is local.</li>
+		<li><strong>Excision:</strong> cutting out a piece deep inside \(A\) does not change \(H_n(X,A)\). Homology is local, and local homology tells manifold points from crossings and rims.</li>
 		<li><strong>Mayer–Vietoris:</strong> for \(X = U\cup V\), the sequence \(\cdots\to H_n(U\cap V)\to H_n(U)\oplus H_n(V)\to H_n(X)\to H_{n-1}(U\cap V)\to\cdots\) is exact. It is inclusion–exclusion for holes.</li>
-		<li>Worked out: \(\tilde H_k(S^n)\cong\tilde H_{k-1}(S^{n-1})\); the torus from two cylinders; the Klein bottle from two Möbius bands, where \(1\mapsto 2\) produces the \(\Z/2\).</li>
-		<li><strong>Cellular homology</strong> (“homology squared”) uses one generator per cell, and boundary maps given by degrees. For words, \(\partial_2\) holds the exponent sums. \(\RP^n\) has \(d_k = 1 + (-1)^k\); \(\CP^n\) has no adjacent cells, so \(H_{2k}\cong\Z\).</li>
+		<li>Worked out: \(\tilde H_k(S^n)\cong\tilde H_{k-1}(S^{n-1})\); the Jordan curve theorem; the torus from two cylinders; the Klein bottle from two Möbius bands, where \(1\mapsto 2\) produces the \(\Z/2\).</li>
+		<li><strong>Cellular homology</strong> (“homology squared”) uses one generator per cell, and boundary maps given by degrees. It agrees with singular homology, and for a simplicial complex it is simplicial homology. For words, \(d_2\) holds the exponent sums. \(\RP^n\) has \(d_k = 1 + (-1)^k\); \(\CP^n\) has no adjacent cells, so \(H_{2k}\cong\Z\).</li>
 	</ul>
 </Recap>
 
@@ -800,7 +933,7 @@
 			title: 'Algebraic Topology (recorded lectures)',
 			author: 'Pierre Albin, University of Illinois',
 			url: 'https://www.youtube.com/playlist?list=PLpRLWqLFLVTCL15U6N3o35g4uhMSBVA2b',
-			note: 'A graduate course that follows Hatcher closely. Lectures 13–15 do exact sequences, long exact sequences of pairs and excision, lecture 19 the homology of cell complexes, and lecture 20 Mayer–Vietoris.',
+			note: 'A graduate course that follows Hatcher closely, with exact sequences, excision, Mayer–Vietoris and the homology of cell complexes worked out at the board.',
 			kind: 'video',
 			free: true
 		},

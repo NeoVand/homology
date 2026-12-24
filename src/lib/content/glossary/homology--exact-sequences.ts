@@ -86,9 +86,9 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'local-homology',
 		term: 'Local homology',
-		def: 'The groups \\(H_k(X, X\\setminus\\{x\\})\\), which depend only on a neighbourhood of the point \\(x\\). In \\(\\mathbb R^n\\) they are \\(\\mathbb Z\\) for \\(k = n\\) and \\(0\\) otherwise, so they detect dimension.',
+		def: 'The groups \\(H_k(X, X\\setminus\\{x\\})\\), which depend only on a neighbourhood of the point \\(x\\): they are the reduced homology, one degree up, of the small sphere around \\(x\\) in \\(X\\). In \\(\\mathbb R^n\\) they are \\(\\mathbb Z\\) for \\(k = n\\) and \\(0\\) otherwise, so they detect dimension.',
 		chapter,
-		anchor: 'relative-homology',
+		anchor: 'def-local',
 		see: ['excision', 'invariance-of-dimension']
 	},
 	{
