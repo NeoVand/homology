@@ -12,6 +12,7 @@
 	import Stepper from '$lib/components/ui/Stepper.svelte';
 	import { animate, lerp, type Pt } from '../categories/diagram';
 	import { gcd } from './abelian';
+	import { t, num, isolateMath } from '$lib/i18n';
 	import { untrack } from 'svelte';
 
 	let m = $state(4);
@@ -58,38 +59,33 @@
 		cokC: [X.C, Y.cok]
 	} as Record<string, Pt>);
 
-	// the chase: which node the token sits on after each step
-	const route: string[] = ['kerC', 'kerC', 'C', 'B', 'B2', 'A2', 'cokA', 'cokA'];
-	let tokPos = $state<Pt>([570, Y.ker]);
-	let trail = $state(0); // how many trail segments are lit (0..5)
+	// the chase: the token walks along these six nodes; `trail` (0 to 5) says how far it has come
+	const walk = ['kerC', 'C', 'B', 'B2', 'A2', 'cokA'];
+	const goals = [0, 0, 2, 3, 4, 5, 5, 5]; // where it stands at each step
+	const at = (step: number) => walk[goals[step]];
+	let trail = $state(0);
 	let cancel: (() => void) | null = null;
 	let prevStep = 0;
 	$effect(() => {
 		const s = step;
 		cancel?.();
-		// (reading P here also re-places the token when the layout changes)
-		const from = P[route[Math.min(prevStep, route.length - 1)]];
-		const to = P[route[Math.min(s, route.length - 1)]];
-		const goal = Math.max(0, Math.min(5, s - 1));
-		const t0 = untrack(() => trail);
-		if (s === prevStep + 1 && s <= 6) {
-			cancel = animate(750, (t) => {
-				tokPos = lerp(from, to, t);
-				trail = t0 + (goal - t0) * t;
-			});
-		} else {
-			tokPos = to;
-			trail = goal;
-		}
+		const goal = goals[s];
+		const from = untrack(() => trail);
+		if (s === prevStep + 1 && goal > from) {
+			cancel = animate(700 * (goal - from), (w) => (trail = from + (goal - from) * w));
+		} else trail = goal;
 		prevStep = s;
 	});
+	const tokPos = $derived.by<Pt>(() => {
+		const i = Math.min(4, Math.floor(trail));
+		return lerp(P[walk[i]], P[walk[i + 1]], trail - i);
+	});
 	const trailPts = $derived.by(() => {
-		const nodes = ['kerC', 'C', 'B', 'B2', 'A2', 'cokA'].map((k) => P[k]);
 		const segs = [];
-		for (let k = 0; k < 5; k++) {
-			const frac = Math.max(0, Math.min(1, trail - k));
+		for (let i = 0; i < 5; i++) {
+			const frac = Math.max(0, Math.min(1, trail - i));
 			if (frac <= 0) break;
-			segs.push({ a: nodes[k], b: lerp(nodes[k], nodes[k + 1], frac) });
+			segs.push({ a: P[walk[i]], b: lerp(P[walk[i]], P[walk[i + 1]], frac) });
 		}
 		return segs;
 	});
@@ -101,88 +97,103 @@
 		return `M ${a[0] + (dx / L) * gapA} ${a[1] + (dy / L) * gapA} L ${b[0] - (dx / L) * gapB} ${b[1] - (dy / L) * gapB}`;
 	}
 
-	const tokenValue = $derived(
-		[`${x}`, `${x}`, `${x}`, `${y}`, `${by}`, `${z}`, `[${delta}]`, `[${delta}]`][Math.min(step, 7)]
-	);
+	// the value it carries changes when it arrives at the next node
+	const tokenValue = $derived([`${x}`, `${x}`, `${y}`, `${by}`, `${z}`, `[${delta}]`][Math.floor(trail + 0.01)]);
 
+	const image = (v: number) => `${v} ↦ ${((((n * v) / m) % n) + n) % n}`;
 	const explain = $derived.by((): { tex: string; text: string } => {
 		switch (step) {
 			case 0:
 				return {
 					tex: `0\\to\\Z\\xrightarrow{\\times ${m}}\\Z\\xrightarrow{\\bmod ${m}}\\Z/${m}\\to 0`,
-					text: `Both rows are exact, and every square commutes (multiplying by ${n} commutes with everything). Kernels on top, cokernels below.`
+					text: t(
+						`Both rows are exact, and every square commutes (multiplying by ${n} commutes with everything). The kernels of the vertical maps are on top, their cokernels below.`,
+						`هر دو سطر دقیق‌اند و همهٔ مربع‌ها جابه‌جایی (ضرب در ${num(n)} با همه چیز جابه‌جا می‌شود). هسته‌های نگاشت‌های عمودی بالا هستند و هم‌هسته‌هایشان پایین.`
+					)
 				};
 			case 1:
 				return {
 					tex: `x = ${x}\\in\\ker c:\\quad c(x) = ${n}\\cdot ${x} = ${n * x} \\equiv 0 \\pmod{${m}}`,
-					text: 'Start with an element of the kernel of c — something the right-hand vertical map crushes to zero.'
+					text: t('Start with an element of the kernel of c: something the last vertical map crushes to zero.', isolateMath('با عضوی از هستهٔ c شروع کنید: چیزی که نگاشت عمودیِ آخر آن را به صفر می‌فشارد.'))
 				};
 			case 2:
 				return {
-					tex: `\\text{lift: } y = ${y}\\in B,\\qquad p(y) = ${y} \\bmod ${m} = ${x}`,
-					text: 'The top row is exact at C, so p is onto: pick some y in B that maps to x. (This is a choice!)'
+					tex: `y = ${y}\\in B,\\qquad p(y) = ${y} \\bmod ${m} = ${x}`,
+					text: t('The top row is exact at C, so p is onto: pick some y in B that maps to x. (This is a choice!)', isolateMath('سطر بالا در C دقیق است، پس p پوشاست: یک y از B انتخاب کنید که به x برود. (این یک انتخاب است!)'))
 				};
 			case 3:
 				return {
-					tex: `\\text{push down: } b(y) = ${n}\\cdot ${y} = ${by}\\in B'`,
-					text: 'Apply the middle vertical map b.'
+					tex: `b(y) = ${n}\\cdot ${y} = ${by}\\in B'`,
+					text: t('Apply the middle vertical map b.', isolateMath('نگاشت عمودیِ وسط، b، را به کار ببرید.'))
 				};
 			case 4:
 				return {
 					tex: `p'(${by}) = ${by}\\bmod ${m} = 0 \\;\\Rightarrow\\; ${by} = i'(z) = ${m}z,\\; z = ${z}`,
-					text: 'Because the square commutes, p′(b(y)) = c(p(y)) = c(x) = 0. Exactness of the bottom row says b(y) comes from a unique z in A′.'
+					text: t('Because the square commutes, p′(b(y)) = c(p(y)) = c(x) = 0. Exactness of the bottom row says b(y) comes from a unique z in A′.', isolateMath('چون مربع جابه‌جایی است، p′(b(y)) = c(p(y)) = c(x) = 0. دقیق بودنِ سطر پایین می‌گوید b(y) از یک z یکتا در A′ آمده است.'))
 				};
 			case 5:
 				return {
 					tex: `\\delta(${x}) = [${z}] = ${delta}\\in\\coker a = \\Z/${n}`,
-					text: 'Finally pass to the cokernel of a. That class is δ(x): the snake has crossed from the top right to the bottom left.'
+					text: t('Finally pass to the cokernel of a. That class is δ(x): the snake has crossed from the top right to the bottom left.', isolateMath('سرانجام به هم‌هستهٔ a بروید. آن رده همان δ(x) است: مار از بالا و راست به پایین و چپ رسیده است.'))
 				};
 			case 6:
 				return {
 					tex: `y' = ${y2}:\\; b(y') = ${by2} = ${m}\\cdot ${z2},\\; [${z2}] = [${z}] = ${delta}`,
-					text: `A different lift differs by something from A, which changes z by a multiple of ${n} — invisible in coker a. So δ is well defined.`
+					text: t(`A different lift differs by something from A, which changes z by a multiple of ${n}, and that is invisible in coker a. So δ is well defined.`, `بالابردهٔ دیگر به اندازهٔ چیزی از ⁦A⁩ فرق دارد، که ⁦z⁩ را به اندازهٔ مضربی از ${num(n)} عوض می‌کند، و این در ⁦coker a⁩ دیده نمی‌شود. پس ⁦δ⁩ خوش‌تعریف است.`)
 				};
 			default:
 				return {
 					tex: `0\\to 0\\to\\Z/${d}\\xrightarrow{\\;\\delta\\;}\\Z/${n}\\xrightarrow{\\times ${m}}\\Z/${n}\\to\\Z/${d}\\to 0`,
-					text: `The six-term snake sequence is exact. Here δ sends ${kerC.map((v) => `${v} ↦ ${((((n * v) / m) % n) + n) % n}`).join(', ')}.`
+					text: t(
+						`The snake sequence is exact, and here zeros can be put at both ends. δ sends ${kerC.map(image).join(', ')}.`,
+						`دنبالهٔ مار دقیق است و اینجا می‌شود دو سرش صفر گذاشت. ⁦δ⁩ این‌ها را می‌فرستد: ${kerC.map((v) => `\u2066${image(v)}\u2069`).join('، ')}.`
+					)
 				};
 		}
 	});
 
-	const labels = ['The diagram', 'Pick x in ker c', 'Lift to B', 'Push down by b', 'Pull back to A′', 'Read off δ(x)', 'Another lift', 'The exact sequence'];
-	const hl = (k: string) => route[Math.min(step, route.length - 1)] === k && step > 0;
+	const labels = $derived([
+		t('The diagram', 'نمودار'),
+		t('Pick x in ker c', isolateMath('انتخابِ x در ker c')),
+		t('Lift to B', isolateMath('بالا بردن به B')),
+		t('Push down by b', isolateMath('پایین بردن با b')),
+		t('Pull back to A′', isolateMath('برگرداندن به A′')),
+		t('Read off δ(x)', isolateMath('خواندنِ δ(x)')),
+		t('Another lift', 'یک بالابردهٔ دیگر'),
+		t('The exact sequence', 'دنبالهٔ دقیق')
+	]);
+	const hl = (key: string) => step > 0 && (at(step) === key || (step === 7 && (key.startsWith('ker') || key.startsWith('cok'))));
 </script>
 
 <div class="snake" bind:clientWidth={width}>
-	<Svg viewBox={narrow ? `20 ${20 - 12 * (k - 1)} 540 ${500 + 24 * (k - 1)}` : '40 20 700 500'} maxHeight={560} label="The snake lemma diagram: two exact rows, vertical maps, kernels above and cokernels below, and the connecting map winding from the top right to the bottom left">
+	<Svg viewBox={narrow ? `20 ${20 - 12 * (k - 1)} 540 ${500 + 24 * (k - 1)}` : '40 20 700 500'} maxHeight={560} label={t('The snake lemma diagram: two exact rows, vertical maps, kernels above and cokernels below, and the connecting map winding from the top right to the bottom left', 'نمودار لم مار: دو سطر دقیق، نگاشت‌های عمودی، هسته‌ها در بالا و هم‌هسته‌ها در پایین، و هم‌ریختی رابط که از بالا و راست به پایین و چپ می‌پیچد')}>
 		<!-- the classic snake: from ker c, round the right, across the middle, to coker a -->
 		<path
-			d="M {X.C + 36 + 12 * (kb - 1)} {Y.ker} C {X.C + bulge} {Y.ker}, {X.C + bulge} 266, {X.C + 40} 266 L {X.A - 40} 266 C {X.A - bulge} 266, {X.A - bulge} {Y.cok}, {X.A - 36 - 12 * (kb - 1)} {Y.cok}"
+			d="M {X.C + 32 * kb} {Y.ker} C {X.C + bulge} {Y.ker}, {X.C + bulge} 266, {X.C + 40} 266 L {X.A - 40} 266 C {X.A - bulge} 266, {X.A - bulge} {Y.cok}, {X.A - 36 * kb} {Y.cok}"
 			class="snake-path"
 			class:lit={step >= 5}
 			marker-end={step >= 5 ? 'url(#arrow-gold)' : undefined}
 		/>
 		{#if step >= 5}
-			<SvgTeX x={narrow ? X.C + 96 : 700} y={narrow ? 232 : 170} tex={'\\delta'} size={18 * k} color="var(--gold-bright)" w={30 * k} h={26 * k} />
+			<SvgTeX x={narrow ? X.C + 96 : 712} y={narrow ? 232 : 160} tex={'\\delta'} size={20 * k} color="var(--gold-bright)" w={30 * k} h={26 * k} />
 		{/if}
 
 		<!-- horizontal arrows -->
-		<path d={seg(P.kerA, P.kerB, 38 + 12 * (kb - 1), 38 + 12 * (kb - 1))} class="ar faint" marker-end="url(#arrow-dim)" />
-		<path d={seg(P.kerB, P.kerC, 38 + 12 * (kb - 1), 38 + 12 * (kb - 1))} class="ar faint" marker-end="url(#arrow-dim)" />
-		<path d={seg(P.A, P.B, 30, 30)} class="ar" marker-end="url(#arrow-ivory)" />
-		<path d={seg(P.B, P.C, 30, 34)} class="ar" marker-end="url(#arrow-ivory)" />
-		<path d="M {X.C + 34} {Y.top} L {X.C + (narrow ? 62 : 92)} {Y.top}" class="ar" marker-end="url(#arrow-ivory)" />
-		<SvgTeX x={X.C + (narrow ? 78 : 114)} y={Y.top} tex="0" size={16 * k} w={20 * k} h={22 * k} />
-		<SvgTeX x={X.A - (narrow ? 78 : 120)} y={Y.bot} tex="0" size={16 * k} w={20 * k} h={22 * k} />
-		<path d="M {X.A - (narrow ? 66 : 106)} {Y.bot} L {X.A - 34} {Y.bot}" class="ar" marker-end="url(#arrow-ivory)" />
-		<path d={seg(P.A2, P.B2, 30, 30)} class="ar" marker-end="url(#arrow-ivory)" />
-		<path d={seg(P.B2, P.C2, 30, 34)} class="ar" marker-end="url(#arrow-ivory)" />
-		<path d={seg(P.cokA, P.cokB, 40 + 12 * (kb - 1), 40 + 12 * (kb - 1))} class="ar faint" marker-end="url(#arrow-dim)" />
-		<path d={seg(P.cokB, P.cokC, 40 + 12 * (kb - 1), 40 + 12 * (kb - 1))} class="ar faint" marker-end="url(#arrow-dim)" />
+		<path d={seg(P.kerA, P.kerB, 32 * kb, 34 * kb)} class="ar faint" class:six={step === 7} marker-end={step === 7 ? 'url(#arrow-gold)' : 'url(#arrow-dim)'} />
+		<path d={seg(P.kerB, P.kerC, 32 * kb, 34 * kb)} class="ar faint" class:six={step === 7} marker-end={step === 7 ? 'url(#arrow-gold)' : 'url(#arrow-dim)'} />
+		<path d={seg(P.A, P.B, 32 * kb, 34 * kb)} class="ar" marker-end="url(#arrow-ivory)" />
+		<path d={seg(P.B, P.C, 32 * kb, 34 * kb)} class="ar" marker-end="url(#arrow-ivory)" />
+		<path d="M {X.C + 34} {Y.top} L {X.C + (narrow ? 62 : 74)} {Y.top}" class="ar" marker-end="url(#arrow-ivory)" />
+		<SvgTeX x={X.C + (narrow ? 78 : 88)} y={Y.top} tex="0" size={16 * k} w={20 * k} h={22 * k} />
+		<SvgTeX x={X.A - (narrow ? 78 : 88)} y={Y.bot} tex="0" size={16 * k} w={20 * k} h={22 * k} />
+		<path d="M {X.A - (narrow ? 66 : 76)} {Y.bot} L {X.A - 34} {Y.bot}" class="ar" marker-end="url(#arrow-ivory)" />
+		<path d={seg(P.A2, P.B2, 32 * kb, 34 * kb)} class="ar" marker-end="url(#arrow-ivory)" />
+		<path d={seg(P.B2, P.C2, 32 * kb, 34 * kb)} class="ar" marker-end="url(#arrow-ivory)" />
+		<path d={seg(P.cokA, P.cokB, 32 * kb, 34 * kb)} class="ar faint" class:six={step === 7} marker-end={step === 7 ? 'url(#arrow-gold)' : 'url(#arrow-dim)'} />
+		<path d={seg(P.cokB, P.cokC, 32 * kb, 34 * kb)} class="ar faint" class:six={step === 7} marker-end={step === 7 ? 'url(#arrow-gold)' : 'url(#arrow-dim)'} />
 
-		{#each [[X.A, X.B, Y.top - (narrow ? 38 : 16), `i = \\times ${m}`], [X.B, X.C, Y.top - (narrow ? 38 : 16), `p = \\text{mod }${m}`], [X.A, X.B, Y.bot + (narrow ? 38 : 18), `i' = \\times ${m}`], [X.B, X.C, Y.bot + (narrow ? 38 : 18), `p' = \\text{mod }${m}`]] as [x0, x1, yy, t], i (i)}
-			<SvgTeX x={(Number(x0) + Number(x1)) / 2} y={Number(yy)} tex={String(t)} size={13 * k} color="var(--ink-dim)" w={100 * k} h={20 * k} />
+		{#each [[X.A, X.B, Y.top - (narrow ? 38 : 16), `i = \\times ${m}`], [X.B, X.C, Y.top - (narrow ? 38 : 16), `p = \\text{mod }${m}`], [X.A, X.B, Y.bot + (narrow ? 38 : 18), `i' = \\times ${m}`], [X.B, X.C, Y.bot + (narrow ? 38 : 18), `p' = \\text{mod }${m}`]] as [x0, x1, yy, lab], i (i)}
+			<SvgTeX x={(Number(x0) + Number(x1)) / 2} y={Number(yy)} tex={String(lab)} size={14 * k} color="var(--ink-dim)" w={100 * k} h={20 * k} />
 		{/each}
 
 		<!-- vertical arrows -->
@@ -201,29 +212,24 @@
 		{/each}
 
 		<!-- nodes -->
-		{#each [['kerA', '0'], ['kerB', '0'], ['kerC', `\\ker c\\cong\\Z/${d}`], ['A', '\\Z'], ['B', '\\Z'], ['C', `\\Z/${m}`], ['A2', '\\Z'], ['B2', '\\Z'], ['C2', `\\Z/${m}`], ['cokA', `\\Z/${n}`], ['cokB', `\\Z/${n}`], ['cokC', `\\Z/${d}`]] as [key, t] (key)}
+		{#each [['kerA', '0'], ['kerB', '0'], ['kerC', d === 1 ? '0' : `\\Z/${d}`], ['A', '\\Z'], ['B', '\\Z'], ['C', `\\Z/${m}`], ['A2', '\\Z'], ['B2', '\\Z'], ['C2', `\\Z/${m}`], ['cokA', `\\Z/${n}`], ['cokB', `\\Z/${n}`], ['cokC', d === 1 ? '0' : `\\Z/${d}`]] as [key, name] (key)}
 			{@const p = P[key]}
 			{@const small = key.startsWith('ker') || key.startsWith('cok')}
-			{@const hw = (small ? 44 : 30) * kb}
+			{@const hw = 30 * kb}
 			<g transform="translate({p[0]} {p[1]})">
 				<rect x={-hw} y={-18 * kb} width={2 * hw} height={36 * kb} rx="11" class="node" class:small class:hl={hl(key)} />
-				<SvgTeX x={0} y={0} tex={t} size={(small ? 13 : 16) * k} color={small ? 'var(--ink-dim)' : 'var(--ink-bright)'} w={2 * hw - 2} h={30 * k} />
+				<SvgTeX x={0} y={0} tex={name} size={(small ? 15 : 17) * k} color={small ? 'var(--ink-dim)' : 'var(--ink-bright)'} w={2 * hw - 2} h={30 * k} />
 			</g>
 		{/each}
-		<!-- coker a sits below its node: the snake arrives from the left -->
-		{#if narrow}
-			<SvgTeX x={X.A} y={Y.ker - 34} tex={'\\ker a'} size={12 * k} color="var(--ink-faint)" w={60 * k} h={18 * k} />
-		{:else}
-			<SvgTeX x={X.A - 66} y={Y.ker} tex={'\\ker a'} size={12} color="var(--ink-faint)" w={50} h={18} />
-		{/if}
-		<SvgTeX x={X.A} y={Y.cok + 32 + 2 * (k - 1)} tex={'\\coker a'} size={12 * k} color="var(--ink-faint)" w={70 * k} h={18 * k} />
-		<SvgTeX x={X.A - 52 - 6 * (k - 1)} y={Y.top} tex="A" size={13 * k} color="var(--ink-faint)" w={20 * k} h={18 * k} />
-		<SvgTeX x={X.A - 52 - 6 * (k - 1)} y={Y.bot - 22} tex="A'" size={13 * k} color="var(--ink-faint)" w={20 * k} h={18 * k} />
-		<!-- B, B' sit between the rows, clear of the labels on the horizontal arrows -->
-		<SvgTeX x={X.B + 40} y={Y.top + 28} tex="B" size={13 * k} color="var(--ink-faint)" w={20 * k} h={18 * k} />
-		<SvgTeX x={X.B + 40} y={Y.bot - 28} tex="B'" size={13 * k} color="var(--ink-faint)" w={20 * k} h={18 * k} />
-		<SvgTeX x={X.C + 46} y={Y.top - 26} tex="C" size={13 * k} color="var(--ink-faint)" w={20 * k} h={18 * k} />
-		<SvgTeX x={X.C + 46} y={Y.bot + 26} tex="C'" size={13 * k} color="var(--ink-faint)" w={20 * k} h={18 * k} />
+		<!-- names: kernels above their boxes, cokernels below; A, B, C at the corner away from the arrow labels -->
+		{#each ['A', 'B', 'C'] as c (c)}
+			{@const xx = X[c as 'A' | 'B' | 'C']}
+			{@const lo = c.toLowerCase()}
+			<SvgTeX x={xx} y={Y.ker - 32 - 6 * (k - 1)} tex={`\\ker ${lo}`} size={14 * k} color="var(--ink-dim)" w={60 * k} h={20 * k} />
+			<SvgTeX x={xx} y={Y.cok + 33 + 6 * (k - 1)} tex={`\\coker ${lo}`} size={14 * k} color="var(--ink-dim)" w={80 * k} h={20 * k} />
+			<SvgTeX x={xx - 30 * kb - 11} y={Y.top + 25 * kb} tex={c} size={15 * k} color="var(--gold)" w={24 * k} h={20 * k} />
+			<SvgTeX x={xx - 30 * kb - 11} y={Y.bot - 25 * kb} tex={`${c}'`} size={15 * k} color="var(--gold)" w={24 * k} h={20 * k} />
+		{/each}
 
 		<!-- the token (above its node on a phone, where the arrow labels are wider) -->
 		{#if step >= 1}
@@ -251,8 +257,8 @@
 	<Controls>
 		<Stepper bind:value={m} min={2} max={9} label="m" />
 		<Stepper bind:value={n} min={2} max={9} label="n" />
-		<span class="lbl ui">start at <TeX tex={'x\\in\\ker c'} />:</span>
-		<Segmented bind:value={xi} label="Element of ker c" options={kerC.map((v, k) => ({ value: k, label: String(v) }))} />
+		<span class="lbl ui">{t('start at', 'شروع از')} <TeX tex={'x\\in\\ker c'} />:</span>
+		<Segmented bind:value={xi} label={t('Element of ker c', isolateMath('عضوی از ker c'))} options={kerC.map((v, i) => ({ value: i, label: String(v) }))} />
 	</Controls>
 </div>
 
@@ -268,6 +274,10 @@
 	.ar.faint {
 		stroke: rgba(139, 134, 118, 0.7);
 		stroke-width: 1.4;
+	}
+	.ar.six {
+		stroke: #f2d08f;
+		stroke-width: 2.2;
 	}
 	.ar.vert {
 		stroke: #74a9ff;
