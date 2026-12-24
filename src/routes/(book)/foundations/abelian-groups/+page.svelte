@@ -357,7 +357,7 @@
 	<p>
 		Keith Conrad puts it bluntly in his notes on quotient groups: “Don’t confuse quotient groups and subgroups!”
 		<Cite k="conrad-quotients" loc="§3" /> The
-		names \(\{0, 1, \dots, n-1\}\) are integers, but \(\Z/n\Z\) does not sit inside <span class="nw">\(\Z\):</span> that set is not closed under
+		names \(\{0, 1, \dots, {n-1}\}\) are integers, but \(\Z/n\Z\) does not sit inside <span class="nw">\(\Z\):</span> that set is not closed under
 		the addition of <span class="nw">\(\Z\),</span> and in \(\Z/n\Z\) every element has finite order while in \(\Z\) no nonzero element does. A
 		subgroup is a <em>part</em> of a group; a quotient is the <em>whole</em> group, collapsed.
 	</p>
@@ -653,7 +653,7 @@
 
 <ul>
 	<li>
-		they are added and subtracted kind by kind: \((2a + 4b - c) + (a - 4b + 3c) = 3a + 2c\) — the bananas cancel, and a
+		they are added and subtracted kind by kind: \({(2a + 4b - c)} + {(a - 4b + 3c)} = 3a + 2c\) — the bananas cancel, and a
 		term with coefficient \(0\) is simply not written;
 	</li>
 	<li>the empty inventory, with every coefficient zero, is written <span class="nw">\(0\);</span></li>
@@ -694,7 +694,7 @@
 <p>
 	Look at \(a + b - c\) in the figure: it records a walk once around the triangle, with the minus sign saying that edge
 	\(c\) is traversed against its arrow. This is precisely how <Ref to="homology/chains" /> will describe a loop in a
-	shape: as a formal sum of edges, with signs for direction. And \(2(a + b - c)\) goes around twice.
+	shape: as a formal sum of edges, with signs for direction. And \(2{(a + b - c)}\) goes around twice.
 </p>
 
 <h3 id="bases">Bases and rank</h3>
@@ -1075,8 +1075,10 @@
 
 <p>
 	A short exact sequence does not always determine its middle group. Both
-	\[ 0 \to \Z/2 \xrightarrow{\times 2} \Z/4 \xrightarrow{\bmod 2} \Z/2 \to 0 \quad\text{and}\quad 0 \to \Z/2 \to \Z/2
-	\oplus \Z/2 \to \Z/2 \to 0 \]
+	\[ \begin{gathered}
+		0 \to \Z/2 \xrightarrow{\times 2} \Z/4 \xrightarrow{\bmod 2} \Z/2 \to 0 \\
+		0 \to \Z/2 \to \Z/2 \oplus \Z/2 \to \Z/2 \to 0
+	\end{gathered} \]
 	are exact (in the second, the maps are \(x \mapsto (x, 0)\) and <span class="nw">\((x, y) \mapsto y\)),</span> yet <span class="nw">\(\Z/4 \not\cong \Z/2
 	\oplus \Z/2\).</span> Knowing the two ends tells you the size of the middle, but not always its structure — a subtlety that
 	will matter when homology is assembled from pieces.
@@ -1167,7 +1169,13 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			\(\varphi\big((a, b) + (a', b')\big) = 2(a + a') - (b + b') = (2a - b) + (2a' - b')\), so it is a homomorphism. The
+			For any two pairs,
+			\[ \begin{aligned}
+				&\varphi\big((a, b) + (a', b')\big) \\
+				&\qquad = 2(a + a') - (b + b') \\
+				&\qquad = (2a - b) + (2a' - b') ,
+			\end{aligned} \]
+			so it is a homomorphism. The
 			kernel consists of the pairs with <span class="nw">\(b = 2a\),</span> that is <span class="nw">\(\{(t, 2t)\} = \langle (1, 2) \rangle\).</span> The image is all of
 			<span class="nw">\(\Z\),</span> since <span class="nw">\(\varphi(0, -m) = m\).</span> By the First Isomorphism Theorem, <span class="nw">\(\Z^2/\langle (1, 2) \rangle \cong \Z\).</span>
 		</p>
@@ -1257,7 +1265,7 @@
 
 <Exercise level={3} title="Generators and relations by hand">
 	<p>
-		Identify the group \(\langle\, a, b, c \mid a + b + c = 0,\ 2a + 2b = 0 \,\rangle\) in standard form.
+		Identify the group \(\langle\, a, b, c \mid {a + b + c = 0},\ {2a + 2b = 0} \,\rangle\) in standard form.
 	</p>
 	{#snippet hint()}
 		<p>Use the first relation to eliminate <span class="nw">\(c\).</span></p>
