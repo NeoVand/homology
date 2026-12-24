@@ -27,6 +27,7 @@
 	import MobiusTorus from '$lib/figures/topology/simplicial-complexes/MobiusTorus.svelte';
 	import ProjectivePlane6 from '$lib/figures/topology/simplicial-complexes/ProjectivePlane6.svelte';
 	import Orientation from '$lib/figures/topology/simplicial-complexes/Orientation.svelte';
+	import CoherentBand from '$lib/figures/topology/simplicial-complexes/CoherentBand.svelte';
 	import SimplicialMap from '$lib/figures/topology/simplicial-complexes/SimplicialMap.svelte';
 	import Subdivision from '$lib/figures/topology/simplicial-complexes/Subdivision.svelte';
 	import DeltaComplexes from '$lib/figures/topology/simplicial-complexes/DeltaComplexes.svelte';
@@ -409,8 +410,8 @@
 <Figure num="2.5.3" title="Which gluings are allowed?">
 	<NonExamples />
 	{#snippet caption()}
-		The two pictures on top obey both rules. The others each break one: a missing face breaks rule 1; a corner resting on an edge,
-		an overlap or a crossing breaks rule 2, because the two pieces meet in something that is not a face of both.
+		The two pictures with a green tick obey both rules. The others each break one: a missing face breaks rule 1; a corner resting on
+		an edge, an overlap or a crossing breaks rule 2, because the two pieces meet in something that is not a face of both.
 	{/snippet}
 </Figure>
 
@@ -583,13 +584,13 @@
 	they get the same label.
 </p>
 
-<Figure num="2.5.5" title="The square torus, cut into triangles" hint="Hover or tap a label · switch grids">
+<Figure num="2.5.5" title="The square torus, cut into triangles" hint="Tap a triangle or a vertex · switch grids">
 	<TorusGrid />
 	{#snippet caption()}
 		The square with its sides glued as the arrows show; a label appears twice (or four times, at the corners) when the gluing
-		makes those points one. In 3D: the same triangles drawn on a torus, where every label appears once. With a \(3 \times 3\) grid
-		this is a simplicial complex. Switch to \(2 \times 2\): two <em>different</em> edges (rose and violet) join the same two
-		vertices.
+		makes those points one. In 3D: the same triangles drawn on a torus, where every label appears once. Tap a triangle to see where it
+		goes. With a \(3 \times 3\) grid this is a simplicial complex. Switch to \(2 \times 2\): two <em>different</em> edges (rose and
+		violet) join the same two vertices.
 	{/snippet}
 </Figure>
 
@@ -622,8 +623,9 @@
 
 <p>
 	The easiest way to see it is to tile the whole plane with equilateral triangles and label the lattice point \(a\) steps along one
-	direction and \(b\) steps along the other with \((a + 3b) \bmod 7\). The labels repeat, and rolling the plane up so that equal
-	labels coincide wraps it exactly once around a torus. Around any point, the six neighbours carry the six other labels — which is
+	direction and \(b\) steps along the other with \((a + 3b) \bmod 7\). The labels repeat in a regular pattern, so the plane can be
+	rolled up until points with equal labels lie on each other. The result is a torus, and a patch of \(14\) triangles covers it exactly
+	once. Around any point, the six neighbours carry the six other labels — which is
 	why every pair of vertices ends up joined.
 </p>
 
@@ -659,11 +661,12 @@
 	points, because opposite points are glued.
 </p>
 
-<Figure num="2.5.7" title="ℝP² with six vertices" hint="Tap a vertex">
+<Figure num="2.5.7" title="ℝP² with six vertices" hint="Tap a vertex or a triangle · drag to rotate">
 	<ProjectivePlane6 />
 	{#snippet caption()}
-		The 6-vertex projective plane. Boundary arcs of the same colour, with matching arrows, are glued. Tap a vertex to light up all its
-		copies and edges.
+		The 6-vertex projective plane, twice. The disk: boundary arcs of the same colour are glued along their arrows. The icosahedron:
+		opposite points are glued, so opposite corners carry the same number; its shaded half is the disk. Tap a vertex or a triangle to
+		light up all its copies.
 	{/snippet}
 </Figure>
 
@@ -676,8 +679,8 @@
 </p>
 
 <p>
-	Can everything be triangulated? Every surface can, as Tibor Radó proved in 1925 <Cite k="rado1925" />, and so can every shape in
-	this book. Whether every manifold can was one of the long-standing questions of topology.
+	Can everything be triangulated? Every surface can, as Tibor Radó proved in 1925 <Cite k="rado1925" />, and so can every shape
+	we compute with in this book. Whether every manifold can was one of the long-standing questions of topology.
 </p>
 
 <Conjecture k="triangulation">
@@ -764,9 +767,27 @@
 	Finally, orientations connect to <Term t="orientable">orientability</Term> from <Ref to="topology/manifolds" />. Orient every
 	triangle of a triangulated surface. The orientations are <dfn>coherent</dfn> if, wherever two triangles share an edge, they run along
 	it in opposite directions. Draw two triangles side by side on paper and orient both anticlockwise: along their shared edge one goes
-	up and the other comes down, automatically. Coherence asks for the same thing all over a surface that need not lie flat. A surface
-	can be coherently oriented exactly when it is orientable: the torus triangulations above can be, the projective plane cannot. On
-	\(\RP^2\), however you orient the ten triangles, somewhere two neighbours will run along their shared edge in the same direction.
+	up and the other comes down, automatically. Coherence asks for the same thing all over a surface that need not lie flat.
+</p>
+
+<Figure num="2.5.9" title="Coherent orientation" hint="Tap a triangle to turn it round">
+	<CoherentBand />
+	{#snippet caption()}
+		Six triangles in a row, the last glued to the first along the teal edges. A shared edge is green where its two triangles run along
+		it in opposite directions, and rose where they clash. Remove all the clashes from the straight band. Then try the Möbius band.
+	{/snippet}
+</Figure>
+
+<p>
+	On the twisted band you cannot win, and counting shows why. Each triangle has two shared edges, one towards each neighbour. Turning
+	it round makes a clash on an edge that had none and removes it from an edge that had one, so the number of clashes changes by
+	\(2\), by \(0\) or by \(-2\). It starts odd on the twisted band, so it stays odd, and it is never \(0\).
+</p>
+
+<p>
+	The same is true in general: a surface can be coherently oriented exactly when it is orientable. The torus triangulations above can
+	be. The projective plane contains a Möbius band, so it cannot: however you orient the ten triangles of \(\RP^2\), somewhere two
+	neighbours will run along their shared edge in the same direction.
 </p>
 
 <h2 id="maps-and-subdivision">Simplicial maps and subdivision</h2>
@@ -793,7 +814,7 @@
 	result is continuous.
 </p>
 
-<Figure num="2.5.9" title="Simplicial maps" hint="Pick an example · play or scrub the map">
+<Figure num="2.5.10" title="Simplicial maps" hint="Pick an example · play or scrub the map">
 	<SimplicialMap />
 	{#snippet caption()}
 		Carry each vertex to its image and the edges follow. A hexagon wraps twice around a triangle (its second lap is dashed); a
@@ -817,7 +838,7 @@
 	vertex, and a triangle containing that edge — a <em>flag</em> \(v \subset e \subset t\).
 </p>
 
-<Figure num="2.5.10" title="Barycentric subdivision" hint="Step forward · hover a small triangle">
+<Figure num="2.5.11" title="Barycentric subdivision" hint="Step forward · hover a small triangle">
 	<Subdivision />
 	{#snippet caption()}
 		A triangle with an edge attached, subdivided once and twice. Each triangle becomes six and each edge two. Hover a small triangle to
@@ -836,7 +857,10 @@
 <p>Subdivision earns its keep in three ways.</p>
 
 <ul>
-	<li>It makes pieces as small as we like: each subdivision shrinks every simplex by a definite factor.</li>
+	<li>
+		It makes pieces as small as we like. When a triangle is subdivided, no side of a new triangle is longer than \(\tfrac23\) of the
+		longest side of the old one (for an \(n\)-simplex the factor is \(\tfrac{n}{n+1}\)), so after enough steps every piece is tiny.
+	</li>
 	<li>
 		It repairs looser gluings: subdividing a Δ-complex (next section) twice always produces an honest simplicial complex
 		<Cite k="hatcher2002" loc="§2.1, Exercise 23" />.
@@ -870,7 +894,7 @@
 	The \(2 \times 2\) grid torus, illegal before, is a perfectly good Δ-complex — and so is something much smaller.
 </p>
 
-<Figure num="2.5.11" title="Three Δ-complexes">
+<Figure num="2.5.12" title="Three Δ-complexes">
 	<DeltaComplexes />
 	{#snippet caption()}
 		Not simplicial complexes, but legitimate Δ-complexes. A circle from one edge whose two ends are the same vertex. A sphere from two
@@ -929,12 +953,12 @@
 	</li>
 </ul>
 
-<Figure num="2.5.12" title="Building a torus from cells" hint="Step through · drag to rotate">
+<Figure num="2.5.13" title="Building a torus and a sphere from cells" hint="Step through · drag to rotate">
 	<CWBuild />
 	{#snippet caption()}
-		Step through the construction. A single point; a gold loop \(a\) and a teal loop \(b\), both attached at it; then a disk whose edge
-		is glued along \(a\), \(b\), \(a^{-1}\), \(b^{-1}\) — watch it grow from the far side until it closes up on the two loops, then
-		follow the glowing point around its rim. Switch to the sphere to see a disk closing up like a drawstring bag.
+		Step through the construction. A single point; a gold loop \(a\) and a teal loop \(b\), both attached at it; then a disk whose rim
+		is marked \(a\), \(b\), \(a^{-1}\), \(b^{-1}\). It bends until its rim lies on the two loops: follow the glowing point round it.
+		Switch to the sphere to see a disk closing up like a drawstring bag.
 	{/snippet}
 </Figure>
 
