@@ -150,7 +150,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'alexander-polynomial',
 		term: 'Alexander polynomial',
-		def: 'A Laurent polynomial \\(\\Delta_K(t)\\) attached to a knot, playing the role of the characteristic polynomial of the shift acting on \\(H_1\\) of the infinite cyclic cover of the complement; \\(\\Delta = \\det(V - tV^{\\mathsf T})\\) for a Seifert matrix \\(V\\). For the trefoil, \\(t - 1 + t^{-1}\\).',
+		def: 'A Laurent polynomial \\(\\Delta_K(t)\\) attached to a knot, playing the role of the characteristic polynomial of the shift acting on \\(H_1\\) of the infinite cyclic cover of the complement; up to a factor \\(\\pm t^k\\) it is \\(\\det(V - tV^{\\mathsf T})\\) for a Seifert matrix \\(V\\). A knot and its mirror image share it. For the trefoil, \\(t - 1 + t^{-1}\\).',
 		chapter,
 		anchor: 'alexander-polynomial',
 		see: ['knot-genus', 'jones-polynomial']
@@ -174,7 +174,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'khovanov-homology',
 		term: 'Khovanov homology',
-		def: 'A bigraded homology theory of knots (Mikhail Khovanov, posted 1999, published 2000), built from the cube of states of a diagram, whose graded Euler characteristic is the Jones polynomial. Kronheimer and Mrowka proved in 2011 that it detects the unknot.',
+		def: 'A bigraded homology theory of knots (Mikhail Khovanov, posted 1999, published 2000), built from the cube of states of a diagram, whose graded Euler characteristic is the Jones polynomial, written in \\(q\\) with \\(t = q^2\\) and multiplied by \\(q + q^{-1}\\). Kronheimer and Mrowka proved in 2011 that it detects the unknot.',
 		chapter,
 		anchor: 'khovanov',
 		see: ['jones-polynomial', 'categorification']
