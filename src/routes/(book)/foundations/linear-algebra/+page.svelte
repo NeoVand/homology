@@ -347,7 +347,7 @@
 	“such that”: the span is the set of all sums such that the \(a_i\) are scalars. And \(\sum_i a_i\mathbf v_i\), with a capital
 	sigma, is shorthand for the sum \(a_1\mathbf v_1 + \dots + a_k\mathbf v_k\): “add up \(a_i\mathbf v_i\) over all values of \(i\)”.
 	The span of a single nonzero vector \(\mathbf v\) consists of its multiples \(c\,\mathbf v\): a line through the origin. The span of
-	two vectors pointing in different directions is the whole plane, because any point can be reached by going some distance along one
+	two vectors pointing along different lines is the whole plane, because any point can be reached by going some distance along one
 	and then some distance along the other. But if the second vector lies on the line of the first, it adds nothing new, and the span
 	is still only a line.
 </p>
@@ -355,10 +355,10 @@
 <Figure num="1.5.4" title="Three spans">
 	<SpanTriptych />
 	{#snippet caption()}
-		The span is everything you can reach with linear combinations. One vector: its multiples fill a line. Two independent vectors
-		pointing in different directions reach every point of the plane. The gold point is \(1.5\,\mathbf v + \mathbf w\): go one and a
+		The span is everything you can reach with linear combinations. One vector: its multiples fill a line. Two independent vectors,
+		pointing along different lines, reach every point of the plane. The gold point is \(1.5\,\mathbf v + \mathbf w\): go one and a
 		half steps along \(\mathbf v\), then one step along \(\mathbf w\). The grey dots are the combinations \(a\mathbf v + b\mathbf w\)
-		with whole numbers \(a, b\), and fractions fill in everything between them. Two dependent vectors: \(\mathbf w\) is a multiple of \(\mathbf v\),
+		with whole numbers \(a, b\), and the other real numbers fill in everything between them. Two dependent vectors: \(\mathbf w\) is a multiple of \(\mathbf v\),
 		so it brings nothing new.
 	{/snippet}
 </Figure>
@@ -550,7 +550,7 @@
 	Everything works the same way over \(\Z/2\): a matrix is a table of 0s and 1s, and the arithmetic uses \(1 + 1 = 0\). Lights Out is
 	our example. Pressing the buttons of a plan \(\mathbf x\) changes the board by the sum of the effects of the individual buttons,
 	because each light ends up switched once for each pressed button that touches it, and only the parity of that count matters. So
-	“plan of presses \(\mapsto\) change of lights” (the arrow \(\mapsto\) is read “goes to”) is a linear map
+	“\(\text{plan of presses} \mapsto \text{change of lights}\)” (the arrow \(\mapsto\) is read “goes to”) is a linear map
 	\((\Z/2)^{25} \to (\Z/2)^{25}\). Its matrix \(A\) is
 	\(25 \times 25\), and column \(j\) is the plus-shaped pattern of lights switched by button \(j\). The figure in the Lights Out section
 	below can show you this matrix.
@@ -1241,7 +1241,7 @@
 
 <p>
 	Over \(\R\) you may have met this theorem in another costume. Tip every row over into a column, and it says that the column space
-	of \(A\) and the null space of \(A^{\mathsf T}\) are perpendicular and together fill the codomain: half of what Gilbert Strang calls
+	of \(A\) and the null space of \(A^{\mathsf T}\) are perpendicular and together span the codomain: half of what Gilbert Strang calls
 	the <em>fundamental theorem of linear algebra</em> <Cite k="strang1993" />. The version with measurements needs no angles, which
 	is why it also works over \(\Z/2\). <Cite k="axler2024" loc="3.128" text /> proves its twin in the same language: the kernel of
 	\(A^{\mathsf T}\) consists of exactly those measurements that give 0 on all of \(\im A\).
@@ -1360,10 +1360,10 @@
 </p>
 
 <p>
-	The algorithm imitates row reduction, with division replaced by division <em>with remainder</em>. Move the smallest nonzero entry to
-	the top-left corner. Subtract whole multiples of its row and column to shrink the other entries of that row and column to their
-	remainders. If any remainder is nonzero, it is smaller than the pivot: make it the new pivot and repeat. Since the entries keep
-	shrinking, this stops, leaving the pivot alone in its row and column. Then make sure that the pivot divides every remaining entry (if
+	The algorithm imitates row reduction, with division replaced by division <em>with remainder</em>. Move the nonzero entry that is
+	smallest in size (ignoring its sign) to the top-left corner. Subtract whole multiples of its row and column to shrink the other entries of that row and column to their
+	remainders. If any remainder is nonzero, it is smaller in size than the pivot: make it the new pivot and repeat. Since the pivot
+	keeps shrinking, this stops, leaving the pivot alone in its row and column. Then make sure that the pivot divides every remaining entry (if
 	not, add a row to bring an offending entry into play and clear again), and move on to the rest of the matrix.
 </p>
 
