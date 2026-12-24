@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { angleDefects, eulerCharacteristic, icosphere, shapeSphere, shapeTorus, sum, torusGrid, vertexAreas, type TriMesh } from './mesh';
 import * as lattice from './lattice';
+import * as slice from './slice';
 import { indexAround, isSphere, normalAt, roots, toSurface, vec, zeros as combZeros, type Field } from './comb';
 import { circleLoop, fieldAngle, indexAtInfinity, indexOf, windingAlong, type Zero, type ZeroKind } from './fields';
 import {
@@ -182,6 +183,38 @@ describe('the flow of a triangulation', () => {
 			expect(s.every((v, i) => !i || v < s[i - 1])).toBe(true);
 			expect(s[s.length - 1]).toBeLessThan(-1.2);
 		}
+	});
+});
+
+describe('slices of a surface', () => {
+	it('the slice at angle θ has the curvature of Euler’s formula, between k₂ and k₁', () => {
+		const h = 1e-3;
+		for (const [k1, k2] of Object.values(slice.shapes))
+			for (let j = 0; j <= 12; j++) {
+				const th = (j * Math.PI) / 12;
+				const y = (s: number) => slice.height(k1, k2, s * Math.cos(th), s * Math.sin(th));
+				const kk = slice.normalCurvature(k1, k2, th);
+				// the slope is 0 at p, so the curvature is the second derivative
+				expect((y(h) + y(-h) - 2 * y(0)) / (h * h)).toBeCloseTo(kk, 6);
+				expect(kk).toBeLessThanOrEqual(k1 + 1e-12);
+				expect(kk).toBeGreaterThanOrEqual(k2 - 1e-12);
+			}
+	});
+	it('the fitting circle passes through p, has radius 1/|k| and touches the slice to second order', () => {
+		for (const k of [1.1, 0.4, -0.75, 0]) {
+			expect(slice.fittingCircle(k, 0)[1]).toBeCloseTo(0, 12);
+			for (const s of [0.3, 1, 1.9]) {
+				const [x, y] = slice.fittingCircle(k, s);
+				if (k) expect(Math.hypot(x, y - 1 / k)).toBeCloseTo(1 / Math.abs(k), 9);
+				else expect(y).toBe(0);
+			}
+			const [x, y] = slice.fittingCircle(k, 0.02);
+			expect(Math.abs(y - (k * x * x) / 2)).toBeLessThan(1e-6);
+		}
+	});
+	it('K is positive on the ball and the egg, zero on the cylinder and negative on the saddle', () => {
+		const K = Object.fromEntries(Object.entries(slice.shapes).map(([n, [a, b]]) => [n, Math.sign(a * b)]));
+		expect(K).toEqual({ ball: 1, egg: 1, cylinder: 0, saddle: -1 });
 	});
 });
 

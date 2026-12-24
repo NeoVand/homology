@@ -25,6 +25,7 @@
 	import IndexExplorer from '$lib/figures/cohomology/characteristic-classes/IndexExplorer.svelte';
 	import TriangulationFlow from '$lib/figures/cohomology/characteristic-classes/TriangulationFlow.svelte';
 	import TurningCurve from '$lib/figures/cohomology/characteristic-classes/TurningCurve.svelte';
+	import SliceSurface from '$lib/figures/cohomology/characteristic-classes/SliceSurface.svelte';
 	import AngleExcess from '$lib/figures/cohomology/characteristic-classes/AngleExcess.svelte';
 	import GaussBonnetSculptor from '$lib/figures/cohomology/characteristic-classes/GaussBonnetSculptor.svelte';
 	import MonopolePatches from '$lib/figures/cohomology/characteristic-classes/MonopolePatches.svelte';
@@ -576,8 +577,11 @@
 	At a point \(p\) of a surface, slice the surface with planes that contain the normal line at \(p\). Each slice is a curve
 	through \(p\) with its own curvature, the <dfn>normal curvature</dfn> in that direction (counted positive if the curve
 	bends towards the chosen normal). As the slicing plane turns around the normal, the normal curvature varies between a
-	largest value \(k_1\) and a smallest \(k_2\), the <dfn>principal curvatures</dfn>; Leonhard Euler showed, in a memoir
-	written in 1763, that they occur in perpendicular directions <Cite k="euler1767" />.
+	largest value \(k_1\) and a smallest \(k_2\), the <dfn>principal curvatures</dfn>. Leonhard Euler showed, in a memoir
+	written in 1763, that they occur in perpendicular directions, and that these two numbers decide all the others: the slice at
+	an angle \(\theta\) to the first direction has curvature \(k(\theta) = k_1\cos^2\theta + k_2\sin^2\theta\) <Cite
+		k="euler1767"
+	/>.
 </p>
 
 <Definition title="Gaussian curvature" id="def-gaussian-curvature">
@@ -586,6 +590,16 @@
 		\[ K = k_1\,k_2. \]
 	</p>
 </Definition>
+
+<Figure num="4.8.6" title="Slicing a surface" hint="Choose a shape · turn the plane · drag to rotate">
+	<SliceSurface />
+	{#snippet caption()}
+		A plane through the normal at \(p\) cuts the surface along a glowing curve. The thin circle is the one that fits the curve
+		best at \(p\), and if its radius is \(r\) the curve has curvature \(\pm1/r\) there: gold where it bends towards the normal,
+		teal where it bends away. As the plane turns, the curvature \(k(\theta)\) runs along the graph below, between \(k_1\) and
+		\(k_2\), which belong to the two violet directions.
+	{/snippet}
+</Figure>
 
 <ul>
 	<li>
@@ -635,7 +649,7 @@
 	more.
 </p>
 
-<Figure num="4.8.6" title="Angle excess on a sphere" hint="Drag the gold corners · drag elsewhere to turn the sphere">
+<Figure num="4.8.7" title="Angle excess on a sphere" hint="Drag the gold corners · drag elsewhere to turn the sphere">
 	<AngleExcess />
 	{#snippet caption()}
 		A geodesic triangle on a sphere of radius \(R\). Its angles add up to more than \(180^\circ\), and the excess
@@ -757,7 +771,7 @@
 	\(\iint K\,dA\) over it <Cite k="crane-ddg" loc="§5.5" />. Now play.
 </p>
 
-<Figure num="4.8.7" title="The Gauss–Bonnet sculptor" hint="Play the deformation · click the surface to push or pull it · drag to rotate">
+<Figure num="4.8.8" title="The Gauss–Bonnet sculptor" hint="Play the deformation · click the surface to push or pull it · drag to rotate">
 	<GaussBonnetSculptor />
 	{#snippet caption()}
 		A sphere made of 20,480 flat triangles (or a torus of 28,800), coloured by curvature — angle defect per unit area:
@@ -1041,7 +1055,7 @@
 	light is \(1\)).
 </p>
 
-<Figure num="4.8.8" title="A monopole in two patches" hint="Change the charge · let it take any value · drag to rotate">
+<Figure num="4.8.9" title="A monopole in two patches" hint="Change the charge · let it take any value · drag to rotate">
 	<MonopolePatches />
 	{#snippet caption()}
 		Field lines stream out of the monopole. The northern patch (violet) and southern patch (teal) overlap in a band where
