@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { fan, square, house, chainTeX, setTeX, permSign, orderedBoundary, orderedBoundaryTerms, tetraCascade } from './chains';
+import { fan, square, house, chainTeX, setTeX, permSign, orderedBoundary, orderedBoundaryTerms, tetraCascade, belt, chainKey, houseBoundary, incentre, inset } from './chains';
 import { SimplicialComplex, key } from '$lib/math/complex';
-import { boundaryZ2, homology } from '$lib/math/homology';
+import { boundaryZ2, homology, Z2HomologyBasis } from '$lib/math/homology';
 import { matmul, rankZ2, rankQ } from '$lib/math/linalg';
 import * as ex from '$lib/math/examples';
 
@@ -154,5 +154,58 @@ describe('the tetrahedron cascade (Figure 3.2.3)', () => {
 			[0, 1, 1]
 		]);
 		expect(tri.boundaryMatrix(2)).toEqual([[1], [-1], [1]]);
+	});
+});
+
+describe('the conveyor belt (Figure 3.2.7)', () => {
+	const K = house.K;
+	const all1 = subsets(K.count(1));
+	const isCycle = (c: number[]) => boundaryZ2(K, 1, c).length === 0;
+	it('C₂ has 4 chains, C₁ has 128 and C₀ has 32', () => {
+		expect([2 ** K.count(2), 2 ** K.count(1), 2 ** K.count(0)]).toEqual([4, 128, 32]);
+		expect(belt.c2.length).toBe(4);
+	});
+	it('shows all 8 cycles: the 4 boundaries, and the 4 that bound nothing', () => {
+		const shown = [...belt.b1, ...belt.rest].map(chainKey);
+		const cycles = all1.filter(isCycle).map((set) => chainKey({ k: 1, set }));
+		expect(shown.length).toBe(8);
+		expect(shown.sort()).toEqual(cycles.sort());
+		const H = new Z2HomologyBasis(K, 1);
+		for (const c of belt.b1) expect(c.set.length === 0 || H.isBoundary(c.set)).toBe(true);
+		for (const c of belt.rest) expect(H.isBoundary(c.set)).toBe(false);
+	});
+	it('the three open chains have loose ends, and every image on the belt is itself on the belt', () => {
+		for (const c of belt.open) expect(isCycle(c.set)).toBe(false);
+		const shown = new Set([...belt.c2, ...belt.b1, ...belt.rest, ...belt.open, ...belt.c0, belt.odd].map(chainKey));
+		expect(shown.size).toBe(4 + 8 + 3 + 4 + 1);
+		for (const c of [...belt.c2, ...belt.b1, ...belt.rest, ...belt.open]) expect(shown.has(chainKey(houseBoundary(c)!))).toBe(true);
+	});
+	it('half of the 0-chains (the even ones) are boundaries; a single point is not', () => {
+		const b0 = new Set(all1.map((c) => boundaryZ2(K, 1, c).join(',')));
+		expect(b0.size).toBe(16);
+		expect([...b0].every((s) => (s ? s.split(',').length : 0) % 2 === 0)).toBe(true);
+		expect(belt.odd.set.length % 2).toBe(1);
+	});
+	it('vertices keep their brackets when a 0-chain is written out', () => {
+		expect(chainTeX(K, 0, [0, -1, 1, 0, 0])).toBe('-[1] + [2]');
+		expect(setTeX(K, 0, [4, 2])).toBe('[2] + [4]');
+	});
+});
+
+describe('insets', () => {
+	it('move every side of a triangle inwards by the same distance', () => {
+		const t = [0, 1, 2].map((v) => square.pos[v]);
+		const c = incentre(t);
+		const small = inset(t, 0.6);
+		const dist = (p: number[], a: number[], b: number[]) => Math.abs((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])) / Math.hypot(b[0] - a[0], b[1] - a[1]);
+		const r = dist(c, t[0], t[1]);
+		for (const [i, j] of [
+			[0, 1],
+			[1, 2],
+			[0, 2]
+		]) {
+			expect(dist(c, t[i], t[j])).toBeCloseTo(r, 6);
+			expect(dist(small[i], t[i], t[j])).toBeCloseTo(0.4 * r, 6);
+		}
 	});
 });

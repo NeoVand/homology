@@ -1,253 +1,469 @@
 <script lang="ts">
 	// Figure 3.2.7 — a chain complex as a conveyor belt
-	//     0 → C₂ → C₁ → C₀ → 0,
-	// with the boundaries B (teal: what ∂ produces) sitting inside the cycles Z
-	// (gold: what the next ∂ crushes to 0). Numbers are dimensions over ℤ/2 for
-	// the "house" complex of Figure 3.2.6. On narrow screens the belt runs from
-	// top to bottom instead of left to right.
+	//     C₂ → C₁ → C₀ → 0,
+	// drawn with its actual elements: every tile is one chain, mod 2, of the
+	// "house" of Figure 3.2.6. All 4 chains of C₂ and all 8 cycles of C₁ are
+	// there, with a few samples of the rest. The boundaries B (teal: what ∂
+	// produces) sit inside the cycles Z (gold: what the next ∂ sends to 0); what
+	// is left over (rose) are the cycles around the hole. Tapping a tile sends it
+	// down the belt. On narrow screens the belt runs from top to bottom.
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { isFa, isolateMath, t } from '$lib/i18n';
+	import { onDestroy } from 'svelte';
+	import { belt, chainKey, house, houseBoundary, setTeX, type Chain, type Pt } from './chains';
 
 	let step = $state(0);
-	const labels = ['the chain groups', 'boundaries: what ∂₂ produces', 'cycles: what ∂₁ crushes', '∂∂ = 0: boundaries are cycles', 'the gap between them'];
+	const labels = $derived(
+		isFa()
+			? ['گروه‌های زنجیرها', 'مرزها: آنچه ∂₂ می‌سازد', 'دورها: آنچه ∂₁ به صفر می‌فرستد', 'هر مرز دور است', 'فاصلهٔ میان این دو'].map(isolateMath)
+			: ['the chain groups', 'boundaries: what ∂₂ produces', 'cycles: what ∂₁ sends to 0', '∂∂ = 0: boundaries are cycles', 'the gap between them']
+	);
 
 	let width = $state(800);
 	const vert = $derived(width < 560);
 
-	// design coordinates (horizontal layout)
-	const Y = 170;
-	const C = [
-		{ x: 130, k: 2, dim: 2 },
-		{ x: 360, k: 1, dim: 7 },
-		{ x: 590, k: 0, dim: 5 }
-	];
-	const RX = 84;
-	const RY = 112;
-	const S = 0.82; // squeeze along the belt in the vertical layout
+	// ── where everything stands ──────────────────────────────────────────────
+	const TW = 58;
+	const TH = 70;
+	interface Box {
+		x: number;
+		y: number;
+		w: number;
+		h: number;
+	}
+	/** the centres of n tiles in a row */
+	const row = (cx: number, y: number, n: number, gap = 70): Pt[] => Array.from({ length: n }, (_, i) => [cx + (i - (n - 1) / 2) * gap, y]);
+	const L = $derived.by(() => {
+		if (vert) {
+			const cx = 178;
+			return {
+				view: '0 6 356 824',
+				boxes: [
+					{ x: 28, y: 44, w: 300, h: 92 },
+					{ x: 28, y: 214, w: 300, h: 290 },
+					{ x: 28, y: 582, w: 300, h: 190 }
+				] as Box[],
+				z1: { x: 35, y: 302, w: 286, h: 194 } as Box,
+				b1: { x: 40, y: 324, w: 276, h: 80 } as Box,
+				b0: { x: 35, y: 610, w: 286, h: 80 } as Box,
+				c2: row(cx, 92, 4, 68),
+				open: row(cx, 256, 3, 68),
+				b: row(cx, 364, 4, 68),
+				rest: row(cx, 450, 4, 68),
+				c0: row(cx, 650, 4, 68),
+				odd: [cx, 731] as Pt,
+				names: [
+					[178, 24],
+					[178, 190],
+					[178, 560]
+				] as Pt[],
+				arrows: [
+					[178, 142, 178, 168],
+					[178, 510, 178, 538],
+					[178, 778, 178, 802]
+				],
+				maps: [
+					[212, 155],
+					[212, 524],
+					[212, 790]
+				] as Pt[],
+				end: [178, 818] as Pt
+			};
+		}
+		return {
+			view: '0 6 756 356',
+			boxes: [
+				{ x: 14, y: 100, w: 150, h: 196 },
+				{ x: 226, y: 46, w: 300, h: 308 },
+				{ x: 588, y: 60, w: 120, h: 286 }
+			] as Box[],
+			z1: { x: 233, y: 144, w: 286, h: 202 } as Box,
+			b1: { x: 238, y: 170, w: 276, h: 80 } as Box,
+			b0: { x: 594, y: 86, w: 108, h: 164 } as Box,
+			c2: [...row(89, 158, 2, 66), ...row(89, 240, 2, 66)],
+			open: row(376, 96, 3, 68),
+			b: row(376, 210, 4, 68),
+			rest: row(376, 298, 4, 68),
+			c0: [...row(648, 127, 2, 52), ...row(648, 209, 2, 52)],
+			odd: [648, 298] as Pt,
+			names: [
+				[89, 78],
+				[376, 24],
+				[648, 38]
+			] as Pt[],
+			arrows: [
+				[170, 198, 220, 198],
+				[532, 198, 582, 198],
+				[713, 198, 734, 198]
+			],
+			maps: [
+				[193, 176],
+				[555, 176],
+				[722, 176]
+			] as Pt[],
+			end: [746, 198] as Pt
+		};
+	});
 
-	/** map a design point to the current layout */
-	const M = (x: number, y: number): [number, number] => (vert ? [y - Y + 165, (x - 130) * S + 112] : [x, y]);
-	/** an ellipse centred at a design point with design radii */
-	const ell = (cx: number, cy: number, rx: number, ry: number) => {
-		const [x, y] = M(cx, cy);
-		return vert ? { cx: x, cy: y, rx: ry, ry: rx * S } : { cx: x, cy: y, rx, ry };
+	// ── the tiles ────────────────────────────────────────────────────────────
+	type Kind = 'c2' | 'b' | 'rest' | 'open' | 'c0' | 'odd';
+	const tiles = $derived(
+		[
+			...belt.c2.map((c, i) => ({ c, kind: 'c2' as Kind, at: L.c2[i] })),
+			...belt.open.map((c, i) => ({ c, kind: 'open' as Kind, at: L.open[i] })),
+			...belt.b1.map((c, i) => ({ c, kind: 'b' as Kind, at: L.b[i] })),
+			...belt.rest.map((c, i) => ({ c, kind: 'rest' as Kind, at: L.rest[i] })),
+			...belt.c0.map((c, i) => ({ c, kind: 'c0' as Kind, at: L.c0[i] })),
+			{ c: belt.odd, kind: 'odd' as Kind, at: L.odd }
+		].map((x) => ({ ...x, id: chainKey(x.c) }))
+	);
+	const byId = $derived(new Map(tiles.map((x) => [x.id, x])));
+	// the C₀ tiles stand closer together in the horizontal layout, so they are a little narrower
+	const tw = (k: number) => (!vert && k === 0 ? 48 : TW);
+
+	const S = 0.22;
+	const mini = (v: number): Pt => [(house.pos[v][0] - 200) * S, (house.pos[v][1] - 170) * S];
+	const edges = house.K.simplices[1];
+	const tris = house.K.simplices[2];
+
+	// ── a chain on its way down the belt ─────────────────────────────────────
+	/** ids of the tiles it visits; "end" is the 0 at the end of the belt */
+	let route = $state<string[]>([]);
+	/** how many of them it has reached */
+	let reached = $state(0);
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	const calm = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	function send(c: Chain) {
+		clearTimeout(timer);
+		const ids = [chainKey(c)];
+		for (let d = houseBoundary(c); d; d = houseBoundary(d)) ids.push(chainKey(d));
+		if (c.k === 0) ids.push('end');
+		route = ids;
+		reached = 1;
+		const next = () => {
+			if (reached >= route.length) return;
+			reached++;
+			timer = setTimeout(next, 900);
+		};
+		if (calm()) reached = ids.length;
+		else timer = setTimeout(next, 350);
+	}
+	onDestroy(() => clearTimeout(timer));
+
+	// each step sends an example of what it talks about
+	let lastStep = 0;
+	$effect(() => {
+		const s = step;
+		if (s === lastStep) return;
+		lastStep = s;
+		if (s === 0) ((route = []), (reached = 0), clearTimeout(timer));
+		else if (s === 1) send(belt.c2[3]);
+		else if (s === 2) send(belt.rest[0]);
+		else if (s === 3) send(belt.c2[1]);
+		else send(belt.rest[1]);
+	});
+
+	const spot = (id: string): Pt => (id === 'end' ? L.end : byId.get(id)!.at);
+	const legs = $derived(
+		route.slice(1).map((id, i) => {
+			const a = spot(route[i]);
+			const b = spot(id);
+			const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+			const u = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+			// from the rim of one tile to the rim of the next, with a slight sag
+			const out = (d: number) => Math.min(TW / 2 / Math.max(0.2, Math.abs(u[0])), TH / 2 / Math.max(0.2, Math.abs(u[1]))) + d;
+			const p = [a[0] + u[0] * out(1), a[1] + u[1] * out(1)];
+			const e = id === 'end' ? 12 : out(7);
+			const q = [b[0] - u[0] * e, b[1] - u[1] * e];
+			const m = [(p[0] + q[0]) / 2 - u[1] * 10, (p[1] + q[1]) / 2 + u[0] * 10];
+			return { id, d: `M ${p[0]} ${p[1]} Q ${m[0]} ${m[1]} ${q[0]} ${q[1]}` };
+		})
+	);
+	const first = $derived(route.length ? byId.get(route[0]) : undefined);
+
+	const nameOf = (c: Chain) => {
+		const tex = setTeX(house.K, c.k, c.set);
+		return tex === '0' ? t('the zero chain', isolateMath('زنجیر صفر')) : isFa() ? isolateMath(tex) : tex;
 	};
-	const poly = (pts: [number, number][]) => 'M ' + pts.map(([x, y]) => M(x, y).join(' ')).join(' L ') + ' Z';
-	const line = (a: [number, number], b: [number, number]) => `M ${M(...a).join(' ')} L ${M(...b).join(' ')}`;
-	const curve = (a: [number, number], c: [number, number], b: [number, number]) => `M ${M(...a).join(' ')} Q ${M(...c).join(' ')} ${M(...b).join(' ')}`;
+	const wrap = (k: number) => (s: string) => (k === 2 ? `\\chn{${s}}` : k === 1 ? `\\bdy{${s}}` : s);
 	const show = (s: number) => step >= s;
 </script>
 
+{#snippet frame(b: Box, cls: string, r = 16)}
+	<rect x={b.x} y={b.y} width={b.w} height={b.h} rx={r} class={cls} />
+{/snippet}
+
 <div class="wrap" bind:clientWidth={width}>
 	<Svg
-		viewBox={vert ? '0 0 330 590' : '0 30 720 290'}
-		maxHeight={vert ? 640 : 380}
-		label="Three ovals for the chain groups C2, C1 and C0, joined by arrows labelled boundary. Inside C1, a gold region of cycles contains a teal region of boundaries."
+		viewBox={L.view}
+		maxHeight={vert ? 860 : 430}
+		label={t(
+			'Three boxes for the chain groups C2, C1 and C0, joined by arrows labelled boundary. Each box holds small pictures of the house, one for each chain. Inside C1, a gold region of eight cycles contains a teal region of four boundaries.',
+			'سه جعبه برای گروه‌های زنجیرهای C2 و C1 و C0 که پیکان‌هایی با نشانِ مرز آن‌ها را به هم وصل می‌کند. در هر جعبه تصویرهای کوچکی از خانه هست، هر تصویر یک زنجیر. درون C1 ناحیه‌ای طلایی با هشت دور هست که ناحیه‌ای فیروزه‌ای با چهار مرز را در بر دارد.'
+		)}
 	>
-		<defs>
-			<radialGradient id="cb-blob" cx="0.4" cy="0.35" r="0.8">
-				<stop offset="0" stop-color="#a493ff" stop-opacity="0.2" />
-				<stop offset="1" stop-color="#5c4fc0" stop-opacity="0.07" />
-			</radialGradient>
-			<linearGradient id="cb-teal" x1="0" y1="0" x2={vert ? 0 : 1} y2={vert ? 1 : 0}>
-				<stop offset="0" stop-color="#5fd6cf" stop-opacity="0" />
-				<stop offset="0.35" stop-color="#5fd6cf" stop-opacity="0.08" />
-				<stop offset="1" stop-color="#5fd6cf" stop-opacity="0.3" />
-			</linearGradient>
-			<linearGradient id="cb-gold" x1="0" y1="0" x2={vert ? 0 : 1} y2={vert ? 1 : 0}>
-				<stop offset="0" stop-color="#f2d08f" stop-opacity="0" />
-				<stop offset="0.3" stop-color="#f2d08f" stop-opacity="0.2" />
-				<stop offset="1" stop-color="#f2d08f" stop-opacity="0.05" />
-			</linearGradient>
-		</defs>
-
-		<!-- funnels (drawn under the blobs) -->
-		{#if show(1)}
-			<!-- ∂₂ maps all of C₂ onto B₁ -->
-			<path
-				d={poly([
-					[C[0].x - 10, Y - 92],
-					[C[1].x - 22, Y - 30],
-					[C[1].x - 22, Y + 30],
-					[C[0].x - 10, Y + 92]
-				])}
-				fill="url(#cb-teal)"
-			/>
-		{/if}
-		{#if show(2)}
-			<!-- ∂₁ maps Z₁ to the single point 0 of C₀ -->
-			<path
-				d={poly([
-					[C[1].x - 20, Y - 74],
-					[C[2].x - 6, Y - 2],
-					[C[2].x - 6, Y + 2],
-					[C[1].x - 20, Y + 74]
-				])}
-				fill="url(#cb-gold)"
-			/>
-		{/if}
-
 		<!-- the chain groups -->
-		{#each C as c (c.k)}
-			{@const e = ell(c.x, Y, RX, RY)}
-			{@const lab = M(c.x, Y - RY - 18)}
-			{@const dl = M(c.x, Y + RY + 18)}
-			<ellipse cx={e.cx} cy={e.cy} rx={e.rx} ry={e.ry} fill="url(#cb-blob)" class="blob" />
-			<SvgTeX x={lab[0]} y={lab[1]} tex={String.raw`\chn{C_${c.k}}`} size={20} />
-			<SvgTeX
-				x={vert ? lab[0] : dl[0]}
-				y={vert ? lab[1] + 26 : dl[1]}
-				tex={String.raw`\dim = ${c.dim}`}
-				size={vert ? 12 : 14}
-				color="var(--ink-faint)"
-				w={vert ? 70 : 120}
-			/>
+		{#each L.boxes as b, i (i)}
+			{@render frame(b, 'group', 22)}
+			<SvgTeX x={L.names[i][0]} y={L.names[i][1]} tex={String.raw`\chn{C_${2 - i}}\ \cong\ (\Z/2)^{${[2, 7, 5][i]}}`} size={vert ? 18 : 17} color="var(--ink-dim)" w={200} />
 		{/each}
-
-		<!-- arrows between the groups -->
-		<path d={line([26, Y], [C[0].x - RX - 6, Y])} class="arrow" marker-end="url(#arrow-ivory)" />
-		<SvgTeX x={M(12, Y)[0]} y={M(12, Y)[1]} tex="0" size={16} color="var(--ink-dim)" w={20} />
-		{#each [0, 1] as i (i)}
-			{@const lp = M((C[i].x + C[i + 1].x) / 2, Y - RY - 26)}
-			<path
-				d={curve([C[i].x + RX + 4, Y - RY + 8], [(C[i].x + C[i + 1].x) / 2, Y - RY - 22], [C[i + 1].x - RX - 4, Y - RY + 8])}
-				class="arrow"
-				marker-end="url(#arrow-ivory)"
-			/>
-			<SvgTeX x={lp[0] - (vert ? 6 : 0)} y={lp[1]} tex={String.raw`\partial_${2 - i}`} size={17} color="var(--ink)" w={40} />
+		{#each L.arrows as a, i (i)}
+			<path d="M {a[0]} {a[1]} L {a[2]} {a[3]}" class="arrow" marker-end="url(#arrow-ivory)" />
+			<SvgTeX x={L.maps[i][0]} y={L.maps[i][1]} tex={String.raw`\partial_${2 - i}`} size={18} color="var(--ink)" w={40} />
 		{/each}
-		<path d={line([C[2].x + RX + 4, Y], [700, Y])} class="arrow" marker-end="url(#arrow-ivory)" />
-		<SvgTeX x={M(712, Y)[0]} y={M(712, Y)[1]} tex="0" size={16} color="var(--ink-dim)" w={20} />
+		<SvgTeX x={L.end[0]} y={L.end[1]} tex="0" size={18} color={route.length > 0 && route[reached - 1] === 'end' ? 'var(--gold-bright)' : 'var(--ink-dim)'} w={24} />
 
-		<!-- C₂: Z₂ = 0 here -->
+		<!-- cycles and boundaries -->
 		{#if show(2)}
-			{@const p = M(C[0].x, Y + 74)}
-			<circle cx={p[0]} cy={p[1]} r="5" class="zero" />
-			<SvgTeX x={p[0] + (vert ? -64 : 10)} y={p[1] + (vert ? 18 : 0)} tex={String.raw`\cyc{Z_2} = 0`} size={13} w={90} anchor="start" />
-		{/if}
-
-		<!-- C₁: Z₁ ⊇ B₁ -->
-		{#if show(2)}
-			{@const z = ell(C[1].x, Y, 62, 80)}
-			{@const zl = M(C[1].x + 40, Y - 66)}
-			<ellipse cx={z.cx} cy={z.cy} rx={z.rx} ry={z.ry} class="zset" class:gap={show(4)} />
-			<SvgTeX x={zl[0]} y={zl[1]} tex={String.raw`\cyc{Z_1}`} size={16} w={40} />
+			{@render frame(L.z1, show(4) ? 'zset gap' : 'zset')}
+			<SvgTeX x={L.z1.x + 10} y={L.z1.y + 13} tex={String.raw`\cyc{Z_1 = \ker\partial_1}`} size={14.5} w={120} h={24} anchor="start" />
 		{/if}
 		{#if show(1)}
-			{@const b = ell(C[1].x, Y, 34, 44)}
-			<ellipse cx={b.cx} cy={b.cy} rx={b.rx} ry={b.ry} class="bset" />
-			<SvgTeX x={b.cx} y={b.cy} tex={String.raw`\bdy{B_1}`} size={16} w={40} />
-		{/if}
-		{#if show(4)}
-			{@const h = M(C[1].x, Y + 60)}
-			<SvgTeX x={h[0]} y={h[1]} tex={String.raw`\hole{\text{holes}}`} size={13} w={60} />
-		{/if}
-
-		<!-- C₀: Z₀ = C₀ ⊇ B₀; the point 0 -->
-		{#if show(2)}
-			{@const o = M(C[2].x, Y)}
-			<circle cx={o[0]} cy={o[1]} r="5.5" class="zero" />
-			<SvgTeX x={o[0] + 14} y={o[1] - 14} tex="0" size={13} color="var(--gold-bright)" w={20} />
+			{@render frame(L.b1, 'bset', 13)}
+			<SvgTeX x={L.z1.x + L.z1.w - 10} y={L.z1.y + 13} tex={String.raw`\bdy{B_1 = \im\partial_2}`} size={14.5} w={120} h={24} anchor="end" />
 		{/if}
 		{#if show(3)}
-			{@const z = ell(C[2].x, Y, RX - 6, RY - 6)}
-			{@const zl = vert ? ([z.cx + 72, z.cy + 34] as [number, number]) : M(C[2].x + 2, Y + 76)}
-			{@const b = ell(C[2].x, Y - 4, 54, 62)}
-			{@const bl = M(C[2].x - 22, Y - 36)}
-			<ellipse cx={z.cx} cy={z.cy} rx={z.rx} ry={z.ry} class="zset thin" />
-			<SvgTeX x={zl[0]} y={zl[1]} tex={String.raw`\cyc{Z_0} = C_0`} size={13} w={80} />
-			<ellipse cx={b.cx} cy={b.cy} rx={b.rx} ry={b.ry} class="bset faint" />
-			<SvgTeX x={bl[0]} y={bl[1]} tex={String.raw`\bdy{B_0}`} size={14} w={40} />
+			{@render frame(L.b0, 'bset faint', 13)}
+			<SvgTeX x={L.b0.x + L.b0.w / 2} y={L.b0.y - 11} tex={String.raw`\bdy{B_0}`} size={14.5} w={60} h={24} />
 		{/if}
+
+		<!-- the way of the chain that was sent -->
+		{#each legs as leg, i (route.join('>') + i)}
+			{#if reached > i + 1}
+				<path d={leg.d} class="leg" pathLength="1" marker-end="url(#arrow-gold)" />
+			{/if}
+		{/each}
+
+		<!-- the chains -->
+		{#each tiles as x (x.id)}
+			{@const on = route.slice(0, reached).includes(x.id)}
+			{@const col = x.c.k === 2 ? 'var(--violet)' : x.kind === 'b' ? 'var(--teal)' : x.kind === 'rest' ? (show(4) ? 'var(--rose)' : 'var(--gold-bright)') : x.c.k === 1 ? 'var(--violet)' : 'var(--teal)'}
+			<g
+				class="tile"
+				class:on
+				class:rest={x.kind === 'rest' && show(4)}
+				transform="translate({x.at[0]} {x.at[1]})"
+				role="button"
+				tabindex="0"
+				aria-label={t(`Send ${nameOf(x.c)} down the belt`, `${nameOf(x.c)} را روی نوار بفرستید`)}
+				onclick={() => send(x.c)}
+				onkeydown={(ev) => {
+					if (ev.key === 'Enter' || ev.key === ' ') {
+						ev.preventDefault();
+						send(x.c);
+					}
+				}}
+			>
+				<rect x={-tw(x.c.k) / 2} y={-TH / 2} width={tw(x.c.k)} height={TH} rx="11" class="plate" />
+				{#each tris as tr, i (i)}
+					<polygon points={tr.map((v) => mini(v).join(',')).join(' ')} class="face" style={x.c.k === 2 && x.c.set.includes(i) ? 'fill:var(--violet); fill-opacity:0.75' : ''} />
+				{/each}
+				{#each edges as e, i (i)}
+					{@const [p, q] = [mini(e[0]), mini(e[1])]}
+					<line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} class="bone" />
+				{/each}
+				{#if x.c.k === 1}
+					{#each x.c.set as i (i)}
+						{@const [p, q] = [mini(edges[i][0]), mini(edges[i][1])]}
+						<line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} class="lit" style="stroke:{col}" />
+					{/each}
+				{:else if x.c.k === 0}
+					{#each x.c.set as v (v)}
+						<circle cx={mini(v)[0]} cy={mini(v)[1]} r="4.6" style="fill:{col}" />
+					{/each}
+				{/if}
+				{#if x.c.set.length === 0}<text y="13" text-anchor="middle" class="nought">0</text>{/if}
+			</g>
+		{/each}
 	</Svg>
 
 	<div class="readout ui" aria-live="polite">
+		<div class="sent">
+			{#if first && first.c.set.length}
+				{@const c = first.c}
+				<TeX tex={(c.k ? String.raw`\partial_${c.k}\bigl(${setTeX(house.K, c.k, c.set)}\bigr)` : String.raw`\partial_0\bigl(${setTeX(house.K, 0, c.set)}\bigr)`) + ' = ' + (c.k ? setTeX(house.K, c.k - 1, houseBoundary(c)!.set, wrap(c.k - 1)) : '0')} />
+				<span class="say">
+					{#if c.k === 2}{t('a rim; and the next ∂ sends every rim to 0', isolateMath('این یک لبه است؛ و ∂ بعدی هر لبه‌ای را به 0 می‌فرستد'))}
+					{:else if first.kind === 'b'}{t('a cycle, and the rim of a 2-chain', 'هم دور است و هم لبهٔ یک ۲-زنجیر')}
+					{:else if first.kind === 'rest'}{t('a cycle, but no 2-chain has it as its rim', 'دور است، ولی لبهٔ هیچ ۲-زنجیری نیست')}
+					{:else if first.kind === 'open'}{t('not a cycle: its loose ends come out', 'دور نیست: سرهای آزادش بیرون می‌آیند')}
+					{:else if first.kind === 'odd'}{t('an odd number of points is never a boundary', 'تعداد فردی از نقطه‌ها هرگز مرز نیست')}
+					{:else}{t('the loose ends of some paths', 'سرهای آزادِ چند مسیر')}{/if}
+				</span>
+			{:else if first}
+				<TeX tex={String.raw`\partial_${first.c.k}(0) = 0`} /> <span class="say">{t('every ∂ sends the zero chain to zero', isolateMath('هر ∂ زنجیر صفر را به صفر می‌فرستد'))}</span>
+			{:else}
+				<span class="say">{t('Tap a chain to send it down the belt.', 'روی یک زنجیر بزنید تا روی نوار به راه بیفتد.')}</span>
+			{/if}
+		</div>
 		{#if step === 0}
 			<p>
-				The chain groups of the house of Figure 3.2.6 (mod 2), joined by boundary maps. Chains flow {vert ? 'downwards' : 'from left to right'}; each \(\partial\)
-				lowers the dimension by one, and the belt ends in \(0\).
+				{#if isFa()}هر خانهٔ کوچک یک زنجیر به پیمانهٔ ۲ از همبافتِ شکل ۳.۲.۶ است. \(C_2\) چهار زنجیر دارد و همه پیداست. \(C_1\) روی هم \(2^7 = 128\) زنجیر
+					دارد و \(C_0\) روی هم \(2^5 = 32\) تا؛ از این دو فقط چندتایی را کشیده‌ایم.
+				{:else}Each little house is one chain, mod 2, of the complex in Figure 3.2.6. \(C_2\) has four chains and all are here. \(C_1\) has \(2^7 = 128\) and
+					\(C_0\) has \(2^5 = 32\); of these only some are drawn.{/if}
 			</p>
 		{:else if step === 1}
 			<p>
-				Everything that \(\partial_2\) produces lands in a part of \(C_1\): the <b class="t">boundaries</b> <TeX tex={String.raw`B_1 = \im \partial_2`} />, here of
-				dimension \(2\) (the rims of the two triangles generate them).
+				{#if isFa()}آنچه \(\partial_2\) می‌سازد در بخشی از \(C_1\) جا می‌گیرد: <b class="t">مرزها</b>، \(B_1 = \im\partial_2\). چهار ۲-زنجیر داریم و چهار مرز:
+					بُعدِ \(B_1\) برابر \(2\) است.
+				{:else}Everything that \(\partial_2\) produces lands in one part of \(C_1\): the <b class="t">boundaries</b>, \(B_1 = \im\partial_2\). Four 2-chains give
+					four boundaries, so \(B_1\) has dimension \(2\).{/if}
 			</p>
 		{:else if step === 2}
 			<p>
-				The <b class="g">cycles</b> <TeX tex={String.raw`Z_1 = \ker\partial_1`} /> are the 1-chains that \(\partial_1\) crushes to \(0\) — here of dimension
-				\(7 - 4 = 3\). In \(C_2\), only \(0\) is crushed: \(Z_2 = 0\).
+				{#if isFa()}<b class="g">دورها</b>، \(Z_1 = \ker\partial_1\)، آن ۱-زنجیرهایی هستند که \(\partial_1\) به \(0\) می‌فرستد. هشت دور هست (\(7 - 4 = 3\) بُعد و
+					\(2^3 = 8\)) و همه را کشیده‌ایم. سه زنجیرِ دیگر سرِ آزاد دارند.
+				{:else}The <b class="g">cycles</b>, \(Z_1 = \ker\partial_1\), are the 1-chains that \(\partial_1\) sends to \(0\). There are eight (\(7 - 4 = 3\) dimensions, and
+					\(2^3 = 8\)), and all are drawn. The other three chains have loose ends.{/if}
 			</p>
 		{:else if step === 3}
 			<p>
-				Because \(\partial_1 \circ \partial_2 = 0\), every boundary is crushed too: <TeX tex={String.raw`\bdy{B_1} \subseteq \cyc{Z_1}`} />. The same happens in
-				every dimension; in \(C_0\) everything is a cycle, since \(\partial_0 = 0\).
+				{#if isFa()}چون \(\partial_1 \circ \partial_2 = 0\) است، هر مرز هم به \(0\) می‌رود: ناحیهٔ فیروزه‌ای درون ناحیهٔ طلایی است، \(\bdy{B_1} \subseteq \cyc{Z_1}\).
+					در \(C_0\) همه چیز دور است، چون \(\partial_0 = 0\)، و نیمی از آن‌ها مرزند.
+				{:else}Because \(\partial_1 \circ \partial_2 = 0\), every boundary is sent to \(0\) too: the teal region lies inside the gold one, \(\bdy{B_1} \subseteq
+					\cyc{Z_1}\). In \(C_0\) everything is a cycle, since \(\partial_0 = 0\), and half of it is boundaries.{/if}
 			</p>
 		{:else}
 			<p>
-				The rose ring is the gap: cycles that are not boundaries. Its “size” is <TeX tex={String.raw`\dim Z_1 - \dim B_1 = 3 - 2 = \hole{1}`} /> — the one hole
-				of the house, the empty triangle on top. Measuring this gap exactly is the job of <b>homology</b>, in the next chapter.
+				{#if isFa()}ردیفِ صورتی همان فاصله است: دورهایی که مرزِ هیچ چیز نیستند. هر چهار تا دورِ مثلث خالی می‌گردند و تفاوتشان با هم فقط یک مرز است: یک حفره. به زبانِ
+					بُعدها، \(\dim Z_1 - \dim B_1 = 3 - 2 = \hole{1}\). اندازه گرفتنِ این فاصله کارِ <b>همولوژی</b> است، در فصل بعد.
+				{:else}The rose row is the gap: cycles that bound nothing. All four go around the empty triangle, and they differ from one another only by boundaries: one hole.
+					In dimensions, \(\dim Z_1 - \dim B_1 = 3 - 2 = \hole{1}\). Measuring this gap is the job of <b>homology</b>, in the next chapter.{/if}
 			</p>
 		{/if}
 	</div>
 
 	<Controls>
-		<StepControls bind:step count={5} {labels} interval={3200} />
+		<StepControls bind:step count={5} {labels} interval={5200} />
 	</Controls>
 </div>
 
 <style>
 	.wrap {
-		padding-top: 0.6rem;
+		padding: 0.6rem 0.4rem 0;
 	}
-	.blob {
-		stroke: rgba(164, 147, 255, 0.55);
+	.group {
+		fill: rgba(120, 104, 220, 0.1);
+		stroke: rgba(164, 147, 255, 0.5);
 		stroke-width: 1.4;
 	}
 	.arrow {
 		fill: none;
 		stroke: var(--ink-dim);
-		stroke-width: 1.5;
+		stroke-width: 1.6;
 	}
 	.zset {
 		fill: rgba(242, 208, 143, 0.08);
 		stroke: var(--gold-bright);
-		stroke-width: 2;
+		stroke-width: 1.8;
 	}
 	.zset.gap {
-		fill: rgba(242, 141, 182, 0.2);
-		stroke: var(--gold-bright);
-	}
-	.zset.thin {
-		fill: none;
-		stroke-dasharray: 5 5;
-		stroke-width: 1.4;
+		fill: rgba(242, 141, 182, 0.13);
 	}
 	.bset {
-		fill: rgba(95, 214, 207, 0.3);
+		fill: rgba(30, 78, 84, 0.95);
 		stroke: var(--teal);
-		stroke-width: 2;
-		filter: drop-shadow(0 0 6px rgba(95, 214, 207, 0.45));
+		stroke-width: 1.8;
+		filter: drop-shadow(0 0 6px rgba(95, 214, 207, 0.35));
 	}
 	.bset.faint {
-		fill: rgba(95, 214, 207, 0.12);
-		stroke-width: 1.4;
+		fill: rgba(95, 214, 207, 0.1);
+		stroke-width: 1.3;
+		filter: none;
 	}
-	.zero {
-		fill: var(--gold-bright);
-		filter: drop-shadow(0 0 5px rgba(242, 208, 143, 0.8));
+	.tile {
+		cursor: pointer;
+		outline: none;
+	}
+	.plate {
+		fill: rgba(9, 14, 27, 0.72);
+		stroke: rgba(235, 229, 213, 0.13);
+		stroke-width: 1.1;
+		transition:
+			stroke 0.3s var(--ease),
+			fill 0.3s var(--ease);
+	}
+	.tile:hover .plate {
+		stroke: rgba(244, 215, 156, 0.6);
+	}
+	.tile:focus-visible .plate {
+		stroke: var(--gold-bright);
+		stroke-width: 2;
+	}
+	.tile.rest .plate {
+		stroke: rgba(242, 141, 182, 0.55);
+	}
+	.tile.on .plate {
+		fill: rgba(58, 48, 26, 0.9);
+		stroke: var(--gold-bright);
+		stroke-width: 2.2;
+	}
+	.face {
+		fill: rgba(116, 169, 255, 0.13);
+	}
+	.bone {
+		stroke: rgba(206, 198, 176, 0.36);
+		stroke-width: 1.1;
+	}
+	.lit {
+		stroke-width: 3.2;
+		stroke-linecap: round;
+	}
+	.nought {
+		fill: rgba(251, 246, 232, 0.92) !important;
+		font-family: var(--font-body);
+		font-size: 19px !important;
+		paint-order: stroke;
+		stroke: rgba(9, 14, 27, 0.9);
+		stroke-width: 4px;
+	}
+	.leg {
+		fill: none;
+		stroke: var(--gold-bright);
+		stroke-width: 2.2;
+		pointer-events: none;
+		filter: drop-shadow(0 0 4px rgba(242, 208, 143, 0.6));
+		stroke-dasharray: 1;
+		animation: draw 0.6s var(--ease) both;
+	}
+	@keyframes draw {
+		from {
+			stroke-dashoffset: 1;
+		}
+		to {
+			stroke-dashoffset: 0;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.leg {
+			animation: none;
+		}
 	}
 	.readout {
-		padding: 0.4rem 1.2rem 0.8rem;
+		padding: 0.5rem 0.85rem 0.8rem;
 		font-size: 0.88rem;
 		color: var(--ink-dim);
-		min-height: 4.4rem;
+		min-height: 8.2rem;
+	}
+	.sent {
+		min-height: 1.9rem;
+		color: var(--ink-bright);
+		font-size: 1rem;
+	}
+	.say {
+		font-size: 0.82rem;
+		color: var(--ink-dim);
+		margin-inline-start: 0.4rem;
 	}
 	.readout p {
-		margin: 0;
-		line-height: 1.6;
+		margin: 0.25rem 0 0;
+		line-height: 1.7;
 	}
 	b.t {
 		color: var(--teal);
@@ -255,7 +471,7 @@
 	b.g {
 		color: var(--gold-bright);
 	}
-	.readout b {
+	.readout b:not(.t, .g) {
 		color: var(--ink-bright);
 	}
 </style>
