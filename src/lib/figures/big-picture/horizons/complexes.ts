@@ -69,3 +69,25 @@ export const twoHoles = () => gridWithHoles(6, 3, [
 	[1, 1],
 	[4, 1]
 ]);
+
+/**
+ * A fence: the 1-cochain that counts crossings of a ray drawn from a hole out to
+ * the rim (+1 when an edge crosses it clockwise on a y-down screen). Every
+ * filled triangle is crossed as often one way as the other, so it is a cocycle,
+ * and one lap round the hole crosses it once.
+ */
+export function fence(P: Planar, hole = 0, angle = -Math.PI / 2 + 0.16): number[] {
+	const [cx, cy] = P.holes[hole];
+	const [ux, uy] = [Math.cos(angle), Math.sin(angle)];
+	/** signed distance from the line of the ray, and distance along it */
+	const side = ([x, y]: [number, number]) => ux * (y - cy) - uy * (x - cx);
+	const along = ([x, y]: [number, number]) => ux * (x - cx) + uy * (y - cy);
+	return P.K.simplices[1].map(([a, b]) => {
+		const [p, q] = [P.pos[a], P.pos[b]];
+		const [s, t] = [side(p), side(q)];
+		if (s > 0 === t > 0) return 0;
+		const u = s / (s - t);
+		if (along(p) + u * (along(q) - along(p)) <= 0) return 0;
+		return t > 0 ? 1 : -1;
+	});
+}

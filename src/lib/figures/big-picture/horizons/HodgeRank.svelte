@@ -2,21 +2,24 @@
 	// Figure: HodgeRank. Five teams, six games. Edit the score margins; the
 	// least-squares ranking (gradient part) and the two kinds of inconsistency
 	// (curl around the filled triangle, harmonic around the unfilled cycle) update.
+	import { isFa, num, t } from '$lib/i18n';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
-	import TeX from '$lib/components/prose/TeX.svelte';
 	import Stepper from '$lib/components/ui/Stepper.svelte';
-	import { hodgeRank } from './hodgerank';
+	import { hodgeRank, percentages } from './hodgerank';
+	import { arrowPath } from './arrow';
 
-	const teams = [
-		{ name: 'Aurora', short: 'A', x: 250, y: 50 },
-		{ name: 'Boreal', short: 'B', x: 80, y: 120 },
-		{ name: 'Cygnus', short: 'C', x: 200, y: 215 },
-		{ name: 'Draco', short: 'D', x: 360, y: 300 },
-		{ name: 'Electra', short: 'E', x: 440, y: 140 }
+	// lx, ly: where a team's rating is written, off the disc and away from the arrows
+	const places = [
+		{ short: 'A', x: 250, y: 52, lx: 0, ly: -34 },
+		{ short: 'B', x: 80, y: 120, lx: 0, ly: 36 },
+		{ short: 'C', x: 200, y: 222, lx: -40, ly: 22 },
+		{ short: 'D', x: 360, y: 300, lx: 48, ly: 0 },
+		{ short: 'E', x: 440, y: 140, lx: 8, ly: 36 }
 	];
+	const teams = $derived(places.map((p, i) => ({ ...p, name: [t('Aurora', 'آرورا'), t('Boreal', 'بوریال'), t('Cygnus', 'سیگنوس'), t('Draco', 'دراکو'), t('Electra', 'الکترا')][i] })));
 	const pairs: [number, number][] = [
 		[0, 1],
 		[1, 2],
@@ -45,123 +48,132 @@
 	const edges = $derived(R.K.simplices[1]);
 	const shown = $derived(view === 'flow' ? R.flow : view === 'gradient' ? R.parts.gradient : view === 'curl' ? R.parts.curl : R.parts.harmonic);
 	const colors = { flow: '#f2d08f', gradient: '#5fd6cf', curl: '#a493ff', harmonic: '#f28db6' } as const;
-	const markers = { flow: 'gold', gradient: 'teal', curl: 'violet', harmonic: 'rose' } as const;
 	const scale = $derived(Math.max(1, ...R.flow.map(Math.abs)));
-	const order = $derived(teams.map((t, i) => ({ ...t, r: R.ratings[i] })).sort((a, b) => b.r - a.r));
+	const order = $derived(teams.map((x, i) => ({ ...x, r: R.ratings[i] })).sort((a, b) => b.r - a.r));
 	const rMax = $derived(Math.max(0.5, ...R.ratings.map(Math.abs)));
-	const pct = (x: number) => (R.energy.total > 1e-12 ? Math.round((100 * x) / R.energy.total) : 0);
-	const fmt = (x: number) => (Math.abs(x) < 0.005 ? '0.00' : (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(2));
+	const share = $derived(percentages([R.energy.gradient, R.energy.curl, R.energy.harmonic]));
+	const fmt = (x: number) => (Math.abs(x) < 0.005 ? '0' : (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(2));
+	const size = (x: number) => (Math.abs(x) < 0.005 ? '0' : Math.abs(x).toFixed(view === 'flow' ? 0 : 2));
 
 	function arrow(i: number) {
 		const [a, b] = edges[i];
 		const v = shown[i];
-		const [s, t] = v >= 0 ? [teams[a], teams[b]] : [teams[b], teams[a]];
-		const dx = t.x - s.x;
-		const dy = t.y - s.y;
-		const L = Math.hypot(dx, dy);
-		const g = 30 / L;
+		const [s, e] = v >= 0 ? [places[a], places[b]] : [places[b], places[a]];
+		const dx = e.x - s.x;
+		const dy = e.y - s.y;
+		const g = 31 / Math.hypot(dx, dy);
 		return {
-			x1: s.x + dx * g,
-			y1: s.y + dy * g,
-			x2: t.x - dx * g,
-			y2: t.y - dy * g,
-			w: 1 + (6 * Math.abs(v)) / scale,
-			show: Math.abs(v) > 0.03,
-			mx: (s.x + t.x) / 2,
-			my: (s.y + t.y) / 2
+			d: arrowPath(s.x + dx * g, s.y + dy * g, e.x - dx * g, e.y - dy * g, 1 + (5.5 * Math.abs(v)) / scale),
+			show: Math.abs(v) > 0.03
 		};
 	}
-	const hole = { x: 300, y: 175 };
+	// each number stands beside the middle of its edge, on the outer side (k scales the gap with the text)
+	const beside: Record<string, [number, number]> = { '0,1': [-6, -14], '1,2': [-9, 14], '0,2': [15, 4], '2,3': [-6, 15], '3,4': [17, 6], '0,4': [6, -14] };
 
-	// On a narrow plate the graph is scaled down; scale its labels up (k ≥ 1) and break the
-	// two notes into two lines, so that they stay readable.
+	// On a narrow plate the graph is scaled down; scale its labels up (k ≥ 1), so that they stay readable.
 	let width = $state(450);
-	const k = $derived(Math.min(1.5, Math.max(1, (0.92 * 450) / (width || 450))));
-	const note = $derived(k > 1.1 ? 9.5 * k * k : 9.5);
+	const k = $derived(Math.min(1.45, Math.max(1, (0.92 * 450) / (width || 450))));
+	const note = $derived(10.5 * k);
 </script>
 
 <div class="hr">
 	<div class="cols">
 		<div bind:clientWidth={width}>
-			<Svg viewBox="40 10 450 330" maxHeight={360} label="Five teams and the six games between them; arrows point towards the team that did better">
+			<Svg
+				viewBox="40 2 450 336"
+				maxHeight={360}
+				label={t('Five teams and the six games between them; arrows point towards the team that did better', 'پنج تیم و شش بازیِ میانشان؛ هر پیکان رو به تیمی است که بهتر بازی کرده')}
+			>
 				<!-- the filled triangle A, B, C -->
-				<polygon points="{teams[0].x},{teams[0].y} {teams[1].x},{teams[1].y} {teams[2].x},{teams[2].y}" class="tri" />
-				{#if note > 9.5}
-					<text x={(teams[0].x + teams[1].x + teams[2].x) / 3} y={(teams[0].y + teams[1].y + teams[2].y) / 3 - 2} text-anchor="middle" class="t-ui tri-t" style="font-size:{note}px"><tspan>all three</tspan><tspan x={(teams[0].x + teams[1].x + teams[2].x) / 3} dy="1.15em">played</tspan></text>
-					<text x={hole.x + 6} y={hole.y - 4} text-anchor="middle" class="t-ui hole-t" style="font-size:{note}px"><tspan>no triangle</tspan><tspan x={hole.x + 6} dy="1.15em">here</tspan></text>
-				{:else}
-					<text x={(teams[0].x + teams[1].x + teams[2].x) / 3} y={(teams[0].y + teams[1].y + teams[2].y) / 3 + 4} text-anchor="middle" class="t-ui tri-t">all three played</text>
-					<text x={hole.x} y={hole.y} text-anchor="middle" class="t-ui hole-t">no triangle here</text>
-				{/if}
-				{#each edges as e, i (e.join(','))}
-					<line x1={teams[e[0]].x} y1={teams[e[0]].y} x2={teams[e[1]].x} y2={teams[e[1]].y} class="edge" />
+				<polygon points="{places[0].x},{places[0].y} {places[1].x},{places[1].y} {places[2].x},{places[2].y}" class="tri" class:lit={view === 'curl'} />
+				<polygon points={[0, 2, 3, 4].map((v) => `${places[v].x},${places[v].y}`).join(' ')} class="hole" class:lit={view === 'harmonic'} />
+				{#snippet words(x: number, y: number, cls: string, lines: [string, string])}
+					<text {x} y={y - 0.25 * note} text-anchor="middle" class="t-ui {cls}" style="font-size:{note}px"
+						><tspan>{lines[0]}</tspan><tspan {x} dy="1.25em">{lines[1]}</tspan></text
+					>
+				{/snippet}
+				{@render words(174, 126, 'tri-t', [t('all three', 'هر سه با هم'), t('have played', 'بازی کرده‌اند')])}
+				{@render words(318, 176, 'hole-t', [t('no triangle', 'اینجا مثلثی'), t('here', 'نیست')])}
+				{#each edges as e (e.join(','))}
+					<line x1={places[e[0]].x} y1={places[e[0]].y} x2={places[e[1]].x} y2={places[e[1]].y} class="edge" />
 				{/each}
 				{#each edges as e, i (e.join(','))}
 					{@const A = arrow(i)}
-					{#if A.show}
-						<line x1={A.x1} y1={A.y1} x2={A.x2} y2={A.y2} stroke={colors[view]} stroke-width={A.w + 6} stroke-linecap="round" opacity="0.15" />
-						<line x1={A.x1} y1={A.y1} x2={A.x2} y2={A.y2} stroke={colors[view]} stroke-width={A.w} stroke-linecap="round" marker-end="url(#arrowmid-{markers[view]})" />
-					{/if}
-					<SvgTeX x={A.mx + (e[0] === 0 && e[1] === 1 ? -12 : 14)} y={A.my - 12} tex={Math.abs(shown[i]) < 0.005 ? '0' : Math.abs(shown[i]).toFixed(view === 'flow' ? 0 : 2)} size={12 * k} color={colors[view]} w={50 * k} h={18 * k} />
+					{@const [ox, oy] = beside[e.join(',')]}
+					{#if A.show}<path d={A.d} fill={colors[view]} stroke={colors[view]} class="arrow" />{/if}
+					<SvgTeX
+						x={(places[e[0]].x + places[e[1]].x) / 2 + (ox * (1 + k)) / 2}
+						y={(places[e[0]].y + places[e[1]].y) / 2 + (oy * (1 + k)) / 2}
+						tex={size(shown[i])}
+						size={13 * k}
+						color={colors[view]}
+						w={50 * k}
+						h={18 * k}
+					/>
 				{/each}
-				{#each teams as t, i (t.short)}
+				{#each places as p, i (p.short)}
 					{@const rr = R.ratings[i] / rMax}
-					<g transform="translate({t.x} {t.y})">
-						<circle r="24" class="team" style="--g:{0.15 + 0.5 * Math.max(0, rr)}" />
-						<SvgTeX x={0} y={0} tex={t.short} size={17} color="#0b1122" w={24} h={24} />
+					<g transform="translate({p.x} {p.y})">
+						<circle r="22" class="team" style="--g:{0.15 + 0.5 * Math.max(0, rr)}" />
+						<SvgTeX x={0} y={0} tex={p.short} size={17} color="#0b1122" w={24} h={24} />
+						{#if view === 'gradient'}<SvgTeX x={p.lx} y={p.ly} tex={fmt(R.ratings[i])} size={12.5 * k} color="#fbe8c0" w={60} h={18} />{/if}
 					</g>
 				{/each}
 			</Svg>
 		</div>
 		<div class="side ui">
-			<div class="stitle">Ranking (the gradient part)</div>
-			{#each order as t, k (t.short)}
+			<div class="stitle">{t('Ranking (the gradient part)', 'رتبه‌بندی (بخش گرادیان)')}</div>
+			{#each order as x, i (x.short)}
 				<div class="rrow">
-					<span class="rk">{k + 1}</span>
-					<span class="nm">{t.name}</span>
-					<span class="barwrap"
-						><span class="bar" class:neg={t.r < 0} style="width:{(50 * Math.abs(t.r)) / rMax}%; {t.r < 0 ? 'right:50%' : 'left:50%'}"></span
-						></span
-					>
-					<span class="rv">{fmt(t.r)}</span>
+					<span class="rk">{num(i + 1)}</span>
+					<span class="nm"><i class="chip" dir="ltr">{x.short}</i>{x.name}</span>
+					<span class="barwrap"><span class="bar" class:neg={x.r < 0} style="width:{(50 * Math.abs(x.r)) / rMax}%; {x.r < 0 ? 'right:50%' : 'left:50%'}"></span></span>
+					<span class="rv" dir="ltr">{fmt(x.r)}</span>
 				</div>
 			{/each}
-			<div class="stitle second">How consistent were the results?</div>
+			<div class="stitle second">{t('How consistent were the results?', 'نتیجه‌ها چقدر با هم سازگار بودند؟')}</div>
 			<div class="split">
-				<div><i class="sw g"></i>explained by the ranking <b>{pct(R.energy.gradient)}%</b></div>
-				<div><i class="sw c"></i>local cycles (A, B, C) <b>{pct(R.energy.curl)}%</b></div>
-				<div><i class="sw h"></i>a long cycle (A, C, D, E) <b>{pct(R.energy.harmonic)}%</b></div>
+				<div><i class="sw g"></i>{t('explained by the ranking', 'رتبه‌بندی توضیحش می‌دهد:')} <b>{t(`${share[0]}%`, `${num(share[0])}٪`)}</b></div>
+				<div><i class="sw c"></i>{t('a local cycle', 'یک دورِ موضعی')} <bdi class="nw">(A, B, C)</bdi>{isFa() ? ':' : ''} <b>{t(`${share[1]}%`, `${num(share[1])}٪`)}</b></div>
+				<div><i class="sw h"></i>{t('a long cycle', 'یک دورِ بلند')} <bdi class="nw">(A, C, D, E)</bdi>{isFa() ? ':' : ''} <b>{t(`${share[2]}%`, `${num(share[2])}٪`)}</b></div>
 			</div>
 		</div>
 	</div>
 	<div class="games ui">
-		{#each pairs as [a, b], k (k)}
+		{#each pairs as [a, b], i (i)}
 			<div class="game">
-				<Stepper bind:value={margins[k]} min={-5} max={5} label="{teams[a].short} − {teams[b].short}" />
+				<Stepper bind:value={margins[i]} min={-5} max={5} label={`\u2066${places[a].short} − ${places[b].short}\u2069`} />
 			</div>
 		{/each}
 	</div>
-	<p class="note ui">Each number is a score margin: how many points the first team scored more than the second. <TeX tex={'\\text{flow}(i\\to j) = \\text{points}_j - \\text{points}_i'} />, so arrows point to the better team.</p>
+	<p class="note ui">
+		{#if isFa()}
+			هر عدد اختلافِ امتیاز یک بازی است: امتیازِ تیم اول منهای امتیازِ تیم دوم. روی نمودار، پیکانِ هر بازی رو به تیمِ بهتر است و ضخامتش اندازهٔ اختلاف.
+		{:else}
+			Each number is a score margin: the points of the first team minus those of the second. In the drawing the arrow of a game points to
+			the better team, and its thickness shows the margin.
+		{/if}
+	</p>
 	<Controls>
 		<Segmented
 			bind:value={view}
-			label="What to draw"
+			label={t('What to draw', 'چه چیزی کشیده شود')}
 			options={[
-				{ value: 'flow', label: 'results' },
-				{ value: 'gradient', label: 'ranking part' },
-				{ value: 'curl', label: 'local cycles' },
-				{ value: 'harmonic', label: 'long cycle' }
+				{ value: 'flow', label: t('results', 'نتیجه‌ها') },
+				{ value: 'gradient', label: t('ranking part', 'بخش رتبه‌بندی') },
+				{ value: 'curl', label: t('local cycle', 'دور موضعی') },
+				{ value: 'harmonic', label: t('long cycle', 'دور بلند') }
 			]}
 		/>
 		<Segmented
 			bind:value={preset}
 			onchange={(p) => load(p)}
-			label="Season"
+			label={t('Season', 'فصلِ بازی‌ها')}
 			options={[
-				{ value: 'season', label: 'a real-ish season' },
-				{ value: 'consistent', label: 'consistent' },
-				{ value: 'rps', label: 'rock–paper–scissors' },
-				{ value: 'cycle', label: 'round the houses' }
+				{ value: 'season', label: t('a real-ish season', 'فصلی کمابیش واقعی') },
+				{ value: 'consistent', label: t('consistent', 'سازگار') },
+				{ value: 'rps', label: t('rock–paper–scissors', 'سنگ، کاغذ، قیچی') },
+				{ value: 'cycle', label: t('round the houses', 'دورِ شهر') }
 			]}
 		/>
 	</Controls>
@@ -184,17 +196,29 @@
 		}
 	}
 	.tri {
-		fill: rgba(164, 147, 255, 0.12);
-		stroke: rgba(164, 147, 255, 0.3);
-		stroke-dasharray: 4 4;
+		fill: rgba(164, 147, 255, 0.14);
+	}
+	.hole {
+		fill: none;
+	}
+	.tri.lit {
+		fill: rgba(164, 147, 255, 0.3);
+	}
+	.hole.lit {
+		fill: rgba(242, 141, 182, 0.13);
 	}
 	.tri-t,
 	.hole-t {
-		font-size: 9.5px;
-		fill: rgba(164, 147, 255, 0.8) !important;
+		letter-spacing: 0.02em !important;
+		fill: #b9acff !important;
 	}
 	.hole-t {
-		fill: rgba(242, 141, 182, 0.75) !important;
+		fill: rgba(242, 141, 182, 0.9) !important;
+	}
+	.arrow {
+		stroke-width: 6;
+		stroke-opacity: 0.14;
+		stroke-linejoin: round;
 	}
 	.edge {
 		stroke: rgba(200, 192, 170, 0.2);
@@ -221,7 +245,7 @@
 	}
 	.rrow {
 		display: grid;
-		grid-template-columns: 1.1rem 4.4rem 1fr 3.2rem;
+		grid-template-columns: 1.1rem 6rem 1fr 3.2rem;
 		align-items: center;
 		gap: 0.4rem;
 		margin: 0.18rem 0;
@@ -230,7 +254,25 @@
 		color: var(--ink-faint);
 	}
 	.nm {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
 		color: var(--ink-bright);
+	}
+	.chip {
+		display: inline-grid;
+		place-items: center;
+		width: 1.25rem;
+		height: 1.25rem;
+		border-radius: 50%;
+		background: #f0d9a8;
+		color: #0b1122;
+		font-size: 0.72rem;
+		font-weight: 650;
+		font-style: normal;
+	}
+	.nw {
+		white-space: nowrap;
 	}
 	.barwrap {
 		position: relative;
@@ -250,7 +292,7 @@
 		background: rgba(95, 214, 207, 0.45);
 	}
 	.rv {
-		text-align: end;
+		text-align: right;
 		color: var(--teal);
 		font-variant-numeric: tabular-nums;
 	}
@@ -304,7 +346,9 @@
 	.note {
 		text-align: center;
 		font-size: 0.76rem;
-		color: var(--ink-faint);
-		margin: 0.3rem 1rem 0.5rem;
+		color: var(--ink-dim);
+		max-width: 44rem;
+		margin: 0.4rem auto 0.6rem;
+		padding: 0 1rem;
 	}
 </style>
