@@ -131,7 +131,7 @@
 			group: 'pure',
 			text: t(
 				'Khovanov homology (2000) assigns to a knot a homology theory whose graded Euler characteristic is the Jones polynomial — a categorification; it detects the unknot (Kronheimer–Mrowka, 2011). Floer homologies, an infinite-dimensional Morse theory, play a similar role for 3- and 4-manifolds.',
-				'همولوژی خووانوف (۲۰۰۰) به هر گره همولوژی‌ای نسبت می‌دهد که مشخصهٔ اویلرِ مدرجش چندجمله‌ای جونز است، یعنی چندجمله‌ای را رسته‌ای می‌کند؛ گرهٔ بدیهی را هم تشخیص می‌دهد (کرون‌هایمر و مروفکا، ۲۰۱۱). همولوژی‌های فلور، نوعی نظریهٔ مورسِ بی‌نهایت‌بعدی، همین نقش را برای خمینه‌های سه‌بعدی و چهاربعدی دارند.'
+				'همولوژی خووانوف (۲۰۰۰) به هر گره همولوژی‌ای نسبت می‌دهد که مشخصهٔ اویلرِ مدرجش چندجمله‌ای جونز است، یعنی چندجمله‌ای را رسته‌ای می‌کند؛ گرهِ بدیهی را هم تشخیص می‌دهد (کرون‌هایمر و مروفکا، ۲۰۱۱). همولوژی‌های فلور، نوعی نظریهٔ مورسِ بی‌نهایت‌بعدی، همین نقش را برای خمینه‌های سه‌بعدی و چهاربعدی دارند.'
 			),
 			refs: [{ title: 'Bar-Natan, On Khovanov’s categorification of the Jones polynomial', url: 'https://arxiv.org/abs/math/0201043', free: true }, { title: 'Khovanov, A categorification of the Jones polynomial', url: 'https://arxiv.org/abs/math/9908171', free: true }]
 		},

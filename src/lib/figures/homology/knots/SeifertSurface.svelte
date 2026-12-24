@@ -535,7 +535,7 @@
 		controls={{ autoRotate: true, autoRotateSpeed: 0.4 }}
 		label={t(
 			'Seifert’s algorithm on a closed braid: the knot drawn flat with its strands oriented, smoothed into nested circles, the circles lifted into a stack of glassy disks, and the disks joined by half-twisted bands into one surface, teal on one side and violet on the other, whose edge is the gold knot.',
-			'الگوریتم زایفرت روی یک گیسِ بسته: گرهی که خوابیده کشیده شده و رشته‌هایش جهت دارند، هموار می‌شود و دایره‌هایی تودرتو می‌دهد؛ دایره‌ها بالا می‌روند و دسته‌ای از قرص‌های شیشه‌ای می‌سازند، و نوارهایی نیم‌دور تابیده قرص‌ها را به رویه‌ای یکپارچه وصل می‌کنند که یک رویش فیروزه‌ای و روی دیگرش بنفش است و لبه‌اش همان گرهٔ طلایی.'
+			'الگوریتم زایفرت روی یک گیسِ بسته: گرهی که خوابیده کشیده شده و رشته‌هایش جهت دارند، هموار می‌شود و دایره‌هایی تودرتو می‌دهد؛ دایره‌ها بالا می‌روند و دسته‌ای از قرص‌های شیشه‌ای می‌سازند، و نوارهایی نیم‌دور تابیده قرص‌ها را به رویه‌ای یکپارچه وصل می‌کنند که یک رویش فیروزه‌ای و روی دیگرش بنفش است و لبه‌اش همان گرهِ طلایی.'
 		)}
 	/>
 	<div class="read ui" aria-live="polite">

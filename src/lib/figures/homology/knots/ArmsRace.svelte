@@ -37,10 +37,10 @@
 	/** for the menus: the name and the number */
 	const option = (k: Row) => (/_/.test(k.id) && commonName(k.id.replace('*', '')) ? `${called(k.id)}${t(', ', '، ')}${plainName(k.id.replace('*', ''))}` : called(k.id));
 	function pairLabel(x: string, y: string): string {
-		if (x === '3_1') return t('the trefoil and its mirror image', 'گرهٔ سه‌پَر و تصویر آینه‌ای‌اش');
+		if (x === '3_1') return t('the trefoil and its mirror image', 'گرهِ سه‌پَر و تصویر آینه‌ای‌اش');
 		if (x === 'granny') return t('granny and square', 'مادربزرگ و مربع');
 		if (x === '5_1*') return t('5₁ mirrored and 10₁₃₂', `آینهٔ ${plainName('5_1')} و ${plainName('10_132')}`);
-		const short = (id: string) => (id === 'unknot' ? t('the unknot', 'گرهٔ بدیهی') : plainName(id));
+		const short = (id: string) => (id === 'unknot' ? t('the unknot', 'گرهِ بدیهی') : plainName(id));
 		return `${short(x)} ${t('and', 'و')} ${short(y)}`;
 	}
 
@@ -76,7 +76,7 @@
 	);
 	const first = $derived(rows.findIndex((r) => !r.same));
 	const verdict = $derived.by(() => {
-		if (a === b) return t('Choose two different knots.', 'دو گرهٔ متفاوت انتخاب کنید.');
+		if (a === b) return t('Choose two different knots.', 'دو گرهِ متفاوت انتخاب کنید.');
 		if (first < 0) return t('None of these invariants can tell them apart.', 'هیچ‌یک از این ناورداها این دو را از هم تشخیص نمی‌دهد.');
 		const winner = rows[first].the;
 		if (first === 0) return t(`${capital(winner)} already tells them apart.`, `همان ${winner} این دو را از هم تشخیص می‌دهد.`);
@@ -118,7 +118,7 @@
 		</p>
 		<select
 			class="ui"
-			aria-label={which === 'a' ? t('First knot', 'گرهٔ اول') : t('Second knot', 'گرهٔ دوم')}
+			aria-label={which === 'a' ? t('First knot', 'گرهِ اول') : t('Second knot', 'گرهِ دوم')}
 			value={k.id}
 			onchange={(e) => (which === 'a' ? (a = e.currentTarget.value) : (b = e.currentTarget.value))}
 		>

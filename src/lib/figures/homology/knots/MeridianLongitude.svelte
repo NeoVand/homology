@@ -125,7 +125,7 @@
 	/>
 	<div class="read ui" aria-live="polite">
 		{#if show === 'knot'}
-			{#if isFa()}<span>گرهٔ <TeX tex="K" />: دایره‌ای که در فضا نشسته است.</span>{:else}<span>The knot <TeX tex="K" />: a circle, sitting in space.</span>{/if}
+			{#if isFa()}<span>گرهِ <TeX tex="K" />: دایره‌ای که در فضا نشسته است.</span>{:else}<span>The knot <TeX tex="K" />: a circle, sitting in space.</span>{/if}
 		{:else if show === 'tube'}
 			{#if isFa()}
 				<span>گره که ضخیم شده و لولهٔ توپرِ <TeX tex="N" /> را ساخته است. هر چه بیرون آن است متممِ <TeX tex="E" /> است.</span>

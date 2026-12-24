@@ -92,7 +92,7 @@
 			bump(i);
 		}
 	};
-	const label = (c: Choice) => (c === 'tangle' ? t('tangled unknot', 'گرهٔ بدیهیِ درهم‌پیچیده') : plainName(c));
+	const label = (c: Choice) => (c === 'tangle' ? t('tangled unknot', 'گرهِ بدیهیِ درهم‌پیچیده') : plainName(c));
 	const eqTeX = $derived.by(() => {
 		const rows = d.crossings.map((c) => {
 			const r = new Array(d.arcs.length).fill(0);

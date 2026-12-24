@@ -34,10 +34,10 @@
 		eight: () => plat([2, 2, -1, 2])
 	};
 	const names: Record<Which, string> = $derived({
-		kink: t('a twisted unknot', 'یک گرهٔ بدیهیِ پیچ‌خورده'),
+		kink: t('a twisted unknot', 'یک گرهِ بدیهیِ پیچ‌خورده'),
 		hopf: t('the Hopf link', 'پیوند هوپف'),
-		trefoil: t('the trefoil', 'گرهٔ سه‌پَر'),
-		eight: t('the figure-eight knot', 'گرهٔ هشت')
+		trefoil: t('the trefoil', 'گرهِ سه‌پَر'),
+		eight: t('the figure-eight knot', 'گرهِ هشت')
 	});
 
 	const sd = $derived(smoothDrawing(mirrored ? mirror(shapes[which]()) : shapes[which](), 0.2));

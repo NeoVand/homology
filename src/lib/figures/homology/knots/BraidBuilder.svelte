@@ -96,7 +96,7 @@
 
 	/** what the closure is, as HTML, judged by its Jones polynomial */
 	function identify(n: number, w: number[], V: Laurent, comps: number): string {
-		if (L.eq(V, unlinkV(comps))) return comps === 1 ? t('the unknot', 'گرهٔ بدیهی') : t(`an unlink of ${comps} components (${comps} circles that come apart)`, `${num(comps)} دایرهٔ جدا از هم`);
+		if (L.eq(V, unlinkV(comps))) return comps === 1 ? t('the unknot', 'گرهِ بدیهی') : t(`an unlink of ${comps} components (${comps} circles that come apart)`, `${num(comps)} دایرهٔ جدا از هم`);
 		for (const k of known()) {
 			if (k.components !== comps) continue;
 			const common = commonName(k.id);
@@ -111,7 +111,7 @@
 				const sub = w.filter((g) => Math.abs(g) > start && Math.abs(g) < start + size).map((g) => Math.sign(g) * (Math.abs(g) - start));
 				const c = cyclesOf(permutation(size, sub)).length;
 				const name = identify(size, sub, jonesFor(diagramFor(size, sub)), c);
-				return name === t('the unknot', 'گرهٔ بدیهی') ? t('an unknotted circle', 'دایره‌ای بی‌گره') : name;
+				return name === t('the unknot', 'گرهِ بدیهی') ? t('an unknotted circle', 'دایره‌ای بی‌گره') : name;
 			});
 			return t(
 				`a split link: ${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}, lying apart`,
@@ -190,12 +190,12 @@
 	}
 	const words = (en: string, fa: string) => t(en, isolateMath(fa));
 	const presets: { label: string; n: N; w: number[]; title: string }[] = $derived([
-		{ label: words('Trefoil σ₁³', 'سه‌پَر σ₁³'), n: 2, w: [1, 1, 1], title: words('The trefoil: σ₁³ on two strands', 'گرهٔ سه‌پَر: σ₁³ روی دو رشته') },
+		{ label: words('Trefoil σ₁³', 'سه‌پَر σ₁³'), n: 2, w: [1, 1, 1], title: words('The trefoil: σ₁³ on two strands', 'گرهِ سه‌پَر: σ₁³ روی دو رشته') },
 		{
 			label: words('Figure-eight (σ₁σ₂⁻¹)²', 'هشت (σ₁σ₂⁻¹)²'),
 			n: 3,
 			w: [1, -2, 1, -2],
-			title: words('The figure-eight knot: (σ₁σ₂⁻¹)² on three strands', 'گرهٔ هشت: (σ₁σ₂⁻¹)² روی سه رشته')
+			title: words('The figure-eight knot: (σ₁σ₂⁻¹)² on three strands', 'گرهِ هشت: (σ₁σ₂⁻¹)² روی سه رشته')
 		},
 		{
 			label: words('Borromean (σ₁σ₂⁻¹)³', 'بورومه‌ای (σ₁σ₂⁻¹)³'),

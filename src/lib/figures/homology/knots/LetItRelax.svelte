@@ -32,9 +32,9 @@
 
 	const label = (c: Choice) => (c === 'unknot' ? '0₁' : c === 'surprise' ? t('a surprise', 'ناشناس') : plainName(c));
 	const nameOf = (id: string) => {
-		if (id === 'unknot') return t('the unknot', 'گرهٔ بدیهی');
+		if (id === 'unknot') return t('the unknot', 'گرهِ بدیهی');
 		const k = knotById.get(id);
-		return k ? `${commonName(id) ?? t('the knot', 'گرهٔ')} ${tex(k.name)}` : t('a knot outside this chapter’s table', 'گرهی بیرون از جدول این فصل');
+		return k ? `${commonName(id) ?? t('the knot', 'گرهِ')} ${tex(k.name)}` : t('a knot outside this chapter’s table', 'گرهی بیرون از جدول این فصل');
 	};
 
 	let worker: Worker | null = null;
@@ -163,7 +163,7 @@
 	const status = $derived.by(() => {
 		const said = named
 			? named.id === 'unknot'
-				? t('It came undone: a round circle, the unknot.', 'باز شد: دایره‌ای گرد، گرهٔ بدیهی.')
+				? t('It came undone: a round circle, the unknot.', 'باز شد: دایره‌ای گرد، گرهِ بدیهی.')
 				: t(`It is ${named.mirror ? 'the mirror image of ' : ''}${nameOf(named.id)}, as its Jones polynomial says.`, `چندجمله‌ای جونز می‌گوید که این ${named.mirror ? 'تصویر آینه‌ایِ ' : ''}${nameOf(named.id)} است.`)
 			: '';
 		if (flat) return settled ? `${said} ${t('Now it lies flat, as a table of knots draws it.', 'حالا صاف خوابیده، همان‌طور که در جدول گره‌ها می‌کشند.')}` : t('Lying down…', 'دارد می‌خوابد…');

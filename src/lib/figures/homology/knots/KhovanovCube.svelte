@@ -118,9 +118,9 @@
 	/** a degree, with a true minus sign */
 	const deg = (x: number) => t(String(x).replace('-', '−'), num(x));
 	const names: Record<Which, string> = $derived({
-		kink: t('a twisted unknot', 'یک گرهٔ بدیهیِ پیچ‌خورده'),
-		trefoil: t('the right-handed trefoil', 'گرهٔ سه‌پَرِ راست‌دست'),
-		eight: t('the figure-eight knot', 'گرهٔ هشت')
+		kink: t('a twisted unknot', 'یک گرهِ بدیهیِ پیچ‌خورده'),
+		trefoil: t('the right-handed trefoil', 'گرهِ سه‌پَرِ راست‌دست'),
+		eight: t('the figure-eight knot', 'گرهِ هشت')
 	});
 	const basisVectors = $derived([...chains.values()].reduce((a, b) => a + b, 0));
 </script>

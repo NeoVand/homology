@@ -45,10 +45,10 @@
 		tangle: () => resample(tangledUnknot()[0].map(([x, y, z]) => [x * 0.9, y * 0.9, z * 0.9] as V3), N)
 	};
 	const nameOf = (w: Which) =>
-		w === 'trefoil' ? t('the trefoil', 'گرهٔ سه‌پَر') : w === 'eight' ? t('the figure-eight knot', 'گرهٔ هشت') : t('a tangled loop', 'حلقهٔ درهم‌پیچیده');
+		w === 'trefoil' ? t('the trefoil', 'گرهِ سه‌پَر') : w === 'eight' ? t('the figure-eight knot', 'گرهِ هشت') : t('a tangled loop', 'حلقهٔ درهم‌پیچیده');
 	/** the knot types that $lib/knots can tell on the way */
 	const typeOf = (name: string) =>
-		t(name, name === 'an unknot' ? 'یک حلقهٔ بی‌گره' : name === 'a trefoil' ? 'گرهٔ سه‌پَر' : name === 'a figure-eight knot' ? 'گرهٔ هشت' : 'گرهی دیگر');
+		t(name, name === 'an unknot' ? 'یک حلقهٔ بی‌گره' : name === 'a trefoil' ? 'گرهِ سه‌پَر' : name === 'a figure-eight knot' ? 'گرهِ هشت' : 'گرهی دیگر');
 
 	// the knot, and when (if ever) forcing it round makes it pass through itself
 	const model = $derived.by(() => {
