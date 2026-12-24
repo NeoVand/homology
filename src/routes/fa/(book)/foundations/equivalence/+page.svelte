@@ -1049,8 +1049,8 @@
 		\[
 		\begin{gathered}
 		\set{\set1,\set2,\set3},\\
-		\set{\set{1,2},\set3},\quad \set{\set{1,3},\set2},\quad \set{\set{2,3},\set1},\\
-		\set{\set{1,2,3}}.
+		\set{\set{1,2},\set3},\quad \set{\set{1,3},\set2},\\
+		\set{\set{2,3},\set1},\quad \set{\set{1,2,3}}.
 		\end{gathered}
 		\]
 		<p>اولی همان برابری است؛ آخری «همه با همه رابطه دارند». پس پنج رابطهٔ هم‌ارزی داریم.</p>
@@ -1091,7 +1091,7 @@
 	{#snippet solution()}
 		<p>
 			به‌جای \((a,b)\) زوجِ هم‌ارزِ \((a',b')\) را بگذارید، پس \(ab' = a'b\)، و \((c,d)\) را نگه دارید. باید نشان دهیم
-			\((ad+bc,\ bd)\sim(a'd+b'c,\ b'd)\)، یعنی
+			\((ad+bc,\ bd)\sim(a'd+b'c,\ b'd)\) برقرار است، یعنی
 		</p>
 		\[ (ad+bc)\,b'd \;=\; bd\,(a'd+b'c). \]
 		<p>
