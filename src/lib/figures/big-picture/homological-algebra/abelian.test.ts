@@ -22,6 +22,7 @@ import {
 	cohomologyWith,
 	tensorComplex,
 	chainsOf,
+	multiplication,
 	spaces,
 	Zc,
 	Qc,
@@ -78,6 +79,27 @@ describe('tensor, Tor, Hom, Ext', () => {
 		expect(tex(tor(A, Qc))).toBe('0');
 		expect(tex(hom(A, Qc))).toBe('\\Q^{2}');
 		expect(tex(ext(A, Qc))).toBe('0');
+	});
+});
+
+describe('one map, four groups', () => {
+	it('kernel and cokernel of ×d on ℤ/n have gcd(d, n) elements, and two elements share a class exactly when they differ by a multiple of d', () => {
+		for (let d = 2; d <= 8; d++)
+			for (let n = 2; n <= 12; n++) {
+				const M = multiplication(d, n);
+				expect(M.kernel.length).toBe(gcd(d, n));
+				expect(M.classes).toBe(gcd(d, n));
+				const reached = new Set(M.elements.map(M.image));
+				for (const y of M.elements)
+					for (const w of M.elements) expect(M.classOf(y) === M.classOf(w)).toBe(reached.has((((y - w) % n) + n) % n));
+			}
+	});
+	it('on ℤ only 0 is killed and there are d classes', () => {
+		const M = multiplication(4, 0, 5);
+		expect(M.kernel).toEqual([0]);
+		expect(M.classes).toBe(4);
+		expect([-4, 0, 4].map(M.classOf)).toEqual([0, 0, 0]);
+		expect(M.classOf(-3)).toBe(1);
 	});
 });
 

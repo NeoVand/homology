@@ -6,6 +6,7 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Stepper from '$lib/components/ui/Stepper.svelte';
+	import { t, num, isFa, isolateMath } from '$lib/i18n';
 	import { group, tensorFG, torFG, homFG, extFG, groupTeX, cyclicTeX, gcd, isZero, type Group } from './abelian';
 
 	let rA = $state(0);
@@ -16,8 +17,8 @@
 	const G = $derived(group(rG, tG));
 	// keep the summands exactly as typed (not re-normalised) for the breakdown
 	const builders = $derived([
-		{ which: 'A' as const, r: rA, t: tA, g: A },
-		{ which: 'G' as const, r: rG, t: tG, g: G }
+		{ which: 'A' as const, r: rA, tors: tA, g: A },
+		{ which: 'G' as const, r: rG, tors: tG, g: G }
 	]);
 	const sumA = $derived([...Array(rA).fill(0), ...tA]);
 	const sumG = $derived([...Array(rG).fill(0), ...tG]);
@@ -31,12 +32,12 @@
 		if (which === 'A') tA = tA.filter((_, i) => i !== k);
 		else tG = tG.filter((_, i) => i !== k);
 	}
-	const presets: { label: string; rA: number; tA: number[]; rG: number; tG: number[] }[] = [
+	const presets: { label: string; fa?: string; rA: number; tA: number[]; rG: number; tG: number[] }[] = [
 		{ label: 'Tor(ℤ/4, ℤ/6)', rA: 0, tA: [4], rG: 0, tG: [6] },
 		{ label: 'ℤ/2 ⊗ ℤ/3', rA: 0, tA: [2], rG: 0, tG: [3] },
 		{ label: 'Ext(ℤ/5, ℤ)', rA: 0, tA: [5], rG: 1, tG: [] },
 		{ label: 'Ext(ℤ/2, ℤ/2)', rA: 0, tA: [2], rG: 0, tG: [2] },
-		{ label: 'H₁(Klein) with ℤ/2', rA: 1, tA: [2], rG: 0, tG: [2] }
+		{ label: 'H₁(Klein) with ℤ/2', fa: 'H₁ بطری کلاین با ℤ/2', rA: 1, tA: [2], rG: 0, tG: [2] }
 	];
 	function load(p: (typeof presets)[number]) {
 		rA = p.rA;
@@ -62,23 +63,19 @@
 	/** base^n in TeX, written plainly when n is 0 or 1 */
 	const pw = (base: string, n: number) => (n === 0 ? '0' : n === 1 ? base : `${base}^{${n}}`);
 	const resolution = $derived.by(() => {
-		if (k === 0) return `0\\to 0\\to ${pw('\\Z', rA)}\\xrightarrow{\\;=\\;} A\\to 0 \\qquad\\text{(}A\\text{ is free already)}`;
+		if (k === 0) return `0\\to 0\\to ${pw('\\Z', rA)}\\xrightarrow{\\;=\\;} A\\to 0 \\qquad${t('\\text{($A$ is free already)}', '\\text{($A$ خودش آزاد است)}')}`;
 		const col = [...Array(rA).fill('0'), ...tA.map((d) => `${d}`)];
 		const rows = col.map((c, i) => (i < rA ? Array(k).fill('0') : tA.map((_, j) => (j === i - rA ? c : '0'))).join(' & ')).join(' \\\\ ');
 		return `0\\to ${pw('\\Z', k)}\\xrightarrow{\\;M\\;}${pw('\\Z', rA + k)}\\to A\\to 0,\\qquad M = \\begin{pmatrix} ${rows} \\end{pmatrix}`;
 	});
 	const Gt = $derived(groupTeX(G));
-	const tensorLine = $derived(k === 0 ? '' : `${pw('G', k)} \\xrightarrow{\\;M\\otimes G\\;} ${pw('G', rA + k)} \\to A\\otimes G\\to 0`);
-	const homLine = $derived(k === 0 ? '' : `0\\to\\Hom(A,G)\\to ${pw('G', rA + k)}\\xrightarrow{\\;M^{\\mathsf T}\\;} ${pw('G', k)}`);
-	// per torsion summand ℤ/d of A, the map "multiply by d" on G: kernel and cokernel
-	const perD = $derived(
-		tA.map((dd) => {
-			const ker = group(0, sumG.map((e) => (e === 0 ? 1 : gcd(dd, e))));
-			const cok = group(0, sumG.map((e) => (e === 0 ? dd : gcd(dd, e))));
-			return { d: dd, ker, cok };
-		})
-	);
+	const tensorLine = $derived(k === 0 ? '' : `0\\to\\hole{\\Tor(A,G)}\\to ${pw('G', k)} \\xrightarrow{M\\otimes G} ${pw('G', rA + k)} \\to A\\otimes G\\to 0`);
+	const homLine = $derived(k === 0 ? '' : `0\\to\\Hom(A,G)\\to ${pw('G', rA + k)}\\xrightarrow{M^{\\mathsf T}} ${pw('G', k)}\\to\\hole{\\Ext(A,G)}\\to 0`);
+	// one relation per torsion summand ℤ/d of A: the map "multiply by d" on G
+	const perD = $derived(tA.map((d) => ({ d })));
 	const fmt = (g: Group) => groupTeX(g);
+	const torZero = $derived(isZero(torFG(A, G)));
+	const extZero = $derived(isZero(extFG(A, G)));
 </script>
 
 <div class="calc">
@@ -86,29 +83,29 @@
 		{#each builders as bld (bld.which)}
 			{@const which = bld.which}
 			{@const r = bld.r}
-			{@const t = bld.t}
+			{@const tors = bld.tors}
 			<div class="builder">
 				<div class="bhead ui"><TeX tex={`${which} \\;=\\; ${groupTeX(bld.g)}`} /></div>
 				<div class="brow">
 					{#if which === 'A'}
-						<Stepper bind:value={rA} min={0} max={3} label="copies of ℤ in A" />
+						<Stepper bind:value={rA} min={0} max={3} label={t('copies of ℤ in A', isolateMath('تعداد نسخه‌های ℤ در A'))} />
 					{:else}
-						<Stepper bind:value={rG} min={0} max={3} label="copies of ℤ in G" />
+						<Stepper bind:value={rG} min={0} max={3} label={t('copies of ℤ in G', isolateMath('تعداد نسخه‌های ℤ در G'))} />
 					{/if}
 				</div>
 				<div class="brow chips">
-					{#each t as d, i (i)}
-						<button class="chip" onclick={() => removeT(which, i)} aria-label="remove Z/{d}"><TeX tex={`\\Z/${d}`} /><span class="x">×</span></button>
+					{#each tors as d, i (i)}
+						<button class="chip" onclick={() => removeT(which, i)} aria-label={t(`remove Z/${d}`, `برداشتنِ ⁦ℤ/${d}⁩`)}><TeX tex={`\\Z/${d}`} /><span class="x">×</span></button>
 					{/each}
-					{#if t.length < 3}
+					{#if tors.length < 3}
 						<span class="adds">
 							{#each choices as c (c)}
-								<button class="add ui" onclick={() => addT(which, c)} aria-label="add Z/{c}">+{c}</button>
+								<button class="add ui" onclick={() => addT(which, c)} aria-label={t(`add Z/${c}`, `افزودنِ ⁦ℤ/${c}⁩`)}>⁦+{c}⁩</button>
 							{/each}
 						</span>
 					{/if}
 				</div>
-				<div class="hint ui">{r + t.length === 0 ? 'the zero group' : 'tap a summand to remove it; +n adds ℤ/n'}</div>
+				<div class="hint ui">{r + tors.length === 0 ? t('the zero group', 'گروه صفر') : t('tap a summand to remove it; +n adds ℤ/n', isolateMath('برای برداشتنِ هر جمعوند لمسش کنید؛ +n یک ℤ/n می‌افزاید'))}</div>
 			</div>
 		{/each}
 	</div>
@@ -125,7 +122,7 @@
 						{/each}
 					{/each}
 					{#if sumA.length === 0 || sumG.length === 0}
-						<div class="pair dim">(a zero group contributes nothing)</div>
+						<div class="pair dim">{t('(a zero group contributes nothing)', '(از گروه صفر چیزی به دست نمی‌آید)')}</div>
 					{/if}
 				</div>
 			</div>
@@ -133,37 +130,48 @@
 	</div>
 
 	<div class="resolution">
-		<div class="rtitle ui">Where the numbers come from: a free resolution of <TeX tex="A" /></div>
+		<div class="rtitle ui">{t('Where the numbers come from: a free resolution of', 'این گروه‌ها از کجا می‌آیند: یک تحلیل آزاد برای')} <TeX tex="A" /></div>
 		<TeX tex={resolution} display />
 		{#if k > 0}
 			<div class="two">
 				<div class="half">
-					<div class="htitle ui">Tensor with <TeX tex={`G = ${Gt}`} /> (right exact)</div>
-					<TeX tex={tensorLine} display />
+					<div class="htitle ui">{t('Tensor with', 'ضرب تانسوری در')} <TeX tex={`G = ${Gt}`} /> {t('(right exact)', '(دقیق از راست)')}</div>
+					<div class="line"><TeX tex={tensorLine} display /></div>
 					<p class="ui small">
-						The left map should be injective for exactness, and it is not: it multiplies by
-						{#each perD as p, i (i)}<TeX tex={`${p.d}`} />{i < perD.length - 1 ? ', ' : ''}{/each} on copies of <TeX tex="G" />. Its kernel is
-						<span class="rose"><TeX tex={`\\Tor(A,G) = ${fmt(torFG(A, G))}`} /></span>.
+						{#if isFa()}
+							نگاشت اول روی نسخه‌های <TeX tex="G" /> در {#each perD as p, i (i)}{num(p.d)}{i < perD.length - 1 ? '، ' : ''}{/each} ضرب می‌کند.
+							{torZero ? 'اینجا یک‌به‌یک می‌ماند، پس' : 'دیگر یک‌به‌یک نیست، و هسته‌اش'}
+						{:else}
+							The first map multiplies by {#each perD as p, i (i)}{p.d}{i < perD.length - 1 ? ', ' : ''}{/each} on copies of <TeX tex="G" />.
+							{torZero ? 'Here it stays injective, so' : 'It is no longer injective, and its kernel is'}
+						{/if}
+						<span class:rose={!torZero}><TeX tex={`\\Tor(A,G) = ${fmt(torFG(A, G))}`} /></span>{t('.', ' است.')}
 					</p>
 				</div>
 				<div class="half">
-					<div class="htitle ui">Apply <TeX tex={'\\Hom(-, G)'} /> (left exact)</div>
-					<TeX tex={homLine} display />
+					<div class="htitle ui">{t('Apply', 'به کار بردنِ')} <TeX tex={'\\Hom(-, G)'} /> {t('(left exact)', '(دقیق از چپ)')}</div>
+					<div class="line"><TeX tex={homLine} display /></div>
 					<p class="ui small">
-						The right map should be surjective, and it is not: its cokernel, made of the pieces <TeX tex={'G/dG'} /> for each
-						<TeX tex={'\\Z/d'} /> in <TeX tex="A" />, is <span class="rose"><TeX tex={`\\Ext(A,G) = ${fmt(extFG(A, G))}`} /></span>.
+						{#if isFa()}
+							هم‌هستهٔ نگاشت آخر، که از تکهٔ <TeX tex={'G/dG'} /> به ازای هر <TeX tex={'\\Z/d'} /> در <TeX tex="A" /> ساخته می‌شود،
+							{extZero ? 'اینجا صفر است: نگاشت پوشا می‌ماند و' : 'صفر نیست: نگاشت دیگر پوشا نیست و'}
+						{:else}
+							The cokernel of the last map is made of one piece <TeX tex={'G/dG'} /> for each <TeX tex={'\\Z/d'} /> in <TeX tex="A" />.
+							{extZero ? 'Here it is zero, so the map stays surjective and' : 'It is not zero, so the map is no longer surjective, and'}
+						{/if}
+						<span class:rose={!extZero}><TeX tex={`\\Ext(A,G) = ${fmt(extFG(A, G))}`} /></span>.
 					</p>
 				</div>
 			</div>
 		{:else}
-			<p class="ui small center">A free group needs no relations, so nothing can fail: <TeX tex={'\\Tor(A,G) = \\Ext(A,G) = 0'} />.</p>
+			<p class="ui small center">{t('A free group needs no relations, so nothing can fail:', 'گروه آزاد رابطه‌ای لازم ندارد، پس چیزی خراب نمی‌شود:')} <TeX tex={'\\Tor(A,G) = \\Ext(A,G) = 0'} />.</p>
 		{/if}
 	</div>
 
 	<Controls>
-		<span class="ui lbl">try:</span>
+		<span class="ui lbl">{t('try:', 'امتحان کنید:')}</span>
 		{#each presets as p (p.label)}
-			<Button variant="ghost" onclick={() => load(p)}>{p.label}</Button>
+			<Button variant="ghost" onclick={() => load(p)}>{t(p.label, isolateMath(p.fa ?? p.label))}</Button>
 		{/each}
 	</Controls>
 </div>
@@ -315,6 +323,9 @@
 		.two {
 			grid-template-columns: minmax(0, 1fr);
 		}
+	}
+	.line {
+		font-size: 0.86rem;
 	}
 	.small {
 		font-size: 0.8rem;

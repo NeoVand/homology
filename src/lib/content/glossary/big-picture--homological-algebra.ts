@@ -102,7 +102,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'kunneth-theorem',
 		term: 'Künneth theorem',
-		def: 'For cell complexes, \\(H_n(X\\times Y)\\cong\\bigoplus_{i+j=n}H_i(X)\\otimes H_j(Y)\\;\\oplus\\bigoplus_{i+j=n-1}\\Tor(H_i(X),H_j(Y))\\): the homology of a product from the homology of its factors.',
+		def: 'For cell complexes \\(X\\) and \\(Y\\), \\(H_n(X\\times Y)\\cong\\bigoplus_{i+j=n}H_i(X)\\otimes H_j(Y)\\;\\oplus\\bigoplus_{i+j=n-1}\\Tor(H_i(X),H_j(Y))\\): the homology of a product from the homology of its factors.',
 		chapter,
 		anchor: 'thm-kunneth',
 		see: ['kunneth-formula', 'tensor-product', 'tor']
@@ -126,7 +126,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'serre-spectral-sequence',
 		term: 'Serre spectral sequence',
-		def: 'For a fibration \\(F\\to E\\to B\\) with \\(B\\) simply connected, a spectral sequence with \\(E^2_{p,q} = H_p(B;H_q(F))\\) converging to \\(H_{p+q}(E)\\). Serre used it to prove that spheres have infinitely many nonzero homotopy groups.',
+		def: 'For a fibration \\(F\\to E\\to B\\) with \\(B\\) simply connected, a spectral sequence with \\(E^2_{p,q} = H_p(B;H_q(F))\\) converging to \\(H_{p+q}(E)\\). Over a field its \\(E^2\\) page is the Künneth grid of \\(B\\times F\\). Serre used it to prove that the homotopy groups of spheres are finitely generated, and finite with few exceptions.',
 		chapter,
 		anchor: 'spectral-sequences',
 		see: ['spectral-sequence', 'homotopy-group']

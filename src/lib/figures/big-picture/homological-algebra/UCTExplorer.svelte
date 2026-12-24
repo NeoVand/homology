@@ -23,6 +23,7 @@
 		type Coeff
 	} from './abelian';
 	import Mark from '$lib/components/ui/Mark.svelte';
+	import { t, isFa, isolateMath } from '$lib/i18n';
 
 	let spaceId = $state('RP2');
 	let coeffId = $state<'Z' | 'Z2' | 'Z3' | 'Q'>('Z2');
@@ -34,7 +35,7 @@
 	const uc = $derived(uctCohomology(H, G));
 	const dh = $derived(homologyWith(S.chains, G));
 	const dc = $derived(cohomologyWith(S.chains, G));
-	const allOk = $derived(uh.every((t, n) => equal(t.total, dh[n])) && uc.every((t, n) => equal(t.total, dc[n])));
+	const allOk = $derived(uh.every((e, n) => equal(e.total, dh[n])) && uc.every((e, n) => equal(e.total, dc[n])));
 	const degrees = $derived(H.map((_, n) => n));
 
 	// the cellular chain complex, written out
@@ -69,9 +70,9 @@
 
 <div class="uct">
 	<div class="chains">
-		<div class="clabel ui">cells of <TeX tex={S.tex} />: {S.cells}</div>
-		<div class="cline"><span class="tag ui">chains</span><TeX tex={chainTeX} /></div>
-		<div class="cline"><span class="tag ui">cochains in <TeX tex={Gt} /></span><TeX tex={cochainTeX} /></div>
+		<div class="clabel ui">{t('cells of', 'سلول‌های')} <TeX tex={S.tex} />: {t(S.cells.en, isolateMath(S.cells.fa))}</div>
+		<div class="cline"><span class="tag ui">{t('chains', 'زنجیرها')}</span><TeX tex={chainTeX} /></div>
+		<div class="cline"><span class="tag ui">{t('cochains with values in', 'هم‌زنجیرها با مقدار در')} <TeX tex={Gt} /></span><TeX tex={cochainTeX} /></div>
 	</div>
 
 	<div class="tw">
@@ -84,30 +85,30 @@
 			</thead>
 			<tbody>
 				<tr class="input">
-					<th><TeX tex={'H_n(X;\\Z)'} /><span class="sub ui">integral homology</span></th>
+					<th><TeX tex={'H_n(X;\\Z)'} /><span class="sub ui">{t('integral homology', 'همولوژی با ضرایب صحیح')}</span></th>
 					{#each H as h, n (n)}<td><TeX tex={groupTeX(h)} /></td>{/each}
 				</tr>
 				<tr>
-					<th><TeX tex={`H_n(X;${Gt})`} /><span class="sub ui">homology with coefficients</span></th>
-					{#each uh as t, n (n)}
-						<td class:shift={!isZero(t.shifted)}>
-							<div class="tot"><TeX tex={groupTeX(t.total)} /></div>
+					<th><TeX tex={`H_n(X;${Gt})`} /><span class="sub ui">{t('homology with coefficients', 'همولوژی با ضرایب')}</span></th>
+					{#each uh as e, n (n)}
+						<td class:shift={!isZero(e.shifted)}>
+							<div class="tot"><TeX tex={groupTeX(e.total)} /></div>
 							<div class="parts">
-								<TeX tex={`${groupTeX(t.main)}`} /><span class="op">⊕</span><span class="tor"><TeX tex={`${groupTeX(t.shifted)}`} /></span>
+								<TeX tex={`${groupTeX(e.main)}`} /><span class="op">⊕</span><span class="tor"><TeX tex={`${groupTeX(e.shifted)}`} /></span>
 							</div>
-							{#if !isZero(t.shifted)}<div class="from ui">from Tor of <TeX tex={`H_{${n - 1}}`} /></div>{/if}
+							{#if !isZero(e.shifted)}<div class="from ui">{t('Tor from', 'Tor از')} <TeX tex={`H_{${n - 1}}`} /></div>{/if}
 						</td>
 					{/each}
 				</tr>
 				<tr>
-					<th><TeX tex={`H^n(X;${Gt})`} /><span class="sub ui">cohomology</span></th>
-					{#each uc as t, n (n)}
-						<td class:shift={!isZero(t.shifted)}>
-							<div class="tot"><TeX tex={groupTeX(t.total)} /></div>
+					<th><TeX tex={`H^n(X;${Gt})`} /><span class="sub ui">{t('cohomology', 'کوهمولوژی')}</span></th>
+					{#each uc as e, n (n)}
+						<td class:shift={!isZero(e.shifted)}>
+							<div class="tot"><TeX tex={groupTeX(e.total)} /></div>
 							<div class="parts">
-								<TeX tex={`${groupTeX(t.main)}`} /><span class="op">⊕</span><span class="tor"><TeX tex={`${groupTeX(t.shifted)}`} /></span>
+								<TeX tex={`${groupTeX(e.main)}`} /><span class="op">⊕</span><span class="tor"><TeX tex={`${groupTeX(e.shifted)}`} /></span>
 							</div>
-							{#if !isZero(t.shifted)}<div class="from ui">from Ext of <TeX tex={`H_{${n - 1}}`} /></div>{/if}
+							{#if !isZero(e.shifted)}<div class="from ui">{t('Ext from', 'Ext از')} <TeX tex={`H_{${n - 1}}`} /></div>{/if}
 						</td>
 					{/each}
 				</tr>
@@ -115,29 +116,37 @@
 		</table>
 	</div>
 	<div class="legend ui">
-		<span>Each entry is <TeX tex={'H_n\\otimes G \\,\\oplus\\, \\Tor(H_{n-1},G)'} /> (homology) or <TeX tex={'\\Hom(H_n,G)\\,\\oplus\\,\\Ext(H_{n-1},G)'} /> (cohomology); the <span class="rose">rose</span> part comes from torsion one degree down.</span>
+		<span>
+			{#if isFa()}
+				هر خانه برابر است با <TeX tex={'H_n\\otimes G \\,\\oplus\\, \\Tor(H_{n-1},G)'} /> (همولوژی) یا <TeX tex={'\\Hom(H_n,G)\\,\\oplus\\,\\Ext(H_{n-1},G)'} /> (کوهمولوژی)؛ بخشِ <span class="rose">صورتی</span> از تابِ یک درجه پایین‌تر آمده است.
+			{:else}
+				Each entry is <TeX tex={'H_n\\otimes G \\,\\oplus\\, \\Tor(H_{n-1},G)'} /> (homology) or <TeX tex={'\\Hom(H_n,G)\\,\\oplus\\,\\Ext(H_{n-1},G)'} /> (cohomology); the <span class="rose">rose</span> part comes from torsion one degree down.
+			{/if}
+		</span>
 		<span class:ok={allOk} class:bad={!allOk}>
 			<Mark ok={allOk} />
-			{allOk ? 'Every entry agrees with a direct computation from the chain complex above.' : 'This does not match a direct computation.'}
+			{allOk
+				? t('Every entry agrees with a direct computation from the chain complex above.', 'همهٔ خانه‌ها با محاسبهٔ مستقیم از روی همبافت زنجیریِ بالا جورند.')
+				: t('This does not match a direct computation.', 'این با محاسبهٔ مستقیم جور نیست.')}
 		</span>
 	</div>
 
 	<Controls>
 		<Segmented
 			bind:value={spaceId}
-			label="Space"
+			label={t('Space', 'فضا')}
 			options={[
-				{ value: 'S2', label: 'Sphere' },
-				{ value: 'T2', label: 'Torus' },
+				{ value: 'S2', label: t('Sphere', 'کره') },
+				{ value: 'T2', label: t('Torus', 'چنبره') },
 				{ value: 'RP2', label: 'ℝP²' },
-				{ value: 'K', label: 'Klein bottle' },
+				{ value: 'K', label: t('Klein bottle', 'بطری کلاین') },
 				{ value: 'RP3', label: 'ℝP³' },
-				{ value: 'L3', label: 'Lens L(3,1)' }
+				{ value: 'L3', label: t('Lens space L(3,1)', isolateMath('فضای عدسی L(3,1)')) }
 			]}
 		/>
 		<Segmented
 			bind:value={coeffId}
-			label="Coefficients"
+			label={t('Coefficients', 'ضرایب')}
 			options={[
 				{ value: 'Z', label: 'ℤ' },
 				{ value: 'Z2', label: 'ℤ/2' },
@@ -235,6 +244,7 @@
 		color: var(--rose);
 	}
 	.parts {
+		direction: ltr;
 		font-size: 0.72rem;
 		color: var(--ink-faint);
 		white-space: nowrap;

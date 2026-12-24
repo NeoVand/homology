@@ -23,6 +23,7 @@
 	import Cite from '$lib/components/prose/Cite.svelte';
 	import ChainHomotopyLadder from '$lib/figures/big-picture/homological-algebra/ChainHomotopyLadder.svelte';
 	import SnakeLemma from '$lib/figures/big-picture/homological-algebra/SnakeLemma.svelte';
+	import OneMap from '$lib/figures/big-picture/homological-algebra/OneMap.svelte';
 	import TorExtCalculator from '$lib/figures/big-picture/homological-algebra/TorExtCalculator.svelte';
 	import UCTExplorer from '$lib/figures/big-picture/homological-algebra/UCTExplorer.svelte';
 	import KunnethGrid from '$lib/figures/big-picture/homological-algebra/KunnethGrid.svelte';
@@ -49,7 +50,7 @@
 			title: 'You Could Have Invented Spectral Sequences',
 			author: 'Timothy Y. Chow',
 			url: 'https://www.ams.org/notices/200601/fea-chow.pdf',
-			note: 'Five pages in the Notices of the AMS (2006) that derive the spectral sequence of a filtered complex from scratch, the way you might have found it yourself. The best first reading after Figure 5.2.6.',
+			note: 'Five pages in the Notices of the AMS (2006) that derive the spectral sequence of a filtered complex from scratch, the way you might have found it yourself. The best first reading after Figure 5.2.7.',
 			kind: 'paper',
 			free: true
 		},
@@ -57,7 +58,7 @@
 			title: 'Spectral Sequences: Friend or Foe?',
 			author: 'Ravi Vakil',
 			url: 'https://math.stanford.edu/~vakil/0708-216/216ss.pdf',
-			note: 'Twelve short, funny, practical pages: the spectral sequence of a double complex, used to re-prove facts you already know (the snake lemma among them). The source of this chapter’s joke about spectres.',
+			note: 'Short, funny, practical notes: the spectral sequence of a double complex, used to re-prove facts you already know (the snake lemma among them). The source of this chapter’s joke about spectres.',
 			kind: 'notes',
 			free: true
 		},
@@ -86,7 +87,7 @@
 		{
 			title: 'History of Homological Algebra',
 			author: 'Charles A. Weibel',
-			url: 'https://metaphor.ethz.ch/x/2025/hs/401-3132-00L/ex/historyweibel.pdf',
+			url: 'https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
 			note: 'Where Tor, Ext, the axioms, abelian categories and spectral sequences came from, with exact dates and the people involved (in I. M. James, ed., History of Topology, 1999).',
 			kind: 'paper',
 			free: true
@@ -199,12 +200,14 @@
 	</p>
 </Definition>
 
-<Figure num="5.2.1" title="A chain homotopy">
+<Figure num="5.2.1" title="A chain homotopy" hint="Pick a part of the formula · then switch from an edge to a cycle">
 	<ChainHomotopyLadder />
 	{#snippet caption()}
-		Two chain maps \(f, g\) (vertical) between the rows \(C\) and \(D\), and the diagonal maps \(s\) that raise degree by one. For
-		spaces, \(s\) is the “prism” swept out by a homotopy from <Ref to="homology/invariance" />: the boundary of the prism over a chain
-		is the difference of the two images, plus the prism over the chain’s boundary.
+		The ladder: two chain maps \(f, g\) (vertical) between the rows \(C\) and \(D\), and the diagonal maps \(s\) that raise degree
+		by one. The picture beside it: for spaces, \(s(c)\) is the “prism” that a homotopy sweeps out from \(g(c)\) to \(f(c)\), as in <Ref
+			to="homology/invariance"
+		/>. The boundary of the prism over a chain is the difference of the two images, minus the prism over the chain’s boundary. For a
+		cycle that last piece is missing, and the difference of the images is a boundary.
 	{/snippet}
 </Figure>
 
@@ -235,7 +238,10 @@
 	\[ \begin{array}{ccccccccc} & & A & \xrightarrow{\;i\;} & B & \xrightarrow{\;p\;} & C & \to & 0 \\ & & {\scriptstyle a}\big\downarrow & & \big\downarrow{\scriptstyle b} & & \big\downarrow{\scriptstyle c} & & \\ 0 & \to & A' & \xrightarrow[\;i'\;]{} & B' & \xrightarrow[\;p'\;]{} & C' & & \end{array} \]
 	<p>both rows are exact. Then there is a homomorphism \(\delta\colon\ker c\to\coker a\), the <dfn>connecting homomorphism</dfn>, making the six-term sequence</p>
 	\[ \ker a\to\ker b\to\ker c\xrightarrow{\;\delta\;}\coker a\to\coker b\to\coker c \]
-	<p>exact. (The other four maps are the ones induced by \(i, p, i', p'\).)</p>
+	<p>
+		exact. (The other four maps are the ones induced by \(i, p, i', p'\).) If moreover \(i\) is one-to-one, so is \(\ker a\to\ker b\);
+		and if \(p'\) is onto, so is \(\coker b\to\coker c\).
+	</p>
 </Lemma>
 
 <p>
@@ -251,7 +257,8 @@
 		The rows are the short exact sequence \(0\to\Z\xrightarrow{\times m}\Z\to\Z/m\to 0\) twice, and every vertical map multiplies by
 		\(n\). Start at an element \(x\) of \(\ker c\) — an \(x\in\Z/m\) with \(nx\equiv 0\) — then lift it to \(B\), push it down with
 		\(b\), pull it back to \(A'\) and read off its class in \(\coker a = \Z/n\). The gold trail is the diagram chase; the gold snake is
-		the map \(\delta\) it defines. Step 7 shows that a different choice of lift gives the same answer.
+		the map \(\delta\) it defines. The last steps try a different lift, which gives the same answer, and put the six groups into one
+		exact sequence.
 	{/snippet}
 </Figure>
 
@@ -271,27 +278,29 @@
 		<em>Exactness.</em> Each of the four exactness claims is a short chase of the same kind; for instance, if \(x = p(y)\) with \(y\in\ker
 		b\), we may use that \(y\) as the lift, so \(b(y) = 0\) gives \(z = 0\) and \(\delta(x) = 0\). The two exactness claims next to
 		\(\delta\) are Exercise 7, and the other two (at \(\ker b\) and \(\coker b\)) are shorter chases of the same kind — the best
-		possible practice in diagram chasing. Weibel’s text has the whole proof <Cite k="weibel1994" loc="Lemma 1.3.2" />.
+		possible practice in diagram chasing. For the last sentence of the lemma: a restriction of the one-to-one map \(i\) is one-to-one,
+		and if every element of \(C'\) comes from \(B'\), then so does every class in \(\coker c\). Weibel’s text has the whole proof <Cite
+			k="weibel1994"
+			loc="Lemma 1.3.2"
+		/>.
 	</p>
 </Proof>
 
 <History title="A lemma with a screen credit">
 	<p>
 		The snake lemma has an unusual distinction: it has been proved in a feature film. <em>It’s My Turn</em> (1980) opens
-		with Jill Clayburgh, as a Chicago mathematics professor, chasing exactly this diagram on a blackboard: “Let me just show you how to
-		construct the map … which is the fun of the lemma anyhow.” A student heckles that the lift is “not unique”, she answers that it
-		is unique “up to an element in the image of \(f\)” — the very check in the second paragraph of the proof above — and his verdict
-		at the end is one every student of the subject has felt: “This stuff is just garbage. That’s another diagram chase.” <Cite
-			k="its-my-turn1980"
-		/>
+		with Jill Clayburgh, as a mathematics professor, chasing exactly this diagram on a blackboard: “Let me just show you how to
+		construct the map … which is the fun of the lemma anyhow.” A student objects that the lift is “not unique”, and she answers that it
+		is unique “up to an element of the image of \(f\)” (her \(f\) is our \(i\)) — the very check in the second paragraph of the proof
+		above. The construction ends, as it should, with the words “And that’s the snake” <Cite k="its-my-turn1980" />.
 	</p>
 </History>
 
 <Intuition title="What δ measures">
 	<p>
-		An element of \(\ker c\) is something that is invisible after the right-hand vertical map. Lifting it back into the middle, it need
-		not stay invisible: \(b\) may send it to something nonzero. Whatever is left over is forced into the left of the bottom row, and its
-		class in \(\coker a\) is the “leftover” that could not be explained by the left-hand map. In our example, \(x = 2\in\Z/4\) is killed
+		An element of \(\ker c\) is something that is invisible after the last vertical map. Lifting it back into the middle, it need
+		not stay invisible: \(b\) may send it to something nonzero. Whatever is left over is forced into \(A'\), at the start of the bottom row, and its
+		class in \(\coker a\) is the “leftover” that the first vertical map cannot explain. In our example, \(x = 2\in\Z/4\) is killed
 		by \(\times 6\), but its lift \(2\in\Z\) becomes \(12 = 4\cdot 3\), and the 3 survives modulo 6.
 	</p>
 </Intuition>
@@ -313,10 +322,11 @@
 </Theorem>
 
 <p>
-	The connecting map \(\partial\) is a snake. Take a class \([c]\in H_n(C)\), lift the cycle \(c\) to \(b\in B_n\), take its boundary
+	This is the <Ref to="homology/exact-sequences" hash="thm-zigzag">zig-zag lemma of Section 3.6</Ref>, and its connecting map
+	\(\partial\) is a snake. Take a class \([c]\in H_n(C)\), lift the cycle \(c\) to \(b\in B_n\), take its boundary
 	\(\partial b\in B_{n-1}\); it maps to \(\partial c = 0\) in \(C_{n-1}\), so it comes from a unique \(a\in A_{n-1}\), which turns out to
-	be a cycle. Then \(\partial[c] = [a]\). Up, across, down, across: the same zig-zag as in Figure 5.2.2. (In fact the theorem follows by
-	applying the snake lemma to the diagram whose rows are \(A_n/\im\partial\to B_n/\im\partial\to C_n/\im\partial\to 0\) and \(0\to
+	be a cycle. Then \(\partial[c] = [a]\). Lift, take the boundary, pull back: the middle of the chase in Figure 5.2.2, with \(\partial\) in the
+	place of the vertical maps. (In fact the theorem follows by applying the snake lemma to the diagram whose rows are \(A_n/\im\partial\to B_n/\im\partial\to C_n/\im\partial\to 0\) and \(0\to
 	\ker\partial_{n-1}^A\to\ker\partial_{n-1}^B\to\ker\partial_{n-1}^C\), with the vertical maps induced by \(\partial\): their kernels
 	are \(H_n\) and their cokernels are \(H_{n-1}\).) Hatcher proves the theorem by exactly this zig-zag <Cite
 		k="hatcher2002"
@@ -326,9 +336,12 @@
 
 <Remark title="A machine that runs in any abelian category">
 	<p>
-		Nothing in the snake lemma used anything special about abelian groups except kernels, cokernels and exactness. So it holds in any
-		abelian category (<Ref to="big-picture/categories" hash="abelian-categories" />): vector spaces, modules, sheaves. One chase, proved
-		once, gives long exact sequences for cohomology, for sheaf cohomology, for group cohomology — everywhere at once. This is the “rising
+		The snake lemma speaks only of kernels, cokernels and exactness, so it makes sense in any abelian category (<Ref
+			to="big-picture/categories"
+			hash="abelian-categories"
+		/>): vector spaces, modules, sheaves. And it is true there. Our proof chased elements, which the objects of an abelian category need
+		not have, but the gap can be filled once and for all: either by a proof that uses only arrows, or by a theorem of Freyd and Mitchell
+		that lets one chase as if there were elements <Cite k="weibel1994" loc="§1.6" />. One lemma, proved once, gives long exact sequences for cohomology, for sheaf cohomology, for group cohomology — everywhere at once. This is the “rising
 		sea” of the epigraph. Grothendieck wanted a hard problem to be “submerged and dissolved by some more or less vast theory, going
 		well beyond the results originally to be established” <Cite k="mclarty2007" />, and the abelian-category snake lemma is a small
 		example of the method.
@@ -362,7 +375,7 @@
 	</li>
 	<li>
 		\(\Hom(\Z/n,\Z/m)\cong\Z/\gcd(m,n)\). Now \(f(1) = x\) only needs \(nx\equiv 0\pmod m\), and there are exactly \(\gcd(m,n)\) such
-		\(x\) in \(\Z/m\). For instance \(\Hom(\Z/6,\Z/4)\cong\Z/2\): \(1\) can go to \(0\) or to \(2\).
+		\(x\) in \(\Z/m\), the multiples of \(m/\gcd(m,n)\). For instance \(\Hom(\Z/6,\Z/4)\cong\Z/2\): \(1\) can go to \(0\) or to \(2\).
 	</li>
 	<li>
 		\(\Hom(A\oplus A', G)\cong\Hom(A,G)\oplus\Hom(A',G)\): a map out of a direct sum is a pair of maps — the coproduct property from
@@ -439,6 +452,19 @@
 	\[ 0\to\Hom(C,G)\to\Hom(B,G)\to\Hom(A,G) \qquad\text{and}\qquad A\otimes G\to B\otimes G\to C\otimes G\to 0 \]
 	<p>are exact. But the last map of the first need not be onto, and the first map of the second need not be one-to-one.</p>
 </Proposition>
+<Proof>
+	<p>
+		<em>Hom.</em> If \(\varphi\colon C\to G\) becomes zero after composing with \(g\colon B\to C\), then \(\varphi = 0\), because \(g\)
+		is onto. And a homomorphism \(\psi\colon B\to G\) that vanishes on the image of \(A\) is the same thing as a homomorphism from the
+		quotient \(B/f(A)\cong C\) to \(G\); so it comes from \(\Hom(C,G)\).
+	</p>
+	<p>
+		<em>Tensor.</em> The composite \(A\otimes G\to C\otimes G\) is zero because \(g\circ f\) is, so there is a map from the quotient
+		\((B\otimes G)/\im(A\otimes G)\) to \(C\otimes G\), and we must show it is an isomorphism. Its inverse sends \(c\otimes x\) to the
+		class of \(b\otimes x\) for any \(b\) with \(g(b) = c\): another choice of \(b\) differs by some \(f(a)\), which changes
+		\(b\otimes x\) by an element of the image of \(A\otimes G\) <Cite k="hatcher2002" loc="Lemma 3A.1" />.
+	</p>
+</Proof>
 
 <p>One example shows both failures. Start from the short exact sequence</p>
 \[ 0\to\Z\xrightarrow{\;\times 2\;}\Z\to\Z/2\to 0 . \]
@@ -510,8 +536,14 @@
 <p>
 	Two things deserve to be said at once. First, the answer does not depend on which resolution you choose: any two free resolutions of
 	\(A\) are chain homotopy equivalent (once more, a chain homotopy saves the day), so they give isomorphic \(\Tor\) and \(\Ext\). We
-	shall take this on trust; Hatcher proves it in a page <Cite k="hatcher2002" loc="Lemma 3.1" />. Second, the definitions are not a trick: they are exactly “the homology of the complex you get by applying
-	the functor to a resolution”, which is how all derived functors are defined.
+	shall take this on trust; Hatcher proves it in a page or two <Cite k="hatcher2002" loc="Lemmas 3.1 and 3A.2" />. Second, the definitions
+	are not a trick: they are exactly “the homology of the complex you get by applying the functor to a resolution”, which is how all
+	derived functors are defined. This little complex has homology at its other end too, but nothing new: by the last proposition, the
+	cokernel of \(M\otimes G\) is \(A\otimes G\), and the kernel of \(M^*\) is \(\Hom(A,G)\).
+</p>
+<p>
+	Mind the order of the two groups: it is always the <em>first</em> one, \(A\), that gets resolved. For \(\Tor\) this will turn out not to
+	matter. For \(\Ext\) it matters a great deal.
 </p>
 
 <p>Now compute, using the resolution \(0\to\Z\xrightarrow{\times n}\Z\to\Z/n\to 0\).</p>
@@ -527,24 +559,81 @@
 		\(\Ext(\Z/n,\Z/m)\cong\Z/\gcd(m,n)\), and \(\Ext(\Z/n,\Q) = 0\) (every rational number is divisible by \(n\)).
 	</li>
 	<li>
-		<strong>Free groups contribute nothing:</strong> \(\Tor(\Z,G) = \Ext(\Z,G) = 0\), since \(\Z\) is its own resolution \(0\to 0\to\Z\to\Z\to 0\).
+		<strong>Free groups contribute nothing:</strong> \(\Tor(\Z,G) = \Ext(\Z,G) = 0\), since \(\Z\) is its own resolution \(0\to
+		0\to\Z\to\Z\to 0\). So \(\Ext(\Z,\Z/n) = 0\) although \(\Ext(\Z/n,\Z)\cong\Z/n\): \(\Ext\) is not symmetric.
 	</li>
 	<li>
 		<strong>Sums split:</strong> \(\Tor(A\oplus A',G)\cong\Tor(A,G)\oplus\Tor(A',G)\), and the same for \(\Ext\). With the
 		classification \(A\cong\Z^r\oplus\Z/d_1\oplus\cdots\oplus\Z/d_k\) of <Ref to="foundations/abelian-groups" />, these rules compute
-		everything.
+		\(\Tor(A,G)\) and \(\Ext(A,G)\) for every finitely generated \(A\).
 	</li>
 </ul>
 
-<Figure num="5.2.3" title="A calculator for ⊗, Tor, Hom and Ext" hint="Build A and G from ℤ and ℤ/n pieces · or try a preset">
+<p>
+	Look back at the first two items. For \(A = \Z/d\) everything comes from a single map, <em>multiplication by \(d\) on \(G\)</em>. Its
+	kernel is \(\Tor(\Z/d,G)\), and it is also \(\Hom(\Z/d,G)\), since the elements killed by \(d\) are exactly the places where the generator
+	of \(\Z/d\) may go. Its cokernel \(G/dG\) is \(\Ext(\Z/d,G)\), and it is also \(\Z/d\otimes G\). When \(G\) is finite, a map from
+	\(G\) to itself misses exactly as much as it kills, so all four groups have the same number of elements; that is why \(\gcd(m,n)\) kept
+	appearing. When \(G = \Z\), nothing is killed and still something is missed.
+</p>
+
+<Figure num="5.2.3" title="One map, four groups" hint="Change d and n · tap an element of the upper row · then try G = ℤ">
+	<OneMap />
+	{#snippet caption()}
+		Multiplication by \(d\), from \(G\) to \(G\). The elements that go to \(0\) are rose: they are the kernel. The lower copy of \(G\) is
+		coloured by the classes modulo \(dG\), which are collected at the bottom; the solid teal elements, class \([0]\), are the ones that are
+		reached. With \(d = 4\) and \(G = \Z/6\) two elements are killed and two classes remain. Choose \(d\) and \(n\) without a common factor
+		and all four groups vanish; choose \(G = \Z\) and only \(\Z/d\otimes\Z\) and \(\Ext(\Z/d,\Z)\) are left.
+	{/snippet}
+</Figure>
+
+<p>For groups with several pieces, the calculator applies the same rules to each pair of pieces and adds up the results.</p>
+
+<Figure num="5.2.4" title="A calculator for ⊗, Tor, Hom and Ext" hint="Build A and G from ℤ and ℤ/n pieces · or try a preset">
 	<TorExtCalculator />
 	{#snippet caption()}
 		Each operation splits over the cyclic pieces of \(A\) and \(G\), and the cards show every piece. Below, the free resolution of \(A\):
-		after tensoring with \(G\) the first map stops being injective, and its kernel is \(\Tor(A,G)\); after applying \(\Hom(-,G)\) the
-		last map stops being surjective, and its cokernel is \(\Ext(A,G)\). Notice that \(\Tor\) and \(\Ext\) vanish unless \(A\) has
+		after tensoring with \(G\) the first map may stop being injective, and its kernel is \(\Tor(A,G)\); after applying \(\Hom(-,G)\) the
+		last map may stop being surjective, and its cokernel is \(\Ext(A,G)\). Notice that \(\Tor\) and \(\Ext\) vanish unless \(A\) has
 		torsion — free groups resolve themselves.
 	{/snippet}
 </Figure>
+
+<h3 id="repairing-exactness">Exactness, repaired</h3>
+
+<p>
+	We introduced \(\Tor\) and \(\Ext\) to measure what goes wrong when a functor is applied to a short exact sequence. Here is the exact
+	statement: they are what has to be written in the empty places to make the sequences exact again. The proof is the snake lemma.
+</p>
+
+<Proposition id="prop-six-term" title="Tor and Ext fill the gaps">
+	<p>For a short exact sequence \(0\to A\to B\to C\to 0\) and any abelian group \(G\), there are exact sequences</p>
+	\[ 0\to\Tor(A,G)\to\Tor(B,G)\to\Tor(C,G)\to A\otimes G\to B\otimes G\to C\otimes G\to 0, \]
+	\[ 0\to\Hom(C,G)\to\Hom(B,G)\to\Hom(A,G)\to\Ext(C,G)\to\Ext(B,G)\to\Ext(A,G)\to 0. \]
+</Proposition>
+<Proof>
+	<p>
+		<em>Resolving all three at once.</em> Take free resolutions \(0\to P_1\to P_0\to A\to 0\) and \(0\to Q_1\to Q_0\to C\to 0\). Lift
+		each basis element of \(Q_0\) from \(C\) to \(B\). Together with \(P_0\to A\to B\) this gives a map \(P_0\oplus Q_0\to B\), which
+		is onto, and by the snake lemma its kernel \(K\) sits in a short exact sequence \(0\to P_1\to K\to Q_1\to 0\). Since \(Q_1\) is
+		free, this one splits: \(K\cong P_1\oplus Q_1\). So \(B\) has a free resolution \(0\to P_1\oplus Q_1\to P_0\oplus Q_0\to B\to 0\).
+	</p>
+	<p>
+		<em>Applying the functor.</em> A direct sum stays a direct sum after tensoring with \(G\). So we get a commutative diagram with two
+		exact rows, \(0\to P_j\otimes G\to(P_j\oplus Q_j)\otimes G\to Q_j\otimes G\to 0\) for \(j = 1\) above and \(j = 0\) below. The
+		vertical maps are the three resolutions tensored with \(G\): their kernels are the three \(\Tor\) groups, and their cokernels are \(A\otimes
+		G\), \(B\otimes G\), \(C\otimes G\). The snake lemma gives the first sequence. Applying \(\Hom(-,G)\) instead reverses the
+		arrows, the kernels are the three \(\Hom\) groups and the cokernels the three \(\Ext\) groups, and the snake lemma gives the second.
+	</p>
+</Proof>
+
+<p>
+	You have already watched a case of this. In Figure 5.2.2 the rows are \(0\to\Z\xrightarrow{\times m}\Z\to\Z/m\to 0\) and each
+	vertical map is the resolution of \(G = \Z/n\) tensored with the group above it. The kernel of \(c\) is therefore the \(\Tor\) you get by
+	resolving \(\Z/n\), and the snake carries it, one-to-one, onto the kernel of multiplication by \(m\) on \(\Z/n\), the \(\Tor\) you get by
+	resolving \(\Z/m\). The same picture with any \(A\) in place of \(\Z/m\) and any \(G\) in place of \(\Z/n\) proves that
+	\(\Tor(A,G)\cong\Tor(G,A)\): it does not matter which of the two groups you resolve.
+</p>
 
 <h3 id="names">Where the names come from</h3>
 
@@ -565,11 +654,15 @@
 
 <Remark id="derived-functors" title="Derived functors, in one paragraph">
 	<p>
-		For abelian groups, resolutions have length one, so only one \(\Tor\) and one \(\Ext\) appear. Over other rings — polynomial rings,
-		group rings, the rings of algebraic geometry — resolutions can be longer, and one gets a whole sequence \(\Tor_1,\Tor_2,\dots\) and
+		For abelian groups, resolutions have length one, so only one \(\Tor\) and one \(\Ext\) appear. (For vector spaces over a field there is
+		none at all, since every vector space is free.) Over other rings — polynomial rings, group rings, the rings of algebraic geometry —
+		resolutions can be longer, and one gets a whole sequence \(\Tor_1,\Tor_2,\dots\) and
 		\(\Ext^1,\Ext^2,\dots\) by taking homology in each degree. These are the <dfn>derived functors</dfn> of \(\otimes\) and \(\Hom\).
-		Group cohomology is \(\Ext\) over a group ring, and Grothendieck defined sheaf cohomology (<Ref to="cohomology/sheaves" />) as the
-		derived functors of “take global sections”. Derived functors are how homological algebra spread from topology to the rest of
+		Henri Cartan and Eilenberg made them the subject of a book, <em>Homological Algebra</em>, which gave the field its name <Cite
+			k="cartan-eilenberg1956"
+		/>. Group cohomology is \(\Ext\) over a group ring, and in 1957 Grothendieck defined sheaf cohomology (<Ref to="cohomology/sheaves" />)
+		as the derived functors of “take global sections” <Cite k="grothendieck1957" />. (Sheaves are resolved the other way round, by embedding
+		them into “injective” ones.) Derived functors are how homological algebra spread from topology to the rest of
 		mathematics.
 	</p>
 </Remark>
@@ -582,7 +675,10 @@
 </p>
 
 <Theorem id="thm-uct" label="Theorem (universal coefficient theorems)">
-	<p>For any space \(X\) (indeed any chain complex of free abelian groups) and any abelian group \(G\), there are short exact sequences</p>
+	<p>
+		For any space \(X\) (indeed for the homology of any chain complex of free abelian groups) and any abelian group \(G\), there are
+		short exact sequences
+	</p>
 	\[ 0\to H_n(X)\otimes G\to H_n(X;G)\to\Tor(H_{n-1}(X),G)\to 0, \]
 	\[ 0\to\Ext(H_{n-1}(X),G)\to H^n(X;G)\to\Hom(H_n(X),G)\to 0, \]
 	<p>and both split, so that</p>
@@ -592,9 +688,28 @@
 <p>
 	The second formula is the one stated in <Ref to="cohomology/cohomology-groups" />; now you can see where its \(\Ext\) comes from. In
 	both formulas the correction term is built from the degree <em>below</em>. The proof is a well-chosen short exact sequence of chain
-	complexes and the long exact sequence it produces — homological algebra feeding on itself. We will not write it out; Hatcher does so
-	in a few pages for each version <Cite k="hatcher2002" loc="Thm 3.2, Thm 3A.3" />. The cohomology version is the coincidence that
-	Eilenberg and Mac Lane set out to explain in 1942, inventing functors along the way (<Ref
+	complexes and the long exact sequence it produces — homological algebra feeding on itself. Here is the idea; Hatcher writes out the
+	details of each version in a few pages <Cite k="hatcher2002" loc="Thm 3.2, Thm 3A.3" />.
+</p>
+<Proof label="Idea of the proof">
+	<p>
+		Write \(Z_n\) for the cycles and \(B_n\) for the boundaries of the free complex \(C = C(X)\). Every chain has a boundary, and the
+		chains with boundary zero are the cycles, so \(0\to Z_n\to C_n\xrightarrow{\partial}B_{n-1}\to 0\) is exact. Since \(B_{n-1}\) is
+		free, this sequence splits, and it stays exact after tensoring with \(G\). For all \(n\) together it is a short exact sequence of
+		complexes, in which the \(Z_n\) and the \(B_{n-1}\) have zero boundary maps. In its long exact sequence the groups \(H_n(X;G)\)
+		stand between groups \(Z_n\otimes G\) and \(B_{n-1}\otimes G\), and the connecting map turns out to be simply the inclusion
+		\(B_n\to Z_n\), tensored with \(G\).
+	</p>
+	<p>
+		But \(0\to B_n\to Z_n\to H_n(X)\to 0\) is a free resolution of \(H_n(X)\)! So the cokernel of that connecting map is \(H_n(X)\otimes
+		G\), and its kernel is \(\Tor(H_n(X),G)\). Cutting the long exact sequence at \(H_n(X;G)\) leaves the cokernel in degree \(n\) at one
+		end and the kernel in degree \(n-1\) at the other, which is the first sequence of the theorem. With \(\Hom(-,G)\) in place of
+		\(-\otimes G\) one gets the second. The splittings come from choosing, in each degree, a complement of \(Z_n\) in \(C_n\), and that is
+		a choice, with nothing natural about it.
+	</p>
+</Proof>
+<p>
+	The cohomology version is the coincidence that Eilenberg and Mac Lane set out to explain in 1942, inventing functors along the way (<Ref
 		to="big-picture/categories"
 		hash="naturality"
 	/>).
@@ -630,7 +745,7 @@
 	</p>
 </Example>
 
-<Figure num="5.2.4" title="Universal coefficients" hint="Choose a space and a coefficient group">
+<Figure num="5.2.5" title="Universal coefficients" hint="Choose a space and a coefficient group">
 	<UCTExplorer />
 	{#snippet caption()}
 		Pick a space and coefficients. The table computes \(H_n(X;G)\) and \(H^n(X;G)\) from integral homology by the universal coefficient
@@ -682,25 +797,42 @@
 </p>
 
 <Theorem id="thm-kunneth" label="Theorem (Künneth)">
-	<p>For cell complexes \(X\) and \(Y\) (and integer coefficients) there is an isomorphism</p>
-	\[ H_n(X\times Y)\;\cong\;\bigoplus_{i+j=n} H_i(X)\otimes H_j(Y)\;\;\oplus\bigoplus_{i+j=n-1}\Tor\big(H_i(X),H_j(Y)\big). \]
+	<p>For cell complexes \(X\) and \(Y\) (and integer coefficients) there are short exact sequences</p>
+	\[ 0\to\bigoplus_{i+j=n}{H_i(X)\otimes H_j(Y)}\xrightarrow{\;\times\;}H_n({X\times Y})\to\bigoplus_{i+j=n-1}\Tor\big(H_i(X),H_j(Y)\big)\to 0. \]
+	<p>They are natural in \(X\) and \(Y\), and they split, though not naturally. So</p>
+	\[ H_n({X\times Y})\;\cong\;\bigoplus_{i+j=n}{H_i(X)\otimes H_j(Y)}\;\;\oplus\bigoplus_{i+j=n-1}\Tor\big(H_i(X),H_j(Y)\big). \]
 </Theorem>
 
 <p>
-	Hatcher proves it, for any principal ideal domain of coefficients, in his §3.B <Cite k="hatcher2002" loc="Thm 3B.6" />.
+	The first map is the <em>cross product</em> of homology, the twin of the one you met in cohomology: it sends \([a]\otimes[b]\) to the
+	class of \(a\otimes b\), which the Leibniz rule makes a cycle when \(a\) and \(b\) are. Hatcher proves the theorem, for any principal ideal domain of coefficients, in his §3.B <Cite k="hatcher2002" loc="Thm 3B.6" />.
 	For the torus: \(H_0 = \Z\otimes\Z = \Z\); \(H_1 = (H_0\otimes H_1)\oplus(H_1\otimes H_0) = \Z^2\); \(H_2 = H_1\otimes H_1 = \Z\). No
 	torsion, no \(\Tor\) terms. A pleasant way to remember torsion-free cases: multiply the <em>Poincaré polynomials</em> \(\sum_n b_n t^n\).
 	The circle has \(1 + t\), so the torus has \((1+t)^2 = 1 + 2t + t^2\), and the \(k\)-dimensional torus has \((1+t)^k\), with binomial
-	coefficients as Betti numbers. With coefficients in a field, the \(\Tor\) term disappears and this multiplication rule is exact.
+	coefficients as Betti numbers. With coefficients in a field, the \(\Tor\) term disappears and this multiplication rule is exact for all
+	spaces with finite Betti numbers: this is the case you met in <Ref to="cohomology/cup-product" hash="kunneth" />.
 </p>
 
 <p>
 	The \(\Tor\) term is a genuine correction, and it is the same phenomenon as in the UCT: torsion in two factors combines to produce
 	something one degree higher. For \(\RP^2\times\RP^2\), the classes of order 2 in the two copies of \(H_1\) give \(\Tor(\Z/2,\Z/2) =
-	\Z/2\) in \(H_3\). The figure lets you try products.
+	\Z/2\) in \(H_3\). You can hold this class in your hand. Each \(\RP^2\) has a loop \(a\) and a disk \(s\) with \(\partial s = 2a\). In the
+	product, neither \(s\otimes a\) nor \(a\otimes s\) is a cycle, but by the Leibniz rule their sum is:
+	\[ \partial(s\otimes a + a\otimes s) = 2\,a\otimes a - 2\,a\otimes a = 0 . \]
+	It is not a product of cycles, and it has order 2, because \(\partial(s\otimes s) = 2\,(s\otimes a + a\otimes s)\). Two reasons why
+	\(2\,a\otimes a\) bounds, one in each factor, fit together into a new cycle: that is what \(\Tor\) counts.
+</p>
+<p>
+	Cohomology feels the difference too. Over a field, the cross product \(H^*(X)\otimes H^*(Y)\to H^*(X\times Y)\) of <Ref
+		to="cohomology/cup-product"
+		hash="kunneth"
+	/> is an isomorphism of rings when the cohomology of one factor is finite-dimensional in each degree. Over \(\Z\) it is still one if
+	every \(H^k(Y)\) is a finitely generated <em>free</em> group, as for spheres and tori <Cite k="hatcher2002" loc="Thm 3.15" />. In
+	general it misses classes: \(H^3(\RP^2\times\RP^2;\Z)\cong\Z/2\), but \(\RP^2\) has integral cohomology only in degrees \(0\) and
+	\(2\), so no cross product lands in degree \(3\). The figure lets you try products, in homology.
 </p>
 
-<Figure num="5.2.5" title="Homology of a product" hint="Choose the two factors">
+<Figure num="5.2.6" title="Homology of a product" hint="Choose the two factors">
 	<KunnethGrid />
 	{#snippet caption()}
 		Cell \((i, j)\) holds \(H_i(X)\otimes H_j(Y)\); the cells along an anti-diagonal \(i+j = n\) (one colour) add up to \(H_n(X\times
@@ -731,7 +863,7 @@
 <ul>
 	<li>
 		<strong>Page \(E^1\)</strong> records the homology of each stage <em>relative to the stages before it</em>: \(E^1_{p,q} =
-		H_{p+q}(F_pC/F_{p-1}C)\). It is the first approximation: the new cycles at each stage, ignoring how stages attach.
+		H_{p+q}(F_pC/F_{p-1}C)\), where \(F_{-1}C = 0\). It is the first approximation: the new cycles at each stage, ignoring how stages attach.
 	</li>
 	<li>
 		<strong>The differential \(d^1\colon E^1_{p,q}\to E^1_{p-1,q}\)</strong> records how stage \(p\) attaches to stage \(p-1\): the
@@ -743,16 +875,18 @@
 	</li>
 	<li>
 		<strong>Convergence.</strong> With finitely many stages the differentials eventually have nowhere to go, the pages stop changing,
-		and the final page \(E^\infty\) spells out the homology: over a field, \(\dim H_n(C) = \sum_{p+q=n}\dim E^\infty_{p,q}\).
+		and the final page \(E^\infty\) lists the pieces from which the homology is built: over a field, \(\dim H_n(C) = \sum_{p+q=n}\dim E^\infty_{p,q}\).
 	</li>
 </ul>
 
-<Figure num="5.2.6" title="Turning the pages" hint="Choose a page · switch examples and coefficients">
+<Figure num="5.2.7" title="Turning the pages" hint="Choose a page · switch examples and coefficients">
 	<SpectralPages />
 	{#snippet caption()}
-		Each dot is a generator, placed at (stage, degree − stage). <em>Two disks on a segment:</em> on \(E^1\) two \(d^1\) arrows cancel
-		\(t\) against \(w\) and \(f\) against \(b\); on \(E^2\) a \(d^2\), of slope \((-2,1)\), cancels the disk \(e\) against the loop
-		\(c\) it fills, two stages earlier; \(E^3 = E^\infty\) leaves one dot, so the space has the homology of a point. <em>Torus by
+		Above, a space built in three stages, the new cells of each stage bright. Below, each cell is a dot, placed at (stage, degree −
+		stage); cells about to cancel are rose, in both pictures. <em>Two disks on a segment:</em> on \(E^1\) two \(d^1\) arrows cancel
+		\(t\) against \(w\) (the segment joins the two points) and \(f\) against \(b\); on \(E^2\) a \(d^2\), of slope \((-2,1)\), cancels
+		the disk \(e\) against the loop \(c\) it fills, two stages earlier; \(E^3 = E^\infty\) leaves one dot, so the space has the homology of
+		a point. <em>Torus by
 		cells:</em> nothing ever cancels. <em>\(\RP^2\) by cells:</em> over \(\Q\) a \(d^1\) (multiplication by 2) cancels \(s\) against
 		\(a\); over \(\Z/2\) it is zero and every dot survives — the universal coefficient story again.
 	{/snippet}
@@ -764,7 +898,7 @@
 		row \(q = 0\), and \(E^1_{p,0} = H_p(X^p, X^{p-1})\) is the free group on the \(p\)-cells: \(E^1\) is the cellular chain complex,
 		and \(d^1\) is the <Term t="cellular-chain-complex">cellular boundary</Term> of <Ref to="homology/exact-sequences" />. Then \(E^2\) is cellular homology. Every later
 		differential would leave the bottom row, so it is zero: the sequence stops at \(E^2\), and the convergence statement is the theorem
-		that cellular homology equals homology. The “Torus” and “\(\RP^2\)” examples in Figure 5.2.6 are exactly this.
+		that cellular homology equals homology. The “Torus” and “\(\RP^2\)” examples in Figure 5.2.7 are exactly this.
 	</p>
 </Example>
 
@@ -782,15 +916,18 @@
 	The most famous example has a fibration as input. When a space \(E\) is fibred over a base \(B\) with fibre \(F\) — like the Hopf
 	fibration of <Ref to="big-picture/horizons" hash="homotopy-groups" />, where \(S^3\) is fibred over \(S^2\) by circles — the
 	<dfn>Serre spectral sequence</dfn> has \(E^2_{p,q} = H_p(B; H_q(F))\) (when \(B\) is simply connected) and converges to
-	\(H_{p+q}(E)\). Its \(E^2\) page is a Künneth
-	grid, and the differentials measure how far \(E\) is from being the product \(B\times F\). Jean-Pierre Serre built it in his 1951
-	thesis and used it to prove that the homotopy groups of spheres are finitely generated <Cite k="serre1951" />; two years later he
-	showed that almost all of them are finite <Cite k="serre1953" />.
+	\(H_{p+q}(E)\). Over a field, \(E^2_{p,q} = H_p(B)\otimes H_q(F)\): the \(E^2\) page is exactly the Künneth grid of the product
+	\(B\times F\), and the differentials measure how far \(E\) is from being that product. (Over \(\Z\), \(\Tor\) terms join in, by the
+	universal coefficient theorem.) Jean-Pierre Serre built it in his 1951 thesis and used it to prove that the homotopy groups of spheres
+	are finitely generated, and that they are finite apart from the exceptions \(\pi_n(S^n)\) and, for \(n\) even, \(\pi_{2n-1}(S^n)\)
+	<Cite k="serre1951" />. Two years later he turned the method into a general way of computing “up to finite groups”, or up to any
+	other class of groups one decides to ignore <Cite k="serre1953" />.
 </p>
 
 <p>
-	Spectral sequences are still the main tool for computing homotopy groups of spheres, and one of the oldest problems about them was
-	settled only recently, by a spectral sequence computed partly by machine.
+	Spectral sequences are still the main tool for computing homotopy groups of spheres. One famous problem about them, open since the
+	1960s, was answered in 2009 for every dimension but one, and in 2024 for the last one, with the help of a spectral sequence computed
+	largely by machine.
 </p>
 
 <Conjecture k="kervaire">
@@ -863,20 +1000,20 @@
 	the claim that nothing else is needed. The figure computes the homology of every sphere using only the five axioms.
 </p>
 
-<Figure num="5.2.7" title="Spheres from the axioms" hint="Step through · the axioms used in each step light up">
+<Figure num="5.2.8" title="Spheres from the axioms" hint="Step through · the axioms used in each step light up">
 	<AxiomsProof />
 	{#snippet caption()}
 		The computation that drives the uniqueness theorem. A disk has the homology of a point; the long exact sequence of the pair
 		\((D^n, S^{n-1})\) shifts degree by one; collapsing the rim of the disk gives a sphere one dimension up. Iterating down to the
 		0-sphere — two points — leaves \(\tilde H_k(S^n)\cong G\) for \(k = n\) and \(0\) otherwise. Here \(\tilde H\) is reduced homology
-		(<Ref to="homology/homology-groups" />), which removes one copy of \(G\) from \(H_0\).
+		(<Ref to="homology/homology-groups" />), which leaves out the homology of a point: one copy of \(G\) in \(H_0\).
 	{/snippet}
 </Figure>
 
 <Theorem id="thm-uniqueness" label="Theorem (uniqueness, Eilenberg–Steenrod)">
 	<p>
 		On finite cell complexes, any two homology theories with the same coefficient group are isomorphic. More precisely, a natural map
-		between two homology theories that is an isomorphism for the one-point space is an isomorphism for every finite cell complex (and,
+		between two homology theories (one that also commutes with the connecting homomorphisms) that is an isomorphism for the one-point space is an isomorphism for every finite cell complex (and,
 		with the additivity axiom, for every cell complex).
 	</p>
 </Theorem>
@@ -894,7 +1031,7 @@
 	<p>
 		The axioms say what homology <em>does</em>, not what it <em>is</em>. A homology theory is a functor from pairs of spaces to
 		graded abelian groups that turns homotopies into equalities, pairs into long exact sequences and excisions into isomorphisms — and
-		on cell complexes there is exactly one such functor for each coefficient group.
+		on cell complexes, once we ask that a point have a single group \(G\), in degree 0, there is exactly one such functor.
 	</p>
 </KeyIdea>
 
@@ -911,14 +1048,14 @@
 
 <History title="From the axioms to the book" people="steenrod">
 	<p>
-		With no fellowship after graduating, he spent a year at home in Dayton, Ohio, working alone on problems from Raymond Wilder’s topology
-		course, the one mathematics course he had taken at Michigan, until his first paper brought offers from
-		Harvard, Princeton and Duke <Cite k="oconnor-robertson-steenrod" />. He and Eilenberg announced their axioms in a four-page note in the Proceedings of the National Academy of Sciences in 1945,
+		Norman Steenrod graduated from the University of Michigan in 1932 without a fellowship to go on. He spent a year at home in Dayton,
+		Ohio, working alone on problems he had from Raymond Wilder, until his first paper brought offers from Harvard, Princeton and Duke
+		<Cite k="oconnor-robertson-steenrod" />. He and Eilenberg announced their axioms in a four-page note in the Proceedings of the National Academy of Sciences in 1945,
 		and developed them into <em>Foundations of Algebraic Topology</em> (1952) <Cite k="eilenberg-steenrod1952" />. The note pointed
 		out at once that singular and Čech homology both satisfy the axioms, and so must agree on all finite complexes <Cite
 			k="weibel1999"
-		/>. The dimension axiom went in because every homology theory then known obeyed it; within a few years topologists were studying
-		<em>bordism</em>, whose groups of a point are nonzero in infinitely many dimensions <Cite k="hatcher2002" loc="§2.3" />. The
+		/>. The dimension axiom went in because every homology theory then known obeyed it; by the early 1960s topologists were studying
+		<em>bordism</em> and K-theory, whose groups of a point are nonzero in infinitely many dimensions <Cite k="hatcher2002" loc="§2.3" />. The
 		generalized theories of today keep the other four axioms, Milnor’s additivity among them, and simply drop the dimension axiom.
 	</p>
 </History>
@@ -987,7 +1124,7 @@
 <Exercise level={2} head={exUctHead}>
 	<p>
 		Use the universal coefficient theorems to compute \(H_n(\RP^2;\Z/2)\), \(H^n(\RP^2;\Z/2)\) and \(H_n(\RP^2;\Z/3)\) for \(n = 0,1,2\).
-		Check them in Figure 5.2.4.
+		Check them in Figure 5.2.5.
 	</p>
 	{#snippet solution()}
 		<p>
@@ -1078,14 +1215,15 @@
 		</li>
 		<li>
 			Applying them to a free resolution measures the failure of exactness: \(\Tor(\Z/m,\Z/n)\cong\Z/\gcd(m,n)\),
-			\(\Ext(\Z/n,\Z)\cong\Z/n\); free groups give zero. Tor detects torsion; Ext classifies extensions.
+			\(\Ext(\Z/n,\Z)\cong\Z/n\); a free first group gives zero. They fill the gaps in the sequences for \(\otimes\) and \(\Hom\). Tor
+			detects torsion; Ext classifies extensions.
 		</li>
 		<li>
 			The <strong>universal coefficient theorems</strong>: \(H_n(X;G)\cong H_n\otimes G\oplus\Tor(H_{n-1},G)\) and \(H^n(X;G)\cong
 			\Hom(H_n,G)\oplus\Ext(H_{n-1},G)\) — torsion is felt one degree up. The splittings are not natural.
 		</li>
 		<li>
-			<strong>Künneth</strong>: \(H_n(X\times Y)\cong\bigoplus_{i+j=n}H_i\otimes H_j\oplus\bigoplus_{i+j=n-1}\Tor(H_i,H_j)\).
+			<strong>Künneth</strong>: \(H_n(X\times Y)\cong\bigoplus_{i+j=n}H_i(X)\otimes H_j(Y)\oplus\bigoplus_{i+j=n-1}\Tor(H_i(X),H_j(Y))\).
 		</li>
 		<li>
 			A <strong>spectral sequence</strong> computes the homology of a filtered complex page by page, with \(d^r\) of slope \((-r, r-1)\);

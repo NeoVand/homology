@@ -7,6 +7,7 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import { spaces, homologyOf, tensorFG, torFG, kunneth, tensorComplex, groupTeX, equal, isZero } from './abelian';
 	import Mark from '$lib/components/ui/Mark.svelte';
+	import { t, isFa, isolateMath } from '$lib/i18n';
 
 	let xId = $state('RP2');
 	let yId = $state('RP2');
@@ -16,8 +17,9 @@
 	const HY = $derived(homologyOf(Y.chains));
 	const K = $derived(kunneth(HX, HY));
 	const direct = $derived(homologyOf(tensorComplex(X.chains, Y.chains)));
-	const ok = $derived(K.every((t, n) => equal(t.total, direct[n])));
-	const hues = ['#f2d08f', '#5fd6cf', '#a493ff', '#f28db6', '#74a9ff', '#84d9a2', '#f4b55f'];
+	const ok = $derived(K.every((e, n) => equal(e.total, direct[n])));
+	// one colour per degree n (never rose, which is kept for the Tor terms)
+	const hues = ['#f2d08f', '#5fd6cf', '#a493ff', '#84d9a2', '#74a9ff', '#f4b55f', '#c9d36a'];
 	const opts = [
 		{ value: 'S1', label: 'S¹' },
 		{ value: 'S2', label: 'S²' },
@@ -42,12 +44,12 @@
 				<div class="hy"><TeX tex={`H_{${j}} = ${groupTeX(HY[j])}`} /></div>
 				{#each HX as a, i (i)}
 					{@const g = tensorFG(a, HY[j])}
-					{@const t = torFG(a, HY[j])}
+					{@const tr = torFG(a, HY[j])}
 					<div class="cell" style="--h:{hues[(i + j) % hues.length]}" class:zero={isZero(g)}>
 						<span class="deg ui">n = {i + j}</span>
 						<TeX tex={groupTeX(g)} />
-						{#if !isZero(t)}
-							<span class="tor"><TeX tex={`\\Tor = ${groupTeX(t)}`} /> <span class="nw">→ n = {i + j + 1}</span></span>
+						{#if !isZero(tr)}
+							<span class="tor"><TeX tex={`\\Tor = ${groupTeX(tr)}`} /> <span class="nw">⁦→ n = {i + j + 1}⁩</span></span>
 						{/if}
 					</div>
 				{/each}
@@ -56,23 +58,32 @@
 	</div>
 
 	<div class="totals">
-		{#each K as t, n (n)}
+		{#each K as e, n (n)}
 			<div class="tot" style="--h:{hues[n % hues.length]}">
 				<div class="tn"><TeX tex={`H_{${n}}(${X.tex}\\times ${Y.tex})`} /></div>
-				<div class="tv"><TeX tex={`= ${groupTeX(t.total)}`} /></div>
-				<div class="tp"><TeX tex={groupTeX(t.tensorPart)} /> <span class="op">⊕</span> <span class:rose={!isZero(t.torPart)}><TeX tex={groupTeX(t.torPart)} /></span></div>
+				<div class="tv"><TeX tex={`= ${groupTeX(e.total)}`} /></div>
+				<div class="tp"><TeX tex={groupTeX(e.tensorPart)} /> <span class="op">⊕</span> <span class:rose={!isZero(e.torPart)}><TeX tex={groupTeX(e.torPart)} /></span></div>
 			</div>
 		{/each}
 	</div>
 	<p class="note ui">
-		Each anti-diagonal <TeX tex="i + j = n" /> (same colour) adds up to <TeX tex={`H_n`} />; {torCells.length
-			? 'the rose Tor terms jump one diagonal up.'
-			: 'here there is no torsion to tensor together, so no Tor terms appear.'}
-		<span class:ok class:bad={!ok}><Mark {ok} /> {ok ? 'Agrees with the homology of the product cell complex.' : 'Does not match the product cell complex.'}</span>
+		{#if isFa()}
+			خانه‌های هر قطرِ <TeX tex="i + j = n" /> (هم‌رنگ‌ها) با هم <TeX tex="H_n" /> را می‌سازند؛
+			{torCells.length ? 'جمله‌های صورتیِ Tor به قطرِ بعدی می‌روند.' : 'اینجا دو تاب به هم نمی‌رسند، پس جملهٔ Tor در کار نیست.'}
+		{:else}
+			Each anti-diagonal <TeX tex="i + j = n" /> (same colour) adds up to <TeX tex="H_n" />;
+			{torCells.length ? 'the rose Tor terms jump one diagonal up.' : 'here no torsion meets torsion, so there are no Tor terms.'}
+		{/if}
+		<span class:ok class:bad={!ok}
+			><Mark {ok} />
+			{ok
+				? t('Agrees with the homology of the product cell complex.', 'با همولوژیِ همبافت سلولیِ حاصل‌ضرب جور است.')
+				: t('Does not match the product cell complex.', 'با همبافت سلولیِ حاصل‌ضرب جور نیست.')}</span
+		>
 	</p>
 	<Controls>
-		<span class="pick"><span class="lbl ui"><TeX tex="X =" /></span><Segmented bind:value={xId} label="Space X" options={opts} /></span>
-		<span class="pick"><span class="lbl ui"><TeX tex="Y =" /></span><Segmented bind:value={yId} label="Space Y" options={opts} /></span>
+		<span class="pick"><span class="lbl ui"><TeX tex="X =" /></span><Segmented bind:value={xId} label={t('Space X', isolateMath('فضای X'))} options={opts} /></span>
+		<span class="pick"><span class="lbl ui"><TeX tex="Y =" /></span><Segmented bind:value={yId} label={t('Space Y', isolateMath('فضای Y'))} options={opts} /></span>
 	</Controls>
 </div>
 
@@ -85,6 +96,7 @@
 		padding: 0 1rem;
 	}
 	.grid {
+		direction: ltr;
 		display: grid;
 		grid-template-columns: auto repeat(var(--cols), minmax(5.6rem, 1fr));
 		gap: 0.35rem;
@@ -157,6 +169,7 @@
 		color: var(--gold-bright);
 	}
 	.tp {
+		direction: ltr;
 		font-size: 0.7rem;
 		color: var(--ink-faint);
 	}

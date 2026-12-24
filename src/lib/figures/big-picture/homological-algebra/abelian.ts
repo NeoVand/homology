@@ -99,6 +99,24 @@ export const homFG = biadditive(homC);
 /** Ext(A, B) = Ext¹(A, B). */
 export const extFG = biadditive(extC);
 
+/**
+ * Multiplication by d on G = ℤ/n (n > 0) or ℤ (n = 0, shown on the window −reach … reach): the one
+ * map whose kernel is Tor(ℤ/d, G) = Hom(ℤ/d, G) and whose cokernel is ℤ/d ⊗ G = Ext(ℤ/d, G).
+ */
+export function multiplication(d: number, n: number, reach = 5) {
+	const elements = n > 0 ? Array.from({ length: n }, (_, k) => k) : Array.from({ length: 2 * reach + 1 }, (_, k) => k - reach);
+	const image = (x: number) => (n > 0 ? (d * x) % n : d * x);
+	const classes = n > 0 ? gcd(d, n) : d;
+	return {
+		elements,
+		image,
+		kernel: elements.filter((x) => image(x) === 0),
+		/** the number of classes of G/dG, and the class of y, a number from 0 to classes − 1 */
+		classes,
+		classOf: (y: number) => ((y % classes) + classes) % classes
+	};
+}
+
 // ── with coefficients (G may be ℚ, which is not finitely generated) ────────
 
 export function tensor(A: Group, G: Coeff): Group {
@@ -354,51 +372,44 @@ export interface SpaceModel {
 	id: string;
 	/** TeX name */
 	tex: string;
-	/** plain name */
-	name: string;
-	/** a one-line description of the cell structure */
-	cells: string;
+	/** a one-line description of the cell structure, in English and in Persian */
+	cells: { en: string; fa: string };
 	chains: ChainComplex;
 }
 
 const z = (r: number, c: number): Matrix => Array.from({ length: r }, () => new Array<number>(c).fill(0));
 
 export const spaces: Record<string, SpaceModel> = {
-	S1: { id: 'S1', tex: 'S^1', name: 'Circle', cells: 'one vertex, one edge', chains: { dims: [1, 1], d: [[], z(1, 1)] } },
-	S2: { id: 'S2', tex: 'S^2', name: 'Sphere', cells: 'one vertex, one 2-cell', chains: { dims: [1, 0, 1], d: [[], [], []] } },
+	S1: { id: 'S1', tex: 'S^1', cells: { en: 'one vertex, one edge', fa: 'یک رأس، یک یال' }, chains: { dims: [1, 1], d: [[], z(1, 1)] } },
+	S2: { id: 'S2', tex: 'S^2', cells: { en: 'one vertex, one 2-cell', fa: 'یک رأس، یک ۲-سلول' }, chains: { dims: [1, 0, 1], d: [[], [], []] } },
 	T2: {
 		id: 'T2',
 		tex: 'T^2',
-		name: 'Torus',
-		cells: 'word aba⁻¹b⁻¹: ∂(face) = a + b − a − b = 0',
+		cells: { en: 'word aba⁻¹b⁻¹: ∂(face) = a + b − a − b = 0', fa: 'واژهٔ aba⁻¹b⁻¹: مرزِ وجه برابر a + b − a − b = 0 است' },
 		chains: { dims: [1, 2, 1], d: [[], z(1, 2), z(2, 1)] }
 	},
 	RP2: {
 		id: 'RP2',
 		tex: '\\RP^2',
-		name: 'Projective plane',
-		cells: 'word aa: ∂(face) = 2a',
+		cells: { en: 'word aa: ∂(face) = 2a', fa: 'واژهٔ aa: مرزِ وجه برابر 2a است' },
 		chains: { dims: [1, 1, 1], d: [[], z(1, 1), [[2]]] }
 	},
 	K: {
 		id: 'K',
 		tex: 'K',
-		name: 'Klein bottle',
-		cells: 'word abab⁻¹: ∂(face) = 2a',
+		cells: { en: 'word abab⁻¹: ∂(face) = a + b + a − b = 2a', fa: 'واژهٔ abab⁻¹: مرزِ وجه برابر a + b + a − b = 2a است' },
 		chains: { dims: [1, 2, 1], d: [[], z(1, 2), [[2], [0]]] }
 	},
 	RP3: {
 		id: 'RP3',
 		tex: '\\RP^3',
-		name: 'Projective 3-space',
-		cells: 'one cell in each dimension; ∂ = 0, ×2, 0',
+		cells: { en: 'one cell in each dimension from 0 to 3; ∂ = 0, ×2, 0', fa: 'در هر بُعد از ۰ تا ۳ یک سلول؛ نگاشت‌های مرزی به ترتیب ۰، ضرب در ۲، ۰' },
 		chains: { dims: [1, 1, 1, 1], d: [[], z(1, 1), [[2]], z(1, 1)] }
 	},
 	L3: {
 		id: 'L3',
 		tex: 'L(3,1)',
-		name: 'Lens space',
-		cells: 'one cell in each dimension; ∂ = 0, ×3, 0',
+		cells: { en: 'one cell in each dimension from 0 to 3; ∂ = 0, ×3, 0', fa: 'در هر بُعد از ۰ تا ۳ یک سلول؛ نگاشت‌های مرزی به ترتیب ۰، ضرب در ۳، ۰' },
 		chains: { dims: [1, 1, 1, 1], d: [[], z(1, 1), [[3]], z(1, 1)] }
 	}
 };

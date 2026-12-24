@@ -3,6 +3,14 @@ import type { Work } from '../index';
 
 export const works: Work[] = [
 	{
+		key: 'cartan-eilenberg1956',
+		authors: ['Henri Cartan', 'Samuel Eilenberg'],
+		year: 1956,
+		title: 'Homological Algebra',
+		venue: 'Princeton Mathematical Series 19, Princeton University Press',
+		kind: 'book'
+	},
+	{
 		key: 'mclarty2007',
 		authors: ['Colin McLarty'],
 		year: 2007,
