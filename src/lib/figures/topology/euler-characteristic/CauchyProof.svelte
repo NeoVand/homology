@@ -12,8 +12,7 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { num, t } from '$lib/i18n';
-	import { isolateSums } from './names';
+	import { isolateMath, num, t } from '$lib/i18n';
 	import { cubeFaces, cubeEdges, removedFace, triangles, removalOrder } from './cauchy';
 	import { cubeView } from './cube';
 	import { network, take } from './removal';
@@ -89,7 +88,7 @@
 		if (m === 'proof') step = 2;
 	}
 
-	const say = (en: string, fa: string) => t(en, isolateSums(fa)).replaceAll('V − E + F', 'V\u00a0−\u00a0E\u00a0+\u00a0F');
+	const say = (en: string, fa: string) => t(en, isolateMath(fa)).replaceAll('V − E + F', 'V\u00a0−\u00a0E\u00a0+\u00a0F');
 	const labels = $derived([
 		t('A cube', 'یک مکعب'),
 		t('Remove one face; stretch the rest flat', 'یک وجه را بردارید و بقیه را پهن کنید'),

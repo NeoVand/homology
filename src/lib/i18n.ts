@@ -61,11 +61,12 @@ export function num(x: string | number): string {
 /**
  * Formulas typed as plain characters inside a Persian sentence, "φ(∂σ)" say,
  * each wrapped in an invisible left-to-right isolate: without it the browser
- * may move their brackets and signs to the wrong side.
+ * may move their brackets and signs to the wrong side. Sums of bare numbers,
+ * "−1 + 2 − 1 = 0", would be turned round altogether, and are wrapped too.
  */
 export function isolateMath(s: string): string {
 	return s.replace(/[^\u0600-\u06ff\u200c«»]+/g, (run) => {
-		if (!/[A-Za-z\u0370-\u03ff\u2100-\u214f\u2202]/.test(run)) return run;
+		if (!/[A-Za-z\u0370-\u03ff\u2100-\u214f\u2202]/.test(run)) return run.replace(/−?\d+(?:\.\d+)?(?: ?[−+=×·] ?−?\d+(?:\.\d+)?)+/g, '\u2066$&\u2069');
 		let [, before, core, after] = /^([\s)\]:,.;]*)([\s\S]*?)([\s(\[:,.;\-–…]*)$/.exec(run)!;
 		// a bracket whose partner stands among the Persian words belongs to them: "(ضلع‌های a)"
 		// (all kinds counted together, since [0, 1) is a formula too)

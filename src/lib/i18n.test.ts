@@ -13,6 +13,12 @@ describe('the language helpers', () => {
 		expect(langOfRoute(null)).toBe('en');
 	});
 
+	it('keeps sums of bare numbers in one left-to-right piece, and formulas with letters too', () => {
+		expect(show('مثلث کم شد: −1 + 2 − 1 = 0، پس V − E + F عوض نشد.')).toBe('مثلث کم شد: ⟦−1 + 2 − 1 = 0⟧، پس ⟦V − E + F⟧ عوض نشد.');
+		expect(show('حالا V − E + F = 2 − 1 = 1 است.')).toBe('حالا ⟦V − E + F = 2 − 1 = 1⟧ است.');
+		expect(show('از سال 2007 تا 2010')).toBe('از سال 2007 تا 2010');
+	});
+
 	it('writes Persian digits', () => {
 		expect(faDigits('2.10.3')).toBe('۲.۱۰.۳');
 	});
