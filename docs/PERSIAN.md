@@ -210,10 +210,15 @@ Use exactly these words, in chapters, figures and glossary alike:
 | homotopy, homotopic | هموتوپی، هموتوپ |
 | homotopy equivalence; homotopy equivalent | هم‌ارزی هموتوپی؛ هم‌ارز هموتوپی |
 | contractible; retraction, retract | انقباض‌پذیر؛ درون‌بری، درون‌بر |
-| deformation retraction | درون‌بری دگردیسی |
+| deformation retraction; deformation retract | درون‌بری دگردیسی؛ درون‌بر دگردیسی |
+| path-homotopic; null-homotopic; homotopy type | هموتوپِ مسیری؛ هموتوپ با ثابت؛ نوع هموتوپی |
 | path; loop; base point | مسیر؛ طوقه؛ نقطهٔ پایه |
+| concatenation; reparametrization | الحاق؛ بازپارامترسازی |
 | winding number; degree | عدد پیچش؛ درجه |
 | fundamental group; simply connected | گروه بنیادی؛ همبند ساده |
+| abelianization; exponent sum; reduced word | آبلی‌سازی؛ جمع نماها؛ واژهٔ کاهیده |
+| Wirtinger presentation; lasso; van Kampen | نمایش ویرتینگر؛ کمند؛ فان کامپن |
+| great circle; space-filling curve | دایرهٔ عظیمه؛ خم فضاپُرکن |
 | covering space; lift | فضای پوششی؛ ترفیع |
 | gluing; embedding; immersion | چسباندن؛ نشاندن؛ غوطه‌وری |
 | wedge sum; cone; suspension | جمع گوه‌ای؛ مخروط؛ تعلیق |
