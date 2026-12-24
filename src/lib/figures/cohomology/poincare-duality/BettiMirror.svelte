@@ -147,7 +147,7 @@
 		<span class="verdict" class:yes={pal} class:no={!pal}>{pal ? t('reads the same backwards', 'از هر دو سو یکی خوانده می‌شود') : t('not a palindrome', 'از دو سو یکی خوانده نمی‌شود')}</span>
 	</div>
 	<div class="read ui" aria-live="polite">
-		<div class="row"><strong>{E.name()}</strong> <TeX tex={`${E.tex}:\\quad ${seqTeX}`} /></div>
+		<div class="row"><span class="who"><strong>{E.name()}</strong>&ensp;<TeX tex={E.tex} /></span> <TeX tex={seqTeX} /></div>
 		<div class="row"><TeX tex={chiTeX} /></div>
 		<p>{@html renderMathInText(E.note())}</p>
 	</div>
@@ -199,6 +199,13 @@
 		background: linear-gradient(180deg, #f6dca0, #d2a95f);
 		color: #1a1206;
 		border-color: transparent;
+	}
+	/* the list of Betti numbers moves to its own line rather than breaking after "=" */
+	.row :global(.katex) {
+		white-space: nowrap;
+	}
+	.who {
+		margin-inline-end: 0.8rem;
 	}
 	.axis {
 		stroke: rgba(235, 229, 213, 0.35);
