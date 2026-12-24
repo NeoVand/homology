@@ -879,13 +879,13 @@
 
 <Exercise level={1} title="بلند بخوانید">
 	<p>هر سطر را مثل یک جملهٔ فارسی بلند بخوانید، و بعد بگویید چه معنایی دارد.</p>
-	<ol class="letters">
+	<ol type="a">
 		<li>\(f\colon\R\to\R,\ x\mapsto x^2+1\)</li>
 		<li>\(\setb{n\in\Z}{n = 3k+1 \text{ برای یک } k\in\Z}\)</li>
 		<li>\(\forall x\in\R\ \ \exists n\in\N:\ n>x\)</li>
 	</ol>
 	{#snippet solution()}
-		<ol class="letters">
+		<ol type="a">
 			<li>
 				«اِف از آر به آر، ایکس می‌رود به ایکس به توان دو به‌علاوهٔ یک»: تابعی که به توان دومِ یک عدد حقیقی یکی می‌افزاید.
 			</li>
@@ -932,14 +932,14 @@
 
 <Exercise level={2} title="نقیض کنید">
 	<p>نقیض هر گزاره را بنویسید و «چنین نیست که» را تا آخرین جای ممکن به درون ببرید.</p>
-	<ol class="letters">
+	<ol type="a">
 		<li>هر طوقه‌ای را روی کره می‌شود تا یک نقطه جمع کرد.</li>
 		<li>عددی هست که از هر عدد صحیحی بزرگ‌تر است.</li>
 		<li>اگر باران ببارد، مسابقه لغو می‌شود.</li>
 		<li>\(\forall x\in\R\ \exists y\in\R:\ y^2 = x\)</li>
 	</ol>
 	{#snippet solution()}
-		<ol class="letters">
+		<ol type="a">
 			<li>طوقه‌ای روی کره هست که نمی‌شود آن را تا یک نقطه جمع کرد.</li>
 			<li>
 				برای هر عددی، عدد صحیحی هست که دست‌کم به بزرگیِ آن است. (نه «عددی وجود ندارد که …»؛ این همان حرف است، ولی به شکلی که کمتر به کار
@@ -967,14 +967,14 @@
 
 <Exercise level={2} title="چه کسی اول بازی می‌کند؟">
 	<p>دربارهٔ هر گزاره تصمیم بگیرید که درست است یا نه.</p>
-	<ol class="letters">
+	<ol type="a">
 		<li>\(\forall x\in\Z\ \exists y\in\Z:\ y>x\)</li>
 		<li>\(\exists y\in\Z\ \forall x\in\Z:\ y>x\)</li>
 		<li>\(\exists x\in\N\ \forall y\in\N:\ x\le y\)</li>
 		<li>\(\exists x\in\Z\ \forall y\in\Z:\ x\le y\)</li>
 	</ol>
 	{#snippet solution()}
-		<ol class="letters">
+		<ol type="a">
 			<li>درست: به \(x\) با \(y = x+1\) پاسخ دهید.</li>
 			<li>نادرست: پای هر \(y\)‌ای که بایستید، شکاک \(x = y\) را بازی می‌کند.</li>
 			<li>درست: \(x = 0\) از هیچ عدد طبیعی‌ای بزرگ‌تر نیست. (یادتان باشد که در این کتاب \(\N\) از \(0\) آغاز می‌شود.)</li>
@@ -992,7 +992,7 @@
 		<p>
 			پایهٔ استقرا: برای \(n=1\) هر دو طرف برابر \(1\) است. گام استقرا: فرض کنید \(1+\dots+n = \frac{n(n+1)}2\). آن وقت
 		</p>
-		\[ 1+\dots+n+(n+1) = \frac{n(n+1)}{2} + (n+1) = \frac{n(n+1) + 2(n+1)}{2} = \frac{(n+1)(n+2)}{2}, \]
+		\[ \begin{aligned} &1+\dots+n+(n+1) \\[0.6ex] &\quad= \frac{n(n+1)}{2} + (n+1) \\[2ex] &\quad= \frac{n(n+1) + 2(n+1)}{2} \\[2ex] &\quad= \frac{(n+1)(n+2)}{2}, \end{aligned} \]
 		<p>که همان فرمول برای \(n+1\) است. به استقرا، فرمول برای همهٔ \(n\ge1\) برقرار است.</p>
 	{/snippet}
 </Exercise>
@@ -1047,15 +1047,3 @@
 <h2 id="further-reading">برای مطالعهٔ بیشتر</h2>
 
 <FurtherReading items={reading} />
-
-<style>
-	/* lists marked الف، ب، پ where the English page has a, b, c */
-	@counter-style fa-letters {
-		system: fixed;
-		symbols: 'الف' 'ب' 'پ' 'ت' 'ث' 'ج';
-		suffix: ') ';
-	}
-	.letters {
-		list-style-type: fa-letters;
-	}
-</style>
