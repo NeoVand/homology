@@ -506,13 +506,14 @@
 		intuition, and amber boxes warn you where an intuition can mislead. Exercises have hints and full solutions,
 		hidden until you ask for them.
 	</li>
-	<li><strong>Colours have meanings too,</strong> in every picture and many formulas:</li>
+	<li><strong>Colours have meanings too,</strong> in most pictures and many formulas:</li>
 </ul>
 
 <Figure title="The colours of this book" num="0.1.8">
 	<ColorLegend />
 	{#snippet caption()}
-		The same colour always plays the same role, from the first chapter to the last.
+		The usual role of each colour, from the first chapter to the last. Where a figure needs colours for something else, say to tell
+		two loops apart, its caption says so.
 	{/snippet}
 </Figure>
 
