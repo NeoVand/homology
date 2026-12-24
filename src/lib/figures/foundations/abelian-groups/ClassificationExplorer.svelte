@@ -52,13 +52,13 @@
 		return `\\left\\langle ${gens.slice(0, m).join(', ')} \\;\\middle|\\; ${body} \\right\\rangle`;
 	});
 
-	const presets: { label: string; A: Matrix }[] = [
+	const presets: { label: string; tex?: string; A: Matrix }[] = [
 		{ label: 'the lattice example', A: [[2, 1], [1, 2]] },
 		{ label: 'Klein bottle, H₁', A: [[2], [0]] },
 		{ label: 'torus, H₁', A: [[0], [0]] },
 		{ label: 'projective plane, H₁', A: [[2]] },
-		{ label: 'ℤ/4 ⊕ ℤ/6', A: [[4, 0], [0, 6]] },
-		{ label: 'ℤ/12 ⊕ ℤ/18', A: [[12, 0], [0, 18]] },
+		{ label: 'ℤ/4 ⊕ ℤ/6', tex: '\\mathbb{Z}/4 \\oplus \\mathbb{Z}/6', A: [[4, 0], [0, 6]] },
+		{ label: 'ℤ/12 ⊕ ℤ/18', tex: '\\mathbb{Z}/12 \\oplus \\mathbb{Z}/18', A: [[12, 0], [0, 18]] },
 		{ label: 'a 3 × 3 example', A: [[2, 4, 4], [-6, 6, 12], [10, -4, -16]] }
 	];
 </script>
@@ -66,14 +66,18 @@
 <div class="cls">
 	<div class="left">
 		<div class="sizes ui">
-			<span>generators</span>
-			{#each [1, 2, 3] as r (r)}
-				<button class="sz" class:on={m === r} onclick={() => resize(r, k)}>{r}</button>
-			{/each}
-			<span class="sep">relations</span>
-			{#each [1, 2, 3] as c (c)}
-				<button class="sz" class:on={k === c} onclick={() => resize(m, c)}>{c}</button>
-			{/each}
+			<span class="size">
+				<span class="what">generators</span>
+				{#each [1, 2, 3] as r (r)}
+					<button class="sz" class:on={m === r} aria-pressed={m === r} onclick={() => resize(r, k)}>{r}</button>
+				{/each}
+			</span>
+			<span class="size">
+				<span class="what">relations</span>
+				{#each [1, 2, 3] as c (c)}
+					<button class="sz" class:on={k === c} aria-pressed={k === c} onclick={() => resize(m, c)}>{c}</button>
+				{/each}
+			</span>
 		</div>
 		<div class="editor" style="--k:{k}">
 			<span class="corner"></span>
@@ -96,7 +100,7 @@
 		<div class="pres"><TeX tex={presTeX} /></div>
 		<div class="presets ui">
 			{#each presets as p (p.label)}
-				<button onclick={() => (A = p.A.map((r) => r.slice()))}>{p.label}</button>
+				<button onclick={() => (A = p.A.map((r) => r.slice()))}>{#if p.tex}<TeX tex={p.tex} />{:else}{p.label}{/if}</button>
 			{/each}
 		</div>
 	</div>
@@ -114,7 +118,7 @@
 		<StepControls bind:step count={res.steps.length} interval={1300} />
 		<div class="result">
 			<div class="diag ui">
-				invariant factors: <TeX tex={res.diag.length ? res.diag.join(',\\ ') : '\\text{none}'} />
+				nonzero diagonal entries: <TeX tex={res.diag.length ? res.diag.join(',\\ ') : '\\text{none}'} />
 				{#if res.diag.some((d) => d === 1)}<span class="dim">(each 1 contributes nothing)</span>{/if}
 			</div>
 			<div class="grp"><TeX tex={`\\cong\\; ${groupTeX(free, torsion)}`} /></div>
@@ -152,12 +156,18 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.3rem;
+		gap: 0.4rem 1.1rem;
 		font-size: 0.74rem;
 		color: var(--ink-faint);
 	}
-	.sep {
-		margin-inline-start: 0.8rem;
+	.size {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		white-space: nowrap;
+	}
+	.what {
+		min-width: 4.4rem;
 	}
 	.sz {
 		width: 2rem;

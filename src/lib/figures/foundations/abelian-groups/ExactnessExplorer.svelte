@@ -33,13 +33,15 @@
 	const W = $derived(cw < 560 ? 360 : 620);
 	const x0 = $derived(cw < 560 ? 84 : 112);
 	const xs = $derived(els.map((x) => x0 + ((W - x0 - 24) * x) / Math.max(1, n - 1)));
-	const yA = 40;
-	const yB = 150;
-	const yC = 262;
+	// the numbers are written on the dots, which shrink when twelve must fit on a phone
+	const rad = $derived(Math.min(12, (0.4 * (W - x0 - 24)) / Math.max(1, n - 1)));
+	const yA = 24;
+	const yB = 146;
+	const yC = 268;
 </script>
 
 <div class="ex" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 {W} 300" maxHeight={380} label="Three copies of Z/n connected by multiplication maps; the image of the first map and the kernel of the second are highlighted in the middle copy">
+	<Svg viewBox="0 0 {W} 296" maxHeight={380} label="Three copies of Z/n connected by multiplication maps; the image of the first map and the kernel of the second are highlighted in the middle copy">
 		<text x="6" y={yA + 4} class="rowlbl">A</text>
 		<text x="6" y={yB + 4} class="rowlbl">B</text>
 		<text x="6" y={yC + 4} class="rowlbl">C</text>
@@ -49,7 +51,7 @@
 		{#each els as x (x)}
 			{@const y = (a * x) % n}
 			<path
-				d="M {xs[x]} {yA + 9} C {xs[x]} {yA + 60}, {xs[y]} {yB - 60}, {xs[y]} {yB - 12}"
+				d="M {xs[x]} {yA + rad} C {xs[x]} {yA + 62}, {xs[y]} {yB - 66}, {xs[y]} {yB - rad - 7}"
 				fill="none"
 				stroke="#5fd6cf"
 				stroke-opacity="0.55"
@@ -61,7 +63,7 @@
 			{@const y = (b * x) % n}
 			{@const k = kerSet.has(x)}
 			<path
-				d="M {xs[x]} {yB + 12} C {xs[x]} {yB + 62}, {xs[y]} {yC - 60}, {xs[y]} {yC - 12}"
+				d="M {xs[x]} {yB + rad + 3} C {xs[x]} {yB + 66}, {xs[y]} {yC - 66}, {xs[y]} {yC - rad - 4}"
 				fill="none"
 				stroke={k ? '#f2d08f' : '#a493ff'}
 				stroke-opacity={k ? 0.75 : 0.35}
@@ -70,29 +72,19 @@
 			/>
 		{/each}
 
-		{#each els as x (x)}
-			<circle cx={xs[x]} cy={yA} r="6" fill="#cfc9e8" />
-			<text x={xs[x]} y={yA - 12} text-anchor="middle" class="num">{x}</text>
-			<circle cx={xs[x]} cy={yC} r="6" fill={x === 0 ? 'url(#vertex-fill)' : 'rgba(150,145,130,0.4)'} />
-			<text x={xs[x]} y={yC + 22} text-anchor="middle" class="num">{x}</text>
-		{/each}
-
+		{#snippet dot(x: number, y: number, fill: string, dark: boolean)}
+			<circle cx={xs[x]} cy={y} r={rad} {fill} stroke="#0b1020" stroke-width="1" />
+			<text x={xs[x]} y={y + 4.4} text-anchor="middle" class="num" class:dark>{x}</text>
+		{/snippet}
 		{#each els as x (x)}
 			{@const inIm = imSet.has(x)}
 			{@const inKer = kerSet.has(x)}
+			{@render dot(x, yA, '#cfc9e8', true)}
+			{@render dot(x, yC, x === 0 ? '#f2d08f' : '#333644', x === 0)}
 			{#if inKer}
-				<circle cx={xs[x]} cy={yB} r="13" fill="none" stroke={inIm ? '#f2d08f' : '#f28db6'} stroke-width="2" filter="url(#glow)" />
+				<circle cx={xs[x]} cy={yB} r={rad + 2.3} fill="none" stroke={inIm ? '#f2d08f' : '#f28db6'} stroke-width="2" filter="url(#glow)" />
 			{/if}
-			<circle
-				cx={xs[x]}
-				cy={yB}
-				r="7.5"
-				fill={inIm ? '#5fd6cf' : inKer ? '#f28db6' : 'rgba(150,145,130,0.35)'}
-				stroke="#0b1020"
-				stroke-width="1"
-			/>
-			<!-- up and to the right of the dot, clear of its ring -->
-			<text x={xs[x] + 17} y={yB - 15} text-anchor="middle" class="num mid">{x}</text>
+			{@render dot(x, yB, inIm ? '#5fd6cf' : inKer ? '#f28db6' : '#333644', inKer)}
 		{/each}
 	</Svg>
 	<div class="read ui">
@@ -165,11 +157,12 @@
 	}
 	.num {
 		font-family: var(--font-ui);
-		font-size: 11.5px !important;
-		fill: var(--ink-faint) !important;
-	}
-	.num.mid {
+		font-size: 12.5px !important;
+		font-weight: 600;
 		fill: var(--ink-dim) !important;
+	}
+	.num.dark {
+		fill: #0d1226 !important;
 	}
 	.read {
 		display: flex;
@@ -213,8 +206,8 @@
 		color: var(--ink-dim);
 	}
 	.kb {
-		min-width: 1.9rem;
-		height: 1.9rem;
+		min-width: 2rem;
+		height: 2rem;
 		border-radius: 7px;
 		border: 1px solid var(--line);
 		background: rgba(216, 178, 110, 0.05);
@@ -235,7 +228,7 @@
 	/* phones: the drawing is scaled down, so its labels grow */
 	@container figure (max-width: 34rem) {
 		.num {
-			font-size: 13px !important;
+			font-size: 12px !important;
 		}
 		.maplbl {
 			font-size: 13px !important;

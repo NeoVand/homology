@@ -11,7 +11,7 @@
 	let cw = $state(640);
 	const K = 9; // middle column shows −K … K
 	const gap = 17;
-	const yMid = 190;
+	const yMid = 196;
 	const yOf = (j: number) => yMid - j * gap;
 	const left = $derived(Array.from({ length: 2 * Math.floor(K / n) + 1 }, (_, i) => i - Math.floor(K / n)));
 	const mid = Array.from({ length: 2 * K + 1 }, (_, i) => i - K);
@@ -28,7 +28,7 @@
 </script>
 
 <div class="ses" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 {W} 392" maxHeight={430} label="The short exact sequence zero to Z to Z to Z mod n to zero, drawn as three columns of dots with arrows">
+	<Svg viewBox="0 0 {W} 412" maxHeight={440} label="The short exact sequence zero to Z to Z to Z mod n to zero, drawn as three columns of dots with arrows">
 		<!-- end zeros -->
 		<circle cx={z0} cy={yMid} r="5" fill="#fbf6e8" />
 		<line x1={z0 + 10} y1={yMid} x2={xL - 30} y2={yMid} stroke="rgba(235,229,213,0.4)" stroke-width="1.3" marker-end="url(#arrow-ivory)" />
@@ -70,15 +70,20 @@
 			<circle cx={xM} cy={yOf(j)} r={isIm ? 6.5 : 4.5} fill={isIm ? '#5fd6cf' : residueColor(mod(j, n), n, 70, 0.08)} stroke={isIm ? '#f2d08f' : 'none'} stroke-width="1.6" />
 			<text x={xM - 12} y={yOf(j) + 4} text-anchor="end" class="num" class:hi={isIm}>{fmtInt(j)}</text>
 		{/each}
+		<!-- both copies of ℤ go on for ever, up and down -->
+		{#each [[xL, Math.floor(K / n) + 1], [xM, K + 1]] as [x, j] (x)}
+			<text {x} y={yOf(j) + 7} text-anchor="middle" class="more">⋮</text>
+			<text {x} y={yOf(-j) + 5} text-anchor="middle" class="more">⋮</text>
+		{/each}
 		{#each Array.from({ length: n }, (_, r) => r) as r (r)}
 			<circle cx={xR} cy={rY(r)} r="11" fill={residueColor(r, n)} stroke="#0b1020" stroke-width="1" filter={r === 0 ? 'url(#glow)' : undefined} />
 			<text x={xR + 18} y={rY(r) + 5} class="num big">{r}</text>
 		{/each}
 
 		<!-- labels -->
-		<SvgTeX x={xL} y={370} tex={'\\mathbb{Z}'} size={18} color="var(--ink-bright)" w={40} h={26} />
-		<SvgTeX x={xM} y={370} tex={'\\mathbb{Z}'} size={18} color="var(--ink-bright)" w={40} h={26} />
-		<SvgTeX x={xR} y={370} tex={`\\mathbb{Z}/${n}`} size={18} color="var(--ink-bright)" w={70} h={26} />
+		<SvgTeX x={xL} y={394} tex={'\\mathbb{Z}'} size={18} color="var(--ink-bright)" w={40} h={26} />
+		<SvgTeX x={xM} y={394} tex={'\\mathbb{Z}'} size={18} color="var(--ink-bright)" w={40} h={26} />
+		<SvgTeX x={xR} y={394} tex={`\\mathbb{Z}/${n}`} size={18} color="var(--ink-bright)" w={70} h={26} />
 		<SvgTeX x={(xL + xM) / 2} y={22} tex={`\\times ${n}`} size={16} color="var(--teal)" w={60} h={24} />
 		<SvgTeX x={(xM + xR) / 2} y={22} tex={`\\text{mod } ${n}`} size={16} color="var(--gold-bright)" w={80} h={24} />
 	</Svg>
@@ -104,6 +109,10 @@
 	.num.big {
 		font-size: 13px !important;
 		fill: var(--ink-dim) !important;
+	}
+	.more {
+		font-size: 16px !important;
+		fill: var(--ink-faint) !important;
 	}
 	.lbl {
 		font-size: 0.8rem;
