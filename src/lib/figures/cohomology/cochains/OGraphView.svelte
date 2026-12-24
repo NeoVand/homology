@@ -5,6 +5,7 @@
 	// With autoPlace, every label finds a spot clear of edges, discs and other labels.
 	import { onMount } from 'svelte';
 	import type { Pt } from './graph';
+	import { num, t as say } from '$lib/i18n';
 	import { tex as renderTeX } from '$lib/katex/render';
 	import { ABOVE, BELOW, clash, placeBeside, reach, type Box, type Obstacles } from './labels';
 
@@ -24,6 +25,8 @@
 		edgeLabelColor,
 		edgeLabelSide,
 		edgeLabelOffset,
+		edgeLabelAt,
+		edgeCurve,
 		edgeLabel2,
 		edgeLabel2Color,
 		edgeClass,
@@ -72,6 +75,10 @@
 		edgeLabelSide?: (e: number) => number;
 		/** distance of the label from the edge (default 17; 0 puts the pill on the line) */
 		edgeLabelOffset?: (e: number) => number;
+		/** where along the edge the label sits (0…1, default 0.5) */
+		edgeLabelAt?: (e: number) => number;
+		/** draw the edge along this polyline (tail to head) instead of the straight segment */
+		edgeCurve?: (e: number) => Pt[] | null | undefined;
 		/** a second plain-text label on the opposite side of the edge */
 		edgeLabel2?: (e: number) => string | null | undefined;
 		edgeLabel2Color?: (e: number) => Paint;
@@ -124,6 +131,18 @@
 
 	function centroid(t: [number, number, number]): Pt {
 		return [(pos[t[0]][0] + pos[t[1]][0] + pos[t[2]][0]) / 3, (pos[t[0]][1] + pos[t[1]][1] + pos[t[2]][1]) / 3];
+	}
+
+	/** the points an edge runs through, and a place on it with its direction there */
+	const track = (i: number): Pt[] => edgeCurve?.(i) ?? [pos[edges[i][0]], pos[edges[i][1]]];
+	function spot(line: Pt[], u: number): { p: Pt; d: Pt } {
+		const step = line.slice(1).map((q, k) => Math.hypot(q[0] - line[k][0], q[1] - line[k][1]));
+		let left = u * step.reduce((a, b) => a + b, 0);
+		let k = 0;
+		while (k < step.length - 1 && left > step[k]) left -= step[k++];
+		const len = step[k] || 1;
+		const d: Pt = [(line[k + 1][0] - line[k][0]) / len, (line[k + 1][1] - line[k][1]) / len];
+		return { p: [line[k][0] + d[0] * left, line[k][1] + d[1] * left], d };
 	}
 
 	// ── vertex dragging (vertical) ──
@@ -202,9 +221,14 @@
 		const edge2At: (Pt | null)[] = [];
 		const pillAt: (Pt | null)[] = [];
 		const nameAt: (Pt | null)[] = [];
-		const segs = edges.map(([a, b], i) => ({ a: pos[a], b: pos[b], r: (edgeWidth?.(i) ?? 2.4) / 2 + 4 }));
+		const segs = edges.flatMap((_, i) => {
+			const line = track(i);
+			const r = (edgeWidth?.(i) ?? 2.4) / 2 + 4;
+			return line.slice(1).map((q, k) => ({ a: line[k], b: q, r, e: i }));
+		});
 		const extra = avoid.map(([a, b]) => ({ a, b, r: 4 }));
-		const o: Obstacles = { segs: [...segs, ...extra], discs: pos.map((c) => ({ c, r: vertexRadius + 3 })), boxes: [], bounds };
+		const all = [...segs, ...extra.map((s) => ({ ...s, e: -1 }))];
+		const o: Obstacles = { segs: all, discs: pos.map((c) => ({ c, r: vertexRadius + 3 })), boxes: [], bounds };
 		// triangle labels sit at the centroids; placed labels keep clear of them
 		if (autoPlace && triLabel)
 			tris.forEach((t, i) => {
@@ -219,7 +243,8 @@
 			const A = pos[a];
 			const B = pos[b];
 			const len = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1;
-			const mid: Pt = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+			const la = edgeLabelAt?.(i) ?? 0.5;
+			const mid = spot(track(i), la).p;
 			const normal = (side: number): Pt => [(side * (B[1] - A[1])) / len, (-side * (B[0] - A[0])) / len];
 			const side0 = edgeLabelSide?.(i) ?? 1;
 			const given = edgeLabelOffset?.(i);
@@ -233,8 +258,8 @@
 				const w = ew[i] || guessW(label, 13 * ls);
 				const h = eh[i] || 20 * ls;
 				// clear of the chevron when the arrowhead sits by the label, else of the stroke
-				const clear = Math.abs((arrowAt?.(i) ?? 0.5) - 0.5) * len < 9 + w / 2 ? 10 : 6;
-				const others = { ...o, segs: o.segs.filter((_, j) => j !== i) };
+				const clear = Math.abs((arrowAt?.(i) ?? 0.5) - la) * len < 9 + w / 2 ? 10 : 6;
+				const others = { ...o, segs: all.filter((s) => s.e !== i) };
 				let best: Box | null = null;
 				let bestCost = Infinity;
 				// either side of the edge, at its middle or slid a little along it
@@ -332,7 +357,7 @@
 			style={fill ? `fill:${fill}` : ''}
 			role={clickTri ? 'button' : undefined}
 			tabindex={clickTri ? 0 : undefined}
-			aria-label={clickTri ? `triangle ${i + 1}` : undefined}
+			aria-label={clickTri ? say(`triangle ${i + 1}`, `مثلث ${num(i + 1)}`) : undefined}
 			onclick={() => clickTri && ontri?.(i)}
 			onkeydown={(e) => clickTri && (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), ontri?.(i))}
 		/>
@@ -344,20 +369,15 @@
 		{@const B = pos[b]}
 		{@const c = edgeColor?.(i) ?? 'rgba(206,198,176,0.55)'}
 		{@const w = edgeWidth?.(i) ?? 2.4}
-		{@const len = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1}
-		{@const ux = (B[0] - A[0]) / len}
-		{@const uy = (B[1] - A[1]) / len}
+		{@const line = track(i)}
+		{@const way = line.map((q) => q.join(',')).join(' ')}
 		{@const at = arrowAt?.(i) ?? 0.5}
-		{@const mx = A[0] + (B[0] - A[0]) * at}
-		{@const my = A[1] + (B[1] - A[1]) * at}
+		{@const { p: [mx, my], d: [ux, uy] } = spot(line, at)}
 		{@const sel = selectedEdge === i || hoverE === i}
 		<g class="edge {edgeClass?.(i) ?? ''}" class:sel>
-			<line x1={A[0]} y1={A[1]} x2={B[0]} y2={B[1]} class="halo" style="stroke:{c}; stroke-width:{w + 7}" />
-			<line
-				x1={A[0]}
-				y1={A[1]}
-				x2={B[0]}
-				y2={B[1]}
+			<polyline points={way} class="halo" style="stroke:{c}; stroke-width:{w + 7}" />
+			<polyline
+				points={way}
 				class="stroke"
 				style="stroke:{c}; stroke-width:{sel ? w + 1.4 : w}"
 				stroke-dasharray={edgeDash?.(i) ?? undefined}
@@ -370,15 +390,14 @@
 				/>
 			{/if}
 			{#if clickEdge}
-				<line
-					x1={A[0] + ux * vertexRadius}
-					y1={A[1] + uy * vertexRadius}
-					x2={B[0] - ux * vertexRadius}
-					y2={B[1] - uy * vertexRadius}
+				<polyline
+					points={edgeCurve
+						? way
+						: `${A[0] + ux * vertexRadius},${A[1] + uy * vertexRadius} ${B[0] - ux * vertexRadius},${B[1] - uy * vertexRadius}`}
 					class="hit"
 					role="button"
 					tabindex="0"
-					aria-label="edge {a + 1} to {b + 1}"
+					aria-label={say(`edge ${a + 1} to ${b + 1}`, `یال ${num(a + 1)} به ${num(b + 1)}`)}
 					onclick={() => onedge?.(i)}
 					onkeydown={(e) => ekey(e, i)}
 					onpointerenter={() => (hoverE = i)}
@@ -450,7 +469,7 @@
 				style="fill:{fill ?? 'url(#vertex-fill)'}; stroke:{vertexStroke?.(v) ?? 'rgba(6,9,18,0.9)'}"
 				role={vertexInteractive ? 'button' : undefined}
 				tabindex={vertexInteractive ? 0 : undefined}
-				aria-label={vertexInteractive ? `vertex ${v + 1}` : undefined}
+				aria-label={vertexInteractive ? say(`vertex ${v + 1}`, `رأس ${num(v + 1)}`) : undefined}
 				onpointerdown={(e) => (dragVertex ? down(e, v) : undefined)}
 				onpointermove={move}
 				onpointerup={up}
@@ -507,12 +526,15 @@
 		stroke-width: 2;
 	}
 	.stroke {
+		fill: none;
 		stroke-linecap: round;
+		stroke-linejoin: round;
 		transition:
 			stroke 0.35s var(--ease),
 			stroke-width 0.2s var(--ease);
 	}
 	.halo {
+		fill: none;
 		stroke-linecap: round;
 		opacity: 0.12;
 		filter: blur(2.5px);
@@ -544,6 +566,7 @@
 		transition: stroke 0.35s var(--ease);
 	}
 	.hit {
+		fill: none;
 		stroke: transparent;
 		stroke-width: 22;
 		cursor: pointer;
@@ -588,7 +611,10 @@
 		font-family: var(--font-ui);
 		font-size: calc(11.5px * var(--ls, 1)) !important;
 		letter-spacing: 0.06em;
-		fill: var(--ink-faint) !important;
+		fill: var(--ink-dim) !important;
+		stroke: rgba(7, 11, 22, 0.6);
+		stroke-width: 3px;
+		paint-order: stroke;
 		text-anchor: middle;
 		dominant-baseline: central;
 		pointer-events: none;

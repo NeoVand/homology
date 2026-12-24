@@ -1,28 +1,37 @@
 <script lang="ts">
 	// Figure: every edge flow splits, uniquely and at right angles, into a
 	// gradient (comes from heights), a curl (swirls around filled triangles) and a
-	// harmonic part (circulates around the hole) — the part no local test can see.
+	// harmonic part (circulates around the hole), the part no local test can see.
+	// Beads run along the edges: with the arrow for a positive number, against it
+	// for a negative one, faster for a larger one.
+	import { t as say } from '$lib/i18n';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import OGraphView from './OGraphView.svelte';
-	import { hodge, norm2, fracText, pathSum, curl as circulation, clean } from './graph';
+	import { hodge, norm2, fracText, pathSum, curl as circulation, clean, ltr } from './graph';
 	import { hodgeGraph as Hg } from './presets';
 
-	const presets: Record<string, { label: string; flow: number[] }> = {
-		example: { label: 'Example', flow: [3, 3, 3, 2, -2] },
-		heights: { label: 'Pure heights', flow: [2, 1, 3, -2, 1] },
-		swirl: { label: 'Pure swirl', flow: [1, 1, -1, 0, 0] },
-		hole: { label: 'Around the hole', flow: [1, 1, 2, 3, -3] }
+	const presets: Record<string, number[]> = {
+		example: [3, 3, 3, 2, -2],
+		heights: [2, 1, 3, -2, 1],
+		swirl: [1, 1, -1, 0, 0],
+		hole: [1, 1, 2, 3, -3]
 	};
+	const labels = $derived<Record<string, string>>({
+		example: say('Example', 'مثال'),
+		heights: say('Pure heights', 'فقط ارتفاع'),
+		swirl: say('Pure swirl', 'فقط چرخش'),
+		hole: say('Around the hole', 'دور حفره')
+	});
 	let pid = $state('example');
-	let flow = $state<number[]>([...presets.example.flow]);
+	let flow = $state<number[]>([...presets.example]);
 	let sel = $state<number | null>(3);
 
 	function choose(id: string) {
 		pid = id;
-		flow = [...presets[id].flow];
+		flow = [...presets[id]];
 	}
 	function nudge(d: number) {
 		if (sel === null) return;
@@ -40,10 +49,10 @@
 
 	type Panel = { key: string; title: string; sign: string; color: string; values: number[] };
 	const panels = $derived<Panel[]>([
-		{ key: 'x', title: 'Your flow', sign: '', color: 'var(--gold-bright)', values: flow },
-		{ key: 'g', title: 'Gradient', sign: '=', color: 'var(--teal)', values: H.gradient },
-		{ key: 'c', title: 'Curl', sign: '+', color: 'var(--violet)', values: H.curl },
-		{ key: 'h', title: 'Harmonic', sign: '+', color: 'var(--rose)', values: H.harmonic }
+		{ key: 'x', title: say('Your flow', 'جریانِ شما'), sign: '', color: 'var(--gold-bright)', values: flow },
+		{ key: 'g', title: say('Gradient', 'گرادیان'), sign: '=', color: 'var(--teal)', values: H.gradient },
+		{ key: 'c', title: say('Curl', 'کرل'), sign: '+', color: 'var(--violet)', values: H.curl },
+		{ key: 'h', title: say('Harmonic', 'همساز'), sign: '+', color: 'var(--rose)', values: H.harmonic }
 	]);
 	const isZero = (x: number) => Math.abs(x) < 1e-9;
 	// ranking read off from the potential (the gradient part)
@@ -60,7 +69,7 @@
 </script>
 
 <Controls>
-	<Segmented bind:value={pid} options={Object.entries(presets).map(([value, p]) => ({ value, label: p.label }))} label="Choose a flow" onchange={choose} />
+	<Segmented bind:value={pid} options={Object.keys(presets).map((value) => ({ value, label: labels[value] }))} label={say('Choose a flow', 'انتخاب جریان')} onchange={choose} />
 </Controls>
 <div class="panels">
 	{#each panels as P (P.key)}
@@ -69,11 +78,11 @@
 				{#if P.sign}<span class="sign">{P.sign}</span>{/if}
 				{P.title}
 			</div>
-			<Svg viewBox="8 -12 284 264" maxHeight={268} label="{P.title} part of the edge flow">
+			<Svg viewBox="8 -12 284 264" maxHeight={268} label={say(`${P.title}: numbers on the edges`, `${P.title}: عددهای روی یال‌ها`)}>
 				<!-- the hole -->
 				<polygon points={[0, 2, 3].map((v) => Hg.pos[v].join(',')).join(' ')} class="hole" />
 				<!-- in the gradient panel the height of vertex 4 sits where the label would be -->
-				<text x="150" y={P.key === 'g' ? 176 : 196} class="hole-lbl">hole</text>
+				<text x="150" y={P.key === 'g' ? 176 : 196} class="hole-lbl">{say('hole', 'حفره')}</text>
 				<OGraphView
 					pos={Hg.pos}
 					edges={Hg.edges}
@@ -92,23 +101,33 @@
 					clickEdge={P.key === 'x'}
 					onedge={(i) => (sel = i)}
 				/>
-				{#if P.key === 'c' && !isZero(swirl)}
-					<path d="M 168 104 A 18 18 0 1 {swirl > 0 ? 0 : 1} 132 104" class="swirl" marker-end="url(#arrow-violet)" />
-				{/if}
-				{#if P.key === 'h' && !isZero(holeSum)}
-					<!-- 1 → 3 → 4 → 1 runs clockwise on screen -->
-					<path d="M 167 156 A 17 17 0 1 {holeSum > 0 ? 1 : 0} 133 156" class="swirl rose" marker-end="url(#arrow-rose)" />
-				{/if}
+				<!-- the beads -->
+				{#each Hg.edges as [a, b], i (i)}
+					{@const v = P.values[i]}
+					{#if !isZero(v)}
+						{@const [p, q] = [Hg.pos[a], Hg.pos[b]]}
+						{@const cut = 15 / Math.hypot(q[0] - p[0], q[1] - p[1])}
+						<line
+							x1={p[0] + (q[0] - p[0]) * cut}
+							y1={p[1] + (q[1] - p[1]) * cut}
+							x2={q[0] - (q[0] - p[0]) * cut}
+							y2={q[1] - (q[1] - p[1]) * cut}
+							class="beads"
+							class:back={v < 0}
+							style="--time:{Math.max(0.25, 1.9 / Math.abs(v))}s"
+						/>
+					{/if}
+				{/each}
 			</Svg>
 			<div class="pnote ui">
 				{#if P.key === 'x'}
-					Tap an edge, then use ±1.
+					{say('Tap an edge, then use ±1.', `روی یالی بزنید و بعد از ${ltr('±1')} کمک بگیرید.`)}
 				{:else if P.key === 'g'}
-					heights (a ranking): {ranking}
+					{say('heights (a ranking):', 'ارتفاع‌ها (یک رتبه‌بندی):')} <span dir="ltr" class="nw">{ranking}</span>
 				{:else if P.key === 'c'}
-					swirl around the filled triangle: {fracText(Math.abs(swirl))} per edge
+					{say('around the filled triangle:', 'دور مثلثِ پُر:')} <span dir="ltr" class="nw">{fracText(Math.abs(swirl))}</span> {say('on each edge', 'روی هر یال')}
 				{:else}
-					loop sum around the hole: {fracText(holeSum)}
+					{say('loop sum around the hole:', 'مجموع دورِ حفره:')} <span dir="ltr" class="nw">{fracText(holeSum)}</span>
 				{/if}
 			</div>
 		</div>
@@ -116,13 +135,20 @@
 </div>
 <Controls>
 	<div class="row">
-		<span class="ui lbl">Selected edge:</span>
-		<Button onclick={() => nudge(-1)} disabled={sel === null}>−1</Button>
-		<Button onclick={() => nudge(1)} disabled={sel === null}>+1</Button>
+		<span class="ui lbl">
+			{say('Selected edge:', 'یالِ انتخاب‌شده:')}
+			{#if sel !== null}<span dir="ltr" class="nw pick">{Hg.edges[sel][0] + 1} → {Hg.edges[sel][1] + 1}</span>{/if}
+		</span>
+		<span class="pm" dir="ltr">
+			<Button onclick={() => nudge(-1)} disabled={sel === null}>−1</Button>
+			<Button onclick={() => nudge(1)} disabled={sel === null}>+1</Button>
+		</span>
 		<span class="ui energy-lbl">
-			Energy (sum of squares):
-			<b class="gold">{fracText(e.x)}</b> = <b class="teal">{fracText(e.g)}</b> + <b class="violet">{fracText(e.c)}</b> +
-			<b class="rose">{fracText(e.h)}</b>
+			{say('Energy (sum of squares):', 'انرژی (جمعِ مربع‌ها):')}
+			<span dir="ltr" class="nw"
+				><b class="gold">{fracText(e.x)}</b> = <b class="teal">{fracText(e.g)}</b> + <b class="violet">{fracText(e.c)}</b> +
+				<b class="rose">{fracText(e.h)}</b></span
+			>
 		</span>
 	</div>
 	<div class="bar" aria-hidden="true">
@@ -193,14 +219,42 @@
 		fill: rgba(242, 141, 182, 0.55) !important;
 		text-anchor: middle;
 	}
-	.swirl {
-		fill: none;
-		stroke: var(--violet);
-		stroke-width: 2;
+	.beads {
+		stroke: #fffaf0;
+		stroke-width: 5;
 		stroke-linecap: round;
+		stroke-dasharray: 0.01 18;
+		opacity: 0.85;
+		pointer-events: none;
+		animation: run var(--time) linear infinite;
 	}
-	.swirl.rose {
-		stroke: var(--rose);
+	.beads.back {
+		animation-direction: reverse;
+	}
+	@keyframes run {
+		from {
+			stroke-dashoffset: 18.01;
+		}
+		to {
+			stroke-dashoffset: 0;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.beads {
+			animation: none;
+		}
+	}
+	.nw {
+		display: inline-block;
+		white-space: nowrap;
+	}
+	.pick {
+		color: var(--gold-bright);
+		font-weight: 600;
+	}
+	.pm {
+		display: inline-flex;
+		gap: 0.4rem;
 	}
 	.row {
 		display: flex;
