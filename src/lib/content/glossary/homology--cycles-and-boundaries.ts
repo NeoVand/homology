@@ -169,7 +169,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'konigsberg',
 		term: 'Bridges of Königsberg',
-		def: 'Euler’s 1736 puzzle: a round trip crossing each of seven bridges once is impossible, because a closed walk must touch every land mass an even number of times. The first instance of the parity test for cycles.',
+		def: 'Euler’s 1736 puzzle: a round trip crossing each of seven bridges once is impossible, because a closed walk uses up the bridges at each land mass in pairs, one in and one out, and all four land masses have an odd number. The first instance of the parity test for cycles.',
 		chapter,
 		anchor: 'loops-in-a-graph'
 	}

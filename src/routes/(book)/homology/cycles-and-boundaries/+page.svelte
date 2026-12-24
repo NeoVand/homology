@@ -203,7 +203,7 @@
 	Is the parity test too generous? Could some set of edges pass the test without being made of closed loops? No. Euler claimed, and Carl Hierholzer proved
 	(in a paper published in 1873, two years after his death), that every connected set of edges in which all degrees are even can be traced as a single
 	closed walk using each edge exactly once <Cite k="hierholzer1873" />; a modern proof takes half a page <Cite k="diestel2025" loc="Thm 1.8.1" />. So a
-	cycle in our sense is always a union of one or more closed walks with no edge repeated. The parity definition loses nothing.
+	nonempty cycle in our sense is always a union of one or more closed walks with no edge repeated. The parity definition loses nothing.
 </p>
 
 <h2 id="adding-cycles">Adding cycles: the cycle space</h2>
