@@ -1,6 +1,6 @@
 <script lang="ts">
-	// An interactive matrix: hover/click cells, highlight rows and columns,
-	// optional TeX headers for rows (e.g. edges) and columns (e.g. triangles).
+	// A matrix that can answer: point at a cell, tap it, or walk to it with Tab and the arrow keys;
+	// rows and columns light up. Optional TeX headers for rows (e.g. edges) and columns (e.g. triangles).
 	import { tex as renderTeX } from '$lib/katex/render';
 
 	let {
@@ -11,7 +11,6 @@
 		highlightCols = [],
 		cellClass,
 		onhover,
-		onclick,
 		format = (v: number) => (v === 0 ? '0' : v > 0 ? String(v) : '−' + Math.abs(v)),
 		dimZeros = true,
 		caption
@@ -25,8 +24,8 @@
 		highlightCols?: number[];
 		/** extra class per cell, e.g. "pivot", "gold", "teal" */
 		cellClass?: (i: number, j: number) => string | undefined;
+		/** the cell pointed at (null when none); giving it also makes the cells reachable from the keyboard */
 		onhover?: (i: number | null, j: number | null) => void;
-		onclick?: (i: number, j: number) => void;
 		format?: (v: number) => string;
 		dimZeros?: boolean;
 		/** TeX shown to the left of the matrix, e.g. "\\partial_2 =" */
@@ -37,6 +36,24 @@
 	let hj = $state<number | null>(null);
 	const hr = $derived(new Set(highlightRows));
 	const hc = $derived(new Set(highlightCols));
+
+	// the one cell that Tab reaches; the arrows move on from there
+	let ti = $state(0);
+	let tj = $state(0);
+	const stop = $derived([Math.min(ti, M.length - 1), Math.min(tj, (M[0]?.length ?? 1) - 1)]);
+	let table = $state<HTMLTableElement>();
+
+	function point(i: number | null, j: number | null) {
+		hi = i;
+		hj = j;
+		onhover?.(i, j);
+	}
+	function walk(e: KeyboardEvent, i: number, j: number) {
+		const step = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+		if (!step) return;
+		e.preventDefault();
+		table?.tBodies[0].rows[i + step[0]]?.querySelectorAll('td')[j + step[1]]?.focus();
+	}
 </script>
 
 <div class="mv ui" style="--rows:{M.length}">
@@ -44,7 +61,12 @@
 		<div class="cap">{@html renderTeX(caption)}</div>
 	{/if}
 	<div class="scroll">
-		<table onpointerleave={() => ((hi = hj = null), onhover?.(null, null))}>
+		<table
+			bind:this={table}
+			role={onhover ? 'grid' : undefined}
+			onpointerleave={() => point(null, null)}
+			onfocusout={(e) => !table?.contains(e.relatedTarget as Node | null) && point(null, null)}
+		>
 			{#if colLabels}
 				<thead>
 					<tr>
@@ -62,6 +84,7 @@
 							<th class="rh" class:hl={hr.has(i) || hi === i}>{@html renderTeX(rowLabels[i] ?? '')}</th>
 						{/if}
 						{#each row as v, j (j)}
+							<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 							<td
 								class="{cellClass?.(i, j) ?? ''}"
 								class:zero={dimZeros && v === 0}
@@ -69,8 +92,10 @@
 								class:colhl={hc.has(j) || hj === j}
 								class:first={j === 0}
 								class:last={j === row.length - 1}
-								onpointerenter={() => ((hi = i), (hj = j), onhover?.(i, j))}
-								onclick={() => onclick?.(i, j)}>{format(v)}</td
+								tabindex={onhover ? (stop[0] === i && stop[1] === j ? 0 : -1) : undefined}
+								onpointerenter={() => point(i, j)}
+								onfocus={() => ((ti = i), (tj = j), point(i, j))}
+								onkeydown={(e) => walk(e, i, j)}>{format(v)}</td
 							>
 						{/each}
 					</tr>
@@ -146,6 +171,14 @@
 		border: 0;
 		transition: background 0.12s;
 		cursor: default;
+	}
+	.mv.mv td:focus {
+		outline: none;
+	}
+	.mv.mv td:focus-visible {
+		outline: 2px solid var(--gold);
+		outline-offset: -2px;
+		border-radius: 4px;
 	}
 	.mv.mv td.zero {
 		color: var(--ink-ghost);
