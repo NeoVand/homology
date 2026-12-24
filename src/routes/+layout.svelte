@@ -22,6 +22,27 @@
 		document.documentElement.dir = isFa() ? 'rtl' : 'ltr';
 	});
 
+	// A focus ring belongs to the keyboard. When the mouse or a finger takes over, the browser leaves the
+	// ring on a shape that already had the focus; let it go just before the press, which focuses the
+	// shape again, now quietly. (Handles that are dragged keep the browser from doing so: they get the
+	// focus back when they are let go, so that the arrow keys still move them.) Text fields keep the
+	// focus: there the caret matters.
+	function quietFocus(e: PointerEvent) {
+		const a = document.activeElement;
+		if (!(a instanceof HTMLElement || a instanceof SVGElement) || a === document.body) return;
+		if (a.matches('input:not([type="range"], [type="checkbox"], [type="radio"], [type="button"]), textarea, select, [contenteditable]')) return;
+		if (!a.matches(':focus-visible')) return;
+		a.blur();
+		if (!(e.target instanceof Node && a.contains(e.target))) return;
+		const giveBack = () => {
+			if (document.activeElement !== document.body || !a.isConnected) return;
+			const quietly: FocusOptions & { focusVisible: boolean } = { preventScroll: true, focusVisible: false };
+			a.focus(quietly);
+			if (a.matches(':focus-visible')) a.blur(); // a browser that cannot do it quietly: no ring matters more
+		};
+		addEventListener('pointerup', giveBack, { once: true });
+	}
+
 	const SITE = 'https://neovand.github.io/homology';
 	const path = $derived(editionPath(page.route.id));
 </script>
@@ -42,6 +63,8 @@
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:image" content="{SITE}/{t('og.png', 'og-fa.png')}" />
 </svelte:head>
+
+<svelte:document onpointerdowncapture={quietFocus} />
 
 <a class="skip ui" href="#main">{t('Skip to content', 'رفتن به متن')}</a>
 <SvgDefs />

@@ -539,6 +539,12 @@ code {
 	background: transparent;
 }
 
+/* The focus ring is for the keyboard. Chrome draws a thick ring of its own around a clicked SVG shape,
+   although the shape is not :focus-visible, and keeps it there until the next click: never show that one.
+   (The layout takes care of the other case, a ring left by the keyboard when the mouse takes over.) */
+:focus:not(:focus-visible) {
+	outline: none;
+}
 :focus-visible {
 	outline: 2px solid var(--gold-bright);
 	outline-offset: 2px;

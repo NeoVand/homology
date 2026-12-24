@@ -319,6 +319,10 @@
 		cursor: pointer;
 		outline: none;
 	}
+	.dot:focus-visible circle:first-child {
+		stroke: var(--gold-bright);
+		stroke-width: 1.5;
+	}
 	.read {
 		min-height: 4.1rem;
 		display: flex;

@@ -31,7 +31,6 @@
 	} = $props();
 
 	let dragging = $state(false);
-	let focused = $state(false);
 
 	function down(e: PointerEvent) {
 		if (!svg) return;
@@ -67,7 +66,6 @@
 <g
 	class="handle"
 	class:dragging
-	class:focused
 	role="slider"
 	tabindex="0"
 	aria-label={label}
@@ -80,8 +78,6 @@
 	onpointerup={up}
 	onpointercancel={up}
 	onkeydown={key}
-	onfocus={() => (focused = true)}
-	onblur={() => (focused = false)}
 >
 	<circle class="hit" cx={view.X(pos[0])} cy={view.Y(pos[1])} r={Math.max(20, r + 12)} />
 	<circle class="ring" cx={view.X(pos[0])} cy={view.Y(pos[1])} r={r + 5} />
@@ -117,10 +113,8 @@
 	}
 	.handle:hover .ring,
 	.handle.dragging .ring,
-	.handle.focused .ring {
+	.handle:focus-visible .ring {
 		opacity: 1;
-	}
-	.handle.focused .ring {
 		stroke-dasharray: 3 3;
 	}
 </style>
