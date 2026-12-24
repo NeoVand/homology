@@ -697,7 +697,22 @@ code {
 	unicode-bidi: isolate;
 }
 
-/* words inside a formula: \text{…} */
+/* words inside a formula: \text{…}. Each \text keeps the place the formula
+   gives it; without isolation neighbouring Persian words would change places. */
 html[lang='fa'] .katex .text {
 	font-family: KaTeX_Main, 'Vazirmatn Variable', serif;
+	unicode-bidi: isolate;
+}
+
+/* numbered lists: ۱، ۲، ۳; and <ol type="a">: الف، ب، پ */
+html[lang='fa'] .prose ol {
+	list-style-type: persian;
+}
+@counter-style fa-letters {
+	system: fixed;
+	symbols: 'الف' 'ب' 'پ' 'ت' 'ث' 'ج' 'چ' 'ح';
+	suffix: ') ';
+}
+html[lang='fa'] .prose ol[type='a'] {
+	list-style-type: fa-letters;
 }

@@ -11,7 +11,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const args = ['svelte-check', '--tsconfig', './tsconfig.json', '--output', 'machine', ...process.argv.slice(2)];
-spawnSync('npx', ['svelte-kit', 'sync'], { stdio: 'inherit' });
+// NO_SYNC=1 leaves .svelte-kit alone, so that a dev server running meanwhile does not reload every page
+if (!process.env.NO_SYNC) spawnSync('npx', ['svelte-kit', 'sync'], { stdio: 'inherit' });
 const r = spawnSync('npx', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const lines = (r.stdout || '').split('\n');
 

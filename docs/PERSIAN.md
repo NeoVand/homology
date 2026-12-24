@@ -66,6 +66,9 @@ clear, warm, exact.
 - Two formulas are never set side by side with only «،» between them if a word
   can stand there: «`\(a\)` و `\(b\)`».
 - Theorem names: «قضیهٔ اویلر», «فرمول کونت», «لم مار».
+- Signs typed as plain text (∈, ⊆, →, ≤ in a title, a button or a glossary term
+  that is not TeX) are mirrored or moved by the browser in a Persian line. Set
+  them as formulas, or wrap them in U+2066 … U+2069; `isolateMath()` does it.
 
 ## 4. Terms
 
@@ -123,6 +126,14 @@ Use exactly these words, in chapters, figures and glossary alike:
 | **Sets and logic** | |
 | set, element, subset, empty set | مجموعه، عضو، زیرمجموعه، مجموعهٔ تهی |
 | union, intersection, complement | اجتماع، اشتراک، متمم |
+| difference; disjoint; disjoint union | تفاضل؛ جدا از هم؛ اجتماع مجزا |
+| power set; proper subset; universe | مجموعهٔ توانی؛ زیرمجموعهٔ سره؛ مجموعهٔ مرجع |
+| Venn diagram; arrow diagram | نمودار ون؛ نمودار پیکانی |
+| graph of a function | نمودار تابع |
+| interval; unit interval | بازه؛ بازهٔ واحد |
+| distributive law; De Morgan | قانون پخشی؛ دمورگان |
+| pigeonhole principle; diagonal argument | اصل لانهٔ کبوتری؛ استدلال قطری |
+| cardinality; same cardinality | عدد اصلی؛ هم‌توان |
 | Cartesian product; ordered pair | حاصل‌ضرب دکارتی؛ زوج مرتب |
 | function; map; domain, codomain | تابع؛ نگاشت؛ دامنه، هم‌دامنه |
 | injective, surjective, bijective | یک‌به‌یک، پوشا، دوسویی |
@@ -155,6 +166,12 @@ Use exactly these words, in chapters, figures and glossary alike:
 | covering space; lift | فضای پوششی؛ ترفیع |
 | gluing; embedding; immersion | چسباندن؛ نشاندن؛ غوطه‌وری |
 | wedge sum; cone; suspension | جمع گوه‌ای؛ مخروط؛ تعلیق |
+| to collapse a subspace (to a point) | فروکاستن (به یک نقطه) |
+| gluing diagram; edge word; corner class | نمودار چسباندن؛ واژهٔ یال‌ها؛ ردهٔ گوشه‌ها |
+| double curve; triple point; pinch point | خم دوتایی؛ نقطهٔ سه‌تایی؛ نقطهٔ نیشگون |
+| Boy’s surface; cross-cap; figure eight | رویهٔ بوی؛ کلاهک ضربدری؛ هشتِ لاتین |
+| one-sided; opposite (antipodal) points | یک‌رویه؛ نقطه‌های روبه‌رو |
+| rim; edge (of a polygon); corner | لبه؛ یال؛ گوشه |
 | sphere, ball, disk, circle, annulus, cylinder | کره، گوی، قرص، دایره، تاج دایره، استوانه |
 | torus, Klein bottle, Möbius band, projective plane | چنبره، بطری کلاین، نوار موبیوس، صفحهٔ تصویری |
 | surface; manifold; boundary (of one) | رویه؛ خمینه؛ مرز |
@@ -252,7 +269,8 @@ Book and article titles in citations stay in English, in `dir="ltr"` elements.
   `text-anchor` keeps its left-to-right meaning (`start` = left end). A label
   that mixes Persian with a formula is best split: words in `<text>`, formula in
   `<SvgTeX>`. Typed formulas inside a Persian string go through `isolateMath()`.
-- Never letterspace or slant Persian; `app.css` switches both off.
+- Never letterspace or slant Persian; `app.css` switches both off. Numbered
+  lists count ۱، ۲، ۳ by themselves, and `<ol type="a">` counts الف، ب، پ.
 - `node scripts/persian.mjs [file…]` checks spelling conventions (Arabic
   letters, missing half-spaces, Latin digits and marks in Persian prose) and
   lists formulas that stand in only one of the two editions of a page, which is

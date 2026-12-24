@@ -140,7 +140,7 @@
 
 <Example title="مجموعه‌هایی از چیزهای عجیب">
 	<p>این‌ها همگی مجموعه‌هایی کاملاً درست‌وحسابی‌اند:</p>
-	<ul class="worded">
+	<ul>
 		<li>\(\set{\text{قرمز}, \text{سبز}, \text{آبی}}\)، مجموعه‌ای با سه عضو؛</li>
 		<li>\(\set{\pi, 7, \text{پاریس}}\)، مجموعه‌ای که عضوهایش هیچ وجه مشترکی ندارند جز اینکه ما کنار هم گذاشته‌ایمشان؛</li>
 		<li>
@@ -1127,13 +1127,3 @@
 <h2 id="further-reading">برای مطالعهٔ بیشتر</h2>
 
 <FurtherReading items={reading} />
-
-<style>
-	ol {
-		list-style-type: persian;
-	}
-	/* several Persian words in one formula: each keeps its place, from left to right */
-	.worded :global(.katex .text) {
-		unicode-bidi: isolate;
-	}
-</style>
