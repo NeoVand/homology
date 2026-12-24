@@ -1,62 +1,84 @@
 <script lang="ts">
 	// The classification of closed surfaces as a gallery: the sphere, the torus,
 	// genus 2 and 3 (implicit surfaces meshed once, on demand), and the two
-	// simplest non-orientable surfaces drawn as immersions in ℝ³.
+	// simplest non-orientable surfaces drawn as immersions in ℝ³, with the curves
+	// along which they cross themselves in rose (as in chapter 2.2).
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { glowTube } from '$lib/three/materials';
-	import { boy, kleinBottle, surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import { genusShape, project, surfaceNets } from './implicit';
 	import { implicitGlass } from './implicitMaterial';
-	import { glass } from '../homotopy/glass';
+	import { num, t } from '$lib/i18n';
+	import { CurveLines, ParamSheet, layeredSheetMesh } from '../gluing/sheet';
+	import { doubleCurveOf, immersions } from '../gluing/immersions';
 
 	type Key = '0' | '1' | '2' | '3' | 'rp2' | 'klein';
 	let key = $state<Key>('2');
 	let api: { show(k: Key): void } | null = null;
 
-	const options: { value: Key; label: string }[] = [
-		{ value: '0', label: 'Sphere' },
-		{ value: '1', label: 'Torus' },
-		{ value: '2', label: 'Genus 2' },
-		{ value: '3', label: 'Genus 3' },
-		{ value: 'rp2', label: 'ℝP²' },
-		{ value: 'klein', label: 'Klein bottle' }
-	];
+	const options = $derived<{ value: Key; label: string }[]>([
+		{ value: '0', label: t('Sphere', 'کره') },
+		{ value: '1', label: t('Torus', 'چنبره') },
+		{ value: '2', label: t('Genus 2', 'گونهٔ ۲') },
+		{ value: '3', label: t('Genus 3', 'گونهٔ ۳') },
+		{ value: 'rp2', label: t('Projective plane', 'صفحهٔ تصویری') },
+		{ value: 'klein', label: t('Klein bottle', 'بطری کلاین') }
+	]);
 
-	const info: Record<Key, { name: string; orient: boolean; chi: number; word: string; note: string }> = {
-		'0': { name: 'S^2', orient: true, chi: 2, word: 'aa^{-1}', note: 'Genus 0: no handles. It is the “zero” of connected sum: \\(S^2 \\# M \\cong M\\).' },
-		'1': { name: 'T^2', orient: true, chi: 0, word: 'aba^{-1}b^{-1}', note: 'Genus 1: a sphere with one handle.' },
+	const info = $derived<Record<Key, { name: string; orient: boolean; chi: number; count: number; word: string; note: string }>>({
+		'0': {
+			name: 'S^2',
+			orient: true,
+			chi: 2,
+			count: 0,
+			word: 'aa^{-1}',
+			note: t(
+				'No handles. The sphere is the “zero” of connected sum: \\(S^2 \\mathbin{\\#} M \\cong M\\).',
+				'بی هیچ دسته‌ای. کره «صفرِ» جمع همبند است: \\(S^2 \\mathbin{\\#} M \\cong M\\).'
+			)
+		},
+		'1': { name: 'T^2 = \\Sigma_1', orient: true, chi: 0, count: 1, word: 'aba^{-1}b^{-1}', note: t('A sphere with one handle.', 'کره‌ای با یک دسته.') },
 		'2': {
-			name: '\\Sigma_2 = T^2 \\# T^2',
+			name: '\\Sigma_2 = T^2 \\mathbin{\\#} T^2',
 			orient: true,
 			chi: -2,
+			count: 2,
 			word: 'a_1b_1a_1^{-1}b_1^{-1}\\,a_2b_2a_2^{-1}b_2^{-1}',
-			note: 'Genus 2: two handles, the connected sum of two tori.'
+			note: t('Two handles: the connected sum of two tori.', 'دو دسته: جمع همبندِ دو چنبره.')
 		},
 		'3': {
-			name: '\\Sigma_3 = T^2 \\# T^2 \\# T^2',
+			name: '\\Sigma_3 = T^2 \\mathbin{\\#} T^2 \\mathbin{\\#} T^2',
 			orient: true,
 			chi: -4,
+			count: 3,
 			word: 'a_1b_1a_1^{-1}b_1^{-1}\\,a_2b_2a_2^{-1}b_2^{-1}\\,a_3b_3a_3^{-1}b_3^{-1}',
-			note: 'Genus 3: three handles.'
+			note: t('Three handles: the connected sum of three tori.', 'سه دسته: جمع همبندِ سه چنبره.')
 		},
 		rp2: {
 			name: '\\RP^2 = N_1',
 			orient: false,
 			chi: 1,
+			count: 1,
 			word: 'aa',
-			note: 'Drawn as Boy’s surface, an <em>immersion</em>: in \\(\\R^3\\) it has to pass through itself, but the surface itself has no crossings.'
+			note: t(
+				'Drawn as Boy’s surface. In \\(\\R^3\\) it has to pass through itself, along the rose curve; the projective plane itself has no crossings.',
+				'به شکل رویهٔ بوی کشیده شده است. در \\(\\R^3\\) ناچار است در امتداد خم صورتی از خودش بگذرد؛ خودِ صفحهٔ تصویری هیچ تقاطعی ندارد.'
+			)
 		},
 		klein: {
-			name: 'K = \\RP^2 \\# \\RP^2 = N_2',
+			name: 'K = \\RP^2 \\mathbin{\\#} \\RP^2 = N_2',
 			orient: false,
 			chi: 0,
-			word: 'abab^{-1}',
-			note: 'Drawn with a circle of self-intersection, an artefact of \\(\\R^3\\): in four dimensions the Klein bottle fits without crossing itself.'
+			count: 2,
+			word: 'abab^{-1} \\ \\to\\ aabb',
+			note: t(
+				'The rose circle, where the neck passes through the wall, is forced by \\(\\R^3\\): in four dimensions the bottle fits without crossing itself. One cut turns its usual word into two cross-caps.',
+				'دایرهٔ صورتی، جایی که گردن از دیواره می‌گذرد، از تنگیِ \\(\\R^3\\) است: در چهار بُعد بطری بی‌آن‌که از خودش بگذرد جا می‌شود. یک برش واژهٔ همیشگی‌اش را به دو کلاهک ضربدری تبدیل می‌کند.'
+			)
 		}
-	};
+	});
 
 	function setup(ctx: SceneContext) {
 		const { scene, THREE, container } = ctx;
@@ -125,29 +147,39 @@
 			};
 		}
 
+		// one-sided surfaces: glass painted from far to near, with their double curves in rose
 		function buildParam(which: 'rp2' | 'klein'): Built {
-			const f = which === 'rp2' ? boy(1.35) : kleinBottle(0.27);
-			const geo = surfaceGeometry(f, which === 'rp2' ? 160 : 140, which === 'rp2' ? 80 : 72);
-			// one-sided surfaces: no "inner side" (one colour on both faces, so no dark band where the
-			// side flips), and the Klein bottle shows its neck passing through the body
-			const gl = glass(
-				geo,
-				{ opacity: which === 'klein' ? 0.62 : 0.8, grid: which === 'rp2' ? [36, 10] : [36, 20], gridStrength: 0.32, layers: which === 'klein' ? 'all' : 'nearest' },
-				{ brightness: 1, tintMix: 0 }
-			);
+			const id = which === 'rp2' ? 'boy' : 'bottle';
+			const im = immersions[id];
+			const sheet = new ParamSheet(180, 140);
+			sheet.update(im.f);
+			const mesh = layeredSheetMesh(sheet.geometry, { opacity: 0.7, grid: im.grid, gridStrength: 0.28 });
 			const group = new THREE.Group();
-			group.add(gl);
-			if (which === 'klein') group.rotation.z = 0;
-			const mats = (gl.userData.materials ?? []) as { uniforms: Record<string, { value: number }> }[];
-			const base = mats.map((m) => m.uniforms.uBrightness.value);
-			const op = mats.map((m) => m.uniforms.uOpacity.value);
+			const inner = new THREE.Group();
+			group.add(inner);
+			inner.add(mesh.group);
+			ctx.beforeRender(() => group.parent && mesh.arrange(ctx.camera));
+			const lines = new CurveLines({ color: 'rose', radius: 0.018 });
+			inner.add(lines.group);
+			// frame it
+			const c = sheet.center;
+			const g = sheet.geometry.attributes.position.array as Float32Array;
+			let mx = 0;
+			let my = 0;
+			for (let i = 0; i < g.length; i += 3) {
+				mx = Math.max(mx, Math.hypot(g[i] - c.x, g[i + 2] - c.z));
+				my = Math.max(my, Math.abs(g[i + 1] - c.y));
+			}
+			const scale = Math.min(1.72 / my, (0.38 * visibleW) / mx);
+			inner.scale.setScalar(scale);
+			inner.position.set(-c.x * scale, -c.y * scale, -c.z * scale);
+			lines.show(doubleCurveOf(id), 1 / scale);
 			return {
 				group,
 				setFade(x) {
-					mats.forEach((m, i) => {
-						m.uniforms.uBrightness.value = base[i] * x;
-						m.uniforms.uOpacity.value = op[i] * x;
-					});
+					mesh.setUniform('uBrightness', x);
+					mesh.setUniform('uOpacity', 0.7 * x);
+					lines.group.visible = x > 0.5;
 				}
 			};
 		}
@@ -193,6 +225,7 @@
 						anim?.();
 						anim = null;
 					}
+					return true;
 				});
 			}
 		};
@@ -214,20 +247,26 @@
 		height={420}
 		camera={{ position: [0, 3.4, 6.6], fov: 40 }}
 		controls={{ autoRotate: true, autoRotateSpeed: 0.55 }}
-		label="A gallery of closed surfaces: sphere, torus, surfaces of genus two and three with a gold loop round each tube and a teal loop round each hole, the projective plane and the Klein bottle"
+		label={t(
+			'A gallery of closed surfaces: sphere, torus, surfaces of genus two and three with a gold loop round each tube and a teal loop round each hole, the projective plane and the Klein bottle',
+			'گالری رویه‌های بسته: کره، چنبره، رویه‌هایی با گونهٔ دو و سه که دور هر لوله‌شان طوقه‌ای طلایی و دور هر سوراخشان طوقه‌ای فیروزه‌ای است، صفحهٔ تصویری و بطری کلاین'
+		)}
 	/>
 	<Controls>
-		<Segmented bind:value={key} {options} label="Which closed surface" />
+		<Segmented bind:value={key} {options} label={t('Which closed surface', 'کدام رویهٔ بسته')} />
 	</Controls>
 	<div class="info ui" aria-live="polite">
 		<div class="name">{@html tex(cur.name)}</div>
 		<dl>
-			<div><dt>orientable</dt><dd class={cur.orient ? 'yes' : 'no'}>{cur.orient ? 'yes' : 'no'}</dd></div>
-			<div><dt>genus</dt><dd>{key === 'rp2' ? '1 crosscap' : key === 'klein' ? '2 crosscaps' : key}</dd></div>
-			<div><dt>Euler characteristic</dt><dd>{@html tex(`\\chi = ${cur.chi}`)}</dd></div>
-			<div><dt>gluing word</dt><dd>{@html tex(cur.word)}</dd></div>
+			<div>
+				<dt>{t('orientable', 'جهت‌پذیر')}</dt>
+				<dd class={cur.orient ? 'yes' : 'no'}>{cur.orient ? t('yes', 'بله') : t('no', 'نه')}</dd>
+			</div>
+			<div><dt>{cur.orient ? t('genus', 'گونه') : t('cross-caps', 'کلاهک ضربدری')}</dt><dd>{num(cur.count)}</dd></div>
+			<div><dt>{t('Euler characteristic', 'مشخصهٔ اویلر')}</dt><dd>{@html tex(`\\chi = ${cur.chi}`)}</dd></div>
+			<div><dt>{t('edge word', 'واژهٔ یال‌ها')}</dt><dd>{@html tex(cur.word)}</dd></div>
 		</dl>
-		<p class="note">{@html cur.note.replace(/\\\((.+?)\\\)/g, (_m: string, t: string) => tex(t))}</p>
+		<p class="note">{@html cur.note.replace(/\\\((.+?)\\\)/g, (_m: string, f: string) => tex(f))}</p>
 	</div>
 </div>
 
@@ -271,6 +310,7 @@
 	}
 	.note {
 		margin: 0;
+		min-height: 2.6rem;
 		font-size: 0.84rem;
 		color: var(--ink-dim);
 		line-height: 1.5;
