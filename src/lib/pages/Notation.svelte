@@ -117,6 +117,7 @@
 		font-size: 0.95rem;
 	}
 	th {
+		white-space: nowrap;
 		font-family: var(--font-ui);
 		font-size: 0.7rem;
 		letter-spacing: 0.12em;
