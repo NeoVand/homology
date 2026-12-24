@@ -701,8 +701,8 @@
 		Non-abelian groups will still have their say, among knots and braids (<Ref to="homology/knots" />) and above all in
 		the <em>fundamental group</em> of a shape, which records how loops can be combined (<Ref to="topology/homotopy" />).
 		For a figure-eight that group is not abelian. A theorem of Witold Hurewicz (<Ref to="homology/invariance" />) says
-		that, for a shape in which any two points can be joined by a path, the first homology group is exactly “the
-		fundamental group made abelian” <Cite k="hatcher2002" loc="Thm 2A.1" />.
+		that, for a shape in which any two points can be joined by a path, the first homology group is exactly the
+		fundamental group made abelian <Cite k="hatcher2002" loc="Thm 2A.1" />.
 	</p>
 </KeyIdea>
 
