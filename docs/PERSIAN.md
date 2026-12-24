@@ -82,6 +82,13 @@ Use exactly these words, in chapters, figures and glossary alike:
 | **Homology** | |
 | homology / cohomology | همولوژی / کوهمولوژی |
 | chain, cycle, boundary | زنجیر، دور، مرز |
+| a loop bounds (is a boundary); bounds nothing | مرزِ … است؛ مرزِ هیچ چیز نیست |
+| hole; void (2-dimensional hole); opening | حفره؛ کاواک؛ دهانه |
+| rim (of a region); loose end | لبه؛ سرِ آزاد |
+| closed walk; parity test | گشتِ بسته؛ آزمون زوجیت |
+| cycle space; fundamental cycle; cycle rank | فضای دورها؛ دور بنیادی؛ رتبهٔ دوری |
+| meridian, longitude (loops on a torus) | نصف‌النهار، طوقهٔ طولی |
+| null-homologous; mod 2 | همولوگ با صفر؛ به پیمانهٔ ۲ |
 | boundary operator (map) | عملگر مرزی |
 | chain complex, chain map, chain homotopy | همبافت زنجیری، نگاشت زنجیری، هموتوپی زنجیری |
 | cochain, cocycle, coboundary | هم‌زنجیر، هم‌دور، هم‌مرز |
@@ -112,6 +119,12 @@ Use exactly these words, in chapters, figures and glossary alike:
 | free (abelian) group; basis; rank | گروه (آبلیِ) آزاد؛ پایه؛ رتبه |
 | direct sum; formal sum; summand | جمع مستقیم؛ جمع صوری؛ جمعوند |
 | finitely generated | متناهی‌مولد |
+| first isomorphism theorem | قضیهٔ اول یک‌ریختی |
+| index; integer lattice, sublattice | شاخص؛ شبکهٔ صحیح، زیرشبکه |
+| fundamental domain; tile | ناحیهٔ بنیادی؛ کاشی |
+| invariant factors; relation matrix | عامل‌های ناوردا؛ ماتریس رابطه‌ها |
+| torsion element / subgroup; torsion-free | عضو تابدار / زیرگروه تاب؛ بی‌تاب |
+| (a sequence) splits; circle group | شکافته می‌شود؛ گروه دایره |
 | binary operation; closure | عمل دوتایی؛ بسته بودن |
 | Cayley table; Latin square | جدول کیلی؛ مربع لاتین |
 | cancellation law; socks-and-shoes rule | قانون حذف؛ قاعدهٔ جوراب و کفش |
@@ -174,6 +187,14 @@ Use exactly these words, in chapters, figures and glossary alike:
 | topological space; open, closed set | فضای توپولوژیک؛ مجموعهٔ باز، بسته |
 | neighbourhood; interior, closure | همسایگی؛ درون، بستار |
 | continuous; compact; connected | پیوسته؛ فشرده؛ همبند |
+| metric; open ball; triangle inequality | متریک؛ گوی باز؛ نامساوی مثلثی |
+| limit point; clopen; bounded | نقطهٔ حدی؛ بازبسته؛ کران‌دار |
+| discrete / indiscrete topology | توپولوژی گسسته / ناگسسته |
+| subspace / product topology | توپولوژی زیرفضایی / حاصل‌ضربی |
+| open cover; patch; cut point | پوشش باز؛ وصله؛ نقطهٔ برش |
+| connected / path component | مؤلفهٔ همبندی / مؤلفهٔ مسیری |
+| solid torus; ambient isotopy | چنبرهٔ توپُر؛ ایزوتوپی محیطی |
+| Heine–Borel; intermediate value theorem | هاینه–بورل؛ قضیهٔ مقدار میانی |
 | path-connected; component | همبند مسیری؛ مؤلفه |
 | homeomorphism, homeomorphic | همسان‌ریختی، همسان‌ریخت |
 | diffeomorphism | وابرسانی |
