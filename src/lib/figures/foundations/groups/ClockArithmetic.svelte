@@ -16,6 +16,7 @@
 	let a = $state(7);
 	let b = $state(8);
 	let showInv = $state(false);
+	let width = $state(700);
 
 	const p = new Tween(0, { easing: cubicInOut });
 
@@ -63,7 +64,7 @@
 	const passed = $derived(cur >= n - 0.02);
 </script>
 
-<div class="clock-fig">
+<div class="clock-fig" bind:clientWidth={width}>
 	<div class="clockbox">
 		<Svg viewBox="-150 -150 300 300" maxHeight={340} label="A clock face with n positions showing the addition a + b in ℤ/n">
 			<defs>
@@ -93,6 +94,11 @@
 					{/if}
 				{/each}
 				<line x1="0" y1={-R - 18} x2="0" y2={R + 18} stroke="#f28db6" stroke-opacity="0.25" stroke-width="1" />
+				<!-- the numbers that cancel themselves -->
+				{#each n % 2 ? [0] : [0, n / 2] as k (k)}
+					{@const [x0, y0] = at(k, R)}
+					<circle cx={x0} cy={y0} r="11.5" fill="none" stroke="#f28db6" stroke-opacity="0.8" stroke-width="1.3" stroke-dasharray="4 3" />
+				{/each}
 			{/if}
 
 			<path d={goldArc} fill="none" stroke="#f2d08f" stroke-width="5" stroke-linecap="round" filter="url(#glow)" />
@@ -115,7 +121,7 @@
 			{/each}
 
 			{#if passed && wrapped}
-				<circle cx="0" cy={-R} r="11.5" fill="none" stroke="#5fd6cf" stroke-opacity="0.6" stroke-width="1.5" />
+				<circle cx="0" cy={-R} r="14.5" fill="none" stroke="#5fd6cf" stroke-opacity="0.6" stroke-width="1.5" />
 			{/if}
 
 			<line x1="0" y1="0" x2={hand[0]} y2={hand[1]} stroke="#fbf6e8" stroke-width="2.4" stroke-linecap="round" />
@@ -178,7 +184,7 @@
 	<Stepper bind:value={b} min={0} max={n - 1} label="b">
 		{#snippet labelSnippet()}<TeX tex="b" />{/snippet}
 	</Stepper>
-	<Toggle bind:checked={showInv} label="show inverses" />
+	<Toggle bind:checked={showInv} label={width < 480 ? 'inverses' : 'show inverses'} />
 	<Button icon={PlayIcon} onclick={play} title="Replay the walk"><span class="long">Replay</span></Button>
 </Controls>
 

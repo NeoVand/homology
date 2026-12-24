@@ -296,7 +296,7 @@
 		The gold arc walks \(a\) steps, the teal arc \(b\) more; when the walk passes \(0\) it simply keeps going round. In
 		the addition table every value has its own colour. Notice the diagonal stripes, and notice that every row and every
 		column contains every colour exactly once. Switch on <em>show inverses</em>: each number is joined to the number
-		that cancels it.
+		that cancels it, and the ringed ones cancel themselves.
 	{/snippet}
 </Figure>
 
@@ -840,7 +840,7 @@
 	<GeneratorExplorer />
 	{#snippet caption()}
 		Starting at \(0\) and repeatedly adding \(k\) traces a star that closes up when it returns to <span class="nw">\(0\).</span> The dots it
-		visits form the subgroup <span class="nw">\(\langle k \rangle\).</span> Which \(k\) visit every dot? What happens when \(n\) is prime? The
+		visits form the subgroup <span class="nw">\(\langle k \rangle\).</span> (The white arrow is the first step.) Which \(k\) visit every dot? What happens when \(n\) is prime? The
 		chips list every subgroup of <span class="nw">\(\Z/n\):</span> there is exactly one for each divisor of <span class="nw">\(n\).</span>
 	{/snippet}
 </Figure>
@@ -1078,12 +1078,12 @@
 	</p>
 </KeyIdea>
 
-<Figure num="1.3.6" title="A homomorphism under the lens" hint="Change m, n and φ(1) · hover the top dots">
+<Figure num="1.3.6" title="A homomorphism under the lens" hint="Change m, n and φ(1) · hover over or tap the top dots">
 	<HomomorphismLens />
 	{#snippet caption()}
 		A homomorphism from \(\Z/m\) is completely decided by where it sends <span class="nw">\(1\),</span> since every element is
 		<span class="nw">\(1 + 1 + \dots + 1\).</span> When \(m\) and \(n\) differ, only some choices are allowed (try <span class="nw">\(m = 4\),</span> <span class="nw">\(n = 6\):</span> the
-		greyed-out choices would not respect <span class="nw">\(m \cdot 1 = 0\)).</span> The kernel glows gold and the image teal. Hover a dot to see everything that lands in the same place: always a copy of
+		greyed-out choices would not respect <span class="nw">\(m \cdot 1 = 0\)).</span> The kernel glows gold and the image teal. Hover over a top dot, or tap it, to see everything that lands in the same place: always a copy of
 		the kernel, shifted. Notice that the number of elements in the kernel times the number in the image is always
 		<span class="nw">\(m\).</span>
 	{/snippet}
@@ -1181,7 +1181,9 @@
 	How can we be sure that <em>no</em> renaming turns the rectangle’s table into that of <span class="nw">\(\Z/4\)?</span> A homomorphism sends the
 	identity to the identity, so \(e\) must become <span class="nw">\(0\),</span> and the other three names can be handed out in six ways. Trying all
 	six is one way to be sure, but there is a better one. An isomorphism preserves every property that can be stated in terms of the operation
-	— being abelian, the number of subgroups, the orders of elements <Cite k="judson2025" loc="Thm 9.1.6" />. In \(\Z/4\) the element \(1\) has order <span class="nw">\(4\).</span> In
+	— being abelian, the number of subgroups, the orders of elements <Cite k="judson2025" loc="Thm 9.1.6" />. (For orders: a walk of
+	\(k\) steps that returns to the identity is carried to a walk of \(k\) steps that returns to the identity, and the inverse
+	carries it back.) In \(\Z/4\) the element \(1\) has order <span class="nw">\(4\).</span> In
 	the rectangle group every element has order \(1\) or <span class="nw">\(2\):</span> every symmetry of a rectangle, done twice, is
 	<span class="nw">\(e\).</span> An isomorphism would have to send \(1\) to an element of order <span class="nw">\(4\),</span> and there is none. So the two groups are
 	not isomorphic, even though both have four elements.

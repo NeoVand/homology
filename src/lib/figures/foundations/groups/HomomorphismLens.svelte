@@ -28,12 +28,14 @@
 	const yTop = 54;
 	const yBot = 214;
 	const xs = (count: number, W: number) => {
-		const s = Math.min(46, (W - 96) / Math.max(1, Math.max(m, n) - 1));
+		const s = Math.min(46, (W - 108) / Math.max(1, Math.max(m, n) - 1));
 		const w = s * (count - 1);
-		return Array.from({ length: count }, (_, i) => W / 2 + 22 - w / 2 + i * s);
+		return Array.from({ length: count }, (_, i) => W / 2 + 18 - w / 2 + i * s);
 	};
 	const xd = $derived(xs(m, W));
 	const xc = $derived(xs(n, W));
+	/** the names of the two rows stand just left of the longer one */
+	const xName = $derived(Math.min(xd[0], xc[0]) - 26);
 
 	const sib = $derived(hover === null ? new Set<number>() : new Set(Array.from({ length: m }, (_, x) => x).filter((x) => phi(x) === phi(hover!))));
 	const sibTeX = $derived(
@@ -43,8 +45,8 @@
 
 <div class="lens" bind:clientWidth={cw}>
 	<Svg viewBox="0 0 {W} 268" maxHeight={330} label="Arrows from the elements of Z/m to their images in Z/n">
-		<text x="8" y={yTop + 5} class="rowlbl">ℤ/{m}</text>
-		<text x="8" y={yBot + 5} class="rowlbl">ℤ/{n}</text>
+		<text x={xName} y={yTop + 5} text-anchor="end" class="rowlbl">ℤ/{m}</text>
+		<text x={xName} y={yBot + 5} text-anchor="end" class="rowlbl">ℤ/{n}</text>
 		{#each Array.from({ length: m }, (_, x) => x) as x (x)}
 			{@const y = phi(x)}
 			{@const x0 = xd[x]}
@@ -67,11 +69,11 @@
 				role="button"
 				tabindex="0"
 				aria-label="element {x}, sent to {phi(x)}"
-				onpointerenter={() => (hover = x)}
-				onpointerleave={() => (hover = null)}
+				onpointerenter={(e) => e.pointerType === 'mouse' && (hover = x)}
+				onpointerleave={(e) => e.pointerType === 'mouse' && (hover = null)}
 				onfocus={() => (hover = x)}
 				onblur={() => (hover = null)}
-				onclick={() => (hover = hover === x ? null : x)}
+				onclick={() => (hover = x)}
 				onkeydown={() => {}}
 			>
 				<circle cx={xd[x]} cy={yTop} r="16" fill="transparent" />
@@ -93,12 +95,14 @@
 			<circle
 				cx={xc[y]}
 				cy={yBot}
-				r="7"
-				fill={isI ? (y === 0 ? 'url(#vertex-fill)' : '#5fd6cf') : 'none'}
+				r={y === 0 ? 9 : 7}
+				fill={isI ? '#5fd6cf' : 'none'}
 				stroke={isI ? 'none' : 'rgba(139,134,118,0.7)'}
 				stroke-width="1.4"
 				filter={isI ? 'url(#glow)' : undefined}
 			/>
+			<!-- 0 belongs to every image (teal) and is where the kernel lands (gold) -->
+			{#if y === 0}<circle cx={xc[0]} cy={yBot} r="5" fill="url(#vertex-fill)" />{/if}
 			<text x={xc[y]} y={yBot + 26} text-anchor="middle" class="num" class:teal={isI && y !== 0} class:gold={y === 0}>{y}</text>
 		{/each}
 	</Svg>

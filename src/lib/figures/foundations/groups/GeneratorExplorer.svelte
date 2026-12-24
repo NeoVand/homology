@@ -31,6 +31,17 @@
 		const pts = [...walk, 0].map((j) => at(j, R));
 		return 'M ' + pts.map((p) => p.map((v) => v.toFixed(2)).join(' ')).join(' L ');
 	});
+	/** the first step, 0 → k: an arrow whose tip touches the dot k */
+	const first = $derived.by(() => {
+		if (k === 0) return null;
+		const [x0, y0] = at(0);
+		const [x1, y1] = at(k);
+		const len = Math.hypot(x1 - x0, y1 - y0);
+		const [ux, uy] = [(x1 - x0) / len, (y1 - y0) / len];
+		const p = (d: number, side = 0) => `${(x0 + ux * d - uy * side).toFixed(2)} ${(y0 + uy * d + ux * side).toFixed(2)}`;
+		const tip = len - 10;
+		return { shaft: `M ${p(8)} L ${p(Math.max(8, tip - 9))}`, head: `M ${p(tip)} L ${p(tip - 12, 5.5)} L ${p(tip - 9.5)} L ${p(tip - 12, -5.5)} Z` };
+	});
 	const listTeX = $derived(
 		walk.length <= 12
 			? '\\{' + walk.join(', ') + '\\}'
@@ -53,6 +64,10 @@
 			{#key `${n}-${k}`}
 				<path d={path} fill="rgba(242,208,143,0.05)" stroke="#f2d08f" stroke-width="2" stroke-linejoin="round" class="star" pathLength="1" filter="url(#glow)" />
 			{/key}
+			{#if first}
+				<path d={first.shaft} stroke="#fff8e6" stroke-width="2.8" />
+				<path d={first.head} fill="#fff8e6" />
+			{/if}
 			{#each Array.from({ length: n }, (_, j) => j) as j (j)}
 				{@const [x, y] = at(j)}
 				{@const [tx, ty] = at(j, R + 25)}
