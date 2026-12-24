@@ -36,7 +36,7 @@ export const symbols = (): Sym[] => [
 	{ tex: '\\notin', say: t('is not in', 'عضوِ … نیست'), mean: t('Not an element.', 'عضو نیست.'), cat: 'sets', where: 'foundations/sets-and-functions' },
 	{ tex: '\\subseteq', say: t('is a subset of', 'زیرمجموعهٔ … است'), mean: t('Everything in the left is in the right.', 'هر چه در سمت چپ هست در سمت راست هم هست.'), cat: 'sets', where: 'foundations/sets-and-functions' },
 	{ tex: '\\varnothing', say: t('the empty set', 'مجموعهٔ تهی'), mean: t('The set with no elements.', 'مجموعه‌ای که هیچ عضوی ندارد.'), cat: 'sets', where: 'foundations/sets-and-functions' },
-	{ tex: '\\cup', say: t('union', 'اجتماع'), mean: t('Everything in either set.', 'هر چه در یکی از دو مجموعه هست.'), cat: 'sets', where: 'foundations/sets-and-functions' },
+	{ tex: '\\cup', say: t('union', 'اجتماع'), mean: t('Everything in either set.', 'هر چه دست‌کم در یکی از دو مجموعه هست.'), cat: 'sets', where: 'foundations/sets-and-functions' },
 	{ tex: '\\cap', say: t('intersect', 'اشتراک'), mean: t('What two sets share.', 'آنچه دو مجموعه مشترک دارند.'), cat: 'sets', where: 'foundations/sets-and-functions' },
 	{ tex: '\\setminus', say: t('minus', 'منهای'), mean: t('\\(A\\setminus B\\): \\(A\\) with \\(B\\)’s elements removed.', '\\(A\\setminus B\\) یعنی \\(A\\)، پس از برداشتنِ عضوهای \\(B\\).'), cat: 'sets', where: 'foundations/sets-and-functions' },
 	{ tex: '\\times', say: t('cross', 'ضرب در'), mean: t('Cartesian product: all ordered pairs.', 'حاصل‌ضرب دکارتی: همهٔ زوج‌های مرتب.'), cat: 'sets', where: 'foundations/sets-and-functions' },

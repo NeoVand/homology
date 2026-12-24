@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Goldbach's comet. For every even number up to a limit, count the ways to
 	// write it as p + q with p ≤ q both prime, and plot the counts. The cloud
-	// climbs steadily and never comes near zero; it splits into bands because
+	// climbs steadily and soon leaves zero far below; it splits into bands because
 	// an even number divisible by 3 (or 5) has noticeably more ways than its
 	// neighbours. Type any even number to see its own decompositions.
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -165,8 +165,8 @@
 			viewBox="0 0 {W} {H}"
 			role="img"
 			aria-label={t(
-				`Goldbach's comet: for each even number up to ${fmt(limit)}, a dot whose height is the number of ways to write it as a sum of two primes. The dots form a rising cloud in several bands, far above zero.`,
-				`دنباله‌دار گلدباخ: برای هر عدد زوج تا ${words(limit)} یک نقطه، که ارتفاعش تعداد راه‌های نوشتنِ آن عدد به‌صورت مجموع دو عدد اول است. نقطه‌ها ابری بالارونده با چند نوار می‌سازند که بسیار بالاتر از صفر است.`
+				`Goldbach's comet: for each even number up to ${fmt(limit)}, a dot whose height is the number of ways to write it as a sum of two primes. The dots form a rising cloud in several bands, which soon leaves zero far below.`,
+				`دنباله‌دار گلدباخ: برای هر عدد زوج تا ${words(limit)} یک نقطه، که ارتفاعش تعداد راه‌های نوشتنِ آن عدد به‌صورت مجموع دو عدد اول است. نقطه‌ها ابری بالارونده با چند نوار می‌سازند که خیلی زود از صفر دور می‌شود.`
 			)}
 			onpointermove={onmove}
 			onpointerdown={ondown}

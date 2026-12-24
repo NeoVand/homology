@@ -253,7 +253,7 @@
 	<GoldbachComet />
 	{#snippet caption()}
 		For each even number, a dot whose height counts the ways to write it as a sum of two primes \(p + q\) with \(p\le q\). The cloud
-		rises and never comes near zero, which is why nobody doubts Goldbach’s conjecture; but no picture, however large, is a proof.
+		rises and, once past its start, never comes near zero, which is why nobody doubts Goldbach’s conjecture; but no picture, however large, is a proof.
 		The bands are real: an even number divisible by \(3\) has noticeably more ways than its neighbours, and one divisible by \(5\)
 		somewhat more. (The figure opens on \(1742\), the year of Goldbach’s letter.)
 	{/snippet}
@@ -392,7 +392,7 @@
 	<WasonCards />
 	{#snippet caption()}
 		A version of the psychologist Peter Wason’s selection task (1966). The rule is a promise \(P\Rightarrow Q\) with \(P\) =
-		“even” and \(Q\) = “gold.” Only two cards can break it: the even card (check \(P\Rightarrow Q\)) and the violet card (check the
+		“even” and \(Q\) = “gold”. Only two cards can break it: the even card (check \(P\Rightarrow Q\)) and the violet card (check the
 		contrapositive, “not gold ⇒ not even”). Turning the gold card tests the converse, which nobody promised.
 	{/snippet}
 </Figure>
@@ -402,8 +402,8 @@
 		<strong>The contrapositive is how <Term t="invariant">invariants</Term> work.</strong> Much of this book proves theorems of the shape “if two spaces are the
 		same shape, then they have the same number of holes (of each dimension)”. Its contrapositive is the useful part: “if two spaces
 		have different numbers of holes, then they are not the same shape”. That is how we will prove, beyond doubt, that a sphere is not
-		a doughnut. But beware the converse, “same holes ⇒ same shape”, which is false: a single point and a solid disk have no holes of
-		any kind, yet a point is not a disk.
+		a doughnut. But beware the converse, “same holes ⇒ same shape”, which is false: a single point and a solid disk are both in one
+		piece and have no holes, yet a point is not a disk.
 	</p>
 </KeyIdea>
 
