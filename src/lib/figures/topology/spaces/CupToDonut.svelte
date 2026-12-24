@@ -4,21 +4,22 @@
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
+	import { t } from '$lib/i18n';
 	import { cupVertex, cupFragment } from './cupShader';
 
-	let t = $state(0);
+	let k = $state(0); // 0: the mug, 1: the doughnut
 	let showLoop = $state(true);
 
 	const stage = $derived(
-		t < 0.04
-			? 'A coffee mug. Its dent is not a hole; its handle has one.'
-			: t < 0.3
-				? 'The dent fills in — no tearing, no gluing'
-				: t < 0.86
-					? 'The cup shrinks into the handle as the handle thickens'
-					: t < 0.995
-						? 'Almost there…'
-						: 'A doughnut — with the very same hole'
+		k < 0.04
+			? t('A coffee mug. Its dent is not a hole; its handle has one.', 'یک لیوان دسته‌دار. گودیِ آن حفره نیست؛ حفره در دستهٔ آن است.')
+			: k < 0.3
+				? t('The dent fills in: no tearing, no gluing.', 'گودی پر می‌شود: نه پاره شدنی در کار است، نه چسباندنی.')
+				: k < 0.86
+					? t('The cup shrinks into the handle as the handle thickens.', 'بدنهٔ لیوان کوچک می‌شود و در دسته فرو می‌رود، و دسته کلفت می‌شود.')
+					: k < 0.995
+						? t('Almost there…', 'چیزی نمانده…')
+						: t('A doughnut, with the very same hole.', 'یک دونات، با همان حفره.')
 	);
 
 	let api: { set(t: number, loop: boolean): void } | null = null;
@@ -72,7 +73,7 @@
 				invalidate();
 			}
 		};
-		api.set(t, showLoop);
+		api.set(k, showLoop);
 		return {
 			dispose() {
 				ro.disconnect();
@@ -82,9 +83,9 @@
 	}
 
 	$effect(() => {
-		const tt = t;
+		const kk = k;
 		const loop = showLoop;
-		api?.set(tt, loop);
+		api?.set(kk, loop);
 	});
 </script>
 
@@ -94,13 +95,13 @@
 		height={430}
 		camera={{ position: [0.25, 2.2, 6.1], fov: 36 }}
 		controls={{ autoRotate: false, minPolarAngle: 0.35, maxPolarAngle: 2.6 }}
-		label="A glassy coffee mug that smoothly deforms into a doughnut; a gold ring threads the handle's hole throughout"
+		label={t('A glassy coffee mug that smoothly deforms into a doughnut; a gold ring threads the hole of the handle throughout', 'لیوانی شیشه‌ای و دسته‌دار که نرم‌نرم به دونات تبدیل می‌شود؛ حلقه‌ای طلایی در تمام مدت از حفرهٔ دسته می‌گذرد')}
 	/>
 	<div class="stage ui" aria-live="polite">{stage}</div>
 </div>
 <div class="bar ui">
-	<Timeline bind:value={t} duration={4.2} from="mug" to="doughnut" label="Deforming the mug into a doughnut" />
-	<Toggle bind:checked={showLoop} label="Show the loop through the hole" />
+	<Timeline bind:value={k} duration={4.2} from={t('mug', 'لیوان')} to={t('doughnut', 'دونات')} label={t('Deforming the mug into a doughnut', 'تبدیلِ لیوان به دونات')} />
+	<Toggle bind:checked={showLoop} label={t('Show the loop through the hole', 'نمایشِ حلقه‌ای که از حفره می‌گذرد')} />
 </div>
 
 <style>

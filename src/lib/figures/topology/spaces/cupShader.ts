@@ -109,7 +109,8 @@ export const cupFragment = /* glsl */ `
 	float lineAA(float x) {
 		float w = fwidth(x);
 		float d = abs(fract(x - 0.5) - 0.5) / max(w, 1e-4);
-		return 1.0 - smoothstep(0.0, 1.3, d);
+		// where lines crowd closer than the pixels can show, they fade instead of merging into white
+		return (1.0 - smoothstep(0.0, 1.3, d)) * (1.0 - smoothstep(0.18, 0.5, w));
 	}
 
 	vec3 shade(vec3 p, vec3 N, vec3 V) {
@@ -138,7 +139,9 @@ export const cupFragment = /* glsl */ `
 		float psi = atan(q.z, length(q.xy) - R) / 6.28318;
 		float gT = max(lineAA(phi * 24.0), lineAA(psi * 12.0));
 		float th = atan(p.z, p.x) / 6.28318;
-		float gM = max(lineAA(th * 24.0), lineAA(p.y * 5.0));
+		// on the wall: upright lines and level rings; on the flat top and bottom: spokes and rings about the axis
+		float flat_ = smoothstep(0.6, 0.9, abs(N.y));
+		float gM = max(lineAA(th * 24.0) * mix(1.0, smoothstep(0.1, 0.45, length(p.xz)), flat_), mix(lineAA(p.y * 5.0), lineAA(length(p.xz) * 5.0), flat_));
 		float g = mix(gM, gT, smoothstep(0.35, 0.75, uT));
 		col += vec3(0.75, 0.89, 1.0) * g * 0.28 * (0.55 + 0.45 * fres);
 		col += vec3(0.55, 0.78, 1.0) * pow(fres, 3.0) * 0.6;
