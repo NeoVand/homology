@@ -21,6 +21,14 @@ export const works: Work[] = [
 		kind: 'paper'
 	},
 	{
+		key: 'rokhlin1952',
+		authors: ['Vladimir A. Rokhlin'],
+		year: 1952,
+		title: 'New results in the theory of four-dimensional manifolds',
+		venue: 'Doklady Akademii Nauk SSSR 84, 221–224 (in Russian)',
+		kind: 'paper'
+	},
+	{
 		key: 'freedman1982',
 		authors: ['Michael H. Freedman'],
 		year: 1982,

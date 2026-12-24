@@ -62,7 +62,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'poincare-dual',
 		term: 'Poincaré dual (of a loop)',
-		def: 'For an oriented closed curve \\(C\\) on an oriented surface, the class \\(\\mathrm{PD}[C] \\in H^1\\) of the fence along \\(C\\) that counts \\(+1\\) each time a path crosses \\(C\\) from its left to its right, and \\(-1\\) the other way.',
+		def: 'For an oriented closed curve \\(C\\) on a closed oriented surface, the class \\(\\mathrm{PD}[C] \\in H^1\\) of the fence along \\(C\\) that counts \\(+1\\) each time a path crosses \\(C\\) from its left to its right, and \\(-1\\) the other way.',
 		chapter,
 		anchor: 'def-poincare-dual',
 		see: ['fence', 'intersection-number']
@@ -94,7 +94,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'intersection-pairing',
 		term: 'Intersection pairing',
-		def: 'The pairing between \\(H_k(M)\\) and \\(H_{n-k}(M)\\) of a closed oriented \\(n\\)-manifold that counts signed intersections of cycles. By Poincaré duality it is perfect over a field: every nonzero class is met a nonzero number of times by some class of complementary dimension.',
+		def: 'The pairing between \\(H_k(M)\\) and \\(H_{n-k}(M)\\) of a closed oriented \\(n\\)-manifold that counts signed intersections of cycles. By Poincaré duality it is perfect: over a field, every nonzero class is met a nonzero number of times by some class of complementary dimension; over \\(\\Z\\), once torsion is ignored, a class that is not a proper multiple of another is met exactly once.',
 		chapter,
 		anchor: 'intersections',
 		see: ['intersection-number', 'intersection-form']
@@ -118,7 +118,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'signature',
 		term: 'Signature',
-		def: 'The number of positive eigenvalues minus the number of negative ones of a symmetric form. The signature of the intersection form is an invariant of a closed oriented 4-manifold: \\(1\\) for \\(\\CP^2\\), \\(0\\) for \\(S^2 \\times S^2\\).',
+		def: 'The number of positive eigenvalues minus the number of negative ones of a symmetric form. The signature of the intersection form is an invariant of a closed oriented 4-manifold, and changes sign with the orientation: \\(1\\) for \\(\\CP^2\\), \\(0\\) for \\(S^2 \\times S^2\\).',
 		chapter,
 		anchor: 'intersection-form',
 		see: ['intersection-form']

@@ -21,6 +21,7 @@
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
 	import Cite from '$lib/components/prose/Cite.svelte';
 	import BettiMirror from '$lib/figures/cohomology/poincare-duality/BettiMirror.svelte';
+	import KeplerWeddings from '$lib/figures/cohomology/poincare-duality/KeplerWeddings.svelte';
 	import DualCells from '$lib/figures/cohomology/poincare-duality/DualCells.svelte';
 	import LoopFence from '$lib/figures/cohomology/poincare-duality/LoopFence.svelte';
 	import CapGrid from '$lib/figures/cohomology/poincare-duality/CapGrid.svelte';
@@ -41,7 +42,7 @@
 			title: 'Cup product and intersections',
 			author: 'Michael Hutchings (2011)',
 			url: 'https://math.berkeley.edu/~hutching/teach/215b-2011/cup.pdf',
-			note: 'A short handout proving that the cup product is Poincaré dual to intersection, with careful signs, the torus and ℂPⁿ — and the warning that the dual of a loop is not the dual-basis class.',
+			note: 'A short handout proving that the cup product is Poincaré dual to intersection, with careful signs and worked examples.',
 			kind: 'notes' as const,
 			free: true
 		},
@@ -126,9 +127,9 @@
 <Figure num="4.6.1" title="The Betti mirror" hint="Pick a space · reflect it in the mirror">
 	<BettiMirror />
 	{#snippet caption()}
-		Bars show the Betti numbers \(b_0,\dots,b_n\); dashed outlines show the same list read backwards.
-		For closed orientable manifolds the outlines fit exactly. The Klein bottle and \(\RP^2\) fit only over
-		\(\Z/2\); the last two spaces (dashed buttons) are not closed manifolds at all, and the mirror breaks.
+		Bars show the Betti numbers \(b_0,\dots,b_n\); dashed outlines show the same list read backwards, and each bracket
+		compares \(b_k\) with its partner \(b_{n-k}\). For closed orientable manifolds the outlines fit exactly. The Klein bottle and
+		\(\RP^2\) fit only over \(\Z/2\); the last two spaces (dashed buttons) are not closed manifolds at all, and the mirror breaks.
 	{/snippet}
 </Figure>
 
@@ -182,11 +183,19 @@
 
 <Definition id="def-fundamental-class" title="Fundamental class">
 	<p>
-		Let \(M\) be a closed, connected, orientable \(n\)-manifold. The <dfn>fundamental class</dfn>
+		Let \(M\) be a triangulated closed, connected, orientable \(n\)-manifold. The <dfn>fundamental class</dfn>
 		\([M]\in H_n(M;\Z)\) is the class of the sum of all its top simplices, <Term t="coherent-orientation">coherently oriented</Term>. It
 		generates \(H_n(M;\Z)\cong\Z\). Choosing the other coherent orientation replaces \([M]\) by \(-[M]\).
 	</p>
 </Definition>
+
+<p>
+	Why does it generate? There are no \((n+1)\)-simplices, so \(H_n(M;\Z)\) is just the group of \(n\)-cycles. A cycle that uses
+	one top simplex \(m\) times must use each of its neighbours \(m\) times too, with the matching orientation, or the face between them
+	would not cancel. Since \(M\) is connected, the number \(m\) spreads over the whole manifold, and the cycle is \(m\,[M]\). (A manifold
+	that comes without a triangulation has a fundamental class as well: the class that is a generator of the
+	<Ref to="homology/exact-sequences" hash="local-homology">local homology</Ref> at every single point.)
+</p>
 
 <Example title="The torus and the projective plane">
 	<p>
@@ -224,6 +233,16 @@
 	cube had corners.
 </p>
 
+<Figure num="4.6.2" title="Kepler’s weddings" hint="Rotate · let the partner grow · press a pair to colour the partners alike">
+	<KeplerWeddings />
+	{#snippet caption()}
+		A Platonic solid (ivory) and its partner (violet), one corner over the middle of each face. Let the partner grow: from
+		inside the solid it passes through it, and in the end the solid sits inside the partner in exactly the same way. Corners
+		are matched with faces, faces with corners, and every edge with the one edge that crosses it. The tetrahedron is its own
+		partner, turned over.
+	{/snippet}
+</Figure>
+
 <p>
 	Poincaré’s insight, in effect, was that Kepler’s wedding can be performed on any triangulated manifold. It is
 	the picture to keep in mind for the rest of the chapter. Take a triangulated surface and build a
@@ -247,7 +266,7 @@
 	</li>
 </ul>
 
-<Figure num="4.6.2" title="Dual cells" hint="Point at any cell · play or scrub between the two worlds">
+<Figure num="4.6.3" title="Dual cells" hint="Point at any cell · play or scrub between the two worlds">
 	<DualCells />
 	{#snippet caption()}
 		A triangulation (ivory) and its dual (violet). Point at a vertex, an edge or a triangle and its partner
@@ -273,9 +292,9 @@
 <History title="Weddings, barrels and a trial" people="kepler">
 	<p>
 		Tycho Brahe’s successor as Imperial Mathematician, Kepler is remembered for three laws of planetary motion; the third appeared in
-		the same book as the polyhedral weddings, <em>Harmonices Mundi</em>. He wrote it while his mother, Katharina, was on trial for
-		witchcraft. He enlisted the law faculty at Tübingen in her defence, and on the coach journey to Württemberg he read a treatise on music
-		by Galileo’s father, which the book cites again and again. Its second book holds the first systematic treatment of tilings of the
+		the same book as the polyhedral weddings, <em>Harmonices Mundi</em>. He wrote it while his mother, Katharina, stood accused of
+		witchcraft; she was arrested the year after it appeared, and set free in 1621. He enlisted the law faculty at Tübingen in her defence, and
+		on the coach journey to Württemberg he read a treatise on music by Galileo’s father, which the book cites again and again. Its second book holds the first systematic treatment of tilings of the
 		plane. Even his second wedding produced mathematics: at the celebrations he watched the wine barrels being measured with a rod pushed in
 		through the bung-hole, and began the study of volumes that became his <em>New Stereometry of Wine Barrels</em> (1615)
 		<Cite k="field-kepler" />.
@@ -297,6 +316,12 @@
 	(The <Term t="barycentric-subdivision">barycentric subdivision</Term> was met in <Ref to="topology/simplicial-complexes" />; on a surface, it cuts
 	each triangle into six small triangles, and the dual face of a vertex is the union of the small
 	triangles touching it — exactly the shaded region in the figure.)
+</p>
+
+<p>
+	One word of honesty about “cell”. On surfaces and 3-manifolds every dual cell really is a ball. From dimension five on
+	there are strange triangulations in which some dual cells are not balls, only cones over spaces with the homology of a sphere.
+	Homology cannot tell the difference, so everything we are about to do with dual cells goes through for them too.
 </p>
 
 <p>The most important property of the construction is that it reverses the face relation:</p>
@@ -333,7 +358,7 @@
 \[ H^k(K) \;\cong\; H_{n-k}(K^*) \;\cong\; H_{n-k}(M), \]
 <p>
 	where the last step holds because homology does not depend on how the manifold is cut into cells
-	(<Ref to="homology/exact-sequences" />).
+	(<Ref to="homology/exact-sequences" hash="cellular-homology" />).
 </p>
 
 <p>
@@ -373,19 +398,27 @@
 
 <Definition id="def-poincare-dual" title="The Poincaré dual of a loop">
 	<p>
-		Let \(C\) be an oriented closed curve on an oriented surface. Its <dfn>Poincaré dual</dfn>
+		Let \(C\) be an oriented closed curve on a closed oriented surface. Its <dfn>Poincaré dual</dfn>
 		\(\mathrm{PD}[C]\in H^1\) is the class of the fence along \(C\) that counts \(+1\) each time you cross \(C\)
 		from its left side to its right side (and \(-1\) the other way).
 	</p>
 </Definition>
 
-<Figure num="4.6.3" title="Loop and fence" hint="Drag γ to slide it · drag elsewhere to rotate · choose the curves">
+<p>
+	This is the matching of cochains with dual chains, seen up close. The fence \(\varphi\) of \(C\) has nonzero values only on edges that cross
+	\(C\), and the dual chain \(\sum_e\varphi(e)\,e^*\) replaces each of them by its dual edge, which runs along \(C\). The signs fit as well. An edge
+	\(e\) that crosses \(C\) from left to right has the value \(+1\), and its dual edge, \(e\) turned a quarter-turn counterclockwise, points forwards
+	along \(C\). An edge that crosses the other way has the value \(-1\), and minus its dual edge points forwards too. Laid end to end, the
+	dual edges are \(C\) itself.
+</p>
+
+<Figure num="4.6.4" title="Loop and fence" hint="Drag γ to slide it · drag elsewhere to rotate · choose the curves">
 	<LoopFence />
 	{#snippet caption()}
-		The same curve \(C\), seen as a loop (gold, with beads showing its direction) or as a fence (teal, with
-		chevrons pointing from its left to its right). The fence measures the violet test loop \(\gamma\) by
-		counting signed crossings. Drag \(\gamma\) across the surface: the crossings move, but the count is always
-		the intersection number \(\gamma\cdot C\), which depends only on the classes of the two curves.
+		The same curve \(C\), seen as a loop (with beads showing its direction) or as a fence (a band with chevrons
+		pointing from the left of \(C\) to its right). On this torus \(a\) runs round the tube and \(b\) round the hole. The fence measures
+		the violet test loop \(\gamma\) by counting signed crossings. Drag \(\gamma\) across the surface: the crossings move, appear and
+		vanish, but the count depends only on the classes of the two curves.
 	{/snippet}
 </Figure>
 
@@ -496,10 +529,11 @@
 	horizontal loop just above the fence \(\beta\), traversed backwards: \(D(\beta)=-a\).
 </p>
 
-<Figure num="4.6.4" title="The cap product at work" hint="Choose a class · tap vertices to add coboundaries">
+<Figure num="4.6.5" title="The cap product at work" hint="Choose a class · tap vertices to add coboundaries">
 	<CapGrid />
 	{#snippet caption()}
-		\(D(\varphi)=[T^2]\frown\varphi\) on the \(3\times3\) torus: the rose 1-chain. For the fence \(\alpha\) it is the
+		\(D(\varphi)=[T^2]\frown\varphi\) on the \(3\times3\) torus: the rose 1-chain. The numbers on the edges are the values of \(\varphi\), and a
+		thin arrow shows a triangle handing the value on its front edge to its back edge, with a minus sign for the upper triangles. For the fence \(\alpha\) the result is the
 		vertical loop beside the fence, of class \(b\); for \(\beta\) it is \(-a\). Tap vertices to change \(\varphi\) by a
 		coboundary: the rose chain changes — sometimes into something that hardly looks like a loop — but it is
 		always a cycle, and its homology class never moves.
@@ -518,8 +552,7 @@
 		It is tempting to guess that the Poincaré dual of the loop \(a\) is the class that takes the value \(1\) on
 		\(a\). It is not. The class with \(\alpha(a)=1\) is \(\alpha=\mathrm{PD}[b]\) — the fence of the <em>other</em> loop,
 		since that is the fence \(a\) crosses. The Poincaré dual of \(a\) counts crossings with \(a\), and \(a\) does not
-		cross itself (push it off itself and the copy runs parallel). Hutchings makes the same point with the same
-		example.
+		cross itself (push it off itself and the copy runs parallel).
 	</p>
 </Warning>
 
@@ -540,21 +573,24 @@
 </Definition>
 
 <p>
-	The key fact is that the intersection number depends only on the homology classes of the two curves.
-	Slide one curve across the other and crossings are created or destroyed in pairs with opposite signs — you
-	saw this in the bent fence of Figure 4.5.4, which crossed three times with signs \(+1,-1,+1\). Two
-	consequences are immediate: \(C_2\cdot C_1 = -\,C_1\cdot C_2\) (swapping the order reverses every turn), and
-	\(C\cdot C = 0\) on an orientable surface (push \(C\) off itself to a parallel copy that never meets it).
+	Swapping the order reverses every turn, so \(C_2\cdot C_1 = -\,C_1\cdot C_2\). The key fact is that the intersection number
+	depends only on the homology classes of the two curves. You can see why: slide one curve across the other, and crossings are
+	created or destroyed in pairs with opposite signs, as with the bent fence of Figure 4.5.4, which crossed three times with signs
+	\(+1,-1,+1\). And you can prove it: the crossings of a curve \(\gamma\) with \(C\), counted with signs, are what the fence of \(C\) measures on
+	\(\gamma\). A fence is a cocycle, so it gives homologous curves the same value; and since \(C_1\cdot C_2\) and \(C_2\cdot C_1\) differ only in sign,
+	we may do this to either of the two curves. One consequence is that \(C\cdot C = 0\) on an orientable surface: push \(C\) off itself to a
+	parallel copy that never meets it.
 </p>
 
 <p>
 	On the torus, write \((p,q)\) for the class \(pa+qb\) of a curve that winds \(p\) times around horizontally and
 	\(q\) times vertically. Straight curves of two classes cross in exactly \(|p_1q_2-p_2q_1|\) points, all with the
-	same sign, and in general
+	same sign. (A class such as \((2,0)\), whose two numbers have a common factor, is drawn as parallel circles, here two copies of
+	\((1,0)\).) So, for all classes,
 </p>
 \[ (p_1,q_1)\cdot(p_2,q_2) = p_1q_2 - p_2q_1 = \det\begin{pmatrix}p_1&q_1\\p_2&q_2\end{pmatrix}. \]
 
-<Figure num="4.6.5" title="The intersection game" hint="Change the classes · drag the teal curve">
+<Figure num="4.6.6" title="The intersection game" hint="Change the classes · drag the teal curve">
 	<IntersectionGame />
 	{#snippet caption()}
 		Two straight closed curves on the torus, their crossings marked \(+\) (filled) or \(-\) (hollow). Wherever you
@@ -568,11 +604,23 @@
 	\[ \ip{\mathrm{PD}[C_1]\smile\mathrm{PD}[C_2]}{[M]} = C_1\cdot C_2, \qquad\text{and}\qquad \ip{\mathrm{PD}[C]}{\gamma} = \gamma\cdot C. \]
 </Theorem>
 
+<Proof>
+	<p>
+		The second formula compares two definitions: \(\gamma\) crosses \(C\) from left to right exactly when \(C\) crosses \(\gamma\) from right to
+		left. For the first, use the identity \(\ip{\varphi\smile\psi}{c}=\ip{\psi}{c\frown\varphi}\) with \(c=[M]\), and the fact that the duality map
+		turns the fence of \(C_1\) back into the loop \(C_1\), as we saw on the torus:
+	</p>
+	\[ \begin{aligned}
+	\ip{\mathrm{PD}[C_1]\smile\mathrm{PD}[C_2]}{[M]} &= \ip{\mathrm{PD}[C_2]}{[M]\frown\mathrm{PD}[C_1]} \\
+	&= \ip{\mathrm{PD}[C_2]}{C_1} = C_1\cdot C_2.
+	\end{aligned} \]
+</Proof>
+
 <p>
 	This is the precise form of the slogan at the end of the previous chapter, with our sign conventions (other
 	books use others; the content is the same). It holds in every dimension: on a closed oriented \(n\)-manifold,
-	the Poincaré dual of a \(p\)-dimensional submanifold is a class of degree \(n-p\), and the cup product of two
-	such classes is dual to the intersection of the submanifolds. The last line of Figure 4.6.5 is the surface
+	the Poincaré dual of a closed oriented \(p\)-dimensional submanifold is a class of degree \(n-p\), and the cup product of two
+	such classes is dual, up to a sign convention, to the intersection of the submanifolds, once they are in general position. The last line of Figure 4.6.6 is the surface
 	version at work: it computes the cup product by front face × back face, without looking at a single crossing,
 	and always lands on the same number as the count.
 </p>
@@ -580,9 +628,10 @@
 <p>
 	Poincaré duality can also be phrased entirely in terms of intersections. The <dfn>intersection pairing</dfn>
 	between \(H_k(M)\) and \(H_{n-k}(M)\) counts the signed intersections of a \(k\)-cycle with an \((n-k)\)-cycle, and
-	it is <em>perfect</em> (with coefficients in a field, or over \(\Z\) once torsion is ignored): for every class that
-	is not zero (or torsion) there is a class of complementary dimension that it meets a nonzero number of times
-	<Cite k="hatcher2002" loc="Proposition 3.38, phrased with cup products" />. In other words, a hole in one dimension can always
+	it is <em>perfect</em>. With coefficients in a field this means that every nonzero class is met a nonzero number of times by some class of
+	the complementary dimension. Over \(\Z\), once torsion is ignored, it means even more: a class that is not a multiple
+	\(2x, 3x,\dots\) of another one is met <em>exactly once</em> by some class
+	<Cite k="hatcher2002" loc="Proposition 3.38 and Corollary 3.39, phrased with cup products" />. In other words, a hole in one dimension can always
 	be detected by a hole in the complementary dimension that passes through it.
 </p>
 
@@ -611,7 +660,7 @@
 <ul>
 	<li>
 		\(\CP^2\): \(H^2=\Z\), and \(Q=(1)\). The class is dual to a complex projective line inside \(\CP^2\), and two
-		such lines always meet in exactly one point — so a line meets a pushed-off copy of itself once.
+		different lines always meet in exactly one point — so a line meets a pushed-off copy of itself once.
 	</li>
 	<li>
 		\(S^2\times S^2\): \(H^2=\Z^2\), dual to the two spheres \(S^2\times\{\text{pt}\}\) and \(\{\text{pt}\}\times S^2\).
@@ -625,9 +674,9 @@
 
 <p>
 	The <dfn>signature</dfn> of a symmetric form is the number of positive eigenvalues minus the number of
-	negative ones; for \(\CP^2\) it is \(1\), for \(S^2\times S^2\) it is \(0\). The signature, the rank, and whether
-	\(Q(x,x)\) is always even are invariants that already distinguish many 4-manifolds with the same Betti numbers
-	(see the exercises).
+	negative ones; for \(\CP^2\) it is \(1\), for \(S^2\times S^2\) it is \(0\). The size of the matrix is only the Betti number
+	\(b_2\). But the signature, and the <em>parity</em> of the form (whether \(Q(x,x)\) is even for every \(x\)), already distinguish many
+	4-manifolds with the same Betti numbers (see the exercises).
 </p>
 
 <Remark title="Why 4-manifolds care">
@@ -638,9 +687,11 @@
 		every unimodular symmetric form occurs <Cite k="freedman1982" />. Simon Donaldson showed in 1983 that for
 		<em>smooth</em> such manifolds with a definite form (all eigenvalues of one sign), the form must be equivalent
 		to \(\pm\) the identity matrix <Cite k="donaldson1983" />.
-		Together they imply, for example, that the topological 4-manifold whose form is the
-		eight-dimensional “\(E_8\) form” admits no smooth structure at all. We only glimpse this world; it lies far
-		beyond this book.
+		Between these two results lies a strange world. The “\(E_8\) form” is an even, definite form of rank eight. By Freedman’s theorem it
+		is the form of a topological 4-manifold; but that manifold admits no smooth structure at all. Donaldson’s theorem forbids
+		it, and so does an older theorem of Vladimir Rokhlin: if a closed simply connected 4-manifold is smooth and its form is even, the
+		signature is divisible by \(16\) <Cite k="rokhlin1952" />, and here it is \(\pm8\). It cannot even be triangulated, as Andrew Casson showed
+		in the 1980s. We only glimpse this world; it lies far beyond this book.
 	</p>
 </Remark>
 
@@ -701,17 +752,18 @@
 	matched with the fence along it. Its absolute \(H_1\) is generated by the core circle \(C\). The fence along
 	\(C\) stays away from the rim, so it is a measurement that ignores the rim — a class in \(H^1(A,\partial A)\) —
 	and that class is the dual of \(C\). A path crossing the ring from rim to rim meets it once. In the other
-	direction, take a <em>rung</em> \(R\), a radial segment from the inner rim to the outer one. Read as a
+	direction, take a <em>rung</em> \(R\), a radial segment from the outer rim to the inner one. Read as a
 	relative cycle, it generates \(H_1(A,\partial A)\), and its dual is the fence along it: the measurement that
-	counts how many times a loop goes around the ring, a class in \(H^1(A)\).
+	counts how many times a loop goes around the ring, counterclockwise, a class in \(H^1(A)\).
 </p>
 
-<Figure num="4.6.6" title="Lefschetz duality on the annulus" hint="Switch between the two pairings">
+<Figure num="4.6.7" title="Lefschetz duality on the annulus" hint="Drag the ends of the path · switch to the other pairing · turn the rung">
 	<AnnulusDuality />
 	{#snippet caption()}
-		Each curve is matched with the fence along it. The core circle goes with its own fence, which never touches
-		the rim; the rung, read as a relative cycle, goes with the fence along the rung. Each fence is tested by the
-		other curve (dashed violet), which crosses it exactly once, at the rose point.
+		Each curve (gold) is matched with the fence along it; the chevrons show which way of crossing counts \(+1\). The core circle \(C\) goes with
+		its own fence, which never touches the rim, and tests a path between two points of the rim. The rung \(R\), read as a relative cycle, goes
+		with the fence along the rung, and tests a loop. Move things as you like: the crossings (rose) move, the signed count does not, until
+		the path changes rims or the loop goes round a different number of times.
 	{/snippet}
 </Figure>
 
@@ -737,7 +789,8 @@
 	<li>
 		<strong>Curves in the plane.</strong> A circle \(C\) drawn in \(S^2\) (the plane with a point at infinity), however
 		wiggly, has \(\tilde H_0(S^2\setminus C)\cong\tilde H^1(C)=\Z\): the complement has exactly two pieces, an inside and
-		an outside. This is the <Term t="jordan-curve-theorem">Jordan curve theorem</Term>, met in <Ref to="homology/invariance" />.
+		an outside. This is the <Term t="jordan-curve-theorem">Jordan curve theorem</Term>, stated in
+		<Ref to="homology/invariance" hash="thm-jordan" /> and proved in <Ref to="homology/exact-sequences" hash="jordan-curve" />.
 	</li>
 	<li>
 		<strong>Knots in space.</strong> A knot \(K\) is a circle embedded in \(S^3\). Then
@@ -761,14 +814,14 @@
 	of times it pierces the disk.
 </p>
 
-<Figure num="4.6.7" title="Loops around a knot" hint="Drag γ along the knot · drag elsewhere to rotate · pick a knot and a loop">
+<Figure num="4.6.8" title="Loops around a knot" hint="Drag γ along the knot · drag elsewhere to rotate · pick a knot and a loop">
 	<KnotLink />
 	{#snippet caption()}
 		The complement of any knot has \(H_1\cong\Z\), generated by a meridian \(\mu\). The class of a loop is its linking
 		number with the knot, computed here by the Gauss linking integral: \(1\) for a meridian, \(2\) for a loop going
 		twice around the strand, \(0\) for a loop that does not link. Drag the loop along the knot and its class stays
-		put. For the unknot, the glassy disk is a fence for the class “linking number”: the signed piercings agree with
-		the integral.
+		put. For the unknot, the glassy disk is a fence for the class “linking number”: the signed piercings (rose) agree with
+		the integral, even for the loop that goes through the disk and comes back.
 	{/snippet}
 </Figure>
 
@@ -816,8 +869,8 @@
 		<p>
 			Dual vertices \(=6\) (one per square), dual edges \(=12\), dual faces \(=8\) (one per vertex); each vertex of the
 			cube touches three squares, so each dual face is a triangle — the dual of the cube is the octahedron. The
-			tetrahedron (\(4,6,4\)) is its own dual: each vertex touches three triangles. The duality construction works the
-			same with squares as with triangles.
+			tetrahedron (\(4,6,4\)) is its own dual: each vertex touches three triangles. These are Kepler’s weddings of
+			Figure 4.6.2. The duality construction works the same with squares as with triangles.
 		</p>
 	{/snippet}
 </Exercise>
@@ -874,7 +927,9 @@
 			Here \(n=3\), so \(\tilde H_i(S^3\setminus K)\cong\tilde H^{2-i}(K)\). The space \(K\) has two components, so
 			\(\tilde H^0(K)=\Z\), and \(H^1(K)=\Z^2\). Hence \(\tilde H_0=\tilde H^2(K)=0\) (the complement is connected),
 			\(H_1=H^1(K)=\Z^2\) (one meridian around each circle), and \(H_2=\tilde H^0(K)=\Z\) (a sphere enclosing one circle
-			but not the other). Notice the answer is the same whether the circles are linked or not.
+			but not the other). Notice the answer is the same whether the circles are linked or not. The cup product does see the difference: the
+			measurements “linking number with the first circle” and “linking number with the second” have product zero exactly when the
+			circles have linking number zero (<Ref to="cohomology/cup-product" />).
 		</p>
 	{/snippet}
 </Exercise>
@@ -911,8 +966,8 @@
 			\(A\simeq S^1\), so \(H_1(A)=\Z\) (the core circle) and \(H^1(A)=\Z\) (the measurement counting how often you go
 			around, whose fence is a radial rung). Lefschetz duality with \(n=2\) gives \(H^1(A,\partial A)\cong H_1(A)=\Z\),
 			generated by a fence that avoids the rim — a circle parallel to the core, which every rim-to-rim path crosses once —
-			and \(H_1(A,\partial A)\cong H^1(A)=\Z\), generated by the rung read as a path from the inner rim to the outer rim. This is
-			Figure 4.6.6.
+			and \(H_1(A,\partial A)\cong H^1(A)=\Z\), generated by the rung, read as a path from one rim to the other. This is
+			Figure 4.6.7.
 		</p>
 	{/snippet}
 </Exercise>
@@ -941,7 +996,7 @@
 			\(\ip{\mathrm{PD}[C_1]\smile\mathrm{PD}[C_2]}{[M]}=C_1\cdot C_2\). On the torus, \((p_1,q_1)\cdot(p_2,q_2)=p_1q_2-p_2q_1\).
 		</li>
 		<li>
-			In dimension \(4\), the cup product on \(H^2\) is the intersection form; its rank, signature and parity are powerful
+			In dimension \(4\), the cup product on \(H^2\) is the intersection form; its signature and parity are powerful
 			invariants of 4-manifolds.
 		</li>
 		<li>
