@@ -323,7 +323,7 @@
 				{#if deg < 355}
 					{t('Back at the start after 360°, the arrow will have turned only half a turn.', 'وقتی بعد از ۳۶۰ درجه به آغاز برگردید، پیکان فقط نیم دور چرخیده است.')}
 				{:else if deg < 365}
-					{t('Back where we started, but the value is now the negative of the starting value.', 'به جای اول برگشته‌ایم، ولی مقدار حالا قرینهٔ مقدار آغازی است.')}
+					{t('Back where we started, but the value is now the negative of the starting value.', 'به جای اول برگشته‌ایم، ولی مقدار حالا قرینهٔ مقدار آغازین است.')}
 				{:else if deg < 715}
 					{t('On the second sheet. One more turn will bring the original value back.', 'روی برگ دوم هستیم. یک دور دیگر مقدار اول را برمی‌گرداند.')}
 				{:else}

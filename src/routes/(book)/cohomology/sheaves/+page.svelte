@@ -452,7 +452,7 @@
 		The <dfn>Čech cohomology</dfn> of the cover is
 		\[ \check H^p(\mathcal U; G) = \frac{\ker\big(\delta\colon \check C^p \to \check C^{p+1}\big)}{\im\big(\delta\colon
 		\check C^{p-1} \to \check C^{p}\big)}. \]
-		The little hook on \(\check H\) is the accent on the name of the Czech mathematician Eduard Čech (pronounced “check”), and
+		The little hook on \(\check H\) is the accent on the name of the Czech mathematician Eduard Čech (in English usually pronounced “check”), and
 		\(\check H\) is read “Čech \(H\)”.
 	</p>
 </Definition>
@@ -524,7 +524,7 @@
 
 <p>
 	Why not cover the circle with just <em>two</em> arcs, \(U\) (the top, a bit more than half) and \(V\) (the bottom)? Look
-	at the overlap: \(U\cap V\) is not one arc but <em>two</em>, one on the left and one on the right. Call them \(W_1\) and
+	at the overlap: \(U\cap V\) is not one arc but <em>two</em>, one on the right and one on the left. Call them \(W_1\) and
 	\(W_2\). The nerve has only two vertices and one edge, and a segment has no holes; if we trusted it, we would conclude
 	that \(\check H^1 = 0\). Wrong!
 </p>
@@ -552,7 +552,7 @@
 	<p>
 		For an arbitrary space there may be no good cover at all, and different covers can give different answers. The Čech
 		cohomology \(\check H^p(X;G)\) of the <em>space</em> is defined by passing to finer and finer covers — a limit over
-		refinements <Cite k="hatcher2002" loc="§3.3, pp. 256–257" />. On a manifold or a simplicial complex every cover can be
+		refinements <Cite k="hatcher2002" loc="§3.3, pp. 256–257" />. On a smooth manifold or a simplicial complex every cover can be
 		refined to a good one, and all good covers give the same answer, so you may always compute with any one good cover.
 	</p>
 </Remark>
@@ -616,7 +616,7 @@
 	<ul>
 		<li>
 			<strong>Continuous functions.</strong> \(C(U)\) = all continuous real-valued functions on \(U\), restricted in the
-			ordinary sense. Likewise smooth functions, or polynomial functions on open subsets of \(\R\).
+			ordinary sense. Likewise the smooth functions on open subsets of \(\R\).
 		</li>
 		<li>
 			<strong>Solutions of an equation.</strong> \(F(U)\) = the functions \(f\) on \(U\subseteq \R\) with \(f'' + f = 0\).
@@ -844,8 +844,8 @@
 <Figure num="4.7.8" title="The orientation sheaf of the Möbius band" hint="Drag to rotate · flip patches · carry the arrow">
 	<MobiusOrientation />
 	{#snippet caption()}
-		Three overlapping patches cover the band; each has its own consistent choice of normal arrow. On each overlap an arrow of
-		either patch stands side by side, and the two agree (\(+1\)) or disagree (\(-1\)). Flipping a patch changes two signs at once, so the product of the three
+		Three overlapping patches cover the band; each has its own consistent choice of normal arrow. On each overlap
+		two arrows stand side by side, one from each patch, and they agree (\(+1\)) or disagree (\(-1\)). Flipping a patch changes two signs at once, so the product of the three
 		signs never changes: \(-1\) on the Möbius band, \(+1\) on the cylinder. The gold arrow, carried once around, comes back
 		upside down.
 	{/snippet}
@@ -981,9 +981,9 @@
 
 <p>
 	Here is the recipe behind every example so far, and it shows how \(\check H^1\) arises from a <em>failure to glue</em>.
-	Suppose every point has a neighbourhood on which some equation can be solved, that any two solutions on the same open set
-	differ by a section of a sheaf of abelian groups \(A\), and that adding a section of \(A\) to a solution always gives a
-	solution again. Pick local solutions \(s_i\) on a cover; on each overlap \(s_j - s_i =
+	Suppose that the solutions of some equation form a sheaf, that every point has a neighbourhood on which there is a
+	solution, that any two solutions on the same open set differ by a section of a sheaf of abelian groups \(A\), and that
+	adding a section of \(A\) to a solution always gives a solution again. Pick local solutions \(s_i\) on a cover; on each overlap \(s_j - s_i =
 	c_{ij}\) is a section of \(A\); these differences automatically satisfy \(c_{ik} = c_{ij} + c_{jk}\), so \(c\) is a
 	cocycle; and a global solution exists exactly when \([c] = 0\) in \(\check H^1(X; A)\). (If \(c = \delta a\), the
 	corrected solutions \(s_i - a_i\) agree on every overlap and glue.) The hikers, the logarithm and the depth readings are

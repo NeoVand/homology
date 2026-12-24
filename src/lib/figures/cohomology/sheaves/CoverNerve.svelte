@@ -229,7 +229,7 @@
 		</div>
 		<div class="verdict" class:ok={agree}>
 			{#if agree}
-				{t('The nerve’s loops that bound nothing match the holes one for one: the nerve theorem at work.', 'حلقه‌هایی از عصب که مرز چیزی نیستند، یک به یک با حفره‌ها جور درمی‌آیند: قضیهٔ عصب در عمل.')}
+				{t('The nerve’s loops that bound nothing match the holes one for one: the nerve theorem at work.', 'طوقه‌هایی از عصب که مرز هیچ چیز نیستند، یک‌به‌یک با حفره‌ها جور درمی‌آیند: قضیهٔ عصب در عمل.')}
 			{:else}
 				{t('Two disks are exactly tangent here; nudge one and the counts agree again.', 'اینجا دو قرص درست بر هم مماس‌اند؛ یکی را کمی جابه‌جا کنید تا دو عدد باز برابر شوند.')}
 			{/if}
@@ -244,7 +244,7 @@
 				{ value: 'field', label: t('Sensor field', 'دشت حسگرها') },
 				{ value: 'islands', label: t('Islands', 'جزیره‌ها') }
 			]}
-			label={t('Starting configuration', 'چیدمان آغازی')}
+			label={t('Starting configuration', 'چیدمان آغازین')}
 			onchange={(v) => load(v)}
 		/>
 		<Slider bind:value={radius} min={30} max={110} step={1} label={t('Sensor range', 'بُرد حسگر')} format={(v) => num(v)} />
