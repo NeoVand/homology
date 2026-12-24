@@ -939,8 +939,9 @@
 <Figure num="2.4.10" title="Connected sum" hint="Step through · drag to rotate">
 	<ConnectedSum />
 	{#snippet caption()}
-		The connected sum of two tori in four steps: cut a small disk out of each (the gold circles), join the two holes by a tube, and smooth
-		the result. A tube is only a thickened circle, so joining by a tube is the same as gluing the circles directly. The connected sum
+		The connected sum of two tori in four steps: cut a small disk out of each (the gold circles; the tori turn a little to show
+		them), join the two holes by a tube, and smooth the result. A tube is only a thickened circle, so joining by a tube is the same as
+		gluing the circles directly: in the last step a single gold circle shows where the two pieces meet. The connected sum
 		\(T^2 \mathbin{\#} T^2\) is the surface of genus two.
 	{/snippet}
 </Figure>
@@ -1061,7 +1062,8 @@
 	{#snippet caption()}
 		The classification as a gallery. The orientable surfaces are spheres with \(g\) handles; each handle carries a gold loop around its
 		tube and a teal loop around its hole. The non-orientable surfaces cannot be built in \(\R^3\) without crossing themselves, so they
-		are drawn as immersions: the projective plane as Boy’s surface and the Klein bottle as the classic bottle.
+		are drawn as immersions, with the curves where they cross themselves in rose: the projective plane as Boy’s surface and the Klein
+		bottle as the classic bottle.
 	{/snippet}
 </Figure>
 
