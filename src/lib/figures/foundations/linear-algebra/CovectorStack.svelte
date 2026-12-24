@@ -23,10 +23,11 @@
 
 	// the measurement φ(x, y) = a·x + b·y, controlled through the point h where
 	// the line φ = 1 is closest to the origin: φ = h / |h|²
+	const V0: V2 = [2, 3];
 	let h = $state<V2>([0.8, 0.4]);
 	// (in pull-back mode v starts small, so that A v stays on the canvas for every map)
 	// svelte-ignore state_referenced_locally
-	let v = $state<V2>(mode === 'pullback' ? [1.5, 1] : [2.5, 1.5]);
+	let v = $state<V2>(mode === 'pullback' ? [1.5, 1] : V0);
 
 	const phi = $derived.by<V2>(() => {
 		const L2 = h[0] * h[0] + h[1] * h[1];
@@ -104,6 +105,7 @@
 	}
 	const crossM = $derived(crossings(phi, v));
 	const crossW = $derived(crossings(phi, Av));
+	const nCross = $derived(crossM.length);
 	const crossV = $derived(crossings(pull, v));
 
 	const setH = (w: V2, view: View) => {
@@ -115,6 +117,12 @@
 	};
 	const setV = (w: V2, view: View) => {
 		v = snap2([clamp(w[0], view.xmin + 0.3, view.xmax - 0.3), clamp(w[1], view.ymin + 0.3, view.ymax - 0.3)], 0.25);
+	};
+	/** turn v, at its length (or a little less near the edge), until it points along the level lines */
+	const layV = () => {
+		const k = Math.min(len(v) || 2, 3) / len(h);
+		// a whole multiple when it fits, for the sake of short numbers
+		v = mul(k > 1 ? Math.floor(k) : k, [-h[1], h[0]]);
 	};
 	const seg = (view: View, a: V2, b: V2) => ({ x1: view.X(a[0]), y1: view.Y(a[1]), x2: view.X(b[0]), y2: view.Y(b[1]) });
 	const paren = (x: number) => (x < 0 ? `(${tfmt(x)})` : tfmt(x));
@@ -128,6 +136,13 @@
 			out.push({ x1: 0, y1: view.Y(k), x2: view.w, y2: view.Y(k), axis: k === 0 });
 		return out;
 	};
+	// the label of A v: beyond the tip, or beside the arrow when the tip is near the edge
+	const avTag = $derived.by<V2>(() => {
+		const x = viewP.X(Av[0]);
+		const y = viewP.Y(Av[1]);
+		if (y - 24 * lk > 26 && x + 34 * lk < viewP.w) return [x + 18 * lk, y - 14 * lk];
+		return [clamp(x - 46 * lk, 18 * lk, viewP.w - 18 * lk), clamp(y + 12, 44, viewP.h - 14)];
+	});
 	const gridM = grid(viewM);
 	const gridP = grid(viewP);
 </script>
@@ -155,12 +170,13 @@
 			{@render gridLines(gridM)}
 			{@render stackLines(viewM, stackM)}
 			<Arrow view={viewM} to={v} color={C.violet} width={3} />
-			{#each crossM as c, i (i)}
-				<circle cx={viewM.X(c[0])} cy={viewM.Y(c[1])} r="4.2" class="cross" />
-			{/each}
 			<circle cx={viewM.X(0)} cy={viewM.Y(0)} r="3.5" class="origin" />
 			<Handle view={viewM} svg={svgW} pos={v} color={C.violet} label="tip of the vector v" onmove={(w) => setV(w, viewM)} />
 			<Handle view={viewM} svg={svgW} pos={h} color={C.blue} r={6} label="the measurement: drag the line marked 1" onmove={(w) => setH(w, viewM)} step={0.1} />
+			<!-- above the handles, so that no crossing hides under one -->
+			{#each crossM as c, i (i)}
+				<circle cx={viewM.X(c[0])} cy={viewM.Y(c[1])} r="4.2" class="cross" />
+			{/each}
 			<SvgTeX x={viewM.X(v[0]) + 18 * lk} y={viewM.Y(v[1]) - 16 * lk} tex={'\\mathbf v'} color={C.violet} size={17 * lk} w={24 * lk} />
 		</Svg>
 	</div>
@@ -171,55 +187,64 @@
 			<span class="nw"><TeX tex={`\\varphi(\\mathbf v) = ${tfmt(phi[0])}\\cdot ${paren(v[0])} + ${tfmt(phi[1])}\\cdot ${paren(v[1])} = \\textcolor{${C.gold}}{${tfmt(valueW)}}`} /></span>
 		</div>
 		<p>
-			The arrow crosses <strong class="g">{Math.floor(Math.abs(valueW) + 1e-9)}</strong> whole line{Math.floor(Math.abs(valueW) + 1e-9) === 1 ? '' : 's'}
-			{#if Math.abs(valueW) > 1e-9}going {valueW > 0 ? 'up' : 'down'} the numbering{/if}, and the measurement reads
-			<TeX tex={tfmt(valueW)} />. Drag the small blue handle (on the line marked 1) to change the measurement: pulling it
+			{#if Math.abs(valueW) < 1e-9}
+				The arrow runs along the lines and crosses none of them: the measurement reads <TeX tex={'0'} />.
+			{:else if nCross === 0}
+				The arrow stops before it reaches the next line: the measurement reads only <TeX tex={tfmt(valueW)} />.
+			{:else}
+				The arrow crosses <strong class="g">{nCross}</strong>
+				{nCross === 1 ? 'line' : 'lines'} going {valueW > 0 ? 'up' : 'down'} the numbering, and the measurement reads
+				<TeX tex={tfmt(valueW)} />.
+			{/if}
+			Drag the small blue handle (on the line marked 1) to change the measurement: pulling it
 			<em>out</em> spreads the lines and makes the measurement <em>smaller</em>.
 		</p>
 	</div>
 	<Controls>
-		<Button variant="subtle" onclick={() => (h = [0.8, 0.4])}>Reset</Button>
+		<Button variant="subtle" onclick={() => ((h = [0.8, 0.4]), (v = V0))}>Reset</Button>
 		<Button variant="subtle" onclick={() => (h = [h[0] / 2, h[1] / 2])}>Double φ (lines twice as dense)</Button>
-		<Button variant="subtle" onclick={() => (v = [-v[1], v[0]])}>Turn v by 90°</Button>
+		<Button variant="subtle" onclick={layV}>Lay v along the lines</Button>
 	</Controls>
 {:else}
 	<div class="pb" bind:clientWidth={cw}>
 		<div class="pane">
-			<div class="ttl ui">V, with the pulled-back measurement <TeX tex={'A^{\\mathsf T}\\varphi'} /></div>
+			<div class="ttl ui"><TeX tex={'V'} />, with the pulled-back measurement <TeX tex={'A^{\\mathsf T}\\varphi'} /></div>
 			<Svg viewBox="0 0 {viewP.w} {viewP.h}" maxHeight={330} bind:svg={svgV} label="The space V, with a draggable violet vector v and the level lines of the pulled-back measurement A-transpose phi.">
 				{@render gridLines(gridP)}
 				{@render stackLines(viewP, stackV)}
 				<Arrow view={viewP} to={v} color={C.violet} width={2.8} head={11} />
+				<circle cx={viewP.X(0)} cy={viewP.Y(0)} r="3" class="origin" />
+				<Handle view={viewP} svg={svgV} pos={v} color={C.violet} label="the vector v" onmove={(w) => setV(w, viewP)} />
 				{#each crossV as c, i (i)}
 					<circle cx={viewP.X(c[0])} cy={viewP.Y(c[1])} r="3.8" class="cross" />
 				{/each}
-				<circle cx={viewP.X(0)} cy={viewP.Y(0)} r="3" class="origin" />
-				<Handle view={viewP} svg={svgV} pos={v} color={C.violet} label="the vector v" onmove={(w) => setV(w, viewP)} />
 				<SvgTeX x={viewP.X(v[0]) + 16 * lk} y={viewP.Y(v[1]) - 14 * lk} tex={'\\mathbf v'} color={C.violet} size={16 * lk} w={24 * lk} />
 			</Svg>
 		</div>
 		<div class="mid ui" aria-hidden="true">
-			<span class="fw"><span class="h">A ⟶</span><span class="v">A ↓</span></span>
-			<span class="bw"><span class="h">⟵ Aᵀ</span><span class="v">↑ Aᵀ</span></span>
+			<span class="fw"><TeX tex={'A'} /><span class="h">⟶</span><span class="v">↓</span></span>
+			<span class="bw"><span class="h">⟵</span><span class="v">↑</span><TeX tex={'A^{\\mathsf T}'} /></span>
 		</div>
 		<div class="pane">
-			<div class="ttl ui">W, with the measurement <TeX tex={'\\varphi'} /></div>
+			<div class="ttl ui"><TeX tex={'W'} />, with the measurement <TeX tex={'\\varphi'} /></div>
 			<Svg viewBox="0 0 {viewP.w} {viewP.h}" maxHeight={330} bind:svg={svgW} label="The space W, with the image A v of the vector and the level lines of the measurement phi, whose spacing and direction can be dragged.">
 				{@render gridLines(gridP)}
 				{@render stackLines(viewP, stackW)}
 				<Arrow view={viewP} to={Av} color={C.violet} width={2.8} head={11} />
+				<circle cx={viewP.X(0)} cy={viewP.Y(0)} r="3" class="origin" />
+				<Handle view={viewP} svg={svgW} pos={h} color={C.blue} r={6} step={0.1} label="the measurement phi: drag the line marked 1" onmove={(w) => setH(w, viewP)} />
 				{#each crossW as c, i (i)}
 					<circle cx={viewP.X(c[0])} cy={viewP.Y(c[1])} r="3.8" class="cross" />
 				{/each}
-				<circle cx={viewP.X(0)} cy={viewP.Y(0)} r="3" class="origin" />
-				<Handle view={viewP} svg={svgW} pos={h} color={C.blue} r={6} step={0.1} label="the measurement phi: drag the line marked 1" onmove={(w) => setH(w, viewP)} />
-				<SvgTeX x={viewP.X(Av[0]) + 18 * lk} y={viewP.Y(Av[1]) - 14 * lk} tex={'A\\mathbf v'} color={C.violet} size={15 * lk} w={36 * lk} />
+				<SvgTeX x={avTag[0]} y={avTag[1]} tex={'A\\mathbf v'} color={C.violet} size={15 * lk} w={36 * lk} />
 			</Svg>
 		</div>
 	</div>
 	<div class="read ui">
 		<div class="eqs">
-			<TeX tex={`A = ${matTeX2},\\quad \\varphi = ${rowTeX(phi)},\\quad A^{\\mathsf T}\\varphi = \\varphi A = ${rowTeX(pull)}`} />
+			<span class="nw"><TeX tex={`A = ${matTeX2},`} /></span>
+			<span class="nw"><TeX tex={`\\varphi = ${rowTeX(phi)},`} /></span>
+			<span class="nw"><TeX tex={`A^{\\mathsf T}\\varphi = \\varphi A = ${rowTeX(pull)}`} /></span>
 		</div>
 		<div class="eqs">
 			<TeX tex={`\\varphi(A\\mathbf v) = \\textcolor{${C.gold}}{${tfmt(valueW)}} = (A^{\\mathsf T}\\varphi)(\\mathbf v)`} />
@@ -255,6 +280,10 @@
 		gap: 0.6rem;
 		padding: 1rem 1.1rem 0.4rem;
 	}
+	/* the vertical arrows are for the stacked phone layout; this rule must come before the media query */
+	.mid .v {
+		display: none;
+	}
 	@media (max-width: 680px) {
 		.pb {
 			grid-template-columns: minmax(0, 1fr);
@@ -272,9 +301,6 @@
 		.mid .v {
 			display: inline;
 		}
-	}
-	.mid .v {
-		display: none;
 	}
 	/* long arrows (A v for a stretching map) must not escape their panel */
 	.pane :global(svg) {
@@ -307,6 +333,12 @@
 		gap: 0.6rem;
 		align-items: center;
 		font-size: 0.85rem;
+	}
+	.fw,
+	.bw {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35em;
 	}
 	.fw {
 		color: var(--violet);
@@ -348,6 +380,7 @@
 	}
 
 	.cross {
+		pointer-events: none;
 		fill: var(--gold-bright);
 		stroke: #0b1122;
 		stroke-width: 1.2;
