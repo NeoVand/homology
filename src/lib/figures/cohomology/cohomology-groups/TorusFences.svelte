@@ -83,7 +83,7 @@
 			g.add(mesh);
 			g.add(glowTube(new THREE.CatmullRomCurve3(top, true), { color: col, radius: 0.014, haloScale: 3, segments: 260 }));
 			// the foot of the fence, on the surface (negative offset = outwards for this torus)
-			g.add(glowTube(new SurfaceCurve(F, path, -0.008), { color: col, radius: 0.01, halo: false, segments: 260, closed: true }));
+			g.add(glowTube(new SurfaceCurve(F, path, 0.008), { color: col, radius: 0.01, halo: false, segments: 260, closed: true }));
 			return { group: g, top };
 		}
 
@@ -121,7 +121,7 @@
 				}
 				if (l !== last.loop) {
 					remove(loopObj);
-					loopObj = glowTube(new SurfaceCurve(F, loopPathOf(l), -0.02), { color: 'gold', radius: 0.03, closed: true, segments: 320 });
+					loopObj = glowTube(new SurfaceCurve(F, loopPathOf(l), 0.02), { color: 'gold', radius: 0.03, closed: true, segments: 320 });
 					scene.add(loopObj);
 				}
 				last = { kind, A: amp, loop: l };

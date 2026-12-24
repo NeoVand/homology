@@ -3,7 +3,10 @@
 import * as THREE from 'three';
 import { ParametricGeometry } from 'three/addons/geometries/ParametricGeometry.js';
 
-export type SurfaceFn = (u: number, v: number, target: THREE.Vector3) => void;
+export type SurfaceFn = ((u: number, v: number, target: THREE.Vector3) => void) & {
+	/** −1 where ∂u × ∂v points into the solid the surface surrounds (torus, cylinder), so that "lifted off" can mean outside */
+	normalSign?: 1 | -1;
+};
 
 const TAU = Math.PI * 2;
 
@@ -12,12 +15,14 @@ const TAU = Math.PI * 2;
  * v runs around the tube (meridian).
  */
 export function torus(R = 1.6, r = 0.62): SurfaceFn {
-	return (u, v, t) => {
+	const f: SurfaceFn = (u, v, t) => {
 		const th = TAU * u;
 		const ph = TAU * v;
 		const w = R + r * Math.cos(ph);
 		t.set(w * Math.cos(th), r * Math.sin(ph), w * Math.sin(th));
 	};
+	f.normalSign = -1;
+	return f;
 }
 
 /** Sphere. u = longitude, v = colatitude (0 = north pole). */
@@ -31,10 +36,12 @@ export function sphere(r = 1.5): SurfaceFn {
 
 /** Cylinder (open). u around, v along the axis. */
 export function cylinder(r = 1, h = 2): SurfaceFn {
-	return (u, v, t) => {
+	const f: SurfaceFn = (u, v, t) => {
 		const th = TAU * u;
 		t.set(r * Math.cos(th), (v - 0.5) * h, r * Math.sin(th));
 	};
+	f.normalSign = -1;
+	return f;
 }
 
 /** Flat annulus in the xz-plane. u around, v radial. */
@@ -155,7 +162,7 @@ const _a = new THREE.Vector3();
 const _b = new THREE.Vector3();
 const _c = new THREE.Vector3();
 
-/** Unit normal of a surface at (u, v) by finite differences. */
+/** Unit normal ∂u × ∂v of a surface at (u, v) by finite differences (multiply by fn.normalSign for the outward one). */
 export function surfaceNormal(fn: SurfaceFn, u: number, v: number, target = new THREE.Vector3(), eps = 1e-4) {
 	fn(u, v, _c);
 	fn(Math.min(1, u + eps), v, _a);
@@ -176,7 +183,8 @@ export function surfaceNormal(fn: SurfaceFn, u: number, v: number, target = new 
 /**
  * A curve on a surface, given by a path in (u, v) parameter space.
  * The curve is lifted slightly off the surface (along the normal) so it never
- * z-fights with the surface it lies on.
+ * z-fights with the surface it lies on; on a torus, a sphere or a cylinder a
+ * positive offset lifts it to the outside.
  */
 export class SurfaceCurve extends THREE.Curve<THREE.Vector3> {
 	constructor(
@@ -193,7 +201,7 @@ export class SurfaceCurve extends THREE.Curve<THREE.Vector3> {
 		this.fn(uu, vv, target);
 		if (this.offset) {
 			const n = surfaceNormal(this.fn, uu, vv, new THREE.Vector3());
-			target.addScaledVector(n, this.offset);
+			target.addScaledVector(n, this.offset * (this.fn.normalSign ?? 1));
 		}
 		return target;
 	}
