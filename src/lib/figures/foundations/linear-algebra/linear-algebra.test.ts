@@ -4,9 +4,12 @@ import { rankZ2, smith, rankQ, matmul, transpose } from '$lib/math/linalg';
 import {
 	analyse,
 	applyPresses,
+	HARDEST,
+	HEART,
 	lightsOutMatrix,
 	popcount,
 	pressMask,
+	puzzle,
 	QUIET_5,
 	patternFromRows
 } from './lightsout';
@@ -154,6 +157,33 @@ describe('Lights Out over 𝔽₂', () => {
 		// (1,1), (1,3), (2,2), (3,1), (3,3)
 		expect(ok).toEqual([6, 8, 12, 16, 18]);
 	});
+
+	it('Figure 1.5.1: the heart is three presses from dark, and puzzles need exactly the presses they announce', () => {
+		expect(HEART).toBe(applyPresses(5, (1 << 6) | (1 << 8) | (1 << 17)));
+		expect(popcount(analyse(5).solveMinimal(HEART)!)).toBe(3);
+		const rand = rng(23);
+		for (const [n, cap] of [[3, 6], [4, 6], [5, 10]] as [3 | 4 | 5, number][])
+			for (let k = 3; k <= cap; k++) {
+				const b = puzzle(n, k, rand);
+				expect(popcount(analyse(n).solveMinimal(b)!)).toBe(k);
+			}
+	});
+
+	it('the hardest boards need 9, 7 and 15 presses; with every light on, 5×5 is one of them', () => {
+		const pop = new Uint8Array(1 << 13).map((_, i) => popcount(i));
+		const count = (x: number) => pop[x & 8191] + pop[x >>> 13];
+		for (const n of [3, 4, 5] as const) {
+			const quiet = analyse(n).quietPatterns();
+			let worst = 0;
+			for (let x = 0; x < 2 ** (n * n); x++) {
+				let m = 25;
+				for (const q of quiet) m = Math.min(m, count(x ^ q));
+				if (m > worst) worst = m;
+			}
+			expect(worst).toBe(HARDEST[n]);
+		}
+		expect(popcount(analyse(5).solveMinimal(2 ** 25 - 1)!)).toBe(15);
+	}, 120000);
 
 	it('3×3: every board is solvable, in exactly one way', () => {
 		const a = analyse(3);

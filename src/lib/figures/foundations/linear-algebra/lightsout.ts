@@ -171,3 +171,26 @@ export const QUIET_5 = {
 	q1: patternFromRows(['01110', '10101', '11011', '10101', '01110']),
 	q2: patternFromRows(['10101', '10101', '00000', '10101', '10101'])
 };
+
+/** The most presses that any solvable n×n board can need (checked in the tests). */
+export const HARDEST: Record<3 | 4 | 5, number> = { 3: 9, 4: 7, 5: 15 };
+
+/** The opening puzzle of Figure 1.5.1: a heart, three presses away from darkness. */
+export const HEART = patternFromRows(['01010', '11011', '01110', '01110', '00100']);
+
+/** A random n×n board whose shortest solution has exactly k presses (1 ≤ k ≤ HARDEST[n]). */
+export function puzzle(n: 3 | 4 | 5, k: number, rand: () => number = Math.random): number {
+	const a = analyse(n);
+	const cells = Array.from({ length: n * n }, (_, i) => i);
+	for (;;) {
+		// k different buttons, by a partial shuffle
+		let presses = 0;
+		for (let i = 0; i < k; i++) {
+			const j = i + Math.floor(rand() * (cells.length - i));
+			[cells[i], cells[j]] = [cells[j], cells[i]];
+			presses |= 1 << cells[i];
+		}
+		const board = applyPresses(n, presses);
+		if (popcount(a.solveMinimal(board)!) === k) return board;
+	}
+}

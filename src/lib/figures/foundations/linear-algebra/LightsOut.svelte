@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Lights Out, with the linear algebra switched on.
-	//   mode "play": just the game.
+	//   mode "play": just the game; the puzzles start easy and get harder.
 	//   mode "full": solver, quiet patterns (the kernel), parity checks
 	//                (measurements from the kernel of the transpose), and an
 	//                X-ray of the matrix A.
@@ -13,19 +13,27 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
-	import { analyse, applyPresses, bits, popcount, pressMask, QUIET_5 } from './lightsout';
+	import { analyse, applyPresses, bits, popcount, pressMask, puzzle, HEART, QUIET_5 } from './lightsout';
 	import Mark from '$lib/components/ui/Mark.svelte';
 
 	let { mode = 'full', size = 5 }: { mode?: 'play' | 'full'; size?: 3 | 4 | 5 } = $props();
 
 	// svelte-ignore state_referenced_locally
 	let n = $state<3 | 4 | 5>(size);
-	let board = $state(0);
+	// the first board is fixed, so that the page as delivered already shows a puzzle:
+	// three presses from dark in "play", every light on in "full" (15 presses at best)
+	// svelte-ignore state_referenced_locally
+	let board = $state(mode === 'play' && size === 5 ? HEART : 2 ** (size * size) - 1);
+	// "play": the fewest presses for the puzzle on show, and how hard the next one is
+	let best = $state<number | null>(3);
+	let level = 3;
+	const CAP = { 3: 6, 4: 6, 5: 10 };
 	let tool = $state<'press' | 'paint'>('press');
 	let showSol = $state(false);
 	let showMatrix = $state(false);
 	let quietIdx = $state(-1);
 	let hoverCheck = $state(-1);
+	let pinnedCheck = $state(-1); // a check stays outlined after a click or a tap
 	let hoverCell = $state(-1);
 	let moves = $state(0);
 	let flash = $state(0); // bitmask of cells that just changed
@@ -44,13 +52,9 @@
 	const counts = $derived(checks.map((q) => popcount(board & q)));
 	const failing = $derived(counts.map((c, i) => (c % 2 === 1 ? i : -1)).filter((i) => i >= 0));
 	const lit = $derived(popcount(board));
-	const highlight = $derived(hoverCheck >= 0 ? checks[hoverCheck] ?? 0 : 0);
+	const highlight = $derived(hoverCheck >= 0 ? checks[hoverCheck] ?? 0 : (checks[pinnedCheck] ?? 0));
 
-	onMount(() => {
-		if (mode === 'play') randomSolvable();
-		else board = (1 << (n * n)) - 1; // every light on: solvable, in 15 presses at best (5×5)
-		return () => timers.forEach(clearTimeout);
-	});
+	onMount(() => () => timers.forEach(clearTimeout));
 
 	function stopAnim() {
 		timers.forEach(clearTimeout);
@@ -78,8 +82,27 @@
 		n = m;
 		quietIdx = -1;
 		hoverCheck = -1;
-		if (mode === 'play') randomSolvable();
-		else board = 0;
+		pinnedCheck = -1;
+		moves = 0;
+		if (mode === 'play') {
+			level = 3;
+			best = 3;
+			board = puzzle(n, 3);
+		} else board = 0;
+	}
+	function nextPuzzle() {
+		stopAnim();
+		// a solved puzzle earns a harder one
+		if (lit === 0 && moves > 0) level = Math.min(level + 1, CAP[n]);
+		best = level;
+		board = puzzle(n, level);
+		moves = 0;
+	}
+	function clear() {
+		stopAnim();
+		board = 0;
+		moves = 0;
+		best = null;
 	}
 	function randomBoard() {
 		stopAnim();
@@ -145,7 +168,7 @@
 					aria-label="row {Math.floor(i / n) + 1}, column {(i % n) + 1}: light {on ? 'on' : 'off'}"
 					onclick={() => click(i)}
 					onpointerenter={() => (hoverCell = i)}
-					onpointerleave={() => (hoverCell = -1)}
+					onpointerleave={(e) => e.pointerType === 'mouse' && (hoverCell = -1)}
 				>
 					<span class="lamp"></span>
 					{#if sol !== null && ((sol >>> i) & 1) === 1}<span class="mark" aria-hidden="true"></span>{/if}
@@ -155,17 +178,23 @@
 		</div>
 		<div class="status ui">
 			{#if mode === 'play'}
-				{#if lit === 0}
-					<span class="win">All dark — solved in {moves} press{moves === 1 ? '' : 'es'}!</span>
+				{#if lit === 0 && moves === 0}
+					<span>All dark. Ask for a new puzzle, or press lights to make your own.</span>
+				{:else if lit === 0}
+					<span class="win">All dark, in {moves} press{moves === 1 ? '' : 'es'}!</span>
+					{#if best !== null}{moves > best ? `It can be done in ${best}.` : 'That is the fewest possible.'}{/if}
 				{:else}
-					<span>{lit} light{lit === 1 ? '' : 's'} on · {moves} press{moves === 1 ? '' : 'es'} so far</span>
+					<span>
+						{lit} light{lit === 1 ? '' : 's'} on · {moves} press{moves === 1 ? '' : 'es'} so far
+						{#if best !== null}· can be done in {best}{/if}
+					</span>
 				{/if}
 			{:else if lit === 0}
 				<span class="win">All lights off.</span>
 			{:else if solvable}
 				<span class="okc">Solvable</span> · fewest presses: {popcount(A.solveMinimal(board) ?? 0)}
 			{:else}
-				<span class="bad">Not solvable</span> · fails check {failing.map((i) => i + 1).join(' and ')}
+				<span class="bad">Not solvable</span> · fails check{failing.length > 1 ? 's' : ''} {failing.map((i) => i + 1).join(', ')}
 			{/if}
 		</div>
 	</div>
@@ -180,8 +209,8 @@
 					{#if A.nullity === 0}
 						Every one of the <TeX tex={pow(N)} /> boards is solvable, in exactly one way.
 					{:else}
-						Solvable boards: <TeX tex={`${pow(A.rank)}`} /> of <TeX tex={pow(N)} /> (one in
-						<TeX tex={pow(A.nullity)} />), each in <TeX tex={pow(A.nullity)} /> = {2 ** A.nullity} ways.
+						Solvable boards: <TeX tex={pow(A.rank)} /> of <TeX tex={pow(N)} />, that is one in {2 ** A.nullity}. Each
+						solvable board has <TeX tex={`${pow(A.nullity)} = ${2 ** A.nullity}`} /> solutions.
 					{/if}
 				</div>
 			</div>
@@ -194,18 +223,17 @@
 							class="chk"
 							class:pass={counts[k] % 2 === 0}
 							class:fail={counts[k] % 2 === 1}
-							onpointerenter={() => (hoverCheck = k)}
+							aria-pressed={pinnedCheck === k}
+							onpointerenter={(e) => e.pointerType === 'mouse' && (hoverCheck = k)}
 							onpointerleave={() => (hoverCheck = -1)}
-							onfocus={() => (hoverCheck = k)}
-							onblur={() => (hoverCheck = -1)}
-							onclick={() => (hoverCheck = hoverCheck === k ? -1 : k)}
+							onclick={() => (pinnedCheck = pinnedCheck === k ? -1 : k)}
 						>
 							<span class="nm">check {k + 1}</span>
 							<span class="ct">{counts[k]} of {popcount(q)} cells lit</span>
 							<span class="verdict">{counts[k] % 2 === 0 ? 'even' : 'odd'} <Mark ok={counts[k] % 2 === 0} size={12} /></span>
 						</button>
 					{/each}
-					<div class="hint">Hover (or tap) a check to outline its cells. A board is solvable exactly when every check is even.</div>
+					<div class="hint">Point at (or tap) a check to outline its cells. A board is solvable exactly when every check is even.</div>
 				</div>
 			{/if}
 
@@ -219,7 +247,7 @@
 						<Button variant="subtle" onclick={() => pressSequence(quiet)} disabled={quietIdx < 0 || busy}>Press it</Button>
 					</div>
 					<div class="hint">
-						Pressing every gold-dotted button changes nothing at all: each light is toggled an even number of times.
+						Pressing every gold-dotted button changes nothing at all: each light is switched an even number of times.
 					</div>
 				</div>
 			{/if}
@@ -229,8 +257,8 @@
 
 {#if mode === 'full' && showMatrix}
 	<div class="xray ui">
-		<div class="h">The matrix <TeX tex={'A'} /> ({N} × {N}): column <TeX tex={'j'} /> = the lights toggled by button <TeX tex={'j'} /></div>
-		<svg viewBox="0 0 {N * 10 + 2} {N * 10 + 2}" class="mat" role="img" aria-label="The {N} by {N} Lights Out matrix; hover a cell of the board to highlight its column">
+		<div class="h">The matrix <TeX tex={'A'} /> ({N} × {N}): column <TeX tex={'j'} /> = the lights switched by button <TeX tex={'j'} /></div>
+		<svg viewBox="0 0 {N * 10 + 2} {N * 10 + 2}" class="mat" role="img" aria-label="The {N} by {N} Lights Out matrix; point at a cell of the board to highlight its column">
 			{#each cells as i (i)}
 				{#each cells as j (j)}
 					{@const one = ((pressMask(n, j) >>> i) & 1) === 1}
@@ -242,12 +270,11 @@
 						rx="1.5"
 						class:one
 						class:hcol={j === hoverCell}
-						class:hrow={((board >>> i) & 1) === 1 && j === hoverCell}
 					/>
 				{/each}
 			{/each}
 		</svg>
-		<div class="hint">Hover a cell of the board: its column lights up. <TeX tex={'A'} /> is symmetric — the picture is unchanged by flipping it across its diagonal.</div>
+		<div class="hint">Point at (or tap) a cell of the board: its column lights up. <TeX tex={'A'} /> is symmetric: flipping the picture across its diagonal changes nothing.</div>
 	</div>
 {/if}
 
@@ -263,11 +290,11 @@
 			]}
 		/>
 	{/if}
-	<Button variant="subtle" onclick={randomSolvable}>New puzzle</Button>
+	<Button variant="subtle" onclick={mode === 'play' ? nextPuzzle : randomSolvable}>New puzzle</Button>
 	{#if mode === 'full'}
 		<Button variant="subtle" onclick={randomBoard}>Any random board</Button>
 	{/if}
-	<Button variant="subtle" onclick={() => (stopAnim(), (board = 0), (moves = 0))}>Clear</Button>
+	<Button variant="subtle" onclick={clear}>Clear</Button>
 	{#if mode === 'full'}
 		<Button variant="gold" onclick={solveIt} disabled={!solvable || lit === 0 || busy}>Solve it</Button>
 		<Toggle bind:checked={showSol} label="show the presses" />
@@ -467,6 +494,7 @@
 		transition: all 0.2s var(--ease);
 	}
 	.chk:hover,
+	.chk[aria-pressed='true'],
 	.chk:focus-visible {
 		border-color: var(--rose);
 	}
