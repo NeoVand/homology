@@ -105,7 +105,7 @@ export function trousers(cell = 0.05): ImplicitMesh {
 // ── a T-shirt ──────────────────────────────────────────────────────────────
 
 /** direction in which the right sleeve runs, and where it starts */
-const SLEEVE = { x: 0.62, y: 0.78, dx: 0.8, dy: -0.6 };
+const SLEEVE = { x: 0.62, y: 0.62, dx: 0.8, dy: -0.6 };
 
 const shirtField: Field = (x, y, z) => {
 	const ax = Math.abs(x);
@@ -119,8 +119,8 @@ const shirtField: Field = (x, y, z) => {
 	const py = y - SLEEVE.y;
 	const along = px * SLEEVE.dx + py * SLEEVE.dy;
 	const across = -px * SLEEVE.dy + py * SLEEVE.dx;
-	const sleeve = Math.max((Math.hypot(across / 0.36, z / 0.33) - 1) * 0.33, -along - 0.25);
-	f = smin(f, sleeve, 0.12);
+	const sleeve = smax((Math.hypot(across / 0.34, z / 0.33) - 1) * 0.33, -along - 0.05, 0.15);
+	f = smin(f, sleeve, 0.16);
 	// the neck: a short upright tube
 	const neck = Math.max(Math.hypot(x / 0.36, z / 0.3) * 0.32 - 0.32, 0.6 - y);
 	return smin(f, neck, 0.1);

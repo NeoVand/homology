@@ -1,22 +1,24 @@
 <script lang="ts">
-	// Figure 3.1.8 — "How many holes?" Everyday objects with their rims and
-	// loops. Tap rims/loops to select them; the readout says whether the
-	// selection bounds something on the object, and how many independent
-	// non-bounding loops (b₁) there are.
-	import Svg from '$lib/components/svg/Svg.svelte';
+	// Figure 3.1.8 — "How many holes?" Everyday objects in glass, with their rims
+	// and loops. Tap rims/loops (or the buttons with their names) to select them;
+	// the readout says whether the selection bounds something on the object, and how
+	// many independent non-bounding loops (b₁) there are. What it bounds turns teal.
+	import type * as THREE_NS from 'three';
+	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { isFa, num, t } from '$lib/i18n';
+	import { MUG, mug, mugHandle, mugHoleLoop, shirt, trousers } from '$lib/three/everyday';
+	import { faceMaterial, glassMesh, glowTube, setGlowColor } from '$lib/three/materials';
+	import { cylinder, smoothLoop, surfaceGeometry, torus } from '$lib/three/surfaces';
 
 	type Obj = 'straw' | 'trousers' | 'tshirt' | 'mug' | 'ring';
 	interface Loop {
 		id: string;
 		/** English, Persian */
 		name: [string, string];
-		/** ellipse: cx, cy, rx, ry, rotation (deg) */
-		e: [number, number, number, number, number];
 		/** homology class mod 2, as a bit mask over the object's independent holes */
 		cls: number;
 	}
@@ -27,28 +29,28 @@
 
 	const loops: Record<Obj, Loop[]> = {
 		straw: [
-			{ id: 'top', name: ['top end', 'سرِ بالا'], e: [300, 46, 40, 12, 0], cls: 1 },
-			{ id: 'bottom', name: ['bottom end', 'سرِ پایین'], e: [300, 296, 40, 12, 0], cls: 1 }
+			{ id: 'top', name: ['top end', 'سرِ بالا'], cls: 1 },
+			{ id: 'bottom', name: ['bottom end', 'سرِ پایین'], cls: 1 }
 		],
 		trousers: [
-			{ id: 'waist', name: ['waist', 'کمر'], e: [300, 52, 80, 13, 0], cls: 3 },
-			{ id: 'left', name: ['left cuff', 'پاچهٔ چپ'], e: [238, 300, 33, 9, 0], cls: 1 },
-			{ id: 'right', name: ['right cuff', 'پاچهٔ راست'], e: [362, 300, 33, 9, 0], cls: 2 }
+			{ id: 'waist', name: ['waist', 'کمر'], cls: 3 },
+			{ id: 'left', name: ['left cuff', 'پاچهٔ چپ'], cls: 1 },
+			{ id: 'right', name: ['right cuff', 'پاچهٔ راست'], cls: 2 }
 		],
 		tshirt: [
-			{ id: 'neck', name: ['neck', 'یقه'], e: [300, 50, 34, 10, 0], cls: 1 },
-			{ id: 'lsleeve', name: ['left sleeve', 'آستین چپ'], e: [151, 132, 28, 8, 56], cls: 2 },
-			{ id: 'rsleeve', name: ['right sleeve', 'آستین راست'], e: [449, 132, 28, 8, -56], cls: 4 },
-			{ id: 'hem', name: ['waist hem', 'لبهٔ پایین'], e: [300, 296, 79, 12, 0], cls: 7 }
+			{ id: 'neck', name: ['neck', 'یقه'], cls: 1 },
+			{ id: 'lsleeve', name: ['left sleeve', 'آستین چپ'], cls: 2 },
+			{ id: 'rsleeve', name: ['right sleeve', 'آستین راست'], cls: 4 },
+			{ id: 'hem', name: ['waist hem', 'لبهٔ پایین'], cls: 7 }
 		],
 		mug: [
-			{ id: 'rim', name: ['rim of the cup', 'لبهٔ فنجان'], e: [278, 66, 84, 18, 0], cls: 0 },
-			{ id: 'arm', name: ['ring around the handle’s arm', 'حلقه‌ای دورِ بازوی دسته'], e: [462, 178, 10, 26, 0], cls: 0 },
-			{ id: 'hole', name: ['loop around the handle’s hole', 'طوقه‌ای دورِ سوراخِ دسته'], e: [399, 178, 22, 44, 0], cls: 1 }
+			{ id: 'rim', name: ['rim of the cup', 'لبهٔ فنجان'], cls: 0 },
+			{ id: 'arm', name: ['ring around the handle’s arm', 'حلقه‌ای دورِ بازوی دسته'], cls: 0 },
+			{ id: 'hole', name: ['loop around the handle’s hole', 'طوقه‌ای دورِ سوراخِ دسته'], cls: 1 }
 		],
 		ring: [
-			{ id: 'mer', name: ['meridian (around the tube)', 'نصف‌النهار (دورِ لوله)'], e: [425, 172, 17, 50, 0], cls: 1 },
-			{ id: 'lon', name: ['longitude (around the hole)', 'طوقهٔ طولی (دورِ حفره)'], e: [300, 176, 116, 50, 0], cls: 2 }
+			{ id: 'mer', name: ['meridian (around the tube)', 'نصف‌النهار (دورِ لوله)'], cls: 1 },
+			{ id: 'lon', name: ['longitude (around the hole)', 'طوقهٔ طولی (دورِ حفره)'], cls: 2 }
 		]
 	};
 
@@ -82,102 +84,277 @@
 	const others = $derived(current.filter((l) => !selSet.has(l.id)).map((l) => t(...l.name)));
 	/** the selected loops that are boundaries by themselves (they add nothing to the sum) */
 	const idle = $derived(rimsSurface ? 0 : current.filter((l) => selSet.has(l.id) && clsOf(l) === 0).length);
-	const shadeFabric = $derived(rimsSurface && allRims);
-	const loopColor = (l: Loop) => (selSet.has(l.id) ? (bounds ? 'var(--teal)' : 'var(--gold-bright)') : 'rgba(235,229,213,0.55)');
+	/** what the selected loops bound on the object, painted teal */
+	const teal = $derived(
+		rimsSurface ? (allRims ? ['fabric'] : []) : obj === 'mug' ? ['rim', 'arm'].filter((k) => selSet.has(k)) : solid && selSet.has('mer') ? ['mer'] : []
+	);
+
+	// ── the scene ──
+	let api: { show(o: Obj, solid: boolean): void; paint(sel: Set<string>, bounds: boolean, teal: string[]): void } | null = null;
+	$effect(() => {
+		const args = [obj, solid] as const;
+		api?.show(...args);
+	});
+	$effect(() => {
+		void obj;
+		const args = [selSet, bounds, teal] as const;
+		api?.paint(...args);
+	});
+
+	interface Thing {
+		group: THREE_NS.Group;
+		/** the loops, each with a wide invisible tube to catch the pointer */
+		loops: { id: string; tube: THREE_NS.Group; hit: THREE_NS.Mesh }[];
+		/** what each boundary turns teal: a glass part, or a disk inside the object */
+		parts: Record<string, THREE_NS.Object3D>;
+		/** the shell, clearer when it is hollow */
+		shell?: THREE_NS.ShaderMaterial;
+	}
+
+	function setup(ctx: SceneContext) {
+		const { THREE, scene, canvas, pick, invalidate, reducedMotion } = ctx;
+		const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+		const GLASS = { opacity: 0.95, gridStrength: 0.24, tint: 'teal' as const };
+		const DIM = 0xd9d2bf;
+		const things = new Map<Obj, Thing>();
+		const world = new THREE.Group();
+		scene.add(world);
+
+		const ellipse = (c: THREE_NS.Vector3, a: THREE_NS.Vector3, b: THREE_NS.Vector3, n = 72) =>
+			Array.from({ length: n }, (_, i) => {
+				const s = (i / n) * 2 * Math.PI;
+				return c.clone().addScaledVector(a, Math.cos(s)).addScaledVector(b, Math.sin(s));
+			});
+		function loop(th: Thing, id: string, points: THREE_NS.Vector3[]) {
+			const curve = smoothLoop(points);
+			const tube = glowTube(curve, { color: DIM, radius: 0.024, segments: 220, closed: true, xray: 0.22 });
+			const hit = new THREE.Mesh(new THREE.TubeGeometry(curve, 80, 0.13, 6, true), new THREE.MeshBasicMaterial({ visible: false }));
+			hit.userData.id = id;
+			th.group.add(tube, hit);
+			th.loops.push({ id, tube, hit });
+		}
+		/** a teal disk across the inside of something solid: seen through it, as in a cut-away drawing */
+		function slice(center: THREE_NS.Vector3, x: THREE_NS.Vector3, y: THREE_NS.Vector3) {
+			const g = new THREE.Group();
+			const geo = new THREE.CircleGeometry(1, 48);
+			geo.applyMatrix4(new THREE.Matrix4().makeBasis(x, y, x.clone().cross(y).normalize()).setPosition(center));
+			for (const [hidden, opacity] of [
+				[false, 0.75],
+				[true, 0.5]
+			] as const) {
+				const m = faceMaterial('teal', opacity);
+				if (hidden) m.depthFunc = THREE.GreaterDepth;
+				const d = new THREE.Mesh(geo, m);
+				d.renderOrder = 4;
+				g.add(d);
+			}
+			g.visible = false;
+			return g;
+		}
+
+		const make: Record<Obj, () => Thing> = {
+			straw() {
+				const th: Thing = { group: new THREE.Group(), loops: [], parts: {} };
+				const [r, h] = [0.32, 3];
+				const wall = glassMesh(surfaceGeometry(cylinder(r, h), 96, 8), { ...GLASS, grid: [0, 0], hue: 0.03 });
+				th.group.add(wall);
+				// candy stripes, winding up the wall
+				for (let k = 0; k < 3; k++) {
+					const pts = Array.from({ length: 90 }, (_, i) => {
+						const s = i / 89;
+						const a = 2 * Math.PI * (k / 3 + 1.5 * s);
+						return V((r + 0.004) * Math.cos(a), (s - 0.5) * (h - 0.05), (r + 0.004) * Math.sin(a));
+					});
+					const line = glowTube(smoothLoop(pts, false), { color: 'rose', radius: 0.012, segments: 160, halo: false, intensity: 0.85, xray: 0 });
+					th.group.add(line);
+				}
+				th.parts.fabric = wall;
+				loop(th, 'top', ellipse(V(0, h / 2, 0), V(r, 0, 0), V(0, 0, r)));
+				loop(th, 'bottom', ellipse(V(0, -h / 2, 0), V(r, 0, 0), V(0, 0, r)));
+				th.group.rotation.z = -0.2;
+				return th;
+			},
+			trousers() {
+				const th: Thing = { group: new THREE.Group(), loops: [], parts: {} };
+				const m = trousers();
+				const cloth = glassMesh(m.geometry(), { ...GLASS, grid: [24, 14], hue: 0.02 });
+				th.group.add(cloth);
+				th.parts.fabric = cloth;
+				loop(th, 'waist', m.rims[0][0]);
+				const mid = (l: THREE_NS.Vector3[]) => l.reduce((a, p) => a + p.x, 0);
+				const [left, right] = [...m.rims[1]].sort((a, b) => mid(a) - mid(b));
+				loop(th, 'left', left);
+				loop(th, 'right', right);
+				return th;
+			},
+			tshirt() {
+				const th: Thing = { group: new THREE.Group(), loops: [], parts: {} };
+				const m = shirt();
+				const cloth = glassMesh(m.geometry(), { ...GLASS, grid: [24, 14], hue: 0.02 });
+				th.group.add(cloth);
+				th.parts.fabric = cloth;
+				(['neck', 'lsleeve', 'rsleeve', 'hem'] as const).forEach((id, k) => loop(th, id, m.rims[k][0]));
+				th.group.position.y = 0.12;
+				return th;
+			},
+			mug() {
+				const th: Thing = { group: new THREE.Group(), loops: [], parts: {} };
+				const m = mug();
+				const inside = glassMesh(m.geometry([MUG.inside, MUG.floor]), { ...GLASS, grid: [24, 12] });
+				th.group.add(glassMesh(m.geometry([MUG.wall, MUG.flat, MUG.handle]), { ...GLASS, grid: [24, 12] }), inside);
+				th.parts.rim = inside;
+				const H = mugHandle;
+				const c = V(H.x + H.R, H.y, 0);
+				const w = H.r + 0.05;
+				th.parts.arm = slice(c, V(w, 0, 0), V(0, 0, w));
+				th.group.add(th.parts.arm);
+				loop(th, 'rim', ellipse(V(0, 1.056, 0), V(0.9, 0, 0), V(0, 0, 0.9)));
+				loop(th, 'arm', ellipse(c, V(w, 0, 0), V(0, 0, w), 40));
+				loop(th, 'hole', mugHoleLoop());
+				th.group.position.x = -0.42;
+				th.group.scale.setScalar(1.18);
+				return th;
+			},
+			ring() {
+				const th: Thing = { group: new THREE.Group(), loops: [], parts: {} };
+				const [R, r] = [1.35, 0.55];
+				const shell = glassMesh(surfaceGeometry(torus(R, r), 160, 64), { ...GLASS, opacity: 0.6, grid: [36, 14], hue: 0.1 });
+				th.group.add(shell);
+				th.shell = (shell.userData.materials as THREE_NS.ShaderMaterial[])[0];
+				const a = 0.35; // the meridian a little to the front
+				const out = V(Math.cos(a), 0, Math.sin(a));
+				const c = out.clone().multiplyScalar(R);
+				const s = r + 0.018;
+				th.parts.mer = slice(c, out.clone().multiplyScalar(r), V(0, r, 0));
+				th.group.add(th.parts.mer);
+				loop(th, 'mer', ellipse(c, out.clone().multiplyScalar(s), V(0, s, 0)));
+				loop(th, 'lon', ellipse(V(0, s, 0), V(R, 0, 0), V(0, 0, R), 120));
+				th.group.rotation.x = 0.35;
+				return th;
+			}
+		};
+		let now: Thing | null = null;
+		let hover: string | null = null;
+		let painted: { sel: Set<string>; bounds: boolean; teal: string[] } = { sel: new Set(), bounds: false, teal: [] };
+		const colour = () => {
+			if (!now) return;
+			for (const l of now.loops) {
+				const on = painted.sel.has(l.id);
+				setGlowColor(l.tube, on ? (painted.bounds ? 'teal' : 'gold') : DIM, on ? 1.1 : hover === l.id ? 1 : 0.62);
+				l.tube.children[1].visible = on || hover === l.id;
+			}
+			invalidate();
+		};
+		// glass turns teal and back in a third of a second
+		const tints = new Map<THREE_NS.ShaderMaterial, number>();
+		api = {
+			show(o, isSolid) {
+				if (!things.has(o)) {
+					const th = make[o]();
+					things.set(o, th);
+					world.add(th.group);
+				}
+				now = things.get(o)!;
+				hover = null;
+				canvas.style.cursor = '';
+				for (const th of things.values()) th.group.visible = th === now;
+				if (now.shell) now.shell.uniforms.uOpacity.value = isSolid ? 0.97 : 0.5;
+				api!.paint(painted.sel, painted.bounds, painted.teal);
+			},
+			paint(sel, isBound, parts) {
+				painted = { sel, bounds: isBound, teal: parts };
+				if (now)
+					for (const [k, part] of Object.entries(now.parts)) {
+						const glass = (part.userData.materials as THREE_NS.ShaderMaterial[] | undefined)?.[0];
+						if (glass) tints.set(glass, parts.includes(k) ? 0.72 : 0);
+						else part.visible = parts.includes(k);
+					}
+				colour();
+			}
+		};
+		api.show(obj, solid);
+		api.paint(selSet, bounds, teal);
+
+		// ── pointing at the loops ──
+		const at = (e: PointerEvent) => (now ? ((pick(e, now.loops.map((l) => l.hit))[0]?.object.userData.id as string | undefined) ?? null) : null);
+		let over = false;
+		let down: [number, number] | null = null;
+		const move = (e: PointerEvent) => {
+			if (e.pointerType !== 'mouse' || e.buttons) return;
+			over = true;
+			const id = at(e);
+			if (id === hover) return;
+			hover = id;
+			canvas.style.cursor = id ? 'pointer' : '';
+			colour();
+		};
+		const leave = () => {
+			over = false;
+			if (!hover) return;
+			hover = null;
+			canvas.style.cursor = '';
+			colour();
+		};
+		const press = (e: PointerEvent) => (down = [e.clientX, e.clientY]);
+		const release = (e: PointerEvent) => {
+			// a tap, not a drag that turns the object
+			if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+			const id = at(e);
+			if (id) toggle(id);
+		};
+		canvas.addEventListener('pointermove', move);
+		canvas.addEventListener('pointerleave', leave);
+		canvas.addEventListener('pointerdown', press);
+		canvas.addEventListener('pointerup', release);
+
+		// the object sways, showing that it is solid, and holds still under the pointer
+		let sway = 0;
+		return {
+			update(_, dt) {
+				let changed = false;
+				for (const [m, want] of tints) {
+					const u = m.uniforms.uTintMix;
+					if (Math.abs(u.value - want) < 0.004) {
+						u.value = want;
+						continue;
+					}
+					u.value += (want - u.value) * (reducedMotion ? 1 : 1 - Math.exp(-dt * 9));
+					changed = true;
+				}
+				if (reducedMotion || over) return changed;
+				sway += dt;
+				world.rotation.y = 0.38 * Math.sin(sway * 0.45);
+				return changed || undefined;
+			},
+			dispose() {
+				api = null;
+				canvas.removeEventListener('pointermove', move);
+				canvas.removeEventListener('pointerleave', leave);
+				canvas.removeEventListener('pointerdown', press);
+				canvas.removeEventListener('pointerup', release);
+			}
+		};
+	}
 </script>
 
 <div class="wrap">
-	<Svg viewBox="80 10 440 320" maxHeight={400} label={t('A drawing of the chosen everyday object with its rims or loops drawn as ellipses that can be selected.', 'طرحی از شیء انتخاب‌شده؛ لبه‌ها یا طوقه‌هایش به شکل بیضی کشیده شده‌اند و می‌توان انتخابشان کرد.')}>
-		<defs>
-			<linearGradient id="hg-fabric" x1="0" y1="0" x2="1" y2="1">
-				<stop offset="0" stop-color="#6f8fe8" stop-opacity="0.38" />
-				<stop offset="0.55" stop-color="#8a74e6" stop-opacity="0.26" />
-				<stop offset="1" stop-color="#d77fb0" stop-opacity="0.22" />
-			</linearGradient>
-			<linearGradient id="hg-bound" x1="0" y1="0" x2="1" y2="1">
-				<stop offset="0" stop-color="#5fd6cf" stop-opacity="0.55" />
-				<stop offset="1" stop-color="#3aa9c9" stop-opacity="0.35" />
-			</linearGradient>
-			<radialGradient id="hg-ceramic" cx="0.35" cy="0.3" r="0.9">
-				<stop offset="0" stop-color="#9fb4ff" stop-opacity="0.45" />
-				<stop offset="1" stop-color="#5a4fb8" stop-opacity="0.28" />
-			</radialGradient>
-		</defs>
-
-		{#key obj}
-			<g class="obj" style="--fill: url({shadeFabric ? '#hg-bound' : '#hg-fabric'})">
-				{#if obj === 'straw'}
-					<path class="body" d="M 260 46 L 260 296 A 40 12 0 0 0 340 296 L 340 46 A 40 12 0 0 1 260 46 Z" />
-					{#each [0, 1, 2, 3, 4, 5, 6] as k (k)}
-						<path class="stripe" d="M 260 {78 + k * 32} Q 300 {66 + k * 32 + 26} 340 {62 + k * 32}" />
-					{/each}
-				{:else if obj === 'trousers'}
-					<path
-						class="body"
-						d="M 220 52 L 205 300 A 33 9 0 0 0 271 300 L 300 150 L 329 300 A 33 9 0 0 0 395 300 L 380 52 A 80 13 0 0 1 220 52 Z"
-					/>
-					<path class="seam" d="M 300 66 L 300 150" />
-				{:else if obj === 'tshirt'}
-					<path
-						class="body"
-						d="M 266 50 Q 240 58 212 66 L 128 110 L 174 154 L 222 132 L 221 296 A 79 12 0 0 0 379 296 L 378 132 L 426 154 L 472 110 L 388 66 Q 360 58 334 50 A 34 10 0 0 1 266 50 Z"
-					/>
-					<path class="seam" d="M 222 132 Q 216 100 212 66 M 378 132 Q 384 100 388 66" />
-				{:else if obj === 'mug'}
-					<path class="handle" d="M 362 112 C 486 96 490 262 360 246" />
-					<path class="handle-hi" d="M 366 118 C 470 108 474 250 364 240" />
-					<path class="body ceramic" d="M 194 66 L 208 286 Q 278 312 348 286 L 362 66 A 84 18 0 0 1 194 66 Z" />
-					<ellipse class="inside" cx="278" cy="66" rx="78" ry="14" />
-					{#if selSet.has('rim')}
-						<ellipse class="bound-fill" cx="278" cy="66" rx="78" ry="14" />
-					{/if}
-					{#if selSet.has('arm')}
-						<ellipse class="bound-fill" cx="462" cy="178" rx="10" ry="26" />
-					{/if}
-				{:else}
-					<ellipse class="body" cx="300" cy="176" rx="160" ry="84" />
-					<path class="hole-fill" d="M 232 166 Q 300 214 368 166 Q 300 150 232 166 Z" />
-					<path class="seam" d="M 226 162 Q 300 216 374 162" />
-					<path class="seam" d="M 246 172 Q 300 146 354 172" />
-					{#if solid && selSet.has('mer')}
-						<ellipse class="bound-fill" cx="425" cy="172" rx="17" ry="50" />
-					{/if}
-				{/if}
-
-				<!-- rims and loops -->
-				{#each current as l (l.id)}
-					{@const [cx, cy, rx, ry, rot] = l.e}
-					<g transform="rotate({rot} {cx} {cy})">
-						{#if selSet.has(l.id)}
-							<ellipse {cx} {cy} {rx} {ry} class="halo" style="stroke:{loopColor(l)}" />
-						{/if}
-						<ellipse
-							{cx}
-							{cy}
-							{rx}
-							{ry}
-							class="loop"
-							class:on={selSet.has(l.id)}
-							style="stroke:{loopColor(l)}"
-						/>
-						<ellipse
-							{cx}
-							{cy}
-							{rx}
-							{ry}
-							class="hit"
-							role="button"
-							tabindex="0"
-							aria-label={t(...l.name)}
-							aria-pressed={selSet.has(l.id)}
-							onclick={() => toggle(l.id)}
-							onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), toggle(l.id))}
-						/>
-					</g>
-				{/each}
-			</g>
-		{/key}
-	</Svg>
+	<Scene3D
+		{setup}
+		height={360}
+		animate
+		camera={{ position: [0, 3.4, 9.4], target: [0, 0, 0], fov: 25 }}
+		label={t(
+			'The chosen everyday object in glass, with its rims or loops drawn on it. Drag to turn it; tap a loop to select it.',
+			'شیء انتخاب‌شده از شیشه، با لبه‌ها یا طوقه‌هایی که رویش کشیده شده‌اند. بکشید تا بچرخد؛ روی یک طوقه بزنید تا انتخاب شود.'
+		)}
+	/>
+	<div class="chips ui" role="group" aria-label={rimsSurface ? t('Rims', 'لبه‌ها') : t('Loops', 'طوقه‌ها')}>
+		{#each current as l (l.id)}
+			<button type="button" class="chip" class:on={selSet.has(l.id)} class:bounds={selSet.has(l.id) && bounds} aria-pressed={selSet.has(l.id)} onclick={() => toggle(l.id)}
+				><i></i>{t(...l.name)}</button
+			>
+		{/each}
+	</div>
 
 	<div class="readout ui" aria-live="polite">
 		<div class="facts">
@@ -280,81 +457,50 @@
 	.wrap {
 		padding-top: 0.6rem;
 	}
-	.obj {
-		animation: fade 0.45s var(--ease);
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.45rem;
+		padding: 0.2rem 1rem 0.9rem;
 	}
-	@keyframes fade {
-		from {
-			opacity: 0;
-			transform: translateY(6px);
-		}
-	}
-	.body {
-		fill: var(--fill);
-		stroke: rgba(235, 229, 213, 0.6);
-		stroke-width: 1.5;
-		stroke-linejoin: round;
-	}
-	.ceramic {
-		fill: url(#hg-ceramic);
-	}
-	.stripe {
-		fill: none;
-		stroke: rgba(242, 141, 182, 0.28);
-		stroke-width: 7;
-	}
-	.seam {
-		fill: none;
-		stroke: rgba(235, 229, 213, 0.38);
-		stroke-width: 1.3;
-	}
-	.handle {
-		fill: none;
-		stroke: rgba(126, 140, 230, 0.55);
-		stroke-width: 26;
-		stroke-linecap: round;
-	}
-	.handle-hi {
-		fill: none;
-		stroke: rgba(235, 229, 213, 0.35);
-		stroke-width: 1.4;
-	}
-	.inside {
-		fill: rgba(4, 6, 14, 0.7);
-		stroke: rgba(235, 229, 213, 0.45);
-		stroke-width: 1.2;
-	}
-	.hole-fill {
-		fill: rgba(4, 6, 14, 0.85);
-	}
-	.bound-fill {
-		fill: url(#hg-bound);
-		filter: drop-shadow(0 0 6px rgba(95, 214, 207, 0.6));
-	}
-	.loop {
-		fill: none;
-		stroke-width: 2.4;
-		stroke-dasharray: 6 5;
-	}
-	.loop.on {
-		stroke-width: 3.6;
-		stroke-dasharray: none;
-	}
-	.halo {
-		fill: none;
-		stroke-width: 12;
-		opacity: 0.3;
-		filter: blur(3px);
-	}
-	.hit {
-		fill: rgba(0, 0, 0, 0);
-		stroke: transparent;
-		stroke-width: 22;
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 2rem;
+		padding: 0.25rem 0.8rem;
+		border-radius: 999px;
+		border: 1px solid var(--line-faint);
+		background-color: transparent;
+		font-size: 0.78rem;
+		color: var(--ink-dim);
 		cursor: pointer;
-		outline: none;
+		transition:
+			color 0.15s var(--ease),
+			border-color 0.15s var(--ease),
+			background-color 0.15s var(--ease);
 	}
-	.hit:focus-visible {
-		stroke: rgba(244, 215, 156, 0.18);
+	/* a little ring, as on the object */
+	.chip i {
+		width: 0.72em;
+		height: 0.72em;
+		border-radius: 50%;
+		border: 1.6px solid currentcolor;
+	}
+	.chip:hover {
+		color: var(--ink-bright);
+		border-color: var(--line);
+	}
+	.chip.on {
+		color: var(--gold-bright);
+		border-color: color-mix(in srgb, var(--gold-bright) 60%, transparent);
+		background: color-mix(in srgb, var(--gold-bright) 10%, transparent);
+	}
+	.chip.bounds {
+		color: var(--teal);
+		border-color: color-mix(in srgb, var(--teal) 60%, transparent);
+		background: color-mix(in srgb, var(--teal) 10%, transparent);
 	}
 	.readout {
 		padding: 0.3rem 1.2rem 0.7rem;

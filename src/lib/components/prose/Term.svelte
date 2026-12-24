@@ -117,7 +117,12 @@
 		text-decoration-color: rgba(244, 215, 156, 0.6);
 		text-decoration-thickness: 1.5px;
 		text-underline-offset: 0.22em;
-		border-radius: 3px;
+		/* room for the tint on both sides, also where a term breaks over two lines, without moving the words */
+		padding: 0.06em 0.18em;
+		margin: 0 -0.18em;
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+		border-radius: 0.22em;
 		transition: background 0.2s var(--ease);
 	}
 	.term:hover,
