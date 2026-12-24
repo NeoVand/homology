@@ -4,6 +4,7 @@
 	import Scene3D, { type LabelHandle, type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
+	import { fovFitter } from '$lib/figures/cohomology/cup-product/bands3d';
 	import { t } from '$lib/i18n';
 	import { tex } from '$lib/katex/render';
 	import { glassMesh, glowCore, glowPoint, glowTube, orientOutward } from '$lib/three/materials';
@@ -153,8 +154,10 @@
 		// the names of the two ends stay at the right, wherever the reader looks from
 		const right = new THREE.Vector3();
 		let time = 0;
+		const fit = fovFitter(camera, 21, 1.5);
 		return {
 			update(_: number, dt: number) {
+				fit();
 				if (!reducedMotion) world.rotation.y = 0.55 * Math.sin((time += dt) * 0.4);
 				for (const k of ['x0', 'y0'] as const) tags[k].position.set(xs[k] * Math.cos(world.rotation.y), 0.98, -xs[k] * Math.sin(world.rotation.y));
 				right.setFromMatrixColumn(camera.matrixWorld, 0);
