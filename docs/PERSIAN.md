@@ -269,7 +269,7 @@ Use exactly these words, in chapters, figures and glossary alike:
 | Boy’s surface; cross-cap; figure eight | رویهٔ بوی؛ کلاهک ضربدری؛ هشتِ لاتین |
 | one-sided; opposite (antipodal) points | یک‌رویه؛ نقطه‌های روبه‌رو |
 | rim; edge (of a polygon); corner | لبه؛ یال؛ گوشه |
-| gold, teal, rose, violet, blue (the book's colours) | طلایی، فیروزه‌ای، صورتی، بنفش، آبی |
+| gold, teal, rose, violet, blue, green, red (the book’s colours) | طلایی، فیروزه‌ای، صورتی، بنفش، آبی، سبز، سرخ |
 | sphere, ball, disk, circle, annulus, cylinder | کره، گوی، قرص، دایره، تاج دایره، استوانه |
 | torus, Klein bottle, Möbius band, projective plane | چنبره، بطری کلاین، نوار موبیوس، صفحهٔ تصویری |
 | surface; manifold; boundary (of one) | رویه؛ خمینه؛ مرز |
