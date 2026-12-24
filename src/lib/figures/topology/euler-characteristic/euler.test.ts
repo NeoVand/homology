@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { SimplicialComplex, isClosedSurface, isOrientable } from '$lib/math/complex';
 import * as ex from '$lib/math/examples';
-import { solids, counts, angleDefects, edgesOf, normalized } from './polyhedra';
+import { solids, counts, angleDefects, edgesOf, normalized, type Polyhedron } from './polyhedra';
+import { cornerOf, unfold } from './corner';
+import { cubeView } from './cube';
+import { network, take } from './removal';
+import { addCrossCap, addHandle, chiOf } from './surfaces';
 import { splitEdge, starFace, addDiagonal, meshCounts, isClosedOrientedSurface, bestDiagonal, type PolyMesh } from './mesh';
-import { pictureFrame, tunnelSlab, slab } from './tunnels';
+import { cavityBox, crestedCube, pictureFrame, tunnelSlab, tunnelWalls, slab } from './tunnels';
 import { analyseGraph, fundamentalLoop, rng, shuffled, DSU, type Edge } from './graph';
 import {
+	cubeLayouts,
 	triangles,
 	removalOrder,
 	outerEdges,
@@ -366,6 +371,118 @@ describe('Cauchy’s proof on the flattened cube', () => {
 			);
 			expect(d.pieces).toBe(1); // connected …
 			expect(d.loops).toBe(0); // … and without loops: a tree
+		}
+	});
+});
+
+describe('a corner unfolded', () => {
+	const deg = (x: number) => (x * 180) / Math.PI;
+	const len = (p: number[]) => Math.hypot(...p);
+	const close = (a: number[], b: number[]) => Math.hypot(...a.map((x, i) => x - b[i])) < 1e-9;
+	const frame = (): Polyhedron => {
+		const F = pictureFrame();
+		return { verts: F.pos, faces: F.faces };
+	};
+	it('has Descartes’s defect: 180°, 90°, 120°, 36°, 60° and, for the football, 12°', () => {
+		const want: Record<string, number> = { tetrahedron: 180, cube: 90, octahedron: 120, dodecahedron: 36, icosahedron: 60, soccer: 12 };
+		for (const [k, d] of Object.entries(want)) {
+			const c = cornerOf(solids[k].make(), 0);
+			expect(deg(c.defect), k).toBeCloseTo(d, 6);
+			expect(d * counts(solids[k].make()).V).toBe(720);
+		}
+	});
+	it('closes up when folded, lies flat when open, and keeps the shape of every face', () => {
+		const shapes: [Polyhedron, number][] = [...Object.values(solids).map((s) => [s.make(), 0] as [Polyhedron, number]), [frame(), 0], [frame(), 4]];
+		for (const [P, v] of shapes) {
+			const c = cornerOf(P, v);
+			const shut = unfold(c, 0);
+			expect(close(shut.rays[0], shut.rays[shut.rays.length - 1])).toBe(true);
+			const flat = unfold(c, 1);
+			for (const f of flat.faces) for (const p of f) expect(Math.abs(p[2])).toBeLessThan(1e-9);
+			expect(flat.gap[0]).toBeCloseTo(0, 9); // the gap opens straight down
+			expect(flat.gap[1]).toBeCloseTo(-1, 9);
+			for (const s of [0, 0.3, 0.7, 1]) {
+				const u = unfold(c, s);
+				u.faces.forEach((f, i) => f.forEach((p, j) => expect(len(p)).toBeCloseTo(Math.hypot(...c.outlines[i][j]), 9)));
+			}
+		}
+	});
+	it('overlaps by 90° at the tunnel of the picture frame', () => {
+		expect(deg(cornerOf(frame(), 0).defect)).toBeCloseTo(90, 9);
+		expect(deg(cornerOf(frame(), 4).defect)).toBeCloseTo(-90, 9);
+	});
+});
+
+describe('Cauchy’s proof, continued', () => {
+	it('from just in front of the hole the cube is the flat network', () => {
+		cubeView(1).forEach(([x, y], i) => {
+			expect(x).toBeCloseTo(cubeLayouts.flat[i][0], 9);
+			expect(y).toBeCloseTo(cubeLayouts.flat[i][1], 9);
+		});
+	});
+	it('in any order at all, V − E + F of what is left is the number of its pieces', () => {
+		let split = 0;
+		for (let s = 1; s <= 400; s++) {
+			const r = rng(s);
+			let left = [...triangles];
+			while (left.length > 1) {
+				const free = left.map((_, i) => i).filter((i) => take(left, i));
+				const i = free[Math.floor(r() * free.length)];
+				const loss = take(left, i)!;
+				const before = network(left);
+				left = left.filter((_, j) => j !== i);
+				const after = network(left);
+				expect([before.V - after.V, before.E - after.E, before.F - after.F]).toEqual([loss.corners.length, loss.edges.length, 1]);
+				expect(after.V - after.E + after.F).toBe(after.pieces);
+				// a change without a split or a loss of a whole piece is one of the three the messages describe
+				if (after.pieces === before.pieces && after.pieces === 1) expect([`0,1`, `1,2`, `2,3`]).toContain(`${loss.corners.length},${loss.edges.length}`);
+				if (after.pieces > 1) split++;
+			}
+		}
+		expect(split).toBeGreaterThan(0);
+	});
+	it('the trap of the text: a pinch first, then a piece falls off', () => {
+		const list = (...drop: number[]) => triangles.filter((_, i) => !drop.includes(i));
+		const steps = [2, 3, 5, 0, 1]; // [0,1,5], [0,5,4], [1,6,5], [4,5,6], [4,6,7]
+		steps.forEach((_, i) => expect(network(list(...steps.slice(0, i + 1)))).toMatchObject({ pieces: 1, pinched: false }));
+		expect(network(list(...steps, 9))).toMatchObject({ pieces: 1, pinched: true }); // [3,4,7], whose third corner 3 is outside
+		const bad = network(list(...steps, 9, 6)); // [2,3,7]: two outer edges, but corner 3 stays
+		expect(bad).toMatchObject({ pieces: 2 });
+		expect(bad.V - bad.E + bad.F).toBe(2);
+	});
+});
+
+describe('Lhuilier’s other two exceptions', () => {
+	it('four walls to each tunnel', () => {
+		expect([...tunnelWalls(pictureFrame(3, 1.2, 1))]).toEqual([3, 7, 11, 15]);
+		for (const g of [0, 1, 2, 3, 4]) expect(tunnelWalls(tunnelSlab(g)).size).toBe(4 * g);
+	});
+	/** every edge is run once each way */
+	const closed = (faces: number[][]) => {
+		const dir = new Map<string, number>();
+		for (const f of faces) f.forEach((a, i) => dir.set(`${a},${f[(i + 1) % f.length]}`, (dir.get(`${a},${f[(i + 1) % f.length]}`) ?? 0) + 1));
+		return [...dir].every(([k, n]) => n === 1 && dir.get(k.split(',').reverse().join(',')) === 1);
+	};
+	it('a cube with a cavity: two surfaces, χ = 4', () => {
+		const b = cavityBox();
+		expect(closed(b.faces)).toBe(true);
+		expect(meshCounts(b)).toMatchObject({ V: 16, E: 24, F: 12, chi: 4 });
+	});
+	it('a cube on a cube: 3 with the ring, 2 once an edge cuts it open', () => {
+		expect(meshCounts(crestedCube(false))).toMatchObject({ V: 16, E: 24, F: 11, chi: 3 });
+		const cut = crestedCube(true);
+		expect(meshCounts(cut)).toMatchObject({ V: 16, E: 25, F: 11, chi: 2 });
+		expect(closed(cut.faces)).toBe(true);
+	});
+});
+
+describe('the chart of closed surfaces', () => {
+	it('a handle lowers χ by 2 and a cross-cap by 1, in any order', () => {
+		const list = [0, 1, 2, 3].map((n) => ({ orientable: true, n })).concat([1, 2, 3, 4].map((n) => ({ orientable: false, n })));
+		for (const s of list) {
+			expect(chiOf(addHandle(s))).toBe(chiOf(s) - 2);
+			expect(chiOf(addCrossCap(s))).toBe(chiOf(s) - 1);
+			expect(addCrossCap(addHandle(s))).toEqual(addHandle(addCrossCap(s)));
 		}
 	});
 });

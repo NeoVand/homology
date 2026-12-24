@@ -22,6 +22,7 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
 	import PolyhedronGallery from '$lib/figures/topology/euler-characteristic/PolyhedronGallery.svelte';
+	import AngleDefect from '$lib/figures/topology/euler-characteristic/AngleDefect.svelte';
 	import CauchyProof from '$lib/figures/topology/euler-characteristic/CauchyProof.svelte';
 	import TwoTrees from '$lib/figures/topology/euler-characteristic/TwoTrees.svelte';
 	import SubdivisionPlayground from '$lib/figures/topology/euler-characteristic/SubdivisionPlayground.svelte';
@@ -96,15 +97,15 @@
 
 <p class="lead">
 	Take any box, die, pyramid or gemstone. Count its corners, its edges and its flat faces. Subtract the second number from the
-	first, and add the third. A cube gives \(8 - 12 + 6 = 2\). A pyramid gives \(5 - 8 + 5 = 2\). A football, stitched from 32
-	panels, gives \(60 - 90 + 32 = 2\). The answer is always 2. This chapter is about why — and about what happens when it is
+	first, and add the third. A cube gives \(8 - 12 + 6 = 2\). A pyramid on a square base gives \(5 - 8 + 5 = 2\). A football,
+	stitched from 32 panels, gives \(60 - 90 + 32 = 2\). The answer is always 2. This chapter is about why — and about what happens when it is
 	<em>not</em> 2, which turns out to be even more interesting.
 </p>
 
 <Ahead>
 	<p>
-		The number \(V - E + F\) is the <em>Euler characteristic</em>, the first quantity in history that was noticed to depend only on
-		the shape of a thing and not on how it is cut up. It is the hinge between counting and topology. In
+		The number \(V - E + F\) is the <em>Euler characteristic</em>, one of the first numbers anyone noticed that depend only on the
+		shape of a thing and not on how it is cut up. It is the hinge between counting and topology. In
 		<Ref to="homology/homology-groups" /> it will be explained completely by the Euler–Poincaré formula \(\chi = b_0 - b_1 + b_2\): an
 		alternating count of <em>pieces</em> equals an alternating count of <em>holes</em>. Later it reappears in curvature (the
 		Gauss–Bonnet theorem of <Ref to="cohomology/characteristic-classes" />), in vector fields (why you cannot comb a hairy ball), and
@@ -125,7 +126,7 @@
 	<PolyhedronGallery />
 	{#snippet caption()}
 		Pick a solid and tap \(V\), \(E\) or \(F\) to watch the vertices, edges or faces counted one by one. However the numbers change,
-		\(V - E + F\) is always \(2\). (The note about angle defects will make sense later in the chapter.)
+		\(V - E + F\) is always \(2\).
 	{/snippet}
 </Figure>
 
@@ -197,13 +198,25 @@
 </History>
 
 <p>
-	Descartes’s notebook contained a related theorem that you can already check in the gallery. At each corner of a convex
-	polyhedron, the angles of the faces meeting there add up to less than a full turn of \(360°\) — otherwise the corner would be flat.
-	The shortfall is the <dfn>angle defect</dfn> at that corner. A cube has three right angles at each corner, so each defect is \(360°
-	- 270° = 90°\), and the eight corners together fall short by \(8 \times 90° = 720°\). Descartes found that the total defect of every
-	convex polyhedron is exactly \(720°\), two full turns <Cite k="federico1982" /> — and two is the same 2 as in Euler’s formula.
-	That should seem odd. Adding up angles is measuring; counting corners, edges and faces is not. Why should one know about the
-	other? Keep the question in mind: the last section of the chapter answers it in three lines.
+	Descartes’s notebook contained a related theorem. At each corner of a convex polyhedron, the angles of the faces meeting there add
+	up to less than a full turn of \(360°\) — otherwise the corner would be flat. The shortfall is the <dfn>angle defect</dfn> at that
+	corner. You can see it with paper and scissors: cut the corner open along one edge, press its faces flat on the table, and the
+	defect is the gap that is left (Figure 2.6.2). A cube has three right angles at each corner, so each defect is \(360° - 270° =
+	90°\), and the eight corners together fall short by \(8 \times 90° = 720°\).
+</p>
+
+<Figure num="2.6.2" title="A corner laid flat" hint="Choose a solid · slide to fold and unfold the corner">
+	<AngleDefect />
+	{#snippet caption()}
+		The faces at one corner, cut along one edge (gold) and pressed flat. They leave a gap: the angle defect. The sharper the corners
+		of a solid, the wider the gaps and the fewer of them there are; in all they always make \(720°\).
+	{/snippet}
+</Figure>
+
+<p>
+	Descartes found that the total defect of every convex polyhedron is exactly \(720°\), two full turns <Cite k="federico1982" /> —
+	and two is the same 2 as in Euler’s formula. That should seem odd. Adding up angles is measuring; counting corners, edges and faces
+	is not. Why should one know about the other? Keep the question in mind: the last section of the chapter answers it in three lines.
 </p>
 
 <p>
@@ -214,8 +227,8 @@
 <Conjecture k="kalai-3d">
 	<p>
 		Count everything: a cube has \(8\) vertices, \(12\) edges, \(6\) faces and \(1\) solid, \(27 = 3^3\) in all, and the octahedron,
-		with \(6 + 12 + 8 + 1\), also has \(27\). Among solids that are symmetric about their centre, these seem to be the most
-		economical.
+		with \(6 + 12 + 8 + 1\), also has \(27\). Among solids that are symmetric about their centre, none has fewer. The conjecture
+		says that the same happens in every dimension.
 	</p>
 </Conjecture>
 
@@ -260,11 +273,12 @@
 	</li>
 </ol>
 
-<Figure num="2.6.2" title="Cauchy’s proof, on a cube" hint="Step through, or press play">
+<Figure num="2.6.3" title="Cauchy’s proof, on a cube" hint="Step through, or press play · then remove the triangles yourself">
 	<CauchyProof />
 	{#snippet caption()}
-		Each step changes \(V\), \(E\) and \(F\), but never \(V - E + F\). The dashed rose outline shows what the last step removed. The
-		final count, one triangle, is \(3 - 3 + 1 = 1\); adding back the face we took out gives \(2\).
+		After the first face is gone, each step changes \(V\), \(E\) and \(F\), but never \(V - E + F\). The dashed rose outline shows what
+		the last step removed. One triangle is left at the end, \(3 - 3 + 1 = 1\), and the face we took out makes it \(2\). Then choose
+		“Remove them yourself” and take the triangles away in an order of your own.
 	{/snippet}
 </Figure>
 
@@ -283,8 +297,9 @@
 		its third corner <em>also</em> lies on the outside. Removing it does not change the count, but what is left is pinched: two
 		pieces hanging together at a single corner. Carry on, and you can meet a triangle with two outer edges whose shared corner also
 		belongs to the other piece. That corner has to stay, so only \(E\) and \(F\) drop, by 2 and 1, and \(V - E + F\) goes
-		<em>up</em> by 1. The repair is to remove only triangles that leave the network in one piece with a single outer boundary. Such
-		a triangle always exists, and the figure follows that rule.
+		<em>up</em> by 1: the network has fallen in two. You can make it happen in the figure, under “Remove them yourself”. The repair is
+		to remove only triangles that leave the network in one piece with a single outer boundary. Such a triangle always exists, and the
+		step-by-step proof in the figure follows that rule.
 	</p>
 </Warning>
 
@@ -315,8 +330,9 @@
 
 <p>
 	Now look at the edges you did <em>not</em> use. Put a dot in the middle of every face (including one for the outside face), and for
-	each unused edge, draw a short path between the two faces on either side of it, crossing that edge. These paths join the \(F\) face
-	dots into a network of their own, the <dfn>dual graph</dfn>. Two facts make the proof work. The paths join up all the faces — if a
+	each unused edge, draw a short path between the two faces on either side of it, crossing that edge. (Crossing <em>every</em> edge in
+	this way gives a second network, with the faces as its points, called the <dfn>dual graph</dfn>; we use only the part of it that
+	avoids the teal tree.) Two facts make the proof work. The paths join up all the faces — if a
 	group of faces were cut off from the rest, the teal edges around it would have to form a loop, and a tree has none. And the paths
 	contain no loop — a loop of paths would fence off some vertices from the others, but the teal tree connects everything. So the
 	unused edges form a tree on the \(F\) faces, with \(F - 1\) edges. Every edge is in exactly one of the two trees, so
@@ -326,18 +342,19 @@
 	formula (see the reading list).
 </p>
 
-<Figure num="2.6.3" title="Two trees" hint="Hover a grey edge · try another tree">
+<Figure num="2.6.4" title="Two trees" hint="Tap a grey edge, then an edge of the gold loop">
 	<TwoTrees />
 	{#snippet caption()}
 		The flattened cube. Teal: a spanning tree of the 8 corners (7 edges). Violet: paths across the other 5 edges, joining the 6 faces —
-		counting the outside — into a tree. Every one of the 12 edges is used by exactly one of the two trees. Each grey edge, added to the
-		teal tree, would close a gold loop.
+		counting the outside — into a tree. Every one of the 12 edges is used by exactly one of the two trees. Tap a grey edge to add it to
+		the teal tree: a gold loop closes, it fences some faces off, and the violet tree falls in two. Take away any edge of the loop, and
+		both are trees again.
 	{/snippet}
 </Figure>
 
 <Intuition title="A first look at loops">
 	<p>
-		Hover a grey edge in the figure: adding it to the tree closes exactly one loop. A connected network with \(V\) vertices and \(E\)
+		Add a grey edge to the tree in the figure, and exactly one loop closes. A connected network with \(V\) vertices and \(E\)
 		edges therefore has \(E - (V - 1)\) “extra” edges, each closing its own loop. Counting loops this way is the starting point of
 		<Ref to="homology/cycles-and-boundaries" />, and we will come back to it at the end of this chapter.
 	</p>
@@ -367,10 +384,10 @@
 
 <p>Try to break it.</p>
 
-<Figure num="2.6.4" title="Subdivide it yourself" hint="Pick a move · click an edge or face · drag to turn">
+<Figure num="2.6.5" title="Subdivide it yourself" hint="Pick a move · tap an edge or a face · drag to turn">
 	<SubdivisionPlayground />
 	{#snippet caption()}
-		Every click changes \(V\), \(E\) and \(F\); the readout shows by how much. The glowing number \(V - E + F\) never moves from 2.
+		Every move changes \(V\), \(E\) and \(F\); the readout shows by how much. The value of \(V - E + F\) never moves from 2.
 		“Ten random moves” lets the computer try.
 	{/snippet}
 </Figure>
@@ -437,11 +454,12 @@
 	disguise. It is a <Term t="torus">torus</Term>.
 </p>
 
-<Figure num="2.6.5" title="Polyhedra with tunnels" hint="Switch shapes · change the number of tunnels · drag to rotate">
+<Figure num="2.6.6" title="Lhuilier’s exceptions" hint="Switch shapes · change the number of tunnels · drag to rotate">
 	<Tunnels />
 	{#snippet caption()}
 		Lhuilier’s picture frame has \(V - E + F = 0\). Switch to the slab of cubes and add tunnels: each one lowers \(V - E + F\) by 2, so a
-		slab with \(g\) tunnels has \(V - E + F = 2 - 2g\).
+		slab with \(g\) tunnels has \(V - E + F = 2 - 2g\). The box with a cavity and the cube on a cube are the two other kinds of
+		exception, explained below.
 	{/snippet}
 </Figure>
 
@@ -470,7 +488,8 @@
 
 <p>
 	Lhuilier had another “monster”, as Lakatos would later call such examples: a cube with a cube-shaped cavity hidden inside it, like a
-	hollow box with thick walls. Its surface is made of two separate pieces — the outside of the box and the inside of the cavity —
+	hollow box with thick walls. (The idea came from a friend’s mineral collection, where he had seen one crystal enclosed in another,
+	transparent one.) Its surface is made of two separate pieces — the outside of the box and the inside of the cavity —
 	each a cube’s surface. Counting everything gives \(V = 8 + 8 = 16\), \(E = 12 + 12 = 24\), \(F = 6 + 6 = 12\), and
 	\[ V - E + F = 16 - 24 + 12 = 4 = 2 + 2. \]
 	This one is easy to explain: the count adds up over separate pieces, and each piece is a sphere in disguise. The Euler
@@ -479,9 +498,9 @@
 
 <Warning title="Faces must be disks">
 	<p>
-		Lhuilier found a third kind of exception, subtler than the other two: put a small cube on top of a big one, in the middle of its
-		top face. The big cube’s top face is now a square with a square hole in it — a ring. (Lhuilier expected such solids to be common
-		in nature, and had seen clusters of crystals shaped like this in a friend’s mineral collection.) Counting naively, \(V = 16\), \(E = 24\), \(F = 11\), and \(V - E + F = 3\). Nothing is wrong with the surface
+		Lhuilier’s list has a third kind of exception, subtler than the other two: put a small cube on top of a big one, in the middle of
+		its top face (Figure 2.6.6, “Cube on a cube”). The big cube’s top face is now a square with a square hole in it — a ring. Counting
+		naively, \(V = 16\), \(E = 24\), \(F = 11\), and \(V - E + F = 3\). Nothing is wrong with the surface
 		(it is still a sphere in disguise); the problem is the ring-shaped face. Add one edge across the ring, from an inner corner to an
 		outer corner, and the ring becomes a single disk-shaped face: now \(E = 25\), \(F\) is still \(11\), and \(V - E + F = 2\) again.
 		The Euler characteristic counts faces that are disks — or, in a CW complex, cells that are open disks — which is why our
@@ -555,8 +574,20 @@
 	triangular holes together: the 3 vertices and 3 edges of one hole are matched with those of the other, so we lose \(3\) vertices and
 	\(3\) edges, which changes nothing (\(-3 + 3 = 0\)). Hence
 	\[ \chi(A \mathbin{\#} B) = \chi(A) + \chi(B) - 2. \]
-	Adding a handle — a connected sum with a torus — lowers \(\chi\) by \(2\); adding a projective plane lowers it by \(1\).
+	Adding a handle — a connected sum with a torus — lowers \(\chi\) by \(2\); adding a projective plane, that is, a <em>cross-cap</em>,
+	lowers it by \(1\). This fits <Ref to="topology/manifolds" hash="thm-dyck">Dyck’s theorem</Ref>: beside a cross-cap, a handle is
+	worth two cross-caps.
 </p>
+
+<Example title="Surfaces with boundary">
+	<p>
+		The same counting works for surfaces with edges. A disk (one triangle) has \(\chi = 1\). A cylinder, the 3 × 3 grid with only one
+		pair of sides glued, has \(\chi = 0\), and so does the Möbius band. The smallest triangulated Möbius band has vertices \(0, \dots, 4\) and the five
+		triangles \(\set{i, i+1, i+2}\), labels read modulo 5; it has \(5\) vertices, \(10\) edges and \(5\) triangles, and
+		\(5 - 10 + 5 = 0\). In general, cutting a hole out of a closed surface lowers \(\chi\) by 1 (one face is removed), so a sphere with \(b\)
+		holes has \(\chi = 2 - b\): a disk has 1, a cylinder 0.
+	</p>
+</Example>
 
 <h3 id="cut-and-paste">Counting by cutting and pasting</h3>
 
@@ -603,16 +634,6 @@
 	</p>
 </Remark>
 
-<Example title="Surfaces with boundary">
-	<p>
-		The same counting works for surfaces with edges. A disk (one triangle) has \(\chi = 1\). A cylinder, the 3 × 3 grid with only one
-		pair of sides glued, has \(\chi = 0\), and so does the Möbius band. The smallest triangulated Möbius band has vertices \(0, \dots, 4\) and the five
-		triangles \(\set{i, i+1, i+2}\), labels read modulo 5; it has \(5\) vertices, \(10\) edges and \(5\) triangles, and
-		\(5 - 10 + 5 = 0\). In general, cutting a hole out of a closed surface lowers \(\chi\) by 1 (one face is removed), so a sphere with \(b\)
-		holes has \(\chi = 2 - b\): a disk has 1, a cylinder 0.
-	</p>
-</Example>
-
 <h2 id="classification">Two numbers decide everything</h2>
 
 <p>
@@ -635,17 +656,18 @@
 	\(\chi = 0\).
 </p>
 
-<Figure num="2.6.6" title="Every closed surface has its own cell" hint="Hover or tap a surface">
+<Figure num="2.6.7" title="Every closed surface has its own cell" hint="Tap a surface · or build one from the sphere">
 	<SurfaceChart />
 	{#snippet caption()}
-		One direction: the Euler characteristic. The other: orientable or not. Every closed connected surface occupies exactly one cell, and no cell
-		holds two. Orientable surfaces only have even \(\chi\), since \(2 - 2g\) is always even.
+		One direction: the Euler characteristic. The other: orientable or not. Every closed connected surface occupies exactly one cell of
+		the chart (which goes on for ever), and no cell holds two. Build your own: a handle moves you on by 2, a cross-cap by 1. Orientable
+		surfaces only have even \(\chi\), since \(2 - 2g\) is always even.
 	{/snippet}
 </Figure>
 
 <KeyIdea>
 	<p>
-		To identify a mystery closed surface, cut it into pieces however you like, count \(V - E + F\), and check whether it can be
+		To identify a mystery surface, closed and in one piece, cut it into polygons however you like, count \(V - E + F\), and check whether it can be
 		oriented. Those two facts tell you exactly which surface it is — a complete answer to “what shape is this?” from two simple tests.
 	</p>
 </KeyIdea>
@@ -668,7 +690,7 @@
 	same piece and it closes a new loop. So every step either changes the number of pieces or the number of loops, and keeping track
 	gives
 	\[ V - E \;=\; (\text{number of pieces}) - (\text{number of independent loops}). \]
-	A <Term t="tree">tree</Term> has one piece and no loops, so \(V - E = 1\); a triangle has one piece and one loop, so \(3 - 3 = 0\).
+	A <Term t="tree">tree</Term> has one piece and no loops, so \(V - E = 1\); a hollow triangle has one piece and one loop, so \(3 - 3 = 0\).
 </p>
 
 <Example title="The figure eight">
@@ -679,10 +701,10 @@
 	</p>
 </Example>
 
-<Figure num="2.6.7" title="Pieces and loops" hint="Tap to add vertices and edges · switch modes · hover a gold edge">
+<Figure num="2.6.8" title="Pieces and loops" hint="Tap to add vertices and edges · tap a gold edge to see its loop">
 	<GraphChi />
 	{#snippet caption()}
-		Each colour is one piece. Gold dashed edges are the “extra” edges: each closes one loop (hover to see it). However you edit the
+		Each colour is one piece. Gold dashed edges are the “extra” edges: each closes one loop (tap it to see which). However you edit the
 		graph, \(V - E\) equals the number of pieces minus the number of independent loops.
 	{/snippet}
 </Figure>
@@ -704,7 +726,7 @@
 </p>
 
 <p>
-	The same is true one dimension up. For a closed surface, let \(b_0\) be the number of components, \(b_1\) the number of independent
+	The same is true one dimension up. For a closed orientable surface, let \(b_0\) be the number of components, \(b_1\) the number of independent
 	loops that do not fence off a piece of the surface, and \(b_2\) the number of enclosed hollows. For the sphere these are
 	\(1, 0, 1\): one piece; no such loop, since every loop on a sphere cuts it in two; one hollow inside. For the torus they are
 	\(1, 2, 1\): the loop around the hole and the loop around the tube, neither of which cuts the torus apart, and the hollow inside
@@ -712,7 +734,9 @@
 	\[ \chi(S^2) = 1 - 0 + 1 = 2, \qquad \chi(T^2) = 1 - 2 + 1 = 0, \qquad \chi(\Sigma_g) = 1 - 2g + 1 = 2 - 2g. \]
 	This is the <em>Euler–Poincaré formula</em>,
 	\[ \chi \;=\; b_0 - b_1 + b_2 - b_3 + \cdots, \]
-	where the numbers \(b_k\), the <em>Betti numbers</em>, count “\(k\)-dimensional holes”. Making “hole” precise, defining the \(b_k\)
+	where the numbers \(b_k\), the <em>Betti numbers</em>, count “\(k\)-dimensional holes”. (The formula holds for non-orientable surfaces
+	too, but there loops must be counted with more care: some of them become the edge of a piece of surface only when they are run
+	through twice. <Ref to="homology/computing" /> shows how.) Making “hole” precise, defining the \(b_k\)
 	properly, and proving the formula is the business of Part III; it happens in <Ref to="homology/homology-groups" />. The proof is
 	the alternating ledger you saw with graphs, in every dimension: each new cell either creates a new hole or fills an old one, and
 	the alternating signs keep the books balanced.
@@ -734,10 +758,21 @@
 	\[ 360° \times V - 360° \times (E - F) \;=\; 360° \times \chi. \]
 	That holds for any closed polyhedral surface — \(720°\) for a sphere, and \(0°\) for the picture frame, where each of the eight
 	outer corners falls \(90°\) short of flat while each of the eight corners around the tunnel overshoots by \(90°\).
+</p>
+
+<Figure num="2.6.9" title="Too little and too much" hint="Switch corners · slide to fold and unfold">
+	<AngleDefect frame />
+	{#snippet caption()}
+		The two kinds of corner of the picture frame, laid flat. At an outer corner \(90°\) are missing. At a corner of the tunnel the
+		angles add up to \(450°\), so the faces overlap: the defect is \(-90°\). The sixteen defects cancel, because \(\chi = 0\).
+	{/snippet}
+</Figure>
+
+<p>
 	For smooth surfaces the defects become <em>curvature</em>, and the Gauss–Bonnet theorem says the total curvature of a closed
-	surface is \(2\pi\chi\), whatever its shape. A vector field on a closed surface — a breeze blowing along it — must have calm points
-	whose “indices” add up to \(\chi\); since \(\chi(S^2) = 2 \neq 0\), every breeze on the Earth has a calm spot somewhere (the hairy
-	ball theorem), while a torus, with \(\chi = 0\), can be combed smooth. These stories are told in
+	surface is \(2\pi\chi\), whatever its shape. And if a breeze blowing along a closed surface (a <em>vector field</em>) has only finitely
+	many calm points, the “indices” of those points add up to \(\chi\). Since \(\chi(S^2) = 2 \neq 0\), every breeze on the Earth has a
+	calm spot somewhere (the hairy ball theorem), while a torus, with \(\chi = 0\), can be combed smooth. These stories are told in
 	<Ref to="cohomology/characteristic-classes" />.
 </p>
 
@@ -751,7 +786,7 @@
 	Still, a single number is a blunt instrument, and the minus signs are to blame. A circle has \(\chi = 0\); so do two separate
 	circles, because the extra piece and the extra loop cancel. A sphere and a pair of points both have \(\chi = 2\). The alternating
 	sum balances the books and throws away the entries. To get the entries back — \(b_0\), \(b_1\), \(b_2\), one at a time — we have to
-	say exactly what a hole is, which, you may have noticed, nobody has yet done, and then count holes straight from a list of
+	say exactly what a hole is, which, you may have noticed, we have not yet done, and then count holes straight from a list of
 	simplices. That is the machine Part III builds, starting in <Ref to="homology/cycles-and-boundaries" /> with the pieces and loops
 	of a graph.
 </p>
@@ -791,8 +826,8 @@
 <Exercise title="Why exactly twelve pentagons?" level={2}>
 	<p>
 		Suppose a polyhedron shaped like a sphere has only pentagons and hexagons as faces, with three faces at every corner. Show that it
-		has exactly 12 pentagons, however many hexagons it has. (This is why every football — and every “buckyball” molecule of carbon —
-		has 12 pentagons.)
+		has exactly 12 pentagons, however many hexagons it has. (This is why a ball stitched from pentagons and hexagons in this way has 12
+		pentagons, and why every “buckyball” molecule of carbon does.)
 	</p>
 	{#snippet solution()}
 		<p>
@@ -882,7 +917,7 @@
 
 <Exercise title="Mystery surfaces" level={3}>
 	<p>
-		(a) A closed surface is triangulated with 10 vertices, 30 edges and 20 triangles, and its triangles cannot be oriented
+		(a) A closed connected surface is triangulated with 10 vertices, 30 edges and 20 triangles, and its triangles cannot be oriented
 		coherently. Which surface is it? (b) Another has 12 vertices, 42 edges and 28 triangles and is orientable. Which is it? (c) Could a
 		closed surface be triangulated with 10 vertices, 31 edges and 20 triangles?
 	</p>
