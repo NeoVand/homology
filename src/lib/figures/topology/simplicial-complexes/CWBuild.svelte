@@ -1,330 +1,238 @@
 <script lang="ts">
-	// Figure: building the torus (or the sphere) as a CW complex, one cell at a
-	// time. A point; two loops a and b attached at it; then a disk whose edge is
-	// glued along a, b, a⁻¹, b⁻¹ — watch it grow until it closes up.
+	// Figure: building the torus (or the sphere) from cells, one at a time. A point;
+	// two loops a and b attached at it; then a disk whose rim is marked a, b, a⁻¹,
+	// b⁻¹ hovers above and is bent until its rim lies on the loops.
 	import * as THREE from 'three';
 	import Scene3D, { type SceneContext, type LabelHandle } from '$lib/components/three/Scene3D.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glassMesh, glowTube, pointCloud, disposeTree, glowPoint } from '$lib/three/materials';
-	import { torus, sphere, surfaceGeometry, SurfaceCurve, surfaceNormal, type SurfaceFn } from '$lib/three/surfaces';
+	import { glowTube, glowPoint, disposeTree } from '$lib/three/materials';
 	import { tex } from '$lib/katex/render';
+	import { isolateMath, num, t } from '$lib/i18n';
+	import { ParamSheet, layeredSheetMesh, type P3 } from '../gluing/sheet';
+	import { rimPoint, sphereCell, torusCell } from './cells';
 	import { ease, fitCamera } from './kit3d';
 
-	let shape = $state<'torus' | 'sphere'>('torus');
-	let step = $state(0);
-	const labelsFor = {
-		torus: ['One point: a 0-cell', 'Attach a 1-cell: the loop a', 'Attach a 1-cell: the loop b', 'Attach a 2-cell along a b a⁻¹ b⁻¹'],
-		sphere: ['One point: a 0-cell', 'Attach a 2-cell along its whole rim']
-	};
-	const count = $derived(labelsFor[shape].length);
-	$effect(() => {
-		void shape;
-		step = 0;
-	});
-	const cells = $derived(
-		shape === 'torus' ? [[1, 0, 0], [1, 1, 0], [1, 2, 0], [1, 2, 1]][step] : [[1, 0, 0], [1, 0, 1]][step]
-	);
+	type Shape = 'torus' | 'sphere';
+	type Step = { label: string; cells: [number, number, number]; a: number; b: number; disk: number; s: number };
 
-	type Api = { show(shape: 'torus' | 'sphere', step: number): void };
+	let shape = $state<Shape>('torus');
+	let step = $state(0);
+	const steps = $derived.by((): Step[] => {
+		const point = t('One point: a 0-cell', 'یک نقطه: یک ۰-سلول');
+		return shape === 'torus'
+			? [
+					{ label: point, cells: [1, 0, 0], a: 0, b: 0, disk: 0, s: 0 },
+					{ label: t('A 1-cell: the loop a, both ends at v', isolateMath('یک ۱-سلول: طوقهٔ a، که هر دو سرش در v است')), cells: [1, 1, 0], a: 1, b: 0, disk: 0, s: 0 },
+					{ label: t('Another 1-cell: the loop b', isolateMath('یک ۱-سلول دیگر: طوقهٔ b')), cells: [1, 2, 0], a: 1, b: 1, disk: 0, s: 0 },
+					{ label: t('A disk, its rim marked a, b, a⁻¹, b⁻¹', isolateMath('یک قرص که روی لبه‌اش a، b، a⁻¹، b⁻¹ نوشته شده')), cells: [1, 2, 0], a: 1, b: 1, disk: 1, s: 0 },
+					{ label: t('Its rim is glued to the loops: a 2-cell', 'لبه‌اش به طوقه‌ها می‌چسبد: یک ۲-سلول'), cells: [1, 2, 1], a: 1, b: 1, disk: 1, s: 1 }
+				]
+			: [
+					{ label: point, cells: [1, 0, 0], a: 0, b: 0, disk: 0, s: 0 },
+					{ label: t('A disk', 'یک قرص'), cells: [1, 0, 0], a: 0, b: 0, disk: 1, s: 0 },
+					{ label: t('Its whole rim is glued to the point: a 2-cell', 'همهٔ لبه‌اش به نقطه می‌چسبد: یک ۲-سلول'), cells: [1, 0, 1], a: 0, b: 0, disk: 1, s: 1 }
+				];
+	});
+	// the two constructions have different lengths: never read past the end of one
+	const now = $derived(steps[Math.min(step, steps.length - 1)]);
+	const cells = $derived(now.cells);
+
+	type Api = { show(shape: Shape, st: Step): void };
 	let api = $state.raw<Api | null>(null);
 	$effect(() => {
 		const sh = shape;
-		const st = step;
+		const st = now;
 		api?.show(sh, st);
 	});
 
 	function setup(ctx: SceneContext) {
-		const { scene, invalidate, label, reducedMotion } = ctx;
-		const offFit = fitCamera(ctx, 2.45);
-		let root: THREE.Group | null = null;
-		let built: string | null = null;
-		let labels: LabelHandle[] = [];
+		const { scene, camera, invalidate, label, reducedMotion } = ctx;
+		const offFit = fitCamera(ctx, 2.5);
+		const p: P3 = { x: 0, y: 0, z: 0 };
 
-		// animated quantities (current → target)
-		const cur = { a: 0, b: 0, s: 0, run: 0 };
-		const tgt = { a: 0, b: 0, s: 0, run: 0 };
-		let fn: SurfaceFn = torus();
-		let tubes: { a?: THREE.Group; b?: THREE.Group } = {};
-		let patch: THREE.Group | null = null;
-		let patchGeo: THREE.BufferGeometry | null = null;
-		let rim: THREE.Points | null = null;
-		let runner: THREE.Group | null = null;
-		let runnerLabel: LabelHandle | null = null;
-		let ghost: THREE.Group | null = null;
-		const N = 56;
-		const RIM = 260;
-		const U0 = 0.25;
-		const V0 = 0.25;
-
-		function setDraw(g: THREE.Group | undefined, f: number) {
-			if (!g) return;
+		// ── the torus: two loops, and the square that becomes its disk ──
+		const loops = new THREE.Group();
+		scene.add(loops);
+		class RimCurve extends THREE.Curve<THREE.Vector3> {
+			q0: number;
+			constructor(q0: number) {
+				super();
+				this.q0 = q0;
+			}
+			override getPoint(x: number, target = new THREE.Vector3()) {
+				rimPoint('torus', this.q0 + Math.min(0.999999, Math.max(0, x)), 1, p);
+				return target.set(p.x, p.y, p.z);
+			}
+		}
+		const SEG = 200;
+		const tube = { a: glowTube(new RimCurve(0), { color: 'gold', radius: 0.032, segments: SEG, haloScale: 3 }), b: glowTube(new RimCurve(1), { color: 'teal', radius: 0.032, segments: SEG, haloScale: 3 }) };
+		loops.add(tube.a, tube.b);
+		function draw(g: THREE.Object3D, f: number) {
 			g.visible = f > 0.001;
 			g.traverse((o) => {
-				const m = o as THREE.Mesh;
-				if (!m.geometry?.index) return;
-				const total = m.geometry.index.count;
-				const per = total / 220; // indices per tubular segment (tubes are built with 220 segments)
-				m.geometry.setDrawRange(0, Math.round(Math.ceil(f * 220) * per));
+				const geo = (o as THREE.Mesh).geometry;
+				if (geo?.index) geo.setDrawRange(0, Math.round(f * SEG) * (geo.index.count / SEG));
 			});
 		}
+		const torusSheet = new ParamSheet(120, 120);
+		const torusGlass = layeredSheetMesh(torusSheet.geometry, { opacity: 0.62, grid: [8, 8], gridStrength: 0.22, edgeWidth: 0.036 });
+		torusGlass.setEdges([
+			{ on: 1, color: 'teal', marks: 2 },
+			{ on: 1, color: 'teal', marks: 2 },
+			{ on: 1, color: 'gold', marks: 1 },
+			{ on: 1, color: 'gold', marks: 1 }
+		]);
+		// ── the sphere: a disk in polar coordinates ──
+		const ballSheet = new ParamSheet(120, 60);
+		const ballGlass = layeredSheetMesh(ballSheet.geometry, { opacity: 0.62, grid: [12, 6], gridStrength: 0.22, edgeWidth: 0.036 });
+		ballGlass.setEdges([{ on: 0 }, { on: 0 }, { on: 0 }, { on: -1 }]);
+		scene.add(torusGlass.group, ballGlass.group);
+		ctx.beforeRender(() => {
+			if (torusGlass.group.visible) torusGlass.arrange(camera);
+			if (ballGlass.group.visible) ballGlass.arrange(camera);
+		});
 
-		function build(sh: 'torus' | 'sphere') {
-			if (root) {
-				scene.remove(root);
-				disposeTree(root);
-			}
-			labels.forEach((l) => l.remove());
-			labels = [];
-			runnerLabel?.remove();
-			runnerLabel = null;
-			lastSeg = -1;
-			root = new THREE.Group();
-			tubes = {};
-			const p = new THREE.Vector3();
-			if (sh === 'torus') {
-				fn = torus(1.5, 0.62);
-				ghost = glassMesh(surfaceGeometry(fn, 120, 48), { opacity: 0.05, grid: [24, 12], gridStrength: 0.12, rim: 0.25, brightness: 0.6 });
-				root.add(ghost);
-				tubes.a = glowTube(new SurfaceCurve(fn, (t) => [U0 + t, V0], 0.016), { color: 'gold', radius: 0.03, segments: 220, closed: false, haloScale: 3 });
-				tubes.b = glowTube(new SurfaceCurve(fn, (t) => [U0, V0 + t], 0.016), { color: 'teal', radius: 0.03, segments: 220, closed: false, haloScale: 3 });
-				root.add(tubes.a, tubes.b);
-				fn(U0 + 0.5, V0, p);
-				labels.push(label(p.clone().add(new THREE.Vector3(0, 0.32, 0)), tex('a'), { className: 'gold' }));
-				fn(U0, V0 + 0.5, p);
-				labels.push(label(p.clone().add(new THREE.Vector3(0, -0.12, 0.38)), tex('b'), { className: 'teal' }));
-			} else {
-				fn = sphere(1.35);
-				ghost = glassMesh(surfaceGeometry(fn, 96, 48), { opacity: 0.04, grid: [24, 12], gridStrength: 0.1, rim: 0.2, brightness: 0.6 });
-				root.add(ghost);
-			}
-			// the base point
-			const base = new THREE.Vector3();
-			if (sh === 'torus') fn(U0, V0, base);
-			else fn(0, 0, base);
-			const bead = glowPoint(base.clone(), { color: 'goldPale', size: 0.075, halo: 9 });
-			root.add(bead);
-			labels.push(label(base.clone().add(new THREE.Vector3(0.18, 0.22, 0.12)), tex('v')));
+		const bead = glowPoint([0, 0, 0], { color: 'goldPale', size: 0.085, halo: 9 });
+		const runner = glowPoint([0, 0, 0], { color: 'ivory', size: 0.07, halo: 10 });
+		scene.add(bead, runner);
+		const labV: LabelHandle = label([0, 0, 0], tex('v'));
+		const labA: LabelHandle = label([0, 0, 0], tex('a'), { className: 'gold' });
+		const labB: LabelHandle = label([0, 0, 0], tex('b'), { className: 'teal' });
+		torusCell(0.75, 0, 1, p);
+		labA.position.set(p.x * 1.13, p.y - 0.1, p.z * 1.13);
+		torusCell(0, 0.42, 1, p);
+		labB.position.set(p.x, p.y + 0.24, p.z);
+		const labR: LabelHandle = label([0, 0, 0], '', { className: 'dim' });
+		labR.show(false);
 
-			// the 2-cell (geometry rewritten in place as it grows)
-			patchGeo = new THREE.BufferGeometry();
-			const pos = new Float32Array((N + 1) * (N + 1) * 3);
-			const uv = new Float32Array((N + 1) * (N + 1) * 2);
-			for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) uv.set([i / N, j / N], (i * (N + 1) + j) * 2);
-			const idx: number[] = [];
-			for (let i = 0; i < N; i++)
-				for (let j = 0; j < N; j++) {
-					const a = i * (N + 1) + j;
-					const b = a + N + 1;
-					idx.push(a, b, a + 1, b, b + 1, a + 1);
-				}
-			patchGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-			patchGeo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-			patchGeo.setIndex(idx);
-			patch = glassMesh(patchGeo, { opacity: 0.78, grid: [12, 12], gridStrength: 0.22, film: 1.2, rim: 0.55 });
-			patch.visible = false;
-			root.add(patch);
-			rim = pointCloud(new Float32Array(RIM * 3), { color: 'violet', size: 0.13 });
-			rim.visible = false;
-			root.add(rim);
-			runner = glowPoint([0, 0, 0], { color: 'ivory', size: 0.07, halo: 10 });
-			runner.visible = false;
-			root.add(runner);
-			scene.add(root);
-			built = sh;
-		}
+		// ── state: where each quantity is, and where it is going ──
+		const cur = { a: 0, b: 0, disk: 0, s: 0 };
+		let goal = { a: 0, b: 0, disk: 0, s: 0 };
+		let built: Shape | null = null;
+		let clock = 0;
+		let lastSide = -1;
+		const words = ['a', 'b', 'a^{-1}', 'b^{-1}'];
 
-		const tmp = new THREE.Vector3();
-		const nrm = new THREE.Vector3();
-		/** parameter rectangle of the growing 2-cell (s from 0 to 1) */
-		function rect(s: number): [number, number, number, number] {
-			if (built === 'torus') {
-				const cu = U0 + 0.5;
-				const cv = V0 + 0.5;
-				const h = s / 2;
-				return [cu - h, cu + h, cv - h, cv + h];
+		function paint() {
+			const torus = built === 'torus';
+			draw(tube.a, torus ? ease(cur.a) : 0);
+			draw(tube.b, torus ? ease(cur.b) : 0);
+			labA.show(torus && cur.a > 0.6);
+			labB.show(torus && cur.b > 0.6);
+			const on = cur.disk > 0.01;
+			torusGlass.group.visible = torus && on;
+			ballGlass.group.visible = !torus && on;
+			if (on) {
+				// the disk grows from its middle when it appears
+				const g = ease(cur.disk);
+				if (torus) {
+					torusSheet.update((u, v, o) => {
+						torusCell(0.5 + (u - 0.5) * g, 0.5 + (v - 0.5) * g, cur.s, o);
+					});
+				} else ballSheet.update((u, v, o) => sphereCell(u, v * g, cur.s, o), true);
 			}
-			// sphere: a cap around the south pole whose rim rises to the north pole
-			return [0, 1, 1 - s, 1];
+			rimPoint(built ?? 'torus', 0, 1, p);
+			bead.position.set(p.x, p.y, p.z);
+			labV.position.set(p.x + 0.16, p.y + 0.24, p.z);
 		}
-		function place(u: number, v: number, out: THREE.Vector3, lift = 0) {
-			const uu = ((u % 1) + 1) % 1;
-			const vv = built === 'sphere' ? Math.min(1, Math.max(0, v)) : ((v % 1) + 1) % 1;
-			fn(uu, vv, out);
-			if (lift) {
-				surfaceNormal(fn, uu, Math.min(0.9999, Math.max(0.0001, vv)), nrm);
-				out.addScaledVector(nrm, lift);
+		function run(dt: number) {
+			// a bead travels round the rim and says which letter it is on
+			const on = built === 'torus' && cur.disk > 0.99 && (cur.s < 0.001 || cur.s > 0.999) && !reducedMotion;
+			runner.visible = on;
+			labR.show(on);
+			if (!on) {
+				clock = 0;
+				return false;
 			}
-			return out;
-		}
-		function updatePatch(s: number) {
-			if (!patch || !patchGeo || !rim) return;
-			const on = s > 0.002;
-			patch.visible = on;
-			rim.visible = on && s < 0.999;
-			if (!on) return;
-			const [u0, u1, v0, v1] = rect(s);
-			const arr = patchGeo.attributes.position.array as Float32Array;
-			const vmax = built === 'sphere' ? 0.997 : Infinity; // keep clear of the pole
-			for (let i = 0; i <= N; i++)
-				for (let j = 0; j <= N; j++) {
-					place(u0 + ((u1 - u0) * i) / N, Math.min(vmax, v0 + ((v1 - v0) * j) / N), tmp, 0.004);
-					tmp.toArray(arr, (i * (N + 1) + j) * 3);
-				}
-			patchGeo.attributes.position.needsUpdate = true;
-			patchGeo.computeVertexNormals();
-			patchGeo.computeBoundingSphere();
-			// the rim of the disk
-			const ra = rim.geometry.attributes.position.array as Float32Array;
-			for (let k = 0; k < RIM; k++) {
-				const t = k / RIM;
-				let u: number;
-				let v: number;
-				if (built === 'torus') {
-					const q = t * 4;
-					const f = q % 1;
-					if (q < 1) [u, v] = [u0 + (u1 - u0) * f, v0];
-					else if (q < 2) [u, v] = [u1, v0 + (v1 - v0) * f];
-					else if (q < 3) [u, v] = [u1 - (u1 - u0) * f, v1];
-					else [u, v] = [u0, v1 - (v1 - v0) * f];
-				} else [u, v] = [t, v0];
-				place(u, v, tmp, 0.03);
-				tmp.toArray(ra, k * 3);
+			clock += dt;
+			const q = (clock * 0.3) % 4;
+			rimPoint('torus', q, cur.s, p);
+			runner.position.set(p.x, p.y, p.z);
+			labR.position.set(p.x, p.y + 0.3, p.z);
+			const side = Math.floor(q);
+			if (side !== lastSide) {
+				lastSide = side;
+				const color = side % 2 ? 'var(--teal)' : 'var(--gold-bright)';
+				labR.set(`<span style="color:${color}">${t('along', 'در راستای')} ${tex(words[side])}</span>`);
 			}
-			rim.geometry.attributes.position.needsUpdate = true;
-			rim.geometry.computeBoundingSphere();
-		}
-		const letters = ['a', 'b', 'a^{-1}', 'b^{-1}'];
-		function updateRunner(t: number) {
-			if (!runner) return;
-			runner.visible = built === 'torus' && cur.s > 0.999 && tgt.run > 0;
-			if (!runner.visible) {
-				runnerLabel?.show(false);
-				return;
-			}
-			const q = (t * 0.25) % 4;
-			const f = q % 1;
-			const seg = Math.floor(q);
-			let u: number;
-			let v: number;
-			if (seg === 0) [u, v] = [U0 + f, V0];
-			else if (seg === 1) [u, v] = [U0 + 1, V0 + f];
-			else if (seg === 2) [u, v] = [U0 + 1 - f, V0 + 1];
-			else [u, v] = [U0, V0 + 1 - f];
-			place(u, v, runner.position, 0.03);
-			if (!runnerLabel) runnerLabel = label(runner.position.clone(), '', { className: 'violet' });
-			runnerLabel.position.copy(runner.position);
-			runnerLabel.position.y += 0.3;
-			if (seg !== lastSeg) {
-				runnerLabel.set(tex(`\\text{along } ${letters[seg]}`));
-				lastSeg = seg;
-			}
-			runnerLabel.show(true);
-		}
-		let lastSeg = -1;
-
-		function targets(sh: 'torus' | 'sphere', st: number) {
-			if (sh === 'torus') {
-				tgt.a = st >= 1 ? 1 : 0;
-				tgt.b = st >= 2 ? 1 : 0;
-				tgt.s = st >= 3 ? 1 : 0;
-				tgt.run = st >= 3 ? 1 : 0;
-			} else {
-				tgt.a = tgt.b = 0;
-				tgt.s = st >= 1 ? 1 : 0;
-				tgt.run = 0;
-			}
+			return true;
 		}
 
-		let prevStep = 0;
 		api = {
 			show(sh, st) {
 				if (sh !== built) {
-					build(sh);
-					cur.a = cur.b = cur.s = 0;
-					prevStep = 0;
+					built = sh;
+					Object.assign(cur, { a: 0, b: 0, disk: 0, s: 0 });
 				}
-				// stepping backwards jumps; stepping forwards animates
-				const back = st < prevStep;
-				prevStep = st;
-				targets(sh, st);
-				if (reducedMotion || back) {
-					cur.a = tgt.a;
-					cur.b = tgt.b;
-					cur.s = tgt.s;
-				}
-				setDraw(tubes.a, cur.a);
-				setDraw(tubes.b, cur.b);
-				updatePatch(cur.s);
+				goal = { a: st.a, b: st.b, disk: st.disk, s: st.s };
+				// what is taken away again goes at once; what is added grows
+				for (const k of ['a', 'b', 'disk', 's'] as const) if (reducedMotion || goal[k] < cur[k]) cur[k] = goal[k];
+				paint();
+				run(0);
 				invalidate();
 			}
 		};
-		api.show(shape, step);
+		api.show(shape, now);
 
-		let clock = 0;
 		return {
-			update(t: number, dt: number) {
+			update(_t: number, dt: number) {
 				let moved = false;
-				const go = (k: 'a' | 'b' | 's', speed: number) => {
-					if (Math.abs(cur[k] - tgt[k]) < 1e-4) return;
-					const dir = Math.sign(tgt[k] - cur[k]);
-					cur[k] = Math.min(1, Math.max(0, cur[k] + dir * dt * speed));
-					if ((dir > 0 && cur[k] > tgt[k]) || (dir < 0 && cur[k] < tgt[k])) cur[k] = tgt[k];
+				const speed = { a: 0.8, b: 0.8, disk: 1.6, s: 0.24 };
+				for (const k of ['a', 'b', 'disk', 's'] as const) {
+					if (cur[k] === goal[k]) continue;
+					cur[k] = Math.min(goal[k], cur[k] + dt * speed[k]);
 					moved = true;
-				};
-				go('a', 0.8);
-				if (cur.a >= tgt.a) go('b', 0.8);
-				if (cur.b >= tgt.b && cur.a >= tgt.a) go('s', 0.42);
-				if (moved) {
-					setDraw(tubes.a, ease(cur.a));
-					setDraw(tubes.b, ease(cur.b));
-					updatePatch(ease(cur.s));
+					break; // one after another
 				}
-				const running = cur.s > 0.999 && tgt.run > 0;
-				if (running) clock += dt;
-				else clock = 0;
-				updateRunner(clock);
-				void t;
-				// the runner circling the finished torus is ambient motion
+				if (moved) paint();
+				const running = run(dt);
+				// the travelling bead is ambient motion
 				return moved ? true : running ? undefined : false;
 			},
 			dispose() {
 				offFit();
+				disposeTree(loops);
 				api = null;
 			}
 		};
 	}
+
+	const shapes = $derived([
+		{ value: 'torus' as const, label: t('Torus', 'چنبره') },
+		{ value: 'sphere' as const, label: t('Sphere', 'کره') }
+	]);
 </script>
 
-<Scene3D
-	{setup}
-	height={420}
-	camera={{ position: [0, 3.0, 5.2], fov: 40 }}
-	controls={{ autoRotate: true, autoRotateSpeed: 0.35 }}
-	label="A torus built from cells: a point, two loops through it, and a disk whose edge is glued along the loops"
-/>
+<div class="stage">
+	<Scene3D
+		{setup}
+		height={440}
+		camera={{ position: [0, 4.1, 4.5], fov: 40 }}
+		controls={{ autoRotate: true, autoRotateSpeed: 0.35 }}
+		label={t('A shape built from cells: a point, loops through it, and a disk whose rim is glued to them', 'شکلی که از سلول‌ها ساخته می‌شود: یک نقطه، طوقه‌هایی که از آن می‌گذرند، و قرصی که لبه‌اش به آن‌ها می‌چسبد')}
+	/>
+</div>
 <div class="readout ui" aria-live="polite">
 	<div class="cells">
-		<span><b>{cells[0]}</b> point{cells[0] === 1 ? '' : 's'}</span>
-		<span><b>{cells[1]}</b> {cells[1] === 1 ? 'loop' : 'loops'}</span>
-		<span><b>{cells[2]}</b> {cells[2] === 1 ? 'disk' : 'disks'}</span>
+		<span>{t('Built so far:', 'تا اینجا:')}</span>
+		<span>{@render count(cells[0], ['point', 'points'], 'نقطه')}</span>
+		<span>{@render count(cells[1], ['loop', 'loops'], 'طوقه')}</span>
+		<span>{@render count(cells[2], ['disk', 'disks'], 'قرص')}</span>
 	</div>
 	<div class="alt">
 		<TeX tex={`c_0 - c_1 + c_2 = ${cells[0]} - ${cells[1]} + ${cells[2]} = ${cells[0] - cells[1] + cells[2]}`} />
 	</div>
 </div>
 <div class="bar ui">
-	<Segmented
-		bind:value={shape}
-		options={[
-			{ value: 'torus', label: 'Torus' },
-			{ value: 'sphere', label: 'Sphere' }
-		]}
-		label="Shape"
-	/>
-	<StepControls bind:step {count} labels={labelsFor[shape]} interval={3200} />
+	<Segmented bind:value={shape} options={shapes} label={t('Shape', 'شکل')} onchange={() => (step = 0)} />
+	<StepControls bind:step count={steps.length} labels={steps.map((s) => s.label)} interval={3600} />
 </div>
+
+{#snippet count(n: number, en: [string, string], fa: string)}
+	<b>{num(n)}</b> {t(en[n === 1 ? 0 : 1], fa)}
+{/snippet}
 
 <style>
 	.readout {
@@ -339,7 +247,9 @@
 	}
 	.cells {
 		display: flex;
-		gap: 0.9rem;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0 0.9rem;
 	}
 	.cells b {
 		color: var(--gold-bright);
