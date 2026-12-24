@@ -138,7 +138,7 @@
 <h3 id="circulation-and-curl">گردش و کرل</h3>
 
 <p>طوقه را آن‌قدر کوچک کنید که مربع ریزی به ضلع \(h\) شود که گوشهٔ پایین و چپش در \((x, y)\) است، و آن را پادساعتگرد بپیمایید. در طول ضلع پایین (رو به شرق) کار تقریباً \(P(x, y)\,h\) است و در طول ضلع بالا (رو به غرب) تقریباً \(-P(x, y + h)\,h\). این دو با هم می‌شوند \(-\big(P(x, y+h) - P(x, y)\big)\,h \approx -\tfrac{\partial P}{\partial y}\,h^2\). به همین ترتیب از ضلع‌های راست و چپ \(\tfrac{\partial Q}{\partial x}\,h^2\) به دست می‌آید. پس گردش دور این مربع ریز تقریباً چنین است:</p>
-\[ \Big(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\Big)\,h^2 \;=\; \operatorname{curl}\mathbf F \times \text{مساحت.} \]
+\[ \Big(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\Big)\,h^2 \;=\; \operatorname{curl}\mathbf F \times \text{مساحت}. \]
 
 <Definition id="def-curl" title="کرل (در صفحه)">
 	<p><dfn>کرلِ</dfn> (curl) میدانِ \(\mathbf F = (P, Q)\) برابر است با \(\operatorname{curl}\mathbf F = \dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\): گردش به ازای واحد مساحت، دور یک طوقهٔ ریزِ پادساعتگرد.</p>
@@ -153,7 +153,7 @@
 <h3 id="flux-and-divergence">شار و دیورژانس</h3>
 
 <p>گردش، جریان را <em>در طول</em> یک خم می‌سنجد. پرسش طبیعیِ دیگر این است که چقدر از <em>عرض</em> آن می‌گذرد. <dfn>شارِ</dfn> (flux) بیرون‌روندهٔ \(\mathbf F\) از یک خم بسته \(\oint \mathbf F\cdot\mathbf n\,ds\) است، که در آن \(\mathbf n\) پیکانِ یکهٔ عمود بر خم و رو به بیرون است و \(ds\) طول یک تکهٔ کوچک. به مربع ریز برگردیم. شاره از ضلع شرقی با آهنگِ تقریباً \(P(x + h, y)\,h\) بیرون می‌رود و از ضلع غربی با آهنگِ تقریباً \(P(x, y)\,h\) وارد می‌شود، پس مقدار خالصِ خروج تقریباً \(\tfrac{\partial P}{\partial x}\,h^2\) است؛ ضلع‌های شمالی و جنوبی به همین شیوه \(Q\) را مقایسه می‌کنند. پس شار بیرون‌رونده از یک مربع ریز تقریباً چنین است:</p>
-\[ \Big(\frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y}\Big)\,h^2 \;=\; \operatorname{div}\mathbf F \times\text{مساحت.} \]
+\[ \Big(\frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y}\Big)\,h^2 \;=\; \operatorname{div}\mathbf F \times\text{مساحت}. \]
 <p><dfn>دیورژانس</dfn> (divergence)، \(\operatorname{div}\mathbf F = \tfrac{\partial P}{\partial x} + \tfrac{\partial Q}{\partial y}\)، خروج به ازای واحد مساحت است: مثبت در چشمه، که شاره پدید می‌آید؛ منفی در چاه، که شاره ناپدید می‌شود. چشمهٔ \((x, y)\) همه‌جا دیورژانسِ \(2\) دارد؛ دیورژانسِ دوران \(0\) است.</p>
 
 <h3 id="greens-theorem">قضیهٔ گرین</h3>
