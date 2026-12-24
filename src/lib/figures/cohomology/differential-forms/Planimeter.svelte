@@ -154,7 +154,7 @@
 	<div class="readout">
 		<div>
 			<span class="cap ui gold">{t('Roll of the wheel × length of its arm', 'غلتش چرخ × طول بازویش')}</span>
-			<TeX tex={`${fmtTeX(roll, 2)}${cm} \\times ${link.L}${cm} = ${fmtTeX(roll * link.L, 2)}${cm}^2`} />
+			<TeX tex={`${fmtTeX(roll, 2)}${cm} \\times ${link.L}${cm} \\approx ${fmtTeX(roll * link.L, 2)}${cm}^2`} />
 		</div>
 		<div>
 			<span class="cap ui teal">{t('Area of the region', 'مساحت ناحیه')}</span>

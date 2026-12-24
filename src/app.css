@@ -124,6 +124,8 @@ body {
 	line-height: 1.72;
 	font-weight: 400;
 	font-optical-sizing: auto;
+	/* the heading face has old-style figures by default, whose 0 reads as an o and whose 1 as an ı */
+	font-variant-numeric: lining-nums;
 	color: var(--ink);
 	background:
 		radial-gradient(1200px 520px at 50% -140px, rgba(232, 190, 110, 0.13), transparent 70%),

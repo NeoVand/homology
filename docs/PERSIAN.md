@@ -298,6 +298,17 @@ Use exactly these words, in chapters, figures and glossary alike:
 | differential form, `\(k\)`-form | فرم دیفرانسیل، `\(k\)`-فرم |
 | wedge product; exterior derivative | ضرب گوه‌ای؛ مشتق خارجی |
 | closed form, exact form | فرم بسته، فرم دقیق |
+| derivative; integral; double integral | مشتق؛ انتگرال؛ انتگرال دوگانه |
+| fundamental theorem of calculus; quotient rule | قضیهٔ اساسی حسابان؛ قاعدهٔ مشتقِ خارج‌قسمت |
+| Green, Kelvin–Stokes, divergence, gradient theorem | قضیهٔ گرین، کلوین–استوکس، دیورژانس، گرادیان |
+| conservative; circulation; work; dot product | پایستار؛ گردش؛ کار؛ ضرب داخلی |
+| source / sink; eddy; paddle wheel; fluid | چشمه / چاه؛ گردابه؛ چرخ پره‌دار؛ شاره |
+| outward flux; shear; telescoping; planimeter | شار بیرون‌رونده؛ برشی؛ تلسکوپی؛ پلانی‌متر |
+| stack of sheets; sheet-end; “outward first” | پشتهٔ ورقه‌ها؛ سرِ ورقه؛ «اول رو به بیرون» |
+| signed / oriented area; basic form | مساحت علامت‌دار / جهت‌دار؛ فرم پایه‌ای |
+| mixed partials; partition of unity | مشتق‌های جزئیِ آمیخته؛ افراز واحد |
+| pairing; de Rham ladder | جفت‌سازی؛ نردبان دِرام |
+| parallelepiped; punctured plane | متوازی‌السطوح؛ صفحهٔ سوراخ‌دار |
 | pullback, pushforward | پس‌کشی، پیش‌رانی |
 | line integral; gradient, curl, divergence | انتگرال خط؛ گرادیان، کرل، دیورژانس |
 | flux; potential; vortex; flow | شار؛ پتانسیل؛ گرداب؛ جریان |
