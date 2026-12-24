@@ -647,7 +647,8 @@
 <Theorem title="Homotopy invariance of the fundamental group">
 	<p>
 		If \(f\colon X \to Y\) is a homotopy equivalence, then \(f_*\colon \pi_1(X, x_0) \to \pi_1(Y, f(x_0))\) is an isomorphism. In
-		particular, homeomorphic spaces, and more generally homotopy-equivalent spaces, have isomorphic fundamental groups.
+		particular, homeomorphic spaces, and more generally homotopy-equivalent spaces, have isomorphic fundamental groups at basepoints
+		that correspond.
 		<Cite k="hatcher2002" loc="Prop. 1.18" />
 	</p>
 </Theorem>
@@ -660,7 +661,7 @@
 </Definition>
 
 <p>
-	Every convex set is simply connected: the straight-line film \(H(s,t) = (1-t)\,\alpha(s) + t\,x_0\) shrinks any loop \(\alpha\) to
+	Every non-empty convex set is simply connected: the straight-line film \(H(s,t) = (1-t)\,\alpha(s) + t\,x_0\) shrinks any loop \(\alpha\) to
 	\(x_0\), and the basepoint never moves because \(\alpha(0) = \alpha(1) = x_0\). By homotopy invariance, so is every contractible space.
 	Now compare a sphere with a torus.
 </p>
