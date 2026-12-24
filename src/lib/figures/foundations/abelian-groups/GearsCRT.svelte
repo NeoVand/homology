@@ -2,7 +2,9 @@
 	// Two clocks, with m and n hours, tick together: the element (1, 1) of
 	// ℤ/m ⊕ ℤ/n, added again and again. On the m × n grid (a torus: leave one
 	// edge, re-enter at the opposite one) the walk visits every cell exactly
-	// when gcd(m, n) = 1 — and then ℤ/m ⊕ ℤ/n is cyclic, ≅ ℤ/mn.
+	// when gcd(m, n) = 1 — and then ℤ/m ⊕ ℤ/n is cyclic, ≅ ℤ/mn. Each cell keeps
+	// the number of the step that reached it, so a full grid is a table of the
+	// Chinese remainder theorem. The verdict appears only when the walk is home.
 	import { onDestroy } from 'svelte';
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import { cubicInOut } from 'svelte/easing';
@@ -19,9 +21,11 @@
 	let cw = $state(700);
 	let timer: ReturnType<typeof setInterval> | undefined;
 
+	// long walks go faster, so that none takes more than about ten seconds
+	const tick = $derived(prefersReducedMotion.current ? 250 : Math.max(170, Math.min(650, 10000 / lcm(m, n))));
 	const hand = new Tween(0, { duration: 420, easing: cubicInOut });
 	$effect(() => {
-		hand.set(k, { duration: prefersReducedMotion.current ? 0 : 420 });
+		hand.set(k, { duration: prefersReducedMotion.current ? 0 : Math.min(420, tick * 0.8) });
 	});
 	$effect(() => {
 		void m;
@@ -33,7 +37,9 @@
 
 	const L = $derived(lcm(m, n));
 	const cyclic = $derived(gcd(m, n) === 1);
-	const visited = $derived(new Set(Array.from({ length: Math.min(k, L) + 1 }, (_, i) => `${i % m},${i % n}`)));
+	const home = $derived(k >= L);
+	/** the step at which each visited cell was first reached */
+	const visited = $derived(new Map(Array.from({ length: Math.min(k + 1, L) }, (_, i) => [`${i % m},${i % n}`, i])));
 
 	function stepOnce() {
 		k = k + 1;
@@ -49,7 +55,7 @@
 			hand.set(0, { duration: 0 });
 		}
 		playing = true;
-		timer = setInterval(stepOnce, prefersReducedMotion.current ? 250 : 650);
+		timer = setInterval(stepOnce, tick);
 	}
 	function stop() {
 		playing = false;
@@ -64,18 +70,20 @@
 
 	const narrow = $derived(cw < 560);
 	const W = $derived(narrow ? 400 : 640);
-	const Hh = $derived(narrow ? 490 : 300);
+	const Hh = $derived(narrow ? 500 : 300);
 	const r = 52;
 	const dial1 = $derived<[number, number]>(narrow ? [W / 2 - 96, 96] : [96, 146]);
 	const dial2 = $derived<[number, number]>(narrow ? [W / 2 + 96, 96] : [268, 146]);
 	const gx0 = $derived(narrow ? 40 : 372);
-	const gy0 = $derived(narrow ? 214 : 40);
+	const gy0 = $derived(narrow ? 232 : 40);
 	const gw = $derived(narrow ? W - 80 : 248);
 	const cell = $derived(Math.min(gw / n, (narrow ? 250 : 220) / m));
 	const gridW = $derived(cell * n);
 	const gridH = $derived(cell * m);
 	const gx = $derived(gx0 + (gw - gridW) / 2);
 	const gy = $derived(gy0 + ((narrow ? 250 : 220) - gridH) / 2);
+
+	const stepSize = $derived(Math.min(26, cell * 0.5));
 
 	const at = (c: [number, number], hours: number, h: number, rad = r): [number, number] => {
 		const a = -Math.PI / 2 + (2 * Math.PI * h) / hours;
@@ -136,13 +144,18 @@
 					width={cell - 4}
 					height={cell - 4}
 					rx="4"
-					fill={cur ? 'rgba(242,208,143,0.55)' : on ? 'rgba(242,208,143,0.18)' : 'rgba(255,255,255,0.03)'}
-					stroke={cur ? '#f2d08f' : 'rgba(255,255,255,0.06)'}
+					fill={cur ? 'rgba(242,208,143,0.42)' : on ? 'rgba(242,208,143,0.16)' : home ? 'rgba(240,112,128,0.1)' : 'rgba(255,255,255,0.03)'}
+					stroke={cur ? '#f2d08f' : home && !on ? 'rgba(240,112,128,0.45)' : 'rgba(255,255,255,0.06)'}
+					stroke-dasharray={home && !on ? '4 4' : undefined}
 				/>
 			{/each}
 		{/each}
 		{#each segs as s, i (i)}
-			<line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke="#f2d08f" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+			<line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke="#f2d08f" stroke-width="1.6" stroke-linecap="round" opacity="0.3" />
+		{/each}
+		{#each visited as [key, i] (key)}
+			{@const c = cellC(i % m, i % n)}
+			<text x={c[0]} y={c[1] + stepSize * 0.36} text-anchor="middle" class="stepno" style="font-size:{stepSize}px">{i}</text>
 		{/each}
 		{#each Array.from({ length: m }, (_, a) => a) as a (a)}
 			<text x={gx - 8} y={gy + (a + 0.5) * cell + 4} text-anchor="end" class="num">{a}</text>
@@ -155,19 +168,24 @@
 		<div>
 			after <b>{k}</b> step{k === 1 ? '' : 's'}: <TeX tex={`${k}\\cdot(1, 1) = (${k % m}, ${k % n})`} />
 		</div>
-		<div class="dim">
-			Both hands are back at 0 after <TeX tex={`\\operatorname{lcm}(${m}, ${n}) = ${L}`} /> steps, having visited {L} of
-			the {m * n} pairs.
-		</div>
-		<div class="verdict" class:yes={cyclic}>
-			{#if cyclic}
-				Every pair is reached, so <TeX tex="(1,1)" /> generates everything:
-				<TeX tex={`\\mathbb{Z}/${m} \\oplus \\mathbb{Z}/${n} \\cong \\mathbb{Z}/${m * n}`} />.
-			{:else}
-				Only {L} of {m * n} pairs. No element has order more than {L}, so
-				<TeX tex={`\\mathbb{Z}/${m} \\oplus \\mathbb{Z}/${n}`} /> is <em>not</em> cyclic.
-			{/if}
-		</div>
+		{#if !home}
+			<div class="dim">
+				Will the walk reach all {m * n} cells before both hands are back at 0?
+			</div>
+		{:else}
+			<div class="dim">
+				Both hands are back at 0 for the first time, after <TeX tex={`\\operatorname{lcm}(${m}, ${n}) = ${L}`} /> steps.
+			</div>
+			<div class="verdict" class:yes={cyclic}>
+				{#if cyclic}
+					All {m * n} pairs were reached, so <TeX tex="(1,1)" /> generates everything:
+					<TeX tex={`\\mathbb{Z}/${m} \\oplus \\mathbb{Z}/${n} \\cong \\mathbb{Z}/${m * n}`} />.
+				{:else}
+					Only {L} of the {m * n} pairs were reached. No element has order more than {L}, so
+					<TeX tex={`\\mathbb{Z}/${m} \\oplus \\mathbb{Z}/${n}`} /> is <em>not</em> cyclic.
+				{/if}
+			</div>
+		{/if}
 	</div>
 </div>
 <Controls>
@@ -198,6 +216,13 @@
 		color: var(--ink);
 		line-height: 1.7;
 		padding: 0.3rem 0.6rem 0.7rem;
+		min-height: 5.6rem;
+	}
+	.stepno {
+		font-family: var(--font-ui);
+		font-weight: 600;
+		fill: var(--gold-pale) !important;
+		pointer-events: none;
 	}
 	.dim {
 		color: var(--ink-dim);
@@ -233,6 +258,9 @@
 	@container figure (max-width: 34rem) {
 		.num {
 			font-size: 14px !important;
+		}
+		.read {
+			min-height: 9.8rem;
 		}
 	}
 </style>
