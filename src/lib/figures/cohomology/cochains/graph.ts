@@ -263,3 +263,42 @@ export function signed(x: number, plus = true): string {
 	if (x === 0) return '0';
 	return x < 0 ? `−${Math.abs(x)}` : plus ? `+${x}` : String(x);
 }
+
+/** A formula or a sum of money inside Persian text: an invisible isolate keeps it from left to right. */
+export const ltr = (s: string) => `\u2066${s}\u2069`;
+
+/** A signed number inside Persian text, with the sign in front of it. */
+export const isolated = (x: number, plus = true) => ltr(signed(x, plus));
+
+/**
+ * The edge of a region of triangles, each listed in its own cyclic direction:
+ * the directed sides that no neighbour in the region walks the other way.
+ * They come as closed walks (a region with a hole has more than one).
+ */
+export function regionEdge(tris: [number, number, number][]): number[][] {
+	const sides = new Map<string, [number, number]>();
+	for (const [a, b, c] of tris)
+		for (const [x, y] of [
+			[a, b],
+			[b, c],
+			[c, a]
+		] as [number, number][]) {
+			if (sides.has(`${y},${x}`)) sides.delete(`${y},${x}`);
+			else sides.set(`${x},${y}`, [x, y]);
+		}
+	const walks: number[][] = [];
+	while (sides.size) {
+		const [key, first] = sides.entries().next().value as [string, [number, number]];
+		sides.delete(key);
+		const walk = [...first];
+		for (;;) {
+			const at = walk[walk.length - 1];
+			const hit = [...sides].find(([, s]) => s[0] === at);
+			if (!hit) break;
+			sides.delete(hit[0]);
+			walk.push(hit[1][1]);
+		}
+		walks.push(walk);
+	}
+	return walks;
+}
