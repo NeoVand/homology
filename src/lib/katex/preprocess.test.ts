@@ -71,6 +71,11 @@ describe('the KaTeX preprocessor', () => {
 		expect(run('{#if fa}<p>فارسی</p>{:else}<p>so \\(x\\).</p>{/if}')).toContain('mpunct');
 	});
 
+	it('keeps a dimension typed in Persian digits with its noun', () => {
+		expect(run('<p>یک ۲-خمینه</p>')).toBe('<p>یک ۲-\u2060خمینه</p>');
+		expect(run('<p>سال‌های ۱۸۹۵-۱۹۰۴</p>')).toBe('<p>سال‌های ۱۸۹۵-۱۹۰۴</p>');
+	});
+
 	it('gives every formula an accessible name', () => {
 		const code = run('<p>\\(\\cyc{z} = \\partial c\\)</p>');
 		expect(code).toContain('role=\\"math\\" aria-label=\\"{z} = \\\\partial c\\"');

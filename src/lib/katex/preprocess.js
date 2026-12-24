@@ -214,6 +214,14 @@ function transform(src, filename) {
 			}
 		}
 
+		// A dimension typed in Persian digits stays with its noun: "۲-خمینه" gets a
+		// word joiner after the hyphen, where a line could otherwise break.
+		if (c === '-' && /[۰-۹]/.test(src[i - 1] ?? '') && /[\u0620-\u06d3]/.test(src[i + 1] ?? '')) {
+			out += '-\u2060';
+			i++;
+			continue;
+		}
+
 		const isInline = src.startsWith(OPEN_INLINE, i);
 		const isDisplay = !isInline && src.startsWith(OPEN_DISPLAY, i);
 		if ((isInline || isDisplay) && backslashesBefore(src, i) % 2 === 0) {
@@ -265,7 +273,7 @@ export function katexPreprocess(options = {}) {
 		markup({ content, filename }) {
 			if (filename && !include.test(filename)) return;
 			if (filename && filename.includes('node_modules')) return;
-			if (!content.includes(OPEN_INLINE) && !content.includes(OPEN_DISPLAY) && !/\s—/.test(content)) return;
+			if (!content.includes(OPEN_INLINE) && !content.includes(OPEN_DISPLAY) && !/\s—/.test(content) && !/[۰-۹]-[\u0620-\u06d3]/.test(content)) return;
 
 			// Mask <script> and <style> blocks so they are never touched.
 			/** @type {string[]} */

@@ -3,6 +3,8 @@
 	// generous invisible hit area, a focus ring, and arrow-key support. It reports
 	// positions in the user units of the SVG it sits in; the figure decides what
 	// a position means (and clamps it).
+	import { t } from '$lib/i18n';
+
 	let {
 		x,
 		y,
@@ -76,7 +78,7 @@
 	style="--c:{color}"
 	transform="translate({x} {y})"
 	role="button"
-	aria-roledescription="draggable point"
+	aria-roledescription={t('draggable point', 'نقطهٔ کشیدنی')}
 	tabindex="0"
 	aria-label={valuetext ? `${label} (${valuetext})` : label}
 	onpointerdown={down}

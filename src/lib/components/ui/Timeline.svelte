@@ -104,7 +104,7 @@
 		style="--p:{pct}%"
 	/>
 	{#if to}<span class="end">{to}</span>{/if}
-	{#if readout}<output class="val nums">{readout(value)}</output>{/if}
+	{#if readout}<output class="val nums" dir="auto">{readout(value)}</output>{/if}
 </div>
 
 <style>

@@ -112,6 +112,7 @@
 	}
 	.dots {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 	}
 	/* 8px dots in 20px hit areas */
