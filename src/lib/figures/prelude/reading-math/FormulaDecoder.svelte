@@ -149,12 +149,12 @@
 		line-height: 1.5;
 	}
 	.where {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35em;
 		font-size: 0.76rem;
 		color: var(--gold);
 		text-decoration: none;
-	}
-	.where :global(svg) {
-		margin-inline: 0.35em; /* an svg keeps left-to-right margins in both editions */
 	}
 	.where:hover {
 		color: var(--gold-pale);
