@@ -136,7 +136,7 @@
 				class="kb"
 				class:on={x === b}
 				disabled={!validB(a, x)}
-				title={validB(a, x) ? '' : t(`g∘f would not be zero: ${a}·${x} is not 0 in ℤ/${n}`, isolateMath(`آن وقت g∘f صفر نمی‌شد: ${a}·${x} در ℤ/${n} صفر نیست`))}
+				title={validB(a, x) ? '' : t(`g∘f would not be zero: ${a}·${x} is not 0 in ℤ/${n}`, isolateMath(`آن‌وقت g∘f صفر نمی‌شد: ${a}·${x} در ℤ/${n} صفر نیست`))}
 				onclick={() => (b = x)}>{x}</button
 			>
 		{/each}

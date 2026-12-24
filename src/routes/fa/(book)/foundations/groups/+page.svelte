@@ -58,7 +58,7 @@
 			title: 'Group theory, abstraction, and the 196,883-dimensional monster',
 			author: '3Blue1Brown (Grant Sanderson)',
 			url: 'https://www.3blue1brown.com/lessons/groups-and-monsters/',
-			note: 'جستاری ویدیویی دربارهٔ گروه‌ها به‌عنوان گردایهٔ تقارن‌ها که گام به گام به «هیولا» می‌رسد، گروهی که عضوهایش را می‌توان تقارن‌های فضایی با ۱۹۶٬۸۸۳ بُعد تصور کرد.',
+			note: 'جستاری ویدئویی دربارهٔ گروه‌ها به‌عنوان گردایهٔ تقارن‌ها که گام به گام به «هیولا» می‌رسد، گروهی که عضوهایش را می‌توان تقارن‌های فضایی با ۱۹۶٬۸۸۳ بُعد تصور کرد.',
 			kind: 'video' as const,
 			free: true
 		},

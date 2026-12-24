@@ -22,7 +22,7 @@
 		book: t('Book', 'کتاب'),
 		paper: t('Paper', 'مقاله'),
 		notes: t('Lecture notes', 'درس‌نامه'),
-		video: t('Video', 'ویدیو'),
+		video: t('Video', 'ویدئو'),
 		web: t('Web page', 'صفحهٔ وب'),
 		interactive: t('Interactive', 'تعاملی')
 	});

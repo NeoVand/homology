@@ -20,7 +20,7 @@
 	<title>{t('Open problems · Homology & Cohomology', 'مسئله‌های باز · همولوژی و کوهمولوژی')}</title>
 	<meta
 		name="description"
-		content={t('Questions nobody can answer yet, from every corner of the book — and a few famous ones that were answered, and how.', 'پرسش‌هایی از گوشه‌وکنار کتاب که هنوز کسی پاسخشان را نمی‌داند — و چند پرسشِ نام‌دار که پاسخ گرفتند، و چگونه.')}
+		content={t('Questions nobody can answer yet, from every corner of the book — and a few famous ones that were answered, and how.', 'پرسش‌هایی از گوشه‌وکنار کتاب که هنوز کسی پاسخشان را نمی‌داند — و چند پرسشِ نامدار که پاسخ گرفتند، و چگونه.')}
 	/>
 </svelte:head>
 
@@ -48,7 +48,7 @@
 	<header class="head">
 		<p class="eyebrow">{t('Reference', 'مرجع')}</p>
 		<h1 class="gold-text">{t('Open Problems', 'مسئله‌های باز')}</h1>
-		<p class="sub">{t('Questions nobody can answer yet, from every corner of the book, and a few famous ones that were answered.', 'پرسش‌هایی از گوشه‌وکنار کتاب که هنوز کسی پاسخشان را نمی‌داند، و چند پرسشِ نام‌دار که پاسخ گرفته‌اند.')}</p>
+		<p class="sub">{t('Questions nobody can answer yet, from every corner of the book, and a few famous ones that were answered.', 'پرسش‌هایی از گوشه‌وکنار کتاب که هنوز کسی پاسخشان را نمی‌داند، و چند پرسشِ نامدار که پاسخ گرفته‌اند.')}</p>
 		<Ornament width={200} />
 	</header>
 

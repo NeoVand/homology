@@ -34,6 +34,11 @@ clear, warm, exact.
 - Half-space (ZWNJ, U+200C) in می‌شود، نمی‌داند، کتاب‌ها، بزرگ‌تر، خانه‌ای،
   هم‌ریختی، یک‌به‌یک، به‌طور، به‌ویژه، بی‌نهایت، پیش‌نگاره. Write «ها» attached
   with a half-space, never with a space. «آنگاه» (then) is one joined word.
+- One spelling for each word. With a half-space: به‌جای (instead of), به‌صورت،
+  به‌ازای، به‌عنوان، چنان‌که، آن‌وقت، همه‌جا، هیچ‌جا، هیچ‌وقت، بی‌آنکه، یک‌جا، یک‌راست،
+  یک‌باره، یک‌دست، درس‌نامه، هم‌سو. Joined: پادساعتگرد، ساعتگرد، لایبنیتس، نیمرخ،
+  گردنبند، گمشده، یکپارچه، دوعضوی. And ویدئو, not ویدیو. But «به جای اول برگشت»
+  (back to the first *place*) keeps its space.
 - Ezafe after silent ه is «هٔ» (ه + U+0654): «نظریهٔ گره», «ردهٔ همولوژی». Not
   «ه‌ی» and not «ۀ».
 - Persian letters only: ی and ک (never ي or ك). Persian digits in prose, as

@@ -84,7 +84,7 @@
 			label={tr('Surface', 'رویه')}
 		/>
 		<div class="btns">
-			<Button onclick={align}>{tr('Align neighbours', 'همسو کردن همسایه‌ها')}</Button>
+			<Button onclick={align}>{tr('Align neighbours', 'هم‌سو کردن همسایه‌ها')}</Button>
 			<Button onclick={ccwAll}>{tr('All counterclockwise', 'همه پادساعتگرد')}</Button>
 			<Button onclick={scramble}>{tr('Scramble', 'به هم ریختن')}</Button>
 		</div>

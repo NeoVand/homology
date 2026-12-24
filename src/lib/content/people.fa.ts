@@ -6,7 +6,7 @@ export const peopleFa: Record<string, string> = {
 	'liu-hui': 'لیو هویی',
 	kepler: 'یوهانس کپلر',
 	descartes: 'رنه دکارت',
-	leibniz: 'گوتفرید ویلهلم لایب‌نیتس',
+	leibniz: 'گوتفرید ویلهلم لایبنیتس',
 	euler: 'لئونهارت اویلر',
 	lagrange: 'ژوزف-لوئی لاگرانژ',
 	gauss: 'کارل فریدریش گاوس',

@@ -101,7 +101,7 @@
 				),
 				t(
 					String.raw`The composite \(g\circ f\colon X\to Z\), read “\(g\) after \(f\)”: \((g\circ f)(x) = g(f(x))\). It sends each person straight to their country.`,
-					String.raw`ترکیبِ \(g\circ f\colon X\to Z\)، بخوانید «\(g\) بعد از \(f\)»: \((g\circ f)(x) = g(f(x))\). این تابع هر کس را یکراست به کشورش می‌فرستد.`
+					String.raw`ترکیبِ \(g\circ f\colon X\to Z\)، بخوانید «\(g\) بعد از \(f\)»: \((g\circ f)(x) = g(f(x))\). این تابع هر کس را یک‌راست به کشورش می‌فرستد.`
 				)
 			][step] ?? ''
 		);
