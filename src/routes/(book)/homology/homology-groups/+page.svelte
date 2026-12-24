@@ -341,7 +341,7 @@
 
 \[ b_0 = 9 - 0 - 8 = 1, \qquad b_1 = 27 - 8 - 17 = 2, \qquad b_2 = 18 - 17 - 0 = 1. \]
 
-<p><strong>Two loops.</strong> Let \(a = [0,1] + [1,2] - [0,2]\) be the bottom row, walked left to right (it runs once around the hole of the doughnut), and \(b = [0,3] + [3,6] - [0,6]\) the left column, walked upward (once around the tube). Both are cycles. They are not boundaries, and no combination \(ma + nb\) other than \(0\) is a boundary either. Here is a pleasant way to see it.</p>
+<p><strong>Two loops.</strong> Let \(a = [0,1] + [1,2] - [0,2]\) be the bottom row, walked left to right (it runs once around the tube of the doughnut), and \(b = [0,3] + [3,6] - [0,6]\) the left column, walked upward (once around the hole). Both are cycles. They are not boundaries, and no combination \(ma + nb\) other than \(0\) is a boundary either. Here is a pleasant way to see it.</p>
 
 <Proof title="Why a and b are independent">
 	<p>For a 1-chain \(x\), let \(\varphi(x)\) be the signed number of times \(x\) crosses the right-hand seam of the square: each edge leaving column \(2\) to the right counts \(+1\) for each time \(x\) runs along it rightward and \(-1\) for each time leftward. Define \(\psi(x)\) the same way for the top seam, counting upward crossings. Both are homomorphisms to \(\Z\). The boundary of any triangle crosses each seam either not at all or once in each direction, so \(\varphi(\partial t) = \psi(\partial t) = 0\), and therefore \(\varphi\) and \(\psi\) vanish on every boundary. But \(\varphi(a) = 1\), \(\psi(a) = 0\), \(\varphi(b) = 0\), \(\psi(b) = 1\). If \(ma + nb = \partial c\), applying \(\varphi\) gives \(m = 0\) and applying \(\psi\) gives \(n = 0\).</p>
@@ -359,7 +359,7 @@
 
 <Figure num="3.3.6" title="The torus and its generators" hint="Drag to rotate · pick a view">
 	<TorusGenerators3D />
-	{#snippet caption()}The 3×3 torus wrapped onto a doughnut. The gold loop \(a\) runs once around the hole and the rose loop \(b\) once around the tube; their classes generate \(H_1 \cong \Z^2\). “Slide \(a\) to \(a'\)” pushes the gold loop from the bottom row to the middle row \(a'\) of the grid. The strip that it sweeps, six triangles painted violet, has the two loops as its rim: \(a - a' = \partial(\text{strip})\), so \([a'] = [a]\). “The 2-cycle” orients all 18 triangles coherently; their sum \(T\) has no boundary and generates \(H_2 \cong \Z\).{/snippet}
+	{#snippet caption()}The 3×3 torus wrapped onto a doughnut. The gold loop \(a\) runs once around the tube and the rose loop \(b\) once around the hole; their classes generate \(H_1 \cong \Z^2\). “Slide \(a\) to \(a'\)” pushes the gold loop from the bottom row to the middle row \(a'\) of the grid. The strip that it sweeps, six triangles painted violet, has the two loops as its rim: \(a - a' = \partial(\text{strip})\), so \([a'] = [a]\). “The 2-cycle” orients all 18 triangles coherently; their sum \(T\) has no boundary and generates \(H_2 \cong \Z\).{/snippet}
 </Figure>
 
 <h3 id="six-cells">The torus again, from six cells</h3>
@@ -381,7 +381,7 @@
 	{#snippet caption()}Hatcher’s two-triangle torus, labelled as in Figures 2.5.12 and 4.2.3. One vertex makes \(\partial_1\) zero; the two triangles share one rim, so \(\partial_2\) has two equal columns; one relation turns \(\Z^3\) into \(\Z^2\). In step 4, push the diagonal \(c\) across \(L\) and it becomes \(a\) followed by \(b\): \([c] = [a] + [b]\).{/snippet}
 </Figure>
 
-<p>Six cells, a few lines, and the same answer as fifty-four simplices: \(\Z, \Z^2, \Z\). The single relation deserves a picture of its own. In \(H_1\) it says \([c] = [a] + [b]\). The diagonal loop, which goes once around the hole and once around the tube, is homologous to “once around \(a\), then once around \(b\)”, because \(c - (a + b) = -\partial L\): push \(c\) across \(L\) and it becomes \(a\) followed by \(b\). That settles the claim about the \((1, 1)\) loop in <Ref to="homology/cycles-and-boundaries" />.</p>
+<p>Six cells, a few lines, and the same answer as fifty-four simplices: \(\Z, \Z^2, \Z\). The single relation deserves a picture of its own. In \(H_1\) it says \([c] = [a] + [b]\). The diagonal loop, which goes once around the tube and once around the hole, is homologous to “once around \(a\), then once around \(b\)”, because \(c - (a + b) = -\partial L\): push \(c\) across \(L\) and it becomes \(a\) followed by \(b\). That settles the claim about the \((1, 1)\) loop in <Ref to="homology/cycles-and-boundaries" />.</p>
 
 <p>Two different cuttings of one torus gave the same groups. Luck? No: in <Ref to="homology/invariance" /> we will see that homology depends only on the space, never on how it was cut, and that is what licenses shortcuts like this one. Aleph 0’s fourteen-minute video <em>What is algebraic topology?</em> does this computation on a single notebook page and then turns to exactly that worry <Cite k="aleph0-2025" />.</p>
 

@@ -76,10 +76,10 @@
 	// ── the torus, seen from outside and above, with the curves a, b, c of the square on it
 	const T = { x: 110, y: 86, R: 62, r: 27, s: 0.74 };
 	const c = Math.sqrt(1 - T.s * T.s);
-	/** the point of the square with coordinates (x, y), 0 ≤ x, y ≤ 1 */
+	/** the point of the square with coordinates (x, y), 0 ≤ x, y ≤ 1: a runs round the tube, b round the hole, as in 2.2 */
 	function onTorus(x: number, y: number): { p: P; front: boolean } {
-		const u = -118 * rad + 2 * Math.PI * x;
-		const v = 62 * rad + 2 * Math.PI * y;
+		const u = -118 * rad + 2 * Math.PI * y;
+		const v = 62 * rad - 2 * Math.PI * x;
 		const w = T.R + T.r * Math.cos(v);
 		return {
 			p: [T.x + w * Math.cos(u), T.y - (w * Math.sin(u) * T.s + T.r * Math.sin(v) * c)],
@@ -101,7 +101,7 @@
 		const [m, n] = [q(mid - 0.01).p, q(mid + 0.01).p];
 		return { col, parts: stretches(q), chev: chevAt(q(mid).p, [n[0] - m[0], n[1] - m[1]], 6), at: q(mid).p };
 	};
-	const curves = [torusCurve((s) => [s, 0], 0.2, cols[0]), torusCurve((s) => [0, s], 0.13, cols[1]), torusCurve((s) => [s, s], 0.93, cols[2])];
+	const curves = [torusCurve((s) => [s, 0], 0.12, cols[0]), torusCurve((s) => [0, s], 0.2, cols[1]), torusCurve((s) => [s, s], 0.24, cols[2])];
 </script>
 
 {#snippet curve(k: { col: string; parts: { d: string; front: boolean }[]; chev: string })}
@@ -179,9 +179,9 @@
 				<path d="{outline(1)} {outline(-1)}" class="body" />
 				{#each curves as k, i (i)}{@render curve(k)}{/each}
 				<circle cx={onTorus(0, 0).p[0]} cy={onTorus(0, 0).p[1]} r="5.5" class="v" />
-				<SvgTeX x={curves[0].at[0] + 14} y={curves[0].at[1] + 10} tex="a" size={17} color={cols[0]} w={24} h={24} />
-				<SvgTeX x={curves[1].at[0] - 15} y={curves[1].at[1] + 2} tex="b" size={17} color={cols[1]} w={24} h={24} />
-				<SvgTeX x={curves[2].at[0] - 6} y={curves[2].at[1] + 17} tex="c" size={17} color={cols[2]} w={24} h={24} />
+				<SvgTeX x={curves[0].at[0] - 14} y={curves[0].at[1] + 1} tex="a" size={17} color={cols[0]} w={24} h={24} />
+				<SvgTeX x={curves[1].at[0] + 14} y={curves[1].at[1] + 10} tex="b" size={17} color={cols[1]} w={24} h={24} />
+				<SvgTeX x={curves[2].at[0] - 4} y={curves[2].at[1] + 15} tex="c" size={17} color={cols[2]} w={24} h={24} />
 			</g>
 		</Svg>
 		<div class="t ui">{t('A torus', 'چنبره')}</div>

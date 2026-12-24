@@ -28,8 +28,8 @@
 	const triCount = T.K.count(2);
 
 	const readouts: Record<Mode, string> = $derived({
-		a: `a = [0,1] + [1,2] - [0,2]\\;\\;(\\text{${t('around the hole', 'دورِ حفره')}})`,
-		b: `b = [0,3] + [3,6] - [0,6]\\;\\;(\\text{${t('around the tube', 'دورِ لوله')}})`,
+		a: `a = [0,1] + [1,2] - [0,2]\\;\\;(\\text{${t('around the tube', 'دورِ لوله')}})`,
+		b: `b = [0,3] + [3,6] - [0,6]\\;\\;(\\text{${t('around the hole', 'دورِ حفره')}})`,
 		both: 'H_1 \\cong \\Z[a] \\oplus \\Z[b] \\cong \\Z^2',
 		slide: `a - a' = \\partial(\\text{${t('strip', 'نوار')}}) \\;\\Rightarrow\\; [a'] = [a]`,
 		shell: 'T = \\textstyle\\sum \\pm t,\\;\\; \\partial T = 0,\\;\\; H_2 = \\Z[T]'
@@ -119,10 +119,10 @@
 				lA2.show(m === 'slide' && s > 0.2);
 				if (m === 'slide') {
 					place(s);
-					mapPoint(map, [1.42, s], 0.2, lA2.position);
+					mapPoint(map, [2.3, s], 0.2, lA2.position);
 				}
 				paint.uHighlight.value = m === 'slide' ? 0.95 : m === 'shell' ? 0.5 : 0;
-				paint.uHighlightRect.value.set(-1, 2, -1, m === 'slide' ? s / 3 : 2);
+				paint.uHighlightRect.value.set(-1, m === 'slide' ? s / 3 : 2, -1, 2);
 				for (let i = 0; i < triCount; i++) cx.setTri(i, null);
 				cx.setOrientation(m === 'shell' ? eps : null, 0xd8ccff);
 				invalidate();
@@ -153,8 +153,8 @@
 		controls={{ autoRotate: true, autoRotateSpeed: 0.45 }}
 		camera={{ position: [0, 3.4, 5.6] }}
 		label={t(
-			'A glass torus triangulated by the 3 by 3 grid, with the loop a around the hole and the loop b around the tube.',
-			'چنبره‌ای شیشه‌ای که با شبکهٔ ۳ در ۳ مثلث‌بندی شده است، با طوقهٔ a به دور حفره و طوقهٔ b به دور لوله.'
+			'A glass torus triangulated by the 3 by 3 grid, with the loop a around the tube and the loop b around the hole.',
+			'چنبره‌ای شیشه‌ای که با شبکهٔ ۳ در ۳ مثلث‌بندی شده است، با طوقهٔ a به دور لوله و طوقهٔ b به دور حفره.'
 		)}
 	/>
 	<div class="ctl ui">
