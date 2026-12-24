@@ -108,6 +108,14 @@ export const entries: GlossaryEntry[] = [
 		see: ['function', 'image']
 	},
 	{
+		key: 'restriction',
+		term: 'Restriction (of a function)',
+		def: 'For \\(f\\colon X\\to Y\\) and \\(A\\subseteq X\\), the restriction \\(f|_A\\colon A\\to Y\\) is the same rule with the smaller domain \\(A\\): \\(f|_A(a) = f(a)\\).',
+		chapter,
+		anchor: 'functions',
+		see: ['function', 'domain']
+	},
+	{
 		key: 'image',
 		term: 'Image',
 		def: 'For \\(f\\colon X\\to Y\\) and \\(A\\subseteq X\\), the image \\(f(A) = \\{f(a) \\mid a\\in A\\}\\) is where the elements of \\(A\\) land. The image of \\(f\\) is \\(f(X)\\).',
