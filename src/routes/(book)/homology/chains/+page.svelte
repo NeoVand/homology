@@ -183,8 +183,8 @@
 \[ \partial(c + c') = \partial c + \partial c'. \]
 <p>
 	(Counting how often a face occurs in \(c + c'\) gives the count for \(c\) plus the count for \(c'\), minus twice the count for the simplices they share —
-	and minus twice anything is invisible mod 2.) A function between vector spaces that respects addition in this way is <em>linear</em>; so \(\partial_k\) is a
-	linear map, and like every linear map it can be written as a matrix. We will do that in <a href="#boundary-matrices">a later section</a>.
+	and minus twice anything is invisible mod 2.) A linear map must respect addition and multiplication by scalars, and over \(\Z/2\) the second
+	condition is free, since the only scalars are \(0\) and \(1\). So \(\partial_k\) is a <em>linear map</em>, and like every linear map it can be written as a matrix. We will do that in <a href="#boundary-matrices">a later section</a>.
 </p>
 
 <p>Now look at what \(\partial\) does to the objects of the last chapter.</p>
@@ -234,7 +234,7 @@
 <Proof>
 	<p>
 		Since \(\partial\) respects addition, it is enough to check the claim for a single simplex \(\sigma = [v_0, \dots, v_k]\); a chain is a sum of simplices,
-		and a sum of zeros is zero.
+		and a sum of zeros is zero. For \(k \leq 1\) there is nothing to count, because \(\partial_0 = 0\). So let \(k \geq 2\).
 	</p>
 	<p>
 		Every term of \(\partial\partial\sigma\) is a face \(\tau\) of \(\sigma\) of dimension \(k - 2\): it is \(\sigma\) with <em>two</em> vertices removed, say
@@ -244,11 +244,11 @@
 	</p>
 </Proof>
 
-<Figure num="3.2.2" title="∂∂ of a triangle">
+<Figure num="3.2.2" title="∂∂ of a triangle" hint="Switch between mod 2 and signs">
 	<TriangleBoundary />
 	{#snippet caption()}
 		The triangle \(\chn{\sigma}\) has three edges; together they have six endpoints, and each vertex is an endpoint of exactly two of them. Mod 2 the pairs
-		cancel. (The signs show the integer version of the same picture, which we reach in a moment: each pair is a \(+\) and a \(-\).)
+		cancel. (Switch to “with signs” for the integer version of the same picture, which we reach in a moment: each pair is then a \(+\) and a \(-\).)
 	{/snippet}
 </Figure>
 
@@ -261,8 +261,9 @@
 <Figure num="3.2.3" title="The boundary of a boundary, in 3D" hint="Step through · drag to rotate · mod 2 or with signs">
 	<TetraCascade />
 	{#snippet caption()}
-		A solid tetrahedron explodes into its four faces (\(\partial\sigma\), teal), and each face shows its three edges (\(\partial\partial\sigma\)). Every edge
-		turns up in two faces — the matching colours — and the two copies cancel. With signs on, the two copies of each edge point in opposite directions.
+		A solid tetrahedron opens into its four faces (\(\partial\sigma\), teal), and each face shows its three edges (\(\partial\partial\sigma\)). Bring the
+		faces back together: every edge turns up twice, in matching colours, and the two copies cancel. With signs on, the two copies of each edge point in
+		opposite directions.
 	{/snippet}
 </Figure>
 
@@ -283,7 +284,7 @@
 		Homology was born with whole-number coefficients: Poincaré’s “homologies” of 1895 related integer combinations of oriented pieces of a space, and could
 		be added like ordinary equations <Cite k="poincare1895,weibel1999" />. Coefficients mod 2 came later, in a 1908 paper of Heinrich Tietze <Cite k="tietze1908" />, and soon earned their
 		keep. In 1913 Oswald Veblen and James Alexander used them to extend Poincaré duality to every closed manifold, orientable or not
-		<Cite k="veblen-alexander1913" />. Alexander explained the appeal in 1922, in the paper that introduced what we now call Alexander duality: “The theory
+		<Cite k="veblen-alexander1913" />. Alexander explained the appeal in 1922, in the paper that proved what we now call Alexander duality: “The theory
 		of connectivity may be approached from two different angles depending on whether or not the notion of sense is developed and taken into consideration.
 		We have adopted the second and somewhat simpler point of view…” <Cite k="alexander1922" />. “Connectivity” was his word for homology, and “sense” means
 		orientation. Jean-Claude Hausmann quotes the passage at the start of his modern textbook on homology mod 2 <Cite k="hausmann2014" />.
@@ -398,7 +399,7 @@
 		</li>
 		<li>
 			<em>A formal sum is never “simplified” geometrically.</em> The chain \([0,1] + [1,2]\) is not equal to \([0,2]\), even though both run from \(0\) to
-			\(2\). They do have the same boundary, \(2 - 0\); whether they count as “the same” is a question of <em>homology</em>, for the next chapter.
+			\(2\). They do have the same boundary, \([2] - [0]\); whether they count as “the same” is a question of <em>homology</em>, for the next chapter.
 		</li>
 	</ul>
 </Warning>
@@ -408,15 +409,16 @@
 </p>
 \[ \partial[v_0, v_1] = v_1 - v_0. \]
 <p>
-	(We write a vertex \(v\) rather than \([v]\) when it appears in a 0-chain.) This is consistent with orientation: \(\partial[v_1, v_0] = v_0 - v_1 = -\partial
-	[v_0, v_1]\), just as \([v_1, v_0] = -[v_0, v_1]\). And on paths it does exactly what we want. Along the path \(0 \to 1 \to 2\),
+	(A vertex in a 0-chain is a 0-simplex, \([v]\). With letters we usually drop the brackets and write \(v_1 - v_0\); with numbers we keep them, \([1] - [0]\),
+	because \(1 - 0\) would look like arithmetic.) This is consistent with orientation: \(\partial[v_1, v_0] = v_0 - v_1 = -\partial[v_0, v_1]\), just as
+	\([v_1, v_0] = -[v_0, v_1]\). And on paths it does exactly what we want. Along the path \(0 \to 1 \to 2\),
 </p>
-\[ \partial\big([0,1] + [1,2]\big) = (1 - 0) + (2 - 1) = 2 - 0: \]
+\[ \partial\big([0,1] + [1,2]\big) = ([1] - [0]) + ([2] - [1]) = [2] - [0]: \]
 <p>
 	the middle vertex cancels and only the endpoints survive, the end with a plus sign and the start with a minus sign. Close the path up with the edge from
 	\(2\) back to \(0\), which is \([2,0] = -[0,2]\):
 </p>
-\[ \partial\big([0,1] + [1,2] - [0,2]\big) = (1 - 0) + (2 - 1) - (2 - 0) = 0. \]
+\[ \partial\big([0,1] + [1,2] - [0,2]\big) = ([1] - [0]) + ([2] - [1]) - ([2] - [0]) = 0. \]
 <p>
 	A closed path has boundary zero because it enters every vertex exactly as often as it leaves it. The integer cycles are the chains with this balance at
 	every vertex — Kirchhoff’s current law, if you think of the coefficients as currents.
@@ -484,15 +486,16 @@
 <Figure num="3.2.5" title="Mod 2 versus integers" hint="Choose coefficients · switch between mod 2 and integers">
 	<ModTwoVsIntegers />
 	{#snippet caption()}
-		Two triangles share the diagonal \([1,2]\). Mod 2, taking both always cancels the diagonal. With integers, \(\partial(a[0,1,2] + b[1,2,3])\) gives the
+		Two triangles share the diagonal \([1,2]\); the loop drawn inside each one is what it contributes to the boundary. Mod 2, taking both always cancels the
+		diagonal. With integers, \(\partial(a[0,1,2] + b[1,2,3])\) gives the
 		diagonal the coefficient \(a + b\): it cancels only when the two triangles turn the same way (here \(a = -b\)), and doubles when they turn opposite ways.
 	{/snippet}
 </Figure>
 
 <p>
 	Figure 3.2.5 is worth a careful look, because it shows the one genuinely new phenomenon that integers bring. As drawn, \([0,1,2]\) turns anticlockwise and
-	\([1,2,3]\) clockwise. With \(a = b = 1\) they cross their shared edge in the <em>same</em> direction, and its coefficient is \(2\). With \(a = 1, b = -1\) the
-	second triangle is reversed; now both turn anticlockwise, they cross the shared edge in <em>opposite</em> directions, and it cancels:
+	\([1,2,3]\) clockwise. With \(a = b = 1\) they run along their shared edge in the <em>same</em> direction, and its coefficient is \(2\). With \(a = 1, b = -1\) the
+	second triangle is reversed; now both turn anticlockwise, they run along the shared edge in <em>opposite</em> directions, and it cancels:
 </p>
 \[ \partial\big([0,1,2] - [1,2,3]\big) = [0,1] - [0,2] + [1,3] - [2,3], \]
 <p>
@@ -500,7 +503,7 @@
 	<Term t="coherent-orientation">coherently oriented</Term>, in the language of <Ref to="topology/simplicial-complexes" hash="orientation" />, and for
 	coherently oriented triangles, inner edges cancel and only the outer rim survives — exactly what mod 2 gave us for free. Whether a whole surface can be oriented
 	coherently is the question of orientability from <Ref to="topology/manifolds" />. On a Möbius band it cannot. In <Ref to="homology/computing" /> the same
-	failure, on closed surfaces such as the Klein bottle and the projective plane, surfaces as a coefficient \(2\) that refuses to cancel — and produces
+	failure, on closed surfaces such as the Klein bottle and the projective plane, shows up as a coefficient \(2\) that refuses to cancel — and produces
 	torsion.
 </p>
 
@@ -514,12 +517,12 @@
 \[
 \begin{aligned}
 \partial\partial[0,1,2] &= \partial[1,2] - \partial[0,2] + \partial[0,1] \\
-&= (2 - 1) - (2 - 0) + (1 - 0) \\
-&= 2 - 1 - 2 + 0 + 1 - 0 = 0.
+&= ([2] - [1]) - ([2] - [0]) + ([1] - [0]) \\
+&= [2] - [1] - [2] + [0] + [1] - [0] = 0.
 \end{aligned}
 \]
 <p>
-	Each vertex appears twice, once with each sign — exactly the pairing in Figure 3.2.2. The alternating signs are not decoration: they are precisely what makes
+	Each vertex appears twice, once with each sign: this is the pairing in Figure 3.2.2, switched to “with signs”. The alternating signs are not decoration: they are precisely what makes
 	the two copies cancel. Here is the general argument, which is also the one in Hatcher’s textbook <Cite k="hatcher2002" loc="Lemma 2.1" />.
 </p>
 
@@ -530,8 +533,8 @@
 
 <Proof>
 	<p>
-		As before it suffices to check a single oriented simplex \(\sigma = [v_0, \dots, v_k]\), because \(\partial\) respects sums. Every term of
-		\(\partial\partial\sigma\) is \(\sigma\) with two vertices removed, say \(v_j\) and \(v_i\) with \(j \lt  i\); call that face \(\tau_{ji}\). It arises in
+		As before it suffices to check a single oriented simplex \(\sigma = [v_0, \dots, v_k]\), because \(\partial\) respects sums, and for \(k = 1\) we have
+		already seen it. For \(k \geq 2\), every term of \(\partial\partial\sigma\) is \(\sigma\) with two vertices removed, say \(v_j\) and \(v_i\) with \(j \lt  i\); call that face \(\tau_{ji}\). It arises in
 		exactly two ways.
 	</p>
 	<ul>
@@ -552,7 +555,7 @@
 
 <p>
 	Turn on “with signs” in Figure 3.2.3 and you can watch the proof happen. The four faces of \(\partial[0,1,2,3] = [1,2,3] - [0,2,3] + [0,1,3] - [0,1,2]\) come out
-	coherently oriented: seen from outside, they all turn the same way. Two neighbouring faces that turn the same way cross their shared edge in opposite
+	coherently oriented: seen from outside, they all turn the same way. Two neighbouring faces that turn the same way run along their shared edge in opposite
 	directions — the same thing we saw for the square in Figure 3.2.5 — so every edge is traversed once each way, and the twelve edge-copies cancel in six pairs.
 </p>
 
@@ -562,11 +565,11 @@
 
 <Question title="Why not just use plus signs?">
 	<p>
-		Suppose we tried the “all plus” boundary over the integers: \(\partial^+[a,b] = a + b\) and \(\partial^+[0,1,2] = [1,2] + [0,2] + [0,1]\). What is
+		Suppose we tried the “all plus” boundary over the integers: \(\partial^+[a,b] = [a] + [b]\) and \(\partial^+[0,1,2] = [1,2] + [0,2] + [0,1]\). What is
 		\(\partial^+\partial^+[0,1,2]\)?
 	</p>
 	<p>
-		It is \((1 + 2) + (0 + 2) + (0 + 1) = 2\cdot 0 + 2\cdot 1 + 2\cdot 2\) — not zero. Each vertex is still counted twice, but now the two copies add
+		It is \(([1] + [2]) + ([0] + [2]) + ([0] + [1]) = 2[0] + 2[1] + 2[2]\) — not zero. Each vertex is still counted twice, but now the two copies add
 		instead of cancelling. Mod 2 this is zero, which is why the mod-2 theory needs no signs at all; over the integers, the alternating signs are exactly what is
 		needed.
 	</p>
@@ -601,8 +604,8 @@
 
 <Example title="A filled triangle">
 	<p>
-		For the filled triangle \(\set{[0,1,2]}\) with all its faces, order the edges \([0,1], [0,2], [1,2]\). The boundaries \(\partial[0,1] = 1 - 0\),
-		\(\partial[0,2] = 2 - 0\) and \(\partial[1,2] = 2 - 1\) become the columns of \(\partial_1\), and \(\partial[0,1,2] = [1,2] - [0,2] + [0,1]\) becomes the
+		For the filled triangle \(\set{[0,1,2]}\) with all its faces, order the edges \([0,1], [0,2], [1,2]\). The boundaries \(\partial[0,1] = [1] - [0]\),
+		\(\partial[0,2] = [2] - [0]\) and \(\partial[1,2] = [2] - [1]\) become the columns of \(\partial_1\), and \(\partial[0,1,2] = [1,2] - [0,2] + [0,1]\) becomes the
 		single column of \(\partial_2\):
 	</p>
 	\[
@@ -630,8 +633,8 @@
 </Figure>
 
 <p>
-	Mod 2 the same matrices are used with every \(-1\) replaced by \(1\), and the product is still zero: each entry of \(\partial_1\partial_2\) is a sum of two
-	products \(1 \cdot 1\), and \(1 + 1 = 0\).
+	Mod 2 the same matrices are used with every \(-1\) replaced by \(1\), and the product is still zero: each entry of \(\partial_1\partial_2\) is either
+	an empty sum (when the vertex is not in the triangle) or a sum of two products \(1 \cdot 1\), and \(1 + 1 = 0\).
 </p>
 
 <History title="Poincaré’s tables" people="heegaard">
@@ -640,9 +643,9 @@
 		schoolboy he had believed seven plus eight to be seventeen, defended it in Copenhagen in 1898, and it contained an example that contradicted the duality
 		theorem of Poincaré’s first paper. Poincaré asked him about the passages he could not follow, and he sent him a summary in French <Cite
 			k="oconnor-robertson-heegaard"
-		/>. Poincaré’s answer, the next year, was to cut his manifolds into simplices and record how they fit together in tables of \(+1\), \(-1\) and \(0\):
-		one table for each dimension, saying which simplices lie on the boundary of which. A page later he checks that
-		consecutive tables multiply to zero <Cite k="poincare1899,weibel1999" />. The name “chain complex” arrived thirty years later; the thing
+		/>. Poincaré’s answer, the next year, was to cut his manifolds into simple pieces and record how these fit together in tables of \(+1\), \(-1\) and \(0\):
+		one table for each dimension, saying which pieces lie on the boundary of which. And he checks that
+		consecutive tables multiply to zero <Cite k="poincare1899,weibel1999" />. The algebraic definition of a chain complex arrived thirty years later; the thing
 		itself was already there, as a stack of matrices.
 	</p>
 </History>
@@ -727,12 +730,12 @@
 	</p>
 </Proof>
 
-<Figure num="3.2.7" title="A chain complex as a conveyor belt" hint="Step through">
+<Figure num="3.2.7" title="A chain complex as a conveyor belt" hint="Step through · tap a chain">
 	<ConveyorBelt />
 	{#snippet caption()}
-		Chains travel along the belt, losing a dimension at each \(\partial\). The teal region \(\bdy{B_1}\) is everything \(\partial_2\) produces; the gold
-		region \(\cyc{Z_1}\) is everything \(\partial_1\) crushes to \(0\). The law \(\partial\partial = 0\) puts the teal inside the gold, and the rose gap between
-		them is what homology measures.
+		Each little house is one chain, mod 2, of the complex in Figure 3.2.6. Chains travel along the belt, losing a dimension at each \(\partial\). The teal
+		region \(\bdy{B_1}\) is everything \(\partial_2\) produces; the gold region \(\cyc{Z_1}\) is everything \(\partial_1\) sends to \(0\). The law
+		\(\partial\partial = 0\) puts the teal inside the gold, and the gap between them, the rose row of the last step, is what homology measures.
 	{/snippet}
 </Figure>
 
@@ -747,7 +750,7 @@
 	<p>
 		The hollow triangle has the chain complex \(0 \to C_1 \xrightarrow{\partial_1} C_0 \to 0\) with \(C_1 \cong \Z^3\) (edges) and \(C_0 \cong \Z^3\)
 		(vertices). As in the exercise below, its 1-cycles are the multiples of the loop \(z = [0,1] + [1,2] - [0,2]\), and there are no 2-simplices, so \(B_1 =
-		0\). In dimension 0, \(Z_0 = C_0\), while \(B_0\) consists of the 0-chains \(a\cdot 0 + b\cdot 1 + c\cdot 2\) with \(a + b + c = 0\) (by the coefficient-sum
+		0\). In dimension 0, \(Z_0 = C_0\), while \(B_0\) consists of the 0-chains \(a[0] + b[1] + c[2]\) with \(a + b + c = 0\) (by the coefficient-sum
 		argument of the exercise “Why a single point never bounds”, and every such chain is reached).
 	</p>
 	<p>
@@ -799,9 +802,9 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			\(\partial[2,5] = 5 - 2\). And \(\partial(3[0,1] - 2[1,2]) = 3(1 - 0) - 2(2 - 1) = -3\cdot 0 + 5\cdot 1 - 2\cdot 2\). The coefficients add up to
+			\(\partial[2,5] = [5] - [2]\). And \(\partial(3[0,1] - 2[1,2]) = 3([1] - [0]) - 2([2] - [1]) = -3[0] + 5[1] - 2[2]\). The coefficients add up to
 			\(1 - 1 = 0\) and \(-3 + 5 - 2 = 0\). This always happens: the boundary of each edge, head minus tail, has coefficient sum \(0\), and sums of zeros are
-			zero. (The last exercise uses this.)
+			zero. (The exercise “Why a single point never bounds” uses this.)
 		</p>
 	{/snippet}
 </Exercise>
@@ -851,8 +854,8 @@
 		<p>
 			The edge \([0,1]\) lies in \([0,1,2]\) (where \(\partial\) gives it coefficient \(+1\)) and in \([0,1,3]\) (also \(+1\)), so its coefficient in
 			\(\partial x\) is \(p + q\); hence \(q = -p\). Similarly \([0,2]\) gives \(-p + r = 0\), and \([1,2]\) gives \(p + s = 0\). The remaining three edges then
-			cancel automatically. So \(x = p\big([0,1,2] - [0,1,3] + [0,2,3] - [1,2,3]\big)\) for some integer \(p\), and every such chain is indeed a cycle: it is
-			\(-p\,\partial[0,1,2,3]\). Mod 2 the cycles are \(0\) and the set of all four triangles. None of the nonzero cycles is a boundary, because the hollow
+			cancel automatically. So \(x = p\big([0,1,2] - [0,1,3] + [0,2,3] - [1,2,3]\big)\) for some integer \(p\), and every such chain is indeed a cycle: in the
+			<em>solid</em> tetrahedron it would be \(-p\,\partial[0,1,2,3]\), and \(\partial\partial = 0\). Mod 2 the cycles are \(0\) and the set of all four triangles. None of the nonzero cycles is a boundary, because the hollow
 			tetrahedron has no 3-simplices at all: \(B_2 = 0\). This is the void of the sphere, now as algebra.
 		</p>
 	{/snippet}
@@ -865,8 +868,8 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			\(\partial_1\) is the same \(3 \times 3\) matrix as for the filled triangle above. A 1-chain \(x[0,1] + y[0,2] + z[1,2]\) has boundary \((-x - y)\cdot 0 +
-			(x - z)\cdot 1 + (y + z)\cdot 2\), which vanishes exactly when \(z = x\) and \(y = -x\). So \(Z_1\) consists of the multiples of \([0,1] - [0,2] + [1,2]\),
+			\(\partial_1\) is the same \(3 \times 3\) matrix as for the filled triangle above. A 1-chain \(x[0,1] + y[0,2] + z[1,2]\) has boundary \((-x - y)[0] +
+			(x - z)[1] + (y + z)[2]\), which vanishes exactly when \(z = x\) and \(y = -x\). So \(Z_1\) consists of the multiples of \([0,1] - [0,2] + [1,2]\),
 			the loop around the triangle. There are no 2-simplices, so \(B_1 = 0\): no nonzero cycle is a boundary. Filling the triangle in adds
 			\(\partial[0,1,2] = [0,1] - [0,2] + [1,2]\) as a boundary, and then every cycle bounds.
 		</p>
