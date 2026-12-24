@@ -5,10 +5,16 @@
 	// Drawn left-to-right on wide screens and top-to-bottom on phones.
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
+	import { t } from '$lib/i18n';
 
 	const names = [2, 1, 0];
-	const label =
-		'Three chain groups C2, C1, C0 drawn as ovals. Inside each is a smaller gold oval of cycles Z, and inside that a teal oval of boundaries B. The boundary map sends all of C2 onto B1 and crushes Z2 to zero, and likewise from C1 to C0.';
+	const label = $derived(
+		t(
+			'Three chain groups C2, C1, C0 drawn as ovals. Inside each is a smaller gold oval of cycles Z, and inside that a teal oval of boundaries B. The boundary map sends all of C2 onto B1 and crushes Z2 to zero, and likewise from C1 to C0.',
+			'سه گروه زنجیرها، C2 و C1 و C0، هر کدام به شکل یک بیضی. درون هر یک بیضیِ طلاییِ کوچک‌تری از دورها، Z، هست و درون آن بیضیِ فیروزه‌ای مرزها، B. عملگر مرزی همهٔ C2 را روی B1 می‌نشاند و Z2 را به صفر می‌برد؛ از C1 به C0 هم به همین ترتیب.'
+		)
+	);
+	const holes = $derived(`\\text{${t('holes', 'حفره‌ها')}}`);
 
 	interface Layout {
 		vertical: boolean;
@@ -99,12 +105,12 @@
 			{/if}
 			<SvgTeX x={x - 32} y={y + 1} tex={`B_${names[k]}`} size={24} color="var(--teal)" w={40} />
 			<!-- in the ring between the teal B and the dashed Z -->
-			<SvgTeX x={x + (L.B.b + L.Z.b) / 2} y={y + 2} tex={'\\text{holes}'} size={19} color="var(--rose)" w={90} />
+			<SvgTeX x={x + (L.B.b + L.Z.b) / 2} y={y + 2} tex={`\\text{${t('holes', 'حفره')}}`} size={19} color="var(--rose)" w={90} />
 		{:else}
 			<SvgTeX x={x} y={y - L.C.b - 24} tex={`C_${names[k]}`} size={30} color="var(--violet)" w={80} />
 			<SvgTeX x={x} y={y - Zk.b + 24} tex={k === 2 ? 'Z_0 = C_0' : `Z_${names[k]}`} size={23} color="var(--gold-bright)" w={k === 2 ? 130 : 60} />
 			<SvgTeX x={x} y={y - 28} tex={`B_${names[k]}`} size={20} color="var(--teal)" w={60} />
-			<SvgTeX x={x} y={y + L.Z.b - 32} tex={'\\text{holes}'} size={17} color="var(--rose)" w={90} />
+			<SvgTeX x={x} y={y + L.Z.b - 32} tex={holes} size={17} color="var(--rose)" w={90} />
 		{/if}
 	{/each}
 	{#each [0, 1] as k (k)}

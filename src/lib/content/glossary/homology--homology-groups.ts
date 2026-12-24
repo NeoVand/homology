@@ -107,7 +107,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'seam-crossing-count',
 		term: 'Seam-crossing count',
-		def: 'On a surface drawn as a glued square, the signed number of times a chain crosses a seam. It vanishes on every boundary, so it can prove that a loop does not bound. It is a first example of a cocycle.',
+		def: 'On a torus drawn as a glued square, the signed number of times a 1-chain crosses one of the two seams. It vanishes on every boundary, so it can prove that a loop does not bound. It is a first example of a cocycle.',
 		chapter
 	},
 	{

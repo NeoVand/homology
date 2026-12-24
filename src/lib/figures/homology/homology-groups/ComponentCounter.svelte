@@ -10,6 +10,7 @@
 	import { buildFlat, type DV, type Pt } from './flat';
 	import { pathChain, zeroChain, chainTeX } from './chains';
 	import { componentsOf, pathBetween } from './graph';
+	import { isFa, num, t } from '$lib/i18n';
 
 	const pos: Pt[] = [
 		[-3.3, 0.9],
@@ -78,6 +79,8 @@
 	});
 	const pathC = $derived(path ? pathChain(Kfull, path) : zeroChain(Kfull, 1));
 
+	const difference = $derived(path ? `[${selected[1]}] - [${selected[0]}] = \\partial\\big(${chainTeX(Kfull, 1, pathC, { max: 4 })}\\big)` : '');
+
 	function pick(kind: string, i: number) {
 		if (kind === 'edge') {
 			const k = edgeKey(i);
@@ -97,7 +100,7 @@
 
 <div class="cc" bind:clientWidth={cw}>
 	<div class="pic">
-		<Svg viewBox={L.viewBox} maxHeight={330} label="A graph with ten vertices. Present edges are solid; dashed edges can be added by clicking. Each connected piece has its own colour.">
+		<Svg viewBox={L.viewBox} maxHeight={330} label={t('A graph with ten vertices. Present edges are solid; dashed edges can be added by clicking. Each connected piece has its own colour.', 'گرافی با ده رأس. یال‌های موجود پررنگ‌اند و یال‌های خط‌چین را می‌توان با زدن رویشان اضافه کرد. هر تکهٔ همبند رنگ خودش را دارد.')}>
 			<FlatComplex
 				{L}
 				edgeColor={(e) => (present.has(edgeKey(e)) ? compColor(Kfull.simplices[1][e][0]) : null)}
@@ -108,7 +111,7 @@
 				vertexColor={(i) => compColor(Kfull.simplices[0][i][0])}
 				interactive={['edge', 'vertex']}
 				onpick={pick}
-				ariaName="graph"
+				ariaName={t('graph', 'گراف')}
 				labelSize={cw < 520 ? 1.6 : 1}
 			/>
 			{#each selected as v (v)}
@@ -119,8 +122,8 @@
 	</div>
 	<div class="side ui">
 		<div class="big">
-			<span class="n">{c}</span>
-			<span class="w">piece{c === 1 ? '' : 's'}</span>
+			<span class="n">{num(c)}</span>
+			<span class="w">{t(`piece${c === 1 ? '' : 's'}`, 'تکه')}</span>
 			<span class="h"><TeX tex={`H_0 \\cong \\Z${c === 1 ? '' : `^{${c}}`}`} /></span>
 		</div>
 		<div class="calc">
@@ -128,26 +131,37 @@
 		</div>
 		<div class="calc dim">
 			<TeX tex={`b_1 = n_1 - \\rank \\partial_1 = ${E} - ${r1} = ${b1}`} />
-			<span>{b1 === 0 ? '(no loops yet)' : `(independent loop${b1 === 1 ? '' : 's'})`}</span>
+			<span>{b1 === 0 ? t('(no loops yet)', '(بدون طوقه)') : t(`(independent loop${b1 === 1 ? '' : 's'})`, '(طوقهٔ مستقل)')}</span>
 		</div>
 		<div class="sel-text">
-			{#if selected.length === 0}
+			{#if isFa()}
+				{#if selected.length === 0}
+					روی دو رأس بزنید تا رده‌هایشان در <TeX tex="H_0" /> مقایسه شود.
+				{:else if selected.length === 1}
+					رأس {num(selected[0])} انتخاب شد؛ روی یکی دیگر بزنید.
+				{:else if path}
+					<span class="ok">هر دو در یک تکه‌اند:</span>
+					<TeX tex={difference} />، پس در <TeX tex="H_0" /> داریم <TeX tex={`[${selected[0]}] = [${selected[1]}]`} />.
+				{:else}
+					<span class="no">در دو تکهٔ جدا هستند:</span> مرزِ هیچ ۱-زنجیری
+					<TeX tex={`[${selected[1]}] - [${selected[0]}]`} /> نیست، چون جمعِ ضریب‌های هر مرزی روی هر تکه صفر است.
+				{/if}
+			{:else if selected.length === 0}
 				Click two vertices to compare their classes in <TeX tex="H_0" />.
 			{:else if selected.length === 1}
 				Vertex {selected[0]} selected; click another.
 			{:else if path}
 				<span class="ok">Same piece:</span>
-				<TeX tex={`[${selected[1]}] - [${selected[0]}] = \\partial\\big(${chainTeX(Kfull, 1, pathC, { max: 4 })}\\big)`} />, so
-				<TeX tex={`[${selected[0]}] = [${selected[1]}]`} /> in <TeX tex="H_0" />.
+				<TeX tex={difference} />, so <TeX tex={`[${selected[0]}] = [${selected[1]}]`} /> in <TeX tex="H_0" />.
 			{:else}
 				<span class="no">Different pieces:</span> no 1-chain has boundary
 				<TeX tex={`[${selected[1]}] - [${selected[0]}]`} />, since every boundary has coefficient sum 0 on each piece.
 			{/if}
 		</div>
 		<div class="row">
-			<Button onclick={() => ((present = new Set(initial)), (selected = []))}>Reset</Button>
-			<Button onclick={() => (present = new Set(candidates.map((e) => e.join(','))))}>Add every edge</Button>
-			<Button onclick={() => ((present = new Set()), (selected = []))}>Remove all</Button>
+			<Button onclick={() => ((present = new Set(initial)), (selected = []))}>{t('Reset', 'از نو')}</Button>
+			<Button onclick={() => (present = new Set(candidates.map((e) => e.join(','))))}>{t('Add every edge', 'همهٔ یال‌ها')}</Button>
+			<Button onclick={() => ((present = new Set()), (selected = []))}>{t('Remove all', 'هیچ یالی')}</Button>
 		</div>
 	</div>
 </div>
@@ -216,7 +230,7 @@
 		font-size: 0.86rem;
 	}
 	.sel-text {
-		min-height: 3.2rem;
+		min-height: 4.7rem;
 		line-height: 1.55;
 		color: var(--ink);
 	}

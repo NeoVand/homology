@@ -91,7 +91,7 @@
 	<p>so \(z\) is a 1-cycle. On the hollow triangle there are no triangles to fill it, so \(B_1 = \set{0}\) and \(z\) is a cycle that is not a boundary: the hole. Fill the triangle in, and \(z = \partial[0,1,2]\) becomes a boundary: no hole.</p>
 </Example>
 
-<p>Finally, the containment that <Ref to="homology/chains" /> called the engine of the subject.</p>
+<p>Finally, the containment that all of homology runs on; you met it in <Ref to="homology/chains" />.</p>
 
 <Lemma id="lem-boundaries-are-cycles">
 	{#snippet head()}Every boundary is a cycle: \(B_k \subseteq Z_k\){/snippet}
@@ -574,7 +574,7 @@
 </Exercise>
 
 <Exercise level={2} title="The 3-sphere">
-	<p>The boundary of a 4-simplex, \(\partial\Delta^4\), has vertices \(0, \dots, 4\) and every simplex on at most four of them; it is a triangulated 3-sphere. (a) Check that its f-vector is \((5, 10, 10, 5)\). (b) Explain why \(\rank\partial_1 = 4\). (c) Given that \(\rank\partial_2 = 6\) and \(\rank\partial_3 = 4\), find all its Betti numbers and check the Euler–Poincaré formula.</p>
+	<p>The boundary of a 4-simplex, \(\partial\Delta^4\), has vertices \(0, \dots, 4\) and every simplex on at most four of them; it is a triangulated 3-sphere. (a) Check that its f-vector, the number of simplices in each dimension, is \((5, 10, 10, 5)\). (b) Explain why \(\rank\partial_1 = 4\). (c) Given that \(\rank\partial_2 = 6\) and \(\rank\partial_3 = 4\), find all its Betti numbers and check the Euler–Poincaré formula.</p>
 	{#snippet solution()}
 		<p>(a) The number of \((k+1)\)-element subsets of a 5-element set is \(\binom{5}{k+1}\): \(5, 10, 10, 5\) for \(k = 0, 1, 2, 3\). (b) The complex is connected, so \(b_0 = 1\), and \(b_0 = n_0 - \rank\partial_1\) forces \(\rank\partial_1 = 5 - 1 = 4\). (c) \(b_1 = 10 - 4 - 6 = 0\), \(b_2 = 10 - 6 - 4 = 0\), \(b_3 = 5 - 4 - 0 = 1\). Euler–Poincaré: \(5 - 10 + 10 - 5 = 0 = 1 - 0 + 0 - 1\). One 3-dimensional cavity, as a 3-sphere should have. (The relation among the five tetrahedra is \(\partial[0,1,2,3,4]\), the boundary of the missing solid 4-simplex, which is why \(\rank\partial_3 = 5 - 1\).)</p>
 	{/snippet}

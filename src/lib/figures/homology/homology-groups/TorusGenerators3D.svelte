@@ -2,7 +2,7 @@
 	// The 3×3 torus on a doughnut: the generators a, b of H₁, the loop a sliding
 	// to its homologous copy a′ while the strip between them fills with violet,
 	// and the coherently oriented 2-cycle.
-	import { t } from '$lib/i18n';
+	import { isolateMath, t } from '$lib/i18n';
 	import { onDestroy } from 'svelte';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
@@ -165,7 +165,7 @@
 				{ value: 'a', label: 'a' },
 				{ value: 'b', label: 'b' },
 				{ value: 'both', label: t('a and b', 'a و b') },
-				{ value: 'slide', label: t('slide a to a′', 'لغزاندن a تا a′') },
+				{ value: 'slide', label: t('slide a to a′', isolateMath('لغزاندن a تا a′')) },
 				{ value: 'shell', label: t('the 2-cycle', '۲-دور') }
 			]}
 			label={t('What to show', 'چه چیزی نشان داده شود')}
@@ -173,7 +173,7 @@
 		<div class="read"><TeX tex={readouts[mode]} /></div>
 		<!-- the place of the timeline is kept in every mode, so that the page does not jump -->
 		<div class="time" class:off={mode !== 'slide'} inert={mode !== 'slide'} onpointerdowncapture={halt} onkeydowncapture={halt}>
-			<Timeline bind:value={slid} duration={2.6} from="a" to="a′" label={t('Slide the loop a to a′', 'لغزاندن طوقهٔ a تا a′')} />
+			<Timeline bind:value={slid} duration={2.6} from="a" to="a′" label={t('Slide the loop a to a′', isolateMath('لغزاندن طوقهٔ a تا a′'))} />
 		</div>
 	</div>
 </div>

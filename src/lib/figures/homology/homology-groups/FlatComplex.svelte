@@ -6,6 +6,7 @@
 	// Draws a FlatLayout (a cut-open picture of a complex) inside <Svg>.
 	// Every drawn copy of an abstract simplex is coloured, highlighted and
 	// picked together, so a torus drawn as a square behaves like a torus.
+	import { t as say } from '$lib/i18n';
 	import type { FlatLayout, Pt } from './flat';
 
 	let {
@@ -163,7 +164,7 @@
 				style={fill ? `--tc:${fill}; --to:${triOpacity?.(d.t) ?? 0.3}` : ''}
 				role={isOn('tri') ? 'button' : undefined}
 				tabindex={isOn('tri') ? 0 : undefined}
-				aria-label={isOn('tri') ? `${ariaName} triangle ${L.K.simplices[2][d.t].join(',')}` : undefined}
+				aria-label={isOn('tri') ? say(`${ariaName} triangle ${L.K.simplices[2][d.t].join(',')}`, `${ariaName}، مثلثِ ${L.K.simplices[2][d.t].join(',')}`) : undefined}
 				onclick={() => isOn('tri') && onpick?.('tri', d.t)}
 				onkeydown={(e) => isOn('tri') && key(e, 'tri', d.t)}
 				onpointerenter={() => isOn('tri') && setHover('tri', d.t)}
@@ -242,7 +243,7 @@
 						style="stroke-width:{16 * u}"
 						role="button"
 						tabindex="0"
-						aria-label="{ariaName} edge {L.K.simplices[1][d.e].join(',')}"
+						aria-label={say(`${ariaName} edge ${L.K.simplices[1][d.e].join(',')}`, `${ariaName}، یالِ ${L.K.simplices[1][d.e].join(',')}`)}
 						onclick={() => onpick?.('edge', d.e)}
 						onkeydown={(ev) => key(ev, 'edge', d.e)}
 						onpointerenter={() => setHover('edge', d.e)}
@@ -272,7 +273,7 @@
 					style={c ? `fill:${c}` : ''}
 					role={isOn('vertex') ? 'button' : undefined}
 					tabindex={isOn('vertex') ? 0 : undefined}
-					aria-label={isOn('vertex') ? `${ariaName} vertex ${d.v}` : undefined}
+					aria-label={isOn('vertex') ? say(`${ariaName} vertex ${d.v}`, `${ariaName}، رأسِ ${d.v}`) : undefined}
 					onclick={() => isOn('vertex') && onpick?.('vertex', d.i)}
 					onkeydown={(ev) => isOn('vertex') && key(ev, 'vertex', d.i)}
 					onpointerenter={() => isOn('vertex') && setHover('vertex', d.i)}

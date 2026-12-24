@@ -132,7 +132,7 @@
 				<li>
 					<i class="teal"></i><span>{t('boundaries, filled in from above:', 'مرزها، که از بُعدِ بالاتر پُر شده‌اند:')} <TeX tex={'\\rank\\partial_{k+1}'} /></span>
 				</li>
-				<li><i class="rose"></i><span>{t('cycles that no boundary accounts for, the holes:', 'دورهایی که هیچ مرزی به حسابشان نمی‌آورد، یعنی حفره‌ها:')} <TeX tex="b_k" /></span></li>
+				<li><i class="rose"></i><span>{t('cycles that no boundary accounts for, the holes:', 'دورهایی که مرزها به آن‌ها نمی‌رسند، یعنی حفره‌ها:')} <TeX tex="b_k" /></span></li>
 				<li><i class="violet"></i><span>{t('not cycles, spent going down:', 'آنچه دور نیست و خرجِ پایین رفتن شده است:')} <TeX tex={'\\rank\\partial_k'} /></span></li>
 			</ul>
 			<div class="sums">

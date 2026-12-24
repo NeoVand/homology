@@ -112,7 +112,7 @@
 {/snippet}
 <!-- one unbreakable piece per group, so a narrow plate wraps between them -->
 {#snippet groups()}
-	<p class="eq">
+	<p class="eq" dir="ltr">
 		<span class="nw">\(C_0 = \Z\langle v\rangle,\)</span>
 		<span class="nw">\(C_1 = \Z\langle a, b, c\rangle,\)</span>
 		<span class="nw">\(C_2 = \Z\langle L, U\rangle.\)</span>
@@ -260,13 +260,14 @@
 			<line x1={BL[0]} y1={BL[1]} x2={TR[0]} y2={TR[1]} class="diag" class:faded={step === 4} />
 			{#if step === 4}
 				<!-- L − U crosses the diagonal once each way -->
-				<path d={chev(TR, BL, 7, 0.38)} class="chev" style="stroke:var(--violet)" />
+				<path d={chev(TR, BL, 7, 0.62)} class="chev" style="stroke:var(--violet)" />
 				<path d={chev(BL, TR, 7, 0.62)} class="chev" style="stroke:var(--violet)" />
 			{:else}
 				<path d={chev(BL, TR)} class="chev" style="stroke:var(--violet)" />
 			{/if}
-			<!-- the label stands on the side that the lit rim leaves free -->
-			<SvgTeX x={mid[0] + (step === 2 && lit === 'L' ? -14 : 16)} y={mid[1] + (step === 2 && lit === 'L' ? -14 : 12)} tex="c" size={18} color="var(--violet)" w={30} h={26} />
+			<!-- the label stands where the lit rim or the spin arrows leave room -->
+			{@const cAt = step === 4 ? [mid[0] + S * 0.32 + 13, mid[1] - S * 0.32 + 11] : step === 2 && lit === 'L' ? [mid[0] - 14, mid[1] - 14] : [mid[0] + 16, mid[1] + 12]}
+			<SvgTeX x={cAt[0]} y={cAt[1]} tex="c" size={18} color="var(--violet)" w={30} h={26} />
 
 			<!-- triangle names -->
 			{#if step !== 3}
