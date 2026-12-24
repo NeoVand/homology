@@ -2,7 +2,7 @@
 // glowing edges and luminous vertices, each recolourable, with picking helpers.
 import * as THREE from 'three';
 import { iridescent, setGlowColor } from '$lib/three/materials';
-import { edgeTube, vertexBead, setPointColor, polygonGeometry, pickCylinder, type C } from '../simplicial-complexes/kit3d';
+import { edgeTube, vertexBead, setPointColor, polygonGeometry, polygonsGeometry, pickCylinder, type C } from '../simplicial-complexes/kit3d';
 import type { V3 } from './polyhedra';
 
 export interface PolyView {
@@ -29,27 +29,33 @@ export interface PolyViewOptions {
 	hues?: number;
 	pickEdges?: boolean;
 	halo?: boolean;
+	/** opacity and hue (0 to 1) of single faces, where they differ from the rest */
+	faceStyle?: (i: number) => { opacity?: number; hue?: number } | undefined;
+	/** how to fill face i when its outline is not enough: a ring, say, as four quadrilaterals */
+	patches?: (i: number) => number[][] | undefined;
 }
 
 export function buildPolyView(pos: V3[], faces: number[][], o: PolyViewOptions = {}): PolyView {
 	const group = new THREE.Group();
 	const P = pos.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
 	const nh = o.hues ?? 6;
-	const mats = Array.from({ length: nh }, (_, i) =>
-		iridescent({
-			opacity: o.faceOpacity ?? 0.42,
-			grid: [0, 0],
-			film: 1.25,
-			hue: i / nh,
-			rim: 0.35,
-			depthWrite: false
-		})
-	);
+	const mats = new Map<string, THREE.ShaderMaterial>();
+	/** one material for each opacity and hue in use */
+	const matFor = (i: number) => {
+		const st = o.faceStyle?.(i);
+		const opacity = st?.opacity ?? o.faceOpacity ?? 0.42;
+		// a step prime to most counts spreads the hues over neighbouring faces
+		const hue = st?.hue ?? ((i * (nh % 5 ? 5 : 3)) % nh) / nh;
+		const key = `${opacity},${hue}`;
+		if (!mats.has(key)) mats.set(key, iridescent({ opacity, grid: [0, 0], film: 1.25, hue, rim: 0.35, depthWrite: false }));
+		return mats.get(key)!;
+	};
 	const faceMeshes: THREE.Mesh[] = [];
 	const overlays: THREE.Mesh[] = [];
 	faces.forEach((f, i) => {
-		const g = polygonGeometry(f.map((v) => P[v]));
-		const m = new THREE.Mesh(g, mats[(i * 5) % nh]);
+		const parts = o.patches?.(i);
+		const g = parts ? polygonsGeometry(parts.map((q) => q.map((v) => P[v]))) : polygonGeometry(f.map((v) => P[v]));
+		const m = new THREE.Mesh(g, matFor(i));
 		m.renderOrder = 1;
 		m.userData.index = i;
 		const ov = new THREE.Mesh(
