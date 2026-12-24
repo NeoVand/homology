@@ -155,9 +155,9 @@
 	<em>prism</em> over a polygon with \(n\) sides — two copies of the polygon, top and bottom, joined by \(n\) rectangles. Drag the
 	number to change it: with \(n =\) <Scrub bind:value={n} min={3} max={40} label="number of sides of the polygon" /> there are
 	\(2n\) vertices, \(3n\) edges (\(n\) on top, \(n\) on the bottom, \(n\) upright) and \(n + 2\) faces, and
-	<TeX tex={`${2 * n} - ${3 * n} + ${n + 2} = ${2 * n - 3 * n + n + 2}`} />. A <em>pyramid</em> over the same polygon has \(n+1\)
-	vertices, \(2n\) edges and \(n+1\) faces: <TeX tex={`${n + 1} - ${2 * n} + ${n + 1} = 2`} />. A double pyramid has \(n+2\)
-	vertices, \(3n\) edges and \(2n\) faces: <TeX tex={`${n + 2} - ${3 * n} + ${2 * n} = 2`} />. In each case the algebra shows why:
+	<span class="nowrap"><TeX tex={`${2 * n} - ${3 * n} + ${n + 2} = ${2 * n - 3 * n + n + 2}`} />.</span> A <em>pyramid</em> over the same polygon has \(n+1\)
+	vertices, \(2n\) edges and \(n+1\) faces: <span class="nowrap"><TeX tex={`${n + 1} - ${2 * n} + ${n + 1} = 2`} />.</span> A double pyramid has \(n+2\)
+	vertices, \(3n\) edges and \(2n\) faces: <span class="nowrap"><TeX tex={`${n + 2} - ${3 * n} + ${2 * n} = 2`} />.</span> In each case the algebra shows why:
 	the \(n\)’s cancel, and 2 is left over.
 </p>
 
@@ -518,53 +518,81 @@
 <div class="table-wrap">
 	<table>
 		<thead>
-			<tr><th>Surface</th><th>Decomposition</th><th>Count</th><th style="text-transform:none">χ</th></tr>
+			<tr><th>Surface</th><th>Cut into</th><th>Count</th><th style="text-transform:none">χ</th></tr>
 		</thead>
 		<tbody>
 			<tr>
-				<td>Sphere</td>
-				<td>hollow tetrahedron<br />hollow octahedron<br />point + disk</td>
-				<td class="nowrap">4 − 6 + 4<br />6 − 12 + 8<br />1 − 0 + 1</td>
-				<td>2</td>
+				<td rowspan="3">Sphere</td>
+				<td>hollow tetrahedron</td>
+				<td class="nowrap">4 − 6 + 4</td>
+				<td rowspan="3">2</td>
 			</tr>
 			<tr>
-				<td>Torus</td>
-				<td>3 × 3 grid<br />7-vertex torus<br />point, 2 loops, disk</td>
-				<td class="nowrap">9 − 27 + 18<br />7 − 21 + 14<br />1 − 2 + 1</td>
-				<td>0</td>
+				<td>hollow octahedron</td>
+				<td class="nowrap">6 − 12 + 8</td>
 			</tr>
 			<tr>
-				<td>Projective plane</td>
-				<td>6-vertex<br />point, 1 loop, disk</td>
-				<td class="nowrap">6 − 15 + 10<br />1 − 1 + 1</td>
-				<td>1</td>
+				<td>point + disk</td>
+				<td class="nowrap">1 − 0 + 1</td>
 			</tr>
 			<tr>
-				<td>Klein bottle</td>
-				<td>twisted 3 × 3 grid<br />point, 2 loops, disk</td>
-				<td class="nowrap">9 − 27 + 18<br />1 − 2 + 1</td>
-				<td>0</td>
+				<td rowspan="3">Torus</td>
+				<td>3 × 3 grid</td>
+				<td class="nowrap">9 − 27 + 18</td>
+				<td rowspan="3">0</td>
 			</tr>
 			<tr>
-				<td>Genus-2 surface</td>
-				<td>two 7-vertex tori, glued<br />point, 4 loops, disk</td>
-				<td class="nowrap">11 − 39 + 26<br />1 − 4 + 1</td>
-				<td>−2</td>
+				<td>7-vertex torus</td>
+				<td class="nowrap">7 − 21 + 14</td>
+			</tr>
+			<tr>
+				<td>point, 2 loops, disk</td>
+				<td class="nowrap">1 − 2 + 1</td>
+			</tr>
+			<tr>
+				<td rowspan="2">Projective plane</td>
+				<td>6-vertex</td>
+				<td class="nowrap">6 − 15 + 10</td>
+				<td rowspan="2">1</td>
+			</tr>
+			<tr>
+				<td>point, 1 loop, disk</td>
+				<td class="nowrap">1 − 1 + 1</td>
+			</tr>
+			<tr>
+				<td rowspan="2">Klein bottle</td>
+				<td>twisted 3 × 3 grid</td>
+				<td class="nowrap">9 − 27 + 18</td>
+				<td rowspan="2">0</td>
+			</tr>
+			<tr>
+				<td>point, 2 loops, disk</td>
+				<td class="nowrap">1 − 2 + 1</td>
+			</tr>
+			<tr>
+				<td rowspan="2">Genus-2 surface</td>
+				<td>two 7-vertex tori, glued</td>
+				<td class="nowrap">11 − 39 + 26</td>
+				<td rowspan="2">−2</td>
+			</tr>
+			<tr>
+				<td>point, 4 loops, disk</td>
+				<td class="nowrap">1 − 4 + 1</td>
 			</tr>
 		</tbody>
 	</table>
 </div>
 
 <p>
-	The cell decompositions (the last line of each row) come straight from the gluing words of <Ref to="topology/gluing" />: a
+	The cell decompositions (the last line for each surface) come straight from the gluing words of <Ref to="topology/gluing" />: a
 	polygon whose sides are glued in pairs so that all its corners become a single point gives one 0-cell, one 1-cell for each letter,
 	and one 2-cell. The surface of genus \(g\) — a sphere with \(g\) handles, glued from a \(4g\)-gon with the word \(a_1 b_1
 	a_1^{-1} b_1^{-1} \cdots a_g b_g a_g^{-1} b_g^{-1}\) — has \(2g\) letters, so
 	\[ \chi(\Sigma_g) = 1 - 2g + 1 = 2 - 2g. \]
-	For \(g =\) <Scrub bind:value={g} min={0} max={12} label="genus" /> handles that is <TeX tex={`2 - 2\\cdot ${g} = ${2 - 2 * g}`} />. Gluing
+	For \(g =\) <Scrub bind:value={g} min={0} max={12} label="genus" /> handles that is <span class="nowrap"><TeX tex={`2 - 2\\cdot ${g} = ${2 - 2 * g}`} />.</span> Gluing
 	\(k\) projective planes together (the word \(a_1 a_1 a_2 a_2 \cdots a_k a_k\)) gives a non-orientable surface with
 	\[ \chi(N_k) = 1 - k + 1 = 2 - k, \]
-	so for \(k =\) <Scrub bind:value={k} min={1} max={12} label="number of projective planes" /> it is <TeX tex={`2 - ${k} = ${2 - k}`} />.
+	so for \(k =\) <Scrub bind:value={k} min={1} max={12} label="number of projective planes" /> it is <span class="nowrap"><TeX tex={`2 - ${k} = ${2 - k}`} />.</span>
 </p>
 
 <p>
@@ -753,8 +781,9 @@
 <p>
 	The Euler characteristic turns up far beyond counting. Here is the promised answer to Descartes’s puzzle. A face with \(k\) corners
 	has angles adding up to \((k - 2) \times 180°\). Add this up over all the faces: since every edge borders two faces, the \(k\)’s add
-	up to \(2E\), and the angles of all the faces together come to \(2E \times 180° - F \times 360° = 360° \times (E - F)\). The total
-	defect is a full turn at every vertex minus all those angles:
+	up to \(2E\), and the angles of all the faces together come to
+	\[ 2E \times 180° - F \times 360° \;=\; 360° \times (E - F). \]
+	The total defect is a full turn at every vertex minus all those angles:
 	\[ 360° \times V - 360° \times (E - F) \;=\; 360° \times \chi. \]
 	That holds for any closed polyhedral surface — \(720°\) for a sphere, and \(0°\) for the picture frame, where each of the eight
 	outer corners falls \(90°\) short of flat while each of the eight corners around the tunnel overshoots by \(90°\).
@@ -934,8 +963,8 @@
 <Recap>
 	<ul>
 		<li>
-			Euler’s polyhedron formula: \(V - E + F = 2\) for every polyhedron whose surface is a sphere in disguise. Descartes’s angle
-			defects always add up to \(720°\).
+			Euler’s polyhedron formula: \(V - E + F = 2\) for every polyhedron whose surface is a sphere in disguise. For
+			these, Descartes’s angle defects add up to \(720°\); for any closed polyhedral surface, to \(360° \times \chi\).
 		</li>
 		<li>
 			Cauchy’s proof: remove a face and flatten (\(-1\)), triangulate (no change), remove triangles from the outside (no change), end

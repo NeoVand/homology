@@ -303,8 +303,9 @@
 	}
 	.bar {
 		display: flex;
-		flex-direction: column;
-		gap: 0.6rem;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem 1.2rem;
 		padding: 0.75rem 1.2rem 0.9rem;
 		border-top: 1px solid var(--line-faint);
 		background: rgba(5, 8, 16, 0.45);
