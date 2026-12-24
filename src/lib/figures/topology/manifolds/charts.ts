@@ -58,3 +58,34 @@ export function transitionTeX(a: Chart, b: Chart): string {
 export function transition(a: Chart, b: Chart, u: number, v: number): [number, number] {
 	return chartMap(b, chartInverse(a, u, v));
 }
+
+// ── stereographic projection of the sphere ──────────────────────────────────
+
+/** φ_N(P) for P ≠ (0, 0, 1). */
+export const stereo = ([x, y, z]: V3): [number, number] => [x / (1 - z), y / (1 - z)];
+
+/** φ_N⁻¹(u, v). */
+export function stereoInverse(u: number, v: number): V3 {
+	const s = u * u + v * v;
+	return [(2 * u) / (s + 1), (2 * v) / (s + 1), (s - 1) / (s + 1)];
+}
+
+/** The point a part k of the way along the ray from the point P = φ_N⁻¹(u, v) of the sphere to its image in the plane. */
+export function stereoSlide(u: number, v: number, k: number): V3 {
+	const p = stereoInverse(u, v);
+	return [p[0] + (u - p[0]) * k, p[1] + (v - p[1]) * k, p[2] * (1 - k)];
+}
+
+// ── a chart of the closed disk ──────────────────────────────────────────────
+
+/** A homeomorphism from the closed unit disk without its top point (0, 1) onto the closed upper half-plane. */
+export function diskChart(x: number, y: number): [number, number] {
+	const d = x * x + (1 - y) * (1 - y);
+	return [(2 * x) / d, (1 - x * x - y * y) / d];
+}
+
+/** Its inverse. */
+export function diskChartInverse(s: number, h: number): [number, number] {
+	const d = s * s + (1 + h) * (1 + h);
+	return [(2 * s) / d, (s * s + h * h - 1) / d];
+}

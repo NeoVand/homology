@@ -27,6 +27,8 @@
 	import TangentPlane from '$lib/figures/topology/manifolds/TangentPlane.svelte';
 	import ConnectedSum from '$lib/figures/topology/manifolds/ConnectedSum.svelte';
 	import StereoCircle from '$lib/figures/topology/manifolds/StereoCircle.svelte';
+	import StereoSphere from '$lib/figures/topology/manifolds/StereoSphere.svelte';
+	import CutPaste from '$lib/figures/topology/manifolds/CutPaste.svelte';
 	import BoundaryChart from '$lib/figures/topology/manifolds/BoundaryChart.svelte';
 	import TwoOrigins from '$lib/figures/topology/manifolds/TwoOrigins.svelte';
 	import PlaneOrientation from '$lib/figures/topology/manifolds/PlaneOrientation.svelte';
@@ -508,6 +510,15 @@
 	<Ref to="cohomology/characteristic-classes" />.
 </p>
 
+<Figure num="2.4.5" title="Opening the sphere onto the plane" hint="Press play · drag P over the glass">
+	<StereoSphere />
+	{#snippet caption()}
+		Every point of the sphere except \(N\) slides along its ray from \(N\) until it lies in the plane of the equator. The lower half fills
+		the inside of the unit circle, the upper half is spread over everything outside it, and the equator does not move. The picture shows
+		only a part of the plane: the rest, near infinity, is the image of a small cap around \(N\).
+	{/snippet}
+</Figure>
+
 <Remark title="Many atlases, one manifold">
 	<p>
 		A manifold has many atlases: six hemispheres, two stereographic projections, projections from any pair of opposite points, and
@@ -541,7 +552,7 @@
 	</p>
 </Definition>
 
-<Figure num="2.4.5" title="Interior and boundary points">
+<Figure num="2.4.6" title="Interior and boundary points">
 	<BoundaryChart />
 	{#snippet caption()}
 		In the closed disk, an interior point \(p\) has a neighbourhood that a chart \(\varphi\) flattens onto an open disk inside the
@@ -716,7 +727,7 @@
 	</p>
 </Example>
 
-<Figure num="2.4.6" title="Tangent planes" hint="Drag in the tangent plane to turn the velocity · click the surface to move the point · try the microscope">
+<Figure num="2.4.7" title="Tangent planes" hint="Drag in the tangent plane to turn the velocity · click the surface to move the point · try the microscope">
 	<TangentPlane />
 	{#snippet caption()}
 		A curve (teal) through a point \(p\) of a sphere or a torus, and its velocity arrow, which always lies in the glassy tangent plane.
@@ -759,7 +770,7 @@
 	and \(v\).
 </p>
 
-<Figure num="2.4.7" title="Orienting the plane" hint="Drag the tips of u and v">
+<Figure num="2.4.8" title="Orienting the plane" hint="Drag the tips of u and v">
 	<PlaneOrientation />
 	{#snippet caption()}
 		The parallelogram is green when the pair \((u, v)\) is positive (turning from \(u\) to \(v\) is anticlockwise) and rose when it is
@@ -807,7 +818,7 @@
 	anticlockwise to someone standing outside the sphere. The surprise is that not every surface is orientable.
 </p>
 
-<Figure num="2.4.8" title="A walk round a band" hint="Choose a band · play the walk, or drag the F along the band · drag elsewhere to turn">
+<Figure num="2.4.9" title="A walk round a band" hint="Choose a band · play the walk, or drag the F along the band · drag elsewhere to turn">
 	<OrientationWalk />
 	{#snippet caption()}
 		A flat creature — the letter F with a turning arrow — walks once around the middle of a band, while a faint ghost stays at the start.
@@ -887,7 +898,7 @@
 <p>
 	In <Ref to="topology/gluing" /> the Möbius band was called <em>one-sided</em>: an ant walking along it reaches the back of its starting
 	point without crossing the edge. Sidedness is a property of a surface sitting in a surrounding space, which supplies the “back”;
-	orientability belongs to the surface alone — the creature in Figure 2.4.8 never leaves the band. For surfaces in ordinary space the two
+	orientability belongs to the surface alone — the creature in Figure 2.4.9 never leaves the band. For surfaces in ordinary space the two
 	notions agree: a surface in \(\R^3\) is two-sided exactly when it is orientable. And closed surfaces in space have no choice.
 </p>
 
@@ -922,7 +933,7 @@
 	</p>
 </Definition>
 
-<Figure num="2.4.9" title="Connected sum" hint="Step through · drag to rotate">
+<Figure num="2.4.10" title="Connected sum" hint="Step through · drag to rotate">
 	<ConnectedSum />
 	{#snippet caption()}
 		The connected sum of two tori in four steps: cut a small disk out of each (the gold circles), join the two holes by a tube, and smooth
@@ -955,6 +966,14 @@
 	</li>
 </ul>
 
+<p>
+	For surfaces glued from polygons, connected sum could not be simpler: write one edge word after the other. Cut the disk out of each
+	polygon right at a corner. The corner opens up, and the rim of the hole becomes one new edge between its two halves. Now glue the two
+	polygons along their new edges: what is left is a single polygon, on which the two old words follow each other. So
+	\(T^2 \mathbin{\#} T^2\) has the word \(aba^{-1}b^{-1}\,cdc^{-1}d^{-1}\), the octagon of <Ref to="topology/gluing" />, and
+	\(\RP^2 \mathbin{\#} \RP^2\) has the word \(aabb\).
+</p>
+
 <Example title="Two projective planes make a Klein bottle">
 	<p>
 		By the last item, \(\RP^2 \mathbin{\#} \RP^2\) is two Möbius bands glued along their boundary circles. And that is the Klein bottle.
@@ -971,6 +990,25 @@
 		traded for two more cross-caps. <Cite k="dyck1888" />
 	</p>
 </Theorem>
+
+<p>
+	Both this theorem and the example before it can be proved with scissors and glue. Take a polygon whose edges are glued in pairs, cut it
+	in two along a line between two corners, and glue the pieces together again along some other pair of edges. The surface has not
+	changed, only the way it is cut open; but the edge word has. If a letter \(x\) appears twice the same way round, one such move brings
+	its two copies together. Write the word as \(x\,A\,x\,B\), where \(A\) and \(B\) stand for the letters in between, and cut from the tip of the first
+	arrow \(x\) to the tip of the second. Turn one piece over, glue along \(x\), and the new word is \(c\,c\,B\,A^{-1}\), where \(c\) is the
+	cut and \(A^{-1}\) is \(A\) read backwards with every arrow reversed: a cross-cap, followed by everything else.
+</p>
+
+<Figure num="2.4.11" title="Cut, turn over, glue" hint="Step through, or press play · choose a surface">
+	<CutPaste />
+	{#snippet caption()}
+		Two stories told with scissors. One move turns the word \(abab^{-1}\) of the Klein bottle into two cross-caps. For a handle beside a
+		cross-cap, \(aba^{-1}b^{-1}cc\), the first move splits the pair \(cc\), so that \(a\) and \(b\) both run the same way round; three more
+		moves then gather three cross-caps, which proves Dyck’s theorem. Two edges that have been glued disappear inside the polygon; a piece that
+		shows its other side is tinted amber.
+	{/snippet}
+</Figure>
 
 <p>
 	Dyck’s theorem means that mixing handles and cross-caps never produces anything new: any mixture with at least one cross-cap is a
@@ -1015,7 +1053,7 @@
 	\(k\) of cross-caps is sometimes called its non-orientable genus.
 </p>
 
-<Figure num="2.4.10" title="Closed surfaces" hint="Choose a surface · drag to rotate">
+<Figure num="2.4.12" title="Closed surfaces" hint="Choose a surface · drag to rotate">
 	<GenusSurfaces />
 	{#snippet caption()}
 		The classification as a gallery. The orientable surfaces are spheres with \(g\) handles; each handle carries a gold loop around its
