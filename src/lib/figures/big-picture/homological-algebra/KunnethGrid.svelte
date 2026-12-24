@@ -82,8 +82,8 @@
 		>
 	</p>
 	<Controls>
-		<span class="pick"><span class="lbl ui"><TeX tex="X =" /></span><Segmented bind:value={xId} label={t('Space X', isolateMath('فضای X'))} options={opts} /></span>
-		<span class="pick"><span class="lbl ui"><TeX tex="Y =" /></span><Segmented bind:value={yId} label={t('Space Y', isolateMath('فضای Y'))} options={opts} /></span>
+		<span class="pick"><span class="lbl ui"><TeX tex={t('X =', 'X')} />{isFa() ? ':' : ''}</span><Segmented bind:value={xId} label={t('Space X', isolateMath('فضای X'))} options={opts} /></span>
+		<span class="pick"><span class="lbl ui"><TeX tex={t('Y =', 'Y')} />{isFa() ? ':' : ''}</span><Segmented bind:value={yId} label={t('Space Y', isolateMath('فضای Y'))} options={opts} /></span>
 	</Controls>
 </div>
 

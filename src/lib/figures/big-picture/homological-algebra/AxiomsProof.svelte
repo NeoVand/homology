@@ -16,7 +16,7 @@
 			id: 'exactness',
 			name: t('Exactness', 'دقیق بودن'),
 			tex: '\\cdots\\to H_n(A)\\to H_n(X)\\to H_n(X,A)\\xrightarrow{\\partial}\\cdots',
-			text: t('Every pair gives a long exact sequence, with natural ∂.', isolateMath('هر زوج یک دنبالهٔ دقیق بلند می‌دهد، با ∂ طبیعی.'))
+			text: t('Every pair gives a long exact sequence, with natural ∂.', isolateMath('هر جفت یک دنبالهٔ دقیق بلند می‌دهد، با ∂ طبیعی.'))
 		},
 		{
 			id: 'excision',
@@ -27,7 +27,7 @@
 		{
 			id: 'dimension',
 			name: t('Dimension', 'بُعد'),
-			tex: `H_n(\\mathrm{pt}) = 0 ${t('\\text{ for } n\\neq 0', '\\quad \\text{برای $n\\neq 0$}')}`,
+			tex: t('H_n(\\mathrm{pt}) = 0 \\text{ for } n\\neq 0', '{H_n(\\mathrm{pt}) = 0}\\allowbreak\\;\\;{(n\\neq 0)}'),
 			text: t('A point has homology only in degree 0, where it is G.', isolateMath('نقطه فقط در درجهٔ ۰ همولوژی دارد، و آنجا G است.'))
 		},
 		{
@@ -59,7 +59,7 @@
 			)
 		},
 		{
-			label: t('The pair (Dⁿ, Sⁿ⁻¹)', isolateMath('زوجِ (Dⁿ, Sⁿ⁻¹)')),
+			label: t('The pair (Dⁿ, Sⁿ⁻¹)', isolateMath('جفتِ (Dⁿ, Sⁿ⁻¹)')),
 			uses: ['exactness'],
 			tex: '\\underbrace{\\tilde H_k(D^n)}_{0}\\to H_k(D^n,S^{n-1})\\xrightarrow{\\;\\partial\\;}\\tilde H_{k-1}(S^{n-1})\\to\\underbrace{\\tilde H_{k-1}(D^n)}_{0}',
 			text: t(
@@ -82,7 +82,7 @@
 			tex: '\\tilde H_k(S^n)\\;\\cong\\;\\tilde H_{k-1}(S^{n-1})\\;\\cong\\;\\cdots\\;\\cong\\;\\tilde H_{k-n}(S^0)',
 			text: t(
 				'Together, the last two steps lower both the degree and the dimension by one. Repeat until you reach the 0-sphere.',
-				'دو گام پیش روی هم هم درجه و هم بُعد را یکی کم می‌کنند. تکرار کنید تا به کرهٔ صفربُعدی برسید.'
+				'دو گامِ پیش، روی هم، هم درجه را یکی کم می‌کنند و هم بُعد را. تکرار کنید تا به کرهٔ صفربُعدی برسید.'
 			)
 		},
 		{
@@ -260,6 +260,9 @@
 		overflow-x: auto;
 		overflow-y: hidden;
 		color: var(--ink-bright);
+	}
+	:global(html[lang='fa']) .ctex {
+		text-align: center;
 	}
 	.ctext {
 		font-size: 0.7rem;

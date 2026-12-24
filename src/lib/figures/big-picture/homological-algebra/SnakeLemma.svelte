@@ -146,7 +146,7 @@
 					tex: `0\\to 0\\to\\Z/${d}\\xrightarrow{\\;\\delta\\;}\\Z/${n}\\xrightarrow{\\times ${m}}\\Z/${n}\\to\\Z/${d}\\to 0`,
 					text: t(
 						`The snake sequence is exact, and here zeros can be put at both ends. δ sends ${kerC.map(image).join(', ')}.`,
-						`دنبالهٔ مار دقیق است و اینجا می‌شود دو سرش صفر گذاشت. ⁦δ⁩ این‌ها را می‌فرستد: ${kerC.map((v) => `\u2066${image(v)}\u2069`).join('، ')}.`
+						`دنبالهٔ مار دقیق است و اینجا می‌شود دو سرش صفر گذاشت. ⁦δ⁩ چنین عمل می‌کند: ${kerC.map((v) => `\u2066${image(v)}\u2069`).join('، ')}.`
 					)
 				};
 		}
