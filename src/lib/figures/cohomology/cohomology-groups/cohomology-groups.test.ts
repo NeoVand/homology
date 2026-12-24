@@ -18,11 +18,10 @@ import {
 	apply,
 	isComplex,
 	pushForward,
-	pullBack,
-	fenceCrossings
+	pullBack
 } from './cells';
 import { spaces, tableFor } from './coefficients';
-import { crossings, windings, MAX_WIGGLE } from './torusFences';
+import { crossings, fencePathOf, loopPathOf, teeth, windings, wrapArcs, MAX_WIGGLE, type FenceSpec, type LoopKind, type UV } from './torusFences';
 
 const names = (gs: HomologyGroup[], c: 'Z' | 'Z2' | 'Q' = 'Z') => gs.map((g) => groupName(g, c));
 
@@ -232,56 +231,59 @@ describe('contravariance: the doubling map z ↦ z²', () => {
 });
 
 describe('fences on the torus', () => {
-	it('a (p, q) loop crosses the meridian fence p times, counted with sign, however wiggly the fence', () => {
-		for (const [p, q] of [
-			[1, 0],
-			[0, 1],
-			[1, 1],
-			[2, 1],
-			[1, -1],
-			[2, 0]
-		]) {
-			for (const A of [0, 0.08, 0.2]) {
-				const X = fenceCrossings(p, q, { A, m: 2 });
-				expect(X.reduce((s, x) => s + x.sign, 0)).toBe(p);
-			}
+	// x along the side a (round the tube), y along the side b (round the hole)
+	const loops = ['a', 'b', 'ab', '2a-b', 'small'] as const;
+	const value = (f: FenceSpec, l: LoopKind, off?: UV) => crossings(f, loopPathOf(l, off)).reduce((s, x) => s + x.sign, 0);
+	it('α = (1, 0, 1) and β = (0, 1, 1) on a, b and the diagonal c ~ a + b', () => {
+		expect((['a', 'b', 'ab'] as const).map((l) => value({ kind: 'alpha', A: 0 }, l))).toEqual([1, 0, 1]);
+		expect((['a', 'b', 'ab'] as const).map((l) => value({ kind: 'beta', A: 0 }, l))).toEqual([0, 1, 1]);
+	});
+	it('α counts trips round the tube, β trips round the hole, however wiggly the fence and wherever the loop', () => {
+		for (const l of loops) {
+			const [p, q] = windings(l);
+			for (const A of [0, 0.05, 0.08, MAX_WIGGLE])
+				for (const off of [[0, 0], [0.13, 0.41], [-0.37, 0.77], [2.05, -1.6]] as UV[]) {
+					expect(value({ kind: 'alpha', A }, l, off)).toBe(p);
+					expect(value({ kind: 'beta', A }, l, off)).toBe(q);
+					expect(value({ kind: 'small', A: 0 }, l, off)).toBe(0);
+				}
 		}
 	});
-	it('a wiggly fence can add crossings, but only in cancelling pairs', () => {
-		const straight = fenceCrossings(0, 1, { A: 0 });
-		const wiggly = fenceCrossings(0, 1, { A: 0.2, m: 2, u1: 0.2 });
-		expect(straight.length).toBe(0);
-		expect(wiggly.length).toBeGreaterThan(0);
-		expect(wiggly.reduce((s, x) => s + x.sign, 0)).toBe(0);
+	it('the fence of α is parallel to b (round the hole), the fence of β parallel to a (round the tube)', () => {
+		const ends = (kind: 'alpha' | 'beta') => [0, 1].map((s) => fencePathOf({ kind, A: MAX_WIGGLE })(s));
+		const [a0, a1] = ends('alpha');
+		expect([Math.abs(a1[0] - a0[0]), Math.abs(a1[1] - a0[1])].map((x) => Math.round(x * 1e9) / 1e9)).toEqual([0, 1]);
+		const [b0, b1] = ends('beta');
+		expect([Math.abs(b1[0] - b0[0]), Math.abs(b1[1] - b0[1])].map((x) => Math.round(x * 1e9) / 1e9)).toEqual([1, 0]);
 	});
-});
-
-describe('the 3D fences figure', () => {
-	const loops = ['p1q0', 'p0q1', 'p1q1', 'p2q1', 'small'] as const;
-	it('fence α counts trips around the hole (p), fence β trips around the tube (q), at any wiggle', () => {
-		for (const L of loops) {
-			const [p, q] = windings(L);
-			for (const A of [0, 0.05, 0.08, MAX_WIGGLE]) {
-				const a = crossings({ kind: 'alpha', A }, L).reduce((s, x) => s + x.sign, 0);
-				const b = crossings({ kind: 'beta', A }, L).reduce((s, x) => s + x.sign, 0);
-				expect(a).toBe(p);
-				expect(b).toBe(q);
+	it('wiggling a fence adds crossings, in cancelling pairs', () => {
+		const n = (f: FenceSpec, l: LoopKind) => crossings(f, loopPathOf(l)).map((x) => x.sign);
+		expect(n({ kind: 'alpha', A: 0 }, 'b')).toEqual([]);
+		expect(n({ kind: 'alpha', A: MAX_WIGGLE }, 'b').sort()).toEqual([-1, -1, 1, 1]);
+		expect(n({ kind: 'beta', A: 0 }, 'a')).toEqual([]);
+		expect(n({ kind: 'beta', A: MAX_WIGGLE }, 'a').sort()).toEqual([-1, 1]);
+		expect(n({ kind: 'small', A: 0 }, 'a').sort()).toEqual([-1, 1]);
+	});
+	it('the teeth of a fence point the way in which a crossing counts +1', () => {
+		for (const f of [{ kind: 'alpha', A: 0 }, { kind: 'alpha', A: MAX_WIGGLE }, { kind: 'beta', A: MAX_WIGGLE }, { kind: 'small', A: 0 }] as FenceSpec[])
+			for (const { foot, tip } of teeth(fencePathOf(f), 24, 0.02)) {
+				// a step along the tooth, through the fence
+				const step = (s: number): UV => [foot[0] + (tip[0] - foot[0]) * (2 * s - 1), foot[1] + (tip[1] - foot[1]) * (2 * s - 1)];
+				expect(crossings(f, step, 200).map((x) => x.sign)).toEqual([1]);
 			}
+	});
+	it('cut at the rim of the square, a loop stays inside it and loses no length', () => {
+		for (const l of loops) {
+			const path = loopPathOf(l, [0.31, 0.47]);
+			const arcs = wrapArcs(path);
+			const len = (a: UV[]) => a.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - a[i][0], p[1] - a[i][1]), 0);
+			for (const [x, y] of arcs.flat()) {
+				expect(Math.min(x, y)).toBeGreaterThan(-0.01);
+				expect(Math.max(x, y)).toBeLessThan(1.01);
+			}
+			const whole = len(Array.from({ length: 481 }, (_, i) => path(i / 480)));
+			expect(arcs.reduce((s, a) => s + len(a), 0)).toBeCloseTo(whole, 6);
 		}
-	});
-	it('the small fence bounds a disk: every loop crosses it a net 0 times', () => {
-		for (const L of loops) expect(crossings({ kind: 'small', A: 0 }, L).reduce((s, x) => s + x.sign, 0)).toBe(0);
-		// …though some loops do cross it, in pairs
-		expect(crossings({ kind: 'small', A: 0 }, 'p1q0').length).toBe(2);
-	});
-	it('wiggling a fence adds crossings in cancelling pairs', () => {
-		expect(crossings({ kind: 'alpha', A: 0 }, 'p0q1').length).toBe(0);
-		const w = crossings({ kind: 'alpha', A: MAX_WIGGLE }, 'p0q1');
-		expect(w.length).toBeGreaterThan(0);
-		expect(w.reduce((s, x) => s + x.sign, 0)).toBe(0);
-		const b = crossings({ kind: 'beta', A: MAX_WIGGLE }, 'p1q0');
-		expect(b.length).toBeGreaterThan(0);
-		expect(b.reduce((s, x) => s + x.sign, 0)).toBe(0);
 	});
 });
 

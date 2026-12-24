@@ -72,7 +72,7 @@
 		{
 			title: 'History of Homological Algebra',
 			author: 'Charles Weibel',
-			url: 'https://metaphor.ethz.ch/x/2025/hs/401-3132-00L/ex/historyweibel.pdf',
+			url: 'https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
 			note: 'How cohomology was discovered in 1935, who named the coboundary, and how the universal coefficient problem was solved. Readable history with exact references.',
 			kind: 'paper' as const,
 			free: true
@@ -160,8 +160,8 @@
 </Definition>
 
 <p>
-	Concretely, a \(k\)-cochain is a list of \(n_k\) values in \(G\), one for each of the \(n_k\) simplices of dimension \(k\), so
-	\(C^k(K; G) \cong G^{n_k}\). The hollow triangle has \(C^1(K;\Z) \cong \Z^3\): three integers, one per edge. The simplest cochains are the
+	Concretely, a \(k\)-cochain on a finite complex is a list of \(n_k\) values in \(G\), one for each of the \(n_k\) simplices of dimension
+	\(k\), so \(C^k(K; G) \cong G^{n_k}\). The hollow triangle has \(C^1(K;\Z) \cong \Z^3\): three integers, one per edge. The simplest cochains are the
 	<dfn>indicator cochains</dfn>: for a \(k\)-simplex \(\tau\), the cochain \(\mathbf 1_\tau\) is \(1\) on \(\tau\) and \(0\) on every other
 	\(k\)-simplex. Every cochain is a combination of them, \(\varphi = \sum_\tau \varphi(\tau)\, \mathbf 1_\tau\).
 </p>
@@ -326,8 +326,8 @@
 	Every word has a picture from the last chapter. A 1-cocycle is an edge labelling that passes every local test (zero curl on every filled
 	triangle). A 1-coboundary is a gradient. Two 1-cocycles are cohomologous when one turns into the other by adding bumps at vertices, so a
 	class in \(H^1\) is a global obstruction with all the irrelevant detail forgotten. In degree 0 there are no coboundaries, so
-	\(H^0 = Z^0\) is the group of locally constant functions. In degree 2 the question is “is this measurement on triangles the curl of
-	something?”, and \(H^2\) collects the answers “no”.
+	\(H^0 = Z^0\) is the group of locally constant functions. In degree 2 the question is “is this 2-cocycle the curl of an edge labelling?”,
+	and \(H^2\) collects the answers “no”.
 </p>
 
 <h3>Counting dimensions over a field</h3>
@@ -416,7 +416,7 @@
 \[ H^0(S^2) \cong \Z, \qquad H^1(S^2) = 0, \qquad H^2(S^2) \cong \Z, \]
 <p>
 	and any single triangle indicator generates \(H^2\): a measurement that puts all its weight on one tiny triangle is, up to coboundaries,
-	the same as one spread evenly over the sphere — only the total \(\ip{\varphi}{[S^2]}\) matters.
+	the same as one that spreads the same total over the whole sphere. Only the total \(\ip{\varphi}{[S^2]}\) matters.
 </p>
 
 <!-- ═══════════════════════════════════════════════════════════════════════ -->
@@ -436,26 +436,29 @@
 	the surface into regions at different heights.
 </p>
 
-<Figure num="4.2.4" title="Fences on a torus" hint="Drag to rotate · choose a fence and a loop · play the wiggle">
+<Figure num="4.2.4" title="Fences on a torus" hint="Turn the torus · slide the violet loop on the square · wiggle the fence">
 	<TorusFences />
 	{#snippet caption()}
-		A 1-cocycle drawn as a fence standing on the torus. Its value on the golden loop is the number of crossings, counted with sign. The fence
-		\(\alpha\), across the tube, counts trips around the hole; \(\beta\), along the tube, counts trips around the tube. Wiggling a fence adds a
-		coboundary: crossings may appear, but only in cancelling pairs. A fence around a little disk is a coboundary, and every loop crosses it
-		a net zero times.
+		A 1-cocycle drawn as a fence, on the glued square and on the torus it rolls up into. Its value on the violet loop \(\gamma\) is the number
+		of crossings, counted \(+1\) along the teeth of the fence and \(-1\) against them. The fence \(\alpha\) (gold) runs round the hole and
+		counts trips round the tube; \(\beta\) (teal) runs round the tube and counts trips round the hole. Wiggling a fence adds a coboundary:
+		crossings may appear, but only in cancelling pairs. A fence round a disk is a coboundary, and every loop crosses it a net zero times.
 	{/snippet}
 </Figure>
 
 <p>
 	The figure is the torus computation made visible. The cocycle \(\alpha = (1, 0, 1)\) is \(1\) on the edges \(a\) and \(c\) and \(0\) on
-	\(b\): as a fence, it is a circle running across the square in the \(b\) direction, which the loop \(a\) crosses once and the loop \(b\) never
-	crosses. So \(\ip{\alpha}{a} = 1\) and \(\ip{\alpha}{b} = 0\); likewise \(\ip{\beta}{a} = 0\) and \(\ip{\beta}{b} = 1\). The two classes
+	\(b\). As a fence on the square it is a line parallel to \(b\): the loop \(a\) crosses it once, and the loop \(b\) never. So
+	\(\ip{\alpha}{a} = 1\) and \(\ip{\alpha}{b} = 0\); likewise \(\ip{\beta}{a} = 0\) and \(\ip{\beta}{b} = 1\). The two classes
 	\(\alpha, \beta\) are exactly the measurements “how many times around in direction \(a\)” and “how many times around in direction \(b\)”.
+	Now roll the square up, as in <Ref to="topology/gluing" />, so that \(a\) goes round the tube and \(b\) round the hole. The fence of
+	\(\alpha\), parallel to \(b\), runs round the <em>hole</em>, and what it counts is trips round the <em>tube</em>. A fence never counts the
+	direction it runs in; it counts the direction it blocks.
 </p>
 
 <h3>Measuring classes with classes</h3>
 <p>
-	The figure also shows that wiggling the fence does not change the count on a closed loop, and that moving the loop does not either.
+	The figure also shows that wiggling the fence does not change the count on a closed loop, and that sliding the loop does not either.
 	Both facts are Stokes’ formula \(\ip{\delta\varphi}{c} = \ip{\varphi}{\partial c}\) from the last chapter.
 </p>
 
@@ -484,7 +487,7 @@
 
 <Warning title="“Cohomology classes are loops”">
 	<p>
-		You may read that on the torus, cohomology classes “are” loops. On a closed oriented surface each fence is itself a loop, so there is a
+		You may read that on the torus, cohomology classes “are” loops. On a closed oriented surface each fence is itself a loop, or several, so there is a
 		correspondence — it is Poincaré duality, the subject of <Ref to="cohomology/poincare-duality" />. But notice which loop: the class
 		\(\alpha\) that <em>measures</em> the loop \(a\) is a fence running <em>across</em> \(a\), parallel to \(b\). It is easy to get this the wrong
 		way round, and the correspondence needs an orientation (or \(\Z/2\) coefficients) to make sense at all.
@@ -550,21 +553,21 @@
 	</p>
 </Example>
 
-<Figure num="4.2.5" title="Forward and back" hint="Choose k · drag the rose fence around the right-hand circle">
+<Figure num="4.2.5" title="Forward and back" hint="Choose k · drag the fence φ round the circle Y">
 	<Contravariance />
 	{#snippet caption()}
-		The map \(z \mapsto z^k\). The point on the left goes around once while its image on the right goes around \(k\) times: chains are
-		pushed forward, \(f_*[S^1] = k[S^1]\). The fence \(\varphi\) on the right pulls back to \(|k|\) fences on the left, each crossed with sign
-		\(\operatorname{sign} k\): measurements are pulled back, \(f^*[\varphi] = k[\varphi]\). The two arrows point in opposite directions and
-		agree on the pairing.
+		The map \(z \mapsto z^k\) from a circle \(X\) to a circle \(Y\). While the point \(z\) goes round \(X\) once, its image goes round
+		\(Y\) \(k\) times: chains (gold) are pushed forward, \(f_*[S^1] = k[S^1]\). The fence \(\varphi\) on \(Y\) pulls back to \(|k|\) fences on
+		\(X\), all crossed with the sign of \(k\): measurements (teal) are pulled back, \(f^*[\varphi] = k[\varphi]\). The two arrows point in opposite
+		directions and agree on the pairing.
 	{/snippet}
 </Figure>
 
 <History title="Why “co”, and when" people="alexander,kolmogorov">
 	<p>
-		Cohomology was found twice in one week. At the first international topology conference, in Moscow in September 1935, James Alexander and
-		Andrey Kolmogorov independently presented what we now call cohomology and its product; Alexander’s talk was titled “On the ring of a
-		complex and the combinatory theory of integration” <Cite k="apushkinskaya2019" />. The two discoverers were an
+		Cohomology was announced twice in one week. At the first international topology conference, in Moscow in September 1935, James Alexander
+		and Andrey Kolmogorov independently presented what we now call cohomology, together with a first attempt at its product;
+		Alexander’s talk was titled “On the ring of a complex and the combinatory theory of integration” <Cite k="apushkinskaya2019" />. The two discoverers were an
 		unlikely pair. Alexander, a Princeton topologist who had inherited a fortune, never drew a salary from the Institute for Advanced Study,
 		and colleagues remembered his fondness for limericks. Kolmogorov had worked as a railway conductor after leaving school, and two years
 		before Moscow he had built probability theory on axioms <Cite k="oconnor-robertson-alexander,oconnor-robertson-kolmogorov" />. The
@@ -628,10 +631,12 @@
 <KeyIdea title="One “2”, two places">
 	<p>
 		Where does a \(\Z/2\) in homology come from? From an entry \(2\) in the <Term t="smith-normal-form">Smith normal form</Term> of a boundary
-		matrix \(\partial_{k+1}\): the cokernel of \(\partial_{k+1}\) (cycles modulo boundaries in degree \(k\)) gets a \(\Z/2\). The coboundary
-		\(\delta_k = \partial_{k+1}^{\mathsf T}\) has the same Smith normal form, but its cokernel lives in degree \(k+1\). The simplest case is
-		the \(1 \times 1\) matrix \((2)\): the map \(\Z \xto{\times 2} \Z\) has cokernel \(\Z/2\) at its target. Transposing does not change the
-		matrix, but it swaps which end counts as the target — and so the \(\Z/2\) moves to the other end of the arrow, one degree up.
+		matrix \(\partial_{k+1}\): there is a chain of dimension \(k\) that is not a boundary although twice it is. (Such a chain \(x\) is
+		automatically a cycle, since \(2\,\partial x = \partial(2x) = 0\).) So the \(\Z/2\) sits at the target of \(\partial_{k+1}\), in degree \(k\). The
+		coboundary \(\delta_k = \partial_{k+1}^{\mathsf T}\) has the same Smith normal form, but it points the other way: its target is \(C^{k+1}\), and
+		so its \(2\) makes a \(\Z/2\) in degree \(k+1\). The simplest case is the \(1 \times 1\) matrix \((2)\): the map
+		\(\Z \xto{\times 2} \Z\) has cokernel \(\Z/2\) at its target. Transposing does not change the matrix, but it swaps which end counts as the
+		target — and so the \(\Z/2\) moves to the other end of the arrow, one degree up.
 	</p>
 </KeyIdea>
 
@@ -640,12 +645,12 @@
 	Rerun the computation with values in \(\Z/2\), where \(1 + 1 = 0\). Now \(2\varphi(c) = 0\) holds for every \(\varphi(c)\), so the cocycle
 	\(\varphi = (1, 0, 1)\) — a fence crossing the twisted loop once — is allowed, and it is not a coboundary (those are \((0,0,0)\) and
 	\((1,1,0)\)). So \(H^1(\RP^2; \Z/2) \cong \Z/2\), and in fact every group of \(\RP^2\) with \(\Z/2\) coefficients is \(\Z/2\), in homology
-	and cohomology alike. Mod-2 measurements can see one-sidedness that integer measurements cannot.
+	and cohomology alike. A mod-2 measurement can see the loop \(c\), which every integer measurement misses.
 </p>
 
 <h3>The Klein bottle</h3>
 <p>
-	The Klein bottle \(K\) — a square with one pair of sides glued straight and the other with a flip — has
+	The Klein bottle \(K\) — a square whose sides \(b\) are glued straight and whose sides \(a\) are glued with a flip — has
 	\(H_0 = \Z\), \(H_1 = \Z \oplus \Z/2\), \(H_2 = 0\) (<Ref to="homology/computing" hash="six-cells" />). The same computation as for the
 	torus, with the twisted boundary formulas \(\partial L = a + b - c\) and \(\partial U = c + a - b\) of that section, gives cocycles with
 	\(\varphi(a) = 0\) and \(\varphi(c) = \varphi(b)\):
@@ -663,7 +668,7 @@
 
 <p>
 	The examples suggest a rule: integer cohomology in degree \(k\) has the free part of \(H_k\) together with the torsion of \(H_{k-1}\).
-	That rule is a theorem, and it says that homology determines cohomology completely.
+	That rule is a theorem, and it says that the integer homology groups of a complex already determine its cohomology groups.
 </p>
 
 <Theorem id="thm-uct" label="Theorem (Universal Coefficient Theorem)">
@@ -673,7 +678,7 @@
 
 <p>
 	Hatcher proves it as Theorem 3.2 <Cite k="hatcher2002" loc="§3.1" />. Let us read the two pieces, for finitely generated groups (the
-	only kind our complexes produce).
+	only kind that finite complexes produce).
 </p>
 <ul>
 	<li>
@@ -695,6 +700,10 @@
 	bottle: \(H^1 = \Hom(\Z \oplus \Z/2, \Z) = \Z\) and \(H^2 = \Ext(\Z \oplus \Z/2, \Z) = \Z/2\). The “one 2, two places” picture is the reason
 	the formula is true; the proof makes that picture precise.
 </p>
+<p>
+	One consequence is worth remembering. \(H_0\) is always free, so \(\Ext(H_0, \Z) = 0\), and \(H^1(K;\Z) \cong \Hom(H_1(K), \Z)\) never has torsion.
+	In integer cohomology, torsion can appear only from degree 2 on.
+</p>
 
 <h3>Other coefficients</h3>
 <p>The theorem holds for any coefficient group \(G\), with \(G\) in place of the second \(\Z\):</p>
@@ -712,16 +721,18 @@
 	{#snippet caption()}
 		Homology with integer coefficients, and cohomology with integer, mod-2 and real coefficients, computed live from a triangulation of each
 		space. Torsion glows rose: wherever homology has a \(\Z/2\) in degree \(k\), integer cohomology has it in degree \(k + 1\). Real
-		coefficients see only the free part; \(\Z/2\) coefficients see the twisting in every degree.
+		coefficients see only the free part. With \(\Z/2\) coefficients, one \(\Z/2\) of homology shows up twice, in degrees \(k\) and \(k + 1\).
 	{/snippet}
 </Figure>
 
 <Warning title="Determined, but not naturally">
 	<p>
-		The Universal Coefficient Theorem says that the groups \(H^k(K; G)\) are determined by homology. It does not say that cohomology is
-		“just homology in disguise”. The isomorphism involves a choice that cannot be made compatibly with all maps (the splitting is not
-		natural), and more importantly cohomology carries structure that homology lacks — the cup product, coming next — which can tell apart
-		spaces with identical homology groups.
+		The Universal Coefficient Theorem says that the groups \(H^k(K; G)\) are determined by the integer homology groups. It does not say that
+		cohomology is “just homology in disguise”. One half of it is natural: the pairing sends \(H^k(K; G)\) onto \(\Hom(H_k(K), G)\), and the
+		\(\Ext\) group consists of the classes that measure \(0\) on every cycle (for \(\RP^2\), all of \(H^2(\RP^2; \Z) = \Z/2\)). But writing
+		\(H^k\) as a direct sum of the two involves a choice that cannot be made compatibly with all maps: the splitting is not natural. More
+		importantly, cohomology carries structure that homology lacks — the cup product, coming later in this part — which can tell apart spaces with
+		identical homology groups.
 	</p>
 </Warning>
 
@@ -866,7 +877,7 @@
 			\(H^k = Z^k/B^k\) = cocycles (\(\delta\varphi = 0\)) modulo coboundaries (\(\varphi = \delta g\)). Over a field, \(\dim H^k = \dim H_k\).
 		</li>
 		<li>
-			Circle: \(\Z, \Z\). Sphere: \(\Z, 0, \Z\). Torus: \(\Z, \Z^2, \Z\), with \(H^1\) generated by two fences dual to the two loops.
+			Circle: \(\Z, \Z\). Sphere: \(\Z, 0, \Z\). Torus: \(\Z, \Z^2, \Z\), with \(H^1\) generated by two fences, each parallel to one loop and counting the other.
 		</li>
 		<li>
 			A 1-cocycle on a surface is a fence; its value on a loop counts signed crossings. The pairing \(H^k \times H_k \to G\) is well defined,
@@ -878,10 +889,11 @@
 		</li>
 		<li>
 			Torsion moves up: \(\RP^2\) has \(H_1 = \Z/2\), \(H_2 = 0\) but \(H^1 = 0\), \(H^2 = \Z/2\); the Klein bottle has \(H^* = \Z, \Z, \Z/2\).
-			With \(\Z/2\) coefficients, both see their one-sidedness.
+			With \(\Z/2\) coefficients every group of \(\RP^2\) is \(\Z/2\), and the Klein bottle has the same groups as the torus.
 		</li>
 		<li>
-			Universal Coefficient Theorem: \(H^k(K;\Z) \cong \Hom(H_k, \Z) \oplus \Ext(H_{k-1}, \Z)\) = free part of \(H_k\) ⊕ torsion of \(H_{k-1}\).
+			Universal Coefficient Theorem: \(H^k(K;\Z) \cong \Hom(H_k, \Z) \oplus \Ext(H_{k-1}, \Z)\) = free part of \(H_k\) ⊕ torsion of \(H_{k-1}\) (for
+			finite complexes). The groups are determined, the splitting is not natural.
 		</li>
 	</ul>
 </Recap>

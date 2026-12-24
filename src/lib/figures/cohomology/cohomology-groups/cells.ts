@@ -179,33 +179,3 @@ export function pullBack(cochain: number[]): number[] {
 	// (+ 0 turns a −0 into 0)
 	return doublingMap().map(({ edge, sign }) => sign * cochain[edge] + 0);
 }
-
-// ── fences on the torus ────────────────────────────────────────────────────
-
-/**
- * Signed crossings of the closed loop t ↦ (u₁ + p t, v₁ + q t), t ∈ [0, 1), with the
- * "meridian fence" u = u₀ + A sin(2π m v) on the torus (coordinates mod 1).
- * A crossing counts +1 when u − F(v) increases through an integer, −1 when it decreases.
- */
-export function fenceCrossings(
-	p: number,
-	q: number,
-	o: { u0?: number; A?: number; m?: number; u1?: number; v1?: number; samples?: number } = {}
-): { t: number; sign: 1 | -1 }[] {
-	const { u0 = 0.25, A = 0, m = 1, u1 = 0.03, v1 = 0.11, samples = 4000 } = o;
-	const F = (v: number) => u0 + A * Math.sin(2 * Math.PI * m * v);
-	const h = (t: number) => u1 + p * t - F(v1 + q * t);
-	const out: { t: number; sign: 1 | -1 }[] = [];
-	let prev = Math.floor(h(0));
-	for (let i = 1; i <= samples; i++) {
-		const t = i / samples;
-		const cur = Math.floor(h(t));
-		if (cur !== prev) {
-			// one or more integers crossed between the samples
-			const step = cur > prev ? 1 : -1;
-			for (let k = prev; k !== cur; k += step) out.push({ t: t - 0.5 / samples, sign: step as 1 | -1 });
-			prev = cur;
-		}
-	}
-	return out;
-}

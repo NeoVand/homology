@@ -102,7 +102,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'fence',
 		term: 'Fence',
-		def: 'A picture of a 1-cocycle on a surface: curves crossing the edges, as many times (with sign) as the cocycle’s value on each edge. The value of the cocycle on a closed loop is the number of times the loop crosses the fence, counted with sign. A fence coming from a coboundary looks like the level curves of a function.',
+		def: 'A picture of a 1-cocycle on a surface: curves crossing the edges, as many times (with sign) as the cocycle’s value on each edge. The value of the cocycle on a closed loop is the number of times the loop crosses the fence, counted with sign: a fence counts trips across it, not along it. A fence coming from a coboundary looks like the level curves of a function.',
 		chapter,
 		anchor: 'fences-and-pairing',
 		see: ['cocycle', 'kronecker-pairing']
@@ -150,7 +150,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'torsion-shift',
 		term: 'Torsion shift',
-		def: 'The fact that torsion in homology degree \\(k\\) appears in integer cohomology in degree \\(k+1\\). For the projective plane, \\(H_1 = \\Z/2\\) but \\(H^1(\\RP^2;\\Z) = 0\\) and \\(H^2(\\RP^2;\\Z) = \\Z/2\\). The same entry of a boundary matrix is responsible for both.',
+		def: 'The fact that torsion in homology degree \\(k\\) appears in integer cohomology in degree \\(k+1\\); so \\(H^1\\) never has any. For the projective plane, \\(H_1 = \\Z/2\\) but \\(H^1(\\RP^2;\\Z) = 0\\) and \\(H^2(\\RP^2;\\Z) = \\Z/2\\). The same entry of a boundary matrix is responsible for both.',
 		chapter,
 		anchor: 'torsion-moves-up',
 		see: ['universal-coefficient-theorem', 'torsion-subgroup']
@@ -158,7 +158,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'mod-2-cohomology',
 		term: 'Mod 2 cohomology',
-		def: 'Cohomology \\(H^k(K;\\Z/2)\\) with values in \\(\\Z/2\\), where \\(1 + 1 = 0\\). It needs no orientations and sees one-sidedness: every group of \\(\\RP^2\\) with \\(\\Z/2\\) coefficients is \\(\\Z/2\\).',
+		def: 'Cohomology \\(H^k(K;\\Z/2)\\) with values in \\(\\Z/2\\), where \\(1 + 1 = 0\\). It needs no orientations, and it can measure loops that integer cocycles miss: every group of \\(\\RP^2\\) with \\(\\Z/2\\) coefficients is \\(\\Z/2\\), although \\(H^1(\\RP^2;\\Z) = 0\\).',
 		chapter,
 		anchor: 'torsion-moves-up',
 		see: ['coefficients', 'torsion-shift']
@@ -166,7 +166,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'universal-coefficient-theorem',
 		term: 'Universal Coefficient Theorem',
-		def: 'For every simplicial complex, \\(H^k(K;G) \\cong \\Hom(H_k(K), G) \\oplus \\Ext(H_{k-1}(K), G)\\). With \\(G = \\Z\\): integer cohomology in degree \\(k\\) is the free part of \\(H_k\\) plus the torsion of \\(H_{k-1}\\). The isomorphism is not natural.',
+		def: 'For every simplicial complex, \\(H^k(K;G) \\cong \\Hom(H_k(K), G) \\oplus \\Ext(H_{k-1}(K), G)\\). With \\(G = \\Z\\) and a finite complex: integer cohomology in degree \\(k\\) is the free part of \\(H_k\\) plus the torsion of \\(H_{k-1}\\). The splitting into two pieces is not natural.',
 		chapter,
 		anchor: 'thm-uct',
 		see: ['ext-group', 'hom-group', 'torsion-shift', 'universal-coefficient-theorems']
