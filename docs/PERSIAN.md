@@ -297,6 +297,16 @@ Use exactly these words, in chapters, figures and glossary alike:
 | **Cohomology and geometry** | |
 | differential form, `\(k\)`-form | فرم دیفرانسیل، `\(k\)`-فرم |
 | wedge product; exterior derivative | ضرب گوه‌ای؛ مشتق خارجی |
+| height function; climb; loop sum | تابع ارتفاع؛ صعود؛ مجموعِ دور طوقه (not «دور حلقه») |
+| edge labelling; discrete gradient; gradient test | برچسب‌گذاریِ یال‌ها؛ گرادیان گسسته؛ آزمون گرادیان |
+| fundamental loop; spanning forest; mismatch | طوقهٔ بنیادی؛ جنگل فراگیر؛ ناهمخوانی |
+| Kirchhoff’s voltage law; discrete Stokes theorem | قانون ولتاژ کیرشهف؛ قضیهٔ استوکسِ گسسته |
+| locally constant; curl-free; local test | موضعاً ثابت؛ بی‌کرل؛ آزمون موضعی |
+| contour line; tick (of a fence); bump; cliff | خط تراز؛ خار؛ برآمدگی؛ پرتگاه |
+| tribar; Penrose staircase | سه‌میله؛ پلکان پنروز |
+| gear, to mesh; bipartite; coefficients | چرخ‌دنده، درگیر شدن؛ دوبخشی؛ ضرایب |
+| arbitrage; fair market; ranking; least squares | آربیتراژ؛ بازار منصفانه؛ رتبه‌بندی؛ کمترین مربعات |
+| graph Laplacian; harmonic flow; canonical representative | لاپلاسیِ گراف؛ جریان همساز؛ نمایندهٔ متعارف |
 | closed form, exact form | فرم بسته، فرم دقیق |
 | derivative; integral; double integral | مشتق؛ انتگرال؛ انتگرال دوگانه |
 | fundamental theorem of calculus; quotient rule | قضیهٔ اساسی حسابان؛ قاعدهٔ مشتقِ خارج‌قسمت |
