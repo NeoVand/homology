@@ -191,14 +191,14 @@
 		const T = new V3();
 		const B = new V3();
 		const D = new V3();
-		/** lay the tube along s ↦ (u, v), lifted just off the surface */
-		function layTube(t: Tube, path: (s: number) => [number, number]) {
+		/** lay the tube along s ↦ (u, v), lifted just off the surface, and higher where `over` says so */
+		function layTube(t: Tube, path: (s: number) => [number, number], over?: (u: number, v: number) => number) {
 			const { segs, pts, nrm, radius } = t;
 			const rs = t.geo.userData.rs as number;
 			for (let j = 0; j < segs; j++) {
 				const [u, v] = path(j / segs);
 				surface(u, v, P, N);
-				P.addScaledVector(N, radius + 0.006);
+				P.addScaledVector(N, radius + 0.006 + (over ? over(u, v) : 0));
 				pts[j * 3] = P.x;
 				pts[j * 3 + 1] = P.y;
 				pts[j * 3 + 2] = P.z;
@@ -514,6 +514,11 @@
 		};
 		setClass(0);
 
+		/** how far apart two angles are, in turns: between 0 and 1/2 */
+		const turnsApart = (a: number, b: number) => Math.abs(a - b - Math.round(a - b));
+		/** the height of a step over a loop at this distance: a smooth little bridge */
+		const step = (d: number) => 0.082 * Math.exp(-((d / 0.15) ** 2));
+
 		const vA = { v0: 0.18 };
 		const uB = { u0: 0.07 };
 		const kp = { du: 0, dv: 0 };
@@ -587,9 +592,15 @@
 				uB.u0 += dt * m * 0.021;
 				const wig = 0.5 + 0.5 * Math.sin(clock * 0.37);
 				const vaw = 0.045 * wig;
-				layTube(loopA, (s) => [s, vA.v0 + vaw * Math.sin(TAU * 3 * s + clock * 1.3)]);
 				const ubw = 0.04 * (1 - wig);
-				layTube(loopB, (s) => [uB.u0 + ubw * Math.sin(TAU * 2 * s - clock * 1.1), s]);
+				const aAt = (u: number) => vA.v0 + vaw * Math.sin(TAU * 3 * u + clock * 1.3);
+				const bAt = (v: number) => uB.u0 + ubw * Math.sin(TAU * 2 * v - clock * 1.1);
+				// loops of different classes must cross; at a crossing one steps over the
+				// other, b over a and the winding loop over both, so that none passes through
+				const overA = (u: number, v: number) => step(turnsApart(v, aAt(u)) * TAU * r);
+				const overBoth = (u: number, v: number) => overA(u, v) + step(turnsApart(u, bAt(v)) * TAU * (R + r * Math.cos(TAU * v)));
+				layTube(loopA, (s) => [s, aAt(s)]);
+				layTube(loopB, (s) => [bAt(s), s], overA);
 
 				// the winding loop: grows, flows, fades; then the next class
 				if (!reducedMotion) knotT += dt * m;
@@ -607,7 +618,7 @@
 				else if (knotT > GROW + HOLD + FADE) alpha = 0;
 				else if (knotT > GROW + HOLD) alpha = 1 - (knotT - GROW - HOLD) / FADE;
 				kp.du += dt * m * 0.012;
-				layTube(knot, (s) => [kpP * s + kp.du, kpQ * s + kp.dv]);
+				layTube(knot, (s) => [kpP * s + kp.du, kpQ * s + kp.dv], overBoth);
 				const rs = knot.geo.userData.rs as number;
 				knot.geo.setDrawRange(0, Math.max(0, Math.floor(grown * knot.segs)) * rs * 6);
 				setTubeAlpha(knot, alpha);

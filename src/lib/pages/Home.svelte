@@ -1,18 +1,22 @@
 <script lang="ts">
-	import { isFa, num, partName, partNumeral, t } from '$lib/i18n';
+	import { isFa, num, t } from '$lib/i18n';
 	import Hero3D from '$lib/components/home/Hero3D.svelte';
-	import Ornament from '$lib/components/layout/Ornament.svelte';
+	import Stage from '$lib/components/home/Stage.svelte';
+	import SameName from '$lib/components/home/SameName.svelte';
+	import Caught from '$lib/components/home/Caught.svelte';
+	import Endless from '$lib/components/home/Endless.svelte';
+	import Ascent from '$lib/components/home/Ascent.svelte';
 	import { chapterById, parts } from '$lib/content/toc';
 	import { chapterHref, href } from '$lib/util/paths';
 	import { progress } from '$lib/stores/progress.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import '@fontsource/gulzar/arabic-400.css';
-	import { ArrowRightIcon, ChevronDownIcon, InteractIcon, StepsIcon, TheoremIcon, VisitedIcon } from '$lib/icons';
+	import { smoothNextJump } from '$lib/stores/ui.svelte';
+	import { ArrowRightIcon, ChevronDownIcon } from '$lib/icons';
 
 	const totalMinutes = parts.flatMap((p) => p.chapters).reduce((a, c) => a + c.minutes, 0);
 	const chapterCount = parts.flatMap((p) => p.chapters).length;
 
-	let open = $state<Record<string, boolean>>({});
 	// where the torus sits in the layout; its canvas covers the whole hero behind the text
 	let artEl = $state<HTMLElement>();
 	// a returning reader continues with the chapter they last opened
@@ -95,10 +99,12 @@
 			</div>
 		</div>
 	</div>
+	<a class="on" href="#names" onclick={smoothNextJump} aria-label={t('Scroll on', 'ادامهٔ صفحه')}><Icon icon={ChevronDownIcon} size={24} stroke={1.3} /></a>
 </section>
 
-<section class="quote">
-	<Ornament width={220} />
+<span id="names"></span>
+<Stage name="names">
+	{#snippet art()}<SameName />{/snippet}
 	<blockquote>
 		{#if isFa()}
 			<p>ریاضیات هنرِ دادنِ یک نام به چیزهای متفاوت است.</p>
@@ -108,205 +114,61 @@
 			<footer class="ui"><span class="who">Henri Poincaré</span>, <i>Science and Method</i> (1908)</footer>
 		{/if}
 	</blockquote>
-</section>
+</Stage>
 
-<section class="two">
-	<article class="card panel">
-		<div class="kicker ui">{t('Part III', 'بخش سوم')}</div>
-		<h2>{t('What is homology?', 'همولوژی چیست؟')}</h2>
-		<svg viewBox="0 0 320 150" class="mini" role="img" aria-label={t('A surface with a hole: a gold loop goes around the hole, a teal loop encloses a shaded patch of the surface', 'رویه‌ای با یک حفره: یک طوقهٔ طلایی گرد حفره می‌چرخد و یک طوقهٔ فیروزه‌ای تکه‌ای رنگ‌شده از رویه را در بر می‌گیرد')}>
-			<defs>
-				<linearGradient id="home-surf" x1="0" y1="0" x2="1" y2="1">
-					<stop offset="0" stop-color="#6fd6e8" stop-opacity="0.16" />
-					<stop offset="0.5" stop-color="#8f7cf7" stop-opacity="0.14" />
-					<stop offset="1" stop-color="#ee8fbf" stop-opacity="0.16" />
-				</linearGradient>
-			</defs>
-			<path
-				d="M30 18 H290 a18 18 0 0 1 18 18 V114 a18 18 0 0 1 -18 18 H30 a18 18 0 0 1 -18 -18 V36 a18 18 0 0 1 18 -18 Z M92 56 a19 19 0 1 0 0.01 0 Z"
-				fill="url(#home-surf)"
-				fill-rule="evenodd"
-				stroke="rgba(216,178,110,0.3)"
-			/>
-			<circle cx="92" cy="75" r="19" fill="none" stroke="#f28db6" stroke-opacity="0.75" stroke-dasharray="3 4" />
-			<ellipse cx="92" cy="75" rx="44" ry="38" fill="none" stroke="#f2d08f" stroke-width="3" />
-			<ellipse cx="228" cy="73" rx="44" ry="34" fill="rgba(95,214,207,0.2)" stroke="#5fd6cf" stroke-width="3" />
-			<text x="92" y="31" text-anchor="middle" class="lab rose">{t('hole', 'حفره')}</text>
-			<text x="92" y="128" text-anchor="middle" class="lab">{t('a cycle around a hole', 'دوری گردِ یک حفره')}</text>
-			<text x="228" y="128" text-anchor="middle" class="lab">{t('a cycle that bounds', 'دوری که مرز است')}</text>
-		</svg>
+<Stage name="caught" words="start">
+	{#snippet art()}<Caught />{/snippet}
+	<h2>{t('What is homology?', 'همولوژی چیست؟')}</h2>
+	{#if isFa()}
 		<p>
-			{#if isFa()}
-				طوقه‌ای که روی یک شکل می‌کشیم یا ناحیه‌ای از خودِ شکل را در بر می‌گیرد، که در این صورت <em>مرزِ</em> آن ناحیه است، یا
-				گردِ چیزی می‌چرخد که آنجا نیست. <strong>همولوژی</strong> همین را به زبان جبر برمی‌گرداند: همهٔ طوقه‌ها (و
-				خویشاوندانِ آن‌ها در بُعدهای بالاتر) را گرد می‌آورد، مرزها را صفر می‌گیرد و آنچه را می‌ماند می‌شمارد. آنچه می‌ماند
-				حفره‌ها هستند.
-			{:else}
-				A loop drawn on a shape either encloses a region of that shape — it is a <em>boundary</em> — or it goes around
-				something missing. <strong>Homology</strong> turns this into algebra: it collects all the loops (and their
-				higher-dimensional cousins), declares the boundaries to be zero, and counts what is left. What is left are the
-				holes.
-			{/if}
+			حلقه‌ای بکشید و رهایش کنید. اگر جمع شد و ناپدید شد، فقط لبهٔ یک تکه از سطح بوده است. اگر گیر کرد، حفره‌ای پیدا کرده
+			است. <strong>همولوژی</strong> حلقه‌هایی را می‌شمارد که گیر می‌کنند.
 		</p>
-	</article>
-	<article class="card panel">
-		<div class="kicker ui">{t('Part IV', 'بخش چهارم')}</div>
-		<h2>{t('What is cohomology?', 'کوهمولوژی چیست؟')}</h2>
-		<svg viewBox="0 0 320 150" class="mini" role="img" aria-label={t('Four steps around a square, each going up, returning to the start', 'چهار پله دور یک مربع که هر یک رو به بالاست و با این حال به نقطهٔ آغاز بازمی‌گردد')}>
-			<rect x="8" y="10" width="304" height="130" rx="18" fill="rgba(164,147,255,0.07)" stroke="rgba(216,178,110,0.25)" />
-			{#each [[110, 40], [210, 40], [210, 108], [110, 108]] as [x, y], i (i)}
-				<circle cx={x} cy={y} r="7" fill="url(#vertex-fill-home)" stroke="#060912" />
-			{/each}
-			<defs>
-				<radialGradient id="vertex-fill-home" cx="35%" cy="35%" r="70%">
-					<stop offset="0" stop-color="#fffaf0" />
-					<stop offset="0.55" stop-color="#f2d08f" />
-					<stop offset="1" stop-color="#a5803f" />
-				</radialGradient>
-				<marker id="home-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-					<path d="M0,1 L9,5 L0,9 L2,5 Z" fill="#f28db6" />
-				</marker>
-			</defs>
-			<path d="M120 40 H200" stroke="#f28db6" stroke-width="2.5" marker-end="url(#home-arrow)" />
-			<path d="M210 50 V98" stroke="#f28db6" stroke-width="2.5" marker-end="url(#home-arrow)" />
-			<path d="M200 108 H120" stroke="#f28db6" stroke-width="2.5" marker-end="url(#home-arrow)" />
-			<path d="M110 98 V50" stroke="#f28db6" stroke-width="2.5" marker-end="url(#home-arrow)" />
-			<text x="160" y="31" text-anchor="middle" class="lab rose">+1</text>
-			<text x="232" y="78" text-anchor="middle" class="lab rose">+1</text>
-			<text x="160" y="128" text-anchor="middle" class="lab rose">+1</text>
-			<text x="88" y="78" text-anchor="middle" class="lab rose">+1</text>
-			<text x="160" y="80" text-anchor="middle" class="lab">{t('up, up, up, up…', 'بالا، بالا، بالا، بالا…')}</text>
-		</svg>
+	{:else}
 		<p>
-			{#if isFa()}
-				حالا به هر گام یک <em>اندازه</em> نسبت دهید: اختلاف ارتفاع، ولتاژ، یا نرخ تبدیل ارز. هر گام به‌تنهایی کاملاً معقول
-				است، اما یک دورِ کامل می‌تواند شما را بالاتر از جایی برساند که از آن راه افتاده بودید، درست مثل پلکان ناممکن اشر.
-				<strong>کوهمولوژی</strong> دقیقاً همین مانع‌ها را اندازه می‌گیرد: داده‌هایی موضعی که نمی‌توان آن‌ها را در سراسرِ شکل
-				با هم سازگار کرد.
-			{:else}
-				Now attach a <em>measurement</em> to every step — a height difference, a voltage, an exchange rate. Each step
-				can be perfectly sensible on its own, yet going all the way around can leave you higher than you started, like
-				Escher’s impossible staircase. <strong>Cohomology</strong> measures exactly these obstructions: local data that
-				cannot be made globally consistent.
-			{/if}
+			Draw a loop and let go. If it slips together and vanishes, it was only the edge of a patch. If it catches, it has
+			found a hole. <strong>Homology</strong> counts the loops that catch.
 		</p>
-	</article>
-</section>
+	{/if}
+</Stage>
 
-<section class="features">
-	<div class="feature">
-		<div class="ficon" aria-hidden="true">
-			<Icon icon={InteractIcon} size={24} />
+<Stage name="endless" words="end">
+	{#snippet art()}<Endless />{/snippet}
+	<h2>{t('What is cohomology?', 'کوهمولوژی چیست؟')}</h2>
+	{#if isFa()}
+		<p>
+			هر پله بالا می‌رود، و با این همه پلکان به همان جایی بازمی‌گردد که از آن آغاز شده بود. هر تکه به‌تنهایی درست است؛ کلِ آن
+			ناممکن است. <strong>کوهمولوژی</strong> اندازه می‌گیرد که در این میان چه چیزی جور درنمی‌آید.
+		</p>
+	{:else}
+		<p>
+			Every step goes up, and yet the staircase comes back to where it began. Each piece makes sense; the whole cannot.
+			<strong>Cohomology</strong> measures what goes wrong in between.
+		</p>
+	{/if}
+</Stage>
+
+<Ascent>
+	{#snippet closing()}
+		<div class="closing">
+			<blockquote>
+				{#if isFa()}
+					<p>معیار موفقیت ما این است که آیا کارمان به مردم کمک می‌کند ریاضیات را روشن‌تر و کارآمدتر بفهمند و درباره‌اش بیندیشند.</p>
+					<footer class="ui"><span class="who">ویلیام ترستن</span>، <i>دربارهٔ اثبات و پیشرفت در ریاضیات</i> (۱۹۹۴)</footer>
+				{:else}
+					<p>
+						The measure of our success is whether what we do enables people to understand and think more clearly and
+						effectively about mathematics.
+					</p>
+					<footer class="ui"><span class="who">William P. Thurston</span>, <i>On proof and progress in mathematics</i> (1994)</footer>
+				{/if}
+			</blockquote>
+			<a class="btn gold ui" href={chapterHref('prelude/shape-of-a-question')}
+				>{t('Start with the first question', 'از نخستین پرسش آغاز کنید')} <Icon icon={ArrowRightIcon} size={18} stroke={1.8} /></a
+			>
 		</div>
-		<h3>{t('Touch every idea', 'هر ایده را لمس کنید')}</h3>
-		<p>
-			{t(
-				'Rotate tori, glue squares into Klein bottles, click edges to build cycles, scrub numbers in the text, and watch homology groups computed live as you edit a shape.',
-				'چنبره‌ها را بچرخانید، از مربع بطری کلاین بسازید، با کلیک روی یال‌ها دور بسازید، عددهای داخل متن را تغییر دهید، و ببینید که با هر تغییرِ شکل، گروه‌های همولوژی همان لحظه از نو محاسبه می‌شوند.'
-			)}
-		</p>
-	</div>
-	<div class="feature">
-		<div class="ficon" aria-hidden="true">
-			<Icon icon={StepsIcon} size={24} />
-		</div>
-		<h3>{t('Nothing assumed', 'بدون هیچ پیش‌فرض')}</h3>
-		<p>
-			{t(
-				'Sets, groups, linear algebra, topology, manifolds, differential forms and categories are all taught here, slowly and from the beginning, exactly as far as the destination needs.',
-				'مجموعه‌ها، گروه‌ها، جبر خطی، توپولوژی، خمینه‌ها، فرم‌های دیفرانسیل و رسته‌ها همه همین‌جا آموزش داده می‌شوند؛ آرام، از آغاز، و دقیقاً تا همان‌جا که مقصد نیاز دارد.'
-			)}
-		</p>
-	</div>
-	<div class="feature">
-		<div class="ficon" aria-hidden="true">
-			<Icon icon={TheoremIcon} size={24} />
-		</div>
-		<h3>{t('Honest and rigorous', 'روراست و دقیق')}</h3>
-		<p>
-			{t(
-				'Intuition first, but never at the price of truth: precise definitions, real proofs, worked examples, exercises with full solutions, and a glossary that is one hover away.',
-				'نخست شهود، اما هرگز به بهای درستی: تعریف‌های دقیق، اثبات‌های واقعی، مثال‌های حل‌شده، تمرین‌هایی با پاسخ کامل، و واژه‌نامه‌ای که همیشه دمِ دست است.'
-			)}
-		</p>
-	</div>
-</section>
-
-<section class="journey" aria-labelledby="journey-title">
-	<div class="j-head">
-		<p class="eyebrow">{t('The road ahead', 'راهِ پیشِ رو')}</p>
-		<h2 id="journey-title" class="gold-text">{t('A prelude, five parts, one summit', 'یک پیش‌درآمد، پنج بخش، یک قله')}</h2>
-		<p class="j-sub">{t('Each part builds on the last. Read straight through, or follow the map to the ideas you need.', 'هر بخش بر پایهٔ بخش پیشین بنا می‌شود. کتاب را از آغاز تا پایان بخوانید، یا به کمک نقشه سراغ ایده‌هایی بروید که لازم دارید.')}</p>
-	</div>
-	<ol class="parts">
-		{#each parts as part, pi (part.id)}
-			<li class="part" style="--pc:{part.color}">
-				<div class="rail" aria-hidden="true">
-					<span class="node">{partNumeral(part.numeral)}</span>
-					{#if pi < parts.length - 1}<span class="line"></span>{/if}
-				</div>
-				<div class="pbody panel">
-					<div class="ptop">
-						<div>
-							<div class="pnum ui">{isFa() ? `بخش ${partName(part.numeral)}` : `Part ${part.numeral}`}</div>
-							<h3 class="ptitle">{part.title}</h3>
-							<p class="ptag">{part.tagline}</p>
-						</div>
-						<button
-							class="toggle ui"
-							aria-expanded={!!open[part.id]}
-							onclick={() => (open[part.id] = !open[part.id])}
-						>
-							{num(part.chapters.length)} {t('chapters', 'فصل')}
-							<span class="chev" class:up={open[part.id]}><Icon icon={ChevronDownIcon} size={14} stroke={1.8} /></span>
-						</button>
-					</div>
-					{#if open[part.id]}
-						<ol class="clist">
-							{#each part.chapters as ch (ch.id)}
-								<li>
-									<a href={chapterHref(ch.id)}>
-										<span class="cnum ui nums">{num(ch.num)}</span>
-										<span class="ctext">
-											<span class="ctitle">{ch.title}</span>
-											<span class="cblurb">{ch.blurb}</span>
-										</span>
-										{#if progress.visited[ch.id]}<Icon icon={VisitedIcon} size={15} stroke={2} class="seen" label={t('visited', 'خوانده‌شده')} />{/if}
-									</a>
-								</li>
-							{/each}
-						</ol>
-					{:else}
-						<div class="cchips">
-							{#each part.chapters as ch (ch.id)}
-								<a class="chip ui" href={chapterHref(ch.id)}><span class="nums">{num(ch.num)}</span> {ch.title}</a>
-							{/each}
-						</div>
-					{/if}
-				</div>
-			</li>
-		{/each}
-	</ol>
-</section>
-
-<section class="closing">
-	<Ornament width={220} />
-	<blockquote>
-		{#if isFa()}
-			<p>معیار موفقیت ما این است که آیا کارمان به مردم کمک می‌کند ریاضیات را روشن‌تر و کارآمدتر بفهمند و درباره‌اش بیندیشند.</p>
-			<footer class="ui"><span class="who">ویلیام ترستن</span>، <i>دربارهٔ اثبات و پیشرفت در ریاضیات</i> (۱۹۹۴)</footer>
-		{:else}
-			<p>
-				The measure of our success is whether what we do enables people to understand and think more clearly and
-				effectively about mathematics.
-			</p>
-			<footer class="ui"><span class="who">William P. Thurston</span>, <i>On proof and progress in mathematics</i> (1994)</footer>
-		{/if}
-	</blockquote>
-	<a class="btn gold ui" href={chapterHref('prelude/shape-of-a-question')}
-		>{t('Start with the first question', 'از نخستین پرسش آغاز کنید')} <Icon icon={ArrowRightIcon} size={18} stroke={1.8} /></a
-	>
-</section>
+	{/snippet}
+</Ascent>
 
 <footer class="site-foot ui">
 	<span>{t('Homology & Cohomology — an illustrated journey', 'همولوژی و کوهمولوژی — سفری مصور')}</span>
@@ -354,6 +216,34 @@
 		margin: 0 auto;
 		padding: 1rem 1.25rem 0;
 		min-height: calc(100vh - var(--topbar-h));
+	}
+	/* there is more below */
+	.on {
+		position: absolute;
+		z-index: 2;
+		bottom: 0.9rem;
+		left: 50%;
+		translate: -50% 0;
+		padding: 0.6rem;
+		color: var(--gold);
+		opacity: 0.7;
+		animation: nod 2.4s ease-in-out 1.5s 3;
+	}
+	.on:hover {
+		opacity: 1;
+	}
+	#names {
+		scroll-margin-top: calc(-1.5rem - var(--topbar-h));
+	}
+	@keyframes nod {
+		50% {
+			transform: translateY(7px);
+		}
+	}
+	@media (max-width: 979px) {
+		.on {
+			display: none;
+		}
 	}
 	.hero-art {
 		order: 0;
@@ -477,18 +367,29 @@
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		text-decoration: none;
-		transition: all 0.2s var(--ease);
+		transition:
+			color 0.2s var(--ease),
+			background 0.2s var(--ease),
+			border-color 0.2s var(--ease),
+			box-shadow 0.3s var(--ease);
 	}
 	.btn.gold {
-		color: #1a1206;
-		background: linear-gradient(180deg, #f8e2ab, #d1a65c);
-		box-shadow:
-			0 10px 30px -10px rgba(216, 178, 110, 0.8),
-			inset 0 1px 0 rgba(255, 255, 255, 0.5);
+		color: var(--glass-ink);
+		background: var(--glass);
+		border: 1px solid var(--glass-line);
+		box-shadow: var(--glass-glow);
+		backdrop-filter: blur(6px);
 	}
 	.btn.gold:hover {
-		transform: translateY(-1px);
-		filter: brightness(1.06);
+		background: var(--glass-hover);
+		border-color: var(--gold-bright);
+		box-shadow: var(--glass-glow-hover);
+	}
+	.btn :global(svg) {
+		transition: translate 0.25s var(--ease);
+	}
+	.btn:hover :global(svg) {
+		translate: calc(3px * var(--sign)) 0;
 	}
 	.btn.ghost {
 		color: var(--gold-bright);
@@ -557,16 +458,9 @@
 		}
 	}
 
-	.quote,
 	.closing {
 		max-width: 46rem;
-		margin: 3rem auto 4rem;
-		padding: 0 1.25rem;
-		text-align: center;
-	}
-	.quote :global(.ornament),
-	.closing :global(.ornament) {
-		margin: 0 auto 1.6rem;
+		margin-inline: auto;
 	}
 	blockquote {
 		margin: 0;
@@ -591,288 +485,8 @@
 		font-weight: 600;
 	}
 
-	.two {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: 1.4rem;
-		max-width: 72rem;
-		margin: 0 auto 4.5rem;
-		padding: 0 1.25rem;
-	}
-	@media (min-width: 860px) {
-		.two {
-			grid-template-columns: 1fr 1fr;
-		}
-	}
-	.card {
-		padding: 1.6rem 1.7rem 1rem;
-	}
-	.kicker {
-		font-size: 0.72rem;
-		letter-spacing: 0.2em;
-		text-transform: uppercase;
-		color: var(--gold);
-	}
-	.card h2 {
-		font-family: var(--font-display);
-		font-size: 1.6rem;
-		letter-spacing: 0.04em;
-		color: var(--gold-bright);
-		margin: 0.35rem 0 1rem;
-	}
-	.card p {
-		color: var(--ink-dim);
-		font-size: 1.02rem;
-		line-height: 1.65;
-	}
-	.card p strong {
-		color: var(--ink-bright);
-	}
-	.mini {
-		width: 100%;
-		height: auto;
-		display: block;
-		margin-bottom: 0.6rem;
-	}
-	.mini .lab {
-		font-family: var(--font-ui);
-		font-size: 10.5px;
-		letter-spacing: 0.06em;
-		fill: var(--ink-dim);
-	}
-	.mini .lab.rose {
-		fill: var(--rose);
-		font-size: 12px;
-		font-weight: 600;
-	}
-
-	.features {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: 1.6rem 2.4rem;
-		max-width: 72rem;
-		margin: 0 auto 5rem;
-		padding: 0 1.25rem;
-	}
-	@media (min-width: 860px) {
-		.features {
-			grid-template-columns: repeat(3, 1fr);
-		}
-	}
-	.feature h3 {
-		font-family: var(--font-elegant);
-		font-size: 1.45rem;
-		font-weight: 600;
-		margin: 0.7rem 0 0.4rem;
-	}
-	.feature p {
-		color: var(--ink-dim);
-		font-size: 0.98rem;
-		line-height: 1.65;
-		margin: 0;
-	}
-	.ficon {
-		width: 2.8rem;
-		height: 2.8rem;
-		border-radius: 12px;
-		display: grid;
-		place-items: center;
-		background: radial-gradient(circle at 30% 30%, rgba(242, 208, 143, 0.25), rgba(242, 208, 143, 0.04));
-		border: 1px solid var(--line);
-	}
-	.ficon {
-		color: var(--gold-bright);
-	}
-
-	.journey {
-		max-width: 60rem;
-		margin: 0 auto 5rem;
-		padding: 0 1.25rem;
-	}
-	.j-head {
-		text-align: center;
-		margin-bottom: 2.6rem;
-	}
-	.j-head h2 {
-		font-family: var(--font-display);
-		font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
-		letter-spacing: 0.03em;
-		margin: 0.6rem 0 0.6rem;
-	}
-	.j-sub {
-		color: var(--ink-dim);
-		font-family: var(--font-elegant);
-		font-size: 1.25rem;
-		font-style: italic;
-		margin: 0;
-	}
-	.parts {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-	.part {
-		display: grid;
-		grid-template-columns: 3.4rem minmax(0, 1fr);
-		gap: 0.9rem;
-	}
-	.rail {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-	}
-	.node {
-		width: 3rem;
-		height: 3rem;
-		flex: none;
-		border-radius: 50%;
-		display: grid;
-		place-items: center;
-		font-family: var(--font-display);
-		font-weight: 600;
-		font-size: 1rem;
-		color: var(--pc);
-		border: 1px solid color-mix(in srgb, var(--pc) 60%, transparent);
-		background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--pc) 25%, transparent), rgba(5, 8, 15, 0.9));
-		box-shadow: 0 0 22px -4px color-mix(in srgb, var(--pc) 60%, transparent);
-	}
-	.line {
-		flex: 1;
-		width: 1px;
-		margin: 0.3rem 0;
-		background: linear-gradient(var(--pc), var(--line));
-		min-height: 1.5rem;
-	}
-	.pbody {
-		padding: 1.15rem 1.3rem 1.2rem;
-		margin-bottom: 1.4rem;
-	}
-	.ptop {
-		display: flex;
-		justify-content: space-between;
-		gap: 1rem;
-		align-items: flex-start;
-	}
-	.ptop > div {
-		min-width: 0;
-	}
-	@media (max-width: 520px) {
-		.ptop {
-			flex-direction: column;
-			gap: 0.7rem;
-		}
-	}
-	.pnum {
-		font-size: 0.7rem;
-		letter-spacing: 0.22em;
-		text-transform: uppercase;
-		color: var(--pc);
-	}
-	.ptitle {
-		font-family: var(--font-display);
-		font-size: 1.5rem;
-		letter-spacing: 0.04em;
-		margin: 0.2rem 0 0.25rem;
-	}
-	.ptag {
-		margin: 0;
-		color: var(--ink-dim);
-		font-size: 0.98rem;
-	}
-	.toggle {
-		flex: none;
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
-		font-size: 0.74rem;
-		color: var(--ink-dim);
-		background: transparent;
-		border: 1px solid var(--line-faint);
-		border-radius: 999px;
-		padding: 0.35rem 0.75rem;
-		cursor: pointer;
-	}
-	.toggle:hover {
-		color: var(--gold-bright);
-		border-color: var(--line);
-	}
-	.chev {
-		display: inline-grid;
-		transition: transform 0.2s var(--ease);
-	}
-	.chev.up {
-		transform: rotate(180deg);
-	}
-	.cchips {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-		margin-top: 0.9rem;
-	}
-	.chip {
-		font-size: 0.76rem;
-		padding: 0.28rem 0.65rem;
-		border-radius: 999px;
-		border: 1px solid var(--line-faint);
-		color: var(--ink-dim);
-		text-decoration: none;
-		transition: all 0.2s var(--ease);
-	}
-	.chip span {
-		color: var(--pc);
-	}
-	.chip:hover {
-		color: var(--ink-bright);
-		border-color: var(--line);
-		background: rgba(216, 178, 110, 0.06);
-	}
-	.clist {
-		list-style: none;
-		margin: 0.9rem 0 0;
-		padding: 0;
-		border-top: 1px solid var(--line-faint);
-	}
-	.clist a {
-		display: flex;
-		gap: 0.9rem;
-		padding: 0.75rem 0.2rem;
-		border-bottom: 1px solid var(--line-faint);
-		text-decoration: none;
-		color: var(--ink);
-	}
-	.clist a:hover .ctitle {
-		color: var(--gold-bright);
-	}
-	.cnum {
-		color: var(--pc);
-		font-size: 0.8rem;
-		min-width: 2rem;
-		padding-top: 0.2rem;
-	}
-	.ctext {
-		display: flex;
-		flex-direction: column;
-		gap: 0.15rem;
-		flex: 1;
-	}
-	.ctitle {
-		font-family: var(--font-elegant);
-		font-size: 1.2rem;
-		font-weight: 600;
-		transition: color 0.2s;
-	}
-	.cblurb {
-		font-size: 0.92rem;
-		color: var(--ink-dim);
-		line-height: 1.5;
-	}
-	.clist :global(.seen) {
-		align-self: center;
-		color: var(--gold);
-		opacity: 0.7;
-	}
 	.closing .btn {
-		margin-top: 2rem;
+		margin-top: 1.6rem;
 	}
 	.site-foot {
 		display: flex;
