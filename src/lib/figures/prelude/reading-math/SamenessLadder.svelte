@@ -6,49 +6,67 @@
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Mark from '$lib/components/ui/Mark.svelte';
+	import { t } from '$lib/i18n';
 	import { renderMathInText, tex } from '$lib/katex/render';
-	import { pairs } from './sameness';
-
-	type Shape = (typeof pairs)[number]['a'];
+	import { pairs, type ShapeName } from './sameness';
 
 	let pid = $state('mug');
-	const pair = $derived(pairs.find((p) => p.id === pid) ?? pairs[0]);
+	const all = $derived(pairs());
+	const pair = $derived(all.find((p) => p.id === pid) ?? all[0]);
 	/** index of the strictest sign that holds; 3 when none does */
 	const first = $derived([...pair.holds, true].indexOf(true));
 
-	const rungs = [
-		{ sym: '=', name: 'equal', say: 'equals', text: 'Literally the same object, perhaps written in two ways.' },
+	const rungs = $derived([
+		{
+			sym: '=',
+			name: t('equal', 'برابر'),
+			say: t('equals', 'برابر است با'),
+			text: t('Literally the same object, perhaps written in two ways.', 'درست همان چیز، که شاید به دو شکل نوشته شده باشد.')
+		},
 		{
 			sym: '\\cong',
-			name: 'isomorphic / homeomorphic',
-			say: 'is isomorphic to',
-			text: 'Matched up perfectly by a reversible map that respects the structure.'
+			name: t('isomorphic / homeomorphic', 'یک‌ریخت / همسان‌ریخت'),
+			say: t('is isomorphic to', 'یک‌ریخت است با'),
+			text: t(
+				'Matched up perfectly by a reversible map that respects the structure.',
+				'نگاشتی وارون‌پذیر که ساختار را نگه می‌دارد، همه‌چیزِ این دو را با هم جفت می‌کند.'
+			)
 		},
 		{
 			sym: '\\simeq',
-			name: 'homotopy equivalent',
-			say: 'is homotopy equivalent to',
-			text: 'The same once continuous squashing is allowed as well.'
+			name: t('homotopy equivalent', 'هم‌ارز هموتوپی'),
+			say: t('is homotopy equivalent to', 'هم‌ارز هموتوپی است با'),
+			text: t('The same once continuous squashing is allowed as well.', 'یکسان، اگر جمع کردن و له کردنِ پیوسته را هم مجاز بدانیم.')
 		}
-	];
-	const others = [
+	]);
+	const others = $derived([
 		{
 			sym: ':=',
-			name: 'is defined to be',
-			text: 'Not a claim at all, but an act of naming: the left side is a new name for the right side.',
+			name: t('is defined to be', 'بنا به تعریف برابر است با'),
+			text: t(
+				'Not a claim at all, but an act of naming: the left side is a new name for the right side.',
+				'این اصلاً ادعا نیست، نام‌گذاری است: سمت چپ نام تازه‌ای است برای سمت راست.'
+			),
 			ex: '\\(f(x) := x^2\\)'
 		},
 		{
 			sym: '\\sim',
-			name: 'is equivalent to (under a chosen rule)',
-			text: 'Declared the same by an equivalence relation you choose. The subject of §1.2.',
-			ex: '\\(3\\sim7\\) (same parity), \\(\\tfrac12\\sim\\tfrac24\\)'
+			name: t('is equivalent to (under a chosen rule)', 'هم‌ارز است با (طبق قاعده‌ای که برگزیده‌ایم)'),
+			text: t(
+				'Declared the same by an equivalence relation you choose. The subject of §1.2.',
+				'رابطهٔ هم‌ارزی‌ای که خودتان برمی‌گزینید این دو را یکسان اعلام می‌کند. موضوعِ §۱.۲.'
+			),
+			ex: t('\\(3\\sim7\\) (same parity), \\(\\tfrac12\\sim\\tfrac24\\)', '\\(3\\sim7\\) (هر دو فردند)، \\(\\tfrac12\\sim\\tfrac24\\)')
 		}
-	];
-	const verdict = $derived(first === 3 ? 'None of the three signs may stand here.' : `The strictest sign that may stand here: “${rungs[first].say}”.`);
+	]);
+	const verdict = $derived(
+		first === 3
+			? t('None of the three signs may stand here.', 'هیچ‌یک از این سه نماد نمی‌تواند اینجا بنشیند.')
+			: t(`The strictest sign that may stand here: “${rungs[first].say}”.`, `سخت‌گیرترین نمادی که می‌تواند اینجا بنشیند: «${rungs[first].say}».`)
+	);
 </script>
 
-{#snippet shape(s: Shape, x: number)}
+{#snippet shape(s: ShapeName, x: number)}
 	<g transform="translate({x} 86)">
 		{#if s === 'set12' || s === 'set21'}
 			<SvgTeX x={0} y={0} tex={s === 'set12' ? '\\{1,\\,2\\}' : '\\{2,\\,1\\}'} size={34} color="var(--ink-bright)" w={150} h={60} />
@@ -78,9 +96,9 @@
 
 <div class="ladder">
 	<div class="pick">
-		<Segmented bind:value={pid} options={pairs.map((p) => ({ value: p.id, label: p.label }))} label="Choose a pair" />
+		<Segmented bind:value={pid} options={all.map((p) => ({ value: p.id, label: p.label }))} label={t('Choose a pair', 'یک جفت انتخاب کنید')} />
 	</div>
-	<Svg viewBox="0 0 560 172" maxHeight={230} label={`${pair.names[0]}; ${pair.names[1]}. ${verdict}`}>
+	<Svg viewBox="0 0 560 172" maxHeight={230} label={t(`${pair.names[0]}; ${pair.names[1]}. ${verdict}`, `${pair.names[0]}؛ ${pair.names[1]}. ${verdict}`)}>
 		<defs>
 			<linearGradient id="sl-body" x1="0" y1="0" x2="1" y2="1">
 				<stop offset="0" stop-color="#8fb8ff" stop-opacity="0.75" />
@@ -100,19 +118,19 @@
 	</Svg>
 
 	<div class="spectrum ui" aria-hidden="true">
-		<span>strict</span>
+		<span>{t('strict', 'سخت‌گیر')}</span>
 		<span class="bar"></span>
-		<span>loose</span>
+		<span>{t('loose', 'آسان‌گیر')}</span>
 	</div>
 	<div class="rungs" aria-live="polite">
 		{#each rungs as r, i (r.sym)}
 			<div class="rung" class:pass={pair.holds[i]}>
 				<div class="top">
 					<span class="sym">{@html tex(r.sym)}</span>
-					<span class="mark"><Mark ok={pair.holds[i]} size={14} /></span>
+					<span class="mark"><Mark ok={pair.holds[i]} size={14} label={pair.holds[i] ? t('yes', 'بله') : t('no', 'نه')} /></span>
 				</div>
 				<div class="name">{r.name}</div>
-				<div class="say ui">say “{r.say}”</div>
+				<div class="say ui">{t(`say “${r.say}”`, `بخوانید «${r.say}»`)}</div>
 				<p class="text">{r.text}</p>
 				<p class="why">{pair.why[i]}</p>
 			</div>

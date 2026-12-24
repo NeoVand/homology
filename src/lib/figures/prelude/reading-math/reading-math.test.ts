@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import katex from 'katex';
 import { katexOptions } from '$lib/katex/macros.js';
-import { buildTeX, formulas } from './formulas';
-import { machines, rules } from './negations';
-import { greek, symbols } from './symbols';
-import { pairs } from './sameness';
+import { faDigits, setServerLang } from '$lib/i18n';
+import { buildTeX, formulas as formulasNow } from './formulas';
+import { machines as machinesNow, rules as rulesNow } from './negations';
+import { categories, greek as greekNow, symbols as symbolsNow } from './symbols';
+import { pairs as pairsNow } from './sameness';
 
 const render = (s: string) => katex.renderToString(s, { ...katexOptions, throwOnError: true });
 
@@ -13,7 +14,17 @@ function inlineMath(s: string): string[] {
 	return [...s.matchAll(/\\\((.+?)\\\)/g)].map((m) => m[1]);
 }
 
-describe('formula decoder data', () => {
+const langs = ['en', 'fa'] as const;
+/** the data as the reader of one edition sees it */
+function inLang<T>(lang: (typeof langs)[number], get: () => T): T {
+	setServerLang(lang);
+	const out = get();
+	setServerLang('en');
+	return out;
+}
+
+describe.each(langs)('formula decoder data (%s)', (lang) => {
+	const formulas = inLang(lang, formulasNow);
 	it('every template uses each token exactly once', () => {
 		for (const f of formulas) {
 			const used = [...f.template.matchAll(/@(\d+)/g)].map((m) => Number(m[1])).sort((a, b) => a - b);
@@ -24,13 +35,15 @@ describe('formula decoder data', () => {
 		for (const f of formulas) {
 			expect(() => render(buildTeX(f, null))).not.toThrow();
 			f.tokens.forEach((_, i) => expect(() => render(buildTeX(f, i))).not.toThrow());
-			for (const t of f.tokens) for (const m of inlineMath(t.mean)) expect(() => render(m)).not.toThrow();
+			for (const x of f.tokens) for (const m of inlineMath(x.mean)) expect(() => render(m)).not.toThrow();
 			for (const m of inlineMath(f.gloss)) expect(() => render(m)).not.toThrow();
 		}
 	});
 });
 
-describe('negation machine data', () => {
+describe.each(langs)('negation machine data (%s)', (lang) => {
+	const machines = inLang(lang, machinesNow);
+	const rules = inLang(lang, rulesNow);
 	it('every step and rule renders', () => {
 		for (const r of rules) expect(() => render(r.tex)).not.toThrow();
 		for (const m of machines) {
@@ -52,7 +65,9 @@ describe('negation machine data', () => {
 	});
 });
 
-describe('symbol dictionary data', () => {
+describe.each(langs)('symbol dictionary data (%s)', (lang) => {
+	const symbols = inLang(lang, symbolsNow);
+	const greek = inLang(lang, greekNow);
 	it('every symbol and Greek letter renders', () => {
 		for (const s of symbols) {
 			expect(() => render(s.tex)).not.toThrow();
@@ -65,6 +80,9 @@ describe('symbol dictionary data', () => {
 			for (const x of inlineMath(g.role)) expect(() => render(x)).not.toThrow();
 		}
 	});
+	it('lists each symbol once', () => {
+		expect(new Set(symbols.map((s) => s.tex)).size).toBe(symbols.length);
+	});
 
 	it('has the whole Greek alphabet, in order, every letter with its capital', () => {
 		expect(greek.map((g) => g.name)).toEqual([
@@ -76,6 +94,7 @@ describe('symbol dictionary data', () => {
 });
 
 describe('the ladder of sameness', () => {
+	const pairs = pairsNow();
 	it('whatever passes a strict test passes the looser ones', () => {
 		for (const p of pairs) {
 			const [eq, iso, ho] = p.holds;
@@ -85,6 +104,29 @@ describe('the ladder of sameness', () => {
 	});
 	it('each step of the ladder is shown to be a real step', () => {
 		expect(new Set(pairs.map((p) => p.holds.filter(Boolean).length))).toEqual(new Set([0, 1, 2, 3]));
+	});
+});
+
+describe('the two editions', () => {
+	/** every string of a data file, in order */
+	const strings = (x: unknown): string[] =>
+		typeof x === 'string' ? [x] : Array.isArray(x) ? x.flatMap(strings) : x && typeof x === 'object' ? Object.values(x).flatMap(strings) : [];
+	const both = (get: () => unknown) => langs.map((l) => strings(inLang(l, get)));
+	it.each([
+		['formulas', formulasNow],
+		['negations', () => [machinesNow(), rulesNow()]],
+		['symbols', () => [symbolsNow(), greekNow(), categories()]],
+		['sameness', pairsNow]
+	] as [string, () => unknown][])('%s: the Persian text has no formula that the English lacks', (_, get) => {
+		const [en, fa] = both(get);
+		expect(fa.length).toBe(en.length);
+		fa.forEach((s, i) => {
+			for (const x of inlineMath(s)) expect(inlineMath(en[i]), s).toContain(x);
+		});
+	});
+	it('§ numbers agree', () => {
+		const [en, fa] = both(() => [formulasNow(), symbolsNow(), greekNow()]);
+		en.forEach((s, i) => expect(fa[i].match(/§[۰-۹.]*[۰-۹]/g) ?? [], s).toEqual((s.match(/§[\d.]*\d/g) ?? []).map(faDigits)));
 	});
 });
 

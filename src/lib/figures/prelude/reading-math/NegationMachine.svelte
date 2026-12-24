@@ -3,13 +3,15 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
+	import { t } from '$lib/i18n';
 	import { renderMathInText, tex } from '$lib/katex/render';
 	import { fade } from 'svelte/transition';
 	import { machines, rules } from './negations';
 
 	let mid = $state('partners');
 	let step = $state(0);
-	const m = $derived(machines.find((x) => x.id === mid) ?? machines[0]);
+	const all = $derived(machines());
+	const m = $derived(all.find((x) => x.id === mid) ?? all[0]);
 	const s = $derived(m.steps[Math.min(step, m.steps.length - 1)]);
 	let width = $state(720);
 	const lines = $derived(width < 560 && s.tex.includes('@@') ? `\\begin{gathered}${s.tex.replace('@@', '\\\\')}\\end{gathered}` : s.tex.replace('@@', ''));
@@ -24,11 +26,11 @@
 	</div>
 	<p class="note" aria-live="polite">{@html renderMathInText(s.note)}</p>
 	{#if last}
-		<p class="english" in:fade={{ duration: 400 }}><span class="k ui">In words</span>{@html renderMathInText(m.english)}</p>
+		<p class="english" in:fade={{ duration: 400 }}><span class="k ui">{t('In words', 'به زبان ساده')}</span>{@html renderMathInText(m.english)}</p>
 	{/if}
 
-	<div class="rules" aria-label="The rules">
-		{#each rules as r, i (i)}
+	<div class="rules" aria-label={t('The rules', 'قاعده‌ها')}>
+		{#each rules() as r, i (i)}
 			<div class="rule" class:on={s.rule === i}>
 				<span class="rt">{@html tex(r.tex)}</span>
 				<span class="rn ui">{r.name}</span>
@@ -38,7 +40,7 @@
 
 	<Controls>
 		<StepControls bind:step count={m.steps.length} interval={2000} />
-		<Segmented bind:value={mid} options={machines.map((x) => ({ value: x.id, label: x.label }))} label="Choose a statement" onchange={() => (step = 0)} />
+		<Segmented bind:value={mid} options={all.map((x) => ({ value: x.id, label: x.label }))} label={t('Choose a statement', 'یک گزاره انتخاب کنید')} onchange={() => (step = 0)} />
 	</Controls>
 </div>
 

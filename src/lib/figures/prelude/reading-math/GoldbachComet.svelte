@@ -6,6 +6,7 @@
 	// neighbours. Type any even number to see its own decompositions.
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
+	import { faDigits, isFa, num, t } from '$lib/i18n';
 	import { renderMathInText } from '$lib/katex/render';
 
 	const W = 600;
@@ -15,7 +16,7 @@
 	const colour = { three: '#f2d08f', five: '#a493ff', other: '#5fd6cf' };
 
 	let limit = $state(10000);
-	let input = $state('1742'); // the year of Goldbach's letter
+	let input = $state(num('1742')); // the year of Goldbach's letter
 	let hover = $state<number | null>(null);
 	let canvas: HTMLCanvasElement | undefined = $state();
 	let svgEl: SVGSVGElement | undefined = $state();
@@ -61,6 +62,8 @@
 	const xTicks = $derived([0, 0.25, 0.5, 0.75, 1].map((f) => f * limit));
 	const yTicks = $derived([0, 0.25, 0.5, 0.75, 1].map((f) => f * yTop));
 	const fmt = (v: number) => Math.round(v).toLocaleString('en-US');
+	/** the same in running text: "1,742", or "۱٬۷۴۲" in the Persian edition */
+	const words = (v: number) => (isFa() ? faDigits(fmt(v).replace(/,/g, '٬')) : fmt(v));
 	// text keeps a readable size when the plot is drawn small, and the margins grow with it
 	const fs = $derived(width ? Math.max(11, (10.5 * W) / width) : 11);
 	const ML = $derived(fs * 3.1 + 8);
@@ -105,11 +108,15 @@
 
 	// the reader's own number
 	const mine = $derived.by((): { m: number | null; error: string } => {
-		const t = input.replace(/[\s,]/g, '');
-		if (!/^\d+$/.test(t)) return { m: null, error: 'Type a whole number.' };
-		const m = Number(t);
-		if (m < 4 || m % 2) return { m: null, error: 'Choose an even number from 4 on.' };
-		if (m > MAXINPUT) return { m: null, error: `This figure goes up to ${fmt(MAXINPUT)}.` };
+		// Persian and Arabic digits are read as well
+		const typed = input
+			.replace(/[\u06f0-\u06f9]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+			.replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+			.replace(/[\s,،٬]/g, '');
+		if (!/^\d+$/.test(typed)) return { m: null, error: t('Type a whole number.', 'یک عدد صحیح بنویسید.') };
+		const m = Number(typed);
+		if (m < 4 || m % 2) return { m: null, error: t('Choose an even number from 4 on.', 'عدد زوجی انتخاب کنید که دست‌کم ۴ باشد.') };
+		if (m > MAXINPUT) return { m: null, error: t(`This figure goes up to ${fmt(MAXINPUT)}.`, `این شکل تا ${words(MAXINPUT)} پیش می‌رود.`) };
 		return { m, error: '' };
 	});
 	function waysOf(m: number) {
@@ -131,7 +138,8 @@
 		const n = (v: number) => fmt(v).replace(/,/g, '{,}');
 		const shown = pairs.map(([p, q]) => `${n(p)} + ${n(q)}`).join(' = ');
 		const more = count > pairs.length ? ' = \\cdots' : '';
-		return String.raw`\(${fmt(focus).replace(/,/g, '{,}')} = ${shown}${more}\): ${fmt(count)} way${count === 1 ? '' : 's'}.`;
+		const sums = String.raw`\(${n(focus)} = ${shown}${more}\)`;
+		return t(`${sums}: ${fmt(count)} way${count === 1 ? '' : 's'}.`, `${sums}: ${words(count)} راه.`);
 	});
 
 	function numberAt(e: PointerEvent): number | null {
@@ -145,7 +153,7 @@
 	/** a click or a tap keeps the number after the pointer has gone */
 	function ondown(e: PointerEvent) {
 		const m = numberAt(e);
-		if (m !== null) input = String(m);
+		if (m !== null) input = num(String(m));
 	}
 </script>
 
@@ -156,22 +164,25 @@
 			bind:this={svgEl}
 			viewBox="0 0 {W} {H}"
 			role="img"
-			aria-label="Goldbach's comet: for each even number up to {fmt(limit)}, a dot whose height is the number of ways to write it as a sum of two primes. The dots form a rising cloud in several bands, far above zero."
+			aria-label={t(
+				`Goldbach's comet: for each even number up to ${fmt(limit)}, a dot whose height is the number of ways to write it as a sum of two primes. The dots form a rising cloud in several bands, far above zero.`,
+				`دنباله‌دار گلدباخ: برای هر عدد زوج تا ${words(limit)} یک نقطه، که ارتفاعش تعداد راه‌های نوشتنِ آن عدد به‌صورت مجموع دو عدد اول است. نقطه‌ها ابری بالارونده با چند نوار می‌سازند که بسیار بالاتر از صفر است.`
+			)}
 			onpointermove={onmove}
 			onpointerdown={ondown}
 			onpointerleave={() => (hover = null)}
 		>
-			{#each yTicks as t (t)}
-				<line class="grid" x1={ML} x2={ML + PW} y1={sy(t)} y2={sy(t)} />
-				<text class="tick" x={ML - 7} y={sy(t) + fs * 0.35} text-anchor="end" font-size={fs}>{fmt(t)}</text>
+			{#each yTicks as v (v)}
+				<line class="grid" x1={ML} x2={ML + PW} y1={sy(v)} y2={sy(v)} />
+				<text class="tick" x={ML - 7} y={sy(v) + fs * 0.35} text-anchor="end" font-size={fs}>{fmt(v)}</text>
 			{/each}
-			{#each xTicks as t, i (t)}
-				<text class="tick" x={sx(t)} y={MT + PH + fs * 1.45} text-anchor={i === xTicks.length - 1 ? 'end' : 'middle'} font-size={fs}>{fmt(t)}</text>
+			{#each xTicks as v, i (v)}
+				<text class="tick" x={sx(v)} y={MT + PH + fs * 1.45} text-anchor={i === xTicks.length - 1 ? 'end' : 'middle'} font-size={fs}>{fmt(v)}</text>
 			{/each}
 			<line class="axis" x1={ML} x2={ML + PW} y1={MT + PH} y2={MT + PH} />
 			<line class="axis" x1={ML} x2={ML} y1={MT} y2={MT + PH} />
-			<text class="lab" x={ML + PW / 2} y={H - 3} text-anchor="middle" font-size={fs * 1.05}>even number</text>
-			<text class="lab" x={ML - 7} y={fs * 1.05} text-anchor="start" font-size={fs * 1.05}>number of ways</text>
+			<text class="lab" x={ML + PW / 2} y={H - 3} text-anchor="middle" font-size={fs * 1.05}>{t('even number', 'عدد زوج')}</text>
+			<text class="lab" x={ML - 7} y={fs * 1.05} text-anchor="start" font-size={fs * 1.05}>{t('number of ways', 'تعداد راه‌ها')}</text>
 			{#if focus !== null && focus <= limit && focusWays}
 				<line class="cursor" x1={sx(focus)} x2={sx(focus)} y1={MT} y2={MT + PH} />
 				<circle class="ring" cx={sx(focus)} cy={sy(focusWays.count)} r="5" />
@@ -179,23 +190,23 @@
 		</svg>
 	</div>
 	<p class="key ui">
-		<span><i style="background:{colour.three}"></i>multiples of 3</span>
-		<span><i style="background:{colour.five}"></i>multiples of 5, not of 3</span>
-		<span><i style="background:{colour.other}"></i>the rest</span>
+		<span><i style="background:{colour.three}"></i>{t('multiples of 3', 'مضرب‌های ۳')}</span>
+		<span><i style="background:{colour.five}"></i>{t('multiples of 5, not of 3', 'مضرب‌های ۵ که مضرب ۳ نیستند')}</span>
+		<span><i style="background:{colour.other}"></i>{t('the rest', 'بقیه')}</span>
 	</p>
 	<p class="readout" id="gc-readout" aria-live="polite">{@html renderMathInText(readout)}</p>
 	<Controls>
 		<Segmented
 			bind:value={limit}
-			label="Up to"
+			label={t('Up to', 'تا')}
 			options={[
-				{ value: 1000, label: '1,000' },
-				{ value: 10000, label: '10,000' },
-				{ value: 50000, label: '50,000' }
+				{ value: 1000, label: words(1000) },
+				{ value: 10000, label: words(10000) },
+				{ value: 50000, label: words(50000) }
 			]}
 		/>
 		<label class="mine">
-			<span>Your even number</span>
+			<span>{t('Your even number', 'عدد زوجِ شما')}</span>
 			<input type="text" inputmode="numeric" bind:value={input} aria-describedby="gc-readout" />
 		</label>
 	</Controls>

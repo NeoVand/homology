@@ -5,6 +5,7 @@
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Stepper from '$lib/components/ui/Stepper.svelte';
+	import { isFa, t } from '$lib/i18n';
 	import { renderMathInText } from '$lib/katex/render';
 	import { fade } from 'svelte/transition';
 	import { prefersReducedMotion } from 'svelte/motion';
@@ -26,8 +27,12 @@
 			: `1 + 3 + 5 + \\dots + ${2 * n - 1}`
 	);
 	const readout = $derived(
-		String.raw`\(${sum} = ${n * n} = ${n}^2\)` +
-			(n > 1
+		(n > 1 ? String.raw`\(${sum} = ${n * n} = ${n}^2\)` : String.raw`\(1 = 1^2\)`) +
+			(isFa()
+				? n > 1
+					? String.raw`. تازه‌ترین لایه \(2\cdot${n}-1 = ${2 * n - 1}\) مربع کوچک دارد، و این درست به همان اندازه‌ای است که مربعِ \(${n - 1}\times${n - 1}\) را به مربعِ \(${n}\times${n}\) تبدیل می‌کند.`
+					: '. این پایهٔ استقراست: یک مربع.'
+				: n > 1
 				? String.raw` — the newest layer has \(2\cdot${n}-1 = ${2 * n - 1}\) squares, and adds exactly enough to turn ${art(n - 1)} \(${n - 1}\times${n - 1}\) square into ${art(n)} \(${n}\times${n}\) one.`
 				: String.raw` — the base case: one square.`)
 	);
@@ -40,7 +45,7 @@
 </script>
 
 <div class="ind">
-	<Svg viewBox="0 0 280 280" maxHeight={320} label="An n by n square built from L-shaped layers of 1, 3, 5, ... small squares">
+	<Svg viewBox="0 0 280 280" maxHeight={320} label={t('An n by n square built from L-shaped layers of 1, 3, 5, ... small squares', 'مربعی n در n که از لایه‌هایی به شکل L ساخته شده است؛ لایه‌ها ۱، ۳، ۵ و … مربع کوچک دارند')}>
 		{#each cells as c (c.i + ',' + c.j)}
 			<rect
 				in:fade={{ duration: prefersReducedMotion.current ? 0 : 260, delay: prefersReducedMotion.current ? 0 : place(c) * 55 }}

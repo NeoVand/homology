@@ -5,6 +5,7 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
+	import { isolateMath, num, t } from '$lib/i18n';
 	import { renderMathInText, tex } from '$lib/katex/render';
 	import Mark from '$lib/components/ui/Mark.svelte';
 
@@ -76,44 +77,80 @@
 	const narration = $derived.by(() => {
 		const xt = x === null ? '' : x < 0 ? `-${-x}` : String(x);
 		const yt = y < 0 ? `-${-y}` : String(y);
-		const rel = stmt === 'sum' ? String.raw`x+y = ${xt}${y < 0 ? yt : `+${yt}`} = ${(x ?? 0) + y}` : String.raw`y = ${yt} \text{ versus } x = ${xt}`;
+		const rel = stmt === 'sum' ? String.raw`x+y = ${xt}${y < 0 ? yt : `+${yt}`} = ${(x ?? 0) + y}` : t(String.raw`y = ${yt} \text{ versus } x = ${xt}`, String.raw`y = ${yt} \text{ در برابر } x = ${xt}`);
 		if (order === 'AE') {
-			if (phase === 'yourMove') return String.raw`The Sceptic moves first and picks \(x = ${xt}\). Your move: choose \(y\) (tap the line or use − / +), then answer.`;
+			if (phase === 'yourMove')
+				return t(
+					String.raw`The Sceptic moves first and picks \(x = ${xt}\). Your move: choose \(y\) (tap the line or use − / +), then answer.`,
+					String.raw`شکاک بازی را آغاز می‌کند و \(x = ${xt}\) را برمی‌دارد. حالا نوبت شماست: \(y\) را انتخاب کنید (روی محور بزنید یا از دکمه‌های − و + کمک بگیرید) و بعد پاسخ دهید.`
+				);
 			return holds(x!, y)
-				? String.raw`\(${rel}\). You win this round. Whatever \(x\) the Sceptic picks, you get to answer — that is what “\(\forall x\ \exists y\)” means.`
-				: String.raw`\(${rel}\). The Sceptic wins this round — but you could have won. Try again: there is always a winning reply.`;
+				? t(
+						String.raw`\(${rel}\). You win this round. Whatever \(x\) the Sceptic picks, you get to answer — that is what “\(\forall x\ \exists y\)” means.`,
+						String.raw`\(${rel}\). این دور را شما بردید. شکاک هر \(x\)‌ای بردارد، نوبتِ پاسخ با شماست؛ معنای «\(\forall x\ \exists y\)» همین است.`
+					)
+				: t(
+						String.raw`\(${rel}\). The Sceptic wins this round — but you could have won. Try again: there is always a winning reply.`,
+						String.raw`\(${rel}\). این دور را شکاک برد، ولی شما می‌توانستید ببرید. دوباره امتحان کنید: همیشه پاسخی برنده هست.`
+					);
 		}
-		if (phase === 'yourMove') return String.raw`This time you must move first: commit to one \(y\) that will work for *every* \(x\). Then the Sceptic replies.`;
-		return String.raw`You committed to \(y=${yt}\); the Sceptic, seeing it, picks \(x = ${xt}\): \(${rel}\). The Sceptic wins — and always will. No single \(y\) works for every \(x\).`;
+		if (phase === 'yourMove')
+			return t(
+				String.raw`This time you must move first: commit to one \(y\) that will work for *every* \(x\). Then the Sceptic replies.`,
+				String.raw`این بار شما باید آغاز کنید: یک \(y\) برگزینید که برای *همهٔ* \(x\)‌ها جواب بدهد، و پای آن بایستید. بعد شکاک پاسخ می‌دهد.`
+			);
+		return t(
+			String.raw`You committed to \(y=${yt}\); the Sceptic, seeing it, picks \(x = ${xt}\): \(${rel}\). The Sceptic wins — and always will. No single \(y\) works for every \(x\).`,
+			String.raw`شما پای \(y=${yt}\) ایستادید؛ شکاک آن را دید و \(x = ${xt}\) را برداشت: \(${rel}\). شکاک برد، و همیشه هم خواهد برد. هیچ \(y\)‌ای نیست که به‌تنهایی برای همهٔ \(x\)‌ها جواب بدهد.`
+		);
 	});
 	const strategy = $derived(
 		order === 'AE'
 			? stmt === 'sum'
-				? String.raw`Your winning strategy: answer \(y = -x\). Since you always win, the statement is **true**.`
-				: String.raw`Your winning strategy: answer \(y = x+1\). Since you always win, the statement is **true**.`
+				? t(
+						String.raw`Your winning strategy: answer \(y = -x\). Since you always win, the statement is **true**.`,
+						String.raw`راهبردِ بردِ شما: پاسخ دهید \(y = -x\). چون همیشه می‌برید، گزاره **درست** است.`
+					)
+				: t(
+						String.raw`Your winning strategy: answer \(y = x+1\). Since you always win, the statement is **true**.`,
+						String.raw`راهبردِ بردِ شما: پاسخ دهید \(y = x+1\). چون همیشه می‌برید، گزاره **درست** است.`
+					)
 			: stmt === 'sum'
-				? String.raw`The Sceptic’s winning strategy: reply with any \(x\neq -y\). Since the Sceptic always wins, the statement is **false**.`
-				: String.raw`The Sceptic’s winning strategy: reply with \(x = y\) (or anything bigger). There is no largest integer, so the statement is **false**.`
+				? t(
+						String.raw`The Sceptic’s winning strategy: reply with any \(x\neq -y\). Since the Sceptic always wins, the statement is **false**.`,
+						String.raw`راهبردِ بردِ شکاک: با هر \(x\neq -y\) که خواست پاسخ دهد. چون همیشه شکاک می‌برد، گزاره **نادرست** است.`
+					)
+				: t(
+						String.raw`The Sceptic’s winning strategy: reply with \(x = y\) (or anything bigger). There is no largest integer, so the statement is **false**.`,
+						String.raw`راهبردِ بردِ شکاک: با \(x = y\) (یا هر چیزِ بزرگ‌تری) پاسخ دهد. بزرگ‌ترین عدد صحیح وجود ندارد، پس گزاره **نادرست** است.`
+					)
 	);
 </script>
 
 <div class="duel">
 	<div class="stmt">
-		<span class="lbl ui">The claim</span>
+		<span class="lbl ui">{t('The claim', 'ادعا')}</span>
 		<span class="tx">{@html tex(statementTeX)}</span>
 	</div>
 	<div class="who ui">
 		{#if order === 'AE'}
-			<span class="tag rose">1 · Sceptic picks x</span><span class="arrow">→</span><span class="tag gold">2 · you pick y</span>
+			<span class="tag rose">{t('1 · Sceptic picks x', isolateMath('۱ · شکاک x را برمی‌دارد'))}</span><span class="arrow">{t('→', '←')}</span><span class="tag gold"
+				>{t('2 · you pick y', isolateMath('۲ · شما y را برمی‌دارید'))}</span
+			>
 		{:else}
-			<span class="tag gold">1 · you pick y</span><span class="arrow">→</span><span class="tag rose">2 · Sceptic picks x</span>
+			<span class="tag gold">{t('1 · you pick y', isolateMath('۱ · شما y را برمی‌دارید'))}</span><span class="arrow">{t('→', '←')}</span><span class="tag rose"
+				>{t('2 · Sceptic picks x', isolateMath('۲ · شکاک x را برمی‌دارد'))}</span
+			>
 		{/if}
 	</div>
 
-	<Svg viewBox="0 0 600 126" maxHeight={158} label="A number line from minus nine to nine, with the Sceptic's x and your y marked">
+	<Svg viewBox="0 0 600 126" maxHeight={158} label={t(
+			"A number line from minus nine to nine, with the Sceptic's x and your y marked",
+			'محور عددها از منفی نُه تا نُه، که x شکاک و y شما روی آن نشان داده شده است'
+		)}>
 		<line x1="18" y1="64" x2="582" y2="64" class="axis" />
 		{#each Array.from({ length: HI - LO + 1 }, (_, i) => LO + i) as v (v)}
-			<g class="tick" role="button" tabindex="-1" aria-label="choose y = {v}" onclick={() => setY(v)}>
+			<g class="tick" role="button" tabindex="-1" aria-label={t(`choose y = ${v}`, isolateMath(`انتخاب y = ${v}`))} onclick={() => setY(v)}>
 				<rect x={sx(v) - 14} y="44" width="28" height="44" class="hit" />
 				<line x1={sx(v)} y1="58" x2={sx(v)} y2="70" class="tk" class:zero={v === 0} />
 				<text x={sx(v)} y="86" class="tl" class:odd={v % 2 !== 0}>{v < 0 ? '−' + -v : v}</text>
@@ -135,12 +172,12 @@
 
 	<div class="row">
 		<div class="score ui">
-			<span>You <b class="gold">{you}</b></span>
-			<span>Sceptic <b class="rose">{skeptic}</b></span>
+			<span>{t('You', 'شما')} <b class="gold">{num(you)}</b></span>
+			<span>{t('Sceptic', 'شکاک')} <b class="rose">{num(skeptic)}</b></span>
 		</div>
-		<div class="hist ui" aria-label="recent rounds">
+		<div class="hist ui" aria-label={t('recent rounds', 'دورهای اخیر')}>
 			{#each history as h, i (i)}
-				<span class="h" class:win={h.win} title="x = {h.x}, y = {h.y}"><Mark ok={h.win} size={12} /></span>
+				<span class="h" class:win={h.win} title="x = {h.x}, y = {h.y}"><Mark ok={h.win} size={12} label={h.win ? t('you won', 'شما بردید') : t('the Sceptic won', 'شکاک برد')} /></span>
 			{/each}
 		</div>
 	</div>
@@ -150,36 +187,39 @@
 
 	<Controls>
 		<div class="move">
-			<Button variant="ghost" onclick={() => setY(y - 1)} disabled={phase !== 'yourMove'}>− 1</Button>
-			<span class="yv ui">y = {y < 0 ? '−' + -y : y}</span>
-			<Button variant="ghost" onclick={() => setY(y + 1)} disabled={phase !== 'yourMove'}>+ 1</Button>
+			<!-- left is less in either edition, as on the number line above -->
+			<span class="pm" dir="ltr">
+				<Button variant="ghost" onclick={() => setY(y - 1)} disabled={phase !== 'yourMove'}>− 1</Button>
+				<span class="yv ui">y = {y < 0 ? '−' + -y : y}</span>
+				<Button variant="ghost" onclick={() => setY(y + 1)} disabled={phase !== 'yourMove'}>+ 1</Button>
+			</span>
 			{#if phase === 'yourMove'}
-				<Button variant="gold" onclick={submit}>{order === 'AE' ? 'Answer' : 'Commit to this y'}</Button>
+				<Button variant="gold" onclick={submit}>{order === 'AE' ? t('Answer', 'پاسخ') : t('Commit to this y', isolateMath('همین y را برمی‌دارم'))}</Button>
 			{:else}
-				<Button variant="gold" onclick={newRound}>Next round</Button>
+				<Button variant="gold" onclick={newRound}>{t('Next round', 'دور بعد')}</Button>
 			{/if}
 		</div>
 		<Segmented
 			bind:value={order}
 			options={[
-				{ value: 'AE', label: '∀x ∃y' },
-				{ value: 'EA', label: '∃y ∀x' }
+				{ value: 'AE', label: t('∀x ∃y', isolateMath('∀x ∃y')) },
+				{ value: 'EA', label: t('∃y ∀x', isolateMath('∃y ∀x')) }
 			]}
-			label="Order of the quantifiers"
+			label={t('Order of the quantifiers', 'ترتیب سورها')}
 			onchange={resetAll}
 		/>
 		<Segmented
 			bind:value={stmt}
 			options={[
-				{ value: 'sum', label: 'x + y = 0' },
-				{ value: 'bigger', label: 'y > x' }
+				{ value: 'sum', label: t('x + y = 0', isolateMath('x + y = 0')) },
+				{ value: 'bigger', label: t('y > x', isolateMath('y > x')) }
 			]}
-			label="The property"
+			label={t('The property', 'ویژگی')}
 			onchange={resetAll}
 		/>
-		<Button variant="subtle" onclick={() => (showStrategy = !showStrategy)}>{showStrategy ? 'Hide' : 'Who has a winning strategy?'}</Button>
+		<Button variant="subtle" onclick={() => (showStrategy = !showStrategy)}>{showStrategy ? t('Hide', 'پنهان کن') : t('Who has a winning strategy?', 'راهبردِ برد دستِ کیست؟')}</Button>
 	</Controls>
-	<span class="sr-only">{isTrue ? 'This statement is true.' : 'This statement is false.'}</span>
+	<span class="sr-only">{isTrue ? t('This statement is true.', 'این گزاره درست است.') : t('This statement is false.', 'این گزاره نادرست است.')}</span>
 </div>
 
 <style>
@@ -365,6 +405,11 @@
 		display: flex;
 		align-items: center;
 		gap: 0.45rem;
+	}
+	.pm {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
 	}
 	.yv {
 		min-width: 3.4rem;

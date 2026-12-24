@@ -3,6 +3,7 @@
 	// each with how to say it aloud and what it means.
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
+	import { isFa, num, t } from '$lib/i18n';
 	import { renderMathInText, tex } from '$lib/katex/render';
 	import { chapterById } from '$lib/content/toc';
 	import { chapterHref } from '$lib/util/paths';
@@ -10,40 +11,46 @@
 
 	let { mode = 'symbols' }: { mode?: 'symbols' | 'greek' } = $props();
 	let cat = $state<Cat | 'all'>('all');
-	const shown = $derived(cat === 'all' ? symbols : symbols.filter((s) => s.cat === cat));
+	const all = $derived(symbols());
+	const shown = $derived(cat === 'all' ? all : all.filter((s) => s.cat === cat));
 </script>
 
 {#if mode === 'symbols'}
 	<div class="grid">
-		{#each shown as s (s.tex + s.say)}
+		{#each shown as s (s.tex)}
 			{@const ch = s.where ? chapterById.get(s.where) : undefined}
 			<div class="cell">
 				<div class="glyph">{@html tex(s.tex)}</div>
-				<div class="say">“{s.say}”</div>
+				<div class="say">{t(`“${s.say}”`, `«${s.say}»`)}</div>
 				<div class="mean">{@html renderMathInText(s.mean)}</div>
-				{#if ch}<a class="where ui" href={chapterHref(ch.id)}>§{ch.num}</a>{/if}
+				{#if ch}<a class="where ui" href={chapterHref(ch.id)}>§{num(ch.num)}</a>{/if}
 			</div>
 		{/each}
 	</div>
 	<Controls>
-		<Segmented bind:value={cat} options={categories} label="Filter symbols" />
-		<span class="count ui">{shown.length} symbols</span>
+		<Segmented bind:value={cat} options={categories()} label={t('Filter symbols', 'کدام نمادها')} />
+		<span class="count ui">{t(`${shown.length} symbols`, `${num(shown.length)} نماد`)}</span>
 	</Controls>
 {:else}
 	<div class="grid greek">
-		{#each greek as g (g.name)}
+		{#each greek() as g (g.name)}
 			<div class="cell" class:unused={!g.used}>
 				<div class="glyph big">
 					{@html tex(g.lower)}<span
 						class="up"
 						class:latin={g.latin}
-						title={g.latin ? `Capital ${g.name}: drawn exactly like the Latin ${g.latin}` : `Capital ${g.name}`}
+						title={g.latin
+							? t(`Capital ${g.name}: drawn exactly like the Latin ${g.latin}`, `شکلِ بزرگِ ${g.title}: درست مثل ${g.latin} لاتین`)
+							: t(`Capital ${g.name}`, `شکلِ بزرگِ ${g.title}`)}
 						>{@html tex(g.upper)}</span
 					>
-					{#if g.latin}<span class="tag ui" title="This capital is drawn exactly like a Latin letter">= {g.latin}</span>{/if}
-					{#if g.variants}<span class="var ui">also {@html g.variants.map((v) => tex(v)).join(' ')}</span>{/if}
+					{#if g.latin}<span class="tag ui" title={t('This capital is drawn exactly like a Latin letter', 'شکل بزرگِ این حرف درست مثل یک حرف لاتین است')}
+							><bdi dir={isFa() ? 'rtl' : 'ltr'}>= {g.latin}</bdi></span>{/if}
+					{#if g.variants}<span class="var ui">{t('also', 'یا')} {@html g.variants.map((v) => tex(v)).join(' ')}</span>{/if}
 				</div>
-				<div class="say"><span class="nm">{g.name}</span> · {g.say}</div>
+				<div class="say">
+					<span class="nm">{g.title}</span>{#if g.say}{t(' · ', '، ')}{g.say}{/if}{#if isFa()}{' · '}<bdi lang="en">{g.name}</bdi>{/if}
+				</div>
 				<div class="mean">{@html renderMathInText(g.role)}</div>
 			</div>
 		{/each}
@@ -147,7 +154,7 @@
 		}
 		.cell {
 			display: grid;
-			grid-template-columns: 5.6rem 1fr;
+			grid-template-columns: 6.6rem 1fr;
 			column-gap: 0.7rem;
 			row-gap: 0.1rem;
 			padding: 0.5rem 0.7rem;
@@ -161,6 +168,12 @@
 		}
 		.glyph.big {
 			font-size: 1.7rem;
+		}
+		.greek .cell {
+			grid-template-columns: 5.6rem 1fr;
+		}
+		.glyph :global(.katex) {
+			white-space: nowrap;
 		}
 		.say {
 			padding-inline-end: 2rem;

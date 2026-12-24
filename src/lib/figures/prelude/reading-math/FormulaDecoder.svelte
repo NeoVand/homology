@@ -6,6 +6,7 @@
 	import { ArrowRightIcon } from '$lib/icons';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
+	import { num, t } from '$lib/i18n';
 	import { renderMathInText, tex } from '$lib/katex/render';
 	import { chapterById } from '$lib/content/toc';
 	import { chapterHref } from '$lib/util/paths';
@@ -17,7 +18,8 @@
 	// start from the preset (read once, also during server rendering)
 	let fid = $state(untrack(() => preset));
 	let step = $state(0);
-	const f = $derived(formulas.find((x) => x.id === fid) ?? formulas[0]);
+	const all = $derived(formulas());
+	const f = $derived(all.find((x) => x.id === fid) ?? all[0]);
 	const active = $derived(Math.min(step, f.tokens.length - 1));
 	const tok = $derived(f.tokens[active]);
 	const html = $derived(tex(buildTeX(f, active), true));
@@ -39,31 +41,31 @@
 
 <div class="dec">
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
-	<div class="formula" onpointerover={pickFrom} onclick={pickFrom} aria-label="The formula; hover or tap a symbol">
+	<div class="formula" onpointerover={pickFrom} onclick={pickFrom} aria-label={t('The formula; hover or tap a symbol', 'فرمول؛ نشانگر را روی یک نماد ببرید یا روی آن بزنید')}>
 		{@html html}
 	</div>
 
 	<div class="card" aria-live="polite">
 		<div class="sym">{@html tex(tok.tex)}</div>
 		<div class="body">
-			<div class="say ui"><span class="k">Say</span> {tok.say ? `“${tok.say.replace(/[.,]$/, '')}”` : 'nothing'}</div>
+			<div class="say ui"><span class="k">{t('Say', 'بخوانید')}</span> {tok.say ? t(`“${tok.say.replace(/,$/, '')}”`, `«${tok.say.replace(/،$/, '')}»`) : t('nothing', 'هیچ')}</div>
 			<div class="mean">{@html renderMathInText(tok.mean)}</div>
 			{#if where}
-				<a class="where ui" href={chapterHref(where.id)}>Explained in §{where.num} {where.title}<Icon icon={ArrowRightIcon} size={13} stroke={1.8} /></a>
+				<a class="where ui" href={chapterHref(where.id)}>{t(`Explained in §${where.num}`, `شرح در §${num(where.num)}`)} {where.title}<Icon icon={ArrowRightIcon} size={13} stroke={1.8} /></a>
 			{/if}
 		</div>
 	</div>
 
-	<p class="sentence" aria-label="The whole formula read aloud">
-		<span class="k ui">Read aloud</span>
-		{#each f.tokens as t, i (i)}{#if t.say}<button class="ph" class:on={i === active} onclick={() => (step = i)}>{t.say}</button>{i < end ? ' ' : '.'}{/if}{/each}
+	<p class="sentence" aria-label={t('The whole formula read aloud', 'خواندنِ کل فرمول با صدای بلند')}>
+		<span class="k ui">{t('Read aloud', 'بلند بخوانید')}</span>
+		{#each f.tokens as x, i (i)}{#if x.say}<button class="ph" class:on={i === active} onclick={() => (step = i)}>{x.say}</button>{i < end ? ' ' : '.'}{/if}{/each}
 	</p>
 	<p class="gloss">{@html renderMathInText(f.gloss)}</p>
 
 	<Controls>
 		<StepControls bind:step count={f.tokens.length} interval={2200} />
 		{#if choices}
-			<Segmented bind:value={fid} options={formulas.map((x) => ({ value: x.id, label: x.label }))} label="Choose a formula" onchange={(v) => choose(v)} />
+			<Segmented bind:value={fid} options={all.map((x) => ({ value: x.id, label: x.label }))} label={t('Choose a formula', 'یک فرمول انتخاب کنید')} onchange={(v) => choose(v)} />
 		{/if}
 	</Controls>
 </div>
@@ -150,6 +152,9 @@
 		font-size: 0.76rem;
 		color: var(--gold);
 		text-decoration: none;
+	}
+	.where :global(svg) {
+		margin-inline: 0.35em; /* an svg keeps left-to-right margins in both editions */
 	}
 	.where:hover {
 		color: var(--gold-pale);
