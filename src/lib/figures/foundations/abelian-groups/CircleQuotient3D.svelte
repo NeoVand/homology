@@ -17,8 +17,8 @@
 	let api: { set(w: number, t0: number): void } | null = null;
 
 	const T = 2.5; // show t ∈ [−T, T]
-	const R = 1.45; // radius of the final circle
-	const P = 0.6; // rise per unit of t when coiled
+	const R = 2.15; // radius of the final circle
+	const P = 0.55; // rise per unit of t when coiled
 
 	const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
 
@@ -31,7 +31,7 @@
 		const s = t * lambda;
 		const rise = t * P * a * (1 - b);
 		if (kappa < 1e-5) return out.set(s, rise, 0);
-		return out.set(Math.sin(kappa * s) / kappa, rise, (1 - Math.cos(kappa * s)) / kappa);
+		return out.set(Math.sin(kappa * s) / kappa, rise, (1 - Math.cos(kappa * s)) / kappa - a * R); // centred on the origin at both ends
 	}
 
 	function setup(ctx: SceneContext) {
@@ -50,6 +50,7 @@
 		const lblInts: LabelHandle[] = ks.map((k) => label([0, 0, 0], k < 0 ? '−' + Math.abs(k) : String(k), { className: 'teal small' }));
 		const lblZero = label([0, 0, 0], '0 + ℤ', { className: 'teal small' });
 		const lblCoset = label([0, 0, 0], '', { className: 'gold small' });
+		const lblEnds = [-1, 1].map(() => label([0, 0, 0], '⋯', { className: 'small' })); // the line goes on
 		const tmp = new THREE.Vector3();
 
 		function set(w: number, t0: number) {
@@ -67,18 +68,25 @@
 				lblInts[i].position.set(tmp.x, tmp.y - 0.28, tmp.z);
 				lblInts[i].show(w < 0.6);
 			});
-			place(0, w, tmp);
-			lblZero.position.set(tmp.x, tmp.y - 0.3, tmp.z + 0.25);
-			lblZero.show(w > 0.85);
-			place(t0, w, tmp);
-			lblCoset.position.set(tmp.x + 0.15, tmp.y + 0.3, tmp.z);
+			lblEnds.forEach((l, i) => {
+				place((i ? 1 : -1) * (T + 0.16), w, l.position);
+				l.show(w < 0.25);
+			});
+			// on the finished circle a label stands radially outside its point
+			const outside = (t: number, d: number, at: THREE_NS.Vector3) => {
+				place(t, w, tmp);
+				at.copy(tmp).multiplyScalar(1 + d / R);
+			};
+			outside(0, 0.5, lblZero.position);
+			lblZero.show(w > 0.85 && t0 > 0.03 && t0 < 0.97);
+			outside(t0, 0.75, lblCoset.position);
 			lblCoset.set(`${t0.toFixed(2)} + ℤ`);
 			lblCoset.show(w > 0.85);
 			invalidate();
 		}
 		set(wrap, t0);
 		api = { set };
-		const unfit = fitToWidth(ctx, 1.3);
+		const unfit = fitToWidth(ctx, 1.4);
 		return {
 			dispose() {
 				unfit();
@@ -102,7 +110,7 @@
 	{setup}
 	height={430}
 	controls={{ autoRotate: false }}
-	camera={{ position: [0.5, 3.6, 8.4], target: [0, -0.1, 1.1] }}
+	camera={{ position: [0.4, 5.2, 6.9], target: [0, -0.1, 0] }}
 	label="The real line coils into a helix and flattens into a circle; the points t0 + k for every integer k end up at a single point of the circle."
 />
 <div class="read ui">
@@ -139,5 +147,10 @@
 	.dim {
 		color: var(--ink-dim);
 		min-height: 2.6em;
+	}
+	@container figure (max-width: 34rem) {
+		.dim {
+			min-height: 5.1em;
+		}
 	}
 </style>
