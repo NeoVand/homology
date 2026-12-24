@@ -270,7 +270,7 @@
 	</div>
 
 	<div class="readout">
-		<div class="big">
+		<div class="big" dir="ltr">
 			<span><TeX tex={`f_*\\colon H_1(K)\\cong\\mathbb Z \\;\\longrightarrow\\; H_1(L)\\cong\\mathbb Z,`} /></span>
 			<span><TeX tex={`1 \\longmapsto ${w}`} /></span>
 		</div>

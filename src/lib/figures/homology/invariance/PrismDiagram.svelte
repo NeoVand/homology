@@ -23,7 +23,7 @@
 	const captions = $derived([
 		say(
 			String.raw`\sigma\times I:\ \text{bottom } f_\#\sigma,\ \text{top } g_\#\sigma`,
-			String.raw`\sigma\times I:\quad f_\#\sigma\ \text{پایین},\quad g_\#\sigma\ \text{بالا}`
+			String.raw`\sigma\times I:\quad f_\#\sigma\ \text{(پایین)},\quad g_\#\sigma\ \text{(بالا)}`
 		),
 		String.raw`P(\sigma) = [v_0,w_0,w_1] - [v_0,v_1,w_1]`,
 		String.raw`\partial P(\sigma) = g_\#\sigma - f_\#\sigma - P(\partial\sigma)`,

@@ -143,7 +143,7 @@
 			),
 			folded: t(
 				'Folded: the rose part lies upside down, on top of the rest. That is allowed, because σ only has to be continuous.',
-				'تا خورده است: بخش سرخ پشت‌ورو روی بقیه افتاده. هیچ اشکالی ندارد؛ تنها شرطِ σ پیوستگی است.'
+				'تا خورده است: بخش صورتی پشت‌ورو روی بقیه افتاده. هیچ اشکالی ندارد؛ تنها شرطِ σ پیوستگی است.'
 			),
 			curve: t(
 				'Squashed onto a curve. No area is left, yet it is still a singular triangle, and it still has three sides.',

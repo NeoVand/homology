@@ -94,7 +94,7 @@
 					`${crossings.length} crossing${crossings.length === 1 ? '' : 's'}: ${crossings.length % 2 === 1 ? 'odd' : 'even'}`,
 					`${num(crossings.length)} برخورد: ${crossings.length % 2 === 1 ? 'فرد' : 'زوج'}`
 				)}</span>
-			<span class="pill"><TeX tex={say(`\\text{winding number} = ${w}`, `\\text{عدد پیچش} = ${w}`)} /></span>
+			<span class="pill">{say('winding number', 'عدد پیچش:')} <TeX tex={say(`= ${w}`, `${w}`)} /></span>
 			<span class="verdict" class:in={inside}>{inside ? say('inside', 'درون') : say('outside', 'بیرون')}</span>
 		</div>
 		<Toggle bind:checked={reveal} label={say('Reveal the inside', 'نمایش درون')} />
