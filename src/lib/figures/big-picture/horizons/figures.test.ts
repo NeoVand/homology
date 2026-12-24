@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { hodgeDecompose } from '$lib/math/hodge';
 import { kinds, mesh, saddle, sliceCurves, slices, type V3 } from './cobordism';
 import { annulus, fence, twoHoles } from './complexes';
-import { percentages } from './hodgerank';
+import { apportion, percentages } from './hodgerank';
 import { fibrePolyline, linkingNumber } from './hopf';
 
 describe('the fence preset of the Hodge figure', () => {
@@ -30,6 +30,7 @@ describe('percentages', () => {
 		expect(percentages([1, 1, 1]).reduce((a, x) => a + x)).toBe(100);
 		expect(percentages([57.4, 33.3, 9.3])).toEqual([58, 33, 9]);
 		expect(percentages([0, 0, 0])).toEqual([0, 0, 0]);
+		expect(apportion([3, 2.68, 9.855], 1553).reduce((a, x) => a + x)).toBe(1553);
 	});
 });
 

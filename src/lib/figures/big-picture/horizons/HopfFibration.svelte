@@ -263,7 +263,7 @@
 						aria-valuenow={degrees(chosen[i].theta)}
 						aria-label={i === 0
 							? t('Gold point of the base sphere: angle from the north pole, in degrees', 'نقطهٔ طلاییِ کرهٔ پایه: زاویه از قطب شمال، به درجه')
-							: t('Teal point of the base sphere: angle from the north pole, in degrees', 'نقطهٔ سبزآبیِ کرهٔ پایه: زاویه از قطب شمال، به درجه')}
+							: t('Teal point of the base sphere: angle from the north pole, in degrees', 'نقطهٔ فیروزه‌ایِ کرهٔ پایه: زاویه از قطب شمال، به درجه')}
 						onkeydown={(e) => key(e, i as 0 | 1)}
 					/>
 				{/each}
@@ -273,7 +273,7 @@
 	</Scene3D>
 	<p class="readout ui" aria-live="polite">
 		{#if isFa()}
-			عدد پیوندیِ دایرهٔ <b class="g">طلایی</b> و دایرهٔ <b class="c">سبزآبی</b>: <strong>{num(Math.round(Math.abs(lk)))}</strong>
+			عدد پیوندیِ دایرهٔ <b class="g">طلایی</b> و دایرهٔ <b class="c">فیروزه‌ای</b>: <strong>{num(Math.round(Math.abs(lk)))}</strong>
 		{:else}
 			linking number of the <b class="g">gold</b> and the <b class="c">teal</b> circle: <strong>{Math.round(Math.abs(lk))}</strong>
 		{/if}

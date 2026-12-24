@@ -119,7 +119,7 @@
 		controls={{ autoRotate: true, autoRotateSpeed: 0.5, zoom: false }}
 		label={t(
 			'A glass surface with teal rims; a golden horizontal slice through it consists of two circles low down and of one circle, or none, high up',
-			'رویه‌ای شیشه‌ای با لبه‌های سبزآبی؛ برشِ افقیِ طلاییِ آن در پایین دو دایره است و در بالا یک دایره یا هیچ'
+			'رویه‌ای شیشه‌ای با لبه‌های فیروزه‌ای؛ برشِ افقیِ طلاییِ آن در پایین دو دایره است و در بالا یک دایره یا هیچ'
 		)}
 	/>
 	<div class="readout ui" aria-live="polite">

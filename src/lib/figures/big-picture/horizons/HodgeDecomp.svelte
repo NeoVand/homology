@@ -11,6 +11,7 @@
 	import { hodgeDecompose } from '$lib/math/hodge';
 	import { mulberry32 } from '$lib/math/persistence';
 	import { annulus, fence, twoHoles, type Planar } from './complexes';
+	import { apportion } from './hodgerank';
 
 	type Shape = 'annulus' | 'two';
 	type Preset = 'mixed' | 'uphill' | 'vortex' | 'swirl' | 'fence' | 'random';
@@ -118,6 +119,8 @@
 		flow = flow.map((x, k) => (k === i ? Math.round((x + step) * 100) / 100 : x));
 	}
 	const pct = (x: number) => (E.total > 1e-12 ? (100 * x) / E.total : 0);
+	// the three energies to two decimals, rounded so that they add up to the total shown
+	const shown = $derived(apportion([E.g, E.c, E.h], Math.round(100 * E.total)).map((x) => x / 100));
 </script>
 
 <div class="hodge">
@@ -196,7 +199,7 @@
 				<span class="seg h" style="width:{pct(E.h)}%"></span>
 			</div>
 			<div class="eq">
-				<TeX tex={`\\|f\\|^2 = ${fmt(E.total)} \\;=\\; \\textcolor{#5fd6cf}{${fmt(E.g)}} + \\textcolor{#a493ff}{${fmt(E.c)}} + \\textcolor{#f28db6}{${fmt(E.h)}}`} />
+				<TeX tex={`\\|f\\|^2 = ${fmt(E.total)} \\;=\\; \\textcolor{#5fd6cf}{${fmt(shown[0])}} + \\textcolor{#a493ff}{${fmt(shown[1])}} + \\textcolor{#f28db6}{${fmt(shown[2])}}`} />
 			</div>
 			<div class="facts">
 				{#if isFa()}

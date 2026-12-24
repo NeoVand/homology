@@ -68,13 +68,16 @@ export function hodgeRank(nTeams: number, games: Game[]): Ranking {
 	};
 }
 
-/** Shares of a total as whole percentages that add up to 100 (largest remainders are rounded up). */
-export function percentages(parts: number[]): number[] {
+/** Shares of a total as whole percentages that add up to 100. */
+export const percentages = (parts: number[]) => apportion(parts, 100);
+
+/** Whole numbers in the proportions of `parts` that add up to `whole` (largest remainders are rounded up). */
+export function apportion(parts: number[], whole: number): number[] {
 	const total = parts.reduce((a, x) => a + x, 0);
 	if (total < 1e-12) return parts.map(() => 0);
-	const exact = parts.map((x) => (100 * x) / total);
+	const exact = parts.map((x) => (whole * x) / total);
 	const out = exact.map((x) => Math.floor(x + 1e-9));
-	let left = 100 - out.reduce((a, x) => a + x, 0);
+	let left = whole - out.reduce((a, x) => a + x, 0);
 	for (const i of exact.map((x, k) => [x - out[k], k]).sort((a, b) => b[0] - a[0]).map(([, k]) => k)) {
 		if (left-- <= 0) break;
 		out[i]++;
