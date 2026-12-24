@@ -6,7 +6,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'torsion-class',
 		term: 'Torsion class',
-		def: 'A homology class \\([z] \\ne 0\\) with \\(m[z] = 0\\) for some whole number \\(m \\ge 2\\): the cycle \\(z\\) does not bound, but its multiple \\(mz\\) does. The smallest such \\(m\\) is its order.',
+		def: 'A homology class \\([z]\\) with \\(m[z] = 0\\) for some whole number \\(m \\ge 1\\): \\(z\\) itself need not bound, but its multiple \\(mz\\) does. The smallest such \\(m\\) is its order; the zero class has order \\(1\\).',
 		chapter,
 		anchor: 'def-torsion',
 		see: ['homology-torsion']
@@ -35,7 +35,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'rank-over-a-field',
 		term: 'Rank over a field',
-		def: 'The number of pivots left after row reduction. The same integer matrix can have different ranks over different fields: \\(\\partial_2\\) of the projective plane has rank \\(9\\) over \\(\\Z/2\\) and \\(10\\) over \\(\\Q\\), because one pivot is \\(2\\).',
+		def: 'The number of pivots left after row reduction. The same integer matrix can have different ranks over different fields: \\(\\partial_2\\) of the projective plane has rank \\(9\\) over \\(\\Z/2\\) and \\(10\\) over \\(\\Q\\), because one pivot is \\(\\pm2\\).',
 		chapter
 	},
 	{
@@ -54,7 +54,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'projective-line',
 		term: 'Projective line',
-		def: 'In the six-vertex projective plane, any of the ten triangles of edges that are not faces, such as \\(1 \\to 2 \\to 4 \\to 1\\). Each represents the non-zero class of \\(H_1(\\RP^2) \\cong \\Z/2\\).',
+		def: 'In \\(\\RP^2\\), a loop that crosses the disk along a diameter, from a rim point to its opposite. It represents the non-zero class of \\(H_1(\\RP^2) \\cong \\Z/2\\). In the six-vertex triangulation the ten triangles of edges that are not faces, such as \\(1 \\to 2 \\to 4 \\to 1\\), play this part.',
 		chapter
 	},
 	{
@@ -98,13 +98,13 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'sparse-matrix',
 		term: 'Sparse matrix',
-		def: 'A matrix most of whose entries are zero. Boundary matrices are extremely sparse: each column of \\(\\partial_k\\) has at most \\(k+1\\) non-zero entries.',
+		def: 'A matrix most of whose entries are zero. Boundary matrices are extremely sparse: each column of \\(\\partial_k\\) has exactly \\(k+1\\) non-zero entries.',
 		chapter
 	},
 	{
 		key: 'coefficient-explosion',
 		term: 'Coefficient explosion',
-		def: 'The growth of huge intermediate integers during exact elimination over \\(\\Z\\). Computing modulo several primes avoids it and still detects torsion.',
+		def: 'The growth of huge intermediate integers during exact elimination over \\(\\Z\\). Computing modulo a few primes avoids it, and still detects torsion of order divisible by one of them.',
 		chapter
 	},
 	{

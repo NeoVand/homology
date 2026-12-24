@@ -19,26 +19,16 @@
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
 	import Cite from '$lib/components/prose/Cite.svelte';
-	import Svg from '$lib/components/svg/Svg.svelte';
-	import FlatComplex from '$lib/figures/homology/homology-groups/FlatComplex.svelte';
 	import TorusKleinPair from '$lib/figures/homology/homology-groups/TorusKleinPair.svelte';
 	import Pipeline from '$lib/figures/homology/computing/Pipeline.svelte';
 	import MatrixLab from '$lib/figures/homology/computing/MatrixLab.svelte';
 	import TimesTwo from '$lib/figures/homology/computing/TimesTwo.svelte';
+	import SeamStory from '$lib/figures/homology/computing/SeamStory.svelte';
 	import ProjectivePlaneDisk from '$lib/figures/homology/computing/ProjectivePlaneDisk.svelte';
 	import BoySurface3D from '$lib/figures/homology/computing/BoySurface3D.svelte';
 	import OrientationPainter from '$lib/figures/homology/computing/OrientationPainter.svelte';
 	import CoefficientLenses from '$lib/figures/homology/computing/CoefficientLenses.svelte';
 	import HomologyCalculator from '$lib/figures/homology/computing/HomologyCalculator.svelte';
-	import { torusGrid, kleinGrid } from '$lib/figures/homology/homology-groups/complexes';
-	import { counterclockwise } from '$lib/figures/homology/homology-groups/flat';
-	import { conflicts } from '$lib/figures/homology/computing/orientation';
-
-	const torus = torusGrid();
-	const klein = kleinGrid();
-	const tEps = counterclockwise(torus.L);
-	const kEps = counterclockwise(klein.L);
-	const kClash = conflicts(klein.K, kEps).c;
 </script>
 
 <Epigraph author="Michael Atiyah" source="Mathematics in the 20th Century (2001)">Algebra is the offer made by the devil to the mathematician. The devil says: ‘I will give you this powerful machine, and it will answer any question you like. All you need to do is give me your soul; give up geometry and you will have this marvellous machine.’</Epigraph>
@@ -57,9 +47,9 @@
 
 <p>Look back at what we did in <Ref to="homology/homology-groups" />. For each space we listed its simplices, wrote down the boundary matrices, found their kernels and images, and took quotients. Nothing in that procedure needs pictures or cleverness, and that is its charm: you can hand it a space you cannot even imagine, and it will still tell you the holes. It is a machine with four stages.</p>
 
-<Figure num="3.4.1" title="The homology machine">
+<Figure num="3.4.1" title="The homology machine" hint="Choose a surface">
 	<Pipeline />
-	{#snippet caption()}From a complex to its homology. List the simplices; write each boundary map as a matrix of \(0\)s and \(\pm1\)s; simplify each matrix by row and column operations; read off the groups. Over a field the last two stages only need ranks. Over \(\Z\) the simplified matrix can contain entries bigger than \(1\), such as the rose \(2\) here, and they become torsion.{/snippet}
+	{#snippet caption()}From a complex to its homology. List the simplices; write each boundary map as a matrix of \(0\)s and \(\pm1\)s; simplify each matrix by row and column operations; read off the groups. Each surface here is a square made of two triangles, with its sides glued in pairs. Over a field the last two stages only need ranks. Over \(\Z\) the simplified matrix can contain an entry bigger than \(1\), such as the rose \(2\) of the Klein bottle and of the projective plane, and it becomes torsion.{/snippet}
 </Figure>
 
 <p>Recall the bookkeeping from <Ref to="homology/chains" />. The <Term t="boundary-matrix">boundary matrix</Term> of \(\partial_k\colon C_k \to C_{k-1}\) has one row for each \((k-1)\)-simplex and one column for each \(k\)-simplex. The column of a simplex lists its faces, with sign \(+1\) or \(-1\) according to the alternating rule, and every other entry is \(0\). Everything we want to know is in these matrices.</p>
@@ -74,13 +64,13 @@
 
 <p>So over a field, computing homology means computing ranks: how many columns of the matrix are independent, how many really point somewhere new. Before handing a big matrix to the machine, try a small one in your head. Over \(\Z/2\), where \(-1 = 1\) and signs disappear, the second boundary matrix of the hollow tetrahedron has four columns, one per face, and each column is the set of that face’s three edges. Start with \(\set{01, 02, 12}\), the edges of face \(012\). Add the column of face \(013\): the shared edge \(01\) appears twice and cancels, leaving \(\set{02, 12, 03, 13}\). Add the column of face \(023\): now \(02\) and \(03\) cancel, leaving \(\set{12, 13, 23}\), which is exactly the column of the fourth face, \(123\). So the four columns add up to zero, and the rank is at most \(3\). The first three are independent, because each brings in an edge that the ones before it lack (\(03\) for the second, \(23\) for the third). So the rank is exactly \(3\), and the rank formula gives \(b_2 = 4 - 3 - 0 = 1\): the sphere’s cavity, found by crossing out pairs of edges.</p>
 
-<p>For bigger matrices you want a routine that never needs an idea. The standard one is <Term t="row-reduction">row reduction</Term>. Choose a non-zero entry in the first column, the <em>pivot</em>; swap its row to the top; subtract multiples of that row from the rows below so that the rest of the column becomes zero. Then move one row down and one column right, and repeat. When you run out of pivots the matrix is in echelon form, and the rank is the number of pivots. Over \(\Z/2\) every non-zero entry is \(1\), and “subtracting a multiple of a row” means adding the pivot row, entry by entry, with \(1 + 1 = 0\): the same crossing out you did in your head.</p>
+<p>For bigger matrices you want a routine that never needs an idea. The standard one is <Term t="row-reduction">row reduction</Term>. Choose a non-zero entry in the first column, the <em>pivot</em>; swap its row to the top; subtract multiples of that row from the rows below so that the rest of the column becomes zero. Then move one row down and one column right, and repeat; if a column has nothing left to choose from, stay in the same row and move one column right. When you run out of columns or rows the matrix is in echelon form, and the rank is the number of pivots. Over \(\Z/2\) every non-zero entry is \(1\), and “subtracting a multiple of a row” means adding the pivot row, entry by entry, with \(1 + 1 = 0\): the same crossing out you did in your head.</p>
 
 <p>Figure 3.4.2 runs the routine on the second boundary matrix of the six-vertex projective plane, a \(15 \times 10\) matrix, one pivot per step. Run it twice, once over \(\Z/2\) and once over \(\Q\).</p>
 
 <Figure num="3.4.2" title="Rank by row reduction" hint="Step through · switch number system">
 	<MatrixLab matrix="rp2" mode="Z2" modes={['Z2', 'Q']} matrices={['sphere', 'rp2', 'klein']} />
-	{#snippet caption()}Row-reducing \(\partial_2\). Each step chooses a pivot (gold) and clears the entries below it; changed rows are tinted blue; finished pivots stay gold. For the sphere the rank is \(3\) either way. For \(\RP^2\) and the Klein bottle the last pivot over \(\Q\) is \(2\) or \(-2\) (rose): a perfectly good pivot there, but zero over \(\Z/2\), so the rank drops by one.{/snippet}
+	{#snippet caption()}Row-reducing \(\partial_2\); the dots are zeros. Each step chooses a pivot (gold) and clears the entries below it; changed rows are tinted blue, and finished pivots turn teal. A column left without a pivot turns gold at the end: each one stands for an independent 2-cycle. For the sphere the rank is \(3\) either way. For \(\RP^2\) and the Klein bottle the last pivot over \(\Q\) is \(2\) or \(-2\) (rose): a perfectly good pivot there, but zero over \(\Z/2\), so the rank drops by one.{/snippet}
 </Figure>
 
 <p>Did you see the last step? <em>The same matrix has rank \(9\) over \(\Z/2\) and rank \(10\) over \(\Q\).</em> The two runs go step for step alike until the very end, when the last pivot turns out to be a \(2\). Over \(\Q\) we may divide by \(2\), so it is a pivot like any other. Over \(\Z/2\), \(2 = 0\), and the whole column is wiped out. Feed the two ranks into the rank formula (with \(n_1 = 15\), \(n_2 = 10\) and \(\rank\partial_1 = 5\) in both cases):</p>
@@ -111,7 +101,7 @@
 
 <p>By the classification of finitely generated abelian groups (<Ref to="foundations/abelian-groups" />), every homology group of a finite complex has the shape</p>
 
-\[ H_k(K) \;\cong\; \Z^{b_k} \;\oplus\; \Z/d_1 \oplus \Z/d_2 \oplus \cdots \oplus \Z/d_m, \qquad d_1 \mid d_2 \mid \cdots \mid d_m, \]
+\[ H_k(K) \;\cong\; \Z^{b_k} \;\oplus\; \Z/d_1 \oplus \Z/d_2 \oplus \cdots \oplus \Z/d_m, \qquad 1 < d_1 \mid d_2 \mid \cdots \mid d_m, \]
 
 <p>a free part counted by the Betti number, plus finitely many finite cyclic groups, the torsion. (Read \(d_1 \mid d_2\) as “\(d_1\) divides \(d_2\)”.) Ranks alone see only \(b_k\). To find the \(d_i\) we need a finer tool that works with whole numbers only.</p>
 
@@ -152,7 +142,7 @@
 
 <Figure num="3.4.4" title="The Smith normal form, step by step" hint="Step through the pivots">
 	<MatrixLab matrix="rp2" mode="Z" modes={['Z']} matrices={['rp2', 'klein', 'torus']} />
-	{#snippet caption()}Integer row and column operations on \(\partial_2\), one pivot per step; the side panel lists the operations used. For \(\RP^2\) the result has nine \(1\)s and one \(2\); for the Klein bottle, seventeen \(1\)s and one \(2\); for the torus, seventeen \(1\)s and nothing else. The rose \(2\) is torsion: no integer operation can turn it into a \(1\).{/snippet}
+	{#snippet caption()}Integer row and column operations on \(\partial_2\), one pivot per step, with the operations written out. For \(\RP^2\) the result has nine \(1\)s and one \(2\); for the Klein bottle, seventeen \(1\)s and one \(2\); for the torus, seventeen \(1\)s and a column of zeros (gold), which is its 2-cycle. The rose \(2\) is torsion: no integer operation can turn it into a \(1\).{/snippet}
 </Figure>
 
 <Intuition title="Why the 2 cannot be removed">
@@ -160,7 +150,7 @@
 </Intuition>
 
 <History title="A prize for an old answer" people="smith">
-	<p>Born in Dublin, he lost his father before he was two. He became Savilian professor of geometry at Oxford, where he lived with his sister Eleanor, and he worked mostly on whole numbers, in the tradition of Gauss, whom he revered. The best-known episode of his life came at its end. In 1882 the Paris Academy of Sciences set, as the problem for its Grand Prix, the number of ways of writing an integer as a sum of squares: a question Smith had already settled in 1867. Hermite, anxious not to make the Academy look foolish, asked him to enter anyway. Smith did, and died in February 1883, before the award. The Academy gave two full prizes: one to Smith, and one to a young mathematician from Königsberg, Hermann Minkowski <Cite k="oconnor-robertson-smith" />.</p>
+	<p>Henry John Stephen Smith was born in Dublin and lost his father when he was two. He became Savilian professor of geometry at Oxford, where he lived with his sister Eleanor, and he worked mostly on whole numbers, in the tradition of Gauss, whom he revered. The best-known episode of his life came at its end. In 1882 the Paris Academy of Sciences set, as the problem for its Grand Prix, the number of ways of writing an integer as a sum of five squares: a question Smith had already settled in 1867. Hermite, anxious not to make the Academy look foolish, asked him to enter anyway. Smith did, and died in February 1883, before the award. The Academy gave two full prizes: one to Smith, and one to a young mathematician from Königsberg, Hermann Minkowski <Cite k="oconnor-robertson-smith" />.</p>
 </History>
 
 <h2 id="klein-bottle">The Klein bottle, over the integers</h2>
@@ -200,22 +190,9 @@
 
 \[ \partial\Big(\sum_{18 \text{ triangles}} \pm\, t\Big) = 2a, \qquad a = [0,1] + [1,2] - [0,2]. \]
 
-<Figure num="3.4.5" title="Orienting both grids" hint="Compare the seams">
-	<div class="pair2">
-		<div>
-			<Svg viewBox={torus.L.viewBox} maxHeight={260} label="The torus grid with every triangle oriented counterclockwise: no edge survives">
-				<FlatComplex L={torus.L} triOrient={(t) => tEps[t]} labelSize={1.05} />
-			</Svg>
-			<p class="pc ui">torus: \(\partial(\sum \pm t) = 0\)</p>
-		</div>
-		<div>
-			<Svg viewBox={klein.L.viewBox} maxHeight={260} label="The Klein bottle grid with every triangle oriented counterclockwise: the seam a survives twice">
-				<FlatComplex L={klein.L} triOrient={(t) => kEps[t]} edgeCoef={(e) => kClash[e]} coefColor="var(--rose)" labelSize={1.05} />
-			</Svg>
-			<p class="pc ui">Klein bottle: \(\partial(\sum \pm t) = 2a\)</p>
-		</div>
-	</div>
-	{#snippet caption()}Every triangle oriented counterclockwise (violet). On the torus each edge, including the glued ones, is crossed once in each direction, so the sum is a 2-cycle. On the Klein bottle the flipped seam is crossed twice in the same direction: the rose loop \(a\) appears in the boundary with coefficient \(2\).{/snippet}
+<Figure num="3.4.5" title="Orienting both grids" hint="Step through · compare the seams">
+	<SeamStory />
+	{#snippet caption()}All eighteen triangles, walked counterclockwise and added up. Every edge is walked twice, once from each of its triangles. On the torus the two walks always run in opposite directions, also across the glued sides, so everything cancels and the sum is a 2-cycle. On the Klein bottle the flipped seam is walked twice in the <em>same</em> direction: the rose loop \(a\) is left over, with coefficient \(2\).{/snippet}
 </Figure>
 
 <p>So \(2a\) is a boundary. Is \(a\) itself a boundary? No, and the cheapest proof uses the last chapter. If \(a = \partial x\) for some integer 2-chain \(x\), then reducing every coefficient mod 2 would give \(a = \partial \bar x\) over \(\Z/2\). But we computed in <Ref to="homology/homology-groups" hash="cliffhanger" /> that \([a] \ne 0\) in \(H_1(K;\Z/2)\). Hence \([a] \ne 0\) and \(2[a] = 0\): the class of the seam has order exactly two. Meanwhile the left column \(b = [0,3] + [3,6] - [0,6]\) has infinite order (Exercise 4 gives a crossing-count proof), and</p>
@@ -252,11 +229,11 @@
 
 \[ \partial\Big(\sum_{10\text{ triangles}} \pm\, t\Big) \;=\; 2c. \]
 
-<p>And \(c\) is not a boundary. Over \(\Z/2\) a 2-chain is a set of triangles, and there are only \(2^{10} = 1024\) of them; a computer (or a patient reader) checks that no set has boundary \(c\). An integer chain \(x\) with \(\partial x = c\) would give such a set by reducing mod 2, so none exists. Hence \([c]\) generates \(H_1(\RP^2) \cong \Z/2\). In fact all ten triangles of edges that are <em>not</em> faces, such as \(1 \to 2 \to 4 \to 1\), are cycles in this same class; they are the “projective lines” of the projective plane.</p>
+<p>And \(c\) is not a boundary. Over \(\Z/2\) a 2-chain is a set of triangles, and there are only \(2^{10} = 1024\) of them; a computer (or a patient reader) checks that no set has boundary \(c\). An integer chain \(x\) with \(\partial x = c\) would give such a set by reducing mod 2, so none exists. Hence \([c]\) generates \(H_1(\RP^2) \cong \Z/2\). In fact each of the ten triangles of edges that are <em>not</em> faces, such as \(1 \to 2 \to 4 \to 1\), is a cycle in this same class. They play the part of the projective lines, the loops that cross the hexagon from a rim point to its opposite.</p>
 
-<Figure num="3.4.8" title="The loop c on Boy’s surface" hint="Drag to rotate">
+<Figure num="3.4.8" title="The loop c on Boy’s surface" hint="Walk round the rim · drag to rotate">
 	<BoySurface3D />
-	{#snippet caption()}Boy’s surface, a model of \(\RP^2\) in space that is allowed to pass through itself, carrying the same ten triangles. The gold loop is \(c\). On the hexagon it was half of the rim; here the two halves of the rim land on the same curve, so the rim of the disk runs around \(c\) twice. That is \(\partial(\sum \pm t) = 2c\), made visible.{/snippet}
+	{#snippet caption()}Boy’s surface, a model of \(\RP^2\) in space that is allowed to pass through itself, carrying the same ten triangles. The gold loop is \(c\). On the hexagon it was half of the rim; here the two halves of the rim land on the same curve. A walker who keeps just inside the rim and goes round it once (teal) runs along \(c\) twice, the second time on the other side of it. That is \(\partial(\sum \pm t) = 2c\), made visible.{/snippet}
 </Figure>
 
 <Warning title="Is the projective plane hollow?">
@@ -273,7 +250,8 @@
 </Theorem>
 
 <Proof>
-	<p>There are no 3-simplices, so \(H_2 = Z_2\), the group of 2-cycles. Let \(x = \sum_t a_t\, t\) be a 2-cycle. Every edge \(e\) of a closed surface lies in exactly two triangles, \(t\) and \(t'\), and the coefficient of \(e\) in \(\partial x\) is \(\pm a_t \pm a_{t'}\). For it to vanish we need \(\lvert a_t \rvert = \lvert a_{t'} \rvert\), with signs that make the two triangles induce <em>opposite</em> directions on \(e\). Since \(S\) is connected, we can walk from any triangle to any other across edges, so every \(\lvert a_t \rvert\) equals the same number \(m\). If \(m \ne 0\), the signs of the \(a_t\) orient every triangle so that neighbours always agree: a coherent orientation (<Ref to="topology/manifolds" />). So if \(S\) is not orientable, the only 2-cycle is \(0\). If \(S\) is orientable, the 2-cycles are exactly the multiples \(m\,T\) of the coherently oriented sum \(T\), and \(H_2 \cong \Z\). Over \(\Z/2\) there are no signs to worry about: the sum of all triangles always has every edge twice, so \(H_2(S;\Z/2) \cong \Z/2\).</p>
+	<p>There are no 3-simplices, so \(H_2 = Z_2\), the group of 2-cycles. Let \(x = \sum_t a_t\, t\) be a 2-cycle. Every edge \(e\) of a closed surface lies in exactly two triangles, \(t\) and \(t'\), and the coefficient of \(e\) in \(\partial x\) is \(\pm a_t \pm a_{t'}\). For it to vanish we need \(\lvert a_t \rvert = \lvert a_{t'} \rvert\), with signs that make the two triangles induce <em>opposite</em> directions on \(e\). So the coefficient of one triangle decides those of its neighbours.</p>
+	<p>Now we can walk from any triangle to any other across edges. Indeed \(S\) is connected, so a path of edges leads from a corner of the first to a corner of the second; and the triangles around a vertex form a ring, so at each vertex of the path we can step across edges from any triangle there to any other. Hence every \(\lvert a_t \rvert\) equals the same number \(m\), and a single coefficient determines the whole cycle. If \(m \ne 0\), the signs of the \(a_t\) orient every triangle so that neighbours always agree: a coherent orientation (<Ref to="topology/manifolds" />). So if \(S\) is not orientable, the only 2-cycle is \(0\). If \(S\) is orientable, the 2-cycles are exactly the integer multiples of the coherently oriented sum \(T\), and \(H_2 \cong \Z\). Over \(\Z/2\) there are no signs to worry about: neighbours must have equal coefficients, so the only 2-cycles are \(0\) and the sum of all triangles, and \(H_2(S;\Z/2) \cong \Z/2\).</p>
 </Proof>
 
 <p>The proof also shows where the torsion lives. Choose <em>any</em> orientation \(\varepsilon_t = \pm1\) for each triangle. At each edge the two triangles either agree (and the edge cancels) or clash (and the edge appears twice). So</p>
@@ -288,11 +266,12 @@
 </Figure>
 
 <History title="Twisted onto itself">
-	<p>Poincaré discovered torsion in 1900, in the second of the five long supplements to his <em>Analysis Situs</em>, when he noticed that his two different ways of defining Betti numbers, with and without division, could disagree. He explained the name himself: the existence of torsion coefficients, he wrote, comes from the fact that the pieces of a polyhedron can form non-orientable manifolds, so that “the polyhedron is so to speak twisted onto itself”. When Emmy Noether later built Betti numbers and torsion numbers into the homology groups, the word, as John Stillwell puts it, “took up residence in algebra, much to the mystification of group theory students who were not informed of its origin in topology.”</p>
+	<p>Torsion was discovered because of an objection. In 1898 Poul Heegaard, in his Copenhagen thesis, gave an example that seemed to contradict a theorem of Poincaré’s <em>Analysis Situs</em>. Answering him in 1899, in the first of five long supplements, Poincaré saw that there are two ways of counting independent cycles, with and without division, and that they can disagree. In the second supplement, of 1900, he measured the difference by <em>torsion coefficients</em>, and he explained the name himself: the existence of torsion coefficients, he wrote, comes from the fact that the pieces of a polyhedron can form non-orientable manifolds, so that “the polyhedron is so to speak twisted onto itself”. When Emmy Noether later built Betti numbers and torsion numbers into the homology groups, the word, as John Stillwell puts it, “took up residence in algebra, much to the mystification of group theory students who were not informed of its origin in topology.”</p>
 </History>
 
 <Warning title="Torsion is not always a twist of orientation">
-	<p>For surfaces, torsion in \(H_1\) happens exactly for the non-orientable ones, as we just proved. In general the link is looser. The three-dimensional projective space \(\RP^3\) is orientable, yet \(H_1(\RP^3) \cong \Z/2\); a twist still hides inside it, since it contains a projective plane. But the triple-wrapped disk of Figure 3.4.10 has \(H_1 \cong \Z/3\), and nothing in it is glued with a flip: its \(3\) comes from a rim that runs three times around one loop. Poincaré’s explanation of the name was too narrow. The general meaning is the one in the definition: a loop (or a higher cycle) that does not bound, some multiple of which does.</p>
+	<p>For closed surfaces, torsion in \(H_1\) happens exactly for the non-orientable ones. Half of this we have just proved. For the other half, let \(S\) be orientable with coherent sum \(T\), and suppose \(d z = \partial x\). At each edge the coefficients of the two neighbouring triangles, measured against \(T\), differ by a multiple of \(d\); so they all leave the same remainder \(r\), and \(x = rT + d\,y\) for some chain \(y\). Then \(dz = \partial x = d\,\partial y\), so \(z = \partial y\): the class of \(z\) was zero all along.</p>
+	<p>In general the link is looser. The three-dimensional projective space \(\RP^3\) is orientable, yet \(H_1(\RP^3) \cong \Z/2\); a twist still hides inside it, since it contains a projective plane. But the triple-wrapped disk of Figure 3.4.10 has \(H_1 \cong \Z/3\), and nothing in it is glued with a flip: its \(3\) comes from a rim that runs three times around one loop. Poincaré’s explanation of the name was too narrow. The general meaning is the one in the definition: a loop (or a higher cycle) that does not bound, some multiple of which does.</p>
 </Warning>
 
 <h2 id="coefficients">Three lenses: \(\Z\), \(\Q\) and \(\Z/2\)</h2>
@@ -312,7 +291,7 @@
 
 <Figure num="3.4.10" title="Four lenses on one space" hint="Choose a space">
 	<CoefficientLenses />
-	{#snippet caption()}Integer homology and the Betti numbers over \(\Q\), \(\Z/2\) and \(\Z/3\). Rose numbers differ from the \(\Q\) column, and the small grey sums split them into the free part plus torsion seen in this degree plus torsion from one degree below. The triple-wrapped disk (a disk whose rim wraps three times around a triangle) has \(H_1 \cong \Z/3\): invisible mod 2, seen twice mod 3.{/snippet}
+	{#snippet caption()}Integer homology and the Betti numbers over \(\Q\), \(\Z/2\) and \(\Z/3\). Each coin is one summand. A free summand (gold) is seen by every lens. A torsion summand (rose) vanishes over \(\Q\); modulo a prime that divides its order it is seen in its own degree and once more, along the arrow, one degree up. Rose numbers differ from the \(\Q\) column. The triple-wrapped disk (a disk whose rim wraps three times around a triangle) has \(H_1 \cong \Z/3\): invisible mod 2, seen twice mod 3.{/snippet}
 </Figure>
 
 <Remark title="The Universal Coefficient Theorem, in one sentence">
@@ -331,7 +310,7 @@
 </Figure>
 
 <Question>
-	<p>Some experiments to try. (1) In “Build your own”, start from three faces of a tetrahedron, then add the fourth face \(123\): watch \(H_2\) appear. (2) Load the Möbius band, then add the five triangles of a cone on its boundary: the result is \(\RP^2\), and \(H_1\) changes from \(\Z\) to \(\Z/2\) (Exercise 3 explains why). (3) Use “Edit a copy” on the Klein bottle and delete the triangle \(014\). Did the torsion survive? (4) Can you build a complex with \(H_1 \cong \Z/3\)? (Look at the triple wrap first.)</p>
+	<p>Some experiments to try. (1) In “Build your own”, start from three faces of a tetrahedron, then add the fourth face \(123\): watch \(H_2\) appear. (2) Load the Möbius band, then add the five triangles of a cone on its boundary: the result is \(\RP^2\), and \(H_1\) changes from \(\Z\) to \(\Z/2\) (Exercise 3 explains why). (3) Use “Edit a copy” on the Klein bottle and delete the triangle <code>014</code>. Did the torsion survive? (4) Can you build a complex with \(H_1 \cong \Z/3\)? (Look at the triple wrap first.)</p>
 </Question>
 
 <h2 id="generators-and-scale">Generators, and computing at scale</h2>
@@ -340,7 +319,7 @@
 
 <p>Knowing that \(H_1 \cong \Z \oplus \Z/2\) is one thing; pointing at loops that generate it is another. The Smith normal form gives generators for free. In the proof above, the basis vectors \(f_i\) with \(d_i > 1\) are cycles generating the torsion, and the extra cycles \(g_j\) generate the free part; keeping track of the row operations expresses them in terms of the original edges. Over \(\Z/2\) there is an even simpler procedure, the one the calculator uses: reduce the columns of \(\partial_k\) from left to right, recording which original columns were added together. Every column that reduces to zero gives a cycle, and comparing with the columns of \(\partial_{k+1}\) tells which of these cycles are independent modulo boundaries. Exactly this column reduction, run on a complex that grows over time, is the standard algorithm of persistent homology in <Ref to="homology/persistence" />.</p>
 
-<p>Generators are not unique: any cycle homologous to a generator works just as well, and adding boundaries can make it wiggle all over the space. Choosing a “nice” representative, such as a shortest loop in a given class, is a genuinely harder optimization problem than computing the group, and an active area of computational topology.</p>
+<p>Generators are not unique: any cycle homologous to a generator works just as well, and adding boundaries can make it wiggle all over the space. Choosing a “nice” representative, such as a shortest loop in a given class, is a genuinely harder problem than computing the group: already for mod-2 loops on a surface, finding the shortest one in a given class is NP-hard. It is an active area of computational topology.</p>
 
 <h3>Millions of simplices</h3>
 
@@ -351,16 +330,17 @@
 <p>Several facts make large computations possible.</p>
 
 <ul>
-	<li><strong>Sparsity.</strong> A \(k\)-simplex has only \(k+1\) faces, so each column of \(\partial_k\) has at most \(k+1\) non-zero entries, however large the complex. Algorithms that touch only the non-zero entries are far faster than the textbook bound for elimination, which grows like the cube of the matrix size.</li>
+	<li><strong>Sparsity.</strong> A \(k\)-simplex has only \(k+1\) faces, so each column of \(\partial_k\) has exactly \(k+1\) non-zero entries, however large the complex. Algorithms that touch only the non-zero entries are far faster than the textbook bound for elimination, which grows like the cube of the matrix size.</li>
 	<li><strong>Shrinking first.</strong> Many simplices can be removed without changing homology at all, for instance a triangle together with an edge that belongs to no other triangle (an “elementary collapse”). Removing such pairs before doing any linear algebra, a strategy refined by discrete Morse theory, often shrinks the problem enormously.</li>
-	<li><strong>Working mod a prime.</strong> Integer Smith normal forms can produce enormous intermediate numbers. Computing ranks modulo a few primes avoids this and still detects torsion: a prime \(p\) that divides an invariant factor makes the rank mod \(p\) drop.</li>
+	<li><strong>Working mod a prime.</strong> Integer Smith normal forms can produce enormous intermediate numbers. Computing ranks modulo a few primes avoids this and still catches much of the torsion: a prime \(p\) that divides an invariant factor makes the rank mod \(p\) drop below the rank over \(\Q\). (Torsion at a prime you did not try stays unseen.)</li>
 	<li><strong>Good software.</strong> Libraries such as GUDHI and Ripser routinely compute homology and persistent homology of complexes with millions of simplices.</li>
 </ul>
 
 <p>
 	How fast can the linear algebra itself be? Row reduction, like the school method of multiplying matrices, takes about \(n^3\) steps
 	for an \(n\times n\) matrix. Both can be done faster: the rank of a matrix, and with it every Betti number, can be computed in about
-	\(n^\omega\) steps, where \(\omega\) is the exponent of matrix multiplication. Nobody knows what \(\omega\) is.
+	\(n^\omega\) steps, where \(\omega\) is the exponent of matrix multiplication. In October 2026 it was proved that \(\omega \le 9/4\). In November came the claim that
+	\(\omega\) is exactly \(9/4\), but nobody outside the team that announced it has confirmed this yet.
 </p>
 
 <Conjecture k="matrix-multiplication">
@@ -392,14 +372,14 @@
 <Exercise level={2} title="The rim of a Möbius band">
 	<p>The five-vertex Möbius band has triangles \([i, i+1, i+2]\) (labels mod 5). Its core circle is \(m = 0\to1\to2\to3\to4\to0\) and its boundary circle is \(\beta = 0\to2\to4\to1\to3\to0\). (a) Show that \(\beta = 2m - \partial\big(\sum_{i} [i, i+1, i+2]\big)\), where each triangle is oriented \(i \to i+1 \to i+2\). (b) Conclude that the boundary circle is homologous to twice the core. (c) The projective plane is a Möbius band with a disk glued to its boundary circle (<Ref to="topology/gluing" />). Explain why this produces an element of order two.</p>
 	{#snippet solution()}
-		<p>(a) The boundary of the oriented triangle \(i \to i+1 \to i+2\) is \((i\to i+1) + (i+1 \to i+2) + (i+2 \to i)\): two edges of the core and one edge of the rim, run backwards. Adding over \(i = 0, \dots, 4\), each core edge \(i \to i+1\) occurs twice (in the triangles starting at \(i\) and at \(i-1\)), and each rim edge \(i \to i+2\) occurs once with a minus sign. So \(\partial(\sum_i t_i) = 2m - \beta\). (b) Rearranging, \(\beta - 2m = -\partial(\sum_i t_i)\) is a boundary, so \([\beta] = 2[m]\). (c) \(H_1\) of the band is \(\Z\), generated by \([m]\). Gluing in a disk along \(\beta\) makes \(\beta\) a boundary, so \(2[m] = [\beta] = 0\), while \([m]\) itself does not become zero (nothing new bounds \(m\)). The result is \(H_1(\RP^2) \cong \Z/2\), generated by the core of the band. (You can watch this happen in the calculator.)</p>
+		<p>(a) The boundary of the oriented triangle \(i \to i+1 \to i+2\) is \((i\to i+1) + (i+1 \to i+2) + (i+2 \to i)\): two edges of the core and one edge of the rim, run backwards. Adding over \(i = 0, \dots, 4\), each core edge \(i \to i+1\) occurs twice (in the triangles starting at \(i\) and at \(i-1\)), and each rim edge \(i \to i+2\) occurs once with a minus sign. So \(\partial(\sum_i t_i) = 2m - \beta\). (b) Rearranging, \(\beta - 2m = -\partial(\sum_i t_i)\) is a boundary, so \([\beta] = 2[m]\). (c) \(H_1\) of the band is \(\Z\), generated by \([m]\). Gluing in a disk along \(\beta\) makes \(\beta\) a boundary. It brings no new loops, since every loop in the disk bounds inside it, and no other new relation. So \(H_1\) is now \(\Z\) divided by the single relation \(2[m] = [\beta] = 0\): \(H_1(\RP^2) \cong \Z[m]/\langle 2[m]\rangle \cong \Z/2\), and the core \(m\) of the band does not bound, but twice it does. (That nothing else happens is proved in general by the exact sequences of <Ref to="homology/exact-sequences" />; you can watch it happen in the calculator.)</p>
 	{/snippet}
 </Exercise>
 
 <Exercise level={2} title="The other Klein bottle loop">
-	<p>On the Klein bottle grid, let \(\psi(x)\) be the signed number of times a 1-chain \(x\) crosses the top seam going upward (edges from the top row of small squares into the glued top count \(+1\) when run upward, \(-1\) when run downward). Show that \(\psi\) vanishes on every boundary, and deduce that no non-zero multiple of \(b = [0,3] + [3,6] - [0,6]\) is a boundary. Why does the same trick fail for the horizontal loop \(a\)?</p>
+	<p>On the Klein bottle grid, let \(\psi(x)\) be the signed number of times a 1-chain \(x\) crosses the top row of small squares going upward: an edge that joins one of the vertices \(6, 7, 8\) to one of the vertices \(0, 1, 2\) counts \(+1\) when run upward, \(-1\) when run downward, and every other edge counts \(0\). Show that \(\psi\) vanishes on every boundary, and deduce that no non-zero multiple of \(b = [0,3] + [3,6] - [0,6]\) is a boundary. Why does the same trick fail for the horizontal loop \(a\)?</p>
 	{#snippet solution()}
-		<p>The boundary of a triangle in the top row of squares crosses the seam once upward and once downward (or not at all), so \(\psi(\partial t) = 0\), and by linearity \(\psi(\partial x) = 0\) for every 2-chain \(x\). The flip in the gluing reverses left and right but not up and down, so “upward” makes sense on both sides of the seam. The loop \(b\) crosses the top seam once upward, so \(\psi(nb) = n\), which is non-zero for \(n \ne 0\); hence \(nb\) is never a boundary. For \(a\) one would count crossings of the left/right seam, from left to right. But a path that crosses the flipped top seam comes back with left and right exchanged, so “rightward” is not consistent: that count is not well defined over \(\Z\) (only mod 2). Its failure is exactly why \(2a\) can bound.</p>
+		<p>The boundary of a triangle in the top row of squares crosses that row once upward and once downward; the boundary of any other triangle does not cross it at all. So \(\psi(\partial t) = 0\), and by linearity \(\psi(\partial x) = 0\) for every 2-chain \(x\). The loop \(b\) crosses the row once upward, so \(\psi(nb) = n\), which is non-zero for \(n \ne 0\); hence \(nb\) is never a boundary. For \(a\) one would count crossings of the middle column of small squares, from left to right. But the edge \([1,2]\) of the seam lies both at the bottom of that column, where \(1 \to 2\) runs rightward, and at its top, where \(1 \to 2\) runs leftward. Should it count \(+1\) or \(-1\)? In fact no count whatever can work: if \(\psi\) is linear and vanishes on boundaries, then \(2\psi(a) = \psi(2a) = 0\), because \(2a\) is a boundary, and so \(\psi(a) = 0\). Only mod 2, where signs do not matter, does counting crossings detect \(a\).</p>
 	{/snippet}
 </Exercise>
 
@@ -432,7 +412,7 @@
 		<li>The same matrix can have different ranks over different fields: \(\partial_2\) of \(\RP^2\) has rank \(9\) over \(\Z/2\) and \(10\) over \(\Q\), because a pivot equals \(2\).</li>
 		<li>Over \(\Z\) the Smith normal form \(\operatorname{diag}(d_1, \dots, d_r)\) of \(\partial_{k+1}\) gives \(H_k \cong \Z^{n_k - r_k - r_{k+1}} \oplus \bigoplus_{d_i > 1} \Z/d_i\). Invariant factors bigger than \(1\) are torsion.</li>
 		<li>Klein bottle: \(\Z, \Z \oplus \Z/2, 0\), with \(2a = \partial(\sum \pm t)\). Projective plane: \(\Z, \Z/2, 0\), with \(2c = \partial(\sum \pm t)\). Torus: \(\Z, \Z^2, \Z\). The cliffhanger is resolved.</li>
-		<li>A closed connected surface has \(H_2 \cong \Z\) if orientable and \(0\) if not. The clash cycle of any orientation choice represents a class of order two that vanishes exactly when the surface is orientable.</li>
+		<li>A closed connected surface has \(H_2 \cong \Z\) if orientable and \(0\) if not. The clash cycle of any choice of orientations has a class \([c]\) with \(2[c] = 0\), and \([c] = 0\) exactly when the surface is orientable.</li>
 		<li>\(\Q\) forgets torsion; \(\Z/p\) sees each torsion summand of order divisible by \(p\) twice, in two adjacent degrees. Integer homology determines all the others.</li>
 		<li>Real computations rely on sparsity, collapses and modular arithmetic: in Ghrist’s words, one needs good algorithms.</li>
 	</ul>
@@ -446,7 +426,7 @@
 			title: 'Computing Homology',
 			author: 'Jeremy Kun',
 			url: 'https://jeremykun.com/2013/04/10/computing-homology/',
-			note: 'A friendly, code-first walk through column reduction of boundary matrices, following his "Homology Theory — A Primer".',
+			note: 'A friendly, code-first walk through column reduction of boundary matrices, following his “Homology Theory — A Primer”.',
 			kind: 'web',
 			free: true
 		},
@@ -505,23 +485,3 @@
 		}
 	]}
 />
-
-<style>
-	.pair2 {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 0.5rem 1rem;
-		padding: 1rem 1.1rem 0.6rem;
-	}
-	@media (max-width: 520px) {
-		.pair2 {
-			grid-template-columns: 1fr;
-		}
-	}
-	.pc {
-		text-align: center;
-		font-size: 0.86rem;
-		color: var(--ink-dim);
-		margin: 0.2rem 0 0 !important;
-	}
-</style>
