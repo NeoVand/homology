@@ -1488,7 +1488,7 @@
 		</p>
 		<p>
 			(b) \((3,6) = 3\,(1,2) = A(3,0)\), so \(\mathbf x_p = (3, 0)\) is a particular solution and all solutions are
-			\((3,0) + t\,(2,-1) = (3 + 2t,\ -t)\) for real \(t\). Check: \(A(3+2t, -t) = (3 + 2t - 2t,\ 6 + 4t - 4t) = (3,6)\).
+			\((3,0) + t\,(2,-1) = (3 + 2t,\ -t)\) for real \(t\). Check: \[ A(3+2t, -t) = (3 + 2t - 2t,\ 6 + 4t - 4t) = (3,6). \]
 		</p>
 		<p>
 			(c) The measurement \(y(u,v) = 2u - v\) gives \(y(1,2) = 0\) and \(y(2,4) = 0\), so it gives 0 on every \(A\mathbf x\). But

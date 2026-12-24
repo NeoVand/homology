@@ -352,7 +352,7 @@
 			<Button variant="subtle" onclick={() => animateTo(p.c1, p.c2)}>{p.label}</Button>
 		{/each}
 	</div>
-	<Timeline bind:value={t} bind:playing duration={1.4} from={tr('before', 'پیش')} to={tr('after', 'پس')} label={tr('Applying the map to the plane', 'اثر دادن نگاشت بر صفحه')} />
+	<Timeline bind:value={t} bind:playing duration={1.4} from={tr('before', 'قبل')} to={tr('after', 'بعد')} label={tr('Applying the map to the plane', 'اثر دادن نگاشت بر صفحه')} />
 </Controls>
 
 <style>
