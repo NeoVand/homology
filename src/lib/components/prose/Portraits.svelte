@@ -39,7 +39,8 @@
 				/>
 			</div>
 			<a class="who" href={biographyLink(p)} target="_blank" rel="noopener" title={t(`Biography of ${p.name}`, `زندگی‌نامهٔ ${p.name}`)}>
-				<span class="nm">{p.name}</span>
+				<!-- a name never breaks at a hyphen -->
+				<span class="nm">{#each p.name.split(' ') as word, i (i)}{i ? ' ' : ''}<span class="word">{word}</span>{/each}</span>
 				<span class="dt ui">{p.dates}</span>
 			</a>
 		</div>
@@ -101,6 +102,9 @@
 	}
 	.many .nm {
 		font-size: 1.45rem;
+	}
+	.word {
+		white-space: nowrap;
 	}
 	.who:hover .nm,
 	.who:focus-visible .nm {
