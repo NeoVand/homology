@@ -246,7 +246,7 @@
 		maxHeight={460}
 		label={t(
 			'A vector field in the plane, coloured by direction, with its zeros marked by their indices and a test loop whose winding number is shown.',
-			'میدانی برداری در صفحه که هر جهتِ آن رنگی دارد. شاخصِ هر صفر روی آن نوشته شده و عددِ چرخشِ یک طوقهٔ آزمایشی حساب می‌شود.'
+			'میدانی برداری در صفحه که هر جهتِ آن رنگی دارد. شاخصِ هر صفر روی آن نوشته شده و عدد پیچشِ یک طوقهٔ آزمایشی حساب می‌شود.'
 		)}
 		onpointermove={move}
 		onpointerup={end}

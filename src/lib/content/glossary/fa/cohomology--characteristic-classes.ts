@@ -60,7 +60,7 @@ export const entries: Record<string, GlossaryText> = {
 	},
 	'curvature-of-a-curve': {
 		term: 'انحنای خم',
-		def: 'آهنگِ \\(\\kappa = d\\theta/ds\\) که راستای خم در واحد طول با آن می‌چرخد؛ برای دایره‌ای به شعاع \\(r\\) برابر است با \\(1/r\\).'
+		def: 'آهنگِ \\(\\kappa = d\\theta/ds\\) که جهتِ خم در واحد طول با آن می‌چرخد؛ برای دایره‌ای به شعاع \\(r\\) برابر است با \\(1/r\\).'
 	},
 	'turning-number': {
 		term: 'عدد چرخش',

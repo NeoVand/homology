@@ -411,8 +411,9 @@
 	along the interior cuts cancel because each cut is walked twice, in opposite directions. It also reveals something
 	stranger. Think of the plane as a sphere with one point missing — stereographic projection from <Ref
 		to="topology/manifolds"
-	/> — and fill that point back in. The field acquires one more zero, at infinity, and its index is \(2 - w\) where \(w\) is
-	the sum of the finite indices. (When \(w = 2\) this is \(0\): the field need not vanish at infinity at all.) However you arrange the zeros, the total on the sphere is \(2\).
+	/> — and fill that point back in. (Near it the arrows may first have to be shortened, so that the field stays continuous there;
+	an index looks only at directions, so nothing is lost.) The field acquires one more zero, at infinity, and its index is
+	\(2 - w\), where \(w\) is the sum of the indices of the zeros in the plane. (When \(w = 2\) this is \(0\): the field need not vanish at infinity at all.) However you arrange the zeros, the total on the sphere is \(2\).
 </p>
 
 <h2 id="poincare-hopf">Poincaré–Hopf: the zeros know the shape</h2>
@@ -497,7 +498,7 @@
 <p>
 	Poincaré–Hopf says that the number “sum of indices of a section” does not depend on the section. Nothing in that idea
 	needs the planes to be tangent planes: any family of planes over a surface has sections, their zeros have indices, and
-	the same count can be made. The total is the first example of a characteristic class, and it turns the question “is
+	the same count can be made. The total is our main example of a characteristic class, and it turns the question “is
 	there a nowhere-zero section?” into arithmetic. Here it is for oriented bundles of rank \(2\) over a closed, connected, oriented
 	surface \(M\) (the tangent bundle of an orientable surface is one).
 </p>
@@ -1257,7 +1258,7 @@
 	{#snippet solution()}
 		<p>
 			Dirac’s condition says \(q_k = n_k\cdot\frac{\hbar}{2g}\) with \(n_k\in\Z\). So every charge is an integer multiple of
-			\(q_0 = \hbar/(2g)\), and the ratio \(q_1/q_2 = n_1/n_2\) of any two charges is a rational number. (The charges
+			\(q_0 = \hbar/(2g)\), and the ratio \(q_1/q_2 = n_1/n_2\) of any two nonzero charges is a rational number. (The charges
 			that actually occur may all be multiples of a larger unit, but that unit is then itself a multiple of \(q_0\).) The
 			condition comes from the requirement that each particle’s wavefunction be single-valued
 			around a sphere enclosing the monopole, and such spheres exist wherever the particle is; so the existence of a

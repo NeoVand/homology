@@ -190,7 +190,7 @@
 				{:else if k === -1}
 					{t('So it is for every simple closed curve traversed clockwise.', 'برای هر خمِ بستهٔ ساده که ساعتگرد پیموده شود همین است.')}
 				{:else if k === 0}
-					{t('The left turns and the right turns cancel exactly, as for a figure eight.', 'پیچ‌های چپ و راست درست یکدیگر را خنثی می‌کنند، مانندِ شکلِ هشت.')}
+					{t('The left turns and the right turns cancel exactly, as for a figure eight.', 'پیچ‌های چپ و راست درست یکدیگر را خنثی می‌کنند، مانندِ هشتِ لاتین.')}
 				{:else}
 					{t('Each extra loop adds a whole extra turn — never a fraction of one.', 'هر حلقهٔ اضافه یک دورِ کاملِ دیگر می‌افزاید، نه کسری از دور.')}
 				{/if}
@@ -203,7 +203,7 @@
 			bind:value={preset}
 			options={[
 				{ value: 'bean', label: t('Bean', 'لوبیا') },
-				{ value: 'eight', label: t('Figure eight', 'شکل هشت') },
+				{ value: 'eight', label: t('Figure eight', 'هشتِ لاتین') },
 				{ value: 'loop', label: t('With a loop', 'با یک حلقه') }
 			]}
 			label={t('Curve', 'خم')}

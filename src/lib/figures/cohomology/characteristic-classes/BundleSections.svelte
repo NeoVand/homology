@@ -195,7 +195,7 @@
 		<span class="bad"
 			>{t(
 				`The section passes through zero ${zeros.length === 1 ? 'once' : `${zeros.length} times`}. On the Möbius band the number of crossings is always odd, so it is never none.`,
-				`مقطع ${zeros.length === 1 ? 'یک' : num(zeros.length)} بار از صفر می‌گذرد. روی نوار موبیوس شمارِ این گذرها همیشه فرد است، پس هیچ‌وقت صفر نمی‌شود.`
+				`مقطع ${zeros.length === 1 ? 'یک' : num(zeros.length)} بار از صفر می‌گذرد. روی نوار موبیوس شمارِ این گذرها همیشه فرد است، پس دست‌کم یکی هست.`
 			)}</span
 		>
 	{:else}
