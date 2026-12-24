@@ -9,40 +9,58 @@
 	import FlatComplex from '../homology-groups/FlatComplex.svelte';
 	import { renderMathInText } from '$lib/katex/render';
 	import { boundaryZ2 } from '$lib/math/homology';
+	import { isFa, isolateMath, num, t } from '$lib/i18n';
+	import VertexDiscs from './VertexDiscs.svelte';
 	import { rp2Witness } from './rp2';
 
 	const W = rp2Witness();
 	const { ex, K, eps, c, rimEdges } = W;
+	const noDots = new Set(K.simplices[0].map((_, i) => i));
 	let step = $state(0);
 	let S = $state<Set<number>>(new Set());
 
-	const steps = [
+	const steps = $derived([
 		{
-			label: 'The hexagon',
-			title: 'The projective plane as a hexagon',
-			body: 'The ten triangles of the six-vertex \\(\\RP^2\\), spread out flat. Opposite points of the rim are glued, so the rim labels read \\(4, 5, 6\\) and then \\(4, 5, 6\\) again. The gold arrows follow the loop \\(c = [4,5] + [5,6] - [4,6]\\), that is, \\(4 \\to 5 \\to 6 \\to 4\\).'
+			label: t('Hexagon', 'شش‌ضلعی'),
+			title: t('The projective plane as a hexagon', 'صفحهٔ تصویری به شکل شش‌ضلعی'),
+			body: t(
+				'The ten triangles of the six-vertex \\(\\RP^2\\), spread out flat. Opposite points of the rim are glued, so the rim labels read \\(4, 5, 6\\) and then \\(4, 5, 6\\) again. The gold arrows follow the loop \\(c = [4,5] + [5,6] - [4,6]\\), that is, \\(4 \\to 5 \\to 6 \\to 4\\).',
+				'ده مثلثِ \\(\\RP^2\\)ِ شش‌رأسی که روی صفحه پهن شده‌اند. نقطه‌های روبه‌روی لبه به هم چسبیده‌اند، پس برچسب‌های لبه \\(4, 5, 6\\) و بعد دوباره \\(4, 5, 6\\) خوانده می‌شوند. پیکان‌های طلایی طوقهٔ \\(c = [4,5] + [5,6] - [4,6]\\) را دنبال می‌کنند، یعنی \\(4 \\to 5 \\to 6 \\to 4\\).'
+			)
 		},
 		{
-			label: 'Orient',
-			title: 'Orient every triangle counterclockwise',
-			body: 'Inside a flat hexagon there is no obstruction: give every triangle the counterclockwise orientation (violet arrows) and add them all up, \\(T = \\sum \\pm t\\).'
+			label: t('Orient', 'جهت دادن'),
+			title: t('Orient every triangle counterclockwise', 'به همهٔ مثلث‌ها جهت پادساعتگرد بدهید'),
+			body: t(
+				'Inside a flat hexagon there is no obstruction: give every triangle the counterclockwise orientation (violet arrows) and add them all up, \\(T = \\sum \\pm t\\).',
+				'درون شش‌ضلعیِ تخت هیچ مانعی در کار نیست: به هر مثلث جهت پادساعتگرد بدهید (پیکان‌های بنفش) و همه را با هم جمع کنید، \\(T = \\sum \\pm t\\).'
+			)
 		},
 		{
-			label: 'Cancel',
-			title: 'Interior edges cancel',
-			body: 'Each interior edge is shared by two triangles that run along it in opposite directions, so it cancels from \\(\\partial T\\). Only the rim of the hexagon is left.'
+			label: t('Cancel', 'حذف'),
+			title: t('Interior edges cancel', 'یال‌های درونی حذف می‌شوند'),
+			body: t(
+				'Each interior edge is shared by two triangles that run along it in opposite directions, so it cancels from \\(\\partial T\\). Only the rim of the hexagon is left.',
+				'هر یال درونی میان دو مثلث مشترک است که آن را در دو جهت مخالف می‌پیمایند، پس از \\(\\partial T\\) حذف می‌شود. فقط لبهٔ شش‌ضلعی می‌ماند.'
+			)
 		},
 		{
-			label: '2c',
-			title: 'The rim is c, twice',
-			body: 'Going once around the rim we read \\(4 \\to 5 \\to 6 \\to 4\\) and then, after the gluing, \\(4 \\to 5 \\to 6 \\to 4\\) again. Both halves are the same loop \\(c\\), run in the same direction. So \\(\\partial T = 2c\\): twice \\(c\\) is a boundary.'
+			label: isolateMath('2c'),
+			title: t('The rim is c, twice', isolateMath('لبه همان c است، دو بار')),
+			body: t(
+				'Going once around the rim we read \\(4 \\to 5 \\to 6 \\to 4\\) and then, after the gluing, \\(4 \\to 5 \\to 6 \\to 4\\) again. Both halves are the same loop \\(c\\), run in the same direction. So \\(\\partial T = 2c\\): twice \\(c\\) is a boundary.',
+				'اگر یک بار دور لبه بگردیم می‌خوانیم \\(4 \\to 5 \\to 6 \\to 4\\) و بعد، به خاطر چسباندن، دوباره \\(4 \\to 5 \\to 6 \\to 4\\). هر دو نیمه همان طوقهٔ \\(c\\) هستند و در یک جهت پیموده می‌شوند. پس \\(\\partial T = 2c\\): دو برابرِ \\(c\\) مرز است.'
+			)
 		},
 		{
-			label: 'c alone?',
-			title: 'But c on its own bounds nothing',
-			body: 'Click triangles to choose a set \\(S\\) and watch its mod-2 boundary (teal). Can you make it equal \\(c\\) (dashed gold)? You cannot: a computer checks all \\(2^{10} = 1024\\) sets of triangles and none works. An integer chain with boundary \\(c\\) would give such a set by reducing mod 2, so \\(c\\) is not a boundary over \\(\\Z\\) either. Hence \\([c] \\ne 0\\) but \\(2[c] = 0\\).'
+			label: t('c alone?', isolateMath('c به‌تنهایی؟')),
+			title: t('But c on its own bounds nothing', isolateMath('ولی c به‌تنهایی مرز هیچ چیزی نیست')),
+			body: t(
+				'Click triangles to choose a set \\(S\\) and watch its mod-2 boundary (teal). Can you make it equal \\(c\\) (dashed gold)? You cannot: a computer checks all \\(2^{10} = 1024\\) sets of triangles and none works. An integer chain with boundary \\(c\\) would give such a set by reducing mod 2, so \\(c\\) is not a boundary over \\(\\Z\\) either. Hence \\([c] \\ne 0\\) but \\(2[c] = 0\\).',
+				'روی مثلث‌ها بزنید تا مجموعهٔ \\(S\\) را بسازید و مرزِ آن را به پیمانهٔ ۲ (فیروزه‌ای) ببینید. می‌توانید کاری کنید که مرزش برابر \\(c\\) (خط‌چین طلایی) شود؟ نمی‌توانید: رایانه هر \\(2^{10} = 1024\\) مجموعهٔ مثلث‌ها را امتحان می‌کند و هیچ‌کدام جواب نمی‌دهد. زنجیری صحیح با مرزِ \\(c\\)، پس از کاهش به پیمانهٔ ۲، چنین مجموعه‌ای به دست می‌داد، پس \\(c\\) روی \\(\\Z\\) هم مرز نیست. بنابراین \\([c] \\ne 0\\) ولی \\(2[c] = 0\\).'
+			)
 		}
-	];
+	]);
 
 	const dS = $derived(new Set(boundaryZ2(K, 2, [...S])));
 	const matches = $derived(dS.size === rimEdges.size && [...rimEdges].every((e) => dS.has(e)));
@@ -61,11 +79,11 @@
 		}
 		return null;
 	}
-	function pick(_k: string, t: number) {
+	function pick(_k: string, i: number) {
 		if (step !== 4) return;
 		const next = new Set(S);
-		if (next.has(t)) next.delete(t);
-		else next.add(t);
+		if (next.has(i)) next.delete(i);
+		else next.add(i);
 		S = next;
 	}
 </script>
@@ -76,37 +94,51 @@
 	</div>
 	<div class="grid">
 		<div class="pic">
-			<Svg viewBox={ex.L.viewBox} maxHeight={380} label="The projective plane drawn as a hexagon with opposite rim points glued">
+			<Svg viewBox={ex.L.viewBox} maxHeight={380} label={t('The projective plane drawn as a hexagon with opposite rim points glued', 'صفحهٔ تصویری به شکل شش‌ضلعی‌ای که نقطه‌های روبه‌روی لبه‌اش به هم چسبیده‌اند')}>
 				<FlatComplex
 					L={ex.L}
 					{edgeCoef}
 					{edgeColor}
 					edgeDash={(e) => (step === 2 && !rimEdges.has(e)) || (step === 4 && rimEdges.has(e) && !dS.has(e))}
-					triOrient={step >= 1 && step <= 3 ? (t) => eps[t] : undefined}
-					triFill={(t) => (step >= 1 && step <= 3 ? 'var(--violet)' : step === 4 && S.has(t) ? 'var(--violet)' : null)}
+					triOrient={step >= 1 && step <= 3 ? (i) => eps[i] : undefined}
+					triFill={(i) => (step >= 1 && step <= 3 ? 'var(--violet)' : step === 4 && S.has(i) ? 'var(--violet)' : null)}
 					triOpacity={() => (step === 4 ? 0.42 : 0.2)}
 					interactive={step === 4 ? ['tri'] : []}
 					onpick={pick}
-					labelSize={1.05}
-					ariaName="projective plane"
+					hiddenVerts={noDots}
+					ariaName={t('projective plane', 'صفحهٔ تصویری')}
 				/>
+				<VertexDiscs L={ex.L} r={11.5} />
 			</Svg>
 		</div>
 		<div class="text">
-			<div class="kicker ui">Step {step + 1} of {steps.length}</div>
+			<div class="kicker ui">{t(`Step ${step + 1} of ${steps.length}`, `گام ${num(step + 1)} از ${num(steps.length)}`)}</div>
 			<h4 class="title">{steps[step].title}</h4>
 			<p class="body">{@html renderMathInText(steps[step].body)}</p>
 			{#if step === 3}
-				<div class="eq"><TeX tex={'\\partial\\Big(\\sum_{10\\ \\text{triangles}} \\pm t\\Big) = 2c = 2\\big([4,5] + [5,6] - [4,6]\\big)'} /></div>
+				<div class="eq"><TeX tex={'\\begin{aligned}\\partial T &= 2c \\\\ &= 2\\big([4,5] + [5,6] - [4,6]\\big)\\end{aligned}'} /></div>
 			{:else if step === 4}
 				<div class="try ui">
-					<span>{S.size} triangle{S.size === 1 ? '' : 's'} chosen · boundary has {dS.size} edge{dS.size === 1 ? '' : 's'}</span>
-					{#if matches}<span class="win">That would be a filling of c. (This cannot happen.)</span>{/if}
-					<Button onclick={() => (S = new Set())}>Clear</Button>
-					<Button onclick={() => (S = new Set(K.simplices[2].map((_, i) => i)))}>All ten</Button>
+					<span>
+						{t(
+							`${S.size} ${S.size === 1 ? 'triangle' : 'triangles'} chosen · boundary has ${dS.size} ${dS.size === 1 ? 'edge' : 'edges'}`,
+							`${num(S.size)} مثلث انتخاب شده · مرز ${num(dS.size)} یال دارد`
+						)}
+					</span>
+					{#if matches}<span class="win">{t('That would be a filling of c. (This cannot happen.)', isolateMath('این یعنی c پر شده است. (چنین چیزی ممکن نیست.)'))}</span>{/if}
+					<Button onclick={() => (S = new Set())}>{t('Clear', 'پاک کردن')}</Button>
+					<Button onclick={() => (S = new Set(K.simplices[2].map((_, i) => i)))}>{t('All ten', 'هر ده تا')}</Button>
 				</div>
 				{#if S.size === 10}
-					<p class="note">All ten triangles: mod 2 the boundary is empty, so the whole surface is a mod-2 2-cycle. That is the “extra” \(H_2(\RP^2;\Z/2) \cong \Z/2\).</p>
+					<p class="note">
+						{#if isFa()}
+							هر ده مثلث: مرز به پیمانهٔ ۲ تهی است، پس کلِ رویه به پیمانهٔ ۲ یک ۲-دور است. این همان
+							\(H_2(\RP^2;\Z/2) \cong \Z/2\)ِ «اضافی» است.
+						{:else}
+							All ten triangles: mod 2 the boundary is empty, so the whole surface is a mod-2 2-cycle. That is the “extra”
+							\(H_2(\RP^2;\Z/2) \cong \Z/2\).
+						{/if}
+					</p>
 				{/if}
 			{/if}
 		</div>
@@ -117,11 +149,6 @@
 	.rp {
 		padding: 0.8rem 1.1rem 1rem;
 	}
-	@media (max-width: 640px) {
-		.rp {
-			padding: 0.6rem 0.6rem 0.8rem;
-		}
-	}
 	.top {
 		margin-bottom: 0.4rem;
 	}
@@ -131,9 +158,21 @@
 		gap: 0.6rem 1.4rem;
 		align-items: center;
 	}
-	@media (max-width: 760px) {
+	.text {
+		min-height: 21rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+	@container figure (max-width: 40rem) {
+		.rp {
+			padding: 0.6rem 0.6rem 0.8rem;
+		}
 		.grid {
 			grid-template-columns: minmax(0, 1fr);
+		}
+		.text {
+			justify-content: flex-start;
 		}
 	}
 	.kicker {

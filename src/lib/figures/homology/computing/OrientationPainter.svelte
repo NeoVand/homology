@@ -13,6 +13,8 @@
 	import { chainTeX } from '../homology-groups/chains';
 	import { Z2HomologyBasis } from '$lib/math/homology';
 	import { mulberry32 } from '$lib/math/persistence';
+	import { isFa, num, t as tr } from '$lib/i18n';
+	import VertexDiscs from './VertexDiscs.svelte';
 	import { conflicts, greedyOrient, conflictClass } from './orientation';
 
 	const surfaces = {
@@ -32,6 +34,7 @@
 
 	let which = $state<'torus' | 'klein'>('klein');
 	const ex = $derived(surfaces[which]);
+	const noDots = $derived(new Set(ex.K.simplices[0].map((_, i) => i)));
 	// start from a random-looking orientation so there is something to fix
 	let seed = 11;
 	function scrambled(e = ex) {
@@ -41,6 +44,7 @@
 	let eps = $state<number[]>(scrambled(surfaces.klein));
 
 	const info = $derived(conflicts(ex.K, eps));
+	const n = $derived(info.edges.length);
 	const cls = $derived(conflictClass(bases[which], info.c));
 	const isZero = $derived(!!cls && cls.every((x) => x === 0));
 
@@ -48,20 +52,20 @@
 		which = v;
 		eps = scrambled(surfaces[v]);
 	}
-	function flip(_k: string, t: number) {
+	function flip(_k: string, i: number) {
 		const next = eps.slice();
-		next[t] = -next[t];
+		next[i] = -next[i];
 		eps = next;
 	}
 	const ccwAll = () => (eps = counterclockwise(ex.L));
 	// grow a consistent orientation from every possible starting triangle and keep the best
-	const fix = () => {
+	const align = () => {
 		let best = eps;
 		let bestN = Infinity;
 		for (let s = 0; s < ex.K.count(2); s++) {
 			const cand = greedyOrient(ex.K, eps, s);
-			const n = conflicts(ex.K, cand).edges.length;
-			if (n < bestN) [best, bestN] = [cand, n];
+			const m = conflicts(ex.K, cand).edges.length;
+			if (m < bestN) [best, bestN] = [cand, m];
 		}
 		eps = best;
 	};
@@ -73,52 +77,74 @@
 		<Segmented
 			value={which}
 			options={[
-				{ value: 'torus', label: 'Torus' },
-				{ value: 'klein', label: 'Klein bottle' }
+				{ value: 'torus', label: tr('Torus', 'چنبره') },
+				{ value: 'klein', label: tr('Klein bottle', 'بطری کلاین') }
 			]}
 			onchange={choose}
-			label="Surface"
+			label={tr('Surface', 'رویه')}
 		/>
 		<div class="btns">
-			<Button onclick={fix}>Fix greedily</Button>
-			<Button onclick={ccwAll}>All counterclockwise</Button>
-			<Button onclick={scramble}>Scramble</Button>
+			<Button onclick={align}>{tr('Align neighbours', 'همسو کردن همسایه‌ها')}</Button>
+			<Button onclick={ccwAll}>{tr('All counterclockwise', 'همه پادساعتگرد')}</Button>
+			<Button onclick={scramble}>{tr('Scramble', 'به هم ریختن')}</Button>
 		</div>
 	</div>
 	<div class="grid">
 		<div class="pic">
-			<Svg viewBox={ex.L.viewBox} maxHeight={380} label="The {which === 'torus' ? 'torus' : 'Klein bottle'} grid with an orientation arrow in each triangle; clashing edges glow rose">
+			<Svg
+				viewBox={ex.L.viewBox}
+				maxHeight={390}
+				label={which === 'torus'
+					? tr('The torus grid with an orientation arrow in each triangle; clashing edges glow rose', 'شبکهٔ چنبره با یک پیکان جهت در هر مثلث؛ یال‌های ناسازگار صورتی می‌درخشند')
+					: tr('The Klein bottle grid with an orientation arrow in each triangle; clashing edges glow rose', 'شبکهٔ بطری کلاین با یک پیکان جهت در هر مثلث؛ یال‌های ناسازگار صورتی می‌درخشند')}
+			>
 				<FlatComplex
 					L={ex.L}
-					triOrient={(t) => eps[t]}
+					triOrient={(i) => eps[i]}
 					orientColor="var(--violet)"
 					edgeCoef={(e) => info.c[e]}
 					coefColor="var(--rose)"
 					interactive={['tri']}
 					onpick={flip}
-					labelSize={1.05}
-					ariaName="orientation"
+					hiddenVerts={noDots}
+					ariaName={which === 'torus' ? tr('torus', 'چنبره') : tr('Klein bottle', 'بطری کلاین')}
 				/>
+				<VertexDiscs L={ex.L} />
 			</Svg>
 		</div>
 		<div class="side ui">
-			<div class="count" class:good={info.edges.length === 0}>
-				<span class="n">{info.edges.length}</span>
-				<span class="w">clashing edge{info.edges.length === 1 ? '' : 's'}</span>
+			<div class="count" class:good={n === 0}>
+				<span class="n">{num(n)}</span>
+				<span class="w">{tr(n === 1 ? 'clashing edge' : 'clashing edges', 'یالِ ناسازگار')}</span>
 			</div>
-			{#if info.edges.length === 0}
-				<p class="ok">Coherent! Every edge cancels, so \(\sum \pm t\) is a 2-cycle: \(H_2 \ne 0\).</p>
+			{#if n === 0}
+				<p class="ok">
+					{#if isFa()}
+						سازگار شد! همهٔ یال‌ها حذف می‌شوند، پس \(\sum \pm t\) یک ۲-دور است: \(H_2 \ne 0\).
+					{:else}
+						Coherent! Every edge cancels, so \(\sum \pm t\) is a 2-cycle: \(H_2 \ne 0\).
+					{/if}
+				</p>
 			{:else}
 				<p class="eq"><TeX tex={`\\partial\\big(\\textstyle\\sum \\pm t\\big) = 2c, \\quad c = ${chainTeX(ex.K, 1, info.c, { max: 4 })}`} /></p>
 			{/if}
 			<div class="cls" class:zero={isZero}>
 				{#if isZero}
-					<TeX tex="[c] = 0" /> <span>the clashes can all be removed by flipping triangles</span>
+					<TeX tex="[c] = 0" /> <span>{tr('the clashes can all be removed by flipping triangles', 'با برگرداندنِ مثلث‌ها می‌شود همهٔ ناسازگاری‌ها را از میان برد')}</span>
 				{:else}
-					<TeX tex="[c] = [a] \ne 0,\quad 2[c] = 0" /> <span>no sequence of flips removes every clash</span>
+					<TeX tex="[c] = [a] \ne 0,\quad 2[c] = 0" />
+					<span>{tr('no sequence of flips removes every clash', 'هیچ دنباله‌ای از برگرداندن‌ها همهٔ ناسازگاری‌ها را از میان نمی‌برد')}</span>
 				{/if}
 			</div>
-			<p class="hint">Click a triangle to reverse its arrow. Flipping a triangle <TeX tex="t" /> changes <TeX tex="c" /> by <TeX tex="\pm\partial t" />, a boundary, so the class <TeX tex="[c]" /> never changes.</p>
+			<p class="hint">
+				{#if isFa()}
+					برای وارونه کردن پیکانِ یک مثلث روی آن بزنید. برگرداندنِ مثلثِ \(t\) به \(c\) مقدار \(\pm\partial t\) را می‌افزاید که یک مرز است، پس ردهٔ
+					\([c]\) هرگز عوض نمی‌شود.
+				{:else}
+					Click a triangle to reverse its arrow. Flipping a triangle \(t\) changes \(c\) by \(\pm\partial t\), a boundary, so the class
+					\([c]\) never changes.
+				{/if}
+			</p>
 		</div>
 	</div>
 </div>
@@ -126,11 +152,6 @@
 <style>
 	.op {
 		padding: 0.8rem 1.1rem 1rem;
-	}
-	@media (max-width: 640px) {
-		.op {
-			padding: 0.6rem 0.6rem 0.8rem;
-		}
 	}
 	.top {
 		display: flex;
@@ -150,17 +171,21 @@
 		gap: 0.6rem 1.3rem;
 		align-items: center;
 	}
-	@media (max-width: 760px) {
-		.grid {
-			grid-template-columns: minmax(0, 1fr);
-		}
-	}
 	.side {
 		display: flex;
 		flex-direction: column;
 		gap: 0.6rem;
+		min-height: 17rem;
 		font-size: 0.86rem;
 		color: var(--ink);
+	}
+	@container figure (max-width: 40rem) {
+		.op {
+			padding: 0.6rem 0.6rem 0.8rem;
+		}
+		.grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 	.count {
 		display: flex;
@@ -181,6 +206,10 @@
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
 		color: var(--ink-faint);
+	}
+	:global(html[lang='fa']) .count .w {
+		letter-spacing: 0;
+		font-size: 0.88rem;
 	}
 	.ok {
 		margin: 0;
@@ -213,6 +242,7 @@
 	.hint {
 		margin: 0;
 		font-size: 0.8rem;
+		line-height: 1.6;
 		color: var(--ink-faint);
 	}
 </style>
