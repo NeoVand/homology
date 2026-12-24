@@ -990,8 +990,8 @@
 						{#each p.to as t, i (t)}{#if i > 0}<br />{/if}<Ref to={t} />{/each}
 					</td>
 					<td>
-						{#each p.slides as sl, i (sl)}{#if i > 0}, {/if}<a href="{tubbSlides}{sl}.pdf" target="_blank" rel="noopener noreferrer"
-								>PDF{p.slides.length > 1 ? ` ${i + 1}` : ''}</a
+						{#each p.slides as sl, i (sl)}{i > 0 ? ', ' : ''}<a href="{tubbSlides}{sl}.pdf" target="_blank" rel="noopener noreferrer"
+								>PDF{p.slides.length > 1 ? `\u00a0${i + 1}` : ''}</a
 							>{/each}
 					</td>
 				</tr>
