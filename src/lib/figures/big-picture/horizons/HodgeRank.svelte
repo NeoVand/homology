@@ -76,6 +76,12 @@
 	const note = $derived(10.5 * k);
 </script>
 
+{#snippet words(x: number, y: number, cls: string, lines: [string, string])}
+	<text {x} y={y - 0.25 * note} text-anchor="middle" class="t-ui {cls}" style="font-size:{note}px"
+		><tspan>{lines[0]}</tspan><tspan {x} dy="1.25em">{lines[1]}</tspan></text
+	>
+{/snippet}
+
 <div class="hr">
 	<div class="cols">
 		<div bind:clientWidth={width}>
@@ -87,11 +93,6 @@
 				<!-- the filled triangle A, B, C -->
 				<polygon points="{places[0].x},{places[0].y} {places[1].x},{places[1].y} {places[2].x},{places[2].y}" class="tri" class:lit={view === 'curl'} />
 				<polygon points={[0, 2, 3, 4].map((v) => `${places[v].x},${places[v].y}`).join(' ')} class="hole" class:lit={view === 'harmonic'} />
-				{#snippet words(x: number, y: number, cls: string, lines: [string, string])}
-					<text {x} y={y - 0.25 * note} text-anchor="middle" class="t-ui {cls}" style="font-size:{note}px"
-						><tspan>{lines[0]}</tspan><tspan {x} dy="1.25em">{lines[1]}</tspan></text
-					>
-				{/snippet}
 				{@render words(174, 126, 'tri-t', [t('all three', 'هر سه با هم'), t('have played', 'بازی کرده‌اند')])}
 				{@render words(318, 176, 'hole-t', [t('no triangle', 'اینجا مثلثی'), t('here', 'نیست')])}
 				{#each edges as e (e.join(','))}
