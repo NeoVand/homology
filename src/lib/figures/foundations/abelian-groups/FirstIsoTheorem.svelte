@@ -27,9 +27,9 @@
 	});
 
 	const W = $derived(cw < 560 ? 360 : 600);
-	const yDom = 46;
+	const yDom = 44;
 	const yCod = 300;
-	const yTok = 196;
+	const yTok = 180; // the quotient: piles are centred on this line and collapse onto it
 	const xs = $derived(Array.from({ length: n }, (_, i) => 30 + ((W - 60) * i) / (n - 1)));
 
 	const phi = (x: number) => (k * x) % n;
@@ -42,12 +42,12 @@
 
 	const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 	const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-	const pileGap = $derived(Math.min(22, 120 / Math.max(1, g - 1)));
+	const pileGap = $derived(Math.min(23, 96 / Math.max(1, g - 1)));
 
 	function posOf(x: number, s: number): [number, number] {
 		const y = phi(x);
 		const p0: [number, number] = [xs[x], yDom];
-		const p1: [number, number] = [xs[y], yTok - 18 - slot(x) * pileGap];
+		const p1: [number, number] = [xs[y], yTok + ((g - 1) / 2 - slot(x)) * pileGap];
 		const p2: [number, number] = [xs[y], yTok];
 		if (s <= 1) return p0;
 		if (s <= 2) {
@@ -59,6 +59,7 @@
 	}
 
 	const sv = $derived(sTw.current);
+	const pileHeight = $derived(30 + (g - 1) * pileGap * (1 - ease(Math.min(1, Math.max(0, sv - 2)))));
 	const colored = $derived(Math.min(1, Math.max(0, sv)));
 	const perElementArrows = $derived(Math.max(0, 1 - Math.max(0, sv - 0.8) * 2.5));
 	const perCosetArrows = $derived(Math.max(0, Math.min(1, (sv - 2.3) / 0.7)));
@@ -82,7 +83,8 @@
 
 <div class="fit" bind:clientWidth={cw}>
 	<Svg viewBox="0 0 {W} 352" maxHeight={430} label="The First Isomorphism Theorem: cosets of the kernel collapse to points that match the image one-to-one">
-		<text x="6" y="12" class="rowlbl" opacity={Math.max(0, 1 - Math.max(0, sv - 1))}>domain ℤ/12</text>
+		<text x="6" y="12" class="rowlbl">domain ℤ/12</text>
+		<text x="6" y={yTok - 54} class="rowlbl" opacity={Math.min(1, Math.max(0, (sv - 2.5) * 2))}>quotient</text>
 		<text x="6" y={yCod + 46} class="rowlbl">target ℤ/12</text>
 
 		<!-- per-element arrows (steps 0–1) -->
@@ -104,7 +106,7 @@
 		<!-- one arrow per coset (steps 3–4) -->
 		{#if perCosetArrows > 0.01}
 			{#each img as y (y)}
-				<line x1={xs[y]} y1={yTok + 16} x2={xs[y]} y2={yCod - 13} stroke={residueColor(y, n)} stroke-width="2" opacity={perCosetArrows} marker-end="url(#arrow-ivory)" />
+				<line x1={xs[y]} y1={yTok + 18} x2={xs[y]} y2={yCod - 13} stroke={residueColor(y, n)} stroke-width="2" opacity={perCosetArrows} marker-end="url(#arrow-ivory)" />
 			{/each}
 		{/if}
 
@@ -112,12 +114,11 @@
 		{#if sv > 1.6}
 			{#each cosetList as c (c.y)}
 				{@const isK = c.y === 0}
-				{@const top = sv < 2.5 ? yTok - 18 - (g - 1) * pileGap - 16 : yTok - 22}
 				<rect
 					x={xs[c.y] - 13}
-					y={top}
+					y={yTok - pileHeight / 2}
 					width="26"
-					height={yTok + 16 - top}
+					height={pileHeight}
 					rx="13"
 					fill={residueColor(c.y, n)}
 					fill-opacity="0.1"
@@ -143,6 +144,16 @@
 			<text x={xs[y]} y={yCod + 22} text-anchor="middle" class="num" opacity={inIm ? 1 : 1 - 0.65 * dimNonImage}>{y}</text>
 		{/each}
 
+		<!-- what the domain leaves behind once its elements have moved -->
+		{#if sv > 1.01}
+			{#each Array.from({ length: n }, (_, x) => x) as x (x)}
+				<g opacity={0.38 * Math.min(1, (sv - 1) * 2)}>
+					<circle cx={xs[x]} cy={yDom} r="6" fill="none" stroke={residueColor(phi(x), n)} stroke-width="1.6" />
+					<text x={xs[x]} y={yDom - 12} text-anchor="middle" class="num">{x}</text>
+				</g>
+			{/each}
+		{/if}
+
 		<!-- domain elements -->
 		{#each Array.from({ length: n }, (_, x) => x) as x (x)}
 			{@const [px, py] = posOf(x, sv)}
@@ -163,9 +174,9 @@
 			{#each cosetList as c (c.y)}
 				<SvgTeX
 					x={xs[c.y]}
-					y={yTok - 36}
+					y={yTok - 30}
 					tex={c.y === 0 ? '\\ker\\varphi' : `${c.els[0]} + \\ker\\varphi`}
-					size={W < 500 ? 10 : 12.5}
+					size={W > 500 || img.length < 5 ? 12.5 : 10.5}
 					color={residueColor(c.y, n, 88)}
 					w={90}
 					h={20}
@@ -213,7 +224,7 @@
 		font-size: 11px !important;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
-		fill: var(--ink-ghost) !important;
+		fill: var(--ink-faint) !important;
 	}
 	.num {
 		font-family: var(--font-ui);
@@ -251,6 +262,9 @@
 		}
 		.rowlbl {
 			font-size: 13px !important;
+		}
+		.read {
+			min-height: 7rem;
 		}
 	}
 </style>
