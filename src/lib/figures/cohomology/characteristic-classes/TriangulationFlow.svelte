@@ -1,131 +1,168 @@
 <script lang="ts">
-	// Static figure: the vector field that proves Poincaré–Hopf. On a
-	// triangulated surface, let everything flow away from the vertices (sources,
-	// index +1), across the middles of the edges (saddles, index −1) and into the
-	// middles of the faces (sinks, index +1). The indices add up to V − E + F.
+	// The vector field that proves Poincaré–Hopf, on a patch of a triangulated surface: everything
+	// flows away from the vertices (sources, index +1), past the middles of the edges (saddles,
+	// index −1) and into the middles of the triangles (sinks, index +1). The curves are true
+	// streamlines of the downhill flow in lattice.ts. Every vertex has the same surroundings, so one
+	// star of streamlines is drawn and repeated.
 	import Svg from '$lib/components/svg/Svg.svelte';
+	import { t } from '$lib/i18n';
+	import { centres, midpoints, streamline, type P } from './lattice';
 
-	const C: [number, number] = [320, 200];
-	const Rh = 182;
-	const ring = Array.from({ length: 6 }, (_, k) => {
-		const t = (Math.PI / 3) * k + Math.PI / 6;
-		return [C[0] + Rh * Math.cos(t), C[1] + Rh * Math.sin(t) * 0.92] as [number, number];
+	const A = 152; // edge length in the drawing
+	const W = 640;
+	const H = 404;
+	const at = ([x, y]: P): P => [A * x, -A * y];
+	const f1 = (v: number) => v.toFixed(1);
+	const path = (pts: P[]) => pts.map((p, i) => `${i ? 'L' : 'M'}${f1(p[0])} ${f1(p[1])}`).join('');
+
+	// ── one star ──
+	const lines = Array.from({ length: 24 }, (_, k) => {
+		const s = streamline(((k + 0.5) * Math.PI) / 12);
+		return path(s.filter((_, i) => i % 3 === 0 || i === s.length - 1).map(at));
 	});
-	const verts: [number, number][] = [C, ...ring];
-	const faces: [number, number, number][] = ring.map((_, k) => [0, 1 + k, 1 + ((k + 1) % 6)]);
-	const edgeSet = new Map<string, [number, number]>();
-	for (const [a, b, c] of faces)
-		for (const [p, q] of [
-			[a, b],
-			[b, c],
-			[a, c]
-		]) {
-			const key = p < q ? `${p},${q}` : `${q},${p}`;
-			if (!edgeSet.has(key)) edgeSet.set(key, [Math.min(p, q), Math.max(p, q)]);
+	const piece = (a: P, b: P, da: number, db: number): [P, P] => {
+		const [p, q] = [at(a), at(b)];
+		const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+		const u: P = [(q[0] - p[0]) / l, (q[1] - p[1]) / l];
+		return [
+			[p[0] + u[0] * da, p[1] + u[1] * da],
+			[q[0] - u[0] * db, q[1] - u[1] * db]
+		];
+	};
+	const toMid = midpoints.map((m) => piece([0, 0], m, 15, 15));
+	// each vertex answers for three of its six edges, so that no edge is drawn twice
+	const toCentre = [0, 1, 2].flatMap((k) => [piece(midpoints[k], centres[k], 14, 13), piece(midpoints[k], centres[(k + 5) % 6], 14, 13)]);
+
+	// ── the lattice in the window ──
+	const vertices: P[] = [];
+	for (let j = -2; j <= 2; j++)
+		for (let i = -4; i <= 4; i++) {
+			const x = W / 2 + A * (i + j / 2 - Math.floor(j / 2));
+			const y = H / 2 - (A * j * Math.sqrt(3)) / 2;
+			if (x > -A && x < W + A && y > -A && y < H + A) vertices.push([x, y]);
 		}
-	const edges = [...edgeSet.values()];
-	const mid = (e: [number, number]) => [(verts[e[0]][0] + verts[e[1]][0]) / 2, (verts[e[0]][1] + verts[e[1]][1]) / 2] as [number, number];
-	const cen = (f: [number, number, number]) =>
-		[(verts[f[0]][0] + verts[f[1]][0] + verts[f[2]][0]) / 3, (verts[f[0]][1] + verts[f[1]][1] + verts[f[2]][1]) / 3] as [number, number];
-
-	// arrows: vertex → edge midpoint (along the edge), edge midpoint → face centre
-	function seg(a: [number, number], b: [number, number], shrinkA: number, shrinkB: number) {
-		const dx = b[0] - a[0];
-		const dy = b[1] - a[1];
-		const l = Math.hypot(dx, dy);
-		return {
-			x1: a[0] + (dx / l) * shrinkA,
-			y1: a[1] + (dy / l) * shrinkA,
-			x2: b[0] - (dx / l) * shrinkB,
-			y2: b[1] - (dy / l) * shrinkB
-		};
-	}
-	const toMid = edges.flatMap((e) => [seg(verts[e[0]], mid(e), 17, 17), seg(verts[e[1]], mid(e), 17, 17)]);
-	const toCen = faces.flatMap((f) =>
-		edges
-			.filter((e) => f.includes(e[0]) && f.includes(e[1]))
-			.map((e) => seg(mid(e), cen(f), 16, 14))
-	);
-
-	// On a narrow plate the picture is cropped to the hexagon (so it is scaled down less),
-	// its labels are a little larger, and the legend moves below it as text.
 	let width = $state(640);
 	const narrow = $derived(width > 0 && width < 520);
+	// marks are drawn only where the picture has not faded out
+	const inside = ([x, y]: P) => Math.abs(x - W / 2) < (narrow ? 178 : 268) && Math.abs(y - H / 2) < 168;
+	const plus = (v: P, p: P): P => [v[0] + at(p)[0], v[1] + at(p)[1]];
+	const edgeMarks = $derived(vertices.flatMap((v) => [0, 1, 2].map((k) => plus(v, midpoints[k]))).filter(inside));
+	const faceMarks = $derived(vertices.flatMap((v) => [0, 1].map((k) => plus(v, centres[k]))).filter(inside));
 </script>
 
 <div bind:clientWidth={width}>
+	<Svg
+		viewBox={narrow ? `${W / 2 - 200} 0 400 ${H}` : `0 0 ${W} ${H}`}
+		maxHeight={470}
+		label={t(
+			'A patch of a triangulated surface with a flow drawn on it: sources at the vertices, saddles at the midpoints of the edges, sinks at the centres of the triangles.',
+			'تکه‌ای از رویه‌ای مثلث‌بندی‌شده با جریانی روی آن: چشمه در رأس‌ها، زین در وسط ضلع‌ها و چاه در مرکز مثلث‌ها.'
+		)}
+	>
+		<defs>
+			<radialGradient id="tf-hill"><stop offset="0" stop-color="#f2c877" stop-opacity="0.34" /><stop offset="1" stop-color="#f2c877" stop-opacity="0" /></radialGradient>
+			<radialGradient id="tf-pit"><stop offset="0" stop-color="#8f7bff" stop-opacity="0.42" /><stop offset="1" stop-color="#8f7bff" stop-opacity="0" /></radialGradient>
+			<radialGradient id="tf-fade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate({W / 2} {H / 2}) scale({narrow ? 215 : 330} 214)">
+				<stop offset="0.72" stop-color="#fff" /><stop offset="1" stop-color="#000" />
+			</radialGradient>
+			<mask id="tf-window" maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}><rect width={W} height={H} fill="url(#tf-fade)" /></mask>
+			<g id="tf-star">
+				<circle r={A * 0.42} fill="url(#tf-hill)" />
+				<circle cx={at(centres[0])[0]} cy={at(centres[0])[1]} r={A * 0.3} fill="url(#tf-pit)" />
+				<circle cx={at(centres[1])[0]} cy={at(centres[1])[1]} r={A * 0.3} fill="url(#tf-pit)" />
+				{#each lines as d, k (k)}
+					<path {d} class="stream" />
+					<path {d} class="run" style="animation-delay:{(-(k * 7) % 24) / 8}s" />
+				{/each}
+				{#each toMid as [p, q], k (k)}
+					<line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} class="edge" marker-end="url(#arrow-gold)" />
+				{/each}
+				{#each toCentre as [p, q], k (k)}
+					<line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} class="fall" marker-end="url(#arrow-violet)" />
+				{/each}
+			</g>
+		</defs>
 
-<Svg viewBox={narrow ? '116 4 408 396' : '0 0 640 440'} maxHeight={460} label="A patch of a triangulated surface with a flow drawn on it: sources at the vertices, saddles at the midpoints of the edges, sinks at the centres of the triangles.">
-	{#each faces as f, i (i)}
-		<polygon points={f.map((v) => verts[v].join(',')).join(' ')} fill="rgba(164,147,255,0.08)" stroke="rgba(235,229,213,0.28)" stroke-width="1.3" />
-	{/each}
-	{#each toMid as a, i (i)}
-		<line x1={a.x1} y1={a.y1} x2={a.x2} y2={a.y2} stroke="var(--gold)" stroke-width="2.2" marker-end="url(#arrow-gold)" opacity="0.9" />
-	{/each}
-	{#each toCen as a, i (i)}
-		<line x1={a.x1} y1={a.y1} x2={a.x2} y2={a.y2} stroke="var(--teal)" stroke-width="2.2" marker-end="url(#arrow-teal)" opacity="0.9" />
-	{/each}
-	{#each verts as v, i (i)}
-		<circle cx={v[0]} cy={v[1]} r="13.5" fill="rgba(6,10,20,0.9)" stroke="var(--gold-bright)" stroke-width="2.2" filter="url(#glow)" />
-		<text x={v[0]} y={v[1] + 4.6} text-anchor="middle" class="lab gold" class:big={narrow}>+1</text>
-	{/each}
-	{#each edges as e, i (i)}
-		{@const m = mid(e)}
-		<rect x={m[0] - 11.5} y={m[1] - 11.5} width="23" height="23" rx="4.5" fill="rgba(6,10,20,0.9)" stroke="var(--teal)" stroke-width="2" transform="rotate(45 {m[0]} {m[1]})" />
-		<text x={m[0]} y={m[1] + 4.4} text-anchor="middle" class="lab teal" class:big={narrow}>−1</text>
-	{/each}
-	{#each faces as f, i (i)}
-		{@const c = cen(f)}
-		<circle cx={c[0]} cy={c[1]} r="12" fill="rgba(164,147,255,0.3)" stroke="var(--violet)" stroke-width="2" />
-		<text x={c[0]} y={c[1] + 4.4} text-anchor="middle" class="lab violet" class:big={narrow}>+1</text>
-	{/each}
-	<g class="legend" style:display={narrow ? 'none' : null}>
-		<circle cx="60" cy="418" r="8" fill="none" stroke="var(--gold-bright)" stroke-width="2" />
-		<text x="76" y="423" class="t-ui">VERTEX: SOURCE, +1</text>
-		<rect x="245" y="410" width="15" height="15" rx="3" fill="none" stroke="var(--teal)" stroke-width="2" transform="rotate(45 252.5 417.5)" />
-		<text x="269" y="423" class="t-ui">EDGE: SADDLE, −1</text>
-		<circle cx="440" cy="418" r="8" fill="none" stroke="var(--violet)" stroke-width="2" />
-		<text x="456" y="423" class="t-ui">FACE: SINK, +1</text>
-	</g>
-</Svg>
-{#if narrow}
-	<div class="legend-html ui">
-		<span><i class="mk src"></i>vertex: source, +1</span>
-		<span><i class="mk sad"></i>edge: saddle, −1</span>
-		<span><i class="mk snk"></i>face: sink, +1</span>
+		<g mask="url(#tf-window)">
+			{#each vertices as [x, y], i (i)}<use href="#tf-star" {x} {y} />{/each}
+		</g>
+
+		{#each vertices.filter(inside) as [x, y], i (i)}
+			<circle cx={x} cy={y} r="14" fill="#0a0f1c" stroke="var(--gold-bright)" stroke-width="2.2" />
+			<text {x} y={y + 4.6} text-anchor="middle" class="lab" style="fill:var(--gold-bright)">+1</text>
+		{/each}
+		{#each edgeMarks as [x, y], i (i)}
+			<rect x={x - 10.5} y={y - 10.5} width="21" height="21" rx="4.5" fill="#0a0f1c" stroke="var(--teal)" stroke-width="2" transform="rotate(45 {x} {y})" />
+			<text {x} y={y + 4.4} text-anchor="middle" class="lab" style="fill:var(--teal)">−1</text>
+		{/each}
+		{#each faceMarks as [x, y], i (i)}
+			<circle cx={x} cy={y} r="12.5" fill="#1a1838" stroke="var(--violet)" stroke-width="2" />
+			<text {x} y={y + 4.4} text-anchor="middle" class="lab" style="fill:#d4ccff">+1</text>
+		{/each}
+	</Svg>
+	<div class="legend ui">
+		<span><i class="mk src"></i>{t('vertex: source, +1', 'رأس: چشمه، \u2066+1\u2069')}</span>
+		<span><i class="mk sad"></i>{t('edge: saddle, −1', 'ضلع: زین، \u2066−1\u2069')}</span>
+		<span><i class="mk snk"></i>{t('face: sink, +1', 'وجه: چاه، \u2066+1\u2069')}</span>
 	</div>
-{/if}
 </div>
 
 <style>
+	.stream {
+		fill: none;
+		stroke: rgba(214, 205, 255, 0.34);
+		stroke-width: 1.1;
+	}
+	.run {
+		fill: none;
+		stroke: rgba(255, 244, 214, 0.95);
+		stroke-width: 1.7;
+		stroke-linecap: round;
+		stroke-dasharray: 7 200;
+		stroke-dashoffset: 7;
+		animation: tf-run 3s linear infinite;
+	}
+	@keyframes tf-run {
+		to {
+			stroke-dashoffset: -110;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.run {
+			display: none;
+		}
+	}
+	.edge {
+		stroke: var(--gold);
+		stroke-width: 2.4;
+	}
+	.fall {
+		stroke: var(--violet);
+		stroke-width: 2.2;
+	}
 	.lab {
 		font-family: var(--font-ui);
 		font-size: 12.5px;
 		font-weight: 700;
 	}
-	.lab.big {
-		font-size: 14px !important;
-	}
-	.legend-html {
+	.legend {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 0.3rem 1rem;
-		padding: 0.2rem 0.8rem 0.6rem;
-		font-size: 0.72rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--ink-faint);
+		gap: 0.35rem 1.6rem;
+		padding: 0.5rem 0.9rem 0.8rem;
+		font-size: 0.8rem;
+		color: var(--ink-dim);
 	}
-	.legend-html span {
+	.legend span {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.4rem;
+		gap: 0.5rem;
 	}
 	.mk {
 		display: inline-block;
-		width: 0.7rem;
-		height: 0.7rem;
+		width: 0.75rem;
+		height: 0.75rem;
 		border: 2px solid;
 		border-radius: 50%;
 	}
@@ -139,14 +176,5 @@
 	}
 	.mk.snk {
 		border-color: var(--violet);
-	}
-	.gold {
-		fill: var(--gold-bright);
-	}
-	.teal {
-		fill: var(--teal);
-	}
-	.violet {
-		fill: #d4ccff;
 	}
 </style>

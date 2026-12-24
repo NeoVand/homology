@@ -396,7 +396,8 @@
 <Figure num="4.8.3" title="Index explorer" hint="Choose a zero and walk around it · in the playground, drag zeros and the loop">
 	<IndexExplorer />
 	{#snippet caption()}
-		The colour shows the direction of the field (gold points right, violet up-left, teal down-left…), so around a zero of
+		The colour shows the direction of the field; the wheel in the corner says which is which (gold points right, violet
+		up-left, teal down-left…), and its spiral records how far the arrow has turned. Around a zero of
 		index \(k\) the colours go round \(|k|\) times — backwards when \(k\) is negative. In the playground, the winding number of
 		the dashed loop is always the sum of the indices of the zeros inside it, and a zero at infinity tops the total up to
 		\(2\).
@@ -545,12 +546,13 @@
 	\(\oint \kappa\, ds\). Since the direction returns to where it started, the total is a whole number of full turns.
 </p>
 
-<Figure num="4.8.5" title="The total turning of a closed curve" hint="Drag the gold points · try the presets">
+<Figure num="4.8.5" title="The total turning of a closed curve" hint="Drag the gold points · drive around the curve">
 	<TurningCurve />
 	{#snippet caption()}
 		The comb shows the curvature along the curve: gold teeth where it turns left, teal where it turns right, longer where
-		it turns more sharply. However you drag the points, the dial shows a whole number of turns: \(+1\) for a simple loop
-		traversed anticlockwise, \(0\) for a figure eight, \(2\) with an extra loop.
+		it turns more sharply. Drive once around it: the needle of the dial points the way you are going, and its spiral records
+		every turn, left and right. However you drag the points, a whole lap makes a whole number of turns: \(+1\) for a simple
+		loop traversed anticlockwise, \(0\) for a figure eight, \(2\) with an extra loop.
 	{/snippet}
 </Figure>
 

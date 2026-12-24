@@ -1,18 +1,20 @@
 <script lang="ts">
 	// Figure: indices of zeros of a planar vector field. The background colour
 	// shows the direction of the field (one colour per direction), so around a
-	// zero of index k the colours cycle k times. A draggable test loop reports
-	// its winding number: the sum of the indices of the zeros inside it.
+	// zero of index k the colours cycle |k| times. A dial in the corner shows which
+	// colour is which direction, and records how far the arrow has turned. A draggable
+	// test loop reports its winding number: the sum of the indices of the zeros inside it.
 	import { onMount } from 'svelte';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
-	import { PlusIcon } from '$lib/icons';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { circleLoop, fieldAt, indexOf, windingAlong, type Zero, type ZeroKind } from './fields';
 	import { svgPoint } from '../sheaves/svgutil';
+	import { t } from '$lib/i18n';
+	import { dec } from './say';
 
 	type Mode = 'gallery' | 'play';
 	let mode = $state<Mode>('gallery');
@@ -23,9 +25,12 @@
 		{ x: 2.0, y: 0.7, kind: 'centre' }
 	]);
 	let loop = $state({ x: -0.6, y: 0, r: 1.55 });
-	let walk = $state(0.0);
+	let walk = $state(0.3);
 
-	const W = 640;
+	// a phone sees a narrower piece of the plane, at a size where the numbers can be read
+	let width = $state(700);
+	const narrow = $derived(width < 480);
+	const W = $derived(narrow ? 420 : 640);
 	const H = 400;
 	const S = 80; // pixels per unit
 	const toX = (x: number) => W / 2 + x * S;
@@ -43,10 +48,9 @@
 		parseInt(h.slice(5, 7), 16)
 	]);
 	function colourOf(theta: number, dim = 1): [number, number, number] {
-		let t = ((theta / (2 * Math.PI)) % 1 + 1) % 1;
-		t *= stops.length;
-		const i = Math.floor(t);
-		const f = t - i;
+		const at = (((theta / (2 * Math.PI)) % 1 + 1) % 1) * stops.length;
+		const i = Math.floor(at);
+		const f = at - i;
 		const a = stops[i % stops.length];
 		const b = stops[(i + 1) % stops.length];
 		return [0, 1, 2].map((k) => (a[k] + (b[k] - a[k]) * f) * dim) as [number, number, number];
@@ -58,8 +62,8 @@
 	let cnv: HTMLCanvasElement | null = null;
 	function paint() {
 		if (typeof document === 'undefined') return;
-		const w = 160;
-		const h = 100;
+		const w = W / 4;
+		const h = H / 4;
 		cnv ??= document.createElement('canvas');
 		cnv.width = w;
 		cnv.height = h;
@@ -83,7 +87,7 @@
 	}
 	let raf = 0;
 	$effect(() => {
-		void zeros;
+		void W;
 		void zeros.map((z) => z.x + z.y);
 		cancelAnimationFrame(raf);
 		raf = requestAnimationFrame(paint);
@@ -96,7 +100,7 @@
 	// arrow grid
 	const arrows = $derived.by(() => {
 		let d = '';
-		const nx = 24;
+		const nx = narrow ? 16 : 24;
 		const ny = 15;
 		for (let j = 0; j < ny; j++)
 			for (let i = 0; i < nx; i++) {
@@ -130,9 +134,9 @@
 	// little arrows along the loop
 	const loopArrows = $derived.by(() =>
 		Array.from({ length: 28 }, (_, k) => {
-			const t = (2 * Math.PI * k) / 28;
-			const x = L.x + L.r * Math.cos(t);
-			const y = L.y + L.r * Math.sin(t);
+			const s = (2 * Math.PI * k) / 28;
+			const x = L.x + L.r * Math.cos(s);
+			const y = L.y + L.r * Math.sin(s);
 			const a = angleAt(x, y);
 			return { x: toX(x), y: toY(y), a, c: css(colourOf(a)) };
 		})
@@ -141,11 +145,11 @@
 	// the walker (gallery mode): accumulated turning so far
 	const walker = $derived.by(() => {
 		const n = 400;
-		const steps = Math.max(1, Math.round(walk * n));
+		const steps = Math.round(walk * n);
 		const pts: [number, number][] = [];
 		for (let k = 0; k <= steps; k++) {
-			const t = (2 * Math.PI * k) / n;
-			pts.push([L.x + L.r * Math.cos(t), L.y + L.r * Math.sin(t)]);
+			const s = (2 * Math.PI * k) / n;
+			pts.push([L.x + L.r * Math.cos(s), L.y + L.r * Math.sin(s)]);
 		}
 		let acc = 0;
 		let prev = angleAt(pts[0][0], pts[0][1]);
@@ -158,8 +162,29 @@
 			prev = a;
 		}
 		const last = pts[pts.length - 1];
-		return { x: toX(last[0]), y: toY(last[1]), a: prev, turns: acc / (2 * Math.PI) };
+		return { x: toX(last[0]), y: toY(last[1]), a: prev, start: prev - acc, turns: acc / (2 * Math.PI) };
 	});
+
+	// ── the dial: a wheel of directions, the arrow, and a spiral of the turning so far ──
+	const wheel = Array.from({ length: 48 }, (_, k) => {
+		const a0 = (2 * Math.PI * (k - 0.52)) / 48;
+		const a1 = (2 * Math.PI * (k + 0.52)) / 48;
+		const at = (r: number, a: number) => `${(r * Math.cos(a)).toFixed(2)} ${(-r * Math.sin(a)).toFixed(2)}`;
+		return { d: `M${at(34, a0)}A34 34 0 0 0 ${at(34, a1)}`, c: css(colourOf((2 * Math.PI * k) / 48)) };
+	});
+	const spiral = $derived.by(() => {
+		const all = 2 * Math.PI * walker.turns;
+		const n = Math.max(2, Math.ceil(Math.abs(all) * 12));
+		let d = '';
+		for (let k = 0; k <= n; k++) {
+			const a = walker.start + (all * k) / n;
+			const r = 9 + (15 * Math.abs((all * k) / n)) / (4 * Math.PI);
+			d += `${k ? 'L' : 'M'}${(r * Math.cos(a)).toFixed(2)} ${(-r * Math.sin(a)).toFixed(2)}`;
+		}
+		return d;
+	});
+	// a loop that runs through a zero has no winding number
+	const through = $derived(mode === 'play' && zs.some((z) => Math.abs(Math.hypot(z.x - loop.x, z.y - loop.y) - loop.r) < 0.05));
 
 	// dragging
 	let svgEl = $state<SVGSVGElement>();
@@ -176,11 +201,12 @@
 	function move(e: PointerEvent) {
 		if (!drag || !svgEl) return;
 		const p = svgPoint(svgEl, e);
+		const half = W / (2 * S) - 0.2;
 		const cx = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 		if (drag.kind === 'zero') {
-			zs[drag.i] = { ...zs[drag.i], x: cx(fromX(p.x + drag.dx), -3.8, 3.8), y: cx(fromY(p.y + drag.dy), -2.3, 2.3) };
+			zs[drag.i] = { ...zs[drag.i], x: cx(fromX(p.x + drag.dx), -half, half), y: cx(fromY(p.y + drag.dy), -2.3, 2.3) };
 		} else if (drag.kind === 'loop') {
-			loop = { ...loop, x: cx(fromX(p.x + drag.dx), -3.6, 3.6), y: cx(fromY(p.y + drag.dy), -2.2, 2.2) };
+			loop = { ...loop, x: cx(fromX(p.x + drag.dx), -half + 0.2, half - 0.2), y: cx(fromY(p.y + drag.dy), -2.2, 2.2) };
 		} else {
 			loop = { ...loop, r: cx(Math.hypot(fromX(p.x) - loop.x, fromY(p.y) - loop.y), 0.3, 3.4) };
 		}
@@ -199,7 +225,8 @@
 			[3.1, 1.6]
 		];
 		const s = spots[zs.length % spots.length];
-		zs = [...zs, { x: s[0], y: s[1], kind: k }];
+		const half = W / (2 * S) - 0.3;
+		zs = [...zs, { x: Math.max(-half, Math.min(half, s[0])), y: s[1], kind: k }];
 	}
 	const zeroColour: Record<ZeroKind, string> = {
 		source: 'var(--gold-bright)',
@@ -212,12 +239,15 @@
 	const sgn = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
 </script>
 
-<div class="wrap">
+<div class="wrap" bind:clientWidth={width}>
 	<Svg
 		bind:svg={svgEl}
 		viewBox="0 0 {W} {H}"
 		maxHeight={460}
-		label="A vector field in the plane, coloured by direction, with its zeros marked by their indices and a test loop whose winding number is shown."
+		label={t(
+			'A vector field in the plane, coloured by direction, with its zeros marked by their indices and a test loop whose winding number is shown.',
+			'میدانی برداری در صفحه که هر جهتِ آن رنگی دارد. شاخصِ هر صفر روی آن نوشته شده و عددِ چرخشِ یک طوقهٔ آزمایشی حساب می‌شود.'
+		)}
 		onpointermove={move}
 		onpointerup={end}
 		onpointerleave={end}
@@ -234,8 +264,8 @@
 			</g>
 		{/each}
 		{#if mode === 'play'}
-			<circle cx={toX(loop.x)} cy={toY(loop.y)} r="9" class="handle" role="button" tabindex="-1" aria-label="Move the loop" onpointerdown={(e) => start('loop', 0, e)} />
-			<circle cx={toX(loop.x) + loop.r * S} cy={toY(loop.y)} r="9" class="handle r" role="button" tabindex="-1" aria-label="Resize the loop" onpointerdown={(e) => start('radius', 0, e)} />
+			<circle cx={toX(loop.x)} cy={toY(loop.y)} r="9" class="handle" role="button" tabindex="-1" aria-label={t('Move the loop', 'جابه‌جا کردن طوقه')} onpointerdown={(e) => start('loop', 0, e)} />
+			<circle cx={toX(loop.x) + loop.r * S} cy={toY(loop.y)} r="9" class="handle r" role="button" tabindex="-1" aria-label={t('Resize the loop', 'بزرگ و کوچک کردن طوقه')} onpointerdown={(e) => start('radius', 0, e)} />
 		{:else}
 			<!-- the walker -->
 			<g transform="translate({walker.x} {walker.y})">
@@ -251,27 +281,66 @@
 		{#each zeros as z, i (i)}
 			<g transform="translate({toX(z.x)} {toY(z.y)})">
 				{#if mode === 'play'}
-					<circle r="24" fill="transparent" class="hit" role="button" tabindex="-1" aria-label="Move this zero" onpointerdown={(e) => start('zero', i, e)} />
+					<circle r="24" fill="transparent" class="hit" role="button" tabindex="-1" aria-label={t('Move this zero', 'جابه‌جا کردن این صفر')} onpointerdown={(e) => start('zero', i, e)} />
 				{/if}
 				<circle r="13" fill="rgba(6,10,20,0.85)" stroke={zeroColour[z.kind]} stroke-width="2.4" pointer-events="none" />
 				<text y="5" text-anchor="middle" class="idx" fill={zeroColour[z.kind]} pointer-events="none">{sgn(indexOf[z.kind])}</text>
 			</g>
 		{/each}
+
+		<!-- the dial -->
+		<g transform="translate({W - 52} 52)" pointer-events="none">
+			<circle r="42" fill="rgba(6,10,20,0.86)" stroke="rgba(255,246,220,0.18)" />
+			{#each wheel as w, k (k)}
+				<path d={w.d} fill="none" stroke={w.c} stroke-width="6" />
+			{/each}
+			{#if mode === 'gallery'}
+				<path d={spiral} fill="none" stroke={walker.turns < 0 ? 'var(--teal)' : 'var(--gold-bright)'} stroke-width="2.2" stroke-linecap="round" />
+				<g transform="rotate({(-walker.a * 180) / Math.PI})">
+					<line x1="0" y1="0" x2="26" y2="0" stroke="#fff6dc" stroke-width="2.6" stroke-linecap="round" />
+					<path d="M20.5 -5 L27 0 L20.5 5" fill="none" stroke="#fff6dc" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+				</g>
+				<circle r="2.6" fill="#fff6dc" />
+			{/if}
+		</g>
 	</Svg>
 
 	<div class="readout ui" aria-live="polite">
 		{#if mode === 'gallery'}
 			<div>
-				Walking once around the loop, the field arrow turns
-				<strong class="tx">{walker.turns >= 0 ? '' : '−'}{Math.abs(walker.turns).toFixed(2)}</strong> times so far — a full walk gives the
-				index, <TeX tex={`\\operatorname{ind} = ${loopWinding}`} />.
+				{t('As you walk around the loop, the arrow of the field has turned', 'تا اینجای طوقه، پیکانِ میدان')}
+				<strong class="tx">{dec(walker.turns)}</strong>
+				{t('times so far. A whole walk gives the index,', 'دور چرخیده است. یک دورِ کاملِ طوقه شاخص را می‌دهد:')}
+				<TeX tex={`\\operatorname{ind} = ${loopWinding}`} />.
 			</div>
 		{:else}
-			<div><TeX tex={`\\text{winding number of the loop} = ${loopWinding}`} /> = the sum of the indices of the zeros inside it.</div>
-			<div><TeX tex={`\\text{all zeros: } \\textstyle\\sum \\operatorname{ind} = ${total}`} /></div>
+			<div>
+				{#if through}
+					{t('The loop runs through a zero, where the field has no direction. Move one of them a little.', 'طوقه از یک صفر می‌گذرد و میدان آنجا جهتی ندارد. یکی از آن دو را کمی جابه‌جا کنید.')}
+				{:else}
+					<TeX tex={`\\text{${t('winding number of the loop', 'عدد چرخش طوقه')}} = ${loopWinding}`} />{t(
+						', the sum of the indices of the zeros inside it.',
+						'، برابر با مجموع شاخص‌های صفرهای درونِ آن.'
+					)}
+				{/if}
+			</div>
+			<div><TeX tex={`\\text{${t('all zeros:', 'همهٔ صفرها:')} } \\textstyle\\sum \\operatorname{ind} = ${total}`} /></div>
 			<div class="sphere">
-				On a sphere (the plane plus one point at infinity) the field has one more zero, at ∞, of index
-				<TeX tex={`2 - (${total}) = ${2 - total}`} />, so the total is <TeX tex={'2 = \\chi(S^2)'} /> whatever you do.
+				{#if total === 2}
+					{t(
+						'On a sphere (the plane plus one point at infinity) the field need not vanish at ∞, and the total is already',
+						'روی کره (صفحه به‌اضافهٔ یک نقطه در بی‌نهایت) میدان در ∞ ناچار به صفر شدن نیست و مجموع از پیش برابر است با'
+					)}
+					<TeX tex={'2 = \\chi(S^2)'} />.
+				{:else}
+					{t(
+						'On a sphere (the plane plus one point at infinity) the field has one more zero, at ∞, of index',
+						'روی کره (صفحه به‌اضافهٔ یک نقطه در بی‌نهایت) میدان یک صفرِ دیگر هم در ∞ دارد، با شاخصِ'
+					)}
+					<TeX tex={`2 - ${total < 0 ? `(${total})` : total} = ${2 - total}`} />{t(', so the total is', '؛ پس مجموع هر کاری که بکنید همان')}
+					<TeX tex={'2 = \\chi(S^2)'} />
+					{t('whatever you do.', 'است.')}
+				{/if}
 			</div>
 		{/if}
 	</div>
@@ -280,30 +349,31 @@
 		<Segmented
 			bind:value={mode}
 			options={[
-				{ value: 'gallery', label: 'One zero' },
-				{ value: 'play', label: 'Playground' }
+				{ value: 'gallery', label: t('One zero', 'یک صفر') },
+				{ value: 'play', label: t('Playground', 'زمین بازی') }
 			]}
-			label="Mode"
+			label={t('Mode', 'حالت')}
 		/>
 		{#if mode === 'gallery'}
 			<Segmented
 				bind:value={kind}
 				options={[
-					{ value: 'source', label: 'Source' },
-					{ value: 'sink', label: 'Sink' },
-					{ value: 'centre', label: 'Centre' },
-					{ value: 'saddle', label: 'Saddle' },
-					{ value: 'dipole', label: 'Dipole' },
-					{ value: 'monkey', label: 'Monkey saddle' }
+					{ value: 'source', label: t('Source', 'چشمه') },
+					{ value: 'sink', label: t('Sink', 'چاه') },
+					{ value: 'centre', label: t('Centre', 'مرکز') },
+					{ value: 'saddle', label: t('Saddle', 'زین') },
+					{ value: 'dipole', label: t('Dipole', 'دوقطبی') },
+					{ value: 'monkey', label: t('Monkey saddle', 'زین میمون') }
 				]}
-				label="Kind of zero"
+				label={t('Kind of zero', 'نوع صفر')}
 			/>
-			<Timeline bind:value={walk} duration={4} from="start" to="once around" label="Walking around the loop" />
+			<Timeline bind:value={walk} duration={4} from={t('start', 'آغاز')} to={t('once around', 'یک دور کامل')} label={t('Walking around the loop', 'یک دور راه رفتن روی طوقه')} />
 		{:else}
-			<Button icon={PlusIcon} onclick={() => add('source')}>Source (+1)</Button>
-			<Button icon={PlusIcon} onclick={() => add('saddle')}>Saddle (−1)</Button>
-			<Button icon={PlusIcon} onclick={() => add('dipole')}>Dipole (+2)</Button>
-			<Button onclick={() => (zs = zs.slice(0, -1))} disabled={zs.length === 0}>Remove last</Button>
+			<span class="add">{t('Add a zero of index', 'افزودن صفری با شاخصِ')}</span>
+			{#each [['source', '+1'], ['saddle', '−1'], ['dipole', '+2'], ['monkey', '−2']] as [k, name] (k)}
+				<Button onclick={() => add(k as ZeroKind)} disabled={zs.length >= 8}><span dir="ltr">{name}</span></Button>
+			{/each}
+			<Button onclick={() => (zs = zs.slice(0, -1))} disabled={zs.length === 0}>{t('Remove last', 'حذف آخری')}</Button>
 		{/if}
 	</Controls>
 </div>
@@ -343,6 +413,10 @@
 		color: var(--gold-bright);
 	}
 	.sphere {
+		color: var(--ink-dim);
+	}
+	.add {
+		font-size: 0.78rem;
 		color: var(--ink-dim);
 	}
 </style>

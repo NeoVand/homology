@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { angleDefects, eulerCharacteristic, icosphere, shapeSphere, shapeTorus, sum, torusGrid, vertexAreas, type TriMesh } from './mesh';
+import * as lattice from './lattice';
 import { indexAround, isSphere, normalAt, roots, toSurface, vec, zeros as combZeros, type Field } from './comb';
 import { circleLoop, fieldAngle, indexAtInfinity, indexOf, windingAlong, type Zero, type ZeroKind } from './fields';
 import {
@@ -159,6 +160,28 @@ describe('the combed sphere and torus', () => {
 	it('the field with 26 zeros is the triangulation field of an octahedron: 6 − 12 + 8', () => {
 		const by = (type: string) => combZeros.octa.filter((z) => z.type === type).length;
 		expect([by('source'), by('saddle'), by('sink')]).toEqual([6, 12, 8]);
+	});
+});
+
+describe('the flow of a triangulation', () => {
+	const winding = ([x, y]: [number, number]) =>
+		windingAlong((a, b) => {
+			const [u, v] = lattice.flow(a, b);
+			return Math.atan2(v, u);
+		}, circleLoop(x, y, 0.05));
+	it('has index +1 at the vertices, −1 at the edges and +1 at the faces, and is downhill all the way', () => {
+		expect(Math.round(winding([0, 0]))).toBe(1);
+		for (const m of lattice.midpoints) expect(Math.round(winding(m))).toBe(-1);
+		for (const c of lattice.centres) expect(Math.round(winding(c))).toBe(1);
+		for (const p of [...lattice.midpoints, ...lattice.centres, ...lattice.neighbours]) expect(Math.hypot(...lattice.flow(...p))).toBeLessThan(1e-9);
+		expect(lattice.height(0, 0)).toBeCloseTo(3, 12);
+		expect(lattice.height(...lattice.midpoints[1])).toBeCloseTo(-1, 12);
+		expect(lattice.height(...lattice.centres[1])).toBeCloseTo(-1.5, 12);
+		for (let k = 0; k < 24; k++) {
+			const s = lattice.streamline(((k + 0.5) * Math.PI) / 12).map((p) => lattice.height(...p));
+			expect(s.every((v, i) => !i || v < s[i - 1])).toBe(true);
+			expect(s[s.length - 1]).toBeLessThan(-1.2);
+		}
 	});
 });
 
