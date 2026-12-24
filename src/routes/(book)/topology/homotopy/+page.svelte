@@ -901,11 +901,11 @@
 	a fact we take on trust.
 </p>
 
-<Figure num="2.3.10" title="Lassos around a trefoil" hint="Slide the lasso under the crossing · choose another crossing · send the lassos to the triangle">
+<Figure num="2.3.10" title="Lassos around a trefoil" hint="Slide the lasso under the crossing · choose another crossing · drag to turn">
 	<KnotLassos />
 	{#snippet caption()}
-		Three arcs, three lassos, and one relation at each crossing. The gold lasso comes down from the basepoint high above at the ringed
-		dot. Slide it under the crossing and its tail is caught beneath the strand on top; reading along the string gives the relation. In the
+		Three arcs, three lassos, and one relation at each crossing; from straight above you see the usual drawing of the knot. Slide the gold
+		lasso under the ringed crossing and its tail is caught beneath the strand on top; reading along the string gives the relation. In the
 		second view each lasso is sent to one of the three flips of the triangle from <Ref to="foundations/groups" /> (tap a flip to change
 		it), and each crossing is checked: \(f_a f_b f_a\) must be the flip of the arc coming out. With three different flips every check passes, and since flips do not commute, neither do the lassos.
 	{/snippet}
