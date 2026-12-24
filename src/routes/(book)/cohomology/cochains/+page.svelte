@@ -902,7 +902,8 @@
 
 <Remark title="Where this continues">
 	<p>
-		The smooth version — every closed differential form has a unique harmonic representative — is Hodge’s theorem, which we meet again in
+		The smooth version — on a closed manifold with a metric, every closed differential form differs from exactly one harmonic form by an
+		exact one — is Hodge’s theorem, which we meet again in
 		<Ref to="cohomology/de-rham" /> and <Ref to="big-picture/horizons" />. The discrete version you have just used is pure linear algebra:
 		it is what you get by solving two least-squares problems with the matrices \(\delta_0\) and \(\delta_1\).
 	</p>

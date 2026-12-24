@@ -87,11 +87,11 @@
 		<Segmented
 			bind:value={loopId}
 			options={[
-				{ value: 'inner', label: say('Inner loop', 'حلقهٔ درونی') },
-				{ value: 'outer', label: say('Outer loop', 'حلقهٔ بیرونی') },
-				{ value: 'bounds', label: say('A loop that bounds', 'حلقه‌ای که مرز است') }
+				{ value: 'inner', label: say('Inner loop', 'طوقهٔ درونی') },
+				{ value: 'outer', label: say('Outer loop', 'طوقهٔ بیرونی') },
+				{ value: 'bounds', label: say('A loop that bounds', 'طوقه‌ای که مرز است') }
 			]}
-			label={say('Which loop to test', 'کدام حلقه آزموده شود')}
+			label={say('Which loop to test', 'کدام طوقه آزموده شود')}
 		/>
 	</div>
 </Controls>
@@ -174,7 +174,7 @@
 			<Mark ok={allPass} />
 		</span>
 		<span class="t" class:ok={near(total)} class:bad={!near(total)}>
-			{say('Loop', 'حلقهٔ')} <span dir="ltr" class="nm">{loop.map((v) => names[v]).join(' → ')}</span>:
+			{say('Loop', 'طوقهٔ')} <span dir="ltr" class="nm">{loop.map((v) => names[v]).join(' → ')}</span>:
 			<span dir="ltr" class="nm"><TeX tex={loopTeX} /></span>
 		</span>
 		<span class="dim">

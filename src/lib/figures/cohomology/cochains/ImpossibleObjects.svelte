@@ -371,13 +371,13 @@
 	controls={{ zoom: false, pan: false }}
 	label={say(
 		'A Penrose staircase built as a real three-dimensional object, seen from the single direction in which it appears to climb forever; turning it reveals a hidden cliff. A second mode shows the Penrose tribar built the same way.',
-		'پلکان پنروز که به شکل جسمی سه‌بعدی و واقعی ساخته شده و از تنها جهتی دیده می‌شود که انگار تا ابد بالا می‌رود؛ وقتی بچرخد پرتگاهِ پنهانش پیدا می‌شود. حالت دوم سه‌تیرِ پنروز را نشان می‌دهد که به همین شیوه ساخته شده است.'
+		'پلکان پنروز که به شکل جسمی سه‌بعدی و واقعی ساخته شده و از تنها جهتی دیده می‌شود که انگار تا ابد بالا می‌رود؛ وقتی بچرخد پرتگاهِ پنهانش پیدا می‌شود. حالت دوم سه‌میلهٔ پنروز را نشان می‌دهد که به همین شیوه ساخته شده است.'
 	)}
 >
 	{#if which === 'stairs'}
 		<div class="hud ui">
 			<span class="big nums" dir="ltr">↑ {num(climbed)}</span>
-			<span class="small">{say('steps climbed', 'پله بالا رفته')}</span>
+			<span class="small">{say('steps climbed', 'پله بالا رفته‌ایم')}</span>
 		</div>
 	{/if}
 </Scene3D>
@@ -386,7 +386,7 @@
 		bind:value={which}
 		options={[
 			{ value: 'stairs', label: say('Staircase', 'پلکان') },
-			{ value: 'tribar', label: say('Tribar', 'سه‌تیر') }
+			{ value: 'tribar', label: say('Tribar', 'سه‌میله') }
 		]}
 		label={say('Which impossible object', 'کدام شیء ناممکن')}
 	/>
@@ -401,17 +401,17 @@
 		{#if which === 'stairs' && !turned}
 			{say(
 				`Every step you can see is +1, and one lap has ${STAIRS.N} of them: the loop sum looks like +${STAIRS.N}.`,
-				`هر پله‌ای که می‌بینید ${ltr('+1')} است و یک دور ${num(STAIRS.N)} پله دارد: مجموع دور حلقه انگار ${ltr(`+${STAIRS.N}`)} است.`
+				`هر پله‌ای که می‌بینید ${ltr('+1')} است و یک دور ${num(STAIRS.N)} پله دارد: مجموع دور طوقه انگار ${ltr(`+${STAIRS.N}`)} است.`
 			)}
 		{:else if which === 'stairs'}
 			{say(
 				`Really there are ${STAIRS.N - 1} steps of +1 and one cliff of −${STAIRS.N - 1}: the loop sum is 0.`,
-				`در واقع ${num(STAIRS.N - 1)} پلهٔ ${ltr('+1')} هست و یک پرتگاهِ ${ltr(`−${STAIRS.N - 1}`)}: مجموع دور حلقه 0 است.`
+				`در واقع ${num(STAIRS.N - 1)} پلهٔ ${ltr('+1')} هست و یک پرتگاهِ ${ltr(`−${STAIRS.N - 1}`)}: مجموع دور طوقه ۰ است.`
 			)}
 		{:else if !turned}
-			{say('Three right-angled corners. Each is a perfectly good joint; together they are impossible.', 'سه گوشهٔ راست. هر کدام به‌تنهایی اتصالی بی‌عیب است؛ هر سه با هم ناممکن‌اند.')}
+			{say('Three right-angled corners. Each is a perfectly good joint; together they are impossible.', 'سه گوشهٔ قائمه. هر کدام به‌تنهایی اتصالی بی‌عیب است؛ هر سه با هم ناممکن‌اند.')}
 		{:else}
-			{say('All three corners are honest. One of the beams is cut, and its two ends lie on one line of sight.', 'هر سه گوشه راستکی‌اند. یکی از تیرها بریده است و دو سرِ بریده‌اش روی یک خط دید قرار دارند.')}
+			{say('All three corners are honest. One of the beams is cut, and its two ends lie on one line of sight.', 'هر سه گوشه واقعی‌اند. یکی از میله‌ها بریده است و دو سرِ بریده‌اش روی یک خطِ دید قرار دارند.')}
 		{/if}
 	</p>
 </Controls>

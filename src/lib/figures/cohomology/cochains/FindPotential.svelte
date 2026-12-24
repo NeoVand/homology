@@ -15,25 +15,26 @@
 
 	const labels = $derived<Record<string, string>>({
 		tree: say('A tree', 'درخت'),
-		closes: say('A loop that closes', 'حلقه‌ای که بسته می‌شود'),
-		staircase: say('A loop that does not', 'حلقه‌ای که بسته نمی‌شود'),
-		'two-loops': say('Two loops', 'دو حلقه')
+		closes: say('A loop that closes', 'طوقه‌ای که بسته می‌شود'),
+		staircase: say('A loop that does not', 'طوقه‌ای که بسته نمی‌شود'),
+		'two-loops': say('Two loops', 'دو طوقه')
 	});
 	const notes = $derived<Record<string, string>>({
-		tree: say('A tree has no loops, so nothing can go wrong.', 'درخت حلقه‌ای ندارد، پس هیچ چیز نمی‌تواند خراب شود.'),
-		closes: say('Around the loop: 2 + 3 − 1 − 4 = 0.', isolateMath('دورِ حلقه: 2 + 3 − 1 − 4 = 0.')),
+		tree: say('A tree has no loops, so nothing can go wrong.', 'درخت طوقه‌ای ندارد، پس ممکن نیست چیزی جور درنیاید.'),
+		closes: say('Around the loop: 2 + 3 − 1 − 4 = 0.', isolateMath('دورِ طوقه: 2 + 3 − 1 − 4 = 0.')),
 		staircase: say(
 			'Every step is +1, so the loop sum is 4: an impossible staircase.',
-			`هر پله ${isolated(1)} است، پس مجموع دور حلقه 4 می‌شود: پلکانی ناممکن.`
+			`هر پله ${isolated(1)} است، پس مجموع دور طوقه ۴ می‌شود: پلکانی ناممکن.`
 		),
-		'two-loops': say('Two independent loops to check. Does each of them close?', 'دو حلقهٔ مستقل را باید آزمود. آیا هر دو بسته می‌شوند؟')
+		'two-loops': say('Two independent loops to check. Does each of them close?', 'دو طوقهٔ مستقل را باید آزمود. آیا هر دو بسته می‌شوند؟')
 	});
 
 	let pid = $state('staircase');
 	const P = $derived(puzzles.find((p) => p.id === pid)!);
 
-	let f = $state<(number | null)[]>([]);
-	let selected = $state<number | null>(null);
+	const blank = (id: string) => new Array<number | null>(puzzles.find((p) => p.id === id)!.n).fill(null);
+	let f = $state(blank('staircase'));
+	let selected = $state<number | null>(0);
 	let run = $state<{ k: number; I: Integration; phase: 'tree' | 'check' | 'done'; checked: number } | null>(null);
 	let reduced = false;
 	let timer: ReturnType<typeof setTimeout> | undefined;
@@ -43,9 +44,8 @@
 
 	// reset whenever the puzzle changes
 	$effect(() => {
-		const n = P.n;
 		clearTimeout(timer);
-		f = new Array(n).fill(null);
+		f = blank(pid);
 		selected = 0;
 		run = null;
 	});
@@ -66,8 +66,8 @@
 	type Status = 'idle' | 'ok' | 'bad';
 	const status = $derived(
 		P.edges.map(([t, h], e): Status => {
-			const a = f[t];
-			const b = f[h];
+			const a = f[t] ?? null;
+			const b = f[h] ?? null;
 			if (a === null || b === null) return 'idle';
 			return b - a === P.psi[e] ? 'ok' : 'bad';
 		})
@@ -156,16 +156,16 @@
 			if (badDefect)
 				return say(
 					`The leftover edge says ${signed(P.psi[badDefect.e])}, but across it our heights change by ${signed(byHeights(badDefect.e))}. Its loop sums to ${signed(badDefect.value)}, not 0, so no heights can ever work.`,
-					`یالِ باقی‌مانده می‌گوید ${isolated(P.psi[badDefect.e])}، ولی ارتفاع‌های ما روی آن ${isolated(byHeights(badDefect.e))} تغییر می‌کنند. مجموع دورِ حلقه‌اش ${isolated(badDefect.value)} است، نه 0؛ پس هیچ ارتفاعی جور درنمی‌آید.`
+					`یالِ باقی‌مانده می‌گوید ${isolated(P.psi[badDefect.e])}، ولی ارتفاع‌های ما روی آن ${isolated(byHeights(badDefect.e))} تغییر می‌کنند. مجموع دورِ طوقه‌اش ${isolated(badDefect.value)} است، نه ۰؛ پس هیچ ارتفاعی جور درنمی‌آید.`
 				);
 			if (run.phase === 'done') return run.I.defects.length
 					? say(
 							'Every leftover edge agrees: every loop sums to 0, so these numbers are a gradient.',
-							'همهٔ یال‌های باقی‌مانده جور درمی‌آیند: مجموع دورِ هر حلقه صفر است، پس این عددها گرادیان‌اند.'
+							'همهٔ یال‌های باقی‌مانده جور درمی‌آیند: مجموع دورِ هر طوقه صفر است، پس این عددها گرادیان‌اند.'
 						)
 					: say(
 							'A tree: every edge was used to build the heights, so nothing could go wrong.',
-							'درخت است: همهٔ یال‌ها صرفِ ساختن ارتفاع‌ها شدند، پس چیزی نمی‌توانست خراب شود.'
+							'درخت است: همهٔ یال‌ها صرف ساختن ارتفاع‌ها شدند، پس چیزی نمانده که جور درنیاید.'
 						);
 			return say('Now test each leftover edge against the heights we built…', 'حالا هر یالِ باقی‌مانده را با ارتفاع‌هایی که ساخته‌ایم می‌آزماییم…');
 		}
@@ -231,7 +231,7 @@
 		{/if}
 		<span class="dot">·</span>
 		<span>
-			{say('loops to check:', 'تعداد حلقه‌هایی که باید آزمود:')}
+			{say('loops to check:', 'تعداد طوقه‌هایی که باید آزمود:')}
 			<span dir="ltr">E − V + c = {P.edges.length} − {P.n} + 1 = <b class="nums">{cycleRank(P)}</b></span>
 		</span>
 	</div>
