@@ -6,6 +6,7 @@
 //   end is a dot of the 2-form dω. For every rectangle R, the net number of
 //   sheets crossing ∂R (counterclockwise, with signs) equals the signed number
 //   of sheet-ends inside R — a combinatorial Stokes theorem.
+import { localized } from '$lib/i18n';
 import { cross, dot, vdc, type Vec2 } from './calc';
 
 export type Box = [number, number, number, number]; // x0, x1, y0, y1
@@ -207,6 +208,7 @@ export interface EndPreset {
 	sheets: (box: Box) => Sheet[];
 	/** points missing from the domain */
 	holes?: Vec2[];
+	/** a sentence or two about the picture; may hold \\( … \\) */
 	note: string;
 }
 
@@ -253,7 +255,7 @@ export const endPresets: Record<string, EndPreset> = {
 			}
 			return out;
 		},
-		note: 'The lines crowd together as you move away from the y-axis, so new lines must begin. Every beginning is a dot of dω — and the dots are spread evenly: dω = dx∧dy.'
+		note: 'The lines crowd together as you move away from the \\(y\\)-axis, so new lines must begin. Every beginning is a dot of \\(d\\omega\\), and the dots are spread evenly: \\(d\\omega = dx\\wedge dy\\).'
 	},
 	ydx: {
 		key: 'ydx',
@@ -278,7 +280,7 @@ export const endPresets: Record<string, EndPreset> = {
 			}
 			return out;
 		},
-		note: 'The same picture turned on its side — but now the beginnings carry the opposite orientation, so the dots are negative: dω = −dx∧dy.'
+		note: 'The same picture turned on its side, but now the beginnings carry the opposite orientation, so the dots are negative: \\(d\\omega = -\\,dx\\wedge dy\\).'
 	},
 	rot: {
 		key: 'rot',
@@ -303,13 +305,13 @@ export const endPresets: Record<string, EndPreset> = {
 			}
 			return out;
 		},
-		note: 'Its sheets are rays from the origin, and more rays begin the farther out you go. The beginnings are evenly spread, twice as densely as for x dy.'
+		note: 'Its sheets are rays from the origin, and more rays begin the farther out you go. The beginnings are evenly spread, twice as densely as for \\(x\\,dy\\).'
 	},
 	dtheta: {
 		key: 'dtheta',
 		label: 'dθ',
 		omegaTeX: 'd\\theta = \\frac{x\\,dy - y\\,dx}{x^2+y^2}',
-		dTeX: 'd(d\\theta) = 0 \\text{ (away from the origin)}',
+		dTeX: 'd(d\\theta) = 0',
 		g: () => 0,
 		PQ: (x, y) => {
 			const r2 = x * x + y * y;
@@ -329,12 +331,12 @@ export const endPresets: Record<string, EndPreset> = {
 			}
 			return out;
 		},
-		note: 'Twenty-four rays that never end — except at the origin, which is not part of the punctured plane. Keep this one in mind: it is the hero of the next chapter.'
+		note: 'Twenty-four rays that never begin or end, except at the origin, which is not part of the punctured plane. Keep this one in mind: it is the hero of the next chapter.'
 	},
 	bowl: {
 		key: 'bowl',
-		label: 'd(x² + y²)',
-		omegaTeX: 'd\\big(\\tfrac12(x^2+y^2)\\big) = x\\,dx + y\\,dy',
+		label: 'x dx + y dy',
+		omegaTeX: 'x\\,dx + y\\,dy = d\\big(\\tfrac12(x^2+y^2)\\big)',
 		dTeX: 'd(df) = 0',
 		g: () => 0,
 		PQ: (x, y) => [x, y],
@@ -350,9 +352,20 @@ export const endPresets: Record<string, EndPreset> = {
 			}
 			return out;
 		},
-		note: 'The level circles of a function are closed curves: they never end, so d(df) = 0.'
+		note: 'The level circles of a function are closed curves: they never end, so \\(d(df) = 0\\).'
 	}
 };
+
+// the Persian notes; each preset's `note` answers in the language of the page
+const persianNotes: Record<string, string> = {
+	dy: 'خط‌های هم‌فاصله‌ای که تا بی‌نهایت می‌روند: هیچ ورقه‌ای پایان ندارد.',
+	xdy: 'هر چه از محور \\(y\\) دور می‌شوید، خط‌ها فشرده‌تر می‌شوند؛ پس باید خط‌های تازه‌ای آغاز شوند. هر آغاز یک نقطه از \\(d\\omega\\) است و نقطه‌ها یکنواخت پخش شده‌اند: \\(d\\omega = dx\\wedge dy\\).',
+	ydx: 'همان تصویر که به پهلو خوابیده است، اما این بار آغازها جهت مخالف دارند، پس نقطه‌ها منفی‌اند: \\(d\\omega = -\\,dx\\wedge dy\\).',
+	rot: 'ورقه‌هایش پرتوهایی از مبدأ هستند و هر چه دورتر می‌روید پرتوهای بیشتری آغاز می‌شوند. آغازها یکنواخت پخش شده‌اند، با چگالیِ دو برابرِ \\(x\\,dy\\).',
+	dtheta: 'بیست و چهار پرتو که نه آغازی دارند و نه پایانی، مگر در مبدأ، که جزو صفحهٔ سوراخ‌دار نیست. این یکی را به خاطر بسپارید: قهرمان فصل بعد است.',
+	bowl: 'دایره‌های ترازِ یک تابع خم‌های بسته‌اند و هرگز پایان نمی‌یابند، پس \\(d(df) = 0\\).'
+};
+for (const k of Object.keys(persianNotes)) endPresets[k] = localized(endPresets[k], { note: persianNotes[k] });
 
 // ── counting ───────────────────────────────────────────────────────────────
 

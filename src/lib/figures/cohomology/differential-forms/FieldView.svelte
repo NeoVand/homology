@@ -22,6 +22,7 @@
 	// The `fg` snippet receives the viewport so overlays can draw in world units.
 	import type { Snippet } from 'svelte';
 	import * as THREE from 'three';
+	import { t } from '$lib/i18n';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import type { FieldPreset } from './fields';
 	import { FlowParticles, licMaterial, licQuad, type ParticleOptions } from './flow';
@@ -34,7 +35,7 @@
 		particles = true,
 		particleOptions = {},
 		brightness = 1,
-		label = 'An animated picture of a vector field',
+		label = t('An animated picture of a vector field', 'تصویر متحرکی از یک میدان برداری'),
 		fg
 	}: {
 		preset: FieldPreset;

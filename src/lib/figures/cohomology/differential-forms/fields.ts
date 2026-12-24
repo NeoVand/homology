@@ -2,6 +2,7 @@
 // in TypeScript (for numerics, probes and particle advection) and in GLSL
 // (for the line-integral-convolution shader). Keep the two in sync — the
 // constants live in one place (C) and are spliced into the GLSL source.
+import { localized } from '$lib/i18n';
 import type { Vec2 } from './calc';
 
 export interface FieldPreset {
@@ -175,6 +176,19 @@ export const fields: Record<string, FieldPreset> = {
 		blurb: 'Fluid is created on the left and swallowed on the right.'
 	}
 };
+
+// the Persian names; each field's `label` and `blurb` answer in the language of the page
+const persian: Record<string, Pick<FieldPreset, 'label' | 'blurb'>> = {
+	hills: { label: 'گرادیان', blurb: 'گرادیانِ چشم‌اندازی با دو تپه: هر پیکان درست رو به سربالایی است.' },
+	rotation: { label: 'دوران', blurb: 'دورانی صُلب: همهٔ صفحه پادساعتگرد می‌چرخد و هر چه دورتر، تندتر.' },
+	source: { label: 'چشمه', blurb: 'همه چیز رو به بیرون روان است، انگار در هر نقطه شارهٔ تازه‌ای پدید می‌آید.' },
+	saddle: { label: 'زین', blurb: 'شاره از بالا و پایین می‌رسد و به چپ و راست می‌رود.' },
+	shear: { label: 'برشی', blurb: 'خط‌های جریان راست‌اند، ولی بالا تندتر از پایین می‌رود: چرخ پره‌دار باز هم می‌چرخد.' },
+	vortex: { label: 'گرداب', blurb: 'گردابی گردِ نقطه‌ای که نیست: دور مبدأ می‌گردد، ولی هیچ‌جا چرخشی در خود ندارد.' },
+	eddies: { label: 'دو گردابه', blurb: 'گردابه‌ای پادساعتگرد در سمت راست و گردابه‌ای ساعتگرد در سمت چپ.' },
+	sourcesink: { label: 'چشمه و چاه', blurb: 'شاره در سمت چپ پدید می‌آید و در سمت راست ناپدید می‌شود.' }
+};
+for (const k of Object.keys(persian)) fields[k] = localized(fields[k], persian[k]);
 
 const f = (x: number) => (Number.isInteger(x) ? x.toFixed(1) : String(x));
 const v2 = (p: Vec2) => `vec2(${f(p[0])}, ${f(p[1])})`;

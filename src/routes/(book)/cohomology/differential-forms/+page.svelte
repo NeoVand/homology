@@ -79,7 +79,7 @@
 	<p>If \(F\) has a continuous derivative \(F'\) on \([a, b]\), then \(\displaystyle\int_a^b F'(x)\,dx = F(b) - F(a)\).</p>
 </Theorem>
 
-<Figure title="Adding up little rises" hint="Drag a and b · change the number of pieces" num="4.3.1">
+<Figure title="Adding up little rises" hint="Drag a and b · change the number of pieces · point at a piece" num="4.3.1">
 	<FtcFigure />
 	{#snippet caption()}Top: a road \(F\) and a gold broken line that starts at height \(F(a)\) and climbs, on each piece, by the rise that the slope predicts. Bottom: the slope \(F'\), with rectangles whose signed areas are those same predicted rises (rose ones, below the axis, count as negative). As the pieces get thinner, the gold line hugs the road and the total of the rectangles approaches the actual change \(F(b) - F(a)\), the teal bar at \(b\).{/snippet}
 </Figure>
@@ -457,7 +457,7 @@
 <div class="table-wrap">
 	<table>
 		<thead>
-			<tr><th>\(M\)</th><th>\(\omega\)</th><th>Stokes’ theorem becomes</th></tr>
+			<tr><th>\(M\)</th><th style="text-transform: none">\(\omega\)</th><th>Stokes’ theorem becomes</th></tr>
 		</thead>
 		<tbody>
 			<tr><td>an interval \([a,b]\)</td><td>a function \(F\)</td><td>\(F(b) - F(a) = \int_a^b F'\,dx\)</td></tr>

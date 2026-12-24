@@ -81,7 +81,7 @@
 <div class="planimeter" bind:clientWidth={width}>
 	<Svg
 		viewBox={narrow ? '44 6 460 394' : '0 0 640 400'}
-		maxHeight={480}
+		maxHeight={570}
 		label={t(
 			'A planimeter seen from above: a bar turns about a pivot, a second arm is hinged to it, its far end follows the outline of a region, and a small wheel on that arm rolls as it moves sideways.',
 			'پلانی‌متری که از بالا دیده می‌شود: میله‌ای دور یک میخ می‌چرخد، بازوی دومی به آن لولا شده، سرِ آزاد این بازو مرز ناحیه‌ای را دنبال می‌کند، و چرخ کوچکی روی همان بازو با حرکت پهلویی‌اش می‌چرخد.'

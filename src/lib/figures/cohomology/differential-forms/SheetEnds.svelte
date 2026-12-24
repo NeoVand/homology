@@ -7,6 +7,8 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { renderMathInText } from '$lib/katex/render';
+	import { isFa, isolateMath, num, t } from '$lib/i18n';
 	import { boundaryPiercings, endPresets, endsInside, total, type Box, type Rect, type Sheet } from './sheets';
 	import { clamp, type Vec2 } from './calc';
 
@@ -48,8 +50,8 @@
 			const n: Vec2 = [s.n[0] / nm, s.n[1] / nm];
 			const step = 0.85;
 			const off = (Math.abs(s.a[0] * 7.3 + s.a[1] * 3.1) % step) + 0.25;
-			for (let t = off; t < L; t += step) {
-				const p = px([s.a[0] + u[0] * t, s.a[1] + u[1] * t]);
+			for (let q = off; q < L; q += step) {
+				const p = px([s.a[0] + u[0] * q, s.a[1] + u[1] * q]);
 				d += `M ${p[0].toFixed(1)} ${p[1].toFixed(1)} l ${(n[0] * 5).toFixed(1)} ${(-n[1] * 5).toFixed(1)} `;
 			}
 		} else {
@@ -115,19 +117,23 @@
 		const [x1, y1] = rp.b;
 		const mx = (x0 + x1) / 2;
 		const my = (y0 + y1) / 2;
+		const l = 13; // half an arrow
 		const s = 6;
+		const o = 12; // outside the rectangle, clear of the crossing marks
 		// counterclockwise on screen: bottom → right, right ↑, top ←, left ↓
 		return [
-			`M ${mx - s} ${y1 - s} L ${mx + s * 0.6} ${y1} L ${mx - s} ${y1 + s}`,
-			`M ${x1 - s} ${my + s} L ${x1} ${my - s * 0.6} L ${x1 + s} ${my + s}`,
-			`M ${mx + s} ${y0 - s} L ${mx - s * 0.6} ${y0} L ${mx + s} ${y0 + s}`,
-			`M ${x0 - s} ${my - s} L ${x0} ${my + s * 0.6} L ${x0 + s} ${my - s}`
+			`M ${mx - l} ${y1 + o} H ${mx + l} m ${-s} ${-s} l ${s} ${s} l ${-s} ${s}`,
+			`M ${x1 + o} ${my + l} V ${my - l} m ${-s} ${s} l ${s} ${-s} l ${s} ${s}`,
+			`M ${mx + l} ${y0 - o} H ${mx - l} m ${s} ${-s} l ${-s} ${s} l ${s} ${s}`,
+			`M ${x0 - o} ${my - l} V ${my + l} m ${-s} ${-s} l ${s} ${s} l ${s} ${-s}`
 		];
 	});
+	/** a count with its sign, kept in order inside Persian text */
+	const signed = (n: number) => `\u2066${n > 0 ? '+' : n < 0 ? '−' : ''}${num(Math.abs(n))}\u2069`;
 </script>
 
 <div class="ends">
-	<Svg bind:svg viewBox="0 0 {W} {H}" maxHeight={500} label="A 1-form drawn as curves, with dots where curves begin, and a movable rectangle.">
+	<Svg bind:svg viewBox="0 0 {W} {H}" maxHeight={570} label={t('A 1-form drawn as curves, with dots where curves begin, and a movable rectangle.', 'یک ۱-فرم که با خم‌ها کشیده شده است، با نقطه‌هایی در آغاز خم‌ها، و مستطیلی که جابه‌جا می‌شود.')}>
 		<defs>
 			<clipPath id="ends-clip"><rect x="0" y="0" width={W} height={H} /></clipPath>
 		</defs>
@@ -157,7 +163,7 @@
 			class="probe"
 			role="slider"
 			tabindex="0"
-			aria-label="Probe rectangle: drag to move, arrow keys to nudge"
+			aria-label={t('Rectangle: drag it, or move it with the arrow keys', 'مستطیل: آن را بکشید یا با کلیدهای جهت جابه‌جا کنید')}
 			aria-valuenow={nE}
 			onpointerdown={(e) => down(e, 'move')}
 			onpointermove={move}
@@ -166,6 +172,7 @@
 			onkeydown={keyMove}
 		/>
 		{#each rectChevrons as d, i (i)}
+			<path {d} class="rchev dark" />
 			<path {d} class="rchev" />
 		{/each}
 		{#each pierce as p, i (i)}
@@ -181,7 +188,7 @@
 			transform="translate({rp.b[0]} {rp.b[1]})"
 			role="slider"
 			tabindex="-1"
-			aria-label="Resize the rectangle"
+			aria-label={t('Resize the rectangle', 'تغییر اندازهٔ مستطیل')}
 			aria-valuenow={0}
 			onpointerdown={(e) => down(e, 'size')}
 			onpointermove={move}
@@ -193,7 +200,7 @@
 		</g>
 	</Svg>
 	<Controls>
-		<Segmented bind:value={key} label="The 1-form" options={Object.values(endPresets).map((p) => ({ value: p.key, label: p.label }))} />
+		<Segmented bind:value={key} label={t('The 1-form', '۱-فرم')} options={Object.values(endPresets).map((p) => ({ value: p.key, label: isFa() ? isolateMath(p.label) : p.label }))} />
 	</Controls>
 	<div class="readout">
 		<div class="forms">
@@ -201,14 +208,17 @@
 			<TeX tex={P.dTeX} />
 		</div>
 		<div class="counts ui">
-			<div><span class="lbl">Net sheets piercing the boundary</span><b class="gold">{nP > 0 ? '+' : ''}{nP}</b></div>
-			<div><span class="lbl">Sheet-ends (dots) inside</span><b class="gold">{nE > 0 ? '+' : ''}{nE}</b></div>
+			<div><span class="lbl">{t('Net sheets piercing the boundary', 'شمار خالص ورقه‌هایی که از مرز می‌گذرند')}</span><b class="gold">{signed(nP)}</b></div>
+			<div><span class="lbl">{t('Sheet-ends (dots) inside', 'سرِ ورقه‌ها (نقطه‌ها) در درون')}</span><b class="gold">{signed(nE)}</b></div>
 		</div>
 		<p class="note">
 			{#if holeInside}
-				The rectangle surrounds the missing origin, so it is not a region of the punctured plane: rays pass out through its boundary although none of them ends inside. Stokes’ theorem does not apply here.
+				{t(
+					'The rectangle surrounds the missing origin, so it is not a region of the punctured plane: its boundary crosses all the rays in the same direction, although none of them ends inside. Stokes’ theorem does not apply here.',
+					'مستطیل مبدأ را، که نیست، در میان گرفته است و دیگر ناحیه‌ای از صفحهٔ سوراخ‌دار نیست: مرزش از همهٔ پرتوها در یک جهت می‌گذرد، با آنکه هیچ‌کدام درون آن پایان نمی‌یابد. قضیهٔ استوکس اینجا به کار نمی‌آید.'
+				)}
 			{:else}
-				{P.note}
+				{@html renderMathInText(P.note)}
 			{/if}
 		</p>
 	</div>
@@ -263,6 +273,11 @@
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		pointer-events: none;
+	}
+	.rchev.dark {
+		stroke: #0a0f22;
+		stroke-width: 7;
+		stroke-opacity: 0.85;
 	}
 	.pp {
 		fill: var(--green);

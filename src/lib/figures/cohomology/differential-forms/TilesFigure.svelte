@@ -187,7 +187,7 @@
 	</Svg>
 	<div class="note">
 		{#if step === 0}
-			<p>\(\displaystyle\oint_{\square} \mathbf F\cdot d\mathbf r \;\approx\; \operatorname{curl}\mathbf F \times \text{area}\)</p>
+			{#if isFa()}<p>\(\displaystyle\oint_{\square} \mathbf F\cdot d\mathbf r \;\approx\; \operatorname{curl}\mathbf F \times \text{مساحت}\)</p>{:else}<p>\(\displaystyle\oint_{\square} \mathbf F\cdot d\mathbf r \;\approx\; \operatorname{curl}\mathbf F \times \text{area}\)</p>{/if}
 			<p>{t('Walk once round a small square, counterclockwise.', 'یک دور پادساعتگرد گرد مربعی کوچک بزنید.')}</p>
 		{:else if step === 1}
 			<p>\(\displaystyle\oint_{\square} \;+\; \oint_{\square}\)</p>

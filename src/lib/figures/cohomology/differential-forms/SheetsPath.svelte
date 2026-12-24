@@ -8,6 +8,7 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { isFa, isolateMath, num, t } from '$lib/i18n';
 	import { exactPresets, crossings, type Box } from './sheets';
 	import { clamp, fmtTeX, type Vec2 } from './calc';
 
@@ -29,10 +30,10 @@
 		const Q: Vec2 = [2 * M[0] - (A[0] + B[0]) / 2, 2 * M[1] - (A[1] + B[1]) / 2];
 		const out: Vec2[] = [];
 		for (let i = 0; i <= 500; i++) {
-			const t = i / 500;
+			const s = i / 500;
 			out.push([
-				(1 - t) ** 2 * A[0] + 2 * t * (1 - t) * Q[0] + t * t * B[0],
-				(1 - t) ** 2 * A[1] + 2 * t * (1 - t) * Q[1] + t * t * B[1]
+				(1 - s) ** 2 * A[0] + 2 * s * (1 - s) * Q[0] + s * s * B[0],
+				(1 - s) ** 2 * A[1] + 2 * s * (1 - s) * Q[1] + s * s * B[1]
 			]);
 		}
 		return out;
@@ -101,7 +102,7 @@
 </script>
 
 <div class="sheets" bind:clientWidth={width}>
-	<Svg bind:svg viewBox="0 0 {W} {H}" maxHeight={500} label="Level lines of a function, and a path crossing them.">
+	<Svg bind:svg viewBox="0 0 {W} {H}" maxHeight={570} label={t('Level lines of a function, and a path crossing them.', 'خط‌های تراز یک تابع، و مسیری که از آن‌ها می‌گذرد.')}>
 		<g class="levels">
 			{#each levels as l, i (i)}
 				<path d={levelD(l)} />
@@ -129,7 +130,7 @@
 				transform="translate({q[0]} {q[1]})"
 				role="slider"
 				tabindex="0"
-				aria-label={h.w === 'M' ? 'Bend the path' : `Endpoint ${h.w}`}
+				aria-label={h.w === 'M' ? t('Bend the path', 'خم کردن مسیر') : t(`Endpoint ${h.w}`, `سرِ ${h.w}`)}
 				aria-valuenow={0}
 				onpointerdown={(e) => down(e, h.w)}
 				onpointermove={move}
@@ -146,22 +147,23 @@
 		{/each}
 	</Svg>
 	<Controls>
-		<Segmented bind:value={key} label="The 1-form" options={Object.values(exactPresets).map((p) => ({ value: p.key, label: p.label }))} />
+		<Segmented bind:value={key} label={t('The 1-form', '۱-فرم')} options={Object.values(exactPresets).map((p) => ({ value: p.key, label: isFa() ? isolateMath(p.label) : p.label }))} />
 	</Controls>
 	<div class="readout">
 		<div class="cell">
-			<span class="cap ui">The form and its function</span>
+			<span class="cap ui">{t('The form and its function', 'فرم و تابعِ آن')}</span>
 			<TeX tex={String.raw`\omega = ${P.omegaTeX} = d\big(${P.fTeX}\big)`} />
 		</div>
 		<div class="cell">
-			<span class="cap ui">Sheets crossed</span>
+			<span class="cap ui">{t('Sheets crossed', 'ورقه‌هایی که مسیر از آن‌ها می‌گذرد')}</span>
 			<span class="counts">
-				<span class="p">{c.pos} forward</span> · <span class="m">{c.neg} backward</span> · net <b>{c.net}</b>
-				<span class="worth">(each sheet is worth ε = {P.eps})</span>
+				<span class="p">{t(`${c.pos} forward`, `${num(c.pos)} رو به جلو`)}</span> · <span class="m">{t(`${c.neg} backward`, `${num(c.neg)} رو به عقب`)}</span> ·
+				{t('net', 'خالص')} <b>{num(c.net)}</b>
+				<span class="worth">{#if isFa()}(هر ورقه به اندازهٔ \(\varepsilon\) می‌ارزد؛ اینجا <TeX tex={`\\varepsilon = ${P.eps}`} />){:else}(each sheet is worth <TeX tex={`\\varepsilon = ${P.eps}`} />){/if}</span>
 			</span>
 		</div>
 		<div class="cell">
-			<span class="cap ui">The line integral</span>
+			<span class="cap ui">{t('The line integral', 'انتگرال خط')}</span>
 			<TeX tex={String.raw`\int_\gamma \omega = f(B) - f(A) = ${fmtTeX(exact, 2)} \;\approx\; ${c.net}\times ${P.eps}`} />
 		</div>
 	</div>

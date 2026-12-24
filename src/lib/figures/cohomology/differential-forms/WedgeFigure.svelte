@@ -7,17 +7,16 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { isFa, t } from '$lib/i18n';
 	import { clamp, fmtTeX, type Vec2 } from './calc';
 
 	const W = 640;
 	const H = 380;
 	const S = 80;
 	const O: Vec2 = [250, 250];
-	// On a narrow plate the drawing is scaled down: its labels and handles grow (k ≥ 1), and
-	// the orientation note moves below the picture.
+	// On a narrow plate the drawing is scaled down: its labels and handles grow (k ≥ 1).
 	let width = $state(640);
 	const k = $derived(Math.min(1.7, Math.max(1, (0.9 * W) / (width || W))));
-	const narrow = $derived(k > 1.2);
 	const px = (p: Vec2): Vec2 => [O[0] + p[0] * S, O[1] - p[1] * S];
 	const wx = (x: number, y: number): Vec2 => [(x - O[0]) / S, (O[1] - y) / S];
 	const snap = (v: number) => Math.round(v * 4) / 4;
@@ -79,31 +78,41 @@
 		if (w === 'u') u = val;
 		else v = val;
 	}
+	// unit squares, so that areas can be counted
 	const grid = (() => {
 		let d = '';
-		for (let x = -3; x <= 4.5; x += 0.5) d += `M ${px([x, -3])[0]} 0 V ${H} `;
-		for (let y = -2.5; y <= 3; y += 0.5) d += `M 0 ${px([0, y])[1]} H ${W} `;
+		for (let x = -3; x <= 4; x++) d += `M ${px([x, 0])[0]} 0 V ${H} `;
+		for (let y = -1; y <= 3; y++) d += `M 0 ${px([0, y])[1]} H ${W} `;
 		return d;
 	})();
+	const fine = (() => {
+		let d = '';
+		for (let x = -2.5; x <= 4.5; x++) d += `M ${px([x, 0])[0]} 0 V ${H} `;
+		for (let y = -1.5; y <= 2.5; y++) d += `M 0 ${px([0, y])[1]} H ${W} `;
+		return d;
+	})();
+	/** an arrow from the origin: its shaft, and a head whose point is the tip */
+	const arrow = (p: Vec2) => {
+		const [x, y] = px(p);
+		const l = Math.hypot(x - O[0], y - O[1]);
+		if (l < 1) return { x, y, head: '' };
+		const [ux, uy] = [(x - O[0]) / l, (y - O[1]) / l];
+		const h = 15 * Math.min(k, 1.4);
+		const at = (a: number, b: number) => `${(x - ux * a - uy * b).toFixed(1)} ${(y - uy * a + ux * b).toFixed(1)}`;
+		return { x: x - ux * h * 0.8, y: y - uy * h * 0.8, head: `M${at(0, 0)}L${at(h, h * 0.42)}L${at(h * 0.8, 0)}L${at(h, -h * 0.42)}Z` };
+	};
 	const n = (x: number) => fmtTeX(x, 2).replace(/\.?0+$/, '') || '0';
-	const signTeX = $derived(
-		sign > 0
-			? String.raw`\text{positive: } \mathbf v \text{ is counterclockwise from } \mathbf u`
-			: sign < 0
-				? String.raw`\text{negative: } \mathbf v \text{ is clockwise from } \mathbf u`
-				: String.raw`\text{flat: no area at all}`
-	);
-	const signColor = $derived(sign > 0 ? 'var(--gold-bright)' : sign < 0 ? 'var(--rose)' : 'var(--ink-dim)');
 </script>
 
 <div class="wedge" bind:clientWidth={width}>
-	<Svg bind:svg viewBox="0 0 {W} {H}" maxHeight={460} label="Two draggable vectors u and v and the parallelogram they span, shaded by its signed area.">
+	<Svg bind:svg viewBox="0 0 {W} {H}" maxHeight={550} label={t('Two draggable arrows u and v and the parallelogram they span, shaded by its signed area.', 'دو پیکان u و v که می‌شود آن‌ها را کشید، و متوازی‌الاضلاعی که می‌سازند، رنگ‌شده با مساحت علامت‌دارش.')}>
 		<defs>
 			<pattern id="wedge-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
 				<rect width="8" height="8" fill="rgba(242,141,182,0.12)" />
 				<line x1="0" y1="0" x2="0" y2="8" stroke="rgba(242,141,182,0.55)" stroke-width="2" />
 			</pattern>
 		</defs>
+		<path d={fine} class="fine" />
 		<path d={grid} class="grid" />
 		<line x1="0" y1={O[1]} x2={W} y2={O[1]} class="axis" />
 		<line x1={O[0]} y1="0" x2={O[0]} y2={H} class="axis" />
@@ -119,45 +128,51 @@
 
 		<!-- vectors -->
 		{#each [{ w: 'u' as const, p: u, c: 'var(--gold-bright)' }, { w: 'v' as const, p: v, c: 'var(--teal)' }] as vec (vec.w)}
-			{@const t = px(vec.p)}
-			<line x1={O[0]} y1={O[1]} x2={t[0]} y2={t[1]} stroke={vec.c} class="vec" marker-end={vec.w === 'u' ? 'url(#arrow-gold)' : 'url(#arrow-teal)'} />
+			{@const tip = px(vec.p)}
+			{@const a = arrow(vec.p)}
+			{@const l = Math.hypot(vec.p[0], vec.p[1]) || 1}
 			<g
 				class="tip"
-				transform="translate({t[0]} {t[1]})"
 				role="slider"
 				tabindex="0"
-				aria-label="Vector {vec.w}: drag or use arrow keys"
+				aria-label={t(`Arrow ${vec.w}: drag it or use the arrow keys`, `پیکان ${vec.w}: آن را بکشید یا از کلیدهای جهت استفاده کنید`)}
 				aria-valuenow={vec.p[0]}
+				aria-valuetext="({vec.p[0]}, {vec.p[1]})"
 				onpointerdown={(e) => down(e, vec.w)}
 				onpointermove={move}
 				onpointerup={() => (drag = null)}
 				onpointercancel={() => (drag = null)}
 				onkeydown={(e) => key(e, vec.w)}
 			>
-				<circle r={18 * k} class="hit" />
-				<circle r={11 * Math.min(k, 1.4)} style="stroke:{vec.c}" class="knob" />
-				<SvgTeX x={14 * k} y={-16 * k} tex={String.raw`\mathbf ${vec.w}`} color={vec.c} size={18 * k} w={30 * k} h={26 * k} />
+				<circle cx={tip[0]} cy={tip[1]} r={20 * k} class="hit" />
+				<circle cx={tip[0]} cy={tip[1]} r={14 * Math.min(k, 1.4)} style="stroke:{vec.c}" class="knob" />
+				<line x1={O[0]} y1={O[1]} x2={a.x} y2={a.y} stroke={vec.c} class="vec" />
+				<path d={a.head} fill={vec.c} />
+				<SvgTeX
+					x={tip[0] + (26 * k * vec.p[0]) / l}
+					y={tip[1] - (26 * k * vec.p[1]) / l}
+					tex={String.raw`\mathbf ${vec.w}`}
+					color={vec.c}
+					size={19 * k}
+					w={30 * k}
+					h={26 * k}
+				/>
 			</g>
 		{/each}
-		{#if !narrow}
-			<SvgTeX
-				x={W - 120}
-				y={36}
-				tex={signTeX}
-				color={signColor}
-				size={14}
-				w={230}
-				h={24}
-			/>
-		{/if}
 	</Svg>
-	{#if narrow}
-		<div class="signnote" style:color={signColor}><TeX tex={signTeX} /></div>
-	{/if}
+	<div class="sign ui" class:pos={sign > 0} class:neg={sign < 0} aria-live="polite">
+		{#if sign > 0}
+			{#if isFa()}<b>مثبت:</b> چرخش از \(\mathbf u\) به \(\mathbf v\) پادساعتگرد است{:else}<b>positive:</b> \(\mathbf v\) is counterclockwise from \(\mathbf u\){/if}
+		{:else if sign < 0}
+			{#if isFa()}<b>منفی:</b> چرخش از \(\mathbf u\) به \(\mathbf v\) ساعتگرد است{:else}<b>negative:</b> \(\mathbf v\) is clockwise from \(\mathbf u\){/if}
+		{:else}
+			{t('flat: no area at all', 'تخت: هیچ مساحتی ندارد')}
+		{/if}
+	</div>
 	<Controls>
-		<Button variant="subtle" onclick={() => ([u, v] = [v, u])}>Swap u and v</Button>
-		<Button variant="subtle" onclick={() => (v = [u[0] * 0.5, u[1] * 0.5])}>Make v parallel to u</Button>
-		<Button variant="subtle" onclick={() => ((u = [2, 0.5]), (v = [0.75, 1.75]))}>Reset</Button>
+		<Button variant="subtle" onclick={() => ([u, v] = [v, u])}>{t('Swap u and v', 'جابه‌جا کردن u و v')}</Button>
+		<Button variant="subtle" onclick={() => (v = [u[0] * 0.5, u[1] * 0.5])}>{t('Make v parallel to u', 'موازی کردن v با u')}</Button>
+		<Button variant="subtle" onclick={() => ((u = [2, 0.5]), (v = [0.75, 1.75]))}>{t('Reset', 'از نو')}</Button>
 	</Controls>
 	<div class="readout">
 		<TeX
@@ -168,8 +183,12 @@
 </div>
 
 <style>
+	.fine {
+		stroke: rgba(116, 169, 255, 0.07);
+		stroke-width: 1;
+	}
 	.grid {
-		stroke: rgba(116, 169, 255, 0.08);
+		stroke: rgba(116, 169, 255, 0.22);
 		stroke-width: 1;
 	}
 	.axis {
@@ -227,9 +246,17 @@
 		border-top: 1px solid var(--line-faint);
 		overflow-x: auto;
 	}
-	.signnote {
+	.sign {
+		padding: 0.55rem 1rem;
 		text-align: center;
 		font-size: 0.9rem;
-		padding: 0.3rem 1rem 0;
+		color: var(--ink-dim);
+		border-top: 1px solid var(--line-faint);
+	}
+	.sign.pos b {
+		color: var(--gold-bright);
+	}
+	.sign.neg b {
+		color: var(--rose);
 	}
 </style>

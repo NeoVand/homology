@@ -3,6 +3,7 @@
 	// FieldView (pixel coordinates). Drag the round handles to reshape it, or
 	// the diamond in the middle to move it. Keyboard: focus a handle and use
 	// the arrow keys.
+	import { num, t } from '$lib/i18n';
 	import type { FieldViewport } from './FieldView.svelte';
 	import { closedCatmullRom, centroid, type Vec2 } from './calc';
 
@@ -132,7 +133,7 @@
 		transform="translate({ctr[0]} {ctr[1]})"
 		role="slider"
 		tabindex="0"
-		aria-label="Move the whole loop (arrow keys)"
+		aria-label={t('Move the whole loop (arrow keys)', 'جابه‌جا کردن کل طوقه (کلیدهای جهت)')}
 		aria-valuenow={0}
 		onpointerdown={(e) => down(e, -1)}
 		onpointermove={(e) => move(e, -1)}
@@ -150,7 +151,7 @@
 			transform="translate({q[0]} {q[1]})"
 			role="slider"
 			tabindex="0"
-			aria-label="Loop control point {i + 1} (arrow keys move it)"
+			aria-label={t(`Loop control point ${i + 1} (arrow keys move it)`, `دستگیرهٔ ${num(i + 1)} طوقه (با کلیدهای جهت جابه‌جا می‌شود)`)}
 			aria-valuenow={i}
 			onpointerdown={(e) => down(e, i)}
 			onpointermove={(e) => move(e, i)}

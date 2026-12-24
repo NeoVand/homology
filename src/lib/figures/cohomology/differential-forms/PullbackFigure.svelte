@@ -5,6 +5,7 @@
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { isFa, t } from '$lib/i18n';
 	import { clamp, fmtTeX } from './calc';
 
 	const DR = 0.25;
@@ -18,11 +19,11 @@
 	// left panel: (r, θ) rectangle
 	const L = { x: 40, y: 22, w: 240, h: 270 };
 	const lx = (r: number) => L.x + (r / 2) * L.w;
-	const ly = (t: number) => L.y + L.h - (t / (2 * Math.PI)) * L.h;
+	const ly = (a: number) => L.y + L.h - (a / (2 * Math.PI)) * L.h;
 	// right panel: the plane
 	const C = { x: 160, y: 158, s: 66 };
-	const rx = (r: number, t: number) => C.x + C.s * r * Math.cos(t);
-	const ry = (r: number, t: number) => C.y - C.s * r * Math.sin(t);
+	const rx = (r: number, a: number) => C.x + C.s * r * Math.cos(a);
+	const ry = (r: number, a: number) => C.y - C.s * r * Math.sin(a);
 
 	const r0 = $derived(i * DR);
 	const t0 = $derived(j * DT);
@@ -46,18 +47,18 @@
 	function setFromLeft(e: PointerEvent) {
 		const p = pt(e, lsvg!);
 		const r = ((p.x - L.x) / L.w) * 2;
-		const t = ((L.y + L.h - p.y) / L.h) * 2 * Math.PI;
+		const a = ((L.y + L.h - p.y) / L.h) * 2 * Math.PI;
 		i = clamp(Math.floor(r / DR), 0, NR - 1);
-		j = clamp(Math.floor(t / DT), 0, NT - 1);
+		j = clamp(Math.floor(a / DT), 0, NT - 1);
 	}
 	function setFromRight(e: PointerEvent) {
 		const p = pt(e, rsvg!);
 		const x = (p.x - C.x) / C.s;
 		const y = (C.y - p.y) / C.s;
-		let t = Math.atan2(y, x);
-		if (t < 0) t += 2 * Math.PI;
+		let a = Math.atan2(y, x);
+		if (a < 0) a += 2 * Math.PI;
 		i = clamp(Math.floor(Math.hypot(x, y) / DR), 0, NR - 1);
-		j = clamp(Math.floor(t / DT), 0, NT - 1);
+		j = clamp(Math.floor(a / DT), 0, NT - 1);
 	}
 	function down(e: PointerEvent, which: 'l' | 'r') {
 		dragging = which;
@@ -86,12 +87,12 @@
 
 <div class="pull">
 	<div class="pb-panel">
-		<Svg bind:svg={lsvg} viewBox="0 0 300 330" maxHeight={340} label="The rectangle of polar coordinates r and theta, with one highlighted grid cell.">
+		<Svg bind:svg={lsvg} viewBox="0 0 300 330" maxHeight={340} label={t('The rectangle of polar coordinates r and theta, with one highlighted grid cell.', 'مستطیل مختصات قطبیِ r و تتا، با یک خانهٔ برجستهٔ شبکه.')}>
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 			<g
 				role="slider"
 				tabindex="0"
-				aria-label="Grid cell: arrow keys move it"
+				aria-label={t('Grid cell: arrow keys move it', 'خانهٔ شبکه: کلیدهای جهت جابه‌جایش می‌کنند')}
 				aria-valuenow={i}
 				class="pad"
 				onpointerdown={(e) => down(e, 'l')}
@@ -119,13 +120,19 @@
 		</Svg>
 	</div>
 	<div class="arrows" aria-hidden="true">
-		<div class="fwd"><TeX tex={String.raw`\xrightarrow{\ \varphi\ }`} /></div>
-		<div class="hint ui">points go forward</div>
-		<div class="bwd"><TeX tex={String.raw`\xleftarrow{\ \varphi^*\ }`} /></div>
-		<div class="hint ui">forms come back</div>
+		<div class="way fwd">
+			<TeX class="across" tex={String.raw`\xrightarrow{\ \ \varphi\ \ }`} />
+			<TeX class="along" tex={String.raw`\Big\downarrow\,\varphi`} />
+			<span class="ui">{t('points go forward', 'نقطه‌ها پیش می‌روند')}</span>
+		</div>
+		<div class="way bwd">
+			<TeX class="across" tex={String.raw`\xleftarrow{\ \ \varphi^*\ \ }`} />
+			<TeX class="along" tex={String.raw`\Big\uparrow\,\varphi^*`} />
+			<span class="ui">{t('forms come back', 'فرم‌ها پس می‌آیند')}</span>
+		</div>
 	</div>
 	<div class="pb-panel">
-		<Svg bind:svg={rsvg} viewBox="0 0 320 330" maxHeight={340} label="The plane with its polar grid; the image of the highlighted cell is a curved wedge.">
+		<Svg bind:svg={rsvg} viewBox="0 0 320 330" maxHeight={340} label={t('The plane with its polar grid; the image of the highlighted cell is a curved wedge.', 'صفحه با شبکهٔ قطبی‌اش؛ نگارهٔ خانهٔ برجسته، تکه‌ای خمیده است.')}>
 			<!-- svelte-ignore a11y_no_static_element_interactions -->
 			<g class="pad" onpointerdown={(e) => down(e, 'r')} onpointermove={move} onpointerup={() => (dragging = null)} onpointercancel={() => (dragging = null)}>
 				<circle cx={C.x} cy={C.y} r={C.s * 2.25} class="bg" />
@@ -145,17 +152,19 @@
 </div>
 <div class="readout">
 	<div>
-		<span class="cap ui">area of the cell in the (r, θ) rectangle</span>
+		<span class="cap ui">{#if isFa()}مساحت خانه در مستطیلِ \((r, \theta)\){:else}area of the cell in the \((r, \theta)\) rectangle{/if}</span>
 		<TeX tex={String.raw`\Delta r\,\Delta\theta = ${fmtTeX(DR, 2)}\times ${fmtTeX(DT, 3)} = ${fmtTeX(DR * DT, 3)}`} />
 	</div>
 	<div>
-		<span class="cap ui">area of its image in the plane</span>
+		<span class="cap ui">{t('area of its image in the plane', 'مساحت نگارهٔ آن در صفحه')}</span>
 		<TeX tex={String.raw`\bar r\,\Delta r\,\Delta\theta = ${fmtTeX(r0 + DR / 2, 3)}\times ${fmtTeX(DR * DT, 3)} = ${fmtTeX(imageArea, 3)}`} />
 	</div>
 </div>
 
 <style>
+	/* φ runs from the rectangle to the plane: the panels keep their places in either language */
 	.pull {
+		direction: ltr;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -171,22 +180,29 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 0.1rem;
-		font-size: 1.15rem;
+		gap: 1.1rem;
+		font-size: 1.3rem;
 		padding: 0 0.4rem;
+	}
+	.way {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.15rem;
+	}
+	.way > .ui {
+		font-size: 0.78rem;
+		color: var(--ink-dim);
+	}
+	/* where the panels stand one above the other the arrows run down and up */
+	.way :global(.along) {
+		display: none;
 	}
 	.fwd {
 		color: var(--violet);
 	}
 	.bwd {
 		color: var(--gold-bright);
-		margin-top: 0.5rem;
-	}
-	.hint {
-		font-size: 0.66rem;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: var(--ink-faint);
 	}
 	.pad {
 		cursor: pointer;
@@ -229,9 +245,7 @@
 		gap: 0.2rem;
 	}
 	.cap {
-		font-size: 0.66rem;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
+		font-size: 0.8rem;
 		color: var(--gold);
 	}
 	@media (max-width: 640px) {
@@ -240,7 +254,13 @@
 		}
 		.arrows {
 			flex-direction: row;
-			gap: 0.8rem;
+			gap: 2.2rem;
+		}
+		.way :global(.along) {
+			display: inline;
+		}
+		.way :global(.across) {
+			display: none;
 		}
 	}
 </style>

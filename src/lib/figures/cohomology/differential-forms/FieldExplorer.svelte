@@ -10,8 +10,7 @@
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-
-
+	import { isFa, t } from '$lib/i18n';
 
 	const order = ['hills', 'rotation', 'source', 'saddle', 'shear', 'vortex'];
 	let key = $state('hills');
@@ -27,15 +26,6 @@
 	const F = $derived(preset.F(probe[0], probe[1]));
 	const curl = $derived(preset.curl(probe[0], probe[1]));
 	const div = $derived(preset.div(probe[0], probe[1]));
-	const potentialNote = $derived(
-		overlay === 3
-			? preset.potential
-				? 'Teal curves: level lines of a potential f with ∇f = F.'
-				: key === 'vortex'
-					? 'Teal rays: level lines of the angle θ — a potential that exists only locally.'
-					: 'No potential exists for this field: it swirls.'
-			: ''
-	);
 
 	// paddle wheel: the fluid's local angular velocity is ½·curl
 	onMount(() => {
@@ -112,7 +102,7 @@
 <svelte:window bind:innerWidth />
 
 <div class="explorer" bind:this={root}>
-	<FieldView {preset} {overlay} {height} label="An animated vector field: glowing particles flow along the arrows of the chosen field.">
+	<FieldView {preset} {overlay} {height} label={t('An animated vector field: glowing particles flow along the arrows of the chosen field.', 'میدان برداریِ زنده‌ای که ذره‌های درخشان در راستای پیکان‌هایش جاری‌اند.')}>
 		{#snippet fg(v)}
 			{@const c = v.toPx(probe)}
 			{@const R = 22}
@@ -137,7 +127,7 @@
 					transform="translate({c[0]} {c[1]})"
 					role="slider"
 					tabindex="0"
-					aria-label="Paddle-wheel probe; use arrow keys to move it"
+					aria-label={t('Paddle wheel; the arrow keys move it', 'چرخ پره‌دار؛ کلیدهای جهت جابه‌جایش می‌کنند')}
 					aria-valuenow={curl}
 					onpointerdown={down}
 					onpointermove={(e) => move(e, v)}
@@ -155,30 +145,42 @@
 					</g>
 					<circle r="3.5" class="hub" />
 				</g>
-				{#if potentialNote}
-					<text x="14" y={v.h - 14} class="note">{potentialNote}</text>
-				{/if}
-				{#if overlay === 1}
-					<text x="14" y={v.h - 14} class="note"><tspan class="rose">rose</tspan> = counterclockwise swirl (curl &gt; 0) · <tspan class="teal">teal</tspan> = clockwise (curl &lt; 0)</text>
-				{:else if overlay === 2}
-					<text x="14" y={v.h - 14} class="note"><tspan class="gold">gold</tspan> = spreading out (div &gt; 0) · <tspan class="blue">blue</tspan> = converging (div &lt; 0)</text>
-				{/if}
 			</svg>
 		{/snippet}
 	</FieldView>
+	<div class="legend ui">
+		{#if overlay === 1}
+			<span><i class="rose"></i>{t('counterclockwise swirl', 'چرخش پادساعتگرد')} <TeX tex={String.raw`(\operatorname{curl} > 0)`} /></span>
+			<span><i class="teal"></i>{t('clockwise swirl', 'چرخش ساعتگرد')} <TeX tex={String.raw`(\operatorname{curl} < 0)`} /></span>
+		{:else if overlay === 2}
+			<span><i class="gold"></i>{t('spreading out', 'واگرا')} <TeX tex={String.raw`(\operatorname{div} > 0)`} /></span>
+			<span><i class="blue"></i>{t('converging', 'همگرا')} <TeX tex={String.raw`(\operatorname{div} < 0)`} /></span>
+		{:else if overlay === 3}
+			{#if preset.potential}
+				<span><i class="teal"></i>{#if isFa()}خط‌های ترازِ پتانسیلی مانند \(f\) با \(\nabla f = \mathbf F\){:else}level lines of a potential \(f\) with \(\nabla f = \mathbf F\){/if}</span>
+			{:else if key === 'vortex'}
+				<span><i class="teal"></i>{#if isFa()}خط‌های ترازِ زاویهٔ \(\theta\)، پتانسیلی که فقط به‌طور موضعی وجود دارد{:else}level lines of the angle \(\theta\), a potential that exists only locally{/if}</span>
+			{:else}
+				<span>{t('This field has no potential: it swirls.', 'این میدان پتانسیل ندارد: می‌چرخد.')}</span>
+			{/if}
+		{:else}
+			<span><i class="slow"></i>{t('slow', 'کند')}</span>
+			<span><i class="fast"></i>{t('fast', 'تند')}</span>
+		{/if}
+	</div>
 	<Controls>
-		<Segmented bind:value={key} label="Field" options={order.map((k) => ({ value: k, label: fields[k].label }))} />
+		<Segmented bind:value={key} label={t('Field', 'میدان')} options={order.map((k) => ({ value: k, label: fields[k].label }))} />
 		<Segmented
 			bind:value={overlay}
-			label="Colour by"
+			label={t('Colour by', 'رنگ بر پایهٔ')}
 			options={[
-				{ value: 0, label: 'Speed' },
-				{ value: 1, label: 'Curl' },
-				{ value: 2, label: 'Divergence' },
-				{ value: 3, label: 'Potential' }
+				{ value: 0, label: t('Speed', 'تندی') },
+				{ value: 1, label: t('Curl', 'کرل') },
+				{ value: 2, label: t('Divergence', 'دیورژانس') },
+				{ value: 3, label: t('Potential', 'پتانسیل') }
 			]}
 		/>
-		<Toggle bind:checked={arrows} label="Arrows" />
+		<Toggle bind:checked={arrows} label={t('Arrows', 'پیکان‌ها')} />
 	</Controls>
 	<div class="readout ui">
 		<div class="col">
@@ -190,11 +192,9 @@
 			</div>
 		</div>
 		<div class="col probe-read">
-			<div class="lbl">Paddle wheel at <TeX tex={v2tex(probe)} /></div>
+			<div class="lbl">{t('Paddle wheel at', 'چرخ پره‌دار در')} <TeX tex={v2tex(probe)} /></div>
 			<div><TeX tex={String.raw`\mathbf F = ${v2tex(F)}`} /></div>
-			<div>
-				<TeX tex={String.raw`\operatorname{curl} = ${fmt(curl, 2)}`} />, <TeX tex={String.raw`\operatorname{div} = ${fmt(div, 2)}`} />
-			</div>
+			<div><TeX tex={String.raw`\operatorname{curl} = ${fmt(curl, 2)}, \quad \operatorname{div} = ${fmt(div, 2)}`} /></div>
 		</div>
 	</div>
 </div>
@@ -249,25 +249,41 @@
 	.hub {
 		fill: #fff6df;
 	}
-	.note {
-		fill: rgba(235, 229, 213, 0.85);
-		font-family: var(--font-ui);
-		font-size: 12px;
-		paint-order: stroke;
-		stroke: rgba(4, 6, 14, 0.85);
-		stroke-width: 3px;
+	.legend {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 1.4rem;
+		min-height: 2.5rem;
+		padding: 0.45rem 1.25rem;
+		font-size: 0.82rem;
+		color: var(--ink-dim);
+		border-top: 1px solid var(--line-faint);
 	}
-	.note .rose {
-		fill: var(--rose);
+	.legend i {
+		display: inline-block;
+		width: 0.65rem;
+		height: 0.65rem;
+		margin-inline-end: 0.45rem;
+		border-radius: 50%;
 	}
-	.note .teal {
-		fill: var(--teal);
+	.legend .slow {
+		background: #336bd9;
 	}
-	.note .gold {
-		fill: var(--gold-bright);
+	.legend .fast {
+		background: #ffd180;
 	}
-	.note .blue {
-		fill: var(--blue);
+	.legend .rose {
+		background: var(--rose);
+	}
+	.legend .teal {
+		background: var(--teal);
+	}
+	.legend .gold {
+		background: var(--gold-bright);
+	}
+	.legend .blue {
+		background: var(--blue);
 	}
 	.readout {
 		display: grid;
