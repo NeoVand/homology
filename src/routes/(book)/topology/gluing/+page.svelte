@@ -500,7 +500,7 @@
 	contain Möbius bands — look at the vertical strip in the middle of the Klein bottle’s square, glued with a flip — so they have
 	only one side, and cannot have an inside and an outside. The full proof, when it comes, is startlingly algebraic: the
 	\(\Z/2\) in the Klein bottle’s homology, promised above, is exactly what forbids it a place in ordinary space
-	<Cite k="hatcher2002" loc="Cor. 3.46" />.
+	<Cite k="hatcher2002" loc="Cor. 3.45" />.
 </p>
 <p>
 	The second statement has a lovely picture. A fourth dimension means a fourth number attached to every point. Show it as a
