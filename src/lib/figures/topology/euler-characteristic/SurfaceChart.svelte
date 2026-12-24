@@ -1,150 +1,245 @@
 <script lang="ts">
-	// Figure: the classification of closed surfaces as a chart. Columns are values
-	// of χ, rows are orientable / non-orientable; every closed surface sits in
-	// exactly one cell.
+	// Figure: the classification of closed surfaces as a chart. One direction is χ, the other orientable or not;
+	// every closed connected surface sits in exactly one cell. From any surface one can go on by adding a handle
+	// (χ − 2) or a cross-cap (χ − 1); an arrow shows the step.
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import Button from '$lib/components/ui/Button.svelte';
+	import { isFa, num, t } from '$lib/i18n';
+	import { addCrossCap, addHandle, chainOutline, chiOf, type ClosedSurface } from './surfaces';
 
-	interface Cell {
-		chi: number;
-		orientable: boolean;
-		name: string;
-		tex: string;
-		/** number of handles (orientable) or cross-caps */
-		n: number;
-		word: string;
-		cells: string;
-	}
-	const cells: Cell[] = [
-		{ chi: 2, orientable: true, name: 'the sphere', tex: 'S^2', n: 0, word: 'aa^{-1}', cells: '1 - 0 + 1 = 2' },
-		{ chi: 0, orientable: true, name: 'the torus', tex: 'T^2', n: 1, word: 'aba^{-1}b^{-1}', cells: '1 - 2 + 1 = 0' },
-		{
-			chi: -2,
-			orientable: true,
-			name: 'the genus-2 surface',
-			tex: '\\Sigma_2',
-			n: 2,
-			word: 'a_1b_1a_1^{-1}b_1^{-1}\\,a_2b_2a_2^{-1}b_2^{-1}',
-			cells: '1 - 4 + 1 = -2'
-		},
-		{
-			chi: -4,
-			orientable: true,
-			name: 'the genus-3 surface',
-			tex: '\\Sigma_3',
-			n: 3,
-			word: 'a_1b_1a_1^{-1}b_1^{-1}\\,a_2b_2a_2^{-1}b_2^{-1}\\,a_3b_3a_3^{-1}b_3^{-1}',
-			cells: '1 - 6 + 1 = -4'
-		},
-		{ chi: 1, orientable: false, name: 'the projective plane', tex: '\\RP^2', n: 1, word: 'aa', cells: '1 - 1 + 1 = 1' },
-		{ chi: 0, orientable: false, name: 'the Klein bottle', tex: 'K', n: 2, word: 'aabb \\;(\\text{or } abab^{-1})', cells: '1 - 2 + 1 = 0' },
-		{ chi: -1, orientable: false, name: 'three cross-caps', tex: 'N_3', n: 3, word: 'aabbcc', cells: '1 - 3 + 1 = -1' },
-		{ chi: -2, orientable: false, name: 'four cross-caps', tex: 'N_4', n: 4, word: 'a_1a_1a_2a_2a_3a_3a_4a_4', cells: '1 - 4 + 1 = -2' },
-		{ chi: -3, orientable: false, name: 'five cross-caps', tex: 'N_5', n: 5, word: 'a_1a_1\\cdots a_5a_5', cells: '1 - 5 + 1 = -3' },
-		{ chi: -4, orientable: false, name: 'six cross-caps', tex: 'N_6', n: 6, word: 'a_1a_1\\cdots a_6a_6', cells: '1 - 6 + 1 = -4' }
-	];
+	const LAST = -4;
 	const chis = [2, 1, 0, -1, -2, -3, -4];
+	const cells: ClosedSurface[] = [
+		...[0, 1, 2, 3].map((n) => ({ orientable: true, n })),
+		...[1, 2, 3, 4, 5, 6].map((n) => ({ orientable: false, n }))
+	];
+	const id = (s: ClosedSurface) => `${s.orientable ? 'o' : 'n'}${s.n}`;
+	const symbol = (s: ClosedSurface) =>
+		s.orientable ? ['S^2', 'T^2', '\\Sigma_2', '\\Sigma_3'][s.n] : ['', '\\RP^2', 'K', 'N_3', 'N_4', 'N_5', 'N_6'][s.n];
+	const name = (s: ClosedSurface) =>
+		s.orientable
+			? s.n === 0
+				? t('the sphere', 'کره')
+				: s.n === 1
+					? t('the torus', 'چنبره')
+					: t(`the surface of genus ${s.n}`, `رویهٔ گونهٔ ${num(s.n)}`)
+			: s.n === 1
+				? t('the projective plane', 'صفحهٔ تصویری')
+				: s.n === 2
+					? t('the Klein bottle', 'بطری کلاین')
+					: t(`the sphere with ${['three', 'four', 'five', 'six'][s.n - 3]} cross-caps`, `کره‌ای با ${['سه', 'چهار', 'پنج', 'شش'][s.n - 3]} کلاهک ضربدری`);
+	const word = (s: ClosedSurface) =>
+		s.orientable
+			? s.n === 1
+				? 'aba^{-1}b^{-1}'
+				: s.n === 2
+					? 'a_1b_1a_1^{-1}b_1^{-1}\\,a_2b_2a_2^{-1}b_2^{-1}'
+					: 'a_1b_1a_1^{-1}b_1^{-1}\\cdots a_3b_3a_3^{-1}b_3^{-1}'
+			: s.n <= 3
+				? ['', 'aa', 'aabb', 'aabbcc'][s.n]
+				: `a_1a_1\\cdots a_${s.n}a_${s.n}`;
+
+	let picked = $state.raw<ClosedSurface>({ orientable: true, n: 0 });
+	let from = $state.raw<ClosedSurface | null>(null);
+	let step = $state<'handle' | 'cap' | null>(null);
 	let cw = $state(640);
+	const chi = $derived(chiOf(picked));
+	/** the number of loops in the gluing pattern */
+	const loops = $derived(picked.orientable ? 2 * picked.n : picked.n);
+
+	function go(kind: 'handle' | 'cap') {
+		from = picked;
+		step = kind;
+		picked = kind === 'handle' ? addHandle(picked) : addCrossCap(picked);
+	}
+	function pick(s: ClosedSurface) {
+		picked = s;
+		from = null;
+		step = null;
+	}
+
 	/** on narrow screens the chart is transposed: χ runs down the page */
 	const vert = $derived(cw < 560);
-	const PX = (chi: number, o: boolean) => (vert ? (o ? 150 : 250) : 128 + (2 - chi) * 74);
-	const PY = (chi: number, o: boolean) => (vert ? 110 + (2 - chi) * 92 : o ? 112 : 228);
-	const vb = $derived(vert ? '0 0 320 720' : '0 0 640 300');
-	// raw: \`picked === cell\` below must compare the cell objects themselves, not a proxy of one
-	let picked = $state.raw<Cell>(cells[1]);
+	/** half the width and height of a cell; in a low cell the symbol stands beside the picture */
+	const HW = $derived(vert ? 49 : 34);
+	const HH = $derived(vert ? 27 : 40);
+	const at = (c: number, o: boolean): [number, number] => (vert ? [o ? 124 : 240, 82 + (2 - c) * 64] : [134 + (2 - c) * 76, o ? 128 : 250]);
+	const vb = $derived(vert ? '0 14 320 500' : '0 0 640 312');
+
+	/** the arrow for the last step, and a place for its label */
+	const arrow = $derived.by(() => {
+		if (!from) return null;
+		const [x0, y0] = at(chiOf(from), from.orientable);
+		const [x1, y1] = at(chi, picked.orientable);
+		if (from.orientable !== picked.orientable)
+			return vert
+				? { d: `M ${x0 + HW} ${y0} C ${x0 + HW + 18} ${y0} ${x1 - HW - 22} ${y1} ${x1 - HW - 5} ${y1}`, l: [(x0 + x1) / 2 + 16, (y0 + y1) / 2 + 5] }
+				: { d: `M ${x0} ${y0 + HH} C ${x0} ${y0 + HH + 34} ${x1} ${y0 + HH + 4} ${x1} ${y1 - HH - 7}`, l: [x1 + 22, y0 + HH + 26] };
+		if (vert) {
+			const s = picked.orientable ? -1 : 1;
+			const [x, b] = [x0 + s * HW, 26];
+			return { d: `M ${x} ${y0} C ${x + s * b} ${y0 + 16} ${x + s * b} ${y1 - 16} ${x + s * 7} ${y1 - 4}`, l: [x + s * 20, (y0 + y1) / 2 + 5] };
+		}
+		const y = y0 - HH;
+		return { d: `M ${x0} ${y} C ${x0 + 14} ${y - 26} ${x1 - 14} ${y - 26} ${x1 - 3} ${y - 7}`, l: [(x0 + x1) / 2, y - 24] };
+	});
+
+	const caps = (n: number): [number, number][] =>
+		n === 1 ? [[0, 0]] : Array.from({ length: n }, (_, k) => [Math.cos((k / n) * 2 * Math.PI - Math.PI / 2) * (n > 4 ? 13 : 11.5), Math.sin((k / n) * 2 * Math.PI - Math.PI / 2) * (n > 4 ? 13 : 11.5)]);
+	/** half-width and half-height of a ring, distance between rings, half-width of its hole */
+	const ring = [
+		[0, 0, 0, 0],
+		[28, 18, 0, 10],
+		[18, 16, 25, 7],
+		[13, 14, 18, 5.2]
+	];
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
-	<Svg viewBox={vb} maxHeight={vert ? 760 : 330} label="A chart of closed surfaces by Euler characteristic and orientability">
+	<Svg viewBox={vb} maxHeight={vert ? 600 : 345} label={t('A chart of closed surfaces by Euler characteristic and orientability', 'جدول رویه‌های بسته بر حسب مشخصهٔ اویلر و جهت‌پذیری')}>
+		<defs>
+			<radialGradient id="chart-or" gradientUnits="userSpaceOnUse" cx="-9" cy="-11" r="40">
+				<stop offset="0" stop-color="#9cc3ff" /><stop offset="0.4" stop-color="#4a72bd" /><stop offset="1" stop-color="#16234a" />
+			</radialGradient>
+			<radialGradient id="chart-non" gradientUnits="userSpaceOnUse" cx="-9" cy="-11" r="40">
+				<stop offset="0" stop-color="#ffc0d6" /><stop offset="0.4" stop-color="#b0567f" /><stop offset="1" stop-color="#3a1732" />
+			</radialGradient>
+			<marker id="chart-head" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#f2d08f" /></marker>
+		</defs>
 		{#if vert}
-			<text x="20" y="40" class="hdr">χ</text>
-			<text x={PX(0, true)} y="40" text-anchor="middle" class="row">orientable</text>
-			<text x={PX(0, false)} y="34" text-anchor="middle" class="row">non-</text>
-			<text x={PX(0, false)} y="49" text-anchor="middle" class="row">orientable</text>
-			{#each chis as chi (chi)}
-				<text x="34" y={PY(chi, true) + 5} text-anchor="middle" class="chi">{chi}</text>
-				<line x1="60" y1={PY(chi, true)} x2="305" y2={PY(chi, true)} class="col" />
+			<SvgTeX x={30} y={36} tex="\chi" size={17} w={30} h={24} color="var(--gold-bright)" />
+			<text x={at(0, true)[0]} y="40" text-anchor="middle" class="row">{t('orientable', 'جهت‌پذیر')}</text>
+			<text x={at(0, false)[0]} y="40" text-anchor="middle" class="row">{t('non-orientable', 'جهت‌ناپذیر')}</text>
+			{#each chis as c (c)}
+				<text x="30" y={at(c, true)[1] + 5} text-anchor="middle" class="chi">{c < 0 ? `−${-c}` : c}</text>
+				<line x1="50" y1={at(c, true)[1]} x2="300" y2={at(c, true)[1]} class="col" />
 			{/each}
+			<text x={182} y="508" text-anchor="middle" class="row">⋮</text>
 		{:else}
-			<text x="22" y="46" class="hdr">χ =</text>
-			{#each chis as chi (chi)}
-				<text x={PX(chi, true)} y="46" text-anchor="middle" class="chi">{chi}</text>
-				<line x1={PX(chi, true)} y1="60" x2={PX(chi, true)} y2="282" class="col" />
+			<SvgTeX x={50} y={40} tex="\chi" size={17} w={30} h={24} color="var(--gold-bright)" />
+			{#each chis as c (c)}
+				<text x={at(c, true)[0]} y="46" text-anchor="middle" class="chi">{c < 0 ? `−${-c}` : c}</text>
+				<line x1={at(c, true)[0]} y1="58" x2={at(c, true)[0]} y2="296" class="col" />
 			{/each}
-			<text x="22" y={PY(0, true) + 4} class="row">orientable</text>
-			<text x="22" y={PY(0, false) + 4} class="row">non-</text>
-			<text x="22" y={PY(0, false) + 19} class="row">orientable</text>
+			<text x="50" y={at(0, true)[1] + 4} text-anchor="middle" class="row">{t('orientable', 'جهت‌پذیر')}</text>
+			{#if isFa()}
+				<text x="50" y={at(0, false)[1] + 4} text-anchor="middle" class="row">جهت‌ناپذیر</text>
+			{:else}
+				<text x="50" y={at(0, false)[1] - 3} text-anchor="middle" class="row">non-</text>
+				<text x="50" y={at(0, false)[1] + 12} text-anchor="middle" class="row">orientable</text>
+			{/if}
+			<text x="632" y="46" text-anchor="end" class="row">…</text>
 		{/if}
-		{#each chis as chi (chi)}
+		{#each chis as c (c)}
 			{#each [true, false] as o (o)}
-				{#if !cells.some((c) => c.chi === chi && c.orientable === o)}
-					<text x={PX(chi, o)} y={PY(chi, o) + 5} text-anchor="middle" class="none">—</text>
+				{#if !cells.some((s) => chiOf(s) === c && s.orientable === o)}
+					{@const [x, y] = at(c, o)}
+					<rect x={x - HW} y={y - HH} width={2 * HW} height={2 * HH} rx="12" class="empty" />
 				{/if}
 			{/each}
 		{/each}
-		{#each cells as cell (cell.tex)}
-			{@const x = PX(cell.chi, cell.orientable)}
-			{@const y = PY(cell.chi, cell.orientable)}
-			{@const on = picked === cell}
-			<!-- svelte-ignore a11y_click_events_have_key_events -->
+		{#each cells as s (id(s))}
+			{@const [x, y] = at(chiOf(s), s.orientable)}
+			{@const on = id(s) === id(picked)}
 			<g
 				class="cell"
 				class:on
 				role="button"
 				tabindex="0"
-				aria-label={cell.name}
-				onclick={() => (picked = cell)}
-				onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (picked = cell)}
-				onpointerenter={(e) => e.pointerType === 'mouse' && (picked = cell)}
+				aria-label={name(s)}
+				aria-pressed={on}
+				onclick={() => pick(s)}
+				onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), pick(s))}
 			>
-				<rect x={x - 33} y={y - 40} width="66" height="80" rx="12" class="box" />
-				{#if cell.orientable}
-					{#if cell.n === 0}
-						<circle cx={x} cy={y - 8} r="19" class="body" />
-						<ellipse cx={x} cy={y - 8} rx="19" ry="6" class="equator" />
+				<rect x={x - HW} y={y - HH} width={2 * HW} height={2 * HH} rx="12" class="box" />
+				<g transform="translate({vert ? x - 14 : x} {vert ? y : y - 12})">
+					{#if s.orientable && s.n === 0}
+						<circle r="21" class="body" />
+						<path d="M -21 0 A 21 6.5 0 0 0 21 0" class="equator" />
+						<path d="M -21 0 A 21 6.5 0 0 1 21 0" class="equator back" />
+					{:else if s.orientable}
+						{@const [a, b, d, h] = ring[s.n]}
+						<path d={chainOutline(s.n, a, b, d)} class="body" />
+						{#each Array(s.n) as _, k (k)}
+							<g transform="translate({(k - (s.n - 1) / 2) * d} -1)">
+								<path d="M {-h} 0 Q 0 {h * 0.95} {h} 0 Q 0 {-h * 0.85} {-h} 0 Z" class="hole" />
+								<path d="M {-h - 2.4} {-h * 0.22 - 0.8} Q {-h * 0.6} {h * 0.55} 0 {h * 0.55} Q {h * 0.6} {h * 0.55} {h + 2.4} {-h * 0.22 - 0.8}" class="rim" />
+							</g>
+						{/each}
 					{:else}
-						<ellipse cx={x} cy={y - 8} rx="27" ry={13 + cell.n} class="body" />
-						{#each Array(cell.n) as _, k (k)}
-							{@const hx = x + (k - (cell.n - 1) / 2) * (cell.n === 1 ? 0 : 16)}
-							<path d="M {hx - 6} {y - 9} Q {hx} {y - 3} {hx + 6} {y - 9}" class="hole" />
-							<path d="M {hx - 4.5} {y - 7.5} Q {hx} {y - 11} {hx + 4.5} {y - 7.5}" class="hole" />
+						<circle r="21" class="body nonor" />
+						{#each caps(s.n) as [cx, cy], k (k)}
+							{@const q = s.n === 1 ? 5 : 3.5}
+							<circle {cx} {cy} r={q * 1.45} class="cc" />
+							<path d="M {cx - q} {cy - q} L {cx + q} {cy + q} M {cx - q} {cy + q} L {cx + q} {cy - q}" class="ccx" />
 						{/each}
 					{/if}
-				{:else}
-					<circle cx={x} cy={y - 8} r="19" class="body nonor" />
-					{#each Array(cell.n) as _, k (k)}
-						{@const ang = (k / cell.n) * Math.PI * 2 - Math.PI / 2}
-						{@const rr = cell.n === 1 ? 0 : 10}
-						{@const cx = x + rr * Math.cos(ang)}
-						{@const cy = y - 8 + rr * Math.sin(ang)}
-						<circle cx={cx} cy={cy} r="4" class="cc" />
-						<path d="M {cx - 2.6} {cy - 2.6} L {cx + 2.6} {cy + 2.6} M {cx - 2.6} {cy + 2.6} L {cx + 2.6} {cy - 2.6}" class="ccx" />
-					{/each}
-				{/if}
-				<SvgTeX x={x} y={y + 26} tex={cell.tex} size={14} w={60} h={22} color={on ? 'var(--gold-bright)' : 'var(--ink)'} />
+				</g>
+				<SvgTeX x={vert ? x + 33 : x} y={vert ? y : y + 25} tex={symbol(s)} size={15} w={vert ? 34 : 60} h={24} color={on ? 'var(--gold-bright)' : 'var(--ink)'} />
 			</g>
 		{/each}
+		{#if arrow}
+			<path d={arrow.d} class="arrow" marker-end="url(#chart-head)" />
+			<text x={arrow.l[0]} y={arrow.l[1]} text-anchor="middle" class="less">{step === 'handle' ? '−2' : '−1'}</text>
+		{/if}
 	</Svg>
+	<div class="bar ui">
+		<Button variant="ghost" disabled={chi - 2 < LAST} onclick={() => go('handle')}>{t('Add a handle', 'افزودن یک دسته')}</Button>
+		<Button variant="ghost" disabled={chi - 1 < LAST} onclick={() => go('cap')}>{t('Add a cross-cap', 'افزودن یک کلاهک ضربدری')}</Button>
+		<Button variant="subtle" onclick={() => pick(cells[0])}>{t('Back to the sphere', 'بازگشت به کره')}</Button>
+	</div>
 	<div class="detail ui" aria-live="polite">
-		<div class="dname"><TeX tex={picked.tex} />, {picked.name}</div>
-		<div class="drow">
-			{#if picked.orientable && picked.n === 0}
-				Built from one point and one disk whose whole rim is pulled tight onto the point:
+		<div class="dname"><TeX tex={symbol(picked)} />{t(', ', '، ')}{name(picked)}</div>
+		<p class="drow">
+			{#if step === 'handle'}
+				{#if picked.orientable}
+					{t('One more handle:', 'یک دستهٔ دیگر:')} <TeX tex="\chi" />
+					{t('goes down by 2, and the surface is still orientable.', '۲ واحد کم شد و رویه هنوز جهت‌پذیر است.')}
+				{:else}
+					{t('One more handle:', 'یک دستهٔ دیگر:')} <TeX tex="\chi" />
+					{t('goes down by 2. Beside a cross-cap, a handle is worth two cross-caps.', '۲ واحد کم شد. کنارِ کلاهک ضربدری، هر دسته به اندازهٔ دو کلاهک می‌ارزد.')}
+				{/if}
+			{:else if step === 'cap'}
+				{#if from?.orientable}
+					{t('A cross-cap:', 'یک کلاهک ضربدری:')} <TeX tex="\chi" />
+					{t('goes down by 1, and now the surface is non-orientable for good.', '۱ واحد کم شد و رویه دیگر جهت‌ناپذیر است، برای همیشه.')}
+					{#if from.n > 0}
+						{t(
+							`Beside the cross-cap, ${from.n === 1 ? 'the handle counts' : `the ${from.n} handles count`} as ${2 * from.n} more cross-caps.`,
+							`کنارِ این کلاهک، ${from.n === 1 ? 'آن یک دسته' : `آن ${num(from.n)} دسته`} به اندازهٔ ${num(2 * from.n)} کلاهکِ دیگر می‌ارزد.`
+						)}
+					{/if}
+				{:else}
+					{t('One more cross-cap:', 'یک کلاهک ضربدریِ دیگر:')} <TeX tex="\chi" /> {t('goes down by 1.', '۱ واحد کم شد.')}
+				{/if}
+			{:else if picked.orientable}
+				{#if isFa()}
+					جهت‌پذیر، {picked.n === 0 ? 'بی‌دسته' : `با ${num(picked.n)} دسته`}:
+				{:else}
+					Orientable, with {picked.n === 0 ? 'no handles' : picked.n === 1 ? '1 handle' : `${picked.n} handles`}:
+				{/if}
+				<span class="nw"><TeX tex={`\\chi = 2 - 2g = 2 - 2\\cdot ${picked.n} = ${chi}`} /></span>
 			{:else}
-				Built from one point, {picked.orientable ? 2 * picked.n : picked.n}
-				{(picked.orientable ? 2 * picked.n : picked.n) === 1 ? 'loop' : 'loops'} and one disk glued along
-				<TeX tex={picked.word} />:
+				{#if isFa()}
+					جهت‌ناپذیر، با {num(picked.n)} کلاهک ضربدری:
+				{:else}
+					Non-orientable, with {picked.n} cross-cap{picked.n === 1 ? '' : 's'}:
+				{/if}
+				<span class="nw"><TeX tex={`\\chi = 2 - k = 2 - ${picked.n} = ${chi}`} /></span>
 			{/if}
-			<span class="nw"><TeX tex={`c_0 - c_1 + c_2 = ${picked.cells}`} /></span>
-		</div>
-		<div class="drow dim">
-			{#if picked.orientable}
-				Orientable, with {picked.n} handle{picked.n === 1 ? '' : 's'}: <span class="nw"><TeX tex={`\\chi = 2 - 2g = 2 - 2\\cdot ${picked.n} = ${picked.chi}`} /></span>
+		</p>
+		<p class="drow dim">
+			{#if loops === 0}
+				{t('One point and one disk, whose whole rim is pulled together onto the point:', 'یک نقطه و یک قرص که همهٔ لبه‌اش در آن نقطه جمع شده است:')}
+			{:else if isFa()}
+				یک نقطه، {num(loops)} طوقه و یک قرص که در امتداد <TeX tex={word(picked)} /> چسبیده است:
 			{:else}
-				Non-orientable, with {picked.n} cross-cap{picked.n === 1 ? '' : 's'}: <span class="nw"><TeX tex={`\\chi = 2 - k = 2 - ${picked.n} = ${picked.chi}`} /></span>
+				One point, {loops} {loops === 1 ? 'loop' : 'loops'} and one disk, glued along <TeX tex={word(picked)} />:
 			{/if}
-		</div>
+			<span class="nw"><TeX tex={`c_0 - c_1 + c_2 = 1 - ${loops} + 1 = ${chi}`} /></span>
+		</p>
 	</div>
 </div>
 
@@ -152,12 +247,10 @@
 	.wrap {
 		padding: 0.6rem 0.8rem 0;
 	}
-	.hdr,
 	.row {
 		font-family: var(--font-ui);
-		font-size: 12px !important;
-		fill: var(--ink-faint) !important;
-		letter-spacing: 0.06em;
+		font-size: 12.5px !important;
+		fill: var(--ink-dim) !important;
 	}
 	.chi {
 		font-family: var(--font-ui);
@@ -169,72 +262,103 @@
 		stroke: rgba(216, 178, 110, 0.08);
 		stroke-width: 1;
 	}
-	.none {
-		fill: var(--ink-ghost) !important;
-		font-size: 16px !important;
+	.empty {
+		fill: #080c18;
+		stroke: rgba(235, 229, 213, 0.1);
+		stroke-width: 1;
+		stroke-dasharray: 3 5;
 	}
 	.cell {
 		cursor: pointer;
 		outline: none;
 	}
 	.box {
-		fill: rgba(255, 255, 255, 0.02);
-		stroke: rgba(216, 178, 110, 0.15);
+		fill: #0b1020;
+		stroke: rgba(216, 178, 110, 0.18);
 		stroke-width: 1;
-		transition: all 0.2s;
+		transition:
+			fill 0.2s,
+			stroke 0.2s;
 	}
 	.cell:hover .box,
 	.cell:focus-visible .box {
 		stroke: var(--line-strong);
 	}
 	.cell.on .box {
-		fill: rgba(242, 208, 143, 0.08);
+		fill: #211f28;
 		stroke: var(--gold);
-		stroke-width: 1.6;
+		stroke-width: 1.8;
 	}
 	.body {
-		fill: rgba(116, 169, 255, 0.18);
-		stroke: rgba(116, 169, 255, 0.75);
-		stroke-width: 1.4;
+		fill: url(#chart-or);
+		stroke: #9cc3ff;
+		stroke-opacity: 0.75;
+		stroke-width: 1.1;
 	}
 	.body.nonor {
-		fill: rgba(242, 141, 182, 0.14);
-		stroke: rgba(242, 141, 182, 0.7);
+		fill: url(#chart-non);
+		stroke: #ffc0d6;
 	}
 	.equator {
 		fill: none;
-		stroke: rgba(116, 169, 255, 0.4);
+		stroke: rgba(235, 240, 255, 0.55);
 		stroke-width: 1;
+	}
+	.equator.back {
+		stroke-opacity: 0.4;
 		stroke-dasharray: 2 3;
 	}
 	.hole {
+		fill: #0a0f1d;
+	}
+	.rim {
 		fill: none;
-		stroke: rgba(235, 229, 213, 0.85);
-		stroke-width: 1.4;
+		stroke: rgba(220, 234, 255, 0.85);
+		stroke-width: 1.1;
 		stroke-linecap: round;
 	}
 	.cc {
-		fill: #10131d;
-		stroke: rgba(242, 141, 182, 0.9);
+		fill: #2a0f24;
+		stroke: #ffd3e2;
 		stroke-width: 1.1;
 	}
 	.ccx {
-		stroke: rgba(242, 141, 182, 0.9);
-		stroke-width: 1;
+		stroke: #ffd3e2;
+		stroke-width: 1.2;
+	}
+	.arrow {
+		fill: none;
+		stroke: var(--gold-bright);
+		stroke-width: 2;
+		pointer-events: none;
+	}
+	.less {
+		font-family: var(--font-ui);
+		font-size: 13px !important;
+		font-weight: 650;
+		fill: var(--gold-bright) !important;
+		paint-order: stroke;
+		stroke: #0a0e1b;
+		stroke-width: 4px;
+		pointer-events: none;
 	}
 	.detail {
 		display: flex;
 		flex-direction: column;
 		gap: 0.3rem;
-		padding: 0.2rem 1.2rem 1rem;
+		padding: 0.2rem 1.2rem 0.9rem;
 		font-size: 0.84rem;
 		color: var(--ink-dim);
-		min-height: 6.5rem;
+		min-height: 7.4rem;
 	}
 	.dname {
 		font-family: var(--font-elegant);
 		font-size: 1.2rem;
 		color: var(--ink-bright);
+	}
+	.drow {
+		margin: 0 !important;
+		line-height: 1.6;
 	}
 	.drow :global(.katex) {
 		font-size: 1.12em;
@@ -244,5 +368,12 @@
 	}
 	.nw {
 		white-space: nowrap;
+	}
+	.bar {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.4rem 0.6rem;
+		padding: 0.3rem 0 0.9rem;
 	}
 </style>
