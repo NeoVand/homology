@@ -221,7 +221,7 @@
 	icosahedron, with its twenty triangles: \(12 - 30 + 20 = 2\). And one that is not in the figure, a football,
 	with 60 corners, 90 seams and 32 panels: \(60 - 90 + 32 = 2\). Every time, the answer is 2. This is <strong>Euler’s polyhedron formula</strong>
 	<Cite k="euler1758" />, and it holds for every polyhedron that is, topologically, a ball — however many faces it
-	has, however irregular they are.
+	has and however irregular they are, as long as no face has a hole in it.
 </p>
 
 <Figure title="Counting corners, edges and faces" hint="Choose a solid · drag to rotate" num="0.1.3">
@@ -309,7 +309,7 @@
 		Look up “hole” in Wolfram MathWorld and you will read that a hole is “a topological structure which prevents the
 		object from being continuously shrunk to a point” <Cite k="weisstein-hole" />. That is the rubber-band test, and
 		most popular accounts teach it. Homology uses the more generous test of bounding: a loop goes around a hole if it is
-		not the edge of any piece of the shape. On every shape in this chapter the two tests agree, but they are different
+		not the edge of any piece of the shape. On the sphere and the torus the two tests agree, but they are different
 		tests. On a surface with two handles, a band around the waist cannot shrink — there is a handle in the way on each
 		side — yet it is the edge of either half. Homology says it surrounds no hole. <Ref
 			to="homology/invariance"
@@ -438,8 +438,8 @@
 		t="brouwer-fixed-point-theorem">Brouwer’s fixed point theorem</Term
 	>, proved in full generality by the Dutch mathematician L. E. J. Brouwer in 1911 <Cite k="brouwer1911" />. For a
 	flat disk of coffee, its proof is a two-line argument about holes: if no point stayed put, you could use the
-	stirring to push the whole disk onto its rim without tearing, and that would destroy the rim’s hole — which homology
-	says is impossible.
+	stirring to push the whole disk onto its rim without tearing it and without moving the rim itself, and that would
+	destroy the rim’s hole — which homology says is impossible.
 </p>
 
 <p>
@@ -502,7 +502,7 @@
 		list of references and a short guide to further reading.
 	</li>
 	<li>
-		<strong>Boxes have meanings.</strong> Gold boxes are definitions, violet boxes are theorems, teal boxes give
+		<strong>Boxes have meanings.</strong> Gold boxes are definitions and key ideas, violet boxes are theorems, teal boxes give
 		intuition, and amber boxes warn you where an intuition can mislead. Exercises have hints and full solutions,
 		hidden until you ask for them.
 	</li>
@@ -535,8 +535,8 @@
 		<p>
 			A, D, O, P, Q and R each have one loop (\(b_1 = 1\)); B has two (\(b_1 = 2\)); C and E have none (\(b_1 = 0\)).
 			Only D and O are topologically the same as O: each is just a closed loop. A, P and R have extra “legs”
-			attached to the loop. Removing the single point where a leg meets the loop cuts such a letter into two
-			pieces, whereas removing any one point from O leaves it in one piece — and no stretching can change how a shape
+			attached to the loop. Removing the single point where a leg meets the loop cuts such a letter into
+			separate pieces, whereas removing any one point from O leaves it in one piece — and no stretching can change how a shape
 			falls apart when a point is removed. Q is never the same as O, whatever the font: its tail either touches the
 			loop, or crosses it, or floats free as a second piece, and each version falls apart differently. This “cut
 			point” invariant is made precise in <Ref to="topology/spaces" />.
