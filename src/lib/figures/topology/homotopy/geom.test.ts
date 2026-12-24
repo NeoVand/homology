@@ -7,6 +7,7 @@ import {
 	catmullRomClosed,
 	liftAngle,
 	reduceWord,
+	straighten,
 	straightLineHit,
 	windingNumber,
 	wordTeX,
@@ -21,6 +22,25 @@ const circle = (k: number, r = 1, c: Pt = [0, 0], n = 400): Pt[] =>
 	});
 
 describe('winding numbers (π₁ of the circle)', () => {
+	it('straightening the lift is a film in the punctured plane that keeps the base point and ends at ωₙ', () => {
+		const loops: Pt[][] = [
+			catmullRomClosed(Array.from({ length: 8 }, (_, k): Pt => [(1.5 + 0.4 * (k % 2)) * Math.cos((k * Math.PI) / 4), Math.sin((k * Math.PI) / 4)])),
+			catmullRomClosed(Array.from({ length: 8 }, (_, k): Pt => [(k < 4 ? 2 : 1) * Math.cos((k * Math.PI) / 2), (k < 4 ? 2 : 1) * Math.sin((k * Math.PI) / 2)])),
+			circle(1, 1, [3, 0.5])
+		];
+		for (const c of loops) {
+			const n = windingNumber(c, [0, 0]);
+			for (const m of [0, 0.25, 0.5, 0.75, 1]) {
+				const s = straighten(c, [0, 0], m);
+				expect(Math.min(...s.curve.map((p) => Math.hypot(...p)))).toBeGreaterThan(0.3);
+				expect(s.curve[0][0]).toBeCloseTo(c[0][0]);
+				expect(s.curve[0][1]).toBeCloseTo(c[0][1]);
+				expect(windingNumber(s.curve, [0, 0])).toBe(n);
+			}
+			const end = straighten(c, [0, 0], 1).turns;
+			end.forEach((v, i) => expect(v - end[0]).toBeCloseTo((n * i) / (end.length - 1)));
+		}
+	});
 	it('the loop going k times round has winding number k', () => {
 		for (const k of [-3, -1, 1, 2, 5]) expect(windingNumber(circle(k), [0, 0])).toBe(k);
 	});

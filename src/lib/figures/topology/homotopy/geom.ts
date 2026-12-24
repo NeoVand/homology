@@ -6,6 +6,9 @@ export type Pt = [number, number];
 
 const TAU = Math.PI * 2;
 
+/** keeps the sign of a number, or a bit of formula, in its place inside Persian text */
+export const ltr = (s: string): string => `\u2066${s}\u2069`;
+
 // ── curves ────────────────────────────────────────────────────────────────
 
 /** Centripetal Catmull–Rom spline through closed control points (Barry–Goldman form). */
@@ -249,4 +252,27 @@ export function abelianTeX([m, n]: [number, number]): string {
 	if (!A) return B;
 	if (!B) return A;
 	return n > 0 ? `${A} + ${B}` : `${A} ${B.replace('-', '- ')}`;
+}
+
+/**
+ * The straight-line film of a lift, projected back down: at stage m the lifted
+ * angle is (1 − m)·lift + m·(straight ramp with the same ends), and the distance
+ * from the centre slides to that of the loop's first point, which never moves.
+ * At m = 1 the loop is ωₙ. (Its turns are drawn a little apart when |n| ≥ 2.)
+ */
+export function straighten(curve: Pt[], centre: Pt, m: number): { curve: Pt[]; turns: number[]; total: number } {
+	const { turns, total } = liftAngle(curve, centre, true);
+	if (m <= 0) return { curve, turns, total };
+	const n = Math.round(total);
+	const M = curve.length;
+	const r0 = Math.hypot(curve[0][0] - centre[0], curve[0][1] - centre[1]);
+	const apart = Math.abs(n) >= 2 ? 0.13 : 0;
+	const film = turns.map((v, i) => (1 - m) * v + m * (turns[0] + (n * i) / M));
+	const out = curve.map((p, i): Pt => {
+		const r = Math.hypot(p[0] - centre[0], p[1] - centre[1]);
+		const target = r0 * (1 - apart * (1 - Math.cos((TAU * i) / M)));
+		const rr = (1 - m) * r + m * target;
+		return [centre[0] + rr * Math.cos(TAU * film[i]), centre[1] + rr * Math.sin(TAU * film[i])];
+	});
+	return { curve: out, turns: film, total };
 }
