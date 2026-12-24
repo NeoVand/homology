@@ -2,11 +2,12 @@
  * Text as search compares it: lower case, without accents or Persian vowel
  * marks, with the zero-width non-joiner as a space and with one form of the
  * letters that Persian and Arabic keyboards type differently (ی/ي, ک/ك, ه/ة).
+ * آ counts as ا, as in most Persian search boxes.
  */
 export function norm(s: string): string {
 	return s
 		.normalize('NFD')
-		.replace(/[\u0300-\u036f\u064b-\u0652\u0654\u0670\u0640\u2066-\u2069]/g, '')
+		.replace(/[\u0300-\u036f\u064b-\u0654\u0670\u0640\u2066-\u2069]/g, '')
 		.normalize('NFC')
 		.replace(/[يى]/g, 'ی')
 		.replace(/ك/g, 'ک')

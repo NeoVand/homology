@@ -13,6 +13,7 @@
 		type: 'chapter' | 'section' | 'term' | 'symbol' | 'problem';
 		title: string;
 		html?: string;
+		snip?: string;
 		text: string;
 		path: string;
 		hash?: string;
@@ -55,6 +56,8 @@
 				else if (title.split(/[\s\-–—(),.:،؛«»]+/).some((w) => w.startsWith(tok))) s += 4;
 				else if (title.includes(tok)) s += 3;
 				else if (b.includes(tok)) s += 1;
+				// همریختی, typed as one word, finds هم‌ریختی
+				else if (tok.length > 3 && title.replace(/\s/g, '').includes(tok)) s += 1;
 				else {
 					ok = false;
 					break;
@@ -81,7 +84,8 @@
 			(el): el is HTMLElement => el instanceof HTMLElement
 		);
 		for (const el of behind) el.inert = true;
-		tick().then(() => input?.focus());
+		// a query left from last time is selected, so that typing starts a new one
+		tick().then(() => (input?.focus(), input?.select()));
 		const prev = document.body.style.overflow;
 		document.body.style.overflow = 'hidden';
 		return () => {
@@ -182,8 +186,8 @@
 							<span class="ttl">{#if it.html && it.type !== 'term' && it.type !== 'problem'}{@html it.html}{:else}{it.title}{/if}</span>
 							{#if (it.type === 'term' || it.type === 'problem') && it.html}
 								<span class="snip">{@html it.html}</span>
-							{:else if it.type === 'symbol'}
-								<span class="snip">{it.text.split(' \\')[0]}</span>
+							{:else if it.snip}
+								<span class="snip">{@html it.snip}</span>
 							{:else if it.type === 'chapter'}
 								<span class="snip">{it.text}</span>
 							{/if}

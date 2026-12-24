@@ -111,6 +111,8 @@ export interface SearchItem {
 	title: string;
 	/** pre-rendered HTML for the title (may contain KaTeX) */
 	html?: string;
+	/** pre-rendered HTML for the line under the title, where it is not the text itself */
+	snip?: string;
 	text: string;
 	path: string;
 	hash?: string;
@@ -162,9 +164,10 @@ export function searchJson(lang: Lang): SearchItem[] {
 		for (const r of grp.rows) {
 			items.push({
 				type: 'symbol',
-				title: r.read,
-				text: `${r.meaning} ${r.tex}`,
+				title: plain(r.read),
+				text: `${plain(r.meaning)} ${r.tex}`,
 				html: tex(r.tex),
+				snip: `${renderMathInText(r.read)} · ${renderMathInText(r.meaning)}`,
 				path: '/notation/',
 				where: `${fa ? 'نمادها' : 'Notation'} · ${grp.title}`
 			});
