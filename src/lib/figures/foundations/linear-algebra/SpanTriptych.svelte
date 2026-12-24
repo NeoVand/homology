@@ -23,7 +23,7 @@
 			vecs: [{ v: [1.6, 0.8], color: C.violet, name: '\\mathbf v', lab: [1.75, 0.3] }],
 			mode: 'line',
 			dir: [1.6, 0.8],
-			caption: `\\operatorname{span}\\{\\mathbf v\\}\\text{${t(': a line', ': یک خط')}}`
+			caption: `\\operatorname{span}\\{\\mathbf v\\}:\\;\\text{${t('a line', 'یک خط')}}`
 		},
 		{
 			title: t('Two independent vectors', 'دو بردار مستقل'),
@@ -33,7 +33,7 @@
 			],
 			mode: 'plane',
 			dir: [0, 0],
-			caption: `\\operatorname{span}\\{\\mathbf v,\\mathbf w\\}\\text{${t(': the plane', ': کل صفحه')}}`
+			caption: `\\operatorname{span}\\{\\mathbf v,\\mathbf w\\}:\\;\\text{${t('the plane', 'کل صفحه')}}`
 		},
 		{
 			title: t('Two dependent vectors', 'دو بردار وابسته'),
@@ -43,7 +43,7 @@
 			],
 			mode: 'line',
 			dir: [1.6, 0.8],
-			caption: `\\mathbf w = -\\tfrac34\\mathbf v\\text{${t(': still a line', ': باز هم یک خط')}}`
+			caption: `\\mathbf w = -\\tfrac34\\mathbf v:\\;\\text{${t('still a line', 'باز هم یک خط')}}`
 		}
 	]);
 

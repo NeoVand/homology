@@ -20,12 +20,16 @@ export function spokenTeX(tex) {
 }
 
 const FA = /[\u0620-\u06d3]/;
+const STRUT = '\\rule[-0.35em]{0pt}{1.2em}';
 
 /**
  * Persian words inside a formula, \text{…}, run from right to left, and so does
  * the mathematics written among them with dollar signs: in
  * \text{برای هر $k$} the k stands to the left of the words. Spaces at the ends
  * of the text go outside it, where they keep their place in the formula.
+ * KaTeX knows no sizes for Persian letters and takes them for flat, so an
+ * invisible strut tells it how tall the words are; without it a label under a
+ * brace, or a fraction, would run into its neighbour.
  * @param {string} tex
  */
 export function persianWords(tex) {
@@ -47,7 +51,7 @@ export function persianWords(tex) {
 		out += tex.slice(i, at);
 		if (FA.test(body)) {
 			const words = body.trim().replace(/(^|[^\\])\$([^$]+)\$/g, (_, before, math) => `${before}$\\htmlClass{fa-math}{${math}}$`);
-			out += `${/^\s/.test(body) ? '\\ ' : ''}\\htmlClass{fa-text}{\\text{${words}}}${/\s$/.test(body) ? '\\ ' : ''}`;
+			out += `${/^\s/.test(body) ? '\\ ' : ''}\\htmlClass{fa-text}{\\text{${words.includes('\\rule') ? '' : STRUT}${words}}}${/\s$/.test(body) ? '\\ ' : ''}`;
 		} else out += tex.slice(at, end);
 		i = end;
 	}

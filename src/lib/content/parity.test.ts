@@ -18,7 +18,7 @@ const list = (src: string, re: RegExp) => [...src.matchAll(re)].map((m) => m.sli
 /** words inside a formula are translated (mathematics among them, \\text{برای هر $k$}, counts), and so is the full stop or comma that ends it */
 const formula = (s: string) =>
 	s
-		.replace(/\\(text|textit|textbf|textrm|mbox)\s*\{(?:[^{}]|\{[^{}]*\})*\}/g, (m) => [...m.matchAll(/\$([^$]*)\$/g)].map((x) => x[1]).join(''))
+		.replace(/\\(text|textit|textbf|textrm|mbox)\s*\{(?:[^{}]|\{[^{}]*\})*\}/g, (m) => [...m.matchAll(/\$([^$]*)\$/g)].map((x) => x[1].replace('\\scriptstyle ', '')).join(''))
 		.replace(/\\(quad|qquad|,|;|:|!| )/g, '')
 		.replace(/[\s.,،؛;]/g, '');
 

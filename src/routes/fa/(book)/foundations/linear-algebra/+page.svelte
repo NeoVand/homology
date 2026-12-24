@@ -496,10 +496,10 @@
 
 <Example title="باغ‌وحش کوچکی از نگاشت‌های صفحه">
 	<div class="zoo">
-		<div>\[ \underbrace{\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}}_{90^\circ\text{\rule[-0.35em]{0pt}{1.2em} چرخش به اندازهٔ}} \]</div>
-		<div>\[ \underbrace{\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}}_{\text{\rule[-0.35em]{0pt}{1.2em}کج کردن}} \]</div>
-		<div>\[ \underbrace{\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}}_{x\text{\rule[-0.35em]{0pt}{1.2em} تصویر روی محور}} \]</div>
-		<div>\[ \underbrace{\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}}_{\text{\rule[-0.35em]{0pt}{1.2em}تخت کردن روی یک خط}} \]</div>
+		<div>\[ \underbrace{\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}}_{\text{چرخش به اندازهٔ $\scriptstyle 90^\circ$}} \]</div>
+		<div>\[ \underbrace{\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}}_{\text{کج کردن}} \]</div>
+		<div>\[ \underbrace{\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}}_{\text{تصویر روی محور $\scriptstyle x$}} \]</div>
+		<div>\[ \underbrace{\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}}_{\text{تخت کردن روی یک خط}} \]</div>
 	</div>
 	<p>
 		اولی را وارسی کنید: چرخش، \(\mathbf e_1 = (1,0)\) را به ستون اول ماتریس، یعنی \((0,1)\)، می‌فرستد که یک‌چهارم دور در خلاف جهت عقربه‌های
