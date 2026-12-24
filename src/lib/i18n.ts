@@ -66,7 +66,19 @@ export function num(x: string | number): string {
 export function isolateMath(s: string): string {
 	return s.replace(/[^\u0600-\u06ff\u200c«»]+/g, (run) => {
 		if (!/[A-Za-z\u0370-\u03ff\u2100-\u214f\u2202]/.test(run)) return run;
-		const [, before, core, after] = /^([\s)\]:,.;]*)([\s\S]*?)([\s(\[:,.;\-–…]*)$/.exec(run)!;
+		let [, before, core, after] = /^([\s)\]:,.;]*)([\s\S]*?)([\s(\[:,.;\-–…]*)$/.exec(run)!;
+		// a bracket whose partner stands among the Persian words belongs to them: "(ضلع‌های a)"
+		// (all kinds counted together, since [0, 1) is a formula too)
+		const depth = () => core.split(/[([]/).length - core.split(/[)\]]/).length;
+		while (/[)\]][\s:,.;]*$/.test(core) && depth() < 0) {
+			const tail = /[)\]][\s:,.;]*$/.exec(core)![0];
+			core = core.slice(0, -tail.length);
+			after = tail + after;
+		}
+		while (/^[(\[]/.test(core) && depth() > 0) {
+			before += core[0];
+			core = core.slice(1);
+		}
 		return `${before}\u2066${core}\u2069${after}`;
 	});
 }
