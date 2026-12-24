@@ -147,7 +147,7 @@
 		</div>
 		<div class="line">
 			<TeX tex={String.raw`\partial${wTeX} = ${termsTeX}`} />
-			<span class="note">{t('the formula, term by term', 'خودِ فرمول، جمله به جمله')}</span>
+			<span class="note">{t('the formula, term by term', 'خودِ فرمول، جمله‌به‌جمله')}</span>
 		</div>
 		<div class="line">
 			<TeX tex={(c === 1 ? String.raw`\partial${wTeX}` : String.raw`\partial\bigl(${mag(c)}${wTeX}\bigr)`) + ` = ${normTeX}`} />

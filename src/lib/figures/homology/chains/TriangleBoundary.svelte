@@ -127,7 +127,7 @@
 	{#if signs}
 		{t('Each edge gives a plus to its head and a minus to its tail. Every vertex is the head of one edge and the tail of another.', 'هر یال به انتهایش علامت مثبت می‌دهد و به ابتدایش علامت منفی. هر رأس انتهای یک یال و ابتدای یالی دیگر است.')}
 	{:else if isFa()}
-		هر رأس یکی از دو سرِ دقیقاً دو یال است: \([v] + [v] = 0\).
+		هر رأس درست سرِ دو یال است: \([v] + [v] = 0\).
 	{:else}
 		Every vertex is an endpoint of exactly two edges: \([v] + [v] = 0\).
 	{/if}

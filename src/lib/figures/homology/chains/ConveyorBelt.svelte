@@ -210,7 +210,7 @@
 		<!-- the chain groups -->
 		{#each L.boxes as b, i (i)}
 			{@render frame(b, 'group', 22)}
-			<SvgTeX x={L.names[i][0]} y={L.names[i][1]} tex={String.raw`\chn{C_${2 - i}}\ \cong\ (\Z/2)^{${[2, 7, 5][i]}}`} size={vert ? 18 : 17} color="var(--ink-dim)" w={200} />
+			<SvgTeX x={L.names[i][0]} y={L.names[i][1]} tex={String.raw`\chn{C_${2 - i}}\ \cong\ (\Z/2)^{${[2, 7, 5][i]}}`} size={vert ? 18 : 17} color="var(--ink-dim)" w={160} />
 		{/each}
 		{#each L.arrows as a, i (i)}
 			<path d="M {a[0]} {a[1]} L {a[2]} {a[3]}" class="arrow" marker-end="url(#arrow-ivory)" />
@@ -288,7 +288,7 @@
 				{@const c = first.c}
 				<TeX tex={(c.k ? String.raw`\partial_${c.k}\bigl(${setTeX(house.K, c.k, c.set)}\bigr)` : String.raw`\partial_0\bigl(${setTeX(house.K, 0, c.set)}\bigr)`) + ' = ' + (c.k ? setTeX(house.K, c.k - 1, houseBoundary(c)!.set, wrap(c.k - 1)) : '0')} />
 				<span class="say">
-					{#if c.k === 2}{t('a rim; and the next ∂ sends every rim to 0', isolateMath('این یک لبه است؛ و ∂ بعدی هر لبه‌ای را به 0 می‌فرستد'))}
+					{#if c.k === 2}{t('a rim; and the next ∂ sends every rim to 0', isolateMath('این یک لبه است؛ و ∂ی بعدی هر لبه‌ای را به صفر می‌فرستد'))}
 					{:else if first.kind === 'b'}{t('a cycle, and the rim of a 2-chain', 'هم دور است و هم لبهٔ یک ۲-زنجیر')}
 					{:else if first.kind === 'rest'}{t('a cycle, but no 2-chain has it as its rim', 'دور است، ولی لبهٔ هیچ ۲-زنجیری نیست')}
 					{:else if first.kind === 'open'}{t('not a cycle: its loose ends come out', 'دور نیست: سرهای آزادش بیرون می‌آیند')}

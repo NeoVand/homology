@@ -44,7 +44,7 @@
 					.join(' + ')
 			: '0';
 	const chainStr = $derived(mode === 'z' ? chainTeX(K, 2, coeffs, (x) => `\\chn{${x}}`) : `\\chn{${plain(tris, coeffs)}}`);
-	const bdStr = $derived(mode === 'z' ? chainTeX(K, 1, bd, (x, i) => (i === SHARED ? `\\hole{${x}}` : `\\bdy{${x}}`)) : `\\bdy{${plain(edges, bd)}}`);
+	const bdStr = $derived(mode === 'z' ? chainTeX(K, 1, bd, (x, i) => (i === SHARED && both ? `\\hole{${x}}` : `\\bdy{${x}}`)) : `\\bdy{${plain(edges, bd)}}`);
 
 	// the loop inside each triangle: its three corners in the order v0 → v1 → v2
 	const loops = tris.map((tri) => {
@@ -81,7 +81,7 @@
 			edgeLook={(i) => {
 				const k = bd[i];
 				if (!k) return i === SHARED && both ? { color: 'rgba(242,208,143,0.5)', width: 2, dash: '4 7' } : { color: 'rgba(206,198,176,0.32)', width: 2 };
-				const col = i === SHARED ? 'var(--rose)' : 'var(--teal)';
+				const col = i === SHARED && both ? 'var(--rose)' : 'var(--teal)';
 				return {
 					color: col,
 					width: 2.6 + 1.2 * Math.abs(k),
@@ -110,8 +110,8 @@
 			{/if}
 		{/each}
 		{#if both || shared}
-			<rect x={badge[0] - 20} y={badge[1] - 15} width="40" height="30" rx="15" class="badge-bg" class:zero={!shared} />
-			<SvgTeX x={badge[0]} y={badge[1]} tex={shared ? fmt(shared) : '0'} size={19} color={shared ? 'var(--rose)' : 'var(--gold-bright)'} w={50} />
+			<rect x={badge[0] - 20} y={badge[1] - 15} width="40" height="30" rx="15" class="badge-bg" class:zero={!shared} class:single={!both} />
+			<SvgTeX x={badge[0]} y={badge[1]} tex={shared ? fmt(shared) : '0'} size={19} color={!shared ? 'var(--gold-bright)' : both ? 'var(--rose)' : 'var(--teal)'} w={50} />
 		{/if}
 	</Svg>
 
@@ -196,6 +196,9 @@
 		fill: #0c1222;
 		stroke: var(--rose);
 		stroke-width: 1.4;
+	}
+	.badge-bg.single {
+		stroke: var(--teal);
 	}
 	.badge-bg.zero {
 		stroke: var(--gold-bright);

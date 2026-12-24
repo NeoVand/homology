@@ -232,7 +232,7 @@
 	<div class="readout ui" aria-live="polite">
 		{#if step === 0}
 			<p>
-				{#if isFa()}یک چهاروجهی توپُر، <TeX tex={String.raw`\chn{\sigma = [0,1,2,3]}`} />: یک \(3\)-سادک با چهار رأس.
+				{#if isFa()}یک چهاروجهی توپُر، <TeX tex={String.raw`\chn{\sigma = [0,1,2,3]}`} />: یک ۳-سادک با چهار رأس.
 				{:else}A solid tetrahedron <TeX tex={String.raw`\chn{\sigma = [0,1,2,3]}`} />: a 3-simplex, with four vertices.{/if}
 			</p>
 		{:else if step === 1}

@@ -88,9 +88,9 @@
 
 <p>
 	It is convenient to write a chain as a sum of its simplices: the chain consisting of the triangles \([0,1,2]\) and \([0,2,3]\) is written \([0,1,2] +
-	[0,2,3]\). In this notation the cancellation rule reads
+	[0,2,3]\). In this notation the cancellation rule reads, for every simplex \(\sigma\),
 </p>
-\[ \sigma + \sigma = 0 \qquad\text{for every simplex } \sigma, \]
+\[ \sigma + \sigma = 0, \]
 <p>
 	which is the arithmetic of \(\Z/2\), where \(1 + 1 = 0\). Each \(k\)-simplex carries a coefficient, \(1\) if it is in the chain and \(0\) if it is out, and
 	adding chains adds the coefficients, mod 2.
@@ -666,9 +666,9 @@
 	In the language of matrices, the cycles and boundaries of the last chapter become two of the most familiar objects of linear algebra. A \(k\)-chain \(z\) is a
 	<em>cycle</em> when \(\partial_k z = 0\): the cycles are the null space, or kernel, of the matrix \(\partial_k\). A \(k\)-chain is a <em>boundary</em> when it
 	equals \(\partial_{k+1} c\) for some \(c\): the boundaries are the column space, or image, of \(\partial_{k+1}\). Over \(\Z/2\) or the rational numbers we can
-	measure both with ranks (rank–nullity, from <Ref to="foundations/linear-algebra" />):
+	measure the dimension of both, inside \(C_k\), with ranks (rank–nullity, from <Ref to="foundations/linear-algebra" />):
 </p>
-\[ \dim(\text{cycles in } C_k) = n_k - \rank \partial_k, \qquad \dim(\text{boundaries in } C_k) = \rank \partial_{k+1}. \]
+\[ \dim(\text{cycles}) = n_k - \rank \partial_k, \qquad \dim(\text{boundaries}) = \rank \partial_{k+1}. \]
 <p>
 	For the complex of Figure 3.2.6: \(\partial_1\) has rank \(4\), so the 1-cycles form a space of dimension \(7 - 4 = 3\); \(\partial_2\) has rank \(2\), so the
 	1-boundaries form a space of dimension \(2\). Three independent cycles, two independent boundaries: one hole, the empty triangle at the top. Computing ranks
@@ -691,9 +691,10 @@
 <Definition id="def-chain-complex" title="Chain complex">
 	<p>
 		A <dfn>chain complex</dfn> \(C_\bullet\) is a sequence of abelian groups (or vector spaces) \(C_k\), one for each integer \(k\), together with
-		homomorphisms (or linear maps) \(\partial_k\colon C_k \to C_{k-1}\), called <dfn>boundary maps</dfn> or <dfn>differentials</dfn>, such that
+		homomorphisms (or linear maps) \(\partial_k\colon C_k \to C_{k-1}\), called <dfn>boundary maps</dfn> or <dfn>differentials</dfn>, such that for
+		every \(k\)
 	</p>
-	\[ \partial_{k-1} \circ \partial_k = 0 \qquad\text{for every } k. \]
+	\[ \partial_{k-1} \circ \partial_k = 0. \]
 </Definition>
 
 <p>
