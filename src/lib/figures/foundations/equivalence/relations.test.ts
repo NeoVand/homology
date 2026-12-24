@@ -14,6 +14,7 @@ import {
 	rules,
 	checkRule
 } from './relations';
+import { hexPile, pileRadius } from './pack';
 
 // elements 0..3 stand for 1..4 in the chapter
 describe('relation axioms (the non-examples of §1.2 fail exactly one axiom)', () => {
@@ -159,3 +160,36 @@ describe('fractions as classes of pairs', () => {
 function gcd(a: number, b: number): number {
 	return b === 0 ? a : gcd(b, a % b);
 }
+
+describe('the partition painter', () => {
+	it('the 25 points −2 ≤ x, y ≤ 2 have 6 distances from 0, on classes of 1, 4, 4, 4, 8 and 4 points', () => {
+		const sizes = new Map<number, number>();
+		for (let x = -2; x <= 2; x++) for (let y = -2; y <= 2; y++) sizes.set(x * x + y * y, (sizes.get(x * x + y * y) ?? 0) + 1);
+		expect([...sizes].sort((a, b) => a[0] - b[0])).toEqual([
+			[0, 1],
+			[1, 4],
+			[2, 4],
+			[4, 4],
+			[5, 8],
+			[8, 4]
+		]);
+	});
+	it('the chips of a pile never overlap, and the pile is centred', () => {
+		for (let k = 1; k <= 24; k++) {
+			const pts = hexPile(k, 26);
+			expect(pts).toHaveLength(k);
+			for (let i = 0; i < k; i++) for (let j = 0; j < i; j++) expect(Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1])).toBeGreaterThan(25.99);
+			expect(Math.abs(pts.reduce((s, p) => s + p[0], 0))).toBeLessThan(1e-6);
+			expect(Math.abs(pts.reduce((s, p) => s + p[1], 0))).toBeLessThan(1e-6);
+		}
+		expect(pileRadius(hexPile(1, 26))).toBeCloseTo(0);
+	});
+	it('the piles of ℤ/n fit side by side on the clock face for every n of the figure', () => {
+		for (let n = 2; n <= 8; n++) {
+			const size = (k: number) => Array.from({ length: 24 }, (_, i) => i - 8).filter((v) => mod(v, n) === k).length;
+			const R = (k: number) => pileRadius(hexPile(size(k), 26.5)) + 19;
+			const gap = 2 * 100 * Math.sin(Math.PI / n);
+			for (let k = 0; k < n; k++) expect(R(k) + R((k + 1) % n)).toBeLessThan(gap + 1);
+		}
+	});
+});
