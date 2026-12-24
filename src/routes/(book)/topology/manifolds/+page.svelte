@@ -124,7 +124,7 @@
 		Much of the rest of this book happens on manifolds. The boundary operator \(\partial\) of homology (<Ref
 			to="homology/chains"
 		/>) is a combinatorial shadow of the boundary of a manifold, and its basic law \(\partial\partial = 0\) echoes this chapter’s slogan
-		“a boundary has no boundary”. Orientation decides whether the top homology group of a closed surface is \(\Z\) or \(0\) (<Ref
+		“a boundary has no boundary”. Orientation decides whether the top homology group of a connected closed surface is \(\Z\) or \(0\) (<Ref
 			to="homology/computing"
 		/>). Differential forms and de Rham cohomology (<Ref to="cohomology/differential-forms" />, <Ref to="cohomology/de-rham" />) live on
 		the smooth manifolds and tangent spaces built here. Poincaré duality (<Ref to="cohomology/poincare-duality" />) is a symmetry of
