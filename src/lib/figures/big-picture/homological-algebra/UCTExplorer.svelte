@@ -61,7 +61,7 @@
 	const cochainTeX = $derived.by(() => {
 		const c = S.chains;
 		const top = c.dims.length - 1;
-		const pow = (k: number) => (c.dims[k] === 0 ? '0' : c.dims[k] === 1 ? Gt : `${Gt}^{${c.dims[k]}}`);
+		const pow = (k: number) => (c.dims[k] === 0 ? '0' : c.dims[k] === 1 ? Gt : `${Gt.includes('/') ? `(${Gt})` : Gt}^{${c.dims[k]}}`);
 		let s = `0\\to ${pow(0)}`;
 		for (let k = 1; k <= top; k++) s += `\\xrightarrow{${mat(tr(c.d[k]))}} ${pow(k)}`;
 		return s + '\\to 0';

@@ -422,8 +422,8 @@
 		\(\gcd(m,n)\). The bilinear map \((a,b)\mapsto ab \bmod \gcd(m,n)\) shows the order is exactly \(\gcd(m,n)\).
 	</li>
 	<li>
-		\(\Z/2\otimes\Z/3 = 0\). Watch it happen: \(1\otimes 1 = 3(1\otimes 1) - 2(1\otimes 1) = (1\otimes 3) - (2\otimes 1) = (1\otimes 0)
-		- (0\otimes 1) = 0\). Two nonzero groups whose tensor product is zero.
+		\(\Z/2\otimes\Z/3 = 0\). Watch it happen: \(1\otimes 1 = 3(1\otimes 1) - 2(1\otimes 1) = {(1\otimes 3)} - {(2\otimes 1)} = {(1\otimes 0)}
+		- {(0\otimes 1)} = 0\). Two nonzero groups whose tensor product is zero.
 	</li>
 	<li>
 		\(\Q\otimes\Z/n = 0\): \(q\otimes x = \tfrac qn n\otimes x = \tfrac qn\otimes nx = \tfrac qn\otimes 0 = 0\). Fractions let you divide
@@ -792,7 +792,7 @@
 	\(i\)-cell of \(X\) and a \(j\)-cell of \(Y\), of dimension \(i+j\). The circle has a 0-cell and a 1-cell, so the torus gets cells of
 	dimension \(0+0\), \(0+1\), \(1+0\) and \(1+1\): one vertex, two edges, one face, the familiar square with opposite sides glued. The
 	cellular chain complex of the product is the tensor product of the two chain complexes, with boundary given by a Leibniz rule,
-	\[ \partial(a\otimes b) = \partial a\otimes b + (-1)^{i}\,a\otimes\partial b \qquad (a\text{ an } i\text{-cell}). \]
+	\[ \partial(a\otimes b) = \partial a\otimes b + (-1)^{i}\,a\otimes\partial b \qquad \text{(for $a$ an $i$-cell).} \]
 	So computing \(H_n(X\times Y)\) is a purely algebraic question about the homology of a tensor product of complexes, and the answer is:
 </p>
 
@@ -1195,7 +1195,7 @@
 	{/snippet}
 </Exercise>
 
-{#snippet exExtExtHead()}\(\Ext(\Z/2,\Z/2)\) and the group of order 4{/snippet}
+{#snippet exExtExtHead()}\(\Ext(\Z/2,\Z/2)\) and the groups of order 4{/snippet}
 
 <h2 id="summary">Summary</h2>
 

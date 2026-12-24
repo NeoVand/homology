@@ -67,6 +67,9 @@
 		return `M ${s[0]} ${s[1]} Q ${mx} ${my} ${e[0]} ${e[1]}`;
 	}
 
+	/** small counts, spelled out in the Persian readout */
+	const word = (n: number) => ['', 'یک', 'دو', 'سه'][n] ?? num(n);
+
 	// ── the space, stage by stage ──
 	let filmW = $state(690);
 	const FW = 690;
@@ -122,10 +125,10 @@
 
 	// ── words ──
 	const homologyReadout = $derived.by(() => {
-		if (page < S.last) return '';
+		if (page < S.last) return [];
 		const fieldT = field === 'Q' ? '\\Q' : '\\Z/2';
 		const dims = [0, 1, 2].map((n) => [...alive].filter((i) => F.gens[i].dim === n).length);
-		return dims.map((dm, n) => `H_{${n}} = ${dm === 0 ? '0' : dm === 1 ? fieldT : field === 'Q' ? `${fieldT}^{${dm}}` : `(${fieldT})^{${dm}}`}`).join(',\\quad ');
+		return dims.map((dm, n) => `H_{${n}} = ${dm === 0 ? '0' : dm === 1 ? fieldT : field === 'Q' ? `${fieldT}^{${dm}}` : `(${fieldT})^{${dm}}`}`);
 	});
 	const bdTeX = (i: number) => {
 		const bd = F.gens[i].bd ?? {};
@@ -148,6 +151,10 @@
 	const cls = (i: number) => (!alive.has(i) ? 'off' : dying.has(i) ? 'dying' : 'on');
 </script>
 
+{#snippet groups(comma: string)}
+	{#each homologyReadout as g, n (n)}{n ? `${comma} ` : ''}<span class="grp"><TeX tex={g} /></span>{/each}
+{/snippet}
+
 <div class="ss">
 	<!-- the filtration F₀ ⊂ F₁ ⊂ F₂ -->
 	<div class="film" bind:clientWidth={filmW}>
@@ -169,11 +176,11 @@
 			{/each}
 		</Svg>
 	</div>
-	<ol class="stages ui" dir="ltr">
+	<div class="stages ui" dir="ltr">
 		{#each stageText as s, p (p)}
-			<li><TeX tex={`F_${p}`} /><span dir={isFa() ? 'rtl' : 'ltr'}>{s}</span></li>
+			<div><TeX tex={`F_${p}`} /><span dir={isFa() ? 'rtl' : 'ltr'}>{s}</span></div>
 		{/each}
-	</ol>
+	</div>
 
 	<div class="cols">
 		<div class="gridwrap" bind:clientWidth={gridW}>
@@ -231,16 +238,16 @@
 	<div class="readout ui" aria-live="polite">
 		{#if page < S.last}
 			{#if isFa()}
-				دیفرانسیلِ <TeX tex={`d^{${page}}`} /> هر نقطه را {page === 1 ? '' : 'به خانه‌ای '}<TeX tex={`${page}`} /> ستون به چپ{#if page > 1}&nbsp;و <TeX tex={`${page - 1}`} /> سطر به بالا{/if} می‌برد.
-				{diffs.length === 1 ? 'پیکان طلایی یک جفت مولد را حذف می‌کند' : `${num(diffs.length)} پیکان طلایی جفت‌هایی از مولدها را حذف می‌کنند`}؛ ورق بزنید تا ناپدید شدنشان را ببینید.
+				دیفرانسیلِ <TeX tex={`d^{${page}}`} /> هر نقطه را {page === 1 ? '' : 'به خانه‌ای '}{word(page)} ستون به چپ{page > 1 ? ` و ${word(page - 1)} سطر به بالا` : ''} می‌برد.
+				{diffs.length === 1 ? 'پیکان طلایی یک جفت مولد را حذف می‌کند' : `${word(diffs.length)} پیکان طلایی جفت‌هایی از مولدها را حذف می‌کنند`}؛ ورق بزنید تا ناپدید شدنشان را ببینید.
 			{:else}
 				The differential <TeX tex={`d^{${page}}`} /> goes {page} {page === 1 ? 'column' : 'columns'} left{page > 1 ? ` and ${page - 1} ${page === 2 ? 'row' : 'rows'} up` : ''}.
 				{diffs.length === 1 ? 'The gold arrow pairs off two generators that cancel' : `The ${diffs.length} gold arrows pair off generators that cancel`}; turn the page to see them vanish.
 			{/if}
 		{:else if isFa()}
-			دیگر اتفاقی نمی‌افتد: دنباله <em>همگرا</em> شده است. هر نقطهٔ بازمانده روی قطرِ <TeX tex="p + q = n" /> سهمی در <TeX tex="H_n" /> دارد: <TeX tex={homologyReadout} />.
+			دیگر اتفاقی نمی‌افتد: دنباله <em>همگرا</em> شده است. هر نقطهٔ بازمانده روی قطرِ <TeX tex="p + q = n" /> سهمی در <TeX tex="H_n" /> دارد: {@render groups('،')}.
 		{:else}
-			Nothing more can happen: the sequence has <em>converged</em>. Each surviving dot on the diagonal <TeX tex="p + q = n" /> contributes to <TeX tex="H_n" />: <TeX tex={homologyReadout} />.
+			Nothing more can happen: the sequence has <em>converged</em>. Each surviving dot on the diagonal <TeX tex="p + q = n" /> contributes to <TeX tex="H_n" />: {@render groups(',')}.
 		{/if}
 	</div>
 	<Controls align="between">
@@ -334,7 +341,6 @@
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 0.6rem;
-		list-style: none;
 		margin: 0.35rem 0 0.7rem;
 		padding: 0 1.1rem;
 		font-size: 0.76rem;
@@ -342,12 +348,8 @@
 		color: var(--ink-dim);
 		text-align: center;
 	}
-	.stages li {
-		margin: 0;
-		padding: 0;
-	}
-	.stages li::before {
-		content: none;
+	.grp {
+		white-space: nowrap;
 	}
 	.stages span[dir] {
 		display: block;
