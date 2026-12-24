@@ -12,7 +12,7 @@ category theory) — with live 3D figures, explorable diagrams, and a built-in h
 
 ## What is inside
 
-A prelude and five parts, 32 chapters, about 250,000 words and 280 figures:
+A prelude and five parts, 32 chapters, about 250,000 words and 300 figures:
 
 | Part | Chapters |
 |---|---|
@@ -24,7 +24,7 @@ A prelude and five parts, 32 chapters, about 250,000 words and 280 figures:
 | V. The big picture | Categories and functors · Homological algebra · Horizons |
 
 Every chapter has interactive figures, worked examples, exercises with hidden hints and solutions, a summary,
-a list of the references it cites and annotated further reading. A searchable glossary (about 700 terms, each linked from the text), a notation
+a list of the references it cites and annotated further reading. A searchable glossary (more than 700 terms, each linked from the text), a notation
 table, a one-page cheat sheet, a page of open problems and a map of how the chapters depend on each other complete the book.
 
 ## Two languages
