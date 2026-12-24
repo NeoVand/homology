@@ -1,12 +1,15 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { scale } from 'svelte/transition';
 	import { chapterById, chapterIdFromRoute } from '$lib/content/toc';
 	import { isFa, num, t } from '$lib/i18n';
 	import { editionPath, href } from '$lib/util/paths';
 	import { ui, setSidebar, syncSidebar } from '$lib/stores/ui.svelte';
 	import Logo from './Logo.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
-	import { MenuIcon, SearchIcon, SidebarIcon } from '$lib/icons';
+	import DuoIcon from '$lib/components/ui/DuoIcon.svelte';
+	import { mapItem, shelf } from '$lib/content/shelf';
+	import { ChevronDownIcon, MenuIcon, SearchIcon, ShelfIcon, SidebarIcon } from '$lib/icons';
 
 	const id = $derived(chapterIdFromRoute(page.route.id));
 	const chapter = $derived(chapterById.get(id));
@@ -46,6 +49,33 @@
 	});
 
 	const is = (path: string) => page.url.pathname.endsWith(path);
+
+	// the reference pages live on a small shelf that opens under its button
+	let shelfOpen = $state(false);
+	let shelfBox = $state<HTMLElement>();
+	$effect(() => {
+		void page.url.pathname;
+		shelfOpen = false;
+	});
+	$effect(() => {
+		if (!shelfOpen) return;
+		const away = (e: Event) => {
+			if (!(e.target instanceof Node && shelfBox?.contains(e.target))) shelfOpen = false;
+		};
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key !== 'Escape') return;
+			shelfOpen = false;
+			shelfBox?.querySelector('button')?.focus();
+		};
+		addEventListener('pointerdown', away, true);
+		addEventListener('focusin', away);
+		addEventListener('keydown', onKey);
+		return () => {
+			removeEventListener('pointerdown', away, true);
+			removeEventListener('focusin', away);
+			removeEventListener('keydown', onKey);
+		};
+	});
 
 	const sidebarLabel = $derived(ui.sidebarOpen ? t('Hide the contents', 'پنهان کردن فهرست') : t('Show the contents', 'نشان دادن فهرست'));
 
@@ -95,19 +125,37 @@
 
 	<nav class="links" aria-label={t('Site', 'بخش‌های سایت')}>
 		<button class="search" onclick={() => (ui.searchOpen = true)} aria-label={t('Search the book (press / or Ctrl K)', 'جست‌وجو در کتاب (کلید / یا Ctrl K)')}>
-			<Icon icon={SearchIcon} size={15} stroke={1.8} />
+			<Icon icon={SearchIcon} size={16} stroke={1.8} />
 			<span class="hide-md">{t('Search', 'جست‌وجو')}</span>
 			<kbd class="hide-md">/</kbd>
 		</button>
-		<a class="hide-xs" href={href('/map/')} class:active={is('/map/')}>{t('Map', 'نقشه')}</a>
-		<a class="hide-sm" href={href('/problems/')} class:active={is('/problems/')}>{t('Problems', 'مسئله‌ها')}</a>
-		<a class="hide-xs" href={href('/glossary/')} class:active={is('/glossary/')}>{t('Glossary', 'واژه‌نامه')}</a>
-		<a class="hide-sm" href={href('/notation/')} class:active={is('/notation/')}>{t('Notation', 'نمادها')}</a>
-		<a class="hide-sm" href={href('/sources/')} class:active={is('/sources/')}>{t('Sources', 'منابع')}</a>
+		<a class="pick hide-xs" href={href(mapItem.path)} class:active={is(mapItem.path)}>
+			<DuoIcon duo={mapItem.duo} />
+			<span class="hide-md">{t('Map', 'نقشه')}</span>
+			<span class="sr-md">{t('Map', 'نقشه')}</span>
+		</a>
+		<div class="shelf hide-xs" bind:this={shelfBox}>
+			<button class="pick" class:active={shelf.some((it) => is(it.path))} aria-expanded={shelfOpen} aria-controls="shelf" onclick={() => (shelfOpen = !shelfOpen)}>
+				<DuoIcon duo={{ icon: ShelfIcon, tone: 'var(--teal)', fill: [0], accent: [], motion: 'hop' }} />
+				<span class="hide-md">{t('Reference', 'مرجع')}</span>
+				<span class="sr-md">{t('Reference', 'مرجع')}</span>
+				<Icon icon={ChevronDownIcon} size={14} class="chev" />
+			</button>
+			{#if shelfOpen}
+				<div class="shelf-pop" id="shelf" transition:scale={{ start: 0.96, duration: 160 }}>
+					{#each shelf as it (it.path)}
+						<a href={href(it.path)} class:active={is(it.path)}>
+							<span class="tile" style="--tone:{it.duo.tone}"><DuoIcon duo={it.duo} size={22} /></span>
+							<span class="txt"><b>{it.name}</b><small>{it.what}</small></span>
+						</a>
+					{/each}
+				</div>
+			{/if}
+		</div>
 		<a class="lang" href={otherHref} hreflang={other} lang={other} title={t('این صفحه به فارسی', 'This page in English')}>{t('فارسی', 'English')}</a>
 	</nav>
 
-	<div class="bar" style="transform: scaleX({ui.progress})" aria-hidden="true"></div>
+	{#if book}<div class="bar" style="transform: scaleX({ui.progress})" aria-hidden="true"></div>{/if}
 </header>
 
 <style>
@@ -118,14 +166,12 @@
 		right: 0;
 		height: var(--topbar-h);
 		z-index: 50;
+		view-transition-name: topbar;
 		display: flex;
 		align-items: center;
 		gap: 0.7rem;
 		padding-block: 0;
 		padding-inline: max(0.75rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
-		background: linear-gradient(180deg, rgba(5, 8, 15, 0.82), rgba(5, 8, 15, 0.6));
-		backdrop-filter: blur(14px) saturate(140%);
-		-webkit-backdrop-filter: blur(14px) saturate(140%);
 		border-bottom: 1px solid transparent;
 		transition:
 			border-color 0.3s var(--ease),
@@ -133,7 +179,9 @@
 	}
 	.topbar.scrolled {
 		border-bottom-color: var(--line-faint);
-		background: rgba(5, 8, 15, 0.88);
+		background: rgba(5, 8, 15, 0.8);
+		backdrop-filter: blur(14px) saturate(140%);
+		-webkit-backdrop-filter: blur(14px) saturate(140%);
 	}
 	.tool {
 		display: grid;
@@ -218,78 +266,177 @@
 		align-items: center;
 		gap: 0.2rem;
 	}
-	.links a {
-		font-size: 0.8rem;
-		letter-spacing: 0.06em;
+	.links > a,
+	.pick {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		height: 2.25rem;
+		padding: 0 0.7rem;
+		border: 0;
+		border-radius: 10px;
+		background: transparent;
+		font-size: 0.86rem;
+		line-height: 1;
 		color: var(--ink-dim);
 		text-decoration: none;
-		padding: 0.4rem 0.7rem;
-		border-radius: 8px;
+		cursor: pointer;
 		transition:
 			color 0.18s var(--ease),
 			background 0.18s var(--ease);
 	}
-	.links a:hover,
-	.links a.active {
-		color: var(--gold-pale);
-		background: rgba(216, 178, 110, 0.08);
+	.links > a:hover,
+	.links > a.active,
+	.pick:hover,
+	.pick.active,
+	.pick[aria-expanded='true'] {
+		color: var(--ink-bright);
+		background: rgba(255, 255, 255, 0.05);
+	}
+	.pick :global(.chev) {
+		margin-inline: -0.1rem;
+		opacity: 0.5;
+		transition: rotate 0.25s var(--ease);
+	}
+	.pick[aria-expanded='true'] :global(.chev) {
+		rotate: 180deg;
 	}
 	.search {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.45rem;
-		height: 2.1rem;
-		font-size: 0.8rem;
-		color: var(--ink-dim);
-		background: rgba(255, 255, 255, 0.03);
-		border: 1px solid var(--line-faint);
-		border-radius: 9px;
+		gap: 0.5rem;
+		width: 11rem;
+		height: 2.25rem;
+		font-size: 0.86rem;
+		color: var(--ink-faint);
+		background: rgba(255, 255, 255, 0.035);
+		border: 1px solid rgba(255, 255, 255, 0.07);
+		border-radius: 10px;
 		padding-block: 0;
-		padding-inline: 0.6rem 0.55rem;
-		margin-inline-end: 0.45rem;
+		padding-inline: 0.7rem 0.5rem;
+		margin-inline-end: 0.35rem;
 		cursor: pointer;
 		transition:
 			color 0.18s var(--ease),
 			border-color 0.18s var(--ease);
 	}
 	.search:hover {
-		color: var(--gold-pale);
+		color: var(--ink-bright);
 		border-color: var(--line);
 	}
 	.search kbd {
+		margin-inline-start: auto;
 		font-family: var(--font-ui);
 		font-size: 0.68rem;
 		line-height: 1.2rem;
 		min-width: 1.2rem;
 		text-align: center;
-		border-radius: 4px;
-		border: 1px solid var(--line);
+		border-radius: 5px;
+		background: rgba(255, 255, 255, 0.06);
 		color: var(--ink-faint);
+	}
+	.shelf {
+		position: relative;
+	}
+	.shelf-pop {
+		position: absolute;
+		top: calc(100% + 0.65rem);
+		inset-inline-end: -3.2rem;
+		width: 21rem;
+		padding: 0.5rem;
+		border-radius: 18px;
+		border: 1px solid var(--line);
+		background: linear-gradient(180deg, #10182c, #0a1020);
+		box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.95);
+		transform-origin: 70% 0;
+	}
+	.shelf-pop a {
+		display: flex;
+		align-items: center;
+		gap: 0.85rem;
+		padding: 0.55rem 0.6rem;
+		border-radius: 12px;
+		color: var(--ink);
+		text-decoration: none;
+		transition: background 0.18s var(--ease);
+	}
+	.shelf-pop a:hover,
+	.shelf-pop a.active {
+		background: rgba(255, 255, 255, 0.045);
+	}
+	.tile {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 2.7rem;
+		height: 2.7rem;
+		border-radius: 12px;
+		background: color-mix(in srgb, var(--tone) 10%, transparent);
+	}
+	.txt {
+		display: flex;
+		flex-direction: column;
+		gap: 0.12rem;
+		min-width: 0;
+	}
+	.txt b {
+		font-size: 0.9rem;
+		font-weight: 600;
+		color: var(--ink-bright);
+	}
+	.txt small {
+		font-size: 0.78rem;
+		line-height: 1.4;
+		color: var(--ink-faint);
+	}
+	.sr-md {
+		display: none;
 	}
 	@media (max-width: 1060px) {
 		.hide-md {
 			display: none;
 		}
-		.search {
-			width: 2.1rem;
+		.sr-md {
+			display: block;
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+		.search,
+		.links > a.pick {
+			position: relative;
+			width: 2.25rem;
 			padding: 0;
 			justify-content: center;
 		}
+		.search {
+			border-color: transparent;
+			background: transparent;
+			color: var(--ink-dim);
+			margin-inline-end: 0;
+		}
+		.pick {
+			padding-inline: 0.55rem 0.45rem;
+		}
 	}
 	/* the other edition, named in its own language */
-	.links a.lang {
+	.links > a.lang {
 		margin-inline-start: 0.35rem;
-		padding-block: 0.28rem;
+		height: 1.95rem;
+		padding-inline: 0.85rem;
 		border: 1px solid var(--line);
 		border-radius: 999px;
+		font-size: 0.8rem;
 		color: var(--gold-pale);
 		letter-spacing: 0;
 	}
-	.links a.lang:hover {
+	.links > a.lang:hover {
 		border-color: var(--line-strong);
 		background: rgba(216, 178, 110, 0.08);
 	}
-	.links a.lang:lang(fa) {
+	.links > a.lang:lang(fa) {
 		font-family: 'Vazirmatn Variable', var(--font-ui);
 	}
 	.bar {
@@ -309,21 +456,12 @@
 		}
 	}
 	@media (max-width: 560px) {
-		.hide-sm {
-			display: none;
-		}
 		.wordmark {
 			font-size: 0.8rem;
 			letter-spacing: 0.12em;
 		}
-		.links a {
-			padding: 0.4rem 0.5rem;
-		}
-		.search {
-			margin-inline-end: 0.2rem;
-		}
 	}
-	/* phones: the search and the other edition stay; the map and the glossary are
+	/* phones: the search and the other edition stay; the map and the reference pages are
 	   one tap away in the menu */
 	@media (max-width: 460px) {
 		.hide-xs {

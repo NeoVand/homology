@@ -135,14 +135,15 @@
 		}
 	}
 	.sidebar-inner {
+		view-transition-name: contents;
 		position: sticky;
 		top: var(--topbar-h);
 		height: calc(100vh - var(--topbar-h));
 		height: calc(100dvh - var(--topbar-h));
 		overflow-y: auto;
 		overscroll-behavior: contain;
-		padding-block: 1.5rem 3rem;
-		padding-inline: 0.9rem 0.75rem;
+		padding-block: 1.1rem 3rem;
+		padding-inline: 0.7rem;
 		border-inline-end: 1px solid var(--line-faint);
 		background: linear-gradient(var(--toward-end), rgba(4, 6, 12, 0.55), rgba(4, 6, 12, 0.25));
 		scrollbar-width: thin;

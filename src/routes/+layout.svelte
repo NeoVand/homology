@@ -8,6 +8,7 @@
 
 	import { browser } from '$app/environment';
 	import { page } from '$app/state';
+	import { onNavigate } from '$app/navigation';
 	import { isFa, langOfRoute, setServerLang, t } from '$lib/i18n';
 	import { editionPath } from '$lib/util/paths';
 
@@ -20,6 +21,23 @@
 	$effect(() => {
 		document.documentElement.lang = isFa() ? 'fa' : 'en';
 		document.documentElement.dir = isFa() ? 'rtl' : 'ltr';
+	});
+
+	// From page to page the old one fades and the new one rises, while the bar and the contents stay
+	// where they are (the movement itself is in app.css). Not when the reader wants less motion, and not
+	// between the two editions, which are mirror images of one another.
+	onNavigate((nav) => {
+		const [from, to] = [nav.from?.route.id ?? null, nav.to?.route.id ?? null];
+		if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		if (from === to || langOfRoute(from) !== langOfRoute(to)) return;
+		return new Promise((resolve) => {
+			const change = document.startViewTransition(async () => {
+				resolve();
+				await nav.complete;
+			});
+			change.ready.catch(() => {}); // skipped, for example when another click comes first
+			change.finished.catch(() => {});
+		});
 	});
 
 	// A focus ring belongs to the keyboard. When the mouse or a finger takes over, the browser leaves the

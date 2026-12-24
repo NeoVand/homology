@@ -55,5 +55,13 @@ export {
 	ThreeDRotateIcon as InteractIcon,
 	Stairs01Icon as StepsIcon,
 	Route01Icon as MapIcon,
-	Github01Icon as GithubIcon
+	Github01Icon as GithubIcon,
+	// the pages beside the chapters, drawn in two colours (see content/shelf.ts)
+	MapsLocation01Icon as JourneyMapIcon,
+	ScrollIcon as OnePageIcon,
+	BookAIcon as GlossaryIcon,
+	PiSquareIcon as NotationSquareIcon,
+	PuzzleIcon,
+	LibraryIcon as SourcesIcon,
+	Bookshelf01Icon as ShelfIcon
 } from '@hugeicons/core-free-icons';

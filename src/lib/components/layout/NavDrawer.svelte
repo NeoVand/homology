@@ -8,7 +8,9 @@
 	import TocList from './TocList.svelte';
 	import Logo from './Logo.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
-	import { CloseIcon } from '$lib/icons';
+	import DuoIcon from '$lib/components/ui/DuoIcon.svelte';
+	import { mapItem, shelf } from '$lib/content/shelf';
+	import { CloseIcon, SearchIcon } from '$lib/icons';
 
 	const current = $derived(chapterIdFromRoute(page.route.id));
 
@@ -55,25 +57,32 @@
 	>
 		<div class="drawer-head">
 			<a class="home ui" href={href('/')} onclick={() => (ui.navOpen = false)}>
-				<Logo size={34} />
-				<span class="names">
-					<span class="eyebrow">{t('An illustrated journey', 'سفری مصور')}</span>
-					<span class="ttl gold-text">{t('Homology & Cohomology', 'همولوژی و کوهمولوژی')}</span>
-				</span>
+				<Logo size={30} />
+				<span class="ttl gold-text">{t('Homology & Cohomology', 'همولوژی و کوهمولوژی')}</span>
 			</a>
 			<button class="close" aria-label={t('Close the contents', 'بستن فهرست')} onclick={() => (ui.navOpen = false)}>
 				<Icon icon={CloseIcon} size={18} />
 			</button>
 		</div>
 		<div class="drawer-body">
+			<button
+				class="find ui"
+				onclick={() => {
+					ui.navOpen = false;
+					ui.searchOpen = true;
+				}}
+			>
+				<Icon icon={SearchIcon} size={16} stroke={1.8} />
+				{t('Search the book', 'جست‌وجو در کتاب')}
+			</button>
 			<TocList {current} />
 			<div class="extras ui">
-				<a href={href('/map/')} onclick={() => (ui.navOpen = false)}>{t('Map of the journey', 'نقشهٔ سفر')}</a>
-				<a href={href('/cheatsheet/')} onclick={() => (ui.navOpen = false)}>{t('The whole story on one page', 'همهٔ داستان در یک صفحه')}</a>
-				<a href={href('/problems/')} onclick={() => (ui.navOpen = false)}>{t('Open problems', 'مسئله‌های باز')}</a>
-				<a href={href('/glossary/')} onclick={() => (ui.navOpen = false)}>{t('Glossary', 'واژه‌نامه')}</a>
-				<a href={href('/notation/')} onclick={() => (ui.navOpen = false)}>{t('Notation', 'نمادها')}</a>
-				<a href={href('/sources/')} onclick={() => (ui.navOpen = false)}>{t('Sources & further reading', 'منابع و مطالعهٔ بیشتر')}</a>
+				{#each [mapItem, ...shelf] as it (it.path)}
+					<a href={href(it.path)} class:active={page.url.pathname.endsWith(it.path)} onclick={() => (ui.navOpen = false)}>
+						<DuoIcon duo={it.duo} size={23} />
+						<span>{it.name}</span>
+					</a>
+				{/each}
 			</div>
 		</div>
 	</div>
@@ -93,7 +102,8 @@
 		top: 0;
 		bottom: 0;
 		inset-inline-start: 0;
-		width: min(22rem, 88vw);
+		width: min(23rem, 88vw);
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		background: linear-gradient(180deg, #0b1122, #070b16);
@@ -116,16 +126,13 @@
 		min-width: 0;
 		text-decoration: none;
 	}
-	.names {
-		display: flex;
-		flex-direction: column;
-		gap: 0.2rem;
-	}
+	/* the name of the book, on one line at any width */
 	.ttl {
 		font-family: var(--font-display);
-		font-size: 1.02rem;
+		font-size: clamp(0.74rem, 4.1cqi, 0.94rem);
 		font-weight: 600;
-		letter-spacing: 0.04em;
+		letter-spacing: 0.03em;
+		white-space: nowrap;
 	}
 	.close {
 		display: grid;
@@ -144,23 +151,59 @@
 	}
 	.drawer-body {
 		overflow-y: auto;
-		padding: 1rem 0.6rem 2rem;
+		padding: 0.9rem 0.8rem 1.5rem;
+		scrollbar-width: thin;
 		flex: 1;
 	}
-	.extras {
+	.find {
 		display: flex;
-		flex-direction: column;
-		gap: 0.15rem;
-		padding: 0.6rem 0.6rem 0;
+		align-items: center;
+		gap: 0.6rem;
+		width: 100%;
+		margin-bottom: 0.9rem;
+		padding: 0.6rem 0.8rem;
+		border: 1px solid var(--line-faint);
+		border-radius: 12px;
+		background: rgba(255, 255, 255, 0.03);
+		color: var(--ink-faint);
+		font-size: 0.88rem;
+		cursor: pointer;
+		transition:
+			color 0.2s var(--ease),
+			border-color 0.2s var(--ease);
+	}
+	.find:hover {
+		color: var(--ink-bright);
+		border-color: var(--line);
+	}
+	.extras {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.45rem;
+		margin-top: 1rem;
+		padding-top: 1rem;
 		border-top: 1px solid var(--line-faint);
 	}
 	.extras a {
-		font-size: 0.86rem;
-		color: var(--gold);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.8rem 0.3rem 0.65rem;
+		border-radius: 12px;
+		font-size: 0.74rem;
+		line-height: 1.3;
+		text-align: center;
+		text-wrap: balance;
+		color: var(--ink-dim);
 		text-decoration: none;
-		padding: 0.35rem 0;
+		transition:
+			background 0.2s var(--ease),
+			color 0.2s var(--ease);
 	}
-	.extras a:hover {
-		color: var(--gold-pale);
+	.extras a:hover,
+	.extras a.active {
+		color: var(--ink-bright);
+		background: rgba(255, 255, 255, 0.04);
 	}
 </style>
