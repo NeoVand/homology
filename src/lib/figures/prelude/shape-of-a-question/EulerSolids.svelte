@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/i18n';
 	// Euler's clue: count vertices, edges and faces of a solid. For every
 	// "ball-like" polyhedron V − E + F = 2; for a polyhedron with a tunnel, 0.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
@@ -11,13 +12,23 @@
 	type Kind = 'tetra' | 'cube' | 'octa' | 'dodeca' | 'icosa' | 'frame';
 	let kind = $state<Kind>('cube');
 
-	const counts: Record<Kind, { V: number; E: number; F: number; name: string }> = {
-		tetra: { V: 4, E: 6, F: 4, name: 'tetrahedron' },
-		cube: { V: 8, E: 12, F: 6, name: 'cube' },
-		octa: { V: 6, E: 12, F: 8, name: 'octahedron' },
-		dodeca: { V: 20, E: 30, F: 12, name: 'dodecahedron' },
-		icosa: { V: 12, E: 30, F: 20, name: 'icosahedron' },
-		frame: { V: 16, E: 32, F: 16, name: 'picture frame' }
+	const kinds: Kind[] = ['tetra', 'cube', 'octa', 'dodeca', 'icosa', 'frame'];
+	const nameOf = (k: Kind) =>
+		({
+			tetra: t('tetrahedron', 'چهاروجهی'),
+			cube: t('cube', 'مکعب'),
+			octa: t('octahedron', 'هشت‌وجهی'),
+			dodeca: t('dodecahedron', 'دوازده‌وجهی'),
+			icosa: t('icosahedron', 'بیست‌وجهی'),
+			frame: t('picture frame', 'قاب عکس')
+		})[k];
+	const counts: Record<Kind, { V: number; E: number; F: number }> = {
+		tetra: { V: 4, E: 6, F: 4 },
+		cube: { V: 8, E: 12, F: 6 },
+		octa: { V: 6, E: 12, F: 8 },
+		dodeca: { V: 20, E: 30, F: 12 },
+		icosa: { V: 12, E: 30, F: 20 },
+		frame: { V: 16, E: 32, F: 16 }
 	};
 	const c = $derived(counts[kind]);
 
@@ -113,8 +124,8 @@
 		show(kind);
 		api = { show };
 		return {
-			update(t: number) {
-				holder.rotation.y = 0.4 + t * 0.25;
+			update(time: number) {
+				holder.rotation.y = 0.4 + time * 0.25;
 			},
 			dispose: () => (api = null)
 		};
@@ -127,54 +138,40 @@
 </script>
 
 <div class="wrap">
+	<div class="readout">
+		<span class="nm ui">{nameOf(kind)}</span>
+		<TeX tex={`V - \\cyc{E} + \\hlb{F} \\;=\\; ${c.V} - \\cyc{${c.E}} + \\hlb{${c.F}} \\;=\\; ${c.V - c.E + c.F}`} />
+	</div>
 	<Scene3D
 		{setup}
-		height={360}
-		camera={{ position: [0, 0.4, 6.4], fov: 38 }}
-		label="A rotating polyhedron with glowing edges and vertices; counts of vertices, edges and faces are shown"
-	>
-		<div class="readout ui nums">
-			<div class="nm">{c.name}</div>
-			<TeX tex={`V - E + F = ${c.V} - ${c.E} + ${c.F} = ${c.V - c.E + c.F}`} />
-		</div>
-	</Scene3D>
+		height={340}
+		camera={{ position: [0, 0.4, 6], fov: 38 }}
+		label={t('A rotating polyhedron with glowing edges and vertices; counts of vertices, edges and faces are shown', 'یک چندوجهیِ چرخان با یال‌ها و رأس‌های درخشان؛ تعداد رأس‌ها، یال‌ها و وجه‌ها نوشته شده است')}
+	/>
 </div>
 <Controls>
 	<Segmented
 		bind:value={kind}
-		options={[
-			{ value: 'tetra', label: 'tetrahedron' },
-			{ value: 'cube', label: 'cube' },
-			{ value: 'octa', label: 'octahedron' },
-			{ value: 'dodeca', label: 'dodecahedron' },
-			{ value: 'icosa', label: 'icosahedron' },
-			{ value: 'frame', label: 'picture frame' }
-		]}
-		label="Choose a solid"
+		options={kinds.map((k) => ({ value: k, label: nameOf(k) }))}
+		label={t('Choose a solid', 'یک چندوجهی انتخاب کنید')}
 	/>
 </Controls>
 
 <style>
-	.wrap {
-		position: relative;
-	}
 	.readout {
-		position: absolute;
-		left: 1.1rem;
-		top: 1rem;
-		padding: 0.6rem 0.9rem;
-		border-radius: 10px;
-		background: rgba(6, 10, 20, 0.72);
-		border: 1px solid var(--line);
-		backdrop-filter: blur(6px);
-		font-size: 1rem;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: center;
+		gap: 0.2rem 1.4rem;
+		padding: 1rem 1rem 0;
+		font-size: 1.25rem;
 		color: var(--ink-bright);
 	}
 	.nm {
-		font-size: 0.68rem;
+		font-size: 0.74rem;
 		letter-spacing: 0.16em;
 		text-transform: uppercase;
 		color: var(--gold);
-		margin-bottom: 0.25rem;
 	}
 </style>

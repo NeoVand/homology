@@ -1,27 +1,28 @@
 <script lang="ts">
-	// An impossible staircase as a loop of measurements. Every step says
+	// An impossible staircase as a loop of measurements: Penrose's staircase,
+	// with a walker who may go round and round. Every step says
 	// "up by one", which is perfectly sensible locally; walking all the way
 	// round brings you back to where you started, yet higher. No assignment of
 	// heights to the landings can agree with every step: that global failure is
 	// what cohomology measures.
+	import { num, t } from '$lib/i18n';
+	import { N, picture, stepValue } from './staircase';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 
-	const N = 12; // steps around the loop
 	let consistent = $state(false);
 	let pos = $state(0); // which landing the walker is on (0..N-1)
 	let climbed = $state(0); // total height gained by walking
 	let timer: ReturnType<typeof setInterval> | undefined;
 	let walking = $state(false);
 
-	// step i goes from landing i to landing i+1
-	const stepValue = (i: number) => (consistent ? (i < 9 ? 1 : -3) : 1);
-	const loopSum = $derived(Array.from({ length: N }, (_, i) => stepValue(i)).reduce((a, b) => a + b, 0));
+	const change = (i: number) => stepValue(i, consistent);
+	const loopSum = $derived(Array.from({ length: N }, (_, i) => change(i)).reduce((a, b) => a + b, 0));
 
 	function step() {
-		climbed += stepValue(pos);
+		climbed += change(pos);
 		pos = (pos + 1) % N;
 	}
 	function walkLoop() {
@@ -48,49 +49,32 @@
 	});
 	$effect(() => () => clearInterval(timer));
 
-	// geometry: landings placed around a square, with room for the step labels
-	const S = 300;
-	const C = 196;
-	function landing(i: number): [number, number] {
-		const side = Math.floor(i / 3);
-		const k = (i % 3) / 3;
-		const h = S / 2;
-		if (side === 0) return [C - h + k * S, C - h];
-		if (side === 1) return [C + h, C - h + k * S];
-		if (side === 2) return [C + h - k * S, C + h];
-		return [C - h, C + h - k * S];
-	}
-	const pts = Array.from({ length: N }, (_, i) => landing(i));
-	const walker = $derived(pts[pos]);
-	// brightness of each landing hints at the height you would expect it to have
-	const expected = (i: number) => (consistent ? (i <= 9 ? i : 9 - 3 * (i - 9)) / 9 : i / (N - 1));
-	const glow = (i: number) => 0.3 + 0.65 * expected(i);
+	const BOX = { x: 34, y: 40, w: 352, h: 316 };
+	const pic = $derived(picture(consistent, BOX));
+	const walker = $derived(pic.tops[pos]);
+	const signed = (v: number) => (v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '0');
 </script>
 
 <div class="stairs">
-	<svg viewBox="0 0 580 392" role="img" aria-label="A square loop of twelve steps, each labelled with its height change, with a walker going round">
-		<defs>
-			<marker id="st-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-				<path d="M0,1 L9,5 L0,9 L2.5,5 Z" fill="currentColor" />
-			</marker>
-		</defs>
-		{#each pts as p, i (i)}
-			{@const q = pts[(i + 1) % N]}
-			{@const v = stepValue(i)}
-			<g class="step" class:down={v < 0} style="color:{v < 0 ? 'var(--teal)' : 'var(--rose)'}">
-				<line x1={p[0]} y1={p[1]} x2={p[0] + (q[0] - p[0]) * 0.86} y2={p[1] + (q[1] - p[1]) * 0.86} marker-end="url(#st-arrow)" />
-				<text x={(p[0] + q[0]) / 2 + (q[1] - p[1]) * 0.18} y={(p[1] + q[1]) / 2 - (q[0] - p[0]) * 0.18 + 5} text-anchor="middle"
-					>{v > 0 ? '+' : '−'}{Math.abs(v)}</text
-				>
-			</g>
+	<svg
+		viewBox="0 0 580 392"
+		role="img"
+		aria-label={t(
+			'A closed loop of twelve stone steps, each labelled with its height change, with a walker going round',
+			'حلقه‌ای بسته از دوازده پلهٔ سنگی که کنار هر یک تغییر ارتفاعش نوشته شده و رهرویی که دور آن می‌گردد'
+		)}
+	>
+		{#each pic.faces as f, i (i)}
+			<polygon points={f.points} class="f {f.side}" class:here={f.step === pos} />
 		{/each}
-		{#each pts as p, i (i)}
-			<circle cx={p[0]} cy={p[1]} r="9" class="landing" style="opacity:{glow(i)}" />
+		{#each pic.labels as p, i (i)}
+			{@const v = change(i)}
+			<text x={p[0]} y={p[1] + 5} text-anchor="middle" class="ch" class:down={v < 0}>{signed(v)}</text>
 		{/each}
-		<circle cx={pts[0][0]} cy={pts[0][1]} r="15" class="start" />
-		<!-- inside the square, clear of the first step's label -->
-		<text x={pts[0][0] + 20} y={pts[0][1] + 36} class="lbl">start</text>
-		<circle cx={walker[0]} cy={walker[1]} r="10" class="walker" />
+		<text x={pic.start[0]} y={pic.start[1] + 4} text-anchor="middle" class="lbl st">{t('start', 'آغاز')}</text>
+		<circle cx={pic.tops[0][0]} cy={pic.tops[0][1]} r="13" class="start" />
+		<ellipse cx={walker[0]} cy={walker[1]} rx="9" ry="5" class="shadow" />
+		<circle cx={walker[0]} cy={walker[1] - 9} r="9" class="walker" />
 
 		<!-- altimeter -->
 		<g transform="translate(430 46)">
@@ -105,31 +89,31 @@
 				class:bad={!consistent && climbed > 0 && pos === 0}
 			/>
 			<line x1="-6" x2="42" y1={296 - (12 / 36) * 292} y2={296 - (12 / 36) * 292} class="zero" />
-			<text x="50" y={300 - (12 / 36) * 292} class="lbl wide">start height</text>
+			<text x="50" y={300 - (12 / 36) * 292} class="lbl wide">{t('start height', 'ارتفاع آغاز')}</text>
 			<text x="50" y={300 - (12 / 36) * 292} class="lbl narrow"
-				><tspan x="50" dy="-10">start</tspan><tspan x="50" dy="22">height</tspan></text
+				><tspan x="50" dy="-10">{t('start', 'ارتفاع')}</tspan><tspan x="50" dy="22">{t('height', 'آغاز')}</tspan></text
 			>
-			<text x="50" y="22" class="big nums">{climbed > 0 ? '+' : ''}{climbed}</text>
-			<text x="50" y="42" class="lbl wide">height gained</text>
-			<text x="50" y="48" class="lbl narrow"><tspan x="50">height</tspan><tspan x="50" dy="22">gained</tspan></text>
+			<text x="50" y="22" class="big nums">{signed(climbed)}</text>
+			<text x="50" y="42" class="lbl wide">{t('height gained', 'ارتفاعِ پیموده')}</text>
+			<text x="50" y="48" class="lbl narrow"><tspan x="50">{t('height', 'ارتفاعِ')}</tspan><tspan x="50" dy="22">{t('gained', 'پیموده')}</tspan></text>
 		</g>
 	</svg>
 	<div class="status ui">
 		{#if pos === 0 && climbed !== 0}
-			<span class="bad">Back at the start — but {climbed} steps higher. No consistent heights exist.</span>
+			<span class="bad">{t(`Back at the start — but ${climbed} steps higher. No consistent heights exist.`, `به نقطهٔ آغاز برگشتید، اما ${num(climbed)} پله بالاتر! هیچ ارتفاعِ سازگاری وجود ندارد.`)}</span>
 		{:else if pos === 0 && climbed === 0 && consistent}
-			<span class="good">Every step is fine, and going round brings you back to the same height.</span>
+			<span class="good">{t('Every step is fine, and going round brings you back to the same height.', 'همهٔ پله‌ها درست‌اند و یک دور کامل شما را به همان ارتفاعِ نخست برمی‌گرداند.')}</span>
 		{:else}
-			<span>Each step on its own makes perfect sense…</span>
+			<span>{t('Each step on its own makes perfect sense…', 'هر پله به‌تنهایی کاملاً معقول است…')}</span>
 		{/if}
-		<span class="sum">sum around the loop: <TeX tex={`\\textstyle\\sum = ${loopSum}`} /></span>
+		<span class="sum">{t('sum around the loop:', 'مجموع دور حلقه:')} <TeX tex={`\\textstyle\\sum = ${loopSum}`} /></span>
 	</div>
 </div>
 <Controls>
-	<Button variant="gold" onclick={walkLoop} disabled={walking}>Walk once around</Button>
-	<Button onclick={step} disabled={walking}>One step</Button>
-	<Button variant="subtle" onclick={reset}>Reset</Button>
-	<Toggle bind:checked={consistent} label="Make the staircase possible" />
+	<Button variant="gold" onclick={walkLoop} disabled={walking}>{t('Walk once around', 'یک دور کامل')}</Button>
+	<Button onclick={step} disabled={walking}>{t('One step', 'یک پله')}</Button>
+	<Button variant="subtle" onclick={reset}>{t('Reset', 'از نو')}</Button>
+	<Toggle bind:checked={consistent} label={t('Make the staircase possible', 'پلکان را ممکن کنید')} />
 </Controls>
 
 <style>
@@ -143,24 +127,44 @@
 		height: auto;
 		margin: 0 auto;
 	}
-	.step line {
-		stroke: currentColor;
-		stroke-width: 2.4;
+	.f {
+		stroke: rgba(228, 192, 124, 0.62);
+		stroke-width: 1;
+		stroke-linejoin: round;
+		transition: fill 0.24s var(--ease);
 	}
-	.step text {
-		fill: currentColor;
+	.f.top {
+		fill: #38406b;
+	}
+	.f.x {
+		fill: #1d2546;
+	}
+	.f.z {
+		fill: #121830;
+	}
+	.f.top.here {
+		fill: #a5803f;
+	}
+	.ch {
+		fill: var(--rose);
 		font-family: var(--font-ui);
 		font-size: 13px;
 		font-weight: 650;
 	}
-	.landing {
-		fill: #f2d08f;
+	.ch.down {
+		fill: var(--teal);
 	}
 	.start {
 		fill: none;
 		stroke: var(--gold-bright);
 		stroke-width: 1.5;
 		stroke-dasharray: 3 3;
+	}
+	.shadow {
+		fill: rgba(4, 6, 12, 0.55);
+		transition:
+			cx 0.24s var(--ease),
+			cy 0.24s var(--ease);
 	}
 	.walker {
 		fill: #fff6df;
@@ -207,8 +211,8 @@
 		.stairs {
 			padding: 0.4rem 0.4rem 0.2rem;
 		}
-		.step text {
-			font-size: 26px;
+		.ch {
+			font-size: 24px;
 		}
 		.lbl {
 			font-size: 21px;
