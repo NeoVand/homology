@@ -106,7 +106,7 @@
 		{:else}
 			<span>{t('Each step on its own makes perfect sense…', 'هر پله به‌تنهایی کاملاً معقول است…')}</span>
 		{/if}
-		<span class="sum">{t('sum around the loop:', 'مجموع دور حلقه:')} <TeX tex={`\\textstyle\\sum = ${loopSum}`} /></span>
+		<span class="sum">{t('sum around the loop:', 'مجموع دور طوقه:')} <TeX tex={`\\textstyle\\sum = ${loopSum}`} /></span>
 	</div>
 </div>
 <Controls>
