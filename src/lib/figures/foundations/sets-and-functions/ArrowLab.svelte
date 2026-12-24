@@ -8,6 +8,7 @@
 	import Stepper from '$lib/components/ui/Stepper.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { renderMathInText } from '$lib/katex/render';
+	import { t, isFa, isolateMath } from '$lib/i18n';
 	import { classify, image, preimage, type Arrow } from './maps';
 	import Mark from '$lib/components/ui/Mark.svelte';
 
@@ -105,13 +106,13 @@
 		}
 	}
 
-	const presets: { id: string; label: string; m: number; n: number; arrows: Arrow[] }[] = [
-		{ id: 'nf', label: 'not a function', m: 4, n: 4, arrows: [[0, 0], [1, 1], [1, 2], [3, 3]] },
-		{ id: 'inj', label: 'injective', m: 3, n: 5, arrows: [[0, 1], [1, 3], [2, 4]] },
-		{ id: 'sur', label: 'surjective', m: 5, n: 3, arrows: [[0, 0], [1, 2], [2, 1], [3, 2], [4, 0]] },
-		{ id: 'bij', label: 'bijective', m: 4, n: 4, arrows: [[0, 2], [1, 0], [2, 3], [3, 1]] },
-		{ id: 'nei', label: 'neither', m: 4, n: 4, arrows: [[0, 1], [1, 0], [2, 1], [3, 3]] }
-	];
+	const presets = $derived<{ id: string; label: string; m: number; n: number; arrows: Arrow[] }[]>([
+		{ id: 'nf', label: t('not a function', 'تابع نیست'), m: 4, n: 4, arrows: [[0, 0], [1, 1], [1, 2], [3, 3]] },
+		{ id: 'inj', label: t('injective', 'یک‌به‌یک'), m: 3, n: 5, arrows: [[0, 1], [1, 3], [2, 4]] },
+		{ id: 'sur', label: t('surjective', 'پوشا'), m: 5, n: 3, arrows: [[0, 0], [1, 2], [2, 1], [3, 2], [4, 0]] },
+		{ id: 'bij', label: t('bijective', 'دوسویی'), m: 4, n: 4, arrows: [[0, 2], [1, 0], [2, 3], [3, 1]] },
+		{ id: 'nei', label: t('neither', 'هیچ‌کدام'), m: 4, n: 4, arrows: [[0, 1], [1, 0], [2, 1], [3, 3]] }
+	]);
 	function load(p: (typeof presets)[number]) {
 		m = p.m;
 		n = p.n;
@@ -123,64 +124,88 @@
 	const nameY = (j: number) => ys[j];
 	const setTeX = (els: string[]) => (els.length ? String.raw`\{${els.join(',')}\}` : String.raw`\varnothing`);
 
-	const listed = (names: string[], one: string, many: string) => `${names.join(', ')} ${names.length === 1 ? one : many}`;
+	/** the names of some elements, as they stand in a sentence */
+	const listed = (names: string[]) => (isFa() ? names.map((s) => `\\(${s}\\)`).join(' و ') : names.join(', '));
 	const badges = $derived.by(() => {
+		const [none, many, missed] = [cls.noArrow.map(nameX), cls.manyArrows.map(nameX), cls.missed.map(nameY)];
 		const faults = [
-			cls.noArrow.length ? listed(cls.noArrow.map(nameX), 'has no arrow', 'have no arrow') : '',
-			cls.manyArrows.length ? listed(cls.manyArrows.map(nameX), 'has too many', 'have too many') : ''
+			none.length ? t(`${listed(none)} ${none.length === 1 ? 'has' : 'have'} no arrow`, `از ${listed(none)} پیکانی بیرون نمی‌آید`) : '',
+			many.length ? t(`${listed(many)} ${many.length === 1 ? 'has' : 'have'} too many`, `از ${listed(many)} بیش از یک پیکان بیرون می‌آید`) : ''
 		].filter(Boolean);
-		const fn = cls.isFunction ? { ok: true, why: 'every element of X has exactly one arrow' } : { ok: false, why: faults.join('; ') };
+		const fn = cls.isFunction
+			? { ok: true, why: t('every element of X has exactly one arrow', 'از هر عضو \\(X\\) دقیقاً یک پیکان بیرون می‌آید') }
+			: { ok: false, why: faults.join(t('; ', '؛ ')) };
+		const notAsked = { ok: null, why: t('only asked of functions', 'فقط دربارهٔ تابع‌ها می‌پرسیم') };
+		const clash = () => {
+			const [x, x2, y] = cls.collision!;
+			return t(`${nameX(x)} and ${nameX(x2)} both go to ${nameY(y)}`, `\\(${nameX(x)}\\) و \\(${nameX(x2)}\\) هر دو به \\(${nameY(y)}\\) می‌روند`);
+		};
 		const inj = !cls.isFunction
-			? { ok: null, why: 'only asked of functions' }
+			? notAsked
 			: cls.injective
-				? { ok: true, why: 'no two arrows land together' }
-				: { ok: false, why: `${nameX(cls.collision![0])} and ${nameX(cls.collision![1])} both go to ${nameY(cls.collision![2])}` };
+				? { ok: true, why: t('no two arrows land together', 'هیچ دو پیکانی به یک جا نمی‌رسند') }
+				: { ok: false, why: clash() };
 		const sur = !cls.isFunction
-			? { ok: null, why: 'only asked of functions' }
+			? notAsked
 			: cls.surjective
-				? { ok: true, why: 'every element of Y is hit' }
-				: { ok: false, why: listed(cls.missed.map(nameY), 'is never hit', 'are never hit') };
+				? { ok: true, why: t('every element of Y is hit', 'به هر عضو \\(Y\\) پیکانی می‌رسد') }
+				: { ok: false, why: t(`${listed(missed)} ${missed.length === 1 ? 'is' : 'are'} never hit`, `به ${listed(missed)} پیکانی نمی‌رسد`) };
 		const bij = !cls.isFunction
-			? { ok: null, why: 'only asked of functions' }
+			? notAsked
 			: cls.bijective
-				? { ok: true, why: 'a perfect matching' }
-				: { ok: false, why: 'it must be injective and surjective' };
+				? { ok: true, why: t('a perfect matching', 'جفت‌شدنِ کامل') }
+				: { ok: false, why: t('it must be injective and surjective', 'باید هم یک‌به‌یک باشد و هم پوشا') };
 		return [
-			{ name: 'Function', ...fn },
-			{ name: 'Injective', ...inj },
-			{ name: 'Surjective', ...sur },
-			{ name: 'Bijective', ...bij }
+			{ name: t('Function', 'تابع'), ...fn },
+			{ name: t('Injective', 'یک‌به‌یک'), ...inj },
+			{ name: t('Surjective', 'پوشا'), ...sur },
+			{ name: t('Bijective', 'دوسویی'), ...bij }
 		];
 	});
 
 	const readout = $derived.by(() => {
 		if (mode === 'draw')
 			return pending === null
-				? 'Drag from an element of \\(X\\) to an element of \\(Y\\), or tap one and then the other, to draw or erase an arrow.'
-				: `Now tap where \\(${nameX(pending)}\\) should go.`;
-		if (!cls.isFunction) return 'This diagram is not a function yet: every element of \\(X\\) needs exactly one arrow. Fix it in “Draw” mode, or load a preset.';
+				? t(
+						'Drag from an element of \\(X\\) to an element of \\(Y\\), or tap one and then the other, to draw or erase an arrow.',
+						'برای کشیدن یا پاک کردنِ پیکان، از عضوی از \\(X\\) تا عضوی از \\(Y\\) بکشید، یا اول روی یکی و بعد روی دیگری بزنید.'
+					)
+				: t(`Now tap where \\(${nameX(pending)}\\) should go.`, `حالا روی عضوی بزنید که \\(${nameX(pending)}\\) باید به آن برود.`);
+		if (!cls.isFunction) 
+			return t(
+				'This diagram is not a function yet: every element of \\(X\\) needs exactly one arrow. Fix it in “Draw” mode, or load a preset.',
+				'این نمودار هنوز تابع نیست: از هر عضو \\(X\\) باید دقیقاً یک پیکان بیرون بیاید. در حالت «رسم» درستش کنید، یا یکی از نمونه‌های آماده را بردارید.'
+			);
 		if (mode === 'image') {
 			const a = A.filter((x) => x < m).sort((p, q) => p - q).map(nameX);
-			return String.raw`Tap elements of \(X\) to choose \(A\). \(f(A) = f(${setTeX(a)}) = ${setTeX(fA.map(nameY))}\): where the elements of \(A\) land.`;
+			const eq = String.raw`\(f(A) = f(${setTeX(a)}) = ${setTeX(fA.map(nameY))}\)`;
+			return t(
+				String.raw`Tap elements of \(X\) to choose \(A\). ${eq}: where the elements of \(A\) land.`,
+				String.raw`برای انتخاب \(A\) روی عضوهای \(X\) بزنید. ${eq}: جاهایی که عضوهای \(A\) به آن‌ها می‌روند.`
+			);
 		}
 		const b = B.filter((y) => y < n).sort((p, q) => p - q).map(nameY);
-		const extra = cls.bijective ? '' : ' This \\(f\\) has no inverse function, yet the preimage makes perfect sense.';
-		return String.raw`Tap elements of \(Y\) to choose \(B\). \(f^{-1}(B) = f^{-1}(${setTeX(b)}) = ${setTeX(pB.map(nameX))}\): everyone who lands in \(B\).${extra}`;
+		const extra = cls.bijective ? '' : t(' This \\(f\\) has no inverse function, yet the preimage makes perfect sense.', ' این \\(f\\) تابع وارون ندارد، ولی پیش‌نگاره کاملاً معنا دارد.');
+		const eq = String.raw`\(f^{-1}(B) = f^{-1}(${setTeX(b)}) = ${setTeX(pB.map(nameX))}\)`;
+		return t(
+			String.raw`Tap elements of \(Y\) to choose \(B\). ${eq}: everyone who lands in \(B\).${extra}`,
+			String.raw`برای انتخاب \(B\) روی عضوهای \(Y\) بزنید. ${eq}: همهٔ کسانی که به \(B\) می‌رسند.${extra}`
+		);
 	});
 </script>
 
 <div class="lab">
 	<div class="badges">
-		{#each badges as b (b.name)}
+		{#each badges as b, k (k)}
 			<div class="badge" class:ok={b.ok === true} class:no={b.ok === false} class:na={b.ok === null}>
-				<span class="ic">{#if b.ok === null || b.ok === undefined}–{:else}<Mark ok={b.ok} size={12} />{/if}</span>
+				<span class="ic">{#if b.ok === null || b.ok === undefined}–{:else}<Mark ok={b.ok} size={12} label={b.ok ? t('yes', 'بله') : t('no', 'نه')} />{/if}</span>
 				<span class="nm ui">{b.name}</span>
-				<span class="why">{b.why}</span>
+				<span class="why">{@html renderMathInText(b.why)}</span>
 			</div>
 		{/each}
 	</div>
 
-	<Svg bind:svg={svgEl} viewBox="0 0 380 {H}" maxHeight={460} label="An arrow diagram from the set X on the left to the set Y on the right" onpointermove={dragMove} onpointerup={dragEnd} onpointerleave={() => (from && tip && (pending = null), (from = tip = null))}>
+	<Svg bind:svg={svgEl} viewBox="0 0 380 {H}" maxHeight={460} label={t('An arrow diagram from the set X on the left to the set Y on the right', 'نموداری پیکانی از مجموعهٔ X در چپ به مجموعهٔ Y در راست')} onpointermove={dragMove} onpointerup={dragEnd} onpointerleave={() => (from && tip && (pending = null), (from = tip = null))}>
 		<rect x={LX - 30} y="30" width="60" height={H - 50} rx="30" class="set" />
 		<rect x={RX - 30} y="30" width="60" height={H - 50} rx="30" class="set" />
 		<text x={LX} y="22" class="sname">X</text>
@@ -192,7 +217,7 @@
 			{@const doubled = mode === 'draw' && cls.manyArrows.includes(a[0])}
 			{@const collides = mode === 'draw' && cls.isFunction && cls.crowded.includes(a[1])}
 			<g class="arrow" class:gold={fromA} class:teal={intoB} class:amber={collides} class:rose={doubled}>
-				<path d={path(a[0], a[1])} class="hit" role="button" tabindex="-1" aria-label="arrow from {nameX(a[0])} to {nameY(a[1])}" onclick={() => mode === 'draw' && toggleArrow(a[0], a[1])} />
+				<path d={path(a[0], a[1])} class="hit" role="button" tabindex="-1" aria-label={t(`arrow from ${nameX(a[0])} to ${nameY(a[1])}`, `پیکان از ${nameX(a[0])} به ${nameY(a[1])}`)} onclick={() => mode === 'draw' && toggleArrow(a[0], a[1])} />
 				<path
 					d={path(a[0], a[1])}
 					class="line"
@@ -216,7 +241,7 @@
 				class:bad
 				role="button"
 				tabindex="0"
-				aria-label="element {nameX(i)} of X"
+				aria-label={t(`element ${nameX(i)} of X`, `عضو ${nameX(i)} از X`)}
 				onpointerdown={(e) => dragStart(e, i)}
 				onclick={() => clickX(i)}
 				onkeydown={(e) => key(e, () => clickX(i))}
@@ -240,7 +265,7 @@
 				class:target={mode === 'draw' && pending !== null}
 				role="button"
 				tabindex="0"
-				aria-label="element {nameY(j)} of Y"
+				aria-label={t(`element ${nameY(j)} of Y`, `عضو ${nameY(j)} از Y`)}
 				onclick={() => clickY(j)}
 				onkeydown={(e) => key(e, () => clickY(j))}
 			>
@@ -257,23 +282,23 @@
 		<Segmented
 			bind:value={mode}
 			options={[
-				{ value: 'draw', label: 'Draw & classify' },
-				{ value: 'image', label: 'Image f(A)' },
-				{ value: 'preimage', label: 'Preimage f⁻¹(B)' }
+				{ value: 'draw', label: t('Draw & classify', 'رسم و دسته‌بندی') },
+				{ value: 'image', label: t('Image f(A)', isolateMath('نگارهٔ f(A)')) },
+				{ value: 'preimage', label: t('Preimage f⁻¹(B)', isolateMath('پیش‌نگارهٔ f⁻¹(B)')) }
 			]}
-			label="Mode"
+			label={t('Mode', 'حالت')}
 			onchange={() => (pending = null)}
 		/>
 		<div class="sizes">
-			<Stepper bind:value={m} min={1} max={6} label="size of X" />
-			<Stepper bind:value={n} min={1} max={6} label="size of Y" />
+			<Stepper bind:value={m} min={1} max={6} label={t('size of X', 'اندازهٔ X')} />
+			<Stepper bind:value={n} min={1} max={6} label={t('size of Y', 'اندازهٔ Y')} />
 		</div>
 		<div class="presets">
-			<span class="pl ui">Load:</span>
+			<span class="pl ui">{t('Load:', 'نمونه‌ها:')}</span>
 			{#each presets as p (p.id)}
 				<Button variant="ghost" onclick={() => load(p)}>{p.label}</Button>
 			{/each}
-			<Button variant="subtle" onclick={() => ((arrows = []), (pending = null))}>clear</Button>
+			<Button variant="subtle" onclick={() => ((arrows = []), (pending = null))}>{t('clear', 'پاک کردن')}</Button>
 		</div>
 	</Controls>
 </div>
@@ -482,8 +507,12 @@
 	}
 	.sizes {
 		display: flex;
-		gap: 1rem;
+		flex-wrap: wrap;
+		gap: 0.6rem 1rem;
 		flex: 1 1 16rem;
+	}
+	.sizes :global(.lbl) {
+		white-space: nowrap;
 	}
 	.presets {
 		display: flex;

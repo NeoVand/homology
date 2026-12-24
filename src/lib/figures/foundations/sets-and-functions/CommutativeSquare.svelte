@@ -8,12 +8,13 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { renderMathInText, tex } from '$lib/katex/render';
+	import { t } from '$lib/i18n';
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import { cubicInOut } from 'svelte/easing';
 
 	let x = $state(3);
 	let kId = $state<'p2' | 'p1' | 'dbl'>('p2');
-	const t = new Tween(2, { duration: 1800, easing: cubicInOut });
+	const time = new Tween(2, { duration: 1800, easing: cubicInOut });
 
 	const ks = {
 		p2: { tex: String.raw`y\mapsto y+2`, fn: (y: number) => y + 2, formula: String.raw`2x+2` },
@@ -41,37 +42,58 @@
 	function lerp(p: [number, number], q: [number, number], s: number): [number, number] {
 		return [p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s];
 	}
-	const t1 = $derived(t.current <= 1 ? lerp(A, B, t.current) : lerp(B, D, t.current - 1));
-	const t2 = $derived(t.current <= 1 ? lerp(A, C, t.current) : lerp(C, D, t.current - 1));
-	const v1 = $derived(t.current < 1 ? x : t.current < 2 ? f(x) : top);
-	const v2 = $derived(t.current < 1 ? x : t.current < 2 ? h(x) : bottom);
-	const arrived = $derived(t.current >= 1.999);
+	const t1 = $derived(time.current <= 1 ? lerp(A, B, time.current) : lerp(B, D, time.current - 1));
+	const t2 = $derived(time.current <= 1 ? lerp(A, C, time.current) : lerp(C, D, time.current - 1));
+	const v1 = $derived(time.current < 1 ? x : time.current < 2 ? f(x) : top);
+	const v2 = $derived(time.current < 1 ? x : time.current < 2 ? h(x) : bottom);
+	const arrived = $derived(time.current >= 1.999);
 
 	function choose(v: number) {
 		x = v;
 		run();
 	}
 	function run() {
-		t.set(0, { duration: 0 });
-		t.set(2, { duration: prefersReducedMotion.current ? 0 : 1800 });
+		time.set(0, { duration: 0 });
+		time.set(2, { duration: prefersReducedMotion.current ? 0 : 1800 });
 	}
-	const num = (v: number) => (v < 0 ? `−${-v}` : String(v));
+	const minus = (v: number) => (v < 0 ? `−${-v}` : String(v));
 
 	const readout = $derived.by(() => {
-		const general = String.raw`Top road: \(g(f(x)) = 2(x+1) = 2x+2\). Bottom road: \(k(h(x)) = ${k.formula}\).`;
-		if (commutes) return { main: general, verdict: String.raw`The formulas agree for every \(x\): the square commutes, \(g\circ f = k\circ h\).`, ok: true };
+		const general = [
+			t('Top road:', 'راه بالا:') + String.raw` \(g(f(x)) = 2(x+1) = 2x+2\).`,
+			t('Bottom road:', 'راه پایین:') + String.raw` \(k(h(x)) = ${k.formula}\).`
+		];
+		if (commutes)
+			return {
+				main: general,
+				verdict: t(
+					String.raw`The formulas agree for every \(x\): the square commutes, \(g\circ f = k\circ h\).`,
+					String.raw`دو فرمول برای هر \(x\) یکی هستند: مربع جابه‌جایی است، \(g\circ f = k\circ h\).`
+				),
+				ok: true
+			};
 		if (agreeHere)
 			return {
 				main: general,
-				verdict: String.raw`At \(x=${x}\) the two roads happen to agree — but try \(x=0\): \(2\) versus \(${k.fn(0)}\). Agreeing at one input is not enough; the square does not commute.`,
+				verdict: t(
+					String.raw`At \(x=${x}\) the two roads happen to agree — but try \(x=0\): \(2\) versus \(${k.fn(0)}\). Agreeing at one input is not enough; the square does not commute.`,
+					String.raw`در \(x=${x}\) دو راه اتفاقاً به یک جا می‌رسند؛ ولی \(x=0\) را امتحان کنید: یکی به \(2\) می‌رسد و دیگری به \(${k.fn(0)}\). یکی شدن برای یک ورودی کافی نیست؛ مربع جابه‌جایی نیست.`
+				),
 				ok: false
 			};
-		return { main: general, verdict: String.raw`At \(x=${x}\) the roads end at \(${top}\) and \(${bottom}\): the square does not commute.`, ok: false };
+		return {
+			main: general,
+			verdict: t(
+				String.raw`At \(x=${x}\) the roads end at \(${top}\) and \(${bottom}\): the square does not commute.`,
+				String.raw`در \(x=${x}\) یک راه به \(${top}\) می‌رسد و دیگری به \(${bottom}\): مربع جابه‌جایی نیست.`
+			),
+			ok: false
+		};
 	});
 </script>
 
 <div class="cs">
-	<Svg viewBox="0 0 412 272" maxHeight={380} label="A square of maps: four copies of the integers joined by four functions">
+	<Svg viewBox="0 0 412 272" maxHeight={380} label={t('A square of maps: four copies of the integers joined by four functions', 'مربعی از نگاشت‌ها: چهار نسخه از مجموعهٔ عددهای صحیح که با چهار تابع به هم وصل شده‌اند')}>
 		<!-- arrows -->
 		<line x1={A[0] + 28} y1={A[1]} x2={B[0] - 28} y2={B[1]} class="arr top" marker-end="url(#arrow-blue)" />
 		<line x1={B[0]} y1={B[1] + 26} x2={D[0]} y2={D[1] - 28} class="arr top" marker-end="url(#arrow-blue)" />
@@ -89,69 +111,71 @@
 		{/each}
 
 		<!-- the values left behind half-way -->
-		{#if t.current >= 1}
+		{#if time.current >= 1}
 			<g class="tok one fixed">
 				<rect x={B[0] + 30} y={B[1] - 13} width="46" height="26" rx="13" />
-				<text x={B[0] + 53} y={B[1] + 4.5}>{num(f(x))}</text>
+				<text x={B[0] + 53} y={B[1] + 4.5}>{minus(f(x))}</text>
 			</g>
 			<g class="tok two fixed">
 				<rect x={C[0] - 76} y={C[1] - 13} width="46" height="26" rx="13" />
-				<text x={C[0] - 53} y={C[1] + 4.5}>{num(h(x))}</text>
+				<text x={C[0] - 53} y={C[1] + 4.5}>{minus(h(x))}</text>
 			</g>
 		{/if}
 
 		<!-- travelling values -->
-		{#if t.current > 0.001 && !arrived}
+		{#if time.current > 0.001 && !arrived}
 			<g class="tok one">
 				<rect x={t1[0] - 22} y={t1[1] - 13} width="44" height="26" rx="13" />
-				<text x={t1[0]} y={t1[1] + 4.5}>{num(v1)}</text>
+				<text x={t1[0]} y={t1[1] + 4.5}>{minus(v1)}</text>
 			</g>
 			<g class="tok two">
 				<rect x={t2[0] - 22} y={t2[1] - 13} width="44" height="26" rx="13" />
-				<text x={t2[0]} y={t2[1] + 4.5}>{num(v2)}</text>
+				<text x={t2[0]} y={t2[1] + 4.5}>{minus(v2)}</text>
 			</g>
 		{/if}
 		{#if arrived}
 			<g class="tok one fixed">
 				<rect x={D[0] + 30} y={D[1] - 38} width="46" height="26" rx="13" />
-				<text x={D[0] + 53} y={D[1] - 20.5}>{num(top)}</text>
+				<text x={D[0] + 53} y={D[1] - 20.5}>{minus(top)}</text>
 			</g>
 			<g class="tok two fixed">
 				<rect x={D[0] + 30} y={D[1] + 12} width="46" height="26" rx="13" />
-				<text x={D[0] + 53} y={D[1] + 29.5}>{num(bottom)}</text>
+				<text x={D[0] + 53} y={D[1] + 29.5}>{minus(bottom)}</text>
 			</g>
 			<text x={D[0] + 53} y={D[1] + 6.5} class="eqsign" class:ok={agreeHere}>{agreeHere ? '=' : '≠'}</text>
 		{/if}
 		<g class="tok start">
 			<rect x={A[0] - 76} y={A[1] - 13} width="46" height="26" rx="13" />
-			<text x={A[0] - 53} y={A[1] + 4.5}>{num(x)}</text>
+			<text x={A[0] - 53} y={A[1] + 4.5}>{minus(x)}</text>
 		</g>
 	</Svg>
 
 	<div class="every ui">
-		<span class="pl" id="cs-x">do the roads agree at x = …</span>
+		<span class="pl" id="cs-x">{t('do the roads agree at x = …', 'آیا دو راه برای این x به یک جا می‌رسند؟')}</span>
 		<div class="xs" role="radiogroup" aria-labelledby="cs-x">
 			{#each XS as v (v)}
-				<button class="xv" class:ok={agrees(v)} class:on={v === x} role="radio" aria-checked={v === x} aria-label="x = {num(v)}: {agrees(v) ? 'the roads agree' : 'the roads disagree'}" onclick={() => choose(v)}>
-					<span>{num(v)}</span><i aria-hidden="true">{agrees(v) ? '=' : '≠'}</i>
+				<button class="xv" class:ok={agrees(v)} class:on={v === x} role="radio" aria-checked={v === x} aria-label={`x = ${minus(v)}: ` + (agrees(v) ? t('the roads agree', 'دو راه به یک جا می‌رسند') : t('the roads disagree', 'دو راه به یک جا نمی‌رسند'))} onclick={() => choose(v)}>
+					<span>{minus(v)}</span><i aria-hidden="true">{agrees(v) ? '=' : '≠'}</i>
 				</button>
 			{/each}
 		</div>
 	</div>
 
 	<div class="readout" aria-live="polite">
-		<div class="main">{@html renderMathInText(readout.main)}</div>
+		<div class="main">
+			{#each readout.main as road, i (i)}<span>{@html renderMathInText(road)}</span>{/each}
+		</div>
 		<div class="verdict" class:ok={readout.ok}>{@html renderMathInText(readout.verdict)}</div>
 	</div>
 
 	<Controls>
-		<div class="kpick" role="radiogroup" aria-label="Choose the bottom map k">
+		<div class="kpick" role="radiogroup" aria-label={t('Choose the bottom map k', 'نگاشت پایینی، k، را انتخاب کنید')}>
 			<span class="pl ui">{@html tex('k:')}</span>
 			{#each Object.entries(ks) as [id, kk] (id)}
 				<button class="kb" class:on={id === kId} role="radio" aria-checked={id === kId} onclick={() => ((kId = id as typeof kId), run())}>{@html tex(kk.tex)}</button>
 			{/each}
 		</div>
-		<Button variant="gold" onclick={run}>Send x down both roads</Button>
+		<Button variant="gold" onclick={run}>{t('Send x down both roads', 'x را از هر دو راه بفرست')}</Button>
 	</Controls>
 </div>
 
@@ -281,6 +305,10 @@
 		min-height: 4.6rem;
 	}
 	.main {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		column-gap: 0.5em;
 		font-size: 0.95rem;
 		color: var(--ink-dim);
 	}

@@ -7,6 +7,7 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import { renderMathInText, tex } from '$lib/katex/render';
+	import { t, num } from '$lib/i18n';
 
 	type P3 = [boolean, boolean, boolean];
 	interface Expr {
@@ -14,7 +15,7 @@
 		tex: string;
 		pred: (a: boolean, b: boolean, c: boolean) => boolean;
 		/** set-builder reading */
-		def?: string;
+		def?: () => string;
 		three?: boolean;
 	}
 
@@ -65,12 +66,14 @@
 		11: [396, 290]
 	};
 
+	const or = () => t(String.raw`\text{ or }`, String.raw`\text{ یا }`);
+	const and = () => t(String.raw`\text{ and }`, String.raw`\text{ و }`);
 	const exprs: Expr[] = [
-		{ id: 'union', tex: String.raw`A\cup B`, pred: (a, b) => a || b, def: String.raw`\setb{x}{x\in A \text{ or } x\in B}` },
-		{ id: 'inter', tex: String.raw`A\cap B`, pred: (a, b) => a && b, def: String.raw`\setb{x}{x\in A \text{ and } x\in B}` },
-		{ id: 'AminusB', tex: String.raw`A\setminus B`, pred: (a, b) => a && !b, def: String.raw`\setb{x}{x\in A \text{ and } x\notin B}` },
-		{ id: 'BminusA', tex: String.raw`B\setminus A`, pred: (a, b) => b && !a, def: String.raw`\setb{x}{x\in B \text{ and } x\notin A}` },
-		{ id: 'Ac', tex: String.raw`A^{c}`, pred: (a) => !a, def: String.raw`\setb{x\in U}{x\notin A}` },
+		{ id: 'union', tex: String.raw`A\cup B`, pred: (a, b) => a || b, def: () => String.raw`\setb{x}{x\in A ${or()} x\in B}` },
+		{ id: 'inter', tex: String.raw`A\cap B`, pred: (a, b) => a && b, def: () => String.raw`\setb{x}{x\in A ${and()} x\in B}` },
+		{ id: 'AminusB', tex: String.raw`A\setminus B`, pred: (a, b) => a && !b, def: () => String.raw`\setb{x}{x\in A ${and()} x\notin B}` },
+		{ id: 'BminusA', tex: String.raw`B\setminus A`, pred: (a, b) => b && !a, def: () => String.raw`\setb{x}{x\in B ${and()} x\notin A}` },
+		{ id: 'Ac', tex: String.raw`A^{c}`, pred: (a) => !a, def: () => String.raw`\setb{x\in U}{x\notin A}` },
 		{ id: 'unionc', tex: String.raw`(A\cup B)^{c}`, pred: (a, b) => !(a || b) },
 		{ id: 'demorgan', tex: String.raw`A^{c}\cap B^{c}`, pred: (a, b) => !a && !b },
 		{ id: 'interc', tex: String.raw`(A\cap B)^{c}`, pred: (a, b) => !(a && b) },
@@ -107,23 +110,37 @@
 		const x = asked;
 		const [a, b, c] = member(x);
 		const say = (yes: boolean, name: string) => String.raw`\(${x}${yes ? String.raw`\in` : String.raw`\notin`} ${name}\)`;
-		const facts = three ? `${say(a, 'A')}, ${say(b, 'B')} and ${say(c, 'C')}` : `${say(a, 'A')} and ${say(b, 'B')}`;
-		return `${facts}, so ${say(inside.includes(x), expr.tex)}.`;
+		const [inA, inB, inC, inSet] = [say(a, 'A'), say(b, 'B'), say(c, 'C'), say(inside.includes(x), expr.tex)];
+		return three
+			? t(`${inA}, ${inB} and ${inC}, so ${inSet}.`, `${inA} و ${inB} و ${inC}؛ پس ${inSet}.`)
+			: t(`${inA} and ${inB}, so ${inSet}.`, `${inA} و ${inB}؛ پس ${inSet}.`);
 	});
 
 	const readout = $derived.by(() => {
 		const list = inside.length ? String.raw`\{${inside.join(',')}\}` : String.raw`\varnothing`;
 		const main = String.raw`\(${expr.tex} = ${list}\)`;
-		let note = expr.def ? String.raw`Definition: \(${expr.tex} = ${expr.def}\).` : '';
+		let note = expr.def ? t('Definition:', 'تعریف:') + String.raw` \(${expr.tex} = ${expr.def()}\).` : '';
 		if (expr.id === 'unionc' || expr.id === 'demorgan')
-			note = String.raw`Compare \((A\cup B)^c\) with \(A^c\cap B^c\): the same region, every time. (De Morgan’s first law.)`;
+			note = t(
+				String.raw`Compare \((A\cup B)^c\) with \(A^c\cap B^c\): the same region, every time. (De Morgan’s first law.)`,
+				String.raw`\((A\cup B)^c\) را با \(A^c\cap B^c\) مقایسه کنید: همیشه همان ناحیه است. (قانون اول دمورگان.)`
+			);
 		if (expr.id === 'interc' || expr.id === 'demorgan2')
-			note = String.raw`Compare \((A\cap B)^c\) with \(A^c\cup B^c\): the same region, every time. (De Morgan’s second law.)`;
+			note = t(
+				String.raw`Compare \((A\cap B)^c\) with \(A^c\cup B^c\): the same region, every time. (De Morgan’s second law.)`,
+				String.raw`\((A\cap B)^c\) را با \(A^c\cup B^c\) مقایسه کنید: همیشه همان ناحیه است. (قانون دوم دمورگان.)`
+			);
 		if (expr.id === 'dist1' || expr.id === 'dist2')
-			note = String.raw`Compare \(A\cap(B\cup C)\) with \((A\cap B)\cup(A\cap C)\): the same region (the distributive law).`;
+			note = t(
+				String.raw`Compare \(A\cap(B\cup C)\) with \((A\cap B)\cup(A\cap C)\): the same region (the distributive law).`,
+				String.raw`\(A\cap(B\cup C)\) را با \((A\cap B)\cup(A\cap C)\) مقایسه کنید: همان ناحیه است (قانون پخشی).`
+			);
 		if (expr.id === 'triple')
-			note = String.raw`The middle region is drawn, but nothing lives there: \(A\cap B\cap C=\varnothing\). A picture can show an empty region.`;
-		if (expr.id === 'union') note += ' “Or” in mathematics is inclusive: elements in both count.';
+			note = t(
+				String.raw`The middle region is drawn, but nothing lives there: \(A\cap B\cap C=\varnothing\). A picture can show an empty region.`,
+				String.raw`ناحیهٔ وسط کشیده شده، ولی هیچ عددی در آن نیست: \(A\cap B\cap C=\varnothing\). در تصویر، ناحیهٔ خالی هم دیده می‌شود.`
+			);
+		if (expr.id === 'union') note += t(' “Or” in mathematics is inclusive: elements in both count.', ' «یا» در ریاضیات شاملِ «هر دو» هم هست: عضوی که در هر دو مجموعه باشد به حساب می‌آید.');
 		return { main, note };
 	});
 
@@ -136,11 +153,13 @@
 
 <div class="venn">
 	<div class="legend ui">
-		<span class="lg a">{@html tex(String.raw`A=\{2,4,6,8,10,12\}`)}<em>even</em></span>
-		<span class="lg b">{@html tex(String.raw`B=\{3,6,9,12\}`)}<em>multiples of 3</em></span>
-		{#if three}<span class="lg c">{@html tex(String.raw`C=\{1,2,3,4,5\}`)}<em>at most 5</em></span>{/if}
+		<span class="lg a">{@html tex(String.raw`A=\{2,4,6,8,10,12\}`)}<em>{t('even', 'عددهای زوج')}</em></span>
+		<span class="lg b">{@html tex(String.raw`B=\{3,6,9,12\}`)}<em>{t('multiples of 3', 'مضرب‌های ۳')}</em></span>
+		{#if three}<span class="lg c">{@html tex(String.raw`C=\{1,2,3,4,5\}`)}<em>{t('at most 5', 'حداکثر ۵')}</em></span>{/if}
 	</div>
-	<Svg viewBox="0 0 {W} {H}" maxHeight={380} label="A Venn diagram of sets A, B{three ? ', C' : ''} inside the universe U = 1 to 12, with the chosen set shaded">
+	<Svg viewBox="0 0 {W} {H}" maxHeight={380} label={three
+			? t('A Venn diagram of sets A, B, C inside the universe U = 1 to 12, with the chosen set shaded', 'نمودار ون برای مجموعه‌های A و B و C درون مجموعهٔ مرجع، یعنی عددهای ۱ تا ۱۲؛ مجموعهٔ انتخاب‌شده سایه خورده است')
+			: t('A Venn diagram of sets A, B inside the universe U = 1 to 12, with the chosen set shaded', 'نمودار ون برای مجموعه‌های A و B درون مجموعهٔ مرجع، یعنی عددهای ۱ تا ۱۲؛ مجموعهٔ انتخاب‌شده سایه خورده است')}>
 		<defs>
 			{#each ['A', 'B', 'C'] as k (k)}
 				{@const c = circles[k as 'A' | 'B' | 'C']}
@@ -205,7 +224,7 @@
 				role="button"
 				tabindex="0"
 				aria-pressed={asked === x}
-				aria-label="the number {x}"
+				aria-label={t('the number', 'عدد') + ' ' + num(x)}
 				onclick={() => (asked = asked === x ? null : x)}
 				onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), (asked = asked === x ? null : x))}
 			>
@@ -226,14 +245,14 @@
 	</div>
 
 	<Controls>
-		<div class="chips" role="radiogroup" aria-label="Choose a set to shade">
+		<div class="chips" role="radiogroup" aria-label={t('Choose a set to shade', 'مجموعه‌ای را که باید سایه بخورد انتخاب کنید')}>
 			{#each visible as e (e.id)}
 				<button class="chip" class:on={e.id === expr.id} role="radio" aria-checked={e.id === expr.id} onclick={() => (exprId = e.id)}>
 					{@html tex(e.tex)}
 				</button>
 			{/each}
 		</div>
-		<Toggle bind:checked={three} label="three sets" />
+		<Toggle bind:checked={three} label={t('three sets', 'سه مجموعه')} />
 	</Controls>
 </div>
 

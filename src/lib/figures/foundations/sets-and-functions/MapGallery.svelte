@@ -1,6 +1,8 @@
 <script lang="ts">
 	// Six small arrow diagrams: two that are not functions, then the four kinds of function.
 	import Svg from '$lib/components/svg/Svg.svelte';
+	import { renderMathInText } from '$lib/katex/render';
+	import { t } from '$lib/i18n';
 	import { classify, type Arrow } from './maps';
 
 	interface Panel {
@@ -11,14 +13,14 @@
 		arrows: Arrow[];
 		tone: 'bad' | 'good';
 	}
-	const panels: Panel[] = [
-		{ title: 'Not a function', motto: '3 has no arrow', m: 3, n: 3, arrows: [[0, 0], [1, 2]], tone: 'bad' },
-		{ title: 'Not a function', motto: '2 has two arrows', m: 3, n: 3, arrows: [[0, 1], [1, 0], [1, 2], [2, 2]], tone: 'bad' },
-		{ title: 'Injective', motto: 'no collisions', m: 3, n: 4, arrows: [[0, 0], [1, 2], [2, 3]], tone: 'good' },
-		{ title: 'Surjective', motto: 'no misses', m: 4, n: 3, arrows: [[0, 0], [1, 0], [2, 1], [3, 2]], tone: 'good' },
-		{ title: 'Bijective', motto: 'a perfect matching', m: 3, n: 3, arrows: [[0, 1], [1, 2], [2, 0]], tone: 'good' },
-		{ title: 'Neither', motto: 'a collision and a miss', m: 3, n: 3, arrows: [[0, 0], [1, 0], [2, 2]], tone: 'good' }
-	];
+	const panels = $derived<Panel[]>([
+		{ title: t('Not a function', 'تابع نیست'), motto: t('3 has no arrow', 'از \\(3\\) پیکانی بیرون نمی‌آید'), m: 3, n: 3, arrows: [[0, 0], [1, 2]], tone: 'bad' },
+		{ title: t('Not a function', 'تابع نیست'), motto: t('2 has two arrows', 'از \\(2\\) دو پیکان بیرون می‌آید'), m: 3, n: 3, arrows: [[0, 1], [1, 0], [1, 2], [2, 2]], tone: 'bad' },
+		{ title: t('Injective', 'یک‌به‌یک'), motto: t('no collisions', 'هیچ برخوردی نیست'), m: 3, n: 4, arrows: [[0, 0], [1, 2], [2, 3]], tone: 'good' },
+		{ title: t('Surjective', 'پوشا'), motto: t('no misses', 'هیچ‌کس جا نمانده'), m: 4, n: 3, arrows: [[0, 0], [1, 0], [2, 1], [3, 2]], tone: 'good' },
+		{ title: t('Bijective', 'دوسویی'), motto: t('a perfect matching', 'جفت‌شدنِ کامل'), m: 3, n: 3, arrows: [[0, 1], [1, 2], [2, 0]], tone: 'good' },
+		{ title: t('Neither', 'هیچ‌کدام'), motto: t('a collision and a miss', 'یک برخورد و یک جامانده'), m: 3, n: 3, arrows: [[0, 0], [1, 0], [2, 2]], tone: 'good' }
+	]);
 	const xs = ['1', '2', '3', '4'];
 	const ys = ['a', 'b', 'c', 'd'];
 	const LX = 34;
@@ -40,7 +42,7 @@
 	{#each panels as p, k (k)}
 		{@const c = classify(p.arrows, p.m, p.n)}
 		<div class="panel" class:bad={p.tone === 'bad'}>
-			<Svg viewBox="0 0 160 140" maxHeight={150} label="{p.title}: {p.motto}">
+			<Svg viewBox="0 0 160 140" maxHeight={150} label="{p.title}: {p.motto.replace(/\\[()]/g, '')}">
 				<rect x="16" y="19" width="36" height="108" rx="18" class="set" />
 				<rect x="108" y="19" width="36" height="108" rx="18" class="set" />
 				{#each p.arrows as a, i (i)}
@@ -62,7 +64,7 @@
 			</Svg>
 			<div class="cap ui">
 				<span class="t">{p.title}</span>
-				<span class="m">{p.motto}</span>
+				<span class="m">{@html renderMathInText(p.motto)}</span>
 			</div>
 		</div>
 	{/each}

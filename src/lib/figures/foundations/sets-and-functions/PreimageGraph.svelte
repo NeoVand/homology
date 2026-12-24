@@ -7,7 +7,8 @@
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
-	import { renderMathInText } from '$lib/katex/render';
+	import { renderMathInText, tex } from '$lib/katex/render';
+	import { t } from '$lib/i18n';
 	import { squareImage, squarePreimage } from './maps';
 
 	type Mode = 'pre' | 'img';
@@ -77,7 +78,7 @@
 		const mid = Math.max(0.6, (img[0] + img[1]) / 2);
 		return [mid, mid * 0.6, mid * 1.4].find((y) => A0 > -0.35 || Math.abs(y - A0 * A0) > 0.45) ?? mid;
 	});
-	const interval = (p: number, q: number) => String.raw`[${texNum(p)},\,${texNum(q)}]`;
+	const interval = (p: number, q: number) => (p === q ? String.raw`\{${texNum(p)}\}` : String.raw`[${texNum(p)},\,${texNum(q)}]`);
 
 	const readout = $derived.by(() => {
 		if (mode === 'pre') {
@@ -85,20 +86,22 @@
 			const P = pre.length ? pre.map(([p, q]) => interval(p, q)).join(String.raw`\,\cup\,`) : String.raw`\varnothing`;
 			const why =
 				hi < 0
-					? 'No square is negative, so nobody lands in \\(B\\): the preimage is empty.'
-					: lo <= 0
-						? 'The band reaches down to \\(0\\), so the two pieces join into one interval.'
-						: 'Two pieces: \\(x\\) and \\(-x\\) have the same square, so every value is reached twice.';
+					? t('No square is negative, so nobody lands in \\(B\\): the preimage is empty.', 'مربعِ هیچ عددی منفی نیست، پس کسی به \\(B\\) نمی‌رسد: پیش‌نگاره تهی است.')
+					: hi === 0
+						? t('Only \\(0\\) has a square in \\(B\\).', 'تنها عددی که مربعش در \\(B\\) است \\(0\\) است.')
+						: lo <= 0
+							? t('The band reaches down to \\(0\\), so the two pieces join into one interval.', 'نوار تا \\(0\\) پایین می‌آید، پس دو تکه به هم می‌پیوندند و یک بازه می‌شوند.')
+							: t('Two pieces: \\(x\\) and \\(-x\\) have the same square, so every value is reached twice.', 'دو تکه: مربعِ \\(x\\) و \\(-x\\) یکی است، پس به هر مقدار دو بار می‌رسیم.');
 			const is = pre.flat().some(rounded) ? String.raw`\approx` : '=';
-			return { main: String.raw`\(f^{-1}(B) = f^{-1}\big(${B}\big) ${is} ${P}\)`, sub: why + ' The function \\(f\\) has no inverse, but every set still has a preimage.' };
+			return { main: [String.raw`f^{-1}(B) = f^{-1}\big(${B}\big)`, `${is} ${P}`], sub: why + t(' The function \\(f\\) has no inverse, but every set still has a preimage.', ' تابع \\(f\\) وارون ندارد، ولی هر مجموعه‌ای باز هم پیش‌نگاره دارد.') };
 		}
 		const A = interval(A0, A1);
 		return {
-			main: String.raw`\(f(A) = f\big(${A}\big) = ${interval(img[0], img[1])}\)`,
+			main: [String.raw`f(A) = f\big(${A}\big)`, `= ${interval(img[0], img[1])}`],
 			sub:
 				A0 <= 0 && A1 >= 0
-					? 'Because \\(A\\) contains \\(0\\), the smallest value reached is \\(f(0)=0\\), not the square of an endpoint.'
-					: 'Every value between the squares of the endpoints is reached exactly once.'
+					? t('Because \\(A\\) contains \\(0\\), the smallest value reached is \\(f(0)=0\\), not the square of an endpoint.', 'چون \\(0\\) در \\(A\\) است، کوچک‌ترین مقداری که به آن می‌رسیم \\(f(0)=0\\) است، نه مربعِ یکی از دو سر.')
+					: t('Every value between the squares of the endpoints is reached exactly once.', 'به هر مقداری میان مربع‌های دو سر دقیقاً یک بار می‌رسیم.')
 		};
 	});
 
@@ -160,7 +163,7 @@
 </script>
 
 <div class="pg">
-	<Svg bind:svg={svgEl} viewBox="0 0 424 324" maxHeight={420} label="The graph of f(x) = x squared, with an interval and its image or preimage highlighted" onpointermove={move} onpointerup={up} onpointerleave={up}>
+	<Svg bind:svg={svgEl} viewBox="0 0 424 324" maxHeight={420} label={t('The graph of f(x) = x squared, with an interval and its image or preimage highlighted', 'نمودار تابعی که هر عدد را به مربعش می‌فرستد، با یک بازه و نگاره یا پیش‌نگارهٔ آن')} onpointermove={move} onpointerup={up} onpointerleave={up}>
 		{#if mode === 'pre'}
 			<rect x={L} y={sy(hi)} width={R - L} height={Math.max(0, sy(lo) - sy(hi))} class="band teal" />
 		{:else}
@@ -196,7 +199,7 @@
 			<line x1={sx(0)} y1={sy(lo)} x2={sx(0)} y2={sy(hi)} class="seg pale" />
 			<line x1={sx(0)} y1={sy(lo)} x2={sx(0)} y2={sy(hi)} class="grab ns" role="presentation" onpointerdown={(e) => down(e, 'B')} />
 			{#each [{ h: 'c' as const, v: c }, { h: 'd' as const, v: d }] as H (H.h)}
-				<g class="handle teal" role="slider" tabindex="0" aria-label="end of B at {H.v}" aria-valuenow={H.v} onpointerdown={(e) => down(e, H.h)} onkeydown={(e) => keyH(e, H.h)}>
+				<g class="handle teal" role="slider" tabindex="0" aria-label={t(`end of B at ${H.v}`, `یک سرِ B در ${H.v}`)} aria-valuenow={H.v} onpointerdown={(e) => down(e, H.h)} onkeydown={(e) => keyH(e, H.h)}>
 					<circle cx={sx(0)} cy={sy(H.v)} r="16" class="hit" />
 					<circle cx={sx(0)} cy={sy(H.v)} r="8" class="knob" />
 				</g>
@@ -216,7 +219,7 @@
 			<line x1={sx(A0)} y1={sy(0)} x2={sx(A1)} y2={sy(0)} class="seg violet" />
 			<line x1={sx(A0)} y1={sy(0)} x2={sx(A1)} y2={sy(0)} class="grab ew" role="presentation" onpointerdown={(e) => down(e, 'A')} />
 			{#each [{ h: 'a' as const, v: a }, { h: 'b' as const, v: b }] as H (H.h)}
-				<g class="handle violet" role="slider" tabindex="0" aria-label="end of A at {H.v}" aria-valuenow={H.v} onpointerdown={(e) => down(e, H.h)} onkeydown={(e) => keyH(e, H.h)}>
+				<g class="handle violet" role="slider" tabindex="0" aria-label={t(`end of A at ${H.v}`, `یک سرِ A در ${H.v}`)} aria-valuenow={H.v} onpointerdown={(e) => down(e, H.h)} onkeydown={(e) => keyH(e, H.h)}>
 					<circle cx={sx(H.v)} cy={sy(0)} r="16" class="hit" />
 					<circle cx={sx(H.v)} cy={sy(0)} r="8" class="knob" />
 				</g>
@@ -226,19 +229,23 @@
 	</Svg>
 
 	<div class="readout" aria-live="polite">
-		<div class="main">{@html renderMathInText(readout.main)}</div>
+		<div class="main">
+			{#each readout.main as part, i (i)}<span class="part">{@html tex(part)}</span>{/each}
+		</div>
 		<div class="sub">{@html renderMathInText(readout.sub)}</div>
 	</div>
 	<Controls>
 		<Segmented
 			bind:value={mode}
 			options={[
-				{ value: 'pre', label: 'Preimage of B' },
-				{ value: 'img', label: 'Image of A' }
+				{ value: 'pre', label: t('Preimage of B', 'پیش‌نگارهٔ B') },
+				{ value: 'img', label: t('Image of A', 'نگارهٔ A') }
 			]}
-			label="Mode"
+			label={t('Mode', 'حالت')}
 		/>
-		<span class="tip ui">{mode === 'pre' ? 'Drag B along the vertical axis, or take one of its ends.' : 'Drag A along the horizontal axis, or take one of its ends.'}</span>
+		<span class="tip ui">{mode === 'pre'
+				? t('Drag B along the vertical axis, or take one of its ends.', 'B را روی محور عمودی بکشید، یا یکی از دو سرش را بگیرید.')
+				: t('Drag A along the horizontal axis, or take one of its ends.', 'A را روی محور افقی بکشید، یا یکی از دو سرش را بگیرید.')}</span>
 	</Controls>
 </div>
 
@@ -359,6 +366,12 @@
 		min-height: 4.6rem;
 	}
 	.main {
+		/* the formula breaks, if it must, before its second = */
+		direction: ltr;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		column-gap: 0.3em;
 		font-size: 1.08rem;
 		color: var(--ink-bright);
 	}

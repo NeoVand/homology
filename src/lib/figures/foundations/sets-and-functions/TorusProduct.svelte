@@ -10,6 +10,7 @@
 	import { glassMesh, glowTube, glowPoint, disposeTree } from '$lib/three/materials';
 	import { torus, surfaceGeometry, SurfaceCurve } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
+	import { t, num } from '$lib/i18n';
 
 	let theta = $state(300); // degrees, on the first circle (270° faces the camera)
 	let phi = $state(48); // degrees, on the second circle (upper, outer side)
@@ -37,10 +38,10 @@
 		function set(th: number, ph: number) {
 			const u = 1 - th / 360; // anticlockwise as the camera sees it from above
 			const v = ph / 360;
-			for (const t of [rowTube, colTube]) {
-				if (t) {
-					scene.remove(t);
-					disposeTree(t);
+			for (const old of [rowTube, colTube]) {
+				if (old) {
+					scene.remove(old);
+					disposeTree(old);
 				}
 			}
 			rowTube = glowTube(new SurfaceCurve(f, (s) => [s, v], 0.014), { color: 'gold', closed: true, radius: 0.026, segments: 180 });
@@ -115,11 +116,14 @@
 		controls={{ autoRotate: false }}
 		camera={{ position: [0, 3.4, 5.6], target: [0, -0.1, 0] }}
 		animate
-		label="A torus. A gold circle and a teal circle cross at one bright point, which corresponds to a pair of angles (theta, phi)."
+		label={t(
+			'A torus. A gold circle and a teal circle cross at one bright point, which corresponds to a pair of angles (theta, phi).',
+			'یک چنبره. دایره‌ای طلایی و دایره‌ای فیروزه‌ای در نقطه‌ای روشن از هم می‌گذرند؛ این نقطه متناظر با یک زوج زاویه، تتا و فی، است.'
+		)}
 	/>
 	<Controls align="center">
 		<div class="row">
-			{#each [{ k: 'theta' as const, v: theta, c: 'var(--gold-bright)', t: '\\theta', name: 'around the hole' }, { k: 'phi' as const, v: phi, c: 'var(--teal)', t: '\\varphi', name: 'around the tube' }] as d (d.k)}
+			{#each [{ k: 'theta' as const, v: theta, c: 'var(--gold-bright)', sym: '\\theta', name: t('around the hole', 'دور حفره') }, { k: 'phi' as const, v: phi, c: 'var(--teal)', sym: '\\varphi', name: t('around the tube', 'دور لوله') }] as d (d.k)}
 				<div class="dial">
 					<svg
 						viewBox="-40 -40 80 80"
@@ -127,7 +131,7 @@
 						height="84"
 						role="slider"
 						tabindex="0"
-						aria-label="angle {d.name}"
+						aria-label={t('angle', 'زاویهٔ') + ' ' + d.name}
 						aria-valuemin={0}
 						aria-valuemax={359}
 						aria-valuenow={d.v}
@@ -140,7 +144,7 @@
 						<line x1="0" y1="0" x2={28 * Math.cos(rad(d.v))} y2={-28 * Math.sin(rad(d.v))} class="spoke" />
 						<circle cx={28 * Math.cos(rad(d.v))} cy={-28 * Math.sin(rad(d.v))} r="7" class="knob" style="fill:{d.c}" />
 					</svg>
-					<span class="tx">{@html tex(`${d.t} = ${d.v}^\\circ`)}</span>
+					<span class="tx">{@html tex(`${d.sym} = ${d.v}^\\circ`)}</span>
 					<span class="nm">{d.name}</span>
 				</div>
 			{/each}
@@ -151,9 +155,9 @@
 					height="84"
 					role="slider"
 					tabindex="0"
-					aria-label="the pair of angles as a point of a square, theta across and phi up"
+					aria-label={t('the pair of angles as a point of a square, theta across and phi up', 'زوجِ زاویه‌ها به شکل نقطه‌ای از یک مربع: تتا در راستای افقی و فی در راستای عمودی')}
 					aria-valuenow={theta}
-					aria-valuetext="{theta}°, {phi}°"
+					aria-valuetext={t(`${theta}°, ${phi}°`, `${num(theta)} درجه و ${num(phi)} درجه`)}
 					onpointerdown={squarePointer}
 					onpointermove={squarePointer}
 					onkeydown={squareKey}
@@ -164,7 +168,7 @@
 					<circle cx={across} cy={up} r="4.6" class="point" />
 				</svg>
 				<span class="tx">{@html tex(String.raw`(\theta,\varphi)`)}</span>
-				<span class="nm">the pair</span>
+				<span class="nm">{t('the pair', 'زوج')}</span>
 			</div>
 		</div>
 	</Controls>

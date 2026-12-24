@@ -8,6 +8,7 @@
 	import Stepper from '$lib/components/ui/Stepper.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import { renderMathInText } from '$lib/katex/render';
+	import { t, isolateMath } from '$lib/i18n';
 
 	let m = $state(4);
 	let n = $state(3);
@@ -44,17 +45,20 @@
 	const pairName = (a: number, b: number) => (swapped ? `(${Bname(b)}, ${Aname(a)})` : `(${Aname(a)}, ${Bname(b)})`);
 	const readout = $derived.by(() => {
 		const count = String.raw`\(\lvert ${first}\times ${second}\rvert = \lvert ${first}\rvert\cdot\lvert ${second}\rvert = ${cols}\cdot ${rows} = ${cols * rows}\)`;
-		if (!chosen) return { main: count, sub: 'Tap a dot to read its pair.' };
+		if (!chosen) return { main: count, sub: t('Tap a dot to read its pair.', 'روی نقطه‌ای بزنید تا زوجِ آن را بخوانید.') };
 		const [x, y] = swapped ? [Bname(chosen.b), Aname(chosen.a)] : [Aname(chosen.a), Bname(chosen.b)];
 		return {
 			main: count,
-			sub: String.raw`This dot is the ordered pair \((${x},${y})\): first \(${x}\in ${first}\), then \(${y}\in ${second}\). The pair \((${y},${x})\) is a different one, and lives in \(${second}\times ${first}\).`
+			sub: t(
+				String.raw`This dot is the ordered pair \((${x},${y})\): first \(${x}\in ${first}\), then \(${y}\in ${second}\). The pair \((${y},${x})\) is a different one, and lives in \(${second}\times ${first}\).`,
+				String.raw`این نقطه زوج مرتبِ \((${x},${y})\) است: اول \(${x}\in ${first}\)، بعد \(${y}\in ${second}\). اما \((${y},${x})\) زوج دیگری است و جایش در \(${second}\times ${first}\) است.`
+			)
 		};
 	});
 </script>
 
 <div class="pg">
-	<Svg viewBox="0 0 {W} {VH}" maxHeight={380} label="The Cartesian product drawn as a grid of dots, one for each ordered pair">
+	<Svg viewBox="0 0 {W} {VH}" maxHeight={380} label={t('The Cartesian product drawn as a grid of dots, one for each ordered pair', 'حاصل‌ضرب دکارتی به شکل شبکه‌ای از نقطه‌ها، یک نقطه برای هر زوج مرتب')}>
 		{#if p}
 			<rect x={X0 - 17} y={p[1] - 17} width={right - X0 + 34} height="34" rx="17" class="band row" />
 			<rect x={p[0] - 17} y={topY - 17} width="34" height={Y0 - topY + 34} rx="17" class="band col" />
@@ -96,7 +100,7 @@
 					style={move(q[0], q[1])}
 					role="button"
 					tabindex="0"
-					aria-label="pair {pairName(a, b)}"
+					aria-label={t('pair', 'زوج') + ' ' + pairName(a, b)}
 					onclick={() => choose(a, b)}
 					onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), choose(a, b))}
 				>
@@ -114,9 +118,9 @@
 		<div class="sub">{@html renderMathInText(readout.sub)}</div>
 	</div>
 	<Controls>
-		<Stepper bind:value={m} min={1} max={6} label="size of A" />
-		<Stepper bind:value={n} min={1} max={5} label="size of B" />
-		<Toggle bind:checked={swapped} label="show B × A instead" />
+		<Stepper bind:value={m} min={1} max={6} label={t('size of A', 'تعداد عضوهای A')} />
+		<Stepper bind:value={n} min={1} max={5} label={t('size of B', 'تعداد عضوهای B')} />
+		<Toggle bind:checked={swapped} label={t('show B × A instead', isolateMath('به‌جایش B × A را نشان بده'))} />
 	</Controls>
 </div>
 

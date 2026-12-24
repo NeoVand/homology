@@ -3,14 +3,15 @@
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
-	import { renderMathInText } from '$lib/katex/render';
+	import { renderMathInText, tex } from '$lib/katex/render';
+	import { t, isolateMath } from '$lib/i18n';
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import { cubicInOut } from 'svelte/easing';
 	import { compose } from './maps';
 
-	const X = ['Ana', 'Ben', 'Chloé', 'Dev'];
-	const Y = ['Lyon', 'Paris', 'Kyoto', 'Rio'];
-	const Z = ['France', 'Japan', 'Brazil'];
+	const X = $derived([t('Ana', 'آنا'), t('Ben', 'بن'), t('Chloé', 'کلوئه'), t('Dev', 'دِو')]);
+	const Y = $derived([t('Lyon', 'لیون'), t('Paris', 'پاریس'), t('Kyoto', 'کیوتو'), t('Rio', 'ریو')]);
+	const Z = $derived([t('France', 'فرانسه'), t('Japan', 'ژاپن'), t('Brazil', 'برزیل')]);
 	const f = [1, 0, 2, 1];
 	const g = [0, 0, 1, 2];
 	const gf = compose(g, f);
@@ -46,9 +47,9 @@
 	const gTo = (j: number): Pt => [CX[2] - PW / 2 - 4, yZ(g[j])];
 	const hTo = (i: number): Pt => [CX[2] - PW / 2 - 4, yZ(gf[i])];
 
-	function tokenPos(i: number, t: number): Pt {
-		if (t <= 1) return bez([CX[0], yX(i)], [CX[1], yY(f[i])], t);
-		return bez([CX[1], yY(f[i])], [CX[2], yZ(gf[i])], Math.min(1, t - 1));
+	function tokenPos(i: number, s: number): Pt {
+		if (s <= 1) return bez([CX[0], yX(i)], [CX[1], yY(f[i])], s);
+		return bez([CX[1], yY(f[i])], [CX[2], yZ(gf[i])], Math.min(1, s - 1));
 	}
 
 	$effect(() => {
@@ -59,38 +60,63 @@
 		}
 	});
 
-	const labels = ['Three sets', 'f: who lives where', 'g: which country', 'Follow the arrows', 'g ∘ f: “g after f”'];
+	const labels = $derived([
+		t('Three sets', 'سه مجموعه'),
+		t('f: who lives where', isolateMath('f: هر کس کجا زندگی می‌کند')),
+		t('g: which country', isolateMath('g: هر شهر در کدام کشور است')),
+		t('Follow the arrows', 'پیکان‌ها را دنبال کنید'),
+		t('g ∘ f: “g after f”', isolateMath('g ∘ f: «g بعد از f»'))
+	]);
 	const showF = $derived(step >= 1 && step <= 3);
 	const showG = $derived(step >= 2 && step <= 3);
 	const showH = $derived(step >= 4);
 	const midFade = $derived(step >= 4 ? 0.28 : 1);
 
+	/** the traced person's journey, written out */
+	const journey = $derived.by(() => {
+		if (traced === null) return '';
+		const [x, y, z] = [X[traced], Y[f[traced]], Z[gf[traced]]].map((name) => String.raw`\text{${name}}`);
+		return String.raw`(g\circ f)(${x}) = g\big(f(${x})\big) = g(${y}) = ${z}`;
+	});
 	const readout = $derived.by(() => {
-		if (traced !== null) {
-			const i = traced;
-			return String.raw`\((g\circ f)(\text{${X[i]}}) = g\big(f(\text{${X[i]}})\big) = g(\text{${Y[f[i]]}}) = \text{${Z[gf[i]]}}\). First \(f\), then \(g\): read right to left.`;
-		}
+		if (traced !== null)
+			return t(String.raw`First \(f\), then \(g\): read right to left.`, String.raw`اول \(f\)، بعد \(g\): فرمول را از راست به چپ بخوانید.`);
 		return (
 			[
-			String.raw`People \(X\), cities \(Y\), countries \(Z\). Tap a person at any time to trace them.`,
-			String.raw`\(f\colon X\to Y\) sends each person to the city they live in. Every person has exactly one arrow.`,
-			String.raw`\(g\colon Y\to Z\) sends each city to its country. Notice that \(f\) lands in \(Y\), which is exactly where \(g\) starts.`,
-			String.raw`Follow the arrows: each person travels along \(f\), then along \(g\).`,
-			String.raw`The composite \(g\circ f\colon X\to Z\), read “\(g\) after \(f\)”: \((g\circ f)(x) = g(f(x))\). It sends each person straight to their country.`
+				t(
+					String.raw`People \(X\), cities \(Y\), countries \(Z\). Tap a person at any time to trace them.`,
+					String.raw`آدم‌ها \(X\)، شهرها \(Y\)، کشورها \(Z\). هر وقت خواستید روی کسی بزنید تا مسیرش را ببینید.`
+				),
+				t(
+					String.raw`\(f\colon X\to Y\) sends each person to the city they live in. Every person has exactly one arrow.`,
+					String.raw`\(f\colon X\to Y\) هر کس را به شهری می‌فرستد که در آن زندگی می‌کند. از هر کس دقیقاً یک پیکان بیرون می‌آید.`
+				),
+				t(
+					String.raw`\(g\colon Y\to Z\) sends each city to its country. Notice that \(f\) lands in \(Y\), which is exactly where \(g\) starts.`,
+					String.raw`\(g\colon Y\to Z\) هر شهر را به کشورش می‌فرستد. توجه کنید که \(f\) به \(Y\) می‌رسد، درست همان جایی که \(g\) از آن آغاز می‌شود.`
+				),
+				t(
+					String.raw`Follow the arrows: each person travels along \(f\), then along \(g\).`,
+					String.raw`پیکان‌ها را دنبال کنید: هر کس اول در راستای \(f\) می‌رود، بعد در راستای \(g\).`
+				),
+				t(
+					String.raw`The composite \(g\circ f\colon X\to Z\), read “\(g\) after \(f\)”: \((g\circ f)(x) = g(f(x))\). It sends each person straight to their country.`,
+					String.raw`ترکیبِ \(g\circ f\colon X\to Z\)، بخوانید «\(g\) بعد از \(f\)»: \((g\circ f)(x) = g(f(x))\). این تابع هر کس را یکراست به کشورش می‌فرستد.`
+				)
 			][step] ?? ''
 		);
 	});
 </script>
 
 <div class="comp">
-	<Svg viewBox="0 -26 400 286" maxHeight={390} label="People, cities and countries with arrows f and g and their composite g after f">
+	<Svg viewBox="0 -26 400 286" maxHeight={390} label={t('People, cities and countries with arrows f and g and their composite g after f', 'آدم‌ها، شهرها و کشورها با پیکان‌های f و g و ترکیبشان، g بعد از f')}>
 		<!-- the three sets, and the maps between them as they are met -->
 		<text x={CX[0]} y="27" class="cap">X</text>
 		<text x={CX[1]} y="27" class="cap" style="opacity:{midFade}">Y</text>
 		<text x={CX[2]} y="27" class="cap">Z</text>
-		<text x={CX[0]} y="45" class="sub">people</text>
-		<text x={CX[1]} y="45" class="sub" style="opacity:{midFade}">cities</text>
-		<text x={CX[2]} y="45" class="sub">countries</text>
+		<text x={CX[0]} y="45" class="sub">{t('people', 'آدم‌ها')}</text>
+		<text x={CX[1]} y="45" class="sub" style="opacity:{midFade}">{t('cities', 'شهرها')}</text>
+		<text x={CX[2]} y="45" class="sub">{t('countries', 'کشورها')}</text>
 		{#if showF}
 			<line x1={CX[0] + 22} x2={CX[1] - 22} y1="21" y2="21" class="big f" marker-end="url(#arrow-blue)" />
 			<text x={(CX[0] + CX[1]) / 2} y="11" class="mapname f">f</text>
@@ -121,19 +147,19 @@
 			{/each}
 		{/if}
 
-		{#each X as name, i (name)}
-			<g class="pill person" class:hot={traced === i} role="button" tabindex="0" aria-label="trace {name}" onclick={() => (traced = traced === i ? null : i)} onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), (traced = traced === i ? null : i))}>
+		{#each X as name, i (i)}
+			<g class="pill person" class:hot={traced === i} role="button" tabindex="0" aria-label={t(`trace ${name}`, `دنبال کردنِ ${name}`)} onclick={() => (traced = traced === i ? null : i)} onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), (traced = traced === i ? null : i))}>
 				<rect x={CX[0] - PW / 2} y={yX(i) - PH / 2} width={PW} height={PH} rx="13" />
 				<text x={CX[0]} y={yX(i) + 4.5}>{name}</text>
 			</g>
 		{/each}
-		{#each Y as name, j (name)}
+		{#each Y as name, j (j)}
 			<g class="pill city" class:hot={traced !== null && f[traced] === j} style="opacity:{midFade}">
 				<rect x={CX[1] - PW / 2} y={yY(j) - PH / 2} width={PW} height={PH} rx="13" />
 				<text x={CX[1]} y={yY(j) + 4.5}>{name}</text>
 			</g>
 		{/each}
-		{#each Z as name, k (name)}
+		{#each Z as name, k (k)}
 			<g class="pill country" class:hot={traced !== null && gf[traced] === k}>
 				<rect x={CX[2] - PW / 2} y={yZ(k) - PH / 2} width={PW} height={PH} rx="13" />
 				<text x={CX[2]} y={yZ(k) + 4.5}>{name}</text>
@@ -147,7 +173,10 @@
 			{/each}
 		{/if}
 	</Svg>
-	<p class="readout" aria-live="polite">{@html renderMathInText(readout)}</p>
+	<p class="readout" aria-live="polite">
+		{#if journey}<span class="journey">{@html tex(journey)}</span>{/if}
+		{@html renderMathInText(readout)}
+	</p>
 	<Controls>
 		<StepControls bind:step count={5} {labels} interval={2600} />
 	</Controls>
@@ -262,6 +291,14 @@
 		stroke: #fff;
 		stroke-width: 1.2;
 		filter: drop-shadow(0 0 6px rgba(242, 208, 143, 0.9));
+	}
+	.journey {
+		display: block;
+		color: var(--ink-bright);
+		margin-bottom: 0.15rem;
+	}
+	.journey :global(.katex .text) {
+		unicode-bidi: isolate; /* Persian names stay where the formula puts them */
 	}
 	.readout {
 		margin: 0.4rem 1.3rem 0.9rem !important;
