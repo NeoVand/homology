@@ -1,73 +1,80 @@
 <script lang="ts">
 	// Figure 3.2.3 — the boundary of a boundary, in 3D. A solid tetrahedron
-	// σ = [0,1,2,3] explodes into its four faces (∂σ); each face shows its three
-	// edges (∂∂σ, twelve edge-copies); the copies pair up — every edge occurs in
-	// exactly two faces — and cancel. With signs, the two copies of an edge point
-	// in opposite directions.
+	// σ = [0,1,2,3] opens into its four faces (∂σ); each face shows its three
+	// edges (∂∂σ, twelve edge-copies); the faces close again, so that the two
+	// copies of every edge come to lie side by side, and cancel. With signs, the
+	// two copies of an edge point in opposite directions.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glowCore, glowHalo, glowPoint, color, shaderColor, type PaletteName } from '$lib/three/materials';
-	import { solids } from '$lib/three/complex3d';
+	import { glowCore, glowHalo, glowPoint, shaderColor, type PaletteName } from '$lib/three/materials';
 	import { tex } from '$lib/katex/render';
+	import { isFa, isolateMath, t } from '$lib/i18n';
 	import { tetraCascade } from './chains';
+	import { facetGeometry, facetMaterial } from './facet';
 	import { fitOnNarrow } from '../cycles-and-boundaries/three-extras';
 	import type * as THREE_NS from 'three';
 
 	let step = $state(0);
-	let mode = $state<'z2' | 'z'>('z');
+	let mode = $state<'z2' | 'z'>('z2');
 
-	const labels = ['σ: a solid tetrahedron', '∂σ: its four faces', '∂∂σ: the edges of each face', 'each edge appears twice', 'and the pairs cancel'];
+	const labels = $derived(
+		isFa()
+			? ['σ: یک چهاروجهی توپُر', '∂σ: چهار وجه آن', '∂∂σ: یال‌های هر وجه', 'هر یال دو بار می‌آید', 'و جفت‌ها خط می‌خورند'].map(isolateMath)
+			: ['σ: a solid tetrahedron', '∂σ: its four faces', '∂∂σ: the edges of each face', 'each edge appears twice', 'and the pairs cancel']
+	);
 
 	interface Api {
 		set(step: number, mode: 'z2' | 'z'): void;
 	}
 	let api = $state.raw<Api | null>(null);
 
-	const pairColors: PaletteName[] = ['gold', 'blue', 'rose', 'green', 'amber', 'violet'];
+	const pairColors: PaletteName[] = ['gold', 'blue', 'rose', 'green', 'ivory', 'violet'];
+	// how far the faces stand off, how far their edges are drawn in, … at each step
+	const STATES = [
+		{ explode: 0, inset: 0.8, solid: 1, face: 0, rim: 0.7, copy: 0, pair: 0 },
+		{ explode: 0.72, inset: 0.8, solid: 0.3, face: 1, rim: 0.7, copy: 0, pair: 0 },
+		{ explode: 0.72, inset: 0.8, solid: 0, face: 0.6, rim: 0.1, copy: 1, pair: 0 },
+		{ explode: 0.2, inset: 0.87, solid: 0, face: 0.42, rim: 0.05, copy: 1, pair: 1 },
+		{ explode: 0, inset: 0.985, solid: 0, face: 0.6, rim: 0.05, copy: 1, pair: 1 }
+	];
 
 	function setup(ctx: SceneContext) {
-		const { scene, THREE, invalidate, onFrame, reducedMotion, label } = ctx;
-		fitOnNarrow(ctx, 1.2);
-		const P = solids.tetrahedron(1.45);
+		const { scene, camera, THREE, invalidate, onFrame, reducedMotion, label } = ctx;
+		fitOnNarrow(ctx, 1.25);
+		// 0, 1, 2 at the bottom (0 and 1 in front), 3 on top
+		const R = 1.75;
+		const rb = (R * Math.sqrt(8)) / 3;
+		const at = (deg: number) => new THREE.Vector3(rb * Math.cos((deg * Math.PI) / 180), -R / 3, -rb * Math.sin((deg * Math.PI) / 180));
+		const P = [at(210), at(330), at(90), new THREE.Vector3(0, R, 0)];
 		const cascade = tetraCascade();
-		const edgeKey = (e: number[]) => e.join(',');
 		const edgeList = ['0,1', '0,2', '0,3', '1,2', '1,3', '2,3'];
 
 		// ── the solid tetrahedron ──
 		const solid = new THREE.Group();
-		const solidGeo = new THREE.BufferGeometry();
-		const sArr: number[] = [];
-		for (const f of cascade) for (const v of f.face) sArr.push(P[v].x, P[v].y, P[v].z);
-		solidGeo.setAttribute('position', new THREE.Float32BufferAttribute(sArr, 3));
-		const solidMat = new THREE.MeshBasicMaterial({ color: color('violet'), transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false });
-		const solidMesh = new THREE.Mesh(solidGeo, solidMat);
-		solidMesh.renderOrder = 1;
-		solid.add(solidMesh);
+		const solidMat = facetMaterial('violet', 0.42, 0.25);
 		const solidEdgeMats: THREE_NS.ShaderMaterial[] = [];
 		for (const ek of edgeList) {
 			const [a, b] = ek.split(',').map(Number);
-			const m = glowCore('violet', 1.1, 0.999);
+			const m = glowCore('violet', 1.15, 0.999);
 			solidEdgeMats.push(m);
-			const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(P[a], P[b]), 1, 0.022, 8), m);
+			const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(P[a], P[b]), 1, 0.02, 8), m);
 			tube.renderOrder = 5;
 			solid.add(tube);
 		}
 		scene.add(solid);
 		const vPoints = new THREE.Group();
-		for (let v = 0; v < 4; v++) vPoints.add(glowPoint(P[v].clone(), { color: 'gold', size: 0.05, halo: 7 }));
+		for (let v = 0; v < 4; v++) vPoints.add(glowPoint(P[v].clone(), { color: 'gold', size: 0.055, halo: 6 }));
 		scene.add(vPoints);
-		// on phones the tetrahedron is drawn small (room is kept for the exploded faces): full-size vertex numbers
-		const vSmall = ctx.container.clientWidth < 520 ? '' : 'small';
-		const vLabels = P.map((p, v) => label(p.clone().multiplyScalar(1.17), tex(String(v)), { className: vSmall }));
+		const vLabels = P.map((p, v) => label(p.clone(), tex(String(v))));
 
 		// ── the four faces, each with its three edge-copies ──
-		const coneGeo = new THREE.ConeGeometry(0.06, 0.18, 14);
+		const coneGeo = new THREE.ConeGeometry(0.075, 0.21, 16);
 		const up = new THREE.Vector3(0, 1, 0);
 		interface Copy {
-			edge: string;
+			pair: number;
 			core: THREE_NS.ShaderMaterial;
 			halo: THREE_NS.ShaderMaterial;
 			cone: THREE_NS.Mesh;
@@ -80,107 +87,122 @@
 			for (const v of f.face) c.add(P[v]);
 			c.multiplyScalar(1 / 3);
 			const n = c.clone().normalize();
-			const geo = new THREE.BufferGeometry();
-			geo.setAttribute('position', new THREE.Float32BufferAttribute(f.face.flatMap((v) => [P[v].x, P[v].y, P[v].z]), 3));
-			const mat = new THREE.MeshBasicMaterial({ color: color('teal'), transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
+			const geo = facetGeometry(P[f.face[0]], P[f.face[1]], P[f.face[2]], n);
+			const solidFace = new THREE.Mesh(geo, solidMat);
+			solidFace.renderOrder = 1;
+			solid.add(solidFace);
+			const mat = facetMaterial('teal', 0);
 			const mesh = new THREE.Mesh(geo, mat);
 			mesh.renderOrder = 2;
 			g.add(mesh);
+			// the loop of edges, drawn around the centre of the face so that it can grow and shrink there
+			const loop = new THREE.Group();
+			loop.position.copy(c);
 			for (const e of f.edges) {
-				const a = P[e.from].clone().lerp(c, 0.2);
-				const b = P[e.to].clone().lerp(c, 0.2);
+				const a = P[e.from].clone().sub(c);
+				const b = P[e.to].clone().sub(c);
 				const curve = new THREE.LineCurve3(a, b);
 				const core = glowCore('gold', 1.2, 0.999);
 				const halo = glowHalo('gold', 0);
-				const t1 = new THREE.Mesh(new THREE.TubeGeometry(curve, 1, 0.018, 8), core);
-				const t2 = new THREE.Mesh(new THREE.TubeGeometry(curve, 1, 0.055, 8), halo);
+				const t1 = new THREE.Mesh(new THREE.TubeGeometry(curve, 1, 0.022, 10), core);
+				const t2 = new THREE.Mesh(new THREE.TubeGeometry(curve, 1, 0.06, 10), halo);
 				t1.renderOrder = 6;
 				t2.renderOrder = 7;
 				const coneMat = glowCore('gold', 1.3, 0.999);
 				const cone = new THREE.Mesh(coneGeo, coneMat);
-				cone.position.copy(a).lerp(b, 0.56);
+				// a little past the middle, so that the arrowheads of a pair stand side by side, not inside each other
+				cone.position.copy(a).lerp(b, 0.6);
 				cone.quaternion.setFromUnitVectors(up, b.clone().sub(a).normalize());
 				cone.renderOrder = 6;
-				g.add(t1, t2, cone);
-				copies.push({ edge: edgeKey(e.edge), core, halo, cone, coneMat });
+				loop.add(t1, t2, cone);
+				copies.push({ pair: edgeList.indexOf(e.edge.join(',')), core, halo, cone, coneMat });
 			}
+			g.add(loop);
 			scene.add(g);
-			const signTeX = (s: number) => (s > 0 ? '+' : '-');
-			const lz = label(c.clone().multiplyScalar(1.9), tex(`${signTeX(f.sign)}[${f.face.join(',')}]`), { className: 'teal small' });
-			const l2 = label(c.clone().multiplyScalar(1.9), tex(`[${f.face.join(',')}]`), { className: 'teal small' });
-			return { g, n, c, mat, lz, l2 };
+			const lz = label(c.clone(), tex(`${f.sign > 0 ? '+' : '-'}[${f.face.join(',')}]`), { className: 'teal' });
+			const l2 = label(c.clone(), tex(`[${f.face.join(',')}]`), { className: 'teal' });
+			return { g, n, c, mat, loop, lz, l2 };
 		});
-		const zero = label([0, 0, 0], tex('\\partial\\partial\\sigma = 0'), { className: 'gold' });
+		const zero = label([0, -1.5, 0], tex('\\partial\\partial\\sigma = 0'), { className: 'gold' });
 
 		// ── animation state ──
-		const cur = { explode: 0, solid: 1, face: 0, copy: 0, pair: 0 };
-		let target = { ...cur };
+		const cur = { ...STATES[0] };
+		let target = STATES[0];
 		let curStep = 0;
-		let curMode: 'z2' | 'z' = 'z';
-		let cancelStart = 0;
+		let curMode: 'z2' | 'z' = 'z2';
+		let cancelT = 0; // seconds since the pairs met
 
-		function targets(s: number) {
-			return {
-				explode: s === 0 ? 0 : 1.2,
-				solid: s === 0 ? 1 : s === 1 ? 0.25 : 0,
-				face: s === 0 ? 0 : s === 1 ? 1 : 0.38,
-				copy: s >= 2 ? 1 : 0,
-				pair: s >= 3 ? 1 : 0
-			};
-		}
 		const showLabels = () => {
 			for (const f of faces) {
-				f.lz.show(curStep >= 1 && curMode === 'z');
-				f.l2.show(curStep >= 1 && curMode === 'z2');
+				f.lz.show(curStep >= 1 && curStep <= 2 && curMode === 'z');
+				f.l2.show(curStep >= 1 && curStep <= 2 && curMode === 'z2');
 			}
-			zero.show(curStep === 4);
-			for (const l of vLabels) l.show(curStep === 0);
+			for (const l of vLabels) l.show(curStep !== 2);
 		};
 		const tmpC = new THREE.Color();
+		const tmpV = new THREE.Vector3();
 		const baseGold = shaderColor('gold');
 		const pairShader = pairColors.map((c) => shaderColor(c));
 
 		onFrame((_, dt) => {
-			const k = reducedMotion ? 1 : Math.min(1, dt * 3.2);
-			for (const key of Object.keys(cur) as (keyof typeof cur)[]) cur[key] += (target[key] - cur[key]) * k;
+			const k = reducedMotion ? 1 : 1 - Math.exp(-dt * 3.4);
+			let moving = false;
+			for (const key of Object.keys(cur) as (keyof typeof cur)[]) {
+				const d = target[key] - cur[key];
+				if (Math.abs(d) > 1e-4) moving = true;
+				cur[key] = Math.abs(d) > 1e-4 ? cur[key] + d * k : target[key];
+			}
+			if (curStep === 4) {
+				if (cur.explode < 0.03) cancelT = reducedMotion ? 99 : cancelT + dt;
+				moving ||= cancelT < 4;
+			}
 			for (const f of faces) {
 				f.g.position.copy(f.n).multiplyScalar(cur.explode);
-				f.mat.opacity = 0.4 * cur.face;
+				f.loop.scale.setScalar(cur.inset);
+				f.mat.uniforms.uOpacity.value = 0.42 * cur.face;
+				f.mat.uniforms.uRim.value = cur.rim;
 				f.g.visible = cur.face > 0.01 || cur.copy > 0.01;
-				f.lz.position.copy(f.c).multiplyScalar(1.15).addScaledVector(f.n, cur.explode + 0.35);
+				// a face seen from the side has its name outside it, a face turned to the reader in its middle
+				const facing = f.n.dot(tmpV.copy(camera.position).normalize());
+				f.lz.position.copy(f.c).addScaledVector(f.n, cur.explode + 0.08 + 0.72 * Math.min(1, 1.9 * (1 - Math.abs(facing))));
 				f.l2.position.copy(f.lz.position);
 			}
-			solidMat.opacity = 0.32 * cur.solid;
-			for (const m of solidEdgeMats) m.uniforms.uOpacity.value = cur.solid;
+			P.forEach((p, v) => vLabels[v].position.copy(p).multiplyScalar(1.14 + (curStep >= 3 ? 0.55 * cur.explode : 0)));
+			solidMat.uniforms.uOpacity.value = 0.42 * cur.solid;
+			for (const m of solidEdgeMats) m.uniforms.uOpacity.value = 0.999 * cur.solid;
 			solid.visible = cur.solid > 0.01;
-			vPoints.visible = cur.solid > 0.2;
-			// pair colours and cancellation
-			const now = performance.now();
-			copies.forEach((cp) => {
-				const pairIdx = edgeList.indexOf(cp.edge);
-				tmpC.copy(baseGold).lerp(pairShader[pairIdx], cur.pair);
+			vPoints.visible = curStep !== 2 && cur.explode < 0.1 || curStep === 1;
+			let left = 0;
+			for (const cp of copies) {
+				tmpC.copy(baseGold).lerp(pairShader[cp.pair], cur.pair);
 				let a = cur.copy;
+				// the pairs vanish one after another, with a last flash
+				let flash = 0;
 				if (curStep === 4) {
-					// pairs vanish one after another
-					const t = reducedMotion ? 1 : (now - cancelStart) / 1000 - pairIdx * 0.32;
-					a *= 1 - Math.min(1, Math.max(0, t / 0.5));
+					const s = cancelT - 0.35 - cp.pair * 0.38;
+					a *= 1 - Math.min(1, Math.max(0, s / 0.45));
+					flash = s > -0.3 && s < 0.45 ? 1 - Math.abs((s + 0.05) / 0.5) : 0;
 				}
+				left = Math.max(left, a);
 				cp.core.uniforms.uColor.value.copy(tmpC);
-				cp.core.uniforms.uOpacity.value = a;
+				cp.core.uniforms.uOpacity.value = 0.999 * a;
 				cp.halo.uniforms.uColor.value.copy(tmpC);
-				cp.halo.uniforms.uIntensity.value = 0.9 * a * cur.pair;
+				cp.halo.uniforms.uIntensity.value = 0.8 * a * cur.pair + 1.6 * Math.max(0, flash);
 				cp.coneMat.uniforms.uColor.value.copy(tmpC);
-				cp.coneMat.uniforms.uOpacity.value = a;
+				cp.coneMat.uniforms.uOpacity.value = 0.999 * a;
 				cp.cone.visible = curMode === 'z' && a > 0.01;
-			});
+			}
+			zero.show(curStep === 4 && left < 0.02);
+			return moving;
 		});
 
 		api = {
 			set(s, m) {
-				if (s === 4 && curStep !== 4) cancelStart = performance.now();
+				if (s !== curStep) cancelT = 0;
 				curStep = s;
 				curMode = m;
-				target = targets(s);
+				target = STATES[s];
+				if (reducedMotion) Object.assign(cur, target);
 				showLabels();
 				invalidate();
 			}
@@ -199,46 +221,65 @@
 <div class="wrap">
 	<Scene3D
 		{setup}
-		height={430}
-		animate
+		height={440}
 		controls={{ autoRotate: true, autoRotateSpeed: 0.45 }}
-		camera={{ position: [1.5, 1.9, 7.0], fov: 38 }}
-		label="A tetrahedron with vertices 0 to 3 explodes into its four triangular faces; each face shows its three edges as arrows; the twelve edge copies pair up and vanish."
+		camera={{ position: [2.9, 2.0, 6.4], target: [0, 0.18, 0], fov: 38 }}
+		label={t(
+			'A tetrahedron with vertices 0 to 3 opens into its four triangular faces; each face shows its three edges; the faces close again and the twelve edge copies meet in pairs and vanish.',
+			'چهاروجهی‌ای با رأس‌های ۰ تا ۳ به چهار وجهِ مثلثی‌اش باز می‌شود؛ هر وجه سه یالش را نشان می‌دهد؛ وجه‌ها دوباره بسته می‌شوند و دوازده نسخهٔ یال‌ها دوبه‌دو به هم می‌رسند و ناپدید می‌شوند.'
+		)}
 	/>
 	<div class="readout ui" aria-live="polite">
 		{#if step === 0}
-			<p>A solid tetrahedron <TeX tex={String.raw`\chn{\sigma = [0,1,2,3]}`} /> — a 3-simplex, with four vertices.</p>
+			<p>
+				{#if isFa()}یک چهاروجهی توپُر، <TeX tex={String.raw`\chn{\sigma = [0,1,2,3]}`} />: یک \(3\)-سادک با چهار رأس.
+				{:else}A solid tetrahedron <TeX tex={String.raw`\chn{\sigma = [0,1,2,3]}`} />: a 3-simplex, with four vertices.{/if}
+			</p>
 		{:else if step === 1}
 			<p>
-				Its boundary is its four faces:
+				{t('Its boundary is its four faces:', 'مرزِ آن چهار وجهش است:')}
 				{#if mode === 'z'}<TeX tex={String.raw`\bdy{\partial\sigma = [1,2,3] - [0,2,3] + [0,1,3] - [0,1,2]}`} />.{:else}<TeX
 						tex={String.raw`\bdy{\partial\sigma = [1,2,3] + [0,2,3] + [0,1,3] + [0,1,2]}`}
 					/>.{/if}
 			</p>
 		{:else if step === 2}
-			<p>Now take the boundary of each face: three edges per face, twelve edge-copies in all{mode === 'z' ? ', each with the direction its face gives it' : ''}.</p>
+			<p>
+				{t('Now take the boundary of each face: three edges per face, twelve edge-copies in all', 'حالا از هر وجه مرز بگیرید: هر وجه سه یال دارد، روی هم دوازده نسخه از یال‌ها')}{mode === 'z'
+					? t(', each with the direction its face gives it.', '، هر کدام در جهتی که وجهش به آن می‌دهد.')
+					: '.'}
+			</p>
 		{:else if step === 3}
 			<p>
-				But a tetrahedron has only six edges, so every edge appears <b>twice</b> — once in each of the two faces that share it (matching colours).
-				{#if mode === 'z'}And the two copies point in <b>opposite</b> directions.{/if}
+				{#if isFa()}اما چهاروجهی فقط شش یال دارد. وجه‌ها را دوباره کنار هم بیاورید: هر یال <b>دو بار</b> آمده است، یک بار در هر یک از دو وجهی که
+					در آن شریک‌اند (رنگ‌های یکسان).
+					{#if mode === 'z'}و جهتِ این دو نسخه <b>مخالفِ</b> هم است.{/if}
+				{:else}But a tetrahedron has only six edges. Bring the faces back together: every edge appears <b>twice</b>, once in each of the two faces that
+					share it (matching colours).
+					{#if mode === 'z'}And the two copies point in <b>opposite</b> directions.{/if}{/if}
 			</p>
 		{:else}
 			<p>
-				{#if mode === 'z'}Opposite directions cancel: <TeX tex={String.raw`+e - e = 0`} /> for every edge.{:else}Each edge is counted twice, and <TeX
-						tex={String.raw`1 + 1 = 0`}
-					/> mod 2.{/if}
-				Nothing survives: <TeX tex={String.raw`\cyc{\partial\partial\sigma = 0}`} />.
+				{#if isFa()}
+					{#if mode === 'z'}دو جهتِ مخالف خط می‌خورند: برای هر یال <TeX tex={String.raw`+e - e = 0`} />.{:else}هر یال دو بار شمرده شده است و به
+						پیمانهٔ ۲ داریم <TeX tex={String.raw`1 + 1 = 0`} />.{/if}
+					چیزی باقی نمی‌ماند: <TeX tex={String.raw`\cyc{\partial\partial\sigma = 0}`} />.
+				{:else}
+					{#if mode === 'z'}Opposite directions cancel: <TeX tex={String.raw`+e - e = 0`} /> for every edge.{:else}Each edge is counted twice, and <TeX
+							tex={String.raw`1 + 1 = 0`}
+						/> mod 2.{/if}
+					Nothing survives: <TeX tex={String.raw`\cyc{\partial\partial\sigma = 0}`} />.
+				{/if}
 			</p>
 		{/if}
 	</div>
 	<Controls>
-		<StepControls bind:step count={5} {labels} interval={2600} />
+		<StepControls bind:step count={5} {labels} interval={3600} />
 		<Segmented
 			bind:value={mode}
-			label="Coefficients"
+			label={t('Coefficients', 'ضریب‌ها')}
 			options={[
-				{ value: 'z2', label: 'mod 2' },
-				{ value: 'z', label: 'with signs' }
+				{ value: 'z2', label: t('mod 2', 'به پیمانهٔ ۲') },
+				{ value: 'z', label: t('with signs', 'با علامت') }
 			]}
 		/>
 	</Controls>
@@ -247,13 +288,13 @@
 <style>
 	.readout {
 		padding: 0.3rem 1.2rem 0.6rem;
-		font-size: 0.88rem;
+		font-size: 0.9rem;
 		color: var(--ink-dim);
-		min-height: 3.8rem;
+		min-height: 4.2rem;
 	}
 	.readout p {
 		margin: 0;
-		line-height: 1.6;
+		line-height: 1.7;
 	}
 	.readout b {
 		color: var(--ink-bright);
