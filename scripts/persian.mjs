@@ -24,7 +24,7 @@ const rules = [
 	[/[٠-٩]/, 'Arabic digit: use ۰–۹'],
 	[new RegExp(`ه${Z}ی${E}(?= [${LETTER}])`), 'ezafe after silent ه is هٔ'],
 	[new RegExp(`${B}ن?می [${LETTER}]`), 'half-space after می / نمی'],
-	[new RegExp(`${B}ن?می(?!${Z})(?:شو|کن|ده|توان|گوی|دان(?=[یندم])|ساز|گیر|بین|خواه|رس|رو|مان|آی|شمار|گرد)`), 'half-space after می / نمی'],
+	[new RegExp(`${B}ن?می(?!${Z})(?:شو|کن|ده|توان|گوی|دان(?:یم|ید|ند|م|د)|ساز|گیر|بین|خواه|رس|رو|مان|آی|شمار|گرد)`), 'half-space after می / نمی'],
 	[new RegExp(`[${LETTER}] ها(?:ی|یی|یش|یشان|یمان)?${E}`), 'half-space before ها'],
 	[new RegExp(`[${LETTER}] (?:تر|ترین)${E}`), 'half-space before تر / ترین'],
 	[/(?<=[\u0600-\u06FF]) +[،؛؟!:.»](?!\S*\w)/, 'space before a punctuation mark'],
@@ -35,6 +35,7 @@ const rules = [
 	[new RegExp(`(?<![\\w.\\-/#\u2066]|[=+−×<>≤≥∘∖] ?)\\d+(?:\\.\\d+)?(?![\\w\u2069])(?=[^\\w]{0,2}[${LETTER}])|(?<=[${LETTER}] )\\d+(?![\\w.])`), 'Latin digits in Persian prose'],
 	[/[\u0621-\u06D3]  +[\u0621-\u06D3]/, 'double space'],
 	[new RegExp(`${B}(?:می${Z}باش(?:د|ند)|می${Z}بایست|بایستی|توسط|پیرامونِ?)${E}`), 'stiff word (see “The voice”)'],
+	[new RegExp(`${B}آن${Z}گاه${E}`), 'write آنگاه, joined'],
 	[/[\u200e\u200f]/, 'stray direction mark'],
 	[new RegExp(`${Z}(?=[\\s،؛؟.!:»)]|$)|(?<=\\s)${Z}`), 'half-space at the edge of a word']
 ];

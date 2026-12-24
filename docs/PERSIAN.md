@@ -33,7 +33,7 @@ clear, warm, exact.
 
 - Half-space (ZWNJ, U+200C) in می‌شود، نمی‌داند، کتاب‌ها، بزرگ‌تر، خانه‌ای،
   هم‌ریختی، یک‌به‌یک، به‌طور، به‌ویژه، بی‌نهایت، پیش‌نگاره. Write «ها» attached
-  with a half-space, never with a space.
+  with a half-space, never with a space. «آنگاه» (then) is one joined word.
 - Ezafe after silent ه is «هٔ» (ه + U+0654): «نظریهٔ گره», «ردهٔ همولوژی». Not
   «ه‌ی» and not «ۀ».
 - Persian letters only: ی and ک (never ي or ك). Persian digits in prose, as
@@ -303,6 +303,10 @@ Use exactly these words, in chapters, figures and glossary alike:
 | flux; potential; vortex; flow | شار؛ پتانسیل؛ گرداب؛ جریان |
 | harmonic; Laplacian; Hodge decomposition | همساز؛ لاپلاسی؛ تجزیهٔ هاج |
 | cup product; cap product | ضرب کاپ؛ ضرب کَپ |
+| fence (of a class); wall; gate; push-off | پرچین؛ دیوار؛ دروازه؛ نسخهٔ کنارزده |
+| front face, back face; graded ring; exterior algebra | وجه جلویی، وجه پشتی؛ حلقهٔ مدرج؛ جبر خارجی |
+| graded commutativity; truncated polynomial ring | جابه‌جاییِ مدرج؛ حلقهٔ چندجمله‌ایِ بریده |
+| cross product (Künneth); diagonal map; cup square, `\(x^2\)` | ضرب ضربدری؛ نگاشت قطری؛ توان دوم (not «مربع», which is the square of the gluing diagrams) |
 | intersection number / form; signature | عدد / فرم تقاطعی؛ علامت |
 | fundamental class; duality; dual cell | ردهٔ بنیادی؛ دوگانی؛ سلول دوگان |
 | sheaf, presheaf, stalk, germ, section | بافه، پیش‌بافه، ساقه، جوانه، مقطع |
@@ -322,6 +326,17 @@ Use exactly these words, in chapters, figures and glossary alike:
 | barcode; persistence diagram; filtration | بارکد؛ نمودار پایایی؛ پالایش |
 | point cloud; birth, death; stability; noise | ابر نقاط؛ تولد، مرگ؛ پایداری؛ نویز |
 | bottleneck distance | فاصلهٔ گلوگاهی |
+| dunce cap; core circle; collar; cap (of a sphere) | کلاه بوقی؛ دایرهٔ مرکزی؛ حاشیه؛ کلاهک |
+| good pair; zig-zag lemma; relative cycle / boundary | جفت خوب؛ لم زیگزاگ؛ دور نسبی / مرز نسبی |
+| cellular homology; split sequence; gap (failure of exactness) | همولوژی سلولی؛ دنبالهٔ شکافته؛ شکاف |
+| real / complex projective space; hyperplane; arc | فضای تصویری حقیقی / مختلط؛ ابرصفحه؛ کمان |
+| nerve; flag / clique complex | عصب؛ همبافت پرچمی / خوشه‌ای |
+| Čech / Vietoris–Rips complex; union of balls | همبافت چِک / ویتوریس–ریپس؛ اجتماع گوی‌ها |
+| elder rule; Pairing Lemma; reduction algorithm; clearing | قاعدهٔ ارشدیت؛ لم جفت‌سازی؛ الگوریتم کاهش؛ پاک‌سازی |
+| entrance time; sublevel set; essential class | زمان ورود؛ مجموعهٔ زیرتراز؛ ردهٔ اساسی |
+| persistent Betti number; half-open interval | عدد بتیِ پایا؛ بازهٔ نیم‌باز |
+| minimum spanning tree; single linkage | درخت فراگیر کمینه؛ پیوند تکی |
+| grid cell; outlier; cosmic web | سلول شبکه‌ای؛ نقطهٔ پرت؛ شبکهٔ کیهانی |
 | **Categories** | |
 | category, object, morphism (arrow) | رسته، شیء، ریختار (پیکان) |
 | functor; natural transformation | تابعگون؛ تبدیل طبیعی |
