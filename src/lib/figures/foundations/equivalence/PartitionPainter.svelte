@@ -182,7 +182,7 @@
 			return { tex: rTeX[k], color: rampColor(k / (r2s.length - 1)), members: membersOf(els, k), shape: 'circle', pos: p, pileR: 0, pileLbl: l, lbl: l };
 		});
 		const heads = [
-			{ x: narrow ? 180 : 108, y: narrow ? 34 : 30, tex: `X=\\text{${t('25 points', '۲۵ نقطهٔ')} }(x,y)` },
+			{ x: narrow ? 180 : 108, y: narrow ? 34 : 30, tex: t('X=\\text{25 points }(x,y)', 'X=\\text{شبکه‌ای از ۲۵ نقطه}') },
 			{ x: narrow ? 180 : 532, y: narrow ? 366 : 30, tex: `X/{\\sim}\\;=\\;\\text{${t('the distances', 'فاصله‌ها')}}` }
 		];
 		return { W, H, els, classes, heads, tokenR: 8, elR: 8, pileElR: 8, polar: { O, s, end: narrow ? 338 : 600 } };
@@ -205,6 +205,9 @@
 	function pick(k: number) {
 		sel = sel === k && stage < 2 ? null : k;
 	}
+
+	/** the name of a class without TeX, for screen readers */
+	const spoken = (tex: string) => tex.replace(/\\text\{([^}]*)\}/g, '$1').replace(/\\sqrt/g, '√');
 
 	const mix = (a: number, b: number, f: number) => a + (b - a) * f;
 	/** a gentle arc from a to b */
@@ -373,10 +376,10 @@
 	const stageOptions = $derived([
 		{ value: 0, label: t('Paint', 'رنگ کردن') },
 		{ value: 1, label: t('Gather', 'دسته کردن') },
-		{ value: 2, label: t('Collapse', 'جمع کردن') }
+		{ value: 2, label: t('Collapse', 'فشردن') }
 	]);
 	const describe = (e: El) => {
-		const c = M.classes[e.cls].tex;
+		const c = spoken(M.classes[e.cls].tex);
 		return mode === 'colour' ? t(`${colourName(e.cls)} marble`, `تیلهٔ ${colourName(e.cls)}`) : t(`${e.label}, in the class ${c}`, `${e.label}، در ردهٔ ${c}`);
 	};
 </script>
@@ -385,7 +388,7 @@
 	<Svg
 		viewBox="0 0 {M.W} {M.H}"
 		maxHeight={narrow ? 660 : 480}
-		label={t('Elements painted by equivalence class; they gather into piles, and each pile collapses into a single point', 'عضوهایی که بر پایهٔ ردهٔ هم‌ارزی رنگ شده‌اند؛ دسته‌دسته گرد هم می‌آیند و هر دسته به یک نقطه جمع می‌شود')}
+		label={t('Elements painted by equivalence class; they gather into piles, and each pile collapses into a single point', 'عضوهایی که بر پایهٔ ردهٔ هم‌ارزی رنگ شده‌اند؛ دسته‌دسته گرد هم می‌آیند و هر دسته به یک نقطه فشرده می‌شود')}
 	>
 		{#if M.clock && M.clock.R > 0}
 			<circle cx={M.clock.c[0]} cy={M.clock.c[1]} r={M.clock.R} class="ring" style="opacity:{0.35 + 0.55 * u}" />
@@ -407,7 +410,7 @@
 			<!-- the ray [0, ∞), where the quotient lives -->
 			<line x1={O[0]} y1={O[1]} x2={M.polar.end - 12} y2={O[1]} class="ray-halo" style="opacity:{0.2 * u}" />
 			<line x1={O[0]} y1={O[1]} x2={M.polar.end - 4} y2={O[1]} class="ray" style="opacity:{0.3 + 0.7 * u}" marker-end="url(#arrow-gold)" />
-			<g style="opacity:{u}"><SvgTeX x={M.polar.end} y={O[1] + 22} tex={'[0,\\infty)'} size={14} color="var(--gold)" w={60} h={24} anchor="end" /></g>
+			<g style="opacity:{u}"><SvgTeX x={M.polar.end} y={O[1] + (narrow ? -20 : 22)} tex={'[0,\\infty)'} size={14} color="var(--gold)" w={60} h={24} anchor="end" /></g>
 		{/if}
 		{#each M.heads as h, i (i)}
 			<g style="opacity:{i === 0 ? 1 : 0.35 + 0.65 * u}">
@@ -492,7 +495,7 @@
 					style="opacity:{u}"
 					role="button"
 					tabindex="0"
-					aria-label={t(`the class ${c.tex}`, `ردهٔ ${c.tex}`)}
+					aria-label={t(`the class ${spoken(c.tex)}`, `ردهٔ ${spoken(c.tex)}`)}
 					onclick={() => pick(k)}
 					onkeydown={(ev) => (ev.key === 'Enter' || ev.key === ' ') && (ev.preventDefault(), pick(k))}
 				>

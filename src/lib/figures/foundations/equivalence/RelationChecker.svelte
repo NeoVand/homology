@@ -97,7 +97,7 @@
 					),
 		trans:
 			trans.ok || !trans.bad
-				? t('every two-step path has a shortcut', 'هر راهِ دوگامی میان‌بُر دارد')
+				? t('every two-step path has a shortcut', 'هر راهِ دوقدمی میان‌بُر دارد')
 				: t(
 						`${rel(trans.bad[0], trans.bad[1])} and ${rel(trans.bad[1], trans.bad[2])}, but not ${rel(trans.bad[0], trans.bad[2])}`,
 						`${rel(trans.bad[0], trans.bad[1])} و ${rel(trans.bad[1], trans.bad[2])} هست اما ${rel(trans.bad[0], trans.bad[2])} نیست`
@@ -214,7 +214,7 @@
 		<div class="pane">
 			<div class="cap ui">{@html renderMathInText(t('As arrows: \\(x\\to y\\) when \\(x\\sim y\\)', 'به‌صورت پیکان: \\(x\\to y\\) وقتی \\(x\\sim y\\)'))}</div>
 			<div class="graph">
-				<Svg viewBox="0 0 240 240" maxHeight={250} label={t('The relation drawn as arrows between the elements 1, 2, 3, 4', 'رابطه به‌صورت پیکان‌هایی میان عضوهای 1، 2، 3 و 4')}>
+				<Svg viewBox="0 0 240 240" maxHeight={250} label={t('The relation drawn as arrows between the elements 1, 2, 3, 4', 'رابطه به‌صورت پیکان‌هایی میان عضوهای ۱، ۲، ۳ و ۴')}>
 					{#each arrows as a (a.key)}
 						{#if a.kind === 'culprit'}<path d={a.d} class="arr-halo" />{/if}
 						<path d={a.d} class="arr {a.kind}" marker-end={markerFor(a.kind)} />

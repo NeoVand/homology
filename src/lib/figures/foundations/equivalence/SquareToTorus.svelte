@@ -13,7 +13,7 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { glowPoint } from '$lib/three/materials';
 	import { tex } from '$lib/katex/render';
-	import { num, t } from '$lib/i18n';
+	import { isolateMath, num, t } from '$lib/i18n';
 	import { presets, edgeSpecs } from '$lib/figures/topology/gluing/morphs';
 	import { ParamSheet, sheetMesh, type P3 } from '$lib/figures/topology/gluing/sheet';
 	import { fade } from 'svelte/transition';
@@ -40,13 +40,13 @@
 				: time < 0.5
 					? t(
 							'The b-sides are glued: a tube. The two p’s are one point, and the corners have paired up.',
-							'ضلع‌های \u2066b\u2069 به هم چسبیدند: یک لوله. دو \u2066p\u2069 یک نقطه شده‌اند و گوشه‌ها دوبه‌دو یکی شده‌اند.'
+							isolateMath('ضلع‌های b به هم چسبیدند: یک لوله. دو p یک نقطه شده‌اند و گوشه‌ها دوبه‌دو یکی شده‌اند.')
 						)
 					: time < 0.985
-						? t('Bend: the two end circles (the a-sides) close in on each other.', 'خم کردن: دو دایرهٔ دو سر لوله (ضلع‌های \u2066a\u2069) به هم نزدیک می‌شوند.')
+						? t('Bend: the two end circles (the a-sides) close in on each other.', isolateMath('خم کردن: دو دایرهٔ دو سر لوله (ضلع‌های a) به هم نزدیک می‌شوند.'))
 						: t(
 								'Glued: a torus. The two q’s are one point, and all four corners are the single point v.',
-								'چسبید: یک چنبره. دو \u2066q\u2069 یک نقطه شده‌اند و هر چهار گوشه همان تک‌نقطهٔ \u2066v\u2069 هستند.'
+								isolateMath('چسبید: یک چنبره. دو q یک نقطه شده‌اند و هر چهار گوشه همان تک‌نقطهٔ v هستند.')
 							)
 	);
 
