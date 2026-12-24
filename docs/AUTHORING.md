@@ -317,6 +317,12 @@ of the way from the centre to the edge. `fitLabel(r, '+1')` from
 behind (test `e.currentTarget.matches(':focus-visible')` first). `app.css` and the root layout
 keep the rings of clicked shapes away.
 
+### Highlighting symbols in a formula
+
+Use `FormulaPicker` (`$lib/components/ui/FormulaPicker.svelte`): it measures the ink of the symbols
+(`$lib/katex/ink`) and lays a frame of even width round them. Never give a background to an `\htmlClass`
+span: KaTeX puts the space between symbols inside the span, so the highlight comes out lopsided.
+
 ### 3D (`three/` and `$lib/three/*`)
 
 ```svelte
@@ -382,6 +388,14 @@ keep the rings of clicked shapes away.
   mobius, kleinBottle, kleinFigure8, boy` (ℝP²), `surfaceGeometry(fn, su, sv)`,
   `surfaceNormal` (points *inward* on the torus and the cylinder), `outwardNormal(fn, u, v, target)`,
   `SurfaceCurve(fn, path, offset)` (offset > 0 lies outside), `loopPath(p, q)`, `smoothLoop(points)`.
+- Curves by formula: `curveOf((s, p) => p.set(…))`, `flatCircle(r, y)`; `arrowHead(curve, at, {color, size})`
+  (in materials) shows which way a curve runs.
+- Several things side by side (`$lib/three/shelf`): `shelf(ctx, n, (w, h) => places)` gives `{slots, label, update}`;
+  each thing keeps its place on the plate and turns about its own centre, in one scene instead of n.
+  Use a long lens (`fov: 9`, camera about 20 away). Figures 0.2.9, 2.5.12, 3.1.7, 3.5.9.
+- Everyday objects (`$lib/three/everyday`): `mug()`, `trousers()`, `shirt()`, meshed from a formula by
+  `meshField` in `$lib/three/implicit`, with charts so that parts can be coloured.
+- Flat or one-sided things should sway (`rotation.y = 0.5 * sin t`) rather than spin, so that they are never seen edge on.
 - Complexes (`$lib/three/complex3d`): `buildComplex3D(K, positions, opts)` →
   `{group, setEdge(i,c), setVertex(i,c), setFace(i,c), reset(), pickables}`;
   `solids.tetrahedron()`, `solids.octahedron()`.

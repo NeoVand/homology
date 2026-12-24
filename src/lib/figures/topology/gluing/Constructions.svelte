@@ -1,10 +1,13 @@
 <script lang="ts">
 	// Three ways to build new spaces by gluing: wedge sums, cones and suspensions.
-	import Svg from '$lib/components/svg/Svg.svelte';
-	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
+	import type * as THREE_NS from 'three';
+	import Scene3D, { type LabelHandle, type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import { t } from '$lib/i18n';
+	import { tex } from '$lib/katex/render';
+	import { glassMesh, glowCore, glowPoint, glowTube, orientOutward } from '$lib/three/materials';
+	import { curveOf, flatCircle, sphere, surfaceGeometry, type SurfaceFn } from '$lib/three/surfaces';
 
 	type Kind = 'wedge' | 'cone' | 'susp';
 	type XId = 's0' | 'i' | 's1';
@@ -12,30 +15,6 @@
 	let X = $state<XId>('s1');
 	let wedgeWith = $state<'circle' | 'sphere'>('circle');
 	let at = $state(0.75); // how far the gluing has got
-	const top = 70;
-	const bot = 250;
-	const cx = 300;
-	const half = 82;
-	const ry = 20;
-	// on narrow plates the drawing shrinks to about half size, so its labels grow
-	let cw = $state(800);
-	const k = $derived(cw < 520 ? 1.55 : 1);
-	const mix = (a: number, b: number, s: number) => a + (b - a) * s;
-
-	// how much the top (and, for the suspension, the bottom) has shrunk
-	const sTop = $derived(kind === 'wedge' ? 0 : at);
-	const sBot = $derived(kind === 'susp' ? at : 0);
-	const wTop = $derived(half * (1 - sTop));
-	const wBot = $derived(half * (1 - sBot));
-	// the heights of the two ends, X × {1} and X × {0}, and of the middle copy X × {½}:
-	// a cone narrows in a straight line, a suspension pinches both ends and
-	// keeps its middle, so it becomes a double cone
-	const yTop = top;
-	const yBot = bot;
-	const yMid = (top + bot) / 2;
-	const wMid = $derived(kind === 'susp' ? half : (wTop + wBot) / 2);
-	const side = (sg: number) => `M ${cx + sg * wBot} ${yBot} L ${cx + sg * wMid} ${yMid} L ${cx + sg * wTop} ${yTop}`;
-
 	const resultTeX = $derived.by(() => {
 		// until the points meet, or an end has shrunk to a point, it is still the old space
 		const done = at > 0.97;
@@ -49,96 +28,160 @@
 		return `${before}\\Sigma ${name} \\cong ${{ s0: 'S^1', i: 'D^2', s1: 'S^2' }[X]}`;
 	});
 
-	// wedge: two shapes slide together until their base points meet
-	const gapW = $derived(mix(150, 0, at));
-	const R = 66;
-	// above the two shapes, where the space between them is wide enough for the names of the points
-	const labelY = 100;
+	// ── the scene ──
+	const HALF = 0.98; // half the width of the cylinder
+	const H = 1.12; // half its height
+	const R = 0.82; // the circles and the sphere of a wedge
+	const mix = (a: number, b: number, s: number) => a + (b - a) * s;
+	let draw: (() => void) | null = null;
+	$effect(() => {
+		void [kind, X, wedgeWith, at];
+		draw?.();
+	});
+
+	function setup({ THREE, scene, camera, label, invalidate, reducedMotion }: SceneContext) {
+		const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+		const upright = (r: number, x: number) => curveOf((s, p) => p.set(x + r * Math.cos(2 * Math.PI * s), r * Math.sin(2 * Math.PI * s), 0));
+
+		// the walls keep their materials; their shape is made anew whenever the slider moves
+		const wall = {
+			s1: glassMesh(new THREE.PlaneGeometry(), { opacity: 0.86, grid: [24, 0], hue: 0.05 }),
+			i: glassMesh(new THREE.PlaneGeometry(), { opacity: 0.86, grid: [12, 0], hue: 0.1 })
+		};
+		const ball = glassMesh(surfaceGeometry(sphere(R), 96, 48), { opacity: 0.94, grid: [24, 12], hue: 0.05 });
+		// everything sways a little, showing that it is solid; the flat things never turn edge on
+		const world = new THREE.Group();
+		scene.add(world);
+		world.add(wall.s1, wall.i, ball);
+		const reshape = (g: THREE_NS.Group, fn: SurfaceFn, nu: number) => {
+			const geo = surfaceGeometry(fn, nu, 28);
+			orientOutward(geo);
+			for (const m of g.children as THREE_NS.Mesh[]) {
+				m.geometry.dispose();
+				m.geometry = geo;
+			}
+		};
+		// curves and points, thrown away and drawn again
+		const lines = new THREE.Group();
+		world.add(lines);
+		const clear = () => {
+			lines.traverse((o) => {
+				const m = o as THREE_NS.Mesh;
+				m.geometry?.dispose?.();
+				(m.material as THREE_NS.Material | undefined)?.dispose?.();
+			});
+			lines.clear();
+		};
+		const tube = (c: THREE_NS.Curve<THREE_NS.Vector3>, o: Parameters<typeof glowTube>[1]) => lines.add(glowTube(c, { radius: 0.022, segments: 120, xray: 0.3, ...o }));
+		const dot = (p: THREE_NS.Vector3, size = 0.075) => lines.add(glowPoint(p, { color: 'goldBright', size, halo: 7 }));
+
+		const tags: Record<'one' | 'zero' | 'x0' | 'y0', LabelHandle> = {
+			one: label([0, 0, 0], tex('X\\times\\{1\\}'), { className: 'gold' }),
+			zero: label([0, 0, 0], tex('X\\times\\{0\\}')),
+			x0: label([0, 0.98, 0], tex('x_0'), { className: 'gold' }),
+			y0: label([0, 0.98, 0], tex('y_0'), { className: 'gold' })
+		};
+
+		const xs = { x0: 0, y0: 0 }; // where the names of the two points stand, before the sway
+		draw = () => {
+			clear();
+			const wedge = kind === 'wedge';
+			wall.s1.visible = !wedge && X === 's1';
+			wall.i.visible = !wedge && X === 'i';
+			ball.visible = wedge && wedgeWith === 'sphere';
+			tags.one.show(!wedge);
+			tags.zero.show(!wedge);
+			tags.x0.show(wedge);
+			tags.y0.show(wedge && at <= 0.97);
+			if (wedge) {
+				// two shapes slide together until their base points meet
+				const gap = mix(0.9, 0, at);
+				const left = V(-gap, 0, 0);
+				const right = V(gap, 0, 0);
+				tube(upright(R, -gap - R), { color: 'blue', closed: true });
+				if (wedgeWith === 'circle') tube(upright(R, gap + R), { color: 'blue', closed: true });
+				else ball.position.set(gap + R, 0, 0);
+				dot(left);
+				if (at <= 0.97) dot(right);
+				const apart = Math.max(0, 0.16 - gap);
+				tags.x0.set(tex(at > 0.97 ? 'x_0=y_0' : 'x_0'));
+				xs.x0 = at > 0.97 ? 0 : -gap - apart;
+				xs.y0 = gap + apart;
+			} else {
+				// how much the top (and, for the suspension, the bottom) has shrunk; a cone narrows in a
+				// straight line, a suspension keeps its middle and becomes a double cone
+				const wTop = HALF * (1 - at);
+				const wBot = kind === 'susp' ? wTop : HALF;
+				const wMid = kind === 'susp' ? HALF : (wTop + wBot) / 2;
+				const width = (v: number) => (v < 0.5 ? mix(wBot, wMid, 2 * v) : mix(wMid, wTop, 2 * v - 1));
+				const y = (v: number) => (2 * v - 1) * H;
+				const ends = kind === 'susp' ? [0, 1] : [1];
+				if (X === 's1') {
+					reshape(
+						wall.s1,
+						(u, v, p) => {
+							const a = 2 * Math.PI * u;
+							return p.set(width(v) * Math.cos(a), y(v), width(v) * Math.sin(a));
+						},
+						96
+					);
+					if (kind === 'cone') tube(flatCircle(wBot, -H), { color: 'blue', closed: true });
+					// the middle circle, which the suspension keeps
+					else tube(flatCircle(HALF, 0), { color: 'blue', closed: true, radius: 0.013, halo: false });
+					for (const v of ends) if (width(v) > 0.03) tube(flatCircle(width(v), y(v)), { color: 'goldBright', closed: true });
+				} else {
+					if (X === 'i') reshape(wall.i, (u, v, p) => p.set((2 * u - 1) * width(v), y(v), 0), 12);
+					const bend = kind === 'susp';
+					for (const sg of [-1, 1]) {
+						const P = (v: number) => V(sg * width(v), y(v), 0);
+						const parts = bend ? [new THREE.LineCurve3(P(0), P(0.5)), new THREE.LineCurve3(P(0.5), P(1))] : [new THREE.LineCurve3(P(0), P(1))];
+						for (const c of parts) tube(c, { color: 'blue', segments: 8, radius: X === 'i' ? 0.016 : 0.026, halo: X !== 'i' });
+						if (bend) lines.add(new THREE.Mesh(new THREE.SphereGeometry(X === 'i' ? 0.016 : 0.026, 12, 8), glowCore('blue')).translateX(sg * HALF));
+					}
+					if (X === 'i') {
+						if (kind === 'cone') tube(new THREE.LineCurve3(V(-wBot, -H, 0), V(wBot, -H, 0)), { color: 'blue', segments: 8, radius: 0.016, halo: false });
+						for (const v of ends) if (width(v) > 0.03) tube(new THREE.LineCurve3(V(-width(v), y(v), 0), V(width(v), y(v), 0)), { color: 'goldBright', segments: 8 });
+					} else for (const v of ends) if (width(v) > 0.03) for (const sg of [-1, 1]) dot(V(sg * width(v), y(v), 0));
+				}
+				for (const v of ends) if (width(v) <= 0.03) dot(V(0, y(v), 0), 0.095);
+				tags.zero.el.classList.toggle('gold', kind === 'susp');
+			}
+			invalidate();
+		};
+		draw();
+
+		// the names of the two ends stay at the right, wherever the reader looks from
+		const right = new THREE.Vector3();
+		let time = 0;
+		return {
+			update(_: number, dt: number) {
+				if (!reducedMotion) world.rotation.y = 0.55 * Math.sin((time += dt) * 0.4);
+				for (const k of ['x0', 'y0'] as const) tags[k].position.set(xs[k] * Math.cos(world.rotation.y), 0.98, -xs[k] * Math.sin(world.rotation.y));
+				right.setFromMatrixColumn(camera.matrixWorld, 0);
+				const w = HALF + 0.62;
+				tags.one.position.copy(right).multiplyScalar(w).setY(H + right.y * w);
+				tags.zero.position.copy(right).multiplyScalar(w).setY(-H + right.y * w);
+				return reducedMotion ? false : undefined;
+			},
+			dispose() {
+				draw = null;
+			}
+		};
+	}
 </script>
 
-<div class="cons" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 600 320" maxHeight={340} label={t('Building new spaces: a cylinder over a space whose top (and bottom) shrink to points, or two spaces sliding together until two chosen points touch', 'ساختن فضاهای تازه: استوانه‌ای روی یک فضا که بالای آن (و پایینش) به یک نقطه جمع می‌شود، یا دو فضا که به هم نزدیک می‌شوند تا دو نقطهٔ برگزیده‌شان به هم برسند')}>
-		{#if kind === 'wedge'}
-			{@const lx = cx - R - gapW / 2}
-			{@const rx = cx + R + gapW / 2}
-			<circle cx={lx} cy={165} r={R} fill="none" stroke="var(--blue)" stroke-width="3" />
-			{#if wedgeWith === 'circle'}
-				<circle cx={rx} cy={165} r={R} fill="none" stroke="var(--blue)" stroke-width="3" />
-			{:else}
-				<defs>
-					<radialGradient id="cons-sph" cx="38%" cy="35%" r="70%">
-						<stop offset="0" stop-color="#bcd6ff" stop-opacity="0.55" />
-						<stop offset="0.6" stop-color="#5c6fd6" stop-opacity="0.35" />
-						<stop offset="1" stop-color="#1c2550" stop-opacity="0.5" />
-					</radialGradient>
-				</defs>
-				<circle cx={rx} cy={165} r={R} fill="url(#cons-sph)" stroke="var(--blue)" stroke-width="2.4" />
-				<ellipse cx={rx} cy={165} rx={R} ry={R * 0.28} fill="none" stroke="rgba(188,214,255,0.5)" stroke-dasharray="5 5" />
-			{/if}
-			<circle cx={lx + R} cy={165} r="7" fill="url(#vertex-fill)" stroke="#060912" filter="url(#glow)" />
-			<circle cx={rx - R} cy={165} r="7" fill="url(#vertex-fill)" stroke="#060912" filter="url(#glow)" />
-			{#if at <= 0.97}
-				{@const apart = Math.max(0, 15 * k - gapW / 2)}
-				<SvgTeX x={lx + R - apart} y={labelY} tex="x_0" size={15 * k} w={30 * k} h={20 * k} color="var(--gold-bright)" />
-				<SvgTeX x={rx - R + apart} y={labelY} tex="y_0" size={15 * k} w={30 * k} h={20 * k} color="var(--gold-bright)" />
-			{:else}
-				<SvgTeX x={cx} y={labelY} tex={'x_0=y_0'} size={15 * k} w={70 * k} h={20 * k} color="var(--gold-bright)" />
-			{/if}
-		{:else if X === 's0'}
-			<!-- two points × I: two segments; their tops (and bottoms) are pulled together -->
-			<path d={side(-1)} fill="none" stroke="var(--blue)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-			<path d={side(1)} fill="none" stroke="var(--blue)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-		{:else if X === 'i'}
-			<path
-				d="M {cx - wBot} {yBot} L {cx + wBot} {yBot} L {cx + wMid} {yMid} L {cx + wTop} {yTop} L {cx - wTop} {yTop} L {cx - wMid} {yMid} Z"
-				fill="rgba(116,169,255,0.14)"
-				stroke="var(--blue)"
-				stroke-width="2.4"
-				stroke-linejoin="round"
-			/>
-		{:else}
-			<!-- a circle × I: a cylinder whose end circles shrink -->
-			<path
-				d="M {cx - wBot} {yBot} L {cx - wMid} {yMid} L {cx - wTop} {yTop} A {wTop} {ry * (wTop / half)} 0 0 1 {cx + wTop} {yTop} L {cx + wMid} {yMid} L {cx + wBot} {yBot} A {wBot} {ry * (wBot / half)} 0 0 1 {cx - wBot} {yBot} Z"
-				fill="rgba(116,169,255,0.12)"
-			/>
-			{#if kind === 'susp'}
-				<!-- the middle circle X × {½}, which the suspension keeps -->
-				<ellipse cx={cx} cy={yMid} rx={half} ry={ry} fill="none" stroke="rgba(116,169,255,0.45)" stroke-width="1.6" stroke-dasharray="5 5" />
-			{/if}
-			<path d={side(-1)} fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linejoin="round" />
-			<path d={side(1)} fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linejoin="round" />
-			<ellipse cx={cx} cy={yBot} rx={Math.max(0.01, wBot)} ry={Math.max(0.01, ry * (wBot / half))} fill="none" stroke={kind === 'susp' ? 'var(--gold-bright)' : 'var(--blue)'} stroke-width="2.6" />
-			<ellipse cx={cx} cy={yTop} rx={Math.max(0.01, wTop)} ry={Math.max(0.01, ry * (wTop / half))} fill="none" stroke="var(--gold-bright)" stroke-width="2.6" filter="url(#glow)" />
-		{/if}
-		{#if kind !== 'wedge'}
-			<!-- the end(s) being collapsed -->
-			{#if X !== 's1'}
-				{#if X === 'i'}
-					<line x1={cx - wTop} y1={yTop} x2={cx + wTop} y2={yTop} stroke="var(--gold-bright)" stroke-width="4" stroke-linecap="round" filter="url(#glow)" />
-					{#if kind === 'susp'}
-						<line x1={cx - wBot} y1={yBot} x2={cx + wBot} y2={yBot} stroke="var(--gold-bright)" stroke-width="4" stroke-linecap="round" filter="url(#glow)" />
-					{/if}
-				{:else}
-					<circle cx={cx - wTop} cy={yTop} r="6" fill="var(--gold-bright)" />
-					<circle cx={cx + wTop} cy={yTop} r="6" fill="var(--gold-bright)" />
-					{#if kind === 'susp'}
-						<circle cx={cx - wBot} cy={yBot} r="6" fill="var(--gold-bright)" />
-						<circle cx={cx + wBot} cy={yBot} r="6" fill="var(--gold-bright)" />
-					{/if}
-				{/if}
-			{/if}
-			{#if sTop > 0.97}
-				<circle cx={cx} cy={yTop} r="8" fill="url(#vertex-fill)" stroke="#060912" filter="url(#glow-strong)" />
-			{/if}
-			{#if sBot > 0.97}
-				<circle cx={cx} cy={yBot} r="8" fill="url(#vertex-fill)" stroke="#060912" filter="url(#glow-strong)" />
-			{/if}
-			<SvgTeX x={cx + half + 52 * k} y={yTop} tex={'X\\times\\{1\\}'} size={14 * k} w={90 * k} h={22 * k} color="var(--gold-bright)" />
-			<SvgTeX x={cx + half + 52 * k} y={yBot} tex={'X\\times\\{0\\}'} size={14 * k} w={90 * k} h={22 * k} color={kind === 'susp' ? 'var(--gold-bright)' : 'var(--ink-dim)'} />
-		{/if}
-		<SvgTeX x={cx} y={298} tex={resultTeX} size={18 * k} w={420 * k} h={30 * k} color="var(--ink-bright)" />
-	</Svg>
+<div class="cons">
+	<Scene3D
+		{setup}
+		height={320}
+		camera={{ position: [0, 2.5, 9.2], target: [0, -0.02, 0], fov: 21 }}
+		controls={{ autoRotate: false }}
+		label={t(
+			'Building new spaces: a cylinder over a space whose top (and bottom) shrink to points, or two spaces sliding together until two chosen points touch',
+			'ساختن فضاهای تازه: استوانه‌ای روی یک فضا که بالای آن (و پایینش) به یک نقطه جمع می‌شود، یا دو فضا که به هم نزدیک می‌شوند تا دو نقطهٔ برگزیده‌شان به هم برسند'
+		)}
+	/>
+	<div class="result" dir="ltr">{@html tex(resultTeX)}</div>
 </div>
 <div class="bar ui">
 	<div class="row">
@@ -187,7 +230,13 @@
 
 <style>
 	.cons {
-		padding: 0.6rem 0.6rem 0;
+		padding: 0.6rem 0 0;
+	}
+	.result {
+		text-align: center;
+		font-size: 1.12rem;
+		color: var(--ink-bright);
+		padding: 0 0.8rem 0.9rem;
 	}
 	.bar {
 		display: grid;

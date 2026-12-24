@@ -11,7 +11,8 @@
 	import { renderMathInText, tex } from '$lib/katex/render';
 	import { mug } from '$lib/three/everyday';
 	import { glassMesh, glowPoint, glowTube } from '$lib/three/materials';
-	import { annulus, disk, surfaceGeometry, torus } from '$lib/three/surfaces';
+	import { shelf } from '$lib/three/shelf';
+	import { annulus, disk, flatCircle, surfaceGeometry, torus } from '$lib/three/surfaces';
 	import { pairs, type ShapeName } from './sameness';
 
 	let pid = $state('mug');
@@ -77,17 +78,10 @@
 		show?.(a, b);
 	});
 
-	function setup({ THREE, scene, camera, container, invalidate }: SceneContext) {
-		const round = (r: number) => {
-			class Round extends THREE.Curve<THREE_NS.Vector3> {
-				override getPoint(t: number, p = new THREE.Vector3()) {
-					return p.set(r * Math.cos(2 * Math.PI * t), 0, r * Math.sin(2 * Math.PI * t));
-				}
-			}
-			return new Round();
-		};
+	function setup(ctx: SceneContext) {
+		const { THREE, invalidate } = ctx;
 		const ringAt = (r: number, radius: number, intensity = 1, halo = true) =>
-			glowTube(round(r), { color: 0xa9c8ff, radius, segments: 160, closed: true, intensity, halo, xray: 0 });
+			glowTube(flatCircle(r), { color: 0xa9c8ff, radius, segments: 160, closed: true, intensity, halo, xray: 0 });
 		const glass = { opacity: 0.96, gridStrength: 0.26 };
 		const make: Record<Exclude<ShapeName, 'set12' | 'set21'>, () => THREE_NS.Object3D> = {
 			mug() {
@@ -119,8 +113,8 @@
 		};
 		// flat shapes lean a little, so that turning them shows
 		const lean: Partial<Record<ShapeName, number>> = { ring: 0.2, circle: 0.2, disk: 0.2 };
-		const slots = [new THREE.Group(), new THREE.Group()];
-		scene.add(...slots);
+		// each shape fits in its half of the plate, clear of the sign in the middle
+		const { slots, update } = shelf(ctx, 2, (w) => [0.25, 0.75].map((x) => ({ x, y: 0.5, size: Math.min(64, (0.25 * w - 28) / 1.42) })));
 		const made = new Map<string, THREE_NS.Object3D>();
 		const get = (s: ShapeName, side: number) => {
 			if (s === 'set12' || s === 'set21') return null;
@@ -145,27 +139,8 @@
 		};
 		show(pair.a, pair.b);
 
-		// the camera goes round, and the two shapes keep their places on the plate
-		const right = new THREE.Vector3();
-		const ahead = new THREE.Vector3();
-		const there = new THREE.Vector3();
-		const place = () => {
-			const halfH = Math.tan((camera.fov * Math.PI) / 360) * camera.position.length();
-			const halfW = halfH * camera.aspect;
-			right.setFromMatrixColumn(camera.matrixWorld, 0);
-			camera.getWorldDirection(ahead);
-			// each shape fits in its half, clear of the sign in the middle
-			const size = Math.min(1, (halfW * (0.5 - 56 / container.clientWidth)) / 1.42);
-			slots.forEach((g, side) => {
-				g.position.copy(right).multiplyScalar((side ? 0.5 : -0.5) * halfW);
-				g.scale.setScalar(size);
-				// seen as if it stood in the middle, not from the side
-				g.quaternion.setFromUnitVectors(ahead, there.copy(g.position).sub(camera.position).normalize());
-			});
-			return false;
-		};
 		return {
-			update: place,
+			update,
 			dispose() {
 				show = null;
 			}

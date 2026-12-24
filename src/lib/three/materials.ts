@@ -795,6 +795,27 @@ export function gradientTube(
 	return g;
 }
 
+/** An arrowhead on a curve: a small cone whose middle is at the fraction `at` of the way along, pointing forward. */
+export function arrowHead(curve: THREE.Curve<THREE.Vector3>, at: number, o: { color?: PaletteName | number | string; size?: number; xray?: number } = {}): THREE.Group {
+	const size = o.size ?? 0.2;
+	const geo = new THREE.ConeGeometry(size * 0.4, size, 20);
+	const g = new THREE.Group();
+	const head = new THREE.Mesh(geo, glowCore(o.color ?? 'gold', 1.05));
+	head.renderOrder = 6;
+	g.add(head);
+	const xray = o.xray ?? 0.28;
+	if (xray > 0) {
+		const ghost = new THREE.Mesh(geo, ghostCore(o.color ?? 'gold', xray));
+		ghost.renderOrder = 9;
+		g.add(ghost);
+	}
+	const e = 1e-3;
+	const dir = curve.getPoint(Math.min(1, at + e), new THREE.Vector3()).sub(curve.getPoint(Math.max(0, at - e), new THREE.Vector3()));
+	g.position.copy(curve.getPoint(at, new THREE.Vector3()));
+	g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+	return g;
+}
+
 /** Recolour a glow tube/point group in place. */
 export function setGlowColor(root: THREE.Object3D, c: PaletteName | number | string, intensity?: number) {
 	const col = shaderColor(c);

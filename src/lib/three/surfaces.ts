@@ -221,3 +221,17 @@ export function loopPath(p: number, q: number, u0 = 0, v0 = 0): (t: number) => [
 export function smoothLoop(points: THREE.Vector3[], closed = true) {
 	return new THREE.CatmullRomCurve3(points, closed, 'centripetal', 0.5);
 }
+
+class FormulaCurve extends THREE.Curve<THREE.Vector3> {
+	constructor(private f: (s: number, p: THREE.Vector3) => unknown) {
+		super();
+	}
+	override getPoint(s: number, p = new THREE.Vector3()) {
+		this.f(s, p);
+		return p;
+	}
+}
+/** A curve given by a formula: f(s, p) sets p to the point at s, for s from 0 to 1. */
+export const curveOf = (f: (s: number, p: THREE.Vector3) => unknown): THREE.Curve<THREE.Vector3> => new FormulaCurve(f);
+/** A circle of radius r at height y, lying flat. */
+export const flatCircle = (r: number, y = 0) => curveOf((s, p) => p.set(r * Math.cos(TAU * s), y, r * Math.sin(TAU * s)));

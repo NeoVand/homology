@@ -600,7 +600,7 @@
 	algebraic topology, though why this should be so is certainly not evident in advance” <Cite k="hatcher2002" loc="p. 9" />.
 </p>
 
-<Figure num="2.2.7" title="Three constructions" hint="Pick a construction and a space · play or scrub the gluing">
+<Figure num="2.2.7" title="Three constructions" hint="Pick a construction and a space · play or scrub the gluing · drag to turn">
 	<Constructions />
 	{#snippet caption()}
 		A wedge sum glues two spaces at a single point. A cone collapses the top \(X \times \set{1}\) of the cylinder over \(X\); a
