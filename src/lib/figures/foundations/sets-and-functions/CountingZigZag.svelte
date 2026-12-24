@@ -204,7 +204,7 @@
 	/* phones: the strip shrinks, so its numbers grow */
 	@container figure (max-width: 34rem) {
 		.n {
-			font-size: 12.5px !important;
+			font-size: 12px !important;
 		}
 		.k,
 		.z {
