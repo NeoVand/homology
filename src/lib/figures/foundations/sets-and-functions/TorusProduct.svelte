@@ -2,8 +2,9 @@
 	// S¹ × S¹: a point of the torus is an ordered pair of points, one on each circle.
 	// Turn the two dials; the gold circle (θ varies) and the teal circle (φ varies)
 	// are the "row" and "column" through the chosen pair, exactly as in the grid A × B.
-	// The little square beside the dials is that grid: θ across, φ up. The θ dial is
-	// the torus seen from above, so its knob and the point move together.
+	// The little square beside the dials is that grid: θ across, φ up. As everywhere in
+	// the book, across (gold) goes round the tube and up (teal) round the hole. The φ dial
+	// is the torus seen from above, so its knob and the point move together.
 	import * as THREE from 'three';
 	import Scene3D, { type SceneContext, type LabelHandle } from '$lib/components/three/Scene3D.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -12,8 +13,8 @@
 	import { tex } from '$lib/katex/render';
 	import { t, num } from '$lib/i18n';
 
-	let theta = $state(300); // degrees, on the first circle (270° faces the camera)
-	let phi = $state(48); // degrees, on the second circle (upper, outer side)
+	let theta = $state(48); // degrees, on the first circle, round the tube (upper, outer side)
+	let phi = $state(300); // degrees, on the second circle, round the hole (270° faces the camera)
 
 	let api: { set(th: number, ph: number): void } | null = null;
 
@@ -36,16 +37,16 @@
 		const nrm = new THREE.Vector3();
 
 		function set(th: number, ph: number) {
-			const u = 1 - th / 360; // anticlockwise as the camera sees it from above
-			const v = ph / 360;
+			const u = 1 - ph / 360; // anticlockwise as the camera sees it from above
+			const v = th / 360;
 			for (const old of [rowTube, colTube]) {
 				if (old) {
 					scene.remove(old);
 					disposeTree(old);
 				}
 			}
-			rowTube = glowTube(new SurfaceCurve(f, (s) => [s, v], 0.014), { color: 'gold', closed: true, radius: 0.026, segments: 180 });
-			colTube = glowTube(new SurfaceCurve(f, (s) => [u, s], 0.014), { color: 'teal', closed: true, radius: 0.026, segments: 90 });
+			rowTube = glowTube(new SurfaceCurve(f, (s) => [u, s], 0.014), { color: 'gold', closed: true, radius: 0.026, segments: 90 });
+			colTube = glowTube(new SurfaceCurve(f, (s) => [s, v], 0.014), { color: 'teal', closed: true, radius: 0.026, segments: 180 });
 			scene.add(rowTube, colTube);
 			f(u, v, p);
 			dot.position.copy(p);
@@ -123,7 +124,7 @@
 	/>
 	<Controls align="center">
 		<div class="row">
-			{#each [{ k: 'theta' as const, v: theta, c: 'var(--gold-bright)', sym: '\\theta', name: t('around the hole', 'دور حفره') }, { k: 'phi' as const, v: phi, c: 'var(--teal)', sym: '\\varphi', name: t('around the tube', 'دور لوله') }] as d (d.k)}
+			{#each [{ k: 'theta' as const, v: theta, c: 'var(--gold-bright)', sym: '\\theta', name: t('around the tube', 'دور لوله') }, { k: 'phi' as const, v: phi, c: 'var(--teal)', sym: '\\varphi', name: t('around the hole', 'دور حفره') }] as d (d.k)}
 				<div class="dial">
 					<svg
 						viewBox="-40 -40 80 80"

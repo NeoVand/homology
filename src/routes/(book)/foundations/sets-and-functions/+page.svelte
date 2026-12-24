@@ -425,8 +425,8 @@
 <p>
 	Products of shapes are shapes. Here is the example that matters most for us. A point of the circle \(S^1\) can be described by
 	an angle; a point of \(S^1\times S^1\) is therefore a <em>pair</em> of angles \((\theta,\varphi)\). And there is a surface whose
-	points are described by exactly such pairs: the torus. Going once around the doughnut’s hole changes the first angle; going once
-	around its tube changes the second.
+	points are described by exactly such pairs: the torus. Going once around the doughnut’s tube changes the first angle; going once
+	around its hole changes the second.
 </p>
 
 <Figure title="The torus is a product of two circles" hint="Turn the dials · drag the point in the square · rotate the torus" num="1.1.3">
