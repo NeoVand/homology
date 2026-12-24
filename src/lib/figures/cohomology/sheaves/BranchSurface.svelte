@@ -14,7 +14,7 @@
 	import { surfaceGeometry, type SurfaceFn } from '$lib/three/surfaces';
 	import type * as THREE_NS from 'three';
 	import { fmt } from './svgutil';
-	import { isFa, num, t } from '$lib/i18n';
+	import { isFa, isolateMath, num, t } from '$lib/i18n';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
 
 	type Mode = 'sqrt' | 'log';
@@ -350,7 +350,7 @@
 	<Segmented
 		bind:value={mode}
 		options={[
-			{ value: 'sqrt', label: t('√z', '\u2066√z\u2069') },
+			{ value: 'sqrt', label: t('√z', isolateMath('√z')) },
 			{ value: 'log', label: 'log z' }
 		]}
 		label={t('Function', 'تابع')}
