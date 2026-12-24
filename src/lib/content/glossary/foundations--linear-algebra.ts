@@ -107,7 +107,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'determinant',
 		term: 'Determinant',
-		def: 'For a \\(2 \\times 2\\) matrix, \\(ad - bc\\): the signed factor by which the map multiplies areas. It is zero exactly when the columns are dependent, so that the map flattens the plane.',
+		def: 'For the \\(2 \\times 2\\) matrix \\(\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}\\) it is \\(ad - bc\\), the signed factor by which the map multiplies areas. It is zero exactly when the columns are dependent, so that the map flattens the plane. Larger square matrices have one too, which measures volumes.',
 		chapter,
 		anchor: 'linear-maps'
 	},
@@ -161,7 +161,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'reduced-row-echelon-form',
 		term: 'Reduced row echelon form',
-		def: 'The staircase produced by row reduction: each nonzero row starts with a pivot equal to 1, each pivot lies to the right of the one above, and each pivot is the only nonzero entry in its column.',
+		def: 'The staircase produced by row reduction: the first nonzero entry of each nonzero row is a 1, its pivot; each pivot lies to the right of the one above and is the only nonzero entry in its column; rows of zeros lie at the bottom.',
 		chapter,
 		anchor: 'row-reduction'
 	},

@@ -121,9 +121,9 @@
 <Figure num="1.5.1" title="Lights Out" hint="Click a light to press it">
 	<LightsOut mode="play" />
 	{#snippet caption()}
-		The electronic game <em>Lights Out</em>. Each press switches a plus-shaped group of lights. Play a few rounds, on the small
-		\(3 \times 3\) board too, and watch for patterns. Does the order of your presses matter? What happens if you press the same light
-		twice?
+		The electronic game <em>Lights Out</em>. Each press switches a plus-shaped group of lights. The first board is only three presses
+		away from darkness, and each time you solve one, the next is a little harder. Try the small \(3 \times 3\) board too, and watch
+		for patterns. Does the order of your presses matter? What happens if you press the same light twice?
 	{/snippet}
 </Figure>
 
@@ -234,8 +234,9 @@
 <Definition id="def-field" title="Field">
 	<p>
 		A <dfn>field</dfn> is a set of “numbers” with an addition and a multiplication that behave like ordinary arithmetic: both
-		operations are commutative and associative, multiplication distributes over addition, there are numbers \(0\) and \(1\), every
-		number \(a\) has a negative \(-a\), and every number except \(0\) has a reciprocal \(1/a\).
+		operations are commutative and associative, multiplication distributes over addition, there are two different numbers \(0\) and
+		\(1\) with \(a + 0 = a\) and \(1 \cdot a = a\) for every \(a\), every number \(a\) has a negative \(-a\), and every number \(a\)
+		except \(0\) has a reciprocal \(1/a\).
 	</p>
 </Definition>
 
@@ -366,7 +367,7 @@
 	A span is always a <dfn>subspace</dfn>: a subset of a vector space that contains \(\mathbf 0\) and is closed under addition and
 	scaling, meaning that adding or scaling its vectors never leads out of it. In the plane the subspaces are the origin on its own, the
 	lines through the origin, and the whole plane. A line that misses the origin is not a subspace, since it does not contain
-	\(\mathbf 0\). Neither is the union of two different lines through the origin: add a vector from each line and you land on neither.
+	\(\mathbf 0\). Neither is the union of two different lines through the origin: add a nonzero vector from each line and you land on neither.
 </p>
 
 <p>
@@ -418,8 +419,8 @@
 
 <p>
 	The <dfn>standard basis</dfn> of \(\R^2\) is \(\mathbf e_1 = (1,0)\), \(\mathbf e_2 = (0,1)\), and in general \(\dim \R^n = n\). A
-	line through the origin has dimension 1, a plane through the origin dimension 2, and the space \(\set{\mathbf 0}\) dimension 0 (its
-	basis is the empty list). Over \(\Z/2\), \(\dim (\Z/2)^n = n\), with a basis made of the lists that contain a single 1. A subspace
+	line through the origin has dimension 1, a plane through the origin dimension 2, and the space \(\set{\mathbf 0}\) dimension 0: its
+	basis is the empty list, since the sum of no vectors at all is counted as \(\mathbf 0\). Over \(\Z/2\), \(\dim (\Z/2)^n = n\), with a basis made of the lists that contain a single 1. A subspace
 	of dimension \(d\) over \(\Z/2\) contains exactly \(2^d\) vectors, one for each choice of its \(d\) coordinates.
 </p>
 
@@ -523,15 +524,16 @@
 	\[ \det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc. \]
 	Every region’s area is multiplied by \(\abs{\det A}\). The sign is negative when the map flips the plane over, like a mirror. And
 	\(\det A = 0\) exactly when the parallelogram is squashed flat, which happens exactly when the two columns lie on one line, that is,
-	when they are linearly dependent. (Determinants exist for square matrices of every size, where they measure volumes, but we will
-	need only the \(2 \times 2\) case.)
+	when they are linearly dependent. (Square matrices of every size have a determinant, which measures volumes in the same way. Its
+	formula grows longer with the size, and we shall simply quote the few larger determinants we need.)
 </p>
 
 <p>
-	Volumes lead to one of the oldest open questions about matrices. Fill a square table with \(+1\)s and \(-1\)s: how large can its
-	determinant be? Think of the rows as the edges of a box. A box with edges of given lengths has the largest volume when its edges
+	Volumes lead to one of the oldest open questions about matrices. Fill a square table with \(+1\)s and \(-1\)s: how far from \(0\) can
+	its determinant be? Think of the rows as the edges of a box. A box with edges of given lengths has the largest volume when its edges
 	are perpendicular, and two rows are perpendicular when their dot product is \(0\). For \(2\times2\) tables the best is
-	\(\begin{pmatrix} 1 & 1 \\ 1 & -1\end{pmatrix}\), whose rows have dot product \(1 - 1 = 0\) and whose determinant is \(-2\).
+	\(\begin{pmatrix} 1 & 1 \\ 1 & -1\end{pmatrix}\), whose rows have dot product \(1 - 1 = 0\) and whose determinant is \(-2\): an
+	area of \(2\).
 	Jacques Hadamard proved in 1893 that an \(n\times n\) table of \(\pm1\)s has \(\abs{\det}\le n^{n/2}\), with equality exactly
 	when every two rows are perpendicular <Cite k="hadamard1893" />. Tables like that are now called <dfn>Hadamard matrices</dfn>, and
 	they are used to build error-correcting codes.
@@ -704,7 +706,8 @@
 <Proof>
 	<p>
 		Choose a basis \(\mathbf k_1, \dots, \mathbf k_p\) of the kernel, and keep adding vectors \(\mathbf v_1, \dots, \mathbf v_r\), each
-		outside the span of those already chosen, until the list is a basis of all of \(V\). Then \(\dim V = p + r\), and it remains to
+		outside the span of those already chosen, until the list spans all of \(V\). A vector outside the span keeps the list
+		independent, and an independent list in \(V\) has at most \(\dim V\) vectors, so this comes to an end, with a basis of \(V\). Then \(\dim V = p + r\), and it remains to
 		show that \(A\mathbf v_1, \dots, A\mathbf v_r\) is a basis of the image, so that \(\rank A = r\).
 	</p>
 	<p>
@@ -773,9 +776,9 @@
 </p>
 
 <p>
-	The goal is a staircase called the <dfn>reduced row echelon form</dfn>. Each nonzero row begins with a 1, called a
-	<dfn>pivot</dfn>; each pivot sits to the right of the pivot above it; and each pivot is the only nonzero entry in its column. The
-	recipe:
+	The goal is a staircase called the <dfn>reduced row echelon form</dfn>. The first nonzero entry of each nonzero row is a 1, called a
+	<dfn>pivot</dfn>; each pivot sits to the right of the pivot above it; each pivot is the only nonzero entry in its column; and rows
+	of zeros, if there are any, lie at the bottom. The recipe:
 </p>
 <ol>
 	<li>Go through the columns from left to right, keeping track of the first row that does not have a pivot yet.</li>
@@ -949,7 +952,7 @@
 		Here \(W\) is the <span class="tx-gold">gold line</span>, and each element of \(\R^2/W\) is a whole line parallel to it, like the
 		faint gold lines; \(W\) itself is the zero element. Sliding
 		\(\mathbf p\) along its line does not change its coset. Every such line crosses the horizontal axis exactly once, and adding cosets
-		adds the crossing points: \(\R^2/W\) is a copy of the number line, of dimension \(2 - 1 = 1\).
+		adds the crossing points, at the start \(-3 + 5 = 2\): so \(\R^2/W\) is a copy of the number line, of dimension \({2 - 1 = 1}\).
 	{/snippet}
 </Figure>
 
@@ -991,10 +994,10 @@
 
 <Example title="A preview: one hole in a triangle">
 	<p>
-		Take a hollow triangle with corners \(a, b, c\) and edges \(ab, bc, ca\), and work over \(\Z/2\). Its “boundary map” sends each
+		Take a hollow triangle with corners \(a, b, c\) and edges \(ab, ac, bc\), and work over \(\Z/2\). Its “boundary map” sends each
 		edge to its two corners; its matrix is the triangle matrix we row reduced, of rank 2. Its kernel, the cycles, is
-		\(\set{0,\ ab + bc + ca}\): the loop around the triangle. There are no filled-in triangles, so there are no boundaries yet, and
-		\(\dim H_1 = 3 - 2 - 0 = 1\): one hole. Now fill the triangle in. The new face has boundary \(ab + bc + ca\), so the loop becomes a
+		\(\set{0,\ ab + ac + bc}\): the loop around the triangle. There are no filled-in triangles, so there are no boundaries yet, and
+		\(\dim H_1 = 3 - 2 - 0 = 1\): one hole. Now fill the triangle in. The new face has boundary \(ab + ac + bc\), so the loop becomes a
 		boundary and \(\dim H_1 = 3 - 2 - 1 = 0\): the hole is gone. Part III of this book is built on exactly this computation.
 	</p>
 </Example>
@@ -1050,8 +1053,8 @@
 
 <p>
 	Other sizes behave differently, and the figure lets you compare. On the \(3 \times 3\) board the matrix has rank 9 and nullity 0.
-	There are no quiet patterns, so every board is solvable, in exactly one way. On the \(4 \times 4\) board the nullity is 4: sixteen
-	quiet patterns, and only one board in sixteen is solvable. For \(n \times n\) boards with \(n = 1, 2, \dots, 9\) the nullities are
+	There are no quiet patterns, so every board is solvable, in exactly one way. On the \(4 \times 4\) board the nullity is 4, so the kernel has
+	\(2^4 = 16\) elements, fifteen quiet patterns and “press nothing”, and only one board in sixteen is solvable. For \(n \times n\) boards with \(n = 1, 2, \dots, 9\) the nullities are
 	\(0, 0, 0, 4, 2, 0, 0, 0, 8\), and the sequence continues irregularly: \(0, 6, 0, 0, 4, 0, 8, 2, \dots\)
 	<Cite k="oeis-a159257" />.
 </p>
@@ -1129,9 +1132,9 @@
 	<CovectorStack mode="measure" />
 	{#snippet caption()}
 		The covector \(\varphi\) drawn as its level lines \(\varphi = 0, \pm1, \pm2, \dots\). Its value on \(\mathbf v\) is the level the
-		tip of \(\mathbf v\) reaches: the gold dots mark the whole lines it crosses on the way. A <em>bigger</em> covector has
-		<em>denser</em> lines: doubling \(\varphi\) doubles every measurement by packing the lines twice as tightly. Turn \(\mathbf v\) to
-		run along the lines, and \(\varphi(\mathbf v) = 0\).
+		tip of \(\mathbf v\) reaches: the gold dots mark the numbered lines it crosses on the way. A <em>bigger</em> covector has
+		<em>denser</em> lines: doubling \(\varphi\) doubles every measurement by packing the lines twice as tightly. Lay
+		\(\mathbf v\) along the lines, so that it crosses none of them, and \(\varphi(\mathbf v) = 0\).
 	{/snippet}
 </Figure>
 
@@ -1240,7 +1243,8 @@
 	Over \(\R\) you may have met this theorem in another costume. Tip every row over into a column, and it says that the column space
 	of \(A\) and the null space of \(A^{\mathsf T}\) are perpendicular and together fill the codomain: half of what Gilbert Strang calls
 	the <em>fundamental theorem of linear algebra</em> <Cite k="strang1993" />. The version with measurements needs no angles, which
-	is why it also works over \(\Z/2\); <Cite k="axler2024" loc="3.128" text /> proves it in the same language.
+	is why it also works over \(\Z/2\). <Cite k="axler2024" loc="3.128" text /> proves its twin in the same language: the kernel of
+	\(A^{\mathsf T}\) consists of exactly those measurements that give 0 on all of \(\im A\).
 </p>
 
 <p>
@@ -1352,7 +1356,7 @@
 	<Term t="direct-sum">direct sum</Term> of <Ref to="foundations/abelian-groups" />, and \(\Z/1\) is the group with one element.
 	Reading off the answer is easy once the matrix is diagonal, because the map then does independent things to independent
 	coordinates: it multiplies the \(i\)-th coordinate by \(d_i\). A factor \(d_i = 1\) leaves nothing behind, since \(\Z/1 = 0\). A factor \(d_i > 1\) leaves the
-	torsion \(\Z/d_i\). And each of the \(m - r\) rows without a diagonal entry leaves a whole free copy of \(\Z\).
+	torsion \(\Z/d_i\). And each of the \(m - r\) rows without a nonzero diagonal entry leaves a whole free copy of \(\Z\).
 </p>
 
 <p>
@@ -1394,7 +1398,8 @@
 	relations, write the relations as the columns of a matrix, and the Smith normal form reads off the decomposition. For instance, the
 	group \(\Z^2/\langle (2,4), (6,8) \rangle\), integer pairs modulo the subgroup generated by \((2,4)\) and \((6,8)\), comes from the
 	matrix with those two columns. Its Smith form is \(\operatorname{diag}(2, 4)\), so the group is \(\Z/2 \oplus \Z/4\), with
-	\(8 = \abs{\det}\) elements.
+	\(8 = \abs{\det}\) elements. (This is how the lattice figure of <Ref to="foundations/abelian-groups" hash="lattice-quotients" />
+	names its quotients.)
 </p>
 
 <p>
@@ -1505,7 +1510,7 @@
 			(a) Adding the three equations gives \(2x + 2y + 2z = 3\), that is, \(0 = 1\) over \(\Z/2\). The certificate is the measurement
 			“add all three equations”, the covector \((1,1,1)\) on the right-hand sides: each column of the system’s matrix has two 1s, so this
 			measurement gives 0 on every column, but it gives \(1 + 1 + 1 = 1\) on the target \((1,1,1)\). (In the language of the triangle,
-			each edge touches two corners, so a set of edges always touches an even total number of corners.)
+			each edge switches two corners, so no set of edges can ever leave an odd number of corners on, and the target asks for three.)
 		</p>
 		<p>
 			(b) Now the three right-hand sides add up to \(1 + 1 + 0 = 0\), and the system is solvable. The last equation says \(z = x\) and
