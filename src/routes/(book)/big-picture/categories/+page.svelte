@@ -48,7 +48,7 @@
 			title: 'The Catsters',
 			author: 'Eugenia Cheng and Simon Willerton',
 			url: 'https://www.youtube.com/@TheCatsters',
-			note: 'Short blackboard videos, each ten minutes or so, on natural transformations, adjunctions, monads and more. Good for seeing the diagrams drawn and chased by hand.',
+			note: 'Short lecture videos, most of them under ten minutes, on natural transformations, adjunctions, monads and more. Good for seeing the diagrams drawn and chased by hand.',
 			kind: 'video',
 			free: true
 		},
@@ -100,8 +100,8 @@
 		{
 			title: 'History of Homological Algebra',
 			author: 'Charles A. Weibel',
-			url: 'https://metaphor.ethz.ch/x/2025/hs/401-3132-00L/ex/historyweibel.pdf',
-			note: 'A forty-page history with exact dates and references (in I. M. James, ed., History of Topology, 1999). Pages 9–10 tell how Eilenberg and Mac Lane invented functors and natural isomorphisms in 1942 while making sense of the universal coefficient theorem.',
+			url: 'https://sites.math.rutgers.edu/~weibel/HA-history.pdf',
+			note: 'A forty-page history with exact dates and references (in I. M. James, ed., History of Topology, 1999). Among much else it tells how Eilenberg and Mac Lane invented functors and natural isomorphisms in 1942 while making sense of the universal coefficient theorem.',
 			kind: 'paper',
 			free: true
 		}
@@ -142,8 +142,8 @@
 <h2 id="all-along">You have been doing category theory all along</h2>
 
 <p>
-	Here is a game. For each line below, the left column names some objects and the middle column names the arrows between them.
-	Read down the right column: it is always the same three facts.
+	Here is a game. For each line below, the first column names some objects and the second names the arrows between them.
+	Then read the last column: it is always the same three facts.
 </p>
 
 <div class="table-wrap">
@@ -268,7 +268,7 @@
 	</li>
 	<li>
 		<strong>\(\Vect\)</strong>: real vector spaces and linear maps (<Ref to="foundations/linear-algebra" />). There is one such
-		category for each field of scalars; the book used \(\R\) and \(\Z/2\).
+		category for each field of scalars; the book used \(\R\), \(\Q\) and \(\Z/2\).
 	</li>
 	<li>
 		<strong>\(\Top\)</strong>: topological spaces and continuous maps (<Ref to="topology/spaces" />).
@@ -319,7 +319,9 @@
 		matrix multiplication: an \(m\times n\) matrix followed by a \(p\times m\) matrix gives the \(p\times n\) product. The identity
 		arrow on \(n\) is the \(n\times n\) identity matrix. The associativity axiom is the familiar fact \((AB)C = A(BC)\) from <Ref
 			to="foundations/linear-algebra"
-		/>. Every boundary matrix \(\partial_k\) of this book was an arrow in this category.
+		/>. (An arrow into or out of the object \(0\) is a matrix with no rows or no columns; there is exactly one for each \(n\).) The
+		boundary matrices \(\partial_k\) of this book, with entries \(0\) and \(\pm1\), are arrows in this category; those with entries in
+		\(\Z/2\) live in its twin, where every number is taken in \(\Z/2\).
 	</p>
 </Example>
 
@@ -352,10 +354,10 @@
 <Figure num="5.1.2" title="All roads agree" hint="Set the starting temperature with the slider · press “Follow both roads”">
 	<TwoRoads />
 	{#snippet caption()}
-		A commutative square from everyday life. Converting Celsius to Fahrenheit and then warming by \(18^\circ\mathrm F\) gives the
-		same reading as warming by \(10^\circ\mathrm C\) and then converting, for every starting temperature: the square commutes.
-		Change the right-hand arrow to “\(+10^\circ\mathrm F\)” and it no longer does — a diagram is a <em>claim</em>, and it can be
-		false.
+		A commutative square from everyday life, with a thermometer at every corner. Converting only changes the scale beside the tube;
+		warming lifts the liquid. Converting Celsius to Fahrenheit and then warming by \(18^\circ\mathrm F\) gives the same reading as
+		warming by \(10^\circ\mathrm C\) and then converting, for every starting temperature: the square commutes. Change the gold arrow
+		that warms to “\(+10^\circ\mathrm F\)” and it no longer does — a diagram is a <em>claim</em>, and it can be false.
 	{/snippet}
 </Figure>
 
@@ -454,7 +456,7 @@
 <p>
 	In words: a functor sends dots to dots and arrows to arrows, and it sends every commutative diagram to a commutative diagram.
 	(Check this: if \(g\circ f = k\circ h\), apply \(F\) to both sides and use the first rule.) That last sentence is the whole reason
-	functors are useful, as we will see shortly. Tom Leinster describes the strategy of algebraic topology in exactly these terms:
+	functors are useful, as we will see shortly. Tom Leinster sums up the strategy of algebraic topology like this:
 </p>
 
 <blockquote>
@@ -502,16 +504,18 @@
 
 <p>
 	The next figure shows one functor at work on a small diagram. On top are three spaces and two continuous maps. The map \(f\colon
-	S^1\to T^2\) wraps the circle \(p\) times around one direction of the torus and \(q\) times around the other: if we think of
-	points of the circle as complex numbers \(z\) of size 1, and points of the torus as pairs of them, \(f(z) = (z^p, z^q)\). The map
+	S^1\to T^2\) wraps the circle \(p\) times around the tube of the torus and \(q\) times around its hole: if we think of points of
+	the circle as complex numbers \(z\) of size 1, and points of the torus as pairs of them (the first says how far round the tube, the
+	second how far round the hole), then \(f(z) = (z^p, z^q)\). The map
 	\(g\colon T^2\to S^1\) sends \((x,y)\) to \(x^r y^s\): it multiplies angles by \(r\) and \(s\) and adds them. On the bottom is what
 	\(H_1\) makes of all this.
 </p>
 
-<Figure num="5.1.3" title="A functor turns spaces into groups" hint="Change p, q (the loop) and r, s (the map)">
+<Figure num="5.1.3" title="A functor turns spaces into groups" hint="Follow the white point · change p, q (the loop) and r, s (the map)">
 	<FunctorCamera />
 	{#snippet caption()}
-		\(H_1\) sends each circle to \(\Z\), the torus to \(\Z^2\), and each map to a matrix: \(f_*\) sends the generator \(1\) to the
+		The white point goes round the first circle, its image \(f(z)\) runs along the gold loop, and \(g(f(z))\) goes round the last
+		circle. \(H_1\) sends each circle to \(\Z\), the torus to \(\Z^2\), and each map to a matrix: \(f_*\) sends the generator \(1\) to the
 		class \((p,q)\) of the gold loop, and \(g_*(a,b) = ra + sb\). The composite \(g\circ f\) winds the circle \(rp+sq\) times around
 		the circle on the right, and \(H_1\) turns it into multiplication by \(rp+sq\) — which is exactly the matrix product
 		\(\begin{pmatrix} r & s\end{pmatrix}\begin{pmatrix} p\\ q\end{pmatrix}\). Functoriality, \(H_1(g\circ f) = H_1(g)\circ H_1(f)\),
@@ -542,8 +546,9 @@
 <Definition id="def-op" head={opHead}>
 	<p>
 		For any category \(\mathcal C\), the <dfn>opposite category</dfn> \(\mathcal C\op\) has the same objects, and one arrow \(A\to
-		B\) for each arrow \(B\to A\) of \(\mathcal C\): every arrow is turned around. Composition is turned around too: the
-		composite of \(f\) and \(g\) in \(\mathcal C\op\) is \(f\circ g\) computed in \(\mathcal C\).
+		B\) for each arrow \(B\to A\) of \(\mathcal C\): every arrow is turned around. Composition is turned around too: if
+		\(f\colon A\to B\) and \(g\colon B\to C\) are arrows of \(\mathcal C\), then in \(\mathcal C\op\) you can go from \(C\) to \(B\) along
+		the reversed \(g\) and on to \(A\) along the reversed \(f\), and this composite is the reversed \(g\circ f\).
 	</p>
 	<p>
 		A <dfn>contravariant functor</dfn> from \(\mathcal C\) to \(\mathcal D\) is a functor \(F\colon\mathcal C\op\to\mathcal D\).
@@ -741,8 +746,9 @@
 </p>
 \[ \mathrm{ev}_V\colon V\to V^{**}, \qquad \mathrm{ev}_V(v) = \big(\varphi\mapsto\varphi(v)\big). \]
 <p>
-	It is linear, and for finite-dimensional \(V\) it is an isomorphism (it is injective, and both sides have the same dimension). No
-	basis was mentioned <Cite k="leinster2014" loc="Example 1.3.14" />. How do we turn the feeling “\(\mathrm{ev}\) involves no
+	It is linear, and for finite-dimensional \(V\) it is an isomorphism: both sides have the same dimension, and \(\mathrm{ev}_V\) is
+	injective, because a vector \(v\neq 0\) has a nonzero coordinate, and that coordinate is a measurement \(\varphi\) with
+	\(\varphi(v)\neq 0\). The formula for \(\mathrm{ev}_V\) mentions no basis <Cite k="leinster2014" loc="Example 1.3.14" />. How do we turn the feeling “\(\mathrm{ev}\) involves no
 	choices but \(\beta\) does” into mathematics?
 </p>
 
@@ -788,12 +794,13 @@
 <Figure num="5.1.6" title="Natural versus chosen" hint="Pick a change of perspective T · drag the vector v">
 	<NaturalitySquare />
 	{#snippet caption()}
-		Left: a vector \(v\) (gold), its image \(Tv\) (blue), and two measurements drawn as stacks of level lines, as in <Ref
-			to="cohomology/differential-forms"
-		/>. Right: the evaluation square commutes for every \(T\), because in coordinates \(T^{**}\) is just \(T\). The square for the
-		dual-basis map \(\beta\) commutes only when \(T\) is a rotation or a reflection: for “Double”, one route gives \(2v\) and the other
-		\(\tfrac12 v\). On the left the two stacks then fail to coincide. The reason: \(\beta(v)\) is “take the dot product with \(v\)”, a
-		measurement built from lengths and angles, and a general linear map does not preserve lengths and angles.
+		The square again, with a picture at every corner: a vector \(v\) (gold), its image \(Tv\) (blue), and the measurements
+		\(\beta(v)\) and \(\beta(Tv)\) drawn as stacks of level lines, as in <Ref to="cohomology/differential-forms" />. The last corner
+		shows both answers at once: dashed violet for “across, then down”, solid teal for “down, then across”. The two stacks coincide
+		for every \(v\) only when \(T\) is a rotation or a reflection. For “Double”, one route gives “dot with \(2v\)” and the other “dot
+		with \(\tfrac12 v\)”. The reason: \(\beta(v)\) is “take the dot product with \(v\)”, a measurement built from lengths and
+		angles, and a general linear map does not preserve lengths and angles. Now switch to “Evaluation ev”: the two answers agree for
+		every \(T\), because in coordinates \(T^{**}\) is just \(T\).
 	{/snippet}
 </Figure>
 
@@ -851,14 +858,16 @@
 <History title="Born from homology" people="eilenberg,mac-lane">
 	<p>
 		In 1941 Saunders Mac Lane, an algebraist who had finished his doctorate in Göttingen in 1933 as the Nazis emptied its mathematics
-		department, lectured at the University of Michigan on group extensions. Samuel Eilenberg, a young topologist recently arrived from
-		Poland — and later the owner of one of the world’s great collections of Southeast Asian art — missed the last lecture and asked for a
-		private repeat <Cite k="oconnor-robertson-maclane,oconnor-robertson-eilenberg" />. He noticed at once that Mac
-		Lane’s algebraic answer was a group he had seen before: Steenrod had found it as a homology group of the complement of a
-		<em>solenoid</em>, a strange coiled space Eilenberg had been studying. After an all-night session and months of puzzling, they
-		explained the coincidence with what we now call the universal coefficient theorem <Cite k="eilenberg-maclane1942" />. To say
-		precisely that \(\Hom(A,B)\) “varies naturally” with \(A\) and \(B\), they invented functors and natural isomorphisms that same
-		year <Cite k="eilenberg-maclane1942b" />; in 1945 they added categories and natural transformations <Cite k="weibel1999" />.
+		department, lectured at the University of Michigan on group extensions. In the audience sat Samuel Eilenberg, a
+		topologist who had arrived from Poland two years before — and who would later own one of the world’s great collections of Southeast
+		Asian art <Cite k="oconnor-robertson-maclane,oconnor-robertson-eilenberg" />. When Mac Lane described one of his groups of
+		extensions, Eilenberg saw at once that it answered a question from topology: it was the group Norman Steenrod had met as a homology
+		group of the complement of a <em>solenoid</em>, a strange coiled space. The two of them stayed up all night looking for the reason.
+		After months of work it became what we now call the universal coefficient theorem <Cite k="eilenberg-maclane1942" />. To say
+		precisely that \(\Hom(A,B)\) “varies naturally” with \(A\) and \(B\), they introduced functors and natural isomorphisms in a second
+		paper of 1942 <Cite k="eilenberg-maclane1942b" />; in 1945 they added categories and natural transformations <Cite
+			k="weibel1999"
+		/>.
 	</p>
 </History>
 
@@ -903,7 +912,7 @@
 <ul>
 	<li>In \(\Set\): the Cartesian product, as we just saw.</li>
 	<li>In \(\Ab\): the direct sum \(A\oplus B\) of <Ref to="foundations/abelian-groups" />, with the two coordinate projections.</li>
-	<li>In \(\Top\): the product space with the product topology (<Ref to="topology/spaces" />). In fact the product topology is <em>designed</em> to make this work: it is the coarsest topology for which both projections are continuous.</li>
+	<li>In \(\Top\): the product space with the product topology (<Ref to="topology/spaces" />). In fact the product topology is <em>designed</em> to make this work: it is the coarsest topology, the one with the fewest open sets, for which both projections are continuous.</li>
 	<li>
 		In a poset: a product of \(a\) and \(b\) is an element \(p\le a\), \(p\le b\) such that every \(x\) with \(x\le a\) and \(x\le b\)
 		satisfies \(x\le p\) — the <em>greatest lower bound</em>. For the real numbers under \(\le\) it is \(\min(a,b)\); for positive
@@ -911,12 +920,12 @@
 	</li>
 </ul>
 
-<Figure num="5.1.7" title="Universal properties" hint="Product: click an element of X, then a pair · gcd: click two numbers · Kernel: drag g(1)">
+<Figure num="5.1.7" title="Universal properties" hint="Product: click an element of X, then a pair · Divisors: click two numbers · Kernel: drag g(1)">
 	<UniversalProperty />
 	{#snippet caption()}
-		Three “best solutions”. <em>Product of sets:</em> the purple arrow \(h\) is forced — try to send an element of \(X\) to any other
-		pair and a triangle stops commuting. <em>gcd in a poset:</em> among all common divisors of two numbers (violet), the gcd (gold) is
-		the one every other divides, along a unique dashed arrow; switch to the coproduct and the lcm plays the same role with arrows
+		Three “best solutions”. <em>Product of sets:</em> the violet arrow \(h\) is forced — send an element of \(X\) to any other pair
+		and a triangle stops commuting. <em>Divisors:</em> among all common divisors of two numbers (violet), the gcd (gold) is the one
+		that every other divides, along a unique dashed arrow; switch to the coproduct, and the lcm plays the same role with arrows
 		reversed. <em>Kernel:</em> a map \(g\colon\R\to\R^2\) with \(f\circ g = 0\) factors through the kernel line in exactly one way.
 	{/snippet}
 </Figure>
@@ -1035,7 +1044,7 @@
 <h3 id="additive-abelian">Additive and abelian categories</h3>
 
 <p>
-	Look again at the abelian-group world \(\Ab\). It has features that \(\Set\), \(\Top\) and even \(\Grp\) lack:
+	Look again at the abelian-group world \(\Ab\). It has four features that \(\Set\) and \(\Top\) lack, and that \(\Grp\) has only in part:
 </p>
 <ul>
 	<li>
@@ -1056,22 +1065,23 @@
 
 <p>
 	A category with the first three features (stated with care) is called <dfn>additive</dfn>; one with all four is called
-	<dfn>abelian</dfn>. Abelian categories are the natural home of the words “exact sequence”, “kernel”, “image” and “homology”: in
-	any of them, every theorem of the next chapter — the snake lemma, long exact sequences, derived functors — is proved once and for
-	all. Examples include abelian groups, vector spaces, modules over a ring, chain complexes, and sheaves of abelian groups on a space
+	<dfn>abelian</dfn>. Abelian categories are the natural home of the words “exact sequence”, “kernel”, “image” and “homology”: the
+	snake lemma and the long exact sequences of the next chapter can be proved once and for all, in every abelian category at the same
+	time, and so can the theorems about derived functors, as long as the category has enough of the “projective” or “injective” objects
+	they are built from (in \(\Ab\), free groups play that part). Examples include abelian groups, vector spaces, modules over a ring, chain complexes, and sheaves of abelian groups on a space
 	(<Ref to="cohomology/sheaves" />). It was the last example that drove the definition. David Buchsbaum had axiomatised “exact
-	categories” in his 1955 thesis; Alexander Grothendieck’s 1957 paper “Sur quelques points d’algèbre homologique”, known as the
+	categories” in his thesis, published in 1955; Alexander Grothendieck’s 1957 paper “Sur quelques points d’algèbre homologique”, known as the
 	Tôhoku paper, fixed the name <em>abelian category</em> and its axioms, together with a hierarchy of optional extra ones, so that
 	sheaf cohomology could be built with the same tools as the cohomology of spaces <Cite k="grothendieck1957,weibel1999" />.
 </p>
 
 <History title="A seminar under the bombs" people="grothendieck">
 	<p>
-		His childhood was spent with foster parents in Hamburg and then, with his mother, in internment camps in the south of France; at a
+		His childhood was spent with foster parents in Hamburg and then, with his mother, in an internment camp in the south of France; at a
 		school in Le Chambon-sur-Lignon he hid in the woods whenever the authorities came looking for Jews. As a student at Montpellier,
 		unhappy that nobody had explained what volume is, he rediscovered a general form of the Lebesgue integral on his own. The Tôhoku paper
-		of the paragraph above came about a decade later. In November and December 1967 he visited North Vietnam, then under American bombing, and spent a week and
-		a half at Hanoi University, evacuated to the countryside about 100 km from the capital, giving what he called “a more specialized
+		of the paragraph above came about a decade later. In November 1967 he visited North Vietnam, then under American bombing, and spent a week and a
+		half with Hanoi University, which had been evacuated to the countryside about 100 km from the capital, giving what he called “a more specialized
 		seminar on categories and homological algebra, with thirty to forty listeners” <Cite k="oconnor-robertson-grothendieck" />.
 	</p>
 </History>
@@ -1267,7 +1277,8 @@
 		</li>
 		<li>
 			A <strong>functor</strong> sends objects to objects and arrows to arrows, preserving composition and identities. \(H_n\) is a
-			functor \(\Top\to\Ab\); so are \(\pi_0\), \(\pi_1\) (on based spaces), forgetful and free functors.
+			functor \(\Top\to\Ab\). Path components \(\pi_0\), the fundamental group \(\pi_1\) (on based spaces), forgetting structure and
+			building free groups are functors too.
 		</li>
 		<li>
 			A <strong>contravariant</strong> functor reverses arrows: preimage, dual space (transpose), \(\Hom(-,G)\) and cohomology
