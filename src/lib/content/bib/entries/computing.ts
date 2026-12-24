@@ -31,5 +31,14 @@ export const works: Work[] = [
 		url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Smith/',
 		free: true,
 		kind: 'web'
+	},
+	{
+		key: 'chambers-erickson-nayyeri2009',
+		authors: ['Erin W. Chambers', 'Jeff Erickson', 'Amir Nayyeri'],
+		year: 2009,
+		title: 'Minimum cuts and shortest homologous cycles',
+		venue: 'Proceedings of the 25th Annual Symposium on Computational Geometry (SoCG 2009), 377–385',
+		doi: '10.1145/1542362.1542426',
+		kind: 'paper'
 	}
 ];
