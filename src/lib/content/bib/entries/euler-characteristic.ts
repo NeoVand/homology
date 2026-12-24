@@ -14,15 +14,6 @@ export const works: Work[] = [
 		kind: 'paper'
 	},
 	{
-		key: 'federico1982',
-		authors: ['P. J. Federico'],
-		year: 1982,
-		title: 'Descartes on Polyhedra: A Study of the De Solidorum Elementis',
-		venue: 'Springer, Sources in the History of Mathematics and Physical Sciences 4',
-		doi: '10.1007/978-1-4612-5759-2',
-		kind: 'book'
-	},
-	{
 		key: 'cauchy1813',
 		authors: ['Augustin-Louis Cauchy'],
 		year: 1813,
