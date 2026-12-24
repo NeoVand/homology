@@ -62,7 +62,7 @@
 			title: t('The cosmic web', 'شبکهٔ کیهانی'),
 			text: t(
 				'Galaxies gather in clusters, filaments and walls around enormous voids. In models of this web, persistent Betti numbers pick out every one of these features: as pieces, tunnels and voids.',
-				'کهکشان‌ها در خوشه‌ها و رشته‌ها و دیواره‌هایی گرد تهی‌جاهایی عظیم جمع شده‌اند. در مدل‌های این شبکه، عددهای بتیِ پایا تک‌تک این ویژگی‌ها را نشان می‌دهند: به صورت تکه، تونل و کاواک.'
+				'کهکشان‌ها در خوشه‌ها و رشته‌ها و دیواره‌هایی گرد تهی‌جاهایی عظیم جمع شده‌اند. در مدل‌های این شبکه، عددهای بتیِ پایا تک‌تک این ویژگی‌ها را نشان می‌دهند: به‌صورت تکه، تونل و کاواک.'
 			),
 			cite: 'Pranav et al., Monthly Notices of the RAS 465 (2017)'
 		}
