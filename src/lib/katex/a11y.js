@@ -12,6 +12,7 @@ const COLOUR_MACROS = /\\(?:cyc|bdy|chn|hole|hlb|hlg)\b/g;
 export function spokenTeX(tex) {
 	return tex
 		.replace(COLOUR_MACROS, '')
+		.replace(/\\htmlClass\{[^{}]*\}/g, '')
 		.replace(/\$/g, '')
 		.replace(/\\(?:,|;|:|!|quad|qquad)/g, ' ')
 		.replace(/\\(?:left|right|bigl|bigr|Bigl|Bigr|big|Big|displaystyle|textstyle|allowbreak|nobreak)\b/g, '')

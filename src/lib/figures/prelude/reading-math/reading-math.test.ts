@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import katex from 'katex';
 import { katexOptions } from '$lib/katex/macros.js';
 import { faDigits, setServerLang } from '$lib/i18n';
-import { buildTeX, formulas as formulasNow } from './formulas';
+import { formulas as formulasNow } from './formulas';
+import { withParts } from '$lib/katex/ink';
 import { machines as machinesNow, rules as rulesNow } from './negations';
 import { categories, greek as greekNow, symbols as symbolsNow } from './symbols';
 import { pairs as pairsNow } from './sameness';
@@ -33,8 +34,9 @@ describe.each(langs)('formula decoder data (%s)', (lang) => {
 	});
 	it('every formula renders, with any token highlighted', () => {
 		for (const f of formulas) {
-			expect(() => render(buildTeX(f, null))).not.toThrow();
-			f.tokens.forEach((_, i) => expect(() => render(buildTeX(f, i))).not.toThrow());
+			const tokens = f.tokens.map((x) => x.tex);
+			expect(() => render(withParts(f.template, tokens))).not.toThrow();
+			tokens.forEach((x) => expect(() => render(x)).not.toThrow());
 			for (const x of f.tokens) for (const m of inlineMath(x.mean)) expect(() => render(m)).not.toThrow();
 			for (const m of inlineMath(f.gloss)) expect(() => render(m)).not.toThrow();
 		}

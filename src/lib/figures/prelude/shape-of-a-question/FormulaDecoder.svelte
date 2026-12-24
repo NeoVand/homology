@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { isolateMath, num, t } from '$lib/i18n';
-	// The destination formula, decoded piece by piece. Hover, focus or tap a
-	// piece to read what it means in plain words.
+	// The destination formula, decoded piece by piece. Point at a piece, tap it or
+	// step to it with the arrow keys to read what it means in plain words.
+	import FormulaPicker from '$lib/components/ui/FormulaPicker.svelte';
 	import { chapterById } from '$lib/content/toc';
 	type Piece = 'H' | 'eq' | 'ker' | 'over' | 'im';
 	let active = $state<Piece>('H');
@@ -55,23 +56,21 @@
 		}
 	});
 	const order: Piece[] = ['H', 'eq', 'ker', 'over', 'im'];
+	const parts = ['H_n(X)', '=', '\\ker \\partial_n', '\\big/', '\\im \\partial_{n+1}'];
+	const tones = ['var(--rose)', 'var(--ink)', 'var(--gold-bright)', 'var(--ink)', 'var(--teal)'];
 	const where = (ids: string[]) => ids.map((id) => `§${num(chapterById.get(id)?.num ?? '')} ${chapterById.get(id)?.title}`).join(t(' and ', ' و '));
 </script>
 
 <div class="decoder">
-	<div class="formula" role="group" dir="ltr" aria-label={t('The formula: H n of X equals the kernel of boundary n modulo the image of boundary n plus one, piece by piece', 'فرمول، تکه به تکه: H n از X برابر است با هستهٔ مرز n به پیمانهٔ نگارهٔ مرز n به‌علاوهٔ یک')}>
-		{#each order as p (p)}
-			<button
-				class="piece p-{p}"
-				class:on={active === p}
-				onpointerenter={() => (active = p)}
-				onfocus={() => (active = p)}
-				onclick={() => (active = p)}
-				aria-label={info[p].title}
-			>
-				{#if p === 'H'}\(H_n(X)\){:else if p === 'eq'}\(=\){:else if p === 'ker'}\(\ker \partial_n\){:else if p === 'over'}\(\big/\){:else}\(\im \partial_{n+1}\){/if}
-			</button>
-		{/each}
+	<div class="formula">
+		<FormulaPicker
+			template={'@0\\, @1\\, @2\\,@3\\, @4'}
+			{parts}
+			{tones}
+			names={order.map((p) => info[p].title)}
+			bind:active={() => order.indexOf(active), (i) => (active = order[i])}
+			label={t('The formula: H n of X equals the kernel of boundary n modulo the image of boundary n plus one, piece by piece', 'فرمول، تکه به تکه: H n از X برابر است با هستهٔ مرز n به پیمانهٔ نگارهٔ مرز n به‌علاوهٔ یک')}
+		/>
 	</div>
 	<div class="explain">
 		<div class="e-title p-{active}">{info[active].title}</div>
@@ -85,31 +84,8 @@
 		padding: 1.6rem 1.2rem 1.2rem;
 	}
 	.formula {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		flex-wrap: wrap;
-		gap: 0.2rem;
 		font-size: clamp(1.4rem, 1rem + 2.4vw, 2.4rem);
-		margin-bottom: 1.3rem;
-	}
-	.piece {
-		border: 1px solid transparent;
-		background: transparent;
-		border-radius: 10px;
-		padding: 0.15rem 0.45rem;
-		cursor: pointer;
-		color: var(--ink-bright);
-		transition: all 0.2s var(--ease);
-		font-size: 1em;
-	}
-	.piece :global(.katex) {
-		font-size: 1em;
-	}
-	.piece:hover,
-	.piece.on {
-		background: rgba(255, 255, 255, 0.04);
-		border-color: var(--line);
+		margin-bottom: 0.9rem;
 	}
 	.p-H {
 		color: var(--rose);
@@ -123,15 +99,6 @@
 	.p-eq,
 	.p-over {
 		color: var(--ink);
-	}
-	.piece.on.p-H {
-		box-shadow: 0 0 24px -6px var(--rose);
-	}
-	.piece.on.p-ker {
-		box-shadow: 0 0 24px -6px var(--gold-bright);
-	}
-	.piece.on.p-im {
-		box-shadow: 0 0 24px -6px var(--teal);
 	}
 	.explain {
 		max-width: 36rem;
@@ -158,10 +125,6 @@
 		}
 		.formula {
 			font-size: 1.3rem;
-			gap: 0.1rem;
-		}
-		.piece {
-			padding: 0.15rem 0.3rem;
 		}
 		.e-title {
 			text-wrap: balance;

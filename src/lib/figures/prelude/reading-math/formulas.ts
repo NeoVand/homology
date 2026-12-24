@@ -1,6 +1,5 @@
 // Data for the formula decoder: each formula is a TeX template whose @i
-// placeholders are filled with token i (wrapped in \htmlClass so it can be
-// hovered), plus a spoken reading and a meaning for every token.
+// placeholders are filled with token i (see FormulaPicker), plus a spoken reading and a meaning for every token.
 
 import { t } from '$lib/i18n';
 
@@ -152,11 +151,3 @@ export const formulas = (): Formula[] => [
 		gloss: t('The kernel of \\(\\varphi\\) is the set of all elements \\(g\\) of \\(G\\) that \\(\\varphi\\) sends to zero.', 'هستهٔ \\(\\varphi\\) مجموعهٔ همهٔ عضوهایی مانند \\(g\\) از \\(G\\) است که \\(\\varphi\\) آن‌ها را به صفر می‌فرستد.')
 	}
 ];
-
-/** Build the full TeX with every token wrapped (and the active one marked). */
-export function buildTeX(f: Formula, active: number | null): string {
-	return f.template.replace(/@(\d+)/g, (_, d: string) => {
-		const i = Number(d);
-		return `\\htmlClass{tk tk-${i}${i === active ? ' on' : ''}}{${f.tokens[i].tex}}`;
-	});
-}

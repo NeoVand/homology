@@ -4,13 +4,14 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import { ArrowRightIcon } from '$lib/icons';
+	import FormulaPicker from '$lib/components/ui/FormulaPicker.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
 	import { num, t } from '$lib/i18n';
 	import { renderMathInText, tex } from '$lib/katex/render';
 	import { chapterById } from '$lib/content/toc';
 	import { chapterHref } from '$lib/util/paths';
-	import { buildTeX, formulas } from './formulas';
+	import { formulas } from './formulas';
 	import { untrack } from 'svelte';
 
 	let { preset = 'destination', choices = true }: { preset?: string; choices?: boolean } = $props();
@@ -22,17 +23,10 @@
 	const f = $derived(all.find((x) => x.id === fid) ?? all[0]);
 	const active = $derived(Math.min(step, f.tokens.length - 1));
 	const tok = $derived(f.tokens[active]);
-	const html = $derived(tex(buildTeX(f, active), true));
 	/** the last token that is spoken: the full stop follows it */
 	const end = $derived(f.tokens.findLastIndex((x) => x.say));
 	const where = $derived(tok.where ? chapterById.get(tok.where) : undefined);
 
-	function pickFrom(e: Event) {
-		const el = (e.target as HTMLElement | null)?.closest('.tk');
-		if (!el) return;
-		const m = /tk-(\d+)/.exec(el.getAttribute('class') ?? '');
-		if (m) step = Number(m[1]);
-	}
 	function choose(id: string) {
 		fid = id;
 		step = 0;
@@ -40,9 +34,14 @@
 </script>
 
 <div class="dec">
-	<!-- svelte-ignore a11y_no_static_element_interactions -->
-	<div class="formula" onpointerover={pickFrom} onclick={pickFrom} aria-label={t('The formula; hover or tap a symbol', 'فرمول؛ نشانگر را روی یک نماد ببرید یا روی آن بزنید')}>
-		{@html html}
+	<div class="formula">
+		<FormulaPicker
+			template={f.template}
+			parts={f.tokens.map((x) => x.tex)}
+			names={f.tokens.map((x) => x.say || t('a closing brace, not read aloud', 'آکولادِ بسته که خوانده نمی‌شود'))}
+			bind:active={() => active, (i) => (step = i)}
+			label={t('The formula; hover or tap a symbol', 'فرمول؛ نشانگر را روی یک نماد ببرید یا روی آن بزنید')}
+		/>
 	</div>
 
 	<div class="card" aria-live="polite">
@@ -72,34 +71,8 @@
 
 <style>
 	.formula {
-		padding: 1.6rem 1rem 0.6rem;
-		text-align: center;
+		padding: 1.1rem 1rem 0.2rem;
 		font-size: clamp(1.25rem, 4.6vw, 2.15rem);
-		color: var(--ink-bright);
-		overflow-x: auto;
-		overflow-y: hidden;
-		cursor: default;
-	}
-	.formula :global(.katex-display) {
-		margin: 0;
-	}
-	.formula :global(.tk) {
-		cursor: pointer;
-		border-radius: 6px;
-		transition:
-			color 0.2s var(--ease),
-			background 0.2s var(--ease),
-			box-shadow 0.2s var(--ease);
-	}
-	.formula :global(.tk:hover) {
-		color: var(--gold-pale);
-	}
-	.formula :global(.tk.on) {
-		color: var(--gold-bright);
-		background: rgba(216, 178, 110, 0.16);
-		box-shadow:
-			0 0 0 2px rgba(216, 178, 110, 0.16),
-			0 0 24px rgba(242, 208, 143, 0.35);
 	}
 	.card {
 		display: flex;
@@ -171,19 +144,23 @@
 	.ph {
 		border: 0;
 		background: none;
-		padding: 0 0.05em;
+		/* room on both sides, without moving the words apart */
+		padding: 0 0.2em;
+		margin: 0 -0.2em;
 		font: inherit;
 		color: inherit;
 		cursor: pointer;
-		border-radius: 4px;
-		transition: color 0.2s;
+		border-radius: 0.22em;
+		transition:
+			color 0.2s,
+			background-color 0.2s;
 	}
 	.ph:hover {
 		color: var(--ink-bright);
 	}
 	.ph.on {
 		color: var(--gold-bright);
-		background: rgba(216, 178, 110, 0.12);
+		background: rgba(216, 178, 110, 0.15);
 	}
 	.gloss {
 		margin: 0.2rem 1.4rem 0.9rem !important;
