@@ -36,11 +36,11 @@
 		<link rel="alternate" hreflang="fa" href="{SITE}/fa{path}" />
 		<link rel="alternate" hreflang="x-default" href="{SITE}{path}" />
 	{/if}
-	<meta property="og:image" content="https://neovand.github.io/homology/og.png" />
+	<meta property="og:image" content="{SITE}/{t('og.png', 'og-fa.png')}" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:image" content="https://neovand.github.io/homology/og.png" />
+	<meta name="twitter:image" content="{SITE}/{t('og.png', 'og-fa.png')}" />
 </svelte:head>
 
 <a class="skip ui" href="#main">{t('Skip to content', 'رفتن به متن')}</a>

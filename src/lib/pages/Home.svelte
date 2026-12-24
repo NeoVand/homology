@@ -420,8 +420,8 @@
 	}
 	:global(html[lang='fa']) .title .gold-text {
 		/* the gradient is clipped to the box, so the box must hold the whole word */
-		padding: 0.2em 0.5em 0.4em;
-		margin: -0.2em -0.5em -0.4em;
+		padding: 0.6em 0.5em 0.6em;
+		margin: -0.6em -0.5em -0.6em;
 	}
 	.amp {
 		font-family: var(--font-elegant);

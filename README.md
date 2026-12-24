@@ -8,7 +8,7 @@ An interactive, illustrated textbook that teaches **homology** and **cohomology*
 including every prerequisite (logic, sets, groups, linear algebra, topology, manifolds, differential forms,
 category theory) — with live 3D figures, explorable diagrams, and a built-in homology calculator.
 
-**Read it:** https://neovand.github.io/homology/
+**Read it:** in English at https://neovand.github.io/homology/ · به فارسی در https://neovand.github.io/homology/fa/
 
 ## What is inside
 
@@ -25,7 +25,13 @@ A prelude and five parts, 32 chapters, about 250,000 words and 280 figures:
 
 Every chapter has interactive figures, worked examples, exercises with hidden hints and solutions, a summary,
 a list of the references it cites and annotated further reading. A searchable glossary (about 700 terms, each linked from the text), a notation
-table, a one-page cheat sheet and a map of how the chapters depend on each other complete the book.
+table, a one-page cheat sheet, a page of open problems and a map of how the chapters depend on each other complete the book.
+
+## Two languages
+
+The whole book is available in English and in Persian; the button at the end of the top bar switches the page you
+are reading. The two editions share every figure. How the Persian text is written, its table of terms and how it fits
+into the code are in `docs/PERSIAN.md`; a test keeps the two versions of each chapter in step.
 
 ## Built with
 
@@ -42,6 +48,8 @@ npm run dev        # local dev server
 npm run check      # svelte-check, aware of the build-time math
 npm test           # math engine, figures' helpers, glossary and chapter-structure tests
 npm run build      # static site in build/
+node scripts/persian.mjs   # spelling conventions of the Persian text
+node scripts/og.mjs        # link-preview images, from a running dev server
 ```
 
 Set `BASE_PATH=/homology` when building for the GitHub Pages project URL (the workflow does this).
