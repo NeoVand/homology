@@ -15,15 +15,20 @@ import {
 	fracTeX,
 	treePath,
 	toComplex,
-	type OGraph
+	regionEdge,
+	signed,
+	type OGraph,
+	type Pt
 } from './graph';
-import { trailMap, trailLoops, islands, puzzles, annulus, hodgeGraph, market } from './presets';
-import { penroseStairs, penroseTribar, project, type V3 } from './impossible';
+import { trailMap, trailLoops, islands, puzzles, annulus, patch, hodgeGraph, market } from './presets';
+import { penroseStairs, penroseTribar, project, unionOutline, unionSkin, type V3 } from './impossible';
+import { area, hull, invert, regionAbove, slab, springSheet, weigh, type Sheet } from './terrain';
+import { denominator, fences, margin, pairUp, pointOn } from './fences';
 import { gearRing, meshError } from './gears';
 
 const close = (a: number, b: number, eps = 1e-9) => Math.abs(a - b) < eps;
 
-describe('heights and differences (potential painter)', () => {
+describe('heights and differences (the trail map)', () => {
 	it('every loop of a gradient sums to zero (discrete fundamental theorem of calculus)', () => {
 		const f = trailMap.heights;
 		const df = gradient(trailMap, f);
@@ -48,10 +53,16 @@ describe('heights and differences (potential painter)', () => {
 	});
 	it('islands: δf = 0 exactly when f is constant on each of the 3 components', () => {
 		expect(components(islands).count).toBe(3);
-		expect(gradient(islands, islands.heights).every((x) => x === 0)).toBe(true);
-		const bumped = [...islands.heights];
+		const { comp } = components(islands);
+		const level = comp.map((c) => 100 * (c + 1));
+		expect(gradient(islands, level).every((x) => x === 0)).toBe(true);
+		const bumped = [...level];
 		bumped[4] += 10;
 		expect(gradient(islands, bumped).some((x) => x !== 0)).toBe(true);
+		// the figure opens with the first island sloping and the other two level
+		const start = gradient(islands, islands.heights);
+		expect(islands.edges.map(([a], e) => comp[a] === 0 || start[e] === 0).every(Boolean)).toBe(true);
+		expect(start.some((x) => x !== 0)).toBe(true);
 		// H⁰ has dimension = number of components
 		expect(bettis(islands)[0]).toBe(3);
 	});
@@ -133,6 +144,94 @@ describe('the local test on one triangle', () => {
 			const f = [s, (s * 7) % 5, (s * 3) % 11];
 			expect(curl(T, gradient(T, f), [0, 1, 2])).toBe(0);
 		}
+	});
+});
+
+describe('the discrete Stokes theorem (ten triangles)', () => {
+	const T = patch.tris!;
+	it('is a disk of ten triangles, all turned the same way, whose circulations add up to 6', () => {
+		expect(bettis(patch)).toEqual([1, 0, 0]);
+		for (const t of T) expect(area(t.map((v) => patch.pos[v]))).toBeLessThan(0); // anticlockwise on screen
+		const c = T.map((t) => curl(patch, patch.any, t));
+		expect(c).toEqual([2, -1, 0, -2, 3, 3, -2, 0, 1, 2]);
+		expect(c.reduce((a, b) => a + b)).toBe(6);
+	});
+	it('for each of the 1023 regions, the sum inside is the sum along its edge', () => {
+		for (const psi of [patch.any, gradient(patch, patch.heights)]) {
+			const c = T.map((t) => curl(patch, psi, t));
+			for (let m = 1; m < 1 << T.length; m++) {
+				const inside = c.reduce((s, x, i) => s + (m & (1 << i) ? x : 0), 0);
+				const walks = regionEdge(T.filter((_, i) => m & (1 << i)));
+				for (const w of walks) expect(w[0]).toBe(w[w.length - 1]);
+				expect(walks.reduce((s, w) => s + pathSum(patch, psi, w), 0)).toBe(inside);
+			}
+		}
+	});
+});
+
+describe('the ground under the maps', () => {
+	it('the sheet passes through every pinned height, and is flat when all are equal', () => {
+		const S = springSheet(trailMap.pos);
+		trailMap.pos.forEach((p, i) => expect(weigh(S.at(p), trailMap.heights)).toBeCloseTo(trailMap.heights[i], 6));
+		expect(weigh(S.at([200, 200]), trailMap.heights.map(() => 7))).toBeCloseTo(7, 9);
+	});
+	it('invert really inverts', () => {
+		const A = [[0, 2, 1], [1, 1, 0], [3, 0, 1]]; // prettier-ignore
+		const B = invert(A);
+		A.forEach((row, i) => A.forEach((_, j) => expect(row.reduce((s, x, k) => s + x * B[k][j], 0)).toBeCloseTo(i === j ? 1 : 0, 12)));
+	});
+	it('the region above a level has the right area, whether it is an island or runs off the sheet', () => {
+		const s: Sheet = { x0: 0, y0: 0, dx: 1, dy: 1, nx: 41, ny: 41 };
+		const h: number[] = [];
+		for (let j = 0; j < 41; j++) for (let i = 0; i < 41; i++) h.push(-Math.hypot(i - 20, j - 20));
+		const disc = regionAbove(h, s, -10);
+		expect(disc).toHaveLength(1);
+		expect(Math.abs(area(disc[0]))).toBeGreaterThan(0.98 * Math.PI * 100);
+		expect(Math.abs(area(disc[0]))).toBeLessThan(1.005 * Math.PI * 100);
+		const ramp = h.map((_, k) => k % 41);
+		expect(Math.abs(regionAbove(ramp, s, 30.5).reduce((a, l) => a + area(l), 0))).toBeCloseTo(9.5 * 40, 6);
+		expect(regionAbove(ramp, s, 99)).toHaveLength(0);
+	});
+	it('a slab goes through its corners, and a two-post island slopes along the line joining them', () => {
+		const P: Pt[] = [[0, 0], [10, 0], [3, 8]]; // prettier-ignore
+		const f = slab(P, [1, 5, -2]);
+		P.forEach((p, i) => expect(f(p)).toBeCloseTo([1, 5, -2][i], 12));
+		const g = slab(P.slice(0, 2), [1, 5]);
+		expect(g([5, 100])).toBeCloseTo(3, 12);
+		expect(hull([[0, 0], [2, 0], [1, 1], [2, 2], [0, 2]])).toHaveLength(4); // prettier-ignore
+	});
+});
+
+describe('fences: the contour lines of an edge labelling', () => {
+	const A = annulus();
+	const loose = (psi: number[]) => fences(A, psi).filter((f) => f.loose).length;
+	it('pairs neighbours of opposite sign and leaves the sum over', () => {
+		expect(pairUp([1, -1])).toEqual({ pairs: [[0, 1]], left: [] });
+		expect(pairUp([1, 1, -1]).left).toHaveLength(1);
+		expect(pairUp([1, 1, 1]).left).toHaveLength(3);
+	});
+	it('fences end in mid-air exactly |curl| times in each triangle', () => {
+		expect(loose(A.psi)).toBe(0);
+		for (let e = 0; e < A.edges.length; e++) {
+			const psi = A.psi.map((x, i) => x + (i === e ? 2 : 0));
+			expect(loose(psi)).toBe(A.tris!.reduce((s, t) => s + Math.abs(curl(A, psi, t)), 0));
+		}
+	});
+	it('stay inside their triangles', () => {
+		const inSome = (p: Pt) => Math.max(...A.tris!.map((t) => margin(p, t.map((v) => A.pos[v]))));
+		const F = fences(A, A.psi);
+		// two pieces through the triangles, and a stub at the hole and at the rim
+		expect(F).toHaveLength(4);
+		for (const f of F.slice(0, 2)) for (const u of [0.1, 0.3, 0.5, 0.7, 0.9]) expect(inSome(pointOn(f, u))).toBeGreaterThan(0);
+	});
+	it('after smoothing, one step is a sixth', () => {
+		expect(denominator(A.harmonic)).toBe(6);
+		expect(denominator(A.psi)).toBe(1);
+	});
+	it('lowering a₁ by one carries the fence to its other side', () => {
+		const psi = A.psi.map((x, e) => x - (A.edges[e][1] === 1 ? 1 : 0) + (A.edges[e][0] === 1 ? 1 : 0));
+		const on = A.edges.flatMap(([a, b], e) => (psi[e] ? [`${a}${b}:${psi[e]}`] : []));
+		expect(on.sort()).toEqual(['04:1', '12:1', '14:1', '15:1', '34:1']);
 	});
 });
 
@@ -224,6 +323,11 @@ describe('arbitrage', () => {
 	it('the fair pound→yen rate is 200: the loop product is 1', () => {
 		expect(r[0] * r[1] * 200 * r[3]).toBeCloseTo(1, 12);
 	});
+	it('the logarithm loses when the rate is below 200, and gains the other way round', () => {
+		const back = 1 / (r[0] * r[1] * 192 * r[3]);
+		expect(1000 / back).toBeCloseTo(960, 9);
+		expect(back).toBeGreaterThan(1);
+	});
 	it('$1000 around the loop ends as $5r; at r = 202 that is $1010', () => {
 		for (const x of [190, 200, 202, 210]) expect(1000 * r[0] * r[1] * x * r[3]).toBeCloseTo(5 * x, 9);
 		expect(765 * 202).toBe(154530);
@@ -283,9 +387,35 @@ describe('impossible objects are possible from one viewpoint', () => {
 		const [a, b] = project(T.shift, T.view);
 		expect(Math.abs(a) + Math.abs(b)).toBeLessThan(1e-12);
 	});
+	it('a solid made of boxes is drawn with one skin and one outline', () => {
+		// two unit cubes side by side: 5 + 5 square faces, and the 12 edges of a 2×1×1 box
+		const pair = [
+			{ center: [0.5, 0.5, 0.5] as V3, size: [1, 1, 1] as V3, index: 0, top: 1 },
+			{ center: [1.5, 0.5, 0.5] as V3, size: [1, 1, 1] as V3, index: 1, top: 1 }
+		];
+		// two triangles of three corners with three coordinates for every square
+		expect(unionSkin(pair, 1).reduce((s, f) => s + f.length, 0) / 18).toBe(10);
+		const { edges } = unionOutline(pair, 1);
+		const long = edges.reduce((s, [p, q]) => s + Math.hypot(...p.map((x, i) => x - q[i])), 0);
+		expect(long).toBeCloseTo(4 * (2 + 1 + 1), 9);
+	});
+});
+
+describe('the mirror: one triangle, heights 1, 3, 6', () => {
+	const T: OGraph = { n: 3, edges: [[0, 1], [1, 2], [0, 2]], tris: [[0, 1, 2]] };
+	it('⟨δφ, c⟩ = 2 + 3 and ⟨φ, ∂c⟩ = 6 − 1 for the path c = AB + BC', () => {
+		const d = gradient(T, [1, 3, 6]);
+		expect(d).toEqual([2, 3, 5]);
+		expect(pathSum(T, d, [0, 1, 2])).toBe(5);
+		expect(6 - 1).toBe(5);
+		expect(curl(T, d, [0, 1, 2])).toBe(0);
+	});
 });
 
 describe('formatting', () => {
+	it('signs', () => {
+		expect([signed(3), signed(-3), signed(0), signed(3, false)]).toEqual(['+3', '−3', '0', '3']);
+	});
 	it('fractions', () => {
 		expect(frac(1 / 3)).toEqual({ p: 1, q: 3 });
 		expect(fracText(-1 / 6)).toBe('−1/6');

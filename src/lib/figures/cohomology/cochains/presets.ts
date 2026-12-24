@@ -20,11 +20,11 @@ export function ccwTris(pos: Pt[], tris: [number, number, number][]): [number, n
 	});
 }
 
-// ── a mountain trail map (potential painter) ───────────────────────────────
+// ── a mountain trail map ───────────────────────────────
 
 export const trailMap: Layout & { heights: number[] } = {
 	n: 7,
-	names: ['Trailhead', 'Meadow', 'Spring', 'Lake', 'Ridge', 'Hut', 'Summit'],
+	// 0 trailhead, 1 meadow, 2 spring, 3 lake, 4 ridge, 5 hut, 6 summit
 	pos: [
 		[62, 292],
 		[198, 300],
@@ -57,18 +57,18 @@ export const trailLoops: number[][] = [
 
 // ── islands (H⁰): three components ─────────────────────────────────────────
 
+/** Three islands: vertices 0 1 2 (a triangle of trails), 3 4 (one trail), 5 6 7 (a path). The first starts out sloping. */
 export const islands: Layout & { heights: number[] } = {
 	n: 8,
-	names: ['', '', '', '', '', '', '', ''],
 	pos: [
-		[70, 120],
-		[150, 70],
-		[160, 170],
-		[250, 250],
-		[300, 160],
-		[380, 80],
-		[420, 180],
-		[350, 270]
+		[74, 152],
+		[140, 52],
+		[206, 160],
+		[238, 286],
+		[334, 268],
+		[312, 60],
+		[418, 74],
+		[408, 190]
 	],
 	edges: [
 		[0, 1],
@@ -78,22 +78,19 @@ export const islands: Layout & { heights: number[] } = {
 		[5, 6],
 		[6, 7]
 	],
-	heights: [300, 300, 300, 120, 120, 450, 450, 450]
+	heights: [240, 330, 300, 120, 120, 450, 450, 450]
 };
 
 // ── "find the potential" puzzles ───────────────────────────────────────────
 
 export interface Puzzle extends Layout {
 	id: string;
-	label: string;
 	psi: number[];
-	note: string;
 }
 
 export const puzzles: Puzzle[] = [
 	{
 		id: 'tree',
-		label: 'A tree',
 		n: 6,
 		pos: [
 			[80, 230],
@@ -110,12 +107,10 @@ export const puzzles: Puzzle[] = [
 			[1, 4],
 			[4, 5]
 		],
-		psi: [2, -1, 3, 1, -2],
-		note: 'A tree has no loops, so nothing can go wrong.'
+		psi: [2, -1, 3, 1, -2]
 	},
 	{
 		id: 'closes',
-		label: 'A loop that closes',
 		n: 4,
 		pos: [
 			[120, 270],
@@ -129,12 +124,10 @@ export const puzzles: Puzzle[] = [
 			[2, 3],
 			[3, 0]
 		],
-		psi: [2, 3, -1, -4],
-		note: 'Around the loop: 2 + 3 − 1 − 4 = 0.'
+		psi: [2, 3, -1, -4]
 	},
 	{
 		id: 'staircase',
-		label: 'A loop that does not',
 		n: 4,
 		pos: [
 			[120, 270],
@@ -148,12 +141,10 @@ export const puzzles: Puzzle[] = [
 			[2, 3],
 			[3, 0]
 		],
-		psi: [1, 1, 1, 1],
-		note: 'Every step is +1, so the loop sum is 4: an impossible staircase.'
+		psi: [1, 1, 1, 1]
 	},
 	{
 		id: 'two-loops',
-		label: 'Two loops',
 		n: 5,
 		pos: [
 			[70, 180],
@@ -170,8 +161,7 @@ export const puzzles: Puzzle[] = [
 			[1, 2],
 			[3, 4]
 		],
-		psi: [3, 1, 2, 5, -2, 1],
-		note: 'Two independent loops to check. Does each of them close?'
+		psi: [3, 1, 2, 5, -2, 1]
 	}
 ];
 
@@ -182,12 +172,13 @@ export const puzzles: Puzzle[] = [
  * Circumferential edges go around counter-clockwise, rungs go aᵢ → bᵢ,
  * diagonals go aᵢ → bᵢ₊₁. Triangles [aᵢ, aᵢ₊₁, bᵢ₊₁] and [aᵢ, bᵢ, bᵢ₊₁].
  */
-export function annulus(cx = 240, cy = 226, r = 70, R = 198): Layout & { psi: number[]; harmonic: number[] } {
-	// outer vertices: b0 at the top, then counter-clockwise on screen; each inner
-	// vertex aᵢ faces the middle of the outer edge bᵢ bᵢ₊₁ (inner triangle turned by 60°)
+export function annulus(cx = 240, cy = 226, r = 68, R = 200, turn = 20): Layout & { psi: number[]; harmonic: number[] } {
+	// outer vertices: b0 at the top, then counter-clockwise on screen; the inner triangle
+	// is turned a little towards the next corner, which leaves all six triangles roomy
 	const ang = (i: number) => -Math.PI / 2 - (2 * Math.PI * i) / 3;
+	const off = (turn * Math.PI) / 180;
 	const pos: Pt[] = [];
-	for (let i = 0; i < 3; i++) pos.push([cx + r * Math.cos(ang(i) - Math.PI / 3), cy + r * Math.sin(ang(i) - Math.PI / 3)]);
+	for (let i = 0; i < 3; i++) pos.push([cx + r * Math.cos(ang(i) - off), cy + r * Math.sin(ang(i) - off)]);
 	for (let i = 0; i < 3; i++) pos.push([cx + R * Math.cos(ang(i)), cy + R * Math.sin(ang(i))]);
 	const a = (i: number) => i % 3;
 	const b = (i: number) => 3 + (i % 3);
@@ -260,3 +251,30 @@ export const market = {
 	] as [number, number][],
 	rates: [0.9, 0.85, 200, 1 / 153]
 };
+
+// ── a patch of ten triangles (the discrete Stokes theorem) ─────────────────
+
+/** Rows of 3, 4 and 3 vertices, bottom row first; edges point to the right and upwards. */
+export const patch: Layout & { any: number[]; heights: number[] } = (() => {
+	const side = 124;
+	const up = (side * Math.sqrt(3)) / 2;
+	const row = (n: number, y: number) => Array.from({ length: n }, (_, i): Pt => [220 + (i - (n - 1) / 2) * side, y]);
+	const edges: [number, number][] = [
+		[0, 1], [1, 2], [3, 4], [4, 5], [5, 6], [7, 8], [8, 9],
+		[0, 3], [0, 4], [1, 4], [1, 5], [2, 5], [2, 6],
+		[3, 7], [4, 7], [4, 8], [5, 8], [5, 9], [6, 9]
+	]; // prettier-ignore
+	// every triangle counter-clockwise
+	const tris: [number, number, number][] = [
+		[0, 4, 3], [0, 1, 4], [1, 5, 4], [1, 2, 5], [2, 6, 5],
+		[3, 4, 7], [4, 8, 7], [4, 5, 8], [5, 9, 8], [5, 6, 9]
+	]; // prettier-ignore
+	return {
+		n: 10,
+		pos: [...row(3, 2 * up), ...row(4, up), ...row(3, 0)],
+		edges,
+		tris,
+		any: [-1, 1, 4, -2, 2, -2, 2, -3, 3, 3, 1, -2, 3, 2, 1, -3, -1, 2, 2],
+		heights: [0, 2, 3, 1, 3, 4, 6, 2, 5, 7]
+	};
+})();

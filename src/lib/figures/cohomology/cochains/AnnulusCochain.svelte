@@ -1,92 +1,77 @@
 <script lang="ts">
 	// Figure: a triangulated annulus. Numbers on the edges can pass the local test
 	// on every filled triangle and still fail the global test around the hole.
-	// Edit edges, add a "bump" at a vertex (a gradient — changes nothing that
-	// matters), or relax to the harmonic representative (1/3 and ±1/6).
+	// The numbers are also drawn as fences, the contour lines of the would-be
+	// height: each fence is one unit up. Change an edge and a fence breaks off in
+	// a triangle; raise a vertex and the fences only bend; nothing local removes
+	// the fence that joins the hole to the outside.
+	import { num, t as say } from '$lib/i18n';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
+	import Mark from '$lib/components/ui/Mark.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import OGraphView from './OGraphView.svelte';
-	import { curl, pathSum, findEdge, fracText, fracTeX, clean, snap, hodge } from './graph';
+	import { curl, pathSum, findEdge, fracText, fracTeX, clean, snap, hodge, ltr } from './graph';
+	import { denominator, fencePath, fences, fenceTicks } from './fences';
 	import { annulus } from './presets';
-	import Mark from '$lib/components/ui/Mark.svelte';
 
 	const A = annulus();
-	const E = A.edges.length;
+	const names = A.names!;
 
 	let psi = $state<number[]>([...A.psi]);
 	let mode = $state<'edit' | 'bump'>('edit');
-	let selE = $state<number | null>(0);
+	let selE = $state(0);
+	let selV = $state(1);
 	let loopId = $state<'inner' | 'outer' | 'bounds'>('inner');
-	let smoothed = $state(false);
 
 	const loops: Record<string, number[]> = {
 		inner: [0, 1, 2, 0],
 		outer: [3, 4, 5, 3],
 		bounds: [0, 3, 4, 1, 0]
 	};
-	const loopNames: Record<string, string> = {
-		inner: 'a₀ → a₁ → a₂ → a₀',
-		outer: 'b₀ → b₁ → b₂ → b₀',
-		bounds: 'a₀ → b₀ → b₁ → a₁ → a₀'
-	};
-
-	const curls = $derived((A.tris ?? []).map((t) => clean(curl(A, psi, t))));
-	const nPass = $derived(curls.filter((c) => Math.abs(c) < 1e-9).length);
-	const loop = $derived(loops[loopId]);
-	const loopEdges = $derived.by(() => {
-		const s = new Set<number>();
-		for (let i = 0; i + 1 < loop.length; i++) s.add(findEdge(A, loop[i], loop[i + 1])!.e);
-		return s;
-	});
-	const terms = $derived.by(() => {
-		const out: number[] = [];
-		for (let i = 0; i + 1 < loop.length; i++) out.push(clean(pathSum(A, psi, [loop[i], loop[i + 1]])));
-		return out;
-	});
-	const loopTotal = $derived(clean(terms.reduce((a, b) => a + b, 0)));
-	const loopTeX = $derived(
-		terms.map((x, i) => (i === 0 ? fracTeX(x) : x < 0 ? '- ' + fracTeX(-x) : '+ ' + fracTeX(x))).join(' ') + ' = ' + fracTeX(loopTotal)
-	);
+	const near = (x: number) => Math.abs(x) < 1e-9;
+	const curls = $derived(A.tris!.map((t) => clean(curl(A, psi, t))));
+	const nPass = $derived(curls.filter(near).length);
 	const allPass = $derived(nPass === curls.length);
+	const loop = $derived(loops[loopId]);
+	const loopEdges = $derived(new Set(loop.slice(1).map((v, i) => findEdge(A, loop[i], v)!.e)));
+	const terms = $derived(loop.slice(1).map((v, i) => clean(pathSum(A, psi, [loop[i], v]))));
+	const total = $derived(clean(terms.reduce((a, b) => a + b, 0)));
+	const loopTeX = $derived(
+		terms.map((x, i) => (i === 0 ? fracTeX(x) : x < 0 ? '- ' + fracTeX(-x) : '+ ' + fracTeX(x))).join(' ') + ' = ' + fracTeX(total)
+	);
 
-	function bumpAt(v: number) {
-		psi = psi.map((x, e) => {
-			const [t, h] = A.edges[e];
-			return clean(x + (h === v ? 1 : 0) - (t === v ? 1 : 0));
-		});
-		smoothed = false;
-	}
-	function nudge(d: number) {
-		if (selE === null) return;
-		psi[selE] = clean(psi[selE] + d);
-		smoothed = false;
-	}
-	function reset() {
-		psi = [...A.psi];
-		smoothed = false;
+	// fences are whole; when the numbers are fractions, each fence is worth 1/unit
+	const unit = $derived(denominator(psi));
+	const drawn = $derived.by(() => {
+		if (!unit || Math.max(...psi.map((x) => Math.abs(x))) * unit > 9) return null;
+		return fences(
+			A,
+			psi.map((x) => Math.round(x * unit)),
+			{ gap: unit > 1 ? 11 : 14, centre: (e) => (e < 3 ? 0.52 : e < 6 ? 0.58 : e < 9 ? 0.52 : 0.37) }
+		);
+	});
+
+	function change(d: number) {
+		if (mode === 'edit') psi[selE] = clean(psi[selE] + d);
+		else psi = psi.map((x, e) => clean(x + d * ((A.edges[e][1] === selV ? 1 : 0) - (A.edges[e][0] === selV ? 1 : 0))));
 	}
 	function smooth() {
 		const H = hodge(A, psi);
 		// remove the gradient part: what is left has the same triangle tests and loop sums,
 		// spread out as evenly as possible (for a cocycle: the harmonic representative)
 		psi = H.harmonic.map((h, e) => snap(h + H.curl[e]));
-		smoothed = true;
 	}
-	function zero() {
-		psi = new Array(E).fill(0);
-		smoothed = false;
-	}
-	const isZeroEdge = (e: number) => Math.abs(psi[e]) < 1e-9;
+	const whole = $derived(psi.every((x) => Number.isInteger(clean(x))));
+
 	function edgeColor(e: number) {
-		if (loopEdges.has(e)) return loopTotal === 0 ? 'var(--green)' : 'var(--rose)';
+		if (loopEdges.has(e)) return near(total) ? 'var(--green)' : 'var(--rose)';
 		if (selE === e && mode === 'edit') return 'var(--gold-bright)';
-		return isZeroEdge(e) ? 'rgba(206,198,176,0.45)' : 'rgba(242,208,143,0.85)';
+		return near(psi[e]) ? 'rgba(206,198,176,0.42)' : 'rgba(242,208,143,0.8)';
 	}
-	const cx = 240;
-	const cy = 226;
+	const edgeName = (e: number) => `${names[A.edges[e][0]]} → ${names[A.edges[e][1]]}`;
 </script>
 
 <Controls>
@@ -94,77 +79,112 @@
 		<Segmented
 			bind:value={mode}
 			options={[
-				{ value: 'edit', label: 'Edit an edge' },
-				{ value: 'bump', label: 'Add a bump at a vertex' }
+				{ value: 'edit', label: say('Change an edge', 'تغییرِ یک یال') },
+				{ value: 'bump', label: say('Raise a vertex', 'بالا بردنِ یک رأس') }
 			]}
-			label="What a tap does"
+			label={say('What a tap chooses', 'با زدن چه چیزی انتخاب شود')}
 		/>
 		<Segmented
 			bind:value={loopId}
 			options={[
-				{ value: 'inner', label: 'Inner loop' },
-				{ value: 'outer', label: 'Outer loop' },
-				{ value: 'bounds', label: 'A loop that bounds' }
+				{ value: 'inner', label: say('Inner loop', 'حلقهٔ درونی') },
+				{ value: 'outer', label: say('Outer loop', 'حلقهٔ بیرونی') },
+				{ value: 'bounds', label: say('A loop that bounds', 'حلقه‌ای که مرز است') }
 			]}
-			label="Which loop to test"
+			label={say('Which loop to test', 'کدام حلقه آزموده شود')}
 		/>
 	</div>
 </Controls>
 <div class="ann">
-	<Svg viewBox="34 2 412 356" maxHeight={430} label="A triangulated annulus with numbers on its edges; the triangle tests pass but the loop around the hole sums to 1">
+	<Svg
+		viewBox="40 6 400 344"
+		maxHeight={450}
+		label={say(
+			'A triangulated annulus with numbers on its edges and fences crossing them; the triangle tests pass but the loop around the hole sums to 1',
+			'تاج دایره‌ای مثلث‌بندی‌شده با عددهایی روی یال‌ها و پرچین‌هایی که از آن‌ها می‌گذرند؛ آزمون مثلث‌ها درست است ولی مجموعِ دور حفره ۱ می‌شود'
+		)}
+	>
 		<defs>
-			<radialGradient id="ann-hole" cx="50%" cy="58%" r="60%">
-				<stop offset="0" stop-color="#f28db6" stop-opacity="0.22" />
+			<radialGradient id="ann-hole" cx="50%" cy="50%" r="55%">
+				<stop offset="0" stop-color="#f28db6" stop-opacity="0.26" />
 				<stop offset="1" stop-color="#f28db6" stop-opacity="0" />
 			</radialGradient>
 		</defs>
 		<polygon points={[0, 1, 2].map((v) => A.pos[v].join(',')).join(' ')} fill="url(#ann-hole)" />
-		<text x={cx} y={cy + 12} class="hole-lbl">hole</text>
+		{#each A.tris! as t, i (i)}
+			<polygon points={t.map((v) => A.pos[v].join(',')).join(' ')} class="tri" class:bad={!near(curls[i])} />
+		{/each}
+		{#if drawn}
+			<g class="fences" class:thin={(unit ?? 1) > 1}>
+				{#each drawn as f, i (i)}
+					<path d={fencePath(f)} class="fence" />
+					<path d={fenceTicks(f)} class="tick" />
+					{#if f.loose}<circle cx={f.to[0]} cy={f.to[1]} r="4" class="end" />{/if}
+				{/each}
+			</g>
+		{/if}
+		<text x="240" y="230" class="hole-lbl">{say('hole', 'حفره')}</text>
 		<OGraphView
 			pos={A.pos}
 			edges={A.edges}
-			tris={A.tris}
-			vertexRadius={11}
-			triFill={(t) => (Math.abs(curls[t]) < 1e-9 ? 'rgba(132,217,162,0.1)' : 'rgba(242,141,182,0.2)')}
-			triLabel={(t) => (Math.abs(curls[t]) < 1e-9 ? '0' : fracText(curls[t]))}
-			triLabelColor={(t) => (Math.abs(curls[t]) < 1e-9 ? 'var(--green)' : 'var(--rose)')}
-			edgeColor={edgeColor}
-			edgeWidth={(e) => (loopEdges.has(e) ? 3.6 : 2.4)}
-			edgeLabel={(e) => (smoothed ? null : isZeroEdge(e) ? '0' : fracText(psi[e]))}
-			edgeLabelTeX={(e) => (smoothed ? fracTeX(psi[e]) : null)}
-			edgeLabelColor={(e) => (loopEdges.has(e) ? (loopTotal === 0 ? 'var(--green)' : 'var(--rose)') : isZeroEdge(e) ? 'var(--ink-faint)' : 'var(--gold-bright)')}
-			edgeLabelSide={(e) => (e < 3 ? 1 : e < 6 ? -1 : e < 9 ? 1 : -1)}
-			edgeLabelOffset={(e) => (e < 3 ? 0 : e < 6 ? 17 : 13)}
-			arrowAt={(e) => (e < 3 ? 0.8 : 0.5)}
-			vertexText={(v) => A.names?.[v] ?? ''}
+			vertexRadius={12}
+			{edgeColor}
+			edgeWidth={(e) => (loopEdges.has(e) ? 3.6 : 2.2)}
+			edgeLabel={(e) => (whole ? (near(psi[e]) ? '0' : fracText(psi[e])) : null)}
+			edgeLabelTeX={(e) => (whole ? null : fracTeX(psi[e]))}
+			edgeLabelColor={(e) => (loopEdges.has(e) ? (near(total) ? 'var(--green)' : 'var(--rose)') : near(psi[e]) ? 'var(--ink-faint)' : 'var(--gold-bright)')}
+			edgeLabelOffset={() => 0}
+			edgeLabelAt={(e) => (e < 3 ? 0.27 : e < 6 ? 0.37 : e < 9 ? 0.27 : 0.62)}
+			arrowAt={(e) => (e < 3 ? 0.8 : e < 6 ? 0.76 : e < 9 ? 0.76 : 0.82)}
+			vertexText={(v) => names[v]}
 			selectedEdge={mode === 'edit' ? selE : null}
+			selectedVertex={mode === 'bump' ? selV : null}
 			clickEdge={mode === 'edit'}
 			clickVertex={mode === 'bump'}
 			onedge={(e) => (selE = e)}
-			onvertex={bumpAt}
+			onvertex={(v) => (selV = v)}
 		/>
+		{#each A.tris! as t, i (i)}
+			{@const x = (A.pos[t[0]][0] + A.pos[t[1]][0] + A.pos[t[2]][0]) / 3}
+			{@const y = (A.pos[t[0]][1] + A.pos[t[1]][1] + A.pos[t[2]][1]) / 3}
+			<text {x} y={y + 1} class="test" class:bad={!near(curls[i])}>{near(curls[i]) ? '✓' : fracText(curls[i])}</text>
+		{/each}
 	</Svg>
 </div>
 <Controls>
 	<div class="row">
-		{#if mode === 'edit'}
-			<span class="ui lbl">Selected edge:</span>
-			<Button onclick={() => nudge(-1)} disabled={selE === null}>−1</Button>
-			<Button onclick={() => nudge(1)} disabled={selE === null}>+1</Button>
-		{:else}
-			<span class="ui lbl">Tap a vertex: +1 on arrows into it, −1 on arrows out of it.</span>
-		{/if}
-		<span class="sp"></span>
-		<Button variant="gold" onclick={smooth}>Smooth it out</Button>
-		<Button variant="subtle" onclick={reset}>Start over</Button>
-		<Button variant="subtle" onclick={zero}>All zero</Button>
-	</div>
-	<div class="row tests ui">
-		<span class="t" class:ok={allPass} class:bad={!allPass}>
-			Local tests: {nPass} of {curls.length} triangles pass <Mark ok={allPass} />
+		<span class="ui lbl">
+			{#if mode === 'edit'}
+				{say('Edge', 'یالِ')} <span dir="ltr" class="nm">{edgeName(selE)}</span>
+			{:else}
+				{say('Vertex', 'رأسِ')} <span dir="ltr" class="nm">{names[selV]}</span>
+			{/if}
 		</span>
-		<span class="t" class:ok={loopTotal === 0} class:bad={loopTotal !== 0}>
-			{loopNames[loopId]}: <TeX tex={loopTeX} />
+		<span dir="ltr" class="pm">
+			<Button onclick={() => change(-1)}>−1</Button>
+			<Button onclick={() => change(1)}>+1</Button>
+		</span>
+		<span class="sp"></span>
+		<Button variant="gold" onclick={smooth}>{say('Smooth it out', 'پخش کردنِ یکنواخت')}</Button>
+		<Button variant="subtle" onclick={() => (psi = [...A.psi])}>{say('Start over', 'از نو')}</Button>
+	</div>
+	<div class="row tests ui" aria-live="polite">
+		<span class="t" class:ok={allPass} class:bad={!allPass}>
+			{say(`Local tests: ${nPass} of ${curls.length} triangles pass`, `آزمون‌های موضعی: ${num(nPass)} مثلث از ${num(curls.length)} مثلث درست`)}
+			<Mark ok={allPass} />
+		</span>
+		<span class="t" class:ok={near(total)} class:bad={!near(total)}>
+			{say('Loop', 'حلقهٔ')} <span dir="ltr" class="nm">{loop.map((v) => names[v]).join(' → ')}</span>:
+			<span dir="ltr" class="nm"><TeX tex={loopTeX} /></span>
+		</span>
+		<span class="dim">
+			{#if !drawn}
+				{say('Too many fences to draw.', 'پرچین‌ها بیش از آن‌اند که کشیده شوند.')}
+			{:else if (unit ?? 1) > 1}
+				{say(`Each thin fence is one step of 1/${unit}.`, `هر پرچینِ نازک یک پلهٔ ${ltr(`1/${unit}`)} است.`)}
+			{:else}
+				{say('Each fence is one step up, on the side of its ticks.', 'هر پرچین یک پله رو به بالاست، به سمتِ خارهایش.')}
+			{/if}
 		</span>
 	</div>
 </Controls>
@@ -173,12 +193,62 @@
 	.ann {
 		padding: 0.4rem 0.6rem 0.2rem;
 	}
+	.tri {
+		fill: rgba(132, 217, 162, 0.07);
+		transition: fill 0.35s var(--ease);
+	}
+	.tri.bad {
+		fill: rgba(242, 141, 182, 0.18);
+	}
+	.fences {
+		pointer-events: none;
+	}
+	.fence {
+		fill: none;
+		stroke: #e6b45c;
+		stroke-width: 2.4;
+		stroke-linecap: round;
+	}
+	.tick {
+		fill: none;
+		stroke: #e6b45c;
+		stroke-width: 1.5;
+		stroke-linecap: round;
+		opacity: 0.8;
+	}
+	.thin .fence {
+		stroke-width: 1.3;
+	}
+	.thin .tick {
+		stroke-width: 1;
+		opacity: 0.6;
+	}
+	.end {
+		fill: var(--rose);
+		stroke: rgba(7, 11, 22, 0.9);
+		stroke-width: 1.4;
+	}
+	.test {
+		font-family: var(--font-ui);
+		font-size: 16px !important;
+		font-weight: 750;
+		text-anchor: middle;
+		dominant-baseline: middle;
+		fill: var(--green) !important;
+		stroke: rgba(9, 14, 27, 0.92);
+		stroke-width: 5px;
+		stroke-linejoin: round;
+		paint-order: stroke;
+		pointer-events: none;
+	}
+	.test.bad {
+		fill: var(--rose) !important;
+	}
 	.hole-lbl {
 		font-family: var(--font-ui);
-		font-size: 11px !important;
-		letter-spacing: 0.22em;
-		text-transform: uppercase;
-		fill: rgba(242, 141, 182, 0.75) !important;
+		font-size: 12px !important;
+		letter-spacing: 0.08em;
+		fill: rgba(242, 141, 182, 0.85) !important;
 		text-anchor: middle;
 	}
 	.row {
@@ -191,6 +261,19 @@
 	.lbl {
 		font-size: 0.8rem;
 		color: var(--ink-dim);
+		min-width: 6.6rem;
+	}
+	.nm {
+		display: inline-block;
+		white-space: nowrap;
+	}
+	.lbl .nm {
+		color: var(--gold-bright);
+		font-weight: 600;
+	}
+	.pm {
+		display: inline-flex;
+		gap: 0.4rem;
 	}
 	.sp {
 		flex: 1;
@@ -206,6 +289,9 @@
 	}
 	.t.bad {
 		color: var(--rose);
+	}
+	.dim {
+		color: var(--ink-faint);
 	}
 	.t :global(.katex) {
 		font-size: 1.02em;

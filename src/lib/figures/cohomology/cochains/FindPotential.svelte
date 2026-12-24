@@ -3,14 +3,31 @@
 	// the vertices whose differences produce them — by hand, or by letting the
 	// app "integrate" along a spanning tree and then test the leftover edges.
 	import { onMount, onDestroy } from 'svelte';
+	import { isFa, isolateMath, num, t as say } from '$lib/i18n';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Stepper from '$lib/components/ui/Stepper.svelte';
 	import OGraphView from './OGraphView.svelte';
-	import { integrate, cycleRank, signed, type Integration } from './graph';
+	import { integrate, cycleRank, isolated, signed, type Integration } from './graph';
 	import { puzzles } from './presets';
+
+	const labels = $derived<Record<string, string>>({
+		tree: say('A tree', 'درخت'),
+		closes: say('A loop that closes', 'حلقه‌ای که بسته می‌شود'),
+		staircase: say('A loop that does not', 'حلقه‌ای که بسته نمی‌شود'),
+		'two-loops': say('Two loops', 'دو حلقه')
+	});
+	const notes = $derived<Record<string, string>>({
+		tree: say('A tree has no loops, so nothing can go wrong.', 'درخت حلقه‌ای ندارد، پس هیچ چیز نمی‌تواند خراب شود.'),
+		closes: say('Around the loop: 2 + 3 − 1 − 4 = 0.', isolateMath('دورِ حلقه: 2 + 3 − 1 − 4 = 0.')),
+		staircase: say(
+			'Every step is +1, so the loop sum is 4: an impossible staircase.',
+			`هر پله ${isolated(1)} است، پس مجموع دور حلقه 4 می‌شود: پلکانی ناممکن.`
+		),
+		'two-loops': say('Two independent loops to check. Does each of them close?', 'دو حلقهٔ مستقل را باید آزمود. آیا هر دو بسته می‌شوند؟')
+	});
 
 	let pid = $state('staircase');
 	const P = $derived(puzzles.find((p) => p.id === pid)!);
@@ -93,7 +110,7 @@
 		}
 	}
 
-	const current = $derived(run ? run.I.order[run.k - 1] : null);
+	const current = $derived(run?.phase === 'tree' ? run.I.order[run.k - 1] : null);
 	const treeShown = $derived.by(() => {
 		const s = new Set<number>();
 		if (!run) return s;
@@ -115,7 +132,9 @@
 		}
 		return s;
 	});
-	const loopSumOf = (d: { value: number }) => d.value;
+	// what the heights we built say about a tested leftover edge
+	const tested = (e: number) => checkedDefects.find((d) => d.e === e);
+	const byHeights = (e: number) => (run ? run.I.f[P.edges[e][1]] - run.I.f[P.edges[e][0]] : 0);
 
 	function edgeColor(e: number) {
 		if (loopEdges.has(e)) return 'var(--rose)';
@@ -130,23 +149,37 @@
 	}
 	const message = $derived.by(() => {
 		if (run) {
-			if (run.phase === 'tree') return 'Walking a spanning tree from the root: each new height = old height + the number on the edge.';
+			if (run.phase === 'tree') return say(
+					'Walking a spanning tree from the root: each new height is the old one plus the number on the edge (minus it, against the arrow).',
+					'از ریشه روی یک درخت فراگیر راه می‌رویم: هر ارتفاعِ تازه همان ارتفاع قبلی به‌اضافهٔ عددِ یال است (و اگر خلاف پیکان برویم، منهای آن).'
+				);
 			if (badDefect)
-				return `The leftover edge disagrees. Its loop sums to ${signed(loopSumOf(badDefect))}, not 0 — so no heights can ever work.`;
-			if (run.phase === 'done') return run.I.defects.length ? 'Every leftover edge agrees: every loop sums to 0, so these numbers are a gradient.' : 'A tree: every edge was used to integrate, so nothing could go wrong.';
-			return 'Now test each leftover edge against the heights we built…';
+				return say(
+					`The leftover edge says ${signed(P.psi[badDefect.e])}, but across it our heights change by ${signed(byHeights(badDefect.e))}. Its loop sums to ${signed(badDefect.value)}, not 0, so no heights can ever work.`,
+					`یالِ باقی‌مانده می‌گوید ${isolated(P.psi[badDefect.e])}، ولی ارتفاع‌های ما روی آن ${isolated(byHeights(badDefect.e))} تغییر می‌کنند. مجموع دورِ حلقه‌اش ${isolated(badDefect.value)} است، نه 0؛ پس هیچ ارتفاعی جور درنمی‌آید.`
+				);
+			if (run.phase === 'done') return run.I.defects.length
+					? say(
+							'Every leftover edge agrees: every loop sums to 0, so these numbers are a gradient.',
+							'همهٔ یال‌های باقی‌مانده جور درمی‌آیند: مجموع دورِ هر حلقه صفر است، پس این عددها گرادیان‌اند.'
+						)
+					: say(
+							'A tree: every edge was used to build the heights, so nothing could go wrong.',
+							'درخت است: همهٔ یال‌ها صرفِ ساختن ارتفاع‌ها شدند، پس چیزی نمی‌توانست خراب شود.'
+						);
+			return say('Now test each leftover edge against the heights we built…', 'حالا هر یالِ باقی‌مانده را با ارتفاع‌هایی که ساخته‌ایم می‌آزماییم…');
 		}
-		if (allAssigned && nOk === P.edges.length) return 'Solved! Every edge is the difference of its endpoints’ heights.';
-		return P.note;
+		if (allAssigned && nOk === P.edges.length) return say('Solved! Every edge is the difference of the heights at its ends.', 'حل شد! عددِ هر یال اختلاف ارتفاعِ دو سرِ آن است.');
+		return notes[P.id];
 	});
 	const tone = $derived(badDefect ? 'bad' : run?.phase === 'done' || (allAssigned && nOk === P.edges.length) ? 'ok' : 'neutral');
 </script>
 
 <Controls>
-	<Segmented bind:value={pid} options={puzzles.map((p) => ({ value: p.id, label: p.label }))} label="Choose a puzzle" />
+	<Segmented bind:value={pid} options={puzzles.map((p) => ({ value: p.id, label: labels[p.id] }))} label={say('Choose a puzzle', 'انتخاب معما')} />
 </Controls>
 <div class="board">
-	<Svg viewBox="30 30 440 300" maxHeight={400} label="A graph with numbers on its edges; find heights on the vertices that produce them">
+	<Svg viewBox="30 30 440 300" maxHeight={400} label={say('A graph with numbers on its edges; find heights on the vertices that produce them', 'گرافی با عددهایی روی یال‌ها؛ ارتفاع‌هایی روی رأس‌ها پیدا کنید که این عددها را بسازند')}>
 		<OGraphView
 			pos={P.pos}
 			edges={P.edges}
@@ -155,6 +188,8 @@
 			edgeWidth={(e) => (loopEdges.has(e) || treeShown.has(e) ? 3.6 : 2.6)}
 			edgeLabel={(e) => signed(P.psi[e])}
 			edgeLabelColor={(e) => (loopEdges.has(e) ? 'var(--rose)' : 'var(--gold-bright)')}
+			edgeLabel2={(e) => (tested(e) ? `f: ${signed(byHeights(e))}` : null)}
+			edgeLabel2Color={(e) => (tested(e)?.value === 0 ? 'var(--green)' : 'var(--teal)')}
 			edgeClass={(e) => (loopEdges.has(e) ? 'flash' : treeShown.has(e) ? 'glow' : '')}
 			vertexFill={(v) => (f[v] === null ? 'rgba(40,50,80,0.95)' : current?.v === v ? 'var(--teal)' : undefined)}
 			vertexStroke={(v) => (f[v] === null ? 'rgba(206,198,176,0.6)' : undefined)}
@@ -176,7 +211,7 @@
 		{#if selected !== null}
 			{@const h = f[selected]}
 			<Stepper
-				label="Height of the selected vertex"
+				label={say('Height of the selected vertex', 'ارتفاع رأسِ انتخاب‌شده')}
 				value={h ?? 0}
 				min={-20}
 				max={20}
@@ -185,13 +220,20 @@
 			/>
 		{/if}
 		<span class="sp"></span>
-		<Button variant="gold" onclick={integrateNow}>Integrate from the selected vertex</Button>
-		<Button variant="subtle" onclick={clearAll}>Clear</Button>
+		<Button variant="gold" onclick={integrateNow}>{say('Integrate from the selected vertex', 'انتگرال‌گیری از رأسِ انتخاب‌شده')}</Button>
+		<Button variant="subtle" onclick={clearAll}>{say('Clear', 'پاک کردن')}</Button>
 	</div>
 	<div class="row stats ui">
-		<span><b class="nums">{nOk}</b> of {P.edges.length} edges satisfied</span>
+		{#if isFa()}
+			<span><b>{num(nOk)}</b> یال از {num(P.edges.length)} یال جور است</span>
+		{:else}
+			<span><b class="nums">{nOk}</b> of {P.edges.length} edges satisfied</span>
+		{/if}
 		<span class="dot">·</span>
-		<span>loops to check: E − V + c = {P.edges.length} − {P.n} + 1 = <b class="nums">{cycleRank(P)}</b></span>
+		<span>
+			{say('loops to check:', 'تعداد حلقه‌هایی که باید آزمود:')}
+			<span dir="ltr">E − V + c = {P.edges.length} − {P.n} + 1 = <b class="nums">{cycleRank(P)}</b></span>
+		</span>
 	</div>
 </Controls>
 
@@ -205,7 +247,7 @@
 		text-align: center;
 		font-size: 0.86rem;
 		line-height: 1.5;
-		min-height: 2.6em;
+		min-height: 3em;
 		color: var(--ink-dim);
 		transition: color 0.3s var(--ease);
 	}

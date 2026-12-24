@@ -3,6 +3,7 @@
 	// numbers are differences of vertex heights, and the circulation around the
 	// triangle is always 0 (curl of a gradient = 0, i.e. δδ = 0). In "free" mode
 	// you set the edge numbers yourself and the circulation can be anything.
+	import { t as say } from '$lib/i18n';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Stepper from '$lib/components/ui/Stepper.svelte';
@@ -36,7 +37,7 @@
 		`\\psi(AB) + \\psi(BC) - \\psi(AC) = ${values[0]} ${values[1] < 0 ? '-' : '+'} ${Math.abs(values[1])} ${values[2] < 0 ? '+' : '-'} ${Math.abs(values[2])} = ${circ}`
 	);
 	const edgeName = (e: number) => names[edges[e][0]] + names[edges[e][1]];
-	const stepLabel = $derived(mode === 'heights' ? (selV === null ? '' : `Height of ${names[selV]}`) : selE === null ? '' : `Number on ${edgeName(selE)}`);
+	const stepLabel = $derived(mode === 'heights' ? (selV === null ? '' : say(`Height of ${names[selV]}`, `ارتفاعِ ${names[selV]}`)) : selE === null ? '' : say(`Number on ${edgeName(selE)}`, `عددِ یالِ ${edgeName(selE)}`));
 	const stepValue = $derived(mode === 'heights' ? (selV === null ? 0 : f[selV]) : selE === null ? 0 : psi[selE]);
 	function setValue(v: number) {
 		if (mode === 'heights' && selV !== null) f[selV] = v;
@@ -48,14 +49,14 @@
 	<Segmented
 		bind:value={mode}
 		options={[
-			{ value: 'heights', label: 'Numbers from heights' },
-			{ value: 'free', label: 'Numbers of your choice' }
+			{ value: 'heights', label: say('Numbers from heights', 'عددها از ارتفاع‌ها') },
+			{ value: 'free', label: say('Numbers of your choice', 'عددهای دلخواه') }
 		]}
-		label="Where the edge numbers come from"
+		label={say('Where the edge numbers come from', 'عددهای یال‌ها از کجا می‌آیند')}
 	/>
 </Controls>
 <div class="tri-fig">
-	<Svg viewBox="20 10 320 270" maxHeight={330} label="One filled triangle with numbers on its edges and their circulation">
+	<Svg viewBox="20 10 320 270" maxHeight={330} label={say('One filled triangle with numbers on its edges and the sum around it', 'یک مثلثِ پُر با عددهایی روی یال‌ها و مجموعِ دور آن')}>
 		<OGraphView
 			{pos}
 			{edges}

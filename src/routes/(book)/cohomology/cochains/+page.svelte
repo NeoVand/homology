@@ -19,9 +19,11 @@
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
 	import Cite from '$lib/components/prose/Cite.svelte';
-	import PotentialPainter from '$lib/figures/cohomology/cochains/PotentialPainter.svelte';
+	import TrailMap from '$lib/figures/cohomology/cochains/TrailMap.svelte';
+	import Islands from '$lib/figures/cohomology/cochains/Islands.svelte';
 	import FindPotential from '$lib/figures/cohomology/cochains/FindPotential.svelte';
 	import CurlTriangle from '$lib/figures/cohomology/cochains/CurlTriangle.svelte';
+	import StokesPatch from '$lib/figures/cohomology/cochains/StokesPatch.svelte';
 	import AnnulusCochain from '$lib/figures/cohomology/cochains/AnnulusCochain.svelte';
 	import ImpossibleObjects from '$lib/figures/cohomology/cochains/ImpossibleObjects.svelte';
 	import GearRing from '$lib/figures/cohomology/cochains/GearRing.svelte';
@@ -152,11 +154,12 @@
 </p>
 
 <Figure num="4.1.1" title="Heights make climbs" hint="Drag a junction up or down · tap a trail to flip its arrow">
-	<PotentialPainter />
+	<TrailMap />
 	{#snippet caption()}
 		Heights on the junctions (gold) produce climbs on the trails (teal): each trail carries the height at its arrow’s head minus the
-		height at its tail. Raising one junction changes only the trails that touch it. However you set the heights, the climbs around
-		every closed loop add up to \(0\) — try the three loops with “Next loop”, and try the tilted terrain view.
+		height at its tail. The faint curves are contour lines, one for every \(50\) metres of height: the more
+		a trail climbs, the more of them it crosses. Raising one junction changes only the trails that touch it. However you set the heights, the climbs around
+		every closed loop add up to \(0\) — try the three loops with “Next loop”, and look at the same mountain in the terrain view.
 	{/snippet}
 </Figure>
 
@@ -179,8 +182,9 @@
 <p>
 	The arrow on each edge matters. Walk the trail from the Spring to the Ridge and you climb \(320\) metres; walk it the other way and you
 	“climb” \(-320\) metres. A number on an edge only makes sense once we have agreed which way the edge points. In this book every edge of
-	a simplicial complex points from its lower-numbered vertex to its higher-numbered one (the convention of <Ref to="homology/chains" />),
-	and in the figures the arrows are drawn. Tap a trail in Figure 4.1.1 to flip its arrow: the number on it changes sign, and nothing else
+	a simplicial complex points from its lower-numbered vertex to its higher-numbered one (the convention of <Ref to="homology/chains" />).
+	In the figures the arrows are drawn, and now and then one is turned round so that a loop is easier to follow; that only changes the
+	sign of its number. Tap a trail in Figure 4.1.1 to flip its arrow: the number on it changes sign, and nothing else
 	changes. This is the same <Term t="orientation">orientation</Term> bookkeeping that gave chains their signs.
 </p>
 
@@ -266,8 +270,10 @@
 	If the graph is a tree — connected, with no loops at all — the puzzle always has a solution, and here is a recipe. Pick any vertex
 	\(r\) (the <em>root</em>) and give it height \(0\). Every other vertex \(v\) is joined to \(r\) by exactly one path, because a tree has
 	no loops to provide a second route. Walk that path and add up the numbers on its edges (with a minus sign for edges walked against
-	their arrows); call the result \(f(v)\). Then every edge is satisfied: if an edge goes from \(u\) to \(v\), the path to \(v\) is the
-	path to \(u\) followed by that edge, so \(f(v) = f(u) + \psi(e)\). This recipe, like much of this chapter, comes from the four pages
+	their arrows); call the result \(f(v)\). Then every edge is satisfied. Take an edge \(e\) from \(u\) to \(v\), and say \(u\) is the end
+	nearer the root. Then the path to \(v\) is the path to \(u\) followed by \(e\), so \(f(v) = f(u) + \psi(e)\). If instead \(v\) is
+	nearer, the path to \(u\) is the path to \(v\) followed by \(e\) backwards, so \(f(u) = f(v) - \psi(e)\), which is the same
+	equation. This recipe, like much of this chapter, comes from the four pages
 	Allen Hatcher calls “The Idea of Cohomology” <Cite k="hatcher2002" loc="pp. 186–189" />. There the root is a base vertex \(v_0\), and
 	each value is fixed “by induction along the unique path from \(v_0\) to \(v\) in the tree.” (Hatcher writes \(\varphi\) for the
 	potential where we write \(f\).)
@@ -300,8 +306,8 @@
 		<em>If.</em> Suppose every loop sum is \(0\). In each connected piece of the graph choose a root \(r\) and set
 		\(f(v)\) = the sum of \(\psi\) along some path from \(r\) to \(v\). The answer does not depend on the path: if \(P\) and \(Q\) are
 		two paths from \(r\) to \(v\), then “go along \(P\), come back along \(Q\) reversed” is a closed loop, its sum is
-		\(\text{sum}(P) - \text{sum}(Q)\), and that is \(0\) by assumption. Now take an edge \(e\) from \(u\) to \(v\). A path to \(u\)
-		followed by \(e\) is a path to \(v\), so \(f(v) = f(u) + \psi(e)\), which says precisely \((\delta f)(e) = \psi(e)\).
+		\(\text{sum}(P) - \text{sum}(Q)\), and that is \(0\) by assumption. (A path here may visit a vertex twice.) Now take an edge \(e\)
+		from \(u\) to \(v\). A path to \(u\) followed by \(e\) is a path to \(v\), so \(f(v) = f(u) + \psi(e)\), which says precisely \((\delta f)(e) = \psi(e)\).
 	</p>
 </Proof>
 
@@ -356,12 +362,12 @@
 	connects them, so nothing forces them to agree. Such a function is called <dfn>locally constant</dfn>.
 </p>
 
-<Figure num="4.1.3" title="Islands" hint="Drag the vertices · flatten each island">
-	<PotentialPainter mode="islands" />
+<Figure num="4.1.3" title="Islands" hint="Drag a post, or the land itself · level each island">
+	<Islands />
 	{#snippet caption()}
-		A graph in three pieces. An edge glows rose whenever its two ends have different heights. \(\delta f = 0\) everywhere exactly when
-		each island is flat — but the three islands can sit at three independent heights. The functions with \(\delta f = 0\) form a space of
-		dimension \(3\), the number of islands.
+		A graph in three pieces. An edge glows rose whenever its two ends have different heights, and then the land tilts. \(\delta f = 0\)
+		everywhere exactly when each island is level — but the three islands can sit at three independent heights. The functions with
+		\(\delta f = 0\) form a space of dimension \(3\), the number of islands.
 	{/snippet}
 </Figure>
 
@@ -425,28 +431,52 @@
 
 <h3>When there are no holes, local is enough</h3>
 <p>
-	Suppose the complex is a filled-in disk, triangulated. Take any loop in it. As we saw in <Ref to="homology/cycles-and-boundaries" />, a
-	loop in a disk is a <Term t="boundary">boundary</Term>: it is the boundary of the union of the triangles it encloses. Add up the curls of
-	all those triangles. Every edge inside the region is shared by two of them and is walked once in each direction, so it cancels; only the
-	edges on the loop survive. So the loop sum equals the sum of the curls inside it. If every curl is \(0\), every loop sum is \(0\), and
-	by the gradient test \(\psi\) is a gradient. In a region without holes, passing every local test is the same as being a gradient.
+	Suppose the complex is a filled-in disk, triangulated. Take a loop in it that does not cross itself. (That is enough: a loop that comes
+	back to a vertex can be cut there into shorter loops, and their sums add up to its sum.) As we saw in
+	<Ref to="homology/cycles-and-boundaries" />, a loop in a disk is a <Term t="boundary">boundary</Term>: it is the boundary of the union of
+	the triangles it encloses. Add up the curls of all those triangles, each walked round the same way, say anticlockwise. Every edge inside
+	the region is shared by two of them and is walked once in each direction, so it cancels; only the edges on the loop survive.
+	So the loop sum equals the sum of the curls inside it.
+</p>
+
+<Figure num="4.1.5" title="Neighbours cancel" hint="Tap triangles to add them to the region or take them out">
+	<StokesPatch />
+	{#snippet caption()}
+		Ten triangles with a number on every edge. Each triangle shows its own circulation, walked anticlockwise. Put some of them together
+		and an edge between two of them is walked once each way: it cancels and fades. What is left is one walk around the rim of the region
+		(teal), so the sum around the rim is the sum of the circulations inside. In “All local tests pass” every circulation is \(0\), and
+		then so is the sum around every region you can make.
+	{/snippet}
+</Figure>
+
+<p>
+	In Figure 4.1.5 you can build a region triangle by triangle and compare the two sums. So if every curl is \(0\), every loop sum is
+	\(0\), and by the gradient test \(\psi\) is a gradient. In a region without holes, passing every local test is the same as being a
+	gradient.
 </p>
 
 <h3>When there is a hole, it is not</h3>
 <p>
 	Now make a hole. The complex in the next figure is a triangulated <em>annulus</em> — a ring — with an inner triangle
 	\(a_0 a_1 a_2\), an outer triangle \(b_0 b_1 b_2\), and six filled triangles between them. The labelling \(\psi\) has a \(1\) on the
-	three edges \(a_0 \to a_1\), \(a_0 \to b_1\) and \(b_0 \to b_1\), and \(0\) everywhere else: a little “fence” of ones running from the
-	hole out to the edge.
+	three edges \(a_0 \to a_1\), \(a_0 \to b_1\) and \(b_0 \to b_1\), and \(0\) everywhere else.
+</p>
+<p>
+	There is a good way to draw such a labelling, which Hatcher uses too: like the contour lines of a map. Put one mark on an edge for every
+	unit of its number, and join up the marks through the triangles. The result is a set of <em>fences</em>. Whoever crosses a fence towards
+	the side of its little ticks goes one step up; whoever crosses it the other way goes one step down. A triangle passes its test exactly
+	when every mark on its rim can be joined to another; when it fails, some fence stops in mid-air. For our \(\psi\) there is a single
+	fence, and it runs from the hole out to the rim.
 </p>
 
-<Figure num="4.1.5" title="Closed but not exact" hint="Tap an edge (±1) or switch to bumps · try “Smooth it out”">
+<Figure num="4.1.6" title="Closed but not exact" hint="Tap an edge, then −1 or +1 · or raise a vertex · try “Smooth it out”">
 	<AnnulusCochain />
 	{#snippet caption()}
-		Every one of the six triangle tests passes (the green ticks), yet the loop around the hole sums to \(1\), so these numbers are not
-		differences of heights. Add a bump at any vertex — that is, add a gradient — and the edge numbers change, but no triangle test and no
-		loop sum changes. “Smooth it out” spreads the obstruction as evenly as possible: \(\tfrac13\) on every edge around the hole,
-		\(\pm\tfrac16\) on the spokes, and still exactly \(1\) once around.
+		Every one of the six triangle tests passes (the green ticks), yet the loop around the hole sums to \(1\): one lap crosses the fence
+		once, always uphill. So these numbers are not differences of heights. Raise or lower any vertex — that is, add a gradient — and the
+		edge numbers change and the fence moves, but no triangle test and no loop sum changes. “Smooth it out” spreads the obstruction as
+		evenly as possible: \(\tfrac13\) on every edge of the two triangles, \(\pm\tfrac16\) on the edges between them, and still exactly
+		\(1\) once around.
 	{/snippet}
 </Figure>
 
@@ -467,7 +497,7 @@
 	within individual 2 simplices of \(X\). … This class in \(H^1(X; G)\) is thus the global obstruction to solving \(\psi = \delta\varphi\).
 </blockquote>
 <p>
-	The “class in \(H^1\)” is what is left of \(\psi\) once we stop caring about bumps. Adding a bump at a vertex — that is, adding the
+	The “class in \(H^1\)” is what is left of \(\psi\) once we stop caring about <em>bumps</em>. Adding a bump at a vertex — that is, adding the
 	gradient \(\delta g\) of a function \(g\) that is \(1\) at that vertex and \(0\) elsewhere — changes the edge numbers but cannot change any
 	loop sum, because the loop sum of a gradient is \(0\). For the annulus, the only thing that survives is a single number, the loop sum
 	around the hole.
@@ -503,8 +533,8 @@
 
 <Question>
 	<p>
-		In Figure 4.1.5, switch to “Add a bump at a vertex” and tap \(a_1\) a few times. The fence of ones moves and bends — can you make it run
-		from the hole to the outside along a different route? Can you make it disappear altogether?
+		In Figure 4.1.6, switch to “Raise a vertex”, choose \(a_1\) and press −1 once: the fence jumps over \(a_1\) to its other side. Can you
+		bring it all the way round the hole, back to where it started? Can you make it disappear altogether?
 	</p>
 </Question>
 
@@ -529,24 +559,25 @@
 	In our language the staircase is an edge labelling. Make a graph with one vertex per step and one edge from each step to the next; the
 	edges form a single loop. “Each step goes up by one” labels every edge \(+1\). If the staircase could exist, there would be a height
 	function on the steps with these differences — but the loop sum is the number of steps, not \(0\), so by the gradient test no height
-	function exists. The staircase is the “loop that does not close” from Figure 4.1.2, drawn by an artist.
+	function exists. The staircase is the puzzle “A loop that does not” from Figure 4.1.2, drawn by an artist.
 </p>
 
-<Figure num="4.1.6" title="Possible after all — from one direction" hint="Drag to turn · use the button to find the trick">
+<Figure num="4.1.7" title="Possible after all — from one direction" hint="Drag to turn · use the button to find the trick">
 	<ImpossibleObjects />
 	{#snippet caption()}
 		These are real three-dimensional objects, seen through a camera without perspective. From one special direction the top of the
 		staircase hides exactly in front of its bottom, so the walker seems to climb for ever; turn the object and the trick is revealed — the
-		real staircase is a spiral with a cliff. The colours, which follow the true heights, must jump somewhere: that is where the cliff is.
-		The tribar is built the same way.
+		real staircase is a spiral with a cliff. The colours, which follow the true heights, must jump somewhere: that is where the cliff is,
+		and the closing step carries \(-19\), not \(+1\). The tribar is built the same way: one of its beams is cut, and the two cut ends lie
+		on one line of sight.
 	{/snippet}
 </Figure>
 
 <p>
-	The real object in Figure 4.1.6 does have a height function: step \(i\) sits at height \(i\). Its differences are \(+1\) on every edge
+	The real object in Figure 4.1.7 does have a height function: step \(i\) sits at height \(i\). Its differences are \(+1\) on every edge
 	except the one that closes the loop, where it drops by \(N - 1\) — the cliff, hidden behind the camera angle. Compare that with the
 	impossible labelling \(\psi\) that is \(+1\) everywhere: the two differ only on the cliff edge, by exactly \(N\), the loop sum. You may
-	put the cliff wherever you like (that is adding a bump, changing \(f\)), but you cannot get rid of it, because the loop sum \(N\) does not
+	put the cliff wherever you like (raise a few steps by \(N\), changing \(f\)), but you cannot get rid of it, because the loop sum \(N\) does not
 	change. The cliff is the obstruction, made of stone — or of plywood: between 1955 and 1959 the Penroses built small models of exactly
 	this kind, meant to be photographed from the one angle at which they look impossible, and London’s Science Museum keeps them
 	<Cite k="penrose-models" />.
@@ -567,8 +598,9 @@
 
 <History title="The paradox and the theory" people="escher,lionel-penrose">
 	<p>
-		One was a Dutch printmaker who had failed mathematics at school; the other an English geneticist, a Quaker who had served with the
-		Friends’ Ambulance Unit in France in the First World War. Escher and Lionel Penrose were born six days apart, in June 1898. The influence ran both ways. Roger Penrose drew his triangle in 1954,
+		One was a Dutch printmaker who had been a poor pupil and had failed his final school examinations; the other an English geneticist, a
+		Quaker who had served with the Friends’ Ambulance Unit in France in the First World War. Escher and Lionel Penrose were born six days
+		apart, in June 1898. The influence ran both ways. Roger Penrose drew his triangle in 1954,
 		after seeing Escher’s work; father and son sent Escher a copy of their 1958 paper, and he turned the staircase into <em>Ascending and Descending</em> (1960) and the tribar into the endless aqueduct
 		of <em>Waterfall</em> (1961) <Cite k="penrose-models" />. It took more than thirty years for Roger Penrose to say in print that the
 		impossibility was a cohomology class. Today applied topologists build whole galleries of such figures, on cylinders, Möbius bands
@@ -593,12 +625,13 @@
 	\(n\) is even.
 </p>
 
-<Figure num="4.1.7" title="A ring of gears" hint="Change the number of gears · follow the spins">
+<Figure num="4.1.8" title="A ring of gears" hint="Change the number of gears · follow the spins">
 	<GearRing />
 	{#snippet caption()}
-		Every mesh carries the label \(1\) in \(\Z/2\): “turn the other way”. With an even number of gears the labels add up to \(0\) around
-		the ring and the spins alternate consistently; with an odd number they add up to \(1\), the last mesh contradicts the first gear, and
-		the ring locks. Locally every pair of gears is fine.
+		Gold gears turn clockwise (\(0\)), teal ones anticlockwise (\(1\)). Every mesh carries the label \(1\) in \(\Z/2\): “turn the other
+		way”. With an even number of gears the labels add up to \(0\) around the ring and the spins alternate consistently; with an odd number
+		they add up to \(1\), the last gear has to turn the same way as the first, which it meshes with, and the ring locks. Any two
+		neighbours on their own would turn happily.
 	{/snippet}
 </Figure>
 
@@ -613,15 +646,16 @@
 <p>
 	Our last example is about currencies. Suppose dollars, euros, pounds and yen trade only around a square: dollars for euros, euros for
 	pounds, pounds for yen, yen for dollars. Each edge carries an exchange rate \(r\), meaning one unit of the first currency buys \(r\) units
-	of the second. Start with \$1000 and go once around. If you come back with more than \$1000, you have found an <dfn>arbitrage</dfn>: free
+	of the second. Start with $1,000 and go once around. If you come back with more than $1,000, you have found an <dfn>arbitrage</dfn>: free
 	money, from nothing but the rates.
 </p>
 
-<Figure num="4.1.8" title="An arbitrage loop" hint="Slide the pound–yen rate · open a euro–yen market">
+<Figure num="4.1.9" title="An arbitrage loop" hint="Slide the pound–yen rate · send the money round · open a euro–yen market">
 	<Arbitrage />
 	{#snippet caption()}
-		Exchange rates multiply around a loop; their logarithms add. At £1 = ¥200 the loop is fair and the log loop sum is \(0\); at any other
-		rate you can make money by going around. Open a direct euro–yen market and the square gets two filled triangles: now the arbitrage
+		Each corner shows what the $1,000 has become on its way round. Exchange rates multiply around a loop; their logarithms add. At
+		£1 = ¥200 the loop is fair and the log loop sum is \(0\); at any higher rate you gain by going around this way, at any lower one by
+		going around the other way. Open a direct euro–yen market and the square gets two filled triangles: now the arbitrage
 		shows up inside a single triangle, where any trader checking three currencies at a time would spot it.
 	{/snippet}
 </Figure>
@@ -631,7 +665,8 @@
 	\(\psi(e) = \ln r(e)\) instead. A market is <em>fair</em> if every currency has a “value” \(V\) (in some common unit) and every rate is the
 	ratio of values, \(r(u \to v) = V(u)/V(v)\). Taking logarithms, \(\psi(u \to v) = \ln V(u) - \ln V(v)\): the log-rates are exactly the
 	differences of the potential \(-\ln V\). So <em>fair market = gradient</em>, and the gradient test says: a market is fair if and only if
-	no loop of trades makes money. In Figure 4.1.8 the log loop sum is \(\ln(r/200)\), zero only at the fair rate \(r = 200\).
+	no loop of trades makes money. (A loop that loses money makes money when you go round it backwards, because every rate is then replaced
+	by its reciprocal.) In Figure 4.1.9 the log loop sum is \(\ln(r/200)\), zero only at the fair rate \(r = 200\).
 </p>
 <p>
 	A trader who checks every three-currency triangle is running the local curl test. If all six pairs of currencies trade, every triangle is
@@ -709,7 +744,7 @@
 <p>
 	In words: <em>measuring the change of \(\varphi\) over a region is the same as measuring \(\varphi\) on the region’s edge.</em> In degree
 	\(0\) this is telescoping: \(\ip{\delta f}{\text{path}} = f(\text{end}) - f(\text{start})\), because the boundary of a path is its end
-	minus its start. In degree \(1\) it is the argument we used for the disk: the sum of the curls over a region equals the loop sum around
+	minus its start. In degree \(1\) it is what Figure 4.1.5 showed: the sum of the curls over a region equals the loop sum around
 	its boundary. In calculus the same statement is Stokes’ theorem, and there it takes real work. Here it costs nothing, because we
 	<em>defined</em> the coboundary to make it true.
 </p>
@@ -744,12 +779,14 @@
 	We will make full use of this in <Ref to="cohomology/cohomology-groups" />.
 </p>
 
-<Figure num="4.1.9" title="The mirror">
+<Figure num="4.1.10" title="The mirror">
 	<MirrorDiagram />
 	{#snippet caption()}
-		Chains (places) and cochains (measurements) sit in the same three columns. The boundary maps \(\partial\) lower the dimension; the
-		coboundary maps \(\delta\) raise it, and each \(\delta\) is the transpose of the \(\partial\) next to it. The pairing joins each column,
-		and Stokes’ formula \(\ip{\delta\varphi}{c} = \ip{\varphi}{\partial c}\) ties the two rows together.
+		One triangle, seen six times. Above are chains (places, violet): two points, a path, the triangle. Below are cochains (measurements,
+		gold): heights on the corners, climbs on the edges, a circulation on the triangle. The boundary maps \(\partial\) lower the dimension;
+		the coboundary maps \(\delta\) raise it, and each \(\delta\) is the transpose of the \(\partial\) across from it. The path \(c\) climbs
+		\(2 + 3\); its boundary, end minus start, gives \(6 - 1\). That is the formula
+		\(\ip{\delta\varphi}{c} = \ip{\varphi}{\partial c}\).
 	{/snippet}
 </Figure>
 
@@ -812,16 +849,17 @@
 	1930s.
 </p>
 
-<Figure num="4.1.10" title="Taking a flow apart" hint="Choose a flow · tap an edge in the first panel and use ±1">
+<Figure num="4.1.11" title="Taking a flow apart" hint="Choose a flow · tap an edge in the first panel and use ±1">
 	<HodgeDecomposer />
 	{#snippet caption()}
 		The upper triangle \(1, 2, 3\) is filled; the lower triangle \(1, 3, 4\) is a hole. Any flow (gold) is the sum of a gradient (teal:
 		differences of the heights on the vertices), a curl part (violet: a pure swirl around the filled triangle) and a harmonic part (rose:
-		a balanced circulation around the hole). The energies add like Pythagoras: for the example, \(35 = 8 + 3 + 24\).
+		a balanced circulation around the hole). The beads run with the arrow where the number is positive and against it where it is
+		negative, faster for larger numbers. The energies add like Pythagoras: for the example, \(35 = 8 + 3 + 24\).
 	{/snippet}
 </Figure>
 
-<p>Look at the example in Figure 4.1.10, the flow \(X = (3, 3, 3, 2, -2)\) on the edges \(1\to2,\ 2\to3,\ 1\to3,\ 3\to4,\ 1\to4\).</p>
+<p>Look at the example in Figure 4.1.11, the flow \(X = (3, 3, 3, 2, -2)\) on the edges \(1\to2,\ 2\to3,\ 1\to3,\ 3\to4,\ 1\to4\).</p>
 <ul>
 	<li>
 		The <strong>gradient part</strong> \(\delta f = (1, 1, 2, -1, 1)\) comes from the heights \(f = (0, 1, 2, 1)\) on vertices \(1, 2, 3, 4\).
@@ -857,7 +895,7 @@
 	<p>
 		If \(X\) is closed (it passes every local test), its curl part is zero, and \(X = \delta f + X_{\text{harm}}\). The harmonic part is then
 		a canonical representative of the obstruction: the unique labelling, among all \(X + \delta g\), that is spread out as evenly as
-		possible. In the annulus of Figure 4.1.5 it is \(\tfrac13\) on every edge around the hole and \(\pm\tfrac16\) on the spokes — the jump of
+		possible. In the annulus of Figure 4.1.6 it is \(\tfrac13\) on every edge of the two triangles and \(\pm\tfrac16\) on the edges between them — the jump of
 		\(1\) shared out evenly around the ring. The harmonic labellings form a space whose dimension is the number of independent holes.
 	</p>
 </KeyIdea>
@@ -925,7 +963,7 @@
 
 <Exercise level={2} title="Bumps never change loop sums">
 	<p>
-		On the annulus of Figure 4.1.5, let \(g\) be the potential that is \(1\) at \(a_1\) and \(0\) at the other five vertices. The vertex
+		On the annulus of Figure 4.1.6, let \(g\) be the potential that is \(1\) at \(a_1\) and \(0\) at the other five vertices. The vertex
 		\(a_1\) lies on four edges. Write down \(\delta g\) on each of them. Add \(\delta g\) to \(\psi\) and recompute the sum around the inner
 		loop \(a_0 \to a_1 \to a_2 \to a_0\). Then explain, without computing, why adding \(\delta g\) can never change the sum of a labelling
 		around any loop, on any complex.
@@ -980,7 +1018,7 @@
 	<p>
 		Four currencies, and every one of the six pairs trades, so every three-currency triangle is filled. Suppose no triangle offers an
 		arbitrage (each triangle’s rates multiply to \(1\)). Prove that no loop of trades at all offers an arbitrage. Then explain why the
-		square market of Figure 4.1.8, with only four trading pairs, does not have this property.
+		square market of Figure 4.1.9, with only four trading pairs, does not have this property.
 	</p>
 	{#snippet hint()}
 		<p>
