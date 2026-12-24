@@ -40,7 +40,8 @@ clear, warm, exact.
   گردنبند، گمشده، یکپارچه، دوعضوی. And ویدئو, not ویدیو. But «به جای اول برگشت»
   (back to the first *place*) keeps its space.
 - Ezafe after silent ه is «هٔ» (ه + U+0654): «نظریهٔ گره», «ردهٔ همولوژی». Not
-  «ه‌ی» and not «ۀ».
+  «ه‌ی» and not «ۀ». In گره، وجه، گروه، راه، شبیه the ه is sounded: «گرهِ سه‌پَر»,
+  «گرهی», «وجهِ مشترک», never «گرهٔ».
 - Persian letters only: ی and ک (never ي or ك). Persian digits in prose, as
   typed characters: ۱۲۳. Decimal mark «٫» (۲٫۵), thousands «٬».
 - Punctuation: «،» «؛» «؟» «…» and quotation marks «». No space before a mark,
@@ -346,11 +347,11 @@ Use exactly these words, in chapters, figures and glossary alike:
 | **Knots** | |
 | knot, link, braid, strand, crossing | گره، پیوند، گیس، رشته، تقاطع |
 | linking number; knot complement | عدد پیوندی؛ متمم گره |
-| unknot, trefoil, figure-eight knot | گرهٔ بدیهی، گرهٔ سه‌پَر، گرهٔ هشت |
+| unknot, trefoil, figure-eight knot | گرهِ بدیهی، گرهِ سه‌پَر، گرهِ هشت |
 | knot diagram; arc; undercrossing, over-strand | نمودار گره؛ کمان؛ زیرگذر، رشتهٔ رویی |
 | crossing number; crossing change; unknotting number | عدد تقاطع؛ تغییرِ تقاطع؛ عدد گره‌گشایی |
 | writhe; kink; alternating; chiral / amphichiral | پیچ‌وتاب؛ پیچ؛ متناوب؛ دست‌سان / نادست‌سان |
-| prime, torus, wild knot; split link; tangle | گرهٔ اول، چنبره‌ای، وحشی؛ پیوند گسسته؛ تنیده |
+| prime, torus, wild knot; split link; tangle | گرهِ اول، چنبره‌ای، وحشی؛ پیوند گسسته؛ تنیده |
 | Kauffman bracket; state; smoothing; cube of resolutions | کروشهٔ کافمن؛ حالت؛ هموارسازی؛ مکعبِ هموارسازی‌ها |
 | skein relation; Seifert surface, matrix, circles | رابطهٔ اسکین (کلاف is a bundle)؛ رویه، ماتریس، دایره‌های زایفرت |
 | closure (of a braid); pure braid; Markov moves | بستار؛ گیس محض؛ حرکت‌های مارکوف |
