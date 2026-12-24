@@ -341,7 +341,7 @@
 	How fast can the linear algebra itself be? Row reduction, like the school method of multiplying matrices, takes about \(n^3\) steps
 	for an \(n\times n\) matrix. Both can be done faster: the rank of a matrix, and with it every Betti number, can be computed in about
 	\(n^\omega\) steps, where \(\omega\) is the exponent of matrix multiplication. In October 2026 it was proved that \(\omega \le 9/4\). In November came the claim that
-	\(\omega\) is exactly \(9/4\), but nobody outside the team that announced it has confirmed this yet.
+	\(\omega\) is exactly \(9/4\), but as of December 2026 we know of no expert outside the team that announced it who has confirmed this.
 </p>
 
 <Conjecture k="matrix-multiplication">
