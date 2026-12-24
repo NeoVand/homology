@@ -1,8 +1,9 @@
 <script lang="ts">
 	// Build loops on the figure eight from the letters a, b, a⁻¹, b⁻¹.
-	// Left: the loop itself. Middle: its walk on the tree of reduced words
-	// (π₁ remembers the order). Right: its walk on the grid ℤ² (H₁ only counts).
+	// Three pictures of one trip: the loop itself; its walk on the tree of reduced
+	// words (π₁ remembers the order); its walk on the grid ℤ² (H₁ only counts).
 	import { onMount } from 'svelte';
+	import { isFa, num, t } from '$lib/i18n';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -104,10 +105,10 @@
 	const ints = Array.from({ length: 2 * span + 1 }, (_, k) => k - span);
 
 	// ── one bead per panel, all at the same moment of the trip ──
-	function along(pts: Pt[], t: number): Pt {
+	function along(pts: Pt[], time: number): Pt {
 		const n = pts.length - 1;
 		if (n <= 0) return pts[0];
-		const x = Math.min(n - 1e-9, Math.max(0, t * n));
+		const x = Math.min(n - 1e-9, Math.max(0, time * n));
 		const i = Math.floor(x);
 		const f = x - i;
 		return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f];
@@ -166,6 +167,7 @@
 		word = reduceWord(word);
 		run(0);
 	}
+	const spoken = (x: Letter) => (x === 'A' ? t('a inverse', 'وارون a') : x === 'B' ? t('b inverse', 'وارون b') : x);
 	const keys: { x: Letter; label: string }[] = [
 		{ x: 'a', label: 'a' },
 		{ x: 'b', label: 'b' },
@@ -176,8 +178,8 @@
 
 <div class="panels">
 	<div class="pane p8">
-		<div class="ptitle ui">the loop on <TeX tex={String.raw`S^1 \vee S^1`} /></div>
-		<Svg viewBox="0 0 360 244" maxHeight={300} label="The figure eight with the current loop drawn as nested petals, one per letter">
+		<div class="ptitle ui">{t('the loop on', 'طوقه روی')} <TeX tex={String.raw`S^1 \vee S^1`} /></div>
+		<Svg viewBox="0 0 360 244" maxHeight={300} label={t('The figure eight with the current loop drawn as nested petals, one per letter', 'هشتِ لاتین با طوقهٔ فعلی، به شکل گلبرگ‌های تودرتو، هر حرف یک گلبرگ')}>
 			<circle cx={FX - R} cy={FY} r={R} fill="none" stroke="rgba(242,208,143,0.16)" stroke-width="8" />
 			<circle cx={FX + R} cy={FY} r={R} fill="none" stroke="rgba(95,214,207,0.16)" stroke-width="8" />
 			<SvgTeX x={FX - 2 * R - 18} y={FY} tex="a" size={20} color="var(--gold-bright)" w={24} h={26} />
@@ -199,13 +201,13 @@
 		</Svg>
 	</div>
 	<div class="pane">
-		<div class="ptitle ui"><TeX tex={String.raw`\pi_1`} />: a walk on the tree of words</div>
-		<Svg viewBox="0 0 300 300" maxHeight={300} label="The tree of reduced words with the current word's walk; its end is the reduced word">
+		<div class="ptitle ui"><TeX tex={String.raw`\pi_1`} />{t(': a walk on the tree of words', ': گشتی روی درختِ واژه‌ها')}</div>
+		<Svg viewBox="14 14 272 272" maxHeight={340} label={t('The tree of reduced words with the walk of the current word; its end is the reduced word', 'درخت واژه‌های کاهیده با گشتِ واژهٔ فعلی؛ پایانِ گشت همان واژهٔ کاهیده است')}>
 			{#each treeEdges as e, k (k)}
-				<line x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} stroke={e.h ? 'rgba(242,208,143,0.22)' : 'rgba(95,214,207,0.22)'} stroke-width={1.6 - e.depth * 0.3} />
+				<line x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} stroke={e.h ? 'rgba(242,208,143,0.5)' : 'rgba(95,214,207,0.5)'} stroke-width={2 - e.depth * 0.3} />
 			{/each}
-			<path d={pathD(treeWalk)} fill="none" stroke="rgba(251,246,232,0.16)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
-			<path d={pathD(treeWalk)} fill="none" stroke="#fbf6e8" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+			<path d={pathD(treeWalk)} fill="none" stroke="rgba(251,246,232,0.2)" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+			<path d={pathD(treeWalk)} fill="none" stroke="#fbf6e8" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
 			<circle cx={TC} cy={TC} r="4.5" fill="url(#vertex-fill)" stroke="#060912" />
 			<SvgTeX x={TC - 11} y={TC + 13} tex="e" size={13} w={18} h={18} color="var(--ink-dim)" />
 			{#if reduced.length}
@@ -215,17 +217,17 @@
 		</Svg>
 	</div>
 	<div class="pane">
-		<div class="ptitle ui"><TeX tex={String.raw`H_1`} />: a walk on the grid <TeX tex={String.raw`\Z^2`} /></div>
-		<Svg viewBox="0 0 300 300" maxHeight={300} label="The integer grid with the current word's walk; its end is the class of the loop in H1">
+		<div class="ptitle ui"><TeX tex={String.raw`H_1`} />{t(': a walk on the grid', ': گشتی روی شبکهٔ')} <TeX tex={String.raw`\Z^2`} /></div>
+		<Svg viewBox="0 0 300 300" maxHeight={340} label={t('The integer grid with the walk of the current word; its end is the class of the loop in H1', 'شبکهٔ عددهای صحیح با گشتِ واژهٔ فعلی؛ پایانِ گشت ردهٔ طوقه در H1 است')}>
 			{#each ints as k (k)}
-				<line x1={GC + G * k} x2={GC + G * k} y1={GC - G * span} y2={GC + G * span} stroke={k === 0 ? 'rgba(95,214,207,0.3)' : 'rgba(95,214,207,0.09)'} />
-				<line y1={GC + G * k} y2={GC + G * k} x1={GC - G * span} x2={GC + G * span} stroke={k === 0 ? 'rgba(242,208,143,0.3)' : 'rgba(242,208,143,0.09)'} />
+				<line x1={GC + G * k} x2={GC + G * k} y1={GC - G * span} y2={GC + G * span} stroke={k === 0 ? 'rgba(95,214,207,0.55)' : 'rgba(95,214,207,0.22)'} />
+				<line y1={GC + G * k} y2={GC + G * k} x1={GC - G * span} x2={GC + G * span} stroke={k === 0 ? 'rgba(242,208,143,0.55)' : 'rgba(242,208,143,0.22)'} />
 			{/each}
 			<SvgTeX x={GC + G * span + 10} y={GC} tex="a" size={14} w={20} h={20} color="var(--gold-bright)" />
 			<SvgTeX x={GC} y={GC - G * span - 12} tex="b" size={14} w={20} h={20} color="var(--teal)" />
 			{#each latticeWalk.slice(1) as p, i (i)}
 				{@const q = latticeWalk[i]}
-				<line x1={q[0]} y1={q[1]} x2={p[0]} y2={p[1]} stroke={colorOf(word[i])} stroke-width="2.6" stroke-linecap="round" />
+				<line x1={q[0]} y1={q[1]} x2={p[0]} y2={p[1]} stroke={colorOf(word[i])} stroke-width="3.2" stroke-linecap="round" />
 			{/each}
 			<circle cx={GC} cy={GC} r="4.5" fill="url(#vertex-fill)" stroke="#060912" />
 			<SvgTeX x={GC - 11} y={GC + 13} tex="0" size={13} w={18} h={18} color="var(--ink-dim)" />
@@ -238,37 +240,37 @@
 </div>
 
 <div class="composer ui">
-	<span class="k">word</span>
-	<div class="chips" aria-label="The word; select a letter to remove it">
+	<span class="k">{t('word', 'واژه')}</span>
+	<div class="chips" aria-label={t('The word; select a letter to remove it', 'واژه؛ برای برداشتن یک حرف آن را بزنید')}>
 		{#each word as x, i (i)}
 			<button
 				type="button"
 				class="chip"
 				class:a={isA(x)}
 				class:off={gone.has(i)}
-				title="Remove this letter"
-				aria-label="Remove letter {i + 1}, {x === 'A' ? 'a inverse' : x === 'B' ? 'b inverse' : x}"
+				title={t('Remove this letter', 'برداشتن این حرف')}
+				aria-label={t(`Remove letter ${i + 1}, ${spoken(x)}`, `برداشتن حرف ${num(i + 1)}، ${spoken(x)}`)}
 				onclick={() => removeAt(i)}><TeX tex={letterTeX[x]} /></button
 			>
 		{:else}
-			<span class="empty">the empty word: stay at <TeX tex="x_0" /></span>
+			<span class="empty">{t('the empty word: stay at', 'واژهٔ تهی: ماندن در')} <TeX tex="x_0" /></span>
 		{/each}
 	</div>
 	<div class="keys">
 		{#each keys as k (k.x)}
-			<button type="button" class="key" class:a={isA(k.x)} disabled={word.length >= MAX} aria-label="Append {k.x === 'A' ? 'a inverse' : k.x === 'B' ? 'b inverse' : k.x}" onclick={() => push(k.x)}
+			<button type="button" class="key" class:a={isA(k.x)} disabled={word.length >= MAX} aria-label={t(`Append ${spoken(k.x)}`, `افزودن ${spoken(k.x)}`)} onclick={() => push(k.x)}
 				><Icon icon={PlusIcon} size={11} stroke={2} /><TeX tex={k.label} /></button
 			>
 		{/each}
-		<button type="button" class="key tool" disabled={!word.length} title="Remove the last letter" aria-label="Remove the last letter" onclick={() => removeAt(word.length - 1)}
+		<button type="button" class="key tool" disabled={!word.length} title={t('Remove the last letter', 'برداشتن حرف آخر')} aria-label={t('Remove the last letter', 'برداشتن حرف آخر')} onclick={() => removeAt(word.length - 1)}
 			><Icon icon={UndoIcon} size={16} /></button
 		>
 		<button
 			type="button"
 			class="key tool"
 			disabled={!word.length}
-			title="Clear the word"
-			aria-label="Clear the word"
+			title={t('Clear the word', 'پاک کردن واژه')}
+			aria-label={t('Clear the word', 'پاک کردن واژه')}
 			onclick={() => {
 				example = '';
 				word = [];
@@ -280,20 +282,25 @@
 
 <dl class="readout ui" aria-live="polite">
 	<div class="row">
-		<dt>in <TeX tex={String.raw`\pi_1`} /></dt>
+		<dt>{t('in', 'در')} <TeX tex={String.raw`\pi_1`} /></dt>
 		<dd>
 			<TeX tex={wordTeX(reduced)} />
-			<span class="note">{reduced.length < word.length ? 'after cancelling the dashed petals' : 'already reduced'}</span>
+			<span class="note">{reduced.length < word.length ? t('after cancelling the dashed petals', 'پس از ساده شدنِ گلبرگ‌های خط‌چین') : t('already reduced', 'از پیش کاهیده است')}</span>
 		</dd>
 	</div>
 	<div class="row">
-		<dt>in <TeX tex={String.raw`H_1`} /></dt>
-		<dd><TeX tex={abelianTeX(ab)} /> <span class="note">only the net counts survive</span></dd>
+		<dt>{t('in', 'در')} <TeX tex={String.raw`H_1`} /></dt>
+		<dd><TeX tex={abelianTeX(ab)} /> <span class="note">{t('only the net counts survive', 'فقط شمارش‌های خالص باقی می‌مانند')}</span></dd>
 	</div>
 	{#if isComm}
 		<p class="hl">
-			The commutator goes once round each circle in each direction. Its counts are zero, so in <TeX tex={String.raw`H_1`} /> it is 0; but on
-			the tree it ends four steps from home: as a loop it cannot be shrunk.
+			{#if isFa()}
+				جابه‌جاگر هر دایره را یک بار در هر جهت دور می‌زند. شمارش‌هایش صفر است، پس در <TeX tex={String.raw`H_1`} /> برابر ۰ است؛ اما روی درخت
+				چهار قدم دورتر از خانه تمام می‌شود: به‌عنوان طوقه جمع نمی‌شود.
+			{:else}
+				The commutator goes once round each circle in each direction. Its counts are zero, so in <TeX tex={String.raw`H_1`} /> it is 0; but on
+				the tree it ends four steps from home: as a loop it cannot be shrunk.
+			{/if}
 		</p>
 	{/if}
 </dl>
@@ -301,7 +308,7 @@
 <Controls>
 	<Segmented
 		bind:value={example}
-		label="Example words"
+		label={t('Example words', 'واژه‌های نمونه')}
 		options={[
 			{ value: 'ab', label: 'ab' },
 			{ value: 'ba', label: 'ba' },
@@ -310,14 +317,14 @@
 		]}
 		onchange={setWord}
 	/>
-	<Button icon={TightenIcon} onclick={pullTight} disabled={reduced.length === word.length}>Pull tight</Button>
-	<Button variant="gold" icon={PlayIcon} onclick={() => run(0)} disabled={!word.length}>Trace</Button>
+	<Button icon={TightenIcon} onclick={pullTight} disabled={reduced.length === word.length}>{t('Pull tight', 'بکشید تا صاف شود')}</Button>
+	<Button variant="gold" icon={PlayIcon} onclick={() => run(0)} disabled={!word.length}>{t('Trace', 'دنبال کنید')}</Button>
 </Controls>
 
 <style>
 	.panels {
 		display: grid;
-		grid-template-columns: 1.2fr 1fr 1fr;
+		grid-template-columns: 1.1fr 1fr 1fr;
 		gap: 0.25rem 0.75rem;
 		padding: 0.6rem 1rem 0;
 		align-items: start;
