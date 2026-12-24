@@ -9,6 +9,7 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { isFa, num, t } from '$lib/i18n';
 
 	const CX = 320;
 	const CY = 168;
@@ -77,12 +78,13 @@
 	}
 
 	const fmt = (v: number) => {
-		if (!Number.isFinite(v)) return '\\text{undefined}';
+		if (!Number.isFinite(v)) return `\\text{${t('undefined', 'تعریف‌نشده')}}`;
 		// (no “−0.00” for a coordinate that is zero up to rounding)
 		const s = Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) < 0.005 ? '0.00' : v.toFixed(2);
 		return s.replace('-', '−');
 	};
 	const product = $derived(Number.isFinite(tN) && Number.isFinite(tS) ? tN * tS : NaN);
+	const productTeX = $derived(`\\varphi_N(P)\\cdot\\varphi_S(P) = ${fmt(product)}`);
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
@@ -90,7 +92,10 @@
 		bind:svg
 		viewBox={narrow ? '96 26 448 268' : '0 0 640 300'}
 		maxHeight={360}
-		label="The unit circle with its north and south poles. A point P on the circle is projected from the north pole to the horizontal line (gold) and from the south pole (teal)."
+		label={t(
+			'The unit circle with its north and south poles. A point P on the circle is projected from the north pole to the horizontal line (gold) and from the south pole (teal).',
+			'دایرهٔ واحد با قطب شمال و قطب جنوبش. نقطهٔ P از دایره یک بار از قطب شمال (طلایی) و یک بار از قطب جنوب (فیروزه‌ای) روی خط افقی تصویر می‌شود.'
+		)}
 		onpointermove={(e) => dragging && setFromPointer(e)}
 		onpointerup={() => (dragging = false)}
 		onpointerleave={() => (dragging = false)}
@@ -166,8 +171,8 @@
 			y={sy(py)}
 			r={8}
 			color="var(--violet)"
-			label="The point P on the circle: drag it round, or use the arrow keys"
-			valuetext={`${deg}°`}
+			label={t('The point P on the circle: drag it round, or use the arrow keys', 'نقطهٔ P روی دایره: آن را بکشید یا از کلیدهای جهت‌نما استفاده کنید')}
+			valuetext={t(`${deg}°`, `${num(deg)} درجه`)}
 			ondrag={setFromPoint}
 			onkey={(dx, dy) => (deg = (deg + 2 * (dx || -dy) + 360) % 360)}
 		/>
@@ -180,26 +185,40 @@
 			w={24}
 			h={22}
 		/>
-		<text x={XMIN + 4} y={sy(0) - 10} class="t-ui">THE LINE ℝ</text>
+		<text x={XMIN + 4} y={sy(0) - 10} class="t-ui">{t('THE LINE ℝ', 'خط ℝ')}</text>
 	</Svg>
 	<div class="readout ui" aria-live="polite">
 		<span><TeX tex={`P = (${fmt(px)},\\ ${fmt(py)})`} /></span>
 		<span class="g"><TeX tex={`\\varphi_N(P) = \\dfrac{x}{1-y} = ${fmt(tN)}`} /></span>
 		<span class="t"><TeX tex={`\\varphi_S(P) = \\dfrac{x}{1+y} = ${fmt(tS)}`} /></span>
 		{#if atN}
-			<span class="note">P is the north pole, the one point the gold chart cannot see; only the teal chart covers it.</span>
+			<span class="note">
+				{t(
+					'P is the north pole, the one point the gold chart cannot see; only the teal chart covers it.',
+					'P همان قطب شمال است، تنها نقطه‌ای که کارت طلایی نمی‌بیند؛ فقط کارت فیروزه‌ای آن را می‌پوشاند.'
+				)}
+			</span>
 		{:else if atS}
-			<span class="note">P is the south pole, the one point the teal chart cannot see; only the gold chart covers it.</span>
-		{:else if Math.abs(px) < 1e-9}
-			<span class="note">Both coordinates are 0 here: the transition map is only used where both are non-zero.</span>
+			<span class="note">
+				{t(
+					'P is the south pole, the one point the teal chart cannot see; only the gold chart covers it.',
+					'P همان قطب جنوب است، تنها نقطه‌ای که کارت فیروزه‌ای نمی‌بیند؛ فقط کارت طلایی آن را می‌پوشاند.'
+				)}
+			</span>
 		{:else}
-			<span class="note">product: <TeX tex={`\\varphi_N(P)\\cdot\\varphi_S(P) = ${fmt(product)}`} />, so on the overlap <TeX tex={'\\varphi_S = 1/\\varphi_N'} /></span>
+			<span class="note">
+				{#if isFa()}
+					حاصل‌ضرب: <TeX tex={productTeX} />، پس روی اشتراک دو کارت <TeX tex={'\\varphi_S = 1/\\varphi_N'} />
+				{:else}
+					Product: <TeX tex={productTeX} />, so on the overlap <TeX tex={'\\varphi_S = 1/\\varphi_N'} />
+				{/if}
+			</span>
 		{/if}
 	</div>
 	<Controls>
-		<Button onclick={() => (deg = 80)}>Near the north pole</Button>
-		<Button onclick={() => (deg = 90)}>At the north pole</Button>
-		<Button onclick={() => (deg = 270)}>At the south pole</Button>
+		<Button onclick={() => (deg = 80)}>{t('Near the north pole', 'نزدیک قطب شمال')}</Button>
+		<Button onclick={() => (deg = 90)}>{t('At the north pole', 'روی قطب شمال')}</Button>
+		<Button onclick={() => (deg = 270)}>{t('At the south pole', 'روی قطب جنوب')}</Button>
 	</Controls>
 </div>
 

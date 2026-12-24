@@ -7,6 +7,7 @@
 	import { glowPoint, glowTube } from '$lib/three/materials';
 	import { sphere, surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
+	import { isFa, num, t } from '$lib/i18n';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
@@ -81,8 +82,8 @@
 			g.add(mesh);
 			// the chart's edge: a great circle (not part of the chart)
 			const ringPts = Array.from({ length: 96 }, (_, i) => {
-				const t = (i / 96) * Math.PI * 2;
-				return new THREE.Vector3(SR * 1.01 * Math.cos(t), 0, SR * 1.01 * Math.sin(t));
+				const a = (i / 96) * Math.PI * 2;
+				return new THREE.Vector3(SR * 1.01 * Math.cos(a), 0, SR * 1.01 * Math.sin(a));
 			});
 			const ring = glowTube(new THREE.CatmullRomCurve3(ringPts, true), { color: c.color, radius: 0.016, closed: true, segments: 192 });
 			g.add(ring);
@@ -230,6 +231,8 @@
 	const grids = Object.fromEntries(charts.map((c) => [c.id, gridPaths(c)]));
 	const fmt = (v: number) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
 
+	const pTeX = $derived(`p = (${fmt(p[0])},\\ ${fmt(p[1])},\\ ${fmt(p[2])})`);
+
 	function preset(q: V3) {
 		p = unit(q);
 	}
@@ -242,11 +245,21 @@
 			height={400}
 			camera={{ position: [2.2, 2.6, 5.4], fov: 38 }}
 			controls={{ autoRotate: false }}
-			label="A glass sphere with coloured caps: each cap is a hemisphere chart containing the gold point; a translucent disk shows the flat map of the selected chart and a dashed line projects the point onto it"
+			label={t(
+				'A glass sphere with coloured caps: each cap is a hemisphere chart containing the gold point; a translucent disk shows the flat map of the selected chart and a dashed line projects the point onto it',
+				'کره‌ای شیشه‌ای با کلاهک‌های رنگی: هر کلاهک نیم‌کره‌ای است که کارتش نقطهٔ طلایی را در بر دارد؛ قرصی نیمه‌شفاف نقشهٔ تخت کارت انتخاب‌شده را نشان می‌دهد و خط‌چینی نقطه را روی آن تصویر می‌کند'
+			)}
 		/>
 	</div>
 	<div class="maps">
-		<svg viewBox="0 -6 420 306" role="img" aria-label="The six flat chart maps, each showing the point's coordinates if the point lies in that chart">
+		<svg
+			viewBox="0 -6 420 306"
+			role="group"
+			aria-label={t(
+				'The six flat chart maps, each showing the point’s coordinates if the point lies in that chart',
+				'نقشهٔ تخت شش کارت؛ هر کدام، اگر نقطه در آن کارت باشد، مختصات نقطه را نشان می‌دهد'
+			)}
+		>
 			{#each cells as { c, cx, cy } (c.id)}
 				{@const on = containing.includes(c)}
 				{@const sel = activeChart === c}
@@ -256,7 +269,8 @@
 					class:on
 					role="button"
 					tabindex="0"
-					aria-label="chart {c.tex}"
+					aria-label="{t('chart', 'کارت')} {c.tex}"
+					aria-pressed={sel}
 					onclick={() => on && (active = c.id)}
 					onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && on && (active = c.id)}
 				>
@@ -274,7 +288,7 @@
 						</foreignObject>
 					{:else}
 						<foreignObject x={-D - 10} y={D + 4} width={2 * D + 20} height="22">
-							<div class="coord off">not in this chart</div>
+							<div class="coord off">{t('not in this chart', 'بیرون از این کارت')}</div>
 						</foreignObject>
 					{/if}
 					<foreignObject x={-D} y={-D - 28} width={2 * D} height="20">
@@ -287,33 +301,49 @@
 </div>
 <div class="readout ui" aria-live="polite">
 	<div>
-		point <TeX tex={`p = (${fmt(p[0])},\\ ${fmt(p[1])},\\ ${fmt(p[2])})`} /> lies in <strong>{containing.length}</strong>
-		{containing.length === 1 ? 'chart' : 'charts'}.
+		{#if isFa()}
+			نقطهٔ <TeX tex={pTeX} /> در <strong>{num(containing.length)}</strong> کارت است.
+		{:else}
+			The point <TeX tex={pTeX} /> lies in <strong>{containing.length}</strong>
+			{containing.length === 1 ? 'chart' : 'charts'}.
+		{/if}
 	</div>
 	{#if activeChart && other}
 		{@const uv = chartMap(activeChart, p)}
 		{@const w = transition(activeChart, other, uv[0], uv[1])}
+		{@const moved = `(${fmt(uv[0])}, ${fmt(uv[1])}) \\mapsto (${fmt(w[0])}, ${fmt(w[1])})`}
 		<div class="tr">
-			transition from <span style="color:{activeChart.color}"><TeX tex={activeChart.tex} /></span> to
-			<span style="color:{other.color}"><TeX tex={other.tex} /></span>:
-			<TeX tex={transitionTeX(activeChart, other)} />, so <TeX tex={`(${fmt(uv[0])}, ${fmt(uv[1])}) \\mapsto (${fmt(w[0])}, ${fmt(w[1])})`} />
+			{#if isFa()}
+				تابع گذار از <span style="color:{activeChart.color}"><TeX tex={activeChart.tex} /></span> به
+				<span style="color:{other.color}"><TeX tex={other.tex} /></span>:
+				<TeX tex={transitionTeX(activeChart, other)} />، پس <TeX tex={moved} />
+			{:else}
+				Transition from <span style="color:{activeChart.color}"><TeX tex={activeChart.tex} /></span> to
+				<span style="color:{other.color}"><TeX tex={other.tex} /></span>:
+				<TeX tex={transitionTeX(activeChart, other)} />, so <TeX tex={moved} />
+			{/if}
 		</div>
 	{/if}
 </div>
 <Controls>
-	<Button onclick={() => preset([0.08, -0.06, 1])}>Near the north pole</Button>
-	<Button onclick={() => preset([0.7, -0.7, 0.04])}>On the equator</Button>
-	<Button onclick={() => preset([0.5, -0.45, 0.74])}>A typical point</Button>
-	<span class="tip">Hover or tap the globe to move the point; click a map to make it the active chart.</span>
+	<Button onclick={() => preset([0.08, -0.06, 1])}>{t('Near the north pole', 'نزدیک قطب شمال')}</Button>
+	<Button onclick={() => preset([0.7, -0.7, 0.04])}>{t('On the equator', 'روی استوا')}</Button>
+	<Button onclick={() => preset([0.5, -0.45, 0.74])}>{t('A typical point', 'یک نقطهٔ معمولی')}</Button>
+	<span class="tip">
+		{t(
+			'Hover over the globe or tap it to move the point; click a map to make it the active chart.',
+			'برای جابه‌جا کردن نقطه، نشانگر را روی کره ببرید یا رویش ضربه بزنید؛ با کلیک روی هر نقشه، آن کارت فعال می‌شود.'
+		)}
+	</span>
 </Controls>
 
 <style>
 	.grid {
 		display: grid;
-		grid-template-columns: 1.15fr 1fr;
+		grid-template-columns: 1fr 1.05fr;
 		align-items: center;
 	}
-	@container figure (max-width: 760px) {
+	@container figure (max-width: 40rem) {
 		.grid {
 			grid-template-columns: 1fr;
 		}
@@ -355,8 +385,8 @@
 		text-align: center;
 		font-size: 13px;
 	}
-	/* phones: the six maps are drawn at about 80%, so their lettering grows */
-	@container figure (max-width: 30rem) {
+	/* beside the globe, and on phones, the six maps are drawn at about 85%, so their lettering grows */
+	@container figure ((max-width: 30rem) or ((min-width: 40rem) and (max-width: 56rem))) {
 		.coord {
 			font-size: 13.5px;
 		}
@@ -374,6 +404,10 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.3rem;
+	}
+	/* a formula broken over two lines loses its order inside Persian text */
+	.readout :global(.katex) {
+		white-space: nowrap;
 	}
 	.readout strong {
 		color: var(--gold-bright);

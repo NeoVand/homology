@@ -200,9 +200,9 @@
 		<span class="n"><TeX tex={`\\varphi_N(P) = \\Bigl(\\dfrac{x}{1-z},\\ \\dfrac{y}{1-z}\\Bigr) = (${f2(q[0])},\\ ${f2(q[1])})`} /></span>
 		<span class="note">
 			{#if s2 < 0.97}
-				{#if isFa()}\(P\) در نیمکرهٔ جنوبی است و تصویرش درون دایرهٔ واحد.{:else}\(P\) lies in the southern half, and its image inside the unit circle.{/if}
+				{#if isFa()}\(P\) در نیم‌کرهٔ جنوبی است و تصویرش درون دایرهٔ واحد.{:else}\(P\) lies in the southern half, and its image inside the unit circle.{/if}
 			{:else if s2 > 1.03}
-				{#if isFa()}\(P\) در نیمکرهٔ شمالی است و تصویرش بیرون دایرهٔ واحد.{:else}\(P\) lies in the northern half, and its image outside the unit circle.{/if}
+				{#if isFa()}\(P\) در نیم‌کرهٔ شمالی است و تصویرش بیرون دایرهٔ واحد.{:else}\(P\) lies in the northern half, and its image outside the unit circle.{/if}
 			{:else}
 				{#if isFa()}\(P\) روی استواست: تصویرش خودش است.{:else}\(P\) is on the equator: it is its own image.{/if}
 			{/if}

@@ -123,7 +123,7 @@
 		<Button onclick={() => ([u, v] = [v, u])}>{t('Swap u and v', 'جابه‌جا کردن u و v')}</Button>
 		<Button onclick={() => (v = [-v[0], -v[1]])}>{t('Reverse v', 'وارونه کردن v')}</Button>
 		<Button onclick={() => ((u = [u[0], -u[1]]), (v = [v[0], -v[1]]))}>{t('Reflect in the horizontal axis', 'بازتاب در محور افقی')}</Button>
-		<Button onclick={() => ((u = [-u[1], u[0]]), (v = [-v[1], v[0]]))}>{t('Turn by 90°', 'چرخاندن به اندازهٔ ۹۰°')}</Button>
+		<Button onclick={() => ((u = [-u[1], u[0]]), (v = [-v[1], v[0]]))}>{t('Turn by 90°', 'چرخاندن به اندازهٔ ۹۰ درجه')}</Button>
 	</Controls>
 </div>
 

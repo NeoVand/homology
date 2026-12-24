@@ -315,4 +315,8 @@
 		color: var(--ink-dim);
 		line-height: 1.5;
 	}
+	/* A formula broken over two lines reads in the wrong order in Persian. */
+	.note :global(.katex) {
+		white-space: nowrap;
+	}
 </style>
