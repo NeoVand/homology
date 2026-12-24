@@ -112,6 +112,15 @@ Use exactly these words, in chapters, figures and glossary alike:
 | free (abelian) group; basis; rank | گروه (آبلیِ) آزاد؛ پایه؛ رتبه |
 | direct sum; formal sum; summand | جمع مستقیم؛ جمع صوری؛ جمعوند |
 | finitely generated | متناهی‌مولد |
+| binary operation; closure | عمل دوتایی؛ بسته بودن |
+| Cayley table; Latin square | جدول کیلی؛ مربع لاتین |
+| cancellation law; socks-and-shoes rule | قانون حذف؛ قاعدهٔ جوراب و کفش |
+| trivial group; generated subgroup | گروه بدیهی؛ زیرگروه تولیدشده |
+| Klein four-group; non-abelian | گروه چهارتایی کلاین؛ ناآبلی |
+| additive / multiplicative notation | نمادگذاری جمعی / ضربی |
+| clock arithmetic; congruent | حساب ساعت؛ هم‌نهشت |
+| gcd; divides; divisor | بزرگ‌ترین مقسوم‌علیه مشترک؛ عاد می‌کند؛ مقسوم‌علیه |
+| up to isomorphism; renaming | با تقریبِ یک‌ریختی؛ نام‌گذاریِ دوباره |
 | coefficient; field; ring; module | ضریب؛ میدان؛ حلقه؛ مدول |
 | **Linear algebra** | |
 | vector, vector space, subspace | بردار، فضای برداری، زیرفضا |
@@ -132,6 +141,13 @@ Use exactly these words, in chapters, figures and glossary alike:
 | graph of a function | نمودار تابع |
 | interval; unit interval | بازه؛ بازهٔ واحد |
 | distributive law; De Morgan | قانون پخشی؛ دمورگان |
+| hypothesis, conclusion; statement | فرض، حکم؛ گزاره |
+| truth table; vacuously true; inclusive or | جدول ارزش؛ درست به انتفای مقدم؛ «یا»ی غیرانحصاری |
+| proof by contradiction; double inclusion | برهان خلف؛ شمول دوطرفه |
+| induction: base case, inductive step | استقرا: پایهٔ استقرا، گام استقرا |
+| non-example; undecidable; proof assistant | نامثال؛ تصمیم‌ناپذیر؛ دستیار اثبات |
+| subscript / superscript; tilde | اندیس پایین / اندیس بالا؛ مَدَک |
+| tolerance | رواداری |
 | pigeonhole principle; diagonal argument | اصل لانهٔ کبوتری؛ استدلال قطری |
 | cardinality; same cardinality | عدد اصلی؛ هم‌توان |
 | Cartesian product; ordered pair | حاصل‌ضرب دکارتی؛ زوج مرتب |

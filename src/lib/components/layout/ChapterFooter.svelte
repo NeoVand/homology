@@ -95,6 +95,16 @@
 	.next:hover :global(.arrow) {
 		transform: translate(4px, -50%);
 	}
+	/* icons keep their own left-to-right direction, so the arrow's place is spelled out for a right-to-left page */
+	:global([dir='rtl']) .next :global(.arrow) {
+		inset-inline: auto;
+		left: 1.3rem;
+		right: auto;
+		transform: translateY(-50%);
+	}
+	:global([dir='rtl']) .next:hover :global(.arrow) {
+		transform: translate(-4px, -50%);
+	}
 	.row {
 		display: flex;
 		justify-content: space-between;
