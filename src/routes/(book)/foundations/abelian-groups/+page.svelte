@@ -101,8 +101,8 @@
 	<em>cosets</em>, get collapsed to points to make <em>quotient groups</em>, which we watch happen to the integers, the
 	real line and a lattice in the plane. The <em>First Isomorphism Theorem</em> then ties quotients to homomorphisms.
 	After that come inventories (<em>free abelian groups</em>), a way to build groups from rules (<em>generators and
-	relations</em>), and a theorem that gives every group homology can produce a standard name. A first look at
-	<em>exact sequences</em> closes the chapter.
+	relations</em>), and a theorem that gives a standard name to every group the homology of a finite shape can produce. A
+	first look at <em>exact sequences</em> closes the chapter.
 </p>
 
 <Ahead>
@@ -259,7 +259,7 @@
 <Figure num="1.4.1" title="Collapse the cosets" hint="Choose a stage · tap two integers (or two dots) to add">
 	<CosetCollapse />
 	{#snippet caption()}
-		Stage 1: the integers, coloured by their coset of <span class="nw">\(n\Z\).</span> Stage 2: sorted into rows; each row is one coset, a shifted
+		Stage 1: the integers, coloured by their coset of <span class="nw">\(n\Z\);</span> the gold hops run through \(n\Z\) itself. Stage 2: sorted into rows; each row is one coset, a shifted
 		copy of <span class="nw">\(n\Z\).</span> Stage 3: each row collapses to a single dot, and these \(n\) dots <em>are</em> the group
 		<span class="nw">\(\Z/n\Z\).</span> In stage 2, tap a representative \(a\) of one row and a representative \(b\) of another: the row
 		containing \(a + b\) never depends on which representatives you tapped. That is why adding the dots makes sense.
@@ -325,10 +325,9 @@
 
 <p>
 	With \(G = \Z\) and <span class="nw">\(H = n\Z\),</span> the quotient \(\Z/n\Z\) is our clock arithmetic \(\Z/n\) (we will prove the two are
-	isomorphic in a moment, but you can already see it in Figure 1.4.1). Daniel Siebert and Steven Williams interviewed
-	students about \(\Z/n\) and found three different pictures of its elements in use; the students’ trouble came less
-	from any one picture than from being unable to move between them <Cite k="siebert-williams2003" />. All three are
-	correct, and you should be able to switch between them at will.
+	isomorphic in a moment, but you can already see it in Figure 1.4.1). Daniel Siebert and Steven Williams, studying how
+	students understand <span class="nw">\(\Z/n\),</span> describe three different pictures of its elements <Cite k="siebert-williams2003" />. All
+	three are correct, and you should be able to switch between them at will.
 </p>
 
 <ol>
@@ -418,8 +417,9 @@
 	<LatticeQuotient />
 	{#snippet caption()}
 		Every lattice point is coloured by its coset of <span class="nw">\(H\);</span> the points of \(H\) itself are the large glowing ones. The
-		shaded parallelogram spanned by \(v\) and \(w\) contains exactly one point of each colour (ringed), and its
-		translates tile the plane, so the number of cosets equals its area, the absolute value of the determinant. Drag the
+		shaded parallelogram spanned by \(v\) and \(w\) owns exactly one point of each colour (ringed; the points on its two
+		far sides belong to the neighbouring tiles), and its translates tile the plane, so the number of cosets equals its
+		area, the absolute value of the determinant. The small picture shows the quotient itself, one dot for each coset. Drag the
 		vectors until they line up (determinant zero): suddenly there are infinitely many cosets, and the quotient contains
 		a copy of <span class="nw">\(\Z\).</span>
 	{/snippet}
@@ -432,7 +432,8 @@
 	(For a \(2 \times 2\) matrix, the <Term t="determinant">determinant</Term> \(\det\begin{pmatrix} p & q \\ r & s \end{pmatrix} = ps - qr\)
 	is the signed area of the parallelogram spanned by its columns; <Ref to="foundations/linear-algebra" /> explains why.)
 	Why should the number of cosets equal the area? The translates of the tile cover the plane without overlapping, and
-	each tile contains exactly one point of each coset. A large region of area \(A\) contains about \(A\) lattice points
+	each tile contains exactly one point of each coset, once we agree who owns the border: a tile keeps its corner
+	\(0\) and the two sides that leave it, without their far ends, and everything else on the border belongs to its neighbours. A large region of area \(A\) contains about \(A\) lattice points
 	and about \(A/3\) tiles, so each tile must hold \(3\) points: three cosets. And a group with three elements must be
 	\(\Z/3\) (by Lagrange, each nonzero element has order dividing <span class="nw">\(3\),</span> so it generates everything). So
 	\[ \Z^2 / \langle (2,1), (1,2) \rangle \;\cong\; \Z/3 . \]
@@ -456,7 +457,8 @@
 
 <Theorem id="thm-first-iso" title="First Isomorphism Theorem">
 	<p>
-		Let \(\varphi\colon G \to H\) be a homomorphism of abelian groups. Then the rule
+		Let \(\varphi\colon G \to H\) be a homomorphism of abelian groups. (Here \(H\) is any abelian group, not a subgroup of
+		<span class="nw">\(G\).)</span> Then the rule
 		\[ \bar\varphi(a + \ker\varphi) = \varphi(a) \]
 		is a well-defined isomorphism \(\bar\varphi\colon G/\ker\varphi \to \im\varphi\). In short,
 		\[ G/\ker\varphi \;\cong\; \im\varphi . \]
@@ -584,9 +586,10 @@
 <Figure num="1.4.5" title="Two clocks ticking together" hint="Step or play · change m and n">
 	<GearsCRT />
 	{#snippet caption()}
-		Each step adds <span class="nw">\((1, 1)\):</span> both hands advance one hour. The grid records the pairs visited; leaving it on one side
-		re-enters on the other, as on a torus. With \(m = 2\) and \(n = 3\) the walk visits all six cells before coming home,
-		so \((1,1)\) generates everything. With \(m = n = 2\) it comes home after two steps, having seen only half the cells.
+		Each step adds <span class="nw">\((1, 1)\):</span> both hands advance one hour. The grid has one cell for each pair of hours, and the
+		number in a cell is the step that reached it; a walk that leaves the grid on one side re-enters on the other, as on a
+		torus. With \(m = 2\) and \(n = 3\) the walk visits all six cells before coming home, so \((1,1)\) generates
+		everything. With \(m = n = 2\) it comes home after two steps, having seen only half the cells.
 	{/snippet}
 </Figure>
 
@@ -619,12 +622,14 @@
 
 <History title="The Chinese remainder theorem">
 	<p>
-		The theorem on cyclic direct sums is a form of the <em>Chinese remainder theorem</em>, named after a puzzle in the
+		The theorem on cyclic direct sums is a form of the <em>Chinese remainder theorem</em>, whose name recalls a puzzle in the
 		<em>Sunzi suanjing</em> (“Master Sun’s Mathematical Manual”, written some time between the third and fifth centuries).
 		Problem 26 of its third chapter asks for a number of things that leave 2 over when counted in threes, 3 over when
 		counted in fives, and 2 over when counted in sevens <Cite k="lam-ang2004" />. In our language, the puzzle asks for the
 		element of \(\Z/105\) that corresponds to \((2, 3, 2)\) in <span class="nw">\(\Z/3 \oplus \Z/5 \oplus \Z/7\).</span> Master
-		Sun’s answer is 23, and since \(3\), \(5\) and \(7\) share no factors, it is the only answer below <span class="nw">\(105\).</span>
+		Sun’s answer is 23, and since \(3\), \(5\) and \(7\) share no factors, it is the only answer below <span class="nw">\(105\).</span> A full
+		grid in Figure 1.4.5 is a table of such answers: with \(m = 3\) and <span class="nw">\(n = 5\),</span> the cell in row \(2\) and column \(3\)
+		holds the number <span class="nw">\(8\),</span> the only one below \(15\) that leaves \(2\) over in threes and \(3\) over in fives.
 	</p>
 </History>
 
@@ -725,7 +730,8 @@
 	\(r\) elements. Here is a short reason. If \(e_1, \dots, e_r\) is a basis of <span class="nw">\(F\),</span> then the quotient \(F/2F\) (where
 	\(2F\) is the subgroup of doubles <span class="nw">\(2x\))</span> consists of the combinations \(n_1 e_1 + \dots + n_r e_r\) with each \(n_i\)
 	only mattering mod <span class="nw">\(2\),</span> so it has exactly \(2^r\) elements. Since \(F/2F\) was defined without mentioning any basis,
-	<span class="nw">\(2^r\),</span> and hence <span class="nw">\(r\),</span> cannot depend on the basis.
+	<span class="nw">\(2^r\),</span> and hence <span class="nw">\(r\),</span> cannot depend on the basis. (The trivial group counts as free too: its basis is empty, and
+	its rank is <span class="nw">\(0\).)</span>
 </p>
 
 <h3 id="linearity">Defining a homomorphism on a basis</h3>
@@ -762,7 +768,7 @@
 <p>
 	Finally, a fact we will use without proof: <em>every subgroup of \(\Z^r\) is itself free, of rank at most \(r\)</em>.
 	For example the subgroup \(2\Z \oplus 0\) of \(\Z^2\) is free with basis <span class="nw">\(\{(2, 0)\}\).</span> In homology this guarantees
-	that the cycles and the boundaries, which are subgroups of a free group of chains, are free too.
+	that the cycles and the boundaries, which are subgroups of a free abelian group of chains, are free too.
 </p>
 
 <!-- ─────────────────────────────────────────────────────────────────── -->
@@ -883,12 +889,12 @@
 	<em>Why it is true.</em> Existence is what you just watched: present \(G\) by generators and relations (a finite list
 	suffices, by the fact about subgroups of \(\Z^m\) quoted earlier), and diagonalise the relation matrix. Uniqueness —
 	that two different lists can never give isomorphic groups — needs a separate argument, by counting how many elements
-	of each order the group has; we will not prove it here. A complete proof is in <Cite
+	of each order the group has; we will not prove it here. You will find the theorem in <Cite
 		k="judson2025"
 		loc="Thm 13.1.10"
 		text
-	/>, which lists the clocks by prime powers instead (as \(\Z/4 \oplus \Z/3\) rather than <span class="nw">\(\Z/12\));</span> the theorem on
-	\(\Z/m \oplus \Z/n\) above converts one list into the other.
+	/>, with a proof for finite groups. It lists the clocks by prime powers instead (as \(\Z/4 \oplus \Z/3\) rather than <span class="nw">\(\Z/12\));</span>
+	the theorem on \(\Z/m \oplus \Z/n\) above converts one list into the other.
 </p>
 
 <p>
@@ -946,7 +952,7 @@
 		rank \(0\) but needs one generator, even though it is also <span class="nw">\(\Z/2 \oplus \Z/3\).</span>
 	</p>
 	<p>
-		<strong>“Finitely generated” matters.</strong> A finitely generated torsion-free group is free, <span class="nw">\(\cong \Z^r\).</span> Without
+		<strong>“Finitely generated” matters.</strong> A finitely generated torsion-free abelian group is free, <span class="nw">\(\cong \Z^r\).</span> Without
 		finite generation this fails: the rational numbers \(\Q\) under addition are torsion-free but have no basis.
 	</p>
 </Warning>
@@ -972,9 +978,9 @@
 </div>
 
 <p>
-	The rank will be called the <em>Betti number</em> <span class="nw">\(b_1\):</span> it counts independent loops that bound nothing. The
+	The rank will be called the <em>Betti number</em> <span class="nw">\(b_1\):</span> it counts independent loops that never bound anything, however many times you go around them. The
 	torsion is subtler. On the Klein bottle there is a loop that does not bound anything, but which, <em>travelled
-	twice</em>, does: an element of order two. That is the <span class="nw">\(\Z/2\),</span> the homological trace of the bottle’s
+	twice</em>, does: an element of order two, which the rank does not count. That is the <span class="nw">\(\Z/2\),</span> the homological trace of the bottle’s
 	one-sidedness, and <Ref to="homology/computing" /> finds it by exactly the matrix steps of Figure 1.4.7.
 </p>
 
@@ -983,7 +989,8 @@
 		The word comes from topology, not algebra. Poincaré discovered torsion in 1900 <Cite k="poincare1900" /> and chose
 		the name because, as his translator John Stillwell explains, it occurs only in shapes “such as the Möbius band, that
 		are non-orientable and hence ‘twisted onto themselves’ in some way”. (For closed surfaces this is exactly right: a
-		surface has torsion in its first homology precisely when it cannot be oriented. In higher dimensions torsion can
+		surface has torsion in its first homology precisely when it cannot be oriented. The Möbius band itself has an edge,
+		and no torsion; glue a disc to that edge and you get the projective plane, which has. In higher dimensions torsion can
 		also appear in orientable shapes.) Stillwell continues: “When Emmy Noether built the Betti numbers and torsion
 		numbers into the homology groups in 1926, the word ‘torsion’ took up residence in algebra, much to the
 		mystification of group theory students who were not informed of its origin in topology” <Cite
@@ -1075,7 +1082,8 @@
 	The second sequence is the simplest kind: the middle is just the two ends side by side, \(B\cong A\oplus C\), with the obvious
 	maps. Such a sequence is said to <dfn>split</dfn>. If \(C\) is free abelian, every short exact sequence ending in \(C\) splits:
 	pick, for each basis element of \(C\), one element of \(B\) that \(g\) sends to it, and those choices define a copy of \(C\)
-	inside \(B\) next to \(f(A)\). The first sequence shows that \(\Z/2\), which is not free, can fail. Is freeness the whole story?
+	inside \(B\) next to \(f(A)\). The first sequence shows that \(\Z/2\), which is not free, can fail. Now turn the question round. Suppose
+	all we know about \(C\) is that every short exact sequence \(0 \to \Z \to B \to C \to 0\), beginning with the integers, splits. Must \(C\) be free?
 </p>
 
 <Conjecture k="whitehead-problem">
@@ -1148,16 +1156,16 @@
 	{/snippet}
 </Exercise>
 
-<Exercise level={2} title="Collapsing the diagonal">
+<Exercise level={2} title="Collapsing a steeper line">
 	<p>
-		Show that <span class="nw">\(\varphi\colon \Z^2 \to \Z\),</span> <span class="nw">\(\varphi(a, b) = a - b\),</span> is a homomorphism, find its kernel and image, and
-		conclude that <span class="nw">\(\Z^2/\langle (1, 1) \rangle \cong \Z\).</span>
+		Show that <span class="nw">\(\varphi\colon \Z^2 \to \Z\),</span> <span class="nw">\(\varphi(a, b) = 2a - b\),</span> is a homomorphism, find its kernel and image, and
+		conclude that <span class="nw">\(\Z^2/\langle (1, 2) \rangle \cong \Z\).</span>
 	</p>
 	{#snippet solution()}
 		<p>
-			\(\varphi\big((a, b) + (a', b')\big) = (a + a') - (b + b') = (a - b) + (a' - b')\), so it is a homomorphism. The
-			kernel consists of the pairs with <span class="nw">\(a = b\),</span> that is <span class="nw">\(\{(t, t)\} = \langle (1, 1) \rangle\).</span> The image is all of
-			<span class="nw">\(\Z\),</span> since <span class="nw">\(\varphi(m, 0) = m\).</span> By the First Isomorphism Theorem, <span class="nw">\(\Z^2/\langle (1, 1) \rangle \cong \Z\).</span>
+			\(\varphi\big((a, b) + (a', b')\big) = 2(a + a') - (b + b') = (2a - b) + (2a' - b')\), so it is a homomorphism. The
+			kernel consists of the pairs with <span class="nw">\(b = 2a\),</span> that is <span class="nw">\(\{(t, 2t)\} = \langle (1, 2) \rangle\).</span> The image is all of
+			<span class="nw">\(\Z\),</span> since <span class="nw">\(\varphi(0, -m) = m\).</span> By the First Isomorphism Theorem, <span class="nw">\(\Z^2/\langle (1, 2) \rangle \cong \Z\).</span>
 		</p>
 	{/snippet}
 </Exercise>
@@ -1174,35 +1182,36 @@
 			\(\{(1, 1), (0, 1)\}\) is a basis: <span class="nw">\((p, q) = p\,(1, 1) + (q - p)\,(0, 1)\),</span> uniquely. In this basis the subgroup is
 			generated by <span class="nw">\((2, 2) = 2e_1 + 0e_2\).</span> So the quotient is \(\langle e_1, e_2 \mid 2e_1 = 0 \rangle \cong \Z/2 \oplus
 			\Z\). The torsion element is the coset of <span class="nw">\((1, 1)\):</span> it is not in <span class="nw">\(\langle (2, 2) \rangle\),</span> but twice it is.
-			(Check with Figure 1.4.3 or 1.4.7, using the single relation column <span class="nw">\((2, 2)\).)</span>
+			(Check with the single relation column \((2, 2)\) in Figure 1.4.7, or with the
+			preset “(2,2), (4,4)” in Figure 1.4.3, where the second vector adds nothing new.)
 		</p>
 	{/snippet}
 </Exercise>
 
 <Exercise level={2} title="Standard names">
 	<p>
-		(a) Is \(\Z/4 \oplus \Z/6\) cyclic? Write it in the standard form of the classification theorem. (b) List the
-		abelian groups with eight elements, and tell them apart by counting their elements of order two.
+		(a) Is \(\Z/6 \oplus \Z/10\) cyclic? Write it in the standard form of the classification theorem. (b) The text lists
+		three abelian groups with eight elements. Tell them apart by counting their elements of order two.
 	</p>
 	{#snippet solution()}
 		<p>
-			(a) No: <span class="nw">\(\gcd(4, 6) = 2\),</span> so every element has order at most <span class="nw">\(\operatorname{lcm}(4, 6) = 12 < 24\).</span> In standard
-			form it is <span class="nw">\(\Z/2 \oplus \Z/12\).</span>
+			(a) No: <span class="nw">\(\gcd(6, 10) = 2\),</span> so every element has order at most <span class="nw">\(\operatorname{lcm}(6, 10) = 30 < 60\).</span> Since
+			\(\Z/6 \cong \Z/2 \oplus \Z/3\) and <span class="nw">\(\Z/3 \oplus \Z/10 \cong \Z/30\),</span> the standard form is <span class="nw">\(\Z/2 \oplus \Z/30\).</span>
 		</p>
 		<p>
-			(b) <span class="nw">\(\Z/8\),</span> \(\Z/2 \oplus \Z/4\) and <span class="nw">\(\Z/2 \oplus \Z/2 \oplus \Z/2\).</span> An element of order two is a nonzero
+			(b) An element of order two is a nonzero
 			\(x\) with <span class="nw">\(2x = 0\).</span> In \(\Z/8\) there is one <span class="nw">(\(4\));</span> in \(\Z/2 \oplus \Z/4\) there are three <span class="nw">(\((1, 0)\),</span>
-			<span class="nw">\((0, 2)\),</span> <span class="nw">\((1, 2)\));</span> in \((\Z/2)^3\) all seven nonzero elements. Since isomorphisms preserve orders, the three
-			groups are different.
+			<span class="nw">\((0, 2)\),</span> <span class="nw">\((1, 2)\));</span> in \(\Z/2 \oplus \Z/2 \oplus \Z/2\) all seven nonzero elements. Since isomorphisms
+			preserve orders, the three groups are different.
 		</p>
 	{/snippet}
 </Exercise>
 
 <Exercise level={2} title="A boundary teaser">
 	<p>
-		A triangle has vertices \(0, 1, 2\) and edges \(a\) from \(0\) to <span class="nw">\(1\),</span> \(b\) from \(1\) to <span class="nw">\(2\),</span> and \(c\) from
-		\(0\) to \(2\) (as in Figure 1.4.6). Define a homomorphism \(\partial\) from \(\Z[a, b, c]\) to the free abelian group
-		on the vertices \(v_0, v_1, v_2\) by saying where each edge goes: an edge from \(p\) to \(q\) goes to \(v_q - v_p\)
+		A triangle has vertices \(v_0, v_1, v_2\) and edges \(a\) from \(v_0\) to <span class="nw">\(v_1\),</span> \(b\) from \(v_1\) to <span class="nw">\(v_2\),</span> and \(c\) from
+		\(v_0\) to \(v_2\) (as in Figure 1.4.6). Define a homomorphism \(\partial\) from \(\Z[a, b, c]\) to the free abelian group
+		on the vertices, \(\Z[v_0, v_1, v_2]\), by saying where each edge goes: an edge from \(p\) to \(q\) goes to \(q - p\)
 		(“end minus start”). Compute \(\partial(a + b - c)\) and <span class="nw">\(\partial(a + b)\).</span> What do the answers mean?
 	</p>
 	{#snippet solution()}
@@ -1219,7 +1228,7 @@
 <Exercise level={3} title="Exact or not?">
 	<p>
 		(a) Check that \(0 \to \Z \xrightarrow{\times 3} \Z \xrightarrow{\bmod 3} \Z/3 \to 0\) is exact at each of its three
-		middle spots. (b) Is \(\Z/8 \xrightarrow{\times 4} \Z/8 \xrightarrow{\times 4} \Z/8\) exact in the middle? If not,
+		inner spots. (b) Is \(\Z/8 \xrightarrow{\times 4} \Z/8 \xrightarrow{\times 4} \Z/8\) exact in the middle? If not,
 		compute <span class="nw">\(\ker / \im\).</span>
 	</p>
 	{#snippet solution()}

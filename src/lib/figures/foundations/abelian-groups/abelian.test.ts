@@ -65,6 +65,9 @@ describe('Smith normal form with transforms', () => {
 		expect(name([[2]])).toBe('\\mathbb{Z}/2');
 		// ℤ/4 ⊕ ℤ/6 ≅ ℤ/2 ⊕ ℤ/12
 		expect(name([[4, 0], [0, 6]])).toBe('\\mathbb{Z}/2 \\oplus \\mathbb{Z}/12');
+		// exercise: ℤ/6 ⊕ ℤ/10 ≅ ℤ/2 ⊕ ℤ/30, and ℤ²/⟨(1,2)⟩ ≅ ℤ
+		expect(name([[6, 0], [0, 10]])).toBe('\\mathbb{Z}/2 \\oplus \\mathbb{Z}/30');
+		expect(name([[1], [2]])).toBe('\\mathbb{Z}');
 		// a presentation with a redundant generator: ⟨a, b | a − 2b = 0⟩ ≅ ℤ
 		expect(name([[1], [-2]])).toBe('\\mathbb{Z}');
 		// exercise: ⟨a, b, c | a + b + c = 0, 2a + 2b = 0⟩ ≅ ℤ ⊕ ℤ/2
@@ -137,6 +140,19 @@ describe('lattice quotients ℤ²/⟨v, w⟩', () => {
 });
 
 describe('direct sums and exactness facts used in the text', () => {
+	it('the numbers in the grid of Figure 1.4.5 solve the remainder puzzles of the text', () => {
+		const answers = (ms: number[], rs: number[], below: number) =>
+			Array.from({ length: below }, (_, x) => x).filter((x) => ms.every((m, i) => x % m === rs[i]));
+		expect(answers([3, 5, 7], [2, 3, 2], 105)).toEqual([23]);
+		expect(answers([3, 5], [2, 3], 15)).toEqual([8]);
+	});
+	it('the three abelian groups with eight elements have 1, 3 and 7 elements of order two', () => {
+		const count = (ds: number[]) => {
+			const els = ds.reduce<number[][]>((acc, d) => acc.flatMap((e) => Array.from({ length: d }, (_, x) => [...e, x])), [[]]);
+			return els.filter((e) => e.some((x) => x) && e.every((x, i) => (2 * x) % ds[i] === 0)).length;
+		};
+		expect([count([8]), count([2, 4]), count([2, 2, 2])]).toEqual([1, 3, 7]);
+	});
 	it('ℤ/m ⊕ ℤ/n is cyclic exactly when gcd(m, n) = 1 (the element (1,1) has order lcm)', () => {
 		for (let m = 1; m <= 9; m++)
 			for (let n = 1; n <= 9; n++) {
