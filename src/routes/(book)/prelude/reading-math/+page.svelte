@@ -749,7 +749,7 @@
 	very generous one.
 </p>
 
-<Figure title="Levels of sameness" hint="Choose a pair · see which signs may stand between them" num="0.2.9">
+<Figure title="Levels of sameness" hint="Choose a pair · drag to turn the shapes · see which signs may stand between them" num="0.2.9">
 	<SamenessLadder />
 	{#snippet caption()}
 		From strict to loose: equal, isomorphic (for spaces, homeomorphic), homotopy equivalent. A pair that passes one test passes

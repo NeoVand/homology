@@ -2,12 +2,16 @@
 	// Levels of sameness. Choose a pair of things and see which of =, ≅, ≃ hold
 	// between them: whatever passes a strict test passes the looser ones too.
 	// The signs := and ∼, which do different jobs, stand apart below.
-	import Svg from '$lib/components/svg/Svg.svelte';
-	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
+	// The two things stand side by side in glass; one drag turns both, each about its own centre.
+	import type * as THREE_NS from 'three';
+	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Mark from '$lib/components/ui/Mark.svelte';
 	import { t } from '$lib/i18n';
 	import { renderMathInText, tex } from '$lib/katex/render';
+	import { mug } from '$lib/three/everyday';
+	import { glassMesh, glowPoint, glowTube } from '$lib/three/materials';
+	import { annulus, disk, surfaceGeometry, torus } from '$lib/three/surfaces';
 	import { pairs, type ShapeName } from './sameness';
 
 	let pid = $state('mug');
@@ -64,58 +68,135 @@
 			? t('None of the three signs may stand here.', 'هیچ‌یک از این سه نماد نمی‌تواند اینجا بنشیند.')
 			: t(`The strictest sign that may stand here: “${rungs[first].say}”.`, `سخت‌گیرترین نمادی که می‌تواند اینجا بنشیند: «${rungs[first].say}».`)
 	);
-</script>
 
-{#snippet shape(s: ShapeName, x: number)}
-	<g transform="translate({x} 86)">
-		{#if s === 'set12' || s === 'set21'}
-			<SvgTeX x={0} y={0} tex={s === 'set12' ? '\\{1,\\,2\\}' : '\\{2,\\,1\\}'} size={34} color="var(--ink-bright)" w={150} h={60} />
-		{:else if s === 'mug'}
-			<path d="M 34 -26 C 82 -34 82 34 30 26" class="handle" />
-			<path d="M 34 -26 C 82 -34 82 34 30 26" class="handle-in" />
-			<path d="M -46 -42 L -40 40 A 40 11 0 0 0 40 40 L 46 -42 Z" class="under" />
-			<path d="M -46 -42 L -40 40 A 40 11 0 0 0 40 40 L 46 -42 Z" class="body" />
-			<ellipse cx="0" cy="-42" rx="46" ry="13" class="rim" />
-			<path d="M -39 -40 A 39 9 0 0 0 39 -40 A 42 11 0 0 0 -39 -40 Z" class="coffee" />
-		{:else if s === 'doughnut'}
-			<ellipse cx="0" cy="0" rx="78" ry="48" class="body" />
-			<path d="M -32 -7 Q 0 18 32 -7" class="crease" />
-			<path d="M -24 -1.5 Q 0 -20 24 -1.5 Q 0 13 -24 -1.5 Z" class="hole" />
-		{:else if s === 'ring'}
-			<path d="M -58 0 A 58 58 0 1 0 58 0 A 58 58 0 1 0 -58 0 Z M -28 0 A 28 28 0 1 1 28 0 A 28 28 0 1 1 -28 0 Z" class="flat" fill-rule="evenodd" />
-			<circle r="43" class="core" />
-		{:else if s === 'circle'}
-			<circle r="43" class="curve" />
-		{:else if s === 'disk'}
-			<circle r="50" class="flat" />
-		{:else}
-			<circle r="6" class="pt" />
-		{/if}
-	</g>
-{/snippet}
+	// ── the shapes ──
+	const SETS: Partial<Record<ShapeName, string>> = { set12: '\\{1,\\,2\\}', set21: '\\{2,\\,1\\}' };
+	let show: ((a: ShapeName, b: ShapeName) => void) | null = null;
+	$effect(() => {
+		const { a, b } = pair;
+		show?.(a, b);
+	});
+
+	function setup({ THREE, scene, camera, container, invalidate }: SceneContext) {
+		const round = (r: number) => {
+			class Round extends THREE.Curve<THREE_NS.Vector3> {
+				override getPoint(t: number, p = new THREE.Vector3()) {
+					return p.set(r * Math.cos(2 * Math.PI * t), 0, r * Math.sin(2 * Math.PI * t));
+				}
+			}
+			return new Round();
+		};
+		const ringAt = (r: number, radius: number, intensity = 1, halo = true) =>
+			glowTube(round(r), { color: 0xa9c8ff, radius, segments: 160, closed: true, intensity, halo, xray: 0 });
+		const glass = { opacity: 0.96, gridStrength: 0.26 };
+		const make: Record<Exclude<ShapeName, 'set12' | 'set21'>, () => THREE_NS.Object3D> = {
+			mug() {
+				const g = new THREE.Group();
+				const m = glassMesh(mug().geometry(), { ...glass, grid: [24, 12] });
+				m.position.x = -0.42;
+				g.add(m);
+				g.scale.setScalar(0.96);
+				return g;
+			},
+			doughnut() {
+				const g = glassMesh(surfaceGeometry(torus(0.98, 0.46), 160, 64), { ...glass, grid: [36, 14], hue: 0.1 });
+				g.rotation.x = 0.16;
+				return g;
+			},
+			ring() {
+				const g = new THREE.Group();
+				g.add(glassMesh(surfaceGeometry(annulus(0.55, 1.35), 128, 12), { ...glass, grid: [36, 4], hue: 0.08 }));
+				g.add(ringAt(0.55, 0.014, 1, false), ringAt(1.35, 0.014, 1, false));
+				return g;
+			},
+			circle: () => ringAt(0.95, 0.036),
+			disk() {
+				const g = new THREE.Group();
+				g.add(glassMesh(surfaceGeometry(disk(1.2), 128, 16), { ...glass, grid: [24, 5], hue: 0.08 }), ringAt(1.2, 0.014, 1, false));
+				return g;
+			},
+			point: () => glowPoint([0, 0, 0], { color: 0xa9c8ff, size: 0.09, halo: 9, xray: 0 })
+		};
+		// flat shapes lean a little, so that turning them shows
+		const lean: Partial<Record<ShapeName, number>> = { ring: 0.2, circle: 0.2, disk: 0.2 };
+		const slots = [new THREE.Group(), new THREE.Group()];
+		scene.add(...slots);
+		const made = new Map<string, THREE_NS.Object3D>();
+		const get = (s: ShapeName, side: number) => {
+			if (s === 'set12' || s === 'set21') return null;
+			const key = s + side;
+			let o = made.get(key);
+			if (!o) {
+				o = new THREE.Group();
+				o.add(make[s]());
+				o.rotation.z = lean[s] ?? 0;
+				slots[side].add(o);
+				made.set(key, o);
+			}
+			return o;
+		};
+		show = (a, b) => {
+			for (const o of made.values()) o.visible = false;
+			[a, b].forEach((s, side) => {
+				const o = get(s, side);
+				if (o) o.visible = true;
+			});
+			invalidate();
+		};
+		show(pair.a, pair.b);
+
+		// the camera goes round, and the two shapes keep their places on the plate
+		const right = new THREE.Vector3();
+		const ahead = new THREE.Vector3();
+		const there = new THREE.Vector3();
+		const place = () => {
+			const halfH = Math.tan((camera.fov * Math.PI) / 360) * camera.position.length();
+			const halfW = halfH * camera.aspect;
+			right.setFromMatrixColumn(camera.matrixWorld, 0);
+			camera.getWorldDirection(ahead);
+			// each shape fits in its half, clear of the sign in the middle
+			const size = Math.min(1, (halfW * (0.5 - 56 / container.clientWidth)) / 1.42);
+			slots.forEach((g, side) => {
+				g.position.copy(right).multiplyScalar((side ? 0.5 : -0.5) * halfW);
+				g.scale.setScalar(size);
+				// seen as if it stood in the middle, not from the side
+				g.quaternion.setFromUnitVectors(ahead, there.copy(g.position).sub(camera.position).normalize());
+			});
+			return false;
+		};
+		return {
+			update: place,
+			dispose() {
+				show = null;
+			}
+		};
+	}
+</script>
 
 <div class="ladder">
 	<div class="pick">
 		<Segmented bind:value={pid} options={all.map((p) => ({ value: p.id, label: p.label }))} label={t('Choose a pair', 'یک جفت انتخاب کنید')} />
 	</div>
-	<Svg viewBox="0 0 560 172" maxHeight={230} label={t(`${pair.names[0]}; ${pair.names[1]}. ${verdict}`, `${pair.names[0]}؛ ${pair.names[1]}. ${verdict}`)}>
-		<defs>
-			<linearGradient id="sl-body" x1="0" y1="0" x2="1" y2="1">
-				<stop offset="0" stop-color="#8fb8ff" stop-opacity="0.75" />
-				<stop offset="0.5" stop-color="#8d7df0" stop-opacity="0.55" />
-				<stop offset="1" stop-color="#4b3aa8" stop-opacity="0.6" />
-			</linearGradient>
-		</defs>
-		{@render shape(pair.a, 128)}
-		{@render shape(pair.b, 432)}
-		{#if first < 3}
-			<SvgTeX x={280} y={84} tex={rungs[first].sym} size={46} color="var(--gold-bright)" w={90} h={70} />
-		{:else}
-			<SvgTeX x={280} y={84} tex={'\\not\\simeq'} size={46} color="var(--rose)" w={90} h={70} />
-		{/if}
-		<text x="128" y="166" class="nm" text-anchor="middle">{pair.names[0]}</text>
-		<text x="432" y="166" class="nm" text-anchor="middle">{pair.names[1]}</text>
-	</Svg>
+	<div class="stage" class:plain={SETS[pair.a]} dir="ltr">
+		<Scene3D
+			{setup}
+			height={210}
+			animate
+			camera={{ position: [0, 9.4, 18.6], target: [0, 0, 0], fov: 9 }}
+			controls={{ autoRotate: true, autoRotateSpeed: 1.4 }}
+			label={t('The two things side by side. Drag to turn them, each about its own centre.', 'دو شیء در کنار هم. بکشید تا بچرخند، هر یک دور مرکز خودش.')}
+		>
+			<div class="signs">
+				<span class="set">{#if SETS[pair.a]}{@html tex(SETS[pair.a]!)}{/if}</span>
+				<span class="sign" class:none={first === 3}>{@html tex(first < 3 ? rungs[first].sym : '\\not\\simeq')}</span>
+				<span class="set">{#if SETS[pair.b]}{@html tex(SETS[pair.b]!)}{/if}</span>
+			</div>
+		</Scene3D>
+		<div class="names ui">
+			<span dir="auto">{pair.names[0]}</span>
+			<span dir="auto">{pair.names[1]}</span>
+		</div>
+	</div>
 
 	<div class="spectrum ui" aria-hidden="true">
 		<span>{t('strict', 'سخت‌گیر')}</span>
@@ -158,73 +239,45 @@
 		justify-content: center;
 		margin-bottom: 0.9rem;
 	}
-	.body {
-		fill: url(#sl-body);
-		stroke: #cdd8ff;
-		stroke-width: 1.8;
+	/* two sets are only written down: nothing to turn */
+	.stage.plain :global(.tools) {
+		display: none;
 	}
-	.under {
-		fill: #0b1122;
+	.signs {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+		justify-items: center;
+		color: var(--ink-bright);
+		pointer-events: none !important;
 	}
-	.rim {
-		fill: #26305a;
-		stroke: #cdd8ff;
-		stroke-width: 1.8;
+	.set {
+		font-size: 2rem;
 	}
-	.coffee {
-		fill: #7a5232;
+	.sign {
+		font-size: 2.9rem;
+		line-height: 1;
+		color: var(--gold-bright);
 	}
-	.handle,
-	.handle-in {
-		fill: none;
-		stroke: #cdd8ff;
-		stroke-width: 15;
-		stroke-linecap: round;
+	.sign.none {
+		color: var(--rose);
 	}
-	.handle-in {
-		stroke: #6d64c4;
-		stroke-width: 11.6;
-	}
-	.crease {
-		fill: none;
-		stroke: #cdd8ff;
-		stroke-width: 1.8;
-		stroke-linecap: round;
-	}
-	.hole {
-		fill: #0b1122;
-		stroke: #cdd8ff;
-		stroke-width: 1.4;
-	}
-	.flat {
-		fill: rgba(116, 169, 255, 0.3);
-		stroke: #a9c8ff;
-		stroke-width: 2;
-	}
-	.core {
-		fill: none;
-		stroke: rgba(228, 238, 255, 0.5);
-		stroke-width: 1.4;
-		stroke-dasharray: 3 5;
-	}
-	.curve {
-		fill: none;
-		stroke: #a9c8ff;
-		stroke-width: 3.2;
-		filter: drop-shadow(0 0 5px rgba(116, 169, 255, 0.7));
-	}
-	.pt {
-		fill: #a9c8ff;
-		filter: drop-shadow(0 0 6px rgba(116, 169, 255, 0.9));
-	}
-	.nm {
-		font-family: var(--font-ui);
-		font-size: 14px !important;
-		fill: var(--ink-dim) !important;
+	.names {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		margin-top: 0.3rem;
+		text-align: center;
+		font-size: 0.86rem;
+		color: var(--ink-dim);
 	}
 	@container figure (max-width: 34rem) {
-		.nm {
-			font-size: 21px !important;
+		.set {
+			font-size: 1.6rem;
+		}
+		.sign {
+			font-size: 2.2rem;
 		}
 	}
 	.spectrum {
