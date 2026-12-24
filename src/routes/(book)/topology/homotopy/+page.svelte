@@ -780,10 +780,10 @@
 			\(\beta\), so winding numbers add: the map is a homomorphism. It is onto, because \(\omega_n\) has winding number \(n\). And it is
 			one-to-one, because a loop with winding number \(n\) can be slid onto \(\omega_n\): straighten its lift into a straight ramp from
 			\(0\) to \(n\) — the staircase is a line, so the straight-line film works there — and project the film back down, as in
-			Figure 2.3.6. In particular only
-			the class of the constant loop \(\omega_0\) goes to \(0\).
+			Figure 2.3.6.
 		</li>
 	</ol>
+	<p>In particular, only the class of the constant loop \(\omega_0\) goes to \(0\).</p>
 </Proof>
 
 <p>

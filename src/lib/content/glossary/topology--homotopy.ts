@@ -51,7 +51,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'convex-set',
 		term: 'Convex set',
-		def: 'A subset of \\(\\R^n\\) that contains the straight segment between any two of its points, like a disk or a ball. Convex sets are contractible.',
+		def: 'A subset of \\(\\R^n\\) that contains the straight segment between any two of its points, like a disk or a ball. Every non-empty convex set is contractible.',
 		chapter,
 		see: ['contractible']
 	},

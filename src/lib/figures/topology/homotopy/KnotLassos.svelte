@@ -157,7 +157,7 @@
 		role="group"
 		aria-label={t(
 			'A trefoil knot drawn with three arcs. Around each arc is a small loop, a lasso, labelled x, y or z. The three crossings can be selected to slide a lasso under the strand on top and read the relation there; in the second mode each arc is sent to a flip of a triangle and each crossing shows whether its relation holds.',
-			'گرهٔ سه‌پر با سه کمان. دور هر کمان طوقهٔ کوچکی، یک کمند، هست با نام x یا y یا z. با انتخاب هر یک از سه تقاطع می‌شود کمندی را از زیرِ رشتهٔ رویی لغزاند و رابطهٔ آنجا را خواند؛ در حالت دوم هر کمان به یکی از سه پشت‌ورو کردنِ مثلث فرستاده می‌شود و هر تقاطع نشان می‌دهد که رابطه‌اش برقرار است یا نه.'
+			'گرهٔ سه‌پَر با سه کمان. دور هر کمان طوقهٔ کوچکی، یک کمند، هست با نام x یا y یا z. با انتخاب هر یک از سه تقاطع می‌شود کمندی را از زیرِ رشتهٔ رویی لغزاند و رابطهٔ آنجا را خواند؛ در حالت دوم هر کمان به یکی از سه پشت‌ورو کردنِ مثلث فرستاده می‌شود و هر تقاطع نشان می‌دهد که رابطه‌اش برقرار است یا نه.'
 		)}
 	>
 		<!-- what lies beneath the strings -->
@@ -277,14 +277,14 @@
 			</p>
 		{:else if isFa()}
 			<p class="good">
-				همهٔ تقاطع‌ها درست‌اند، و پشت‌ورو کردن‌ها با هم جابه‌جا نمی‌شوند: <TeX tex={`${flips[0].tex}${flips[1].tex} \\ne ${flips[1].tex}${flips[0].tex}`} />. پس
-				کمندها هم نمی‌توانند جابه‌جا شوند: <TeX tex="xy \ne yx" />. دور دایره‌ای بی‌گره، هر طوقه توانی از یک کمند است و همه با هم جابه‌جا
-				می‌شوند. گرهٔ سه‌پر واقعاً گره خورده است.
+				همهٔ تقاطع‌ها درست‌اند، و پشت‌ورو کردن‌ها با هم جابه‌جا نمی‌شوند: <span class="nw"><TeX tex={`${flips[0].tex}${flips[1].tex} \\ne ${flips[1].tex}${flips[0].tex}`} />.</span> پس
+				کمندها هم نمی‌توانند جابه‌جا شوند: <span class="nw"><TeX tex="xy \ne yx" />.</span> دور دایره‌ای بی‌گره، هر طوقه توانی از یک کمند است و همه با هم جابه‌جا
+				می‌شوند. گرهٔ سه‌پَر واقعاً گره خورده است.
 			</p>
 		{:else}
 			<p class="good">
-				Every crossing checks out, and the flips do not commute: <TeX tex={`${flips[0].tex}${flips[1].tex} \\ne ${flips[1].tex}${flips[0].tex}`} />. So
-				the lassos cannot commute either: <TeX tex="xy \ne yx" />. Around an unknotted circle every loop is a power of one lasso, and they all
+				Every crossing checks out, and the flips do not commute: <span class="nw"><TeX tex={`${flips[0].tex}${flips[1].tex} \\ne ${flips[1].tex}${flips[0].tex}`} />.</span> So
+				the lassos cannot commute either: <span class="nw"><TeX tex="xy \ne yx" />.</span> Around an unknotted circle every loop is a power of one lasso, and they all
 				commute. The trefoil is really knotted.
 			</p>
 		{/if}

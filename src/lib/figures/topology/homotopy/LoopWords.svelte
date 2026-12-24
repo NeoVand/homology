@@ -253,7 +253,7 @@
 				onclick={() => removeAt(i)}><TeX tex={letterTeX[x]} /></button
 			>
 		{:else}
-			<span class="empty">{t('the empty word: stay at', 'واژهٔ تهی: ماندن در')} <TeX tex="x_0" /></span>
+			<span class="empty" dir={isFa() ? 'rtl' : 'ltr'}>{t('the empty word: stay at', 'واژهٔ تهی: ماندن در')} <TeX tex="x_0" /></span>
 		{/each}
 	</div>
 	<div class="keys">
@@ -380,6 +380,10 @@
 		min-width: 10rem;
 		min-height: 2rem;
 		align-items: center;
+		direction: ltr; /* words are read from left to right in both editions */
+	}
+	:global([dir='rtl']) .chips {
+		justify-content: flex-end;
 	}
 	/* the word: letters set like type, each one removable */
 	.chip {
@@ -416,6 +420,7 @@
 	.keys {
 		display: flex;
 		gap: 0.3rem;
+		direction: ltr;
 	}
 	.key {
 		display: inline-flex;
