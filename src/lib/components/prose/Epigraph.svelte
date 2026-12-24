@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
+	import { isFa, isolateMath, t } from '$lib/i18n';
 	import type { Snippet } from 'svelte';
 	let { author, source = '', children }: { author: string; source?: string; children: Snippet } = $props();
 </script>
@@ -8,7 +8,7 @@
 	<p class="q">{@render children()}</p>
 	<footer class="ui">
 		<span class="dash">—</span>
-		<span class="who">{author}</span>{#if source}<span class="src">{t(', ', '، ')}{source}</span>{/if}
+		<span class="who">{author}</span>{#if source}<span class="src">{t(', ', '، ')}{isFa() ? isolateMath(source) : source}</span>{/if}
 	</footer>
 </blockquote>
 

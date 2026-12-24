@@ -218,7 +218,9 @@
 	.k-proof::before {
 		display: none;
 	}
-	.k-proof .c-body :global(> :last-child::after) {
+	/* the end mark closes the last line, also when that line is a list item */
+	.k-proof .c-body :global(> :last-child:not(ul, ol)::after),
+	.k-proof .c-body :global(> :is(ul, ol):last-child > li:last-child::after) {
 		content: '∎';
 		float: inline-end;
 		color: var(--gold);
