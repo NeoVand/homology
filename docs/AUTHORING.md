@@ -483,6 +483,9 @@ radius r = L/2 — convert in the UI.
   a primary/trustworthy source. If you can't verify, don't quote. No invented or
   misattributed quotes (e.g. "Point set topology is a disease…" is misattributed
   — never use it).
+- Portraits in history boxes (`people="bott,hirzebruch"`): a new drawing in `static/portraits` also needs an
+  entry in `$lib/content/people` and its three numbers (crown, chin, middle of the head) in
+  `$lib/content/portraits`; from these every portrait is framed inside the box with heads of the same size.
 - History boxes: dates and names must be right; prefer one vivid, accurate
   detail over a list.
 - Further reading: real books, papers, notes and videos with working URLs, taken

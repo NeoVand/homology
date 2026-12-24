@@ -1,11 +1,14 @@
 <script lang="ts">
-	// Portraits for a history box: large gold-line drawings centred at the top
-	// of the box, fading down into it, each with its name and dates beneath.
-	// The drawings are on pure black and blend with the screen mode, so the
-	// black vanishes into the box and only the gold drawing shows.
+	// Portraits for a history box: large gold-line drawings side by side at the
+	// top of the box, fading down into it, each with its name and dates beneath.
+	// Every portrait has a frame of its own, inside the box, and is laid into it
+	// so that people side by side have heads of the same size at the same height
+	// (the numbers are in $lib/content/portraits). The drawings are on black and
+	// blend with the screen mode, so the black vanishes and only the gold shows.
 	import { t } from '$lib/i18n';
 	import { asset } from '$app/paths';
 	import { people, biographyLink } from '$lib/content/people';
+	import { FRAME, heads, place, trims } from '$lib/content/portraits';
 
 	let { keys }: { keys: string[] } = $props();
 
@@ -13,22 +16,27 @@
 		keys.map((k) => {
 			const p = people[k];
 			if (!p) throw new Error(`[Portraits] unknown person "${k}"`);
-			return p;
+			const at = place(heads[k], keys.length > 1);
+			const css = `width:${100 * at.size}%;left:${100 * at.left}%;top:${(100 * at.top) / FRAME.height}%${trims[k] ? `;clip-path:${trims[k]}` : ''}`;
+			return { ...p, css };
 		})
 	);
 </script>
 
-<div class="pt" class:many={list.length > 1}>
+<div class="pt" class:many={list.length > 1} style="--n:{list.length}">
 	{#each list as p (p.key)}
 		<div class="col">
-			<img
-				src={asset(`/portraits/${p.key}.webp`)}
-				alt={t(`Drawing of ${p.name}${p.imagined ? ', after a later imagined likeness' : ''}`, `نقاشیِ چهرهٔ ${p.name}${p.imagined ? '، از روی چهره‌ای خیالی متعلق به دوره‌های بعد' : ''}`)}
-				width="560"
-				height="560"
-				loading="lazy"
-				decoding="async"
-			/>
+			<div class="frame" style="aspect-ratio:1 / {FRAME.height}">
+				<img
+					src={asset(`/portraits/${p.key}.webp`)}
+					alt={t(`Drawing of ${p.name}${p.imagined ? ', after a later imagined likeness' : ''}`, `نقاشیِ چهرهٔ ${p.name}${p.imagined ? '، از روی چهره‌ای خیالی متعلق به دوره‌های بعد' : ''}`)}
+					style={p.css}
+					width="560"
+					height="560"
+					loading="lazy"
+					decoding="async"
+				/>
+			</div>
 			<a class="who" href={biographyLink(p)} target="_blank" rel="noopener" title={t(`Biography of ${p.name}`, `زندگی‌نامهٔ ${p.name}`)}>
 				<span class="nm">{p.name}</span>
 				<span class="dt ui">{p.dates}</span>
@@ -38,31 +46,42 @@
 </div>
 
 <style>
+	/* the row never leaves the text column of the box */
 	.pt {
-		display: flex;
+		display: grid;
+		grid-template-columns: repeat(var(--n), minmax(0, 17rem));
 		justify-content: center;
 		margin-block: -0.4rem 1rem;
-		margin-inline: -1.35rem -1.3rem;
 	}
 	.col {
-		flex: 0 1 17rem;
 		min-width: 0;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 	}
-	.many .col {
-		margin-inline: -0.8rem;
-	}
-	img {
-		display: block;
+	/* the blend is on the frame, not on the picture: a mask closes off what is inside it */
+	.frame {
+		position: relative;
 		width: 100%;
+		overflow: hidden;
+		mix-blend-mode: screen;
+		--fade: linear-gradient(to right, transparent, #000 13%, #000 87%, transparent), linear-gradient(to bottom, #000 62%, transparent 97%);
+		-webkit-mask-image: var(--fade);
+		mask-image: var(--fade);
+		-webkit-mask-composite: source-in;
+		mask-composite: intersect;
+	}
+	/* a shoulder or a sleeve cut off by the edge of the picture fades out before it */
+	.frame img {
+		position: absolute;
+		max-width: none;
 		height: auto;
 		aspect-ratio: 1;
-		object-fit: cover;
-		mix-blend-mode: screen;
-		-webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 97%);
-		mask-image: linear-gradient(to bottom, #000 58%, transparent 97%);
+		--fade: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, #000 74%, transparent 99%);
+		-webkit-mask-image: var(--fade);
+		mask-image: var(--fade);
+		-webkit-mask-composite: source-in;
+		mask-composite: intersect;
 	}
 	.who {
 		position: relative;
@@ -101,15 +120,8 @@
 	}
 	/* phones: one portrait a little smaller; two or three share the width */
 	@media (max-width: 30rem) {
-		.pt {
-			margin-inline: -0.95rem -1rem;
-		}
-		.col {
-			flex-basis: 13rem;
-		}
-		.many .col {
-			flex: 1 1 0;
-			margin-inline: -0.35rem;
+		.pt:not(.many) {
+			grid-template-columns: 13.5rem;
 		}
 		.who {
 			margin-top: -1.8rem;
