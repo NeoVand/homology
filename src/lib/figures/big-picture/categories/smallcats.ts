@@ -21,18 +21,17 @@ export interface CatArrow {
 	bend?: number;
 	/** loop size for endomorphisms */
 	loopR?: number;
+	/** where the label stands along the arrow (0 to 1, default the middle) … */
+	at?: number;
+	/** … and on which side of it: 1 left, −1 right of the direction of travel (default: the outside of the bend) */
+	side?: 1 | -1;
 }
 
 export interface SmallCategory {
-	id: string;
-	title: string;
-	blurb: string;
 	objects: CatObject[];
 	arrows: CatArrow[];
 	/** g ∘ f (first f, then g); null if not composable */
 	compose(g: string, f: string): string | null;
-	/** TeX for "g ∘ f" */
-	composeTeX?(g: string, f: string): string;
 }
 
 function byId(arrows: CatArrow[]) {
@@ -62,7 +61,7 @@ export function pathCategory(): SmallCategory {
 		{ id: 'g', tex: 'g', src: 'B', tgt: 'C', kind: 'gen', bend: 0.0 },
 		{ id: 'h', tex: 'h', src: 'C', tgt: 'D', kind: 'gen', bend: 0.08 },
 		{ id: 'k', tex: 'k', src: 'A', tgt: 'C', kind: 'gen', bend: -0.24 },
-		{ id: 'gf', tex: 'g\\circ f', src: 'A', tgt: 'C', kind: 'comp', bend: 0.02 },
+		{ id: 'gf', tex: 'g\\circ f', src: 'A', tgt: 'C', kind: 'comp', bend: 0.02, side: -1 },
 		{ id: 'hg', tex: 'h\\circ g', src: 'B', tgt: 'D', kind: 'comp', bend: 0.02 },
 		{ id: 'hk', tex: 'h\\circ k', src: 'A', tgt: 'D', kind: 'comp', bend: -0.2 },
 		{ id: 'hgf', tex: 'h\\circ g\\circ f', src: 'A', tgt: 'D', kind: 'comp', bend: -0.34 }
@@ -70,9 +69,6 @@ export function pathCategory(): SmallCategory {
 	const table: Record<string, string> = { 'g,f': 'gf', 'hg,f': 'hgf', 'h,g': 'hg', 'h,k': 'hk', 'h,gf': 'hgf' };
 	const A = byId(arrows);
 	return {
-		id: 'path',
-		title: 'A small category',
-		blurb: 'Four objects, four generating arrows, and every composite they force.',
 		objects,
 		arrows,
 		compose(g, f) {
@@ -89,38 +85,42 @@ export function pathCategory(): SmallCategory {
 /** The divisors of 12, with an arrow a → b exactly when a divides b. */
 export function divisorCategory(): SmallCategory {
 	const pos: Record<number, [number, number]> = {
-		1: [330, 330],
-		2: [220, 240],
-		3: [440, 240],
-		4: [110, 150],
-		6: [330, 150],
-		12: [220, 60]
+		1: [375, 335],
+		2: [235, 243],
+		3: [515, 243],
+		4: [95, 151],
+		6: [375, 151],
+		12: [235, 59]
 	};
 	const ds = [1, 2, 3, 4, 6, 12];
 	const objects: CatObject[] = ds.map((d) => ({ id: String(d), tex: String(d), x: pos[d][0], y: pos[d][1] }));
 	const hasse = new Set(['1|2', '1|3', '2|4', '2|6', '3|6', '4|12', '6|12']);
 	// identity loops point away from the arrows at each number, so their labels stay clear
-	const idLoop: Record<number, number> = { 1: Math.PI / 2, 2: Math.PI * 0.75, 3: 0, 4: Math.PI };
+	const idLoop: Record<number, number> = { 1: Math.PI / 2, 2: Math.PI, 3: 0, 4: Math.PI, 6: 0 };
+	// the composites: the two that would run through a number swing around it, the others are straight
+	const place: Record<string, Partial<CatArrow>> = {
+		'1|4': { bend: 0.4 },
+		'3|12': { bend: -0.4 },
+		'1|12': { at: 0.78, side: -1 },
+		'2|6': { at: 0.3, side: -1 },
+		'1|6': { side: -1, at: 0.32 },
+		'2|12': { side: 1 },
+		'1|2': { side: 1, at: 0.55 },
+		'3|6': { side: 1, at: 0.38 },
+		'1|3': { side: -1 },
+		'4|12': { side: 1 },
+		'6|12': { side: -1 },
+		'2|4': { side: -1, at: 0.6 }
+	};
 	const arrows: CatArrow[] = [];
 	for (const a of ds)
 		for (const b of ds)
 			if (b % a === 0) {
 				const id = `${a}|${b}`;
 				if (a === b) arrows.push({ id, tex: `${a}\\mid ${a}`, src: String(a), tgt: String(b), kind: 'id', bend: idLoop[a] ?? -Math.PI / 2, loopR: 12 });
-				else
-					arrows.push({
-						id,
-						tex: `${a}\\mid ${b}`,
-						src: String(a),
-						tgt: String(b),
-						kind: hasse.has(id) ? 'gen' : 'comp',
-						bend: hasse.has(id) ? 0 : id === '1|12' ? 0.32 : id === '2|12' ? -0.22 : id === '3|12' ? 0.22 : id === '1|4' ? -0.2 : 0.2
-					});
+				else arrows.push({ id, tex: `${a}\\mid ${b}`, src: String(a), tgt: String(b), kind: hasse.has(id) ? 'gen' : 'comp', bend: 0, ...place[id] });
 			}
 	return {
-		id: 'divisors',
-		title: 'Divisors of 12',
-		blurb: 'An arrow a → b means “a divides b”. Composition is the fact that divisibility is transitive.',
 		objects,
 		arrows,
 		compose(g, f) {
@@ -132,18 +132,15 @@ export function divisorCategory(): SmallCategory {
 	};
 }
 
-/** The rotations of an equilateral triangle: a group, seen as a category with one object. */
+/** The rotations of an equilateral triangle, r being a third of a turn anticlockwise: a group, seen as a category with one object. */
 export function rotationCategory(): SmallCategory {
-	const objects: CatObject[] = [{ id: '*', tex: '\\bigstar', x: 330, y: 200 }];
+	const objects: CatObject[] = [{ id: '*', tex: '\\bigstar', x: 215, y: 205 }];
 	const arrows: CatArrow[] = [
-		{ id: 'r0', tex: 'e', src: '*', tgt: '*', kind: 'id', bend: Math.PI / 2, loopR: 30 },
-		{ id: 'r1', tex: 'r', src: '*', tgt: '*', kind: 'gen', bend: -Math.PI * 0.75, loopR: 44 },
-		{ id: 'r2', tex: 'r^2', src: '*', tgt: '*', kind: 'gen', bend: -Math.PI * 0.25, loopR: 44 }
+		{ id: 'r0', tex: 'e', src: '*', tgt: '*', kind: 'id', bend: Math.PI / 2, loopR: 42 },
+		{ id: 'r1', tex: 'r', src: '*', tgt: '*', kind: 'gen', bend: -Math.PI * 0.77, loopR: 58 },
+		{ id: 'r2', tex: 'r^2', src: '*', tgt: '*', kind: 'gen', bend: -Math.PI * 0.23, loopR: 58 }
 	];
 	return {
-		id: 'rotations',
-		title: 'Rotations of a triangle',
-		blurb: 'One object; the arrows are the three rotations, and composing is doing one rotation after another.',
 		objects,
 		arrows,
 		compose(g, f) {

@@ -8,17 +8,21 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { isolateMath, num, t } from '$lib/i18n';
 	import { presets, type SmallCategory, type CatArrow } from './smallcats';
-	import { arrow, loop, animate } from './diagram';
+	import { arrow, beside, loop, quad, animate, type Pt } from './diagram';
 
 	type PresetId = keyof typeof presets;
 	let presetId = $state<PresetId>('path');
 	let cat = $derived<SmallCategory>(presets[presetId]());
 	let path = $state<string[]>([]);
 	let revealed = $state<Set<string>>(new Set());
-	let note = $state('');
+	/** the two objects that do not match, after a click that cannot be composed */
+	let clash = $state<{ ends: string; starts: string } | null>(null);
 	let draw = $state(1); // 0 → 1 while the composite arrow draws itself
+	let turned = $state(0); // how far the triangle of the third tab has turned (degrees, anticlockwise)
 	let cancel: (() => void) | null = null;
+	let cancelTurn: (() => void) | null = null;
 	// On a narrow plate the drawing is cropped and scaled down; the labels are scaled up (ls ≥ 1)
 	// so that they stay readable (ls ≈ 1.7 for the widest drawing on a phone).
 	let width = $state(660);
@@ -29,16 +33,21 @@
 	const drawOrder = $derived([...cat.arrows].sort((a, b) => rank[a.kind] - rank[b.kind]));
 	const arrById = $derived(new Map(cat.arrows.map((a) => [a.id, a])));
 
-	function geom(a: CatArrow) {
-		const s = objById.get(a.src)!;
-		const t = objById.get(a.tgt)!;
+	function geom(a: CatArrow): { d: string; label: Pt; badge: Pt } {
+		const from = objById.get(a.src)!;
+		const to = objById.get(a.tgt)!;
 		if (a.src === a.tgt) {
-			const g = loop([s.x, s.y], a.bend ?? -Math.PI / 2, a.loopR ?? 16, 0.55, presetId === 'rotations' ? 26 : 19);
 			const ang = a.bend ?? -Math.PI / 2;
+			const g = loop([from.x, from.y], ang, a.loopR ?? 16, 0.55, presetId === 'rotations' ? 26 : 19);
 			const push = (ls - 1) * 12; // a larger label sits a little further out
-			return { ...g, label: [g.label[0] + push * Math.cos(ang), g.label[1] + push * Math.sin(ang)] as [number, number] };
+			return { ...g, label: [g.label[0] + push * Math.cos(ang), g.label[1] + push * Math.sin(ang)] };
 		}
-		return arrow([s.x, s.y], [t.x, t.y], a.bend ?? 0, 24, 26, 15 * Math.min(ls, 1.45));
+		const bend = a.bend ?? 0;
+		const off = 15 * Math.min(ls, 1.45);
+		const wide = presetId === 'divisors' ? 1.35 : 1; // "4 | 12" is wider than "f"
+		const g = arrow([from.x, from.y], [to.x, to.y], bend, 24, 26, off);
+		const side = a.side ?? (bend >= 0 ? 1 : -1);
+		return { d: g.d, label: beside(g, a.at ?? 0.5, side * off * wide), badge: quad(g.start, g.ctrl, g.end, (a.at ?? 0.5) < 0.45 ? 0.7 : 0.24) };
 	}
 
 	function fold(p: string[]): string | null {
@@ -48,26 +57,28 @@
 	}
 	const result = $derived(path.length >= 2 ? fold(path) : null);
 
+	const degrees = (id: string) => 120 * Number(id.slice(1));
+	function turnTo(from: number, to: number) {
+		cancelTurn?.();
+		cancelTurn = animate(800, (u) => (turned = from + (to - from) * u));
+	}
+
 	function pick(id: string) {
 		cancel?.();
 		const a = arrById.get(id)!;
-		if (path.length === 0 || path.length >= 3) {
-			path = [id];
-			note = '';
-			return;
+		const last = path.length ? arrById.get(path[path.length - 1])! : null;
+		const fits = !!last && path.length < 3 && last.tgt === a.src;
+		clash = last && path.length < 3 && !fits ? { ends: last.tgt, starts: a.src } : null;
+		const before = fits ? path : [];
+		path = [...before, id];
+		if (presetId === 'rotations') {
+			const done = before.reduce((s, x) => s + degrees(x), 0);
+			turnTo(done, done + degrees(id));
 		}
-		const last = arrById.get(path[path.length - 1])!;
-		if (last.tgt !== a.src) {
-			note = `not composable: ${last.id === a.id ? 'it' : 'the last arrow'} ends at ${objById.get(last.tgt)!.tex.replace('\\bigstar', '★')}, but this one starts at ${objById.get(a.src)!.tex.replace('\\bigstar', '★')}`;
-			path = [id];
-			return;
-		}
-		note = '';
-		path = [...path, id];
-		const r = fold(path);
+		const r = path.length >= 2 ? fold(path) : null;
 		if (r) {
 			draw = 0;
-			cancel = animate(800, (t) => (draw = t), () => {
+			cancel = animate(800, (u) => (draw = u), () => {
 				revealed = new Set([...revealed, r]);
 			});
 		}
@@ -75,9 +86,11 @@
 
 	function reset() {
 		cancel?.();
+		cancelTurn?.();
 		path = [];
-		note = '';
+		clash = null;
 		draw = 1;
+		turned = 0;
 	}
 	function changePreset() {
 		reset();
@@ -87,64 +100,90 @@
 	// ── readout ────────────────────────────────────────────────────────────
 	const tx = (id: string) => arrById.get(id)?.tex ?? id;
 	const objTex = (id: string) => objById.get(id)?.tex ?? id;
-	const paren = (t: string) => (/\\circ|\\mid/.test(t) ? `(${t})` : t);
+	const objText = (id: string) => (id === '*' ? '★' : presetId === 'divisors' ? num(+id) : id);
+	const paren = (s: string) => (/\\circ|\\mid/.test(s) ? `(${s})` : s);
 
 	/** join with “=”, dropping a term that only repeats the previous one */
-	function chain(parts: string[]): string {
+	function chain(parts: string[], first = ' = '): string {
 		const norm = (s: string) => s.replace(/[\s{}]/g, '').replace(/\\left|\\right/g, '');
 		const out: string[] = [];
 		for (const p of parts) if (!out.length || norm(out[out.length - 1]) !== norm(p)) out.push(p);
-		return out.join(' = ');
+		return out[0] + (out.length > 1 ? first + out.slice(1).join(' = ') : '');
 	}
 
 	const readout = $derived.by(() => {
 		if (path.length === 0) return '';
 		const a0 = arrById.get(path[0])!;
-		if (path.length === 1) return `${tx(a0.id)}\\colon ${objTex(a0.src)} \\to ${objTex(a0.tgt)}`;
+		if (path.length === 1) return `${paren(tx(a0.id))}\\colon ${objTex(a0.src)} \\to ${objTex(a0.tgt)}`;
 		if (path.length === 2 && result) {
 			const [f, g] = path;
 			const r = arrById.get(result)!;
 			return `${chain([`${paren(tx(g))}\\circ ${paren(tx(f))}`, tx(result)])}\\colon ${objTex(r.src)}\\to ${objTex(r.tgt)}`;
 		}
 		if (path.length === 3 && result) {
-			const [f, g, h] = path;
-			const hg = cat.compose(h, g)!;
-			const gf = cat.compose(g, f)!;
-			return chain([
-				`(${tx(h)}\\circ ${tx(g)})\\circ ${tx(f)}`,
-				`${paren(tx(hg))}\\circ ${paren(tx(f))}`,
-				tx(result),
-				`${paren(tx(h))}\\circ ${paren(tx(gf))}`,
-				`${tx(h)}\\circ(${tx(g)}\\circ ${tx(f)})`
-			]);
+			const [f, g, h] = path.map((x) => paren(tx(x)));
+			const hg = paren(tx(cat.compose(path[2], path[1])!));
+			const gf = paren(tx(cat.compose(path[1], path[0])!));
+			// one line for each way of bracketing
+			const short = narrow && presetId === 'divisors'; // no room for the step in between
+			const one = chain([`(${h}\\circ ${g})\\circ ${f}`, ...(short ? [] : [`${hg}\\circ ${f}`]), tx(result)], ' &= ');
+			const two = chain([`${h}\\circ(${g}\\circ ${f})`, ...(short ? [] : [`${h}\\circ ${gf}`]), tx(result)], ' &= ');
+			return `\\begin{aligned}${one}\\\\ ${two}\\end{aligned}`;
 		}
 		return '';
 	});
 
-	const prompt = $derived.by(() => {
-		if (note) return note;
-		if (path.length === 0) return 'Click an arrow to start a path.';
-		const last = arrById.get(path[path.length - 1])!;
-		if (path.length === 1)
-			return `Now click an arrow that starts where this one ends (at ${objTex(last.tgt).replace('\\bigstar', '★')}).`;
-		if (path.length === 2) {
-			const r = arrById.get(result!)!;
-			const ids = path.some((p) => arrById.get(p)!.kind === 'id');
-			if (ids) return 'Composing with an identity changes nothing: that is the unit law.';
-			if (r.kind === 'comp') return 'The composite is an arrow of the category in its own right. Add a third arrow to test associativity.';
-			return 'The composite was already one of the drawn arrows. Add a third arrow to test associativity.';
-		}
-		return 'Both ways of bracketing give the same arrow: composition is associative.';
+	/** the turns of the chosen rotations, added up: 120° + 240° = 360°, the same as 0° */
+	const turns = $derived.by(() => {
+		if (presetId !== 'rotations' || !path.length) return '';
+		const each = path.map(degrees);
+		const sum = each.reduce((a, b) => a + b, 0);
+		const deg = (x: number) => `${x}^\\circ`;
+		return (each.length > 1 ? `${each.map(deg).join('+')} = ` : '') + deg(sum) + (sum >= 360 ? `\\,\\equiv\\,${deg(sum % 360)}` : '');
 	});
 
-	const selIndex = (id: string) => path.indexOf(id);
+	const prompt = $derived.by(() => {
+		if (clash) {
+			const [e, s] = [objText(clash.ends), objText(clash.starts)];
+			return isolateMath(
+				t(
+					`These two do not compose: the arrow before ended at ${e}, but this one starts at ${s}. A new path begins here.`,
+					`این دو ترکیب نمی‌شوند: پیکانِ قبلی در ${e} تمام شد، اما این یکی از ${s} شروع می‌شود. مسیرِ تازه‌ای از اینجا آغاز شد.`
+				)
+			);
+		}
+		if (path.length === 0) return t('Click an arrow to start a path.', 'برای شروعِ مسیر روی یک پیکان بزنید.');
+		const last = arrById.get(path[path.length - 1])!;
+		if (path.length === 1) {
+			const at = objText(last.tgt);
+			return isolateMath(t(`Now click an arrow that starts where this one ends, at ${at}.`, `حالا روی پیکانی بزنید که از پایانِ این یکی، یعنی ${at}، شروع شود.`));
+		}
+		if (path.length === 2) {
+			const r = arrById.get(result!)!;
+			if (path.some((p) => arrById.get(p)!.kind === 'id')) return t('Composing with an identity changes nothing: that is the unit law.', 'ترکیب با پیکانِ همانی چیزی را عوض نمی‌کند: این همان قانونِ همانی است.');
+			if (presetId === 'divisors') {
+				const [a, b] = path[0].split('|').map((x) => num(+x));
+				const c = num(+path[1].split('|')[1]);
+				return t(
+					`${a} divides ${b} and ${b} divides ${c}, so ${a} divides ${c}. Add a third arrow to test associativity.`,
+					`${a} عددِ ${b} را عاد می‌کند و ${b} عددِ ${c} را؛ پس ${a} عددِ ${c} را عاد می‌کند. پیکانِ سومی اضافه کنید تا شرکت‌پذیری را بیازمایید.`
+				);
+			}
+			if (r.kind === 'comp') return t('The composite is an arrow of the category in its own right. Add a third arrow to test associativity.', 'این ترکیب خودش پیکانی از رسته است. پیکانِ سومی اضافه کنید تا شرکت‌پذیری را بیازمایید.');
+			return t('One rotation after another is again a rotation: an arrow that was already there. Add a third to test associativity.', 'چرخشی پس از چرخشِ دیگر باز یک چرخش است: پیکانی که از پیش بود. سومی را اضافه کنید تا شرکت‌پذیری را بیازمایید.');
+		}
+		return t('Both ways of bracketing give the same arrow: composition is associative.', 'هر دو شیوهٔ پرانتزگذاری یک پیکان به دست می‌دهند: ترکیب شرکت‌پذیر است.');
+	});
+
+	/** the places of an arrow in the path: "1", or "1, 2" when it was taken twice */
+	const places = (id: string) => path.flatMap((p, i) => (p === id ? [i + 1] : []));
 	const viewBoxes: Record<PresetId, [number, number, number, number]> = {
-		path: [0, 18, 660, 262],
-		divisors: [0, 22, 660, 368],
-		rotations: [0, 52, 660, 316]
+		path: [0, 4, 660, 276],
+		divisors: [0, 0, 660, 398],
+		rotations: [0, 62, 660, 282]
 	};
 	// on a narrow plate, crop to the drawing (the wide boxes keep the desktop sizes equal)
-	const crops: Record<PresetId, [number, number]> = { path: [0, 660], divisors: [30, 490], rotations: [200, 430] };
+	const crops: Record<PresetId, [number, number]> = { path: [0, 660], divisors: [0, 612], rotations: [95, 515] };
 	const vb = $derived.by(() => {
 		const [x, y, w, h] = viewBoxes[presetId];
 		return narrow ? ([crops[presetId][0], y, crops[presetId][1], h] as const) : ([x, y, w, h] as const);
@@ -153,11 +192,11 @@
 	const lo = $derived(Math.min(ls, 1.3));
 	// room for the larger labels
 	const viewBox = $derived(`${vb[0]} ${vb[1] - (ls - 1) * 22} ${vb[2]} ${vb[3] + (ls - 1) * 44}`);
-	const rotAngle = $derived(presetId === 'rotations' && result ? Number(result.slice(1)) * 120 : presetId === 'rotations' && path.length === 1 ? Number(path[0].slice(1)) * 120 : 0);
+	const arrowName = (id: string) => (id === 'r0' ? 'e' : id === 'r1' ? 'r' : id === 'r2' ? 'r²' : id);
 </script>
 
 <div class="explorer" bind:clientWidth={width}>
-	<Svg {viewBox} maxHeight={430} label="A small category drawn as dots and arrows; click arrows to compose them">
+	<Svg {viewBox} maxHeight={470} label={t('A small category drawn as dots and arrows; click arrows to compose them', 'رسته‌ای کوچک که با نقطه و پیکان کشیده شده است؛ برای ترکیبِ پیکان‌ها رویشان بزنید')}>
 		<!-- faint backdrop -->
 		<defs>
 			<radialGradient id="ce-node" cx="40%" cy="35%" r="70%">
@@ -169,11 +208,11 @@
 		<!-- arrows (composites underneath, generators on top so their hit areas win) -->
 		{#each drawOrder as a (a.id)}
 			{@const g = geom(a)}
-			{@const k = selIndex(a.id)}
+			{@const nth = places(a.id)}
 			{@const isResult = result === a.id && path.length >= 2}
 			{@const hidden = a.kind === 'comp' && !revealed.has(a.id) && !isResult}
-			{@const color = isResult ? 'gold' : k >= 0 ? 'violet' : a.kind === 'id' ? 'dim' : a.kind === 'comp' ? 'blue' : 'ivory'}
-			<g class="arr" class:hidden class:sel={k >= 0} class:res={isResult}>
+			{@const color = isResult ? 'gold' : nth.length ? 'violet' : a.kind === 'id' ? 'dim' : a.kind === 'comp' ? 'blue' : 'ivory'}
+			<g class="arr" class:hidden class:sel={nth.length} class:res={isResult}>
 				{#if isResult}
 					<path d={g.d} class="glow" pathLength="1" stroke-dasharray="1" stroke-dashoffset={1 - draw} />
 				{/if}
@@ -185,16 +224,19 @@
 					stroke-dasharray={isResult ? '1' : a.kind === 'comp' && !revealed.has(a.id) ? '4 6' : undefined}
 					stroke-dashoffset={isResult ? 1 - draw : undefined}
 				/>
-				{#if k >= 0 && !isResult && draw < 1}
+				{#if nth.length && !isResult && draw < 1}
 					<path d={g.d} class="comet" pathLength="1" stroke-dasharray="0.12 1" stroke-dashoffset={-(draw * 0.9)} />
 				{/if}
 				{#if !hidden || isResult}
-					<SvgTeX x={g.label[0]} y={g.label[1]} tex={a.tex} size={(a.kind !== 'id' || presetId === 'rotations' ? 15 : narrow ? 13 : 12) * ls} color={isResult ? 'var(--gold-bright)' : k >= 0 ? 'var(--violet)' : a.kind === 'id' ? 'var(--ink-faint)' : a.kind === 'comp' ? 'var(--blue)' : 'var(--ink)'} w={110 * ls} h={26 * ls} />
+					<SvgTeX x={g.label[0]} y={g.label[1]} tex={a.tex} size={(a.kind !== 'id' || presetId === 'rotations' ? 15 : narrow ? 13 : 12) * ls} color={isResult ? 'var(--gold-bright)' : nth.length ? 'var(--violet)' : a.kind === 'id' ? 'var(--ink-faint)' : a.kind === 'comp' ? 'var(--blue)' : 'var(--ink)'} w={110 * ls} h={26 * ls} />
 				{/if}
-				{#if k >= 0}
-					<g transform="translate({g.mid[0]} {g.mid[1]})">
-						<circle r={9 * lo} class="badge" />
-						<text text-anchor="middle" dy={4 * lo} class="badge-t" style="font-size:{11 * lo}px">{k + 1}</text>
+				{#if nth.length}
+					<g transform="translate({g.badge[0]} {g.badge[1]})">
+						{#each nth as i, j (i)}
+							{@const x = 15 * lo * (j - (nth.length - 1) / 2)}
+							<circle cx={x} r={9 * lo} class="badge" />
+							<text {x} text-anchor="middle" dy={4 * lo} class="badge-t" style="font-size:{11 * lo}px">{i}</text>
+						{/each}
 					</g>
 				{/if}
 				<!-- generous invisible hit area -->
@@ -203,7 +245,7 @@
 					class="hit"
 					role="button"
 					tabindex={hidden ? -1 : 0}
-					aria-label="arrow {a.id} from {a.src} to {a.tgt}"
+					aria-label={isolateMath(t(`arrow ${arrowName(a.id)} from ${objText(a.src)} to ${objText(a.tgt)}`, `پیکانِ ${arrowName(a.id)} از ${objText(a.src)} به ${objText(a.tgt)}`))}
 					onclick={() => pick(a.id)}
 					onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), pick(a.id))}
 				/>
@@ -220,33 +262,38 @@
 		{/each}
 
 		{#if presetId === 'rotations'}
-			<!-- the triangle being rotated -->
-			<g transform="translate(560 200)">
-				<circle r="54" class="disc" />
-				<g style="transform: rotate({rotAngle}deg); transition: transform 0.8s var(--ease)">
-					<polygon points="0,-40 34.6,20 -34.6,20" class="tri" />
-					<circle cx="0" cy="-40" r="6" class="mark" />
+			<!-- the triangle being turned: anticlockwise, as in the chapter on groups -->
+			<g transform="translate(460 196)">
+				<circle r="86" class="disc" />
+				<polygon points="0,-70 60.6,35 -60.6,35" class="start" />
+				<g transform="rotate({-turned})">
+					<polygon points="0,-70 60.6,35 -60.6,35" class="tri" />
+					<circle cx="0" cy="-70" r="8" class="mark" />
 				</g>
-				<text y="78" text-anchor="middle" class="t-ui" style="font-size:{11 * ls}px">result</text>
+				{#if turns}
+					<SvgTeX x={0} y={112 + 6 * (ls - 1)} tex={turns} size={14 * ls} color="var(--gold-pale)" w={260} h={26 * ls} />
+				{:else}
+					<text y={116 + 4 * (ls - 1)} text-anchor="middle" class="t-ui" style="font-size:{12 * ls}px">{t('one corner is marked', 'یک گوشه نشان دارد')}</text>
+				{/if}
 			</g>
 		{/if}
 	</Svg>
 	<div class="readout ui" aria-live="polite">
 		{#if readout}<div class="formula"><TeX tex={readout} /></div>{/if}
-		<div class="prompt" class:warn={!!note}>{prompt}</div>
+		<div class="prompt" class:warn={!!clash}>{prompt}</div>
 	</div>
 	<Controls align="between">
 		<Segmented
 			bind:value={presetId}
 			onchange={changePreset}
-			label="Which category"
+			label={t('Which category', 'کدام رسته')}
 			options={[
-				{ value: 'path', label: 'A small category' },
-				{ value: 'divisors', label: 'Divisors of 12' },
-				{ value: 'rotations', label: 'A group' }
+				{ value: 'path', label: t('A small category', 'رسته‌ای کوچک') },
+				{ value: 'divisors', label: t('Divisors of 12', 'مقسوم‌علیه‌های ۱۲') },
+				{ value: 'rotations', label: t('A group', 'یک گروه') }
 			]}
 		/>
-		<Button variant="subtle" onclick={reset}>Clear path</Button>
+		<Button variant="subtle" onclick={reset}>{t('Clear path', 'پاک کردنِ مسیر')}</Button>
 	</Controls>
 </div>
 
@@ -339,6 +386,12 @@
 		stroke: rgba(116, 169, 255, 0.25);
 		stroke-dasharray: 3 5;
 	}
+	.start {
+		fill: none;
+		stroke: rgba(235, 229, 213, 0.28);
+		stroke-width: 1.4;
+		stroke-dasharray: 3 5;
+	}
 	.tri {
 		fill: rgba(164, 147, 255, 0.22);
 		stroke: #a493ff;
@@ -350,7 +403,7 @@
 		filter: url(#glow);
 	}
 	.readout {
-		min-height: 4.6rem;
+		min-height: 6.6rem;
 		padding: 0.4rem 1.2rem 0.9rem;
 		text-align: center;
 	}

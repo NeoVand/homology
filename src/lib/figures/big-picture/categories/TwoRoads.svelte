@@ -1,95 +1,165 @@
 <script lang="ts">
 	// Figure: reading a commutative square by following arrows.
-	// Convert Celsius to Fahrenheit and warm up, in either order.
+	// Convert Celsius to Fahrenheit and warm up, in either order. Each corner is a
+	// thermometer: converting only rewrites the scale (the liquid stays where it is),
+	// warming lifts the liquid. So the two roads agree when both end at one level.
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Slider from '$lib/components/ui/Slider.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
+	import { isolateMath, num, t } from '$lib/i18n';
 	import { animate, lerp, type Pt } from './diagram';
 
 	let c = $state(20);
 	let warm = $state<'18' | '10'>('18');
 	const F = (x: number) => (x * 9) / 5 + 32;
+	const C = (f: number) => ((f - 32) * 5) / 9;
 	const routeA = $derived(F(c) + Number(warm)); // across, then down
 	const routeB = $derived(F(c + 10)); // down, then across
 	const commutes = $derived(Math.abs(routeA - routeB) < 1e-9);
-	const fmt = (x: number) => (Number.isInteger(x) ? String(x) : x.toFixed(1)).replace('-', '−');
+	const fmt = (x: number) => (Number.isInteger(x) ? String(x) : x.toFixed(1));
+	/** a reading in running text: 86 °F */
+	const said = (x: number, unit: string) => `\u2066${num(+fmt(x)).replace('-', '−')}°${unit}\u2069`;
 
-	const TL: Pt = [130, 80];
-	const TR: Pt = [470, 80];
-	const BL: Pt = [130, 280];
-	const BR: Pt = [470, 280];
-	let t = $state(0); // 0..2 : position of both tokens along their routes
+	// On a narrow plate the drawing is scaled down; scale the labels up (k ≥ 1) so they stay readable.
+	let width = $state(640);
+	const k = $derived(Math.min(1.6, Math.max(1, 560 / (width || 640))));
+
+	// the four corners, and the two roads as sequences of points
+	const TL: Pt = [150, 96];
+	const TR: Pt = [490, 96];
+	const BL: Pt = [150, 312];
+	const BR: Pt = [490, 312];
+	const W = 176;
+	const H = 128;
+
+	let s = $state(0); // 0..2 : how far along their roads the two travellers are
+	let arrived = $state(false); // once both roads have been walked, the last corner keeps showing them
 	let running = $state(false);
 	let cancel: (() => void) | null = null;
 	function go() {
 		cancel?.();
 		running = true;
-		cancel = animate(2400, (u) => (t = u * 2), () => (running = false));
+		arrived = false;
+		cancel = animate(2600, (u) => (s = u * 2), () => {
+			running = false;
+			arrived = true;
+		});
 	}
-	const along = (a: Pt, b: Pt, c2: Pt, s: number) => (s <= 1 ? lerp(a, b, s) : lerp(b, c2, s - 1));
-	const tokA = $derived(along(TL, TR, BR, t));
-	const tokB = $derived(along(TL, BL, BR, t));
+	const along = (a: Pt, b: Pt, d: Pt, u: number) => (u <= 1 ? lerp(a, b, u) : lerp(b, d, u - 1));
+	const goldAt = $derived(along(TL, TR, BR, s));
+	const tealAt = $derived(along(TL, BL, BR, s));
 
-	// On a narrow plate the drawing is scaled down; scale the labels up (k ≥ 1) so they stay readable.
-	let width = $state(600);
-	const k = $derived(Math.min(1.7, Math.max(1, 570 / (width || 600))));
+	// ── the thermometers ──────────────────────────────────────────────────
+	const TOP = -46;
+	const BOTTOM = 34;
+	/** height of the liquid for a temperature in degrees Celsius (every tube has the same scale) */
+	const level = (celsius: number) => BOTTOM - ((celsius + 30) / 90) * (BOTTOM - TOP);
+	const ticks = [-20, 0, 20, 40];
+	type Corner = { id: string; at: Pt; unit: 'C' | 'F'; value: number; color: string };
+	const corners = $derived<Corner[]>([
+		{ id: 'TL', at: TL, unit: 'C', value: c, color: '#ebe5d5' },
+		{ id: 'TR', at: TR, unit: 'F', value: F(c), color: '#f2d08f' },
+		{ id: 'BL', at: BL, unit: 'C', value: c + 10, color: '#5fd6cf' }
+	]);
+	const unitName = (u: 'C' | 'F') => (u === 'C' ? t('Celsius', 'سلسیوس') : t('Fahrenheit', 'فارنهایت'));
+	const kb = $derived(Math.min(k, 1.3));
 </script>
 
-<div class="roads" bind:clientWidth={width}>
-	<Svg viewBox="0 {-8 * (k - 1)} 600 {360 + 16 * (k - 1)}" maxHeight={380} label="A square of temperature conversions; both routes from the top left to the bottom right give the same answer">
-		<!-- arrows -->
-		<path d="M 196 80 L 400 80" class="ar a" marker-end="url(#arrow-gold)" />
-		<path d="M 470 104 L 470 254" class="ar a" marker-end="url(#arrow-gold)" />
-		<path d="M 130 104 L 130 254" class="ar b" marker-end="url(#arrow-teal)" />
-		<path d="M 196 280 L 400 280" class="ar b" marker-end="url(#arrow-teal)" />
-		<SvgTeX x={300} y={60 - 6 * (k - 1)} tex={'x \\mapsto \\tfrac95 x + 32'} size={14 * k} color="var(--gold-bright)" w={170 * k} h={26 * k} />
-		<SvgTeX x={300} y={302 + 6 * (k - 1)} tex={'x \\mapsto \\tfrac95 x + 32'} size={14 * k} color="var(--teal)" w={170 * k} h={26 * k} />
-		<SvgTeX x={66} y={180} tex={'+10\\,^\\circ\\mathrm{C}'} size={15 * k} color="var(--teal)" w={90 * k} h={24 * k} />
-		<SvgTeX x={534} y={180} tex={`+${warm}\\,^\\circ\\mathrm{F}`} size={15 * k} color={commutes ? 'var(--gold-bright)' : 'var(--rose)'} w={90 * k} h={24 * k} />
+{#snippet tube(x: number, celsius: number, color: string)}
+	<g transform="translate({x} 0)">
+		<rect x="-6" y={TOP - 6} width="12" height={BOTTOM - TOP + 12} rx="6" class="glass" />
+		<circle cy={BOTTOM + 10} r="11" class="glass" />
+		<circle cy={BOTTOM + 10} r="7.5" fill={color} />
+		<rect x="-3" y={level(celsius)} width="6" height={BOTTOM + 10 - level(celsius)} rx="3" fill={color} />
+	</g>
+{/snippet}
+{#snippet scale(x: number, unit: 'C' | 'F')}
+	{#each ticks as c0 (c0)}
+		<line x1={x} x2={x + 7} y1={level(c0)} y2={level(c0)} class="tickl" />
+		{#if k < 1.3}<text x={x + 11} y={level(c0) + 3.5} class="tickt">{(unit === 'C' ? c0 : F(c0)).toString().replace('-', '−')}</text>{/if}
+	{/each}
+{/snippet}
 
-		<!-- corners -->
-		{#each [[TL, `${fmt(c)}\\,^\\circ\\mathrm{C}`, 'Celsius'], [TR, `${fmt(F(c))}\\,^\\circ\\mathrm{F}`, 'Fahrenheit'], [BL, `${fmt(c + 10)}\\,^\\circ\\mathrm{C}`, 'Celsius'], [BR, '?', 'Fahrenheit']] as [P, tx, cap], i (i)}
-			<g transform="translate({(P as Pt)[0]} {(P as Pt)[1]})">
-				<rect x="-62" y="-24" width="124" height="48" rx="14" class="node" class:goal={i === 3} />
-				<SvgTeX x={0} y={-1} tex={String(tx)} size={16 * Math.min(k, 1.45)} color={i === 3 ? 'var(--ink-faint)' : 'var(--ink-bright)'} w={120} h={26 * k} />
-				<!-- captions on the outer side of the square, clear of the vertical arrows -->
-				<text y={i < 2 ? -32 - 4 * (k - 1) : 40 + 10 * (k - 1)} text-anchor="middle" class="t-ui" style="font-size:{11 * k}px">{cap}</text>
+<div class="roads" bind:clientWidth={width}>
+	<Svg viewBox="0 0 640 410" maxHeight={450} label={t('A square of temperature conversions with a thermometer at each corner; both routes from the top left to the bottom right give the same reading', 'مربعی از تبدیل‌های دما با یک دماسنج در هر گوشه؛ هر دو راه از گوشهٔ بالا چپ به گوشهٔ پایین راست یک دما به دست می‌دهند')}>
+		<!-- arrows -->
+		<path d="M {TL[0] + W / 2 + 8} {TL[1]} L {TR[0] - W / 2 - 10} {TR[1]}" class="ar a" marker-end="url(#arrow-gold)" />
+		<path d="M {TR[0]} {TR[1] + H / 2 + 8} L {BR[0]} {BR[1] - H / 2 - 10}" class="ar a" class:odd={!commutes && arrived} marker-end="url(#arrow-gold)" />
+		<path d="M {TL[0]} {TL[1] + H / 2 + 8} L {BL[0]} {BL[1] - H / 2 - 10}" class="ar b" marker-end="url(#arrow-teal)" />
+		<path d="M {BL[0] + W / 2 + 8} {BL[1]} L {BR[0] - W / 2 - 10} {BR[1]}" class="ar b" marker-end="url(#arrow-teal)" />
+		<SvgTeX x={320} y={TL[1] - 26 - 4 * (k - 1)} tex={'\\tfrac95 x + 32'} size={15 * k} color="var(--gold-bright)" w={140 * k} h={28 * k} />
+		<SvgTeX x={320} y={BL[1] + 28 + 4 * (k - 1)} tex={'\\tfrac95 x + 32'} size={15 * k} color="var(--teal)" w={140 * k} h={28 * k} />
+		<SvgTeX x={TL[0] - 44 - 14 * (k - 1)} y={204} tex={'+10\\,^\\circ\\mathrm{C}'} size={16 * k} color="var(--teal)" w={90 * k} h={24 * k} />
+		<SvgTeX x={TR[0] + 46 + 14 * (k - 1)} y={204} tex={`+${warm}\\,^\\circ\\mathrm{F}`} size={16 * k} color={commutes ? 'var(--gold-bright)' : 'var(--rose)'} w={90 * k} h={24 * k} />
+		{#if arrived}
+			<g transform="translate(320 204)">
+				<text text-anchor="middle" y="5" class="t-ui verdict" class:bad={!commutes} style="font-size:{14 * k}px">{commutes ? t('commutes', 'جابه‌جایی است') : t('does not commute', 'جابه‌جایی نیست')}</text>
+			</g>
+		{/if}
+
+		<!-- the first three corners -->
+		{#each corners as q (q.id)}
+			<g transform="translate({q.at[0]} {q.at[1]})">
+				<rect x={-W / 2} y={-H / 2} width={W} height={H} rx="16" class="node" />
+				{@render tube(-58, q.unit === 'C' ? q.value : C(q.value), q.color)}
+				{@render scale(-46, q.unit)}
+				<SvgTeX x={34} y={-6} tex={`${fmt(q.value)}\\,^\\circ\\mathrm{${q.unit}}`} size={21 * kb} color="var(--ink-bright)" w={104} h={30 * k} />
+				<text x="34" y={24 + 3 * (k - 1)} text-anchor="middle" class="t-ui" style="font-size:{12 * Math.min(k, 1.25)}px">{unitName(q.unit)}</text>
 			</g>
 		{/each}
 
-		<!-- results at the corner -->
-		{#if t >= 2}
-			<g transform="translate({BR[0]} {BR[1] - 56})">
-				<rect x={-74 * Math.min(k, 1.3)} y={-15 * Math.min(k, 1.3)} width={148 * Math.min(k, 1.3)} height={30 * Math.min(k, 1.3)} rx={15 * Math.min(k, 1.3)} class="res" class:bad={!commutes} />
-				<SvgTeX x={0} y={0} tex={commutes ? `${fmt(routeA)} = ${fmt(routeB)}` : `${fmt(routeA)} \\neq ${fmt(routeB)}`} size={14 * Math.min(k, 1.3)} color="#0b1122" w={146 * Math.min(k, 1.3)} h={24 * k} />
-			</g>
-		{/if}
+		<!-- the last corner: one tube for each road -->
+		<g transform="translate({BR[0]} {BR[1]})">
+			<rect x={-W / 2} y={-H / 2} width={W} height={H} rx="16" class="node goal" class:same={arrived && commutes} class:diff={arrived && !commutes} />
+			{#if arrived}
+				{@render tube(-69, C(routeA), '#f2d08f')}
+				{@render tube(-41, C(routeB), '#5fd6cf')}
+				<line x1="-69" x2="-20" y1={level(C(routeA))} y2={level(C(routeA))} class="lv gold" />
+				<line x1="-41" x2="-20" y1={level(C(routeB))} y2={level(C(routeB))} class="lv teal" />
+				<SvgTeX x={34} y={commutes ? -6 : -18} tex={`${fmt(routeA)}\\,^\\circ\\mathrm{F}`} size={(commutes ? 21 : 18) * kb} color={commutes ? 'var(--green)' : 'var(--gold-bright)'} w={104} h={30 * k} />
+				{#if !commutes}
+					<SvgTeX x={34} y={8} tex={`${fmt(routeB)}\\,^\\circ\\mathrm{F}`} size={18 * kb} color="var(--teal)" w={104} h={30 * k} />
+				{/if}
+				<text x="34" y={(commutes ? 24 : 34) + 3 * (k - 1)} text-anchor="middle" class="t-ui" style="font-size:{12 * Math.min(k, 1.25)}px">{unitName('F')}</text>
+			{:else}
+				<text x="0" y="8" text-anchor="middle" class="what" style="font-size:26px">{t('?', '؟')}</text>
+			{/if}
+		</g>
 
-		<!-- tokens -->
-		{#if t > 0}
-			<circle cx={tokA[0]} cy={tokA[1]} r="10" class="tok gold" />
-			<circle cx={tokB[0]} cy={tokB[1]} r="10" class="tok teal" />
+		<!-- the travellers -->
+		{#if running}
+			<circle cx={goldAt[0]} cy={goldAt[1]} r="9" class="tok gold" />
+			<circle cx={tealAt[0]} cy={tealAt[1]} r="9" class="tok teal" />
 		{/if}
 	</Svg>
 	<div class="out ui" aria-live="polite">
-		<span class="ga">gold road: convert, then warm by {warm}°F → <b>{fmt(routeA)}°F</b></span>
-		<span class="te">teal road: warm by 10°C, then convert → <b>{fmt(routeB)}°F</b></span>
-		<span class:ok={commutes} class:no={!commutes}>{commutes ? 'The square commutes: every starting temperature gives the same answer both ways.' : 'This square does not commute: warming by 10°C is not warming by 10°F.'}</span>
+		{#if arrived}
+			<span class="ga">{t('gold road: convert, then warm by', 'راه طلایی: اول تبدیل، بعد گرم کردن به اندازهٔ')} {said(+warm, 'F')}{t(':', '؛ حاصل:')} <b>{said(routeA, 'F')}</b></span>
+			<span class="te">{t('teal road: warm by', 'راه فیروزه‌ای: اول گرم کردن به اندازهٔ')} {said(10, 'C')}{t(', then convert:', '، بعد تبدیل؛ حاصل:')} <b>{said(routeB, 'F')}</b></span>
+			<span class:ok={commutes} class:no={!commutes}
+				>{commutes
+					? t('Every starting temperature gives the same answer both ways: move the slider and see.', 'از هر دمایی که شروع کنید، هر دو راه یک پاسخ می‌دهند: لغزنده را حرکت دهید و ببینید.')
+					: isolateMath(t('Warming by 10°F lifts the liquid less than warming by 10°C.', 'گرم کردن به اندازهٔ 10°F مایع را کمتر از گرم کردن به اندازهٔ 10°C بالا می‌برد.'))}</span
+			>
+		{:else}
+			<span>{t('Converting only changes the scale beside the tube; warming lifts the liquid.', 'تبدیل کردن فقط درجه‌بندیِ کنارِ لوله را عوض می‌کند؛ گرم کردن مایع را بالا می‌برد.')}</span>
+			<span>{t('Will the two roads arrive at the same reading?', 'آیا دو راه به یک دما می‌رسند؟')}</span>
+		{/if}
 	</div>
 	<Controls>
-		<Slider bind:value={c} min={-20} max={40} step={1} label="Starting temperature (°C)" format={(v) => `${v}°C`} />
+		<Slider bind:value={c} min={-20} max={40} step={1} label={t('Start at', 'دمای آغاز')} format={(v) => `\u2066${num(v).replace('-', '−')}°C\u2069`} />
 		<Segmented
 			bind:value={warm}
-			label="Right-hand arrow"
+			label={t('The gold arrow that warms', 'پیکانِ طلاییِ گرم‌کننده')}
 			options={[
-				{ value: '18', label: 'right arrow +18°F' },
-				{ value: '10', label: 'right arrow +10°F' }
+				{ value: '18', label: '\u2066' + t('+18°F', '+۱۸°F') + '\u2069' },
+				{ value: '10', label: '\u2066' + t('+10°F', '+۱۰°F') + '\u2069' }
 			]}
 		/>
-		<Button variant="gold" onclick={go} disabled={running}>Follow both roads</Button>
+		<Button variant="gold" onclick={go} disabled={running}>{t('Follow both roads', 'پیمودن هر دو راه')}</Button>
 	</Controls>
 </div>
 
@@ -107,21 +177,58 @@
 	.ar.b {
 		stroke: #5fd6cf;
 	}
+	.ar.odd {
+		stroke-dasharray: 5 5;
+	}
 	.node {
 		fill: rgba(18, 26, 47, 0.95);
-		stroke: rgba(235, 229, 213, 0.35);
+		stroke: rgba(235, 229, 213, 0.3);
 		stroke-width: 1.2;
 	}
 	.node.goal {
-		stroke: rgba(242, 208, 143, 0.6);
+		stroke: rgba(235, 229, 213, 0.45);
 		stroke-dasharray: 4 4;
 	}
-	.res {
-		fill: #84d9a2;
-		filter: url(#glow);
+	.node.goal.same {
+		stroke: #84d9a2;
+		stroke-dasharray: none;
 	}
-	.res.bad {
-		fill: #f28db6;
+	.node.goal.diff {
+		stroke: #f28db6;
+		stroke-dasharray: none;
+	}
+	.glass {
+		fill: rgba(5, 9, 18, 0.9);
+		stroke: rgba(235, 229, 213, 0.45);
+		stroke-width: 1;
+	}
+	.tickl {
+		stroke: rgba(235, 229, 213, 0.5);
+		stroke-width: 1;
+	}
+	.tickt {
+		font-family: var(--font-ui);
+		font-size: 9.5px !important;
+		fill: var(--ink-faint) !important;
+	}
+	.lv {
+		stroke-width: 1.6;
+		stroke-dasharray: 3 3;
+	}
+	.lv.gold {
+		stroke: #f2d08f;
+	}
+	.lv.teal {
+		stroke: #5fd6cf;
+	}
+	.what {
+		fill: var(--ink-faint) !important;
+	}
+	.verdict {
+		fill: #84d9a2 !important;
+	}
+	.verdict.bad {
+		fill: #f28db6 !important;
 	}
 	.tok {
 		filter: url(#glow-strong);
@@ -134,10 +241,12 @@
 	}
 	.out {
 		display: grid;
-		gap: 0.15rem;
+		align-content: center;
+		gap: 0.2rem;
 		justify-items: center;
 		text-align: center;
-		font-size: 0.82rem;
+		min-height: 5.2rem;
+		font-size: 0.84rem;
 		color: var(--ink-dim);
 		padding: 0 1rem 0.6rem;
 	}
@@ -152,5 +261,10 @@
 	}
 	.no {
 		color: var(--rose);
+	}
+	@container figure (max-width: 30rem) {
+		.out {
+			min-height: 7.2rem;
+		}
 	}
 </style>

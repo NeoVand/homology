@@ -61,17 +61,22 @@ export function arrow(a: Pt, b: Pt, bend = 0, gapA = 22, gapB = 22, labelOffset 
 	};
 }
 
-/** An arrow whose label sits on the right-hand side instead. */
-export function arrowR(a: Pt, b: Pt, bend = 0, gapA = 22, gapB = 22, labelOffset = 14): ArrowGeom {
-	const g = arrow(a, b, bend, gapA, gapB, -labelOffset);
-	return g;
+/**
+ * A place beside the curve of an arrow: at parameter t, `offset` to the left of the direction of travel
+ * (negative: to the right).
+ */
+export function beside(g: ArrowGeom, t: number, offset: number): Pt {
+	const p = quad(g.start, g.ctrl, g.end, t);
+	const d: Pt = add(mul(sub(g.ctrl, g.start), 1 - t), mul(sub(g.end, g.ctrl), t));
+	const u = unit(d);
+	return [p[0] + u[1] * offset, p[1] - u[0] * offset];
 }
 
 /**
  * A loop at c (an endomorphism, e.g. an identity), bulging in direction `angle`
  * (radians; 0 = right, −π/2 = up) with size r.
  */
-export function loop(c: Pt, angle: number, r = 26, spread = 0.55, gap = 14): ArrowGeom {
+export function loop(c: Pt, angle: number, r = 26, spread = 0.55, gap = 14): ArrowGeom & { badge: Pt } {
 	const dir: Pt = [Math.cos(angle), Math.sin(angle)];
 	const left: Pt = [Math.cos(angle - spread), Math.sin(angle - spread)];
 	const right: Pt = [Math.cos(angle + spread), Math.sin(angle + spread)];
@@ -87,7 +92,9 @@ export function loop(c: Pt, angle: number, r = 26, spread = 0.55, gap = 14): Arr
 		start,
 		end,
 		ctrl: top,
-		length: r * 4
+		length: r * 4,
+		// a quarter of the way along, clear of the label at the top
+		badge: [0, 1].map((i) => 0.422 * start[i] + 0.422 * c1[i] + 0.14 * c2[i] + 0.016 * end[i]) as Pt
 	};
 }
 
@@ -118,3 +125,31 @@ export function animate(ms: number, frame: (t: number) => void, done?: () => voi
 	raf = requestAnimationFrame(step);
 	return () => cancelAnimationFrame(raf);
 }
+
+/** Call `tick(dt)` once per frame (dt in seconds) while `el` can be seen. Returns a function that stops it. */
+export function framesWhileVisible(el: Element, tick: (dt: number) => void): () => void {
+	let raf = 0;
+	let last = 0;
+	const loop = (now: number) => {
+		tick(Math.min(0.1, (now - last) / 1000));
+		last = now;
+		raf = requestAnimationFrame(loop);
+	};
+	const io = new IntersectionObserver((es) => {
+		const seen = es[es.length - 1].isIntersecting;
+		if (seen && !raf) {
+			last = performance.now();
+			raf = requestAnimationFrame(loop);
+		} else if (!seen && raf) {
+			cancelAnimationFrame(raf);
+			raf = 0;
+		}
+	});
+	io.observe(el);
+	return () => {
+		io.disconnect();
+		cancelAnimationFrame(raf);
+	};
+}
+
+export const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
