@@ -35,7 +35,7 @@ export const entries: Record<string, GlossaryText> = {
 	},
 	divergence: {
 		term: 'دیورژانس',
-		def: 'شار بیرون‌رونده از یک ناحیهٔ بسیار کوچک به ازای واحد مساحت (یا حجم)؛ در صفحه، \\(\\operatorname{div}\\mathbf F = \\partial P/\\partial x + \\partial Q/\\partial y\\). در چشمه‌ها مثبت و در چاه‌ها منفی است.'
+		def: 'شار بیرون‌رونده از یک ناحیهٔ بسیار کوچک به‌ازای واحد مساحت (یا حجم)؛ در صفحه، \\(\\operatorname{div}\\mathbf F = \\partial P/\\partial x + \\partial Q/\\partial y\\). در چشمه‌ها مثبت و در چاه‌ها منفی است.'
 	},
 	'greens-theorem': {
 		term: 'قضیهٔ گرین',
@@ -63,7 +63,7 @@ export const entries: Record<string, GlossaryText> = {
 	},
 	'd-squared-zero': {
 		term: '\u2066d∘d = 0\u2069',
-		def: 'مشتق خارجی اگر دو بار پشت سر هم اعمال شود همیشه صفر می‌دهد. \\(\\operatorname{curl}\\operatorname{grad} = 0\\) و \\(\\operatorname{div}\\operatorname{curl} = 0\\) را یکجا در خود دارد، و قرینهٔ \\(\\partial\\circ\\partial = 0\\) برای زنجیرهاست.'
+		def: 'مشتق خارجی اگر دو بار پشت سر هم اعمال شود همیشه صفر می‌دهد. \\(\\operatorname{curl}\\operatorname{grad} = 0\\) و \\(\\operatorname{div}\\operatorname{curl} = 0\\) را یک‌جا در خود دارد، و قرینهٔ \\(\\partial\\circ\\partial = 0\\) برای زنجیرهاست.'
 	},
 	'boundary-orientation': {
 		term: 'جهت مرز',

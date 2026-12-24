@@ -33,11 +33,11 @@
 		{
 			one: t(
 				'One wall, \\(x_1 = \\) constant. Its four edges are glued in pairs, so it is a whole torus. It has codimension 1: only one coordinate is fixed.',
-				'یک دیوار: \\(x_1\\) ثابت است. لبه‌های روبه‌رویش به هم چسبیده‌اند، پس خودش یک چنبرهٔ کامل است. هم‌بُعدش ۱ است: فقط یک مختص ثابت مانده.'
+				'یک دیوار: \\(x_1\\) ثابت است. لبه‌های روبه‌رویش به هم چسبیده‌اند، پس خودش یک چنبرهٔ کامل است. هم‌بُعدش ۱ است: فقط یک مختصه ثابت مانده.'
 			),
 			two: t(
 				'Two walls meet in the rose line. It leaves through the top and comes back through the bottom, so it is a circle. Two coordinates are fixed: codimension \\(1+1=2\\).',
-				'دو دیوار در خط صورتی به هم می‌رسند. این خط از سقف بیرون می‌رود و از کف برمی‌گردد، پس دایره است. دو مختص ثابت‌اند: هم‌بُعد \\(1+1=2\\).'
+				'دو دیوار در خط صورتی به هم می‌رسند. این خط از سقف بیرون می‌رود و از کف برمی‌گردد، پس دایره است. دو مختصه ثابت‌اند: هم‌بُعد \\(1+1=2\\).'
 			),
 			three: t(
 				'The circle pierces the third wall in a single point: codimension \\(1+1+1=3\\). Slide the walls wherever you like; there is always exactly one such point.',
@@ -167,7 +167,7 @@
 			camera={{ position: [2.15, 1.75, 4.6], fov: 36 }}
 			label={t(
 				'A glass cube standing for the three-dimensional torus. A gold wall and a teal wall cross it and meet in a vertical rose line, a circle because top and bottom are glued; a third, violet wall meets that line in one point.',
-				'مکعبی شیشه‌ای به جای چنبرهٔ سه‌بعدی. دیواری طلایی و دیواری فیروزه‌ای از آن می‌گذرند و در خطی عمودی و صورتی به هم می‌رسند که دایره است، چون سقف و کف به هم چسبیده‌اند؛ دیوار سوم و بنفش آن خط را در یک نقطه قطع می‌کند.'
+				'مکعبی شیشه‌ای به‌جای چنبرهٔ سه‌بعدی. دیواری طلایی و دیواری فیروزه‌ای از آن می‌گذرند و در خطی عمودی و صورتی به هم می‌رسند که دایره است، چون سقف و کف به هم چسبیده‌اند؛ دیوار سوم و بنفش آن خط را در یک نقطه قطع می‌کند.'
 			)}
 		/>
 	</div>

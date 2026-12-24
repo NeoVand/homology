@@ -250,7 +250,7 @@
 		camera={{ position: [0.4, 1.35, 6.4], target: [0, -0.3, 0] }}
 		label={t(
 			'A gold curve climbs a glass cylinder, winding n times around it; a vertical line rises from a target point y on the base circle and meets the curve at the preimages of y, marked green or rose by orientation. The target point can be dragged around the circle.',
-			'خمی طلایی از استوانه‌ای شیشه‌ای بالا می‌رود و n بار دورش می‌پیچد؛ خطی قائم از نقطهٔ مقصدِ y روی دایرهٔ پایین برمی‌خیزد و خم را در پیش‌نگاره‌های y قطع می‌کند که به‌حسبِ جهت سبز یا سرخ‌اند. نقطهٔ مقصد را می‌شود دور دایره کشید.'
+			'خمی طلایی از استوانه‌ای شیشه‌ای بالا می‌رود و n بار دورش می‌پیچد؛ خطی قائم از نقطهٔ مقصدِ y روی دایرهٔ پایین برمی‌خیزد و خم را در پیش‌نگاره‌های y قطع می‌کند که به‌حسبِ جهت سبز یا صورتی‌اند. نقطهٔ مقصد را می‌شود دور دایره کشید.'
 		)}
 	/>
 	<div

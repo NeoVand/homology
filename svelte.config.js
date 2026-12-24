@@ -27,7 +27,9 @@ const config = {
 		}
 	},
 	compilerOptions: {
-		warningFilter: (w) => !['a11y_no_static_element_interactions', 'a11y_click_events_have_key_events'].includes(w.code)
+		// the Persian pages isolate Latin runs with direction marks, on purpose
+		warningFilter: (w) =>
+			!['a11y_no_static_element_interactions', 'a11y_click_events_have_key_events', 'bidirectional_control_characters'].includes(w.code)
 	}
 };
 
