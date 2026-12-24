@@ -35,7 +35,7 @@
 		vertexFill,
 		vertexStroke,
 		vertexText,
-		vertexName = (v) => v + 1,
+		vertexNumber = (v) => v + 1,
 		vertexTextColor,
 		vertexLabel,
 		vertexLabelColor,
@@ -92,7 +92,7 @@
 		/** short text inside the vertex disc */
 		vertexText?: (v: number) => string | null | undefined;
 		/** the number a screen reader says for vertex v */
-		vertexName?: (v: number) => number;
+		vertexNumber?: (v: number) => number;
 		/** colour of that text (default: dark ink for a light disc) */
 		vertexTextColor?: (v: number) => Paint;
 		/** pill label above the vertex (e.g. a height) */
@@ -472,7 +472,7 @@
 				style="fill:{fill ?? 'url(#vertex-fill)'}; stroke:{vertexStroke?.(v) ?? 'rgba(6,9,18,0.9)'}"
 				role={vertexInteractive ? 'button' : undefined}
 				tabindex={vertexInteractive ? 0 : undefined}
-				aria-label={vertexInteractive ? say(`vertex ${vertexName(v)}`, `رأس ${num(vertexName(v))}`) : undefined}
+				aria-label={vertexInteractive ? say(`vertex ${vertexNumber(v)}`, `رأس ${num(vertexNumber(v))}`) : undefined}
 				onpointerdown={(e) => (dragVertex ? down(e, v) : undefined)}
 				onpointermove={move}
 				onpointerup={up}

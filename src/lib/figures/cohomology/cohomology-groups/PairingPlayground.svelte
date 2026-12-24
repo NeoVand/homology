@@ -117,7 +117,7 @@
 			autoPlace
 			vertexRadius={12}
 			vertexText={(v) => String(v)}
-			vertexName={(v) => v}
+			vertexNumber={(v) => v}
 			vertexLabel={(v) => (which === 'exact' ? `f = ${f[v]}` : boundary[v] ? `∂: ${signed(boundary[v])}` : null)}
 			vertexLabelColor={() => (which === 'exact' ? 'var(--teal)' : 'var(--violet)')}
 			edgeColor={(e) => (c[e] ? 'var(--violet)' : 'rgba(206,198,176,0.42)')}
