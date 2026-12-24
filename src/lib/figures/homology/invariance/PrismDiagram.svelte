@@ -8,24 +8,29 @@
 	import StepControls from '$lib/components/ui/StepControls.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 
+	import { t as say } from '$lib/i18n';
+
 	type Pt = [number, number];
 	let step = $state(0);
-	const labels = [
-		'The prism over an edge',
-		'Cut it into two triangles',
-		'Its boundary',
-		'The prism over a cycle',
-		'Shared sides cancel',
-		'Top and bottom are homologous'
-	];
-	const captions = [
-		String.raw`\sigma\times I:\ \text{bottom } f_\#\sigma,\ \text{top } g_\#\sigma`,
+	const labels = $derived([
+		say('The prism over an edge', 'منشور روی یک یال'),
+		say('Cut it into two triangles', 'آن را به دو مثلث ببُرید'),
+		say('Its boundary', 'مرزِ آن'),
+		say('The prism over a cycle', 'منشور روی یک دور'),
+		say('Shared sides cancel', 'پهلوهای مشترک خنثی می‌شوند'),
+		say('Top and bottom are homologous', 'بالا و پایین همولوگ‌اند')
+	]);
+	const captions = $derived([
+		say(
+			String.raw`\sigma\times I:\ \text{bottom } f_\#\sigma,\ \text{top } g_\#\sigma`,
+			String.raw`\sigma\times I:\quad f_\#\sigma\ \text{پایین},\quad g_\#\sigma\ \text{بالا}`
+		),
 		String.raw`P(\sigma) = [v_0,w_0,w_1] - [v_0,v_1,w_1]`,
 		String.raw`\partial P(\sigma) = g_\#\sigma - f_\#\sigma - P(\partial\sigma)`,
-		String.raw`z = [a,b]+[b,c]+[c,a],\quad P(z) = \text{three prisms}`,
+		say(String.raw`z = [a,b]+[b,c]+[c,a],\quad P(z) = \text{three prisms}`, String.raw`z = [a,b]+[b,c]+[c,a],\quad P(z) = \text{سه منشور}`),
 		String.raw`P(\partial z) = P(0) = 0`,
 		String.raw`\partial P(z) = g_\#z - f_\#z`
-	];
+	]);
 
 	// ── panel A: the square prism over one edge ──
 	const v0: Pt = [110, 260];
@@ -66,7 +71,7 @@
 </script>
 
 <div class="prism">
-	<Svg viewBox="0 0 420 340" maxHeight={380} label="The prism operator: a square cut into two triangles, then an annulus between two triangles">
+	<Svg viewBox="0 0 420 340" maxHeight={380} label={say('The prism operator: a square cut into two triangles, then an annulus between two triangles', 'عملگر منشور: مربعی که به دو مثلث بریده می‌شود، سپس تاجی میان دو مثلث')}>
 		<!-- ───────── panel A ───────── -->
 		<g class="layer" class:show={showA}>
 			<polygon points="{v0} {v1} {w1} {w0}" class="prismfill" />
@@ -97,8 +102,8 @@
 			<SvgTeX x={v1[0] + 22} y={v1[1] + 14} tex={'v_1'} size={16} color="var(--ink)" w={36} h={26} />
 			<SvgTeX x={w0[0] - 22} y={w0[1] - 12} tex={'w_0'} size={16} color="var(--ink)" w={36} h={26} />
 			<SvgTeX x={w1[0] + 22} y={w1[1] - 12} tex={'w_1'} size={16} color="var(--ink)" w={36} h={26} />
-			<SvgTeX x={210} y={v0[1] + 26} tex={step >= 2 ? '-\\,f_\\#\\sigma' : 'f_\\#\\sigma\\ \\text{(time 0)}'} size={16} color="var(--gold-bright)" w={160} h={28} />
-			<SvgTeX x={210} y={w0[1] - 26} tex={step >= 2 ? '+\\,g_\\#\\sigma' : 'g_\\#\\sigma\\ \\text{(time 1)}'} size={16} color="var(--teal)" w={160} h={28} />
+			<SvgTeX x={210} y={v0[1] + 26} tex={step >= 2 ? '-\\,f_\\#\\sigma' : say('f_\\#\\sigma\\ \\text{(time 0)}', 'f_\\#\\sigma\\ \\text{(زمان ۰)}')} size={16} color="var(--gold-bright)" w={160} h={28} />
+			<SvgTeX x={210} y={w0[1] - 26} tex={step >= 2 ? '+\\,g_\\#\\sigma' : say('g_\\#\\sigma\\ \\text{(time 1)}', 'g_\\#\\sigma\\ \\text{(زمان ۱)}')} size={16} color="var(--teal)" w={160} h={28} />
 			<SvgTeX x={v0[0] - 40} y={(v0[1] + w0[1]) / 2} tex={step >= 2 ? '+P(v_0)' : 'P(v_0)'} size={15} color="var(--violet)" w={70} h={26} />
 			<SvgTeX x={v1[0] + 40} y={(v1[1] + w1[1]) / 2} tex={step >= 2 ? '-P(v_1)' : 'P(v_1)'} size={15} color="var(--violet)" w={70} h={26} />
 		</g>

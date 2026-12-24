@@ -20,7 +20,7 @@ export class RingCurve extends THREE.Curve<THREE.Vector3> {
 
 /**
  * The graph of θ ↦ nθ + a·sin θ drawn on a cylinder of radius r: height = θ
- * (from y0 to y0 + h), angle = the image point.
+ * (from y0 to y0 + h), angle = the image point, turned by `base`.
  */
 export class GraphOnCylinder extends THREE.Curve<THREE.Vector3> {
 	n: number;
@@ -28,16 +28,18 @@ export class GraphOnCylinder extends THREE.Curve<THREE.Vector3> {
 	r: number;
 	y0: number;
 	h: number;
-	constructor(n: number, a: number, r: number, y0: number, h: number) {
+	base: number;
+	constructor(n: number, a: number, r: number, y0: number, h: number, base = 0) {
 		super();
 		this.n = n;
 		this.a = a;
 		this.r = r;
 		this.y0 = y0;
 		this.h = h;
+		this.base = base;
 	}
 	override getPoint(t: number, target = new THREE.Vector3()) {
-		const ang = wobbleLift(this.n, this.a, TAU * t);
+		const ang = wobbleLift(this.n, this.a, TAU * t) + this.base;
 		return target.set(this.r * Math.cos(ang), this.y0 + this.h * t, this.r * Math.sin(ang));
 	}
 }

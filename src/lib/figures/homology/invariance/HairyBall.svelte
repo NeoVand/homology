@@ -9,6 +9,7 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import type * as THREE_NS from 'three';
 	import { onMount } from 'svelte';
+	import { t } from '$lib/i18n';
 	import { fitCamera, isNarrow } from './three-fit';
 
 	type Mode = 'whirl' | 'flow' | 'cowlick' | 'torus';
@@ -20,11 +21,11 @@
 	let api: { setMode(m: Mode): void } | null = null;
 
 	const RS = 1.45; // display radius of the sphere
-	const info: Record<Mode, { zeros: [number, number, number][]; idx: string[]; note: string }> = {
-		whirl: { zeros: [[0, 1, 0], [0, -1, 0]], idx: ['+1', '+1'], note: 'Spin the hair around an axis: two calm spots, at the poles.' },
-		flow: { zeros: [[0, 1, 0], [0, -1, 0]], idx: ['+1', '+1'], note: 'Comb everything “northwards”: hair parts at the south pole and piles up at the north.' },
-		cowlick: { zeros: [[0, 1, 0]], idx: ['+2'], note: 'The cleverest combing: a single cowlick — but you cannot get rid of it.' },
-		torus: { zeros: [], idx: [], note: 'On a doughnut, comb around the hole (with a slight spiral): no calm spot anywhere.' }
+	const info: Record<Mode, { zeros: [number, number, number][]; idx: string[]; note: () => string }> = {
+		whirl: { zeros: [[0, 1, 0], [0, -1, 0]], idx: ['+1', '+1'], note: () => t('Spin the hair around an axis: two calm spots, at the poles.', 'موها را دورِ یک محور بچرخانید: دو نقطهٔ آرام می‌ماند، در دو قطب.') },
+		flow: { zeros: [[0, 1, 0], [0, -1, 0]], idx: ['+1', '+1'], note: () => t('Comb everything “northwards”: hair parts at the south pole and piles up at the north.', 'همه را «رو به شمال» شانه کنید: موها در قطب جنوب از هم باز می‌شوند و در قطب شمال به هم می‌رسند.') },
+		cowlick: { zeros: [[0, 1, 0]], idx: ['+2'], note: () => t('The cleverest combing: a single cowlick. But that one you cannot get rid of.', 'زیرکانه‌ترین شانه: فقط یک گردابِ مو می‌ماند؛ اما از همین یکی نمی‌شود خلاص شد.') },
+		torus: { zeros: [], idx: [], note: () => t('On a doughnut, comb around the hole (with a slight spiral): no calm spot anywhere.', 'روی دونات، دورِ حفره شانه کنید (با کمی پیچش): هیچ نقطهٔ آرامی نمی‌ماند.') }
 	};
 
 	/** tangent fields on the unit sphere */
@@ -55,8 +56,9 @@
 		sTilt.add(sGroup);
 		const tGroup = new THREE.Group();
 		tGroup.rotation.x = 0.25;
+		tGroup.position.y = 0.22; // clear of the note under it
 		scene.add(sTilt, tGroup);
-		sGroup.add(new THREE.Mesh(surfaceGeometry(sphere(RS * 0.985), 96, 48), iridescent({ opacity: 1, grid: [24, 12], gridStrength: 0.12, brightness: 0.55, film: 0.8 })));
+		sGroup.add(new THREE.Mesh(surfaceGeometry(sphere(RS * 0.994), 96, 48), iridescent({ opacity: 1, grid: [24, 12], gridStrength: 0.12, brightness: 0.55, film: 0.8 })));
 		const tf = torus(1.55, 0.62);
 		tGroup.add(new THREE.Mesh(surfaceGeometry(tf, 160, 64), iridescent({ opacity: 1, grid: [48, 20], gridStrength: 0.12, brightness: 0.55, film: 0.8 })));
 
@@ -136,8 +138,9 @@
 				zeroMarks.push(g);
 				// labels live in world space: tilt the pole direction like the sphere
 				const dir = new THREE.Vector3(...z).applyEuler(sTilt.rotation);
-				const lp = dir.clone().multiplyScalar(RS * 1.12).add(new THREE.Vector3(0.95, 0.12, 0));
-				zeroLabels.push(label(lp, `v = 0 <span class="ix">(index ${info[m].idx[k]})</span>`, { className: 'rose small', normal: dir }));
+				// just outside the outline, on the line of sight past the pole
+				const lp = new THREE.Vector3(0, z[1] * (RS + 0.42), z[1] * 0.35);
+				zeroLabels.push(label(lp, `<span dir="ltr">v = 0</span> <span class="ix">${t(`(index ${info[m].idx[k]})`, `(شاخص <span dir="ltr">${info[m].idx[k]}</span>)`)}</span>`, { className: 'rose small', normal: dir }));
 			});
 			invalidate();
 		}
@@ -154,6 +157,10 @@
 			const rr = Tr + 0.008;
 			out.set((TR + rr * c) * Math.cos(th), rr * Math.sin(ph), (TR + rr * c) * Math.sin(th));
 			return out;
+		};
+		const torusFacing = (u: number, w: number) => {
+			const c = Math.cos(2 * Math.PI * w);
+			return facing(a.x, a.y, a.z, c * Math.cos(2 * Math.PI * u), Math.sin(2 * Math.PI * w), c * Math.sin(2 * Math.PI * u));
 		};
 		const write = (
 			L: { pos: Float32Array; col: Float32Array },
@@ -183,8 +190,20 @@
 			L.col[o + 5] = c.b * bright;
 		};
 
+		// Seen edge-on, many streaks fall on the same pixels and add up to a ragged bright
+		// outline, so a streak dims where the surface turns away from the camera.
+		const eye = new THREE.Vector3();
+		const facing = (px: number, py: number, pz: number, nx: number, ny: number, nz: number) => {
+			const [ex, ey, ez] = [eye.x - px, eye.y - py, eye.z - pz];
+			const c = (ex * nx + ey * ny + ez * nz) / Math.hypot(ex, ey, ez);
+			const s = Math.min(1, Math.max(0, (c - 0.04) / 0.34));
+			return s * s * (3 - 2 * s);
+		};
 		const step = (dt: number) => {
 			const onT = current === 'torus';
+			const holder = onT ? tGroup : sGroup;
+			holder.updateWorldMatrix(true, false);
+			holder.worldToLocal(eye.copy(ctx.camera.position));
 			const L = onT ? T : S;
 			for (let i = 0; i < N; i++) {
 				age[i] += dt;
@@ -211,10 +230,10 @@
 					// streak: from a point behind to the particle; length ∝ speed (vanishing at zeros)
 					const len = 0.2 * Math.tanh(sp / 0.35);
 					const inv = sp > 1e-9 ? 1 / sp : 0;
-					const r = RS * 1.012;
+					const r = RS * 1.003;
 					a.set(nx, ny, nz).multiplyScalar(r);
 					b.set(nx - v[0] * inv * len, ny - v[1] * inv * len, nz - v[2] * inv * len).normalize().multiplyScalar(r);
-					const bright = 0.85 * fade * (0.2 + 0.8 * Math.tanh(sp / 0.4));
+					const bright = 0.95 * fade * (0.2 + 0.8 * Math.tanh(sp / 0.4)) * facing(a.x, a.y, a.z, nx, ny, nz);
 					write(L, i, b.x, b.y, b.z, a.x, a.y, a.z, gold, bright);
 				} else {
 					let u = P[3 * i];
@@ -225,7 +244,7 @@
 					P[3 * i + 1] = w;
 					torusPoint(u, w, a);
 					torusPoint((u - 0.035 + 1) % 1, (w - 0.011 + 1) % 1, b);
-					write(L, i, b.x, b.y, b.z, a.x, a.y, a.z, teal, 0.85 * fade);
+					write(L, i, b.x, b.y, b.z, a.x, a.y, a.z, teal, 0.95 * fade * torusFacing(u, w));
 				}
 			}
 			L.geo.attributes.position.needsUpdate = true;
@@ -263,19 +282,22 @@
 	animate
 	controls={{ autoRotate: false }}
 	camera={{ position: [0, 2.3, 5.6] }}
-	label="Streaks flowing along a tangent vector field: on the sphere there is always a point where the field vanishes; on the torus there need not be"
+	label={t(
+		'Streaks flowing along a tangent vector field: on the sphere there is always a point where the field vanishes; on the torus there need not be',
+		'رگه‌هایی که در راستای یک میدان برداری مماس جاری‌اند: روی کره همیشه نقطه‌ای هست که میدان در آن صفر می‌شود؛ روی چنبره لازم نیست باشد'
+	)}
 >
-	<div class="note ui">{info[mode].note}</div>
+	<div class="note ui">{info[mode].note()}</div>
 </Scene3D>
 <Controls>
 	<Segmented
 		bind:value={mode}
-		label="Choose a combing"
+		label={t('Choose a combing', 'یک شانه انتخاب کنید')}
 		options={[
-			{ value: 'whirl', label: 'Sphere: whirl' },
-			{ value: 'flow', label: 'Sphere: south → north' },
-			{ value: 'cowlick', label: 'Sphere: one cowlick' },
-			{ value: 'torus', label: 'Torus: combed' }
+			{ value: 'whirl', label: t('Sphere: whirl', 'کره: چرخان') },
+			{ value: 'flow', label: t('Sphere: northwards', 'کره: رو به شمال') },
+			{ value: 'cowlick', label: t('Sphere: one cowlick', 'کره: یک گرداب') },
+			{ value: 'torus', label: t('Torus: combed', 'چنبره: شانه‌شده') }
 		]}
 	/>
 </Controls>

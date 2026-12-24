@@ -10,15 +10,17 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
+	import { isFa, num, t } from '$lib/i18n';
+	import { framesWhileVisible } from './frames';
 	import { windingOfLabels } from './maps';
 
 	type Pt = [number, number];
-	const presets: { name: string; labels: number[] }[] = [
-		{ name: 'Wrap twice', labels: [0, 1, 2, 0, 1, 2] },
-		{ name: 'Wrap once', labels: [0, 0, 1, 1, 2, 2] },
-		{ name: 'There and back', labels: [0, 1, 2, 2, 1, 0] },
-		{ name: 'Backwards twice', labels: [0, 2, 1, 0, 2, 1] },
-		{ name: 'Collapse', labels: [0, 0, 0, 1, 1, 1] }
+	const presets: { name: () => string; labels: number[] }[] = [
+		{ name: () => t('Wrap twice', 'دو بار دور زدن'), labels: [0, 1, 2, 0, 1, 2] },
+		{ name: () => t('Wrap once', 'یک بار دور زدن'), labels: [0, 0, 1, 1, 2, 2] },
+		{ name: () => t('There and back', 'رفت و برگشت'), labels: [0, 1, 2, 2, 1, 0] },
+		{ name: () => t('Backwards twice', 'دو بار، برعکس'), labels: [0, 2, 1, 0, 2, 1] },
+		{ name: () => t('One edge, there and back', 'یک یال، رفت و برگشت'), labels: [0, 0, 0, 1, 1, 1] }
 	];
 	let labels = $state<number[]>([0, 1, 2, 0, 1, 2]);
 	let animate = $state(true);
@@ -31,15 +33,15 @@
 	const HX: Pt = [170, 160];
 	const HR = 112;
 	const hexPos: Pt[] = Array.from({ length: 6 }, (_, i) => {
-		const t = ((240 + 60 * i) * Math.PI) / 180;
-		return [HX[0] + HR * Math.cos(t), HX[1] - HR * Math.sin(t)];
+		const a = ((240 + 60 * i) * Math.PI) / 180;
+		return [HX[0] + HR * Math.cos(a), HX[1] - HR * Math.sin(a)];
 	});
 	// triangle: vertex j at 210°, 330°, 90°
 	const TX: Pt = [170, 168];
 	const TR = 118;
 	const triPos: Pt[] = [210, 330, 90].map((d) => {
-		const t = (d * Math.PI) / 180;
-		return [TX[0] + TR * Math.cos(t), TX[1] - TR * Math.sin(t)] as Pt;
+		const a = (d * Math.PI) / 180;
+		return [TX[0] + TR * Math.cos(a), TX[1] - TR * Math.sin(a)] as Pt;
 	});
 
 	// triangle edges in the engine's order: [0,1], [0,2], [1,2]
@@ -85,8 +87,8 @@
 		})
 	);
 	function trafficTeX(x: { fwd: number; bwd: number }): string {
-		if (x.fwd && x.bwd) return `+${x.fwd}\,-${x.bwd}`;
-		if (x.fwd) return `+${x.fwd}`;
+		if (x.fwd && x.bwd) return `${x.fwd}-${x.bwd}=${x.fwd - x.bwd}`;
+		if (x.fwd) return `${x.fwd}`;
 		if (x.bwd) return `-${x.bwd}`;
 		return '0';
 	}
@@ -111,26 +113,18 @@
 	}
 
 	// a bead running once around the hexagon, and its image on the triangle
-	let t = $state(0.07);
-	let reduced = $state(false);
+	let time = $state(0.07);
+	let host: HTMLElement;
 	onMount(() => {
-		reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		if (reduced) animate = false;
-		let raf = 0;
-		let last = performance.now();
-		const loop = (now: number) => {
-			const dt = Math.min(0.1, (now - last) / 1000);
-			last = now;
-			if (animate) t = (t + dt / 9) % 1;
-			raf = requestAnimationFrame(loop);
-		};
-		raf = requestAnimationFrame(loop);
-		return () => cancelAnimationFrame(raf);
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) animate = false;
+		return framesWhileVisible(host, (dt) => {
+			if (animate) time = (time + dt / 9) % 1;
+		});
 	});
 	const lerp = (a: Pt, b: Pt, s: number): Pt => [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s];
 	const ease = (s: number) => s * s * (3 - 2 * s);
 	const bead = $derived.by(() => {
-		const x = t * 6;
+		const x = time * 6;
 		const i = Math.min(5, Math.floor(x));
 		const s = ease(x - i);
 		const dom = lerp(hexPos[i], hexPos[(i + 1) % 6], s);
@@ -139,7 +133,7 @@
 	});
 	/** how far round the triangle the image bead has travelled so far (in turns) */
 	const turns = $derived.by(() => {
-		const x = t * 6;
+		const x = time * 6;
 		const i = Math.min(5, Math.floor(x));
 		let acc = 0;
 		for (let k = 0; k < i; k++) acc += steps[k];
@@ -164,11 +158,13 @@
 	}
 </script>
 
-<div class="hexmap">
-	<div class="panes">
+<div class="hexmap" bind:this={host}>
+	<div class="panes" dir="ltr">
 		<div class="pane">
-			<div class="ptitle ui">The hexagon <TeX tex={'K'} /> · click a vertex to move its image</div>
-			<Svg viewBox="0 0 340 320" maxHeight={330} label="A hexagon whose vertices are labelled by the vertex of the triangle they map to">
+			<div class="ptitle ui" dir={isFa() ? 'rtl' : 'ltr'}>
+				{#if isFa()}شش‌ضلعی <TeX tex={'K'} />: روی رأس‌ها بزنید{:else}The hexagon <TeX tex={'K'} />: click its vertices{/if}
+			</div>
+			<Svg viewBox="0 0 340 320" maxHeight={330} label={t('A hexagon whose vertices are labelled by the vertex of the triangle they map to', 'شش‌ضلعی‌ای که روی هر رأسش شمارهٔ رأسی از مثلث نوشته شده که به آن می‌رود')}>
 				<!-- edges -->
 				{#each hexPos as p, i (i)}
 					{@const q = hexPos[(i + 1) % 6]}
@@ -213,7 +209,7 @@
 						class="hv"
 						role="button"
 						tabindex="0"
-						aria-label="vertex v{i}, mapped to {labels[i]}; press to change"
+						aria-label={t(`vertex v${i}, mapped to ${labels[i]}; press to change`, `رأس v${i} که به ${labels[i]} می‌رود؛ برای تغییر بزنید`)}
 						onclick={() => cycle(i)}
 						onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), cycle(i))}
 					>
@@ -232,8 +228,10 @@
 			<svg class="v" viewBox="0 0 20 44" width="20" height="44"><path d="M10 2 V38 M4 30 L10 39 L16 30" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
 		</div>
 		<div class="pane">
-			<div class="ptitle ui">The hollow triangle <TeX tex={'L'} /> · net count on each edge</div>
-			<Svg viewBox="0 0 340 320" maxHeight={330} label="The hollow triangle with the net number of times its edges are covered">
+			<div class="ptitle ui" dir={isFa() ? 'rtl' : 'ltr'}>
+				{#if isFa()}مثلث توخالی <TeX tex={'L'} />: هر یال چند بار{:else}The hollow triangle <TeX tex={'L'} />: net count on each edge{/if}
+			</div>
+			<Svg viewBox="0 0 340 320" maxHeight={330} label={t('The hollow triangle with the net number of times its edges are covered', 'مثلث توخالی، با تعداد خالصِ دفعه‌هایی که هر یالش پیموده می‌شود')}>
 				{#each triEdges as [a, b], r (r)}
 					{@const p = triPos[a]}
 					{@const q = triPos[b]}
@@ -257,7 +255,7 @@
 					/>
 					<!-- orientation of the loop z′ : 0 → 1 → 2 → 0 -->
 					<path d={arrowPath(from, to, 0.5, 7)} fill="none" stroke="rgba(235,229,213,0.75)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-					<SvgTeX x={lp[0]} y={lp[1]} tex={trafficTeX(traffic[r])} size={16} color={c === 0 ? 'var(--ink-dim)' : c > 0 ? 'var(--gold-bright)' : 'var(--rose)'} w={70} h={28} />
+					<SvgTeX x={lp[0]} y={lp[1]} tex={trafficTeX(traffic[r])} size={16} color={c === 0 ? 'var(--ink-dim)' : c > 0 ? 'var(--gold-bright)' : 'var(--rose)'} w={90} h={28} />
 				{/each}
 				<circle cx={bead.img[0]} cy={bead.img[1]} r="10" fill="var(--gold-bright)" opacity="0.28" filter="url(#glow)" />
 				<circle cx={bead.img[0]} cy={bead.img[1]} r="5" fill="#fff6dc" />
@@ -266,7 +264,7 @@
 					<text x={p[0]} y={p[1] + 5.5} text-anchor="middle" class="vlab">{vname[j]}</text>
 				{/each}
 				<SvgTeX x={TX[0]} y={TX[1] + 16} tex={`f_\\#(z) = ${w === 0 ? '0' : w === 1 ? '' : w === -1 ? '-' : w}${w === 0 ? '' : "z'"}`} size={16} color="var(--gold-bright)" w={120} h={28} />
-				<text x={TX[0]} y={302} text-anchor="middle" class="turns ui">image bead so far: {turns.toFixed(2)} turns</text>
+				<text x={TX[0]} y={302} text-anchor="middle" class="turns ui">{t(`the bead has gone round ${turns.toFixed(2)} times`, `مهره تا اینجا ${num(turns.toFixed(2).replace('.', '٫').replace('-', '−'))} دور زده است`)}</text>
 			</Svg>
 		</div>
 	</div>
@@ -277,7 +275,14 @@
 			<span><TeX tex={`1 \\longmapsto ${w}`} /></span>
 		</div>
 		<p class="small">
-			{#if w === 0}
+			{#if isFa()}
+				{#if w === 0}
+					نگارهٔ دور <b>صفر</b> است: رفت و برگشت‌ها همدیگر را خنثی می‌کنند و طوقهٔ شش‌ضلعی به ردهٔ صفر می‌رود.
+				{:else}
+					یک دورِ کامل روی شش‌ضلعی، <b>{num(Math.abs(w))}</b> دور روی مثلث است{w < 0 ? '، در جهت وارونه' : ''}. روی همولوژی،
+					<TeX tex={'f_*'} /> یعنی ضرب در <TeX tex={String(w)} />.
+				{/if}
+			{:else if w === 0}
 				The image cycle is <b>zero</b>: going forwards and backwards cancels, so the hexagon’s loop is sent to the trivial class.
 			{:else}
 				Going once around the hexagon goes <b>{Math.abs(w)}</b> time{Math.abs(w) === 1 ? '' : 's'} around the triangle{w < 0 ? ', backwards' : ''}: on homology,
@@ -298,10 +303,10 @@
 	</div>
 
 	<Controls>
-		{#each presets as p (p.name)}
-			<Button variant="ghost" active={p.labels.join() === labels.join()} onclick={() => (labels = p.labels.slice())}>{p.name}</Button>
+		{#each presets as p, i (i)}
+			<Button variant="ghost" active={p.labels.join() === labels.join()} onclick={() => (labels = p.labels.slice())}>{p.name()}</Button>
 		{/each}
-		<Toggle bind:checked={animate} label="Run the bead" />
+		<Toggle bind:checked={animate} label={t('Run the bead', 'حرکت مهره')} />
 	</Controls>
 </div>
 

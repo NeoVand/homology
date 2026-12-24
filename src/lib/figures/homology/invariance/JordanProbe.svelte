@@ -6,6 +6,7 @@
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { num, t as say } from '$lib/i18n';
 	import { mazeCurve, rayCrossings, windingNumber, type Pt } from './maps';
 
 	const poly = mazeCurve();
@@ -57,7 +58,7 @@
 		bind:svg
 		viewBox="0 0 600 400"
 		maxHeight={420}
-		label="A serpentine closed curve; a draggable probe with a ray to the right"
+		label={say('A serpentine closed curve; a draggable probe with a ray to the right', 'خم بستهٔ مارپیچی، با کاوشگری که می‌شود آن را کشید و پرتوی که از آن به راست می‌رود')}
 		onpointermove={move}
 		onpointerup={up}
 		onpointerleave={up}
@@ -81,7 +82,7 @@
 			<text x={c[0] + 8} y={c[1] - 10 - 3 * (k - 1)} text-anchor="start" class="num" style="font-size:{15 * k}px">{i + 1}</text>
 		{/each}
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-		<g class="probe" role="slider" tabindex="0" aria-label="probe point; drag it or use the arrow keys" aria-valuenow={crossings.length} onpointerdown={down} onkeydown={key}>
+		<g class="probe" role="slider" tabindex="0" aria-label={say('probe point; drag it or use the arrow keys', 'کاوشگر؛ آن را بکشید یا از کلیدهای جهت‌دار استفاده کنید')} aria-valuenow={crossings.length} onpointerdown={down} onkeydown={key}>
 			<circle cx={probe[0]} cy={probe[1]} r="18" fill="transparent" />
 			<circle cx={probe[0]} cy={probe[1]} r="11" class="halo" class:in={inside} />
 			<circle cx={probe[0]} cy={probe[1]} r="6" class="dot" class:in={inside} />
@@ -89,11 +90,14 @@
 	</Svg>
 	<Controls>
 		<div class="read ui">
-			<span class="pill">{crossings.length} crossing{crossings.length === 1 ? '' : 's'}: {crossings.length % 2 === 1 ? 'odd' : 'even'}</span>
-			<span class="pill"><TeX tex={`\\text{winding number} = ${w}`} /></span>
-			<span class="verdict" class:in={inside}>{inside ? 'inside' : 'outside'}</span>
+			<span class="pill">{say(
+					`${crossings.length} crossing${crossings.length === 1 ? '' : 's'}: ${crossings.length % 2 === 1 ? 'odd' : 'even'}`,
+					`${num(crossings.length)} برخورد: ${crossings.length % 2 === 1 ? 'فرد' : 'زوج'}`
+				)}</span>
+			<span class="pill"><TeX tex={say(`\\text{winding number} = ${w}`, `\\text{عدد پیچش} = ${w}`)} /></span>
+			<span class="verdict" class:in={inside}>{inside ? say('inside', 'درون') : say('outside', 'بیرون')}</span>
 		</div>
-		<Toggle bind:checked={reveal} label="Reveal the inside" />
+		<Toggle bind:checked={reveal} label={say('Reveal the inside', 'نمایش درون')} />
 	</Controls>
 </div>
 

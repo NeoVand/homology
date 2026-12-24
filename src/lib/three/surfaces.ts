@@ -186,6 +186,11 @@ export function surfaceNormal(fn: SurfaceFn, u: number, v: number, target = new 
  * z-fights with the surface it lies on; on a torus, a sphere or a cylinder a
  * positive offset lifts it to the outside.
  */
+/** The unit normal that points away from what the surface surrounds (surfaceNormal, turned round where need be). */
+export function outwardNormal(fn: SurfaceFn, u: number, v: number, target = new THREE.Vector3()) {
+	return surfaceNormal(fn, u, v, target).multiplyScalar(fn.normalSign ?? 1);
+}
+
 export class SurfaceCurve extends THREE.Curve<THREE.Vector3> {
 	constructor(
 		public fn: SurfaceFn,

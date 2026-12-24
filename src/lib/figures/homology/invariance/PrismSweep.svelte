@@ -3,13 +3,14 @@
 	// "prism"), whose boundary is exactly the final loop minus the initial loop.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { glassMesh, glowTube, glowPoint, iridescent, disposeTree } from '$lib/three/materials';
-	import { torus, surfaceGeometry, SurfaceCurve, surfaceNormal } from '$lib/three/surfaces';
+	import { outwardNormal, torus, surfaceGeometry, SurfaceCurve } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import type * as THREE_NS from 'three';
 	import { onMount } from 'svelte';
+	import { t as say } from '$lib/i18n';
 	import { fitCamera, isNarrow } from './three-fit';
 
 	let t = $state(0.62);
@@ -62,8 +63,8 @@
 					const th = j / NT;
 					const u = ((uOf(th, s) % 1) + 1) % 1;
 					f(u, th, tmp);
-					surfaceNormal(f, u, th, nrm);
-					tmp.addScaledVector(nrm, 0.006);
+					outwardNormal(f, u, th, nrm);
+					tmp.addScaledVector(nrm, 0.012); // a hair above the glass
 					pos[k++] = tmp.x;
 					pos[k++] = tmp.y;
 					pos[k++] = tmp.z;
@@ -91,7 +92,7 @@
 		label(p.clone().multiplyScalar(1.12).add(new THREE.Vector3(-0.25, 0.25, 0)), tex('f_\\#(z)'), { className: 'gold' });
 		f(U0 + DU, 0.25, p);
 		const endLabel = label(p.clone().multiplyScalar(1.12).add(new THREE.Vector3(0.2, 0.25, 0)), tex('g_\\#(z)'), { className: 'teal' });
-		const bandLabel = label([0, 0, 0], tex('P(z)'), { className: 'violet' });
+		const bandLabel = label([0, 0, 0], tex('P(z)'));
 
 		function setT(v: number) {
 			fillBand(v);
@@ -137,10 +138,13 @@
 	animate
 	controls={{ autoRotate: false }}
 	camera={{ position: [0.6, 3.1, 5.6], target: [0, -0.1, 0.4] }}
-	label="A loop on a torus slides along a homotopy and sweeps out a violet band whose boundary is the final loop minus the initial loop"
+	label={say(
+		'A loop on a torus slides along a homotopy and sweeps out a violet band whose boundary is the final loop minus the initial loop',
+		'طوقه‌ای روی چنبره در طول یک هموتوپی می‌لغزد و نواری بنفش جارو می‌کند که مرزش طوقهٔ پایانی منهای طوقهٔ آغازی است'
+	)}
 />
 <Controls>
-	<Timeline bind:value={t} from="s = 0" to="s = 1" label="Sliding the loop along the homotopy" duration={3.2} />
+	<Timeline bind:value={t} from="s = 0" to="s = 1" label={say('Sliding the loop along the homotopy', 'لغزاندنِ طوقه در طول هموتوپی')} duration={3.2} />
 	<span class="eq"><TeX tex={String.raw`\partial\,P(z) = g_\#(z) - f_\#(z)`} /></span>
 </Controls>
 

@@ -1,9 +1,11 @@
 <script lang="ts">
-	// The graph of a circle map f(θ) = nθ + a·sin θ, drawn as a curve climbing a
+	// The graph of a circle map f(θ) = nθ ± a·sin θ (the sign of n), drawn as a curve climbing a
 	// glass cylinder: height = where you are on the domain circle, angle = where f
 	// sends you. Its shadow on the base ring winds n times. A vertical line through a
 	// target point meets the curve at the preimages; counted with signs they give n.
 	// Drag the target point around the base circle to move the line.
+	// The picture is turned so that θ = π, where a large wobble folds the graph back,
+	// faces the reader. The state `phiDeg` is the place of y in the picture.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { glassMesh, glowTube, glowPoint, disposeTree } from '$lib/three/materials';
 	import { cylinder, surfaceGeometry } from '$lib/three/surfaces';
@@ -12,6 +14,7 @@
 	import Stepper from '$lib/components/ui/Stepper.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { num, t } from '$lib/i18n';
 	import { circlePreimages, wobbleLift } from './maps';
 	import { RingCurve, GraphOnCylinder } from './curves';
 	import type * as THREE_NS from 'three';
@@ -19,8 +22,8 @@
 	import { fitCamera, isNarrow } from './three-fit';
 
 	let n = $state(2);
-	let a = $state(0.9);
-	let phiDeg = $state(70); // where the target point sits on the base circle
+	let a = $state(3);
+	let phiDeg = $state(101);
 	let narrow = $state(false);
 	onMount(() => {
 		narrow = isNarrow();
@@ -32,7 +35,11 @@
 	const Y0 = -1.45;
 	const TAU = Math.PI * 2;
 
-	const pre = $derived(circlePreimages(n, a, (phiDeg * Math.PI) / 180));
+	/** the wobble with the sign of n, so that the fold is at θ = π for either sign */
+	const wob = $derived(n < 0 ? -a : a);
+	/** the point of the circle with angle x is drawn at the angle x + base */
+	const base = $derived(Math.PI / 2 - n * Math.PI);
+	const pre = $derived(circlePreimages(n, wob, (phiDeg * Math.PI) / 180 - base));
 	const plus = $derived(pre.filter((p) => p.sign > 0).length);
 	const minus = $derived(pre.filter((p) => p.sign < 0).length);
 
@@ -46,7 +53,7 @@
 		// the target circle (codomain), below the cylinder
 		const ringY = Y0 - 0.32;
 		scene.add(glowTube(new RingCurve(R, ringY), { color: 'blue', closed: true, radius: 0.022, intensity: 0.9 }));
-		label([-R - 0.75, ringY - 0.05, 0.1], tex('S^1\\ \\text{(target)}'), { className: 'blue small' });
+		label([-R - 0.72, ringY - 0.12, 0.1], t('target circle', 'دایرهٔ مقصد'), { className: 'blue small' });
 
 		let graph: THREE_NS.Object3D | null = null;
 		let seam: THREE_NS.Object3D | null = null;
@@ -81,7 +88,7 @@
 			new THREE.LineBasicMaterial({ color: 0xf2d08f, transparent: true, opacity: 0.35 })
 		);
 		scene.add(drop);
-		label([-R - 0.2, Y0 + H + 0.25, 0], tex('\\text{graph of } f'), { className: 'gold small' });
+		label([-R - 0.62, Y0 + 0.62 * H, 0], t('graph of f', 'نمودار f'), { className: 'gold small' });
 		const topLbl = label([0, 0, 0], tex('\\theta = 2\\pi'), { className: 'small' });
 		const botLbl = label([0, 0, 0], tex('\\theta = 0'), { className: 'small' });
 
@@ -94,23 +101,25 @@
 				scene.remove(seam);
 				disposeTree(seam);
 			}
-			graph = glowTube(new GraphOnCylinder(n, a, R, Y0, H), { color: 'gold', radius: 0.024, segments: 420, radialSegments: 8 });
+			graph = glowTube(new GraphOnCylinder(n, wob, R, Y0, H, base), { color: 'gold', radius: 0.024, segments: 420, radialSegments: 8 });
 			scene.add(graph);
 			// the domain is a circle: the top end is the same point as the bottom end
-			const ang0 = wobbleLift(n, a, 0);
+			const ang0 = base;
 			const p0 = new THREE.Vector3(R * Math.cos(ang0), Y0, R * Math.sin(ang0));
 			const p1 = new THREE.Vector3(R * Math.cos(ang0), Y0 + H, R * Math.sin(ang0));
 			seam = glowTube(new THREE.LineCurve3(p0, p1), { color: 'gold', radius: 0.006, segments: 1, intensity: 0.35, halo: false });
 			scene.add(seam);
-			botLbl.position.copy(p0).add(new THREE.Vector3(0.05, -0.2, 0.25));
-			topLbl.position.copy(p1).add(new THREE.Vector3(0.05, 0.2, 0.25));
+			// beside the ends of the curve, on the side it does not take
+			const side = n < 0 ? -1 : 1;
+			botLbl.position.copy(p0).add(new THREE.Vector3(0.36 * side, 0.2, 0.1));
+			topLbl.position.copy(p1).add(new THREE.Vector3(0.34 * side, 0.2, 0.1));
 			setPhi();
 		}
 		function setPhi() {
 			const phi = (phiDeg * Math.PI) / 180;
 			lineGroup.rotation.y = -phi;
 			yLbl.position.set((R + 0.26) * Math.cos(phi), ringY, (R + 0.26) * Math.sin(phi));
-			const list = circlePreimages(n, a, phi);
+			const list = circlePreimages(n, wob, phi - base);
 			let ip = 0;
 			let im = 0;
 			for (const b of [...beadsPlus, ...beadsMinus]) b.visible = false;
@@ -189,7 +198,7 @@
 		const stop = onFrame((_t, dt) => {
 			if (!reducedMotion) clock += dt;
 			const s = (clock / 9) % 1;
-			const ang = wobbleLift(n, a, TAU * s);
+			const ang = wobbleLift(n, wob, TAU * s) + base;
 			runner.position.set(R * Math.cos(ang), Y0 + H * s, R * Math.sin(ang));
 			shadow.position.set(R * Math.cos(ang), ringY, R * Math.sin(ang));
 			pos.setXYZ(0, runner.position.x, runner.position.y, runner.position.z);
@@ -239,26 +248,29 @@
 		animate
 		controls={{ autoRotate: false, minPolarAngle: 0.5, maxPolarAngle: 1.75 }}
 		camera={{ position: [0.4, 1.35, 6.4], target: [0, -0.3, 0] }}
-		label="A gold curve climbs a glass cylinder, winding n times around it; a vertical line rises from a target point y on the base circle and meets the curve at the preimages of y, marked green or rose by orientation. The target point can be dragged around the circle."
+		label={t(
+			'A gold curve climbs a glass cylinder, winding n times around it; a vertical line rises from a target point y on the base circle and meets the curve at the preimages of y, marked green or rose by orientation. The target point can be dragged around the circle.',
+			'خمی طلایی از استوانه‌ای شیشه‌ای بالا می‌رود و n بار دورش می‌پیچد؛ خطی قائم از نقطهٔ مقصدِ y روی دایرهٔ پایین برمی‌خیزد و خم را در پیش‌نگاره‌های y قطع می‌کند که به‌حسبِ جهت سبز یا سرخ‌اند. نقطهٔ مقصد را می‌شود دور دایره کشید.'
+		)}
 	/>
 	<div
 		class="keys"
 		role="slider"
 		tabindex="0"
-		aria-label="Target point y: arrow keys move it around the circle"
+		aria-label={t('Target point y: arrow keys move it around the circle', 'نقطهٔ مقصد y: کلیدهای جهت‌دار آن را دور دایره می‌برند')}
 		aria-valuemin={0}
 		aria-valuemax={359}
 		aria-valuenow={reading}
-		aria-valuetext="{reading}°, {pre.length} preimage{pre.length === 1 ? '' : 's'}"
+		aria-valuetext={t(`${reading}°, ${pre.length} preimage${pre.length === 1 ? '' : 's'}`, `${num(reading)} درجه، ${num(pre.length)} پیش‌نگاره`)}
 		onkeydown={key}
 	></div>
 </div>
 <Controls>
-	<Stepper bind:value={n} min={-3} max={3} label="degree n" />
-	<Slider bind:value={a} min={0} max={2.6} step={0.01} label="wobble" format={(v) => v.toFixed(2)} />
+	<Stepper bind:value={n} min={-3} max={3} label={t('degree n', 'درجه n')} />
+	<Slider bind:value={a} min={0} max={4.5} step={0.05} label={t('wobble a', 'موج a')} format={(v) => num(Number(v.toFixed(2)))} />
 	<div class="hud ui">
-		<div class="row"><span class="dot g"></span>{plus} preimage{plus === 1 ? '' : 's'} where <TeX tex={'f'} /> runs forwards</div>
-		<div class="row"><span class="dot r"></span>{minus} preimage{minus === 1 ? '' : 's'} where <TeX tex={'f'} /> runs backwards</div>
+		<div class="row"><span class="dot g"></span>{t(`${plus} preimage${plus === 1 ? '' : 's'}, f runs forwards`, `${num(plus)} پیش‌نگاره، f رو به جلو`)}</div>
+		<div class="row"><span class="dot r"></span>{t(`${minus} preimage${minus === 1 ? '' : 's'}, f runs backwards`, `${num(minus)} پیش‌نگاره، f رو به عقب`)}</div>
 		<div class="deg"><TeX tex={`\\deg f = ${plus} - ${minus} = ${plus - minus}`} /></div>
 	</div>
 </Controls>

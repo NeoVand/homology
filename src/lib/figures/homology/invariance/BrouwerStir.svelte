@@ -10,6 +10,7 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { isFa, num, t as say } from '$lib/i18n';
 	import { clampShift, retractionPoint, stir, stirFixedPoints, type StirParams } from './maps';
 
 	let twist = $state(9);
@@ -185,7 +186,7 @@
 		return `conic-gradient(from 90deg, ${stops.join(', ')})`;
 	})();
 	const sumTeX = $derived(
-		fps.length ? fps.map((p) => (p.index > 0 ? '+1' : p.index < 0 ? '-1' : '0')).join(' ') + ` = ${indexSum}` : '\\text{(none found)}'
+		fps.length ? fps.map((p) => (p.index > 0 ? '+1' : p.index < 0 ? '-1' : '0')).join(' ') + ` = ${indexSum}` : say('\\text{(none found)}', '\\text{(پیدا نشد)}')
 	);
 </script>
 
@@ -198,7 +199,7 @@
 				bind:this={svg}
 				viewBox="-1.15 -1.15 2.3 2.3"
 				role="img"
-				aria-label="The unit disk coloured by the direction in which each point moves under the stirring map; fixed points glow"
+				aria-label={say('The unit disk coloured by the direction in which each point moves under the stirring map; fixed points glow', 'قرص یکه؛ رنگِ هر نقطه جهتِ حرکتش را زیر نگاشتِ هم‌زدن نشان می‌دهد و نقطه‌های ثابت می‌درخشند')}
 				onpointermove={move}
 				onpointerup={up}
 				onpointercancel={up}
@@ -240,7 +241,7 @@
 						class="probe"
 						role="slider"
 						tabindex="0"
-						aria-label="probe point (drag, or use the arrow keys)"
+						aria-label={say('the point x (drag it, or use the arrow keys)', 'نقطهٔ x (آن را بکشید یا از کلیدهای جهت‌دار استفاده کنید)')}
 						aria-valuenow={0}
 						onpointerdown={(e) => down(e, 'probe')}
 						onkeydown={(e) => key(e, 'probe')}
@@ -259,7 +260,7 @@
 					class="handle"
 					role="slider"
 					tabindex="0"
-					aria-label="where the centre is carried (drag, or use the arrow keys)"
+					aria-label={say('where the centre is carried (drag it, or use the arrow keys)', 'جایی که مرکز به آن می‌رود (آن را بکشید یا از کلیدهای جهت‌دار استفاده کنید)')}
 					aria-valuenow={0}
 					onpointerdown={(e) => down(e, 'shift')}
 					onkeydown={(e) => key(e, 'shift')}
@@ -271,31 +272,35 @@
 		</div>
 		<div class="side ui">
 			<div class="stat">
-				<div class="k">fixed points</div>
-				<div class="v">{fps.length}</div>
+				<div class="k">{say('fixed points', 'نقطه‌های ثابت')}</div>
+				<div class="v">{num(fps.length)}</div>
 			</div>
 			<div class="stat">
-				<div class="k">their indices</div>
+				<div class="k">{say('their indices', 'شاخص‌هایشان')}</div>
 				<div class="v small"><TeX tex={sumTeX} /></div>
 			</div>
 			<div class="legend">
 				<div class="wheel" aria-hidden="true" style="background:{wheel}"></div>
-				<p>Colour = the direction in which a point is moved. Dark = barely moved. Around the rim the colours run once through the whole rainbow, so somewhere inside they must all meet: <b>a fixed point</b>.</p>
+				{#if isFa()}
+					<p>رنگ یعنی جهتِ حرکتِ نقطه؛ تیره یعنی تقریباً بی‌حرکت. دورِ لبه، رنگ‌ها یک بار همهٔ رنگین‌کمان را می‌پیمایند، پس جایی در درون باید همه به هم برسند: <b>یک نقطهٔ ثابت</b>.</p>
+				{:else}
+					<p>Colour is the direction in which a point is moved; dark means it barely moves. Around the rim the colours run once through the whole rainbow, so somewhere inside they must all meet: <b>a fixed point</b>.</p>
+				{/if}
 			</div>
 		</div>
 	</div>
 	<Controls>
-		<Timeline bind:value={twist} min={0} max={12} duration={5} from="still" to="stirred" label="Stirring the disk" readout={(v) => `${v.toFixed(1)} rad`} />
+		<Timeline bind:value={twist} min={0} max={12} duration={5} from={say('still', 'آرام')} to={say('stirred', 'هم‌زده')} label={say('Stirring the disk', 'هم زدن قرص')} readout={(v) => (isFa() ? `${num(Number(v.toFixed(1)))} رادیان` : `${v.toFixed(1)} rad`)} />
 		<Segmented
 			bind:value={scale}
-			label="Squeeze"
+			label={say('Squeeze', 'فشردگی')}
 			options={[
-				{ value: 0.9, label: 'light squeeze' },
-				{ value: 0.65, label: 'medium' },
-				{ value: 0.4, label: 'strong' }
+				{ value: 0.9, label: say('light squeeze', 'فشار کم') },
+				{ value: 0.65, label: say('medium', 'متوسط') },
+				{ value: 0.4, label: say('strong', 'زیاد') }
 			]}
 		/>
-		<Toggle bind:checked={rays} label="Try to retract (rays from f(x) through x)" />
+		<Toggle bind:checked={rays} label={say('Try to retract (rays from f(x) through x)', 'تلاش برای درون‌بری (پرتو از \u2066f(x)\u2069 به x)')} />
 		<Button
 			variant="subtle"
 			icon={ResetIcon}
@@ -303,7 +308,7 @@
 				twist = 9;
 				scale = 0.9;
 				shift = [-0.05, 0.05];
-			}}>Reset</Button
+			}}>{say('Reset', 'از نو')}</Button
 		>
 	</Controls>
 </div>
