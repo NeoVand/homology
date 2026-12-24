@@ -5,7 +5,6 @@
 	// colour or all different). Using more than one colour is possible for the
 	// trefoil but never for the unknot, however it is drawn: a first proof that
 	// knots exist, by linear algebra over ℤ/p.
-	import { untrack } from 'svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
@@ -19,7 +18,6 @@
 	type Choice = (typeof choices)[number];
 	let which = $state<Choice>('3_1');
 	let p = $state<3 | 5 | 7>(3);
-	let col = $state<number[]>([]);
 	let showEq = $state(false);
 
 	const cache = new Map<Choice, ReturnType<typeof draw>>();
@@ -38,28 +36,33 @@
 	// a closed loop with no undercrossing is one more free colour
 	const total = $derived(p ** (basis.length + d.loops.length));
 
-	// a nice first colouring: the "all different" one when there is one
+	/** the colouring with coordinates c in the basis of all colourings */
+	const combine = (c: number[]) => d.arcs.map((_, i) => basis.reduce((a, b, k) => a + c[k] * b[i], 0) % p);
+	// the first colouring shown for a knot: the one that uses the most colours (all alike when there is no other)
+	const first = $derived.by(() => {
+		let best = d.arcs.map(() => 0);
+		for (let m = 0; m < p ** basis.length; m++) {
+			const v = combine(basis.map((_, k) => Math.floor(m / p ** k) % p));
+			if (new Set(v).size > new Set(best).size) best = v;
+		}
+		return best;
+	});
+	let col = $derived(first);
+	/** another colouring, at random, with more than one colour if the knot has one */
 	function find() {
-		const nontrivial = basis.length > 1;
-		if (!nontrivial) {
-			col = d.arcs.map(() => 0);
+		if (basis.length < 2) {
+			const c = (col[0] + 1) % p;
+			col = d.arcs.map(() => c);
 			return;
 		}
-		// combine the basis vectors with random coefficients until some arcs differ
-		for (let tries = 0; tries < 50; tries++) {
-			const c = basis.map(() => Math.floor(Math.random() * p));
-			const v = d.arcs.map((_, i) => basis.reduce((a, b, k) => a + c[k] * b[i], 0) % p);
-			if (new Set(v).size > 1) {
+		for (let tries = 0; tries < 80; tries++) {
+			const v = combine(basis.map(() => Math.floor(Math.random() * p)));
+			if (new Set(v).size > 1 && v.some((x, i) => x !== col[i])) {
 				col = v;
 				return;
 			}
 		}
 	}
-	$effect(() => {
-		void d;
-		void p;
-		untrack(find);
-	});
 
 	const palette = ['#f4d79c', '#5fd6cf', '#a493ff', '#f28db6', '#74a9ff', '#84d9a2', '#f4b55f'];
 	const W = 560;
@@ -233,6 +236,15 @@
 	}
 	.mark.good {
 		fill: var(--green);
+	}
+	/* the drawing is scaled down on a phone, its numbers less */
+	@media (max-width: 560px) {
+		.num {
+			font-size: 20px;
+		}
+		.mark {
+			font-size: 22px;
+		}
 	}
 	.read {
 		margin: 0.2rem 1.1rem 0.4rem;

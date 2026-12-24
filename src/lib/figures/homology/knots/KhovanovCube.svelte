@@ -40,19 +40,23 @@
 	const pop = (x: number) => [...Array(8).keys()].reduce((a, b) => a + ((x >> b) & 1), 0);
 	const states = $derived(Array.from({ length: 1 << n }, (_, st) => ({ st, r: pop(st), k: loopsOfState(sd, st).count })));
 
-	// layout of the cube: one column per value of r
+	// layout of the cube: one column per value of r, its degree i = r − n₋ written above it.
+	// On a phone the columns stand closer and the writing is larger, so that it can still be read
+	let width = $state(800);
+	const narrow = $derived(width < 560);
 	const CW = 92;
 	const CH = 62;
-	const GX = 46;
+	const TOP = 22;
+	const GX = $derived(narrow ? 24 : 46);
 	const GY = 14;
 	const cols = $derived(Array.from({ length: n + 1 }, (_, r) => states.filter((s) => s.r === r)));
 	const W = $derived((n + 1) * CW + n * GX + 20);
 	const tallest = $derived(Math.max(...cols.map((c) => c.length)));
-	const H = $derived(tallest * CH + (tallest - 1) * GY + 20);
+	const H = $derived(TOP + tallest * CH + (tallest - 1) * GY + 20);
 	const place = $derived.by(() => {
 		const m = new Map<number, { x: number; y: number }>();
 		cols.forEach((col, r) => {
-			const top = (H - (col.length * CH + (col.length - 1) * GY)) / 2;
+			const top = TOP + (H - TOP - (col.length * CH + (col.length - 1) * GY)) / 2;
 			col.forEach((s, i) => m.set(s.st, { x: 10 + r * (CW + GX), y: top + i * (CH + GY) }));
 		});
 		return m;
@@ -113,9 +117,9 @@
 	const names: Record<Which, string> = { kink: 'a twisted unknot', trefoil: 'the right-handed trefoil', eight: 'the figure-eight knot' };
 </script>
 
-<div class="kc">
+<div class="kc" bind:clientWidth={width}>
 	<div class="cube">
-		<svg viewBox="0 0 {W} {H}" role="img" aria-label="The cube of resolutions of {names[which]}: {1 << n} states in {n + 1} columns, joined by merge and split maps.">
+		<svg viewBox="0 0 {W} {H}" style="max-width:{W * 1.5}px" role="img" aria-label="The cube of resolutions of {names[which]}: {1 << n} states in {n + 1} columns, joined by merge and split maps.">
 			{#each edges as e (e.a + '-' + e.b)}
 				{@const A = place.get(e.a)!}
 				{@const B = place.get(e.b)!}
@@ -130,6 +134,9 @@
 					marker-end={e.merge ? 'url(#arrow-gold)' : 'url(#arrow-teal)'}
 				/>
 			{/each}
+			{#each cols as _, r (r)}
+				<text x={10 + r * (CW + GX) + CW / 2} y="15" class="deg" class:big={narrow}><tspan class="i">i</tspan> = {String(r - nMinus).replace('-', '−')}</text>
+			{/each}
 			{#each states as s (s.st)}
 				{@const at = place.get(s.st)!}
 				<g
@@ -143,27 +150,27 @@
 					{#each pathsIn(s.st, at.x, at.y) as p, i (i)}
 						<path d={p.d} class="ln" style="stroke:{p.c}" />
 					{/each}
-					<text x={at.x + CW / 2} y={at.y + CH - 5} class="dim">{s.k} circle{s.k === 1 ? '' : 's'} · dim {2 ** s.k}</text>
+					<text x={at.x + CW / 2} y={at.y + CH - 5} class="dim" class:big={narrow}>{narrow ? '' : `${s.k} circle${s.k === 1 ? '' : 's'} · `}dim {2 ** s.k}</text>
 				</g>
 			{/each}
 		</svg>
 		<div class="legend ui">
 			<span><i class="sw gold"></i>two circles merge</span>
 			<span><i class="sw teal"></i>one circle splits</span>
-			<span class="faint">columns: how many crossings are smoothed the B way</span>
+			<span class="faint">columns: by the number of B-smoothings</span>
 		</div>
 	</div>
 
 	<div class="tables">
 		<table class="ui">
-			<caption>{view === 'chains' ? 'Dimensions of the chain groups' : 'Dimensions of Khovanov homology'}</caption>
+			<caption>{view === 'chains' ? 'Dimensions of the chain groups over ℚ' : 'Dimensions of Khovanov homology over ℚ'}</caption>
 			<thead>
-				<tr><th class="corner">j \ i</th>{#each is as i (i)}<th>{i}</th>{/each}</tr>
+				<tr><th class="corner"><TeX tex={'j\\backslash i'} /></th>{#each is as i (i)}<th>{String(i).replace('-', '−')}</th>{/each}</tr>
 			</thead>
 			<tbody>
 				{#each js as j (j)}
 					<tr>
-						<th>{j}</th>
+						<th>{String(j).replace('-', '−')}</th>
 						{#each is as i (i)}
 							{@const v = table.get(`${i},${j}`) ?? 0}
 							<td class:hit={v > 0} class:kh={view === 'homology' && v > 0}>{v || ''}</td>
@@ -217,6 +224,7 @@
 	svg {
 		width: 100%;
 		max-height: 520px;
+		margin-inline: auto;
 		display: block;
 	}
 	.edge {
@@ -246,8 +254,24 @@
 	.dim {
 		text-anchor: middle;
 		font-family: var(--font-ui);
-		font-size: 8.5px;
-		fill: var(--ink-faint);
+		font-size: 9px;
+		fill: var(--ink-dim);
+	}
+	.dim.big {
+		font-size: 14px;
+	}
+	.deg {
+		text-anchor: middle;
+		font-family: var(--font-ui);
+		font-size: 11px;
+		fill: var(--gold);
+	}
+	.deg.big {
+		font-size: 17px;
+	}
+	.deg .i {
+		font-family: var(--font-body);
+		font-style: italic;
 	}
 	.legend {
 		display: flex;
@@ -297,28 +321,32 @@
 	caption {
 		white-space: nowrap;
 		font-size: 0.7rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--ink-faint);
-		padding-bottom: 0.3rem;
+		letter-spacing: 0.04em;
+		color: var(--ink-dim);
+		padding-bottom: 0.4rem;
 	}
-	th,
-	td {
-		min-width: 1.8rem;
-		height: 1.5rem;
+	.tables th,
+	.tables td {
+		box-sizing: border-box;
+		width: 2.1rem;
+		min-width: 2.1rem;
+		height: 1.9rem;
+		padding: 0;
 		text-align: center;
 		border: 1px solid rgba(244, 215, 156, 0.1);
 		color: var(--ink-faint);
 		font-variant-numeric: tabular-nums;
 	}
-	th {
+	.tables th {
 		font-weight: 600;
 		color: var(--ink-dim);
 		background: rgba(255, 255, 255, 0.02);
 	}
 	.corner {
 		font-weight: 400;
-		font-size: 0.66rem;
+		font-size: 0.72rem;
+		letter-spacing: 0;
+		text-transform: none;
 	}
 	td.hit {
 		color: var(--ink);

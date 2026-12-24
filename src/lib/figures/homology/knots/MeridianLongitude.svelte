@@ -44,6 +44,7 @@
 		const gaps = knotGaps(ctx);
 		let tube: InstanceType<typeof THREE.Group> | null = null;
 		let loops = new THREE.Group();
+		let core = new THREE.Group();
 		const labels: LabelHandle[] = [];
 		let fade = 1;
 		function build() {
@@ -51,20 +52,25 @@
 			root.clear();
 			for (const l of labels.splice(0)) l.remove();
 			const m = model;
-			root.add(glowTube(closedCurve(m.K), { color: 'gold', closed: true, radius: 0.045, segments: 700, haloScale: 2.4, xray: 0, gaps }));
+			// the knot, and its ghost, which shows it inside the tube (the glass hides what is behind it)
+			core = glowTube(closedCurve(m.K), { color: 'gold', closed: true, radius: 0.05, segments: 700, haloScale: 2.4, xray: 0.75, gaps });
+			root.add(core);
 			const tg = new THREE.TubeGeometry(closedCurve(m.K), 700, R, 28, true);
-			tube = glassMesh(tg, { opacity: 0.5, grid: [180, 14], gridStrength: 0.14, hue: 0.62, brightness: 0.95 });
+			tube = glassMesh(tg, { opacity: 0.4, grid: [180, 14], gridStrength: 0.13, hue: 0.62, brightness: 0.9 });
 			root.add(tube);
 			loops = new THREE.Group();
 			loops.add(glowTube(closedCurve(m.mu), { color: 'rose', closed: true, radius: 0.03, segments: 120, xray: 0.4 }));
 			loops.add(glowTube(closedCurve(m.lam), { color: 'teal', closed: true, radius: 0.028, segments: 700, xray: 0.4 }));
 			root.add(loops);
-			const mp = m.mu[16];
-			labels.push(ctx.label(new THREE.Vector3(mp[0] * 1.18, mp[1] * 1.18 + 0.12, mp[2]), tex('\\mu'), { className: 'rose' }));
-			const lp = m.lam[200];
-			labels.push(ctx.label(new THREE.Vector3(lp[0] * 1.12, lp[1] * 1.12, lp[2] + 0.1), tex('\\lambda'), { className: 'teal' }));
-			const kp = m.K[110];
-			labels.push(ctx.label(new THREE.Vector3(kp[0] * 0.8, kp[1] * 0.8, kp[2] + 0.2), tex('K'), { className: 'gold' }));
+			// each label stands just outside the tube: μ beside its loop, λ to the left of the picture, K below it on the left
+			const beside = (p: V3, dx: number, dy: number) => {
+				const by = (R + 0.2) / Math.hypot(dx, dy);
+				return new THREE.Vector3(p[0] + by * dx, p[1] + by * dy, p[2]);
+			};
+			const furthest = (dx: number, dy: number) => m.K.reduce((best, p) => (p[0] * dx + p[1] * dy > best[0] * dx + best[1] * dy ? p : best));
+			labels.push(ctx.label(beside(m.K[30], m.K[30][0], m.K[30][1]), tex('\\mu'), { className: 'rose' }));
+			labels.push(ctx.label(beside(furthest(-1, 0), -1, 0), tex('\\lambda'), { className: 'teal' }));
+			labels.push(ctx.label(beside(furthest(-0.7, -1), -1, -0.6), tex('K'), { className: 'gold' }));
 			apply();
 		}
 		function apply() {
@@ -72,6 +78,8 @@
 			fade = target;
 			if (tube) setGlassFade(tube, fade);
 			loops.visible = show === 'loops';
+			const ghost = core.children[2];
+			if (ghost) ghost.visible = show !== 'knot';
 			labels[0]?.show(show === 'loops');
 			labels[1]?.show(show === 'loops');
 			ctx.invalidate();
@@ -112,9 +120,21 @@
 		label="A gold knot inside a translucent tube; on the tube's surface a rose loop goes once round the tube (the meridian) and a teal loop runs once along it (the longitude)."
 	/>
 	<div class="read ui" aria-live="polite">
-		<span><TeX tex={`\\operatorname{lk}(\\mu, K) = ${Math.round(model.lkMu)}`} /></span>
-		<span><TeX tex={`\\operatorname{lk}(\\lambda, K) = ${Math.abs(Math.round(model.lkLam))}`} /></span>
-		<span class="dim">The longitude turns {Math.abs(model.turns)} time{Math.abs(model.turns) === 1 ? '' : 's'} round the tube to get there.</span>
+		{#if show === 'knot'}
+			<span>The knot <TeX tex="K" />: a circle, sitting in space.</span>
+		{:else if show === 'tube'}
+			<span>The knot thickened to a solid tube <TeX tex="N" />. Everything outside it is the complement <TeX tex="E" />.</span>
+		{:else}
+			<span><TeX tex={`\\operatorname{lk}(\\mu, K) = ${Math.round(model.lkMu)}`} /></span>
+			<span><TeX tex={`\\operatorname{lk}(\\lambda, K) = ${Math.abs(Math.round(model.lkLam))}`} /></span>
+			<span class="dim">
+				{#if model.turns === 0}
+					Here the longitude runs along the tube without turning round it.
+				{:else}
+					Not to link the knot, the longitude has to turn {Math.abs(model.turns)} time{Math.abs(model.turns) === 1 ? '' : 's'} round the tube on its way.
+				{/if}
+			</span>
+		{/if}
 	</div>
 	<div class="ctl ui">
 		<Segmented
@@ -149,6 +169,7 @@
 		font-size: 0.86rem;
 		color: var(--ink-dim);
 		padding: 0.2rem 1rem 0.4rem;
+		min-height: 1.9em;
 	}
 	.dim {
 		color: var(--ink-faint);

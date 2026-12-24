@@ -4,7 +4,6 @@
 	// of disjoint loops. The bracket adds up, over all 2ⁿ states,
 	// A^(#A − #B) · d^(loops − 1), with d = −A² − A⁻². Corrected by the writhe
 	// it becomes the Jones polynomial, which tells the trefoil from its mirror.
-	import { untrack } from 'svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
@@ -18,7 +17,6 @@
 	type Which = 'kink' | 'hopf' | 'trefoil' | 'eight';
 	let which = $state<Which>('trefoil');
 	let mirrored = $state(false);
-	let picked = $state<number | null>(null);
 
 	const TAU = Math.PI * 2;
 	const shapes: Record<Which, () => V3[][]> = {
@@ -38,10 +36,10 @@
 
 	const sd = $derived(smoothDrawing(mirrored ? mirror(shapes[which]()) : shapes[which](), 0.2));
 	const n = $derived(sd.diagram.pd.length);
-	$effect(() => {
-		void which;
-		void mirrored;
-		untrack(() => (picked = null));
+	// the state chosen; none again as soon as the diagram changes
+	let picked = $derived.by<number | null>(() => {
+		void sd;
+		return null;
 	});
 
 	const palette = ['#f4d79c', '#5fd6cf', '#a493ff', '#f28db6', '#74a9ff'];
@@ -110,6 +108,23 @@
 			{/if}
 		</svg>
 		<div class="sum ui" aria-live="polite">
+			<!-- the two smoothings: turning the top strand counterclockwise sweeps the shaded corners, and A joins those -->
+			<div class="key">
+				<svg viewBox="-12 -12 24 24" aria-hidden="true">
+					<path d="M 0 0 L 8.5 -8.5 A 12 12 0 0 0 -8.5 -8.5 Z M 0 0 L 8.5 8.5 A 12 12 0 0 1 -8.5 8.5 Z" class="swept" />
+					<path d="M -8.5 -8.5 L -2.8 -2.8 M 2.8 2.8 L 8.5 8.5 M -8.5 8.5 L 8.5 -8.5" class="k" />
+				</svg>
+				<span class="to">→</span>
+				<span class="opt">
+					<svg viewBox="-12 -12 24 24" role="img" aria-label="A-smoothing"><path d="M -8.5 -8.5 Q 1 0 -8.5 8.5 M 8.5 -8.5 Q -1 0 8.5 8.5" class="k" /></svg>
+					<TeX tex={'A:\\ {\\times A}'} />
+				</span>
+				<span class="opt">
+					<svg viewBox="-12 -12 24 24" role="img" aria-label="B-smoothing"><path d="M -8.5 -8.5 Q 0 1 8.5 -8.5 M -8.5 8.5 Q 0 -1 8.5 8.5" class="k" /></svg>
+					<TeX tex={'B:\\ {\\times A^{-1}}'} />
+				</span>
+			</div>
+			<p class="dim">each loop after the first: <TeX tex={'{\\times d},\\ \\ d = -A^2 - A^{-2}'} /></p>
 			{#if picked !== null}
 				<p>
 					State <strong>{states[picked].word}</strong>: {states[picked].loops} loop{states[picked].loops === 1 ? '' : 's'}, contributing
@@ -190,6 +205,9 @@
 	.ln.thin {
 		stroke-width: 3;
 	}
+	.card svg {
+		max-width: 9rem;
+	}
 	.tag {
 		fill: rgba(12, 17, 32, 0.92);
 		stroke: rgba(244, 215, 156, 0.4);
@@ -217,11 +235,49 @@
 		color: var(--gold-pale);
 		font-size: 0.95rem;
 	}
+	.key {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.3rem 0.8rem;
+		direction: ltr;
+		color: var(--ink);
+	}
+	.key svg {
+		width: 2.3rem;
+		height: 2.3rem;
+		flex: none;
+	}
+	.key .k {
+		fill: none;
+		stroke: #e9dfc6;
+		stroke-width: 1.7;
+		stroke-linecap: round;
+	}
+	.key .swept {
+		fill: rgba(216, 178, 110, 0.2);
+	}
+	.key .to {
+		color: var(--ink-faint);
+	}
+	.opt {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+	}
 	.grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(7.2rem, 1fr));
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 0.4rem;
 		padding: 0 0.9rem;
+	}
+	.grid.wide {
+		grid-template-columns: repeat(8, minmax(0, 1fr));
+	}
+	@media (max-width: 640px) {
+		.grid.wide {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
 	}
 	.card {
 		display: grid;
