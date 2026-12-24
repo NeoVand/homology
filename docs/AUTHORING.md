@@ -219,6 +219,10 @@ time" version and flag it in your final report.
 (6-vertex), the punctured plane ℝ²∖0 with the angle form, Lights Out, the
 Königsberg bridges, letters of the alphabet, the coffee cup and doughnut.
 
+**Rolling up the square.** Everywhere in the book the horizontal side a (gold) of the
+glued square runs round the *tube* of the torus and the vertical side b (teal, in some
+figures rose) round the *hole*, as chapter 2.2 introduces it.
+
 ## 6. Colour semantics (prose *and* figures)
 
 | Colour | CSS var / TeX macro / three.js | Meaning |
@@ -345,7 +349,8 @@ palette, label with `SvgTeX`, and make everything work at 360px wide.
   uHighlightRect / uHighlightColor` paint a uv-rectangle.
 - Surfaces (`$lib/three/surfaces`): `torus, sphere, cylinder, annulus, disk, plane,
   mobius, kleinBottle, kleinFigure8, boy` (ℝP²), `surfaceGeometry(fn, su, sv)`,
-  `surfaceNormal`, `SurfaceCurve(fn, path, offset)`, `loopPath(p, q)`, `smoothLoop(points)`.
+  `surfaceNormal` (points *inward* on the torus and the cylinder), `outwardNormal(fn, u, v, target)`,
+  `SurfaceCurve(fn, path, offset)` (offset > 0 lies outside), `loopPath(p, q)`, `smoothLoop(points)`.
 - Complexes (`$lib/three/complex3d`): `buildComplex3D(K, positions, opts)` →
   `{group, setEdge(i,c), setVertex(i,c), setFace(i,c), reset(), pickables}`;
   `solids.tetrahedron()`, `solids.octahedron()`.

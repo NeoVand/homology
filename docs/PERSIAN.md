@@ -102,6 +102,33 @@ Use exactly these words, in chapters, figures and glossary alike:
 | Betti number; torsion | عدد بتی؛ تاب (تابدار، بی‌تاب) |
 | reduced / relative / local homology | همولوژی کاهیده / نسبی / موضعی |
 | exact sequence (short, long) | دنبالهٔ دقیق (کوتاه، بلند) |
+| rank formula; alternating sum; trace | فرمول رتبه؛ جمع متناوب؛ اثر |
+| augmentation; augmented chain complex | نگاشت افزایش؛ همبافت زنجیریِ افزوده |
+| positive / negative simplex; creator / killer | سادک مثبت / منفی؛ سازنده / کُشنده |
+| edge path; net (of a polyhedron); to push across | مسیر یالی؛ گسترده؛ رد کردن از روی |
+| seam; seam-crossing count; incidence matrix | درز؛ شمارش عبور از درز؛ ماتریس وقوع |
+| clash, coherent orientation | ناسازگاری، جهت‌های سازگار |
+| lens (a coefficient group as one) | عینک |
+| torsion class; torsion coefficients | ردهٔ تابدار؛ ضریب‌های تاب |
+| column reduction; sparse matrix | کاهش ستونی؛ ماتریس تُنُک |
+| elementary collapse; discrete Morse theory | فروریزش مقدماتی؛ نظریهٔ مورس گسسته |
+| coefficient explosion; NP-hard | انفجار ضرایب؛ NP-سخت |
+| rational Betti number; wrapped disk (Moore space) | عدد بتیِ گویا؛ قرص پیچیده (فضای مور) |
+| induced homomorphism; to induce | هم‌ریختی القایی؛ القا کردن |
+| commutes with | جابه‌جا می‌شود با |
+| `\(f_\#\)`; `\(f_*\)` (read aloud) | «f دیِز»؛ «f ستاره» |
+| singular simplex / homology; degenerate simplex | سادک / همولوژی تکین؛ سادک تباهیده |
+| prism operator; chain homotopic | عملگر منشور؛ هموتوپِ زنجیری |
+| functorial, functoriality | تابعگونی، تابعگونی بودن |
+| homotopy / topological invariance | ناورداییِ هموتوپی / توپولوژیکی |
+| invariance of dimension / of domain | ناورداییِ بُعد / ناحیه |
+| fixed point; index; contraction principle | نقطهٔ ثابت؛ شاخص؛ اصل انقباض |
+| no-retraction theorem; Lefschetz number | قضیهٔ نبودِ درون‌بری؛ عدد لفشتز |
+| antipodal map; reflection; rotation | نگاشت متقاطر؛ بازتاب؛ دوران |
+| tangent vector field; hairy ball; cowlick | میدان برداری مماس؛ توپ مودار؛ گردابِ مو |
+| Jordan curve; inside, outside | خم ژوردان؛ درون، بیرون |
+| commutator subgroup; homology sphere | زیرگروه جابه‌جاگرها؛ کرهٔ همولوژی |
+| cat map; Hopf fibration | نگاشت گربه؛ تاربندی هوپف |
 | connecting map; excision | هم‌ریختی رابط؛ برش |
 | snake lemma, five lemma | لم مار، لم پنج |
 | commutative diagram; diagram chase | نمودار جابه‌جایی؛ تعقیب نموداری |
@@ -240,12 +267,26 @@ Use exactly these words, in chapters, figures and glossary alike:
 | smooth; tangent space | هموار؛ فضای مماس |
 | orientable, orientation, oriented | جهت‌پذیر، جهت، جهت‌دار |
 | connected sum; genus; handle | جمع همبند؛ گونه؛ دسته |
+| locally Euclidean; second countable | موضعاً اقلیدسی؛ شمارای دوم |
+| long line; line with two origins; double cone | خط بلند؛ خطی با دو مبدأ؛ مخروط دوگانه |
+| half-space; manifold with boundary; closed manifold | نیم‌فضا؛ خمینهٔ مرزدار؛ خمینهٔ بسته |
+| level set (regular); implicit function theorem | مجموعهٔ تراز (منظم)؛ قضیهٔ تابع ضمنی |
+| differential; Jacobian; coordinate velocity | دیفرانسیل؛ ژاکوبی؛ سرعت مختصاتی |
+| non-orientable; oriented atlas | جهت‌ناپذیر؛ اطلس جهت‌دار |
+| orientation-reversing loop; two-sided | طوقهٔ جهت‌برگردان؛ دورویه |
+| stereographic projection; inversion | تصویر گنج‌نگاشتی؛ انعکاس |
+| classification (of surfaces); smooth structure | رده‌بندی (رویه‌ها)؛ ساختار هموار |
+| Whitney embedding theorem; separation theorem | قضیهٔ نشاندن ویتنی؛ قضیهٔ جداسازی |
 | simplex, face, vertex, edge | سادک، وجه، رأس، یال |
 | triangle, tetrahedron, polyhedron | مثلث، چهاروجهی، چندوجهی |
 | simplicial complex / map | همبافت / نگاشت سادکی |
 | triangulation; barycentric subdivision | مثلث‌بندی؛ زیرتقسیم گرانیگاهی |
 | skeleton; geometric realization | اسکلت؛ تحقق هندسی |
 | CW complex; cell; attaching map | همبافت CW؛ سلول؛ نگاشت چسباندن |
+| general position; affinely independent | وضعیت عمومی؛ مستقل آفین |
+| barycentre; barycentric coordinates | گرانیگاه؛ مختصات گرانیگاهی |
+| underlying space; subcomplex; facet | فضای زمینه؛ زیرهمبافت؛ سادک بیشین |
+| simplicial approximation; flag; mesh | تقریب سادکی؛ پرچم؛ مش |
 | Euler characteristic; invariant | مشخصهٔ اویلر؛ ناوردا |
 | angle defect; alternating sum | کسری زاویه؛ جمع متناوب |
 | Platonic solids; prism, pyramid; polytope | اجسام افلاطونی؛ منشور، هرم؛ چندبَر |
