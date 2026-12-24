@@ -34,11 +34,11 @@
 						<tr><th>{t('Symbol', 'نماد')}</th><th>{t('Read aloud', 'خوانده می‌شود')}</th><th>{t('Meaning', 'معنا')}</th><th>{t('Introduced', 'معرفی در')}</th></tr>
 					</thead>
 					<tbody>
-						{#each g.rows as r (r.read + r.chapter)}
+						{#each g.rows as r (r.html)}
 							<tr>
 								<td class="sym">{@html r.html}</td>
-								<td class="read">{r.read}</td>
-								<td class="mean">{r.meaning}</td>
+								<td class="read">{@html r.read}</td>
+								<td class="mean">{@html r.meaning}</td>
 								<td class="ch ui"><a href={chapterHref(r.chapter)}>§{num(r.num)}</a></td>
 							</tr>
 						{/each}

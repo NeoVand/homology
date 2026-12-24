@@ -62,7 +62,7 @@ export function notationPage(lang: Lang) {
 			title: g.title,
 			rows: g.rows.map((r) => {
 				const ch = chapterById.get(r.chapter);
-				return { html: tex(r.tex), read: r.read, meaning: r.meaning, chapter: r.chapter, num: ch?.num ?? '', title: ch?.title ?? '' };
+				return { html: tex(r.tex), read: renderMathInText(r.read), meaning: renderMathInText(r.meaning), chapter: r.chapter, num: ch?.num ?? '', title: ch?.title ?? '' };
 			})
 		}))
 	};
