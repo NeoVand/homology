@@ -350,6 +350,9 @@
 		gap: 0.4rem 1rem;
 		align-items: flex-start;
 	}
+	:global([dir='rtl']) .mats {
+		justify-content: flex-end;
+	}
 	.mat {
 		min-width: 0;
 		max-width: 100%;
