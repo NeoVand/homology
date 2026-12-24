@@ -286,7 +286,7 @@
 </Theorem>
 
 <p>
-	Why should you believe it? One direction is free. Each simplex of \(K\) <em>is</em> a continuous map \(\Delta^n \to X\), the one that lays the standard simplex onto it, so every simplicial chain is already a singular chain and every simplicial cycle a singular cycle. The danger lies the other way. Singular homology has uncountably many extra cycles, wiggly loops and crumpled triangles that cross the triangulation any old way, and one of them might be a hole the triangulation cannot see. None is. Chop a singular cycle into small enough pieces and each piece lies close to a single simplex; slide each piece onto that simplex by a small homotopy, and you are left with a simplicial cycle in the same class. The same trick, applied to a filling, shows that a simplicial cycle which bounds some crumpled chain also bounds an honest simplicial one. No hole is gained and none is lost. Making the chopping and sliding precise is long rather than deep <Cite k="hatcher2002" loc="Thm 2.27" />, and Hatcher’s proof uses the tools of the next chapter, so we take it on trust. In the simplest case, though, you can watch it happen.
+	Why should you believe it? One direction is free. Each simplex of \(K\) <em>is</em> a continuous map \(\Delta^n \to X\), the one that lays the standard simplex onto it, so every simplicial chain is already a singular chain and every simplicial cycle a singular cycle. The danger lies the other way. Singular homology has uncountably many extra cycles, wiggly loops and crumpled triangles that cross the triangulation any old way, and one of them might be a hole the triangulation cannot see. None is. Chop a singular cycle into small enough pieces and each piece lies close to a single simplex; slide each piece onto that simplex by a small homotopy, and you are left with a simplicial cycle in the same class. The same trick, applied to a filling, shows that a simplicial cycle which bounds some crumpled chain also bounds an honest simplicial one. No hole is gained and none is lost. Making the chopping and sliding precise is long rather than deep <Cite k="hatcher2002" loc="Thm 2.27" />, and Hatcher’s proof uses the tools of the next chapter. Take it on trust until then; <Ref to="homology/exact-sequences" hash="cellular-homology" /> repays the loan with a proof. In the simplest case, though, you can watch it happen.
 </p>
 
 <Figure num="3.5.4" title="Chop and slide" hint="Play or scrub · take another loop">
@@ -555,7 +555,7 @@
 
 <Remark title="Local versions">
 	<p>
-		The same idea, applied near a single point, shows that a nonempty open subset of \(\R^m\) can only be homeomorphic to an open subset of \(\R^n\) if \(m = n\) <Cite k="hatcher2002" loc="Thm 2.26" />. This uses the <em>local homology</em> groups \(H_k(U, U\setminus\{x\})\), defined in the next chapter, which equal \(\Z\) exactly when \(k = m\). It is what makes the <em>dimension of a manifold</em> (<Ref to="topology/manifolds" />) well defined. A deeper cousin is Brouwer’s <dfn>invariance of domain</dfn>: a continuous one-to-one map from an open subset of \(\R^n\) to \(\R^n\) has open image <Cite k="hatcher2002" loc="Thm 2B.3" />. One consequence: a continuous bijection \(\R^n \to \R^n\) automatically has a continuous inverse.
+		The same idea, applied near a single point, shows that a nonempty open subset of \(\R^m\) can only be homeomorphic to an open subset of \(\R^n\) if \(m = n\) <Cite k="hatcher2002" loc="Thm 2.26" />. This uses the <em>local homology</em> groups \(H_k(U, U\setminus\{x\})\), defined in <Ref to="homology/exact-sequences" hash="local-homology" />, which equal \(\Z\) exactly when \(k = m\). It is what makes the <em>dimension of a manifold</em> (<Ref to="topology/manifolds" />) well defined. A deeper cousin is Brouwer’s <dfn>invariance of domain</dfn>: a continuous one-to-one map from an open subset of \(\R^n\) to \(\R^n\) has open image <Cite k="hatcher2002" loc="Thm 2B.3" />. One consequence: a continuous bijection \(\R^n \to \R^n\) automatically has a continuous inverse.
 	</p>
 </Remark>
 
@@ -572,7 +572,7 @@
 </p>
 \[ \tilde H_0\bigl(S^2\setminus C\bigr) \cong \Z, \]
 <p>
-	which says exactly “two path components”. The proof chops the curve into smaller and smaller arcs and applies the Mayer–Vietoris sequence of the next chapter at each step <Cite k="hatcher2002" loc="Prop. 2B.1" />. We will not reproduce it, but the tool it needs will be fully explained there.
+	which says exactly “two path components”. The proof chops the curve into smaller and smaller arcs and applies the Mayer–Vietoris sequence of the next chapter at each step <Cite k="hatcher2002" loc="Prop. 2B.1" />. We do not have that tool yet; once we do, <Ref to="homology/exact-sequences" hash="jordan-curve" /> gives the whole proof.
 </p>
 
 <Figure num="3.5.10" title="Inside or outside?" hint="Drag the probe (or use arrow keys)">

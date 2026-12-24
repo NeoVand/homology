@@ -730,7 +730,8 @@
 <p>
 	<strong>Trousers and T-shirts.</strong> Trousers have three openings — waist and two cuffs — and the three rims together bound the fabric. So any one rim
 	is homologous to the sum of the other two, and only two are independent: \(b_1 = 2\). A T-shirt has four openings — neck, waist and two sleeves — and \(b_1 =
-	3\). In general, a sphere with \(k\) disks removed has \(b_1 = k - 1\). Different numbers of holes: Richeson’s justification that a shirt is not a pair of
+	3\). In general, a sphere with \(k\) disks removed has \(b_1 = k - 1\) (an exercise in
+	<Ref to="homology/exact-sequences" hash="exercises" /> proves it). Different numbers of holes: Richeson’s justification that a shirt is not a pair of
 	trousers.
 </p>
 
