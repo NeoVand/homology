@@ -318,13 +318,14 @@
 				{#if through}
 					{t('The loop runs through a zero, where the field has no direction. Move one of them a little.', 'طوقه از یک صفر می‌گذرد و میدان آنجا جهتی ندارد. یکی از آن دو را کمی جابه‌جا کنید.')}
 				{:else}
-					<TeX tex={`\\text{${t('winding number of the loop', 'عدد چرخش طوقه')}} = ${loopWinding}`} />{t(
+					{t('The winding number of the loop is', 'عدد پیچش طوقه')}
+					<TeX tex={String(loopWinding)} />{t(
 						', the sum of the indices of the zeros inside it.',
-						'، برابر با مجموع شاخص‌های صفرهای درونِ آن.'
+						' است، برابر با مجموعِ شاخص‌های صفرهای درونِ آن.'
 					)}
 				{/if}
 			</div>
-			<div><TeX tex={`\\text{${t('all zeros:', 'همهٔ صفرها:')} } \\textstyle\\sum \\operatorname{ind} = ${total}`} /></div>
+			<div>{t('All zeros together:', 'همهٔ صفرها با هم:')} <TeX tex={`\\textstyle\\sum \\operatorname{ind} = ${total}`} /></div>
 			<div class="sphere">
 				{#if total === 2}
 					{t(

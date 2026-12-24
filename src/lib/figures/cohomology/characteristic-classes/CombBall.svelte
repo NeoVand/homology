@@ -205,7 +205,7 @@
 		{#if groups.length}
 			<span>{t('Zeros:', 'صفرها:')}</span>
 			{#each groups as g (g.type)}
-				<button type="button" style="--c:var(--{hue(g.index)})" onclick={() => show(g.at)} title={t('Turn the picture to show it', 'شکل را بچرخان تا دیده شود')}>
+				<button type="button" style="--c:var(--{hue(g.index)})" onclick={() => show(g.at)} title={t('Turn the picture to show it', 'چرخاندن شکل تا دیده شود')}>
 					{num(g.at.length)}
 					{names(g.type, g.at.length)}
 					<b dir="ltr">{signed(g.index)}</b>
@@ -217,7 +217,8 @@
 		{/if}
 	</div>
 	<div class="sum">
-		<TeX tex={`\\text{${t('sum of indices', 'مجموع شاخص‌ها')}} = ${groups.length > 1 || zeros[field].length > 1 ? `${sum} = ` : ''}${total} = \\chi(${isSphere(field) ? 'S^2' : 'T^2'})`} />
+		{t('Sum of the indices:', 'مجموع شاخص‌ها:')}
+		<TeX tex={`${groups.length > 1 || zeros[field].length > 1 ? `${sum} = ` : ''}${total} = \\chi(${isSphere(field) ? 'S^2' : 'T^2'})`} />
 	</div>
 </div>
 

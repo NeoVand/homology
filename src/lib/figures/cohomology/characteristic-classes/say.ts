@@ -9,9 +9,3 @@ export function dec(v: number, digits = 2): string {
 	// the isolate keeps the sign in front of its number inside a Persian line
 	return f.startsWith('−') ? `\u2066${f}\u2069` : f;
 }
-
-/** 20480 → "20,480" or «۲۰٬۴۸۰». */
-export function thousands(n: number): string {
-	const s = String(n).replace(/\B(?=(\d{3})+$)/g, ',');
-	return isFa() ? faDigits(s).replace(/,/g, '٬') : s;
-}

@@ -120,7 +120,7 @@
 	// picture is cropped to where the curve can be (so it is scaled down less).
 	let width = $state(720);
 	const narrow = $derived(width > 0 && width < 520);
-	const degrees = $derived(deg < 0 ? `\u2066−${num(String(-deg))}°\u2069` : `${num(String(deg))}°`);
+	const degrees = $derived(`\u2066${deg < 0 ? '−' : ''}${num(String(Math.abs(deg)))}°\u2069`);
 </script>
 
 {#snippet dial()}
@@ -180,10 +180,10 @@
 		{/if}
 		<div class="readout ui" aria-live="polite">
 			{#if !done}
-				{t('So far the tangent has turned through', 'مماس تا اینجا')} <strong class="tx">{degrees}</strong>{t('. Finish the lap: the total will be a whole number of turns.', ' چرخیده است. دور را تمام کنید: مجموع، شمارِ درستی از دورهای کامل خواهد بود.')}
+				{t('So far the tangent has turned through', 'مماس تا اینجا')} <strong class="tx">{degrees}</strong>{t('. Finish the lap: the total will be a whole number of turns.', ' چرخیده است. دور را تا آخر بروید: چرخشِ کل چند دورِ کامل خواهد بود، بی‌هیچ کسری.')}
 			{:else}
 				{t('The tangent turns through', 'مماس روی هم')} <strong class="tx">{degrees}</strong>
-				{t('in all:', 'می‌چرخد:')} <strong class="tx">{dec(k, 0)}</strong>
+				{t('in all:', 'می‌چرخد:')} <strong class="tx">{k === 1 ? t('1', 'یک') : dec(k, 0)}</strong>
 				{t(`full turn${Math.abs(k) === 1 ? '' : 's'}.`, 'دور کامل.')}
 				{#if k === 1}
 					{t('So it is for every simple closed curve traversed anticlockwise.', 'برای هر خمِ بستهٔ ساده که پادساعتگرد پیموده شود همین است.')}

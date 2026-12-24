@@ -303,8 +303,10 @@
 <div class="readout ui" aria-live="polite">
 	<div class="big">
 		<span class="lbl">{t('total curvature ÷ 2π', 'انحنای کل، بخش بر \u20662π\u2069')}</span>
-		<span class="total nums">{dec(stats.total, 3)}</span>
-		<span class="eq"><TeX tex={`= \\chi = ${chi}`} /></span>
+		<span class="sum" dir="ltr">
+			<span class="total nums">{dec(stats.total, 3)}</span>
+			<span class="eq"><TeX tex={`= \\chi = ${chi}`} /></span>
+		</span>
 	</div>
 	<!-- on this line numbers grow to the right in both editions -->
 	<div class="balance" dir="ltr" aria-hidden="true">
@@ -369,6 +371,11 @@
 		font-weight: 700;
 		color: var(--gold-bright);
 		text-shadow: 0 0 16px rgba(242, 205, 135, 0.45);
+	}
+	.sum {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.6rem;
 	}
 	.eq {
 		color: var(--ink-bright);

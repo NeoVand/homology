@@ -11,6 +11,7 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { ShuffleIcon } from '$lib/icons';
+	import { num, t } from '$lib/i18n';
 	import { glassMesh, glowPoint, glowTube } from '$lib/three/materials';
 	import { surfaceGeometry, type SurfaceFn } from '$lib/three/surfaces';
 	import type * as THREE_NS from 'three';
@@ -29,15 +30,15 @@
 	const R = 1.55;
 	const W = 0.55;
 
-	// a point of the band over angle θ (any real θ) at fibre coordinate t ∈ [−1, 1]
-	function point(k: Kind, th: number, t: number): [number, number, number] {
+	// a point of the band over angle θ (any real θ) at fibre coordinate s ∈ [−1, 1]
+	function point(k: Kind, th: number, s: number): [number, number, number] {
 		const rx = Math.cos(th);
 		const rz = Math.sin(th);
-		if (k === 'cylinder') return [R * rx, t * W, R * rz];
-		const c = Math.cos(th / 2);
-		const s = Math.sin(th / 2);
+		if (k === 'cylinder') return [R * rx, s * W, R * rz];
+		const up = Math.cos(th / 2);
+		const out = Math.sin(th / 2);
 		// fibre direction turns half a turn: up at θ = 0, down at θ = 2π
-		return [(R + t * W * s) * rx, t * W * c, (R + t * W * s) * rz];
+		return [(R + s * W * out) * rx, s * W * up, (R + s * W * out) * rz];
 	}
 
 	let api: { update(): void } | null = null;
@@ -60,7 +61,7 @@
 		}
 		function buildBand() {
 			clear(group);
-			const fn: SurfaceFn = (u, v, t) => t.set(...point(kind, TAU * u, 2 * v - 1));
+			const fn: SurfaceFn = (u, v, target) => target.set(...point(kind, TAU * u, 2 * v - 1));
 			group.add(glassMesh(surfaceGeometry(fn, 200, 10), { opacity: 0.42, grid: [36, 4], gridStrength: 0.18, tint: 'blue', tintMix: 0.3 }));
 			// the zero section (the core circle)
 			const core = Array.from({ length: 160 }, (_, i) => new THREE.Vector3(...point(kind, (TAU * i) / 160, 0)));
@@ -106,10 +107,10 @@
 	const VW = $derived(narrow ? 440 : 660);
 	const SX0 = $derived(narrow ? 52 : 70);
 	const SX1 = $derived(narrow ? 392 : 590);
-	const SY0 = 60; // t = +1
-	const SY1 = 220; // t = −1
+	const SY0 = 60; // s = +1
+	const SY1 = 220; // s = −1
 	const sx = (th: number) => SX0 + ((SX1 - SX0) * th) / TAU;
-	const sy = (t: number) => SY0 + ((SY1 - SY0) * (1 - t)) / 2;
+	const sy = (s: number) => SY0 + ((SY1 - SY0) * (1 - s)) / 2;
 	const curve = $derived.by(() => {
 		let d = '';
 		for (let i = 0; i <= 240; i++) {
@@ -128,8 +129,8 @@
 	function move(e: PointerEvent) {
 		if (dragI < 0 || !svgEl) return;
 		const p = svgPoint(svgEl, e);
-		const t = Math.max(-1, Math.min(1, 1 - (2 * (p.y - SY0)) / (SY1 - SY0)));
-		vals[dragI] = +t.toFixed(3);
+		const s = Math.max(-1, Math.min(1, 1 - (2 * (p.y - SY0)) / (SY1 - SY0)));
+		vals[dragI] = +s.toFixed(3);
 	}
 	function up() {
 		dragI = -1;
@@ -142,12 +143,15 @@
 	height={380}
 	camera={{ position: sceneW < 640 ? [0.55, 3.65, 5.8] : [0.4, 2.7, 4.3], target: [0, -0.1, 0], fov: 40 }}
 	controls={{ autoRotate: false }}
-	label="A band around a circle made of short line segments (fibres): a cylinder, or a Möbius band whose fibres turn half a turn. A golden curve picks one point in each fibre; red dots mark where it crosses the middle (zero)."
+	label={t(
+		'A band around a circle made of short line segments (fibres): a cylinder, or a Möbius band whose fibres turn half a turn. A golden curve picks one point in each fibre; rose dots mark where it crosses the middle (zero).',
+		'نواری گرداگردِ یک دایره که از پاره‌خط‌های کوتاه (تارها) ساخته شده است: یک استوانه، یا یک نوار موبیوس که تارهایش نیم‌دور می‌چرخند. خمی طلایی از هر تار یک نقطه برمی‌دارد و نقطه‌های صورتی نشان می‌دهند که کجا از میانهٔ تار (صفر) می‌گذرد.'
+	)}
 />
 </div>
 
 <div class="strip">
-	<Svg bind:svg={svgEl} viewBox="0 0 {VW} 270" maxHeight={300} label="The band cut open along one fibre and laid flat, with the section drawn as a curve through draggable points." onpointermove={move} onpointerup={up} onpointerleave={up}>
+	<Svg bind:svg={svgEl} viewBox="0 34 {VW} 236" maxHeight={270} label={t('The band cut open along one fibre and laid flat, with the section drawn as a curve through draggable points.', 'نوار که از یکی از تارها بریده و پهن شده است؛ مقطع خمی است که از نقطه‌های کشیدنی می‌گذرد.')} onpointermove={move} onpointerup={up} onpointerleave={up}>
 		<rect x={SX0} y={SY0} width={SX1 - SX0} height={SY1 - SY0} fill="rgba(116,169,255,0.07)" stroke="rgba(116,169,255,0.35)" />
 		<line x1={SX0} y1={sy(0)} x2={SX1} y2={sy(0)} stroke="rgba(251,246,232,0.45)" stroke-dasharray="5 5" />
 		<!-- gluing arrows on the two cut edges -->
@@ -163,11 +167,11 @@
 		<text x={(SX0 + SX1) / 2} y={SY1 + 44} text-anchor="middle" class="t-ui" style={narrow ? 'font-size: 13.5px; letter-spacing: 0.04em' : undefined}>
 			{twisted
 				? narrow
-					? 'RIGHT EDGE GLUED TO LEFT, UPSIDE DOWN'
-					: 'THE RIGHT EDGE IS GLUED TO THE LEFT EDGE UPSIDE DOWN'
+					? t('RIGHT EDGE GLUED TO LEFT, UPSIDE DOWN', 'لبهٔ راست وارونه به لبهٔ چپ چسبیده است')
+					: t('THE RIGHT EDGE IS GLUED TO THE LEFT EDGE UPSIDE DOWN', 'لبهٔ راست، وارونه، به لبهٔ چپ چسبیده است')
 				: narrow
-					? 'RIGHT EDGE GLUED TO LEFT AS IT IS'
-					: 'THE RIGHT EDGE IS GLUED TO THE LEFT EDGE AS IT IS'}
+					? t('RIGHT EDGE GLUED TO LEFT AS IT IS', 'لبهٔ راست به لبهٔ چپ چسبیده است')
+					: t('THE RIGHT EDGE IS GLUED TO THE LEFT EDGE AS IT IS', 'لبهٔ راست، همان‌طور که هست، به لبهٔ چپ چسبیده است')}
 		</text>
 		{#if twisted}
 			<!-- where the curve must arrive: the left starting value, flipped -->
@@ -178,7 +182,7 @@
 			<circle cx={sx(z)} cy={sy(0)} r="7" fill="var(--rose)" stroke="#fff" stroke-width="1" />
 		{/each}
 		{#each vals as v, i (i)}
-			<circle cx={sx((TAU * i) / vals.length)} cy={sy(v)} r="18" fill="transparent" class="hit" role="button" tabindex="-1" aria-label="Drag this point of the section" onpointerdown={(e) => down(i, e)} />
+			<circle cx={sx((TAU * i) / vals.length)} cy={sy(v)} r="18" fill="transparent" class="hit" role="button" tabindex="-1" aria-label={t('Drag this point of the section', 'این نقطهٔ مقطع را بکشید')} onpointerdown={(e) => down(i, e)} />
 			<circle cx={sx((TAU * i) / vals.length)} cy={sy(v)} r="8" fill="url(#vertex-fill)" stroke="#fff6dc" stroke-width="1.2" pointer-events="none" />
 		{/each}
 	</Svg>
@@ -186,10 +190,20 @@
 
 <div class="readout ui" aria-live="polite">
 	{#if zeros.length === 0}
-		<span class="ok">No zeros: a section that never vanishes. The cylinder is a trivial bundle.</span>
+		<span class="ok">{t('No zeros: a section that never vanishes. The cylinder is a trivial bundle.', 'بی‌صفر: مقطعی که هیچ‌جا صفر نمی‌شود. استوانه کلافی بدیهی است.')}</span>
+	{:else if twisted}
+		<span class="bad"
+			>{t(
+				`The section passes through zero ${zeros.length === 1 ? 'once' : `${zeros.length} times`}. On the Möbius band the number of crossings is always odd, so it is never none.`,
+				`مقطع ${zeros.length === 1 ? 'یک' : num(zeros.length)} بار از صفر می‌گذرد. روی نوار موبیوس شمارِ این گذرها همیشه فرد است، پس هیچ‌وقت صفر نمی‌شود.`
+			)}</span
+		>
 	{:else}
-		<span class={twisted ? 'bad' : 'meh'}
-			>{zeros.length} zero{zeros.length === 1 ? '' : 's'}{twisted ? ' — always an odd number on the Möbius band, so never none.' : '. Lift the curve and they disappear.'}</span
+		<span class="meh"
+			>{t(
+				`The section passes through zero ${zeros.length} times. Lift the curve and the zeros disappear.`,
+				`مقطع ${num(zeros.length)} بار از صفر می‌گذرد. خم را بالا ببرید تا صفرها ناپدید شوند.`
+			)}</span
 		>
 	{/if}
 </div>
@@ -198,14 +212,13 @@
 	<Segmented
 		bind:value={kind}
 		options={[
-			{ value: 'cylinder', label: 'Cylinder' },
-			{ value: 'mobius', label: 'Möbius band' }
+			{ value: 'cylinder', label: t('Cylinder', 'استوانه') },
+			{ value: 'mobius', label: t('Möbius band', 'نوار موبیوس') }
 		]}
-		label="Line bundle"
+		label={t('Line bundle', 'کلاف خطی')}
 	/>
-	<Button onclick={() => (vals = [0.6, 0.6, 0.6, 0.6, 0.6, 0.6])}>Keep it positive</Button>
-	<Button icon={ShuffleIcon} onclick={() => (vals = vals.map(() => +(Math.random() * 2 - 1).toFixed(2)))}>Random</Button>
-	<span class="hint ui">Drag the gold points in the strip</span>
+	<Button onclick={() => (vals = [0.6, 0.6, 0.6, 0.6, 0.6, 0.6])}>{t('Keep it positive', 'همه‌جا مثبت')}</Button>
+	<Button icon={ShuffleIcon} onclick={() => (vals = vals.map(() => +(Math.random() * 2 - 1).toFixed(2)))}>{t('Random', 'تصادفی')}</Button>
 </Controls>
 
 <style>
@@ -229,9 +242,5 @@
 	}
 	.meh {
 		color: var(--amber);
-	}
-	.hint {
-		font-size: 0.75rem;
-		color: var(--ink-faint);
 	}
 </style>

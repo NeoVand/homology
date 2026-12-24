@@ -56,7 +56,7 @@
 		maxHeight={470}
 		label={t(
 			'A patch of a triangulated surface with a flow drawn on it: sources at the vertices, saddles at the midpoints of the edges, sinks at the centres of the triangles.',
-			'تکه‌ای از رویه‌ای مثلث‌بندی‌شده با جریانی روی آن: چشمه در رأس‌ها، زین در وسط ضلع‌ها و چاه در مرکز مثلث‌ها.'
+			'تکه‌ای از رویه‌ای مثلث‌بندی‌شده با جریانی روی آن: چشمه در رأس‌ها، زین در وسط یال‌ها و چاه در مرکز مثلث‌ها.'
 		)}
 	>
 		<defs>
@@ -102,7 +102,7 @@
 	</Svg>
 	<div class="legend ui">
 		<span><i class="mk src"></i>{t('vertex: source, +1', 'رأس: چشمه، \u2066+1\u2069')}</span>
-		<span><i class="mk sad"></i>{t('edge: saddle, −1', 'ضلع: زین، \u2066−1\u2069')}</span>
+		<span><i class="mk sad"></i>{t('edge: saddle, −1', 'یال: زین، \u2066−1\u2069')}</span>
 		<span><i class="mk snk"></i>{t('face: sink, +1', 'وجه: چاه، \u2066+1\u2069')}</span>
 	</div>
 </div>
