@@ -53,7 +53,7 @@
 	// same section of it: section ids are shared by both.
 	const other = $derived(isFa() ? 'en' : 'fa');
 	const otherHref = $derived(
-		href(editionPath(page.url.pathname), other) + (book && ui.activeSection && ui.progress > 0.01 ? `#${ui.activeSection}` : '')
+		href(editionPath(page.route.id), other) + (book && ui.activeSection && ui.progress > 0.01 ? `#${ui.activeSection}` : '')
 	);
 </script>
 

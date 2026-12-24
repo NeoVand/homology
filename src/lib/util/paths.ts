@@ -1,4 +1,4 @@
-import { base, resolve } from '$app/paths';
+import { resolve } from '$app/paths';
 import { lang, type Lang } from '$lib/i18n';
 
 /** Base-aware href for a pathname of the English edition like "/homology/chains/". */
@@ -25,8 +25,13 @@ export function chapterHref(id: string, hash?: string): string {
 	return href(chapterPath(id)) + (hash ? `#${hash}` : '');
 }
 
-/** The pathname without the base path and without the /fa prefix: the same for a page in both editions. */
-export function editionPath(pathname: string): string {
-	const p = base && pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
-	return p.replace(/^\/fa(?=\/|$)/, '') || '/';
+/**
+ * The path of a route, the same for a page in both editions: "/homology/chains/"
+ * for "/(book)/homology/chains" and for "/fa/(book)/homology/chains". (Read it
+ * from the route, not from the address: while prerendering, `base` is relative.)
+ */
+export function editionPath(route: string | null | undefined): string {
+	const parts = (route ?? '').split('/').filter((p) => p && !p.startsWith('('));
+	if (parts[0] === 'fa') parts.shift();
+	return parts.length ? `/${parts.join('/')}/` : '/';
 }

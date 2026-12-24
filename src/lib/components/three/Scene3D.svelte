@@ -435,7 +435,7 @@
 					}}>{engaged ? t('Done', 'تمام') : t('Tap to rotate', 'برای چرخاندن بزنید')}</button
 				>
 			{/if}
-			<button class="tool" title="Reset view" aria-label="Reset view" onclick={() => resetView?.()}>
+			<button class="tool" title={t('Reset view', 'بازگشت به نمای نخست')} aria-label={t('Reset view', 'بازگشت به نمای نخست')} onclick={() => resetView?.()}>
 				<Icon icon={ResetIcon} size={15} />
 			</button>
 		</div>

@@ -23,7 +23,7 @@
 	});
 
 	const SITE = 'https://neovand.github.io/homology';
-	const path = $derived(editionPath(page.url.pathname));
+	const path = $derived(editionPath(page.route.id));
 </script>
 
 <svelte:head>

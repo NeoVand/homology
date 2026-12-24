@@ -87,9 +87,12 @@ const SHORT = 24;
  * @param {boolean} rtl
  */
 export function joinTail(html, tail, rtl) {
-	if (!tail) return html;
+	if (!tail && !rtl) return html;
 	const word = /[A-Za-z\u0620-\u06d3]{2}/.test(tail);
-	// in a left-to-right line, punctuation can sit inside the formula's last box:
+	// A formula broken over two lines of Persian reads in the wrong order at first
+	// sight (its left half ends one line, its right half begins the next), so there
+	// every short formula stays whole.
+	// In a left-to-right line, punctuation can sit inside the formula's last box:
 	// then even a long formula, which may break after = or +, keeps it
 	if (!rtl && !word) return attachPunctuation(html, tail);
 	const esc = tail.replace(/&/g, '&amp;').replace(/</g, '&lt;');

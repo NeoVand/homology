@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { faDigits, isolateMath, langOfRoute } from './i18n';
+import { editionPath } from './util/paths';
 
 const show = (s: string) => isolateMath(s).replace(/\u2066/g, '⟦').replace(/\u2069/g, '⟧');
 
@@ -21,5 +22,15 @@ describe('the language helpers', () => {
 		expect(show('(δφ)(σ) = φ(∂σ): گرادیان')).toBe('⟦(δφ)(σ) = φ(∂σ)⟧: گرادیان');
 		expect(show('یک k-سادک (همراه با ترتیب)')).toBe('یک ⟦k⟧-سادک (همراه با ترتیب)');
 		expect(show('هر چه f به B می‌فرستد (حتی اگر)')).toBe('هر چه ⟦f⟧ به ⟦B⟧ می‌فرستد (حتی اگر)');
+	});
+});
+
+describe('a page has the same path in both editions', () => {
+	it('drops the language and the route groups', () => {
+		expect(editionPath('/(book)/homology/chains')).toBe('/homology/chains/');
+		expect(editionPath('/fa/(book)/homology/chains')).toBe('/homology/chains/');
+		expect(editionPath('/fa/map')).toBe('/map/');
+		expect(editionPath('/fa')).toBe('/');
+		expect(editionPath('/')).toBe('/');
 	});
 });
