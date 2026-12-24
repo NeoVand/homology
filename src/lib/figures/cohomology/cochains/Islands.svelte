@@ -198,7 +198,7 @@
 				)}
 			{:else}
 				<span class="bad">{say('δf ≠ 0', 'δf ≠ 0')}</span>
-				{say(`on the ${uneven} rose edge${uneven === 1 ? '' : 's'}.`, `روی ${num(uneven)} یالِ سرخ.`)}
+				{say(`on the ${uneven} rose edge${uneven === 1 ? '' : 's'}.`, `روی ${num(uneven)} یالِ صورتی.`)}
 			{/if}
 		</span>
 	</div>

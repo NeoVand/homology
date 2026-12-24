@@ -549,7 +549,7 @@
 
 <h3>The staircase that climbs forever</h3>
 <p>
-	The <em>Penrose staircase</em> is a flight of stairs that goes around the four sides of a square courtyard, climbing at every step, and
+	The <em>Penrose staircase</em> is a flight of stairs that goes around the four sides of a courtyard, climbing at every step, and
 	arrives back where it started. Look at any short stretch and it is an ordinary staircase; look at the whole and it is impossible. The
 	geneticist Lionel Penrose and his son, the mathematician Roger Penrose, published it in 1958 in a short note on “impossible objects”
 	<Cite k="penrose1958" />, and two years later M. C. Escher put it on the roof of <em>Ascending and Descending</em>, the lithograph this
@@ -834,7 +834,7 @@
 <h2 id="hodge-decomposition">Gradient, curl and harmonic: the Hodge decomposition</h2>
 
 <p>
-	Real data is never exactly a gradient. Suppose sports teams play each other and each match produces a number on an edge — how many
+	Real data is almost never exactly a gradient. Suppose sports teams play each other and each match produces a number on an edge — how many
 	points the winner won by. If there were a “true strength” for each team, the margins would be differences of strengths, a gradient.
 	In practice the data is noisy and inconsistent: A beats B, B beats C, and C beats A. What is the best we can do?
 </p>
