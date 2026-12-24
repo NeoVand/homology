@@ -70,6 +70,16 @@ export const works: Work[] = [
 		kind: 'web'
 	},
 	{
+		key: 'jackson1999',
+		authors: ['Allyn Jackson'],
+		year: 1999,
+		title: 'Interview with Henri Cartan',
+		venue: 'Notices of the American Mathematical Society 46(7), 782–788',
+		url: 'https://www.ocf.berkeley.edu/~lekheng/interviews/HenriCartan.pdf',
+		free: true,
+		kind: 'paper'
+	},
+	{
 		key: 'miller2000',
 		authors: ['Haynes Miller'],
 		year: 2000,

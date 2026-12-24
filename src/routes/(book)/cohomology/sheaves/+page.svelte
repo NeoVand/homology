@@ -757,7 +757,7 @@
 		Leray’s new theory. Leray’s sheaves gave groups to closed sets. In his Paris seminar of 1950–51 Cartan rebuilt
 		the theory on open sets, wrote \(\Gamma\) for sections and defined sheaf cohomology by axioms; by 1953 a sheaf was, for him, a presheaf
 		satisfying the gluing conditions, as above, though the word “presheaf” had to wait for Grothendieck <Cite k="miller2000" />. This is the work Leray had in
-		mind in the epigraph of this chapter. The seminar’s notes, written up at the suggestion of Serre, then his student, appeared until 1964. Cartan lived to 104; in the 1970s he
+		mind in the epigraph of this chapter. The seminar’s notes, written up at the suggestion of Serre, then his student, appeared until 1964 <Cite k="jackson1999" />. Cartan lived to 104; in the 1970s he
 		campaigned for the mathematician Leonid Plyushch, held in a Soviet psychiatric hospital until his release in 1976 <Cite
 			k="oconnor-robertson-henri-cartan"
 		/>.
