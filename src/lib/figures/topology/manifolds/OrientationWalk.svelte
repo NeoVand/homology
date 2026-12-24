@@ -1,16 +1,16 @@
 <script lang="ts">
 	// A two-dimensional creature (the letter F, with a little clock-arrow showing
-	// its sense of "counter-clockwise") walks once round the core of a band.
+	// its sense of “anticlockwise”) walks once round the core of a band.
 	// On a cylinder it comes home unchanged; on a Möbius band it comes home as
 	// its own mirror image. Two laps undo the flip. Play the walk, or take the
 	// creature and drag it along the band yourself.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { glowTube } from '$lib/three/materials';
-	import { surfaceGeometry } from '$lib/three/surfaces';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
-	import { glass } from '../homotopy/glass';
+	import { num, t } from '$lib/i18n';
+	import { ParamSheet, layeredSheetMesh } from '../gluing/sheet';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
 
 	type Band = 'cylinder' | 'mobius';
@@ -22,9 +22,9 @@
 	const R = 1.7;
 	const W = 1.15;
 	const TAU = Math.PI * 2;
-	const TH0 = Math.PI / 2; // start at the front, facing the viewer
+	const TH0 = Math.PI / 2 + 0.3; // start at the front, facing the viewer
 	const PSI = 1.3; // phase of the twist, so that the band faces the viewer at the start
-	const GHOST = -0.5; // the ghost waits a little behind the starting line
+	const GHOST = -0.6; // the ghost waits a little behind the starting line
 
 	// band parametrizations: θ around, w across (|w| ≤ W/2)
 	function X(b: Band, th: number, w: number): [number, number, number] {
@@ -42,8 +42,12 @@
 		const unfit = fitCamera(ctx, 1.6, 0.6);
 		const bands: Record<Band, InstanceType<typeof THREE.Group>> = { cylinder: new THREE.Group(), mobius: new THREE.Group() };
 		for (const b of ['cylinder', 'mobius'] as Band[]) {
-			const geo = surfaceGeometry((u, v, t) => t.set(...X(b, TAU * u, (v - 0.5) * W)), 200, 16);
-			bands[b].add(glass(geo, { opacity: 0.72, grid: [48, 6], gridStrength: 0.3 }));
+			const sheet = new ParamSheet(200, 14);
+			sheet.update((u, v, out) => ([out.x, out.y, out.z] = X(b, TAU * u, (v - 0.5) * W)), b === 'cylinder');
+			const mesh = layeredSheetMesh(sheet.geometry, { opacity: 0.6, grid: [48, 6], gridStrength: 0.36 });
+			mesh.setEdges([{ on: 0 }, { on: 0 }, { on: -1 }, { on: -1 }]);
+			ctx.beforeRender(() => bands[b].visible && mesh.arrange(ctx.camera));
+			bands[b].add(mesh.group);
 			const core = Array.from({ length: 160 }, (_, i) => new THREE.Vector3(...X(b, (TAU * i) / 160, 0)));
 			bands[b].add(glowTube(new THREE.CatmullRomCurve3(core, true), { color: 'gold', radius: 0.014, closed: true, segments: 320, intensity: 0.7 }));
 			scene.add(bands[b]);
@@ -73,7 +77,7 @@
 			const f = new THREE.Mesh(new THREE.ShapeGeometry(sh), mat(colF));
 			f.renderOrder = 20;
 			g.add(f);
-			// arc arrow (counter-clockwise in the creature's plane)
+			// arc arrow (anticlockwise in the creature's plane)
 			const arcPts: InstanceType<typeof THREE.Vector3>[] = [];
 			for (let i = 0; i <= 40; i++) {
 				const a = 0.35 + (i / 40) * 4.6;
@@ -209,12 +213,24 @@
 	const message = $derived.by(() => {
 		const laps = Math.round(s * 100) / 100;
 		const home = Math.abs(s - Math.round(s)) < 0.015 && Math.round(s) > 0;
-		if (s < 0.005) return 'At the start, just ahead of its faint ghost. Play the walk, or drag the F along the band.';
-		if (!home) return s < 1 ? `The creature has walked ${laps.toFixed(2)} of the way round.` : `Second lap: ${(laps - 1).toFixed(2)} of the way round again.`;
-		if (band === 'cylinder') return 'Back home, exactly as it left: the F still matches its ghost.';
+		const part = (x: number) => num(x.toFixed(2)).replace('.', t('.', '٫'));
+		if (s < 0.005)
+			return t(
+				'At the start, just ahead of its faint ghost. Play the walk, or drag the F along the band.',
+				'در آغاز راه، یک قدم جلوتر از سایهٔ کم‌رنگش. پخش را بزنید، یا حرف F را روی نوار بکشید.'
+			);
+		if (!home)
+			return s < 1
+				? t(`The creature has walked ${part(laps)} of the way round.`, `موجود ${part(laps)} دور را رفته است.`)
+				: t(`Second lap: ${part(laps - 1)} of the way round again.`, `دور دوم: ${part(laps - 1)} دور دیگر را رفته است.`);
+		if (band === 'cylinder')
+			return t('Back home, exactly as it left: the F still matches its ghost.', 'به خانه برگشته، درست همان‌طور که رفته بود: F هنوز با سایه‌اش جور است.');
 		return Math.round(s) === 1
-			? 'Back home — as its mirror image. The F is reversed and its arrow now turns clockwise relative to the ghost.'
-			: 'After a second lap the mirror image is undone: home again, unchanged.';
+			? t(
+					'Back home, as its own mirror image: the F is reversed, and its arrow turns the other way from the ghost’s.',
+					'به خانه برگشته، ولی به شکل تصویر آینه‌ایِ خودش: F وارونه شده و پیکانش برخلاف پیکانِ سایه می‌چرخد.'
+				)
+			: t('After a second lap the mirror image is undone: home again, unchanged.', 'دور دوم آینه را پس می‌گیرد: دوباره در خانه، بی هیچ تغییری.');
 	});
 </script>
 
@@ -224,19 +240,31 @@
 		height={430}
 		camera={{ position: [0, 3.1, 5.4], fov: 40 }}
 		controls={{ autoRotate: false }}
-		label="A flat creature shaped like the letter F, with a circular arrow, walks around a band. On a Möbius band it returns mirror-reversed compared with its faint ghost at the start; on a cylinder it returns unchanged."
+		label={t(
+			'A flat creature shaped like the letter F, with a circular arrow, walks around a band. On a Möbius band it returns mirror-reversed compared with its faint ghost at the start; on a cylinder it returns unchanged.',
+			'موجودی تخت به شکل حرف F، با پیکانی چرخان، دور یک نوار راه می‌رود. روی نوار موبیوس که برمی‌گردد نسبت به سایهٔ کم‌رنگش در آغاز راه آینه‌ای شده است؛ روی استوانه بی‌تغییر برمی‌گردد.'
+		)}
 	/>
 	<p class="msg ui" aria-live="polite">{message}</p>
 	<Controls>
 		<Segmented
 			bind:value={band}
 			options={[
-				{ value: 'cylinder', label: 'Cylinder' },
-				{ value: 'mobius', label: 'Möbius band' }
+				{ value: 'cylinder', label: t('Cylinder', 'استوانه') },
+				{ value: 'mobius', label: t('Möbius band', 'نوار موبیوس') }
 			]}
-			label="Which band"
+			label={t('Which band', 'کدام نوار')}
 		/>
-		<Timeline bind:value={s} bind:playing min={0} max={2} duration={7.2} from="start" to="two laps" label="The creature’s walk round the band" />
+		<Timeline
+			bind:value={s}
+			bind:playing
+			min={0}
+			max={2}
+			duration={7.2}
+			from={t('start', 'آغاز')}
+			to={t('two laps', 'دو دور')}
+			label={t('The creature’s walk round the band', 'راه رفتن موجود دور نوار')}
+		/>
 	</Controls>
 </div>
 
@@ -248,5 +276,10 @@
 		color: var(--ink);
 		border-top: 1px solid var(--line-faint);
 		min-height: 2.6rem;
+	}
+	@container figure (max-width: 30rem) {
+		.msg {
+			min-height: 5.4rem;
+		}
 	}
 </style>
