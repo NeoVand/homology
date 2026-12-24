@@ -98,16 +98,16 @@
 				<p class="head ui"><span class="num">{m.n}</span><span class="what">{m.what()}</span></p>
 				<svg viewBox="-1.65 -1.65 3.3 3.3" role="img" aria-label={t(`Reidemeister move ${m.n}: ${m.what()}. ${words(d.crossings.length)} now; ${m.before} before the move, ${m.after} after.`, `حرکت ${m.n} رایدمایستر: ${m.what()}. اکنون ${words(d.crossings.length)}؛ تعداد تقاطع‌ها پیش از حرکت ${num(m.before)} و پس از آن ${num(m.after)}.`)}>
 					<defs>
-						<radialGradient id="{uid}-fade">
+						<radialGradient id="{uid}-{i}-fade">
 							<stop offset="0.7" stop-color="#fff" />
 							<stop offset="1" stop-color="#000" />
 						</radialGradient>
-						<mask id="{uid}-mask" maskUnits="userSpaceOnUse" x="-1.65" y="-1.65" width="3.3" height="3.3">
-							<circle r="1.62" fill="url(#{uid}-fade)" />
+						<mask id="{uid}-{i}-mask" maskUnits="userSpaceOnUse" x="-1.65" y="-1.65" width="3.3" height="3.3">
+							<circle r="1.62" fill="url(#{uid}-{i}-fade)" />
 						</mask>
 					</defs>
 					<circle r="1.2" class="disk" />
-					<g mask="url(#{uid}-mask)">
+					<g mask="url(#{uid}-{i}-mask)">
 						{#each d.strands as st, j (j)}
 							{#each st.pieces as piece, k (k)}
 								<path d={path(piece)} class="halo" />

@@ -8,6 +8,7 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 
 	type Vec = [number, number, number];
+	const uid = $props.id();
 	let X = $state<Vec>([2, -1, 3]);
 	let Y = $state<Vec>([1, 1, -3]);
 	let op = $state<'+' | '-'>('+');
@@ -71,7 +72,7 @@
 	];
 </script>
 
-{#snippet tri(v: Vec, title: string, gold: boolean)}
+{#snippet tri(key: string, v: Vec, title: string, gold: boolean)}
 	<svg viewBox="0 -8 160 148" class="tri" role="img" aria-label="{title}: {isolateMath(fullTeX(v))}">
 		{#each E as [p, q], i (i)}
 			{@const k = v[i]}
@@ -100,11 +101,11 @@
 			<text x={mx + nx * 19} y={my + ny * 18 + 4} text-anchor="middle" class="coef" class:zero={k === 0}>{k === 0 ? names[i] : `${k < 0 ? '−' : ''}${Math.abs(k) === 1 ? '' : Math.abs(k)}${names[i]}`}</text>
 		{/each}
 		{#each V as P, j (j)}
-			<circle cx={P[0]} cy={P[1]} r="4.5" fill="url(#inv-v)" />
+			<circle cx={P[0]} cy={P[1]} r="4.5" fill="url(#{uid}-{key})" />
 			<SvgTeX x={vLabels[j][0]} y={vLabels[j][1]} tex={`v_${j}`} size={12} color="var(--ink-dim)" w={24} h={16} />
 		{/each}
 		<defs>
-			<radialGradient id="inv-v" cx="35%" cy="35%" r="70%">
+			<radialGradient id="{uid}-{key}" cx="35%" cy="35%" r="70%">
 				<stop offset="0" stop-color="#fffaf0" /><stop offset="0.6" stop-color="#d8d2bf" /><stop offset="1" stop-color="#8b8676" />
 			</radialGradient>
 		</defs>
@@ -126,7 +127,7 @@
 <div class="inv">
 	<div class="box">
 		<div class="ptitle ui">{t('first inventory', 'سیاههٔ اول')}</div>
-		{@render tri(X, t('first inventory', 'سیاههٔ اول'), false)}
+		{@render tri('x', X, t('first inventory', 'سیاههٔ اول'), false)}
 		<div class="expr"><TeX tex={texOf(X)} /></div>
 		{@render stepper('X', X)}
 	</div>
@@ -142,14 +143,14 @@
 	</div>
 	<div class="box">
 		<div class="ptitle ui">{t('second inventory', 'سیاههٔ دوم')}</div>
-		{@render tri(Y, t('second inventory', 'سیاههٔ دوم'), false)}
+		{@render tri('y', Y, t('second inventory', 'سیاههٔ دوم'), false)}
 		<div class="expr"><TeX tex={texOf(Y)} /></div>
 		{@render stepper('Y', Y)}
 	</div>
 	<div class="eq ui" aria-hidden="true">=</div>
 	<div class="box result" class:loop={loopMult(Z) !== 0}>
 		<div class="ptitle ui">{t('result', 'حاصل')}</div>
-		{@render tri(Z, t('result', 'حاصل'), loopMult(Z) !== 0)}
+		{@render tri('z', Z, t('result', 'حاصل'), loopMult(Z) !== 0)}
 		<div class="expr big"><TeX tex={texOf(Z)} /></div>
 		<div class="work ui">
 			{#each names as nm, i (nm)}

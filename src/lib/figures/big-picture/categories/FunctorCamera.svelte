@@ -18,6 +18,7 @@
 	import { onMount, untrack } from 'svelte';
 
 	let { mode = 'covariant' }: { mode?: 'covariant' | 'contravariant' } = $props();
+	const uid = $props.id();
 
 	let p = $state(1);
 	let q = $state(1);
@@ -97,7 +98,7 @@
 <div class="fc" bind:clientWidth={width} bind:this={host}>
 	<Svg viewBox="0 0 720 {510 + 26 * (k - 1)}" maxHeight={520} label={say('Spaces and maps on top; the groups and matrices that the functor assigns to them below', 'بالا فضاها و نگاشت‌ها، و پایین گروه‌ها و ماتریس‌هایی که تابعگون به آن‌ها نسبت می‌دهد')}>
 		<defs>
-			<linearGradient id="fc-torus" x1="0" y1="0" x2="1" y2="1">
+			<linearGradient id="{uid}-torus" x1="0" y1="0" x2="1" y2="1">
 				<stop offset="0" stop-color="#6fd6e8" stop-opacity="0.22" />
 				<stop offset="0.5" stop-color="#8f7cf7" stop-opacity="0.18" />
 				<stop offset="1" stop-color="#ee8fbf" stop-opacity="0.2" />
@@ -122,7 +123,7 @@
 		<SvgTeX x={110} y={yTop + 64 + 4 * (k - 1)} tex="S^1" size={17 * k} color="var(--ink)" w={40 * k} h={26 * k} />
 
 		<!-- torus -->
-		<ellipse cx={outline.outer.cx} cy={outline.outer.cy} rx={outline.outer.rx} ry={outline.outer.ry} fill="url(#fc-torus)" class="tbody" />
+		<ellipse cx={outline.outer.cx} cy={outline.outer.cy} rx={outline.outer.rx} ry={outline.outer.ry} fill="url(#{uid}-torus)" class="tbody" />
 		<ellipse cx={outline.hole.cx} cy={outline.hole.cy} rx={outline.hole.rx} ry={outline.hole.ry} class="thole" />
 		{#each grid as g, i (i)}
 			<path d={g.d} class="tgrid" class:front={g.front} />
