@@ -110,7 +110,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'vector-potential',
 		term: 'Vector potential',
-		def: 'A field \\(\\mathbf A\\) with \\(\\mathbf B = \\operatorname{curl}\\mathbf A\\); as forms, a 1-form \\(A\\) with \\(B = dA\\). Outside a solenoid \\(B = 0\\), so \\(A\\) is closed there; but if the solenoid carries a flux, \\(A\\) is not exact.',
+		def: 'A field \\(\\mathbf A\\) with \\(\\mathbf B = \\operatorname{curl}\\mathbf A\\); as forms, a 1-form \\(A\\) with \\(B = dA\\). Outside an infinitely long solenoid \\(B = 0\\), so \\(A\\) is closed there; but if the solenoid carries a flux, \\(A\\) is not exact.',
 		chapter,
 		anchor: 'aharonov-bohm'
 	},

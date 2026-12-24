@@ -156,7 +156,7 @@
 		const rq = Math.hypot(q[0], q[1]);
 		const tc = Math.atan2(c[1], c[0]);
 		let dth = Math.atan2(q[1], q[0]) - tc;
-		if (dir > 0) while (dth <= 0) dth += TAU;
+		if (dir > 0) while (dth < 0) dth += TAU;
 		else while (dth >= 0) dth -= TAU;
 		const pts: string[] = [];
 		for (let i = 0; i <= 80; i++) {
@@ -304,7 +304,7 @@
 			<p class="note">
 				{t(
 					'Rays from c that would cross the hole are blocked (hatched shadow). Going around instead, the two routes from c to q disagree by exactly 2π, wherever you put c and q — so no single potential can exist.',
-					isolateMath('پرتوهایی که از c به حفره می‌خورند پشت آن را نمی‌بینند (سایهٔ هاشورخورده). اگر حفره را دور بزنیم، دو راهِ c به q درست 2π با هم اختلاف دارند، هر جا که c و q را بگذارید؛ پس پتانسیل یکتایی در کار نیست.')
+					isolateMath('پرتوهایی که از c به حفره می‌خورند پشت آن را نمی‌بینند (سایهٔ هاشورخورده). اگر حفره را دور بزنیم، دو راهِ c به q درست 2π با هم اختلاف دارند، هر جا که c و q را بگذارید؛ پس هیچ تابعِ واحدی نمی‌تواند پتانسیلِ کل ناحیه باشد.')
 				)}
 			</p>
 		{/if}

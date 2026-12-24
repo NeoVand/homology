@@ -223,7 +223,7 @@
 			{#if form === 'angle'}
 				{t(
 					'Each edge carries the angle it subtends at the missing point, as a fraction of a full turn. The faint rays are 1/24 of a turn apart. Every triangle sums to 0 — the cochain is a cocycle because dθ is closed — yet each loop around the hole sums to one whole turn.',
-					isolateMath('عددِ هر یال زاویه‌ای است که آن یال از نقطهٔ برداشته‌شده دیده می‌شود، به‌صورت کسری از یک دور کامل. فاصلهٔ پرتوهای کم‌رنگ یک‌بیست‌وچهارمِ دور است. جمعِ دورِ هر مثلث صفر است (این هم‌زنجیر هم‌دور است، چون dθ بسته است)، ولی جمعِ هر طوقهٔ دورِ حفره یک دورِ کامل می‌شود.')
+					isolateMath('عددِ هر یال زاویه‌ای است که آن یال از نقطهٔ برداشته‌شده با آن دیده می‌شود، به‌صورت کسری از یک دور کامل. فاصلهٔ پرتوهای کم‌رنگ یک‌بیست‌وچهارمِ دور است. جمعِ دورِ هر مثلث صفر است (این هم‌زنجیر هم‌دور است، چون dθ بسته است)، ولی جمعِ هر طوقهٔ دورِ حفره یک دورِ کامل می‌شود.')
 				)}
 			{:else if form === 'xdy'}
 				{t(

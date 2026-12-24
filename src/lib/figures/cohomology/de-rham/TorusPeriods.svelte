@@ -53,7 +53,8 @@
 				const step = f - Math.floor(f);
 				// distance to the nearest line, in pixels
 				const d = (Math.min(step, 1 - step) * PX) / Math.max(grad, 1e-6);
-				const line = Math.max(0, Math.min(1, 1.6 - d));
+				// the zero form has no lines at all
+				const line = grad < 1e-6 ? 0 : Math.max(0, Math.min(1, 1.6 - d));
 				// between two lines the shade brightens uphill
 				const shade = grad < 1e-6 ? 0.25 : step;
 				const o = 4 * (j * PX + i);
@@ -265,7 +266,7 @@
 				controls={{ minPolarAngle: 0.2, maxPolarAngle: 2.9 }}
 				label={t(
 					'The same torus in space, with the level lines of the form, a gold loop a round its tube and a teal loop b round its hole.',
-					'همان چنبره در فضا، با خم‌های ترازِ فرم، طوقهٔ طلاییِ a دورِ لوله‌اش و طوقهٔ فیروزه‌ایِ b دورِ حفرهش.'
+					'همان چنبره در فضا، با خم‌های ترازِ فرم، طوقهٔ طلاییِ a دورِ لوله‌اش و طوقهٔ فیروزه‌ایِ b دورِ حفره‌اش.'
 				)}
 			/>
 		</div>
@@ -311,8 +312,8 @@
 			<p class="note">
 				{#if p === 0 && q === 0}
 					{t(
-						'Both periods are 0, so ω is exact: its lines are the level curves of a genuine function on the torus, and each of them closes up without going round.',
-						'هر دو دوره صفرند، پس ω دقیق است: خط‌هایش خم‌های ترازِ تابعی واقعی روی چنبره‌اند و هر کدام بی‌آنکه چنبره را دور بزند بسته می‌شود.'
+						'Both periods are 0, so ω is exact: its lines are the level curves of a genuine function on the torus, and every closed loop crosses as many of them uphill as downhill.',
+						'هر دو دوره صفرند، پس ω دقیق است: خط‌هایش خم‌های ترازِ تابعی واقعی روی چنبره‌اند، و هر طوقهٔ بسته همان‌قدر که رو به بالا از آن‌ها می‌گذرد رو به پایین هم می‌گذرد.'
 					)}
 				{:else}
 					{t(

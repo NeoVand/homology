@@ -195,17 +195,19 @@
 				<span class="one"><span class="ui">{t('the bright ray:', 'پرتوِ روشن:')}</span> <TeX tex={chosenTeX} /></span>
 			</div>
 		{/if}
-		<p class="note">
-			{wraps === 1
-				? t(
-						'The charge is inside. A ray may leave, come back in and leave again, but in the end it is outside: its signs always sum to 1.',
-						'بار درون رویه است. پرتو شاید بیرون برود، برگردد و دوباره بیرون برود، ولی سرانجام بیرون است: جمعِ علامت‌هایش همیشه یک است.'
-					)
-				: t(
-						'The charge is outside. Every ray that enters must leave again: its signs always sum to 0.',
-						'بار بیرون رویه است. هر پرتوی که وارد شود باید دوباره بیرون برود: جمعِ علامت‌هایش همیشه صفر است.'
-					)}
-		</p>
+		{#if !onSurface}
+			<p class="note">
+				{wraps === 1
+					? t(
+							'The charge is inside. A ray may leave, come back in and leave again, but in the end it is outside: its signs always sum to 1.',
+							'بار درون رویه است. پرتو شاید بیرون برود، برگردد و دوباره بیرون برود، ولی سرانجام بیرون است: جمعِ علامت‌هایش همیشه یک است.'
+						)
+					: t(
+							'The charge is outside. Every ray that enters must leave again: its signs always sum to 0.',
+							'بار بیرون رویه است. هر پرتوی که وارد شود باید دوباره بیرون برود: جمعِ علامت‌هایش همیشه صفر است.'
+						)}
+			</p>
+		{/if}
 	</div>
 </div>
 
