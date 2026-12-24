@@ -325,7 +325,7 @@ Use exactly these words, in chapters, figures and glossary alike:
 | writhe; kink; alternating; chiral / amphichiral | پیچ‌وتاب؛ پیچ؛ متناوب؛ دست‌سان / نادست‌سان |
 | prime, torus, wild knot; split link; tangle | گرهٔ اول، چنبره‌ای، وحشی؛ پیوند گسسته؛ تنیده |
 | Kauffman bracket; state; smoothing; cube of resolutions | کروشهٔ کافمن؛ حالت؛ هموارسازی؛ مکعبِ هموارسازی‌ها |
-| skein relation; Seifert surface, matrix, circles | رابطهٔ کلافی؛ رویه، ماتریس، دایره‌های زایفرت |
+| skein relation; Seifert surface, matrix, circles | رابطهٔ اسکین (کلاف is a bundle)؛ رویه، ماتریس، دایره‌های زایفرت |
 | closure (of a braid); pure braid; Markov moves | بستار؛ گیس محض؛ حرکت‌های مارکوف |
 | bigraded; graded Euler characteristic; categorification | دومدرج؛ مشخصهٔ اویلرِ مدرج؛ رسته‌ای‌سازی |
 | Seifert surface; mirror image; colouring | رویهٔ زایفرت؛ تصویر آینه‌ای؛ رنگ‌آمیزی |
