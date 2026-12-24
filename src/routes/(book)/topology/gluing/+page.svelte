@@ -493,7 +493,7 @@
 </Theorem>
 
 <p>
-	We will not prove the first statement here, but here is the idea. A closed surface sitting in \(\R^3\) without crossing itself
+	We will not prove the first statement here, but here is the idea. A closed surface (a compact one, with no boundary) sitting in \(\R^3\) without crossing itself
 	always divides space into an inside and an outside. (This is the Jordan–Brouwer separation theorem, a three-dimensional relative
 	of the fact that a loop drawn in the plane without crossing itself has an inside and an outside.) A surface with an inside and an
 	outside has two sides: you could paint the inside red and the outside blue. But the Klein bottle and the projective plane
@@ -612,8 +612,7 @@
 <h2 id="polygon-words">Every closed surface from a single polygon</h2>
 
 <p>
-	A square with four edges gave us the torus, a doughnut with one hole. What about a doughnut with two holes — the surface of a
-	pretzel? Take an <em>octagon</em> and label its eight edges, going anticlockwise,
+	A square with four edges gave us the torus, a doughnut with one hole. What about a doughnut with two holes? Take an <em>octagon</em> and label its eight edges, going anticlockwise,
 </p>
 \[ a_1\, b_1\, a_1^{-1}\, b_1^{-1}\; a_2\, b_2\, a_2^{-1}\, b_2^{-1}. \]
 <p>
@@ -645,7 +644,7 @@
 </p>
 \[ 1 - 2g + 1 = 2 - 2g. \]
 <p>
-	For the sphere (\(g = 0\)) that is \(2\), for the torus \(0\), for the pretzel \(-2\). Words in which a letter appears twice
+	For the sphere (\(g = 0\)) that is \(2\), for the torus \(0\), for the two-holed doughnut \(-2\). Words in which a letter appears twice
 	the <em>same</em> way round give one-sided surfaces: \(aa\) (a lens whose two curved edges are glued with a twist, another
 	picture of \(\RP^2\)), or \(aabb\), which turns out to be another picture of the Klein bottle
 	<Cite k="hatcher2002" loc="pp. 51–52" />. A famous theorem, the <em>classification of surfaces</em>, says that every connected
