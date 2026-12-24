@@ -6,8 +6,6 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { smithSteps, cokernelTeX, kernelTeX } from './smithsteps';
-	import { smith } from '$lib/math/linalg';
-	import Mark from '$lib/components/ui/Mark.svelte';
 
 	const presets = {
 		parity: {
@@ -49,8 +47,10 @@
 	const res = $derived(smithSteps(A));
 	const cur = $derived(res.steps[Math.min(step, res.steps.length - 1)]);
 	const last = $derived(step >= res.steps.length - 1);
-	// cross-check with the shared engine (the tests also do this)
-	const check = $derived(smith(A).diagonal.join(',') === res.diagonal.join(','));
+	// a square matrix without kernel: the diagonal multiplies up to |det A|, the size of the cokernel
+	const order = $derived(
+		res.rows === res.cols && res.diagonal.length === res.rows ? res.diagonal.reduce((a, d) => a * d, 1) : null
+	);
 
 	$effect(() => {
 		void key;
@@ -102,22 +102,28 @@
 		<div class="summary ui">
 			<div class="s-row">
 				<span class="k">diagonal</span>
-				<span class="v"><TeX tex={diagTeX} /> {#if check}<span class="ok"><Mark ok /> agrees with the book’s engine</span>{/if}</span>
+				<span class="v"><TeX tex={diagTeX} /></span>
 			</div>
 			<div class="s-row">
 				<span class="k rose">cokernel</span>
 				<span class="v">
 					<TeX tex={`\\mathbb Z^{${res.rows}} / \\operatorname{im} A \\;\\cong\\; ${cokernelTeX(res.diagonal, res.rows)}`} />
-					{#if torsion.length}<span class="tor">— torsion: <TeX tex={torsion.map((d) => `\\mathbb Z/${d}`).join(' \\oplus ')} /></span>{/if}
+					{#if torsion.length}<span class="tor">torsion: <TeX tex={torsion.map((d) => `\\mathbb Z/${d}`).join(' \\oplus ')} /></span>{/if}
 				</span>
 			</div>
+			{#if order !== null}
+				<div class="s-row">
+					<span class="k">check</span>
+					<span class="v"><TeX tex={`${res.diagonal.join(' \\cdot ')} = ${order} = |\\det A|`} />, the number of elements of the cokernel</span>
+				</div>
+			{/if}
 			<div class="s-row">
 				<span class="k gold">kernel</span>
 				<span class="v"><TeX tex={`\\ker A \\;\\cong\\; ${kernelTeX(res.diagonal.length, res.cols)}`} /></span>
 			</div>
 			<div class="s-row">
 				<span class="k">over ℚ</span>
-				<span class="v">rank {res.diagonal.length}: every non-zero <TeX tex={'d_i'} /> could be divided away, and the torsion would be invisible.</span>
+				<span class="v">the rank is still {res.diagonal.length}, but every <TeX tex={'d_i'} /> could be divided down to 1, and the torsion would vanish without a trace.</span>
 			</div>
 		</div>
 	{/if}
@@ -217,14 +223,9 @@
 	.k.rose {
 		color: var(--rose);
 	}
-	.ok {
-		color: var(--green);
-		font-size: 0.74rem;
-		margin-inline-start: 0.5rem;
-	}
 	.tor {
 		color: var(--rose);
-		margin-inline-start: 0.3rem;
+		margin-inline-start: 0.9rem;
 	}
 	.ctl {
 		display: flex;

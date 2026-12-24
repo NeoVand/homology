@@ -90,11 +90,11 @@
 				<circle cx={view.X(xp[0])} cy={view.Y(xp[1])} r="4.5" class="xp" />
 			{/if}
 			<!-- under the gold kernel line, so the dashed solutions line (above it at first) stays clear -->
-			<SvgTeX x={view.X(-2.85)} y={view.Y(1.0)} tex={'\\ker A'} color={C.gold} size={14 * lk} w={60 * lk} />
+			<SvgTeX x={view.X(-3.1)} y={view.Y(0.95 - 0.22 * lk)} tex={'\\ker A'} color={C.gold} size={14 * lk} w={60 * lk} />
 			{#if solvable}
 				<!-- just above the dashed line, away from the kernel below it -->
-				{@const lx = clamp(xp[0] + 2.6, -3.2, 3.4)}
-				<SvgTeX x={view.X(lx)} y={view.Y(xp[1] - (lx - xp[0]) / 2 + 0.42 * lk + 0.35)} tex={'\\text{solutions}'} color={GOLD_PALE} size={13 * lk} w={90 * lk} />
+				{@const lx = clamp(xp[0] + 2.2, -3.2, 3.6 - 0.4 * lk)}
+				<SvgTeX x={view.X(lx)} y={view.Y(xp[1] - (lx - xp[0]) / 2 + 0.75 * lk)} tex={'\\text{solutions}'} color={GOLD_PALE} size={13 * lk} w={90 * lk} />
 			{/if}
 			<!-- x turns the solution set's pale gold when it is a solution -->
 			<Arrow view={view} to={x} color={hit ? GOLD_PALE : C.violet} width={2.6} head={10} />
@@ -119,7 +119,7 @@
 			{/if}
 			<line {...i1} class="img-halo" />
 			<line {...i1} class="img" />
-			<SvgTeX x={view.X(-2.25)} y={view.Y(-3.2)} tex={'\\operatorname{im} A'} color={C.teal} size={14 * lk} w={60 * lk} />
+			<SvgTeX x={view.X(-2.35 - 0.2 * lk)} y={view.Y(-3.2)} tex={'\\operatorname{im} A'} color={C.teal} size={14 * lk} w={60 * lk} />
 			<Arrow view={view} to={ax} color={C.violet} width={2.4} head={10} opacity={0.9} />
 			<Arrow view={view} to={b} color={solvable ? C.teal : C.rose} width={2.6} head={10} dashed={!solvable} />
 			<Handle view={view} svg={svgR} pos={b} color={solvable ? C.teal : C.rose} label="the target vector b" onmove={setB} />
@@ -142,8 +142,8 @@
 			<strong>No solution.</strong> Whatever <TeX tex={'\\mathbf x'} /> is, <TeX tex={'A\\mathbf x'} /> stays on the
 			<span class="t">teal line</span>, the image.
 			The measurement <TeX tex={'y(u,v) = 2u - v'} /> proves it: it gives 0 on both columns,
-			<TeX tex={'y(1,2) = 0'} /> and <TeX tex={'y(2,4) = 0'} />, hence 0 on everything <TeX tex={'A'} /> can reach — but
-			<TeX tex={`y(\\mathbf b) = ${tfmt(yb)} \\neq 0`} />. The rose lines are where <TeX tex={'y'} /> equals 0, ±1, ±2, …
+			<TeX tex={'y(1,2) = 0'} /> and <TeX tex={'y(2,4) = 0'} />, hence 0 on everything <TeX tex={'A'} /> can reach, but
+			<TeX tex={`y(\\mathbf b) = ${tfmt(yb)} \\neq 0`} />. The rose lines are where <TeX tex={'y'} /> equals ±1, ±2, …; on the teal line it is 0.
 		</p>
 	{/if}
 </div>

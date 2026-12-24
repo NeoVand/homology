@@ -36,9 +36,9 @@
 			grid: [12, 12],
 			gridStrength: 1.0,
 			gridColor: 'teal',
-			tint: 0x0a201d,
-			tintMix: 0.72,
-			film: 0.12,
+			tint: 0x0f3b38,
+			tintMix: 0.9,
+			film: 0,
 			rim: 0.1,
 			brightness: 1.1
 		});
@@ -147,8 +147,8 @@
 		}
 		scene.add(fibres);
 
-		const kLabel = label([0, 0, 0], 'kernel', { className: 'gold tag' });
-		label([-1.95, 0.04, 2.05], 'image', { className: 'teal tag' });
+		const kLabel = label([0, 0, 0], 'kernel', { className: 'gold tag sp-chip' });
+		label([1.95, 0.04, 2.0], 'image', { className: 'teal tag sp-chip' });
 
 		const tmp = new THREE.Vector3();
 		function setT(tt: number) {
@@ -174,7 +174,7 @@
 			const s = Math.max(1 - tt, 0.0005);
 			kernel.scale.set(s, 1, 1);
 			for (const g of fibreParts) g.scale.set(s, 1, 1);
-			kLabel.position.copy(kHat).multiplyScalar(L * s + 0.32);
+			kLabel.position.copy(kHat).multiplyScalar(L * s + 0.32 + 0.35 * tt);
 			kLabel.set(tt > 0.97 ? 'kernel → 0' : 'kernel');
 			invalidate();
 		}
@@ -225,6 +225,12 @@
 </Controls>
 
 <style>
+	/* the two names float over a busy grid: a dark chip keeps them legible */
+	:global(.sp-chip.sp-chip) {
+		padding: 0.12rem 0.5rem 0.16rem;
+		border-radius: 999px;
+		background: rgba(6, 10, 20, 0.78);
+	}
 	.badge {
 		position: absolute;
 		top: 0.8rem;

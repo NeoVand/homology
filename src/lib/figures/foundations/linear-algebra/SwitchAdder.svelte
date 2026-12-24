@@ -20,7 +20,7 @@
 
 <div class="sw ui">
 	{#snippet row(name: string, color: string, x: number[], editable: boolean, which: 'u' | 'v' | null)}
-		<div class="row">
+		<div class="row" class:sum={!editable}>
 			<div class="name" style="color:{color}"><TeX tex={name} /></div>
 			<div class="cells">
 				{#each x as bit, i (i)}
@@ -85,12 +85,27 @@
 		align-items: center;
 		gap: 0.8rem;
 	}
+	/* the plus sign stands in the column of names, between u and v */
+	.op {
+		width: 4.4rem;
+		text-align: end;
+		margin-block: 0.15rem;
+		color: var(--ink-faint);
+		font-size: 1.1rem;
+	}
 	@media (max-width: 560px) {
 		.row {
 			grid-template-columns: 3.4rem auto;
 		}
+		.op {
+			width: 3.4rem;
+		}
 		.read {
 			grid-column: 2;
+		}
+		/* room for the 1 + 1 = 0 under the switches */
+		.row.sum .read {
+			margin-top: 0.75rem;
 		}
 	}
 	.name {
@@ -168,12 +183,6 @@
 	}
 	.set {
 		color: var(--ink-dim);
-	}
-	.op {
-		margin-block: 0.15rem;
-		margin-inline: 1.6rem 0;
-		color: var(--ink-faint);
-		font-size: 1.1rem;
 	}
 	.rule {
 		height: 1px;

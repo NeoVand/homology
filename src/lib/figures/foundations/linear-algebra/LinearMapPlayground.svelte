@@ -90,20 +90,25 @@
 		rank === 1 ? [-3, -2, -1, 1, 2, 3].map((j) => mul((1 - t) * j * 1.3, kdir)) : []
 	);
 
-	/** a point on a line through 0, pulled inside the canvas, for a label */
-	const labelAt = (d: V2, r: number): V2 => {
-		const p = mul(r, d);
-		return [clamp(p[0], view.xmin + 0.9, view.xmax - 0.9), clamp(p[1], view.ymin + 0.5, view.ymax - 0.5)];
+	/** where to write the name of the line through 0 in direction d (a unit vector): beside
+	    the line, near one of its two ends, as far as possible from the points to avoid */
+	const nameAt = (d: V2, avoid: V2[]): V2 => {
+		// half the width and half the height of the word, in units of the plane
+		const hw = 0.72 * lk;
+		const hh = 0.13 * lk;
+		const nrm: V2 = [-d[1], d[0]];
+		const gap = hw * Math.abs(nrm[0]) + hh * Math.abs(nrm[1]) + 0.22;
+		// the farthest the middle of the word can go along the line and stay on the canvas
+		const r = Math.min(
+			(view.xmax - hw - 0.15 - gap * Math.abs(nrm[0])) / Math.max(Math.abs(d[0]), 1e-9),
+			(view.ymax - hh - 0.2 - gap * Math.abs(nrm[1])) / Math.max(Math.abs(d[1]), 1e-9)
+		);
+		const spots = [r, -r].flatMap((k) => [gap, -gap].map((g) => add(mul(k, d), mul(g, nrm))));
+		const room = (p: V2) => Math.min(...avoid.map((q) => Math.hypot(p[0] - q[0], p[1] - q[1])));
+		return spots.reduce((a, b) => (room(b) > room(a) + 1e-9 ? b : a));
 	};
-	/** of the two ends of a line through 0, the one farther from the given points */
-	const freeEnd = (d: V2, avoid: V2[]): V2 => {
-		const a = labelAt(d, 4.4);
-		const b = labelAt(d, -4.4);
-		const gap = (p: V2) => Math.min(...avoid.map((q) => Math.hypot(p[0] - q[0], p[1] - q[1])));
-		return gap(a) >= gap(b) ? a : b;
-	};
-	const imgTag = $derived(rank === 1 ? freeEnd(idir, [m1, m2]) : ([0, 0] as V2));
-	const kerTag = $derived(rank === 1 ? freeEnd(kdir, [m1, m2, imgTag]) : ([0, 0] as V2));
+	const imgTag = $derived(rank === 1 ? nameAt(idir, [m1, m2]) : ([0, 0] as V2));
+	const kerTag = $derived(rank === 1 ? nameAt(kdir, [m1, m2, imgTag]) : ([0, 0] as V2));
 
 	function setCol(which: 1 | 2, w: V2) {
 		// the arrows are on the move while the map plays; take hold of them after
@@ -164,7 +169,11 @@
 		const o = unit(other);
 		const side: V2 = [u[0] - 0.35 * o[0], u[1] - 0.35 * o[1]];
 		const s = unit(side);
-		return add(v, mul(0.62 * lk, s[0] || s[1] ? s : [0.7, 0.7]));
+		const p = add(v, mul(0.62 * lk, s[0] || s[1] ? s : [0.7, 0.7]));
+		// near the edge of the canvas the label steps to the side of the arrow instead
+		const inside = (q: V2) => Math.abs(q[0]) < view.xmax - 0.4 * lk && Math.abs(q[1]) < view.ymax - 0.3 * lk;
+		const beside = [-1, 1].map((k) => add(v, mul(0.62 * lk * k, [-u[1], u[0]] as V2)));
+		return inside(p) ? p : (beside.find(inside) ?? p);
 	};
 </script>
 
@@ -226,7 +235,7 @@
 						y2={view.Y(imageLine[1][1])}
 					/>
 				</g>
-				<text class="tag teal" x={view.X(imgTag[0])} y={view.Y(imgTag[1]) - 10} text-anchor="middle">image</text>
+				<text class="tag teal" x={view.X(imgTag[0])} y={view.Y(imgTag[1])} style:font-size="{12 * lk}px" text-anchor="middle" dominant-baseline="central">image</text>
 			{/if}
 
 			{#if rank === 1 && ghostKernel && kernelNow}
@@ -254,7 +263,7 @@
 				{#each kernelDots as d, i (i)}
 					<circle class="ker-dot" cx={view.X(d[0])} cy={view.Y(d[1])} r="3.6" />
 				{/each}
-				<text class="tag gold" x={view.X(kerTag[0])} y={view.Y(kerTag[1]) + 18} text-anchor="middle">kernel</text>
+				<text class="tag gold" x={view.X(kerTag[0])} y={view.Y(kerTag[1])} style:font-size="{12 * lk}px" text-anchor="middle" dominant-baseline="central">kernel</text>
 			{/if}
 
 			<!-- the origin: where the kernel goes -->

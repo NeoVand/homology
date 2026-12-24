@@ -125,7 +125,7 @@ export function smithSteps(A0: number[][]): SnfResult {
 		});
 	};
 
-	push([], 'The starting integer matrix. Only integer row and column operations are allowed: no dividing.', null);
+	push([], 'The starting integer matrix. Only whole-number row and column operations are allowed: no dividing.', null);
 
 	const smallestInBlock = (t: number) => {
 		let best = 0;
@@ -162,9 +162,11 @@ export function smithSteps(A0: number[][]): SnfResult {
 				if (q) rowOps.push({ kind: 'addRow', target: i, source: t, k: -q });
 			}
 			if (rowOps.length) {
+				const left = M.some((r, i) => i > t && r[t] % p !== 0);
 				push(
 					rowOps,
-					`Clear column ${t + 1} below the pivot ${p}: subtract whole-number multiples of row ${t + 1}. (Only exact multiples are allowed, so a remainder may be left.)`,
+					`Clear column ${t + 1} below the pivot ${p}: add or subtract whole-number multiples of row ${t + 1}.` +
+						(left ? ' The division does not come out even, so a remainder is left.' : ''),
 					[t, t]
 				);
 			}
@@ -176,7 +178,8 @@ export function smithSteps(A0: number[][]): SnfResult {
 			if (colOps.length) {
 				push(
 					colOps,
-					`Clear row ${t + 1} to the right of the pivot: subtract whole-number multiples of column ${t + 1}.`,
+					`Clear row ${t + 1} to the right of the pivot ${p}: add or subtract whole-number multiples of column ${t + 1}.` +
+						(M[t].some((x, j) => j > t && x % p !== 0) ? ' The division does not come out even, so a remainder is left.' : ''),
 					[t, t]
 				);
 			}
@@ -208,7 +211,7 @@ export function smithSteps(A0: number[][]): SnfResult {
 			if (bad) {
 				push(
 					[{ kind: 'addRow', target: t, source: bad[0], k: 1 }],
-					`The pivot ${p} does not divide ${M[bad[0]][bad[1]]}. Add row ${bad[0] + 1} to row ${t + 1} to bring that entry into the pivot's row, then clear again.`,
+					`The pivot ${p} does not divide ${M[bad[0]][bad[1]]}. Add row ${bad[0] + 1} to row ${t + 1} to bring that entry into the pivot’s row, then clear again.`,
 					[t, t]
 				);
 				continue;

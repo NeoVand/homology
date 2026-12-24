@@ -14,7 +14,7 @@
 
 	const presets = {
 		example: {
-			label: '3×4 example',
+			label: '3 × 4 example',
 			A: [
 				[1, 2, 1, 3],
 				[2, 4, 0, 2],

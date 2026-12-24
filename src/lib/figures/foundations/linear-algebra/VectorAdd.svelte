@@ -53,12 +53,21 @@
 			if (Math.abs(d) > 1e-9) setC(c + Math.sign(d) * 0.25);
 		}
 	}
+	// the label c·u stands on v's side of the line while c > 0 (the label u is on the other), and across from v when c < 0
+	const cuSide = $derived((dot(v, [-u[1], u[0]]) < 0 ? -1 : 1) * (c < 0 ? -1 : 1));
 	const uLine = $derived(clipLine(view, [0, 0], u, 0));
 	const paren = (x: number) => (x < 0 ? `(${tfmt(x)})` : tfmt(x));
 	const off = (p: V2, d: V2): V2 => {
 		const L = len(d) || 1;
 		return add(p, mul((0.55 * lk) / L, d));
 	};
+	// the label u + v stands beyond the tip of the sum, or beside it where a handle is in the way
+	const sumTag = $derived.by<V2>(() => {
+		const n: V2 = [-s[1], s[0]];
+		const spots = [s, add(s, n), sub(s, n), n, mul(-1, n)].map((d) => off(s, d));
+		const clear = (p: V2) => [u, v, cu].every((h) => Math.max(Math.abs(p[0] - h[0]) / 0.95, Math.abs(p[1] - h[1]) / 0.5) > lk);
+		return spots.find(clear) ?? spots[0];
+	});
 </script>
 
 <div class="va">
@@ -91,11 +100,10 @@
 			<Arrow {view} to={v} color={C.blue} width={3.2} />
 
 			{#if len(s) > 0.4}
-				{@const p = off(s, s)}
-				<SvgTeX x={view.X(p[0])} y={view.Y(p[1])} tex={'\\mathbf u+\\mathbf v'} color={C.gold} size={16 * lk} w={80 * lk} />
+				<SvgTeX x={view.X(sumTag[0])} y={view.Y(sumTag[1])} tex={'\\mathbf u+\\mathbf v'} color={C.gold} size={16 * lk} w={80 * lk} />
 			{/if}
 			{#if len(cu) > 0.4 && Math.abs(c - 1) > 0.01}
-				{@const p = off(cu, [-u[1], u[0]])}
+				{@const p = off(cu, mul(cuSide, [-u[1], u[0]]))}
 				<SvgTeX x={view.X(p[0])} y={view.Y(p[1])} tex={`${tfmt(c)}\\,\\mathbf u`} color={C.green} size={14 * lk} w={70 * lk} />
 			{/if}
 			<circle cx={view.X(0)} cy={view.Y(0)} r="4" class="origin" />
@@ -122,7 +130,7 @@
 		</div>
 		<div class="line">
 			<TeX
-				tex={`\\textcolor{${C.green}}{${tfmt(c)}\\,\\mathbf u} = (${tfmt(c)}\\cdot ${paren(u[0])},\\ ${tfmt(c)}\\cdot ${paren(u[1])}) = (${tfmt(cu[0])},\\ ${tfmt(cu[1])})`}
+				tex={`\\textcolor{${C.green}}{${tfmt(c)}\\,\\mathbf u} = (${tfmt(c)}\\cdot ${paren(u[0])},\\ ${tfmt(c)}\\cdot ${paren(u[1])}) = (${tfmt(cu[0], 3)},\\ ${tfmt(cu[1], 3)})`}
 			/>
 		</div>
 		<p class="note">
