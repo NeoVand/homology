@@ -166,8 +166,8 @@
 	<p>
 		For these two particular shapes the fundamental group of <Ref to="topology/homotopy" /> also
 		settles the question: loops on the torus commute, loops in two circles joined at a point do not.
-		But there are pairs of spaces with no loops at all — the complex projective plane \(\CP^2\) and
-		\(S^2\vee S^4\), which we meet at the end of this chapter — that have identical groups and identical
+		But there are pairs of spaces in which every loop can be shrunk to a point — the complex projective plane \(\CP^2\)
+		and \(S^2\vee S^4\), which we meet at the end of this chapter — that have identical groups and identical
 		fundamental groups. The tool of this chapter separates those too.
 	</p>
 </Remark>
@@ -958,7 +958,7 @@
 	cohomology \(\Z\) in degrees \(0,2,4\) and nothing else. In \(\CP^2\), the square of the degree-2 generator
 	is the degree-4 generator; in \(S^2\vee S^4\), the degree-2 class lives on the \(S^2\), where there is no room
 	for a degree-4 class, so its square is \(0\). Different rings — so \(\CP^2\) and \(S^2\vee S^4\) are not
-	homotopy equivalent, even though neither has any loops at all. The ring of \(\RP^n\) also has striking
+	homotopy equivalent, even though in both of them every loop can be shrunk to a point. The ring of \(\RP^n\) also has striking
 	applications; one of them is a short proof of the Borsuk–Ulam theorem (every continuous map
 	\(S^n\to\R^n\) sends some pair of opposite points to the same place), which Hatcher sets as an
 	exercise <Cite k="hatcher2002" loc="§3.2, Exercise 3" />.
@@ -966,7 +966,7 @@
 
 <History title="Cup and cap" people="whitney">
 	<p>
-		As a Yale undergraduate in 1929, he and his cousin Bradley Gilman made the first ascent of a 700-foot knife-edge ridge on Cannon Cliff
+		In 1929, at the age of twenty-two, he and his cousin Bradley Gilman made the first ascent of a 700-foot knife-edge ridge on Cannon Cliff
 		in New Hampshire, climbing without pitons; it is still called the Whitney–Gilman ridge. A grandson of the astronomer Simon Newcomb,
 		Whitney wrote his thesis on colouring graphs and worked almost entirely alone <Cite k="oconnor-robertson-whitney" />. The products
 		that Alexander and Kolmogorov announced in Moscow in 1935 (<Ref to="cohomology/cohomology-groups" />; <Cite k="apushkinskaya2019" text />) were, in Charles Weibel’s words,
@@ -989,7 +989,7 @@
 
 <KeyIdea>
 	<p>
-		On a closed surface, draw a degree-1 class \(\alpha\) as a fence \(F_\alpha\) and \(\beta\) as a fence
+		On a closed surface \(M\) (oriented, if we count over \(\Z\)), draw a degree-1 class \(\alpha\) as a fence \(F_\alpha\) and \(\beta\) as a fence
 		\(F_\beta\), in general position. Then
 	</p>
 	\[ \ip{\alpha\smile\beta}{[M]} = \#\,\big(F_\alpha \cap F_\beta\big), \]
