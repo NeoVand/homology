@@ -87,7 +87,7 @@
 	];
 </script>
 
-<Epigraph author="Henri Poincaré" source="Analysis Situs (1895), translated by John Stillwell">…geometry is the art of reasoning well from badly drawn figures; however, these figures, if they are not to deceive us, must satisfy certain conditions; the proportions may be grossly altered, but the relative positions of the different parts must not be upset.</Epigraph>
+<Epigraph author="Michael Atiyah" source="Duality in Mathematics and Physics, lecture in Barcelona (2007)">Duality in mathematics is not a theorem, but a “principle”.</Epigraph>
 
 <p class="lead">
 	Write down the Betti numbers of the torus: \(1, 2, 1\). Of the sphere: \(1, 0, 1\). Of the surface

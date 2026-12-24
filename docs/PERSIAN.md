@@ -339,7 +339,10 @@ Use exactly these words, in chapters, figures and glossary alike:
 | graded commutativity; truncated polynomial ring | جابه‌جاییِ مدرج؛ حلقهٔ چندجمله‌ایِ بریده |
 | cross product (Künneth); diagonal map; cup square, `\(x^2\)` | ضرب ضربدری؛ نگاشت قطری؛ توان دوم (not «مربع», which is the square of the gluing diagrams) |
 | intersection number / form; signature | عدد / فرم تقاطعی؛ علامت |
-| fundamental class; duality; dual cell | ردهٔ بنیادی؛ دوگانی؛ سلول دوگان |
+| fundamental class (mod 2); duality; dual cell | ردهٔ بنیادی (به پیمانهٔ ۲)؛ دوگانی؛ سلول دوگان |
+| intersection pairing; perfect; unimodular; parity, even, definite form | جفت‌سازیِ تقاطعی؛ کامل؛ تک‌مدولی؛ زوجیت، فرم زوج، فرم معین |
+| duality map; Lefschetz, Alexander duality; Thom class, isomorphism | نگاشتِ دوگانی؛ دوگانیِ لفشتز، الکساندر؛ ردهٔ تام، یک‌ریختیِ تام |
+| relative cohomology; rung (of an annulus); linked; to pierce | کوهمولوژیِ نسبی؛ پله؛ به هم پیوسته؛ سوراخ کردن |
 | sheaf, presheaf, stalk, germ, section | بافه، پیش‌بافه، ساقه، جوانه، مقطع |
 | cover, good cover; nerve | پوشش، پوشش خوب؛ عصب |
 | local, global; obstruction | موضعی، سراسری؛ مانع |
