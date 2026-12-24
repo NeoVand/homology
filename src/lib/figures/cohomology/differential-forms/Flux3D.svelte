@@ -3,37 +3,41 @@
 	// there and ≈ 0 elsewhere); particles stream out of it. Drag the glass
 	// sphere along its axis, or its rim to resize it: the flux out through its
 	// surface always equals the total divergence inside — even with a wind
-	// blowing through.
+	// blowing through. Arrows that leave are gold and start on the glass; arrows
+	// that enter are teal and end on it, so both kinds are seen from outside.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
-	import { glassMesh, glowPoint, pointCloud } from '$lib/three/materials';
+	import { glowPoint, pointCloud } from '$lib/three/materials';
 	import { sphere, surfaceGeometry } from '$lib/three/surfaces';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { BLOB_S, ballDivergence, field, sphereFlux, type V3 } from './flux3d';
+	import { isFa, t } from '$lib/i18n';
+	import { makeArrows, softLight } from './arrows3d';
+	import { BLOB_S, ballDivergence, field, sphereFlows, type V3 } from './flux3d';
 	import { fmtTeX } from './calc';
 	import { mulberry } from './flow';
 
-	const WIND = 0.32;
-	const CX_MIN = -0.6;
-	const CX_MAX = 2.8;
-	const R_MIN = 0.4;
-	const R_MAX = 1.6;
-	let cx = $state(0.8);
+	const WIND = 0.22;
+	const CX_MIN = -0.4;
+	const CX_MAX = 2.4;
+	const R_MIN = 0.5;
+	const R_MAX = 1.35;
+	let cx = $state(0.45);
 	let R = $state(1.15);
 	const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 	let wind = $state(false);
 	let innerWidth = $state(1000);
 
-	const flux = $derived(sphereFlux([cx, 0, 0], R, wind ? WIND : 0));
+	const flows = $derived(sphereFlows([cx, 0, 0], R, wind ? WIND : 0));
+	const flux = $derived(flows.out - flows.in);
 	const inside = $derived(ballDivergence([cx, 0, 0], R));
 
 	let api: { set(cx: number, R: number, wind: boolean): void } | null = null;
 
 	function setup(ctx: SceneContext) {
 		// on a narrow (portrait) canvas, step back so the sphere and its arrows stay in frame
-		const unfit = fitCamera(ctx, 1.5);
+		const unfit = fitCamera(ctx, 1.6, 0.72);
 		const { THREE, scene, reducedMotion, invalidate, label } = ctx;
 		const rand = mulberry(5);
 		const gauss = () => {
@@ -51,16 +55,41 @@
 			blob[3 * i + 1] = gauss() * sigma;
 			blob[3 * i + 2] = gauss() * sigma;
 		}
-		scene.add(pointCloud(blob, { color: 'gold', size: 0.06, opacity: 0.55 }));
-		scene.add(glowPoint([0, 0, 0], { color: 'gold', size: 0.05, halo: 14 }));
-		label([0, -0.55, 0], 'source', { className: 'gold small tag' });
+		scene.add(pointCloud(blob, { color: 'gold', size: 0.07, opacity: 0.75 }));
+		scene.add(glowPoint([0, 0, 0], { color: 'gold', size: 0.06, halo: 16 }));
+		label([0, -0.6, 0], t('source', 'چشمه'), { className: isFa() ? 'gold small' : 'gold small tag' });
+		softLight(ctx);
 
-		// the glass sphere
-		const sph = glassMesh(surfaceGeometry(sphere(1), 96, 48), { opacity: 0.32, grid: [24, 12], gridStrength: 0.22 });
+		// the glass sphere: clear in the middle, brighter towards its rim, with a faint
+		// net of lines and no shine, so that nothing on it can be taken for the source
+		const glass = (side: 0 | 1) =>
+			new THREE.ShaderMaterial({
+				transparent: true,
+				depthWrite: false,
+				side: side ? THREE.FrontSide : THREE.BackSide,
+				blending: THREE.AdditiveBlending,
+				vertexShader: `varying vec3 vN; varying vec3 vV; varying vec2 vUv;
+					void main() { vec4 p = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * position); vV = normalize(-p.xyz); vUv = uv; gl_Position = projectionMatrix * p; }`,
+				fragmentShader: `varying vec3 vN; varying vec3 vV; varying vec2 vUv;
+					float net(float x) { float f = abs(fract(x - 0.5) - 0.5) / fwidth(x); return 1.0 - smoothstep(0.6, 1.5, f); }
+					void main() {
+						float f = 1.0 - abs(dot(normalize(vN), normalize(vV)));
+						float lines = max(net(vUv.x * 24.0), net(vUv.y * 12.0));
+						float a = ${side ? '0.05 + 0.5 * pow(f, 3.0) + 0.16 * lines' : '0.02 + 0.07 * lines'};
+						gl_FragColor = vec4(mix(vec3(0.42, 0.56, 0.95), vec3(0.72, 0.8, 1.0), f), a);
+					}`
+			});
+		const sph = new THREE.Group();
+		const ball = surfaceGeometry(sphere(1), 96, 48);
+		for (const side of [0, 1] as const) {
+			const m = new THREE.Mesh(ball, glass(side));
+			m.renderOrder = 2 + side;
+			sph.add(m);
+		}
 		scene.add(sph);
 
 		// flux arrows on the sphere (Fibonacci points)
-		const NA = 300;
+		const NA = 150;
 		const dirs: V3[] = [];
 		const ga = Math.PI * (3 - Math.sqrt(5));
 		for (let i = 0; i < NA; i++) {
@@ -68,26 +97,9 @@
 			const r = Math.sqrt(1 - y * y);
 			dirs.push([r * Math.cos(ga * i), y, r * Math.sin(ga * i)]);
 		}
-		const aPos = new Float32Array(NA * 2 * 3);
-		const aCol = new Float32Array(NA * 2 * 3);
-		const tipPos = new Float32Array(NA * 3);
-		const tipCol = new Float32Array(NA * 3);
-		const arrowGeo = new THREE.BufferGeometry();
-		arrowGeo.setAttribute('position', new THREE.BufferAttribute(aPos, 3));
-		arrowGeo.setAttribute('color', new THREE.BufferAttribute(aCol, 3));
-		const arrows = new THREE.LineSegments(
-			arrowGeo,
-			new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false })
-		);
-		arrows.renderOrder = 4;
-		scene.add(arrows);
-		const tips = pointCloud(tipPos, { size: 0.07, colors: tipCol });
-		tips.renderOrder = 4;
-		scene.add(tips);
-		// pointCloud copies positions: write into the geometry's own buffer
-		const tipArr = tips.geometry.attributes.position.array as Float32Array;
-		const gold = new THREE.Color(0xf6d394);
-		const teal = new THREE.Color(0x5fd6cf);
+		const arrows = makeArrows(ctx, NA, { radius: 0.013, headLength: 0.14 });
+		const gold = new THREE.Color(0xf2c46c);
+		const teal = new THREE.Color(0x3fc4bd);
 
 		// streaming particles
 		const NP = reducedMotion ? 0 : 520;
@@ -128,24 +140,15 @@
 			sph.scale.setScalar(rad);
 			for (let i = 0; i < NA; i++) {
 				const n = dirs[i];
-				const base: V3 = [c + rad * n[0], rad * n[1], rad * n[2]];
-				const F = field(base, w);
+				const at: V3 = [c + rad * n[0], rad * n[1], rad * n[2]];
+				const F = field(at, w);
 				const fn = F[0] * n[0] + F[1] * n[1] + F[2] * n[2];
-				const L = 0.5 * Math.tanh(fn * 7);
-				const tip: V3 = [base[0] + n[0] * L, base[1] + n[1] * L, base[2] + n[2] * L];
-				aPos.set(base, 6 * i);
-				aPos.set(tip, 6 * i + 3);
-				const col = fn >= 0 ? gold : teal;
-				const fade = Math.min(1, Math.abs(fn) * 18);
-				aCol.set([col.r * 0.25 * fade, col.g * 0.25 * fade, col.b * 0.25 * fade], 6 * i);
-				aCol.set([col.r * fade, col.g * fade, col.b * fade], 6 * i + 3);
-				tipArr.set(tip, 3 * i);
-				tipCol.set([col.r * fade, col.g * fade, col.b * fade], 3 * i);
+				const L = 0.62 * Math.tanh(Math.abs(fn) * 9);
+				const off: V3 = [at[0] + n[0] * L, at[1] + n[1] * L, at[2] + n[2] * L];
+				if (fn >= 0) arrows.set(i, at, off, gold);
+				else arrows.set(i, off, at, teal);
 			}
-			arrowGeo.attributes.position.needsUpdate = true;
-			arrowGeo.attributes.color.needsUpdate = true;
-			tips.geometry.attributes.position.needsUpdate = true;
-			tips.geometry.attributes.color.needsUpdate = true;
+			arrows.commit();
 		}
 
 		api = {
@@ -179,9 +182,9 @@
 				hist[b + 1] = p[1];
 				hist[b + 2] = p[2];
 				age[i] += dt;
-				if (age[i] > life[i] || Math.abs(p[0]) > 3.6 || Math.abs(p[1]) > 2.6 || Math.abs(p[2]) > 2.6) spawn(i);
-				const t = age[i] / life[i];
-				const A = Math.min(1, t * 4) * Math.min(1, (1 - t) * 3);
+				if (age[i] > life[i] || Math.abs(p[0]) > 4.2 || Math.abs(p[1]) > 2.6 || Math.abs(p[2]) > 2.6) spawn(i);
+				const q = age[i] / life[i];
+				const A = Math.min(1, q * 4) * Math.min(1, (1 - q) * 3);
 				pPos[3 * i] = hist[b];
 				pPos[3 * i + 1] = hist[b + 1];
 				pPos[3 * i + 2] = hist[b + 2];
@@ -373,16 +376,19 @@
 		<Scene3D
 			{setup}
 			height={innerWidth < 640 ? 380 : 470}
-			camera={{ position: [1.0, 1.55, 4.7], target: [0.75, 0, 0], fov: 40 }}
+			camera={{ position: [1.35, 1.75, 5.9], target: [0.85, 0, 0], fov: 38 }}
 			controls={{ minPolarAngle: 0.3, maxPolarAngle: 2.6 }}
 			animate
-			label="A glowing source of fluid with particles streaming out of it, and a transparent sphere, which can be dragged along its axis and resized by its rim, whose surface is pierced by arrows showing the flux."
+			label={t(
+				'A glowing source of fluid with particles streaming out of it, and a transparent sphere, which can be dragged along its axis and resized by its rim. Arrows on its surface show the flux: gold ones leave, teal ones enter.',
+				'چشمهٔ درخشانی از شاره که ذره‌ها از آن بیرون می‌ریزند، و کره‌ای شفاف که می‌شود آن را در راستای محورش جابه‌جا کرد و از لبه‌اش بزرگ و کوچک کرد. پیکان‌های روی کره شار را نشان می‌دهند: طلایی‌ها بیرون می‌روند و فیروزه‌ای‌ها به درون می‌آیند.'
+			)}
 		/>
 		<div
 			class="keys"
 			role="slider"
 			tabindex="0"
-			aria-label="Position of the sphere: arrow keys move it along its axis"
+			aria-label={t('Position of the sphere: arrow keys move it along its axis', 'جای کره: کلیدهای جهت آن را در راستای محورش جابه‌جا می‌کنند')}
 			aria-valuemin={CX_MIN}
 			aria-valuemax={CX_MAX}
 			aria-valuenow={cx}
@@ -393,7 +399,7 @@
 			class="keys"
 			role="slider"
 			tabindex="0"
-			aria-label="Radius of the sphere: arrow keys resize it"
+			aria-label={t('Radius of the sphere: arrow keys resize it', 'شعاع کره: کلیدهای جهت آن را بزرگ و کوچک می‌کنند')}
 			aria-valuemin={R_MIN}
 			aria-valuemax={R_MAX}
 			aria-valuenow={R}
@@ -402,16 +408,19 @@
 		></div>
 	</div>
 	<Controls>
-		<Toggle bind:checked={wind} label="Add a wind" />
+		<Toggle bind:checked={wind} label={t('Add a wind', 'باد هم بوزد')} />
+		<span class="key"><i class="k-out"></i>{t('flows out', 'بیرون می‌رود')}</span>
+		<span class="key"><i class="k-in"></i>{t('flows in', 'به درون می‌آید')}</span>
 	</Controls>
 	<div class="readout">
 		<div class="side">
-			<div class="cap ui gold">Flux out through the sphere</div>
+			<div class="cap ui gold">{t('Flux out through the sphere', 'شارِ بیرون‌رونده از کره')}</div>
 			<TeX tex={String.raw`\textstyle\iint_{S} \mathbf F\cdot\mathbf n\,dA = ${fmtTeX(flux, 3)}`} />
+			<div class="parts"><TeX tex={String.raw`\textcolor{#f2c46c}{${fmtTeX(flows.out, 3)}} - \textcolor{#5fd6cf}{${fmtTeX(flows.in, 3)}}`} /></div>
 		</div>
 		<div class="equals" aria-hidden="true">=</div>
 		<div class="side">
-			<div class="cap ui violet">Total divergence inside</div>
+			<div class="cap ui violet">{t('Total divergence inside', 'همهٔ دیورژانسِ درون')}</div>
 			<TeX tex={String.raw`\textstyle\iiint_{B} \operatorname{div}\mathbf F\,dV = ${fmtTeX(inside, 3)}`} />
 		</div>
 	</div>
@@ -434,7 +443,7 @@
 	.readout {
 		display: grid;
 		grid-template-columns: 1fr auto 1fr;
-		align-items: center;
+		align-items: start;
 		gap: 0.4rem 1rem;
 		padding: 0.9rem 1.2rem 1rem;
 		border-top: 1px solid var(--line-faint);
@@ -449,6 +458,29 @@
 		text-transform: uppercase;
 		margin-bottom: 0.3rem;
 	}
+	.parts {
+		margin-top: 0.15rem;
+		font-size: 0.92em;
+		opacity: 0.9;
+	}
+	.key {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-size: 0.8rem;
+		color: var(--ink-dim);
+	}
+	.key i {
+		width: 0.6rem;
+		height: 0.6rem;
+		border-radius: 50%;
+	}
+	.k-out {
+		background: #f2c46c;
+	}
+	.k-in {
+		background: #3fc4bd;
+	}
 	.gold {
 		color: var(--gold);
 	}
@@ -457,6 +489,7 @@
 	}
 	.equals {
 		font-size: 1.5rem;
+		margin-top: 0.6rem;
 		color: var(--gold-bright);
 	}
 	@media (max-width: 640px) {

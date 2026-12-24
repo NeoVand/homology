@@ -44,10 +44,10 @@ export function field(p: V3, wind = 0): V3 {
 	return [k * p[0] + wind, k * p[1], k * p[2]];
 }
 
-/** ∯ F·n dA over the sphere with centre c and radius R (Gauss–Legendre in cos θ × trapezoid in φ). */
-export function sphereFlux(c: V3, R: number, wind = 0, nu = 24, nphi = 48): number {
-	let s = 0;
-	// 24-point composite rule from GL8 on 3 panels of [−1, 1]
+/** What flows out through the sphere with centre c and radius R, and what flows in, each ≥ 0 (Gauss–Legendre in cos θ × trapezoid in φ). */
+export function sphereFlows(c: V3, R: number, wind = 0, nu = 24, nphi = 48): { out: number; in: number } {
+	let out = 0;
+	let inn = 0;
 	const panels = Math.max(1, Math.round(nu / 8));
 	const h = 2 / panels;
 	for (let k = 0; k < panels; k++)
@@ -59,10 +59,19 @@ export function sphereFlux(c: V3, R: number, wind = 0, nu = 24, nphi = 48): numb
 				const ph = (2 * Math.PI * (j + 0.5)) / nphi;
 				const n: V3 = [sn * Math.cos(ph), u, sn * Math.sin(ph)];
 				const F = field([c[0] + R * n[0], c[1] + R * n[1], c[2] + R * n[2]], wind);
-				s += w * (F[0] * n[0] + F[1] * n[1] + F[2] * n[2]);
+				const q = w * (F[0] * n[0] + F[1] * n[1] + F[2] * n[2]);
+				if (q > 0) out += q;
+				else inn -= q;
 			}
 		}
-	return s * R * R * ((2 * Math.PI) / nphi);
+	const dA = R * R * ((2 * Math.PI) / nphi);
+	return { out: out * dA, in: inn * dA };
+}
+
+/** ∯ F·n dA over the sphere: outflow minus inflow. */
+export function sphereFlux(c: V3, R: number, wind = 0, nu = 24, nphi = 48): number {
+	const f = sphereFlows(c, R, wind, nu, nphi);
+	return f.out - f.in;
 }
 
 /** ∭ div F dV over the ball with centre c and radius R (spherical coordinates about c). */

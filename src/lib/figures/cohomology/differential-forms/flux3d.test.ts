@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ballDivergence, enclosed, erf, field, rho, sphereFlux, type V3 } from './flux3d';
+import { ballDivergence, enclosed, erf, field, rho, sphereFlows, sphereFlux, type V3 } from './flux3d';
 
 describe('3D divergence theorem figure', () => {
 	it('erf', () => {
@@ -44,4 +44,15 @@ describe('3D divergence theorem figure', () => {
 			expect(Math.abs(flux - div)).toBeLessThan(5e-4);
 		});
 	}
+	it('a wind alone brings in exactly what it carries out: πR² times its speed', () => {
+		// far from the blob, where its own field is (nearly) divergence-free too
+		const w = 0.3;
+		const a = sphereFlows([0, 0, 0], 1, w, 96, 96);
+		const b = sphereFlows([0, 0, 0], 1, 0, 96, 96);
+		expect(a.out - a.in).toBeCloseTo(b.out - b.in, 8);
+		expect(b.in).toBe(0);
+		const far = sphereFlows([40, 0, 0], 1, w, 96, 96);
+		expect(far.out).toBeCloseTo(Math.PI * w, 2);
+		expect(far.in).toBeCloseTo(Math.PI * w, 2);
+	});
 });
