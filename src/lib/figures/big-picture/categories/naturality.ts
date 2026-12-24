@@ -49,11 +49,35 @@ export function isOrthogonal(T: M2, eps = 1e-9): boolean {
 	return Math.abs(a - 1) < eps && Math.abs(b) < eps && Math.abs(c - 1) < eps;
 }
 
-export const presetsT: { id: string; label: string; T: M2; tex: string }[] = [
-	{ id: 'id', label: 'Do nothing', T: [[1, 0], [0, 1]], tex: '\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}' },
-	{ id: 'rot', label: 'Rotate 90°', T: [[0, -1], [1, 0]], tex: '\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}' },
-	{ id: 'flip', label: 'Reflect', T: [[1, 0], [0, -1]], tex: '\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}' },
-	{ id: 'double', label: 'Double', T: [[2, 0], [0, 2]], tex: '\\begin{pmatrix}2&0\\\\0&2\\end{pmatrix}' },
-	{ id: 'shear', label: 'Shear', T: [[1, 1], [0, 1]], tex: '\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}' },
-	{ id: 'stretch', label: 'Stretch x', T: [[3, 0], [0, 1]], tex: '\\begin{pmatrix}3&0\\\\0&1\\end{pmatrix}' }
+/** The matrix a fraction s of the way from the identity to T (for the animation). */
+export const towards = (T: M2, s: number): M2 => [
+	[1 + s * (T[0][0] - 1), s * T[0][1]],
+	[s * T[1][0], 1 + s * (T[1][1] - 1)]
 ];
+
+export const presetsT: { id: string; T: M2 }[] = [
+	{ id: 'id', T: [[1, 0], [0, 1]] },
+	{ id: 'rot', T: [[0, -1], [1, 0]] },
+	{ id: 'flip', T: [[1, 0], [0, -1]] },
+	{ id: 'double', T: [[2, 0], [0, 2]] },
+	{ id: 'shear', T: [[1, 1], [0, 1]] },
+	{ id: 'stretch', T: [[2, 0], [0, 1]] }
+];
+
+export type Seg2 = { a: V2; b: V2 };
+
+/**
+ * The measurement φ = (c₁, c₂) drawn as its level lines φ = …, −1, 0, 1, 2, …: long segments, clipped by the picture.
+ * They are perpendicular to the vector (c₁, c₂), and 1/|c| apart.
+ */
+export function levelLines(c: V2, reach = 7): Seg2[] {
+	const n = Math.hypot(c[0], c[1]);
+	if (n < 1e-9) return [];
+	const d: V2 = [-c[1] / n, c[0] / n];
+	const K = Math.ceil(n * reach);
+	return Array.from({ length: 2 * K + 1 }, (_, i) => {
+		const h = (i - K) / (n * n);
+		const p: V2 = [h * c[0], h * c[1]];
+		return { a: [p[0] - 9 * d[0], p[1] - 9 * d[1]], b: [p[0] + 9 * d[0], p[1] + 9 * d[1]] };
+	});
+}
