@@ -302,6 +302,11 @@ controls under a figure: `<Controls>…</Controls>`).
 Write your own SVG freely for anything else. Keep strokes ~1.5–3px, use the
 palette, label with `SvgTeX`, and make everything work at 360px wide.
 
+**Vector fields.** Small arrows, centred on their grid points, at most about 60% of the
+distance between neighbours, so that no two ever touch; let colour or a flow texture carry
+the field and let the arrows only say which way. Leave out the arrows that would lie under
+a loop, a zero or a handle.
+
 ### 3D (`three/` and `$lib/three/*`)
 
 ```svelte

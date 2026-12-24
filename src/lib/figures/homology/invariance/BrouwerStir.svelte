@@ -71,32 +71,40 @@
 		draw();
 	});
 
-	// arrows of the displacement field on a grid
+	// The direction in which each point moves, as small darts centred on a triangular grid. They are
+	// kept well under the distance between neighbours, so that they never touch: the colours carry
+	// the field, the darts only say which way. They shrink towards the fixed points.
+	const GAP = 0.125;
+	const DART = 0.07;
 	const grid = (() => {
 		const out: [number, number][] = [];
-		const n = 11;
-		for (let i = 0; i < n; i++)
-			for (let j = 0; j < n; j++) {
-				const x = -1 + (2 * (i + 0.5)) / n;
-				const y = -1 + (2 * (j + 0.5)) / n;
-				if (x * x + y * y < 0.9) out.push([x, y]);
+		const row = (GAP * Math.sqrt(3)) / 2;
+		for (let j = -9; j <= 9; j++)
+			for (let i = -9; i <= 9; i++) {
+				const x = (i + (j % 2 ? 0.5 : 0)) * GAP;
+				const y = j * row;
+				if (x * x + y * y < 0.93 * 0.93) out.push([x, y]);
 			}
 		return out;
 	})();
-	const arrows = $derived(
-		grid.map(([x, y]) => {
+	const darts = $derived.by(() => {
+		let d = '';
+		for (const [x, y] of grid) {
+			if (fps.some((p) => Math.hypot(x - p.x, y - p.y) < 0.1) || Math.hypot(x - P.cx, y - P.cy) < 0.08) continue;
 			const [fx, fy] = stir(P, x, y);
-			let dx = fx - x;
-			let dy = fy - y;
-			const m = Math.hypot(dx, dy);
-			const L = Math.min(m, 0.13);
-			if (m > 1e-9) {
-				dx = (dx / m) * L;
-				dy = (dy / m) * L;
-			}
-			return { x, y, dx, dy, m };
-		})
-	);
+			const m = Math.hypot(fx - x, fy - y);
+			if (m < 0.004) continue;
+			const L = DART * Math.tanh(m / 0.07);
+			const ux = (fx - x) / m;
+			const uy = -(fy - y) / m; // screen y is down
+			const tx = x + (ux * L) / 2;
+			const ty = -y + (uy * L) / 2;
+			const h = 0.32 * L;
+			const f = (v: number) => v.toFixed(4);
+			d += `M${f(x - (ux * L) / 2)} ${f(-y - (uy * L) / 2)}L${f(tx)} ${f(ty)}M${f(tx - h * (ux + 0.62 * uy))} ${f(ty - h * (uy - 0.62 * ux))}L${f(tx)} ${f(ty)}L${f(tx - h * (ux - 0.62 * uy))} ${f(ty - h * (uy + 0.62 * ux))}`;
+		}
+		return d;
+	});
 	const imageOfRim = $derived(
 		Array.from({ length: 181 }, (_, i) => {
 			const a = (i / 180) * Math.PI * 2;
@@ -205,9 +213,6 @@
 				onpointercancel={up}
 			>
 				<defs>
-					<marker id="bs-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
-						<path d="M0,1 L9,5 L0,9 L2.5,5 Z" fill="rgba(255,252,240,0.92)" />
-					</marker>
 					<filter id="bs-glow" x="-50%" y="-50%" width="200%" height="200%">
 						<feGaussianBlur stdDeviation="0.03" result="b" />
 						<feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
@@ -215,11 +220,7 @@
 				</defs>
 				<circle cx="0" cy="0" r="1" class="rim" />
 				<polyline points={imageOfRim} class="imrim" />
-				{#each arrows as a, i (i)}
-					{#if a.m > 0.012}
-						<line x1={a.x} y1={-a.y} x2={a.x + a.dx} y2={-(a.y + a.dy)} class="arr" marker-end="url(#bs-arrow)" />
-					{/if}
-				{/each}
+				<path d={darts} class="darts" />
 				{#each rayList as r, i (i)}
 					{#if r.r}
 						<line x1={r.f[0]} y1={-r.f[1]} x2={r.r[0]} y2={-r.r[1]} class="ray" />
@@ -355,10 +356,12 @@
 		stroke-dasharray: 0.03 0.025;
 		opacity: 0.9;
 	}
-	.arr {
-		stroke: rgba(255, 252, 240, 0.82);
-		stroke-width: 0.0085;
+	.darts {
+		fill: none;
+		stroke: rgba(255, 252, 240, 0.8);
+		stroke-width: 0.0072;
 		stroke-linecap: round;
+		stroke-linejoin: round;
 	}
 	.ray {
 		stroke: rgba(164, 147, 255, 0.55);

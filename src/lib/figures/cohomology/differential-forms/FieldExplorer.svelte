@@ -78,18 +78,18 @@
 
 	function arrowGrid(v: FieldViewport) {
 		const out: { x1: number; y1: number; x2: number; y2: number; hx: string }[] = [];
-		const step = 0.42;
+		const step = 0.34;
 		for (let y = Math.ceil(v.box[2] / step) * step; y <= v.box[3]; y += step) {
 			for (let x = Math.ceil(v.box[0] / step) * step; x <= v.box[1]; x += step) {
 				const f = preset.F(x, y);
 				const m = Math.hypot(f[0], f[1]);
 				if (!isFinite(m) || m < 1e-6 || Math.hypot(x, y) < 0.15) continue;
-				const L = (0.34 * Math.tanh(m * 0.9)) / m;
+				const L = (0.21 * Math.tanh(m * 0.9)) / m;
 				const a = v.toPx([x - (f[0] * L) / 2, y - (f[1] * L) / 2]);
 				const b = v.toPx([x + (f[0] * L) / 2, y + (f[1] * L) / 2]);
 				const ux = (b[0] - a[0]) / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1);
 				const uy = (b[1] - a[1]) / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1);
-				const hs = 5;
+				const hs = 4.2;
 				const hx = `M ${b[0]} ${b[1]} L ${b[0] - ux * hs - uy * hs * 0.55} ${b[1] - uy * hs + ux * hs * 0.55} L ${b[0] - ux * hs + uy * hs * 0.55} ${b[1] - uy * hs - ux * hs * 0.55} Z`;
 				out.push({ x1: a[0], y1: a[1], x2: b[0], y2: b[1], hx });
 			}
@@ -204,11 +204,11 @@
 		position: relative;
 	}
 	.arrows line {
-		stroke: rgba(245, 238, 220, 0.55);
-		stroke-width: 1.3;
+		stroke: rgba(245, 238, 220, 0.72);
+		stroke-width: 1.2;
 	}
 	.arrows path {
-		fill: rgba(245, 238, 220, 0.6);
+		fill: rgba(245, 238, 220, 0.78);
 	}
 	.hole {
 		fill: #0a0f22;

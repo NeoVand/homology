@@ -97,29 +97,32 @@
 		return () => cancelAnimationFrame(raf);
 	});
 
-	// arrow grid
+	// a grid of small arrows, well under the distance between neighbours; none under the loop or under a
+	// zero, where they would only tangle with what is drawn there
 	const arrows = $derived.by(() => {
 		let d = '';
-		const nx = narrow ? 16 : 24;
-		const ny = 15;
+		const nx = narrow ? 18 : 28;
+		const ny = 17;
 		for (let j = 0; j < ny; j++)
 			for (let i = 0; i < nx; i++) {
 				const px = ((i + 0.5) / nx) * W;
 				const py = ((j + 0.5) / ny) * H;
+				if (Math.abs(Math.hypot(px - toX(L.x), py - toY(L.y)) - L.r * S) < 13) continue;
+				if (zeros.some((z) => Math.hypot(px - toX(z.x), py - toY(z.y)) < 19)) continue;
 				const [vx, vy] = fieldAt(zeros, fromX(px), fromY(py));
 				const m = Math.hypot(vx, vy);
 				if (m < 1e-9) continue;
 				const ux = vx / m;
 				const uy = -vy / m; // screen y is down
-				const len = 15;
+				const len = 11;
 				const x0 = px - (ux * len) / 2;
 				const y0 = py - (uy * len) / 2;
 				const x1 = px + (ux * len) / 2;
 				const y1 = py + (uy * len) / 2;
-				const hx = -uy * 3.6;
-				const hy = ux * 3.6;
+				const hx = -uy * 2.5;
+				const hy = ux * 2.5;
 				d += `M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}`;
-				d += `M${(x1 - ux * 5 + hx).toFixed(1)} ${(y1 - uy * 5 + hy).toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}L${(x1 - ux * 5 - hx).toFixed(1)} ${(y1 - uy * 5 - hy).toFixed(1)}`;
+				d += `M${(x1 - ux * 3.8 + hx).toFixed(1)} ${(y1 - uy * 3.8 + hy).toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}L${(x1 - ux * 3.8 - hx).toFixed(1)} ${(y1 - uy * 3.8 - hy).toFixed(1)}`;
 			}
 		return d;
 	});
@@ -253,14 +256,14 @@
 		onpointerleave={end}
 	>
 		{#if bg}<image href={bg} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />{/if}
-		<path d={arrows} stroke="rgba(251,246,232,0.78)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+		<path d={arrows} stroke="rgba(251,246,232,0.66)" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 
 		<!-- the test loop -->
 		<circle cx={toX(L.x)} cy={toY(L.y)} r={L.r * S} fill="none" stroke="#fff6dc" stroke-width="2" stroke-dasharray="6 5" opacity="0.9" />
 		{#each loopArrows as a, k (k)}
 			<g transform="translate({a.x} {a.y}) rotate({(-a.a * 180) / Math.PI})">
-				<line x1="-9" y1="0" x2="9" y2="0" stroke={a.c} stroke-width="3.2" stroke-linecap="round" />
-				<path d="M4 -5 L10 0 L4 5" fill="none" stroke={a.c} stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+				<line x1="-7.5" y1="0" x2="7.5" y2="0" stroke={a.c} stroke-width="2.5" stroke-linecap="round" />
+				<path d="M3.6 -3.8 L8 0 L3.6 3.8" fill="none" stroke={a.c} stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
 			</g>
 		{/each}
 		{#if mode === 'play'}

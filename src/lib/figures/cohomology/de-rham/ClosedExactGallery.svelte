@@ -33,20 +33,20 @@
 
 	const arrows = $derived.by(() => {
 		const out: { d: string; o: number }[] = [];
-		const step = 0.3;
-		for (let y = -1.5; y <= 1.51; y += step)
+		const step = 0.24; // small arrows, never as long as the gap to the next one
+		for (let y = -1.44; y <= 1.45; y += step)
 			for (let x = -2.4; x <= 2.41; x += step) {
 				if (F.holes.some((h) => Math.hypot(x - h[0], y - h[1]) < 0.16)) continue;
 				const [P, Q] = F.PQ(x, y);
 				const m = Math.hypot(P, Q);
 				if (!isFinite(m) || m < 1e-9) continue;
-				const L = (0.24 * Math.tanh(0.9 * m)) / m;
+				const L = (0.155 * Math.tanh(0.9 * m)) / m;
 				const a = px([x - (P * L) / 2, y - (Q * L) / 2]);
 				const b = px([x + (P * L) / 2, y + (Q * L) / 2]);
 				const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
 				const ux = (b[0] - a[0]) / len;
 				const uy = (b[1] - a[1]) / len;
-				const hs = Math.min(5, len * 0.45);
+				const hs = Math.min(3.8, len * 0.4);
 				out.push({
 					d: `M ${a[0].toFixed(1)} ${a[1].toFixed(1)} L ${b[0].toFixed(1)} ${b[1].toFixed(1)} M ${(b[0] - ux * hs - uy * hs * 0.6).toFixed(1)} ${(b[1] - uy * hs + ux * hs * 0.6).toFixed(1)} L ${b[0].toFixed(1)} ${b[1].toFixed(1)} L ${(b[0] - ux * hs + uy * hs * 0.6).toFixed(1)} ${(b[1] - uy * hs - ux * hs * 0.6).toFixed(1)}`,
 					o: 0.35 + 0.6 * Math.tanh(0.7 * m)
@@ -235,7 +235,7 @@
 	.arrow {
 		fill: none;
 		stroke: #e9e2cf;
-		stroke-width: 1.3;
+		stroke-width: 1.15;
 		stroke-linecap: round;
 		stroke-linejoin: round;
 	}
