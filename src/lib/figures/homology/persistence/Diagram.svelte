@@ -4,6 +4,7 @@
 	// on the dashed "∞" line at the top. Optional overlays: the "alive at r"
 	// quadrant, a ghost diagram, a matching, δ-boxes and a diagonal band.
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
+	import { isolateMath, t } from '$lib/i18n';
 	import { dimColor, type BarDatum } from './Barcode.svelte';
 
 	let {
@@ -19,7 +20,7 @@
 		band = 0,
 		maxSize = 330,
 		ticks,
-		label = 'Persistence diagram'
+		label = t('Persistence diagram', 'نمودار پایایی')
 	}: {
 		points: BarDatum[];
 		max: number;
@@ -66,6 +67,13 @@
 	const active = $derived(hover ?? selected);
 	const alive = (p: { birth: number; death: number }) => now !== null && p.birth <= now + 1e-12 && now + 1e-12 < p.death;
 
+	const describe = (p: BarDatum) => {
+		const from = p.birth.toFixed(2);
+		const to = p.death.toFixed(2);
+		return p.death === Infinity
+			? t(`H${p.dim} point, born at ${from}, never dies`, isolateMath(`نقطهٔ H${p.dim}، تولد در ${from}، بدون مرگ`))
+			: t(`H${p.dim} point, born at ${from}, dies at ${to}`, isolateMath(`نقطهٔ H${p.dim}، تولد در ${from}، مرگ در ${to}`));
+	};
 	function diamond(cx: number, cy: number, r: number) {
 		return `M ${cx} ${cy - r} L ${cx + r} ${cy} L ${cx} ${cy + r} L ${cx - r} ${cy} Z`;
 	}
@@ -79,7 +87,7 @@
 			<clipPath id="{uid}-clip">
 				<rect x={padL} y={padT - 22} width={side + 2} height={side + 24} />
 			</clipPath>
-			<filter id="{uid}-glow" x="-100%" y="-100%" width="300%" height="300%">
+			<filter id="{uid}-glow" filterUnits="userSpaceOnUse" x="-12" y="-12" width={S + 24} height={H + 24}>
 				<feGaussianBlur stdDeviation="2.6" />
 			</filter>
 		</defs>
@@ -87,11 +95,11 @@
 		<!-- the region above the diagonal -->
 		<path d="M {X(0)} {Y(0)} L {X(max)} {Y(max)} L {X(0)} {Y(max)} Z" class="upper" />
 
-		{#each autoTicks as t (t)}
-			<line x1={X(t)} x2={X(t)} y1={padT} y2={padT + side} class="grid" />
-			<line x1={padL} x2={padL + side} y1={Y(t)} y2={Y(t)} class="grid" />
-			<text x={X(t)} y={padT + side + 14} class="tick">{t}</text>
-			<text x={padL - 6} y={Y(t) + 3.5} class="tick end">{t}</text>
+		{#each autoTicks as v (v)}
+			<line x1={X(v)} x2={X(v)} y1={padT} y2={padT + side} class="grid" />
+			<line x1={padL} x2={padL + side} y1={Y(v)} y2={Y(v)} class="grid" />
+			<text x={X(v)} y={padT + side + 14} class="tick">{v}</text>
+			<text x={padL - 6} y={Y(v) + 3.5} class="tick end">{v}</text>
 		{/each}
 
 		<g clip-path="url(#{uid}-clip)">
@@ -132,8 +140,8 @@
 		<!-- axes -->
 		<line x1={padL} x2={padL + side} y1={padT + side} y2={padT + side} class="axis" />
 		<line x1={padL} x2={padL} y1={padT - 22} y2={padT + side} class="axis" />
-		<text x={padL + side / 2} y={padT + side + 29} class="lbl">birth</text>
-		<text x={10} y={padT + side / 2} class="lbl" transform="rotate(-90 10 {padT + side / 2})">death</text>
+		<text x={padL + side / 2} y={padT + side + 29} class="lbl">{t('birth', 'تولد')}</text>
+		<text x={10} y={padT + side / 2} class="lbl" transform="rotate(-90 10 {padT + side / 2})">{t('death', 'مرگ')}</text>
 
 		<!-- matching -->
 		{#each matching as [b1, d1, b2, d2], i (i)}
@@ -163,7 +171,7 @@
 				style="--c:{c}"
 				role="button"
 				tabindex="-1"
-				aria-label="H{p.dim} point born {p.birth.toFixed(2)}, dies {p.death === Infinity ? 'never' : p.death.toFixed(2)}"
+				aria-label={describe(p)}
 				onpointerenter={(e) => e.pointerType === 'mouse' && (hover = p.id)}
 				onpointerleave={(e) => e.pointerType === 'mouse' && (hover = null)}
 				onclick={() => (selected = selected === p.id ? null : p.id)}

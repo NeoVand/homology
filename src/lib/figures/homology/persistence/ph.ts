@@ -157,6 +157,24 @@ export function barsOf(red: Reduction, maxDim = Infinity, eps = 1e-12): Pair[] {
 	return red.pairs.filter((p) => p.dim <= maxDim && p.death - p.birth > eps);
 }
 
+/**
+ * How many bars of one dimension contain x, as a step function on [0, xmax]:
+ * the pairs [x, n] say that the count is n from x until the next pair.
+ */
+export function bettiSteps(bars: { dim: number; birth: number; death: number }[], dim: number, xmax: number): [number, number][] {
+	const jump = new Map<number, number>([[0, 0]]);
+	for (const b of bars) {
+		if (b.dim !== dim) continue;
+		jump.set(b.birth, (jump.get(b.birth) ?? 0) + 1);
+		jump.set(b.death, (jump.get(b.death) ?? 0) - 1);
+	}
+	let n = 0;
+	return [...jump]
+		.sort((a, b) => a[0] - b[0])
+		.map(([x, d]) => [x, (n += d)] as [number, number])
+		.filter(([x]) => x <= xmax);
+}
+
 /** Betti numbers b₀ … b_maxDim at radius r: the number of bars [b, d) with b ≤ r < d. */
 export function bettiAt(bars: { dim: number; birth: number; death: number }[], r: number, maxDim = 2): number[] {
 	const out = new Array(maxDim + 1).fill(0);
@@ -807,7 +825,7 @@ export function jiggle(points: Pt[], delta: number, seed = 1): Pt[] {
 	});
 }
 
-/** The cloud of Figure 2: a noisy, slightly uneven circle of 17 points plus one straggler. */
+/** The cloud of Figure 3.8.2: a noisy, slightly uneven circle of 17 points plus one straggler. */
 export function ringWithStraggler(): Pt[] {
 	const rand = mulberry32(2024);
 	const n = 17;

@@ -1,214 +1,311 @@
 <script lang="ts">
-	// Six evenly spaced points: at radius √3/2 ≤ r < 1 the Vietoris–Rips complex
-	// joins every pair except opposite points, and the result is an octahedron —
-	// a hollow 2-sphere that the data does not have.
-	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
+	// Six evenly spaced points: at radius √3/2 ≤ r < 1 the Vietoris–Rips complex joins every pair
+	// except opposite points. Drawn on the page it looks like a filled hexagon. Lifting every other
+	// point shows what it is: an octahedron, a hollow sphere that the data do not have. The drawing on
+	// the page is its shadow. The discs stay on the page, with their own small hole in the middle.
+	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
+	import Timeline from '$lib/components/ui/Timeline.svelte';
+	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { color, glassMesh, glowPoint, glowTube, shaderColor } from '$lib/three/materials';
+	import { tex } from '$lib/katex/render';
+	import { t } from '$lib/i18n';
+	import { edges, height, onPage, triangles } from './octahedron';
+	import type * as THREE_NS from 'three';
 
-	const C = 130; // centre of each 260×250 panel
-	const CY = 118;
-	const R = 84;
-	const hex = Array.from({ length: 6 }, (_, k) => [C + R * Math.cos((Math.PI * k) / 3), CY - R * Math.sin((Math.PI * k) / 3)]);
-	const pairs: [number, number][] = [];
-	for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) if (j - i !== 3) pairs.push([i, j]);
-	const faces = [
-		[0, 1, 2],
-		[1, 2, 3],
-		[2, 3, 4],
-		[3, 4, 5],
-		[4, 5, 0],
-		[5, 0, 1],
-		[0, 2, 4],
-		[1, 3, 5]
-	];
-	const facePath = (f: number[], P: number[][]) => `M ${P[f[0]].join(' ')} L ${P[f[1]].join(' ')} L ${P[f[2]].join(' ')} Z`;
+	const R = 0.9;
+	const HOVER = 0.5;
 
-	// the same complex drawn as an octahedron: opposite points (0,3), (1,4), (2,5)
-	// become opposite vertices
-	const oct: number[][] = [];
-	oct[0] = [C, CY - 94]; // top
-	oct[3] = [C, CY + 94]; // bottom
-	oct[1] = [C - 94, CY + 6]; // equator, in the cyclic order 1, 2, 4, 5
-	oct[2] = [C - 26, CY + 34];
-	oct[4] = [C + 94, CY - 6];
-	oct[5] = [C + 26, CY - 34];
-	const front = [
-		[0, 1, 2],
-		[0, 2, 4],
-		[3, 1, 2],
-		[3, 2, 4]
-	];
-	const back = [
-		[0, 4, 5],
-		[0, 5, 1],
-		[3, 4, 5],
-		[3, 5, 1]
-	];
-	const backEdges: [number, number][] = [
-		[5, 0],
-		[5, 3],
-		[5, 1],
-		[5, 4]
-	];
-	const frontEdges: [number, number][] = [
-		[0, 1],
-		[0, 2],
-		[0, 4],
-		[3, 1],
-		[3, 2],
-		[3, 4],
-		[1, 2],
-		[2, 4]
-	];
-	const lab = (P: number[][], i: number, d = 18): [number, number] => {
-		const vx = P[i][0] - C;
-		const vy = P[i][1] - CY;
-		const L = Math.hypot(vx, vy) || 1;
-		return [P[i][0] + (vx / L) * d, P[i][1] + (vy / L) * d];
-	};
+	let lift = $state(0);
+	let discs = $state(true);
+	let narrow = $state(false);
+	$effect(() => {
+		narrow = window.matchMedia('(max-width: 640px)').matches;
+	});
+	let api = $state.raw<{ set(lift: number, discs: boolean): void } | null>(null);
+
+	/** the page: the union of the six discs, and the part in the middle that they leave free */
+	function drawPage(): HTMLCanvasElement {
+		const S = 1024;
+		const c = document.createElement('canvas');
+		c.width = c.height = S;
+		const g = c.getContext('2d')!;
+		const at = (k: number): [number, number] => [S / 2 + (onPage(k)[0] * S) / 4, S / 2 - (onPage(k)[1] * S) / 4];
+		const rad = (R * S) / 4;
+		// the free part: everything inside the hexagon, minus the discs
+		g.beginPath();
+		for (let k = 0; k < 6; k++) g.lineTo(...at(k));
+		g.closePath();
+		g.fillStyle = 'rgba(242, 141, 182, 1)';
+		g.fill();
+		g.globalCompositeOperation = 'destination-out';
+		for (let k = 0; k < 6; k++) {
+			g.beginPath();
+			g.arc(...at(k), rad, 0, 2 * Math.PI);
+			g.fill();
+		}
+		g.globalCompositeOperation = 'destination-over';
+		g.fillStyle = 'rgba(70, 100, 215, 0.36)';
+		g.beginPath();
+		for (let k = 0; k < 6; k++) {
+			const [x, y] = at(k);
+			g.moveTo(x + rad, y);
+			g.arc(x, y, rad, 0, 2 * Math.PI);
+		}
+		g.fill('nonzero');
+		g.globalCompositeOperation = 'source-over';
+		g.strokeStyle = 'rgba(170, 190, 255, 0.5)';
+		g.lineWidth = 2.5;
+		for (let k = 0; k < 6; k++) {
+			g.beginPath();
+			g.arc(...at(k), rad, 0, 2 * Math.PI);
+			g.stroke();
+		}
+		return c;
+	}
+
+	function setup({ THREE, scene, invalidate, label }: SceneContext) {
+		const world = new THREE.Group();
+		world.position.y = -1.02;
+		world.scale.setScalar(1.3);
+		scene.add(world);
+
+		// the page with the six discs
+		const map = new THREE.CanvasTexture(drawPage());
+		map.colorSpace = THREE.SRGBColorSpace;
+		map.anisotropy = 8;
+		const page = new THREE.Mesh(
+			new THREE.PlaneGeometry(4, 4),
+			new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, side: THREE.DoubleSide })
+		);
+		page.rotation.x = -Math.PI / 2;
+		page.renderOrder = -2;
+		world.add(page);
+
+		// the complex, at its full height; `s` squeezes it down onto the page
+		const full = Array.from({ length: 6 }, (_, k) => {
+			const [x, y] = onPage(k);
+			return new THREE.Vector3(x, height(k, HOVER), -y);
+		});
+		const at = (k: number, s: number) => new THREE.Vector3(full[k].x, full[k].y * s, full[k].z);
+		const middle = new THREE.Vector3(0, HOVER + Math.SQRT1_2, 0);
+
+		const geo = new THREE.BufferGeometry();
+		geo.setAttribute('position', new THREE.Float32BufferAttribute(triangles.flatMap((f) => f.flatMap((k) => full[k].toArray())), 3));
+		geo.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(triangles.length * 6), 2));
+		// every face turned outwards
+		const p = geo.getAttribute('position') as THREE_NS.BufferAttribute;
+		for (let f = 0; f < triangles.length; f++) {
+			const [a, b, c] = [0, 1, 2].map((i) => new THREE.Vector3().fromBufferAttribute(p, 3 * f + i));
+			const n = b.clone().sub(a).cross(c.clone().sub(a));
+			if (n.dot(a.clone().sub(middle)) < 0) {
+				p.setXYZ(3 * f + 1, c.x, c.y, c.z);
+				p.setXYZ(3 * f + 2, b.x, b.y, b.z);
+			}
+		}
+		geo.computeVertexNormals();
+		const shell = glassMesh(geo, { opacity: 0.5, gridStrength: 0, tint: 'violet', inner: { tint: 'violet', tintMix: 0, brightness: 1 } });
+		const glass = (shell.userData.materials as THREE_NS.ShaderMaterial[])[0].uniforms;
+		world.add(shell);
+
+		const up = new THREE.Vector3(0, 1, 0);
+		const place = (g: THREE_NS.Object3D, a: THREE_NS.Vector3, b: THREE_NS.Vector3) => {
+			const d = b.clone().sub(a);
+			const len = Math.max(1e-3, d.length());
+			g.position.copy(a);
+			g.quaternion.setFromUnitVectors(up, d.divideScalar(len));
+			g.scale.set(1, len, 1);
+		};
+		const stick = (c: number | string, radius: number, intensity: number, xray = 0.4) => {
+			const g = glowTube(new THREE.LineCurve3(new THREE.Vector3(), new THREE.Vector3(0, 1, 0)), {
+				color: c,
+				radius,
+				segments: 1,
+				halo: false,
+				intensity,
+				radialSegments: 8,
+				xray
+			});
+			world.add(g);
+			return g;
+		};
+		const sticks = edges.map(() => stick(0xe9e2cf, 0.013, 0.95));
+		// threads from the lifted vertices down to the points they came from
+		const threads = full.map(() => stick(0x6f86c9, 0.004, 0.7, 0.3));
+
+		// the three missing edges, dotted
+		const DOTS = 15;
+		const dots = new THREE.InstancedMesh(
+			new THREE.SphereGeometry(0.014, 8, 6),
+			new THREE.MeshBasicMaterial({ color: color('rose'), transparent: true, opacity: 0.85, depthTest: false }),
+			3 * DOTS
+		);
+		dots.renderOrder = 4;
+		dots.frustumCulled = false;
+		world.add(dots);
+
+		const beads = full.map((v) => glowPoint(v.clone(), { color: 'ivory', size: 0.042, halo: 6 }));
+		const feet = full.map((v) => glowPoint([v.x, 0, v.z], { color: 'gold', size: 0.022, halo: 5 }));
+		world.add(...beads, ...feet);
+
+		// a soft rose light in the void
+		const glow = new THREE.Mesh(
+			new THREE.SphereGeometry(0.62, 40, 28),
+			new THREE.ShaderMaterial({
+				uniforms: { uColor: { value: shaderColor('rose') }, uI: { value: 0 } },
+				vertexShader: /* glsl */ `
+					varying vec3 vN; varying vec3 vW;
+					void main() {
+						vec4 w = modelMatrix * vec4(position, 1.0);
+						vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal);
+						gl_Position = projectionMatrix * viewMatrix * w;
+					}`,
+				fragmentShader: /* glsl */ `
+					uniform vec3 uColor; uniform float uI;
+					varying vec3 vN; varying vec3 vW;
+					void main() {
+						float ndv = abs(dot(normalize(vN), normalize(cameraPosition - vW)));
+						float a = pow(ndv, 2.2) * 0.55 * uI;
+						gl_FragColor = vec4(uColor * a, a);
+					}`,
+				transparent: true,
+				depthWrite: false,
+				depthTest: false,
+				blending: THREE.AdditiveBlending
+			})
+		);
+		glow.renderOrder = 1;
+		world.add(glow);
+
+		const names = full.map((_, k) => label([0, 0, 0], tex(String(k))));
+		const voidLabel = label([0, 0, 0], `<span class="ui">${t('void', 'کاواک')}</span>`, { className: 'rose tag' });
+
+		const m4 = new THREE.Matrix4();
+		api = {
+			set(s, showDiscs) {
+				shell.scale.y = Math.max(s, 0.002);
+				// on the page one even colour; once it stands, every face takes its own sheen
+				const even = Math.max(0, 1 - 2.5 * s);
+				glass.uOpacity.value = 0.5 - 0.2 * even;
+				glass.uTintMix.value = glass.uInnerTintMix.value = 0.25 + 0.7 * even;
+				(dots.material as THREE_NS.MeshBasicMaterial).opacity = 0.9 - 0.45 * s;
+				edges.forEach(([i, j], e) => place(sticks[e], at(i, s), at(j, s)));
+				for (let k = 0; k < 6; k++) {
+					const v = at(k, s);
+					beads[k].position.copy(v);
+					place(threads[k], new THREE.Vector3(v.x, 0, v.z), v);
+					threads[k].visible = feet[k].visible = v.y > 0.05;
+					const out = new THREE.Vector3(1.17 * v.x, v.y + 0.02, 1.17 * v.z);
+					names[k].position.copy(world.localToWorld(out));
+				}
+				for (let i = 0; i < 3; i++)
+					for (let d = 0; d < DOTS; d++) {
+						const v = at(i, s).lerp(at(i + 3, s), (d + 1) / (DOTS + 1));
+						dots.setMatrixAt(i * DOTS + d, m4.makeTranslation(v.x, v.y, v.z));
+					}
+				dots.instanceMatrix.needsUpdate = true;
+				const open = Math.max(0, Math.min(1, (s - 0.35) / 0.5));
+				glow.position.set(0, middle.y * s, 0);
+				glow.scale.set(1, Math.max(0.05, s), 1);
+				(glow.material as THREE_NS.ShaderMaterial).uniforms.uI.value = open;
+				glow.visible = open > 0;
+				voidLabel.position.copy(world.localToWorld(new THREE.Vector3(0, middle.y * s, 0)));
+				voidLabel.show(s > 0.75);
+				page.visible = showDiscs;
+				invalidate();
+			}
+		};
+		api.set(lift, discs);
+		return { dispose: () => (api = null) };
+	}
+	$effect(() => {
+		const s = lift;
+		const d = discs;
+		api?.set(s, d);
+	});
+	const note = $derived(
+		lift < 0.03
+			? t('On the page it looks like a filled hexagon. Press play to lift it off.', 'روی صفحه مثل یک شش‌ضلعیِ پُر به نظر می‌رسد. پخش کنید تا از صفحه بلند شود.')
+			: lift < 0.97
+				? t('No edge or triangle is added or torn: only the drawing changes.', 'هیچ یال یا مثلثی اضافه یا پاره نمی‌شود؛ فقط طرزِ کشیدنش عوض می‌شود.')
+				: t('Eight triangles around a void. The drawing on the page was only its shadow.', 'هشت مثلث گرداگردِ یک کاواک. نقشِ روی صفحه فقط سایه‌اش بود.')
+	);
 </script>
 
-<div class="hs-wrap">
-<div class="hs">
-	<figure class="pnl">
-		<svg viewBox="0 0 260 250" role="img" aria-label="Six points on a circle, joined by every edge except the three long diagonals">
-			{#each faces as f, k (k)}
-				<path d={facePath(f, hex)} fill="rgba(140, 150, 255, 0.07)" />
-			{/each}
-			{#each pairs as [i, j] (i + '-' + j)}
-				<line x1={hex[i][0]} y1={hex[i][1]} x2={hex[j][0]} y2={hex[j][1]} class="e" />
-			{/each}
-			{#each [0, 1, 2] as i (i)}
-				<line x1={hex[i][0]} y1={hex[i][1]} x2={hex[i + 3][0]} y2={hex[i + 3][1]} class="missing" />
-			{/each}
-			{#each hex as [x, y], i (i)}
-				{@const [lx, ly] = lab(hex, i)}
-				<circle cx={x} cy={y} r="5.5" class="v" />
-				<SvgTeX x={lx} y={ly} tex={String(i)} size={16} color="var(--ink-bright)" w={24} h={22} />
-			{/each}
-		</svg>
-		<figcaption class="ui">in the plane: it looks filled</figcaption>
-	</figure>
-
-	<div class="arrow" aria-hidden="true">
-		<span class="r"><TeX tex="r = 0.9" /></span>
-		<svg viewBox="0 0 80 50">
-			<path d="M 8 32 C 28 16, 52 16, 72 30" />
-			<path d="M 64 25.5 L 72.5 30.5 L 63 34" />
-		</svg>
+<Scene3D
+	{setup}
+	height={430}
+	controls={{ autoRotate: true, autoRotateSpeed: 0.35 }}
+	camera={{ position: narrow ? [3.6, 5.9, 7.4] : [2.9, 4.6, 6], fov: 38 }}
+	label={t(
+		'Six points on a circle, joined by every edge except the three long diagonals. As the points are lifted, every other one higher, the flat drawing stands up as an octahedron around a glowing void, while the six discs stay on the page below it.',
+		'شش نقطه روی یک دایره که همهٔ یال‌های میانشان کشیده شده، جز سه قطر بلند. وقتی نقطه‌ها، یک‌درمیان بلندتر، بالا می‌روند، نقشِ تخت برمی‌خیزد و هشت‌وجهی‌ای گرداگردِ کاواکی درخشان می‌شود و شش قرص زیر آن روی صفحه می‌مانند.'
+	)}
+/>
+<div class="foot ui">
+	<p class="note">{note}</p>
+	<div class="chips">
+		<span class="chip"><span class="k">{t('Vietoris–Rips', 'ویتوریس–ریپس')}</span> <TeX tex={'b_0 = 1,\\; b_1 = 0,\\; b_2 = 1'} /></span>
+		<span class="chip"><span class="k">{t('union of the discs', 'اجتماع قرص‌ها')}</span> <TeX tex={'b_0 = 1,\\; b_1 = 1,\\; b_2 = 0'} /></span>
 	</div>
-
-	<figure class="pnl">
-		<svg viewBox="0 0 260 250" role="img" aria-label="The same complex redrawn as a hollow octahedron">
-			<defs>
-				<radialGradient id="hs-face" cx="35%" cy="30%" r="80%">
-					<stop offset="0" stop-color="#a493ff" stop-opacity="0.45" />
-					<stop offset="1" stop-color="#5fd6cf" stop-opacity="0.18" />
-				</radialGradient>
-			</defs>
-			{#each back as f, k (k)}
-				<path d={facePath(f, oct)} fill="rgba(116, 150, 255, 0.05)" />
-			{/each}
-			{#each backEdges as [i, j] (i + '-' + j)}
-				<line x1={oct[i][0]} y1={oct[i][1]} x2={oct[j][0]} y2={oct[j][1]} class="e back" />
-			{/each}
-			{#each front as f, k (k)}
-				<path d={facePath(f, oct)} fill="url(#hs-face)" />
-			{/each}
-			{#each frontEdges as [i, j] (i + '-' + j)}
-				<line x1={oct[i][0]} y1={oct[i][1]} x2={oct[j][0]} y2={oct[j][1]} class="e" />
-			{/each}
-			{#each [0, 1, 2, 3, 4, 5] as i (i)}
-				{@const [lx, ly] = lab(oct, i, 18)}
-				<circle cx={oct[i][0]} cy={oct[i][1]} r={i === 5 ? 4.5 : 5.5} class="v" class:far={i === 5} />
-				<SvgTeX x={lx} y={ly} tex={String(i)} size={16} color={i === 5 ? 'var(--ink-faint)' : 'var(--ink-bright)'} w={24} h={22} />
-			{/each}
-		</svg>
-		<figcaption class="ui">as it really is: a hollow octahedron</figcaption>
-	</figure>
-</div>
+	<div class="controls">
+		<div class="tl">
+			<Timeline
+				bind:value={lift}
+				min={0}
+				max={1}
+				duration={3.5}
+				from={t('on the page', 'روی صفحه')}
+				to={t('lifted', 'بلندشده')}
+				label={t('Lifting the complex off the page', 'بلند کردن همبافت از روی صفحه')}
+			/>
+		</div>
+		<Toggle bind:checked={discs} label={t('Discs', 'قرص‌ها')} />
+	</div>
 </div>
 
 <style>
-	.hs-wrap {
-		container-type: inline-size;
+	.foot {
+		padding: 0.7rem 1.2rem 0.9rem;
+		border-top: 1px solid var(--line-faint);
+		background: rgba(5, 8, 16, 0.45);
 	}
-	.hs {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) 4.5rem minmax(0, 1fr);
-		align-items: center;
-		gap: 0.2rem;
-		padding: 0.9rem 1rem 0.6rem;
-	}
-	.pnl {
-		margin: 0;
-		min-width: 0;
+	.note {
+		margin: 0 0 0.6rem;
+		min-height: 1.5em;
 		text-align: center;
-	}
-	.pnl svg {
-		display: block;
-		width: 100%;
-		max-width: 300px;
-		height: auto;
-		margin: 0 auto;
-		overflow: visible;
-	}
-	figcaption {
-		font-size: 0.72rem;
-		letter-spacing: 0.08em;
-		color: var(--ink-faint);
-		margin-top: 0.2rem;
-	}
-	.arrow {
-		text-align: center;
+		font-size: 0.86rem;
 		color: var(--ink-dim);
-		font-size: 0.85rem;
 	}
-	.arrow svg {
-		display: block;
-		width: 100%;
-		height: auto;
-		fill: none;
-		stroke: var(--gold);
-		stroke-width: 2;
-		stroke-linecap: round;
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.45rem 0.6rem;
+		margin-bottom: 0.7rem;
+		font-size: 0.82rem;
 	}
-	.e {
-		stroke: rgba(235, 229, 213, 0.75);
-		stroke-width: 1.6;
-		stroke-linecap: round;
+	.chip {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.5rem;
+		padding: 0.2rem 0.8rem;
+		border-radius: 999px;
+		border: 1px solid var(--line-faint);
+		color: var(--ink-bright);
 	}
-	.e.back {
-		stroke: rgba(235, 229, 213, 0.3);
-		stroke-dasharray: 4 4;
+	.k {
+		font-size: 0.72rem;
+		color: var(--ink-faint);
 	}
-	.missing {
-		stroke: rgba(242, 141, 182, 0.55);
-		stroke-width: 1.2;
-		stroke-dasharray: 2 5;
+	.controls {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.7rem 1.4rem;
 	}
-	.v {
-		fill: #fff8e8;
-		stroke: rgba(165, 128, 63, 0.95);
-		stroke-width: 1.4;
-	}
-	.v.far {
-		opacity: 0.6;
-	}
-	@container (max-width: 520px) {
-		.hs {
-			grid-template-columns: minmax(0, 1fr);
-			gap: 0.6rem;
-		}
-		.arrow {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			gap: 0.6rem;
-		}
-		.arrow svg {
-			width: 3rem;
-			transform: rotate(90deg);
-		}
+	.tl {
+		flex: 1 1 16rem;
+		display: flex;
 	}
 </style>

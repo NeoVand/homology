@@ -4,6 +4,7 @@
 	// optionally draggable points.
 	import type { Snippet } from 'svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
+	import { num, t } from '$lib/i18n';
 	import type { Pt } from './ph';
 	import type { Box } from './draw';
 
@@ -32,7 +33,7 @@
 		labelSize = 16,
 		clip = false,
 		maxHeight = 380,
-		label = 'Points with discs around them',
+		label = t('Points with discs around them', 'نقطه‌هایی با قرص‌هایی دورشان'),
 		overlay
 	}: {
 		pts: Pt[];
@@ -88,10 +89,10 @@
 	});
 	function triPath(list: number[][]) {
 		return list
-			.map((t) => {
-				const a = pts[t[0]];
-				let b = pts[t[1]];
-				let c = pts[t[2]];
+			.map((tri) => {
+				const a = pts[tri[0]];
+				let b = pts[tri[1]];
+				let c = pts[tri[2]];
 				if (!a || !b || !c) return '';
 				// consistent orientation so that overlapping triangles fill once
 				if ((X(b[0]) - X(a[0])) * (Y(c[1]) - Y(a[1])) - (Y(b[1]) - Y(a[1])) * (X(c[0]) - X(a[0])) < 0) [b, c] = [c, b];
@@ -169,10 +170,11 @@
 			<stop offset="0.35" stop-color="#f2d08f" stop-opacity="0.22" />
 			<stop offset="1" stop-color="#f2d08f" stop-opacity="0" />
 		</radialGradient>
-		<filter id="{uid}-soft" x="-30%" y="-30%" width="160%" height="160%">
+		<!-- regions in drawing units: one measured by the bounding box would make an exactly horizontal edge vanish -->
+		<filter id="{uid}-soft" filterUnits="userSpaceOnUse" x={-0.3 * width} y={-0.3 * H} width={1.6 * width} height={1.6 * H}>
 			<feGaussianBlur stdDeviation="5" />
 		</filter>
-		<filter id="{uid}-glow" x="-50%" y="-50%" width="200%" height="200%">
+		<filter id="{uid}-glow" filterUnits="userSpaceOnUse" x={-0.3 * width} y={-0.3 * H} width={1.6 * width} height={1.6 * H}>
 			<feGaussianBlur stdDeviation="3" result="b" />
 			<feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
 		</filter>
@@ -232,7 +234,7 @@
 			class:grab={draggable}
 			role={draggable ? 'button' : undefined}
 			tabindex={draggable ? 0 : undefined}
-			aria-label={draggable ? `point ${i}: drag it, or focus it and use the arrow keys` : undefined}
+			aria-label={draggable ? t(`point ${i}: drag it, or focus it and use the arrow keys`, `نقطهٔ ${num(i)}: آن را بکشید، یا انتخابش کنید و کلیدهای جهت‌نما را بزنید`) : undefined}
 			onpointerdown={(e) => down(e, i)}
 			onkeydown={(e) => key(e, i)}
 		/>

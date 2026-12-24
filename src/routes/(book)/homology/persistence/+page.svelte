@@ -163,7 +163,8 @@
 	<GrowingBalls />
 	{#snippet caption()}
 		Eighteen points with a disc of radius \(r\) around each. The strip underneath records, for every \(r\), the number of pieces \(b_0\)
-		and of holes \(b_1\) of the union \(U_r\). Small radii give dust, middle radii a ring, large radii a blob.
+		and of holes \(b_1\) of the union \(U_r\). Small radii give dust, middle radii a ring, large radii a blob. While there is a hole, it
+		is tinted rose.
 	{/snippet}
 </Figure>
 
@@ -896,15 +897,18 @@
 	\(\sqrt3/2 \le r \lt 1\), the Rips complex contains every edge except the three long diagonals. Now notice: the three opposite pairs
 	\(\set{0,3}\), \(\set{1,4}\), \(\set{2,5}\) are not joined, and every other pair is. That is exactly the pattern of an octahedron, whose
 	six corners come in three opposite pairs. The flag complex fills in the eight triangles that use one point from each pair, and there it
-	stops, since no four points are joined to one another. The result is a hollow octahedron — a 2-sphere — with \(b_2 = 1\).
+	stops, since no four points are joined to one another. The result is a hollow octahedron — a 2-sphere — with \(b_2 = 1\). A complex
+	knows only which points are joined, not where they lie, so <a href="#fig-hexagon">Figure 3.8.10</a> may lift its points off the page. The flat picture
+	we started from is merely the shadow of the octahedron.
 </p>
 
-<Figure id="fig-hexagon" num="3.8.10" title="A void that is not there">
+<Figure id="fig-hexagon" num="3.8.10" title="A void that is not there" hint="Press play to lift the complex off the page · drag to rotate">
 	<HexagonSphere />
 	{#snippet caption()}
-		Six evenly spaced points at radius \(r = 0.9\). Drawn in the plane, the Rips complex looks like a filled hexagon; as an abstract
-		complex it is a hollow octahedron (\(b_0 = 1, b_1 = 0, b_2 = 1\)). The union of discs instead has a hole in the middle (\(b_1 = 1\),
-		\(b_2 = 0\)), which the Čech complex correctly reports.
+		Six evenly spaced points at radius \(r = 0.9\). Drawn on the page, the Rips complex looks like a filled hexagon. Lift it off, the
+		points \(0, 2, 4\) higher than the others, and it turns out to be a hollow octahedron (\(b_0 = 1, b_1 = 0, b_2 = 1\)); the dotted lines
+		are the three pairs that are not joined. The union of discs, still on the page, has only a small rose hole in the middle
+		(\(b_1 = 1\), \(b_2 = 0\)), and that is what the Čech complex correctly reports.
 	{/snippet}
 </Figure>
 

@@ -3,9 +3,13 @@ import {
 	reduce,
 	barsOf,
 	bettiAt,
+	bettiSteps,
+	dist,
+	ringWithStraggler,
 	reductionTrace,
 	ripsFiltration,
 	cechFiltration,
+	complexAt,
 	minEnclosingRadius,
 	RipsPH,
 	sublevelBars,
@@ -13,9 +17,12 @@ import {
 	presetCloud,
 	jiggle,
 	type FSimplex,
+	type Preset,
 	type Pt,
 	type DgmPt
 } from './ph';
+import { ripsAt } from './draw';
+import * as oct from './octahedron';
 import { flipbook } from './flipbook';
 import { ripsPersistence, noisyCircle, twoCircles, figureEightCloud, blobCloud } from '$lib/math/persistence';
 import { BitVec, rankZ2Columns } from '$lib/math/linalg';
@@ -374,5 +381,144 @@ describe('bottleneck distance and stability', () => {
 				}
 			}
 		}
+	});
+});
+
+// ─── the figures against independent computations ─────────────────────────
+
+/** Pieces and holes of a union of discs, counted on a grid of pixels (no complex, no matrix). */
+function countOnGrid(pts: Pt[], r: number, step = 0.01) {
+	const x0 = Math.min(...pts.map((p) => p[0])) - r - 3 * step;
+	const y0 = Math.min(...pts.map((p) => p[1])) - r - 3 * step;
+	const nx = Math.ceil((Math.max(...pts.map((p) => p[0])) + r + 3 * step - x0) / step);
+	const ny = Math.ceil((Math.max(...pts.map((p) => p[1])) + r + 3 * step - y0) / step);
+	const inside = new Uint8Array(nx * ny);
+	for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (pts.some((p) => Math.hypot(x0 + i * step - p[0], y0 + j * step - p[1]) <= r)) inside[j * nx + i] = 1;
+	const seen = new Uint8Array(nx * ny);
+	const count = [0, 0]; // components of the outside, of the inside
+	for (let s = 0; s < nx * ny; s++) {
+		if (seen[s]) continue;
+		const v = inside[s];
+		count[v]++;
+		const stack = [s];
+		seen[s] = 1;
+		while (stack.length) {
+			const c = stack.pop()!;
+			const [i, j] = [c % nx, Math.floor(c / nx)];
+			// the outside also runs diagonally, or a narrow notch between two discs would count as a hole
+			const next = [[i - 1, j], [i + 1, j], [i, j - 1], [i, j + 1]];
+			if (!v) next.push([i - 1, j - 1], [i + 1, j - 1], [i - 1, j + 1], [i + 1, j + 1]);
+			for (const [a, b] of next) {
+				const n = b * nx + a;
+				if (a >= 0 && a < nx && b >= 0 && b < ny && !seen[n] && inside[n] === v) (seen[n] = 1), stack.push(n);
+			}
+		}
+	}
+	return [count[1], count[0] - 1];
+}
+
+describe('Figure 3.8.2', () => {
+	const pts = ringWithStraggler();
+	const all = barsOf(reduce(cechFiltration(pts, 2)), 1);
+	const bars = barsOf(reduce(cechFiltration(pts, 2)), 1, 0.001);
+
+	it('leaves out only one hole, which lives for less than a thousandth', () => {
+		const gone = all.filter((b) => !bars.some((c) => c.birth === b.birth && c.death === b.death && c.dim === b.dim));
+		expect(gone.map((b) => b.dim)).toEqual([1]);
+		expect(gone[0].death - gone[0].birth).toBeLessThan(0.001);
+	});
+
+	it('counts the pieces and holes of the union of discs, as a grid of pixels does', () => {
+		for (const r of [0.05, 0.12, 0.2, 0.3, 0.33, 0.38, 0.44, 0.48, 0.6, 0.75, 0.9, 0.97, 1.1, 1.3]) expect(bettiAt(bars, r, 1), `r = ${r}`).toEqual(countOnGrid(pts, r));
+	});
+
+	it('changes where the text says: 0.36, 0.46 and 0.95', () => {
+		const hole = bars.filter((b) => b.dim === 1);
+		expect(hole).toHaveLength(1);
+		expect(hole[0].birth).toBeCloseTo(0.36, 2);
+		expect(hole[0].death).toBeCloseTo(0.95, 2);
+		const last = Math.max(...bars.filter((b) => b.dim === 0 && b.death < Infinity).map((b) => b.death));
+		expect(last).toBeCloseTo(0.46, 2);
+	});
+
+	it('draws the staircase of the readout', () => {
+		for (const dim of [0, 1]) {
+			const steps = bettiSteps(bars, dim, 1.3);
+			for (let r = 0; r <= 1.3; r += 0.0037) {
+				const now = steps.filter(([x]) => x <= r).pop()!;
+				expect(now[1]).toBe(bettiAt(bars, r, 1)[dim]);
+			}
+		}
+	});
+});
+
+describe('the picture, the readout and the barcode of the playground', () => {
+	const kinds: Preset[] = ['circle', 'two', 'eight', 'blob', 'random'];
+	it('agree just before, at and just after every event', () => {
+		for (const k of kinds) {
+			const pts = presetCloud(k, 2);
+			const ph = new RipsPH(pts);
+			const ends = [...new Set(ph.bars.flatMap((b) => [b.birth, b.death]))].filter((x) => x < Infinity);
+			for (const e of ends)
+				for (const r of [e - 1e-7, e, e + 1e-7]) {
+					if (r < 0) continue;
+					const { edges, tris } = ripsAt(pts, r);
+					expect(edges.length).toBe(ph.edgesAt(r));
+					expect(tris.length).toBe(ph.trianglesAt(r));
+					// an edge is drawn exactly when the two discs meet
+					for (const [i, j] of edges) expect(dist(pts[i], pts[j])).toBeLessThanOrEqual(2 * r + 1e-9);
+					// b₀ of the picture, by walking along its edges
+					const parent = pts.map((_, i) => i);
+					const find = (x: number): number => (parent[x] === x ? x : find(parent[x]));
+					for (const [i, j] of edges) parent[find(i)] = find(j);
+					expect(ph.betti(r)[0], `${k} at ${r}`).toBe(pts.filter((_, i) => find(i) === i).length);
+				}
+		}
+	});
+
+	it('show what the text promises, for every one of the first twelve samples', () => {
+		const loops = (k: Preset, s: number) =>
+			new RipsPH(presetCloud(k, s)).bars
+				.filter((b) => b.dim === 1)
+				.map((b) => b.death - b.birth)
+				.sort((a, b) => b - a)
+				.concat(0, 0, 0);
+		for (let s = 1; s <= 12; s++) {
+			const circle = loops('circle', s);
+			expect(circle[0]).toBeGreaterThan(0.6);
+			expect(circle[1]).toBeLessThan(0.1);
+			const eight = loops('eight', s);
+			expect(eight[1]).toBeGreaterThan(0.3);
+			expect(eight[2]).toBeLessThan(0.1);
+			expect(loops('blob', s)[0]).toBeLessThan(0.2);
+			expect(loops('random', s)[0]).toBeLessThan(0.6 * circle[0]);
+			const ph = new RipsPH(presetCloud('two', s));
+			const [big, small] = ph.bars.filter((b) => b.dim === 1).sort((a, b) => b.death - b.birth - (a.death - a.birth));
+			expect(small.death - small.birth).toBeGreaterThan(0.2);
+			expect(small.death).toBeLessThan(big.death);
+			const pieces = ph.bars.filter((b) => b.dim === 0 && b.death < Infinity).map((b) => b.death).sort((a, b) => b - a);
+			expect(pieces[0]).toBeGreaterThan(1.7 * pieces[1]);
+		}
+	});
+});
+
+describe('Figure 3.8.10: the hexagon stands up as an octahedron', () => {
+	it('has the simplices of the Rips complex at r = 0.9', () => {
+		const at = complexAt(ripsFiltration(hexagon, 3), 0.9).map((s) => s.verts.join(''));
+		expect(at.filter((s) => s.length === 2)).toEqual(expect.arrayContaining(oct.edges.map((e) => e.join(''))));
+		expect(at.filter((s) => s.length === 2)).toHaveLength(oct.edges.length);
+		expect(at.filter((s) => s.length === 3).sort()).toEqual(oct.triangles.map((f) => f.join('')).sort());
+		expect(at.filter((s) => s.length === 4)).toEqual([]);
+	});
+	it('is a regular octahedron once lifted: all twelve edges are equal, all six corners equally far from the middle', () => {
+		const P = Array.from({ length: 6 }, (_, k) => [...oct.onPage(k), oct.height(k)]);
+		const d = (a: number[], b: number[]) => Math.hypot(...a.map((x, i) => x - b[i]));
+		for (const [i, j] of oct.edges) expect(d(P[i], P[j])).toBeCloseTo(Math.sqrt(3), 12);
+		for (const p of P) expect(d(p, [0, 0, oct.LIFT / 2])).toBeCloseTo(Math.sqrt(1.5), 12);
+	});
+	it('the middle is free of the discs until r = 1', () => {
+		for (const p of hexagon) expect(Math.hypot(...p)).toBeCloseTo(1, 12);
+		expect(countOnGrid(hexagon, 0.9)).toEqual([1, 1]);
+		expect(countOnGrid(hexagon, 1.01)).toEqual([1, 0]);
 	});
 });

@@ -18,6 +18,7 @@
 	// grouped by dimension (H₀ teal, H₁ gold), with an optional vertical "now" line
 	// that the reader can drag.
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
+	import { isolateMath, t } from '$lib/i18n';
 
 	let {
 		bars,
@@ -31,7 +32,7 @@
 		ticks,
 		axis = 'r',
 		onscrub,
-		label = 'Persistence barcode',
+		label = t('Persistence barcode', 'بارکد پایایی'),
 		minPitch = 2.4,
 		maxPitch = 15
 	}: {
@@ -102,6 +103,13 @@
 
 	const active = $derived(hover ?? selected);
 
+	const describe = (b: BarDatum) => {
+		const from = b.birth.toFixed(2);
+		const to = b.death.toFixed(2);
+		return b.death === Infinity
+			? t(`H${b.dim} bar from ${from}, never ending`, isolateMath(`میلهٔ H${b.dim} از ${from} که پایان ندارد`))
+			: t(`H${b.dim} bar from ${from} to ${to}`, isolateMath(`میلهٔ H${b.dim} از ${from} تا ${to}`));
+	};
 	function alive(b: BarDatum) {
 		return now !== null && b.birth <= now + 1e-12 && now + 1e-12 < b.death;
 	}
@@ -139,7 +147,7 @@
 		class:scrub={!!onscrub}
 	>
 		<defs>
-			<filter id="{uid}-glow" x="-20%" y="-200%" width="140%" height="500%">
+			<filter id="{uid}-glow" filterUnits="userSpaceOnUse" x="-12" y="-12" width={W + 24} height={height + 24}>
 				<feGaussianBlur stdDeviation="2.4" />
 			</filter>
 		</defs>
@@ -159,9 +167,9 @@
 		/>
 
 		<!-- grid + axis -->
-		{#each autoTicks as t (t)}
-			<line x1={x(t)} x2={x(t)} y1={padT - 2} y2={height - padB + 4} class="grid" />
-			<text x={x(t)} y={height - padB + 17} class="tick">{t}</text>
+		{#each autoTicks as v (v)}
+			<line x1={x(v)} x2={x(v)} y1={padT - 2} y2={height - padB + 4} class="grid" />
+			<text x={x(v)} y={height - padB + 17} class="tick">{v}</text>
 		{/each}
 		<line x1={padL} x2={padL + plotW} y1={height - padB + 4} y2={height - padB + 4} class="axis" />
 		<SvgTeX x={padL + plotW + 12} y={height - padB + 4} tex={axis} size={14} color="var(--ink-dim)" anchor="start" w={24} h={20} />
@@ -189,7 +197,7 @@
 					style="--c:{c}"
 					role="button"
 					tabindex="-1"
-					aria-label="H{bar.dim} bar from {bar.birth.toFixed(2)} to {bar.death === Infinity ? 'infinity' : bar.death.toFixed(2)}"
+					aria-label={describe(bar)}
 					onpointerenter={(e) => e.pointerType === 'mouse' && (hover = bar.id)}
 					onpointerleave={(e) => e.pointerType === 'mouse' && (hover = null)}
 					onclick={() => (selected = selected === bar.id ? null : bar.id)}
