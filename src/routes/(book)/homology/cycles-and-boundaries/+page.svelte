@@ -168,7 +168,7 @@
 <Figure num="3.1.1" title="The parity test" hint="Tap edges to select · add face rims">
 	<CycleExplorer />
 	{#snippet caption()}
-		Tap edges to choose a set \(S\). Vertices of odd degree — loose ends — glow rose. When nothing glows, \(S\) is a cycle. Can you find a cycle that is
+		Tap edges to choose a set \(S\). Vertices of odd degree — loose ends — glow red. When nothing glows, \(S\) is a cycle. Can you find a cycle that is
 		<em>not</em> a single circle? The “add a face rim” chips add the three or four edges around a face \(f_i\): watch what happens to an edge that is added
 		twice.
 	{/snippet}
@@ -242,7 +242,7 @@
 \[ \alpha + \beta - 2\gamma. \]
 <p>
 	If \(\alpha\) and \(\beta\) are even, so is this number. No loose ends are created. (Try it in the figure: add face rims in any combination — you will never
-	see a rose vertex.)
+	see a red vertex.)
 </p>
 
 <p>This addition obeys the rules you learnt at school, plus one that would get you marked wrong there:</p>
