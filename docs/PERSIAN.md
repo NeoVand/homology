@@ -321,7 +321,9 @@ Use exactly these words, in chapters, figures and glossary alike:
 | gear, to mesh; bipartite; coefficients | چرخ‌دنده، درگیر شدن؛ دوبخشی؛ ضرایب |
 | arbitrage; fair market; ranking; least squares | آربیتراژ؛ بازار منصفانه؛ رتبه‌بندی؛ کمترین مربعات |
 | graph Laplacian; harmonic flow; canonical representative | لاپلاسیِ گراف؛ جریان همساز؛ نمایندهٔ متعارف |
-| closed form, exact form | فرم بسته، فرم دقیق |
+| closed form, exact form; not exact; angle form | فرم بسته، فرم دقیق؛ نادقیق؛ فرم زاویه |
+| period (of a closed form); star-shaped; helicoid; solid angle | دوره؛ ستاره‌ای؛ مارپیچ‌واره؛ زاویهٔ فضایی |
+| multivalued; solenoid; ramp (of potentials); Dirac string | چندمقداری؛ سیم‌پیچ؛ سطح شیب‌دار؛ ریسمان دیراک |
 | derivative; integral; double integral | مشتق؛ انتگرال؛ انتگرال دوگانه |
 | fundamental theorem of calculus; quotient rule | قضیهٔ اساسی حسابان؛ قاعدهٔ مشتقِ خارج‌قسمت |
 | Green, Kelvin–Stokes, divergence, gradient theorem | قضیهٔ گرین، کلوین–استوکس، دیورژانس، گرادیان |
@@ -435,7 +437,7 @@ Use exactly these words, in chapters, figures and glossary alike:
 Names of people: as in `src/lib/content/people.fa.ts`; at first mention in a
 chapter the Persian spelling is enough (the portrait or citation has the
 Latin). Others: کونت، ریپس، کافمن، ترستن، پرلمان، میلنور، خووانوف، رایدمایستر،
-زایفرت، لوره، هچر، فریدمن، اسمیل، سر، لی، ماکسول، امپر، فارادی، گرین.
+زایفرت، لوره، هچر، فریدمن، اسمیل، سر، لی، ماکسول، آمپر، فارادی، گرین.
 Book and article titles in citations stay in English, in `dir="ltr"` elements.
 
 ## 5. How it is built

@@ -781,7 +781,7 @@
 	<p>
 		If \(K\) is a compact, locally contractible, nonempty subspace of \(S^n\) other than all of \(S^n\), then
 		\(\tilde H_i(S^n\setminus K;\Z)\cong\tilde H^{n-i-1}(K;\Z)\) for every \(i\). (The tildes denote <Term t="reduced-homology">reduced</Term>
-		(co)homology, which only changes degree \(0\).) <Cite k="hatcher2002" loc="Corollary 3.45" />
+		(co)homology, which only changes degree \(0\).) <Cite k="hatcher2002" loc="§3.3, Alexander duality" />
 	</p>
 </Theorem>
 

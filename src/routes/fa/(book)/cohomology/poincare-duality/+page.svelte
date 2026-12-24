@@ -677,7 +677,7 @@
 	<p>
 		اگر \(K\) زیرفضایی فشرده، موضعاً انقباض‌پذیر و ناتهی از \(S^n\) باشد که همهٔ \(S^n\) نیست، آنگاه برای هر \(i\) داریم
 		\(\tilde H_i(S^n\setminus K;\Z)\cong\tilde H^{n-i-1}(K;\Z)\). (علامتِ تیلدا (کو)همولوژیِ <Term t="reduced-homology">کاهیده</Term> را نشان می‌دهد که فقط در درجهٔ \(0\)
-		فرق دارد.) <Cite k="hatcher2002" loc="Corollary 3.45" />
+		فرق دارد.) <Cite k="hatcher2002" loc="§3.3, Alexander duality" />
 	</p>
 </Theorem>
 

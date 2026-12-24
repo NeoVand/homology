@@ -914,7 +914,7 @@
 
 <p>
 	Its one-dimension-lower cousin, the Jordan curve theorem, appears in <Ref to="homology/invariance" />, and both can be proved with
-	homology <Cite k="hatcher2002" loc="§2.B and Cor. 3.45" />. The consequence is striking: the Klein bottle and the projective plane cannot be built in ordinary space without passing
+	homology <Cite k="hatcher2002" loc="§2.B and §3.3" />. The consequence is striking: the Klein bottle and the projective plane cannot be built in ordinary space without passing
 	through themselves. Every glass Klein bottle you have seen is an <Term t="immersion">immersion</Term>, with a circle along which the
 	surface crosses itself, and <Term t="boys-surface">Boy’s surface</Term> is an immersion of the projective plane. With a fourth
 	dimension to move in, the crossings can be avoided: the Klein bottle embeds in \(\R^4\). Hassler Whitney proved in 1944 that every
