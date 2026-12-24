@@ -206,8 +206,9 @@ function transform(src, filename) {
 		if (c === ' ' || c === '\n' || c === '\t') {
 			let j = i;
 			while (j < n && (src[j] === ' ' || src[j] === '\n' || src[j] === '\t')) j++;
-			const prev = out[out.length - 1] ?? '>';
-			if (src[j] === '—' && prev !== '>' && !/\s/.test(prev)) {
+			// (looking at the end of a growing string copies all of it, so only do that when a dash follows)
+			const prev = src[j] === '—' ? (out[out.length - 1] ?? '>') : '>';
+			if (prev !== '>' && !/\s/.test(prev)) {
 				out += '\u00a0';
 				i = j;
 				continue;
