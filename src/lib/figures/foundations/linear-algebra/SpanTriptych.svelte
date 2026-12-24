@@ -5,45 +5,47 @@
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import Arrow from './Arrow.svelte';
+	import { t } from '$lib/i18n';
 	import { makeView, clipLine, add, mul, C, type V2 } from './geom';
 
 	const view = makeView(260, 240, 36, 120, 130);
 
-	const panels: {
+	interface Panel {
 		title: string;
 		vecs: { v: V2; color: string; name: string; lab: V2 }[];
 		mode: 'line' | 'plane';
 		dir: V2;
 		caption: string;
-	}[] = [
+	}
+	const panels = $derived<Panel[]>([
 		{
-			title: 'One vector',
+			title: t('One vector', 'یک بردار'),
 			vecs: [{ v: [1.6, 0.8], color: C.violet, name: '\\mathbf v', lab: [1.75, 0.3] }],
 			mode: 'line',
 			dir: [1.6, 0.8],
-			caption: '\\operatorname{span}\\{\\mathbf v\\}\\text{: a line}'
+			caption: `\\operatorname{span}\\{\\mathbf v\\}\\text{${t(': a line', ': یک خط')}}`
 		},
 		{
-			title: 'Two independent vectors',
+			title: t('Two independent vectors', 'دو بردار مستقل'),
 			vecs: [
 				{ v: [1.6, 0.8], color: C.violet, name: '\\mathbf v', lab: [1.95, 0.5] },
 				{ v: [-0.6, 1.4], color: C.blue, name: '\\mathbf w', lab: [-1.05, 1.5] }
 			],
 			mode: 'plane',
 			dir: [0, 0],
-			caption: '\\operatorname{span}\\{\\mathbf v,\\mathbf w\\}\\text{: the plane}'
+			caption: `\\operatorname{span}\\{\\mathbf v,\\mathbf w\\}\\text{${t(': the plane', ': کل صفحه')}}`
 		},
 		{
-			title: 'Two dependent vectors',
+			title: t('Two dependent vectors', 'دو بردار وابسته'),
 			vecs: [
 				{ v: [1.6, 0.8], color: C.violet, name: '\\mathbf v', lab: [1.6, 0.25] },
 				{ v: [-1.2, -0.6], color: C.blue, name: '\\mathbf w', lab: [-1.2, -1.05] }
 			],
 			mode: 'line',
 			dir: [1.6, 0.8],
-			caption: '\\mathbf w = -\\tfrac34\\mathbf v\\text{: still a line}'
+			caption: `\\mathbf w = -\\tfrac34\\mathbf v\\text{${t(': still a line', ': باز هم یک خط')}}`
 		}
-	];
+	]);
 
 	const V: V2 = [1.6, 0.8];
 	const W: V2 = [-0.6, 1.4];
@@ -79,7 +81,7 @@
 	{#each panels as p, k (k)}
 		<div class="pane">
 			<div class="ttl ui">{p.title}</div>
-			<Svg viewBox="0 0 {view.w} {view.h}" maxHeight={260} label="{p.title}: {p.mode === 'plane' ? 'their span is the whole plane' : 'their span is a line'}">
+			<Svg viewBox="0 0 {view.w} {view.h}" maxHeight={260} label={`${p.title}: ${p.mode === 'plane' ? t('the span is the whole plane', 'فضای تولیدشده کل صفحه است') : t('the span is a line', 'فضای تولیدشده یک خط است')}`}>
 				{#if p.mode === 'plane'}
 					<rect x="6" y="6" width={view.w - 12} height={view.h - 12} rx="10" class="wash" />
 					{#each latticeLines as l, i (i)}

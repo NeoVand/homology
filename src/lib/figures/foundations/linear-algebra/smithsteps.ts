@@ -5,6 +5,8 @@
 //   add an integer multiple of one row (column) to another.
 // The final diagonal is checked against the shared `smith` in the tests.
 
+import { num, t as tr } from '$lib/i18n';
+
 export type IntOp =
 	| { kind: 'swapRows'; i: number; j: number }
 	| { kind: 'swapCols'; i: number; j: number }
@@ -93,6 +95,10 @@ export function intOpTeX(op: IntOp): string {
 	}
 }
 
+const signed = (x: number) => String(x).replace('-', '−');
+const remainderLeft = () =>
+	tr(' The division does not come out even, so a remainder is left.', ' تقسیم جور درنمی‌آید و باقی‌مانده‌ای می‌ماند.');
+
 /** Smith normal form with a record of every step. */
 export function smithSteps(A0: number[][]): SnfResult {
 	const M = A0.map((r) => r.slice());
@@ -125,7 +131,14 @@ export function smithSteps(A0: number[][]): SnfResult {
 		});
 	};
 
-	push([], 'The starting integer matrix. Only whole-number row and column operations are allowed: no dividing.', null);
+	push(
+		[],
+		tr(
+			'The starting integer matrix. Only whole-number row and column operations are allowed: no dividing.',
+			'ماتریسِ آغازین، با درایه‌های صحیح. فقط عمل‌های سطری و ستونی با عددهای صحیح مجازند: تقسیم در کار نیست.'
+		),
+		null
+	);
 
 	const smallestInBlock = (t: number) => {
 		let best = 0;
@@ -149,7 +162,10 @@ export function smithSteps(A0: number[][]): SnfResult {
 	for (let t = 0; t < Math.min(m, n); t++) {
 		const { bi, bj } = smallestInBlock(t);
 		if (bi === -1) break; // the rest is all zero
-		moveTo(t, bi, bj, `Bring the smallest non-zero entry (in size), ${M[bi][bj]}, to the pivot position.`);
+		moveTo(t, bi, bj, tr(
+				`Bring the smallest non-zero entry (in size), ${signed(M[bi][bj])}, to the pivot position.`,
+				`کوچک‌ترین درایهٔ ناصفر (بدون توجه به علامت)، یعنی ${num(M[bi][bj])}، را به جایگاه محوری می‌آوریم.`
+			));
 
 		let guard = 0;
 		for (;;) {
@@ -165,8 +181,10 @@ export function smithSteps(A0: number[][]): SnfResult {
 				const left = M.some((r, i) => i > t && r[t] % p !== 0);
 				push(
 					rowOps,
-					`Clear column ${t + 1} below the pivot ${p}: add or subtract whole-number multiples of row ${t + 1}.` +
-						(left ? ' The division does not come out even, so a remainder is left.' : ''),
+					tr(
+						`Clear column ${t + 1} below the pivot ${signed(p)}: add or subtract whole-number multiples of row ${t + 1}.`,
+						`زیرِ درایهٔ محوریِ ${num(p)}، ستون ${num(t + 1)} را پاک می‌کنیم: مضرب‌های صحیحی از سطر ${num(t + 1)} را اضافه یا کم می‌کنیم.`
+					) + (left ? remainderLeft() : ''),
 					[t, t]
 				);
 			}
@@ -178,8 +196,10 @@ export function smithSteps(A0: number[][]): SnfResult {
 			if (colOps.length) {
 				push(
 					colOps,
-					`Clear row ${t + 1} to the right of the pivot ${p}: add or subtract whole-number multiples of column ${t + 1}.` +
-						(M[t].some((x, j) => j > t && x % p !== 0) ? ' The division does not come out even, so a remainder is left.' : ''),
+					tr(
+						`Clear row ${t + 1} to the right of the pivot ${signed(p)}: add or subtract whole-number multiples of column ${t + 1}.`,
+						`سمتِ راستِ درایهٔ محوریِ ${num(p)}، سطر ${num(t + 1)} را پاک می‌کنیم: مضرب‌های صحیحی از ستون ${num(t + 1)} را اضافه یا کم می‌کنیم.`
+					) + (M[t].some((x, j) => j > t && x % p !== 0) ? remainderLeft() : ''),
 					[t, t]
 				);
 			}
@@ -196,7 +216,10 @@ export function smithSteps(A0: number[][]): SnfResult {
 					t,
 					si,
 					sj,
-					`A remainder ${M[si][sj]} is left over, smaller than the pivot. It becomes the new pivot, and we clear again.`
+					tr(
+						`A remainder ${signed(M[si][sj])} is left over, smaller than the pivot. It becomes the new pivot, and we clear again.`,
+						`باقی‌ماندهٔ ${num(M[si][sj])} مانده است که از درایهٔ محوری کوچک‌تر است. همین درایهٔ محوریِ تازه می‌شود و دوباره پاک می‌کنیم.`
+					)
 				);
 				continue;
 			}
@@ -211,7 +234,10 @@ export function smithSteps(A0: number[][]): SnfResult {
 			if (bad) {
 				push(
 					[{ kind: 'addRow', target: t, source: bad[0], k: 1 }],
-					`The pivot ${p} does not divide ${M[bad[0]][bad[1]]}. Add row ${bad[0] + 1} to row ${t + 1} to bring that entry into the pivot’s row, then clear again.`,
+					tr(
+						`The pivot ${signed(p)} does not divide ${signed(M[bad[0]][bad[1]])}. Add row ${bad[0] + 1} to row ${t + 1} to bring that entry into the pivot’s row, then clear again.`,
+						`درایهٔ محوریِ ${num(p)} عددِ ${num(M[bad[0]][bad[1]])} را عاد نمی‌کند. سطر ${num(bad[0] + 1)} را به سطر ${num(t + 1)} اضافه می‌کنیم تا آن درایه به سطرِ درایهٔ محوری بیاید، و بعد دوباره پاک می‌کنیم.`
+					),
 					[t, t]
 				);
 				continue;
@@ -220,7 +246,14 @@ export function smithSteps(A0: number[][]): SnfResult {
 		}
 		if (M[t][t] < 0) {
 			done = t + 1;
-			push([{ kind: 'negRow', i: t }], `Multiply row ${t + 1} by −1 so that the diagonal entry is positive. It is now final.`, [t, t]);
+			push(
+				[{ kind: 'negRow', i: t }],
+				tr(
+					`Multiply row ${t + 1} by −1 so that the diagonal entry is positive. It is now final.`,
+					`سطر ${num(t + 1)} را در ${num(-1)} ضرب می‌کنیم تا درایهٔ قطری مثبت شود. کارِ این درایه تمام است.`
+				),
+				[t, t]
+			);
 		} else {
 			done = t + 1;
 			if (steps.length) {
@@ -234,7 +267,12 @@ export function smithSteps(A0: number[][]): SnfResult {
 	for (let t = 0; t < Math.min(m, n); t++) if (M[t][t]) diagonal.push(M[t][t]);
 	push(
 		[],
-		`Smith normal form reached: the diagonal is ${diagonal.join(', ') || 'empty'}${diagonal.length > 1 ? ', and each entry divides the next' : ''}.`,
+		tr(
+			`Smith normal form reached: the diagonal is ${diagonal.join(', ') || 'empty'}${diagonal.length > 1 ? ', and each entry divides the next' : ''}.`,
+			diagonal.length > 1
+				? `به فرم نرمال اسمیت رسیدیم: درایه‌های ناصفرِ قطر ${diagonal.map(num).join(' و ')} هستند و هر کدام بعدی را عاد می‌کند.`
+				: `به فرم نرمال اسمیت رسیدیم: ${diagonal.length ? `تنها درایهٔ ناصفرِ قطر ${num(diagonal[0])} است` : 'همهٔ درایه‌ها صفرند'}.`
+		),
 		null
 	);
 	steps[steps.length - 1].done = diagonal.length;

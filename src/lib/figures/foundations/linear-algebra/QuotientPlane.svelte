@@ -13,6 +13,7 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Handle from './Handle.svelte';
+	import { isFa, t } from '$lib/i18n';
 	import { makeView, clipLine, snap2, clamp, tfmt, add, mul, C, easeInOut, type V2 } from './geom';
 
 	const view = makeView(520, 340, 40, 260, 170);
@@ -76,6 +77,7 @@
 	// the label p + q: above the green line and to the right, clear of the sides of the parallelogram,
 	// unless the axis or its numbers would run through it
 	const sumOff = $derived<V2>(pq[1] > 0.05 || pq[1] < -0.95 ? [12, -20] : pq[1] > -0.25 ? [-26, -15] : [22, 16]);
+	const sumTeX = $derived(`{${tfmt(f(p))}} + ${f(q) < 0 ? `(${tfmt(f(q))})` : tfmt(f(q))} = ${tfmt(f(pq))}`);
 	const ticks = Array.from({ length: 13 }, (_, i) => i - 6).filter((n) => n !== 0);
 	// the numbers written on the axis; a line that repeats an earlier one is not numbered twice
 	const feet = $derived(
@@ -89,7 +91,10 @@
 </script>
 
 <div class="qp" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 {view.w} {view.h}" maxHeight={380} bind:svg label="The plane filled with faint gold lines, all parallel to a bold gold line W through the origin. Two draggable points p and q pick out a violet and a blue line; their sum p plus q picks out a green line. Each line meets the horizontal axis exactly once, at a point marked with its number, and the numbers of the first two lines add up to the number of the third.">
+	<Svg viewBox="0 0 {view.w} {view.h}" maxHeight={380} bind:svg label={t(
+			'The plane filled with faint gold lines, all parallel to a bold gold line W through the origin. Two draggable points p and q pick out a violet and a blue line; their sum p plus q picks out a green line. Each line meets the horizontal axis exactly once, at a point marked with its number, and the numbers of the first two lines add up to the number of the third.',
+			'صفحه‌ای پر از خط‌های طلاییِ کم‌رنگ، همه موازی با خط طلاییِ پررنگ W که از مبدأ می‌گذرد. دو نقطهٔ کشیدنیِ p و q یک خط بنفش و یک خط آبی را مشخص می‌کنند و مجموعشان، p به‌علاوهٔ q، یک خط سبز را. هر خط محور افقی را درست یک بار قطع می‌کند، در نقطه‌ای که عددش کنارش نوشته شده است، و عددهای دو خط اول روی هم عدد خط سوم می‌شوند.'
+		)}>
 		<!-- the family of cosets -->
 		{#each family as o (o.c)}
 			{@const s = seg(o.l)}
@@ -129,8 +134,8 @@
 			<SvgTeX x={view.X(pq[0]) + sumOff[0] * k} y={view.Y(pq[1]) + sumOff[1] * k} tex={'\\mathbf p+\\mathbf q'} color={C.green} size={14 * k} w={60 * k} />
 		{/if}
 
-		<Handle {view} {svg} pos={q} color={C.blue} label="the point q" onmove={setQ} />
-		<Handle {view} {svg} pos={p} color={C.violet} label="the point p" onmove={setP} />
+		<Handle {view} {svg} pos={q} color={C.blue} label={t('the point q', 'نقطهٔ q')} onmove={setQ} />
+		<Handle {view} {svg} pos={p} color={C.violet} label={t('the point p', 'نقطهٔ p')} onmove={setP} />
 		<SvgTeX x={view.X(p[0]) - 16 * k} y={view.Y(p[1]) - 16 * k} tex={'\\mathbf p'} color={C.violet} size={16 * k} w={24 * k} />
 		<SvgTeX x={view.X(q[0]) + 16 * k} y={view.Y(q[1]) + 16 * k} tex={'\\mathbf q'} color={C.blue} size={16 * k} w={24 * k} />
 	</Svg>
@@ -138,12 +143,28 @@
 
 <div class="read ui">
 	<div class="eqs">
-		<span><TeX tex={`\\textcolor{${C.violet}}{\\mathbf p + W}\\ \\text{meets the axis at}\\ {${tfmt(f(p))}}`} /></span>
-		<span><TeX tex={`\\textcolor{${C.blue}}{\\mathbf q + W}\\ \\text{at}\\ {${tfmt(f(q))}}`} /></span>
-		<span><TeX tex={`\\textcolor{${C.green}}{(\\mathbf p + \\mathbf q) + W}\\ \\text{at}\\ {${tfmt(f(p))}} + ${f(q) < 0 ? `(${tfmt(f(q))})` : tfmt(f(q))} = ${tfmt(f(pq))}`} /></span>
+		{#if isFa()}
+			<span><TeX tex={`\\textcolor{${C.violet}}{\\mathbf p + W}`} /> محور را در <TeX tex={tfmt(f(p))} /> قطع می‌کند،</span>
+			<span><TeX tex={`\\textcolor{${C.blue}}{\\mathbf q + W}`} /> در <TeX tex={tfmt(f(q))} />،</span>
+			<span>و <TeX tex={`\\textcolor{${C.green}}{(\\mathbf p + \\mathbf q) + W}`} /> در <TeX tex={sumTeX} /></span>
+		{:else}
+			<span><TeX tex={`\\textcolor{${C.violet}}{\\mathbf p + W}\\ \\text{meets the axis at}\\ {${tfmt(f(p))}}`} /></span>
+			<span><TeX tex={`\\textcolor{${C.blue}}{\\mathbf q + W}\\ \\text{at}\\ {${tfmt(f(q))}}`} /></span>
+			<span><TeX tex={`\\textcolor{${C.green}}{(\\mathbf p + \\mathbf q) + W}\\ \\text{at}\\ ${sumTeX}`} /></span>
+		{/if}
 	</div>
 	<p>
-		{#if same}
+		{#if isFa()}
+			{#if same}
+				<strong class="g">همان خط!</strong> تفاضل <TeX tex={'\\mathbf p'} /> و <TeX tex={'\\mathbf q'} /> برابر
+				<TeX tex={`(${tfmt(p[0] - q[0])},\\ ${tfmt(p[1] - q[1])})`} /> است که در <TeX tex={'W'} /> قرار دارد، پس
+				<TeX tex={'\\mathbf p + W = \\mathbf q + W'} />: این دو در خارج‌قسمت یک عضوِ واحدند.
+			{:else}
+				هر خط موازی با <TeX tex={'W'} /> <em>یک</em> عضوِ <TeX tex={'\\mathbb R^2/W'} /> است و محور افقی را درست یک بار قطع می‌کند: خطی که از
+				<TeX tex={'(x, y)'} /> می‌گذرد در عددِ <TeX tex={'x - 2y'} />. جمع کردن خط‌ها این عددها را جمع می‌کند، پس خارج‌قسمت درست مثل خط اعداد
+				رفتار می‌کند: <TeX tex={'\\mathbb R^2/W \\cong \\mathbb R'} />.
+			{/if}
+		{:else if same}
 			<strong class="g">Same line!</strong> <TeX tex={'\\mathbf p'} /> and <TeX tex={'\\mathbf q'} /> differ by
 			<TeX tex={`(${tfmt(p[0] - q[0])},\\ ${tfmt(p[1] - q[1])})`} />, which lies in <TeX tex={'W'} />, so
 			<TeX tex={'\\mathbf p + W = \\mathbf q + W'} />: in the quotient they are one and the same element.
@@ -155,8 +176,8 @@
 	</p>
 </div>
 <Controls>
-	<Button variant="subtle" onclick={slide}>Slide p along its line</Button>
-	<Button variant="subtle" onclick={joinP}>Put q on p’s line</Button>
+	<Button variant="subtle" onclick={slide}>{t('Slide p along its line', 'لغزاندن p روی خطش')}</Button>
+	<Button variant="subtle" onclick={joinP}>{t('Put q on p’s line', 'گذاشتن q روی خطِ p')}</Button>
 </Controls>
 
 <style>

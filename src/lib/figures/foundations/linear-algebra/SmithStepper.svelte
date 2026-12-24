@@ -6,39 +6,40 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { smithSteps, cokernelTeX, kernelTeX } from './smithsteps';
+	import { isFa, isolateMath, num, t } from '$lib/i18n';
 
-	const presets = {
+	const presets = $derived({
 		parity: {
-			label: 'parity',
+			label: t('parity', 'زوجیت'),
 			A: [
 				[1, 1],
 				[1, -1]
 			]
 		},
 		six: {
-			label: 'ℤ/2 ⊕ ℤ/3',
+			label: t('ℤ/2 ⊕ ℤ/3', '\u2066ℤ/2 ⊕ ℤ/3\u2069'),
 			A: [
 				[2, 0],
 				[0, 3]
 			]
 		},
 		wide: {
-			label: '2 × 3',
+			label: t('2 × 3', '\u2066۲ × ۳\u2069'),
 			A: [
 				[1, 2, 3],
 				[4, 5, 6]
 			]
 		},
 		big: {
-			label: '3 × 3',
+			label: t('3 × 3', '\u2066۳ × ۳\u2069'),
 			A: [
 				[2, 4, 4],
 				[-6, 6, 12],
 				[10, -4, -16]
 			]
 		}
-	} as const;
-	type Key = keyof typeof presets;
+	});
+	type Key = 'parity' | 'six' | 'wide' | 'big';
 
 	let key = $state<Key>('parity');
 	let step = $state(0);
@@ -68,7 +69,9 @@
 		if (cur.pivot && cur.pivot[0] === i && cur.pivot[1] === j) return 'pivot';
 		return undefined;
 	}
-	const labels = $derived(res.steps.map((_, i) => (i === 0 ? 'Start' : i === res.steps.length - 1 ? 'Done' : `Step ${i}`)));
+	const labels = $derived(res.steps.map((_, i) => 
+			i === 0 ? t('Start', 'آغاز') : i === res.steps.length - 1 ? t('Done', 'پایان') : t(`Step ${i}`, `گام ${num(i)}`)
+		));
 	const diagTeX = $derived(`\\operatorname{diag}(${res.diagonal.join(',\\,') || '\\,'})`);
 	const torsion = $derived(res.diagonal.filter((d) => d > 1));
 </script>
@@ -77,7 +80,7 @@
 	<div class="top ui">
 		<Segmented
 			bind:value={key}
-			label="integer matrix"
+			label={t('integer matrix', 'ماتریس صحیح')}
 			options={(Object.keys(presets) as Key[]).map((k) => ({ value: k, label: presets[k].label }))}
 		/>
 	</div>
@@ -86,9 +89,9 @@
 		{#if cur.tex}
 			<TeX tex={cur.tex} />
 		{:else if step === 0}
-			<span class="muted ui">start</span>
+			<span class="muted ui">{t('start', 'آغاز')}</span>
 		{:else}
-			<span class="muted ui">Smith normal form</span>
+			<span class="muted ui">{t('Smith normal form', 'فرم نرمال اسمیت')}</span>
 		{/if}
 	</div>
 
@@ -101,29 +104,37 @@
 	{#if last}
 		<div class="summary ui">
 			<div class="s-row">
-				<span class="k">diagonal</span>
+				<span class="k">{t('diagonal', 'قطر')}</span>
 				<span class="v"><TeX tex={diagTeX} /></span>
 			</div>
 			<div class="s-row">
-				<span class="k rose">cokernel</span>
+				<span class="k rose">{t('cokernel', 'هم‌هسته')}</span>
 				<span class="v">
 					<TeX tex={`\\mathbb Z^{${res.rows}} / \\operatorname{im} A \\;\\cong\\; ${cokernelTeX(res.diagonal, res.rows)}`} />
-					{#if torsion.length}<span class="tor">torsion: <TeX tex={torsion.map((d) => `\\mathbb Z/${d}`).join(' \\oplus ')} /></span>{/if}
+					{#if torsion.length}<span class="tor">{t('torsion:', 'تاب:')} <TeX tex={torsion.map((d) => `\\mathbb Z/${d}`).join(' \\oplus ')} /></span>{/if}
 				</span>
 			</div>
 			{#if order !== null}
 				<div class="s-row">
-					<span class="k">check</span>
-					<span class="v"><TeX tex={`${res.diagonal.join(' \\cdot ')} = ${order} = |\\det A|`} />, the number of elements of the cokernel</span>
+					<span class="k">{t('check', 'آزمون')}</span>
+					<span class="v"><TeX tex={`${res.diagonal.join(' \\cdot ')} = ${order} = |\\det A|`} />{t(', the number of elements of the cokernel', '، تعداد عضوهای هم‌هسته')}</span>
 				</div>
 			{/if}
 			<div class="s-row">
-				<span class="k gold">kernel</span>
+				<span class="k gold">{t('kernel', 'هسته')}</span>
 				<span class="v"><TeX tex={`\\ker A \\;\\cong\\; ${kernelTeX(res.diagonal.length, res.cols)}`} /></span>
 			</div>
 			<div class="s-row">
-				<span class="k">over ℚ</span>
-				<span class="v">the rank is still {res.diagonal.length}, but every <TeX tex={'d_i'} /> could be divided down to 1, and the torsion would vanish without a trace.</span>
+				<span class="k">{t('over ℚ', isolateMath('روی ℚ'))}</span>
+				<span class="v">
+					{#if isFa()}
+						رتبه همچنان {num(res.diagonal.length)} است، ولی هر <TeX tex={'d_i'} /> را می‌شد با تقسیم به ۱ رساند و تاب بی‌هیچ ردّی ناپدید
+						می‌شد.
+					{:else}
+						the rank is still {res.diagonal.length}, but every <TeX tex={'d_i'} /> could be divided down to 1, and the torsion would
+						vanish without a trace.
+					{/if}
+				</span>
 			</div>
 		</div>
 	{/if}

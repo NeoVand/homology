@@ -15,6 +15,7 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import { analyse, applyPresses, bits, popcount, pressMask, puzzle, HEART, QUIET_5 } from './lightsout';
 	import Mark from '$lib/components/ui/Mark.svelte';
+	import { isFa, num, t } from '$lib/i18n';
 
 	let { mode = 'full', size = 5 }: { mode?: 'play' | 'full'; size?: 3 | 4 | 5 } = $props();
 
@@ -144,17 +145,13 @@
 		quietIdx = (quietIdx + 1) % (quietList.length + 1);
 		if (quietIdx === quietList.length) quietIdx = -1;
 	}
-	const sizeOptions: { value: 3 | 4 | 5; label: string }[] = [
-		{ value: 3, label: '3 × 3' },
-		{ value: 4, label: '4 × 4' },
-		{ value: 5, label: '5 × 5' }
-	];
+	const sizeOptions = $derived(([3, 4, 5] as const).map((k) => ({ value: k, label: `${num(k)} × ${num(k)}` })));
 	const pow = (k: number) => `2^{${k}}`;
 </script>
 
 <div class="lo" class:play={mode === 'play'}>
 	<div class="boardwrap">
-		<div class="board" style="--n:{n}" role="grid" aria-label="Lights Out board, {n} by {n}">
+		<div class="board" style="--n:{n}" role="grid" aria-label={t(`Lights Out board, ${n} by ${n}`, `تختهٔ بازی چراغ‌ها، ${num(n)} در ${num(n)}`)}>
 			{#each cells as i (i)}
 				{@const on = ((board >>> i) & 1) === 1}
 				<button
@@ -165,7 +162,10 @@
 					class:quiet={((quiet >>> i) & 1) === 1}
 					class:check={((highlight >>> i) & 1) === 1}
 					class:col={hoverCell >= 0 && showMatrix && ((pressMask(n, hoverCell) >>> i) & 1) === 1}
-					aria-label="row {Math.floor(i / n) + 1}, column {(i % n) + 1}: light {on ? 'on' : 'off'}"
+					aria-label={t(
+						`row ${Math.floor(i / n) + 1}, column ${(i % n) + 1}: light ${on ? 'on' : 'off'}`,
+						`سطر ${num(Math.floor(i / n) + 1)}، ستون ${num((i % n) + 1)}: چراغ ${on ? 'روشن' : 'خاموش'}`
+					)}
 					onclick={() => click(i)}
 					onpointerenter={() => (hoverCell = i)}
 					onpointerleave={(e) => e.pointerType === 'mouse' && (hoverCell = -1)}
@@ -179,22 +179,36 @@
 		<div class="status ui">
 			{#if mode === 'play'}
 				{#if lit === 0 && moves === 0}
-					<span>All dark. Ask for a new puzzle, or press lights to make your own.</span>
+					<span
+						>{t(
+							'All dark. Ask for a new puzzle, or press lights to make your own.',
+							'همه خاموش‌اند. معمای تازه‌ای بخواهید، یا با فشار دادن چراغ‌ها خودتان معمایی بسازید.'
+						)}</span
+					>
 				{:else if lit === 0}
-					<span class="win">All dark, in {moves} press{moves === 1 ? '' : 'es'}!</span>
-					{#if best !== null}{moves > best ? `It can be done in ${best}.` : 'That is the fewest possible.'}{/if}
+					<span class="win">{t(`All dark, in ${moves} press${moves === 1 ? '' : 'es'}!`, `همه خاموش شدند، با ${num(moves)} فشار!`)}</span>
+					{#if best !== null}{moves > best
+							? t(`It can be done in ${best}.`, `با ${num(best)} فشار هم می‌شود.`)
+							: t('That is the fewest possible.', 'با کمتر از این نمی‌شود.')}{/if}
 				{:else}
 					<span>
-						{lit} light{lit === 1 ? '' : 's'} on · {moves} press{moves === 1 ? '' : 'es'} so far
-						{#if best !== null}· can be done in {best}{/if}
+						{t(
+							`${lit} light${lit === 1 ? '' : 's'} on · ${moves} press${moves === 1 ? '' : 'es'} so far`,
+							`${num(lit)} چراغ روشن · تا اینجا ${num(moves)} فشار`
+						)}
+						{#if best !== null}· {t(`can be done in ${best}`, `با ${num(best)} فشار حل می‌شود`)}{/if}
 					</span>
 				{/if}
 			{:else if lit === 0}
-				<span class="win">All lights off.</span>
+				<span class="win">{t('All lights off.', 'همهٔ چراغ‌ها خاموش‌اند.')}</span>
 			{:else if solvable}
-				<span class="okc">Solvable</span> · fewest presses: {popcount(A.solveMinimal(board) ?? 0)}
+				<span class="okc">{t('Solvable', 'حل‌شدنی')}</span> · {t('fewest presses:', 'کمترین تعداد فشار:')}
+				{num(popcount(A.solveMinimal(board) ?? 0))}
 			{:else}
-				<span class="bad">Not solvable</span> · fails check{failing.length > 1 ? 's' : ''} {failing.map((i) => i + 1).join(', ')}
+				<span class="bad">{t('Not solvable', 'حل‌نشدنی')}</span> · {t(
+					`fails check${failing.length > 1 ? 's' : ''} ${failing.map((i) => i + 1).join(', ')}`,
+					`در آزمون ${failing.map((i) => num(i + 1)).join('، ')} رد می‌شود`
+				)}
 			{/if}
 		</div>
 	</div>
@@ -202,11 +216,20 @@
 	{#if mode === 'full'}
 		<div class="side ui">
 			<div class="facts">
-				<TeX
-					tex={`\\text{rank } ${A.rank},\\quad \\text{nullity } ${A.nullity}`}
-				/>
+				{#if isFa()}
+					رتبه <TeX tex={String(A.rank)} />، پوچی <TeX tex={String(A.nullity)} />
+				{:else}
+					<TeX tex={`\\text{rank } ${A.rank},\\quad \\text{nullity } ${A.nullity}`} />
+				{/if}
 				<div class="sub">
-					{#if A.nullity === 0}
+					{#if isFa()}
+						{#if A.nullity === 0}
+							هر <TeX tex={pow(N)} /> آرایش حل‌شدنی است، و هر کدام درست به یک راه.
+						{:else}
+							آرایش‌های حل‌شدنی: <TeX tex={pow(A.rank)} /> تا از <TeX tex={pow(N)} /> تا، یعنی از هر {num(2 ** A.nullity)} آرایش یکی.
+							هر آرایشِ حل‌شدنی <TeX tex={`${pow(A.nullity)} = ${2 ** A.nullity}`} /> جواب دارد.
+						{/if}
+					{:else if A.nullity === 0}
 						Every one of the <TeX tex={pow(N)} /> boards is solvable, in exactly one way.
 					{:else}
 						Solvable boards: <TeX tex={pow(A.rank)} /> of <TeX tex={pow(N)} />, that is one in {2 ** A.nullity}. Each
@@ -217,7 +240,7 @@
 
 			{#if checks.length}
 				<div class="checks">
-					<div class="h">Parity checks</div>
+					<div class="h">{t('Parity checks', 'آزمون‌های زوجیت')}</div>
 					{#each checks as q, k (k)}
 						<button
 							class="chk"
@@ -228,26 +251,36 @@
 							onpointerleave={() => (hoverCheck = -1)}
 							onclick={() => (pinnedCheck = pinnedCheck === k ? -1 : k)}
 						>
-							<span class="nm">check {k + 1}</span>
-							<span class="ct">{counts[k]} of {popcount(q)} cells lit</span>
-							<span class="verdict">{counts[k] % 2 === 0 ? 'even' : 'odd'} <Mark ok={counts[k] % 2 === 0} size={12} /></span>
+							<span class="nm">{t('check', 'آزمون')} {num(k + 1)}</span>
+							<span class="ct">{t(`${counts[k]} of ${popcount(q)} cells lit`, `${num(counts[k])} از ${num(popcount(q))} خانه روشن`)}</span>
+							<span class="verdict">{counts[k] % 2 === 0 ? t('even', 'زوج') : t('odd', 'فرد')} <Mark ok={counts[k] % 2 === 0} size={12} /></span>
 						</button>
 					{/each}
-					<div class="hint">Point at (or tap) a check to outline its cells. A board is solvable exactly when every check is even.</div>
+					<div class="hint">
+						{t(
+							'Point at (or tap) a check to outline its cells. A board is solvable exactly when every check is even.',
+							'روی یک آزمون بروید (یا به آن ضربه بزنید) تا دور خانه‌هایش خط کشیده شود. یک آرایش درست وقتی حل‌شدنی است که همهٔ آزمون‌ها زوج باشند.'
+						)}
+					</div>
 				</div>
 			{/if}
 
 			{#if quietList.length}
 				<div class="quietbox">
-					<div class="h">Quiet patterns (the kernel)</div>
+					<div class="h">{t('Quiet patterns (the kernel)', 'الگوهای بی‌اثر (هسته)')}</div>
 					<div class="qrow">
 						<Button variant="ghost" onclick={nextQuiet}>
-							{quietIdx < 0 ? 'Show a quiet pattern' : `Pattern ${quietIdx + 1} of ${quietList.length}`}
+							{quietIdx < 0
+								? t('Show a quiet pattern', 'نمایش یک الگوی بی‌اثر')
+								: t(`Pattern ${quietIdx + 1} of ${quietList.length}`, `الگوی ${num(quietIdx + 1)} از ${num(quietList.length)}`)}
 						</Button>
-						<Button variant="subtle" onclick={() => pressSequence(quiet)} disabled={quietIdx < 0 || busy}>Press it</Button>
+						<Button variant="subtle" onclick={() => pressSequence(quiet)} disabled={quietIdx < 0 || busy}>{t('Press it', 'فشار دادن الگو')}</Button>
 					</div>
 					<div class="hint">
-						Pressing every gold-dotted button changes nothing at all: each light is switched an even number of times.
+						{t(
+							'Pressing every gold-dotted button changes nothing at all: each light is switched an even number of times.',
+							'فشار دادنِ همهٔ دکمه‌هایی که نقطهٔ طلایی دارند هیچ چیز را عوض نمی‌کند: هر چراغ به تعداد زوج بار روشن و خاموش می‌شود.'
+						)}
 					</div>
 				</div>
 			{/if}
@@ -257,8 +290,17 @@
 
 {#if mode === 'full' && showMatrix}
 	<div class="xray ui">
-		<div class="h">The matrix <TeX tex={'A'} /> ({N} × {N}): column <TeX tex={'j'} /> = the lights switched by button <TeX tex={'j'} /></div>
-		<svg viewBox="0 0 {N * 10 + 2} {N * 10 + 2}" class="mat" role="img" aria-label="The {N} by {N} Lights Out matrix; point at a cell of the board to highlight its column">
+		<div class="h">
+			{#if isFa()}
+				ماتریس <TeX tex={'A'} /> ({num(N)} × {num(N)}): ستون <TeX tex={'j'} /> = چراغ‌هایی که دکمهٔ <TeX tex={'j'} /> عوض می‌کند
+			{:else}
+				The matrix <TeX tex={'A'} /> ({N} × {N}): column <TeX tex={'j'} /> = the lights switched by button <TeX tex={'j'} />
+			{/if}
+		</div>
+		<svg viewBox="0 0 {N * 10 + 2} {N * 10 + 2}" class="mat" role="img" aria-label={t(
+				`The ${N} by ${N} Lights Out matrix; point at a cell of the board to highlight its column`,
+				`ماتریس ${num(N)} در ${num(N)} بازی چراغ‌ها؛ روی خانه‌ای از تخته بروید تا ستونش روشن شود`
+			)}>
 			{#each cells as i (i)}
 				{#each cells as j (j)}
 					{@const one = ((pressMask(n, j) >>> i) & 1) === 1}
@@ -274,31 +316,39 @@
 				{/each}
 			{/each}
 		</svg>
-		<div class="hint">Point at (or tap) a cell of the board: its column lights up. <TeX tex={'A'} /> is symmetric: flipping the picture across its diagonal changes nothing.</div>
+		<div class="hint">
+			{#if isFa()}
+				روی خانه‌ای از تخته بروید (یا به آن ضربه بزنید): ستونِ آن روشن می‌شود. <TeX tex={'A'} /> متقارن است: اگر تصویر را نسبت به
+				قطرش برگردانید، هیچ چیز عوض نمی‌شود.
+			{:else}
+				Point at (or tap) a cell of the board: its column lights up. <TeX tex={'A'} /> is symmetric: flipping the picture across its
+				diagonal changes nothing.
+			{/if}
+		</div>
 	</div>
 {/if}
 
 <Controls>
-	<Segmented value={n} options={sizeOptions} label="board size" onchange={(v) => setSize(v)} />
+	<Segmented value={n} options={sizeOptions} label={t('board size', 'اندازهٔ تخته')} onchange={(v) => setSize(v)} />
 	{#if mode === 'full'}
 		<Segmented
 			bind:value={tool}
-			label="what a click does"
+			label={t('what a click does', 'کارِ هر کلیک')}
 			options={[
-				{ value: 'press', label: 'press buttons' },
-				{ value: 'paint', label: 'paint lights' }
+				{ value: 'press', label: t('press buttons', 'فشار دادن دکمه‌ها') },
+				{ value: 'paint', label: t('paint lights', 'چیدن چراغ‌ها') }
 			]}
 		/>
 	{/if}
-	<Button variant="subtle" onclick={mode === 'play' ? nextPuzzle : randomSolvable}>New puzzle</Button>
+	<Button variant="subtle" onclick={mode === 'play' ? nextPuzzle : randomSolvable}>{t('New puzzle', 'معمای تازه')}</Button>
 	{#if mode === 'full'}
-		<Button variant="subtle" onclick={randomBoard}>Any random board</Button>
+		<Button variant="subtle" onclick={randomBoard}>{t('Any random board', 'آرایش تصادفی')}</Button>
 	{/if}
-	<Button variant="subtle" onclick={clear}>Clear</Button>
+	<Button variant="subtle" onclick={clear}>{t('Clear', 'پاک کردن')}</Button>
 	{#if mode === 'full'}
-		<Button variant="gold" onclick={solveIt} disabled={!solvable || lit === 0 || busy}>Solve it</Button>
-		<Toggle bind:checked={showSol} label="show the presses" />
-		<Toggle bind:checked={showMatrix} label="X-ray: show the matrix" />
+		<Button variant="gold" onclick={solveIt} disabled={!solvable || lit === 0 || busy}>{t('Solve it', 'حل کردن')}</Button>
+		<Toggle bind:checked={showSol} label={t('show the presses', 'نمایش فشارها')} />
+		<Toggle bind:checked={showMatrix} label={t('X-ray: show the matrix', 'پرتو ایکس: نمایش ماتریس')} />
 	{/if}
 </Controls>
 

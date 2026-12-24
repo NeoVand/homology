@@ -1,6 +1,7 @@
 <script lang="ts">
 	// A draggable point inside an SVG drawn with a `View` from geom.ts.
 	// Large invisible hit area for fingers, arrow keys for keyboards.
+	import { t } from '$lib/i18n';
 	import { svgCoords, type V2, type View } from './geom';
 
 	let {
@@ -70,7 +71,7 @@
 	role="slider"
 	tabindex="0"
 	aria-label={label}
-	aria-roledescription="draggable point; arrow keys move it"
+	aria-roledescription={t('draggable point; arrow keys move it', 'نقطهٔ کشیدنی؛ با کلیدهای جهت‌دار جابه‌جا می‌شود')}
 	aria-valuenow={pos[0]}
 	aria-valuetext="({pos[0].toFixed(2)}, {pos[1].toFixed(2)})"
 	style="--hc:{color}"

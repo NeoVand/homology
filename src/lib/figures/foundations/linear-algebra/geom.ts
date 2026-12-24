@@ -101,6 +101,9 @@ export function fmt(x: number, digits = 2): string {
 }
 
 /** The same for TeX (ASCII minus, which KaTeX typesets as a proper minus). */
+/** A Persian word under a brace: its letters are taller than KaTeX expects, so an invisible strut keeps them off the brace. */
+export const underWord = (w: string) => String.raw`\text{\rule[-0.35em]{0pt}{1.2em}${w}}`;
+
 export function tfmt(x: number, digits = 2): string {
 	if (Math.abs(x) < 1e-9) return '0';
 	return String(Number(x.toFixed(digits)));

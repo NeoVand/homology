@@ -13,7 +13,9 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Handle from './Handle.svelte';
 	import Arrow from './Arrow.svelte';
-	import { makeView, clipLine, lerp2, snap2, clamp, matTeX, tfmt, C, easeInOut, len, mul, add, type V2 } from './geom';
+	// (t is the time of the animation here)
+	import { isFa, num, t as tr } from '$lib/i18n';
+	import { makeView, clipLine, lerp2, snap2, clamp, matTeX, tfmt, C, easeInOut, len, mul, add, underWord, type V2 } from './geom';
 
 	const view = makeView(480, 480, 52);
 	let svg = $state<SVGSVGElement>();
@@ -144,15 +146,15 @@
 		raf = requestAnimationFrame(step);
 	}
 
-	const presets: { label: string; c1: V2; c2: V2 }[] = [
-		{ label: 'Identity', c1: [1, 0], c2: [0, 1] },
-		{ label: 'Rotate 90°', c1: [0, 1], c2: [-1, 0] },
-		{ label: 'Shear', c1: [1, 0], c2: [1, 1] },
-		{ label: 'Stretch', c1: [2, 0], c2: [0, 0.5] },
-		{ label: 'Reflect', c1: [0, 1], c2: [1, 0] },
-		{ label: 'Flatten', c1: [1, 2], c2: [2, 4] },
-		{ label: 'Zero', c1: [0, 0], c2: [0, 0] }
-	];
+	const presets = $derived<{ label: string; c1: V2; c2: V2 }[]>([
+		{ label: tr('Identity', 'همانی'), c1: [1, 0], c2: [0, 1] },
+		{ label: tr('Rotate 90°', 'چرخش ۹۰ درجه'), c1: [0, 1], c2: [-1, 0] },
+		{ label: tr('Shear', 'کج کردن'), c1: [1, 0], c2: [1, 1] },
+		{ label: tr('Stretch', 'کشیدن'), c1: [2, 0], c2: [0, 0.5] },
+		{ label: tr('Reflect', 'بازتاب'), c1: [0, 1], c2: [1, 0] },
+		{ label: tr('Flatten', 'تخت کردن'), c1: [1, 2], c2: [2, 4] },
+		{ label: tr('Zero', 'صفر'), c1: [0, 0], c2: [0, 0] }
+	]);
 
 	const matrixTeX = $derived('A = ' + matTeX(c1, c2, [C.violet, C.blue], 2));
 	const detTeX = $derived(
@@ -183,7 +185,10 @@
 			viewBox="0 0 {view.w} {view.h}"
 			maxHeight={520}
 			bind:svg
-			label="A square grid in the plane, deformed by a linear map. Two draggable arrows show where the basis vectors e1 and e2 land; when they line up, the plane flattens onto a teal line (the image) and a gold line (the kernel) is crushed to the origin."
+			label={tr(
+				'A square grid in the plane, deformed by a linear map. Two draggable arrows show where the basis vectors e1 and e2 land; when they line up, the plane flattens onto a teal line (the image) and a gold line (the kernel) is crushed to the origin.',
+				'شبکه‌ای مربعی در صفحه که نگاشتی خطی شکلش را عوض می‌کند. دو پیکان کشیدنی نشان می‌دهند که بردارهای پایهٔ e1 و e2 کجا می‌نشینند؛ وقتی هر دو روی یک خط بیفتند، صفحه روی خطی فیروزه‌ای (نگاره) تخت می‌شود و خطی طلایی (هسته) در مبدأ فشرده می‌شود.'
+			)}
 		>
 			<defs>
 				<radialGradient id="lmp-vignette" cx="50%" cy="50%" r="70%">
@@ -235,7 +240,7 @@
 						y2={view.Y(imageLine[1][1])}
 					/>
 				</g>
-				<text class="tag teal" x={view.X(imgTag[0])} y={view.Y(imgTag[1])} style:font-size="{12 * lk}px" text-anchor="middle" dominant-baseline="central">image</text>
+				<text class="tag teal" x={view.X(imgTag[0])} y={view.Y(imgTag[1])} style:font-size="{12 * lk}px" text-anchor="middle" dominant-baseline="central">{tr('image', 'نگاره')}</text>
 			{/if}
 
 			{#if rank === 1 && ghostKernel && kernelNow}
@@ -263,7 +268,7 @@
 				{#each kernelDots as d, i (i)}
 					<circle class="ker-dot" cx={view.X(d[0])} cy={view.Y(d[1])} r="3.6" />
 				{/each}
-				<text class="tag gold" x={view.X(kerTag[0])} y={view.Y(kerTag[1])} style:font-size="{12 * lk}px" text-anchor="middle" dominant-baseline="central">kernel</text>
+				<text class="tag gold" x={view.X(kerTag[0])} y={view.Y(kerTag[1])} style:font-size="{12 * lk}px" text-anchor="middle" dominant-baseline="central">{tr('kernel', 'هسته')}</text>
 			{/if}
 
 			<!-- the origin: where the kernel goes -->
@@ -283,33 +288,50 @@
 
 			<rect x="0" y="0" width={view.w} height={view.h} fill="url(#lmp-vignette)" pointer-events="none" />
 
-			<Handle {view} {svg} pos={m1} color={C.violet} label="where e1 lands: first column of A" onmove={(w) => setCol(1, w)} />
-			<Handle {view} {svg} pos={m2} color={C.blue} label="where e2 lands: second column of A" onmove={(w) => setCol(2, w)} />
+			<Handle {view} {svg} pos={m1} color={C.violet} label={tr('where e1 lands: first column of A', 'جایی که e1 می‌نشیند: ستون اول A')} onmove={(w) => setCol(1, w)} />
+			<Handle {view} {svg} pos={m2} color={C.blue} label={tr('where e2 lands: second column of A', 'جایی که e2 می‌نشیند: ستون دوم A')} onmove={(w) => setCol(2, w)} />
 		</Svg>
 	</div>
 
 	<div class="side ui">
 		<div class="mat"><TeX tex={matrixTeX} display /></div>
 		<p class="cols">
-			<span class="v">Column 1</span> = where <TeX tex={'\\mathbf e_1'} /> lands. <span class="b">Column 2</span> = where
-			<TeX tex={'\\mathbf e_2'} /> lands.
+			{#if isFa()}
+				<span class="v">ستون ۱</span>: جایی که <TeX tex={'\\mathbf e_1'} /> می‌نشیند.<br /><span class="b">ستون ۲</span>: جایی که
+				<TeX tex={'\\mathbf e_2'} /> می‌نشیند.
+			{:else}
+				<span class="v">Column 1</span> = where <TeX tex={'\\mathbf e_1'} /> lands. <span class="b">Column 2</span> = where
+				<TeX tex={'\\mathbf e_2'} /> lands.
+			{/if}
 		</p>
 		<div class="det"><TeX tex={detTeX} /></div>
 
-		<div class="dims" aria-label="rank {rank}, nullity {2 - rank}">
+		<div class="dims" aria-label={tr(`rank ${rank}, nullity ${2 - rank}`, `رتبه ${num(rank)}، پوچی ${num(2 - rank)}`)}>
 			<div class="dimrow">
-				<span class="dimlbl">the two input directions:</span>
+				<span class="dimlbl">{tr('the two input directions:', 'دو راستای ورودی:')}</span>
 				{#each [0, 1] as i (i)}
-					<span class="cell" class:img={i < rank} class:ker={i >= rank}>{i < rank ? 'survives' : 'crushed'}</span>
+					<span class="cell" class:img={i < rank} class:ker={i >= rank}>{i < rank ? tr('survives', 'می‌ماند') : tr('crushed', 'فشرده می‌شود')}</span>
 				{/each}
 			</div>
 			<div class="dimtext">
-				<TeX tex={`2 = \\underbrace{${rank}}_{\\text{rank}} + \\underbrace{${2 - rank}}_{\\text{nullity}}`} />
+				<TeX tex={`2 = \\underbrace{${rank}}_{${tr('\\text{rank}', underWord('رتبه'))}} + \\underbrace{${2 - rank}}_{${tr('\\text{nullity}', underWord('پوچی'))}}`} />
 			</div>
 		</div>
 
 		<p class="explain">
-			{#if rank === 2}
+			{#if isFa()}
+				{#if rank === 2}
+					هیچ چیز تخت نمی‌شود: ورودی‌های متفاوت به جاهای متفاوت می‌روند. هسته فقط <TeX tex={'\\{\\mathbf 0\\}'} /> است و نگاره
+					کل صفحه.
+					{#if det < 0}دترمینان منفی است: نگاشت، صفحه را مثل آینه پشت‌ورو هم می‌کند.{/if}
+				{:else if rank === 1}
+					ستون‌ها روی یک خط‌اند، پس کل صفحه روی <span class="t">خط فیروزه‌ایِ نگاره</span> تخت می‌شود.
+					<span class="g">خط طلاییِ هسته</span> در تک‌نقطهٔ <TeX tex={'\\mathbf 0'} /> فشرده می‌شود. نگاشت را در پایین پخش کنید تا
+					این را ببینید.
+				{:else}
+					همهٔ بردارها به <TeX tex={'\\mathbf 0'} /> می‌روند: نگاره یک نقطهٔ تنهاست و هسته کل صفحه.
+				{/if}
+			{:else if rank === 2}
 				Nothing is flattened: different inputs land in different places. The kernel is just
 				<TeX tex={'\\{\\mathbf 0\\}'} />, and the image is the whole plane.
 				{#if det < 0}The determinant is negative: the map also flips the plane over, like a mirror.{/if}
@@ -326,11 +348,11 @@
 
 <Controls>
 	<div class="presets">
-		{#each presets as p (p.label)}
+		{#each presets as p, i (i)}
 			<Button variant="subtle" onclick={() => animateTo(p.c1, p.c2)}>{p.label}</Button>
 		{/each}
 	</div>
-	<Timeline bind:value={t} bind:playing duration={1.4} from="before" to="after" label="Applying the map to the plane" />
+	<Timeline bind:value={t} bind:playing duration={1.4} from={tr('before', 'پیش')} to={tr('after', 'پس')} label={tr('Applying the map to the plane', 'اثر دادن نگاشت بر صفحه')} />
 </Controls>
 
 <style>

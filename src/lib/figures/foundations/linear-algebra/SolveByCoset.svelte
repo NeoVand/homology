@@ -14,6 +14,7 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Handle from './Handle.svelte';
 	import Arrow from './Arrow.svelte';
+	import { isFa, isolateMath, t as tr } from '$lib/i18n';
 	import { makeView, clipLine, snap2, clamp, tfmt, C, type V2 } from './geom';
 
 	const view = makeView(300, 300, 33);
@@ -77,8 +78,13 @@
 
 <div class="sbc" bind:clientWidth={cw}>
 	<div class="pane">
-		<div class="ttl ui">input space: the <TeX tex={'\\mathbf x'} />’s</div>
-		<Svg viewBox="0 0 {view.w} {view.h}" maxHeight={330} bind:svg={svgL} label="The input plane. A solid gold line through the origin is the kernel of A. When b is reachable, a dashed pale-gold line parallel to it holds all solutions of A x = b. A violet point x can be dragged.">
+		<div class="ttl ui" dir={isFa() ? 'rtl' : 'ltr'}>
+			{#if isFa()}فضای ورودی: بردارهای <TeX tex={'\\mathbf x'} />{:else}input space: the <TeX tex={'\\mathbf x'} />’s{/if}
+		</div>
+		<Svg viewBox="0 0 {view.w} {view.h}" maxHeight={330} bind:svg={svgL} label={tr(
+				'The input plane. A solid gold line through the origin is the kernel of A. When b is reachable, a dashed pale-gold line parallel to it holds all solutions of A x = b. A violet point x can be dragged.',
+				isolateMath('صفحهٔ ورودی. خط طلاییِ پُر که از مبدأ می‌گذرد هستهٔ A است. وقتی b دست‌یافتنی باشد، خط‌چینی به رنگ طلاییِ کم‌رنگ و موازی با آن همهٔ جواب‌های A x = b را در بر دارد. نقطهٔ بنفش x را می‌توان کشید.')
+			)}>
 			{#each grid as g, i (i)}
 				<line x1={g.x1} y1={g.y1} x2={g.x2} y2={g.y2} class="grid" class:axis={g.axis} />
 			{/each}
@@ -94,11 +100,11 @@
 			{#if solvable}
 				<!-- just above the dashed line, away from the kernel below it -->
 				{@const lx = clamp(xp[0] + 2.2, -3.2, 3.6 - 0.4 * lk)}
-				<SvgTeX x={view.X(lx)} y={view.Y(xp[1] - (lx - xp[0]) / 2 + 0.75 * lk)} tex={'\\text{solutions}'} color={GOLD_PALE} size={13 * lk} w={90 * lk} />
+				<SvgTeX x={view.X(lx)} y={view.Y(xp[1] - (lx - xp[0]) / 2 + 0.75 * lk)} tex={`\\text{${tr('solutions', 'جواب‌ها')}}`} color={GOLD_PALE} size={13 * lk} w={90 * lk} />
 			{/if}
 			<!-- x turns the solution set's pale gold when it is a solution -->
 			<Arrow view={view} to={x} color={hit ? GOLD_PALE : C.violet} width={2.6} head={10} />
-			<Handle view={view} svg={svgL} pos={x} color={hit ? GOLD_PALE : C.violet} label="the input vector x" onmove={setX} />
+			<Handle view={view} svg={svgL} pos={x} color={hit ? GOLD_PALE : C.violet} label={tr('the input vector x', 'بردار ورودی x')} onmove={setX} />
 			<SvgTeX x={view.X(x[0]) + 16 * lk} y={view.Y(x[1]) - 14 * lk} tex={'\\mathbf x'} color={hit ? GOLD_PALE : C.violet} size={15 * lk} w={24 * lk} />
 		</Svg>
 	</div>
@@ -106,8 +112,13 @@
 	<div class="mid ui" aria-hidden="true"><span class="a">A</span><span class="arr h">⟶</span><span class="arr v">↓</span></div>
 
 	<div class="pane">
-		<div class="ttl ui">output space: where <TeX tex={'A\\mathbf x'} /> lands</div>
-		<Svg viewBox="0 0 {view.w} {view.h}" maxHeight={330} bind:svg={svgR} label="The output plane. The teal line through the origin is the image of A. A draggable target b is teal when it lies on the image and rose when it does not; then a family of rose level lines of the measurement y = 2u − v shows that b is out of reach.">
+		<div class="ttl ui" dir={isFa() ? 'rtl' : 'ltr'}>
+			{#if isFa()}فضای خروجی: جایی که <TeX tex={'A\\mathbf x'} /> می‌نشیند{:else}output space: where <TeX tex={'A\\mathbf x'} /> lands{/if}
+		</div>
+		<Svg viewBox="0 0 {view.w} {view.h}" maxHeight={330} bind:svg={svgR} label={tr(
+				'The output plane. The teal line through the origin is the image of A. A draggable target b is teal when it lies on the image and rose when it does not; then a family of rose level lines of the measurement y = 2u − v shows that b is out of reach.',
+				isolateMath('صفحهٔ خروجی. خط فیروزه‌ایِ گذرنده از مبدأ نگارهٔ A است. هدفِ کشیدنیِ b اگر روی نگاره باشد فیروزه‌ای است و اگر نباشد صورتی؛ در این حالت دسته‌ای از خط‌های تراز صورتی برای اندازه‌گیریِ y = 2u − v نشان می‌دهد که b دست‌نیافتنی است.')
+			)}>
 			{#each grid as g, i (i)}
 				<line x1={g.x1} y1={g.y1} x2={g.x2} y2={g.y2} class="grid" class:axis={g.axis} />
 			{/each}
@@ -122,7 +133,7 @@
 			<SvgTeX x={view.X(-2.35 - 0.2 * lk)} y={view.Y(-3.2)} tex={'\\operatorname{im} A'} color={C.teal} size={14 * lk} w={60 * lk} />
 			<Arrow view={view} to={ax} color={C.violet} width={2.4} head={10} opacity={0.9} />
 			<Arrow view={view} to={b} color={solvable ? C.teal : C.rose} width={2.6} head={10} dashed={!solvable} />
-			<Handle view={view} svg={svgR} pos={b} color={solvable ? C.teal : C.rose} label="the target vector b" onmove={setB} />
+			<Handle view={view} svg={svgR} pos={b} color={solvable ? C.teal : C.rose} label={tr('the target vector b', 'بردار هدف b')} onmove={setB} />
 			<SvgTeX x={view.X(b[0]) + 16 * lk} y={view.Y(b[1]) - 14 * lk} tex={'\\mathbf b'} color={solvable ? C.teal : C.rose} size={15 * lk} w={24 * lk} />
 		</Svg>
 	</div>
@@ -130,7 +141,25 @@
 
 <div class="read ui">
 	<div class="eq"><TeX tex={`A=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix},\\quad \\mathbf b = (${tfmt(b[0])},\\ ${tfmt(b[1])}),\\quad A\\mathbf x = (${tfmt(ax[0])},\\ ${tfmt(ax[1])})`} /></div>
-	{#if solvable}
+	{#if isFa()}
+		{#if solvable}
+			<p class="ok">
+				<strong>جواب دارد.</strong> یک جواب <TeX tex={`\\mathbf x_p = (${tfmt(xp[0])},\\ 0)`} /> است، و <em>هر</em> جواب به شکل
+				<TeX tex={`\\mathbf x_p + t\\,(2,-1)`} /> است: یعنی نقطه‌های <span class="gp">خط‌چینِ طلایی</span>، رونوشتی از
+				<span class="g">هستهٔ طلایی</span> که لغزیده است تا از <TeX tex={'\\mathbf x_p'} /> بگذرد. {#if hit}بردارِ
+					<TeX tex={'\\mathbf x'} /> شما یکی از همین‌هاست.{:else}<TeX tex={'\\mathbf x'} /> را روی خط‌چین بکشید و ببینید که
+					<TeX tex={'A\\mathbf x'} /> روی <TeX tex={'\\mathbf b'} /> می‌نشیند.{/if}
+			</p>
+		{:else}
+			<p class="no">
+				<strong>جواب ندارد.</strong> <TeX tex={'\\mathbf x'} /> هر چه باشد، <TeX tex={'A\\mathbf x'} /> روی
+				<span class="t">خط فیروزه‌ای</span>، یعنی نگاره، می‌ماند. اندازه‌گیریِ <TeX tex={'y(u,v) = 2u - v'} /> این را اثبات می‌کند: روی هر دو
+				ستون ۰ می‌دهد، <TeX tex={'y(1,2) = 0'} /> و <TeX tex={'y(2,4) = 0'} />، پس روی هر چه <TeX tex={'A'} /> به آن می‌رسد ۰ می‌دهد، ولی
+				<TeX tex={`y(\\mathbf b) = ${tfmt(yb)} \\neq 0`} />. خط‌های صورتی جاهایی‌اند که <TeX tex={'y'} /> برابر <TeX tex={'\\pm 1'} />،
+				<TeX tex={'\\pm 2'} /> و … است؛ روی خط فیروزه‌ای ۰ است.
+			</p>
+		{/if}
+	{:else if solvable}
 		<p class="ok">
 			<strong>Solvable.</strong> One solution is <TeX tex={`\\mathbf x_p = (${tfmt(xp[0])},\\ 0)`} />, and
 			<em>every</em> solution is <TeX tex={`\\mathbf x_p + t\\,(2,-1)`} />: the <span class="gp">dashed gold line</span>, a copy
@@ -148,9 +177,9 @@
 	{/if}
 </div>
 <Controls>
-	<Button variant="subtle" onclick={snapB}>Put b on the image</Button>
-	<Button variant="subtle" onclick={() => (b = [2, 1])}>Move b off the image</Button>
-	<Button variant="subtle" onclick={() => (x = [...xp])} disabled={!solvable}>Jump x to a solution</Button>
+	<Button variant="subtle" onclick={snapB}>{tr('Put b on the image', 'گذاشتن b روی نگاره')}</Button>
+	<Button variant="subtle" onclick={() => (b = [2, 1])}>{tr('Move b off the image', 'بیرون بردن b از نگاره')}</Button>
+	<Button variant="subtle" onclick={() => (x = [...xp])} disabled={!solvable}>{tr('Jump x to a solution', 'بردن x روی یک جواب')}</Button>
 </Controls>
 
 <style>
@@ -160,6 +189,8 @@
 		align-items: center;
 		gap: 0.6rem;
 		padding: 1rem 1.1rem 0.4rem;
+		/* the arrow A runs from left to right in both languages */
+		direction: ltr;
 	}
 	/* the vertical arrow is for the stacked phone layout; this rule must come before the media query */
 	.mid .arr.v {

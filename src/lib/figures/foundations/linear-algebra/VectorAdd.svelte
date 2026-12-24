@@ -5,6 +5,7 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import Handle from './Handle.svelte';
 	import Arrow from './Arrow.svelte';
+	import { isFa, isolateMath, t } from '$lib/i18n';
 	import { makeView, add, sub, mul, dot, snap2, snapTo, clamp, clipLine, tfmt, C, len, type V2 } from './geom';
 
 	const view = makeView(440, 380, 46, 170, 250);
@@ -76,7 +77,10 @@
 			viewBox="0 0 {view.w} {view.h}"
 			maxHeight={420}
 			bind:svg
-			label="Two draggable arrows u and v from the origin. A dashed copy of v starts at the tip of u and a dashed copy of u starts at the tip of v; both end at the gold arrow u plus v, the diagonal of a parallelogram."
+			label={t(
+				'Two draggable arrows u and v from the origin. A dashed copy of v starts at the tip of u and a dashed copy of u starts at the tip of v; both end at the gold arrow u plus v, the diagonal of a parallelogram.',
+				'دو پیکان کشیدنی، u و v، از مبدأ. رونوشتِ خط‌چینِ v از نوک u و رونوشتِ خط‌چینِ u از نوک v آغاز می‌شود؛ هر دو به نوک پیکان طلاییِ u به‌علاوهٔ v می‌رسند که قطر یک متوازی‌الاضلاع است.'
+			)}
 		>
 			{#each grid as g, i (i)}
 				<line x1={g.x1} y1={g.y1} x2={g.x2} y2={g.y2} class="grid" class:axis={g.axis} />
@@ -108,11 +112,11 @@
 			{/if}
 			<circle cx={view.X(0)} cy={view.Y(0)} r="4" class="origin" />
 
-			<Handle {view} {svg} pos={u} color={C.violet} label="tip of vector u" onmove={(w) => set('u', w)} />
-			<Handle {view} {svg} pos={v} color={C.blue} label="tip of vector v" onmove={(w) => set('v', w)} />
+			<Handle {view} {svg} pos={u} color={C.violet} label={t('tip of vector u', 'نوک بردار u')} onmove={(w) => set('u', w)} />
+			<Handle {view} {svg} pos={v} color={C.blue} label={t('tip of vector v', 'نوک بردار v')} onmove={(w) => set('v', w)} />
 			<!-- drawn last, so that at c = 1 (where it sits on the tip of u) it can still be dragged away -->
 			{#if len(u) > 0}
-				<Handle {view} {svg} pos={cu} color={C.green} r={5.5} label="tip of c·u, on the line through u (c = {tfmt(c)})" onmove={moveC} />
+				<Handle {view} {svg} pos={cu} color={C.green} r={5.5} label={t(`tip of c·u, on the line through u (c = ${tfmt(c)})`, isolateMath(`نوک c·u، روی خط گذرنده از u (c = ${tfmt(c)})`))} onmove={moveC} />
 			{/if}
 			{@const pu = off(u, [u[0] - v[0], u[1] - v[1]])}
 			{@const pv = off(v, [v[0] - u[0], v[1] - u[1]])}
@@ -134,8 +138,13 @@
 			/>
 		</div>
 		<p class="note">
-			Walking along <span class="vv">u</span> and then along <span class="bb">v</span> (or the other way round) ends at the
-			same point: the <span class="gg">gold diagonal</span>. In coordinates that is nothing but adding the lists entry by entry.
+			{#if isFa()}
+				چه اول در امتداد <span class="vv">u</span> بروید و بعد در امتداد <span class="bb">v</span>، چه برعکس، به یک نقطه می‌رسید:
+				سرِ <span class="gg">قطر طلایی</span>. به زبان مختصات، این چیزی نیست جز جمع کردنِ درایه‌های متناظرِ دو فهرست.
+			{:else}
+				Walking along <span class="vv">u</span> and then along <span class="bb">v</span> (or the other way round) ends at the
+				same point: the <span class="gg">gold diagonal</span>. In coordinates that is nothing but adding the lists entry by entry.
+			{/if}
 		</p>
 	</div>
 </div>

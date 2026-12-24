@@ -6,15 +6,17 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { rowReduce, type Field } from './rowreduce';
 	import { fracString, type Frac } from './fraction';
+	import { underWord } from './geom';
+	import { isFa, isolateMath, num, t } from '$lib/i18n';
 
 	let {
 		preset: initialPreset = 'example',
 		field: initialField = 'Q'
 	}: { preset?: 'example' | 'triangle01' | 'boundary'; field?: Field } = $props();
 
-	const presets = {
+	const presets = $derived({
 		example: {
-			label: '3 × 4 example',
+			label: t('3 × 4 example', 'مثالِ \u2066۳ × ۴\u2069'),
 			A: [
 				[1, 2, 1, 3],
 				[2, 4, 0, 2],
@@ -22,7 +24,7 @@
 			]
 		},
 		triangle01: {
-			label: 'triangle, 0/1',
+			label: t('triangle, 0/1', 'مثلث، با ۰ و ۱'),
 			A: [
 				[1, 1, 0],
 				[1, 0, 1],
@@ -30,15 +32,15 @@
 			]
 		},
 		boundary: {
-			label: 'triangle, signed',
+			label: t('triangle, signed', 'مثلث، با علامت'),
 			A: [
 				[-1, -1, 0],
 				[1, 0, -1],
 				[0, 1, 1]
 			]
 		}
-	} as const;
-	type PresetKey = keyof typeof presets;
+	});
+	type PresetKey = 'example' | 'triangle01' | 'boundary';
 
 	// svelte-ignore state_referenced_locally
 	let preset = $state<PresetKey>(initialPreset);
@@ -78,22 +80,24 @@
 	const colTeX = (j: number) =>
 		`\\begin{pmatrix} ${A.map((r) => (field === 'F2' ? ((r[j] % 2) + 2) % 2 : r[j])).join(' \\\\ ')} \\end{pmatrix}`;
 	const fieldName = $derived(field === 'Q' ? '\\mathbb Q' : '\\mathbb Z/2');
-	const labels = $derived(steps.map((s, i) => (i === 0 ? 'Start' : i === steps.length - 1 ? 'Done' : `Step ${i}`)));
+	const labels = $derived(steps.map((s, i) => 
+			i === 0 ? t('Start', 'آغاز') : i === steps.length - 1 ? t('Done', 'پایان') : t(`Step ${i}`, `گام ${num(i)}`)
+		));
 </script>
 
 <div class="rr">
 	<div class="top ui">
 		<Segmented
 			bind:value={preset}
-			label="matrix"
+			label={t('matrix', 'ماتریس')}
 			options={(Object.keys(presets) as PresetKey[]).map((k) => ({ value: k, label: presets[k].label }))}
 		/>
 		<Segmented
 			bind:value={field}
-			label="numbers"
+			label={t('numbers', 'عددها')}
 			options={[
-				{ value: 'Q', label: 'over ℚ (fractions)' },
-				{ value: 'F2', label: 'over ℤ/2 (bits)' }
+				{ value: 'Q', label: t('over ℚ (fractions)', isolateMath('روی ℚ (کسرها)')) },
+				{ value: 'F2', label: t('over ℤ/2 (bits)', isolateMath('روی ℤ/2 (۰ و ۱)')) }
 			]}
 		/>
 	</div>
@@ -102,11 +106,11 @@
 		{#if cur.tex}
 			<TeX tex={cur.tex} />
 		{:else if step === 0}
-			<span class="muted ui">start</span>
+			<span class="muted ui">{t('start', 'آغاز')}</span>
 		{:else if last}
-			<span class="muted ui">reduced row echelon form</span>
+			<span class="muted ui">{t('reduced row echelon form', 'شکل پلکانیِ کاهش‌یافته')}</span>
 		{:else}
-			<span class="muted ui">no row operation needed</span>
+			<span class="muted ui">{t('no row operation needed', 'عمل سطری لازم نیست')}</span>
 		{/if}
 	</div>
 
@@ -127,38 +131,48 @@
 	{#if last}
 		<div class="summary ui">
 			<div class="s-row">
-				<span class="k">rank</span>
-				<span class="v"><TeX tex={`${result.rank}`} /> <span class="dim">(number of pivots)</span></span>
+				<span class="k">{t('rank', 'رتبه')}</span>
+				<span class="v"><TeX tex={`${result.rank}`} /> <span class="dim">{t('(number of pivots)', '(تعداد درایه‌های محوری)')}</span></span>
 			</div>
 			<div class="s-row">
-				<span class="k teal">image</span>
+				<span class="k teal">{t('image', 'نگاره')}</span>
 				<span class="v">
 					{#if result.pivotCols.length}
-						spanned by the pivot columns of the original matrix:
+						{t('spanned by the pivot columns of the original matrix:', 'فضای تولیدشده با ستون‌های محوریِ ماتریسِ اصلی:')}
 						<TeX tex={result.pivotCols.map((j) => colTeX(j)).join(',\\ ')} />
 					{:else}
-						just <TeX tex={'\\{\\mathbf 0\\}'} />
+						{t('just', 'فقط')} <TeX tex={'\\{\\mathbf 0\\}'} />
 					{/if}
 				</span>
 			</div>
 			<div class="s-row">
-				<span class="k gold">kernel</span>
+				<span class="k gold">{t('kernel', 'هسته')}</span>
 				<span class="v">
 					{#if result.kernelBasis.length}
-						one basis vector per free variable
+						{t('one basis vector per free variable', 'یک بردار پایه به‌ازای هر متغیر آزاد')}
 						(<TeX tex={result.freeCols.map((j) => `x_{${j + 1}}`).join(', ')} />):
 						<TeX tex={result.kernelBasis.map(vecTeX).join(',\\ ')} />
 					{:else}
-						only <TeX tex={'\\mathbf 0'} /> — there are no free variables
+						{#if isFa()}
+							فقط <TeX tex={'\\mathbf 0'} />، چون متغیر آزادی در کار نیست
+						{:else}
+							only <TeX tex={'\\mathbf 0'} />, since there are no free variables
+						{/if}
 					{/if}
 				</span>
 			</div>
 			<div class="s-row">
-				<span class="k">check</span>
+				<span class="k">{t('check', 'آزمون')}</span>
 				<span class="v"
-					><TeX
-						tex={`\\underbrace{${n}}_{\\text{columns}} = \\underbrace{${result.rank}}_{\\text{rank}} + \\underbrace{${result.kernelBasis.length}}_{\\text{nullity}}\\quad\\text{over } ${fieldName}`}
-					/></span
+					>{#if isFa()}
+						<TeX
+							tex={`\\underbrace{${n}}_{${underWord('ستون')}} = \\underbrace{${result.rank}}_{${underWord('رتبه')}} + \\underbrace{${result.kernelBasis.length}}_{${underWord('پوچی')}}`}
+						/>، روی <TeX tex={fieldName} />
+					{:else}
+						<TeX
+							tex={`\\underbrace{${n}}_{\\text{columns}} = \\underbrace{${result.rank}}_{\\text{rank}} + \\underbrace{${result.kernelBasis.length}}_{\\text{nullity}}\\quad\\text{over } ${fieldName}`}
+						/>
+					{/if}</span
 				>
 			</div>
 		</div>

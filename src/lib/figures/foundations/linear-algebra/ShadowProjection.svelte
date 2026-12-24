@@ -14,6 +14,9 @@
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
+	// (t is the time of the animation here)
+	import { t as tr } from '$lib/i18n';
+	import { underWord } from './geom';
 
 	let t = $state(0);
 	let showFibres = $state(true);
@@ -147,8 +150,8 @@
 		}
 		scene.add(fibres);
 
-		const kLabel = label([0, 0, 0], 'kernel', { className: 'gold tag sp-chip' });
-		label([1.95, 0.04, 2.0], 'image', { className: 'teal tag sp-chip' });
+		const kLabel = label([0, 0, 0], tr('kernel', 'هسته'), { className: 'gold tag sp-chip' });
+		label([1.95, 0.04, 2.0], tr('image', 'نگاره'), { className: 'teal tag sp-chip' });
 
 		const tmp = new THREE.Vector3();
 		function setT(tt: number) {
@@ -175,7 +178,7 @@
 			kernel.scale.set(s, 1, 1);
 			for (const g of fibreParts) g.scale.set(s, 1, 1);
 			kLabel.position.copy(kHat).multiplyScalar(L * s + 0.32 + 0.35 * tt);
-			kLabel.set(tt > 0.97 ? 'kernel → 0' : 'kernel');
+			kLabel.set(tt > 0.97 ? tr('kernel → 0', 'هسته ← ۰') : tr('kernel', 'هسته'));
 			invalidate();
 		}
 		api = {
@@ -207,7 +210,11 @@
 	});
 
 	// rank (the image) in teal, nullity (the kernel) in gold
-	const badge = tex('3 = \\underbrace{\\textcolor{#5fd6cf}{2}}_{\\text{rank}} + \\underbrace{\\textcolor{#f2d08f}{1}}_{\\text{nullity}}');
+	const badge = $derived(
+		tex(
+			`3 = \\underbrace{\\textcolor{#5fd6cf}{2}}_{${tr('\\text{rank}', underWord('رتبه'))}} + \\underbrace{\\textcolor{#f2d08f}{1}}_{${tr('\\text{nullity}', underWord('پوچی'))}}`
+		)
+	);
 </script>
 
 <Scene3D
@@ -215,13 +222,16 @@
 	height={460}
 	controls={{ autoRotate: true, autoRotateSpeed: 0.45 }}
 	camera={{ position: [4.9, 3.5, 5.6], target: [0, 0.15, 0], fov: 40 }}
-	label="A glass cube floats above a teal floor, the image. Applying a linear map slides every point along one slanted gold direction until it reaches the floor: the cube flattens into its shadow, the gold line through the origin (the kernel) shrinks to a single point, and four thin pale-gold lines parallel to it each collapse to one teal point on the floor."
+	label={tr(
+		'A glass cube floats above a teal floor, the image. Applying a linear map slides every point along one slanted gold direction until it reaches the floor: the cube flattens into its shadow, the gold line through the origin (the kernel) shrinks to a single point, and four thin pale-gold lines parallel to it each collapse to one teal point on the floor.',
+		'مکعبی شیشه‌ای بالای کفی فیروزه‌ای، یعنی نگاره، شناور است. نگاشتی خطی همهٔ نقطه‌ها را در راستای مایل و طلاییِ ثابتی می‌لغزاند تا به کف برسند: مکعب در سایهٔ خودش تخت می‌شود، خط طلاییِ گذرنده از مبدأ (هسته) به یک نقطه جمع می‌شود، و چهار خط باریکِ طلاییِ کم‌رنگ که با آن موازی‌اند هر کدام در یک نقطهٔ فیروزه‌ای کف جمع می‌شوند.'
+	)}
 >
 	<div class="badge ui">{@html badge}</div>
 </Scene3D>
 <Controls>
-	<Timeline bind:value={t} duration={2.2} from="cube" to="shadow" label="Applying the map" />
-	<Toggle bind:checked={showFibres} label="show parallel lines (fibres)" />
+	<Timeline bind:value={t} duration={2.2} from={tr('cube', 'مکعب')} to={tr('shadow', 'سایه')} label={tr('Applying the map', 'اثر دادن نگاشت')} />
+	<Toggle bind:checked={showFibres} label={tr('show parallel lines (fibres)', 'نمایش خط‌های موازی (تارها)')} />
 </Controls>
 
 <style>

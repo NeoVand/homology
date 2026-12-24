@@ -371,7 +371,7 @@
 </p>
 
 <p>
-	The right-hand panel shows waste: \(\mathbf w\) is redundant. Redundancy has a precise form. There, \(\mathbf w = -\tfrac34\mathbf
+	The third panel shows waste: \(\mathbf w\) is redundant. Redundancy has a precise form. There, \(\mathbf w = -\tfrac34\mathbf
 	v\), so \(\tfrac34\mathbf v + \mathbf w = \mathbf 0\): a combination of the vectors whose coefficients are <em>not all zero</em>
 	produces the zero vector.
 </p>

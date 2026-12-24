@@ -4,6 +4,7 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
+	import { isFa, t } from '$lib/i18n';
 
 	const names = ['a', 'b', 'c', 'd', 'e', 'f'];
 	let u = $state([1, 0, 1, 1, 0, 0]);
@@ -30,7 +31,7 @@
 							class:on={bit === 1}
 							style="--c:{color}"
 							aria-pressed={bit === 1}
-							aria-label="{which} switch {names[i]}: {bit ? 'on' : 'off'}"
+							aria-label={t(`${which} switch ${names[i]}: ${bit ? 'on' : 'off'}`, `کلید ${names[i]} از ${which}: ${bit ? 'روشن' : 'خاموش'}`)}
 							onclick={() => {
 								if (which === 'u') u[i] = 1 - u[i];
 								else v[i] = 1 - v[i];
@@ -61,16 +62,22 @@
 	<div class="rule"></div>
 	{@render row('\\mathbf u + \\mathbf v', 'var(--gold-bright)', w, false, null)}
 
-	<p class="note">
-		A switch is on in the sum when it is on in <em>exactly one</em> of <span class="vv">u</span> and
-		<span class="bb">v</span>. Where both are on, they cancel: <TeX tex={'1+1=0'} />. As subsets, the sum is the
-		<em>symmetric difference</em>: everything in one set or the other, but not in both.
+	<p class="note" dir={isFa() ? 'rtl' : 'ltr'}>
+		{#if isFa()}
+			در حاصل‌جمع، کلیدی روشن است که <em>درست در یکی</em> از <span class="vv">u</span> و <span class="bb">v</span> روشن باشد. جایی که
+			هر دو روشن‌اند همدیگر را حذف می‌کنند: <TeX tex={'1+1=0'} />. به زبان زیرمجموعه‌ها، حاصل‌جمع همان <em>تفاضل متقارن</em> است:
+			هر چه در یکی از دو مجموعه هست، ولی در هر دو نیست.
+		{:else}
+			A switch is on in the sum when it is on in <em>exactly one</em> of <span class="vv">u</span> and
+			<span class="bb">v</span>. Where both are on, they cancel: <TeX tex={'1+1=0'} />. As subsets, the sum is the
+			<em>symmetric difference</em>: everything in one set or the other, but not in both.
+		{/if}
 	</p>
 </div>
 <Controls>
-	<Button variant="subtle" onclick={() => (v = [...u])}>Make v equal to u</Button>
-	<Button variant="subtle" onclick={() => (v = [0, 0, 0, 0, 0, 0])}>Make v zero</Button>
-	<Button variant="subtle" onclick={() => (v = u.map((x) => 1 - x))}>Make v the complement of u</Button>
+	<Button variant="subtle" onclick={() => (v = [...u])}>{t('Make v equal to u', 'برابر کردن v با u')}</Button>
+	<Button variant="subtle" onclick={() => (v = [0, 0, 0, 0, 0, 0])}>{t('Make v zero', 'صفر کردن v')}</Button>
+	<Button variant="subtle" onclick={() => (v = u.map((x) => 1 - x))}>{t('Make v the complement of u', 'برابر کردن v با متمم u')}</Button>
 </Controls>
 
 <style>
@@ -78,6 +85,8 @@
 		padding: 1.1rem 1.2rem 0.6rem;
 		max-width: 40rem;
 		margin: 0 auto;
+		/* a sum written out: the switches stand in the order of the list beside them, in both languages */
+		direction: ltr;
 	}
 	.row {
 		display: grid;
