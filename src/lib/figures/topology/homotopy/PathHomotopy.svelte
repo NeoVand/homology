@@ -6,6 +6,7 @@
 	// when no frame passes through the puncture; paths on opposite sides of the
 	// puncture are not homotopic at all.
 	import { onMount } from 'svelte';
+	import { isFa, t } from '$lib/i18n';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Handle from '$lib/components/svg/Handle.svelte';
@@ -35,12 +36,13 @@
 	const MID = N / 2;
 
 	let handle = $state<Pt>(BELOW);
-	let t = $state(0.25);
+	/** the time of the movie, 0 … 1 */
+	let now = $state(0.25);
 	let playing = $state(false);
 	let raf = 0;
 
 	const g1 = $derived(arcThrough(X0, handle, X1, N));
-	const frame = $derived(lerpPath(g0, g1, t));
+	const frame = $derived(lerpPath(g0, g1, now));
 	const hit = $derived(straightLineHit(g0, g1, HOLE));
 	const wind = $derived(windingNumber([...g0, ...g1.slice().reverse()], HOLE));
 	const through = $derived(distToPolyline(HOLE, g1) < HOLE_R + 2);
@@ -63,7 +65,7 @@
 		const dy = b[1] - a[1];
 		const L2 = dx * dx + dy * dy;
 		if (L2 < 1) return;
-		t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / L2));
+		now = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / L2));
 	}
 
 	const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
@@ -74,16 +76,16 @@
 	function play() {
 		if (playing) return stop();
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			t = t < 1 ? 1 : 0;
+			now = now < 1 ? 1 : 0;
 			return;
 		}
-		const from = t >= 0.999 ? 0 : t;
+		const from = now >= 0.999 ? 0 : now;
 		const start = performance.now();
 		const dur = 2600 * (1 - from);
 		playing = true;
-		const tick = (now: number) => {
-			const x = Math.min(1, (now - start) / dur);
-			t = from + (1 - from) * ease(x);
+		const tick = (at: number) => {
+			const x = Math.min(1, (at - start) / dur);
+			now = from + (1 - from) * ease(x);
 			if (x < 1) raf = requestAnimationFrame(tick);
 			else playing = false;
 		};
@@ -112,7 +114,7 @@
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 {W} {H}" maxHeight={420} label="Two paths from x0 to x1 in a plane with a puncture, and the straight-line homotopy between them">
+	<Svg viewBox="0 0 {W} {H}" maxHeight={420} label={t('Two paths from x0 to x1 in a plane with a puncture, and the straight-line homotopy between them', 'دو مسیر از x0 به x1 در صفحه‌ای که سوراخی دارد، و هموتوپیِ خطِ راست میان آن‌ها')}>
 		<defs>
 			<pattern id="ph-dots" width="20" height="20" patternUnits="userSpaceOnUse">
 				<circle cx="10" cy="10" r="0.9" fill="rgba(200,210,255,0.14)" />
@@ -157,7 +159,7 @@
 		<!-- the puncture -->
 		<circle cx={HOLE[0]} cy={HOLE[1]} r={HOLE_R + 7} fill="none" stroke="var(--rose)" stroke-opacity={frameHits || through ? 0.5 : 0.16} stroke-width="5" />
 		<circle cx={HOLE[0]} cy={HOLE[1]} r={HOLE_R} fill="url(#ph-hole)" stroke="var(--rose)" stroke-width="1.5" />
-		<SvgTeX x={HOLE[0] - HOLE_R - 10} y={HOLE[1] - 14 * lk} tex={String.raw`\text{puncture}`} size={12.5 * lk} color="var(--rose)" w={80 * lk} h={20 * lk} anchor="end" />
+		<text x={HOLE[0]} y={HOLE[1] + HOLE_R + 10 + 13 * lk} text-anchor="middle" class="hole-name" style="font-size: {12.5 * lk}px">{t('puncture', 'سوراخ')}</text>
 
 		<!-- endpoints and names -->
 		<circle cx={X0[0]} cy={X0[1]} r="6.5" fill="url(#vertex-fill)" stroke="#060912" stroke-width="1.4" />
@@ -166,27 +168,27 @@
 		<SvgTeX x={X1[0] + 2} y={X1[1] + 24 * lk} tex="x_1" size={17 * lk} w={40 * lk} h={26 * lk} />
 		<SvgTeX x={g0[MID][0]} y={g0[MID][1] - 20 * lk} tex={String.raw`\gamma_0`} size={18 * lk} color="var(--gold-bright)" w={44 * lk} h={26 * lk} />
 		<SvgTeX x={g1Label[0]} y={g1Label[1]} tex={String.raw`\gamma_1`} size={18 * lk} color={g1Color} w={44 * lk} h={26 * lk} anchor="start" />
-		<SvgTeX x={bead[0] + 16} y={bead[1] - 12 * lk} tex={`t = ${t.toFixed(2)}`} size={13 * lk} color="#fbf6e8" w={80 * lk} h={20 * lk} anchor="start" />
+		<SvgTeX x={bead[0] + 16} y={bead[1] - 12 * lk} tex={`t = ${now.toFixed(2)}`} size={13 * lk} color="#fbf6e8" w={80 * lk} h={20 * lk} anchor="start" />
 
 		<Handle
 			x={bead[0]}
 			y={bead[1]}
 			r={7.5}
 			color="#fbf6e8"
-			label="Movie time t: drag along the track, or use the arrow keys"
-			valuetext={`t = ${t.toFixed(2)}`}
+			label={t('Movie time t: drag along the track, or use the arrow keys', 'زمانِ فیلم، t: در طول مسیر بکشید یا از کلیدهای جهت استفاده کنید')}
+			valuetext={`t = ${now.toFixed(2)}`}
 			ondrag={dragT}
 			onkey={(dx, dy) => {
 				stop();
-				t = Math.max(0, Math.min(1, t + (dx + dy) * 0.02));
+				now = Math.max(0, Math.min(1, now + (dx + dy) * 0.02));
 			}}
 		/>
 		<Handle
 			x={handle[0]}
 			y={handle[1]}
 			color={g1Color}
-			label="The middle of the path gamma 1: drag it, or use the arrow keys"
-			valuetext={side === 'same' ? 'on the same side of the puncture as gamma 0' : 'on the other side of the puncture'}
+			label={t('The middle of the path gamma 1: drag it, or use the arrow keys', 'میانهٔ مسیر گاما یک: بکشیدش یا از کلیدهای جهت استفاده کنید')}
+			valuetext={side === 'same' ? t('on the same side of the puncture as gamma 0', 'همان طرفِ سوراخ که گاما صفر هست') : t('on the other side of the puncture', 'طرفِ دیگر سوراخ')}
 			ondrag={(p) => (handle = clampPt(p))}
 			onkey={(dx, dy) => (handle = clampPt([handle[0] + dx * 6, handle[1] + dy * 6]))}
 		/>
@@ -195,22 +197,30 @@
 	<div class="readout ui" aria-live="polite">
 		{#if through}
 			<p>
-				<span class="chip bad"><Icon icon={CloseIcon} size={13} stroke={2} />Not a path in <TeX tex="X" /></span>
-				<TeX tex={String.raw`\gamma_1`} /> runs through the puncture, which is not part of the space. Drag it off.
+				<span class="chip bad"><Icon icon={CloseIcon} size={13} stroke={2} />{#if isFa()}مسیری در <TeX tex="X" /> نیست{:else}Not a path in <TeX tex="X" />{/if}</span>
+				{#if isFa()}
+					<TeX tex={String.raw`\gamma_1`} /> از سوراخ می‌گذرد، و سوراخ جزو فضا نیست. مسیر را از آن دور کنید.
+				{:else}
+					<TeX tex={String.raw`\gamma_1`} /> runs through the puncture, which is not part of the space. Drag it off.
+				{/if}
 			</p>
-		{:else if wind !== 0}
+		{:else if side === 'opposite'}
 			<p>
-				<span class="chip bad"><Icon icon={CloseIcon} size={13} stroke={2} />Not homotopic</span>
-				The paths pass on opposite sides of the puncture, so every movie from one to the other has to sweep across it.{#if hit}{' '}The
-					straight-line movie hits it at <TeX tex={'t \\approx ' + hit.t.toFixed(2)} />.{/if}
+				<span class="chip bad"><Icon icon={CloseIcon} size={13} stroke={2} />{t('Not homotopic', 'هموتوپ نیستند')}</span>
+				{#if isFa()}
+					دو مسیر از دو طرفِ سوراخ می‌گذرند، پس هر فیلمی که یکی را به دیگری برساند ناچار از روی سوراخ رد می‌شود.{#if hit}{' '}فیلمِ خط
+						راست در <TeX tex={'t \\approx ' + hit.t.toFixed(2)} /> به آن می‌خورد.{/if}
+				{:else}
+					The paths pass on opposite sides of the puncture, so every movie from one to the other has to sweep across it.{#if hit}{' '}The
+						straight-line movie hits it at <TeX tex={'t \\approx ' + hit.t.toFixed(2)} />.{/if}
+				{/if}
 			</p>
 		{:else}
 			<p>
-				<span class="chip good"><Icon icon={VisitedIcon} size={13} stroke={2} />Homotopic</span>
-				{#if hit}
-					Both paths pass on the same side of the puncture. This straight-line movie happens to hit it at <TeX
-						tex={'t \\approx ' + hit.t.toFixed(2)}
-					/>, but a movie that bends around it does not.
+				<span class="chip good"><Icon icon={VisitedIcon} size={13} stroke={2} />{t('Homotopic', 'هموتوپ‌اند')}</span>
+				{#if isFa()}
+					هر دو مسیر از یک طرفِ سوراخ می‌گذرند، و فیلمِ خط راست <TeX tex={String.raw`\gamma_0`} /> را روی <TeX tex={String.raw`\gamma_1`} /> می‌لغزاند بی‌آنکه
+					هیچ‌وقت به سوراخ بخورد.
 				{:else}
 					Both paths pass on the same side of the puncture, and the straight-line movie slides <TeX tex={String.raw`\gamma_0`} /> onto <TeX
 						tex={String.raw`\gamma_1`}
@@ -221,13 +231,13 @@
 	</div>
 
 	<Controls>
-		<Button variant="gold" icon={playing ? PauseIcon : PlayIcon} onclick={play}>{playing ? 'Pause' : 'Play the movie'}</Button>
+		<Button variant="gold" icon={playing ? PauseIcon : PlayIcon} onclick={play}>{playing ? t('Pause', 'توقف') : t('Play the movie', 'پخش فیلم')}</Button>
 		<Segmented
 			value={side}
-			label="Where γ1 passes"
+			label={t('Where γ1 passes', 'گاما یک از کجا می‌گذرد')}
 			options={[
-				{ value: 'same', label: 'Same side' },
-				{ value: 'opposite', label: 'Opposite sides' }
+				{ value: 'same', label: t('Same side', 'همان طرف') },
+				{ value: 'opposite', label: t('Opposite sides', 'دو طرف') }
 			]}
 			onchange={choose}
 		/>
@@ -237,6 +247,13 @@
 <style>
 	.wrap {
 		padding-top: 0.25rem;
+	}
+	.hole-name {
+		font-family: var(--font-ui);
+		fill: var(--rose);
+		paint-order: stroke;
+		stroke: #0b1122;
+		stroke-width: 4px;
 	}
 	.readout {
 		min-height: 3.6rem;

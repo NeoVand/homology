@@ -13,6 +13,7 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { PauseIcon, PlayIcon } from '$lib/icons';
+	import { isFa, isolateMath, num, t as tr } from '$lib/i18n';
 	import { pathD, type Pt } from './geom';
 
 	let mode = $state<'assoc' | 'inverse'>('assoc');
@@ -74,6 +75,16 @@
 		}
 		return Array.from({ length: 49 }, (_, i) => petal(loops[k].dir, (i / 48) * f));
 	});
+	// for the inverses: along each of these curves the traveller is at one and the
+	// same point of α, a fraction c of the way out: (1 − t)·(1 − |2s − 1|) = c
+	const levels = [0.2, 0.4, 0.6, 0.8].map((c) => {
+		const pts: Pt[] = [];
+		for (let i = 0; i <= 60; i++) {
+			const v = c / 2 + ((1 - c) * i) / 60;
+			pts.push([sx(v), ty(Math.max(0, 1 - c / (1 - Math.abs(2 * v - 1))))]);
+		}
+		return { c, d: pathD(pts) };
+	});
 	const reachPts = $derived(Array.from({ length: 49 }, (_, i) => petal(loops[0].dir, (i / 48) * (1 - t))));
 
 
@@ -123,7 +134,7 @@
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
-	<Svg viewBox={narrow ? '0 0 310 650' : '0 0 680 330'} maxHeight={narrow ? 720 : 430} label="A homotopy drawn as a square next to a flower of three loops; a point of the square is the traveller's position on the flower">
+	<Svg viewBox={narrow ? '0 0 310 650' : '0 0 680 330'} maxHeight={narrow ? 720 : 430} label={tr('A homotopy drawn as a square next to a flower of three loops; a point of the square is the traveller’s position on the flower', 'هموتوپی به شکل یک مربع، کنار گلی با سه طوقه؛ هر نقطهٔ مربع جای مسافر را روی گل نشان می‌دهد')}>
 		<!-- ── the square ─────────────────────────────────────────── -->
 		{#if mode === 'assoc'}
 			<path d="M{sx(0)} {ty(0)} L{sx(0.25)} {ty(0)} L{sx(0.5)} {ty(1)} L{sx(0)} {ty(1)} Z" fill="rgba(242,208,143,0.16)" />
@@ -154,9 +165,14 @@
 				</mask>
 			</defs>
 			<rect x={X0} y={Y0} width={SZ} height={SZ} fill="url(#tt-tent)" mask="url(#tt-mask)" />
-			<path d="M{sx(0)} {ty(0)} L{sx(0.5)} {ty(1)} L{sx(1)} {ty(0)}" fill="none" stroke="rgba(235,229,213,0.3)" stroke-dasharray="4 4" />
+			{#each levels as l (l.c)}
+				<path d={l.d} fill="none" stroke="rgba(242,208,143,0.38)" stroke-width="1" />
+			{/each}
+			<!-- the moment of turning back -->
+			<line x1={sx(0.5)} x2={sx(0.5)} y1={ty(0)} y2={ty(1)} stroke="var(--rose)" stroke-opacity="0.7" stroke-dasharray="4 4" />
+			<circle cx={sx(0.5)} cy={ty(t)} r="3.5" fill="var(--rose)" />
 			<SvgTeX x={sx(0.5)} y={ty(0) + 20} tex={String.raw`\alpha\cdot\bar\alpha`} size={15} w={80} h={24} />
-			<SvgTeX x={sx(0.5)} y={ty(1) - 18} tex={String.raw`\text{the constant loop}`} size={13} w={150} h={22} />
+			<text x={sx(0.5)} y={ty(1) - 13} text-anchor="middle" class="words">{tr('the constant loop', 'طوقهٔ ثابت')}</text>
 		{/if}
 		<rect x={X0} y={Y0} width={SZ} height={SZ} fill="none" stroke="rgba(216,178,110,0.4)" />
 		<SvgTeX x={X0 - 30} y={ty(0)} tex="t=0" size={narrow ? 14 : 12} w={56} h={20} color="var(--ink-faint)" />
@@ -199,7 +215,7 @@
 			y={ty(t)}
 			r={7.5}
 			color="#fbf6e8"
-			label="The point (s, t) of the square: left and right change the moment s, up and down change the stage t"
+			label={tr('The point (s, t) of the square: left and right change the moment s, up and down change the stage t', 'نقطهٔ (s, t) در مربع: چپ و راست لحظهٔ s و بالا و پایین مرحلهٔ t را عوض می‌کند')}
 			valuetext={`s = ${s.toFixed(2)}, t = ${t.toFixed(2)}`}
 			ondrag={setFrom}
 			onkey={(dx, dy) => {
@@ -261,9 +277,19 @@
 
 	<p class="readout ui" aria-live="polite">
 		{#if mode === 'assoc'}
-			At stage <b class="nums">t = {t.toFixed(2)}</b> the trip runs <span class="a">α</span> until
-			<span class="nums">s = {b1.toFixed(2)}</span>, <span class="b">β</span> until <span class="nums">{b2.toFixed(2)}</span>, then
-			<span class="c">γ</span>. Only the timing changes from <span class="nums">t = 0</span> to <span class="nums">t = 1</span>.
+			{#if isFa()}
+				در مرحلهٔ <b class="nums">{isolateMath(`t = ${t.toFixed(2)}`)}</b> سفر تا لحظهٔ <span class="nums">{isolateMath(`s = ${b1.toFixed(2)}`)}</span>
+				روی <span class="a">α</span> است، تا <span class="nums">{isolateMath(`s = ${b2.toFixed(2)}`)}</span> روی <span class="b">β</span>، و پس از آن روی
+				<span class="c">γ</span>. از <span class="nums">{isolateMath('t = 0')}</span> تا <span class="nums">{isolateMath('t = 1')}</span> فقط زمان‌بندی عوض می‌شود.
+			{:else}
+				At stage <b class="nums">t = {t.toFixed(2)}</b> the trip runs <span class="a">α</span> until
+				<span class="nums">s = {b1.toFixed(2)}</span>, <span class="b">β</span> until <span class="nums">s = {b2.toFixed(2)}</span>, then
+				<span class="c">γ</span>. Only the timing changes from <span class="nums">t = 0</span> to <span class="nums">t = 1</span>.
+			{/if}
+		{:else if isFa()}
+			در مرحلهٔ <b class="nums">{isolateMath(`t = ${t.toFixed(2)}`)}</b> مسافر روی <span class="a">α</span> پیش می‌رود، {t < 0.995
+				? `پس از پیمودن ${num(Math.round((1 - t) * 100))}٪ از آن برمی‌گردد`
+				: 'همان اول برمی‌گردد'} و همان راه را پس می‌آید. در <span class="nums">{isolateMath('t = 1')}</span> اصلاً از <span class="nums">{isolateMath('x₀')}</span> دور نمی‌شود.
 		{:else}
 			At stage <b class="nums">t = {t.toFixed(2)}</b> the trip runs out along <span class="a">α</span>, turns back {t < 0.995
 				? `after ${Math.round((1 - t) * 100)}% of it`
@@ -275,12 +301,12 @@
 		<Segmented
 			bind:value={mode}
 			options={[
-				{ value: 'assoc', label: 'Associativity' },
-				{ value: 'inverse', label: 'Inverses' }
+				{ value: 'assoc', label: tr('Associativity', 'شرکت‌پذیری') },
+				{ value: 'inverse', label: tr('Inverses', 'وارون‌ها') }
 			]}
-			label="Which homotopy"
+			label={tr('Which homotopy', 'کدام هموتوپی')}
 		/>
-		<Button icon={playing ? PauseIcon : PlayIcon} onclick={play}>{playing ? 'Pause' : 'Run the trip'}</Button>
+		<Button icon={playing ? PauseIcon : PlayIcon} onclick={play}>{playing ? tr('Pause', 'توقف') : tr('Run the trip', 'سفر را پخش کنید')}</Button>
 	</Controls>
 </div>
 
@@ -293,6 +319,11 @@
 		cursor: crosshair;
 		touch-action: none;
 	}
+	.words {
+		font-family: var(--font-body);
+		font-size: 14px;
+		fill: var(--ink);
+	}
 	.readout {
 		margin: 0;
 		padding: 0.1rem 1.25rem 0.8rem;
@@ -300,6 +331,9 @@
 		font-size: 0.84rem;
 		line-height: 1.55;
 		color: var(--ink-dim);
+	}
+	.readout .nums {
+		white-space: nowrap;
 	}
 	.readout b {
 		color: var(--ink-bright);
