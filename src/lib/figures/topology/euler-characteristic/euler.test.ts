@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { SimplicialComplex, isClosedSurface, isOrientable } from '$lib/math/complex';
 import * as ex from '$lib/math/examples';
 import { solids, counts, angleDefects, edgesOf, normalized, type Polyhedron } from './polyhedra';
-import { cornerOf, unfold } from './corner';
-import { cubeView } from './cube';
+import { cornerOf, seat, unfold } from './corner';
+import { cubeAt, HALF } from './cube';
 import { network, take } from './removal';
 import { addCrossCap, addHandle, chiOf } from './surfaces';
 import { splitEdge, starFace, addDiagonal, meshCounts, isClosedOrientedSurface, bestDiagonal, type PolyMesh } from './mesh';
@@ -407,6 +407,31 @@ describe('a corner unfolded', () => {
 			}
 		}
 	});
+	it('fits back on its solid when it is shut, whichever edge it is cut along', () => {
+		for (const [P, v] of [[solids.cube.make(), 3], [solids.octahedron.make(), 2], [solids.soccer.make(), 11], [frame(), 1], [frame(), 6]] as [Polyhedron, number][])
+			for (const [a, b] of edgesOf(P).filter((e) => e.includes(v))) {
+				const cut = a === v ? b : a;
+				const c = cornerOf(P, v, cut);
+				const [X, Y, Z] = seat(c);
+				const shut = unfold(c, 0);
+				const home = (p: number[]) => P.verts[v].map((o, k) => o + p[0] * X[k] + p[1] * Y[k] + p[2] * Z[k]);
+				shut.faces.forEach((f, i) => {
+					const face = P.faces[c.ids[i]];
+					const at = face.indexOf(v);
+					f.forEach((p, j) => expect(close(home(p), P.verts[face[(at + j) % face.length]])).toBe(true));
+				});
+				// the edge that is cut comes first and last
+				const along = P.verts[cut].map((x, k) => x - P.verts[v][k]);
+				const cutRay = home(shut.rays[0]).map((x, k) => x - P.verts[v][k]);
+				expect(close(cutRay, along.map((x) => x / len(along)))).toBe(true);
+				// and the planes of the faces carry their outlines
+				const u = unfold(c, 0.4);
+				u.faces.forEach((f, i) => {
+					const [x, y] = u.planes[i];
+					f.forEach((p, j) => expect(close(p, x.map((e, k) => e * c.outlines[i][j][0] + y[k] * c.outlines[i][j][1]))).toBe(true));
+				});
+			}
+	});
 	it('overlaps by 90° at the tunnel of the picture frame', () => {
 		expect(deg(cornerOf(frame(), 0).defect)).toBeCloseTo(90, 9);
 		expect(deg(cornerOf(frame(), 4).defect)).toBeCloseTo(-90, 9);
@@ -414,11 +439,19 @@ describe('a corner unfolded', () => {
 });
 
 describe('Cauchy’s proof, continued', () => {
-	it('from just in front of the hole the cube is the flat network', () => {
-		cubeView(1).forEach(([x, y], i) => {
-			expect(x).toBeCloseTo(cubeLayouts.flat[i][0], 9);
-			expect(y).toBeCloseTo(cubeLayouts.flat[i][1], 9);
-		});
+	it('begins with a cube and ends with the flat network, and the faces never cross on the way', () => {
+		const far = (a: number[], b: number[]) => Math.hypot(...a.map((x, i) => x - b[i]));
+		const cube = cubeAt(0);
+		for (const [a, b] of cubeEdges) expect(far(cube[a], cube[b])).toBeCloseTo(2 * HALF, 9);
+		cubeAt(1).forEach((p, i) => expect(far(p, [...cubeLayouts.flat[i], 0])).toBeLessThan(1e-9));
+		for (let u = 0; u <= 1; u += 0.05) {
+			const p = cubeAt(u);
+			// the back square lies behind the hole and is never wider: every other face joins a side of one to the same side of the other
+			if (u < 1) expect(p[4][2]).toBeLessThan(p[0][2]);
+			expect(Math.abs(p[4][0])).toBeLessThanOrEqual(Math.abs(p[0][0]) + 1e-9);
+			for (const q of p.slice(0, 4)) expect(q[2]).toBeCloseTo(p[0][2], 9);
+			for (const q of p.slice(4)) expect(q[2]).toBeCloseTo(p[4][2], 9);
+		}
 	});
 	it('in any order at all, V − E + F of what is left is the number of its pieces', () => {
 		let split = 0;

@@ -1,36 +1,15 @@
-// The cube of Cauchy's proof, seen by a camera that moves: from a distance, in a three-quarter view, to a
-// place just in front of the face that has been taken away. From there one looks in through the hole and sees
-// the other five faces spread out flat, none of them hiding another (a Schlegel diagram).
-import type { P2 } from './cauchy';
+// The cube of Cauchy's proof in space, and what becomes of it when its front face has been taken away: the hole
+// is pulled wide open and the other five faces are laid flat (a Schlegel diagram).
+import { cubeLayouts } from './cauchy';
+import type { V3 } from './polyhedra';
 
-/** Corners 0–3 belong to the front face (z = 1), 4–7 to the back face, in the order of cauchy.ts. */
-const corners: [number, number, number][] = [
-	[-1, -1, 1],
-	[1, -1, 1],
-	[1, 1, 1],
-	[-1, 1, 1],
-	[-1, -1, -1],
-	[1, -1, -1],
-	[1, 1, -1],
-	[-1, 1, -1]
-];
+/** Half the side of the cube, when the flat network fills the square [−1, 1]². */
+export const HALF = 0.74;
 
-const FAR = 8;
-/** At this distance from the centre the back face looks 0.4 times as large as the front face. */
-const NEAR = 1 + 4 / 3;
-
-/** Where the corners appear when the camera has gone the fraction u of its way (math coordinates, y up; at u = 1 the front face is [−1, 1]²). */
-export function cubeView(u: number): P2[] {
-	const yaw = 0.62 * (1 - u);
-	const pitch = 0.42 * (1 - u);
-	const D = FAR * Math.pow(NEAR / FAR, u);
-	const scale = 0.74 * (FAR - 1) * Math.pow((NEAR - 1) / (0.74 * (FAR - 1)), u);
-	return corners.map(([x, y, z]) => {
-		const x1 = x * Math.cos(yaw) + z * Math.sin(yaw);
-		const z1 = -x * Math.sin(yaw) + z * Math.cos(yaw);
-		const y1 = y * Math.cos(pitch) - z1 * Math.sin(pitch);
-		const z2 = y * Math.sin(pitch) + z1 * Math.cos(pitch);
-		const w = scale / (D - z2);
-		return [x1 * w, y1 * w];
+/** Where the corners are when the network has been opened by u: from 0, on the cube, to 1, flat in the plane z = 0. Corners 0–3 belong to the front face, 4–7 to the back one, in the order of cauchy.ts. */
+export function cubeAt(u: number): V3[] {
+	return cubeLayouts.flat.map(([x, y], i) => {
+		const z = i < 4 ? HALF : -HALF;
+		return [(1 - u) * Math.sign(x) * HALF + u * x, (1 - u) * Math.sign(y) * HALF + u * y, (1 - u) * z];
 	});
 }

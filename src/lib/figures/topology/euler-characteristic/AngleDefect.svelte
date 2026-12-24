@@ -1,25 +1,32 @@
 <script lang="ts">
-	// Descartes's angle defect: cut a corner of a solid along one edge and lay its faces flat. The angles do
-	// not fill the full turn, and the gap that is left is the defect. With `frame`, the two kinds of corner of
-	// Lhuilier's picture frame: one leaves a gap, the other overlaps. The geometry is in corner.ts.
-	import Svg from '$lib/components/svg/Svg.svelte';
-	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
+	// Descartes's angle defect: cut a corner of a solid along one edge, take its faces off the solid and press
+	// them flat. The angles do not fill the full turn, and the gap that is left is the defect. With `frame`, the
+	// two kinds of corner of Lhuilier's picture frame: one leaves a gap, the other overlaps. The solid turns when
+	// it is dragged, and any of its corners can be tapped. The geometry is in corner.ts, the pieces in corner3d.ts.
+	import type * as THREE_NS from 'three';
+	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { tex } from '$lib/katex/render';
 	import { num, t } from '$lib/i18n';
-	import { solids, normalized, counts, edgesOf, type Polyhedron, type V3 } from './polyhedra';
-	import { cornerOf, unfold, arc } from './corner';
+	import { shelf } from '$lib/three/shelf';
+	import { presser } from '$lib/three/press';
+	import { disposeTree } from '$lib/three/materials';
+	import { ease, onCanvasClick } from '../simplicial-complexes/kit3d';
+	import { solids, normalized, counts, edgesOf, type Polyhedron } from './polyhedra';
+	import { cornerOf, seat } from './corner';
+	import { buildFan, buildSolid, type Fan } from './corner3d';
 	import { pictureFrame } from './tunnels';
 	import { solidName } from './names';
 
 	let { frame = false }: { frame?: boolean } = $props();
 
-	/** the faces at the corner carry the same colours on the solid and laid flat */
-	const colors = ['116,169,255', '164,147,255', '95,214,207', '132,217,162', '150,190,225'];
 	const convex = ['tetrahedron', 'cube', 'octahedron', 'dodecahedron', 'icosahedron', 'soccer'];
 	// svelte-ignore state_referenced_locally
 	let which = $state(frame ? 'outer' : 'cube');
+	/** the corner that the reader has tapped; null for the one that is best in sight */
+	let tapped = $state<number | null>(null);
 	let open = $state(1);
 	let cw = $state(700);
 	const narrow = $derived(cw < 560);
@@ -32,117 +39,231 @@
 				]
 			: convex.map((k) => ({ value: k, label: solidName(k) }))
 	);
-
-	// how the solid stands in its picture
-	const stand: Record<string, [number, number]> = { tetrahedron: [-0.7, 0.45], octahedron: [0.42, 0.36], outer: [0.5, 0.72], inner: [0.5, 0.72] };
-	const yaw = $derived(stand[which]?.[0] ?? 0.52);
-	const pitch = $derived(stand[which]?.[1] ?? 0.42);
-	const pose = (p: V3): V3 => {
-		const x = p[0] * Math.cos(yaw) + p[2] * Math.sin(yaw);
-		const z = -p[0] * Math.sin(yaw) + p[2] * Math.cos(yaw);
-		return [x, p[1] * Math.cos(pitch) - z * Math.sin(pitch), p[1] * Math.sin(pitch) + z * Math.cos(pitch)];
-	};
 	const shape = $derived.by((): Polyhedron => {
 		if (!frame) return normalized(solids[which].make(), 1);
 		const f = pictureFrame(3, 1.2, 1);
 		return normalized({ verts: f.pos, faces: f.faces }, 1);
 	});
-	/** the corner that is unfolded: the one that comes nearest to the reader (for the frame, of its kind) */
-	const vertex = $derived.by(() => {
-		let best = 0;
-		let score = -Infinity;
-		shape.verts.forEach((p, i) => {
-			if (frame && (which === 'outer' ? i > 3 : i < 4 || i > 7)) return;
-			const [x, y, z] = pose(p);
-			// at the tunnel, the corner whose walls are in sight is the one at the back
-			const s = frame && which === 'inner' ? y - 0.25 * x : z + 0.45 * y - 0.05 * x;
-			if (s > score + 1e-9) {
-				score = s;
-				best = i;
+	/** the corners of the frame: 0–3 and 8–11 outside, 4–7 and 12–15 at the two mouths of the tunnel */
+	const atTunnel = (i: number) => i % 8 > 3;
+	/** the angles are the same at every corner of a kind */
+	const corner = $derived(cornerOf(shape, which === 'inner' ? 4 : 0));
+
+	// how the solids stand at first
+	const stand: Record<string, number> = { tetrahedron: -0.7, octahedron: 0.42, outer: 0.5, inner: 0.5 };
+	const FAR = 12;
+	// svelte-ignore state_referenced_locally
+	const tilt = frame ? 0.66 : 0.42;
+
+	type Api = { show(P: Polyhedron, kind: string, v: number | null): void; open(x: number): void };
+	let api = $state.raw<Api | null>(null);
+	$effect(() => {
+		const args = [shape, which, tapped] as const;
+		api?.show(...args);
+	});
+	$effect(() => {
+		const x = open;
+		api?.open(x);
+	});
+
+	function setup(ctx: SceneContext) {
+		const { THREE, camera, canvas, container, project, invalidate, pick } = ctx;
+		const press = presser(camera);
+		let want = open;
+		/** a corner that has just been chosen comes off the solid first: from 0 to 1 */
+		let run = 0;
+		let s = 0;
+		// the solid stands in the middle until its corner is taken off
+		const { slots, update: place } = shelf(ctx, 2, (w, h) => {
+			const u = ease(want);
+			const mix = (a: number, b: number) => a + (b - a) * u;
+			if (w < 560) {
+				const flat = Math.min(w * 0.4, h * 0.275);
+				return [
+					{ x: 0.5, y: mix(0.46, 0.19), size: mix(Math.min(w * 0.4, 165), Math.min(w * 0.27, h * 0.175)) },
+					{ x: 0.5, y: 0.625, size: flat }
+				];
 			}
+			return [
+				{ x: mix(0.5, 0.225), y: 0.5, size: mix(h * 0.42, Math.min(h * 0.37, w * 0.18)) },
+				{ x: 0.665, y: 0.5, size: h * 0.415 }
+			];
 		});
-		return best;
-	});
+		const [stage, table] = slots;
+		const body = new THREE.Group();
+		stage.add(body);
 
-	const solid = $derived.by(() => {
-		const S = 118;
-		const P = shape.verts.map((p) => {
-			const [x, y, z] = pose(p);
-			const w = 5.2 / (5.2 - z);
-			return { x: 150 + S * w * x, y: 150 - S * w * y, z };
+		let P: Polyhedron | null = null;
+		let v = 0;
+		let fan: Fan | null = null;
+		let extent = 1;
+		const onSolid = new THREE.Quaternion();
+		const angleNames = [0, 1, 2, 3, 4].map(() => ctx.label([0, 0, 0], '', { normal: [0, 0, 1] }));
+		const gapName = ctx.label([0, 0, 0], '', { className: 'gold' });
+		gapName.el.style.fontSize = '1.22rem';
+
+		const p = new THREE.Vector3();
+		const q = new THREE.Vector3();
+		const view = new THREE.Matrix4();
+		/** a corner as the reader sees it: to the right, up, towards them */
+		const seen = (i: number, out: THREE_NS.Vector3) => out.set(...P!.verts[i]).applyQuaternion(body.quaternion).applyMatrix4(view);
+
+		/** the corner that is best in sight from where the reader is */
+		function best(kind: string): number {
+			const above = camera.position.y >= 0 ? 1 : -1;
+			let top = -Infinity;
+			let b = 0;
+			P!.verts.forEach((vert, i) => {
+				if (frame && atTunnel(i) !== (kind === 'inner')) return;
+				seen(i, p);
+				// at the tunnel, the corner whose walls are in sight is the one furthest away
+				const score = kind === 'inner' ? above * (p.y + 10 * vert[1]) - 0.25 * p.x : p.z + 0.45 * above * p.y - 0.05 * p.x;
+				if (score > top + 1e-9) {
+					top = score;
+					b = i;
+				}
+			});
+			return b;
+		}
+
+		function show(shape: Polyhedron, kind: string, chosen: number | null) {
+			if (P) {
+				disposeTree(body);
+				body.clear();
+				disposeTree(fan!.group);
+				table.clear();
+			}
+			P = shape;
+			body.rotation.y = stand[kind] ?? 0.52;
+			camera.updateMatrixWorld();
+			view.extractRotation(camera.matrixWorldInverse);
+			v = chosen ?? best(kind);
+			// cut along a long edge, so that there is room for the gap; of those, along the one that runs down
+			// the most, since the gap is going to open downwards
+			seen(v, q);
+			const all = edgesOf(P).filter((e) => e.includes(v)).map(([a, b]) => (a === v ? b : a));
+			const long = all.map((i) => Math.hypot(...P!.verts[i].map((x, k) => x - P!.verts[v][k])));
+			const ends = all.filter((_, k) => long[k] > 0.98 * Math.max(...long));
+			const down = (i: number) => {
+				seen(i, p).sub(q);
+				return p.y / Math.hypot(p.x, p.y);
+			};
+			const cut = ends.reduce((a, b) => (down(b) < down(a) - 1e-9 ? b : a));
+			const c = cornerOf(P, v, cut);
+			body.add(buildSolid(P, v, cut, c));
+			fan = buildFan(c);
+			table.add(fan.group);
+			extent = Math.max(...c.outlines.flat().map((o) => Math.hypot(...o)));
+			const [x, y, z] = seat(c).map((a) => new THREE.Vector3(...a));
+			onSolid.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+			angleNames.forEach((l, i) => l.set(i < c.angles.length ? tex(d(deg(c.angles[i]))) : ''));
+			gapName.set(tex(d(deg(c.defect))));
+			gapName.el.className = `lbl3d ${c.defect < 0 ? 'rose' : 'gold'}`;
+			press.reset();
+			run = ctx.reducedMotion ? 1 : 0;
+			drawn = -1;
+			invalidate();
+		}
+
+		let drawn = -1;
+		const from = new THREE.Vector3();
+		const out = new THREE.Vector3();
+		const whole = new THREE.Quaternion();
+		/** put the pieces where they belong: on the solid (s = 0), flat on the plate (s = 1), or on the way */
+		function lay() {
+			place();
+			if (!fan || !P) return;
+			// flat, the pieces lie in the middle of their place, as large as fits
+			const { min, max } = fan.box;
+			const far = table.scale.x * Math.min(1.25, (narrow ? 2.05 : 2.4) / (max.x - min.x), 2 / (max.y - min.y));
+			table.position
+				.addScaledVector(p.setFromMatrixColumn(camera.matrixWorld, 0), (-far * (min.x + max.x)) / 2)
+				.addScaledVector(p.setFromMatrixColumn(camera.matrixWorld, 1), (-far * (min.y + max.y)) / 2);
+			const px = (container.clientHeight || 1) / (2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.distanceTo(p.set(0, 0, 0)));
+			const near = stage.scale.x * extent;
+			const u = ease(s / 0.9);
+			// from the corner, first away from the solid and in front of it, then to the side
+			stage.updateMatrixWorld(true);
+			body.localToWorld(from.set(...P.verts[v]));
+			out.copy(from).sub(stage.position).normalize().multiplyScalar(0.2);
+			out.add(p.copy(camera.position).sub(stage.position).normalize().multiplyScalar(1.6));
+			table.position.lerpVectors(from, table.position, u).addScaledVector(out, Math.sin(Math.PI * u) * stage.scale.x);
+			table.scale.setScalar((near + (far - near) * u) * (1 - (frame ? 0.32 : 0.14) * Math.sin(Math.PI * u)));
+			body.getWorldQuaternion(whole).multiply(onSolid);
+			press.at(ease(s), whole, table.quaternion);
+			table.updateMatrixWorld(true);
+			const scale = px * table.scale.x;
+			fan.open(s, scale);
+			const roomy = fan.edge * scale > 62;
+			angleNames.forEach((l, i) => {
+				const on = roomy && i < fan!.names.length;
+				l.show(on);
+				if (!on) return;
+				table.localToWorld(l.position.copy(fan!.names[i].at));
+				l.normal!.copy(fan!.names[i].out).applyQuaternion(table.quaternion);
+			});
+			gapName.show(s > 0.35);
+			table.localToWorld(gapName.position.copy(fan.gapName));
+		}
+
+		/** the corner under the pointer, if it is in sight */
+		function under(e: PointerEvent): number | null {
+			if (!P) return null;
+			const box = canvas.getBoundingClientRect();
+			let hit: number | null = null;
+			let least = e.pointerType === 'mouse' ? 16 : 26;
+			P.verts.forEach((vert, i) => {
+				const at = project(body.localToWorld(p.set(...vert)));
+				const away = Math.hypot(at.x - (e.clientX - box.left), at.y - (e.clientY - box.top));
+				if (away < least) {
+					least = away;
+					hit = i;
+				}
+			});
+			if (hit === null) return null;
+			// a corner behind the solid cannot be tapped
+			const at = project(body.localToWorld(p.set(...(P as Polyhedron).verts[hit])));
+			const there = { clientX: box.left + at.x, clientY: box.top + at.y } as PointerEvent;
+			const wall = pick(there, [body.getObjectByName('skin')!])[0];
+			return wall && wall.distance < camera.position.distanceTo(p) - 0.02 ? null : hit;
+		}
+		const offClick = onCanvasClick(canvas, (e) => {
+			const i = under(e);
+			if (i === null || i === v) return;
+			if (frame) which = atTunnel(i) ? 'inner' : 'outer';
+			tapped = i;
 		});
-		const faces = shape.faces
-			.map((f, i) => {
-				let area = 0;
-				f.forEach((a, k) => {
-					const b = f[(k + 1) % f.length];
-					area += P[a].x * P[b].y - P[b].x * P[a].y;
-				});
-				return { i, d: f.map((v) => `${P[v].x.toFixed(1)},${P[v].y.toFixed(1)}`).join(' '), front: area < 0, z: f.reduce((s, v) => s + P[v].z, 0) / f.length, here: corner.ids.indexOf(i) };
-			})
-			.sort((a, b) => a.z - b.z);
-		const front = new Set(faces.filter((f) => f.front).flatMap((f) => shape.faces[f.i].map((a, k) => key(a, shape.faces[f.i][(k + 1) % shape.faces[f.i].length]))));
-		const edges = edgesOf(shape).map(([a, b]) => ({ a: P[a], b: P[b], seen: front.has(key(a, b)) }));
-		return { faces, edges, at: P[vertex] };
-	});
-	const key = (a: number, b: number) => (a < b ? `${a},${b}` : `${b},${a}`);
-
-	const corner = $derived(cornerOf(shape, vertex));
-	const size = $derived(Math.max(...corner.outlines.flat().map((p) => Math.hypot(...p))));
-	const edge = $derived(Math.hypot(...corner.outlines[0][1]) / size);
-
-	const VW = 360;
-	const VH = 330;
-	const R = 140;
-	const fan = $derived.by(() => {
-		const u = unfold(corner, open);
-		const tilt = 1.02 * (1 - open);
-		const cy = 104 + 66 * open;
-		const to = (p: V3) => {
-			const y = p[1] * Math.cos(tilt) + p[2] * Math.sin(tilt);
-			const z = -p[1] * Math.sin(tilt) + p[2] * Math.cos(tilt);
-			const w = 5 / (5 - z);
-			return { x: VW / 2 + R * w * p[0], y: cy - R * w * y, z };
+		const onMove = (e: PointerEvent) => {
+			if (e.pointerType !== 'mouse' || e.buttons) return;
+			const i = under(e);
+			canvas.style.cursor = i !== null && i !== v ? 'pointer' : '';
 		};
-		const at = (d: V3, r: number) => to([d[0] * r, d[1] * r, d[2] * r]);
-		const path = (ps: { x: number; y: number }[]) => ps.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-		const r = Math.min(0.24, edge * 0.42);
-		const faces = u.faces
-			.map((f, i) => {
-				const ps = f.map((p) => to([p[0] / size, p[1] / size, p[2] / size]));
-				const a = u.rays[i];
-				const b = u.rays[i + 1];
-				const steps = [...Array(17).keys()].map((k) => at(arc(a, b, k / 16), r));
-				const e0 = at(a, 1);
-				const e1 = at(b, 1);
-				const o = ps[0];
-				// the outside of the face is turned to the reader when its angle runs counter-clockwise
-				const facing = -((e0.x - o.x) * (e1.y - o.y) - (e1.x - o.x) * (e0.y - o.y)) / (R * R * Math.sin(corner.angles[i]));
-				return {
-					i,
-					d: path(ps),
-					arc: path(steps),
-					// where the last face lies over the first, the two labels keep out of the overlap
-					label: at(arc(a, b, !over ? 0.5 : i === 0 ? 0.74 : i === corner.angles.length - 1 ? 0.26 : 0.5), r + 0.17 + (corner.angles[i] < 1.1 ? 0.05 : 0)),
-					show: Math.max(0, Math.min(1, (facing - 0.22) * 4)),
-					z: ps.reduce((s, p) => s + p.z, 0) / ps.length
-				};
-			})
-			.sort((a, b) => (Math.abs(a.z - b.z) > 1e-6 ? a.z - b.z : a.i - b.i));
-		const first = u.rays[0];
-		const last = u.rays[u.rays.length - 1];
-		const sweep = (q: number) => [...Array(13).keys()].map((k) => at(arc(last, u.gap, k / 12), q)).concat([...Array(13).keys()].map((k) => at(arc(u.gap, first, k / 12), q)));
-		const g = edge * 0.72;
+		canvas.addEventListener('pointermove', onMove);
+
+		api = {
+			show,
+			open(x) {
+				want = x;
+				invalidate();
+			}
+		};
+		show(shape, which, tapped);
 		return {
-			faces,
-			o: to([0, 0, 0]),
-			cut: [at(first, edge), at(last, edge)],
-			wedge: path([to([0, 0, 0]), ...sweep(g)]),
-			rim: path(sweep(g)),
-			// a wide gap has room for its label, a narrow one has it beyond the ends of the cut
-			label: at(u.gap, Math.abs(corner.defect) > 2 ? g * 0.62 : Math.abs(corner.defect) > 0.8 ? g + 0.14 : edge * Math.cos(corner.defect / 2) + 0.12)
+			update(_: number, dt: number) {
+				if (run < 1) run = Math.min(1, run + Math.min(dt, 0.12) / 1.3);
+				s = want * ease(run);
+				lay();
+				const moved = Math.abs(s - drawn) > 1e-6;
+				drawn = s;
+				return moved;
+			},
+			dispose() {
+				offClick();
+				canvas.removeEventListener('pointermove', onMove);
+				api = null;
+			}
 		};
-	});
+	}
 
 	const deg = (x: number) => Math.round((x * 180) / Math.PI);
 	const angles = $derived(corner.angles.map(deg));
@@ -158,54 +279,14 @@
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
-	<div class="solid">
-		<Svg viewBox="20 20 260 260" maxHeight={narrow ? 170 : 250} label={t('The solid, with one corner marked', 'جسم، با یک گوشهٔ نشان‌شده')}>
-			{#each solid.edges.filter((e) => !e.seen) as e, i (i)}
-				<line x1={e.a.x} y1={e.a.y} x2={e.b.x} y2={e.b.y} class="hidden" />
-			{/each}
-			{#each solid.faces as f (f.i)}
-				{#if f.front}<polygon points={f.d} class="face" style={f.here >= 0 ? `fill:rgb(${colors[f.here % 5]});fill-opacity:0.42` : ''} />{/if}
-			{/each}
-			{#each solid.edges.filter((e) => e.seen) as e, i (i)}
-				<line x1={e.a.x} y1={e.a.y} x2={e.b.x} y2={e.b.y} class="edge" />
-			{/each}
-			<circle cx={solid.at.x} cy={solid.at.y} r="7" fill="url(#vertex-fill)" stroke="#060912" filter="url(#glow-strong)" />
-		</Svg>
-	</div>
-	<div class="fan">
-		<Svg
-			viewBox="0 0 {VW} {VH}"
-			maxHeight={330}
-			label={over
-				? t('The faces at that corner, laid flat: they overlap', 'وجه‌های همان گوشه که روی صفحه پهن شده‌اند و روی هم می‌افتند')
-				: t('The faces at that corner, laid flat: a gap is left', 'وجه‌های همان گوشه که روی صفحه پهن شده‌اند و میانشان شکافی مانده است')}
-		>
-			{#if !over}
-				<polygon points={fan.wedge} class="gap" opacity={Math.min(1, open * 1.6)} />
-				<polyline points={fan.rim} class="rim" opacity={Math.min(1, open * 1.6)} />
-			{/if}
-			{#each fan.faces as f (f.i)}
-				<polygon points={f.d} class="piece" style="fill:rgb({colors[f.i % 5]});stroke:rgb({colors[f.i % 5]})" />
-				<g opacity={f.show}>
-					<polyline points={f.arc} class="arc" />
-					<SvgTeX x={f.label.x} y={f.label.y} tex={d(angles[f.i])} size={16} w={60} h={24} color="var(--ink-bright)" />
-				</g>
-			{/each}
-			{#if over}
-				<polygon points={fan.wedge} class="gap over" opacity={Math.min(1, open * 1.6)} />
-				<polyline points={fan.rim} class="rim over" opacity={Math.min(1, open * 1.6)} />
-			{/if}
-			{#each fan.cut as c, i (i)}
-				<line x1={fan.o.x} y1={fan.o.y} x2={c.x} y2={c.y} class="cut" />
-			{/each}
-			<circle cx={fan.o.x} cy={fan.o.y} r="6.5" fill="url(#vertex-fill)" stroke="#060912" filter="url(#glow)" />
-			{#if open > 0.3}
-				<g opacity={Math.min(1, (open - 0.3) * 2)}>
-					<SvgTeX x={fan.label.x} y={fan.label.y} tex={d(defect)} size={20} w={80} h={28} color={over ? 'var(--rose)' : 'var(--gold-bright)'} />
-				</g>
-			{/if}
-		</Svg>
-	</div>
+	<Scene3D
+		{setup}
+		height={narrow ? 500 : 350}
+		camera={{ position: [0, FAR * Math.sin(tilt), FAR * Math.cos(tilt)], target: [0, 0, 0], fov: 14 }}
+		label={over
+			? t('A solid with one corner marked, and the faces at that corner, taken off and laid flat: they overlap', 'جسمی با یک گوشهٔ نشان‌شده، و وجه‌های همان گوشه که جدا و پهن شده‌اند و روی هم می‌افتند')
+			: t('A solid with one corner marked, and the faces at that corner, taken off and laid flat: a gap is left', 'جسمی با یک گوشهٔ نشان‌شده، و وجه‌های همان گوشه که جدا و پهن شده‌اند و میانشان شکافی مانده است')}
+	/>
 	<div class="readout ui" aria-live="polite">
 		<div class="line">
 			<span class="k">{over ? t('at this corner, too much', 'در این گوشه، زیادی') : t('missing at this corner', 'کسری در این گوشه')}</span>
@@ -222,7 +303,7 @@
 	</div>
 </div>
 <div class="bar ui">
-	<Segmented bind:value={which} {options} label={frame ? t('Which corner', 'کدام گوشه') : t('Choose a solid', 'یک جسم انتخاب کنید')} />
+	<Segmented bind:value={which} onchange={() => (tapped = null)} {options} label={frame ? t('Which corner', 'کدام گوشه') : t('Choose a solid', 'یک جسم انتخاب کنید')} />
 	<Timeline
 		bind:value={open}
 		duration={2.2}
@@ -234,56 +315,9 @@
 
 <style>
 	.wrap {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
-		align-items: center;
-		padding: 0.6rem 1rem 0;
-	}
-	.hidden {
-		stroke: rgba(235, 229, 213, 0.22);
-		stroke-width: 1.2;
-		stroke-dasharray: 3 4;
-	}
-	.edge {
-		stroke: rgba(235, 229, 213, 0.85);
-		stroke-width: 1.9;
-		stroke-linecap: round;
-	}
-	.face {
-		fill: rgba(235, 229, 213, 0.07);
-	}
-	.piece {
-		fill-opacity: 0.24;
-		stroke-width: 1.8;
-		stroke-linejoin: round;
-	}
-	.arc {
-		fill: none;
-		stroke: rgba(255, 250, 238, 0.75);
-		stroke-width: 1.5;
-	}
-	.gap {
-		fill: rgba(242, 208, 143, 0.2);
-	}
-	.rim {
-		fill: none;
-		stroke: var(--gold-bright);
-		stroke-width: 2;
-		stroke-dasharray: 5 5;
-	}
-	.gap.over {
-		fill: rgba(242, 141, 182, 0.34);
-	}
-	.rim.over {
-		stroke: var(--rose);
-	}
-	.cut {
-		stroke: var(--gold-bright);
-		stroke-width: 3.2;
-		stroke-linecap: round;
+		padding: 0.3rem 0 0;
 	}
 	.readout {
-		grid-column: 1 / -1;
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
@@ -309,11 +343,5 @@
 		padding: 0.75rem 1.2rem 0.9rem;
 		border-top: 1px solid var(--line-faint);
 		background: rgba(5, 8, 16, 0.45);
-	}
-	@media (max-width: 760px) {
-		.wrap {
-			grid-template-columns: minmax(0, 1fr);
-			padding: 0.4rem 0.6rem 0;
-		}
 	}
 </style>

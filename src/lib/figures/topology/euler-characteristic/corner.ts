@@ -26,10 +26,12 @@ export interface Corner {
 	folds: number[];
 	/** 2π minus the sum of the angles */
 	defect: number;
+	/** the plane of the first face, in the coordinates of the solid: along its first edge, across it, and out of the solid */
+	plane: [V3, V3, V3];
 }
 
-/** Collect the faces round the vertex v, in order (counter-clockwise seen from outside). */
-export function cornerOf(P: Polyhedron, v: number): Corner {
+/** Collect the faces round the vertex v, in order (counter-clockwise seen from outside), beginning at the edge to `cut`. */
+export function cornerOf(P: Polyhedron, v: number, cut?: number): Corner {
 	const at = new Map<number, { loop: number[]; prev: number; id: number }>(); // by the vertex that follows v
 	for (const [id, f] of P.faces.entries()) {
 		const i = f.indexOf(v);
@@ -37,7 +39,7 @@ export function cornerOf(P: Polyhedron, v: number): Corner {
 		const loop = [...f.slice(i), ...f.slice(0, i)];
 		at.set(loop[1], { loop, prev: loop[loop.length - 1], id });
 	}
-	const start = [...at.keys()][0];
+	const start = cut !== undefined && at.has(cut) ? cut : [...at.keys()][0];
 	const ring: number[][] = [];
 	const ids: number[] = [];
 	let next = start;
@@ -66,7 +68,7 @@ export function cornerOf(P: Polyhedron, v: number): Corner {
 		const p = frames[i - 1];
 		return Math.atan2(dot(cross(p.n, f.n), f.e1), dot(p.n, f.n));
 	});
-	return { ids, angles, outlines, folds, defect: 2 * Math.PI - angles.reduce((a, b) => a + b, 0) };
+	return { ids, angles, outlines, folds, defect: 2 * Math.PI - angles.reduce((a, b) => a + b, 0), plane: [frames[0].e1, frames[0].e2, frames[0].n] };
 }
 
 export interface Unfolded {
@@ -76,6 +78,8 @@ export interface Unfolded {
 	rays: V3[];
 	/** which way the gap opens (the middle of the missing angle) */
 	gap: V3;
+	/** for each face, the axes of its own plane: along its first edge, across it, and out of the solid */
+	planes: [V3, V3, V3][];
 }
 
 /**
@@ -86,6 +90,7 @@ export function unfold(c: Corner, s: number): Unfolded {
 	const faces: V3[][] = [];
 	const rays: V3[] = [];
 	const normals: V3[] = [];
+	const planes: [V3, V3, V3][] = [];
 	let e1: V3 = [1, 0, 0];
 	let n: V3 = [0, 0, 1];
 	const half = c.angles.reduce((a, b) => a + b, 0) / 2;
@@ -96,6 +101,7 @@ export function unfold(c: Corner, s: number): Unfolded {
 		const e2 = cross(n, e1);
 		faces.push(c.outlines[i].map(([x, y]) => add(mul(e1, x), mul(e2, y))));
 		normals.push(n);
+		planes.push([e1, e2, n]);
 		rays.push(e1);
 		if (half >= run - 1e-9 && half <= run + a + 1e-9) middle = add(mul(e1, Math.cos(half - run)), mul(e2, Math.sin(half - run)));
 		run += a;
@@ -109,7 +115,16 @@ export function unfold(c: Corner, s: number): Unfolded {
 	const R = rays.map(to);
 	// the middle of the gap: between the two copies of the cut edge, on the side away from the fan
 	const mid = add(add(R[0], R[R.length - 1]), [0, -0.25 * s, 0]);
-	return { faces: faces.map((f) => f.map(to)), rays: R, gap: unit(mid) };
+	return { faces: faces.map((f) => f.map(to)), rays: R, gap: unit(mid), planes: planes.map((p) => p.map(to) as [V3, V3, V3]) };
+}
+
+/** How the corner sits on its solid: where the axes of the closed corner (`unfold(c, 0)`) point in the coordinates of the solid. */
+export function seat(c: Corner): [V3, V3, V3] {
+	const [e1, e2, n] = unfold(c, 0).planes[0];
+	const [E1, E2, N] = c.plane;
+	// the axis number k has the coordinates (e1[k], e2[k], n[k]) in the plane of the first face
+	const axis = (k: 0 | 1 | 2): V3 => add(add(mul(E1, e1[k]), mul(E2, e2[k])), mul(N, n[k]));
+	return [axis(0), axis(1), axis(2)];
 }
 
 /** A point of the arc from a to b (unit vectors less than half a turn apart). */

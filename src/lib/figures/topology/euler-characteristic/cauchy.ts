@@ -3,18 +3,7 @@
 export type P2 = [number, number];
 
 /** Vertices 0–3: the front face (to be removed); 4–7: the back face. Math coords, y up. */
-export const cubeLayouts: { box: P2[]; flat: P2[] } = {
-	// a cube drawn in a three-quarter view (the back face shifted up and right)
-	box: [
-		[-0.95, -0.9],
-		[0.45, -0.9],
-		[0.45, 0.5],
-		[-0.95, 0.5],
-		[-0.45, -0.4],
-		[0.95, -0.4],
-		[0.95, 1.0],
-		[-0.45, 1.0]
-	],
+export const cubeLayouts: { flat: P2[] } = {
 	// looking at the cube from very close to the front face: the front face fills the
 	// view and the back face shrinks to a small square in the middle
 	flat: [

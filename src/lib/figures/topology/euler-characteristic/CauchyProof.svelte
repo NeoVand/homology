@@ -1,20 +1,17 @@
 <script lang="ts">
-	// Figure: Cauchy's proof of Euler's formula, on a cube. Take one face away and look in through the hole from
-	// close by: the rest lies flat. Cut it into triangles, take the triangles away from the outside, and
+	// Figure: Cauchy's proof of Euler's formula, on a cube that the reader can turn. Take one face away, pull the
+	// hole open and lay the rest flat. Cut it into triangles, take the triangles away from the outside, and
 	// V − E + F never changes. Afterwards the reader can take them away in any order, and find out what goes
-	// wrong when the network falls apart (removal.ts).
-	import { onMount } from 'svelte';
-	import { fade } from 'svelte/transition';
-	import { Tween } from 'svelte/motion';
-	import { cubicInOut } from 'svelte/easing';
-	import Svg from '$lib/components/svg/Svg.svelte';
+	// wrong when the network falls apart (removal.ts). The picture is made in cauchy3d.ts.
+	import { tick } from 'svelte';
+	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { isolateMath, num, t } from '$lib/i18n';
-	import { cubeFaces, cubeEdges, removedFace, triangles, removalOrder } from './cauchy';
-	import { cubeView } from './cube';
+	import { cubeEdges, triangles, removalOrder } from './cauchy';
+	import { cauchyScene, type CauchyScene } from './cauchy3d';
 	import { network, take } from './removal';
 
 	const order = removalOrder();
@@ -25,26 +22,14 @@
 	let taken = $state<number[]>([]);
 	let hot = $state<number | null>(null);
 	let cw = $state(640);
-	const k = $derived(cw < 560 ? 1.6 : 1);
-	let reduced = $state(false);
-	onMount(() => (reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches));
-	const ms = (x: number) => (reduced ? 0 : x);
+	const narrow = $derived(cw < 560);
 
 	const flat = $derived(mode === 'free' || step >= 1);
-	const camera = new Tween(0, { duration: 1500, easing: cubicInOut });
-	$effect(() => {
-		camera.set(flat ? 1 : 0, { duration: ms(1500) });
-	});
-
-	const S = 150;
-	const pos = $derived(cubeView(camera.current).map(([x, y]) => [300 + x * S, 205 - y * S] as [number, number]));
 	const ek = (a: number, b: number) => (a < b ? `${a},${b}` : `${b},${a}`);
-	const own = new Set(cubeEdges.map(([a, b]) => ek(a, b)));
-	/** the corner at the back that no visible face touches: its edges are drawn faintly until the cube opens */
-	const BACK = 5;
 
 	interface View {
-		faces: number[][];
+		/** 0–4 in the order of cubeFaces, 5 the front one */
+		faces: number[];
 		tris: number[];
 		edges: [number, number][];
 		verts: number[];
@@ -67,7 +52,7 @@
 	const view = $derived.by((): View => {
 		if (mode === 'free') return cut(taken);
 		if (step <= 1)
-			return { faces: step === 0 ? [...cubeFaces, removedFace] : cubeFaces, tris: [], edges: cubeEdges, verts: [0, 1, 2, 3, 4, 5, 6, 7], ghost: null, V: 8, E: 12, F: step === 0 ? 6 : 5 };
+			return { faces: step === 0 ? [0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4], tris: [], edges: cubeEdges, verts: [0, 1, 2, 3, 4, 5, 6, 7], ghost: null, V: 8, E: 12, F: step === 0 ? 6 : 5 };
 		const gone = order.slice(0, step - 2).map((r) => r.tri);
 		const v = cut(gone);
 		return step === nSteps - 1 ? { ...v, ghost: null } : v;
@@ -81,6 +66,13 @@
 		if (!loose.includes(i)) return;
 		taken = [...taken, i];
 		hot = null;
+	}
+	// the triangles that can go, as buttons for the keyboard
+	let keys: HTMLElement | undefined = $state();
+	async function removeByKey(i: number) {
+		remove(i);
+		await tick();
+		keys?.querySelector('button')?.focus();
 	}
 	function choose(m: 'proof' | 'free') {
 		taken = [];
@@ -132,8 +124,8 @@
 			);
 		if (step === 1)
 			return say(
-				'Take the front face away and look in through the hole from close by: the other five faces lie spread out flat. Only one face is gone, so now V − E + F = 2 − 1 = 1. The missing face has become the outside.',
-				'وجه جلویی را بردارید و از نزدیک به درونِ دریچه نگاه کنید: پنج وجهِ دیگر پهن شده‌اند. تنها یک وجه کم شده، پس حالا V − E + F = 2 − 1 = 1 است. وجهِ برداشته‌شده به بیرونِ شبکه تبدیل شده است.'
+				'Take the front face away, pull the hole wide open and lay the other five faces flat. Only one face is gone, so now V − E + F = 2 − 1 = 1. The missing face has become the outside.',
+				'وجه جلویی را بردارید، دهانهٔ باز را از هر طرف بکشید و پنج وجهِ دیگر را روی صفحه پهن کنید. تنها یک وجه کم شده، پس حالا V − E + F = 2 − 1 = 1 است. وجهِ برداشته‌شده به بیرونِ شبکه تبدیل شده است.'
 			);
 		if (step === 2)
 			return say(
@@ -155,78 +147,46 @@
 			'یک مثلث مانده است: 3 − 3 + 1 = 1. هیچ گامی V − E + F را عوض نکرد، پس مقدار آن برای شبکهٔ پهن‌شده از همان اول ۱ بود، و برای مکعب، وقتی وجهش را سر جایش برگردانیم، V − E + F = 1 + 1 = 2 است.'
 		);
 	});
-	const poly = (ids: number[]) => ids.map((v) => pos[v].map((x) => x.toFixed(1)).join(',')).join(' ');
+
+	let picture = $state.raw<CauchyScene | null>(null);
+	$effect(() => {
+		const s = { flat, faces: view.faces, tris: view.tris, edges: view.edges.map(([a, b]) => ek(a, b)), verts: view.verts, ghost: view.ghost, loose, hot };
+		picture?.show(s);
+	});
+	function setup(ctx: SceneContext) {
+		const p = cauchyScene(
+			ctx,
+			{ front: () => (step = 1), tri: remove, hover: (i) => (hot = i) },
+			{ front: t('take me away', 'مرا بردارید'), outside: t('outside = the missing face', 'بیرون = وجهِ برداشته‌شده') }
+		);
+		picture = p;
+		return {
+			update: (_: number, dt: number) => p.update(dt),
+			dispose() {
+				p.dispose();
+				picture = null;
+			}
+		};
+	}
+	// the front face looks a little to the right
+	const [FAR, YAW, PITCH] = [8, 0.62, 0.42];
+	const from: [number, number, number] = [-FAR * Math.sin(YAW) * Math.cos(PITCH), FAR * Math.sin(PITCH), FAR * Math.cos(YAW) * Math.cos(PITCH)];
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
-	<Svg viewBox="40 0 520 410" maxHeight={430} label={t("Cauchy's proof of Euler's formula carried out on a cube", 'اثبات کوشی برای فرمول اویلر، روی یک مکعب')}>
-		{#if flat}
-			<g transition:fade={{ duration: ms(900) }}>
-				<rect x="72" y="12" width="456" height="386" rx="22" class="outside" />
-				<text x={k > 1 ? 300 : 90} y={k > 1 ? 36 : 35} text-anchor={k > 1 ? 'middle' : 'start'} class="outlbl" style="font-size:{12.5 * k}px !important"
-					>{t('outside = the missing face', 'بیرون = وجهِ برداشته‌شده')}</text
-				>
-			</g>
-		{/if}
-		{#each view.faces as f (f.join(','))}
-			<polygon points={poly(f)} class="face" class:front={step === 0 && f === removedFace} transition:fade={{ duration: ms(600) }} />
-		{/each}
-		{#each view.tris as i (i)}
-			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-			<polygon
-				points={poly(triangles[i])}
-				class="tri"
-				class:loose={loose.includes(i)}
-				class:hot={hot === i}
-				role={loose.includes(i) ? 'button' : undefined}
-				tabindex={loose.includes(i) ? 0 : undefined}
-				aria-label={loose.includes(i) ? t('Take this triangle away', 'برداشتن این مثلث') : undefined}
-				onclick={() => remove(i)}
-				onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), remove(i))}
-				onpointerenter={() => loose.includes(i) && (hot = i)}
-				onpointerleave={() => (hot = null)}
-				out:fade={{ duration: ms(500) }}
-				in:fade={{ duration: ms(400) }}
-			/>
-		{/each}
-		{#if view.ghost}
-			<g class="passive">
-				<polygon points={poly(triangles[view.ghost.tri])} class="ghost" />
-				{#each view.ghost.edges as [a, b] (ek(a, b))}
-					<line x1={pos[a][0]} y1={pos[a][1]} x2={pos[b][0]} y2={pos[b][1]} class="ghost-edge" />
-				{/each}
-				{#each view.ghost.corners as v (v)}
-					<circle cx={pos[v][0]} cy={pos[v][1]} r="10" class="ghost-v" />
-				{/each}
-			</g>
-		{/if}
-		{#each view.edges as [a, b] (ek(a, b))}
-			<line
-				x1={pos[a][0]}
-				y1={pos[a][1]}
-				x2={pos[b][0]}
-				y2={pos[b][1]}
-				class="edge"
-				class:diag={!own.has(ek(a, b))}
-				style={a === BACK || b === BACK ? `stroke-opacity:${0.28 + 0.57 * camera.current}` : ''}
-				in:fade={{ duration: ms(400) }}
-				out:fade={{ duration: ms(400) }}
-			/>
-		{/each}
-		{#each view.verts as v (v)}
-			<circle cx={pos[v][0]} cy={pos[v][1]} r={6 * Math.sqrt(k)} class="v" style={v === BACK ? `opacity:${0.45 + 0.55 * camera.current}` : ''} out:fade={{ duration: ms(400) }} />
-		{/each}
-		{#if mode === 'proof' && step === 0}
-			<text
-				x={(pos[0][0] + pos[2][0]) / 2}
-				y={(pos[0][1] + pos[2][1]) / 2 + 5}
-				text-anchor="middle"
-				class="tag"
-				style="font-size:{14 * Math.min(k, 1.25)}px !important"
-				out:fade={{ duration: ms(200) }}>{t('take me away', 'مرا بردارید')}</text
-			>
-		{/if}
-	</Svg>
+	<Scene3D
+		{setup}
+		height={narrow ? 422 : 410}
+		camera={{ position: from, target: [0, 0, 0], fov: 19.3 }}
+		label={t("Cauchy's proof of Euler's formula carried out on a cube that can be turned", 'اثبات کوشی برای فرمول اویلر، روی مکعبی که می‌توان آن را چرخاند')}
+	/>
+	{#if loose.length}
+		<div class="sr-only" bind:this={keys}>
+			{#each loose as i (i)}
+				<button type="button" onfocus={() => (hot = i)} onblur={() => (hot = null)} onclick={() => removeByKey(i)}>{t(`Take triangle ${i + 1} away`, `برداشتن مثلث ${num(i + 1)}`)}</button>
+			{/each}
+		</div>
+	{/if}
 	<div class="readout ui" aria-live="polite">
 		<div class="eq">
 			<TeX
@@ -261,84 +221,13 @@
 
 <style>
 	.wrap {
-		padding: 0.6rem 0.8rem 0;
+		position: relative;
+		padding: 0.4rem 0 0;
 	}
-	.outside {
-		fill: rgba(242, 141, 182, 0.055);
-		stroke: rgba(242, 141, 182, 0.35);
-		stroke-width: 1.2;
-		stroke-dasharray: 3 6;
-	}
-	.outlbl,
-	.tag {
+	.wrap :global(.cauchy-word) {
 		font-family: var(--font-ui);
-		fill: var(--rose) !important;
+		font-size: 0.84rem;
 		letter-spacing: 0.04em;
-	}
-	.tag {
-		paint-order: stroke;
-		stroke: #1b1526;
-		stroke-width: 5px;
-		stroke-linejoin: round;
-	}
-	.face {
-		fill: rgba(164, 147, 255, 0.13);
-		stroke: none;
-	}
-	.face.front {
-		fill: rgba(242, 141, 182, 0.3);
-	}
-	.tri {
-		fill: #1a1c3b;
-		stroke: rgba(164, 147, 255, 0.25);
-		stroke-width: 1;
-		outline: none;
-		transition: fill 0.15s;
-	}
-	.tri.loose {
-		cursor: pointer;
-		fill: #242551;
-	}
-	.tri.hot,
-	.tri.loose:focus-visible {
-		fill: #56386a;
-	}
-	.passive,
-	.edge,
-	.v {
-		pointer-events: none;
-	}
-	.ghost {
-		fill: rgba(242, 141, 182, 0.1);
-		stroke: var(--rose);
-		stroke-opacity: 0.35;
-		stroke-width: 1.2;
-		stroke-dasharray: 5 5;
-	}
-	.ghost-edge {
-		stroke: var(--rose);
-		stroke-width: 2.6;
-		stroke-dasharray: 6 5;
-	}
-	.ghost-v {
-		fill: none;
-		stroke: var(--rose);
-		stroke-width: 2;
-		stroke-dasharray: 4 3;
-	}
-	.edge {
-		stroke: #5fd6cf;
-		stroke-opacity: 0.85;
-		stroke-width: 2.2;
-		stroke-linecap: round;
-	}
-	.edge.diag {
-		stroke-opacity: 0.6;
-	}
-	.v {
-		fill: #f2d08f;
-		stroke: #060912;
-		stroke-width: 1.3;
 	}
 	.readout {
 		display: flex;

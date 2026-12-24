@@ -205,10 +205,10 @@
 	90°\), and the eight corners together fall short by \(8 \times 90° = 720°\).
 </p>
 
-<Figure num="2.6.2" title="A corner laid flat" hint="Choose a solid · slide to fold and unfold the corner">
+<Figure num="2.6.2" title="A corner laid flat" hint="Drag to turn · tap another corner · slide to fold and unfold">
 	<AngleDefect />
 	{#snippet caption()}
-		The faces at one corner, cut along one edge (gold) and pressed flat. They leave a gap: the angle defect. The sharper the corners
+		The faces at one corner, cut along one edge (gold), taken off the solid and pressed flat. They leave a gap: the angle defect. The sharper the corners
 		of a solid, the wider the gaps and the fewer of them there are; in all they always make \(720°\).
 	{/snippet}
 </Figure>
@@ -273,7 +273,7 @@
 	</li>
 </ol>
 
-<Figure num="2.6.3" title="Cauchy’s proof, on a cube" hint="Step through, or press play · then remove the triangles yourself">
+<Figure num="2.6.3" title="Cauchy’s proof, on a cube" hint="Drag to turn · tap the front face, or press play · then remove the triangles yourself">
 	<CauchyProof />
 	{#snippet caption()}
 		After the first face is gone, each step changes \(V\), \(E\) and \(F\), but never \(V - E + F\). The dashed rose outline shows what
@@ -789,7 +789,7 @@
 	outer corners falls \(90°\) short of flat while each of the eight corners around the tunnel overshoots by \(90°\).
 </p>
 
-<Figure num="2.6.9" title="Too little and too much" hint="Switch corners · slide to fold and unfold">
+<Figure num="2.6.9" title="Too little and too much" hint="Drag to turn · tap a corner · slide to fold and unfold">
 	<AngleDefect frame />
 	{#snippet caption()}
 		The two kinds of corner of the picture frame, laid flat. At an outer corner \(90°\) are missing. At a corner of the tunnel the
