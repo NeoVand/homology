@@ -119,7 +119,7 @@
 				lA2.show(m === 'slide' && s > 0.2);
 				if (m === 'slide') {
 					place(s);
-					mapPoint(map, [2.3, s], 0.2, lA2.position);
+					mapPoint(map, [0.7, s], 0.2, lA2.position);
 				}
 				paint.uHighlight.value = m === 'slide' ? 0.95 : m === 'shell' ? 0.5 : 0;
 				paint.uHighlightRect.value.set(-1, m === 'slide' ? s / 3 : 2, -1, 2);

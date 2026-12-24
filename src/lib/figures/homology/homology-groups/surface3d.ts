@@ -17,10 +17,10 @@ export interface SurfaceMap {
 /**
  * 3×3 grid (coordinates 0…3) on a torus: x → around the tube, y → around the hole,
  * the way the square is rolled up in chapter 2.2 (a goes round the tube, b round the
- * hole). The minus sign keeps the square's counterclockwise counterclockwise from outside.
+ * hole). Counterclockwise in the square is counterclockwise on the torus seen from outside.
  */
 export function torusMap(R = 1.6, r = 0.62, n = 3): SurfaceMap {
-	return { fn: torus(R, r), uv: ([x, y]) => [y / n, -x / n] };
+	return { fn: torus(R, r), uv: ([x, y]) => [y / n, x / n] };
 }
 
 /**

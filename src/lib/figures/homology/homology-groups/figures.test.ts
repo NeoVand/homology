@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import * as THREE from 'three';
 import { SimplicialComplex } from '$lib/math/complex';
 import { smith } from '$lib/math/linalg';
 import { homology } from '$lib/math/homology';
@@ -10,6 +11,7 @@ import { push } from './homologous';
 import { zeroChain, loopChain } from './chains';
 import { componentsOf, pathBetween } from './graph';
 import type { FlatLayout } from './flat';
+import { torusMap } from './surface3d';
 
 describe('computation player', () => {
 	const P = Object.fromEntries(players().map((p) => [p.id, p]));
@@ -158,5 +160,23 @@ describe('graph helpers', () => {
 		expect(new Set(comps).size).toBe(2);
 		expect(pathBetween(5, [[0, 1], [1, 2], [3, 4]], 0, 2)).toEqual([0, 1, 2]);
 		expect(pathBetween(5, [[0, 1], [1, 2], [3, 4]], 0, 4)).toBeNull();
+	});
+});
+
+describe('the square rolled up into a torus', () => {
+	it('keeps its orientation: counterclockwise in the square is counterclockwise from outside', () => {
+		const m = torusMap(1.6, 0.62);
+		const at = (x: number, y: number) => {
+			const p = new THREE.Vector3();
+			const [u, v] = m.uv([x, y]);
+			m.fn(u, v, p);
+			return p;
+		};
+		for (const [x, y] of [[0.3, 0.4], [1.2, 2.5], [2.6, 1.1]]) {
+			const p = at(x, y);
+			const n = at(x + 1e-4, y).sub(p).cross(at(x, y + 1e-4).sub(p)).normalize();
+			const core = new THREE.Vector3(p.x, 0, p.z).setLength(1.6);
+			expect(n.dot(p.clone().sub(core).normalize())).toBeGreaterThan(0.999);
+		}
 	});
 });
