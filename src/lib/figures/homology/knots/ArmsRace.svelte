@@ -35,11 +35,11 @@
 		return commonName(id) ?? plainName(id);
 	}
 	/** for the menus: the name and the number */
-	const option = (k: Row) => (/_/.test(k.id) && commonName(k.id.replace('*', '')) ? `${called(k.id)}, ${plainName(k.id.replace('*', ''))}` : called(k.id));
+	const option = (k: Row) => (/_/.test(k.id) && commonName(k.id.replace('*', '')) ? `${called(k.id)}${t(', ', '، ')}${plainName(k.id.replace('*', ''))}` : called(k.id));
 	function pairLabel(x: string, y: string): string {
 		if (x === '3_1') return t('the trefoil and its mirror image', 'گرهٔ سه‌پَر و تصویر آینه‌ای‌اش');
 		if (x === 'granny') return t('granny and square', 'مادربزرگ و مربع');
-		if (x === '5_1*') return t('5₁ mirrored and 10₁₃₂', 'آینهٔ 5₁ و 10₁₃₂');
+		if (x === '5_1*') return t('5₁ mirrored and 10₁₃₂', `آینهٔ ${plainName('5_1')} و ${plainName('10_132')}`);
 		const short = (id: string) => (id === 'unknot' ? t('the unknot', 'گرهٔ بدیهی') : plainName(id));
 		return `${short(x)} ${t('and', 'و')} ${short(y)}`;
 	}
@@ -183,7 +183,7 @@
 		gap: 0.6rem;
 		padding: 0.8rem 1rem 1rem;
 	}
-	p {
+	.ar p {
 		margin: 0;
 	}
 	.chips {

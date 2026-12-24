@@ -15,6 +15,7 @@
 	import { jones } from '$lib/knots/invariants';
 	import { L } from '$lib/knots/laurent';
 	import type { V2, V3 } from '$lib/knots/diagram';
+	import { num, t } from '$lib/i18n';
 
 	type Which = 'kink' | 'trefoil' | 'eight';
 	let which = $state<Which>('trefoil');
@@ -114,12 +115,19 @@
 	const chi = $derived(eulerCharacteristic(kh));
 	const jq = $derived(L.mul(L.from({ 1: 1, [-1]: 1 }), L.substitute(jones(sd.diagram), 2)));
 	const total = $derived([...kh.values()].reduce((a, b) => a + b, 0));
-	const names: Record<Which, string> = { kink: 'a twisted unknot', trefoil: 'the right-handed trefoil', eight: 'the figure-eight knot' };
+	/** a degree, with a true minus sign */
+	const deg = (x: number) => t(String(x).replace('-', '−'), num(x));
+	const names: Record<Which, string> = $derived({
+		kink: t('a twisted unknot', 'یک گرهٔ بدیهیِ پیچ‌خورده'),
+		trefoil: t('the right-handed trefoil', 'گرهٔ سه‌پَرِ راست‌دست'),
+		eight: t('the figure-eight knot', 'گرهٔ هشت')
+	});
+	const basisVectors = $derived([...chains.values()].reduce((a, b) => a + b, 0));
 </script>
 
 <div class="kc" bind:clientWidth={width}>
 	<div class="cube">
-		<svg viewBox="0 0 {W} {H}" style="max-width:{W * 1.5}px" role="img" aria-label="The cube of resolutions of {names[which]}: {1 << n} states in {n + 1} columns, joined by merge and split maps.">
+		<svg viewBox="0 0 {W} {H}" style="max-width:{W * 1.5}px" role="img" aria-label={t(`The cube of resolutions of ${names[which]}: ${1 << n} states in ${n + 1} columns, joined by merge and split maps.`, `مکعبِ هموارسازی‌های ${names[which]}: ${num(1 << n)} حالت در ${num(n + 1)} ستون، که نگاشت‌های یکی‌شدن و دوتاشدن آن‌ها را به هم وصل می‌کنند.`)}>
 			{#each edges as e (e.a + '-' + e.b)}
 				{@const A = place.get(e.a)!}
 				{@const B = place.get(e.b)!}
@@ -150,30 +158,30 @@
 					{#each pathsIn(s.st, at.x, at.y) as p, i (i)}
 						<path d={p.d} class="ln" style="stroke:{p.c}" />
 					{/each}
-					<text x={at.x + CW / 2} y={at.y + CH - 5} class="dim" class:big={narrow}>{narrow ? '' : `${s.k} circle${s.k === 1 ? '' : 's'} · `}dim {2 ** s.k}</text>
+					<text x={at.x + CW / 2} y={at.y + CH - 5} class="dim" class:big={narrow}>{narrow ? '' : t(`${s.k} circle${s.k === 1 ? '' : 's'} · `, `${num(s.k)} حلقه · `)}{t('dim', 'بُعد')} {num(2 ** s.k)}</text>
 				</g>
 			{/each}
 		</svg>
 		<div class="legend ui">
-			<span><i class="sw gold"></i>two circles merge</span>
-			<span><i class="sw teal"></i>one circle splits</span>
-			<span class="faint">columns: by the number of B-smoothings</span>
+			<span><i class="sw gold"></i>{t('two circles merge', 'دو حلقه یکی می‌شوند')}</span>
+			<span><i class="sw teal"></i>{t('one circle splits', 'یک حلقه دو تا می‌شود')}</span>
+			<span class="faint">{t('columns: by the number of B-smoothings', 'ستون‌ها: بر پایهٔ تعداد هموارسازی‌های B')}</span>
 		</div>
 	</div>
 
 	<div class="tables">
 		<table class="ui">
-			<caption>{view === 'chains' ? 'Dimensions of the chain groups over ℚ' : 'Dimensions of Khovanov homology over ℚ'}</caption>
+			<caption>{view === 'chains' ? t('Dimensions of the chain groups over ℚ', 'بُعد گروه‌های زنجیرها روی ℚ') : t('Dimensions of Khovanov homology over ℚ', 'بُعد همولوژی خووانوف روی ℚ')}</caption>
 			<thead>
-				<tr><th class="corner"><TeX tex={'j\\backslash i'} /></th>{#each is as i (i)}<th>{String(i).replace('-', '−')}</th>{/each}</tr>
+				<tr><th class="corner"><TeX tex={'j\\backslash i'} /></th>{#each is as i (i)}<th>{deg(i)}</th>{/each}</tr>
 			</thead>
 			<tbody>
 				{#each js as j (j)}
 					<tr>
-						<th>{String(j).replace('-', '−')}</th>
+						<th>{deg(j)}</th>
 						{#each is as i (i)}
 							{@const v = table.get(`${i},${j}`) ?? 0}
-							<td class:hit={v > 0} class:kh={view === 'homology' && v > 0}>{v || ''}</td>
+							<td class:hit={v > 0} class:kh={view === 'homology' && v > 0}>{v ? num(v) : ''}</td>
 						{/each}
 					</tr>
 				{/each}
@@ -182,9 +190,12 @@
 		<div class="sum" aria-live="polite">
 			<p>
 				{#if view === 'chains'}
-					{[...chains.values()].reduce((a, b) => a + b, 0)} basis vectors in all. Switch to homology to see what survives.
+					{t(`${basisVectors} basis vectors in all. Switch to homology to see what survives.`, `روی‌هم ${num(basisVectors)} بردار پایه. به «همولوژی» بروید تا ببینید چه می‌ماند.`)}
 				{:else}
-					Only {total} survive{total === 1 ? 's' : ''}{which === 'kink' ? ': exactly the homology of a round unknot, though this diagram has a crossing' : ''}.
+					{t(
+						`Only ${total} survive${total === 1 ? 's' : ''}${which === 'kink' ? ': exactly the homology of a round unknot, though this diagram has a crossing' : ''}.`,
+						`فقط ${num(total)} تا می‌ماند${which === 'kink' ? '؛ دقیقاً همولوژیِ یک دایرهٔ گرد، با آنکه این نمودار یک تقاطع دارد' : ''}.`
+					)}
 				{/if}
 			</p>
 			<p><TeX tex={`\\sum_{i,j} (-1)^i q^j \\dim \\mathit{Kh}^{i,j} = ${L.tex(chi, 'q')}`} /></p>
@@ -195,19 +206,19 @@
 	<div class="ctl ui">
 		<Segmented
 			bind:value={which}
-			label="Which diagram"
+			label={t('Which diagram', 'کدام نمودار')}
 			options={[
-				{ value: 'kink', label: 'Twisted unknot' },
-				{ value: 'trefoil', label: 'Trefoil' },
-				{ value: 'eight', label: 'Figure-eight' }
+				{ value: 'kink', label: t('Twisted unknot', 'بدیهیِ پیچ‌خورده') },
+				{ value: 'trefoil', label: t('Trefoil', 'سه‌پَر') },
+				{ value: 'eight', label: t('Figure-eight', 'هشت') }
 			]}
 		/>
 		<Segmented
 			bind:value={view}
-			label="Which table"
+			label={t('Which table', 'کدام جدول')}
 			options={[
-				{ value: 'chains', label: 'Chain groups' },
-				{ value: 'homology', label: 'Homology' }
+				{ value: 'chains', label: t('Chain groups', 'گروه‌های زنجیرها') },
+				{ value: 'homology', label: t('Homology', 'همولوژی') }
 			]}
 		/>
 	</div>
@@ -314,11 +325,14 @@
 			justify-items: center;
 		}
 	}
+	/* the degree i grows from left to right in both editions */
 	table {
+		direction: ltr;
 		border-collapse: collapse;
 		font-size: 0.78rem;
 	}
 	caption {
+		unicode-bidi: plaintext;
 		white-space: nowrap;
 		font-size: 0.7rem;
 		letter-spacing: 0.04em;

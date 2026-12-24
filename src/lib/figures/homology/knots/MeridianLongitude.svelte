@@ -18,6 +18,7 @@
 	import { meridianAt, pushOff } from '$lib/knots/framing';
 	import { linkingNumber } from '$lib/figures/cohomology/poincare-duality/knots';
 	import type { V3 } from '$lib/knots/diagram';
+	import { isFa, num, t } from '$lib/i18n';
 	import { closedCurve } from './kit';
 	import { fovFitter } from '$lib/figures/cohomology/cup-product/bands3d';
 
@@ -117,21 +118,31 @@
 		animate
 		camera={{ position: [0, 0.2, 6.6], fov: 38 }}
 		controls={{ autoRotate: true, autoRotateSpeed: 0.35 }}
-		label="A gold knot inside a translucent tube; on the tube's surface a rose loop goes once round the tube (the meridian) and a teal loop runs once along it (the longitude)."
+		label={t(
+			"A gold knot inside a translucent tube; on the tube's surface a rose loop goes once round the tube (the meridian) and a teal loop runs once along it (the longitude).",
+			'گرهی طلایی درون لوله‌ای نیم‌شفاف؛ روی سطح لوله طوقه‌ای صورتی یک بار دور لوله می‌گردد (نصف‌النهار) و طوقه‌ای فیروزه‌ای یک بار در امتداد آن می‌رود (طوقهٔ طولی).'
+		)}
 	/>
 	<div class="read ui" aria-live="polite">
 		{#if show === 'knot'}
-			<span>The knot <TeX tex="K" />: a circle, sitting in space.</span>
+			{#if isFa()}<span>گرهٔ <TeX tex="K" />: دایره‌ای که در فضا نشسته است.</span>{:else}<span>The knot <TeX tex="K" />: a circle, sitting in space.</span>{/if}
 		{:else if show === 'tube'}
-			<span>The knot thickened to a solid tube <TeX tex="N" />. Everything outside it is the complement <TeX tex="E" />.</span>
+			{#if isFa()}
+				<span>گره که ضخیم شده و لولهٔ توپرِ <TeX tex="N" /> را ساخته است. هر چه بیرون آن است متممِ <TeX tex="E" /> است.</span>
+			{:else}
+				<span>The knot thickened to a solid tube <TeX tex="N" />. Everything outside it is the complement <TeX tex="E" />.</span>
+			{/if}
 		{:else}
 			<span><TeX tex={`\\operatorname{lk}(\\mu, K) = ${Math.round(model.lkMu)}`} /></span>
 			<span><TeX tex={`\\operatorname{lk}(\\lambda, K) = ${Math.abs(Math.round(model.lkLam))}`} /></span>
 			<span class="dim">
 				{#if model.turns === 0}
-					Here the longitude runs along the tube without turning round it.
+					{t('Here the longitude runs along the tube without turning round it.', 'اینجا طوقهٔ طولی در امتداد لوله می‌رود، بی‌آنکه دور آن بچرخد.')}
 				{:else}
-					Not to link the knot, the longitude has to turn {Math.abs(model.turns)} time{Math.abs(model.turns) === 1 ? '' : 's'} round the tube on its way.
+					{t(
+						`Not to link the knot, the longitude has to turn ${Math.abs(model.turns)} time${Math.abs(model.turns) === 1 ? '' : 's'} round the tube on its way.`,
+						`برای آنکه طوقهٔ طولی دور گره نپیچد، باید در راهش ${num(Math.abs(model.turns))} بار دور لوله بچرخد.`
+					)}
 				{/if}
 			</span>
 		{/if}
@@ -139,19 +150,19 @@
 	<div class="ctl ui">
 		<Segmented
 			bind:value={which}
-			label="Which knot"
+			label={t('Which knot', 'کدام گره')}
 			options={[
-				{ value: 'trefoil', label: 'Trefoil' },
-				{ value: 'eight', label: 'Figure-eight' }
+				{ value: 'trefoil', label: t('Trefoil', 'سه‌پَر') },
+				{ value: 'eight', label: t('Figure-eight', 'هشت') }
 			]}
 		/>
 		<Segmented
 			bind:value={show}
-			label="What to show"
+			label={t('What to show', 'چه نشان داده شود')}
 			options={[
-				{ value: 'knot', label: 'The knot' },
-				{ value: 'tube', label: 'Thickened' },
-				{ value: 'loops', label: 'Two loops on the tube' }
+				{ value: 'knot', label: t('The knot', 'گره') },
+				{ value: 'tube', label: t('Thickened', 'ضخیم‌شده') },
+				{ value: 'loops', label: t('Two loops on the tube', 'دو طوقه روی لوله') }
 			]}
 		/>
 	</div>

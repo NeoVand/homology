@@ -7,6 +7,7 @@
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import { drawStrands, type Strand } from '$lib/knots/strands';
 	import type { V2 } from '$lib/knots/diagram';
+	import { num, t } from '$lib/i18n';
 
 	const uid = $props.id();
 	let s = $state(0);
@@ -77,16 +78,16 @@
 	}
 
 	const moves = [
-		{ n: 'I', what: 'a kink comes undone', before: 1, after: 0, make: (e: number) => kink(e) },
-		{ n: 'II', what: 'two strands slide apart', before: 2, after: 0, make: (e: number) => slide(1.55 * (1 - e)) },
-		{ n: 'III', what: 'a strand slides across a crossing', before: 3, after: 3, make: (e: number) => across(-0.78 + 1.56 * e) }
+		{ n: 'I', what: () => t('a kink comes undone', 'یک پیچ باز می‌شود'), before: 1, after: 0, make: (e: number) => kink(e) },
+		{ n: 'II', what: () => t('two strands slide apart', 'دو رشته از هم جدا می‌شوند'), before: 2, after: 0, make: (e: number) => slide(1.55 * (1 - e)) },
+		{ n: 'III', what: () => t('a strand slides across a crossing', 'رشته‌ای از روی تقاطع می‌گذرد'), before: 3, after: 3, make: (e: number) => across(-0.78 + 1.56 * e) }
 	];
 	const colours = ['var(--gold-bright)', 'var(--teal)', 'var(--violet)'];
 	const drawn = $derived(moves.map((m) => drawStrands(m.make(phase), 0.15)));
 
 	const P = (p: V2) => `${p[0].toFixed(3)} ${(-p[1]).toFixed(3)}`;
 	const path = (piece: V2[]) => 'M ' + piece.map(P).join(' L ');
-	const words = ['no crossings', 'one crossing', 'two crossings', 'three crossings'];
+	const words = (n: number) => [t('no crossings', 'بی‌تقاطع'), t('one crossing', 'یک تقاطع'), t('two crossings', 'دو تقاطع'), t('three crossings', 'سه تقاطع')][n];
 </script>
 
 <div class="rm">
@@ -94,8 +95,8 @@
 		{#each moves as m, i (m.n)}
 			{@const d = drawn[i]}
 			<div class="panel">
-				<p class="head ui"><span class="num">{m.n}</span><span class="what">{m.what}</span></p>
-				<svg viewBox="-1.65 -1.65 3.3 3.3" role="img" aria-label="Reidemeister move {m.n}: {m.what}. {words[d.crossings.length]} now; {m.before} before the move, {m.after} after.">
+				<p class="head ui"><span class="num">{m.n}</span><span class="what">{m.what()}</span></p>
+				<svg viewBox="-1.65 -1.65 3.3 3.3" role="img" aria-label={t(`Reidemeister move ${m.n}: ${m.what()}. ${words(d.crossings.length)} now; ${m.before} before the move, ${m.after} after.`, `حرکت ${m.n} رایدمایستر: ${m.what()}. اکنون ${words(d.crossings.length)}؛ تعداد تقاطع‌ها پیش از حرکت ${num(m.before)} و پس از آن ${num(m.after)}.`)}>
 					<defs>
 						<radialGradient id="{uid}-fade">
 							<stop offset="0.7" stop-color="#fff" />
@@ -122,16 +123,18 @@
 					<span class="dots">
 						{#each Array.from({ length: Math.max(m.before, m.after) }) as _, k (k)}<i class:on={k < d.crossings.length}></i>{/each}
 					</span>
-					<span class="w">{words[d.crossings.length]}</span>
+					<span class="w">{words(d.crossings.length)}</span>
 				</p>
 			</div>
 		{/each}
 	</div>
 	<p class="say ui">
-		Before and after each move the diagram is the same knot. Move I takes away one crossing, move II two at once, and move III keeps all three
-		but carries the top strand across the crossing of the other two.
+		{t(
+			'Before and after each move the diagram is the same knot. Move I takes away one crossing, move II two at once, and move III keeps all three but carries the top strand across the crossing of the other two.',
+			'نمودار پیش و پس از هر حرکت یک گره را نشان می‌دهد. حرکت I یک تقاطع را برمی‌دارد، حرکت II دو تقاطع را با هم، و حرکت III هر سه را نگه می‌دارد ولی رشتهٔ رویی را از روی تقاطعِ دو رشتهٔ دیگر رد می‌کند.'
+		)}
 	</p>
-	<div class="tl"><Timeline bind:value={s} duration={3.6} from="before" to="after" loop label="Play all three moves" /></div>
+	<div class="tl"><Timeline bind:value={s} duration={3.6} from={t('before', 'قبل')} to={t('after', 'بعد')} loop label={t('Play all three moves', 'پخش هر سه حرکت')} /></div>
 </div>
 
 <style>

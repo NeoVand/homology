@@ -13,6 +13,8 @@
 	import { resample } from '$lib/knots/relax';
 	import { colouringEquations, isColouring, nullspaceMod } from '$lib/knots/colour';
 	import type { V3 } from '$lib/knots/diagram';
+	import { plainName } from '$lib/knots/names';
+	import { isFa, num, t } from '$lib/i18n';
 
 	const choices = ['3_1', '4_1', '5_1', '5_2', '6_1', '7_1', 'tangle'] as const;
 	type Choice = (typeof choices)[number];
@@ -90,7 +92,7 @@
 			bump(i);
 		}
 	};
-	const label = (c: Choice) => (c === 'tangle' ? 'tangled unknot' : c.replace(/_(\d)/, (_, x) => String.fromCharCode(0x2080 + +x)));
+	const label = (c: Choice) => (c === 'tangle' ? t('tangled unknot', 'گرهٔ بدیهیِ درهم‌پیچیده') : plainName(c));
 	const eqTeX = $derived.by(() => {
 		const rows = d.crossings.map((c) => {
 			const r = new Array(d.arcs.length).fill(0);
@@ -105,14 +107,14 @@
 </script>
 
 <div class="ck">
-	<svg viewBox="0 0 {W} {H}" role="img" aria-label="A knot diagram whose arcs are coloured; each crossing is marked with a tick if its colours obey the rule and a cross if not.">
+	<svg viewBox="0 0 {W} {H}" role="img" aria-label={t('A knot diagram whose arcs are coloured; each crossing is marked with a tick if its colours obey the rule and a cross if not.', 'نمودار گرهی با کمان‌های رنگ‌شده؛ هر تقاطعی که رنگ‌هایش قاعده را رعایت کنند تیک خورده است و بقیه ضربدر.')}>
 		{#each d.arcs as a, i (i)}
 			<path d={pathOf(a.pts, false, fit.k, fit.ox, fit.oy)} class="halo" />
 			<g
 				role="button"
 				tabindex="0"
 				class="arc"
-				aria-label="Arc {i + 1}, colour {col[i] ?? 0}; press to change"
+				aria-label={t(`Arc ${i + 1}, colour ${col[i] ?? 0}; press to change`, `کمان ${num(i + 1)}، رنگ ${num(col[i] ?? 0)}؛ برای عوض کردن بزنید`)}
 				onclick={() => bump(i)}
 				onkeydown={(e) => key(e, i)}
 			>
@@ -134,7 +136,18 @@
 	</svg>
 
 	<p class="read ui" aria-live="polite">
-		{#if broken}
+		{#if isFa()}
+			{#if broken}
+				<span class="bad">{broken === 1 ? 'یک تقاطع' : `${num(broken)} تقاطع`} قاعده را رعایت نمی‌کند</span>: دو برابرِ کمان رویی باید به پیمانهٔ {num(p)} با مجموع
+				دو کمان زیری برابر باشد.
+			{:else if used === 1}
+				همهٔ تقاطع‌ها درست‌اند، ولی با یک رنگ جای تعجب نیست.
+				{#if basis.length === 1}این نمودار با {num(p)} رنگ <strong>فقط</strong> همان {num(p)} رنگ‌آمیزیِ تک‌رنگ را دارد.{/if}
+			{:else}
+				<span class="good">یک رنگ‌آمیزی با {num(used)} رنگ.</span> این گره با {num(p)} رنگ روی‌هم {num(total)} رنگ‌آمیزی دارد: {num(p)} تا تک‌رنگ و
+				{num(total - p)} تای دیگر.
+			{/if}
+		{:else if broken}
 			<span class="bad">{broken} crossing{broken === 1 ? '' : 's'} break{broken === 1 ? 's' : ''} the rule</span>: twice the over-arc must equal the
 			sum of the two under-arcs, mod {p}.
 		{:else if used === 1}
@@ -148,16 +161,25 @@
 
 	{#if showEq}
 		<div class="eq">
-			<p class="ui small">One row per crossing, one column per arc; a colouring is a column of colours that every row turns into a multiple of {p}:</p>
+			<p class="ui small">
+				{t(
+					`One row per crossing, one column per arc; a colouring is a column of colours that every row turns into a multiple of ${p}:`,
+					`برای هر تقاطع یک سطر و برای هر کمان یک ستون؛ رنگ‌آمیزی ستونی از رنگ‌هاست که هر سطر آن را به مضربی از ${num(p)} تبدیل کند:`
+				)}
+			</p>
 			<TeX tex={eqTeX} display />
 			<p class="ui small">
-				Its solutions form a space of dimension {basis.length} over ℤ/{p}, so there are {p}<sup>{basis.length}</sup> = {total} colourings.
+				{#if isFa()}
+					جواب‌هایش فضایی با بُعد {num(basis.length)} روی <TeX tex={`\\Z/${p}`} /> می‌سازند، پس <TeX tex={`${p}^{${basis.length}} = ${total}`} /> رنگ‌آمیزی هست.
+				{:else}
+					Its solutions form a space of dimension {basis.length} over ℤ/{p}, so there are {p}<sup>{basis.length}</sup> = {total} colourings.
+				{/if}
 			</p>
 		</div>
 	{/if}
 
 	<div class="ctl ui">
-		<div class="chips" role="radiogroup" aria-label="Which knot">
+		<div class="chips" role="radiogroup" aria-label={t('Which knot', 'کدام گره')}>
 			{#each choices as c (c)}
 				<button role="radio" aria-checked={which === c} class:on={which === c} onclick={() => (which = c)}>{label(c)}</button>
 			{/each}
@@ -165,18 +187,18 @@
 		<div class="row">
 			<Segmented
 				bind:value={p}
-				label="Number of colours"
+				label={t('Number of colours', 'تعداد رنگ‌ها')}
 				options={[
-					{ value: 3, label: '3 colours' },
-					{ value: 5, label: '5 colours' },
-					{ value: 7, label: '7 colours' }
+					{ value: 3, label: t('3 colours', '۳ رنگ') },
+					{ value: 5, label: t('5 colours', '۵ رنگ') },
+					{ value: 7, label: t('7 colours', '۷ رنگ') }
 				]}
 			/>
-			<Button onclick={find}>Find a colouring</Button>
-			<Button active={showEq} onclick={() => (showEq = !showEq)}>Equations</Button>
+			<Button onclick={find}>{t('Find a colouring', 'یک رنگ‌آمیزی پیدا کنید')}</Button>
+			<Button active={showEq} onclick={() => (showEq = !showEq)}>{t('Equations', 'معادله‌ها')}</Button>
 		</div>
 	</div>
-	{#if valid && used > 1}<span class="sr-only">valid</span>{/if}
+	{#if valid && used > 1}<span class="sr-only">{t('valid', 'معتبر')}</span>{/if}
 </div>
 
 <style>

@@ -7,9 +7,11 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import { glowTube, disposeTree } from '$lib/three/materials';
 	import { knotGaps } from '$lib/three/gaps';
-	import { knots, knotById } from '$lib/knots/table';
+	import { knotById } from '$lib/knots/table';
+	import { capital, commonName, plainName } from '$lib/knots/names';
 	import { borromeanEllipses } from '$lib/knots/curves';
 	import { tex } from '$lib/katex/render';
+	import { num, t } from '$lib/i18n';
 	import type { V3 } from '$lib/knots/diagram';
 	import { closedCurve } from './kit';
 
@@ -116,7 +118,17 @@
 		untrack(() => api?.wake());
 	});
 
-	const sub = (n: string) => n.replace(/_(\d+)/g, (_, d) => String.fromCharCode(...[...d].map((c: string) => 0x2080 + +c)));
+	const chip = (id: string) => {
+		const short: Record<string, string> = {
+			granny: t('granny', 'مادربزرگ'),
+			square: t('square', 'مربع'),
+			hopf: t('Hopf', 'هوپف'),
+			solomon: t('Solomon', 'سلیمان'),
+			whitehead: t('Whitehead', 'وایتهد'),
+			borromean: t('Borromean', 'بورومه‌ای')
+		};
+		return short[id] ?? plainName(knotById.get(id)!.name);
+	};
 </script>
 
 <div class="kg">
@@ -126,24 +138,23 @@
 		animate
 		camera={{ position: [0, 0.6, 6.4], fov: 40 }}
 		controls={{}}
-		label="A knot or link drawn as a glowing tube in space, turning slowly; it can be chosen from a list of knots and links."
+		label={t('A knot or link drawn as a glowing tube in space, turning slowly; it can be chosen from a list of knots and links.', 'گره یا پیوندی به شکل لوله‌ای درخشان در فضا که آهسته می‌چرخد؛ آن را می‌شود از فهرستی از گره‌ها و پیوندها انتخاب کرد.')}
 	/>
 	<p class="about ui" aria-live="polite">
-		<strong>{k.common ? k.common[0].toUpperCase() + k.common.slice(1) : sub(k.name)}</strong>
-		· {k.crossings === 0 ? 'no crossings' : `${k.crossings} crossings in its simplest drawing`}
-		{#if k.components > 1}· {k.components} components{/if}
+		<strong>{capital(commonName(id) ?? plainName(k.name))}</strong>
+		· {k.crossings === 0 ? t('no crossings', 'بی‌تقاطع') : t(`${k.crossings} crossings in its simplest drawing`, `${num(k.crossings)} تقاطع در ساده‌ترین نمودارش`)}
+		{#if k.components > 1}· {t(`${k.components} components`, `${num(k.components)} مؤلفه`)}{/if}
 	</p>
-	<div class="chips ui" role="radiogroup" aria-label="Which knot or link">
+	<div class="chips ui" role="radiogroup" aria-label={t('Which knot or link', 'کدام گره یا پیوند')}>
 		{#each shown as s (s)}
-			{@const kk = knots.find((x) => x.id === s)!}
-			<button role="radio" aria-checked={id === s} class:on={id === s} onclick={() => (id = s)} title={kk.common ?? kk.name}>
-				{s === 'granny' ? 'granny' : s === 'square' ? 'square' : s === 'hopf' ? 'Hopf' : s === 'solomon' ? 'Solomon' : s === 'whitehead' ? 'Whitehead' : s === 'borromean' ? 'Borromean' : sub(kk.name)}
+			<button role="radio" aria-checked={id === s} class:on={id === s} onclick={() => (id = s)} title={commonName(s) ?? plainName(knotById.get(s)!.name)}>
+				{chip(s)}
 			</button>
 		{/each}
 	</div>
 	{#if id === 'borromean'}
 		<div class="act ui">
-			<Button onclick={() => (parted = !parted)}>{parted ? 'Put the ring back' : 'Take one ring away'}</Button>
+			<Button onclick={() => (parted = !parted)}>{parted ? t('Put the ring back', 'حلقه را برگردانید') : t('Take one ring away', 'یک حلقه را بردارید')}</Button>
 		</div>
 	{/if}
 </div>

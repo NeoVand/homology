@@ -18,8 +18,10 @@
 	import { jones, linkingNumber } from '$lib/knots/invariants';
 	import { L, type Laurent } from '$lib/knots/laurent';
 	import { knots } from '$lib/knots/table';
+	import { commonName } from '$lib/knots/names';
 	import { cyclesOf, permutation } from '$lib/knots/seifert';
 	import { tex } from '$lib/katex/render';
+	import { isolateMath, num, t } from '$lib/i18n';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
 	import { closedCurve, flat } from './kit';
 
@@ -72,8 +74,8 @@
 	}
 
 	interface Known {
+		id: string;
 		name: string;
-		common?: string;
 		components: number;
 		V: Laurent;
 		/** the mirror image's: V(t⁻¹) */
@@ -84,7 +86,7 @@
 		// the table's knots and links as closed braids (the unknot has no braid: V = 1)
 		table ??= knots.map((k) => {
 			const V = k.braid ? jones(diagramOf(closureOf(...k.braid))) : L.one();
-			return { name: k.name, common: k.common, components: k.components, V, Vm: L.substitute(V, -1) };
+			return { id: k.id, name: k.name, components: k.components, V, Vm: L.substitute(V, -1) };
 		});
 		return table;
 	}
@@ -94,12 +96,13 @@
 
 	/** what the closure is, as HTML, judged by its Jones polynomial */
 	function identify(n: number, w: number[], V: Laurent, comps: number): string {
-		if (L.eq(V, unlinkV(comps))) return comps === 1 ? 'the unknot' : `an unlink of ${comps} components (${comps} circles that come apart)`;
+		if (L.eq(V, unlinkV(comps))) return comps === 1 ? t('the unknot', 'گرهٔ بدیهی') : t(`an unlink of ${comps} components (${comps} circles that come apart)`, `${num(comps)} دایرهٔ جدا از هم`);
 		for (const k of known()) {
 			if (k.components !== comps) continue;
-			const label = k.common ? `${k.common} ${tex(nameTeX(k.name))}` : tex(nameTeX(k.name));
+			const common = commonName(k.id);
+			const label = common ? `${common} ${tex(nameTeX(k.name))}` : tex(nameTeX(k.name));
 			if (L.eq(V, k.V)) return label;
-			if (L.eq(V, k.Vm)) return `the mirror image of ${label}`;
+			if (L.eq(V, k.Vm)) return t(`the mirror image of ${label}`, `تصویر آینه‌ایِ ${label}`);
 		}
 		// strands that no crossing joins to their neighbours come apart: name the pieces one by one
 		const blocks = blocksOf(n, w);
@@ -108,11 +111,14 @@
 				const sub = w.filter((g) => Math.abs(g) > start && Math.abs(g) < start + size).map((g) => Math.sign(g) * (Math.abs(g) - start));
 				const c = cyclesOf(permutation(size, sub)).length;
 				const name = identify(size, sub, jonesFor(diagramFor(size, sub)), c);
-				return name.replace(/^the unknot$/, 'an unknotted circle');
+				return name === t('the unknot', 'گرهٔ بدیهی') ? t('an unknotted circle', 'دایره‌ای بی‌گره') : name;
 			});
-			return `a split link: ${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}, lying apart`;
+			return t(
+				`a split link: ${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}, lying apart`,
+				`پیوندی گسسته: ${parts.slice(0, -1).join('، ')} و ${parts[parts.length - 1]}، جدا از هم`
+			);
 		}
-		return comps === 1 ? 'a knot not in our table' : `a link of ${comps} components not in our table`;
+		return comps === 1 ? t('a knot not in our table', 'گرهی که در جدول ما نیست') : t(`a link of ${comps} components not in our table`, `پیوندی با ${num(comps)} مؤلفه که در جدول ما نیست`);
 	}
 
 	/** runs of strands joined by crossings: [first strand, number of strands] */
@@ -182,12 +188,23 @@
 		// a smaller braid group: keep the crossings that still make sense
 		word = word.filter((g) => Math.abs(g) < v);
 	}
-	const presets: { label: string; n: N; w: number[]; title: string }[] = [
-		{ label: 'Trefoil σ₁³', n: 2, w: [1, 1, 1], title: 'The trefoil: σ₁³ on two strands' },
-		{ label: 'Figure-eight (σ₁σ₂⁻¹)²', n: 3, w: [1, -2, 1, -2], title: 'The figure-eight knot: (σ₁σ₂⁻¹)² on three strands' },
-		{ label: 'Borromean (σ₁σ₂⁻¹)³', n: 3, w: [1, -2, 1, -2, 1, -2], title: 'The Borromean rings: (σ₁σ₂⁻¹)³ on three strands' },
-		{ label: 'Identity', n: 3, w: [], title: 'The identity braid on three strands: no crossings at all' }
-	];
+	const words = (en: string, fa: string) => t(en, isolateMath(fa));
+	const presets: { label: string; n: N; w: number[]; title: string }[] = $derived([
+		{ label: words('Trefoil σ₁³', 'سه‌پَر σ₁³'), n: 2, w: [1, 1, 1], title: words('The trefoil: σ₁³ on two strands', 'گرهٔ سه‌پَر: σ₁³ روی دو رشته') },
+		{
+			label: words('Figure-eight (σ₁σ₂⁻¹)²', 'هشت (σ₁σ₂⁻¹)²'),
+			n: 3,
+			w: [1, -2, 1, -2],
+			title: words('The figure-eight knot: (σ₁σ₂⁻¹)² on three strands', 'گرهٔ هشت: (σ₁σ₂⁻¹)² روی سه رشته')
+		},
+		{
+			label: words('Borromean (σ₁σ₂⁻¹)³', 'بورومه‌ای (σ₁σ₂⁻¹)³'),
+			n: 3,
+			w: [1, -2, 1, -2, 1, -2],
+			title: words('The Borromean rings: (σ₁σ₂⁻¹)³ on three strands', 'حلقه‌های بورومه‌ای: (σ₁σ₂⁻¹)³ روی سه رشته')
+		},
+		{ label: t('Identity', 'همانی'), n: 3, w: [], title: t('The identity braid on three strands: no crossings at all', 'گیسِ همانی روی سه رشته: بی هیچ تقاطعی') }
+	]);
 	const relation: { label: string; w: number[] }[] = [
 		{ label: 'σ₁σ₂σ₁', w: [1, 2, 1] },
 		{ label: 'σ₂σ₁σ₂', w: [2, 1, 2] }
@@ -322,8 +339,8 @@
 <div class="bb" bind:clientWidth={width}>
 	<div class="panes" class:wide>
 		<div class="pane braid">
-			<span class="tag ui">the braid <TeX tex={'\\beta'} /></span>
-			<svg viewBox="0 0 {W} {geo.H}" role="group" aria-label="The braid drawn as {n} strands running down the page, crossing {word.length} times; each crossing can be pressed to switch which strand is on top.">
+			<span class="tag ui">{t('the braid', 'گیسِ')} <TeX tex={'\\beta'} /></span>
+			<svg viewBox="0 0 {W} {geo.H}" role="group" aria-label={t(`The braid drawn as ${n} strands running down the page, crossing ${word.length} times; each crossing can be pressed to switch which strand is on top.`, `گیس به شکل ${num(n)} رشته که رو به پایین می‌روند، با ${num(word.length)} تقاطع؛ با زدن روی هر تقاطع، رشتهٔ رویی و زیری جا عوض می‌کنند.`)}>
 				{#each drawing.arcs as a, k (k)}
 					<path d={a.d} class="arc" style="stroke:{CSS[compOf[a.comp]]}" />
 				{/each}
@@ -336,7 +353,7 @@
 						role="button"
 						tabindex="0"
 						class="x"
-						aria-label="Crossing {c.m + 1}, {letter(word[c.m])}: the strand moving {word[c.m] > 0 ? 'left' : 'right'} is on top. Press to switch it."
+						aria-label={words(`Crossing ${c.m + 1}, ${letter(word[c.m])}: the strand moving ${word[c.m] > 0 ? 'left' : 'right'} is on top. Press to switch it.`, `تقاطع ${num(c.m + 1)}، ${letter(word[c.m])}: رشته‌ای که به ${word[c.m] > 0 ? 'چپ' : 'راست'} می‌رود رو است. برای عوض کردنش بزنید.`)}
 						onclick={() => flip(c.m)}
 						onkeydown={(e) => key(e, c.m)}
 					>
@@ -352,37 +369,37 @@
 			</svg>
 		</div>
 		<div class="pane space">
-			<span class="tag ui">its closure <TeX tex={'\\hat\\beta'} /></span>
+			<span class="tag ui">{t('its closure', 'بستارِ آن')} <TeX tex={'\\hat\\beta'} /></span>
 			<Scene3D
 				{setup}
 				height={wide ? 440 : 300}
 				animate
 				camera={{ position: [0, 2.8, 4.5], fov: 40 }}
 				controls={{ autoRotate: true, autoRotateSpeed: 0.5 }}
-				label="The closure of the braid in space: its strands, coloured by component, wind round a vertical axis and join up into closed loops."
+				label={t('The closure of the braid in space: its strands, coloured by component, wind round a vertical axis and join up into closed loops.', 'بستار گیس در فضا: رشته‌ها، که هر مؤلفه رنگ خودش را دارد، دور محوری قائم می‌پیچند و به هم می‌رسند و حلقه‌های بسته می‌سازند.')}
 			/>
 		</div>
 	</div>
 
 	<div class="read ui" aria-live="polite">
-		<span class="k">braid</span>
+		<span class="k">{t('braid', 'گیس')}</span>
 		<div class="v"><TeX tex={`\\beta = ${wordTeX(word)} \\in B_{${n}}`} /></div>
-		<span class="k">strands</span>
+		<span class="k">{t('strands', 'رشته‌ها')}</span>
 		<div class="v">
 			<TeX tex={`\\pi_\\beta = ${permTeX}`} />
-			<span class="dim">{cycles.length === 1 ? 'one cycle: the closure is a knot' : `${cycles.length} cycles: the closure has ${cycles.length} components`}</span>
+			<span class="dim">{cycles.length === 1 ? t('one cycle: the closure is a knot', 'یک دور: بستار یک گره است') : t(`${cycles.length} cycles: the closure has ${cycles.length} components`, `${num(cycles.length)} دور: بستار ${num(cycles.length)} مؤلفه دارد`)}</span>
 		</div>
-		<span class="k">closure</span>
+		<span class="k">{t('closure', 'بستار')}</span>
 		<div class="v what">{@html what}</div>
-		<span class="k">writhe</span>
+		<span class="k">{t('writhe', 'پیچ‌وتاب')}</span>
 		<div class="v">
 			<TeX tex={`e(\\beta) = ${plus} - ${minus} = ${signed(plus - minus)}`} />
-			<span class="dim">exponent sum, the writhe of the closure</span>
+			<span class="dim">{t('exponent sum, the writhe of the closure', 'جمع نماها، که پیچ‌وتابِ بستار است')}</span>
 		</div>
-		<span class="k">Jones</span>
+		<span class="k">{t('Jones', 'جونز')}</span>
 		<div class="v"><TeX tex={`V(t) = ${L.tex(V)}`} /></div>
 		{#if cycles.length > 1}
-			<span class="k">linking</span>
+			<span class="k">{t('linking', 'عدد پیوندی')}</span>
 			<div class="v"><TeX tex={lkTeX} /></div>
 		{/if}
 	</div>
@@ -392,22 +409,22 @@
 			<Segmented
 				bind:value={n}
 				onchange={setStrands}
-				label="Number of strands"
+				label={t('Number of strands', 'تعداد رشته‌ها')}
 				options={[
-					{ value: 2, label: '2 strands' },
-					{ value: 3, label: '3 strands' },
-					{ value: 4, label: '4 strands' }
+					{ value: 2, label: t('2 strands', '۲ رشته') },
+					{ value: 3, label: t('3 strands', '۳ رشته') },
+					{ value: 4, label: t('4 strands', '۴ رشته') }
 				]}
 			/>
 			<div class="edit">
-				<Button onclick={undo} disabled={!word.length}>Undo</Button>
-				<Button onclick={clear} disabled={!word.length}>Clear</Button>
+				<Button onclick={undo} disabled={!word.length}>{t('Undo', 'یک گام به عقب')}</Button>
+				<Button onclick={clear} disabled={!word.length}>{t('Clear', 'پاک کردن')}</Button>
 			</div>
 		</div>
-		<div class="gens" role="group" aria-label="Add a crossing">
+		<div class="gens" role="group" aria-label={t('Add a crossing', 'افزودن تقاطع')}>
 			{#each Array(n - 1) as _, k (k)}
 				{#each [k + 1, -(k + 1)] as g (g)}
-					<button type="button" class="gen" disabled={word.length >= MAX} onclick={() => add(g)} aria-label="Add {letter(g)}">
+					<button type="button" class="gen" disabled={word.length >= MAX} onclick={() => add(g)} aria-label={words(`Add ${letter(g)}`, `افزودن ${letter(g)}`)}>
 						<svg viewBox="0 0 18 20" aria-hidden="true">
 							{#if g > 0}
 								<path d="M3.5 2 L7.2 8.1 M10.8 13.9 L14.5 18" />
@@ -422,14 +439,14 @@
 				{/each}
 			{/each}
 		</div>
-		{#if word.length >= MAX}<p class="note">That is {MAX} crossings, as many as this figure takes.</p>{/if}
-		<div class="chips" role="group" aria-label="Examples">
-			{#each presets as p (p.label)}
+		{#if word.length >= MAX}<p class="note">{t(`That is ${MAX} crossings, as many as this figure takes.`, `شد ${num(MAX)} تقاطع؛ این شکل بیش از این جا ندارد.`)}</p>{/if}
+		<div class="chips" role="group" aria-label={t('Examples', 'مثال‌ها')}>
+			{#each presets as p (p.w.join())}
 				<button type="button" class:on={isOn(p.n, p.w)} title={p.title} onclick={() => choose(p.n, p.w)}>{p.label}</button>
 			{/each}
 		</div>
-		<div class="chips rel" role="group" aria-label="Check the braid relation">
-			<span class="rl">Check the braid relation:</span>
+		<div class="chips rel" role="group" aria-label={t('Check the braid relation', 'رابطهٔ گیس را بیازمایید')}>
+			<span class="rl">{t('Check the braid relation:', 'رابطهٔ گیس را بیازمایید:')}</span>
 			{#each relation as r (r.label)}
 				<button type="button" class:on={isOn(3, r.w)} onclick={() => choose(3, r.w)}>{r.label}</button>
 			{/each}
@@ -455,7 +472,7 @@
 	.tag {
 		position: absolute;
 		top: 0.7rem;
-		left: 1rem;
+		inset-inline-start: 1rem;
 		z-index: 4;
 		font-size: 0.66rem;
 		letter-spacing: 0.12em;

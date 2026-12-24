@@ -13,6 +13,7 @@
 	import { roundTrefoil } from '$lib/knots/table';
 	import { bracket, jones } from '$lib/knots/invariants';
 	import { L } from '$lib/knots/laurent';
+	import { isFa, num, t } from '$lib/i18n';
 
 	type Which = 'kink' | 'hopf' | 'trefoil' | 'eight';
 	let which = $state<Which>('trefoil');
@@ -32,7 +33,12 @@
 		trefoil: () => roundTrefoil(),
 		eight: () => plat([2, 2, -1, 2])
 	};
-	const names: Record<Which, string> = { kink: 'a twisted unknot', hopf: 'the Hopf link', trefoil: 'the trefoil', eight: 'the figure-eight knot' };
+	const names: Record<Which, string> = $derived({
+		kink: t('a twisted unknot', 'یک گرهٔ بدیهیِ پیچ‌خورده'),
+		hopf: t('the Hopf link', 'پیوند هوپف'),
+		trefoil: t('the trefoil', 'گرهٔ سه‌پَر'),
+		eight: t('the figure-eight knot', 'گرهٔ هشت')
+	});
 
 	const sd = $derived(smoothDrawing(mirrored ? mirror(shapes[which]()) : shapes[which](), 0.2));
 	const n = $derived(sd.diagram.pd.length);
@@ -73,7 +79,7 @@
 
 <div class="bs">
 	<div class="main">
-		<svg viewBox="0 0 520 300" role="img" aria-label="The diagram of {names[which]}{picked === null ? ', with its crossings numbered' : `, smoothed as in state ${states[picked].word}`}.">
+		<svg viewBox="0 0 520 300" role="img" aria-label={t(`The diagram of ${names[which]}${picked === null ? ', with its crossings numbered' : `, smoothed as in state ${states[picked].word}`}.`, `نمودار ${names[which]}، ${picked === null ? 'با تقاطع‌های شماره‌دار' : `هموارشده به حالت ${states[picked].word}`}.`)}>
 			{#if mainPaths}
 				{#each mainPaths as p, i (i)}
 					<path d={p.d} class="halo" />
@@ -116,19 +122,23 @@
 				</svg>
 				<span class="to">→</span>
 				<span class="opt">
-					<svg viewBox="-12 -12 24 24" role="img" aria-label="A-smoothing"><path d="M -8.5 -8.5 Q 1 0 -8.5 8.5 M 8.5 -8.5 Q -1 0 8.5 8.5" class="k" /></svg>
+					<svg viewBox="-12 -12 24 24" role="img" aria-label={t('A-smoothing', 'هموارسازی A')}><path d="M -8.5 -8.5 Q 1 0 -8.5 8.5 M 8.5 -8.5 Q -1 0 8.5 8.5" class="k" /></svg>
 					<TeX tex={'A:\\ {\\times A}'} />
 				</span>
 				<span class="opt">
-					<svg viewBox="-12 -12 24 24" role="img" aria-label="B-smoothing"><path d="M -8.5 -8.5 Q 0 1 8.5 -8.5 M -8.5 8.5 Q 0 -1 8.5 8.5" class="k" /></svg>
+					<svg viewBox="-12 -12 24 24" role="img" aria-label={t('B-smoothing', 'هموارسازی B')}><path d="M -8.5 -8.5 Q 0 1 8.5 -8.5 M -8.5 8.5 Q 0 -1 8.5 8.5" class="k" /></svg>
 					<TeX tex={'B:\\ {\\times A^{-1}}'} />
 				</span>
 			</div>
-			<p class="dim">each loop after the first: <TeX tex={'{\\times d},\\ \\ d = -A^2 - A^{-2}'} /></p>
+			<p class="dim">{t('each loop after the first:', 'هر حلقه، به‌جز اولی:')} <TeX tex={'{\\times d},\\ \\ d = -A^2 - A^{-2}'} /></p>
 			{#if picked !== null}
 				<p>
-					State <strong>{states[picked].word}</strong>: {states[picked].loops} loop{states[picked].loops === 1 ? '' : 's'}, contributing
-					<TeX tex={states[picked].term} />. Tap it again to see the knot.
+					{#if isFa()}
+						حالت <strong>{states[picked].word}</strong>: {num(states[picked].loops)} حلقه، با سهمِ <TeX tex={states[picked].term} />. برای دیدنِ گره، دوباره رویش بزنید.
+					{:else}
+						State <strong>{states[picked].word}</strong>: {states[picked].loops} loop{states[picked].loops === 1 ? '' : 's'}, contributing
+						<TeX tex={states[picked].term} />. Tap it again to see the knot.
+					{/if}
 				</p>
 			{/if}
 			<p><TeX tex={`\\langle D\\rangle = ${L.tex(br, 'A')}`} /></p>
@@ -141,7 +151,7 @@
 
 	<div class="grid" class:wide={n >= 4}>
 		{#each states as s (s.st)}
-			<button class="card" class:on={picked === s.st} onclick={() => (picked = picked === s.st ? null : s.st)} aria-label="State {s.word}: {s.loops} loops">
+			<button class="card" class:on={picked === s.st} onclick={() => (picked = picked === s.st ? null : s.st)} aria-label={t(`State ${s.word}: ${s.loops} loops`, `حالت ${s.word}: ${num(s.loops)} حلقه`)}>
 				<svg viewBox="0 0 {cardW} {cardH}" aria-hidden="true">
 					{#each statePaths(s.st, cardW, cardH, 10) as p, i (i)}
 						<path d={p.d} class="ln thin" style="stroke:{p.c}" />
@@ -156,15 +166,15 @@
 	<div class="ctl ui">
 		<Segmented
 			bind:value={which}
-			label="Which diagram"
+			label={t('Which diagram', 'کدام نمودار')}
 			options={[
-				{ value: 'kink', label: 'Twisted unknot' },
-				{ value: 'hopf', label: 'Hopf link' },
-				{ value: 'trefoil', label: 'Trefoil' },
-				{ value: 'eight', label: 'Figure-eight' }
+				{ value: 'kink', label: t('Twisted unknot', 'بدیهیِ پیچ‌خورده') },
+				{ value: 'hopf', label: t('Hopf link', 'پیوند هوپف') },
+				{ value: 'trefoil', label: t('Trefoil', 'سه‌پَر') },
+				{ value: 'eight', label: t('Figure-eight', 'هشت') }
 			]}
 		/>
-		<Toggle bind:checked={mirrored} label="Mirror image" />
+		<Toggle bind:checked={mirrored} label={t('Mirror image', 'تصویر آینه‌ای')} />
 	</div>
 </div>
 
@@ -241,6 +251,7 @@
 		align-items: center;
 		gap: 0.3rem 0.8rem;
 		direction: ltr;
+		width: fit-content;
 		color: var(--ink);
 	}
 	.key svg {

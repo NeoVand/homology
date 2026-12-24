@@ -19,8 +19,10 @@
 	import { diagramOf } from '$lib/knots/diagram';
 	import { seifertCircles, seifertGenus } from '$lib/knots/invariants';
 	import { knotById } from '$lib/knots/table';
+	import { capital, commonName, plainName } from '$lib/knots/names';
 	import { bandPoint, closedBraid, crossingAngle, knotAt, seifertCounts, slotAt, type ClosedBraid } from '$lib/knots/seifert';
 	import { tex } from '$lib/katex/render';
+	import { isFa, num, t } from '$lib/i18n';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
 	import type { BufferGeometry } from 'three';
 
@@ -28,7 +30,13 @@
 	let id = $state<Id>('3_1');
 	let step = $state(0);
 	let width = $state(800);
-	const steps = ['Oriented diagram', 'Seifert circles', 'Disks, stacked', 'Twisted bands', 'The surface'];
+	const steps = $derived([
+		t('Oriented diagram', 'نمودار جهت‌دار'),
+		t('Seifert circles', 'دایره‌های زایفرت'),
+		t('Disks, stacked', 'قرص‌های روی هم'),
+		t('Twisted bands', 'نوارهای تابیده'),
+		t('The surface', 'رویه')
+	]);
 
 	const info = $derived.by(() => {
 		const k = knotById.get(id)!;
@@ -56,11 +64,28 @@
 	const T = (s: string) => `<span class="nw">${tex(s)}</span>`;
 	const say = $derived.by(() => {
 		const { k, n, word, s, c, g, plus, minus } = info;
-		const name = `${k.common ?? ''} ${T(k.name)}`.trim();
+		const name = `${commonName(id) ?? ''} ${T(k.name)}`.trim();
+		if (isFa()) {
+			const faSigns = minus === 0 ? 'همگی مثبت' : plus === 0 ? 'همگی منفی' : `${num(plus)} تا مثبت و ${num(minus)} تا منفی`;
+			switch (step) {
+				case 0:
+					return `${name}، به شکل بستارِ گیسِ ${T(`${wordTeX(word)}`)} با ${num(n)} رشته. نمودار جهت‌دار است و همهٔ رشته‌ها در یک سو دور مرکز می‌گردند. ${num(c)} تقاطع دارد، ${faSigns}.`;
+				case 1:
+					return `هر تقاطع را در جهتِ رفتنِ رشته‌ها هموار کنید: <span class="x" dir="ltr">✕</span> به <span class="x" dir="ltr">)(</span> تبدیل می‌شود. آنچه می‌ماند ${T(`s = ${s}`)} دایرهٔ جهت‌دار و جدا از هم است، برای هر رشته یکی: <em>دایره‌های زایفرت</em>.`;
+				case 2:
+					return `هر دایره لبهٔ یک قرص است. دایره‌ها تودرتو هستند؛ پس آن‌ها را به ارتفاع‌های متفاوت ببرید تا قرص‌ها روی هم بنشینند، بی‌آنکه به هم برسند. جهت هر قرص را دایره‌اش تعیین می‌کند: <span class="teal">روی فیروزه‌ای</span> رو به بالا، <span class="violet">روی بنفش</span> رو به پایین.`;
+				case 3:
+					return `در هر یک از ${T(`c = ${c}`)} تقاطع، دو قرص را با نواری که نیم دور تاب خورده است به هم وصل کنید: برای تقاطع مثبت در یک جهت و برای تقاطع منفی در جهت دیگر. این نیم دور روی فیروزه‌ایِ یک قرص را به روی فیروزه‌ایِ قرص بعدی می‌رساند.`;
+				default:
+					return `رویه‌ای که یک رویش فیروزه‌ای است و روی دیگرش بنفش (پس جهت‌پذیر است)، و مرزش همان گره است. ${T(`\\chi = s - c = ${s} - ${c} = ${s - c}`)}، و از ${T(`\\chi = 1 - 2g`)} گونهٔ ${T(`g = ${g}`)} به دست می‌آید.${
+						id === '5_2' ? ` این نمودار ۶ تقاطع دارد. خودِ ${T('5_2')} مرز رویه‌ای با گونهٔ ۱ است، که الگوریتم زایفرت آن را از روی نمودار پنج‌تقاطعیِ گره می‌سازد.` : ''
+					}`;
+			}
+		}
 		const signs = minus === 0 ? `all ${c} of them positive` : plus === 0 ? `all ${c} of them negative` : `${plus} positive and ${minus} negative`;
 		switch (step) {
 			case 0:
-				return `${name[0].toUpperCase() + name.slice(1)}, drawn as the closure of the braid ${T(`${wordTeX(word)}`)} on ${n} strands. Oriented, every strand runs the same way round the centre. It crosses itself ${c} times, ${signs}.`;
+				return `${capital(name)}, drawn as the closure of the braid ${T(`${wordTeX(word)}`)} on ${n} strands. Oriented, every strand runs the same way round the centre. It crosses itself ${c} times, ${signs}.`;
 			case 1:
 				return `Smooth each crossing the way the strands run: <span class="x">✕</span> becomes <span class="x">)(</span>. What is left is ${T(`s = ${s}`)} disjoint oriented circles, one for each strand: the <em>Seifert circles</em>.`;
 			case 2:
@@ -508,7 +533,10 @@
 		animate
 		camera={{ position: [0, 2.9, 4.5], fov: 40 }}
 		controls={{ autoRotate: true, autoRotateSpeed: 0.4 }}
-		label="Seifert’s algorithm on a closed braid: the knot drawn flat with its strands oriented, smoothed into nested circles, the circles lifted into a stack of glassy disks, and the disks joined by half-twisted bands into one surface, teal on one side and violet on the other, whose edge is the gold knot."
+		label={t(
+			'Seifert’s algorithm on a closed braid: the knot drawn flat with its strands oriented, smoothed into nested circles, the circles lifted into a stack of glassy disks, and the disks joined by half-twisted bands into one surface, teal on one side and violet on the other, whose edge is the gold knot.',
+			'الگوریتم زایفرت روی یک گیسِ بسته: گرهی که خوابیده کشیده شده و رشته‌هایش جهت دارند، هموار می‌شود و دایره‌هایی تودرتو می‌دهد؛ دایره‌ها بالا می‌روند و دسته‌ای از قرص‌های شیشه‌ای می‌سازند، و نوارهایی نیم‌دور تابیده قرص‌ها را به رویه‌ای یک‌پارچه وصل می‌کنند که یک رویش فیروزه‌ای و روی دیگرش بنفش است و لبه‌اش همان گرهٔ طلایی.'
+		)}
 	/>
 	<div class="read ui" aria-live="polite">
 		<p class="say">{@html say}</p>
@@ -520,12 +548,12 @@
 		<StepControls bind:step count={steps.length} labels={steps} interval={2800} />
 		<Segmented
 			bind:value={id}
-			label="Which knot"
+			label={t('Which knot', 'کدام گره')}
 			options={[
-				{ value: '3_1', label: 'Trefoil 3₁' },
-				{ value: '4_1', label: 'Figure-eight 4₁' },
-				{ value: '5_1', label: 'Cinquefoil 5₁' },
-				{ value: '5_2', label: 'Three-twist 5₂' }
+				{ value: '3_1', label: t('Trefoil 3₁', `سه‌پَر ${plainName('3_1')}`) },
+				{ value: '4_1', label: t('Figure-eight 4₁', `هشت ${plainName('4_1')}`) },
+				{ value: '5_1', label: t('Cinquefoil 5₁', `پنج‌پَر ${plainName('5_1')}`) },
+				{ value: '5_2', label: t('Three-twist 5₂', `سه‌پیچ ${plainName('5_2')}`) }
 			]}
 		/>
 	</div>

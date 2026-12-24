@@ -10,7 +10,9 @@
 	import { DynTube } from '$lib/three/dynTube';
 	import { knotGaps } from '$lib/three/gaps';
 	import { knotById } from '$lib/knots/table';
+	import { commonName, plainName } from '$lib/knots/names';
 	import { tex } from '$lib/katex/render';
+	import { faDigits, isFa, num, t } from '$lib/i18n';
 	import type { FromWorker, ToWorker } from '$lib/knots/live.worker';
 
 	const choices = ['unknot', '3_1', '4_1', '5_2', '6_1', 'surprise'] as const;
@@ -28,12 +30,11 @@
 	let named = $state<{ id: string; mirror: boolean; crossings: number } | null>(null);
 	let history = $state<number[]>([]);
 
-	const sub = (n: string) => n.replace(/_(\d+)/g, (_, d) => String.fromCharCode(...[...d].map((c: string) => 0x2080 + +c)));
-	const label = (c: Choice) => (c === 'unknot' ? '0₁' : c === 'surprise' ? 'a surprise' : sub(c));
+	const label = (c: Choice) => (c === 'unknot' ? '0₁' : c === 'surprise' ? t('a surprise', 'ناشناس') : plainName(c));
 	const nameOf = (id: string) => {
-		if (id === 'unknot') return 'the unknot';
+		if (id === 'unknot') return t('the unknot', 'گرهٔ بدیهی');
 		const k = knotById.get(id);
-		return k ? `${k.common ?? 'the knot'} ${tex(k.name)}` : 'a knot outside this chapter’s table';
+		return k ? `${commonName(id) ?? t('the knot', 'گرهٔ')} ${tex(k.name)}` : t('a knot outside this chapter’s table', 'گرهی بیرون از جدول این فصل');
 	};
 
 	let worker: Worker | null = null;
@@ -158,43 +159,44 @@
 		const span = hi - lo || 1;
 		return history.map((e, i) => `${i ? 'L' : 'M'} ${((i / (history.length - 1)) * 100).toFixed(1)} ${(2 + (26 * (hi - Math.log(e))) / span).toFixed(1)}`).join(' ');
 	});
+	const energy = (e: number) => (isFa() ? faDigits(e.toFixed(e < 100 ? 2 : 0).replace('.', '٫')) : e.toFixed(e < 100 ? 2 : 0));
 	const status = $derived.by(() => {
 		const said = named
 			? named.id === 'unknot'
-				? 'It came undone: a round circle, the unknot.'
-				: `It is ${named.mirror ? 'the mirror image of ' : ''}${nameOf(named.id)}, as its Jones polynomial says.`
+				? t('It came undone: a round circle, the unknot.', 'باز شد: دایره‌ای گرد، گرهٔ بدیهی.')
+				: t(`It is ${named.mirror ? 'the mirror image of ' : ''}${nameOf(named.id)}, as its Jones polynomial says.`, `چندجمله‌ای جونز می‌گوید که این ${named.mirror ? 'تصویر آینه‌ایِ ' : ''}${nameOf(named.id)} است.`)
 			: '';
-		if (flat) return settled ? `${said} Now it lies flat, as a table of knots draws it.` : 'Lying down…';
+		if (flat) return settled ? `${said} ${t('Now it lies flat, as a table of knots draws it.', 'حالا صاف خوابیده، همان‌طور که در جدول گره‌ها می‌کشند.')}` : t('Lying down…', 'دارد می‌خوابد…');
 		if (said) return said;
-		if (settled) return 'Settled.';
-		if (running) return which === 'surprise' ? 'Relaxing… which knot is it?' : 'Relaxing…';
-		return steps === 0 ? 'Tangled up.' : 'Paused.';
+		if (settled) return t('Settled.', 'آرام گرفت.');
+		if (running) return which === 'surprise' ? t('Relaxing… which knot is it?', 'دارد آرام می‌گیرد… این کدام گره است؟') : t('Relaxing…', 'دارد آرام می‌گیرد…');
+		return steps === 0 ? t('Tangled up.', 'درهم‌پیچیده.') : t('Paused.', 'متوقف.');
 	});
 </script>
 
 <div class="lr">
-	<Scene3D {setup} height={420} animate camera={{ position: [0, 0.6, 6.4], fov: 40 }} controls={{}} label="A knot, tangled up, relaxing as its strands push one another apart, until it settles into its simplest shape." />
+	<Scene3D {setup} height={420} animate camera={{ position: [0, 0.6, 6.4], fov: 40 }} controls={{}} label={t('A knot, tangled up, relaxing as its strands push one another apart, until it settles into its simplest shape.', 'گرهی درهم‌پیچیده که رشته‌هایش یکدیگر را می‌رانند، تا در ساده‌ترین شکلش آرام بگیرد.')} />
 	<div class="read ui" aria-live="polite">
 		<p class="status">{@html status}</p>
 		<p class="nums">
-			<span>energy <b>{E ? E.toFixed(E < 100 ? 2 : 0) : '–'}</b>{#if E0 && steps}<span class="from">from {E0.toFixed(0)}</span>{/if}</span>
-			<span>step <b>{steps}</b></span>
+			<span>{t('energy', 'انرژی')} <b>{E ? energy(E) : '–'}</b>{#if E0 && steps}<span class="from">{t(`from ${E0.toFixed(0)}`, `از ${num(E0.toFixed(0))}`)}</span>{/if}</span>
+			<span>{t('step', 'گام')} <b>{num(steps)}</b></span>
 			<svg viewBox="0 0 100 30" class="spark" aria-hidden="true"><path d={spark} /></svg>
 		</p>
 	</div>
-	<div class="chips ui" role="radiogroup" aria-label="Which knot to tangle">
+	<div class="chips ui" role="radiogroup" aria-label={t('Which knot to tangle', 'کدام گره درهم بپیچد')}>
 		{#each choices as c (c)}
 			<button role="radio" aria-checked={which === c} class:on={which === c} onclick={() => choose(c)}>{label(c)}</button>
 		{/each}
 	</div>
 	<div class="act ui">
 		{#if running}
-			<Button onclick={pause}>Pause</Button>
+			<Button onclick={pause}>{t('Pause', 'توقف')}</Button>
 		{:else if !settled}
-			<Button onclick={go}>{steps ? 'Go on' : 'Let it go'}</Button>
+			<Button onclick={go}>{steps ? t('Go on', 'ادامه') : t('Let it go', 'رهایش کنید')}</Button>
 		{/if}
-		<Button onclick={again}>Tangle it again</Button>
-		<Button onclick={() => send({ type: 'flatten' })} disabled={flat || !settled}>Lay it flat</Button>
+		<Button onclick={again}>{t('Tangle it again', 'دوباره درهم بپیچید')}</Button>
+		<Button onclick={() => send({ type: 'flatten' })} disabled={flat || !settled}>{t('Lay it flat', 'بخوابانید')}</Button>
 	</div>
 </div>
 
