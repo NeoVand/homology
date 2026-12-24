@@ -1,5 +1,6 @@
 // Works cited in §2.3 Homotopy (munkres2000 lives in gluing.ts). Each DOI was
-// checked against Crossref and each url opened (October 2026).
+// checked against Crossref and each url opened (October 2026); ivanov2016 was
+// checked by web search (December 2026).
 import type { Work } from '../index';
 
 export const works: Work[] = [
@@ -29,6 +30,18 @@ export const works: Work[] = [
 		title: 'The word problem',
 		venue: 'Proceedings of the National Academy of Sciences 44(10), 1061–1065',
 		doi: '10.1073/pnas.44.10.1061',
+		free: true,
+		kind: 'paper'
+	},
+	{
+		key: 'ivanov2016',
+		authors: ['Sergei O. Ivanov', 'Roman Mikhailov', 'Jie Wu'],
+		year: 2016,
+		title: 'On nontriviality of certain homotopy groups of spheres',
+		venue: 'Homology, Homotopy and Applications 18(2), 337–344',
+		doi: '10.4310/HHA.2016.v18.n2.a18',
+		arxiv: '1506.00952',
+		url: 'https://arxiv.org/abs/1506.00952',
 		free: true,
 		kind: 'paper'
 	}

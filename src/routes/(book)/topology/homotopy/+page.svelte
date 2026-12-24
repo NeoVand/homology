@@ -26,7 +26,9 @@
 	import Timetable from '$lib/figures/topology/homotopy/Timetable.svelte';
 	import LoopShrink from '$lib/figures/topology/homotopy/LoopShrink.svelte';
 	import WindingNumber from '$lib/figures/topology/homotopy/WindingNumber.svelte';
+	import Staircase from '$lib/figures/topology/homotopy/Staircase.svelte';
 	import LoopWords from '$lib/figures/topology/homotopy/LoopWords.svelte';
+	import PictureHanging from '$lib/figures/topology/homotopy/PictureHanging.svelte';
 	import KnotLassos from '$lib/figures/topology/homotopy/KnotLassos.svelte';
 
 	const reading = [
@@ -135,7 +137,8 @@
 	them: a continuous bijection with a continuous inverse, a perfect rubber-sheet correspondence. That notion is exact, but for counting
 	holes it is too fussy. A thick ring and a thin circle are not homeomorphic (one is two-dimensional, the other one-dimensional), yet
 	anyone can see that they have “the same hole”. A solid disk and a single point are not homeomorphic either, yet neither has any hole at all.
-	Homotopy is the coarser, more forgiving notion of sameness that sees holes and nothing else.
+	Homotopy is the coarser, more forgiving notion of sameness: it forgets thickness and bending, and keeps the holes and the way they fit
+	together.
 </p>
 
 <Ahead>
@@ -210,7 +213,8 @@
 		The straight-line movie \(H(s,t) = (1-t)\,\gamma_0(s) + t\,\gamma_1(s)\): every point of \(\gamma_0\) slides along a straight
 		track (the faint lines) to the matching point of \(\gamma_1\), and the dashed curves are frames of the movie. When both paths pass on
 		the same side of the puncture, the movie never touches it. When they pass on opposite sides, the frames are forced across the puncture
-		(the pink dashed frame), and no other movie can do better: the two paths are not homotopic.
+		(the pink dashed frame), and no other movie can do better: the two paths are not homotopic. (Why no other movie can is not obvious
+		at all; the winding numbers later in this chapter prove it.)
 	{/snippet}
 </Figure>
 
@@ -244,14 +248,14 @@
 <Warning title="It is the map that moves, not the space">
 	<p>
 		A homotopy deforms a <em>map</em> \(f\colon X \to Y\) inside the fixed space \(Y\). The space \(Y\) does not change at all during the
-		film — in the figure above, the hole is always there, and every frame has to be a path in the punctured plane. That is precisely why a
+		film: in Figure 2.3.1 the hole is always there, and every frame has to be a path in the punctured plane. That is precisely why a
 		hole can obstruct a homotopy: every frame must avoid it.
 	</p>
 </Warning>
 
 <p>
-	For paths we usually want more: the ends should stay pinned down for the whole film, otherwise every path could be reeled in to a
-	single point by sliding its endpoints together.
+	For paths we usually want more: the ends should stay pinned down for the whole film. Otherwise every path could be reeled in along
+	itself, like a fishing line, until nothing is left of it but its starting point.
 </p>
 
 <Definition title="Homotopy of paths (relative to the endpoints)" id="def-path-homotopy">
@@ -271,8 +275,8 @@
 		\[ H(x,t) = (1-t)\,f(x) + t\,g(x). \]
 		Each point \(f(x)\) slides along the straight segment to \(g(x)\), at constant speed, arriving at time \(1\). The frames stay in \(Y\)
 		because \(Y\) contains those segments, and \(H\) is continuous because it is built from \(f\), \(g\) and \(t\) by additions and
-		multiplications. In the figure above this is exactly the movie being played — and it fails precisely when the punctured plane stops
-		being convex in the relevant spot, when some segment from \(\gamma_0(s)\) to \(\gamma_1(s)\) runs through the hole.
+		multiplications. In Figure 2.3.1 this is exactly the movie being played. The punctured plane is not convex, so there the movie can
+		fail, and it does precisely when some segment from \(\gamma_0(s)\) to \(\gamma_1(s)\) runs through the hole.
 	</p>
 </Example>
 
@@ -309,12 +313,13 @@
 	sits inside the fat one, and the fat one can be squashed onto it by sliding each point straight in towards the skeleton.
 </p>
 
-<Figure num="2.3.2" title="Thick letters, thin letters" hint="Tap a letter to shrink it · sort them">
+<Figure num="2.3.2" title="Thick letters, thin letters" hint="Tap a letter to take it one step on · change them all · sort them">
 	<LetterMelter />
 	{#snippet caption()}
-		Each thick letter shrinks onto its gold skeleton without tearing. Sorted by homotopy type, the letters fall into just three families:
-		those that can be shrunk to a point, those with one loop (like a circle \(S^1\)), and \(\mathsf B\), with two loops (like the figure
-		eight \(S^1 \vee S^1\)). Homeomorphism would tell many of these apart; homotopy only sees the loops.
+		Each thick letter shrinks onto its gold skeleton without tearing. The thin letter can then be made smaller still: loose ends are
+		reeled in, and what is left is a point, a circle \(S^1\) or, for \(\mathsf B\), two circles that touch (the figure eight
+		\(S^1 \vee S^1\)). So by homotopy type the ten letters fall into just three families. Homeomorphism would tell many of them apart;
+		homotopy only sees the loops.
 	{/snippet}
 </Figure>
 
@@ -357,7 +362,7 @@
 			<tr><th>Space</th><th>is homotopy equivalent to</th><th>but not homeomorphic to it, because</th></tr>
 		</thead>
 		<tbody>
-			<tr><td>a solid disk \(D^2\), or all of \(\R^n\)</td><td>a point</td><td>a point is a single point: there is not even a bijection</td></tr>
+			<tr><td>a solid disk \(D^2\), or all of \(\R^n\)</td><td>a point</td><td>there is not even a bijection: one has infinitely many points, the other just one</td></tr>
 			<tr><td>a thick ring (annulus)</td><td>the circle \(S^1\)</td><td>removing two points disconnects \(S^1\) but not the ring</td></tr>
 			<tr><td>the plane minus a point \(\R^2\setminus\set{0}\)</td><td>the circle \(S^1\)</td><td>\(S^1\) is compact, the punctured plane is not</td></tr>
 			<tr><td>the Möbius band</td><td>the circle \(S^1\)</td><td>removing two points disconnects \(S^1\) but not the band</td></tr>
@@ -370,8 +375,8 @@
 <Intuition title="What survives a homotopy equivalence">
 	<p>
 		Thickness, dimension, length and the number of “branches” at a point are all forgotten. What survives is the pattern of holes: how
-		many independent loops cannot be shrunk, how many hollow chambers cannot be filled, and how the space falls into pieces. That is
-		exactly the information homology will measure.
+		the space falls into pieces, which loops cannot be shrunk, which hollow chambers cannot be filled, and how all these hang together.
+		Homology will measure the part of this that can be counted.
 	</p>
 </Intuition>
 
@@ -397,7 +402,7 @@
 
 <p>
 	Explore four of them below. Pick a space, then play or scrub through time: you are watching the frames \(f_t\) of the film, and the faint grid
-	lines are painted on the space so that you can see every point travel. The inset shows the same film drawn flat.
+	lines are painted on the space so that you can see every point travel. The small inset shows the same film drawn flat.
 </p>
 
 <Figure num="2.3.3" title="Deformation retractions" hint="Choose a space · play or scrub time · drag to rotate">
@@ -405,8 +410,8 @@
 	{#snippet caption()}
 		A disk shrinks to its centre; an annulus is squeezed onto its middle circle; a Möbius band is squeezed onto its gold core circle (watch
 		its single teal edge, which runs round <em>twice</em>, collapse onto the core); and a torus with one puncture is pushed outward from
-		the puncture until only the gold circle \(a\) and the teal circle \(b\) remain. In the last one, the pink rim of the puncture ends up
-		running along \(a\), then \(b\), then \(a\) backwards, then \(b\) backwards: the loop \(aba^{-1}b^{-1}\), which will be important
+		the puncture until only the gold circle \(a\) round the tube and the teal circle \(b\) round the hole remain. In the last one, the pink
+		rim of the puncture ends up running along \(a\), then \(b\), then \(a\) backwards, then \(b\) backwards: the loop \(aba^{-1}b^{-1}\), which will be important
 		later.
 	{/snippet}
 </Figure>
@@ -459,7 +464,8 @@
 		A disk deformation retracts onto a point, but a point certainly does not deformation retract onto a disk (it does not even contain
 		one). Deformation retraction is a lopsided relationship between a space and a subspace. Homotopy equivalence is the symmetric notion
 		it produces, and it can hold between two spaces neither of which fits inside the other. The letter \(\theta\) — a circle with a bar
-		across it — is homotopy equivalent to the figure eight (squash the bar to a point). Yet neither fits inside the other: the figure
+		across it — is homotopy equivalent to the figure eight: squash the bar to a point. (Or see both inside a disk with two holes,
+		which deformation retracts onto either.) Yet neither fits inside the other: the figure
 		eight needs a point where four strands meet, which \(\theta\) lacks, and \(\theta\) needs two points where three strands meet,
 		which the figure eight lacks.
 	</p>
@@ -468,7 +474,7 @@
 <h2 id="contractible">Contractible spaces, and why homotopy is the right lens</h2>
 
 <p>
-	The disk in Figure 2.3.3 shrank all the way to its centre, and the letters C and T of Figure 2.3.2 can go as far: squeeze the
+	The disk in Figure 2.3.3 shrank all the way to its centre, and the letters C and T of Figure 2.3.2 went as far: reel in the
 	skeleton of a C along itself and it ends as a single point. The simplest homotopy type of all is that of a point, and spaces of
 	that type get a name.
 </p>
@@ -481,7 +487,7 @@
 </Definition>
 
 <p>
-	\(\R^n\), every disk and ball, every convex set, every tree (a graph without cycles) and the letters \(\mathsf C, \mathsf E, \mathsf T,
+	\(\R^n\), every disk and ball, every non-empty convex set, every tree (a connected graph without cycles) and the letters \(\mathsf C, \mathsf E, \mathsf T,
 	\mathsf X\) are contractible. A contractible space is always path-connected: if \(H\) contracts \(X\) to the point \(x_0\), then for
 	each \(x\) the map \(t \mapsto H(x,t)\) is a path from \(x\) to \(x_0\). So any two points can be joined through \(x_0\).
 </p>
@@ -530,7 +536,7 @@
 </Definition>
 
 <p>
-	Two loops at the same basepoint can be done one after the other: first take trip \(\alpha,\) then trip \(\beta.\) But our trips must
+	Two loops at the same basepoint can be done one after the other: first take trip \(\alpha\), then trip \(\beta\). But our trips must
 	fit into the single time interval \(I\), so each is run at double speed.
 </p>
 
@@ -563,7 +569,8 @@
 		loops at \(x_0\). Each point \((s,t)\) of the square is a position \(H(s,t)\) in the space: the white bead. Sliding the two
 		breakpoints from \(\tfrac14, \tfrac12\) to \(\tfrac12, \tfrac34\) turns \((\alpha\cdot\beta)\cdot\gamma\) into
 		\(\alpha\cdot(\beta\cdot\gamma)\). Choose “Inverses” to see \(\alpha\cdot\bar\alpha\) shrink to the constant loop by turning back
-		earlier and earlier.
+		earlier and earlier on \(\alpha\), always at the dashed moment \(s = \tfrac12\); along each thin curve in the square the traveller
+		is at one and the same point of \(\alpha\).
 	{/snippet}
 </Figure>
 
@@ -658,17 +665,17 @@
 	Now compare a sphere with a torus.
 </p>
 
-<Figure num="2.3.5" title="Loops on a sphere and on a torus" hint="Pull the loops tight · drag to rotate">
+<Figure num="2.3.5" title="Loops on a sphere and on a torus" hint="Play or scrub to pull the loops tight · drag to rotate">
 	<LoopShrink />
 	{#snippet caption()}
-		Pull the loops tight. On the sphere \(S^2\) the gold loop slides over the top and shrinks to a point. On the torus \(T^2\) the gold loop
-		round the tube and the teal loop round the hole straighten into clean circles — the teal one slides to the inner equator, where it is
-		shortest — and then they are stuck: shrinking further would mean leaving the surface.
+		Every loop here is tied to its basepoint \(x_0\). On the sphere \(S^2\) the gold loop, which began by reaching round the back, slides over
+		the near side and shrinks into \(x_0\). On the torus \(T^2\) the gold loop \(a\) round the tube and the teal loop \(b\) round the hole
+		straighten into clean circles, and then they are stuck: shrinking further would mean leaving the surface.
 	{/snippet}
 </Figure>
 
 <Proposition title="The sphere is simply connected">
-	<p>\(\pi_1(S^2) = 0\): every loop on the sphere can be shrunk to a point.</p>
+	<p>\(\pi_1(S^2) = 0\), the trivial group: every loop on the sphere can be shrunk to a point.</p>
 </Proposition>
 
 <Proof>
@@ -683,8 +690,8 @@
 		curves”, relatives of the famous curves of Peano and Hilbert — so “pick a point the loop misses” is not always possible. The fix is
 		to first replace the loop by a homotopic one that does miss a point: chop it into short arcs, each lying in a small cap of the sphere,
 		and replace each arc by the shortest great-circle arc with the same ends (a homotopy inside the cap). The new loop is made of finitely
-		many great-circle arcs, and those cannot cover the whole sphere. Hatcher dodges the difficulty differently: he chops the loop into
-		pieces that each miss the north pole or the south pole, and shrinks them one at a time
+		many great-circle arcs, and those cannot cover the whole sphere. Hatcher dodges the difficulty differently: he rewrites the loop
+		as a product of finitely many loops at \(x_0\), each of which misses the north pole or the south pole, and shrinks them one at a time
 		<Cite k="hatcher2002" loc="Prop. 1.14" />.
 	</p>
 </Proof>
@@ -719,17 +726,27 @@
 		As the probe runs round the loop, the dashed ray from the puncture turns; the teal spiral records the total angle so far, and the
 		graph plots it in turns. This graph is the loop <em>lifted</em> to the real line. It always ends on a whole number — the
 		winding number. Deform the loop however you like: the end value cannot change unless you drag the loop across the puncture, where it
-		jumps.
+		jumps. “Straighten the lift” pulls the graph into a straight ramp with the same ends, and the loop becomes a steady circular tour.
 	{/snippet}
 </Figure>
 
 <p>
-	The graph on the right deserves a name. The angle of a point of the circle is only defined up to adding whole turns: “a quarter turn”
+	The graph in Figure 2.3.6 deserves a name. The angle of a point of the circle is only defined up to adding whole turns: “a quarter turn”
 	and “one and a quarter turns” are the same direction. Following the traveller continuously picks out one consistent value at each
 	moment, a function \(\tilde\alpha\colon I \to \R\) (read “alpha tilde”) with no jumps. It is called the <dfn>lift</dfn> of the loop:
 	picture the real line wound into an endless spiral staircase above the circle, one storey per turn, and \(\tilde\alpha\) as the route
 	of someone walking up and down the staircase while their shadow traces the loop.
 </p>
+
+<Figure num="2.3.7" title="The spiral staircase" hint="Play or scrub the trip · choose a loop and a starting storey · drag to rotate">
+	<Staircase />
+	{#snippet caption()}
+		The real line \(\R\), wound into a staircase above the circle \(S^1\), one storey per turn. The whole numbers are the steps straight above the
+		basepoint \(x_0\). While the teal shadow runs a loop on the floor, the gold walker has no choice: from a given starting step there is
+		exactly one way to follow. When the shadow is home the walker stands on a whole number again, and the gold rail shows how many storeys
+		were gained. Going to and fro gains nothing.
+	{/snippet}
+</Figure>
 
 <Definition title="Winding number" id="def-winding-number">
 	<p>
@@ -762,15 +779,17 @@
 			<strong>It is a bijective homomorphism.</strong> Lifting \(\alpha\cdot\beta\) means climbing the stairs for \(\alpha\) and then for
 			\(\beta\), so winding numbers add: the map is a homomorphism. It is onto, because \(\omega_n\) has winding number \(n\). And it is
 			one-to-one, because a loop with winding number \(n\) can be slid onto \(\omega_n\): straighten its lift into a straight ramp from
-			\(0\) to \(n\) — the staircase is a line, so the straight-line film works there — and project the film back down. In particular only
+			\(0\) to \(n\) — the staircase is a line, so the straight-line film works there — and project the film back down, as in
+			Figure 2.3.6. In particular only
 			the class of the constant loop \(\omega_0\) goes to \(0\).
 		</li>
 	</ol>
 </Proof>
 
 <p>
-	Three dividends arrive at once. First, the rubber band on the flagpole really is stuck: its winding number is \(1\), the shrunken band
-	would have winding number \(0\), and winding numbers do not change under homotopy. Second, the question we left open has its answer: the
+	Three dividends arrive at once. First, the rubber band on the flagpole really is stuck. Seen from above it is a loop in the plane with the pole
+	removed: its winding number is \(1\), the shrunken band would have winding number \(0\), and winding numbers do not change under homotopy,
+	even when no point of the band is held still (the same argument works: a whole number that varies continuously is constant). Second, the question we left open has its answer: the
 	circle is not contractible, because a contractible space has trivial fundamental group and \(\pi_1(S^1) \cong \Z\) is not trivial.
 	Third, since the punctured plane deformation retracts onto the circle, \(\pi_1(\R^2 \setminus \set{0}) \cong \Z\) as well.
 </p>
@@ -780,7 +799,7 @@
 		The torus is a product of two circles, \(T^2 = S^1 \times S^1\), and a loop in a product is the same thing as a pair of loops, one in each factor.
 		So a loop on the torus has two winding numbers — how many times it goes round the hole (the teal direction) and how many times round
 		the tube (the gold direction) — and \(\pi_1(T^2) \cong \Z \times \Z = \Z^2\) <Cite k="hatcher2002" loc="Prop. 1.12" />. In particular, the order of trips does not matter on the
-		torus: if \(a\) goes round the tube and \(b\) round the hole, then \(ab \simeq ba\). You can see why in the gluing square: the loop
+		torus: if \(a\) goes round the tube and \(b\) round the hole, then \(ab = ba\) in \(\pi_1(T^2)\). You can see why in the gluing square: the loop
 		\(aba^{-1}b^{-1}\) runs round the boundary of the square, and the whole square is there to shrink it across. Remember this; in a
 		moment the square will be punctured.
 	</p>
@@ -795,10 +814,11 @@
 
 <p>
 	Let \(X = S^1 \vee S^1\) be two circles joined at one point, which we take as the basepoint \(x_0\). Let \(a\) be the loop once round
-	the left circle and \(b\) once round the right one, both counter-clockwise, and write \(a^{-1}, b^{-1}\) for their reverses. Any loop
+	the first circle and \(b\) once round the second, both counter-clockwise, and write \(a^{-1}, b^{-1}\) for their reverses. Any loop
 	can be pulled tight into a sequence of these four moves, recorded as a <dfn>word</dfn> such as \(a\,b\,a^{-1}\,b^{-1}\) or \(a^3 b^{-2}
 	a\) (read left to right: first \(a\) three times, and so on). Some words visibly describe the same loop: \(a\,a^{-1}\) goes round and
-	straight back, and shrinks to nothing. Cancelling every such adjacent pair until none is left produces a <dfn>reduced word</dfn>.
+	straight back, and shrinks to nothing. Cancelling every such adjacent pair until none is left produces a <dfn>reduced word</dfn>. (The
+	order in which you cancel does not matter: you always end with the same reduced word.)
 </p>
 
 <Theorem title="The fundamental group of the figure eight">
@@ -811,11 +831,11 @@
 
 <p>
 	That different reduced words give non-homotopic loops is the hard part; it is usually proved with van Kampen’s theorem or with covering
-	spaces <Cite k="hatcher2002" loc="Example 1.21, §1.3" />, and we shall take it on trust. The figure below shows the idea behind the covering-space proof. Build your
+	spaces <Cite k="hatcher2002" loc="Example 1.21, §1.3" />, and we shall take it on trust. Figure 2.3.8 shows the idea behind the covering-space proof. Build your
 	own loops from the four letters and watch three pictures at once.
 </p>
 
-<Figure num="2.3.7" title="Loops on the figure eight" hint="Build a word from the letter keys · tap a letter to remove it · pull it tight">
+<Figure num="2.3.8" title="Loops on the figure eight" hint="Build a word from the letter keys · tap a letter to remove it · pull it tight">
 	<LoopWords />
 	{#snippet caption()}
 		First the loop, one petal per letter, numbered in order (dashed petals cancel). Then the same trip as a walk on an infinite tree,
@@ -834,20 +854,29 @@
 
 <p>
 	Here, finally, is the punctured torus again. It deformation retracts onto the figure eight, so its fundamental group is free on \(a\)
-	and \(b\) too — and the rim of the puncture, which the film of the earlier figure carried onto \(aba^{-1}b^{-1}\), is a loop that cannot
+	and \(b\) too — and the rim of the puncture, which the film of Figure 2.3.3 carried onto \(aba^{-1}b^{-1}\), is a loop that cannot
 	be shrunk. Fill the puncture back in and the square reappears to shrink it: the torus’s \(ab = ba\) is precisely the effect of the one
 	missing disk.
 </p>
 
 <Remark title="A puzzle with a picture">
 	<p>
-		The commutator has a famous party trick. Hang a picture on two nails with a string wound as \(aba^{-1}b^{-1}\): round the first nail,
-		then the second, then the first the other way, then the second the other way. With both nails in, the string is a non-trivial loop in
+		The commutator has a famous party trick. Hang a picture on two nails with a string wound as \(aba^{-1}b^{-1}\), as in Figure 2.3.9: round
+		the first nail, then the second, then the first the other way, then the second the other way. With both nails in, the string is a non-trivial loop in
 		the plane minus two points, which is homotopy equivalent to a figure eight, and the picture hangs. Pull out either nail — say the second
 		— and every \(b\) in the word becomes trivial, leaving \(a\,a^{-1}\), which cancels: the picture falls. Demaine and five co-authors
 		turned this into a whole theory, with pictures that fall when any one of \(n\) nails is pulled <Cite k="demaine2014" />.
 	</p>
 </Remark>
+
+<Figure num="2.3.9" title="A picture on two nails" hint="Choose how the string is wound · pull out a nail">
+	<PictureHanging />
+	{#snippet caption()}
+		The string runs from one corner of the picture round the nails and back to the other corner; its word lists the nails it goes round
+		(gold \(a\) and teal \(b\)), and in which direction: clockwise, or, with the exponent \(-1\), the other way. Pulling out a nail deletes its letter from the word. If what is left cancels to nothing,
+		the picture falls. Wound as \(ab\), the string needs both nails to go; wound as \(aba^{-1}b^{-1}\), either one is enough.
+	{/snippet}
+</Figure>
 
 <h3 id="loops-around-a-knot">Loops around a knot</h3>
 
@@ -861,21 +890,23 @@
 </p>
 
 <p>
-	The loops in the complement are lassos. Put the basepoint high above the knot. For each arc of the drawing (a stretch of string
-	from one undercrossing to the next) there is a lasso that drops down, goes once round that arc, and climbs back. Call the
+	The loops in the complement are lassos. Put the basepoint high above the knot, and choose a direction in which to run along the string. For
+	each arc of the drawing (a stretch of string from one undercrossing to the next) there is a lasso that drops down, goes once round that arc,
+	always in the same sense as seen by someone running along the string, and climbs back. Call the
 	trefoil’s three lassos \(x\), \(y\) and \(z\). A lasso can slide along its arc freely; but sliding it <em>under</em> a crossing
-	changes it, because on the far side it also has to go round the strand on top. Each crossing therefore ties three lassos together
+	changes it, because its tail now has to pass beneath the strand on top. Each crossing therefore ties three lassos together
 	by a relation such as \(z = x\,y\,x^{-1}\). The lassos generate the whole group, and these relations are all there is: this is
 	the <dfn>Wirtinger presentation</dfn> of the knot group <Cite k="rolfsen1976" loc="Ch. 3" />, and like the figure eight’s it is
 	a fact we take on trust.
 </p>
 
-<Figure num="2.3.8" title="Lassos around a trefoil" hint="Choose a crossing to see its relation · then send the lassos to the triangle and tap a lasso to change its flip">
+<Figure num="2.3.10" title="Lassos around a trefoil" hint="Slide the lasso under the crossing · choose another crossing · send the lassos to the triangle">
 	<KnotLassos />
 	{#snippet caption()}
-		Three arcs, three lassos, and one relation at each crossing. In the second view each lasso is sent to one of the three flips
-		of the triangle from <Ref to="foundations/groups" />, and each crossing is checked: \(f_a f_b f_a\) must be the flip of the arc
-		coming out. With three different flips every check passes, and since flips do not commute, neither do the lassos.
+		Three arcs, three lassos, and one relation at each crossing. The gold lasso comes down from the basepoint high above at the ringed
+		dot. Slide it under the crossing and its tail is caught beneath the strand on top; reading along the string gives the relation. In the
+		second view each lasso is sent to one of the three flips of the triangle from <Ref to="foundations/groups" /> (tap a flip to change
+		it), and each crossing is checked: \(f_a f_b f_a\) must be the flip of the arc coming out. With three different flips every check passes, and since flips do not commute, neither do the lassos.
 	{/snippet}
 </Figure>
 
@@ -892,7 +923,7 @@
 <h3>Forgetting the order: a preview of homology</h3>
 
 <p>
-	The grid on the right of the figure is a picture of what happens if we <em>insist</em> that loops commute, declaring \(ab = ba\) for all
+	The grid in Figure 2.3.8 is a picture of what happens if we <em>insist</em> that loops commute, declaring \(ab = ba\) for all
 	elements. A word then only remembers its <dfn>exponent sums</dfn>: the total number of \(a\)’s (counting \(a^{-1}\) as \(-1\)) and the
 	total number of \(b\)’s. The non-abelian free group collapses to the abelian group \(\Z^2\), written additively as \(m\,a + n\,b\). This
 	process — forcing a group to become commutative in the most economical way — is called <dfn>abelianization</dfn>. (Precisely, one
@@ -947,8 +978,8 @@
 	Why trade the richer group for the poorer one? Because the fundamental group is hard. Its words can be arbitrarily complicated, and
 	there are spaces built from finitely many cells for which no computer program can decide whether two words describe the same loop:
 	the problem is provably unsolvable <Cite k="boone1958" />, <Cite k="hatcher2002" loc="Cor. 1.28" />. The higher homotopy groups
-	\(\pi_n\) are wilder still: even for the 2-sphere, \(\pi_n(S^2)\) is non-zero for infinitely many \(n\)
-	<Cite k="hatcher2002" loc="p. 98" />, and nobody knows them all. Homology
+	\(\pi_n\) are wilder still: even for the 2-sphere, \(\pi_n(S^2)\) is non-zero for every \(n \ge 2\)
+	<Cite k="ivanov2016" />, and nobody knows them all. Homology
 	gives up the order of loops, and in exchange becomes <em>computable</em> — by the linear algebra of <Ref to="foundations/linear-algebra" />
 	— in every dimension at once, detecting the sphere’s hollow along the way. Hatcher’s way of putting the bridge: abelianizing frees loops
 	from their basepoint, so that “loops become cycles” <Cite k="hatcher2002" loc="p. 99" />. Cycles are where Part III begins.
