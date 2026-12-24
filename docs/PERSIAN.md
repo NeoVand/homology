@@ -89,7 +89,12 @@ Use exactly these words, in chapters, figures and glossary alike:
 | cycle space; fundamental cycle; cycle rank | فضای دورها؛ دور بنیادی؛ رتبهٔ دوری |
 | meridian, longitude (loops on a torus) | نصف‌النهار، طوقهٔ طولی |
 | null-homologous; mod 2 | همولوگ با صفر؛ به پیمانهٔ ۲ |
-| boundary operator (map) | عملگر مرزی |
+| boundary operator (map); boundary matrix | عملگر مرزی (نگاشت مرزی)؛ ماتریس مرزی |
+| head / tail (of an edge); integer chain | انتها / ابتدا؛ زنجیر با ضرایب صحیح |
+| chain group, chain space; extend linearly | گروه زنجیرها، فضای زنجیرها؛ گسترش خطی |
+| codimension-one face; hat notation | وجه با هم‌بُعدِ یک؛ نماد کلاه |
+| increasing / dictionary order; swap | ترتیب صعودی / واژه‌نامه‌ای؛ جابه‌جایی |
+| sign (of a reordering); with signs | علامت (تغییر ترتیب)؛ با علامت |
 | chain complex, chain map, chain homotopy | همبافت زنجیری، نگاشت زنجیری، هموتوپی زنجیری |
 | cochain, cocycle, coboundary | هم‌زنجیر، هم‌دور، هم‌مرز |
 | coboundary operator | عملگر هم‌مرزی |
@@ -242,6 +247,11 @@ Use exactly these words, in chapters, figures and glossary alike:
 | skeleton; geometric realization | اسکلت؛ تحقق هندسی |
 | CW complex; cell; attaching map | همبافت CW؛ سلول؛ نگاشت چسباندن |
 | Euler characteristic; invariant | مشخصهٔ اویلر؛ ناوردا |
+| angle defect; alternating sum | کسری زاویه؛ جمع متناوب |
+| Platonic solids; prism, pyramid; polytope | اجسام افلاطونی؛ منشور، هرم؛ چندبَر |
+| convex; planar graph; dual graph | محدب؛ گراف مسطح؛ گراف دوگان |
+| f-vector; Schlegel diagram | f-بردار؛ نمودار اشلگل |
+| inclusion–exclusion | اصل شمول و عدم شمول |
 | graph; tree; spanning tree | گراف؛ درخت؛ درخت فراگیر |
 | **Cohomology and geometry** | |
 | differential form, `\(k\)`-form | فرم دیفرانسیل، `\(k\)`-فرم |
