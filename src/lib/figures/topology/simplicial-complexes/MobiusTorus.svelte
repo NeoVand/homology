@@ -1,6 +1,6 @@
 <script lang="ts">
-	// Figure: the 7-vertex torus. Left: the triangulated plane, each point labelled
-	// (a + 3b) mod 7 — it repeats, and the repeats wrap up into a torus. Right: the
+	// Figure: the 7-vertex torus. Flat: the triangulated plane, each point labelled
+	// (a + 3b) mod 7 — it repeats, and the repeats wrap up into a torus. In space: the
 	// same 7 vertices, 21 edges and 14 triangles on a torus, or as Császár's
 	// polyhedron. Pick a vertex: its six neighbours are always the six others.
 	import * as THREE from 'three';
@@ -11,6 +11,7 @@
 	import { glassMesh, glowTube, setGlowColor, disposeTree, iridescent } from '$lib/three/materials';
 	import { torus, surfaceGeometry, SurfaceCurve, surfaceNormal } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
+	import { num, t } from '$lib/i18n';
 	import { latticeLabel, latticePoint, latticeUV, torus7Triangles, csaszarByLabel } from './data';
 	import { seven, sevenCss, vertexBead, setPointColor, polygonGeometry, edgeTube, fitCamera } from './kit3d';
 	import Mark from '$lib/components/ui/Mark.svelte';
@@ -113,6 +114,11 @@
 			return [0, 0];
 		};
 		const fn = torus(1.5, 0.75);
+		// turn the wrapping so that vertex 0 starts in front, on the upper side
+		const uvOf = (a: number, b: number) => {
+			const [u, v] = latticeUV(a, b);
+			return [u + 0.21, v + 0.1];
+		};
 
 		function buildTorus() {
 			const g = new THREE.Group();
@@ -121,16 +127,16 @@
 			vObjs = [];
 			for (let L = 0; L < 7; L++) {
 				const [a, b] = rep(L);
-				const [u, v] = latticeUV(a, b);
+				const [u, v] = uvOf(a, b);
 				fn(((u % 1) + 1) % 1, ((v % 1) + 1) % 1, p);
 				const bead = vertexBead(p, seven[L], 0.085);
 				g.add(bead);
 				vObjs.push(bead);
-				const nrm = surfaceNormal(fn, ((u % 1) + 1) % 1, ((v % 1) + 1) % 1, new THREE.Vector3());
+				const nrm = surfaceNormal(fn, ((u % 1) + 1) % 1, ((v % 1) + 1) % 1, new THREE.Vector3()).multiplyScalar(fn.normalSign ?? 1);
 				labels.push(label(p.clone().addScaledVector(nrm, 0.24), tex(String(L)), { className: 'gold', normal: nrm }));
 			}
-			eObjs = edges.map(([s, t]) => {
-				// the lattice edge from rep(s) to the neighbour of rep(s) that carries label t
+			eObjs = edges.map(([s, e]) => {
+				// the lattice edge from rep(s) to the neighbour of rep(s) that carries label e
 				const [a, b] = rep(s);
 				const d = [
 					[1, 0],
@@ -139,13 +145,13 @@
 					[0, -1],
 					[1, -1],
 					[-1, 1]
-				].find(([da, db]) => latticeLabel(a + da, b + db) === t)!;
-				const A = latticeUV(a, b);
-				const B = latticeUV(a + d[0], b + d[1]);
+				].find(([da, db]) => latticeLabel(a + da, b + db) === e)!;
+				const A = uvOf(a, b);
+				const B = uvOf(a + d[0], b + d[1]);
 				const curve = new SurfaceCurve(fn, (x) => [A[0] + (B[0] - A[0]) * x, A[1] + (B[1] - A[1]) * x], 0.014);
-				const e = glowTube(curve, { color: 0xe9e1cc, radius: 0.019, segments: 40, radialSegments: 8, halo: true, haloScale: 2.6, intensity: 0.85 });
-				g.add(e);
-				return e;
+				const tube = glowTube(curve, { color: 0xe9e1cc, radius: 0.019, segments: 40, radialSegments: 8, halo: true, haloScale: 2.6, intensity: 0.85 });
+				g.add(tube);
+				return tube;
 			});
 			return g;
 		}
@@ -155,12 +161,12 @@
 			const raw = csaszarByLabel();
 			// centre, squash the tall spike a little (any stretching keeps it embedded), scale
 			const c = raw.reduce((s, q) => [s[0] + q[0] / 7, s[1] + q[1] / 7, s[2] + q[2] / 7], [0, 0, 0]);
-			const P = raw.map((q) => new THREE.Vector3((q[0] - c[0]) * 0.36, (q[2] - c[2]) * 0.2, -(q[1] - c[1]) * 0.36));
+			const P = raw.map((q) => new THREE.Vector3((q[0] - c[0]) * 0.36, (q[2] - c[2]) * 0.19 - 0.12, -(q[1] - c[1]) * 0.36));
 			const glass = new THREE.Group();
-			for (const t of tris) {
+			for (const T of tris) {
 				const m = new THREE.Mesh(
-					polygonGeometry(t.map((v) => P[v])),
-					iridescent({ opacity: 0.32, grid: [0, 0], film: 1.4, rim: 0.4, depthWrite: false, hue: ((t[0] * 3 + t[1]) % 7) / 7 })
+					polygonGeometry(T.map((v) => P[v])),
+					iridescent({ opacity: 0.32, grid: [0, 0], film: 1.4, rim: 0.4, depthWrite: false, hue: ((T[0] * 3 + T[1]) % 7) / 7 })
 				);
 				m.renderOrder = 1;
 				glass.add(m);
@@ -173,8 +179,8 @@
 				labels.push(label(out, tex(String(L)), { className: 'gold' }));
 				return bead;
 			});
-			eObjs = edges.map(([s, t]) => {
-				const e = edgeTube(P[s], P[t], { color: 0xe9e1cc, radius: 0.02, intensity: 0.85 });
+			eObjs = edges.map(([a, b]) => {
+				const e = edgeTube(P[a], P[b], { color: 0xe9e1cc, radius: 0.02, intensity: 0.85 });
 				g.add(e);
 				return e;
 			});
@@ -198,8 +204,8 @@
 					setPointColor(v, seven[L], pk === null || pk === L ? 1.25 : 0.75);
 					v.scale.setScalar(pk === L ? 1.6 : 1);
 				});
-				edges.forEach(([s, t], i) => {
-					if (pk !== null && (s === pk || t === pk)) setGlowColor(eObjs[i], seven[s === pk ? t : s], 1.8);
+				edges.forEach(([a, b], i) => {
+					if (pk !== null && (a === pk || b === pk)) setGlowColor(eObjs[i], seven[a === pk ? b : a], 1.35);
 					else setGlowColor(eObjs[i], 0xe9e1cc, pk === null ? 0.85 : 0.45);
 				});
 				invalidate();
@@ -218,9 +224,9 @@
 <div class="two">
 	<div class="flat" bind:clientWidth={cw}>
 		<!-- on phones, crop the empty margins round the hexagon so the numbered vertices are drawn larger -->
-		<Svg viewBox={cw < 400 ? '92 40 336 300' : '40 30 440 340'} maxHeight={380} label="The triangulated plane with each vertex labelled by a number from 0 to 6; the labels repeat periodically">
-			{#each homeTris as t, i (i)}
-				<polygon points={t.map((p) => `${X(p)},${Y(p)}`).join(' ')} class="home" />
+		<Svg viewBox={cw < 400 ? '92 40 336 300' : '40 30 440 340'} maxHeight={380} label={t('The triangulated plane with each vertex labelled by a number from 0 to 6; the labels repeat periodically', 'صفحهٔ مثلث‌بندی‌شده که هر رأسش شماره‌ای از ۰ تا ۶ دارد؛ شماره‌ها به‌طور منظم تکرار می‌شوند')}>
+			{#each homeTris as T, i (i)}
+				<polygon points={T.map((p) => `${X(p)},${Y(p)}`).join(' ')} class="home" />
 			{/each}
 			{#each segs as [p, q], i (i)}
 				{@const lit = picked !== null && ((p.L === picked && neighbours.has(q.L)) || (q.L === picked && neighbours.has(p.L)))}
@@ -242,7 +248,7 @@
 					class:dim={picked !== null && picked !== p.L && !neighbours.has(p.L)}
 					role="button"
 					tabindex="-1"
-					aria-label="vertex {p.L}"
+					aria-label="{t('vertex', 'رأس')} {num(p.L)}"
 					onclick={() => pick(p.L)}
 				>
 					<circle cx={X(p)} cy={Y(p)} r={17 * k} class="hit" />
@@ -251,9 +257,9 @@
 				</g>
 			{/each}
 		</Svg>
-		<div class="keys ui" role="group" aria-label="Choose a vertex">
+		<div class="keys ui" role="group" aria-label={t('Choose a vertex', 'یک رأس را انتخاب کنید')}>
 			{#each [0, 1, 2, 3, 4, 5, 6] as L (L)}
-				<button class:on={picked === L} style="--c:{sevenCss[L]}" onclick={() => pick(L)} aria-pressed={picked === L}>{L}</button>
+				<button class:on={picked === L} style="--c:{sevenCss[L]}" onclick={() => pick(L)} aria-pressed={picked === L}>{num(L)}</button>
 			{/each}
 		</div>
 	</div>
@@ -263,30 +269,35 @@
 			height={400}
 			camera={{ position: [0, 3.2, 5.0], fov: 40 }}
 			controls={{ autoRotate: true, autoRotateSpeed: 0.45 }}
-			label="The seven-vertex torus in space: every pair of its seven coloured vertices is joined by an edge"
+			label={t('The seven-vertex torus in space: every pair of its seven coloured vertices is joined by an edge', 'چنبرهٔ هفت‌رأسی در فضا: هر دو رأس از هفت رأس رنگی آن با یالی به هم وصل‌اند')}
 		/>
 	</div>
 </div>
 <div class="readout ui" aria-live="polite">
 	{#if picked !== null}
-		<span>Vertex <b style="color:{sevenCss[picked]}">{picked}</b> is joined to
-			{#each [...neighbours].sort((a, b) => a - b) as m, i (m)}<b style="color:{sevenCss[m]}">{m}</b>{i < 5 ? ', ' : ''}{/each}
-			— all six others.</span>
+		<span
+			>{t('Vertex', 'رأس')} <b style="color:{sevenCss[picked]}">{num(picked)}</b>
+			{t('is joined to', 'به')}
+			{#each [...neighbours].sort((a, b) => a - b) as m, i (m)}<b style="color:{sevenCss[m]}">{num(m)}</b>{i < 5 ? t(', ', '، ') : ''}{/each}
+			{t('— all six others.', 'وصل است، یعنی به هر شش رأس دیگر.')}</span
+		>
 	{:else}
-		<span>Tap a vertex.</span>
+		<span>{t('Tap a vertex.', 'روی یک رأس بزنید.')}</span>
 	{/if}
-	<span class="tally" class:done={seen.size === 21}>Pairs checked: {seen.size} of 21{#if seen.size === 21}: every pair is an edge <Mark ok />{/if}</span>
+	<span class="tally" class:done={seen.size === 21}
+		>{t(`Pairs checked: ${seen.size} of 21`, `جفت‌های دیده‌شده: ${num(seen.size)} از ۲۱`)}{#if seen.size === 21}{t(': every pair is an edge', '؛ هر جفت یک یال است')} <Mark ok />{/if}</span
+	>
 </div>
 <div class="bar ui">
 	<Segmented
 		bind:value={mode}
 		options={[
-			{ value: 'torus', label: 'Drawn on a torus' },
-			{ value: 'csaszar', label: 'Császár’s polyhedron' }
+			{ value: 'torus', label: t('Drawn on a torus', 'روی چنبره') },
+			{ value: 'csaszar', label: t('Császár’s polyhedron', 'چندوجهی چاسار') }
 		]}
-		label="How to show it in space"
+		label={t('How to show it in space', 'چگونه در فضا نشان داده شود')}
 	/>
-	<Button variant="subtle" onclick={() => ((seen = new Set()), (picked = null))}>Reset count</Button>
+	<Button variant="subtle" onclick={() => ((seen = new Set()), (picked = null))}>{t('Reset count', 'شمارش از نو')}</Button>
 </div>
 
 <style>
@@ -344,6 +355,7 @@
 		justify-content: center;
 		gap: 0.35rem;
 		padding: 0.2rem 0 0.4rem;
+		direction: ltr;
 	}
 	.keys button {
 		width: 2.1rem;

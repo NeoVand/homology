@@ -14,6 +14,9 @@ import {
 	latticeUV,
 	CSASZAR,
 	csaszarByLabel,
+	bandClashes,
+	bandTriangles,
+	icosahedron,
 	rp2Picture,
 	barycentricSubdivision,
 	permutationParity
@@ -264,5 +267,66 @@ describe('orientation', () => {
 		expect(permutationParity([2, 1, 0])).toBe(1);
 		expect(permutationParity([1, 0, 3, 2])).toBe(0);
 		expect(permutationParity([3, 2, 1, 0])).toBe(0);
+	});
+});
+
+describe('the icosahedron over the six-vertex projective plane', () => {
+	const I = icosahedron();
+	const dist = (a: number, b: number) => Math.hypot(...I.pos[a].map((x, i) => x - I.pos[b][i]));
+	it('has 12 vertices in opposite pairs with equal labels', () => {
+		expect(I.pos.length).toBe(12);
+		I.opposite.forEach((w, v) => {
+			expect(I.labels[w]).toBe(I.labels[v]);
+			I.pos[v].forEach((x, i) => expect(x).toBeCloseTo(-I.pos[w][i], 12));
+		});
+	});
+	it('has 20 equilateral triangles and 30 edges, each on two triangles', () => {
+		expect(new Set(I.triangles.map((T) => [...T].sort((a, b) => a - b).join(','))).size).toBe(20);
+		const edges = new Map<string, number>();
+		for (const T of I.triangles)
+			for (let k = 0; k < 3; k++) {
+				const [a, b] = [T[k], T[(k + 1) % 3]].sort((x, y) => x - y);
+				expect(dist(a, b)).toBeCloseTo(1.0514622242, 9);
+				edges.set(`${a},${b}`, (edges.get(`${a},${b}`) ?? 0) + 1);
+			}
+		expect(edges.size).toBe(30);
+		expect([...edges.values()].every((c) => c === 2)).toBe(true);
+	});
+	it('gives each triangle of the projective plane twice, on opposite sides', () => {
+		const want = rp2Picture().labelTriangles;
+		I.triangles.forEach((T, i) => expect(T.map((v) => I.labels[v])).toEqual(want[i % 10]));
+	});
+});
+
+describe('orienting a closed band of triangles', () => {
+	const T = bandTriangles();
+	/** the direction in which triangle i runs along its side k, as [from, to] */
+	const run = (i: number, k: number, flipped: boolean) => {
+		const side = [T[i].corners[k], T[i].corners[(k + 1) % 3]];
+		return flipped ? [side[1], side[0]] : side;
+	};
+	const all = Array.from({ length: 64 }, (_, m) => Array.from({ length: 6 }, (_, i) => ((m >> i) & 1) === 1));
+	it('has the six neighbours in a row, each pair on a common edge', () => {
+		T.forEach(({ corners: [a, b, c] }) => expect((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])).toBe(1));
+		for (let i = 0; i < 5; i++) expect(run(i, T[i].after, false)).toEqual(run(i + 1, T[i + 1].before, true));
+	});
+	it('finds the clashes from the directions themselves, straight and twisted', () => {
+		for (const twisted of [false, true])
+			for (const f of all) {
+				const want = f.map((fi, i) => {
+					let a = run(i, T[i].after, fi);
+					const b = run((i + 1) % 6, T[(i + 1) % 6].before, f[(i + 1) % 6]);
+					// the last side x = 3 is glued to x = 0, upside down if twisted
+					if (i === 5) a = a.map(([, y]) => [0, twisted ? 1 - y : y]);
+					return a[0][0] === b[0][0] && a[0][1] === b[0][1];
+				});
+				expect(bandClashes(f, twisted)).toEqual(want);
+			}
+	});
+	it('can be free of clashes when straight, never when twisted', () => {
+		const counts = (twisted: boolean) => all.map((f) => bandClashes(f, twisted).filter(Boolean).length);
+		expect(counts(false).every((c) => c % 2 === 0)).toBe(true);
+		expect(counts(true).every((c) => c % 2 === 1)).toBe(true);
+		expect(Math.min(...counts(false))).toBe(0);
 	});
 });

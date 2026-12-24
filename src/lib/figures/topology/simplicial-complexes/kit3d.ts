@@ -60,7 +60,8 @@ export function polygonsGeometry(polys: THREE.Vector3[][]): THREE.BufferGeometry
 
 /**
  * A triangle drawn on a parametric surface: the uv-triangle (a, b, c) is
- * subdivided n times and lifted off the surface by `offset` along the normal.
+ * subdivided n times and lifted off the surface by `offset` along the normal
+ * (on a torus, a sphere or a cylinder: to the outside).
  */
 export function surfaceTriangle(fn: SurfaceFn, a: [number, number], b: [number, number], c: [number, number], n = 10, offset = 0.006): THREE.BufferGeometry {
 	const verts: number[] = [];
@@ -77,7 +78,7 @@ export function surfaceTriangle(fn: SurfaceFn, a: [number, number], b: [number, 
 			const v = a[1] + (b[1] - a[1]) * s + (c[1] - a[1]) * t;
 			fn(wrap(u), wrap(v), p);
 			surfaceNormal(fn, wrap(u), wrap(v), nn);
-			p.addScaledVector(nn, offset);
+			p.addScaledVector(nn, offset * (fn.normalSign ?? 1));
 			verts.push(p.x, p.y, p.z);
 		}
 	for (let i = 0; i < n; i++)

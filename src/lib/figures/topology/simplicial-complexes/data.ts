@@ -250,6 +250,39 @@ export function rp2Picture(R = 1) {
 	};
 }
 
+/**
+ * The regular icosahedron (vertices at distance 1 from the centre) over the disk of rp2Picture:
+ * vertex 0 at the top, vertices 1..5 round it, then 6..10, and 11 at the bottom; opposite vertices
+ * carry the same label. Seen from above, the first ten triangles are those of rp2Picture, in the
+ * same order; triangle k + 10 is the one opposite triangle k.
+ */
+export function icosahedron() {
+	const pic = rp2Picture();
+	const y = 1 / Math.sqrt(5);
+	const r = 2 / Math.sqrt(5);
+	const ring = (k: number): V3 => {
+		// corner k of the decagon: upper ring for even k, lower ring for odd k
+		const ang = Math.PI / 2 + (k * Math.PI) / 5;
+		return [r * Math.cos(ang), k % 2 === 0 ? y : -y, -r * Math.sin(ang)];
+	};
+	const pos: V3[] = [[0, 1, 0]];
+	const labels = [0];
+	const idOfNode = [0]; // node of rp2Picture ↦ vertex of the icosahedron
+	for (const parity of [0, 1])
+		for (let k = parity; k < 10; k += 2) {
+			idOfNode[k + 1] = pos.length;
+			pos.push(ring(k));
+			labels.push(pic.nodes[k + 1].label);
+		}
+	pos.push([0, -1, 0]);
+	labels.push(0);
+	/** the vertex opposite v */
+	const opposite = pos.map((_, v) => labels.findIndex((l, w) => w !== v && l === labels[v]));
+	const cap = pic.triangles.map((T) => T.map((i) => idOfNode[i]));
+	const triangles = [...cap, ...cap.map((T) => T.map((v) => opposite[v]))];
+	return { pos, labels, opposite, triangles };
+}
+
 // ── barycentric subdivision ─────────────────────────────────────────────────
 
 export interface Subdivided {
@@ -306,4 +339,27 @@ export function permutationParity(order: number[]): 0 | 1 {
 	let inv = 0;
 	for (let i = 0; i < order.length; i++) for (let j = i + 1; j < order.length; j++) if (order[i] > order[j]) inv++;
 	return (inv % 2) as 0 | 1;
+}
+
+/**
+ * A closed band of six triangles: three unit squares in a row, each cut by its rising diagonal,
+ * and the last side glued to the first (straight, or with a half twist). The triangles are listed
+ * in the order in which one meets them along the band; triangle i shares edge i with triangle i + 1
+ * (indices modulo 6), and edge 5 is the glued one. Corners run anticlockwise on the flat strip.
+ */
+export function bandTriangles(): { corners: [V2, V2, V2]; /** which side (k → k+1) lies on the edge before / after */ before: number; after: number }[] {
+	const out: ReturnType<typeof bandTriangles> = [];
+	for (let j = 0; j < 3; j++) {
+		out.push({ corners: [[j, 0], [j + 1, 1], [j, 1]], before: 2, after: 0 });
+		out.push({ corners: [[j, 0], [j + 1, 0], [j + 1, 1]], before: 2, after: 1 });
+	}
+	return out;
+}
+
+/**
+ * Which of the six shared edges are run along in the same direction by both neighbours (a clash).
+ * flipped[i] says that triangle i goes clockwise on the flat strip.
+ */
+export function bandClashes(flipped: boolean[], twisted: boolean): boolean[] {
+	return flipped.map((f, i) => (i === 5 ? (f !== flipped[0]) !== twisted : f !== flipped[i + 1]));
 }
