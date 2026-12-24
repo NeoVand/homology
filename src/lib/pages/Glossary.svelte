@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { glossaryPage } from './loads.server';
 	import { isFa, num, t } from '$lib/i18n';
-	import { norm } from '$lib/util/text';
+	import { indexKey, norm } from '$lib/util/text';
 	import Ornament from '$lib/components/layout/Ornament.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import { SearchIcon } from '$lib/icons';
@@ -12,14 +12,12 @@
 	let q = $state('');
 	const filtered = $derived(
 		q.trim()
-			? data.entries.filter((e) => norm(e.term).includes(norm(q.trim())) || norm(e.en ?? '').includes(norm(q.trim())) || norm(e.html).includes(norm(q.trim())))
+			? data.entries.filter((e) => [e.term, e.en ?? '', e.text].some((s) => norm(s).includes(norm(q.trim()))))
 			: data.entries
 	);
-	const letterOf = (term: string) => {
-		const s = norm(term);
-		const c = (isFa() ? s.match(/[آ-ی]/)?.[0] : undefined) ?? s.replace(/[^a-z]/g, '')[0] ?? '#';
-		return c === 'آ' ? 'ا' : c.toUpperCase();
-	};
+	const letterOf = (term: string) => (indexKey(term, isFa())[0] ?? '#').toUpperCase();
+	// a term whose chapter is not translated yet is still in English
+	const foreign = (term: string) => (isFa() && !/[آ-ی]/.test(term) ? 'ltr' : undefined);
 	const groups = $derived.by(() => {
 		const m = new Map<string, typeof data.entries>();
 		for (const e of filtered) {
@@ -66,7 +64,7 @@
 			<h2 class="letter">{L}</h2>
 			<dl>
 				{#each items as e (e.key)}
-					<div class="entry" id={e.key}>
+					<div class="entry" id={e.key} dir={foreign(e.term)}>
 						<dt>{e.term}{#if e.en}<bdi class="en" lang="en">{e.en}</bdi>{/if}</dt>
 						<dd>
 							<div class="def">{@html e.html}</div>
@@ -120,10 +118,19 @@
 		top: var(--topbar-h);
 		z-index: 5;
 		padding: 0.9rem 0;
-		background: linear-gradient(180deg, rgba(5, 8, 15, 0.95) 70%, rgba(5, 8, 15, 0));
 		display: flex;
 		flex-direction: column;
 		gap: 0.7rem;
+	}
+	/* the dark that entries scroll away under, fading out on every side */
+	.tools::before {
+		content: '';
+		position: absolute;
+		inset: 0 -1.25rem;
+		z-index: -1;
+		background: linear-gradient(180deg, rgba(5, 8, 15, 0.98) calc(100% - 1rem), rgba(5, 8, 15, 0));
+		mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+		pointer-events: none;
 	}
 	.search {
 		display: flex;
@@ -153,7 +160,7 @@
 		gap: 0.2rem;
 	}
 	.letters a {
-		min-width: 1.8rem;
+		min-width: 1.6rem;
 		text-align: center;
 		padding: 0.2rem 0.3rem;
 		border-radius: 6px;
@@ -199,6 +206,7 @@
 		font-family: var(--font-elegant);
 		font-weight: 600;
 		font-size: 1.35rem;
+		font-variant-numeric: lining-nums;
 		color: var(--gold-bright);
 		margin-bottom: 0.25rem;
 	}
@@ -225,11 +233,20 @@
 		color: var(--gold-pale);
 		text-decoration: underline;
 	}
+	/* the English name after a Persian one: it reads left to right, so its near side is the right */
 	.en {
-		margin-inline-start: 0.7em;
+		margin-right: 0.7em;
 		font-family: var(--font-ui);
 		font-size: 0.72em;
 		font-weight: 400;
 		color: var(--ink-faint);
+	}
+	@media (max-width: 640px) {
+		/* one row of letters that slides, so that the list keeps the screen */
+		.letters {
+			flex-wrap: nowrap;
+			overflow-x: auto;
+			scrollbar-width: none;
+		}
 	}
 </style>

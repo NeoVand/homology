@@ -8,6 +8,7 @@ import { notation } from '$lib/content/notation';
 import { chapterById, chapters } from '$lib/content/toc';
 import { faDigits, setServerLang, type Lang } from '$lib/i18n';
 import { renderMathInText, tex } from '$lib/katex/render';
+import { indexKey } from '$lib/util/text';
 
 const pages = import.meta.glob<string>(['/src/routes/\\(book\\)/*/*/+page.svelte', '/src/routes/fa/\\(book\\)/*/*/+page.svelte'], {
 	query: '?raw',
@@ -44,6 +45,8 @@ export function glossaryPage(lang: Lang) {
 				/** the English term, shown beside the Persian one */
 				en: e.en ?? null,
 				html: renderMathInText(e.def),
+				/** what the search box looks through */
+				text: plain(e.def),
 				chapter: e.chapter,
 				num: ch?.num ?? '',
 				title: ch?.title ?? '',
@@ -51,7 +54,7 @@ export function glossaryPage(lang: Lang) {
 				see: (e.see ?? []).filter((k) => keys.has(k))
 			};
 		})
-		.sort((a, b) => a.term.localeCompare(b.term, lang, { sensitivity: 'base' }));
+		.sort((a, b) => indexKey(a.term, lang === 'fa').localeCompare(indexKey(b.term, lang === 'fa'), lang) || a.term.localeCompare(b.term, lang));
 	return { entries };
 }
 

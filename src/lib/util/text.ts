@@ -17,3 +17,11 @@ export function norm(s: string): string {
 		.replace(/\u200c/g, ' ')
 		.toLowerCase();
 }
+
+/** Where an index files a term: from its first letter of the edition's own script (“2-cycle” goes with C, “K-نظریه” with ن). */
+export function indexKey(term: string, fa: boolean): string {
+	const s = norm(term);
+	const at = fa ? s.search(/[ا-ی]/) : -1;
+	const from = at >= 0 ? at : s.search(/[a-z]/);
+	return from >= 0 ? s.slice(from) : '';
+}
