@@ -74,7 +74,7 @@
 		<line x1="0" x2={W} y1={road} y2={road} class="road" />
 		{#each { length: 7 } as _, i (i)}
 			<line x1={x0 + i * u} x2={x0 + i * u} y1={road} y2={road + 9} class="tick" />
-			<text x={x0 + i * u} y={road + 27} class="num">{i}</text>
+			<text x={x0 + i * u - (i === 3 ? 3 : 0)} y={road + 27} class="num">{i}</text>
 		{/each}
 		<line x1={x0 + Math.PI * u} x2={x0 + Math.PI * u} y1={road} y2={road + 30} class="mark" />
 		<line x1={x0 + TAU * u} x2={x0 + TAU * u} y1={road} y2={road + 30} class="mark" />

@@ -545,6 +545,11 @@
 		list of references and a short guide to further reading.
 	</li>
 	<li>
+		<strong>Some theorems are quoted, not proved.</strong> Most of the steps in this book are explained in full. A few theorems have
+		proofs that would fill a book of their own. Then the text says so plainly, tells you what the theorem means and, almost always, where to read
+		its proof, and we take it on trust.
+	</li>
+	<li>
 		<strong>Boxes have meanings.</strong> Gold boxes are definitions and key ideas, violet boxes are theorems, teal boxes give
 		intuition, and amber boxes warn you where an intuition can mislead. Exercises have full solutions, and
 		some have a hint first; both stay hidden until you ask.

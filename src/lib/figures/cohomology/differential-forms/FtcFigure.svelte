@@ -147,7 +147,7 @@
 			/>
 		{/each}
 		<path d={dFpath} class="slope" />
-		<SvgTeX x={X1 + 18} y={gy(dF(xmax)) - 6} tex="F'" color="var(--blue)" size={16 * k} w={40 * k} h={40 * k} />
+		<SvgTeX x={X1 + 14} y={gy(dF(xmax)) - 6} tex="F'" color="var(--blue)" size={16 * k} w={40 * k} h={40 * k} />
 
 		<!-- the height graph and the staircase of predicted rises -->
 		<path d={Fpath} class="height" />
