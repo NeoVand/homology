@@ -8,14 +8,14 @@
 
 <svelte:head>
 	<title>{t('Notation · Homology & Cohomology', 'نمادها · همولوژی و کوهمولوژی')}</title>
-	<meta name="description" content={t('Every symbol in the book: how to read it aloud, what it means, and where it is introduced.', 'همهٔ نمادهای کتاب: چگونه خوانده می‌شوند، چه معنایی دارند و کجا معرفی شده‌اند.')} />
+	<meta name="description" content={t('Every symbol in the book: how to read it aloud, what it means, and where it is introduced.', 'همهٔ نمادهای کتاب: هر کدام را چطور می‌خوانند، یعنی چه و کجا معرفی شده است.')} />
 </svelte:head>
 
 <main class="wrap">
 	<header class="head">
 		<p class="eyebrow">{t('Reference', 'مرجع')}</p>
 		<h1 class="gold-text">{t('Notation', 'نمادها')}</h1>
-		<p class="sub">{t('How to read every symbol aloud, what it means, and where it first appears.', 'هر نماد را چگونه بخوانیم، چه معنایی دارد، و نخستین بار کجا آمده است.')}</p>
+		<p class="sub">{t('How to read every symbol aloud, what it means, and where it first appears.', 'هر نماد را چطور بلند بخوانیم، یعنی چه، و اولین بار کجا آمده است.')}</p>
 		<Ornament width={200} />
 	</header>
 
@@ -31,7 +31,7 @@
 			<div class="table-wrap">
 				<table>
 					<thead>
-						<tr><th>{t('Symbol', 'نماد')}</th><th>{t('Read aloud', 'خوانده می‌شود')}</th><th>{t('Meaning', 'معنا')}</th><th>{t('Introduced', 'معرفی در')}</th></tr>
+						<tr><th>{t('Symbol', 'نماد')}</th><th>{t('Read aloud', 'می‌خوانیم')}</th><th>{t('Meaning', 'یعنی')}</th><th>{t('Introduced', 'اولین بار')}</th></tr>
 					</thead>
 					<tbody>
 						{#each g.rows as r (r.html)}

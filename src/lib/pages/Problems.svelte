@@ -20,7 +20,7 @@
 	<title>{t('Open problems · Homology & Cohomology', 'مسئله‌های باز · همولوژی و کوهمولوژی')}</title>
 	<meta
 		name="description"
-		content={t('Questions nobody can answer yet, from every corner of the book — and a few famous ones that were answered, and how.', 'پرسش‌هایی از گوشه‌وکنار کتاب که هنوز کسی پاسخشان را نمی‌داند — و چند پرسشِ نامدار که پاسخ گرفتند، و چگونه.')}
+		content={t('Questions from every corner of the book that nobody can answer yet, and a few famous ones that were answered, and how.', 'سؤال‌هایی از گوشه‌وکنار کتاب که هنوز هیچ‌کس جوابشان را نمی‌داند، و چند سؤال معروف که جواب گرفتند، و اینکه چطور.')}
 	/>
 </svelte:head>
 
@@ -35,7 +35,7 @@
 		<p class="statement">{@html renderMathInText(p.statement)}</p>
 		<p class="meta ui">
 			{#if isFa()}
-				{#if p.posed.by}طرح از {p.posed.by}، {num(String(p.posed.year))}{:else}پرسشی از {num(String(p.posed.year))}{/if}{#if p.settled}؛ {p.status === 'claimed' ? 'ادعای حل از' : 'حل از'} {p.settled.by}، {num(String(p.settled.year))}{/if}
+				{#if p.posed.by}طرح از {p.posed.by}، {num(String(p.posed.year))}{:else}سؤالی از {String(p.posed.year).match(/^\d+$/) ? 'سال ' : ''}{num(String(p.posed.year))}{/if}{#if p.settled}؛ {p.status === 'claimed' ? 'ادعای حل از' : 'جواب از'} {p.settled.by}، {num(String(p.settled.year))}{/if}
 			{:else}
 				{#if p.posed.by}Posed by {p.posed.by}, {p.posed.year}{:else}Asked since {p.posed.year}{/if}{#if p.settled}; {p.status === 'claimed' ? 'claimed by' : 'settled by'} {p.settled.by}, {p.settled.year}{/if}
 			{/if}
@@ -48,7 +48,7 @@
 	<header class="head">
 		<p class="eyebrow">{t('Reference', 'مرجع')}</p>
 		<h1 class="gold-text">{t('Open Problems', 'مسئله‌های باز')}</h1>
-		<p class="sub">{t('Questions nobody can answer yet, from every corner of the book, and a few famous ones that were answered.', 'پرسش‌هایی از گوشه‌وکنار کتاب که هنوز کسی پاسخشان را نمی‌داند، و چند پرسشِ نامدار که پاسخ گرفته‌اند.')}</p>
+		<p class="sub">{t('Questions from every corner of the book that nobody can answer yet, and a few famous ones that were answered.', 'سؤال‌هایی از گوشه‌وکنار کتاب که هنوز هیچ‌کس جوابشان را نمی‌داند، و چند سؤال معروف که جواب گرفته‌اند.')}</p>
 		<Ornament width={200} />
 	</header>
 
@@ -56,7 +56,7 @@
 		<p>
 			{t(
 				'As long as a branch of science offers an abundance of problems, so long is it alive; a lack of problems foreshadows extinction or the cessation of independent development.',
-				'هر شاخه از دانش تا زمانی که مسئله‌های فراوان پیش می‌نهد زنده است؛ کمبود مسئله از مرگ آن یا از توقفِ پیشرفتِ مستقلش خبر می‌دهد.'
+				'هر شاخه از علم تا وقتی زنده است که پر از مسئله باشد؛ وقتی مسئله‌هایش کم شوند، یا دارد می‌میرد یا دیگر روی پای خودش جلو نمی‌رود.'
 			)}
 		</p>
 		<footer class="ui">{t('— David Hilbert, Paris, 1900, translated by Mary Winston Newson', '— داویت هیلبرت، پاریس، ۱۹۰۰')}</footer>
@@ -64,14 +64,14 @@
 
 	<p class="lead">
 		{t(
-			'Every exercise in this book has an answer that someone already knows. These questions do not. Each sits in the chapter that gives you the ideas to understand it, usually with something small you can try. Some are centuries old, some only a few decades. For a few, answers were announced in 2026, most of them found with AI systems. Some of these are now accepted and others are still being checked; each box says how far the checking has got.',
-			'هر تمرینِ این کتاب پاسخی دارد که کسی از پیش آن را می‌داند. این پرسش‌ها چنین نیستند. هرکدام در فصلی آمده که ایده‌های لازم برای فهمیدنش را به شما می‌دهد، و بیشترشان همراه با کارِ کوچکی است که می‌توانید امتحان کنید. بعضی چند قرن سابقه دارند و بعضی فقط چند دهه. برای چندتایشان در سال ۲۰۲۶ پاسخی اعلام شد، بیشتر به کمک سامانه‌های هوش مصنوعی. بعضی از این پاسخ‌ها اکنون پذیرفته شده‌اند و بعضی هنوز در دست بررسی‌اند؛ در هر کادر گفته‌ایم که بررسی تا کجا پیش رفته است.'
+			'Every exercise in this book has an answer that someone already knows. The questions on this page were posed without one, and most of them still have none. Each lives in the chapter that gives you the ideas to understand it, usually with something small you can try. Some are centuries old, others only a few decades. For a handful, answers were announced in 2026, most of them found with AI systems; a few of these are now accepted and others are still being checked. Follow a title to its box in the book, which says what is known and how far the checking has got.',
+			'جوابِ همهٔ تمرین‌های این کتاب را یک نفر از قبل می‌داند. سؤال‌های این صفحه را ولی کسانی پرسیده‌اند که خودشان جواب را نمی‌دانستند، و بیشترشان هنوز هم بی‌جواب مانده‌اند. هر سؤال را در فصلی آورده‌ایم که هرچه برای فهمیدنش لازم است همان‌جا یاد می‌گیرید، و معمولاً کارِ کوچکی هم کنارش هست که می‌توانید خودتان امتحان کنید. بعضی‌ها چند قرن عمر دارند و بعضی فقط چند دهه. برای چندتایشان در سال ۲۰۲۶ جوابی اعلام شد، بیشتر به کمک هوش مصنوعی؛ چندتا از این جواب‌ها حالا پذیرفته شده‌اند و بقیه را هنوز دارند بررسی می‌کنند. روی اسم هر سؤال بزنید تا به کادرش در کتاب برسید؛ آنجا نوشته‌ایم که دربارهٔ آن چه می‌دانیم و بررسی‌اش به کجا رسیده است.'
 		)}
 	</p>
 
 	<nav class="jump ui" aria-label={t('Sections', 'بخش‌ها')}>
 		{#each openParts as pt (pt.id)}<a href="#p-{pt.id}">{partName(pt)}</a>{/each}
-		{#if settled.length}<a href="#settled">{t('Settled', 'حل‌شده‌ها')}</a>{/if}
+		{#if settled.length}<a href="#settled">{t('Settled', 'پرونده‌های بسته‌شده')}</a>{/if}
 	</nav>
 
 	{#each openParts as pt (pt.id)}
@@ -85,11 +85,11 @@
 
 	{#if settled.length}
 		<section id="settled" class="group">
-			<h2>{t('Settled', 'حل‌شده‌ها')}</h2>
+			<h2>{t('Settled', 'پرونده‌های بسته‌شده')}</h2>
 			<p class="intro">
 				{t(
-					'Conjectures that were proved, disproved, or shown to be beyond the reach of proof altogether: how each ended is part of the story. Claims still under review stay in the parts above.',
-					'حدس‌هایی که اثبات شدند، رد شدند، یا معلوم شد که اساساً از دسترسِ اثبات بیرون‌اند: سرانجامِ هرکدام بخشی از داستان است. ادعاهایی که هنوز در دست بررسی‌اند در بخش‌های بالا مانده‌اند.'
+					'Conjectures and problems that have been proved, disproved, solved, or shown to be out of reach of the usual axioms: how each one ended is part of the story. Claims that are still being checked stay in the parts above.',
+					'حدس‌ها و مسئله‌هایی که ثابت شدند، رد شدند، حل شدند، یا معلوم شد که با اصل‌های معمول ریاضیات نه می‌شود ثابتشان کرد و نه رد. اینکه ماجرای هر کدام چطور تمام شد خودش خواندنی است. ادعاهایی که هنوز دارند بررسی‌شان می‌کنند در بخش‌های بالا مانده‌اند.'
 				)}
 			</p>
 			<ul class="cards">
@@ -98,7 +98,7 @@
 		</section>
 	{/if}
 
-	<p class="asof ui">{t(`Statuses as of ${ASOF}.`, `وضعیت‌ها تا ${ASOF_FA}.`)}</p>
+	<p class="asof ui">{t(`All of this is as of ${ASOF}.`, `همهٔ این‌ها مربوط به ${ASOF_FA} است.`)}</p>
 </main>
 
 <style>

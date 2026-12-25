@@ -37,7 +37,7 @@
 		<span class="badge">{statusText(p)}</span>
 		<span class="who">
 			{#if isFa()}
-				{#if p.posed.by}طرح از {p.posed.by}، {num(String(p.posed.year))}{:else}سؤالی از سالِ {num(String(p.posed.year))}{/if}{#if p.settled}؛ {settledFa[p.status]} {p.settled.by}، {num(String(p.settled.year))}{/if}
+				{#if p.posed.by}طرح از {p.posed.by}، {num(String(p.posed.year))}{:else}سؤالی از {String(p.posed.year).match(/^\d+$/) ? 'سال ' : ''}{num(String(p.posed.year))}{/if}{#if p.settled}؛ {settledFa[p.status]} {p.settled.by}، {num(String(p.settled.year))}{/if}
 			{:else}
 				{#if p.posed.by}Posed by {p.posed.by}, {p.posed.year}{:else}Asked since {p.posed.year}{/if}{#if p.settled}; {settledVerb[p.status]} {p.settled.by}, {p.settled.year}{/if}
 			{/if}

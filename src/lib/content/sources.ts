@@ -12,13 +12,13 @@ export interface SourceGroup {
 export const sources: SourceGroup[] = [
 	{
 		title: 'If you read only three more things',
-		intro: 'Gentle, generous, and free — the best next steps after this book.',
+		intro: 'Gentle, generous and free: the best next steps after this book.',
 		items: [
 			{
 				title: 'Algebraic Topology',
 				author: 'Allen Hatcher (2002)',
 				url: 'https://pi.math.cornell.edu/~hatcher/AT/AT.pdf',
-				note: 'The standard modern textbook, free online. Chapter 2 (homology) and Chapter 3 (cohomology) open with exactly the graph-and-loop intuitions used here.',
+				note: 'The standard modern textbook, free online. Chapter 2 (homology) and Chapter 3 (cohomology) both open with pictures of graphs and loops that you will recognize from this book.',
 				kind: 'book',
 				free: true
 			},
@@ -26,7 +26,7 @@ export const sources: SourceGroup[] = [
 				title: 'Hodge Laplacians on Graphs',
 				author: 'Lek-Heng Lim (SIAM Review, 2020)',
 				url: 'https://arxiv.org/abs/1507.05379',
-				note: 'Cohomology and Hodge theory as pure linear algebra on graphs — readable with nothing more than matrices.',
+				note: 'Cohomology and Hodge theory as pure linear algebra on graphs. If you can work with matrices, you can read it.',
 				kind: 'paper',
 				free: true
 			},
@@ -47,32 +47,32 @@ export const sources: SourceGroup[] = [
 			{
 				title: 'Graphs, Surfaces and Homology',
 				author: 'Peter Giblin (CUP, 3rd ed. 2010)',
-				note: 'The gentlest real textbook: graphs, then surfaces, then homology, with a mod-2 chapter and hundreds of exercises.',
+				note: 'The gentlest real textbook: graphs, then surfaces, then homology, with a chapter on mod-2 homology and hundreds of exercises.',
 				kind: 'book'
 			},
 			{
 				title: 'Elementary Applied Topology',
 				author: 'Robert Ghrist (2014)',
 				url: 'https://www2.math.upenn.edu/~ghrist/notes.html',
-				note: 'A visual, application-first tour: homology, cohomology, sheaves and persistence, with hundreds of figures.',
+				note: 'A visual tour that starts from the applications: homology, cohomology, sheaves and persistence, with hundreds of figures.',
 				kind: 'book'
 			},
 			{
 				title: 'Elements of Algebraic Topology',
 				author: 'James Munkres (1984)',
-				note: 'The careful classic for simplicial homology and its conventions.',
+				note: 'The careful classic on simplicial homology, and a good place to look when you wonder about a sign or a convention.',
 				kind: 'book'
 			},
 			{
 				title: 'Differential Forms in Algebraic Topology',
 				author: 'Raoul Bott & Loring Tu (Springer, 1982)',
-				note: 'The gold standard for de Rham cohomology, Mayer–Vietoris, Čech cohomology and characteristic classes.',
+				note: 'The book to learn from about de Rham cohomology, Mayer–Vietoris, Čech cohomology and characteristic classes.',
 				kind: 'book'
 			},
 			{
 				title: 'Characteristic Classes',
 				author: 'John Milnor & James Stasheff (Princeton, 1974)',
-				note: 'The reference for Stiefel–Whitney, Euler and Chern classes.',
+				note: 'The standard reference for Stiefel–Whitney, Euler and Chern classes.',
 				kind: 'book'
 			},
 			{
@@ -84,20 +84,20 @@ export const sources: SourceGroup[] = [
 			{
 				title: 'Mod Two Homology and Cohomology',
 				author: 'Jean-Claude Hausmann (Springer Universitext)',
-				note: 'Develops the whole theory with ℤ/2 coefficients — and argues convincingly that this is the best way to start.',
+				note: 'Develops the whole theory with ℤ/2 coefficients, and argues convincingly that this is the best way to start.',
 				kind: 'book'
 			}
 		]
 	},
 	{
 		title: 'Foundations: proofs, algebra and linear algebra',
-		intro: 'For the prerequisites taught in Parts 0 and I.',
+		intro: 'To go with the Prelude and Part I.',
 		items: [
 			{
 				title: 'Book of Proof',
 				author: 'Richard Hammack',
 				url: 'https://richardhammack.github.io/BookOfProof/',
-				note: 'Logic, sets, functions, relations and proof techniques, from zero. Free.',
+				note: 'Logic, sets, functions, relations and proof techniques, from zero.',
 				kind: 'book',
 				free: true
 			},
@@ -145,7 +145,7 @@ export const sources: SourceGroup[] = [
 				title: 'Essence of Linear Algebra',
 				author: '3Blue1Brown (Grant Sanderson)',
 				url: 'https://www.3blue1brown.com/topics/linear-algebra',
-				note: 'Matrices as transformations of space, kernels, ranks and duality — animated.',
+				note: 'Matrices as transformations of space, kernels, ranks and duality, all in motion.',
 				kind: 'video',
 				free: true
 			},
@@ -182,7 +182,7 @@ export const sources: SourceGroup[] = [
 				title: 'The Shape of Space, and Torus Games',
 				author: 'Jeffrey Weeks',
 				url: 'https://www.geometrygames.org/TorusGames/',
-				note: 'Flat tori, Klein bottles and gluing diagrams made playable — the inspiration for several figures here.',
+				note: 'Flat tori, Klein bottles and gluing diagrams that you can play with. They inspired several figures in this book.',
 				kind: 'interactive',
 				free: true
 			},
@@ -195,7 +195,7 @@ export const sources: SourceGroup[] = [
 			{
 				title: 'Euler’s Gem',
 				author: 'David Richeson (Princeton, 2008)',
-				note: 'The popular history of V − E + F, from Euler to modern topology.',
+				note: 'A popular history of V − E + F, from Euler to modern topology.',
 				kind: 'book'
 			},
 			{
@@ -258,7 +258,7 @@ export const sources: SourceGroup[] = [
 	},
 	{
 		title: 'Cohomology in the wild',
-		intro: 'Impossible figures, rankings, sheaves — cohomology as the measure of local-to-global failure.',
+		intro: 'Impossible figures, rankings and sheaves: places where every small piece makes sense, the whole does not, and cohomology measures the failure.',
 		items: [
 			{
 				title: 'The Topology of Impossible Spaces',
@@ -280,7 +280,7 @@ export const sources: SourceGroup[] = [
 				title: 'Impossible by Degrees: Cohomology & Bistable Visual Paradox',
 				author: 'Lee Ghrist & Robert Ghrist (2026)',
 				url: 'https://arxiv.org/abs/2602.09313',
-				note: 'Gear rings, Necker cubes and tilings as ℤ/2 cohomology — with animations.',
+				note: 'Gear rings, Necker cubes and tilings seen through ℤ/2 cohomology, with animations.',
 				kind: 'paper',
 				free: true
 			},
@@ -296,7 +296,7 @@ export const sources: SourceGroup[] = [
 				title: 'Cup product and intersections',
 				author: 'Michael Hutchings',
 				url: 'https://math.berkeley.edu/~hutching/teach/215b-2011/cup.pdf',
-				note: 'Why the cup product counts intersections — “arguably the most important thing to know about cup product”.',
+				note: 'Why the cup product counts intersections: “arguably the most important thing to know about cup product”.',
 				kind: 'notes',
 				free: true
 			},
@@ -312,7 +312,7 @@ export const sources: SourceGroup[] = [
 				title: 'Sheaves, Cosheaves and Applications',
 				author: 'Justin Curry (2014)',
 				url: 'https://arxiv.org/abs/1303.3255',
-				note: 'Cellular sheaves made computable.',
+				note: 'Cellular sheaves, the kind a computer can work with.',
 				kind: 'paper',
 				free: true
 			},
@@ -320,7 +320,7 @@ export const sources: SourceGroup[] = [
 				title: 'Toward a Spectral Theory of Cellular Sheaves',
 				author: 'Jakob Hansen & Robert Ghrist (2019)',
 				url: 'https://arxiv.org/abs/1808.01513',
-				note: 'Sheaf Laplacians and global sections — sheaves as an engineering tool.',
+				note: 'Sheaf Laplacians and global sections: sheaves as an engineering tool.',
 				kind: 'paper',
 				free: true
 			},
@@ -336,7 +336,7 @@ export const sources: SourceGroup[] = [
 				title: 'Contextuality, Cohomology and Paradox',
 				author: 'S. Abramsky et al. (2015)',
 				url: 'https://arxiv.org/abs/1502.03097',
-				note: 'Cohomological obstructions in quantum contextuality and logical paradox.',
+				note: 'The same kind of obstruction, found in quantum mechanics and in logical paradoxes.',
 				kind: 'paper',
 				free: true
 			}
@@ -413,7 +413,7 @@ export const sources: SourceGroup[] = [
 				title: 'An introduction to Topological Data Analysis',
 				author: 'Frédéric Chazal & Bertrand Michel (2021)',
 				url: 'https://arxiv.org/abs/1710.04019',
-				note: 'Rips and Čech complexes, stability, and practice, for data scientists.',
+				note: 'Written for data scientists: Rips and Čech complexes, stability, and how to use them in practice.',
 				kind: 'paper',
 				free: true
 			},
@@ -435,7 +435,7 @@ export const sources: SourceGroup[] = [
 				title: 'Computing homology (and other posts)',
 				author: 'Jeremy Kun, Math ∩ Programming',
 				url: 'https://www.jeremykun.com/2013/04/10/computing-homology/',
-				note: 'Homology computed in Python with row reduction — a programmer’s introduction.',
+				note: 'Homology computed in Python with row reduction: a programmer’s introduction.',
 				kind: 'web',
 				free: true
 			}
@@ -497,7 +497,7 @@ export const sources: SourceGroup[] = [
 	},
 	{
 		title: 'Lectures to watch',
-		intro: 'Recommended lecture series and explainers (listed from their course pages and descriptions).',
+		intro: 'Lecture series and short explainers, chosen from their course pages and descriptions.',
 		items: [
 			{
 				title: 'Algebraic Topology (lecture series)',
@@ -556,14 +556,14 @@ export const sources: SourceGroup[] = [
 			{
 				title: 'Papers on Topology: Analysis Situs and Its Five Supplements',
 				author: 'Henri Poincaré, translated by John Stillwell (AMS/LMS, 2010)',
-				note: 'Where homology began, in 1895 — and where the word “torsion” comes from.',
+				note: 'Where homology began, in 1895, and where the word “torsion” comes from.',
 				kind: 'book'
 			},
 			{
 				title: 'Emmy Noether and Topology',
 				author: 'Friedrich Hirzebruch (1996 lecture)',
 				url: 'https://hirzebruch.mpim-bonn.mpg.de/98/6/preprint_1997_34.pdf',
-				note: 'How Noether turned Betti numbers into groups, mostly in conversation.',
+				note: 'How Noether turned Betti numbers into groups, mostly by talking to people.',
 				kind: 'paper',
 				free: true
 			},
@@ -571,7 +571,7 @@ export const sources: SourceGroup[] = [
 				title: 'In Search of Shadows: the First Topological Conference, Moscow 1935',
 				author: 'D. Apushkinskaya, A. Nazarov & G. Sinkevich',
 				url: 'https://arxiv.org/abs/1903.02065',
-				note: 'The conference where cohomology and the cup product appeared.',
+				note: 'The conference where cohomology and the cup product first appeared in public.',
 				kind: 'paper',
 				free: true
 			}
@@ -585,7 +585,7 @@ export const sources: SourceGroup[] = [
 				title: 'On proof and progress in mathematics',
 				author: 'William Thurston (1994)',
 				url: 'https://arxiv.org/abs/math/9404236',
-				note: 'What understanding mathematics really means — and how it is shared.',
+				note: 'What understanding mathematics really means, and how it is shared.',
 				kind: 'paper',
 				free: true
 			},
@@ -609,7 +609,7 @@ export const sources: SourceGroup[] = [
 				title: 'Bartosz Ciechanowski’s articles',
 				author: 'Bartosz Ciechanowski',
 				url: 'https://ciechanow.ski/',
-				note: 'The high-water mark of interactive explanation on the web.',
+				note: 'Interactive explanation on the web at its best.',
 				kind: 'interactive',
 				free: true
 			}

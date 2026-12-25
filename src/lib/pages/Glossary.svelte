@@ -32,23 +32,23 @@
 
 <svelte:head>
 	<title>{t('Glossary · Homology & Cohomology', 'واژه‌نامه · همولوژی و کوهمولوژی')}</title>
-	<meta name="description" content={t('Every term in the book, defined in plain words, with a link to where it is introduced.', 'همهٔ اصطلاح‌های کتاب، تعریف‌شده به زبان ساده، با پیوند به جایی که معرفی شده‌اند.')} />
+	<meta name="description" content={t('Every term in the book, defined in plain words, with a link to where it is introduced.', 'همهٔ اصطلاح‌های کتاب به زبان ساده، و اینکه هر کدام کجای کتاب معرفی شده است.')} />
 </svelte:head>
 
 <main class="wrap">
 	<header class="head">
 		<p class="eyebrow">{t('Reference', 'مرجع')}</p>
 		<h1 class="gold-text">{t('Glossary', 'واژه‌نامه')}</h1>
-		<p class="sub">{t('Every term in the book, in plain words — with a link to the chapter where it first appears.', 'همهٔ اصطلاح‌های کتاب به زبان ساده — با پیوند به فصلی که نخستین بار در آن آمده‌اند.')}</p>
+		<p class="sub">{t('Every term in the book, in plain words, with a link to the chapter where it first appears.', 'همهٔ اصطلاح‌های کتاب به زبان ساده. از هر کدام می‌توانید به فصلی بروید که اولین بار در آن آمده است.')}</p>
 		<Ornament width={200} />
 	</header>
 
 	<div class="tools ui">
 		<label class="search">
 			<Icon icon={SearchIcon} size={17} />
-			<input type="search" placeholder={t(`Search ${data.entries.length} terms…`, `جست‌وجو در ${num(data.entries.length)} اصطلاح…`)} bind:value={q} aria-label={t('Search the glossary', 'جست‌وجو در واژه‌نامه')} />
+			<input type="search" placeholder={t(`Search ${data.entries.length} terms…`, `بین ${num(data.entries.length)} اصطلاح بگردید…`)} bind:value={q} aria-label={t('Search the glossary', 'در واژه‌نامه بگردید')} />
 		</label>
-		<nav class="letters" aria-label={t('Jump to letter', 'رفتن به حرف')}>
+		<nav class="letters" aria-label={t('Jump to letter', 'رفتن به یک حرف')}>
 			{#each groups as [L] (L)}
 				<a href="#letter-{L}">{L}</a>
 			{/each}
@@ -56,7 +56,7 @@
 	</div>
 
 	{#if !filtered.length}
-		<p class="empty">{t(`No terms match “${q}”.`, `اصطلاحی با «${q}» پیدا نشد.`)}</p>
+		<p class="empty">{t(`No terms match “${q}”.`, `برای «${q}» چیزی پیدا نشد.`)}</p>
 	{/if}
 
 	{#each groups as [L, items] (L)}
@@ -74,7 +74,7 @@
 								{/if}
 								{#if e.see.length}
 									<span class="see"
-										>{t('See also:', 'نیز ببینید:')}
+										>{t('See also:', 'این‌ها را هم ببینید:')}
 										{#each e.see as k, i (k)}<a href={'#' + k}>{termOf(k)}</a>{i < e.see.length - 1 ? t(', ', '، ') : ''}{/each}
 									</span>
 								{/if}

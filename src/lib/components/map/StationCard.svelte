@@ -45,7 +45,7 @@
 			{#if visited}<span class="seen"><Icon icon={VisitedIcon} size={13} stroke={2.2} /> {t('visited', 'خوانده‌شده')}</span>{/if}
 		</p>
 		{#if mode === 'tap'}
-			<a class="go" href={chapterHref(id)}>{t('Open the chapter', 'رفتن به فصل')} <Icon icon={ArrowRightIcon} size={16} /></a>
+			<a class="go" href={chapterHref(id)}>{t('Open the chapter', 'به این فصل بروید')} <Icon icon={ArrowRightIcon} size={16} /></a>
 		{/if}
 	</div>
 
@@ -58,26 +58,26 @@
 						<li><span class="n nums">{num(c.num)}</span>{c.title}</li>
 					{/each}
 				</ul>
-				{#if up.size > before.length}<p class="more">{t(`and ${up.size - before.length} more further back`, `و ${num(up.size - before.length)} فصلِ دیگر، عقب‌تر`)}</p>{/if}
+				{#if up.size > before.length}<p class="more">{t(`and ${up.size - before.length} more further back`, `و ${num(up.size - before.length)} فصلِ دیگر، قبل از این‌ها`)}</p>{/if}
 			{:else}
-				<p class="more">{t('Nothing: a place to start.', 'هیچ: از همین‌جا می‌شود شروع کرد.')}</p>
+				<p class="more">{t('Nothing: you can start right here.', 'پیش‌نیازی ندارد. از همین‌جا می‌شود شروع کرد.')}</p>
 			{/if}
 		</section>
 		<section class="desc">
-			<h3><i></i>{t('Leads to', 'به کجا می‌رسد')}</h3>
+			<h3><i></i>{t('Leads to', 'راه را باز می‌کند به')}</h3>
 			{#if after.length}
 				<ul>
 					{#each after as c (c.id)}
 						<li><span class="n nums">{num(c.num)}</span>{c.title}</li>
 					{/each}
 				</ul>
-				{#if down.size > after.length}<p class="more">{t(`and ${down.size - after.length} more further on`, `و ${num(down.size - after.length)} فصلِ دیگر، جلوتر`)}</p>{/if}
+				{#if down.size > after.length}<p class="more">{t(`and ${down.size - after.length} more further on`, `و ${num(down.size - after.length)} فصلِ دیگر، بعد از این‌ها`)}</p>{/if}
 			{:else}
-				<p class="more">{t('Nothing further in this book.', 'در این کتاب، دیگر هیچ‌جا.')}</p>
+				<p class="more">{t('Nothing further in this book.', 'در این کتاب فصل دیگری به آن تکیه نمی‌کند.')}</p>
 			{/if}
 		</section>
 		{#if mode !== 'tap'}
-			<p class="how">{mode === 'key' ? t('Press Enter to open it.', 'برای باز کردن، Enter را بزنید.') : t('Click the station to open it.', 'برای باز کردن، روی ایستگاه بزنید.')}</p>
+			<p class="how">{mode === 'key' ? t('Press Enter to open it.', 'برای باز کردنِ فصل، Enter را بزنید.') : t('Click the station to open it.', 'برای باز کردنِ فصل، روی ایستگاه بزنید.')}</p>
 		{/if}
 	</div>
 </div>

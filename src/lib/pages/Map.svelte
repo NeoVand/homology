@@ -96,7 +96,7 @@
 
 <svelte:head>
 	<title>{t('Map of the journey · Homology & Cohomology', 'نقشهٔ سفر · همولوژی و کوهمولوژی')}</title>
-	<meta name="description" content={t('Every chapter of the book and how the ideas depend on one another.', 'همهٔ فصل‌های کتاب، و اینکه ایده‌ها چگونه به هم وابسته‌اند.')} />
+	<meta name="description" content={t('Every chapter of the book and how the ideas depend on one another.', 'همهٔ فصل‌های کتاب، و اینکه کدام فکر به کدام فکر تکیه دارد.')} />
 </svelte:head>
 
 <svelte:window
@@ -109,16 +109,16 @@
 
 <main class="wrap">
 	<header class="head">
-		<p class="eyebrow">{t('Overview', 'نمای کلی')}</p>
+		<p class="eyebrow">{t('Overview', 'از بالا')}</p>
 		<h1 class="gold-text">{t('The Map of the Journey', 'نقشهٔ سفر')}</h1>
 		<p class="sub">
 			<span class="on-map">
 				{t(
-					'The golden line is the reading order. Point at a station (or tap it) to light up everything it builds on, and everything that builds on it.',
-					'خط طلایی ترتیبِ خواندن است. روی هر ایستگاه بروید (یا آن را لمس کنید) تا هرچه پیش‌نیاز آن است و هرچه بر آن بنا شده روشن شود.'
+					'The golden line is the reading order. Point at a station, or tap it, and everything it builds on lights up, along with everything that builds on it.',
+					'خط طلایی ترتیبِ خواندن را نشان می‌دهد. نشانگر را روی یک ایستگاه ببرید یا رویش بزنید تا همهٔ پیش‌نیازهایش روشن شوند، و همهٔ فصل‌هایی هم که به آن تکیه دارند.'
 				)}
 			</span>
-			<span class="on-list">{t('Every chapter in reading order, with the chapters each one builds on.', 'همهٔ فصل‌ها به ترتیبِ خواندن، هرکدام همراه با فصل‌های پیش‌نیازش.')}</span>
+			<span class="on-list">{t('Every chapter in reading order, with the chapters each one builds on.', 'همهٔ فصل‌ها به ترتیبِ خواندن، و جلوی هر کدام فصل‌هایی که قبلش لازم دارید.')}</span>
 		</p>
 		<Ornament width={200} />
 	</header>
@@ -131,9 +131,9 @@
 		<div class="metro">
 			<div class="legend ui" aria-hidden="true">
 				<span><i class="sw gold"></i>{t('builds on', 'پیش‌نیازها')}</span>
-				<span><i class="sw teal"></i>{t('leads to', 'راه می‌برد به')}</span>
+				<span><i class="sw teal"></i>{t('leads to', 'راه را باز می‌کند به')}</span>
 				<span><Icon icon={VisitedIcon} size={14} stroke={2} class="sw-seen" />{t('visited', 'خوانده‌شده')}</span>
-				<span><i class="sw-next"></i>{t('read next', 'فصل بعدی')}</span>
+				<span><i class="sw-next"></i>{t('read next', 'فصلِ بعدیِ شما')}</span>
 			</div>
 
 			<svg viewBox="0 0 {W} {H}" role="group" aria-label={t('A map of all chapters and their prerequisites', 'نقشهٔ همهٔ فصل‌ها و پیش‌نیازهایشان')}>
@@ -223,7 +223,7 @@
 			{:else}
 				<div class="idle" in:fade={{ duration: 150 }}>
 					<Journey />
-					<p class="hint ui">{t('Point at any station to see the chapters it builds on, and the chapters that build on it.', 'روی هر ایستگاه بروید تا فصل‌های پیش‌نیازش و فصل‌هایی را که بر آن بنا شده‌اند ببینید.')}</p>
+					<p class="hint ui">{t('Point at any station to see the chapters it builds on, and the chapters that build on it.', 'نشانگر را روی هر ایستگاه ببرید تا ببینید قبلش چه فصل‌هایی را لازم دارید و بعدش به کدام فصل‌ها می‌رسید.')}</p>
 				</div>
 			{/if}
 		</aside>
@@ -246,7 +246,7 @@
 								{#if visited[c.id] !== undefined}<Icon icon={VisitedIcon} size={14} stroke={2} class="seen2" label={t('visited', 'خوانده‌شده')} />{/if}
 							</a>
 							<div class="pre ui">
-								{#if c.id === next}<span class="lnext-tag">{t('read next', 'فصل بعدی')}</span>{/if}
+								{#if c.id === next}<span class="lnext-tag">{t('read next', 'فصلِ بعدیِ شما')}</span>{/if}
 								{c.prereqs.length
 									? `${t('builds on', 'پیش‌نیاز:')} ${c.prereqs.map((id) => num(chapterById.get(id)?.num ?? '')).join(t(', ', '، '))} · `
 									: ''}{t(`about ${c.minutes} min`, `حدود ${num(c.minutes)} دقیقه`)}

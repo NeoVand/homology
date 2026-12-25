@@ -22,15 +22,15 @@
 </script>
 
 <svelte:head>
-	<title>{t('Sources & further reading · Homology & Cohomology', 'منابع و مطالعهٔ بیشتر · همولوژی و کوهمولوژی')}</title>
-	<meta name="description" content={t('The books, papers, lectures and explainers this book draws on — and where to go next.', 'کتاب‌ها، مقاله‌ها، درس‌گفتارها و توضیح‌هایی که این کتاب از آن‌ها بهره برده — و راهِ پس از آن.')} />
+	<title>{t('Sources & further reading · Homology & Cohomology', 'منابع و خواندنی‌های بیشتر · همولوژی و کوهمولوژی')}</title>
+	<meta name="description" content={t('The books, papers, lectures and explainers this book draws on, and where to go next.', 'کتاب‌ها، مقاله‌ها، درس‌ها و ویدئوهایی که در نوشتن این کتاب از آن‌ها کمک گرفته‌ایم، و اینکه بعد از آن سراغ چه بروید.')} />
 </svelte:head>
 
 <main class="wrap">
 	<header class="head">
 		<p class="eyebrow">{t('Reference', 'مرجع')}</p>
-		<h1 class="gold-text">{t('Sources & Further Reading', 'منابع و مطالعهٔ بیشتر')}</h1>
-		<p class="sub">{t('The books, papers, lectures and explainers this book stands on — and where to go next.', 'کتاب‌ها، مقاله‌ها، درس‌گفتارها و توضیح‌هایی که این کتاب بر دوش آن‌ها ایستاده — و راهِ پس از آن.')}</p>
+		<h1 class="gold-text">{t('Sources & Further Reading', 'منابع و خواندنی‌های بیشتر')}</h1>
+		<p class="sub">{t('The books, papers, lectures and explainers this book stands on, and where to go next.', 'کتاب‌ها، مقاله‌ها، درس‌ها و ویدئوهایی که این کتاب بدون آن‌ها نوشته نمی‌شد، و اینکه بعد از آن سراغ چه بروید.')}</p>
 		<Ornament width={200} />
 	</header>
 
@@ -38,7 +38,7 @@
 		{#each sources as g, i (g.title)}
 			<a href="#s-{i}">{g.title}</a>
 		{/each}
-		{#if cited.length}<a href="#works-cited">{t('Works cited', 'آثار ارجاع‌شده')}</a>{/if}
+		{#if cited.length}<a href="#works-cited">{t('Works cited', 'نوشته‌هایی که به آن‌ها ارجاع داده‌ایم')}</a>{/if}
 	</nav>
 
 	{#each sources as g, i (g.title)}
@@ -51,8 +51,8 @@
 
 	{#if cited.length}
 		<section id="works-cited" class="group">
-			<h2>{t('Works cited', 'آثار ارجاع‌شده')}</h2>
-			<p class="intro">{t('Every work the chapters cite, with the chapters that cite it.', 'همهٔ آثاری که در فصل‌ها به آن‌ها ارجاع شده، همراه با شمارهٔ همان فصل‌ها.')}</p>
+			<h2>{t('Works cited', 'نوشته‌هایی که به آن‌ها ارجاع داده‌ایم')}</h2>
+			<p class="intro">{t('Every work the chapters cite, with the numbers of the chapters that cite it.', 'هر کتاب و مقاله‌ای که در فصل‌ها اسمش آمده، همراه با شمارهٔ آن فصل‌ها.')}</p>
 			<ol class="bib" dir="ltr">
 				{#each cited as w (w.key)}
 					{@const link = workLink(w)}
@@ -75,35 +75,35 @@
 	{/if}
 
 	<section class="group colophon">
-		<h2>{t('Colophon', 'دربارهٔ ساخت کتاب')}</h2>
+		<h2>{t('Colophon', 'این کتاب چطور ساخته شد')}</h2>
 		{#if isFa()}
 			<p>
-				ساخته‌شده با <a href="https://svelte.dev/docs/kit" target="_blank" rel="noopener noreferrer">SvelteKit</a>،
-				<a href="https://threejs.org" target="_blank" rel="noopener noreferrer">three.js</a> و سایه‌زن‌های اختصاصیِ GLSL، و
-				<a href="https://katex.org" target="_blank" rel="noopener noreferrer">KaTeX</a> (همهٔ فرمول‌ها هنگام ساختِ سایت حروف‌چینی می‌شوند).
-				متن فارسی با قلم وزیرمتن اثر صابر راستی‌کردار چیده شده، و لیدها و نقل‌قول‌ها با قلم مرکزی. هر گروه همولوژی، هر بارکد و هر تجزیه‌ای که در
-				شکل‌های تعاملی می‌بینید زنده محاسبه می‌شود، با موتوری کوچک و آزموده که برای همین کتاب نوشته شده است.
+				این کتاب با <a href="https://svelte.dev/docs/kit" target="_blank" rel="noopener noreferrer">SvelteKit</a>،
+				<a href="https://threejs.org" target="_blank" rel="noopener noreferrer">three.js</a> و سایه‌زن‌هایی که خودمان با GLSL نوشته‌ایم
+				ساخته شده است. فرمول‌ها را <a href="https://katex.org" target="_blank" rel="noopener noreferrer">KaTeX</a> حروف‌چینی می‌کند، همه را
+				همان موقعِ ساختِ سایت. متن فارسی با قلم وزیرمتن از صابر راستی‌کردار است و سرآغازها و نقل‌قول‌ها با قلم مرکزی. هر گروه همولوژی، هر بارکد و
+				هر تجزیه‌ای که در شکل‌های تعاملی می‌بینید همان لحظه حساب می‌شود؛ برای این کار موتور کوچکی نوشته‌ایم و درستیِ کارش را آزموده‌ایم.
 			</p>
 			<p>
-				چهره‌هایی که در کادرهای تاریخی می‌بینید نقاشی‌هایی‌اند که با یک مدلِ تصویرساز از روی پرتره‌های تاریخی کشیده شده‌اند؛ بیشترِ آن پرتره‌ها از بایگانیِ
+				چهره‌های کنار یادداشت‌های تاریخی نقاشی‌اند. آن‌ها را با یک مدلِ تصویرساز از روی پرتره‌های قدیمی کشیده‌ایم، بیشتر از بایگانیِ
 				<a href="https://mathshistory.st-andrews.ac.uk/" target="_blank" rel="noopener noreferrer">MacTutor</a>
-				(تاریخ ریاضیات) آمده‌اند. این‌ها شبیه‌سازی‌اند، نه عکس؛ از فیثاغورس و لیو هویی چهرهٔ معتبری باقی نمانده و نقاشیِ آن‌ها از تصویرهای خیالیِ
-				دوره‌های بعد پیروی می‌کند. نامِ زیرِ هر چهره به زندگی‌نامهٔ او پیوند دارد.
+				(تاریخ ریاضیات). پس عکس نیستند و فقط شبیهِ آن آدم‌ها هستند. از فیثاغورس و لیو هویی هیچ تصویر واقعی‌ای نمانده است و نقاشی‌شان از روی
+				تصویرهای خیالیِ دوره‌های بعد کشیده شده. روی اسمِ زیرِ هر چهره بزنید تا زندگی‌نامه‌اش را بخوانید.
 			</p>
 		{:else}
 			<p>
 				Built with <a href="https://svelte.dev/docs/kit" target="_blank" rel="noopener noreferrer">SvelteKit</a>,
-				<a href="https://threejs.org" target="_blank" rel="noopener noreferrer">three.js</a> and custom GLSL shaders, and
-				<a href="https://katex.org" target="_blank" rel="noopener noreferrer">KaTeX</a> (all mathematics is typeset when
-				the site is built). Type is set in Cinzel, Cormorant Garamond, Source Sans 3 and Inter. Every homology group,
-				barcode and decomposition shown in an interactive figure is computed live by a small, tested engine written for
-				this book.
+				<a href="https://threejs.org" target="_blank" rel="noopener noreferrer">three.js</a> and our own GLSL shaders. The formulas are typeset by
+				<a href="https://katex.org" target="_blank" rel="noopener noreferrer">KaTeX</a>, all of them when the site is built, and
+				the text is set in Cinzel, Cormorant Garamond, Source Sans 3 and Inter. Every homology group, barcode and
+				decomposition you see in an interactive figure is computed on the spot, by a small, tested engine written for this
+				book.
 			</p>
 			<p>
-				The portraits in the history boxes are drawings made with an image model from historical portraits, most of them from the
+				The portraits in the history boxes are drawings, made with an image model from historical portraits, most of them in the
 				<a href="https://mathshistory.st-andrews.ac.uk/" target="_blank" rel="noopener noreferrer">MacTutor History of Mathematics</a>
-				archive. They are likenesses, not photographs; for Pythagoras and Liu Hui no authentic likeness survives, and their drawings follow
-				later imagined ones. Each name under a portrait links to a biography.
+				archive. They are likenesses, not photographs. No authentic likeness of Pythagoras or Liu Hui survives, so their drawings follow
+				portraits that later ages imagined. The name under each portrait links to a biography.
 			</p>
 		{/if}
 	</section>

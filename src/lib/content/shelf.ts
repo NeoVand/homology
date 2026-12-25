@@ -19,7 +19,7 @@ export const mapItem: ShelfItem = {
 		return t('Map of the journey', 'نقشهٔ سفر');
 	},
 	get what() {
-		return t('Which chapter builds on which', 'کدام فصل بر کدام بنا شده است');
+		return t('Which chapter builds on which', 'هر فصل روی کدام فصل‌ها بنا شده');
 	}
 };
 
@@ -28,7 +28,7 @@ export const shelf: ShelfItem[] = [
 		path: '/cheatsheet/',
 		duo: { icon: OnePageIcon, tone: 'var(--violet)', fill: [3], accent: [0, 1, 2], motion: 'write' },
 		get name() {
-			return t('The story on one page', 'همهٔ داستان در یک صفحه');
+			return t('The story on one page', 'خلاصهٔ یک‌صفحه‌ای');
 		},
 		get what() {
 			return t('The key definitions and theorems', 'مهم‌ترین تعریف‌ها و قضیه‌ها');
@@ -51,7 +51,7 @@ export const shelf: ShelfItem[] = [
 			return t('Notation', 'نمادها');
 		},
 		get what() {
-			return t('How to read every symbol', 'هر نماد را چگونه بخوانیم');
+			return t('How to read every symbol', 'هر نماد را چطور بخوانیم');
 		}
 	},
 	{
@@ -61,7 +61,7 @@ export const shelf: ShelfItem[] = [
 			return t('Open problems', 'مسئله‌های باز');
 		},
 		get what() {
-			return t('What nobody can answer yet', 'آنچه هنوز کسی پاسخش را نمی‌داند');
+			return t('What nobody can answer yet', 'سؤال‌هایی که هنوز هیچ‌کس جوابشان را نمی‌داند');
 		}
 	},
 	{
@@ -71,7 +71,7 @@ export const shelf: ShelfItem[] = [
 			return t('Sources', 'منابع');
 		},
 		get what() {
-			return t('Books, papers and lectures to go on with', 'کتاب‌ها، مقاله‌ها و درس‌گفتارها برای ادامهٔ راه');
+			return t('Books, papers and lectures to go on with', 'کتاب‌ها، مقاله‌ها و درس‌هایی برای ادامهٔ راه');
 		}
 	}
 ];

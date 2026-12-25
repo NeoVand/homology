@@ -33,7 +33,7 @@
 		<span class="eyebrow">{t('Your journey', 'سفر شما')}</span>
 		<span class="count">
 			{#if isFa() && seen === 0}
-				هنوز هیچ‌یک از {num(chapters.length)} فصل را نخوانده‌اید
+				{num(chapters.length)} فصل در پیش دارید
 			{:else}
 				<b class="nums">{num(seen)}</b> {t(`of ${chapters.length} chapters visited`, `فصل از ${num(chapters.length)} فصل را خوانده‌اید`)}
 			{/if}
@@ -43,14 +43,14 @@
 		<i style="width:{(100 * seen) / chapters.length}%"></i>
 	</div>
 	<p class="time">
-		{#if !next}{t('You have visited every chapter. Welcome back.', 'همهٔ فصل‌ها را خوانده‌اید. خوش برگشتید.')}{:else if seen}{t(
+		{#if !next}{t('You have visited every chapter. Welcome back.', 'همهٔ فصل‌ها را خوانده‌اید. خوشحالیم که دوباره سر زدید.')}{:else if seen}{t(
 				`About ${hours(left)} of reading still ahead.`,
-				`حدود ${hours(left)} مطالعهٔ دیگر پیش رو دارید.`
-			)}{:else}{t(`About ${hours(left)} of reading in all, at an unhurried pace.`, `روی هم حدود ${hours(left)} مطالعه، بی‌عجله.`)}{/if}
+				`حدود ${hours(left)} دیگر از کتاب مانده است.`
+			)}{:else}{t(`About ${hours(left)} of reading in all, at an unhurried pace.`, `خواندنِ همه‌اش، بی‌عجله، حدود ${hours(left)} طول می‌کشد.`)}{/if}
 	</p>
 	{#if next}
 		<a class="go" href={chapterHref(next.id)}>
-			<span class="go-label">{seen ? t('Continue with', 'ادامه با') : t('Begin with', 'شروع با')}</span>
+			<span class="go-label">{seen ? t('Continue with', 'ادامه بدهید:') : t('Begin with', 'از اینجا شروع کنید:')}</span>
 			<span class="go-ch"><span class="nums go-num">{num(next.num)}</span>{next.title}</span>
 			<Icon icon={ArrowRightIcon} size={17} />
 		</a>

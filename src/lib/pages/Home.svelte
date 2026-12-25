@@ -82,7 +82,7 @@
 					{resume ? t(`Continue with ${resume.num} ${resume.title}`, `ادامه از ${num(resume.num)} ${resume.title}`) : t('Begin the journey', 'سفر را شروع کنید')}
 					<Icon icon={ArrowRightIcon} size={18} stroke={1.8} />
 				</a>
-				<a class="btn ghost" href={href(mapItem.path)}><DuoIcon duo={mapItem.duo} size={19} />{t('See the map', 'نقشهٔ راه')}</a>
+				<a class="btn ghost" href={href(mapItem.path)}><DuoIcon duo={mapItem.duo} size={19} />{t('See the map', 'نقشهٔ سفر')}</a>
 			</div>
 			<!-- two groups, so that on a phone the line breaks between them and
 			     never leaves a separator dangling at the start or end of a line -->
