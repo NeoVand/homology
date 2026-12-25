@@ -52,6 +52,45 @@ you why you are learning what you are learning.
 10. **Payoff.** Each foundations/topology chapter should say where its ideas pay
     off later (use the `<Ahead>` callout near the start).
 
+### Prose that carries the reader
+
+The mathematics can be right and the page still lose people. After every section ask: *could a newcomer have been thrown
+off here?* That question outranks every other rule of style.
+
+- **One picture, one word.** Settle the words of a chapter when they first appear and keep them: a loop stays a *loop*, a
+  cavity a *cavity*. Explain a word at its first use in the book, however ordinary it looks (*torus*, *independent*,
+  *modulo*, \(\cos\)), and never lean on something that a later chapter teaches. If a passage needs more than the reader
+  has, say so, and tell them what they may skip.
+- **One idea to a paragraph,** two to six sentences. When a paragraph holds a definition, a proof and an anecdote, it is
+  three paragraphs.
+- **Example first, then the general statement;** and after a general statement one line that says it again in plain words.
+- **Say the real thing.** Prefer the concrete noun and the active verb: "the band slides off", not "a contraction can be
+  performed". Let numbers and pictures do the amazing. No announcements ("Here is the idea that unlocks everything",
+  "The most important example"), no worn-out phrases ("two sides of one coin"), no hype.
+- **Names first.** A story begins with who and what: "Emmy Noether, …", not "One of the great algebraists of the century …".
+- **Humour is welcome when it is true** and helps to remember. One joke per idea; do not explain it; never at the reader's
+  expense, and never call a thing easy, obvious or trivial.
+- **Watch the tics.** Long dashes: a handful in a chapter at most, where the voice really breaks off; otherwise a full stop,
+  a comma, a colon or brackets. "Exactly" only for a count or for *if and only if*. Not every paragraph may end on an
+  epigram. "It is no accident", "That is why", "Here is", "Notice that": once each, if at all.
+- **Quote rarely,** when the words are better than ours. Otherwise say it ourselves and cite. We do not talk about our
+  workshop (test suites, how a picture was computed).
+- **Spelling is British** (colour, centre, anticlockwise, -ise), with full stops and commas outside the quotation marks
+  unless they belong to the quotation.
+
+### Chapters that hold hands
+
+- **Open by taking the reader's hand where the last chapter left it**, with one or two sentences: what they now have, what is
+  still missing, the question this chapter answers.
+- **Close by opening the next door.** The last sentence of the running text (before the exercises) hands over to the next
+  chapter by name.
+- **Greet old friends.** When something comes back, recall it in a clause ("the gluing words of <Ref …/>") instead of teaching
+  it again as if it were new, and say what is new this time. If something was a riddle earlier, say that this is its answer.
+- **Keep promises.** Before you write "we will prove this in …", look whether that chapter does. When another chapter
+  promises something of yours, deliver it, in words the reader will recognise.
+- **Name the four recurring ideas** (rule 9), announced in 0.1 and given to the reader one at a time: *quotients* in 1.2,
+  *kernel and image* in 1.3, *formal sums* in 1.4, *reversed arrows* in 1.5.
+
 ## 3. Anatomy of a chapter
 
 A chapter is one Svelte file: `src/routes/(book)/<part>/<slug>/+page.svelte`.
