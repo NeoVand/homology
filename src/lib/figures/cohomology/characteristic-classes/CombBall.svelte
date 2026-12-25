@@ -196,7 +196,7 @@
 	controls={{ autoRotate: true, autoRotateSpeed: 0.4 }}
 	label={t(
 		'A ball or a ring covered in golden hair, combed along a tangent vector field. Where the field is zero the hair stands on end, and the place is marked with its index.',
-		'توپ یا چنبره‌ای پوشیده از موی طلایی که در امتدادِ میدانی برداری و مماس شانه شده است. هر جا میدان صفر است مو سیخ می‌ایستد و شاخصِ آن نقطه کنارش نوشته شده است.'
+		'توپ یا چنبره‌ای با موی طلایی که در راستای یک میدان برداریِ مماس شانه شده است. هر جا میدان صفر است مو سیخ می‌ایستد و شاخصِ آن نقطه کنارش نوشته شده.'
 	)}
 />
 
@@ -205,19 +205,19 @@
 		{#if groups.length}
 			<span>{t('Zeros:', 'صفرها:')}</span>
 			{#each groups as g (g.type)}
-				<button type="button" style="--c:var(--{hue(g.index)})" onclick={() => show(g.at)} title={t('Turn the picture to show it', 'چرخاندن شکل تا دیده شود')}>
+				<button type="button" style="--c:var(--{hue(g.index)})" onclick={() => show(g.at)} title={t('Turn the picture to show it', 'شکل را بچرخان تا دیده شود')}>
 					{num(g.at.length)}
 					{names(g.type, g.at.length)}
 					<b dir="ltr">{signed(g.index)}</b>
 				</button>
 			{/each}
-			<span class="tip">{t('press one to turn it towards you', 'یکی را بزنید تا رو به شما بچرخد')}</span>
+			<span class="tip">{t('press one to turn it towards you', 'روی یکی بزنید تا رو به شما بچرخد')}</span>
 		{:else}
-			<span>{t('No zeros at all: the hair lies flat everywhere.', 'هیچ صفری نیست: مو همه‌جا خوابیده است.')}</span>
+			<span>{t('No zeros at all: the hair lies flat everywhere.', 'هیچ صفری نیست: مو همه‌جا صاف خوابیده است.')}</span>
 		{/if}
 	</div>
 	<div class="sum">
-		{t('Sum of the indices:', 'مجموع شاخص‌ها:')}
+		{t('Sum of the indices:', 'جمع شاخص‌ها:')}
 		<TeX tex={`${groups.length > 1 || zeros[field].length > 1 ? `${sum} = ` : ''}${total} = \\chi(${isSphere(field) ? 'S^2' : 'T^2'})`} />
 	</div>
 </div>
@@ -225,7 +225,7 @@
 <Controls>
 	<Segmented
 		bind:value={surface}
-		label={t('Surface', 'رویه')}
+		label={t('Surface', 'سطح')}
 		options={[
 			{ value: 'sphere', label: t('Sphere', 'کره') },
 			{ value: 'torus', label: t('Torus', 'چنبره') }
@@ -247,8 +247,8 @@
 			bind:value={onTorus}
 			label={t('Vector field', 'میدان برداری')}
 			options={[
-				{ value: 'around', label: t('Around the hole', 'به دور حفره') },
-				{ value: 'wind', label: t('A steady wind', 'بادی یکنواخت') }
+				{ value: 'around', label: t('Around the hole', 'دورِ سوراخ') },
+				{ value: 'wind', label: t('A steady wind', 'باد یکنواخت') }
 			]}
 		/>
 	{/if}

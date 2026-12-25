@@ -253,7 +253,7 @@
 		maxHeight={460}
 		label={t(
 			'A vector field in the plane, coloured by direction, with its zeros marked by their indices and a test loop whose winding number is shown.',
-			'میدانی برداری در صفحه که هر جهتِ آن رنگی دارد. شاخصِ هر صفر روی آن نوشته شده و عدد پیچشِ یک طوقهٔ آزمایشی حساب می‌شود.'
+			'یک میدان برداری در صفحه که هر جهتش یک رنگ دارد. شاخصِ هر صفر کنارش نوشته شده، و عدد پیچشِ یک حلقهٔ آزمایشی هم نشان داده می‌شود.'
 		)}
 		onpointermove={move}
 		onpointerup={end}
@@ -271,8 +271,8 @@
 			</g>
 		{/each}
 		{#if mode === 'play'}
-			<circle cx={toX(loop.x)} cy={toY(loop.y)} r="9" class="handle" role="button" tabindex="-1" aria-label={t('Move the loop', 'جابه‌جا کردن طوقه')} onpointerdown={(e) => start('loop', 0, e)} />
-			<circle cx={toX(loop.x) + loop.r * S} cy={toY(loop.y)} r="9" class="handle r" role="button" tabindex="-1" aria-label={t('Resize the loop', 'بزرگ و کوچک کردن طوقه')} onpointerdown={(e) => start('radius', 0, e)} />
+			<circle cx={toX(loop.x)} cy={toY(loop.y)} r="9" class="handle" role="button" tabindex="-1" aria-label={t('Move the loop', 'جابه‌جا کردن حلقه')} onpointerdown={(e) => start('loop', 0, e)} />
+			<circle cx={toX(loop.x) + loop.r * S} cy={toY(loop.y)} r="9" class="handle r" role="button" tabindex="-1" aria-label={t('Resize the loop', 'بزرگ و کوچک کردن حلقه')} onpointerdown={(e) => start('radius', 0, e)} />
 		{:else}
 			<!-- the walker -->
 			<g transform="translate({walker.x} {walker.y})">
@@ -315,20 +315,20 @@
 	<div class="readout ui" aria-live="polite">
 		{#if mode === 'gallery'}
 			<div>
-				{t('As you walk around the loop, the arrow of the field has turned', 'تا اینجای طوقه، پیکانِ میدان')}
+				{t('As you walk around the loop, the arrow of the field has turned', 'تا اینجای حلقه، پیکانِ میدان')}
 				<strong class="tx">{dec(walker.turns)}</strong>
-				{t('times so far. A whole walk gives the index,', 'دور چرخیده است. یک دورِ کاملِ طوقه شاخص را می‌دهد:')}
+				{t('times so far. A whole walk gives the index,', 'دور چرخیده است. حلقه را که تا آخر بروید شاخص به دست می‌آید:')}
 				<TeX tex={`\\operatorname{ind} = ${loopWinding}`} />.
 			</div>
 		{:else}
 			<div>
 				{#if through}
-					{t('The loop runs through a zero, where the field has no direction. Move one of them a little.', 'طوقه از یک صفر می‌گذرد و میدان آنجا جهتی ندارد. یکی از آن دو را کمی جابه‌جا کنید.')}
+					{t('The loop runs through a zero, where the field has no direction. Move one of them a little.', 'حلقه از روی یک صفر رد می‌شود و میدان آنجا جهتی ندارد. یکی‌شان را کمی جابه‌جا کنید.')}
 				{:else}
-					{t('The winding number of the loop is', 'عدد پیچش طوقه')}
+					{t('The winding number of the loop is', 'عدد پیچش حلقه')}
 					<TeX tex={String(loopWinding)} />{t(
 						', the sum of the indices of the zeros inside it.',
-						' است، برابر با مجموعِ شاخص‌های صفرهای درونِ آن.'
+						' است: جمعِ شاخص‌های صفرهای داخلش.'
 					)}
 				{/if}
 			</div>
@@ -337,15 +337,15 @@
 				{#if total === 2}
 					{t(
 						'On a sphere (the plane plus one point at infinity) the field need not vanish at ∞, and the total is already',
-						'روی کره (صفحه به‌اضافهٔ یک نقطه در بی‌نهایت) میدان در ∞ ناچار به صفر شدن نیست و مجموع از پیش برابر است با'
+						'روی کره (صفحه به‌علاوهٔ یک نقطه در بی‌نهایت) لازم نیست میدان در ∞ صفر شود و جمع از همین حالا می‌شود'
 					)}
 					<TeX tex={'2 = \\chi(S^2)'} />.
 				{:else}
 					{t(
 						'On a sphere (the plane plus one point at infinity) the field has one more zero, at ∞, of index',
-						'روی کره (صفحه به‌اضافهٔ یک نقطه در بی‌نهایت) میدان یک صفرِ دیگر هم در ∞ دارد، با شاخصِ'
+						'روی کره (صفحه به‌علاوهٔ یک نقطه در بی‌نهایت) میدان یک صفرِ دیگر هم در ∞ دارد، با شاخصِ'
 					)}
-					<TeX tex={`2 - ${total < 0 ? `(${total})` : total} = ${2 - total}`} />{t(', so the total is', '؛ پس مجموع هر کاری که بکنید همان')}
+					<TeX tex={`2 - ${total < 0 ? `(${total})` : total} = ${2 - total}`} />{t(', so the total is', '؛ پس جمع، هر کاری که بکنید،')}
 					<TeX tex={'2 = \\chi(S^2)'} />
 					{t('whatever you do.', 'است.')}
 				{/if}
@@ -371,17 +371,17 @@
 					{ value: 'centre', label: t('Centre', 'مرکز') },
 					{ value: 'saddle', label: t('Saddle', 'زین') },
 					{ value: 'dipole', label: t('Dipole', 'دوقطبی') },
-					{ value: 'monkey', label: t('Monkey saddle', 'زین میمون') }
+					{ value: 'monkey', label: t('Monkey saddle', 'زینِ میمون') }
 				]}
 				label={t('Kind of zero', 'نوع صفر')}
 			/>
-			<Timeline bind:value={walk} duration={4} from={t('start', 'آغاز')} to={t('once around', 'یک دور کامل')} label={t('Walking around the loop', 'یک دور راه رفتن روی طوقه')} />
+			<Timeline bind:value={walk} duration={4} from={t('start', 'شروع')} to={t('once around', 'یک دور کامل')} label={t('Walking around the loop', 'یک دور راه رفتن روی حلقه')} />
 		{:else}
-			<span class="add">{t('Add a zero of index', 'افزودن صفری با شاخصِ')}</span>
+			<span class="add">{t('Add a zero of index', 'یک صفر اضافه کنید با شاخصِ')}</span>
 			{#each [['source', '+1'], ['saddle', '−1'], ['dipole', '+2'], ['monkey', '−2']] as [k, name] (k)}
 				<Button onclick={() => add(k as ZeroKind)} disabled={zs.length >= 8}><span dir="ltr">{name}</span></Button>
 			{/each}
-			<Button onclick={() => (zs = zs.slice(0, -1))} disabled={zs.length === 0}>{t('Remove last', 'حذف آخری')}</Button>
+			<Button onclick={() => (zs = zs.slice(0, -1))} disabled={zs.length === 0}>{t('Remove last', 'آخری را بردار')}</Button>
 		{/if}
 	</Controls>
 </div>

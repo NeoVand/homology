@@ -61,7 +61,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'index-of-a-zero',
 		term: 'Index of a zero',
-		def: 'The number of turns made by the arrow of a vector field as you walk once anticlockwise around a small loop enclosing an isolated zero: source, sink and centre \\(+1\\), saddle \\(-1\\).',
+		def: 'The number of turns made by the arrow of a vector field as you walk once anticlockwise around a small loop enclosing an isolated zero: source, sink and centre \\(+1\\), saddle \\(-1\\). The zeros of a section of any oriented bundle of planes over an oriented surface are counted in the same way.',
 		chapter,
 		anchor: 'def-index'
 	},
@@ -75,14 +75,14 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'euler-class',
 		term: 'Euler class',
-		def: 'The characteristic class \\(e(E)\\in H^n(B;\\Z)\\) of an oriented rank-\\(n\\) bundle: the obstruction to a nowhere-zero section, the signed count of zeros of a generic section. For a tangent bundle, \\(e(TM) = \\chi(M)\\).',
+		def: 'The characteristic class \\(e(E)\\in H^n(B;\\Z)\\) of an oriented rank-\\(n\\) bundle: the first obstruction to a nowhere-zero section, and also the count, with signs, of the zeros of a generic section. For a tangent bundle, \\(e(TM) = \\chi(M)\\).',
 		chapter,
 		anchor: 'def-euler-class'
 	},
 	{
 		key: 'characteristic-class',
 		term: 'Characteristic class',
-		def: 'A cohomology class attached to every vector bundle, natural under pulling back along maps and zero for trivial bundles; it measures how the bundle twists.',
+		def: 'A cohomology class attached to every vector bundle, which says how the bundle twists. When a bundle is pulled back along a map, its class is pulled back with it, and trivial bundles have class zero.',
 		chapter,
 		anchor: 'def-characteristic-class'
 	},
@@ -140,7 +140,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'angle-excess',
 		term: 'Angle excess',
-		def: 'For a geodesic triangle, \\(\\alpha+\\beta+\\gamma-\\pi\\). Gauss proved it equals the total curvature \\(\\iint_T K\\,dA\\) inside the triangle.',
+		def: 'For a geodesic triangle, \\(\\alpha+\\beta+\\gamma-\\pi\\). Gauss proved that it equals the total curvature \\(\\iint_T K\\,dA\\) inside the triangle.',
 		chapter,
 		anchor: 'thm-angle-excess'
 	},
@@ -160,7 +160,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'magnetic-monopole',
 		term: 'Magnetic monopole',
-		def: 'A hypothetical isolated magnetic pole, with field \\(g\\,\\hat{\\mathbf r}/r^2\\). Its vector potential needs two patches, and the patching phase \\(e^{in\\varphi}\\) is a complex line bundle with Chern number \\(n\\).',
+		def: 'An isolated magnetic pole, with field \\(g\\,\\hat{\\mathbf r}/r^2\\); nobody has found one yet. Its vector potential needs two patches, and the phase \\(e^{in\\varphi}\\) that relates them defines a complex line bundle with Chern number \\(n\\).',
 		chapter
 	},
 	{

@@ -212,7 +212,7 @@
 		controls={{ autoRotate: false }}
 		label={t(
 			'A small piece of a surface with its normal line at a point p. A plane containing the normal cuts the surface along a glowing curve, and a thin circle fits that curve best at p.',
-			'تکهٔ کوچکی از یک رویه با خط قائمش در نقطهٔ p. صفحه‌ای که از خط قائم می‌گذرد رویه را در امتداد خمی درخشان می‌بُرد و دایره‌ای نازک در p بهتر از هر دایرهٔ دیگری بر این خم می‌نشیند.'
+			'تکهٔ کوچکی از یک سطح با خط قائمش در نقطهٔ p. صفحه‌ای که از خط قائم می‌گذرد سطح را در یک منحنیِ درخشان می‌برد، و دایره‌ای نازک در p بهتر از هر دایرهٔ دیگری روی این منحنی می‌نشیند.'
 		)}
 	/>
 	<Svg
@@ -220,7 +220,7 @@
 		maxHeight={190}
 		label={t(
 			'Graph of the curvature of the slice against the angle of the slicing plane, from 0 to 180 degrees. It swings between the two principal curvatures, which are taken at 0 and at 90 degrees.',
-			'نمودار انحنای برش بر حسب زاویهٔ صفحهٔ برش، از صفر تا ۱۸۰ درجه. مقدارش میان دو انحنای اصلی می‌رود و می‌آید که در زاویه‌های صفر و ۹۰ درجه پیدا می‌شوند.'
+			'نمودار انحنای برش وقتی صفحهٔ برش از صفر تا ۱۸۰ درجه می‌چرخد. بین دو انحنای اصلی می‌رود و می‌آید، که در زاویه‌های صفر و ۹۰ درجه به آن‌ها می‌رسد.'
 		)}
 	>
 		<line x1={L} x2={R} y1={Y(0)} y2={Y(0)} stroke="rgba(235,229,213,0.45)" stroke-width="1.2" />
@@ -248,7 +248,7 @@
 	<Controls>
 		<Segmented
 			bind:value={shape}
-			label={t('Surface', 'رویه')}
+			label={t('Surface', 'سطح')}
 			options={[
 				{ value: 'egg', label: t('Egg', 'تخم‌مرغ') },
 				{ value: 'ball', label: t('Ball', 'توپ') },
@@ -256,7 +256,7 @@
 				{ value: 'saddle', label: t('Saddle', 'زین') }
 			]}
 		/>
-		<Timeline bind:value={turn} duration={6} loop from={t('turn the plane', 'صفحه را بچرخانید')} to="180°" label={t('Turning the slicing plane about the normal', 'چرخاندن صفحهٔ برش به دور خط قائم')} />
+		<Timeline bind:value={turn} duration={6} loop from={t('turn the plane', 'صفحه را بچرخانید')} to="180°" label={t('Turning the slicing plane about the normal', 'چرخاندن صفحهٔ برش دورِ خط قائم')} />
 	</Controls>
 </div>
 

@@ -309,14 +309,14 @@
 	camera={{ position: [0, 1.5, 5.6], target: [0, 0, 0], fov: 40 }}
 	controls={{ autoRotate: true, autoRotateSpeed: 0.5 }}
 	label={t(
-		'A sculpted sphere or torus coloured by Gaussian curvature: gold where it curves like a ball, teal where it curves like a saddle, a bright line where the curvature changes sign. A readout shows that the total curvature does not change.',
-		'کره یا چنبره‌ای که پستی و بلندی گرفته و به رنگ انحنای گاوسی‌اش درآمده است: طلایی جایی که مثل توپ خم شده، فیروزه‌ای جایی که مثل زین خم شده و خطی روشن جایی که علامت انحنا عوض می‌شود. عددها نشان می‌دهند که انحنای کل تغییر نمی‌کند.'
+		'A sculpted sphere or torus coloured by Gaussian curvature: gold where it curves like a ball, teal where it curves like a saddle, a line where the curvature changes sign. A readout shows that the total curvature does not change.',
+		'کره یا چنبره‌ای که پستی و بلندی پیدا کرده و رنگش انحنای گاوسی را نشان می‌دهد: طلایی هر جا که مثل توپ خم شده، فیروزه‌ای هر جا که مثل زین، و یک خط جایی که علامت انحنا عوض می‌شود. عددها نشان می‌دهند که انحنای کل عوض نمی‌شود.'
 	)}
 />
 
 <div class="readout ui" aria-live="polite">
 	<div class="big">
-		<span class="lbl">{t('total curvature ÷ 2π', 'انحنای کل، بخش بر \u20662π\u2069')}</span>
+		<span class="lbl">{t('total curvature ÷ 2π', 'انحنای کل تقسیم بر \u20662π\u2069')}</span>
 		<span class="sum" dir="ltr">
 			<span class="total nums">{dec(stats.total, 3)}</span>
 			<span class="eq"><TeX tex={`= \\chi = ${chi}`} /></span>
@@ -332,8 +332,8 @@
 		<b class="g" style="left:{at(chi)}%">χ</b>
 	</div>
 	<div class="parts">
-		<span><i class="sw warm"></i>{t('positive part', 'بخشِ مثبت')} <strong class="nums">{live ? dec(stats.pos) : '—'}</strong></span>
-		<span><i class="sw cool"></i>{t('negative part', 'بخشِ منفی')} <strong class="nums">{live ? dec(stats.neg) : '—'}</strong></span>
+		<span><i class="sw warm"></i>{t('positive part', 'قسمت مثبت')} <strong class="nums">{live ? dec(stats.pos) : '—'}</strong></span>
+		<span><i class="sw cool"></i>{t('negative part', 'قسمت منفی')} <strong class="nums">{live ? dec(stats.neg) : '—'}</strong></span>
 	</div>
 	<div class="count">
 		<TeX tex={`V - E + F = ${stats.V} - ${stats.E} + ${stats.F} = ${stats.V - stats.E + stats.F}`} />
@@ -347,20 +347,20 @@
 			{ value: 'sphere', label: t('Sphere', 'کره') },
 			{ value: 'torus', label: t('Torus', 'چنبره') }
 		]}
-		label={t('Surface', 'رویه')}
+		label={t('Surface', 'سطح')}
 		onchange={(v) => setMode(v)}
 	/>
-	<Timeline bind:value={deform} loop duration={6} from={t('round', 'گِرد')} to={t('sculpted', 'تراشیده')} label={t('Deforming the surface', 'تغییر شکل دادن رویه')} />
+	<Timeline bind:value={deform} loop duration={6} from={t('round', 'گرد')} to={t('sculpted', 'شکل‌گرفته')} label={t('Deforming the surface', 'تغییر شکل دادنِ سطح')} />
 	<Segmented
 		bind:value={clickMode}
 		options={[
-			{ value: 'pull', label: t('Click pulls out', 'کلیک بیرون می‌کشد') },
-			{ value: 'push', label: t('Click pushes in', 'کلیک فرو می‌برد') }
+			{ value: 'pull', label: t('Click pulls out', 'با کلیک بیرون بیاید') },
+			{ value: 'push', label: t('Click pushes in', 'با کلیک فرو برود') }
 		]}
-		label={t('Click to sculpt', 'کلیک برای تراشیدن')}
+		label={t('Click to sculpt', 'با کلیک شکل بدهید')}
 	/>
-	<Button icon={wobble ? PauseIcon : PlayIcon} onclick={() => (wobble = !wobble)} active={wobble}>{wobble ? t('Stop', 'توقف') : t('Wobble', 'لرزش')}</Button>
-	<Button onclick={reset} icon={ResetIcon}>{t('Round again', 'دوباره گِرد')}</Button>
+	<Button icon={wobble ? PauseIcon : PlayIcon} onclick={() => (wobble = !wobble)} active={wobble}>{wobble ? t('Stop', 'توقف') : t('Wobble', 'لرزاندن')}</Button>
+	<Button onclick={reset} icon={ResetIcon}>{t('Round again', 'دوباره گرد')}</Button>
 </Controls>
 
 <style>

@@ -56,7 +56,7 @@
 		maxHeight={470}
 		label={t(
 			'A patch of a triangulated surface with a flow drawn on it: sources at the vertices, saddles at the midpoints of the edges, sinks at the centres of the triangles.',
-			'تکه‌ای از رویه‌ای مثلث‌بندی‌شده با جریانی روی آن: چشمه در رأس‌ها، زین در وسط یال‌ها و چاه در مرکز مثلث‌ها.'
+			'تکه‌ای از یک سطحِ مثلث‌بندی‌شده که جریانی رویش کشیده‌ایم: روی رأس‌ها چشمه، وسطِ یال‌ها زین و وسطِ مثلث‌ها چاه.'
 		)}
 	>
 		<defs>

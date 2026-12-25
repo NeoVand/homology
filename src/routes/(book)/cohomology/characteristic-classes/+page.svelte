@@ -58,7 +58,7 @@
 			title: 'Discrete Differential Geometry: An Applied Introduction',
 			author: 'Keenan Crane (lecture notes, CMU)',
 			url: 'https://www.cs.cmu.edu/~kmcrane/Projects/DDG/paper.pdf',
-			note: 'Curvature on triangle meshes, angle defects and the discrete Gauss–Bonnet theorem (§5.5) — the mathematics behind the sculptor figure — with many illustrations and coding exercises.',
+			note: 'Curvature on triangle meshes, angle defects and the discrete Gauss–Bonnet theorem (§5.5), which is the mathematics behind the sculptor figure, with many illustrations and coding exercises.',
 			kind: 'notes' as const,
 			free: true
 		},
@@ -137,30 +137,38 @@
 >
 
 <p class="lead">
-	Try to comb the hair on a coconut so that it lies flat everywhere. You will fail: somewhere a tuft will stand up, or the
-	hair will swirl around a bald spot. Now take a lump of clay shaped like a ball and squash it, dent it, pull out a nose.
-	Its curvature changes everywhere — yet, added up over the whole surface, it is always exactly the same number.
+	You cannot comb a coconut. You proved it in <Ref to="homology/invariance" hash="hairy-ball" />: however you brush, somewhere
+	a tuft will not lie down, or the hair swirls around a bald spot. Now ask how badly the combing has to fail. Count the trouble
+	spots, give each of them a number that says how the hair turns around it, and add. You get \(2\), whoever holds the comb.
+	Next, take the lump of clay from the first page of this book, roll it into a ball, and then squash it, dent it, pull out a
+	nose. Its curvature changes everywhere. Add it up over the whole surface and you get \(4\pi\), every time, which is \(2\pi\)
+	times the same \(2\).
 </p>
 
 <p>
-	Both facts are instances of one theme: <em>local geometry knows global topology</em>. A vector field is a choice of arrow
-	at every point; curvature is a measurement at every point. Neither seems to know anything about the overall shape. Yet the
-	zeros of every vector field, counted properly, add up to the Euler characteristic, and so does the total curvature,
-	divided by \(2\pi\). The bookkeeping that makes these facts precise is a family of cohomology classes, the
-	<em>characteristic classes</em>, which measure how a family of vector spaces twists over a space. They also give a
-	famous argument for why electric charge should come in whole units, and they explain why certain electrical
-	measurements come out, again and again, as exact whole multiples of one unit.
+	So a hairdresser and a sculptor who have never met keep arriving at the same number. How can that be? A combing is a choice
+	of one arrow at every point, and curvature is a measurement at every point; neither of them can see further than the end of
+	its nose. The number they agree on belongs to the shape as a whole. It is the Euler characteristic \(\chi = V - E + F\) of
+	the sphere. This chapter explains how <em>local geometry knows global topology</em>.
+</p>
+
+<p>
+	The explanation begins where the last chapter stopped. There we laid numbers over a space and compared them where two pieces
+	overlap. Now we put a whole line, or a whole plane, over every point, and where two pieces overlap the planes have to be
+	fitted together with a turn. What these turns amount to is recorded by a family of cohomology classes, the
+	<em>characteristic classes</em>. They explain the \(2\), and they reach a good deal further than coconuts. They give a famous
+	argument for why electric charge should come in whole units, and they explain why a certain electrical measurement keeps
+	coming out, sample after sample, as a whole multiple of the same unit.
 </p>
 
 <Ahead>
 	<p>
-		By the end of the chapter you will be able to say, before you pick up the comb, what the cowlicks of any combing of a
-		surface must add up to; prove that every potato has exactly the same total curvature as a ball; and see why one
-		number, \(2\), keeps turning up for the sphere. The ingredients come from all over the book: the Euler characteristic
-		(<Ref to="topology/euler-characteristic" />), the hairy ball theorem (<Ref to="homology/invariance" />), de Rham
-		cohomology (<Ref to="cohomology/de-rham" />), Poincaré duality (<Ref to="cohomology/poincare-duality" />) and the Čech
-		cocycles of the previous chapter (<Ref to="cohomology/sheaves" />). The road onward leads to K-theory, gauge theory
-		and topological phases of matter (<Ref to="big-picture/horizons" />).
+		By the end of the chapter you will be able to say, before anyone picks up a comb, what the tufts and whirls on any surface
+		must add up to. You will know why every potato has the same total curvature as a ball, and what the comb and the clay have
+		to do with each other. You have all the ingredients already: the Euler characteristic
+		(<Ref to="topology/euler-characteristic" />), de Rham cohomology (<Ref to="cohomology/de-rham" />), Poincaré duality
+		(<Ref to="cohomology/poincare-duality" />) and the Čech cocycles of the last chapter (<Ref to="cohomology/sheaves" />). The
+		final section, on physics, is a guided tour. Read it for pleasure; nothing later in the book needs it.
 	</p>
 </Ahead>
 
@@ -170,23 +178,23 @@
 	Stand at a point \(p\) of a sphere. The directions in which you can walk without leaving the surface form a flat plane
 	touching the sphere at \(p\): the <Term t="tangent-space">tangent plane</Term> \(T_pS^2\) of <Ref to="topology/manifolds"
 	/>. Every point has its own tangent plane, and as \(p\) moves the plane tilts with it. Each one is a copy of \(\R^2\), a
-	<Term t="vector-space">vector space</Term> in which arrows can be added and scaled, but there is no single, natural way to
-	identify the plane at the north pole with the plane at the equator. This collection of planes, one attached at every
+	<Term t="vector-space">vector space</Term> in which arrows can be added and scaled. But there is no single, natural way to
+	match the plane at the north pole with a plane at the equator. The whole collection, one plane attached at every
 	point and varying continuously, is called the <dfn>tangent bundle</dfn> \(TS^2\).
 </p>
 
 <p>
 	A simpler example lives over a circle. Attach to every point of a circle a short segment, a copy of the real line \(\R\)
 	(we draw only a piece of it). If all the segments stand upright, they sweep out a <strong>cylinder</strong>. If instead
-	they turn slowly as we go round, so that after one full turn the segment has turned upside down, they sweep out a
-	<strong>Möbius band</strong>. Look at either one near any point and you see the same thing — a little strip, a piece of
-	circle times a piece of line. The difference is only global.
+	they turn slowly as we go round, so that after one full trip the segment has turned upside down, they sweep out a
+	<strong>Möbius band</strong>. Look at either one near any point and you see the same thing, a little strip: a piece of
+	circle times a piece of line. Only the whole band tells them apart.
 </p>
 
-<Definition title="Vector bundle (informally, but honestly)" id="def-vector-bundle">
+<Definition title="Vector bundle" id="def-vector-bundle">
 	<p>
 		A <dfn>vector bundle of rank \(n\)</dfn> over a space \(B\) (the <em>base</em>) is a space \(E\) (the <em>total
-		space</em>) with a continuous map \(\pi\colon E\to B\) such that
+		space</em>) with a continuous map \(\pi\colon E\to B\), which sends every vector to the point it sits over, such that
 	</p>
 	<ul>
 		<li>
@@ -206,26 +214,34 @@
 </Definition>
 
 <p>
-	The cylinder \(S^1\times\R\) is the trivial line bundle over the circle. The Möbius band is a line bundle over the circle
+	(In this definition \(\pi\) is the name of a map. Everywhere else in the chapter it is the number.) The cylinder
+	\(S^1\times\R\) is the trivial line bundle over the circle. The Möbius band is a line bundle over the circle
 	too, and we are about to prove that it is not trivial. The tangent bundle of a surface is a bundle of rank \(2\).
 </p>
 
 <p>
-	Local triviality is where the previous chapter comes in. Cover the base by open sets \(U_i\) over which the bundle is a
+	Local triviality is where the last chapter comes in. Cover the base by open sets \(U_i\) over which the bundle is a
 	product, with coordinates chosen on each. Over a point \(b\) of an overlap \(U_i \cap U_j\) every vector of the fibre is
 	described twice, by a column of coordinates \(x_i\) and by a column \(x_j\), and the two are related by an invertible
-	matrix, \(x_i = g_{ij}(b)\,x_j\), which depends continuously on \(b\). These <dfn>transition functions</dfn> satisfy
-	\(g_{ik} = g_{ij}\,g_{jk}\) on triple overlaps — a Čech cocycle condition, written multiplicatively. For a line bundle each
-	\(g_{ij}(b)\) is a nonzero number. For the Möbius band, covered by two arcs whose overlap has two pieces, we can take
-	\(g = +1\) on one piece and \(g = -1\) on the other; for the cylinder, \(+1\) on both. Changing coordinates on the
-	pieces changes \(g\) by a coboundary, exactly as in <Ref to="cohomology/sheaves" />. (Larger matrices do not commute, so for
-	bundles of higher rank the classes of cocycles form only a set, not a group. The idea is the same.)
+	matrix, \(x_i = g_{ij}(b)\,x_j\), which depends continuously on \(b\). These matrices are the <dfn>transition functions</dfn>
+	of the bundle. On triple overlaps they satisfy \(g_{ik} = g_{ij}\,g_{jk}\): going from \(k\) to \(i\) directly is the same as
+	going by way of \(j\). That is a Čech cocycle condition, written multiplicatively. (Mind the order of the indices. Here
+	\(g_{ij}\) leads from piece \(j\) to piece \(i\); the signs of <Ref to="cohomology/sheaves" /> led the other way, which for a
+	sign makes no difference.)
+</p>
+
+<p>
+	For a line bundle each \(g_{ij}(b)\) is a single nonzero number. Cover the circle by two arcs, whose overlap has two pieces.
+	For the cylinder we can take \(g = +1\) on both pieces; for the Möbius band, \(g = +1\) on one piece and \(g = -1\) on the
+	other. Choosing other coordinates on the arcs changes \(g\) by a coboundary, as in the last chapter, but no choice
+	turns the second cocycle into the first. (Larger matrices do not commute, so for bundles of higher rank the classes of cocycles
+	form only a set, not a group. The idea is the same.)
 </p>
 
 <KeyIdea>
 	<p>
-		A vector bundle is assembled from trivial pieces glued by transition functions, and the transition functions form a Čech
-		cocycle. Up to a change of coordinates, the twist <em>is</em> a cohomology class.
+		A vector bundle is put together from trivial pieces by transition functions, and these form a Čech cocycle. Stop caring
+		about the choice of coordinates, and what is left of the cocycle is its class. The twist <em>is</em> a cohomology class.
 	</p>
 </KeyIdea>
 
@@ -233,7 +249,7 @@
 
 <p>
 	Here is a test that tells the cylinder from the Möbius band. Take a pencil and draw a line once around the band,
-	crossing every fibre exactly once, without ever touching the core circle that runs down the middle. On the cylinder it
+	crossing every fibre once, without ever touching the core circle that runs down the middle. On the cylinder it
 	is easy: draw a line parallel to the core. On the Möbius band, try it in the figure below. The line you are drawing has
 	a name.
 </p>
@@ -248,7 +264,9 @@
 </Definition>
 
 <p>
-	Every bundle has the zero section. The interesting question is the opposite one:
+	The word is the one you know from the last chapter: the sections of a bundle over an open set \(U\) form a sheaf, and a section
+	over the whole base is a global section of it. There is always at least one, the zero section. The interesting question is
+	whether there is a better one:
 </p>
 
 <Question>
@@ -256,8 +274,8 @@
 </Question>
 
 <p>
-	For a trivial bundle the answer is yes: take a constant nonzero vector in \(B\times\R^n\). So whenever the answer is no,
-	the bundle must be twisted — and the pencil test suggests that the Möbius band is the first example.
+	For a trivial bundle the answer is yes: take the same nonzero vector of \(\R^n\) over every point. So whenever the answer is
+	no, the bundle must be twisted, and the pencil test suggests that the Möbius band is the first example.
 </p>
 
 <Figure num="4.8.1" title="Sections of the cylinder and the Möbius band" hint="Drag the gold points in the strip · switch bundles · drag the 3D view">
@@ -286,83 +304,83 @@
 </Proof>
 
 <p>
-	For line bundles the question is decisive: a line bundle has a nowhere-zero section exactly when it is trivial. (Given
-	such a section \(s\), every vector in the fibre over \(b\) is \(t\,s(b)\) for exactly one number \(t\), and \((b,t)\) are
-	coordinates making the bundle a product.) So the Möbius band really is twisted, and in a moment we will see that it is
+	For line bundles the question is decisive: a line bundle has a nowhere-zero section if and only if it is trivial. (Given
+	such a section \(s\), every vector in the fibre over \(b\) is \(t\,s(b)\) for one number \(t\) and no other, so \((b,t)\) are
+	coordinates that make the bundle a product.) So the Möbius band really is twisted, and in a moment we will see that it is
 	the only twisted line bundle over the circle.
 </p>
 
 <p>
-	There is a cohomology class that tells them apart. Only the <em>sign</em> of a transition function matters
-	topologically (a positive number can be slid continuously to \(1\), but never through \(0\) to a negative one), so a line
+	There is a cohomology class that tells the two bands apart. Of a transition function of a line bundle only the <em>sign</em>
+	matters topologically: a positive number can be slid to \(1\) without ever meeting \(0\), and a negative one cannot. So a line
 	bundle gives a Čech cocycle of signs \(\pm1\), and its class lives in \(\check H^1(B;\{\pm1\}) = H^1(B;\Z/2)\).
 </p>
 
 <Definition title="The first Stiefel–Whitney class" id="def-w1">
 	<p>
 		The <dfn>first Stiefel–Whitney class</dfn> \(w_1(E)\in H^1(B;\Z/2)\) of a real vector bundle is the class of the signs
-		of the determinants of its transition functions. It vanishes exactly when the bundle can be oriented — when the fibres
-		can be given orientations that vary continuously. For a surface \(M\), \(w_1(TM) = 0\) exactly when \(M\) is <Term
-			t="orientable">orientable</Term
-		>.
+		of the determinants of its transition functions (positive where the two systems of coordinates agree about the
+		orientation of the fibre, negative where they do not). It is zero if and only if the bundle can be oriented, that is, if
+		the fibres can be given orientations that vary continuously. For a surface \(M\), \(w_1(TM) = 0\) exactly when \(M\) is
+		<Term t="orientable">orientable</Term>.
 	</p>
 </Definition>
 
 <p>
-	Read as a cochain, \(w_1\) answers a question about loops: carry an orientation of the fibre once around the loop, and
-	\(w_1\) is \(0\) if it comes home unchanged and \(1\) if it comes home reversed. (For the tangent bundle of a surface this is
-	the class in Wu’s formula \(x\smile x = w_1\smile x\), at the end of <Ref to="cohomology/cup-product" />.) For the Möbius band,
-	\(w_1\) is the nonzero element of \(H^1(S^1;\Z/2)\cong\Z/2\) — the very class you met as the orientation sheaf’s
-	obstruction in <Ref to="cohomology/sheaves" />.
+	Read as a cochain, \(w_1\) answers a question about loops. Carry an orientation of the fibre once around the loop: \(w_1\) is
+	\(0\) if it comes home unchanged and \(1\) if it comes home reversed. You have met it twice. For the Möbius band it is the
+	nonzero element of \(H^1(S^1;\Z/2)\cong\Z/2\), the obstruction that kept the orientation sheaf of
+	<Ref to="cohomology/sheaves" /> from having a global section. And for the tangent bundle of a surface it is the class in Wu’s formula
+	\(x\smile x = w_1\smile x\), which we glimpsed on the Klein bottle in <Ref to="cohomology/cup-product" hash="klein" />.
 </p>
 
 <p>
-	In fact real line bundles over a reasonable space
-	\(B\) correspond exactly to elements of \(H^1(B;\Z/2)\) <Cite k="hatcher-vbkt2017" loc="Prop. 3.10" />: there are
+	For line bundles \(w_1\) is the whole story. Over a reasonable space \(B\) there is, up to isomorphism, one real line bundle for
+	every element of \(H^1(B;\Z/2)\) and no others <Cite k="hatcher-vbkt2017" loc="Prop. 3.10" />. That makes
 	\(2\) over a circle (the cylinder and the Möbius band), \(4\) over a torus (\(H^1(T^2;\Z/2) \cong (\Z/2)^2\)), and only
 	the trivial one over a sphere.
 </p>
 
 <Warning title="Where does the twist live?">
 	<p>
-		The Möbius band, as a space, has the same cohomology as a circle — it deformation retracts onto its core circle (<Ref
+		The Möbius band, as a space, has the same cohomology as a circle, because it deformation retracts onto its core circle (<Ref
 			to="topology/homotopy"
-		/>). The twist is not visible in the cohomology of the band. It lives in the cohomology of the <em>base</em>, as the
+		/>). So the cohomology of the band shows nothing of the twist. The twist lives in the cohomology of the <em>base</em>, as the
 		class \(w_1\in H^1(S^1;\Z/2)\) of the bundle.
 	</p>
 </Warning>
 
 <History title="From vector fields to a rented computer" people="stiefel">
 	<p>
-		A Zürich painter’s son, he wrote his thesis under Heinz Hopf in 1935 on fields of directions on manifolds: how many vector fields,
-		independent at every point, can a manifold carry? The obstructions he found, generalising the Euler characteristic, were the first
-		characteristic classes, discovered at the same time by Hassler Whitney and now named after both. He served in the Swiss army, rising to
-		colonel, and was so often away on duty that Olga Taussky-Todd, advised by Hopf to talk to him, kept missing him. In 1948 his career turned: he founded an
-		institute for applied mathematics at ETH Zürich, and in 1949, hearing that Konrad Zuse’s Z4 computer was standing in a German Alpine
-		village, he went to see it and rented it. Among the methods his group developed is the conjugate gradient algorithm <Cite
-			k="oconnor-robertson-stiefel"
-		/>.
+		Eduard Stiefel, a Zürich painter’s son, wrote his thesis under Heinz Hopf in 1935 on fields of directions on manifolds: how many
+		vector fields, independent at every point, can a manifold carry? The obstructions he found, generalising the Euler characteristic,
+		were the first characteristic classes. Hassler Whitney discovered them at the same time, and they are now named after both. Stiefel
+		served in the Swiss army, rising to colonel, and was so often away on duty that Olga Taussky-Todd, whom Hopf had advised to talk to him, kept
+		missing him. In 1948 his career turned: he founded an institute for applied mathematics at ETH Zürich, and in 1949, hearing that
+		Konrad Zuse’s Z4 computer was standing in a German Alpine village, he went to see it and rented it. Among the methods his group
+		developed is the conjugate gradient algorithm <Cite k="oconnor-robertson-stiefel" />.
 	</p>
 </History>
 
 <h2 id="hairy-balls">Combing a hairy ball</h2>
 
 <p>
-	Now take the tangent bundle of the sphere. A nowhere-zero section would be a way to comb hair on a ball with no cowlick
-	and no bald spot. In <Ref to="homology/invariance" /> you proved, using homology, that this is impossible: <Term
+	Now take the tangent bundle of the sphere. A nowhere-zero section would be a combing with no bald spot and no cowlick (a tuft
+	that will not lie down). <Ref to="homology/invariance" /> showed with homology that there is none: <Term
 		t="hairy-ball-theorem">every continuous tangent vector field on \(S^2\) vanishes somewhere</Term
-	>. On a torus, by contrast, you can comb the hair flat around the hole. Here is the picture. In the next two sections we
-	find out what the zeros of a field must <em>add up to</em>, counted properly, and why.
+	>. On a torus, by contrast, you can comb the hair flat, all the way around the hole. What is new is the counting. The next figure
+	puts a number on every zero. The rest of this section explains the numbers, and the next section says what they have to
+	add up to, and why.
 </p>
 
 <Figure num="4.8.2" title="Combing the sphere and the torus" hint="Choose a surface and a field · press a zero to see it · drag to rotate">
 	<CombBall />
 	{#snippet caption()}
 		Hair combed along a tangent vector field; the glints run the way the comb went. Where the field is zero the hair stands
-		on end. Every field on the sphere has such a place — two centres, a source and a sink, a single double cowlick, or
-		twenty-six zeros at once — and the indices (the numbers in the picture, explained just below) always add up to \(2\). On
-		the torus the hair can lie flat; a steady wind blowing across a doughnut creates four zeros, whose indices add up to
-		\(0\).
+		on end. Every field on the sphere has such a place. Here you find two centres, a source and a sink, one cowlick that counts
+		double, and twenty-six zeros at once, and the indices (the numbers in the picture, explained just below) always add up to
+		\(2\). On the torus the hair can lie flat everywhere. A steady wind blowing across a doughnut has four zeros, whose indices
+		add up to \(0\).
 	{/snippet}
 </Figure>
 
@@ -371,28 +389,28 @@
 <p>
 	A zero of a vector field can look like many things: a <em>source</em> (everything flows out), a <em>sink</em>
 	(everything flows in), a <em>centre</em> (everything circulates), a <em>saddle</em> (flowing in along one line and out
-	along another). To measure a zero by a single number, draw a small loop around it that encloses no other zero, walk
-	once around the loop anticlockwise, and watch the arrow of the field. It comes back to where it started, so it has
+	along another). To describe a zero by a single number, draw a small loop around it that encloses no other zero, walk
+	once around the loop anticlockwise, and watch the arrow of the field. When you are back, the arrow is back too, so it has
 	turned a whole number of times: the <Term t="winding-number">winding number</Term> of <Ref to="topology/homotopy" />,
 	now applied to the direction of the field.
 </p>
 
 <Definition title="Index of a zero" id="def-index">
 	<p>
-		The <dfn>index</dfn> of an isolated zero of a vector field in the plane is the number of anticlockwise turns made by
-		the field’s arrow as you go once anticlockwise around a small loop enclosing the zero (and no other). On a surface, use
-		coordinates near the zero and do the same. (It does not matter which: coordinates that reverse the orientation reverse the
-		walk and the turning together, and the index stays the same.)
+		The <dfn>index</dfn> of an isolated zero (one with no other zero nearby) of a vector field in the plane is the number of
+		anticlockwise turns made by the field’s arrow as you go once anticlockwise around a small loop enclosing the zero and no
+		other. On a surface, use coordinates near the zero and do the same. (It does not matter which: coordinates that reverse the
+		orientation reverse the walk and the turning together, and the index stays the same.)
 	</p>
 </Definition>
 
 <p>
-	Walking around a source, the arrow always points away from the centre, so it turns once with you: index \(+1\). The same
-	happens for a sink (the arrow points inwards and still turns once) and for a centre (the arrow points sideways, and again
+	Walk around a source. The arrow always points away from the centre, so it turns once with you: index \(+1\). The same
+	happens at a sink (the arrow points inwards and still turns once) and at a centre (the arrow points sideways, and again
 	turns once). At a saddle the arrow turns once the <em>other</em> way: index \(-1\). There are zeros of index \(+2\)
-	(a <em>dipole</em>, like the field lines of a bar magnet seen from far away) and \(-2\) (a <em>monkey saddle</em>), and of
-	every other integer. The index does not depend on the size of the loop: shrinking it changes the winding number
-	continuously, and an integer that changes continuously does not change.
+	(a <em>dipole</em>, like the field lines of a bar magnet seen from far away) and \(-2\) (a <em>monkey saddle</em>, with room for
+	two legs and a tail), and every other integer occurs too. The size of the loop does not matter. If you shrink the loop, the
+	winding number changes continuously, and an integer that changes continuously does not change.
 </p>
 
 <Figure num="4.8.3" title="Index explorer" hint="Choose a zero and walk around it · in the playground, drag zeros and the loop">
@@ -400,21 +418,26 @@
 	{#snippet caption()}
 		The colour shows the direction of the field; the wheel in the corner says which is which (gold points right, violet
 		up-left, teal down-left…), and its spiral records how far the arrow has turned. Around a zero of
-		index \(k\) the colours go round \(|k|\) times — backwards when \(k\) is negative. In the playground, the winding number of
+		index \(k\) the colours go round \(|k|\) times, and they go backwards when \(k\) is negative. In the playground, the winding number of
 		the dashed loop is always the sum of the indices of the zeros inside it, and a zero at infinity tops the total up to
 		\(2\).
 	{/snippet}
 </Figure>
 
 <p>
-	The playground reveals the key additivity property. A big loop around several zeros has winding number equal to the
-	<em>sum</em> of their indices: cut the region inside the loop into small pieces, each around one zero, and the turnings
-	along the interior cuts cancel because each cut is walked twice, in opposite directions. It also reveals something
-	stranger. Think of the plane as a sphere with one point missing — stereographic projection from <Ref
-		to="topology/manifolds"
-	/> — and fill that point back in. (Near it the arrows may first have to be shortened, so that the field stays continuous there;
-	an index looks only at directions, so nothing is lost.) The field acquires one more zero, at infinity, and its index is
-	\(2 - w\), where \(w\) is the sum of the indices of the zeros in the plane. (When \(w = 2\) this is \(0\): the field need not vanish at infinity at all.) However you arrange the zeros, the total on the sphere is \(2\).
+	The playground shows the key property of the index: it adds up. A big loop around several zeros has winding number equal to the
+	<em>sum</em> of their indices. Cut the region inside the loop into small pieces, each around one zero. The turnings
+	along the interior cuts cancel, because each cut is walked twice, in opposite directions, and only the big loop is left.
+</p>
+
+<p>
+	The playground also shows something stranger. Think of the plane as a sphere with one point missing, by the stereographic
+	projection of <Ref to="topology/manifolds" />, and fill that point back in. (Near it the arrows may first have to be
+	shortened, so that the field stays continuous there; an index looks only at directions, so nothing is lost.) What happens at
+	the new point? Try the plainest field there is: all arrows parallel, no zeros in the plane. On the sphere its flow lines
+	become circles that all leave the missing point on one side and return to it on the other. That is a dipole, of index \(2\). In
+	general the index at infinity is \(2 - w\), where \(w\) is the sum of the indices of the zeros in the plane. (When \(w = 2\)
+	this is \(0\): the field need not vanish at infinity at all.) So however you arrange the zeros, the total on the sphere is \(2\).
 </p>
 
 <h2 id="poincare-hopf">Poincaré–Hopf: the zeros know the shape</h2>
@@ -425,7 +448,8 @@
 	index \(2\). On the torus the total is \(0\): the field around the hole has no zeros at all, and the wind blowing
 	across the doughnut has a source and a sink on the outside and two saddles on the inside, \(1 + 1 - 1 - 1\). Two
 	surfaces, two totals, and neither budges however the hair is combed. You have seen both numbers before:
-	\(\chi(S^2) = 2\) and \(\chi(T^2) = 0\).
+	\(\chi(S^2) = 2\) and \(\chi(T^2) = 0\). This is what <Ref to="topology/euler-characteristic" hash="deeper" /> promised when it
+	let a breeze blow over a surface.
 </p>
 
 <Theorem label="Theorem (Poincaré–Hopf)" id="thm-poincare-hopf">
@@ -445,20 +469,25 @@
 
 <p>
 	The theorem makes predictions about surfaces we have not combed. A double torus has \(\chi = -2\). Stand it on end and
-	let water run down it: there is a source at the top, a sink at the bottom and four saddles, one at the top and bottom
+	let water run down it. There is a source at the top, a sink at the bottom and four saddles, one at the top and one at the bottom
 	of each hole, and indeed \(1 + 1 - 4 = -2\).
 </p>
 
 <h3>Why it is true: a sketch</h3>
 
 <p>
-	A proof has two parts. First, <strong>the total index is the same for every vector field</strong> on \(M\). Two fields can
-	be deformed into each other; during the deformation the zeros move, and they can collide, merge or split, but the total
-	index never jumps — a loop surrounding all the zeros involved in a collision has a winding number that changes
-	continuously, hence not at all. (Making this airtight takes care, but this is the heart of it.) Second, <strong
-		>compute the total for one cleverly chosen field</strong
-	>. Triangulate \(M\) (<Ref to="topology/simplicial-complexes" />) and let everything flow away from the vertices, along
-	the edges to the midpoints of the edges, and then into the middles of the triangles.
+	The proof has two parts. First, <strong>the total index is the same for every vector field</strong> on \(M\). Take two fields
+	\(v_0\) and \(v_1\) and slide the one into the other, through \((1-t)\,v_0 + t\,v_1\) for \(t\) from \(0\) to \(1\). On the way
+	the zeros move, and they can collide, merge or split. Draw a loop around the place where that happens. As long as no zero crosses the
+	loop, the winding number along it changes continuously, hence not at all, and so the indices inside add up to the same
+	number before and after. (Making this airtight takes care, but this is the idea.)
+</p>
+
+<p>
+	Second, <strong>compute the total for one cleverly chosen field</strong>. Triangulate \(M\) (<Ref
+		to="topology/simplicial-complexes"
+	/>) and let everything flow away from the vertices, along the edges to the midpoints of the edges, and then into the middles
+	of the triangles.
 </p>
 
 <Figure num="4.8.4" title="The field that counts V − E + F">
@@ -471,9 +500,8 @@
 </Figure>
 
 <p>
-	This field has one zero at each vertex with index \(+1\), one at each edge with index \(-1\) and one at each face with
-	index \(+1\). So its total index is \(V - E + F\), which is \(\chi(M)\) by <Ref to="topology/euler-characteristic" />. By the
-	first part, every field has the same total. That is Poincaré–Hopf. (You have already seen such a field: the sphere with
+	So the total index of this field is \(V - E + F\), which is \(\chi(M)\) by <Ref to="topology/euler-characteristic" />, and by the
+	first part every other field has the same total. That is Poincaré–Hopf. (You have already seen such a field: the sphere with
 	twenty-six zeros in Figure 4.8.2 is this one, for the octahedron, and its indices add up to \(6 - 12 + 8 = 2\).)
 </p>
 
@@ -481,14 +509,14 @@
 	<ul>
 		<li>
 			<strong>The hairy ball theorem</strong> again: \(\chi(S^2) = 2\neq 0\), so every field on the sphere has at least one
-			zero. At every moment there is a point on the Earth where the horizontal wind is still.
+			zero. Now we know more. If it has only one, that zero has index \(2\).
 		</li>
 		<li>
-			<strong>The converse:</strong> on a closed connected surface (indeed manifold) with \(\chi = 0\) — the torus, the Klein
-			bottle — there is a field with no zeros at all (Hopf).
+			<strong>The converse:</strong> on a closed connected surface (indeed on a closed connected manifold of any dimension) with \(\chi = 0\), such
+			as the torus or the Klein bottle, there is a field with no zeros at all. This is also due to Hopf.
 		</li>
 		<li>
-			<strong>A surface with \(\chi \lt 0\)</strong> needs zeros of negative index: a double torus cannot be combed
+			<strong>A surface with \(\chi \lt 0\)</strong> needs zeros of negative index. A double torus cannot be combed
 			without at least one saddle, or a more complicated parting such as a monkey saddle.
 		</li>
 	</ul>
@@ -497,16 +525,30 @@
 <h3>The Euler class</h3>
 
 <p>
-	Poincaré–Hopf says that the number “sum of indices of a section” does not depend on the section. Nothing in that idea
-	needs the planes to be tangent planes: any family of planes over a surface has sections, their zeros have indices, and
-	the same count can be made. The total is our main example of a characteristic class, and it turns the question “is
-	there a nowhere-zero section?” into arithmetic. Here it is for oriented bundles of rank \(2\) over a closed, connected, oriented
-	surface \(M\) (the tangent bundle of an orientable surface is one).
+	Poincaré–Hopf says that the sum of the indices does not depend on the vector field. Nothing in that idea
+	needs the planes to be tangent planes. Take any oriented bundle of rank \(2\) over an oriented surface \(M\), that is, any family of
+	planes with a direction of turning, called anticlockwise, chosen continuously in each of them. It has sections, the sections
+	have zeros, and we can count them in the same way. Only the word <em>index</em> needs a second look, because now you
+	walk in one plane and the arrow turns in another.
+</p>
+
+<p>
+	Let \(p\) be an isolated zero of a section \(s\). Over a small disk around \(p\) the bundle is a product, so we may regard all the
+	fibres there as one and the same plane, and \(s\) as an arrow in that plane which changes as you move about in the disk. Walk
+	once around \(p\) and count the turns of the arrow. The orientation of \(M\) says which way round you must walk, and the
+	orientation of the bundle says which turns of the arrow count as positive. (Someone else may see the bundle as a product in another
+	way. But over a disk the two ways can be slid into each other, and a whole number cannot change by sliding: the count is
+	the same.) For a vector field, where the arrow turns in the very plane in which you walk, this is the old index.
 </p>
 
 <Definition title="Euler class (for rank-2 bundles over surfaces)" id="def-euler-class">
 	<p>
-		Choose a section \(s\) with finitely many zeros and count them with their indices. The total does not depend on \(s\),
+		Let \(E\) be an oriented bundle of rank \(2\) over a closed, connected, oriented surface \(M\). The <dfn>index</dfn> of an isolated
+		zero \(p\) of a section \(s\) is the number of anticlockwise turns that \(s\) makes, seen in a product \(U\times\R^2\) near
+		\(p\), as you go once anticlockwise around a small loop enclosing \(p\) and no other zero.
+	</p>
+	<p>
+		Choose a section \(s\) with finitely many zeros. The sum of their indices does not depend on \(s\),
 		and it defines the <dfn>Euler class</dfn> \(e(E)\in H^2(M;\Z)\cong \Z\) of the bundle. If \(E\) has a nowhere-zero
 		section, then \(e(E) = 0\) (count the zeros of that section: there are none); over a surface the converse holds too. For
 		the tangent bundle, Poincaré–Hopf says
@@ -515,13 +557,25 @@
 </Definition>
 
 <p>
-	Two more descriptions show why \(e\) deserves to be a cohomology class. First, it is an <em>obstruction cocycle</em>:
-	try to build a nowhere-zero section one cell at a time. Over the vertices and edges of a triangulation it is easy. Over
-	each triangle, the section is already defined on the boundary loop, and it extends without zeros across the triangle
-	exactly when its winding number around that loop is \(0\). Those winding numbers form a \(2\)-cochain, in fact a
-	\(2\)-cocycle, and its class is \(e(E)\). Second, by Poincaré duality (<Ref to="cohomology/poincare-duality" />), the
-	Euler class is the cohomology class dual to the zero set of a generic section, counted with signs. In every dimension,
-	an oriented bundle of rank \(n\) has an Euler class in \(H^n\): it is the first obstruction to a nowhere-zero section,
+	Why does the sum not depend on \(s\)? For the same reason as before: slide one section into another, through
+	\((1-t)\,s_0 + t\,s_1\), and at no moment can the sum jump. The Euler class is our main example of a characteristic class. It turns
+	the question “is there a nowhere-zero section?” into arithmetic.
+</p>
+
+<p>
+	But why call a number a cohomology class? Two more descriptions of \(e\) show it. The first is an <em>obstruction cocycle</em>.
+	Try to build a nowhere-zero section one cell at a time. Over the vertices and edges of a triangulation it is easy: in a
+	plane you can walk from any nonzero vector to any other without meeting \(0\). Over each triangle the section is
+	already given on the boundary loop, and it extends without zeros across the triangle exactly when its winding number around that loop is
+	\(0\). So every triangle gets a whole number. These numbers form a
+	\(2\)-cochain, in fact a \(2\)-cocycle, and its class is \(e(E)\).
+</p>
+
+<p>
+	The second is the one that <Ref to="cohomology/poincare-duality" /> announced. Take a generic section, one whose zeros
+	are as simple as possible, each of index \(\pm1\). Counted with these signs, the zeros are a \(0\)-cycle, and the Euler class
+	is its Poincaré dual. In this form it works in every dimension. An oriented bundle of
+	rank \(n\) has an Euler class in \(H^n\): it is the first obstruction to a nowhere-zero section,
 	it is dual to the zeros of a generic section, and for the tangent bundle of a closed oriented manifold it adds up to
 	\(\chi(M)\) <Cite k="milnor-stasheff1974" loc="§9, Cor. 11.12, Thm 12.5" />.
 </p>
@@ -529,7 +583,7 @@
 <h2 id="curvature">Curvature from scratch</h2>
 
 <p>
-	The second half of our theme starts with a more elementary notion. How curved is a curve?
+	So much for the comb. The clay starts with a more elementary question: how curved is a curve?
 </p>
 
 <h3>Curves: turning per unit length</h3>
@@ -537,11 +591,12 @@
 <p>
 	Drive along a road. On a straight stretch your steering wheel is centred; on a bend you turn it. The <dfn
 		>curvature</dfn
-	> \(\kappa\) of a curve at a point is the rate at which its direction turns, per unit of distance travelled:
+	> \(\kappa\) (the Greek letter kappa) of a curve at a point is the rate at which its direction turns, per unit of distance
+	travelled:
 	\[ \kappa = \frac{d\theta}{ds}, \]
-	where \(\theta\) is the angle of the tangent direction and \(s\) is arc length. A straight line has \(\kappa = 0\). A
-	circle of radius \(r\) turns through \(2\pi\) radians in a length of \(2\pi r\), so \(\kappa = 1/r\): small circles are
-	very curved, huge ones nearly straight. For a plane curve we keep a sign: positive for left turns, negative for right.
+	where \(\theta\) is the angle of the tangent direction and \(s\) is arc length, the distance on your odometer. A straight line has
+	\(\kappa = 0\). A circle of radius \(r\) turns through \(2\pi\) radians in a length of \(2\pi r\), so \(\kappa = 1/r\): small
+	circles are very curved, huge ones nearly straight. For a plane curve we keep a sign: positive for left turns, negative for right.
 </p>
 
 <p>
@@ -576,9 +631,14 @@
 <h3>Surfaces: two curvatures and their product</h3>
 
 <p>
-	At a point \(p\) of a surface, slice the surface with planes that contain the normal line at \(p\). Each slice is a curve
-	through \(p\) with its own curvature, the <dfn>normal curvature</dfn> in that direction (counted positive if the curve
-	bends towards the chosen normal). As the slicing plane turns around the normal, the normal curvature varies between a
+	At a point \(p\) of a surface there is one line perpendicular to the surface, the <em>normal line</em>. Slice the surface with
+	planes that contain it, as you would halve an apple through its stalk. Each slice is a curve
+	through \(p\) with its own curvature, the <dfn>normal curvature</dfn> in that direction. (Choose one of the two directions of the
+	normal line; the curvature counts as positive if the curve bends towards it.)
+</p>
+
+<p>
+	As the slicing plane turns around the normal line, the normal curvature varies between a
 	largest value \(k_1\) and a smallest \(k_2\), the <dfn>principal curvatures</dfn>. Leonhard Euler showed, in a memoir
 	written in 1763, that they occur in perpendicular directions, and that these two numbers decide all the others: the slice at
 	an angle \(\theta\) to the first direction has curvature \(k(\theta) = k_1\cos^2\theta + k_2\sin^2\theta\) <Cite
@@ -605,7 +665,8 @@
 
 <ul>
 	<li>
-		<strong>Sphere of radius \(r\)</strong>: every slice is a great circle, \(k_1 = k_2 = 1/r\), so \(K = 1/r^2 \gt 0\).
+		<strong>Sphere of radius \(r\)</strong>: every slice is a great circle and bends towards the centre, so \(k_1 = k_2 = 1/r\) (with the
+		normal pointing inwards) and \(K = 1/r^2 \gt 0\).
 	</li>
 	<li>
 		<strong>Cylinder of radius \(r\)</strong>: around the cylinder \(k = 1/r\), along it \(k = 0\) (a straight line); so
@@ -622,7 +683,7 @@
 </ul>
 
 <p>
-	Flipping the normal changes the sign of both \(k_1\) and \(k_2\), so their product \(K\) does not care which side is
+	Turn the normal round, and \(k_1\) and \(k_2\) both change sign, so their product \(K\) does not care which side is
 	which: it makes sense even on a non-orientable surface. In 1827 Gauss discovered something much deeper about it.
 </p>
 
@@ -632,12 +693,15 @@
 </blockquote>
 
 <p>
-	“Developed” means bent without stretching, as you can bend paper but not a ping-pong ball. Gauss’s <dfn
-		>Theorema Egregium</dfn
-	> (“remarkable theorem”) says that \(K\), although we defined it by looking at the surface from outside, can be measured
-	by an ant who lives <em>in</em> the surface and only measures lengths and angles there. It explains why a slice of pizza
-	stiffens when you curl up its crust into a U: dough hardly stretches, so \(K = k_1k_2\) stays \(0\); once the slice is bent
-	across, it cannot bend along its length too, and the tip no longer droops. And it explains why no flat map of the Earth can be
+	“Developed” means bent without stretching, as you can bend paper but not a ping-pong ball. We defined \(K\) by looking at the surface
+	from outside. Gauss’s <dfn>Theorema Egregium</dfn> (“remarkable theorem”) says that it can be measured
+	by an ant who lives <em>in</em> the surface and measures only lengths and angles there.
+</p>
+
+<p>
+	The theorem explains why a slice of pizza
+	stiffens when you curl up its crust into a U. Dough hardly stretches, so \(K = k_1k_2\) stays \(0\); once the slice is bent
+	across, it cannot bend along its length too, and the tip no longer droops. It also explains why no flat map of the Earth can be
 	perfect: the sphere has \(K \gt 0\), the paper \(K = 0\), and no amount of bending without stretching can change that.
 </p>
 
@@ -676,17 +740,18 @@
 
 <p>
 	The symbol \(\iint_T K\,dA\) means: chop \(T\) into tiny pieces, multiply the curvature at each piece by its area, and
-	add up — the <dfn>total curvature</dfn> of \(T\). Gauss wrote that this theorem, “if we mistake not, ought to be counted
-	among the most elegant in the theory of curved surfaces” <Cite k="gauss1827" loc="art. 20" />. It is the local seed of
-	everything that follows.
+	add up. The result is the <dfn>total curvature</dfn> of \(T\). Gauss wrote that this theorem, “if we mistake not, ought to be counted
+	among the most elegant in the theory of curved surfaces” <Cite k="gauss1827" loc="art. 20" />. Everything that follows grows out
+	of it.
 </p>
 
 <History title="A triangle in Hanover">
 	<p>
-		Gauss spent years surveying the Kingdom of Hanover, measuring the angles of enormous triangles between hilltops. In the
+		Carl Friedrich Gauss spent years surveying the Kingdom of Hanover, measuring the angles of enormous triangles between hilltops. In the
 		abstract of his 1827 paper he reports that in the greatest triangle of his survey, whose longest side is almost fifteen
 		geographical miles (more than \(100\) km), the excess of the sum of the angles over two right angles “amounts almost to
-		fifteen seconds” <Cite k="gauss1827" loc="abstract" /> — the curvature of the Earth, visible in three angles.
+		fifteen seconds” <Cite k="gauss1827" loc="abstract" />. That is about four thousandths of a degree: the curvature of the Earth,
+		visible in three angles.
 	</p>
 </History>
 
@@ -696,7 +761,7 @@
 	Now cover a whole closed surface with geodesic triangles and add up Gauss’s formula over all of them. The right-hand
 	sides add up to the total curvature of the surface. On the left, the angles that meet at each vertex fill a full turn,
 	\(2\pi\), so all the angles together come to \(2\pi V\), and the left-hand sides add up to \(2\pi V - \pi F\). A little
-	counting, done in the proof below, turns that into \(2\pi(V - E + F)\). The shape has dropped out.
+	counting, done in the proof below, turns that into \(2\pi(V - E + F)\). The shape has dropped out, and only the count is left.
 	<Cite k="needham2021" text /> gives four different geometric proofs of the result.
 </p>
 
@@ -713,26 +778,25 @@
 		2\pi\cdot 2\).
 	</li>
 	<li>
-		<strong>Any deformed sphere</strong> — a potato, an egg, a dumbbell with a thin neck — also has total curvature exactly
-		\(4\pi\). Where you add positive curvature by pulling out a bump, negative curvature appears around its base to
-		compensate.
+		<strong>Any deformed sphere</strong>, be it a potato, an egg or a dumbbell with a thin neck, also has total curvature
+		\(4\pi\). Pull out a bump and you add positive curvature at its tip, but negative curvature appears around its base to
+		make up for it.
 	</li>
 	<li>
-		<strong>Torus</strong>: the positive curvature of the outer half and the negative curvature of the inner half cancel
-		exactly, \(2\pi\cdot 0 = 0\).
+		<strong>Torus</strong>: the positive curvature of the outer half and the negative curvature of the inner half cancel,
+		\(2\pi\cdot 0 = 0\).
 	</li>
 	<li><strong>Surface of genus \(g\)</strong>: \(2\pi(2 - 2g)\); for the double torus, \(-4\pi\).</li>
 </ul>
 
-<h3>The polyhedral version, proved</h3>
+<h3>The polyhedral version, an old friend</h3>
 
 <p>
-	For surfaces made of flat triangles, all the curvature is concentrated at the vertices, and Gauss–Bonnet becomes exact
-	arithmetic. At a vertex of a polyhedron, the triangles meeting there have angles adding up to less than \(2\pi\) (on a
-	convex corner) or more (on a saddle-like corner). The difference is the angle defect that you met with Descartes in <Ref
-		to="topology/euler-characteristic"
-		hash="eulers-formula"
-	/>, now in radians.
+	On a surface made of flat triangles there is nothing to integrate, because all the curvature sits at the corners. And there you
+	have proved the theorem already. In <Ref to="topology/euler-characteristic" hash="deeper" /> the angle defects of any closed
+	polyhedral surface added up to \(360^\circ\times\chi\), whatever the shape of the faces. In radians, and for triangles, the
+	proof takes three lines. We repeat it, because only now can we say what it means: the defects <em>are</em> curvature, squeezed
+	into the corners.
 </p>
 
 <Definition title="Angle defect" id="def-angle-defect">
@@ -744,9 +808,10 @@
 </Definition>
 
 <p>
-	A cube has three right angles at each corner, defect \(2\pi - 3\pi/2 = \pi/2\), and eight corners: total \(4\pi\). René
-	Descartes noticed, around 1630, that the total defect of every convex polyhedron is \(4\pi\) (in his units, eight right
-	angles) <Cite k="richeson2008" />. Here is the general statement, with its complete proof.
+	(This \(\delta\) is a plain number, an angle. It has nothing to do with the coboundary.) At a corner like those of a cube the defect
+	is positive, at a saddle-like corner negative. A cube has three right angles at each corner, defect \(2\pi - 3\pi/2 = \pi/2\),
+	and eight corners: total \(4\pi\). (Its faces are squares, but cutting each of them along a diagonal changes no sum of angles.)
+	That is the \(720^\circ\) of <Ref to="topology/euler-characteristic" />, and it is also the total curvature of a round ball.
 </p>
 
 <Theorem label="Theorem (discrete Gauss–Bonnet)" id="thm-discrete-gb">
@@ -767,27 +832,28 @@
 </Proof>
 
 <p>
-	Nothing in the proof used the shape: only that the triangles are flat and fit together into a closed surface. On a fine
-	mesh of well-shaped triangles inscribed in a smooth surface, the angle defect at a vertex, divided by the area around the
-	vertex, is a good estimate of the Gaussian curvature there, and the sum of the defects over a region approaches the integral
-	\(\iint K\,dA\) over it <Cite k="crane-ddg" loc="§5.5" />. Now play.
+	Nothing in the proof used the shape, only that the triangles are flat and fit together into a closed surface. And the step back to smooth
+	surfaces is short. On a fine mesh of well-shaped triangles inscribed in a smooth surface, the angle defect at a vertex, divided
+	by the area around the vertex, estimates the Gaussian curvature there. The estimate is good on average: the sum of the defects over a
+	region approaches the integral \(\iint K\,dA\) over it <Cite k="crane-ddg" loc="§5.5" />. Now play.
 </p>
 
 <Figure num="4.8.8" title="The Gauss–Bonnet sculptor" hint="Play the deformation · click the surface to push or pull it · drag to rotate">
 	<GaussBonnetSculptor />
 	{#snippet caption()}
-		A sphere made of 20,480 flat triangles (or a torus of 28,800), coloured by curvature — angle defect per unit area:
+		A sphere made of 20,480 flat triangles (or a torus of 28,800), coloured by curvature, that is, by angle defect per unit area:
 		gold where the surface curves like a ball, teal where it curves like a saddle, a <Tone night="bright" day="dark" /> line where the curvature
-		changes sign. Start from the round surface, let bumps and ripples grow, squash it, twist it: the colours change
-		everywhere, the positive and negative parts swell and shrink, and the total stays exactly \(2\pi\chi\): \(4\pi\) for the sphere, where \(\chi = 2\), and \(0\) for the torus.
+		changes sign. Start from the round surface, let bumps and ripples grow, squash it, twist it. The colours change
+		everywhere, the positive and negative parts swell and shrink, and the total stays at \(2\pi\chi\): \(4\pi\) for the sphere, where
+		\(\chi = 2\), and \(0\) for the torus.
 	{/snippet}
 </Figure>
 
 <p>
 	Watch the two bars under the figure. The golden one is all the positive curvature, laid off from \(0\); the teal one is all
-	the negative curvature, laid off backwards from its end. Pulling out a bump adds positive curvature at its tip and creates a
-	ring of negative curvature around its base: both bars grow, and the second always ends at the mark \(\chi\). Only a change of topology — which
-	no amount of pushing, pulling or twisting can make — could change the total.
+	the negative curvature, laid off backwards from its end. Pulling out a bump adds positive curvature at its tip and makes a
+	ring of negative curvature around its base. Both bars grow, and the second always ends at the mark \(\chi\). Only a change of
+	topology could move that mark, and no amount of pushing, pulling or twisting makes one.
 </p>
 
 <Remark title="With a boundary">
@@ -795,9 +861,8 @@
 		For a surface with boundary, Gauss–Bonnet picks up the turning of the boundary curve:
 		\[ \iint_M K\,dA + \oint_{\partial M} k_g\,ds = 2\pi\chi(M), \]
 		where \(k_g\) is the geodesic curvature (how much the boundary bends within the surface, positive where it bends towards
-		\(M\)); if the boundary has
-		corners, their exterior angles join the left-hand side. For a geodesic triangle, a disk with \(\chi = 1\) and
-		straight sides, this is Gauss’s angle-excess theorem:
+		\(M\)). If the boundary has corners, their exterior angles join the left-hand side. For a geodesic triangle, a disk with
+		\(\chi = 1\) and straight sides, this is Gauss’s angle-excess theorem:
 		\[ \iint_T K\,dA + (\pi - \alpha) + (\pi - \beta) + (\pi - \gamma) = 2\pi. \]
 		For a flat region it is the total turning theorem. Gauss proved the triangle version in 1827; Pierre Ossian Bonnet
 		published the version for regions with curved boundaries in 1848.
@@ -809,15 +874,21 @@
 <p>
 	Here is the point of view that generalises. On an oriented surface \(M\), the expression \(K\,dA\) is a <Term
 		t="k-form">\(2\)-form</Term
-	> (<Ref to="cohomology/differential-forms" />). On a surface every \(2\)-form is closed, so it has a de Rham
-	cohomology class in \(H^2_{\dR}(M)\) (<Ref to="cohomology/de-rham" />). Changing the shape (the way lengths are measured)
-	changes \(K\,dA\) only by an exact form \(d\eta\), and by Stokes’ theorem an exact form integrates to zero over a closed
-	surface. So the <em>class</em> of \(\tfrac{1}{2\pi}K\,dA\) does not depend on the shape at all: it is the Euler class of
-	the tangent bundle, and Gauss–Bonnet says \(\tfrac{1}{2\pi}\iint_M K\,dA = e(TM) = \chi(M)\).
+	> (<Ref to="cohomology/differential-forms" />). It is closed, because a surface has no \(3\)-forms that \(d\) could turn it into
+	except \(0\). So it has a de Rham cohomology class in \(H^2_{\dR}(M)\) (<Ref to="cohomology/de-rham" />).
 </p>
 
 <p>
-	This idea — <em>curvature, a local quantity, represents a characteristic class, a global one</em> — is called <dfn
+	Now let the sculptor loose on the surface, or change the way lengths are measured. The form \(K\,dA\) changes everywhere, but by
+	Gauss–Bonnet its integral does not. On a closed, connected, oriented surface a class in \(H^2_{\dR}(M)\cong\R\) is known by its
+	integral. So the old form and the new one have the same class; they differ only by an exact form \(d\eta\), whose
+	integral over a closed surface is zero by Stokes’ theorem. The <em>class</em> of \(\tfrac{1}{2\pi}K\,dA\) does not depend on the
+	shape at all. It is the Euler class of the tangent bundle, and Gauss–Bonnet says
+	\(\tfrac{1}{2\pi}\iint_M K\,dA = e(TM) = \chi(M)\).
+</p>
+
+<p>
+	This idea, that <em>curvature, a local quantity, represents a characteristic class, a global one</em>, is called <dfn
 		>Chern–Weil theory</dfn
 	>. In 1944 Shiing-Shen Chern gave an intrinsic proof of the Gauss–Bonnet formula for manifolds of every even dimension
 	<Cite k="chern1944" />, and in 1946 he introduced the characteristic classes of complex vector bundles that now bear his
@@ -829,9 +900,9 @@
 </p>
 
 <p>
-	In higher dimensions Chern’s Gauss–Bonnet formula integrates a more complicated expression in the curvature, and it is natural to
-	ask whether the <em>sign</em> of the curvature still decides the sign of \(\chi\), as it does for surfaces: a sphere curves
-	positively and has \(\chi = 2\), a surface of genus \(2\) can be curved negatively everywhere and has \(\chi = -2\).
+	For surfaces the <em>sign</em> of the curvature decides the sign of \(\chi\): a sphere curves positively and has \(\chi = 2\), and a
+	surface of genus \(2\) can be curved negatively everywhere and has \(\chi = -2\). In higher dimensions Chern’s formula integrates a
+	more complicated expression in the curvature, and it is natural to ask whether the sign still decides.
 </p>
 
 <Conjecture k="hopf-sign">
@@ -844,12 +915,12 @@
 
 <History title="A week through Africa and South America" people="chern">
 	<p>
-		Taught mathematics as a boy by his father, a lawyer with a classical Confucian education, he was one of a class of four mathematics
-		students at Nankai University in Tianjin. In Paris in 1936–37 he worked with Élie Cartan, from whom, he remembered, a letter usually
-		came the day after each meeting: “After you left, I thought more about your questions …”. He came home in 1937 to a country at war with
-		Japan, and taught at a university that had fled to Kunming. Invited to Princeton, he was given a seat on an almost empty US military plane from Calcutta to Miami; the trip
-		took a week, through Africa and South America. Both pieces of work above belong to the two years that followed, 1943–45, in Princeton
-		<Cite k="oconnor-robertson-chern" />.
+		Shiing-Shen Chern was taught mathematics as a boy by his father, a lawyer with a classical Confucian education, and was one of a class
+		of four mathematics students at Nankai University in Tianjin. In Paris in 1936–37 he worked with Élie Cartan, from whom, he remembered, a
+		letter usually came the day after each meeting: “After you left, I thought more about your questions …”. He came home in 1937 to a
+		country at war with Japan, and taught at a university that had fled to Kunming. Invited to Princeton, he was given a seat on an almost
+		empty US military plane from Calcutta to Miami; the trip took a week, through Africa and South America. Both pieces of work above
+		belong to the two years that followed, 1943–45, in Princeton <Cite k="oconnor-robertson-chern" />.
 	</p>
 </History>
 
@@ -860,8 +931,8 @@
 	the total index of every combing (Poincaré–Hopf), as the Euler class \(e(TS^2)\), and as the total curvature divided by
 	\(2\pi\) (Gauss–Bonnet). A count of cells, a count of cowlicks, a cohomology class and an integral: the theorems of
 	this chapter say they are one invariant, the Euler class of the tangent bundle, which measures how the tangent planes
-	twist as they are carried around the sphere. The Möbius band gave us a second invariant of the same kind, \(w_1\). Both
-	belong to a family.
+	twist as they are carried around the sphere. That is what the hairdresser and the sculptor have in common. The Möbius band gave us a
+	second invariant of the same kind, \(w_1\). Both belong to a family.
 </p>
 
 <Definition title="Characteristic class (the idea)" id="def-characteristic-class">
@@ -881,6 +952,16 @@
 	</ul>
 	<p>So a nonzero characteristic class proves that a bundle is twisted.</p>
 </Definition>
+
+<p>
+	In the second condition an old friend is at work: <em>reversed arrows</em>, the last of the book’s four ideas. A map
+	\(B'\to B\) carries bundles backwards, from \(B\) to \(B'\), and it carries their classes backwards with them.
+</p>
+
+<p>
+	Here is the family in one table. In this book you need only the first, the third and the fourth row. The others are a map of the
+	country beyond, and <Cite k="milnor-stasheff1974" loc="§4, §9, §14, §15" text /> is the classic guide to it.
+</p>
 
 <div class="table-wrap">
 	<table>
@@ -929,44 +1010,33 @@
 </div>
 
 <p>
-	The higher classes \(w_i\), \(c_i\) and \(p_i\) get no more than their row in this book;
-	<Cite k="milnor-stasheff1974" loc="§4, §9, §14, §15" text /> is the classic guide to all of them. We look more closely
-	at the one that physics needs most, \(c_1\).
+	Now for the fourth row, the class that physics needs most.
 </p>
-
-<p>
-	Characteristic classes also forbid structures. A manifold is <dfn>almost complex</dfn> if each of its tangent spaces can be made
-	into a complex vector space, smoothly from point to point; then its tangent bundle has Chern classes, and they must satisfy
-	conditions that many manifolds fail. Among the spheres, only \(S^2\) and \(S^6\) pass. The 2-sphere is even a genuine complex
-	manifold, the Riemann sphere, with complex coordinates that fit together. Whether \(S^6\) is one too has been a question since the
-	1940s, and in August 2026 an answer was put forward.
-</p>
-
-<Conjecture k="s6-complex">
-	<p>
-		An almost complex structure lives in each tangent space separately; a complex structure needs coordinates. The gap between the two
-		is exactly what made the question hard.
-	</p>
-</Conjecture>
 
 <h3>Complex line bundles and the first Chern class</h3>
 
 <p>
-	A <dfn>complex line bundle</dfn> has fibres that are copies of the complex numbers \(\C\). Its transition functions are
-	nonzero complex numbers \(g_{ij}(b)\), and topologically only their direction matters — a point of the unit circle,
-	\(e^{i\alpha}\), a <em>phase</em>. Over the sphere, cover \(S^2\) by a northern patch \(U_N\) and a southern patch
-	\(U_S\), each a disk, overlapping in a band around the equator. Over each disk the bundle is trivial (a disk is
-	contractible), so the whole bundle is described by a single transition function on the band, which up to deformation
-	is a map from the equator to the circle of phases,
-	\[ g_{NS}(\varphi) = e^{in\varphi}, \]
-	where \(\varphi\) is the longitude and \(n\) is an integer: the number of times the phase winds around as you go once
-	around the equator. It must be an integer because \(g_{NS}\) has to return to its starting value after a full turn.
+	A <dfn>complex line bundle</dfn> has a copy of the complex numbers \(\C\) over every point. It is called a <em>line</em> bundle because
+	one complex number is enough to name a point of the fibre, although to our eyes the fibre is a plane. Its transition functions are
+	nonzero complex numbers \(g_{ij}(b)\), and topologically only their direction matters. A direction is a point of the unit circle,
+	\(e^{i\alpha}\), the one at angle \(\alpha\) (you met it in <Ref to="cohomology/sheaves" />); multiplying by it turns the whole plane through
+	the angle \(\alpha\). Physicists call it a <em>phase</em>.
 </p>
 
 <p>
-	What is the cohomology class? We already have it. A complex line is a plane, and it comes with an orientation: multiplying a
+	Take the sphere. Cover it by a northern patch \(U_N\) and a southern patch
+	\(U_S\), each a disk, overlapping in a band around the equator. Over each disk the bundle is trivial (a disk is
+	contractible), so the whole bundle is described by a single transition function on the band. Up to deformation this
+	is a map from the equator to the circle of phases,
+	\[ g_{NS}(\varphi) = e^{in\varphi}, \]
+	where \(\varphi\) is the longitude and \(n\) is the number of times the phase winds around as you go once
+	around the equator. It must be a whole number, because \(g_{NS}\) has to return to its starting value after a full turn.
+</p>
+
+<p>
+	What is the cohomology class? We already have it. A complex line is a plane that comes with an orientation: multiplying a
 	vector \(v\) by \(i\) is a quarter turn, and we call that direction anticlockwise. So a complex line bundle is an oriented
-	bundle of rank \(2\), with an Euler class.
+	bundle of rank \(2\), and it has an Euler class.
 </p>
 
 <Definition title="First Chern class and Chern number" id="def-chern">
@@ -981,32 +1051,39 @@
 <p>
 	For the bundle over the sphere with \(g_{NS}(\varphi) = e^{in\varphi}\) the Chern number is \(n\). To see it, take the
 	section that is constantly \(1\) in the southern coordinates; it has no zeros on \(U_S\). In the northern coordinates the same
-	section is \(x_N = g_{NS}\cdot 1 = e^{in\varphi}\), so as you walk east along the equator, anticlockwise around the northern
+	section is \(x_N = g_{NS}\cdot 1 = e^{in\varphi}\). So as you walk east along the equator, which is anticlockwise around the northern
 	patch, its arrow turns \(n\) times. Continue it over the northern patch any way you like: the indices of the zeros you are
 	forced to make there add up to \(n\). (Books that define the transition functions the other way round, by \(x_S = g\,x_N\),
-	find \(-n\).) Over a reasonable space complex line bundles correspond exactly to elements of \(H^2(B;\Z)\) — over the
-	sphere, one for each integer <Cite k="hatcher-vbkt2017" loc="Prop. 3.10" />.
+	find \(-n\).)
+</p>
+
+<p>
+	As \(w_1\) does for real line bundles, \(c_1\) tells the whole story for complex ones: over a reasonable space there is, up to
+	isomorphism, one of them for every element of \(H^2(B;\Z)\). Over the sphere that makes one for each whole number
+	<Cite k="hatcher-vbkt2017" loc="Prop. 3.10" />.
 </p>
 
 <Example title="Three bundles over the sphere" id="ex-three-bundles">
 	<ul>
 		<li><strong>The trivial bundle</strong> \(S^2\times\C\) has the constant section \(1\), no zeros, and Chern number \(0\).</li>
 		<li>
-			<strong>The tangent bundle</strong> \(TS^2\), with each tangent plane regarded as a copy of \(\C\) (rotating by
-			\(90^\circ\), anticlockwise as seen from outside, is multiplying by \(i\)), has Chern number \(2\) — once more,
-			\(\chi(S^2)\).
+			<strong>The tangent bundle</strong> \(TS^2\), with each tangent plane regarded as a copy of \(\C\) (multiplying by \(i\) is
+			the quarter turn that is anticlockwise as seen from outside), has Chern number \(2\). This is \(\chi(S^2)\) once more.
 		</li>
 		<li>
-			<strong>The bundle of lines.</strong> Every point of the Riemann sphere, a complex number \(z\) or \(\infty\), stands for a complex
-			line through the origin of \(\C^2\): \(z\) for the line through \((1, z)\), and \(\infty\) for the line through
-			\((0, 1)\). Attach to each point the line that it stands for. In this <em>tautological</em> bundle choose the vector
-			\((1, z)\) over \(z\): never zero. Near \(\infty\) put \(w = 1/z\); the same line contains \((w, 1)\), and our vector is
-			\((1, z) = \frac1w\,(w, 1)\). Shrink it by the positive factor \(|w|^2\) and it becomes \(\bar w\,(w, 1)\), which is
-			\(0\) at \(\infty\) and nowhere else, and turns once <em>backwards</em> around it. The Chern number is \(-1\).
+			<strong>The bundle of lines.</strong> Add a point \(\infty\) to the plane of complex numbers and you have a sphere, the
+			<em>Riemann sphere</em>. Let each of its points stand for a complex line through the origin of \(\C^2\): \(z\) for the line through
+			\((1, z)\), and \(\infty\) for the line through \((0, 1)\). Now attach to each point the line that it stands for. This is the
+			<em>tautological</em> bundle. Choose the vector \((1, z)\) over \(z\); it is never zero. What happens near \(\infty\)? Put
+			\(w = 1/z\), so that \(\infty\) is the point \(w = 0\). The same line contains \((w, 1)\), and our vector is
+			\((1, z) = \frac1w\,(w, 1)\), which grows without bound. So shrink it by the positive factor \(|w|^2\), which does not change its
+			direction. Since \(\tfrac1w|w|^2 = \bar w\) (read “w-bar”, the mirror image of \(w\) in the real axis), it becomes
+			\(\bar w\,(w, 1)\). This is \(0\) at \(\infty\) and nowhere else, and as \(w\) goes once around \(0\), the mirror image \(\bar w\)
+			goes once around <em>backwards</em>. The Chern number is \(-1\).
 		</li>
 	</ul>
 	<p>
-		Every unit vector of \(\C^2\) lies in exactly one of these lines, so the unit vectors of the last bundle fill the whole sphere
+		Every unit vector of \(\C^2\) lies in one of these lines and only one. So the unit vectors of the last bundle fill the whole sphere
 		\(S^3\), and sending each of them to its line is a map \(S^3\to S^2\) whose fibres are circles: the <Ref
 			to="big-picture/horizons"
 			hash="hopf-fibration">Hopf fibration</Ref
@@ -1015,8 +1092,24 @@
 </Example>
 
 <p>
-	Chern–Weil theory says that \(c_1\), too, can be computed from a curvature, just as Gauss–Bonnet computes \(e(TM)\): a way of comparing phases in
-	nearby fibres (a <em>connection</em>) has a curvature \(2\)-form \(F\), and \(\frac{1}{2\pi}\iint F\) is the Chern number.
+	Characteristic classes can also forbid things. A manifold is <dfn>almost complex</dfn> if each of its tangent spaces can be made
+	into a complex vector space, continuously from point to point. Its tangent bundle then has Chern classes, and these must satisfy
+	conditions that many manifolds fail. Among the spheres, only \(S^2\) and \(S^6\) pass. The \(2\)-sphere is even a genuine complex
+	manifold: it is covered by the complex coordinates \(z\) and \(w = 1/z\) that we have just used. Is there anything like them for
+	\(S^6\)? The question goes back to the 1940s. In August 2026 an answer was claimed, and it is still waiting for its referees.
+</p>
+
+<Conjecture k="s6-complex">
+	<p>
+		An almost complex structure lives in each tangent space separately; a complex structure needs coordinates that fit together. The
+		gap between the two is what makes the question hard.
+	</p>
+</Conjecture>
+
+<p>
+	Chern–Weil theory says that \(c_1\), too, can be computed from a curvature, just as Gauss–Bonnet computes \(e(TM)\). A way of
+	comparing phases in nearby fibres (a <em>connection</em>) has a curvature \(2\)-form \(F\), and with the right sign convention
+	\(\frac{1}{2\pi}\iint F\) is the Chern number.
 	We have not defined connections in this book; think of \(F\) as a curvature density, like \(K\,dA\). Physicists know it
 	better as a magnetic field.
 </p>
@@ -1025,37 +1118,50 @@
 
 <p>
 	This section is a guided tour rather than a course, with simplifications flagged as we go. All three stories are about
-	complex line bundles over the two surfaces we know best, the sphere and the torus, and in each of them a Chern number
-	becomes something nature measures.
+	complex line bundles over the two surfaces we know best, the sphere and the torus, and in each of them a Chern number is waiting
+	to be recognised.
 </p>
 
 <h3>Dirac’s monopole and the quantisation of charge</h3>
 
 <p>
 	A magnet always has two poles; cut it in half and you get two smaller magnets. But nothing in the equations of
-	electromagnetism forbids an isolated magnetic pole, a <dfn>magnetic monopole</dfn>, whose field points straight out like
+	electromagnetism forbids an isolated magnetic pole, a <dfn>magnetic monopole</dfn>, whose field \(\mathbf B\) points straight out like
 	the electric field of a point charge:
 	\[ \mathbf B = g\,\frac{\hat{\mathbf r}}{r^2}, \qquad \text{flux through any sphere around it} = 4\pi g. \]
-	Away from the monopole \(\mathbf B\) has zero divergence, so as a \(2\)-form it is closed — exactly the non-exact form
-	on \(\R^3\setminus\{0\}\) that you met in <Ref to="cohomology/de-rham" />.
+	Here \(\hat{\mathbf r}\) is the arrow of length \(1\) that points straight out, \(r\) is the distance from the pole, and \(g\) is
+	the strength of the pole. (That is the physicists’ letter; it has nothing to do with the transition functions \(g_{ij}\).) Away
+	from the monopole \(\mathbf B\) has zero divergence, so as a \(2\)-form it is closed. It is a multiple of the closed form on
+	\(\R^3\setminus\{0\}\) that is not exact, the one you met in <Ref to="cohomology/de-rham" hash="gauss" />.
 </p>
 
 <p>
 	Quantum mechanics describes magnetism not by \(\mathbf B\) but by a <em>vector potential</em> \(\mathbf A\) with
-	\(\operatorname{curl}\mathbf A = \mathbf B\): the potential is what shifts the phase of a charged particle’s
-	wavefunction. But no such \(\mathbf A\) can exist on a whole sphere around the monopole. If it did, Stokes’ theorem would
-	give \(\iint_{S^2}\mathbf B\cdot d\mathbf S = \iint_{S^2}\operatorname{curl}\mathbf A\cdot d\mathbf S = 0\) (a closed
-	surface has no boundary), contradicting the flux \(4\pi g\). In 1931 Paul Dirac found a way around this <Cite
+	\(\operatorname{curl}\mathbf A = \mathbf B\). And here is the trouble: no such \(\mathbf A\) can exist on a whole sphere around the monopole.
+	If it did,
+	Stokes’ theorem would give \(\iint_{S^2}\mathbf B\cdot d\mathbf S = \iint_{S^2}\operatorname{curl}\mathbf A\cdot d\mathbf S = 0\) (a closed
+	surface has no boundary), contradicting the flux \(4\pi g\).
+</p>
+
+<p>
+	In 1931 Paul Dirac found a way around this <Cite
 		k="dirac1931"
-	/>. In 1975 Tai Tsun Wu and Chen Ning Yang gave it its cleanest form <Cite k="wu-yang1975" />, with two patches: use
-	one potential \(\mathbf A_N\) on the northern patch
-	and another, \(\mathbf A_S\), on the southern patch. On the overlap, the two describe the same field, so they differ by a
-	gradient,
+	/>, and in 1975 Tai Tsun Wu and Chen Ning Yang gave it its cleanest form <Cite k="wu-yang1975" />: do as a map-maker does, and use two
+	patches. Take one potential \(\mathbf A_N\) on the northern patch and another, \(\mathbf A_S\), on the southern patch. On the overlap
+	the two describe the same field, so they differ by a gradient,
 	\[ \mathbf A_N - \mathbf A_S = \nabla\chi, \qquad \chi = 2g\varphi, \]
-	(here \(\chi\) is a function, not the Euler characteristic). The gradient has one value at each point, but \(\chi\) itself
-	grows by \(4\pi g\), exactly the flux of the monopole, each time you go around the equator. The wavefunctions of a particle of
-	charge \(q\) in the two descriptions differ by a phase, \(\psi_N = e^{iq\chi/\hbar}\,\psi_S\) (in units where the speed of
-	light is \(1\)).
+	(here \(\chi\) is a function, not the Euler characteristic). The gradient has one value at each point. But \(\chi\) itself is a
+	staircase like those of <Ref to="cohomology/cochains" />: each time you go around the equator it has grown by \(4\pi g\), the flux
+	of the monopole.
+</p>
+
+<p>
+	What does a particle make of two potentials? In quantum mechanics a particle is described by a complex number at every point, its
+	<em>wavefunction</em> \(\psi\) (the Greek letter psi). The potential shifts the phase of this number. So a particle of charge \(q\)
+	has one wavefunction for each of the two descriptions, and on the overlap they differ by a phase,
+	\(\psi_N = e^{iq\chi/\hbar}\,\psi_S\). Here \(\hbar\), read “h-bar”, is Planck’s constant divided by \(2\pi\), and we use units in
+	which the speed of light is \(1\). You know this pattern. Two patches, two sets of coordinates, a transition function: the
+	wavefunction of the particle is not a function on the sphere but a section of a complex line bundle.
 </p>
 
 <Figure num="4.8.9" title="A monopole in two patches" hint="Change the charge · let it take any value · drag to rotate">
@@ -1070,12 +1176,15 @@
 </Figure>
 
 <p>
-	A wavefunction must have a single value at each point, so the phase \(e^{iq\chi/\hbar} = e^{i(2qg/\hbar)\varphi}\) must
-	come back to itself after one turn around the equator. That forces
+	Now the transition function must do what all transition functions do: have a single value at each point. The phase
+	\(e^{iq\chi/\hbar} = e^{i(2qg/\hbar)\varphi}\) must come back to itself after one turn around the equator. That forces
 	\[ \frac{2qg}{\hbar} = n \in \Z. \]
-	This is <dfn>Dirac’s quantisation condition</dfn>, and it is exactly the statement that the transition function is a
-	map of winding number \(n\): the monopole is a complex line bundle over the sphere with Chern number \(n\). Now
-	follow the consequence. If a single magnetic monopole exists anywhere in the universe, every electric charge \(q\)
+	This is <dfn>Dirac’s quantisation condition</dfn>. In our language it says that the transition function is a
+	map of winding number \(n\), so that the monopole is a complex line bundle over the sphere with Chern number \(n\).
+</p>
+
+<p>
+	Now follow the consequence. If a single magnetic monopole exists anywhere in the universe, every electric charge \(q\)
 	must be a whole multiple of \(\hbar/2g\): <em>electric charge is quantised</em>, as it is observed to be. No monopole has
 	ever been found, so the explanation stays conditional, and physicists still hunt for monopoles in cosmic rays and in
 	particle colliders.
@@ -1083,19 +1192,20 @@
 
 <Warning title="Simplifications">
 	<p>
-		We used units with the speed of light equal to \(1\) and have not distinguished between conventions (Gaussian, SI) or
-		tracked signs, which vary between books; in Gaussian units the condition reads \(qg = n\hbar c/2\). The phase
-		\(e^{iq\chi/\hbar}\) is the essential physics, but deriving it properly needs the gauge principle of quantum mechanics.
+		We used units with the speed of light equal to \(1\), and have not distinguished between conventions (Gaussian, SI) or
+		tracked signs, which vary between books; in Gaussian units the condition reads \(qg = n\hbar c/2\). That the potential shifts the
+		phase by the factor \(e^{iq\chi/\hbar}\) is physics, and we have only stated it; deriving it needs the gauge principle of quantum
+		mechanics.
 	</p>
 </Warning>
 
 <History title="A man of few words" people="dirac">
 	<p>
-		The son of a Swiss teacher of French in Bristol, who allowed only French at the dinner table, he first studied electrical engineering,
-		because he thought the only career open to a mathematician was school teaching. By 1928 he had found the equation of the electron
-		that joins quantum mechanics to relativity, and in 1932 he became Lucasian Professor at Cambridge, in Newton’s old chair. A whole
-		folklore grew up around his literal-mindedness: told at dinner that it was windy, he left the table, looked out of the door, came back
-		and agreed that it was. He once said: “I was taught at school never to start a sentence without knowing the end of it”
+		Paul Dirac was the son of a Swiss teacher of French in Bristol, who allowed only French at the dinner table. He first studied electrical
+		engineering, because he thought the only career open to a mathematician was school teaching. By 1928 he had found the equation of the
+		electron that joins quantum mechanics to relativity, and in 1932 he became Lucasian Professor at Cambridge, in Newton’s old chair. A
+		whole folklore grew up around his literal-mindedness. Told at dinner that it was windy, he left the table, looked out of the door, came
+		back and agreed that it was. He once said: “I was taught at school never to start a sentence without knowing the end of it”
 		<Cite k="oconnor-robertson-dirac" />.
 	</p>
 </History>
@@ -1103,50 +1213,71 @@
 <h3>Berry’s phase</h3>
 
 <p>
-	Take a quantum system that depends on some external knobs — a spin sitting in a magnetic field whose direction you can
+	Take a quantum system that depends on some external knobs, such as a spin sitting in a magnetic field whose direction you can
 	turn. Turn the knobs slowly around a loop and back. The system ends where it started, except for a phase, and in 1984
 	Michael Berry showed that part of this phase is <em>geometric</em>: it depends only on the loop of knob settings, not on
 	how fast you went around <Cite k="berry1984" />. For a spin-\(\frac12\) particle it is, up to sign, half the solid angle swept out
-	by the direction of the field. Barry Simon recognised in 1983, having seen Berry’s work before publication, that this
-	phase is the <em>holonomy</em> of a connection on a complex line bundle over the space of knob settings: the phase a
-	fibre picks up when it is carried around a loop <Cite k="simon1983" />. Its curvature, the <dfn>Berry curvature</dfn>,
-	integrates over a closed surface of settings to \(2\pi\) times a Chern number. For the spin it is the field of a monopole of strength
-	\(\frac12\) sitting at the setting where the field vanishes: Dirac’s monopole, reappearing in the space of parameters.
+	by the direction of the field.
+</p>
+
+<p>
+	Barry Simon had seen Berry’s work before it was published, and in 1983 he recognised what this phase is. Over every knob setting
+	stands a complex line, the possible states of the system. The lines form a bundle over the space of settings, with a connection, and
+	Berry’s phase is its <em>holonomy</em>: the phase a fibre picks up when it is carried around a loop <Cite k="simon1983" />. The
+	curvature of the connection, the <dfn>Berry curvature</dfn>, integrates over a closed surface of settings to \(2\pi\) times a Chern
+	number. For the spin it is the field of a monopole of strength \(\frac12\), sitting at the setting where the magnetic field vanishes.
+	Nobody has ever found Dirac’s monopole in space, but here it is in the space of parameters.
 </p>
 
 <h3>The quantum Hall effect and topological matter</h3>
 
 <p>
-	In 1980 Klaus von Klitzing measured the Hall resistance of a thin layer of electrons in a strong magnetic field at very
-	low temperature and found plateaus at the values \(h/(\nu e^2)\), with \(\nu\) a whole number <Cite
-		k="klitzing1980"
-	/>, so precisely reproducible that the effect now serves as the international standard of electrical resistance. In
-	1982 David Thouless, Mahito Kohmoto, Peter Nightingale and Marcel den Nijs (TKNN) explained the integers for electrons
+	In 1980 Klaus von Klitzing sent a current through a thin layer of electrons, in a strong magnetic field and at a very
+	low temperature, and measured the <em>Hall resistance</em>: the voltage across the current, divided by the current. Instead of varying
+	smoothly it stayed on plateaus, at the values \(h/(\nu e^2)\) <Cite k="klitzing1980" />. Here \(h\) is Planck’s constant, \(e\) is the
+	charge of the electron, and \(\nu\) (the Greek letter nu) is a whole number. The plateaus are so precisely reproducible that they
+	now serve as the international standard of electrical resistance.
+</p>
+
+<p>
+	In 1982 David Thouless, Mahito Kohmoto, Peter Nightingale and Marcel den Nijs (TKNN) explained the whole numbers for electrons
 	in a crystal <Cite k="tknn1982" />, and the following year Simon recognised their formula as a Chern number. The
-	possible momenta of an electron in a crystal form a torus (the <em>Brillouin zone</em>), each filled band of electron
-	states is a complex line bundle over that torus, and the Hall conductance is
+	possible momenta of an electron in a crystal form a torus (the <em>Brillouin zone</em>). The states of the electrons come in bands, and
+	each filled band is a complex line bundle over that torus. The Hall conductance, one divided by the Hall resistance, is
 	\[ \sigma_{xy} = \frac{e^2}{h}\sum_{\text{filled bands}} C_n, \]
 	where \(C_n\) is the Chern number of the \(n\)-th band (signs depend on conventions). In units of \(e^2/h\), a number
-	read off a laboratory instrument is a sum of characteristic numbers.
+	read off a laboratory instrument is a sum of Chern numbers.
 </p>
 
 <p>
 	In 1988 Duncan Haldane showed that a suitably designed crystal could have bands with nonzero Chern number even without
-	an overall magnetic field — a <em>Chern insulator</em> <Cite k="haldane1988" />. Since about 2005, related invariants
-	(not Chern numbers, but \(\Z/2\)-valued cousins suited to materials with time-reversal symmetry) have been found and
-	observed in the materials called <dfn>topological insulators</dfn>, which insulate in their interior but conduct along
-	their surfaces <Cite k="hasan-kane2010" />. In 2016 the Nobel Prize in Physics went to Thouless, Haldane and J.
+	an overall magnetic field; such a crystal is now called a <em>Chern insulator</em> <Cite k="haldane1988" />. Since about 2005, related
+	invariants have been found and observed in the materials called <dfn>topological insulators</dfn>, which insulate in their interior but
+	conduct along their surfaces. (They are not Chern numbers but cousins with values in \(\Z/2\), suited to materials with time-reversal
+	symmetry <Cite k="hasan-kane2010" />.) In 2016 the Nobel Prize in Physics went to Thouless, Haldane and J.
 	Michael Kosterlitz “for theoretical discoveries of topological phase transitions and topological phases of matter”
 	<Cite k="nobel2016" />.
 </p>
 
 <KeyIdea title="Why physicists care">
 	<p>
-		An integer cannot change a little. If a physical quantity is a characteristic class — a Chern number, a winding number
-		— then impurities, imperfections and noise, as long as they deform the system only slightly, cannot change it at all. That is
+		An integer cannot change a little. If a physical quantity is a characteristic number, such as a Chern number or a winding number,
+		then impurities, imperfections and noise, as long as they deform the system only slightly, cannot change it at all. This is
 		why the quantum Hall plateaus are flat, and why topology has become a design principle for robust physics.
 	</p>
 </KeyIdea>
+
+<p>
+	That is the end of Part IV. It began with a staircase that climbs for ever and gets nowhere, and it ends with a whole number read off an
+	instrument in a laboratory. In between we asked one question again and again: when measurements are right in every small place, do they
+	fit together into one whole? The answer was always a class in a quotient, and it was zero if they did.
+</p>
+
+<p>
+	Cochains, forms, sheaves, bundles: they have one more thing in common. Every one of them is carried backwards along maps, and again and
+	again in this book it was a map, not a shape, that proved the theorem. We have looked at shapes for a long time. It is time to
+	look at the arrows between them. Part V begins there, with <Ref to="big-picture/categories" />.
+</p>
 
 <h2 id="exercises">Exercises</h2>
 
@@ -1172,8 +1303,8 @@
 
 <Exercise level={2} title="Water running down a double torus">
 	<p>
-		Stand a torus on its end (its hole facing you) and let water run down it; then do the same with a double torus. Find the
-		zeros of the flow, their indices, and check Poincaré–Hopf.
+		Stand a torus on its end, with its hole facing you, and let water run down it; then do the same with a double torus. Find the
+		zeros of the flow and their indices, and check Poincaré–Hopf.
 	</p>
 	{#snippet solution()}
 		<p>
@@ -1186,22 +1317,21 @@
 
 <Exercise level={1} title="Defects of polyhedra">
 	<p>
-		(a) Check that the total angle defect of a regular octahedron and of a regular icosahedron is \(4\pi\). (b) A “picture
-		frame” torus is made by cutting a square hole through a thick square slab. Its outer box has 8 corners, each with three
-		right angles; at each of the 8 corners of the hole, two faces of the hole meet the top or bottom face, which has an
-		angle of \(270^\circ\) there. Find the total defect.
+		In <Ref to="topology/euler-characteristic" /> you added up defects in degrees. Now use radians. (a) Check that the total angle defect of
+		a regular icosahedron is \(4\pi\). (b) A plain “picture frame” torus is made by cutting a square hole straight through a thick square slab. Its
+		outer box has 8 corners, each with three right angles; at each of the 8 corners of the hole, two faces of the hole meet the top or
+		bottom face, which has an angle of \(270^\circ\) there. Find the total defect.
 	</p>
 	{#snippet solution()}
 		<p>
-			(a) Octahedron: 6 vertices, four equilateral triangles each, defect \(2\pi - 4\pi/3 = 2\pi/3\), total \(4\pi\).
-			Icosahedron: 12 vertices, five triangles each, defect \(2\pi - 5\pi/3 = \pi/3\), total \(4\pi\).
+			(a) 12 vertices with five equilateral triangles at each: defect \(2\pi - 5\pi/3 = \pi/3\), total \(4\pi\).
 		</p>
 		<p>
 			(b) Outer corners: defect \(2\pi - 3\cdot\pi/2 = \pi/2\) each, \(8\cdot\pi/2 = 4\pi\). Inner corners: angles
 			\(\pi/2 + \pi/2 + 3\pi/2 = 5\pi/2\), defect \(-\pi/2\) each, \(8\cdot(-\pi/2) = -4\pi\). Total \(0 = 2\pi\chi(T^2)\).
-			(The faces here are not all triangles, and the top face is not even a disk, but cutting the faces into flat triangles
+			(The faces here are not triangles, and the top face is not even a disk. But cutting the faces into flat triangles
 			does not change the angle sums at the corners, and any new vertices inside a face or on an edge have angles adding up
-			to exactly \(2\pi\), defect \(0\).)
+			to \(2\pi\), defect \(0\).)
 		</p>
 	{/snippet}
 </Exercise>
@@ -1214,7 +1344,7 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			(a) Excess \(3\cdot\pi/2 - \pi = \pi/2\), so the area is \(\frac{\pi}{2}R^2\) — one eighth of the sphere’s area
+			(a) Excess \(3\cdot\pi/2 - \pi = \pi/2\), so the area is \(\frac{\pi}{2}R^2\), one eighth of the sphere’s area
 			\(4\pi R^2\). (b) Excess \(= \text{area}/R^2 = 10^6 / 6371^2 \approx 0.0246\) radians \(\approx 1.41^\circ\).
 		</p>
 	{/snippet}
@@ -1222,29 +1352,29 @@
 
 <Exercise level={2} title="Zeros of sections">
 	<p>
-		Suppose a section of a line bundle over the circle crosses zero transversally — changing sign — at each of its zeros.
+		Suppose a section of a line bundle over the circle crosses zero transversally (it changes sign) at each of its zeros.
 		Show that it has an even number of zeros on the cylinder and an odd number on the Möbius band.
 	</p>
 	{#snippet solution()}
 		<p>
-			Transversal zeros are isolated, so there are finitely many of them; cut the circle open at a point where the section
+			Transversal zeros are isolated, so there are finitely many of them. Cut the circle open at a point where the section
 			is not zero, and write the section as a function \(s\) on \([0, 2\pi]\) with \(s(0)\ne 0\). Each zero is a change
-			of sign, so the number of zeros is even exactly when \(s(2\pi)\) has the same sign as \(s(0)\). On the cylinder
-			\(s(2\pi) = s(0)\): even. On the Möbius band \(s(2\pi) = -s(0)\): odd — in particular, never zero.
+			of sign, so the number of zeros is even if \(s(2\pi)\) has the same sign as \(s(0)\), and odd if it has the opposite sign.
+			On the cylinder \(s(2\pi) = s(0)\): even. On the Möbius band \(s(2\pi) = -s(0)\): odd, so there is always at least one.
 		</p>
 	{/snippet}
 </Exercise>
 
 <Exercise level={2} title="Total curvature">
 	<p>
-		(a) What is the total curvature of a closed orientable surface of genus \(3\)? (b) A dumbbell — two balls joined by a
-		thin neck — is a deformed sphere. Where on it is the curvature negative, and why must there be such a place?
+		(a) What is the total curvature of a closed orientable surface of genus \(3\)? (b) A dumbbell, two balls joined by a
+		thin neck, is a deformed sphere. Where on it is the curvature negative, and why must there be such a place?
 	</p>
 	{#snippet solution()}
 		<p>
-			(a) \(\chi = 2 - 2\cdot 3 = -4\), so \(\iint K\,dA = -8\pi\). (b) Around the neck the surface curves like a saddle:
-			around the neck it is bent one way and along it the other, so \(K \lt 0\). It must happen somewhere: the two nearly
-			round balls already contribute almost \(4\pi\) each, but the total must be exactly \(4\pi\), so the neck must
+			(a) \(\chi = 2 - 2\cdot 3 = -4\), so \(\iint K\,dA = -8\pi\). (b) At the neck the surface is a saddle: it bends one way around
+			the neck and the other way along it, so \(K \lt 0\). It has to happen somewhere. The two nearly
+			round balls already contribute almost \(4\pi\) each, but the total must be \(4\pi\), so the neck must
 			contribute about \(-4\pi\).
 		</p>
 	{/snippet}
@@ -1253,7 +1383,7 @@
 <Exercise level={3} title="Dirac’s argument">
 	<p>
 		Suppose a monopole of strength \(g \neq 0\) exists and particles of charges \(q_1\) and \(q_2\) both satisfy Dirac’s condition
-		\(2q_k g/\hbar \in \Z\). Show that every charge is a whole multiple of a smallest unit, and identify the unit. Why does
+		\(2q_k g/\hbar \in \Z\). Show that every charge is a whole multiple of one and the same unit, and find the unit. Why does
 		the argument need only <em>one</em> monopole in the whole universe?
 	</p>
 	{#snippet solution()}
@@ -1295,26 +1425,33 @@
 		</li>
 		<li>
 			A <strong>section</strong> chooses a vector in every fibre. Every section of the Möbius band vanishes somewhere
-			(intermediate value theorem); a line bundle is trivial exactly when it has a nowhere-zero section. Its twist is
+			(intermediate value theorem); a line bundle is trivial if and only if it has a nowhere-zero section. Its twist is
 			<span class="nw">\(w_1\in H^1(B;\Z/2)\)</span>.
 		</li>
 		<li>
 			Zeros of vector fields have <strong>indices</strong> (winding numbers): source, sink, centre \(+1\), saddle \(-1\).
 			<strong>Poincaré–Hopf</strong>: the indices of any field on a closed surface add up to \(\chi(M)\); proof idea: a
-			triangulation flow has total <span class="nw">\(V - E + F\)</span>. The <strong>Euler class</strong> packages this as a cohomology class.
+			triangulation flow has total <span class="nw">\(V - E + F\)</span>.
 		</li>
 		<li>
-			<strong>Curvature</strong>: \(\kappa = d\theta/ds\) for curves, \(K = k_1k_2\) for surfaces (intrinsic, by the Theorema
+			Zeros of sections of any oriented plane bundle over an oriented surface can be counted in the same way. The count is the
+			<strong>Euler class</strong>; \(e(TM) = \chi(M)\).
+		</li>
+		<li>
+			<strong>Curvature</strong>: \(\kappa = d\theta/ds\) for curves, \(K = k_1k_2\) for surfaces (measurable from inside, by the Theorema
 			Egregium). Geodesic triangles have angle excess \(\iint_T K\,dA\).
 		</li>
 		<li>
-			<strong>Gauss–Bonnet</strong>: \(\iint_M K\,dA = 2\pi\chi(M)\), exactly true for angle defects of any triangulated
-			surface; curvature represents the Euler class (Chern–Weil).
+			<strong>Gauss–Bonnet</strong>: \(\iint_M K\,dA = 2\pi\chi(M)\), and the angle defects of any surface made of flat triangles add up to
+			the same number. Curvature represents the Euler class (Chern–Weil).
 		</li>
 		<li>
 			<strong>Chern classes</strong>: complex line bundles over \(S^2\) are classified by the winding number \(n\) of a
-			transition function \(e^{in\varphi}\), their Chern number: the count of zeros of a section. Physics: Dirac’s monopole (charge quantisation), Berry’s phase, and the quantum
-			Hall effect, where the measured conductance, in units of \(e^2/h\), is a sum of Chern numbers.
+			transition function \(e^{in\varphi}\). This is their Chern number, the count of zeros of a section.
+		</li>
+		<li>
+			<strong>Physics</strong>: Dirac’s monopole (one would be enough to make electric charge come in whole units), Berry’s phase, and the
+			quantum Hall effect, where the measured conductance, in units of \(e^2/h\), is a sum of Chern numbers.
 		</li>
 	</ul>
 </Recap>

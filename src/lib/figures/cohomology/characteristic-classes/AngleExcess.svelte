@@ -204,8 +204,8 @@
 	camera={{ position: [3.3, 2.6, 3.3], target: [0, 0.1, 0], fov: 40 }}
 	controls={{ autoRotate: false }}
 	label={t(
-		'A triangle on a sphere whose sides are arcs of great circles. Its three angles are shown; they add up to more than 180 degrees, by exactly the area of the triangle divided by the square of the radius.',
-		'مثلثی روی کره که ضلع‌هایش کمان‌هایی از دایره‌های عظیمه‌اند. سه زاویه‌اش نوشته شده است. مجموعشان از ۱۸۰ درجه بیشتر است و مازادش درست برابر است با مساحت مثلث بخش بر مربع شعاع.'
+		'A triangle on a sphere whose sides are arcs of great circles. Its three angles are shown; they add up to more than 180 degrees, and the excess is the area of the triangle divided by the square of the radius.',
+		'مثلثی روی کره که ضلع‌هایش کمان‌های دایره‌های عظیمه‌اند. سه زاویه‌اش نوشته شده. جمعشان از ۱۸۰ درجه بیشتر است، به اندازهٔ مساحت مثلث تقسیم بر مربع شعاع.'
 	)}
 />
 
@@ -220,7 +220,7 @@
 	<div class="note">
 		{t('The triangle covers', 'این مثلث')} {dec((100 * area) / (4 * Math.PI), 1)}{t(
 			'% of the sphere. The two numbers move together, always equal.',
-			'٪ از کره را می‌پوشاند. دو عددِ بالا با هم تغییر می‌کنند و همیشه برابرند.'
+			'٪ از کره را می‌پوشاند. دو عددِ بالا با هم عوض می‌شوند و همیشه برابرند.'
 		)}
 	</div>
 </div>

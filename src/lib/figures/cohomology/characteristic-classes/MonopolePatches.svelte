@@ -176,13 +176,13 @@
 		controls={{ autoRotate: true, autoRotateSpeed: -0.35 }}
 		label={t(
 			'A magnetic monopole at the centre of a sphere, with field lines streaming out. The sphere is covered by a northern and a southern patch which overlap in a band. Around the equator an arrow turns n times, showing the phase that relates the two patches.',
-			'تک‌قطبیِ مغناطیسی در مرکز کره با خط‌های میدان که از آن بیرون می‌زنند. دو وصلهٔ شمالی و جنوبی کره را می‌پوشانند و در نواری هم‌پوشانی دارند. پیکانی گرداگردِ استوا n بار می‌چرخد و فازی را نشان می‌دهد که دو وصله را به هم مربوط می‌کند.'
+			'یک تک‌قطبیِ مغناطیسی وسطِ کره، با خط‌های میدان که از آن بیرون می‌زنند. وصلهٔ شمالی و وصلهٔ جنوبی کره را می‌پوشانند و در یک نوار هم‌پوشانی دارند. دورِ استوا پیکانی n بار می‌چرخد و فازی را نشان می‌دهد که دو وصله را به هم وصل می‌کند.'
 		)}
 	/>
 	<Svg
 		viewBox="0 0 {W} 78"
 		maxHeight={104}
-		label={t('The phase drawn as an arrow on a row of clocks, from longitude 0 to longitude 2π.', 'فاز به‌صورتِ عقربه‌ای روی ردیفی از ساعت‌ها، از طول جغرافیاییِ صفر تا یک دورِ کامل.')}
+		label={t('The phase drawn as an arrow on a row of clocks, from longitude 0 to longitude 2π.', 'فاز، مثل عقربه‌ای روی ردیفی از ساعت‌ها، از طول جغرافیاییِ ۰ تا \u20662π\u2069.')}
 	>
 		<line x1={X(0)} x2={X(STEPS)} y1="26" y2="26" stroke="rgba(235,229,213,0.25)" />
 		{#each clocks as c, k (k)}
@@ -213,16 +213,16 @@
 		</div>
 		<div class={integer ? 'ok' : 'bad'}>
 			{#if n === 0}
-				{t('No monopole: the two patches agree on the overlap, and one potential serves the whole sphere.', 'تک‌قطبی‌ای در کار نیست: دو وصله در هم‌پوشانی یکی‌اند و یک پتانسیل برای همهٔ کره بس است.')}
+				{t('No monopole: the two patches agree on the overlap, and one potential serves the whole sphere.', 'تک‌قطبی نداریم: دو وصله در هم‌پوشانی فرقی ندارند و یک پتانسیل برای همهٔ کره کافی است.')}
 			{:else if integer}
 				{t(
 					`The arrow makes ${Math.abs(n)} full turn${Math.abs(n) === 1 ? '' : 's'}${n < 0 ? ' backwards' : ''} and comes home as it left, so the two patches fit together. The Chern number is ${fmtN(n)}.`,
-					`پیکان ${Math.abs(n) === 1 ? 'یک' : num(Math.abs(n))} دورِ کامل ${n < 0 ? 'وارونه ' : ''}می‌زند و همان‌طور که رفته بود بازمی‌گردد؛ پس دو وصله با هم جور می‌شوند. عدد چرن ${dec(n, 0)} است.`
+					`پیکان ${Math.abs(n) === 1 ? 'یک' : num(Math.abs(n))} دورِ کامل ${n < 0 ? 'برعکس ' : ''}می‌زند و همان‌طور که رفته بود برمی‌گردد؛ پس دو وصله با هم جور می‌شوند. عدد چرن ${dec(n, 0)} است.`
 				)}
 			{:else}
 				{t(
 					`After one trip around the equator the arrow is ${off.toFixed(0)}° away from where it started: the phase has two values at one point. Quantum mechanics forbids this charge.`,
-					`پیکان پس از یک دور گشتن بر استوا \u2066${num(off.toFixed(0))}°\u2069 با جای نخستش فاصله دارد: فاز در یک نقطه دو مقدار گرفته است. مکانیک کوانتومی چنین باری را روا نمی‌دارد.`
+					`پیکان بعد از یک دور گشتن روی استوا \u2066${num(off.toFixed(0))}°\u2069 با جای اولش فاصله دارد: فاز در یک نقطه دو مقدار دارد. مکانیک کوانتومی چنین باری را قبول نمی‌کند.`
 				)}
 			{/if}
 		</div>

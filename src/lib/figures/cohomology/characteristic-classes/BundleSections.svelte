@@ -145,13 +145,13 @@
 	controls={{ autoRotate: false }}
 	label={t(
 		'A band around a circle made of short line segments (fibres): a cylinder, or a Möbius band whose fibres turn half a turn. A golden curve picks one point in each fibre; rose dots mark where it crosses the middle (zero).',
-		'نواری گرداگردِ یک دایره که از پاره‌خط‌های کوتاه (تارها) ساخته شده است: یک استوانه، یا یک نوار موبیوس که تارهایش نیم‌دور می‌چرخند. خمی طلایی از هر تار یک نقطه برمی‌دارد و نقطه‌های صورتی نشان می‌دهند که کجا از میانهٔ تار (صفر) می‌گذرد.'
+		'نواری دورِ یک دایره که از پاره‌خط‌های کوتاه (تارها) درست شده است: استوانه، یا نوار موبیوس که تارهایش نیم‌دور می‌چرخند. یک منحنیِ طلایی از هر تار یک نقطه انتخاب می‌کند، و نقطه‌های صورتی جاهایی‌اند که از وسطِ تار (صفر) رد می‌شود.'
 	)}
 />
 </div>
 
 <div class="strip">
-	<Svg bind:svg={svgEl} viewBox="0 34 {VW} 236" maxHeight={270} label={t('The band cut open along one fibre and laid flat, with the section drawn as a curve through draggable points.', 'نوار که از یکی از تارها بریده و پهن شده است؛ مقطع خمی است که از نقطه‌های کشیدنی می‌گذرد.')} onpointermove={move} onpointerup={up} onpointerleave={up}>
+	<Svg bind:svg={svgEl} viewBox="0 34 {VW} 236" maxHeight={270} label={t('The band cut open along one fibre and laid flat, with the section drawn as a curve through draggable points.', 'همان نوار که از روی یک تار بریده و پهن شده است. مقطع یک منحنی است که از چند نقطه می‌گذرد، و نقطه‌ها را می‌شود کشید.')} onpointermove={move} onpointerup={up} onpointerleave={up}>
 		<rect x={SX0} y={SY0} width={SX1 - SX0} height={SY1 - SY0} fill="rgba(116,169,255,0.07)" stroke="rgba(116,169,255,0.35)" />
 		<line x1={SX0} y1={sy(0)} x2={SX1} y2={sy(0)} stroke="rgba(251,246,232,0.45)" stroke-dasharray="5 5" />
 		<!-- gluing arrows on the two cut edges -->
@@ -167,10 +167,10 @@
 		<text x={(SX0 + SX1) / 2} y={SY1 + 44} text-anchor="middle" class="t-ui" style={narrow ? 'font-size: 13.5px; letter-spacing: 0.04em' : undefined}>
 			{twisted
 				? narrow
-					? t('RIGHT EDGE GLUED TO LEFT, UPSIDE DOWN', 'لبهٔ راست وارونه به لبهٔ چپ چسبیده است')
-					: t('THE RIGHT EDGE IS GLUED TO THE LEFT EDGE UPSIDE DOWN', 'لبهٔ راست، وارونه، به لبهٔ چپ چسبیده است')
+					? t('RIGHT EDGE GLUED TO LEFT, UPSIDE DOWN', 'لبهٔ راست سروته به لبهٔ چپ چسبیده')
+					: t('THE RIGHT EDGE IS GLUED TO THE LEFT EDGE UPSIDE DOWN', 'لبهٔ راست سروته به لبهٔ چپ چسبیده است')
 				: narrow
-					? t('RIGHT EDGE GLUED TO LEFT AS IT IS', 'لبهٔ راست به لبهٔ چپ چسبیده است')
+					? t('RIGHT EDGE GLUED TO LEFT AS IT IS', 'لبهٔ راست به لبهٔ چپ چسبیده')
 					: t('THE RIGHT EDGE IS GLUED TO THE LEFT EDGE AS IT IS', 'لبهٔ راست، همان‌طور که هست، به لبهٔ چپ چسبیده است')}
 		</text>
 		{#if twisted}
@@ -190,19 +190,19 @@
 
 <div class="readout ui" aria-live="polite">
 	{#if zeros.length === 0}
-		<span class="ok">{t('No zeros: a section that never vanishes. The cylinder is a trivial bundle.', 'بی‌صفر: مقطعی که هیچ‌جا صفر نمی‌شود. استوانه کلافی بدیهی است.')}</span>
+		<span class="ok">{t('No zeros: a section that never vanishes. The cylinder is a trivial bundle.', 'این مقطع هیچ‌جا صفر نیست. استوانه کلاف بدیهی است.')}</span>
 	{:else if twisted}
 		<span class="bad"
 			>{t(
-				`The section passes through zero ${zeros.length === 1 ? 'once' : `${zeros.length} times`}. On the Möbius band the number of crossings is always odd, so it is never none.`,
-				`مقطع ${zeros.length === 1 ? 'یک' : num(zeros.length)} بار از صفر می‌گذرد. روی نوار موبیوس شمارِ این گذرها همیشه فرد است، پس دست‌کم یکی هست.`
+				`The section passes through zero ${zeros.length === 1 ? 'once' : `${zeros.length} times`}. On the Möbius band the number of crossings is always odd, so there is always at least one.`,
+				`مقطع ${zeros.length === 1 ? 'یک' : num(zeros.length)} بار از صفر رد می‌شود. روی نوار موبیوس تعدادِ این ردشدن‌ها همیشه فرد است، پس دست‌کم یکی هست.`
 			)}</span
 		>
 	{:else}
 		<span class="meh"
 			>{t(
 				`The section passes through zero ${zeros.length} times. Lift the curve and the zeros disappear.`,
-				`مقطع ${num(zeros.length)} بار از صفر می‌گذرد. خم را بالا ببرید تا صفرها ناپدید شوند.`
+				`مقطع ${num(zeros.length)} بار از صفر رد می‌شود. منحنی را بالا بکشید تا صفرها از بین بروند.`
 			)}</span
 		>
 	{/if}

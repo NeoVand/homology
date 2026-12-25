@@ -143,7 +143,7 @@
 		maxHeight={430}
 		label={t(
 			'A closed curve through draggable points, with a comb showing how sharply it turns at each place, and a dial adding up the turning of its tangent.',
-			'خمی بسته که از چند نقطهٔ کشیدنی می‌گذرد. شانه‌ای روی آن نشان می‌دهد هر جا با چه تندی می‌پیچد و عقربه‌ای چرخشِ مماس را روی هم جمع می‌کند.'
+			'یک منحنی بسته که از چند نقطه می‌گذرد، و نقطه‌ها را می‌شود کشید. دندانه‌های یک شانه نشان می‌دهند هر جا چقدر تند می‌پیچد، و عقربه‌ای چرخشِ مماس را با هم جمع می‌کند.'
 		)}
 		onpointermove={move}
 		onpointerup={up}
@@ -180,19 +180,19 @@
 		{/if}
 		<div class="readout ui" aria-live="polite">
 			{#if !done}
-				{t('So far the tangent has turned through', 'مماس تا اینجا')} <strong class="tx">{degrees}</strong>{t('. Finish the lap: the total will be a whole number of turns.', ' چرخیده است. دور را تا آخر بروید: چرخشِ کل چند دورِ کامل خواهد بود، بی‌هیچ کسری.')}
+				{t('So far the tangent has turned through', 'مماس تا اینجا')} <strong class="tx">{degrees}</strong>{t('. Finish the lap: the total will be a whole number of turns.', ' چرخیده است. دور را تا آخر بروید: کلِ چرخش تعدادِ صحیحی دور می‌شود.')}
 			{:else}
 				{t('The tangent turns through', 'مماس روی هم')} <strong class="tx">{degrees}</strong>
 				{t('in all:', 'می‌چرخد:')} <strong class="tx">{k === 1 ? t('1', 'یک') : dec(k, 0)}</strong>
 				{t(`full turn${Math.abs(k) === 1 ? '' : 's'}.`, 'دور کامل.')}
 				{#if k === 1}
-					{t('So it is for every simple closed curve traversed anticlockwise.', 'برای هر خمِ بستهٔ ساده که پادساعتگرد پیموده شود همین است.')}
+					{t('So it is for every simple closed curve traversed anticlockwise.', 'برای هر منحنی بستهٔ ساده که پادساعتگرد طی شود همین است.')}
 				{:else if k === -1}
-					{t('So it is for every simple closed curve traversed clockwise.', 'برای هر خمِ بستهٔ ساده که ساعتگرد پیموده شود همین است.')}
+					{t('So it is for every simple closed curve traversed clockwise.', 'برای هر منحنی بستهٔ ساده که ساعتگرد طی شود همین است.')}
 				{:else if k === 0}
-					{t('The left turns and the right turns cancel exactly, as for a figure eight.', 'پیچ‌های چپ و راست درست یکدیگر را خنثی می‌کنند، مانندِ هشتِ لاتین.')}
+					{t('The left turns and the right turns cancel, as for a figure eight.', 'پیچ‌های چپ و راست همدیگر را خنثی می‌کنند، مثلِ هشتِ لاتین.')}
 				{:else}
-					{t('Each extra loop adds a whole extra turn — never a fraction of one.', 'هر حلقهٔ اضافه یک دورِ کاملِ دیگر می‌افزاید، نه کسری از دور.')}
+					{t('Each extra loop adds one whole turn, never a fraction of one.', 'هر حلقهٔ اضافه یک دورِ کامل اضافه می‌کند، هیچ‌وقت نه کسری از دور.')}
 				{/if}
 			{/if}
 		</div>
@@ -206,10 +206,10 @@
 				{ value: 'eight', label: t('Figure eight', 'هشتِ لاتین') },
 				{ value: 'loop', label: t('With a loop', 'با یک حلقه') }
 			]}
-			label={t('Curve', 'خم')}
+			label={t('Curve', 'منحنی')}
 			onchange={(v) => load(v)}
 		/>
-		<Timeline bind:value={drive} duration={7} from={t('start', 'آغاز')} to={t('one lap', 'یک دور')} label={t('Driving around the curve', 'راندن دورِ خم')} />
+		<Timeline bind:value={drive} duration={7} from={t('start', 'شروع')} to={t('one lap', 'یک دور')} label={t('Driving around the curve', 'یک دور رانندگی دورِ منحنی')} />
 	</Controls>
 </div>
 
