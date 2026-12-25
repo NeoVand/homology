@@ -220,7 +220,7 @@
 </p>
 \[ B(x, r) = \setb{y \in X}{d(y, x) < r}. \]
 <p>
-	(Read this as “the set of all \(y\) in \(X\) such that the distance from \(y\) to \(x\) is less than \(r\)”.) With the
+	(Read this as “the set of all \(y\) in \(X\) such that the distance from \(y\) to \(x\) is less than \(r\)”. The letters are for “ball”, “radius” and “distance”.) With the
 	straight-line distance in the plane, \(B(x, r)\) is a round disk without its rim. It is called “open” because the rim, where the
 	distance equals \(r\), is left out. With the taxicab distance the same formula gives a diamond, and with the max distance
 	a square. On the real line, \(B(x, r)\) is the interval from \(x - r\) to \(x + r\), endpoints excluded. With the discrete
@@ -264,7 +264,7 @@
 
 <Example title="Intervals">
 	<p>
-		On the real line, the open interval \((0, 1)\) (all numbers strictly between \(0\) and \(1\)) is open: a point \(x\) in it is
+		On the real line, the <Term t="interval">open interval</Term> \((0, 1)\) (all numbers strictly between \(0\) and \(1\)) is open: a point \(x\) in it is
 		at distance \(\min(x, 1 - x)\), the smaller of \(x\) and \(1 - x\), from the nearer end, and the ball with that radius stays
 		inside. The closed interval \([0, 1]\) (now \(0\) and \(1\) are included) is not open, because the point \(0\) has no room on
 		its left. The half-open interval \([0, 1)\) is not open either, for the same reason.

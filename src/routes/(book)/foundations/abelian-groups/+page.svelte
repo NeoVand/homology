@@ -114,7 +114,7 @@
 		In <Ref to="homology/chains" /> a loop on a shape will be written as a formal sum of edges, such as \(a + b - c\),
 		and there will be a homomorphism that finds the boundary of such a sum. Homology is then a quotient group, \(H_k = Z_k / B_k\):
 		the cycles, with the boundaries collapsed to zero. It is the same collapse that you will perform by hand in the first
-		figure. (\(Z_k\) is not a clock. The letter stands for <em>Zyklus</em>, the German word for a cycle.)
+		figure. (The \(B\) is for “boundary”. The \(Z\) has nothing to do with the integers \(\Z\): it is for <em>Zyklus</em>, the German word for a cycle.)
 	</p>
 	<p>
 		The big theorem of this chapter says what the answer can look like. Every homology group of a finite shape looks like

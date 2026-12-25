@@ -164,7 +164,7 @@
 
 <p>
 	Everything in this chapter is built out of one simple object, which you met in <Ref to="topology/spaces" />: the path. We write
-	\(I = [0,1]\) for the unit interval, the set of all real numbers from \(0\) to \(1\), both ends included. Think of \(I\) as a clock:
+	\(I = [0,1]\) for the <Term t="unit-interval">unit interval</Term>, the set of all real numbers from \(0\) to \(1\), both ends included. Think of \(I\) as a clock:
 	\(0\) is the moment we set off and \(1\) the moment we arrive.
 </p>
 

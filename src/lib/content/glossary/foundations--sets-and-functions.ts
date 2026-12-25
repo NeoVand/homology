@@ -28,6 +28,30 @@ export const entries: GlossaryEntry[] = [
 		see: ['set', 'subset']
 	},
 	{
+		key: 'number-line',
+		term: 'Number line',
+		def: 'A straight line on which every real number has its point and every point its number: \\(0\\) somewhere, \\(1\\) a step to the right, \\(-1\\) a step to the left, \\(\\tfrac12\\) half-way between \\(0\\) and \\(1\\). It is the usual picture of \\(\\R\\).',
+		chapter,
+		anchor: 'intervals',
+		see: ['interval']
+	},
+	{
+		key: 'interval',
+		term: 'Interval (closed, open, half-open)',
+		def: 'A piece of the number line without gaps. A square bracket keeps its end, a round one leaves it out: the *closed* interval \\([a,b]\\) is all \\(x\\) with \\(a\\le x\\le b\\), the *open* interval \\((a,b)\\) all \\(x\\) with \\(a \\lt x \\lt b\\), and \\([a,b)\\) and \\((a,b]\\) are *half-open*. An interval may go on for ever, as \\([a,\\infty)\\) does.',
+		chapter,
+		anchor: 'def-interval',
+		see: ['number-line', 'unit-interval', 'open-set']
+	},
+	{
+		key: 'unit-interval',
+		term: 'Unit interval',
+		def: 'The closed interval \\(I = [0,1]\\) of all real numbers from \\(0\\) to \\(1\\), with both ends. Paths, homotopies and gluing squares are all built from it.',
+		chapter,
+		anchor: 'def-interval',
+		see: ['interval']
+	},
+	{
 		key: 'set-builder-notation',
 		term: 'Set-builder notation',
 		def: '\\(\\{x\\in X \\mid P(x)\\}\\), read “the set of all \\(x\\) in \\(X\\) such that \\(P(x)\\)”: the elements of \\(X\\) for which the statement \\(P(x)\\) is true. Some books write a colon instead of the bar.',

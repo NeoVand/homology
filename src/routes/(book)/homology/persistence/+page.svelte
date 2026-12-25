@@ -224,7 +224,7 @@
 	The strip under Figure 3.8.2 is a first step: it records the Betti numbers at every scale. (Such a graph is called a <em>Betti curve</em>.)
 	But counts are not enough. Suppose the strip showed \(b_1 = 1\) from \(r = 0.2\) to \(r = 0.9\). That could be one hole that lives the
 	whole time. It could also be one hole on \([0.2, 0.5)\) handing over to a different hole on \([0.5, 0.9)\). (An interval written
-	\([a, b)\) contains its left end \(a\) but not its right end \(b\); we use such <em>half-open</em> intervals throughout.) The numbers are the
+	\([a, b)\) contains its left end \(a\) but not its right end \(b\); we use such <Term t="interval"><em>half-open</em> intervals</Term> throughout.) The numbers are the
 	same in both cases. We have to keep track of <em>which</em> hole is which as \(r\) changes, and for that the computer needs something it can
 	compute with: a simplicial complex.
 </p>

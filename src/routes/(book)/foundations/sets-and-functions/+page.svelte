@@ -20,6 +20,8 @@
 	import Conjecture from '$lib/components/prose/Conjecture.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
+	import IntervalLine from '$lib/figures/foundations/sets-and-functions/IntervalLine.svelte';
+	import LastNumber from '$lib/figures/foundations/sets-and-functions/LastNumber.svelte';
 	import VennLab from '$lib/figures/foundations/sets-and-functions/VennLab.svelte';
 	import ProductGrid from '$lib/figures/foundations/sets-and-functions/ProductGrid.svelte';
 	import TorusProduct from '$lib/figures/foundations/sets-and-functions/TorusProduct.svelte';
@@ -173,19 +175,88 @@
 <Notation title="The number systems">
 	<p>Four sets of numbers have permanent names, written in “blackboard bold” letters:</p>
 	<ul>
-		<li>\(\N = \set{0,1,2,3,\dots}\), the <em>natural numbers</em>. (Some books start at \(1\); in this book \(\N\) includes \(0\).)</li>
-		<li>\(\Z = \set{\dots,-2,-1,0,1,2,\dots}\), the <em>integers</em> (from the German <em>Zahlen</em>, “numbers”).</li>
+		<li>\(\N = \set{0,1,2,3,\dots}\), the <em>natural numbers</em> (\(\N\) for “natural”). Some books start at \(1\); in this book \(\N\) includes \(0\).</li>
+		<li>\(\Z = \set{\dots,-2,-1,0,1,2,\dots}\), the <em>integers</em> (\(\Z\) for the German <em>Zahlen</em>, “numbers”).</li>
 		<li>\(\Q\), the <em>rational numbers</em>: fractions \(\tfrac ab\) of integers with \(b\neq0\) (\(\Q\) for “quotient”).</li>
-		<li>\(\R\), the <em>real numbers</em>: all the points of the number line, including \(\sqrt2\) and \(\pi\).</li>
+		<li>\(\R\), the <em>real numbers</em>: every number on the number line, \(\sqrt2\) and \(\pi\) among them (\(\R\) for “real”).</li>
 	</ul>
 	<p>
 		Each sits inside the next: every natural number is an integer, every integer is a fraction (\(5 = \tfrac51\)), and every
-		fraction is a real number. We also use <em>intervals</em> of real numbers: \([a,b]\) contains both endpoints, \((a,b)\) contains
-		neither, and \([a,b)\) contains \(a\) but not \(b\). An interval may also go on for ever: \([0,\infty)\) is the set of all
-		real numbers that are at least \(0\). (The sign \(\infty\), “infinity”, is not a number, so it is never included.) The
-		<em>unit interval</em> \([0,1]\) is needed so often that it has a letter of its own: \(I = [0,1]\).
+		fraction is a real number.
 	</p>
 </Notation>
+
+<h3 id="intervals">The number line and its intervals</h3>
+
+<p>
+	Draw a straight line. Mark one of its points \(0\), and mark another, a step to the right, \(1\). That settles the place of every
+	real number: \(2\) is one step further on, \(\tfrac12\) is half-way between \(0\) and \(1\), \(-1\) is one step to the left of
+	\(0\), and \(\sqrt2\) comes a little after \(1.4\). In return, every point of the line is the place of some real number. This is the
+	<dfn>number line</dfn>. It lets us think of a number as a point, and then a set of numbers is something we can look at. For the
+	first time in this book, a set has a shape.
+</p>
+
+<p>
+	The simplest shapes on the line are the pieces without gaps. Choose two numbers, say \(1\) and \(4\), and take <em>all</em> the real
+	numbers between them: \(2\) and \(3\), of course, but also \(1.5\), \(\sqrt2\), \(\pi\) and infinitely many more. Such a piece is
+	called an <em>interval</em>, and only one thing about it is still open: do the two ends themselves belong to it?
+</p>
+
+<p>
+	We know this question from everyday life. You are fifteen from the day you turn fifteen until just before the day you turn sixteen.
+	The fifteenth birthday is in, the sixteenth is out. In mathematics the shape of the bracket says which is which: a
+	<em>square</em> bracket keeps its end, a <em>round</em> one leaves it out. In years, being fifteen is \([15,16)\).
+</p>
+
+<Definition title="Interval" id="def-interval">
+	<p>Let \(a\) and \(b\) be real numbers with \(a \lt b\). The <dfn>intervals</dfn> with ends \(a\) and \(b\) are</p>
+	<ul>
+		<li>the <dfn>closed interval</dfn> \([a,b]\), all \(x\) with \(a\le x\le b\): both ends belong to it;</li>
+		<li>the <dfn>open interval</dfn> \((a,b)\), all \(x\) with \(a\lt x\lt b\): neither end belongs to it;</li>
+		<li>
+			the <dfn>half-open intervals</dfn> \([a,b)\), all \(x\) with \(a\le x\lt b\), and \((a,b]\), all \(x\) with \(a\lt x\le b\):
+			one end belongs, the other does not.
+		</li>
+	</ul>
+	<p>
+		An interval may also go on for ever: \([a,\infty)\) is the set of all \(x\ge a\), and \((-\infty,b)\) is the set of all
+		\(x\lt b\). The sign \(\infty\), “infinity”, is not a number. There is nothing there to keep, so its bracket is always round.
+	</p>
+	<p>
+		The interval \([0,1]\) is the <dfn>unit interval</dfn>. We need it so often that it has a letter of its own: \(I = [0,1]\), with
+		\(I\) for “interval”.
+	</p>
+</Definition>
+
+<Figure title="Intervals on the number line" hint="Drag an end · tap it to let it in or out · drag x" num="1.1.1">
+	<IntervalLine />
+	{#snippet caption()}
+		The notation hangs above the piece of the line it stands for, each bracket over its own end. A square bracket goes with a full
+		dot: the end is in. A round bracket goes with a hollow dot: the end is out. Put \(x\) exactly on an end and change the bracket.
+	{/snippet}
+</Figure>
+
+<p>
+	The closed and the open interval differ by two points, which no eye could ever see. Does it matter? Ask each of them for its largest
+	number. In \([0,1]\) it is \(1\). In \((0,1)\) we might try \(0.9\), but \(0.99\) is larger. So \(0.99\)? No, \(0.999\) is larger
+	still. Whichever number of the interval you name, the number half-way between yours and \(1\) is larger, and it is still in the
+	interval. So the open interval has <em>no largest number at all</em>. It stops at \(1\) without ever reaching \(1\).
+</p>
+
+<Figure title="Is there a last number before 1?" hint="Press play or drag the bar to come closer · close the interval" num="1.1.2">
+	<LastNumber />
+	{#snippet caption()}
+		We come closer and closer to the right end of the interval. Every time we are ten times closer, the picture is the same as before: one
+		more \(9\) has come out of the crowd, and there is still room between it and \(1\).
+	{/snippet}
+</Figure>
+
+<p>
+	(What if the nines never stop? Then \(0.999\dots\) is not a number just before \(1\). It <em>is</em> \(1\), written in another way.)
+	Remember these two pictures, because both will come back. In <Ref to="foundations/equivalence" /> we bend \([0,1]\) round and glue
+	its two ends together to make a circle, and for that the ends have to be there. In <Ref to="topology/spaces" /> the open interval
+	shows what an <em>open set</em> is: a set in which every point has a little room on all sides. All of topology is built on that.
+</p>
 
 <h3>Set-builder notation</h3>
 
@@ -207,13 +278,13 @@
 			\(\setb{n\in\Z}{n = 2k \text{ for some } k\in\Z}\) is “the set of integers that are twice an integer”, in other words the
 			even numbers \(\set{\dots,-4,-2,0,2,4,\dots}\).
 		</li>
+		<li>\(\setb{x\in\R}{1\le x\lt 4}\) is the half-open interval \([1,4)\) of Figure 1.1.1.</li>
 		<li>\(\setb{x\in\R}{x^2<4}\) is the set of real numbers whose square is less than \(4\): the open interval \((-2,2)\).</li>
 		<li>\(\setb{x\in\R}{x^2 = -1} = \varnothing\): no real number qualifies.</li>
 		<li>
 			\(S^1 = \setb{(x,y)\in\R^2}{x^2+y^2=1}\) is the unit circle: all points of the plane at distance \(1\) from the origin.
 			(\(\R^2\) is the plane, the set of all pairs \((x,y)\) of real numbers. By Pythagoras’s theorem the distance from
-			\((0,0)\) to \((x,y)\) is \(1\) when \(x^2+y^2=1\), and only then.) Read \(S^1\) as “S-one”. The raised \(1\) is a label
-			and not a power; it says that a circle is one-dimensional. One line of symbols holds a whole circle, and you can
+			\((0,0)\) to \((x,y)\) is \(1\) when \(x^2+y^2=1\), and only then.) Read \(S^1\) as “S-one”. The \(S\) is for “sphere”: to a mathematician a circle is a sphere too, the one-dimensional one. The raised \(1\) is a label and not a power, and it gives that dimension. One line of symbols holds a whole circle, and you can
 			dictate it over the phone.
 		</li>
 		<li>
@@ -319,7 +390,7 @@
 	<em>Venn diagram</em>: the universe is a rectangle, each set is a disk in it, and each operation shades a region.
 </p>
 
-<Figure title="A Venn diagram laboratory" hint="Choose an operation · tap a number · switch on a third set" num="1.1.1">
+<Figure title="A Venn diagram laboratory" hint="Choose an operation · tap a number · switch on a third set" num="1.1.3">
 	<VennLab />
 	{#snippet caption()}
 		The universe is \(U = \set{1,\dots,12}\), with \(A\) the even numbers and \(B\) the multiples of \(3\). Each button shades a
@@ -374,7 +445,8 @@
 	then \(\bigcup_n A_n\), “the union of all the \(A_n\)”, is the set of things lying in <em>at least one</em> \(A_n\), and
 	\(\bigcap_n A_n\), “the intersection of all the \(A_n\)”, is the set of things lying in <em>every</em> \(A_n\). For example,
 	the intervals \([\tfrac1n, 1]\) grow as \(n\) grows, and their union is \(\bigcup_{n\ge1} [\tfrac1n,1] = (0,1]\). Every number
-	between \(0\) and \(1\), however small, gets included sooner or later; \(0\) itself never does. Infinite unions return in <Ref
+	between \(0\) and \(1\), however small, gets included sooner or later; \(0\) itself never does. Each of these intervals has two
+	square brackets, and yet the union has a round one. Infinite unions return in <Ref
 		to="topology/spaces"
 	/>, where they are part of the definition of a space.
 </p>
@@ -420,7 +492,7 @@
 	</p>
 </Question>
 
-<Figure title="A × B is a grid" hint="Tap a dot · change the sizes · swap the order" num="1.1.2">
+<Figure title="A × B is a grid" hint="Tap a dot · change the sizes · swap the order" num="1.1.4">
 	<ProductGrid />
 	{#snippet caption()}
 		Every dot is an ordered pair. The dashed lines lead from a dot to its two entries, also called its coordinates. Reading off the
@@ -455,7 +527,7 @@
 	walk once round the hole, and the second does.
 </p>
 
-<Figure title="The torus is a product of two circles" hint="Turn the dials · drag the point in the square · rotate the torus" num="1.1.3">
+<Figure title="The torus is a product of two circles" hint="Turn the dials · drag the point in the square · rotate the torus" num="1.1.5">
 	<TorusProduct />
 	{#snippet caption()}
 		Each point of the torus is an ordered pair: an angle \(\theta\) on the first circle and an angle \(\varphi\) on the second.
@@ -500,7 +572,7 @@
 
 <p>The best way to see the two demands is an <em>arrow diagram</em>: dots for the elements, an arrow from each \(x\) to \(f(x)\).</p>
 
-<Figure title="Six arrow diagrams" num="1.1.4">
+<Figure title="Six arrow diagrams" num="1.1.6">
 	<MapGallery />
 	{#snippet caption()}
 		The first two diagrams are not functions: one element of \(X\) (rose) has no arrow, or two. The other four are functions, sorted
@@ -564,7 +636,7 @@
 <h2 id="kinds">Injective, surjective, bijective</h2>
 
 <p>
-	Two questions can be asked of any function. They are the two that sorted the four functions in Figure 1.1.4: <em>do different inputs ever
+	Two questions can be asked of any function. They are the two that sorted the four functions in Figure 1.1.6: <em>do different inputs ever
 	collide?</em> and <em>is anything in the codomain missed?</em>
 </p>
 
@@ -600,7 +672,7 @@
 	double-headed one, \(X\twoheadrightarrow Y\).
 </p>
 
-<Figure title="The arrow-diagram lab" hint="Drag from a dot in X to a dot in Y, or tap one and then the other" num="1.1.5" id="fig-arrow-lab">
+<Figure title="The arrow-diagram lab" hint="Drag from a dot in X to a dot in Y, or tap one and then the other" num="1.1.7" id="fig-arrow-lab">
 	<ArrowLab />
 	{#snippet caption()}
 		Draw any arrows you like between \(X\) and \(Y\). The badges decide whether you have drawn a function and, if so, whether it is
@@ -704,7 +776,7 @@
 	</ul>
 </Example>
 
-<Figure title="Image and preimage on a graph" hint="Drag the interval or its ends · switch modes" num="1.1.6">
+<Figure title="Image and preimage on a graph" hint="Drag the interval or its ends · switch modes" num="1.1.8">
 	<PreimageGraph />
 	{#snippet caption()}
 		The preimage of an interval \(B\) on the vertical axis: draw the band, see where it cuts the curve, and drop down to the
@@ -714,7 +786,7 @@
 </Figure>
 
 <p>
-	The arrow-diagram lab (Figure 1.1.5) has image and preimage modes too: switch to them and try a function that is not injective.
+	The arrow-diagram lab (Figure 1.1.7) has image and preimage modes too: switch to them and try a function that is not injective.
 	The preimage of a single point, \(f^{-1}(\set{y})\), is the set of all solutions of the equation \(f(x) = y\). This gives a
 	neat way to restate the last section: \(f\) is surjective when every \(f^{-1}(\set y)\) is non-empty, and injective when every
 	\(f^{-1}(\set y)\) has at most one element.
@@ -794,7 +866,7 @@
 	\(f\) must be the domain of \(g\).
 </p>
 
-<Figure title="Composition, step by step" hint="Step or play · tap a person to trace them" num="1.1.7">
+<Figure title="Composition, step by step" hint="Step or play · tap a person to trace them" num="1.1.9">
 	<CompositionAnimator />
 	{#snippet caption()}
 		\(f\) sends each person to their city, \(g\) sends each city to its country; the composite \(g\circ f\) sends each person
@@ -922,7 +994,7 @@
 	element you could have started with. Two roads that agree for one traveller can still disagree for the next, as the figure shows.
 </p>
 
-<Figure title="All roads lead to the same place" hint="Tap a value of x · change the bottom map k" num="1.1.8">
+<Figure title="All roads lead to the same place" hint="Tap a value of x · change the bottom map k" num="1.1.10">
 	<CommutativeSquare />
 	{#snippet caption()}
 		Four copies of \(\Z\) and four maps. With \(k(y) = y+2\) both roads send \(x\) to \(2x+2\), for every \(x\): the square
@@ -985,7 +1057,7 @@
 	even though they stretch infinitely far in both directions: just alternate.
 </p>
 
-<Figure title="Listing the integers" hint="Play or step · tap an integer to see when its turn comes" num="1.1.9">
+<Figure title="Listing the integers" hint="Play or step · tap an integer to see when its turn comes" num="1.1.11">
 	<CountingZigZag />
 	{#snippet caption()}
 		Hop outward from \(0\), alternating sides: \(0, 1, -1, 2, -2, \dots\). Every integer is reached after finitely many hops, so
@@ -1016,7 +1088,7 @@
 	double. A set that is not countable is called <dfn>uncountable</dfn>, and \(\R\) is one.
 </p>
 
-<Figure title="Cantor’s diagonal" hint="Step or play · then put the new number on the list and try again" num="1.1.10">
+<Figure title="Cantor’s diagonal" hint="Step or play · then put the new number on the list and try again" num="1.1.12">
 	<CantorDiagonal />
 	{#snippet caption()}
 		The first seven numbers of an endless list, and a new number \(y\) built from its diagonal (violet). In the \(n\)-th digit,
@@ -1071,6 +1143,26 @@
 			\(A\cup B = \set{1,2,3,4,5}\), \(A\cap B = \set{3,4}\), \(A\setminus B = \set{1,2}\), \(B\setminus A = \set5\), \(A^c =
 			\set{5,6}\), and \((A\setminus B)\cup(B\setminus A) = \set{1,2,5}\): the elements that lie in one of the two sets but not in both.
 		</p>
+	{/snippet}
+</Exercise>
+
+<Exercise level={1} title="In or out?">
+	<ol type="a">
+		<li>Which of the numbers \(-1\), \(0\), \(\tfrac12\), \(2\) and \(3\) belong to \([-1,2)\)?</li>
+		<li>How many integers are there in \((0,1)\)? In \([0,1]\)? In \((-2,3]\)?</li>
+		<li>Write as an interval: \([0,3]\cap(1,5)\) and \([0,3]\cup(1,5)\).</li>
+		<li>Does \((0,1)\) have a smallest number?</li>
+	</ol>
+	{#snippet solution()}
+		<ol type="a">
+			<li>\(-1\), \(0\) and \(\tfrac12\). The end \(2\) has a round bracket, so it is out, and \(3\) lies beyond it.</li>
+			<li>None; two (\(0\) and \(1\)); five (\(-1\), \(0\), \(1\), \(2\) and \(3\)).</li>
+			<li>
+				\([0,3]\cap(1,5) = (1,3]\): a number in both is larger than \(1\) and at most \(3\). \([0,3]\cup(1,5) = [0,5)\): the two
+				pieces overlap, so together they have no gap.
+			</li>
+			<li>No, for the reason we saw at the other end. If \(x\) is in \((0,1)\), then \(\tfrac x2\) is smaller and still in \((0,1)\).</li>
+		</ol>
 	{/snippet}
 </Exercise>
 
@@ -1193,6 +1285,10 @@
 		<li>
 			A <strong>set</strong> is determined by its elements (\(x\in X\)); order and repetition do not matter. \(\varnothing\) has no
 			elements. Set-builder notation \(\setb{x\in X}{P(x)}\) carves a set out of a bigger one.
+		</li>
+		<li>
+			An <strong>interval</strong> is a piece of the number line without gaps. A square bracket keeps its end, a round one leaves it
+			out: \([0,1]\) has a largest number, \((0,1)\) has none.
 		</li>
 		<li>
 			\(A\subseteq B\) means every element of \(A\) is in \(B\); \(A = B\) means \(A\subseteq B\) and \(B\subseteq A\) (double

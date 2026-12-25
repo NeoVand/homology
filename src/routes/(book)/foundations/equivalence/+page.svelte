@@ -208,7 +208,7 @@
 	<li>
 		<strong>The table.</strong> Draw the grid \(X\times X\): one row for each \(x\), one column for each \(y\). Mark the cell in row
 		\(x\) and column \(y\) when \(x\sim y\). The relation <em>is</em> the set of marked cells. (Careful: in the grid of
-		Figure 1.1.2 the first entry of a pair ran across the page. In a table the first entry chooses the row, so here it runs down.)
+		Figure 1.1.4 the first entry of a pair ran across the page. In a table the first entry chooses the row, so here it runs down.)
 	</li>
 	<li>
 		<strong>The arrows.</strong> Draw each element as a dot, and draw an arrow \(x\to y\) whenever \(x\sim y\). If \(x\sim x\), the
@@ -928,7 +928,7 @@
 <h3>An interval becomes a circle</h3>
 
 <p>
-	Take the interval \(I = [0,1]\), all real numbers from \(0\) to \(1\). Declare the two endpoints the same, \(0\sim1\), and
+	Take the <Term t="interval">interval</Term> \(I = [0,1]\), all real numbers from \(0\) to \(1\). Declare the two endpoints the same, \(0\sim1\), and
 	declare nothing else (every point is, of course, still the same as itself). The classes are
 </p>
 \[ \set{0,1}\qquad\text{and}\qquad \set{x}\ \text{ for each } 0<x<1. \]
@@ -994,7 +994,7 @@
 <h3>A square becomes a torus</h3>
 
 <p>
-	You have seen a square like this before. In Figure 1.1.3 the torus was a square of pairs of angles, and since \(360^\circ\) is
+	You have seen a square like this before. In Figure 1.1.5 the torus was a square of pairs of angles, and since \(360^\circ\) is
 	\(0^\circ\) again, its opposite edges stood for the same points. Now we can say what that means: we declare them the same, and
 	take the quotient.
 </p>

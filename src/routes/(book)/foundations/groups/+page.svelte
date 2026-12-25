@@ -137,7 +137,7 @@
 		<em>Einheit</em>, “unity”);
 	</li>
 	<li>
-		rotate the card anticlockwise by a third of a turn, \(120^\circ\). We call this \(r\);
+		rotate the card anticlockwise by a third of a turn, \(120^\circ\). We call this \(r\), for “rotation”;
 	</li>
 	<li>
 		rotate it by two thirds of a turn, \(240^\circ\). That is the same as doing \(r\) twice, so we call it
