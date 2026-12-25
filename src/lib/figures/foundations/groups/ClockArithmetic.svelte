@@ -291,7 +291,9 @@
 		border: 0;
 		padding: 0;
 		cursor: pointer;
-		color: #0b1020;
+		/* same by day */
+		color: #0b1020; /* dark on the coloured tile, day and night */
+		/* /same by day */
 		font-weight: 600;
 		background: color-mix(in oklch, var(--c) 78%, #0b1020);
 		opacity: 0.82;

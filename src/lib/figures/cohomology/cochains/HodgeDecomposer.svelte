@@ -216,7 +216,7 @@
 		font-size: 10px !important;
 		letter-spacing: 0.2em;
 		text-transform: uppercase;
-		fill: rgba(242, 141, 182, 0.55) !important;
+		fill: var(--day, rgba(196, 45, 115, 0.85)) var(--night, rgba(242, 141, 182, 0.55)) !important;
 		text-anchor: middle;
 	}
 	.beads {

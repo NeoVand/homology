@@ -82,7 +82,7 @@
 		padding: 1rem 0.4rem 0;
 	}
 	.sq {
-		fill-opacity: 0.72;
+		fill-opacity: var(--day, 0.9) var(--night, 0.72);
 		stroke: rgba(255, 255, 255, 0.28);
 		stroke-width: 1;
 		transition: fill-opacity 0.3s;

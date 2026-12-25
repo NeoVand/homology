@@ -263,7 +263,7 @@
 		font-weight: 650;
 	}
 	.b:disabled {
-		opacity: 0.35;
+		opacity: var(--off, 0.35);
 		cursor: default;
 	}
 	/* phones: the drawing shrinks, so its numbers grow */

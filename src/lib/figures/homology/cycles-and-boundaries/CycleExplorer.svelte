@@ -123,7 +123,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		color: rgba(116, 169, 255, 0.55);
+		color: var(--day, rgba(37, 99, 207, 0.85)) var(--night, rgba(116, 169, 255, 0.55));
 		font-size: 15px;
 	}
 	.readout {

@@ -85,7 +85,7 @@
 		for (const v of field) if (!isNaN(v)) ((lo = Math.min(lo, v)), (hi = Math.max(hi, v)));
 		if (mode === 'annulus') ((lo = -Math.PI), (hi = Math.PI));
 		const sp = mode === 'star' ? 0.2 : TAU / 24;
-		const ink = theme.day ? [11, 127, 121] : [95, 214, 207]; // teal
+		const ink = theme.day ? [10, 121, 116] : [95, 214, 207]; // teal
 		const pxw = W / CW / S; // world size of a canvas pixel
 		for (let j = 0; j < CH; j++)
 			for (let i = 0; i < CW; i++) {

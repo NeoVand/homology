@@ -230,7 +230,7 @@
 		border: 1px solid var(--line-faint);
 		background: rgba(18, 26, 47, 0.55);
 		transition: all 0.35s var(--ease);
-		opacity: 0.55;
+		opacity: var(--day, 0.75) var(--night, 0.55);
 	}
 	.card.on {
 		opacity: 1;

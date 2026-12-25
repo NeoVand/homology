@@ -214,7 +214,7 @@
 		fill: var(--ink-bright) !important;
 	}
 	.m.z {
-		fill: rgba(190, 184, 165, 0.5) !important;
+		fill: var(--day, rgba(85, 91, 115, 0.75)) var(--night, rgba(190, 184, 165, 0.5)) !important;
 	}
 	.m.two {
 		fill: #ffe0ec !important;

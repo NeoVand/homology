@@ -100,7 +100,7 @@
 		border-color: rgba(216, 178, 110, 0.65);
 	}
 	.b:disabled {
-		opacity: 0.32;
+		opacity: var(--off, 0.32);
 		cursor: default;
 	}
 	.play {

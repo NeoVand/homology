@@ -624,7 +624,7 @@
 		background: rgba(216, 178, 110, 0.1);
 	}
 	.gen:disabled {
-		opacity: 0.4;
+		opacity: var(--off, 0.4);
 		cursor: not-allowed;
 	}
 	.gen svg {

@@ -246,7 +246,7 @@
 		background: rgba(216, 178, 110, 0.2);
 	}
 	.step button:disabled {
-		opacity: 0.35;
+		opacity: var(--off, 0.35);
 		cursor: default;
 	}
 	.n {

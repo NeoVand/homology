@@ -385,7 +385,7 @@
 		stroke-dasharray: 3 5;
 	}
 	.diag-t {
-		fill: rgba(242, 208, 143, 0.75) !important;
+		fill: var(--day, #8e6317) var(--night, rgba(242, 208, 143, 0.75)) !important;
 	}
 	.axis {
 		stroke: rgba(235, 229, 213, 0.4);

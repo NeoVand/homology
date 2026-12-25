@@ -13,24 +13,24 @@
 
 /** The palette of the book (the same values as in app.css): these pairs are chosen by eye. */
 export const palette = /** @type {const} */ ({
-	gold: ['#d8b26e', '#94681a'],
+	gold: ['#d8b26e', '#8e6317'],
 	goldLine: ['#f2d08f', '#9b670b'],
 	goldRich: ['#f3c46c', '#ad7409'],
 	goldBright: ['#f4d79c', '#90600a'],
 	goldPale: ['#f9e9c4', '#5d3f0c'],
-	goldDeep: ['#a5803f', '#b48c43'],
-	teal: ['#5fd6cf', '#0b7f79'],
+	goldDeep: ['#a5803f', '#a67d33'],
+	teal: ['#5fd6cf', '#0a7974'],
 	violet: ['#a493ff', '#6046d8'],
 	rose: ['#f28db6', '#c42d73'],
 	blue: ['#74a9ff', '#2563cf'],
-	green: ['#84d9a2', '#26804b'],
-	amber: ['#f4b55f', '#ae5a08'],
+	green: ['#84d9a2', '#237947'],
+	amber: ['#f4b55f', '#a85608'],
 	red: ['#ff7f7f', '#c93434'],
 	ink: ['#ebe5d5', '#272d45'],
 	inkBright: ['#fbf6e8', '#121730'],
 	inkDim: ['#bdb6a4', '#555b73'],
-	inkFaint: ['#8b8676', '#71768b'],
-	inkGhost: ['#5d5a50', '#a6a8b2']
+	inkFaint: ['#8b8676', '#666b81'],
+	inkGhost: ['#5d5a50', '#8a8d9b']
 });
 
 // ── colour spaces ──────────────────────────────────────────────────────────

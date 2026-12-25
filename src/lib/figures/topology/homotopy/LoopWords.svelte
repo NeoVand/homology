@@ -453,7 +453,7 @@
 		border-color: currentColor;
 	}
 	.key:disabled {
-		opacity: 0.35;
+		opacity: var(--off, 0.35);
 		cursor: default;
 	}
 	.readout {

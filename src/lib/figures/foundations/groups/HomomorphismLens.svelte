@@ -280,7 +280,7 @@
 		border-color: color-mix(in srgb, var(--gold) 75%, transparent);
 	}
 	.kb:disabled {
-		opacity: 0.22;
+		opacity: var(--off, 0.22);
 		cursor: not-allowed;
 	}
 	/* phones: the drawing is at about 80%, so its numbers grow */

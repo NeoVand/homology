@@ -51,7 +51,7 @@
 			box-shadow 0.15s var(--ease);
 	}
 	.btn:disabled {
-		opacity: 0.38;
+		opacity: var(--off, 0.38);
 		cursor: not-allowed;
 	}
 	.ghost {

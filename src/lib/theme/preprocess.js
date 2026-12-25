@@ -1,6 +1,6 @@
 // Svelte preprocessor: writes the day twin beside every colour in the styles and the markup.
 //
-//   stroke="#5fd6cf"   becomes   stroke="var(--day,#0b7f79)var(--night,#5fd6cf)"
+//   stroke="#5fd6cf"   becomes   stroke="var(--day,#0a7974)var(--night,#5fd6cf)"
 //
 // so a figure is drawn once, in the colours of the night, and is right by day as well. app.css sets
 // --day and --night so that exactly one of the two colours counts. Four ways to step in where a

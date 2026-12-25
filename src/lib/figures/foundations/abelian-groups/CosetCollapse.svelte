@@ -357,7 +357,7 @@
 		min-height: 2rem;
 	}
 	.again:disabled {
-		opacity: 0.35;
+		opacity: var(--off, 0.35);
 		cursor: default;
 	}
 	/* phones: the drawing is at about 100%, but its numbers are small; one size up */

@@ -133,14 +133,14 @@
 		color: var(--ink-bright);
 	}
 	.cell.zero {
-		opacity: 0.45;
+		opacity: var(--day, 0.62) var(--night, 0.45);
 	}
 	.deg {
 		position: absolute;
 		top: 0.2rem;
 		left: 0.4rem;
 		font-size: 0.6rem;
-		color: color-mix(in srgb, var(--h) 80%, white);
+		color: var(--day, var(--h)) var(--night, color-mix(in srgb, var(--h) 80%, white));
 	}
 	.tor {
 		font-family: var(--font-ui);

@@ -153,17 +153,18 @@ html[data-theme='day'] {
 	--ink: #272d45;
 	--ink-bright: #121730;
 	--ink-dim: #555b73;
-	--ink-faint: #71768b;
-	--ink-ghost: #a6a8b2;
+	--ink-faint: #666b81;
+	--ink-ghost: #8a8d9b;
 
-	--gold: #94681a;
+	--gold: #8e6317;
 	--gold-bright: #90600a;
 	--gold-pale: #5d3f0c;
-	--gold-deep: #b48c43;
+	--gold-deep: #a67d33;
 	--gold-glow: rgba(196, 146, 44, 0.3);
 	--line: rgba(150, 108, 32, 0.28);
 	--line-strong: rgba(150, 108, 32, 0.52);
 	--line-faint: rgba(150, 108, 32, 0.15);
+	--off: 0.52; /* a button that cannot be pressed: faded, but still to be read on paper */
 
 	--glass: linear-gradient(180deg, rgba(255, 247, 226, 0.95), rgba(246, 224, 175, 0.62));
 	--glass-hover: linear-gradient(180deg, rgba(255, 249, 232, 1), rgba(245, 215, 150, 0.8));
@@ -172,20 +173,20 @@ html[data-theme='day'] {
 	--glass-glow: 0 6px 18px -8px rgba(170, 118, 24, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 	--glass-glow-hover: 0 9px 24px -8px rgba(170, 118, 24, 0.6), inset 0 1px 0 #fff;
 
-	--teal: #0b7f79;
+	--teal: #0a7974;
 	--violet: #6046d8;
 	--rose: #c42d73;
 	--blue: #2563cf;
-	--green: #26804b;
-	--amber: #ae5a08;
+	--green: #237947;
+	--amber: #a85608;
 	--red: #c93434;
 
-	--teal-soft: rgba(11, 127, 121, 0.1);
+	--teal-soft: rgba(10, 121, 116, 0.1);
 	--violet-soft: rgba(96, 70, 216, 0.09);
 	--rose-soft: rgba(196, 45, 115, 0.09);
 	--blue-soft: rgba(37, 99, 207, 0.09);
-	--green-soft: rgba(38, 128, 75, 0.1);
-	--amber-soft: rgba(174, 90, 8, 0.1);
+	--green-soft: rgba(35, 121, 71, 0.1);
+	--amber-soft: rgba(168, 86, 8, 0.1);
 	--gold-soft: rgba(223, 166, 58, 0.16);
 	--leaf: #b07910; /* the golds on lines and shapes, where nothing has to be read */
 	--gold-wash: #dfa63a; /* for thin layers over an area: see `wash` in $lib/theme/twin.js */

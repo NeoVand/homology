@@ -350,10 +350,16 @@
 		fill: var(--ink-faint);
 		pointer-events: none;
 	}
+	:global(html[data-theme='day']) .val {
+		fill: var(--ink-dim);
+	}
 	.val.nz {
 		fill: var(--rose);
 		font-size: 20px;
 		font-weight: 700;
+	}
+	:global(html[data-theme='day']) .val.nz {
+		fill: #8a1149;
 	}
 	.side {
 		display: grid;

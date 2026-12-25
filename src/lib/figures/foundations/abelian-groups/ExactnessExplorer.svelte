@@ -239,7 +239,7 @@
 		border-color: color-mix(in srgb, var(--gold) 75%, transparent);
 	}
 	.kb:disabled {
-		opacity: 0.2;
+		opacity: var(--off, 0.2);
 		cursor: not-allowed;
 	}
 	/* phones: the drawing is scaled down, so its labels grow */

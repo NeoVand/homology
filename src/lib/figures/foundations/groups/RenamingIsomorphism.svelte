@@ -224,7 +224,9 @@
 		font-size: 0.82rem;
 	}
 	.c {
-		color: #0b1020;
+		/* same by day */
+		color: #0b1020; /* dark on the coloured tile, day and night */
+		/* /same by day */
 		background: color-mix(in oklch, var(--c) 80%, #0b1020);
 		font-weight: 600;
 	}
