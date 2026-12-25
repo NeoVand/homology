@@ -123,7 +123,7 @@
 	<div class="pic" bind:clientWidth={width} style="--k:{k}">
 		<Svg bind:svg viewBox="0 0 440 400" maxHeight={420} label={say(
 				'The torus as a square cut into 3 by 3 cells, each cell split into a lower triangle L and an upper triangle U. A gold vertical fence alpha and a teal horizontal fence beta cross in one cell; the cup product is nonzero only on one triangle there.',
-				'چنبره به شکل مربعی با ۳ در ۳ خانه، هر خانه بریده به یک مثلث پایینی L و یک مثلث بالایی U. پرچین عمودی و طلاییِ آلفا و پرچین افقی و فیروزه‌ایِ بتا در یک خانه همدیگر را قطع می‌کنند؛ ضرب کاپ فقط روی یک مثلثِ همان خانه ناصفر است.'
+				'چنبره به شکل مربعی با ۳ در ۳ خانه. هر خانه را به یک مثلث پایینی، L، و یک مثلث بالایی، U، بریده‌ایم. پرچین طلاییِ آلفا که عمودی است و پرچین فیروزه‌ایِ بتا که افقی است در یکی از خانه‌ها از هم می‌گذرند، و ضرب کاپ فقط روی یکی از مثلث‌های همان خانه صفر نیست.'
 			)}>
 			<defs>
 				<filter id="gc-glow" filterUnits="userSpaceOnUse" x="-40" y="-40" width="520" height="480">
@@ -189,7 +189,7 @@
 					class:held={held === 'a'}
 					role="slider"
 					tabindex="0"
-					aria-label={say('Fence α: drag it sideways, or use the left and right arrow keys', 'پرچین α: به چپ و راست بکشید، یا کلیدهای جهتِ چپ و راست را بزنید')}
+					aria-label={say('Fence α: drag it sideways, or use the left and right arrow keys', 'پرچین α: آن را به چپ و راست بکشید، یا از کلیدهای جهتِ چپ و راست استفاده کنید')}
 					aria-valuemin={1}
 					aria-valuemax={n}
 					aria-valuenow={col + 1}
@@ -213,7 +213,7 @@
 					class:held={held === 'b'}
 					role="slider"
 					tabindex="0"
-					aria-label={say('Fence β: drag it up or down, or use the up and down arrow keys', 'پرچین β: به بالا و پایین بکشید، یا کلیدهای جهتِ بالا و پایین را بزنید')}
+					aria-label={say('Fence β: drag it up or down, or use the up and down arrow keys', 'پرچین β: آن را به بالا و پایین بکشید، یا از کلیدهای جهتِ بالا و پایین استفاده کنید')}
 					aria-valuemin={1}
 					aria-valuemax={n}
 					aria-valuenow={row + 1}
@@ -250,15 +250,15 @@
 			]}
 		/>
 		<div class="read">
-			<div class="k">{say('selected triangle', 'مثلثِ انتخاب‌شده')}</div>
+			<div class="k">{say('selected triangle', 'همین مثلث')}</div>
 			<TeX tex={selTeX} />
-			<div class="k">{say('the whole torus', 'همهٔ چنبره')}</div>
+			<div class="k">{say('the whole torus', 'کلِ چنبره')}</div>
 			<TeX tex={totalTeX} />
 		</div>
 		<p class="legend">
 			{say(
 				'Gold edges cross α (value 1), teal edges cross β (value 1), pale edges cross both. Every lower triangle L runs right then up; every upper triangle U runs up then right. Drag a fence to another column or row, or tap any triangle.',
-				isolateMath('یال‌های طلایی از α می‌گذرند (مقدار ۱)، یال‌های فیروزه‌ای از β (مقدار ۱) و یال‌های روشن از هر دو. هر مثلث پایینیِ L اول به راست می‌رود و بعد به بالا؛ هر مثلث بالاییِ U اول به بالا و بعد به راست. پرچین‌ها را به ستون یا سطر دیگری بکشید، یا روی هر مثلثی بزنید.')
+				isolateMath('یال‌های طلایی α را قطع می‌کنند (مقدار ۱)، یال‌های فیروزه‌ای β را (مقدار ۱)، و یال‌های روشن هر دو را. روی هر مثلث پایینی، L، اول به راست می‌رویم و بعد به بالا؛ روی هر مثلث بالایی، U، اول به بالا و بعد به راست. پرچین‌ها را به ستون یا سطر دیگری ببرید، یا روی یکی از مثلث‌ها بزنید.')
 			)}
 		</p>
 	</div>

@@ -136,10 +136,10 @@
 					viewBox="0 0 320 352"
 					maxHeight={360}
 					label={d.id === 'torus'
-						? t('The torus as a gluing square, with a fence and a dashed pushed-off copy that does not cross it.', 'چنبره به شکل مربعِ چسباندن، با یک پرچین و نسخهٔ کنارزدهٔ خط‌چینش که آن را قطع نمی‌کند.')
+						? t('The torus as a gluing square, with a fence and a dashed pushed-off copy that does not cross it.', 'چنبره به شکل مربعی که ضلع‌هایش به هم می‌چسبند، با یک پرچین. نسخهٔ کنارزدهٔ پرچین خط‌چین است و به خودِ آن نمی‌خورد.')
 						: which === 'alpha'
-							? t('The Klein bottle as a gluing square, with the fence across the straight gluing and a dashed pushed-off copy that does not cross it.', 'بطری کلاین به شکل مربعِ چسباندن، با پرچینی که از چسباندنِ ساده می‌گذرد و نسخهٔ کنارزدهٔ خط‌چینش که آن را قطع نمی‌کند.')
-							: t('The Klein bottle as a gluing square, with the fence through the twisted gluing and a dashed pushed-off copy that crosses it once.', 'بطری کلاین به شکل مربعِ چسباندن، با پرچینی که از چسباندنِ پیچ‌خورده می‌گذرد و نسخهٔ کنارزدهٔ خط‌چینش که یک بار آن را قطع می‌کند.')}
+							? t('The Klein bottle as a gluing square, with the fence across the straight gluing and a dashed pushed-off copy that does not cross it.', 'بطری کلاین به شکل مربعی که ضلع‌هایش به هم می‌چسبند، با پرچینی که از ضلع‌های صاف‌چسبیده می‌گذرد. نسخهٔ کنارزدهٔ پرچین خط‌چین است و به خودِ آن نمی‌خورد.')
+							: t('The Klein bottle as a gluing square, with the fence through the twisted gluing and a dashed pushed-off copy that crosses it once.', 'بطری کلاین به شکل مربعی که ضلع‌هایش به هم می‌چسبند، با پرچینی که از ضلع‌های سروته‌چسبیده می‌گذرد. نسخهٔ کنارزدهٔ پرچین خط‌چین است و یک بار خودِ آن را قطع می‌کند.')}
 				>
 					<defs>
 						<filter id="po-glow-{d.id}" filterUnits="userSpaceOnUse" x="-40" y="-40" width="400" height="432">
@@ -169,11 +169,11 @@
 						r={8}
 						label={t(
 							`The pushed-off copy of ${which === 'alpha' ? 'α' : 'β'} on the ${d.id === 'torus' ? 'torus' : 'Klein bottle'}: drag it, or use the arrow keys`,
-							`نسخهٔ کنارزدهٔ ${which === 'alpha' ? 'α' : 'β'} روی ${d.id === 'torus' ? 'چنبره' : 'بطری کلاین'}: آن را بکشید، یا کلیدهای جهت را بزنید`
+							`نسخهٔ کنارزدهٔ ${which === 'alpha' ? 'α' : 'β'} روی ${d.id === 'torus' ? 'چنبره' : 'بطری کلاین'}: آن را بکشید، یا از کلیدهای جهت استفاده کنید`
 						)}
 						valuetext={t(
 							`pushed ${eps.toFixed(2)} away, ${d.cr.length} ${d.cr.length === 1 ? 'crossing' : 'crossings'}`,
-							`به اندازهٔ ${num(Number(eps.toFixed(2)))} کنار رفته، ${num(d.cr.length)} تقاطع`
+							`${num(Number(eps.toFixed(2)))} کنار رفته، ${num(d.cr.length)} تقاطع`
 						)}
 						ondrag={(p) => dragTo(d.id, p)}
 						onkey={(dx, dy) => step(d.id, dx, dy)}
@@ -199,10 +199,10 @@
 	<div class="ctl ui">
 		<Segmented
 			bind:value={which}
-			label={t('Which fence to square', 'کدام پرچین به توان دو برسد')}
+			label={t('Which fence to square', 'کدام پرچین را به توان دو برسانیم')}
 			options={[
-				{ value: 'alpha', label: t('square α (crosses a)', isolateMath('توان دوم α (از a می‌گذرد)')) },
-				{ value: 'beta', label: t('square β (crosses b)', isolateMath('توان دوم β (از b می‌گذرد)')) }
+				{ value: 'alpha', label: t('square α (crosses a)', isolateMath('توان دومِ α (که a را قطع می‌کند)')) },
+				{ value: 'beta', label: t('square β (crosses b)', isolateMath('توان دومِ β (که b را قطع می‌کند)')) }
 			]}
 		/>
 	</div>

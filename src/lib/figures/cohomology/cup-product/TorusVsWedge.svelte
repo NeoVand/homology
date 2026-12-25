@@ -167,15 +167,15 @@
 	controls={{ autoRotate: true, autoRotateSpeed: 0.35 }}
 	label={say(
 		'A glassy torus with a gold loop around its tube and a teal loop around its hole, beside a glassy sphere with a gold circle and a teal circle attached at its north pole. In the product view, the torus shows two crossing fence bands, while the circles each carry a small ring that never meets the other.',
-		'چنبره‌ای شیشه‌ای با طوقه‌ای طلایی به دور لوله و طوقه‌ای فیروزه‌ای به دور حفره، در کنار کره‌ای شیشه‌ای که دایره‌ای طلایی و دایره‌ای فیروزه‌ای در قطب شمالش به آن چسبیده‌اند. در نمای ضرب، دو نوارِ پرچین روی چنبره یکدیگر را قطع می‌کنند، اما هر دایره حلقهٔ کوچکی دارد که هرگز به حلقهٔ دیگری نمی‌رسد.'
+		'چنبره‌ای شیشه‌ای با حلقه‌ای طلایی دورِ لوله و حلقه‌ای فیروزه‌ای دورِ سوراخ؛ کنارش کره‌ای شیشه‌ای که یک دایرهٔ طلایی و یک دایرهٔ فیروزه‌ای در قطب شمالش به آن وصل‌اند. در نمای ضرب، دو پرچینِ نواری روی چنبره از هم می‌گذرند، ولی روی هر دایره فقط حلقهٔ کوچکی نشسته است و این دو به هم نمی‌رسند.'
 	)}
 />
 <div class="cmp ui">
 	<Segmented
 		bind:value={view}
-		label={say('What to show', 'چه چیزی نشان داده شود')}
+		label={say('What to show', 'چه چیزی را ببینیم')}
 		options={[
-			{ value: 'groups', label: say('Count: the groups', 'شمردن: گروه‌ها') },
+			{ value: 'groups', label: say('Count: the groups', 'شمارش: گروه‌ها') },
 			{ value: 'products', label: say('Multiply: the products', 'ضرب: حاصل‌ضرب‌ها') }
 		]}
 	/>
@@ -197,7 +197,7 @@
 			{/each}
 			<tr class="prod" class:on={view === 'products'}>
 				<td class="h"><TeX tex={'\\alpha\\smile\\beta'} /></td>
-				<td class="rose"><TeX tex={`\\gamma \\;(\\text{${say('generates $H^2$', 'مولد $H^2$')}})`} /></td>
+				<td class="rose"><TeX tex={`\\gamma \\;(\\text{${say('generates $H^2$', 'مولدِ $H^2$')}})`} /></td>
 				<td><TeX tex="0" /></td>
 			</tr>
 		</tbody>

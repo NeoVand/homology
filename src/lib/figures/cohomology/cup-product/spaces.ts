@@ -122,12 +122,12 @@ function torusSpace(coeff: 'Z' | 'Z2'): CupSpace {
 		cochains,
 		moral: Z
 			? t(
-					'The two fences cross once, so \\(\\alpha\\smile\\beta=\\gamma\\) generates \\(H^2\\); swapping the order flips the sign; each fence can be slid off itself, so the squares vanish.',
-					'دو پرچین یک بار همدیگر را قطع می‌کنند، پس \\(\\alpha\\smile\\beta=\\gamma\\) مولد \\(H^2\\) است؛ با عوض شدن ترتیب، علامت عوض می‌شود؛ هر پرچین را می‌شود از روی خودش کنار زد، پس توان‌های دوم صفرند.'
+					'The two fences cross once, so \\(\\alpha\\smile\\beta=\\gamma\\), a generator of \\(H^2\\). Swap the order and the sign flips. Each fence can be slid off itself, so the squares vanish.',
+					'دو پرچین یک بار از هم می‌گذرند، پس \\(\\alpha\\smile\\beta=\\gamma\\)، که مولدِ \\(H^2\\) است. ترتیب را که عوض کنید، علامت هم عوض می‌شود. هر پرچین را می‌شود از روی خودش کنار زد، پس توان‌های دوم صفرند.'
 				)
 			: t(
 					'Mod 2 the signs disappear: \\(\\alpha\\beta=\\beta\\alpha=\\gamma\\), and still every square is zero.',
-					'به پیمانهٔ ۲ علامت‌ها ناپدید می‌شوند: \\(\\alpha\\beta=\\beta\\alpha=\\gamma\\)، و توان دومِ هر رده همچنان صفر است.'
+					'به پیمانهٔ ۲ دیگر علامت نداریم: \\(\\alpha\\beta=\\beta\\alpha=\\gamma\\). ولی توان دومِ همهٔ رده‌ها باز هم صفر است.'
 				)
 	};
 }
@@ -154,7 +154,7 @@ function wedgeSpace(): CupSpace {
 		cochains,
 		moral: t(
 			'The gates (fences on a circle) stand on different circles and never meet, and the sphere carries no degree-1 class at all: every product is \\(0\\). Same groups as the torus, different ring.',
-			'دروازه‌ها (پرچین‌های روی دایره) روی دو دایرهٔ جدا ایستاده‌اند و هرگز به هم نمی‌رسند، و کره اصلاً ردهٔ درجهٔ ۱ ندارد: همهٔ ضرب‌ها \\(0\\) است. همان گروه‌های چنبره، با حلقه‌ای دیگر.'
+			'دروازه‌ها، یعنی پرچین‌های روی دایره، روی دو دایرهٔ جدا هستند و به هم نمی‌رسند؛ خودِ کره هم اصلاً ردهٔ درجهٔ ۱ ندارد. پس همهٔ ضرب‌ها \\(0\\) می‌شوند. گروه‌ها همان گروه‌های چنبره‌اند، ولی ضربشان فرق دارد.'
 		)
 	};
 }
@@ -189,7 +189,7 @@ function genus2Space(): CupSpace {
 		cochains,
 		moral: t(
 			'Two copies of the torus table, one for each handle. Fences on different handles never meet, so their products vanish.',
-			'دو نسخه از جدول چنبره، برای هر دسته یکی. پرچین‌های دسته‌های جدا هرگز به هم نمی‌رسند، پس حاصل‌ضربشان صفر است.'
+			'همان جدولِ چنبره، دو بار: برای هر دسته یک بار. پرچین‌های دو دستهٔ مختلف به هم نمی‌رسند، پس ضربشان صفر است.'
 		)
 	};
 }
@@ -216,7 +216,7 @@ function rp2Space(): CupSpace {
 		cochains,
 		moral: t(
 			'Every copy of the fence crosses the original once (two “lines” always meet), so \\(x\\smile x = \\gamma \\neq 0\\): a square that survives.',
-			'هر نسخهٔ پرچین یک بار خودِ پرچین را قطع می‌کند (دو «خط» همیشه به هم می‌رسند)، پس \\(x\\smile x = \\gamma \\neq 0\\): توان دومی که زنده می‌ماند.'
+			'پرچین را هر طور که کنار بزنید، نسخه‌اش یک بار از خودِ آن می‌گذرد (دو «خط» همیشه به هم می‌رسند). پس \\(x\\smile x = \\gamma \\neq 0\\): بالاخره توان دومی که صفر نیست.'
 		)
 	};
 }
@@ -245,8 +245,8 @@ function kleinSpace(): CupSpace {
 		pushoffs,
 		cochains,
 		moral: t(
-			'The same groups as the torus mod 2 — but the fence \\(\\beta\\) runs through the twist and cannot be slid off itself, so \\(\\beta\\smile\\beta=\\gamma\\neq 0\\).',
-			'همان گروه‌های چنبره به پیمانهٔ ۲؛ اما پرچین \\(\\beta\\) از پیچِ چسباندن می‌گذرد و نمی‌شود آن را از روی خودش کنار زد، پس \\(\\beta\\smile\\beta=\\gamma\\neq 0\\).'
+			'The groups are those of the torus mod 2. But the fence \\(\\beta\\) runs through the twist and cannot be slid off itself, so \\(\\beta\\smile\\beta=\\gamma\\neq 0\\).',
+			'گروه‌ها همان گروه‌های چنبره به پیمانهٔ ۲ هستند. ولی پرچینِ \\(\\beta\\) از جایی می‌گذرد که ضلع‌ها سروته به هم چسبیده‌اند و از روی خودش کنار نمی‌رود، پس \\(\\beta\\smile\\beta=\\gamma\\neq 0\\).'
 		)
 	};
 }

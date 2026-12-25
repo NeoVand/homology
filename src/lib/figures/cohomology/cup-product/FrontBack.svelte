@@ -58,7 +58,7 @@
 	<div class="pic" bind:clientWidth={width}>
 		<Svg viewBox="0 0 524 {330 + 8 * (k - 1)}" maxHeight={340} label={t(
 				'A triangle with vertices v0, v1, v2. The edge from v0 to v1 is the front face, the edge from v1 to v2 is the back face; the cup product multiplies the first measurement on the front face by the second on the back face.',
-				'مثلثی با رأس‌های v0 و v1 و v2. یال v0 تا v1 وجه جلویی است و یال v1 تا v2 وجه پشتی؛ ضرب کاپ اندازه‌گیریِ اول روی وجه جلویی را در اندازه‌گیریِ دوم روی وجه پشتی ضرب می‌کند.'
+				'مثلثی با رأس‌های v0 و v1 و v2. یالی که از v0 به v1 می‌رود وجه جلویی است و یالی که از v1 به v2 می‌رود وجه پشتی. ضرب کاپ عددِ عامل اول روی وجه جلویی را در عددِ عامل دوم روی وجه پشتی ضرب می‌کند.'
 			)}>
 			<defs>
 				<linearGradient id="fb-fill" x1="0" y1="0" x2="1" y2="1">
@@ -95,7 +95,7 @@
 			<SvgTeX x={rx} y={ly} w={220} h={30 * k} anchor={narrow ? 'end' : 'start'} tex={`${rightName}([v_1,v_2]) = ${right[1]}`} color={rightCol} size={16 * k} />
 			<text x={lx} y={ly + (narrow ? 32 * k : 24)} text-anchor={narrow ? 'start' : 'end'} class="t-ui role" style:font-size={narrow ? `${13 * k}px` : null}>{t('front face', 'وجه جلویی')}</text>
 			<text x={rx} y={ly + (narrow ? 32 * k : 24)} text-anchor={narrow ? 'end' : 'start'} class="t-ui role" style:font-size={narrow ? `${13 * k}px` : null}>{t('back face', 'وجه پشتی')}</text>
-			<text x="262" y={306 + 8 * (k - 1)} text-anchor="middle" class="t-ui role" style:font-size={narrow ? `${12 * k}px` : null}>{t('long edge — never consulted', 'یال بلند؛ هرگز به کار نمی‌آید')}</text>
+			<text x="262" y={306 + 8 * (k - 1)} text-anchor="middle" class="t-ui role" style:font-size={narrow ? `${12 * k}px` : null}>{t('long edge: not used', 'یال بلند: به کار نمی‌آید')}</text>
 			<!-- the product -->
 			<SvgTeX x={262} y={212} w={320} h={44} tex={`${product}`} color="var(--rose)" size={34} />
 		</Svg>
@@ -141,15 +141,15 @@
 		<p class="note">
 			{t(
 				'Change the values on the long edge: the product does not move. Only the left factor on the front edge and the right factor on the back edge matter.',
-				'مقدارهای یال بلند را عوض کنید: حاصل‌ضرب تکان نمی‌خورد. فقط عامل اول روی یال جلویی و عامل دوم روی یال پشتی مهم‌اند.'
+				'عددهای یال بلند را عوض کنید: جواب تکان نمی‌خورد. فقط دو عدد مهم‌اند: عددِ عامل اول روی یال جلویی و عددِ عامل دوم روی یال پشتی.'
 			)}
 		</p>
 		<p class="note small">
 			<TeX tex={`(\\delta\\varphi)(\\sigma) = ${dphi}, \\quad (\\delta\\psi)(\\sigma) = ${dpsi}`} />
 			<span class="tag" class:ok={dphi === 0 && dpsi === 0}
 				>{dphi === 0 && dpsi === 0
-					? t('both add up to 0 around the triangle', 'هر دو دورِ مثلث جمعشان صفر می‌شود')
-					: t('not both 0 around the triangle', 'دست‌کم یکی دورِ مثلث صفر نمی‌شود')}</span
+					? t('both add up to 0 around the triangle', 'دورِ مثلث که جمع بزنیم، هر دو صفر می‌شوند')
+					: t('not both 0 around the triangle', 'دورِ مثلث که جمع بزنیم، دست‌کم یکی صفر نمی‌شود')}</span
 			>
 		</p>
 	</div>

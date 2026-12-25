@@ -90,7 +90,7 @@
 	const crossingNote = $derived(
 		t(`${crossings.length} crossing${crossings.length === 1 ? '' : 's'}`, `${num(crossings.length)} تقاطع`) +
 			(S.coeff === 'Z' && crossings.length ? t(` (signed sum ${num(signedSum).replace('-', '−')})`, ` (جمع با علامت: ${num(signedSum)})`) : '') +
-			(cell[0] === cell[1] ? t(' with a pushed-off copy', ' با نسخهٔ کنارزده') : '')
+			(cell[0] === cell[1] ? t(' with a pushed-off copy', ' با نسخهٔ کنارزده‌اش') : '')
 	);
 
 	const isOn = (i: number) => cell[0] === i || cell[1] === i;
@@ -124,7 +124,7 @@
 		<div class="pic">
 			<Svg viewBox="0 0 420 380" maxHeight={400} label={t(
 				"The chosen surface drawn as a polygon with glued sides, with one coloured fence for each basis class of its first cohomology; the selected product's fences and their crossing points are highlighted.",
-				'رویهٔ انتخاب‌شده به شکل چندضلعی‌ای با ضلع‌های چسبیده، با یک پرچین رنگی برای هر ردهٔ پایهٔ کوهمولوژی اولش؛ پرچین‌های ضربِ انتخاب‌شده و نقطه‌های تقاطعشان پررنگ‌اند.'
+				'سطحی که انتخاب کرده‌اید، به شکل یک چندضلعی که ضلع‌هایش به هم چسبیده‌اند. برای هر ردهٔ پایهٔ درجهٔ ۱ یک پرچین رنگی کشیده‌ایم؛ پرچین‌های ضربی که انتخاب کرده‌اید و نقطه‌های تقاطعشان پررنگ‌ترند.'
 			)}>
 			<defs>
 				<filter id="ct-glow" filterUnits="userSpaceOnUse" x="-40" y="-40" width="500" height="460">
@@ -208,7 +208,7 @@
 			<div class="groups"><TeX tex={`H^0 = ${S.groups[0]},\\quad H^1 = ${S.groups[1]},\\quad H^2 = ${S.groups[2]}`} /></div>
 			<div class="coef">
 				{#if isFa()}
-					ضرایب در <TeX tex={S.coeff === 'Z' ? '\\Z' : '\\Z/2'} />؛ <TeX tex={S.gen} /> مولد <TeX tex="H^2" /> است
+					ضریب‌ها از <TeX tex={S.coeff === 'Z' ? '\\Z' : '\\Z/2'} />؛ مولدِ <TeX tex="H^2" />: <TeX tex={S.gen} />
 				{:else}
 					coefficients <TeX tex={S.coeff === 'Z' ? '\\Z' : '\\Z/2'} />; <TeX tex={S.gen} /> generates <TeX tex="H^2" />
 				{/if}
@@ -232,7 +232,7 @@
 										class="cellb"
 										class:sel={cell[0] === i && cell[1] === j}
 										class:nz={v !== 0}
-										aria-label={t(`product of class ${i + 1} and class ${j + 1}`, `حاصل‌ضرب ردهٔ ${num(i + 1)} در ردهٔ ${num(j + 1)}`)}
+										aria-label={t(`product of class ${i + 1} and class ${j + 1}`, `ضرب ردهٔ ${num(i + 1)} در ردهٔ ${num(j + 1)}`)}
 										onclick={() => (cell = [i, j])}><TeX tex={entryTeX(v, S.gen)} /></button
 									>
 								</td>

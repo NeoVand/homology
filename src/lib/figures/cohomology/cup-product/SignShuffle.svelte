@@ -73,7 +73,7 @@
 	<div class="res">
 		<TeX tex={`\\alpha\\wedge\\beta = (-1)^{${p}\\cdot ${q}}\\,\\beta\\wedge\\alpha = ${(p * q) % 2 ? '-' : '+'}\\,\\beta\\wedge\\alpha`} />
 		<span class="note"
-			>{t(`${swaps(p * q)} of neighbouring 1-forms, each one a factor −1`, `${swaps(p * q)}ِ ۱-فرم‌های همسایه، هر کدام با یک ضریبِ \u2066−1\u2069`)}</span
+			>{t(`${swaps(p * q)} of neighbouring 1-forms, each one a factor −1`, `${swaps(p * q)} بین ۱-فرم‌های همسایه، و هر بار یک ضریبِ \u2066−1\u2069`)}</span
 		>
 	</div>
 </div>

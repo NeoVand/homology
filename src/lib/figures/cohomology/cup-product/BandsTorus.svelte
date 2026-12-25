@@ -77,7 +77,7 @@
 		const s = sim.crossings.map((c) => (c.sign > 0 ? '(+1)' : '(-1)'));
 		const total = sim.crossings.reduce((x, c) => x + c.sign, 0);
 		const t = total > 0 ? `+${total}` : `${total}`;
-		if (!s.length) return `\\text{${say('no crossings', 'بی‌تقاطع')}} \\;\\Rightarrow\\; 0`;
+		if (!s.length) return `\\text{${say('no crossings', 'بدون تقاطع')}} \\;\\Rightarrow\\; 0`;
 		return s.length === 1 ? t : `${s.join('+')} = ${t}`;
 	});
 
@@ -267,14 +267,14 @@
 			controls={{ autoRotate: false }}
 			label={say(
 				'A glassy torus with a gold band running around its hole and a teal band running around its tube; either band can be dragged along the surface. Where the bands cross, a small rose patch glows; signs +1 or −1 mark each crossing.',
-				'چنبره‌ای شیشه‌ای با نواری طلایی به دور حفره و نواری فیروزه‌ای به دور لوله؛ هر دو نوار را می‌شود روی سطح کشید. جایی که نوارها به هم می‌رسند تکه‌ای صورتی می‌درخشد و علامت ‎+1‎ یا ‎−1‎ کنار آن است.'
+				'چنبره‌ای شیشه‌ای که نواری طلایی دورِ سوراخش و نواری فیروزه‌ای دورِ لوله‌اش پیچیده است. هر دو نوار را می‌شود روی سطح جابه‌جا کرد. هر جا نوارها از روی هم رد شوند، لکه‌ای صورتی روشن می‌شود و کنارش علامت \u2066+1\u2069 یا \u2066−1\u2069 می‌آید.'
 			)}
 		/>
 		<div
 			class="keys"
 			role="slider"
 			tabindex="0"
-			aria-label={say('Band α: arrow keys slide it around the tube', 'نوار α: کلیدهای جهت آن را دورِ لوله می‌لغزانند')}
+			aria-label={say('Band α: arrow keys slide it around the tube', 'نوار α: با کلیدهای جهت آن را دورِ لوله جابه‌جا کنید')}
 			aria-valuemin={0}
 			aria-valuemax={99}
 			aria-valuenow={Math.round(uA * 100)}
@@ -284,7 +284,7 @@
 			class="keys"
 			role="slider"
 			tabindex="0"
-			aria-label={say('Band β: arrow keys slide it along the hole', 'نوار β: کلیدهای جهت آن را دورِ حفره می‌لغزانند')}
+			aria-label={say('Band β: arrow keys slide it around the hole', 'نوار β: با کلیدهای جهت آن را دورِ سوراخ جابه‌جا کنید')}
 			aria-valuemin={0}
 			aria-valuemax={99}
 			aria-valuenow={Math.round(vB * 100)}
@@ -293,7 +293,7 @@
 	</div>
 	<div class="readout ui" aria-live="polite">
 		<div class="row">
-			<span class="k">{say('Signed crossings', 'تقاطع‌ها با علامت')}</span>
+			<span class="k">{say('Signed crossings', 'تقاطع‌ها، با علامت')}</span>
 			<span class="v"><TeX tex={`\\langle ${pairTeX}, [T^2]\\rangle = ${sumTeX}`} /></span>
 		</div>
 		<div class="row">
@@ -315,7 +315,7 @@
 				{ value: 'bb', label: 'β ⌣ β' }
 			]}
 		/>
-		<Timeline bind:value={wiggle} from={say('α straight', 'α راست')} to={say('α bent', 'α خمیده')} duration={3} label={say('Bending α into an S', 'خم کردن α به شکل S')} />
+		<Timeline bind:value={wiggle} from={say('α straight', 'α صاف')} to={say('α bent', 'α خمیده')} duration={3} label={say('Bending α into an S', 'خم کردن α به شکل S')} />
 	</div>
 </div>
 
