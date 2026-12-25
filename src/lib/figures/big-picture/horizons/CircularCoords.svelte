@@ -57,8 +57,8 @@
 				viewBox="10 22 320 292"
 				maxHeight={380}
 				label={t(
-					'A noisy circle of data points with its Rips complex; points are coloured by the circular coordinate found from cohomology',
-					'نقطه‌هایی نویزدار گرداگردِ یک دایره، با همبافت ریپسشان؛ رنگِ هر نقطه مختصهٔ دایره‌ای‌ای است که از کوهمولوژی به دست آمده'
+					'Data points scattered round a circle, with their Rips complex; the colour of a point shows the angle found for it from cohomology',
+					'نقطه‌های نویزدار دورِ یک دایره، با همبافت ریپسشان؛ رنگِ هر نقطه زاویه‌ای را نشان می‌دهد که از کوهمولوژی برایش پیدا شده'
 				)}
 			>
 				<!-- the Rips complex -->
@@ -93,7 +93,7 @@
 			<Svg
 				viewBox="4 8 292 298"
 				maxHeight={330}
-				label={t("The angle found from cohomology plotted against each point's true angle", 'زاویه‌ای که از کوهمولوژی به دست آمده، در برابر زاویهٔ واقعیِ هر نقطه')}
+				label={t("For each point, the angle found from cohomology against its true angle", 'برای هر نقطه، زاویه‌ای که از کوهمولوژی پیدا شده در برابرِ زاویهٔ واقعی‌اش')}
 			>
 				<rect x="40" y="20" width="240" height="240" class="frame" />
 				{#each [0.25, 0.5, 0.75] as g (g)}
@@ -105,8 +105,8 @@
 						<circle cx={40 + 240 * trueAngle(p)} cy={260 - 240 * theta[i]} r="4.5" style="fill:{hue(theta[i])}" class="dot" />
 					{/each}
 				{:else}
-					<text x="160" y="136" text-anchor="middle" class="axis">{t('no circular coordinate', 'در این مقیاس')}</text>
-					<text x="160" y="156" text-anchor="middle" class="axis">{t('at this scale', 'مختصهٔ دایره‌ای در کار نیست')}</text>
+					<text x="160" y="136" text-anchor="middle" class="axis">{t('no angle to be found', 'در این مقیاس')}</text>
+					<text x="160" y="156" text-anchor="middle" class="axis">{t('at this scale', 'زاویه‌ای پیدا نمی‌شود')}</text>
 				{/if}
 				<text x="160" y="294" text-anchor="middle" class="axis">{t('true angle of the point (1 = a whole turn)', 'زاویهٔ واقعیِ نقطه (۱ یعنی یک دور کامل)')}</text>
 				<SvgTeX x={20} y={140} tex={'\\theta'} size={18} color="var(--ink)" w={20} h={20} />
@@ -122,18 +122,18 @@
 			<span class="ok">
 				{#if smooth < 0.02}
 					{#if isFa()}
-						پیش از هموار کردن: همهٔ پرش روی {num(fenceSize)} یالِ پرچینِ <TeX tex={'\\alpha'} /> جمع است و همهٔ نقطه‌ها یک زاویه دارند.
+						قبل از هموار کردن: کلِ پرش روی {num(fenceSize)} یالِ پرچینِ <TeX tex={'\\alpha'} /> جمع شده و زاویهٔ همهٔ نقطه‌ها یکی است.
 					{:else}
 						Before smoothing: the whole jump sits on the {fenceSize} edges of the fence <TeX tex={'\\alpha'} />, and every point has the same angle.
 					{/if}
 				{:else if smooth < 0.98}
 					{#if isFa()}
-						میانهٔ راه: پرشِ روی پرچین کوچک‌تر شده و مابقی‌اش روی یال‌های دیگر پخش شده است؛ زاویه‌ها دارند از هم باز می‌شوند.
+						وسطِ راه: پرشِ روی پرچین کوچک‌تر شده، بقیه‌اش روی یال‌های دیگر پخش شده، و زاویه‌ها دارند از هم باز می‌شوند.
 					{:else}
 						On the way: the jump at the fence has shrunk, the rest of it is spread over the other edges, and the angles are fanning out.
 					{/if}
 				{:else if isFa()}
-					هموار شده: پرش یکنواخت دورِ حلقه پخش است و <TeX tex={'\\theta'} /> جای هر نقطه را روی دایره نشان می‌دهد. نقطه‌های نمودار نواری راست می‌سازند که یک بار دور می‌زند.
+					هموار شد: پرش یکدست دورِ حلقه پخش شده، و <TeX tex={'\\theta'} /> می‌گوید هر نقطه کجای دایره نشسته است. نقطه‌های نمودار یک نوارِ صاف می‌سازند که یک بار دور می‌زند.
 				{:else}
 					Smoothed: the jump is spread evenly round the loop, and <TeX tex={'\\theta'} /> tells where on the circle each point sits. In the plot the points form a straight band that wraps round once.
 				{/if}
@@ -143,9 +143,9 @@
 		{:else}
 			<span class="warn">
 				{#if isFa()}
-					در این مقیاس <TeX tex={`b_1 = ${B[1]}`} /> است، پس یک طوقهٔ تنها در کار نیست که اندازه‌اش بگیریم؛ مقیاس دیگری را امتحان کنید.
+					در این مقیاس <TeX tex={`b_1 = ${B[1]}`} /> است؛ یعنی یک حلقهٔ تک نداریم که رویش زاویه بگذاریم. مقیاسِ دیگری را امتحان کنید.
 				{:else}
-					At this scale <TeX tex={`b_1 = ${B[1]}`} />, so there is no single loop to measure; try another scale.
+					At this scale <TeX tex={`b_1 = ${B[1]}`} />, so there is no single loop to put angles on. Try another scale.
 				{/if}
 			</span>
 		{/if}
@@ -153,8 +153,8 @@
 	<Controls>
 		<Slider bind:value={smooth} min={0} max={1} step={0.01} label={t('Smoothing', 'هموار کردن')} format={(v) => t(`${Math.round(100 * v)}%`, `${num(Math.round(100 * v))}٪`)} />
 		<Slider bind:value={r} min={0.04} max={0.42} step={0.01} label={t('Scale r (ball radius)', 'مقیاس r (شعاع گوی‌ها)')} format={(v) => v.toFixed(2)} />
-		<Button variant="ghost" onclick={() => (root += 7)}>{t('Pick another cocycle', 'هم‌دوری دیگر')}</Button>
-		<Button variant="subtle" onclick={newData}>{t('New data', 'داده‌های تازه')}</Button>
+		<Button variant="ghost" onclick={() => (root += 7)}>{t('Pick another cocycle', 'یک هم‌دورِ دیگر')}</Button>
+		<Button variant="subtle" onclick={newData}>{t('New data', 'داده‌های جدید')}</Button>
 	</Controls>
 </div>
 

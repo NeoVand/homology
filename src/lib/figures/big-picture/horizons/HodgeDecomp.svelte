@@ -133,12 +133,12 @@
 				{scale}
 				viewBox={S.vb}
 				title={t('the flow', 'جریان')}
-				sym="f"
+				sym="X"
 				color="#f2d08f"
 				interactive
 				onedge={bump}
 				maxHeight={shape === 'two' ? 300 : 440}
-				label={t('The edge flow; click an edge to change it', 'جریانِ روی یال‌ها؛ با کلیک روی هر یال مقدارش عوض می‌شود')}
+				label={t('The flow on the edges; click an edge to change its number', 'جریانِ روی یال‌ها؛ روی هر یال که بزنید، عددش عوض می‌شود')}
 			/>
 			<div class="parts">
 				<FlowPanel
@@ -150,10 +150,10 @@
 					viewBox={S.vb}
 					sign="="
 					title={t('gradient', 'گرادیان')}
-					sym={'\\delta_0 s'}
+					sym={'\\delta_0 f'}
 					color="#5fd6cf"
 					maxHeight={190}
-					label={t('The gradient part; the brighter a vertex, the higher its potential', 'بخش گرادیان؛ رأس‌های روشن‌تر پتانسیل بیشتری دارند')}
+					label={t('The gradient part; the colour of a vertex shows its height', 'بخش گرادیان؛ رنگِ هر رأس ارتفاعش را نشان می‌دهد')}
 				/>
 				<FlowPanel
 					{K}
@@ -167,7 +167,7 @@
 					sym={'\\delta_1^{\\mathsf T}\\varphi'}
 					color="#a493ff"
 					maxHeight={190}
-					label={t('The curl part, with the circulation shaded on the triangles', 'بخش کرل؛ مثلث‌هایی که جریان دورشان می‌چرخد رنگ شده‌اند')}
+					label={t('The curl part; the triangles that the flow turns round are shaded', 'بخش کرل؛ مثلث‌هایی که جریان دورشان می‌چرخد رنگی‌اند')}
 				/>
 				<FlowPanel
 					{K}
@@ -180,7 +180,7 @@
 					sym="h"
 					color="#f28db6"
 					maxHeight={190}
-					label={t('The harmonic part, which circulates round the holes', 'بخش همساز، که دور حفره‌ها می‌گردد')}
+					label={t('The harmonic part, which circulates round the holes', 'بخش همساز، که دورِ حفره‌ها می‌چرخد')}
 				/>
 			</div>
 		</div>
@@ -199,12 +199,12 @@
 				<span class="seg h" style="width:{pct(E.h)}%"></span>
 			</div>
 			<div class="eq">
-				<TeX tex={`\\|f\\|^2 = ${fmt(E.total)} \\;=\\; \\textcolor{#5fd6cf}{${fmt(shown[0])}} + \\textcolor{#a493ff}{${fmt(shown[1])}} + \\textcolor{#f28db6}{${fmt(shown[2])}}`} />
+				<TeX tex={`\\|X\\|^2 = ${fmt(E.total)} \\;=\\; \\textcolor{#5fd6cf}{${fmt(shown[0])}} + \\textcolor{#a493ff}{${fmt(shown[1])}} + \\textcolor{#f28db6}{${fmt(shown[2])}}`} />
 			</div>
 			<div class="facts">
 				{#if isFa()}
-					<span>جریان‌های همساز فضایی با بُعدِ <TeX tex={`b_1 = ${b1}`} /> می‌سازند</span>
-					<span>جمعِ بخش همساز روی یک دور گردِ {circ.length > 1 ? 'هر حفره' : 'حفره'}: <b dir="ltr">{circ.map(fmt).join(' , ')}</b></span>
+					<span>بُعدِ فضای جریان‌های همساز: <TeX tex={`b_1 = ${b1}`} /></span>
+					<span>جمعِ بخش همساز در یک بار دور زدنِ {circ.length > 1 ? 'هر حفره' : 'حفره'}: <b dir="ltr">{circ.map(fmt).join(' , ')}</b></span>
 				{:else}
 					<span>harmonic flows form a space of dimension <TeX tex={`b_1 = ${b1}`} /></span>
 					<span>total of the harmonic part once around {circ.length > 1 ? 'each hole' : 'the hole'}: <b>{circ.map(fmt).join(', ')}</b></span>
@@ -226,9 +226,9 @@
 		<Segmented
 			bind:value={preset}
 			onchange={load}
-			label={t('Starting flow', 'جریان آغازین')}
+			label={t('Starting flow', 'جریانِ شروع')}
 			options={[
-				{ value: 'mixed', label: t('mixture', 'آمیخته') },
+				{ value: 'mixed', label: t('mixture', 'مخلوط') },
 				{ value: 'uphill', label: t('uphill', 'سربالا') },
 				{ value: 'vortex', label: t('whirl', 'گرداب') },
 				{ value: 'swirl', label: t('round the hole', 'دورِ حفره') },
@@ -238,13 +238,13 @@
 		/>
 		<Segmented
 			bind:value={step}
-			label={t('What a click on an edge does', 'اثرِ کلیک روی یال')}
+			label={t('What a click on an edge does', 'هر کلیک روی یال چه کار می‌کند')}
 			options={[
 				{ value: 1, label: t('click adds 1', 'کلیک: یکی بیشتر') },
 				{ value: -1, label: t('click takes 1', 'کلیک: یکی کمتر') }
 			]}
 		/>
-		<Button variant="subtle" onclick={() => (flow = flow.map(() => 0))}>{t('Clear', 'پاک کردن')}</Button>
+		<Button variant="subtle" onclick={() => (flow = flow.map(() => 0))}>{t('Clear', 'پاک کن')}</Button>
 	</Controls>
 </div>
 

@@ -30,7 +30,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'harmonic-representative',
 		term: 'Harmonic representative',
-		def: 'The unique harmonic cocycle (or form) in a cohomology class. Among all representatives it has the least energy, spreading the class as evenly as possible.',
+		def: 'The unique harmonic cocycle (or form) in a cohomology class. Among all representatives it has the least energy: it spreads the class as evenly as possible.',
 		chapter,
 		anchor: 'hodge-discrete',
 		see: ['hodge-theorem', 'harmonic-flow', 'circular-coordinates']
@@ -38,7 +38,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'circular-coordinates',
 		term: 'Circular coordinates',
-		def: 'Angles for the points of a data set, found from an integer 1-cocycle — using \\(H^1(X;\\Z)\\cong[X,S^1]\\) — after smoothing it to its harmonic representative by least squares. Introduced by de Silva, Morozov and Vejdemo-Johansson.',
+		def: 'Angles for the points of a data set, found from an integer 1-cocycle by smoothing it to its harmonic representative with least squares. They exist because \\(H^1(X;\\Z)\\cong[X,S^1]\\). Introduced by de Silva, Morozov and Vejdemo-Johansson.',
 		chapter,
 		anchor: 'circular-coordinates',
 		see: ['persistent-cohomology', 'harmonic-representative', 'cocycle']
@@ -46,7 +46,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'persistent-cohomology',
 		term: 'Persistent cohomology',
-		def: 'The cohomology version of persistent homology. Over a field it has the same barcode, but each bar comes with a cocycle — which is what circular coordinates need.',
+		def: 'The cohomology version of persistent homology. Over a field it has the same barcode, but each bar comes with a cocycle, and a cocycle is what circular coordinates need.',
 		chapter,
 		anchor: 'circular-coordinates',
 		see: ['persistent-homology', 'barcode', 'circular-coordinates']
@@ -70,7 +70,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'cobordism',
 		term: 'Cobordism',
-		def: 'Two closed \\(n\\)-manifolds are cobordant if together they form the boundary of a compact \\((n+1)\\)-manifold. Cobordism classes form groups and a generalized homology theory; for surfaces (unoriented), a closed surface bounds exactly when its Euler characteristic is even.',
+		def: 'Two closed \\(n\\)-manifolds are cobordant if together they form the boundary of a compact \\((n+1)\\)-manifold. The classes of each dimension form a group, computed by René Thom in 1954 for unoriented manifolds. Manifolds mapped into a space give a generalized homology theory, the bordism of Michael Atiyah (1961). A closed surface is a boundary if and only if its Euler characteristic is even.',
 		chapter,
 		anchor: 'cobordism',
 		see: ['generalized-cohomology-theory', 'euler-characteristic']
@@ -86,7 +86,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'spectrum',
 		term: 'Spectrum',
-		def: 'A sequence of spaces \\(E_0, E_1, E_2, \\dots\\), each equivalent to the loop space of the next. By Brown’s theorem (1962) every generalized cohomology theory is represented by a spectrum; their study is stable homotopy theory.',
+		def: 'A sequence of spaces \\(E_0, E_1, E_2, \\dots\\), each equivalent to the space of loops in the next. By Brown’s theorem (1962) every generalized cohomology theory is represented by a spectrum; their study is stable homotopy theory.',
 		chapter,
 		anchor: 'spectra',
 		see: ['eilenberg-maclane-space', 'generalized-cohomology-theory']
@@ -102,7 +102,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'hopf-fibration',
 		term: 'Hopf fibration',
-		def: 'The map \\(S^3\\to S^2\\), \\((z_1,z_2)\\mapsto z_1/z_2\\), under which the preimage of every point is a circle, any two of them linked once. Found by Heinz Hopf in 1931, it generates \\(\\pi_3(S^2)\\cong\\Z\\).',
+		def: 'The map \\(S^3\\to S^2\\), \\((z_1,z_2)\\mapsto z_1/z_2\\), under which the preimage of every point is a circle, and any two of these circles are linked once. Found by Heinz Hopf in 1931, it generates \\(\\pi_3(S^2)\\cong\\Z\\).',
 		chapter,
 		anchor: 'hopf-fibration',
 		see: ['hopf-invariant', 'homotopy-group', 'linking-number']

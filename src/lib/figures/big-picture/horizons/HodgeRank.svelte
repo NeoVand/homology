@@ -89,7 +89,7 @@
 			<Svg
 				viewBox="40 2 450 336"
 				maxHeight={360}
-				label={t('Five teams and the six games between them; arrows point towards the team that did better', 'پنج تیم و شش بازیِ میانشان؛ هر پیکان رو به تیمی است که بهتر بازی کرده')}
+				label={t('Five teams and the six games between them; arrows point towards the team that did better', 'پنج تیم و شش بازی بینشان؛ پیکانِ هر بازی رو به تیمی است که بهتر بازی کرده')}
 			>
 				<!-- the filled triangle A, B, C -->
 				<polygon points="{places[0].x},{places[0].y} {places[1].x},{places[1].y} {places[2].x},{places[2].y}" class="tri" class:lit={view === 'curl'} />
@@ -150,7 +150,8 @@
 	</div>
 	<p class="note ui">
 		{#if isFa()}
-			هر عدد اختلافِ امتیاز یک بازی است: امتیازِ تیم اول منهای امتیازِ تیم دوم. روی نمودار، پیکانِ هر بازی رو به تیمِ بهتر است و ضخامتش اندازهٔ اختلاف.
+			هر عدد اختلافِ امتیازِ یک بازی است: امتیازِ تیمِ اول منهای امتیازِ تیمِ دوم. در شکل، پیکانِ هر بازی رو به تیمی است که بهتر بازی کرده، و هر چه اختلاف بیشتر باشد
+			پیکان کلفت‌تر است.
 		{:else}
 			Each number is a score margin: the points of the first team minus those of the second. In the drawing the arrow of a game points to
 			the better team, and its thickness shows the margin.
@@ -172,7 +173,7 @@
 			onchange={(p) => load(p)}
 			label={t('Season', 'فصلِ بازی‌ها')}
 			options={[
-				{ value: 'season', label: t('a real-ish season', 'فصلی کمابیش واقعی') },
+				{ value: 'season', label: t('an ordinary season', 'یک فصلِ معمولی') },
 				{ value: 'consistent', label: t('consistent', 'سازگار') },
 				{ value: 'rps', label: t('rock–paper–scissors', 'سنگ، کاغذ، قیچی') },
 				{ value: 'cycle', label: t('round the houses', 'دورِ شهر') }

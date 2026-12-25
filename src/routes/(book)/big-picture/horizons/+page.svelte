@@ -30,14 +30,14 @@
 			title: 'Algebraic Topology',
 			author: 'Allen Hatcher',
 			url: 'https://pi.math.cornell.edu/~hatcher/AT/AT.pdf',
-			note: 'The standard first graduate text, free online. Having read this book you can read Chapters 2 and 3 straight through; Chapter 4 is homotopy theory, including the Hopf fibration and Eilenberg–MacLane spaces.',
+			note: 'The standard first graduate text, free online. After this book you can read its Chapters 2 and 3 straight through. Chapter 4 is homotopy theory, with the Hopf fibration and the Eilenberg–MacLane spaces.',
 			kind: 'book',
 			free: true
 		},
 		{
 			title: 'Differential Forms in Algebraic Topology',
 			author: 'Raoul Bott and Loring W. Tu',
-			note: 'Springer GTM 82. De Rham cohomology, Čech cohomology, spectral sequences and characteristic classes, all with differential forms — the natural sequel to Part IV of this book.',
+			note: 'Springer GTM 82. De Rham cohomology, Čech cohomology, spectral sequences and characteristic classes, all with differential forms. The natural sequel to Part IV of this book.',
 			kind: 'book'
 		},
 		{
@@ -57,7 +57,7 @@
 		{
 			title: 'K-Theory',
 			author: 'Michael Atiyah',
-			note: 'The founder’s own lecture notes (1967; reprinted by Addison-Wesley, 1989). Short and direct.',
+			note: 'Lecture notes by one of the two founders (1967; reprinted by Addison-Wesley, 1989). Short and direct.',
 			kind: 'book'
 		},
 		{
@@ -89,14 +89,14 @@
 			title: 'Elementary Applied Topology',
 			author: 'Robert Ghrist',
 			url: 'https://www2.math.upenn.edu/~ghrist/notes.html',
-			note: 'Homology, cohomology, sheaves and persistence through applications — sensor networks, robotics, data, economics — with hundreds of figures. Chapters are available on the author’s page.',
+			note: 'Homology, cohomology, sheaves and persistence through their applications (sensor networks, robotics, data, economics), with hundreds of figures. Chapters are available on the author’s page.',
 			kind: 'book'
 		},
 		{
 			title: 'Hodge Laplacians on Graphs',
 			author: 'Lek-Heng Lim',
 			url: 'https://arxiv.org/abs/1507.05379',
-			note: 'Cohomology and Hodge theory as “the linear algebra of matrices satisfying AB = 0”, written for readers who know linear algebra and graphs. The perfect companion to the first half of this chapter.',
+			note: 'Cohomology and Hodge theory as “the linear algebra of matrices satisfying AB = 0”, written for readers who know linear algebra and graphs. The best companion to the section on Hodge theory.',
 			kind: 'paper',
 			free: true
 		},
@@ -104,7 +104,7 @@
 			title: 'Statistical Ranking and Combinatorial Hodge Theory',
 			author: 'Xiaoye Jiang, Lek-Heng Lim, Yuan Yao and Yinyu Ye',
 			url: 'https://arxiv.org/abs/0811.1067',
-			note: 'The HodgeRank paper (Mathematical Programming, 2011).',
+			note: 'The paper that introduced HodgeRank (Mathematical Programming, 2011).',
 			kind: 'paper',
 			free: true
 		},
@@ -112,7 +112,7 @@
 			title: 'Persistent Cohomology and Circular Coordinates',
 			author: 'Vin de Silva, Dmitriy Morozov and Mikael Vejdemo-Johansson',
 			url: 'https://arxiv.org/abs/0905.4887',
-			note: 'Where the circular-coordinates figure comes from (Discrete & Computational Geometry, 2011).',
+			note: 'The method behind Figure 5.3.3, from the people who found it (Discrete & Computational Geometry, 2011).',
 			kind: 'paper',
 			free: true
 		},
@@ -156,7 +156,7 @@
 			title: 'You Could Have Invented Homology, Part 1: Topology',
 			who: 'Boarbarktree',
 			url: 'https://www.youtube.com/watch?v=pSjahcOnJvU',
-			note: 'Why classifying spaces by listing them is hopeless, and why that leaves one tool: continuous maps. Hence the plan of the series, and of singular homology — probe a space by mapping simple shapes into it.'
+			note: 'Why classifying spaces by listing them is hopeless, and why that leaves one tool: continuous maps. Hence the plan of the series, and of singular homology: probe a space by mapping simple shapes into it.'
 		},
 		{
 			to: 'topology/homotopy',
@@ -191,7 +191,7 @@
 			title: 'What is algebraic topology?',
 			who: 'Aleph 0',
 			url: 'https://www.youtube.com/watch?v=5xLe77iTHuQ',
-			note: 'Under fifteen minutes with marker pens: the first homology of the torus computed by hand from one vertex, three edges and two triangles, then the worry that leads to singular homology — does the answer depend on how you cut the space? The pinned comment fixes one slip: it is cycles, not chains, that are taken modulo boundaries.'
+			note: 'Under fifteen minutes with marker pens: the first homology of the torus computed by hand from one vertex, three edges and two triangles, then the worry that leads to singular homology: does the answer depend on how you cut the space? The pinned comment fixes one slip: it is cycles, not chains, that are taken modulo boundaries.'
 		},
 		{
 			to: 'homology/homology-groups',
@@ -205,7 +205,7 @@
 			title: 'What, and why, is coHomology',
 			who: 'K-Theory',
 			url: 'https://www.youtube.com/watch?v=irv1qm_WMRY',
-			note: 'Algebra first: the (co)homology of the tiniest complexes — one group, two groups joined by a map, a short exact sequence — read as the failure of exactness, with topology only at the end. A companion to the opening of §5.2 as well.'
+			note: 'Algebra first: the (co)homology of the tiniest complexes (one group, two groups joined by a map, a short exact sequence), read as the failure of exactness, with topology only at the end. A companion to the opening of §5.2 as well.'
 		}
 	] as const;
 
@@ -272,84 +272,99 @@
 
 <p class="lead">
 	This is the last chapter of the book, and the first chapter of everything that comes after it. You can compute homology and
-	cohomology by hand, and the last two chapters showed you the machine they run on. Now we look outward, at a few of the places that
-	machine has been taken. In one, a sports league has results that look fine for every team against its neighbours, and yet no
-	ranking fits them; the obstruction is a cohomology class. In another, the 3-sphere turns out to be made entirely of circles, every
-	two of them linked once, and the map that shrinks each circle to a point is one that homology cannot see at all.
+	cohomology by hand, and in the last two chapters you saw the machine they run on. Now we look outward, at a few of the places that
+	machine has been taken. In one of them, a sports league has results that look fine for every team against its neighbours, and yet
+	no ranking fits them; the obstruction is a cohomology class. In another, the 3-sphere is made entirely of circles, every two of
+	them linked once, and the map that shrinks each circle to a point is one that homology cannot see at all.
 </p>
 
 <p>
 	The tour has three kinds of stop. First we go deeper into things you already know: the <em>best</em> representative of a
 	cohomology class (Hodge theory), and two of its uses, ranking teams and finding angles in data. Then we meet relatives of homology
 	that keep some of its rules and break others: generalized cohomology, homotopy groups, sheaf cohomology. Last come a map of the
-	subject and a guide for further study. Not everything here is proved; some of it is only described, and when that happens we say
-	so.
+	subject and a guide for further study. Not everything here is proved. Some of it is only described, and when that happens we say
+	so. And if one stop goes by too fast, walk on to the next; you can always come back.
 </p>
 
 <h2 id="hodge">Hodge theory: the best representative</h2>
 
 <p>
-	A cohomology class is a whole family of cochains: any <Term t="cocycle">cocycle</Term> plus any <Term t="coboundary">coboundary</Term>
-	represents the same class (<Ref
-		to="cohomology/cohomology-groups"
-	/>). In <Ref to="cohomology/cochains" /> you saw the staircase cochain that climbs around a loop; adding the gradient of any height
-	function gives another staircase with the same total climb. Is one of them <em>best</em>? Hodge theory says yes, and the best one
-	is something you can draw: the representative that spreads the climb as evenly as possible.
+	A cohomology class is a whole family of cochains. Take one <Term t="cocycle">cocycle</Term>, add any
+	<Term t="coboundary">coboundary</Term> to it, and you are still in the same class (<Ref to="cohomology/cohomology-groups" />). The
+	staircase of <Ref to="cohomology/cochains" /> was such a family. If you add the gradient of some height function to it, the climb
+	moves from one step to another, but the total climb around the loop stays the same. Is one member of the family the
+	<em>best</em>? Hodge theory says yes, and you can draw it: it is the one that spreads the climb as evenly as possible.
 </p>
 
 <h3 id="hodge-smooth">The smooth version</h3>
 
 <p>
-	On a closed manifold with a way to measure lengths and angles (a <em>Riemannian metric</em>), every differential form has a size,
-	and forms have an inner product. The <dfn>Hodge Laplacian</dfn> \(\Delta = dd^* + d^*d\) combines the exterior derivative \(d\) of
-	<Ref to="cohomology/differential-forms" /> with its adjoint \(d^*\), which goes the other way. A form is <dfn>harmonic</dfn> if
-	\(\Delta\omega = 0\), which turns out to mean that it is both closed (\(d\omega = 0\)) and co-closed (\(d^*\omega = 0\)).
+	If the next few lines go by too fast, do not stop: the discrete version after them says the same with matrices you already know,
+	and there you can check everything by hand.
 </p>
 
-<Theorem id="thm-hodge" label="Theorem (Hodge, 1941)">
+<p>
+	Take a closed manifold on which we can measure lengths and angles (with a <em>Riemannian metric</em>). Then every differential
+	form has a size, and two \(k\)-forms have an inner product, as two vectors do. This gives the exterior derivative \(d\) of
+	<Ref to="cohomology/differential-forms" /> a partner, its <em>adjoint</em> \(d^*\), which goes the other way, from
+	\((k+1)\)-forms to \(k\)-forms. It plays the part that the transpose plays for a matrix. Together the two make the
+	<dfn>Hodge Laplacian</dfn> \(\Delta = dd^* + d^*d\), which takes \(k\)-forms to \(k\)-forms. A form is called
+	<dfn>harmonic</dfn> if \(\Delta\omega = 0\). On a closed manifold this means two things at once: \(\omega\) is closed
+	(\(d\omega = 0\)), and it is also <em>co-closed</em> (\(d^*\omega = 0\)).
+</p>
+
+<Theorem id="thm-hodge" label="Theorem (Hodge)">
 	<p>
 		On a closed oriented Riemannian manifold, every de Rham cohomology class contains exactly one harmonic form, and the space of
-		\(k\)-forms splits orthogonally as
+		\(k\)-forms splits into three mutually perpendicular parts:
 		\[ \Omega^k = d\,\Omega^{k-1}\;\oplus\; d^*\Omega^{k+1}\;\oplus\;\mathcal H^k , \]
 		where \(\mathcal H^k\) is the space of harmonic \(k\)-forms. In particular \(\dim\mathcal H^k = b_k\).
 	</p>
 </Theorem>
 
 <p>
-	On the flat square torus, for example, the harmonic 1-forms are exactly the constant combinations \(a\,dx + b\,dy\): one harmonic
-	form for each element of \(H^1_{\dR}(T^2)\cong\R^2\). The cohomology class is an abstract equivalence class; the harmonic form is a
-	single, canonical object you can draw. We will not prove Hodge’s theorem in the smooth setting — it needs analysis (elliptic partial
-	differential equations), and Warner’s textbook gives a complete proof <Cite k="warner1983" loc="ch. 6" /> — but its discrete
-	version is pure linear algebra, and you can prove it yourself.
+	Look at the flat torus, a square whose opposite sides are glued. Its harmonic 1-forms are the combinations \(a\,dx + b\,dy\) with
+	constant \(a\) and \(b\), one for each element of \(H^1_{\dR}(T^2)\cong\R^2\). A cohomology class is a family with infinitely many
+	members; its harmonic form is one definite member, and you can draw it. W. V. D. Hodge developed the theorem in the 1930s, and in
+	1941 he gave it a book of its own. We do not prove it here. The proof needs analysis (elliptic partial differential equations),
+	and Warner’s textbook has a complete one <Cite k="warner1983" loc="ch. 6" />. But the discrete version is pure linear algebra, and
+	that one you can prove yourself.
 </p>
 
 <p>
-	On a smooth shape cut out of complex projective space by polynomial equations the harmonic forms split further, by how many complex
-	directions they measure, into pieces of <dfn>type</dfn> \((p,q)\). The shape’s subvarieties, the smaller shapes cut out by more
-	equations, give classes of type \((p,p)\) with rational coefficients. Whether every rational class of that type is a combination of
-	these is one of the most famous open questions about cohomology.
+	A detour, for the curious. Take a smooth shape cut out of complex projective space by polynomial equations. With complex
+	coordinates, its harmonic forms split further, into pieces of <dfn>type</dfn> \((p,q)\): those built from \(p\) factors like
+	\(dz = dx + i\,dy\) and \(q\) factors like \(d\bar z = dx - i\,dy\). The shape’s subvarieties, the smaller shapes cut out by more
+	equations, give classes of type \((p,p)\) with rational coefficients. Is every rational class of that type a combination of
+	these? This is one of the most famous open questions about cohomology.
 </p>
 
 <Conjecture k="hodge">
 	<p>
-		The conjecture predicts that a topological count, the rational classes of a certain type, is accounted for by geometry: every such class is a combination, with rational coefficients, of honest algebraic shapes. It is a bridge between topology and algebra that nobody knows how to
-		build in general.
+		The conjecture says that behind a purely topological find there is always some geometry: whoever meets a rational class of the
+		right type will find algebraic shapes that it is made of. It would be a bridge between topology and algebra, and nobody knows how
+		to build it in general.
 	</p>
 </Conjecture>
 
 <h3 id="hodge-discrete">The discrete version is least squares</h3>
 
 <p>
-	Work on a simplicial complex \(K\) with real coefficients, and think of a 1-cochain as a <em>flow</em> on the edges: a number on each
-	oriented edge, as in <Ref to="cohomology/cochains" />. Write \(\delta_0\colon C^0\to C^1\) for the gradient (a function on vertices
-	goes to its differences along edges) and \(\delta_1\colon C^1\to C^2\) for the curl (a flow goes to its circulation around each
-	triangle). With the standard inner products, their transposes have a meaning too. At a vertex, \(\delta_0^{\mathsf T}f\) is the flow in minus the
-	flow out: the divergence, up to sign. And \(\delta_1^{\mathsf T}\) takes a number on each triangle and sends that much flow around the
-	triangle’s edges.
+	In <Ref to="cohomology/cochains" /> you split a flow into three parts and checked it on one example, a small league of four teams.
+	Now we can see why this always works, and why the third part is the cohomology group \(H^1\).
+</p>
+
+<p>
+	Work on a finite simplicial complex \(K\). As before, a <em>flow</em> \(X\) is a 1-cochain with real values: one number on each
+	oriented edge. The gradient \(\delta_0\colon C^0\to C^1\) takes heights on the vertices to their differences along the edges, and
+	the curl \(\delta_1\colon C^1\to C^2\) takes a flow to its circulation around each filled triangle. Their transposes go the other
+	way, and they have a meaning too. At a vertex, \(\delta_0^{\mathsf T}X\) is the flow in minus the flow out: the divergence, up to
+	sign. And \(\delta_1^{\mathsf T}\) takes a number on each triangle and sends that much flow around the triangle’s edges. It makes
+	swirls.
 </p>
 
 <Definition id="def-hodge-laplacian" title="Hodge Laplacian on edges">
-	<p>The <dfn>Hodge 1-Laplacian</dfn> of \(K\) is the square matrix (one row and column per edge)</p>
+	<p>The <dfn>Hodge 1-Laplacian</dfn> of \(K\) is the square matrix (one row and one column per edge)</p>
 	\[ L_1 = \delta_0\,\delta_0^{\mathsf T} + \delta_1^{\mathsf T}\,\delta_1 . \]
 	<p>
 		A flow \(h\) is <dfn>harmonic</dfn> if \(L_1 h = 0\), which happens exactly when \(h\) is curl-free (\(\delta_1 h = 0\)) and
@@ -358,105 +373,124 @@
 </Definition>
 
 <p>
-	(Why exactly when? Because \(h^{\mathsf T}L_1h = \|\delta_0^{\mathsf T}h\|^2 + \|\delta_1h\|^2\), a sum of two squares, and it is zero
-	only if both terms are.) Since \(\delta_1\delta_0 = 0\) — “curl of a gradient is zero” — the image of \(\delta_0\) (gradients) and the
-	image of \(\delta_1^{\mathsf T}\) (curls) are perpendicular, and what is perpendicular to both is exactly the harmonic flows.
+	Why does one equation hold two conditions? Because
+	\(h^{\mathsf T}L_1h = \|\delta_0^{\mathsf T}h\|^2 + \|\delta_1h\|^2\), and a sum of two squares is zero only if both of them are.
+	So a harmonic flow passes every triangle test and is balanced at every vertex, like the third part of the flow in
+	<Ref to="cohomology/cochains" />.
+</p>
+
+<p>
+	Now the splitting. The curl of a gradient is zero, \(\delta_1\delta_0 = 0\), and this makes every gradient perpendicular to every
+	swirl: \((\delta_0f)^{\mathsf T}(\delta_1^{\mathsf T}\varphi) = (\delta_1\delta_0f)^{\mathsf T}\varphi = 0\). A flow that is
+	perpendicular to all the gradients has no divergence. A flow that is perpendicular to all the swirls has no curl. What is
+	perpendicular to both is therefore harmonic, and the three kinds of flow together fill the whole space \(C^1\).
 </p>
 
 <Theorem id="thm-hodge-discrete" label="Theorem (discrete Hodge decomposition)">
-	<p>Every flow \(f\) on the edges of \(K\) splits uniquely as an orthogonal sum</p>
-	\[ f \;=\; \underbrace{\delta_0 s}_{\text{gradient}} \;+\; \underbrace{\delta_1^{\mathsf T}\varphi}_{\text{curl}} \;+\; \underbrace{h}_{\text{harmonic}}, \qquad \|f\|^2 = \|\delta_0s\|^2 + \|\delta_1^{\mathsf T}\varphi\|^2 + \|h\|^2, \]
-	<p>and the harmonic flows form a space isomorphic to \(H^1(K;\R)\): there are exactly \(b_1\) independent ones, one per hole.</p>
+	<p>Let \(K\) be a finite simplicial complex. Every flow \(X\) on its edges splits, in only one way, as a sum of three mutually perpendicular flows:</p>
+	\[ X \;=\; \underbrace{\delta_0 f}_{\text{gradient}} \;+\; \underbrace{\delta_1^{\mathsf T}\varphi}_{\text{curl}} \;+\; \underbrace{h}_{\text{harmonic}}, \qquad \|X\|^2 = \|\delta_0f\|^2 + \|\delta_1^{\mathsf T}\varphi\|^2 + \|h\|^2. \]
+	<p>The harmonic flows form a space isomorphic to \(H^1(K;\R)\): there are \(b_1\) independent ones, one for each hole.</p>
 </Theorem>
 
 <p>
-	This is the <Term t="hodge-decomposition">Hodge decomposition</Term> previewed in <Ref to="cohomology/cochains" />, now with its
-	third piece explained: the <Term t="harmonic-flow">harmonic flows</Term> are exactly the cohomology. Lek-Heng Lim’s survey develops
-	the whole theory in this matrix language, for readers who know linear algebra and graphs <Cite k="lim2020" />.
+	We have just proved the first half of this <Term t="hodge-decomposition">Hodge decomposition</Term>. And why \(H^1\)? Take a
+	cocycle, a flow with no curl. It has no curl part either, because whatever \(\delta_1\) sends to zero is perpendicular to the image
+	of \(\delta_1^{\mathsf T}\). So every cocycle is a gradient plus one <Term t="harmonic-flow">harmonic flow</Term>. The gradients
+	are the coboundaries, the part that cohomology ignores. Each cohomology class therefore contains exactly one harmonic flow, and
+	that flow can stand for the class. Lek-Heng Lim’s survey develops the whole theory in this matrix language, for readers who know
+	linear algebra and graphs <Cite k="lim2020" />.
 </p>
 
 <Question>
 	<p>
-		On a complex with no holes — a triangulated disk, say — what can the harmonic part of a flow be? And what does that say about a
+		On a complex with no holes (a triangulated disk, say), what can the harmonic part of a flow be? And what does that say about a
 		flow that has zero curl around every triangle?
 	</p>
 </Question>
 
 <p>
-	Each piece is found by <strong>least squares</strong>. The gradient part is the gradient closest to \(f\): choose the potential \(s\)
-	to minimise \(\|\delta_0s - f\|^2\), which means solving the normal equations \(\delta_0^{\mathsf T}\delta_0\,s = \delta_0^{\mathsf
-	T}f\) — the graph Laplacian of <Ref to="cohomology/cochains" /> appears. The curl part is found the same way, and the harmonic part is
-	what is left. And if \(f\) is a cocycle, its harmonic part is the <em>smallest</em> cocycle in its cohomology class: Hodge’s “best
-	representative” is the one of least energy.
+	(On a disk \(H^1\) is zero, so there is no harmonic part, and a flow with no curl is a gradient. There the local test is enough.
+	It takes a hole to fool it.)
+</p>
+
+<p>
+	To find the parts, use <strong>least squares</strong>. The gradient part is the gradient closest to \(X\): choose the heights
+	\(f\) so that \(\|\delta_0f - X\|^2\) is as small as possible. That means solving the normal equations
+	\(\delta_0^{\mathsf T}\delta_0\,f = \delta_0^{\mathsf T}X\), with the graph Laplacian of <Ref to="cohomology/cochains" /> on the
+	left-hand side. The curl part is found the same way, and the harmonic part is what is left. If \(X\) is a cocycle, its harmonic
+	part is the <em>smallest</em> cocycle in its class, the one with the least energy \(\|h\|^2\). This is what “best” meant all
+	along.
 </p>
 
 <Example title="A decomposition with clean numbers">
 	<p>
-		Take four vertices \(1,2,3,4\) and edges \(12, 23, 13, 34, 14\), and fill in the triangle \(123\) but not \(134\) — so there is one
-		hole, surrounded by \(1\to 3\to 4\to 1\). The flow \(f = (3, 3, 3, 2, -2)\) on \((12, 23, 13, 34, 14)\) splits as
+		Here once more is the league of <Ref to="cohomology/cochains" hash="hodge-decomposition" />, now as a case of the theorem. The
+		vertices are \(1,2,3,4\) and the edges \(12, 23, 13, 34, 14\). The triangle \(123\) is filled and \(134\) is not, so there is one
+		hole, surrounded by \(1\to 3\to 4\to 1\). The flow \(X = (3, 3, 3, 2, -2)\) splits as
 	</p>
 	<div class="table-wrap">
 		<table>
 			<thead><tr><th>part</th><th>on \((12, 23, 13, 34, 14)\)</th><th>what it is</th></tr></thead>
 			<tbody>
-				<tr><td>gradient</td><td>\((1, 1, 2, -1, 1)\)</td><td>differences of the potential \(s = (0, 1, 2, 1)\)</td></tr>
+				<tr><td>gradient</td><td>\((1, 1, 2, -1, 1)\)</td><td>differences of the heights \(f = (0, 1, 2, 1)\)</td></tr>
 				<tr><td>curl</td><td>\((1, 1, -1, 0, 0)\)</td><td>one unit circulating around the filled triangle \(1\to 2\to 3\to 1\)</td></tr>
 				<tr><td>harmonic</td><td>\((1, 1, 2, 3, -3)\)</td><td>a flow around the hole: its total around \(1\to3\to4\to1\) is \(8\)</td></tr>
 			</tbody>
 		</table>
 	</div>
 	<p>
-		Check the Pythagoras identity: \(\|f\|^2 = 9+9+9+4+4 = 35\), and \(8 + 3 + 24 = 35\). (These numbers are recomputed by the book’s
-		test suite.) The harmonic flow is divergence-free at every vertex and has zero circulation around the filled triangle, but goes around the hole: no local test can detect it. (In <Ref to="cohomology/cochains" hash="hodge-decomposition" /> a figure takes this
-		very flow apart one step at a time.)
+		The squares add up as they should: \(\|X\|^2 = 9+9+9+4+4 = 35\), and \(8 + 3 + 24 = 35\). And the theorem tells us something we
+		did not know in Part IV. Here \(b_1 = 1\), so every harmonic flow on this complex is a multiple of \((1, 1, 2, 3, -3)\). Change
+		the results of the league as you like: the harmonic part will only grow, shrink or turn around.
 	</p>
 </Example>
 
 <Figure num="5.3.1" title="Gradient + curl + harmonic" hint="Click an edge to change its flow · choose a complex and a starting flow">
 	<HodgeDecomp />
 	{#snippet caption()}
-		A flow on a triangulated annulus (or a rectangle with two holes) and its three Hodge parts, drawn as arrows whose thickness shows
-		their size. The gradient part (teal) climbs from low potential to high, from the <Tone night="dark vertices to the bright ones" day="pale vertices to the deep teal ones" />; the curl part
-		(violet) circulates around individual triangles; the harmonic part (rose) circulates around the holes. Click an edge to change the
-		flow, and watch the energy \(\|f\|^2\) split into the three energies. However you edit, the harmonic part stays in a space of
-		dimension \(b_1\): on the annulus it is always the same pattern, only stronger or weaker or reversed.
+		A flow on a triangulated annulus (or a rectangle with two holes) and its three Hodge parts. The thicker an arrow, the larger the
+		number on its edge. The gradient part (teal) climbs from low to high, from the <Tone night="dark vertices to the bright ones" day="pale vertices to the deep teal ones" />; the curl part
+		(violet) circulates around single triangles; the harmonic part (rose) circulates around the holes. Click an edge to change the
+		flow, and watch the energy \(\|X\|^2\) split into the three energies. However you edit, the harmonic part stays in a space of
+		dimension \(b_1\). On the annulus that is one dimension: the pattern is always the same, only stronger, weaker or reversed.
 	{/snippet}
 </Figure>
 
 <Intuition title="Spreading the jump evenly">
 	<p>
-		Recall the staircase cochain of <Ref to="cohomology/cochains" />: all the climbing happens on one “fence” of edges, and it is a
-		cocycle that is not a coboundary. Its harmonic representative spreads the same total climb as evenly as possible around the hole —
-		on the smallest symmetric triangulated annulus, with three vertices on each ring, exactly a third on each step of the inner and
-		outer rings (the test suite checks this too). To watch it happen, choose “fence” in Figure 5.3.1: the flow sits on three edges in
-		one corner of the annulus, and its rose part goes all the way round. That is the visual moral of Hodge theory: among all the ways to represent a class,
-		the harmonic one is the most spread out.
+		Think of the staircase of <Ref to="cohomology/cochains" /> once more. All the climbing happens on one “fence” of edges, and this
+		cocycle is not a coboundary. Its harmonic representative shares out the same total climb around the hole as evenly as it can. On
+		the smallest symmetric annulus, with three vertices on each ring, that is a third on each step of the inner and the outer ring.
+		To watch it happen, choose “fence” in Figure 5.3.1: the flow sits on three edges in one corner of the annulus, and its rose part
+		goes all the way round. “Evenly” has a precise meaning here, the smallest sum of squares, so on a lopsided annulus the shares are
+		not equal.
 	</p>
 </Intuition>
 
 <h3 id="hodgerank">Ranking with cohomology: HodgeRank</h3>
 
 <p>
-	Here is an application that needs nothing beyond what we just did. Five teams play some games — not every pair meets — and we know
-	the score margins. Who is best? If every result were consistent with some underlying strengths \(s_i\) (team \(j\) beats team \(i\) by
-	exactly \(s_j - s_i\)), the margins would form a gradient flow and we could read off the strengths. Real results are never that
-	tidy: Aurora beats Boreal, Boreal beats Cygnus, and then Cygnus beats Aurora.
+	You met HodgeRank in one paragraph of <Ref to="cohomology/cochains" />; now you can try it. Five teams play some games (not every
+	pair meets), and we know the score margins. Who is best? Suppose every team \(i\) had a true strength \(f_i\), and team \(j\)
+	always beat team \(i\) by the difference \(f_j - f_i\). Then the margins would be a gradient, and we could read off the strengths.
+	Real results are never that tidy: Aurora beats Boreal, Boreal beats Cygnus, and then Cygnus beats Aurora.
 </p>
 
 <p>
-	<Term t="hodgerank">HodgeRank</Term>, introduced by Xiaoye Jiang, Lek-Heng Lim, Yuan Yao and Yinyu Ye, treats the margins as a flow on
-	the graph of games, with every triangle of mutually played games filled in, and takes its Hodge decomposition <Cite
+	<Term t="hodgerank">HodgeRank</Term> was introduced by Xiaoye Jiang, Lek-Heng Lim, Yuan Yao and Yinyu Ye. It treats the margins as
+	a flow on the graph of games, fills in every triangle of teams that all played one another, and takes the Hodge decomposition <Cite
 		k="jiang2011"
 	/>. The gradient part is the best global ranking, found by least squares. What is left over is inconsistency, and it comes in two
 	kinds. The curl part is “locally cyclic”: rock–paper–scissors among three teams that all played each other. The harmonic part is
-	“locally acyclic but globally cyclic”: cycles around longer loops of games, invisible to any check on three teams at a time.
+	“locally acyclic but globally cyclic”: it runs around longer loops of games, and you will not find it by looking at three teams at
+	a time.
 </p>
 
 <Figure num="5.3.2" title="HodgeRank: who is best?" hint="Change the score margins · switch what is drawn">
 	<HodgeRank />
 	{#snippet caption()}
-		Each game’s margin is a number on an edge, drawn as an arrow towards the team that did better. Aurora, Boreal and Cygnus all played
-		each other, so their triangle is filled; the loop Aurora–Cygnus–Draco–Electra has no diagonals, so it surrounds a hole. In the
+		Each game’s margin is a number on an edge, and the arrow points to the team that did better. Aurora, Boreal and Cygnus all played
+		each other, so their triangle is filled. The loop Aurora–Cygnus–Draco–Electra has no diagonals, so it surrounds a hole. In the
 		starting season, Cygnus comes first even though it lost to Boreal: a little over half of the “energy” of the results is explained
 		by the ranking, about a third is a local cycle in the triangle, and about a tenth circulates around the long loop. Try the presets:
 		a consistent season is pure gradient, rock–paper–scissors is pure curl, and “round the houses” is pure harmonic.
@@ -464,107 +498,138 @@
 </Figure>
 
 <p>
-	The harmonic part has a meaning worth pausing on. It is a cohomology class of the complex of games, the graph with its triangles filled
-	in. When that class in \(H^1\) is not zero, it is precisely the inconsistency that no amount of local checking will find. Each team’s results look fine against its neighbours;
-	only by going all the way around the loop do you discover that there is no consistent ranking. That is the local-versus-global
-	obstruction of <Ref to="cohomology/cochains" />, this time in a sports league.
+	Look at the harmonic part again. It is a cohomology class of the complex of games, the graph with its triangles filled in. When it
+	is not zero, no amount of local checking will find what is wrong. Each team’s results look fine against its neighbours; only by
+	going all the way around the loop do you discover that there is no consistent ranking. This is the monks’ staircase of
+	<Ref to="cohomology/cochains" /> again, this time in a sports league.
 </p>
 
 <h2 id="circular-coordinates">Circular coordinates from data</h2>
 
 <p>
-	<Term t="persistent-homology">Persistent homology</Term> (<Ref to="homology/persistence" />) can tell you that a cloud of data points
-	has a loop in it. It cannot, by
-	itself, tell you <em>where along the loop</em> each point sits. For that you need cohomology — and the reason is one of the prettiest
-	facts in the subject.
+	<Term t="persistent-homology">Persistent homology</Term> (<Ref to="homology/persistence" />) can tell you that a cloud of data
+	points has a loop in it. It cannot, by itself, tell you <em>where along the loop</em> each point sits. For that you need
+	cohomology, and a fact that ties it to circles. (From here on \(X\) is a space again, not a flow.)
 </p>
 
 <KeyIdea>
 	<p>
-		For reasonable spaces (cell complexes, say), an integer cohomology class in degree 1 is the same thing as a map to the circle, up
-		to homotopy <Cite k="hatcher2002" loc="Thm 4.57" />:
+		Write \([X, S^1]\) for the set of continuous maps from a space \(X\) to the circle, with homotopic maps counted as one. (These are
+		the arrows from \(X\) to \(S^1\) in the homotopy category of <Ref to="big-picture/categories" hash="gallery" />.) For reasonable
+		spaces, cell complexes for example, such maps are the same thing as integer cohomology classes of degree 1 <Cite
+			k="hatcher2002"
+			loc="Thm 4.57"
+		/>:
 		\[ H^1(X;\Z)\;\cong\;[X, S^1]. \]
-		Homology classes are things you can <em>put in</em> a space (loops); degree-1 cohomology classes are ways of <em>mapping the space
-		to a circle</em> — angles.
+		A homology class of degree 1 is something you <em>put into</em> a space: a loop. A cohomology class of degree 1 is a way of
+		<em>sending the space to a circle</em>: an angle for every point.
 	</p>
 </KeyIdea>
 
 <p>
-	Vin de Silva, Dmitriy Morozov and Mikael Vejdemo-Johansson turned this into an algorithm <Cite k="desilva2011" />. Build a <Term t="vietoris-rips-complex">Vietoris–Rips complex</Term> of the data at
-	a scale where a persistent loop is alive. Persistent cohomology hands you an integer cocycle \(\alpha\) representing it — typically a
-	“fence” of edges, each counting \(\pm1\) for crossing a cut, just like the staircase cochain. A fence gives a terrible coordinate: it
-	jumps by a whole turn across one set of edges and stays constant elsewhere. So smooth it, by exactly the least squares of the previous
-	section: find the real function \(f\) on the vertices that makes \(\bar\alpha = \alpha + \delta f\) as small as possible. Then
-	\(\bar\alpha\) is the harmonic representative of the class, and the angle of a data point \(v\) is
-	\[ \theta(v) = f(v) \bmod 1 . \]
-	Since \(\alpha\) takes integer values, \(\delta\theta\) agrees with \(\bar\alpha\) up to whole turns: the angle changes along each
-	edge by the small amount \(\bar\alpha\), and goes once around in total.
+	Vin de Silva, Dmitriy Morozov and Mikael Vejdemo-Johansson turned this into an algorithm <Cite k="desilva2011" />. Build a
+	<Term t="vietoris-rips-complex">Vietoris–Rips complex</Term> of the data, at a scale where a persistent loop is alive. Persistent
+	cohomology hands you an integer cocycle \(\alpha\) that represents it. Typically \(\alpha\) is a “fence” of edges, each counting
+	\(\pm1\) for crossing a cut, like the staircase. As an angle, a fence is terrible: it jumps by a whole turn across one set of edges
+	and stays constant everywhere else. So we smooth it, with the least squares of the previous section: among all real functions \(f\)
+	on the vertices, find the one that makes \(\bar\alpha = \alpha + \delta f\) as small as possible. Then \(\bar\alpha\) is the
+	harmonic representative of the class. And the correction \(f\), which we needed only for the smoothing, is the thing we were
+	looking for.
+</p>
+
+<p>
+	Four points show why. Put them in a ring and join neighbours by four edges. Let the fence \(\alpha\) be \(1\) on the edge from the
+	last point back to the first, and \(0\) on the other three. One lap climbs by \(1\), so the most even share is \(\tfrac14\) on every
+	edge. Which \(f\) does that? Start with \(0\) at the first point and climb by \(\tfrac14\) along each of the first three edges:
+	\(f = 0, \tfrac14, \tfrac12, \tfrac34\). On the last edge \(f\) falls back from \(\tfrac34\) to \(0\), the fence adds its \(1\), and
+	\(1 - \tfrac34\) is \(\tfrac14\) again. Now read the four values of \(f\) as fractions of a whole turn. The four points stand at
+	quarter turns, just where they belong. The correction <em>is</em> the angle.
+</p>
+
+<p>
+	The same happens in general. The angle of a data point \(v\), as a fraction of a whole turn, is
+	\[ \theta(v) = f(v) \bmod 1 , \]
+	where “mod 1” says that whole turns do not count. Since \(\alpha\) takes integer values, \(\delta f\) and \(\bar\alpha\) differ
+	only by whole turns. So along each edge the angle changes by the small amount \(\bar\alpha\), and along the loop these small
+	amounts add up to one full turn.
 </p>
 
 <Figure num="5.3.3" title="Angles from cohomology" hint="Slide the smoothing back to 0 and up again · change the scale">
 	<CircularCoords />
 	{#snippet caption()}
 		Forty noisy points near a loop. The figure starts in the middle of the range of scales where the Rips complex has exactly one loop
-		(\(b_1 = 1\)); there, linear algebra finds an integer cocycle \(\alpha\), a fence of a few edges, and least squares smooths it into an angle for
-		every point, shown as colour. The slider “Smoothing” runs from the raw fence (rose: the edges that carry the jump) to the harmonic
-		cocycle \(\alpha + \delta f\), whose jump is spread all the way round. The square plot compares the angle found with each point’s
-		true position: a straight band that wraps once. “Pick another cocycle” changes the fence but not the result (beyond a rotation or
-		reflection), because the harmonic representative depends only on the cohomology class.
+		(\(b_1 = 1\)). There, linear algebra finds an integer cocycle \(\alpha\), a fence of a few edges, and least squares smooths it into
+		an angle for every point, shown as colour. The slider “Smoothing” runs from the raw fence (rose: the edges that carry the jump) to
+		the harmonic cocycle \(\alpha + \delta f\), whose jump is spread all the way round. The square plot compares the angle found with
+		each point’s true position: a straight band that wraps once. “Pick another cocycle” changes the fence but not the result (apart
+		from a rotation or a reflection), because the harmonic representative depends only on the cohomology class.
 	{/snippet}
 </Figure>
 
 <Remark title="An honest shortcut">
 	<p>
-		The figure uses persistence only to choose its starting scale: it computes the barcode behind the scenes, finds the longest range of
-		scales at which the complex is connected with a single loop, and starts in the middle of it. After that it computes \(H^1\) of
-		the single Rips complex at the scale you choose, rather than running the full persistent-cohomology algorithm, which would pick out
-		the longest-lived class automatically and work with coefficients mod a prime before lifting to the integers. For one clean loop the outcome is the same; for messy data, persistence is what tells you which loops are worth
-		coordinates.
+		The figure uses persistence only to choose its starting scale. It computes the barcode, finds the longest range of scales at which
+		the complex is connected and has a single loop, and starts in the middle of that range. Then it computes \(H^1\) of one Rips
+		complex, at the scale you choose. The full algorithm runs persistent cohomology over all scales. It picks out the longest-lived
+		class by itself, works with coefficients modulo a prime, and lifts the result to the integers at the end. For one clean loop the
+		outcome is the same. For messy data, persistence is what tells you which loops are worth an angle.
 	</p>
 </Remark>
 
 <h2 id="generalized-cohomology">Generalized cohomology theories</h2>
 
 <p>
-	In <Ref to="big-picture/homological-algebra" hash="axioms" /> we met the five Eilenberg–Steenrod axioms and the theorem that they
-	determine homology on cell complexes. Drop the dimension axiom — allow a point to have nonzero groups in degrees other than zero — and
-	you get <dfn>generalized (co)homology theories</dfn>. They keep the long exact sequences, Mayer–Vietoris and spectral sequences, but
-	they see different things. Here are the two most famous, followed by the idea that unifies them.
+	The last chapter ended its list of axioms (<Ref to="big-picture/homological-algebra" hash="dropping-an-axiom" />) with an
+	invitation. Drop the dimension axiom, let a point have nonzero groups in degrees other than zero, and you get
+	<dfn>generalized (co)homology theories</dfn>: they keep most of the machinery, but they see different things. We visit the two most
+	famous ones, and then the idea that holds them all together.
 </p>
 
 <h3 id="k-theory">K-theory: counting vector bundles</h3>
 
 <p>
-	A vector bundle over a space \(X\) is a family of vector spaces, one for each point, varying continuously — like the tangent planes
-	of a surface, or the Möbius band viewed as a family of lines over a circle (<Ref to="cohomology/characteristic-classes" />). Two
-	bundles can be added (put the fibres side by side), but not subtracted. Topological K-theory, created by Michael Atiyah and Friedrich
-	Hirzebruch in 1959–61 after Grothendieck’s algebraic version <Cite k="atiyah-hirzebruch1961" />, does what we do to build the
-	integers from the natural numbers: it allows formal differences \([E]-[F]\) of complex vector bundles, and (for compact \(X\)) declares
-	two bundles the same if they become isomorphic after the same trivial bundle is added to both. The result is an abelian group \(K^0(X)\), and
-	it extends to a whole cohomology theory \(K^n\) <Cite k="hatcher-vbkt2017" />.
+	A vector bundle over a space \(X\) is a family of vector spaces, one for each point, that varies continuously. The tangent planes
+	of a surface are one example; the Möbius band, seen as a family of lines over a circle, is another
+	(<Ref to="cohomology/characteristic-classes" />). You can add two bundles by putting their fibres side by side, but you cannot
+	subtract them. The natural numbers have the same defect, and there we know the cure: allow differences, and you have the integers.
+	Topological K-theory applies this cure to bundles. Its elements are formal differences \([E]-[F]\) of complex vector bundles. (For
+	compact \(X\), two bundles count as the same if they become isomorphic after the same trivial bundle is added to both.) The result
+	is an abelian group \(K^0(X)\), and it extends to a whole cohomology theory \(K^n\) <Cite k="hatcher-vbkt2017" />. Michael Atiyah
+	and Friedrich Hirzebruch created it in 1959–61, after an algebraic version by Grothendieck <Cite k="atiyah-hirzebruch1961" />.
 </p>
 
 <p>
-	K-theory violates the dimension axiom in a spectacular, regular way. Bott periodicity, announced by Raoul Bott in 1957 and proved in full in 1959 <Cite
-		k="bott1959"
-	/>, says that complex K-theory repeats with period two: \(K^n(\mathrm{pt})\) is \(\Z\) for every even \(n\) and \(0\) for every odd
-	\(n\). Among its triumphs is an eight-page proof, by Frank Adams and Michael Atiyah, of a theorem of Adams about the Hopf invariant
-	(an integer you will meet in the next section) whose first proof, in 1960, had run to eighty-five pages <Cite k="adams-atiyah1966" />. Its most quotable
-	consequence, first proved in 1958 by Raoul Bott and John Milnor and by Michel Kervaire, also with Bott periodicity: \(\R^n\) carries
-	a bilinear multiplication without zero divisors, as the real numbers, complex numbers, quaternions and octonions do, only when \(n =
-	1, 2, 4\) or \(8\) <Cite k="hatcher2002" loc="§2.B" />. K-theory is also the language of the Atiyah–Singer index theorem, which
-	computes analytic invariants of differential operators from topology.
+	Take the simplest space, a single point. A bundle over it is just one vector space, and up to isomorphism a vector space is known by
+	its dimension. So formal differences of bundles are differences of natural numbers, and \(K^0(\mathrm{pt})=\Z\). What about the
+	other degrees? Bott periodicity, announced by Raoul Bott in 1957 and proved in full in 1959 <Cite k="bott1959" />, says that complex
+	K-theory repeats with period two: \(K^n(\mathrm{pt})\) is \(\Z\) for every even \(n\) and \(0\) for every odd \(n\). The dimension
+	axiom allows a point only one nonzero group. Here it has infinitely many, in a regular beat.
+</p>
+
+<p>
+	What can you do with it? Think of multiplication. Real numbers can be multiplied, and so can complex numbers, which are points of
+	\(\R^2\); the quaternions do it in \(\R^4\) and the octonions in \(\R^8\). In all four, a product is zero only if one of the factors
+	is. Can \(\R^n\) have such a (bilinear) multiplication for any other \(n\)? No: only for \(n = 1, 2, 4\) and \(8\) <Cite
+		k="hatcher2002"
+		loc="§2.B"
+	/>. Raoul Bott and John Milnor, and separately Michel Kervaire, proved this in 1958 with the help of Bott periodicity. It also
+	follows from a deeper theorem about the <em>Hopf invariant</em>, an integer you will meet in the next section. Frank Adams’s first
+	proof of that theorem, in 1960, ran to eighty-five pages. With K-theory, Adams and Atiyah needed eight <Cite
+		k="adams-atiyah1966"
+	/>. K-theory is also the language of the Atiyah–Singer index theorem, which answers questions about the solutions of certain
+	differential equations with nothing but topology.
 </p>
 
 <History title="Lights out at Warwick" people="bott,hirzebruch,atiyah">
 	<p>
-		Bott’s doctorate was in electrical network theory, and when the lights failed during a seminar at Warwick in the late 1960s he leapt
-		up: “I’ll fix them — I’m an electrician!” They came on for a few seconds, twice, and the seminar was held by the headlights of cars
-		driven up to the window <Cite k="oconnor-robertson-bott" />. Hirzebruch had been drafted at fifteen, with his whole school class, to
-		help at an anti-aircraft battery. From 1957 he organised the Arbeitstagung in Bonn, at whose first thirty meetings Atiyah, who grew up
-		in Khartoum and Cairo, lectured thirty-two times. Grothendieck’s lectures at the first one set the two of them on the road to K-theory
-		<Cite k="oconnor-robertson-hirzebruch,oconnor-robertson-atiyah" />, and Atiyah and Bott went on to a decade of joint work on index
-		theory.
+		Raoul Bott took his doctorate in electrical network theory. When the lights failed during a seminar at Warwick in the late 1960s,
+		he leapt up: “I’ll fix them — I’m an electrician!” They came on for a few seconds, twice, and the seminar was held by the headlights
+		of cars driven up to the window <Cite k="oconnor-robertson-bott" />. Friedrich Hirzebruch had been drafted at fifteen, with his
+		whole school class, to help at an anti-aircraft battery. From 1957 he organised a yearly meeting in Bonn, the Arbeitstagung.
+		Grothendieck’s lectures at the first one set Hirzebruch and Michael Atiyah on the road to K-theory, and Atiyah, who grew up in
+		Khartoum and Cairo, went on to lecture thirty-two times at the first thirty meetings <Cite
+			k="oconnor-robertson-hirzebruch,oconnor-robertson-atiyah"
+		/>.
 	</p>
 </History>
 
@@ -573,12 +638,25 @@
 <p>
 	When Poincaré invented homology, his cycles were themselves manifolds sitting inside the space, and some of them were “homologous”
 	when together they formed the boundary of a manifold one dimension higher (<Ref to="homology/cycles-and-boundaries" />; <Cite k="poincare1895" text />). Cobordism takes that literally. Two closed \(n\)-manifolds \(M\)
-	and \(N\) are <dfn>cobordant</dfn> if together they are the boundary of a compact \((n+1)\)-manifold: \(\partial W = M\sqcup N\). The
-	cobordism classes form a group, and René Thom computed them in 1954 for unoriented manifolds <Cite k="thom1954" /> — work for which
-	he received the Fields Medal in 1958. Every closed 1-manifold is a union of circles, and each circle bounds a disk, so in dimension 1 everything is cobordant to
-	nothing (Figure 5.3.4). In dimension 2, a closed surface bounds a 3-manifold exactly when its Euler characteristic is even: the torus and the Klein
-	bottle bound, but the projective plane \(\RP^2\) (with \(\chi = 1\)) does not. So the cobordism group of a point in dimension 2 is
-	\(\Z/2\), generated by \(\RP^2\) — another failure of the dimension axiom.
+	and \(N\) are <dfn>cobordant</dfn> if together they are the boundary of a compact \((n+1)\)-manifold \(W\), so that
+	\(\partial W = M\sqcup N\). To add two manifolds, put them side by side. Whatever is a boundary all by itself counts as zero. With
+	these rules the cobordism classes form a group in every dimension. René Thom computed the groups in 1954, for unoriented
+	manifolds <Cite k="thom1954" />, and in 1958 he received the Fields Medal for this work.
+</p>
+
+<p>
+	The first few you can work out with your hands. Every closed 1-manifold is a union of circles, and a circle bounds a disk, so in
+	dimension 1 everything is cobordant to nothing (Figure 5.3.4). In dimension 2, Thom’s theorem says that a closed surface bounds a
+	3-manifold exactly when its Euler characteristic is even. The torus bounds the solid doughnut, and the Klein bottle bounds
+	something too, but the projective plane \(\RP^2\), with \(\chi = 1\), does not. So in dimension 2 the group is \(\Z/2\), generated
+	by \(\RP^2\).
+</p>
+
+<p>
+	All this was about manifolds on their own, or, if you like, about manifolds mapped to a single point. In 1961 Atiyah put a space
+	\(X\) into the picture. His cycles are manifolds mapped into \(X\), and two of them count as the same if a cobordism between them
+	can be mapped into \(X\) as well. This is a generalized homology theory, called <em>bordism</em> <Cite k="atiyah1961" />. Thom’s groups are the groups it
+	gives to a point, and the \(\Z/2\) in dimension 2 breaks the dimension axiom.
 </p>
 
 <Figure num="5.3.4" title="Cobordisms between circles" hint="Slide the height of the slice, or press play · drag to rotate">
@@ -586,30 +664,39 @@
 	{#snippet caption()}
 		Three surfaces \(W\) whose boundary circles (teal) are shared between a floor \(M\) and a ceiling \(N\). The first, the
 		<dfn>pair of pants</dfn>, shows that two circles are cobordant to one. The bent tube and the dome show that two circles, and one,
-		are cobordant to nothing. You can read a cobordism as a film: the golden slice rises, and its two circles approach, touch at a
-		single point and go on as one.
+		are cobordant to nothing. You can read a cobordism as a film: in the first surface the golden slice rises, and its two circles
+		approach, touch at a single point and go on as one.
 	{/snippet}
 </Figure>
 
 <h3 id="spectra">The unifying idea: representability and spectra</h3>
 
 <p>
-	Here is a deeper reason why cohomology is contravariant. For any abelian group \(G\) and any \(n\ge1\) there is a space \(K(G,n)\),
-	an <dfn>Eilenberg–MacLane space</dfn>, whose only nonzero homotopy group (next section) is \(\pi_n = G\), and for cell complexes \(X\)
+	This part looks ahead; you can skip it on a first reading. For any abelian group \(G\) and any \(n\ge1\) there is a space
+	\(K(G,n)\), an <dfn>Eilenberg–MacLane space</dfn>, with a single nonzero homotopy group, \(\pi_n = G\). (The next section says what
+	homotopy groups are.) These spaces hold all of cohomology. For cell complexes \(X\),
 	\[ H^n(X;G)\;\cong\;[X, K(G,n)], \]
-	the set of homotopy classes of maps from \(X\) into \(K(G,n)\) <Cite k="hatcher2002" loc="Thm 4.57" />. The circle is \(K(\Z,1)\) — that was the circular-coordinates fact
-	above — and infinite complex projective space \(\CP^\infty\) is \(K(\Z,2)\), which is why the first Chern class of <Ref
+	where the right-hand side is once more the set of homotopy classes of maps, this time from \(X\) into \(K(G,n)\) <Cite k="hatcher2002" loc="Thm 4.57" />. You
+	know the first case already: the circle is \(K(\Z,1)\), and that is the fact behind circular coordinates. Infinite complex
+	projective space \(\CP^\infty\) is \(K(\Z,2)\), which is why the first Chern class of <Ref
 		to="cohomology/characteristic-classes"
-	/> lives in \(H^2(X;\Z)\). A cohomology class <em>is</em> a map into a special space: maps pull back, so cohomology pulls back.
+	/> lives in \(H^2(X;\Z)\).
 </p>
 
 <p>
-	Edgar Brown proved in 1962 that every generalized cohomology theory on cell complexes is representable in the same way <Cite
+	So a cohomology class <em>is</em> a map into a special space. This gives a deeper reason why cohomology reverses arrows. If you have
+	a map \(Y\to X\), you can follow it by a map \(X\to K(G,n)\), and a class on \(X\) becomes a class on \(Y\). In
+	<Ref to="big-picture/categories" hash="contravariance" /> we met the functor \(\Hom(-,G)\), all arrows into one fixed object.
+	Cohomology is \(\Hom(-,G)\) again, one world up, with spaces in place of groups.
+</p>
+
+<p>
+	Edgar Brown proved in 1962 that every generalized cohomology theory on cell complexes comes from spaces in the same way <Cite
 		k="brown1962"
-	/>. The representing spaces come in a sequence \(E_0, E_1, E_2, \dots\), each equivalent to the loop space of the next: a
-	<dfn>spectrum</dfn> <Cite k="hatcher2002" loc="§4.E" />. Ordinary cohomology, K-theory and cobordism are each
-	represented by their own spectrum, and the study of spectra — stable homotopy theory — is one of the most active areas of modern
-	topology. We can only point at the door.
+	/>. They form a sequence \(E_0, E_1, E_2, \dots\), in which each one is equivalent to the <em>loop space</em> of the next. (The
+	points of a loop space are loops: all the loops that start and end at one chosen point.) Such a sequence is a <dfn>spectrum</dfn>
+	<Cite k="hatcher2002" loc="§4.E" />. Ordinary cohomology, K-theory and cobordism each have their own. The study of spectra is called
+	stable homotopy theory, and it is one of the most active areas of modern topology. We can only point at the door.
 </p>
 
 <h2 id="homotopy-groups">Homotopy groups: the harder cousin</h2>
@@ -617,29 +704,29 @@
 <p>
 	The <Term t="fundamental-group">fundamental group</Term> \(\pi_1\) of <Ref to="topology/homotopy" /> records loops up to deformation. Replace loops by spheres and you get
 	the <dfn>homotopy groups</dfn>: \(\pi_n(X)\) is the set of homotopy classes of maps from the \(n\)-sphere into \(X\) (sending a chosen
-	point to a chosen point), with a group structure defined much as for loops. For \(n\ge 2\) these groups are abelian. They are the most
-	natural “higher-dimensional holes” one could imagine — and they are far harder to compute than homology.
+	point to a chosen point), with a group structure defined much as for loops. For \(n\ge 2\) these groups are abelian. If you were
+	asked to invent “higher-dimensional holes”, these groups are probably what you would think of first. And they are far harder to
+	compute than homology.
 </p>
 
 <History title="Groups that were obviously commutative" people="hurewicz">
 	<p>
-		A Polish Jew with a Vienna doctorate, he defined the higher homotopy groups in 1935–36, while he was Brouwer’s assistant in
-		Amsterdam. Čech had proposed them in 1932, but until Hurewicz, as Hans Freudenthal put it, nobody had pursued the idea as it should have been:
-		“investigators did not expect much new information from groups, which were obviously commutative”. To the young Samuel Eilenberg he was “an idol, a Jew
-		from Poland who became a prominent world mathematician”. In 1941 he also discovered exact sequences. A famously absent-minded man, he
-		died in 1956 after falling from a pyramid on an outing from a topology conference in Mexico <Cite k="oconnor-robertson-hurewicz" />.
+		Witold Hurewicz, a Polish Jew with a Vienna doctorate, defined the higher homotopy groups in 1935–36, while he was Brouwer’s
+		assistant in Amsterdam. Eduard Čech had proposed them in 1932, but until Hurewicz, as Hans Freudenthal put it, nobody had pursued
+		the idea as it should have been: “investigators did not expect much new information from groups, which were obviously commutative”.
+		To the young Samuel Eilenberg he was “an idol, a Jew from Poland who became a prominent world mathematician”. In 1941 he also
+		discovered exact sequences. He was famously absent-minded, and in 1956, on an outing from a topology conference in Mexico, he fell
+		from a pyramid and died <Cite k="oconnor-robertson-hurewicz" />.
 	</p>
 </History>
 
 <p>
-	For a first taste, compare spheres. Homology is simple: \(H_k(S^n)\) is \(\Z\) for \(k = 0, n\) and zero otherwise. Homotopy starts
-	the same way — \(\pi_k(S^n) = 0\) for \(k < n\), and \(\pi_n(S^n)\cong\Z\), detected by <Term t="degree">degree</Term> (<Ref
-		to="homology/invariance"
-	/>); indeed the <Term t="hurewicz-theorem">Hurewicz theorem</Term> says that for a simply connected space the first nonzero homotopy
-	group and the first nonzero homology group (in positive degree) occur in the same degree and are isomorphic <Cite
-		k="hatcher2002"
-		loc="Thm 4.32"
-	/>. But then the two part ways completely:
+	For a first taste, compare spheres. Homology is simple: for \(n\ge1\), \(H_k(S^n)\) is \(\Z\) for \(k = 0, n\) and zero otherwise.
+	Homotopy starts the same way: \(\pi_k(S^n) = 0\) for \(k < n\), and \(\pi_n(S^n)\cong\Z\), where the integer is the
+	<Term t="degree">degree</Term> (<Ref to="homology/invariance" />). For simply connected spaces this is no accident. The
+	<Term t="hurewicz-theorem">Hurewicz theorem</Term> says that the first nonzero homotopy group and the first nonzero homology group
+	(in positive degree) occur in the same degree and are isomorphic <Cite k="hatcher2002" loc="Thm 4.32" />. But then the two part
+	ways completely:
 </p>
 
 <div class="table-wrap">
@@ -655,133 +742,145 @@
 </div>
 
 <p>
-	The 2-sphere has no homology above degree 2, but its homotopy never stops. In 1953 Jean-Pierre Serre proved that every simply connected
-	finite cell complex whose homology mod 2 is not that of a point has nonzero homotopy groups in infinitely many degrees, using the
-	spectral sequences of <Ref
+	The 2-sphere has no homology above degree 2, but its homotopy never stops. It is not alone in this. In 1953 Jean-Pierre Serre proved,
+	using the spectral sequences of <Ref
 		to="big-picture/homological-algebra"
 		hash="spectral-sequences"
-	/> <Cite k="serre1953b" />. For the 2-sphere we even know that \(\pi_k(S^2)\) is nonzero for <em>every</em> \(k\ge 2\) <Cite
-		k="ivanov2016"
-	/>, and still nobody knows what these groups are in every degree. The first surprise is \(\pi_3(S^2)\cong\Z\). Its
-	generator is a map from the 3-sphere to the 2-sphere that you can actually see.
+	/>, that every simply connected finite cell complex whose homology mod 2 is not that of a point has nonzero homotopy groups in
+	infinitely many degrees <Cite k="serre1953b" />. For the 2-sphere we even know that \(\pi_k(S^2)\) is nonzero for <em>every</em>
+	\(k\ge 2\) <Cite k="ivanov2016" />, and still nobody knows what these groups are in every degree. The first surprise in the table is
+	\(\pi_3(S^2)\cong\Z\). Its generator is a map from the 3-sphere to the 2-sphere that you can actually see.
 </p>
 
 <History title="Hopf’s surprise" people="hopf">
 	<p>
-		A lieutenant on the Western Front in the First World War, he spent a fortnight’s leave in 1917 at Erhard Schmidt’s lectures in
-		Breslau, and came away knowing that he wanted to do research; what fascinated him, he wrote, was “the power of the method of the
-		mapping degree”, and the fascination never left him <Cite k="oconnor-robertson-hopf" />. He found his map in 1931, four years before Witold Hurewicz defined the higher homotopy groups in general. Homology sees
-		nothing between \(S^3\) and \(S^2\) — \(H_3(S^2) = 0\) — so it would be reasonable to guess that every map from the 3-sphere to the
-		2-sphere can be squashed to a point. Hopf showed instead that there are infinitely many essentially different such maps, told
-		apart by an integer, his invariant <Cite k="hopf1931" />. The tool he used was linking, an idea as old as Gauss.
+		Heinz Hopf was a lieutenant on the Western Front in the First World War. In 1917 he spent a fortnight’s leave at Erhard Schmidt’s
+		lectures in Breslau, and came away knowing that he wanted to do research. What fascinated him, he wrote, was “the power of the method
+		of the mapping degree”, and the fascination never left him <Cite k="oconnor-robertson-hopf" />. He found his map in 1931, four years
+		before Witold Hurewicz defined the higher homotopy groups in general. Homology sees nothing between \(S^3\) and \(S^2\), since
+		\(H_3(S^2) = 0\), so it would be reasonable to guess that every map from the 3-sphere to the 2-sphere can be squashed to a point.
+		Hopf showed instead that there are infinitely many essentially different such maps, told apart by an integer, his invariant <Cite
+			k="hopf1931"
+		/>. The tool he used was linking, an idea as old as Gauss.
 	</p>
 </History>
 
 <h3 id="hopf-fibration">The Hopf fibration</h3>
 
 <p>
-	Think of the 3-sphere as the pairs of complex numbers \((z_1, z_2)\) with \(|z_1|^2 + |z_2|^2 = 1\), and of the 2-sphere as the complex
-	numbers together with a point at infinity. The <dfn>Hopf map</dfn> sends \((z_1, z_2)\) to the ratio \(z_1/z_2\). Multiplying both
-	\(z_1\) and \(z_2\) by the same unit complex number \(e^{it}\) does not change the ratio, so the points of \(S^3\) that map to any one
-	point of \(S^2\) form a whole circle — a <em>fibre</em>. The 3-sphere is a union of circles, one over each point of the 2-sphere,
-	none of them intersecting <Cite k="hatcher2002" loc="Example 4.45" />.
+	Think of the 3-sphere as the pairs of complex numbers \((z_1, z_2)\) with \(|z_1|^2 + |z_2|^2 = 1\). Think of the 2-sphere as the
+	complex numbers together with one point at infinity, which is how stereographic projection showed it to us in
+	<Ref to="topology/manifolds" hash="stereographic" />. The <dfn>Hopf map</dfn> sends \((z_1, z_2)\) to the ratio \(z_1/z_2\) (and to
+	the point at infinity when \(z_2 = 0\)). Multiplying both \(z_1\) and \(z_2\) by the same unit complex number \(e^{it}\) does not
+	change the ratio, so the points of \(S^3\) that map to any one point of \(S^2\) form a whole circle, called a <em>fibre</em>. The
+	3-sphere is a union of circles, one over each point of the 2-sphere, none of them intersecting <Cite k="hatcher2002" loc="Example 4.45" />.
 </p>
 
 <Figure num="5.3.5" title="The Hopf fibration" hint="Drag the gold and teal points on the little sphere · drag the scene to rotate">
 	<HopfFibration />
 	{#snippet caption()}
 		The fibres of the Hopf map, drawn in ordinary space by stereographic projection from the 3-sphere. Each coloured circle sits over
-		the point of the same colour on the little base sphere: the circles over one circle of latitude fill a torus (switch on “Show the
+		the point of the same colour on the little base sphere. The circles over one circle of latitude fill a torus (switch on “Show the
 		tori”), and the tori are nested. The two <Tone night="white" day="dark" /> fibres sit over the poles (the <Tone night="white" day="dark" /> dots): over the north pole, the flat circle at
-		the core of every torus; over the south pole, the vertical axis — a circle through the point at infinity. The gold and teal circles
-		are the fibres over the gold and the teal point. Drag either point anywhere on the little sphere: the circles tilt, swell and
-		shrink, and stay linked exactly once.
+		the core of every torus; over the south pole, the vertical axis, which is a circle through the point at infinity. The gold and teal
+		circles are the fibres over the gold and the teal point. Drag either point anywhere on the little sphere: the circles tilt, swell
+		and shrink, and stay linked exactly once.
 	{/snippet}
 </Figure>
 
 <p>
-	Why does this show that \(\pi_3(S^2)\neq 0\)? If the Hopf map could be deformed to a constant map, one could also deform away the
-	pattern of its fibres; but the preimages of any two points of \(S^2\) are two circles that link once, and Hopf showed that this
-	<em>linking number</em> — now called the Hopf invariant — cannot change under deformation. The book’s test suite computes the linking
-	number of pairs of these fibres numerically (by Gauss’s double integral) and gets \(\pm1\) every time. A linked pair of circles, a
-	whole space filled with them, and an integer that refuses to change: that is \(\pi_3(S^2)\cong\Z\).
+	Why does this show that \(\pi_3(S^2)\neq 0\)? The preimages of any two points of \(S^2\) are two circles that link once. Hopf showed
+	that their <Term t="linking-number">linking number</Term>, now called the Hopf invariant of the map, cannot change while the map is
+	deformed. For a constant map it is zero, because there is nothing to link. So the Hopf map cannot be deformed to a constant map.
+	(The readout under Figure 5.3.5 works out the linking number afresh while you drag, with a double integral that goes back to Gauss.
+	Try as you may, it stays 1.) And Hopf’s integer counts the whole group: \(\pi_3(S^2)\cong\Z\). A linked pair of circles, a whole
+	space filled with them, and an integer that refuses to change: that is the \(\Z\) in the table.
 </p>
 
 <Warning title="Why homotopy is so much harder">
 	<p>
 		Homology satisfies <Term t="excision">excision</Term>: you can cut a space into pieces, compute each piece, and glue the answers
-		with <Term t="mayer-vietoris-sequence">Mayer–Vietoris</Term>. That is
-		what made the computations of Part III possible. Homotopy groups have no excision. A sphere can be built from two disks, each with
-		no homotopy at all, glued along their rims, yet \(\pi_3(S^2)\neq0\): the higher homotopy is created by the gluing in a way no local
-		bookkeeping can track. Even the homotopy groups of spheres are still not known in general. For the “stable” ones Daniel Isaksen, Guozhen Wang and Zhouli
-		Xu, using spectral sequences and computer assistance, reached dimension 90, and even there a few listed uncertainties remain
-		<Cite k="isaksen-wang-xu2023" />.
+		with <Term t="mayer-vietoris-sequence">Mayer–Vietoris</Term>. That is what made the computations of Part III possible. Homotopy
+		groups have no excision. Build a sphere from two disks glued along their rims. The disks contribute nothing, to homology or to
+		homotopy, above degree 0. In homology the one loop of the seam explains the one class of the sphere,
+		\(H_2(S^2)\cong H_1(S^1)\), and nothing else can appear. In homotopy the seam has only \(\pi_1(S^1)\cong\Z\), and yet out come
+		\(\pi_3(S^2)\), \(\pi_4(S^2)\), \(\pi_5(S^2)\) and so on without end. The pieces do not account for the whole.
+	</p>
+	<p>
+		Even the homotopy groups of spheres are still not known in general. The best explored are the “stable” ones, those that no longer
+		change when both dimensions grow by one. Daniel Isaksen, Guozhen Wang and Zhouli Xu, using spectral sequences and computer
+		assistance, reached dimension 90 there, and even so a few listed uncertainties remain <Cite k="isaksen-wang-xu2023" />.
 	</p>
 </Warning>
 
 <h2 id="sheaves">Sheaf cohomology and the rising sea</h2>
 
 <p>
-	In <Ref to="cohomology/sheaves" /> you met <Term t="sheaf">sheaves</Term> — data attached to the open sets of a space, with rules for
-	restricting and gluing — and <Term t="cech-cohomology">Čech cohomology</Term>, which measures how local data fails to glue into global data. In the 1950s this became the language of a
-	revolution in algebraic geometry, the study of shapes defined by polynomial equations.
+	In <Ref to="cohomology/sheaves" /> you met <Term t="sheaf">sheaves</Term>, data attached to the open sets of a space with rules for
+	restricting and gluing, and <Term t="cech-cohomology">Čech cohomology</Term>, which measures how local data fails to glue into
+	global data. In the 1950s this became the language of a revolution in algebraic geometry, the study of shapes defined by polynomial
+	equations.
 </p>
 
 <p>
-	The tools were those of the last two chapters. Jean-Pierre Serre’s 1955 paper “Faisceaux algébriques cohérents” brought sheaf
-	cohomology into algebraic geometry <Cite k="serre1955" />. Alexander Grothendieck’s Tôhoku paper of 1957 <Cite
+	The tools were those of the last two chapters. In 1955 Jean-Pierre Serre’s paper “Faisceaux algébriques cohérents” brought sheaf
+	cohomology into algebraic geometry <Cite k="serre1955" />. Two years later came Alexander Grothendieck’s Tôhoku paper <Cite
 		k="grothendieck1957"
-	/> then did two things at once: it set out the axioms of
-	abelian categories (<Ref to="big-picture/categories" hash="abelian-categories" />) and defined sheaf cohomology as the derived functors (<Ref
-		to="big-picture/homological-algebra"
-		hash="tor-and-ext"
-	/>) of “take global sections”. Global sections are left exact but not exact, and cohomology measures the failure — the same story as
-	Hom and Ext.
+	/>, which you have met twice already: once for its abelian categories (<Ref to="big-picture/categories" hash="abelian-categories" />)
+	and once for its derived functors (<Ref to="big-picture/homological-algebra" hash="tor-and-ext" />). The two belong together.
+	Taking the global sections of a sheaf is left exact but not exact, just like Hom, and sheaf cohomology is the family of derived
+	functors that measures the failure.
 </p>
 
 <Example title="Riemann–Roch: topology inside algebra">
 	<p>
-		On a compact Riemann surface of genus \(g\) — a doughnut with \(g\) holes, given the structure of a complex curve — let \(L\) be a
-		line bundle of degree \(d\) (for example, \(H^0(L)\) can be the space of meromorphic functions allowed simple poles at \(d\)
-		chosen points and nowhere else). The Riemann–Roch theorem, in its cohomological
-		form, says
+		Take a compact Riemann surface of genus \(g\): a doughnut with \(g\) holes on which you can do calculus with complex numbers. Choose
+		\(d\) points on it, and allow functions to run off to infinity there, no faster than \(\frac1z\) does at \(0\) (a <em>simple
+		pole</em>), and nowhere else. How many independent functions of this kind are there? They are the global sections \(H^0(L)\) of a
+		line bundle \(L\) of degree \(d\), and the Riemann–Roch theorem, in its cohomological form, says
 		\[ \dim H^0(L) - \dim H^1(L) = d + 1 - g . \]
-		The left side counts global solutions and the obstructions to finding more; the right side contains the genus, a purely topological
-		number. Since \(\dim H^1(L)\) is never negative, counting holes guarantees functions: at least \(d+1-g\) independent ones, with
-		poles only where they are allowed.
+		The left side counts global solutions and takes away the obstructions to finding more. The right side contains the genus, a purely
+		topological number.
+	</p>
+	<p>
+		Try the sphere (\(g = 0\)) with one allowed pole \(p\), so \(d = 1\). The functions are \(a+\frac{b}{z-p}\) with constant \(a\) and
+		\(b\). That makes two independent ones, and \(d+1-g = 2\). On other surfaces \(H^1(L)\) may take part, but its dimension is never
+		negative. So counting holes guarantees functions: at least \(d+1-g\) independent ones, with poles only where they are allowed.
 	</p>
 </Example>
 
 <p>
-	Grothendieck and his school went on to build étale cohomology, a cohomology theory for shapes defined by polynomial equations over
-	any field, finite fields included, where ordinary topology makes no sense. With it, Pierre Deligne proved the last of the Weil
-	conjectures in 1974 <Cite k="deligne1974" />: the number of solutions of polynomial equations over finite fields is governed by
-	“Betti numbers”, exactly as a <Term t="lefschetz-fixed-point-theorem">Lefschetz fixed-point formula</Term> would predict. Étale cohomology was built
-	in the style Grothendieck described with an image — not cracking a hard problem with a hammer, but surrounding it with theory until
-	it dissolves. In Colin McLarty’s translation, his first analogy for that approach was “immersing the nut in some softening liquid,
-	and why not simply water?”; the second became the epigraph of <Ref to="big-picture/homological-algebra" />: the rising sea <Cite
-		k="mclarty2007"
-	/>. (Deligne’s last step was less patient: it found a way round the “standard conjectures” with which Grothendieck had hoped to finish
-	the proof, and which are still open.)
+	Grothendieck and his school went on to build étale cohomology. It is a cohomology theory for shapes defined by polynomial equations
+	over any field, even a finite one, where there is no “near” and “far” and ordinary topology has nothing to work with. With it, Pierre
+	Deligne proved the last of the Weil conjectures in 1974 <Cite k="deligne1974" />: the number of solutions of polynomial equations over
+	finite fields is governed by “Betti numbers”, just as a <Term t="lefschetz-fixed-point-theorem">Lefschetz fixed-point formula</Term>
+	would predict.
+</p>
+
+<p>
+	Grothendieck had an image for this way of working. You do not crack a hard problem with a hammer. You surround it with theory until it
+	dissolves. In Colin McLarty’s translation, his first analogy was “immersing the nut in some softening liquid, and why not simply
+	water?”. The second became the epigraph of <Ref to="big-picture/homological-algebra" />: the rising sea <Cite k="mclarty2007" />.
+	(Deligne’s last step was less patient. It found a way round the “standard conjectures” with which Grothendieck had hoped to finish the
+	proof, and which are still open.)
 </p>
 
 <h2 id="applications">Homology at work</h2>
 
 <p>
 	Homology was invented to answer questions in pure mathematics. A century later it turns up in laboratories, in robots and in the
-	theory of materials. Here is a quick, honest tour; the map below collects these and more, with references for each.
+	theory of materials. We take a quick tour. The map below collects these fields and more, with references for each.
 </p>
 
 <ul>
 	<li>
-		<strong>Physics.</strong> The integer quantum Hall effect, in which the electrical conductance of a two-dimensional material comes
-		in exact integer steps, is explained by a Chern number — a characteristic class (<Ref to="cohomology/characteristic-classes" />)
-		— as shown by Thouless, Kohmoto, Nightingale and den Nijs in 1982 <Cite k="tknn1982" />. Topological insulators and
-		superconductors are organised by K-theory and Bott periodicity <Cite k="kitaev2009" />. Topological quantum field theories were
-		axiomatised by Atiyah in 1988 as, in effect, functors from a category of cobordisms to vector spaces <Cite k="atiyah1988" />: a circle goes to a vector space, and the
-		pair of pants of Figure 5.3.4 to a multiplication on it. And
-		physicists use cohomology and cobordism invariants to describe the
-		“anomalies” that can obstruct a quantum field theory from being consistently defined.
+		<strong>Physics.</strong> In the integer quantum Hall effect, the electrical conductance of a two-dimensional material goes up in steps, and in
+		the right units every step is a whole number. The whole number is a Chern number (<Ref to="cohomology/characteristic-classes" />), as Thouless, Kohmoto,
+		Nightingale and den Nijs showed in 1982 <Cite k="tknn1982" />. K-theory and Bott periodicity arrange the topological insulators and
+		superconductors in a periodic table <Cite k="kitaev2009" />. And in 1988 Atiyah wrote down axioms for topological quantum field
+		theories: such a theory is, in effect, a functor (<Ref to="big-picture/categories" hash="functors" />) from a category of cobordisms
+		to vector spaces <Cite k="atiyah1988" />. A circle goes to a vector space, the pair of pants of Figure 5.3.4 to a multiplication on
+		it, and gluing two cobordisms end to end becomes composing two linear maps.
 	</li>
 	<li>
 		<strong>Data.</strong> Persistent homology (<Ref to="homology/persistence" />) finds shape in point clouds: a Klein bottle in the
@@ -791,25 +890,29 @@
 	</li>
 	<li>
 		<strong>Neuroscience.</strong> The topology of correlations between neurons can reveal geometric structure in their activity
-		<Cite k="giusti2015" />, and the <Term t="nerve-theorem">nerve theorem</Term> of <Ref
+		<Cite k="giusti2015" />. And the <Term t="nerve-theorem">nerve theorem</Term> of <Ref
 			to="cohomology/sheaves"
-		/> explains how overlapping
-		“place fields” of neurons could encode the shape of an environment.
+		/> explains how the overlapping “place fields” of neurons, the regions of a room in which each of them fires, could encode the
+		shape of the room.
 	</li>
 	<li>
-		<strong>Robotics.</strong> The positions of a robot form a configuration space. Michael Farber’s <em>topological complexity</em>
-		uses cohomology (its <Term t="cup-product">cup products</Term>, in fact) to bound from below how many separate continuous rules any
-		motion planner must use; a single continuous rule exists only when the configuration space is contractible <Cite k="farber2003" />.
+		<strong>Robotics.</strong> The positions of a robot form a space, its configuration space. A motion planner is a rule that finds a
+		path from any position to any other, and it would be good if nearby tasks got nearby paths. One such continuous rule for all tasks
+		exists only when the configuration space is contractible. Michael Farber’s <em>topological complexity</em> asks how many rules are
+		needed otherwise, and cohomology (its <Term t="cup-product">cup products</Term>, in fact) gives a lower bound <Cite
+			k="farber2003"
+		/>.
 	</li>
 	<li>
 		<strong>Knots.</strong> Khovanov homology, built in <Ref to="homology/knots" hash="khovanov" />, has a graded Euler characteristic
-		equal to the Jones polynomial: the polynomial is a “shadow” of the homology, as \(\chi\) is a shadow of the Betti numbers
-		<Cite k="khovanov2000" />. Promoting a number or polynomial to a homology theory in this way is called <dfn>categorification</dfn>,
-		and the extra information pays: Khovanov homology recognises the unknot <Cite k="kronheimer-mrowka2011" />, and Jacob Rasmussen
-		extracted from it a lower bound for the genus of the surfaces a knot can bound in four-dimensional space, enough to compute the
-		unknotting numbers of all torus knots without gauge theory <Cite k="rasmussen2010" />. The Alexander polynomial
-		has its own categorification, knot Floer homology, built from holomorphic disks by Peter Ozsváth and Zoltán Szabó and, independently, by Rasmussen; it detects the
-		genus of a knot exactly <Cite k="ozsvath-szabo2004,ozsvath-szabo2004genus" />.
+		equal to the Jones polynomial: the polynomial is a shadow of the homology, as \(\chi\) is a shadow of the Betti numbers
+		<Cite k="khovanov2000" />. Promoting a number or a polynomial to a homology theory in this way is called
+		<dfn>categorification</dfn>, and the extra information pays. Khovanov homology recognises the unknot <Cite
+			k="kronheimer-mrowka2011"
+		/>. Jacob Rasmussen extracted from it a lower bound for the genus of the surfaces a knot can bound in four-dimensional space, enough
+		to compute the unknotting numbers of all torus knots <Cite k="rasmussen2010" />. The Alexander polynomial has its own
+		categorification, knot Floer homology, found by Peter Ozsváth and Zoltán Szabó and, independently, by Rasmussen. It detects the
+		genus of a knot <Cite k="ozsvath-szabo2004,ozsvath-szabo2004genus" />.
 	</li>
 </ul>
 
@@ -818,15 +921,15 @@
 	{#snippet caption()}
 		Some of the fields that grew out of homology and cohomology, grouped as pure mathematics (violet), applications (teal) and physics
 		(rose), with lines for strong connections. Each star has a short description and references to start from. The map is a sketch, not
-		a census — every field here has neighbours that did not fit.
+		a census: every field here has neighbours that did not fit.
 	{/snippet}
 </Figure>
 
 <h2 id="explorations">Explorations</h2>
 
 <p>
-	Instead of exercises, three open-ended explorations. Each has a discussion rather than a solution: there is more than one good
-	answer, and the point is to think.
+	Instead of exercises, this chapter has three open-ended explorations. Each has a discussion rather than a solution: there is more
+	than one good answer, and the point is to think.
 </p>
 
 <Exercise level={2} title="Rank something you care about">
@@ -834,19 +937,20 @@
 		Choose a small league or tournament where not every pair has played (or any set of pairwise preferences: films, foods, chess
 		openings). Pick five teams and six games that fit the pattern of Figure 5.3.2: three teams A, B, C that all played one another,
 		and two more, D and E, with games C–D, D–E and E–A. Enter the score margins, scaled to lie between \(-5\) and \(5\). How much of
-		the result is explained by a ranking? Is the
-		inconsistency local (curl) or global (harmonic)? What would it mean, practically, if the harmonic part were large?
+		the result is explained by a ranking? Is the inconsistency local (curl) or global (harmonic)? What would it mean, in practice, if the
+		harmonic part were large?
 	</p>
 	{#snippet solution()}
 		<p>
-			A large gradient share means the results are close to consistent with a single strength per team. A large curl share means there
-			are genuine three-way cycles among teams that all played each other — perhaps styles of play that beat each other in a circle. A
-			large harmonic share is the most interesting: the results are consistent on every triangle you can check, yet impossible to
-			explain by a ranking, because the cycle runs around a loop of games with no shortcuts. Two practical readings: the schedule has a
-			“hole” (some teams never meet), so the league cannot be ranked without more games; and the cheapest new game to schedule is one
-			that fills the hole, turning the harmonic part into curl you can see. This is the local-versus-global theme of <Ref
-				to="cohomology/cochains"
-			/> in a new costume.
+			A large gradient share means that the results are close to consistent with a single strength per team. A large curl share means
+			that there are real three-way cycles among teams that all played each other; perhaps their styles of play beat each other in a
+			circle. A large harmonic share is the most interesting. Every triangle you can check is consistent, and still no ranking explains
+			the results, because the cycle runs around a loop of games with no shortcuts.
+		</p>
+		<p>
+			There are two practical lessons. The schedule has a “hole” (some teams never meet), so the league cannot be ranked fairly without
+			more games. And the best new games to schedule are those that fill the hole: they turn the harmonic part into curl that you can
+			see.
 		</p>
 	{/snippet}
 </Exercise>
@@ -854,21 +958,26 @@
 <Exercise level={3} title="Linked circles everywhere">
 	<p>
 		In Figure 5.3.5, switch on the tori and watch a single torus while you rotate. (a) Convince yourself that each fibre on a torus winds
-		once around in each direction, so that any two fibres on the same torus are linked once. (b) Why are two fibres on <em>different</em>
-		tori also linked? (c) What would it mean for \(\pi_3(S^2)\) if some pair of fibres were unlinked?
+		once around in each direction, and that any two fibres on the same torus are linked once. (b) Why are two fibres on
+		<em>different</em> tori also linked? (c) What would it mean for \(\pi_3(S^2)\) if some pair of fibres were unlinked?
 	</p>
 	{#snippet solution()}
 		<p>
 			(a) On the torus over a latitude, a fibre is a curve of type \((1,1)\): it goes once around the hole and once around the tube.
-			Two disjoint \((1,1)\) curves on a torus in space link once — you can see one passing through the other’s disk. (b) The tori are
-			nested, and every fibre on an inner torus passes once through the disk bounded by any fibre on an outer torus; equivalently, the
-			linking number is a continuous integer-valued function of the pair of base points, and the pairs of <em>different</em> points of the
-			sphere form a connected space (you can drag any such pair to any other without letting the points meet), so it is constant, and we
-			just computed it is 1.
-			The extreme cases are instructive: the fibre over the north pole is the central unit circle, and the fibre over the south pole is
-			the vertical axis (a circle through infinity), and these visibly link. (c) Then, by (b), every pair would be unlinked. The Hopf invariant would be zero, and Hopf’s argument
-			would give no obstruction to deforming the map to a constant; in fact the invariant is 1, so the Hopf map generates \(\pi_3(S^2)\cong\Z\).
-			Going further: the same construction with quaternions gives a map \(S^7\to S^4\) whose fibres are 3-spheres, and shows that
+			Two disjoint \((1,1)\) curves on a torus in space link once; you can see one of them passing through the other’s disk.
+		</p>
+		<p>
+			(b) The tori are nested, and every fibre on an inner torus passes once through the disk bounded by any fibre on an outer torus.
+			There is also an argument without pictures. The linking number is an integer, and it varies continuously with the pair of base
+			points, so it cannot jump. The pairs of <em>different</em> points of the sphere form a connected space: you can drag any such pair
+			to any other without letting the points meet. So the linking number is the same for all pairs, and by (a) it is 1. The extreme case
+			is the easiest to see: the fibre over the north pole is the central unit circle, the fibre over the south pole is the vertical axis
+			(a circle through infinity), and one goes straight through the other.
+		</p>
+		<p>
+			(c) Then, by (b), every pair would be unlinked, and the Hopf invariant would be zero. Hopf’s argument would give no obstruction to
+			deforming the map to a constant. In fact the invariant is 1, and the Hopf map generates \(\pi_3(S^2)\cong\Z\). If you want to go
+			further: the same construction with quaternions gives a map \(S^7\to S^4\) whose fibres are 3-spheres, and it shows that
 			\(\pi_7(S^4)\) contains a copy of \(\Z\).
 		</p>
 	{/snippet}
@@ -876,18 +985,22 @@
 
 <Exercise level={3} title="Design your own homology theory">
 	<p>
-		The Eilenberg–Steenrod axioms leave room for theories in which a point has homology in many degrees. Suppose you wanted a theory
-		whose “cycles” are closed manifolds mapped into a space, and whose “boundaries” are the manifolds that bound. What should the groups
-		of a point be in dimensions 0, 1 and 2? Which of the five axioms would you expect to survive?
+		The Eilenberg–Steenrod axioms, without the dimension axiom, leave room for theories in which a point has homology in many degrees.
+		Suppose you wanted a theory whose “cycles” are closed manifolds mapped into a space, and whose “boundaries” are the manifolds that
+		bound. What should the groups of a point be in dimensions 0, 1 and 2? Which of the five axioms would you expect to survive?
 	</p>
 	{#snippet solution()}
 		<p>
-			This is (unoriented) cobordism. For a point, a “cycle” of dimension \(n\) is just a closed \(n\)-manifold, and it is zero when it
-			bounds. In dimension 0 a closed manifold is a finite set of points, which bounds exactly when the number of points is even
-			(pairs of points bound arcs), so the group is \(\Z/2\). In dimension 1 every closed manifold is a union of circles, each bounding a
+			This is (unoriented) bordism. Over a point, a “cycle” of dimension \(n\) is just a closed \(n\)-manifold, and it is zero when it
+			bounds. In dimension 0 a closed manifold is a finite set of points. Two points bound an arc, so an even number of points bounds
+			and an odd number does not, and the group is \(\Z/2\). In dimension 1 every closed manifold is a union of circles, each bounding a
 			disk, so the group is \(0\). In dimension 2 it is \(\Z/2\), generated by \(\RP^2\), since a closed surface bounds exactly when its
-			Euler characteristic is even. Homotopy invariance, exactness, excision and additivity all survive — Thom’s work shows this is a
-			genuine generalized homology theory — but the dimension axiom fails, because the point has a nonzero group in dimension 2.
+			Euler characteristic is even.
+		</p>
+		<p>
+			Homotopy invariance, exactness, excision and additivity all survive, and so this is a generalized homology theory. That step, from
+			manifolds on their own to manifolds mapped into a space, is Atiyah’s, of 1961; the groups of a point had been computed by Thom in
+			1954. The axiom that fails is the dimension axiom, because the point has a nonzero group in dimension 2.
 		</p>
 	{/snippet}
 </Exercise>
@@ -895,29 +1008,30 @@
 <Recap title="This chapter in brief">
 	<ul>
 		<li>
-			<strong>Hodge theory</strong>: each cohomology class has a unique harmonic representative; on a complex, \(L_1 = \delta_0\delta_0^{\mathsf
-			T} + \delta_1^{\mathsf T}\delta_1\), flows split as gradient + curl + harmonic by least squares, and the harmonic flows form a
-			space of dimension \(b_1\).
+			<strong>Hodge theory</strong>: each cohomology class has one harmonic representative, the one with the least energy. On a finite
+			complex, every flow splits as gradient + curl + harmonic by least squares, and the harmonic flows, those with \(L_1h = 0\) for
+			\(L_1 = \delta_0\delta_0^{\mathsf T} + \delta_1^{\mathsf T}\delta_1\), form a space of dimension \(b_1\).
 		</li>
 		<li><strong>HodgeRank</strong> ranks from pairwise comparisons and splits inconsistency into local cycles (curl) and global cycles (harmonic).</li>
 		<li>
-			<strong>Circular coordinates</strong>: \(H^1(X;\Z)\cong[X,S^1]\); an integer cocycle smoothed by least squares gives every data
+			<strong>Circular coordinates</strong>: \(H^1(X;\Z)\cong[X,S^1]\). An integer cocycle smoothed by least squares gives every data
 			point an angle.
 		</li>
 		<li>
 			<strong>Generalized cohomology</strong> drops the dimension axiom: K-theory (vector bundles, Bott periodicity) and cobordism
-			(manifolds up to bounding); cohomology theories are represented by spaces and spectra, \(H^n(X;G)\cong[X,K(G,n)]\).
+			(manifolds up to bounding). Cohomology theories are represented by spaces and spectra, \(H^n(X;G)\cong[X,K(G,n)]\).
 		</li>
 		<li>
-			<strong>Homotopy groups</strong> are much harder than homology: \(\pi_3(S^2)\cong\Z\), generated by the Hopf fibration, whose
-			circle fibres are linked in pairs.
+			<strong>Homotopy groups</strong> are much harder than homology: \(\pi_3(S^2)\cong\Z\), generated by the Hopf fibration, any two of
+			whose circle fibres are linked once.
 		</li>
 		<li>
 			<strong>Sheaf cohomology</strong>, defined by derived functors in abelian categories, became the language of algebraic geometry
 			(Riemann–Roch, étale cohomology, the Weil conjectures).
 		</li>
 		<li>
-			Homology is at work in physics (Chern numbers, K-theory of materials, TQFT), data science, neuroscience, robotics and knot theory.
+			Homology is at work in physics (Chern numbers, K-theory of materials, topological quantum field theory), data science,
+			neuroscience, robotics and knot theory.
 		</li>
 	</ul>
 </Recap>
@@ -925,36 +1039,37 @@
 <h2 id="study-guide">Where to go next: a study guide</h2>
 
 <p>
-	Where you go from here depends on what drew you to this book. Three paths, each with a short annotated list. (If you read only one
-	thing next, make it Hatcher’s <em>Algebraic Topology</em>: after this book, its Chapters 2 and 3 will feel like coming home.)
+	Where you go from here depends on what drew you to this book. Three paths follow, each with a short annotated list. (If you read only
+	one thing next, make it Hatcher’s <em>Algebraic Topology</em>: after this book, its Chapters 2 and 3 will feel like coming home.)
 </p>
 
 <h3>The pure path: topology, geometry, algebra</h3>
 <p>
-	Read Hatcher to consolidate, then Bott–Tu for the differential-forms viewpoint and spectral sequences, then Milnor–Stasheff for
-	characteristic classes. K-theory and homological algebra open up from there, and category theory runs alongside everything.
+	Read Hatcher first, to settle what you know. Then read Bott and Tu for differential forms and spectral sequences, and Milnor and
+	Stasheff for characteristic classes. K-theory and homological algebra open up from there, and category theory runs alongside
+	everything.
 </p>
 <FurtherReading items={[...pure]} />
 
 <h3>The applied path: data, networks, computation</h3>
 <p>
-	Start with Ghrist for breadth and Lim for the linear algebra of cohomology and Hodge theory; then the original papers behind this
-	chapter’s figures, and a computational text for algorithms.
+	Start with Ghrist for breadth and Lim for the linear algebra of cohomology and Hodge theory. Go on to the original papers behind this
+	chapter’s figures, and to a computational text for the algorithms.
 </p>
 <FurtherReading items={[...applied]} />
 
 <h3>The physics path: fields, phases, knots</h3>
 <p>
-	Physicists usually meet cohomology through differential forms and gauge fields. These books build that bridge, and the two papers
-	show where current research has taken it.
+	Physicists usually meet cohomology through differential forms and gauge fields. The three books build that bridge, and the two papers
+	show how far you can walk on the other side.
 </p>
 <FurtherReading items={[...physics]} />
 
 <h3 id="companion-videos">Watch alongside: companion videos</h3>
 <p>
-	Some ideas land better when you watch someone draw them. The videos below make good companions to particular chapters. Watch each
-	one after reading its chapter rather than instead of it: videos skip steps that a book takes slowly, and that is part of their
-	charm. They are listed in the order of the book.
+	Some ideas land better when you watch someone draw them. The videos below make good companions to particular chapters, and they are
+	listed in the order of the book. Watch each one after you have read its chapter, not in its place: videos skip steps that a book takes
+	slowly, and that is part of their charm.
 </p>
 
 <ol class="companions">
@@ -1004,39 +1119,54 @@
 <h2 id="closing">The shape of a question, revisited</h2>
 
 <p>
-	This book began, in <Ref to="prelude/shape-of-a-question" />, with a lump of clay, a thumb pushed through it, and two questions:
-	what does it mean for two shapes to be “the same”, and why would anyone count holes?
+	This book began, in <Ref to="prelude/shape-of-a-question" />, with a lump of clay and a thumb pushed through the middle of it. It
+	asked how you could ever be sure that no clever sequence of stretches turns a ball into a ring. And it asked why anyone would count
+	holes, admitting that it may sound like a parlour game. You have earned an answer to both.
 </p>
 
 <p>
-	To the first question we now have a layered answer. Two shapes can be equal, homeomorphic, or homotopy equivalent — and each of these
-	is “isomorphic” in a suitable category. Homology and cohomology are functors: they cannot see the difference between equivalent shapes,
-	so whenever they report a difference, the difference is real. That is why a computation with matrices can prove that a coffee cup is
-	not a sphere, that every continuous map of a disk to itself has a fixed point, and that you cannot comb a hairy ball.
+	How can you be sure? By not chasing the stretches at all. “The same shape” has a precise meaning now, homeomorphic or homotopy
+	equivalent, and each of these is an isomorphism in a category of its own. Homology and cohomology are functors. They cannot see any
+	difference between equivalent shapes, so whenever they report a difference, the difference is real. The ring has a loop that bounds
+	nothing, the ball has none, and that settles it for every stretch anyone will ever think of. This is how a computation with matrices
+	can prove that a coffee cup is not a ball, that every continuous map of a disk to itself has a fixed point, and that you cannot comb a
+	hairy ball.
 </p>
 
 <p>
-	To the second question the answer has grown in the telling. A hole turned out to be a cycle that bounds nothing; counting holes became
-	computing \(\ker\partial/\im\partial\); and the same pattern — something that is locally fine but globally obstructed — reappeared as
-	an impossible staircase, a vortex, a twisted bundle, a sensor network with a gap, a ranking that cannot be made consistent, a knot that
-	cannot be untied. Cohomology is the general measure of that gap, and counting holes turned out to be a way of understanding why
-	things that work everywhere locally can fail to work everywhere at once.
+	And why count holes? Because a hole is seldom only a hole. We called it a cycle that bounds nothing, and counted it by computing
+	\(\ker\partial/\im\partial\). Then the same calculation gave the answer in places where nobody had been looking for holes: an
+	impossible staircase, a vortex, a square root that changes sign on the way round, a twisted bundle, a sensor network with a gap, a
+	ranking that cannot be made consistent. In every one of them each small piece is in order, and the trouble shows only when you go all
+	the way around. Cohomology measures that trouble. So whoever counts holes is finding out why things that work everywhere locally can
+	fail to work everywhere at once. That is a good deal more than a parlour game, and it is still as much fun.
 </p>
 
 <p>
-	Along the way the book kept restaging its four recurring ideas: <strong>quotients</strong> (identify things — cycles modulo boundaries),
-	<strong>kernels and images</strong> (what is crushed, what is reached), <strong>formal sums</strong> (chains as inventories of
-	pieces), and <strong>reversed arrows</strong> (preimages, transposes, pullbacks, cochains). If those four ideas now feel like old
-	friends, then the book has done what Thurston asked of mathematics in the epigraph: helped you understand and think more clearly.
+	On the first pages we asked you to greet four ideas like old friends whenever they came back. Greet them once more. There are
+	<strong>quotients</strong>, declaring different things the same: cycles that differ by a boundary, maps that differ by a homotopy.
+	There are <strong>kernels and images</strong>, what gets crushed to zero and what gets reached; a hole is what lies between the two.
+	There are <strong>formal sums</strong>, shapes written as lists of pieces that can be added. And there are
+	<strong>reversed arrows</strong>, measurements that travel backwards. All four stand together in one short line,
+	\[ H^n = \ker\delta/\im\delta . \]
+	A cochain measures formal sums; \(\delta\) is the boundary with its arrow reversed; what \(\delta\) crushes is divided by what it
+	reaches. If you can look at that line and see a staircase, the book has done what Thurston asks of mathematics at the head of this
+	chapter: it has helped you to understand, and to think a little more clearly.
 </p>
 
 <p>
-	Which road you take from here is up to you; the study guide above sketches three. On any of them you will keep meeting the clay
-	ring of the first page. The loop that a computer finds in a cloud of data is a cycle that bounds nothing. The plateaus of
-	conductance that physicists measure in a cold, thin layer of semiconductor count Chern numbers: the global twist of a bundle that
-	is untwisted in every small patch. The league that cannot be ranked has a cohomology class where its missing games should be. When
-	Poincaré began counting holes in higher dimensions, in 1895, he had none of these in view. You can now open a book about any of
-	them and recognise the language on its first page. It is the language of a thumb pushed through a lump of clay, made precise.
+	We also promised you that everything in this book was confusing to someone once. If on some evenings that someone was you, welcome to
+	the company: it includes the people who discovered it all. Some of the definitions will fade, and you know where to find them. The
+	way of looking stays.
+</p>
+
+<p>
+	Which road you take from here is up to you. On any of them you will keep meeting the clay ring of the first page. The loop that a
+	computer finds in a cloud of data is a cycle that bounds nothing. The plateaus of conductance that physicists measure in a cold, thin
+	layer of semiconductor count Chern numbers: the global twist of a bundle that is untwisted in every small patch. The league that
+	cannot be ranked has a cohomology class where its missing games should be. When Poincaré began counting holes in higher dimensions, in
+	1895, he had none of these in view. You can now open a book about any of them and recognise the language on its first page. It is the
+	language of a thumb pushed through a lump of clay, made precise. Safe travels.
 </p>
 
 <style>

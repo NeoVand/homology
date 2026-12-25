@@ -27,8 +27,8 @@
 			p: [180, 178],
 			group: 'core',
 			text: t(
-				'Where this book lives: chains and cochains, cycles modulo boundaries, and the long exact sequences, products and dualities that make them computable. Every other star on this map is reached from here.',
-				'خانهٔ این کتاب: زنجیرها و هم‌زنجیرها، دورها به پیمانهٔ مرزها، و دنباله‌های دقیق بلند، ضرب‌ها و دوگانی‌هایی که همه را محاسبه‌پذیر می‌کنند. راهِ هر ستارهٔ دیگرِ این نقشه از اینجا می‌گذرد.'
+				'Where this book lives: chains and cochains, cycles modulo boundaries, and the long exact sequences, products and dualities that let you compute with them. From here you can reach every other star on the map.',
+				'خانهٔ این کتاب: زنجیرها و هم‌زنجیرها، دورها به پیمانهٔ مرزها، و دنباله‌های دقیق بلند و ضرب‌ها و دوگانی‌هایی که حساب کردن را ممکن می‌کنند. از اینجا به همهٔ ستاره‌های دیگرِ نقشه راه هست.'
 			),
 			refs: [{ title: 'Hatcher, Algebraic Topology', url: 'https://pi.math.cornell.edu/~hatcher/AT/AT.pdf', free: true }]
 		},
@@ -40,8 +40,8 @@
 			p: [62, 148],
 			group: 'pure',
 			text: t(
-				'The algebra of chain complexes, exact sequences and derived functors such as Ext and Tor, extracted from topology in the 1940s and now used across algebra, geometry and representation theory (§5.2).',
-				'جبرِ همبافت‌های زنجیری، دنباله‌های دقیق و تابعگون‌های مشتق‌شده‌ای مانند Ext و Tor، که در دههٔ ۱۹۴۰ از دل توپولوژی بیرون آمد و امروز در سراسر جبر، هندسه و نظریهٔ نمایش به کار می‌رود (فصل ۵.۲).'
+				'The algebra of chain complexes, exact sequences and derived functors such as Ext and Tor. It grew out of topology in the 1940s, and today it is used all over algebra, geometry and representation theory (§5.2).',
+				'جبرِ همبافت‌های زنجیری، دنباله‌های دقیق و تابعگون‌های مشتق‌شده‌ای مثل Ext و Tor. در دههٔ ۱۹۴۰ از دلِ توپولوژی بیرون آمد، و امروز همه‌جای جبر و هندسه و نظریهٔ نمایش از آن استفاده می‌کنند (فصل ۵.۲).'
 			),
 			refs: [{ title: 'Weibel, An Introduction to Homological Algebra (CUP 1994)' }, { title: 'Chow, You Could Have Invented Spectral Sequences', url: 'https://www.ams.org/notices/200601/fea-chow.pdf', free: true }]
 		},
@@ -53,8 +53,8 @@
 			p: [62, 42],
 			group: 'pure',
 			text: t(
-				'Objects, arrows, functors and natural transformations — invented by Eilenberg and Mac Lane to say precisely what “natural” means in homology, and now a common language for mathematics and parts of computer science (§5.1).',
-				'شیءها، پیکان‌ها، تابعگون‌ها و تبدیل‌های طبیعی. آیلنبرگ و مک‌لین این نظریه را ساختند تا دقیق بگویند «طبیعی» در همولوژی یعنی چه؛ امروز زبان مشترکِ ریاضیات و بخش‌هایی از علوم کامپیوتر است (فصل ۵.۱).'
+				'Objects, arrows, functors and natural transformations. Eilenberg and Mac Lane invented them to say precisely what “natural” means in homology; today they are a common language for mathematics and parts of computer science (§5.1).',
+				'شیءها، پیکان‌ها، تابعگون‌ها و تبدیل‌های طبیعی. آیلنبرگ و مک‌لین این‌ها را ساختند تا دقیق بگویند «طبیعی» در همولوژی یعنی چه. امروز زبانِ مشترکِ ریاضی است و بخش‌هایی از علوم کامپیوتر هم به همین زبان حرف می‌زنند (فصل ۵.۱).'
 			),
 			refs: [{ title: 'Leinster, Basic Category Theory', url: 'https://arxiv.org/abs/1612.09375', free: true }, { title: 'Riehl, Category Theory in Context', url: 'https://emilyriehl.github.io/files/context.pdf', free: true }]
 		},
@@ -66,8 +66,8 @@
 			p: [180, 42],
 			group: 'pure',
 			text: t(
-				'Spaces up to deformation, studied through the homotopy groups πₙ. They are far harder than homology: the homotopy groups of spheres are still not known in general. Modern homotopy theory works with spectra, the objects that represent cohomology theories.',
-				'فضاها با چشم‌پوشی از تغییر شکل، که از راه گروه‌های هموتوپی بررسی می‌شوند. این گروه‌ها بسیار سخت‌تر از همولوژی‌اند: گروه‌های هموتوپیِ کره‌ها هنوز در حالت کلی معلوم نیستند. نظریهٔ هموتوپیِ امروز با طیف‌ها کار می‌کند، شیءهایی که نظریه‌های کوهمولوژی را نمایش می‌دهند.'
+				'Spaces up to deformation, studied through the homotopy groups πₙ. They are far harder than homology: nobody yet knows the homotopy groups of spheres in general. Homotopy theory today works with spectra, the objects that represent cohomology theories.',
+				'فضاها، وقتی هر چه را که با تغییر شکل به هم می‌رسد یکی بگیریم. ابزارش گروه‌های هموتوپی‌اند، که خیلی سخت‌تر از همولوژی‌اند: هنوز هیچ‌کس گروه‌های هموتوپیِ کره‌ها را در حالتِ کلی نمی‌شناسد. نظریهٔ هموتوپیِ امروز با طیف‌ها کار می‌کند، یعنی شیءهایی که نظریه‌های کوهمولوژی را نمایش می‌دهند.'
 			),
 			refs: [{ title: 'Hatcher, Algebraic Topology, Chapter 4', url: 'https://pi.math.cornell.edu/~hatcher/AT/AT.pdf', free: true }]
 		},
@@ -79,8 +79,8 @@
 			p: [298, 42],
 			group: 'pure',
 			text: t(
-				'Generalized cohomology theories: all the Eilenberg–Steenrod axioms except dimension. Topological K-theory (Atiyah and Hirzebruch, 1961) is built from vector bundles; cobordism (Thom, 1954) from manifolds. Each is represented by a spectrum.',
-				'نظریه‌های کوهمولوژی تعمیم‌یافته: همهٔ اصول آیلنبرگ–استینرود جز اصل بُعد. K-نظریهٔ توپولوژیکی (عطیه و هیرتسبروخ، ۱۹۶۱) از کلاف‌های برداری ساخته می‌شود و کوبوردیسم (توم، ۱۹۵۴) از خمینه‌ها. هر کدام را یک طیف نمایش می‌دهد.'
+				'Generalized cohomology theories: all the Eilenberg–Steenrod axioms except dimension. Topological K-theory (Atiyah and Hirzebruch, 1961) is built from vector bundles; cobordism (Thom, 1954; as a theory for every space, Atiyah, 1961) from manifolds. Each is represented by a spectrum.',
+				'نظریه‌های کوهمولوژی تعمیم‌یافته: همهٔ اصول آیلنبرگ–استینرود، غیر از اصل بُعد. K-نظریهٔ توپولوژیکی (عطیه و هیرتسبروخ، ۱۹۶۱) از کلاف‌های برداری ساخته می‌شود و کوبوردیسم از خمینه‌ها (تام، ۱۹۵۴؛ برای همهٔ فضاها عطیه، ۱۹۶۱). هر کدام را یک طیف نمایش می‌دهد.'
 			),
 			refs: [{ title: 'Hatcher, Vector Bundles and K-Theory', url: 'https://pi.math.cornell.edu/~hatcher/VBKT/VBpage.html', free: true }, { title: 'Atiyah, K-Theory (1967 lecture notes)' }]
 		},
@@ -92,8 +92,8 @@
 			p: [62, 256],
 			group: 'pure',
 			text: t(
-				'Grothendieck recast cohomology as the derived functors of “global sections” (Tôhoku, 1957), and it became the backbone of algebraic geometry. Étale cohomology led to Deligne’s proof of the Weil conjectures (1974).',
-				'گروتندیک کوهمولوژی را از نو به‌صورت تابعگون‌های مشتق‌شدهٔ «مقطع‌های سراسری» تعریف کرد (مقالهٔ توهوکو، ۱۹۵۷) و کوهمولوژی ستون فقرات هندسهٔ جبری شد. کوهمولوژی اِتال به اثبات دلین از حدس‌های وی انجامید (۱۹۷۴).'
+				'In 1957, in his Tôhoku paper, Grothendieck redefined sheaf cohomology as the derived functors of “global sections”, and it became the backbone of algebraic geometry. With étale cohomology Deligne proved the last of the Weil conjectures (1974).',
+				'گروتندیک در سال ۱۹۵۷، در مقالهٔ توهوکو، کوهمولوژی بافه‌ها را از نو تعریف کرد: تابعگون‌های مشتق‌شدهٔ «مقطع‌های سراسری». از آن به بعد هندسهٔ جبری روی پای همین ابزار ایستاده است. دلین با کوهمولوژی اِتال آخرین حدس از حدس‌های وِی را ثابت کرد (۱۹۷۴).'
 			),
 			refs: [{ title: 'Vakil, The Rising Sea: Foundations of Algebraic Geometry', url: 'https://math.stanford.edu/~vakil/216blog/', free: true }]
 		},
@@ -105,8 +105,8 @@
 			p: [298, 148],
 			group: 'pure',
 			text: t(
-				'Cohomology classes that measure how a vector bundle twists — Stiefel–Whitney, Euler, Chern, Pontryagin (§4.8). The Atiyah–Singer index theorem (1963) computes analytic invariants of differential operators from them.',
-				'رده‌های کوهمولوژی که پیچ‌خوردگیِ یک کلاف برداری را اندازه می‌گیرند: اشتیفل–ویتنی، اویلر، چرن، پونتریاگین (فصل ۴.۸). قضیهٔ شاخصِ عطیه–سینگر (۱۹۶۳) ناورداهای تحلیلیِ عملگرهای دیفرانسیل را از روی آن‌ها حساب می‌کند.'
+				'Cohomology classes that measure how a vector bundle twists: Stiefel–Whitney, Euler, Chern, Pontryagin (§4.8). From them the Atiyah–Singer index theorem (1963) computes numbers that belong to analysis, about the solutions of differential equations.',
+				'رده‌های کوهمولوژی که پیچ‌خوردگیِ یک کلاف برداری را اندازه می‌گیرند: اشتیفل–ویتنی، اویلر، چرن، پونتریاگین (فصل ۴.۸). قضیهٔ شاخصِ عطیه–سینگر (۱۹۶۳) از روی همین‌ها عددهایی را حساب می‌کند که مالِ آنالیزند و دربارهٔ جواب‌های معادله‌های دیفرانسیل حرف می‌زنند.'
 			),
 			refs: [{ title: 'Milnor and Stasheff, Characteristic Classes (Princeton 1974)' }]
 		},
@@ -118,8 +118,8 @@
 			p: [180, 372],
 			group: 'pure',
 			text: t(
-				'Every de Rham class on a closed oriented Riemannian manifold has exactly one harmonic representative (Hodge, 1941). On graphs and complexes the same statement is a least-squares problem for the Hodge Laplacian (§5.3).',
-				'هر ردهٔ درام روی یک خمینهٔ ریمانیِ بسته و جهت‌دار دقیقاً یک نمایندهٔ همساز دارد (هاج، ۱۹۴۱). روی گراف‌ها و همبافت‌ها همین حکم مسئله‌ای کمترین‌مربعات برای لاپلاسی هاج است (فصل ۵.۳).'
+				'On a closed oriented Riemannian manifold every de Rham class has exactly one harmonic representative (Hodge, in the 1930s). On graphs and complexes you find the same representative by least squares (§5.3).',
+				'روی خمینهٔ ریمانیِ بسته و جهت‌دار، هر ردهٔ دِرام دقیقاً یک نمایندهٔ همساز دارد (هاج، دههٔ ۱۹۳۰). روی گراف‌ها و همبافت‌ها همین نماینده را با کمترین مربعات پیدا می‌کنید (فصل ۵.۳).'
 			),
 			refs: [{ title: 'Lim, Hodge Laplacians on Graphs', url: 'https://arxiv.org/abs/1507.05379', free: true }]
 		},
@@ -131,8 +131,8 @@
 			p: [180, 272],
 			group: 'pure',
 			text: t(
-				'Khovanov homology (2000) assigns to a knot a homology theory whose graded Euler characteristic is the Jones polynomial — a categorification; it detects the unknot (Kronheimer–Mrowka, 2011). Floer homologies, an infinite-dimensional Morse theory, play a similar role for 3- and 4-manifolds.',
-				'همولوژی خووانوف (۲۰۰۰) به هر گره همولوژی‌ای نسبت می‌دهد که مشخصهٔ اویلرِ مدرجش چندجمله‌ای جونز است، یعنی چندجمله‌ای را رسته‌ای می‌کند؛ گرهِ بدیهی را هم تشخیص می‌دهد (کرون‌هایمر و مروفکا، ۲۰۱۱). همولوژی‌های فلور، نوعی نظریهٔ مورسِ بی‌نهایت‌بعدی، همین نقش را برای خمینه‌های سه‌بعدی و چهاربعدی دارند.'
+				'Khovanov homology (2000) gives a knot homology groups whose graded Euler characteristic is the Jones polynomial, and it recognises the unknot (Kronheimer and Mrowka, 2011). Floer homologies, a kind of Morse theory in infinitely many dimensions, are among the sharpest tools for 3- and 4-manifolds.',
+				'همولوژی خووانوف (۲۰۰۰) به هر گره گروه‌هایی می‌دهد که مشخصهٔ اویلرِ مدرجشان چندجمله‌ای جونز است، و گرهِ بدیهی را هم می‌شناسد (کرون‌هایمر و مروفکا، ۲۰۱۱). همولوژی‌های فلور هم، که نوعی نظریهٔ مورس در بی‌نهایت بُعدند، از تیزترین ابزارهای خمینه‌های ۳ و ۴بعدی‌اند.'
 			),
 			refs: [{ title: 'Bar-Natan, On Khovanov’s categorification of the Jones polynomial', url: 'https://arxiv.org/abs/math/0201043', free: true }, { title: 'Khovanov, A categorification of the Jones polynomial', url: 'https://arxiv.org/abs/math/9908171', free: true }]
 		},
@@ -144,8 +144,8 @@
 			p: [62, 364],
 			group: 'pure',
 			text: t(
-				'Cohomology of groups — Ext over a group ring — classifies group extensions; even “carrying” in school arithmetic is a 2-cocycle (Isaksen, 2002). Galois cohomology is a basic tool of modern number theory.',
-				'کوهمولوژیِ گروه‌ها، یعنی Ext روی حلقهٔ گروهی، گسترش‌های یک گروه را رده‌بندی می‌کند؛ حتی «ده‌بر‌یک» در حسابِ مدرسه یک ۲-هم‌دور است (آیزاکسن، ۲۰۰۲). کوهمولوژی گالوا از ابزارهای پایهٔ نظریهٔ اعداد امروز است.'
+				'Groups have cohomology too (it is an Ext), and it classifies the ways to extend one group by another. Even “carry the one” in school arithmetic is a 2-cocycle (Isaksen, 2002). Galois cohomology is a basic tool of number theory today.',
+				'گروه‌ها هم کوهمولوژی دارند (همان Ext است)، و این کوهمولوژی راه‌های گسترش دادنِ یک گروه با گروهِ دیگر را رده‌بندی می‌کند. حتی «ده‌بر‌یک»ِ حسابِ مدرسه یک ۲-هم‌دور است (آیزاکسن، ۲۰۰۲). کوهمولوژی گالوا هم از ابزارهای اصلیِ نظریهٔ اعدادِ امروز است.'
 			),
 			refs: [{ title: 'Brown, Cohomology of Groups (Springer GTM 87)' }, { title: 'Isaksen, A cohomological viewpoint on elementary school arithmetic (Amer. Math. Monthly 2002)' }]
 		},
@@ -157,8 +157,8 @@
 			p: [180, 574],
 			group: 'applied',
 			text: t(
-				'Homology across scales, recorded as barcodes, and stable under noise (§3.8). Applied to proteins, materials, images, voting maps and more; persistent cohomology gives circular coordinates for data (§5.3).',
-				'همولوژی در همهٔ مقیاس‌ها، ثبت‌شده در بارکدها و پایدار در برابر نویز (فصل ۳.۸). روی پروتئین‌ها، مواد، تصویرها، نقشه‌های رأی‌گیری و بسیاری چیزهای دیگر به کار رفته است؛ کوهمولوژی پایا به داده‌ها مختصات دایره‌ای می‌دهد (فصل ۵.۳).'
+				'Homology at all scales at once, written down as a barcode that a little noise cannot spoil (§3.8). It has been used on proteins, materials, images, voting maps and more. Persistent cohomology gives each data point an angle (§5.3).',
+				'همولوژی در همهٔ مقیاس‌ها با هم، که در یک بارکد ثبت می‌شود و کمی نویز خرابش نمی‌کند (فصل ۳.۸). سراغِ پروتئین‌ها و مواد و تصویرها و نقشه‌های رأی‌گیری و خیلی چیزهای دیگر رفته است. کوهمولوژی پایا به هر نقطه از داده‌ها یک زاویه می‌دهد (فصل ۵.۳).'
 			),
 			refs: [{ title: 'Ghrist, Barcodes: the persistent topology of data', url: 'https://www.ams.org/journals/bull/2008-45-01/S0273-0979-07-01191-3/', free: true }, { title: 'Otter et al., A roadmap for the computation of persistent homology', url: 'https://arxiv.org/abs/1506.08903', free: true }]
 		},
@@ -170,8 +170,8 @@
 			p: [62, 568],
 			group: 'applied',
 			text: t(
-				'Sensors that only know which neighbours they can hear can still certify, using homology of a Rips complex, that a region is covered without gaps (de Silva and Ghrist, 2007).',
-				'حسگرهایی که فقط می‌دانند صدای کدام همسایه‌ها را می‌شنوند باز هم می‌توانند، به کمک همولوژیِ یک همبافت ریپس، گواهی دهند که ناحیه‌ای بی‌هیچ شکافی پوشیده است (د سیلوا و گریست، ۲۰۰۷).'
+				'The sensors know only which neighbours they can hear. The homology of a Rips complex can still guarantee that they cover a region without gaps (de Silva and Ghrist, 2007).',
+				'حسگرها فقط می‌دانند صدای کدام همسایه‌ها را می‌شنوند. با این حال همولوژیِ یک همبافت ریپس می‌تواند تضمین کند که یک ناحیه را کامل پوشانده‌اند و جایی از دستشان درنرفته است (د سیلوا و گریست، ۲۰۰۷).'
 			),
 			refs: [{ title: 'de Silva and Ghrist, Coverage in sensor networks via persistent homology', url: 'https://msp.org/agt/2007/7-1/p16.xhtml' }]
 		},
@@ -183,8 +183,8 @@
 			p: [298, 468],
 			group: 'applied',
 			text: t(
-				'Topology of the correlations between neurons can reveal geometric structure that ordinary statistics misses (Giusti, Pastalkova, Curto and Itskov, 2015).',
-				'توپولوژیِ هم‌بستگی‌های میان نورون‌ها می‌تواند ساختاری هندسی را آشکار کند که آمارِ معمولی نمی‌بیند (جوستی، پاستالکووا، کورتو و ایتسکوف، ۲۰۱۵).'
+				'The topology of the correlations between neurons can bring out a geometric structure that ordinary statistics misses (Giusti, Pastalkova, Curto and Itskov, 2015).',
+				'ببینید کدام نورون‌ها با هم فعال می‌شوند. توپولوژیِ این هم‌بستگی‌ها می‌تواند ساختارِ هندسی‌ای را رو کند که آمارِ معمولی نمی‌بیند (جوستی، پاستالکووا، کورتو و ایتسکوف، ۲۰۱۵).'
 			),
 			refs: [{ title: 'Giusti et al., Clique topology reveals intrinsic geometric structure in neural correlations, PNAS 112 (2015), 13455–13460' }]
 		},
@@ -196,8 +196,8 @@
 			p: [298, 568],
 			group: 'applied',
 			text: t(
-				'A robot’s possible positions form a configuration space. Farber’s topological complexity (2003) uses cohomology to bound how many continuous rules any motion planner needs; for a space as simple as a circle, one rule is never enough.',
-				'وضعیت‌های ممکنِ یک ربات فضایی می‌سازند به نام فضای پیکربندی. پیچیدگی توپولوژیکیِ فاربر (۲۰۰۳) با کوهمولوژی کرانی به دست می‌دهد برای اینکه هر برنامه‌ریز حرکت دست‌کم به چند قاعدهٔ پیوسته نیاز دارد؛ حتی برای فضایی به سادگیِ دایره، یک قاعده هرگز بس نیست.'
+				'The positions a robot can take form its configuration space. Farber’s topological complexity (2003) asks how many continuous rules a motion planner needs there, and cohomology gives a lower bound. Even when the space is only a circle, one rule is not enough.',
+				'همهٔ وضعیت‌هایی که یک ربات می‌تواند داشته باشد فضای پیکربندی‌اش را می‌سازند. پیچیدگی توپولوژیکیِ فاربر (۲۰۰۳) می‌پرسد برنامه‌ریزِ حرکت در این فضا چند قاعدهٔ پیوسته لازم دارد، و کوهمولوژی می‌گوید دست‌کم چند تا. حتی وقتی این فضا فقط یک دایره است، یک قاعده کافی نیست.'
 			),
 			refs: [{ title: 'Farber, Topological complexity of motion planning', url: 'https://arxiv.org/abs/math/0111197', free: true }]
 		},
@@ -209,8 +209,8 @@
 			p: [62, 468],
 			group: 'applied',
 			text: t(
-				'HodgeRank splits pairwise comparisons into a global ranking plus local and global inconsistencies, using the Hodge decomposition on a graph (Jiang, Lim, Yao and Ye, 2011).',
-				'روشِ HodgeRank مقایسه‌های دوبه‌دو را، با تجزیهٔ هاج روی یک گراف، به یک رتبه‌بندیِ سراسری و ناسازگاری‌های موضعی و سراسری تقسیم می‌کند (جیانگ، لیم، یائو و یه، ۲۰۱۱).'
+				'HodgeRank takes a pile of pairwise comparisons and, with the Hodge decomposition, splits it into one overall ranking and two kinds of inconsistency, local and global (Jiang, Lim, Yao and Ye, 2011).',
+				'روشِ HodgeRank یک مشت مقایسهٔ دوبه‌دو می‌گیرد و با تجزیهٔ هاج آن‌ها را به یک رتبه‌بندیِ کلی و دو جور ناسازگاری، موضعی و سراسری، تقسیم می‌کند (جیانگ، لیم، یائو و یه، ۲۰۱۱).'
 			),
 			refs: [{ title: 'Jiang, Lim, Yao and Ye, Statistical ranking and combinatorial Hodge theory', url: 'https://arxiv.org/abs/0811.1067', free: true }]
 		},
@@ -222,8 +222,8 @@
 			p: [180, 472],
 			group: 'applied',
 			text: t(
-				'Cochains are discrete differential forms (§4.1–4.4), and the resulting “discrete exterior calculus” runs simulations, mesh processing and computer graphics.',
-				'هم‌زنجیرها فرم‌های دیفرانسیلِ گسسته‌اند (فصل‌های ۴.۱ تا ۴.۴) و «حسابان خارجیِ گسسته» که از این نگاه بیرون می‌آید در شبیه‌سازی، پردازش مش‌ها و گرافیک رایانه‌ای به کار می‌رود.'
+				'Cochains are discrete differential forms (§4.1–4.4). The calculus built on this idea, “discrete exterior calculus”, is at work in simulations, mesh processing and computer graphics.',
+				'هم‌زنجیرها فرم‌های دیفرانسیلِ گسسته‌اند (فصل‌های ۴.۱ تا ۴.۴). حسابانی که روی همین فکر ساخته‌اند اسمش «حسابان خارجیِ گسسته» است، و در شبیه‌سازی و پردازش مش‌ها و گرافیک کامپیوتری از آن استفاده می‌کنند.'
 			),
 			refs: [{ title: 'Crane, Discrete Differential Geometry: An Applied Introduction', url: 'https://www.cs.cmu.edu/~kmcrane/Projects/DDG/paper.pdf', free: true }]
 		},
@@ -235,8 +235,8 @@
 			p: [298, 256],
 			group: 'physics',
 			text: t(
-				'Materials whose properties are protected by topology. In the integer quantum Hall effect the Hall conductance is a Chern number (Thouless, Kohmoto, Nightingale and den Nijs, 1982); topological insulators and superconductors are organised by K-theory (Kitaev’s “periodic table”, 2009).',
-				'موادی که توپولوژی از ویژگی‌هایشان محافظت می‌کند. در اثر کوانتومیِ صحیحِ هال، رسانندگیِ هال یک عدد چرن است (تاولس، کوموتو، نایتینگل و دن نایس، ۱۹۸۲)؛ عایق‌ها و ابررساناهای توپولوژیکی را K-نظریه مرتب می‌کند («جدول تناوبی» کیتایف، ۲۰۰۹).'
+				'Materials whose properties are protected by topology. In the integer quantum Hall effect the Hall conductance is a Chern number, in the right units (Thouless, Kohmoto, Nightingale and den Nijs, 1982). K-theory puts topological insulators and superconductors in order (Kitaev’s “periodic table”, 2009).',
+				'موادی که توپولوژی از ویژگی‌هایشان محافظت می‌کند. در اثر کوانتومیِ صحیحِ هال، رسانندگیِ هال، با یکای مناسب، یک عدد چرن است (تاولس، کوموتو، نایتینگل و دن نایس، ۱۹۸۲). عایق‌ها و ابررساناهای توپولوژیکی را هم K-نظریه مرتب می‌کند («جدول تناوبیِ» کیتایف، ۲۰۰۹).'
 			),
 			refs: [{ title: 'Kitaev, Periodic table for topological insulators and superconductors', url: 'https://arxiv.org/abs/0901.2686', free: true }]
 		},
@@ -248,8 +248,8 @@
 			p: [298, 364],
 			group: 'physics',
 			text: t(
-				'Atiyah (1988) axiomatised topological quantum field theories as rules that assign vector spaces to manifolds and linear maps to cobordisms between them — in category language, functors. Physicists also describe “anomalies” of quantum field theories with cohomology and cobordism invariants.',
-				'عطیه (۱۹۸۸) برای نظریه‌های میدان‌های کوانتومیِ توپولوژیکی اصول موضوعه نوشت: قاعده‌هایی که به خمینه‌ها فضای برداری و به کوبوردیسم‌های میانشان نگاشت خطی نسبت می‌دهند؛ به زبان رسته‌ها، تابعگون. فیزیک‌دان‌ها «ناهنجاری»های نظریه‌های میدان کوانتومی را هم با ناورداهای کوهمولوژی و کوبوردیسم توصیف می‌کنند.'
+				'Atiyah wrote axioms for these theories in 1988: each manifold gets a vector space, and each cobordism between manifolds a linear map. In the language of categories, that is a functor. Physicists also describe the “anomalies” of quantum field theories with cohomology and cobordism.',
+				'عطیه در سال ۱۹۸۸ برای این نظریه‌ها اصول نوشت: به هر خمینه یک فضای برداری می‌رسد و به هر کوبوردیسم بینِ خمینه‌ها یک نگاشت خطی. به زبانِ رسته‌ها این یعنی یک تابعگون. فیزیک‌دان‌ها «ناهنجاری»های نظریه‌های میدان کوانتومی را هم با کوهمولوژی و کوبوردیسم توصیف می‌کنند.'
 			),
 			refs: [{ title: 'Atiyah, Topological quantum field theory (Publ. Math. IHÉS 68, 1988)' }]
 		}
@@ -330,7 +330,7 @@
 	<Svg
 		viewBox="0 {upright ? 0 : 55} {W} {H}"
 		maxHeight={upright ? 760 : 560}
-		label={t('A constellation of fields that grew out of homology; select a star to read about it', 'صورتِ فلکیِ رشته‌هایی که از همولوژی روییده‌اند؛ ستاره‌ای را انتخاب کنید تا درباره‌اش بخوانید')}
+		label={t('A constellation of fields that grew out of homology; select a star to read about it', 'صورتِ فلکیِ رشته‌هایی که از دلِ همولوژی بیرون آمده‌اند؛ یک ستاره را انتخاب کنید تا درباره‌اش بخوانید')}
 	>
 		{#each stars as s, i (i)}
 			<circle cx={s.x * W} cy={(upright ? 0 : 55) + s.y * H} r={s.s} fill="#fff6dc" opacity={s.o} />

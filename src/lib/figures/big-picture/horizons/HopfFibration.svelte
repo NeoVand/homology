@@ -227,8 +227,8 @@
 		camera={{ position: [0, 4.6, 7.2], fov: 38 }}
 		controls={{ autoRotate: true, autoRotateSpeed: 0.5, zoom: true, minDistance: 4, maxDistance: 18 }}
 		label={t(
-			'The Hopf fibration: circles in space, each one sitting over a single point of the 2-sphere; circles over a circle of latitude fill a torus, and any two circles are linked',
-			'تاربندی هوپف: دایره‌هایی در فضا که هر کدام بالای یک نقطه از کرهٔ دوبعدی نشسته است؛ دایره‌های بالای هر مدار چنبره‌ای را پُر می‌کنند و هر دو دایره به هم حلقه شده‌اند'
+			'The Hopf fibration: circles in space, each one over a single point of the 2-sphere; the circles over one circle of latitude fill a torus, and any two circles are linked once',
+			'تاربندی هوپف: دایره‌هایی در فضا، هر کدام بالای یک نقطهٔ کرهٔ دوبعدی؛ دایره‌های بالای یک مدار یک چنبره را پُر می‌کنند، و هر دو دایره‌ای یک بار در هم حلقه شده‌اند'
 		)}
 	>
 		<div class="inset">
@@ -290,7 +290,7 @@
 			]}
 		/>
 		<Stepper bind:value={circles} min={0} max={4} label={t('Latitudes on S²', 'تعداد مدارهای \u2066S²\u2069')} format={(v) => num(v)} />
-		<Toggle bind:checked={showTori} label={t('Show the tori they fill', 'نشان دادنِ چنبره‌هایی که پُر می‌کنند')} />
+		<Toggle bind:checked={showTori} label={t('Show the tori', 'نشان دادنِ چنبره‌ها')} />
 	</Controls>
 </div>
 

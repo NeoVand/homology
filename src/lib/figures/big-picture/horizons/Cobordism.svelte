@@ -118,15 +118,15 @@
 		camera={{ position: [1.75, 2.05, 6.1], target: [0, 0.02, 0], fov: 34 }}
 		controls={{ autoRotate: true, autoRotateSpeed: 0.5, zoom: false }}
 		label={t(
-			'A glass surface with teal rims; a golden horizontal slice through it consists of two circles low down and of one circle, or none, high up',
-			'رویه‌ای شیشه‌ای با لبه‌های فیروزه‌ای؛ برشِ افقیِ طلاییِ آن در پایین دو دایره است و در بالا یک دایره یا هیچ'
+			'A glass surface with teal rims and a golden horizontal slice through it. Low down the slice is one or two circles; on the way up two circles may merge into one, or everything may vanish',
+			'یک سطحِ شیشه‌ای با لبه‌های فیروزه‌ای و یک برشِ افقیِ طلایی. برش آن پایین یک یا دو دایره است، و هر چه بالاتر برود ممکن است دو دایره یکی شوند یا همه‌چیز ناپدید شود'
 		)}
 	/>
 	<div class="readout ui" aria-live="polite">
 		<span class="eq"><TeX tex={`M = \\textcolor{#5fd6cf}{${M}}`} /><TeX tex={`N = \\textcolor{#5fd6cf}{${N}}`} /><TeX tex={'\\partial W = M\\sqcup N'} /></span>
 		<span>
 			{#if isFa()}
-				برش در این ارتفاع: <b>{pinch ? 'دو دایره که در یک نقطه به هم رسیده‌اند' : count === 2 ? 'دو دایره' : count === 1 ? 'یک دایره' : 'هیچ'}</b>
+				برش در این ارتفاع: <b>{pinch ? 'دو دایره که در یک نقطه به هم خورده‌اند' : count === 2 ? 'دو دایره' : count === 1 ? 'یک دایره' : 'هیچ'}</b>
 			{:else}
 				the slice at this height: <b>{pinch ? 'two circles touching in one point' : count === 2 ? 'two circles' : count === 1 ? 'one circle' : 'nothing'}</b>
 			{/if}
