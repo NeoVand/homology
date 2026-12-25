@@ -23,6 +23,7 @@
 		{#each data.groups as g, i (g.title)}
 			<a href="#n-{i}">{g.title}</a>
 		{/each}
+		<a href="#letters">{t('Where the letters come from', 'هر حرف از کجا آمده است؟')}</a>
 	</nav>
 
 	{#each data.groups as g, i (g.title)}
@@ -47,6 +48,29 @@
 			</div>
 		</section>
 	{/each}
+
+	<section id="letters" class="group">
+		<h2>{t('Where the letters come from', 'هر حرف از کدام کلمه آمده است؟')}</h2>
+		<p class="intro">
+			{t(
+				'Many symbols are the first letters of a word, most often an English one, sometimes German or French. Knowing the word is the easiest way to remember the symbol.',
+				'خیلی از نمادها حرف اولِ یک کلمه‌اند: بیشترِ وقت‌ها یک کلمهٔ انگلیسی، گاهی هم آلمانی یا فرانسوی. کلمه را که بدانید، نماد خودبه‌خود یادتان می‌ماند.'
+			)}
+		</p>
+		{#each data.letters as g (g.title)}
+			<h3>{g.title}</h3>
+			<ul class="letters">
+				{#each g.letters as l (l.html)}
+					<li>
+						<span class="glyph">{@html l.html}</span>
+						<span class="word" lang={l.lang} dir="ltr"><b>{l.head}</b>{l.tail}</span>
+						<span class="stands">{@html l.means}</span>
+						<a class="from ui" href={chapterHref(l.chapter)}>§{num(l.num)}</a>
+					</li>
+				{/each}
+			</ul>
+		{/each}
+	</section>
 </main>
 
 <style>
@@ -104,6 +128,77 @@
 		letter-spacing: 0.06em;
 		color: var(--gold-bright);
 		margin: 0 0 0.8rem;
+	}
+	.intro {
+		max-width: 44rem;
+		margin: 0 0 1rem;
+		color: var(--ink-dim);
+	}
+	h3 {
+		font-family: var(--font-ui);
+		font-size: 0.82rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		color: var(--gold);
+		margin: 1.5rem 0 0.6rem;
+	}
+	.letters {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
+		gap: 0.6rem;
+	}
+	.letters li {
+		position: relative;
+		display: grid;
+		grid-template-columns: 4.9rem 1fr;
+		column-gap: 0.8rem;
+		align-content: center;
+		margin: 0;
+		padding: 0.75rem 0.95rem 0.8rem 0.6rem;
+		border: 1px solid var(--line-faint);
+		border-radius: var(--radius-sm);
+		background: rgba(8, 12, 24, 0.6);
+	}
+	.letters li:dir(rtl) {
+		padding: 0.75rem 0.6rem 0.8rem 0.95rem;
+	}
+	.glyph {
+		grid-row: span 2;
+		align-self: center;
+		text-align: center;
+		white-space: nowrap;
+		font-size: 1.45rem;
+		color: var(--ink-bright);
+	}
+	.word {
+		justify-self: start;
+		font-family: var(--font-elegant);
+		font-size: 1.25rem;
+		line-height: 1.3;
+		color: var(--ink);
+	}
+	.word b {
+		color: var(--gold-bright);
+		font-weight: 600;
+	}
+	.stands {
+		font-size: 0.9rem;
+		line-height: 1.55;
+		color: var(--ink-dim);
+	}
+	.from {
+		position: absolute;
+		inset-block-start: 0.7rem;
+		inset-inline-end: 0.8rem;
+		font-size: 0.75rem;
+		color: var(--gold);
+		text-decoration: none;
+	}
+	.from:hover {
+		color: var(--gold-pale);
 	}
 	.table-wrap {
 		overflow-x: auto;

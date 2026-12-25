@@ -785,7 +785,7 @@
 <h3>Sections and global sections</h3>
 
 <p>
-	A word about words. Leray called these objects <em>faisceaux</em>, French for bundles, of sticks or of rays. English made them
+	A word about words. Leray called these objects <em>faisceaux</em>, French for bundles, of sticks or of rays; the letter \(F\) is a trace of that word. English made them
 	sheaves, as of wheat, and so their parts became stalks. The <dfn>stalk</dfn> of \(F\) at a point \(x\) holds the possible
 	values there. For functions, “value” means more than the number \(s(x)\): it means how the function behaves near \(x\), however
 	closely you look. For locally constant functions the number says it all, and the stalk is \(G\).

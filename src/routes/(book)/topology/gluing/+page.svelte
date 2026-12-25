@@ -477,7 +477,7 @@
 	Finally, flip both pairs: \((x, 0) \sim (1 - x, 1)\) and \((0, y) \sim (1, 1 - y)\), with word \(abab\). Look at what these rules
 	do: every point of the boundary is glued to the point <em>diametrically opposite</em> it, through the centre of the square. Round
 	the square off into a disk and the description shrinks to a single line: <em>a disk with each point of its rim glued to the
-	opposite point of the rim</em>. This is the <strong>real projective plane</strong> \(\RP^2\). Its corners form two classes.
+	opposite point of the rim</em>. This is the <strong>real projective plane</strong> \(\RP^2\), with \(P\) for “projective”. Its corners form two classes.
 </p>
 <p>
 	There is a Möbius band inside it. Draw a straight strip across the middle of the disk, from rim to rim. Its two ends are glued to

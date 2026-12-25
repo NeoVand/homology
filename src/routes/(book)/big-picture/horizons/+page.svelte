@@ -594,7 +594,7 @@
 	subtract them. The natural numbers have the same defect, and there we know the cure: allow differences, and you have the integers.
 	Topological K-theory applies this cure to bundles. Its elements are formal differences \([E]-[F]\) of complex vector bundles. (For
 	compact \(X\), two bundles count as the same if they become isomorphic after the same trivial bundle is added to both.) The result
-	is an abelian group \(K^0(X)\), and it extends to a whole cohomology theory \(K^n\) <Cite k="hatcher-vbkt2017" />. Michael Atiyah
+	is an abelian group \(K^0(X)\) (the \(K\) is Grothendieck’s, from <em>Klasse</em>, the German word for a class), and it extends to a whole cohomology theory \(K^n\) <Cite k="hatcher-vbkt2017" />. Michael Atiyah
 	and Friedrich Hirzebruch created it in 1959–61, after an algebraic version by Grothendieck <Cite k="atiyah-hirzebruch1961" />.
 </p>
 

@@ -104,7 +104,7 @@
 <Definition id="def-chain-group-mod-2">
 	{#snippet head()}The chain space \(C_k(K;\Z/2)\){/snippet}
 	<p>
-		The set of all \(k\)-chains of \(K\) with coefficients in \(\Z/2\) is written \(C_k(K;\Z/2)\). With the addition above it is a
+		The set of all \(k\)-chains of \(K\) with coefficients in \(\Z/2\) is written \(C_k(K;\Z/2)\), with \(C\) for “chain”. With the addition above it is a
 		<Term t="vector-space">vector space</Term> over \(\Z/2\) (see <Ref to="foundations/linear-algebra" />). The single simplices form a basis, so its dimension
 		is \(n_k\), and it contains \(2^{n_k}\) chains.
 	</p>

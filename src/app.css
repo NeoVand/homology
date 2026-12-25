@@ -766,7 +766,7 @@ html[lang='fa'] body {
 }
 
 /* an English passage inside the Persian edition, such as a cited title */
-html[lang='fa'] :lang(en) {
+html[lang='fa'] :is(:lang(en), :lang(de), :lang(fr)) {
 	--font-elegant: 'Cormorant Garamond Variable', 'Book Signs', Garamond, Georgia, serif;
 	--font-display: 'Cinzel Variable', 'Book Signs', Georgia, serif;
 	--font-body: 'Source Sans 3 Variable', 'Book Signs', system-ui, sans-serif;

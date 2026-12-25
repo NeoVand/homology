@@ -284,7 +284,7 @@
 	Sentences need something to be about, so let us first borrow a few words from the next chapter. A <em>set</em> is a collection of
 	things, and the things in it are its <em>elements</em>. A set may also have nothing in it, like an empty box; then it is the
 	<em>empty set</em>. Two sets will turn up all the time: \(\Z\), the integers \(\dots,-2,-1,0,1,2,\dots\), and \(\R\), the real
-	numbers, which are all the points of the number line, whole numbers, fractions, \(\sqrt2\), \(\pi\) and all. The sign \(\in\) is
+	numbers, which are all the points of the number line, whole numbers, fractions, \(\sqrt2\), \(\pi\) and all. (\(\R\) is for “real”; \(\Z\) is for <em>Zahlen</em>, the German word for numbers.) The sign \(\in\) is
 	read “in”: \(3\in\Z\) says that \(3\) is an element of \(\Z\).
 </p>
 
@@ -300,8 +300,7 @@
 
 <ul>
 	<li>
-		“\(P\) <strong>and</strong> \(Q\)”, written \(P\wedge Q\), is true when both \(P\) and \(Q\) are true. (The symbol \(\wedge\)
-		looks like an A, for “and”.)
+		“\(P\) <strong>and</strong> \(Q\)”, written \(P\wedge Q\), is true when both \(P\) and \(Q\) are true. (The symbol \(\wedge\) looks like an A, for “and”. The \(P\) is for “proposition”, another word for a statement, and \(Q\) is simply the next letter.)
 	</li>
 	<li>
 		“\(P\) <strong>or</strong> \(Q\)”, written \(P\vee Q\), is true when at least one of them is true, and also when both are. This
@@ -750,6 +749,14 @@
 		friends.
 	{/snippet}
 </Figure>
+
+<h3>Where the letters come from</h3>
+
+<p>
+	Many symbols are the first letter of a word: \(\R\) for “real”, \(H\) for “homology”. The word is often English, sometimes German or French, and once you
+	know it the letter is hard to forget. So the first time a letter appears, we say which word is behind it, and the
+	<a href="{href('/notation/')}#letters">notation page</a> has them all in one place.
+</p>
 
 <h3>Greek letters and their jobs</h3>
 

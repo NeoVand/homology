@@ -223,7 +223,7 @@
 		\[ t_0 v_0 + t_1 v_1 + \dots + t_n v_n \]
 		with every \(t_i \ge 0\) and \(t_0 + t_1 + \dots + t_n = 1\). The points \(v_i\) are its <strong>vertices</strong> (the
 		corners), and \(n\) is its <strong>dimension</strong>. We name the simplex by listing its vertices, \([v_0, v_1, \dots, v_n]\),
-		and use Greek letters such as \(\sigma\) (“sigma”) or \(\tau\) (“tau”) for simplices in general.
+		and use Greek letters such as \(\sigma\) (“sigma”) or \(\tau\) (“tau”) for simplices in general. (Sigma is the Greek s, for “simplex”, and tau is the letter after it.)
 	</p>
 </Definition>
 

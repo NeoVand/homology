@@ -4,6 +4,7 @@ import { citedKeys } from '$lib/content/bib';
 import { problems, problemLabel } from '$lib/content/conjectures';
 import { glossaryFor } from '$lib/content/glossary';
 import type { GlossaryPopEntry } from '$lib/content/glossary-client';
+import { letters } from '$lib/content/letters';
 import { notation } from '$lib/content/notation';
 import { chapterById, chapters } from '$lib/content/toc';
 import { faDigits, setServerLang, type Lang } from '$lib/i18n';
@@ -61,6 +62,18 @@ export function glossaryPage(lang: Lang) {
 export function notationPage(lang: Lang) {
 	setServerLang(lang);
 	return {
+		letters: letters.map((g) => ({
+			title: g.title,
+			letters: g.letters.map((l) => ({
+				html: tex(l.tex),
+				head: l.word.slice(0, l.keep),
+				tail: l.word.slice(l.keep),
+				lang: l.lang === 'name' ? 'en' : l.lang,
+				means: renderMathInText(l.means),
+				chapter: l.chapter,
+				num: chapterById.get(l.chapter)?.num ?? ''
+			}))
+		})),
 		groups: notation.map((g) => ({
 			title: g.title,
 			rows: g.rows.map((r) => {
