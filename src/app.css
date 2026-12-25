@@ -13,6 +13,17 @@
 @import '@fontsource-variable/vazirmatn';
 @import 'katex/dist/katex.min.css';
 
+/* Signs that no text face here draws (⊕ ⊗ ∩ ∪ ≅ ∂ ∈ …) come from the formulas' own face, also in buttons,
+   titles and labels. Left to the reader's device they would look different on each one, and like no formula. */
+@font-face {
+	font-family: 'Book Signs';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 400;
+	src: url('katex/dist/fonts/KaTeX_Main-Regular.woff2') format('woff2');
+	unicode-range: U+2200-22FF, U+2323;
+}
+
 /* Two editions: night (the book's own) and day. Every colour outside this file is written as it looks at
    night, and the build puts its day twin beside it (see $lib/theme): var(--day, …) var(--night, …). Of
    the two switches one is empty and the other is not set, so exactly one of the two colours counts. */
@@ -111,10 +122,10 @@ html[data-theme='day'] :is(path, line, polyline, polygon, circle, ellipse, rect)
 	--iridescent: linear-gradient(115deg, #6fd6e8 0%, #8f7cf7 38%, #ee8fbf 70%, #f6d29a 100%);
 
 	/* type */
-	--font-display: 'Cinzel Variable', 'Cinzel', 'Trajan Pro', Georgia, serif;
-	--font-elegant: 'Cormorant Garamond Variable', 'Cormorant Garamond', Garamond, Georgia, serif;
-	--font-body: 'Source Sans 3 Variable', 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', system-ui, sans-serif;
-	--font-ui: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-display: 'Cinzel Variable', 'Book Signs', 'Cinzel', 'Trajan Pro', Georgia, serif;
+	--font-elegant: 'Cormorant Garamond Variable', 'Book Signs', 'Cormorant Garamond', Garamond, Georgia, serif;
+	--font-body: 'Source Sans 3 Variable', 'Book Signs', 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', system-ui, sans-serif;
+	--font-ui: 'Inter Variable', 'Book Signs', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	--font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
 	--measure: 43rem; /* reading column */
@@ -725,10 +736,10 @@ html[lang='fa'] {
 	--counter: persian;
 	--math-size: 1.08;
 
-	--font-display: 'Markazi Book', 'Cinzel Variable', 'Vazirmatn Variable', serif;
-	--font-elegant: 'Markazi Book', 'Cormorant Garamond Variable', 'Vazirmatn Variable', serif;
-	--font-body: 'Vazirmatn Variable', 'Source Sans 3 Variable', Tahoma, sans-serif;
-	--font-ui: 'Vazirmatn Variable', 'Inter Variable', Tahoma, sans-serif;
+	--font-display: 'Markazi Book', 'Cinzel Variable', 'Vazirmatn Variable', 'Book Signs', serif;
+	--font-elegant: 'Markazi Book', 'Cormorant Garamond Variable', 'Vazirmatn Variable', 'Book Signs', serif;
+	--font-body: 'Vazirmatn Variable', 'Source Sans 3 Variable', 'Book Signs', Tahoma, sans-serif;
+	--font-ui: 'Vazirmatn Variable', 'Inter Variable', 'Book Signs', Tahoma, sans-serif;
 }
 
 html[lang='fa'] body {
@@ -745,18 +756,21 @@ html[lang='fa'] body {
 }
 
 /* Joined letters must touch, so nothing is letterspaced; and the script has no
-   italics, so nothing is slanted by the browser either. */
+   italics, so nothing is slanted by the browser either. Nor does it have
+   capitals: without that rule a small-caps heading would leave the Persian
+   alone and shout only its Latin names ("HODGERANK", "TOR"). */
 :lang(fa) {
 	letter-spacing: normal !important;
+	text-transform: none !important;
 	font-synthesis: weight;
 }
 
 /* an English passage inside the Persian edition, such as a cited title */
 html[lang='fa'] :lang(en) {
-	--font-elegant: 'Cormorant Garamond Variable', Garamond, Georgia, serif;
-	--font-display: 'Cinzel Variable', Georgia, serif;
-	--font-body: 'Source Sans 3 Variable', system-ui, sans-serif;
-	--font-ui: 'Inter Variable', system-ui, sans-serif;
+	--font-elegant: 'Cormorant Garamond Variable', 'Book Signs', Garamond, Georgia, serif;
+	--font-display: 'Cinzel Variable', 'Book Signs', Georgia, serif;
+	--font-body: 'Source Sans 3 Variable', 'Book Signs', system-ui, sans-serif;
+	--font-ui: 'Inter Variable', 'Book Signs', system-ui, sans-serif;
 	font-synthesis: weight style small-caps;
 }
 
@@ -837,10 +851,10 @@ svg text {
 }
 
 html[lang='fa'] svg {
-	--font-elegant: 'Cormorant Garamond Variable', 'Markazi Book', serif;
-	--font-display: 'Cinzel Variable', 'Markazi Book', serif;
-	--font-body: 'Source Sans 3 Variable', 'Vazirmatn Variable', sans-serif;
-	--font-ui: 'Inter Variable', 'Vazirmatn Variable', sans-serif;
+	--font-elegant: 'Cormorant Garamond Variable', 'Markazi Book', 'Book Signs', serif;
+	--font-display: 'Cinzel Variable', 'Markazi Book', 'Book Signs', serif;
+	--font-body: 'Source Sans 3 Variable', 'Vazirmatn Variable', 'Book Signs', sans-serif;
+	--font-ui: 'Inter Variable', 'Vazirmatn Variable', 'Book Signs', sans-serif;
 	font-synthesis: weight;
 }
 

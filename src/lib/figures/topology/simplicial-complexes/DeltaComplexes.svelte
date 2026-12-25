@@ -159,7 +159,7 @@
 	</div>
 {/snippet}
 {#snippet arrow()}
-	<path d={side ? 'M 206 86 h 18 m -7 -6 l 7 6 l -7 6' : 'M 110 160 v 18 m -6 -7 l 6 7 l 6 -7'} class="to" />
+	<path d={side ? 'M 206 86 h 18 m -7 -6 l 7 6 l -7 6' : 'M 110 163 v 15 m -6 -7 l 6 7 l 6 -7'} class="to" />
 {/snippet}
 
 <div class="grid" class:side bind:clientWidth={cw}>
@@ -197,14 +197,14 @@
 	</div>
 	<div class="cell three">
 		<Svg viewBox={box} maxHeight={200} label={t('A square with opposite sides glued, cut by one diagonal into two triangles, and the torus it gives with the three edges on it; all four corners are one vertex', 'مربعی که ضلع‌های روبه‌رویش به هم چسبیده‌اند و یک قطر آن را دو مثلث کرده، و چنبره‌ای که از آن درمی‌آید، با سه یال رویش؛ هر چهار گوشه یک رأس‌اند')}>
-			<polygon points="56,24 164,24 56,132" class="tri" />
-			<polygon points="164,24 164,132 56,132" class="tri second" />
-			<GluingSquare preset="torus" x={56} y={24} size={108} corners />
-			<line x1="56" y1="132" x2="164" y2="24" class="e" style="stroke:{cols[2]}" />
-			<path d={chev([56, 132], [164, 24])} class="chev" style="stroke:{cols[2]}" />
-			<SvgTeX x={128} y={82} tex="c" size={17} color={cols[2]} w={24} h={24} />
-			<SvgTeX x={82} y={52} tex="U" size={17} color="var(--ink-dim)" w={24} h={24} />
-			<SvgTeX x={140} y={108} tex="L" size={17} color="var(--ink-dim)" w={24} h={24} />
+			<polygon points="57,22 163,22 57,128" class="tri" />
+			<polygon points="163,22 163,128 57,128" class="tri second" />
+			<GluingSquare preset="torus" x={57} y={22} size={106} corners />
+			<line x1="57" y1="128" x2="163" y2="22" class="e" style="stroke:{cols[2]}" />
+			<path d={chev([57, 128], [163, 22])} class="chev" style="stroke:{cols[2]}" />
+			<SvgTeX x={128} y={79} tex="c" size={17} color={cols[2]} w={24} h={24} />
+			<SvgTeX x={82} y={49} tex="U" size={17} color="var(--ink-dim)" w={24} h={24} />
+			<SvgTeX x={140} y={105} tex="L" size={17} color="var(--ink-dim)" w={24} h={24} />
 			{@render arrow()}
 		</Svg>
 		{#if side}{@render words(t('A torus', 'چنبره'), t('1 vertex, 3 edges, 2 triangles', '۱ رأس، ۳ یال، ۲ مثلث'))}{/if}
@@ -213,7 +213,7 @@
 		{#key side}
 			<Scene3D
 				{setup}
-				height={side ? 570 : 215}
+				height={side ? 645 : 215}
 				camera={{ position: [0, 11.5, 17.4], target: [0, 0, 0], fov: 9 }}
 				label={t('What the parts glue up to: a circle, a sphere with three edges round its equator, and a torus with three curves on it. Drag to turn them.', 'نتیجهٔ چسباندنِ قطعه‌ها: دایره، کره‌ای با سه یال دورِ استوایش، و چنبره‌ای با سه منحنی رویش. با کشیدن بچرخانید.')}
 			/>
@@ -240,7 +240,7 @@
 	}
 	.grid.side {
 		grid-template-columns: 50% minmax(0, 1fr);
-		grid-template-rows: repeat(3, 190px);
+		grid-template-rows: repeat(3, 215px);
 		padding-right: 0.2rem;
 	}
 	.side .scene {

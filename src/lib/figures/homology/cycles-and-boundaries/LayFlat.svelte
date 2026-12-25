@@ -40,6 +40,8 @@
 	function setup(ctx: SceneContext) {
 		const { scene, THREE, invalidate, label } = ctx;
 		fitOnNarrow(ctx, 1.15);
+		// the drawing is small on a phone but the words are not: the cuffs' names step a little further out
+		const phone = window.matchMedia('(max-width: 560px)').matches;
 		const holder = new THREE.Group();
 		scene.add(holder);
 
@@ -66,7 +68,9 @@
 				group.add(tube.group);
 				const l = label([0, 0, 0], `<span class="ui">${rimName[r.id]()}</span>`, { className: 'gold tag' });
 				const side = Math.sign(r.labelWorn[0]);
-				return { r, tube, l, name: l.el.firstElementChild as HTMLElement, side, far: reach(r.worn, side), buf: new Float32Array(3 * r.worn.length), rose: false };
+				const name = l.el.firstElementChild as HTMLElement;
+				name.style.display = 'inline-block';
+				return { r, tube, l, name, side, out: phone && /^(left|right)$/.test(r.id) ? side * 9 : 0, far: reach(r.worn, side), buf: new Float32Array(3 * r.worn.length), rose: false };
 			});
 			holder.add(group);
 			for (const q of rims) q.name.style.transition = 'opacity 0.25s';
@@ -100,6 +104,7 @@
 							for (let i = 0; i < q.buf.length; i += 3) far = Math.max(far, q.side * q.buf[i]);
 							point.set(q.r.labelWorn[0] + (q.side ? q.side * (far - q.far) : 0), q.r.labelWorn[1] * (1 - tau), 0);
 						} else point.set(...q.r.labelFlat);
+						q.name.style.transform = `translateX(${tau < 0.6 ? q.out : 0}px)`;
 						q.name.style.opacity = tau < 0.35 || tau > 0.85 ? '1' : '0';
 						q.l.position.copy(holder.localToWorld(point));
 					}

@@ -15,6 +15,8 @@
 	type Mode = 'whirl' | 'flow' | 'cowlick' | 'torus';
 	let mode = $state<Mode>('whirl');
 	let narrow = $state(false);
+	/** on a phone the note stands at the top, and the ball a little lower to make room for it */
+	const rise = $derived(narrow ? 0.24 : 0);
 	onMount(() => {
 		narrow = isNarrow();
 	});
@@ -278,10 +280,10 @@
 
 <Scene3D
 	{setup}
-	height={narrow ? 360 : 430}
+	height={narrow ? 384 : 430}
 	animate
 	controls={{ autoRotate: false }}
-	camera={{ position: [0, 2.3, 5.6] }}
+	camera={{ position: [0, 2.3 + rise, 5.6], target: [0, rise, 0] }}
 	label={t(
 		'Streaks flowing along a tangent vector field: on the sphere there is always a point where the field vanishes; on the torus there need not be',
 		'رگه‌هایی که در جهتِ یک میدان برداریِ مماس جاری‌اند. روی کره همیشه نقطه‌ای هست که میدان در آن صفر است؛ روی چنبره می‌شود چنین نقطه‌ای نباشد'

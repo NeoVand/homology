@@ -84,6 +84,16 @@
 		return s.replace('-', '−');
 	};
 	const product = $derived(Number.isFinite(tN) && Number.isFinite(tS) ? tN * tS : NaN);
+	/** where the name of a projected point goes, `h` away from the line: beside the point, but never across the circle or across the ray */
+	function labelX(u: number, h: number) {
+		const half = narrow ? 29 : 24, d = Math.abs(u) * R, rim = Math.sqrt(R * R - h * h);
+		let x = d + 30;
+		if (Math.abs(u) < 1 && x + half > rim - 4) {
+			const inside = rim - 4 - half;
+			x = inside - half > d * (1 - h / R) + 3 ? inside : rim + 5 + half;
+		}
+		return Math.min(XMAX - 14, Math.max(XMIN + 14, CX + (u >= 0 ? x : -x)));
+	}
 	const productTeX = $derived(`\\varphi_N(P)\\cdot\\varphi_S(P) = ${fmt(product)}`);
 </script>
 
@@ -132,7 +142,7 @@
 		{#if visible(tN)}
 			<circle cx={sx(tN)} cy={sy(0)} r="6" class="dot gold" />
 			<!-- above the line, on the side away from the ray coming down from N (kept inside the frame) -->
-			<SvgTeX x={Math.min(XMAX - 14, Math.max(XMIN + 14, sx(tN) + (tN >= 0 ? 30 : -30)))} y={sy(0) - 22} tex={'\\varphi_N(P)'} size={narrow ? 16 : 13} color="var(--gold-bright)" w={70} h={20} />
+			<SvgTeX x={labelX(tN, 22)} y={sy(0) - 22} tex={'\\varphi_N(P)'} size={narrow ? 16 : 13} color="var(--gold-bright)" w={70} h={20} />
 		{:else if !atN}
 			<SvgTeX
 				x={rN.off < 0 ? XMIN + 46 : XMAX - 46}
@@ -147,7 +157,7 @@
 		{#if visible(tS)}
 			<circle cx={sx(tS)} cy={sy(0)} r="6" class="dot teal" />
 			<!-- below the line, on the side away from the ray coming up from S -->
-			<SvgTeX x={Math.min(XMAX - 14, Math.max(XMIN + 14, sx(tS) + (tS >= 0 ? 30 : -30)))} y={sy(0) + 38} tex={'\\varphi_S(P)'} size={narrow ? 16 : 13} color="var(--teal)" w={70} h={20} />
+			<SvgTeX x={labelX(tS, 38)} y={sy(0) + 38} tex={'\\varphi_S(P)'} size={narrow ? 16 : 13} color="var(--teal)" w={70} h={20} />
 		{:else if !atS}
 			<SvgTeX
 				x={rS.off < 0 ? XMIN + 46 : XMAX - 46}
