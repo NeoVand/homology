@@ -1,4 +1,4 @@
-// Pairs for the ladder of sameness (Figure 0.2.9): which of =, ≅, ≃ hold
+// Pairs for the ladder of sameness (Figure 0.3.9): which of =, ≅, ≃ hold
 // between the two things, and why.
 import { t } from '$lib/i18n';
 

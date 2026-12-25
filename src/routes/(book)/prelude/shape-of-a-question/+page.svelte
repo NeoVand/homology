@@ -154,9 +154,7 @@
 <p>
 	The trouble is that a hole is not a <em>thing</em>. It is a place where something is missing, and it is
 	surprisingly hard to point at an absence. Worse, holes come in different dimensions. A circle has a hole that you
-	can thread a string through. A hollow ball has nothing of the kind: any loop drawn on its surface can be slid
-	along and shrunk away to nothing. But it does enclose a <em>cavity</em>, a pocket of air with no way out, and that is
-	a different kind of hole. And the torus, the skin of a doughnut (think of an inflatable swimming ring rather than a
+	can thread a string through. A hollow ball has nothing of the kind: any loop drawn on its surface can be slid along and shrunk away to nothing. But it does enclose a <em>cavity</em>, a pocket of air with no way out, and that is a different kind of hole. (The <em>dimension</em> of a thing is the number of directions you can move in it: none on a point, one along a thread, two on a sheet, three in a room.) And the torus, the skin of a doughnut (think of an inflatable swimming ring rather than a
 	cake), has both: a cavity inside, <em>and</em> two different ways for a loop to be caught.
 </p>
 
@@ -211,8 +209,7 @@
 <Warning title="Holes are scaffolding, not the definition">
 	<p>
 		The word “hole” is a helpful picture, but it will not survive close inspection unchanged. The swimming ring has
-		one hole you can point at, yet it takes two necklaces. In the same way, the skin of a doughnut with \(g\) holes has
-		\(b_1 = 2g\), not \(g\), because each hole brings two independent loops, one around it and one through it. The
+		one hole you can point at, yet it takes two necklaces. In the same way, the skin of a doughnut with \(g\) holes (\(g\) stands for whatever number it is) has \(b_1 = 2g\), that is, \(2\) times \(g\), and not \(g\), because each hole brings two independent loops, one around it and one through it. The
 		precise definition of homology replaces holes with something you can calculate with: <em>cycles that are not
 			boundaries</em>. We will get there step by step.
 	</p>
@@ -230,7 +227,7 @@
 \[ V - E + F = 8 - 12 + 6 = 2. \]
 
 <p>
-	Try it for the other solids in the figure below. A tetrahedron (triangular pyramid): \(4 - 6 + 4 = 2\). An
+	(If \(8-12\) worries you, add first and subtract last: \(8+6\) is \(14\), and \(14-12\) is \(2\).) Try it for the other solids in the figure below. A tetrahedron (triangular pyramid): \(4 - 6 + 4 = 2\). An
 	icosahedron, with its twenty triangles: \(12 - 30 + 20 = 2\). And one that is not in the figure, a football,
 	with 60 corners, 90 seams and 32 panels: \(60 - 90 + 32 = 2\). Every time, the answer is 2. This is
 	<strong>Euler’s polyhedron formula</strong> <Cite k="euler1758" />, and it holds for every polyhedron that is, topologically, a ball. It does not matter how many
@@ -259,7 +256,7 @@
 <p>
 	And then comes the surprise in the last example. The picture frame, a polyhedron with a tunnel through it, gives
 	\(V - E + F = 0\). Has the formula failed? On the contrary, it has succeeded spectacularly: it has detected the
-	tunnel. Every additional tunnel lowers the count by 2.
+	tunnel. Every additional tunnel lowers the count by 2, so with two tunnels it is \(-2\), two below zero.
 </p>
 
 <History title="A geometry of position" people="leibniz">
@@ -423,7 +420,7 @@
 	and his son Roger, then a young mathematician, published in 1958 <Cite k="penrose1958" />, and that M. C. Escher
 	made famous two years later in his lithograph <em>Ascending and Descending</em>, where monks climb for ever around
 	a square stairway. Every small part of the picture is a perfectly good staircase. The impossibility lives only in
-	the whole loop. It is, quite literally, a nonzero cohomology class. Roger Penrose said so himself in 1991, in a
+	the whole loop. In Part IV we shall give this impossibility a name and learn to calculate with it: it is, quite literally, a nonzero <em>cohomology class</em>. Roger Penrose said so himself in 1991, in a
 	paper on impossible figures that was reprinted the next year <Cite k="penrose1992" />.
 </p>
 
@@ -440,8 +437,7 @@
 	It turns out that cohomology carries more structure than homology. Measurements can be <em>multiplied</em>, and this
 	product, the <em>cup product</em> of <Ref to="cohomology/cup-product" />, can tell apart shapes that homology alone
 	cannot. And when the shape is smooth, cohomology turns into calculus: the theory of differential forms, where the
-	fundamental theorem of calculus, Green’s theorem and Stokes’ theorem all become a single statement about boundaries.
-	That story is Part IV.
+	fundamental theorem of calculus, Green’s theorem and Stokes’ theorem all become a single statement about boundaries. (If these names mean nothing to you, let them pass. <Ref to="cohomology/differential-forms" /> starts from the beginning.) That story is Part IV.
 </p>
 
 <h2 id="why-it-matters">Why it matters</h2>
@@ -468,9 +464,7 @@
 </p>
 
 <p>
-	For a flat disk of coffee, you already know enough to see why. Suppose no point stayed put. Then the stirring could be
-	used to push the whole disk out onto its rim, without tearing it and without moving the rim itself. (How, you will see
-	when we get there.) Now lay a rubber band along the rim. In the disk it shrinks to a point without any trouble, and the
+	For a flat disk of coffee, you can already see the idea. Suppose no point stayed put. Then the stirring could be used to push the whole disk out onto its rim, without tearing it and without moving the rim itself: from the place where a point ended up, go in a straight line back through the place where it started, and on until you hit the rim. That works for every point, precisely because none stayed put. Now lay a rubber band along the rim. In the disk it shrinks to a point without any trouble, and the
 	push would copy that whole shrinking onto the bare rim. But on a bare ring a rubber band has nowhere to go! So some
 	point did stay put. Turning “nowhere to go” into a proof is homology’s part of the job.
 </p>
@@ -499,14 +493,15 @@
 <h2 id="how-to-read-this-book">How to read this book</h2>
 
 <p>
-	This book assumes no mathematics beyond arithmetic and a willingness to think carefully. Everything else is built
-	along the way:
+	This book assumes no mathematics beyond arithmetic and a willingness to think carefully. By arithmetic we mean adding,
+	subtracting, multiplying and dividing whole numbers and fractions. Negative numbers, letters that stand for numbers, powers and roots,
+	coordinates, angles: if you have met them, good. If you have not, or have forgotten, the next chapter makes them out of arithmetic, and
+	nothing else from school is used without being explained. Everything is built along the way:
 </p>
 
 <ul>
 	<li>
-		<strong>Prelude.</strong> This chapter, and <Ref to="prelude/reading-math" />, a gentle guide to mathematical notation
-		and logic. If symbols like \(\forall\), \(\in\) or \(\Rightarrow\) are unfamiliar, read it next.
+		<strong>Prelude.</strong> This chapter; then <Ref to="prelude/toolkit" />, with the few things from school that the book uses (it begins with a self-test, so you can see what you may skip); then <Ref to="prelude/reading-math" />, a gentle guide to mathematical notation and logic, for everyone to whom symbols like \(\forall\), \(\in\) or \(\Rightarrow\) are new.
 	</li>
 	<li>
 		<strong>Part I, Foundations.</strong> Sets and functions, equivalence and quotients, groups, abelian groups and
@@ -570,8 +565,7 @@
 	Finally, a word of encouragement. Mathematics is read slowly, with a pencil, by people who stop to try examples and
 	who are not ashamed to read a paragraph three times. If something does not make sense, play with the figure, try the
 	exercise, look the word up, and come back. Everything in this book was confusing to someone once, including the
-	people who discovered it. The next chapter, <Ref to="prelude/reading-math" />, teaches the language. After that, we
-	start building.
+	people who discovered it. Next we pack what we need, in <Ref to="prelude/toolkit" />, and learn the language, in <Ref to="prelude/reading-math" />. After that, we start building.
 </p>
 
 <h2 id="exercises">Exercises</h2>
@@ -581,6 +575,12 @@
 		Treat the capital letters A, B, C, D, E, O, P, Q, R as shapes drawn with a thin line. How many loops
 		(\(b_1\)) does each one have? Which letters are topologically the same as the letter O?
 	</p>
+	{#snippet hint()}
+		<p>
+			Having the same number of loops is not enough. Take one point away from O: how many pieces are left? Now do the same with P, at the
+			point where the leg meets the loop.
+		</p>
+	{/snippet}
 	{#snippet solution()}
 		<p>
 			A, D, O, P, Q and R each have one loop (\(b_1 = 1\)); B has two (\(b_1 = 2\)); C and E have none (\(b_1 = 0\)).
@@ -620,8 +620,7 @@
 	{/snippet}
 	{#snippet solution()}
 		<p>
-			Drawing the diagonal adds one edge and turns one face into two: \(\Delta V = 0\), \(\Delta E = 1\),
-			\(\Delta F = 1\), so \(V - E + F\) changes by \(0 - 1 + 1 = 0\). Adding a vertex inside a triangle and joining it
+			Drawing the diagonal adds one edge and turns one face into two: \(V\) stays the same, \(E\) and \(F\) both grow by \(1\), so \(V - E + F\) changes by \(0 - 1 + 1 = 0\). Adding a vertex inside a triangle and joining it
 			to the corners adds one vertex, three edges, and turns one face into three (two extra faces): the change is
 			\(1 - 3 + 2 = 0\). Both steps refine the picture without changing the shape, and \(V - E + F\) stays at \(2\).
 			This is the idea behind the invariance of the Euler characteristic. <Ref to="topology/euler-characteristic" />
@@ -632,7 +631,7 @@
 
 <Exercise title="A staircase that might be possible" level={2}>
 	<p>
-		A loop of four flights of stairs has height changes \(+2\), \(-1\), \(+3\) and \(-4\) as you walk around it. Can you
+		A loop of four flights of stairs has height changes \(+2\), \(-1\), \(+3\) and \(-4\) as you walk around it (\(+2\) means two steps up, \(-1\) one step down). Can you
 		assign a height to each of the four landings so that every flight is correct? What if the changes were \(+2\),
 		\(-1\), \(+3\), \(-3\)?
 	</p>
@@ -654,8 +653,7 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			No. A T-shirt has four openings (the neck, the waist and two sleeves), so it is a sphere with four disks
-			removed. A pair of trousers has three openings (the waist and two legs), so it is a sphere with three disks
+			No. A T-shirt has four openings (the neck, the waist and two sleeves), so it is a sphere with four disks removed. (Sew a patch over each opening and you have a closed bag. Blow it up, and it is a sphere. Now take the patches off again.) A pair of trousers has three openings (the waist and two legs), so it is a sphere with three disks
 			removed. These are <em>not</em> the same: the number of boundary circles is a topological invariant, and
 			\(4 \neq 3\). (Stretching cannot create or remove an edge of the fabric.) So the topologist <em>can</em> tell a
 			T-shirt from a pair of trousers, though not, of course, a coffee cup from a doughnut. Topologists take this

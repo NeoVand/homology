@@ -1,4 +1,4 @@
-// Works cited in 0.2 “How to read mathematics”.
+// Works cited in 0.3 “How to read mathematics”.
 import type { Work } from '../index';
 
 export const works: Work[] = [

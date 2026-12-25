@@ -140,14 +140,6 @@ export const entries: GlossaryEntry[] = [
 		see: ['continuous-map']
 	},
 	{
-		key: 'cosine-and-sine',
-		term: 'Cosine, sine and tangent',
-		def: 'Start at \\((1, 0)\\) and walk a distance \\(\\theta\\) anticlockwise along the circle of radius \\(1\\) around the origin. You arrive at \\((\\cos\\theta, \\sin\\theta)\\): the cosine says how far to the right you are, the sine how far up. A full turn is \\(2\\pi\\). The tangent is \\(\\tan\\theta = \\sin\\theta/\\cos\\theta\\).',
-		chapter,
-		anchor: 'cos-and-sin',
-		see: ['continuous-map']
-	},
-	{
 		key: 'homeomorphism',
 		term: 'Homeomorphism',
 		def: 'A bijection \\(f \\colon X \\to Y\\) with \\(f\\) and \\(f^{-1}\\) both continuous: a stretching that can be perfectly undone. If one exists, \\(X\\) and \\(Y\\) are homeomorphic, \\(X \\cong Y\\).',

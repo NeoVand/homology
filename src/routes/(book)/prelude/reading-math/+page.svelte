@@ -85,11 +85,9 @@
 <Epigraph author="Paul Halmos" source="I Want to Be a Mathematician (1985)">Don’t just read it; fight it! Ask your own questions, look for your own examples, discover your own proofs.</Epigraph>
 
 <p class="lead">
-	Try to read this aloud: \(H_n(X) = \ker\partial_n/\im\partial_{n+1}\). It is the formula you were allowed not to understand in
-	the last chapter, and it looks less like a sentence than like something a cat typed. But it is a sentence. It has a subject and a
+	Try to read this aloud: \(H_n(X) = \ker\partial_n/\im\partial_{n+1}\). It is the formula you were allowed not to understand in the first chapter, and it looks less like a sentence than like something a cat typed. But it is a sentence. It has a subject and a
 	verb, and mathematicians say it to each other over lunch. Mathematics is written in a language of its own, with a few
-	hundred symbols, a few dozen stock phrases and a logic stricter than any lawyer’s. None of it is hard, but it is dense: a single
-	line can hold a paragraph of meaning. This chapter is your phrasebook. Nobody learns a phrasebook by heart, so read it once, and
+	hundred symbols, a few dozen stock phrases and a logic stricter than any lawyer’s. It is not so much difficult as dense: a single line can hold a paragraph of meaning. This chapter is your phrasebook. Nobody learns a phrasebook by heart, so read it once, and
 	come back whenever a symbol or a sentence stops you. When we reach the end, you will read that line aloud yourself.
 </p>
 
@@ -147,7 +145,9 @@
 </p>
 
 <Definition title="Even number" id="def-even">
-	<p>An integer \(n\) is <dfn>even</dfn> if \(n = 2k\) for some integer \(k\).</p>
+	<p>
+		An integer \(n\) is <dfn>even</dfn> if \(n = 2k\) for some integer \(k\), and <dfn>odd</dfn> if \(n = 2k+1\) for some integer \(k\).
+	</p>
 </Definition>
 
 <p>
@@ -205,7 +205,7 @@
 <p>
 	Bernhard Riemann gave mathematics both: a new definition and a great conjecture. In 1854 he gave a lecture that introduced what we
 	now call manifolds, spaces that look like flat space near each of their points <Cite k="riemann1854" />; you will meet them, with a
-	modern definition, in <Ref to="topology/manifolds" />. In 1859, in a paper of barely ten pages on counting primes, he guessed that
+	modern definition, in <Ref to="topology/manifolds" />. In 1859, in a paper of barely ten pages on counting <Ref to="prelude/toolkit" hash="prime-numbers">primes</Ref>, he guessed that
 	the zeros of a certain function, apart from some that are easy to find, all lie on one line in the plane <Cite k="riemann1859" />.
 	That guess, the Riemann hypothesis, kept mathematicians busy for more than a century and a half. In November 2026 a proof was
 	announced that had been found with the help of an AI model and checked, line by line, by a computer <Cite k="lean-rh2026" />.
@@ -221,8 +221,7 @@
 <p>Here is what can become of a conjecture.</p>
 <ul>
 	<li>
-		<strong>Proved.</strong> Pierre de Fermat wrote, around 1637, that \(x^n + y^n = z^n\) has no solutions in positive whole numbers
-		when \(n\ge3\). Andrew Wiles announced a proof in 1993; a gap was found, and in 1994 he closed it, with a final step done
+		<strong>Proved.</strong> Pierre de Fermat wrote, around 1637, that \(x^n + y^n = z^n\) has no solutions in positive whole numbers when \(n\ge3\). (For \(n = 2\) there are plenty: \(3^2+4^2 = 5^2\).) Andrew Wiles announced a proof in 1993; a gap was found, and in 1994 he closed it, with a final step done
 		together with Richard Taylor <Cite k="wiles1995,taylor-wiles1995" />.
 	</li>
 	<li>
@@ -255,10 +254,10 @@
 	number of your own, count its ways by hand, and let the figure check you.
 </p>
 
-<Figure num="0.2.1" title="Goldbach’s comet" hint="Hover or tap the cloud · type your own even number · change the range">
+<Figure num="0.3.1" title="Goldbach’s comet" hint="Hover or tap the cloud · type your own even number · change the range">
 	<GoldbachComet />
 	{#snippet caption()}
-		For each even number, a dot whose height counts the ways to write it as a sum of two primes \(p + q\) with \(p\le q\). The cloud
+		The even numbers run along the bottom. Above each of them there is a dot, and its height counts the ways to write that number as a sum of two primes \(p + q\) with \(p\le q\). The cloud
 		rises and, once past its start, never comes near zero, which is why hardly anyone doubts Goldbach’s conjecture; but no picture,
 		however large, is a proof. The bands are real: an even number divisible by \(3\) has noticeably more ways than its neighbours, and
 		one divisible by \(5\) somewhat more. (The figure opens on \(1742\), the year of Goldbach’s letter.)
@@ -325,7 +324,7 @@
 	broken in exactly one situation, when \(P\) happens and \(Q\) does not. In every other situation the promise is kept.
 </p>
 
-<Figure title="Promises kept and broken" hint="Judge each situation · then compare the columns" num="0.2.2">
+<Figure title="Promises kept and broken" hint="Judge each situation · then compare the columns" num="0.3.2">
 	<PromiseCards />
 	{#snippet caption()}
 		The promise \(P\Rightarrow Q\) in four situations. Only the second card breaks it. The last two, with no rain at all, keep it
@@ -412,7 +411,7 @@
 	the next puzzle before you read its explanation. Most people get it wrong the first time.
 </p>
 
-<Figure title="Which cards must you turn over?" hint="Tap the cards you would turn · then check" num="0.2.3">
+<Figure title="Which cards must you turn over?" hint="Tap the cards you would turn · then check" num="0.3.3">
 	<WasonCards />
 	{#snippet caption()}
 		A version of the psychologist Peter Wason’s selection task (1966). The rule is a promise \(P\Rightarrow Q\) with \(P\) =
@@ -450,7 +449,7 @@
 <ul>
 	<li>
 		\(\forall\), read “<strong>for all</strong>” or “for every” (an upside-down A, for <em>all</em>). “\(\forall x\in\R,\ x^2\ge 0\)”
-		is read “for every \(x\) in \(\R\), \(x\) squared is at least zero”: no real number has a negative square. True.
+		is read “for every \(x\) in \(\R\), \(x\) squared is at least zero”: no real number has a negative square. True, because <Ref to="prelude/toolkit" hash="squares-are-not-negative">minus times minus is plus</Ref>.
 	</li>
 	<li>
 		\(\exists\), read “<strong>there exists</strong>” or “for some” (a backwards E, for <em>exists</em>). “\(\exists x\in\Z,\ x^2 =
@@ -513,7 +512,7 @@
 	who moves when. The statement is true exactly when you have a strategy that always wins.
 </p>
 
-<Figure title="The quantifier duel" hint="Play several rounds · then swap the order of the quantifiers" num="0.2.4">
+<Figure title="The quantifier duel" hint="Play several rounds · then swap the order of the quantifiers" num="0.3.4">
 	<QuantifierDuel />
 	{#snippet caption()}
 		The claim in play is \(x+y=0\), for integers. With \(\forall x\ \exists y\), the Sceptic chooses \(x\) first and you reply, and
@@ -536,7 +535,7 @@
 <p>
 	To disprove a statement, you prove its negation. So you need to be able to write the negation of a complicated statement, and do
 	it reliably. The good news is that it takes no cleverness at all: write “not” in front, then push it inward one step at a time
-	using a handful of rules. Each time “not” passes a quantifier, the quantifier flips:
+	using a handful of rules. Each time “not” passes a quantifier, the quantifier flips. Write \(P(x)\) for any statement about \(x\), such as “\(x\) passed the exam”:
 </p>
 \[ \neg\,\forall x\,P(x)\ \equiv\ \exists x\,\neg P(x), \qquad \neg\,\exists x\,P(x)\ \equiv\ \forall x\,\neg P(x). \]
 <p>
@@ -546,7 +545,7 @@
 	\(\neg(P\Rightarrow Q)\equiv P\wedge\neg Q\).
 </p>
 
-<Figure title="The negation machine" hint="Step through · choose another statement" num="0.2.5">
+<Figure title="The negation machine" hint="Step through · choose another statement" num="0.3.5">
 	<NegationMachine />
 	{#snippet caption()}
 		The \(\hole{\neg}\) moves inward one step at a time; each step uses one rule (lit up below), and what just changed is shown in
@@ -592,8 +591,7 @@
 
 <Proof>
 	<p>
-		Assume \(n\) is even. By definition, \(n = 2k\) for some integer \(k\). Then \(n^2 = 4k^2 = 2\,(2k^2)\), and \(2k^2\) is an
-		integer, so \(n^2\) is even.
+		Assume \(n\) is even. By definition, \(n = 2k\) for some integer \(k\). Then \(n^2 = 2k\cdot2k = 4k^2 = 2\,(2k^2)\), and \(2k^2\) is an integer, so \(n^2\) is even.
 	</p>
 </Proof>
 
@@ -617,7 +615,7 @@
 <Proof>
 	<p>
 		We prove the contrapositive: if \(n\) is odd, then \(n^2\) is odd. Assume \(n\) is odd, so \(n = 2k+1\) for some integer \(k\).
-		Then \(n^2 = 4k^2+4k+1 = 2(2k^2+2k)+1\), which is odd.
+		Then \(n^2 = (2k+1)^2 = 4k^2+4k+1 = 2(2k^2+2k)+1\), which is odd. (The middle step is the <Ref to="prelude/toolkit" hash="squares-of-sums">square of a sum</Ref>, with \(a = 2k\) and \(b = 1\).)
 	</p>
 </Proof>
 
@@ -634,7 +632,7 @@
 </p>
 
 <p>
-	Here is a famous example. Draw a square with sides of length \(1\). By Pythagoras’s theorem the square of its diagonal is
+	Here is a famous example. Draw a square with sides of length \(1\). By <Ref to="prelude/toolkit" hash="pythagoras">Pythagoras’s theorem</Ref> the square of its diagonal is
 	\(1^2+1^2=2\), so the diagonal has length \(\sqrt2\). Is that a fraction? Some fractions come wonderfully close:
 	\(\left(\frac{99}{70}\right)^2 = \frac{9801}{4900}\), and with one less on top it would have been exactly \(2\). Perhaps a larger
 	top and bottom would do it? You could search all your life. The next theorem saves you the trouble.
@@ -647,8 +645,7 @@
 <Proof>
 	<p>
 		Suppose, for a contradiction, that \(\sqrt2 = \frac ab\) for integers \(a, b\) with \(b\neq0\). Cancelling common factors, we may
-		assume the fraction is in lowest terms; in particular, \(a\) and \(b\) are not both even. Squaring gives \(a^2 = 2b^2\), so \(a^2\) is
-		even. By the proposition we have just proved, \(a\) is even: \(a = 2c\). Then \(4c^2 = 2b^2\), so \(b^2 = 2c^2\) is even, and by the
+		assume the fraction is in lowest terms; in particular, \(a\) and \(b\) are not both even. Squaring gives \(\frac{a^2}{b^2} = 2\), and multiplying both sides by \(b^2\) gives \(a^2 = 2b^2\). So \(a^2\) is even. By the proposition we have just proved, \(a\) is even: \(a = 2c\). Then \(a^2 = 4c^2\), so \(4c^2 = 2b^2\). Halve both sides: \(b^2 = 2c^2\) is even, and by the
 		same proposition \(b\) is even. Now both \(a\) and \(b\) are even, and we had agreed that they are not. So no such fraction exists.
 	</p>
 </Proof>
@@ -695,7 +692,7 @@
 	falls, it takes the next one with it. It is the base case that gives the first push.
 </p>
 
-<Figure title="Odd numbers make squares" hint="Change n with − and +" num="0.2.6">
+<Figure title="Odd numbers make squares" hint="Change n with − and +" num="0.3.6">
 	<InductionSquares />
 	{#snippet caption()}
 		Each odd number is an L-shaped layer; the number written in its corner counts its squares. The \(n\)-th layer has \(2n-1\) of
@@ -706,14 +703,15 @@
 
 <Proposition id="prop-odd-sum">
 	{#snippet head()}The sum of the first \(n\) odd numbers is \(n^2\){/snippet}
-	<p>For every \(n\ge1\): \(1+3+5+\dots+(2n-1) = n^2\).</p>
+	<p>
+		For every \(n\ge1\): \(1+3+5+\dots+(2n-1) = n^2\). (The sum has \(n\) terms. The first odd number is \(1\) and each is \(2\) more than the one before, so the \(n\)th is \(2n-1\).)
+	</p>
 </Proposition>
 
 <Proof>
 	<p>
 		<em>Base case</em>, \(n=1\): the sum is \(1 = 1^2\). <em>Inductive step</em>: suppose the formula holds for some \(n\), so that
-		\(1+3+\dots+(2n-1) = n^2\). Add the next odd number, \(2(n+1)-1 = 2n+1\), to both sides. The right side becomes
-		\(n^2+2n+1 = (n+1)^2\), and this is the formula for \(n+1\). By induction, the formula holds for every \(n\).
+		\(1+3+\dots+(2n-1) = n^2\). Add the next odd number, \(2(n+1)-1 = 2n+1\), to both sides. The right side becomes \(n^2+2n+1 = (n+1)^2\) (in the figure: a square, two strips and one corner make the next larger square), and this is the formula for \(n+1\). By induction, the formula holds for every \(n\).
 	</p>
 </Proof>
 
@@ -742,7 +740,7 @@
 	book, with how to say them and where they are explained (the small § numbers).
 </p>
 
-<Figure title="The symbol dictionary" hint="Filter by kind · the § number links to where each symbol is explained" num="0.2.7">
+<Figure title="The symbol dictionary" hint="Filter by kind · the § number links to where each symbol is explained" num="0.3.7">
 	<SymbolAtlas />
 	{#snippet caption()}
 		Read each symbol aloud as you meet it. Those under “Coming later” will mean little now; by the end of Part III they will be old
@@ -767,7 +765,7 @@
 	few letters this book never needs are there too, with the work they do elsewhere.
 </p>
 
-<Figure title="Greek letters by role" num="0.2.8">
+<Figure title="Greek letters by role" num="0.3.8">
 	<SymbolAtlas mode="greek" />
 	{#snippet caption()}
 		All twenty-four letters, small and capital, with the second shapes some of them have in print (\(\epsilon\) and
@@ -810,7 +808,7 @@
 	art of choosing a very generous one.
 </p>
 
-<Figure title="Levels of sameness" hint="Choose a pair · drag to turn the shapes · see which signs may stand between them" num="0.2.9">
+<Figure title="Levels of sameness" hint="Choose a pair · drag to turn the shapes · see which signs may stand between them" num="0.3.9">
 	<SamenessLadder />
 	{#snippet caption()}
 		From strict to loose: equal, isomorphic (for spaces, homeomorphic), homotopy equivalent. A pair that passes one test passes
@@ -850,7 +848,7 @@
 	Does it still feel odd that something can travel against the arrow? Watch it happen.
 </p>
 
-<Figure title="Points forward, measurements back" hint="Switch direction · replay" num="0.2.10">
+<Figure title="Points forward, measurements back" hint="Switch direction · replay" num="0.3.10">
 	<PushPull />
 	{#snippet caption()}
 		The same map \(f\colon X\to Y\) carries points forward and measurements backward. The numbers in the second view
@@ -933,7 +931,7 @@
 	The figure opens on a shorter formula, to warm up your voice. When you are ready, choose “The destination”.
 </p>
 
-<Figure title="The formula decoder" hint="Hover or tap a symbol · step through · then choose another formula" num="0.2.11">
+<Figure title="The formula decoder" hint="Hover or tap a symbol · step through · then choose another formula" num="0.3.11">
 	<FormulaDecoder preset="set" />
 	{#snippet caption()}
 		The destination, read aloud: “\(H\) sub \(n\) of \(X\) is the kernel of boundary \(n\), modulo the image of boundary \(n\) plus one.”
@@ -960,8 +958,7 @@
 
 <Exercise level={1} title="Read it aloud">
 	<p>
-		Read each line aloud as an English sentence, then say what it means. (\(\N\) is the set of natural numbers \(0, 1, 2, \dots\); in
-		this book it starts at \(0\).)
+		Read each line aloud as an English sentence, then say what it means. (\(\N\) is the set of natural numbers \(0, 1, 2, \dots\); in this book it starts at \(0\). The arrow \(\mapsto\) is read “maps to”, and the bar between the braces “such that”.)
 	</p>
 	<ol type="a">
 		<li>\(f\colon\R\to\R,\ x\mapsto x^2+1\)</li>
@@ -973,7 +970,7 @@
 			<li>“\(f\) from \(\R\) to \(\R\), \(x\) maps to \(x\) squared plus one”: the function that adds one to the square of a real number.</li>
 			<li>
 				“The set of all integers \(n\) such that \(n\) equals \(3k\) plus \(1\) for some integer \(k\)”: the integers leaving
-				remainder \(1\) on division by \(3\), that is \(\set{\dots,-5,-2,1,4,7,\dots}\).
+				remainder \(1\) on division by \(3\), that is \(\set{\dots,-5,-2,1,4,7,\dots}\). (\(-5\) is among them, because \(-5 = 3\cdot(-2)+1\).)
 			</li>
 			<li>“For every real number \(x\) there is a natural number \(n\) bigger than \(x\)”: there is no real number beyond all the natural numbers. (True.)</li>
 		</ol>
@@ -1069,7 +1066,10 @@
 			Base case: for \(n=1\) both sides equal \(1\). Inductive step: assume \(1+\dots+n = \frac{n(n+1)}2\). Then
 		</p>
 		\[ \begin{aligned} &1+\dots+n+(n+1) \\[0.6ex] &\quad= \frac{n(n+1)}{2} + (n+1) \\[2ex] &\quad= \frac{n(n+1) + 2(n+1)}{2} \\[2ex] &\quad= \frac{(n+1)(n+2)}{2}, \end{aligned} \]
-		<p>which is the formula for \(n+1\). By induction it holds for all \(n\ge1\).</p>
+		<p>
+			which is the formula for \(n+1\). (In the last step, \(n\) lots of \(n+1\) and two more lots of \(n+1\) are \(n+2\) lots of \(n+1\).) By induction it
+			holds for all \(n\ge1\).
+		</p>
 	{/snippet}
 </Exercise>
 

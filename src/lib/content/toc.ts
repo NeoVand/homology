@@ -50,13 +50,23 @@ const source: Part[] = [
 				minutes: 35
 			},
 			{
-				id: 'prelude/reading-math',
+				id: 'prelude/toolkit',
 				num: '0.2',
+				title: 'Packing for the Journey',
+				subtitle: 'The few things from school this book uses, built from arithmetic',
+				blurb:
+					'Signs, letters, equations, powers, counting, points with an address, angles, Pythagoras and the walk round the circle: everything from school that the book will use, made from adding, subtracting, multiplying and dividing. Take what you need.',
+				prereqs: [],
+				minutes: 60
+			},
+			{
+				id: 'prelude/reading-math',
+				num: '0.3',
 				title: 'How to Read Mathematics',
 				subtitle: 'Symbols, definitions, theorems and proofs',
 				blurb:
 					'A gentle guide to mathematical notation and logic: sets of symbols, Greek letters, quantifiers, “if and only if”, and how definitions, theorems and proofs fit together.',
-				prereqs: [],
+				prereqs: ['prelude/toolkit'],
 				minutes: 50
 			}
 		]
@@ -164,7 +174,7 @@ const source: Part[] = [
 				subtitle: 'Spaces that look flat up close',
 				blurb:
 					'Charts and atlases, smooth manifolds and tangent spaces, orientability and the Möbius band, and the classification of surfaces.',
-				prereqs: ['topology/spaces', 'topology/gluing', 'foundations/linear-algebra'],
+				prereqs: ['topology/homotopy', 'foundations/linear-algebra'],
 				minutes: 65
 			},
 			{
@@ -174,7 +184,7 @@ const source: Part[] = [
 				subtitle: 'Building shapes from triangles',
 				blurb:
 					'Simplices, simplicial complexes, triangulations, orientations, abstract complexes, and CW complexes — the combinatorial raw material of homology.',
-				prereqs: ['topology/gluing'],
+				prereqs: ['topology/manifolds'],
 				minutes: 60
 			},
 			{
@@ -184,7 +194,7 @@ const source: Part[] = [
 				subtitle: 'V − E + F, and the first topological invariant',
 				blurb:
 					'Euler’s polyhedron formula, why V − E + F never changes under subdivision, χ = 2 − 2g, and the hint that a deeper theory is hiding underneath.',
-				prereqs: ['topology/simplicial-complexes', 'topology/manifolds'],
+				prereqs: ['topology/simplicial-complexes'],
 				minutes: 50
 			}
 		]
@@ -243,7 +253,7 @@ const source: Part[] = [
 				subtitle: 'Functoriality and the fixed-point theorems',
 				blurb:
 					'Continuous maps induce maps on homology; homotopy invariance; singular homology; and the payoff: Brouwer’s fixed point theorem, degree, and the hairy ball theorem.',
-				prereqs: ['homology/homology-groups', 'topology/homotopy'],
+				prereqs: ['homology/computing', 'topology/homotopy'],
 				minutes: 65
 			},
 			{
@@ -263,7 +273,7 @@ const source: Part[] = [
 				subtitle: 'Tangled circles, and what homology can and cannot see',
 				blurb:
 					'Knots, their diagrams and Reidemeister’s moves; colourings, the knot group and braids; Seifert surfaces; the Alexander and Jones polynomials; and Khovanov homology, which turns the Jones polynomial back into homology.',
-				prereqs: ['homology/exact-sequences', 'topology/homotopy', 'topology/manifolds'],
+				prereqs: ['homology/exact-sequences'],
 				minutes: 70
 			},
 			{
@@ -273,7 +283,7 @@ const source: Part[] = [
 				subtitle: 'The shape of data',
 				blurb:
 					'From point clouds to simplicial complexes, filtrations, barcodes and persistence diagrams: how homology finds robust structure in noisy data.',
-				prereqs: ['homology/computing'],
+				prereqs: ['homology/invariance'],
 				minutes: 65
 			}
 		]
@@ -302,7 +312,7 @@ const source: Part[] = [
 				subtitle: 'Cocycles modulo coboundaries',
 				blurb:
 					'The cochain complex, δ∘δ = 0, cohomology groups and their computation, contravariance, and the Universal Coefficient Theorem with its surprising torsion shift.',
-				prereqs: ['cohomology/cochains', 'foundations/linear-algebra'],
+				prereqs: ['cohomology/cochains', 'homology/invariance'],
 				minutes: 50
 			},
 			{
@@ -312,7 +322,7 @@ const source: Part[] = [
 				subtitle: 'Calculus that knows about shape',
 				blurb:
 					'Line integrals, 1-forms as stacks of sheets, the wedge product, the exterior derivative unifying grad, curl and div, d∘d = 0, and the generalized Stokes theorem.',
-				prereqs: ['topology/manifolds', 'foundations/linear-algebra'],
+				prereqs: ['topology/manifolds', 'cohomology/cochains'],
 				minutes: 65
 			},
 			{
@@ -322,7 +332,7 @@ const source: Part[] = [
 				subtitle: 'Closed forms that are not exact',
 				blurb:
 					'The vortex field around a puncture, closed versus exact forms, the Poincaré lemma, de Rham’s theorem, and integration as the pairing of homology with cohomology.',
-				prereqs: ['cohomology/differential-forms', 'cohomology/cohomology-groups'],
+				prereqs: ['cohomology/differential-forms', 'cohomology/cohomology-groups', 'homology/exact-sequences'],
 				minutes: 55
 			},
 			{
@@ -342,7 +352,7 @@ const source: Part[] = [
 				subtitle: 'The mirror inside every manifold',
 				blurb:
 					'Dual cell decompositions, Hᵏ ≅ Hₙ₋ₖ for closed oriented manifolds, intersection numbers, and why cup products count intersections.',
-				prereqs: ['cohomology/cup-product'],
+				prereqs: ['cohomology/cup-product', 'homology/knots'],
 				minutes: 50
 			},
 			{
@@ -352,7 +362,7 @@ const source: Part[] = [
 				subtitle: 'From local data to global truth',
 				blurb:
 					'Open covers and nerves, Čech cochains, sheaves and the gluing axiom, and cohomology as the precise measure of why local solutions fail to glue.',
-				prereqs: ['cohomology/cohomology-groups'],
+				prereqs: ['cohomology/de-rham', 'homology/persistence'],
 				minutes: 60
 			},
 			{
@@ -362,7 +372,7 @@ const source: Part[] = [
 				subtitle: 'When geometry knows topology',
 				blurb:
 					'Vector bundles and their twisting, the hairy ball theorem, Gauss–Bonnet, Euler and Chern classes, magnetic monopoles and topological matter.',
-				prereqs: ['cohomology/de-rham', 'cohomology/poincare-duality', 'cohomology/sheaves'],
+				prereqs: ['cohomology/poincare-duality', 'cohomology/sheaves'],
 				minutes: 60
 			}
 		]
@@ -381,7 +391,7 @@ const source: Part[] = [
 				subtitle: 'The mathematics of mathematics',
 				blurb:
 					'Objects and arrows, functors and natural transformations, commutative diagrams and universal properties — the language that makes “homology is a functor” precise.',
-				prereqs: ['homology/invariance'],
+				prereqs: ['cohomology/cup-product', 'cohomology/sheaves'],
 				minutes: 60
 			},
 			{
@@ -391,7 +401,7 @@ const source: Part[] = [
 				subtitle: 'Ext, Tor, spectral sequences and axioms',
 				blurb:
 					'Chain complexes in the abstract, derived functors, Ext and Tor, a first glimpse of spectral sequences, and the Eilenberg–Steenrod axioms that characterize homology.',
-				prereqs: ['big-picture/categories', 'cohomology/cohomology-groups'],
+				prereqs: ['big-picture/categories'],
 				minutes: 60
 			},
 			{
@@ -401,7 +411,7 @@ const source: Part[] = [
 				subtitle: 'Where homology leads next',
 				blurb:
 					'Hodge theory, generalized cohomology theories, homotopy groups, applications from sensor networks to physics, and a guide to further study.',
-				prereqs: ['big-picture/homological-algebra'],
+				prereqs: ['big-picture/homological-algebra', 'cohomology/characteristic-classes'],
 				minutes: 50
 			}
 		]

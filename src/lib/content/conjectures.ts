@@ -42,7 +42,7 @@ const source: Problem[] = [
 		statement: 'Every even number greater than \\(2\\) is the sum of two primes: \\(4 = 2 + 2\\), \\(6 = 3 + 3\\), \\(8 = 3 + 5\\), \\(100 = 3 + 97\\), and so on.',
 		status: 'open',
 		known: 'It has been checked by computer for every even number up to \\(4\\cdot10^{18}\\). Chen Jingrun proved in 1973 that every large enough even number is a prime plus a number with at most two prime factors. The *weak* version, that every odd number from \\(7\\) on is a sum of three primes, was proved by Harald Helfgott in 2013. Goldbach’s conjecture would give it at once (take away \\(3\\) and split the even number that is left), but not the other way round.',
-		wayIn: 'Count the ways of writing each even number as a sum of two primes and plot the counts. The cloud of points, called Goldbach’s comet, climbs as the numbers grow: a large even number can be split in very many ways. That is why hardly anyone doubts the conjecture. A short program will draw it, and Figure 0.2.1 already has.',
+		wayIn: 'Count the ways of writing each even number as a sum of two primes and plot the counts. The cloud of points, called Goldbach’s comet, climbs as the numbers grow: a large even number can be split in very many ways. That is why hardly anyone doubts the conjecture. A short program will draw it, and Figure 0.3.1 already has.',
 		chapter: 'prelude/reading-math',
 		cite: ['oliveira-e-silva2014', 'helfgott2013']
 	},

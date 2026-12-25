@@ -54,7 +54,7 @@ describe.each(['en', 'fa'] as const)('the course map (%s)', (lang) => {
 		// read 2.1 and 2.2 last, after 0.1: carry on with 2.3
 		expect(nextChapter({ 'prelude/shape-of-a-question': 1, 'topology/spaces': 2, 'topology/gluing': 3 })).toBe('topology/homotopy');
 		// came back to the start most recently: the first chapter not yet read after it
-		expect(nextChapter({ 'topology/spaces': 1, 'prelude/shape-of-a-question': 2 })).toBe('prelude/reading-math');
+		expect(nextChapter({ 'topology/spaces': 1, 'prelude/shape-of-a-question': 2 })).toBe('prelude/toolkit');
 		// the last chapter read most recently: go back for the first one missed
 		const all = Object.fromEntries(chapters.map((c, i) => [c.id, i]));
 		delete all['foundations/groups'];

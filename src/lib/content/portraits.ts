@@ -9,6 +9,7 @@ export type Head = [crown: number, chin: number, middle: number];
 
 export const heads: Record<string, Head> = {
 	abel: [.104, .565, .498],
+	'al-khwarizmi': [.052, .540, .475],
 	alexander: [.100, .630, .500],
 	alexandrov: [.100, .630, .500],
 	aristotle: [.100, .630, .500],
@@ -46,6 +47,7 @@ export const heads: Record<string, Head> = {
 	jordan: [.100, .630, .500],
 	kelvin: [.100, .630, .500],
 	kepler: [.100, .630, .500],
+	khayyam: [.065, .552, .518],
 	kirchhoff: [.100, .630, .500],
 	klein: [.100, .630, .500],
 	kolmogorov: [.100, .630, .500],

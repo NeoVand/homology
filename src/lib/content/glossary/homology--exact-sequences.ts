@@ -4,6 +4,14 @@ const chapter = 'homology/exact-sequences';
 
 export const entries: GlossaryEntry[] = [
 	{
+		key: 'complex-number',
+		term: 'Complex number',
+		def: 'A point \\((x,y)\\) of the plane used as a number and written \\(x+iy\\), with \\(i\\cdot i=-1\\). Added like arrows; multiplied by multiplying the distances from \\(0\\) and adding the angles. The plane of complex numbers is written \\(\\C\\).',
+		chapter,
+		anchor: 'complex-numbers',
+		see: ['complex-projective-space']
+	},
+	{
 		key: 'long-exact-sequence',
 		term: 'Long exact sequence',
 		def: 'An exact sequence that goes on in both directions, typically \\(\\cdots\\to H_n(A)\\to H_n(B)\\to H_n(C)\\to H_{n-1}(A)\\to\\cdots\\). Knowing most of the groups and maps lets you solve for the rest.',

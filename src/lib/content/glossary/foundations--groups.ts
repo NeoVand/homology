@@ -172,14 +172,6 @@ export const entries: GlossaryEntry[] = [
 		see: ['generated-subgroup', 'order-of-a-group']
 	},
 	{
-		key: 'gcd',
-		term: 'Greatest common divisor',
-		def: '\\(\\gcd(a, b)\\), the largest whole number dividing both \\(a\\) and \\(b\\). For example \\(\\gcd(12, 18) = 6\\). Numbers with \\(\\gcd = 1\\) are called coprime.',
-		chapter,
-		anchor: 'order',
-		see: ['order-of-an-element']
-	},
-	{
 		key: 'homomorphism',
 		term: 'Homomorphism',
 		def: 'A function from one group to another that respects the operation: \\(\\varphi(a + b) = \\varphi(a) + \\varphi(b)\\) (or \\(\\varphi(ab) = \\varphi(a)\\varphi(b)\\)). It automatically sends \\(0\\) to \\(0\\) and \\(-a\\) to \\(-\\varphi(a)\\).',
