@@ -189,10 +189,8 @@
 <h3 id="intervals">The number line and its intervals</h3>
 
 <p>
-	Draw a straight line. Mark one of its points \(0\), and mark another, a step to the right, \(1\). That settles the place of every
-	real number: \(2\) is one step further on, \(\tfrac12\) is half-way between \(0\) and \(1\), \(-1\) is one step to the left of
-	\(0\), and \(\sqrt2\) comes a little after \(1.4\). In return, every point of the line is the place of some real number. This is the
-	<dfn>number line</dfn>. It lets us think of a number as a point, and then a set of numbers is something we can look at. For the
+	Take the <Ref to="prelude/toolkit" hash="signs">number line</Ref> out of the bag again: a straight line, one of its points marked \(0\), and another, a step to the right, marked \(1\). That settles the place of every real number: \(2\) is one step further on, \(\tfrac12\) is half-way between \(0\) and \(1\), \(-1\) is one step to the left of
+	\(0\), and \(\sqrt2\) comes a little after \(1.4\). In return, every point of the line is the place of some real number. So we may think of a number as a point, and then a set of numbers is something we can look at. For the
 	first time in this book, a set has a shape.
 </p>
 
@@ -252,8 +250,7 @@
 </Figure>
 
 <p>
-	(What if the nines never stop? Then \(0.999\dots\) is not a number just before \(1\). It <em>is</em> \(1\), written in another way.)
-	Remember these two pictures, because both will come back. In <Ref to="foundations/equivalence" /> we bend \([0,1]\) round and glue
+	(What if the nines never stop? Then \(0.999\dots\) is not a number just before \(1\). It <em>is</em> \(1\), written in another way. Between two different points of the line there is always room for a third, half-way between them. Between \(0.999\dots\) and \(1\) there is no room at all, so they are one point. Or take \(\frac13 = 0.333\dots\) three times.) Remember these two pictures, because both will come back. In <Ref to="foundations/equivalence" /> we bend \([0,1]\) round and glue
 	its two ends together to make a circle, and for that the ends have to be there. In <Ref to="topology/spaces" /> the open interval
 	shows what an <em>open set</em> is: a set in which every point has a little room on all sides. All of topology is built on that.
 </p>
@@ -283,8 +280,7 @@
 		<li>\(\setb{x\in\R}{x^2 = -1} = \varnothing\): no real number qualifies.</li>
 		<li>
 			\(S^1 = \setb{(x,y)\in\R^2}{x^2+y^2=1}\) is the unit circle: all points of the plane at distance \(1\) from the origin.
-			(\(\R^2\) is the plane, the set of all pairs \((x,y)\) of real numbers. By Pythagoras’s theorem the distance from
-			\((0,0)\) to \((x,y)\) is \(1\) when \(x^2+y^2=1\), and only then.) Read \(S^1\) as “S-one”. The \(S\) is for “sphere”: to a mathematician a circle is a sphere too, the one-dimensional one. The raised \(1\) is a label and not a power, and it gives that dimension. One line of symbols holds a whole circle, and you can
+			(\(\R^2\) is the plane, the set of all pairs \((x,y)\) of real numbers. By <Ref to="prelude/toolkit" hash="distance">Pythagoras’s theorem</Ref> the distance from \((0,0)\) to \((x,y)\) is \(1\) when \(x^2+y^2=1\), and only then. So the equation is a test: \((0.6, 0.8)\) passes it, since \(0.36+0.64=1\), and \((0.6, 0.6)\) does not.) Read \(S^1\) as “S-one”. The \(S\) is for “sphere”: to a mathematician a circle is a sphere too, the one-dimensional one. The raised \(1\) is a label and not a power, and it gives that dimension. One line of symbols holds a whole circle, and you can
 			dictate it over the phone.
 		</li>
 		<li>
@@ -444,7 +440,7 @@
 	Unions and intersections also make sense for more than two sets, even for infinitely many. If \(A_1, A_2, A_3,\dots\) are sets,
 	then \(\bigcup_n A_n\), “the union of all the \(A_n\)”, is the set of things lying in <em>at least one</em> \(A_n\), and
 	\(\bigcap_n A_n\), “the intersection of all the \(A_n\)”, is the set of things lying in <em>every</em> \(A_n\). For example,
-	the intervals \([\tfrac1n, 1]\) grow as \(n\) grows, and their union is \(\bigcup_{n\ge1} [\tfrac1n,1] = (0,1]\). Every number
+	the intervals \([\tfrac1n, 1]\) grow as \(n\) grows, and their union is \(\bigcup_{n\ge2} [\tfrac1n,1] = (0,1]\). Every number
 	between \(0\) and \(1\), however small, gets included sooner or later; \(0\) itself never does. Each of these intervals has two
 	square brackets, and yet the union has a round one. Infinite unions return in <Ref
 		to="topology/spaces"
@@ -543,7 +539,7 @@
 
 <p>
 	Sets on their own are bags of elements. Things begin to happen when we <em>compare</em> them, and the tool for comparing is the
-	function. You probably met functions as formulas like \(f(x) = x^2\). That is one way to describe a function, but the idea is
+	function. In <Ref to="prelude/toolkit" hash="graphs">the bag</Ref> functions were formulas like \(f(x) = x^2\). That is one way to describe a function, but the idea is
 	both simpler and more general.
 </p>
 
@@ -602,15 +598,14 @@
 		</li>
 		<li>
 			The <em>projections</em> of a product, \(p_1\colon A\times B\to A\), \((a,b)\mapsto a\), and \(p_2\colon A\times B\to B\),
-			\((a,b)\mapsto b\), read off one coordinate.
+			\((a,b)\mapsto b\), read off one coordinate. (For a function of a pair one writes \(p_1(a,b)\) and not \(p_1((a,b))\).)
 		</li>
 	</ul>
 </Example>
 
 <Example title="A non-example, and how to repair it">
 	<p>
-		Is “the square root” a function \(\R\to\R\)? No, for two reasons. The input \(-4\) has no square root at all (an input with
-		no arrow), and the input \(4\) has two, \(2\) and \(-2\) (an input with two arrows). Both defects can be repaired by changing
+		Is “the square root” a function \(\R\to\R\)? No, for two reasons. The input \(-4\) has no square root at all (an input with no arrow, since <Ref to="prelude/toolkit" hash="squares-are-not-negative">no square is negative</Ref>), and the input \(4\) has two, \(2\) and \(-2\) (an input with two arrows). Both defects can be repaired by changing
 		the domain and making a choice: \(\sqrt{\phantom{x}}\colon[0,\infty)\to\R\), sending \(x\) to its <em>non-negative</em> square
 		root, is a function.
 	</p>
@@ -932,8 +927,7 @@
 	</p>
 	<p>
 		Conversely, suppose \(f\) is bijective. Then each \(y\in Y\) is hit by exactly one \(x\in X\): at least one because \(f\) is
-		surjective, at most one because it is injective. Define \(g(y)\) to be that \(x\). Then \(g(f(x)) = x\) and \(f(g(y)) = y\) by construction. If
-		\(g'\) were another inverse, then \(g' = g'\circ\id_Y = g'\circ f\circ g = \id_X\circ g = g\), so the inverse is unique.
+		surjective, at most one because it is injective. Define \(g(y)\) to be that \(x\). Then \(g(f(x)) = x\) and \(f(g(y)) = y\) by construction. There was no choice: an inverse must send \(y\) back to an element that \(f\) sends to \(y\), and there is only one. In symbols, if \(g'\) is another inverse, then \(g' = g'\circ\id_Y = g'\circ f\circ g = \id_X\circ g = g\), so the inverse is unique.
 	</p>
 </Proof>
 
@@ -1033,8 +1027,7 @@
 	<li>\(\abs{A\cup B} = \abs{A}+\abs{B}-\abs{A\cap B}\): add the sizes, then subtract what was counted twice.</li>
 	<li>\(\abs{A\times B} = \abs A\cdot\abs B\), the grid.</li>
 	<li>
-		There are \(\abs{Y}^{\abs{X}}\) functions \(X\to Y\): each of the \(\abs X\) elements of \(X\) independently chooses one of the
-		\(\abs Y\) possible destinations.
+		There are \(\abs{Y}^{\abs{X}}\) functions \(X\to Y\): each of the \(\abs X\) elements of \(X\) independently chooses one of the \(\abs Y\) possible destinations, and <Ref to="prelude/toolkit" hash="counting">independent choices multiply</Ref>. With three elements and two destinations that is \(2\cdot2\cdot2 = 2^3 = 8\).
 	</li>
 	<li>
 		A set with \(n\) elements has \(2^n\) subsets. Each subset is decided by \(n\) independent yes/no switches, one per element
@@ -1075,7 +1068,7 @@
 <p>
 	But not every set can be listed. In 1891 Georg Cantor published a famously short proof, the <em>diagonal argument</em>, that the
 	real numbers cannot. (He wrote it for endless strings of the two letters \(m\) and \(w\); here is the modern form, with
-	decimals.) Take any list of real numbers between \(0\) and \(1\), written as decimals. Now build a new number, digit by digit.
+	decimals.) Every real number can be written as an endless decimal, \(\frac12 = 0.5000\dots\) for instance: the first digit says in which tenth of the interval it lies, the second in which tenth of that tenth, and so on. In return, every endless string of digits leads to a point. Take any list of real numbers between \(0\) and \(1\), written like this. Now build a new number, digit by digit.
 	Look at the \(n\)-th digit after the point in the \(n\)-th number on the list: if it is \(5\), the \(n\)-th digit of the new number is
 	\(4\); if it is anything else, take \(5\). The new number differs from the first number on the list in the first digit, from the
 	second in the second, and from the \(n\)-th in the \(n\)-th. So it is not on the list. The list was any list at all, so no list
@@ -1200,7 +1193,10 @@
 			<li>Bijective, with inverse \(n\mapsto n-5\).</li>
 			<li>Surjective (\(x = p(x,0)\)), not injective (\(p(1,0) = p(1,7)\)): the preimage of a point \(x\) is a whole vertical line. So \(p\) sorts the plane into vertical
 				lines, one pile for each \(x\).</li>
-			<li>Bijective: every real number has exactly one real cube root, so \(h^{-1}(y) = \sqrt[3]{y}\).</li>
+			<li>
+				Bijective: a larger number has a larger cube, so there are no collisions, and the cubes run through all real numbers, from far below
+				zero to far above. The inverse is the cube root, \(h^{-1}(y) = \sqrt[3]{y}\).
+			</li>
 		</ol>
 	{/snippet}
 </Exercise>

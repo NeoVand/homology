@@ -214,9 +214,7 @@
 </Warning>
 
 <p>
-	A picture worth keeping: in the plane \(\R^2\), where points are added coordinate by coordinate, take \(H\) to be a straight
-	line through the origin. Its cosets are the lines <em>parallel</em> to \(H\), and every point of the plane lies on exactly one
-	of them.
+	A picture worth keeping: in the plane \(\R^2\), where points are added coordinate by coordinate, take \(H\) to be a straight line through the origin, for example all multiples of \((2, 1)\): the line through \((0,0)\) and \((2,1)\). <Ref to="prelude/toolkit" hash="adding-points">Add</Ref> \((0, 3)\) to each of its points, and every point moves three steps up. You get the same line, higher. So the cosets of \(H\) are the lines <em>parallel</em> to \(H\), and every point of the plane lies on exactly one of them.
 </p>
 
 <p>
@@ -263,7 +261,7 @@
 	<p>
 		In Berlin, in 1770–71, he met this theorem. He was studying why the known formulas for equations of
 		degree three and four work, and whether anything like them could work in degree five. In his version it says: take an
-		expression built from the \(n\) roots of an equation, and shuffle the roots in all \(n!\) possible ways; then the number of
+		expression built from the \(n\) roots of an equation, and shuffle the roots in all possible ways (there are <Ref to="prelude/toolkit" hash="factorial">\(n! = 1 \cdot 2 \cdots n\)</Ref> of them); then the number of
 		different values it takes divides \(n!\) <Cite k="roth2001" />. Nobody spoke of groups yet.
 	</p>
 </History>
@@ -440,7 +438,7 @@
 
 <p>
 	Conrad’s sentence at the top of this chapter uses the same circle with a different circumference, \(\R/2\pi\Z\): the real
-	numbers with multiples of \(2\pi\) declared zero. That is how angles behave when they are measured in radians, where a full turn
+	numbers with multiples of \(2\pi\) declared zero. That is how angles behave when they are measured in <Ref to="prelude/toolkit" hash="radians">radians</Ref>, where a full turn
 	is \(2\pi\), the length of a circle of radius \(1\).
 </p>
 
@@ -451,7 +449,7 @@
 	coordinate by coordinate: \((1, 2) + (3, -1) = (4, 1)\). This is the <dfn>integer lattice</dfn>. For \(H\), take all
 	integer combinations of two vectors (arrows that start at the origin), \(v = (2, 1)\) and \(w = (1, 2)\):
 	\[ H = \langle v, w \rangle = \{\, m\,(2, 1) + n\,(1, 2) \;:\; m, n \in \Z \,\} . \]
-	How many cosets does \(H\) have, and what group is \(\Z^2/H\)? Count the colours in the figure before you read on.
+	(An arrow is a walk: \(2v + w\) means walk \(v\) twice and then \(w\), and in numbers \(2\,(2, 1) + (1, 2) = (5, 4)\).) How many cosets does \(H\) have, and what group is \(\Z^2/H\)? Count the colours in the figure before you read on.
 </p>
 
 <Figure num="1.4.3" title="Collapsing a lattice" hint="Drag the tips of v and w · or tap points · try the presets">
@@ -467,13 +465,12 @@
 
 <p>
 	With \(v = (2, 1)\) and \(w = (1, 2)\) there are three colours. And \(3\) is also the area of the shaded tile, the parallelogram
-	with corners \(0, v, v + w, w\). (To check that, put the tile into a box of \(3 \times 3\) unit squares. The parts of the box
-	outside the tile have area \(6\).) There is a formula for such areas. Write the two vectors as the columns of a small table of
+	with corners \(0, v, v + w, w\). (To check that, put the tile into a box of \(3 \times 3\) unit squares. Outside the tile there remain four triangles of area \(1\), each of them half of a \(2 \times 1\) rectangle, and two unit squares: \(6\) together, and \(9 - 6 = 3\).) There is a formula for such areas. Write the two vectors as the columns of a small table of
 	numbers, a <em>matrix</em>, multiply crosswise and subtract:
 	\[ \det\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} = 2 \cdot 2 - 1 \cdot 1 = 3 . \]
 	In general the <Term t="determinant">determinant</Term> \(\det\begin{pmatrix} p & q \\ r & s \end{pmatrix} = ps - qr\)
 	is the area of the parallelogram spanned by the two columns, with a minus sign in front when the second column lies clockwise
-	from the first. You will see more of it in <Ref to="foundations/linear-algebra" />.
+	from the first. <Ref to="foundations/linear-algebra" /> shows why. Here we need only the \(3\), and the box has already given us that.
 </p>
 
 <p>
@@ -485,7 +482,7 @@
 
 <p>
 	Now count points. A big region of area \(A\) holds about \(A\) lattice points, one for each unit square, and about \(A/3\) tiles.
-	So there are three points in each tile, and three cosets.
+	So there are three points to each tile. (“About” takes care of the untidy rim: the bigger the region, the less the rim matters. And all tiles are shifted copies of one another, so each holds the same whole number of points.) And that makes three cosets.
 </p>
 
 <p>
@@ -699,8 +696,7 @@
 
 <Proof>
 	<p>
-		We use a fact from school: the greatest common divisor and the least common multiple of two numbers, multiplied together, give
-		the product of the numbers. (For \(4\) and \(6\) that is \(2 \cdot 12 = 24\).)
+		We need one fact about numbers: the greatest common divisor and the least common multiple of two numbers, multiplied together, give the product of the numbers. (For \(4\) and \(6\) that is \(2 \cdot 12 = 24\).) We have in fact proved it already. Walk along the multiples \(m, 2m, 3m, \dots\); the first that is also a multiple of \(n\) comes after \(n/\gcd(m,n)\) steps, because that is the <Ref to="foundations/groups" hash="order">order of \(m\) in \(\Z/n\)</Ref>. So the least common multiple is \(mn/\gcd(m,n)\).
 	</p>
 	<p>
 		The element \((1, 1)\) has order \(\operatorname{lcm}(m, n)\). If \(\gcd(m, n) = 1\), then \(\operatorname{lcm}(m,
@@ -903,7 +899,7 @@
 </p>
 
 <ul>
-	<li>\(\langle\, a, b \mid 2a = 0 \,\rangle \cong \Z/2 \oplus \Z\): \(a\) comes back to zero when doubled, and \(b\) is free.</li>
+	<li>\(\langle\, a, b \mid 2a = 0 \,\rangle \cong \Z/2 \oplus \Z\): \(a\) comes back to zero when doubled, and \(b\) is free. (Why a direct sum? Send \(na + mb\) to the pair \((n \bmod 2,\ m)\). This reaches all of \(\Z/2 \oplus \Z\), and it sends to zero the multiples of \(2a\) and nothing else. The First Isomorphism Theorem does the rest.)</li>
 	<li>\(\langle\, a, b \mid a - b = 0 \,\rangle \cong \Z\): the relation says \(a = b\), so there is really one generator.</li>
 	<li>\(\langle\, a, b \mid \;\rangle \cong \Z^2\): no relations at all gives the free abelian group.</li>
 </ul>
@@ -1142,7 +1138,7 @@
 <h2 id="exact-sequences">A first look at exact sequences</h2>
 
 <p>
-	We end with a piece of bookkeeping that will become one of the main tools of Part III. Often several groups are linked
+	We end with a piece of bookkeeping that will become one of the main tools of Part III. Multiply the integers by \(3\), and then take remainders on division by \(3\): \[ \Z \xrightarrow{\;\times 3\;} \Z \xrightarrow{\;\bmod 3\;} \Z/3 . \] What does the first map reach? The multiples of \(3\). What does the second one send to zero? The multiples of \(3\). The two answers agree, and we shall call such a sequence <em>exact</em> in the middle. Often several groups are linked
 	in a row by homomorphisms,
 	\[ A \xrightarrow{\;f\;} B \xrightarrow{\;g\;} C , \]
 	and we want to compare two subgroups of the middle group: the image of \(f\), everything that \(f\) can reach,
@@ -1223,11 +1219,11 @@
 </p>
 
 <p>
-	If \(C\) is free, every short exact sequence that ends in \(C\) splits. Here is why. For each basis element of \(C\) pick an
+	If \(C\) is free, every short exact sequence that ends in \(C\) splits. Here is why. (Follow it on an example if you like: \(g\colon\Z^2\to\Z\), \(g(x,y) = 2x+y\), whose kernel consists of the multiples of \((1,-2)\), with \(s(c) = (0,c)\). The element \((3,1)\) goes to \(7\), and it falls into \((0,7) + (3,-6)\).) For each basis element of \(C\) pick an
 	element of \(B\) that \(g\) sends to it. By the rule for homomorphisms on a basis, these choices give a homomorphism
 	\(s\colon C \to B\) with \(g(s(c)) = c\). Now every \(b\) in \(B\) falls into two parts,
-	\(b = s(g(b)) + \big(b - s(g(b))\big)\). The first lies in \(s(C)\), a copy of \(C\). The second is killed by \(g\), so it lies in
-	\(f(A)\), the copy of \(A\). And the two copies have only \(0\) in common, because \(g(s(c)) = 0\) means \(c = 0\).
+	\(b = s(g(b)) + \big(b - s(g(b))\big)\). The first lies in \(s(C)\), a copy of \(C\). The second is sent to zero by \(g\), because \(g(b) - g\big(s(g(b))\big) = g(b) - g(b) = 0\), so it lies in
+	\(f(A)\), the copy of \(A\). And the two copies have only \(0\) in common, because \(g(s(c)) = 0\) means \(c = 0\). So every \(b\) is a part from \(A\) plus a part from \(C\), and in one way only: two ways would differ by an element lying in both copies. That is what \(B \cong A \oplus C\) says.
 </p>
 
 <p>

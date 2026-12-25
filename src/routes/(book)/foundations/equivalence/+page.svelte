@@ -286,19 +286,18 @@
 </p>
 
 <p>
-	Negative numbers have remainders too, and a remainder is always one of \(0,1,\dots,n-1\). Since \(-1 = 3\cdot(-1)+2\), the
-	remainder of \(-1\) is \(2\). Think of a clock with three hours, \(0\), \(1\) and \(2\): one hour before \(0\) it is \(2\) o’clock.
+	Negative numbers have remainders too, and a remainder is always one of \(0,1,\dots,n-1\). Since \(-1 = 3\cdot(-1)+2\), the remainder of \(-1\) is \(2\). To find the remainder of any negative number, keep adding \(n\) until you reach one of \(0,\dots,n-1\): from \(-5\) you come to \(-2\) and then to \(1\), so \(-5\) leaves the remainder \(1\). Think of a clock with three hours, \(0\), \(1\) and \(2\): one hour before \(0\) it is \(2\) o’clock.
 </p>
 
 <p>
 	There is a neater way to say all this, without any remainders: two integers are congruent modulo \(n\) exactly when their
 	difference is a multiple of \(n\). For example, \(13 - 7 = 6 = 3\cdot 2\). To see why, write the numbers as
-	\(x = nq + r\) and \(y = nq' + r'\), with remainders \(r\) and \(r'\). Then
+	\(x = nq + r\) and \(y = nq' + r'\), with remainders \(r\) and \(r'\). (With numbers: \(13 = 3\cdot4+1\), \(7 = 3\cdot2+1\), and \(13-7 = 3\cdot(4-2)+(1-1)\).) Then
 </p>
 \[ x - y = n(q-q') + (r-r'). \]
 <p>
 	If the remainders are equal, the last bracket is \(0\), and \(x-y\) is a multiple of \(n\). Conversely, suppose \(x-y\) is a
-	multiple of \(n\). Then \(r-r'\) is one too. But two numbers between \(0\) and \(n-1\) differ by less than \(n\), and the only
+	multiple of \(n\). Then \(r-r' = (x-y)-n(q-q')\) is a multiple of \(n\) less another multiple of \(n\), so it is one too. But two numbers between \(0\) and \(n-1\) differ by less than \(n\), and the only
 	multiple of \(n\) as small as that is \(0\). So \(r = r'\).
 </p>
 
@@ -378,7 +377,7 @@
 	</li>
 	<li>
 		<strong>Same distance from the origin</strong>, for points of the plane: \((x,y)\sim(x',y')\) when \(x^2+y^2 = x'^2+y'^2\).
-		(By Pythagoras, \(x^2+y^2\) is the square of the distance from \((x,y)\) to the origin \((0,0)\).) This is again “same answer
+		(By <Ref to="prelude/toolkit" hash="distance">Pythagoras</Ref>, \(x^2+y^2\) is the square of the distance from \((x,y)\) to the origin \((0,0)\).) This is again “same answer
 		to a question”. The question is “how far are you from the origin?”
 	</li>
 </ul>
@@ -754,15 +753,14 @@
 </p>
 
 <p>
-	When do \((a,b)\) and \((c,d)\) describe the same fraction? When \(\frac ab = \frac cd\). Multiply both sides by \(bd\), and
-	this says \(ad = bc\). That condition involves no division at all, so we can use it as a definition.
+	When do \((a,b)\) and \((c,d)\) describe the same fraction? When \(\frac ab = \frac cd\). Multiply both sides by \(bd\), and this says \(ad = bc\); divide by \(bd\), which is not \(0\), and you are back. (Try \(\frac12 = \frac24\): \(1\cdot4 = 2\cdot2\).) That condition involves no division at all, so we can use it as a definition.
 </p>
 
 <Example title="The rational numbers as a quotient">
 	<p>On the set of pairs \(P = \setb{(a,b)}{a,b\in\Z,\ b\neq 0}\), define</p>
 	\[ (a,b)\sim(c,d) \iff ad = bc. \]
 	<p>
-		Reflexive: \(ab = ba\). Symmetric: if \(ad = bc\) then \(cb = da\). Transitive: suppose \(ad = bc\) and \(cf = de\). Multiply
+		Reflexive: \(ab = ba\). Symmetric: if \(ad = bc\) then \(cb = da\). Transitive: suppose \(ad = bc\) and \(cf = de\), as for \((1,2)\), \((2,4)\) and \((3,6)\). (We may not simply say that all three are the same fraction, since fractions are what we are building.) Multiply
 		the first equation by \(f\): \(adf = bcf = b(cf) = b(de)\). So \(d(af) = d(be)\), and since \(d\neq 0\) we may cancel \(d\) to
 		get \(af = be\), that is, \((a,b)\sim(e,f)\). (Here \(d\neq0\) was needed. If the pair \((0,0)\) were allowed, it would be
 		related to every other pair, and transitivity would then make all fractions equal.)
@@ -852,8 +850,7 @@
 	{#snippet caption()}
 		A rule on \(\Z/n\) given by a formula in a representative \(x\). For each class we ask four representatives,
 		\(k-n,\ k,\ k+n,\ k+2n\); if they disagree, the class turns rose. When does “remainder mod \(m\)” work? Try to guess before you
-		read on: it is well defined on \(\Z/n\) exactly when \(m\) divides \(n\). The rules \([x]\mapsto[2x]\) and
-		\([x]\mapsto[x^2]\) always work, and \([x]\mapsto x\) never does.
+		read on: it is well defined on \(\Z/n\) exactly when \(m\) divides \(n\). The rules \([x]\mapsto[2x]\) and \([x]\mapsto[x^2]\) always work (if \(x\) grows by \(n\), then \(x^2\) grows by \(2xn+n^2 = n(2x+n)\), a multiple of \(n\)), and \([x]\mapsto x\) never does.
 	{/snippet}
 </Figure>
 
@@ -890,8 +887,7 @@
 		Let \(\sim\) be an equivalence relation on \(X\), with projection \(q\colon X\to X/{\sim}\), and let \(F\colon X\to Y\) be
 		constant on classes. Then there is exactly one function \(f\colon X/{\sim}\to Y\) with \(f\circ q = F\), namely \(f([x]) =
 		F(x)\). In a picture, the following square <Term t="commutative-diagram">commutes</Term>: both paths from the top-left
-		corner to the bottom-right corner give the same result. (The double line on the right means “equal”: nothing happens to
-		\(Y\).)
+		corner to the bottom-right corner give the same result. (The double line on the right means “equal”: nothing happens to \(Y\).) We have already met an example. Let \(X = \Z\), let \(F\) say “even” or “odd”, and let \(q\) take a number to its class in \(\Z/4\). Then \(f\) reads the answer off the class, and \(5\) comes to “odd” by either road.
 	</p>
 	\[
 	\begin{CD}
@@ -970,7 +966,7 @@
 </p>
 
 <p>
-	What does \(\R/\Z\) look like? Every class has one and only one representative in \([0,1)\), so you might think that it is the
+	What does \(\R/\Z\) look like? Every class has one and only one representative in \([0,1)\): add or take away whole numbers until you are there, so that \(3.7\) and \(-0.3\) both come to \(0.7\). So you might think that it is the
 	interval \([0,1)\). But walk along \(\R\) from \(0\) to \(1\): when you reach \(1\), you are back in the class of \(0\). The
 	quotient closes up into a circle, just like the glued interval.
 </p>
@@ -1201,7 +1197,7 @@
 		</p>
 		\[ (ad+bc)\,b'd \;=\; bd\,(a'd+b'c). \]
 		<p>
-			Expand both sides: the left is \(ab'd^2 + bb'cd\), the right is \(a'bd^2 + bb'cd\). The terms \(bb'cd\) match, and
+			Expand both sides (<Ref to="prelude/toolkit" hash="brackets">every term of the first bracket times every term of the second</Ref>, and \(d\cdot d = d^2\)): the left is \(ab'd^2 + bb'cd\), the right is \(a'bd^2 + bb'cd\). The terms \(bb'cd\) match, and
 			\(ab'd^2 = a'bd^2\) because \(ab' = a'b\). So the two sides are equal.
 		</p>
 		<p>

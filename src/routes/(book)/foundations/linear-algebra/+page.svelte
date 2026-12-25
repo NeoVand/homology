@@ -223,7 +223,7 @@
 <h3>The rules of the game</h3>
 
 <p>
-	Arrows are not the only things that can be added and scaled. Polynomials can: \((x^2 + 1) + (3x - 1) = x^2 + 3x\). So can sound
+	Arrows are not the only things that can be added and scaled. <Ref to="prelude/toolkit" hash="polynomials">Polynomials</Ref>, expressions like \(x^2 + 1\) made of powers of a letter, can: \((x^2 + 1) + (3x - 1) = x^2 + 3x\). So can sound
 	waves, temperature maps and, as we will see, sets of edges in a network. Rather than develop a separate theory for each,
 	mathematicians list the rules that adding and scaling always obey, and call anything that obeys them a <em>vector space</em>. Every
 	theorem proved from the rules then applies to all of these examples at once.
@@ -427,8 +427,7 @@
 
 <p>
 	Second, every basis of a given space has the same number of vectors. This is a genuine theorem, which we shall use without proof:
-	an independent list is never longer than a spanning list, a fact often proved by an <em>exchange lemma</em> that swaps the vectors
-	of one list into the other one at a time <Cite k="axler2024" loc="2.22 and 2.34" />. It also shows that in a space of dimension
+	an independent list is never longer than a spanning list, a fact often proved by an <em>exchange lemma</em> that swaps the vectors of one list into the other one at a time <Cite k="axler2024" loc="2.22 and 2.34" />. (Over \(\Z/2\) you can see it by counting. A space with a basis of \(d\) vectors has exactly \(2^d\) elements, one for each way of using or not using every basis vector. So the number of elements decides \(d\).) It also shows that in a space of dimension
 	\(n\), any \(n + 1\) vectors are dependent. So the dimension is a property of the space, not of the basis we happened to choose. It
 	counts the <em>degrees of freedom</em>: how many numbers you must be told, each free to be anything, before a vector is pinned down.
 </p>
@@ -465,8 +464,7 @@
 	A vector space on its own just sits there. The action is in the functions between spaces, and the ones that matter here are
 	those that respect adding and scaling. Picture the plane covered by a square grid, and imagine moving every point of the plane
 	somewhere else. Most ways of doing this crumple the grid. The <em>linear</em> ones keep it a grid: lines stay straight, parallel
-	lines stay parallel, evenly spaced lines stay evenly spaced, and the origin stays where it is. Such a map may rotate, stretch, shear
-	or reflect the plane, but it never bends anything. It may even flatten the plane onto a line. Then some lines of the grid are
+	lines stay parallel, evenly spaced lines stay evenly spaced, and the origin stays where it is. Such a map may rotate, stretch or reflect the plane. It may <em>shear</em> it, sliding every horizontal line sideways, the higher the further, like a pushed pack of cards. But it never bends anything. It may even flatten the plane onto a line. Then some lines of the grid are
 	squashed to points, and that will turn out to be the interesting case.
 </p>
 
@@ -475,7 +473,7 @@
 		A function \(T\colon V \to W\) between vector spaces over the same field is <dfn>linear</dfn> if
 		\[ \begin{gathered} T(\mathbf u + \mathbf v) = T(\mathbf u) + T(\mathbf v), \\ T(c\,\mathbf v) = c\,T(\mathbf v) \end{gathered} \]
 		for all vectors \(\mathbf u, \mathbf v\) and all scalars \(c\). In words: adding and then transforming gives the same result as
-		transforming and then adding, and the same goes for scaling.
+		transforming and then adding, and the same goes for scaling. In the picture, \(\mathbf u + \mathbf v\) is the far corner of the parallelogram on \(\mathbf u\) and \(\mathbf v\). The first rule says that far corners go to far corners, so parallelograms go to parallelograms. The second says that even spacing stays even. Together they are what keeps the grid a grid.
 	</p>
 </Definition>
 
@@ -517,8 +515,7 @@
 	\[ A\mathbf x = x_1\,\mathbf a_1 + x_2\,\mathbf a_2 + \dots + x_n\,\mathbf a_n. \]
 	For example,
 	\[ \begin{aligned} \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}\begin{pmatrix} 3 \\ -1 \end{pmatrix} &= 3\begin{pmatrix} 1 \\ 2 \end{pmatrix} - 1\begin{pmatrix} 2 \\ 4 \end{pmatrix} \\ &= \begin{pmatrix} 1 \\ 2 \end{pmatrix}. \end{aligned} \]
-	The same answer comes out row by row: entry \(i\) of \(A\mathbf x\) is \(a_{i1}x_1 + \dots + a_{in}x_n\), the
-	<em>dot product</em> of row \(i\) with \(\mathbf x\). Here \(1\cdot 3 + 2\cdot(-1) = 1\) and \(2 \cdot 3 + 4\cdot(-1) = 2\). The
+	The same answer comes out row by row: entry \(i\) of \(A\mathbf x\) is \(a_{i1}x_1 + \dots + a_{in}x_n\), the <em>dot product</em> of row \(i\) with \(\mathbf x\) (<Ref to="prelude/toolkit" hash="dot-product">the bag</Ref> has it too: it is \(0\) when two arrows are perpendicular). Here \(1\cdot 3 + 2\cdot(-1) = 1\) and \(2 \cdot 3 + 4\cdot(-1) = 2\). The
 	row way is how most people compute by hand; the column way is the one that explains things.
 </p>
 
@@ -540,7 +537,7 @@
 	One number summarises how a map of the plane changes areas. The unit square, spanned by \(\mathbf e_1\) and \(\mathbf e_2\), goes to
 	the parallelogram spanned by the two columns. Its area, with a sign attached, is the <dfn>determinant</dfn>
 	\[ \det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc. \]
-	Every region’s area is multiplied by \(\abs{\det A}\). The sign is negative when the map flips the plane over, like a mirror. And
+	Every region’s area is multiplied by \(\abs{\det A}\): fill the region with tiny squares of the grid, and each of them is changed just as the big one is. So doing \(B\) and then \(A\) multiplies areas twice, and determinants multiply, signs and all: \(\det(AB) = \det A \cdot \det B\), where \(AB\) stands for “first \(B\), then \(A\)”. The sign is negative when the map flips the plane over, like a mirror. And
 	the determinant is \(0\) when the parallelogram is squashed flat, which happens if the two columns lie on one line, that is, if they
 	are linearly dependent, and not otherwise.
 </p>
@@ -549,14 +546,14 @@
 	Why \(ad - bc\)? Take four positive entries with \(ad > bc\). Draw the parallelogram, with corners \((0,0)\), \((a,c)\),
 	\((a+b,\,c+d)\) and \((b,d)\), inside an upright box of width \(a + b\) and height \(c + d\), and cut away the rest of the box. Off
 	come two triangles that together make a rectangle of area \(ac\), two more that make one of area \(bd\), and two rectangles of area
-	\(bc\). What remains is \((a+b)(c+d) - ac - bd - 2bc = ad - bc\). (Square matrices of every size have a determinant, which measures
+	\(bc\). The whole box is \((a+b)(c+d) = ac + ad + bc + bd\) (<Ref to="prelude/toolkit" hash="brackets">four rectangles</Ref>), so what remains is \(ac + ad + bc + bd - ac - bd - 2bc = ad - bc\). (Square matrices of every size have a determinant, which measures
 	volumes in the same way. Its formula grows longer with the size, and we shall simply quote the few larger determinants we need.)
 </p>
 
 <p>
 	Next comes a side trip, which you may skip. Volumes lead to one of the oldest open questions about matrices. Fill a square table with
 	\(+1\)s and \(-1\)s: how far from \(0\) can its determinant be? Think of the rows as the edges of a box. A box with edges of given
-	lengths has the largest volume when its edges are perpendicular, and two rows are perpendicular when their dot product is \(0\). For
+	lengths has the largest volume when its edges are perpendicular, and two rows are <Ref to="prelude/toolkit" hash="perpendicular">perpendicular</Ref> when their dot product is \(0\). For
 	\(2\times2\) tables the best is \(\begin{pmatrix} 1 & 1 \\ 1 & -1\end{pmatrix}\), whose rows have dot product \(1 - 1 = 0\) and whose
 	determinant is \(-2\): an area of \(2\). Jacques Hadamard proved in 1893 that an \(n\times n\) table of \(\pm1\)s has
 	\(\abs{\det}\le n^{n/2}\), with equality if and only if every two rows are perpendicular <Cite k="hadamard1893" />. Tables like that
@@ -584,8 +581,7 @@
 
 <p>
 	Apply one linear map and then another: \(\mathbf x \mapsto B\mathbf x \mapsto A(B\mathbf x)\). The result is again linear, so it has
-	a matrix, which we call the <dfn>product</dfn> \(AB\). Since the columns of a matrix are the images of the basis vectors, column \(j\)
-	of \(AB\) is \(A\) applied to column \(j\) of \(B\). Working this out entry by entry gives the rule
+	a matrix, which we call the <dfn>product</dfn> \(AB\). Since the columns of a matrix are the images of the basis vectors, column \(j\) of \(AB\) is \(A\) applied to column \(j\) of \(B\). Take the shear \(S\) and then the rotation \(R\) from the zoo. Column 1 of \(S\) is \(\mathbf e_1\), and \(R\) turns it into \((0, 1)\). Column 2 of \(S\) is \((1, 1) = \mathbf e_1 + \mathbf e_2\), and \(R\) turns it into \((0, 1) + (-1, 0) = (-1, 1)\). So the columns of \(RS\) are \((0, 1)\) and \((-1, 1)\). Doing the same with letters, entry by entry, gives the rule
 	\[ (AB)_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \dots + a_{ik}b_{kj}, \]
 	row \(i\) of \(A\) times column \(j\) of \(B\). The sizes must fit: an \(m \times k\) matrix times a \(k \times n\) matrix is an
 	\(m \times n\) matrix, because the \(k\) outputs of \(B\) must be the \(k\) inputs of \(A\).
@@ -722,8 +718,7 @@
 
 <Theorem id="thm-rank-nullity" title="Rank–nullity">
 	<p>
-		For a linear map \(A\colon V \to W\) with \(V\) finite-dimensional,
-		\[ \dim V \;=\; \rank A \;+\; \operatorname{nullity} A. \]
+		For a linear map \(A\colon V \to W\) with \(V\) finite-dimensional (it has a finite basis, as every space in this chapter does), \[ \dim V \;=\; \rank A \;+\; \operatorname{nullity} A. \]
 		Axler calls it the <em>fundamental theorem of linear maps</em> <Cite k="axler2024" loc="3.21" />.
 	</p>
 </Theorem>
@@ -738,17 +733,14 @@
 <Proof>
 	<p>
 		Choose a basis \(\mathbf k_1, \dots, \mathbf k_p\) of the kernel, and keep adding vectors \(\mathbf v_1, \dots, \mathbf v_r\), each
-		outside the span of those already chosen, until the list spans all of \(V\). A vector outside the span keeps the list
-		independent, and an independent list in \(V\) has at most \(\dim V\) vectors, so this comes to an end, with a basis of \(V\). Then
-		\(\dim V = p + r\), and it remains to show that \(A\mathbf v_1, \dots, A\mathbf v_r\) is a basis of the image, so that
-		\(\rank A = r\).
+		outside the span of those already chosen, until the list spans all of \(V\). A vector outside the span keeps the list independent (if a combination giving \(\mathbf 0\) really used the new vector, dividing by its coefficient would put it into the span after all), and an independent list in \(V\) has at most \(\dim V\) vectors, so this comes to an end, with a basis of \(V\). Then
+		\(\dim V = p + r\), and it remains to show that \(A\mathbf v_1, \dots, A\mathbf v_r\) is a basis of the image, so that \(\rank A = r\). (Follow the steps on the flattening map with columns \((1,2)\) and \((2,4)\): there \(\mathbf k_1 = (2,-1)\), we may take \(\mathbf v_1 = (1,0)\), and \(A\mathbf v_1 = (1,2)\) spans the image.)
 	</p>
 	<p>
 		<em>They span the image.</em> Any input can be written \(\mathbf x = \sum_i a_i \mathbf k_i + \sum_j b_j \mathbf v_j\), and \(A\)
 		kills every \(\mathbf k_i\), so \(A\mathbf x = \sum_j b_j\, A\mathbf v_j\). <em>They are independent.</em> If
 		\(\sum_j b_j\, A\mathbf v_j = \mathbf 0\), then \(A\big(\sum_j b_j \mathbf v_j\big) = \mathbf 0\), so \(\sum_j b_j\mathbf v_j\) lies
-		in the kernel and is a combination of the \(\mathbf k_i\). Because the whole list is a basis, that is possible only if every
-		\(b_j = 0\).
+		in the kernel and is a combination of the \(\mathbf k_i\). So one and the same vector is written with the \(\mathbf v_j\) alone and with the \(\mathbf k_i\) alone. But in a basis every vector is written in one way only. So all the coefficients are \(0\), and in particular every \(b_j = 0\).
 	</p>
 </Proof>
 
@@ -776,8 +768,7 @@
 <p>
 	So far we have found kernels by staring. That works for \(2 \times 2\) matrices and fails long before \(25 \times 25\). We need a
 	recipe that finds the rank, the kernel and the image of any matrix, over any field, without a single clever idea. There is one. It is
-	called <dfn>row reduction</dfn>, or Gaussian elimination, and it is the elimination you may have used at school to solve two
-	equations in two unknowns.
+	called <dfn>row reduction</dfn>, or Gaussian elimination, and in its smallest form it is the trick with which we solved <Ref to="prelude/toolkit" hash="two-unknowns">two equations in two unknowns</Ref>.
 </p>
 
 <History title="The Nine Chapters" people="liu-hui">
@@ -796,6 +787,12 @@
 	</p>
 </History>
 
+<p>
+	Here it is again: \(x + y = 10\) and \(x - y = 4\). Subtract the first equation from the second. The \(x\) goes, \(-2y = -6\) is left, and
+	so \(y = 3\). Put that back into the first, and \(x = 7\). We used one equation to throw a letter out of the other, and then worked our way
+	back. And if there is only one equation for two letters, say \(x + 2y = 0\)? Then choose \(y\) freely, and \(x = -2y\) follows: one free
+	choice, and a whole line of solutions. That is everything that happens below, only with more letters.
+</p>
 <p>
 	A matrix stands for a system of equations. The matrix with rows \((1, 2, 1, 3)\), \((2, 4, 0, 2)\) and \((3, 6, 1, 5)\) stands for the
 	homogeneous system
@@ -860,7 +857,7 @@
 		any values. The pivot rows then determine the rest: \(x_1 = -2x_2 - x_4\) and \(x_3 = -2x_4\). Setting one free variable to 1 and
 		the others to 0 gives one kernel vector for each free variable,
 		\[ \begin{aligned} x_2 = 1,\ x_4 = 0 &:\quad (-2,\,1,\,0,\,0), \\ x_2 = 0,\ x_4 = 1 &:\quad (-1,\,0,\,-2,\,1), \end{aligned} \]
-		and these form a basis of the kernel. The nullity is the number of free variables, 2.
+		and these form a basis of the kernel: the solution with free values \(x_2\) and \(x_4\) is \(x_2\) times the first plus \(x_4\) times the second, and it is so in no other way (look at the second and fourth entries). The nullity is the number of free variables, 2.
 	</li>
 	<li>
 		<strong>Image.</strong> The pivot columns of the <em>original</em> matrix, here \((1,2,3)\) and \((1,0,1)\), form a basis of the
@@ -875,7 +872,7 @@
 	<p>
 		Row operations keep the kernel, but they change the column space: the reduced matrix above has a zero last row, while the original
 		columns do not lie in the plane “third entry = 0”. What survives is the <em>relations</em> among the columns, since a relation
-		among the columns is the same thing as a kernel vector. That is why the pivot columns of the reduced matrix tell you <em>which</em>
+		among the columns is the same thing as a kernel vector. In the reduced matrix, column 4 is column 1 plus twice column 3. The same is true at the start: \((1,2,3) + 2\,(1,0,1) = (3,2,5)\). That is why the pivot columns of the reduced matrix tell you <em>which</em>
 		columns to take, but you must take them from the original matrix.
 	</p>
 </Warning>
@@ -1006,9 +1003,7 @@
 	The figure illustrates the general rule. A quotient forgets the directions inside \(W\) and remembers the rest, so dimensions
 	subtract:
 	\[ \dim V/W = \dim V - \dim W. \]
-	To see it, extend a basis \(\mathbf w_1, \dots, \mathbf w_m\) of \(W\) to a basis of \(V\) by adding vectors
-	\(\mathbf v_1, \dots, \mathbf v_r\); then the cosets \(\mathbf v_1 + W, \dots, \mathbf v_r + W\) form a basis of \(V/W\)
-	<Cite k="axler2024" loc="3.105" />. Over \(\Z/2\) you can even count: the cosets split \(V\) into pieces of \(2^{\dim W}\) vectors
+	This is rank–nullity once more. The map \(V \to V/W\) that sends \(\mathbf v\) to its coset \(\mathbf v + W\) is linear, it reaches every coset, and it sends just the vectors of \(W\) to zero. So \(\dim V = \dim V/W + \dim W\) <Cite k="axler2024" loc="3.105" />. Over \(\Z/2\) you can even count: the cosets split \(V\) into pieces of \(2^{\dim W}\) vectors
 	each, so \(V/W\) has \(2^{\dim V}/2^{\dim W}\) elements. For instance, \((\Z/2)^3\) modulo \(\set{000, 111}\) has \(8/2 = 4\)
 	elements.
 </p>
@@ -1173,7 +1168,7 @@
 
 <p>
 	How should we picture a covector? Not as an arrow. Draw instead the places where it takes the values \(\dots, -1, 0, 1, 2, \dots\).
-	For \(\varphi(x,y) = ax + by\) these are evenly spaced parallel lines: a <em>stack</em>. The value \(\varphi(\mathbf v)\) is the level
+	For \(\varphi(x,y) = ax + by\) these are evenly spaced parallel lines: a <em>stack</em>. (Take \(2x + y\). From a point where it is \(3\), the step \((1, -2)\) changes it by \(2 - 2 = 0\): walk on in that direction and it stays \(3\). The points where it is \(4\) form the same line, moved up by \(1\).) The value \(\varphi(\mathbf v)\) is the level
 	that the tip of \(\mathbf v\) reaches, starting from line 0 at its tail: it counts the lines the arrow crosses (with a sign, negative
 	if it goes down the numbering), plus a fraction for the last partial step. The covector is a ruler, and the lines are its marks.
 </p>
@@ -1289,7 +1284,7 @@
 		\(\varphi_1, \dots, \varphi_{m-r}\) of it. Then \((\ker A^{\mathsf T})^\perp\) is the set of solutions of the \(m - r\) equations
 		\(\varphi_1(\mathbf w) = 0, \dots, \varphi_{m-r}(\mathbf w) = 0\): the kernel of a matrix with \(m\) columns and \(m - r\)
 		independent rows. That matrix has rank \(m - r\), so by rank–nullity its kernel has dimension \(m - (m - r) = r\). A subspace of
-		dimension \(r\) inside another subspace of dimension \(r\) must be all of it.
+		dimension \(r\) inside another subspace of dimension \(r\) must be all of it, for a vector outside it would give \(r + 1\) independent vectors in a space of dimension \(r\).
 	</p>
 </Proof>
 
@@ -1407,7 +1402,7 @@
 </ol>
 <p>
 	Each of these can be undone by an operation of the same kind. Row operations change the basis of the codomain \(\Z^m\), and column
-	operations change the basis of the domain \(\Z^n\). Why allow columns now? Because we are no longer solving one particular equation.
+	operations change the basis of the domain \(\Z^n\). (You saw it in <Ref to="foundations/abelian-groups" hash="presentations" />: taking \(a' = a + 2b\) in place of \(a\) subtracted twice one row from another. Rows belong to generators, columns to relations.) Why allow columns now? Because we are no longer solving one particular equation.
 	We want the <em>structure</em> of the map, its kernel and its cokernel, and we are free to choose convenient bases at both ends. The
 	<dfn>cokernel</dfn> of \(A\colon \Z^n \to \Z^m\) is the quotient \(\Z^m/\im A\): the codomain with the image collapsed, “what is left
 	over”.
@@ -1418,8 +1413,7 @@
 		Every integer matrix \(A\) can be brought, by integer row and column operations, to a diagonal form
 		\[ \begin{gathered} \begin{pmatrix} d_1 & & & \\ & \ddots & & \\ & & d_r & \\ & & & 0 \end{pmatrix}, \\[4pt] d_1 \mid d_2 \mid \cdots \mid d_r, \end{gathered} \]
 		with positive integers \(d_i\), each dividing the next (\(d_1 \mid d_2\) is read “\(d_1\) divides \(d_2\)”), and zeros everywhere
-		else. The numbers \(d_1, \dots, d_r\), called the <dfn>invariant factors</dfn> of the matrix, depend only on \(A\), not on the
-		operations chosen. Those equal to \(1\) contribute \(\Z/1 = 0\) below; the others are the invariant factors of the group, in the
+		else. The numbers \(d_1, \dots, d_r\), called the <dfn>invariant factors</dfn> of the matrix, depend only on \(A\), not on the operations chosen (we take this on trust, as we did for the classification of abelian groups). Those equal to \(1\) contribute \(\Z/1 = 0\) below; the others are the invariant factors of the group, in the
 		sense of <Ref to="foundations/abelian-groups" />. Consequently, for \(A\colon \Z^n \to \Z^m\),
 		\[ \begin{aligned} \Z^m/\im A &\cong \Z/d_1 \oplus \dots \oplus \Z/d_r \oplus \Z^{m-r}, \\ \ker A &\cong \Z^{n-r}. \end{aligned} \]
 	</p>

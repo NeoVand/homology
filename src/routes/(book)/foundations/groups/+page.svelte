@@ -4,6 +4,7 @@
 	import Definition from '$lib/components/prose/Definition.svelte';
 	import Theorem from '$lib/components/prose/Theorem.svelte';
 	import Proposition from '$lib/components/prose/Proposition.svelte';
+	import Lemma from '$lib/components/prose/Lemma.svelte';
 	import Proof from '$lib/components/prose/Proof.svelte';
 	import Example from '$lib/components/prose/Example.svelte';
 	import Intuition from '$lib/components/prose/Intuition.svelte';
@@ -522,7 +523,7 @@
 	<p>
 		Évariste Galois was the first to use the word “group” (<em>groupe</em>) in this sense. With groups of
 		rearrangements, or <em>permutations</em>, he decided which equations can be solved by a formula with roots in
-		it, like the one for quadratic equations. A paper he sent to the Academy of Sciences in Paris was lost when
+		it, like the one for quadratic equations (such as \(x^2 = 3x + 1\), where the unknown is multiplied by itself). A paper he sent to the Academy of Sciences in Paris was lost when
 		Fourier, its secretary, died. Galois himself died after a duel in May 1832, aged twenty; the night before the
 		duel he wrote a long letter to his friend Auguste Chevalier, summarising his discoveries
 		<Cite k="neumann2011" />. Chevalier had the letter printed within months, but the main papers waited until
@@ -562,7 +563,7 @@
 		is \(1\), and the inverse of \(a\) is \(1/a\).
 	</li>
 	<li>
-		<strong>\((\{+1, -1\}, \times)\)</strong>, the two signs under multiplication: <span class="nw">\((-1)\times(-1) = +1\).</span>
+		<strong>\((\{+1, -1\}, \times)\)</strong>, the two <Ref to="prelude/toolkit" hash="signs">signs</Ref> under multiplication: <span class="nw">\((-1)\times(-1) = +1\).</span>
 	</li>
 	<li>
 		<strong>\(D_3\)</strong>, the six symmetries of the triangle, under composition. The name means “dihedral group”:
@@ -627,8 +628,7 @@
 		<strong>\((\Z/6 \setminus \{0\}, \times)\)</strong>, the nonzero numbers on a 6-hour clock under clock
 		multiplication (multiply as usual, then wrap around), is not closed either: \(2 \times 3 = 6 = 0\), which has
 		been removed. Strangely, \((\Z/5 \setminus \{0\}, \times)\) <em>is</em> a group. The difference is that \(5\)
-		is prime and \(6\) is not. A prime number divides a product only if it divides one of the factors, so on a
-		5-hour clock two nonzero numbers can never multiply to \(0\).
+		is prime and \(6\) is not. A prime number divides a product only if it divides one of the factors, so on a 5-hour clock two nonzero numbers can never multiply to \(0\). Its inverses you can find by hand: \(2 \times 3 = 6 = 1\) and \(4 \times 4 = 16 = 1\). Why every prime clock behaves so well, we shall see <a href="#lem-gcd">at the end of this section</a>.
 	</li>
 </ul>
 
@@ -705,7 +705,7 @@
 	<div class="table-wrap">
 		<table>
 			<thead>
-				<tr><th>In a general group</th><th>In an abelian group, written additively</th><th>Read</th></tr>
+				<tr><th>In a general group (“multiplicative notation”)</th><th>In an abelian group, written additively</th><th>Read</th></tr>
 			</thead>
 			<tbody>
 				<tr><td>\(ab\)</td><td>\(a + b\)</td><td>“a plus b”</td></tr>
@@ -883,17 +883,13 @@
 </p>
 
 <p>
-	In \(\Z/n\) there is a neat formula. Write <span class="nw">\(\gcd(n, k)\),</span> the <dfn>greatest common divisor</dfn>, for the largest
+	In \(\Z/n\) there is a neat formula. Write <span class="nw">\(\gcd(n, k)\),</span> the <Term t="gcd">greatest common divisor</Term>, for the largest
 	whole number that divides both \(n\) and <span class="nw">\(k\);</span> for example \(\gcd(12, 9) = 3\) and <span class="nw">\(\gcd(12, 5) = 1\).</span> Then the
 	order of \(k\) in \(\Z/n\) is
 	\[ \operatorname{order}(k) = \frac{n}{\gcd(n, k)} . \]
 	(For <span class="nw">\(k \ge 1\),</span> the walk \(0, k, 2k, \dots\) returns to \(0\) the first time it reaches
 	a common multiple of \(k\) and <span class="nw">\(n\),</span> and the
-	smallest such is <span class="nw">\(nk / \gcd(n,k)\),</span> reached after \(n/\gcd(n,k)\) steps; <Cite
-		k="judson2025"
-		loc="Thm 4.1.13"
-		text
-	/> gives a careful proof.) In particular, \(k\) generates all of
+	smallest such is <span class="nw">\(nk / \gcd(n,k)\),</span> reached after \(n/\gcd(n,k)\) steps. The proof comes at the end of this section, as soon as we have <a href="#lem-gcd">the right tool</a> <Cite k="judson2025" loc="Thm 4.1.13" />.) In particular, \(k\) generates all of
 	\(\Z/n\) exactly when <span class="nw">\(\gcd(n, k) = 1\).</span> On a 12-hour clock the generators are <span class="nw">\(1, 5, 7, 11\).</span>
 </p>
 
@@ -953,7 +949,50 @@
 </Proof>
 
 <p>
-	(For \(4\) and \(6\), the proof’s \(n\) is \(2 = \gcd(4, 6)\).) We will need this in the next chapter, where a
+	For \(4\) and \(6\), the proof’s \(n\) is \(2\), and \(2\) is their greatest common divisor. That is no accident, and it gives us
+	a tool that the rest of the book will pick up again and again.
+</p>
+
+<Lemma id="lem-gcd" title="The greatest common divisor is within reach">
+	<p>Let \(m\) and \(n\) be whole numbers, not both \(0\), and let \(d = \gcd(m, n)\).</p>
+	<ol>
+		<li>
+			You can reach \(d\) by steps of \(m\) and \(n\): there are integers \(x\) and \(y\) with \(d = xm + yn\). So every common
+			divisor of \(m\) and \(n\) also divides \(d\).
+		</li>
+		<li>
+			If \(m\) and \(n\) have no common factor (that is, \(d = 1\)) and \(m\) divides a product \(nk\), then \(m\) divides \(k\).
+		</li>
+	</ol>
+</Lemma>
+
+<Proof>
+	<p>
+		The numbers \(xm + yn\), for all integers \(x\) and \(y\), form a subgroup of \(\Z\): add or subtract two of them and you get
+		another. By the theorem this subgroup is \(c\Z\) for some \(c\), and \(c \ge 1\) because \(m\) and \(n\) are in it and are not both \(0\).
+		Both are multiples of \(c\), so \(c\) is a common divisor. But \(c\) is itself one of the numbers \(xm + yn\), so whatever divides
+		both \(m\) and \(n\) divides \(c\) too, and cannot be larger than \(c\). So \(c\) is the greatest common divisor \(d\).
+	</p>
+	<p>
+		For the second part we now have \(1 = xm + yn\). Multiply both sides by \(k\): \(k = xmk + ynk\). The first term is a multiple of
+		\(m\), and so is the second, since \(m\) divides \(nk\). Hence \(m\) divides \(k\).
+	</p>
+</Proof>
+
+<p>
+	This pays three debts. First, <em>primes</em>. If \(p\) is a prime that does not divide \(n\), then \(p\) and \(n\) have no common factor,
+	so if \(p\) divides \(nk\), it must divide \(k\). That is what we used for the clock with \(5\) hours. Second, <em>inverses on a prime
+	clock</em>. For the same \(p\) and \(n\) we have \(1 = xp + yn\), and on a clock with \(p\) hours \(xp\) is \(0\), so \(y \times n = 1\). For
+	\(n = 2\) and \(p = 5\): \(1 = 1\cdot5 + (-2)\cdot2\), and \(-2\) on that clock is \(3\), the inverse we found by hand.
+</p>
+<p>
+	Third, <em>the formula for the order</em>. Let \(d = \gcd(n, k)\) and write \(n = dn'\) and \(k = dk'\); then \(n'\) and \(k'\) have no common
+	factor left. After \(j\) steps the walk \(0, k, 2k, \dots\) stands at \(jk\). It is back at \(0\) when \(n\) divides \(jk\), that is,
+	when \(n'\) divides \(jk'\), and by the lemma that means that \(n'\) divides \(j\). The first such \(j\) is \(n' = n/\gcd(n, k)\).
+</p>
+
+<p>
+	We will need the theorem again in the next chapter, where a
 	subgroup of \(\Z\) is collapsed to zero: since every subgroup is some \(n\Z\), the clocks \(\Z/n\) (and \(\Z\)
 	itself, for \(n = 0\)) are the only possible results.
 </p>
@@ -1139,7 +1178,7 @@
 <KeyIdea title="Remember this pair">
 	<p>
 		In homology, the boundary operation \(\partial\) (read “del” or “boundary”) will be a homomorphism between
-		groups of chains. To an edge from a point \(p\) to a point \(q\) it assigns \(q - p\), “the end minus the start”. Add up the
+		groups of chains. To an edge from a point \(p\) to a point \(q\) it assigns \(q - p\), “the end minus the start”. (Subtracting points sounds odd. For now read \(q - p\) as a note in a list: one \(q\) in, one \(p\) out. The next chapter makes such lists into a group.) Add up the
 		edges of a path, one after the other, and every point in the middle cancels: what is left is the last point
 		minus the first. If the path is a loop, these two are the same point, and the answer is \(0\). So loops are in
 		the kernel.
@@ -1232,8 +1271,7 @@
 
 <p>
 	An isomorphism is a <em>renaming</em>: a way of matching up the elements of \(G\) and \(H\) one for one so
-	that the table of \(G\) becomes the table of <span class="nw">\(H\).</span> (The inverse of an isomorphism is automatically an isomorphism
-	too, so the relationship goes both ways.) Some examples:
+	that the table of \(G\) becomes the table of <span class="nw">\(H\).</span> (The inverse is an isomorphism too, so the relationship goes both ways. Indeed, if \(x = \varphi(a)\) and \(y = \varphi(b)\), then \(xy = \varphi(ab)\), so the inverse sends \(xy\) to \(ab\), the product of what it sends \(x\) and \(y\) to.) Some examples:
 </p>
 
 <ul>
@@ -1244,7 +1282,7 @@
 	<li>
 		<span class="nw">\((\Z/5 \setminus \{0\}, \times) \cong \Z/4\):</span> the powers of \(2\) on a 5-hour clock
 		are <span class="nw">\(2^0 = 1\),</span> <span class="nw">\(2^1 = 2\),</span>
-		<span class="nw">\(2^2 = 4\),</span> <span class="nw">\(2^3 = 8 = 3\),</span> so the renaming \(k \mapsto 2^k\) turns clock <em>addition</em> mod 4 into clock
+		<span class="nw">\(2^2 = 4\),</span> <span class="nw">\(2^3 = 8 = 3\),</span> and \(2^4 = 16 = 1\) brings you home. Since <Ref to="prelude/toolkit" hash="powers">\(2^{a+b} = 2^a \cdot 2^b\)</Ref>, the renaming \(k \mapsto 2^k\) turns clock <em>addition</em> mod 4 into clock
 		<em>multiplication</em> mod 5.
 	</li>
 	<li>
