@@ -249,13 +249,14 @@
 	combine into a \((k+l)\)-form \(\alpha\wedge\beta\). Brackets may be multiplied out (the product is <em>bilinear</em>) and
 	regrouped (it is <em>associative</em>), but changing the order of the factors can cost a sign:
 </p>
-\[ \alpha\wedge\beta = (-1)^{kl}\,\beta\wedge\alpha, \]
-<p>so in particular</p>
+\[ \alpha\wedge\beta = (-1)^{kl}\,\beta\wedge\alpha. \]
+<p>
+	Why \(kl\)? Swapping two neighbouring \(1\)-forms costs one minus sign. Here each of the \(l\) factors of \(\beta\) has to slide past each of the \(k\) factors of \(\alpha\), and that makes \(kl\) swaps. (Figure 4.5.5 plays them one by one.) For two \(1\)-forms we get back what we know,
+</p>
 \[ dx\wedge dy = -\,dy\wedge dx, \qquad dx\wedge dx = 0. \]
 <p>
 	We also met the <Term t="exterior-derivative">exterior derivative</Term> \(d\), and the rule that tells
-	\(d\) how to act on a product. It is called the <em>Leibniz rule</em>, and it is the grown-up version of the product rule
-	\((fg)' = f'g + fg'\) from calculus:
+	\(d\) how to act on a product. It is called the <em>Leibniz rule</em>, and it is the grown-up version of the product rule \((fg)' = f'g + fg'\), the one with <Ref to="cohomology/differential-forms" hash="slopes-and-rates">the growing rectangle</Ref>:
 </p>
 \[ d(\alpha\wedge\beta) = d\alpha\wedge\beta + (-1)^{k}\,\alpha\wedge d\beta \qquad (\alpha \text{ a } k\text{-form}). \]
 <p>
@@ -527,7 +528,7 @@
 
 <p>
 	You have used rings all your life: the integers \(\Z\), the clock numbers \(\Z/n\) (which you can
-	multiply as well as add), the real numbers, polynomials \(\R[x]\), real-valued functions on a set
+	multiply as well as add), the real numbers, <Ref to="prelude/toolkit" hash="polynomials">polynomials</Ref> \(\R[x]\), real-valued functions on a set
 	(multiplied point by point). Square matrices form a ring that is not commutative. The cohomology ring has one
 	extra feature: its elements come with degrees.
 </p>
@@ -557,8 +558,7 @@
 		</li>
 		<li>
 			A continuous map \(f\colon X\to Y\) induces a <dfn>ring homomorphism</dfn>
-			\(f^*\colon H^*(Y)\to H^*(X)\): it respects degrees, sums and products,
-			\(f^*(\alpha\smile\beta)=f^*\alpha\smile f^*\beta\).
+			\(f^*\colon H^*(Y)\to H^*(X)\): it respects degrees, sums and products, \(f^*(\alpha\smile\beta)=f^*\alpha\smile f^*\beta\). For a simplicial map that keeps the order of the vertices the reason is plain: front faces go to front faces and back faces to back faces, so both sides multiply the same two numbers. (The step to all continuous maps we take on trust.)
 		</li>
 		<li>
 			Consequently, homotopy equivalent spaces have isomorphic cohomology rings. And for a smooth
@@ -664,7 +664,7 @@
 	The total depends only on the class of the cochain, because adding a coboundary does not change it:
 	\(\ip{\delta\eta}{[T^2]} = \ip{\eta}{\partial[T^2]} = 0\), since the closed surface has no
 	boundary. Every integer occurs as a total (put \(n\) on one lower triangle and \(0\) on all the other triangles). And since
-	\(H^2(T^2;\Z)\) is itself a copy of \(\Z\), no two classes can then share a total: know the total, and you know the class.
+	\(H^2(T^2;\Z)\) is itself a copy of \(\Z\), no two classes can then share a total. (A homomorphism from \(\Z\) to \(\Z\) multiplies by some whole number \(m\). Ours reaches \(1\), so \(m = \pm1\), and multiplying by \(\pm1\) never merges two numbers.) Know the total, and you know the class.
 	Let \(\gamma\) be the class with \(\ip{\gamma}{[T^2]}=1\), a generator of \(H^2(T^2;\Z)\). Then
 </p>
 \[ \ip{\alpha\smile\beta}{[T^2]} = 1 - 0 = +1, \qquad\text{so}\qquad \alpha\smile\beta = \gamma. \]
@@ -863,7 +863,7 @@
 		and a basis element \(v\) of the second, write the pair as \(u\otimes v\), and allow formal sums of such pairs, with coefficients
 		in \(F\). The isomorphism sends \(u\otimes v\) to \(u\times v\). It is an isomorphism of rings, once pairs are multiplied
 		with the usual sign for changing the order of two factors:
-		\((u\otimes v)(u'\otimes v') = (-1)^{|v||u'|}\,uu'\otimes vv'\), where \(|v|\) and \(|u'|\) are the degrees of \(v\) and \(u'\).
+		\((u\otimes v)(u'\otimes v') = (-1)^{|v||u'|}\,uu'\otimes vv'\), where \(|v|\) and \(|u'|\) are the degrees of \(v\) and \(u'\). On the torus, with \(u\) the generator of \(H^1(S^1)\), this says \((1\otimes u)(u\otimes1) = -\,u\otimes u\), which is our old \(\beta\alpha = -\gamma\).
 		<Cite k="hatcher2002" loc="Theorem 3.15" />
 	</p>
 </Theorem>
@@ -932,7 +932,7 @@
 <Definition title="Truncated polynomial ring">
 	<p>
 		\(\Z/2[x]/(x^{n+1})\) denotes the polynomials in \(x\) with coefficients in \(\Z/2\), where \(x^{n+1}\) and all
-		higher powers are declared to be \(0\). Its elements are sums of \(1, x, x^2, \dots, x^n\).
+		higher powers are declared to be \(0\). Its elements are sums of \(1, x, x^2, \dots, x^n\). You multiply them as you multiply polynomials, count mod \(2\), and strike out the powers that are too high. For \(n = 2\), \((1+x)(1+x) = 1 + 2x + x^2 = 1 + x^2\), and \((1+x^2)(x+x^2) = x + x^2 + x^3 + x^4 = x + x^2\).
 	</p>
 </Definition>
 
@@ -995,8 +995,7 @@
 <p>
 	The projective plane is the first of a family. The real projective space \(\RP^n\) is the set of lines
 	through the origin in \(\R^{n+1}\), and the complex projective space \(\CP^n\) is the set of complex
-	lines through the origin in \(\C^{n+1}\). You built both, cell by cell, in <Ref to="homology/exact-sequences" />. (All you need to
-	know here about complex numbers is that each complex coordinate counts for two real ones, so \(\CP^n\) has real dimension \(2n\).) Their
+	lines through the origin in \(\C^{n+1}\). You built both, cell by cell, in <Ref to="homology/exact-sequences" />. (All you need to know here about <Ref to="homology/exact-sequences" hash="complex-numbers">complex numbers</Ref> is that each complex coordinate counts for two real ones, so \(\CP^n\) has real dimension \(2n\).) Their
 	cohomology rings are as simple as rings can be. We state them without proof <Cite k="hatcher2002" loc="Theorem 3.19" />:
 </p>
 \[ H^*(\RP^n;\Z/2) = \Z/2[x]/(x^{n+1}),\ \ |x|=1, \qquad\qquad H^*(\CP^n;\Z) = \Z[x]/(x^{n+1}),\ \ |x|=2. \]
@@ -1006,7 +1005,7 @@
 	drawn as a “hyperplane”, a copy of \(\RP^{n-1}\) or \(\CP^{n-1}\) sitting inside, and \(x^k\)
 	corresponds to the intersection of \(k\) hyperplanes in general position. That is a projective subspace
 	of codimension \(k\), which means that it has \(k\) dimensions fewer than the whole space (complex dimensions, in the case of
-	\(\CP^n\)). Intersect \(n\) of them and a single point is left.
+	\(\CP^n\)). Intersect \(n\) of them and a single point is left. (Try it in \(\RP^3\). The class \(x\) is drawn as a copy of \(\RP^2\). Two such copies that really cross, and do not coincide, meet in a line; a third one crosses that line in one point. “General position” means just this, that every new hyperplane cuts what is left and never contains it.)
 </p>
 
 <p>

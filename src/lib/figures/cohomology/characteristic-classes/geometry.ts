@@ -195,3 +195,52 @@ export function sectionZeros(vals: number[], twisted: boolean, samples = 720): n
 	}
 	return zs.filter((z) => z < 2 * Math.PI - 1e-9);
 }
+
+// ── the three pairs of slices (the proof of the angle excess on the sphere) ──
+
+/**
+ * The corners of the geodesic triangle with the given angles (in radians), from the cosine rule for
+ * angles: cos a = (cos α + cos β cos γ) / (sin β sin γ), where a is the side opposite α.
+ */
+export function triangleFromAngles(al: number, be: number, ga: number): [V3, V3, V3] {
+	const side = (x: number, y: number, z: number) => Math.acos((Math.cos(x) + Math.cos(y) * Math.cos(z)) / (Math.sin(y) * Math.sin(z)));
+	const b = side(be, ga, al); // from A to C
+	const c = side(ga, al, be); // from A to B
+	return [
+		[0, 1, 0],
+		[Math.sin(c), Math.cos(c), 0],
+		[Math.sin(b) * Math.cos(al), Math.cos(b), Math.sin(b) * Math.sin(al)]
+	];
+}
+
+/**
+ * The slice between the great circles AB and AC, from A to the point opposite: a grid of (nu + 1)(nv + 1)
+ * points of the unit sphere, opened as far as the fraction `open` of the angle at A.
+ */
+export function slicePoints(A: V3, B: V3, C: V3, open = 1, nu = 24, nv = 48): V3[] {
+	const tb = unit(sub(B, scale(A, dot(A, B))));
+	const tc = unit(sub(C, scale(A, dot(A, C))));
+	const nn = sub(tc, scale(tb, dot(tb, tc)));
+	const n = unit(nn);
+	const theta = sphericalAngle(A, B, C) * open;
+	const out: V3[] = [];
+	for (let i = 0; i <= nu; i++) {
+		const phi = (theta * i) / nu;
+		const [cp, sp] = [Math.cos(phi), Math.sin(phi)];
+		for (let j = 0; j <= nv; j++) {
+			const rho = (Math.PI * j) / nv;
+			const [cr, sr] = [Math.cos(rho), Math.sin(rho)];
+			out.push([0, 1, 2].map((k) => cr * A[k] + sr * (cp * tb[k] + sp * n[k])) as V3);
+		}
+	}
+	return out;
+}
+
+/**
+ * The three great circles cut the sphere into eight triangles, one for each choice of signs of A, B, C.
+ * The pair of slices at a corner contains those whose other two signs agree.
+ */
+export const facesOfThreeCircles: V3[] = [1, -1].flatMap((a) => [1, -1].flatMap((b) => [1, -1].map((c): V3 => [a, b, c])));
+export function layers(face: V3, pairs: number): number {
+	return [0, 1, 2].slice(0, pairs).filter((k) => face[(k + 1) % 3] === face[(k + 2) % 3]).length;
+}

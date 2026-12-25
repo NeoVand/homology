@@ -142,7 +142,7 @@
 <p>
 	A sphere with \(g\) handles has Betti numbers \(1, 2g, 1\): that is \(1,0,1\) for the sphere itself and
 	\(1,2,1\) for the torus. The 3-sphere \(S^3\) has \(1,0,0,1\); the 3-dimensional torus \(T^3\) has
-	\(1,3,3,1\); the complex projective plane \(\CP^2\), a four-dimensional space, has \(1,0,1,0,1\). All
+	\(1,3,3,1\); the complex projective plane \(\CP^2\), a four-dimensional space with one cell in each of the dimensions \(0\), \(2\) and \(4\) (<Ref to="homology/exact-sequences" />), has \(1,0,1,0,1\). All
 	palindromes.
 </p>
 
@@ -407,7 +407,7 @@
 	<em>and</em> with the orientation of the manifold. On an oriented surface there is a natural recipe. The dual edge \(e^*\) is the edge
 	\(e\) turned a quarter-turn anticlockwise, and all triangles and all dual faces are oriented anticlockwise. With these choices the
 	boundary matrices of the dual cells are the coboundary matrices of the triangulation, that is, the transposes of its boundary
-	matrices, except that one of the two comes with a minus sign throughout. A minus sign in front of a whole map changes neither its
+	matrices, except that one of the two comes with a minus sign throughout. Check it on one edge. Let \(e\) run east from \(v\) to \(w\), so that \(e^*\) points north. Along \(e\) the indicator of \(v\) falls from \(1\) to \(0\), so \(\delta\mathbf 1_v\) is \(-1\) on \(e\); but the rim of \(v^*\), walked anticlockwise, runs north along \(e^*\), which counts \(+1\). Opposite signs. One degree up, \(\delta\mathbf 1_e\) is \(+1\) on the triangle north of \(e\), whose rim runs along \(e\), and \(-1\) on the triangle south of it; and \(e^*\) ends in the first and starts in the second. Equal signs. A minus sign in front of a whole map changes neither its
 	kernel nor its image, so it does no harm to homology.
 </p>
 
@@ -571,8 +571,7 @@
 
 <p>
 	Does \(D\) make sense for classes? That is settled by the formula
-	\(\partial(\sigma\frown\varphi) = (-1)^p(\partial\sigma\frown\varphi - \sigma\frown\delta\varphi)\) <Cite k="hatcher2002" loc="p. 240" />.
-	Put \([M]\) in place of \(\sigma\). Its boundary is zero, so only the second term is left. If \(\varphi\) is a cocycle, that term is zero
+	\(\partial(\sigma\frown\varphi) = (-1)^p(\partial\sigma\frown\varphi - \sigma\frown\delta\varphi)\) <Cite k="hatcher2002" loc="p. 240" />. (Try it on a triangle with a \(1\)-cochain. The left side is the boundary of \(\varphi_{01}\,[v_1,v_2]\), that is, \(\varphi_{01}(v_2 - v_1)\). On the right, \(\partial\sigma\frown\varphi = (\varphi_{12} - \varphi_{02})\,v_2 + \varphi_{01}\,v_1\) and \(\sigma\frown\delta\varphi = (\varphi_{12} - \varphi_{02} + \varphi_{01})\,v_2\). The difference is \(\varphi_{01}(v_1 - v_2)\), and the sign \((-1)^1\) in front turns it round.) Put \([M]\) in place of \(\sigma\). Its boundary is zero, so only the second term is left. If \(\varphi\) is a cocycle, that term is zero
 	too, and \(D(\varphi)\) is a cycle. And the coboundary of any \(\varphi\) goes to \([M]\frown\delta\varphi\), which the formula says is
 	\(\pm\) a boundary. So \(D\) is defined on classes, \(D\colon H^p(M)\to H_{n-p}(M)\). The modern statement of Poincaré duality is that
 	<strong>this map is an isomorphism</strong>.
@@ -657,8 +656,7 @@
 
 <p>
 	On the torus, write \((p,q)\) for the class \(pa+qb\) of a curve that winds \(p\) times around horizontally and
-	\(q\) times vertically. Straight curves of two classes cross in exactly \(|p_1q_2-p_2q_1|\) points, and all the crossings have the
-	same sign. (A class such as \((2,0)\), whose two numbers have a common factor, is drawn as parallel circles, here two copies of
+	\(q\) times vertically. A signed count adds up when curves are added up, so the brackets may be multiplied out: \[ (p_1a+q_1b)\cdot(p_2a+q_2b) = p_1q_2\,(a\cdot b) + q_1p_2\,(b\cdot a), \] where the terms with \(a\cdot a\) and \(b\cdot b\) are \(0\), \(a\cdot b = 1\) and \(b\cdot a = -1\). Straight curves in fact cross in just \(|p_1q_2-p_2q_1|\) points, all with the same sign. (A class such as \((2,0)\), whose two numbers have a common factor, is drawn as parallel circles, here two copies of
 	\((1,0)\).) So, for all classes,
 </p>
 \[ (p_1,q_1)\cdot(p_2,q_2) = p_1q_2 - p_2q_1 = \det\begin{pmatrix}p_1&q_1\\p_2&q_2\end{pmatrix}. \]
@@ -683,8 +681,7 @@
 		crosses \(\gamma\) from right to left, and that is when \(\gamma\cdot C\) counts \(+1\).
 	</p>
 	<p>
-		For the first formula, use the identity \(\ip{\varphi\smile\psi}{c}=\ip{\psi}{c\frown\varphi}\) with \(c=[M]\), and the fact that the
-		duality map turns the fence of \(C_1\) back into the loop \(C_1\), as we saw on the torus:
+		For the first formula, use the identity \(\ip{\varphi\smile\psi}{c}=\ip{\psi}{c\frown\varphi}\) with \(c=[M]\), and the fact that the duality map turns the fence of \(C_1\) back into the loop \(C_1\). We checked this for the two fences of the torus. In general, \([M]\frown\varphi\) hands the values of a fence to edges that run beside it, so what comes out is the loop again; we take the details on trust <Cite k="hatcher2002" loc="§3.3" />. So
 	</p>
 	\[ \begin{aligned}
 	&\ip{\mathrm{PD}[C_1]\smile\mathrm{PD}[C_2]}{[M]} \\
@@ -734,8 +731,7 @@
 <Definition id="def-intersection-form" title="Intersection form">
 	<p>
 		For a closed oriented \(2m\)-manifold, the <dfn>intersection form</dfn> is the pairing
-		\(Q(\alpha,\beta) = \ip{\alpha\smile\beta}{[M]}\) on \(H^m(M;\Z)\) (modulo torsion), written as a matrix in a
-		basis. By <Term t="graded-commutativity">graded commutativity</Term> it is antisymmetric when \(m\) is odd and symmetric when \(m\) is even, and by
+		\(Q(\alpha,\beta) = \ip{\alpha\smile\beta}{[M]}\) on \(H^m(M;\Z)\) (modulo torsion), written as a matrix in a basis. (The entry in row \(i\), column \(j\) is \(Q\) of the \(i\)-th and the \(j\)-th basis element, and for other elements one multiplies out the brackets. With the matrix \(\begin{pmatrix}0&1\\1&0\end{pmatrix}\), \(Q\) of \((x_1,x_2)\) and \((y_1,y_2)\) is \(x_1y_2 + x_2y_1\).) By <Term t="graded-commutativity">graded commutativity</Term> it is antisymmetric when \(m\) is odd and symmetric when \(m\) is even, and by
 		Poincaré duality it is <dfn>unimodular</dfn>: its determinant is \(\pm1\).
 	</p>
 </Definition>
@@ -748,8 +744,7 @@
 
 <ul>
 	<li>
-		\(\CP^2\): \(H^2=\Z\), and \(Q=(1)\). The generator is dual to a complex projective line inside \(\CP^2\). Two
-		different lines always meet in exactly one point, with sign \(+1\), so a line and a copy of it moved aside meet once.
+		\(\CP^2\): \(H^2=\Z\), and \(Q=(1)\). The generator is dual to a complex projective line inside \(\CP^2\). Two different lines always meet in exactly one point: each is given by one equation in \(\C^3\), and two equations leave one complex line through the origin, which is one point of \(\CP^2\). The sign is always \(+1\), because multiplying by \(i\) gives every complex line its own anticlockwise. So a line and a copy of it moved aside meet once.
 	</li>
 	<li>
 		\(S^2\times S^2\): \(H^2=\Z^2\), dual to the two spheres \(S^2\times\{\text{pt}\}\) and \(\{\text{pt}\}\times S^2\).
@@ -766,7 +761,7 @@
 	real coefficients, until the matrix is diagonal. The <dfn>signature</dfn> of the form is the number of positive entries on the
 	diagonal minus the number of negative ones, and it is the same however you did it. (If you know eigenvalues: count their signs.)
 	The matrix of \(\CP^2\) is diagonal already, and its signature is \(1\). For \(S^2\times S^2\), take the vectors \((1,1)\) and
-	\((1,-1)\) as a new basis. The first gives \(Q=2\) with itself, the second gives \(-2\), and the two give \(0\) with each other. So the
+	\((1,-1)\) as a new basis. The first gives \(Q=1\cdot1+1\cdot1=2\) with itself, the second gives \(-2\), and the two give \(0\) with each other. So the
 	signature is \(1-1=0\).
 </p>
 
@@ -881,9 +876,8 @@
 <h3 id="alexander">Complements: knots in space</h3>
 
 <p>
-	Now take a shape \(K\) sitting inside a sphere \(S^n\) (think of \(S^3\) as ordinary space \(\R^3\) with one point
-	at infinity added) and ask about the space around it, the complement \(S^n\setminus K\). Its
-	homology is determined by the cohomology of \(K\) alone, no matter how \(K\) is tangled up inside.
+	Now take a shape \(K\) sitting inside a sphere \(S^n\) (think of \(S^3\) as ordinary space \(\R^3\) with one point at infinity added, by <Ref to="topology/manifolds" hash="stereographic">stereographic projection</Ref>) and ask about the space around it, the complement \(S^n\setminus K\). Its
+	homology is determined by the cohomology of \(K\) alone, no matter how \(K\) is tangled up inside. In ordinary space it goes like this: the loops in the space around \(K\) are matched with the loops of \(K\), and the pieces of that space, after the first, with the cavities of \(K\).
 </p>
 
 <Theorem label="Theorem (Alexander duality)">
@@ -897,7 +891,7 @@
 <p>
 	The words “locally contractible” rule out infinitely wild sets. A knot tied from finitely many arcs is fine, and so is a surface built
 	from finitely many triangles, or any other finite complex. And reduced cohomology is made like reduced homology:
-	\(\tilde H^0(K)\) has one \(\Z\) less than \(H^0(K)\), so it is zero for a shape in one piece.
+	\(\tilde H^0(K)\) has one \(\Z\) less than \(H^0(K)\), so it is zero for a shape in one piece. We do not prove the theorem here. Why the two degrees \(i\) and \(n-i-1\) should add up to \(n-1\) is explained in a box at the end of this section.
 </p>
 
 <p>

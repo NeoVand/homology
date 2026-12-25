@@ -528,7 +528,7 @@
 		from \(2\) back to \(0\)). For a coboundary, \(h(\delta f) = (f_1 - f_0) + (f_2 - f_1) - (f_2 - f_0) = 0\).
 		Conversely, if \(h(c) = 0\), then \(f = (0, c_{01}, c_{02})\) satisfies \(\delta f = c\). So the coboundaries are
 		the cochains with zero holonomy. And \(h\) reaches every element of \(G\): put it on \(U_{01}\), with \(0\) on the other two
-		overlaps. By the first isomorphism theorem, then, \(h\) gives an isomorphism
+		overlaps. By the <Ref to="foundations/abelian-groups" hash="thm-first-iso">first isomorphism theorem</Ref>, then, all we have to divide out is what \(h\) sends to \(0\), and \(h\) gives an isomorphism
 		\[ \check H^1(\mathcal U; G) = G^3/\im\delta \;\xrightarrow{\;\cong\;}\; G, \qquad [c] \mapsto c_{01} + c_{12} -
 		c_{02}. \]
 	</li>
@@ -910,8 +910,7 @@
 </p>
 
 <p>
-	The logarithm behaves the same way with a different group. The logarithm \(\ln r\) of a positive number \(r\) is the power to which the number \(e \approx 2.718\) must be raised to give \(r\). If powers are to go on adding, then \(e^{\ln r + i\theta} = e^{\ln r}\, e^{i\theta} = r
-	e^{i\theta} = z\), so \(\log z\) has to be \(\ln r + i\theta\), and here \(\theta\) is known only up to full turns.
+	The logarithm behaves the same way with a different group. You met \(\ln\) at the currency market of <Ref to="cohomology/cochains" />: it turns multiplying into adding. A logarithm for complex numbers should do the same. Multiplying complex numbers multiplies the distances \(r\) and adds the angles \(\theta\). So \(\log z = \ln r + i\theta\) does the job, except that \(\theta\) is known only up to full turns. The part \(\ln r\) is an ordinary function and gives no trouble; if you like, forget it and watch \(\theta\) alone.
 </p>
 
 <p>
@@ -937,8 +936,7 @@
 
 <p>
 	Recall from <Ref to="topology/manifolds" /> that an <Term t="orientation">orientation</Term> of a small patch of surface
-	is a choice of which way is “anticlockwise” there; equivalently, by the right-hand rule, a choice of which side the normal
-	arrow points to. Every small patch has two orientations, and orientations restrict to smaller patches, so they
+	is a choice of which way is “anticlockwise” there; equivalently, a choice of one of the two sides of the patch. (Curl the fingers of your right hand the anticlockwise way, and your thumb points to one side. An arrow standing upright on that side is called a <em>normal arrow</em>.) Every small patch has two orientations, and orientations restrict to smaller patches, so they
 	form a sheaf: the <dfn>orientation sheaf</dfn>. A global section is an orientation of the whole surface. So a surface is
 	<Term t="orientable">orientable</Term> if and only if its orientation sheaf has a global section.
 </p>
@@ -1257,13 +1255,13 @@
 <p>
 	A network can even <em>find</em> a global section by itself, with every vertex talking only to its neighbours. Write \(x\) for the list of all
 	the data on the vertices, and let the <dfn>sheaf Laplacian</dfn> be \(L = \delta^{\mathsf T}\delta\), where \(\delta^{\mathsf T}\) is
-	the matrix of \(\delta\) with rows and columns exchanged. The rule is the heat equation \(\frac{dx}{dt} = -Lx\), which gives
+	the matrix of \(\delta\) with rows and columns exchanged. (For a plain graph this was the graph Laplacian of <Ref to="cohomology/cochains" hash="hodge-decomposition" />.) The rule is the heat equation \(\frac{dx}{dt} = -Lx\), which gives
 	the speed at which \(x\) changes. It lets every vertex nudge its value so as to reduce its disagreement with its neighbours, and the
-	total disagreement \(\norm{\delta x}^2\) only ever goes down.
+	total disagreement only ever goes down. That total is the sum of the squares of all the disagreements, and it is written \(\norm{\delta x}^2\).
 </p>
 
 <p>
-	The part of \(x\) that is already a global section (it lies in \(\ker\delta = \ker L\)) never moves,
+	The part of \(x\) that is already a global section (it lies in \(\ker\delta\)) never moves. Nothing else stands still: if \(Lx = 0\), then \(\norm{\delta x}^2 = x\cdot Lx = 0\), and a sum of squares is \(0\) only when every disagreement is \(0\). So \(\ker L = \ker\delta\),
 	and everything else dies away. So the flow settles on the global section closest to the starting data. When every map is the
 	identity, that is consensus: all the vertices end up with the same value. Jakob Hansen and Robert Ghrist call the study of such Laplacians “spectral sheaf theory — an
 	extension of spectral graph theory to cellular sheaves” <Cite k="hansen-ghrist2019" />.
@@ -1356,7 +1354,7 @@
 		</p>
 		<p>
 			(g) is not even a presheaf. Take \(f(x) = \sin(\pi x)\) on \(U = (0,2)\): its integral is \(0\), so \(f\) is a
-			section over \(U\). Its restriction to \(V = (0,1)\) has integral \(2/\pi \neq 0\), so it is not a section over
+			section over \(U\). On \(V = (0,1)\) the function is positive, so its restriction has a positive integral and is not a section over
 			\(V\): there is no restriction map \(F(U)\to F(V)\). Before asking about gluing, always check that the data can be
 			restricted.
 		</p>
@@ -1371,8 +1369,7 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			The cube roots of \(re^{i\theta}\) are \(r^{1/3}e^{i\theta/3}\) times \(1\), \(\omega = e^{2\pi i/3}\) and
-			\(\omega^2\). Following one continuously, the angle \(\theta/3\) grows by \(2\pi/3\) per turn, so one walk multiplies
+			The cube roots of \(re^{i\theta}\) are \(r^{1/3}e^{i\theta/3}\) times \(1\), \(\omega = e^{2\pi i/3}\) and \(\omega^2\). Here \(r^{1/3}\) is the positive number whose cube is \(r\). Following one root continuously, the angle \(\theta/3\) grows by \(2\pi/3\) per turn, so one walk multiplies
 			the root by \(\omega\), two by \(\omega^2\), and three bring it back. The factors \(\varepsilon_{ij}\) are cube roots
 			of \(1\), a group \(\{1,\omega,\omega^2\}\cong\Z/3\) under multiplication. Multiplying the root on one arc by a cube
 			root \(\zeta\) of \(1\) multiplies the product \(\varepsilon_{01}\,\varepsilon_{12}\,\varepsilon_{02}^{-1}\) by

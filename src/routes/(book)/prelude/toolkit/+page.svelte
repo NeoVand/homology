@@ -884,7 +884,7 @@
 	And the area inside? Cut a pizza of radius \(r\) into many thin slices and lay them side by side, point up, point down, point up. You get
 	something that is almost a rectangle. Its height is \(r\), and its width is half the rim, \(\pi r\). The thinner the slices, the better it
 	fits, so the area of a disk is \(\pi r\cdot r = \pi r^2\). For the skin of a ball there is a formula nearly as short,
-	\(4\pi r^2\), four times the disk you see when you cut the ball in half. Archimedes found it, and it is said that he wanted a sphere on his grave because of it. We need it only once, and take it on trust.
+	\(4\pi r^2\), four times the disk you see when you cut the ball in half. Archimedes found it, and it is said that he wanted a sphere on his grave because of it. We need it when we add up curvature over a sphere, late in the book, and take it on trust.
 </p>
 
 <h3 id="cos-and-sin">Cosine and sine</h3>

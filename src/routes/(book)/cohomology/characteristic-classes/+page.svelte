@@ -28,6 +28,8 @@
 	import TurningCurve from '$lib/figures/cohomology/characteristic-classes/TurningCurve.svelte';
 	import SliceSurface from '$lib/figures/cohomology/characteristic-classes/SliceSurface.svelte';
 	import AngleExcess from '$lib/figures/cohomology/characteristic-classes/AngleExcess.svelte';
+	import SphereSlices from '$lib/figures/cohomology/characteristic-classes/SphereSlices.svelte';
+
 	import GaussBonnetSculptor from '$lib/figures/cohomology/characteristic-classes/GaussBonnetSculptor.svelte';
 	import MonopolePatches from '$lib/figures/cohomology/characteristic-classes/MonopolePatches.svelte';
 
@@ -222,8 +224,7 @@
 <p>
 	Local triviality is where the last chapter comes in. Cover the base by open sets \(U_i\) over which the bundle is a
 	product, with coordinates chosen on each. Over a point \(b\) of an overlap \(U_i \cap U_j\) every vector of the fibre is
-	described twice, by a column of coordinates \(x_i\) and by a column \(x_j\), and the two are related by an invertible
-	matrix, \(x_i = g_{ij}(b)\,x_j\), which depends continuously on \(b\). These matrices are the <dfn>transition functions</dfn>
+	described twice, by a column of coordinates \(x_i\) and by a column \(x_j\), and the two are related by an <em>invertible</em> matrix (one that another matrix can undo), \(x_i = g_{ij}(b)\,x_j\), which depends continuously on \(b\). If your axes are your neighbour’s, turned by some angle, then \(g_{ij}(b)\) is a <Ref to="prelude/toolkit" hash="turning">turning matrix</Ref>, and the angle may change as \(b\) moves along the overlap. These matrices are the <dfn>transition functions</dfn>
 	of the bundle. On triple overlaps they satisfy \(g_{ik} = g_{ij}\,g_{jk}\): going from \(k\) to \(i\) directly is the same as
 	going by way of \(j\). That is a Čech cocycle condition, written multiplicatively. (Mind the order of the indices. Here
 	\(g_{ij}\) leads from piece \(j\) to piece \(i\); the signs of <Ref to="cohomology/sheaves" /> led the other way, which for a
@@ -298,8 +299,7 @@
 	<p>
 		Cut the band open along the fibre over one point of the circle, as in the strip of the figure. A section becomes a
 		continuous function \(s\colon[0,2\pi]\to\R\), the height of the curve above the middle, and the upside-down gluing says
-		\(s(2\pi) = -s(0)\). If \(s(0) = 0\) we have found a zero. Otherwise \(s(0)\) and \(s(2\pi)\) have opposite signs, and
-		by the intermediate value theorem the continuous function \(s\) is zero somewhere in between.
+		\(s(2\pi) = -s(0)\). If \(s(0) = 0\) we have found a zero. Otherwise \(s(0)\) and \(s(2\pi)\) have opposite signs, and the continuous function \(s\) is zero somewhere in between: a graph drawn without lifting the pen cannot get from one side of \(0\) to the other without crossing it. (This is the <em>intermediate value theorem</em>, and it rests on the interval being in one piece, as we saw in <Ref to="topology/spaces" />.)
 	</p>
 </Proof>
 
@@ -313,7 +313,7 @@
 <p>
 	There is a cohomology class that tells the two bands apart. Of a transition function of a line bundle only the <em>sign</em>
 	matters topologically: a positive number can be slid to \(1\) without ever meeting \(0\), and a negative one cannot. So a line
-	bundle gives a Čech cocycle of signs \(\pm1\), and its class lives in \(\check H^1(B;\{\pm1\}) = H^1(B;\Z/2)\).
+	bundle gives a Čech cocycle of signs \(\pm1\), and its class lives in \(\check H^1(B;\{\pm1\}) = H^1(B;\Z/2)\). (Write \(0\) for \(+1\) and \(1\) for \(-1\), and multiplying signs becomes adding mod \(2\).)
 </p>
 
 <Definition title="The first Stiefel–Whitney class" id="def-w1">
@@ -437,7 +437,7 @@
 	the new point? Try the plainest field there is: all arrows parallel, no zeros in the plane. On the sphere its flow lines
 	become circles that all leave the missing point on one side and return to it on the other. That is a dipole, of index \(2\). In
 	general the index at infinity is \(2 - w\), where \(w\) is the sum of the indices of the zeros in the plane. (When \(w = 2\)
-	this is \(0\): the field need not vanish at infinity at all.) So however you arrange the zeros, the total on the sphere is \(2\).
+	this is \(0\): the field need not vanish at infinity at all.) So however you arrange the zeros, the total on the sphere is \(2\). So far this is something we have seen in one field and can try in the playground. The reason comes in the next section, with a theorem that knows the total for every surface.
 </p>
 
 <h2 id="poincare-hopf">Poincaré–Hopf: the zeros know the shape</h2>
@@ -566,8 +566,7 @@
 	But why call a number a cohomology class? Two more descriptions of \(e\) show it. The first is an <em>obstruction cocycle</em>.
 	Try to build a nowhere-zero section one cell at a time. Over the vertices and edges of a triangulation it is easy: in a
 	plane you can walk from any nonzero vector to any other without meeting \(0\). Over each triangle the section is
-	already given on the boundary loop, and it extends without zeros across the triangle exactly when its winding number around that loop is
-	\(0\). So every triangle gets a whole number. These numbers form a
+	already given on the boundary loop, and it extends without zeros across the triangle exactly when its winding number around that loop is \(0\). (A loop of nonzero arrows is a loop in the punctured plane. By <Ref to="topology/homotopy" hash="circle">Chapter 2.3</Ref> it can be shrunk there only if it winds \(0\) times, and the shrinking loop sweeps out the triangle.) So every triangle gets a whole number. These numbers form a
 	\(2\)-cochain, in fact a \(2\)-cocycle, and its class is \(e(E)\).
 </p>
 
@@ -624,8 +623,7 @@
 
 <p>
 	This is a one-dimensional preview of Gauss–Bonnet: a local quantity, \(\kappa\), adds up to a topological one. For a
-	polygon, all the turning happens at the corners, and the theorem becomes a school fact: the exterior angles of a convex
-	polygon add up to \(360^\circ\).
+	polygon, all the turning happens at the corners, and the theorem becomes <Ref to="prelude/toolkit" hash="polygons">a fact we packed at the start</Ref>: walk round a convex polygon, and the angles you turn through at the corners, its <em>exterior angles</em>, add up to \(360^\circ\).
 </p>
 
 <h3>Surfaces: two curvatures and their product</h3>
@@ -711,7 +709,7 @@
 	How could the ant measure \(K\)? With triangles. On a surface, the straightest possible paths are called <dfn
 		>geodesics</dfn
 	>; on a sphere they are arcs of great circles, like the routes of long-distance flights. A triangle whose sides are
-	geodesics is a <dfn>geodesic triangle</dfn>. In the plane its angles add up to \(\pi\) (180°). On a sphere they add up to
+	geodesics is a <dfn>geodesic triangle</dfn>. In the plane its angles <Ref to="prelude/toolkit" hash="polygons">add up to</Ref> \(\pi\) (180°). On a sphere they add up to
 	more.
 </p>
 
@@ -742,7 +740,34 @@
 	The symbol \(\iint_T K\,dA\) means: chop \(T\) into tiny pieces, multiply the curvature at each piece by its area, and
 	add up. The result is the <dfn>total curvature</dfn> of \(T\). Gauss wrote that this theorem, “if we mistake not, ought to be counted
 	among the most elegant in the theory of curved surfaces” <Cite k="gauss1827" loc="art. 20" />. Everything that follows grows out
-	of it.
+	of it. For a general surface we quote it without proof. On a sphere you can see it with your own eyes, and all you need is an orange.
+</p>
+
+<p>
+	Take a corner of the triangle, with angle \(\alpha\). The two great circles that cross there meet again at the opposite point of the
+	sphere, and between them they cut out two slices, facing each other like two segments of an orange. How much of the sphere is that? If
+	\(\alpha\) were a half turn, \(\pi\), the two slices together would be the whole sphere. So for the angle \(\alpha\) they are the share
+	\(\alpha/\pi\) of it. The area of the sphere is <Ref to="prelude/toolkit" hash="disk-area">\(4\pi R^2\)</Ref>, so the pair of slices has the area \(4\alpha R^2\). Now cut such a
+	pair at each of the three corners.
+</p>
+
+<Figure num="4.8.8" title="Six slices of an orange" hint="Go step by step · drag to turn the sphere">
+	<SphereSlices />
+	{#snippet caption()}
+		The three great circles cut the sphere into eight triangles. Each step adds the pair of slices at one corner, and the numbers count
+		how many slices lie on each triangle. In the end there is one layer everywhere, except on our triangle and on its twin on the far
+		side of the sphere: turn the sphere and look. There the count is \(3\).
+	{/snippet}
+</Figure>
+
+<p>
+	Count the layers. The six slices cover the whole sphere once, and the triangle \(T\) and its twin twice more. The twin is \(T\) seen through the centre
+	of the sphere, so it has the same area. Altogether the extra layers come to four times the area of \(T\):
+</p>
+\[ 4\alpha R^2 + 4\beta R^2 + 4\gamma R^2 = 4\pi R^2 + 4\cdot\text{area of }T. \]
+<p>
+	Divide everything by \(4R^2\) and take \(\pi\) to the other side: \(\alpha + \beta + \gamma - \pi\) is the area of \(T\) divided by \(R^2\). This is Gauss’s theorem for the
+	sphere, and nobody had to measure a curvature.
 </p>
 
 <History title="A triangle in Hanover">
@@ -758,7 +783,7 @@
 <h2 id="gauss-bonnet">The Gauss–Bonnet theorem</h2>
 
 <p>
-	Now cover a whole closed surface with geodesic triangles and add up Gauss’s formula over all of them. The right-hand
+	Now cover a whole closed surface with geodesic triangles and add up Gauss’s formula over all of them. (If the triangles are small enough, this can always be done. We borrow that fact.) The right-hand
 	sides add up to the total curvature of the surface. On the left, the angles that meet at each vertex fill a full turn,
 	\(2\pi\), so all the angles together come to \(2\pi V\), and the left-hand sides add up to \(2\pi V - \pi F\). A little
 	counting, done in the proof below, turns that into \(2\pi(V - E + F)\). The shape has dropped out, and only the count is left.
@@ -838,7 +863,7 @@
 	region approaches the integral \(\iint K\,dA\) over it <Cite k="crane-ddg" loc="§5.5" />. Now play.
 </p>
 
-<Figure num="4.8.8" title="The Gauss–Bonnet sculptor" hint="Play the deformation · click the surface to push or pull it · drag to rotate">
+<Figure num="4.8.9" title="The Gauss–Bonnet sculptor" hint="Play the deformation · click the surface to push or pull it · drag to rotate">
 	<GaussBonnetSculptor />
 	{#snippet caption()}
 		A sphere made of 20,480 flat triangles (or a torus of 28,800), coloured by curvature, that is, by angle defect per unit area:
@@ -944,9 +969,7 @@
 		<li>isomorphic bundles get the same class;</li>
 		<li>
 			it is <em>natural</em>: if \(f\colon B'\to B\) is a map and \(f^*E\) is the bundle over \(B'\) whose fibre over
-			\(b'\) is the fibre of \(E\) over \(f(b')\), then \(c(f^*E) = f^*c(E)\) (cohomology pulls back, as in <Ref
-				to="cohomology/cohomology-groups"
-			/>);
+			\(b'\) is the fibre of \(E\) over \(f(b')\), then \(c(f^*E) = f^*c(E)\) (cohomology pulls back, as in <Ref to="cohomology/cohomology-groups" />). For example, let \(f\) wrap a circle twice round the core of the Möbius band. Carried along the doubled circle, the fibre makes two half-twists and comes home the right way up, so \(f^*E\) is a cylinder. And on classes \(f^*\) doubles, so \(w_1\) goes to \(2w_1 = 0\). The bundle and its class tell the same story;
 		</li>
 		<li>it vanishes on trivial bundles (at least in positive degrees).</li>
 	</ul>
@@ -1025,9 +1048,7 @@
 
 <p>
 	Take the sphere. Cover it by a northern patch \(U_N\) and a southern patch
-	\(U_S\), each a disk, overlapping in a band around the equator. Over each disk the bundle is trivial (a disk is
-	contractible), so the whole bundle is described by a single transition function on the band. Up to deformation this
-	is a map from the equator to the circle of phases,
+	\(U_S\), each a disk, overlapping in a band around the equator. Over each disk the bundle is trivial: choose coordinates in the fibre over the centre and carry them outwards along the radii, which never meet again, so nothing can clash. So the whole bundle is described by a single transition function on the band. This is a map from the equator to the circle of phases, and by <Ref to="topology/homotopy" hash="thm-pi1-circle">Chapter 2.3</Ref> such a map is known, up to deformation, by the number of times it goes round. The standard one is
 	\[ g_{NS}(\varphi) = e^{in\varphi}, \]
 	where \(\varphi\) is the longitude and \(n\) is the number of times the phase winds around as you go once
 	around the equator. It must be a whole number, because \(g_{NS}\) has to return to its starting value after a full turn.
@@ -1077,14 +1098,13 @@
 			<em>tautological</em> bundle. Choose the vector \((1, z)\) over \(z\); it is never zero. What happens near \(\infty\)? Put
 			\(w = 1/z\), so that \(\infty\) is the point \(w = 0\). The same line contains \((w, 1)\), and our vector is
 			\((1, z) = \frac1w\,(w, 1)\), which grows without bound. So shrink it by the positive factor \(|w|^2\), which does not change its
-			direction. Since \(\tfrac1w|w|^2 = \bar w\) (read “w-bar”, the mirror image of \(w\) in the real axis), it becomes
+			direction. Since \(w\bar w = |w|^2\) (<Ref to="homology/exact-sequences" hash="complex-numbers">remember</Ref> \(\bar w\), read “w-bar”, the mirror image of \(w\) in the real axis), \(\tfrac1w|w|^2 = \bar w\), and it becomes
 			\(\bar w\,(w, 1)\). This is \(0\) at \(\infty\) and nowhere else, and as \(w\) goes once around \(0\), the mirror image \(\bar w\)
 			goes once around <em>backwards</em>. The Chern number is \(-1\).
 		</li>
 	</ul>
 	<p>
-		Every unit vector of \(\C^2\) lies in one of these lines and only one. So the unit vectors of the last bundle fill the whole sphere
-		\(S^3\), and sending each of them to its line is a map \(S^3\to S^2\) whose fibres are circles: the <Ref
+		Every unit vector of \(\C^2\) lies in one of these lines and only one. And the unit vectors of \(\C^2\) are \(S^3\): two complex numbers are four real ones, and “length \(1\)” is the equation of \(S^3\) in \(\R^4\). So the unit vectors of the last bundle fill the whole sphere \(S^3\), and sending each of them to its line is a map \(S^3\to S^2\) whose fibres are circles: the <Ref
 			to="big-picture/horizons"
 			hash="hopf-fibration">Hopf fibration</Ref
 		>. That any two of its circles are linked is one more trace of the twist.
@@ -1130,8 +1150,7 @@
 	the electric field of a point charge:
 	\[ \mathbf B = g\,\frac{\hat{\mathbf r}}{r^2}, \qquad \text{flux through any sphere around it} = 4\pi g. \]
 	Here \(\hat{\mathbf r}\) is the arrow of length \(1\) that points straight out, \(r\) is the distance from the pole, and \(g\) is
-	the strength of the pole. (That is the physicists’ letter; it has nothing to do with the transition functions \(g_{ij}\).) Away
-	from the monopole \(\mathbf B\) has zero divergence, so as a \(2\)-form it is closed. It is a multiple of the closed form on
+	the strength of the pole. (That is the physicists’ letter; it has nothing to do with the transition functions \(g_{ij}\).) The flux is the same through every sphere, because on the sphere of radius \(r\) the field has strength \(g/r^2\) and the area is \(4\pi r^2\), and \(r\) cancels. Away from the monopole \(\mathbf B\) has zero divergence, so as a \(2\)-form it is closed. It is a multiple of the closed form on
 	\(\R^3\setminus\{0\}\) that is not exact, the one you met in <Ref to="cohomology/de-rham" hash="gauss" />.
 </p>
 
@@ -1139,7 +1158,7 @@
 	Quantum mechanics describes magnetism not by \(\mathbf B\) but by a <em>vector potential</em> \(\mathbf A\) with
 	\(\operatorname{curl}\mathbf A = \mathbf B\). And here is the trouble: no such \(\mathbf A\) can exist on a whole sphere around the monopole.
 	If it did,
-	Stokes’ theorem would give \(\iint_{S^2}\mathbf B\cdot d\mathbf S = \iint_{S^2}\operatorname{curl}\mathbf A\cdot d\mathbf S = 0\) (a closed
+	Stokes’ theorem would give \(\iint_{S^2}\mathbf B\cdot\mathbf n\,dA = \iint_{S^2}\operatorname{curl}\mathbf A\cdot\mathbf n\,dA = 0\) (a closed
 	surface has no boundary), contradicting the flux \(4\pi g\).
 </p>
 
@@ -1157,14 +1176,14 @@
 
 <p>
 	What does a particle make of two potentials? In quantum mechanics a particle is described by a complex number at every point, its
-	<em>wavefunction</em> \(\psi\) (the Greek letter psi). The potential shifts the phase of this number. So a particle of charge \(q\)
+	<em>wavefunction</em> \(\psi\) (the Greek letter psi). The angle of this number, its phase, is the small clock hand you met in <Ref to="cohomology/de-rham" hash="aharonov-bohm">the Aharonov–Bohm experiment</Ref>. The potential shifts it. So a particle of charge \(q\)
 	has one wavefunction for each of the two descriptions, and on the overlap they differ by a phase,
 	\(\psi_N = e^{iq\chi/\hbar}\,\psi_S\). Here \(\hbar\), read “h-bar”, is Planck’s constant divided by \(2\pi\), and we use units in
 	which the speed of light is \(1\). You know this pattern. Two patches, two sets of coordinates, a transition function: the
 	wavefunction of the particle is not a function on the sphere but a section of a complex line bundle.
 </p>
 
-<Figure num="4.8.9" title="A monopole in two patches" hint="Change the charge · let it take any value · drag to rotate">
+<Figure num="4.8.10" title="A monopole in two patches" hint="Change the charge · let it take any value · drag to rotate">
 	<MonopolePatches />
 	{#snippet caption()}
 		Field lines stream out of the monopole. The northern patch (violet) and the southern patch (teal) overlap in a band where
@@ -1241,8 +1260,7 @@
 
 <p>
 	In 1982 David Thouless, Mahito Kohmoto, Peter Nightingale and Marcel den Nijs (TKNN) explained the whole numbers for electrons
-	in a crystal <Cite k="tknn1982" />, and the following year Simon recognised their formula as a Chern number. The
-	possible momenta of an electron in a crystal form a torus (the <em>Brillouin zone</em>). The states of the electrons come in bands, and
+	in a crystal <Cite k="tknn1982" />, and the following year Simon recognised their formula as a Chern number. The possible momenta of an electron in a crystal form a torus (the <em>Brillouin zone</em>): the pattern of the crystal repeats, and so does the list of momenta, in two directions, like a square whose opposite sides are glued. The states of the electrons come in bands, and
 	each filled band is a complex line bundle over that torus. The Hall conductance, one divided by the Hall resistance, is
 	\[ \sigma_{xy} = \frac{e^2}{h}\sum_{\text{filled bands}} C_n, \]
 	where \(C_n\) is the Chern number of the \(n\)-th band (signs depend on conventions). In units of \(e^2/h\), a number
@@ -1281,15 +1299,14 @@
 
 <h2 id="exercises">Exercises</h2>
 
-<Exercise level={1} title="Indices by hand">
+<Exercise level={2} title="Indices by hand">
 	<p>
 		Write a vector field \((P, Q)\) in the plane as the complex number \(P + iQ\), and \(z = x + iy\). Find the index at
 		the origin of: (a) \((x, -y)\); (b) \((-y, x)\); (c) \((x^2 - y^2,\ 2xy)\); (d) \((x^2 - y^2,\ -2xy)\).
 	</p>
 	{#snippet hint()}
 		<p>
-			Write each field as \(z\), \(iz\), \(z^2\), \(\bar z\) or \(\bar z^2\) and follow its angle as \(z = e^{it}\) goes
-			around the unit circle.
+			Write each field as \(z\), \(iz\), \(z^2\), \(\bar z\) or \(\bar z^2\) and follow its angle as \(z = e^{it}\) goes around the unit circle. (Open the brackets: \((x+iy)^2 = x^2 - y^2 + 2ixy\). And \(\bar z = x - iy\) is the mirror image of \(z\), so its angle is \(-t\).)
 		</p>
 	{/snippet}
 	{#snippet solution()}
