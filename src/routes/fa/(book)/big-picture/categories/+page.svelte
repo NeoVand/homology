@@ -827,11 +827,11 @@
 		که اثر بدهید جور درمی‌آید <Cite k="hatcher2002" loc="Thm 2A.1" />.
 	</li>
 	<li>
-		<strong>هم‌ریختی رابط.</strong> در دنبالهٔ دقیق بلندِ یک زوج (<Ref to="homology/exact-sequences" />)، <Term t="connecting-homomorphism">هم‌ریختی رابطِ</Term>
-		\(\partial\colon H_n(X,A)\to H_{n-1}(A)\) طبیعی است: برای هر نگاشتِ زوج‌ها مثل \(f\colon(X,A)\to(Y,B)\) این مربع جابه‌جا می‌شود:
+		<strong>هم‌ریختی رابط.</strong> در دنبالهٔ دقیق بلندِ یک جفت (<Ref to="homology/exact-sequences" />)، <Term t="connecting-homomorphism">هم‌ریختی رابطِ</Term>
+		\(\partial\colon H_n(X,A)\to H_{n-1}(A)\) طبیعی است: برای هر نگاشتِ جفت‌ها مثل \(f\colon(X,A)\to(Y,B)\) این مربع جابه‌جا می‌شود:
 		\[ \begin{array}{ccc} H_n(X,A) & \xrightarrow{\;\partial\;} & H_{n-1}(A) \\ {\scriptstyle f_*}\big\downarrow & & \big\downarrow{\scriptstyle f_*} \\ H_n(Y,B) & \xrightarrow[\;\partial\;]{} & H_{n-1}(B) \end{array} \]
-		اینجا دو تابعگون داریم، \((X,A)\mapsto H_n(X,A)\) و \((X,A)\mapsto H_{n-1}(A)\)، که هر دو روی زوج‌های فضاها تعریف شده‌اند، و \(\partial\) تبدیل طبیعیِ بین آن‌هاست. پس هر نگاشتِ
-		زوج‌ها بین دو دنبالهٔ دقیق بلند یک نردبانِ کامل از مربع‌های جابه‌جایی می‌سازد. در فصل بعد با همین نردبان نشان می‌دهیم که همهٔ نظریه‌های همولوژی روی همبافت‌های سلولی یک جواب
+		اینجا دو تابعگون داریم، \((X,A)\mapsto H_n(X,A)\) و \((X,A)\mapsto H_{n-1}(A)\)، که هر دو روی جفت‌های فضاها تعریف شده‌اند، و \(\partial\) تبدیل طبیعیِ بین آن‌هاست. پس هر نگاشتِ
+		جفت‌ها بین دو دنبالهٔ دقیق بلند یک نردبانِ کامل از مربع‌های جابه‌جایی می‌سازد. در فصل بعد با همین نردبان نشان می‌دهیم که همهٔ نظریه‌های همولوژی روی همبافت‌های سلولی یک جواب
 		می‌دهند (<Ref
 			to="big-picture/homological-algebra"
 			hash="thm-uniqueness"
