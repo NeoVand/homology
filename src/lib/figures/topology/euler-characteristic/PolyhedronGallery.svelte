@@ -116,7 +116,7 @@
 			controls={{ autoRotate: true, autoRotateSpeed: 0.7 }}
 			label={t(
 				'A polyhedron with glowing edges and vertices, and its numbers of vertices, edges and faces',
-				'یک چندوجهی با یال‌ها و رأس‌های درخشان، همراه با تعداد رأس‌ها، یال‌ها و وجه‌هایش'
+				'یک چندوجهی که یال‌ها و رأس‌هایش می‌درخشند؛ تعداد رأس‌ها و یال‌ها و وجه‌هایش هم کنارش هست'
 			)}
 		/>
 	</div>
@@ -140,11 +140,11 @@
 			/>
 		</div>
 		<p class="made">{solidFaces(which)}</p>
-		<p class="tip">{t('Tap a count to watch it being counted.', 'روی یکی از عددها بزنید تا شمرده شدنش را ببینید.')}</p>
+		<p class="tip">{t('Tap a count to watch it being counted.', 'روی هر عددی بزنید، جلوی چشمتان می‌شماردش.')}</p>
 	</div>
 </div>
 <div class="bar ui">
-	<Segmented bind:value={which} {options} label={t('Choose a polyhedron', 'انتخاب چندوجهی')} />
+	<Segmented bind:value={which} {options} label={t('Choose a polyhedron', 'یک چندوجهی انتخاب کنید')} />
 </div>
 
 <style>

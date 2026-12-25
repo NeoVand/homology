@@ -24,7 +24,7 @@
 				? t('the sphere', 'کره')
 				: s.n === 1
 					? t('the torus', 'چنبره')
-					: t(`the surface of genus ${s.n}`, `رویهٔ گونهٔ ${num(s.n)}`)
+					: t(`the surface of genus ${s.n}`, `سطحِ گونهٔ ${num(s.n)}`)
 			: s.n === 1
 				? t('the projective plane', 'صفحهٔ تصویری')
 				: s.n === 2
@@ -98,7 +98,7 @@
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
-	<Svg viewBox={vb} maxHeight={vert ? 600 : 345} label={t('A chart of closed surfaces by Euler characteristic and orientability', 'جدول رویه‌های بسته بر حسب مشخصهٔ اویلر و جهت‌پذیری')}>
+	<Svg viewBox={vb} maxHeight={vert ? 600 : 345} label={t('A chart of closed surfaces by Euler characteristic and orientability', 'جدولِ سطح‌های بسته؛ یک طرفش مشخصهٔ اویلر است و طرفِ دیگرش جهت‌پذیر بودن یا نبودن')}>
 		<defs>
 			<radialGradient id="chart-or" gradientUnits="userSpaceOnUse" cx="-9" cy="-11" r="40">
 				<stop offset="0" stop-color="var(--day, #eaf2ff) var(--night, #9cc3ff)" /><stop offset="0.4" stop-color="var(--day, #a9c6f7) var(--night, #4a72bd)" /><stop offset="1" stop-color="var(--day, #5d86d6) var(--night, #16234a)" />
@@ -186,9 +186,9 @@
 		{/if}
 	</Svg>
 	<div class="bar ui">
-		<Button variant="ghost" disabled={chi - 2 < LAST} onclick={() => go('handle')}>{t('Add a handle', 'افزودن یک دسته')}</Button>
-		<Button variant="ghost" disabled={chi - 1 < LAST} onclick={() => go('cap')}>{t('Add a cross-cap', 'افزودن یک کلاهک ضربدری')}</Button>
-		<Button variant="subtle" onclick={() => pick(cells[0])}>{t('Back to the sphere', 'بازگشت به کره')}</Button>
+		<Button variant="ghost" disabled={chi - 2 < LAST} onclick={() => go('handle')}>{t('Add a handle', 'یک دسته اضافه کنید')}</Button>
+		<Button variant="ghost" disabled={chi - 1 < LAST} onclick={() => go('cap')}>{t('Add a cross-cap', 'یک کلاهک ضربدری اضافه کنید')}</Button>
+		<Button variant="subtle" onclick={() => pick(cells[0])}>{t('Back to the sphere', 'برگردید به کره')}</Button>
 	</div>
 	<div class="detail ui" aria-live="polite">
 		<div class="dname"><TeX tex={symbol(picked)} />{t(', ', '، ')}{name(picked)}</div>
@@ -196,15 +196,15 @@
 			{#if step === 'handle'}
 				{#if picked.orientable}
 					{t('One more handle:', 'یک دستهٔ دیگر:')} <TeX tex="\chi" />
-					{t('goes down by 2, and the surface is still orientable.', '۲ واحد کم شد و رویه هنوز جهت‌پذیر است.')}
+					{t('goes down by 2, and the surface is still orientable.', '۲ تا کم شد و سطح هنوز جهت‌پذیر است.')}
 				{:else}
 					{t('One more handle:', 'یک دستهٔ دیگر:')} <TeX tex="\chi" />
-					{t('goes down by 2. Beside a cross-cap, a handle is worth two cross-caps.', '۲ واحد کم شد. کنارِ کلاهک ضربدری، هر دسته به اندازهٔ دو کلاهک می‌ارزد.')}
+					{t('goes down by 2. Beside a cross-cap, a handle is worth two cross-caps.', '۲ تا کم شد. کنارِ یک کلاهک ضربدری، هر دسته به اندازهٔ دو کلاهک می‌ارزد.')}
 				{/if}
 			{:else if step === 'cap'}
 				{#if from?.orientable}
 					{t('A cross-cap:', 'یک کلاهک ضربدری:')} <TeX tex="\chi" />
-					{t('goes down by 1, and now the surface is non-orientable for good.', '۱ واحد کم شد و رویه دیگر جهت‌ناپذیر است، برای همیشه.')}
+					{t('goes down by 1, and now the surface is non-orientable for good.', '۱ تا کم شد. سطح از اینجا به بعد جهت‌ناپذیر است و راهِ برگشتی هم ندارد.')}
 					{#if from.n > 0}
 						{t(
 							`Beside the cross-cap, ${from.n === 1 ? 'the handle counts' : `the ${from.n} handles count`} as ${2 * from.n} more cross-caps.`,
@@ -212,11 +212,11 @@
 						)}
 					{/if}
 				{:else}
-					{t('One more cross-cap:', 'یک کلاهک ضربدریِ دیگر:')} <TeX tex="\chi" /> {t('goes down by 1.', '۱ واحد کم شد.')}
+					{t('One more cross-cap:', 'یک کلاهک ضربدریِ دیگر:')} <TeX tex="\chi" /> {t('goes down by 1.', '۱ تا کم شد.')}
 				{/if}
 			{:else if picked.orientable}
 				{#if isFa()}
-					جهت‌پذیر، {picked.n === 0 ? 'بی‌دسته' : `با ${num(picked.n)} دسته`}:
+					جهت‌پذیر، {picked.n === 0 ? 'بدون دسته' : `با ${num(picked.n)} دسته`}:
 				{:else}
 					Orientable, with {picked.n === 0 ? 'no handles' : picked.n === 1 ? '1 handle' : `${picked.n} handles`}:
 				{/if}
@@ -232,9 +232,9 @@
 		</p>
 		<p class="drow dim">
 			{#if loops === 0}
-				{t('One point and one disk, whose whole rim is pulled together onto the point:', 'یک نقطه و یک قرص که همهٔ لبه‌اش در آن نقطه جمع شده است:')}
+				{t('One point and one disk, whose whole rim is pulled together onto the point:', 'یک نقطه و یک قرص که همهٔ لبه‌اش را در آن نقطه جمع کرده‌ایم:')}
 			{:else if isFa()}
-				یک نقطه، {num(loops)} طوقه و یک قرص که در امتداد <TeX tex={word(picked)} /> چسبیده است:
+				یک نقطه، {num(loops)} حلقه و یک قرص که لبه‌اش را از روی کلمهٔ <TeX tex={word(picked)} /> چسبانده‌ایم:
 			{:else}
 				One point, {loops} {loops === 1 ? 'loop' : 'loops'} and one disk, glued along <TeX tex={word(picked)} />:
 			{/if}

@@ -88,63 +88,63 @@
 		...order.map((r, i) =>
 			t(
 				`Remove triangle ${i + 1} of 9 (${r.kind === 'one' ? 'one outer edge' : 'two outer edges'})`,
-				`برداشتن مثلث ${num(i + 1)} از ۹ (${r.kind === 'one' ? 'با یک یال بیرونی' : 'با دو یال بیرونی'})`
+				`مثلث ${num(i + 1)} از ۹ را بردارید (${r.kind === 'one' ? 'یک یالش بیرون است' : 'دو یالش بیرون است'})`
 			)
 		),
-		t('One triangle is left', 'یک مثلث مانده است')
+		t('One triangle is left', 'یک مثلث ماند')
 	]);
 	const message = $derived.by(() => {
 		if (mode === 'free') {
 			if (now.pieces > 1)
 				return say(
 					`The network has fallen into ${now.pieces} pieces, and V − E + F = ${chi}: it has begun to count the pieces. This is the trap in the proof. Undo, and keep the network in one piece.`,
-					`شبکه ${num(now.pieces)} تکه شده و V − E + F = ${chi} است: حالا دارد تکه‌ها را می‌شمارد. دامِ اثبات همین است. به عقب برگردید و شبکه را یک‌تکه نگه دارید.`
+					`شبکه ${num(now.pieces)} تکه شده و V − E + F = ${chi} است: حالا دارد تکه‌ها را می‌شمارد. تلهٔ اثبات همین است. برگردید و نگذارید شبکه از هم جدا شود.`
 				);
 			if (now.pinched)
 				return say(
 					'Careful! V − E + F is still 1, but two parts now hang together at a single corner. Take away the wrong triangle at that corner, and the network falls apart.',
-					'مواظب باشید: V − E + F هنوز ۱ است، ولی حالا دو بخشِ شبکه فقط از یک گوشه به هم آویزان‌اند. اگر در آن گوشه مثلثِ نادرستی را بردارید، شبکه از هم جدا می‌شود.'
+					'مواظب باشید! V − E + F هنوز ۱ است، ولی حالا دو قسمتِ شبکه فقط از یک گوشه به هم آویزان‌اند. اگر آنجا مثلثِ اشتباهی را بردارید، شبکه از هم جدا می‌شود.'
 				);
 			if (view.F === 1)
-				return say('One triangle is left, and 3 − 3 + 1 = 1. Your order works too. Try another one!', 'یک مثلث مانده و 3 − 3 + 1 = 1 است. ترتیبِ شما هم جواب داد. یکی دیگر را امتحان کنید!');
+				return say('One triangle is left, and 3 − 3 + 1 = 1. Your order works too. Try another one!', 'یک مثلث ماند: 3 − 3 + 1 = 1. ترتیبِ شما هم جواب داد. یک ترتیبِ دیگر را هم امتحان کنید!');
 			const g = view.ghost;
-			if (!g) return say('Tap a triangle that has an edge on the outside, and take the network apart. Can you make V − E + F change?', 'روی مثلثی بزنید که یالی رو به بیرون دارد، و شبکه را کم‌کم بردارید. می‌توانید کاری کنید که V − E + F عوض شود؟');
+			if (!g) return say('Tap a triangle that has an edge on the outside, and take the network apart. Can you make V − E + F change?', 'روی مثلثی بزنید که یک یالش رو به بیرون است و شبکه را یکی‌یکی جمع کنید. می‌توانید کاری کنید که V − E + F عوض شود؟');
 			return g.corners.length === 0
-				? say('You lost one edge and one triangle: no change.', 'یک یال و یک مثلث کم شد: V − E + F عوض نشد.')
+				? say('You lost one edge and one triangle: no change.', 'یک یال و یک مثلث کم شد: هیچ فرقی نکرد.')
 				: g.corners.length === 1
-					? say('You lost two edges, the corner between them and one triangle: −1 + 2 − 1 = 0, no change.', 'دو یال، گوشهٔ میانشان و یک مثلث کم شد: −1 + 2 − 1 = 0، پس V − E + F عوض نشد.')
+					? say('You lost two edges, the corner between them and one triangle: −1 + 2 − 1 = 0, no change.', 'دو یال و گوشهٔ بینشان و یک مثلث کم شد: −1 + 2 − 1 = 0. هیچ فرقی نکرد.')
 					: g.corners.length === 2
-						? say('You lost three edges, two corners and one triangle: −2 + 3 − 1 = 0, no change.', 'سه یال، دو گوشه و یک مثلث کم شد: −2 + 3 − 1 = 0، پس V − E + F عوض نشد.')
-						: say('That was a whole piece: three corners, three edges and one triangle. V − E + F is back to 1.', 'این یک تکهٔ کامل بود: سه گوشه، سه یال و یک مثلث. V − E + F دوباره ۱ شد.');
+						? say('You lost three edges, two corners and one triangle: −2 + 3 − 1 = 0, no change.', 'سه یال و دو گوشه و یک مثلث کم شد: −2 + 3 − 1 = 0. هیچ فرقی نکرد.')
+						: say('That was a whole piece: three corners, three edges and one triangle. V − E + F is back to 1.', 'یک تکهٔ کامل را برداشتید: سه گوشه، سه یال و یک مثلث. V − E + F دوباره ۱ شد.');
 		}
 		if (step === 0)
 			return say(
 				'A cube has 8 vertices, 12 edges and 6 faces. We will show that V\u00a0−\u00a0E\u00a0+\u00a0F\u00a0=\u00a02 by taking the front face away and then changing what is left in steps that never change V\u00a0−\u00a0E\u00a0+\u00a0F.',
-				'مکعب ۸ رأس، ۱۲ یال و ۶ وجه دارد. برای نشان دادنِ اینکه V − E + F = 2 است، وجه جلویی را برمی‌داریم و باقی‌مانده را گام به گام طوری تغییر می‌دهیم که V − E + F هرگز عوض نشود.'
+				'مکعب ۸ رأس، ۱۲ یال و ۶ وجه دارد. می‌خواهیم نشان بدهیم V − E + F = 2 است. وجه جلویی را برمی‌داریم و بقیه را قدم‌به‌قدم ساده می‌کنیم، با قدم‌هایی که V − E + F را هیچ‌وقت عوض نمی‌کنند.'
 			);
 		if (step === 1)
 			return say(
 				'Take the front face away, pull the hole wide open and lay the other five faces flat. Only one face is gone, so now V − E + F = 2 − 1 = 1. The missing face has become the outside.',
-				'وجه جلویی را بردارید، دهانهٔ باز را از هر طرف بکشید و پنج وجهِ دیگر را روی صفحه پهن کنید. تنها یک وجه کم شده، پس حالا V − E + F = 2 − 1 = 1 است. وجهِ برداشته‌شده به بیرونِ شبکه تبدیل شده است.'
+				'وجه جلویی را بردارید، دهانه را از همه طرف بکشید و پنج وجهِ دیگر را پهن کنید. فقط یک وجه کم شده، پس حالا V − E + F = 2 − 1 = 1 است. وجهی که برداشتیم شده است بیرونِ شبکه.'
 			);
 		if (step === 2)
 			return say(
 				'Draw one diagonal across each face. Every diagonal adds one edge and splits one face into two: E goes up by 1 and F goes up by 1, so V − E + F does not change.',
-				'در هر وجه یک قطر بکشید. هر قطر یک یال اضافه می‌کند و یک وجه را دو تا می‌کند: E یکی بیشتر می‌شود و F هم یکی، پس V − E + F عوض نمی‌شود.'
+				'در هر وجه یک قطر بکشید. هر قطر یک یالِ تازه است و یک وجه را هم دو تا می‌کند: E یکی بالا می‌رود و F هم یکی، پس V − E + F عوض نمی‌شود.'
 			);
 		if (step < nSteps - 1)
 			return order[step - 3].kind === 'one'
 				? say(
-						'Remove a triangle with one edge on the outside: we lose that edge and the triangle. E and F both go down by 1 — no change to V − E + F.',
-						'مثلثی را بردارید که یک یالش رو به بیرون است: همان یال و خودِ مثلث کم می‌شوند. E و F هر کدام یکی کمتر می‌شوند و V − E + F عوض نمی‌شود.'
+						'Remove a triangle with one edge on the outside: we lose that edge and the triangle. E and F both go down by 1, so V − E + F does not change.',
+						'مثلثی را بردارید که یک یالش رو به بیرون است: همان یال و خودِ مثلث کم می‌شود. E و F هر دو یکی پایین می‌آیند، پس V − E + F عوض نمی‌شود.'
 					)
 				: say(
 						'Remove a triangle with two edges on the outside: we lose those two edges, the corner where they meet, and the triangle. V goes down by 1, E by 2 and F by 1, so V − E + F changes by −1 + 2 − 1 = 0.',
-						'مثلثی را بردارید که دو یالش رو به بیرون است: آن دو یال، گوشه‌ای که در آن به هم می‌رسند و خودِ مثلث کم می‌شوند. V یکی، E دو تا و F یکی کمتر می‌شود، پس تغییرِ V − E + F برابر است با −1 + 2 − 1 = 0.'
+						'مثلثی را بردارید که دو یالش رو به بیرون است: آن دو یال، گوشهٔ بینشان و خودِ مثلث کم می‌شود. V یکی، E دو تا و F یکی پایین می‌آید، پس تغییرِ V − E + F می‌شود −1 + 2 − 1 = 0.'
 					);
 		return say(
 			'One triangle is left: 3 − 3 + 1 = 1. Every step kept V − E + F the same, so the flat network had V − E + F = 1 all along, and the cube, with its face put back, has V − E + F = 1 + 1 = 2.',
-			'یک مثلث مانده است: 3 − 3 + 1 = 1. هیچ گامی V − E + F را عوض نکرد، پس مقدار آن برای شبکهٔ پهن‌شده از همان اول ۱ بود، و برای مکعب، وقتی وجهش را سر جایش برگردانیم، V − E + F = 1 + 1 = 2 است.'
+			'یک مثلث ماند: 3 − 3 + 1 = 1. در هیچ قدمی V − E + F عوض نشد، پس برای شبکهٔ تخت از همان اول ۱ بوده. وجهِ مکعب را که سر جایش برگردانیم، می‌شود V − E + F = 1 + 1 = 2.'
 		);
 	});
 
@@ -157,7 +157,7 @@
 		const p = cauchyScene(
 			ctx,
 			{ front: () => (step = 1), tri: remove, hover: (i) => (hot = i) },
-			{ front: t('take me away', 'مرا بردارید'), outside: t('outside = the missing face', 'بیرون = وجهِ برداشته‌شده') }
+			{ front: t('take me away', 'من را بردارید'), outside: t('outside = the missing face', 'بیرون = وجهی که برداشتیم') }
 		);
 		picture = p;
 		return {
@@ -178,12 +178,12 @@
 		{setup}
 		height={narrow ? 422 : 410}
 		camera={{ position: from, target: [0, 0, 0], fov: 19.3 }}
-		label={t("Cauchy's proof of Euler's formula carried out on a cube that can be turned", 'اثبات کوشی برای فرمول اویلر، روی مکعبی که می‌توان آن را چرخاند')}
+		label={t("Cauchy's proof of Euler's formula carried out on a cube that can be turned", 'اثبات کوشی برای فرمول اویلر، روی مکعبی که می‌شود چرخاندش')}
 	/>
 	{#if loose.length}
 		<div class="sr-only" bind:this={keys}>
 			{#each loose as i (i)}
-				<button type="button" onfocus={() => (hot = i)} onblur={() => (hot = null)} onclick={() => removeByKey(i)}>{t(`Take triangle ${i + 1} away`, `برداشتن مثلث ${num(i + 1)}`)}</button>
+				<button type="button" onfocus={() => (hot = i)} onblur={() => (hot = null)} onclick={() => removeByKey(i)}>{t(`Take triangle ${i + 1} away`, `مثلث ${num(i + 1)} را بردارید`)}</button>
 			{/each}
 		</div>
 	{/if}
@@ -193,7 +193,7 @@
 				tex={`\\textcolor{#f2d08f}{V} - \\textcolor{#5fd6cf}{E} + \\textcolor{#a493ff}{F} = ${view.V} - ${view.E} + ${view.F} = ${chi === 1 || !flat ? chi : `\\textcolor{#f28db6}{${chi}}`}`}
 			/>
 			{#if flat && chi === 1}<span class="plus"
-					>{t('with the missing face,', 'با وجهِ برداشته‌شده،')} <TeX tex="1 + 1 = 2" /></span
+					>{t('with the missing face,', 'با وجهی که برداشتیم،')} <TeX tex="1 + 1 = 2" /></span
 				>{/if}
 		</div>
 		<p class="msg">{message}</p>
@@ -204,16 +204,16 @@
 		bind:value={mode}
 		onchange={choose}
 		options={[
-			{ value: 'proof', label: t('Follow the proof', 'گام‌های اثبات') },
+			{ value: 'proof', label: t('Follow the proof', 'قدم‌های اثبات') },
 			{ value: 'free', label: t('Remove them yourself', 'خودتان بردارید') }
 		]}
-		label={t('How to go through the proof', 'شیوهٔ پیش رفتن در اثبات')}
+		label={t('How to go through the proof', 'اثبات را چطور جلو ببریم')}
 	/>
 	{#if mode === 'proof'}
 		<StepControls bind:step count={nSteps} {labels} interval={2600} />
 	{:else}
 		<div class="btns">
-			<Button variant="ghost" disabled={!taken.length} onclick={() => (taken = taken.slice(0, -1))}>{t('Undo', 'یک گام به عقب')}</Button>
+			<Button variant="ghost" disabled={!taken.length} onclick={() => (taken = taken.slice(0, -1))}>{t('Undo', 'یک قدم به عقب')}</Button>
 			<Button variant="subtle" disabled={!taken.length} onclick={() => (taken = [])}>{t('Start again', 'از نو')}</Button>
 		</div>
 	{/if}

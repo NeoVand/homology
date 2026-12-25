@@ -96,11 +96,11 @@
 	});
 	const nTeal = $derived(teal.filter(Boolean).length);
 	const nViolet = $derived(cubeEdges.length - nTeal);
-	const say = (i: number) => (tree[i] ? t('Edge of the teal tree', 'یال درخت فیروزه‌ای') : t('Edge that is not in the tree', 'یالی که در درخت نیست'));
+	const say = (i: number) => (tree[i] ? t('Edge of the teal tree', 'یالِ درختِ فیروزه‌ای') : t('Edge that is not in the tree', 'یالی که در درخت نیست'));
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
-	<Svg viewBox="60 12 480 406" maxHeight={430} label={t('The flattened cube with a spanning tree of its vertices and the dual tree of its faces', 'مکعبِ پهن‌شده با درختی فراگیر روی رأس‌ها و درختِ دوگان روی وجه‌هایش')}>
+	<Svg viewBox="60 12 480 406" maxHeight={430} label={t('The flattened cube with a spanning tree of its vertices and the dual tree of its faces', 'مکعبِ پهن‌شده، با یک درخت فراگیر روی رأس‌هایش و درختِ دوگان روی وجه‌هایش')}>
 		<rect x={ringRect.x} y={ringRect.y} width={ringRect.w} height={ringRect.h} rx="26" class="ring" />
 		<text x={ringRect.x + 16} y={ringRect.y - 7} text-anchor="start" class="ringlbl" style="font-size:{12.5 * k}px !important">{t('the outside face', 'وجهِ بیرونی')}</text>
 		{#if extra !== null}<polygon points={loopPath} class="fence" />{/if}
@@ -147,7 +147,7 @@
 	<div class="readout ui" aria-live="polite">
 		<div class="eq">
 			<span class="teal">{t(`${nTeal} teal edges`, `${num(nTeal)} یال فیروزه‌ای`)}</span>
-			+ <span class="violet">{t(`${nViolet} crossed edges`, `${num(nViolet)} یال با مسیر بنفش`)}</span>
+			+ <span class="violet">{t(`${nViolet} crossed edges`, `${num(nViolet)} یال که مسیری از رویشان رد شده`)}</span>
 			<span class="nw">= {t('12 edges', '۱۲ یال')}</span>
 		</div>
 		<div class="eq2" class:ltr={extra === null}>
@@ -156,25 +156,25 @@
 				<span class="nw"><TeX tex={`E = (V - 1) + (F - 1)`} /></span>
 				<span class="nw"><TeX tex={`\\Longrightarrow\\; V - E + F = 2`} /></span>
 			{:else}
-				<span class="nw"><TeX tex={`${nTeal} = V`} />{t(', one too many for a tree', '، یکی بیشتر از یال‌های یک درخت')}</span>
+				<span class="nw"><TeX tex={`${nTeal} = V`} />{t(', one too many for a tree', '، برای درخت یکی زیاد است')}</span>
 			{/if}
 		</div>
 		<p class="msg">
 			{#if extra !== null}
 				{#if isFa()}
-					این یال یک <span class="gold">طوقهٔ طلایی</span> را می‌بندد. طوقه مثل حصار است: {fenced.size === 1
-						? 'وجهِ درونش از بیرون جدا افتاده'
-						: `${num(fenced.size)} وجهِ درونش از بیرون جدا افتاده‌اند`} و درختِ بنفش دو تکه شده است. روی هر یالِ طوقه بزنید تا برداشته شود؛ آن‌وقت هر دو دوباره درخت‌اند.
+					این یال یک <span class="gold">حلقهٔ طلایی</span> می‌بندد. حلقه مثل حصار است: {fenced.size === 1
+						? 'وجهی که داخلش مانده'
+						: `${num(fenced.size)} وجهی که داخلش مانده‌اند`} دیگر به بیرون راه ندارد و درختِ بنفش دو تکه شده است. روی هر یالِ حلقه که بزنید برداشته می‌شود و هر دو دوباره درخت می‌شوند.
 				{:else}
 					This edge closes a <span class="gold">gold loop</span>. The loop is a fence: {fenced.size === 1 ? 'the face' : `the ${fenced.size} faces`} inside {fenced.size === 1
 						? 'is'
 						: 'are'} cut off from the outside, and the violet tree has fallen in two. Tap any edge of the loop to take it away, and both are trees again.
 				{/if}
 			{:else if isFa()}
-				فیروزه‌ای: درختی فراگیر که با ۷ یال به هر ۸ گوشه می‌رسد و طوقه‌ای ندارد. بنفش: مسیرهایی که از روی یال‌های باقی‌مانده می‌گذرند و ۶ وجه را
-				(بیرون هم یکی از آن‌هاست) با ۵ یال به شکل یک درخت به هم وصل می‌کنند. روی یکی از یال‌های خاکستری بزنید.
+				فیروزه‌ای: یک درخت فراگیر که با ۷ یال به هر ۸ گوشه می‌رسد و حلقه ندارد. بنفش: مسیرهایی که از روی بقیهٔ یال‌ها رد می‌شوند و ۶ وجه را (بیرون هم
+				یکی از آن‌هاست) با ۵ یال به هم وصل می‌کنند؛ این هم یک درخت است. روی یک یالِ خاکستری بزنید.
 			{:else}
-				Teal: a spanning tree — it reaches all 8 corners, with no loops, using 7 edges. Violet: paths across the edges it leaves out, joining the 6
+				Teal: a spanning tree, which reaches all 8 corners with 7 edges and no loops. Violet: paths across the edges it leaves out, joining the 6
 				faces (the outside counts) into a tree with 5 edges. Tap a grey edge.
 			{/if}
 		</p>
@@ -187,7 +187,7 @@
 			seed += 1;
 			tree = randomTree(seed);
 			extra = null;
-		}}>{t('Another spanning tree', 'یک درخت فراگیر دیگر')}</Button
+		}}>{t('Another spanning tree', 'یک درختِ فراگیرِ دیگر')}</Button
 	>
 </div>
 

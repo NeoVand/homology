@@ -155,9 +155,9 @@
 	}
 
 	const tools = $derived([
-		{ value: 'split-edge' as Move, label: t('Split an edge', 'نصف کردن یال') },
-		{ value: 'diagonal' as Move, label: t('Cut a face', 'بریدن وجه') },
-		{ value: 'star' as Move, label: t('Vertex in a face', 'رأسی درون وجه') }
+		{ value: 'split-edge' as Move, label: t('Split an edge', 'یال را نصف کنید') },
+		{ value: 'diagonal' as Move, label: t('Cut a face', 'وجه را ببُرید') },
+		{ value: 'star' as Move, label: t('Vertex in a face', 'رأس داخلِ وجه') }
 	]);
 	const did = $derived(
 		last === null
@@ -165,8 +165,8 @@
 			: last.what === 'split-edge'
 				? t('You split an edge:', 'یک یال را نصف کردید:')
 				: last.what === 'diagonal'
-					? t('You cut a face along a diagonal:', 'یک وجه را در امتداد یک قطر بریدید:')
-					: t('You added a vertex inside a face:', 'یک رأس درون یک وجه گذاشتید:')
+					? t('You cut a face along a diagonal:', 'یک وجه را از روی قطرش بریدید:')
+					: t('You added a vertex inside a face:', 'داخلِ یک وجه یک رأس گذاشتید:')
 	);
 	const net = $derived(last ? last.dV - last.dE + last.dF : 0);
 	const sign = (x: number) => (x > 0 ? `+${x}` : `${x}`);
@@ -181,7 +181,7 @@
 			controls={{ autoRotate: false }}
 			label={t(
 				'A cube that you can subdivide by tapping its edges and faces, with its numbers of vertices, edges and faces',
-				'مکعبی که با زدن روی یال‌ها و وجه‌هایش می‌توانید ریزترش کنید، همراه با تعداد رأس‌ها، یال‌ها و وجه‌هایش'
+				'مکعبی که روی یال‌ها و وجه‌هایش می‌زنید تا ریزتر شود؛ تعداد رأس‌ها و یال‌ها و وجه‌هایش هم کنارش هست'
 			)}
 		/>
 	</div>
@@ -198,19 +198,19 @@
 			<div class="delta">
 				{did}
 				<TeX tex={`\\Delta V = ${sign(last.dV)},\\ \\Delta E = ${sign(last.dE)},\\ \\Delta F = ${sign(last.dF)}`} />{t(',', '،')}
-				<span class="ok">{net === 0 ? t('so V − E + F stays the same.', isolateMath('پس V − E + F همان می‌ماند.')) : t(`so V − E + F changes by ${net}.`, isolateMath(`پس V − E + F به اندازهٔ ${net} عوض می‌شود.`))}</span>
+				<span class="ok">{net === 0 ? t('so V − E + F stays the same.', isolateMath('پس V − E + F همان است که بود.')) : t(`so V − E + F changes by ${net}.`, isolateMath(`پس تغییرِ V − E + F می‌شود ${net}.`))}</span>
 			</div>
 		{:else}
-			<div class="delta dim">{t('Choose a move, then tap an edge or a face of the cube. Drag to turn it.', 'یک حرکت را انتخاب کنید و بعد روی یک یال یا وجهِ مکعب بزنید. برای چرخاندن، مکعب را بکشید.')}</div>
+			<div class="delta dim">{t('Choose a move, then tap an edge or a face of the cube. Drag to turn it.', 'یک کار انتخاب کنید و روی یک یال یا وجهِ مکعب بزنید. با کشیدن می‌چرخد.')}</div>
 		{/if}
-		{#if stuck}<div class="note">{t('That face is already a triangle: it has no diagonal. Try another face, or another move.', 'این وجه از پیش مثلث است و قطری ندارد. وجه یا حرکتِ دیگری را امتحان کنید.')}</div>{/if}
+		{#if stuck}<div class="note">{t('That face is already a triangle: it has no diagonal. Try another face, or another move.', 'این وجه خودش مثلث است و قطر ندارد. سراغ یک وجهِ دیگر یا یک کارِ دیگر بروید.')}</div>{/if}
 	</div>
 </div>
 <div class="bar ui">
-	<Segmented bind:value={tool} options={tools} label={t('Subdivision move', 'حرکت زیرتقسیم')} />
+	<Segmented bind:value={tool} options={tools} label={t('Subdivision move', 'چطور ریزترش کنیم')} />
 	<div class="btns">
-		<Button variant="ghost" onclick={randomMoves} disabled={busy}>{t('Ten random moves', 'ده حرکت تصادفی')}</Button>
-		<Button variant="subtle" onclick={undo} disabled={!history.length}>{t('Undo', 'یک گام به عقب')}</Button>
+		<Button variant="ghost" onclick={randomMoves} disabled={busy}>{t('Ten random moves', 'ده حرکتِ شانسی')}</Button>
+		<Button variant="subtle" onclick={undo} disabled={!history.length}>{t('Undo', 'یک قدم به عقب')}</Button>
 		<Button
 			variant="subtle"
 			onclick={() => {

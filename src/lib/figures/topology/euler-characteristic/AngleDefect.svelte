@@ -35,7 +35,7 @@
 		frame
 			? [
 					{ value: 'outer', label: t('Outer corner', 'گوشهٔ بیرونی') },
-					{ value: 'inner', label: t('Corner at the tunnel', 'گوشهٔ دهانهٔ تونل') }
+					{ value: 'inner', label: t('Corner at the tunnel', 'گوشهٔ تونل') }
 				]
 			: convex.map((k) => ({ value: k, label: solidName(k) }))
 	);
@@ -284,19 +284,19 @@
 		height={narrow ? 500 : 350}
 		camera={{ position: [0, FAR * Math.sin(tilt), FAR * Math.cos(tilt)], target: [0, 0, 0], fov: 14 }}
 		label={over
-			? t('A solid with one corner marked, and the faces at that corner, taken off and laid flat: they overlap', 'جسمی با یک گوشهٔ نشان‌شده، و وجه‌های همان گوشه که جدا و پهن شده‌اند و روی هم می‌افتند')
-			: t('A solid with one corner marked, and the faces at that corner, taken off and laid flat: a gap is left', 'جسمی با یک گوشهٔ نشان‌شده، و وجه‌های همان گوشه که جدا و پهن شده‌اند و میانشان شکافی مانده است')}
+			? t('A solid with one corner marked, and the faces at that corner, taken off and laid flat: they overlap', 'جسمی که یک گوشه‌اش علامت خورده؛ وجه‌های همان گوشه را جدا کرده‌ایم و پهن کرده‌ایم و روی هم افتاده‌اند')
+			: t('A solid with one corner marked, and the faces at that corner, taken off and laid flat: a gap is left', 'جسمی که یک گوشه‌اش علامت خورده؛ وجه‌های همان گوشه را جدا کرده‌ایم و پهن کرده‌ایم و وسطشان یک شکاف مانده')}
 	/>
 	<div class="readout ui" aria-live="polite">
 		<div class="line">
-			<span class="k">{over ? t('at this corner, too much', 'در این گوشه، زیادی') : t('missing at this corner', 'کسری در این گوشه')}</span>
+			<span class="k">{over ? t('at this corner, too much', 'این گوشه زیادی دارد') : t('missing at this corner', 'این گوشه کم دارد')}</span>
 			<TeX tex={sumTeX} />
 		</div>
 		<div class="line">
 			<span class="k"
 				>{frame
-					? t('all sixteen corners together', 'هر شانزده گوشه روی هم')
-					: t(`all ${num(counts(shape).V)} corners together`, `هر ${num(counts(shape).V)} گوشه روی هم`)}</span
+					? t('all sixteen corners together', 'شانزده گوشه با هم')
+					: t(`all ${num(counts(shape).V)} corners together`, `${num(counts(shape).V)} گوشه با هم`)}</span
 			>
 			<TeX tex={total} />
 		</div>
@@ -308,8 +308,8 @@
 		bind:value={open}
 		duration={2.2}
 		from={t('on the solid', 'روی جسم')}
-		to={t('laid flat', 'پهن‌شده')}
-		label={t('Unfold the corner', 'باز کردن گوشه')}
+		to={t('laid flat', 'پهن روی میز')}
+		label={t('Unfold the corner', 'گوشه را باز کنید')}
 	/>
 </div>
 

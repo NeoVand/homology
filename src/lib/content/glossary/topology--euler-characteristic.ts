@@ -6,7 +6,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'euler-characteristic',
 		term: 'Euler characteristic (χ)',
-		def: 'The alternating count \\(\\chi = n_0 - n_1 + n_2 - \\cdots\\) of the vertices, edges, faces, … of a complex — for a polyhedron, \\(V - E + F\\). It depends only on the space, not on how it is cut up: \\(\\chi(S^2) = 2\\), \\(\\chi(T^2) = 0\\), \\(\\chi(\\RP^2) = 1\\).',
+		def: 'The alternating count \\(\\chi = n_0 - n_1 + n_2 - \\cdots\\) of the vertices, edges, faces, … of a complex. For a polyhedron it is \\(V - E + F\\). It depends only on the space, not on how it is cut up: \\(\\chi(S^2) = 2\\), \\(\\chi(T^2) = 0\\), \\(\\chi(\\RP^2) = 1\\).',
 		chapter,
 		anchor: 'def-euler-characteristic',
 		see: ['eulers-polyhedron-formula', 'classification-by-euler-characteristic']
@@ -14,7 +14,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'eulers-polyhedron-formula',
 		term: 'Euler’s polyhedron formula',
-		def: '\\(V - E + F = 2\\) for every polyhedron whose surface is a sphere in disguise (for instance every convex polyhedron). Announced by Euler in 1750, published in 1758.',
+		def: '\\(V - E + F = 2\\) for every polyhedron whose surface is homeomorphic to a sphere, so in particular for every convex one. Announced by Euler in 1750, published in 1758.',
 		chapter,
 		anchor: 'thm-euler',
 		see: ['euler-characteristic', 'polyhedron']
@@ -22,7 +22,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'polyhedron',
 		term: 'Polyhedron',
-		def: 'A solid whose surface is made of flat polygons (faces) joined along straight edges, which meet at corners (vertices). For counting, every face should be a disk, and every edge should border exactly two faces.',
+		def: 'A solid whose surface is made of flat polygons (faces) joined along straight edges, which meet at corners (vertices). For counting, every face should be a disk, with no hole in it, and every edge should border two faces.',
 		chapter,
 		anchor: 'a-curious-count',
 		see: ['convex', 'platonic-solids']
@@ -30,7 +30,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'convex',
 		term: 'Convex',
-		def: 'A solid is convex if the straight segment between any two of its points stays inside it — it has no dents or tunnels. Every convex polyhedron has \\(V - E + F = 2\\).',
+		def: 'A solid is convex if the straight segment between any two of its points stays inside it. It has no dents and no tunnels. Every convex polyhedron has \\(V - E + F = 2\\).',
 		chapter,
 		anchor: 'eulers-formula',
 		see: ['polyhedron']
@@ -54,7 +54,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'descartes-theorem',
 		term: 'Descartes’s theorem (total angle defect)',
-		def: 'The angle defects of a convex polyhedron add up to exactly \\(720°\\). More generally, for any closed polyhedral surface they add up to \\(360° \\times \\chi\\) — a discrete version of the Gauss–Bonnet theorem.',
+		def: 'The angle defects of a convex polyhedron add up to \\(720°\\). More generally, for any closed polyhedral surface they add up to \\(360° \\times \\chi\\): a version of the Gauss–Bonnet theorem for surfaces with corners.',
 		chapter,
 		anchor: 'eulers-formula',
 		see: ['angle-defect', 'euler-characteristic']
@@ -78,7 +78,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'dual-graph',
 		term: 'Dual graph',
-		def: 'For a network drawn on a sphere or in the plane: the graph with one vertex in each face, and one edge crossing each edge of the original. Used in the "two trees" proof of Euler’s formula.',
+		def: 'For a network drawn on a sphere or in the plane: the graph with one vertex in each face, and one edge crossing each edge of the original. Part of it is used in the “two trees” proof of Euler’s formula.',
 		chapter,
 		anchor: 'two-trees',
 		see: ['planar-graph']
@@ -94,7 +94,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'toroidal-polyhedron',
 		term: 'Polyhedron with tunnels (Lhuilier’s frame)',
-		def: 'A polyhedron with holes through it, like a square picture frame (\\(16 - 32 + 16 = 0\\)), pointed out by Lhuilier in 1813. Each tunnel lowers \\(V - E + F\\) by 2, so \\(g\\) tunnels give \\(2 - 2g\\).',
+		def: 'A polyhedron with tunnels through it, like a square picture frame (\\(16 - 32 + 16 = 0\\)), pointed out by Lhuilier in 1813. Each tunnel lowers \\(V - E + F\\) by 2, so \\(g\\) tunnels give \\(2 - 2g\\).',
 		chapter,
 		anchor: 'tunnels',
 		see: ['euler-characteristic']
@@ -118,7 +118,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'classification-by-euler-characteristic',
 		term: 'Classification by χ and orientability',
-		def: 'Two closed connected surfaces are homeomorphic exactly when both are orientable or both are not, and they have the same Euler characteristic.',
+		def: 'Two closed connected surfaces are homeomorphic if and only if they are both orientable or both non-orientable, and they have the same Euler characteristic.',
 		chapter,
 		anchor: 'thm-classification',
 		see: ['euler-characteristic-of-surfaces']
@@ -126,7 +126,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'euler-characteristic-of-a-graph',
 		term: 'Euler characteristic of a graph',
-		def: '\\(\\chi = V - E\\), which equals the number of connected pieces minus the number of independent loops. A tree has \\(\\chi = 1\\); a circle has \\(\\chi = 0\\).',
+		def: '\\(\\chi = V - E\\), which equals the number of pieces minus the number of independent loops. A tree has \\(\\chi = 1\\); a circle has \\(\\chi = 0\\).',
 		chapter,
 		anchor: 'graphs',
 		see: ['euler-characteristic']
@@ -142,7 +142,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'topological-invariant-chi',
 		term: 'Invariance of χ',
-		def: 'Homeomorphic finite complexes have the same Euler characteristic, so \\(\\chi(X)\\) is a number attached to the space \\(X\\) itself. The general proof uses homology: \\(\\chi = b_0 - b_1 + b_2 - \\cdots\\).',
+		def: 'Homeomorphic finite complexes have the same Euler characteristic, so \\(\\chi(X)\\) is a number attached to the space \\(X\\) itself. The proof uses homology: \\(\\chi = b_0 - b_1 + b_2 - \\cdots\\), and the Betti numbers \\(b_k\\) belong to the space, not to the cutting.',
 		chapter,
 		anchor: 'thm-invariance',
 		see: ['euler-characteristic']

@@ -81,11 +81,11 @@
 			? t('Lhuilier’s picture frame', 'قاب عکسِ لوئیلیه')
 			: mode === 'slab'
 				? g === 0
-					? t('A slab with no tunnel', 'تخته‌ای بی‌تونل')
-					: t(`A slab with ${g} tunnel${g === 1 ? '' : 's'}`, `تخته‌ای با ${num(g)} تونل`)
+					? t('A slab with no tunnel', 'تختهٔ بدون تونل')
+					: t(`A slab with ${g} tunnel${g === 1 ? '' : 's'}`, `تخته با ${num(g)} تونل`)
 				: mode === 'cavity'
-					? t('A box with a cavity', 'جعبه‌ای با یک کاواک')
-					: t('A cube on a cube', 'مکعبی روی مکعب')
+					? t('A box with a cavity', 'جعبه‌ای با محفظه')
+					: t('A cube on a cube', 'مکعب روی مکعب')
 	);
 	const second = $derived(
 		mode === 'frame'
@@ -102,18 +102,18 @@
 		mode === 'frame'
 			? t(
 					'Not 2! Each face is a flat polygon and every edge joins two faces, but there is a tunnel (rose) through the solid.',
-					'حاصل ۲ نیست! هر وجه یک چندضلعیِ تخت است و هر یال دو وجه را به هم می‌رساند، ولی تونلی (صورتی) از میان جسم می‌گذرد.'
+					'این بار ۲ نشد! هر وجه یک چندضلعیِ تخت است و هر یال بینِ دو وجه، ولی یک تونل (صورتی) از وسطِ جسم رد می‌شود.'
 				)
 			: mode === 'slab'
-				? t('Each tunnel lowers V − E + F by 2. Add one with +.', isolateMath('هر تونل V − E + F را ۲ واحد کم می‌کند. با دکمهٔ + یکی اضافه کنید.'))
+				? t('Each tunnel lowers V − E + F by 2. Add one with +.', isolateMath('هر تونل V − E + F را ۲ تا پایین می‌آورد. با + یکی اضافه کنید.'))
 				: mode === 'cavity'
 					? t(
 							'The surface is in two pieces, the outer skin and the wall of the cavity. Each is a sphere, and each gives 2.',
-							'سطح این جسم دو تکه است: پوستهٔ بیرونی و دیوارهٔ کاواک. هر کدام یک کره است و هر کدام ۲ می‌دهد.'
+							'سطحِ این جسم دو تکه است: پوستهٔ بیرون و دیوارهٔ محفظه. هر کدام یک کره است و ۲ دارد.'
 						)
 					: cut
-						? t('The new gold edge cuts the ring open. It is now a disk, and the count is right.', 'یالِ تازه (طلایی) حلقه را باز کرده است. حالا این وجه یک قرص است و شمارش درست از آب درمی‌آید.')
-						: t('The rose face is a ring, not a disk. That spoils the count. Cut it open with one more edge.', 'وجهِ صورتی یک حلقه است، نه یک قرص، و همین شمارش را به هم می‌زند. با یک یالِ دیگر بازش کنید.')
+						? t('The new gold edge cuts the ring open. It is now a disk, and the count is right.', 'یالِ طلاییِ تازه وجهِ سوراخ‌دار را باز کرد. حالا این وجه قرص است و حساب درست درمی‌آید.')
+						: t('The rose face is a ring, not a disk. That spoils the count. Cut it open with one more edge.', 'وجهِ صورتی وسطش سوراخ دارد و قرص نیست؛ حساب برای همین به هم خورده. با یک یالِ دیگر بازش کنید.')
 	);
 </script>
 
@@ -126,7 +126,7 @@
 			controls={{ autoRotate: true, autoRotateSpeed: 0.5 }}
 			label={t(
 				'A polyhedron that breaks Euler’s formula, with its numbers of vertices, edges and faces',
-				'چندوجهی‌ای که فرمول اویلر برایش درست درنمی‌آید، همراه با تعداد رأس‌ها، یال‌ها و وجه‌هایش'
+				'چندوجهی‌ای که فرمول اویلر برایش درست نیست؛ تعداد رأس‌ها و یال‌ها و وجه‌هایش هم کنارش هست'
 			)}
 		/>
 	</div>
@@ -153,15 +153,15 @@
 		options={[
 			{ value: 'frame', label: t('Picture frame', 'قاب عکس') },
 			{ value: 'slab', label: t('Slab of cubes', 'تختهٔ مکعبی') },
-			{ value: 'cavity', label: t('Cavity', 'کاواک') },
+			{ value: 'cavity', label: t('Cavity', 'محفظه') },
 			{ value: 'crest', label: t('Cube on a cube', 'مکعب روی مکعب') }
 		]}
 		label={t('Which polyhedron', 'کدام چندوجهی')}
 	/>
 	{#if mode === 'slab'}
-		<Stepper bind:value={g} min={0} max={4} label={t('Number of tunnels g', 'تعداد تونل‌ها، g')} />
+		<Stepper bind:value={g} min={0} max={4} label={t('Number of tunnels g', 'تعداد تونل‌ها g')} />
 	{:else if mode === 'crest'}
-		<Toggle bind:checked={cut} label={t('Cut the ring with an edge', 'باز کردنِ حلقه با یک یال')} />
+		<Toggle bind:checked={cut} label={t('Cut the ring with an edge', 'یک یال، تا وجه باز شود')} />
 	{/if}
 </div>
 

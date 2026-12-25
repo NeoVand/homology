@@ -122,23 +122,23 @@
 	let last = $state<Msg>('');
 	const msg = $derived(
 		{
-			'': t('Each gold edge closes a loop. Tap one to see its loop.', 'هر یالِ طلایی یک طوقه را می‌بندد. روی یکی بزنید تا طوقه‌اش را ببینید.'),
+			'': t('Each gold edge closes a loop. Tap one to see its loop.', 'هر یالِ طلایی یک حلقه را می‌بندد. روی یکی بزنید تا حلقه‌اش را ببینید.'),
 			joined: t(
 				'That edge joined two pieces into one: E went up by 1 and the number of pieces went down by 1.',
-				'آن یال دو تکه را یکی کرد: یک یال بیشتر، یک تکه کمتر.'
+				'این یال دو تکه را به هم وصل کرد: E یکی بیشتر شد و تکه‌ها ۱ تا کمتر.'
 			),
 			loop: t(
 				'That edge closed a new loop: E went up by 1 and the number of independent loops went up by 1.',
-				'آن یال طوقهٔ تازه‌ای را بست: یک یال بیشتر، یک طوقهٔ مستقل بیشتر.'
+				'این یال یک حلقهٔ تازه بست: E یکی بیشتر شد و حلقه‌های مستقل ۱ تا بیشتر.'
 			),
 			vertex: t(
 				'A new vertex on its own is a new piece: V and the number of pieces both went up by 1.',
-				'رأسِ تازه‌ای که تنها باشد خودش یک تکه است: یک رأس بیشتر، یک تکه بیشتر.'
+				'رأسِ تنها خودش یک تکه است: V یکی بیشتر شد و تکه‌ها ۱ تا بیشتر.'
 			),
-			unedge: t('Removed an edge.', 'یک یال برداشته شد.'),
-			unvertex: t('Removed a vertex and its edges.', 'یک رأس با یال‌هایش برداشته شد.'),
-			bridge: t('This edge belongs to the tree that holds its piece together. The gold ones close loops.', 'این یال جزوِ درختی است که تکه‌اش را به هم پیوسته نگه می‌دارد. یال‌های طلایی‌اند که طوقه می‌بندند.'),
-			shows: t('This is the loop that the gold edge closes, with edges of the tree.', 'این طوقه‌ای است که یالِ طلایی همراه با یال‌های درخت می‌بندد.')
+			unedge: t('Removed an edge.', 'یک یال را برداشتید.'),
+			unvertex: t('Removed a vertex and its edges.', 'یک رأس و یال‌هایش را برداشتید.'),
+			bridge: t('This edge belongs to the tree that holds its piece together. The gold ones close loops.', 'این یال مالِ درختی است که تکه‌اش را سرِ هم نگه می‌دارد. حلقه‌ها را یال‌های طلایی می‌بندند.'),
+			shows: t('This is the loop that the gold edge closes, with edges of the tree.', 'این حلقه را یالِ طلایی بسته، به کمکِ یال‌های درخت.')
 		}[last]
 	);
 	let svgEl = $state<SVGSVGElement>();
@@ -290,7 +290,7 @@
 			viewBox="0 0 {W} {H}"
 			maxHeight={380}
 			bind:svg={svgEl}
-			label={t('A graph you can edit; its pieces and loops are counted', 'گرافی که می‌توانید ویرایشش کنید؛ تکه‌ها و طوقه‌هایش شمرده می‌شوند')}
+			label={t('A graph you can edit; its pieces and loops are counted', 'گرافی که می‌توانید عوضش کنید؛ تعداد تکه‌ها و حلقه‌هایش را هم می‌بینید')}
 			onpointerdown={down}
 			onpointermove={move}
 			onpointerup={() => (dragId = null)}
@@ -329,7 +329,7 @@
 		<div class="row"><TeX tex={`\\chi = V - E = ${A.V} - ${A.E} = ${A.chi}`} /></div>
 		<div class="stats">
 			<div><span class="n">{num(A.pieces)}</span><span class="k">{t(A.pieces === 1 ? 'piece' : 'pieces', 'تکه')} <TeX tex="b_0" /></span></div>
-			<div><span class="n gold">{num(A.loops)}</span><span class="k">{t(A.loops === 1 ? 'independent loop' : 'independent loops', 'طوقهٔ مستقل')} <TeX tex="b_1" /></span></div>
+			<div><span class="n gold">{num(A.loops)}</span><span class="k">{t(A.loops === 1 ? 'independent loop' : 'independent loops', 'حلقهٔ مستقل')} <TeX tex="b_1" /></span></div>
 		</div>
 		<div class="row small">
 			<TeX tex={`b_0 - b_1 = ${A.pieces} - ${A.loops} = ${A.pieces - A.loops} = \\chi`} />
@@ -342,11 +342,11 @@
 	<Segmented
 		bind:value={mode}
 		options={[
-			{ value: 'add', label: t('Add', 'افزودن') },
-			{ value: 'move', label: t('Move', 'جابه‌جایی') },
-			{ value: 'delete', label: t('Delete', 'حذف') }
+			{ value: 'add', label: t('Add', 'اضافه کنید') },
+			{ value: 'move', label: t('Move', 'جابه‌جا کنید') },
+			{ value: 'delete', label: t('Delete', 'پاک کنید') }
 		]}
-		label={t('Editing mode', 'شیوهٔ ویرایش')}
+		label={t('Editing mode', 'چه کار می‌کنید')}
 	/>
 	<div class="presets">
 		{#each Object.keys(presets) as k (k)}
@@ -360,7 +360,7 @@
 				sel = null;
 				tapped = null;
 				last = '';
-			}}>{t('Clear', 'پاک کردن')}</Button
+			}}>{t('Clear', 'همه را پاک کنید')}</Button
 		>
 	</div>
 </div>
