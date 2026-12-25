@@ -48,9 +48,9 @@
 
 <p>
 	This first chapter is a tour, and nothing in it has to be fully understood yet; every idea returns later, slowly,
-	with all the background it needs. On the way you will meet a drinking straw that starts arguments, a count of
-	corners that Euler noticed in 1750, a staircase that climbs for ever without getting anywhere, and a theorem which
-	promises that however you stir a cup of coffee, some point of it ends exactly where it began.
+	with all the background it needs. On the way you will meet a drinking straw that starts arguments, a pattern
+	in corners and edges that Euler noticed in 1750, a staircase that climbs for ever without getting anywhere, and a
+	theorem which promises that however you stir a cup of coffee, some point of it ends exactly where it began.
 </p>
 
 <Ahead>
@@ -71,9 +71,9 @@
 <p>
 	Imagine both objects are made of an infinitely soft, infinitely stretchable clay. Start with the doughnut. Push a
 	dent into one side of it and deepen the dent into a bowl; the rest of the ring thins into a handle. With some
-	patience you arrive at a coffee cup — and at no moment did you cut the clay or glue two separate parts of it
+	patience you arrive at a coffee cup, and at no moment did you cut the clay or glue two separate parts of it
 	together. Every point of the doughnut ended up at a point of the cup, nearby points stayed nearby, and the whole
-	process could be run backwards.
+	film could be run backwards.
 </p>
 
 <p>
@@ -93,25 +93,30 @@
 <p>
 	Under these rules, a ball and a cube are the same (round off the corners), a sphere and the surface of a potato are
 	the same, and a doughnut and a coffee cup are the same. But a ball and a doughnut are <em>not</em> the same: to get
-	from one to the other you would have to punch a hole through the ball, and punching is a kind of tearing. (In one
-	way the rules are more generous than clay: a loop of string tied in a knot counts as the same shape as a plain
-	ring, because topology cares about a shape itself and not about how it sits in the room. <Ref
+	from one to the other you would have to punch a hole through the ball, and punching is a kind of tearing.
+</p>
+
+<p>
+	(In one way the real rule is kinder than clay: you may cut a shape open, as long as you later glue every point back
+	to its old neighbours. So a loop of string tied in a knot counts as the same shape as a plain ring. Cut it, untie it,
+	and join the same two ends again. Topology cares about the shape itself and not about how it sits in the room; <Ref
 		to="topology/spaces"
 	/> explains.)
 </p>
 
 <p>
-	At least, that is what our intuition says. But intuition is not proof. How could you ever be <em>sure</em> that no
-	clever sequence of stretches, however complicated, turns a ball into a doughnut? You cannot try them all — there are
-	infinitely many. This is the central difficulty of topology, and it is where our story really begins.
+	So a ball is not a doughnut. At least, that is what our intuition says, and intuition is not proof. How could you ever
+	be <em>sure</em> that no clever sequence of stretches, however complicated, turns one into the other? You cannot try
+	them all; there are infinitely many. This is the central difficulty of topology, and it is where our story really
+	begins.
 </p>
 
 <Figure title="Stretch, don’t tear" hint="Press and hold a shape to pull it · drag around it to turn the view" num="0.1.1">
 	<StretchFigure />
 	{#snippet caption()}
-		A sphere and a torus being kneaded like clay. Their geometry — lengths, angles, curvature — changes completely.
-		But the sphere never acquires a tunnel, and the torus never loses its one. Features like these, which no allowed
-		deformation can change, are what topology studies.
+		A sphere and a <em>torus</em> (the mathematician’s word for the surface of a doughnut) being kneaded like clay.
+		Lengths, angles and curvature change all the time. But the sphere never acquires a tunnel, and the torus never
+		loses the one it has. Features like these, which no allowed deformation can change, are what topology studies.
 	{/snippet}
 </Figure>
 
@@ -121,7 +126,7 @@
 	The way out of the difficulty is a strategy that runs through all of mathematics. Instead of trying every
 	deformation, find some property of a shape that <em>no</em> deformation can change, and that you can actually
 	compute. Such a property is called a <Term t="invariant">topological invariant</Term>. If two shapes give different
-	values of an invariant, they cannot be the same — whatever stretching you try.
+	values of an invariant, they cannot be the same, whatever stretching you try.
 </p>
 
 <p>
@@ -148,10 +153,11 @@
 
 <p>
 	The trouble is that a hole is not a <em>thing</em>. It is a place where something is missing, and it is
-	surprisingly hard to point at an absence. Worse, holes come in different dimensions. A circle has a hole you can
-	loop a string around. A hollow ball has no such hole — every loop drawn on its surface can be slid off and shrunk
-	away — but it does enclose a hollow cavity, a different kind of hole. And the skin of a doughnut (think of an
-	inflatable swimming ring rather than a cake) has two independent loop-holes <em>and</em> a cavity.
+	surprisingly hard to point at an absence. Worse, holes come in different dimensions. A circle has a hole that you
+	can thread a string through. A hollow ball has nothing of the kind: any loop drawn on its surface can be slid
+	along and shrunk away to nothing. But it does enclose a <em>cavity</em>, a pocket of air with no way out, and that is
+	a different kind of hole. And the torus, the skin of a doughnut (think of an inflatable swimming ring rather than a
+	cake), has both: a cavity inside, <em>and</em> two different ways for a loop to be caught.
 </p>
 
 <p>
@@ -163,7 +169,10 @@
 
 <ul>
 	<li>\(b_0\) counts the pieces (it is useful to think of separate pieces as “0-dimensional holes”: gaps between parts);</li>
-	<li>\(b_1\) counts the independent loops that go around tunnels — loops that cannot be shrunk away;</li>
+	<li>
+		\(b_1\) counts the independent loops that cannot be shrunk away (<em>independent</em>: none of them is just a
+		combination of the others);
+	</li>
 	<li>\(b_2\) counts the enclosed hollow cavities;</li>
 	<li>and so on, in higher dimensions that we cannot picture but can compute.</li>
 </ul>
@@ -172,8 +181,8 @@
 	<HoleGallery />
 	{#snippet caption()}
 		The Betti numbers of four basic shapes. The torus has \(b_1 = 2\): one loop around the central hole and one around
-		the tube, and neither can be shrunk or turned into the other. Making “independent” and “essentially different”
-		precise is the business of Part III.
+		the tube, and neither can be shrunk away or turned into the other. Saying exactly what “independent” and
+		“essentially different” mean is the business of Part III.
 	{/snippet}
 </Figure>
 
@@ -181,16 +190,21 @@
 	<p>
 		Daniel Tubbenhauer offers two tests you can do at home <Cite k="tubbenhauer2021" />. For \(b_1\), count the
 		necklaces you could thread onto the shape so that none can be slipped off and none is just a combination of the
-		others; for \(b_2\), count the plugs you would need to inflate it. An inflatable swimming ring takes two necklaces —
-		one through the middle, and one running round inside the air chamber — and one plug: \(b_0, b_1, b_2 = 1, 2, 1\). A
+		others; for \(b_2\), count the plugs you would need to inflate it. An inflatable swimming ring takes two necklaces,
+		one through the middle and one running round inside the air chamber, and one plug: \(b_0, b_1, b_2 = 1, 2, 1\). A
 		doughnut from the bakery takes one necklace and no plug: \(1, 1, 0\). The two look alike but are different shapes,
-		because the ring is a hollow skin and the doughnut is solid. And a drinking straw takes exactly one necklace, which
-		settles the argument above: \(b_1 = 1\).
+		because the ring is a hollow skin and the doughnut is solid.
 	</p>
 	<p>
-		Notice that both tests count things <em>outside</em> the shape. That they still measure the shape itself is a
-		theorem in disguise, Alexander duality (<Ref to="cohomology/poincare-duality" hash="alexander" />), and it holds for
-		reasonable shapes sitting in ordinary space.
+		And the drinking straw? Thread a necklace through it and close the clasp: it cannot come off. A second one threaded
+		the same way is only a copy of the first, and a band slung round the outside just slides off the end. One necklace,
+		so one hole. That settles the argument: \(b_1 = 1\).
+	</p>
+	<p>
+		Notice that necklaces and plugs are not part of the shape. They live in the space around it (the air inside the
+		ring belongs to that space too). Why should they tell the truth about the shape itself? That is a theorem in
+		disguise, called Alexander duality, and it holds for reasonable shapes sitting in ordinary space. It is waiting for
+		you in <Ref to="cohomology/poincare-duality" hash="alexander" />.
 	</p>
 </Intuition>
 
@@ -198,19 +212,18 @@
 	<p>
 		The word “hole” is a helpful picture, but it will not survive close inspection unchanged. The swimming ring has
 		one hole you can point at, yet it takes two necklaces. In the same way, the skin of a doughnut with \(g\) holes has
-		\(b_1 = 2g\), not \(g\), because each hole brings two independent loops, one around it and one through it. The precise definition of homology
-		replaces holes with something you can calculate with: <em>cycles that are not boundaries</em>. We will get there
-		step by step.
+		\(b_1 = 2g\), not \(g\), because each hole brings two independent loops, one around it and one through it. The
+		precise definition of homology replaces holes with something you can calculate with: <em>cycles that are not
+			boundaries</em>. We will get there step by step.
 	</p>
 </Warning>
 
 <h2 id="eulers-clue">Euler’s clue</h2>
 
 <p>
-	The first hint that something like homology exists came from an innocent-looking observation about solids with flat
-	faces — polyhedra. Take any such solid: a cube, a pyramid, a football sewn from pentagons and hexagons. Count its
-	corners (mathematicians say
-	<em>vertices</em>), its edges, and its faces. Call these \(V\), \(E\) and \(F\). For a cube, \(V = 8\), \(E = 12\) and
+	The first hint that something like homology exists came from an innocent-looking observation about polyhedra, the
+	solids with flat faces. Take any one you like: a cube, a pyramid, a football sewn from pentagons and hexagons. Count
+	its corners (mathematicians say <em>vertices</em>), its edges, and its faces. Call these \(V\), \(E\) and \(F\). For a cube, \(V = 8\), \(E = 12\) and
 	\(F = 6\). Now compute
 </p>
 
@@ -219,9 +232,9 @@
 <p>
 	Try it for the other solids in the figure below. A tetrahedron (triangular pyramid): \(4 - 6 + 4 = 2\). An
 	icosahedron, with its twenty triangles: \(12 - 30 + 20 = 2\). And one that is not in the figure, a football,
-	with 60 corners, 90 seams and 32 panels: \(60 - 90 + 32 = 2\). Every time, the answer is 2. This is <strong>Euler’s polyhedron formula</strong>
-	<Cite k="euler1758" />, and it holds for every polyhedron that is, topologically, a ball — however many faces it
-	has and however irregular they are, as long as no face has a hole in it.
+	with 60 corners, 90 seams and 32 panels: \(60 - 90 + 32 = 2\). Every time, the answer is 2. This is
+	<strong>Euler’s polyhedron formula</strong> <Cite k="euler1758" />, and it holds for every polyhedron that is, topologically, a ball. It does not matter how many
+	faces it has or how irregular they are, as long as no face has a hole in it.
 </p>
 
 <Figure title="Counting corners, edges and faces" hint="Choose a solid · drag to rotate" num="0.1.3">
@@ -236,43 +249,49 @@
 	Why should such a crude count be so stable? Try to break it. Suppose you add a new edge across one of the faces,
 	splitting it in two. You have added one edge and one face, so \(V - E + F\) changes by \(0 - 1 + 1 = 0\). Suppose
 	you add a new vertex in the middle of an edge, splitting it in two: one more vertex and one more edge, change
-	\(1 - 1 + 0 = 0\). Refining the picture never changes the answer. So \(V - E + F\) is not really a property of the
-	particular way the solid was cut into faces at all. It is a property of the <em>shape</em> underneath. It is a
-	topological invariant — today called the <Term t="euler-characteristic">Euler characteristic</Term> and written
-	\(\chi\), the Greek letter chi.
+	\(1 - 1 + 0 = 0\). However you refine the picture, the answer refuses to move. So it looks as if \(V - E + F\) does
+	not care how the solid was cut into faces, but only about the <em>shape</em> underneath. That is true, though it takes
+	a real proof, and it makes \(V - E + F\) a topological invariant. Today it is called the <Term
+		t="euler-characteristic">Euler characteristic</Term
+	> and written \(\chi\), the Greek letter chi.
 </p>
 
 <p>
-	And then comes the surprise in the last example: the picture frame, a polyhedron with a tunnel through it, gives
-	\(V - E + F = 0\). The formula “fails” — or rather, it succeeds spectacularly, because it has detected the tunnel.
-	Every additional tunnel lowers the count by 2.
+	And then comes the surprise in the last example. The picture frame, a polyhedron with a tunnel through it, gives
+	\(V - E + F = 0\). Has the formula failed? On the contrary, it has succeeded spectacularly: it has detected the
+	tunnel. Every additional tunnel lowers the count by 2.
 </p>
 
 <History title="A geometry of position" people="leibniz">
 	<p>
-		The man who gave calculus the notation \(\int f(x)\,dx\), and who went to Hanover in 1676 as the duke’s librarian and stayed for
-		the rest of his life, was the first to use the phrase <em>analysis situs</em>, “the analysis of position”. For Leibniz a
-		position was still fixed by distances. It was Euler, opening his paper on the bridges of Königsberg, who credited Leibniz with a
-		geometry of position and used it for what survives any deformation <Cite k="euler1741" />. Leibniz also copied Descartes’
-		waterlogged notes on polyhedra <Cite k="federico1982" />, a story told in <Ref to="topology/euler-characteristic" />. In 1813
-		Simon Lhuilier found that tunnels change the count <Cite k="lhuilier1813" />. Then, in his 1895 memoir <em>Analysis Situs</em>,
-		Henri Poincaré took up Leibniz’s phrase, saw that Euler’s number is an alternating sum of hole-counts,
-		\(\chi = b_0 - b_1 + b_2\), and founded what we now call algebraic topology <Cite k="poincare1895" loc="§16" />.
+		Gottfried Wilhelm Leibniz, who gave calculus the notation \(\int f(x)\,dx\), was also the first to use the phrase
+		<em>analysis situs</em>, “the analysis of position”. He still fixed a position by distances. It was Euler, opening
+		his paper on the bridges of Königsberg, who credited Leibniz with a geometry of position and used the name for
+		questions in which distance does not matter at all <Cite k="euler1741" />. Leibniz also copied out Descartes’
+		waterlogged notes on polyhedra <Cite k="federico1982" />; how they got wet is told in <Ref
+			to="topology/euler-characteristic"
+		/>. In 1813 Simon Lhuilier found that tunnels change the count <Cite k="lhuilier1813" />. Then, in his 1895 memoir
+		<em>Analysis Situs</em>, Henri Poincaré took up Leibniz’s phrase, saw that Euler’s number is an alternating sum of
+		hole-counts, \(\chi = b_0 - b_1 + b_2\), and founded what we now call algebraic topology <Cite
+			k="poincare1895"
+			loc="§16"
+		/>.
 	</p>
 </History>
 
 <p>
-	Check it on the cube’s surface: \(b_0 = 1\) piece, \(b_1 = 0\) loop-holes, \(b_2 = 1\) cavity, and \(1 - 0 + 1 = 2\).
-	For the picture frame, whose surface is a torus: \(1 - 2 + 1 = 0\). That Euler’s crude count equals this alternating
-	sum of Betti numbers is a genuine theorem, and you will prove it in <Ref to="homology/homology-groups"
-		hash="euler-poincare"
-	/>. It is our first clue that the holes of a shape can be counted by finite, mechanical calculations.
+	Poincaré’s discovery deserves a check: \(V - E + F\) should come out as \(b_0 - b_1 + b_2\). Corners, edges and faces
+	all lie on the skin of the solid, so the holes to count are the holes of that skin. The surface of the cube has
+	\(b_0 = 1\) piece, \(b_1 = 0\) loops and \(b_2 = 1\) cavity, and \(1 - 0 + 1 = 2\). The surface of the picture frame is a
+	torus: \(1 - 2 + 1 = 0\). It works. That Euler’s crude count always equals this alternating sum of Betti numbers is a
+	genuine theorem, and you will prove it in <Ref to="homology/homology-groups" hash="euler-poincare" />. It is our first
+	clue that the holes of a shape can be counted by a finite, mechanical calculation.
 </p>
 
 <h2 id="loops-that-cannot-shrink">Loops that cannot shrink</h2>
 
 <p>
-	How do we detect a loop-hole precisely? Here is a physical test. Wrap a rubber band around a shape, keeping it on
+	How can we tell, precisely, whether a loop has caught a hole? Here is a physical test. Wrap a rubber band around a shape, keeping it on
 	the surface, and let it contract. On a sphere, every rubber band can slide over the surface and shrink to a point.
 	It never gets caught on anything. On a torus, some bands also shrink to a point; but a band that goes around the
 	tube, or around the central hole, gets stuck. It can slide along the surface, but it can never become smaller than
@@ -282,16 +301,16 @@
 <Figure title="Rubber bands" hint="Play or scrub to pull the bands tight · drag to rotate" num="0.1.4">
 	<RubberBands />
 	{#snippet caption()}
-		On the sphere, the band shrinks to a point, sweeping across the shaded cap — the region it <em>bounds</em>. On
+		On the sphere, the band shrinks to a point, sweeping across the shaded cap, the region it <em>bounds</em>. On
 		the torus, a small band also shrinks, but the band around the tube is stuck: there is no piece of the torus that it
 		bounds.
 	{/snippet}
 </Figure>
 
 <p>
-	Look at the shaded region on the sphere. The band is the edge — mathematicians say the <strong>boundary</strong> —
-	of a piece of the surface, the cap, and as it shrinks it sweeps across that cap. On the sphere, bounding and
-	shrinking go together. The stuck band on the torus bounds no piece of the torus at all. Cut along it with scissors
+	Look at the shaded region on the sphere. The band is the edge of a piece of the surface, the cap;
+	mathematicians say <strong>boundary</strong> instead of edge. As the band shrinks, it sweeps across that cap, so on the
+	sphere bounding and shrinking go together. The stuck band on the torus bounds no piece of the torus at all. Cut along it with scissors
 	and the torus does not fall apart into an inside and an outside; it opens into a single tube. Of the two ideas,
 	shrinking and bounding, it is bounding that becomes our precise definition of a hole:
 </p>
@@ -302,18 +321,22 @@
 		\(n\)-dimensional <em>cycle</em> (a closed loop, a closed surface, …) that is not the <em>boundary</em> of
 		anything one dimension higher inside the shape.
 	</p>
+	<p>
+		(Of course many different loops go round the same hole. When two of them count as one is the business of the next
+		section.)
+	</p>
 </KeyIdea>
 
 <Warning title="Two definitions of a hole">
 	<p>
 		Most popular accounts say that a loop goes around a hole when it cannot be shrunk to a point. That is the
-		rubber-band test. Homology uses the more generous test of bounding: a loop goes around a hole if it is
-		not the edge of any piece of the shape. On the sphere and the torus the two tests agree, but they are different
-		tests. On a surface with two handles, a band around the waist cannot shrink — there is a handle in the way on each
-		side — yet it is the edge of either half. Homology says it surrounds no hole. <Ref
+		rubber-band test. Homology asks a different question: is the loop the edge of <em>some</em> piece of the shape? On the
+		sphere and the torus the two tests agree. On a surface with two handles they part company. A band around its
+		waist cannot shrink, because there is a handle in the way on each side, and yet it is the edge of either half. The
+		rubber band says “hole”; homology says “no hole here”. So homology lets more loops off and finds fewer holes. <Ref
 			to="homology/invariance"
 			hash="hurewicz"
-		/> draws a loop like this and explains why the generous test is the one we can compute. Neither test is wrong. As
+		/> draws a loop like this and explains why the test of bounding is the one we can compute. Neither test is wrong. As
 		Wolfram MathWorld’s entry on holes puts it, “There are many ways to measure holes in a space” <Cite k="weisstein-hole" />.
 	</p>
 </Warning>
@@ -321,9 +344,9 @@
 <p>
 	Bounding is the test we will use, but as it stands it is not yet mathematics: nobody can try every piece of
 	surface that a loop might be the edge of. The great insight of homology is to replace searching with
-	<em>bookkeeping</em>. We cut the shape into simple pieces — triangles, say — and record loops and surfaces as
-	lists of pieces. Then the question “is this loop a boundary?”
-	becomes a question about solving equations, which a computer (or a patient human) can always answer.
+	<em>bookkeeping</em>. We cut the shape into simple pieces, say triangles, and record loops and surfaces as
+	lists of pieces. Then the question “is this loop a boundary?” becomes a question about solving equations, which a
+	computer (or a patient human) can always answer.
 </p>
 
 <h2 id="from-counting-to-algebra">From counting to algebra</h2>
@@ -333,19 +356,23 @@
 	that record which pieces of a shape touch which. Then, in 1925, Emmy Noether, one of the great algebraists of the
 	century, made an observation in her Göttingen lectures and in a report fourteen lines long. The loops and surfaces
 	being counted are not a loose heap: they form <em>groups</em>. You can add two loops (travel one, then the other)
-	and subtract them (travel one backwards), and the Betti numbers had been measuring these groups all along. It sounds like a change of vocabulary. But the young Heinz Hopf, visiting Göttingen that year, saw how much
-	it bought, and the idea spread fast <Cite k="weibel1999" />: once holes form groups, the whole of algebra can be
-	brought to bear on shape.
+	and subtract them (travel one backwards), and the Betti numbers had been measuring these groups all along. It sounds like a change of vocabulary. But the young Heinz Hopf, visiting Göttingen that year, saw how
+	much it bought, and the idea spread fast <Cite k="weibel1999" />: once holes form groups, the whole of algebra can be
+	set to work on shape.
 </p>
 
 <p>
 	The final form of the idea fits in one line. It is the destination of Part III of this book, and you are not
-	expected to understand it yet — only to recognise it when it comes back:
+	expected to understand it yet, only to recognise it when it comes back:
 </p>
 
 \[ H_n(X) \;=\; \ker \partial_n \,\big/\, \im \partial_{n+1}. \]
 
-<p>Read aloud: “the \(n\)-th homology of \(X\) is the kernel of \(\partial_n\) modulo the image of \(\partial_{n+1}\).” Here is what each piece means.</p>
+<p>
+	Read it aloud like this: “H n of X is the kernel of boundary n, modulo the image of boundary n plus one.” In plain words:
+	take all the closed loops (or closed surfaces, and so on), and treat the ones that are the edge of something as zero.
+	Here is what each symbol means.
+</p>
 
 <Figure title="The destination, decoded" hint="Hover or tap each piece of the formula" num="0.1.5">
 	<FormulaDecoder />
@@ -360,7 +387,7 @@
 <Intuition>
 	<p>
 		The slash “/” means <em>ignore the difference</em>. Two loops count as the same hole if together they form a
-		boundary. This is exactly how a clock treats 13:00 and 1:00 as the same hour — they differ by a full turn, and a
+		boundary. This is exactly how a clock treats 13:00 and 1:00 as the same hour: they differ by a full turn, and a
 		full turn is “treated as zero”. Homology treats boundaries the way a clock treats full turns.
 	</p>
 </Intuition>
@@ -371,15 +398,15 @@
 	Homology counts holes by collecting loops and surfaces <em>inside</em> a shape. Cohomology looks at the same shape
 	from the opposite direction. Instead of collecting pieces, it writes a <em>measurement</em> on each one: the climb
 	along each trail of a hiking map, the voltage across each wire of a circuit, the exchange rate between two
-	currencies, the ratio of depths where two parts of a drawing meet. Then it asks whether the measurements hang
-	together.
+	currencies. Then it asks whether the measurements hang together.
 </p>
 
 <p>
-	Take the hiking map. Suppose someone hands you the altitude change along every trail segment, and nothing else.
-	Can you recover an altitude for every crossing, consistent with all those changes? Locally, the
-	answer is always yes: near any one crossing, call its altitude zero and add up the changes as you walk outwards.
-	Globally, the answer can be no.
+	Take the hiking map. Suppose someone hands you a list with the altitude change along every trail, and nothing else.
+	Can you recover an altitude for every crossing that agrees with the whole list? Near any one crossing you always can:
+	call its altitude zero and add up the changes as you walk outwards. On the whole map it may go wrong, because two
+	different routes to the same crossing may promise two different altitudes. If the numbers were measured on a real
+	mountain, that cannot happen. But a list is only a list, and nothing forces it to come from a mountain.
 </p>
 
 <Figure title="An impossible staircase" hint="Walk around the loop · then make the staircase possible" num="0.1.6">
@@ -387,7 +414,7 @@
 	{#snippet caption()}
 		Every step says “up by one”, and each step on its own is perfectly reasonable. But after twelve steps up you are
 		back at the start. No assignment of heights to the landings can agree with every step, because the steps add up to
-		12 around the loop, not 0. Make the staircase possible and the sum around the loop becomes 0 — then heights exist.
+		12 around the loop, not 0. Make the staircase possible and the sum around the loop becomes 0: now the heights exist.
 	{/snippet}
 </Figure>
 
@@ -396,21 +423,22 @@
 	and his son Roger, then a young mathematician, published in 1958 <Cite k="penrose1958" />, and that M. C. Escher
 	made famous two years later in his lithograph <em>Ascending and Descending</em>, where monks climb for ever around
 	a square stairway. Every small part of the picture is a perfectly good staircase. The impossibility lives only in
-	the whole loop. It is, quite literally, a nonzero cohomology class, and in 1991 Roger Penrose published a paper
-	analysing impossible figures in exactly these terms <Cite k="penrose1992" />.
+	the whole loop. It is, quite literally, a nonzero cohomology class. Roger Penrose said so himself in 1991, in a
+	paper on impossible figures that was reprinted the next year <Cite k="penrose1992" />.
 </p>
 
 <KeyIdea>
 	<p>
 		<strong>Cohomology measures obstructions</strong>: ways in which data that is consistent in every small region fails
-		to be consistent globally. The obstruction always lives around a hole — so cohomology, too, sees holes, but it sees
-		them as <em>measurements that cannot be integrated</em> rather than as <em>loops that cannot be filled</em>.
+		to be consistent as a whole. In every example of this chapter the obstruction lives around a hole. So cohomology,
+		too, sees holes, but it sees them as <em>measurements that do not add up</em> rather than as <em>loops that cannot be
+			filled</em>.
 	</p>
 </KeyIdea>
 
 <p>
 	It turns out that cohomology carries more structure than homology. Measurements can be <em>multiplied</em>, and this
-	product — the <em>cup product</em> of <Ref to="cohomology/cup-product" /> — can tell apart shapes that homology alone
+	product, the <em>cup product</em> of <Ref to="cohomology/cup-product" />, can tell apart shapes that homology alone
 	cannot. And when the shape is smooth, cohomology turns into calculus: the theory of differential forms, where the
 	fundamental theorem of calculus, Green’s theorem and Stokes’ theorem all become a single statement about boundaries.
 	That story is Part IV.
@@ -419,8 +447,8 @@
 <h2 id="why-it-matters">Why it matters</h2>
 
 <p>
-	Counting holes may sound like a parlour game. It became one of the most useful ideas of twentieth-century
-	mathematics, and in the twenty-first it has found a second career in science and engineering.
+	Why would anyone count holes? It may sound like a parlour game. It became one of the most useful ideas of
+	twentieth-century mathematics, and in the twenty-first it has found a second career in science and engineering.
 </p>
 
 <Figure title="Where homology turns up" num="0.1.7">
@@ -433,26 +461,39 @@
 <p>
 	Here is a taste of the very first great application, which you will prove yourself in <Ref
 		to="homology/invariance"
-	/>. Stir a cup of coffee and let it settle. However you stirred — as long as the coffee did not slosh out of the cup
-	or splash apart — at least one point of the coffee is exactly where it started. This is <Term
+	/>. Stir a cup of coffee and let it settle. However you stirred, at least one point of the coffee is exactly where it
+	started (as long as none of it sloshed out of the cup or splashed apart). This is <Term
 		t="brouwer-fixed-point-theorem">Brouwer’s fixed point theorem</Term
-	>, proved in full generality by the Dutch mathematician L. E. J. Brouwer in 1911 <Cite k="brouwer1911" />. For a
-	flat disk of coffee, its proof is a two-line argument about holes: if no point stayed put, you could use the
-	stirring to push the whole disk onto its rim without tearing it and without moving the rim itself, and that would
-	destroy the rim’s hole — which homology says is impossible.
+	>, proved in full generality by the Dutch mathematician L. E. J. Brouwer in 1911 <Cite k="brouwer1911" />.
+</p>
+
+<p>
+	For a flat disk of coffee, you already know enough to see why. Suppose no point stayed put. Then the stirring could be
+	used to push the whole disk out onto its rim, without tearing it and without moving the rim itself. (How, you will see
+	when we get there.) Now lay a rubber band along the rim. In the disk it shrinks to a point without any trouble, and the
+	push would copy that whole shrinking onto the bare rim. But on a bare ring a rubber band has nowhere to go! So some
+	point did stay put. Turning “nowhere to go” into a proof is homology’s part of the job.
 </p>
 
 <p>
 	The same theorem and its relatives guarantee that equilibria exist in economics and in games: John Nash’s proof
 	that every finite game has an equilibrium is an application of it <Cite k="nash1951" />. Persistent homology (<Ref
 		to="homology/persistence"
-	/>) finds circles, voids and tunnels hidden in clouds of data points, from the shapes of proteins to the firing of
-	neurons <Cite k="xia-wei2014,giusti2015" />. Homology detects gaps in the coverage of a network of sensors using
-	only which sensors can hear each other <Cite k="desilva-ghrist2007" />. Cohomology explains why the Hall
-	conductance of certain thin materials comes in perfectly whole-number steps <Cite k="tknn1982" />, part of the work
-	on topological phases of matter recognised by the 2016 Nobel Prize in Physics <Cite k="nobel2016" />. And the
-	cohomology of the space of all positions of a robot arm sets a lower limit on how many separate rules a program
-	that plans its motions must switch between <Cite k="farber2003" />.
+	/>) finds loops and voids in clouds of data points, from the shapes of proteins to the firing of neurons <Cite
+		k="xia-wei2014,giusti2015"
+	/>, and homology finds the gaps in a network of sensors that know nothing but which of their neighbours they can hear <Cite
+		k="desilva-ghrist2007"
+	/>.
+</p>
+
+<p>
+	Cohomology has its successes too. Cool certain very thin materials, put them in a strong magnetic field, and one of
+	their electrical properties, the <em>Hall conductance</em>, climbs in steps that are exact whole-number multiples of one
+	basic unit. The whole numbers are cohomology at work <Cite k="tknn1982" />, and this explanation is part of what the 2016
+	Nobel Prize in Physics was given for <Cite k="nobel2016" />. And if you think of all the positions of a robot arm as one big space, the
+	cohomology of that space sets a lower limit on how many separate rules a program needs to plan the arm’s motions <Cite
+		k="farber2003"
+	/>.
 </p>
 
 <h2 id="how-to-read-this-book">How to read this book</h2>
@@ -469,7 +510,7 @@
 	</li>
 	<li>
 		<strong>Part I, Foundations.</strong> Sets and functions, equivalence and quotients, groups, abelian groups and
-		linear algebra — exactly the algebra that homology needs, and no more.
+		linear algebra: exactly the algebra that homology needs, and no more.
 	</li>
 	<li>
 		<strong>Part II, Shapes.</strong> Topological spaces, gluing, homotopy, manifolds, simplicial complexes and the
@@ -479,6 +520,13 @@
 	<li><strong>Part IV, Cohomology.</strong> Cochains, cohomology groups, differential forms, de Rham cohomology, cup products, Poincaré duality, sheaves and characteristic classes.</li>
 	<li><strong>Part V, The Bigger Picture.</strong> Categories and functors, homological algebra, and where the road leads next.</li>
 </ul>
+
+<p>
+	Four ideas will keep coming back, each time in different clothes: <em>declaring different things the same</em>
+	(quotients); asking <em>what gets crushed to zero and what gets reached</em> (kernels and images); writing shapes as
+	<em>lists of pieces that can be added</em> (formal sums); and <em>measurements that travel backwards</em> (the reversed
+	arrows of cohomology). When you meet one of them again, greet it like an old friend.
+</p>
 
 <p>
 	The chapters are meant to be read in order, but the <a href={href('/map/')}>map of the journey</a> shows which chapters
@@ -503,8 +551,8 @@
 	</li>
 	<li>
 		<strong>Boxes have meanings.</strong> Gold boxes are definitions and key ideas, violet boxes are theorems, teal boxes give
-		intuition, and amber boxes warn you where an intuition can mislead. Exercises have hints and full solutions,
-		hidden until you ask for them.
+		intuition, and amber boxes warn you where an intuition can mislead. Exercises have full solutions, and
+		some have a hint first; both stay hidden until you ask.
 	</li>
 	<li><strong>Colours have meanings too,</strong> in most pictures and many formulas:</li>
 </ul>
@@ -513,30 +561,32 @@
 	<ColorLegend />
 	{#snippet caption()}
 		The usual role of each colour, from the first chapter to the last. Where a figure needs colours for something else, say to tell
-		two loops apart, its caption says so.
+		two loops apart, its caption says so. (Some of the words are still to come. For now, gold is the thing we are looking at, teal its edge,
+		and rose a hole.)
 	{/snippet}
 </Figure>
 
 <p>
 	Finally, a word of encouragement. Mathematics is read slowly, with a pencil, by people who stop to try examples and
 	who are not ashamed to read a paragraph three times. If something does not make sense, play with the figure, try the
-	exercise, look the word up, and come back. Everything in this book was confusing to someone once — including to the
-	people who discovered it.
+	exercise, look the word up, and come back. Everything in this book was confusing to someone once, including the
+	people who discovered it. The next chapter, <Ref to="prelude/reading-math" />, teaches the language. After that, we
+	start building.
 </p>
 
 <h2 id="exercises">Exercises</h2>
 
 <Exercise title="Letters as shapes" level={1}>
 	<p>
-		Treat the capital letters A, B, C, D, E, O, P, Q, R as shapes drawn with a thin line. How many loop-holes
+		Treat the capital letters A, B, C, D, E, O, P, Q, R as shapes drawn with a thin line. How many loops
 		(\(b_1\)) does each one have? Which letters are topologically the same as the letter O?
 	</p>
 	{#snippet solution()}
 		<p>
 			A, D, O, P, Q and R each have one loop (\(b_1 = 1\)); B has two (\(b_1 = 2\)); C and E have none (\(b_1 = 0\)).
-			Only D and O are topologically the same as O: each is just a closed loop. A, P and R have extra “legs”
+			Only D is topologically the same as O: each of the two is just a closed loop. A, P and R have extra “legs”
 			attached to the loop. Removing the single point where a leg meets the loop cuts such a letter into
-			separate pieces, whereas removing any one point from O leaves it in one piece — and no stretching can change how a shape
+			separate pieces, whereas removing any one point from O leaves it in one piece. No stretching can change how a shape
 			falls apart when a point is removed. Q is never the same as O, whatever the font: its tail either touches the
 			loop, or crosses it, or floats free as a second piece, and each version falls apart differently. This “cut
 			point” invariant is made precise in <Ref to="topology/spaces" />.
@@ -574,8 +624,8 @@
 			\(\Delta F = 1\), so \(V - E + F\) changes by \(0 - 1 + 1 = 0\). Adding a vertex inside a triangle and joining it
 			to the corners adds one vertex, three edges, and turns one face into three (two extra faces): the change is
 			\(1 - 3 + 2 = 0\). Both steps refine the picture without changing the shape, and \(V - E + F\) stays at \(2\).
-			This is the idea behind the invariance of the Euler characteristic, proved in
-			<Ref to="topology/euler-characteristic" />.
+			This is the idea behind the invariance of the Euler characteristic. <Ref to="topology/euler-characteristic" />
+			follows it a long way, and homology will complete the proof.
 		</p>
 	{/snippet}
 </Exercise>
@@ -591,7 +641,7 @@
 			In the first case the changes add up to \(2 - 1 + 3 - 4 = 0\), so yes: put the first landing at height \(0\); then
 			the others are at \(2\), \(1\) and \(4\), and the last flight goes from \(4\) back down to \(0\), a change of
 			\(-4\), as required. In the second case the sum is \(1 \neq 0\): going once around would bring you back one unit
-			higher than you started, so no consistent heights exist. The sum around the loop is the obstruction — a first
+			higher than you started, so no consistent heights exist. The sum around the loop is the obstruction: a first
 			taste of cohomology.
 		</p>
 	{/snippet}
@@ -608,7 +658,7 @@
 			removed. A pair of trousers has three openings (the waist and two legs), so it is a sphere with three disks
 			removed. These are <em>not</em> the same: the number of boundary circles is a topological invariant, and
 			\(4 \neq 3\). (Stretching cannot create or remove an edge of the fabric.) So the topologist <em>can</em> tell a
-			T-shirt from a pair of trousers — though not, of course, a coffee cup from a doughnut. Topologists take this
+			T-shirt from a pair of trousers, though not, of course, a coffee cup from a doughnut. Topologists take this
 			garment seriously: a sphere with three holes is officially called a <em>pair of pants</em>, and surfaces are
 			routinely cut into pairs of pants to study them.
 		</p>
@@ -630,7 +680,7 @@
 		<li>
 			Homology turns “holes” into precise invariants. Its Betti numbers \(b_0, b_1, b_2, \dots\) count pieces,
 			independent loops around tunnels, and enclosed cavities. The precise idea is: <em>a hole is a cycle that is not
-			a boundary</em>, a test of bounding that is more generous than the popular test of shrinking.
+			a boundary</em>. This test of bounding excuses more loops than the popular test of shrinking.
 		</li>
 		<li>
 			Cohomology measures obstructions: data that is consistent everywhere locally but not globally, like an
@@ -659,7 +709,7 @@
 			title: 'What is…homology intuitively?',
 			author: 'Daniel Tubbenhauer (VisualMath, YouTube)',
 			url: 'https://www.youtube.com/watch?v=QanLUNiqZW0',
-			note: 'A short video lecture in which he annotates his slides live: the swimming ring and the doughnut, the necklaces and plugs, and the shrinking definition of a hole quoted in this chapter. The slides are free at dtubbenhauer.com.',
+			note: 'A short video lecture in which he annotates his slides live: the swimming ring and the doughnut, the necklaces and plugs, and the popular definition of a hole by shrinking. The slides are free at dtubbenhauer.com.',
 			kind: 'video',
 			free: true
 		},
@@ -667,7 +717,7 @@
 			title: 'What is algebraic topology?',
 			author: 'Aleph 0 (YouTube)',
 			url: 'https://www.youtube.com/watch?v=5xLe77iTHuQ',
-			note: 'Fifteen hand-drawn minutes covering the whole idea of Part III: cut a shape into cells, compute the circle and the torus by hand, then ask whether the answer depends on the cutting.',
+			note: 'A hand-drawn quarter of an hour that covers the whole idea of Part III: cut a shape into cells, compute the circle and the torus by hand, then ask whether the answer depends on the cutting.',
 			kind: 'video',
 			free: true
 		},
