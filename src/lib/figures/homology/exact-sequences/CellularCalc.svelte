@@ -69,9 +69,9 @@
 	<div class="modebar">
 		<Segmented
 			bind:value={mode}
-			label={t('Calculator mode', 'حالت ماشین‌حساب')}
+			label={t('Calculator mode', 'حالتِ ماشین‌حساب')}
 			options={[
-				{ value: 'word', label: t('Polygon words', 'واژهٔ چندضلعی') },
+				{ value: 'word', label: t('Polygon words', 'کلمه و چندضلعی') },
 				{ value: 'ladder', label: 'ℝPⁿ, ℂPⁿ, Sⁿ' }
 			]}
 		/>
@@ -80,8 +80,8 @@
 	{#if mode === 'word'}
 		<div class="inrow ui">
 			<label class="in">
-				<span class="lbl">{t('word', 'واژه')}</span>
-				<input type="text" dir="ltr" bind:value={input} spellcheck="false" autocomplete="off" aria-label={t('edge word, e.g. aba^-1b^-1', 'واژهٔ یال‌ها، مثلاً aba^-1b^-1')} />
+				<span class="lbl">{t('word', 'کلمه')}</span>
+				<input type="text" dir="ltr" bind:value={input} spellcheck="false" autocomplete="off" aria-label={t('edge word, e.g. aba^-1b^-1', 'کلمه‌ای از حرفِ یال‌ها، مثلاً aba^-1b^-1')} />
 			</label>
 			<span class="hintx"
 				>{t('inverse:', 'وارون:')} <code>a^-1</code>{t(',', '،')} <code>a'</code>{t(',', '،')} <code>a⁻¹</code> {t('or', 'یا')} <code>A</code> · {t('subscripts:', 'اندیس:')} <code>a1</code></span
@@ -98,7 +98,7 @@
 		{:else}
 			<div class="body">
 				<div class="poly">
-					<Svg viewBox="0 0 360 344" maxHeight={360} label={t('The polygon with its sides labelled by the word', 'چندضلعی‌ای که حرف‌های واژه روی ضلع‌هایش نوشته شده است')}>
+					<Svg viewBox="0 0 360 344" maxHeight={360} label={t('The polygon with its sides labelled by the word', 'چندضلعی‌ای که حرف‌های کلمه روی ضلع‌هایش نوشته شده')}>
 						<path d={geom.outline} class="face" />
 						<SvgTeX x={CX} y={CY} tex={'e^2'} size={20} color="var(--violet)" w={40} h={30} />
 						{#each P.letters as l, i (i)}
@@ -133,7 +133,7 @@
 						</div>
 						<div class="mat">
 							<MatrixView M={P.d1} rowLabels={Array.from({ length: P.nVertices }, (_, i) => vName(i))} colLabels={P.edges.map(eTeX)} caption={'d_1 ='} />
-							<div class="why ui">{t('end − start of each edge', 'انتها منهای ابتدای هر یال')}</div>
+							<div class="why ui">{t('end − start of each edge', 'آخر منهای اولِ هر یال')}</div>
 						</div>
 					</div>
 					<div class="res">
@@ -146,16 +146,16 @@
 					<div class="ident ui">
 						{#if isFa()}
 							{#if info.closed}
-								رویه‌ای بسته: <b>{info.name}</b>
+								یک سطح بسته: <b>{info.name}</b>
 								{#if info.tex}<TeX tex={`(${info.tex})`} />{/if}، {info.orientable ? 'جهت‌پذیر' : 'جهت‌ناپذیر'}.
 							{:else}
-								این‌طور نیست که هر حرف درست دو بار آمده باشد: این <b>{info.name}</b> است.
+								همهٔ حرف‌ها دو بار نیامده‌اند: این <b>{info.name}</b> است.
 							{/if}
 						{:else if info.closed}
 							A closed surface: <b>{info.name}</b>
 							{#if info.tex}<TeX tex={`(${info.tex})`} />{/if}, {info.orientable ? 'orientable' : 'non-orientable'}.
 						{:else}
-							Not every letter occurs exactly twice: this is <b>{info.name}</b>.
+							Not every letter occurs twice: this is <b>{info.name}</b>.
 						{/if}
 					</div>
 				</div>
@@ -167,9 +167,9 @@
 				<TeX tex={spaceTeX} />
 				<span class="ui sub">
 					{space === 'RP'
-						? t(`one cell in each dimension from 0 to ${n}`, `یک سلول در هر بعد از ۰ تا ${num(n)}`)
+						? t(`one cell in each dimension from 0 to ${n}`, `در هر بُعد از ۰ تا ${num(n)} یک سلول`)
 						: space === 'CP'
-							? t(`one cell in each even dimension from 0 to ${2 * n}`, `یک سلول در هر بعد زوج از ۰ تا ${num(2 * n)}`)
+							? t(`one cell in each even dimension from 0 to ${2 * n}`, `در هر بُعدِ زوج از ۰ تا ${num(2 * n)} یک سلول`)
 							: t(`one 0-cell and one ${n}-cell`, `یک ۰-سلول و یک ${num(n)}-سلول`)}
 				</span>
 			</div>
@@ -194,11 +194,11 @@
 			<p class="explain ui">
 				{#if isFa()}
 					{#if space === 'RP'}
-						مرزِ سلولِ \(k\)بعدی دو بار دور \(\RP^{k-1}\) پیچیده می‌شود: یک بار با نگاشت همانی و یک بار با نگاشت روبه‌رو، که درجه‌اش \((-1)^k\) است. پس \(d_k = 1 + (-1)^k\): برای \(k\)ی زوج \(\times 2\) و برای \(k\)ی فرد \(0\). به پیمانهٔ \(2\) همه صفر می‌شوند.
+						مرزِ \(k\)-سلول دو بار دورِ \(\RP^{k-1}\) می‌پیچد: یک بار با نگاشت همانی و یک بار با نگاشت متقاطر، که درجه‌اش \((-1)^k\) است. پس \(d_k = 1 + (-1)^k\)، یعنی وقتی \(k\) زوج است \(\times 2\) و وقتی فرد است \(0\). به پیمانهٔ \(2\) همه صفر می‌شوند.
 					{:else if space === 'CP'}
-						در بعدهای فرد سلولی نیست، پس هر نگاشت مرزی یا از \(0\) می‌آید یا به \(0\) می‌رود. همهٔ آن‌ها صفرند، و هر سلول یک گروه همولوژی از آنِ خودش دارد.
+						در بُعدهای فرد سلولی نداریم، پس هر نگاشت مرزی یا از \(0\) می‌آید یا به \(0\) می‌رود. همه صفرند، و به هر سلول یک گروه همولوژی می‌رسد که فقط مالِ خودش است.
 					{:else}
-						با یک \(0\)-سلول و یک \(n\)-سلول، مرز جایی برای رفتن ندارد (وقتی \(n = 1\) است، دو سرِ یال یک رأس‌اند، پس \(d_1 = 0\)).
+						فقط یک \(0\)-سلول داریم و یک \(n\)-سلول، پس مرز جایی ندارد که برود (برای \(n = 1\) دو سرِ یال یک رأس‌اند، پس \(d_1 = 0\)).
 					{/if}
 				{:else if space === 'RP'}
 					The boundary of the \(k\)-cell wraps twice around \(\RP^{k-1}\): once by the identity, once by the antipodal map, of degree \((-1)^k\). So \(d_k = 1 + (-1)^k\): it is \(\times 2\) when \(k\) is even and \(0\) when \(k\) is odd. Modulo \(2\) all of them vanish.
@@ -220,7 +220,7 @@
 				]}
 			/>
 			<Stepper bind:value={n} min={1} max={maxN} label="n" />
-			<Toggle bind:checked={mod2} label={t('Coefficients ℤ/2', 'ضرایب \u2066ℤ/2\u2069')} />
+			<Toggle bind:checked={mod2} label={t('Coefficients ℤ/2', 'ضریب‌های \u2066ℤ/2\u2069')} />
 		</Controls>
 	{/if}
 </div>

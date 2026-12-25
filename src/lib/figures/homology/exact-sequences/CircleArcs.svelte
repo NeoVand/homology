@@ -76,7 +76,7 @@
 	bind:svg
 	viewBox="0 0 460 412"
 	maxHeight={430}
-	label={t('A circle covered by two overlapping arcs U and V; their overlap has two pieces, with a point p in one and q in the other', 'دایره‌ای که دو کمان U و V آن را می‌پوشانند؛ اشتراکشان دو تکه دارد، با نقطهٔ p در یکی و q در دیگری')}
+	label={t('A circle covered by two overlapping arcs U and V; their overlap has two pieces, with a point p in one and q in the other', 'دایره‌ای که دو کمانِ U و V آن را پوشانده‌اند و روی هم افتاده‌اند؛ قسمتِ مشترکشان دو تکه است، نقطهٔ p در یکی و نقطهٔ q در آن یکی')}
 >
 	<!-- guide lines from the loose ends of u and v to the overlap -->
 	{#if apart > 0.04}
@@ -101,7 +101,7 @@
 		<circle cx={P[0]} cy={P[1] + d} r="4.5" class="end violet" />
 		<circle cx={Q[0]} cy={Q[1] + d} r="4.5" class="end violet" />
 	{/if}
-	{#each [{ id: 'p', at: P, dx: -28, name: t('Cut point p', 'نقطهٔ برش p') }, { id: 'q', at: Q, dx: 28, name: t('Cut point q', 'نقطهٔ برش q') }] as h (h.id)}
+	{#each [{ id: 'p', at: P, dx: -28, name: t('Cut point p', 'نقطهٔ برشِ p') }, { id: 'q', at: Q, dx: 28, name: t('Cut point q', 'نقطهٔ برشِ q') }] as h (h.id)}
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 		<g
 			class="handle"
@@ -133,13 +133,13 @@
 </Svg>
 
 <div class="ask ui">
-	<span class="q">{t('Is there a path from q to p …', 'آیا مسیری از \u2066q\u2069 به \u2066p\u2069 هست …')}</span>
-	<span class="a blue"><Mark ok /> {t('inside', 'درون')} <TeX tex={'U'} />{t(': yes,', '؟ بله،')} <TeX tex={'u'} /></span>
-	<span class="a violet"><Mark ok /> {t('inside', 'درون')} <TeX tex={'V'} />{t(': yes,', '؟ بله،')} <TeX tex={'-v'} /></span>
-	<span class="a gold"><Mark ok={false} /> {t('inside', 'درون')} <TeX tex={'U\\cap V'} />{t(': no', '؟ نه')}</span>
+	<span class="q">{t('Is there a path from q to p?', 'از \u2066q\u2069 به \u2066p\u2069 راهی هست؟')}</span>
+	<span class="a blue"><Mark ok /> {t('inside', 'داخلِ')} <TeX tex={'U'} />{t(': yes,', ': بله،')} <TeX tex={'u'} /></span>
+	<span class="a violet"><Mark ok /> {t('inside', 'داخلِ')} <TeX tex={'V'} />{t(': yes,', ': بله،')} <TeX tex={'-v'} /></span>
+	<span class="a gold"><Mark ok={false} /> {t('inside', 'داخلِ')} <TeX tex={'U\\cap V'} />{t(': no', ': نه')}</span>
 </div>
 <Controls>
-	<Timeline bind:value={apart} from={t('together', 'کنار هم')} to={t('pulled apart', 'جدا از هم')} label={t('Pulling the two arcs apart', 'جدا کردن دو کمان')} duration={1.6} />
+	<Timeline bind:value={apart} from={t('together', 'کنار هم')} to={t('pulled apart', 'جدا از هم')} label={t('Pulling the two arcs apart', 'دور کردنِ دو کمان از هم')} duration={1.6} />
 </Controls>
 
 <style>

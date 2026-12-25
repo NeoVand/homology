@@ -30,7 +30,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'connecting-homomorphism',
 		term: 'Connecting homomorphism',
-		def: 'The map \\(\\partial_*\\colon H_n(C)\\to H_{n-1}(A)\\) in a long exact sequence: lift a cycle of \\(C\\) to \\(B\\), take its boundary, and pull the result back to \\(A\\). For a pair it literally takes the boundary of a relative cycle.',
+		def: 'The map \\(\\partial_*\\colon H_n(C)\\to H_{n-1}(A)\\) in a long exact sequence: lift a cycle of \\(C\\) to \\(B\\), take its boundary, and pull the result back to \\(A\\). For a pair it simply takes the boundary of a relative cycle.',
 		chapter,
 		anchor: 'thm-zigzag',
 		see: ['zig-zag-lemma']
@@ -110,7 +110,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'cellular-chain-complex',
 		term: 'Cellular chain complex',
-		def: 'For a CW complex, \\(C^{\\mathrm{CW}}_n = H_n(X^n, X^{n-1})\\), the free abelian group on the \\(n\\)-cells, with boundary maps built from the long exact sequences of skeleta.',
+		def: 'For a CW complex, \\(C^{\\mathrm{CW}}_n = H_n(X^n, X^{n-1})\\), the free abelian group on the \\(n\\)-cells, with boundary maps built from the long exact sequences of the skeletons.',
 		chapter,
 		anchor: 'def-cellular',
 		see: ['cellular-homology', 'cellular-boundary-formula']
@@ -142,7 +142,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'real-projective-space',
 		term: 'Real projective space',
-		def: '\\(\\mathbb{RP}^n\\): the sphere \\(S^n\\) with opposite points identified, i.e. the lines through the origin in \\(\\mathbb R^{n+1}\\). It has one cell in each dimension, with cellular boundary \\(d_k = 1 + (-1)^k\\).',
+		def: '\\(\\mathbb{RP}^n\\): the sphere \\(S^n\\) with opposite points identified, i.e. the lines through the origin in \\(\\mathbb R^{n+1}\\). It has one cell in each dimension from \\(0\\) to \\(n\\), with cellular boundary \\(d_k = 1 + (-1)^k\\).',
 		chapter,
 		anchor: 'cellular-examples',
 		see: ['cellular-homology']

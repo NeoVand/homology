@@ -141,10 +141,10 @@
 	animate
 	controls={{ autoRotate: false }}
 	camera={{ position: [0, 2.4, 6.2], target: [0, 0, 0] }}
-	label={t('A flat disk whose gold boundary circle shrinks to a single point; the disk curls up into a sphere', 'قرصی تخت که دایرهٔ طلایی مرزش جمع می‌شود تا یک نقطه شود؛ قرص خم می‌شود و کره می‌سازد')}
+	label={t('A flat disk whose gold boundary circle shrinks to a single point; the disk curls up into a sphere', 'قرصِ تختی که دایرهٔ طلاییِ مرزش جمع می‌شود تا یک نقطه شود؛ قرص خم می‌شود و کره می‌سازد')}
 />
 <Controls>
-	<Timeline bind:value={crush} from={t('disk', 'قرص')} to={t('sphere', 'کره')} label={t('Crushing the rim to a point', 'فشردن لبه به یک نقطه')} duration={3} />
+	<Timeline bind:value={crush} from={t('disk', 'قرص')} to={t('sphere', 'کره')} label={t('Crushing the rim to a point', 'جمع کردنِ لبه به یک نقطه')} duration={3} />
 	<span class="eq"><TeX tex={String.raw`H_2(D^2,S^1)\cong \tilde H_2(D^2/S^1) = \tilde H_2(S^2)\cong\mathbb Z`} /></span>
 </Controls>
 

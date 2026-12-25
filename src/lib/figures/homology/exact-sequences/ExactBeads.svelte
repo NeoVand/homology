@@ -59,7 +59,7 @@
 </script>
 
 <div class="beads" bind:clientWidth={width}>
-	<Svg viewBox="0 0 640 {410 + 8 * (ks - 1)}" maxHeight={440} label={t('Beads for the groups of the sequence 0, Z, Z, Z/k, 0 and the maps between them', 'مهره‌هایی برای گروه‌های دنبالهٔ ۰، Z، Z، Z/k، ۰ و نگاشت‌های میانشان')}>
+	<Svg viewBox="0 0 640 {410 + 8 * (ks - 1)}" maxHeight={440} label={t('Beads for the groups of the sequence 0, Z, Z, Z/k, 0 and the maps between them', 'مهره‌هایی برای گروه‌های دنبالهٔ ۰، Z، Z، Z/k، ۰ و نگاشت‌های بینشان')}>
 		<defs>
 			<clipPath id="eb-window"><rect x="0" y="46" width="640" height="320" /></clipPath>
 		</defs>
@@ -142,35 +142,35 @@
 	</Svg>
 
 	<div class="read ui">
-		<span class="legend"><span class="b ker"></span>{t('killed by the next map (kernel)', 'نگاشت بعدی آن را می‌کشد (هسته)')}</span>
-		<span class="legend"><span class="b ring"></span>{t('produced by the previous map (image)', 'نگاشت قبلی آن را ساخته است (نگاره)')}</span>
-		<span class="legend"><span class="b gap"></span>{t('killed, but not produced: a gap', 'کشته می‌شود ولی ساخته نشده است: شکاف')}</span>
+		<span class="legend"><span class="b ker"></span>{t('killed by the next map (kernel)', 'نگاشتِ بعدی صفرش می‌کند (هسته)')}</span>
+		<span class="legend"><span class="b ring"></span>{t('produced by the previous map (image)', 'نگاشتِ قبلی ساخته است (نگاره)')}</span>
+		<span class="legend"><span class="b gap"></span>{t('killed, but not produced: a gap', 'صفر می‌شود، ولی ساخته نشده: شکاف')}</span>
 	</div>
 	<div class="verdict" class:yes={allExact}>
 		{#if allExact}
 			{#if isFa()}
 				دنبالهٔ <TeX tex={`0 \\to \\mathbb Z \\xrightarrow{\\times ${m}} \\mathbb Z \\xrightarrow{\\bmod ${k}} \\mathbb Z/${k} \\to 0`} />
-				<b>دقیق کوتاه</b> است: نه چیزی گم می‌شود، نه چیزی اضافه می‌آید.
+				<b>دقیق کوتاه</b> است: نه چیزی کم، نه چیزی زیاد.
 			{:else}
 				<TeX tex={`0 \\to \\mathbb Z \\xrightarrow{\\times ${m}} \\mathbb Z \\xrightarrow{\\bmod ${k}} \\mathbb Z/${k} \\to 0`} /> is <b>short exact</b>: nothing lost, nothing extra.
 			{/if}
 		{:else if !isComplex}
 			{#if isFa()}
-				این حتی همبافت زنجیری هم نیست: <TeX tex={`1 \\mapsto ${m} \\mapsto ${mod(m, k)} \\neq 0`} />. پس «نگاره درون هسته است» برقرار نیست (حلقه‌های کهربایی).
+				این یکی همبافت زنجیری هم نیست: <TeX tex={`1 \\mapsto ${m} \\mapsto ${mod(m, k)} \\neq 0`} />. پس نگاره داخلِ هسته نیست (حلقه‌های کهربایی).
 			{:else}
 				Not even a chain complex: <TeX tex={`1 \\mapsto ${m} \\mapsto ${mod(m, k)} \\neq 0`} />, so “image inside kernel” fails (amber rings).
 			{/if}
 		{:else}
 			{#if isFa()}
-				همبافت زنجیری هست، ولی دقیق نیست. شکافِ وسط <TeX tex={m === 0 ? `\\ker/\\im = ${k === 1 ? '' : k}\\mathbb Z / 0 \\cong \\mathbb Z` : `\\ker/\\im = ${k === 1 ? '' : k}\\mathbb Z/${m}\\mathbb Z \\cong \\mathbb Z/${m / k}`} /> است{#if !exactLeft}،{' '}و شکافِ ستون اول <TeX tex={'\\mathbb Z/0 \\cong \\mathbb Z'} />{/if}. شکاف یعنی گروه همولوژی.
+				همبافت زنجیری هست، ولی دقیق نیست. شکافِ وسطش <TeX tex={m === 0 ? `\\ker/\\im = ${k === 1 ? '' : k}\\mathbb Z / 0 \\cong \\mathbb Z` : `\\ker/\\im = ${k === 1 ? '' : k}\\mathbb Z/${m}\\mathbb Z \\cong \\mathbb Z/${m / k}`} /> است{#if !exactLeft}،{' '}و شکافِ ستون اول <TeX tex={'\\mathbb Z/0 \\cong \\mathbb Z'} />{/if}. هر شکاف یک گروه همولوژی است.
 			{:else}
 				A chain complex, but not exact. The gap in the middle is <TeX tex={m === 0 ? `\\ker/\\im = ${k === 1 ? '' : k}\\mathbb Z / 0 \\cong \\mathbb Z` : `\\ker/\\im = ${k === 1 ? '' : k}\\mathbb Z/${m}\\mathbb Z \\cong \\mathbb Z/${m / k}`} />{#if !exactLeft}, and the gap in the first column is <TeX tex={'\\mathbb Z/0 \\cong \\mathbb Z'} />{/if}. A gap is a homology group.
 			{/if}
 		{/if}
 	</div>
 	<Controls>
-		<Stepper bind:value={m} min={0} max={6} label={t('first map: multiply by', 'نگاشت اول: ضرب در')} />
-		<Stepper bind:value={k} min={1} max={6} label={t('second map: remainder mod', 'نگاشت دوم: باقی‌مانده به پیمانهٔ')} />
+		<Stepper bind:value={m} min={0} max={6} label={t('first map: multiply by', 'نگاشتِ اول: ضرب در')} />
+		<Stepper bind:value={k} min={1} max={6} label={t('second map: remainder mod', 'نگاشتِ دوم: باقی‌مانده بر')} />
 		<span class="pre">
 			{#each presets as p (`${p.m},${p.k}`)}
 				<Button variant="ghost" active={m === p.m && k === p.k} onclick={() => ((m = p.m), (k = p.k))}><TeX tex={`\\times ${p.m},\\ \\text{mod }${p.k}`} /></Button>

@@ -28,7 +28,7 @@ export function parseWord(src: string): { letters: Letter[]; error?: string } {
 			i++;
 			continue;
 		}
-		if (!/[A-Za-z]/.test(c)) return { letters, error: t(`I don't understand “${c}” (position ${i + 1}).`, `«${c}» را نمی‌فهمم (جایگاه ${num(i + 1)}).`) };
+		if (!/[A-Za-z]/.test(c)) return { letters, error: t(`I don't understand “${c}” (position ${i + 1}).`, `«${c}» را نمی‌فهمم (حرفِ شمارهٔ ${num(i + 1)}).`) };
 		let name = c.toLowerCase();
 		let exp: 1 | -1 = c === c.toUpperCase() ? -1 : 1;
 		i++;
@@ -67,8 +67,8 @@ export function parseWord(src: string): { letters: Letter[]; error?: string } {
 		}
 		letters.push({ name, exp });
 	}
-	if (!letters.length) return { letters, error: t('Type a word, for example aba⁻¹b⁻¹.', 'واژه‌ای بنویسید، مثلاً \u2066aba⁻¹b⁻¹\u2069.') };
-	if (letters.length > 24) return { letters, error: t('Please keep the word to at most 24 letters.', 'واژه باید حداکثر ۲۴ حرف داشته باشد.') };
+	if (!letters.length) return { letters, error: t('Type a word, for example aba⁻¹b⁻¹.', 'یک کلمه بنویسید، مثلاً \u2066aba⁻¹b⁻¹\u2069.') };
+	if (letters.length > 24) return { letters, error: t('Please keep the word to at most 24 letters.', 'کلمه حداکثر ۲۴ حرف می‌تواند داشته باشد.') };
 	return { letters };
 }
 
@@ -192,7 +192,7 @@ export function identifySurface(P: PolygonComplex): SurfaceInfo {
 			chi,
 			closed,
 			orientable: null,
-			name: contractible ? t('a space with the homology of a point', 'فضایی با همولوژی یک نقطه') : t('a 2-complex that is not a closed surface', '۲-همبافتی که رویهٔ بسته نیست'),
+			name: contractible ? t('a space with the homology of a point', 'فضایی با همولوژیِ یک نقطه') : t('a space that is not a closed surface', 'فضایی که سطح بسته نیست'),
 			tex: ''
 		};
 	}
@@ -201,12 +201,12 @@ export function identifySurface(P: PolygonComplex): SurfaceInfo {
 		const g = (2 - chi) / 2;
 		if (g === 0) return { chi, closed, orientable, name: t('the sphere', 'کره'), tex: 'S^2' };
 		if (g === 1) return { chi, closed, orientable, name: t('the torus', 'چنبره'), tex: 'T^2' };
-		return { chi, closed, orientable, name: t(`the genus-${g} surface`, `رویهٔ گونهٔ ${num(g)}`), tex: `\\Sigma_{${g}}` };
+		return { chi, closed, orientable, name: t(`the genus-${g} surface`, `سطحِ گونهٔ ${num(g)}`), tex: `\\Sigma_{${g}}` };
 	}
 	const k = 2 - chi;
 	if (k === 1) return { chi, closed, orientable, name: t('the projective plane', 'صفحهٔ تصویری'), tex: '\\RP^2' };
 	if (k === 2) return { chi, closed, orientable, name: t('the Klein bottle', 'بطری کلاین'), tex: 'K' };
-	return { chi, closed, orientable, name: t(`the connected sum of ${k} projective planes`, `جمع همبند ${num(k)} صفحهٔ تصویری`), tex: `N_{${k}}` };
+	return { chi, closed, orientable, name: t(`the connected sum of ${k} projective planes`, `جمع همبندِ ${num(k)} صفحهٔ تصویری`), tex: `N_{${k}}` };
 }
 
 // ── cell ladders: Sⁿ, ℝPⁿ, ℂPⁿ ────────────────────────────────────────────

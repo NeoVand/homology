@@ -17,12 +17,12 @@
 	let step = $state(0);
 	const labels = $derived([
 		t('The square', 'مربع'),
-		t('U: the middle strip', '\u2066U\u2069: نوار وسط'),
+		t('U: the middle strip', '\u2066U\u2069: نوارِ وسط'),
 		t('V: top and bottom strips', '\u2066V\u2069: نوارهای بالا و پایین'),
-		t('U ∩ V: the overlap', '\u2066U ∩ V\u2069: اشتراک'),
-		t('Fill in the groups', 'پر کردن گروه‌ها'),
-		t('The key map Φ', 'نگاشت کلیدی \u2066Φ\u2069'),
-		t('Read off the answer', 'خواندن پاسخ')
+		t('U ∩ V: the overlap', '\u2066U ∩ V\u2069: قسمتِ مشترک'),
+		t('Fill in the groups', 'گروه‌ها را بنویسیم'),
+		t('The key map Φ', 'نگاشتِ اصلی، \u2066Φ\u2069'),
+		t('Read off the answer', 'جواب را بخوانیم')
 	]);
 
 	const X0 = 70;
@@ -79,7 +79,7 @@
 <div class="mvsq">
 	<div class="top">
 		<div class="pic">
-			<Svg viewBox="0 0 360 300" maxHeight={330} label={t('A gluing square divided into a middle strip U, top and bottom strips V, and two thin overlap strips', 'مربعی برای چسباندن، تقسیم‌شده به نوار وسط U، نوارهای بالا و پایین V، و دو نوار باریک اشتراک')}>
+			<Svg viewBox="0 0 360 300" maxHeight={330} label={t('A gluing square divided into a middle strip U, top and bottom strips V, and two thin overlap strips', 'مربعی که از سه قسمت درست شده: نوارِ وسط، U؛ نوارهای بالا و پایین، V؛ و دو نوارِ باریک که در هر دو هستند')}>
 				<!-- strips -->
 				{#if showV}
 					<rect x={X0} y={sy(0.3)} width={S} height={S * 0.3} class="v" class:focus={focusV} />
@@ -144,21 +144,21 @@
 	<div class="note">
 		{#if isFa()}
 			{#if step === 0}
-				{K ? 'بالا و پایین مستقیم به هم چسبیده‌اند، و چپ و راست با وارونه شدن.' : 'هر دو جفت ضلع روبه‌رو مستقیم به هم چسبیده‌اند.'}
+				{K ? 'بالا و پایین صاف به هم چسبیده‌اند، چپ و راست برعکس.' : 'هر دو جفت ضلعِ روبه‌رو صاف به هم چسبیده‌اند.'}
 			{:else if step === 1}
-				{#if K}نوار وسط، که دو سرش وارونه به هم چسبیده‌اند، نوار موبیوس است: \(U \simeq S^1\).{:else}نوار وسط، که دو سرش به هم چسبیده‌اند، استوانه است: \(U \simeq S^1\).{/if}
+				{#if K}دو سرِ نوارِ وسط برعکس به هم چسبیده‌اند، پس نوار موبیوس است: \(U \simeq S^1\).{:else}دو سرِ نوارِ وسط صاف به هم چسبیده‌اند، پس استوانه است: \(U \simeq S^1\).{/if}
 			{:else if step === 2}
-				{#if K}نوارهای بالا و پایین، چسبیده در طول \(a\)، نوار موبیوس دیگری می‌سازند: \(V \simeq S^1\).{:else}نوارهای بالا و پایین، چسبیده در طول \(a\)، استوانهٔ دیگری می‌سازند: \(V \simeq S^1\).{/if}
+				{#if K}نوارهای بالا و پایین از روی \(a\) به هم می‌چسبند و یک نوار موبیوسِ دیگر می‌سازند: \(V \simeq S^1\).{:else}نوارهای بالا و پایین از روی \(a\) به هم می‌چسبند و یک استوانهٔ دیگر می‌سازند: \(V \simeq S^1\).{/if}
 			{:else if step === 3}
-				{#if K}وارونگی دو نوار باریک را به هم وصل می‌کند و <em>یک</em> تاج دایره می‌سازد: \(U\cap V \simeq S^1\).{:else}دو تاج دایرهٔ جدا از هم: \(U\cap V \simeq S^1 \sqcup S^1\).{/if}
+				{#if K}چون ضلع‌ها برعکس چسبیده‌اند، دو نوارِ باریک به هم وصل می‌شوند و <em>یک</em> تاج دایره می‌سازند: \(U\cap V \simeq S^1\).{:else}دو تاج دایرهٔ باریک، جدا از هم: \(U\cap V \simeq S^1 \sqcup S^1\).{/if}
 			{:else if step === 4}
-				حالا فقط ستون آخر نامعلوم است؛ البته جز سطر آخرش، چون رویه همبند است.
+				حالا فقط ستونِ آخر مانده است. پایین‌ترین خانه‌اش را هم می‌دانیم، چون سطح همبند است.
 			{:else if step === 5}
-				{#if K}دایرهٔ اشتراک هر یک از دو دایرهٔ مرکزی را <em>دو بار</em> دور می‌زند: \(\Phi_1(1) = (2,-2)\).{:else}هر دایرهٔ اشتراک هر یک از دو دایرهٔ مرکزی را یک بار دور می‌زند: \(\Phi_1(x,y) = (x+y,\,-x-y)\).{/if}
+				{#if K}دایرهٔ مشترک دورِ هر کدام از دو دایرهٔ مرکزی <em>دو بار</em> می‌گردد: \(\Phi_1(1) = (2,-2)\).{:else}هر دایرهٔ مشترک دورِ هر کدام از دو دایرهٔ مرکزی یک بار می‌گردد: \(\Phi_1(x,y) = (x+y,\,-x-y)\).{/if}
 			{:else if K}
 				\(H_2(K) \cong \ker\Phi_1 = 0\) و \(H_1(K) \cong \Z^2/\langle(2,-2)\rangle \cong \Z\oplus\Z/2\).
 			{:else}
-				\(H_2(T^2) \cong \ker\Phi_1 \cong \Z\) و دنبالهٔ \(0\to\operatorname{coker}\Phi_1\to H_1(T^2)\to\ker\Phi_0\to 0\) می‌گوید \(H_1(T^2)\cong\Z^2\).
+				\(H_2(T^2) \cong \ker\Phi_1 \cong \Z\) و از \(0\to\operatorname{coker}\Phi_1\to H_1(T^2)\to\ker\Phi_0\to 0\) درمی‌آید \(H_1(T^2)\cong\Z^2\).
 			{/if}
 		{:else if step === 0}
 			{K ? 'Top and bottom are glued straight, left and right with a flip.' : 'Both pairs of opposite sides are glued straight.'}
@@ -181,7 +181,7 @@
 	<Controls>
 		<Segmented
 			bind:value={kind}
-			label={t('Surface', 'رویه')}
+			label={t('Surface', 'سطح')}
 			options={[
 				{ value: 'torus', label: t('Torus', 'چنبره') },
 				{ value: 'klein', label: t('Klein bottle', 'بطری کلاین') }

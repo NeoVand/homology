@@ -53,7 +53,7 @@
 			maxHeight={360}
 			label={t(
 				'A triangulated disk X: a blue hexagon in the middle, and around it a wide teal collar A whose triangles can be cut away',
-				'قرصی مثلث‌بندی‌شده به نام X: یک شش‌ضلعی آبی در وسط، و دورش حاشیهٔ پهن و فیروزه‌ایِ A که مثلث‌هایش را می‌شود برید'
+				'قرصِ مثلث‌بندی‌شده‌ای به اسمِ X: یک شش‌ضلعیِ آبی وسطش، و دورِ آن حاشیهٔ پهنِ فیروزه‌ای، A، که مثلث‌هایش را می‌شود برید'
 			)}
 		>
 			{#each tiles as tile, i (i)}
@@ -74,7 +74,7 @@
 	</div>
 	<div class="side ui">
 		<div class="row">
-			<span class="k">{t('counted: simplices outside', 'شمرده می‌شوند: سادک‌های بیرون از')} <TeX tex={'A'} /></span>
+			<span class="k">{t('counted: simplices outside', 'حساب می‌شوند: سادک‌های بیرونِ')} <TeX tex={'A'} /></span>
 			<span class="v" class:bad={cutOutside > 0}>
 				{t(
 					`${R.counted[0]} vertices · ${R.counted[1]} edges · ${R.counted[2]} triangles`,
@@ -83,7 +83,7 @@
 			</span>
 		</div>
 		<div class="row">
-			<span class="k">{t('cut away from', 'بریده‌شده از')} <TeX tex={'A'} /></span>
+			<span class="k">{t('cut away from', 'بریده‌ایم از')} <TeX tex={'A'} /></span>
 			<span class="v rose">{t(`${cutInside} of ${cuts.all.size} triangles`, `${num(cutInside)} مثلث از ${num(cuts.all.size)} تا`)}</span>
 		</div>
 		<div class="groups">
@@ -95,30 +95,30 @@
 			{#if cutOutside > 0}
 				{t(
 					'You cut something that was being counted. The gold rim no longer bounds the whole blue region, and the class is gone.',
-					'چیزی را بریدید که شمرده می‌شد. لبهٔ طلایی دیگر مرزِ تمام ناحیهٔ آبی نیست و رده از دست رفت.'
+					'چیزی را بریدید که حساب می‌شد. لبهٔ طلایی دیگر مرزِ کلِ قسمتِ آبی نیست، و رده از دست رفت.'
 				)}
 			{:else if cutInside === 0}
 				{#if isFa()}
-					مثلث‌های آبی با هم دورِ نسبی می‌سازند: مرزشان، یعنی لبهٔ طلایی، در \(A\) است.
+					مثلث‌های آبی با هم یک دور نسبی می‌سازند: مرزشان لبهٔ طلایی است، که در \(A\) است.
 				{:else}
 					Together the blue triangles form a relative cycle: their boundary, the gold rim, lies in \(A\).
 				{/if}
 			{:else if cutInside === cuts.all.size}
 				{t(
 					'Of the collar only the gold rim is left: a disk relative to its boundary circle, the pair you crushed to a sphere.',
-					'از حاشیه فقط لبهٔ طلایی مانده است: قرصی نسبت به دایرهٔ مرزی‌اش، همان جفتی که آن را فشردید و کره شد.'
+					'از حاشیه فقط لبهٔ طلایی مانده است: قرص نسبت به دایرهٔ مرزش، همان جفتی که جمعش کردید و کره شد.'
 				)}
 			{:else}
-				{t('Nothing that is counted has changed, so the groups cannot change either.', 'هیچ‌یک از چیزهایی که شمرده می‌شوند تغییر نکرد، پس گروه‌ها هم نمی‌توانند تغییر کنند.')}
+				{t('Nothing that is counted has changed, so the groups cannot change either.', 'آنچه حساب می‌شود هیچ عوض نشده، پس گروه‌ها هم عوض نمی‌شوند.')}
 			{/if}
 		</p>
 	</div>
 </div>
 <Controls>
-	<Button active={same(cuts.hole)} onclick={() => (cut = new Set(cuts.hole))}>{t('Punch a hole', 'سوراخ کردن')}</Button>
-	<Button active={same(cuts.outside)} onclick={() => (cut = new Set(cuts.outside))}>{t('Trim the outside', 'بریدن دورِ بیرونی')}</Button>
-	<Button active={same(cuts.all)} onclick={() => (cut = new Set(cuts.all))}>{t('Cut as much as possible', 'بریدن تا جای ممکن')}</Button>
-	<Button variant="subtle" disabled={cut.size === 0} onclick={() => (cut = new Set())}>{t('Put it back', 'برگرداندن')}</Button>
+	<Button active={same(cuts.hole)} onclick={() => (cut = new Set(cuts.hole))}>{t('Punch a hole', 'یک سوراخ بزنید')}</Button>
+	<Button active={same(cuts.outside)} onclick={() => (cut = new Set(cuts.outside))}>{t('Trim the outside', 'دورش را ببُرید')}</Button>
+	<Button active={same(cuts.all)} onclick={() => (cut = new Set(cuts.all))}>{t('Cut as much as possible', 'هر چه می‌شود ببُرید')}</Button>
+	<Button variant="subtle" disabled={cut.size === 0} onclick={() => (cut = new Set())}>{t('Start again', 'از نو')}</Button>
 </Controls>
 
 <style>

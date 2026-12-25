@@ -165,21 +165,21 @@
 	controls={{ autoRotate: false }}
 	camera={{ position: [0, 0.4, 5.6], target: [0, 0, 0] }}
 	label={kind === 'torus'
-		? t('A torus cut in half like a bagel; each half is a cylinder with two gold rim circles', 'چنبره‌ای که مثل نان حلقه‌ای دو نیم شده است؛ هر نیمه استوانه‌ای با دو دایرهٔ طلایی در لبه است')
+		? t('A torus cut in half like a bagel; each half is a cylinder with two gold rim circles', 'چنبره‌ای که مثل نانِ همبرگر از کمر نصف شده؛ هر نیمه استوانه‌ای است که دو لبه‌اش دایره‌های طلایی‌اند')
 		: t(
 				'A Klein bottle sawn in half along its plane of symmetry; each half is a Möbius band whose gold rim is a single closed curve',
-				'بطری کلاینی که در صفحهٔ تقارنش دو نیم شده است؛ هر نیمه نوار موبیوسی است که لبهٔ طلایی‌اش یک خم بستهٔ یکپارچه است'
+				'بطری کلاینی که از روی صفحهٔ تقارنش نصف شده؛ هر نیمه نوار موبیوسی است که لبهٔ طلایی‌اش یک منحنیِ بستهٔ یک‌تکه است'
 			)}
 />
 <p class="info">
 	{#if kind === 'torus'}
 		{#if isFa()}
-			هر نیمه یک <b>استوانه</b> است. برش از <b class="gold">دو دایره</b> تشکیل شده و هر مهره روی دایرهٔ خودش می‌ماند.
+			هر نیمه یک <b>استوانه</b> است. جای برش <b class="gold">دو دایره</b> است، و هر مهره روی دایرهٔ خودش می‌ماند.
 		{:else}
 			Each half is a <b>cylinder</b>. The cut consists of <b class="gold">two circles</b>, and each bead stays on its own.
 		{/if}
 	{:else if isFa()}
-		هر نیمه یک <b>نوار موبیوس</b> است. برش <b class="gold">یک دایره</b> است: مهره تا به خانه برسد دو بار بطری را دور می‌زند.
+		هر نیمه یک <b>نوار موبیوس</b> است. جای برش <b class="gold">یک دایره</b> است: مهره باید دو بار طولِ بطری را برود تا به جای اولش برسد.
 	{:else}
 		Each half is a <b>Möbius band</b>. The cut is <b class="gold">one circle</b>: the bead goes along the bottle twice before it is home.
 	{/if}
@@ -187,13 +187,13 @@
 <Controls>
 	<Segmented
 		bind:value={kind}
-		label={t('Surface', 'رویه')}
+		label={t('Surface', 'سطح')}
 		options={[
 			{ value: 'torus', label: t('Torus', 'چنبره') },
 			{ value: 'klein', label: t('Klein bottle', 'بطری کلاین') }
 		]}
 	/>
-	<Timeline bind:value={open} from={t('whole', 'کامل')} to={t('opened', 'بازشده')} label={t('Opening the two halves', 'باز کردن دو نیمه')} duration={2.6} />
+	<Timeline bind:value={open} from={t('whole', 'بسته')} to={t('opened', 'باز')} label={t('Opening the two halves', 'باز کردنِ دو نیمه')} duration={2.6} />
 </Controls>
 
 <style>

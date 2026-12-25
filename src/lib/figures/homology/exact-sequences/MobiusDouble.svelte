@@ -53,7 +53,7 @@
 		f(0.75, 0.5, q);
 		label(q.clone().add(new THREE.Vector3(0, 0.32, -0.1)), t('core', 'دایرهٔ مرکزی'), { className: 'gold small' });
 		f(0.4, 1, q);
-		label(q.clone().multiplyScalar(1.22).add(new THREE.Vector3(0, 0.15, 0)), t('boundary', 'مرز'), { className: 'teal small' });
+		label(q.clone().multiplyScalar(1.22).add(new THREE.Vector3(0, 0.15, 0)), t('rim', 'لبه'), { className: 'teal small' });
 
 		const a = new THREE.Vector3();
 		const b = new THREE.Vector3();
@@ -164,13 +164,13 @@
 	controls={{ autoRotate: false }}
 	camera={{ position: [0, 3.3, 4.4], target: [0, -0.1, 0] }}
 	label={t(
-		'A Möbius band with its gold core circle and teal boundary; a bead on the boundary drags its shadow around the core twice',
-		'نوار موبیوسی با دایرهٔ مرکزی طلایی و مرز فیروزه‌ای؛ سایهٔ مهره‌ای که روی مرز می‌رود دو بار دایرهٔ مرکزی را دور می‌زند'
+		'A Möbius band with its gold core circle and teal rim; a bead on the rim drags its shadow around the core twice',
+		'نوار موبیوسی با دایرهٔ مرکزیِ طلایی و لبهٔ فیروزه‌ای؛ مهره‌ای روی لبه می‌رود و سایه‌اش دو بار دورِ دایرهٔ مرکزی می‌گردد'
 	)}
 />
 <Controls>
-	<Timeline bind:value={p} bind:playing from={t('start', 'آغاز')} to={t('one lap', 'یک دور')} label={t('Walking once along the boundary', 'یک دور کامل روی مرز')} duration={9} />
-	<span class="eq ui">{t('turns around the core:', 'تعداد دورها به گرد دایرهٔ مرکزی:')} <b>{num(turns.toFixed(2)).replace('.', t('.', '٫'))}</b></span>
+	<Timeline bind:value={p} bind:playing from={t('start', 'شروع')} to={t('one lap', 'یک دور')} label={t('Walking once along the rim', 'یک بار رفتن از روی کلِ لبه')} duration={9} />
+	<span class="eq ui">{t('turns around the core:', 'تعدادِ دورها روی دایرهٔ مرکزی:')} <b>{num(turns.toFixed(2)).replace('.', t('.', '٫'))}</b></span>
 </Controls>
 
 <style>

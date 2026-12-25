@@ -25,10 +25,10 @@
 		t('The sphere', 'کره'),
 		t('U: the northern cap', '\u2066U\u2069: کلاهک شمالی'),
 		t('V: the southern cap', '\u2066V\u2069: کلاهک جنوبی'),
-		t('U ∩ V: a band', '\u2066U ∩ V\u2069: یک کمربند'),
+		t('U ∩ V: a band', '\u2066U ∩ V\u2069: یک نوار'),
 		t('The sphere is connected', 'کره همبند است'),
-		t('Exactness gives H₂', 'دقیق بودن \u2066H₂\u2069 را می‌دهد'),
-		t('And H₁', 'و \u2066H₁\u2069')
+		t('Exactness gives H₂', '\u2066H₂\u2069 از دقیق بودن درمی‌آید'),
+		t('And H₁', '\u2066H₁\u2069 هم همین‌طور')
 	]);
 
 	// while only U is known, its group stands next to a question mark for V
@@ -160,25 +160,25 @@
 	animate
 	controls={{ autoRotate: false }}
 	camera={{ position: [0, 1.4, 6], target: [0, 0, 0] }}
-	label={t('A sphere split into a northern cap U, a southern cap V and their overlap, a band around the equator', 'کره‌ای که به کلاهک شمالی U، کلاهک جنوبی V و اشتراکشان، کمربندی دور استوا، تقسیم شده است')}
+	label={t('A sphere split into a northern cap U, a southern cap V and their overlap, a band around the equator', 'کره‌ای که از کلاهکِ شمالیِ U و کلاهکِ جنوبیِ V ساخته شده؛ قسمتِ مشترکشان نواری دورِ استواست')}
 />
 <MVTable {rows} heads={['H_n(U\\cap V)', 'H_n(U)\\oplus H_n(V)', 'H_n(S^2)']} hlConnect={step === 5 ? 2 : step === 6 ? 1 : null} />
 <div class="note">
 	{#if isFa()}
 		{#if step === 0}
-			\(X = S^2\) را به دو کلاهک می‌بریم که روی هم می‌افتند.
+			\(X = S^2\) را از دو کلاهک می‌سازیم که کمی روی هم افتاده‌اند.
 		{:else if step === 1}
 			\(U\) قرص است، پس انقباض‌پذیر است: \(H_0(U) \cong \Z\) و بقیه صفرند.
 		{:else if step === 2}
 			\(V\) هم قرص است: \(H_0(V) \cong \Z\) و بقیه صفرند.
 		{:else if step === 3}
-			\(U \cap V\) تاج دایره است و \(\simeq S^1\)، پس \(H_0 \cong H_1 \cong \Z\).
+			\(U \cap V\) تاج دایره است و با دایره هم‌ارز هموتوپی، \(\simeq S^1\)، پس \(H_0 \cong H_1 \cong \Z\).
 		{:else if step === 4}
-			کره همبند مسیری است، پس \(H_0(S^2) \cong \Z\). فقط \(H_2(S^2)\) و \(H_1(S^2)\) نامعلوم مانده‌اند.
+			کره همبند مسیری است، پس \(H_0(S^2) \cong \Z\). فقط \(H_2(S^2)\) و \(H_1(S^2)\) مانده‌اند.
 		{:else if step === 5}
 			\(0 \to H_2(S^2) \xrightarrow{\ \partial\ } H_1(U\cap V) \to 0\) دقیق است، پس \(H_2(S^2) \cong \Z\).
 		{:else}
-			\(0 \to H_1(S^2) \xrightarrow{\ \partial\ } H_0(U\cap V) \xrightarrow{\ \Phi\ } \Z^2\) دقیق و \(\Phi\) یک‌به‌یک است، پس \(H_1(S^2) = 0\).
+			\(0 \to H_1(S^2) \xrightarrow{\ \partial\ } H_0(U\cap V) \xrightarrow{\ \Phi\ } \Z^2\) دقیق است و \(\Phi\) یک‌به‌یک، پس \(H_1(S^2) = 0\).
 		{/if}
 	{:else if step === 0}
 		\(X = S^2\), cut into two overlapping caps.

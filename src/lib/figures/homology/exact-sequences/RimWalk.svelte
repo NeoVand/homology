@@ -27,7 +27,7 @@
 			'abab^-1': t('the Klein bottle', 'بطری کلاین'),
 			aa: t('the projective plane', 'صفحهٔ تصویری'),
 			'aaa^-1': t('the dunce cap', 'کلاه بوقی'),
-			aaa: t('a disk glued on three times around', 'قرصی که سه بار دورِ دایره چسبیده است')
+			aaa: t('a disk whose rim goes three times around a circle', 'قرصی که لبه‌اش سه بار دورِ یک دایره می‌گردد')
 		}[word]
 	);
 
@@ -79,7 +79,7 @@
 
 <div class="walk">
 	<div class="pane">
-		<Svg viewBox="0 0 220 220" maxHeight={250} label={t('A polygon whose sides carry the letters of the word; a bead walks around its rim', 'چندضلعی‌ای که ضلع‌هایش حرف‌های واژه را دارند؛ مهره‌ای دور لبه‌اش می‌رود')}>
+		<Svg viewBox="0 0 220 220" maxHeight={250} label={t('A polygon whose sides carry the letters of the word; a bead walks around its rim', 'چندضلعی‌ای که حرف‌های کلمه روی ضلع‌هایش نوشته شده؛ مهره‌ای دورِ لبه‌اش می‌گردد')}>
 			<path d={poly.outline} class="face" />
 			<SvgTeX x={110} y={112} tex={'e^2'} size={19} color="var(--violet)" w={40} h={30} />
 			{#each P.letters as l, i (i)}
@@ -92,10 +92,10 @@
 			{#each poly.corners as c, i (i)}<circle cx={c[0]} cy={c[1]} r="4" class="v" />{/each}
 			<circle cx={bead[0]} cy={bead[1]} r="7" class="bead" />
 		</Svg>
-		<p class="cap ui">{t('once around the rim', 'یک بار دور لبه')}</p>
+		<p class="cap ui">{t('once around the rim', 'یک بار دورِ لبه')}</p>
 	</div>
 	<div class="pane">
-		<Svg viewBox="0 0 220 220" maxHeight={250} label={t('The loops of the 1-skeleton, joined at one point; the image of the bead runs along them', 'طوقه‌های ۱-اسکلت که در یک نقطه به هم وصل‌اند؛ تصویر مهره روی آن‌ها می‌دود')}>
+		<Svg viewBox="0 0 220 220" maxHeight={250} label={t('The loops of the 1-skeleton, joined at one point; the image of the bead runs along them', 'حلقه‌های ۱-اسکلت که در یک نقطه به هم وصل‌اند؛ تصویرِ مهره روی آن‌ها راه می‌رود')}>
 			{#each P.edges as name, e (name)}
 				{@const c = centre(e)}
 				<circle cx={c[0]} cy={c[1]} r={R} fill="none" stroke={COLORS[e]} stroke-width={e === nowEdge ? 4 : 2.4} opacity={e === nowEdge ? 1 : 0.65} />
@@ -106,11 +106,11 @@
 			<circle cx={image[0]} cy={image[1]} r="7" class="bead" />
 		</Svg>
 		<p class="cap ui" class:back={now.exp < 0}>
-			{now.exp > 0 ? t('its image runs with the arrow', 'تصویرش در جهت پیکان می‌رود') : t('its image runs against the arrow', 'تصویرش در خلاف جهت پیکان می‌رود')}
+			{now.exp > 0 ? t('its image runs with the arrow', 'تصویرش در جهتِ پیکان می‌رود') : t('its image runs against the arrow', 'تصویرش خلافِ جهتِ پیکان می‌رود')}
 		</p>
 	</div>
 	<div class="pane">
-		<Svg viewBox="0 0 220 220" maxHeight={250} label={t('Graphs of the net number of turns around each loop during the walk', 'نمودار تعداد خالص دورها به گرد هر طوقه در طول راه')}>
+		<Svg viewBox="0 0 220 220" maxHeight={250} label={t('Graphs of the net number of turns around each loop during the walk', 'نمودارِ حاصل‌جمعِ دورها روی هر حلقه، از اولِ راه تا هر لحظه')}>
 			{#each Array.from({ length: Math.max(2, top) + 1 }, (_, y) => y) as y (y)}
 				<line x1={gx(0)} y1={gy(y)} x2={gx(m)} y2={gy(y)} class="gridline" class:zero={y === 0} />
 				<text x="22" y={gy(y) + 4.5} class="ax">{y}</text>
@@ -125,7 +125,7 @@
 				<circle cx={gx(m)} cy={gy(P.d2[e][0])} r="7.5" class="goal" stroke={COLORS[e]} />
 			{/each}
 		</Svg>
-		<p class="cap ui">{t('net turns around each loop', 'تعداد خالص دورها به گرد هر طوقه')}</p>
+		<p class="cap ui">{t('net turns around each loop', 'حاصل‌جمعِ دورها روی هر حلقه')}</p>
 	</div>
 </div>
 <p class="res" class:done={s > 0.995}>
@@ -133,7 +133,7 @@
 	<span>({spaceName})</span>
 </p>
 <Controls>
-	<Timeline bind:value={s} bind:playing label={t('Walking once around the polygon', 'یک دور کامل روی لبهٔ چندضلعی')} from={t('start', 'آغاز')} to={t('home again', 'بازگشت')} duration={7} />
+	<Timeline bind:value={s} bind:playing label={t('Walking once around the polygon', 'یک بار گشتن دورِ چندضلعی')} from={t('start', 'شروع')} to={t('home again', 'سرِ جای اول')} duration={7} />
 	<span class="words">
 		{#each words as w (w.w)}
 			<Button variant="ghost" active={word === w.w} onclick={() => (word = w.w)}><TeX tex={w.tex} /></Button>

@@ -13,12 +13,12 @@
 	let step = $state(0);
 	const labels = $derived([
 		t('The diagram', 'نمودار'),
-		t('Start: a relative cycle', 'آغاز: یک دور نسبی'),
-		t('Lift it', 'بالا بردن'),
+		t('Start: a relative cycle', 'شروع: یک دور نسبی'),
+		t('Lift it', 'برگشتن به \u2066X\u2069'),
 		t('Take its boundary', 'مرز گرفتن'),
-		t('It dies on the way to (X, A)', 'مرز در \u2066(X, A)\u2069 می‌میرد'),
-		t('So it comes from A', 'پس از \u2066A\u2069 آمده است'),
-		t('The answer', 'پاسخ')
+		t('It dies on the way to (X, A)', 'در \u2066(X, A)\u2069 صفر می‌شود'),
+		t('So it comes from A', 'پس از \u2066A\u2069 آمده'),
+		t('The answer', 'جواب')
 	]);
 
 	// On a narrow plate the grid is scaled down; scale its labels up (k ≥ 1) so they stay readable.
@@ -89,7 +89,7 @@
 		maxHeight={430}
 		label={t(
 			'A grid of chain groups, two rows by three columns; a highlighted path zig-zags from the relative 2-chain to the boundary loop in A',
-			'جدولی از گروه‌های زنجیرها در دو سطر و سه ستون؛ مسیری روشن از ۲-زنجیر نسبی با پیچ‌وخم به طوقهٔ مرزی در A می‌رسد'
+			'جدولی از گروه‌های زنجیر، دو سطر و سه ستون؛ مسیرِ روشنی از ۲-زنجیرِ نسبی شروع می‌شود و زیگزاگ می‌رود تا به حلقهٔ مرزی در A برسد'
 		)}
 	>
 		<!-- column headers -->
@@ -166,19 +166,19 @@
 	<div class="note" aria-live="polite">
 		{#if isFa()}
 			{#if step === 0}
-				هر سطر، یعنی \(0 \to C_n(A) \xrightarrow{\,i\,} C_n(X) \xrightarrow{\,j\,} C_n(X,A) \to 0\)، دقیق است.
+				در هر سطر دنبالهٔ \(0 \to C_n(A) \xrightarrow{\,i\,} C_n(X) \xrightarrow{\,j\,} C_n(X,A) \to 0\)، دقیق است.
 			{:else if step === 1}
-				\(c = [012]\) در \(C_2(X,A)\) است. مرزش سراسر در \(A\) است، پس \(c\) دورِ نسبی است.
+				\(c = [012]\) در \(C_2(X,A)\) است. مرزش تماماً در \(A\) است، پس \(c\) دور نسبی است.
 			{:else if step === 2}
-				زنجیری در \(X\) انتخاب می‌کنیم که \(j\) آن را به \(c\) ببرد: \(b = [012]\).
+				زنجیری در \(X\) برمی‌داریم که \(j\) آن را به \(c\) بفرستد: \(b = [012]\).
 			{:else if step === 3}
 				مرزش را می‌گیریم: \(\partial b = [01] + [12] - [02]\).
 			{:else if step === 4}
-				\(j(\partial b) = \partial(jb) = \partial c = 0\): هر سه یال در \(A\) هستند و نسبت به \(A\) صفر به حساب می‌آیند.
+				\(j(\partial b) = \partial(jb) = \partial c = 0\): هر سه یال در \(A\) هستند، پس نسبت به \(A\) صفر حساب می‌شوند.
 			{:else if step === 5}
-				سطرِ پایین دقیق است، پس \(\partial b = i(a)\) و تنها یک \(a\) چنین است: \(a = [01] + [12] - [02]\).
+				سطرِ پایین دقیق است، پس \(\partial b = i(a)\)، و فقط برای یک \(a\): \(a = [01] + [12] - [02]\).
 			{:else}
-				\(\partial_*[c] = [a]\). در \(X\) این طوقه مرز بود (فیروزه‌ای)؛ در \(A\) دوری است که مرزِ هیچ چیز نیست (طلایی).
+				\(\partial_*[c] = [a]\). این حلقه در \(X\) مرز بود (فیروزه‌ای)؛ در \(A\) دوری است که مرزِ هیچ چیز نیست (طلایی).
 			{/if}
 		{:else if step === 0}
 			Every row \(0 \to C_n(A) \xrightarrow{\,i\,} C_n(X) \xrightarrow{\,j\,} C_n(X,A) \to 0\) is exact.
