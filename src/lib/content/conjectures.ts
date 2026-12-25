@@ -121,7 +121,7 @@ const source: Problem[] = [
 		name: 'The shortest paper Möbius band',
 		kind: 'conjecture',
 		posed: { by: 'Benjamin Halpern and Charles Weaver', year: 1977 },
-		statement: 'A strip of paper of width \\(1\\) and length \\(\\lambda\\) can be bent into a Möbius band, without stretching, tearing or passing through itself, only if \\(\\lambda\\gt\\sqrt3\\approx1.73\\), and the bound \\(\\sqrt3\\) cannot be improved.',
+		statement: 'A strip of paper of width \\(1\\) and length \\(\\lambda\\) can be bent into a Möbius band, without stretching, tearing, sharp folds or passing through itself, only if \\(\\lambda\\gt\\sqrt3\\approx1.73\\), and the bound \\(\\sqrt3\\) cannot be improved.',
 		status: 'proved',
 		settled: {
 			by: 'Richard Evan Schwartz',
