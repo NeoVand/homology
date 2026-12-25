@@ -270,7 +270,7 @@
 			px.value = renderer.getPixelRatio() * (narrow ? 1.5 : 1.9);
 			const wide = Math.max(1, 1.15 / (w / h));
 			stops.length = 0;
-			stops.push({ from: new V3(-1.5, 9.2, 9 + 17 * wide), to: new V3(0, 2.5, 1), at: 0, far: 1 });
+			stops.push({ from: new V3(-1.5, 10.4, 9 + 19.5 * wide), to: new V3(0, 2.4, 1), at: 0, far: 1 });
 			parts.forEach((p, i) => {
 				const a = first[i];
 				const b = a + p.chapters.length - 1;
@@ -371,7 +371,8 @@
 				const aside = Math.min(1, s, Math.max(0, stops.length - 1 - s));
 				const sx = narrow ? 0 : (isFa() ? -1 : 1) * 0.2 * ease(aside);
 				const low = (1 - ease(aside)) * Math.max(0, 1 - s); // under the title at first
-				const sy = narrow ? 0.14 * low - 0.2 * ease(aside) : 0.16 * low;
+				const short = Math.max(0, 860 - H) * 0.0005; // in a low window the words take up more of it
+				const sy = narrow ? 0.14 * low - 0.2 * ease(aside) : (0.105 + short) * low;
 				shade = ease(aside);
 				camera.setViewOffset(W, H, -sx * W, -sy * H, W, H);
 
