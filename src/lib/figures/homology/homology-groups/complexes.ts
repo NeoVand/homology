@@ -41,7 +41,7 @@ export function exampleName(ex: { id: string; name: string }): string {
 		klein: 'بطری کلاین (شبکهٔ ۳×۳)',
 		rp2: 'صفحهٔ تصویری (۶ رأس)',
 		mobius: 'نوار موبیوس (۵ رأس)',
-		genus2: 'رویه با گونهٔ ۲',
+		genus2: 'سطح با گونهٔ ۲',
 		annulus: 'تاج دایره',
 		'holed-triangle': 'مثلثی با یک حفره'
 	};

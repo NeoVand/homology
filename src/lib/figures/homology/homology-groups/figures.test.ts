@@ -129,6 +129,30 @@ describe('seam-crossing counts (the independence proof for a, b)', () => {
 		expect(pair(psi, b)).toBe(1);
 		expect(pair(psi, a)).toBe(0);
 	});
+	it('Klein bottle mod 2: only the middle column gives a well-defined count, and it separates a from b', () => {
+		const Kb = C.kleinGrid();
+		/** which edges run across the column between x = s and x = s + 1; null if two drawings of an edge disagree */
+		const column = (s: number): number[] | null => {
+			const f = new Array<number>(Kb.K.count(1)).fill(-1);
+			for (const d of Kb.L.edges) {
+				const xs = [Kb.L.verts[d.a].q[0], Kb.L.verts[d.b].q[0]];
+				const v = Math.min(...xs) === s && Math.max(...xs) === s + 1 ? 1 : 0;
+				if (f[d.e] !== -1 && f[d.e] !== v) return null;
+				f[d.e] = v;
+			}
+			return f;
+		};
+		expect(column(0)).toBeNull();
+		expect(column(2)).toBeNull();
+		const mid = column(1)!;
+		for (let t = 0; t < Kb.K.count(2); t++) {
+			const e = zeroChain(Kb.K, 2);
+			e[t] = 1;
+			expect(Math.abs(pair(mid, Kb.K.boundary(2, e).map(Math.abs))) % 2).toBe(0);
+		}
+		const [a, b] = Kb.cycles!.map((c) => c.chain.map(Math.abs));
+		expect([pair(mid, a), pair(mid, b)]).toEqual([1, 0]);
+	});
 });
 
 describe('pushing cycles never changes their class', () => {

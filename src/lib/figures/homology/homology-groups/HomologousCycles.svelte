@@ -42,8 +42,8 @@
 			winding: (z: Chain) => annulusWinding(A.K, z),
 			starts: [
 				{ value: 'middle', label: t('Once around', 'یک بار دورِ حفره'), z: middle, tex: '\\gamma' },
-				{ value: 'small', label: t('A small loop', 'طوقه‌ای کوچک'), z: smallLoop, tex: '\\sigma' },
-				{ value: 'pair', label: t('Inner − outer', 'درونی منهای بیرونی'), z: addChains(inner, outer, -1), tex: '\\gamma_{\\text{in}} - \\gamma_{\\text{out}}' },
+				{ value: 'small', label: t('A small loop', 'یک حلقهٔ کوچک'), z: smallLoop, tex: '\\sigma' },
+				{ value: 'pair', label: t('Inner − outer', 'داخلی منهای بیرونی'), z: addChains(inner, outer, -1), tex: '\\gamma_{\\text{in}} - \\gamma_{\\text{out}}' },
 				{ value: 'twice', label: t('Twice around', 'دو بار دورِ حفره'), z: middle.map((x) => 2 * x), tex: '2\\gamma' }
 			]
 		},
@@ -145,7 +145,7 @@
 			value={spaceId}
 			options={[
 				{ value: 'annulus', label: t('Annulus', 'تاج دایره') },
-				{ value: 'triangle', label: t('Triangle with a hole', 'مثلثی با یک حفره') }
+				{ value: 'triangle', label: t('Triangle with a hole', 'مثلثِ حفره‌دار') }
 			]}
 			onchange={(v) => setSpace(v as SpaceId)}
 			label={t('Which space', 'کدام فضا')}
@@ -153,7 +153,7 @@
 	</div>
 	<div class="pic">
 		{#if spaceId === 'annulus'}
-			<Svg viewBox={A.L.viewBox} maxHeight={470} label={t('A triangulated annulus around a central hole, with a gold cycle drawn on its edges. Clicking a triangle pushes the cycle across it.', 'تاج دایره‌ای مثلث‌بندی‌شده به دور یک حفره، با دوری طلایی روی یال‌هایش. با زدن روی هر مثلث، دور از روی آن رد می‌شود.')}>
+			<Svg viewBox={A.L.viewBox} maxHeight={470} label={t('A triangulated annulus around a central hole, with a gold cycle drawn on its edges. Click or tap a triangle to push the cycle across it.', 'تاج دایره‌ای مثلث‌بندی‌شده با حفره‌ای در وسطش و یک دورِ طلایی روی یال‌هایش. روی هر مثلثی که بزنید، دور از روی آن رد می‌شود.')}>
 				<circle cx="0" cy="0" r={A.L.scale * 1.05} class="hole-disk" />
 				<SvgTeX x={0} y={-14} tex={`\\text{${t('hole', 'حفره')}}`} size={19} color="var(--rose)" w={80} />
 				<!-- two short lines, so the note can be drawn at a readable size inside the hole -->
@@ -179,7 +179,7 @@
 				{@render counts()}
 			</Svg>
 		{:else}
-			<Svg viewBox={T.L.viewBox} maxHeight={470} label={t('A big triangle cut into sixteen small ones, with one small triangle near the middle missing: the hole. A gold cycle runs around the rim. Clicking a triangle pushes the cycle across it.', 'مثلثی بزرگ که به شانزده مثلث کوچک بریده شده و یکی از مثلث‌های نزدیکِ وسطش برداشته شده است: حفره. دوری طلایی لبه را می‌پیماید. با زدن روی هر مثلث، دور از روی آن رد می‌شود.')}>
+			<Svg viewBox={T.L.viewBox} maxHeight={470} label={t('A big triangle cut into sixteen small ones, with one small triangle near the middle missing: the hole. A gold cycle runs around the rim. Click or tap a triangle to push the cycle across it.', 'مثلث بزرگی که به شانزده مثلث کوچک بریده شده و یکی از مثلث‌های نزدیکِ وسطش را برداشته‌ایم: این حفره است. یک دورِ طلایی روی لبه می‌گردد. روی هر مثلثی که بزنید، دور از روی آن رد می‌شود.')}>
 				<polygon points={holePts.map((p) => p.join(',')).join(' ')} class="hole-tri" />
 				<FlatComplex
 					L={T.L}
@@ -211,15 +211,15 @@
 					<span class="g-t"
 						>{t(
 							`Done in ${history.length} push${history.length === 1 ? '' : 'es'}. The violet 2-chain is all ${area} triangles:`,
-							`با ${num(history.length)} حرکت رسیدید. ۲-زنجیرِ بنفش همهٔ ${num(area)} مثلث است:`
+							`با ${num(history.length)} حرکت تمام شد. ۲-زنجیرِ بنفش هر ${num(area)} مثلث را دارد:`
 						)}</span
 					>
-					<span class="g-m"><TeX tex={`\\rho - \\eta = \\partial(\\text{${t('everything', 'همه چیز')}})`} /></span>
+					<span class="g-m"><TeX tex={`\\rho - \\eta = \\partial(\\text{${t('everything', 'همه‌چیز')}})`} /></span>
 				{:else}
 					<span class="g-t"
 						>{t(
 							`Shrink-wrap the rim onto the hole: a loop of 3 edges. Now ${len} edges, after ${history.length} push${history.length === 1 ? '' : 'es'}.`,
-							`لبه را آن‌قدر جمع کنید که چسبِ حفره شود: طوقه‌ای با ۳ یال. اکنون ${num(len)} یال، پس از ${num(history.length)} حرکت.`
+							`لبه را آن‌قدر جمع کنید که به حفره بچسبد: حلقه‌ای با ۳ یال. حالا ${num(len)} یال، بعد از ${num(history.length)} حرکت.`
 						)}</span
 					>
 				{/if}
@@ -227,11 +227,11 @@
 		{/if}
 		<dl class="facts">
 			<div>
-				<dt>{t('start', 'آغاز')}</dt>
+				<dt>{t('start', 'شروع')}</dt>
 				<dd><TeX tex={`z = ${start.tex}`} /></dd>
 			</div>
 			<div>
-				<dt>{t('now', 'اکنون')}</dt>
+				<dt>{t('now', 'حالا')}</dt>
 				<dd><TeX tex={area ? `z' = z + \\partial c` : `z' = z`} /></dd>
 			</div>
 			<div>
@@ -246,20 +246,20 @@
 		{#if history.length}
 			<p class="last">
 				{#if isFa()}
-					آخرین حرکت <TeX tex={lastSign > 0 ? '+\\partial t' : '-\\partial t'} /> را اضافه کرد؛ <TeX tex="t" /> مثلثی است که چشمک زد.
+					آخرین حرکت <TeX tex={lastSign > 0 ? '+\\partial t' : '-\\partial t'} /> را اضافه کرد؛ <TeX tex="t" /> همان مثلثی است که چشمک زد.
 				{:else}
-					Last push added <TeX tex={lastSign > 0 ? '+\\partial t' : '-\\partial t'} /> for the flashing triangle <TeX tex="t" />.
+					The last push added <TeX tex={lastSign > 0 ? '+\\partial t' : '-\\partial t'} /> for the flashing triangle <TeX tex="t" />.
 				{/if}
 			</p>
 		{:else}
-			<p class="last">{t('Click any triangle to push the cycle across it.', 'روی هر مثلثی بزنید تا دور از روی آن رد شود.')}</p>
+			<p class="last">{t('Click or tap any triangle to push the cycle across it.', 'روی هر مثلثی بزنید تا دور از روی آن رد شود.')}</p>
 		{/if}
 		<div class="row">
-			<Button onclick={undo} disabled={!history.length} icon={UndoIcon}>{t('Undo', 'یک گام به عقب')}</Button>
+			<Button onclick={undo} disabled={!history.length} icon={UndoIcon}>{t('Undo', 'یک قدم عقب')}</Button>
 			<Button onclick={() => reset()} icon={ResetIcon}>{t('Reset', 'از نو')}</Button>
-			<Button onclick={wiggle} icon={ShuffleIcon}>{t('Six random pushes', 'شش حرکتِ تصادفی')}</Button>
+			<Button onclick={wiggle} icon={ShuffleIcon}>{t('Six random pushes', 'شش حرکت تصادفی')}</Button>
 		</div>
-		<label class="chk"><input type="checkbox" bind:checked={showC} /> {t('shade the 2-chain', 'سایه زدنِ ۲-زنجیرِ')} <TeX tex="c" /></label>
+		<label class="chk"><input type="checkbox" bind:checked={showC} /> {t('shade the 2-chain', 'نمایشِ ۲-زنجیرِ')} <TeX tex="c" /></label>
 		{#if sp.starts.length > 1}
 			<div class="starts">
 				<span class="lbl">{t('start from', 'شروع از')}</span>

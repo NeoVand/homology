@@ -99,7 +99,7 @@
 <div class="pair">
 	<div class="scenes">
 		<div class="one">
-			<Scene3D setup={setupTorus} height={330} animate controls={{ autoRotate: true, autoRotateSpeed: 0.5 }} camera={{ position: [0, 3.1, 5.2] }} label={t('A triangulated torus with loops a and b', 'چنبره‌ای مثلث‌بندی‌شده با طوقه‌های a و b')} />
+			<Scene3D setup={setupTorus} height={330} animate controls={{ autoRotate: true, autoRotateSpeed: 0.5 }} camera={{ position: [0, 3.1, 5.2] }} label={t('A triangulated torus with loops a and b', 'چنبره‌ای مثلث‌بندی‌شده با حلقه‌های a و b')} />
 			<div class="name ui">{t('Torus', 'چنبره')} <TeX tex="T^2" /> · {t('orientable', 'جهت‌پذیر')}</div>
 		</div>
 		<div class="one">
@@ -111,7 +111,7 @@
 				camera={{ position: [-0.17, 0.8, 6.6], target: [-0.17, 0, 0] }}
 				label={t(
 					'A triangulated Klein bottle, immersed in space with a self-intersection, with loops a and b',
-					'بطری کلاینی مثلث‌بندی‌شده که در فضا غوطه‌ور شده است و خودش را قطع می‌کند، با طوقه‌های a و b'
+					'بطری کلاینی مثلث‌بندی‌شده که در فضا از وسط خودش رد می‌شود، با حلقه‌های a و b'
 				)}
 			/>
 			<div class="name ui">{t('Klein bottle', 'بطری کلاین')} <TeX tex="K" /> · {t('non-orientable', 'جهت‌ناپذیر')}</div>
@@ -145,7 +145,7 @@
 		<div class="verdict" class:same={lens === 'Z2'}>
 			{#if lens === 'Z2'}
 				{#if isFa()}
-					عددها برای هر دو یکی است: <TeX tex="1,\ 2,\ 1" />.
+					عددهای هر دو یکی است: <TeX tex="1,\ 2,\ 1" />.
 				{:else}
 					Same numbers: <TeX tex="1,\ 2,\ 1" /> for both.
 				{/if}

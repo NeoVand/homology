@@ -86,7 +86,7 @@
 	</div>
 	<div class="grid">
 		<div class="pic">
-			<Svg viewBox={paddedViewBox(P.ex.L, 330, 300)} maxHeight={340} label={t(`The complex ${P.ex.name}, with the current step highlighted`, `همبافتِ «${exampleName(P.ex)}»؛ آنچه در این گام مهم است پررنگ شده است`)}>
+			<Svg viewBox={paddedViewBox(P.ex.L, 330, 300)} maxHeight={340} label={t(`The complex ${P.ex.name}, with the current step highlighted`, `همبافتِ «${exampleName(P.ex)}»، که قسمتِ مهمِ این قدم در آن پررنگ شده است`)}>
 				<FlatComplex
 					L={P.ex.L}
 					edgeCoef={coef}
@@ -106,7 +106,7 @@
 			{#each P.steps as x, i (i)}
 				<div class="text" class:off={x !== S} aria-hidden={x !== S}>
 					<div class="kicker ui">
-						{t(`Step ${i + 1} of ${P.steps.length}`, `گام ${num(i + 1)} از ${num(P.steps.length)}`)} · <bdi>{x.label}</bdi>
+						{t(`Step ${i + 1} of ${P.steps.length}`, `قدم ${num(i + 1)} از ${num(P.steps.length)}`)} · <bdi>{x.label}</bdi>
 					</div>
 					<h4 class="title">{@html renderMathInText(x.title)}</h4>
 					<p class="body">{@html renderMathInText(x.body)}</p>

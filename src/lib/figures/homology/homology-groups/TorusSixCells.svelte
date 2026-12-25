@@ -146,7 +146,7 @@
 	{:else if i === 3}
 		<p>
 			\(H_1 = \Z^3 / \Z(a + b - c)\). In the quotient \(c = a + b\): drag the diagonal across \(L\) and it becomes \(a\) followed by \(b\). So every
-			class is \(x[a] + y[b]\), and the map \((x, y, z) \mapsto (x + z,\, y + z)\), which is onto with kernel exactly \(\Z(1, 1, -1)\), shows that
+			class is \(x[a] + y[b]\), and the map \(xa + yb + wc \mapsto (x + w,\, y + w)\), which is onto with kernel \(\Z\,(a + b - c)\), shows that
 			all of these are different:
 		</p>
 		<p class="eq">\(H_1 \cong \Z^2\), with basis \([a]\), \([b]\).</p>
@@ -159,7 +159,7 @@
 		</p>
 	{:else}
 		<p>
-			\(\partial(pL + qU) = (p + q)(a + b - c)\) is zero exactly when \(q = -p\). So the 2-cycles are the multiples of \(L - U\), and with no
+			\(\partial(pL + qU) = (p + q)(a + b - c)\) is zero only when \(q = -p\). So the 2-cycles are the multiples of \(L - U\), and with no
 			3-cells there is nothing to divide by:
 		</p>
 		<p class="eq">\(H_2 = \Z\,(L - U) \cong \Z.\)</p>
@@ -173,31 +173,31 @@
 {#snippet persian(i: number)}
 	{#if i === 0}
 		<p>
-			مربع را در امتداد قطرش، \(c\)، ببُرید و ضلع‌های روبه‌رو را به هم بچسبانید. آنچه می‌ماند شش سلول است: یک رأس \(v\) (هر چهار گوشه به هم
-			چسبیده و یک نقطه شده‌اند)، سه یالِ \(a\) و \(b\) و \(c\)، و دو مثلثِ \(L\) و \(U\).
+			مربع را از روی قطرش، \(c\)، ببُرید و ضلع‌های روبه‌رو را به هم بچسبانید. شش سلول می‌ماند: یک رأس، \(v\) (هر چهار گوشه به هم
+			چسبیده‌اند و یک نقطه شده‌اند)، سه یالِ \(a\) و \(b\) و \(c\)، و دو مثلثِ \(L\) و \(U\).
 		</p>
 		{@render groups()}
-		<p>برای وارسی: \(\chi = 1 - 3 + 2 = 0\)، برابر با همان \(9 - 27 + 18\) که از شبکهٔ ۳×۳ به دست می‌آید.</p>
+		<p>امتحان کنیم: \(\chi = 1 - 3 + 2 = 0\)، همان جوابی که \(9 - 27 + 18\) در شبکهٔ ۳×۳ می‌داد.</p>
 	{:else if i === 1}
 		<p>
-			هر یال از همین یک رأس شروع می‌شود و به همین یک رأس می‌رسد؛ پس \(\partial a = v - v = 0\)، و برای \(b\) و \(c\) هم همین‌طور. تمامِ
+			یک رأس بیشتر نداریم؛ هر یال از آن شروع می‌شود و به آن می‌رسد. پس \(\partial a = v - v = 0\)، و برای \(b\) و \(c\) هم همین‌طور. کلِ
 			\(\partial_1\) صفر است:
 		</p>
 		{@render matrix1()}
 		<p>
-			پس هر ۱-زنجیر دور است، \(Z_1 = C_1 \cong \Z^3\)، و در درجهٔ صفر فقط خودِ \(0\) مرز است: \(H_0 = C_0 \cong \Z\).
+			پس هر ۱-زنجیر دور است، \(Z_1 = C_1 \cong \Z^3\)، و در درجهٔ ۰ هیچ مرزی جز \(0\) نداریم: \(H_0 = C_0 \cong \Z\).
 		</p>
 	{:else if i === 2}
 		<p>
-			روی یک مثلث بزنید تا لبه‌اش پیموده شود. \(L\): روی \(a\)، بعد روی \(b\) رو به بالا، و از روی قطر به پایین. \(U\): روی \(b\) رو به بالا،
-			بعد روی \(a\)، و از روی قطر به پایین. یک لبه، دو بار:
+			روی یک مثلث بزنید تا لبه‌اش را دور بزنیم. \(L\): از \(a\) می‌رویم، از \(b\) بالا می‌رویم و از روی قطر برمی‌گردیم. \(U\): از \(b\) بالا
+			می‌رویم، از \(a\) می‌رویم و از روی قطر برمی‌گردیم. یک لبه، دو بار:
 		</p>
 		{@render matrix2()}
-		<p>پس مرزها همان مضرب‌های یک زنجیرند: \(B_1 = \Z\,(a + b - c)\).</p>
+		<p>پس مرزها مضرب‌های یک زنجیرند: \(B_1 = \Z\,(a + b - c)\).</p>
 	{:else if i === 3}
 		<p>
-			\(H_1 = \Z^3 / \Z(a + b - c)\). در این خارج‌قسمت \(c = a + b\) است: قطر را از روی \(L\) بکشید تا به \(a\) و سپس \(b\) تبدیل شود. پس هر
-			رده به شکلِ \(x[a] + y[b]\) است، و نگاشتِ \((x, y, z) \mapsto (x + z,\, y + z)\)، که پوشاست و هسته‌اش درست \(\Z(1, 1, -1)\) است، نشان
+			\(H_1 = \Z^3 / \Z(a + b - c)\). در این خارج‌قسمت \(c = a + b\) است: قطر را از روی \(L\) رد کنید؛ می‌شود \(a\) و پشتِ سرش \(b\). پس هر
+			رده به شکلِ \(x[a] + y[b]\) است. نگاشتِ \(xa + yb + wc \mapsto (x + w,\, y + w)\) پوشاست و هسته‌اش \(\Z\,(a + b - c)\) است، و نشان
 			می‌دهد که این رده‌ها همه با هم فرق دارند:
 		</p>
 		<p class="eq">\(H_1 \cong \Z^2\) با پایهٔ \([a]\) و \([b]\).</p>
@@ -210,20 +210,20 @@
 		</p>
 	{:else}
 		<p>
-			\(\partial(pL + qU) = (p + q)(a + b - c)\) درست وقتی صفر است که \(q = -p\) باشد. پس ۲-دورها مضرب‌های \(L - U\) هستند، و چون ۳-سلولی
-			نداریم، چیزی هم نیست که خارج‌قسمت را بر آن بگیریم:
+			\(\partial(pL + qU) = (p + q)(a + b - c)\) فقط وقتی صفر می‌شود که \(q = -p\) باشد. پس ۲-دورها مضرب‌های \(L - U\) هستند، و چون ۳-سلولی
+			نداریم، چیزی هم نیست که بر آن تقسیم کنیم:
 		</p>
 		<p class="eq">\(H_2 = \Z\,(L - U) \cong \Z.\)</p>
 		<p>
-			در \(L - U\) هر دو مثلث در یک جهت می‌چرخند. قطر یک بار در هر جهت پیموده می‌شود و خط می‌خورد؛ \(a\) در پایینِ مربع رو به جلو و در بالای آن
-			رو به عقب پیموده می‌شود، که هر دو یک یال‌اند، و خط می‌خورد؛ \(b\) هم همین‌طور. هیچ چیز باقی نمی‌ماند: تمامِ چنبره، بی هیچ لبه‌ای.
+			در \(L - U\) هر دو مثلث در یک جهت می‌چرخند. از قطر یک بار می‌رویم و یک بار برمی‌گردیم، پس خط می‌خورد. \(a\) را پایینِ مربع رو به جلو می‌رویم و بالای مربع
+			رو به عقب، و این دو یک یال‌اند، پس خط می‌خورد؛ \(b\) هم همین‌طور. چیزی نمی‌ماند: این کلِ چنبره است، بدون لبه.
 		</p>
 	{/if}
 {/snippet}
 
 <div class="six">
 	<div class="pic">
-		<Svg viewBox="0 0 360 296" maxHeight={330} label={t('The torus as a square with opposite sides glued, cut by its diagonal c into a lower triangle L and an upper triangle U. All four corners are the single vertex v.', 'چنبره به شکل مربعی که ضلع‌های روبه‌رویش به هم چسبیده‌اند و قطرش، c، آن را به مثلث پایینیِ L و مثلث بالاییِ U می‌بُرد. هر چهار گوشه یک رأس‌اند: v.')}>
+		<Svg viewBox="0 0 360 296" maxHeight={330} label={t('The torus as a square with opposite sides glued, cut by its diagonal c into a lower triangle L and an upper triangle U. All four corners are the single vertex v.', 'چنبره به شکل مربعی که ضلع‌های روبه‌رویش به هم چسبیده‌اند و قطرش، c، آن را به دو مثلث می‌بُرد: L در پایین و U در بالا. هر چهار گوشه یک رأس‌اند: v.')}>
 			<GluingSquare preset="torus" x={x0} y={y0} size={S} fill={false} />
 			<!-- the two triangles -->
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -306,10 +306,10 @@
 					y={M[1]}
 					r={8}
 					color="var(--violet)"
-					label={t('Push the loop c across the triangle L', 'طوقهٔ c را از روی مثلث L رد کنید')}
+					label={t('Push the loop c across the triangle L', 'حلقهٔ c را از روی مثلث L رد کنید')}
 					valuetext={pushed >= 0.999
-						? t('c has become a followed by b', 'c به a و سپس b تبدیل شده است')
-						: t(`pushed ${Math.round(pushed * 100)} percent of the way`, `${num(Math.round(pushed * 100))} درصد راه پیموده شده است`)}
+						? t('c has become a followed by b', 'c شده است a و پشتِ سرش b')
+						: t(`pushed ${Math.round(pushed * 100)} percent of the way`, `${num(Math.round(pushed * 100))} درصدِ راه را رفته‌ایم`)}
 					ondrag={dragPush}
 					onkey={(dx, dy) => (pushed = Math.max(0, Math.min(1, pushed + (dx + dy) / 60)))}
 				/>
@@ -335,7 +335,7 @@
 	<div class="stack">
 		{#each labels as label, i (i)}
 			<div class="text" class:off={i !== step} aria-hidden={i !== step}>
-				<div class="kicker ui">{t(`Step ${i + 1} of ${labels.length}`, `گام ${num(i + 1)} از ${num(labels.length)}`)} · {label}</div>
+				<div class="kicker ui">{t(`Step ${i + 1} of ${labels.length}`, `قدم ${num(i + 1)} از ${num(labels.length)}`)} · {label}</div>
 				{#if isFa()}{@render persian(i)}{:else}{@render english(i)}{/if}
 			</div>
 		{/each}
@@ -358,8 +358,8 @@
 			<Timeline
 				bind:value={pushed}
 				from="c"
-				to={t('a then b', 'a و سپس b')}
-				label={t('Pushing the loop c across the triangle L', 'رد کردنِ طوقهٔ c از روی مثلث L')}
+				to={t('a then b', 'a و بعد b')}
+				label={t('Pushing the loop c across the triangle L', 'رد کردنِ حلقهٔ c از روی مثلث L')}
 				duration={2.6}
 			/>
 		{/if}

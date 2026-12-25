@@ -67,7 +67,7 @@
 				maxHeight={380}
 				label={t(
 					'Each chain group as a column of unit squares. Teal squares are boundaries, rose squares are holes, violet squares are not cycles. A ribbon joins the violet squares of each column to equally many teal squares in the next one.',
-					'هر گروه زنجیرها به شکل ستونی از مربع‌های واحد. مربع‌های فیروزه‌ای مرزند، مربع‌های صورتی حفره‌اند و مربع‌های بنفش دور نیستند. نواری مربع‌های بنفشِ هر ستون را به همان تعداد مربع فیروزه‌ای در ستون بعدی وصل می‌کند.'
+					'هر گروه زنجیرها ستونی از مربع‌های کوچک است. مربع‌های فیروزه‌ای مرزند، صورتی‌ها حفره‌اند و بنفش‌ها دور نیستند. یک نوار مربع‌های بنفشِ هر ستون را به همان تعداد مربعِ فیروزه‌ای در ستون بعدی وصل می‌کند.'
 				)}
 			>
 				<defs>
@@ -130,10 +130,10 @@
 		<div class="side ui">
 			<ul class="key">
 				<li>
-					<i class="teal"></i><span>{t('boundaries, filled in from above:', 'مرزها، که از بُعدِ بالاتر پُر شده‌اند:')} <TeX tex={'\\rank\\partial_{k+1}'} /></span>
+					<i class="teal"></i><span>{t('boundaries, filled in from above:', 'مرزها، که از بالا پُر شده‌اند:')} <TeX tex={'\\rank\\partial_{k+1}'} /></span>
 				</li>
-				<li><i class="rose"></i><span>{t('cycles that no boundary accounts for, the holes:', 'دورهایی که مرزها به آن‌ها نمی‌رسند، یعنی حفره‌ها:')} <TeX tex="b_k" /></span></li>
-				<li><i class="violet"></i><span>{t('not cycles, spent going down:', 'آنچه دور نیست و خرجِ پایین رفتن شده است:')} <TeX tex={'\\rank\\partial_k'} /></span></li>
+				<li><i class="rose"></i><span>{t('cycles that no boundary accounts for, the holes:', 'دورهایی که بعد از مرزها می‌مانند، یعنی حفره‌ها:')} <TeX tex="b_k" /></span></li>
+				<li><i class="violet"></i><span>{t('not cycles, spent going down:', 'دور نیستند؛ در راهِ پایین خرج شده‌اند:')} <TeX tex={'\\rank\\partial_k'} /></span></li>
 			</ul>
 			<div class="sums">
 				{#each cols as c (c.k)}
@@ -142,7 +142,7 @@
 			</div>
 			<div class="alt" class:on={onlyHoles}>
 				{#if onlyHoles}
-					<span>{t('What is left has the same alternating sum:', 'جمع متناوبِ آنچه مانده همان است که بود:')}</span>
+					<span>{t('What is left has the same alternating sum:', 'چیزی که مانده همان جمع متناوب را دارد:')}</span>
 					<TeX tex={sumB} />
 				{:else}
 					<span>{t('Alternating sum of the columns:', 'جمع متناوبِ ستون‌ها:')}</span>

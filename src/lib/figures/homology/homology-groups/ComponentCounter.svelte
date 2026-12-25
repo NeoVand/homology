@@ -101,7 +101,7 @@
 
 <div class="cc" bind:clientWidth={cw}>
 	<div class="pic">
-		<Svg viewBox={L.viewBox} maxHeight={330} label={t('A graph with ten vertices. Present edges are solid; dashed edges can be added by clicking. Each connected piece has its own colour.', 'گرافی با ده رأس. یال‌های موجود پررنگ‌اند و یال‌های خط‌چین را می‌توان با زدن رویشان اضافه کرد. هر تکهٔ همبند رنگ خودش را دارد.')}>
+		<Svg viewBox={L.viewBox} maxHeight={330} label={t('A graph with ten vertices. Present edges are solid; click or tap a dashed edge to add it. Each connected piece has its own colour.', 'گرافی با ده رأس. یال‌های موجود پررنگ‌اند؛ روی یال‌های خط‌چین بزنید تا اضافه شوند. هر تکهٔ همبند رنگ خودش را دارد.')}>
 			<FlatComplex
 				{L}
 				edgeColor={(e) => (present.has(edgeKey(e)) ? compColor(Kfull.simplices[1][e][0]) : null)}
@@ -132,23 +132,23 @@
 		</div>
 		<div class="calc dim">
 			<TeX tex={`b_1 = n_1 - \\rank \\partial_1 = ${E} - ${r1} = ${b1}`} />
-			<span>{b1 === 0 ? t('(no loops yet)', '(بدون طوقه)') : t(`(independent loop${b1 === 1 ? '' : 's'})`, '(طوقهٔ مستقل)')}</span>
+			<span>{b1 === 0 ? t('(no loops yet)', '(هنوز حلقه‌ای نیست)') : t(`(independent loop${b1 === 1 ? '' : 's'})`, '(حلقهٔ مستقل)')}</span>
 		</div>
 		<div class="sel-text">
 			{#if isFa()}
 				{#if selected.length === 0}
-					روی دو رأس بزنید تا رده‌هایشان در <TeX tex="H_0" /> مقایسه شود.
+					روی دو رأس بزنید تا رده‌هایشان را در <TeX tex="H_0" /> با هم مقایسه کنیم.
 				{:else if selected.length === 1}
-					رأس {num(selected[0])} انتخاب شد؛ روی یکی دیگر بزنید.
+					رأس {num(selected[0])} را انتخاب کردید؛ حالا روی یکی دیگر بزنید.
 				{:else if path}
 					<span class="ok">هر دو در یک تکه‌اند:</span>
 					<TeX tex={difference} />، پس در <TeX tex="H_0" /> داریم <TeX tex={`[${selected[0]}] = [${selected[1]}]`} />.
 				{:else}
-					<span class="no">در دو تکهٔ جدا هستند:</span> مرزِ هیچ ۱-زنجیری
-					<TeX tex={`[${selected[1]}] - [${selected[0]}]`} /> نیست، چون جمعِ ضریب‌های هر مرزی روی هر تکه صفر است.
+					<span class="no">در دو تکهٔ جدا هستند:</span> هیچ ۱-زنجیری نیست که مرزش
+					<TeX tex={`[${selected[1]}] - [${selected[0]}]`} /> باشد، چون جمعِ ضریب‌های هر مرزی روی هر تکه صفر است.
 				{/if}
 			{:else if selected.length === 0}
-				Click two vertices to compare their classes in <TeX tex="H_0" />.
+				Click or tap two vertices to compare their classes in <TeX tex="H_0" />.
 			{:else if selected.length === 1}
 				Vertex {selected[0]} selected; click another.
 			{:else if path}

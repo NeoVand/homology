@@ -11,7 +11,7 @@
 	const label = $derived(
 		t(
 			'Three chain groups C2, C1, C0 drawn as ovals. Inside each is a smaller gold oval of cycles Z, and inside that a teal oval of boundaries B. The boundary map sends all of C2 onto B1 and crushes Z2 to zero, and likewise from C1 to C0.',
-			'سه گروه زنجیرها، C2 و C1 و C0، هر کدام به شکل یک بیضی. درون هر یک بیضیِ طلاییِ کوچک‌تری از دورها، Z، هست و درون آن بیضیِ فیروزه‌ای مرزها، B. عملگر مرزی همهٔ C2 را روی B1 می‌نشاند و Z2 را به صفر می‌برد؛ از C1 به C0 هم به همین ترتیب.'
+			'سه گروه زنجیرها، C2 و C1 و C0، هر کدام به شکل یک بیضی. داخل هر کدام بیضیِ طلاییِ کوچک‌تری هست، دورها یا Z، و داخل آن بیضیِ فیروزه‌ایِ مرزها، B. عملگر مرزی کلِ C2 را روی B1 می‌برد و Z2 را به صفر؛ از C1 به C0 هم همین‌طور.'
 		)
 	);
 	const holes = $derived(`\\text{${t('holes', 'حفره‌ها')}}`);

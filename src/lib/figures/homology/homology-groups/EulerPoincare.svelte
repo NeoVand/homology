@@ -89,19 +89,19 @@
 		return t(s, isolateMath(s));
 	};
 	const what = $derived.by(() => {
-		if (!last) return t('Start: nothing has been built yet. Press play, or scrub.', 'آغاز: هنوز چیزی ساخته نشده است. دکمهٔ پخش را بزنید یا لغزنده را بکشید.');
+		if (!last) return t('Start: nothing has been built yet. Press play, or drag the slider.', 'شروع: هنوز چیزی نساخته‌ایم. دکمهٔ پخش را بزنید یا لغزنده را بکشید.');
 		const nm = name(last.dim, last.index);
 		if (last.dim === 0) return t(`Vertex ${nm} appears: a new piece. b₀ goes up by one.`, `رأسِ ${nm} پیدا می‌شود: یک تکهٔ تازه. b₀ یکی زیاد می‌شود.`);
 		if (last.positive)
 			return last.dim === 1
 				? t(
 						`Edge ${nm} joins two vertices that were already connected, closing a loop. b₁ goes up by one.`,
-						`یالِ ${nm} دو رأسی را به هم وصل می‌کند که از پیش به هم راه داشتند، پس طوقه‌ای بسته می‌شود. b₁ یکی زیاد می‌شود.`
+						`یالِ ${nm} دو رأسی را به هم وصل می‌کند که از قبل هم به هم راه داشتند، پس حلقه‌ای بسته می‌شود. b₁ یکی زیاد می‌شود.`
 					)
-				: t(`Triangle ${nm} completes a closed shell around a cavity. b₂ goes up by one.`, `مثلثِ ${nm} پوسته‌ای بسته را دورِ یک کاواک کامل می‌کند. b₂ یکی زیاد می‌شود.`);
+				: t(`Triangle ${nm} completes a closed shell around a cavity. b₂ goes up by one.`, `مثلثِ ${nm} پوستهٔ دورِ یک محفظه را کامل می‌کند. b₂ یکی زیاد می‌شود.`);
 		return last.dim === 1
 			? t(`Edge ${nm} joins two separate pieces into one. b₀ goes down by one.`, `یالِ ${nm} دو تکهٔ جدا را یکی می‌کند. b₀ یکی کم می‌شود.`)
-			: t(`Triangle ${nm} fills in a loop. b₁ goes down by one.`, `مثلثِ ${nm} طوقه‌ای را پُر می‌کند. b₁ یکی کم می‌شود.`);
+			: t(`Triangle ${nm} fills in a loop. b₁ goes down by one.`, `مثلثِ ${nm} حلقه‌ای را پُر می‌کند. b₁ یکی کم می‌شود.`);
 	});
 	const chiN = $derived(alternating(counts));
 	const chiB = $derived(alternating(betti));
@@ -114,7 +114,7 @@
 	</div>
 	<div class="grid">
 		<div class="pic">
-			<Svg viewBox={paddedViewBox(ex.L, 330, 300)} maxHeight={320} label={t('The complex being built one simplex at a time', 'همبافت، که سادک‌به‌سادک ساخته می‌شود')}>
+			<Svg viewBox={paddedViewBox(ex.L, 330, 300)} maxHeight={320} label={t('The complex being built one simplex at a time', 'همبافتی که سادک‌به‌سادک ساخته می‌شود')}>
 				<g class="ghost"><FlatComplex L={ex.L} showLabels={false} /></g>
 				<FlatComplex
 					L={ex.L}
@@ -157,7 +157,7 @@
 			</div>
 		</div>
 	</div>
-	<div class="cells ui" role="group" aria-label={t('Every simplex added so far: gold creates a class, teal kills one', 'همهٔ سادک‌هایی که تا اینجا اضافه شده‌اند: طلایی رده‌ای می‌سازد و فیروزه‌ای رده‌ای را از میان می‌برد')}>
+	<div class="cells ui" role="group" aria-label={t('Every simplex added so far: gold creates a class, teal kills one', 'همهٔ سادک‌هایی که تا اینجا اضافه شده‌اند: طلایی رده‌ای می‌سازد و فیروزه‌ای رده‌ای را می‌کُشد')}>
 		{#each dims as k (k)}
 			<div class="crow">
 				<span class="ck"><TeX tex={`C_${k}`} /></span>
@@ -171,7 +171,7 @@
 								class:killed={e.positive && killedBy.has(n)}
 								class:neg={!e.positive}
 								class:hot={hoverEv === n || (focus && (focus.e === e || focus.partner === e))}
-								aria-label={`${name(e.dim, e.index)}: ${e.positive ? t('creates a class', 'رده‌ای می‌سازد') : t('kills a class', 'رده‌ای را از میان می‌برد')}`}
+								aria-label={`${name(e.dim, e.index)}: ${e.positive ? t('creates a class', 'رده‌ای می‌سازد') : t('kills a class', 'رده‌ای را می‌کُشد')}`}
 								onpointerenter={() => n < s && (hoverEv = n)}
 								onpointerleave={() => (hoverEv = null)}
 								onfocus={() => n < s && (hoverEv = n)}
@@ -183,9 +183,9 @@
 			</div>
 		{/each}
 		<div class="legend">
-			<span><i class="cell added pos"></i> {t('creates a class that is still alive, counted in', 'رده‌ای می‌سازد که هنوز زنده است؛ شمرده شده در')} <TeX tex="b_k" /></span>
-			<span><i class="cell added pos killed"></i> {t('created a class, later killed', 'رده‌ای ساخت که بعداً از میان رفت')}</span>
-			<span><i class="cell added neg"></i> {t('kills a class one dimension down', 'رده‌ای را یک بُعد پایین‌تر از میان می‌برد')}</span>
+			<span><i class="cell added pos"></i> {t('creates a class that is still alive, counted in', 'رده‌ای ساخته که هنوز زنده است، و شمرده می‌شود در')} <TeX tex="b_k" /></span>
+			<span><i class="cell added pos killed"></i> {t('created a class, later killed', 'رده‌ای ساخته که بعداً کُشته شده')}</span>
+			<span><i class="cell added neg"></i> {t('kills a class one dimension down', 'رده‌ای را یک بُعد پایین‌تر می‌کُشد')}</span>
 		</div>
 	</div>
 	<div class="ctl ui">

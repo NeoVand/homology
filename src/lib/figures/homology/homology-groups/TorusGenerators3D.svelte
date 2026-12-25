@@ -29,7 +29,7 @@
 
 	const readouts: Record<Mode, string> = $derived({
 		a: `a = [0,1] + [1,2] - [0,2]\\;\\;(\\text{${t('around the tube', 'دورِ لوله')}})`,
-		b: `b = [0,3] + [3,6] - [0,6]\\;\\;(\\text{${t('around the hole', 'دورِ حفره')}})`,
+		b: `b = [0,3] + [3,6] - [0,6]\\;\\;(\\text{${t('around the hole', 'دورِ سوراخ')}})`,
 		both: 'H_1 \\cong \\Z[a] \\oplus \\Z[b] \\cong \\Z^2',
 		slide: `a - a' = \\partial(\\text{${t('strip', 'نوار')}}) \\;\\Rightarrow\\; [a'] = [a]`,
 		shell: 'T = \\textstyle\\sum \\pm t,\\;\\; \\partial T = 0,\\;\\; H_2 = \\Z[T]'
@@ -154,7 +154,7 @@
 		camera={{ position: [0, 3.4, 5.6] }}
 		label={t(
 			'A glass torus triangulated by the 3 by 3 grid, with the loop a around the tube and the loop b around the hole.',
-			'چنبره‌ای شیشه‌ای که با شبکهٔ ۳ در ۳ مثلث‌بندی شده است، با طوقهٔ a به دور لوله و طوقهٔ b به دور حفره.'
+			'چنبره‌ای شیشه‌ای که با شبکهٔ ۳ در ۳ مثلث‌بندی شده است. حلقهٔ a دور لوله می‌گردد و حلقهٔ b دور سوراخ.'
 		)}
 	/>
 	<div class="ctl ui">
@@ -165,15 +165,15 @@
 				{ value: 'a', label: 'a' },
 				{ value: 'b', label: 'b' },
 				{ value: 'both', label: t('a and b', 'a و b') },
-				{ value: 'slide', label: t('slide a to a′', isolateMath('لغزاندن a تا a′')) },
+				{ value: 'slide', label: t('slide a to a′', isolateMath('سُراندنِ a تا a′')) },
 				{ value: 'shell', label: t('the 2-cycle', '۲-دور') }
 			]}
-			label={t('What to show', 'چه چیزی نشان داده شود')}
+			label={t('What to show', 'یک نما انتخاب کنید')}
 		/>
 		<div class="read"><TeX tex={readouts[mode]} /></div>
 		<!-- the place of the timeline is kept in every mode, so that the page does not jump -->
 		<div class="time" class:off={mode !== 'slide'} inert={mode !== 'slide'} onpointerdowncapture={halt} onkeydowncapture={halt}>
-			<Timeline bind:value={slid} duration={2.6} from="a" to="a′" label={t('Slide the loop a to a′', isolateMath('لغزاندن طوقهٔ a تا a′'))} />
+			<Timeline bind:value={slid} duration={2.6} from="a" to="a′" label={t('Slide the loop a to a′', isolateMath('سُراندنِ حلقهٔ a تا a′'))} />
 		</div>
 	</div>
 </div>

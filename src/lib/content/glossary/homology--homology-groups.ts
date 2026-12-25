@@ -73,7 +73,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'reduced-homology',
 		term: 'Reduced homology',
-		def: 'The homology \\(\\tilde H_k\\) of the augmented chain complex. \\(\\tilde H_0\\) counts pieces minus one and \\(\\tilde H_k = H_k\\) for \\(k \\ge 1\\), so a point has no reduced homology and \\(\\tilde H_k(S^n)\\) is \\(\\Z\\) exactly for \\(k = n\\).',
+		def: 'The homology \\(\\tilde H_k\\) of the augmented chain complex. \\(\\tilde H_0\\) counts pieces minus one and \\(\\tilde H_k = H_k\\) for \\(k \\ge 1\\), so a point has no reduced homology and \\(\\tilde H_k(S^n)\\) is \\(\\Z\\) for \\(k = n\\) and \\(0\\) otherwise.',
 		chapter,
 		anchor: 'def-reduced'
 	},
