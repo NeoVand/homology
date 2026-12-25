@@ -49,24 +49,24 @@
 			return added
 				? t(
 						String.raw`Our number is now \(x_1\), at the top of the list. But the diagonal has changed, and a new number is missing.`,
-						String.raw`عدد ما حالا \(x_1\) است، در صدر فهرست. ولی قطر عوض شده است و عدد تازه‌ای جا مانده.`
+						String.raw`عددِ ما حالا \(x_1\) است، بالای همهٔ فهرست. ولی قطر هم عوض شده و باز یک عددِ تازه جا مانده است.`
 					)
 				: t(
 						String.raw`The new number \(y\) must differ from every number on the list. Build it one digit at a time.`,
-						String.raw`عدد تازهٔ \(y\) باید با همهٔ عددهای فهرست فرق داشته باشد. آن را رقم به رقم بسازید.`
+						String.raw`عددِ تازهٔ \(y\) باید با همهٔ عددهای فهرست فرق داشته باشد. رقم به رقم بسازیدش.`
 					);
 		const d = list[step - 1][step - 1];
 		const c = fresh[step - 1];
 		const last = step === N ? t(String.raw` And so on, down the whole list: \(y\) is not on it.`, String.raw` و همین‌طور تا پایینِ فهرست: \(y\) در آن نیست.`) : '';
 		return t(
 			String.raw`Digit ${step}: \(x_{${step}}\) has \(${d}\) there, so \(y\) gets \(${c}\). Now \(y\ne x_{${step}}\).${last}`,
-			String.raw`رقم \(${step}\)-اُم: این رقم در \(x_{${step}}\) برابر \(${d}\) است، پس در \(y\) می‌گذاریم \(${c}\). حالا \(y\ne x_{${step}}\).${last}`
+			String.raw`رقمِ \(${step}\)-اُم: \(x_{${step}}\) آنجا \(${d}\) دارد، پس به \(y\) می‌دهیم \(${c}\). حالا \(y\ne x_{${step}}\).${last}`
 		);
 	});
 </script>
 
 <div class="wrap">
-<Svg viewBox="0 0 420 {YN + 26}" maxHeight={400} label={t('A list of decimal numbers between 0 and 1 with its diagonal digits marked, and below it a new number that differs from each of them', 'فهرستی از عددهای اعشاری میان صفر و یک که رقم‌های روی قطرش مشخص شده‌اند، و زیر آن عدد تازه‌ای که با تک‌تکشان فرق دارد')}>
+<Svg viewBox="0 0 420 {YN + 26}" maxHeight={400} label={t('A list of decimal numbers between 0 and 1 with its diagonal digits marked, and below it a new number that differs from each of them', 'فهرستی از عددهای اعشاری بین ۰ و ۱ که رقم‌های روی قطرش مشخص شده‌اند، و زیرش عددِ تازه‌ای که با تک‌تکِ آن‌ها فرق دارد')}>
 	{#if step > 0}
 		<line x1={xC(step - 1)} y1={yR(step - 1) + 14} x2={xC(step - 1)} y2={YN - 15} class="drop" marker-end="url(#arrow-gold)" />
 	{/if}
@@ -100,7 +100,7 @@
 <Controls>
 	<StepControls bind:step count={N + 1} interval={1100} />
 	<Button onclick={putOnList} disabled={step < N}>{t('Put y on the list', 'y را به فهرست اضافه کن')}</Button>
-	<Button variant="subtle" onclick={another}>{t('Another list', 'فهرستی دیگر')}</Button>
+	<Button variant="subtle" onclick={another}>{t('Another list', 'یک فهرست دیگر')}</Button>
 </Controls>
 </div>
 

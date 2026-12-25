@@ -119,12 +119,12 @@
 		animate
 		label={t(
 			'A torus. A gold circle and a teal circle cross at one bright point, which corresponds to a pair of angles (theta, phi).',
-			'یک چنبره. دایره‌ای طلایی و دایره‌ای فیروزه‌ای در نقطه‌ای روشن از هم می‌گذرند؛ این نقطه متناظر با یک زوج زاویه، تتا و فی، است.'
+			'یک چنبره. یک دایرهٔ طلایی و یک دایرهٔ فیروزه‌ای همدیگر را در نقطه‌ای روشن قطع می‌کنند؛ این نقطه همان زوجِ دو زاویه است، تتا و فی.'
 		)}
 	/>
 	<Controls align="center">
 		<div class="row">
-			{#each [{ k: 'theta' as const, v: theta, c: 'var(--gold-bright)', sym: '\\theta', name: t('around the tube', 'دور لوله') }, { k: 'phi' as const, v: phi, c: 'var(--teal)', sym: '\\varphi', name: t('around the hole', 'دور حفره') }] as d (d.k)}
+			{#each [{ k: 'theta' as const, v: theta, c: 'var(--gold-bright)', sym: '\\theta', name: t('around the tube', 'دورِ لوله') }, { k: 'phi' as const, v: phi, c: 'var(--teal)', sym: '\\varphi', name: t('around the hole', 'دورِ سوراخ') }] as d (d.k)}
 				<div class="dial">
 					<svg
 						viewBox="-40 -40 80 80"
@@ -156,7 +156,7 @@
 					height="84"
 					role="slider"
 					tabindex="0"
-					aria-label={t('the pair of angles as a point of a square, theta across and phi up', 'زوجِ زاویه‌ها به شکل نقطه‌ای از یک مربع: تتا در راستای افقی و فی در راستای عمودی')}
+					aria-label={t('the pair of angles as a point of a square, theta across and phi up', 'زوجِ دو زاویه به شکلِ یک نقطه در مربع: تتا افقی و فی عمودی')}
 					aria-valuenow={theta}
 					aria-valuetext={t(`${theta}°, ${phi}°`, `${num(theta)} درجه و ${num(phi)} درجه`)}
 					onpointerdown={squarePointer}

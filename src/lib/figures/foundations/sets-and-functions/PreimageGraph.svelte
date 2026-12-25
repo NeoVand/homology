@@ -88,20 +88,20 @@
 				hi < 0
 					? t('No square is negative, so nobody lands in \\(B\\): the preimage is empty.', 'مربعِ هیچ عددی منفی نیست، پس کسی به \\(B\\) نمی‌رسد: پیش‌نگاره تهی است.')
 					: hi === 0
-						? t('Only \\(0\\) has a square in \\(B\\).', 'تنها عددی که مربعش در \\(B\\) است \\(0\\) است.')
+						? t('Only \\(0\\) has a square in \\(B\\).', 'فقط \\(0\\) مربعش در \\(B\\) است.')
 						: lo <= 0
-							? t('The band reaches down to \\(0\\), so the two pieces join into one interval.', 'نوار تا \\(0\\) پایین می‌آید، پس دو تکه به هم می‌پیوندند و یک بازه می‌شوند.')
+							? t('The band reaches down to \\(0\\), so the two pieces join into one interval.', 'نوار تا \\(0\\) پایین می‌آید، پس دو تکه به هم می‌رسند و یک بازه می‌شوند.')
 							: t('Two pieces: \\(x\\) and \\(-x\\) have the same square, so every value is reached twice.', 'دو تکه: مربعِ \\(x\\) و \\(-x\\) یکی است، پس به هر مقدار دو بار می‌رسیم.');
 			const is = pre.flat().some(rounded) ? String.raw`\approx` : '=';
-			return { main: [String.raw`f^{-1}(B) = f^{-1}\big(${B}\big)`, `${is} ${P}`], sub: why + t(' The function \\(f\\) has no inverse, but every set still has a preimage.', ' تابع \\(f\\) وارون ندارد، ولی هر مجموعه‌ای باز هم پیش‌نگاره دارد.') };
+			return { main: [String.raw`f^{-1}(B) = f^{-1}\big(${B}\big)`, `${is} ${P}`], sub: why + t(' The function \\(f\\) has no inverse, but every set still has a preimage.', ' تابعِ \\(f\\) وارون ندارد، ولی هر مجموعه‌ای پیش‌نگاره دارد.') };
 		}
 		const A = interval(A0, A1);
 		return {
 			main: [String.raw`f(A) = f\big(${A}\big)`, `= ${interval(img[0], img[1])}`],
 			sub:
 				A0 <= 0 && A1 >= 0
-					? t('Because \\(A\\) contains \\(0\\), the smallest value reached is \\(f(0)=0\\), not the square of an endpoint.', 'چون \\(0\\) در \\(A\\) است، کوچک‌ترین مقداری که به آن می‌رسیم \\(f(0)=0\\) است، نه مربعِ یکی از دو سر.')
-					: t('Every value between the squares of the endpoints is reached exactly once.', 'به هر مقداری میان مربع‌های دو سر دقیقاً یک بار می‌رسیم.')
+					? t('Because \\(A\\) contains \\(0\\), the smallest value reached is \\(f(0)=0\\), not the square of an endpoint.', '\\(0\\) در \\(A\\) هست، پس کوچک‌ترین مقدار \\(f(0)=0\\) است، نه مربعِ یکی از دو سر.')
+					: t('Every value between the squares of the endpoints is reached exactly once.', 'به هر مقداری بینِ مربعِ دو سر، دقیقاً یک بار می‌رسیم.')
 		};
 	});
 
@@ -163,7 +163,7 @@
 </script>
 
 <div class="pg">
-	<Svg bind:svg={svgEl} viewBox="0 0 424 324" maxHeight={420} label={t('The graph of f(x) = x squared, with an interval and its image or preimage highlighted', 'نمودار تابعی که هر عدد را به مربعش می‌فرستد، با یک بازه و نگاره یا پیش‌نگارهٔ آن')} onpointermove={move} onpointerup={up} onpointerleave={up}>
+	<Svg bind:svg={svgEl} viewBox="0 0 424 324" maxHeight={420} label={t('The graph of f(x) = x squared, with an interval and its image or preimage highlighted', 'نمودارِ تابعی که هر عدد را به مربعش می‌فرستد، با یک بازه و نگاره یا پیش‌نگاره‌اش')} onpointermove={move} onpointerup={up} onpointerleave={up}>
 		{#if mode === 'pre'}
 			<rect x={L} y={sy(hi)} width={R - L} height={Math.max(0, sy(lo) - sy(hi))} class="band teal" />
 		{:else}

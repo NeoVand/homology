@@ -45,20 +45,20 @@
 	const pairName = (a: number, b: number) => (swapped ? `(${Bname(b)}, ${Aname(a)})` : `(${Aname(a)}, ${Bname(b)})`);
 	const readout = $derived.by(() => {
 		const count = String.raw`\(\lvert ${first}\times ${second}\rvert = \lvert ${first}\rvert\cdot\lvert ${second}\rvert = ${cols}\cdot ${rows} = ${cols * rows}\)`;
-		if (!chosen) return { main: count, sub: t('Tap a dot to read its pair.', 'روی نقطه‌ای بزنید تا زوجِ آن را بخوانید.') };
+		if (!chosen) return { main: count, sub: t('Tap a dot to read its pair.', 'روی یک نقطه بزنید تا ببینید کدام زوج است.') };
 		const [x, y] = swapped ? [Bname(chosen.b), Aname(chosen.a)] : [Aname(chosen.a), Bname(chosen.b)];
 		return {
 			main: count,
 			sub: t(
-				String.raw`This dot is the ordered pair \((${x},${y})\): first \(${x}\in ${first}\), then \(${y}\in ${second}\). The pair \((${y},${x})\) is a different one, and lives in \(${second}\times ${first}\).`,
-				String.raw`این نقطه زوج مرتبِ \((${x},${y})\) است: اول \(${x}\in ${first}\)، بعد \(${y}\in ${second}\). اما \((${y},${x})\) زوج دیگری است و جایش در \(${second}\times ${first}\) است.`
+				String.raw`This dot is the ordered pair \((${x},${y})\): first \(${x}\in ${first}\), then \(${y}\in ${second}\). The pair \((${y},${x})\) is a different one, and belongs to \(${second}\times ${first}\).`,
+				String.raw`این نقطه زوج مرتبِ \((${x},${y})\) است: اول \(${x}\in ${first}\)، بعد \(${y}\in ${second}\). زوجِ \((${y},${x})\) یکی دیگر است و جایش در \(${second}\times ${first}\) است.`
 			)
 		};
 	});
 </script>
 
 <div class="pg">
-	<Svg viewBox="0 0 {W} {VH}" maxHeight={380} label={t('The Cartesian product drawn as a grid of dots, one for each ordered pair', 'حاصل‌ضرب دکارتی به شکل شبکه‌ای از نقطه‌ها، یک نقطه برای هر زوج مرتب')}>
+	<Svg viewBox="0 0 {W} {VH}" maxHeight={380} label={t('The Cartesian product drawn as a grid of dots, one for each ordered pair', 'حاصل‌ضرب دکارتی به شکلِ یک شبکهٔ نقطه‌ای، برای هر زوج مرتب یک نقطه')}>
 		{#if p}
 			<rect x={X0 - 17} y={p[1] - 17} width={right - X0 + 34} height="34" rx="17" class="band row" />
 			<rect x={p[0] - 17} y={topY - 17} width="34" height={Y0 - topY + 34} rx="17" class="band col" />
@@ -120,7 +120,7 @@
 	<Controls>
 		<Stepper bind:value={m} min={1} max={6} label={t('size of A', 'تعداد عضوهای A')} />
 		<Stepper bind:value={n} min={1} max={5} label={t('size of B', 'تعداد عضوهای B')} />
-		<Toggle bind:checked={swapped} label={t('show B × A instead', isolateMath('به‌جایش B × A را نشان بده'))} />
+		<Toggle bind:checked={swapped} label={t('show B × A instead', isolateMath('نمایشِ B × A به‌جای آن'))} />
 	</Controls>
 </div>
 

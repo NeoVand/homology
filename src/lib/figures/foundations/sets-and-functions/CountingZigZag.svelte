@@ -38,16 +38,16 @@
 	const LY = 224;
 
 	const readout = $derived.by(() => {
-		if (step === 0) return t(String.raw`Position \(0\) of the list holds the integer \(0\). Off we go.`, String.raw`در جایگاهِ \(0\) فهرست عدد \(0\) نشسته است. راه بیفتیم.`);
+		if (step === 0) return t(String.raw`Position \(0\) of the list holds the integer \(0\). Off we go.`, String.raw`در جای \(0\) فهرست، عددِ \(0\) است. راه بیفتیم.`);
 		const k = Math.abs(at);
 		return at > 0
-			? t(String.raw`Position \(${step} = 2\cdot ${k} - 1\) holds the integer \(${k}\).`, String.raw`در جایگاهِ \(${step} = 2\cdot ${k} - 1\) عدد صحیحِ \(${k}\) نشسته است.`)
-			: t(String.raw`Position \(${step} = 2\cdot ${k}\) holds the integer \(-${k}\).`, String.raw`در جایگاهِ \(${step} = 2\cdot ${k}\) عدد صحیحِ \(-${k}\) نشسته است.`);
+			? t(String.raw`Position \(${step} = 2\cdot ${k} - 1\) holds the integer \(${k}\).`, String.raw`در جای \(${step} = 2\cdot ${k} - 1\) عددِ صحیحِ \(${k}\) است.`)
+			: t(String.raw`Position \(${step} = 2\cdot ${k}\) holds the integer \(-${k}\).`, String.raw`در جای \(${step} = 2\cdot ${k}\) عددِ صحیحِ \(-${k}\) است.`);
 	});
 </script>
 
 <div class="wrap">
-<Svg viewBox="0 0 420 274" maxHeight={400} label={t('The integers listed in the order 0, 1, minus 1, 2, minus 2, and so on, by hops along the number line', 'فهرست عددهای صحیح به ترتیبِ صفر، یک، منفی یک، دو، منفی دو و به همین ترتیب، با پرش روی محور عددها')}>
+<Svg viewBox="0 0 420 274" maxHeight={400} label={t('The integers listed in the order 0, 1, minus 1, 2, minus 2, and so on, by hops along the number line', 'فهرستِ عددهای صحیح به ترتیبِ ۰، ۱، منفی ۱، ۲، منفی ۲ و همین‌طور تا آخر، با پرش روی محور عددها')}>
 	<line x1="8" y1={Y} x2="412" y2={Y} class="line" />
 
 	{#each Array.from({ length: N - 1 }, (_, i) => i + 1) as k (k)}

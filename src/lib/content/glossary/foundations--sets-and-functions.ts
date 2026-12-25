@@ -38,7 +38,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'subset',
 		term: 'Subset (⊆)',
-		def: '\\(A\\subseteq B\\) means every element of \\(A\\) is an element of \\(B\\). Two sets are equal exactly when each is a subset of the other.',
+		def: '\\(A\\subseteq B\\) means every element of \\(A\\) is an element of \\(B\\). Two sets are equal if and only if each is a subset of the other.',
 		chapter,
 		anchor: 'def-subset',
 		see: ['double-inclusion', 'set']
@@ -78,7 +78,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'cartesian-product',
 		term: 'Cartesian product (×)',
-		def: '\\(A\\times B\\) is the set of ordered pairs \\((a,b)\\) with \\(a\\in A\\), \\(b\\in B\\) — picture a grid. For finite sets, \\(|A\\times B| = |A|\\cdot|B|\\). Example: the torus is \\(S^1\\times S^1\\).',
+		def: '\\(A\\times B\\) is the set of ordered pairs \\((a,b)\\) with \\(a\\in A\\), \\(b\\in B\\). Picture a grid. For finite sets, \\(|A\\times B| = |A|\\cdot|B|\\). Example: the torus is \\(S^1\\times S^1\\).',
 		chapter,
 		anchor: 'def-product',
 		see: ['ordered-pair']
@@ -86,7 +86,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'ordered-pair',
 		term: 'Ordered pair',
-		def: 'A pair \\((a,b)\\) with a first and a second entry; \\((a,b)=(c,d)\\) exactly when \\(a=c\\) and \\(b=d\\). Unlike the set \\(\\{a,b\\}\\), order matters.',
+		def: 'A pair \\((a,b)\\) with a first and a second entry; \\((a,b)=(c,d)\\) if and only if \\(a=c\\) and \\(b=d\\). Unlike the set \\(\\{a,b\\}\\), order matters.',
 		chapter,
 		anchor: 'def-product',
 		see: ['cartesian-product']
@@ -126,7 +126,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'preimage',
 		term: 'Preimage',
-		def: 'For \\(f\\colon X\\to Y\\) and \\(B\\subseteq Y\\), \\(f^{-1}(B) = \\{x\\in X \\mid f(x)\\in B\\}\\): everyone who lands in \\(B\\). It exists even when \\(f\\) has no inverse, and it respects unions, intersections and complements.',
+		def: 'For \\(f\\colon X\\to Y\\) and \\(B\\subseteq Y\\), \\(f^{-1}(B) = \\{x\\in X \\mid f(x)\\in B\\}\\): everyone who lands in \\(B\\). It exists even when \\(f\\) has no inverse, and it respects unions, intersections and complements. The preimages of single points sort \\(X\\) into piles.',
 		chapter,
 		anchor: 'def-preimage',
 		see: ['image', 'function']
@@ -150,7 +150,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'bijective',
 		term: 'Bijective (bijection)',
-		def: 'Both injective and surjective: a perfect matching between domain and codomain. Exactly the functions that have an inverse.',
+		def: 'Both injective and surjective: a perfect matching between domain and codomain. These are the functions that have an inverse.',
 		chapter,
 		anchor: 'def-injective',
 		see: ['inverse-function', 'cardinality']
@@ -174,7 +174,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'inverse-function',
 		term: 'Inverse function',
-		def: '\\(g\\colon Y\\to X\\) with \\(g\\circ f = \\id_X\\) and \\(f\\circ g = \\id_Y\\). It exists exactly when \\(f\\) is bijective, and is written \\(f^{-1}\\) (not to be confused with the preimage, which always exists).',
+		def: '\\(g\\colon Y\\to X\\) with \\(g\\circ f = \\id_X\\) and \\(f\\circ g = \\id_Y\\). It exists if and only if \\(f\\) is bijective, and is written \\(f^{-1}\\) (not to be confused with the preimage, which always exists).',
 		chapter,
 		anchor: 'def-inverse',
 		see: ['bijective', 'preimage']
@@ -182,7 +182,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'commutative-diagram',
 		term: 'Commutative diagram',
-		def: 'A picture of sets (dots) and functions (arrows) in which any two paths of arrows with the same start and end give the same composite: “all roads lead to the same place.”',
+		def: 'A picture of sets (dots) and functions (arrows) in which any two paths of arrows with the same start and end give the same composite: “all roads lead to the same place”.',
 		chapter,
 		anchor: 'def-commutative-diagram',
 		see: ['composition']

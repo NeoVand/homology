@@ -36,7 +36,7 @@
 			title: 'Book of Proof, Chapters 1, 12 and 14',
 			author: 'Richard Hammack',
 			url: 'https://richardhammack.github.io/BookOfProof/',
-			note: 'Sets (Ch. 1), functions, images and preimages (Ch. 12) and cardinality (Ch. 14), at exactly this level, with many worked exercises. Free.',
+			note: 'Sets (Ch. 1), functions, images and preimages (Ch. 12) and cardinality (Ch. 14), at the level of this chapter, with many worked exercises. Free.',
 			kind: 'book' as const,
 			free: true
 		},
@@ -58,7 +58,7 @@
 			title: 'A Survey of Venn Diagrams',
 			author: 'Frank Ruskey and Mark Weston',
 			url: 'https://www.combinatorics.org/files/Surveys/ds5/ds5v3-2005/VennEJC.html',
-			note: 'For the curious: why four circles cannot make a Venn diagram, and the beautiful symmetric diagrams that can.',
+			note: 'For the curious: why four circles cannot make a Venn diagram, and the symmetric diagrams with five, seven and more curves, which are worth the visit for their looks alone.',
 			kind: 'web' as const,
 			free: true
 		},
@@ -76,23 +76,22 @@
 <Epigraph author="David Hilbert" source="as reported by Otto Blumenthal (1935), translated from the German">One must always be able to say, instead of ‘points, straight lines, and planes’, ‘tables, chairs, and beer mugs’.</Epigraph>
 
 <p class="lead">
-	How would you convince someone over the phone that a doughnut has a hole and a ball does not? There is no picture to point at.
-	You have to say what a doughnut <em>is</em> — which points belong to it — and what it would mean to deform one shape into
-	another: where each point goes. Those are the two words of this chapter. A <em>set</em> says what belongs; a <em>function</em>
-	says where everything goes. Nearly every object in this book — a triangle, a doughnut, a family of loops, a group of
-	symmetries — is a set with some extra structure, and nearly every comparison between two objects is a function. The words are easy. Using them with
-	care is what will let us count the holes in shapes that nobody can draw.
+	How would you convince someone over the phone that a doughnut has a hole and a ball does not? There is no picture to point at,
+	so you have to put two things into words. What <em>is</em> a doughnut? You must say which points belong to it. And what does it
+	mean to deform one shape into another? You must say where each point goes. For the first we use the word <em>set</em>, for the
+	second the word <em>function</em>. Nearly every object in this book, be it a triangle, a doughnut, a family of loops or a group
+	of symmetries, is a set with some extra structure, and nearly every comparison between two objects is a function. The words are
+	easy. Using them with care is what will let us count the holes in shapes that nobody can draw.
 </p>
 
 <Ahead>
 	<p>
-		Nearly every idea here returns. <strong>Preimages</strong> are how continuity will be defined in <Ref to="topology/spaces" />,
-		and “pulling back” along a function is the engine of cohomology (<Ref to="cohomology/cochains" />). <strong
-			>Injective and surjective</strong
-		> grow up into <em>kernel</em> and <em>image</em> (<Ref to="foundations/groups" />). <strong>Bijections</strong> are the
-		model for “the same group” and “the same shape.” The <strong>Cartesian product</strong> of two circles is the torus. And
-		<strong>commutative diagrams</strong> are the language in which homology’s greatest property — that it turns maps of spaces
-		into maps of groups — is stated (<Ref to="homology/invariance" />).
+		Take three things with you from this chapter. The first is the function that can be <strong>undone</strong>: it is our model
+		for saying that two groups, or two shapes, are the same. The second is the habit of asking <strong>who lands here?</strong>
+		That question reads a function backwards. In <Ref to="topology/spaces" /> it will say what it means to deform a shape without
+		tearing it, and in <Ref to="cohomology/cohomology-groups" /> a whole theory will be built on it. The third is a pair of accidents that
+		can befall a function, the <strong>collision</strong> and the <strong>miss</strong>. In <Ref to="foundations/groups" /> they
+		grow up into the <em>kernel</em> and the <em>image</em>, the two halves of the formula for homology.
 	</p>
 </Ahead>
 
@@ -109,17 +108,17 @@
 		can ask a set is “is this thing one of your elements?”, and the answer is always yes or no.
 	</li>
 	<li>
-		<strong>Anything can be an element.</strong> Numbers, points, words, shapes, functions — even other sets. This is Hilbert’s
-		point in the epigraph: mathematics never cares what its objects <em>are</em>, only how they are related. A set of beer mugs is
-		as good a set as a set of numbers.
+		<strong>Anything can be an element.</strong> Numbers, points, words, shapes, functions, even other sets. This is Hilbert’s
+		point in the epigraph: mathematics does not care what its objects <em>are</em>, only how they are related. A set of beer mugs
+		is as good a set as a set of numbers.
 	</li>
 </ul>
 
 <Definition title="Set, element" id="def-set">
 	<p>
 		A <dfn>set</dfn> is a collection of objects, called its <dfn>elements</dfn>. We write \(x\in X\), read “\(x\) is an element
-		of \(X\)” or simply “\(x\) in \(X\),” when \(x\) is one of the elements of \(X\), and \(x\notin X\) when it is not. Two sets
-		are <em>equal</em> when they have exactly the same elements.
+		of \(X\)” or simply “\(x\) in \(X\)”, when \(x\) is one of the elements of \(X\), and \(x\notin X\) when it is not. Two sets
+		are <em>equal</em> when they have the same elements.
 	</p>
 </Definition>
 
@@ -130,11 +129,11 @@
 \[ X = \set{1, 2, 3}, \qquad 2 \in X, \qquad 7 \notin X. \]
 <p>
 	Because a set only records membership, \(\set{1,2,3}\), \(\set{3,1,2}\) and \(\set{1,1,2,3}\) are three names for the same
-	set: each has exactly the elements \(1\), \(2\) and \(3\). Listing an element twice does not put it in twice.
+	set: the elements of each are \(1\), \(2\) and \(3\), and nothing else. Listing an element twice does not put it in twice.
 </p>
 
 <p>
-	For large or infinite sets we use “…” to say “continue the obvious pattern,” as in \(\set{1,2,3,\dots,100}\) or the set of
+	For large or infinite sets we use three dots to say “continue the obvious pattern”, as in \(\set{1,2,3,\dots,100}\) or the set of
 	all integers \(\set{\dots,-2,-1,0,1,2,\dots}\). Use the dots only when the pattern really is obvious.
 </p>
 
@@ -153,19 +152,20 @@
 <h3>The empty set</h3>
 
 <p>
-	There is exactly one set with no elements at all: two such sets would have the same elements, namely none, so they would be
-	equal. It is called the <dfn>empty set</dfn> and written \(\varnothing\) (or
-	sometimes \(\set{}\)). It may seem like a joke, but it is indispensable: it is the answer to questions such as “which real
-	numbers satisfy \(x^2 = -1\)?”, and it will later play the role of zero for sets. Careful: \(\set{\varnothing}\) is
-	<em>not</em> empty — it is an empty box inside a box, a set with one element.
+	There is only one set with no elements at all: two such sets would have the same elements, namely none, so they would be
+	equal. It is called the <dfn>empty set</dfn> and written \(\varnothing\) (or sometimes \(\set{}\)). It may look like a joke,
+	but so did the number \(0\) once. We need it as the honest answer to questions such as “which whole numbers lie strictly
+	between \(3\) and \(4\)?” Careful: \(\set{\varnothing}\) is <em>not</em> empty. It is a box with an empty box inside it, so
+	it has one element.
 </p>
 
 <Question title="Check yourself: counting boxes">
 	<p>
 		How many elements does each set have: \(\varnothing\), \(\set{\varnothing}\), \(\set{\varnothing,\set\varnothing}\),
 		\(\set{1,\set1,\set{1,\set1}}\)? Count only the outermost layer: each element is one item in the box, however much is packed
-		inside it. (Answers: \(0\), \(1\), \(2\) and \(3\).)
+		inside it.
 	</p>
+	<p>(Answers: \(0\), \(1\), \(2\) and \(3\).)</p>
 </Question>
 
 <h3>The number systems</h3>
@@ -182,8 +182,8 @@
 		Each sits inside the next: every natural number is an integer, every integer is a fraction (\(5 = \tfrac51\)), and every
 		fraction is a real number. We also use <em>intervals</em> of real numbers: \([a,b]\) contains both endpoints, \((a,b)\) contains
 		neither, and \([a,b)\) contains \(a\) but not \(b\). An interval may also go on for ever: \([0,\infty)\) is the set of all
-		real numbers that are at least \(0\). (The sign \(\infty\), “infinity,” is not a number, so it is never included.) The <em>unit interval</em> \(I = [0,1]\) will be everywhere in this
-		book.
+		real numbers that are at least \(0\). (The sign \(\infty\), “infinity”, is not a number, so it is never included.) The
+		<em>unit interval</em> \([0,1]\) is needed so often that it has a letter of its own: \(I = [0,1]\).
 	</p>
 </Notation>
 
@@ -195,26 +195,30 @@
 </p>
 \[ \setb{x \in X}{P(x)} \]
 <p>
-	read “the set of all \(x\) in \(X\) such that \(P(x)\).” The vertical bar means “such that”; some books use a colon instead,
+	read “the set of all \(x\) in \(X\) such that \(P(x)\)”. The vertical bar means “such that”; some books use a colon instead,
 	writing \(\{x\in X : P(x)\}\). Here \(X\) is a set we already know, and \(P(x)\) is a statement about \(x\) that is either true
-	or false. The new set contains exactly those elements of \(X\) for which \(P(x)\) is true.
+	or false. Think of \(P(x)\) as a question put to every \(x\) in \(X\) in turn: those that answer “yes” make up the new set, and nobody
+	else gets in.
 </p>
 
 <Example title="Reading set-builder notation">
 	<ul>
 		<li>
-			\(\setb{n\in\Z}{n = 2k \text{ for some } k\in\Z}\) is “the set of integers that are twice an integer” — the even numbers
-			\(\set{\dots,-4,-2,0,2,4,\dots}\).
+			\(\setb{n\in\Z}{n = 2k \text{ for some } k\in\Z}\) is “the set of integers that are twice an integer”, in other words the
+			even numbers \(\set{\dots,-4,-2,0,2,4,\dots}\).
 		</li>
 		<li>\(\setb{x\in\R}{x^2<4}\) is the set of real numbers whose square is less than \(4\): the open interval \((-2,2)\).</li>
 		<li>\(\setb{x\in\R}{x^2 = -1} = \varnothing\): no real number qualifies.</li>
 		<li>
-			\(S^1 = \setb{(x,y)\in\R^2}{x^2+y^2=1}\) is the set of points of the plane at distance \(1\) from the origin: the unit
-			circle. (We will explain \(\R^2\) properly in a moment.) This set will be the star of many chapters.
+			\(S^1 = \setb{(x,y)\in\R^2}{x^2+y^2=1}\) is the unit circle: all points of the plane at distance \(1\) from the origin.
+			(\(\R^2\) is the plane, the set of all pairs \((x,y)\) of real numbers. By Pythagoras’s theorem the distance from
+			\((0,0)\) to \((x,y)\) is \(1\) when \(x^2+y^2=1\), and only then.) Read \(S^1\) as “S-one”. The raised \(1\) is a label
+			and not a power; it says that a circle is one-dimensional. One line of symbols holds a whole circle, and you can
+			dictate it over the phone.
 		</li>
 		<li>
 			\(\setb{n^2}{n\in\N} = \set{0,1,4,9,\dots}\). Here a formula stands to the left of the bar: “all the numbers \(n^2\), one for
-			each \(n\) in \(\N\).”
+			each \(n\) in \(\N\)”.
 		</li>
 	</ul>
 </Example>
@@ -222,24 +226,28 @@
 <Remark title="Why start from a set we already know?">
 	<p>
 		“A set is a collection” is a picture, not a full definition, and it can be pushed too far. In 1901 Bertrand Russell thought
-		of the set of all sets that are not elements of themselves. Is it an element of itself? If it is, then it is not; if it is
-		not, then it is. So there is no such set: not every description that you can put into words describes one. That is why
-		set-builder notation selects from a set \(X\) that we already have. Modern set theory has a short list of safe ways to build new sets
-		from old ones, and every set in this book is built in those ways.
+		of the set of all sets that are not elements of themselves. Is it an element of itself? If it is, then it is one of those that
+		are not. If it is not, then it qualifies, and so it is. Either answer refutes itself, so there is no such set: words can
+		describe a collection that cannot exist.
+	</p>
+	<p>
+		The way out is to build with care. Modern set theory has a short list of safe ways to make new sets from old ones, and every
+		set in this book is made in those ways. Selecting from a set \(X\) that we already have, as set-builder notation does, is one
+		of them; the unions, products and power sets of this chapter are others.
 	</p>
 </Remark>
 
 <h3 id="subsets">Subsets</h3>
 
 <p>
-	Shapes sit inside shapes. The rim of a disk is a circle inside the disk; the equator is a circle inside the sphere. The central
-	question of homology will be about exactly this situation: given a loop sitting inside a shape, is it the rim of some piece of
-	that shape? So the first relationship we need between two sets is “inside”.
+	Shapes sit inside shapes. The rim of a disk is a circle inside the disk; the equator is a circle inside the sphere. The question
+	that homology asks is about such a pair: here is a loop inside a shape; is it the rim of some piece of that shape? So the first
+	relationship we need between two sets is “inside”.
 </p>
 
 <Definition title="Subset" id="def-subset">
 	<p>
-		\(A\) is a <dfn>subset</dfn> of \(B\), written \(A\subseteq B\) and read “\(A\) is contained in \(B\),” if every element of
+		\(A\) is a <dfn>subset</dfn> of \(B\), written \(A\subseteq B\) and read “\(A\) is contained in \(B\)”, if every element of
 		\(A\) is also an element of \(B\). If moreover \(A\neq B\), we say \(A\) is a <em>proper</em> subset and may write
 		\(A\subsetneq B\).
 	</p>
@@ -249,10 +257,11 @@
 	<li>\(\set{1,3}\subseteq\set{1,2,3}\), and \(\N\subseteq\Z\subseteq\Q\subseteq\R\).</li>
 	<li>Every set is a subset of itself: \(A\subseteq A\).</li>
 	<li>
-		The empty set is a subset of every set: \(\varnothing\subseteq A\). Why? The definition demands “every element of \(\varnothing\)
-		is in \(A\).” Since \(\varnothing\) has no elements, there is nothing to check, and the statement is true — this is a <Term
-			t="vacuous-truth">vacuous truth</Term
-		>, as explained in <Ref to="prelude/reading-math" />.
+		The empty set is a subset of every set: \(\varnothing\subseteq A\). Why? The definition demands that every element of
+		\(\varnothing\) is in \(A\). Since \(\varnothing\) has no elements, there is nothing to check and nothing that could go
+		wrong. The statement is true, a <Term t="vacuous-truth">vacuous truth</Term> like the unbroken promises of <Ref
+			to="prelude/reading-math"
+		/>.
 	</li>
 </ul>
 
@@ -260,27 +269,34 @@
 	<p>
 		\(\in\) relates an <em>element</em> to a set; \(\subseteq\) relates a <em>set</em> to a set. So \(1\in\set{1,2}\) and
 		\(\set1\subseteq\set{1,2}\), but \(1\subseteq\set{1,2}\) is meaningless and \(\set1\in\set{1,2}\) is false. A second warning:
-		some authors write \(A\subset B\) for “subset” and others for “proper subset.” In this book we avoid the ambiguity by always
+		some authors write \(A\subset B\) for “subset” and others for “proper subset”. In this book we avoid the ambiguity by always
 		writing \(\subseteq\) or \(\subsetneq\).
 	</p>
 </Warning>
 
 <p>
-	Since two sets are equal exactly when they have the same elements, \(A = B\) means precisely that \(A\subseteq B\)
-	<em>and</em> \(B\subseteq A\). This gives the standard way to prove that two sets are equal, the <Term
-		t="double-inclusion">double inclusion</Term
-	> proof: show that every element of the first is in the second, then that every element of the second is in the first. You
-	will see this proof shape many times.
+	Two sets are equal when they have the same elements, so \(A = B\) says two things at once: \(A\subseteq B\) <em>and</em>
+	\(B\subseteq A\). This gives the standard way to prove that two sets are equal, the <Term t="double-inclusion"
+		>double inclusion</Term
+	> proof: show that every element of the first is in the second, then that every element of the second is in the first. You have
+	watched it work once, when the sums of two consecutive integers turned out to be the odd numbers. A page from now it gets its
+	next job.
 </p>
 
 <h2 id="operations">Union, intersection, difference, complement</h2>
 
 <p>
-	A complicated shape is easier to study in pieces. Cut a circle into two overlapping arcs. The circle is everything that lies in
-	one arc <em>or</em> the other; the overlap, everything in one arc <em>and</em> the other, is two short arcs, one at each end.
-	In <Ref to="homology/exact-sequences" hash="mayer-vietoris" /> we will compute the holes of a shape from exactly this kind of
-	information: the pieces and how they overlap. Cutting and combining are done with four operations on sets. In each definition,
-	read the set-builder notation aloud; the symbols are shorthand for ordinary words.
+	A complicated shape is easier to study in pieces. Cut a circle into two arcs that overlap a little at both ends. Every point of
+	the circle lies in the first arc <em>or</em> in the second. The points that lie in the first arc <em>and</em> in the second
+	form the overlap, and the overlap is not one piece but two: a short arc at each end. In <Ref
+		to="homology/exact-sequences"
+		hash="mayer-vietoris"
+	/> we will compute the holes of a shape from information of this kind, the pieces and how they overlap.
+</p>
+
+<p>
+	Cutting and combining are done with four operations on sets. In each definition, read the set-builder notation aloud; the
+	symbols are shorthand for ordinary words.
 </p>
 
 <Definition title="Union, intersection, difference, complement" id="def-set-operations">
@@ -299,35 +315,35 @@
 
 <p>
 	The “or” in the definition of union is <em>inclusive</em>: an element that is in both \(A\) and \(B\) is certainly in \(A\cup
-	B\). This is the standard meaning of “or” in mathematics (see <Ref to="prelude/reading-math" />). The pictures that make these
-	operations vivid are <em>Venn diagrams</em>: draw the universe as a rectangle and each set as a disk; then each operation
-	shades a region.
+	B\). This is what “or” always means in mathematics (see <Ref to="prelude/reading-math" />). To see the four operations, draw a
+	<em>Venn diagram</em>: the universe is a rectangle, each set is a disk in it, and each operation shades a region.
 </p>
 
 <Figure title="A Venn diagram laboratory" hint="Choose an operation · tap a number · switch on a third set" num="1.1.1">
 	<VennLab />
 	{#snippet caption()}
 		The universe is \(U = \set{1,\dots,12}\), with \(A\) the even numbers and \(B\) the multiples of \(3\). Each button shades a
-		set and lists its elements; tap a number to see why it is in or out. Compare \((A\cup B)^c\) with \(A^c\cap B^c\): they always shade the same region. With three sets,
-		notice the middle region \(A\cap B\cap C\) is drawn but empty — a picture of a set is not the set.
+		set and lists its elements; tap a number to see why it is in or out. Compare \((A\cup B)^c\) with \(A^c\cap B^c\): they
+		shade the same region. With three sets, the middle region \(A\cap B\cap C\) is drawn although no number lives there. A
+		picture of a set is not the set.
 	{/snippet}
 </Figure>
 
 <p>
-	Playing with the figure, you discover <em>laws</em> — equations between sets that hold no matter what the sets are. The two
-	most useful are named after Augustus De Morgan:
+	Play with the figure for a while and you will discover <em>laws</em>, equations between sets that hold whatever the sets are.
+	The two most useful are named after Augustus De Morgan:
 </p>
 \[ (A\cup B)^c = A^c\cap B^c, \qquad (A\cap B)^c = A^c\cup B^c. \]
 <p>
-	In words: not being in either set is the same as being outside both; not being in both is the same as being outside at least
-	one. If you have read <Ref to="prelude/reading-math" />, you will recognise these as the rules for negating “or” and “and.”
-	That is no coincidence: \(x\in A\cup B\) <em>is</em> the statement “\(x\in A\) or \(x\in B\),” so set operations are logical
-	connectives in disguise.
+	In words: to be in neither set is to be outside the first and outside the second; not to be in both is to be outside at least
+	one of them. You met the same two laws in <Ref to="prelude/reading-math" />, as the rules for negating “or” and “and”, and
+	they had to come back here, because \(x\in A\cup B\) <em>is</em> the statement “\(x\in A\) or \(x\in B\)”. Every law about
+	the words “and”, “or” and “not” is also a law about sets.
 </p>
 
 <Proof title="of the first De Morgan law, by double inclusion">
 	<p>
-		(\(\subseteq\)) Let \(x\in(A\cup B)^c\). Then \(x\) is not in \(A\cup B\), so it is not true that “\(x\in A\) or \(x\in B\).”
+		(\(\subseteq\)) Let \(x\in(A\cup B)^c\). Then \(x\) is not in \(A\cup B\), so it is not true that “\(x\in A\) or \(x\in B\)”.
 		Hence \(x\notin A\) and \(x\notin B\), that is, \(x\in A^c\) and \(x\in B^c\), so \(x\in A^c\cap B^c\).
 	</p>
 	<p>
@@ -338,46 +354,52 @@
 
 <p>
 	Switch on the third set and you can find another law, the <em>distributive law</em>
-	\(A\cap(B\cup C) = (A\cap B)\cup(A\cap C)\). It has the same shape as the rule \(a(b+c) = ab+ac\) for numbers.
+	\(A\cap(B\cup C) = (A\cap B)\cup(A\cap C)\). It has the same shape as the rule \(a(b+c) = ab+ac\) for numbers. In this
+	comparison the empty set plays the part of \(0\): \(A\cup\varnothing = A\) and \(A\cap\varnothing = \varnothing\), just as
+	\(a+0 = a\) and \(a\cdot 0 = 0\).
 </p>
 
 <Warning title="Pictures illustrate; they do not prove">
 	<p>
-		Venn diagrams are wonderful for two or three sets and awkward beyond that: four circles in the plane can make at most 14 of
-		the 16 regions needed to show every combination of four sets, so a correct diagram needs other shapes (four ellipses will do).
-		More importantly, a diagram draws every region, even when the region is empty, and a smooth round blob says nothing about how
-		infinite or how complicated a set is. Use the pictures to <em>guess</em>; use the definitions (as in the proof above) to <em>know</em>.
+		Venn diagrams are wonderful for two or three sets and awkward beyond that. Four sets need 16 regions, one for each way of being
+		in or out of all four, and four circles in the plane can make at most 14; a correct diagram needs other shapes (four ellipses
+		will do). Besides, a diagram draws every region, even an empty one, and its smooth round blobs say nothing about how many
+		elements a set has or how wildly they are scattered. Use the pictures to <em>guess</em>; use the definitions, as in the proof
+		above, to <em>know</em>.
 	</p>
 </Warning>
 
 <p>
-	Unions and intersections also make sense for more than two sets — even infinitely many. If \(A_1, A_2, A_3,\dots\) are sets,
-	\(\bigcup_n A_n\) is the set of things lying in <em>at least one</em> \(A_n\), and \(\bigcap_n A_n\) the set of things lying
-	in <em>every</em> \(A_n\). For example, the intervals \([\tfrac1n, 1]\) grow as \(n\) grows, and their union is \(\bigcup_{n\ge1}
-	[\tfrac1n,1] = (0,1]\): every number between \(0\) and \(1\) eventually gets included, but \(0\) itself never does. Such unions
-	will appear when we glue spaces together out of many pieces.
+	Unions and intersections also make sense for more than two sets, even for infinitely many. If \(A_1, A_2, A_3,\dots\) are sets,
+	then \(\bigcup_n A_n\), “the union of all the \(A_n\)”, is the set of things lying in <em>at least one</em> \(A_n\), and
+	\(\bigcap_n A_n\), “the intersection of all the \(A_n\)”, is the set of things lying in <em>every</em> \(A_n\). For example,
+	the intervals \([\tfrac1n, 1]\) grow as \(n\) grows, and their union is \(\bigcup_{n\ge1} [\tfrac1n,1] = (0,1]\). Every number
+	between \(0\) and \(1\), however small, gets included sooner or later; \(0\) itself never does. Infinite unions return in <Ref
+		to="topology/spaces"
+	/>, where they are part of the definition of a space.
 </p>
 
 <h2 id="products">Ordered pairs and the Cartesian product</h2>
 
 <p>
-	A set does not remember order. Very often, though, order matters: the point \((2,5)\) in the plane is not the point \((5,2)\).
-	So we introduce a new kind of object.
+	A set does not remember order. Often, though, order matters: go two streets east and five north, and you are not where five east
+	and two north would have taken you. The point \((2,5)\) of the plane is not the point \((5,2)\). So we introduce a new kind of
+	object.
 </p>
 
 <Definition title="Ordered pair, Cartesian product" id="def-product">
 	<p>
 		An <dfn>ordered pair</dfn> \((a,b)\) consists of a first entry \(a\) and a second entry \(b\); two ordered pairs are equal,
-		\((a,b) = (c,d)\), exactly when \(a = c\) and \(b = d\). The <dfn>Cartesian product</dfn> of sets \(A\) and \(B\) is the set
+		\((a,b) = (c,d)\), if and only if \(a = c\) and \(b = d\). The <dfn>Cartesian product</dfn> of sets \(A\) and \(B\) is the set
 		of all ordered pairs with first entry in \(A\) and second entry in \(B\):
 	</p>
 	\[ A\times B = \setb{(a,b)}{a\in A,\ b\in B}, \]
-	<p>read “\(A\) cross \(B\).”</p>
+	<p>read “\(A\) cross \(B\)”.</p>
 </Definition>
 
 <p>
-	(Unluckily, \((2,5)\) is also how we write an open interval. The collision is old, and the context always tells you which of the
-	two is meant.)
+	(Unluckily, \((2,5)\) is also how we write an open interval. The clash is old, and the context tells you which of the two is
+	meant.)
 </p>
 
 <p>
@@ -390,16 +412,19 @@
 
 <Question title="Check yourself: a product with nothing">
 	<p>
-		What is \(A\times\varnothing\)? To make a pair you need a second entry from \(\varnothing\), and there is none — so no pairs can
-		be made, and \(A\times\varnothing = \varnothing\). The formula agrees: \(\abs A\cdot 0 = 0\).
+		What is \(A\times\varnothing\)?
+	</p>
+	<p>
+		To make a pair you need a second entry from \(\varnothing\), and there is none to be had. So no pairs can be made, and
+		\(A\times\varnothing = \varnothing\). The formula agrees: \(\abs A\cdot 0 = 0\).
 	</p>
 </Question>
 
 <Figure title="A × B is a grid" hint="Tap a dot · change the sizes · swap the order" num="1.1.2">
 	<ProductGrid />
 	{#snippet caption()}
-		Every dot is an ordered pair. The dashed lines lead from a dot to its two coordinates: reading off the first coordinate and
-		the second coordinate are the two <em>projections</em> \(A\times B\to A\) and \(A\times B\to B\). The pairs in the gold row share
+		Every dot is an ordered pair. The dashed lines lead from a dot to its two entries, also called its coordinates. Reading off the
+		first coordinate, or the second, gives the two <em>projections</em> \(A\times B\to A\) and \(A\times B\to B\). The pairs in the gold row share
 		their second coordinate, those in the teal column their first. Swapping to \(B\times A\) turns the grid over its diagonal:
 		\((3,b)\) and \((b,3)\) are different pairs in different sets.
 	{/snippet}
@@ -413,58 +438,61 @@
 
 <History title="Descartes’ grid" people="descartes">
 	<p>
-		The product is named after René Descartes, whose <em>La Géométrie</em>, published in 1637 as an appendix to his <em>Discourse
-		on Method</em>, showed how to describe curves by equations — turning geometry into algebra. Every graph you have ever drawn
+		René Descartes lent the product his name. His <em>La Géométrie</em>, published in 1637 as an appendix to the <em>Discourse on
+		Method</em>, showed how to describe curves by equations, and so turned geometry into algebra. Every graph you have ever drawn
 		lives in the grid that grew from it, \(\R\times\R\). Descartes did his thinking in bed: all his life he worked there in the
-		mornings and rose at eleven. In 1649 Queen Christina of Sweden persuaded him to come to Stockholm, and she wanted her
-		lessons at five in the morning. The lessons had hardly begun, in the depth of the northern winter, when he fell ill; in
-		February 1650 he died, of pneumonia by most accounts.
+		mornings and rose at eleven. In 1649 Queen Christina of Sweden persuaded him to come to Stockholm, where she wanted her
+		lessons at five in the morning. They had hardly begun, in the depth of the northern winter, when he fell ill; in February 1650
+		he died, of pneumonia by most accounts.
 	</p>
 </History>
 
 <p>
-	Products of shapes are shapes. Here is the example that matters most for us. A point of the circle \(S^1\) can be described by
-	an angle; a point of \(S^1\times S^1\) is therefore a <em>pair</em> of angles \((\theta,\varphi)\). And there is a surface whose
-	points are described by exactly such pairs: the torus. Going once around the doughnut’s tube changes the first angle; going once
-	around its hole changes the second.
+	Shapes can be multiplied too. A point of the circle \(S^1\) is described by an angle, so a point of \(S^1\times S^1\) is
+	described by a <em>pair</em> of angles \((\theta,\varphi)\), two Greek letters read “theta” and “phi”. What shape has points that
+	are pairs of angles? One that you know: the torus, the skin of the doughnut in the Prelude. To say where you are on it you need
+	two numbers, how far round the tube and how far round the hole. Walk once round the tube, and the first angle makes a full turn;
+	walk once round the hole, and the second does.
 </p>
 
 <Figure title="The torus is a product of two circles" hint="Turn the dials · drag the point in the square · rotate the torus" num="1.1.3">
 	<TorusProduct />
 	{#snippet caption()}
 		Each point of the torus is an ordered pair: an angle \(\theta\) on the first circle and an angle \(\varphi\) on the second.
-		Fixing \(\varphi\) and letting \(\theta\) vary traces the gold circle — a “row” of the product, just like a row of the grid
-		above; fixing \(\theta\) traces the teal “column.” The square is that grid, with \(\theta\) running across and \(\varphi\) upwards; since
-		\(360^\circ\) is \(0^\circ\) again, its opposite edges stand for the same points of the torus. So \(T^2 = S^1\times S^1\).
+		Fix \(\varphi\) and let \(\theta\) vary, and the point runs along the gold circle, a “row” of the product, like a row of the
+		grid above; fix \(\theta\) and it runs along the teal “column”. The square is that grid, with \(\theta\) running across and
+		\(\varphi\) upwards. Since \(360^\circ\) is \(0^\circ\) again, opposite edges of the square stand for the same points of the
+		torus; the next chapter turns “stand for the same points” into mathematics. The torus is written \(T^2\), read “T-two”,
+		and \(T^2 = S^1\times S^1\).
 	{/snippet}
 </Figure>
 
 <h2 id="functions">Functions: rules with a domain and a codomain</h2>
 
 <p>
-	Sets on their own are just bags of elements. Mathematics happens when we <em>compare</em> sets, and the tool for comparing is
-	the function. You probably met functions as formulas like \(f(x) = x^2\). That is one way to describe a function, but the
-	idea is both simpler and more general.
+	Sets on their own are bags of elements. Things begin to happen when we <em>compare</em> them, and the tool for comparing is the
+	function. You probably met functions as formulas like \(f(x) = x^2\). That is one way to describe a function, but the idea is
+	both simpler and more general.
 </p>
 
 <Definition title="Function" id="def-function">
 	<p>
 		A <dfn>function</dfn> (or <dfn>map</dfn>) \(f\) from a set \(X\) to a set \(Y\) is a rule that assigns to <em>each</em>
-		element \(x\in X\) <em>exactly one</em> element \(f(x)\in Y\). We write \(f\colon X\to Y\), read “\(f\) from \(X\) to \(Y\).”
+		element \(x\in X\) <em>exactly one</em> element \(f(x)\in Y\). We write \(f\colon X\to Y\), read “\(f\) from \(X\) to \(Y\)”.
 		The set \(X\) is the <dfn>domain</dfn> of \(f\) and \(Y\) is its <dfn>codomain</dfn>. The element \(f(x)\) is the
-		<em>value</em> of \(f\) at \(x\), or the <em>image</em> of \(x\).
+		<em>value</em> of \(f\) at \(x\).
 	</p>
 </Definition>
 
 <p>
-	The definition contains two demands, and both matter. <strong>Every</strong> element of the domain must be assigned something
-	— no input is left out. And each is assigned <strong>exactly one</strong> thing — no input gets two outputs. Nothing at all is
-	demanded of the codomain: some elements of \(Y\) may be hit many times, others never.
+	The definition makes two demands. <strong>Every</strong> element of the domain is assigned something: no input is left out. And
+	it is assigned <strong>only one</strong> thing: no input gets two outputs. Of the codomain nothing at all is demanded. Some
+	elements of \(Y\) may be hit many times, others never.
 </p>
 
 <Notation title="Two kinds of arrow">
 	<p>
-		To specify a function we often write \(x\mapsto x^2\), read “\(x\) maps to \(x\) squared.” The barred arrow \(\mapsto\) goes
+		To specify a function we often write \(x\mapsto x^2\), read “\(x\) maps to \(x\) squared”. The barred arrow \(\mapsto\) goes
 		between <em>elements</em> and says where one element goes; the plain arrow \(\to\) goes between <em>sets</em> and says where
 		the whole function goes from and to. A complete description reads: \(f\colon\R\to\R\), \(x\mapsto x^2\).
 	</p>
@@ -475,15 +503,14 @@
 <Figure title="Six arrow diagrams" num="1.1.4">
 	<MapGallery />
 	{#snippet caption()}
-		The first two diagrams are not functions: one element of \(X\) (rose) has no arrow, or two. The other four are functions, sorted by
-		two questions you will meet in a moment — do two arrows ever land on the same point (amber), and is some point of \(Y\) never
-		hit (dashed violet)?
+		The first two diagrams are not functions: one element of \(X\) (rose) has no arrow, or two. The other four are functions, sorted
+		by two questions. Do two arrows ever land on the same point (amber)? And is some point of \(Y\) never hit (dashed violet)?
 	{/snippet}
 </Figure>
 
 <Example title="A gallery of functions">
 	<ul>
-		<li>\(f\colon\R\to\R\), \(f(x) = x^2\). Every real number has exactly one square.</li>
+		<li>\(f\colon\R\to\R\), \(f(x) = x^2\). Every real number has one square and no more.</li>
 		<li>
 			<em>Birthday</em>: from the set of all people to the set of 366 possible days of the year. No formula, but a perfectly good
 			function: each person has exactly one birthday.
@@ -491,7 +518,7 @@
 		<li>A <em>constant</em> function \(c\colon X\to Y\), \(c(x) = y_0\) for every \(x\): everything goes to the same place.</li>
 		<li>
 			The <dfn>identity</dfn> function \(\id_X\colon X\to X\), \(\id_X(x) = x\): every element stays where it is. It sounds
-			pointless, but it plays the role that the number \(1\) plays for multiplication.
+			pointless, but so does multiplying by \(1\), and arithmetic could not do without \(1\).
 		</li>
 		<li>
 			If \(A\subseteq X\), the <em>inclusion</em> \(i\colon A\to X\), \(i(a) = a\) (some books write \(\iota\), the Greek letter iota),
@@ -519,9 +546,9 @@
 
 <KeyIdea>
 	<p>
-		A function is not a formula. It is three pieces of data: a domain, a codomain, and an assignment of exactly one output to
-		each input. The same formula with a different domain or codomain is a different function — and, as we are about to see, it can
-		have completely different properties.
+		A function is not a formula. It is three pieces of data: a domain, a codomain, and an assignment of one output to
+		each input. The same formula with a different domain or codomain is a different function, and it can behave quite differently,
+		as we are about to see.
 	</p>
 </KeyIdea>
 
@@ -537,8 +564,8 @@
 <h2 id="kinds">Injective, surjective, bijective</h2>
 
 <p>
-	Two natural questions can be asked of any function, and they are the questions marked in the gallery: <em>do different inputs
-	ever collide?</em> and <em>is anything in the codomain missed?</em>
+	Two questions can be asked of any function. They are the two that sorted the four functions in Figure 1.1.4: <em>do different inputs ever
+	collide?</em> and <em>is anything in the codomain missed?</em>
 </p>
 
 <Definition title="Injective, surjective, bijective" id="def-injective">
@@ -546,7 +573,8 @@
 	<ul>
 		<li>
 			\(f\) is <dfn>injective</dfn> (or <em>one-to-one</em>) if different inputs always give different outputs: for all
-			\(x,x'\in X\), if \(f(x) = f(x')\) then \(x = x'\). <em>No collisions.</em>
+			\(x,x'\in X\), if \(f(x) = f(x')\) then \(x = x'\). <em>No collisions.</em> (Here \(x'\), read “x prime”, is
+			just a name for a second element. It looks like \(x\) to remind you that both come from the same set.)
 		</li>
 		<li>
 			\(f\) is <dfn>surjective</dfn> (or <em>onto</em>) if every element of the codomain is hit: for every \(y\in Y\) there is some
@@ -561,10 +589,15 @@
 
 <p>
 	Read the definition of injective in its other form, the <Term t="contrapositive">contrapositive</Term>: if \(x\neq x'\) then
-	\(f(x)\neq f(x')\). That is the “no collisions” picture. And notice the order of the quantifiers in “surjective”: <em>for
-	every</em> \(y\) <em>there is</em> an \(x\). The \(x\) is allowed to depend on \(y\); swapping the order would say something
-	quite different (see <Ref to="prelude/reading-math" hash="quantifiers" />). Injections are sometimes drawn with a hooked arrow,
-	\(X\hookrightarrow Y\), and surjections with a double-headed one, \(X\twoheadrightarrow Y\).
+	\(f(x)\neq f(x')\). That is the “no collisions” picture. In “surjective”, watch the order of the quantifiers: <em>for every</em>
+	\(y\) <em>there is</em> an \(x\), and each \(y\) may have an \(x\) of its own. The other order would ask for one single
+	\(x\) that is sent to every \(y\) at once (see <Ref to="prelude/reading-math" hash="quantifiers" />).
+</p>
+
+<p>
+	A function that is injective is also called an <em>injection</em>, and likewise there are <em>surjections</em> and
+	<em>bijections</em>. Injections are sometimes drawn with a hooked arrow, \(X\hookrightarrow Y\), and surjections with a
+	double-headed one, \(X\twoheadrightarrow Y\).
 </p>
 
 <Figure title="The arrow-diagram lab" hint="Drag from a dot in X to a dot in Y, or tap one and then the other" num="1.1.5" id="fig-arrow-lab">
@@ -590,16 +623,19 @@
 		</table>
 	</div>
 	<p>
-		Shrinking the domain removes collisions; shrinking the codomain removes misses. Being injective or surjective is a property
-		of the whole package, not of the formula.
+		A smaller domain can cure collisions, and a smaller codomain can cure misses. Being injective or surjective is a property of
+		the whole package, not of the formula.
 	</p>
 </Example>
 
 <Question title="Check yourself: birthdays">
 	<p>
-		Is the birthday function, from all people alive today to the 366 possible days of the year, injective? Surjective? Think,
-		then read on. It is certainly not injective: millions of people share each birthday. It is surjective: every day of the year,
-		even 29 February, is somebody’s birthday.
+		Is the birthday function, from all people alive today to the 366 possible days of the year, injective? Is it surjective? Think,
+		then read on.
+	</p>
+	<p>
+		It is far from injective: millions of people share each birthday. It is surjective: every day of the year, even 29 February,
+		is somebody’s birthday.
 	</p>
 </Question>
 
@@ -616,16 +652,22 @@
 
 <p>
 	An injective function would give every element of \(X\) an element of \(Y\) of its own, and there are not enough of those to go
-	round. For example, among any 367 people, two share a birthday (there are only 366 possible days). Turned around: an injection
-	\(X\to Y\) between finite sets forces \(\abs{X}\le\abs{Y}\), a surjection forces \(\abs{X}\ge\abs{Y}\), and a bijection forces
+	round. For example, among any 367 people two share a birthday, because there are only 366 possible days.
+</p>
+
+<p>
+	Turn the principle around and it says that an injection \(X\to Y\) between finite sets forces \(\abs{X}\le\abs{Y}\). A
+	surjection forces \(\abs{X}\ge\abs{Y}\), since every element of \(Y\) needs an input of its own. A bijection does both, so
 	\(\abs{X}=\abs{Y}\). This last fact is the real meaning of counting, as we will see at the end of the chapter.
 </p>
 
 <h2 id="images-preimages">Images and preimages</h2>
 
 <p>
-	A function sends elements to elements. It also sends <em>sets</em> to sets, in two directions — and the backwards direction
-	turns out to be the more important one.
+	A function sends elements to elements. It can also be used to send <em>sets</em> to sets, and in two directions. Take the
+	birthday function. Forwards: start with a set of people, say your family, and collect the days on which they were born.
+	Backwards: start with a day, say 1 January, and ask who was born on it. The answer is a set again, a very large set of people.
+	Going forwards feels more natural. Going backwards will turn out to be more useful.
 </p>
 
 <Definition title="Image and preimage" id="def-preimage">
@@ -637,13 +679,17 @@
 		</li>
 		<li>
 			The <dfn>preimage</dfn> of \(B\) is \(f^{-1}(B) = \setb{x\in X}{f(x)\in B}\subseteq X\): <em>everyone who lands in
-			\(B\)</em>.
+			\(B\)</em>. (Read \(f^{-1}(B)\) as “the preimage of \(B\) under \(f\)”.)
 		</li>
 	</ul>
 </Definition>
 
 <p>
-	Images go forward, from subsets of \(X\) to subsets of \(Y\). Preimages go backward, from subsets of \(Y\) to subsets of \(X\).
+	Images go forwards, from subsets of \(X\) to subsets of \(Y\). Preimages go backwards, from subsets of \(Y\) to subsets of
+	\(X\). The people born on 1 January are the preimage of \(\set{\text{1 January}}\).
+</p>
+
+<p>
 	The notation \(f^{-1}\) suggests an inverse function, but no inverse is needed: \(f^{-1}(B)\) makes sense for every function
 	\(f\) and every \(B\subseteq Y\). To compute it, you never undo \(f\); you go through the elements of \(X\) one at a time and ask
 	each one, “do you land in \(B\)?”
@@ -653,7 +699,7 @@
 	<p>For \(f\colon\R\to\R\), \(f(x) = x^2\):</p>
 	<ul>
 		<li>\(f([-1,2]) = [0,4]\): the squares of numbers between \(-1\) and \(2\) fill out everything from \(0\) to \(4\).</li>
-		<li>\(f^{-1}([1,4]) = [-2,-1]\cup[1,2]\): a number has square between \(1\) and \(4\) when its size is between \(1\) and \(2\), on either side of zero.</li>
+		<li>\(f^{-1}([1,4]) = [-2,-1]\cup[1,2]\): a number has its square between \(1\) and \(4\) when the number itself lies between \(1\) and \(2\), or between \(-2\) and \(-1\).</li>
 		<li>\(f^{-1}(\set4) = \set{-2,2}\), and \(f^{-1}([-3,-1]) = \varnothing\): no square is negative.</li>
 	</ul>
 </Example>
@@ -662,16 +708,24 @@
 	<PreimageGraph />
 	{#snippet caption()}
 		The preimage of an interval \(B\) on the vertical axis: draw the band, see where it cuts the curve, and drop down to the
-		horizontal axis. Watch the answer change from two pieces to one piece to nothing as you move \(B\) down. In image mode, an
+		horizontal axis. As you move \(B\) down, the answer changes from two pieces to one piece to nothing. In image mode, an
 		interval \(A\) on the horizontal axis is carried up to the curve and across to \(f(A)\).
 	{/snippet}
 </Figure>
 
 <p>
-	The arrow-diagram lab above has image and preimage modes too: switch to them and try a function that is not injective. The
-	preimage of a single point, \(f^{-1}(\set{y})\), is the set of all solutions of the equation \(f(x) = y\). This gives a neat
-	way to restate the last section: \(f\) is surjective when every \(f^{-1}(\set y)\) is non-empty, and injective when every
+	The arrow-diagram lab (Figure 1.1.5) has image and preimage modes too: switch to them and try a function that is not injective.
+	The preimage of a single point, \(f^{-1}(\set{y})\), is the set of all solutions of the equation \(f(x) = y\). This gives a
+	neat way to restate the last section: \(f\) is surjective when every \(f^{-1}(\set y)\) is non-empty, and injective when every
 	\(f^{-1}(\set y)\) has at most one element.
+</p>
+
+<p>
+	Now look at all these preimages of single points together. <strong>Every function sorts its domain into piles</strong>, one pile
+	for each value that it takes: everything that is sent to \(y\) goes into the pile of \(y\). The birthday function sorts people
+	by birthday, into 366 piles. Squaring sorts the real numbers into the pairs \(\set{-x,x}\), with \(0\) in a pile of its own.
+	Nobody is left over, because a function gives every input a value, and nobody lies in two piles, because it gives only one.
+	Remember this picture. A pile is the preimage of a point, and the next chapter is built entirely out of piles.
 </p>
 
 <h3>Preimages are better behaved than images</h3>
@@ -679,8 +733,8 @@
 <p>Preimages respect every set operation:</p>
 \[ f^{-1}(B\cup C) = f^{-1}(B)\cup f^{-1}(C),\qquad f^{-1}(B\cap C) = f^{-1}(B)\cap f^{-1}(C),\qquad f^{-1}(B^c) = f^{-1}(B)^c. \]
 <p>
-	Each one is a one-line check, because membership of \(x\) in a preimage is decided by a single question about the single
-	element \(f(x)\). For instance, \(x\in f^{-1}(B\cap C)\) means \(f(x)\in B\cap C\), which means \(f(x)\in B\) and \(f(x)\in C\),
+	Each one is a one-line check, because whether \(x\) belongs to a preimage is decided by one question about one element,
+	\(f(x)\). For instance, \(x\in f^{-1}(B\cap C)\) means \(f(x)\in B\cap C\), which means \(f(x)\in B\) and \(f(x)\in C\),
 	which means \(x\in f^{-1}(B)\) and \(x\in f^{-1}(C)\). (In the last formula, \(B^c\) is the complement of \(B\) in \(Y\), and
 	\(f^{-1}(B)^c\) the complement of \(f^{-1}(B)\) in \(X\).)
 </p>
@@ -688,26 +742,33 @@
 <p>
 	Images respect unions, \(f(A\cup A') = f(A)\cup f(A')\), but <em>not</em> intersections. Take \(f(x) = x^2\), \(A = \set{-1}\)
 	and \(A' = \set{1}\). Then \(A\cap A' = \varnothing\), so \(f(A\cap A') = \varnothing\); but \(f(A) = f(A') = \set1\), so
-	\(f(A)\cap f(A') = \set1\). The collision \(f(-1) = f(1)\) is to blame: two different inputs merged, and the image cannot tell
-	that they came from disjoint sets.
+	\(f(A)\cap f(A') = \set1\). The collision \(f(-1) = f(1)\) is to blame. Two different inputs have become one output, and nothing
+	in the image remembers that they came from disjoint sets.
 </p>
 
 <Question title="Check yourself: there and back again">
 	<p>
-		If you push a set forward and then pull it back, do you get the same set — is \(f^{-1}(f(A)) = A\)? Try \(f(x) = x^2\) and \(A =
-		\set{1}\): \(f(A) = \set1\), and \(f^{-1}(\set1) = \set{-1,1}\), which is bigger than \(A\). In general you always get
-		\(A\subseteq f^{-1}(f(A))\), with equality for every \(A\) exactly when \(f\) is injective: pulling back also collects everyone
-		who collided with a member of \(A\).
+		Push a set forwards and then pull it back. Do you get the same set, that is, is \(f^{-1}(f(A)) = A\)? Try \(f(x) = x^2\) and
+		\(A = \set{1}\).
+	</p>
+	<p>
+		Here \(f(A) = \set1\), and \(f^{-1}(\set1) = \set{-1,1}\), which is bigger than \(A\). Pulling back also collects everyone who
+		collided with a member of \(A\). So in general \(A\subseteq f^{-1}(f(A))\), and the two sides are equal for every \(A\)
+		if and only if \(f\) is injective.
 	</p>
 </Question>
 
 <Intuition title="Why topology prefers preimages">
 	<p>
-		This asymmetry is not a curiosity. In <Ref to="topology/spaces" /> we will define a function between shapes to be
-		<em>continuous</em> when the preimage of every “open” set is open — precisely because preimages, unlike images, behave well.
-		And in cohomology, measurements on a space are carried <em>backwards</em> along maps, exactly like preimages: if
-		\(g\colon Y\to\R\) is a temperature reading on \(Y\), then \(g\circ f\) is a temperature reading on \(X\). Remember the
-		slogan: <em>points push forward; questions pull back.</em>
+		In <Ref to="topology/spaces" /> we will call a function between shapes <em>continuous</em> when the preimage of every “open”
+		set is open, and there it will pay that preimages, unlike images, behave so well. Cohomology works backwards too. Remember the
+		temperatures of <Ref to="prelude/reading-math" />: if \(g\colon Y\to\R\) gives the temperature at every point of \(Y\), then
+		every point \(x\) of \(X\) gets a temperature as well, namely \(g(f(x))\). The map \(f\) goes from \(X\) to \(Y\); the
+		measurement comes back from \(Y\) to \(X\).
+	</p>
+	<p>
+		The slogan is: <em>points push forward; questions pull back.</em> This backward pull is one of the four ideas announced in the
+		Prelude, the <em>reversed arrows</em>, and a preimage is the simplest place to see it.
 	</p>
 </Intuition>
 
@@ -728,17 +789,17 @@
 
 <p>
 	The order looks backwards at first: \(g\circ f\) means <em>first</em> \(f\), <em>then</em> \(g\). The reason is that we write
-	functions on the left of their inputs. In \(g(f(x))\), the function closest to \(x\) acts first. Reading “\(g\) after \(f\)”
-	keeps you right. Notice also the requirement that \(f\) lands where \(g\) starts: the codomain of \(f\) must be the domain of
-	\(g\).
+	functions on the left of their inputs, so that in \(g(f(x))\) the function closest to \(x\) acts first. If you read “\(g\)
+	after \(f\)” you cannot go wrong. And the two must fit together: \(f\) has to land where \(g\) starts, so the codomain of
+	\(f\) must be the domain of \(g\).
 </p>
 
 <Figure title="Composition, step by step" hint="Step or play · tap a person to trace them" num="1.1.7">
 	<CompositionAnimator />
 	{#snippet caption()}
 		\(f\) sends each person to their city, \(g\) sends each city to its country; the composite \(g\circ f\) sends each person
-		directly to their country. The middle set is used and then forgotten. (Rio is in \(Y\) but nobody lives there; \(g\) still
-		has to say where it goes, and \(g\circ f\) does not care.)
+		directly to their country. The middle set is used and then forgotten. (Nobody in \(X\) lives in Rio. As an element of \(Y\) it
+		still needs an arrow of \(g\), but \(g\circ f\) never notices.)
 	{/snippet}
 </Figure>
 
@@ -765,9 +826,12 @@
 
 <Question title="Check yourself: who is to blame?">
 	<p>
-		Suppose \(g\circ f\) is injective. Must \(f\) be injective? Yes: if \(f(x) = f(x')\), then applying \(g\) gives \(g(f(x)) =
-		g(f(x'))\), and injectivity of \(g\circ f\) forces \(x = x'\). Must \(g\) be injective? No — \(g\) may collide on points that
-		\(f\) never reaches. (Take \(X\) to be a single point, so that \(g\circ f\) is automatically injective, whatever \(g\) does.)
+		Suppose \(g\circ f\) is injective. Must \(f\) be injective? Must \(g\)?
+	</p>
+	<p>
+		\(f\) must: if \(f(x) = f(x')\), then applying \(g\) gives \(g(f(x)) = g(f(x'))\), and since \(g\circ f\) is injective, \(x =
+		x'\). But \(g\) need not be, because it may collide on points that \(f\) never reaches. (Take \(X\) to be a single point. Then
+		\(g\circ f\) is injective whatever \(g\) does.) A collision made early cannot be repaired later.
 	</p>
 </Question>
 
@@ -795,15 +859,15 @@
 		Any \(y\in Y\) equals \(f(g(y))\), so it is hit: \(f\) is surjective.
 	</p>
 	<p>
-		Conversely, suppose \(f\) is bijective. Then each \(y\in Y\) is hit by exactly one \(x\in X\) — at least one by surjectivity,
-		at most one by injectivity. Define \(g(y)\) to be that \(x\). Then \(g(f(x)) = x\) and \(f(g(y)) = y\) by construction. If
+		Conversely, suppose \(f\) is bijective. Then each \(y\in Y\) is hit by exactly one \(x\in X\): at least one because \(f\) is
+		surjective, at most one because it is injective. Define \(g(y)\) to be that \(x\). Then \(g(f(x)) = x\) and \(f(g(y)) = y\) by construction. If
 		\(g'\) were another inverse, then \(g' = g'\circ\id_Y = g'\circ f\circ g = \id_X\circ g = g\), so the inverse is unique.
 	</p>
 </Proof>
 
 <p>
-	In the arrow picture, inverting a bijection simply means <em>reversing every arrow</em>. That only produces a function when
-	every element of \(Y\) receives exactly one arrow, which is exactly bijectivity.
+	In the arrow picture, to invert a bijection is to <em>reverse every arrow</em>. The result is a function only if one arrow, and no
+	more than one, arrives at each element of \(Y\), and that is what “bijective” says.
 </p>
 
 <Warning title="Two meanings of f⁻¹">
@@ -817,11 +881,10 @@
 </Warning>
 
 <p>
-	Bijections are the mathematical meaning of “the same, up to renaming.” If there is a bijection between two sets, then as
-	<em>sets</em> they are indistinguishable: rename each element of \(X\) by its partner in \(Y\). When we come to say that two groups are the same
-	(isomorphic) or that two shapes are the same (homeomorphic), we will ask for a bijection that also respects some extra structure. One
-	later notion of sameness, the homotopy equivalence of <Ref to="topology/homotopy" />, is looser: it keeps the two functions
-	\(f\) and \(g\), but no longer asks that they undo each other exactly.
+	Bijections are the mathematical meaning of “the same, up to renaming”. If there is a bijection between two sets, then as
+	<em>sets</em> you cannot tell them apart: rename each element of \(X\) after its partner in \(Y\), and one has become the other.
+	When we come to say that two groups are the same (isomorphic), or that two shapes are the same (homeomorphic), we will ask for a
+	bijection that respects something more: the sums, in the case of groups, and in the case of shapes, who is near whom.
 </p>
 
 <h2 id="diagrams">Dots and arrows: commutative diagrams</h2>
@@ -830,6 +893,12 @@
 	Later chapters juggle many maps at once: a shape, its pieces, the groups that record their holes, and maps between all of them.
 	Keeping track in sentences is hopeless, so mathematicians draw a <em>diagram</em>: a dot (or a letter) for each set, an arrow
 	for each function. A path of arrows stands for the composite of its functions.
+</p>
+
+<p>
+	Here is a small case. Think of a number, add one, and double the result. Or double your number first and then add two. Either way
+	you get the same, since \(2(x+1) = 2x+2\). Two roads, one destination. A diagram draws both roads, and there is a word for their
+	agreement.
 </p>
 
 <Definition title="Commutative diagram" id="def-commutative-diagram">
@@ -848,34 +917,33 @@
 </Definition>
 
 <p>
-	“Commutes” here has nothing to do with \(a+b = b+a\). It means “all roads lead to the same place”: start with any element of
-	the top-left set, follow either path, and you arrive at the same element of the bottom-right set — whichever element you
-	started with. Two roads that agree for one traveller can still disagree for the next, as the figure shows.
+	Do not look for \(a+b = b+a\) here. “The square commutes” means “all roads lead to the same place”: start with any element of the
+	top-left set, follow either path, and you arrive at the same element of the bottom-right set. And this must hold for every
+	element you could have started with. Two roads that agree for one traveller can still disagree for the next, as the figure shows.
 </p>
 
 <Figure title="All roads lead to the same place" hint="Tap a value of x · change the bottom map k" num="1.1.8">
 	<CommutativeSquare />
 	{#snippet caption()}
 		Four copies of \(\Z\) and four maps. With \(k(y) = y+2\) both roads send \(x\) to \(2x+2\), for every \(x\): the square
-		commutes. With \(k(y) = 2y\) the roads agree at \(x=1\) but nowhere else — and agreeing at one input is not enough. The strip
+		commutes. With \(k(y) = 2y\) the roads agree at \(x=1\) but nowhere else, and one agreement is not enough. The strip
 		under the square compares the roads for eleven values of \(x\) at once.
 	{/snippet}
 </Figure>
 
 <p>
-	These pictures come with a vocabulary that you will meet again. Sets are the
-	<em>objects</em>, functions are the <em>arrows</em>, arrows can be composed when they meet end to end, composition is
-	associative, and every object has an identity arrow. A collection of objects and arrows with these properties is called a
-	<em>category</em>; sets and functions form the most basic one. In <Ref to="big-picture/categories" /> we will make this precise,
-	and in <Ref to="homology/invariance" /> we will see homology turn a commutative diagram of spaces into a commutative diagram of
-	groups — which is how it proves theorems.
+	These pictures come with a vocabulary of their own. Sets are the <em>objects</em>, functions are the <em>arrows</em>, arrows can
+	be composed when they meet end to end, composition is associative, and every object has an identity arrow. A collection of
+	objects and arrows with these properties is called a <em>category</em>, and sets with their functions are the first example.
+	<Ref to="big-picture/categories" /> makes this precise. Long before that, in <Ref to="homology/invariance" />, we will see
+	homology turn a commutative diagram of spaces into a commutative diagram of groups, and prove theorems by doing so.
 </p>
 
 <h2 id="counting">Counting: finite and infinite</h2>
 
 <p>
 	What does it mean to say a set has five elements? When a child counts five apples, they point at the apples one at a time
-	while saying “one, two, three, four, five.” They are building a bijection between the apples and the set \(\set{1,2,3,4,5}\).
+	while saying “one, two, three, four, five”. They are building a bijection between the apples and the set \(\set{1,2,3,4,5}\).
 	That is the definition.
 </p>
 
@@ -887,7 +955,7 @@
 	</p>
 </Definition>
 
-<p>For finite sets, a few counting rules will be used constantly:</p>
+<p>For finite sets, four rules of counting will save us a lot of work:</p>
 
 <ul>
 	<li>\(\abs{A\cup B} = \abs{A}+\abs{B}-\abs{A\cap B}\): add the sizes, then subtract what was counted twice.</li>
@@ -898,8 +966,8 @@
 	</li>
 	<li>
 		A set with \(n\) elements has \(2^n\) subsets. Each subset is decided by \(n\) independent yes/no switches, one per element
-		(“in or out?”). The set of all subsets of \(X\) is called its <dfn>power set</dfn>, \(\mathcal P(X)\). This “subsets are
-		strings of switches” idea will reappear when we compute holes with on/off labels in <Ref to="homology/chains" />.
+		(“in or out?”). The set of all subsets of \(X\) is called its <dfn>power set</dfn>, \(\mathcal P(X)\). Remember the switches:
+		in <Ref to="homology/chains" /> every edge of a shape gets one, and holes are found by calculating with them.
 	</li>
 </ul>
 
@@ -912,9 +980,9 @@
 </p>
 
 <p>
-	A set is called <dfn>countable</dfn> if it is finite or has the same cardinality as \(\N\): if its elements can be listed as a
-	first, a second, a third, and so on, with every element appearing somewhere in the list. The integers are countable, even
-	though they stretch infinitely far in both directions: just alternate.
+	A set is called <dfn>countable</dfn> if it is finite or has the same cardinality as \(\N\). In other words, its elements can be
+	listed as a first, a second, a third, and so on, with every element appearing somewhere in the list. The integers are countable,
+	even though they stretch infinitely far in both directions: just alternate.
 </p>
 
 <Figure title="Listing the integers" hint="Play or step · tap an integer to see when its turn comes" num="1.1.9">
@@ -927,15 +995,25 @@
 </Figure>
 
 <p>
-	With more cleverness, the rational numbers \(\Q\) can be listed too (the exercise “Listing all pairs” below shows the key
-	trick). But not everything is countable. In 1891 Georg Cantor published a famously short argument, the <em>diagonal
-	argument</em>, which shows that the real numbers cannot be listed. (He wrote it for endless strings of the two letters
-	\(m\) and \(w\).) In its modern form with decimals, it goes like this. Take any list of real numbers between \(0\) and \(1\), written as decimals, and build a new
-	number digit by digit: its \(n\)-th digit is \(5\), unless the \(n\)-th digit of the \(n\)-th number on the list is \(5\),
-	in which case it is \(4\). This new number differs from every number on the list (from the \(n\)-th one in the \(n\)-th
-	digit), so the list was incomplete. Using only the digits \(4\) and \(5\) avoids a trap: a number such as \(0.2000\ldots =
-	0.1999\ldots\) has two decimal expansions, and differing in one digit would not prove two numbers different. Sets like \(\R\)
-	are called <em>uncountable</em>.
+	With more cleverness, the rational numbers \(\Q\) can be listed too, although between any two of them there are infinitely many
+	others. The exercise “Listing all pairs” below shows the trick. One thing to watch: \(\tfrac24\) must be skipped, because
+	\(\tfrac12\) is on the list already.
+</p>
+
+<p>
+	But not every set can be listed. In 1891 Georg Cantor published a famously short proof, the <em>diagonal argument</em>, that the
+	real numbers cannot. (He wrote it for endless strings of the two letters \(m\) and \(w\); here is the modern form, with
+	decimals.) Take any list of real numbers between \(0\) and \(1\), written as decimals. Now build a new number, digit by digit.
+	Look at the \(n\)-th digit after the point in the \(n\)-th number on the list: if it is \(5\), the \(n\)-th digit of the new number is
+	\(4\); if it is anything else, take \(5\). The new number differs from the first number on the list in the first digit, from the
+	second in the second, and from the \(n\)-th in the \(n\)-th. So it is not on the list. The list was any list at all, so no list
+	is complete.
+</p>
+
+<p>
+	Why only the digits \(4\) and \(5\)? They avoid a trap. A number such as \(0.2000\ldots = 0.1999\ldots\) can be written in two
+	ways, so two decimals that differ in a digit may still be the same number. A decimal made of \(4\)s and \(5\)s has no such
+	double. A set that is not countable is called <dfn>uncountable</dfn>, and \(\R\) is one.
 </p>
 
 <Figure title="Cantor’s diagonal" hint="Step or play · then put the new number on the list and try again" num="1.1.10">
@@ -949,30 +1027,37 @@
 
 <History title="Cantor’s lists" people="cantor">
 	<p>
-		A fine violinist, born in St Petersburg, Cantor taught at Halle from 1869 until he retired, and from there founded set theory,
-		the language of this chapter. His first proof that the real numbers cannot be listed, published in 1874, used a
+		Georg Cantor, born in St Petersburg and a fine violinist, taught at Halle from 1869 until he retired, and there he founded set
+		theory, the language of this chapter. His first proof that the real numbers cannot be listed, published in 1874, used a
 		different argument; the diagonal one above came seventeen years later. Not everyone welcomed infinite sets. Leopold Kronecker
-		treated Cantor’s paper on dimension (written in 1877, printed in 1878) with such suspicion that it appeared only after Richard Dedekind intervened, and Cantor
-		never sent that journal another paper. From 1884 he suffered recurring depression, and in his bad spells he turned from
-		mathematics to his conviction that Francis Bacon had written Shakespeare’s plays.
+		treated Cantor’s paper on dimension (written in 1877, printed in 1878) with such suspicion that it appeared only after Richard
+		Dedekind intervened, and Cantor never sent that journal another paper.
 	</p>
 </History>
 
 <Conjecture k="continuum-hypothesis">
 	<p>
-		Every infinite set in this chapter is either countable, like \(\N\), \(\Z\) and \(\Q\), or as large as \(\R\). Cantor
-		asked whether anything lies in between in the same paper on dimension that Kronecker held up. The answer turned out to be
-		stranger than yes or no.
+		None of the infinite sets of <em>numbers</em> in this chapter lies in between: each is either countable, like \(\N\), \(\Z\)
+		and \(\Q\), or as large as \(\R\). (Beyond \(\R\) there is plenty. Cantor showed that a power set is always larger than the
+		set itself, so \(\mathcal P(\R)\) is larger than \(\R\).) He asked his question in the very paper on dimension that
+		Kronecker held up, and the answer is stranger than yes or no.
 	</p>
 </Conjecture>
 
 <Remark title="Why this matters for homology">
 	<p>
-		A circle, a sphere, a doughnut each have uncountably many points. Yet the computations in this book use only finitely many
-		pieces — vertices, edges, triangles. Part of the magic of homology is that finite combinatorial data captures the holes of
-		these enormous sets exactly.
+		A circle, a sphere and a torus have uncountably many points each, far too many to list. And yet a short list of corners, edges
+		and triangles will be enough to find all their holes, without any error. How can a finite list know so much about an
+		uncountable set? Keep the question. Part III answers it.
 	</p>
 </Remark>
+
+<p>
+	Before we leave, one small worry about the fractions. We skipped \(\tfrac24\) because \(\tfrac12\) was on the list already. Two
+	ways of writing, one number. Who decided that? And what <em>is</em> the one number that both of them are? You have already met the
+	tool for an answer. It is the pile. In <Ref to="foundations/equivalence" /> we put things that count as the same into one pile,
+	and then do something bold: we treat each pile as a single thing. It is the first of the four big ideas of this book.
+</p>
 
 <h2 id="exercises">Exercises</h2>
 
@@ -984,7 +1069,7 @@
 	{#snippet solution()}
 		<p>
 			\(A\cup B = \set{1,2,3,4,5}\), \(A\cap B = \set{3,4}\), \(A\setminus B = \set{1,2}\), \(B\setminus A = \set5\), \(A^c =
-			\set{5,6}\), and \((A\setminus B)\cup(B\setminus A) = \set{1,2,5}\): the elements in exactly one of the two sets.
+			\set{5,6}\), and \((A\setminus B)\cup(B\setminus A) = \set{1,2,5}\): the elements that lie in one of the two sets but not in both.
 		</p>
 	{/snippet}
 </Exercise>
@@ -1000,7 +1085,7 @@
 	</ol>
 	{#snippet solution()}
 		<ol type="a">
-			<li>True: the empty set is a subset of every set (vacuously).</li>
+			<li>True: the empty set is a subset of every set (there is nothing to check).</li>
 			<li>False: the only element of \(\set1\) is the number \(1\).</li>
 			<li>True: the only element of \(\set1\), namely \(1\), is an element of \(\set{1,\set1}\).</li>
 			<li>True: \(\set1\) is literally one of the two listed elements.</li>
@@ -1021,7 +1106,8 @@
 		<ol type="a">
 			<li>Injective (\(2n = 2m\) forces \(n = m\)), not surjective (odd numbers are missed).</li>
 			<li>Bijective, with inverse \(n\mapsto n-5\).</li>
-			<li>Surjective (\(x = p(x,0)\)), not injective (\(p(1,0) = p(1,7)\)): the preimage of a point \(x\) is a whole vertical line.</li>
+			<li>Surjective (\(x = p(x,0)\)), not injective (\(p(1,0) = p(1,7)\)): the preimage of a point \(x\) is a whole vertical line. So \(p\) sorts the plane into vertical
+				lines, one pile for each \(x\).</li>
 			<li>Bijective: every real number has exactly one real cube root, so \(h^{-1}(y) = \sqrt[3]{y}\).</li>
 		</ol>
 	{/snippet}
@@ -1075,7 +1161,7 @@
 	{#snippet solution()}
 		<p>
 			\(f^{-1}(\set0) = \set0\); \(f^{-1}([0,9]) = [-3,3]\); \(f^{-1}((4,\infty)) = (-\infty,-2)\cup(2,\infty)\). Finally
-			\(f^{-1}([-1,4]) = [-2,2]\), whose image is \([0,4]\) — not the original \([-1,4]\). In general \(f(f^{-1}(B)) = B\cap f(X)\),
+			\(f^{-1}([-1,4]) = [-2,2]\), whose image is \([0,4]\), not the original \([-1,4]\). In general \(f(f^{-1}(B)) = B\cap f(X)\),
 			the part of \(B\) that is actually hit.
 		</p>
 	{/snippet}
@@ -1092,7 +1178,7 @@
 	{#snippet solution()}
 		<p>
 			List the pairs by the value of \(m+n\): first \((0,0)\); then \((0,1),(1,0)\); then \((0,2),(1,1),(2,0)\); and so on. The
-			diagonal \(m+n = s\) contains exactly \(s+1\) pairs, so every pair \((m,n)\) appears after finitely many steps (in the
+			diagonal \(m+n = s\) contains \(s+1\) pairs, so every pair \((m,n)\) appears after finitely many steps (in the
 			diagonal \(s = m+n\)), and exactly once. For \(\Q\): every rational number can be written as \(\pm\frac{m}{n}\) with
 			\(m\in\N\), \(n\ge1\); list the pairs \((m,n)\) with \(n\ge1\) diagonal by diagonal, write down \(\frac mn\) and \(-\frac mn\) for each, and
 			skip any number already written (such as \(\frac24\) after \(\frac12\)). Every rational appears exactly once.
@@ -1113,22 +1199,22 @@
 			inclusion).
 		</li>
 		<li>
-			\(\cup,\ \cap,\ \setminus\) and complement are “or,” “and,” “but not,” and “not” for sets; De Morgan’s laws are the negation
+			\(\cup,\ \cap,\ \setminus\) and complement are “or”, “and”, “but not” and “not” for sets; De Morgan’s laws are the negation
 			rules of logic.
 		</li>
 		<li>\(A\times B\) is the set of ordered pairs, a grid with \(\abs A\cdot\abs B\) dots; the torus is \(S^1\times S^1\).</li>
 		<li>
-			A <strong>function</strong> \(f\colon X\to Y\) assigns exactly one output to each input. It is <strong>injective</strong> (no
-			collisions), <strong>surjective</strong> (no misses), or <strong>bijective</strong> (both) — properties that depend on the
-			domain and codomain, not just the formula.
+			A <strong>function</strong> \(f\colon X\to Y\) assigns exactly one output to each input. It may be
+			<strong>injective</strong> (no collisions), <strong>surjective</strong> (no misses), or <strong>bijective</strong> (both).
+			These properties depend on the domain and the codomain, not only on the formula.
 		</li>
 		<li>
 			<strong>Images</strong> \(f(A)\) push forward; <strong>preimages</strong> \(f^{-1}(B)\) pull back, always exist, and respect
-			all set operations.
+			all set operations. The preimages of single points sort the domain into piles.
 		</li>
 		<li>
-			\(g\circ f\) is “\(g\) after \(f\)”; composition is associative with identities \(\id_X\). Bijections are exactly the
-			functions with inverses.
+			\(g\circ f\) is “\(g\) after \(f\)”; composition is associative, with identities \(\id_X\). A function has an inverse if
+			and only if it is bijective.
 		</li>
 		<li>
 			A diagram <strong>commutes</strong> when all paths with the same ends give the same composite. Counting is building a

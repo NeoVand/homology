@@ -9,9 +9,9 @@
 	import { cubicInOut } from 'svelte/easing';
 	import { compose } from './maps';
 
-	const X = $derived([t('Ana', 'آنا'), t('Ben', 'بن'), t('Chloé', 'کلوئه'), t('Dev', 'دِو')]);
-	const Y = $derived([t('Lyon', 'لیون'), t('Paris', 'پاریس'), t('Kyoto', 'کیوتو'), t('Rio', 'ریو')]);
-	const Z = $derived([t('France', 'فرانسه'), t('Japan', 'ژاپن'), t('Brazil', 'برزیل')]);
+	const X = $derived([t('Ana', 'مینا'), t('Ben', 'رضا'), t('Chloé', 'سارا'), t('Dev', 'کاوه')]);
+	const Y = $derived([t('Lyon', 'شیراز'), t('Paris', 'تهران'), t('Kyoto', 'کیوتو'), t('Rio', 'ریو')]);
+	const Z = $derived([t('France', 'ایران'), t('Japan', 'ژاپن'), t('Brazil', 'برزیل')]);
 	const f = [1, 0, 2, 1];
 	const g = [0, 0, 1, 2];
 	const gf = compose(g, f);
@@ -62,8 +62,8 @@
 
 	const labels = $derived([
 		t('Three sets', 'سه مجموعه'),
-		t('f: who lives where', isolateMath('f: هر کس کجا زندگی می‌کند')),
-		t('g: which country', isolateMath('g: هر شهر در کدام کشور است')),
+		t('f: who lives where', isolateMath('f: هر کسی کجا زندگی می‌کند')),
+		t('g: which country', isolateMath('g: هر شهر مالِ کدام کشور است')),
 		t('Follow the arrows', 'پیکان‌ها را دنبال کنید'),
 		t('g ∘ f: “g after f”', isolateMath('g ∘ f: «g بعد از f»'))
 	]);
@@ -85,23 +85,23 @@
 			[
 				t(
 					String.raw`People \(X\), cities \(Y\), countries \(Z\). Tap a person at any time to trace them.`,
-					String.raw`آدم‌ها \(X\)، شهرها \(Y\)، کشورها \(Z\). هر وقت خواستید روی کسی بزنید تا مسیرش را ببینید.`
+					String.raw`\(X\) آدم‌ها هستند، \(Y\) شهرها و \(Z\) کشورها. هر وقت خواستید روی کسی بزنید تا مسیرش را ببینید.`
 				),
 				t(
 					String.raw`\(f\colon X\to Y\) sends each person to the city they live in. Every person has exactly one arrow.`,
-					String.raw`\(f\colon X\to Y\) هر کس را به شهری می‌فرستد که در آن زندگی می‌کند. از هر کس دقیقاً یک پیکان بیرون می‌آید.`
+					String.raw`\(f\colon X\to Y\) هر کسی را به شهری می‌فرستد که در آن زندگی می‌کند. از هر کسی دقیقاً یک پیکان بیرون می‌آید.`
 				),
 				t(
-					String.raw`\(g\colon Y\to Z\) sends each city to its country. Notice that \(f\) lands in \(Y\), which is exactly where \(g\) starts.`,
-					String.raw`\(g\colon Y\to Z\) هر شهر را به کشورش می‌فرستد. توجه کنید که \(f\) به \(Y\) می‌رسد، درست همان جایی که \(g\) از آن آغاز می‌شود.`
+					String.raw`\(g\colon Y\to Z\) sends each city to its country. Notice that \(f\) lands in \(Y\), just where \(g\) starts.`,
+					String.raw`\(g\colon Y\to Z\) هر شهری را به کشورش می‌فرستد. ببینید: \(f\) به \(Y\) می‌رسد و \(g\) از همان‌جا شروع می‌کند.`
 				),
 				t(
 					String.raw`Follow the arrows: each person travels along \(f\), then along \(g\).`,
-					String.raw`پیکان‌ها را دنبال کنید: هر کس اول در راستای \(f\) می‌رود، بعد در راستای \(g\).`
+					String.raw`پیکان‌ها را دنبال کنید: هر کسی اول با \(f\) می‌رود، بعد با \(g\).`
 				),
 				t(
 					String.raw`The composite \(g\circ f\colon X\to Z\), read “\(g\) after \(f\)”: \((g\circ f)(x) = g(f(x))\). It sends each person straight to their country.`,
-					String.raw`ترکیبِ \(g\circ f\colon X\to Z\)، بخوانید «\(g\) بعد از \(f\)»: \((g\circ f)(x) = g(f(x))\). این تابع هر کس را یک‌راست به کشورش می‌فرستد.`
+					String.raw`ترکیبِ \(g\circ f\colon X\to Z\)، بخوانید «\(g\) بعد از \(f\)»: \((g\circ f)(x) = g(f(x))\). هر کسی را یک‌راست به کشورش می‌فرستد.`
 				)
 			][step] ?? ''
 		);

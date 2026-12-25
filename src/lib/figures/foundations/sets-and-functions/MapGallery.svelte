@@ -17,9 +17,9 @@
 		{ title: t('Not a function', 'تابع نیست'), motto: t('3 has no arrow', 'از \\(3\\) پیکانی بیرون نمی‌آید'), m: 3, n: 3, arrows: [[0, 0], [1, 2]], tone: 'bad' },
 		{ title: t('Not a function', 'تابع نیست'), motto: t('2 has two arrows', 'از \\(2\\) دو پیکان بیرون می‌آید'), m: 3, n: 3, arrows: [[0, 1], [1, 0], [1, 2], [2, 2]], tone: 'bad' },
 		{ title: t('Injective', 'یک‌به‌یک'), motto: t('no collisions', 'هیچ برخوردی نیست'), m: 3, n: 4, arrows: [[0, 0], [1, 2], [2, 3]], tone: 'good' },
-		{ title: t('Surjective', 'پوشا'), motto: t('no misses', 'هیچ‌کس جا نمانده'), m: 4, n: 3, arrows: [[0, 0], [1, 0], [2, 1], [3, 2]], tone: 'good' },
-		{ title: t('Bijective', 'دوسویی'), motto: t('a perfect matching', 'جفت‌شدنِ کامل'), m: 3, n: 3, arrows: [[0, 1], [1, 2], [2, 0]], tone: 'good' },
-		{ title: t('Neither', 'هیچ‌کدام'), motto: t('a collision and a miss', 'یک برخورد و یک جامانده'), m: 3, n: 3, arrows: [[0, 0], [1, 0], [2, 2]], tone: 'good' }
+		{ title: t('Surjective', 'پوشا'), motto: t('no misses', 'هیچ‌کس جا نمی‌ماند'), m: 4, n: 3, arrows: [[0, 0], [1, 0], [2, 1], [3, 2]], tone: 'good' },
+		{ title: t('Bijective', 'دوسویی'), motto: t('a perfect matching', 'همه جفت شده‌اند'), m: 3, n: 3, arrows: [[0, 1], [1, 2], [2, 0]], tone: 'good' },
+		{ title: t('Neither', 'هیچ‌کدام'), motto: t('a collision and a miss', 'هم برخورد، هم جامانده'), m: 3, n: 3, arrows: [[0, 0], [1, 0], [2, 2]], tone: 'good' }
 	]);
 	const xs = ['1', '2', '3', '4'];
 	const ys = ['a', 'b', 'c', 'd'];

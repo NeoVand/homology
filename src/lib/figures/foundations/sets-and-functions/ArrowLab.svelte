@@ -130,12 +130,12 @@
 		const [none, many, missed] = [cls.noArrow.map(nameX), cls.manyArrows.map(nameX), cls.missed.map(nameY)];
 		const faults = [
 			none.length ? t(`${listed(none)} ${none.length === 1 ? 'has' : 'have'} no arrow`, `از ${listed(none)} پیکانی بیرون نمی‌آید`) : '',
-			many.length ? t(`${listed(many)} ${many.length === 1 ? 'has' : 'have'} too many`, `از ${listed(many)} بیش از یک پیکان بیرون می‌آید`) : ''
+			many.length ? t(`${listed(many)} ${many.length === 1 ? 'has' : 'have'} too many`, `از ${listed(many)} بیشتر از یک پیکان بیرون می‌آید`) : ''
 		].filter(Boolean);
 		const fn = cls.isFunction
 			? { ok: true, why: t('every element of X has exactly one arrow', 'از هر عضو \\(X\\) دقیقاً یک پیکان بیرون می‌آید') }
 			: { ok: false, why: faults.join(t('; ', '؛ ')) };
-		const notAsked = { ok: null, why: t('only asked of functions', 'فقط دربارهٔ تابع‌ها می‌پرسیم') };
+		const notAsked = { ok: null, why: t('only asked of functions', 'این را فقط از تابع می‌پرسیم') };
 		const clash = () => {
 			const [x, x2, y] = cls.collision!;
 			return t(`${nameX(x)} and ${nameX(x2)} both go to ${nameY(y)}`, `\\(${nameX(x)}\\) و \\(${nameX(x2)}\\) هر دو به \\(${nameY(y)}\\) می‌روند`);
@@ -143,7 +143,7 @@
 		const inj = !cls.isFunction
 			? notAsked
 			: cls.injective
-				? { ok: true, why: t('no two arrows land together', 'هیچ دو پیکانی به یک جا نمی‌رسند') }
+				? { ok: true, why: t('no two arrows land together', 'هیچ‌جا دو پیکان با هم نمی‌رسند') }
 				: { ok: false, why: clash() };
 		const sur = !cls.isFunction
 			? notAsked
@@ -153,7 +153,7 @@
 		const bij = !cls.isFunction
 			? notAsked
 			: cls.bijective
-				? { ok: true, why: t('a perfect matching', 'جفت‌شدنِ کامل') }
+				? { ok: true, why: t('a perfect matching', 'همه جفت شده‌اند') }
 				: { ok: false, why: t('it must be injective and surjective', 'باید هم یک‌به‌یک باشد و هم پوشا') };
 		return [
 			{ name: t('Function', 'تابع'), ...fn },
@@ -168,28 +168,28 @@
 			return pending === null
 				? t(
 						'Drag from an element of \\(X\\) to an element of \\(Y\\), or tap one and then the other, to draw or erase an arrow.',
-						'برای کشیدن یا پاک کردنِ پیکان، از عضوی از \\(X\\) تا عضوی از \\(Y\\) بکشید، یا اول روی یکی و بعد روی دیگری بزنید.'
+						'از یک عضوِ \\(X\\) تا یک عضوِ \\(Y\\) بکشید، یا اول روی یکی بزنید و بعد روی دیگری. پیکان کشیده می‌شود، و اگر از قبل بوده پاک می‌شود.'
 					)
-				: t(`Now tap where \\(${nameX(pending)}\\) should go.`, `حالا روی عضوی بزنید که \\(${nameX(pending)}\\) باید به آن برود.`);
+				: t(`Now tap where \\(${nameX(pending)}\\) should go.`, `حالا روی جایی بزنید که \\(${nameX(pending)}\\) باید برود.`);
 		if (!cls.isFunction) 
 			return t(
-				'This diagram is not a function yet: every element of \\(X\\) needs exactly one arrow. Fix it in “Draw” mode, or load a preset.',
-				'این نمودار هنوز تابع نیست: از هر عضو \\(X\\) باید دقیقاً یک پیکان بیرون بیاید. در حالت «رسم» درستش کنید، یا یکی از نمونه‌های آماده را بردارید.'
+				'This diagram is not a function yet: every element of \\(X\\) needs exactly one arrow. Fix it in “Draw & classify” mode, or load one of the examples.',
+				'این نمودار هنوز تابع نیست: از هر عضوِ \\(X\\) باید دقیقاً یک پیکان بیرون بیاید. به حالتِ «کشیدن و دسته‌بندی» بروید و درستش کنید، یا یکی از نمونه‌ها را بردارید.'
 			);
 		if (mode === 'image') {
 			const a = A.filter((x) => x < m).sort((p, q) => p - q).map(nameX);
 			const eq = String.raw`\(f(A) = f(${setTeX(a)}) = ${setTeX(fA.map(nameY))}\)`;
 			return t(
 				String.raw`Tap elements of \(X\) to choose \(A\). ${eq}: where the elements of \(A\) land.`,
-				String.raw`برای انتخاب \(A\) روی عضوهای \(X\) بزنید. ${eq}: جاهایی که عضوهای \(A\) به آن‌ها می‌روند.`
+				String.raw`روی عضوهای \(X\) بزنید تا \(A\) را بسازید. ${eq}: جاهایی که عضوهای \(A\) به آن‌ها می‌رسند.`
 			);
 		}
 		const b = B.filter((y) => y < n).sort((p, q) => p - q).map(nameY);
-		const extra = cls.bijective ? '' : t(' This \\(f\\) has no inverse function, yet the preimage makes perfect sense.', ' این \\(f\\) تابع وارون ندارد، ولی پیش‌نگاره کاملاً معنا دارد.');
+		const extra = cls.bijective ? '' : t(' This \\(f\\) has no inverse function, yet the preimage makes perfect sense.', ' این \\(f\\) وارون ندارد، ولی پیش‌نگاره باز هم معنی دارد.');
 		const eq = String.raw`\(f^{-1}(B) = f^{-1}(${setTeX(b)}) = ${setTeX(pB.map(nameX))}\)`;
 		return t(
 			String.raw`Tap elements of \(Y\) to choose \(B\). ${eq}: everyone who lands in \(B\).${extra}`,
-			String.raw`برای انتخاب \(B\) روی عضوهای \(Y\) بزنید. ${eq}: همهٔ کسانی که به \(B\) می‌رسند.${extra}`
+			String.raw`روی عضوهای \(Y\) بزنید تا \(B\) را بسازید. ${eq}: همهٔ کسانی که به \(B\) می‌رسند.${extra}`
 		);
 	});
 </script>
@@ -205,7 +205,7 @@
 		{/each}
 	</div>
 
-	<Svg bind:svg={svgEl} viewBox="0 0 380 {H}" maxHeight={460} label={t('An arrow diagram from the set X on the left to the set Y on the right', 'نموداری پیکانی از مجموعهٔ X در چپ به مجموعهٔ Y در راست')} onpointermove={dragMove} onpointerup={dragEnd} onpointerleave={() => (from && tip && (pending = null), (from = tip = null))}>
+	<Svg bind:svg={svgEl} viewBox="0 0 380 {H}" maxHeight={460} label={t('An arrow diagram from the set X on the left to the set Y on the right', 'یک نمودار پیکانی، از مجموعهٔ X در سمت چپ به مجموعهٔ Y در سمت راست')} onpointermove={dragMove} onpointerup={dragEnd} onpointerleave={() => (from && tip && (pending = null), (from = tip = null))}>
 		<rect x={LX - 30} y="30" width="60" height={H - 50} rx="30" class="set" />
 		<rect x={RX - 30} y="30" width="60" height={H - 50} rx="30" class="set" />
 		<text x={LX} y="22" class="sname">X</text>
@@ -282,7 +282,7 @@
 		<Segmented
 			bind:value={mode}
 			options={[
-				{ value: 'draw', label: t('Draw & classify', 'رسم و دسته‌بندی') },
+				{ value: 'draw', label: t('Draw & classify', 'کشیدن و دسته‌بندی') },
 				{ value: 'image', label: t('Image f(A)', isolateMath('نگارهٔ f(A)')) },
 				{ value: 'preimage', label: t('Preimage f⁻¹(B)', isolateMath('پیش‌نگارهٔ f⁻¹(B)')) }
 			]}
@@ -294,7 +294,7 @@
 			<Stepper bind:value={n} min={1} max={6} label={t('size of Y', 'اندازهٔ Y')} />
 		</div>
 		<div class="presets">
-			<span class="pl ui">{t('Load:', 'نمونه‌ها:')}</span>
+			<span class="pl ui">{t('Examples:', 'نمونه‌ها:')}</span>
 			{#each presets as p (p.id)}
 				<Button variant="ghost" onclick={() => load(p)}>{p.label}</Button>
 			{/each}

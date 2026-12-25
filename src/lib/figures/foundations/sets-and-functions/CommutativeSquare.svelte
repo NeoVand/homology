@@ -68,7 +68,7 @@
 				main: general,
 				verdict: t(
 					String.raw`The formulas agree for every \(x\): the square commutes, \(g\circ f = k\circ h\).`,
-					String.raw`دو فرمول برای هر \(x\) یکی هستند: مربع جابه‌جایی است، \(g\circ f = k\circ h\).`
+					String.raw`دو فرمول برای هر \(x\) یک جواب می‌دهند: مربع جابه‌جا می‌شود، \(g\circ f = k\circ h\).`
 				),
 				ok: true
 			};
@@ -76,8 +76,8 @@
 			return {
 				main: general,
 				verdict: t(
-					String.raw`At \(x=${x}\) the two roads happen to agree — but try \(x=0\): \(2\) versus \(${k.fn(0)}\). Agreeing at one input is not enough; the square does not commute.`,
-					String.raw`در \(x=${x}\) دو راه اتفاقاً به یک جا می‌رسند؛ ولی \(x=0\) را امتحان کنید: یکی به \(2\) می‌رسد و دیگری به \(${k.fn(0)}\). یکی شدن برای یک ورودی کافی نیست؛ مربع جابه‌جایی نیست.`
+					String.raw`At \(x=${x}\) the two roads happen to agree. But try \(x=0\): one ends at \(2\), the other at \(${k.fn(0)}\). Agreeing at one input is not enough, so the square does not commute.`,
+					String.raw`در \(x=${x}\) دو راه اتفاقی به یک جا می‌رسند. ولی \(x=0\) را امتحان کنید: یکی به \(2\) می‌رسد و دیگری به \(${k.fn(0)}\). یک بار یکی شدن کافی نیست، پس مربع جابه‌جا نمی‌شود.`
 				),
 				ok: false
 			};
@@ -85,7 +85,7 @@
 			main: general,
 			verdict: t(
 				String.raw`At \(x=${x}\) the roads end at \(${top}\) and \(${bottom}\): the square does not commute.`,
-				String.raw`در \(x=${x}\) یک راه به \(${top}\) می‌رسد و دیگری به \(${bottom}\): مربع جابه‌جایی نیست.`
+				String.raw`در \(x=${x}\) یک راه به \(${top}\) می‌رسد و دیگری به \(${bottom}\): مربع جابه‌جا نمی‌شود.`
 			),
 			ok: false
 		};
@@ -93,7 +93,7 @@
 </script>
 
 <div class="cs">
-	<Svg viewBox="0 0 412 272" maxHeight={380} label={t('A square of maps: four copies of the integers joined by four functions', 'مربعی از نگاشت‌ها: چهار نسخه از مجموعهٔ عددهای صحیح که با چهار تابع به هم وصل شده‌اند')}>
+	<Svg viewBox="0 0 412 272" maxHeight={380} label={t('A square of maps: four copies of the integers joined by four functions', 'مربعی از نگاشت‌ها: چهار نسخه از عددهای صحیح که چهار تابع آن‌ها را به هم وصل می‌کنند')}>
 		<!-- arrows -->
 		<line x1={A[0] + 28} y1={A[1]} x2={B[0] - 28} y2={B[1]} class="arr top" marker-end="url(#arrow-blue)" />
 		<line x1={B[0]} y1={B[1] + 26} x2={D[0]} y2={D[1] - 28} class="arr top" marker-end="url(#arrow-blue)" />
@@ -151,7 +151,7 @@
 	</Svg>
 
 	<div class="every ui">
-		<span class="pl" id="cs-x">{t('do the roads agree at x = …', 'آیا دو راه برای این x به یک جا می‌رسند؟')}</span>
+		<span class="pl" id="cs-x">{t('do the roads agree at x = …', 'برای کدام x دو راه به یک جا می‌رسند؟')}</span>
 		<div class="xs" role="radiogroup" aria-labelledby="cs-x">
 			{#each XS as v (v)}
 				<button class="xv" class:ok={agrees(v)} class:on={v === x} role="radio" aria-checked={v === x} aria-label={`x = ${minus(v)}: ` + (agrees(v) ? t('the roads agree', 'دو راه به یک جا می‌رسند') : t('the roads disagree', 'دو راه به یک جا نمی‌رسند'))} onclick={() => choose(v)}>
@@ -175,7 +175,7 @@
 				<button class="kb" class:on={id === kId} role="radio" aria-checked={id === kId} onclick={() => ((kId = id as typeof kId), run())}>{@html tex(kk.tex)}</button>
 			{/each}
 		</div>
-		<Button variant="gold" onclick={run}>{t('Send x down both roads', 'x را از هر دو راه بفرست')}</Button>
+		<Button variant="gold" onclick={run}>{t('Send x down both roads', 'فرستادنِ x از هر دو راه')}</Button>
 	</Controls>
 </div>
 

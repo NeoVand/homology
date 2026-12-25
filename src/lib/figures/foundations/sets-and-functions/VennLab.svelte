@@ -123,12 +123,12 @@
 		if (expr.id === 'unionc' || expr.id === 'demorgan')
 			note = t(
 				String.raw`Compare \((A\cup B)^c\) with \(A^c\cap B^c\): the same region, every time. (De Morgan’s first law.)`,
-				String.raw`\((A\cup B)^c\) را با \(A^c\cap B^c\) مقایسه کنید: همیشه همان ناحیه است. (قانون اول دمورگان.)`
+				String.raw`\((A\cup B)^c\) را با \(A^c\cap B^c\) مقایسه کنید: هر بار همان ناحیه است. (قانون اول دمورگان.)`
 			);
 		if (expr.id === 'interc' || expr.id === 'demorgan2')
 			note = t(
 				String.raw`Compare \((A\cap B)^c\) with \(A^c\cup B^c\): the same region, every time. (De Morgan’s second law.)`,
-				String.raw`\((A\cap B)^c\) را با \(A^c\cup B^c\) مقایسه کنید: همیشه همان ناحیه است. (قانون دوم دمورگان.)`
+				String.raw`\((A\cap B)^c\) را با \(A^c\cup B^c\) مقایسه کنید: هر بار همان ناحیه است. (قانون دوم دمورگان.)`
 			);
 		if (expr.id === 'dist1' || expr.id === 'dist2')
 			note = t(
@@ -137,10 +137,10 @@
 			);
 		if (expr.id === 'triple')
 			note = t(
-				String.raw`The middle region is drawn, but nothing lives there: \(A\cap B\cap C=\varnothing\). A picture can show an empty region.`,
-				String.raw`ناحیهٔ وسط کشیده شده، ولی هیچ عددی در آن نیست: \(A\cap B\cap C=\varnothing\). در تصویر، ناحیهٔ خالی هم دیده می‌شود.`
+				String.raw`The middle region is drawn, but there is no number in it: \(A\cap B\cap C=\varnothing\). A picture can show an empty region.`,
+				String.raw`ناحیهٔ وسط کشیده شده، ولی هیچ عددی در آن نیست: \(A\cap B\cap C=\varnothing\). در شکل، ناحیهٔ خالی هم دیده می‌شود.`
 			);
-		if (expr.id === 'union') note += t(' “Or” in mathematics is inclusive: elements in both count.', ' «یا» در ریاضیات شاملِ «هر دو» هم هست: عضوی که در هر دو مجموعه باشد به حساب می‌آید.');
+		if (expr.id === 'union') note += t(' “Or” in mathematics is inclusive: elements in both count.', ' «یا» در ریاضیات غیرانحصاری است: عضوی که در هر دو باشد هم حساب است.');
 		return { main, note };
 	});
 
@@ -158,8 +158,8 @@
 		{#if three}<span class="lg c">{@html tex(String.raw`C=\{1,2,3,4,5\}`)}<em>{t('at most 5', 'حداکثر ۵')}</em></span>{/if}
 	</div>
 	<Svg viewBox="0 0 {W} {H}" maxHeight={380} label={three
-			? t('A Venn diagram of sets A, B, C inside the universe U = 1 to 12, with the chosen set shaded', 'نمودار ون برای مجموعه‌های A و B و C درون مجموعهٔ مرجع، یعنی عددهای ۱ تا ۱۲؛ مجموعهٔ انتخاب‌شده سایه خورده است')
-			: t('A Venn diagram of sets A, B inside the universe U = 1 to 12, with the chosen set shaded', 'نمودار ون برای مجموعه‌های A و B درون مجموعهٔ مرجع، یعنی عددهای ۱ تا ۱۲؛ مجموعهٔ انتخاب‌شده سایه خورده است')}>
+			? t('A Venn diagram of sets A, B, C inside the universe U = 1 to 12, with the chosen set shaded', 'نمودار ونِ مجموعه‌های A و B و C داخلِ مجموعهٔ مرجع U، یعنی عددهای ۱ تا ۱۲؛ مجموعه‌ای که انتخاب کرده‌اید رنگی است')
+			: t('A Venn diagram of sets A, B inside the universe U = 1 to 12, with the chosen set shaded', 'نمودار ونِ مجموعه‌های A و B داخلِ مجموعهٔ مرجع U، یعنی عددهای ۱ تا ۱۲؛ مجموعه‌ای که انتخاب کرده‌اید رنگی است')}>
 		<defs>
 			{#each ['A', 'B', 'C'] as k (k)}
 				{@const c = circles[k as 'A' | 'B' | 'C']}
@@ -245,7 +245,7 @@
 	</div>
 
 	<Controls>
-		<div class="chips" role="radiogroup" aria-label={t('Choose a set to shade', 'مجموعه‌ای را که باید سایه بخورد انتخاب کنید')}>
+		<div class="chips" role="radiogroup" aria-label={t('Choose a set to shade', 'انتخاب کنید کدام مجموعه رنگ شود')}>
 			{#each visible as e (e.id)}
 				<button class="chip" class:on={e.id === expr.id} role="radio" aria-checked={e.id === expr.id} onclick={() => (exprId = e.id)}>
 					{@html tex(e.tex)}
