@@ -6,6 +6,9 @@
 	// (the numbers are in $lib/content/portraits; the drawings come from
 	// scripts/portrait-plates.py). The drawings are on black and
 	// blend with the screen mode, so the black vanishes and only the gold shows.
+	// By day the same drawings are printed in sepia on white (scripts/portrait-day.py)
+	// and blend with the multiply mode. Only the picture of the present edition is
+	// loaded: the other one is not displayed, and a lazy picture waits for that.
 	import { t } from '$lib/i18n';
 	import { asset } from '$app/paths';
 	import { people, biographyLink } from '$lib/content/people';
@@ -28,15 +31,18 @@
 	{#each list as p (p.key)}
 		<div class="col">
 			<div class="frame" style="aspect-ratio:1 / {FRAME.height}">
-				<img
-					src={asset(`/portraits/${p.key}.webp`)}
-					alt={t(`Drawing of ${p.name}${p.imagined ? ', after a later imagined likeness' : ''}`, `نقاشیِ چهرهٔ ${p.name}${p.imagined ? '، از روی چهره‌ای خیالی متعلق به دوره‌های بعد' : ''}`)}
-					style={p.css}
-					width="640"
-					height="640"
-					loading="lazy"
-					decoding="async"
-				/>
+				{#each ['night', 'day'] as edition (edition)}
+					<img
+						class="tone-{edition}"
+						src={asset(`/portraits/${edition === 'day' ? 'day/' : ''}${p.key}.webp`)}
+						alt={t(`Drawing of ${p.name}${p.imagined ? ', after a later imagined likeness' : ''}`, `نقاشیِ چهرهٔ ${p.name}${p.imagined ? '، از روی چهره‌ای خیالی متعلق به دوره‌های بعد' : ''}`)}
+						style={p.css}
+						width="640"
+						height="640"
+						loading="lazy"
+						decoding="async"
+					/>
+				{/each}
 			</div>
 			<a class="who" href={biographyLink(p)} target="_blank" rel="noopener" title={t(`Biography of ${p.name}`, `زندگی‌نامهٔ ${p.name}`)}>
 				<!-- a name never breaks at a hyphen -->
@@ -71,6 +77,9 @@
 		--fade: linear-gradient(to bottom, #000 62%, transparent 97%);
 		-webkit-mask-image: var(--fade);
 		mask-image: var(--fade);
+	}
+	:global(html[data-theme='day']) .frame {
+		mix-blend-mode: multiply;
 	}
 	.frame img {
 		position: absolute;
