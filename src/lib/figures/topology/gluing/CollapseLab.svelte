@@ -108,7 +108,7 @@
 		controls={{ autoRotate: false }}
 		label={t(
 			'A surface with a gold circle on it; as the collapse plays, the gold circle shrinks to a single point and the surface becomes a new space',
-			'رویه‌ای با یک دایرهٔ طلایی روی آن؛ دایره کم‌کم جمع می‌شود تا یک نقطه شود و رویه به فضایی تازه تبدیل می‌شود'
+			'سطحی با یک دایرهٔ طلایی رویش؛ وقتی پخش می‌کنید، دایره کوچک می‌شود تا یک نقطه شود و سطح تبدیل به فضای تازه‌ای می‌شود'
 		)}
 	/>
 	<div class="res ui" aria-live="polite">
@@ -118,7 +118,7 @@
 </div>
 <div class="bar ui">
 	<Segmented bind:value={which} options={collapseOrder.map((k) => ({ value: k, label: t(...collapses[k].label) }))} label={t('Example', 'مثال')} />
-	<Timeline bind:value={at} duration={3.6} from={t('as is', 'دست‌نخورده')} to={t('collapsed', 'فروکاسته')} label={t('Shrinking the gold set to a point', 'جمع شدن مجموعهٔ طلایی تا یک نقطه')} />
+	<Timeline bind:value={at} duration={3.6} from={t('as is', 'دست‌نخورده')} to={t('collapsed', 'یک نقطه')} label={t('Shrinking the gold set to a point', 'جمع کردنِ مجموعهٔ طلایی به یک نقطه')} />
 </div>
 
 <style>

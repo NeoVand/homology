@@ -150,6 +150,6 @@
 	controls={{ autoRotate: false }}
 	label={t(
 		'The same flight drawn on the glued surface: a doughnut, a Klein bottle or a projective plane. The path of the ship is one unbroken curve there.',
-		'همان پرواز روی رویهٔ چسبیده: چنبره، بطری کلاین یا صفحهٔ تصویری. مسیر سفینه در آنجا یک خم پیوسته و بی‌بریدگی است.'
+		'همان پرواز روی سطحِ چسبیده: دونات، بطری کلاین یا صفحهٔ تصویری. مسیرِ سفینه آنجا یک منحنیِ یک‌تکه است و هیچ‌جا قطع نمی‌شود.'
 	)}
 />

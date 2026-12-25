@@ -243,7 +243,7 @@
 
 <div class="workshop" bind:clientWidth={ww}>
 	<div class="panel2d">
-		<Svg viewBox={ww < 520 ? '12 12 236 236' : '0 0 260 260'} maxHeight={300} label={t(`The square with arrows showing how its edges are glued for the ${noun}`, `مربعی که پیکان‌هایش نشان می‌دهد یال‌ها برای ساختن ${noun} چگونه به هم می‌چسبند`)}>
+		<Svg viewBox={ww < 520 ? '12 12 236 236' : '0 0 260 260'} maxHeight={300} label={t(`The square with arrows showing how its edges are glued for the ${noun}`, `مربعی با پیکان‌هایی که نشان می‌دهند برای ساختنِ ${noun} ضلع‌ها چطور به هم می‌چسبند`)}>
 			{#each [1, 2, 3, 4, 5, 6, 7] as k (k)}
 				<line x1={S0 + (k * SZ) / 8} y1={S0} x2={S0 + (k * SZ) / 8} y2={S0 + SZ} class="grid" />
 				<line x1={S0} y1={S0 + (k * SZ) / 8} x2={S0 + SZ} y2={S0 + (k * SZ) / 8} class="grid" />
@@ -260,8 +260,8 @@
 				<dd class="rule">{#each rules as r, i (i)}<span class="rel"><TeX tex={i < rules.length - 1 ? r + ',' : r} /></span>{' '}{/each}</dd>
 			</div>
 			<div>
-				<dt>{t('Word', 'واژه')}</dt>
-				<dd>{#if P.word}<TeX tex={P.word} />{:else}<span class="dim">{t('has free edges', 'یال آزاد دارد')}</span>{/if}</dd>
+				<dt>{t('Word', 'کلمه')}</dt>
+				<dd>{#if P.word}<TeX tex={P.word} />{:else}<span class="dim">{t('has free edges', 'ضلعِ آزاد دارد')}</span>{/if}</dd>
 			</div>
 			<div>
 				<dt>{t('Corners', 'گوشه‌ها')}</dt>
@@ -272,7 +272,7 @@
 			</div>
 			<div>
 				<dt>{t('In 3D?', 'در سه بُعد؟')}</dt>
-				<dd class:no={!P.embeds}>{P.embeds ? t('fits without crossing itself', 'بی‌آنکه از خود بگذرد جا می‌شود') : t('must pass through itself', 'ناچار از خودش می‌گذرد')}</dd>
+				<dd class:no={!P.embeds}>{P.embeds ? t('fits without crossing itself', 'جا می‌شود، بدونِ قطع کردنِ خودش') : t('must pass through itself', 'باید از داخلِ خودش رد شود')}</dd>
 			</div>
 		</dl>
 	</div>
@@ -282,14 +282,14 @@
 			height={430}
 			camera={{ position: [0, 1.1, 7.6], fov: 38 }}
 			controls={{ autoRotate: false }}
-			label={t('A flexible iridescent sheet with coloured edges that bends into the glued surface: a cylinder, Möbius band, torus, Klein bottle, sphere or projective plane', 'ورقه‌ای نرم و رنگین‌تاب با یال‌های رنگی که خم می‌شود و به رویهٔ چسبیده می‌رسد: استوانه، نوار موبیوس، چنبره، بطری کلاین، کره یا صفحهٔ تصویری')}
+			label={t('A flexible iridescent sheet with coloured edges that bends into the glued surface: a cylinder, Möbius band, torus, Klein bottle, sphere or projective plane', 'ورقِ نرمِ براقی با ضلع‌های رنگی که خم می‌شود تا به سطحِ چسبیده برسد: استوانه، نوار موبیوس، چنبره، بطری کلاین، کره یا صفحهٔ تصویری')}
 		/>
 		<div class="stage ui" aria-live="polite">{stage}</div>
 	</div>
 </div>
 <div class="bar ui">
-	<Segmented bind:value={preset} {options} label={t('Surface', 'رویه')} />
-	<Timeline bind:value={at} duration={5.2} from={t('square', 'مربع')} to={noun} label={t(`Gluing the square into a ${noun}`, `چسباندن مربع و ساختن ${noun}`)} />
+	<Segmented bind:value={preset} {options} label={t('Surface', 'سطح')} />
+	<Timeline bind:value={at} duration={5.2} from={t('square', 'مربع')} to={noun} label={t(`Gluing the square into a ${noun}`, `چسباندنِ مربع و ساختنِ ${noun}`)} />
 </div>
 
 <style>

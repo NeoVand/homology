@@ -14,7 +14,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'quotient-space',
 		term: 'Quotient space',
-		def: 'A quotient set \\(X/{\\sim}\\) with the quotient topology — the space obtained from \\(X\\) by gluing equivalent points together.',
+		def: 'A quotient set \\(X/{\\sim}\\) with the quotient topology: the space obtained from \\(X\\) by gluing equivalent points together.',
 		chapter,
 		anchor: 'def-quotient',
 		see: ['quotient-topology']
@@ -30,7 +30,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'edge-word',
 		term: 'Edge word',
-		def: 'The letters read once around a gluing diagram (here anticlockwise from the bottom-left corner), written \\(x\\) along an arrow and \\(x^{-1}\\) against it; e.g. \\(aba^{-1}b^{-1}\\) for the torus.',
+		def: 'The letters read once around a gluing diagram (here anticlockwise from the bottom-left corner), written \\(a\\) when an edge \\(a\\) is walked along its arrow and \\(a^{-1}\\) when it is walked against it. The torus has the word \\(aba^{-1}b^{-1}\\).',
 		chapter,
 		see: ['gluing-diagram']
 	},
@@ -51,7 +51,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'mobius-band',
 		term: 'Möbius band',
-		def: 'The square with one pair of opposite edges glued with a flip, \\((0,y)\\sim(1,1-y)\\). It has a single boundary circle and only one side.',
+		def: 'The square with one pair of opposite edges glued with a flip, \\((0,y)\\sim(1,1-y)\\). It has a single boundary circle and only one side, and it fits in \\(\\R^3\\) without crossing itself.',
 		chapter,
 		see: ['cylinder', 'klein-bottle']
 	},
@@ -65,14 +65,14 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'klein-bottle',
 		term: 'Klein bottle',
-		def: 'The square with one pair of edges glued straight and the other with a flip, word \\(abab^{-1}\\). A closed one-sided surface that can be drawn in 3D only by letting it pass through itself.',
+		def: 'The square with one pair of opposite edges glued straight across and the other with a flip, word \\(abab^{-1}\\). A closed one-sided surface: it can be drawn in \\(\\R^3\\) only by letting it pass through itself, but it embeds in \\(\\R^4\\).',
 		chapter,
 		see: ['torus', 'immersion']
 	},
 	{
 		key: 'real-projective-plane',
 		term: 'Real projective plane',
-		def: '\\(\\RP^2\\): a disk with each rim point glued to the opposite one, or the square with word \\(abab\\); also the space of lines through a point of \\(\\R^3\\). One-sided; it immerses in \\(\\R^3\\) (e.g. as Boy’s surface) but does not embed.',
+		def: '\\(\\RP^2\\): a disk with each rim point glued to the opposite one, or the square with word \\(abab\\); also the space of lines through a point of \\(\\R^3\\). It is closed and one-sided; it can be immersed in \\(\\R^3\\) (as Boy’s surface, for example) but not embedded.',
 		chapter,
 		see: ['boys-surface', 'cross-cap']
 	},
@@ -109,7 +109,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'double-curve',
 		term: 'Double curve',
-		def: 'The set where an immersed surface passes through itself — drawn in rose on the Klein bottle and Boy’s surface.',
+		def: 'The set where an immersed surface passes through itself, drawn in rose on the Klein bottle and Boy’s surface.',
 		chapter,
 		anchor: 'def-embedding',
 		see: ['immersion']
@@ -171,7 +171,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'genus-g-surface',
 		term: 'Surface with g handles',
-		def: '\\(\\Sigma_g\\): the closed surface glued from a \\(4g\\)-gon with word \\(a_1b_1a_1^{-1}b_1^{-1}\\cdots a_gb_ga_g^{-1}b_g^{-1}\\) — a doughnut with \\(g\\) holes. Corners − edges + faces \\(= 2 - 2g\\).',
+		def: '\\(\\Sigma_g\\): the closed surface glued from a \\(4g\\)-gon with word \\(a_1b_1a_1^{-1}b_1^{-1}\\cdots a_gb_ga_g^{-1}b_g^{-1}\\), a doughnut with \\(g\\) holes. Corners − edges + faces \\(= 2 - 2g\\).',
 		chapter,
 		see: ['torus', 'gluing-diagram']
 	}

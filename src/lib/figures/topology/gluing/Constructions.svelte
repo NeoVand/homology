@@ -181,7 +181,7 @@
 		controls={{ autoRotate: false }}
 		label={t(
 			'Building new spaces: a cylinder over a space whose top (and bottom) shrink to points, or two spaces sliding together until two chosen points touch',
-			'ساختن فضاهای تازه: استوانه‌ای روی یک فضا که بالای آن (و پایینش) به یک نقطه جمع می‌شود، یا دو فضا که به هم نزدیک می‌شوند تا دو نقطهٔ برگزیده‌شان به هم برسند'
+			'ساختنِ فضاهای تازه: استوانهٔ روی یک فضا که سرِ بالایش (و سرِ پایینش) به یک نقطه جمع می‌شود، یا دو فضا که به هم نزدیک می‌شوند تا نقطهٔ انتخاب‌شدهٔ یکی به نقطهٔ انتخاب‌شدهٔ دیگری برسد'
 		)}
 	/>
 	<div class="result" dir="ltr">{@html tex(resultTeX)}</div>
@@ -195,7 +195,7 @@
 				{ value: 'cone', label: t('Cone', 'مخروط') },
 				{ value: 'susp', label: t('Suspension', 'تعلیق') }
 			]}
-			label={t('Construction', 'ساخت')}
+			label={t('Construction', 'روشِ ساختن')}
 		/>
 		{#if kind === 'wedge'}
 			<Segmented
@@ -222,12 +222,12 @@
 		bind:value={at}
 		duration={2.4}
 		from={kind === 'wedge' ? t('apart', 'جدا') : t('cylinder', 'استوانه')}
-		to={kind === 'wedge' ? t('wedged', 'چسبیده') : kind === 'cone' ? t('cone', 'مخروط') : t('suspension', 'تعلیق')}
+		to={kind === 'wedge' ? t('joined', 'چسبیده') : kind === 'cone' ? t('cone', 'مخروط') : t('suspension', 'تعلیق')}
 		label={kind === 'wedge'
-			? t('Bringing the base points together', 'رساندن دو نقطهٔ برگزیده به هم')
+			? t('Bringing the two chosen points together', 'رساندنِ دو نقطهٔ انتخاب‌شده به هم')
 			: kind === 'cone'
-				? t('Collapsing the top to a point', 'فروکاستن بالا به یک نقطه')
-				: t('Collapsing the top and the bottom, each to a point', 'فروکاستن بالا و پایین، هر یک به یک نقطه')}
+				? t('Collapsing the top to a point', 'جمع کردنِ سرِ بالا به یک نقطه')
+				: t('Collapsing the top and the bottom, each to a point', 'جمع کردنِ سرِ بالا و سرِ پایین، هر کدام به یک نقطه')}
 	/>
 </div>
 

@@ -47,7 +47,7 @@ export const immersions: Record<ImmersionId, Immersion> = {
 	},
 	fig8: {
 		id: 'fig8',
-		label: ['Klein bottle, figure-8', 'بطری کلاین، هشتِ لاتین'],
+		label: ['Klein bottle, figure-8', 'بطری کلاین، هشتی'],
 		// a figure-eight cross-section that turns half a revolution on the way round
 		f: (u, v, o) => {
 			const th = u * TAU;
@@ -72,7 +72,7 @@ export const immersions: Record<ImmersionId, Immersion> = {
 	},
 	boy: {
 		id: 'boy',
-		label: ['Boy’s surface', 'رویهٔ بوی'],
+		label: ['Boy’s surface', 'سطح بوی'],
 		// the unit disk w = v·e^{2πiu}; opposite rim points meet
 		f: (u, v, o) => {
 			const r = Math.min(v, 0.99995);

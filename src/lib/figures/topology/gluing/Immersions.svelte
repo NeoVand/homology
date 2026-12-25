@@ -18,21 +18,21 @@
 		fourD && I.w
 			? t(
 					'Where two sheets cross, their colours differ: in four dimensions they do not meet.',
-					'هر جا دو لایه از هم می‌گذرند رنگشان فرق دارد: در چهار بُعد به هم نمی‌رسند.'
+					'هر جا دو لایه همدیگر را قطع می‌کنند رنگشان فرق دارد: در چهار بُعد به هم نمی‌خورند.'
 				)
 			: {
-					bottle: t('The neck passes through the wall along the rose circle.', 'گردن بطری در امتداد دایرهٔ صورتی از دیواره می‌گذرد.'),
+					bottle: t('The neck passes through the wall along the rose circle.', 'گردنِ بطری در دایرهٔ صورتی از دیواره رد می‌شود.'),
 					fig8: t(
 						'A figure-eight tube with a half twist; it crosses itself along the rose circle.',
-						'لوله‌ای با مقطعی به شکل هشتِ لاتین و نیم‌دور پیچش؛ در امتداد دایرهٔ صورتی از خودش می‌گذرد.'
+						'لوله‌ای که مقطعش هشتِ لاتین است و نیم‌دور پیچ خورده؛ خودش را در دایرهٔ صورتی قطع می‌کند.'
 					),
 					boy: t(
 						'Three sheets meet at the bright triple point; the double curve is three rose loops.',
-						'در نقطهٔ سه‌تایی روشن سه لایه به هم می‌رسند؛ خم دوتایی سه طوقهٔ صورتی است.'
+						'سه لایه در نقطهٔ سه‌تاییِ روشن به هم می‌رسند؛ منحنی دوتایی سه حلقهٔ صورتی است.'
 					),
 					crosscap: t(
 						'Opposite rim points are zipped together along the rose segment, which ends in two pinch points.',
-						'نقطه‌های روبه‌روی لبه در امتداد پاره‌خط صورتی مثل زیپ به هم بسته شده‌اند؛ دو سرش دو نقطهٔ نیشگون است.'
+						'نقطه‌های روبه‌روی لبه از روی پاره‌خطِ صورتی به هم زیپ شده‌اند؛ دو سرِ پاره‌خط نقطهٔ نیشگون‌اند.'
 					)
 				}[which]
 	);
@@ -114,7 +114,7 @@
 		controls={{ autoRotate: true, autoRotateSpeed: 0.7 }}
 		label={t(
 			'Surfaces that cross themselves in ordinary space: a Klein bottle, a figure-eight Klein bottle, Boy’s surface and a cross-cap, with their lines of self-intersection drawn in rose',
-			'رویه‌هایی که در فضای معمولی از خودشان می‌گذرند: بطری کلاین، بطری کلاین به شکل هشتِ لاتین، رویهٔ بوی و کلاهک ضربدری؛ خط‌های برخورد با خود به رنگ صورتی است'
+			'سطح‌هایی که در فضای معمولی خودشان را قطع می‌کنند: بطری کلاین، بطری کلاینِ هشتی، سطح بوی و کلاهک ضربدری؛ جاهایی که سطح خودش را قطع می‌کند صورتی است'
 		)}
 	>
 		{#if fourD && I.w}
@@ -128,7 +128,7 @@
 	<div class="note ui" aria-live="polite">{note}</div>
 </div>
 <div class="bar2 ui">
-	<Segmented bind:value={which} options={immersionOrder.map((k) => ({ value: k, label: t(...immersions[k].label) }))} label={t('Surface', 'رویه')} />
+	<Segmented bind:value={which} options={immersionOrder.map((k) => ({ value: k, label: t(...immersions[k].label) }))} label={t('Surface', 'سطح')} />
 	<Toggle bind:checked={fourD} label={I.w ? t('Colour = a fourth coordinate', 'رنگ = مختصهٔ چهارم') : t('Fourth coordinate (Klein bottles only)', 'مختصهٔ چهارم (فقط برای بطری‌های کلاین)')} />
 </div>
 

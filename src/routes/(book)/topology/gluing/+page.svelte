@@ -34,7 +34,7 @@
 			title: 'Torus Games',
 			author: 'Jeff Weeks',
 			url: 'https://www.geometrygames.org/TorusGames/index.html.en',
-			note: 'Free apps with nine familiar games — chess, mazes, jigsaws, tic-tac-toe — played on a torus or a Klein bottle. The fastest way to get the feel of a glued square in your fingers; our flight game is a small homage.',
+			note: 'Free apps with nine familiar games, among them chess, mazes, jigsaws and tic-tac-toe, played on a torus or a Klein bottle. The fastest way to get the feel of a glued square into your fingers; our flight game is a small homage.',
 			kind: 'interactive' as const,
 			free: true
 		},
@@ -48,7 +48,7 @@
 			title: 'This open problem taught me what topology is',
 			author: '3Blue1Brown (Grant Sanderson)',
 			url: 'https://www.3blue1brown.com/lessons/inscribed-rect-v2/',
-			note: 'An animated lesson in which a torus and a Möbius strip appear, by cutting and gluing, as spaces of pairs of points on a loop — and then solve a geometry puzzle about rectangles. No prerequisites.',
+			note: 'An animated lesson in which a torus and a Möbius strip appear, by cutting and gluing, as spaces of pairs of points on a loop, and then solve a geometry puzzle about rectangles. No prerequisites.',
 			kind: 'video' as const,
 			free: true
 		},
@@ -56,14 +56,14 @@
 			title: 'Algebraic Topology, Chapter 0',
 			author: 'Allen Hatcher',
 			url: 'https://pi.math.cornell.edu/~hatcher/AT/ATch0.pdf',
-			note: 'The standard graduate text. Its opening chapter covers quotient spaces, cell complexes, cones, suspensions, wedge sums and the polygon pictures of surfaces — everything in this chapter, at a brisker pace.',
+			note: 'The standard graduate text. Its opening chapter covers quotient spaces, cell complexes, cones, suspensions, wedge sums and the polygon pictures of surfaces: everything in this chapter, at a brisker pace.',
 			kind: 'notes' as const,
 			free: true
 		},
 		{
 			title: 'Topology (2nd edition), §22',
 			author: 'James R. Munkres',
-			note: 'A careful treatment of the quotient topology, with the precise statements behind our “look back before the glue” rule. For when you want every proof.',
+			note: 'A careful treatment of the quotient topology, with the precise statements behind our rule “look back before the glue”. For when you want every proof.',
 			kind: 'book' as const
 		},
 		{
@@ -99,20 +99,21 @@
 </p>
 
 <p>
-	Gluing is the topological version of an idea you have met before. In <Ref to="foundations/equivalence" /> we glued the two ends
-	of an interval together — as a <em>set</em> — by declaring \(0 \sim 1\), and called the result a circle. Now that we know what a
-	topological space is (<Ref to="topology/spaces" />), we can finish the job: give the glued set a topology, so that it really
-	<em>is</em> a circle, and then do the same in two dimensions, where far stranger things can happen.
+	You have glued once already. In <Ref to="foundations/equivalence" /> we declared the two ends of an interval to be one point, \(0
+	\sim 1\), and called the result a circle. But what we had made there was only a <em>set</em>, a bag of points that has forgotten
+	which of them are neighbours. Now that we know what a topological space is (<Ref to="topology/spaces" />), we can finish the job
+	and give the glued set a topology, so that it really <em>is</em> a circle. Then we do the same in two dimensions, where far
+	stranger things can happen.
 </p>
 
 <Ahead>
 	<p>
-		Gluing is how this book builds every space it studies. In <Ref to="topology/simplicial-complexes" /> spaces are made from
-		triangles glued along their edges; in homology the gluing instructions become algebra. The words we write around the edges of
-		a square in this chapter — like \(aba^{-1}b^{-1}\) for the torus — will turn, almost literally, into the boundary formulas that
-		compute homology in <Ref to="homology/computing" />. The twist in the Klein bottle’s word \(abab^{-1}\) will reappear there as a
-		mysterious \(\Z/2\). And gluing is an instance of one of the book’s four recurring ideas: <strong>quotients</strong>, making new
-		things by declaring different things the same.
+		Gluing is how this book builds almost every space it studies. In <Ref to="topology/simplicial-complexes" /> spaces are made from
+		triangles glued along their edges, and in Part III the gluing instructions turn into algebra. The words we write around a square
+		in this chapter, like \(aba^{-1}b^{-1}\) for the torus, will become, almost letter by letter, the formulas that compute homology
+		in <Ref to="homology/computing" />. The twist in the Klein bottle’s word \(abab^{-1}\) will reappear there as a mysterious
+		\(\Z/2\). And you will watch the first of the book’s four recurring ideas at work with scissors and tape:
+		<strong>quotients</strong>, making new things by declaring different things the same.
 	</p>
 </Ahead>
 
@@ -121,49 +122,54 @@
 <p>
 	Fly the ship in Figure 2.2.1 (it will fly itself until you take the controls). Leave through the right edge and you reappear
 	on the left, at the same height. Leave through the top and you come back through the bottom, at the same distance from the
-	left. As far as the pilot is concerned, there are no edges at all. The universe is finite — its whole area is one screen — yet
-	it has no boundary anywhere: wherever the ship is, space continues in every direction.
+	left. As far as the pilot is concerned, there are no edges at all. This universe is finite, since its whole area is one screen,
+	and yet it has no boundary anywhere: wherever the ship is, space continues in every direction.
 </p>
 
 <Figure num="2.2.1" title="Flight on a glued square" hint="Click the square and steer with the arrow keys, or use the buttons · try all three gluings">
 	<FlatTorusGame />
 	{#snippet caption()}
-		On the square, the arrows on the edges say which edges are glued, and which way round. In torus mode, opposite edges are glued straight
+		On the square, the arrows on the edges say which edges are glued, and which way round. In torus mode, opposite edges are glued
+		straight
 		across. In the other two modes some gluings flip the ship over, and it comes back as its own mirror image: watch the rose
-		stripe on its wing. Beside it is the same flight on the glued surface, where the edges of the square are only lines painted on it, and the
-		path of the ship is never broken.
+		stripe on its wing. Beside the square is the same flight on the glued surface. There the edges of the square are only lines
+		painted on the surface, and the path of the ship is never broken.
 	{/snippet}
 </Figure>
 
 <p>
 	What shape is this universe? Picture the screen as a sheet of rubber. Gluing the left edge to the right edge rolls the sheet
-	into an upright tube. Gluing the top edge to the bottom edge then bends the tube round until its two end circles meet. The result is the
+	into an upright tube. Gluing the top edge to the bottom edge then bends the tube round until its two end circles meet. The result
+	is the
 	surface of a doughnut, the <strong>torus</strong>. The picture beside the square shows the same flight on it. On the square, the
 	ship’s path is cut into pieces by the edges; on the doughnut it is a single curve, winding round and round.
 </p>
 <p>
 	There is another way to see the same thing: switch on the neighbouring copies in the figure. Instead of gluing, imagine the
 	square repeated in every direction, like tiles on a floor, with a copy of the ship in every tile. A pilot who flies to the right sees,
-	straight ahead, the back of their own ship, one tile away. This tiled picture is often the easiest way to think about straight lines on a torus,
+	straight ahead, the back of their own ship, one tile away. This tiled picture is often the easiest way to think about straight
+	lines on a torus,
 	and it is how a flat torus appears from the inside.
 </p>
 <p>
-	The other two modes of the game change the gluing instructions slightly — crossing certain edges now flips you over. We will
-	come back to them once we have the language to say what is going on.
+	The other two modes of the game change the gluing instructions a little, so that crossing certain edges flips you over. We will
+	come back to them once we have the words to say what is going on.
 </p>
 
 <h2 id="quotient-topology">Gluing, made precise: the quotient topology</h2>
 
 <p>
-	Half of the work is already done: <Ref to="foundations/equivalence" /> glued sets, and we only need to remember how. To glue, we choose an
+	Half of the work is already done: <Ref to="foundations/equivalence" /> glued sets, and we only need to remember how. To glue, we
+	choose an
 	<Term t="equivalence-relation">equivalence relation</Term> \(\sim\) on a space \(X\): \(x \sim y\) means “\(x\) and \(y\) are to
-	become the same point”. The glued set is the <Term t="quotient-set">quotient set</Term> \(X/{\sim}\), whose elements are the
-	equivalence classes \([x]\) (read “the class of \(x\)”: the pile of all points glued to \(x\)). And there is the
+	become the same point”. The glued set is the <Term t="quotient-set">quotient set</Term> \(X/{\sim}\). Its elements are the
+	equivalence classes \([x]\) (read “the class of \(x\)”), and \([x]\) is the pile of all points glued to \(x\). The
 	<Term t="quotient-projection">projection</Term>
 </p>
 \[ q \colon X \to X/{\sim}, \qquad q(x) = [x], \]
 <p>
-	which sends every point to its pile (\(q\) for “quotient”). Gluing the ends of the interval \(X = [0, 1]\) means declaring \(0 \sim 1\) and nothing else. Then the
+	sends every point to its pile (\(q\) for “quotient”). Gluing the ends of the interval \(X = [0, 1]\) means declaring \(0 \sim 1\)
+	and nothing else. Then the
 	class \([0] = [1] = \set{0, 1}\) has two points, every other class has just one, and \(X/{\sim}\) is a set that should be a
 	circle.
 </p>
@@ -183,9 +189,10 @@
 
 <p>
 	In words: <em>a set of glued points is open if, before the gluing, the same points formed an open set</em>. The
-	<Term t="preimage">preimage</Term> does the looking back, exactly as in the definition of continuity — another reversed arrow.
-	Figure 2.2.2 shows the rule at work on the interval; <Cite k="munkres2000" loc="§22" text /> develops the whole theory, with
-	every proof.
+	<Term t="preimage">preimage</Term> does the looking back, as it did in the definition of continuity: another reversed arrow.
+	(This rule really gives a topology, because the preimage of a union is the union of the preimages, and the same goes for
+	intersections.) Figure 2.2.2 shows it at work on the interval; <Cite k="munkres2000" loc="§22" text /> develops the whole
+	theory, with every proof.
 </p>
 
 <Figure num="2.2.2" title="Looking back before the glue" hint="Play or scrub the gluing · compare the two sets">
@@ -207,10 +214,14 @@
 </Proposition>
 
 <p>
-	Continuity of \(q\) is immediate: preimages of open sets are open by definition. And we could not declare any more sets open
-	without some preimage failing to be open. Gluing should be continuous — continuous maps are allowed to glue, as we saw in
-	<Ref to="topology/spaces" /> — but beyond that, the glued space should have as many open sets as possible, so that it does
-	not get blurrier than it needs to be.
+	The first half is immediate: the preimage of an open set is open, because that is how we chose the open sets. For the second
+	half, try to declare one more set open. Its preimage is not open, or it would have been on our list already, and so \(q\) is no
+	longer continuous.
+</p>
+<p>
+	Why insist on the largest collection? With fewer open sets \(q\) would still be continuous, but the glued space would be blurrier
+	than it needs to be. Go to the extreme and keep only the two compulsory open sets, the empty set and the whole space. Then the
+	glued interval is not a circle at all. It is a blur, in which no open set can tell any two points apart.
 </p>
 
 <Proposition title="Maps out of a glued space" id="prop-descend">
@@ -228,17 +239,23 @@
 </Proof>
 
 <p>
-	This is the topological version of the “well-defined” principle from <Ref to="foundations/equivalence" />: <strong>a continuous
-	function on a glued space is the same thing as a continuous function on the original space that gives glued points the same
-	value</strong>. Functions that respect the glue pass through it unharmed.
+	You know this from <Ref to="foundations/equivalence" hash="thm-descent">the theorem on functions out of a quotient</Ref>; the only
+	new word in it is <em>continuous</em>. Put together, the two say: <strong>a continuous function on a glued space is the same thing
+	as a continuous function on the original space that gives glued points the same value</strong>. Functions that respect the glue
+	pass through it unharmed.
 </p>
 
 <Example title="The interval really becomes a circle">
 	<p>
-		The wrapping function \(f(t) = (\cos 2\pi t, \sin 2\pi t)\) sends \([0, 1]\) continuously onto the circle \(S^1\), and it
-		respects the glue: \(f(0) = f(1) = (1, 0)\). By the proposition it passes to a continuous function \(g \colon [0,1]/{\sim} \to
-		S^1\), \(g([t]) = f(t)\), and \(g\) is a bijection. Is it a homeomorphism? In <Ref to="topology/spaces" /> we saw that a
-		continuous bijection need not be. Here we are rescued by a theorem that will save us work again and again.
+		Let \(t\) run from \(0\) to \(1\). The point \(f(t) = (\cos 2\pi t, \sin 2\pi t)\) then walks once round the unit circle
+		\(S^1\) (<Ref to="topology/spaces" hash="cos-and-sin">as in the last chapter</Ref>). So \(f\) maps \([0, 1]\) continuously onto
+		the circle, and it respects the glue: \(f(0) = f(1) = (1, 0)\). By the proposition it gives a continuous function \(g \colon
+		[0,1]/{\sim} \to S^1\), \(g([t]) = f(t)\). Only the two ends of the interval land on the same point, and they have been glued,
+		so \(g\) is a bijection.
+	</p>
+	<p>
+		Is it a homeomorphism? In <Ref to="topology/spaces" /> we met a continuous bijection that tears when it is run backwards. Here a
+		theorem comes to the rescue, and we shall need it again.
 	</p>
 </Example>
 
@@ -250,25 +267,51 @@
 
 <Proof>
 	<p>
-		Call the bijection \(g\). Its inverse is continuous exactly when \(g\) carries closed sets to closed sets, because the preimage
-		of a set \(C\) under \(g^{-1}\) is \(g(C)\). Now chain three standard facts: a closed piece of a compact space is compact; a
-		continuous image of a compact set is compact; and a compact set inside a Hausdorff space is closed.
+		Call the bijection \(g \colon X \to Y\). We must show that its inverse is continuous. Continuity can be tested on closed sets as
+		well as on open ones, because the preimage of a complement is the complement of the preimage. And the preimage of a set \(C\)
+		under \(g^{-1}\) is simply \(g(C)\). So what we need is this: if \(C\) is closed in \(X\), then \(g(C)\) is closed in \(Y\). It
+		takes three steps.
 	</p>
+	<p>
+		<em>\(C\) is compact.</em> Take any open patches that cover \(C\), and add one more patch, the complement \(X \setminus C\),
+		which is open because \(C\) is closed. Now all of \(X\) is covered. Because \(X\) is compact, finitely many of these patches are
+		enough to cover it.
+		Throw \(X \setminus C\) away again, and the finitely many that remain still cover \(C\).
+	</p>
+	<p>
+		<em>\(g(C)\) is compact,</em> because a continuous image of a compact set is compact, as we saw in
+		<Ref to="topology/spaces" />.
+	</p>
+	<p>
+		<em>A compact set \(K\) in a Hausdorff space is closed.</em> Take a point \(y\) outside \(K\). Since the space is Hausdorff,
+		each point \(k\) of \(K\)
+		can be separated from \(y\): there are disjoint open sets \(U_k\) around \(k\) and \(V_k\) around \(y\). Finitely many of the
+		sets \(U_k\) already cover \(K\). Intersect the finitely many \(V_k\) that go with them. The intersection is open, it contains
+		\(y\), and it misses
+		\(K\). So every point outside \(K\) has some room outside \(K\), which means that \(K\) is closed.
+	</p>
+	<p>Apply the third step to \(K = g(C)\), and the proof is complete.</p>
 </Proof>
 
 <p>
-	The quotient \([0,1]/{\sim}\) is compact (a continuous image of the compact interval, via \(q\)) and the circle is Hausdorff
-	(it is a metric space), so \(g\) is a homeomorphism: \([0, 1]/(0 \sim 1) \cong S^1\). The same theorem, applied again and again,
-	tells us that the surfaces we glue in this chapter really are the surfaces we draw. The failure in Figure 2.1.6 came from the
-	half-open interval \([0, 1)\), which is not compact.
+	The quotient \([0,1]/{\sim}\) is compact, being the image of the compact interval under the continuous map \(q\). The circle is
+	Hausdorff, because it is a metric space. So \(g\) is a homeomorphism, \([0, 1]/(0 \sim 1) \cong S^1\), and the glued interval really
+	is a circle. (Figure 2.1.6 does not contradict the theorem: the half-open interval \([0, 1)\) that tore there is not compact.)
+</p>
+<p>
+	The theorem also vouches for the pictures that follow. Suppose we bend the square and place it in space so that glued points land
+	on the same spot and no other points do. The glued square is compact and space is Hausdorff, so the glued square is homeomorphic
+	to its picture. That is how we know that the cylinder, the
+	Möbius band, the torus and the sphere of this chapter really are the surfaces we draw. The Klein bottle and the projective plane
+	are another story. Their pictures cheat, as we shall see.
 </p>
 
 <Warning title="Gluing can make monsters">
 	<p>
 		Quotients of perfectly nice spaces can be badly behaved. Take two copies of the real line and glue every point \(x \neq 0\) of
-		the first to the same point of the second, but leave the two zeros unglued. The result looks like a line everywhere, but it
-		has two origins that cannot be separated by disjoint open sets: it is not Hausdorff. All the gluings in this chapter are of the
-		well-behaved kind, but “glued” does not automatically mean “nice”. (We will meet this example again in
+		the first to the same point of the second, but leave the two zeros unglued. Near each of its points the result looks like a line,
+		but it has two origins that cannot be separated by disjoint open sets: it is not Hausdorff. All the gluings in this chapter are of the
+		well-behaved kind, but “glued” does not automatically mean “nice”. (We will meet this creature again in
 		<Ref to="topology/manifolds" />.)
 	</p>
 </Warning>
@@ -276,62 +319,65 @@
 <h3>Glue spreads</h3>
 
 <p>
-	In practice we rarely list the whole equivalence relation. We give a few gluing instructions — “glue this edge to that edge” —
-	and let them generate the rest, exactly as in <Ref to="foundations/equivalence" />: the equivalence relation generated by some
-	pairs is the smallest one containing them. The important consequence is that glue spreads by <em>transitivity</em>. If \(p\) is
-	glued to \(q\) and \(q\) is glued to \(r\), then \(p\) is glued to \(r\), even though no instruction mentioned them together.
-	This is why, when we glue the edges of a square in a moment, the corners can end up glued in surprising ways.
+	In practice we rarely list the whole equivalence relation. We give a few instructions, “glue this edge to that edge”, and let
+	them generate the rest, as in <Ref to="foundations/equivalence" />: the equivalence relation generated by some
+	pairs is the smallest one containing them. This has a consequence that is easy to overlook. Glue spreads, by
+	<em>transitivity</em>. If \(p\) is glued to \(q\) and \(q\) is glued to \(r\), then \(p\) is glued to \(r\), even though no
+	instruction mentioned them together. So when we glue the edges of a square in a moment, its corners may end up glued in surprising
+	ways.
 </p>
 
 <h2 id="gluing-diagrams">Gluing diagrams: a square with arrows</h2>
 
 <p>
 	A <dfn>gluing diagram</dfn> is a polygon whose edges carry letters and arrows. The rule is simple: <em>edges with the same letter
-	are glued, matching the arrows</em> — tail to tail, head to head — so that a point a quarter of the way along one arrow is glued
+	are glued, matching the arrows</em>. Tail goes to tail and head to head, so a point a quarter of the way along one arrow is glued
 	to the point a quarter of the way along the other. Edges without a letter are left free; they will form the boundary of the
 	surface.
 </p>
 <p>
-	Here is the torus. Its bottom and top edges, both called \(a\), point to the right; its left and right edges, both called
-	\(b\), point up.
+	For the torus the diagram is a square. Its bottom and top edges, both called \(a\), point to the right; its left and right edges,
+	both called \(b\), point up.
 </p>
 
 <Figure num="2.2.3" title="The torus as a square">
 	<TorusSquareRules />
 	{#snippet caption()}
 		The square is \([0,1] \times [0,1]\), with \((x, y)\) meaning “\(x\) across, \(y\) up”. The arrows say: glue \((x, 0)\) to
-		\((x, 1)\) and \((0, y)\) to \((1, y)\). These are exactly the flight rules of torus mode in Figure 2.2.1.
+		\((x, 1)\) and \((0, y)\) to \((1, y)\). These are the flight rules of torus mode in Figure 2.2.1.
 	{/snippet}
 </Figure>
 
 <p>
-	Two pieces of notation make diagrams easy to talk about. First, the <dfn>edge word</dfn>: start at the bottom-left corner and
-	walk once around the square anticlockwise. Write down each letter you pass, as \(x\) if you walk along its arrow and as \(x^{-1}\)
-	(“\(x\) inverse”) if you walk against it. For the torus: along the bottom \(a\) (with the arrow), up the right side \(b\) (with
-	the arrow), back along the top \(a^{-1}\) (against it), down the left side \(b^{-1}\) (against it). The torus is
-	\(aba^{-1}b^{-1}\). The word records the whole diagram in one line.
+	Two pieces of notation make diagrams easy to talk about. The first is the <dfn>edge word</dfn>. Start at the bottom-left corner,
+	walk once around the square anticlockwise, and read the letters as you pass them. Write \(a\) if you walk along the arrow of an
+	edge called \(a\), and \(a^{-1}\) (read “\(a\) inverse”) if you walk against it. For the torus: along the bottom \(a\) (with the
+	arrow), up the right side \(b\) (with the arrow), back along the top \(a^{-1}\) (against it), down the left side \(b^{-1}\)
+	(against it). The torus is \(aba^{-1}b^{-1}\). One short word records the whole diagram, and you could dictate it over the
+	telephone.
 </p>
 <p>
-	Second, the <dfn>corners</dfn>. Gluing edges glues their end points, so corners get glued too — and glue spreads. In the torus,
-	the bottom-left corner is the tail of the bottom \(a\), so it is glued to the tail of the top \(a\), the top-left corner. Both
-	are also ends of the \(b\) edges… follow the arrows and you will find that <em>all four corners become a single point</em>.
-	Counting these <dfn>corner classes</dfn> will matter a great deal later, when we compute the Euler characteristic and
+	The second is about the corners. When edges are glued, so are their end points, and then the glue spreads. You followed the chain for
+	the torus in <Ref to="foundations/equivalence" />: bottom-left to bottom-right, bottom-left to top-left, top-left to top-right, and
+	so <em>all four corners become a single point</em>. The corners that end up as one point form a <dfn>corner class</dfn>. We shall
+	count the corner classes of every diagram in this chapter, because the count is needed later, for the Euler characteristic and for
 	homology.
 </p>
 
 <h3>The gluing workshop</h3>
 
 <p>
-	Figure 2.2.4 is the heart of this chapter. Pick a gluing; the flat square shows the diagram, its equivalence relation,
-	its word and its corner classes. Beside it, a rubber sheet with the same grid and the same coloured edges bends — never
-	tearing — into the glued surface. Watch for the moment when edges of the same colour meet: their chevrons line up, because the
+	Now let us build. In Figure 2.2.4, pick a gluing. The flat square shows the diagram, its equivalence relation,
+	its word and its corner classes. Beside it, a rubber sheet with the same grid and the same coloured edges bends, without ever
+	tearing, into the glued surface. Watch for the moment when edges of the same colour meet: their chevrons line up, because the
 	arrows match.
 </p>
 
 <Figure num="2.2.4" title="The gluing workshop" hint="Pick a surface · play or scrub the gluing · drag the picture to turn it">
 	<GluingWorkshop />
 	{#snippet caption()}
-		Six surfaces from one square. Gold edges are called \(a\), teal edges \(b\); dashed <Tone night="ivory" day="dark" /> edges are free and become the
+		Six surfaces from one square. Gold edges are called \(a\), teal edges \(b\); dashed <Tone night="ivory" day="dark" /> edges are
+		free and become the
 		boundary. Corners of the same colour end up at the same point. The Klein bottle and the projective plane cannot be finished
 		without the sheet passing through itself; the crossing is drawn in rose.
 	{/snippet}
@@ -340,17 +386,22 @@
 <h3>One pair of edges: the cylinder and the Möbius band</h3>
 
 <p>
-	Glue just the left and right edges, straight across: \((0, y) \sim (1, y)\). The square rolls into a <strong>cylinder</strong>
-	(the product \(S^1 \times [0, 1]\) of <Ref to="topology/spaces" />). The top and bottom edges stay free and become two
-	boundary circles.
+	Glue just the left and right edges, straight across: \((0, y) \sim (1, y)\). The square rolls into a <strong>cylinder</strong>,
+	the product \(S^1 \times [0, 1]\) of <Ref to="topology/spaces" />. The top and bottom edges stay free and become two
+	boundary circles. This is the drinking straw of <Ref to="prelude/shape-of-a-question" />. Those who said that a straw has no hole,
+	because it is only a rolled-up sheet of paper, forgot what the rolling does: it glues.
 </p>
 <p>
-	Now glue them with a twist: \((0, y) \sim (1, 1 - y)\), so the arrow on the right points down. To match the arrows, the sheet
-	must turn over before its ends meet — try it with a strip of paper, giving one end half a turn before taping. The result is the
-	<strong>Möbius band</strong>. Watch the free edges: the top edge runs into the bottom edge, and the
-	two together form a <em>single</em> boundary circle. A Möbius band has one edge — and, if you run a finger along its surface,
-	only one side. (One-sidedness has an intrinsic cousin, <em>non-orientability</em>, which a creature living inside the band could
-	detect without ever leaving it; it is studied properly in <Ref to="topology/manifolds" />.)
+	Now glue them with a flip: \((0, y) \sim (1, 1 - y)\), so the arrow on the right points down. To match the arrows, the sheet
+	must turn over before its ends meet. Try it with a strip of paper: give one end half a turn, then tape the ends together. The
+	result is the <strong>Möbius band</strong>. Follow the free edges. The top edge runs into the bottom edge, the bottom edge runs
+	back into the top, and the two together form a <em>single</em> boundary circle. The band has only one side, too. Run a finger once
+	round it without lifting, and you arrive at the back of the spot where you started.
+</p>
+<p>
+	(To speak of a “back” you have to look at the band from outside. A creature living <em>in</em> the band could discover the twist as
+	well, without ever leaving it. What it would discover is called <em>non-orientability</em>, and <Ref to="topology/manifolds" />
+	studies it properly.)
 </p>
 <p>
 	The corners show the difference too. Both surfaces have two corner classes, but paired differently: in the cylinder the two
@@ -360,9 +411,9 @@
 
 <p>
 	In the workshop the sheet stretches as it rolls. Topology does not mind: in the words of Poincaré quoted at the start of
-	<Ref to="prelude/shape-of-a-question" />, “the proportions may be grossly altered”. Real paper does mind. You cannot make a
-	Möbius band from a <em>square</em> of paper without crumpling it; the strip must be long and narrow. How long it must be was an
-	open question for almost fifty years.
+	<Ref to="prelude/shape-of-a-question" />, “the proportions may be grossly altered”. Real paper does mind. You cannot bend a
+	<em>square</em> of paper into a Möbius band without folding or crumpling it; the strip must be longer than it is wide. How much
+	longer was an open question for almost fifty years.
 </p>
 
 <Conjecture k="paper-mobius">
@@ -375,79 +426,103 @@
 <h3>Both pairs: the torus and the Klein bottle</h3>
 
 <p>
-	Gluing both pairs straight across gives the torus \(aba^{-1}b^{-1}\): roll the square into a tube (gluing the \(b\) edges), then
+	Gluing both pairs straight across gives the torus \(T^2\), with the word \(aba^{-1}b^{-1}\): roll the square into a tube (gluing
+	the \(b\) edges), then
 	bend the tube round (gluing the end circles \(a\)). In the finished doughnut the gold edge \(a\) has become a loop around the
-	tube and the teal edge \(b\) a loop around the hole, crossing at the single corner point.
+	tube and the teal edge \(b\) a loop around the hole, crossing at the single corner point. So every point of the torus has an
+	address made of two clock hands: \(x\) says how far round the tube it is, and \(y\) how far round the hole. That is why the torus
+	is also the product \(S^1 \times S^1\).
 </p>
 <p>
 	Now reverse just one arrow: let the top edge point left. The rule becomes \((x, 0) \sim (1 - x, 1)\) together with \((0, y) \sim
 	(1, y)\), and the word becomes \(abab^{-1}\). This is the <strong>Klein bottle</strong> \(K\). Roll the square into a tube as
-	before. Now the two end circles must be glued, but with their directions reversed. Bending the tube round as for the torus would
-	match them the wrong way. The only way to make the arrows agree is to bring one end <em>inside</em> the tube and meet the other
-	end from within — and in our three-dimensional space, getting inside means passing through the tube’s own wall. The finished
-	picture is the familiar bottle: stood upright, its narrow neck curls over and dips through the side wall, then opens out to join
-	the base from inside. In the workshop, the rose circle is where the neck passes through.
+	before. Now the two end circles must be glued, but with their directions reversed.
 </p>
 <p>
-	Go back to Figure 2.2.1 and switch to Klein bottle mode. Fly through the top edge: you come back through the bottom, but
-	mirror-reversed — the rose stripe that was on your left wing is now on your right. The space itself has turned you over. Fly
-	through the top edge again and you are restored. All four corners of the Klein bottle square are glued to one point, just as for
-	the torus.
+	Here the trouble begins. Bend the tube round as you did for the torus, and when the two circles meet, their arrows run opposite
+	ways. Spinning one end about its axis does not help, since an arrow that runs clockwise goes on running clockwise. What helps is to
+	come from the other side: bring one end <em>inside</em> the tube, and let it meet the other end from within. But in our
+	three-dimensional space, getting inside means passing through the tube’s own wall. The finished picture is the familiar bottle.
+	Stood upright, its narrow neck curls over and dips through the side wall, then opens out to join the base from inside. In the
+	workshop, the rose circle is where the neck passes through.
+</p>
+<p>
+	Go back to Figure 2.2.1 and switch to Klein bottle mode. Fly out through the top edge, and you come back through the bottom as
+	your own mirror image. Seen from above the square, the rose stripe has moved from the ship’s left wing to its right. On board
+	nothing feels different: it is the space itself that has turned you over. Fly through the top edge again and you are restored.
+	Remember that stripe, because in <Ref to="topology/manifolds" /> it grows into a test for surfaces. As for the corners, all four are
+	glued to one point, just as on the torus.
 </p>
 
 <h3>Neighbouring edges: the sphere</h3>
 
 <p>
-	A gluing diagram may also glue edges that meet at a corner. Glue the bottom edge to the left edge, and the top edge to the right
-	edge, as in the envelope-shaped word \(abb^{-1}a^{-1}\): \((x, 0) \sim (0, x)\) and \((x, 1) \sim (1, x)\). Fold the square along
-	the diagonal from its bottom-left to its top-right corner: the two triangles lie on top of each other, the bottom edge on the
-	left edge and the right edge on the top. Zip the matching edges together and inflate, and you get a <strong>sphere</strong>
-	\(S^2\), with the zip running from pole to pole. This time the corners form three classes: the two corners on the fold stay
-	separate (they become the poles), while the other two are glued together, halfway along the zip.
+	A gluing diagram may also glue edges that meet at a corner. Fold the square along the diagonal from its bottom-left to its top-right
+	corner. The bottom edge now lies on the left edge, and the right edge on the top edge. Zip them together where they lie, inflate,
+	and you get a <strong>sphere</strong> \(S^2\). In formulas the zip is \((x, 0) \sim (0, x)\) and \((x, 1) \sim (1, x)\), and the
+	word is \(abb^{-1}a^{-1}\).
 </p>
 <p>
-	The same idea works with fewer edges. A polygon with only two edges, \(a\) and then \(a^{-1}\) — picture a coin purse, or a
-	lens shape whose two curved edges are zipped together — is also a sphere. Its word is \(aa^{-1}\).
+	The zip runs from pole to pole. The two corners on the fold become the poles, each a point of its own. The other two corners are
+	glued to each other, halfway along the zip. That makes three corner classes.
+</p>
+<p>
+	The same idea works with fewer edges. Take a polygon with only two, which then have to be curved, like the outline of a lens. Glue
+	them to each other, as when you zip up a coin purse, and you have a sphere again. Its word is \(aa^{-1}\).
 </p>
 
 <h3>Twisting both pairs: the projective plane</h3>
 
 <p>
-	Finally, reverse both: \((x, 0) \sim (1 - x, 1)\) and \((0, y) \sim (1, 1 - y)\), with word \(abab\). Notice what these rules
+	Finally, flip both pairs: \((x, 0) \sim (1 - x, 1)\) and \((0, y) \sim (1, 1 - y)\), with word \(abab\). Look at what these rules
 	do: every point of the boundary is glued to the point <em>diametrically opposite</em> it, through the centre of the square. Round
 	the square off into a disk and the description shrinks to a single line: <em>a disk with each point of its rim glued to the
 	opposite point of the rim</em>. This is the <strong>real projective plane</strong> \(\RP^2\). Its corners form two classes.
 </p>
 <p>
-	The projective plane has another life, which explains its name. Every line through the centre of a ball pierces the ball’s
-	surface in two opposite points. So the set of lines through a point of space is the sphere with opposite points glued. Most
-	lines are already accounted for by the upper half of the sphere, which they pierce exactly once; only the horizontal lines,
+	There is a Möbius band inside it. Draw a straight strip across the middle of the disk, from rim to rim. Its two ends are glued to
+	each other with a flip, so the strip is a Möbius band. Two caps are left over, one on each side of the strip. Their curved edges are
+	glued to each other, and so they join into a single disk. In short, the projective plane is a Möbius band with a disk sewn onto its
+	one boundary circle.
+</p>
+<p>
+	The projective plane also turns up in two places where nobody is gluing anything. The first is the set of all lines through a
+	point of space. Put a ball around the point: every line pierces its surface in two opposite points, so the set of lines is the
+	sphere with
+	opposite points glued. Most lines are already accounted for by the upper half of the sphere, which they pierce just once; only
+	the horizontal lines,
 	which pierce the equator twice, still need their two points glued. That is our disk with opposite rim points glued.
 </p>
 <p>
-	The same space turns up in perspective drawing, where parallel railway lines meet at a vanishing point on the horizon. Give the
+	The second is perspective drawing, which gave the projective plane its name. There, parallel railway lines meet at a vanishing
+	point on the horizon. Give the
 	plane one such “point at infinity” for every direction, and squash the whole plane into an open disk, so that the points at
-	infinity form its rim. A line runs off to infinity in two opposite directions, yet it has only one vanishing point — so opposite
+	infinity form its rim. A line runs off to infinity in two opposite directions, yet it has only one vanishing point. So opposite
 	rim points must be glued, and the result is \(\RP^2\) once more.
 </p>
 <p>
 	In the workshop, the disk grows into a famous surface called Boy’s surface. It crosses itself along three rose loops, which meet
-	at a single <em>triple point</em> where three sheets pass through each other. Fly in projective-plane mode in Figure 2.2.1: every
+	at a single <em>triple point</em> where three sheets pass through each other. In the game, choose projective-plane mode: now every
 	edge you cross flips you over.
+</p>
+
+<p>
+	Here are the six surfaces side by side. “Straight” means that the two arrows point the same way, “flip” that they point opposite
+	ways.
 </p>
 
 <div class="table-wrap">
 	<table>
 		<thead>
-			<tr><th>Surface</th><th>Rule</th><th>Word</th><th>Corners</th><th>In 3D</th></tr>
+			<tr><th>Surface</th><th>Bottom and top</th><th>Left and right</th><th>Word</th><th>Corner classes</th><th>Fits in \(\R^3\)?</th></tr>
 		</thead>
 		<tbody>
-			<tr><td>Cylinder</td><td>\((0,y)\sim(1,y)\)</td><td>—</td><td>2</td><td>yes</td></tr>
-			<tr><td>Möbius band</td><td>\((0,y)\sim(1,1-y)\)</td><td>—</td><td>2</td><td>yes</td></tr>
-			<tr><td>Torus \(T^2\)</td><td>straight, straight</td><td>\(aba^{-1}b^{-1}\)</td><td>1</td><td>yes</td></tr>
-			<tr><td>Klein bottle \(K\)</td><td>flip, straight</td><td>\(abab^{-1}\)</td><td>1</td><td>no</td></tr>
-			<tr><td>Sphere \(S^2\)</td><td>neighbours</td><td>\(abb^{-1}a^{-1}\)</td><td>3</td><td>yes</td></tr>
-			<tr><td>Projective plane \(\RP^2\)</td><td>flip, flip</td><td>\(abab\)</td><td>2</td><td>no</td></tr>
+			<tr><td>Cylinder</td><td>free</td><td>straight</td><td>—</td><td>2</td><td>yes</td></tr>
+			<tr><td>Möbius band</td><td>free</td><td>flip</td><td>—</td><td>2</td><td>yes</td></tr>
+			<tr><td>Torus \(T^2\)</td><td>straight</td><td>straight</td><td>\(aba^{-1}b^{-1}\)</td><td>1</td><td>yes</td></tr>
+			<tr><td>Klein bottle \(K\)</td><td>flip</td><td>straight</td><td>\(abab^{-1}\)</td><td>1</td><td>no</td></tr>
+			<tr><td>Sphere \(S^2\)</td><td colspan="2">bottom to left, top to right</td><td>\(abb^{-1}a^{-1}\)</td><td>3</td><td>yes</td></tr>
+			<tr><td>Projective plane \(\RP^2\)</td><td>flip</td><td>flip</td><td>\(abab\)</td><td>2</td><td>no</td></tr>
 		</tbody>
 	</table>
 </div>
@@ -456,8 +531,8 @@
 	<p>
 		The torus and the Klein bottle both have one corner class, two edge classes and one face. Count “corners minus edges plus
 		faces” for each: \(1 - 2 + 1 = 0\). For the sphere, \(3 - 2 + 1 = 2\); for the projective plane, \(2 - 2 + 1 = 1\). These
-		numbers are the <em>Euler characteristics</em> of the surfaces, the first invariant of <Ref to="topology/euler-characteristic" />.
-		Notice that they cannot tell the torus from the Klein bottle. What could?
+		numbers are the <em>Euler characteristics</em> of the surfaces, the subject of <Ref to="topology/euler-characteristic" />.
+		They cannot tell the torus from the Klein bottle. What could? (One clue is painted on the wing of a spaceship.)
 	</p>
 </Question>
 
@@ -472,18 +547,27 @@
 <Definition title="Embedding and immersion" id="def-embedding">
 	<p>
 		An <dfn>embedding</dfn> of a space \(X\) in a space \(Y\) is a continuous, one-to-one map \(e \colon X \to Y\) that is a
-		homeomorphism onto its image \(e(X)\) (with the subspace topology): a faithful copy of \(X\) sitting inside \(Y\). An
-		<dfn>immersion</dfn> of a surface in \(\R^3\) is a smooth map that is an embedding <em>near each point</em> — every point has
-		a small neighbourhood that is placed faithfully, as a smooth patch with a tangent plane — but different parts of the surface
-		may pass through each other. (Precisely: a smooth map whose derivative is one-to-one at every point.) The places where
-		different parts meet form the <dfn>double curve</dfn> of the immersion.
+		homeomorphism onto its image \(e(X)\) (with the subspace topology): a faithful copy of \(X\) sitting inside \(Y\).
+	</p>
+	<p>
+		An <dfn>immersion</dfn> of a surface in \(\R^3\) asks for less. It is a smooth map that is faithful <em>near each point</em>:
+		every point has a small neighbourhood that is placed in space as a smooth patch with a tangent plane, without crossing itself.
+		But different parts of the surface may pass through each other. The places where they meet form the <dfn>double curve</dfn>
+		of the immersion.
 	</p>
 </Definition>
 
 <p>
-	The pictures in the workshop are immersions. Each little patch of the Klein bottle looks just like a patch of a smooth surface,
-	but the neck passes through the wall. The crossing is a defect of the picture, not of the surface: an ant living on the Klein
-	bottle would never notice it, any more than the pilot in the game notices an edge. (Fly the ship through the rose circle in Figure 2.2.1:
+	Two expressions here run ahead of the story. For now, read “smooth” as “without corners or creases”, and think of a tangent plane as
+	a flat board held against the surface at one point. <Ref to="topology/manifolds" /> gives both their exact meaning. (If you know
+	calculus: an immersion is a smooth map whose derivative is one-to-one at every point.)
+</p>
+<p>
+	The workshop’s pictures of the Klein bottle and the projective plane are immersions. Each little patch of the Klein bottle looks
+	just like a patch of any smooth surface, but the neck passes through the wall. The crossing is a defect of the picture, not of
+	the surface: an ant living on the Klein
+	bottle would never notice it, any more than the pilot in the game notices an edge. (Fly the ship through the rose circle in
+	Figure 2.2.1:
 	on the square, nothing whatever happens there.)
 </p>
 
@@ -494,20 +578,40 @@
 </Theorem>
 
 <p>
-	We will not prove the first statement here, but here is the idea. A closed surface (a compact one, with no boundary) sitting in \(\R^3\) without crossing itself
-	always divides space into an inside and an outside. (This is the Jordan–Brouwer separation theorem, a three-dimensional relative
-	of the fact that a loop drawn in the plane without crossing itself has an inside and an outside.) A surface with an inside and an
-	outside has two sides: you could paint the inside red and the outside blue. But the Klein bottle and the projective plane
-	contain Möbius bands — look at the vertical strip in the middle of the Klein bottle’s square, glued with a flip — so they have
-	only one side, and cannot have an inside and an outside. The full proof, when it comes, is startlingly algebraic: the
-	\(\Z/2\) in the Klein bottle’s homology, promised above, is exactly what forbids it a place in ordinary space
-	<Cite k="hatcher2002" loc="§3.3" />.
+	Why is there no room in \(\R^3\)? Here is the idea, with one step taken on trust. Call a surface <em>closed</em> if it is compact
+	and has no boundary. (This “closed” has nothing to do with the closed sets of <Ref to="topology/spaces" />.) Now suppose that a
+	closed surface
+	in one piece sits in \(\R^3\) without crossing itself. Then it divides space into an inside and an outside, as a balloon does. That is
+	the step on trust. It is called the Jordan–Brouwer separation theorem, and it is a three-dimensional relative of the fact that a
+	loop drawn in the plane without crossing itself has an inside and an outside.
 </p>
 <p>
-	The second statement has a lovely picture. A fourth dimension means a fourth number attached to every point. Show it as a
+	The Klein bottle and the projective plane both contain a Möbius band. We found one in the projective plane; in the Klein bottle’s
+	square, look at the
+	vertical strip in the middle, whose ends are glued with a flip. Suppose one of these surfaces did sit in space without crossing
+	itself. Put an ant on the inner side of the band and let it walk once round. It never passes through the surface, so it stays
+	inside. But after one round of a Möbius band it stands at the back of the spot where it started, and the back of the inner side is
+	the outer side. The ant would have to be inside and outside at once. So there is no such surface.
+</p>
+<p>
+	The argument needs both words, <em>one-sided</em> and <em>closed</em>. A Möbius band alone is one-sided too, and it sits in
+	\(\R^3\) quite happily, as your strip of paper shows. It has an edge that the ant could climb over, and it divides nothing. There
+	is also a startlingly algebraic proof:
+	the \(\Z/2\) in the Klein bottle’s homology, promised above, is just what forbids it a place in ordinary space
+	<Cite k="hatcher2002" loc="§3.3" />. It rests on a theorem called Alexander duality, which waits in
+	<Ref to="cohomology/poincare-duality" hash="alexander" />.
+</p>
+<p>
+	And why is there room in \(\R^4\)? A fourth dimension means a fourth number attached to every point. Show it as a
 	colour. In Figure 2.2.5, turn on the colour for one of the Klein bottles: at the rose curve, the two sheets that cross have
 	<em>different</em> colours. In four dimensions they are at different “heights” and do not meet at all, just as a bridge does not
 	meet the road it crosses, although on a map the two lines intersect.
+</p>
+<p>
+	For the projective plane a formula does it. Think of \(\RP^2\) as the sphere with opposite points glued, and send the point \((x,
+	y, z)\) of the sphere to \((x^2 - y^2,\ xy,\ yz,\ zx)\) in \(\R^4\). Changing all three signs changes none of the four numbers, so
+	opposite points land on the same spot, and a little algebra shows that no other two points do. The theorem “Compact to Hausdorff”
+	does the rest.
 </p>
 
 <Figure num="2.2.5" title="Surfaces that must cross themselves" hint="Pick a surface · drag to turn it · try the fourth coordinate">
@@ -523,13 +627,15 @@
 <History title="Bottles, bands and Boy" people="klein,hilbert">
 	<p>
 		August Möbius and Johann Listing found the one-sided band independently in 1858; Listing published first, but the band
-		carries Möbius’s name. Felix Klein described his bottle in 1882, the year his health collapsed in a race with Poincaré, in
-		words rather than pictures: take a piece of rubber tubing, turn it inside out, and let it pass through itself so that when the
-		ends are bent together the outside meets the inside <Cite k="klein1882" loc="§23" />. Klein brought David Hilbert to Göttingen
-		in 1895. In 1900 Hilbert set mathematics twenty-three problems for the new century, and he gave his doctoral student Werner
-		Boy the task of proving that the projective plane cannot be immersed in space without singular points. In 1901 Boy found an
-		immersion instead <Cite k="boy1903" />. Our formula for Boy’s surface is much younger: it comes from Robert Bryant and Rob
-		Kusner in the 1980s <Cite k="kusner1987" />.
+		carries Möbius’s name. Felix Klein described his bottle in 1882, the year his health collapsed in a race with Poincaré. He did
+		it in words rather than pictures: take a piece of rubber tubing, turn it inside out, and let it pass through itself so that when the
+		ends are bent together the outside meets the inside <Cite k="klein1882" loc="§23" />.
+	</p>
+	<p>
+		Klein brought David Hilbert to Göttingen in 1895. In 1900 Hilbert set mathematics twenty-three problems for the new century, and
+		he gave his doctoral student Werner Boy the task of proving that the projective plane cannot be immersed in space without singular
+		points. In 1901 Boy found an immersion instead <Cite k="boy1903" />. Our formula for Boy’s surface is much younger: it comes from
+		Robert Bryant and Rob Kusner in the 1980s <Cite k="kusner1987" />.
 	</p>
 </History>
 
@@ -551,8 +657,9 @@
 
 <p>
 	The wedge of two circles, \(S^1 \vee S^1\), is the figure eight: two loops sharing one point. It is not homeomorphic to a
-	circle — removing the shared point leaves two pieces, while removing any point of a circle leaves one (a cut point argument from
-	<Ref to="topology/spaces" />). The wedge \(S^2 \vee S^1\) is a balloon with a loop of string attached at one point.
+	circle. Remove the shared point and two pieces are left, while a circle stays in one piece whichever point you remove. (This is
+	the cut point argument of <Ref to="topology/spaces" />.) The wedge \(S^2 \vee S^1\) is a balloon with a loop of string attached at
+	one point.
 </p>
 
 <Definition title="Collapsing a subspace" id="def-collapse">
@@ -563,22 +670,27 @@
 </Definition>
 
 <p>
-	The most important example: take a disk \(D^2\) and collapse its boundary circle, written \(\partial D^2\) (the symbol
-	\(\partial\), “boundary”, will become one of the heroes of this book). Picture a cloth bag with a drawstring around its rim:
-	pull the string tight, so the whole rim shrinks to a point, and the bag closes up into a ball. So
+	The slash is the one you know from \(G/H\) in <Ref to="foundations/abelian-groups" />. There a whole subgroup is declared to be
+	zero; here a whole piece of a space is declared to be one point.
+</p>
+<p>
+	An example we shall use often: take a disk \(D^2\) and collapse its boundary circle. The boundary circle is written \(\partial
+	D^2\), with the sign \(\partial\) (“boundary”) that you met in the Prelude’s one-line formula for homology. Picture a cloth bag with
+	a drawstring around its rim. Pull the string tight, so that the whole rim shrinks to a point, and the bag closes up into a ball. So
 </p>
 \[ D^2/\partial D^2 \cong S^2. \]
 <p>
 	The same is true in every dimension, with \(D^n\) the solid ball and \(S^n\) the sphere bounding a ball in one dimension higher:
-	\(D^n/\partial D^n \cong S^n\). Collapsing the rim of a segment \([0, 1]\) (its two end points) gives a circle, the case \(n = 1\)
-	— our very first gluing. Figure 2.2.6 shows the disk and four more collapses.
+	\(D^n/\partial D^n \cong S^n\). The case \(n = 1\) is our very first gluing: the “rim” of a segment \([0, 1]\) is its two end
+	points, and collapsing them to one gives a circle. Figure 2.2.6 shows the disk and four more collapses.
 </p>
 
 <Figure num="2.2.6" title="Collapsing a subspace" hint="Pick an example · play or scrub the collapse · drag to turn">
 	<CollapseLab />
 	{#snippet caption()}
 		In each example a gold circle shrinks to a single point. Collapsing the rim of a disk gives a sphere. Collapsing the top
-		circle of a cylinder gives a cone; collapsing both end circles, each to a point of its own, gives a sphere again. Collapsing the equator of a sphere pinches it
+		circle of a cylinder gives a cone; collapsing both end circles, each to a point of its own, gives a sphere again. Collapsing the
+		equator of a sphere pinches it
 		into two spheres touching at a point, \(S^2 \vee S^2\). Collapsing one circle around the tube of a torus gives a “pinched
 		torus”, which is a sphere with its north and south poles glued together.
 	{/snippet}
@@ -593,35 +705,49 @@
 </Definition>
 
 <p>
-	The cone on a circle is an ice-cream cone, which is homeomorphic to a disk: \(CS^1 \cong D^2\). The suspension of a circle is a
-	double cone, which is homeomorphic to a sphere: \(\Sigma S^1 \cong S^2\). The suspension of two points \(S^0\) — two segments with
-	their tops glued and their bottoms glued — is a circle. In general \(\Sigma S^n \cong S^{n+1}\): suspension climbs up the
-	dimensions. Every cone, on the other hand, can be squashed down to its tip, a fact we will make precise in
-	<Ref to="topology/homotopy" />. As Allen Hatcher remarks, “Suspension becomes increasingly important the farther one goes into
-	algebraic topology, though why this should be so is certainly not evident in advance” <Cite k="hatcher2002" loc="p. 9" />.
+	The cone on a circle is an ice-cream cone (just the wafer). Push the tip flat and it is a disk: \(CS^1 \cong D^2\). The suspension
+	of a circle is a double cone, two wafers joined rim to rim, and it is homeomorphic to a sphere: \(\Sigma S^1 \cong S^2\).
+</p>
+<p>
+	Even two points have a suspension. Together they are called \(S^0\), the sphere of dimension zero, because they are the points of
+	the line at distance \(1\) from \(0\), namely \(-1\) and \(1\). Their suspension is two segments with the tops glued and the
+	bottoms glued, and that is a circle, \(S^1\). In general \(\Sigma S^n \cong S^{n+1}\): suspension climbs up the dimensions.
+</p>
+<p>
+	A cone behaves quite differently. It fills its space in, and then the whole cone can be squashed down to its tip. (What
+	“squashed” means, and why it matters, is the business of <Ref to="topology/homotopy" />.) As for suspension, Allen Hatcher
+	remarks that it “becomes increasingly important the
+	farther one goes into algebraic topology, though why this should be so is certainly not evident in advance”
+	<Cite k="hatcher2002" loc="p. 9" />.
 </p>
 
 <Figure num="2.2.7" title="Three constructions" hint="Pick a construction and a space · play or scrub the gluing · drag to turn">
 	<Constructions />
 	{#snippet caption()}
 		A wedge sum glues two spaces at a single point. A cone collapses the top \(X \times \set{1}\) of the cylinder over \(X\); a
-		suspension collapses the bottom as well. A cone fills its space in — the cone on a circle is a disk,
-		on an interval a triangle, on two points a segment — while the suspension of a sphere is a sphere one dimension up.
+		suspension collapses the bottom as well. The cone on a circle is a disk, on an interval a triangle, on two points a segment.
+		The suspension of a sphere is a sphere one dimension up.
 	{/snippet}
 </Figure>
 
 <h2 id="polygon-words">Every closed surface from a single polygon</h2>
 
 <p>
-	A square with four edges gave us the torus, a doughnut with one hole. What about a doughnut with two holes? Take an <em>octagon</em> and label its eight edges, going anticlockwise,
+	A square with four edges gave us the torus, a doughnut with one hole. What about a doughnut with two holes? Take an
+	<em>octagon</em> and label its eight edges, going anticlockwise,
 </p>
 \[ a_1\, b_1\, a_1^{-1}\, b_1^{-1}\; a_2\, b_2\, a_2^{-1}\, b_2^{-1}. \]
 <p>
 	The word is two copies of the torus word, one after the other. Figure 2.2.8 shows why the result has two holes. Cut the octagon
 	along a diagonal \(c\) that separates the first four edges from the last four. Each half is a pentagon with word
-	\(a_1b_1a_1^{-1}b_1^{-1}c^{-1}\) or \(c\,a_2b_2a_2^{-1}b_2^{-1}\): a torus diagram with an extra free edge. Gluing its \(a\) and
-	\(b\) edges gives a torus with a hole cut out, the hole’s rim being \(c\). Glue the two holes together along \(c\), undoing the
-	cut, and you have a surface with two handles: the genus-two surface \(\Sigma_2\).
+	\(a_1b_1a_1^{-1}b_1^{-1}c^{-1}\) or \(c\,a_2b_2a_2^{-1}b_2^{-1}\): a torus diagram with an extra free edge.
+</p>
+<p>
+	Now glue the \(a\) and \(b\) edges of one half. All five corners of the pentagon become one point, so the two ends of \(c\) meet,
+	and \(c\) closes up into
+	a circle. The result is a torus with a hole cut out, and \(c\) is the hole’s rim. Do the same with the other half. Then glue the
+	two rims together along
+	\(c\), which undoes the cut, and you have a surface with two handles: the two-holed doughnut, written \(\Sigma_2\).
 </p>
 
 <Figure num="2.2.8" title="From an octagon to a two-holed doughnut" hint="Press play or drag the slider · drag the picture to turn it">
@@ -639,47 +765,66 @@
 
 <p>
 	The pattern continues. A polygon with \(4g\) edges labelled \(a_1b_1a_1^{-1}b_1^{-1} \cdots a_gb_ga_g^{-1}b_g^{-1}\) glues
-	up into the surface \(\Sigma_g\) with \(g\) handles — a doughnut with \(g\) holes <Cite k="hatcher2002" loc="p. 5" />. The
+	up into the surface \(\Sigma_g\) with \(g\) handles, a doughnut with \(g\) holes <Cite k="hatcher2002" loc="p. 5" />. (This
+	\(\Sigma\) has nothing to do with suspension. Mathematicians ran short of letters.) The
 	number \(g\) is called the <em>genus</em>. Following the arrows shows that all \(4g\) corners become a single point, so counting
 	corners minus edges plus faces gives
 </p>
 \[ 1 - 2g + 1 = 2 - 2g. \]
 <p>
-	For the sphere (\(g = 0\)) that is \(2\), for the torus \(0\), for the two-holed doughnut \(-2\). Words in which a letter appears twice
-	the <em>same</em> way round give one-sided surfaces: \(aa\) (a lens whose two curved edges are glued with a twist, another
-	picture of \(\RP^2\)), or \(aabb\), which turns out to be another picture of the Klein bottle
-	<Cite k="hatcher2002" loc="pp. 51–52" />. A famous theorem, the <em>classification of surfaces</em>, says that every connected
-	closed surface is homeomorphic to exactly one of these: a sphere, a surface \(\Sigma_g\) with \(g\) handles, or a one-sided
-	surface built from projective planes. We will meet it properly in
-	<Ref to="topology/manifolds" />. For now, savour the fact that a single word written around a single polygon is enough to describe
-	any of them.
+	For the sphere (\(g = 0\)) that is \(2\), for the torus \(0\), for the two-holed doughnut \(-2\). Every new handle costs \(2\).
+</p>
+<p>
+	And if a letter appears twice the <em>same</em> way round? Then the strip that joins its two edges is a Möbius band, and the surface
+	is one-sided. The shortest such word is \(aa\): a lens whose two curved edges are glued with a twist, another
+	picture of \(\RP^2\). The word \(aabb\) is another picture of the Klein bottle
+	<Cite k="hatcher2002" loc="pp. 51–52" />, as you can check with scissors in the last exercise.
+</p>
+<p>
+	So a word in which every letter appears twice makes a closed surface. Does every closed surface have a word? It does. A famous
+	theorem, the <em>classification of surfaces</em>, says that every closed surface in one piece is homeomorphic to exactly one of
+	these: the sphere, a surface \(\Sigma_g\) with \(g \ge 1\) handles, or a one-sided surface built from projective planes. We will
+	meet it properly in <Ref to="topology/manifolds" />. Until then, enjoy the thought that one word, written around one polygon, is
+	enough to describe any of them.
 </p>
 
 <KeyIdea>
 	<p>
 		To glue is to take a quotient: \(U\) is open in \(X/{\sim}\) exactly when \(q^{-1}(U)\) is open in \(X\). A polygon whose edges
-		carry letters and arrows is a complete recipe for a surface — and the word around its edges, with its \(a\)’s and
+		carry letters and arrows is a complete recipe for a surface. The word around its edges, with its \(a\)’s and
 		\(a^{-1}\)’s, is a first glimpse of the algebra that homology will make of it.
 	</p>
 </KeyIdea>
+
+<p>
+	We can now make a sphere and a torus from the same square, with nothing but a change of letters. We still cannot prove that they are
+	different. The Prelude gave a hint: a rubber band slips off the one and gets caught on the other. The next chapter,
+	<Ref to="topology/homotopy" />, turns “slips off” into mathematics.
+</p>
 
 <h2 id="exercises">Exercises</h2>
 
 <Exercise level={1} title="Count the corners" id="ex-count-corners">
 	<p>
 		For each word, label the corners of the polygon and find which are glued together: (a) the torus \(aba^{-1}b^{-1}\); (b) the
-		projective plane \(abab\); (c) the hexagon \(abca^{-1}b^{-1}c^{-1}\). Then compute corners − edges + faces for each.
+		projective plane \(abab\); (c) the hexagon \(abca^{-1}b^{-1}c^{-1}\). Then compute corners − edges + faces for each, counting
+		glued corners once and glued edges once.
 	</p>
 	{#snippet hint()}
 		<p>
-			Each edge glues its tail to the tail and its head to the head of its partner. Write down the pairs of corners this
+			When two edges are glued, tail goes to tail and head to head. Write down the pairs of corners this
 			produces, then let the glue spread.
 		</p>
 	{/snippet}
 	{#snippet solution()}
 		<p>
-			(a) One class (all four corners), and \(1 - 2 + 1 = 0\). (b) Two classes: the bottom-left corner is glued to the top-right,
-			and the bottom-right to the top-left; \(2 - 2 + 1 = 1\). (c) Number the corners \(0, 1, \dots, 5\) anticlockwise, with edge
+			(a) One class (all four corners), and \(1 - 2 + 1 = 0\).
+		</p>
+		<p>
+			(b) Two classes: the bottom-left corner is glued to the top-right, and the bottom-right to the top-left; \(2 - 2 + 1 = 1\).
+		</p>
+		<p>
+			(c) Number the corners \(0, 1, \dots, 5\) anticlockwise, with edge
 			\(a\) running from corner \(0\) to corner \(1\). The second \(a\) runs from corner \(4\) to corner \(3\), so \(0 \sim 4\) and
 			\(1 \sim 3\); the \(b\)’s give \(1 \sim 5\) and \(2 \sim 4\); the \(c\)’s give \(2 \sim 0\) and \(3 \sim 5\). The classes are
 			\(\set{0, 2, 4}\) and \(\set{1, 3, 5}\): two corners, three edges, one face, \(2 - 3 + 1 = 0\). (The hexagon with opposite
@@ -711,7 +856,7 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			(a) A Möbius band: one pair of edges glued with a twist. (It is the band of the workshop turned on its side.) (b) A sphere:
+			(a) A Möbius band: one pair of edges glued with a flip. (It is the band of the workshop turned on its side.) (b) A sphere:
 			the square is homeomorphic to a disk, and collapsing the rim of a disk gives \(D^2/\partial D^2 \cong S^2\). (c) Gluing the
 			bottom to the top gives a cylinder whose two boundary circles come from the left and right edges; collapsing each of those
 			circles to a point gives the suspension of a circle, a sphere.
@@ -722,7 +867,7 @@
 <Exercise level={2} title="Cutting a Möbius band" id="ex-cut-mobius">
 	<p>
 		Use the square diagram \((0, y) \sim (1, 1 - y)\) to predict what happens when a Möbius band is cut along its centre line \(y =
-		\tfrac12\). How many pieces? How many boundary circles?
+		\tfrac12\). How many pieces? How many boundary circles? (Then take scissors and see.)
 	</p>
 	{#snippet hint()}
 		<p>Cutting along \(y = \tfrac12\) splits the square into a bottom half and a top half. Where does the gluing rule send the left edge of the bottom half?</p>
@@ -731,9 +876,9 @@
 		<p>
 			The bottom half \([0,1] \times [0, \tfrac12]\) has its left edge \((0, y)\), \(y \le \tfrac12\), glued to \((1, 1 - y)\),
 			which lies on the right edge of the <em>top</em> half. Likewise the top half’s left edge is glued to the bottom half’s right
-			edge. So the two halves join end to end into one long strip, glued at both ends without a net flip: a single piece, a band
-			with two boundary circles — topologically a cylinder. (In space it comes out with two full twists, which is why it surprises
-			people.)
+			edge. So the two halves join end to end into one long strip that closes up on itself. Each of the two joins has a flip, and two
+			flips cancel. The result is a single piece, a band with two boundary circles: topologically a cylinder. (In space it comes out
+			with two full twists, which is why it surprises people.)
 		</p>
 	{/snippet}
 </Exercise>
@@ -747,25 +892,29 @@
 		<p>
 			(a) Removing the wedge point from the figure eight leaves two pieces; removing any point from a circle leaves one. (b)
 			\(S^0 \times [0, 1]\) is two vertical segments. Collapsing their tops to one point and their bottoms to another joins them
-			into a closed loop — a diamond shape, which is a circle. (c) Flatten the cone into the plane by pushing the tip down: the
+			into a closed loop, a diamond shape, which is a circle. (c) Flatten the cone into the plane by pushing the tip down: the
 			circle \(S^1 \times \set{t}\) at height \(t\) becomes the circle of radius \(1 - t\), and the tip becomes the centre. Every
-			point of the disk is hit exactly once, continuously in both directions.
+			point of the disk is hit exactly once, continuously, and “Compact to Hausdorff” takes care of the way back.
 		</p>
 	{/snippet}
 </Exercise>
 
-<Exercise level={2} title="Unglued corners" id="ex-unglued-corners">
+<Exercise level={2} title="Three corners against one" id="ex-unglued-corners">
 	<p>
-		Using the table in this chapter, show that no homeomorphism can turn the sphere’s square into the torus’s square <em>edge by
-		edge and corner by corner</em>. Then explain why this alone does not prove that the sphere and torus are different surfaces.
+		Using the table in this chapter, show that the sphere’s square cannot be matched with the torus’s square <em>edge by edge and
+		corner by corner</em>. Then explain why this alone does not prove that the sphere and the torus are different surfaces.
 	</p>
 	{#snippet solution()}
 		<p>
-			The sphere’s diagram has three corner classes and the torus’s has one, so no matching of diagrams sends corners to corners.
-			But a surface can be drawn by many different diagrams — the torus is also a hexagon with two corner classes (<a href="#ex-count-corners">the first exercise</a>). Corner
-			counts belong to the diagram, not the surface. What <em>is</em> a property of the surface is the combination corners − edges +
-			faces (\(2\) versus \(0\)), but proving that this does not depend on the diagram is real work, done in
-			<Ref to="topology/euler-characteristic" /> and, more powerfully, by homology.
+			The sphere’s diagram has three corner classes and the torus’s has one, so no matching of the diagrams sends corners to corners.
+			But a surface can be drawn by many different diagrams. The torus, for example, is also a hexagon with two corner classes
+			(<a href="#ex-count-corners">the first exercise</a>). Corner
+			counts belong to the diagram, not to the surface.
+		</p>
+		<p>
+			What <em>is</em> a property of the surface is the combination corners − edges + faces, which is \(2\) for the sphere and \(0\)
+			for the torus. But to prove that this number does not depend on the diagram is real work, begun in
+			<Ref to="topology/euler-characteristic" /> and finished by homology in Part III.
 		</p>
 	{/snippet}
 </Exercise>
@@ -773,7 +922,7 @@
 <Exercise level={3} title="A Klein bottle is two Möbius bands" id="ex-two-mobius">
 	<p>
 		In the Klein bottle square, with \((x, 0) \sim (1 - x, 1)\) and \((0, y) \sim (1, y)\), cut along the vertical lines \(x =
-		\tfrac14\) and \(x = \tfrac34\). Show that each of the two resulting pieces is a Möbius band, and that the two bands are glued
+		\tfrac14\) and \(x = \tfrac34\). Show that this leaves two pieces, that each of them is a Möbius band, and that the two bands are glued
 		along their boundary circles.
 	</p>
 	{#snippet hint()}
@@ -781,12 +930,19 @@
 	{/snippet}
 	{#snippet solution()}
 		<p>
-			The middle strip’s bottom edge \((x, 0)\), \(\tfrac14 \le x \le \tfrac34\), is glued to \((1 - x, 1)\), and \(1 - x\) is also
-			between \(\tfrac14\) and \(\tfrac34\): the strip’s top is glued to its own bottom with a flip, which is a Möbius band. The outer
-			strips \([0, \tfrac14]\) and \([\tfrac34, 1]\) are joined by \((0, y) \sim (1, y)\) into one strip; its bottom is glued to its top
-			by \(x \mapsto 1 - x\), which swaps the two parts — again with a flip, so another Möbius band. The cut lines \(x = \tfrac14\)
-			and \(x = \tfrac34\) are glued end to end (the top of one to the bottom of the other) into a single circle, which is the
-			boundary of both bands. So \(K\) is two Möbius bands sewn together along their edges — the “weird bottle” of the limerick
+			<em>The middle strip.</em> Its bottom edge \((x, 0)\), \(\tfrac14 \le x \le \tfrac34\), is glued to \((1 - x, 1)\), and
+			\(1 - x\) is also
+			between \(\tfrac14\) and \(\tfrac34\). So the strip’s top is glued to its own bottom with a flip, which makes a Möbius band.
+		</p>
+		<p>
+			<em>The outer strips.</em> The rule \((0, y) \sim (1, y)\) joins them, \([0, \tfrac14]\) and \([\tfrac34, 1]\), into one strip.
+			Its bottom is glued to its top
+			by \(x \mapsto 1 - x\), which swaps the two parts. That is a flip again, and so another Möbius band.
+		</p>
+		<p>
+			<em>The cuts.</em> The lines \(x = \tfrac14\)
+			and \(x = \tfrac34\) are glued end to end, the top of one to the bottom of the other, into a single circle. This circle is the
+			boundary of both bands. So \(K\) is two Möbius bands sewn together along their edges: the “weird bottle” of the limerick
 			at the top of this chapter.
 		</p>
 	{/snippet}
@@ -796,13 +952,14 @@
 	<p>
 		Cut the Klein bottle square \(abab^{-1}\) along the diagonal \(c\) that runs from its bottom-left to its top-right corner. Turn
 		one of the two triangles over, and glue the triangles back together along their \(a\) edges. Show that the new square has the
-		word \(aabb\), after renaming its letters — so the two words describe the same surface.
+		word \(aabb\), after renaming its letters. So the two words describe the same surface.
 	</p>
 	{#snippet hint()}
 		<p>
-			Write each triangle’s word anticlockwise, as for the square. Gluing a polygon with word \(x\,P\) to one with word
-			\(x^{-1}Q\) along \(x\) gives a polygon with word \(P\,Q\). Turning a polygon over reverses its word: \(x\,y\,z\) becomes
-			\(z^{-1}y^{-1}x^{-1}\).
+			Write each triangle’s word anticlockwise, as for the square. Gluing a polygon with word \(a\,P\) to one with word
+			\(a^{-1}Q\) along \(a\) gives a polygon with word \(P\,Q\) (here \(P\) and \(Q\) stand for the rest of each word). Turning a
+			polygon over reverses its word: \(a\,b\,c\) becomes
+			\(c^{-1}b^{-1}a^{-1}\).
 		</p>
 	{/snippet}
 	{#snippet solution()}
@@ -810,9 +967,14 @@
 			With the arrows of Figure 2.2.4 (bottom \(a\) pointing right, top \(a\) pointing left, both \(b\)’s pointing up), the
 			lower triangle reads \(a\,b\,c^{-1}\) and the upper one \(c\,a\,b^{-1}\). Both contain \(a\) the same way round, so before
 			gluing we turn the upper triangle over: its word becomes \(b\,a^{-1}c^{-1}\), or, starting from \(a^{-1}\), \(a^{-1}c^{-1}b\).
+		</p>
+		<p>
 			Now glue \(a\,(b\,c^{-1})\) to \(a^{-1}(c^{-1}b)\) along \(a\): the new square reads \(b\,c^{-1}c^{-1}b\), which, starting
 			from the last letter, is \(b\,b\,c^{-1}c^{-1}\). Reverse the arrow on \(c\) and call it \(d\): the word is \(bbdd\), which is
-			\(aabb\) with the letters renamed. Cutting and regluing never changes the surface, only its picture — the same moves drive the
+			\(aabb\) with the letters renamed.
+		</p>
+		<p>
+			Cutting and regluing never changes the surface, only its picture. The same moves drive the
 			proof of the classification of surfaces in <Ref to="topology/manifolds" />.
 		</p>
 	{/snippet}
@@ -832,11 +994,11 @@
 		</li>
 		<li>
 			One square gives the cylinder, Möbius band, torus \(aba^{-1}b^{-1}\), Klein bottle \(abab^{-1}\), sphere \(abb^{-1}a^{-1}\)
-			and projective plane \(abab\) — a disk with opposite rim points glued.
+			and projective plane \(abab\), which is a disk with opposite rim points glued.
 		</li>
 		<li>
-			The Klein bottle and \(\RP^2\) are one-sided, so they cannot be <strong>embedded</strong> in \(\R^3\); they can only be
-			<strong>immersed</strong>, crossing themselves. In \(\R^4\) they fit.
+			The Klein bottle and \(\RP^2\) are closed surfaces with only one side, and no such surface can be <strong>embedded</strong> in
+			\(\R^3\); there they can only be <strong>immersed</strong>, crossing themselves. In \(\R^4\) they fit.
 		</li>
 		<li>
 			<strong>Wedge sums</strong> join spaces at a point; <strong>collapsing</strong> \(A\) gives \(X/A\), with \(D^2/\partial D^2 \cong

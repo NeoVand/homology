@@ -322,7 +322,7 @@
 				tabindex="0"
 				aria-label={t(
 					'A small spaceship flying on a square whose opposite edges are glued. Use the arrow keys to steer.',
-					'سفینه‌ای کوچک روی مربعی پرواز می‌کند که یال‌های روبه‌رویش به هم چسبیده‌اند. با کلیدهای جهت آن را هدایت کنید.'
+					'سفینهٔ کوچکی روی مربعی پرواز می‌کند که ضلع‌های روبه‌رویش به هم چسبیده‌اند. با کلیدهای جهت‌دار آن را برانید.'
 				)}
 				onkeydown={(e) => onKey(e, true)}
 				onkeyup={(e) => onKey(e, false)}
@@ -346,7 +346,7 @@
 			label={t('Gluing', 'چسباندن')}
 			onchange={() => resetShip()}
 		/>
-		<div class="pad" role="group" aria-label={t('Steering', 'هدایت سفینه')}>
+		<div class="pad" role="group" aria-label={t('Steering', 'فرمانِ سفینه')}>
 			<button type="button" class="key" aria-label={t('Turn left', 'چرخش به چپ')} {...steer('left')}><Icon icon={UndoIcon} size={19} /></button>
 			<button type="button" class="key thrust" {...steer('thrust')}>{t('Thrust', 'گاز')}</button>
 			<button type="button" class="key" aria-label={t('Turn right', 'چرخش به راست')} {...steer('right')}><span class="flip"><Icon icon={UndoIcon} size={19} /></span></button>
@@ -356,8 +356,8 @@
 	<div class="foot ui">
 		<p class="read">
 			{#if isFa()}
-				گذر از یال‌ها: <b>{num(crossings)}</b> بار.
-				{#if mirrored}سفینه اکنون <b class="mir">تصویر آینه‌ای خودش</b> است.{:else}سفینه <b>درست مثل آغاز پرواز</b> است.{/if}
+				سفینه <b>{num(crossings)}</b> بار از ضلع‌ها گذشته است.
+				{#if mirrored}حالا <b class="mir">تصویرِ آینه‌ایِ خودش</b> است.{:else}حالا <b>مثل اولش</b> است.{/if}
 			{:else}
 				Edges crossed: <b>{crossings}</b>. The ship is {#if mirrored}<b class="mir">its own mirror image</b>.{:else}<b>the right way round</b>.{/if}
 			{/if}
@@ -366,11 +366,11 @@
 			<p class="note">
 				{t(
 					'No neighbouring copies here: at each corner point only two corners of the square meet, not four, so its copies cannot tile the plane.',
-					'اینجا نسخه‌های همسایه نداریم: در هر نقطهٔ گوشه فقط دو گوشهٔ مربع به هم می‌رسند، نه چهار تا، پس نسخه‌های آن نمی‌توانند صفحه را فرش کنند.'
+					'اینجا نسخهٔ همسایه نداریم: در هر نقطهٔ گوشه فقط دو گوشهٔ مربع به هم می‌رسند، نه چهار تا، پس صفحه را نمی‌شود با نسخه‌های این مربع کاشی کرد.'
 				)}
 			</p>
 		{:else}
-			<Toggle bind:checked={ghosts} label={t('Show neighbouring copies', 'نمایش نسخه‌های همسایه')} />
+			<Toggle bind:checked={ghosts} label={t('Show neighbouring copies', 'نمایشِ نسخه‌های همسایه')} />
 		{/if}
 	</div>
 </div>

@@ -21,14 +21,14 @@
 	const say = (en: string, fa: string) => t(en, isolateMath(fa));
 	const stage = $derived.by(() => {
 		const s = genus2Stages(at);
-		if (at < 0.05) return say('The octagon, and its diagonal c', 'هشت‌ضلعی و قطر آن، c');
-		if (s.ring <= 0) return say('Cut it along c', 'آن را در امتداد c ببُرید');
-		if (s.curl <= 0) return say('Bend each half round until its edge c closes up into a circle', 'هر نیمه را آن‌قدر خم کنید که یال c بسته شود و دایره‌ای بسازد');
-		if (s.roll <= 0) return say('…and open each circle out into a hole', '…و هر دایره را باز کنید تا سوراخی شود');
-		if (s.bend <= 0) return say('Roll: each b meets its partner — a tube', 'لوله کنید: هر b به جفتش می‌رسد و لوله‌ای ساخته می‌شود');
-		if (s.join <= 0) return say('Bend: each a meets its partner — a torus with a hole', 'خم کنید: هر a به جفتش می‌رسد؛ چنبره‌ای با یک سوراخ');
-		if (at < 0.985) return say('Draw the two holes out into a neck, and glue along c…', 'لبهٔ دو سوراخ را مثل گردنی بیرون بکشید و در امتداد c بچسبانید…');
-		return say('…a surface with two handles, Σ₂', '…رویه‌ای با دو دسته، Σ₂');
+		if (at < 0.05) return say('The octagon, and its diagonal c', 'هشت‌ضلعی و قطرش، c');
+		if (s.ring <= 0) return say('Cut it along c', 'از روی c ببُریدش');
+		if (s.curl <= 0) return say('Bend each half round until its edge c closes up into a circle', 'هر نیمه را خم کنید تا دو سرِ c به هم برسد و دایره شود');
+		if (s.roll <= 0) return say('…and open each circle out into a hole', '…و هر دایره را باز کنید تا سوراخ شود');
+		if (s.bend <= 0) return say('Roll: each b meets its partner, and a tube appears', 'لوله کنید: هر b به جفتش می‌رسد');
+		if (s.join <= 0) return say('Bend: each a meets its partner, giving a torus with a hole', 'خم کنید: هر a به جفتش می‌رسد؛ چنبرهٔ سوراخ‌دار');
+		if (at < 0.985) return say('Draw the two holes out into a neck, and glue along c…', 'دو سوراخ را مثل گردن بیرون بکشید و از روی c بچسبانید…');
+		return say('…a surface with two handles, Σ₂', '…سطحی با دو دسته، Σ₂');
 	});
 
 	let api: { render(t: number): void } | null = null;
@@ -219,13 +219,13 @@
 		controls={{ autoRotate: false }}
 		label={t(
 			'An octagon with edges a1, b1, a1 inverse, b1 inverse, a2, b2, a2 inverse, b2 inverse is cut along a diagonal c; each half curls up, rolls and bends into a torus with a hole, and the two holes are joined by a neck whose waist is c: a surface with two handles',
-			'هشت‌ضلعی‌ای با یال‌های a1، b1، وارون a1، وارون b1، a2، b2، وارون a2 و وارون b2 در امتداد قطر c بریده می‌شود؛ هر نیمه خم و لوله می‌شود و به چنبره‌ای با یک سوراخ می‌رسد، و دو سوراخ با گردنی که کمرش c است به هم می‌پیوندند: رویه‌ای با دو دسته'
+			'هشت‌ضلعی‌ای با ضلع‌های a1، b1، وارونِ a1، وارونِ b1، a2، b2، وارونِ a2 و وارونِ b2 از روی قطرِ c بریده می‌شود؛ هر نیمه لوله می‌شود و خم می‌شود تا چنبره‌ای سوراخ‌دار شود، و دو سوراخ با گردنی که کمرش c است به هم وصل می‌شوند: سطحی با دو دسته'
 		)}
 	/>
 	<div class="stage ui" aria-live="polite">{stage}</div>
 </div>
 <div class="bar ui">
-	<Timeline bind:value={at} duration={13} from={t('octagon', 'هشت‌ضلعی')} to={t('two handles', 'دو دسته')} label={t('Gluing the octagon into a surface with two handles', 'چسباندن هشت‌ضلعی و ساختن رویه‌ای با دو دسته')} />
+	<Timeline bind:value={at} duration={13} from={t('octagon', 'هشت‌ضلعی')} to={t('two handles', 'دو دسته')} label={t('Gluing the octagon into a surface with two handles', 'چسباندنِ هشت‌ضلعی و ساختنِ سطحی با دو دسته')} />
 </div>
 
 <style>

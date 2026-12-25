@@ -29,7 +29,7 @@ export const collapses: Record<CollapseId, Collapse> = {
 		id: 'disk',
 		label: ['Disk ⁄ its rim', 'قرص ⁄ لبه‌اش'],
 		result: 'D^2/\\partial D^2 \\cong S^2',
-		what: ['Collapsing the boundary circle of the disk to a point', 'فروکاستن دایرهٔ مرزی قرص به یک نقطه'],
+		what: ['Collapsing the boundary circle of the disk to a point', 'دایرهٔ مرزیِ قرص به یک نقطه جمع می‌شود'],
 		// u around, v from the centre (0) to the rim (1): the disk curls into a ball-shaped bag
 		f: (u, v, t, o) => {
 			const e = ease(t);
@@ -48,7 +48,7 @@ export const collapses: Record<CollapseId, Collapse> = {
 		id: 'cone',
 		label: ['Cone', 'مخروط'],
 		result: 'C(S^1) = (S^1\\times I)/(S^1\\times\\{1\\}) \\cong D^2',
-		what: ['Collapsing the top circle of the cylinder to a point', 'فروکاستن دایرهٔ بالای استوانه به یک نقطه'],
+		what: ['Collapsing the top circle of the cylinder to a point', 'دایرهٔ بالای استوانه به یک نقطه جمع می‌شود'],
 		f: (u, v, t, o) => {
 			const e = ease(t);
 			const r = 1.0 * (1 - e * v);
@@ -62,7 +62,7 @@ export const collapses: Record<CollapseId, Collapse> = {
 		id: 'susp',
 		label: ['Suspension', 'تعلیق'],
 		result: '\\Sigma S^1 \\cong S^2',
-		what: ['Collapsing the top circle to one point and the bottom circle to another', 'فروکاستن دایرهٔ بالا به یک نقطه و دایرهٔ پایین به نقطه‌ای دیگر'],
+		what: ['Collapsing the top circle to one point and the bottom circle to another', 'دایرهٔ بالا به یک نقطه جمع می‌شود و دایرهٔ پایین به یک نقطهٔ دیگر'],
 		f: (u, v, t, o) => {
 			const e = ease(t);
 			const R = 1.1;
@@ -77,7 +77,7 @@ export const collapses: Record<CollapseId, Collapse> = {
 		id: 'equator',
 		label: ['Sphere ⁄ equator', 'کره ⁄ استوا'],
 		result: 'S^2/S^1 \\cong S^2\\vee S^2',
-		what: ['Collapsing the equator of the sphere to a point', 'فروکاستن استوای کره به یک نقطه'],
+		what: ['Collapsing the equator of the sphere to a point', 'استوای کره به یک نقطه جمع می‌شود'],
 		// u around, v from the north pole (0) to the south pole (1)
 		f: (u, v, t, o) => {
 			const e = ease(t);
@@ -106,7 +106,7 @@ export const collapses: Record<CollapseId, Collapse> = {
 		id: 'pinch',
 		label: ['Torus ⁄ a circle', 'چنبره ⁄ یک دایره'],
 		result: 'T^2/S^1 \\cong S^2/(N\\sim S)',
-		what: ['Collapsing one circle around the tube of the torus to a point', 'فروکاستن یک دایره به دور لولهٔ چنبره به یک نقطه'],
+		what: ['Collapsing one circle around the tube of the torus to a point', 'یک دایره دورِ لولهٔ چنبره به یک نقطه جمع می‌شود'],
 		// u around the hole, v around the tube; the meridian u = 0 shrinks to a point
 		f: (u, v, t, o) => {
 			const e = ease(t);

@@ -435,8 +435,8 @@ export const presets: Record<PresetId, GluePreset> = {
 		embeds: true,
 		stages: [
 			{ at: 0, label: ['The flat square', 'مربعِ تخت'] },
-			{ at: 0.03, label: ['Roll it up: the two b-edges come together', 'آن را لوله کنید: دو یال b به هم می‌رسند'] },
-			{ at: 0.97, label: ['Glued: a cylinder, with two boundary circles', 'چسبیده: استوانه، با دو دایرهٔ مرزی'] }
+			{ at: 0.03, label: ['Roll it up: the two b-edges come together', 'لوله‌اش کنید: دو ضلعِ b به هم می‌رسند'] },
+			{ at: 0.97, label: ['Glued: a cylinder, with two boundary circles', 'چسبید: استوانه، با دو دایرهٔ مرزی'] }
 		],
 		f: cylinder
 	},
@@ -450,8 +450,8 @@ export const presets: Record<PresetId, GluePreset> = {
 		embeds: true,
 		stages: [
 			{ at: 0, label: ['The flat square', 'مربعِ تخت'] },
-			{ at: 0.03, label: ['Roll it up with a half twist (stretching is allowed)', 'با نیم‌دور پیچش لوله‌اش کنید (کش آمدن مجاز است)'] },
-			{ at: 0.97, label: ['Glued: a Möbius band, with one boundary circle', 'چسبیده: نوار موبیوس، با یک دایرهٔ مرزی'] }
+			{ at: 0.03, label: ['Roll it up with a half twist (stretching is allowed)', 'نیم‌دور بپیچانید و لوله‌اش کنید (کش آمدن آزاد است)'] },
+			{ at: 0.97, label: ['Glued: a Möbius band, with one boundary circle', 'چسبید: نوار موبیوس، با یک دایرهٔ مرزی'] }
 		],
 		f: mobius
 	},
@@ -465,9 +465,9 @@ export const presets: Record<PresetId, GluePreset> = {
 		embeds: true,
 		stages: [
 			{ at: 0, label: ['The flat square', 'مربعِ تخت'] },
-			{ at: 0.02, label: ['Roll: the b-edges come together — a tube', 'لوله کنید: دو یال b به هم می‌رسند و لوله‌ای ساخته می‌شود'] },
-			{ at: 0.48, label: ['Bend: the tube’s two end circles (a) come together', 'خم کنید: دو دایرهٔ سر لوله، یعنی a، به هم می‌رسند'] },
-			{ at: 0.98, label: ['Glued: a torus', 'چسبیده: چنبره'] }
+			{ at: 0.02, label: ['Roll: the b-edges come together, and a tube appears', 'لوله کنید: دو ضلعِ b به هم می‌رسند'] },
+			{ at: 0.48, label: ['Bend: the tube’s two end circles (a) come together', 'خم کنید: دو دایرهٔ سر و تهِ لوله (a) به هم می‌رسند'] },
+			{ at: 0.98, label: ['Glued: a torus', 'چسبید: چنبره'] }
 		],
 		f: torus
 	},
@@ -481,10 +481,10 @@ export const presets: Record<PresetId, GluePreset> = {
 		embeds: false,
 		stages: [
 			{ at: 0, label: ['The flat square', 'مربعِ تخت'] },
-			{ at: 0.02, label: ['Roll: the b-edges come together — a tube', 'لوله کنید: دو یال b به هم می‌رسند و لوله‌ای ساخته می‌شود'] },
+			{ at: 0.02, label: ['Roll: the b-edges come together, and a tube appears', 'لوله کنید: دو ضلعِ b به هم می‌رسند'] },
 			{ at: 0.4, label: ['Bend the tube over…', 'لوله را خم کنید…'] },
-			{ at: 0.68, label: ['…and push its end through the wall, to meet the other end from inside', '…و سرش را از دیواره بگذرانید تا از درون به سر دیگر برسد'] },
-			{ at: 0.98, label: ['Glued (crossing itself): a Klein bottle', 'چسبیده، با گذشتن از خودش: بطری کلاین'] }
+			{ at: 0.68, label: ['…and push its end through the wall, to meet the other end from inside', '…و سرش را از دیواره رد کنید تا از داخل به سرِ دیگر برسد'] },
+			{ at: 0.98, label: ['Glued (crossing itself): a Klein bottle', 'چسبید (و خودش را قطع کرد): بطری کلاین'] }
 		],
 		f: klein
 	},
@@ -498,9 +498,9 @@ export const presets: Record<PresetId, GluePreset> = {
 		embeds: true,
 		stages: [
 			{ at: 0, label: ['The flat square', 'مربعِ تخت'] },
-			{ at: 0.02, label: ['Stand the square on a corner', 'مربع را روی یک گوشه‌اش بایستانید'] },
-			{ at: 0.26, label: ['Fold along the diagonal and zip the edges together', 'از روی قطر تا کنید و یال‌ها را مثل زیپ به هم ببندید'] },
-			{ at: 0.98, label: ['Glued: a sphere', 'چسبیده: کره'] }
+			{ at: 0.02, label: ['Stand the square on a corner', 'مربع را روی یک گوشه‌اش نگه دارید'] },
+			{ at: 0.26, label: ['Fold along the diagonal and zip the edges together', 'از روی قطر تا کنید و ضلع‌ها را به هم زیپ کنید'] },
+			{ at: 0.98, label: ['Glued: a sphere', 'چسبید: کره'] }
 		],
 		f: sphere
 	},
@@ -515,8 +515,8 @@ export const presets: Record<PresetId, GluePreset> = {
 		stages: [
 			{ at: 0, label: ['The flat square', 'مربعِ تخت'] },
 			{ at: 0.02, label: ['Round the square into a disk', 'مربع را گرد کنید تا قرص شود'] },
-			{ at: 0.28, label: ['Grow it, letting it pass through itself…', 'بزرگش کنید و بگذارید از خودش بگذرد…'] },
-			{ at: 0.98, label: ['…until opposite rim points meet: Boy’s surface', '…تا نقطه‌های روبه‌روی لبه به هم برسند: رویهٔ بوی'] }
+			{ at: 0.28, label: ['Grow it, letting it pass through itself…', 'بزرگش کنید و بگذارید از داخلِ خودش رد شود…'] },
+			{ at: 0.98, label: ['…until opposite rim points meet: Boy’s surface', '…تا نقطه‌های روبه‌روی لبه به هم برسند: سطح بوی'] }
 		],
 		f: rp2
 	}
