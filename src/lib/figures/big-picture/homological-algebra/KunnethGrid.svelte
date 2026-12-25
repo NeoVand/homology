@@ -69,8 +69,8 @@
 	</div>
 	<p class="note ui">
 		{#if isFa()}
-			خانه‌های هر قطرِ <TeX tex="i + j = n" /> (هم‌رنگ‌ها) با هم <TeX tex="H_n" /> را می‌سازند؛
-			{torCells.length ? 'جمله‌های صورتیِ Tor به قطرِ بعدی می‌روند.' : 'اینجا دو تاب به هم نمی‌رسند، پس جملهٔ Tor در کار نیست.'}
+			خانه‌های هم‌رنگ، روی قطرِ <TeX tex="i + j = n" />، با هم <TeX tex="H_n" /> را می‌سازند؛
+			{torCells.length ? 'جمله‌های صورتیِ Tor یک قطر بالاتر می‌روند.' : 'اینجا تاب به تاب نمی‌رسد، پس جملهٔ Tor نداریم.'}
 		{:else}
 			Each anti-diagonal <TeX tex="i + j = n" /> (same colour) adds up to <TeX tex="H_n" />;
 			{torCells.length ? 'the rose Tor terms jump one diagonal up.' : 'here no torsion meets torsion, so there are no Tor terms.'}
@@ -78,8 +78,8 @@
 		<span class:ok class:bad={!ok}
 			><Mark {ok} />
 			{ok
-				? t('Agrees with the homology of the product cell complex.', 'با همولوژیِ همبافت سلولیِ حاصل‌ضرب جور است.')
-				: t('Does not match the product cell complex.', 'با همبافت سلولیِ حاصل‌ضرب جور نیست.')}</span
+				? t('Agrees with the homology of the product cell complex.', 'همولوژیِ همبافت سلولیِ حاصل‌ضرب را مستقیم هم حساب کردیم: همین است.')
+				: t('Does not match the product cell complex.', 'با همبافت سلولیِ حاصل‌ضرب جور درنمی‌آید.')}</span
 		>
 	</p>
 	<Controls>

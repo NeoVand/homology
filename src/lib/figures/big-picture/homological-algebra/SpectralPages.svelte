@@ -114,12 +114,12 @@
 	const stageText = $derived(
 		{
 			disks: [
-				t('two points and a loop', 'دو نقطه و یک طوقه'),
-				t('a segment and a second loop', 'یک پاره‌خط و طوقهٔ دوم'),
-				t('a disk in each loop', 'یک قرص در هر طوقه')
+				t('two points and a loop', 'دو نقطه و یک حلقه'),
+				t('a segment and a second loop', 'یک پاره‌خط و حلقهٔ دوم'),
+				t('a disk in each loop', 'داخلِ هر حلقه یک قرص')
 			],
-			torus: [t('one point: the four corners are glued', 'یک نقطه: چهار گوشه به هم چسبیده‌اند'), t('two loops, a figure eight', 'دو طوقه: هشتِ لاتین'), t('a square glued along aba⁻¹b⁻¹', isolateMath('مربعی چسبیده با aba⁻¹b⁻¹'))],
-			rp2: [t('one point: the two dots are glued', 'یک نقطه: دو نقطه به هم چسبیده‌اند'), t('one loop: the two halves are glued', 'یک طوقه: دو نیمه به هم چسبیده‌اند'), t('a disk whose rim runs twice round a', isolateMath('قرصی که لبه‌اش دو بار دور a می‌گردد'))]
+			torus: [t('one point: the four corners are glued', 'یک نقطه: چهار گوشه به هم چسبیده‌اند'), t('two loops, a figure eight', 'دو حلقه: شکلِ هشت'), t('a square glued along aba⁻¹b⁻¹', isolateMath('مربعی که با aba⁻¹b⁻¹ می‌چسبد'))],
+			rp2: [t('one point: the two dots are glued', 'یک نقطه: دو نقطه به هم چسبیده‌اند'), t('one loop: the two halves are glued', 'یک حلقه: دو نیمه به هم چسبیده‌اند'), t('a disk whose rim runs twice round a', isolateMath('قرصی که لبه‌اش دو بار دور a می‌گردد'))]
 		}[toyId]
 	);
 
@@ -158,7 +158,7 @@
 <div class="ss">
 	<!-- the filtration F₀ ⊂ F₁ ⊂ F₂ -->
 	<div class="film" bind:clientWidth={filmW}>
-		<Svg viewBox="0 {-10 * (kf - 1)} {FW} {130 + 20 * (kf - 1)}" maxHeight={150} label={t('The space after stage 0, after stage 1 and after stage 2', 'فضا پس از مرحلهٔ ۰، پس از مرحلهٔ ۱ و پس از مرحلهٔ ۲')}>
+		<Svg viewBox="0 {-10 * (kf - 1)} {FW} {130 + 20 * (kf - 1)}" maxHeight={150} label={t('The space after stage 0, after stage 1 and after stage 2', 'فضا بعد از مرحلهٔ ۰، بعد از مرحلهٔ ۱ و بعد از مرحلهٔ ۲')}>
 			{#each [0, 1, 2] as p (p)}
 				<g transform="translate({p * 240} 4)">
 					<rect x="0" y="-2" width="210" height="{126 + 6 * (kf - 1)}" rx="12" class="frame" />
@@ -184,7 +184,7 @@
 
 	<div class="cols">
 		<div class="gridwrap" bind:clientWidth={gridW}>
-			<Svg viewBox="0 {-8 * (k - 1)} {W} {308 + 20 * (k - 1)}" maxHeight={330} label={t('The grid of a page of the spectral sequence: the columns are the stages p, the rows are q; dots are generators and gold arrows are differentials', isolateMath('شبکهٔ یک صفحه از دنبالهٔ طیفی: ستون‌ها مرحله‌های p هستند و سطرها q؛ نقطه‌ها مولدند و پیکان‌های طلایی دیفرانسیل‌اند'))}>
+			<Svg viewBox="0 {-8 * (k - 1)} {W} {308 + 20 * (k - 1)}" maxHeight={330} label={t('The grid of a page of the spectral sequence: the columns are the stages p, the rows are q; dots are generators and gold arrows are differentials', isolateMath('جدولِ یک صفحه از دنبالهٔ طیفی: ستون‌ها مرحله‌های p هستند و سطرها q؛ نقطه‌ها مولدند و پیکان‌های طلایی دیفرانسیل'))}>
 				{#each Array.from({ length: PMAX + 1 }, (_, p) => p) as p (p)}
 					{#each Array.from({ length: QMAX + 1 }, (_, q) => q) as q (q)}
 						<rect x={OX + CW * p + 3} y={OY - CH * (q + 1) + 3} width={CW - 6} height={CH - 6} rx="10" class="box" />
@@ -238,14 +238,14 @@
 	<div class="readout ui" aria-live="polite">
 		{#if page < S.last}
 			{#if isFa()}
-				دیفرانسیلِ <TeX tex={`d^{${page}}`} /> هر نقطه را {page === 1 ? '' : 'به خانه‌ای '}{word(page)} ستون به چپ{page > 1 ? ` و ${word(page - 1)} سطر به بالا` : ''} می‌برد.
-				{diffs.length === 1 ? 'پیکان طلایی یک جفت مولد را حذف می‌کند' : `${word(diffs.length)} پیکان طلایی جفت‌هایی از مولدها را حذف می‌کنند`}؛ ورق بزنید تا ناپدید شدنشان را ببینید.
+				دیفرانسیلِ <TeX tex={`d^{${page}}`} /> {word(page)} ستون به چپ{page > 1 ? ` و ${word(page - 1)} سطر به بالا` : ''} می‌رود.
+				{diffs.length === 1 ? 'پیکانِ طلایی دو مولد را با هم حذف می‌کند' : `هر کدام از ${word(diffs.length)} پیکانِ طلایی دو مولد را با هم حذف می‌کند`}؛ ورق بزنید تا ناپدید شوند.
 			{:else}
 				The differential <TeX tex={`d^{${page}}`} /> goes {page} {page === 1 ? 'column' : 'columns'} left{page > 1 ? ` and ${page - 1} ${page === 2 ? 'row' : 'rows'} up` : ''}.
 				{diffs.length === 1 ? 'The gold arrow pairs off two generators that cancel' : `The ${diffs.length} gold arrows pair off generators that cancel`}; turn the page to see them vanish.
 			{/if}
 		{:else if isFa()}
-			دیگر اتفاقی نمی‌افتد: دنباله <em>همگرا</em> شده است. هر نقطهٔ بازمانده روی قطرِ <TeX tex="p + q = n" /> سهمی در <TeX tex="H_n" /> دارد: {@render groups('،')}.
+			دیگر اتفاقی نمی‌افتد: دنباله <em>همگرا</em> شده است. هر نقطه‌ای که روی قطرِ <TeX tex="p + q = n" /> مانده سهمی در <TeX tex="H_n" /> دارد: {@render groups('،')}.
 		{:else}
 			Nothing more can happen: the sequence has <em>converged</em>. Each surviving dot on the diagonal <TeX tex="p + q = n" /> contributes to <TeX tex="H_n" />: {@render groups(',')}.
 		{/if}

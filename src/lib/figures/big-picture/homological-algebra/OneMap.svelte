@@ -54,16 +54,16 @@
 		kind === 'Z'
 			? t(
 					`Nothing but 0 is killed, yet only the multiples of ${d} are reached. Over ℤ the two failures are unequal.`,
-					`جز ۰ چیزی کشته نمی‌شود، اما فقط مضرب‌های ${num(d)} به دست می‌آیند. روی ⁦ℤ⁩ این دو کمبود هم‌اندازه نیستند.`
+					`جز ۰ چیزی صفر نمی‌شود، ولی فقط به مضرب‌های ${num(d)} می‌رسیم. روی ⁦ℤ⁩ این دو خرابی هم‌اندازه نیستند.`
 				)
 			: g === 1
 				? t(
 						`${d} and ${n} have no common factor: multiplying by ${d} only shuffles ℤ/${n}. Nothing is killed, nothing is missed, and all four groups are 0.`,
-						`${num(d)} و ${num(n)} مقسوم‌علیه مشترکی ندارند: ضرب در ${num(d)} فقط عضوهای ⁦ℤ/${n}⁩ را جابه‌جا می‌کند. نه چیزی کشته می‌شود و نه چیزی جا می‌ماند، و هر چهار گروه ۰ هستند.`
+						`${num(d)} و ${num(n)} عامل مشترک ندارند: ضرب در ${num(d)} فقط جای عضوهای ⁦ℤ/${n}⁩ را با هم عوض می‌کند. نه چیزی صفر می‌شود و نه چیزی جا می‌ماند، پس هر چهار گروه ۰ هستند.`
 					)
 				: t(
 						`${g} elements are killed, and once the multiples of ${d} count as zero, ${g} classes are left. On a finite group the two failures always have the same size.`,
-						`${num(g)} عضو کشته می‌شوند، و اگر مضرب‌های ${num(d)} را صفر بگیریم ${num(g)} رده می‌ماند. روی گروه متناهی این دو کمبود همیشه هم‌اندازه‌اند.`
+						`${num(g)} عضو صفر می‌شوند، و اگر مضرب‌های ${num(d)} را صفر بگیریم ${num(g)} رده می‌ماند. در گروه متناهی این دو خرابی همیشه هم‌اندازه‌اند.`
 					)
 	);
 	function pick(v: number) {
@@ -77,7 +77,7 @@
 		maxHeight={380}
 		label={t(
 			`Multiplication by ${d} drawn as lines from the elements of G to the elements of G; the elements sent to zero are rose, and the target is coloured by its classes modulo ${d}G`,
-			`ضرب در ${num(d)} به شکل خط‌هایی از عضوهای ⁦G⁩ به عضوهای ⁦G⁩؛ عضوهایی که به صفر می‌روند صورتی‌اند و مقصد به رنگِ رده‌هایش به پیمانهٔ ⁦${d}G⁩ درآمده است`
+			`ضرب در ${num(d)}، با خط‌هایی از عضوهای ⁦G⁩ به عضوهای ⁦G⁩. عضوهایی که به صفر می‌روند صورتی‌اند و مقصد را با رده‌های به پیمانهٔ ⁦${d}G⁩ رنگ کرده‌ایم`
 		)}
 	>
 		<defs>
@@ -167,12 +167,12 @@
 
 	<div class="cards">
 		<div class="card ker">
-			<div class="ui head">{t('Killed on the way in: the kernel', 'کشته در مبدأ: هسته')}</div>
+			<div class="ui head">{t('Killed on the way in: the kernel', 'صفر شده‌ها: هسته')}</div>
 			<TeX tex={kerTeX} />
 			<div class="is"><TeX tex={`=\\Tor(\\Z/${d},G)\\;\\cong\\;\\Hom(\\Z/${d},G)`} /></div>
 		</div>
 		<div class="card cok">
-			<div class="ui head">{t('Missed at the end: the cokernel', 'جا مانده در مقصد: هم‌هسته')}</div>
+			<div class="ui head">{t('Missed at the end: the cokernel', 'جا مانده‌ها: هم‌هسته')}</div>
 			<TeX tex={cokTeX} />
 			<div class="is"><TeX tex={`=\\Ext(\\Z/${d},G)\\;\\cong\\;\\Z/${d}\\otimes G`} /></div>
 		</div>

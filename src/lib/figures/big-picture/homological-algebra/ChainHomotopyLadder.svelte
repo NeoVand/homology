@@ -87,30 +87,30 @@
 			return {
 				all: t(
 					'c is an edge from p to q. The homotopy sweeps it from g(c) to f(c); the region it sweeps is s(c), and the two endpoints sweep out the paths s(p) and s(q).',
-					isolateMath('c یالی است از p به q. هموتوپی آن را از g(c) تا f(c) جارو می‌کند؛ ناحیهٔ جاروشده s(c) است و دو سرِ یال هم مسیرهای s(p) و s(q) را جارو می‌کنند.')
+					isolateMath('c یالی از p به q است. هموتوپی آن را از g(c) تا f(c) می‌برد. ناحیه‌ای که یال از رویش رد می‌شود s(c) است، و دو سرِ یال هم مسیرهای s(p) و s(q) را می‌روند.')
 				),
 				ds: t(
 					'First s, then ∂: the boundary of the swept region. It has four sides: f(c), g(c) run backwards, and the paths of the two endpoints.',
-					isolateMath('اول s، بعد ∂: مرزِ ناحیهٔ جاروشده. چهار ضلع دارد: f(c)، g(c) که وارونه پیموده می‌شود، و مسیرهای دو سرِ یال.')
+					isolateMath('اول s، بعد ∂: مرزِ این ناحیه. چهار ضلع دارد: f(c)، بعد g(c) در جهتِ برعکس، و مسیرِ دو سرِ یال.')
 				),
 				sd: t(
 					'First ∂, then s: the boundary of c is q − p, and s turns these two points into the two side paths.',
-					isolateMath('اول ∂، بعد s: مرزِ c برابر q − p است، و s این دو نقطه را به دو مسیرِ کناری تبدیل می‌کند.')
+					isolateMath('اول ∂، بعد s: مرزِ c می‌شود q − p، و s از این دو نقطه دو مسیرِ کناری می‌سازد.')
 				),
-				fg: t('Add the two. The side paths come with opposite signs and cancel, and f(c) − g(c) is left.', isolateMath('این دو را با هم جمع کنید. مسیرهای کناری با علامت‌های مخالف آمده‌اند و حذف می‌شوند، و f(c) − g(c) می‌ماند.'))
+				fg: t('Add the two. The side paths come with opposite signs and cancel, and f(c) − g(c) is left.', isolateMath('این دو را جمع کنید. مسیرهای کناری با علامت‌های مخالف آمده‌اند و حذف می‌شوند، و f(c) − g(c) می‌ماند.'))
 			}[term];
 		return {
-			all: t('Now c is a cycle, a closed loop. The homotopy sweeps out a ring between g(c) and f(c).', isolateMath('حالا c یک دور است، طوقه‌ای بسته. هموتوپی تاجی میان g(c) و f(c) جارو می‌کند.')),
-			ds: t('The ring has no sides: its boundary is f(c) minus g(c) and nothing else.', isolateMath('تاج ضلعِ کناری ندارد: مرزش f(c) منهای g(c) است و دیگر هیچ.')),
-			sd: t('A cycle has no boundary: ∂c = 0, so s(∂c) = 0. There is nothing to draw.', isolateMath('دور مرز ندارد: ∂c = 0، پس s(∂c) = 0. چیزی برای کشیدن نیست.')),
-			fg: t('So f(c) − g(c) is the boundary of the ring. The two loops are homologous: f and g do the same to the class of c.', isolateMath('پس f(c) − g(c) مرزِ این تاج است. این دو طوقه همولوگ‌اند: f و g با ردهٔ c یک کار می‌کنند.'))
+			all: t('Now c is a cycle, a closed loop. The homotopy sweeps out a ring between g(c) and f(c).', isolateMath('حالا c یک دور است، یعنی یک حلقهٔ بسته. هموتوپی که آن را می‌برد، بین g(c) و f(c) یک تاج دایره درست می‌شود.')),
+			ds: t('The ring has no sides: its boundary is f(c) minus g(c) and nothing else.', isolateMath('این تاج ضلعِ کناری ندارد: مرزش فقط f(c) منهای g(c) است.')),
+			sd: t('A cycle has no boundary: ∂c = 0, so s(∂c) = 0. There is nothing to draw.', isolateMath('دور مرز ندارد: ∂c = 0، پس s(∂c) = 0. چیزی نداریم که بکشیم.')),
+			fg: t('So f(c) − g(c) is the boundary of the ring. The two loops are homologous: f and g do the same to the class of c.', isolateMath('پس f(c) − g(c) مرزِ این تاج است. دو حلقه همولوگ‌اند: f و g با ردهٔ c یک کار می‌کنند.'))
 		}[term];
 	});
 </script>
 
 <div class="hom">
 	<div class="ladder">
-		<Svg viewBox="0 0 460 292" maxHeight={300} label={t('A chain homotopy: two rows of chain groups, chain maps f and g from the upper row to the lower one, and diagonal maps s that raise the degree by one', isolateMath('هموتوپی زنجیری: دو سطر از گروه‌های زنجیرها، نگاشت‌های زنجیریِ f و g از سطر بالا به سطر پایین، و نگاشت‌های موربِ s که درجه را یکی بالا می‌برند'))}>
+		<Svg viewBox="0 0 460 292" maxHeight={300} label={t('A chain homotopy: two rows of chain groups, chain maps f and g from the upper row to the lower one, and diagonal maps s that raise the degree by one', isolateMath('هموتوپی زنجیری: دو سطر از گروه‌های زنجیرها، نگاشت‌های زنجیریِ f و g از سطرِ بالا به سطرِ پایین، و نگاشت‌های موربِ s که درجه را یکی بالا می‌برند'))}>
 			<!-- boundary maps -->
 			{#each [0, 1] as i (i)}
 				<path d="M {xs[i] + 44} {yT} L {xs[i + 1] - 44} {yT}" class="bd" class:dim={!(i === 1 ? lit.dT : lit.rest)} marker-end="url(#arrow-teal)" />
@@ -151,8 +151,8 @@
 			viewBox="-16 0 392 292"
 			maxHeight={300}
 			label={shape === 'edge'
-				? t('In space: an edge swept from g(c), below, to f(c), above; its endpoints sweep out the two sides', isolateMath('در فضا: یالی که از g(c) در پایین تا f(c) در بالا جارو می‌شود؛ دو سرش دو ضلعِ کناری را می‌سازند'))
-				: t('In space: a loop swept from g(c), the inner circle, to f(c), the outer one', isolateMath('در فضا: طوقه‌ای که از g(c)، دایرهٔ درونی، تا f(c)، دایرهٔ بیرونی، جارو می‌شود'))}
+				? t('In space: an edge swept from g(c), below, to f(c), above; its endpoints sweep out the two sides', isolateMath('در فضا: یالی که از g(c) در پایین تا f(c) در بالا می‌رود؛ مسیرِ دو سرش دو ضلعِ کناری است'))
+				: t('In space: a loop swept from g(c), the inner circle, to f(c), the outer one', isolateMath('در فضا: حلقه‌ای که از g(c)، دایرهٔ داخلی، تا f(c)، دایرهٔ بیرونی، بزرگ می‌شود'))}
 		>
 			<path d={region} class="region" class:faint={term === 'sd' || term === 'fg'} fill-rule="evenodd" />
 			{#each film as d, i (i)}<path {d} class="film" />{/each}
@@ -195,7 +195,7 @@
 		<Controls>
 			<Segmented
 				bind:value={term}
-				label={t('Part of the formula', 'بخشِ فرمول')}
+				label={t('Part of the formula', 'قسمتِ فرمول')}
 				options={[
 					{ value: 'all', label: t('all the maps', 'همهٔ نگاشت‌ها') },
 					{ value: 'ds', label: '\u2066∂s\u2069' },

@@ -118,7 +118,7 @@
 	<div class="legend ui">
 		<span>
 			{#if isFa()}
-				هر خانه برابر است با <TeX tex={'H_n\\otimes G \\,\\oplus\\, \\Tor(H_{n-1},G)'} /> (همولوژی) یا <TeX tex={'\\Hom(H_n,G)\\,\\oplus\\,\\Ext(H_{n-1},G)'} /> (کوهمولوژی)؛ بخشِ <span class="rose">صورتی</span> از تابِ یک درجه پایین‌تر آمده است.
+				هر خانه می‌شود <TeX tex={'H_n\\otimes G \\,\\oplus\\, \\Tor(H_{n-1},G)'} /> (همولوژی) یا <TeX tex={'\\Hom(H_n,G)\\,\\oplus\\,\\Ext(H_{n-1},G)'} /> (کوهمولوژی)؛ قسمتِ <span class="rose">صورتی</span> از تابِ یک درجه پایین‌تر آمده است.
 			{:else}
 				Each entry is <TeX tex={'H_n\\otimes G \\,\\oplus\\, \\Tor(H_{n-1},G)'} /> (homology) or <TeX tex={'\\Hom(H_n,G)\\,\\oplus\\,\\Ext(H_{n-1},G)'} /> (cohomology); the <span class="rose">rose</span> part comes from torsion one degree down.
 			{/if}
@@ -126,8 +126,8 @@
 		<span class:ok={allOk} class:bad={!allOk}>
 			<Mark ok={allOk} />
 			{allOk
-				? t('Every entry agrees with a direct computation from the chain complex above.', 'همهٔ خانه‌ها با محاسبهٔ مستقیم از روی همبافت زنجیریِ بالا جورند.')
-				: t('This does not match a direct computation.', 'این با محاسبهٔ مستقیم جور نیست.')}
+				? t('Every entry agrees with a direct computation from the chain complex above.', 'از روی همبافت زنجیریِ بالا هم مستقیم حساب کردیم: همهٔ خانه‌ها جور درمی‌آیند.')
+				: t('This does not match a direct computation.', 'با محاسبهٔ مستقیم جور درنمی‌آید.')}
 		</span>
 	</div>
 

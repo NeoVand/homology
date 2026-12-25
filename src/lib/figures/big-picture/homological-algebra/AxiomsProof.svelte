@@ -16,13 +16,13 @@
 			id: 'exactness',
 			name: t('Exactness', 'دقیق بودن'),
 			tex: '\\cdots\\to H_n(A)\\to H_n(X)\\to H_n(X,A)\\xrightarrow{\\partial}\\cdots',
-			text: t('Every pair gives a long exact sequence, with natural ∂.', isolateMath('هر جفت یک دنبالهٔ دقیق بلند می‌دهد، با ∂ طبیعی.'))
+			text: t('Every pair gives a long exact sequence, with natural ∂.', isolateMath('هر جفت یک دنبالهٔ دقیق بلند می‌دهد، با یک ∂ که طبیعی است.'))
 		},
 		{
 			id: 'excision',
 			name: t('Excision', 'برش'),
 			tex: 'H_n(X\\setminus U, A\\setminus U)\\cong H_n(X,A)',
-			text: t('Cutting out a set deep inside A changes nothing.', isolateMath('بریدنِ مجموعه‌ای از عمقِ A چیزی را عوض نمی‌کند.'))
+			text: t('Cutting out a set deep inside A changes nothing.', isolateMath('اگر مجموعه‌ای را از عمقِ A ببُریم و برداریم چیزی عوض نمی‌شود.'))
 		},
 		{
 			id: 'dimension',
@@ -34,19 +34,19 @@
 			id: 'additivity',
 			name: t('Additivity', 'جمع‌پذیری'),
 			tex: 'H_n(\\textstyle\\bigsqcup X_\\alpha)\\cong\\bigoplus H_n(X_\\alpha)',
-			text: t('A disjoint union has the direct sum of homologies.', 'همولوژیِ اجتماعِ مجزا جمعِ مستقیمِ همولوژی‌هاست.')
+			text: t('A disjoint union has the direct sum of homologies.', 'همولوژیِ اجتماع مجزا جمع مستقیمِ همولوژی‌هاست.')
 		}
 	]);
 
 	let step = $state(0);
 	const steps: { label: string; uses: Ax[]; tex: string; text: string }[] = $derived([
 		{
-			label: t('The question', 'پرسش'),
+			label: t('The question', 'سؤال'),
 			uses: [],
 			tex: '\\tilde H_k(S^n) = \\;?',
 			text: t(
 				'We want the homology of every sphere, using only the five axioms: no chains, no simplices, no matrices.',
-				'همولوژیِ همهٔ کره‌ها را می‌خواهیم، فقط با پنج اصل: نه زنجیری، نه سادکی، نه ماتریسی.'
+				'همولوژیِ همهٔ کره‌ها را می‌خواهیم، فقط با پنج اصل: نه زنجیر داریم، نه سادک، نه ماتریس.'
 			)
 		},
 		{
@@ -54,8 +54,8 @@
 			uses: ['homotopy'],
 			tex: `D^n\\simeq\\mathrm{pt}\\;\\Longrightarrow\\;\\tilde H_k(D^n)\\cong\\tilde H_k(\\mathrm{pt}) = 0 ${t('\\text{ for all } k', '\\quad \\text{برای هر $k$}')}`,
 			text: t(
-				'A disk shrinks to its centre, so by the homotopy axiom it has the homology of a point. And reduced homology leaves out exactly the homology of a point, so nothing remains.',
-				'قرص به مرکزش جمع می‌شود، پس بنا بر اصل هموتوپی همولوژیِ نقطه را دارد. همولوژی کاهیده هم درست همان همولوژیِ نقطه را کنار می‌گذارد، پس چیزی نمی‌ماند.'
+				'A disk shrinks to its centre, so by the homotopy axiom it has the homology of a point. And reduced homology leaves out the homology of a point, so nothing remains.',
+				'قرص در مرکزش جمع می‌شود، پس بنا بر اصلِ هموتوپی همولوژی‌اش مثل نقطه است. همولوژی کاهیده هم همولوژیِ نقطه را حساب نمی‌کند، پس چیزی نمی‌ماند.'
 			)
 		},
 		{
@@ -64,7 +64,7 @@
 			tex: '\\underbrace{\\tilde H_k(D^n)}_{0}\\to H_k(D^n,S^{n-1})\\xrightarrow{\\;\\partial\\;}\\tilde H_{k-1}(S^{n-1})\\to\\underbrace{\\tilde H_{k-1}(D^n)}_{0}',
 			text: t(
 				'In the long exact sequence of the disk and its rim, the outer terms vanish, so the connecting map ∂ in the middle is an isomorphism.',
-				isolateMath('در دنبالهٔ دقیق بلندِ قرص و لبه‌اش جمله‌های دو سر صفرند، پس هم‌ریختی رابطِ ∂ در وسط یک‌ریختی است.')
+				isolateMath('در دنبالهٔ دقیق بلندِ قرص و لبه‌اش دو جملهٔ کناری صفرند، پس هم‌ریختی رابطِ ∂ در وسط یک‌ریختی است.')
 			)
 		},
 		{
@@ -73,7 +73,7 @@
 			tex: 'H_k(D^n, S^{n-1})\\;\\cong\\;\\tilde H_k(D^n/S^{n-1})\\;\\cong\\;\\tilde H_k(S^n)',
 			text: t(
 				'Excision, helped by homotopy and exactness, says that relative homology sees only the quotient. Pull the rim of a disk together into one point, like a drawstring bag, and you get a sphere.',
-				'اصل برش، به کمک هموتوپی و دقیق بودن، می‌گوید همولوژی نسبی فقط خارج‌قسمت را می‌بیند. لبهٔ قرص را مثل دهانهٔ کیسه‌ای که بندش را می‌کشند در یک نقطه جمع کنید تا کره به دست آید.'
+				'اصلِ برش، با کمکِ هموتوپی و دقیق بودن، می‌گوید همولوژی نسبی فقط خارج‌قسمت را می‌بیند. لبهٔ قرص را مثل دهانهٔ کیسه‌ای که بندش را می‌کشند در یک نقطه جمع کنید؛ کُره درست می‌شود.'
 			)
 		},
 		{
@@ -82,7 +82,7 @@
 			tex: '\\tilde H_k(S^n)\\;\\cong\\;\\tilde H_{k-1}(S^{n-1})\\;\\cong\\;\\cdots\\;\\cong\\;\\tilde H_{k-n}(S^0)',
 			text: t(
 				'Together, the last two steps lower both the degree and the dimension by one. Repeat until you reach the 0-sphere.',
-				'دو گامِ پیش، روی هم، هم درجه را یکی کم می‌کنند و هم بُعد را. تکرار کنید تا به کرهٔ صفربُعدی برسید.'
+				'دو قدمِ قبل روی هم درجه و بُعد را یکی کم می‌کنند. تکرار کنید تا به کُرهٔ ۰-بُعدی برسید.'
 			)
 		},
 		{
@@ -91,7 +91,7 @@
 			tex: 'H_0(S^0) = H_0(\\mathrm{pt})\\oplus H_0(\\mathrm{pt}) = G\\oplus G,\\qquad \\tilde H_0(S^0)\\cong G',
 			text: t(
 				'The 0-sphere is two points. Additivity splits it; the dimension axiom says each point contributes G in degree 0 and nothing else.',
-				isolateMath('کرهٔ صفربُعدی دو نقطه است. جمع‌پذیری آن را دو تکه می‌کند، و اصل بُعد می‌گوید هر نقطه در درجهٔ ۰ یک G می‌دهد و دیگر هیچ.')
+				isolateMath('کُرهٔ ۰-بُعدی دو نقطه است. با جمع‌پذیری از هم جدایشان می‌کنیم، و اصلِ بُعد می‌گوید هر نقطه فقط در درجهٔ ۰ یک G می‌دهد.')
 			)
 		},
 		{
@@ -99,8 +99,8 @@
 			uses: ['homotopy', 'exactness', 'excision', 'dimension', 'additivity'],
 			tex: '\\tilde H_k(S^n)\\cong\\begin{cases} G & k = n\\\\ 0 & k\\neq n\\end{cases}',
 			text: t(
-				'Any theory satisfying the axioms gives spheres exactly the homology we computed by hand in Part III.',
-				'هر نظریه‌ای که در اصل‌ها صدق کند به کره‌ها درست همان همولوژی را می‌دهد که در بخش سوم با دست حساب کردیم.'
+				'Any theory that satisfies the axioms gives spheres the homology we computed by hand in Part III.',
+				'هر نظریه‌ای که در اصل‌ها صدق کند، برای کره‌ها همان همولوژی‌ای را می‌دهد که در بخش سوم با دست حساب کردیم.'
 			)
 		}
 	]);
@@ -123,7 +123,7 @@
 		{/each}
 	</div>
 
-	<Svg viewBox="0 0 640 {210 + 16 * (ks - 1)}" maxHeight={240 + 30 * (ks - 1)} label={t('An illustration of the current step of the computation', 'تصویری از همین گامِ محاسبه')}>
+	<Svg viewBox="0 0 640 {210 + 16 * (ks - 1)}" maxHeight={240 + 30 * (ks - 1)} label={t('An illustration of the current step of the computation', 'تصویرِ همین قدم از محاسبه')}>
 		<defs>
 			<radialGradient id="ax-ball" cx="38%" cy="32%" r="70%">
 				<stop offset="0" stop-color="#8f7cf7" stop-opacity="0.55" />

@@ -109,45 +109,45 @@
 					tex: `0\\to\\Z\\xrightarrow{\\times ${m}}\\Z\\xrightarrow{\\bmod ${m}}\\Z/${m}\\to 0`,
 					text: t(
 						`Both rows are exact, and every square commutes (multiplying by ${n} commutes with everything). The kernels of the vertical maps are on top, their cokernels below.`,
-						`هر دو سطر دقیق‌اند و همهٔ مربع‌ها جابه‌جایی (ضرب در ${num(n)} با همه چیز جابه‌جا می‌شود). هسته‌های نگاشت‌های عمودی بالا هستند و هم‌هسته‌هایشان پایین.`
+						`هر دو سطر دقیق‌اند و همهٔ مربع‌ها جابه‌جایی (ضرب در ${num(n)} با همه‌چیز جابه‌جا می‌شود). هستهٔ نگاشت‌های عمودی بالا نشسته و هم‌هسته‌شان پایین.`
 					)
 				};
 			case 1:
 				return {
 					tex: `x = ${x}\\in\\ker c:\\quad c(x) = ${n}\\cdot ${x} = ${n * x} \\equiv 0 \\pmod{${m}}`,
-					text: t('Start with an element of the kernel of c: something the last vertical map crushes to zero.', isolateMath('با عضوی از هستهٔ c شروع کنید: چیزی که نگاشت عمودیِ آخر آن را به صفر می‌فشارد.'))
+					text: t('Start with an element of the kernel of c: something the last vertical map crushes to zero.', isolateMath('از عضوی در هستهٔ c شروع کنید: چیزی که نگاشتِ عمودیِ آخر صفرش می‌کند.'))
 				};
 			case 2:
 				return {
 					tex: `y = ${y}\\in B,\\qquad p(y) = ${y} \\bmod ${m} = ${x}`,
-					text: t('The top row is exact at C, so p is onto: pick some y in B that maps to x. (This is a choice!)', isolateMath('سطر بالا در C دقیق است، پس p پوشاست: یک y از B انتخاب کنید که به x برود. (این یک انتخاب است!)'))
+					text: t('The top row is exact at C, so p is onto: pick some y in B that maps to x. (This is a choice!)', isolateMath('سطرِ بالا در C دقیق است، پس p پوشاست: در B یک y انتخاب کنید که به x می‌رود. (یادتان باشد که انتخاب کردید!)'))
 				};
 			case 3:
 				return {
 					tex: `b(y) = ${n}\\cdot ${y} = ${by}\\in B'`,
-					text: t('Apply the middle vertical map b.', isolateMath('نگاشت عمودیِ وسط، b، را به کار ببرید.'))
+					text: t('Apply the middle vertical map b.', isolateMath('نگاشتِ عمودیِ وسط، b، را به کار ببرید.'))
 				};
 			case 4:
 				return {
 					tex: `p'(${by}) = ${by}\\bmod ${m} = 0 \\;\\Rightarrow\\; ${by} = i'(z) = ${m}z,\\; z = ${z}`,
-					text: t('Because the square commutes, p′(b(y)) = c(p(y)) = c(x) = 0. Exactness of the bottom row says b(y) comes from a unique z in A′.', isolateMath('چون مربع جابه‌جایی است، p′(b(y)) = c(p(y)) = c(x) = 0. دقیق بودنِ سطر پایین می‌گوید b(y) از یک z یکتا در A′ آمده است.'))
+					text: t('Because the square commutes, p′(b(y)) = c(p(y)) = c(x) = 0. Exactness of the bottom row says b(y) comes from a unique z in A′.', isolateMath('چون مربع جابه‌جایی است، p′(b(y)) = c(p(y)) = c(x) = 0. سطرِ پایین دقیق است، پس b(y) از یک z در A′ آمده، و فقط از یکی.'))
 				};
 			case 5:
 				return {
 					tex: `\\delta(${x}) = [${z}] = ${delta}\\in\\coker a = \\Z/${n}`,
-					text: t('Finally pass to the cokernel of a. That class is δ(x): the snake has crossed from the top right to the bottom left.', isolateMath('سرانجام به هم‌هستهٔ a بروید. آن رده همان δ(x) است: مار از بالا و راست به پایین و چپ رسیده است.'))
+					text: t('Finally pass to the cokernel of a. That class is δ(x): the snake has crossed from the top right to the bottom left.', isolateMath('آخرِ سر به هم‌هستهٔ a بروید. رده‌ای که آنجاست δ(x) است: مار از بالا سمتِ راست به پایین سمتِ چپ رسیده است.'))
 				};
 			case 6:
 				return {
 					tex: `y' = ${y2}:\\; b(y') = ${by2} = ${m}\\cdot ${z2},\\; [${z2}] = [${z}] = ${delta}`,
-					text: t(`A different lift differs by something from A, which changes z by a multiple of ${n}, and that is invisible in coker a. So δ is well defined.`, `بالابردهٔ دیگر به اندازهٔ چیزی از ⁦A⁩ فرق دارد، که ⁦z⁩ را به اندازهٔ مضربی از ${num(n)} عوض می‌کند، و این در ⁦coker a⁩ دیده نمی‌شود. پس ⁦δ⁩ خوش‌تعریف است.`)
+					text: t(`A different lift differs by something from A, which changes z by a multiple of ${n}, and that is invisible in coker a. So δ is well defined.`, `اگر به‌جای ⁦y⁩ عضوِ دیگری بگذاریم، فرقشان از ⁦A⁩ آمده است. ⁦z⁩ به اندازهٔ مضربی از ${num(n)} عوض می‌شود، که در ⁦coker a⁩ دیده نمی‌شود. پس ⁦δ⁩ خوش‌تعریف است.`)
 				};
 			default:
 				return {
 					tex: `0\\to 0\\to 0\\to ${Zd}\\xrightarrow{\\;\\delta\\;}\\Z/${n}\\xrightarrow{\\times ${m}}\\Z/${n}\\to ${Zd}\\to 0`,
 					text: t(
 						`The snake sequence is exact, and here zeros can be put at both ends. δ sends ${kerC.map(image).join(', ')}.`,
-						`دنبالهٔ مار دقیق است و اینجا می‌شود دو سرش صفر گذاشت. ⁦δ⁩ چنین عمل می‌کند: ${kerC.map((v) => `\u2066${image(v)}\u2069`).join('، ')}.`
+						`دنبالهٔ مار دقیق است، و اینجا می‌شود دو سرش صفر هم گذاشت. کارِ ⁦δ⁩ این است: ${kerC.map((v) => `\u2066${image(v)}\u2069`).join('، ')}.`
 					)
 				};
 		}
@@ -156,18 +156,18 @@
 	const labels = $derived([
 		t('The diagram', 'نمودار'),
 		t('Pick x in ker c', isolateMath('انتخابِ x در ker c')),
-		t('Lift to B', isolateMath('بالا بردن به B')),
-		t('Push down by b', isolateMath('پایین بردن با b')),
-		t('Pull back to A′', isolateMath('برگرداندن به A′')),
+		t('Lift to B', isolateMath('برگشتن به B')),
+		t('Push down by b', isolateMath('پایین آمدن با b')),
+		t('Pull back to A′', isolateMath('برگشتن به A′')),
 		t('Read off δ(x)', isolateMath('خواندنِ δ(x)')),
-		t('Another lift', 'یک بالابردهٔ دیگر'),
+		t('Another lift', 'یک انتخابِ دیگر'),
 		t('The exact sequence', 'دنبالهٔ دقیق')
 	]);
 	const hl = (key: string) => step > 0 && (at(step) === key || (step === 7 && (key.startsWith('ker') || key.startsWith('cok'))));
 </script>
 
 <div class="snake" bind:clientWidth={width}>
-	<Svg viewBox={narrow ? `20 ${20 - 12 * (k - 1)} 540 ${500 + 24 * (k - 1)}` : '40 20 700 500'} maxHeight={560} label={t('The snake lemma diagram: two exact rows, vertical maps, kernels above and cokernels below, and the connecting map winding from the top right to the bottom left', 'نمودار لم مار: دو سطر دقیق، نگاشت‌های عمودی، هسته‌ها در بالا و هم‌هسته‌ها در پایین، و هم‌ریختی رابط که از بالا و راست به پایین و چپ می‌پیچد')}>
+	<Svg viewBox={narrow ? `20 ${20 - 12 * (k - 1)} 540 ${500 + 24 * (k - 1)}` : '40 20 700 500'} maxHeight={560} label={t('The snake lemma diagram: two exact rows, vertical maps, kernels above and cokernels below, and the connecting map winding from the top right to the bottom left', 'نمودار لم مار: دو سطرِ دقیق، نگاشت‌های عمودی، هسته‌ها در بالا و هم‌هسته‌ها در پایین، و هم‌ریختی رابط که از بالا سمتِ راست تا پایین سمتِ چپ پیچ می‌خورد')}>
 		<!-- the classic snake: from ker c, round the right, across the middle, to coker a -->
 		<path
 			d="M {X.C + 32 * kb} {Y.ker} C {X.C + bulge} {Y.ker}, {X.C + bulge} 266, {X.C + 40} 266 L {X.A - 40} 266 C {X.A - bulge} 266, {X.A - bulge} {Y.cok}, {X.A - 36 * kb} {Y.cok}"

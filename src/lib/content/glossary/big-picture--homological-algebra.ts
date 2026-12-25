@@ -78,7 +78,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'extension',
 		term: 'Extension',
-		def: 'A short exact sequence \\(0\\to A\\to B\\to C\\to 0\\), viewed as a way of building \\(B\\) from a subgroup \\(A\\) and a quotient \\(C\\). For instance \\(\\Z/4\\) and \\(\\Z/2\\oplus\\Z/2\\) are both extensions of \\(\\Z/2\\) by \\(\\Z/2\\).',
+		def: 'A short exact sequence \\(0\\to A\\to B\\to C\\to 0\\), seen as a way of building \\(B\\) from a subgroup \\(A\\) and a quotient \\(C\\). For instance \\(\\Z/4\\) and \\(\\Z/2\\oplus\\Z/2\\) are both extensions of \\(\\Z/2\\) by \\(\\Z/2\\).',
 		chapter,
 		anchor: 'names',
 		see: ['ext', 'short-exact-sequence']
@@ -86,7 +86,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'derived-functor',
 		term: 'Derived functors',
-		def: 'The functors obtained by applying a functor that is only partly exact to a resolution and taking homology: \\(\\Tor\\) comes from \\(\\otimes\\), \\(\\Ext\\) from \\(\\Hom\\), and sheaf cohomology from taking global sections. They record, degree by degree, how exactness fails.',
+		def: 'The functors obtained by applying a functor that is only partly exact to a resolution and taking homology: \\(\\Tor\\) comes from \\(\\otimes\\), \\(\\Ext\\) from \\(\\Hom\\), and sheaf cohomology from taking global sections. Degree by degree they record how exactness fails.',
 		chapter,
 		anchor: 'derived-functors',
 		see: ['tor', 'ext', 'sheaf-cohomology']
@@ -110,7 +110,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'filtered-complex',
 		term: 'Filtered complex',
-		def: 'A chain complex \\(C\\) with a nested sequence of subcomplexes \\(F_0C\\subseteq F_1C\\subseteq\\cdots\\subseteq C\\) — for example the chains of the skeleta of a cell complex. Its spectral sequence computes \\(H(C)\\) from the pieces \\(F_pC/F_{p-1}C\\).',
+		def: 'A chain complex \\(C\\) with a nested sequence of subcomplexes \\(F_0C\\subseteq F_1C\\subseteq\\cdots\\subseteq C\\), for example the chains of the skeleta of a cell complex. Its spectral sequence computes \\(H(C)\\) from the pieces \\(F_pC/F_{p-1}C\\).',
 		chapter,
 		anchor: 'spectral-sequences',
 		see: ['spectral-sequence', 'filtration']
@@ -118,7 +118,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'spectral-sequence',
 		term: 'Spectral sequence',
-		def: 'A sequence of pages \\(E^1, E^2, \\dots\\) of groups \\(E^r_{p,q}\\) with differentials \\(d^r\\colon E^r_{p,q}\\to E^r_{p-r,q+r-1}\\), each page the homology of the one before, converging to the homology of a filtered complex. It computes homology in stages, each page correcting the last.',
+		def: 'A sequence of pages \\(E^1, E^2, \\dots\\) of groups \\(E^r_{p,q}\\) with differentials \\(d^r\\colon E^r_{p,q}\\to E^r_{p-r,q+r-1}\\), each page the homology of the one before, converging to the homology of a filtered complex. The first page is a guess, and each later page corrects the one before.',
 		chapter,
 		anchor: 'spectral-sequences',
 		see: ['filtered-complex', 'serre-spectral-sequence']
@@ -158,7 +158,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'dimension-axiom',
 		term: 'Dimension axiom',
-		def: 'The Eilenberg–Steenrod axiom saying that a point has homology only in degree 0. Dropping it gives generalized homology and cohomology theories such as K-theory and cobordism.',
+		def: 'The Eilenberg–Steenrod axiom saying that a point has homology only in degree 0. Without it one gets generalized homology and cohomology theories such as K-theory and cobordism.',
 		chapter,
 		anchor: 'def-homology-theory',
 		see: ['eilenberg-steenrod-axioms', 'generalized-cohomology-theory']

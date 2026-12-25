@@ -95,17 +95,17 @@
 				</div>
 				<div class="brow chips">
 					{#each tors as d, i (i)}
-						<button class="chip" onclick={() => removeT(which, i)} aria-label={t(`remove Z/${d}`, `برداشتنِ ⁦ℤ/${d}⁩`)}><TeX tex={`\\Z/${d}`} /><span class="x">×</span></button>
+						<button class="chip" onclick={() => removeT(which, i)} aria-label={t(`remove Z/${d}`, `⁦ℤ/${d}⁩ را بردار`)}><TeX tex={`\\Z/${d}`} /><span class="x">×</span></button>
 					{/each}
 					{#if tors.length < 3}
 						<span class="adds">
 							{#each choices as c (c)}
-								<button class="add ui" onclick={() => addT(which, c)} aria-label={t(`add Z/${c}`, `افزودنِ ⁦ℤ/${c}⁩`)}>⁦+{c}⁩</button>
+								<button class="add ui" onclick={() => addT(which, c)} aria-label={t(`add Z/${c}`, `⁦ℤ/${c}⁩ را اضافه کن`)}>⁦+{c}⁩</button>
 							{/each}
 						</span>
 					{/if}
 				</div>
-				<div class="hint ui">{r + tors.length === 0 ? t('the zero group', 'گروه صفر') : t('tap a summand to remove it; +n adds ℤ/n', isolateMath('برای برداشتنِ هر جمعوند لمسش کنید؛ +n یک ℤ/n می‌افزاید'))}</div>
+				<div class="hint ui">{r + tors.length === 0 ? t('the zero group', 'گروه صفر') : t('tap a summand to remove it; +n adds ℤ/n', isolateMath('روی هر تکه بزنید تا برداشته شود؛ +n یک ℤ/n اضافه می‌کند'))}</div>
 			</div>
 		{/each}
 	</div>
@@ -122,7 +122,7 @@
 						{/each}
 					{/each}
 					{#if sumA.length === 0 || sumG.length === 0}
-						<div class="pair dim">{t('(a zero group contributes nothing)', '(از گروه صفر چیزی به دست نمی‌آید)')}</div>
+						<div class="pair dim">{t('(a zero group contributes nothing)', '(از گروه صفر چیزی درنمی‌آید)')}</div>
 					{/if}
 				</div>
 			</div>
@@ -130,7 +130,7 @@
 	</div>
 
 	<div class="resolution">
-		<div class="rtitle ui">{t('Where the numbers come from: a free resolution of', 'این گروه‌ها از کجا می‌آیند: یک تحلیل آزاد برای')} <TeX tex="A" /></div>
+		<div class="rtitle ui">{t('Where the numbers come from: a free resolution of', 'این گروه‌ها از کجا آمده‌اند: تحلیل آزادِ')} <TeX tex="A" /></div>
 		<TeX tex={resolution} display />
 		{#if k > 0}
 			<div class="two">
@@ -139,7 +139,7 @@
 					<div class="line"><TeX tex={tensorLine} display /></div>
 					<p class="ui small">
 						{#if isFa()}
-							نگاشت اول روی نسخه‌های <TeX tex="G" /> در {#each perD as p, i (i)}{num(p.d)}{i < perD.length - 1 ? '، ' : ''}{/each} ضرب می‌کند.
+							نگاشتِ اول نسخه‌های <TeX tex="G" /> را در {#each perD as p, i (i)}{num(p.d)}{i < perD.length - 1 ? '، ' : ''}{/each} ضرب می‌کند.
 							{torZero ? 'اینجا یک‌به‌یک می‌ماند، پس' : 'دیگر یک‌به‌یک نیست، و هسته‌اش'}
 						{:else}
 							The first map multiplies by {#each perD as p, i (i)}{p.d}{i < perD.length - 1 ? ', ' : ''}{/each} on copies of <TeX tex="G" />.
@@ -153,18 +153,18 @@
 					<div class="line"><TeX tex={homLine} display /></div>
 					<p class="ui small">
 						{#if isFa()}
-							هم‌هستهٔ نگاشت آخر، که از تکهٔ <TeX tex={'G/dG'} /> به‌ازای هر <TeX tex={'\\Z/d'} /> در <TeX tex="A" /> ساخته می‌شود،
-							{extZero ? 'اینجا صفر است: نگاشت پوشا می‌ماند و' : 'صفر نیست: نگاشت دیگر پوشا نیست و'}
+							هم‌هستهٔ نگاشتِ آخر برای هر <TeX tex={'\\Z/d'} /> در <TeX tex="A" /> یک تکهٔ <TeX tex={'G/dG'} /> دارد،
+							{extZero ? 'که اینجا همه صفرند. نگاشت پوشا می‌ماند و' : 'و اینجا صفر نیست. نگاشت دیگر پوشا نیست و'}
 						{:else}
 							The cokernel of the last map is made of one piece <TeX tex={'G/dG'} /> for each <TeX tex={'\\Z/d'} /> in <TeX tex="A" />.
 							{extZero ? 'Here it is zero, so the map stays surjective and' : 'It is not zero, so the map is no longer surjective, and'}
 						{/if}
-						<span class:rose={!extZero}><TeX tex={`\\Ext(A,G) = ${fmt(extFG(A, G))}`} /></span>.
+						<span class:rose={!extZero}><TeX tex={`\\Ext(A,G) = ${fmt(extFG(A, G))}`} /></span>{t('.', ' است.')}
 					</p>
 				</div>
 			</div>
 		{:else}
-			<p class="ui small center">{t('A free group needs no relations, so nothing can fail:', 'گروه آزاد رابطه‌ای لازم ندارد، پس چیزی خراب نمی‌شود:')} <TeX tex={'\\Tor(A,G) = \\Ext(A,G) = 0'} />.</p>
+			<p class="ui small center">{t('A free group needs no relations, so nothing can fail:', 'گروه آزاد رابطه لازم ندارد، پس چیزی هم خراب نمی‌شود:')} <TeX tex={'\\Tor(A,G) = \\Ext(A,G) = 0'} />.</p>
 		{/if}
 	</div>
 

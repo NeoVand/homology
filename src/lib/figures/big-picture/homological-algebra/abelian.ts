@@ -385,19 +385,19 @@ export const spaces: Record<string, SpaceModel> = {
 	T2: {
 		id: 'T2',
 		tex: 'T^2',
-		cells: { en: 'word aba⁻¹b⁻¹: ∂(face) = a + b − a − b = 0', fa: 'واژهٔ aba⁻¹b⁻¹: مرزِ وجه برابر a + b − a − b = 0 است' },
+		cells: { en: 'word aba⁻¹b⁻¹: ∂(face) = a + b − a − b = 0', fa: 'کلمهٔ aba⁻¹b⁻¹: مرزِ وجه می‌شود a + b − a − b = 0' },
 		chains: { dims: [1, 2, 1], d: [[], z(1, 2), z(2, 1)] }
 	},
 	RP2: {
 		id: 'RP2',
 		tex: '\\RP^2',
-		cells: { en: 'word aa: ∂(face) = 2a', fa: 'واژهٔ aa: مرزِ وجه برابر 2a است' },
+		cells: { en: 'word aa: ∂(face) = 2a', fa: 'کلمهٔ aa: مرزِ وجه می‌شود 2a' },
 		chains: { dims: [1, 1, 1], d: [[], z(1, 1), [[2]]] }
 	},
 	K: {
 		id: 'K',
 		tex: 'K',
-		cells: { en: 'word abab⁻¹: ∂(face) = a + b + a − b = 2a', fa: 'واژهٔ abab⁻¹: مرزِ وجه برابر a + b + a − b = 2a است' },
+		cells: { en: 'word abab⁻¹: ∂(face) = a + b + a − b = 2a', fa: 'کلمهٔ abab⁻¹: مرزِ وجه می‌شود a + b + a − b = 2a' },
 		chains: { dims: [1, 2, 1], d: [[], z(1, 2), [[2], [0]]] }
 	},
 	RP3: {
