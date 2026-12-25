@@ -149,7 +149,7 @@
 		font-weight: 700;
 	}
 	.d.diag.now {
-		fill: #fff !important;
+		fill: var(--day, #fff) var(--night, #fff) !important;
 	}
 	.new {
 		fill: rgba(242, 208, 143, 0.08);

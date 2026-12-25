@@ -272,7 +272,7 @@
 		box-shadow: 0 0 22px rgba(242, 208, 143, 0.5);
 	}
 	.swatch.violet {
-		background: radial-gradient(circle at 35% 30%, #eeeaff, var(--day, #8371ee) var(--night, #a493ff) 45%, var(--day, #4c39b4) var(--night, #5b4bc4));
+		background: radial-gradient(circle at 35% 30%, var(--day, #d9d1ff) var(--night, #eeeaff), var(--day, #8371ee) var(--night, #a493ff) 45%, var(--day, #4c39b4) var(--night, #5b4bc4));
 		box-shadow: 0 0 22px rgba(164, 147, 255, 0.5);
 	}
 	.why {

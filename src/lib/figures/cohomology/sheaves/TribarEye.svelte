@@ -14,6 +14,7 @@
 	import { N, eyeModel, type Vec3 } from './tribar';
 	import { ease } from './svgutil';
 	import { t } from '$lib/i18n';
+	import { theme } from '$lib/theme';
 
 	const { E, P0, P3, mu } = eyeModel(30);
 	let showGhost = $state(true);
@@ -66,12 +67,14 @@
 		scene.add(world);
 		const toV = (p: Vec3) => new THREE.Vector3(...toScene(p));
 
+		// sunlit wood by day: the same three tones, all of them lighter
+		const wood = (night: number, day: string) => (theme.day ? new THREE.Color(day) : color(night));
 		const shade = {
-			x: new THREE.MeshBasicMaterial({ color: color(0xc9a25d), polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
-			y: new THREE.MeshBasicMaterial({ color: color(0x6d5129), polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
-			z: new THREE.MeshBasicMaterial({ color: color(0xf4e2b8), polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })
+			x: new THREE.MeshBasicMaterial({ color: wood(0xc9a25d, '#d8ae5a'), polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
+			y: new THREE.MeshBasicMaterial({ color: wood(0x6d5129, '#a37431'), polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
+			z: new THREE.MeshBasicMaterial({ color: wood(0xf4e2b8, '#f6e3b4'), polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })
 		};
-		const edgeMat = new THREE.LineBasicMaterial({ color: color(0x24190b) });
+		const edgeMat = new THREE.LineBasicMaterial({ color: wood(0x24190b, '#6b4a16') });
 
 		// a box [x0,x1]×[y0,y1]×[z0,z1] in chain coordinates, faces coloured by normal
 		function box(a: Vec3, b: Vec3, scaleAbout?: { c: Vec3; s: number }) {

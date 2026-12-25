@@ -178,7 +178,7 @@
 		touch-action: none;
 	}
 	.ground {
-		fill: #161d38;
+		fill: var(--day, #dfe5f3) var(--night, #161d38);
 	}
 	.plank {
 		stroke: rgba(150, 170, 230, 0.13);
@@ -225,7 +225,8 @@
 		stroke: rgba(235, 229, 213, 0.75);
 		stroke-width: 3;
 	}
-	/* the same room as printed on the map */
+	/* the same room as printed on the map: paper, so */
+	/* same by day */
 	.paper .ground {
 		fill: #efe4c9;
 	}
@@ -267,6 +268,7 @@
 		stroke: #54421f;
 		stroke-width: 4;
 	}
+	/* /same by day */
 	.map {
 		cursor: grab;
 		filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));

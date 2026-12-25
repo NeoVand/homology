@@ -77,9 +77,9 @@
 	>
 		<defs>
 			<linearGradient id="bm-bar" x1="0" y1="0" x2="0" y2="1">
-				<stop offset="0" stop-color="#fff1d0" />
-				<stop offset="0.45" stop-color="#f2d08f" />
-				<stop offset="1" stop-color="#a5803f" stop-opacity="0.75" />
+				<stop offset="0" stop-color="var(--day, #f1d48e) var(--night, #fff1d0)" />
+				<stop offset="0.45" stop-color="var(--day, #d7a23c) var(--night, #f2d08f)" />
+				<stop offset="1" stop-color="var(--day, #ad7415) var(--night, #a5803f)" stop-opacity="0.75" />
 			</linearGradient>
 			<filter id="bm-glow" filterUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
 				<feGaussianBlur stdDeviation="4" result="g" />

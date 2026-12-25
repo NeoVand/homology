@@ -87,14 +87,16 @@
 			return { mesh: m, edges, mats };
 		}
 		// three classic tones for the tribar (+x, −x, +y, −y, +z, −z)
-		const triTones = [
-			new THREE.Color(0.55, 0.48, 0.93),
-			new THREE.Color(0.3, 0.26, 0.55),
-			new THREE.Color(0.93, 0.9, 1.0),
-			new THREE.Color(0.25, 0.22, 0.45),
-			new THREE.Color(0.33, 0.29, 0.66),
-			new THREE.Color(0.28, 0.25, 0.5)
-		].map((c) => (theme.day ? c.lerp(new THREE.Color(1, 1, 1), 0.36) : c));
+		const triTones = theme.day
+			? ['#b6a6f3', '#8d7ad6', '#e3dbfb', '#7f6cc8', '#9d8be4', '#8673d0'].map((c) => new THREE.Color(c))
+			: [
+					new THREE.Color(0.55, 0.48, 0.93),
+					new THREE.Color(0.3, 0.26, 0.55),
+					new THREE.Color(0.93, 0.9, 1.0),
+					new THREE.Color(0.25, 0.22, 0.45),
+					new THREE.Color(0.33, 0.29, 0.66),
+					new THREE.Color(0.28, 0.25, 0.5)
+				];
 
 		// ── the staircase ──
 		const stairs = new THREE.Group();

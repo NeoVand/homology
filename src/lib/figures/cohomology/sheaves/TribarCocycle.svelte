@@ -153,16 +153,16 @@
 	>
 		<defs>
 			<linearGradient id="tb-z" x1="0" y1="0" x2="1" y2="1">
-				<stop offset="0" stop-color="#fbeccb" />
-				<stop offset="1" stop-color="#e9cf98" />
+				<stop offset="0" stop-color="var(--day, #fbeecb) var(--night, #fbeccb)" />
+				<stop offset="1" stop-color="var(--day, #f0d79c) var(--night, #e9cf98)" />
 			</linearGradient>
 			<linearGradient id="tb-x" x1="0" y1="0" x2="1" y2="1">
-				<stop offset="0" stop-color="#d9b46f" />
-				<stop offset="1" stop-color="#b98f4a" />
+				<stop offset="0" stop-color="var(--day, #dfb765) var(--night, #d9b46f)" />
+				<stop offset="1" stop-color="var(--day, #cc9d48) var(--night, #b98f4a)" />
 			</linearGradient>
 			<linearGradient id="tb-y" x1="0" y1="0" x2="1" y2="1">
-				<stop offset="0" stop-color="#7d5f30" />
-				<stop offset="1" stop-color="#5a4221" />
+				<stop offset="0" stop-color="var(--day, #b08139) var(--night, #7d5f30)" />
+				<stop offset="1" stop-color="var(--day, #94692a) var(--night, #5a4221)" />
 			</linearGradient>
 		</defs>
 
@@ -250,7 +250,7 @@
 		padding-top: 0.4rem;
 	}
 	.face {
-		stroke: #2a1f10;
+		stroke: var(--day, #6b4a16) var(--night, #2a1f10);
 		stroke-width: 1.1;
 		stroke-linejoin: round;
 	}

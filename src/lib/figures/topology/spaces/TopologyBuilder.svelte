@@ -129,7 +129,7 @@
 				onkeydown={(e) => key(e, m)}
 			>
 				<rect x={x - 52} y={y - 19} width="104" height="38" rx="19" />
-				<SvgTeX {x} {y} tex={texOf(m)} size={17} w={100} h={30} color={on ? '#1a1206' : bad ? 'var(--rose)' : 'var(--ink)'} />
+				<SvgTeX {x} {y} tex={texOf(m)} size={17} w={100} h={30} color={on ? 'var(--day, #3a2607) var(--night, #1a1206)' : bad ? 'var(--rose)' : 'var(--ink)'} />
 			</g>
 		{/each}
 	</Svg>
@@ -225,7 +225,7 @@
 		stroke-width: 2.6;
 	}
 	.node.on rect {
-		fill: url(#vertex-fill);
+		fill: var(--day, #f3dca0) var(--night, url(#vertex-fill));
 		stroke: var(--gold-bright);
 		filter: drop-shadow(0 0 6px rgba(242, 208, 143, 0.55));
 	}

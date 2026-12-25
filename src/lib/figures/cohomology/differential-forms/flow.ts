@@ -95,7 +95,9 @@ const frag = /* glsl */ `
 		#ifdef DAY
 		// by day the streams are washed in ink on the paper: the brush is where the light was
 		base = pow(base, vec3(1.5)) * 0.92;
-		vec3 col = mix(vec3(0.985, 0.975, 0.955), base, 0.05 + 0.6 * lic * lic);
+		// (where nothing flows there is nothing to wash: the paper stays bare)
+		float live = max(smoothstep(0.0, 0.05, speed), smoothstep(0.02, 0.2, uOverlay == 1 ? abs(curlF(p)) : uOverlay == 2 ? abs(divF(p)) : 0.0));
+		vec3 col = mix(vec3(0.985, 0.975, 0.955), base, (0.05 + 0.6 * lic * lic) * live);
 		#else
 		vec3 col = deep + base * (0.03 + 0.92 * lic * lic);
 		#endif

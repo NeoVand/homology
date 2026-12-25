@@ -66,7 +66,7 @@
 				vertexShader: /* glsl */ `varying vec3 vN; varying vec3 vP; void main(){ vec4 wp = modelMatrix*vec4(position,1.0); vP = wp.xyz; vN = normalize(mat3(modelMatrix)*normal); gl_Position = projectionMatrix*viewMatrix*wp; }`,
 				fragmentShader: /* glsl */ `uniform vec3 uColor; varying vec3 vN; varying vec3 vP; void main(){ vec3 V = normalize(cameraPosition - vP); float f = pow(1.0 - abs(dot(normalize(vN), V)), 2.0); float a = 0.07 + 0.2 * f; 
 #ifdef DAY
-gl_FragColor = vec4(sqrt(uColor), 1.6 * a);
+gl_FragColor = vec4(mix(uColor, vec3(1.0), 0.1), 0.02 + 0.35 * f);
 #else
 gl_FragColor = vec4(uColor * a, a);
 #endif
