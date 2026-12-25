@@ -154,8 +154,8 @@ const source: Part[] = [
 				subtitle: 'Shapes up to continuous deformation',
 				blurb:
 					'Homotopies of maps, homotopy equivalence, deformation retractions, contractible spaces, and a first look at loops and the fundamental group.',
-				prereqs: ['topology/spaces'],
-				minutes: 50
+				prereqs: ['topology/gluing', 'foundations/groups'],
+				minutes: 58
 			},
 			{
 				id: 'topology/manifolds',
