@@ -74,9 +74,9 @@ const source: Part[] = [
 				title: 'Sets and Functions',
 				subtitle: 'Collections and the arrows between them',
 				blurb:
-					'Sets, subsets, products and functions (injective, surjective, bijective), plus composition, images and preimages. The vocabulary everything else is written in.',
+					'Sets, intervals, subsets, products and functions (injective, surjective, bijective), plus composition, images and preimages. The vocabulary everything else is written in.',
 				prereqs: ['prelude/reading-math'],
-				minutes: 45
+				minutes: 50
 			},
 			{
 				id: 'foundations/equivalence',
