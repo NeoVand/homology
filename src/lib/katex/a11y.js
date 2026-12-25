@@ -63,13 +63,62 @@ function escapeAttr(s) {
 	return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+// A formula that shows at most this many characters stays on one line. KaTeX lets a
+// line end after any relation or operator, which is what a long formula needs on a
+// phone; but “2k +” at the end of a line and “1” on the next is only a stumble.
+const WHOLE = 14;
+
+const BOX = '<span class="katex-base">';
+
+/** @param {string} html */
+const shown = (html) => html.replace(/<[^>]*>/g, '').replace(/&[a-z]+;|&#\d+;/g, 'x').replace(/[\s\u200b\u200c]/g, '');
+
 /**
- * Give rendered KaTeX HTML an accessible name.
+ * Keep short brackets in one piece too: a line may end before (a − b)², never inside it.
+ * @param {string} html
+ */
+function holdBrackets(html) {
+	// the boxes between which a line may break, one after the other
+	/** @type {string[]} */
+	const boxes = [];
+	const start = html.indexOf(BOX);
+	let end = start;
+	while (start >= 0 && html.startsWith(BOX, end)) {
+		const from = end;
+		let depth = 0;
+		do {
+			const close = html.indexOf('>', html.indexOf('<', end)) + 1;
+			if (!close) return html;
+			const tag = html.slice(html.lastIndexOf('<', close - 1), close);
+			if (tag[1] === '/') depth--;
+			else if (!tag.endsWith('/>')) depth++;
+			end = close;
+		} while (depth > 0);
+		boxes.push(html.slice(from, end));
+	}
+	let out = '';
+	let run = '';
+	let open = 0;
+	for (const box of boxes) {
+		run += box;
+		for (const c of shown(box)) open += '([{⟨'.includes(c) ? 1 : ')]}⟩'.includes(c) ? -1 : 0;
+		if (open > 0) continue;
+		open = 0;
+		out += run !== box && shown(run).length <= WHOLE ? `<span class="whole">${run}</span>` : run;
+		run = '';
+	}
+	return start < 0 ? html : html.slice(0, start) + out + run + html.slice(end);
+}
+
+/**
+ * Give rendered KaTeX HTML an accessible name, and mark a short formula, or a short bracket in a long one, as one piece.
  * @param {string} html output of katex.renderToString with output: 'html'
  * @param {string} tex the source it was rendered from
  */
 export function labelKatex(html, tex) {
-	return html.replace('<span class="katex">', `<span class="katex" role="math" aria-label="${escapeAttr(spokenTeX(tex))}">`);
+	const breaks = html.indexOf(BOX) !== html.lastIndexOf(BOX);
+	const whole = breaks && shown(html).length <= WHOLE;
+	return (breaks && !whole ? holdBrackets(html) : html).replace('<span class="katex">', `<span class="${whole ? 'katex whole' : 'katex'}" role="math" aria-label="${escapeAttr(spokenTeX(tex))}">`);
 }
 
 /**

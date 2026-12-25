@@ -512,6 +512,12 @@ code {
 	text-rendering: auto;
 }
 
+/* a short formula, or a short bracket in a long one, is never broken over two lines (see katex/a11y.js) */
+.katex.whole,
+.katex .whole {
+	white-space: nowrap;
+}
+
 /* punctuation that follows inline math is set inside the formula's last box
    (so a line never starts with it), but in the prose typeface */
 .katex .mpunct {

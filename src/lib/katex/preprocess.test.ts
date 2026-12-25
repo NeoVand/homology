@@ -6,6 +6,28 @@ const run = (content: string) => {
 	return out?.code ?? content;
 };
 
+describe('short formulas', () => {
+	const cls = (t: string) => /<span class="(katex[^"]*)"/.exec(renderTeX(t, false))![1];
+	it('stay on one line', () => {
+		expect(cls('2k+1')).toBe('katex whole');
+		expect(cls('17 = 5\\cdot3+2')).toBe('katex whole');
+	});
+	it('long ones may break, and single boxes need no help', () => {
+		expect(cls('(a+b)(c+d) = ac+ad+bc+bd')).toBe('katex');
+		expect(cls('x')).toBe('katex');
+	});
+	it('but not inside a short bracket', () => {
+		const held = (t: string) => [...renderTeX(t, false).matchAll(/<span class="whole">/g)].length;
+		expect(held('21^2 = (20+1)^2 = 400 + 40 + 1')).toBe(1);
+		expect(held('(a+b)(c+d) = ac+ad+bc+bd')).toBe(1);
+		expect(held('ac+ad+bc+bd = ef + gh + ij')).toBe(0);
+		expect(held('x = (aaaaaaaa + bbbbbbbbb + ccccccc)')).toBe(0);
+		// nothing is lost or moved
+		const plain = (t: string) => renderTeX(t, false).replace(/<[^>]*>/g, '');
+		expect(plain('21^2 = (20+1)^2 = 400 + 40 + 1')).toContain('(20+1)');
+	});
+});
+
 describe('the KaTeX preprocessor', () => {
 	it('renders inline and display math in template text', () => {
 		const code = run('<p>Let \\(x^2\\) be</p>\n\\[ \\partial\\partial = 0 \\]');
