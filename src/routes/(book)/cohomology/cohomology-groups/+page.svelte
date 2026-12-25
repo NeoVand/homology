@@ -613,7 +613,7 @@
 
 <Example title="Wrapping a circle around itself twice">
 	<p>
-		The map \(f(z) = z^2\) on the unit circle doubles every angle. You know it from <Ref to="homology/invariance" /> as a simplicial map: a
+		Take the map of the unit circle that doubles every angle, \(\theta\mapsto2\theta\). (With <Ref to="homology/exact-sequences" hash="complex-numbers">complex numbers</Ref> it is \(z\mapsto z^2\).) You know it from <Ref to="homology/invariance" /> as a simplicial map: a
 		hexagon (vertices \(0, \dots, 5\)) goes to a triangle (vertices \(0, 1, 2\)) by \(i \mapsto i \bmod 3\). The hexagon’s loop of six edges is
 		pushed to the triangle’s loop, traversed twice. If \([S^1]\) stands for the class of the loop that runs once round, then
 		\(f_*[S^1] = 2[S^1]\).
@@ -629,7 +629,7 @@
 <Figure num="4.2.5" title="Forward and back" hint="Choose k · drag the fence φ round the circle Y">
 	<Contravariance />
 	{#snippet caption()}
-		The map \(z \mapsto z^k\) from a circle \(X\) to a circle \(Y\). While the point \(z\) goes round \(X\) once, its image goes round
+		The map \(\theta \mapsto k\theta\) from a circle \(X\) to a circle \(Y\), which multiplies every angle by \(k\). While a point goes round \(X\) once, its image goes round
 		\(Y\) \(k\) times: chains (gold) are pushed forward, \(f_*[S^1] = k[S^1]\). The fence \(\varphi\) on \(Y\) pulls back to \(|k|\) fences on
 		\(X\), all crossed with the sign of \(k\): measurements (teal) are pulled back, \(f^*[\varphi] = k[\varphi]\). The two arrows point in opposite
 		directions and agree on the pairing.
@@ -647,8 +647,7 @@
 <p>
 	Every arrow of the homology sequence has turned round, so the connecting map now <em>raises</em> the degree. It answers a natural question:
 	can a measurement on \(A\) be extended to all of \(X\)? Take a cocycle on \(A\), give the simplices outside \(A\) any values you like, and
-	apply \(\delta\). The result is \(0\) on \(A\), and its class in \(H^{k+1}(X, A)\) is the obstruction: it is \(0\) if and only if some
-	extension is a cocycle on \(X\).
+	apply \(\delta\). The result is \(0\) on \(A\), and its class in \(H^{k+1}(X, A)\) is the obstruction: it is \(0\) if and only if some extension is a cocycle on \(X\). (If \(\psi\) is an extension with \(\delta\psi = \delta\eta\), where \(\eta\) is \(0\) on \(A\), then \(\psi - \eta\) is still an extension, and its coboundary is \(0\).)
 </p>
 <p>
 	For example, let \(X\) be a filled triangle and \(A\) its rim. On the rim \(\mathbf 1_{[0,1]}\) is a cocycle, a fence across the loop. Now
@@ -795,8 +794,7 @@
 	<li>
 		\(\Ext(H_{k-1}(K), \Z)\) is a new construction, defined properly in <Ref to="big-picture/homological-algebra" />. Its task here is to turn
 		every \(\Z/n\) of \(H_{k-1}\) into a \(\Z/n\) one degree up, and to ignore the free part. For finitely generated groups three rules
-		compute it: \(\Ext(\Z, \Z) = 0\), \(\Ext(\Z/n, \Z) \cong \Z/n\), and \(\Ext\) of a direct sum is the direct sum. So
-		\(\Ext(H_{k-1}, \Z) \cong\) <strong>the torsion of \(H_{k-1}\)</strong>.
+		compute it: \(\Ext(\Z, \Z) = 0\), \(\Ext(\Z/n, \Z) \cong \Z/n\), and \(\Ext\) of a direct sum is the direct sum. So \(\Ext(H_{k-1}, \Z) \cong\) <strong>the torsion of \(H_{k-1}\)</strong>. Until we meet the definition, read \(\Ext(A, \Z)\) as shorthand for “the finite part of \(A\)”. Nothing in Part IV needs more.
 	</li>
 </ul>
 <p>In short:</p>
@@ -815,6 +813,7 @@
 <p>The theorem holds for any coefficient group \(G\). Put \(G\) in place of \(\Z\) wherever the measurements take their values:</p>
 \[ H^k(K; G) \;\cong\; \Hom\big(H_k(K), G\big) \;\oplus\; \Ext\big(H_{k-1}(K), G\big), \qquad \Ext(\Z/n, G) \cong G/nG. \]
 <p>
+	Here \(nG\) is the subgroup of all multiples \(n\cdot g\). For \(G = \Z\) the last formula gives \(\Z/n\) again, and for \(G = \R\), where one can divide by \(n\), it gives \(0\).
 	With \(G = \Z/2\) and \(K = \RP^2\): \(H^1 = \Hom(\Z/2, \Z/2) \oplus \Ext(\Z, \Z/2) = \Z/2\) and
 	\(H^2 = \Hom(0, \Z/2) \oplus \Ext(\Z/2, \Z/2) = \Z/2\), as we computed by hand. When the coefficients form a field \(F\), there is
 	also a version of the theorem that uses homology with coefficients in \(F\) itself; over a field every vector space is free, the
@@ -924,14 +923,13 @@
 
 <Exercise level={2} title="Tripling">
 	<p>
-		For \(f\colon S^1 \to S^1\), \(f(z) = z^3\), what are \(f_*\) on \(H_1 \cong \Z\) and \(f^*\) on \(H^1 \cong \Z\)? In the fence picture, how
-		many fences does one fence pull back to, and with which signs? What changes for \(f(z) = z^{-3}\)?
+		Let \(f\colon S^1 \to S^1\) triple every angle, \(\theta\mapsto3\theta\). What are \(f_*\) on \(H_1 \cong \Z\) and \(f^*\) on \(H^1 \cong \Z\)? In the fence picture, how
+		many fences does one fence pull back to, and with which signs? What changes for \(\theta\mapsto-3\theta\)?
 	</p>
 	{#snippet solution()}
 		<p>
-			\(f_*\) is multiplication by \(3\): the loop is wrapped three times around. One fence at angle \(\theta\) pulls back to the three points
-			with angles \(\theta/3 + 2\pi j/3\), each crossed positively, so \(f^*\) is multiplication by \(3\) too, and
-			\(\ip{f^*\varphi}{[S^1]} = 3 = \ip{\varphi}{f_*[S^1]}\). For \(z^{-3}\) the image runs the other way: still three preimage fences, each
+			\(f_*\) is multiplication by \(3\): the loop is wrapped three times around. Tripling an angle forgets thirds of a full turn, so three points, a third of a turn apart, land on the same place. One fence at angle \(\theta\) therefore pulls back to the three points with angles \(\theta/3 + 2\pi j/3\) (\(j = 0, 1, 2\)), each crossed positively, so \(f^*\) is multiplication by \(3\) too, and
+			\(\ip{f^*\varphi}{[S^1]} = 3 = \ip{\varphi}{f_*[S^1]}\). For \(-3\theta\) the image runs the other way: still three preimage fences, each
 			crossed negatively, and both maps are multiplication by \(-3\).
 		</p>
 	{/snippet}

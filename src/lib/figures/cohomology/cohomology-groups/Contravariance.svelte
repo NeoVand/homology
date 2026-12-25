@@ -23,7 +23,7 @@
 	const R = { x: 490, y: 175, r: 92 };
 	const at = (c: { x: number; y: number; r: number }, a: number, rr = c.r): [number, number] => [c.x + rr * Math.cos(a), c.y - rr * Math.sin(a)];
 
-	// preimages of the fence under z ↦ z^k: angles (θ + 2πj)/k
+	// preimages of the fence under θ ↦ kθ: angles (θ + 2πj)/k
 	const pre = $derived(k === 0 ? [] : Array.from({ length: Math.abs(k) }, (_, j) => (fenceAngle + 2 * Math.PI * j) / k));
 	const imgAngle = $derived(k * 2 * Math.PI * s);
 
@@ -124,7 +124,7 @@
 
 		<!-- forward arrow (chains) and backward arrow (measurements) -->
 		<path d="M 266 140 C 302 112, 338 112, 374 140" class="arr gold" marker-end="url(#arrow-gold)" />
-		<SvgTeX x={320} y={72 - 6 * (kz - 1)} tex={`f(z) = z^{${k}}`} size={16 * kz} color="var(--gold-bright)" w={140 * kz} h={28 * kz} />
+		<SvgTeX x={320} y={72 - 6 * (kz - 1)} tex={`\\theta \\mapsto ${k === 1 ? '' : k === -1 ? '-' : k}${k === 0 ? '' : '\\theta'}`} size={16 * kz} color="var(--gold-bright)" w={140 * kz} h={28 * kz} />
 		<!-- on a phone the two captions sit above and below the whole drawing, where there is room for larger text -->
 		<text x="320" y={kz > 1.2 ? 24 : 100} class="mini" class:big={kz > 1.2}>{t('chains push forward', 'زنجیرها جلو می‌روند')}</text>
 		<path d="M 374 212 C 338 240, 302 240, 266 212" class="arr teal" marker-end="url(#arrow-teal)" />

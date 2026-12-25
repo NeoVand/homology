@@ -701,7 +701,7 @@
 	Exchange rates multiply around a loop, and our test adds. The bridge between the two is the <dfn>logarithm</dfn>. It turns every positive
 	number \(x\) into a real number \(\ln x\), in such a way that multiplying becomes adding: \(\ln(xy) = \ln x + \ln y\). For example,
 	\(\ln 2 \approx 0.69\) and \(\ln 3 \approx 1.10\), and \(\ln 6 \approx 1.79\) is their sum. The logarithm of \(1\) is \(0\), because multiplying
-	by \(1\) changes nothing and neither does adding \(0\), and \(1\) is the only number whose logarithm is \(0\). Bigger numbers have positive
+	by \(1\) changes nothing and neither does adding \(0\), and \(1\) is the only number whose logarithm is \(0\). Dividing becomes subtracting: \(x = \frac xy\cdot y\), so \(\ln x = \ln\frac xy + \ln y\), and that says \(\ln\frac xy = \ln x - \ln y\). Bigger numbers have positive
 	logarithms, smaller ones negative. That is all we need to know about it. So “the rates around the loop multiply to \(1\)” says the same as
 	“their logarithms add up to \(0\)”.
 </p>
@@ -952,20 +952,18 @@
 </ul>
 <p>
 	Add the three lists and you get \(X\) back. Something else is worth checking, too. Call the sum of the squares of a flow its <em>energy</em>.
-	Then \(X\) has energy \(3^2+3^2+3^2+2^2+2^2 = 35\), the parts have \(8\), \(3\) and \(24\), and \(8 + 3 + 24 = 35\). That is Pythagoras: the
-	pieces are perpendicular to each other, so their squared lengths add, just as for the sides of a right-angled triangle.
+	Then \(X\) has energy \(3^2+3^2+3^2+2^2+2^2 = 35\), the parts have \(8\), \(3\) and \(24\), and \(8 + 3 + 24 = 35\). That is Pythagoras at work. On each edge \((a+b)^2 = a^2 + 2ab + b^2\), so the energies of two flows simply add when the products \(ab\), summed over all edges, give \(0\). Here they do: the gradient part times the curl part gives \(1 + 1 - 2 + 0 + 0 = 0\), and you can try the other two pairs. Lists of numbers with this property are called perpendicular, because for arrows in the plane it means <Ref to="prelude/toolkit" hash="perpendicular">a right angle</Ref>.
 </p>
 <p>
 	How are the heights found? At every vertex, subtract what flows out from what flows in. The swirl and the harmonic part are balanced
 	everywhere, so the gradient must take all the imbalance of \(X\) on itself: \(\delta f\) and \(X\) have the same “in minus out” at every vertex.
-	That is one equation per vertex. As a matrix, “in minus out” is \(\delta^{\mathsf T}\), so the equations read
+	That is one equation per vertex. As a matrix, “in minus out” is \(\delta^{\mathsf T}\): its row for the vertex \(v\) is the column of \(\delta\) for \(v\), with \(+1\) for every edge that arrives at \(v\) and \(-1\) for every edge that leaves. So the equations read
 	\(\delta^{\mathsf T}\delta f = \delta^{\mathsf T}X\). In our example the right-hand side is \((-4, 0, 4, 0)\), and the heights above solve them.
 	The matrix \(L = \delta^{\mathsf T}\delta\) is the <dfn>graph Laplacian</dfn>. It is easy to write down: on the diagonal stands the number of
 	edges at each vertex, and in row \(u\), column \(v\) stands \(-1\) whenever an edge joins \(u\) and \(v\).
 </p>
 <p>
-	None of this was special to our league. Put real numbers on the edges of any finite complex, and your labelling \(X\) splits into three
-	pieces, in only one way:
+	None of this was special to our league. Put real numbers on the edges of any finite complex, and your labelling \(X\) splits into three pieces, in only one way (we prove it in <Ref to="big-picture/horizons" hash="hodge-discrete" />; for now, take the league as evidence):
 </p>
 \[ X \;=\; \underbrace{\delta f}_{\text{gradient}} \;+\; \underbrace{X_{\text{curl}}}_{\text{swirls around filled triangles}} \;+\; \underbrace{X_{\text{harm}}}_{\text{circulation around the holes}}, \]
 <p>
@@ -983,7 +981,7 @@
 
 <KeyIdea title="The harmonic part is the obstruction">
 	<p>
-		If \(X\) is closed (it passes every local test), its curl part is zero, and \(X = \delta f + X_{\text{harm}}\). The harmonic part is then
+		If \(X\) is closed (it passes every local test), its curl part is zero. The reason is that a labelling times one swirl round a filled triangle, summed over the edges, is just the curl of the labelling on that triangle. So a closed labelling is perpendicular to every swirl, and has no swirl in it. Hence \(X = \delta f + X_{\text{harm}}\). The harmonic part is then
 		the best portrait of the obstruction: among all the labellings \(X + \delta g\) that you can reach from \(X\) by adding gradients, it is
 		the one with the least energy, spread out as evenly as possible. In the annulus of Figure 4.1.6 it is \(\tfrac13\) on every edge of the
 		two triangles and \(\pm\tfrac16\) on the edges between them: the jump of \(1\), shared out around the ring. The harmonic labellings
@@ -995,8 +993,7 @@
 	<p>
 		Hodge himself worked with smooth shapes and differential forms, which we meet two chapters from now. On a closed manifold on which lengths
 		can be measured, his theorem says what we have just seen here: every closed form differs from one harmonic form, and only one, by an exact
-		form. <Ref to="big-picture/horizons" /> takes it up. The discrete version you have just used is pure linear algebra, two least-squares
-		problems with the matrices \(\delta_0\) and \(\delta_1\), and you could program it in an afternoon.
+		form. <Ref to="big-picture/horizons" /> takes it up. The discrete version you have just used is pure linear algebra, two least-squares problems (find the heights, or the swirls, for which the sum of the squared errors is smallest) with the matrices \(\delta_0\) and \(\delta_1\), and you could program it in an afternoon.
 	</p>
 </Remark>
 
