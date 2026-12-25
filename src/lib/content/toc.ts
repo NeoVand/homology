@@ -74,7 +74,7 @@ const source: Part[] = [
 				title: 'Sets and Functions',
 				subtitle: 'Collections and the arrows between them',
 				blurb:
-					'Sets, subsets, products, and functions — injective, surjective, bijective — plus composition, images and preimages. The vocabulary everything else is written in.',
+					'Sets, subsets, products and functions (injective, surjective, bijective), plus composition, images and preimages. The vocabulary everything else is written in.',
 				prereqs: ['prelude/reading-math'],
 				minutes: 45
 			},
@@ -135,7 +135,7 @@ const source: Part[] = [
 				blurb:
 					'From distance to open sets to topological spaces; continuity as “no tearing”; homeomorphism, and why a coffee cup is a doughnut.',
 				prereqs: ['foundations/sets-and-functions'],
-				minutes: 55
+				minutes: 60
 			},
 			{
 				id: 'topology/gluing',
@@ -184,8 +184,8 @@ const source: Part[] = [
 				subtitle: 'V − E + F, and the first topological invariant',
 				blurb:
 					'Euler’s polyhedron formula, why V − E + F never changes under subdivision, χ = 2 − 2g, and the hint that a deeper theory is hiding underneath.',
-				prereqs: ['topology/simplicial-complexes'],
-				minutes: 40
+				prereqs: ['topology/simplicial-complexes', 'topology/manifolds'],
+				minutes: 50
 			}
 		]
 	},
