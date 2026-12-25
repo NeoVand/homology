@@ -6,28 +6,91 @@ proofs, colour semantics) holds in Persian too.
 
 ## 1. The voice
 
-The reader is a curious Persian speaker who may never have read mathematics in
-Persian before. Write as a good Iranian teacher would explain it at a table:
-clear, warm, exact.
+The reader is a curious Iranian who may never have read mathematics in Persian
+before. Write as a good teacher in Tehran would explain it across a table: clear,
+warm, exact, in the Persian people really use. The test is not “does this
+sentence say what the English says?” but “would an Iranian ever have said it
+this way?” A correct sentence that smells of English is a mistake.
 
-- **Rewrite, do not transpose.** Take in the whole English paragraph, then say
-  the same thing the way Persian says it. Persian puts the verb last, prefers
-  short clauses, and rarely needs the passive. Split long English sentences.
-  Turn asides between em dashes into commas, parentheses, or a sentence of
-  their own.
-- **Nothing lost, nothing added.** Every claim, number, hedge, link and joke of
-  the English is there; no new claim appears.
-- «شما» for the reader, «ما» for author and reader together. Written, not
-  colloquial, Persian: «می‌خواهیم», never «می‌خوایم». No stiff bureaucratic
-  words: «انجام دادن» not «به انجام رساندن», «است» not «می‌باشد», «باید» not
-  «می‌بایست», «برای» not «جهتِ», «دربارهٔ» not «پیرامون».
-- Avoid the marks of machine translation: «این یک … است که»، «به‌طور …ی»
-  adverbs in a row, «توسط» for the agent of a passive, «آن» repeated for *it*,
-  «می‌تواند … باشد» for *may be*, «یک» before every noun, «داشته باشید» for
-  *have*. Read the paragraph aloud: if no Persian speaker would say it, rewrite.
-- Idioms are replaced by a Persian idiom or said plainly. Wordplay that depends
-  on English is explained in a few words or replaced.
-- Examples stay the same. Units are metric already.
+**How to write a paragraph.** Read the whole English paragraph. Say to yourself, in
+one line, what it is *for*. Put the English away. Now explain that thing to a
+friend, in Persian, and write down what you said, tidied up. Only then go back to
+the English and check that no claim, number, hedge, link or formula is missing.
+Never start from an existing translation and polish it: its skeleton is English
+and will show through.
+
+- **Nothing lost, nothing added** in mathematics: every claim, number, condition,
+  link and formula of the English is there. But sentences may be split, joined and
+  put in another order, asides may move, and an image, a joke or an everyday example
+  that does not live in Persian is replaced by one that does.
+- **The register** is *written, but spoken in spirit*: full verb forms («می‌خواهیم»,
+  never «می‌خوایم»; «را», never «رو»), with everyday words and everyday syntax. «شما» for the
+  reader, «ما» for author and reader together. Not newspaper, not a legal text, not
+  a poem, and not chat slang either.
+- **Everyday word first:** اولین (نخستین) · بین (میان) · سؤال، جواب (پرسش، پاسخ) · شروع، آخر (آغاز،
+  پایان) · وقتی (هنگامی که) · ولی/اما · چون (زیرا) · مثل (مانند، همچون) · درست کردن، ساختن (پدید
+  آوردن) · جمع کردن (گرد آوردن) · دورِ (گردِ، گرداگردِ) · حساب کردن · فهمیدن، پیدا کردن (آشکار ساختن) · غیرممکن
+  (ناممکن) · هیچ‌وقت (هرگز) · یکی، مثل هم (یکسان) · به درد خوردن، به کار آمدن · کم‌کم · همین‌طور ·
+  فوراً (بی‌درنگ) · کامپیوتر (رایانه) · گوشی (تلفن) · سایت (وبگاه) · می‌گویند (می‌نامند). The word in brackets
+  is not forbidden; it is simply not the first choice.
+- **Verbs, not nouns.** «برای اینکه ثابت کنیم», not «برای اثباتِ اینکه … نیاز به … داریم»; «وقتی حلقه جمع
+  شود», not «با جمع شدنِ حلقه». A chain of three ezafes is a sentence waiting to be split.
+- **Let Persian lead with what matters.** «یک دور کامل که می‌زنند، می‌بینند سر جای اولشان هستند.» Use the
+  small words that make Persian flow: که، هم، دیگر، تازه، حالا، پس، خب، البته، یعنی، راستش — with a light hand.
+- **People and things.** In Persian people learn, promise, refuse and complain; mathematics,
+  games, formulas and chapters mostly do not. «در این فصل … می‌سازیم», not «این فصل … می‌سازد». A
+  spaceship does not *live* on a doughnut and a surface does not *refuse* to be built.
+- **Metaphors.** If the English image is alive in Persian, keep it. If not («turn the
+  crank», «payoff», «in disguise», «machine», «the heart of», «comes for free», «lives in»,
+  «buys us», «the story of»), say what it means: «ابزار», «نتیجه», «در واقع همان … است», «خودبه‌خود به
+  دست می‌آید».
+- **Marks of translation to weed out:** «این یک … است که» · «یک» before every noun · «آن» for every *it* ·
+  «به‌طور …ی» in a row · «می‌تواند … باشد» for *may be* · «توسط» · «داشته باشید» for *have* · «از این رو» · «در حالی که»
+  for a mild *while* · «معلوم می‌شود که» for every *it turns out* · «درست همان … که» · «چیزی که … است این است که» · «نه …،
+  بلکه …» in every second paragraph · «به شمار می‌آید» · «در کار است» · «به دست می‌دهد» · «جان به در می‌برد» for
+  *survives* · «گفتنی است» · «شایان ذکر است».
+- **Definitions, theorems and proofs** are exact and sober, in the wording Iranian textbooks
+  use: «فرض کنید … باشد.»، «… را … می‌گوییم اگر …»، «اگر و تنها اگر»، «برای هر … یک … وجود دارد که …»، «حکم ثابت شد.». Here
+  too short sentences win.
+- **Read it aloud, without the English.** If you stumble, or can hear the English sentence
+  behind it, write it again.
+
+Four real passages, before and after:
+
+> *Nobody here is confused about the straw. They are disagreeing about the word. Everyday English uses “hole” for several
+> different things: a dent (the inside of a cup), a tunnel (through a bead) … A word that means five things cannot be counted.*
+>
+> ✗ هیچ‌یک از این آدم‌ها دربارهٔ نی اشتباه نمی‌کند. اختلافشان بر سر واژه است. در زبان روزمره «سوراخ» به چند چیز متفاوت گفته می‌شود: یک گودی (درونِ فنجان)، یک تونل (درونِ مهرهٔ تسبیح) … واژه‌ای را که پنج معنا دارد نمی‌شود شمرد.
+>
+> ✓ هیچ‌کدام از این آدم‌ها در شناختنِ نی مشکلی ندارند؛ دعوا سرِ کلمهٔ «سوراخ» است. ما هر روز به چند چیزِ کاملاً متفاوت می‌گوییم سوراخ: سوراخِ موش ته دارد، سوراخِ سوزن از دو طرف باز است، سوراخِ نمکدان به یک فضای خالی می‌رسد، سوراخِ جوراب یعنی پارگی، و سوراخ‌های پنیر حباب‌هایی‌اند که داخلش گیر افتاده‌اند. تا ندانیم منظورمان کدام است، شمردن هم معنی ندارد.
+>
+> (Nobody in Iran calls the inside of a cup a «سوراخ». The five kinds stay; the examples become Iranian.)
+
+> *So where is the mistake? Not on any step. It lives in the loop, in the courtyard the stairs go round.*
+>
+> ✗ پس اشتباه کجاست؟ روی هیچ پله‌ای نیست. در طوقه است، در حیاطی که پله‌ها دورش می‌گردند.
+>
+> ✓ پس کجای کار می‌لنگد؟ ایراد در هیچ‌کدام از پله‌ها نیست؛ در این است که پلکان دور می‌زند و به خودش می‌رسد.
+
+> *The machine is already assembled: … What we have not yet done is turn the crank. … Once that line makes sense in pictures,
+> the rest is payoff.*
+>
+> ✗ ماشین از پیش سرِ هم شده است: … کاری که هنوز نکرده‌ایم این است که دستهٔ ماشین را بچرخانیم. … همین که این یک سطر را با تصویر بفهمید، باقیِ کار برداشت محصول است.
+>
+> ✓ ابزارش را از فصل ۳.۲ داریم: … حالا وقتش است که از این ابزار کار بکشیم. … همین یک خط را که با شکل بفهمید، قسمتِ سختِ کار تمام شده است.
+
+> *The quotient topology on X/∼ declares a set U open exactly when its preimage is open in X.*
+>
+> ✗ توپولوژی خارج‌قسمتی مجموعهٔ U را درست وقتی باز می‌داند که پیش‌نگاره‌اش در X باز باشد.
+>
+> ✓ توپولوژی را این‌طور تعریف می‌کنیم: مجموعهٔ U باز است اگر و تنها اگر پیش‌نگاره‌اش در X باز باشد.
+
+Chapter 0.1 (`prelude/shape-of-a-question`) is the model for the voice of the whole edition.
+
+**Words of the interface**, the same in every figure: با کشیدن بچرخانید (*drag to rotate*) · پخش کنید یا
+لغزنده را بکشید (*play or scrub*) · روی … بزنید (*click / tap*) · نشانگر را روی … ببرید یا رویش بزنید (*hover or tap*) · از نو
+(*reset*) · بعدی، قبلی · نشان بده / پنهان کن → as a label «نمایشِ …» · یک … انتخاب کنید · امتحان کنید · جواب (*solution*) ·
+راهنمایی (*hint*).
 
 ## 2. Spelling and typography
 
@@ -89,11 +152,11 @@ Use exactly these words, in chapters, figures and glossary alike:
 | homology / cohomology | همولوژی / کوهمولوژی |
 | chain, cycle, boundary | زنجیر، دور، مرز |
 | a loop bounds (is a boundary); bounds nothing | مرزِ … است؛ مرزِ هیچ چیز نیست |
-| hole; void (2-dimensional hole); opening | حفره؛ کاواک؛ دهانه |
+| hole; void (2-dimensional hole); opening | حفره؛ محفظه؛ دهانه |
 | rim (of a region); loose end | لبه؛ سرِ آزاد |
 | closed walk; parity test | گشتِ بسته؛ آزمون زوجیت |
 | cycle space; fundamental cycle; cycle rank | فضای دورها؛ دور بنیادی؛ رتبهٔ دوری |
-| meridian, longitude (loops on a torus) | نصف‌النهار، طوقهٔ طولی |
+| meridian, longitude (loops on a torus) | نصف‌النهار، حلقهٔ طولی |
 | null-homologous; mod 2 | همولوگ با صفر؛ به پیمانهٔ ۲ |
 | boundary operator (map); boundary matrix | عملگر مرزی (نگاشت مرزی)؛ ماتریس مرزی |
 | head / tail (of an edge); integer chain | انتها / ابتدا؛ زنجیر با ضرایب صحیح |
@@ -135,7 +198,7 @@ Use exactly these words, in chapters, figures and glossary alike:
 | no-retraction theorem; Lefschetz number | قضیهٔ نبودِ درون‌بری؛ عدد لفشتز |
 | antipodal map; reflection; rotation | نگاشت متقاطر؛ بازتاب؛ دوران |
 | tangent vector field; hairy ball; cowlick | میدان برداری مماس؛ توپ مودار؛ گردابِ مو |
-| Jordan curve; inside, outside | خم ژوردان؛ درون، بیرون |
+| Jordan curve; inside, outside | منحنی ژوردان؛ داخل، بیرون |
 | commutator subgroup; homology sphere | زیرگروه جابه‌جاگرها؛ کرهٔ همولوژی |
 | cat map; Hopf fibration | نگاشت گربه؛ تاربندی هوپف |
 | connecting map; excision | هم‌ریختی رابط؛ برش |
@@ -179,7 +242,7 @@ Use exactly these words, in chapters, figures and glossary alike:
 | clock arithmetic; congruent | حساب ساعت؛ هم‌نهشت |
 | gcd; divides; divisor | بزرگ‌ترین مقسوم‌علیه مشترک؛ عاد می‌کند؛ مقسوم‌علیه |
 | up to isomorphism; renaming | با تقریبِ یک‌ریختی؛ نام‌گذاریِ دوباره |
-| coefficient; field; ring; module | ضریب؛ میدان؛ حلقه؛ مدول |
+| coefficient; field; ring; module | ضریب؛ میدان؛ حلقه؛ مدول (a ring is not a loop: at its first use in a chapter write «حلقهٔ جبری (ring)» and say so in half a line; afterwards «حلقهٔ کوهمولوژی»، «حلقهٔ چندجمله‌ای») |
 | **Linear algebra** | |
 | vector, vector space, subspace; scalar | بردار، فضای برداری، زیرفضا؛ اسکالر |
 | linear combination; coordinates (one: coordinate); standard basis | ترکیب خطی؛ مختصات (تکی: مختصه)؛ پایهٔ استاندارد |
@@ -229,14 +292,16 @@ Use exactly these words, in chapters, figures and glossary alike:
 | up to …; declare the same | با چشم‌پوشی از …، با تقریبِ یک‌ریختی (هموتوپی)؛ یکی اعلام کردن |
 | generated equivalence relation | رابطهٔ هم‌ارزیِ تولیدشده |
 | constant on classes; factors through | ثابت روی رده‌ها؛ از راه … تجزیه می‌شود |
-| collapse (a pile to a point; a subspace A) | فشردن؛ فروکاستن |
+| collapse (a pile to a point; a subspace A) | یک نقطه کردن، به یک نقطه جمع کردن |
 | parity; witness; shortcut | زوجیت؛ شاهد؛ میان‌بُر |
 | countable / uncountable | شمارا / ناشمارا |
 | statement, theorem, proposition, lemma, corollary | گزاره، قضیه، گزاره، لم، نتیجه |
 | proof; conjecture; axiom; counterexample | اثبات؛ حدس؛ اصل موضوع؛ مثال نقض |
 | implication, converse, contrapositive | استلزام، عکس، عکس نقیض |
 | contradiction | تناقض |
-| if and only if | اگر و تنها اگر |
+| if and only if; exactly when (in statements) | اگر و تنها اگر |
+| curve; surface; level; word | منحنی؛ سطح؛ مرتبه، تراز (never سطح)؛ کلمه |
+| impossible; possible | غیرممکن؛ ممکن |
 | **Topology** | |
 | topological space; open, closed set | فضای توپولوژیک؛ مجموعهٔ باز، بسته |
 | neighbourhood; interior, closure | همسایگی؛ درون، بستار |
@@ -257,27 +322,27 @@ Use exactly these words, in chapters, figures and glossary alike:
 | contractible; retraction, retract | انقباض‌پذیر؛ درون‌بری، درون‌بر |
 | deformation retraction; deformation retract | درون‌بری دگردیسی؛ درون‌بر دگردیسی |
 | path-homotopic; null-homotopic; homotopy type | هموتوپِ مسیری؛ هموتوپ با ثابت؛ نوع هموتوپی |
-| path; loop; base point | مسیر؛ طوقه؛ نقطهٔ پایه |
+| path; loop; base point | مسیر؛ حلقه (at the definition in 2.3: «حلقه (loop؛ در کتاب‌های درسی «طوقه»)»)؛ نقطهٔ پایه |
 | concatenation; reparametrization | الحاق؛ بازپارامترسازی |
 | winding number; degree | عدد پیچش؛ درجه |
 | fundamental group; simply connected | گروه بنیادی؛ همبند ساده |
-| abelianization; exponent sum; reduced word | آبلی‌سازی؛ جمع نماها؛ واژهٔ کاهیده |
+| abelianization; exponent sum; reduced word | آبلی‌سازی؛ جمع نماها؛ کلمهٔ کاهیده |
 | Wirtinger presentation; lasso; van Kampen | نمایش ویرتینگر؛ کمند؛ فان کامپن |
-| great circle; space-filling curve | دایرهٔ عظیمه؛ خم فضاپُرکن |
+| great circle; space-filling curve | دایرهٔ عظیمه؛ منحنی فضاپُرکن |
 | covering space; lift | فضای پوششی؛ ترفیع |
 | gluing; embedding; immersion | چسباندن؛ نشاندن؛ غوطه‌وری |
 | wedge sum; cone; suspension | جمع گوه‌ای؛ مخروط؛ تعلیق |
-| to collapse a subspace (to a point) | فروکاستن (به یک نقطه) |
-| gluing diagram; edge word; corner class | نمودار چسباندن؛ واژهٔ یال‌ها؛ ردهٔ گوشه‌ها |
-| double curve; triple point; pinch point | خم دوتایی؛ نقطهٔ سه‌تایی؛ نقطهٔ نیشگون |
-| Boy’s surface; cross-cap; figure eight | رویهٔ بوی؛ کلاهک ضربدری؛ هشتِ لاتین |
+| to collapse a subspace (to a point) | (زیرفضا را) به یک نقطه جمع کردن |
+| gluing diagram; edge word; corner class | نمودار چسباندن؛ کلمهٔ ضلع‌ها؛ ردهٔ گوشه‌ها |
+| double curve; triple point; pinch point | منحنی دوتایی؛ نقطهٔ سه‌تایی؛ نقطهٔ نیشگون |
+| Boy’s surface; cross-cap; figure eight | سطح بوی؛ کلاهک ضربدری؛ هشتِ لاتین |
 | one-sided; opposite (antipodal) points | یک‌رویه؛ نقطه‌های روبه‌رو |
-| rim; edge (of a polygon); corner | لبه؛ یال؛ گوشه |
+| rim; side (edge) of a polygon; corner | لبه؛ ضلع؛ گوشه (یال is an edge of a graph, a complex or a solid) |
 | gold, teal, rose, violet, blue, green, red (the book’s colours) | طلایی، فیروزه‌ای، صورتی، بنفش، آبی، سبز، سرخ |
 | sphere, ball, disk, circle, annulus, cylinder | کره، گوی، قرص، دایره، تاج دایره، استوانه |
 | torus, Klein bottle, Möbius band, projective plane | چنبره، بطری کلاین، نوار موبیوس، صفحهٔ تصویری |
-| surface; manifold; boundary (of one) | رویه؛ خمینه؛ مرز |
-| chart, atlas, transition map | کارت، اطلس، تابع گذار |
+| surface; manifold; boundary (of one) | سطح؛ خمینه؛ مرز |
+| chart, atlas, transition map | نقشه، اطلس، تابع گذار (at the definition: «نقشه (chart؛ در بعضی کتاب‌ها «کارت»)») |
 | smooth; tangent space | هموار؛ فضای مماس |
 | orientable, orientation, oriented | جهت‌پذیر، جهت، جهت‌دار |
 | connected sum; genus; handle | جمع همبند؛ گونه؛ دسته |
@@ -287,9 +352,9 @@ Use exactly these words, in chapters, figures and glossary alike:
 | level set (regular); implicit function theorem | مجموعهٔ تراز (منظم)؛ قضیهٔ تابع ضمنی |
 | differential; Jacobian; coordinate velocity | دیفرانسیل؛ ژاکوبی؛ سرعت مختصاتی |
 | non-orientable; oriented atlas | جهت‌ناپذیر؛ اطلس جهت‌دار |
-| orientation-reversing loop; two-sided | طوقهٔ جهت‌برگردان؛ دورویه |
+| orientation-reversing loop; two-sided | حلقهٔ جهت‌برگردان؛ دورویه |
 | stereographic projection; inversion | تصویر گنج‌نگاشتی؛ انعکاس |
-| classification (of surfaces); smooth structure | رده‌بندی (رویه‌ها)؛ ساختار هموار |
+| classification (of surfaces); smooth structure | رده‌بندی (سطح‌ها)؛ ساختار هموار |
 | Whitney embedding theorem; separation theorem | قضیهٔ نشاندن ویتنی؛ قضیهٔ جداسازی |
 | simplex, face, vertex, edge | سادک، وجه، رأس، یال |
 | triangle, tetrahedron, polyhedron | مثلث، چهاروجهی، چندوجهی |
@@ -311,9 +376,9 @@ Use exactly these words, in chapters, figures and glossary alike:
 | **Cohomology and geometry** | |
 | differential form, `\(k\)`-form | فرم دیفرانسیل، `\(k\)`-فرم |
 | wedge product; exterior derivative | ضرب گوه‌ای؛ مشتق خارجی |
-| height function; climb; loop sum | تابع ارتفاع؛ صعود؛ مجموعِ دور طوقه (not «دور حلقه») |
+| height function; climb; loop sum | تابع ارتفاع؛ صعود؛ مجموعِ دور حلقه (not «دور حلقه») |
 | edge labelling; discrete gradient; gradient test | برچسب‌گذاریِ یال‌ها؛ گرادیان گسسته؛ آزمون گرادیان |
-| fundamental loop; spanning forest; mismatch | طوقهٔ بنیادی؛ جنگل فراگیر؛ ناهمخوانی |
+| fundamental loop; spanning forest; mismatch | حلقهٔ بنیادی؛ جنگل فراگیر؛ ناهمخوانی |
 | Kirchhoff’s voltage law; discrete Stokes theorem | قانون ولتاژ کیرشهف؛ قضیهٔ استوکسِ گسسته |
 | locally constant; curl-free; local test | موضعاً ثابت؛ بی‌کرل؛ آزمون موضعی |
 | contour line; tick (of a fence); bump; cliff | خط تراز؛ خار؛ برآمدگی؛ پرتگاه |
@@ -358,7 +423,7 @@ Use exactly these words, in chapters, figures and glossary alike:
 | index of a zero; source, sink, saddle, dipole, monkey saddle | شاخصِ صفر؛ چشمه، چاه، زین، دوقطبی، زینِ میمون |
 | turning number; total turning; normal line, normal curvature | عدد چرخش؛ چرخش کل؛ خط قائم، انحنای قائم |
 | principal, Gaussian, total curvature; geodesic; angle excess | انحناهای اصلی، انحنای گاوسی، انحنای کل؛ ژئودزیک؛ مازاد زاویه |
-| Euler class; first Chern class; Chern number; Chern–Weil theory | ردهٔ اویلر؛ نخستین ردهٔ چرن؛ عدد چرن؛ نظریهٔ چرن–وِی |
+| Euler class; first Chern class; Chern number; Chern–Weil theory | ردهٔ اویلر؛ ردهٔ اولِ چرن؛ عدد چرن؛ نظریهٔ چرن–وِی |
 | complex, tautological line bundle; obstruction cocycle | کلاف خطیِ مختلط، کلاف توتولوژیک؛ هم‌دورِ مانع |
 | phase; wavefunction; vector potential; magnetic monopole | فاز؛ تابع موج؛ پتانسیل برداری؛ تک‌قطبیِ مغناطیسی |
 | Dirac quantisation; Berry phase, curvature; quantum Hall effect; topological insulator | کوانتشِ دیراک؛ فاز، انحنای بِری؛ اثر کوانتومیِ هال؛ عایق توپولوژیکی |
@@ -373,10 +438,10 @@ Use exactly these words, in chapters, figures and glossary alike:
 | writhe; kink; alternating; chiral / amphichiral | پیچ‌وتاب؛ پیچ؛ متناوب؛ دست‌سان / نادست‌سان |
 | prime, torus, wild knot; split link; tangle | گرهِ اول، چنبره‌ای، وحشی؛ پیوند گسسته؛ تنیده |
 | Kauffman bracket; state; smoothing; cube of resolutions | کروشهٔ کافمن؛ حالت؛ هموارسازی؛ مکعبِ هموارسازی‌ها |
-| skein relation; Seifert surface, matrix, circles | رابطهٔ اسکین (کلاف is a bundle)؛ رویه، ماتریس، دایره‌های زایفرت |
+| skein relation; Seifert surface, matrix, circles | رابطهٔ اسکین (کلاف is a bundle)؛ سطح، ماتریس، دایره‌های زایفرت |
 | closure (of a braid); pure braid; Markov moves | بستار؛ گیس محض؛ حرکت‌های مارکوف |
 | bigraded; graded Euler characteristic; categorification | دومدرج؛ مشخصهٔ اویلرِ مدرج؛ رسته‌ای‌سازی |
-| Seifert surface; mirror image; colouring | رویهٔ زایفرت؛ تصویر آینه‌ای؛ رنگ‌آمیزی |
+| Seifert surface; mirror image; colouring | سطح زایفرت؛ تصویر آینه‌ای؛ رنگ‌آمیزی |
 | **Persistence** | |
 | persistent homology; persistence | همولوژی پایا؛ پایایی |
 | barcode; persistence diagram; filtration | بارکد؛ نمودار پایایی؛ پالایش |
@@ -396,13 +461,13 @@ Use exactly these words, in chapters, figures and glossary alike:
 | **Sheaves and covers** | |
 | open cover; piece; overlap; refinement | پوشش باز؛ تکه؛ هم‌پوشانی؛ تظریف |
 | nerve theorem; Leray cover; paracompact | قضیهٔ عصب؛ پوشش لوره؛ پیرافشرده |
-| Čech cochain, coboundary; cocycle condition; loop test | هم‌زنجیر چِک، عملگر هم‌مرزی چِک؛ شرط هم‌دوری؛ آزمون طوقه |
+| Čech cochain, coboundary; cocycle condition; loop test | هم‌زنجیر چِک، عملگر هم‌مرزی چِک؛ شرط هم‌دوری؛ آزمون حلقه |
 | presheaf, sheaf; section; global section | پیش‌بافه، بافه؛ مقطع؛ مقطع سراسری |
 | restriction map; stalk; germ | نگاشت تحدید؛ ساقه؛ جوانه |
 | locality axiom; gluing axiom | اصل موضعی بودن؛ اصل چسباندن |
 | locally constant; constant sheaf; orientation sheaf | موضعاً ثابت؛ بافهٔ ثابت؛ بافهٔ جهت‌ها |
 | cellular sheaf; sheaf Laplacian; heat equation | بافهٔ سلولی؛ لاپلاسی بافه؛ معادلهٔ گرما |
-| monodromy; branch; sheet; Riemann surface | مونودرومی؛ شاخه؛ برگ؛ رویهٔ ریمانی |
+| monodromy; branch; sheet; Riemann surface | مونودرومی؛ شاخه؛ برگ؛ سطح ریمانی |
 | sensor; altimeter; offset; arbitrage; rescaling; consensus | حسگر؛ ارتفاع‌سنج؛ اختلاف؛ آربیتراژ؛ تغییر مقیاس؛ اجماع |
 | **Categories** | |
 | category, object, morphism (arrow) | رسته، شیء، ریختار (پیکان) |
@@ -426,10 +491,13 @@ Use exactly these words, in chapters, figures and glossary alike:
 | homotopy group; Eilenberg–MacLane space; spectrum; Hopf invariant | گروه هموتوپی؛ فضای آیلنبرگ–مک‌لین؛ طیف؛ ناوردای هوپف |
 | circular coordinates; persistent cohomology | مختصات دایره‌ای؛ کوهمولوژی پایا |
 | topological complexity; configuration space; robot | پیچیدگی توپولوژیکی؛ فضای پیکربندی؛ ربات |
-| computer; computer science | رایانه؛ علوم کامپیوتر (the usual name of the field) |
+| computer; computer science | کامپیوتر؛ علوم کامپیوتر |
 | TQFT; gauge theory; index theorem | نظریهٔ میدان‌های کوانتومیِ توپولوژیکی؛ نظریهٔ پیمانه‌ای؛ قضیهٔ شاخص |
 | étale cohomology; Riemann–Roch; standard conjectures | کوهمولوژی اِتال؛ قضیهٔ ریمان–روخ؛ حدس‌های استاندارد |
 | knot Floer homology; rising sea; HodgeRank | همولوژی فلورِ گره؛ دریایی که بالا می‌آید؛ HodgeRank (Latin) |
+
+Words of the first edition that are no longer used: طوقه، رویه (surface)، خم (curve)، واژه (word; «واژه‌نامه» stays)، کاواک،
+کارت، رایانه، فروکاستن. `scripts/persian.mjs` reports them.
 
 *Statement* in the logical sense is «گزاره»; where a chapter also uses
 *proposition* for a minor theorem, the callout label tells them apart.

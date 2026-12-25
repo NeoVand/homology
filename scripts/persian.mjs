@@ -36,6 +36,13 @@ const rules = [
 	[/[\u0621-\u06D3]  +[\u0621-\u06D3]/, 'double space'],
 	[new RegExp(`${B}(?:می${Z}باش(?:د|ند)|می${Z}بایست|بایستی|توسط|پیرامونِ?)${E}`), 'stiff word (see “The voice”)'],
 	[new RegExp(`${B}آن${Z}گاه${E}`), 'write آنگاه, joined'],
+	[new RegExp(`${B}طوقه(?!»)`), 'loop is حلقه'],
+	[new RegExp(`${B}رویه(?:ٔ|${Z}ای|${Z}ها|ای)?${E}`), 'surface is سطح'],
+	[new RegExp(`${B}خم(?:ی|${Z}ها|ِ)?${E}(?! ?(?:کرد|کن|ش|می|نمی|و ))`), 'curve is منحنی'],
+	[new RegExp(`${B}واژه(?!${Z}نامه)`), 'word is کلمه'],
+	[new RegExp(`${B}(?:کاواک|رایانه|وبگاه|درس${Z}نامه)|${B}فروکاس`), 'word of the first edition (see “Terms”)'],
+	[new RegExp(`${B}درست وقتی${E}`), 'exactly when: اگر و تنها اگر, or «فقط وقتی … که»'],
+	[new RegExp(`${B}(?:هنگامی که|به شمار می${Z}(?:آی|رو)|جان به در|از این رو${E}|بدین|این${Z}گونه|چنین است که|گفتنی است|شایان)`), 'stiff phrase (see “The voice”)'],
 	[/[\u200e\u200f]/, 'stray direction mark'],
 	[new RegExp(`${Z}(?=[\\s،؛؟.!:»)]|$)|(?<=\\s)${Z}`), 'half-space at the edge of a word']
 ];
