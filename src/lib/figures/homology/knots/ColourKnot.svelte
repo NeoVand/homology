@@ -108,7 +108,7 @@
 </script>
 
 <div class="ck">
-	<svg viewBox="0 0 {W} {H}" role="img" aria-label={t('A knot diagram whose arcs are coloured; each crossing is marked with a tick if its colours obey the rule and a cross if not.', 'نمودار گرهی با کمان‌های رنگ‌شده؛ هر تقاطعی که رنگ‌هایش قاعده را رعایت کنند تیک خورده است و بقیه ضربدر.')}>
+	<svg viewBox="0 0 {W} {H}" role="img" aria-label={t('A knot diagram whose arcs are coloured; each crossing is marked with a tick if its colours obey the rule and a cross if not.', 'نمودارِ یک گره با کمان‌های رنگی. هر تقاطعی که رنگ‌هایش با قانون بخوانند تیک دارد و بقیه ضربدر.')}>
 		{#each d.arcs as a, i (i)}
 			<path d={pathOf(a.pts, false, fit.k, fit.ox, fit.oy)} class="halo" />
 			<g
@@ -139,13 +139,13 @@
 	<p class="read ui" aria-live="polite">
 		{#if isFa()}
 			{#if broken}
-				<span class="bad">{broken === 1 ? 'یک تقاطع' : `${num(broken)} تقاطع`} قاعده را رعایت نمی‌کند</span>: دو برابرِ کمان رویی باید به پیمانهٔ {num(p)} با مجموع
-				دو کمان زیری برابر باشد.
+				<span class="bad">{broken === 1 ? 'یک تقاطع' : `${num(broken)} تقاطع`} با قانون نمی‌خواند</span>: به پیمانهٔ {num(p)}، دو برابرِ کمانِ رویی باید با جمعِ دو
+				کمانِ زیری یکی باشد.
 			{:else if used === 1}
-				همهٔ تقاطع‌ها درست‌اند، ولی با یک رنگ جای تعجب نیست.
-				{#if basis.length === 1}این نمودار با {num(p)} رنگ <strong>فقط</strong> همان {num(p)} رنگ‌آمیزیِ تک‌رنگ را دارد.{/if}
+				همهٔ تقاطع‌ها قبول‌اند. البته با یک رنگ، هنری هم نکرده‌ایم.
+				{#if basis.length === 1}این نمودار با {num(p)} رنگ <strong>فقط</strong> همان {num(p)} رنگ‌آمیزیِ یک‌رنگ را دارد.{/if}
 			{:else}
-				<span class="good">یک رنگ‌آمیزی با {num(used)} رنگ.</span> این گره با {num(p)} رنگ روی‌هم {num(total)} رنگ‌آمیزی دارد: {num(p)} تا تک‌رنگ و
+				<span class="good">یک رنگ‌آمیزی با {num(used)} رنگ.</span> این گره با {num(p)} رنگ روی هم {num(total)} رنگ‌آمیزی دارد: {num(p)} تا یک‌رنگ و
 				{num(total - p)} تای دیگر.
 			{/if}
 		{:else if broken}
@@ -165,13 +165,13 @@
 			<p class="ui small">
 				{t(
 					`One row per crossing, one column per arc; a colouring is a column of colours that every row turns into a multiple of ${p}:`,
-					`برای هر تقاطع یک سطر و برای هر کمان یک ستون؛ رنگ‌آمیزی ستونی از رنگ‌هاست که هر سطر آن را به مضربی از ${num(p)} تبدیل کند:`
+					`هر تقاطع یک سطر است و هر کمان یک ستون. رنگ‌آمیزی یعنی ستونی از رنگ‌ها که حاصلش با هر سطر مضربی از ${num(p)} شود:`
 				)}
 			</p>
 			<TeX tex={eqTeX} display />
 			<p class="ui small">
 				{#if isFa()}
-					جواب‌هایش فضایی با بُعد {num(basis.length)} روی <TeX tex={`\\Z/${p}`} /> می‌سازند، پس <TeX tex={`${p}^{${basis.length}} = ${total}`} /> رنگ‌آمیزی هست.
+					جواب‌ها فضایی با بُعد {num(basis.length)} روی <TeX tex={`\\Z/${p}`} /> می‌سازند، پس <TeX tex={`${p}^{${basis.length}} = ${total}`} /> رنگ‌آمیزی داریم.
 				{:else}
 					Its solutions form a space of dimension {basis.length} over ℤ/{p}, so there are {p}<sup>{basis.length}</sup> = {total} colourings.
 				{/if}
@@ -199,7 +199,7 @@
 			<Button active={showEq} onclick={() => (showEq = !showEq)}>{t('Equations', 'معادله‌ها')}</Button>
 		</div>
 	</div>
-	{#if valid && used > 1}<span class="sr-only">{t('valid', 'معتبر')}</span>{/if}
+	{#if valid && used > 1}<span class="sr-only">{t('valid', 'قبول')}</span>{/if}
 </div>
 
 <style>

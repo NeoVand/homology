@@ -80,7 +80,7 @@
 	const moves = [
 		{ n: 'I', what: () => t('a kink comes undone', 'یک پیچ باز می‌شود'), before: 1, after: 0, make: (e: number) => kink(e) },
 		{ n: 'II', what: () => t('two strands slide apart', 'دو رشته از هم جدا می‌شوند'), before: 2, after: 0, make: (e: number) => slide(1.55 * (1 - e)) },
-		{ n: 'III', what: () => t('a strand slides across a crossing', 'رشته‌ای از روی تقاطع می‌گذرد'), before: 3, after: 3, make: (e: number) => across(-0.78 + 1.56 * e) }
+		{ n: 'III', what: () => t('a strand slides across a crossing', 'رشته‌ای از روی یک تقاطع رد می‌شود'), before: 3, after: 3, make: (e: number) => across(-0.78 + 1.56 * e) }
 	];
 	const colours = ['var(--gold-bright)', 'var(--teal)', 'var(--violet)'];
 	const drawn = $derived(moves.map((m) => drawStrands(m.make(phase), 0.15)));
@@ -96,7 +96,7 @@
 			{@const d = drawn[i]}
 			<div class="panel">
 				<p class="head ui"><span class="num">{m.n}</span><span class="what">{m.what()}</span></p>
-				<svg viewBox="-1.65 -1.65 3.3 3.3" role="img" aria-label={t(`Reidemeister move ${m.n}: ${m.what()}. ${words(d.crossings.length)} now; ${m.before} before the move, ${m.after} after.`, `حرکت ${m.n} رایدمایستر: ${m.what()}. اکنون ${words(d.crossings.length)}؛ تعداد تقاطع‌ها پیش از حرکت ${num(m.before)} و پس از آن ${num(m.after)}.`)}>
+				<svg viewBox="-1.65 -1.65 3.3 3.3" role="img" aria-label={t(`Reidemeister move ${m.n}: ${m.what()}. ${words(d.crossings.length)} now; ${m.before} before the move, ${m.after} after.`, `حرکت ${m.n} رایدمایستر: ${m.what()}. حالا ${words(d.crossings.length)}. تعداد تقاطع‌ها قبل از حرکت ${num(m.before)} و بعد از آن ${num(m.after)}.`)}>
 					<defs>
 						<radialGradient id="{uid}-{i}-fade">
 							<stop offset="0.7" stop-color="#fff" />
@@ -130,8 +130,8 @@
 	</div>
 	<p class="say ui">
 		{t(
-			'Before and after each move the diagram is the same knot. Move I takes away one crossing, move II two at once, and move III keeps all three but carries the top strand across the crossing of the other two.',
-			'نمودار پیش و پس از هر حرکت یک گره را نشان می‌دهد. حرکت I یک تقاطع را برمی‌دارد، حرکت II دو تقاطع را با هم، و حرکت III هر سه را نگه می‌دارد ولی رشتهٔ رویی را از روی تقاطعِ دو رشتهٔ دیگر رد می‌کند.'
+			'Before and after each move the diagram shows the same knot. Move I takes away one crossing, move II two at once, and move III keeps all three but carries the top strand across the crossing of the other two.',
+			'نمودار قبل و بعد از هر حرکت همان گره است. با حرکت I یک تقاطع از بین می‌رود و با حرکت II دو تا با هم. در حرکت III هر سه تقاطع می‌مانند، ولی رشتهٔ رویی از روی تقاطعِ دو رشتهٔ دیگر رد می‌شود.'
 		)}
 	</p>
 	<div class="tl"><Timeline bind:value={s} duration={3.6} from={t('before', 'قبل')} to={t('after', 'بعد')} loop label={t('Play all three moves', 'پخش هر سه حرکت')} /></div>

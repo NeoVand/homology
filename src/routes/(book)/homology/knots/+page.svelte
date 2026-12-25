@@ -36,11 +36,15 @@
 >
 
 <p class="lead">
-	Tie a knot in a piece of string and glue the two ends together. You now hold a closed loop that no amount of patient fiddling will turn into a plain ring, or so everyone who has tried it believes. Proving it is another matter. As a space, the knotted loop is just a circle: Figure 2.1.8 matched the two point for point. As a loop that may pass through itself, it comes undone at once, as <Ref to="topology/homotopy" /> showed. What makes it a knot is the way it sits in space, and that is what this chapter learns to measure.
+	Tie a knot in a piece of string and glue the two ends together. You now hold a closed loop that no amount of patient fiddling will turn into a plain ring. Fiddling proves nothing, though. As a space, the knotted loop is just a circle: Figure 2.1.8 matched the two point for point. And if the string may pass through itself, the knot comes undone at once, as <Ref to="topology/homotopy" /> showed. What makes it a knot is the way it sits in space, and that is what this chapter learns to measure.
 </p>
 
 <p>
-	The story has a twist that makes it worth telling in a book about homology. The most natural measurement, the homology of the space around the knot, turns out to be completely blind: it is the same for every knot (Section 4). The search for something that can see led to colourings, to the knot group, to braids, to surfaces and to polynomials, and it is still going on. Then, at the very end of the twentieth century, homology came back. Khovanov homology, built directly from a drawing of the knot, contains the Jones polynomial and sees more than it does, and it can always tell whether a knot is tied at all. So the chapter runs from blindness to sight, and it ends at the edge of what is known.
+	With the tools of <Ref to="homology/exact-sequences" />, the engine of Part III is complete. This chapter and the next take it out for a drive: here to a loop of string, in the next one to a cloud of dots. The first trip begins with a disappointment. The natural thing to measure is the homology of the space around the knot, and homology is completely blind there: it gives the same answer for every knot (Section 4). So this is also a chapter about what to do when your best tool sees nothing.
+</p>
+
+<p>
+	The search for something that can see led to colourings, to the knot group, to braids, to surfaces and to polynomials. Then, at the very end of the twentieth century, homology came back. Khovanov homology, built directly from a drawing of the knot, contains the Jones polynomial and sees more than it does, and it can always tell whether a knot is tied at all.
 </p>
 
 <Ahead>
@@ -81,10 +85,14 @@
 	</p>
 </Warning>
 
+<p>
+	What do knots look like? Turn a few of them round before we go on.
+</p>
+
 <Figure num="3.7.1" title="A gallery of knots and links" hint="Choose a knot or link · drag to turn it">
 	<KnotGallery />
 	{#snippet caption()}
-		Knots are named as in the standard tables: \(5_2\) is the second knot with five crossings in its simplest drawing. The granny and square knots are each made of two trefoils; the last four entries are links. The unknot is drawn as a circle and the Borromean rings as three ellipses; every other shape was found by letting the knot relax as it lies flat, its strands repelling one another <Cite k="yu-schumacher-crane2021" />, until it spreads out evenly with its crossings stacked, as the tables draw it. Choose the Borromean rings and take one ring away: the other two fall apart, although the three together cannot be separated.
+		Knots are named as in the standard tables: \(5_2\) is the second on the list of knots whose simplest drawing has five crossings. (The tables list a knot and its mirror image only once.) The granny and square knots are each made of two trefoils; the last four entries are links. The unknot is drawn as a circle and the Borromean rings as three ellipses. For every other shape a computer let the strands of the knot push one another away <Cite k="yu-schumacher-crane2021" /> until the knot had spread out evenly, as the tables draw it. Choose the Borromean rings and take one ring away: the other two fall apart, although the three together cannot be separated.
 	{/snippet}
 </Figure>
 
@@ -103,13 +111,13 @@
 <h3 id="letting-go">Letting a knot relax</h3>
 
 <p>
-	Here is an experiment for telling which knot a tangle is. Think of the knot as a string whose strands push one another away, harder and harder the closer they come, and which resists being bent sharply. One number measures how far the string is from being at ease, its <dfn>energy</dfn>; the one used here, the tangent-point energy, grows without bound as two strands approach. Now let the knot move so as to lower its energy, a little at a time, never letting a strand pass through another. Tangles loosen and loops round out, until the knot comes to rest in a shape it cannot improve, and there it is easy to recognise.
+	Real tangles are not as tidy as the knots of the gallery. If somebody hands you one, how do you find out which knot it is? One thing to try is to let it relax. Imagine that the strands push one another away, harder and harder the closer they come, and that the string resists being bent sharply. Call the strength of all this pushing the knot’s <dfn>energy</dfn>. Now let the knot move so that its energy falls, a little at a time. No strand will ever pass through another, because the energy grows without bound as two strands approach. Tangles loosen and loops round out, until the knot comes to rest in a shape it cannot improve, and there it is easy to recognise.
 </p>
 
 <Figure num="3.7.2" title="Let it relax" hint="Choose a knot · let it go, tangle it again, or lay it flat">
 	<LetItRelax />
 	{#snippet caption()}
-		A knot from the table, tangled by a few random swirls of space (which carry the whole of space along, so they never change the knot), then let go. Its strands push one another apart and the energy falls, shown on a logarithmic scale, until the knot settles; then its Jones polynomial, computed from the settled shape, names it. “A surprise” keeps the name hidden until then. The flow is the one that shaped the knots of Figure 3.7.1 <Cite k="yu-schumacher-crane2021" />, running live in the browser; “Lay it flat” then presses the knot into a drawing.
+		A knot from the table, tangled by a few random swirls (which carry the whole of space along, so they never change the knot), then let go. Its strands push one another apart and the energy falls; the little graph is drawn so that equal steps down mean dividing by the same number. When the knot has settled, its Jones polynomial (Section 7), computed from the settled shape, names it. “A surprise” keeps the name hidden until then. The flow is the one that shaped the knots of Figure 3.7.1, running live in your browser, and what falls is called the tangent-point energy <Cite k="yu-schumacher-crane2021" />. “Lay it flat” presses the knot into a drawing.
 	{/snippet}
 </Figure>
 
@@ -121,7 +129,7 @@
 <h2 id="diagrams">Diagrams and Reidemeister’s theorem</h2>
 
 <p>
-	A knot lives in space, but we draw it on paper. Look at it from far above. Its shadow is a closed curve in the plane that crosses itself, and for almost every viewing direction the shadow is tidy: it crosses itself at finitely many points, two strands at a time, at an honest angle. At each crossing, break the lower strand to record which one passes under. The result is a <Term t="knot-diagram">knot diagram</Term>. The smallest number of crossings among all diagrams of a knot is its <Term t="crossing-number">crossing number</Term>; it is the number in the knot’s name.
+	A knot lives in space, but we draw it on paper. Look at it from far above. Its shadow is a closed curve in the plane that crosses itself, and for almost every viewing direction the shadow is tidy: it crosses itself at finitely many points, two strands at a time, at an honest angle. At each crossing, break the lower strand to record which one passes under. The result is a <Term t="knot-diagram">knot diagram</Term>. The smallest number of crossings among all diagrams of a knot is its <Term t="crossing-number">crossing number</Term>; it is the first number in the knot’s name, the \(5\) of \(5_2\).
 </p>
 
 <p>
@@ -152,7 +160,7 @@
 
 <KeyIdea>
 	<p>
-		A <Term t="knot-invariant">knot invariant</Term> is anything computed from a diagram that is unchanged by the three moves. By Reidemeister’s theorem it then depends only on the knot, not on the drawing. This is the situation of <Ref to="homology/invariance" /> all over again. There homology was defined from a triangulation and turned out not to depend on it; here an invariant is defined from a diagram and must not depend on it. Reidemeister’s theorem reduces “every possible way of moving a knot” to three local checks.
+		A <Term t="knot-invariant">knot invariant</Term> is anything computed from a diagram that is unchanged by the three moves. By Reidemeister’s theorem it then depends only on the knot, not on the drawing. You know this situation from <Ref to="homology/invariance" />. There homology was defined from a triangulation, and we had to show that it does not depend on it; here an invariant is defined from a diagram, and we have to show the same. Reidemeister’s theorem reduces “every possible way of moving a knot” to three local checks.
 	</p>
 </KeyIdea>
 
@@ -161,15 +169,19 @@
 </p>
 
 <p>
-	One quantity is useful but not invariant. Give the knot a direction of travel, drawn as arrows. Then every crossing is one of two kinds. Rotate the over-strand counterclockwise, by less than half a turn, until it points along the under-strand: if the two arrows then agree, the crossing is <dfn>right-handed</dfn> and has sign \(+1\), and otherwise it is <dfn>left-handed</dfn> with sign \(-1\). The <Term t="writhe">writhe</Term> \(w(D)\) of a diagram is the sum of the signs. Moves II and III do not change it (the two crossings of move II have opposite signs, and move III only moves crossings about), but move I changes it by one. So the writhe is not a knot invariant, but it will help to repair things that move I breaks.
+	One quantity is useful although it is not invariant. Give the knot a direction of travel, drawn as arrows. Then every crossing is one of two kinds. Rotate the over-strand anticlockwise, by less than half a turn, until it lies along the under-strand. If the two arrows then point the same way, the crossing is <dfn>right-handed</dfn> and has sign \(+1\); if they point opposite ways, it is <dfn>left-handed</dfn> and has sign \(-1\). (Travel along the knot the other way and both arrows turn round, so the sign is still the same.)
+</p>
+
+<p>
+	The <Term t="writhe">writhe</Term> \(w(D)\) of a diagram \(D\) is the sum of the signs. The trefoil of Figure 3.7.1 has three right-handed crossings, so its writhe is \(3\), and that of its mirror image is \(-3\). Moves II and III do not change the writhe: the two crossings of move II have opposite signs, and move III only moves crossings about. But move I changes it by one. So the writhe is not a knot invariant. We keep it all the same, because it will help to repair things that move I breaks.
 </p>
 
 <History title="Smoke rings and knot tables" people="tait">
 	<p>
-		The first knot tables were made for chemistry. In 1867 William Thomson, the future Lord Kelvin, saw “a magnificent display of smoke-rings” in Peter Guthrie Tait’s lecture room in Edinburgh; Tait fired them from boxes with a rubber diaphragm. Thomson proposed that atoms are knotted vortex rings in the ether, with “knotted or knitted vortex atoms” for the different chemical elements <Cite k="thomson1867" />. A table of knots would then be a table of the elements. Tait set out to make one. With Thomas Kirkman and Charles Little he spent about 25 years on it, and the three produced tables of the prime alternating knots up to 11 crossings and of the non-alternating ones up to 10 <Cite k="hoste2005" />. Tait warned in 1877 that “the subject is a very much more difficult and intricate one than at first sight one is inclined to think, and I feel that I have not succeeded in catching the key-note” <Cite k="tait1877" loc="p. 273" />.
+		Peter Guthrie Tait made the first knot tables, and he made them for chemistry. In 1867 William Thomson, the future Lord Kelvin, saw “a magnificent display of smoke-rings” in Tait’s lecture room in Edinburgh; Tait fired them from boxes with a rubber diaphragm. Thomson proposed that atoms are knotted vortex rings in the ether, with “knotted or knitted vortex atoms” for the different chemical elements <Cite k="thomson1867" />. A table of knots would then be a table of the elements. Tait set out to make one. With Thomas Kirkman and Charles Little he spent about 25 years on it. The three produced tables of the prime <dfn>alternating</dfn> knots up to 11 crossings (those with a drawing in which the string goes over, under, over, under all the way round) and of the non-alternating ones up to 10 <Cite k="hoste2005" />. Tait warned in 1877 that “the subject is a very much more difficult and intricate one than at first sight one is inclined to think, and I feel that I have not succeeded in catching the key-note” <Cite k="tait1877" loc="p. 273" />.
 	</p>
 	<p>
-		Vortex atoms were abandoned. The tables stayed, and so did the questions Tait asked while making them, now known as Tait’s conjectures. The first was proved in 1987, with the polynomial of Section 7 <Cite k="kauffman1987,murasugi1987,thistlethwaite1987" />.
+		Vortex atoms were abandoned. The tables stayed, and so did the questions Tait asked while making them. The first of them had to wait for more than a century, and its answer comes in Section 7.
 	</p>
 </History>
 
@@ -179,7 +191,7 @@
 
 <History title="Three moves and a short book" people="reidemeister">
 	<p>
-		Kurt Reidemeister came to knots in Vienna, where Wilhelm Wirtinger, of the Wirtinger presentation, interested him in the subject. There he also read Wittgenstein’s <em>Tractatus</em> and joined the Vienna Circle of philosophers. He proved his theorem in Königsberg, and in 1932 he published <em>Knotentheorie</em>, the first book on the subject: only 74 pages long, and highly significant <Cite k="oconnor-robertson-reidemeister,reidemeister1932" />. In 1933 the Nazis forced him out of his chair in Königsberg. He continued in Marburg and later in Göttingen, and his late interests turned almost entirely to philosophy. The moves themselves had been known to James Clerk Maxwell as early as 1868 <Cite k="hoste2005" />.
+		Kurt Reidemeister came to knots in Vienna, where Wilhelm Wirtinger, whose relations between lassos you met in <Ref to="topology/homotopy" />, interested him in the subject. There he also read Wittgenstein’s <em>Tractatus</em> and joined the Vienna Circle of philosophers. He proved his theorem in Königsberg, and in 1932 he published <em>Knotentheorie</em>, the first book on the subject, only 74 pages long <Cite k="oconnor-robertson-reidemeister,reidemeister1932" />. In 1933 the Nazis forced him out of his chair in Königsberg. He continued in Marburg and later in Göttingen, and his late interests turned almost entirely to philosophy. The moves themselves had been known to James Clerk Maxwell as early as 1868 <Cite k="hoste2005" />.
 	</p>
 </History>
 
@@ -187,7 +199,11 @@
 <h2 id="colourings">Colourings: a first invariant</h2>
 
 <p>
-	Here is an invariant simple enough to compute by hand, and strong enough to prove that the trefoil is knotted. A diagram falls apart into <dfn>arcs</dfn>: the pieces of string from one undercrossing to the next. The usual trefoil diagram has three arcs and three crossings; at each crossing, one arc passes over and two arcs end underneath.
+	You have already seen one proof that the trefoil is knotted. In <Ref to="topology/homotopy" /> we threw lassos round its strands and found that they do not commute. That proof took a list of relations on trust. Here is a second one that needs nothing but Reidemeister’s three moves and three coloured pencils.
+</p>
+
+<p>
+	A diagram falls apart into <dfn>arcs</dfn>: the pieces of string from one undercrossing to the next. The usual trefoil diagram has three arcs and three crossings; at each crossing, one arc passes over and two arcs end underneath.
 </p>
 
 <p>
@@ -212,12 +228,21 @@
 
 <Proof>
 	<p>
-		Check each move: the moves change the diagram only inside a small disk, and we show that every colouring outside the disk extends in exactly one way across the inside, before and after the move. <strong>Move I.</strong> The kink has one crossing whose over-arc is also one of its under-arcs, so the rule reads \(2a = a + b\), forcing \(b = a\): the arc goes in and comes out with the same colour, as it would without the kink. <strong>Move II.</strong> The over-strand, coloured \(a\), cuts the lower strand into three arcs \(b, b', b''\). The rules \(2a = b + b'\) and \(2a = b' + b''\) give \(b' = 2a - b\) and \(b'' = b\): the middle arc is determined, and the lower strand leaves with the colour it entered with, as it does when the strands are pulled apart. <strong>Move III.</strong> The same kind of bookkeeping, done in Exercise 2: the colours on the six ends leaving the disk determine everything inside, and they are related in the same way before and after the move.
+		The moves change the diagram only inside a small disk. So we show, for each move, that every colouring outside the disk extends in one and only one way across the inside, before the move and after it.
+	</p>
+	<p>
+		<strong>Move I.</strong> The kink has one crossing, whose over-arc is also one of its under-arcs. So the rule reads \(2a = a + b\), which forces \(b = a\): the arc goes in and comes out with the same colour, as it would without the kink.
+	</p>
+	<p>
+		<strong>Move II.</strong> The over-strand, coloured \(a\), cuts the lower strand into three arcs \(b, b', b''\). The rules \(2a = b + b'\) and \(2a = b' + b''\) give \(b' = 2a - b\) and \(b'' = b\). The middle arc is determined, and the lower strand leaves with the colour it entered with, as it does when the strands are pulled apart.
+	</p>
+	<p>
+		<strong>Move III.</strong> The same kind of bookkeeping, done in the exercise “Move III and colourings”: the colours on the six ends leaving the disk determine everything inside, and they are related in the same way before and after the move.
 	</p>
 </Proof>
 
 <p>
-	The colourings of a diagram are the solutions of a system of linear equations over \(\Z/p\), one unknown per arc and one equation per crossing, so they form a vector space over \(\Z/p\) (<Ref to="foundations/linear-algebra" />). Its dimension is at least \(1\), since all constant colourings are solutions, and so the number of colourings is \(p, p^2, p^3, \ldots\). The trefoil has \(9 = 3^2\) colourings mod \(3\), and the unknot has \(3\). Therefore:
+	How many colourings are there? They are the solutions of a system of linear equations over \(\Z/p\), with one unknown per arc and one equation per crossing. In other words, they form the <em>kernel</em> of a matrix, just as the quiet patterns of Lights Out did in <Ref to="foundations/linear-algebra" />. So they are a vector space over \(\Z/p\), and their number is \(p, p^2, p^3, \ldots\), a power of \(p\). (The power is at least the first, because the constant colourings are always there.) The trefoil has \(9 = 3^2\) colourings mod \(3\), and the unknot has \(3\). Therefore:
 </p>
 
 <Corollary id="cor-trefoil-knotted">
@@ -228,6 +253,10 @@
 	The pioneers of the early twentieth century proved it with the fundamental group and considerable ingenuity. With colourings it takes a line. The idea is due to Ralph Fox, who seems to have developed it around 1956 while explaining knot theory to undergraduates at Haverford College <Cite k="przytycki1998" />.
 </p>
 
+<p>
+	Is every knot caught in this way? Take the pencils and try.
+</p>
+
 <Figure num="3.7.4" title="Colour the knot" hint="Tap an arc to change its colour · choose the knot and the number of colours">
 	<ColourKnot />
 	{#snippet caption()}
@@ -236,7 +265,11 @@
 </Figure>
 
 <p>
-	Which primes give interesting colourings? Strike out one equation and one unknown from the system. The determinant of the square matrix that remains is, up to sign, the same whichever ones you strike, and whatever diagram of the knot you start from; its absolute value is the <Term t="knot-determinant">determinant</Term> of the knot. A knot has a non-constant \(p\)-colouring exactly when \(p\) divides its determinant. The trefoil has determinant \(3\), the figure-eight knot \(5\), the knot \(5_2\) has \(7\), and the stevedore knot \(6_1\) has \(9\), so it is \(3\)-colourable. The unknot has determinant \(1\) and no interesting colourings at all.
+	Which primes give interesting colourings? Ask the equations. For the trefoil they are \(2a = b + c\), \(2b = c + a\) and \(2c = a + b\). The third follows from the first two, so strike it out. And if we add the same number to all the colours, the rules still hold, so we may as well give the third arc the colour \(c = 0\) and strike out \(c\) too. What is left is \(2a - b = 0\) and \(-a + 2b = 0\), with the matrix \(\begin{pmatrix}2&-1\\-1&2\end{pmatrix}\). Its determinant is \(2\cdot2 - (-1)(-1) = 3\). Mod \(5\), or mod any prime other than \(3\), this is not zero, so \(a = b = 0\) is the only solution and every colouring is constant. Mod \(3\) it is zero, and there the interesting colourings live.
+</p>
+
+<p>
+	Every knot can be questioned in this way. Strike out one equation and one unknown. The determinant of the square matrix that remains is, up to sign, the same whichever ones you strike, and whatever diagram of the knot you start from; its absolute value is the <Term t="knot-determinant">determinant</Term> of the knot. A knot has a non-constant \(p\)-colouring exactly when \(p\) divides its determinant. The figure-eight knot has determinant \(5\), the knot \(5_2\) has \(7\), and the stevedore knot \(6_1\) has \(9\), so it is \(3\)-colourable. The unknot has determinant \(1\) and no interesting colourings at all.
 </p>
 
 <!-- ───────────────────────────────────────────────────────────────────── -->
@@ -247,7 +280,11 @@
 </p>
 
 <p>
-	Thicken the knot \(K\) into a thin solid tube \(N\) around it. The tube is a <dfn>solid torus</dfn>, a circle’s worth of disks, and its homology is that of its core circle, \(H_1(N)\cong\Z\). Let \(E\) be the rest of the sphere. Then \(E\) has the same homology as \(S^3\setminus K\), since the gap between \(E\) and the knot is a thin layer that can be pushed onto \(E\)’s edge. The two pieces \(N\) and \(E\) meet along the surface of the tube, a torus \(T\), with \(H_1(T)\cong\Z^2\) (<Ref to="homology/exact-sequences" hash="torus-and-klein" />). On that torus live two special loops: a <Term t="knot-meridian">meridian</Term> \(\mu\), which goes once around the tube, and a <dfn>longitude</dfn> \(\lambda\), which runs once along it. Together they generate \(H_1(T)\).
+	Our tool is Mayer–Vietoris, so we cut the sphere into two pieces. Thicken the knot \(K\) into a thin solid tube \(N\) around it. The tube is a <dfn>solid torus</dfn>, a circle’s worth of disks, and its homology is that of its core circle, \(H_1(N)\cong\Z\). Let \(E\) be the rest of the sphere. Then \(E\) has the same homology as \(S^3\setminus K\), since the gap between \(E\) and the knot is a thin layer that can be pushed onto \(E\)’s edge.
+</p>
+
+<p>
+	The two pieces \(N\) and \(E\) meet along the surface of the tube, a torus \(T\), with \(H_1(T)\cong\Z^2\) (<Ref to="homology/exact-sequences" hash="torus-and-klein" />). On that torus live two special loops: a <Term t="knot-meridian">meridian</Term> \(\mu\), which goes once around the tube, and a <dfn>longitude</dfn> \(\lambda\), which runs once along it. Together they generate \(H_1(T)\). How do they look when the tube itself is tied in a knot?
 </p>
 
 <Figure num="3.7.5" title="Two loops on a thickened knot" hint="Choose a knot and what to show · drag to turn it">
@@ -277,50 +314,66 @@
 </Proof>
 
 <p>
-	Look again at the longitude. In \(H_1(E)\) its class is some multiple \(n\,\mu_E\) of the meridian. Replace \(\lambda\) by a loop that turns \(n\) extra times around the tube on its way along it, in the opposite direction, and its class becomes \(0\). This preferred longitude, which bounds in the complement, is the teal loop of Figure 3.7.5.
+	Look again at the longitude. Many loops run once along the tube, and they differ in how often they turn around it on the way. In \(H_1(E)\) each of them is some multiple \(n\,\mu_E\) of the meridian. Take the trefoil drawn with its three right-handed crossings, and the longitude that simply runs beside the string, on the same side of it all the way: here \(n = 3\). Let it turn three times around the tube on its way, against the direction of the meridian, and its class becomes \(0\). For every knot some number of turns does this. The result is the preferred longitude, which bounds in the complement. It is the teal loop of Figure 3.7.5.
 </p>
 
 <p>
-	The theorem gives every loop \(\gamma\) in the complement an integer: the \(n\) with \([\gamma] = n[\mu]\) in \(H_1(S^3\setminus K)\cong\Z\). This is the <Term t="linking-number">linking number</Term> \(\operatorname{lk}(\gamma, K)\): how many times \(\gamma\) winds around the knot, counted with signs. For two components of a link drawn in a diagram it can be read off from the crossings between them: it is half the sum of their signs. The Hopf link has linking number \(\pm1\), and Solomon’s knot, despite its name a link of two components, has \(\pm2\). Gauss found an integral for the linking number of two closed curves in 1833 <Cite k="ricca-nipoti2011" />, and <Ref to="cohomology/poincare-duality" /> computes it that way.
+	The theorem gives every loop \(\gamma\) in the complement an integer: the \(n\) with \([\gamma] = n[\mu]\) in \(H_1(S^3\setminus K)\cong\Z\). This is the <Term t="linking-number">linking number</Term> \(\operatorname{lk}(\gamma, K)\): how many times \(\gamma\) winds around the knot, counted with signs. (To fix the sign, let the thumb of your right hand point along the knot; \(\mu\) goes round it the way your fingers curl.) For two components of a link drawn in a diagram it can be read off from the crossings between them: it is half the sum of their signs. The Hopf link has linking number \(\pm1\), and Solomon’s knot, despite its name a link of two components, has \(\pm2\). Gauss found an integral for the linking number of two closed curves in 1833 <Cite k="ricca-nipoti2011" />, and <Ref to="cohomology/poincare-duality" /> computes it that way.
 </p>
 
 <Warning title="Homology cannot see the knot">
 	<p>
-		The theorem holds for <em>every</em> knot. The homology of the complement of a trefoil is exactly the homology of the complement of a round circle, which is the homology of a circle. So homology, applied in the obvious way, cannot tell any knot from any other. Linking numbers do distinguish some links, but not all: the two components of the Whitehead link have linking number \(0\), the same as two separate circles, and the Borromean rings have linking number \(0\) between every pair.
+		The theorem holds for <em>every</em> knot. The complement of a trefoil has the same homology as the complement of a round circle, and that is the homology of a circle. So homology, applied in the obvious way, cannot tell any knot from any other. Linking numbers do distinguish some links, but not all: the two components of the Whitehead link have linking number \(0\), the same as two separate circles, and the Borromean rings have linking number \(0\) between every pair.
 	</p>
 </Warning>
 
 <p>
-	The rest of the chapter can be read as three ways around this blindness. Keep the order of loops instead of forgetting it: that is the knot group, next. Take the homology of a cleverer space built from the complement: that is the Alexander polynomial of Section 7. Or build a new homology theory out of the knot diagram itself: that is Khovanov homology, in Section 8.
+	The rest of the chapter can be read as three ways around this blindness. Keep the order of loops instead of forgetting it: that is the knot group, next. Take the homology of a cleverer space built from the complement: that is the Alexander polynomial of Section 7. Or build a new homology theory out of the knot diagram itself: that is Khovanov homology, in Section 8. Two detours come in between, because the later sections stand on them. Braids (Section 5) turn knots into algebra, and led to the Jones polynomial; and along Seifert surfaces (Section 6) we shall cut the complement open to build that cleverer space.
 </p>
 
 <h3 id="knot-group">The knot group</h3>
 
 <p>
-	The <Term t="knot-group">knot group</Term> of \(K\) is the fundamental group \(\pi_1(S^3\setminus K)\), and <Ref to="topology/homotopy" /> has already written it down. Pick a basepoint high above the diagram. Each arc gives a generator, the lasso that drops down, goes once around the arc and climbs back, and each crossing gives a relation: with \(x_a\) the lasso around the over-arc and \(x_b, x_c\) the lassos around the under-arcs going in and coming out,
+	The <Term t="knot-group">knot group</Term> of \(K\) is the fundamental group \(\pi_1(S^3\setminus K)\), and <Ref to="topology/homotopy" /> has already written it down. Pick a basepoint high above the diagram. Each arc gives a generator, the lasso that drops down, goes once around the arc (always in the same sense, as seen by someone running along the string) and climbs back. Each crossing gives a relation: with \(x_a\) the lasso around the over-arc and \(x_b, x_c\) the lassos around the under-arcs going in and coming out,
 </p>
 \[ x_c = x_a^{\varepsilon}\,x_b\,x_a^{-\varepsilon}, \]
 <p>
-	where \(\varepsilon = \pm1\) is the sign of the crossing. This is the <Term t="wirtinger-presentation">Wirtinger presentation</Term>. Now make it commutative, as Hurewicz’s theorem (<Ref to="homology/invariance" hash="hurewicz" />) instructs: in the abelianization each relation becomes \(x_c = x_b\). Walking along the knot, every arc is identified with the next one, so all the generators become a single generator, and the abelianization is \(\Z\). That is the theorem above, seen from the group. The knot group knows exactly what homology forgets: the commutators.
+	where \(\varepsilon = \pm1\) is the sign of the crossing. This is the <Term t="wirtinger-presentation">Wirtinger presentation</Term>. (The trefoil of Figure 2.3.10 has left-handed crossings, which is why its relation read \(z = x^{-1}\,y\,x\).)
 </p>
 
 <p>
-	Colourings are a way of looking at the knot group. Take an odd prime \(p\), and label the corners of a regular \(p\)-gon by \(\Z/p\). Its reflections are the maps \(r_a(x) = 2a - x\), one for each \(a\) in \(\Z/p\), and a short computation gives
+	Now make it commutative, as Hurewicz’s theorem (<Ref to="homology/invariance" hash="hurewicz" />) instructs. In the abelianization each relation becomes \(x_c = x_b\). Walking along the knot, every arc is identified with the next one, so all the generators become a single generator, and the abelianization is \(\Z\). That is the theorem above, seen from the group. What homology forgets is the commutators, and the knot group remembers them.
+</p>
+
+<p>
+	Colourings are a way of looking at the knot group. For three colours you have done this already: Figure 2.3.10 sent each lasso of the trefoil to one of the three flips of a triangle, and three flips are as good as three colours. For any odd prime \(p\), take a regular polygon with \(p\) corners and label the corners by \(\Z/p\). Its reflections are the maps \(r_a(x) = 2a - x\), one for each \(a\) in \(\Z/p\): the corner \(a\) stays where it is, and its two neighbours \(a+1\) and \(a-1\) change places. Each reflection is its own inverse. Do \(r_a\), then \(r_b\), then \(r_a\) again, and the corner \(x\) goes to \(2a - x\), then to \(2b - 2a + x\), and finally to \(4a - 2b - x\), which is \(2(2a - b) - x\). So
 </p>
 \[ r_a\,r_b\,r_a^{-1} = r_{2a-b}. \]
 <p>
-	Now send each lasso \(x_a\) to the reflection \(r_{\mathrm{colour}(a)}\). The relation at a crossing becomes \(r_c = r_{2a-b}\), which says \(c = 2a - b\): precisely the colouring rule. So, for an odd prime \(p\), a \(p\)-colouring is the same thing as a homomorphism from the knot group to the symmetries of the \(p\)-gon that sends every meridian to a reflection. For \(p = 3\) this is the lasso test of Figure 2.3.10, now with numbers. A colouring with more than one colour sends two lassos to two different reflections, which do not commute; so the knot group is not abelian, and the knot is not the unknot, whose group is \(\Z\).
+	Now colour the arcs, and send the lasso of each arc to the reflection with the number of its colour. If the over-arc has colour \(a\) and the arc going in has colour \(b\), the relation at the crossing asks that the arc coming out go to \(r_{2a-b}\). In other words, its colour must be \(2a - b\), and that is the colouring rule. So, for an odd prime \(p\), a \(p\)-colouring is the same thing as a homomorphism from the knot group to the symmetries of the \(p\)-gon that sends every lasso to a reflection. Our two proofs that the trefoil is knotted, one with loops and one with colours, were the same proof.
 </p>
 
 <p>
-	How much does the complement know? Everything, essentially. Cameron Gordon and John Luecke proved in 1989 that if two knots have homeomorphic complements, then the knots are equivalent, or mirror images of each other <Cite k="gordon-luecke1989" />. The knot group alone knows slightly less: the granny knot and the square knot have isomorphic groups, yet different complements <Cite k="rolfsen1976" />. And groups given by presentations are hard to work with, as <Ref to="topology/homotopy" /> warned: in general no algorithm can even decide whether two words describe the same element. The invariants in the rest of this chapter are what people compute instead.
+	They also show more. A colouring with more than one colour sends two lassos to two different reflections, which do not commute; so the knot group is not abelian, and the knot is not the unknot, whose group is \(\Z\).
+</p>
+
+<p>
+	How much does the complement know? Everything, up to a mirror. Cameron Gordon and John Luecke proved in 1989 that if two knots have homeomorphic complements, then the knots are equivalent, or mirror images of each other <Cite k="gordon-luecke1989" />. The knot group alone knows slightly less: the granny knot and the square knot have isomorphic groups, yet different complements <Cite k="rolfsen1976" />.
+</p>
+
+<p>
+	And groups given by presentations are hard to work with. As <Ref to="topology/homotopy" /> warned, there are presentations for which no algorithm can even decide whether two words describe the same element. (For knot groups there is an algorithm, but it is far from practical, and to compare two groups is harder still.) So what people compute instead are the invariants in the rest of this chapter.
 </p>
 
 <!-- ───────────────────────────────────────────────────────────────────── -->
 <h2 id="braids">Braids</h2>
 
 <p>
-	A <dfn>braid</dfn> on \(n\) strands is \(n\) strings hanging from \(n\) hooks on a bar and fastened to \(n\) hooks on a second bar below, each string always heading downward, considered up to moving the strings while the ends stay fixed. Two braids can be multiplied by hanging the second one below the first. The braid with straight strings is the identity, and every braid has an inverse: its mirror image in a horizontal mirror, which undoes it strand by strand. So the braids on \(n\) strands form a group, the <Term t="braid-group">braid group</Term> \(B_n\).
+	Knots are hard to calculate with. Two of them can be added, but the sum can never be undone: no second knot tied in the string will cancel the first, as Section 6 will show. Hair is easier. Plait some, hang a second plait below the first, and you have a longer plait; and whatever you have plaited, you can undo by plaiting backwards. That is a group, and groups are something we know how to calculate with.
+</p>
+
+<p>
+	A <dfn>braid</dfn> on \(n\) strands is \(n\) strings hanging from \(n\) hooks on a bar and fastened to \(n\) hooks on a second bar below, each string always heading downward. Two braids count as the same if the strings of one can be moved into the position of the other while their ends stay fixed. To multiply two braids, hang the second one below the first. The braid with straight strings is the identity, and every braid has an inverse: its mirror image in a horizontal mirror, which undoes it strand by strand. So the braids on \(n\) strands form a group, the <Term t="braid-group">braid group</Term> \(B_n\).
 </p>
 
 <p>
@@ -337,15 +390,19 @@
 </p>
 
 <p>
-	Join the bottom hooks of a braid back up to the top hooks, around the side, and you get a link: the braid’s <Term t="braid-closure">closure</Term>. The closure of \(\sigma_1^3\) in \(B_2\) is the trefoil, of \(\sigma_1^2\) the Hopf link, and of \((\sigma_1\sigma_2^{-1})^2\) in \(B_3\) the figure-eight knot.
+	Join the bottom hooks of a braid back up to the top hooks, around the side, and you get a link: the braid’s <Term t="braid-closure">closure</Term>. The closure of \(\sigma_1^3\) in \(B_2\) is the trefoil, of \(\sigma_1^2\) the Hopf link, and of \((\sigma_1\sigma_2^{-1})^2\) in \(B_3\) the figure-eight knot. What else can be made like this?
 </p>
 
 <Figure num="3.7.6" title="Build a braid, close it up" hint="Add crossings · tap a crossing to switch it · drag the closure to turn it">
 	<BraidBuilder />
 	{#snippet caption()}
-		Build a braid one crossing at a time, and press any crossing to switch which strand is on top. Beside it the braid is closed up in space, with one colour for each component: the permutation of the strands decides how many there are, one for each cycle. The readout names the closure when it is a knot or link from this chapter, judged by its Jones polynomial. The examples give the trefoil \(\sigma_1^3\), the figure-eight knot \((\sigma_1\sigma_2^{-1})^2\) and the Borromean rings \((\sigma_1\sigma_2^{-1})^3\); the last two buttons build \(\sigma_1\sigma_2\sigma_1\) and \(\sigma_2\sigma_1\sigma_2\), which Artin’s relation says are the same braid.
+		Build a braid one crossing at a time, and press any crossing to switch which strand is on top. Beside it the braid is closed up in space, with one colour for each component: the permutation of the strands decides how many there are, one for each cycle. The readout names the closure when it is a knot or link from this chapter, judged by its Jones polynomial (Section 7). The examples give the trefoil \(\sigma_1^3\), the figure-eight knot \((\sigma_1\sigma_2^{-1})^2\) and the Borromean rings \((\sigma_1\sigma_2^{-1})^3\); the last two buttons build \(\sigma_1\sigma_2\sigma_1\) and \(\sigma_2\sigma_1\sigma_2\), which Artin’s relation says are the same braid.
 	{/snippet}
 </Figure>
+
+<p>
+	Everything, as James Alexander showed in 1923. Thirteen years later Andrei Markov answered the next question: when do two braids close up to the same link?
+</p>
 
 <Theorem id="thm-alexander-markov" label="Theorem (Alexander; Markov)">
 	<p>
@@ -354,11 +411,11 @@
 </Theorem>
 
 <p>
-	Conjugating moves the top of the braid around to the bottom, which changes nothing after closing up. The second move adds a new strand with one twist, a move I in disguise. Together the two theorems turn knots into algebra: an invariant of links with a direction of travel is the same thing as a function on all the braid groups that is unchanged by conjugation and by adding a twisted strand. That is exactly how the Jones polynomial of Section 7 was found.
+	Conjugating moves the top of the braid around to the bottom, which changes nothing after closing up. The second move adds a new strand with a single crossing, and after closing up that is just a kink, as in move I. Together the two theorems turn knots into algebra: an invariant of links with a direction of travel is the same thing as a function on all the braid groups that is unchanged by conjugation and by adding a strand in this way. That is how the Jones polynomial of Section 7 was found.
 </p>
 
 <p>
-	Braids also illuminate the knot group. The trefoil is the closure of a braid on two strands, and its Wirtinger presentation simplifies to \(\langle x, y\mid xyx = yxy\rangle\). That is Artin’s presentation of \(B_3\): the trefoil’s knot group is the braid group on three strands. And unlike groups in general, braid groups have a solved word problem: there is an algorithm, going back to Artin, that decides whether two braid words describe the same braid <Cite k="artin1925,artin1947" />.
+	Braids also throw light on the knot group. In the trefoil’s Wirtinger presentation one relation expresses the third lasso through the other two, and what remains is \(\langle x, y\mid xyx = yxy\rangle\). Write \(\sigma_1\) for \(x\) and \(\sigma_2\) for \(y\), and this is Artin’s presentation of \(B_3\). The trefoil’s knot group is the braid group on three strands, although it took only two strands to make the trefoil. And unlike groups in general, braid groups have a solved word problem: there is an algorithm, going back to Artin, that decides whether two braid words describe the same braid <Cite k="artin1925,artin1947" />.
 </p>
 
 <History title="A number theorist’s braids" people="artin">
@@ -371,7 +428,7 @@
 <h2 id="seifert-surfaces">Seifert surfaces and genus</h2>
 
 <p>
-	The unknot bounds a disk. Every knot bounds <em>some</em> surface with two sides, so that it can be oriented: Fritz Frankl and Lev Pontryagin proved this in 1930, and a few years later Herbert Seifert gave a simple way to build one from any diagram <Cite k="frankl-pontryagin1930,seifert1935" />. Such a surface, oriented and connected with the knot as its boundary, is a <Term t="seifert-surface">Seifert surface</Term>.
+	The unknot is the edge of a disk. Is a trefoil the edge of anything? It is: every knot bounds some surface, and even one with two sides, so that it can be oriented. Fritz Frankl and Lev Pontryagin proved this in 1930, and a few years later Herbert Seifert gave a simple way to build one from any diagram <Cite k="frankl-pontryagin1930,seifert1935" />. Such a surface, oriented and connected with the knot as its boundary, is a <Term t="seifert-surface">Seifert surface</Term>.
 </p>
 
 <Theorem id="thm-seifert-algorithm" label="Seifert’s algorithm">
@@ -384,15 +441,19 @@
 	<p>The result is an oriented surface whose boundary is the knot.</p>
 </Theorem>
 
+<p>
+	Will the disks and the bands really fit together into one surface with two sides? Watch it being built.
+</p>
+
 <Figure num="3.7.7" title="Seifert’s algorithm" hint="Step through the algorithm · choose a knot · drag to turn it">
 	<SeifertSurface />
 	{#snippet caption()}
-		Each knot is drawn as a closed braid, with light drifting along it the way it runs. The crossings are smoothed in that direction into Seifert circles, one for each strand; the circles are filled with stacked disks, and a half-twisted band at each crossing joins neighbouring disks. The finished surface is teal on one side and violet on the other, and its edge is the knot. The readout counts \(c\), \(s\), \(\chi = s - c\) and the genus. For \(5_2\) this diagram gives genus \(2\), although the knot has genus \(1\): Seifert’s algorithm only gives an upper bound, and a different diagram does better.
+		Each knot is drawn as a closed braid, with light drifting along it in the direction of travel. The crossings are smoothed along the arrows into Seifert circles, one for each strand; the circles are filled with stacked disks, and a half-twisted band at each crossing joins neighbouring disks. The finished surface is teal on one side and violet on the other, and its edge is the knot. The readout counts \(c\), \(s\), \(\chi = s - c\) and the genus. For \(5_2\) this diagram gives genus \(2\), although the knot has genus \(1\): Seifert’s algorithm only gives an upper bound, and a different diagram does better.
 	{/snippet}
 </Figure>
 
 <p>
-	How complicated is the surface? The Euler characteristic of <Ref to="topology/euler-characteristic" /> answers. A disk has \(\chi = 1\), and attaching a band along two short ends adds one rectangle but glues along two segments, which lowers \(\chi\) by \(1\). So a diagram with \(s\) Seifert circles and \(c\) crossings gives a surface with \(\chi = s - c\).
+	How complicated is the surface? The Euler characteristic of <Ref to="topology/euler-characteristic" /> answers. A disk has \(\chi = 1\). A band is a disk too, but it is glued on along its two short ends, and each of these segments, with \(\chi = 1\) of its own, would otherwise be counted twice. So a band adds \(1 - 2 = -1\), and a diagram with \(s\) Seifert circles and \(c\) crossings gives a surface with \(\chi = s - c\).
 </p>
 
 <p>
@@ -400,7 +461,7 @@
 </p>
 \[ \chi = 2 - 2g - b. \]
 <p>
-	A Seifert surface of a knot has one boundary circle, so \(1 - 2g = s - c\) and \(g = \tfrac12(1 - s + c)\). For the standard trefoil diagram, \(c = 3\) and \(s = 2\), so Seifert’s algorithm builds a surface of genus \(1\): a punctured torus whose edge is a trefoil.
+	A Seifert surface of a knot has one boundary circle, so \(1 - 2g = s - c\) and \(g = \tfrac12(1 - s + c)\). For the standard trefoil diagram, \(c = 3\) and \(s = 2\), so Seifert’s algorithm builds a surface of genus \(1\): a torus with one hole cut in it, placed in space in such a way that the rim of the hole is a trefoil.
 </p>
 
 <Definition id="def-genus">
@@ -415,7 +476,7 @@
 </p>
 
 <p>
-	The Seifert surface also makes Section 4 concrete. If a loop \(\gamma\) in the complement pierces the surface, count the piercings with signs, \(+1\) when \(\gamma\) passes through from one side to the other and \(-1\) when it comes back. The count does not change as \(\gamma\) moves, and it equals the linking number \(\operatorname{lk}(\gamma, K)\). The surface is a fence, in the language of <Ref to="cohomology/cohomology-groups" hash="fences-and-pairing" />, and counting how often a loop climbs over it realises the isomorphism \(H_1(S^3\setminus K)\cong\Z\).
+	The Seifert surface also makes Section 4 concrete. If a loop \(\gamma\) in the complement pierces the surface, count the piercings with signs, \(+1\) when \(\gamma\) passes through from one side to the other and \(-1\) when it comes back. The count does not change as \(\gamma\) moves, and it equals the linking number \(\operatorname{lk}(\gamma, K)\). So the surface works like a fence: count how often a loop climbs over it, and you have the isomorphism \(H_1(S^3\setminus K)\cong\Z\) of the theorem. In <Ref to="cohomology/cohomology-groups" hash="fences-and-pairing" /> such fences will be everywhere.
 </p>
 
 <History title="Fibres and surfaces" people="seifert">
@@ -427,26 +488,42 @@
 <!-- ───────────────────────────────────────────────────────────────────── -->
 <h2 id="polynomials">Knot polynomials</h2>
 
+<p>
+	So far our invariants have been numbers, which say little, and groups, which are hard to compare. A polynomial lies nicely in between: it says more than one number, and anyone can see whether two polynomials are the same. Those of this section may also contain negative powers of the variable, as in \(t - 1 + t^{-1}\). Such an expression is called a <dfn>Laurent polynomial</dfn>.
+</p>
+
 <h3 id="alexander-polynomial">The Alexander polynomial: homology of a cover</h3>
 
 <p>
-	The first polynomial invariant came from homology, applied to a cleverer space than the complement. Cut the complement \(E\) open along a Seifert surface \(F\). The result has two copies of \(F\) on its edge, the two sides of the cut. Now take infinitely many copies of the cut-open space, numbered by the integers, and glue the upper side of copy \(k\) to the lower side of copy \(k + 1\), for every \(k\). The result is an infinite stack \(\tilde E\), the <dfn>infinite cyclic cover</dfn> of the complement. It comes with a symmetry \(t\colon\tilde E\to\tilde E\) that shifts every copy one step up the stack.
+	The first polynomial invariant came from homology, applied to a cleverer space than the complement. Think of the spiral staircase above the circle in <Ref to="topology/homotopy" />, where going once round brings you one storey higher. We build such a staircase above the complement \(E\). Cut \(E\) open along a Seifert surface \(F\). The result has two copies of \(F\) on its edge, the two sides of the cut. Now take infinitely many copies of the cut-open space, numbered by the integers, and glue the upper side of copy \(k\) to the lower side of copy \(k + 1\), for every \(k\). The result is an infinite stack \(\tilde E\), the <dfn>infinite cyclic cover</dfn> of the complement: whoever goes once round the knot arrives one storey higher. It comes with a symmetry \(t\colon\tilde E\to\tilde E\) that shifts every copy one step up the stack.
 </p>
 
 <p>
-	The shift acts on the homology group \(H_1(\tilde E)\), and the interesting information is in how it acts. For the trefoil, \(H_1(\tilde E)\cong\Z^2\), and \(t\) acts on it by a \(2\times2\) matrix with characteristic polynomial \(t^2 - t + 1\). In general the <Term t="alexander-polynomial">Alexander polynomial</Term> \(\Delta_K(t)\) plays the role of the characteristic polynomial of \(t\) acting on \(H_1(\tilde E)\). It is a Laurent polynomial, defined only up to multiplication by \(\pm t^k\), so we normalise it to be symmetric under \(t\mapsto t^{-1}\) with \(\Delta(1) = 1\). For the trefoil, \(\Delta(t) = t - 1 + t^{-1}\).
+	What does the shift do to the loops in the stack? For the trefoil, \(H_1(\tilde E)\cong\Z^2\), and with suitable generators \(a\) and \(b\) the shift takes \(a\) to \(b\) and \(b\) to \(b - a\). (This can be read off from the Seifert surface; we take it on trust.) Apply it again and again, and \(a\) becomes \(b\), then \(b - a\), then \(-a\), \(-b\), \(a - b\), and then \(a\) again. Six storeys up, every class is back where it was.
 </p>
 
 <p>
-	James Alexander found it in 1928 from the diagram directly <Cite k="alexander1928" />, and it can be computed in several ways: from the Wirtinger presentation (this is how the figures in this chapter compute it), or from the Seifert surface. For the second, choose loops \(a_1,\ldots,a_{2g}\) on \(F\) that generate \(H_1(F)\cong\Z^{2g}\), and let \(V\) be the <dfn>Seifert matrix</dfn>, whose entry \(V_{ij}\) is the linking number of \(a_i\) with a copy of \(a_j\) pushed slightly off the surface to its upper side. Then
+	The unknot has no such dance: its stack has \(H_1 = 0\). So the dance is what we must record, and one polynomial is enough to do it. As a matrix, the shift is \(M = \begin{pmatrix}0&-1\\1&1\end{pmatrix}\). The <dfn>characteristic polynomial</dfn> of a square matrix \(M\) is the determinant of \(t\,I - M\), where \(I\) is the identity matrix and \(t\) is a variable. Here \(t\,I - M = \begin{pmatrix}t&1\\-1&t-1\end{pmatrix}\), and the determinant is \(t(t - 1) + 1 = t^2 - t + 1\). (Yes, \(t\) is now two things, the shift and a variable, and this is on purpose. Put the shift into the polynomial and apply it to \(a\): you get \((b - a) - b + a = 0\).)
+</p>
+
+<p>
+	For every knot the <Term t="alexander-polynomial">Alexander polynomial</Term> \(\Delta_K(t)\) plays this part: it is the characteristic polynomial of the shift on \(H_1(\tilde E)\), in a version that still makes sense when this group is less tidy than \(\Z^2\). It is defined only up to a factor \(\pm t^k\), and we choose the factor that makes it symmetric under \(t\mapsto t^{-1}\), with \(\Delta(1) = 1\). For the trefoil that means dividing by \(t\): \(\Delta(t) = t - 1 + t^{-1}\).
+</p>
+
+<p>
+	James Alexander found it in 1928 from the diagram directly <Cite k="alexander1928" />, and there are several ways to compute it, from the Wirtinger presentation for instance, or from the Seifert surface. For the second, choose loops \(a_1,\ldots,a_{2g}\) on \(F\) that generate \(H_1(F)\cong\Z^{2g}\), and let \(V\) be the <dfn>Seifert matrix</dfn>, whose entry \(V_{ij}\) is the linking number of \(a_i\) with a copy of \(a_j\) pushed slightly off the surface to its upper side. Let \(V^{\mathsf T}\) be the same matrix with rows and columns exchanged. Then
 </p>
 \[ \Delta_K(t)\doteq\det\left(V - t\,V^{\mathsf T}\right), \]
 <p>
-	where \(\doteq\) means equal up to a factor \(\pm t^k\). For the trefoil’s genus-one surface, with a suitable choice of the two loops, \(V = \begin{pmatrix}-1&1\\0&-1\end{pmatrix}\), and \(\det(V - tV^{\mathsf T}) = (t - 1)^2 + t = t^2 - t + 1\). Since \(V\) is a \(2g\times2g\) matrix, the highest and the lowest power of \(t\) in the polynomial differ by at most \(2g\): <strong>the Alexander polynomial bounds the genus from below</strong>. For the trefoil this proves that no Seifert surface has genus \(0\), so its genus is exactly \(1\).
+	where \(\doteq\) means equal up to a factor \(\pm t^k\). For the trefoil’s genus-one surface, with a suitable choice of the two loops, \(V = \begin{pmatrix}-1&1\\0&-1\end{pmatrix}\), and \(\det(V - tV^{\mathsf T}) = (t - 1)^2 + t = t^2 - t + 1\), as before. Since \(V\) is a \(2g\times2g\) matrix, the highest and the lowest power of \(t\) in the polynomial differ by at most \(2g\): <strong>the Alexander polynomial bounds the genus from below</strong>. For the trefoil this proves that no Seifert surface has genus \(0\), so its genus is \(1\).
 </p>
 
 <p>
-	In 1970 John Conway found a way to compute \(\Delta\) without any homology at all. Pick a crossing, and compare the link \(L_+\) where it is right-handed, the link \(L_-\) where it is switched to left-handed, and the link \(L_0\) where it is smoothed along the arrows, as in Seifert’s algorithm. Conway showed that the polynomial \(\nabla\) defined by \(\Delta(t) = \nabla\bigl(t^{1/2} - t^{-1/2}\bigr)\) obeys the <dfn>skein relation</dfn>
+	An old friend is hiding in this polynomial. Put \(t = -1\). The trefoil’s polynomial gives \(-3\), and that of the figure-eight knot, \(-t + 3 - t^{-1}\), gives \(5\). Up to sign these are the determinants of Section 3, and it is the same for every knot. The colourings were reading one value of the Alexander polynomial all along.
+</p>
+
+<p>
+	In 1970 John Conway found a way to compute \(\Delta\) without any homology at all. Pick a crossing in a diagram and compare three links that differ only there: \(L_+\), where the crossing is right-handed, \(L_-\), where it is switched to left-handed, and \(L_0\), where it is smoothed along the arrows, as in Seifert’s algorithm. Conway showed that the polynomial \(\nabla(z)\) defined by \(\Delta(t) = \nabla\bigl(t^{1/2} - t^{-1/2}\bigr)\) obeys the <dfn>skein relation</dfn>
 </p>
 \[ \nabla(L_+) - \nabla(L_-) = z\,\nabla(L_0),\qquad \nabla(\text{unknot}) = 1. \]
 <p>
@@ -455,7 +532,16 @@
 
 <Example title="The trefoil by skein relation">
 	<p>
-		Take a crossing of the trefoil. Switching it gives the unknot, and smoothing it gives the Hopf link: \(\nabla(3_1) = 1 + z\,\nabla(\text{Hopf})\). For the Hopf link, switching a crossing gives two separate circles and smoothing it gives one circle: \(\nabla(\text{Hopf}) = \nabla(\text{two circles}) + z\cdot1\). Two separate circles have \(\nabla = 0\): draw the unknot with a single twist and apply the relation at its crossing, where switching gives the unknot again and smoothing gives two separate circles, so \(1 - 1 = z\,\nabla(\text{two circles})\). So \(\nabla(\text{Hopf}) = z\) and \(\nabla(3_1) = 1 + z^2\). Substituting \(z = t^{1/2} - t^{-1/2}\), with \(z^2 = t - 2 + t^{-1}\), gives \(\Delta(t) = t - 1 + t^{-1}\), as before.
+		We work upwards, from two separate circles to the Hopf link and from there to the trefoil.
+	</p>
+	<p>
+		<strong>Two circles.</strong> Draw the unknot with a single twist and apply the relation at its crossing. Switching it gives the unknot again, and smoothing it gives two separate circles. So \(1 - 1 = z\,\nabla(\text{two circles})\), and two separate circles have \(\nabla = 0\).
+	</p>
+	<p>
+		<strong>The Hopf link.</strong> Switching one of its crossings gives two separate circles, and smoothing it gives one circle with a twist, an unknot. So \(\nabla(\text{Hopf}) = 0 + z\cdot1 = z\).
+	</p>
+	<p>
+		<strong>The trefoil.</strong> Switching a crossing gives the unknot, and smoothing it gives the Hopf link. So \(\nabla(3_1) = 1 + z\cdot z = 1 + z^2\). Now put \(z = t^{1/2} - t^{-1/2}\). Then \(z^2 = t - 2 + t^{-1}\), and \(\Delta(t) = t - 1 + t^{-1}\), as before.
 	</p>
 </Example>
 
@@ -465,14 +551,14 @@
 
 <History title="Knots by hand" people="conway">
 	<p>
-		John Conway, better known outside mathematics for the Game of Life and the surreal numbers <Cite k="oconnor-robertson-conway" />, invented a notation for knots built from small pieces called tangles, and with it enumerated by hand the knots of up to eleven crossings and the links of up to ten. In the process he found eleven knots missing from Little’s table of the alternating knots with eleven crossings, and one listed twice <Cite k="conway1970,hoste2005" />. The skein relation in the same paper turned out to be the seed of everything in the next subsection.
+		John Conway, better known outside mathematics for the Game of Life and the surreal numbers <Cite k="oconnor-robertson-conway" />, invented a notation for knots built from small pieces called tangles, and with it enumerated by hand the knots of up to eleven crossings and the links of up to ten. In the process he found eleven knots missing from Little’s table of the alternating knots with eleven crossings, and one listed twice <Cite k="conway1970,hoste2005" />. Relations like the one in that paper became the everyday language of the subject after 1984, when the polynomial of the next subsection turned out to have one too.
 	</p>
 </History>
 
 <h3 id="jones-polynomial">The Jones polynomial</h3>
 
 <p>
-	In 1984 Vaughan Jones found a new polynomial invariant, and it can see mirror images <Cite k="jones1985" />. The quickest route to it is Louis Kauffman’s, from 1987 <Cite k="kauffman1987" />. Every crossing can be <dfn>smoothed</dfn> in two ways, removing the crossing and reconnecting the four ends in pairs without regard to the arrows. Turn the over-strand counterclockwise until it lies along the under-strand: it sweeps across two of the four corners at the crossing. The <dfn>A-smoothing</dfn> opens a channel joining those two corners; the <dfn>B-smoothing</dfn> joins the other two. (Figure 3.7.8 draws both, with the two corners shaded.)
+	In 1984 Vaughan Jones found a new polynomial invariant, and it can see mirror images <Cite k="jones1985" />. The quickest route to it is Louis Kauffman’s, from 1987 <Cite k="kauffman1987" />. Every crossing can be <dfn>smoothed</dfn> in two ways, removing the crossing and reconnecting the four ends in pairs without regard to the arrows. Turn the over-strand anticlockwise until it lies along the under-strand: it sweeps across two of the four corners at the crossing. The <dfn>A-smoothing</dfn> opens a channel joining those two corners; the <dfn>B-smoothing</dfn> joins the other two. (Figure 3.7.8 draws both, with the two corners shaded.)
 </p>
 
 <Definition id="def-bracket">
@@ -487,7 +573,7 @@
 </Definition>
 
 <p>
-	The odd factor \(-A^2 - A^{-2}\) is exactly what makes the bracket survive moves II and III: expanding both sides of each move, the extra states cancel in pairs (Exercise 5 does move II). Move I is different. Removing a kink multiplies the bracket by \(-A^{3}\) or \(-A^{-3}\), depending on the kink. But move I also changes the writhe of Section 2 by one, so the two defects can be made to cancel.
+	The odd factor \(-A^2 - A^{-2}\) is chosen so that the bracket survives moves II and III: expand both sides of the move, and the extra states cancel (the exercise “The bracket and move II” does one of them). Move I is different. Removing a kink multiplies the bracket by \(-A^{3}\) or \(-A^{-3}\), depending on the kink. But move I also changes the writhe of Section 2 by one, so the two defects can be made to cancel.
 </p>
 
 <Theorem id="thm-jones" label="Theorem (Jones; Kauffman)">
@@ -501,7 +587,11 @@
 </p>
 \[ V_{3_1}(t) = t + t^{3} - t^{4}. \]
 <p>
-	The mirror image has every crossing switched, which exchanges A- and B-smoothings and turns \(A\) into \(A^{-1}\) and \(t\) into \(t^{-1}\): \(V_{\overline{3_1}}(t) = t^{-1} + t^{-3} - t^{-4}\). The two polynomials differ, so <strong>the trefoil is not equivalent to its mirror image</strong>. Max Dehn first proved this in 1914, with a long argument about the knot group <Cite k="dehn1914" />; with the Jones polynomial it takes a few lines. The figure-eight knot has \(V(t) = t^{2} - t + 1 - t^{-1} + t^{-2}\), unchanged by \(t\mapsto t^{-1}\), as it must be for a knot equal to its own mirror image.
+	The mirror image has every crossing switched, which exchanges A- and B-smoothings and turns \(A\) into \(A^{-1}\) and \(t\) into \(t^{-1}\): \(V_{\overline{3_1}}(t) = t^{-1} + t^{-3} - t^{-4}\). The two polynomials differ, so <strong>the trefoil is not equivalent to its mirror image</strong>. Max Dehn first proved this in 1914, with a long argument about the knot group <Cite k="dehn1914" />; now eight little pictures and a sum will do. The figure-eight knot has \(V(t) = t^{2} - t + 1 - t^{-1} + t^{-2}\), unchanged by \(t\mapsto t^{-1}\), as it must be for a knot equal to its own mirror image.
+</p>
+
+<p>
+	Where do all those powers of \(A\) come from? The figure lays the states out side by side.
 </p>
 
 <Figure num="3.7.8" title="The bracket, state by state" hint="Choose a diagram · tap a state to see its smoothing · try the mirror image">
@@ -519,7 +609,7 @@
 
 <History title="Von Neumann algebras and knots" people="vaughan-jones">
 	<p>
-		Vaughan Jones, from New Zealand, was working on von Neumann algebras, a subject of analysis with no visible connection to knots, when he found matrices satisfying the braid relations of Section 5 together with a trace that is unchanged by Markov’s moves. By the theorems of Alexander and Markov, that is a link invariant. Joan Birman, introducing his work at the 1990 International Congress in Kyoto, said: “In 1984 Jones discovered an astonishing relationship between von Neumann algebras and geometric topology” <Cite k="oconnor-robertson-jones" />. He received a Fields Medal at that congress, and gave his lecture there wearing the All Blacks rugby strip. Within three years his polynomial had settled the first of Tait’s century-old conjectures, and in 1989 Edward Witten explained it through quantum field theory <Cite k="witten1989" />. Jones died in Nashville in 2020.
+		Vaughan Jones, from New Zealand, was working on von Neumann algebras, a subject of analysis with no visible connection to knots, when he found matrices satisfying the braid relations of Section 5 together with a trace that is unchanged by Markov’s moves. By the theorems of Alexander and Markov, that is a link invariant. Joan Birman, introducing his work at the 1990 International Congress in Kyoto, said: “In 1984 Jones discovered an astonishing relationship between von Neumann algebras and geometric topology” <Cite k="oconnor-robertson-jones" />. He received a Fields Medal at that congress, and gave his lecture there wearing the All Blacks rugby strip. Within three years his polynomial had settled the first of the conjectures that Tait had made over his tables more than a century before: if no crossing of an alternating diagram can be removed by simply flipping over a part of it, then no diagram of that knot has fewer crossings <Cite k="kauffman1987,murasugi1987,thistlethwaite1987" />. In 1989 Edward Witten explained it through quantum field theory <Cite k="witten1989" />. Jones died in Nashville in 2020.
 	</p>
 </History>
 
@@ -527,11 +617,15 @@
 <h2 id="khovanov">Khovanov homology: homology returns</h2>
 
 <p>
-	Look at the bracket again. It is a sum over the \(2^n\) vertices of a cube, with signs and powers of a variable. <Ref to="homology/homology-groups" /> taught us to recognise such sums: an alternating sum of dimensions is an Euler characteristic, and an Euler characteristic is the shadow of a homology theory. Mikhail Khovanov built the homology whose shadow is the Jones polynomial, in a paper posted in 1999 and published in 2000 <Cite k="khovanov2000" />.
+	Look at the bracket again. It is a sum over the \(2^n\) vertices of a cube, with signs and powers of a variable. (For the trefoil this is an ordinary cube. Each of its three crossings is a switch with two positions, A or B; the eight states sit at the eight corners, and to walk along an edge is to flip one switch.) <Ref to="homology/homology-groups" /> taught us to recognise such sums: an alternating sum of dimensions is an Euler characteristic, and an Euler characteristic is the shadow of a homology theory. Mikhail Khovanov built the homology whose shadow is the Jones polynomial, in a paper posted in 1999 and published in 2000 <Cite k="khovanov2000" />.
 </p>
 
 <p>
-	The construction, in outline <Cite k="bar-natan2002" />. Let \(W\) be a two-dimensional vector space over the rational numbers with basis \(v_+\) and \(v_-\), and give these basis vectors degrees \(+1\) and \(-1\). To each state with \(\ell\) loops, attach the vector space \(W^{\otimes\ell}\): one copy of \(W\) for each loop, so a basis vector labels each loop with a \(+\) or a \(-\). Arrange the states in columns by their number of B-smoothings, from \(0\) to \(n\); these will be the chain groups. Two states that differ at a single crossing, A in one and B in the other, are joined by an edge of the cube, and changing that one smoothing either merges two loops into one or splits one loop into two. Merging and splitting get the maps
+	The construction goes like this, in outline <Cite k="bar-natan2002" />. Let \(W\) be a two-dimensional vector space over the rational numbers with basis \(v_+\) and \(v_-\), and give these basis vectors degrees \(+1\) and \(-1\). To each state with \(\ell\) loops, attach the vector space \(W^{\otimes\ell}\), read “\(W\) tensor itself \(\ell\) times”. All we need to know about it is its basis: a basis vector labels each loop with a \(+\) or a \(-\), so there are \(2^\ell\) of them, and \(v_+\otimes v_-\) is the one that gives the first of two loops a \(+\) and the second a \(-\).
+</p>
+
+<p>
+	Arrange the states in columns by their number of B-smoothings, from \(0\) to \(n\); these will be the chain groups. Two states that differ at a single crossing, A in one and B in the other, are joined by an edge of the cube, and changing that one smoothing either merges two loops into one or splits one loop into two. (Film the change, and the two loops that merge into one sweep out a surface with three rims: a pair of trousers.) Merging gets the map \(m\) and splitting the map \(\Delta\), which has nothing to do with the Alexander polynomial; the alphabet is simply too short.
 </p>
 \[
 	\begin{aligned}
@@ -541,7 +635,11 @@
 	\end{aligned}
 \]
 <p>
-	The boundary map from one column to the next is the sum of the edge maps, with signs chosen so that the square faces of the cube anticommute; then \(\partial\circ\partial = 0\), and we have a chain complex. Both degrees, the column and the total \(\pm\) degree, are then shifted by amounts that depend on the numbers of right- and left-handed crossings. The homology of this complex is a family of vector spaces \(\mathit{Kh}^{i,j}(K)\), graded by two integers.
+	The boundary map from one column to the next is the sum of the edge maps, some of them with a minus sign, chosen so that the two ways across each square face of the cube cancel. Then \(\partial\circ\partial = 0\), and we have a chain complex. One thing is new. Every boundary map until now went down, from dimension \(n\) to \(n - 1\); this one goes up, from each column to the next. Arrows that run the other way are the fourth of the four ideas of the Prelude, and Part IV is built on them. So by its shape this is a cohomology theory already, although by its name it is a homology.
+</p>
+
+<p>
+	Both degrees, the column and the total \(\pm\) degree, are then shifted by amounts that depend on the numbers of right- and left-handed crossings. The homology of this complex is a family of vector spaces \(\mathit{Kh}^{i,j}(K)\), graded by two integers: \(i\) comes from the column and \(j\) from the labels. For the trefoil, the \(8\) states carry \(30\) basis vectors in all, and only four survive in homology, one each in bidegrees \((i,j) = (0,1)\), \((0,3)\), \((2,5)\) and \((3,9)\).
 </p>
 
 <Theorem id="thm-khovanov" label="Theorem (Khovanov)">
@@ -552,18 +650,22 @@
 </Theorem>
 
 <p>
-	For the trefoil, the \(8\) states carry \(30\) basis vectors in all, and only four survive in homology, one each in bidegrees \((0,1)\), \((0,3)\), \((2,5)\) and \((3,9)\). The Euler characteristic is \(q + q^{3} + q^{5} - q^{9} = {(q + q^{-1})(q^2 + q^6 - q^8)}\), which is \(q + q^{-1}\) times \(V_{3_1}(q^2)\). This is the Euler–Poincaré theorem of <Ref to="homology/homology-groups" hash="euler-poincare" />, that the Euler characteristic of a chain complex equals that of its homology, now with a second grading.
+	Check it for the trefoil. The four survivors have the Euler characteristic \(q + q^{3} + q^{5} - q^{9}\), with a minus sign where \(i = 3\) is odd. This is \({(q + q^{-1})(q^2 + q^6 - q^8)}\), and the second factor is \(V_{3_1}(q^2)\). Behind the theorem stands the Euler–Poincaré theorem of <Ref to="homology/homology-groups" hash="euler-poincare" />, that the Euler characteristic of a chain complex equals that of its homology, now with a second grading.
+</p>
+
+<p>
+	How do thirty basis vectors shrink to four? The figure shows the whole cube.
 </p>
 
 <Figure num="3.7.9" title="The Khovanov cube" hint="Choose a diagram · switch between chain groups and homology">
 	<KhovanovCube />
 	{#snippet caption()}
-		The states of the diagram in columns by their number of B-smoothings, joined by merges (gold) and splits (teal). The table shows the dimensions of the chain groups in each bidegree, or of the homology. Most of the chain groups cancel out, and what survives is the knot invariant. For the twisted unknot, a diagram with a crossing, everything cancels except exactly the homology of a round unknot.
+		The states of the diagram in columns by their number of B-smoothings, joined by merges (gold) and splits (teal). The table shows the dimensions of the chain groups in each bidegree, or of the homology. Most of the chain groups cancel out, and what survives is the knot invariant. For the twisted unknot, a diagram with a crossing, everything cancels except the homology of a round circle.
 	{/snippet}
 </Figure>
 
 <p>
-	Khovanov homology is strictly stronger than the Jones polynomial: Dror Bar-Natan’s tables of 2002 already contain distinct knots, such as \(10_{132}\) and a mirror image of \(5_1\), with the same Jones polynomial and different Khovanov homology <Cite k="bar-natan2002" />. In 2011 Peter Kronheimer and Tomasz Mrowka proved, with gauge theory, that Khovanov homology detects the unknot: a knot whose Khovanov homology is that of the unknot <em>is</em> the unknot <Cite k="kronheimer-mrowka2011" />. Whether its shadow can do the same is the best-known open question about the Jones polynomial.
+	Khovanov homology is strictly stronger than the Jones polynomial: Dror Bar-Natan’s tables of 2002 already contain distinct knots, such as \(10_{132}\) and the mirror image of \(5_1\), with the same Jones polynomial and different Khovanov homology <Cite k="bar-natan2002" />. In 2011 Peter Kronheimer and Tomasz Mrowka proved, with tools that come from physics (gauge theory), that Khovanov homology detects the unknot: a knot whose Khovanov homology is that of the unknot <em>is</em> the unknot <Cite k="kronheimer-mrowka2011" />. Whether its shadow can do the same is the best-known open question about the Jones polynomial.
 </p>
 
 <Conjecture k="jones-unknot">
@@ -576,13 +678,13 @@
 <h2 id="arms-race">The arms race of invariants</h2>
 
 <p>
-	Every invariant in this chapter has a blind spot, and for each one there are pairs of different knots that it cannot tell apart. Knot theory has advanced by finding such pairs and then finding invariants that see the difference. The figure lines up the invariants of this chapter against a few famous pairs.
+	Every invariant in this chapter has a blind spot, and for each one there are pairs of different knots that it cannot tell apart. Knot theory has advanced by finding such pairs and then finding invariants that see the difference. Which invariant wins which fight? The figure lines them up against a few famous pairs.
 </p>
 
 <Figure num="3.7.10" title="The arms race of invariants" hint="Choose a famous pair, or any two knots">
 	<ArmsRace />
 	{#snippet caption()}
-		For each pair, the invariants from the simplest to the strongest. Rows where the two knots agree are greyed out; the first row that differs proves the knots different. The trefoil and its mirror image fool everything before the Jones polynomial, and so do the granny and square knots; \(6_1\) and \(9_{46}\) have the same Alexander polynomial but different numbers of colourings; \(10_{132}\) and a mirror image of \(5_1\) have the same Jones polynomial, and only Khovanov homology tells them apart.
+		For each pair, the invariants from the simplest to the strongest. Rows where the two knots agree are greyed out; the first row that differs proves the knots different. The trefoil and its mirror image fool everything before the Jones polynomial, and so do the granny and square knots; \(6_1\) and \(9_{46}\) have the same Alexander polynomial but different numbers of colourings; \(10_{132}\) and the mirror image of \(5_1\) have the same Jones polynomial, and only Khovanov homology tells them apart.
 	{/snippet}
 </Figure>
 
@@ -605,12 +707,12 @@
 </Conjecture>
 
 <p>
-	The tables keep growing. There is one prime knot with three crossings, one with four, two with five, three with six, seven with seven, \(21\) with eight, \(49\) with nine and \(165\) with ten. With sixteen crossings there are \(1{,}388{,}705\) <Cite k="hoste-thistlethwaite-weeks1998" />. Benjamin Burton extended the tables to nineteen crossings in 2020 <Cite k="burton2020" />, and in 2025 Morwen Thistlethwaite completed the list of the \(1{,}847{,}319{,}428\) prime knots with twenty crossings <Cite k="thistlethwaite2025" />. Each of them had to be told apart from all the others by computer, with invariants like the ones in this chapter and stronger ones.
+	The tables keep growing. They list a knot and its mirror image once. Counted so, there is one prime knot with three crossings, one with four, two with five, three with six, seven with seven, \(21\) with eight, \(49\) with nine and \(165\) with ten. With sixteen crossings there are \(1{,}388{,}705\) <Cite k="hoste-thistlethwaite-weeks1998" />. Benjamin Burton extended the tables to nineteen crossings in 2020 <Cite k="burton2020" />, and in 2025 Morwen Thistlethwaite completed the list of the \(1{,}847{,}319{,}428\) prime knots with twenty crossings <Cite k="thistlethwaite2025" />. Each of them had to be told apart from all the others by computer, with invariants like the ones in this chapter and stronger ones.
 </p>
 
 <h3 id="knots-in-the-world">Knots in the world</h3>
 
-<p>Kelvin’s vortex atoms were wrong, but knots turned out to matter in the sciences anyway.</p>
+<p>Kelvin’s vortex atoms were wrong, but knots found their way into the sciences all the same.</p>
 <ul>
 	<li>
 		<strong>DNA.</strong> The long loops of DNA in a cell get knotted and linked, and enzymes called topoisomerases cut and reseal the strands to undo them; knotted DNA rings were made with one such enzyme in 1976 <Cite k="liu-depew-wang1976" />. Biologists identify the knots in electron micrographs and use them to read off how an enzyme acts <Cite k="wasserman-dungan-cozzarelli1985,wasserman-cozzarelli1986" />.
@@ -629,6 +731,10 @@
 	</li>
 </ul>
 
+<p>
+	A strand of DNA, a protein, a ring of smoke: each of these comes to us as a curve. Most of the world does not. It comes as measurements, one dot after another, with no curve and no surface drawn between them. The last chapter of Part III, <Ref to="homology/persistence" />, asks homology to find the shape in the dots.
+</p>
+
 <!-- ───────────────────────────────────────────────────────────────────── -->
 <h2 id="exercises">Exercises</h2>
 
@@ -638,7 +744,7 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			Call the arcs \(a, b, c, d\) in order along the knot. With the usual drawing, the four crossings give \(2a = b + c\), \(2b = c + d\), \(2c = d + a\) and \(2d = a + b\). The first two give \(c = 2a - b\) and \(d = 2b - c = 3b - 2a\). Substituting into the third gives \(4a - 2b = 3b - a\), that is \(5(a - b) = 0\), and the fourth gives the same. Mod \(3\) this forces \(a = b\), and then \(c = d = a\): only the constant colourings. Mod \(5\) it holds for every choice of \(a\) and \(b\), so there are \(5^2 = 25\) colourings; for example \(a = 0\), \(b = 1\), \(c = 4\), \(d = 3\). The unknot has only \(5\), so the figure-eight knot is knotted. The equation \(5(a - b) = 0\) shows its determinant: \(5\).
+			Call the arcs \(a, b, c, d\) in order along the knot. With the usual drawing, the four crossings give \(2a = b + c\), \(2b = c + d\), \(2c = d + a\) and \(2d = a + b\). The first two give \(c = 2a - b\) and \(d = 2b - c = 3b - 2a\). Substituting into the third gives \(4a - 2b = 3b - a\), that is \(5(a - b) = 0\), and the fourth gives the same. Mod \(3\) this forces \(a = b\), and then \(c = d = a\): only the constant colourings. Mod \(5\) it holds for every choice of \(a\) and \(b\), so there are \(5^2 = 25\) colourings; for example \(a = 0\), \(b = 1\), \(c = 4\), \(d = 3\). The unknot has only \(5\), so the figure-eight knot is knotted. And the equation \(5(a - b) = 0\) shows its determinant, \(5\).
 		</p>
 	{/snippet}
 </Exercise>
@@ -671,7 +777,7 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			All crossings point the same way, so smoothing each one along the arrows separates the two strands: there are \(s = 2\) Seifert circles, one inside the other, and \(c = n\) crossings. The genus is \(\tfrac12(1 - 2 + n) = \tfrac{n-1}{2}\): \(1\) for the trefoil, \(2\) for the cinquefoil. The cinquefoil’s polynomial runs from \(t^{-2}\) to \(t^{2}\), a span of \(4 = 2g\), so the genus is at least \(2\); Seifert’s surface has genus \(2\), so \(g(5_1) = 2\) exactly.
+			All crossings point the same way, so smoothing each one along the arrows separates the two strands: there are \(s = 2\) Seifert circles, one inside the other, and \(c = n\) crossings. The genus is \(\tfrac12(1 - 2 + n) = \tfrac{n-1}{2}\): \(1\) for the trefoil, \(2\) for the cinquefoil. The cinquefoil’s polynomial runs from \(t^{-2}\) to \(t^{2}\), a span of \(4 = 2g\), so the genus is at least \(2\); Seifert’s surface has genus \(2\), so \(g(5_1) = 2\).
 		</p>
 	{/snippet}
 </Exercise>
@@ -682,7 +788,7 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			Write \(\langle\,)(\,\rangle\) for the bracket of the diagram with the two strands pulled apart, and \(\langle\asymp\rangle\) for the diagram in which both strands are turned back on themselves, cup over cap. The two states that smooth both crossings the same way, AA and BB, both give the turned-back picture, with factors \(A^{2}\) and \(A^{-2}\). The two mixed states have no net power of \(A\): one gives the strands pulled apart, and the other gives the turned-back picture with a small closed loop between the cup and the cap, which contributes a factor \(-A^2 - A^{-2}\). In total the coefficient of \(\langle\asymp\rangle\) is \(A^2 + A^{-2} - A^2 - A^{-2} = 0\), and what remains is \(\langle\,)(\,\rangle\). The loop factor was chosen to make exactly this cancellation happen.
+			Write \(\langle\,)(\,\rangle\) for the bracket of the diagram with the two strands pulled apart, and \(\langle\asymp\rangle\) for the diagram in which both strands are turned back on themselves, cup over cap. The two states that smooth both crossings the same way, AA and BB, both give the turned-back picture, with factors \(A^{2}\) and \(A^{-2}\). The two mixed states have no net power of \(A\): one gives the strands pulled apart, and the other gives the turned-back picture with a small closed loop between the cup and the cap, which contributes a factor \(-A^2 - A^{-2}\). In total the coefficient of \(\langle\asymp\rangle\) is \(A^2 + A^{-2} - A^2 - A^{-2} = 0\), and what remains is \(\langle\,)(\,\rangle\). The loop factor was chosen to make this cancellation happen.
 		</p>
 	{/snippet}
 </Exercise>
@@ -693,7 +799,7 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			In an abelian group, \(x_a^{\varepsilon}x_bx_a^{-\varepsilon} = x_b\), so every relation becomes \(x_c = x_b\): the lasso around the arc leaving a crossing equals the lasso around the arc entering it. Walking once along the knot passes every crossing from the under side once, so all the generators are identified, and nothing else is imposed: the abelianization is the free abelian group on one generator \(x\), that is \(\Z\). A loop in the complement is a product of lassos and their inverses, and its image is \(x^{n}\), where \(n\) is the number of lassos minus the number of inverse lassos: the signed number of times the loop goes around the knot, which is the linking number.
+			In an abelian group, \(x_a^{\varepsilon}x_bx_a^{-\varepsilon} = x_b\), so every relation becomes \(x_c = x_b\): the lasso around the arc leaving a crossing equals the lasso around the arc entering it. Walking once along the knot passes every crossing from the under side once, so all the generators are identified, and nothing else is imposed: the abelianization is the free abelian group on one generator \(x\), that is \(\Z\). A loop in the complement is a product of lassos and their inverses, and its image is \(x^{n}\), where \(n\) is the number of lassos minus the number of inverse lassos: the signed number of times the loop goes around the knot. That is the linking number, once we have agreed which way round counts as \(+1\).
 		</p>
 	{/snippet}
 </Exercise>
@@ -724,10 +830,10 @@
 		<li><strong>Reidemeister:</strong> two diagrams show the same knot exactly when three local moves connect them. An invariant is anything computed from a diagram that the moves do not change.</li>
 		<li><strong>Colourings</strong> mod \(p\) are solutions of a linear system; their number is an invariant. The trefoil has \(9\) colourings mod \(3\), the unknot \(3\). Non-constant colourings exist exactly for the primes dividing the <strong>determinant</strong>.</li>
 		<li><strong>Homology is blind:</strong> by Mayer–Vietoris, every knot complement has \(H_1\cong\Z\), generated by the meridian, and no higher homology. The class of a loop is its <strong>linking number</strong>.</li>
-		<li>The <strong>knot group</strong> keeps what homology forgets. Colourings are homomorphisms from it to the symmetries of a \(p\)-gon. The complement determines the knot up to mirror image (Gordon–Luecke).</li>
+		<li>The <strong>knot group</strong> remembers what homology forgets. Colourings are homomorphisms from it to the symmetries of a \(p\)-gon. The complement determines the knot up to mirror image (Gordon–Luecke).</li>
 		<li><strong>Braids</strong> form groups \(B_n\) with Artin’s presentation; every link is a closed braid (Alexander), and Markov’s moves say when two closures agree.</li>
 		<li>Every knot bounds an oriented <strong>Seifert surface</strong>, with \(\chi = s - c\) and \(\chi = 2 - 2g - b\). Genus is additive, so knots cannot cancel each other, and prime decomposition is unique.</li>
-		<li>The <strong>Alexander polynomial</strong> is homology again, of the infinite cyclic cover; it bounds the genus. The <strong>Jones polynomial</strong>, from the Kauffman bracket and the writhe, sees that the trefoil is chiral.</li>
+		<li>The <strong>Alexander polynomial</strong> is homology again, of the infinite cyclic cover; it bounds the genus, and at \(t = -1\) it gives the determinant. The <strong>Jones polynomial</strong>, from the Kauffman bracket and the writhe, sees that the trefoil is chiral.</li>
 		<li><strong>Khovanov homology</strong> turns the bracket’s cube of states into a chain complex. Its Euler characteristic is the Jones polynomial, and it detects the unknot.</li>
 	</ul>
 </Recap>
@@ -778,7 +884,7 @@
 			title: 'KnotInfo',
 			author: 'Charles Livingston and Allison H. Moore',
 			url: 'https://knotinfo.org',
-			note: 'A searchable table of the prime knots up to thirteen crossings with dozens of invariants each: diagrams, braids, polynomials, genus, unknotting numbers. The values in this chapter were checked against it.',
+			note: 'A searchable table of the prime knots up to thirteen crossings with dozens of invariants each: diagrams, braids, polynomials, genus, unknotting numbers. Look up your favourite knot, and see what is still unknown about it.',
 			kind: 'interactive',
 			free: true
 		},

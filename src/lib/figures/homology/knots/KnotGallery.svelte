@@ -138,7 +138,7 @@
 		animate
 		camera={{ position: [0, 0.6, 6.4], fov: 40 }}
 		controls={{}}
-		label={t('A knot or link drawn as a glowing tube in space, turning slowly; it can be chosen from a list of knots and links.', 'گره یا پیوندی به شکل لوله‌ای درخشان در فضا که آهسته می‌چرخد؛ آن را می‌شود از فهرستی از گره‌ها و پیوندها انتخاب کرد.')}
+		label={t('A knot or link drawn as a glowing tube in space, turning slowly; it can be chosen from a list of knots and links.', 'یک گره یا پیوند به شکل لوله‌ای درخشان که در فضا آرام می‌چرخد. از فهرستِ گره‌ها و پیوندها هر کدام را بخواهید انتخاب می‌کنید.')}
 	/>
 	<p class="about ui" aria-live="polite">
 		<strong>{capital(commonName(id) ?? plainName(k.name))}</strong>

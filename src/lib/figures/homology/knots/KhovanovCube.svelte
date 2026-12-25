@@ -119,7 +119,7 @@
 	/** a degree, with a true minus sign */
 	const deg = (x: number) => t(String(x).replace('-', '−'), num(x));
 	const names: Record<Which, string> = $derived({
-		kink: t('a twisted unknot', 'یک گرهِ بدیهیِ پیچ‌خورده'),
+		kink: t('a twisted unknot', 'گرهِ بدیهیِ پیچ‌خورده'),
 		trefoil: t('the right-handed trefoil', 'گرهِ سه‌پَرِ راست‌دست'),
 		eight: t('the figure-eight knot', 'گرهِ هشت')
 	});
@@ -128,7 +128,7 @@
 
 <div class="kc" bind:clientWidth={width}>
 	<div class="cube">
-		<svg viewBox="0 0 {W} {H}" style="max-width:{W * 1.5}px" role="img" aria-label={t(`The cube of resolutions of ${names[which]}: ${1 << n} states in ${n + 1} columns, joined by merge and split maps.`, `مکعبِ هموارسازی‌های ${names[which]}: ${num(1 << n)} حالت در ${num(n + 1)} ستون، که نگاشت‌های یکی‌شدن و دوتاشدن آن‌ها را به هم وصل می‌کنند.`)}>
+		<svg viewBox="0 0 {W} {H}" style="max-width:{W * 1.5}px" role="img" aria-label={t(`The cube of resolutions of ${names[which]}: ${1 << n} states in ${n + 1} columns, joined by merge and split maps.`, `مکعبِ هموارسازی‌های ${names[which]}: ${num(1 << n)} حالت در ${num(n + 1)} ستون. نگاشت‌های یکی شدن و دو تا شدن آن‌ها را به هم وصل می‌کنند.`)}>
 			{#each edges as e (e.a + '-' + e.b)}
 				{@const A = place.get(e.a)!}
 				{@const B = place.get(e.b)!}
@@ -166,7 +166,7 @@
 		<div class="legend ui">
 			<span><i class="sw gold"></i>{t('two circles merge', 'دو حلقه یکی می‌شوند')}</span>
 			<span><i class="sw teal"></i>{t('one circle splits', 'یک حلقه دو تا می‌شود')}</span>
-			<span class="faint">{t('columns: by the number of B-smoothings', 'ستون‌ها: بر پایهٔ تعداد هموارسازی‌های B')}</span>
+			<span class="faint">{t('columns: by the number of B-smoothings', 'ستون‌ها: بر حسبِ تعداد هموارسازی‌های B')}</span>
 		</div>
 	</div>
 
@@ -191,11 +191,11 @@
 		<div class="sum" aria-live="polite">
 			<p>
 				{#if view === 'chains'}
-					{t(`${basisVectors} basis vectors in all. Switch to homology to see what survives.`, `روی‌هم ${num(basisVectors)} بردار پایه. به «همولوژی» بروید تا ببینید چه می‌ماند.`)}
+					{t(`${basisVectors} basis vectors in all. Switch to homology to see what survives.`, `روی هم ${num(basisVectors)} بردارِ پایه. «همولوژی» را بزنید تا ببینید چندتا می‌ماند.`)}
 				{:else}
 					{t(
-						`Only ${total} survive${total === 1 ? 's' : ''}${which === 'kink' ? ': exactly the homology of a round unknot, though this diagram has a crossing' : ''}.`,
-						`فقط ${num(total)} تا می‌ماند${which === 'kink' ? '؛ دقیقاً همولوژیِ یک دایرهٔ گرد، با آنکه این نمودار یک تقاطع دارد' : ''}.`
+						`Only ${total} survive${total === 1 ? 's' : ''}${which === 'kink' ? ': the homology of a round circle, although this diagram has a crossing' : ''}.`,
+						`فقط ${num(total)} تا می‌ماند${which === 'kink' ? ': همولوژیِ یک دایرهٔ گرد، با اینکه این نمودار یک تقاطع دارد' : ''}.`
 					)}
 				{/if}
 			</p>

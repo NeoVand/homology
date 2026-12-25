@@ -54,7 +54,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'reidemeister-moves',
 		term: 'Reidemeister moves',
-		def: 'Three local changes to a knot diagram: removing a kink (I), pulling two strands apart (II), and sliding a strand across a crossing (III). Two diagrams show the same knot exactly when a sequence of them connects the two.',
+		def: 'Three local changes to a knot diagram: removing a kink (I), pulling two strands apart (II), and sliding a strand across a crossing (III). Two diagrams show the same knot if and only if a sequence of them connects the two.',
 		chapter,
 		anchor: 'thm-reidemeister',
 		see: ['knot-invariant', 'knot-diagram']
@@ -86,7 +86,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'knot-determinant',
 		term: 'Determinant of a knot',
-		def: 'The absolute value of the determinant of the colouring equations with one row and one column struck out; it equals \\(|\\Delta(-1)|\\). A knot has non-constant \\(p\\)-colourings exactly when \\(p\\) divides it.',
+		def: 'The absolute value of the determinant of the colouring equations with one row and one column struck out; it equals \\(|\\Delta(-1)|\\). For a prime \\(p\\), a knot has \\(p\\)-colourings with more than one colour if and only if \\(p\\) divides it.',
 		chapter,
 		anchor: 'colourings',
 		see: ['fox-colouring', 'alexander-polynomial']
@@ -150,7 +150,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'alexander-polynomial',
 		term: 'Alexander polynomial',
-		def: 'A Laurent polynomial \\(\\Delta_K(t)\\) attached to a knot, playing the role of the characteristic polynomial of the shift acting on \\(H_1\\) of the infinite cyclic cover of the complement; up to a factor \\(\\pm t^k\\) it is \\(\\det(V - tV^{\\mathsf T})\\) for a Seifert matrix \\(V\\). A knot and its mirror image share it. For the trefoil, \\(t - 1 + t^{-1}\\).',
+		def: 'A polynomial \\(\\Delta_K(t)\\) attached to a knot, in which negative powers of \\(t\\) are allowed too (a Laurent polynomial). It records what climbing one floor does to the loops of the infinite cyclic cover of the complement, as the characteristic polynomial \\(\\det(tI - M)\\) records a matrix \\(M\\). Up to a factor \\(\\pm t^k\\) it is \\(\\det(V - tV^{\\mathsf T})\\) for a Seifert matrix \\(V\\). A knot and its mirror image share it. For the trefoil, \\(t - 1 + t^{-1}\\).',
 		chapter,
 		anchor: 'alexander-polynomial',
 		see: ['knot-genus', 'jones-polynomial']

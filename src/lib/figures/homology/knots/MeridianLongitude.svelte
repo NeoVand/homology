@@ -120,7 +120,7 @@
 		controls={{ autoRotate: true, autoRotateSpeed: 0.35 }}
 		label={t(
 			"A gold knot inside a translucent tube; on the tube's surface a rose loop goes once round the tube (the meridian) and a teal loop runs once along it (the longitude).",
-			'گرهی طلایی درون لوله‌ای نیم‌شفاف؛ روی سطح لوله طوقه‌ای صورتی یک بار دور لوله می‌گردد (نصف‌النهار) و طوقه‌ای فیروزه‌ای یک بار در امتداد آن می‌رود (طوقهٔ طولی).'
+			'گرهی طلایی داخل لوله‌ای نیم‌شفاف. روی سطحِ لوله یک حلقهٔ صورتی هست که یک بار دور لوله می‌چرخد (نصف‌النهار) و یک حلقهٔ فیروزه‌ای که یک بار در طولِ آن می‌رود (حلقهٔ طولی).'
 		)}
 	/>
 	<div class="read ui" aria-live="polite">
@@ -128,7 +128,7 @@
 			{#if isFa()}<span>گرهِ <TeX tex="K" />: دایره‌ای که در فضا نشسته است.</span>{:else}<span>The knot <TeX tex="K" />: a circle, sitting in space.</span>{/if}
 		{:else if show === 'tube'}
 			{#if isFa()}
-				<span>گره که ضخیم شده و لولهٔ توپرِ <TeX tex="N" /> را ساخته است. هر چه بیرون آن است متممِ <TeX tex="E" /> است.</span>
+				<span>گره کلفت شده و لولهٔ توپُرِ <TeX tex="N" /> را ساخته. هر چه بیرون از آن است <TeX tex="E" /> است، یعنی متمم.</span>
 			{:else}
 				<span>The knot thickened to a solid tube <TeX tex="N" />. Everything outside it is the complement <TeX tex="E" />.</span>
 			{/if}
@@ -137,11 +137,11 @@
 			<span><TeX tex={`\\operatorname{lk}(\\lambda, K) = ${Math.abs(Math.round(model.lkLam))}`} /></span>
 			<span class="dim">
 				{#if model.turns === 0}
-					{t('Here the longitude runs along the tube without turning round it.', 'اینجا طوقهٔ طولی در امتداد لوله می‌رود، بی‌آنکه دور آن بچرخد.')}
+					{t('Here the longitude runs along the tube without turning round it.', 'اینجا حلقهٔ طولی فقط در طولِ لوله می‌رود و دورِ آن نمی‌چرخد.')}
 				{:else}
 					{t(
 						`Not to link the knot, the longitude has to turn ${Math.abs(model.turns)} time${Math.abs(model.turns) === 1 ? '' : 's'} round the tube on its way.`,
-						`برای آنکه طوقهٔ طولی دور گره نپیچد، باید در راهش ${num(Math.abs(model.turns))} بار دور لوله بچرخد.`
+						`حلقهٔ طولی برای اینکه دور گره نپیچد، باید در راهش ${num(Math.abs(model.turns))} بار دور لوله بچرخد.`
 					)}
 				{/if}
 			</span>
@@ -158,11 +158,11 @@
 		/>
 		<Segmented
 			bind:value={show}
-			label={t('What to show', 'چه نشان داده شود')}
+			label={t('What to show', 'چه چیزی را ببینید')}
 			options={[
 				{ value: 'knot', label: t('The knot', 'گره') },
-				{ value: 'tube', label: t('Thickened', 'ضخیم‌شده') },
-				{ value: 'loops', label: t('Two loops on the tube', 'دو طوقه روی لوله') }
+				{ value: 'tube', label: t('Thickened', 'کلفت‌شده') },
+				{ value: 'loops', label: t('Two loops on the tube', 'دو حلقه روی لوله') }
 			]}
 		/>
 	</div>

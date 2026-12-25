@@ -31,7 +31,7 @@
 	// ── names ────────────────────────────────────────────────────────────────
 	/** what people call it, or its number */
 	function called(id: string): string {
-		if (id.endsWith('*')) return t(`the mirror image of ${called(id.slice(0, -1))}`, `تصویر آینه‌ای ${called(id.slice(0, -1))}`);
+		if (id.endsWith('*')) return t(`the mirror image of ${called(id.slice(0, -1))}`, `تصویر آینه‌ایِ ${called(id.slice(0, -1))}`);
 		return commonName(id) ?? plainName(id);
 	}
 	/** for the menus: the name and the number */
@@ -39,7 +39,7 @@
 	function pairLabel(x: string, y: string): string {
 		if (x === '3_1') return t('the trefoil and its mirror image', 'گرهِ سه‌پَر و تصویر آینه‌ای‌اش');
 		if (x === 'granny') return t('granny and square', 'مادربزرگ و مربع');
-		if (x === '5_1*') return t('5₁ mirrored and 10₁₃₂', `آینهٔ ${plainName('5_1')} و ${plainName('10_132')}`);
+		if (x === '5_1*') return t('5₁ mirrored and 10₁₃₂', `تصویرِ ${plainName('5_1')} و ${plainName('10_132')}`);
 		const short = (id: string) => (id === 'unknot' ? t('the unknot', 'گرهِ بدیهی') : plainName(id));
 		return `${short(x)} ${t('and', 'و')} ${short(y)}`;
 	}
@@ -67,7 +67,7 @@
 	// ── what each invariant says ─────────────────────────────────────────────
 	const rows = $derived(
 		[
-			{ k: 'col3', name: t('Three-colourings', 'رنگ‌آمیزی‌ها با سه رنگ'), the: t('the number of three-colourings', 'تعداد رنگ‌آمیزی‌ها با سه رنگ'), x: `${A.col3}`, y: `${B.col3}` },
+			{ k: 'col3', name: t('Three-colourings', 'رنگ‌آمیزی با سه رنگ'), the: t('the number of three-colourings', 'تعداد رنگ‌آمیزی‌ها با سه رنگ'), x: `${A.col3}`, y: `${B.col3}` },
 			{ k: 'det', name: t('Determinant', 'دترمینان'), the: t('the determinant', 'دترمینان'), x: `${A.det}`, y: `${B.det}` },
 			{ k: 'alex', name: t('Alexander polynomial', 'چندجمله‌ای الکساندر'), the: t('the Alexander polynomial', 'چندجمله‌ای الکساندر'), x: A.alexander, y: B.alexander },
 			{ k: 'jones', name: t('Jones polynomial', 'چندجمله‌ای جونز'), the: t('the Jones polynomial', 'چندجمله‌ای جونز'), x: A.jones, y: B.jones },
@@ -77,14 +77,14 @@
 	const first = $derived(rows.findIndex((r) => !r.same));
 	const verdict = $derived.by(() => {
 		if (a === b) return t('Choose two different knots.', 'دو گرهِ متفاوت انتخاب کنید.');
-		if (first < 0) return t('None of these invariants can tell them apart.', 'هیچ‌یک از این ناورداها این دو را از هم تشخیص نمی‌دهد.');
+		if (first < 0) return t('None of these invariants can tell them apart.', 'هیچ‌کدام از این ناورداها فرقِ این دو را نمی‌بیند.');
 		const winner = rows[first].the;
-		if (first === 0) return t(`${capital(winner)} already tells them apart.`, `همان ${winner} این دو را از هم تشخیص می‌دهد.`);
+		if (first === 0) return t(`${capital(winner)} already tells them apart.`, `همان ${winner} برای تشخیصِ این دو بس است.`);
 		const lost = rows.slice(0, first).map((r) => r.the);
 		const list = lost.length === 1 ? lost[0] : `${lost.slice(0, -1).join(t(', ', '، '))} ${t('and', 'و')} ${lost[lost.length - 1]}`;
 		return t(
 			`${capital(list)} cannot tell them apart; ${winner} can.`,
-			`${list} این دو را از هم تشخیص ${lost.length === 1 ? 'نمی‌دهد' : 'نمی‌دهند'}؛ ${winner} تشخیص می‌دهد.`
+			`${list} فرقِ این دو را ${lost.length === 1 ? 'نمی‌بیند' : 'نمی‌بینند'}، ولی ${winner} می‌بیند.`
 		);
 	});
 
@@ -118,7 +118,7 @@
 		</p>
 		<select
 			class="ui"
-			aria-label={which === 'a' ? t('First knot', 'گرهِ اول') : t('Second knot', 'گرهِ دوم')}
+			aria-label={which === 'a' ? t('First knot', 'اولین گره') : t('Second knot', 'دومین گره')}
 			value={k.id}
 			onchange={(e) => (which === 'a' ? (a = e.currentTarget.value) : (b = e.currentTarget.value))}
 		>
@@ -128,7 +128,7 @@
 {/snippet}
 
 {#snippet khChart(k: Row, other: Row)}
-	<svg viewBox="0 0 {chart.w} {chart.h}" style="max-width:{chart.w}px" class="kh" role="img" aria-label={t(`Khovanov homology, of total dimension ${dim(k)}.`, `همولوژی خووانوف، با بُعد کل ${num(dim(k))}.`)}>
+	<svg viewBox="0 0 {chart.w} {chart.h}" style="max-width:{chart.w}px" class="kh" role="img" aria-label={t(`Khovanov homology, of total dimension ${dim(k)}.`, `همولوژی خووانوف، روی هم با بُعد ${num(dim(k))}.`)}>
 		{#each axes.js as j, r (j)}
 			<text x="17" y={r * C + C / 2 + 3} class="ax end">{minus(j)}</text>
 			{#each axes.cols as i, c (i)}
@@ -144,7 +144,7 @@
 {/snippet}
 
 <div class="ar">
-	<div class="chips ui" role="group" aria-label={t('Famous pairs', 'جفت‌های مشهور')}>
+	<div class="chips ui" role="group" aria-label={t('Famous pairs', 'جفت‌های معروف')}>
 		{#each pairs as [x, y] (x + y)}
 			<button class:on={a === x && b === y} onclick={() => ((a = x), (b = y))}>{pairLabel(x, y)}</button>
 		{/each}
@@ -160,7 +160,7 @@
 			<div class="row" class:same={r.same} class:first={i === first}>
 				<div class="mid ui">
 					<span class="inv">{r.name}</span>
-					<span class="badge" role="img" aria-label={r.same ? t('the same', 'یکسان') : t('different', 'متفاوت')}>{r.same ? '=' : '≠'}</span>
+					<span class="badge" role="img" aria-label={r.same ? t('the same', 'یکی') : t('different', 'متفاوت')}>{r.same ? '=' : '≠'}</span>
 				</div>
 				<div class="val one">{#if r.k === 'kh'}{@render khChart(A, B)}{:else}<TeX tex={r.x} />{/if}</div>
 				<div class="val two">{#if r.k === 'kh'}{@render khChart(B, A)}{:else}<TeX tex={r.y} />{/if}</div>
@@ -169,7 +169,7 @@
 	</div>
 	<p class="axes ui">
 		{#if isFa()}
-			در جدولِ خووانوف <TeX tex="i" /> افقی و <TeX tex="j" /> عمودی است؛ دورِ خانه‌هایی که در دو جدول فرق دارند خط کشیده‌ایم.
+			در جدول‌های خووانوف <TeX tex="i" /> افقی است و <TeX tex="j" /> عمودی. دورِ خانه‌هایی که در دو جدول فرق دارند خط کشیده‌ایم.
 		{:else}
 			In the Khovanov tables <TeX tex="i" /> runs across and <TeX tex="j" /> up; cells where the two tables differ are outlined.
 		{/if}

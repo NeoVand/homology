@@ -34,7 +34,7 @@
 	const nameOf = (id: string) => {
 		if (id === 'unknot') return t('the unknot', 'گرهِ بدیهی');
 		const k = knotById.get(id);
-		return k ? `${commonName(id) ?? t('the knot', 'گرهِ')} ${tex(k.name)}` : t('a knot outside this chapter’s table', 'گرهی بیرون از جدول این فصل');
+		return k ? `${commonName(id) ?? t('the knot', 'گرهِ')} ${tex(k.name)}` : t('a knot outside this chapter’s table', 'گرهی که در جدولِ این فصل نیست');
 	};
 
 	let worker: Worker | null = null;
@@ -163,19 +163,19 @@
 	const status = $derived.by(() => {
 		const said = named
 			? named.id === 'unknot'
-				? t('It came undone: a round circle, the unknot.', 'باز شد: دایره‌ای گرد، گرهِ بدیهی.')
-				: t(`It is ${named.mirror ? 'the mirror image of ' : ''}${nameOf(named.id)}, as its Jones polynomial says.`, `چندجمله‌ای جونز می‌گوید که این ${named.mirror ? 'تصویر آینه‌ایِ ' : ''}${nameOf(named.id)} است.`)
+				? t('It came undone: a round circle, the unknot.', 'باز شد: یک دایرهٔ گرد، یعنی گرهِ بدیهی.')
+				: t(`It is ${named.mirror ? 'the mirror image of ' : ''}${nameOf(named.id)}, as its Jones polynomial says.`, `این ${named.mirror ? 'تصویر آینه‌ایِ ' : ''}${nameOf(named.id)} است؛ چندجمله‌ای جونزش این را می‌گوید.`)
 			: '';
-		if (flat) return settled ? `${said} ${t('Now it lies flat, as a table of knots draws it.', 'حالا صاف خوابیده، همان‌طور که در جدول گره‌ها می‌کشند.')}` : t('Lying down…', 'دارد می‌خوابد…');
+		if (flat) return settled ? `${said} ${t('Now it lies flat, as a table of knots draws it.', 'حالا روی صفحه پهن شده، همان‌طور که در جدولِ گره‌ها می‌کشند.')}` : t('Lying down…', 'دارد پهن می‌شود…');
 		if (said) return said;
 		if (settled) return t('Settled.', 'آرام گرفت.');
 		if (running) return which === 'surprise' ? t('Relaxing… which knot is it?', 'دارد آرام می‌گیرد… این کدام گره است؟') : t('Relaxing…', 'دارد آرام می‌گیرد…');
-		return steps === 0 ? t('Tangled up.', 'درهم‌پیچیده.') : t('Paused.', 'متوقف.');
+		return steps === 0 ? t('Tangled up.', 'درهم‌پیچیده است.') : t('Paused.', 'ایستاده.');
 	});
 </script>
 
 <div class="lr">
-	<Scene3D {setup} height={420} animate camera={{ position: [0, 0.6, 6.4], fov: 40 }} controls={{}} label={t('A knot, tangled up, relaxing as its strands push one another apart, until it settles into its simplest shape.', 'گرهی درهم‌پیچیده که رشته‌هایش یکدیگر را می‌رانند، تا در ساده‌ترین شکلش آرام بگیرد.')} />
+	<Scene3D {setup} height={420} animate camera={{ position: [0, 0.6, 6.4], fov: 40 }} controls={{}} label={t('A knot, tangled up, relaxing as its strands push one another apart, until it settles into its simplest shape.', 'گرهی درهم‌پیچیده که رشته‌هایش همدیگر را هل می‌دهند تا کم‌کم به ساده‌ترین شکلش برسد و آرام بگیرد.')} />
 	<div class="read ui" aria-live="polite">
 		<p class="status">{@html status}</p>
 		<p class="nums">
@@ -184,7 +184,7 @@
 			<svg viewBox="0 0 100 30" class="spark" aria-hidden="true"><path d={spark} /></svg>
 		</p>
 	</div>
-	<div class="chips ui" role="radiogroup" aria-label={t('Which knot to tangle', 'کدام گره درهم بپیچد')}>
+	<div class="chips ui" role="radiogroup" aria-label={t('Which knot to tangle', 'کدام گره را درهم بپیچیم')}>
 		{#each choices as c (c)}
 			<button role="radio" aria-checked={which === c} class:on={which === c} onclick={() => choose(c)}>{label(c)}</button>
 		{/each}

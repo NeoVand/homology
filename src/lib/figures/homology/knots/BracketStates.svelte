@@ -35,7 +35,7 @@
 		eight: () => plat([2, 2, -1, 2])
 	};
 	const names: Record<Which, string> = $derived({
-		kink: t('a twisted unknot', 'یک گرهِ بدیهیِ پیچ‌خورده'),
+		kink: t('a twisted unknot', 'گرهِ بدیهیِ پیچ‌خورده'),
 		hopf: t('the Hopf link', 'پیوند هوپف'),
 		trefoil: t('the trefoil', 'گرهِ سه‌پَر'),
 		eight: t('the figure-eight knot', 'گرهِ هشت')
@@ -80,7 +80,7 @@
 
 <div class="bs">
 	<div class="main">
-		<svg viewBox="0 0 520 300" role="img" aria-label={t(`The diagram of ${names[which]}${picked === null ? ', with its crossings numbered' : `, smoothed as in state ${states[picked].word}`}.`, `نمودار ${names[which]}، ${picked === null ? 'با تقاطع‌های شماره‌دار' : `هموارشده به حالت ${states[picked].word}`}.`)}>
+		<svg viewBox="0 0 520 300" role="img" aria-label={t(`The diagram of ${names[which]}${picked === null ? ', with its crossings numbered' : `, smoothed as in state ${states[picked].word}`}.`, `نمودارِ ${names[which]}، ${picked === null ? 'با شمارهٔ تقاطع‌ها' : `هموارشده به حالتِ ${states[picked].word}`}.`)}>
 			{#if mainPaths}
 				{#each mainPaths as p, i (i)}
 					<path d={p.d} class="halo" />
@@ -131,11 +131,11 @@
 					<TeX tex={'B:\\ {\\times A^{-1}}'} />
 				</span>
 			</div>
-			<p class="dim">{t('each loop after the first:', 'هر حلقه، به‌جز اولی:')} <TeX tex={'{\\times d},\\ \\ d = -A^2 - A^{-2}'} /></p>
+			<p class="dim">{t('each loop after the first:', 'هر حلقه، غیر از اولی:')} <TeX tex={'{\\times d},\\ \\ d = -A^2 - A^{-2}'} /></p>
 			{#if picked !== null}
 				<p>
 					{#if isFa()}
-						حالت <strong>{states[picked].word}</strong>: {num(states[picked].loops)} حلقه، با سهمِ <TeX tex={states[picked].term} />. برای دیدنِ گره، دوباره رویش بزنید.
+						حالت <strong>{states[picked].word}</strong>: {num(states[picked].loops)} حلقه، و جملهٔ <TeX tex={states[picked].term} />. دوباره رویش بزنید تا گره را ببینید.
 					{:else}
 						State <strong>{states[picked].word}</strong>: {states[picked].loops} loop{states[picked].loops === 1 ? '' : 's'}, contributing
 						<TeX tex={states[picked].term} />. Tap it again to see the knot.
