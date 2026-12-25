@@ -313,7 +313,7 @@ const source: Part[] = [
 				blurb:
 					'Line integrals, 1-forms as stacks of sheets, the wedge product, the exterior derivative unifying grad, curl and div, d∘d = 0, and the generalized Stokes theorem.',
 				prereqs: ['topology/manifolds', 'foundations/linear-algebra'],
-				minutes: 50
+				minutes: 60
 			},
 			{
 				id: 'cohomology/de-rham',
