@@ -9,7 +9,7 @@ import { dayText, pair, pairFor, palette, pick } from './twin.js';
 
 const KEY = 'hc-theme';
 
-/** `day` is true while the book is in its light edition (app.html restores the reader's choice before the first paint) */
+/** `day` is true while the book is in its light edition (app.html sets it before the first paint: the reader's choice, else the device's) */
 export const theme = $state({ day: browser && document.documentElement.dataset.theme === 'day' });
 
 /** a night colour together with its twin, as one CSS colour */
@@ -34,19 +34,38 @@ function apply(day: boolean) {
 	document.querySelector('meta[name="theme-color"]')?.setAttribute('content', day ? '#fbf7ee' : '#060912');
 	document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', day ? 'light' : 'dark');
 	theme.day = day;
+}
+
+/** what the reader asked for last: the page follows a moment later, and may be asked again before that */
+let wanted = theme.day;
+
+/** true once the switch was used on this page (a choice made earlier, or in another tab, is in the storage) */
+let chosen = false;
+function choose(day: boolean) {
+	chosen = true;
 	try {
 		localStorage.setItem(KEY, day ? 'day' : 'night');
 	} catch {
 		// private windows may refuse: the choice then lasts as long as the page
 	}
 }
-
-/** what the reader asked for last: the page follows a moment later, and may be asked again before that */
-let wanted = theme.day;
+function hasChosen(): boolean {
+	try {
+		return chosen || localStorage.getItem(KEY) !== null;
+	} catch {
+		return chosen;
+	}
+}
+// until the reader uses the switch the book goes with the device, also while a page is open
+if (browser)
+	matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+		if (!hasChosen()) apply((wanted = e.matches));
+	});
 
 /** Change over, the new light spreading from the point (x, y) of the window. */
 export function turnLight(x = innerWidth / 2, y = 0) {
 	const day = (wanted = !wanted);
+	choose(day);
 	const root = document.documentElement;
 	if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply(day);
 	root.dataset.turning = '';

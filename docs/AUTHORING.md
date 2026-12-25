@@ -256,8 +256,9 @@ Surfaces use the iridescent material. The background is always the panel that
 
 ### Night and day
 
-The book has two editions: a dark one (gold and ivory on a night sky, the first one a reader
-sees) and a light one (navy ink on ivory paper). **You only ever draw the night.** Write
+The book has two editions: a dark one (gold and ivory on a night sky) and a light one (navy ink
+on ivory paper). It opens in the one the reader's device asks for, until they use the switch in
+the top bar; then their choice is remembered. **You only ever draw the night.** Write
 colours as you always would: the build gives each its day twin (`$lib/theme/twin.js` holds the
 rules, `$lib/theme/preprocess.js` writes both into the styles and the markup). A glow becomes a
 faint wash, the dark halo behind a label becomes paper, gold is deep in letters and lighter on
