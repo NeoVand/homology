@@ -40,11 +40,11 @@
 						class="up"
 						class:latin={g.latin}
 						title={g.latin
-							? t(`Capital ${g.name}: drawn exactly like the Latin ${g.latin}`, `شکلِ بزرگِ ${g.title}: درست مثل ${g.latin} لاتین`)
+							? t(`Capital ${g.name}: drawn exactly like the Latin ${g.latin}`, `شکلِ بزرگِ ${g.title}: عینِ ${g.latin} لاتین`)
 							: t(`Capital ${g.name}`, `شکلِ بزرگِ ${g.title}`)}
 						>{@html tex(g.upper)}</span
 					>
-					{#if g.latin}<span class="tag ui" title={t('This capital is drawn exactly like a Latin letter', 'شکل بزرگِ این حرف درست مثل یک حرف لاتین است')}
+					{#if g.latin}<span class="tag ui" title={t('This capital is drawn exactly like a Latin letter', 'شکلِ بزرگِ این حرف عینِ یک حرف لاتین است')}
 							><bdi dir={isFa() ? 'rtl' : 'ltr'}>= {g.latin}</bdi></span>{/if}
 					{#if g.variants}<span class="var ui">{t('also', 'یا')} {@html g.variants.map((v) => tex(v)).join(' ')}</span>{/if}
 				</div>

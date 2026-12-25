@@ -24,7 +24,7 @@
 			must: true,
 			why: t(
 				'Must turn: 8 is even, so the rule demands gold on the back. If it were violet, the promise would be broken. (This checks \\(P\\Rightarrow Q\\) directly.)',
-				'باید برگردد: ۸ زوج است، پس طبق قاعده پشتش باید طلایی باشد؛ اگر بنفش بود، قول شکسته بود. (با این کارت خودِ \\(P\\Rightarrow Q\\) را می‌آزماییم.)'
+				'باید برگردد: ۸ زوج است، پس طبق قاعده پشتش باید طلایی باشد. اگر بنفش بود، قول شکسته بود. (با این کارت خودِ \\(P\\Rightarrow Q\\) را امتحان می‌کنیم.)'
 			)
 		},
 		{
@@ -35,7 +35,7 @@
 			must: false,
 			why: t(
 				'No need: the rule says nothing about odd numbers. Whatever is on the back, nothing can be broken here (vacuous truth).',
-				'لازم نیست: قاعده دربارهٔ عددهای فرد چیزی نمی‌گوید. پشتش هرچه باشد، اینجا چیزی نمی‌شکند (درستی به انتفای مقدم).'
+				'لازم نیست: قاعده دربارهٔ عددهای فرد چیزی نمی‌گوید. پشتش هر رنگی باشد، قولی شکسته نمی‌شود (به انتفای مقدم).'
 			)
 		},
 		{
@@ -46,7 +46,7 @@
 			must: false,
 			why: t(
 				'No need: the rule allows gold backs for any number. Turning it over would test the converse, “gold ⇒ even”, which nobody promised.',
-				'لازم نیست: قاعده پشتِ طلایی را برای هیچ عددی منع نکرده است. با برگرداندنِ این کارت عکسِ قاعده را می‌آزمایید، یعنی «اگر طلایی باشد، زوج است»، که کسی قولش را نداده بود.'
+				'لازم نیست: قاعده نمی‌گوید پشتِ کارتِ طلایی چه عددی باید باشد. با برگرداندنش عکسِ قاعده را امتحان می‌کنید، یعنی «اگر طلایی باشد، زوج است»، و چنین قولی را کسی نداده است.'
 			)
 		},
 		{
@@ -57,7 +57,7 @@
 			must: true,
 			why: t(
 				'Must turn: if its number is even, the rule is broken. This is the contrapositive, \\(\\neg Q\\Rightarrow\\neg P\\): not gold ⇒ not even. (And here it fails: there is a 6!)',
-				'باید برگردد: اگر عددش زوج باشد، قاعده شکسته است. این همان عکس نقیض، \\(\\neg Q\\Rightarrow\\neg P\\)، است: اگر طلایی نباشد، زوج نیست. (و اینجا واقعاً شکسته است: پشتش ۶ است!)'
+				'باید برگردد: اگر عددش زوج باشد، قول شکسته است. این همان عکس نقیض، \\(\\neg Q\\Rightarrow\\neg P\\)، است: اگر طلایی نباشد، زوج نیست. (اینجا هم واقعاً شکسته: پشتش ۶ است!)'
 			)
 		}
 	]);
@@ -99,17 +99,17 @@
 <div class="ws">
 	<p class="rule">
 		<span class="k ui">{t('The rule', 'قاعده')}</span>
-		{t('“If a card shows an ', '«اگر بر یک روی کارتی ')}<span class="p">{t('even number', 'عددی زوج')}</span>{t(' on one side, then its other side is ', ' باشد، آنگاه روی دیگرش ')}<span
+		{t('“If a card shows an ', '«اگر یک طرفِ کارت ')}<span class="p">{t('even number', 'عدد زوج')}</span>{t(' on one side, then its other side is ', ' باشد، طرفِ دیگرش ')}<span
 			class="q">{t('gold', 'طلایی')}</span
 		>{t('.”', ' است.»')}
 	</p>
 	<p class="task ui">
 		{#if isFa()}
-			هر کارت یک رویش عدد است و روی دیگرش رنگ. روی کارت‌هایی بزنید که <em>باید</em> برگردانید تا معلوم شود قاعده شکسته شده است یا نه؛ نه
-			یکی بیشتر، نه یکی کمتر.
+			هر کارت یک طرفش عدد است و طرفِ دیگرش رنگ. روی کارت‌هایی بزنید که <em>باید</em> برگردانید تا بفهمید قاعده شکسته شده یا نه؛ نه یکی
+			بیشتر، نه یکی کمتر.
 		{:else}
 			Each card has a number on one side and a colour on the other. Tap the cards you <em>must</em> turn over to find out whether the
-			rule is being broken — no more, no fewer.
+			rule is being broken: no more, no fewer.
 		{/if}
 	</p>
 	<div class="row">
@@ -124,7 +124,7 @@
 					class:good={checked && (given ? c.must : c.must === isChosen)}
 					class:bad={checked && !given && c.must !== isChosen}
 					aria-pressed={isChosen}
-					aria-label={c.name + (isChosen ? t(', chosen', '، انتخاب‌شده') : '')}
+					aria-label={c.name + (isChosen ? t(', chosen', '، انتخاب شده') : '')}
 					onclick={() => toggle(c.id)}
 				>
 					<span class="inner">
@@ -142,23 +142,23 @@
 		<p class="verdict" class:ok={correct || given} aria-live="polite">
 			{correct
 				? t(
-						'Exactly right: the 8 and the violet card. Most people pick the 8 and the gold card — testing the converse instead of the contrapositive.',
-						'کاملاً درست: کارت ۸ و کارت بنفش. بیشتر مردم کارت ۸ و کارت طلایی را برمی‌دارند، و به‌جای عکس نقیض، عکس را می‌آزمایند.'
+						'Well done: the 8 and the violet card. Most people pick the 8 and the gold card, and so test the converse instead of the contrapositive.',
+						'آفرین: کارت ۸ و کارت بنفش. بیشترِ آدم‌ها کارت ۸ و کارت طلایی را برمی‌دارند، یعنی به‌جای عکس نقیض، عکس را امتحان می‌کنند.'
 					)
 				: (given ? '' : t('Not quite. ', 'نه، این نشد. ')) +
 					t(
-						'The cards that can break the rule are the 8 (if its back is violet) and the violet card (if its number is even). Read the notes under each card.',
-						'کارت‌هایی که می‌توانند قاعده را بشکنند کارت ۸ (اگر پشتش بنفش باشد) و کارت بنفش (اگر عددش زوج باشد) هستند. یادداشتِ زیر هر کارت را بخوانید.'
+						'The cards that can break the rule are the 8 (if its back is violet) and the violet card (if its number is even). The note under each card says why.',
+						'فقط دو کارت می‌توانند قاعده را بشکنند: کارت ۸ (اگر پشتش بنفش باشد) و کارت بنفش (اگر عددش زوج باشد). زیرِ هر کارت نوشته‌ایم چرا.'
 					)}
 		</p>
 	{/if}
 	<Controls>
 		{#if !checked}
 			<Button variant="gold" onclick={check} disabled={chosen.length === 0}>{t('Turn over my cards', 'کارت‌هایم را برگردان')}</Button>
-			<Button variant="subtle" onclick={reveal}>{t('Just show me', 'خودت نشانم بده')}</Button>
+			<Button variant="subtle" onclick={reveal}>{t('Just show me', 'جواب را نشان بده')}</Button>
 		{:else}
 			<Button variant="ghost" onclick={reveal}>{t('Turn over all four', 'هر چهار کارت را برگردان')}</Button>
-			<Button variant="subtle" onclick={reset}>{t('Try again', 'دوباره')}</Button>
+			<Button variant="subtle" onclick={reset}>{t('Try again', 'از نو')}</Button>
 		{/if}
 	</Controls>
 </div>

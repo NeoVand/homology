@@ -14,7 +14,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'statement',
 		term: 'Statement',
-		def: 'A sentence that is definitely true or definitely false, such as “7 is prime”. “\\(x>3\\)” becomes a statement only once we know which \\(x\\) is meant.',
+		def: 'A sentence that is either true or false, with no middle way, such as “7 is prime”. “\\(x>3\\)” becomes a statement only once we know which \\(x\\) is meant.',
 		chapter,
 		anchor: 'logic',
 		see: ['universal-quantifier']
@@ -38,7 +38,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'hypothesis',
 		term: 'Hypothesis and conclusion',
-		def: 'In “if [hypotheses], then [conclusion]”, the hypotheses are what may be assumed and the conclusion is what follows. A theorem may be used only when all its hypotheses are checked.',
+		def: 'In “if [hypotheses], then [conclusion]”, the hypotheses are what we may assume and the conclusion is what follows. Before you use a theorem, check that all its hypotheses hold.',
 		chapter,
 		anchor: 'building-blocks',
 		see: ['implication']
@@ -46,7 +46,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'proof',
 		term: 'Proof',
-		def: 'An argument, each step justified by definitions, earlier results or logic, that convinces a careful sceptic. Its end is marked ∎.',
+		def: 'An argument that convinces a careful sceptic, because each step rests on a definition, an earlier result or logic. Its end is marked ∎.',
 		chapter,
 		anchor: 'proofs',
 		see: ['proof-by-contradiction', 'induction']
@@ -86,7 +86,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'contrapositive',
 		term: 'Contrapositive',
-		def: 'The contrapositive of \\(P\\Rightarrow Q\\) is \\(\\neg Q\\Rightarrow\\neg P\\). It always says the same thing as the original — which is how invariants prove that two shapes are different.',
+		def: 'The contrapositive of \\(P\\Rightarrow Q\\) is \\(\\neg Q\\Rightarrow\\neg P\\). It always says the same thing as the original. Invariants use it to prove that two shapes are different.',
 		chapter,
 		anchor: 'logic',
 		see: ['converse', 'implication']
@@ -174,7 +174,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'defined-as',
 		term: 'Defined as (:=)',
-		def: '\\(A := B\\) means “\\(A\\) is defined to be \\(B\\)”: not a claim but the introduction of a new name.',
+		def: '\\(A := B\\) means “\\(A\\) is defined to be \\(B\\)”. It claims nothing; it gives \\(B\\) the new name \\(A\\).',
 		chapter,
 		anchor: 'sameness'
 	},

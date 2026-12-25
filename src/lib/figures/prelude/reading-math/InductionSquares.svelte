@@ -31,11 +31,11 @@
 		(n > 1 ? String.raw`\(${sum} = ${n * n} = ${n}^2\)` : String.raw`\(1 = 1^2\)`) +
 			(isFa()
 				? n > 1
-					? String.raw`. تازه‌ترین لایه \(2\cdot${n}-1 = ${2 * n - 1}\) مربع کوچک دارد، و این درست به همان اندازه‌ای است که مربعِ \(${n - 1}\times${n - 1}\) را به مربعِ \(${n}\times${n}\) تبدیل می‌کند.`
+					? String.raw`. لایهٔ آخر \(2\cdot${n}-1 = ${2 * n - 1}\) مربع کوچک دارد، دقیقاً همان‌قدر که لازم است تا مربعِ \(${n - 1}\times${n - 1}\) بشود مربعِ \(${n}\times${n}\).`
 					: '. این پایهٔ استقراست: یک مربع.'
 				: n > 1
-				? String.raw` — the newest layer has \(2\cdot${n}-1 = ${2 * n - 1}\) squares, and adds exactly enough to turn ${art(n - 1)} \(${n - 1}\times${n - 1}\) square into ${art(n)} \(${n}\times${n}\) one.`
-				: String.raw` — the base case: one square.`)
+				? String.raw`. The newest layer has \(2\cdot${n}-1 = ${2 * n - 1}\) squares, exactly enough to turn ${art(n - 1)} \(${n - 1}\times${n - 1}\) square into ${art(n)} \(${n}\times${n}\) one.`
+				: '. This is the base case: one square.')
 	);
 	/** how far along its L a square lies: a new layer is laid square by square */
 	const place = (c: { i: number; j: number; k: number }) => (c.i === c.k ? c.j : 2 * c.k - c.i);
@@ -46,7 +46,7 @@
 </script>
 
 <div class="ind">
-	<Svg viewBox="0 0 280 280" maxHeight={320} label={t('An n by n square built from L-shaped layers of 1, 3, 5, ... small squares', 'مربعی n در n که از لایه‌هایی به شکل L ساخته شده است؛ لایه‌ها ۱، ۳، ۵ و … مربع کوچک دارند')}>
+	<Svg viewBox="0 0 280 280" maxHeight={320} label={t('An n by n square built from L-shaped layers of 1, 3, 5, ... small squares', 'مربعی n در n که از لایه‌هایی به شکلِ L ساخته شده؛ لایه‌ها ۱، ۳، ۵ و … مربع کوچک دارند')}>
 		{#each cells as c (c.i + ',' + c.j)}
 			<rect
 				in:fade={{ duration: prefersReducedMotion.current ? 0 : 260, delay: prefersReducedMotion.current ? 0 : place(c) * 55 }}

@@ -77,31 +77,31 @@
 	const narration = $derived.by(() => {
 		const xt = x === null ? '' : x < 0 ? `-${-x}` : String(x);
 		const yt = y < 0 ? `-${-y}` : String(y);
-		const rel = stmt === 'sum' ? String.raw`x+y = ${xt}${y < 0 ? yt : `+${yt}`} = ${(x ?? 0) + y}` : t(String.raw`y = ${yt} \text{ versus } x = ${xt}`, String.raw`y = ${yt} \text{ در برابر } x = ${xt}`);
+		const rel = stmt === 'sum' ? String.raw`x+y = ${xt}${y < 0 ? yt : `+${yt}`} = ${(x ?? 0) + y}` : t(String.raw`y = ${yt} \text{ versus } x = ${xt}`, String.raw`y = ${yt} \text{ در برابرِ } x = ${xt}`);
 		if (order === 'AE') {
 			if (phase === 'yourMove')
 				return t(
 					String.raw`The Sceptic moves first and picks \(x = ${xt}\). Your move: choose \(y\) (tap the line or use − / +), then answer.`,
-					String.raw`شکاک بازی را آغاز می‌کند و \(x = ${xt}\) را برمی‌دارد. حالا نوبت شماست: \(y\) را انتخاب کنید (روی محور بزنید یا از دکمه‌های − و + کمک بگیرید) و بعد پاسخ دهید.`
+					String.raw`شکاک بازی را شروع می‌کند و \(x = ${xt}\) را برمی‌دارد. نوبتِ شماست: \(y\) را انتخاب کنید (روی محور بزنید یا با − و + جابه‌جایش کنید) و بعد جواب بدهید.`
 				);
 			return holds(x!, y)
 				? t(
-						String.raw`\(${rel}\). You win this round. Whatever \(x\) the Sceptic picks, you get to answer — that is what “\(\forall x\ \exists y\)” means.`,
-						String.raw`\(${rel}\). این دور را شما بردید. شکاک هر \(x\)‌ای بردارد، نوبتِ پاسخ با شماست؛ معنای «\(\forall x\ \exists y\)» همین است.`
+						String.raw`\(${rel}\). You win this round. Whatever \(x\) the Sceptic picks, you get to answer: that is what “\(\forall x\ \exists y\)” means.`,
+						String.raw`\(${rel}\). این دور را بردید. شکاک هر \(x\)‌ای را که بردارد، بعدش نوبتِ شماست؛ «\(\forall x\ \exists y\)» یعنی همین.`
 					)
 				: t(
-						String.raw`\(${rel}\). The Sceptic wins this round — but you could have won. Try again: there is always a winning reply.`,
-						String.raw`\(${rel}\). این دور را شکاک برد، ولی شما می‌توانستید ببرید. دوباره امتحان کنید: همیشه پاسخی برنده هست.`
+						String.raw`\(${rel}\). The Sceptic wins this round, but you could have won. Try again: there is always a winning reply.`,
+						String.raw`\(${rel}\). این دور را شکاک برد، ولی می‌توانستید ببرید. دوباره امتحان کنید: همیشه یک جوابِ برنده هست.`
 					);
 		}
 		if (phase === 'yourMove')
 			return t(
 				String.raw`This time you must move first: commit to one \(y\) that will work for *every* \(x\). Then the Sceptic replies.`,
-				String.raw`این بار شما باید آغاز کنید: یک \(y\) برگزینید که برای *همهٔ* \(x\)‌ها جواب بدهد، و پای آن بایستید. بعد شکاک پاسخ می‌دهد.`
+				String.raw`این بار اول نوبتِ شماست: یک \(y\) انتخاب کنید که برای *همهٔ* \(x\)‌ها جواب بدهد، و پایش بایستید. بعد شکاک بازی می‌کند.`
 			);
 		return t(
-			String.raw`You committed to \(y=${yt}\); the Sceptic, seeing it, picks \(x = ${xt}\): \(${rel}\). The Sceptic wins — and always will. No single \(y\) works for every \(x\).`,
-			String.raw`شما پای \(y=${yt}\) ایستادید؛ شکاک آن را دید و \(x = ${xt}\) را برداشت: \(${rel}\). شکاک برد، و همیشه هم خواهد برد. هیچ \(y\)‌ای نیست که به‌تنهایی برای همهٔ \(x\)‌ها جواب بدهد.`
+			String.raw`You committed to \(y=${yt}\); the Sceptic, seeing it, picks \(x = ${xt}\): \(${rel}\). The Sceptic wins, and always will. No single \(y\) works for every \(x\).`,
+			String.raw`شما پای \(y=${yt}\) ایستادید؛ شکاک هم آن را دید و \(x = ${xt}\) را برداشت: \(${rel}\). شکاک برد، و همیشه هم می‌برد. هیچ \(y\)‌ای نیست که به‌تنهایی برای همهٔ \(x\)‌ها جواب بدهد.`
 		);
 	});
 	const strategy = $derived(
@@ -109,20 +109,20 @@
 			? stmt === 'sum'
 				? t(
 						String.raw`Your winning strategy: answer \(y = -x\). Since you always win, the statement is **true**.`,
-						String.raw`راهبردِ بردِ شما: پاسخ دهید \(y = -x\). چون همیشه می‌برید، گزاره **درست** است.`
+						String.raw`راهِ بردِ شما: جواب بدهید \(y = -x\). چون همیشه می‌برید، گزاره **درست** است.`
 					)
 				: t(
 						String.raw`Your winning strategy: answer \(y = x+1\). Since you always win, the statement is **true**.`,
-						String.raw`راهبردِ بردِ شما: پاسخ دهید \(y = x+1\). چون همیشه می‌برید، گزاره **درست** است.`
+						String.raw`راهِ بردِ شما: جواب بدهید \(y = x+1\). چون همیشه می‌برید، گزاره **درست** است.`
 					)
 			: stmt === 'sum'
 				? t(
 						String.raw`The Sceptic’s winning strategy: reply with any \(x\neq -y\). Since the Sceptic always wins, the statement is **false**.`,
-						String.raw`راهبردِ بردِ شکاک: با هر \(x\neq -y\) که خواست پاسخ دهد. چون همیشه شکاک می‌برد، گزاره **نادرست** است.`
+						String.raw`راهِ بردِ شکاک: هر \(x\neq -y\) که دلش بخواهد. چون همیشه شکاک می‌برد، گزاره **نادرست** است.`
 					)
 				: t(
 						String.raw`The Sceptic’s winning strategy: reply with \(x = y\) (or anything bigger). There is no largest integer, so the statement is **false**.`,
-						String.raw`راهبردِ بردِ شکاک: با \(x = y\) (یا هر چیزِ بزرگ‌تری) پاسخ دهد. بزرگ‌ترین عدد صحیح وجود ندارد، پس گزاره **نادرست** است.`
+						String.raw`راهِ بردِ شکاک: \(x = y\) (یا هر چیزِ بزرگ‌تری). بزرگ‌ترین عدد صحیح وجود ندارد، پس گزاره **نادرست** است.`
 					)
 	);
 </script>
@@ -146,7 +146,7 @@
 
 	<Svg viewBox="0 0 600 126" maxHeight={158} label={t(
 			"A number line from minus nine to nine, with the Sceptic's x and your y marked",
-			'محور عددها از منفی نُه تا نُه، که x شکاک و y شما روی آن نشان داده شده است'
+			'محورِ عددها از منفی نُه تا نُه، که x شکاک و y شما رویش مشخص شده'
 		)}>
 		<line x1="18" y1="64" x2="582" y2="64" class="axis" />
 		{#each Array.from({ length: HI - LO + 1 }, (_, i) => LO + i) as v (v)}
@@ -175,7 +175,7 @@
 			<span>{t('You', 'شما')} <b class="gold">{num(you)}</b></span>
 			<span>{t('Sceptic', 'شکاک')} <b class="rose">{num(skeptic)}</b></span>
 		</div>
-		<div class="hist ui" aria-label={t('recent rounds', 'دورهای اخیر')}>
+		<div class="hist ui" aria-label={t('recent rounds', 'دورهای قبلی')}>
 			{#each history as h, i (i)}
 				<span class="h" class:win={h.win} title="x = {h.x}, y = {h.y}"><Mark ok={h.win} size={12} label={h.win ? t('you won', 'شما بردید') : t('the Sceptic won', 'شکاک برد')} /></span>
 			{/each}
@@ -194,7 +194,7 @@
 				<Button variant="ghost" onclick={() => setY(y + 1)} disabled={phase !== 'yourMove'}>+ 1</Button>
 			</span>
 			{#if phase === 'yourMove'}
-				<Button variant="gold" onclick={submit}>{order === 'AE' ? t('Answer', 'پاسخ') : t('Commit to this y', isolateMath('همین y را برمی‌دارم'))}</Button>
+				<Button variant="gold" onclick={submit}>{order === 'AE' ? t('Answer', 'جواب') : t('Commit to this y', isolateMath('همین y را برمی‌دارم'))}</Button>
 			{:else}
 				<Button variant="gold" onclick={newRound}>{t('Next round', 'دور بعد')}</Button>
 			{/if}
@@ -217,7 +217,7 @@
 			label={t('The property', 'ویژگی')}
 			onchange={resetAll}
 		/>
-		<Button variant="subtle" onclick={() => (showStrategy = !showStrategy)}>{showStrategy ? t('Hide', 'پنهان کن') : t('Who has a winning strategy?', 'راهبردِ برد دستِ کیست؟')}</Button>
+		<Button variant="subtle" onclick={() => (showStrategy = !showStrategy)}>{showStrategy ? t('Hide', 'پنهان کن') : t('Who has a winning strategy?', 'چه کسی همیشه می‌برد؟')}</Button>
 	</Controls>
 	<span class="sr-only">{isTrue ? t('This statement is true.', 'این گزاره درست است.') : t('This statement is false.', 'این گزاره نادرست است.')}</span>
 </div>

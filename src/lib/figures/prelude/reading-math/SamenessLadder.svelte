@@ -26,7 +26,7 @@
 			sym: '=',
 			name: t('equal', 'برابر'),
 			say: t('equals', 'برابر است با'),
-			text: t('Literally the same object, perhaps written in two ways.', 'درست همان چیز، که شاید به دو شکل نوشته شده باشد.')
+			text: t('Literally the same object, perhaps written in two ways.', 'خودِ همان چیز؛ شاید فقط دو جور نوشته شده باشد.')
 		},
 		{
 			sym: '\\cong',
@@ -34,40 +34,40 @@
 			say: t('is isomorphic to', 'یک‌ریخت است با'),
 			text: t(
 				'Matched up perfectly by a reversible map that respects the structure.',
-				'نگاشتی وارون‌پذیر که ساختار را نگه می‌دارد، همه‌چیزِ این دو را با هم جفت می‌کند.'
+				'یک نگاشتِ برگشت‌پذیر هست که همه‌چیزِ این دو را با هم جفت می‌کند و ساختار را به هم نمی‌زند.'
 			)
 		},
 		{
 			sym: '\\simeq',
 			name: t('homotopy equivalent', 'هم‌ارز هموتوپی'),
 			say: t('is homotopy equivalent to', 'هم‌ارز هموتوپی است با'),
-			text: t('The same once continuous squashing is allowed as well.', 'یکسان، اگر جمع کردن و له کردنِ پیوسته را هم مجاز بدانیم.')
+			text: t('The same once continuous squashing is allowed as well.', 'یکی، به شرطی که جمع کردن و له کردنِ پیوسته هم آزاد باشد.')
 		}
 	]);
 	const others = $derived([
 		{
 			sym: ':=',
-			name: t('is defined to be', 'بنا به تعریف برابر است با'),
+			name: t('is defined to be', 'طبق تعریف برابر است با'),
 			text: t(
-				'Not a claim at all, but an act of naming: the left side is a new name for the right side.',
-				'این اصلاً ادعا نیست، نام‌گذاری است: سمت چپ نام تازه‌ای است برای سمت راست.'
+				'This claims nothing. It gives a name: the left side is a new name for the right side.',
+				'اینجا ادعایی نمی‌کنیم، فقط اسم می‌گذاریم: سمت چپ اسمِ تازهٔ سمت راست است.'
 			),
 			ex: '\\(f(x) := x^2\\)'
 		},
 		{
 			sym: '\\sim',
-			name: t('is equivalent to (under a chosen rule)', 'هم‌ارز است با (طبق قاعده‌ای که برگزیده‌ایم)'),
+			name: t('is equivalent to (under a chosen rule)', 'هم‌ارز است با (طبق قراری که خودمان گذاشته‌ایم)'),
 			text: t(
 				'Declared the same by an equivalence relation you choose. The subject of §1.2.',
-				'رابطهٔ هم‌ارزی‌ای که خودتان برمی‌گزینید این دو را یکسان اعلام می‌کند. موضوعِ §۱.۲.'
+				'با یک رابطهٔ هم‌ارزی قرار گذاشته‌ایم که این دو را یکی بگیریم. موضوعِ §۱.۲ همین است.'
 			),
 			ex: t('\\(3\\sim7\\) (same parity), \\(\\tfrac12\\sim\\tfrac24\\)', '\\(3\\sim7\\) (هر دو فردند)، \\(\\tfrac12\\sim\\tfrac24\\)')
 		}
 	]);
 	const verdict = $derived(
 		first === 3
-			? t('None of the three signs may stand here.', 'هیچ‌یک از این سه نماد نمی‌تواند اینجا بنشیند.')
-			: t(`The strictest sign that may stand here: “${rungs[first].say}”.`, `سخت‌گیرترین نمادی که می‌تواند اینجا بنشیند: «${rungs[first].say}».`)
+			? t('None of the three signs may stand here.', 'هیچ‌کدام از این سه علامت نمی‌تواند اینجا بنشیند.')
+			: t(`The strictest sign that may stand here: “${rungs[first].say}”.`, `سخت‌گیرترین علامتی که می‌تواند اینجا بنشیند: «${rungs[first].say}».`)
 	);
 
 	// ── the shapes ──
@@ -159,7 +159,7 @@
 			animate
 			camera={{ position: [0, 9.4, 18.6], target: [0, 0, 0], fov: 9 }}
 			controls={{ autoRotate: true, autoRotateSpeed: 1.4 }}
-			label={t('The two things side by side. Drag to turn them, each about its own centre.', 'دو شیء در کنار هم. بکشید تا بچرخند، هر یک دور مرکز خودش.')}
+			label={t('The two things side by side. Drag to turn them, each about its own centre.', 'دو چیز کنارِ هم. با کشیدن بچرخانیدشان؛ هر کدام دورِ مرکزِ خودش می‌چرخد.')}
 		>
 			<div class="signs">
 				<span class="set">{#if SETS[pair.a]}{@html tex(SETS[pair.a]!)}{/if}</span>

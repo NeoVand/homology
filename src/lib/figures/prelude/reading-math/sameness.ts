@@ -16,7 +16,7 @@ export interface Pair {
 }
 
 export const pairs = (): Pair[] => {
-	const different = t('No: two different objects.', 'نه: این‌ها دو چیز جدا از هم‌اند.');
+	const different = t('No: two different objects.', 'نه: این‌ها دو چیزِ جدا هستند.');
 	return [
 		{
 			id: 'sets',
@@ -26,9 +26,9 @@ export const pairs = (): Pair[] => {
 			names: [t('the set of 1 and 2', 'مجموعهٔ ۱ و ۲'), t('the set of 2 and 1', 'مجموعهٔ ۲ و ۱')],
 			holds: [true, true, true],
 			why: [
-				t('Yes: the same two elements, so one and the same set.', 'بله: عضوها همان دو عضوند، پس مجموعه هم همان مجموعه است.'),
-				t('Yes: a thing always matches itself.', 'بله: هر چیزی با خودش جور درمی‌آید.'),
-				t('Yes: what is equal passes every looser test.', 'بله: آنچه برابر است از هر آزمونِ آسان‌گیرتری هم سربلند بیرون می‌آید.')
+				t('Yes: the same two elements, so one and the same set.', 'بله: عضوها همان دو تا هستند، پس مجموعه هم همان مجموعه است.'),
+				t('Yes: a thing always matches itself.', 'بله: هر چیزی با خودش جور است.'),
+				t('Yes: what is equal passes every looser test.', 'بله: اگر برابر باشند، از آزمون‌های آسان‌گیرتر هم قبول می‌شوند.')
 			]
 		},
 		{
@@ -40,23 +40,23 @@ export const pairs = (): Pair[] => {
 			holds: [false, true, true],
 			why: [
 				different,
-				t('Yes: stretch one into the other, and every point has its partner.', 'بله: یکی را بکشید تا دیگری شود؛ هر نقطه همتای خودش را دارد.'),
-				t('Yes: what is homeomorphic is also homotopy equivalent.', 'بله: هر دو چیزِ همسان‌ریخت هم‌ارز هموتوپی هم هستند.')
+				t('Yes: stretch one into the other, and every point has its partner.', 'بله: یکی را آن‌قدر بکشید تا آن یکی شود؛ هر نقطه جفتِ خودش را دارد.'),
+				t('Yes: what is homeomorphic is also homotopy equivalent.', 'بله: اگر همسان‌ریخت باشند، هم‌ارز هموتوپی هم هستند.')
 			]
 		},
 		{
 			id: 'ring',
-			label: t('Ring and circle', 'حلقه و دایره'),
+			label: t('Ring and circle', 'تاج و دایره'),
 			a: 'ring',
 			b: 'circle',
-			names: [t('a flat ring', 'حلقهٔ تخت'), t('a circle', 'دایره')],
+			names: [t('a flat ring', 'تاج دایره'), t('a circle', 'دایره')],
 			holds: [false, false, true],
 			why: [
 				different,
-				t('No: the ring has width, the circle is only a line.', 'نه: حلقه پهنا دارد، ولی دایره فقط یک خط است.'),
+				t('No: the ring has width, the circle is only a line.', 'نه: تاج پهنا دارد، ولی دایره فقط یک خط است.'),
 				t(
 					'Yes: let the ring grow thinner until only its middle circle is left.',
-					'بله: بگذارید حلقه آن‌قدر باریک شود که فقط دایرهٔ میانی‌اش بماند.'
+					'بله: تاج را آن‌قدر باریک کنید که فقط دایرهٔ وسطش بماند.'
 				)
 			]
 		},
@@ -70,7 +70,7 @@ export const pairs = (): Pair[] => {
 			why: [
 				different,
 				t('No: infinitely many points cannot be matched with one.', 'نه: بی‌نهایت نقطه را نمی‌شود با یک نقطه جفت کرد.'),
-				t('Yes: the disk can be squashed to its centre.', 'بله: قرص را می‌شود تا مرکزش جمع کرد.')
+				t('Yes: the disk can be squashed to its centre.', 'بله: قرص را می‌شود جمع کرد تا فقط مرکزش بماند.')
 			]
 		},
 		{
@@ -82,8 +82,8 @@ export const pairs = (): Pair[] => {
 			holds: [false, false, false],
 			why: [
 				different,
-				t('No: one is a line, the other a filled region.', 'نه: یکی خط است و دیگری ناحیه‌ای توپُر.'),
-				t('No: the circle has a hole, and squashing never fills one.', 'نه: دایره یک حفره دارد، و جمع کردن هیچ حفره‌ای را پر نمی‌کند.')
+				t('No: one is a line, the other a filled region.', 'نه: یکی فقط یک خط است و آن یکی توپُر است.'),
+				t('No: the circle has a hole, and squashing never fills one.', 'نه: دایره یک حفره دارد، و با جمع کردن هیچ حفره‌ای پر نمی‌شود.')
 			]
 		}
 	];

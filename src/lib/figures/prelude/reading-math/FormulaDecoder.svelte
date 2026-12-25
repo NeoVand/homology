@@ -38,24 +38,24 @@
 		<FormulaPicker
 			template={f.template}
 			parts={f.tokens.map((x) => x.tex)}
-			names={f.tokens.map((x) => x.say || t('a closing brace, not read aloud', 'آکولادِ بسته که خوانده نمی‌شود'))}
+			names={f.tokens.map((x) => x.say || t('a closing brace, not read aloud', 'آکولادِ بسته که نمی‌خوانندش'))}
 			bind:active={() => active, (i) => (step = i)}
-			label={t('The formula; hover or tap a symbol', 'فرمول؛ نشانگر را روی یک نماد ببرید یا روی آن بزنید')}
+			label={t('The formula; hover or tap a symbol', 'فرمول؛ نشانگر را روی هر نماد ببرید یا رویش بزنید')}
 		/>
 	</div>
 
 	<div class="card" aria-live="polite">
 		<div class="sym">{@html tex(tok.tex)}</div>
 		<div class="body">
-			<div class="say ui"><span class="k">{t('Say', 'بخوانید')}</span> {tok.say ? t(`“${tok.say.replace(/,$/, '')}”`, `«${tok.say.replace(/،$/, '')}»`) : t('nothing', 'هیچ')}</div>
+			<div class="say ui"><span class="k">{t('Say', 'بخوانید')}</span> {tok.say ? t(`“${tok.say.replace(/,$/, '')}”`, `«${tok.say.replace(/،$/, '')}»`) : t('nothing', 'چیزی نمی‌خوانیم')}</div>
 			<div class="mean">{@html renderMathInText(tok.mean)}</div>
 			{#if where}
-				<a class="where ui" href={chapterHref(where.id)}>{t(`Explained in §${where.num}`, `شرح در §${num(where.num)}`)} {where.title}<Icon icon={ArrowRightIcon} size={13} stroke={1.8} /></a>
+				<a class="where ui" href={chapterHref(where.id)}>{t(`Explained in §${where.num}`, `توضیح در §${num(where.num)}`)} {where.title}<Icon icon={ArrowRightIcon} size={13} stroke={1.8} /></a>
 			{/if}
 		</div>
 	</div>
 
-	<p class="sentence" aria-label={t('The whole formula read aloud', 'خواندنِ کل فرمول با صدای بلند')}>
+	<p class="sentence" aria-label={t('The whole formula read aloud', 'همهٔ فرمول با صدای بلند')}>
 		<span class="k ui">{t('Read aloud', 'بلند بخوانید')}</span>
 		{#each f.tokens as x, i (i)}{#if x.say}<button class="ph" class:on={i === active} onclick={() => (step = i)}>{x.say}</button>{i < end ? ' ' : '.'}{/if}{/each}
 	</p>

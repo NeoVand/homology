@@ -89,10 +89,10 @@
 	const text = $derived(
 		mode === 'push'
 			? isFa()
-				? String.raw`**نقطه‌ها پیش می‌روند.** نقطهٔ \(x\) از \(X\) در امتداد پیکان به نقطهٔ \(f(x)\) از \(Y\) می‌رود. ممکن است دو نقطه به یک جا برسند، پس شاید اطلاعاتی از دست برود. همولوژی همین‌طور کار می‌کند: نگاشت \(f\colon X\to Y\) نگاشتِ \(f_*\colon H_n(X)\to H_n(Y)\) را می‌دهد؛ در همان جهت، و با اندیسِ پایین.`
+				? String.raw`**نقطه‌ها جلو می‌روند.** نقطهٔ \(x\) از \(X\) در جهتِ پیکان به نقطهٔ \(f(x)\) از \(Y\) می‌رود. ممکن است دو نقطه به یک جا برسند و چیزی از اطلاعات گم شود. در همولوژی هم همین‌طور است: از نگاشتِ \(f\colon X\to Y\) به \(f_*\colon H_n(X)\to H_n(Y)\) می‌رسیم، در همان جهت و با اندیس پایین.`
 				: String.raw`**Points push forward.** A point \(x\) of \(X\) goes to the point \(f(x)\) of \(Y\), along the arrow. Two points may land together, so information can be lost. Homology works this way: a map \(f\colon X\to Y\) gives \(f_*\colon H_n(X)\to H_n(Y)\), in the same direction, with a subscript.`
 			: isFa()
-				? String.raw`**اندازه‌ها پس می‌آیند.** دمایی مانند \(g\) روی \(Y\) دمایی هم روی \(X\) می‌سازد: برای هر نقطه، مقدار \(g\) را در جایی بخوانید که آن نقطه به آن می‌رسد. این همان \(g\circ f\) است. نگاشت هنوز از \(X\) به \(Y\) می‌رود، ولی اندازه از \(Y\) به \(X\) سفر کرده است. کوهمولوژی همین‌طور کار می‌کند: \(f^*\colon H^n(Y)\to H^n(X)\)؛ خلاف جهتِ پیکان، و با اندیسِ بالا.`
+				? String.raw`**اندازه‌ها برمی‌گردند.** اگر \(g\) دمای نقطه‌های \(Y\) را بدهد، نقطه‌های \(X\) هم صاحبِ دما می‌شوند: ببینید هر نقطه به کجا می‌رسد و \(g\) را همان‌جا بخوانید. این همان \(g\circ f\) است. نگاشت هنوز از \(X\) به \(Y\) می‌رود، ولی اندازه‌ها از \(Y\) به \(X\) آمده‌اند. در کوهمولوژی هم همین‌طور است: \(f^*\colon H^n(Y)\to H^n(X)\)، خلافِ جهتِ پیکان و با اندیس بالا.`
 				: String.raw`**Measurements pull back.** A temperature \(g\) on \(Y\) gives a temperature on \(X\): at each point, read \(g\) where that point lands. This is \(g\circ f\). The map still goes from \(X\) to \(Y\), but the measurement has travelled from \(Y\) to \(X\). Cohomology works this way: \(f^*\colon H^n(Y)\to H^n(X)\), against the arrow, with a superscript.`
 	);
 </script>
@@ -100,7 +100,7 @@
 <div class="pp" bind:clientWidth={width}>
 	<Svg viewBox={L.box} maxHeight={narrow ? 560 : 380} label={t(
 			'Two sets X and Y with a map f between them; points move forward along f, a temperature on Y moves backward to X',
-			'دو مجموعهٔ X و Y با نگاشت f میان آن‌ها؛ نقطه‌ها در امتداد f پیش می‌روند و دمای روی Y به X پس می‌آید'
+			'دو مجموعهٔ X و Y و نگاشتِ f بینشان؛ نقطه‌ها در جهتِ f جلو می‌روند و دمای نقطه‌های Y به X برمی‌گردد'
 		)}>
 		<defs>
 			<linearGradient id="pp-temp" x1="0" y1="0" x2={narrow ? 1 : 0} y2={narrow ? 0 : 1}>
@@ -172,8 +172,8 @@
 		<Segmented
 			bind:value={mode}
 			options={[
-				{ value: 'push', label: t('Push points forward', 'نقطه‌ها را پیش ببرید') },
-				{ value: 'pull', label: t('Pull a measurement back', 'اندازه را پس بیاورید') }
+				{ value: 'push', label: t('Push points forward', 'نقطه‌ها را جلو ببرید') },
+				{ value: 'pull', label: t('Pull a measurement back', 'اندازه‌ها را برگردانید') }
 			]}
 			label={t('Direction', 'جهت')}
 			onchange={(m) => run(m)}

@@ -116,8 +116,8 @@
 			.replace(/[\s,،٬]/g, '');
 		if (!/^\d+$/.test(typed)) return { m: null, error: t('Type a whole number.', 'یک عدد صحیح بنویسید.') };
 		const m = Number(typed);
-		if (m < 4 || m % 2) return { m: null, error: t('Choose an even number from 4 on.', 'عدد زوجی انتخاب کنید که دست‌کم ۴ باشد.') };
-		if (m > MAXINPUT) return { m: null, error: t(`This figure goes up to ${fmt(MAXINPUT)}.`, `این شکل تا ${words(MAXINPUT)} پیش می‌رود.`) };
+		if (m < 4 || m % 2) return { m: null, error: t('Choose an even number from 4 on.', 'یک عدد زوج انتخاب کنید که از ۴ کمتر نباشد.') };
+		if (m > MAXINPUT) return { m: null, error: t(`This figure goes up to ${fmt(MAXINPUT)}.`, `این شکل فقط تا ${words(MAXINPUT)} می‌رود.`) };
 		return { m, error: '' };
 	});
 	function waysOf(m: number) {
@@ -167,7 +167,7 @@
 			role="img"
 			aria-label={t(
 				`Goldbach's comet: for each even number up to ${fmt(limit)}, a dot whose height is the number of ways to write it as a sum of two primes. The dots form a rising cloud in several bands, which soon leaves zero far below.`,
-				`دنباله‌دار گلدباخ: برای هر عدد زوج تا ${words(limit)} یک نقطه، که ارتفاعش تعداد راه‌های نوشتنِ آن عدد به‌صورت مجموع دو عدد اول است. نقطه‌ها ابری بالارونده با چند نوار می‌سازند که خیلی زود از صفر دور می‌شود.`
+				`دنباله‌دارِ گلدباخ: برای هر عدد زوج تا ${words(limit)} یک نقطه هست که بلندی‌اش می‌گوید آن عدد را به چند راه می‌شود جمعِ دو عدد اول نوشت. نقطه‌ها ابری چندنواره می‌سازند که بالا می‌رود و خیلی زود از صفر دور می‌شود.`
 			)}
 			onpointermove={onmove}
 			onpointerdown={ondown}
@@ -192,7 +192,7 @@
 	</div>
 	<p class="key ui">
 		<span><i style="background:{colour.three}"></i>{t('multiples of 3', 'مضرب‌های ۳')}</span>
-		<span><i style="background:{colour.five}"></i>{t('multiples of 5, not of 3', 'مضرب‌های ۵ که مضرب ۳ نیستند')}</span>
+		<span><i style="background:{colour.five}"></i>{t('multiples of 5, not of 3', 'مضرب‌های ۵ که مضربِ ۳ نیستند')}</span>
 		<span><i style="background:{colour.other}"></i>{t('the rest', 'بقیه')}</span>
 	</p>
 	<p class="readout" id="gc-readout" aria-live="polite">{@html renderMathInText(readout)}</p>

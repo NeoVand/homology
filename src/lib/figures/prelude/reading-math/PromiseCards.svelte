@@ -16,21 +16,21 @@
 		{ P: false, Q: false, answer: 'kept' as Verdict }
 	];
 	const why = $derived([
-		t('It rained and I had my umbrella. Promise kept.', 'باران بارید و چتر داشتم. به قولم وفا کردم.'),
+		t('It rained and I had my umbrella. Promise kept.', 'باران آمد و چتر داشتم. سرِ قولم ماندم.'),
 		t(
-			'It rained and I had no umbrella. Promise broken — the only way to break it.',
-			'باران بارید و چتر نداشتم. قولم را شکستم؛ و تنها راهِ شکستنش همین است.'
+			'It rained and I had no umbrella. Promise broken, and there is no other way to break it.',
+			'باران آمد و چتر نداشتم. زدم زیرِ قولم، و این تنها راهِ شکستنش است.'
 		),
 		t(
 			'No rain, umbrella anyway. I promised nothing about dry days, so nothing was broken.',
-			'باران نبارید، ولی باز هم چتر داشتم. دربارهٔ روزهای بی‌باران قولی نداده بودم، پس قولی هم نشکسته است.'
+			'باران نیامد، ولی چتر داشتم. دربارهٔ روزهای بی‌باران قولی نداده بودم، پس قولی هم نشکسته‌ام.'
 		),
 		t(
 			'No rain, no umbrella. The promise was never put to the test, so it was not broken: it counts as kept (“vacuously true”).',
-			'نه باران بارید و نه چتر داشتم. نوبتِ آزمودنِ قول نرسید، پس شکسته هم نشد: وفاشده به شمار می‌آید («درست به انتفای مقدم»).'
+			'نه باران آمد، نه چتر داشتم. اصلاً کار به قولم نرسید، پس نشکسته‌امش و درست حساب می‌شود («به انتفای مقدم درست»).'
 		)
 	]);
-	const verdictWord = (v: Verdict) => (v === 'kept' ? t('kept', 'وفا شد') : t('broken', 'شکسته شد'));
+	const verdictWord = (v: Verdict) => (v === 'kept' ? t('kept', 'نشکست') : t('broken', 'شکست'));
 	let picks = $state<(Verdict | null)[]>([null, null, null, null]);
 	let showTable = $state(false);
 	let conv = $state(false);
@@ -47,7 +47,7 @@
 	<p class="promise">
 		<span class="k ui">{t('The promise', 'قول')}</span>
 		<span class="ptxt"
-			>{t('“If ', '«اگر ')}<span class="p">{t('it rains', 'باران ببارد')}</span>{t(', then ', '، آنگاه ')}<span class="q">{t('I bring an umbrella', 'چتر می‌آورم')}</span>{t('.”', '.»')}</span
+			>{t('“If ', '«اگر ')}<span class="p">{t('it rains', 'باران بیاید')}</span>{t(', then ', '، ')}<span class="q">{t('I bring an umbrella', 'چتر می‌آورم')}</span>{t('.”', '.»')}</span
 		>
 		<span class="sym">{@html tex(String.raw`\textcolor{#74a9ff}{P}\Rightarrow \textcolor{#a493ff}{Q}`)}</span>
 	</p>
@@ -56,7 +56,7 @@
 		{#each cases as c, i (i)}
 			{@const pick = picks[i]}
 			<div class="card" class:right={pick !== null && pick === c.answer} class:wrong={pick !== null && pick !== c.answer}>
-				<svg viewBox="0 0 160 84" class="scene" role="img" aria-label={(c.P ? t('rain', 'باران') : t('sunshine', 'آفتاب')) + t(', ', '، ') + (c.Q ? t('with an umbrella', 'با چتر') : t('without an umbrella', 'بی چتر'))}>
+				<svg viewBox="0 0 160 84" class="scene" role="img" aria-label={(c.P ? t('rain', 'باران') : t('sunshine', 'آفتاب')) + t(', ', '، ') + (c.Q ? t('with an umbrella', 'با چتر') : t('without an umbrella', 'بدون چتر'))}>
 					{#if c.P}
 						<g transform="translate(40 34)">
 							<path d="M -24 8 a 12 12 0 0 1 2 -20 a 15 15 0 0 1 27 -6 a 11 11 0 0 1 19 10 a 9 9 0 0 1 -2 16 z" class="cloud" />
@@ -86,8 +86,8 @@
 				</div>
 				{#if pick === null}
 					<div class="ask">
-						<button class="v kept" onclick={() => (picks[i] = 'kept')}>{t('Kept', 'وفا شد')}</button>
-						<button class="v broken" onclick={() => (picks[i] = 'broken')}>{t('Broken', 'شکسته شد')}</button>
+						<button class="v kept" onclick={() => (picks[i] = 'kept')}>{t('Kept', 'نشکست')}</button>
+						<button class="v broken" onclick={() => (picks[i] = 'broken')}>{t('Broken', 'شکست')}</button>
 					</div>
 				{:else}
 					<div class="res" aria-live="polite">
@@ -102,7 +102,7 @@
 
 	{#if done || showTable}
 		<div class="tablewrap">
-			{#if done}<p class="score ui">{t(`You judged ${score} of 4 correctly.`, `داوری‌های درستِ شما: ${num(score)} از ۴.`)}</p>{/if}
+			{#if done}<p class="score ui">{t(`You judged ${score} of 4 correctly.`, `${num(score)} تا از ۴ تا را درست گفتید.`)}</p>{/if}
 			<table class="tt">
 				<thead>
 					<tr>
@@ -129,9 +129,9 @@
 	{/if}
 
 	<Controls>
-		<Toggle bind:checked={conv} label={t('add the converse', 'عکس را هم بیاور')} />
-		<Toggle bind:checked={contra} label={t('add the contrapositive', 'عکس نقیض را هم بیاور')} />
-		{#if !done}<Button variant="subtle" onclick={() => (showTable = !showTable)}>{showTable ? t('Hide the table', 'پنهان کردن جدول') : t('Show the truth table', 'نمایش جدول ارزش')}</Button>{/if}
+		<Toggle bind:checked={conv} label={t('add the converse', 'ستونِ عکس')} />
+		<Toggle bind:checked={contra} label={t('add the contrapositive', 'ستونِ عکس نقیض')} />
+		{#if !done}<Button variant="subtle" onclick={() => (showTable = !showTable)}>{showTable ? t('Hide the table', 'پنهان کردنِ جدول') : t('Show the truth table', 'نمایشِ جدول ارزش')}</Button>{/if}
 		<Button variant="subtle" onclick={() => ((picks = [null, null, null, null]), (showTable = false))}>{t('Start again', 'از نو')}</Button>
 	</Controls>
 </div>
