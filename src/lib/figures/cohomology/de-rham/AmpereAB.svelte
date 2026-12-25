@@ -145,7 +145,7 @@
 		}
 		sol.add(heads(aHeads, violet, 0.13));
 		scene.add(sol);
-		const lblIn = label([-1.32, 1.72, 0], tex(`\\mathbf B \\ne 0 \\text{ ${t('inside', 'درون')}}`), { className: 'teal small' });
+		const lblIn = label([-1.32, 1.72, 0], tex(`\\mathbf B \\ne 0 \\text{ ${t('inside', 'داخل')}}`), { className: 'teal small' });
 		const lblOut = label([1.75, -1.75, 0], tex('\\mathbf B = 0,\\ \\mathbf A = \\tfrac{\\Phi}{2\\pi}\\,d\\theta'), { className: 'violet small' });
 
 		// ── particles carried by the field: B around the wire or the ring; B inside and A outside the solenoid ──
@@ -306,7 +306,7 @@
 		controls={{ autoRotate: false, minPolarAngle: 0.3, maxPolarAngle: 2.5 }}
 		label={t(
 			'A straight wire with circular magnetic field lines, a ring of wire whose field lines pass through it, or a solenoid with its field trapped inside; and a gold loop that may or may not go around the current.',
-			'سیم راستی با خط‌های دایره‌ایِ میدان مغناطیسی، یا سیمی حلقه‌شده که خط‌های میدان از میانش می‌گذرند، یا سیم‌پیچی که میدانش درون آن مانده است؛ و طوقه‌ای طلایی که شاید دور جریان بگردد و شاید نه.'
+			'سیم راستی با خط‌های دایره‌ایِ میدان مغناطیسی، یا سیمی حلقه‌شده که خط‌های میدان از وسطش رد می‌شوند، یا سیم‌پیچی که میدان فقط داخلش است؛ و حلقه‌ای طلایی که شاید دورِ جریان بگردد و شاید نه.'
 		)}
 	/>
 	<Controls>
@@ -321,11 +321,11 @@
 		/>
 		<Segmented
 			bind:value={loop}
-			label={t('The loop', 'طوقه')}
+			label={t('The loop', 'حلقه')}
 			options={[
 				{ value: 'once', label: t('Once', 'یک بار') },
 				{ value: 'twice', label: t('Twice', 'دو بار') },
-				{ value: 'back', label: t('Backwards', 'وارونه') },
+				{ value: 'back', label: t('Backwards', 'برعکس') },
 				{ value: 'beside', label: t('Beside', 'در کنار') }
 			]}
 		/>
@@ -334,19 +334,19 @@
 		{#if mode === 'solenoid'}
 			<div class="eqs">
 				<TeX tex={String.raw`\text{${t('phase', 'فاز')}} = \frac{q}{\hbar}\oint_\gamma \mathbf A\cdot d\mathbf l = ${value}\;\frac{q}{\hbar}\Phi`} />
-				<span class="ui">{t('computed along the loop', 'محاسبه‌شده روی طوقه')}</span>
+				<span class="ui">{t('computed along the loop', 'حساب‌شده روی حلقه')}</span>
 			</div>
 			<p class="note">
 				{t(
 					'The electron’s path never enters the solenoid, where the magnetic field lives; outside, B = 0. Still, the potential A is not exact there, and the interference pattern shifts by an amount set by how many times the path winds round.',
-					isolateMath('مسیر الکترون هرگز به درون سیم‌پیچ، که میدان مغناطیسی آنجاست، نمی‌رود؛ بیرون B = 0 است. با این همه پتانسیلِ A آنجا دقیق نیست، و جابه‌جاییِ طرح تداخل را تعدادِ دورهای مسیر تعیین می‌کند.')
+					isolateMath('میدان مغناطیسی فقط داخلِ سیم‌پیچ است و الکترون هیچ‌وقت آنجا نمی‌رود؛ بیرون، B = 0. ولی پتانسیلِ A آن بیرون دقیق نیست، و نوارهای روشن و تاریک به اندازه‌ای جابه‌جا می‌شوند که به تعداد دورهای مسیر بستگی دارد.')
 				)}
 			</p>
 		{:else}
 			<div class="eqs">
 				<span class="pair">
 					<TeX tex={String.raw`\oint_\gamma \mathbf B\cdot d\mathbf l = ${value}\,\mu_0 I`} />
-					<span class="ui">{t('computed along the loop', 'محاسبه‌شده روی طوقه')}</span>
+					<span class="ui">{t('computed along the loop', 'حساب‌شده روی حلقه')}</span>
 				</span>
 				<span class="pair">
 					<TeX tex={mode === 'ring' ? String.raw`\mu_0 I\cdot\operatorname{lk} = ${times(lk, '\\mu_0 I')}` : String.raw`\mu_0 I\cdot w = ${times(lk, '\\mu_0 I')}`} />
@@ -357,12 +357,12 @@
 				{#if mode === 'wire'}
 					{t(
 						'Outside the wire the field has no curl at all, yet a loop around the wire collects μ₀I each time round, and −μ₀I each time it goes round against the field: the field is closed but not exact.',
-						isolateMath('میدان بیرون سیم هیچ کرلی ندارد، و با این همه طوقهٔ دورِ سیم با هر دور μ₀I جمع می‌کند، و اگر خلاف جهت میدان بگردد −μ₀I: میدان بسته است ولی دقیق نیست.')
+						isolateMath('میدان بیرونِ سیم هیچ کرلی ندارد، ولی حلقه‌ای که دورِ سیم می‌گردد در هر دور μ₀I جمع می‌کند، و در هر دورِ خلافِ جهتِ میدان −μ₀I: میدان بسته است ولی دقیق نیست.')
 					)}
 				{:else}
 					{t(
 						'Now the current itself runs in a loop, and the field, added up from every piece of the wire, looks quite different. The integral is still a whole number of μ₀I: the linking number of the two loops.',
-						isolateMath('حالا خودِ جریان در یک حلقه می‌گردد و میدان، که از جمعِ سهمِ تکه‌های سیم به دست می‌آید، شکل دیگری دارد. انتگرال باز هم مضرب صحیحی از μ₀I است: عدد پیوندیِ دو طوقه.')
+						isolateMath('حالا خودِ جریان در یک حلقه می‌گردد، و میدان، که جمعِ سهمِ همهٔ تکه‌های سیم است، شکلِ کاملاً دیگری دارد. انتگرال باز هم مضربِ صحیحی از μ₀I است: عدد پیوندیِ دو حلقه.')
 					)}
 				{/if}
 			</p>

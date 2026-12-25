@@ -169,12 +169,12 @@
 		{
 			tex: String.raw`H^0(S^1)`,
 			dim: '1',
-			what: t('one constant, the same all the way round', 'یک ثابت، که در سرتاسر دایره یکی است')
+			what: t('one constant, the same all the way round', 'یک عددِ ثابت، در همه‌جای دایره یکی')
 		},
 		{
 			tex: String.raw`H^0(U)\oplus H^0(V)`,
 			dim: '2',
-			what: t('a constant a added to the ramp over U, and b to the ramp over V', isolateMath('ثابتِ a که به سطح شیب‌دارِ روی U و ثابتِ b که به سطح شیب‌دارِ روی V افزوده می‌شود'))
+			what: t('a constant a added to the ramp over U, and b to the ramp over V', isolateMath('عددِ a که به سطح شیب‌دارِ روی U اضافه می‌شود، و b که به سطحِ روی V'))
 		},
 		{
 			tex: String.raw`H^0(U\cap V)`,
@@ -185,7 +185,7 @@
 			tex: String.raw`H^1(S^1)`,
 			dim: '1',
 			tone: 'rose',
-			what: t('what no such change can touch: c₂\u00a0−\u00a0c₁', isolateMath('آنچه این تغییرها به آن دست نمی‌زنند: c₂\u00a0−\u00a0c₁'))
+			what: t('what no such change can touch: c₂\u00a0−\u00a0c₁', isolateMath('چیزی که با این کارها عوض نمی‌شود: c₂\u00a0−\u00a0c₁'))
 		}
 	]);
 </script>
@@ -200,7 +200,7 @@
 			controls={{ autoRotate: false, minPolarAngle: 0.25, maxPolarAngle: 1.5 }}
 			label={t(
 				'A circle on the floor covered by two arcs U and V. Above each arc stands a ramp, a potential of the same 1-form. Over the two overlaps the ramps differ by constant gaps c1 and c2.',
-				isolateMath('دایره‌ای روی کف که دو کمانِ U و V آن را پوشانده‌اند. بالای هر کمان سطح شیب‌داری ایستاده است: پتانسیلی از همان یک ۱-فرم. روی دو هم‌پوشانی، دو سطح به اندازهٔ شکاف‌های ثابتِ c₁ و c₂ با هم فاصله دارند.')
+				isolateMath('دایره‌ای روی زمین که دو کمانِ U و V آن را پوشانده‌اند. بالای هر کمان یک سطح شیب‌دار هست: پتانسیلی از همان ۱-فرم. بالای دو هم‌پوشانی، فاصلهٔ دو سطح ثابت است: شکاف‌های c₁ و c₂.')
 			)}
 		/>
 	{/key}
@@ -237,22 +237,22 @@
 			{#if closed[0] && closed[1]}
 				{t(
 					'Both gaps are closed: the two ramps join into one potential on the whole circle. The form is exact.',
-					'هر دو شکاف بسته‌اند: دو سطح به هم می‌پیوندند و یک پتانسیل روی همهٔ دایره می‌سازند. فرم دقیق است.'
+					'هر دو شکاف بسته شد: دو سطح به هم وصل شدند و یک پتانسیل روی کلِ دایره ساختند. فرم دقیق است.'
 				)}
 			{:else if Math.abs(turn) < 1e-9}
 				{t(
 					'The two gaps are equal, so one lift of the ramp over V closes both.',
-					isolateMath('دو شکاف برابرند، پس با یک بار جابه‌جا کردنِ سطحِ روی V هر دو بسته می‌شوند.')
+					isolateMath('دو شکاف هم‌اندازه‌اند، پس با یک بار جابه‌جا کردنِ سطحِ روی V هر دو بسته می‌شوند.')
 				)}
 			{:else if closed[0] || closed[1]}
 				{t(
 					'One gap is closed, and the other is a whole turn. They move together, so they never close at once: this form has no potential on the circle.',
-					'یک شکاف بسته شده و دیگری یک دورِ کامل است. این دو با هم بالا و پایین می‌روند، پس هیچ‌وقت با هم بسته نمی‌شوند: این فرم روی دایره پتانسیل ندارد.'
+					'یک شکاف بسته شد، ولی آن یکی یک دورِ کامل است. این دو همیشه با هم عوض می‌شوند، پس هیچ‌وقت هر دو بسته نمی‌شوند: این فرم روی دایره پتانسیل ندارد.'
 				)}
 			{:else}
 				{t(
 					'Heights are in whole turns. Raising the ramp changes both gaps by the same amount; their difference stays.',
-					'ارتفاع‌ها بر حسب دور کامل‌اند. بالا بردنِ سطح هر دو شکاف را به یک اندازه عوض می‌کند؛ اختلافشان سر جایش می‌ماند.'
+					'واحدِ ارتفاع‌ها یک دورِ کامل است. سطح را که بالا ببرید، هر دو شکاف به یک اندازه عوض می‌شوند و اختلافشان همان که بود می‌ماند.'
 				)}
 			{/if}
 		</p>

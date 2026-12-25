@@ -215,7 +215,7 @@
 				role="group"
 				aria-label={t(
 					'The torus as a square with opposite sides glued, crossed by the level lines of a closed 1-form and by the loops a and b.',
-					'چنبره به شکل مربعی که ضلع‌های روبه‌رویش به هم چسبیده‌اند، با خم‌های ترازِ یک ۱-فرم بسته و دو طوقهٔ a و b.'
+					'چنبره به شکلِ مربعی که ضلع‌های روبه‌رویش به هم چسبیده‌اند، با خط‌های ترازِ یک ۱-فرم بسته و دو حلقهٔ a و b.'
 				)}
 			>
 				<g class="side a">
@@ -232,7 +232,7 @@
 					class="loop a"
 					role="slider"
 					tabindex="0"
-					aria-label={t('The loop a (arrow keys move it)', 'طوقهٔ a (با کلیدهای جهت جابه‌جا می‌شود)')}
+					aria-label={t('The loop a (arrow keys move it)', 'حلقهٔ a (با کلیدهای جهت‌دار جابه‌جا می‌شود)')}
 					aria-valuenow={ya}
 					aria-valuemin={0}
 					aria-valuemax={1}
@@ -251,7 +251,7 @@
 					class="loop b"
 					role="slider"
 					tabindex="0"
-					aria-label={t('The loop b (arrow keys move it)', 'طوقهٔ b (با کلیدهای جهت جابه‌جا می‌شود)')}
+					aria-label={t('The loop b (arrow keys move it)', 'حلقهٔ b (با کلیدهای جهت‌دار جابه‌جا می‌شود)')}
 					aria-valuenow={xb}
 					aria-valuemin={0}
 					aria-valuemax={1}
@@ -280,7 +280,7 @@
 				controls={{ minPolarAngle: 0.2, maxPolarAngle: 2.9 }}
 				label={t(
 					'The same torus in space, with the level lines of the form, a gold loop a round its tube and a teal loop b round its hole.',
-					'همان چنبره در فضا، با خم‌های ترازِ فرم، طوقهٔ طلاییِ a دورِ لوله‌اش و طوقهٔ فیروزه‌ایِ b دورِ حفره‌اش.'
+					'همان چنبره در فضا، با خط‌های ترازِ فرم، حلقهٔ طلاییِ a دورِ لوله و حلقهٔ فیروزه‌ایِ b دورِ سوراخ.'
 				)}
 			/>
 		</div>
@@ -291,7 +291,7 @@
 			min={0}
 			max={1}
 			step={0.01}
-			label={t('Add an exact form dg', 'فرم دقیق dg را اضافه کنید')}
+			label={t('Add an exact form dg', 'فرم دقیقِ dg را اضافه کنید')}
 		/>
 	</Controls>
 	<div class="readout">
@@ -300,7 +300,7 @@
 				viewBox="-64 -64 128 128"
 				role="slider"
 				tabindex="0"
-				aria-label={t('The two periods p and q (arrow keys change them)', 'دو دورهٔ p و q (با کلیدهای جهت عوض می‌شوند)')}
+				aria-label={t('The two periods p and q (arrow keys change them)', 'دو دورهٔ p و q (با کلیدهای جهت‌دار عوض می‌شوند)')}
 				aria-valuenow={p}
 				aria-valuetext={`p = ${p}, q = ${q}`}
 				onkeydown={keyPeriods}
@@ -322,17 +322,17 @@
 		<div class="eqs">
 			<div><TeX tex={omegaTeX} /></div>
 			<div class="ga"><TeX tex={String.raw`\oint_a \omega = ${num2(intA)}`} /><span class="ui">{t('round the tube', 'دورِ لوله')}</span></div>
-			<div class="te"><TeX tex={String.raw`\oint_b \omega = ${num2(intB)}`} /><span class="ui">{t('round the hole', 'دورِ حفره')}</span></div>
+			<div class="te"><TeX tex={String.raw`\oint_b \omega = ${num2(intB)}`} /><span class="ui">{t('round the hole', 'دورِ سوراخ')}</span></div>
 			<p class="note">
 				{#if p === 0 && q === 0}
 					{t(
 						'Both periods are 0, so ω is exact: its lines are the level curves of a genuine function on the torus, and every closed loop crosses as many of them uphill as downhill.',
-						'هر دو دوره صفرند، پس ω دقیق است: خط‌هایش خم‌های ترازِ تابعی واقعی روی چنبره‌اند، و هر طوقهٔ بسته همان‌قدر که رو به بالا از آن‌ها می‌گذرد رو به پایین هم می‌گذرد.'
+						'هر دو دوره صفرند، پس ω دقیق است: خط‌هایش خط‌های ترازِ یک تابعِ واقعی روی چنبره‌اند، و هر حلقهٔ بسته هر چند خط را که سربالایی رد کند، همان‌قدر را هم سرازیری رد می‌کند.'
 					)}
 				{:else}
 					{t(
 						'Move the loops, change g: the lines bend, but the two integrals, computed along the loops, do not change.',
-						'طوقه‌ها را جابه‌جا کنید و g را عوض کنید: خط‌ها خم می‌شوند، ولی دو انتگرال، که روی خودِ طوقه‌ها حساب می‌شوند، عوض نمی‌شوند.'
+						'حلقه‌ها را جابه‌جا کنید و g را عوض کنید: خط‌ها خم می‌شوند، ولی دو انتگرال، که روی خودِ حلقه‌ها حساب می‌شوند، عوض نمی‌شوند.'
 					)}
 				{/if}
 			</p>

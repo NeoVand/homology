@@ -105,7 +105,7 @@
 		particleOptions={{ count: 520, maxSpeed: 1.6, speed: 0.5 }}
 		label={t(
 			'The swirling field of the angle form around a missing point, with a draggable closed loop.',
-			'میدان چرخان فرم زاویه دورِ نقطه‌ای که در صفحه نیست، با طوقه‌ای که می‌شود شکلش را عوض کرد.'
+			'میدان چرخانِ فرم زاویه دورِ یک نقطهٔ برداشته‌شده، با حلقه‌ای که با کشیدن شکلش عوض می‌شود.'
 		)}
 	>
 		{#snippet fg(v)}
@@ -121,11 +121,11 @@
 		{/snippet}
 	</FieldView>
 	<Controls>
-		<span class="lbl ui">{t('Loop:', 'طوقه:')}</span>
+		<span class="lbl ui">{t('Loop:', 'حلقه:')}</span>
 		<Button variant="subtle" onclick={() => (points = shapes.once())}>{t('Once around', 'یک بار دورِ حفره')}</Button>
 		<Button variant="subtle" onclick={() => (points = shapes.twice())}>{t('Twice around', 'دو بار دورِ حفره')}</Button>
 		<Button variant="subtle" onclick={() => (points = shapes.off())}>{t('Not around', 'کنار حفره')}</Button>
-		<Button variant="subtle" onclick={() => (points = shapes.back())}>{t('Backwards', 'وارونه')}</Button>
+		<Button variant="subtle" onclick={() => (points = shapes.back())}>{t('Backwards', 'برعکس')}</Button>
 		<Segmented
 			bind:value={overlay}
 			label={t('Show', 'نمایش')}
@@ -141,7 +141,7 @@
 			<span class="big">{isFa() ? num(w) : String(w).replace('-', '−')}</span>
 		</div>
 		<div class="cell">
-			<span class="cap ui">{t('computed along the curve', 'محاسبه‌شده روی خم')}</span>
+			<span class="cap ui">{t('computed along the curve', 'حساب‌شده روی منحنی')}</span>
 			<TeX tex={String.raw`\oint_\gamma d\theta = ${fmt(integral, 4).replace('−', '-')}`} />
 		</div>
 		<div class="cell">
@@ -151,11 +151,11 @@
 		<p class="note">
 			{#if minR < 0.06}
 				{t(
-					'Careful — the loop is almost touching the missing point, where dθ is not defined.',
-					isolateMath('مراقب باشید: طوقه نزدیک است به نقطهٔ برداشته‌شده بخورد، و dθ آنجا تعریف نشده است.')
+					'Careful: the loop almost touches the missing point, where dθ is not defined.',
+					isolateMath('مراقب باشید: حلقه دارد به نقطهٔ برداشته‌شده می‌خورد، و dθ آنجا تعریف نشده است.')
 				)}
 			{:else if isFa()}
-				مهره تا اینجا <b>{num(+swept.toFixed(2))}</b> رادیان چرخیده است (مارپیچِ مرکز همین را نشان می‌دهد). حاصل برای هر طوقه‌ای عدد صحیحی دور است.
+				مهره تا اینجا <b>{num(+swept.toFixed(2))}</b> رادیان چرخیده است (مارپیچِ وسط هم همین را نشان می‌دهد). هر حلقه‌ای که بکشید، جواب مضربِ صحیحی از یک دورِ کامل است.
 			{:else}
 				The bead has swept <b>{fmt(swept, 2)}</b> radians so far (the spiral at the centre). Every loop gives a whole number of turns.
 			{/if}

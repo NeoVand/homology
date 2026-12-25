@@ -123,7 +123,7 @@
 </script>
 
 <div class="gallery">
-	<Svg bind:svg viewBox="0 0 {W} {H}" maxHeight={480} label={t('Arrows of a 1-form and a circular loop that can be moved and resized.', 'پیکان‌های یک ۱-فرم و طوقه‌ای دایره‌ای که می‌شود جابه‌جایش کرد و اندازه‌اش را عوض کرد.')}>
+	<Svg bind:svg viewBox="0 0 {W} {H}" maxHeight={480} label={t('Arrows of a 1-form and a circular loop that can be moved and resized.', 'پیکان‌های یک ۱-فرم و حلقه‌ای دایره‌ای که می‌شود جابه‌جایش کرد و اندازه‌اش را عوض کرد.')}>
 		<defs>
 			<clipPath id="gal-clip"><rect x="0" y="0" width={W} height={H} /></clipPath>
 		</defs>
@@ -151,7 +151,7 @@
 			transform="translate({ctr[0]} {ctr[1]})"
 			role="slider"
 			tabindex="0"
-			aria-label={t('Centre of the loop (arrow keys move it)', 'مرکز طوقه (با کلیدهای جهت جابه‌جا می‌شود)')}
+			aria-label={t('Centre of the loop (arrow keys move it)', 'مرکز حلقه (با کلیدهای جهت‌دار جابه‌جا می‌شود)')}
 			aria-valuenow={c[0]}
 			onpointerdown={(e) => down(e, 'c')}
 			onpointermove={move}
@@ -167,7 +167,7 @@
 			transform="translate({rim[0]} {rim[1]})"
 			role="slider"
 			tabindex="0"
-			aria-label={t('Radius of the loop (arrow keys change it)', 'شعاع طوقه (با کلیدهای جهت عوض می‌شود)')}
+			aria-label={t('Radius of the loop (arrow keys change it)', 'شعاع حلقه (با کلیدهای جهت‌دار عوض می‌شود)')}
 			aria-valuenow={r}
 			onpointerdown={(e) => down(e, 'r')}
 			onpointermove={move}
@@ -190,28 +190,28 @@
 		</div>
 		<div class="nums">
 			<div class="row">
-				<span class="cap ui gold">{t('around the loop', 'دورِ طوقه')}</span>
+				<span class="cap ui gold">{t('around the loop', 'دورِ حلقه')}</span>
 				{#if isFinite(loop)}
 					<TeX tex={String.raw`\oint_\gamma \omega = ${fmt(loop, 3).replace('−', '-')}${turnsTeX}`} />
 				{:else}
-					<span class="warn ui">{t('the loop runs through a missing point', 'طوقه از نقطه‌ای می‌گذرد که در صفحه نیست')}</span>
+					<span class="warn ui">{t('the loop runs through a missing point', 'حلقه از روی نقطهٔ برداشته‌شده رد می‌شود')}</span>
 				{/if}
 			</div>
 			<div class="row">
-				<span class="cap ui violet">{t('inside the disk, where the form is defined', 'درون قرص، هر جا که فرم تعریف شده است')}</span>
+				<span class="cap ui violet">{t('inside the disk, where the form is defined', 'داخل قرص، هر جا که فرم تعریف شده است')}</span>
 				<TeX tex={String.raw`\iint_D d\omega = ${fmt(inside, 3).replace('−', '-')}`} />
-				{#if holesIn.length}<span class="warn ui">{holesIn.length === 1 ? t('The disk contains a missing point.', 'یک نقطهٔ برداشته‌شده در قرص هست.') : t('The disk contains both missing points.', 'هر دو نقطهٔ برداشته‌شده در قرص‌اند.')}</span>{/if}
+				{#if holesIn.length}<span class="warn ui">{holesIn.length === 1 ? t('The disk contains a missing point.', 'یک نقطهٔ برداشته‌شده داخل قرص است.') : t('The disk contains both missing points.', 'هر دو نقطهٔ برداشته‌شده داخل قرص‌اند.')}</span>{/if}
 			</div>
 			<div class="chips ui">
-				<span class="chip" class:yes={F.closed}>{F.closed ? t('closed', 'بسته') : t('not closed', 'نابسته')}</span>
-				<span class="chip" class:yes={F.exact}>{F.exact ? t('exact', 'دقیق') : t('not exact', 'نادقیق')}</span>
+				<span class="chip" class:yes={F.closed}>{F.closed ? t('closed', 'بسته') : t('not closed', 'بسته نیست')}</span>
+				<span class="chip" class:yes={F.exact}>{F.exact ? t('exact', 'دقیق') : t('not exact', 'دقیق نیست')}</span>
 			</div>
 		</div>
 		<p class="note">
 			{#if holesIn.length && isFinite(loop) && Math.abs(loop - inside) > 1e-3}
 				{t(
 					'The two numbers disagree, and that is no contradiction: the disk is not inside the domain of ω, so Green’s theorem does not apply to it.',
-					isolateMath('این دو عدد یکی نیستند و تناقضی هم در کار نیست: قرص درون دامنهٔ ω جا نمی‌گیرد، پس قضیهٔ گرین دربارهٔ آن چیزی نمی‌گوید.')
+					isolateMath('این دو عدد یکی نیستند، ولی تناقضی هم نیست: فرم ω روی کلِ قرص تعریف نشده است، پس قضیهٔ گرین دربارهٔ این قرص حرفی نمی‌زند.')
 				)}
 			{:else}
 				{F.blurb}

@@ -181,7 +181,7 @@
 		controls={{ minPolarAngle: 0.15, maxPolarAngle: 2.6 }}
 		label={t(
 			'A transparent closed surface with three lobes and a point charge sending out rays. Gold dots mark where a ray leaves the surface, teal dots where one enters it.',
-			'رویه‌ای بسته و شفاف با سه برآمدگی، و باری نقطه‌ای که از آن پرتو بیرون می‌آید. نقطه‌های طلایی جاهایی‌اند که پرتوی از رویه بیرون می‌رود و نقطه‌های فیروزه‌ای جاهایی که پرتوی به آن وارد می‌شود.'
+			'سطحی بسته و شفاف با سه برآمدگی، و یک بار نقطه‌ای که به هر طرف پرتو می‌فرستد. نقطه‌های طلایی جایی‌اند که پرتو از سطح بیرون می‌رود، و نقطه‌های فیروزه‌ای جایی که وارد می‌شود.'
 		)}
 	/>
 	<Controls>
@@ -189,7 +189,7 @@
 	</Controls>
 	<div class="readout">
 		{#if onSurface}
-			<p class="warn">{t('The charge sits on the surface: there the field is not defined, and neither is the flux.', 'بار روی خودِ رویه نشسته است: میدان آنجا تعریف نشده است، و شار هم.')}</p>
+			<p class="warn">{t('The charge sits on the surface: there the field is not defined, and neither is the flux.', 'بار درست روی سطح است: میدان آنجا تعریف نشده است، و شار هم.')}</p>
 		{:else}
 			<div class="counts">
 				<span class="go"><b>{num(out)}</b> {t('leave', 'خروج')}</span>
@@ -206,11 +206,11 @@
 				{wraps === 1
 					? t(
 							'The charge is inside. A ray may leave, come back in and leave again, but in the end it is outside: its signs always sum to 1.',
-							'بار درون رویه است. پرتو شاید بیرون برود، برگردد و دوباره بیرون برود، ولی سرانجام بیرون است: جمعِ علامت‌هایش همیشه یک است.'
+							'بار داخلِ سطح است. پرتو شاید بیرون برود، برگردد و دوباره بیرون برود، ولی آخرش بیرون است: جمعِ علامت‌هایش همیشه یک است.'
 						)
 					: t(
 							'The charge is outside. Every ray that enters must leave again: its signs always sum to 0.',
-							'بار بیرون رویه است. هر پرتوی که وارد شود باید دوباره بیرون برود: جمعِ علامت‌هایش همیشه صفر است.'
+							'بار بیرونِ سطح است. هر پرتوی که وارد شود باید دوباره بیرون برود: جمعِ علامت‌هایش همیشه صفر است.'
 						)}
 			</p>
 		{/if}

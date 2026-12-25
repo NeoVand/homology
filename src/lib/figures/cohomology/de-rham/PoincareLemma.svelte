@@ -228,7 +228,7 @@
 <div class="poincare">
 	<div class="stage">
 		<canvas bind:this={canvas} width={CW} height={CH} aria-hidden="true"></canvas>
-		<svg bind:this={svg} viewBox="0 0 {W} {H}" role="img" aria-label={t('A region coloured by a potential built along rays from a centre point.', 'ناحیه‌ای که با پتانسیلی رنگ شده که در راستای پرتوهای یک مرکز ساخته شده است.')}>
+		<svg bind:this={svg} viewBox="0 0 {W} {H}" role="img" aria-label={t('A region coloured by a potential built along rays from a centre point.', 'ناحیه‌ای که رنگش پتانسیلی را نشان می‌دهد؛ این پتانسیل را روی پرتوهای یک مرکز ساخته‌ایم.')}>
 			{#if mode === 'star'}
 				<path d={starOutline} class="outline" />
 				{#each rays as r, i (i)}
@@ -251,7 +251,7 @@
 					transform="translate({cp[0]} {cp[1]})"
 					role="slider"
 					tabindex="0"
-					aria-label={t('The centre c (arrow keys move it)', isolateMath('مرکز c (با کلیدهای جهت جابه‌جا می‌شود)'))}
+					aria-label={t('The centre c (arrow keys move it)', isolateMath('مرکز c (با کلیدهای جهت‌دار جابه‌جا می‌شود)'))}
 					aria-valuenow={c[0]}
 					onpointerdown={(e) => pdown(e, 'c')}
 					onpointermove={pmove}
@@ -268,7 +268,7 @@
 					transform="translate({qp[0]} {qp[1]})"
 					role="slider"
 					tabindex="0"
-					aria-label={t('The point q (arrow keys move it)', isolateMath('نقطهٔ q (با کلیدهای جهت جابه‌جا می‌شود)'))}
+					aria-label={t('The point q (arrow keys move it)', isolateMath('نقطهٔ q (با کلیدهای جهت‌دار جابه‌جا می‌شود)'))}
 					aria-valuenow={q[0]}
 					onpointerdown={(e) => pdown(e, 'q')}
 					onpointermove={pmove}
@@ -292,7 +292,7 @@
 				{ value: 'annulus', label: t('Annulus with dθ', isolateMath('تاج دایره با dθ')) }
 			]}
 		/>
-		<Timeline bind:value={reveal} duration={3} from={t('centre', 'مرکز')} to={t('whole region', 'همهٔ ناحیه')} label={t('Integrating outwards along the rays', 'انتگرال‌گیری از مرکز به بیرون، روی پرتوها')} />
+		<Timeline bind:value={reveal} duration={3} from={t('centre', 'مرکز')} to={t('whole region', 'کلِ ناحیه')} label={t('Integrating outwards along the rays', 'انتگرال گرفتن از مرکز به بیرون، روی پرتوها')} />
 	</Controls>
 	<div class="readout">
 		{#if mode === 'star'}
@@ -303,19 +303,19 @@
 			<p class="note">
 				{t(
 					'Each point gets the integral of ω along the straight ray from the centre. The coloured map is the resulting potential, with its level lines; since every ray stays inside the region, every point gets a value.',
-					isolateMath('عددِ هر نقطه انتگرال ω روی پرتوِ راستی است که از مرکز به آن می‌رسد. نقشهٔ رنگی همان پتانسیلی است که به دست می‌آید، با خم‌های ترازش؛ چون همهٔ پرتوها درون ناحیه می‌مانند، هیچ نقطه‌ای بی‌عدد نمی‌ماند.')
+					isolateMath('عددِ هر نقطه انتگرالِ ω روی پرتوِ راستی است که از مرکز به آن می‌رسد. رنگ‌ها همین پتانسیل را نشان می‌دهند، با خط‌های ترازش. هیچ پرتوی از ناحیه بیرون نمی‌زند، پس به همهٔ نقطه‌ها عددی می‌رسد.')
 				)}
 			</p>
 		{:else}
 			<div class="routes">
-				<span class="r up"><TeX tex={String.raw`\int_{\text{${t('counterclockwise', 'پادساعتگرد')}}} d\theta = ${fmt(up.value, 3).replace('−', '-')}`} /></span>
+				<span class="r up"><TeX tex={String.raw`\int_{\text{${t('anticlockwise', 'پادساعتگرد')}}} d\theta = ${fmt(up.value, 3).replace('−', '-')}`} /></span>
 				<span class="r down"><TeX tex={String.raw`\int_{\text{${t('clockwise', 'ساعتگرد')}}} d\theta = ${fmt(down.value, 3).replace('−', '-')}`} /></span>
 				<span class="r diff"><TeX tex={String.raw`\text{${t('difference', 'اختلاف')}} = ${fmt(up.value - down.value, 4)} = 2\pi`} /></span>
 			</div>
 			<p class="note">
 				{t(
-					'Rays from c that would cross the hole are blocked (hatched shadow). Going around instead, the two routes from c to q disagree by exactly 2π, wherever you put c and q — so no single potential can exist.',
-					isolateMath('پرتوهایی که از c به حفره می‌خورند پشت آن را نمی‌بینند (سایهٔ هاشورخورده). اگر حفره را دور بزنیم، دو راهِ c به q درست 2π با هم اختلاف دارند، هر جا که c و q را بگذارید؛ پس هیچ تابعِ واحدی نمی‌تواند پتانسیلِ کل ناحیه باشد.')
+					'Rays from c that would cross the hole are blocked (hatched shadow). Going around instead, the two routes from c to q disagree by 2π, wherever you put c and q. So no single potential can exist.',
+					isolateMath('پرتوهایی که از c به حفره می‌خورند به پشتِ آن نمی‌رسند (سایهٔ هاشورخورده). اگر حفره را دور بزنیم، اختلافِ دو راهِ c به q همیشه همین است: 2π، هر جا که c و q را بگذارید. پس هیچ پتانسیلی برای کلِ ناحیه وجود ندارد.')
 				)}
 			</p>
 		{/if}

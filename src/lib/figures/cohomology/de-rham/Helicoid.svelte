@@ -195,23 +195,23 @@
 		animate
 		label={t(
 			'A spiral staircase surface (a helicoid) over the punctured plane, with a loop in the plane and its lift onto the staircase.',
-			'رویه‌ای مانند پلکان مارپیچ (مارپیچ‌واره) بالای صفحهٔ سوراخ‌دار، با طوقه‌ای در صفحه و ترفیع آن روی پلکان.'
+			'سطحی شبیه پلکان مارپیچ (مارپیچ‌واره) بالای صفحهٔ سوراخ‌دار، با حلقه‌ای روی صفحه و ترفیعش روی پلکان.'
 		)}
 	/>
 	<Controls>
 		<Segmented
 			bind:value={mode}
-			label={t('Loop', 'طوقه')}
+			label={t('Loop', 'حلقه')}
 			options={[
 				{ value: 'around', label: t('Around the hole', 'دورِ حفره') },
 				{ value: 'beside', label: t('Beside the hole', 'کنار حفره') }
 			]}
 		/>
-		<Timeline bind:value={laps} min={0} max={2} duration={6.4} from={t('start', 'آغاز')} to={t('two laps', 'دو دور')} label={t('Walking the loop twice', 'دو دور راه رفتن روی طوقه')} />
+		<Timeline bind:value={laps} min={0} max={2} duration={6.4} from={t('start', 'شروع')} to={t('two laps', 'دو دور')} label={t('Walking the loop twice', 'دو دور راه رفتن روی حلقه')} />
 	</Controls>
 	<div class="readout">
-		<span class="lbl">{t('angle followed continuously:', 'زاویه، که پیوسته دنبال شده است:')}</span>
-		<span class="eq"><TeX tex={String.raw`\theta_{\text{${t('now', 'اکنون')}}} - \theta_{\text{${t('start', 'آغاز')}}} = ${fmt(swept, 2).replace('−', '-')} \;=\; ${fmt(swept / TAU, 2).replace('−', '-')}\times 2\pi`} /></span>
+		<span class="lbl">{t('angle followed continuously:', 'زاویه‌ای که پیوسته دنبالش کرده‌ایم:')}</span>
+		<span class="eq"><TeX tex={String.raw`\theta_{\text{${t('now', 'حالا')}}} - \theta_{\text{${t('start', 'شروع')}}} = ${fmt(swept, 2).replace('−', '-')} \;=\; ${fmt(swept / TAU, 2).replace('−', '-')}\times 2\pi`} /></span>
 	</div>
 </div>
 

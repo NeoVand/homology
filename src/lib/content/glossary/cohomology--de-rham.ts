@@ -81,7 +81,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'period',
 		term: 'Period',
-		def: 'The integral \\(\\int_z \\omega\\) of a closed form over a cycle. By Stokes’ theorem it depends only on the cohomology class of \\(\\omega\\) and the homology class of \\(z\\); a closed form is exact exactly when all its periods vanish.',
+		def: 'The integral \\(\\int_z \\omega\\) of a closed form over a cycle. By Stokes’ theorem it depends only on the cohomology class of \\(\\omega\\) and the homology class of \\(z\\); a closed form is exact if and only if all its periods are zero.',
 		chapter,
 		anchor: 'periods'
 	},
@@ -117,7 +117,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'aharonov-bohm-effect',
 		term: 'Aharonov–Bohm effect',
-		def: 'A quantum particle travelling around a solenoid acquires a phase \\(q\\Phi/\\hbar\\) per turn, although the magnetic field vanishes along its path. The phase is set by the integral of the vector potential around the solenoid, which depends only on its de Rham class.',
+		def: 'A quantum particle that travels around a solenoid gains an extra phase \\(q\\Phi/\\hbar\\) per turn, although the magnetic field vanishes along its path. The phase is set by the integral of the vector potential around the solenoid, which depends only on its de Rham class.',
 		chapter,
 		anchor: 'aharonov-bohm'
 	},

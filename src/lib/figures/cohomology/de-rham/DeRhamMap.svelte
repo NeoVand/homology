@@ -150,7 +150,7 @@
 		maxHeight={520}
 		label={t(
 			'A triangulated annulus around a missing point; each edge is labelled with the integral of a 1-form along it.',
-			'تاج دایره‌ای مثلث‌بندی‌شده دورِ نقطه‌ای که در صفحه نیست؛ روی هر یال انتگرالِ یک ۱-فرم در طول آن نوشته شده است.'
+			'تاج دایره‌ای مثلث‌بندی‌شده دورِ یک نقطهٔ برداشته‌شده؛ کنار هر یال انتگرالِ یک ۱-فرم روی همان یال نوشته شده است.'
 		)}
 	>
 		{#each annulusTris as ids, k (k)}
@@ -207,33 +207,33 @@
 				{ value: 'exact', label: '\u2066d(½(x²+y²))\u2069' }
 			]}
 		/>
-		<Button variant="subtle" onclick={() => (selected = { kind: 'inner', path: innerLoop })}>{t('Inner loop', 'طوقهٔ درونی')}</Button>
-		<Button variant="subtle" onclick={() => (selected = { kind: 'outer', path: outerLoop })}>{t('Outer loop', 'طوقهٔ بیرونی')}</Button>
+		<Button variant="subtle" onclick={() => (selected = { kind: 'inner', path: innerLoop })}>{t('Inner loop', 'حلقهٔ داخلی')}</Button>
+		<Button variant="subtle" onclick={() => (selected = { kind: 'outer', path: outerLoop })}>{t('Outer loop', 'حلقهٔ بیرونی')}</Button>
 	</Controls>
 	<div class="readout">
 		<div class="cap ui">
 			{selected.kind === 'tri'
 				? t('Adding up around the triangle', 'جمع زدن دورِ مثلث')
 				: selected.kind === 'inner'
-					? t('Adding up around the inner loop', 'جمع زدن روی طوقهٔ درونی')
-					: t('Adding up around the outer loop', 'جمع زدن روی طوقهٔ بیرونی')}{form === 'angle' ? t(' (in turns)', ' (بر حسب دور)') : ''}
+					? t('Adding up around the inner loop', 'جمع زدن دورِ حلقهٔ داخلی')
+					: t('Adding up around the outer loop', 'جمع زدن دورِ حلقهٔ بیرونی')}{form === 'angle' ? t(' (in turns)', ' (بر حسب دور)') : ''}
 		</div>
 		<div class="sum" class:zero={Math.abs(total) < 1e-9}><TeX tex={`${pathTeX}\\colon\\quad ${sumTeX}`} /></div>
 		<p class="note">
 			{#if form === 'angle'}
 				{t(
-					'Each edge carries the angle it subtends at the missing point, as a fraction of a full turn. The faint rays are 1/24 of a turn apart. Every triangle sums to 0 — the cochain is a cocycle because dθ is closed — yet each loop around the hole sums to one whole turn.',
-					isolateMath('عددِ هر یال زاویه‌ای است که آن یال از نقطهٔ برداشته‌شده با آن دیده می‌شود، به‌صورت کسری از یک دور کامل. فاصلهٔ پرتوهای کم‌رنگ یک‌بیست‌وچهارمِ دور است. جمعِ دورِ هر مثلث صفر است (این هم‌زنجیر هم‌دور است، چون dθ بسته است)، ولی جمعِ هر طوقهٔ دورِ حفره یک دورِ کامل می‌شود.')
+					'Each edge carries the angle it covers as seen from the missing point, as a fraction of a full turn. The faint rays are 1/24 of a turn apart. Every triangle sums to 0 (the cochain is a cocycle, because dθ is closed), yet each loop around the hole sums to one whole turn.',
+					isolateMath('از نقطهٔ برداشته‌شده که نگاه کنیم، هر یال کسری از یک دورِ کامل را می‌گیرد؛ عددِ یال همین کسر است. پرتوهای کم‌رنگ یک‌بیست‌وچهارمِ دور با هم فاصله دارند. جمعِ دورِ هر مثلث صفر است (این هم‌زنجیر هم‌دور است، چون dθ بسته است)، ولی جمعِ دورِ هر حلقه‌ای که حفره را دور می‌زند یک دورِ کامل می‌شود.')
 				)}
 			{:else if form === 'xdy'}
 				{t(
-					'x dy is not closed, and its cochain is not a cocycle: each triangle sums to its own signed area, positive when it is walked counterclockwise (Stokes: the integral of dx∧dy over the triangle).',
-					isolateMath('x dy بسته نیست و هم‌زنجیرش هم هم‌دور نیست: جمعِ دورِ هر مثلث مساحت علامت‌دار خود آن است، مثبت وقتی مثلث پادساعتگرد پیموده شود (استوکس: انتگرالِ dx∧dy روی مثلث).')
+					'x dy is not closed, and its cochain is not a cocycle: each triangle sums to its own signed area, positive when it is walked anticlockwise (Stokes: the integral of dx∧dy over the triangle).',
+					isolateMath('x dy بسته نیست و هم‌زنجیرش هم هم‌دور نیست: جمعِ دورِ هر مثلث مساحتِ علامت‌دارِ همان مثلث است، مثبت وقتی پادساعتگرد دورش بگردیم (استوکس: انتگرالِ dx∧dy روی مثلث).')
 				)}
 			{:else}
 				{t(
 					'The exact form df, with f = ½(x² + y²), gives the coboundary of the vertex values of f: each edge carries the difference of f between its ends. The faint circles are level curves of f, 0.3 apart. Every closed path, even around the hole, sums to 0.',
-					isolateMath('فرم دقیق df، با f = ½(x² + y²)، هم‌مرزِ مقدارهای f در رأس‌ها را می‌دهد: عددِ هر یال اختلافِ f در دو سرِ آن است. دایره‌های کم‌رنگ خم‌های تراز f‌اند، با فاصلهٔ ۰٫۳. جمعِ هر مسیر بسته‌ای صفر است، حتی دورِ سوراخ.')
+					isolateMath('فرم دقیقِ df، با f = ½(x² + y²)، هم‌مرزِ مقدارهای f در رأس‌ها را می‌دهد: عددِ هر یال اختلافِ f در دو سرِ آن است. دایره‌های کم‌رنگ خط‌های ترازِ f هستند، با فاصلهٔ ۰٫۳. جمعِ هر مسیرِ بسته‌ای صفر است، حتی اگر حفره را دور بزند.')
 				)}
 			{/if}
 		</p>

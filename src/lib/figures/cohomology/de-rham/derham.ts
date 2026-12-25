@@ -59,7 +59,7 @@ export const gallery: Record<string, GalleryForm> = {
 		get blurb() {
 			return t(
 				'Exact: it is the differential of ½(x² + y²), so every loop integral is zero.',
-				isolateMath('دقیق است: دیفرانسیل ½(x² + y²) است، پس انتگرالش روی هر طوقه صفر می‌شود.')
+				isolateMath('دقیق است: دیفرانسیلِ ½(x² + y²) است، پس انتگرالش دورِ هر حلقه‌ای صفر می‌شود.')
 			);
 		}
 	},
@@ -76,7 +76,7 @@ export const gallery: Record<string, GalleryForm> = {
 		get blurb() {
 			return t(
 				'Not even closed: dω = 2 dx∧dy, so a loop picks up twice the area it encloses.',
-				isolateMath('حتی بسته هم نیست: dω = 2 dx∧dy، پس هر طوقه دو برابرِ مساحتی را که در بر گرفته جمع می‌کند.')
+				isolateMath('حتی بسته هم نیست: dω = 2 dx∧dy، پس هر حلقه دو برابرِ مساحتِ داخلش را جمع می‌کند.')
 			);
 		}
 	},
@@ -98,7 +98,7 @@ export const gallery: Record<string, GalleryForm> = {
 		get blurb() {
 			return t(
 				'Closed but not exact on the punctured plane: loops beside the hole give 0, loops once around it give 2π.',
-				isolateMath('روی صفحهٔ سوراخ‌دار بسته است ولی دقیق نیست: طوقه‌های کنار حفره صفر می‌دهند و طوقه‌هایی که یک بار دورِ آن می‌گردند 2π.')
+				isolateMath('روی صفحهٔ سوراخ‌دار بسته است ولی دقیق نیست: حلقه‌های کنار حفره صفر می‌دهند، ولی حلقه‌ای که یک بار دورش بگردد نه: 2π.')
 			);
 		}
 	},
@@ -133,7 +133,7 @@ export const gallery: Record<string, GalleryForm> = {
 		get blurb() {
 			return t(
 				'A vortex at a and an opposite one at b. Around a: 2π; around b: −2π; around both: 0.',
-				isolateMath('گردابی در a و گردابی وارونه در b. دورِ a مقدارِ 2π به دست می‌آید، دورِ b مقدارِ −2π، و دورِ هر دو صفر.')
+				isolateMath('یک گرداب در a و یک گردابِ برعکس در b. جواب دورِ a می‌شود +2π، دورِ b می‌شود −2π، و دورِ هر دو صفر.')
 			);
 		}
 	},
@@ -163,7 +163,7 @@ export const gallery: Record<string, GalleryForm> = {
 		get blurb() {
 			return t(
 				'Also defined only on the punctured plane, and its arrows leave the hole and come back to it. Yet it is exact, so every loop gives 0.',
-				isolateMath('این هم فقط روی صفحهٔ سوراخ‌دار تعریف شده است و پیکان‌هایش از حفره بیرون می‌آیند و به آن برمی‌گردند. با این همه دقیق است، پس هر طوقه‌ای صفر می‌دهد.')
+				isolateMath('این هم فقط روی صفحهٔ سوراخ‌دار تعریف شده است، و پیکان‌هایش از حفره بیرون می‌آیند و به آن برمی‌گردند. ولی دقیق است، پس هر حلقه‌ای صفر می‌دهد.')
 			);
 		}
 	}
