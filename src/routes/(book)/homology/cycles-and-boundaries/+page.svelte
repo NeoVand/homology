@@ -270,7 +270,7 @@
 	list buildable from the others. In the bow-tie, the five face rims \(f_1, \dots, f_5\) form a basis. Every cycle is a sum of some of them, namely of the
 	rims of the faces it encloses. The outer rim, for instance, is \(f_1 + f_2 + f_3 + f_4 + f_5\), because every inner edge lies on two faces and cancels. And
 	no face rim can be built from the others, since each one has an edge on the outside that belongs to no other: \(ab\) for \(f_1\), \(cd\) for \(f_2\), and
-	so on. So the cycle space of the bow-tie has dimension \(5\), and it contains \(2^5 = 32\) cycles, the empty one included: for each of the five faces,
+	so on. (That five are enough to build <em>every</em> cycle is confirmed by a count further down: Kirchhoff’s formula gives \(12 - 8 + 1 = 5\).) So the cycle space of the bow-tie has dimension \(5\), and it contains \(2^5 = 32\) cycles, the empty one included: for each of the five faces,
 	take its rim or leave it.
 </p>
 
@@ -555,8 +555,10 @@
 	How many holes are there, then? Not one for each class. The patch of Figure 3.1.3 has two empty triangles, and besides the class of the loops that bound it
 	has three more: round \(h_1\), round \(h_2\), and round both. (The “outer rim” is a loop of this last kind.) But a loop around two holes is not a third hole.
 	It is homologous to the sum of a loop around the one and a loop around the other. What we count, therefore, is <em>independent</em> classes: <strong>the
-		number of holes, \(b_1\), is the size of the largest list of cycles in which no sum of one or more of them is a boundary.</strong> For the patch that
-	number is two, the count we found above.
+		number of holes, \(b_1\), is the size of the largest list of cycles in which no sum of one or more of them is a boundary.</strong> For the patch that number is two, the count we found above.
+</p>
+<p>
+	The two ways of counting always agree. To call boundaries nothing is to pass to a <Ref to="foundations/linear-algebra" hash="quotient-spaces">quotient space</Ref>: the space of cycles, with the space of boundaries blurred out. And in a quotient the dimensions subtract. So \(b_1\) is the number of independent cycles minus the number of independent boundaries.
 </p>
 
 <p>Here is the same idea in three dimensions, on the most famous object in the hole debate.</p>
@@ -634,7 +636,7 @@
 	Could there be a third? The last chapter lets us settle that by counting. Cut the torus into triangles, with \(V\) vertices, \(E\) edges and \(F\)
 	triangles. By Kirchhoff there are \(E - V + 1\) independent cycles. The boundaries are built from the \(F\) rims of the triangles, and on a closed surface
 	these rims are not quite independent: all of them together add up to nothing, because every edge is a side of two triangles. No smaller collection does that, because
-	wherever a set of triangles stops, it has a rim. That is one relation, so there are \(F - 1\) independent boundaries, and
+	wherever a set of triangles stops, it has a rim. So the last rim is the sum of all the others and can be left out, while the \(F - 1\) that remain are independent. That makes \(F - 1\) independent boundaries, and
 </p>
 \[ b_1 = (E - V + 1) - (F - 1) = 2 - (V - E + F) = 2 - \chi. \]
 <p>

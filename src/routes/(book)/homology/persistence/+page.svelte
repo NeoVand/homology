@@ -441,7 +441,7 @@
 <h3>Every simplex either creates or destroys</h3>
 
 <p>
-	You have seen a film like this before, in Figure 3.3.9 of <Ref to="homology/homology-groups" />. There each simplex that arrived created one
+	You have seen a film like this before, in Figure 3.3.10 of <Ref to="homology/homology-groups" />. There each simplex that arrived created one
 	class or killed one, and nothing else happened. Here is the reason again, more slowly, because the algorithm of this chapter rests on it.
 </p>
 

@@ -396,7 +396,7 @@
 	</p>
 	\[ c = \sum_{\sigma} a_\sigma\, \sigma, \]
 	<p>
-		one integer coefficient \(a_\sigma\) for each oriented \(k\)-simplex \(\sigma\) of \(K\) (written in increasing order). Chains are added coefficient by
+		one integer coefficient \(a_\sigma\) for each oriented \(k\)-simplex \(\sigma\) of \(K\) (written in increasing order). For the hollow triangle this is just \(a_{01}[0,1] + a_{02}[0,2] + a_{12}[1,2]\), with three whole numbers \(a_{01}, a_{02}, a_{12}\). Chains are added coefficient by
 		coefficient. The set of all \(k\)-chains is written \(C_k(K)\), or \(C_k(K;\Z)\) when we want to stress the integers.
 	</p>
 </Definition>
@@ -475,7 +475,7 @@
 	<p>The boundary of an oriented \(k\)-simplex is</p>
 	\[ \partial[v_0, \dots, v_k] = \sum_{i=0}^{k} (-1)^i\, [v_0, \dots, \hat v_i, \dots, v_k], \]
 	<p>
-		where the hat over \(v_i\) means “leave \(v_i\) out”. The boundary of a chain is defined by \(\partial\big(\sum a_\sigma \sigma\big) = \sum a_\sigma \,
+		where the hat over \(v_i\) means “leave \(v_i\) out”. The factor \((-1)^i\) is only a way to write the alternating signs: <Ref to="prelude/toolkit" hash="powers-of-minus-one">it is</Ref> \(+1\) for \(i = 0, 2, 4, \dots\) and \(-1\) for \(i = 1, 3, 5, \dots\) The boundary of a chain is defined by \(\partial\big(\sum a_\sigma \sigma\big) = \sum a_\sigma \,
 		\partial\sigma\). This gives homomorphisms \(\partial_k\colon C_k(K) \to C_{k-1}(K)\), with \(\partial_0 = 0\).
 	</p>
 </Definition>
@@ -587,8 +587,10 @@
 		</li>
 	</ul>
 	<p>
-		The two signs are opposite, so the two copies of \(\tau_{ji}\) cancel. This happens for every pair \(j \lt  i\), so every term of \(\partial\partial\sigma\)
-		cancels and \(\partial\partial\sigma = 0\).
+		The exponents differ by one, so the two signs are opposite, and the two copies of \(\tau_{ji}\) cancel. This happens for every pair \(j \lt  i\), so every term of \(\partial\partial\sigma\) cancels and \(\partial\partial\sigma = 0\).
+	</p>
+	<p>
+		(Try it on \([0,1,2,3]\), taking away \(1\) and \(3\). First \(3\), which is in position 3 and gives \(-\), then \(1\), in position 1, which gives \(-\): together \(+\). Now the other way: first \(1\), which gives \(-\), and then \(3\), which has moved up to position 2 and gives \(+\): together \(-\). The edge \([0,2]\) comes twice, with opposite signs.)
 	</p>
 </Proof>
 
@@ -712,8 +714,7 @@
 </p>
 \[ \dim(\text{cycles}) = n_k - \rank \partial_k, \qquad \dim(\text{boundaries}) = \rank \partial_{k+1}. \]
 <p>
-	Take the house of Figure 3.2.6. Here \(\partial_1\) has rank \(4\), so the 1-cycles form a space of dimension \(7 - 4 = 3\); \(\partial_2\) has rank \(2\), so the
-	1-boundaries form a space of dimension \(2\). Three independent cycles, two independent boundaries: one hole, the empty triangle in the roof. Computing ranks
+	Take the house of Figure 3.2.6. It has \(5\) vertices and \(7\) edges and is in one piece, so by Kirchhoff’s formula the 1-cycles form a space of dimension \(7 - 5 + 1 = 3\), and \(\partial_1\) has rank \(7 - 3 = 4\). The rims of the two triangles are different and neither is empty, so \(\partial_2\) has rank \(2\), and the 1-boundaries form a space of dimension \(2\). Three independent cycles, two independent boundaries: one hole, the empty triangle in the roof. Computing ranks
 	efficiently, by row reduction, is the business of <Ref to="homology/computing" />.
 </p>
 
@@ -808,7 +809,7 @@
 	</p>
 	\[ \partial\big(p[0,1] + q[1,2] + r[0,2]\big) = -(p + r)[0] + (p - q)[1] + (q + r)[2]. \]
 	<p>
-		This is zero if \(q = p\) and \(r = -p\), and only then. So the 1-cycles are the multiples of the loop \(z = [0,1] + [1,2] - [0,2]\). There are no
+		For this to be zero, all three brackets must be zero. The second says \(q = p\), the first says \(r = -p\), and then the third is \(p - p = 0\) by itself. So the 1-cycles are the multiples of the loop \(z = [0,1] + [1,2] - [0,2]\). There are no
 		2-simplices, so nothing but \(0\) bounds: \(B_1 = 0\).
 	</p>
 	<p>

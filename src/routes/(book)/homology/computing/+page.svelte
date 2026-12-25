@@ -87,7 +87,7 @@
 
 <h2 id="integers">When you cannot divide</h2>
 
-<p>You have met this trouble before, in miniature. At the end of <Ref to="foundations/linear-algebra" hash="smith-normal-form" /> we looked at the \(1\times1\) matrix \((2)\), the map “multiply by 2” or \(x \mapsto 2x\), and it behaved in three different ways, depending on the numbers we fed it. What was a curiosity there will be a hole here, so it deserves a second look.</p>
+<p>You have met this trouble before, in miniature. At the end of <Ref to="foundations/linear-algebra" hash="smith-normal-form" /> we looked at the \(1\times1\) matrix \((2)\), the map “multiply by 2” or \(x \mapsto 2x\), and it behaved in three different ways, depending on the numbers we fed it. What was a curiosity there will be a hole here, so it deserves a second look. (We told impatient readers that they could skip that last section until they needed it. This is the moment: please read it first, for the rest of this chapter stands on it.)</p>
 
 <Figure num="3.4.3" title="One map, three number systems" hint="Switch the number system">
 	<TimesTwo />
@@ -111,7 +111,7 @@
 
 <p>That tool is an old friend too: the Smith normal form of <Ref to="foundations/linear-algebra" hash="smith-normal-form" />. It allows only moves that can be undone without fractions. You may swap two rows or two columns, change the sign of a row or of a column, and add an integer multiple of one row to another row, or of one column to another column. Each move is undone by a move of the same kind, so none of them loses information.</p>
 
-<p>For a boundary matrix these moves have a meaning. The rows of \(\partial_{k+1}\) belong to a basis of \(C_k\), the columns to a basis of \(C_{k+1}\). A row move chooses a new basis of \(C_k\), a column move a new basis of \(C_{k+1}\). The groups and the map stay the same; only our description of them changes. What we may <em>not</em> do is divide a row by \(2\). That would put \(2f\) in the place of a basis chain \(f\), and with whole-number coefficients \(f\) itself could then no longer be written down. This one prohibition protects the information that dividing by \(2\) threw away in Figure 3.4.2.</p>
+<p>For a boundary matrix these moves have a meaning. The rows of \(\partial_{k+1}\) belong to a basis of \(C_k\), the columns to a basis of \(C_{k+1}\). A row move chooses a new basis of \(C_k\), a column move a new basis of \(C_{k+1}\). The groups and the map stay the same; only our description of them changes. (You did this with two generators in <Ref to="foundations/abelian-groups" hash="presentations">the chapter on abelian groups</Ref>.) What we may <em>not</em> do is divide a row by \(2\). That would put \(2f\) in the place of a basis chain \(f\), and with whole-number coefficients \(f\) itself could then no longer be written down. This one prohibition protects the information that dividing by \(2\) threw away in Figure 3.4.2.</p>
 
 <Theorem id="thm-snf" label="Theorem (Smith normal form)">
 	<p>Every integer matrix \(A\) can be brought, by integer row and column operations, to a diagonal matrix</p>
@@ -124,15 +124,15 @@
 <Theorem id="thm-homology-snf" label="Theorem (homology from Smith normal forms)">
 	<p>Let \(r_j = \rank\partial_j\), and let \(d_1, \dots, d_{r_{k+1}}\) be the invariant factors of \(\partial_{k+1}\). Then</p>
 	\[ H_k(K) \;\cong\; \Z^{\,n_k - r_k - r_{k+1}} \;\oplus \bigoplus_{d_i > 1} \Z/d_i . \]
-	<p>Invariant factors equal to \(1\) contribute nothing, and each factor bigger than \(1\) contributes a torsion summand.</p>
+	<p>Invariant factors equal to \(1\) contribute nothing, and each factor bigger than \(1\) contributes a torsion summand. (The large \(\bigoplus\) is to \(\oplus\) what \(\Sigma\) is to \(+\): put together one \(\Z/d_i\) for every \(d_i\) bigger than \(1\).)</p>
 </Theorem>
 
-<p>Why should that be true? In the new bases \(\partial_{k+1}\) says something very simple: \(e_i\) goes to \(d_i f_i\). Where \(d_i = 1\), the chain \(f_i\) itself is a boundary, and nothing is left of it. Where \(d_i > 1\), only the multiples of \(d_i f_i\) are boundaries, and a \(\Z/d_i\) stays behind. The proof has to check two things: that these \(f_i\) are cycles, and that the cycles beyond them make up the free part.</p>
+<p>Why should that be true? In the new bases \(\partial_{k+1}\) says something very simple: \(e_i\) goes to \(d_i f_i\). Where \(d_i = 1\), the chain \(f_i\) itself is a boundary, and nothing is left of it. Where \(d_i > 1\), only the multiples of \(d_i f_i\) are boundaries, and a \(\Z/d_i\) stays behind. The proof has to check two things: that these \(f_i\) are cycles, and that the cycles beyond them make up the free part. If you would rather see such bases \(e_i\) and \(f_i\) first, read the <a href="#six-cells">Klein bottle in six cells</a> below and then come back.</p>
 
 <Proof>
 	<p>Bring \(\partial_{k+1}\) to Smith normal form. In the new bases \(e_1, e_2, \dots\) of \(C_{k+1}\) and \(f_1, f_2, \dots\) of \(C_k\) it reads \(\partial e_i = d_i f_i\) for \(i \le r_{k+1}\), and \(\partial e_i = 0\) for the remaining basis vectors. So the boundaries are \(B_k = \Z d_1 f_1 \oplus \cdots \oplus \Z d_{r} f_{r}\), with \(r = r_{k+1}\).</p>
 	<p><em>First, each \(f_i\) with \(i \le r\) is a cycle.</em> We know that \(d_i\,\partial f_i = \partial(d_i f_i) = \partial\partial e_i = 0\). In \(C_{k-1}\), a free group, a non-zero element cannot become zero when it is multiplied by \(d_i \ge 1\). So \(\partial f_i = 0\).</p>
-	<p><em>Second, the cycles split.</em> Every cycle \(z\) can be written as \(z = (m_1 f_1 + \cdots + m_r f_r) + z'\), where \(z'\) is a combination of the remaining basis vectors \(f_{r+1}, f_{r+2}, \dots\). This \(z'\) is again a cycle, because \(z\) and \(f_1, \dots, f_r\) are. So \(Z_k = \Z f_1 \oplus \cdots \oplus \Z f_r \oplus Z'\), where \(Z'\) is the group of cycles built from \(f_{r+1}, f_{r+2}, \dots\) alone. As a subgroup of a free abelian group, \(Z'\) is free (<Ref to="foundations/abelian-groups" />); call a basis \(g_1, \dots, g_s\). Counting ranks, \(r + s = \rank Z_k = n_k - r_k\), so \(s = n_k - r_k - r_{k+1}\).</p>
+	<p><em>Second, the cycles split.</em> Every cycle \(z\) can be written as \(z = (m_1 f_1 + \cdots + m_r f_r) + z'\), where \(z'\) is a combination of the remaining basis vectors \(f_{r+1}, f_{r+2}, \dots\). This \(z'\) is again a cycle, because \(z\) and \(f_1, \dots, f_r\) are. So \(Z_k = \Z f_1 \oplus \cdots \oplus \Z f_r \oplus Z'\), where \(Z'\) is the group of cycles built from \(f_{r+1}, f_{r+2}, \dots\) alone. As a subgroup of a free abelian group, \(Z'\) is free (<Ref to="foundations/abelian-groups" />); call a basis \(g_1, \dots, g_s\). Counting ranks, \(r + s = \rank Z_k = n_k - r_k\) (the <Ref to="foundations/linear-algebra" hash="thm-smith">Smith normal form</Ref> of \(\partial_k\) says so), so \(s = n_k - r_k - r_{k+1}\).</p>
 	<p><em>Third, divide.</em> The kernel \(Z_k\) and the image \(B_k\) are now written in matching bases, so we can take the quotient one direction at a time:</p>
 	\[ H_k = \frac{Z_k}{B_k} = \frac{\Z f_1 \oplus \cdots \oplus \Z f_r \oplus \Z g_1 \oplus \cdots \oplus \Z g_s}{\Z d_1 f_1 \oplus \cdots \oplus \Z d_r f_r} \cong \Z/d_1 \oplus \cdots \oplus \Z/d_r \oplus \Z^{s}. \]
 	<p>Finally \(\Z/1 = 0\), so only the factors \(d_i > 1\) survive.</p>
@@ -179,6 +179,8 @@
 	<p>In homology every boundary counts as zero. So the first relation says \(c = a + b\). Put that into the second, and \(c + a - b\) becomes \((a + b) + a - b = 2a\). So \(2a\) is zero too, and that is all the two relations tell us:</p>
 	\[ H_1(K) \;\cong\; \frac{\Z a \oplus \Z b \oplus \Z c}{\langle\, a + b - c,\; c + a - b \,\rangle} \;\cong\; \frac{\Z a \oplus \Z b}{\langle 2a \rangle} \;\cong\; \Z \oplus \Z/2, \]
 	<p>with \([b]\) of infinite order and \([a]\) of order two. In degree 2, \(\partial(pL + qU) = (p + q)\,a + (p - q)\,b + (q - p)\,c\), which vanishes only when \(p = q = 0\); so \(H_2(K) = 0\). As a check, \(\partial_2\) has columns \((1, 1, -1)\) and \((1, -1, 1)\), and its Smith normal form has the diagonal \(1, 2\).</p>
+
+	<p>In the words of the theorem: take \(e_1 = L\) and \(e_2 = L + U\) as a new basis of the 2-chains, and \(f_1 = a + b - c\), \(f_2 = a\), \(f_3 = b\) as a new basis of the 1-chains. (It is a basis, because the missing \(c\) is \(f_2 + f_3 - f_1\).) Then \(\partial e_1 = f_1\) and \(\partial e_2 = 2f_2\). The \(1\) removes \(f_1\), the \(2\) leaves a \(\Z/2\) at \(f_2\), and nothing touches \(f_3\), which stays free.</p>
 </Example>
 
 <p>The \(2\) has a picture. Walk round both triangles anticlockwise, and all in all you have walked round the square. The diagonal cancels and the two sides \(b\) cancel, but the bottom and the top, glued with a flip, are now run in the <em>same</em> direction and pile up: \(\partial(L + U) = 2a\). (On the torus the anticlockwise sum is \(L - U\), because there the arrows of \(U\) run clockwise, and its boundary is \(0\).)</p>
@@ -187,7 +189,7 @@
 
 <h3>Where the 2 comes from</h3>
 
-<p>The grid of eighteen triangles tells the same story, and Figure 3.4.5 plays it. Walk round every triangle anticlockwise and add everything up: inside the square each edge is walked twice, in opposite directions, and cancels, and so do the glued left and right sides. But keep an eye on the top row. On the Klein bottle it reads \(0 \to 1 \to 2 \to 0\) just as the bottom row does, so the two copies of the seam add up instead of cancelling:</p>
+<p>The grid of eighteen triangles tells the same story, and Figure 3.4.5 plays it. Walk round every triangle anticlockwise and add everything up: inside the square each edge is walked twice, in opposite directions, and cancels, and so do the glued left and right sides. But keep an eye on the top row. An anticlockwise walk runs along the bottom from left to right, but along the top from right to left. On the Klein bottle that way round the top row reads \(0 \to 1 \to 2 \to 0\), just as the bottom row does, so the two copies of the seam add up instead of cancelling:</p>
 
 \[ \partial\Big(\sum_{t} \pm\, t\Big) = 2a, \qquad a = [0,1] + [1,2] - [0,2]. \]
 
@@ -267,7 +269,7 @@
 
 \[ \partial\Big(\sum_t \varepsilon_t\, t\Big) = 2c \]
 
-<p>for an integer 1-chain \(c\) made of the clashing edges, the <dfn>clash cycle</dfn>. (It is a cycle: \(2\,\partial c = \partial\partial(\cdots) = 0\), so \(\partial c = 0\).) Reversing one triangle \(t\) changes the sum by \(\mp 2t\), so it changes \(c\) by \(\mp\partial t\), a boundary. However you re-orient the triangles, the class \([c] \in H_1(S)\) never changes.</p>
+<p>for an integer 1-chain \(c\) made of the clashing edges, the <dfn>clash cycle</dfn>. (It is a cycle: \(2\,\partial c = \partial\partial(\cdots) = 0\), so \(\partial c = 0\).) Reversing one triangle \(t\) changes the sum by \(-2t\) or \(+2t\), so it changes \(c\) by \(-\partial t\) or \(+\partial t\), a boundary either way. However you re-orient the triangles, the class \([c] \in H_1(S)\) never changes.</p>
 
 <p>On an orientable surface some choice has no clashes, so \([c] = 0\). On a non-orientable surface \([c] \ne 0\). For if \(c = \partial x\), then \(\sum \varepsilon_t t - 2x\) would be a 2-cycle, and all its coefficients would be odd, so it would not be \(0\); the theorem says there is no such cycle. And \(2[c] = [\partial(\cdots)] = 0\). So every non-orientable closed surface has an element of order two in its first homology, and the clash cycle points right at it. Figure 3.4.9 lets you hunt for it by hand.</p>
 
@@ -281,7 +283,7 @@
 </History>
 
 <Warning title="Torsion is not always a twist of orientation">
-	<p>Among closed surfaces, the non-orientable ones have torsion in \(H_1\) and the orientable ones have none. We have just proved the first half. For the second, let \(S\) be orientable with coherent sum \(T\), let \(z\) be a 1-cycle, and suppose that some multiple of it bounds: \(d z = \partial x\). Take an edge and its two triangles, and compare their coefficients in \(x\), each triangle oriented as in \(T\). The difference of the two is, up to sign, the coefficient of \(dz\) on that edge, so it is a multiple of \(d\). Walk from triangle to triangle, and you see that all the coefficients of \(x\) leave the same remainder \(r\) when divided by \(d\). So \(x = rT + d\,y\) for some chain \(y\). Then \(dz = \partial x = d\,\partial y\), because \(\partial T = 0\), and so \(z = \partial y\): the class of \(z\) was zero all along.</p>
+	<p>Among closed surfaces, the non-orientable ones have torsion in \(H_1\) and the orientable ones have none. We have just proved the first half. For the second, let \(S\) be orientable with coherent sum \(T\), let \(z\) be a 1-cycle, and suppose that some multiple of it bounds: \(d z = \partial x\). Take an edge and its two triangles, and compare their coefficients in \(x\), each triangle oriented as in \(T\). The difference of the two is, up to sign, the coefficient of \(dz\) on that edge, so it is a multiple of \(d\). Walk from triangle to triangle, and you see that all the coefficients of \(x\) leave the same remainder \(r\) when divided by \(d\). So every coefficient is \(r\) plus a multiple of \(d\), and \(x = rT + d\,y\) for some chain \(y\). Then \(dz = \partial x = d\,\partial y\), because \(\partial T = 0\), and so \(z = \partial y\): the class of \(z\) was zero all along.</p>
 	<p>Beyond surfaces the link is looser. The three-dimensional projective space \(\RP^3\), a solid ball whose opposite surface points are glued, is orientable, yet \(H_1(\RP^3) \cong \Z/2\). There a twist still hides inside, since \(\RP^3\) contains a projective plane. But the triple-wrapped disk of Figure 3.4.10 has \(H_1 \cong \Z/3\), and nothing in it is glued with a flip: its \(3\) comes from a rim that runs three times around one loop. Poincaré’s explanation of the name was too narrow. The general meaning is the one in the definition: a loop (or a higher cycle) that does not bound, although some multiple of it does.</p>
 </Warning>
 
@@ -349,7 +351,7 @@
 	<li><strong>Good software.</strong> Libraries such as GUDHI and Ripser routinely compute homology and persistent homology of complexes with millions of simplices.</li>
 </ul>
 
-<p>How fast can the linear algebra itself be? The school method multiplies two \(n\times n\) matrices in about \(n^3\) steps, and row reduction takes about as long. Both can be done faster. Let \(\omega\) be the smallest exponent that will do, so that two \(n\times n\) matrices can be multiplied in about \(n^\omega\) steps; then a rank, and with it every Betti number, can be found in about \(n^\omega\) steps too. The school method shows that \(\omega \le 3\). And nobody can manage with fewer than \(n^2\) steps, since the answer alone has \(n^2\) entries. For a long time the hope was that \(\omega = 2\). In October 2026 it was proved that \(\omega \le 9/4\), and in November came the claim that \(\omega\) is exactly \(9/4\). If that is right, the old hope was false; but as of December 2026 we know of no expert outside the team that announced it who has confirmed the claim.</p>
+<p>How fast can the linear algebra itself be? The school method multiplies two \(n\times n\) matrices in about \(n^3\) steps, and row reduction takes about as long. Both can be done faster. Let \(\omega\) be the smallest exponent that will do, so that two \(n\times n\) matrices can be multiplied in about \(n^\omega\) steps; then a rank, and with it every Betti number, can be found in about \(n^\omega\) steps too. The school method shows that \(\omega \le 3\). And nobody can manage with fewer than \(n^2\) steps, since the answer alone has \(n^2\) entries. For a long time the hope was that \(\omega = 2\). (An exponent need not be a whole number: \(n^{9/4}\) lies between \(n^2\) and \(n^3\), much nearer to the first.) In October 2026 it was proved that \(\omega \le 9/4\), and in November came the claim that \(\omega\) is exactly \(9/4\). If that is right, the old hope was false; but as of December 2026 we know of no expert outside the team that announced it who has confirmed the claim.</p>
 
 <Conjecture k="matrix-multiplication">
 	<p>
@@ -415,7 +417,7 @@
 <Exercise level={3} title="Punctured surfaces">
 	<p>Remove the single triangle \([0,1,4]\) from the torus grid, and separately from the Klein bottle grid. Predict the homology of both results before you check it in the calculator. What happened to the Klein bottle’s torsion?</p>
 	{#snippet solution()}
-		<p>Both become \(\Z, \Z^2, 0\). When we remove an open triangle from a closed surface, what is left is a surface with one boundary circle, and here it deformation retracts onto a wedge of two circles, the edges \(a\) and \(b\) of the square. So \(H_2\) becomes \(0\), and the Klein bottle loses its torsion: the relation \(2a = \partial(\sum \pm t)\) needed <em>all</em> eighteen triangles, and with one missing, the boundary of the remaining seventeen also contains the rim of the hole. The torsion was a property of the whole closed surface, not of any small piece of it.</p>
+		<p>Both become \(\Z, \Z^2, 0\). When we remove an open triangle from a closed surface, what is left is a surface with one boundary circle, and here it deformation retracts onto a wedge of two circles, the edges \(a\) and \(b\) of the square. (That homology does not notice such a retraction is proved in <Ref to="homology/invariance" />.) So \(H_2\) becomes \(0\), and the Klein bottle loses its torsion: the relation \(2a = \partial(\sum \pm t)\) needed <em>all</em> eighteen triangles, and with one missing, the boundary of the remaining seventeen also contains the rim of the hole. The torsion was a property of the whole closed surface, not of any small piece of it.</p>
 	{/snippet}
 </Exercise>
 
