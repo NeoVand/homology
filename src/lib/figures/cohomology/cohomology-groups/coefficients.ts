@@ -15,14 +15,14 @@ export interface SpaceEntry {
 }
 
 export const spaces: SpaceEntry[] = [
-	{ id: 'circle', label: 'Circle', labelFa: 'دایره', make: () => ex.circle(3), note: 'one loop', noteFa: 'یک طوقه' },
-	{ id: 'figureEight', label: 'Figure eight', labelFa: 'هشت لاتین', make: ex.figureEight, note: 'two loops joined at a point', noteFa: 'دو طوقه که در یک نقطه به هم رسیده‌اند' },
-	{ id: 'sphere', label: 'Sphere', labelFa: 'کره', make: ex.sphereTetra, note: 'one enclosed void', noteFa: 'یک کاواک در میانش' },
-	{ id: 'torus', label: 'Torus', labelFa: 'چنبره', make: ex.torus7, note: 'orientable, two loops and a void', noteFa: 'جهت‌پذیر، دو طوقه و یک کاواک' },
-	{ id: 'genus2', label: 'Genus 2', labelFa: 'رویهٔ گونهٔ ۲', make: ex.genus2, note: 'two handles', noteFa: 'دو دسته' },
-	{ id: 'mobius', label: 'Möbius band', labelFa: 'نوار موبیوس', make: ex.mobius5, note: 'one-sided, with boundary', noteFa: 'یک‌رویه، مرزدار' },
-	{ id: 'klein', label: 'Klein bottle', labelFa: 'بطری کلاین', make: () => ex.kleinGrid(3, 3), note: 'one-sided, closed', noteFa: 'یک‌رویه، بسته' },
-	{ id: 'rp2', label: 'Projective plane', labelFa: 'صفحهٔ تصویری', make: ex.projectivePlane6, note: 'one-sided, closed', noteFa: 'یک‌رویه، بسته' }
+	{ id: 'circle', label: 'Circle', labelFa: 'دایره', make: () => ex.circle(3), note: 'one loop', noteFa: 'یک حلقه' },
+	{ id: 'figureEight', label: 'Figure eight', labelFa: 'هشت لاتین', make: ex.figureEight, note: 'two loops joined at a point', noteFa: 'دو حلقه که در یک نقطه به هم می‌رسند' },
+	{ id: 'sphere', label: 'Sphere', labelFa: 'کره', make: ex.sphereTetra, note: 'one enclosed void', noteFa: 'یک محفظه در داخلش' },
+	{ id: 'torus', label: 'Torus', labelFa: 'چنبره', make: ex.torus7, note: 'orientable, two loops and a void', noteFa: 'جهت‌پذیر، با دو حلقه و یک محفظه' },
+	{ id: 'genus2', label: 'Genus 2', labelFa: 'سطحِ گونهٔ ۲', make: ex.genus2, note: 'two handles', noteFa: 'دو دسته' },
+	{ id: 'mobius', label: 'Möbius band', labelFa: 'نوار موبیوس', make: ex.mobius5, note: 'one-sided, with boundary', noteFa: 'یک‌رو، با لبه' },
+	{ id: 'klein', label: 'Klein bottle', labelFa: 'بطری کلاین', make: () => ex.kleinGrid(3, 3), note: 'one-sided, closed', noteFa: 'یک‌رو و بسته' },
+	{ id: 'rp2', label: 'Projective plane', labelFa: 'صفحهٔ تصویری', make: ex.projectivePlane6, note: 'one-sided, closed', noteFa: 'یک‌رو و بسته' }
 ];
 
 export interface Cell {

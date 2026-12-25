@@ -17,7 +17,7 @@
 		t('H⁰ and H¹', isolateMath('H⁰ و H¹')),
 		'H² = ℤ/2',
 		t('The shift', 'جابه‌جاییِ تاب'),
-		t('With ℤ/2 coefficients', `با ضرایب ${isolateMath('ℤ/2')}`)
+		t('With ℤ/2 coefficients', `با ضرایبِ ${isolateMath('ℤ/2')}`)
 	]);
 
 	const x0 = 74;
@@ -45,7 +45,7 @@
 
 <div class="ts">
 	<div class="pic">
-		<Svg viewBox="30 0 300 280" maxHeight={300} label={t('The projective plane as a square with opposite sides glued with a twist, cut into two triangles', 'صفحهٔ تصویری: مربعی که ضلع‌های روبه‌رویش با پیچ‌خوردگی به هم چسبیده‌اند، بریده به دو مثلث')}>
+		<Svg viewBox="30 0 300 280" maxHeight={300} label={t('The projective plane as a square with opposite sides glued with a twist, cut into two triangles', 'صفحهٔ تصویری: مربعی که ضلع‌های روبه‌رویش با تاب به هم چسبیده‌اند، بریده به دو مثلث')}>
 			<GluingSquare
 				preset="rp2"
 				x={x0}
@@ -105,39 +105,39 @@
 		{#if isFa()}
 			{#if step === 0}
 				<p>
-					ضلع‌های روبه‌روی یک مربع را با پیچ‌خوردگی به هم بچسبانید: \(a\) به \(a\) و \(b\) به \(b\)، پیکان روی پیکان. از گوشه‌ها دو رأس
-					می‌ماند، \(v\) و \(w\)؛ یال‌ها \(a\) و \(b\) هستند (از \(v\) به \(w\)) و قطرِ \(c\) (از \(w\) به \(w\))؛ و دو مثلث داریم با
+					ضلع‌های روبه‌روی یک مربع را با تاب به هم بچسبانید: \(a\) به \(a\) و \(b\) به \(b\)، طوری که پیکان‌ها روی هم بیفتند. چهار گوشه دو رأس می‌شوند،
+					\(v\) و \(w\). یال‌ها \(a\) و \(b\) هستند (از \(v\) به \(w\)) و قطرِ \(c\) (از \(w\) به \(w\)). مرزِ دو مثلث این است:
 				</p>
 				<p class="eq">\(\partial T_1 = a - b + c, \qquad \partial T_2 = -a + b + c.\)</p>
 			{:else if step === 1}
 				<p>
-					مرزِ هیچ ترکیبی از \(T_1\) و \(T_2\) صفر نیست، پس \(H_2 = 0\). دورهای درجهٔ \(1\) ترکیب‌های \(c\) و \(a - b\) هستند، و \(\partial T_1\)
-					می‌گوید \(a - b\) با \(-c\) همولوگ است. پس \(c\) گروه \(H_1\) را تولید می‌کند؛ و چون \(\partial(T_1 + T_2) = 2c\)، دو برابرِ \(c\) مرز است، ولی
-					خودِ \(c\) مرز نیست. نتیجه: \(H_1 = \Z/2\).
+					مرزِ هیچ ترکیبی از \(T_1\) و \(T_2\) صفر نیست، جز خودِ صفر، پس \(H_2 = 0\). دورهای درجهٔ ۱ ترکیب‌های \(c\) و \(a - b\) هستند، و از \(\partial T_1\)
+					معلوم می‌شود که \(a - b\) با \(-c\) همولوگ است. پس \(H_1\) را \(c\) تولید می‌کند. حالا \(\partial(T_1 + T_2) = 2c\)، پس دوبرابرِ \(c\) مرز است، ولی خودِ \(c\) مرز
+					نیست. نتیجه: \(H_1 = \Z/2\).
 				</p>
 			{:else if step === 2}
 				<p>
-					برای اینکه \(\varphi\) یک \(1\)-هم‌دور باشد باید \(\varphi(a) - \varphi(b) + \varphi(c) = 0\) و \(-\varphi(a) + \varphi(b) + \varphi(c) = 0\). جمعشان
-					می‌شود \(2\varphi(c) = 0\)، پس در \(\Z\) داریم \(\varphi(c) = 0\) و \(\varphi(a) = \varphi(b)\). این‌ها درست همان هم‌مرزهای
-					\(\delta f = (s, s, 0)\) هستند، با \(s = f(w) - f(v)\). پس \(H^0 = \Z\) و \(H^1 = 0\): هیچ اندازه‌گیری‌ای با عدد صحیح طوقهٔ پیچ‌خورده را نمی‌بیند.
+					\(\varphi\) وقتی ۱-هم‌دور است که \(\varphi(a) - \varphi(b) + \varphi(c) = 0\) و \(-\varphi(a) + \varphi(b) + \varphi(c) = 0\). جمعشان
+					می‌شود \(2\varphi(c) = 0\)، پس در \(\Z\) داریم \(\varphi(c) = 0\) و \(\varphi(a) = \varphi(b)\). این‌ها همان هم‌مرزهای
+					\(\delta f = (s, s, 0)\) هستند، با \(s = f(w) - f(v)\). پس \(H^0 = \Z\) و \(H^1 = 0\): هیچ اندازه‌گیریِ صحیحی حلقهٔ تابدار را نمی‌بیند.
 				</p>
 			{:else if step === 3}
 				<p>
-					هر \(2\)-هم‌زنجیر جفتی \((p, q)\) از مقدارها روی \(T_1\) و \(T_2\) است. هر هم‌مرزِ \(\delta\varphi\) به شکلِ
-					\((x - y + z,\; -x + y + z)\) است و مجموعِ دو مقدارش، \(2z\)، همیشه زوج. هر جفتی که در آن \(p + q\) زوج باشد به دست می‌آید، و زوجیتِ \(p + q\) را هم
+					هر ۲-هم‌زنجیر جفتِ \((p, q)\) است، یعنی مقدارهایش روی \(T_1\) و \(T_2\). هم‌مرزِ \(\delta\varphi\) می‌شود
+					\((x - y + z,\; -x + y + z)\)، و جمعِ دو عددش، \(2z\)، همیشه زوج است. به هر جفتی که \(p + q\) در آن زوج باشد می‌شود رسید، ولی زوج یا فرد بودنِ \(p + q\) را
 					نمی‌شود عوض کرد:
 				</p>
 				<p class="eq">\(H^2 = \Z^2 / \im \delta_1 \cong \Z/2,\)</p>
 				<p class="eq">\([(p, q)] \mapsto p + q \bmod 2.\)</p>
 			{:else if step === 4}
 				<p>
-					همان یک \(2\) هر دو کار را کرده است. در همولوژی، در \(\partial_2\) نشسته است و در \(H_1\) تاب می‌سازد؛ ترانهاده که بگیریم، در \(\delta_1\)
-					نشسته است و در \(H^2\) تاب می‌سازد. به‌طور کلی، بخش‌های آزادِ \(H_k\) و \(H^k\) یکی‌اند، و تابِ \(H_{k-1}\) یک درجه بالا می‌رود و به \(H^k\) می‌رسد.
+					هر دو کار را همان یک \(2\) کرده است. در همولوژی در \(\partial_2\) می‌نشیند و در \(H_1\) تاب می‌سازد؛ ترانهاده که بگیریم، در \(\delta_1\)
+					می‌نشیند و در \(H^2\) تاب می‌سازد. در حالت کلی قسمتِ آزادِ \(H_k\) و \(H^k\) یکی است، و تابِ \(H_{k-1}\) یک درجه بالا می‌رود و به \(H^k\) می‌رسد.
 				</p>
 			{:else}
 				<p>
-					با ضرایب \(\Z/2\)، معادلهٔ \(2\varphi(c) = 0\) برای هر \(\varphi(c)\) برقرار است. پس \(\varphi = (1, 0, 1)\) هم‌دوری است که هم‌مرز نیست:
-					\(H^1(\RP^2; \Z/2) = \Z/2\). همهٔ گروه‌ها \(\Z/2\) می‌شوند، هم در همولوژی و هم در کوهمولوژی.
+					با ضرایبِ \(\Z/2\)، تساویِ \(2\varphi(c) = 0\) برای هر \(\varphi(c)\) درست است. پس \(\varphi = (1, 0, 1)\) هم‌دوری است که هم‌مرز نیست:
+					\(H^1(\RP^2; \Z/2) = \Z/2\). همهٔ گروه‌ها \(\Z/2\) می‌شوند، چه در همولوژی و چه در کوهمولوژی.
 				</p>
 			{/if}
 		{:else}
@@ -150,14 +150,14 @@
 				<p class="eq">\(\partial T_1 = a - b + c, \qquad \partial T_2 = -a + b + c.\)</p>
 			{:else if step === 1}
 				<p>
-					No combination of \(T_1, T_2\) has boundary \(0\), so \(H_2 = 0\). The cycles in degree 1 are the combinations of \(c\) and \(a - b\), and
+					No combination of \(T_1, T_2\) except \(0\) has boundary \(0\), so \(H_2 = 0\). The cycles in degree 1 are the combinations of \(c\) and \(a - b\), and
 					\(\partial T_1\) says that \(a - b\) is homologous to \(-c\). So \(c\) generates \(H_1\); and since \(\partial(T_1 + T_2) = 2c\), twice \(c\)
 					bounds, while \(c\) itself does not. That gives \(H_1 = \Z/2\).
 				</p>
 			{:else if step === 2}
 				<p>
 					A 1-cocycle \(\varphi\) needs \(\varphi(a) - \varphi(b) + \varphi(c) = 0\) and \(-\varphi(a) + \varphi(b) + \varphi(c) = 0\). Adding:
-					\(2\varphi(c) = 0\), so in \(\Z\) we get \(\varphi(c) = 0\) and \(\varphi(a) = \varphi(b)\). Those are exactly the coboundaries
+					\(2\varphi(c) = 0\), so in \(\Z\) we get \(\varphi(c) = 0\) and \(\varphi(a) = \varphi(b)\). These are the coboundaries
 					\(\delta f = (s, s, 0)\) with \(s = f(w) - f(v)\). So \(H^0 = \Z\) and \(H^1 = 0\): no integer measurement can see the twisted loop.
 				</p>
 			{:else if step === 3}

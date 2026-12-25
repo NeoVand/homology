@@ -113,7 +113,7 @@
 		maxHeight={340}
 		label={t(
 			'A map from a circle X to a circle Y that wraps around k times; chains are pushed forward from X to Y, and a fence on Y is pulled back to X',
-			'نگاشتی از دایرهٔ X به دایرهٔ Y که k بار دورش می‌پیچد؛ زنجیرها از X به Y پیش رانده می‌شوند و پرچینِ روی Y به X پس کشیده می‌شود'
+			'نگاشتی از دایرهٔ X به دایرهٔ Y که k بار دورش می‌پیچد؛ زنجیرها از X به Y جلو می‌روند و پرچینِ روی Y به X برمی‌گردد'
 		)}
 	>
 		<!-- the two circles, named at their centres -->
@@ -126,9 +126,9 @@
 		<path d="M 266 140 C 302 112, 338 112, 374 140" class="arr gold" marker-end="url(#arrow-gold)" />
 		<SvgTeX x={320} y={72 - 6 * (kz - 1)} tex={`f(z) = z^{${k}}`} size={16 * kz} color="var(--gold-bright)" w={140 * kz} h={28 * kz} />
 		<!-- on a phone the two captions sit above and below the whole drawing, where there is room for larger text -->
-		<text x="320" y={kz > 1.2 ? 24 : 100} class="mini" class:big={kz > 1.2}>{t('chains push forward', 'زنجیرها پیش رانده می‌شوند')}</text>
+		<text x="320" y={kz > 1.2 ? 24 : 100} class="mini" class:big={kz > 1.2}>{t('chains push forward', 'زنجیرها جلو می‌روند')}</text>
 		<path d="M 374 212 C 338 240, 302 240, 266 212" class="arr teal" marker-end="url(#arrow-teal)" />
-		<text x="320" y={kz > 1.2 ? 352 : 258} class="mini" class:big={kz > 1.2}>{t('measurements pull back', 'اندازه‌گیری‌ها پس کشیده می‌شوند')}</text>
+		<text x="320" y={kz > 1.2 ? 352 : 258} class="mini" class:big={kz > 1.2}>{t('measurements pull back', 'اندازه‌گیری‌ها برمی‌گردند')}</text>
 		<SvgTeX x={320} y={282 + 2 * (kz - 1)} tex={'f^{*}'} size={17 * kz} color="var(--teal)" w={60 * kz} h={28 * kz} />
 
 		<!-- the pulled-back fences on X, each with the sign of its crossing -->
@@ -147,7 +147,7 @@
 			class="handle"
 			role="slider"
 			tabindex="0"
-			aria-label={t('Position of the fence on Y, in degrees', 'جای پرچین روی Y، به درجه')}
+			aria-label={t('Position of the fence on Y, in degrees', 'جای پرچین روی Y، برحسبِ درجه')}
 			aria-valuenow={Math.round((fenceAngle * 180) / Math.PI)}
 			onpointerdown={down}
 			onpointermove={move}
@@ -166,7 +166,7 @@
 </div>
 <Controls>
 	<div class="row">
-		<span class="ui lbl">{t('How many times round: k', 'تعداد دورها: k')}</span>
+		<span class="ui lbl">{t('How many times round: k', 'چند بار دور بزند: k')}</span>
 		<Segmented
 			bind:value={k}
 			options={[
@@ -176,9 +176,9 @@
 				{ value: 2, label: '2' },
 				{ value: 3, label: '3' }
 			]}
-			label={t('How many times the map wraps', 'نگاشت چند بار می‌پیچد')}
+			label={t('How many times the map wraps', 'نگاشت چند بار دور می‌پیچد')}
 		/>
-		<Toggle bind:checked={playing} label={t('Move the point', 'حرکتِ نقطه')} />
+		<Toggle bind:checked={playing} label={t('Move the point', 'نقطه راه بیفتد')} />
 	</div>
 	<div class="read">
 		<span class="gold"><TeX tex={fwd} /></span>

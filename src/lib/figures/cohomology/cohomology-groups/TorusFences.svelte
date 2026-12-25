@@ -56,17 +56,17 @@
 	const loopWords = $derived(
 		{
 			a: t('once round the tube', 'یک بار دورِ لوله'),
-			b: t('once round the hole', 'یک بار دورِ حفره'),
-			ab: t('once round the tube and once round the hole', 'یک بار دورِ لوله و یک بار دورِ حفره'),
-			'2a-b': t('twice round the tube, and once round the hole against the arrows of b', 'دو بار دورِ لوله، و یک بار دورِ حفره در خلاف جهت پیکان‌های b'),
-			small: t('round a little disk, which it bounds', 'گردِ قرصی کوچک، که خودش مرز آن است')
+			b: t('once round the hole', 'یک بار دورِ سوراخ'),
+			ab: t('once round the tube and once round the hole', 'یک بار دورِ لوله و یک بار دورِ سوراخ'),
+			'2a-b': t('twice round the tube, and once round the hole against the arrows of b', 'دو بار دورِ لوله، و یک بار دورِ سوراخ برخلافِ جهتِ پیکان‌های b'),
+			small: t('round a little disk, which it bounds', 'دورِ یک قرصِ کوچک، که حلقه مرزِ آن است')
 		}[loop]
 	);
 	const fenceWords = $derived(
 		{
-			alpha: t('α runs round the hole, and counts trips round the tube.', 'پرچین α دورِ حفره کشیده شده و دورهای لوله را می‌شمارد.'),
-			beta: t('β runs round the tube, and counts trips round the hole.', 'پرچین β دورِ لوله کشیده شده و دورهای حفره را می‌شمارد.'),
-			small: t('This fence encloses a disk: whatever goes in must come out.', 'این پرچین گردِ یک قرص است: هر چه وارد شود، ناچار بیرون هم می‌آید.')
+			alpha: t('α runs round the hole, and counts trips round the tube.', 'پرچینِ α دورِ سوراخ می‌گردد و دورهای دورِ لوله را می‌شمارد.'),
+			beta: t('β runs round the tube, and counts trips round the hole.', 'پرچینِ β دورِ لوله می‌گردد و دورهای دورِ سوراخ را می‌شمارد.'),
+			small: t('This fence encloses a disk: whatever goes in must come out.', 'این پرچین دورِ یک قرص است: هر حلقه‌ای که داخل برود باید بیرون هم بیاید.')
 		}[fence]
 	);
 
@@ -301,7 +301,7 @@
 			controls={{ zoom: false }}
 			label={t(
 				'A torus with a glowing fence standing on it and a violet loop. The number of times the loop crosses the fence, counted with sign, is the value of the cocycle on the loop.',
-				'چنبره‌ای که پرچینی درخشان روی آن ایستاده و طوقه‌ای بنفش رویش کشیده شده است. تعداد عبورهای طوقه از پرچین، با حساب علامت، مقدار هم‌دور روی طوقه است.'
+				'چنبره‌ای که یک پرچینِ درخشان رویش ایستاده و یک حلقهٔ بنفش رویش کشیده شده است. تعداد دفعه‌هایی که حلقه از پرچین رد می‌شود، با علامت، مقدارِ هم‌دور روی حلقه است.'
 			)}
 		/>
 	</div>
@@ -309,7 +309,7 @@
 		<Svg
 			viewBox="0 0 300 278"
 			maxHeight={340}
-			label={t('The same fence and the same loop on the square whose opposite sides are glued', 'همان پرچین و همان طوقه روی مربعی که ضلع‌های روبه‌رویش به هم چسبیده‌اند')}
+			label={t('The same fence and the same loop on the square whose opposite sides are glued', 'همان پرچین و همان حلقه، روی مربعی که ضلع‌های روبه‌رویش به هم چسبیده‌اند')}
 		>
 			<GluingSquare preset="torus" x={X0} y={Y0} size={S} />
 			{#if fence !== 'small' && wiggle > 0.02}
@@ -323,7 +323,7 @@
 				class="loop"
 				role="slider"
 				tabindex="0"
-				aria-label={t('The loop: slide it with the arrow keys', 'طوقه: با کلیدهای جهت جابه‌جا می‌شود')}
+				aria-label={t('The loop: slide it with the arrow keys', 'حلقه: با کلیدهای جهت‌دار جابه‌جایش کنید')}
 				aria-valuenow={total}
 				onpointerdown={down}
 				onpointermove={move}
@@ -360,15 +360,15 @@
 		<Segmented
 			bind:value={fence}
 			options={[
-				{ value: 'alpha', label: t('α, parallel to b', 'α، موازی b') },
-				{ value: 'beta', label: t('β, parallel to a', 'β، موازی a') },
-				{ value: 'small', label: t('round a disk', 'گردِ یک قرص') }
+				{ value: 'alpha', label: t('α, parallel to b', 'α، موازیِ b') },
+				{ value: 'beta', label: t('β, parallel to a', 'β، موازیِ a') },
+				{ value: 'small', label: t('round a disk', 'دورِ یک قرص') }
 			]}
 			label={t('Which fence', 'کدام پرچین')}
 		/>
 	</div>
 	<div class="row">
-		<span class="lbl ui">{t('Loop', 'طوقه')}</span>
+		<span class="lbl ui">{t('Loop', 'حلقه')}</span>
 		<Segmented
 			bind:value={loop}
 			options={[
@@ -376,9 +376,9 @@
 				{ value: 'b', label: 'b' },
 				{ value: 'ab', label: 'a + b' },
 				{ value: '2a-b', label: '2a − b' },
-				{ value: 'small', label: t('a small loop', 'طوقه‌ای کوچک') }
+				{ value: 'small', label: t('a small loop', 'یک حلقهٔ کوچک') }
 			]}
-			label={t('Which loop', 'کدام طوقه')}
+			label={t('Which loop', 'کدام حلقه')}
 			onchange={() => (off = [0, 0])}
 		/>
 	</div>
@@ -386,10 +386,10 @@
 		<div class="row">
 			<Timeline
 				bind:value={wiggle}
-				from={t('straight', 'راست')}
-				to={t('wiggled', 'پیچ‌وتاب‌دار')}
+				from={t('straight', 'صاف')}
+				to={t('wiggled', 'پُرپیچ‌وتاب')}
 				duration={3}
-				label={t('Wiggling the fence (adding a coboundary)', 'پیچ‌وتاب دادن به پرچین (افزودن یک هم‌مرز)')}
+				label={t('Wiggling the fence (adding a coboundary)', 'پیچ‌وتاب دادن به پرچین (یک هم‌مرز اضافه می‌شود)')}
 			/>
 		</div>
 	{/if}

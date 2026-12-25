@@ -84,7 +84,7 @@
 </Controls>
 <div class="md">
 	<div class="pic">
-		<Svg viewBox="30 14 340 280" maxHeight={300} label={t('Two triangles sharing an edge', 'دو مثلث با یک یال مشترک')}>
+		<Svg viewBox="30 14 340 280" maxHeight={300} label={t('Two triangles sharing an edge', 'دو مثلث که یک یالِ مشترک دارند')}>
 			<OGraphView
 				{pos}
 				{edges}
@@ -112,14 +112,14 @@
 		</Svg>
 		<p class="note ui">
 			{k === 0
-				? t('Tap a vertex to put a 1 on it: its coboundary is ±1 on the edges it is a face of.', 'روی یک رأس بزنید تا مقدارش ۱ شود: هم‌مرزش روی یال‌هایی که این رأس وجهشان است، ۱ یا منفیِ ۱ می‌شود.')
-				: t('Tap an edge to put a 1 on it: its coboundary is ±1 on the triangles it is a face of.', 'روی یک یال بزنید تا مقدارش ۱ شود: هم‌مرزش روی مثلث‌هایی که این یال وجهشان است، ۱ یا منفیِ ۱ می‌شود.')}
+				? t('Tap a vertex to put a 1 on it: its coboundary is ±1 on the edges it is a face of.', 'روی یک رأس بزنید تا رویش ۱ بگذارید: هم‌مرزش روی یال‌هایی که به این رأس می‌رسند ۱ یا منفی ۱ است.')
+				: t('Tap an edge to put a 1 on it: its coboundary is ±1 on the triangles it is a face of.', 'روی یک یال بزنید تا رویش ۱ بگذارید: هم‌مرزش روی مثلث‌هایی که این یال را دارند ۱ یا منفی ۱ است.')}
 		</p>
 		<div class="unit"><TeX tex={unitTeX} /></div>
 	</div>
 	<div class="mats">
 		<div class="mat">
-			<div class="mtitle ui">{t('Boundary', 'مرز')} <TeX tex={`\\partial_${k + 1}`} />{t(': columns list faces', ': ستون‌ها وجه‌ها را فهرست می‌کنند')}</div>
+			<div class="mtitle ui">{t('Boundary', 'مرز')} <TeX tex={`\\partial_${k + 1}`} />{t(': columns list faces', ': وجه‌ها را در ستون‌ها بخوانید')}</div>
 			<MatrixView
 				M={D}
 				rowLabels={rowsK}
@@ -130,7 +130,7 @@
 			/>
 		</div>
 		<div class="mat">
-			<div class="mtitle ui">{t('Coboundary', 'هم‌مرز')} <TeX tex={`\\delta_${k} = \\partial_${k + 1}^{\\mathsf T}`} />{t(': rows list faces', ': سطرها وجه‌ها را فهرست می‌کنند')}</div>
+			<div class="mtitle ui">{t('Coboundary', 'هم‌مرز')} <TeX tex={`\\delta_${k} = \\partial_${k + 1}^{\\mathsf T}`} />{t(': rows list faces', ': وجه‌ها را در سطرها بخوانید')}</div>
 			<MatrixView
 				M={Dt}
 				rowLabels={rowsK1}

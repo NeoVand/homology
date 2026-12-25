@@ -41,7 +41,7 @@
 <div class="ct">
 	<div class="meta ui">
 		<span class="nm">{t(S.label, S.labelFa)}</span>
-		<span class="note">{t(S.note, S.noteFa)} · {t('a triangulation with', 'یک مثلث‌بندی با')} {count} · {isolateMath(`χ = ${minus(K.eulerCharacteristic())}`)}</span>
+		<span class="note">{t(S.note, S.noteFa)} · {t('a triangulation with', 'مثلث‌بندی با')} {count} · {isolateMath(`χ = ${minus(K.eulerCharacteristic())}`)}</span>
 	</div>
 	<div class="table-wrap">
 		<table>
@@ -68,12 +68,12 @@
 	<p class="foot ui">
 		{#if isFa()}
 			{#if shift >= 0}
-				<span class="rose">تاب:</span> <TeX tex={torTeX} /> که در همولوژی در درجهٔ {num(shift)} بود، در کوهمولوژی با ضرایب صحیح در درجهٔ {num(shift + 1)} پیدا می‌شود؛ بخش‌های آزاد درجه به
-				درجه یکی‌اند.
+				<span class="rose">تاب:</span> <TeX tex={torTeX} /> که در همولوژی در درجهٔ {num(shift)} بود، در کوهمولوژیِ صحیح در درجهٔ {num(shift + 1)} پیدایش می‌شود؛ قسمت‌های آزاد در
+				هر درجه یکی‌اند.
 			{:else}
-				تابی در کار نیست: در هر درجه، کوهمولوژی با ضرایب صحیح با همولوژی یک‌ریخت است.
+				تاب نداریم: کوهمولوژیِ صحیح در هر درجه با همولوژی یک‌ریخت است.
 			{/if}
-			مشخصهٔ اویلر از روی بُعدهای حقیقی: <TeX tex={chiTeX} />، همان <span class="nw">\(V - E + F\)</span>.
+			مشخصهٔ اویلر از روی بُعدهای حقیقی: <TeX tex={chiTeX} />، یعنی همان <span class="nw">\(V - E + F\)</span>.
 		{:else}
 			{#if shift >= 0}
 				<span class="rose">Torsion:</span> the <TeX tex={torTeX} /> in homology degree {shift} reappears in integer cohomology degree

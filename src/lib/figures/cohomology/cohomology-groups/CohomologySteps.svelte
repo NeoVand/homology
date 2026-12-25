@@ -23,8 +23,8 @@
 			? [
 					t('The cochains', 'هم‌زنجیرها'),
 					t('δ₀ as a matrix', `${isolateMath('δ₀')} به شکل ماتریس`),
-					t('H⁰: the constants', `${isolateMath('H⁰')}: ثابت‌ها`),
-					t('Every 1-cochain is a cocycle', 'هر ۱-هم‌زنجیر هم‌دور است'),
+					t('H⁰: the constants', `${isolateMath('H⁰')}: تابع‌های ثابت`),
+					t('Every 1-cochain is a cocycle', 'هر ۱-هم‌زنجیری هم‌دور است'),
 					t('The coboundaries', 'هم‌مرزها'),
 					'H¹ ≅ ℤ'
 				]
@@ -105,7 +105,7 @@
 <div class="steps">
 	<div class="pic">
 		{#if which === 'circle'}
-			<Svg viewBox="40 20 320 260" maxHeight={300} label={t('A hollow triangle: the circle as a simplicial complex', 'یک مثلث توخالی: دایره در قالب همبافت سادکی')}>
+			<Svg viewBox="40 20 320 260" maxHeight={300} label={t('A hollow triangle: the circle as a simplicial complex', 'مثلث توخالی: دایره به شکلِ همبافت سادکی')}>
 				{#each cEdges as [a, b], e (e)}
 					{@const A = cp[a]}
 					{@const B = cp[b]}
@@ -136,7 +136,7 @@
 				{/each}
 			</Svg>
 		{:else}
-			<Svg viewBox="40 0 320 300" maxHeight={300} label={t('The torus as a square with one vertex, three edges and two triangles', 'چنبره به شکل مربعی با یک رأس، سه یال و دو مثلث')}>
+			<Svg viewBox="40 0 320 300" maxHeight={300} label={t('The torus as a square with one vertex, three edges and two triangles', 'چنبره به شکلِ مربعی با یک رأس، سه یال و دو مثلث')}>
 				<GluingSquare preset="torus" x={x0} y={y0} size={S} fill={false} />
 				<!-- triangles -->
 				<polygon points="{BL.join(',')} {x0 + S},{y0 + S} {TR.join(',')}" class="tri" class:on={step === 5} />
@@ -168,64 +168,64 @@
 			{#if which === 'circle'}
 				{#if step === 0}
 					<p>
-						مثلث توخالی سه رأس دارد و سه یال، و هیچ مثلثِ پُری ندارد. هر \(0\)-هم‌زنجیر سه عدد است، \(f_0, f_1, f_2\)؛ هر \(1\)-هم‌زنجیر هم سه
-						عدد، \(\psi_{01}, \psi_{02}, \psi_{12}\)؛ و \(2\)-هم‌زنجیری در کار نیست:
+						مثلث توخالی سه رأس و سه یال دارد و مثلثِ پُر ندارد. هر ۰-هم‌زنجیر سه عدد است، \(f_0, f_1, f_2\)، و هر ۱-هم‌زنجیر هم سه عدد،
+						\(\psi_{01}, \psi_{02}, \psi_{12}\). ۲-هم‌زنجیر نداریم:
 					</p>
 					<p class="eq">\(C^0 \cong \Z^3, \quad C^1 \cong \Z^3, \quad C^2 = 0.\)</p>
 				{:else if step === 1}
-					<p>هر سطرِ \(\delta_0\) مال یک یال است و «انتها منهای ابتدا» را می‌نویسد. این همان ترانهادهٔ ماتریس مرزیِ \(\partial_1\) است.</p>
+					<p>هر سطرِ \(\delta_0\) مالِ یک یال است و در آن «انتها منهای ابتدا» نوشته شده. این ماتریس ترانهادهٔ ماتریس مرزیِ \(\partial_1\) است.</p>
 					<MatrixView M={delta0} rowLabels={['[0,1]', '[0,2]', '[1,2]']} colLabels={['0', '1', '2']} caption={'\\delta_0 ='} />
 				{:else if step === 2}
 					<p>
-						\(\delta f = 0\) یعنی \(f_1 - f_0 = f_2 - f_0 = f_2 - f_1 = 0\): هر سه ارتفاع برابرند. پس \(0\)-هم‌دورها همان ثابت‌ها هستند و
+						\(\delta f = 0\) یعنی \(f_1 - f_0 = f_2 - f_0 = f_2 - f_1 = 0\): هر سه ارتفاع یکی‌اند. پس ۰-هم‌دورها همان تابع‌های ثابت‌اند و
 					</p>
 					<p class="eq">\(H^0 = Z^0 = \set{(c, c, c)} \cong \Z.\)</p>
 				{:else if step === 3}
 					<p>
-						مثلثِ پُری نداریم، پس \(\delta_1\colon C^1 \to C^2 = 0\) صفر است و هر \(1\)-هم‌زنجیر هم‌دور است: \(Z^1 = C^1 \cong \Z^3\). هر سه
-						عددی که بگذارید قبول است.
+						مثلثِ پُر نداریم، پس \(\delta_1\colon C^1 \to C^2 = 0\) صفر است و هر ۱-هم‌زنجیری هم‌دور است: \(Z^1 = C^1 \cong \Z^3\). هر سه عددی که
+						بگذارید قبول است.
 					</p>
 				{:else if step === 4}
 					<p>
-						هم‌مرزها همان گرادیان‌های \(\delta f\) هستند. برای ارتفاع‌های \(0, 2, 5\) می‌شوند \(2, 5, 3\). یک برچسب‌گذاری درست وقتی هم‌مرز است
-						که مجموعِ دور طوقه‌اش صفر شود:
+						هم‌مرزها همان گرادیان‌ها، یعنی \(\delta f\)ها، هستند. با ارتفاع‌های \(0, 2, 5\) می‌شوند \(2, 5, 3\). یک برچسب‌گذاری هم‌مرز است اگر و تنها اگر
+						مجموعش دورِ حلقه صفر باشد:
 					</p>
 					<p class="eq">\(B^1 = \setb{\psi}{\psi_{01} + \psi_{12} - \psi_{02} = 0}.\)</p>
-					<p>اینجا هم \(2 + 3 - 5 = 0\).</p>
+					<p>اینجا \(2 + 3 - 5 = 0\) است.</p>
 				{:else}
-					<p>مجموعِ دور طوقه، \(\psi \mapsto \psi_{01} + \psi_{12} - \psi_{02}\)، درست روی \(B^1\) صفر می‌شود و هر عدد صحیحی را هم می‌گیرد. پس نشان می‌دهد که</p>
+					<p>مجموعِ دور حلقه، \(\psi \mapsto \psi_{01} + \psi_{12} - \psi_{02}\)، روی \(B^1\) صفر است و جای دیگری صفر نیست، و هر عدد صحیحی را هم می‌گیرد. پس</p>
 					<p class="eq">\(H^1 = Z^1 / B^1 \cong \Z.\)</p>
-					<p>مولدش ردهٔ «\(1\) روی \([0,1]\) و \(0\) روی بقیه» است: یک پرچینِ تنها سرِ راهِ طوقه.</p>
+					<p>مولدش ردهٔ «\(1\) روی \([0,1]\) و \(0\) روی بقیه» است: یک پرچینِ تنها که راهِ حلقه را می‌بندد.</p>
 				{/if}
 			{:else if step === 0}
 				<p>
-					یال‌های مربع را دو به دو به هم بچسبانید (\(a\) به \(a\) و \(b\) به \(b\)) و قطر \(c\) را بکشید. هر چهار گوشه یک رأس می‌شوند،
-					\(v\)؛ سه یال داریم و دو مثلث، \(L\) (پایینی) و \(U\) (بالایی):
+					ضلع‌های مربع را دوبه‌دو به هم بچسبانید (\(a\) به \(a\) و \(b\) به \(b\)) و قطرِ \(c\) را بکشید. هر چهار گوشه یک رأس می‌شوند، \(v\).
+					سه یال داریم و دو مثلث، \(L\) (پایینی) و \(U\) (بالایی):
 				</p>
 				<p class="eq">\(C^0 \cong \Z, \quad C^1 \cong \Z^3, \quad C^2 \cong \Z^2.\)</p>
 			{:else if step === 1}
 				<p>
-					ابتدا و انتهای هر یال همان یک رأسِ \(v\) است، پس \((\delta f)(e) = f(v) - f(v) = 0\)، یعنی \(\delta_0 = 0\). در نتیجه
-					\(H^0 = C^0 \cong \Z\)، و در درجهٔ \(1\) هم‌مرزی جز صفر نیست: \(B^1 = 0\).
+					ابتدا و انتهای هر یال همان رأسِ \(v\) است، پس \((\delta f)(e) = f(v) - f(v) = 0\)، یعنی \(\delta_0 = 0\). در نتیجه
+					\(H^0 = C^0 \cong \Z\)، و در درجهٔ ۱ هم‌مرزی جز صفر نداریم: \(B^1 = 0\).
 				</p>
 			{:else if step === 2}
-				<p>\(\partial L = \partial U = a + b - c\)، پس هر دو سطرِ \(\delta_1 = \partial_2^{\mathsf T}\) می‌گویند «\(\varphi(a) + \varphi(b) - \varphi(c)\)»:</p>
+				<p>\(\partial L = \partial U = a + b - c\)، پس در هر دو سطرِ \(\delta_1 = \partial_2^{\mathsf T}\) می‌خوانیم «\(\varphi(a) + \varphi(b) - \varphi(c)\)»:</p>
 				<MatrixView M={delta1T} rowLabels={['L', 'U']} colLabels={['a', 'b', 'c']} caption={'\\delta_1 ='} />
 			{:else if step === 3}
-				<p>یک \(1\)-هم‌زنجیر درست وقتی هم‌دور است که \(\varphi(c) = \varphi(a) + \varphi(b)\). دو انتخابِ آزاد داریم، پس \(Z^1 \cong \Z^2\)، با پایهٔ</p>
+				<p>یک ۱-هم‌زنجیر هم‌دور است اگر و تنها اگر \(\varphi(c) = \varphi(a) + \varphi(b)\). دو انتخابِ آزاد داریم، پس \(Z^1 \cong \Z^2\)، با پایهٔ</p>
 				<p class="eq">\(\alpha = (1, 0, 1), \qquad \beta = (0, 1, 1)\)</p>
-				<p>(مقدارها روی \(a, b, c\)). به شکل پرچین: \(\alpha\) از \(a\) و \(c\) می‌گذرد، و \(\beta\) از \(b\) و \(c\).</p>
+				<p>(مقدارها روی \(a, b, c\)). اگر به شکلِ پرچین بکشیمشان، \(\alpha\) از \(a\) و \(c\) رد می‌شود و \(\beta\) از \(b\) و \(c\).</p>
 			{:else if step === 4}
-				<p>چون \(B^1 = 0\)، چیزی کنار گذاشته نمی‌شود:</p>
+				<p>چون \(B^1 = 0\) است، چیزی نیست که بر آن تقسیم کنیم:</p>
 				<p class="eq">\(H^1 = Z^1 \cong \Z^2 = \Z\alpha \oplus \Z\beta.\)</p>
-				<p>\(\alpha\) می‌شمارد طوقه چند بار از پرچین طلایی می‌گذرد، یعنی چند دور در راستای \(a\) می‌زند. \(\beta\) دورهای راستای \(b\) را می‌شمارد.</p>
+				<p>\(\alpha\) می‌شمارد حلقه چند بار از پرچینِ طلایی رد می‌شود، یعنی چند بار در جهتِ \(a\) دور می‌زند. \(\beta\) دورهای جهتِ \(b\) را می‌شمارد.</p>
 			{:else}
 				<p>
-					هر \(2\)-هم‌زنجیر یک جفتِ \((p, q)\) است: مقدارها روی \(L\) و \(U\). همهٔ \(2\)-هم‌زنجیرها هم‌دورند (چیزی از بُعد \(3\) نداریم)، و
-					هم‌مرزهای \(\delta_1\varphi = (t, t)\) همان جفت‌هایی هستند که در آن‌ها \(p = q\). پس نگاشتِ \((p, q) \mapsto p - q\) نشان می‌دهد که
+					هر ۲-هم‌زنجیر جفتِ \((p, q)\) است، یعنی مقدارهایش روی \(L\) و \(U\). همه‌شان هم‌دورند (چیزی از بُعد ۳ نداریم)، و هم‌مرزها، یعنی
+					\(\delta_1\varphi = (t, t)\)، جفت‌هایی‌اند که در آن‌ها \(p = q\) است. پس با \((p, q) \mapsto p - q\) می‌رسیم به
 				</p>
 				<p class="eq">\(H^2 = \Z^2 / \set{(t, t)} \cong \Z,\)</p>
-				<p>و \(p - q\) همان مقدار روی دورِ بنیادیِ \([T] = L - U\) است.</p>
+				<p>و \(p - q\) مقدارِ هم‌زنجیر روی دورِ بنیادیِ \([T] = L - U\) است.</p>
 			{/if}
 		{:else}
 			{#if which === 'circle'}
@@ -250,13 +250,13 @@
 					</p>
 				{:else if step === 4}
 					<p>
-						The coboundaries are the gradients \(\delta f\). For the heights \(0, 2, 5\) they are \(2, 5, 3\). A labelling is a coboundary exactly
-						when its sum round the loop is zero:
+						The coboundaries are the gradients \(\delta f\). For the heights \(0, 2, 5\) they are \(2, 5, 3\). A labelling is a coboundary if and
+						only if its sum round the loop is zero:
 					</p>
 					<p class="eq">\(B^1 = \setb{\psi}{\psi_{01} + \psi_{12} - \psi_{02} = 0}.\)</p>
 					<p>Here \(2 + 3 - 5 = 0\).</p>
 				{:else}
-					<p>The loop sum \(\psi \mapsto \psi_{01} + \psi_{12} - \psi_{02}\) is zero exactly on \(B^1\) and takes every integer value, so it identifies</p>
+					<p>The loop sum \(\psi \mapsto \psi_{01} + \psi_{12} - \psi_{02}\) is zero on \(B^1\) and nowhere else, and it takes every integer value, so it identifies</p>
 					<p class="eq">\(H^1 = Z^1 / B^1 \cong \Z,\)</p>
 					<p>generated by the class of “\(1\) on \([0,1]\), \(0\) elsewhere”: a single fence across the loop.</p>
 				{/if}
@@ -275,7 +275,7 @@
 				<p>\(\partial L = \partial U = a + b - c\), so both rows of \(\delta_1 = \partial_2^{\mathsf T}\) read “\(\varphi(a) + \varphi(b) - \varphi(c)\)”:</p>
 				<MatrixView M={delta1T} rowLabels={['L', 'U']} colLabels={['a', 'b', 'c']} caption={'\\delta_1 ='} />
 			{:else if step === 3}
-				<p>A 1-cochain is a cocycle exactly when \(\varphi(c) = \varphi(a) + \varphi(b)\). Two free choices, so \(Z^1 \cong \Z^2\), with basis</p>
+				<p>A 1-cochain is a cocycle if and only if \(\varphi(c) = \varphi(a) + \varphi(b)\). Two free choices, so \(Z^1 \cong \Z^2\), with basis</p>
 				<p class="eq">\(\alpha = (1, 0, 1), \qquad \beta = (0, 1, 1)\)</p>
 				<p>(values on \(a, b, c\)). Drawn as fences: \(\alpha\) crosses \(a\) and \(c\); \(\beta\) crosses \(b\) and \(c\).</p>
 			{:else if step === 4}

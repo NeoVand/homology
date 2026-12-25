@@ -93,8 +93,8 @@
 	}
 	const presets = $derived([
 		{ id: 'path', label: t('A path 0 → 3', 'مسیری از ۰ به ۳'), c: [1, 1, 1, 0, 0, 0, 0] },
-		{ id: 'loop', label: t('A loop', 'یک طوقه'), c: [1, 0, 0, -1, 0, 1, 0] },
-		{ id: 'loop2', label: t('Another loop', 'طوقه‌ای دیگر'), c: [0, 1, 0, 0, 0, -1, 1] },
+		{ id: 'loop', label: t('A loop', 'یک حلقه'), c: [1, 0, 0, -1, 0, 1, 0] },
+		{ id: 'loop2', label: t('Another loop', 'یک حلقهٔ دیگر'), c: [0, 1, 0, 0, 0, -1, 1] },
 		{ id: 'clear', label: t('Clear', 'پاک کردن'), c: [0, 0, 0, 0, 0, 0, 0] }
 	]);
 </script>
@@ -103,14 +103,14 @@
 	<Segmented
 		bind:value={which}
 		options={[
-			{ value: 'free', label: t('φ: any cochain', 'φ: هم‌زنجیری دلخواه') },
+			{ value: 'free', label: t('φ: any cochain', 'φ: هر هم‌زنجیری') },
 			{ value: 'exact', label: t('φ = δf: a coboundary', `${isolateMath('φ = δf')}: یک هم‌مرز`) }
 		]}
 		label={t('Which cochain', 'کدام هم‌زنجیر')}
 	/>
 </Controls>
 <div class="pp">
-	<Svg viewBox="30 30 420 260" maxHeight={360} label={t('A graph with a cochain on its edges and a chain built by tapping edges', 'گرافی با یک هم‌زنجیر روی یال‌هایش و زنجیری که با زدن روی یال‌ها ساخته می‌شود')}>
+	<Svg viewBox="30 30 420 260" maxHeight={360} label={t('A graph with a cochain on its edges and a chain built by tapping edges', 'یک گراف با هم‌زنجیری روی یال‌هایش، و زنجیری که با زدن روی یال‌ها می‌سازید')}>
 		<OGraphView
 			{pos}
 			{edges}
@@ -134,7 +134,7 @@
 </div>
 <Controls>
 	<div class="row">
-		<span class="ui lbl">{t('Edge', 'ضریبِ یالِ')} <span dir="ltr">{sel === null ? '—' : `[${edges[sel][0]},${edges[sel][1]}]`}</span> {t('in the chain:', 'در زنجیر:')}</span>
+		<span class="ui lbl">{t('Edge', 'یالِ')} <span dir="ltr">{sel === null ? '—' : `[${edges[sel][0]},${edges[sel][1]}]`}</span> {t('in the chain:', 'چند بار در زنجیر باشد:')}</span>
 		<Button onclick={() => nudge(-1)} disabled={sel === null}><span dir="ltr">−1</span></Button>
 		<Button onclick={() => nudge(1)} disabled={sel === null}><span dir="ltr">+1</span></Button>
 		<span class="sp"></span>

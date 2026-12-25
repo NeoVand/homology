@@ -78,7 +78,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'cohomology-group',
 		term: 'Cohomology group',
-		def: 'The quotient \\(H^k(K; G) = Z^k / B^k = \\ker\\delta_k / \\im\\delta_{k-1}\\): cocycles modulo coboundaries. It collects the global obstructions in degree \\(k\\), with all local detail forgotten.',
+		def: 'The quotient \\(H^k(K; G) = Z^k / B^k = \\ker\\delta_k / \\im\\delta_{k-1}\\): cocycles modulo coboundaries. It records the global obstructions in degree \\(k\\), with all local detail forgotten. With singular chains in place of simplicial ones it is defined for every space.',
 		chapter,
 		anchor: 'def-cohomology',
 		see: ['cocycle-group', 'coboundary-group', 'cohomology-class']
@@ -94,7 +94,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'cohomologous',
 		term: 'Cohomologous',
-		def: 'Two cocycles are cohomologous when they differ by a coboundary, \\(\\varphi\' = \\varphi + \\delta g\\), so that they define the same cohomology class. Two 1-cocycles on a graph are cohomologous exactly when they have the same loop sums. For differential forms (Chapter 4.4) the same word means that two closed forms differ by an exact form.',
+		def: 'Two cocycles are cohomologous when they differ by a coboundary, \\(\\varphi\' = \\varphi + \\delta g\\), so that they define the same cohomology class. Two 1-cocycles on a graph are cohomologous if and only if they have the same loop sums. For differential forms (Chapter 4.4) the same word means that two closed forms differ by an exact form.',
 		chapter,
 		anchor: 'def-cohomology',
 		see: ['cohomology-class']
@@ -102,7 +102,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'fence',
 		term: 'Fence',
-		def: 'A picture of a 1-cocycle on a surface: curves crossing the edges, as many times (with sign) as the cocycle’s value on each edge. The value of the cocycle on a closed loop is the number of times the loop crosses the fence, counted with sign: a fence counts trips across it, not along it. A fence coming from a coboundary looks like the level curves of a function.',
+		def: 'A picture of a 1-cocycle on a surface: curves that cross each edge as many times (with sign) as the cocycle’s value there. Little ticks show in which direction a crossing counts \\(+1\\). The value of the cocycle on a closed loop is the number of times the loop crosses the fence, counted with sign: a fence counts trips across it, not along it. The fence of a coboundary \\(\\delta f\\) consists of the contour lines of \\(f\\).',
 		chapter,
 		anchor: 'fences-and-pairing',
 		see: ['cocycle', 'kronecker-pairing']
@@ -110,7 +110,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'kronecker-pairing',
 		term: 'Kronecker pairing',
-		def: 'The pairing \\(H^k(K;G) \\times H_k(K) \\to G\\), \\(\\langle [\\varphi], [z] \\rangle = \\varphi(z)\\), of a cohomology class with a homology class. It is well defined by Stokes’ formula: coboundaries vanish on cycles, and cocycles vanish on boundaries.',
+		def: 'The pairing \\(H^k(K;G) \\times H_k(K) \\to G\\), \\(\\langle [\\varphi], [z] \\rangle = \\varphi(z)\\), of a cohomology class with a homology class. It is well defined by Stokes’ formula: coboundaries vanish on cycles, and cocycles vanish on boundaries. If a cocycle is not \\(0\\) on a cycle, that cycle is not a boundary.',
 		chapter,
 		anchor: 'prop-pairing',
 		see: ['pairing', 'discrete-stokes-theorem']
@@ -118,7 +118,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'pullback',
 		term: 'Pullback',
-		def: 'For a map \\(f\\colon X \\to Y\\) and a cochain \\(\\varphi\\) on \\(Y\\), the cochain \\(f^*\\varphi = \\varphi\\circ f_\\sharp\\) on \\(X\\): to measure a chain of \\(X\\), push it into \\(Y\\) and measure there. Its matrix is the transpose of the matrix of \\(f_\\sharp\\). For differential forms (Chapter 4.3), \\(\\varphi^*\\omega\\) measures a step by measuring its image under \\(\\varphi\\).',
+		def: 'For a map \\(f\\colon X \\to Y\\) and a cochain \\(\\varphi\\) on \\(Y\\), the cochain \\(f^*\\varphi = \\varphi\\circ f_\\#\\) on \\(X\\): to measure a chain of \\(X\\), push it into \\(Y\\) and measure there. Its matrix is the transpose of the matrix of \\(f_\\#\\). For differential forms (Chapter 4.3), \\(\\varphi^*\\omega\\) measures a step by measuring its image under \\(\\varphi\\).',
 		chapter,
 		anchor: 'contravariance',
 		see: ['induced-map-on-cohomology', 'contravariant']
@@ -126,7 +126,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'induced-map-on-cohomology',
 		term: 'Induced map on cohomology',
-		def: 'The homomorphism \\(f^*\\colon H^k(Y; G) \\to H^k(X; G)\\), \\(f^*[\\varphi] = [\\varphi\\circ f_\\sharp]\\), induced by a map \\(f\\colon X \\to Y\\). It goes backwards, satisfies \\((g\\circ f)^* = f^*\\circ g^*\\), and \\(\\langle f^*\\varphi, c\\rangle = \\langle \\varphi, f_* c\\rangle\\).',
+		def: 'The homomorphism \\(f^*\\colon H^k(Y; G) \\to H^k(X; G)\\), \\(f^*[\\varphi] = [\\varphi\\circ f_\\#]\\), induced by a map \\(f\\colon X \\to Y\\). It goes backwards, satisfies \\((g\\circ f)^* = f^*\\circ g^*\\), and \\(\\langle f^*\\varphi, c\\rangle = \\langle \\varphi, f_* c\\rangle\\). Homotopic maps induce the same \\(f^*\\).',
 		chapter,
 		anchor: 'thm-pullback',
 		see: ['pullback', 'induced-map', 'contravariant']
