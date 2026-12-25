@@ -83,7 +83,7 @@
 			<Svg
 				viewBox="0 50 240 200"
 				maxHeight={260}
-				label={t('An edge between vertices 0 and 1 with an arrow; its head is marked plus and its tail minus.', 'یالی میان رأس‌های ۰ و ۱ با یک پیکان؛ انتهای آن علامت مثبت دارد و ابتدایش علامت منفی.')}
+				label={t('An edge between vertices 0 and 1 with an arrow; its head is marked plus and its tail minus.', 'یالی بین رأس‌های ۰ و ۱ با یک پیکان؛ انتهایش علامت مثبت دارد و ابتدایش علامت منفی.')}
 			>
 				<GraphCanvas
 					pos={ePos}
@@ -113,7 +113,7 @@
 			<Svg
 				viewBox="280 40 290 260"
 				maxHeight={300}
-				label={t('A triangle 0 1 2 with arrows and coefficients on its edges and a circular arrow showing its orientation.', 'مثلث ۰-۱-۲ با پیکان و ضریب روی یال‌هایش و پیکانی چرخان که جهت آن را نشان می‌دهد.')}
+				label={t('A triangle 0 1 2 with arrows and coefficients on its edges and a circular arrow showing its orientation.', 'مثلث ۰-۱-۲؛ روی هر یالش یک پیکان و یک ضریب هست، و پیکانِ گردِ وسط جهتِ مثلث را نشان می‌دهد.')}
 			>
 				<polygon points={tPos.map((p) => p.join(',')).join(' ')} class="tri" style="fill-opacity:{Math.min(0.5, 0.16 + 0.11 * Math.abs(c))}" />
 				{#if c !== 0}<Spin x={cx} y={cy} r={30} dir={eff > 0 ? 1 : -1} color="#cfc5ff" width={2.2} />{/if}
@@ -137,7 +137,7 @@
 			<TeX tex={String.raw`${mag(c)}\chn{${wTeX}} = ${equals}`} />
 			<span class="note">
 				{#if standard}
-					{t('the standard order: no swaps', isolateMath('ترتیب استاندارد: بدون جابه‌جایی'))}
+					{t('the standard order: no swaps', isolateMath('ترتیبِ استاندارد: بدونِ جابه‌جایی'))}
 				{:else}
 					{t(`the order ${w.join(', ')} is`, `ترتیبِ ${ltr(w.join(', '))} با`)}
 					<b>{sign > 0 ? t('two swaps', 'دو جابه‌جایی') : t('one swap', 'یک جابه‌جایی')}</b>
@@ -151,12 +151,12 @@
 		</div>
 		<div class="line">
 			<TeX tex={(c === 1 ? String.raw`\partial${wTeX}` : String.raw`\partial\bigl(${mag(c)}${wTeX}\bigr)`) + ` = ${normTeX}`} />
-			<span class="note">{t('every edge rewritten in increasing order', 'همهٔ یال‌ها به ترتیب صعودی بازنویسی شده‌اند')}</span>
+			<span class="note">{t('every edge rewritten in increasing order', 'همهٔ یال‌ها به ترتیب صعودی نوشته شده‌اند')}</span>
 		</div>
 	</div>
 
 	<Controls>
-		<div class="orders" role="group" aria-label={t('Vertex order of the triangle', 'ترتیب رأس‌های مثلث')}>
+		<div class="orders" role="group" aria-label={t('Vertex order of the triangle', 'ترتیبِ رأس‌های مثلث')}>
 			{#each orders as o (o.join(''))}
 				<button type="button" class="chip" class:on={o.join('') === w.join('')} class:odd={permSign(o) < 0} aria-pressed={o.join('') === w.join('')} onclick={() => (w = o)}
 					>[{o.join(',')}]</button

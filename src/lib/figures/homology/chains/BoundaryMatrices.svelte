@@ -92,7 +92,7 @@
 			maxHeight={330}
 			label={t(
 				'A complex with vertices 0 to 4: two filled triangles [0,1,2] and [1,2,3] forming a square, and an empty triangle 2-3-4 on top.',
-				'همبافتی با رأس‌های ۰ تا ۴: دو مثلثِ توپُر، ۰-۱-۲ و ۱-۲-۳، که یک مربع می‌سازند، و مثلث خالیِ ۲-۳-۴ بالای آن.'
+				'همبافتی با رأس‌های ۰ تا ۴، شبیه یک خانه: دو مثلث توپُرِ ۰-۱-۲ و ۱-۲-۳ با هم یک مربع می‌سازند و مثلث خالیِ ۲-۳-۴ بالای آن است.'
 			)}
 		>
 			<text x="200" y="118" text-anchor="middle" class="empty">{t('empty', 'خالی')}</text>
@@ -152,8 +152,8 @@
 <div class="readout ui" aria-live="polite">
 	{#if !about}
 		<p class="hint">
-			{#if isFa()}نشانگر را روی هر درایه ببرید (یا رویش بزنید). هر ستونِ \(\partial_k\) مالِ یک \(k\)-سادک است و مرزِ آن را به شکل فهرستی از عددها می‌نویسد؛ هر
-				سطر مالِ یکی از وجه‌هاست.
+			{#if isFa()}نشانگر را روی یک درایه ببرید (یا رویش بزنید). هر ستونِ \(\partial_k\) مالِ یک \(k\)-سادک است و مرزش در آن به شکلِ فهرستی از عددها نوشته شده؛ هر
+				سطر هم مالِ یکی از وجه‌هاست.
 			{:else}Hover over (or tap) any entry. Each column of \(\partial_k\) belongs to one \(k\)-simplex and writes out its boundary as a list of numbers; each row
 				belongs to one of the faces.{/if}
 		</p>
@@ -163,7 +163,7 @@
 			<span class="say">
 				{#if isFa()}این ستونِ <TeX tex={String.raw`\chn{${about.col}}`} /> در <TeX tex={`\\partial_${about.k}`} /> است؛
 					<TeX tex={String.raw`\cyc{${about.row}}`} />
-					{#if about.x}با ضریبِ <TeX tex={String(about.x)} /> در این مرز آمده است.{:else}در این مرز نیست: درایه <TeX tex="0" /> است.{/if}
+					{#if about.x}با ضریبِ <TeX tex={String(about.x)} /> در این مرز هست.{:else}در این مرز نیست، پس درایه <TeX tex="0" /> است.{/if}
 				{:else}This is the column of <TeX tex={String.raw`\chn{${about.col}}`} /> in <TeX tex={`\\partial_${about.k}`} />;
 					<TeX tex={String.raw`\cyc{${about.row}}`} />
 					{#if about.x}occurs in it with coefficient <TeX tex={String(about.x)} />.{:else}is not in this boundary: the entry is <TeX tex="0" />.{/if}{/if}
@@ -173,13 +173,13 @@
 		<p>
 			<TeX tex={about.formula} />
 			<span class="say">
-				{#if isFa()}دو ضلعِ <TeX tex={String.raw`\chn{${about.col}}`} /> در <TeX tex={String.raw`\cyc{${about.row}}`} /> به هم می‌رسند و سهمشان خط می‌خورد.
+				{#if isFa()}دو ضلعِ <TeX tex={String.raw`\chn{${about.col}}`} /> در <TeX tex={String.raw`\cyc{${about.row}}`} /> به هم می‌رسند و سهم‌هایشان با هم خط می‌خورد.
 				{:else}Two sides of <TeX tex={String.raw`\chn{${about.col}}`} /> meet at <TeX tex={String.raw`\cyc{${about.row}}`} />, and their contributions cancel.{/if}
 			</span>
 		</p>
 	{:else}
 		<p class="hint">
-			{#if isFa()}<TeX tex={String.raw`\cyc{${about.row}}`} /> رأسِ <TeX tex={String.raw`\chn{${about.col}}`} /> نیست: جمله‌ای در کار نیست که خط بخورد.
+			{#if isFa()}<TeX tex={String.raw`\cyc{${about.row}}`} /> رأسِ <TeX tex={String.raw`\chn{${about.col}}`} /> نیست، پس جمله‌ای نداریم که خط بخورد.
 			{:else}<TeX tex={String.raw`\cyc{${about.row}}`} /> is not a vertex of <TeX tex={String.raw`\chn{${about.col}}`} />: there are no terms to cancel.{/if}
 		</p>
 	{/if}
@@ -188,7 +188,7 @@
 <Controls>
 	<Toggle bind:checked={mod2} label={t('Reduce the entries mod 2', 'درایه‌ها به پیمانهٔ ۲')} />
 	<span class="note"
-		>{#if mod2}{#if isFa()}به پیمانهٔ ۲ هر \(\pm 1\) به \(1\) تبدیل می‌شود و حاصل‌ضرب باز هم صفر است.{:else}Mod 2 every \(\pm 1\) becomes \(1\), and the
+		>{#if mod2}{#if isFa()}به پیمانهٔ ۲ هر \(\pm 1\) می‌شود \(1\)، و حاصل‌ضرب باز هم صفر است.{:else}Mod 2 every \(\pm 1\) becomes \(1\), and the
 				product is still zero.{/if}{:else if isFa()}با عددهای صحیح: \(+1\) طلایی، \(-1\) صورتی.{:else}Over \(\Z\): \(+1\) gold, \(-1\) rose.{/if}</span
 	>
 </Controls>

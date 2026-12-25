@@ -69,7 +69,7 @@
 		maxHeight={430}
 		label={t(
 			'A hexagonal fan of five filled triangles around a centre vertex 0, with an empty sixth triangle. Tap triangles or edges to build a chain; its boundary is highlighted.',
-			'بادبزنی شش‌ضلعی از پنج مثلثِ توپُر دور رأس میانیِ ۰، با مثلث ششمی که خالی است. روی مثلث‌ها یا یال‌ها بزنید تا زنجیر بسازید؛ مرزِ آن روشن می‌شود.'
+			'یک شش‌ضلعی از پنج مثلث توپُر و یک مثلث خالی که همه در رأسِ ۰ به هم می‌رسند. روی مثلث‌ها یا یال‌ها بزنید تا زنجیر بسازید؛ مرزش روشن می‌شود.'
 		)}
 	>
 		<polygon points={hole.map((p) => p.join(',')).join(' ')} class="hole" />
@@ -116,11 +116,11 @@
 		{#if mode === 'tri'}
 			<div class="line"><span class="lab">{t('chain', 'زنجیر')}</span><span class="val"><TeX tex={String.raw`c = ${setTeX(K, 2, c2, vio)}`} /></span></div>
 			<div class="line">
-				<span class="lab">{t('as a column', 'به شکل ستون')}</span>
+				<span class="lab">{t('as a column', 'به شکلِ ستون')}</span>
 				<span class="val">
 					<TeX tex={column} />
 					<span class="note"
-						>{#if isFa()}یک درایه برای هر مثلث، به ترتیبِ \([0,1,2], [0,2,3], \dots, [0,5,6]\){:else}one entry per triangle, in the order
+						>{#if isFa()}هر مثلث یک درایه دارد، به ترتیبِ \([0,1,2], [0,2,3], \dots, [0,5,6]\){:else}one entry per triangle, in the order
 							\([0,1,2], [0,2,3], \dots, [0,5,6]\){/if}</span
 					>
 				</span>
@@ -132,8 +132,8 @@
 					<span class="val">
 						<TeX tex={String.raw`\partial\partial c = ${setTeX(K, 0, dd)}`} />
 						<span class="note"
-							>{#if d2.length === 0}{t('There is no edge left to take the boundary of.', 'یالی نمانده است که مرزش را بگیریم.')}
-							{:else if isFa()}هر رأسِ \(\partial c\) به تعداد زوجی از یال‌های آن وصل است (عددهای طلایی)، پس چیزی باقی نمی‌ماند.
+							>{#if d2.length === 0}{t('There is no edge left to take the boundary of.', 'دیگر یالی نمانده که از آن مرز بگیریم.')}
+							{:else if isFa()}در هر رأسِ \(\partial c\) تعداد زوجی از یال‌هایش به هم می‌رسند (عددهای طلایی)، پس هیچ چیز نمی‌ماند.
 							{:else}Every vertex of \(\partial c\) touches an even number of its edges (the gold counts), so nothing survives.{/if}</span
 						>
 					</span>
@@ -146,20 +146,20 @@
 				<span class="lab"></span>
 				<span class="val">
 					{#if c1.length === 0}
-						<span class="note">{t('Tap edges to build a 1-chain. Its boundary is its set of loose ends.', 'روی یال‌ها بزنید تا یک ۱-زنجیر بسازید. مرزِ آن مجموعهٔ سرهای آزادش است.')}</span>
+						<span class="note">{t('Tap edges to build a 1-chain. Its boundary is its set of loose ends.', 'روی یال‌ها بزنید تا یک ۱-زنجیر بسازید. مرزش همان سرهای آزادش است.')}</span>
 					{:else if isCycle1}
 						<span class="badge gold">{t('cycle', 'دور')}</span>
 						{#if isBdry1}<span class="badge teal">{t('boundary', 'مرز')}</span><span class="note"
-								>{t('No loose ends, and it is the rim of a set of filled triangles.', 'سرِ آزاد ندارد و لبهٔ مجموعه‌ای از مثلث‌های توپُر است.')}</span
+								>{t('No loose ends, and it is the rim of a set of filled triangles.', 'سرِ آزاد ندارد، و لبهٔ چند تا از مثلث‌های توپُر است.')}</span
 							>
 						{:else}<span class="note"
 								>{t(
 									'No loose ends, but no set of filled triangles has it as its rim: it goes around the empty triangle.',
-									'سرِ آزاد ندارد، ولی لبهٔ هیچ مجموعه‌ای از مثلث‌های توپُر نیست: دور مثلثِ خالی می‌گردد.'
+									'سرِ آزاد ندارد، ولی هر چند مثلث توپُر که بردارید این لبه‌شان نمی‌شود: دورِ مثلث خالی می‌گردد.'
 								)}</span
 							>{/if}
 					{:else}
-						<span class="note">{t(`Loose ends at ${d1.length} vertices: not a cycle.`, `${num(d1.length)} سرِ آزاد دارد: دور نیست.`)}</span>
+						<span class="note">{t(`Loose ends at ${d1.length} vertices: not a cycle.`, `${num(d1.length)} سرِ آزاد دارد، پس دور نیست.`)}</span>
 					{/if}
 				</span>
 			</div>
@@ -168,7 +168,7 @@
 					<span class="lab">{t('again', 'دوباره')}</span>
 					<span class="val">
 						<TeX tex={String.raw`\partial\partial c = 0`} />
-						<span class="note">{t('A vertex has no faces, so the boundary of any 0-chain is 0.', isolateMath('رأس هیچ وجهی ندارد، پس مرزِ هر ۰-زنجیر صفر است.'))}</span>
+						<span class="note">{t('A vertex has no faces, so the boundary of any 0-chain is 0.', isolateMath('رأس وجهی ندارد، پس مرزِ هر ۰-زنجیری صفر است.'))}</span>
 					</span>
 				</div>
 			{/if}

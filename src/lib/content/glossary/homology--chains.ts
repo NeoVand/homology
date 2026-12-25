@@ -28,7 +28,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'integer-chain',
 		term: 'Integer chain',
-		def: 'A formal sum \\(\\sum a_\\sigma \\sigma\\) with integer coefficients: \\(-\\sigma\\) is \\(\\sigma\\) traversed the other way, \\(2\\sigma\\) is \\(\\sigma\\) traversed twice. Reducing the coefficients mod 2 gives a mod-2 chain.',
+		def: 'A formal sum \\(\\sum a_\\sigma \\sigma\\) with integer coefficients: \\(-\\sigma\\) is \\(\\sigma\\) with its orientation reversed (an edge walked the other way), \\(2\\sigma\\) is \\(\\sigma\\) counted twice. Reducing the coefficients mod 2 gives a mod-2 chain.',
 		chapter,
 		anchor: 'def-integer-chain'
 	},

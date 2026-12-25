@@ -22,7 +22,7 @@
 
 	const labels = $derived(
 		isFa()
-			? ['σ: یک چهاروجهی توپُر', '∂σ: چهار وجه آن', '∂∂σ: یال‌های هر وجه', 'هر یال دو بار می‌آید', 'و جفت‌ها خط می‌خورند'].map(isolateMath)
+			? ['σ: چهاروجهیِ توپُر', '∂σ: چهار وجهش', '∂∂σ: یال‌های هر وجه', 'هر یال دو بار آمده', 'و جفت‌ها خط می‌خورند'].map(isolateMath)
 			: ['σ: a solid tetrahedron', '∂σ: its four faces', '∂∂σ: the edges of each face', 'each edge appears twice', 'and the pairs cancel']
 	);
 
@@ -226,33 +226,33 @@
 		camera={{ position: [2.9, 2.0, 6.4], target: [0, 0.18, 0], fov: 38 }}
 		label={t(
 			'A tetrahedron with vertices 0 to 3 opens into its four triangular faces; each face shows its three edges; the faces close again and the twelve edge copies meet in pairs and vanish.',
-			'چهاروجهی‌ای با رأس‌های ۰ تا ۳ به چهار وجهِ مثلثی‌اش باز می‌شود؛ هر وجه سه یالش را نشان می‌دهد؛ وجه‌ها دوباره بسته می‌شوند و دوازده نسخهٔ یال‌ها دوبه‌دو به هم می‌رسند و ناپدید می‌شوند.'
+			'یک چهاروجهی با رأس‌های ۰ تا ۳ باز می‌شود و چهار وجهِ مثلثی‌اش از هم جدا می‌شوند؛ هر وجه سه یالش را نشان می‌دهد؛ بعد وجه‌ها دوباره به هم نزدیک می‌شوند و دوازده نسخهٔ یال‌ها دوبه‌دو به هم می‌رسند و محو می‌شوند.'
 		)}
 	/>
 	<div class="readout ui" aria-live="polite">
 		{#if step === 0}
 			<p>
-				{#if isFa()}یک چهاروجهی توپُر، <TeX tex={String.raw`\chn{\sigma = [0,1,2,3]}`} />: یک ۳-سادک با چهار رأس.
+				{#if isFa()}چهاروجهیِ توپُر، <TeX tex={String.raw`\chn{\sigma = [0,1,2,3]}`} />: یک ۳-سادک، با چهار رأس.
 				{:else}A solid tetrahedron <TeX tex={String.raw`\chn{\sigma = [0,1,2,3]}`} />: a 3-simplex, with four vertices.{/if}
 			</p>
 		{:else if step === 1}
 			<p>
-				{t('Its boundary is its four faces:', 'مرزِ آن چهار وجهش است:')}
+				{t('Its boundary is its four faces:', 'مرزش چهار وجهش است:')}
 				{#if mode === 'z'}<TeX tex={String.raw`\bdy{\partial\sigma = [1,2,3] - [0,2,3] + [0,1,3] - [0,1,2]}`} />.{:else}<TeX
 						tex={String.raw`\bdy{\partial\sigma = [1,2,3] + [0,2,3] + [0,1,3] + [0,1,2]}`}
 					/>.{/if}
 			</p>
 		{:else if step === 2}
 			<p>
-				{t('Now take the boundary of each face: three edges per face, twelve edge-copies in all', 'حالا از هر وجه مرز بگیرید: هر وجه سه یال دارد، روی هم دوازده نسخه از یال‌ها')}{mode === 'z'
-					? t(', each with the direction its face gives it.', '، هر کدام در جهتی که وجهش به آن می‌دهد.')
+				{t('Now take the boundary of each face: three edges per face, twelve edge-copies in all', 'حالا از هر وجه مرز بگیرید: هر وجه سه یال می‌دهد، پس روی هم دوازده نسخه از یال‌ها داریم')}{mode === 'z'
+					? t(', each with the direction its face gives it.', '، هر کدام در جهتی که وجهش تعیین می‌کند.')
 					: '.'}
 			</p>
 		{:else if step === 3}
 			<p>
-				{#if isFa()}اما چهاروجهی فقط شش یال دارد. وجه‌ها را دوباره کنار هم بیاورید: هر یال <b>دو بار</b> آمده است، یک بار در هر یک از دو وجهی که
-					در آن شریک‌اند (رنگ‌های یکسان).
-					{#if mode === 'z'}و جهتِ این دو نسخه <b>مخالفِ</b> هم است.{/if}
+				{#if isFa()}ولی چهاروجهی فقط شش یال دارد. وجه‌ها را دوباره به هم نزدیک کنید: هر یال <b>دو بار</b> آمده است، یک بار از هر کدام از دو وجهی که
+					در آن شریک‌اند (هم‌رنگ‌ها را ببینید).
+					{#if mode === 'z'}این دو نسخه در دو جهتِ <b>مخالف</b>‌اند.{/if}
 				{:else}But a tetrahedron has only six edges. Bring the faces back together: every edge appears <b>twice</b>, once in each of the two faces that
 					share it (matching colours).
 					{#if mode === 'z'}And the two copies point in <b>opposite</b> directions.{/if}{/if}
@@ -260,9 +260,9 @@
 		{:else}
 			<p>
 				{#if isFa()}
-					{#if mode === 'z'}دو جهتِ مخالف خط می‌خورند: برای هر یال <TeX tex={String.raw`+e - e = 0`} />.{:else}هر یال دو بار شمرده شده است و به
+					{#if mode === 'z'}جهت‌های مخالف خط می‌خورند: برای هر یال <TeX tex={String.raw`+e - e = 0`} />.{:else}هر یال دو بار حساب شده است، و به
 						پیمانهٔ ۲ داریم <TeX tex={String.raw`1 + 1 = 0`} />.{/if}
-					چیزی باقی نمی‌ماند: <TeX tex={String.raw`\cyc{\partial\partial\sigma = 0}`} />.
+					هیچ چیز نمی‌ماند: <TeX tex={String.raw`\cyc{\partial\partial\sigma = 0}`} />.
 				{:else}
 					{#if mode === 'z'}Opposite directions cancel: <TeX tex={String.raw`+e - e = 0`} /> for every edge.{:else}Each edge is counted twice, and <TeX
 							tex={String.raw`1 + 1 = 0`}

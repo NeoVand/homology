@@ -19,7 +19,7 @@
 	let step = $state(0);
 	const labels = $derived(
 		isFa()
-			? ['گروه‌های زنجیرها', 'مرزها: آنچه ∂₂ می‌سازد', 'دورها: آنچه ∂₁ به صفر می‌فرستد', 'هر مرز دور است', 'فاصلهٔ میان این دو'].map(isolateMath)
+			? ['گروه‌های زنجیرها', 'مرزها: هرچه ∂₂ می‌سازد', 'دورها: هرچه ∂₁ صفر می‌کند', '∂∂ = 0: هر مرزی دور است', 'فاصلهٔ بینشان'].map(isolateMath)
 			: ['the chain groups', 'boundaries: what ∂₂ produces', 'cycles: what ∂₁ sends to 0', '∂∂ = 0: boundaries are cycles', 'the gap between them']
 	);
 
@@ -204,7 +204,7 @@
 		maxHeight={vert ? 860 : 430}
 		label={t(
 			'Three boxes for the chain groups C2, C1 and C0, joined by arrows labelled boundary. Each box holds small pictures of the house, one for each chain. Inside C1, a gold region of eight cycles contains a teal region of four boundaries.',
-			'سه جعبه برای گروه‌های زنجیرهای C2 و C1 و C0 که پیکان‌هایی با نشانِ مرز آن‌ها را به هم وصل می‌کند. در هر جعبه تصویرهای کوچکی از خانه هست، هر تصویر یک زنجیر. درون C1 ناحیه‌ای طلایی با هشت دور هست که ناحیه‌ای فیروزه‌ای با چهار مرز را در بر دارد.'
+			'سه جعبه برای گروه‌های زنجیرهای C2 و C1 و C0، با پیکان‌هایی بینشان که اسمشان مرز است. در هر جعبه چند تصویرِ کوچک از خانه هست و هر تصویر یک زنجیر است. داخلِ C1 ناحیه‌ای طلایی با هشت دور هست و داخلِ آن ناحیه‌ای فیروزه‌ای با چهار مرز.'
 		)}
 	>
 		<!-- the chain groups -->
@@ -288,51 +288,51 @@
 				{@const c = first.c}
 				<TeX tex={(c.k ? String.raw`\partial_${c.k}\bigl(${setTeX(house.K, c.k, c.set)}\bigr)` : String.raw`\partial_0\bigl(${setTeX(house.K, 0, c.set)}\bigr)`) + ' = ' + (c.k ? setTeX(house.K, c.k - 1, houseBoundary(c)!.set, wrap(c.k - 1)) : '0')} />
 				<span class="say">
-					{#if c.k === 2}{t('a rim; and the next ∂ sends every rim to 0', isolateMath('این یک لبه است؛ و ∂ی بعدی هر لبه‌ای را به صفر می‌فرستد'))}
-					{:else if first.kind === 'b'}{t('a cycle, and the rim of a 2-chain', 'هم دور است و هم لبهٔ یک ۲-زنجیر')}
+					{#if c.k === 2}{t('a rim; and the next ∂ sends every rim to 0', isolateMath('این یک لبه است، و ∂ی بعدی هر لبه‌ای را به صفر می‌فرستد'))}
+					{:else if first.kind === 'b'}{t('a cycle, and the rim of a 2-chain', 'دور است، و لبهٔ یک ۲-زنجیر هم هست')}
 					{:else if first.kind === 'rest'}{t('a cycle, but no 2-chain has it as its rim', 'دور است، ولی لبهٔ هیچ ۲-زنجیری نیست')}
-					{:else if first.kind === 'open'}{t('not a cycle: its loose ends come out', 'دور نیست: سرهای آزادش بیرون می‌آیند')}
-					{:else if first.kind === 'odd'}{t('an odd number of points is never a boundary', 'تعداد فردی از نقطه‌ها هرگز مرز نیست')}
+					{:else if first.kind === 'open'}{t('not a cycle: its loose ends come out', 'دور نیست: سرهای آزادش پیدا می‌شوند')}
+					{:else if first.kind === 'odd'}{t('an odd number of points is never a boundary', 'تعداد فردی نقطه هیچ‌وقت مرز نیست')}
 					{:else}{t('the loose ends of some paths', 'سرهای آزادِ چند مسیر')}{/if}
 				</span>
 			{:else if first}
 				<TeX tex={String.raw`\partial_${first.c.k}(0) = 0`} /> <span class="say">{t('every ∂ sends the zero chain to zero', isolateMath('هر ∂ زنجیر صفر را به صفر می‌فرستد'))}</span>
 			{:else}
-				<span class="say">{t('Tap a chain to send it down the belt.', 'روی یک زنجیر بزنید تا روی نوار به راه بیفتد.')}</span>
+				<span class="say">{t('Tap a chain to send it down the belt.', 'روی یک زنجیر بزنید تا روی نوار راه بیفتد.')}</span>
 			{/if}
 		</div>
 		{#if step === 0}
 			<p>
-				{#if isFa()}هر خانهٔ کوچک یک زنجیر به پیمانهٔ ۲ از همبافتِ شکل ۳.۲.۶ است. \(C_2\) چهار زنجیر دارد و همه پیداست. \(C_1\) روی هم \(2^7 = 128\) زنجیر
-					دارد و \(C_0\) روی هم \(2^5 = 32\) تا؛ از این دو فقط چندتایی را کشیده‌ایم.
+				{#if isFa()}هر خانهٔ کوچک یک زنجیر از همبافتِ شکل ۳.۲.۶ است، به پیمانهٔ ۲. \(C_2\) چهار زنجیر دارد و همه را کشیده‌ایم. \(C_1\) تعداد \(2^7 = 128\) زنجیر
+					دارد و \(C_0\) تعداد \(2^5 = 32\) زنجیر؛ از این دو فقط چند تا را کشیده‌ایم.
 				{:else}Each little house is one chain, mod 2, of the complex in Figure 3.2.6. \(C_2\) has four chains and all are here. \(C_1\) has \(2^7 = 128\) and
 					\(C_0\) has \(2^5 = 32\); of these only some are drawn.{/if}
 			</p>
 		{:else if step === 1}
 			<p>
-				{#if isFa()}آنچه \(\partial_2\) می‌سازد در بخشی از \(C_1\) جا می‌گیرد: <b class="t">مرزها</b>، \(B_1 = \im\partial_2\). چهار ۲-زنجیر داریم و چهار مرز:
-					بُعدِ \(B_1\) برابر \(2\) است.
+				{#if isFa()}هرچه \(\partial_2\) می‌سازد در یک قسمت از \(C_1\) می‌افتد: <b class="t">مرزها</b>، \(B_1 = \im\partial_2\). از چهار ۲-زنجیر چهار مرز به دست می‌آید،
+					پس بُعدِ \(B_1\) برابر \(2\) است.
 				{:else}Everything that \(\partial_2\) produces lands in one part of \(C_1\): the <b class="t">boundaries</b>, \(B_1 = \im\partial_2\). Four 2-chains give
 					four boundaries, so \(B_1\) has dimension \(2\).{/if}
 			</p>
 		{:else if step === 2}
 			<p>
-				{#if isFa()}<b class="g">دورها</b>، \(Z_1 = \ker\partial_1\)، آن ۱-زنجیرهایی هستند که \(\partial_1\) به \(0\) می‌فرستد. هشت دور هست (\(7 - 4 = 3\) بُعد و
+				{#if isFa()}<b class="g">دورها</b>، \(Z_1 = \ker\partial_1\)، ۱-زنجیرهایی هستند که \(\partial_1\) به \(0\) می‌فرستد. هشت دور داریم (بُعد \(7 - 4 = 3\) است و
 					\(2^3 = 8\)) و همه را کشیده‌ایم. سه زنجیرِ دیگر سرِ آزاد دارند.
 				{:else}The <b class="g">cycles</b>, \(Z_1 = \ker\partial_1\), are the 1-chains that \(\partial_1\) sends to \(0\). There are eight (\(7 - 4 = 3\) dimensions, and
 					\(2^3 = 8\)), and all are drawn. The other three chains have loose ends.{/if}
 			</p>
 		{:else if step === 3}
 			<p>
-				{#if isFa()}چون \(\partial_1 \circ \partial_2 = 0\) است، هر مرز هم به \(0\) می‌رود: ناحیهٔ فیروزه‌ای درون ناحیهٔ طلایی است، \(\bdy{B_1} \subseteq \cyc{Z_1}\).
-					در \(C_0\) همه چیز دور است، چون \(\partial_0 = 0\)، و نیمی از آن‌ها مرزند.
+				{#if isFa()}چون \(\partial_1 \circ \partial_2 = 0\) است، مرزها هم همه به \(0\) می‌روند: ناحیهٔ فیروزه‌ای داخلِ ناحیهٔ طلایی است، \(\bdy{B_1} \subseteq \cyc{Z_1}\).
+					در \(C_0\) همه دورند، چون \(\partial_0 = 0\) است، و نصفشان مرزند.
 				{:else}Because \(\partial_1 \circ \partial_2 = 0\), every boundary is sent to \(0\) too: the teal region lies inside the gold one, \(\bdy{B_1} \subseteq
 					\cyc{Z_1}\). In \(C_0\) everything is a cycle, since \(\partial_0 = 0\), and half of it is boundaries.{/if}
 			</p>
 		{:else}
 			<p>
-				{#if isFa()}ردیفِ صورتی همان فاصله است: دورهایی که مرزِ هیچ چیز نیستند. هر چهار تا دورِ مثلث خالی می‌گردند و تفاوتشان با هم فقط یک مرز است: یک حفره. به زبانِ
-					بُعدها، \(\dim Z_1 - \dim B_1 = 3 - 2 = \hole{1}\). اندازه گرفتنِ این فاصله کارِ <b>همولوژی</b> است، در فصل بعد.
+				{#if isFa()}ردیفِ صورتی همین فاصله است: دورهایی که مرزِ هیچ چیز نیستند. هر چهار تایشان دورِ مثلث خالی می‌گردند و تفاوتِ هر دو تایشان یک مرز است: یک حفره داریم. با بُعد
+					که حساب کنیم، \(\dim Z_1 - \dim B_1 = 3 - 2 = \hole{1}\). اندازه گرفتنِ این فاصله کارِ <b>همولوژی</b> است، در فصل بعد.
 				{:else}The rose row is the gap: cycles that bound nothing. All four go around the empty triangle, and they differ from one another only by boundaries: one hole.
 					In dimensions, \(\dim Z_1 - \dim B_1 = 3 - 2 = \hole{1}\). Measuring this gap is the job of <b>homology</b>, in the next chapter.{/if}
 			</p>

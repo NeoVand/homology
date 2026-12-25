@@ -48,8 +48,8 @@
 			viewBox="0 26 240 234"
 			maxHeight={262}
 			label={signs
-				? t('A filled triangle with vertices 0, 1, 2 and an arrow showing its sense of rotation.', 'مثلثی توپُر با رأس‌های ۰ و ۱ و ۲ و پیکانی که جهتِ گردش آن را نشان می‌دهد.')
-				: t('A filled triangle with vertices 0, 1, 2.', 'مثلثی توپُر با رأس‌های ۰ و ۱ و ۲.')}
+				? t('A filled triangle with vertices 0, 1, 2 and an arrow showing its sense of rotation.', 'یک مثلث توپُر با رأس‌های ۰ و ۱ و ۲. پیکانی نشان می‌دهد که در کدام جهت می‌چرخد.')
+				: t('A filled triangle with vertices 0, 1, 2.', 'یک مثلث توپُر با رأس‌های ۰ و ۱ و ۲.')}
 		>
 			<polygon points={T.map((p) => p.join(',')).join(' ')} class="tri" />
 			{#if signs}<Spin x={G[0]} y={G[1]} r={19} color="#d9d0ff" />{/if}
@@ -70,9 +70,9 @@
 			label={signs
 				? t(
 						'The three edges of the triangle pulled apart, each with an arrow: plus [1,2], minus [0,2], plus [0,1].',
-						'سه یالِ مثلث، جدا از هم و هر یک با پیکانی: یال ۱-۲ با علامت مثبت، یال ۰-۲ با علامت منفی و یال ۰-۱ با علامت مثبت.'
+						'سه یالِ مثلث که از هم جدا شده‌اند و هر کدام پیکان دارد: یالِ ۱-۲ با علامت مثبت، یالِ ۰-۲ با علامت منفی و یالِ ۰-۱ با علامت مثبت.'
 					)
-				: t('The three edges of the triangle pulled apart: [1,2], [0,2] and [0,1].', 'سه یالِ مثلث، جدا از هم: یال ۱-۲، یال ۰-۲ و یال ۰-۱.')}
+				: t('The three edges of the triangle pulled apart: [1,2], [0,2] and [0,1].', 'سه یالِ مثلث که از هم جدا شده‌اند: ۱-۲، ۰-۲ و ۰-۱.')}
 		>
 			{#each edges as e (e.label)}
 				<path d={line(e.a, e.b)} class="edge" marker-mid={signs ? 'url(#arrowmid-teal)' : undefined} />
@@ -95,8 +95,8 @@
 			viewBox="0 26 240 234"
 			maxHeight={262}
 			label={signs
-				? t('The six endpoints: at each vertex one copy with a plus and one with a minus; the pairs cancel.', 'شش سرِ یال‌ها: در هر رأس یک نسخه با علامت مثبت و یکی با علامت منفی؛ هر جفت خط می‌خورد.')
-				: t('The six endpoints: two copies of each vertex; the pairs cancel.', 'شش سرِ یال‌ها: دو نسخه از هر رأس؛ هر جفت خط می‌خورد.')}
+				? t('The six endpoints: at each vertex one copy with a plus and one with a minus; the pairs cancel.', 'شش سرِ یال‌ها: از هر رأس دو نسخه، یکی با علامت مثبت و یکی با علامت منفی، که با هم خط می‌خورند.')
+				: t('The six endpoints: two copies of each vertex; the pairs cancel.', 'شش سرِ یال‌ها: از هر رأس دو نسخه، که با هم خط می‌خورند.')}
 		>
 			<polygon points={T.map((p) => p.join(',')).join(' ')} class="ghost" />
 			{#each corners as c (c.v)}
@@ -126,9 +126,9 @@
 </div>
 <p class="note ui" aria-live="polite">
 	{#if signs}
-		{t('Each edge gives a plus to its head and a minus to its tail. Every vertex is the head of one edge and the tail of another.', 'هر یال به انتهایش علامت مثبت می‌دهد و به ابتدایش علامت منفی. هر رأس انتهای یک یال و ابتدای یالی دیگر است.')}
+		{t('Each edge gives a plus to its head and a minus to its tail. Every vertex is the head of one edge and the tail of another.', 'هر یال به انتهایش مثبت می‌دهد و به ابتدایش منفی. هر رأس هم انتهای یک یال است و ابتدای یالی دیگر.')}
 	{:else if isFa()}
-		هر رأس درست سرِ دو یال است: \([v] + [v] = 0\).
+		هر رأس سرِ دو تا از یال‌هاست: \([v] + [v] = 0\).
 	{:else}
 		Every vertex is an endpoint of exactly two edges: \([v] + [v] = 0\).
 	{/if}
