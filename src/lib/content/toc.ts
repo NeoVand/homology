@@ -323,7 +323,7 @@ const source: Part[] = [
 				blurb:
 					'The vortex field around a puncture, closed versus exact forms, the Poincaré lemma, de Rham’s theorem, and integration as the pairing of homology with cohomology.',
 				prereqs: ['cohomology/differential-forms', 'cohomology/cohomology-groups'],
-				minutes: 50
+				minutes: 40
 			},
 			{
 				id: 'cohomology/cup-product',
