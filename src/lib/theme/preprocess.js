@@ -3,11 +3,12 @@
 //   stroke="#5fd6cf"   becomes   stroke="var(--day,#0b7f79)var(--night,#5fd6cf)"
 //
 // so a figure is drawn once, in the colours of the night, and is right by day as well. app.css sets
-// --day and --night so that exactly one of the two colours counts. Three ways to step in where a
+// --day and --night so that exactly one of the two colours counts. Four ways to step in where a
 // drawing needs something else by day:
 //   - write the pair yourself: fill="var(--day,#fff) var(--night,#060912)"; it is left alone;
 //   - a style rule under html[data-theme='day'] is left alone too;
-//   - colours in <script> are never touched: use both() or now() from $lib/theme.
+//   - so are the rules between /* same by day */ and /* /same by day */: a thing of one colour (a printed map);
+//   - colours in <script>, and those handed to both() or now() of $lib/theme, are never touched: use these.
 import { dayOf, dayText, pair, read, triple } from './twin.js';
 
 const COLOUR = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])|\b(?:rgb|hsl)a?\((?:[^(){}$]*)\)/g;
@@ -139,6 +140,7 @@ export function textClasses(html) {
 export function dayStyles(css, words = new Set()) {
 	/** @type {[number, number][]} */
 	const hide = [...ranges(css, 'var(--day,'), ...ranges(css, 'var(--night,')];
+	for (const m of css.matchAll(/\/\* same by day \*\/[\s\S]*?\/\* \/same by day \*\//g)) hide.push([m.index, m.index + m[0].length]);
 	for (const m of css.matchAll(/\/\*[\s\S]*?\*\//g)) hide.push([m.index, m.index + m[0].length]);
 	for (const m of css.matchAll(/[^{};]*data-theme[^{}]*\{[^{}]*\}/g)) hide.push([m.index, m.index + m[0].length]);
 	return around(css, hide, (s) =>
@@ -149,7 +151,7 @@ export function dayStyles(css, words = new Set()) {
 /** @param {string} html */
 export function dayMarkup(html) {
 	/** @type {[number, number][]} */
-	const hide = [...ranges(html, 'var(--day,'), ...ranges(html, 'var(--night,'), ...ranges(html, 'url(#')];
+	const hide = [...ranges(html, 'var(--day,'), ...ranges(html, 'var(--night,'), ...ranges(html, 'both('), ...ranges(html, 'now('), ...ranges(html, 'url(#')];
 	// (KaTeX takes only plain colours: render.ts sees to those of a formula set at run time)
 	// a gradient of nothing but white (and black) is part of a mask, or a gleam: it stays as it is
 	for (const m of html.matchAll(/<(radialGradient|linearGradient)\b[\s\S]*?<\/\1>/g))

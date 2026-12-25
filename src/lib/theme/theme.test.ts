@@ -79,12 +79,13 @@ describe('the preprocessor', () => {
 		expect(night(dayMarkup(html))).toBe(html);
 	});
 	it('leaves alone pairs written by hand, day rules, masks, gleams and links', () => {
-		for (const css of [`.a{fill:var(--day, #fff) var(--night, #060912)}`, `:global(html[data-theme='day']) .a{color:#fff}`]) expect(dayStyles(css)).toBe(css);
+		for (const css of [`.a{fill:var(--day, #fff) var(--night, #060912)}`, `:global(html[data-theme='day']) .a{color:#fff}`, `/* same by day */ .a{color:#fff} .b{fill:#efe4c9} /* /same by day */`]) expect(dayStyles(css)).toBe(css);
 		for (const html of [
 			`<mask id="m"><rect fill="#fff" /></mask>`,
 			`<linearGradient id="g"><stop stop-color="#fff" /><stop stop-color="#000" /></linearGradient>`,
 			`<a href="#abc">x</a>`,
-			`<rect fill="url(#fade)" />`
+			`<rect fill="url(#fade)" />`,
+			`<rect fill={on ? both('#fff', '#000') : now("#fff")} />`
 		])
 			expect(dayMarkup(html)).toBe(html);
 	});

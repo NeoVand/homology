@@ -1,1 +1,1 @@
-export { both, now, plain, setDay, theme } from './theme.svelte';
+export { both, now, plain, theme, turnLight } from './theme.svelte';

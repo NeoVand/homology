@@ -276,7 +276,8 @@ All of these come from `$lib/theme`, except `dayDefine`, which is in `$lib/three
 
 - **When a twin is not good enough**, choose it yourself: `both('#f9e9c4', '#c9932f')` in a script,
   `var(--day, #c9932f) var(--night, #f9e9c4)` in a style, or a rule that begins with
-  `:global(html[data-theme='day'])`.
+  `:global(html[data-theme='day'])`. A thing that has one colour in any light, such as a printed map,
+  goes between `/* same by day */` and `/* /same by day */`.
 - **Thin layers of gold** go beige by day. Backgrounds and fills are looked after; in three.js use
   `washColor('gold')` for a thin sheet.
 - **Words for colours**: gold, teal, violet, rose and blue are true in both editions. White, dark,

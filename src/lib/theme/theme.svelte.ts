@@ -41,9 +41,12 @@ function apply(day: boolean) {
 	}
 }
 
+/** what the reader asked for last: the page follows a moment later, and may be asked again before that */
+let wanted = theme.day;
+
 /** Change over, the new light spreading from the point (x, y) of the window. */
-export function setDay(day: boolean, x = innerWidth / 2, y = 0) {
-	if (day === theme.day) return;
+export function turnLight(x = innerWidth / 2, y = 0) {
+	const day = (wanted = !wanted);
 	const root = document.documentElement;
 	if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply(day);
 	root.dataset.turning = '';

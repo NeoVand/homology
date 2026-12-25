@@ -4,7 +4,7 @@
 	import DuoIcon from '$lib/components/ui/DuoIcon.svelte';
 	import { MoonIcon, SunIcon } from '$lib/icons';
 	import { t } from '$lib/i18n';
-	import { setDay, theme } from '$lib/theme';
+	import { theme, turnLight } from '$lib/theme';
 
 	// the prerendered page is the night's: catch up after it has been taken over
 	let day = $state(false);
@@ -14,7 +14,7 @@
 
 	function turn(e: MouseEvent & { currentTarget: HTMLElement }) {
 		const r = e.currentTarget.getBoundingClientRect();
-		setDay(!theme.day, r.left + r.width / 2, r.top + r.height / 2);
+		turnLight(r.left + r.width / 2, r.top + r.height / 2);
 	}
 </script>
 
