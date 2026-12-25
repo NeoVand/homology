@@ -26,23 +26,23 @@
 			title: t('The projective plane as a hexagon', 'صفحهٔ تصویری به شکل شش‌ضلعی'),
 			body: t(
 				'The ten triangles of the six-vertex \\(\\RP^2\\), spread out flat. Opposite points of the rim are glued, so the rim labels read \\(4, 5, 6\\) and then \\(4, 5, 6\\) again. The gold arrows follow the loop \\(c = [4,5] + [5,6] - [4,6]\\), that is, \\(4 \\to 5 \\to 6 \\to 4\\).',
-				'ده مثلثِ صفحهٔ تصویریِ شش‌رأسی، \\(\\RP^2\\)، که روی صفحه پهن شده‌اند. نقطه‌های روبه‌روی لبه به هم چسبیده‌اند، پس برچسب‌های لبه \\(4, 5, 6\\) و بعد دوباره \\(4, 5, 6\\) خوانده می‌شوند. پیکان‌های طلایی طوقهٔ \\(c = [4,5] + [5,6] - [4,6]\\) را دنبال می‌کنند، یعنی \\(4 \\to 5 \\to 6 \\to 4\\).'
+				'ده مثلثِ صفحهٔ تصویریِ شش‌رأسی، \\(\\RP^2\\)، که صاف روی کاغذ پهن شده‌اند. نقطه‌های روبه‌روی لبه به هم چسبیده‌اند، پس دورِ لبه می‌خوانیم \\(4, 5, 6\\) و بعد دوباره \\(4, 5, 6\\). پیکان‌های طلایی حلقهٔ \\(c = [4,5] + [5,6] - [4,6]\\) را نشان می‌دهند، یعنی \\(4 \\to 5 \\to 6 \\to 4\\).'
 			)
 		},
 		{
 			label: t('Orient', 'جهت دادن'),
-			title: t('Orient every triangle counterclockwise', 'به همهٔ مثلث‌ها جهت پادساعتگرد بدهید'),
+			title: t('Orient every triangle anticlockwise', 'به همهٔ مثلث‌ها جهتِ پادساعتگرد بدهید'),
 			body: t(
-				'Inside a flat hexagon there is no obstruction: give every triangle the counterclockwise orientation (violet arrows) and add them all up, \\(T = \\sum \\pm t\\).',
-				'درون شش‌ضلعیِ تخت هیچ مانعی در کار نیست: به هر مثلث جهت پادساعتگرد بدهید (پیکان‌های بنفش) و همه را با هم جمع کنید، \\(T = \\sum \\pm t\\).'
+				'Inside a flat hexagon nothing is in the way: give every triangle the anticlockwise orientation (violet arrows) and add them all up, \\(T = \\sum \\pm t\\).',
+				'در شش‌ضلعیِ تخت هیچ چیز جلویتان را نمی‌گیرد: به همهٔ مثلث‌ها جهتِ پادساعتگرد بدهید (پیکان‌های بنفش) و همه را با هم جمع کنید، \\(T = \\sum \\pm t\\).'
 			)
 		},
 		{
 			label: t('Cancel', 'حذف'),
-			title: t('Interior edges cancel', 'یال‌های درونی حذف می‌شوند'),
+			title: t('Interior edges cancel', 'یال‌های داخلی حذف می‌شوند'),
 			body: t(
 				'Each interior edge is shared by two triangles that run along it in opposite directions, so it cancels from \\(\\partial T\\). Only the rim of the hexagon is left.',
-				'هر یال درونی میان دو مثلث مشترک است که آن را در دو جهت مخالف می‌پیمایند، پس از \\(\\partial T\\) حذف می‌شود. فقط لبهٔ شش‌ضلعی می‌ماند.'
+				'هر یالِ داخلی مالِ دو مثلث است که در دو جهتِ مخالف از آن رد می‌شوند، پس در \\(\\partial T\\) خط می‌خورد. فقط لبهٔ شش‌ضلعی می‌ماند.'
 			)
 		},
 		{
@@ -50,15 +50,15 @@
 			title: t('The rim is c, twice', isolateMath('لبه همان c است، دو بار')),
 			body: t(
 				'Going once around the rim we read \\(4 \\to 5 \\to 6 \\to 4\\) and then, after the gluing, \\(4 \\to 5 \\to 6 \\to 4\\) again. Both halves are the same loop \\(c\\), run in the same direction. So \\(\\partial T = 2c\\): twice \\(c\\) is a boundary.',
-				'اگر یک بار دور لبه بگردیم می‌خوانیم \\(4 \\to 5 \\to 6 \\to 4\\) و بعد، به خاطر چسباندن، دوباره \\(4 \\to 5 \\to 6 \\to 4\\). هر دو نیمه همان طوقهٔ \\(c\\) هستند و در یک جهت پیموده می‌شوند. پس \\(\\partial T = 2c\\): دو برابرِ \\(c\\) مرز است.'
+				'یک بار که دورِ لبه بگردیم، می‌خوانیم \\(4 \\to 5 \\to 6 \\to 4\\) و بعد، چون نقطه‌های روبه‌رو به هم چسبیده‌اند، دوباره \\(4 \\to 5 \\to 6 \\to 4\\). هر دو نصفه همان حلقهٔ \\(c\\) هستند و در یک جهت طی می‌شوند. پس \\(\\partial T = 2c\\): دو برابرِ \\(c\\) مرز است.'
 			)
 		},
 		{
-			label: t('c alone?', isolateMath('c به‌تنهایی؟')),
-			title: t('But c on its own bounds nothing', isolateMath('ولی c به‌تنهایی مرز هیچ چیز نیست')),
+			label: t('c alone?', isolateMath('خودِ c چه؟')),
+			title: t('But c on its own bounds nothing', isolateMath('ولی خودِ c مرزِ هیچ چیز نیست')),
 			body: t(
 				'Click triangles to choose a set \\(S\\) and watch its mod-2 boundary (teal). Can you make it equal \\(c\\) (dashed gold)? You cannot: a computer checks all \\(2^{10} = 1024\\) sets of triangles and none works. An integer chain with boundary \\(c\\) would give such a set by reducing mod 2, so \\(c\\) is not a boundary over \\(\\Z\\) either. Hence \\([c] \\ne 0\\) but \\(2[c] = 0\\).',
-				'روی مثلث‌ها بزنید تا مجموعهٔ \\(S\\) را بسازید و مرزِ آن را به پیمانهٔ ۲ (فیروزه‌ای) ببینید. می‌توانید کاری کنید که مرزش برابر \\(c\\) (خط‌چین طلایی) شود؟ نمی‌توانید: رایانه هر \\(2^{10} = 1024\\) مجموعهٔ مثلث‌ها را امتحان می‌کند و هیچ‌کدام جواب نمی‌دهد. زنجیری صحیح با مرزِ \\(c\\)، پس از کاهش به پیمانهٔ ۲، چنین مجموعه‌ای به دست می‌داد، پس \\(c\\) روی \\(\\Z\\) هم مرز نیست. بنابراین \\([c] \\ne 0\\) ولی \\(2[c] = 0\\).'
+				'روی مثلث‌ها بزنید تا مجموعهٔ \\(S\\) را بسازید و مرزش را به پیمانهٔ ۲ (فیروزه‌ای) ببینید. می‌توانید کاری کنید که مرزش همان \\(c\\) (خط‌چینِ طلایی) شود؟ نه: کامپیوتر هر \\(2^{10} = 1024\\) مجموعه را امتحان می‌کند و هیچ‌کدام جواب نمی‌دهد. اگر زنجیری با ضرایب صحیح بود که مرزش \\(c\\) باشد، به پیمانهٔ ۲ که می‌خواندیمش یکی از همین مجموعه‌ها می‌شد؛ پس \\(c\\) روی \\(\\Z\\) هم مرز نیست. یعنی \\([c] \\ne 0\\)، ولی \\(2[c] = 0\\).'
 			)
 		}
 	]);
@@ -113,7 +113,7 @@
 			</Svg>
 		</div>
 		<div class="text">
-			<div class="kicker ui">{t(`Step ${step + 1} of ${steps.length}`, `گام ${num(step + 1)} از ${num(steps.length)}`)}</div>
+			<div class="kicker ui">{t(`Step ${step + 1} of ${steps.length}`, `قدمِ ${num(step + 1)} از ${num(steps.length)}`)}</div>
 			<h4 class="title">{steps[step].title}</h4>
 			<p class="body">{@html renderMathInText(steps[step].body)}</p>
 			{#if step === 3}
@@ -123,18 +123,18 @@
 					<span>
 						{t(
 							`${S.size} ${S.size === 1 ? 'triangle' : 'triangles'} chosen · boundary has ${dS.size} ${dS.size === 1 ? 'edge' : 'edges'}`,
-							`${num(S.size)} مثلث انتخاب شده · مرز ${num(dS.size)} یال دارد`
+							`${num(S.size)} مثلث انتخاب کرده‌اید · مرزش ${num(dS.size)} یال دارد`
 						)}
 					</span>
-					{#if matches}<span class="win">{t('That would be a filling of c. (This cannot happen.)', isolateMath('این یعنی c پر شده است. (چنین چیزی ممکن نیست.)'))}</span>{/if}
+					{#if matches}<span class="win">{t('That would be a filling of c. (This cannot happen.)', isolateMath('یعنی c را پر کرده‌اید! (چنین چیزی ممکن نیست.)'))}</span>{/if}
 					<Button onclick={() => (S = new Set())}>{t('Clear', 'پاک کردن')}</Button>
 					<Button onclick={() => (S = new Set(K.simplices[2].map((_, i) => i)))}>{t('All ten', 'هر ده تا')}</Button>
 				</div>
 				{#if S.size === 10}
 					<p class="note">
 						{#if isFa()}
-							هر ده مثلث: مرز به پیمانهٔ ۲ تهی است، پس کلِ رویه به پیمانهٔ ۲ یک ۲-دور است. این همان
-							گروهِ «اضافیِ» \(H_2(\RP^2;\Z/2) \cong \Z/2\) است.
+							هر ده مثلث با هم: مرز به پیمانهٔ ۲ خالی است، پس کلِ سطح به پیمانهٔ ۲ یک ۲-دور است. آن
+							\(H_2(\RP^2;\Z/2) \cong \Z/2\)ِ «اضافی» از همین‌جا می‌آید.
 						{:else}
 							All ten triangles: mod 2 the boundary is empty, so the whole surface is a mod-2 2-cycle. That is the “extra”
 							\(H_2(\RP^2;\Z/2) \cong \Z/2\).

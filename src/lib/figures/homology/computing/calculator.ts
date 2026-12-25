@@ -32,7 +32,7 @@ export const gallery: CalcEntry[] = [
 	{ id: 'mobius', label: ['Möbius band', 'نوار موبیوس'], make: C.mobiusBand, view3d: 'mobius' },
 	{ id: 'genus2', label: ['Genus 2', 'گونهٔ ۲'], make: C.genus2 },
 	{ id: 'ball', label: ['Ball', 'گوی'], make: C.solidTetrahedron, view3d: 'ball' },
-	{ id: 'wrap3', label: ['Triple wrap', 'پیچشِ سه‌باره'], make: () => wrappedDisk(3) }
+	{ id: 'wrap3', label: ['Triple wrap', 'سه بار پیچیده'], make: () => wrappedDisk(3) }
 ];
 
 // ── parsing ────────────────────────────────────────────────────────────────
@@ -67,16 +67,16 @@ export function parseFacets(text: string, limits = { vertices: 40, simplices: 40
 		else
 			return no(
 				`I could not read “${s}”. Write simplices like 012, 0 1 2 or [10,11,12].`,
-				`نتوانستم «\u2066${s}\u2069» را بخوانم. سادک‌ها را به شکل \u2066012\u2069، \u20660 1 2\u2069 یا \u2066[10,11,12]\u2069 بنویسید.`
+				`نتوانستم «\u2066${s}\u2069» را بخوانم. سادک‌ها را این‌طوری بنویسید: \u2066012\u2069 یا \u20660 1 2\u2069 یا \u2066[10,11,12]\u2069.`
 			);
 	}
 	for (const f of facets) {
-		if (f.some((x) => !Number.isInteger(x) || x < 0)) return no('Vertices are numbered 0, 1, 2, …: whole numbers only.', 'شمارهٔ رأس‌ها ۰، ۱، ۲، … است: فقط عددهای طبیعی و صفر.');
-		if (new Set(f).size !== f.length) return no(`A simplex cannot repeat a vertex: [${f.join(',')}].`, `هیچ سادکی رأسِ تکراری ندارد: \u2066[${f.join(',')}]\u2069.`);
-		if (f.length - 1 > limits.dim) return no(`Dimension at most ${limits.dim}, please: [${f.join(',')}] is too big.`, `بُعد حداکثر ${num(limits.dim)} باشد: \u2066[${f.join(',')}]\u2069 بزرگ‌تر از آن است.`);
+		if (f.some((x) => !Number.isInteger(x) || x < 0)) return no('Vertices are numbered 0, 1, 2, …: whole numbers only.', 'شمارهٔ رأس‌ها باید ۰، ۱، ۲، … باشد: فقط صفر و عددهای طبیعی.');
+		if (new Set(f).size !== f.length) return no(`A simplex cannot repeat a vertex: [${f.join(',')}].`, `یک رأس را نمی‌شود در یک سادک دو بار نوشت: \u2066[${f.join(',')}]\u2069.`);
+		if (f.length - 1 > limits.dim) return no(`Dimension at most ${limits.dim}, please: [${f.join(',')}] is too big.`, `بُعد نباید از ${num(limits.dim)} بیشتر شود: \u2066[${f.join(',')}]\u2069 زیادی بزرگ است.`);
 	}
 	const verts = new Set(facets.flat());
-	if (verts.size > limits.vertices) return no(`At most ${limits.vertices} vertices, please.`, `حداکثر ${num(limits.vertices)} رأس بنویسید.`);
+	if (verts.size > limits.vertices) return no(`At most ${limits.vertices} vertices, please.`, `بیشتر از ${num(limits.vertices)} رأس نمی‌شود.`);
 	if (!facets.length) return no('Type at least one simplex.', 'دست‌کم یک سادک بنویسید.');
 	return { facets };
 }

@@ -1,5 +1,5 @@
 <script lang="ts">
-	// All eighteen triangles of the torus grid and of the Klein bottle grid, walked counterclockwise and
+	// All eighteen triangles of the torus grid and of the Klein bottle grid, walked anticlockwise and
 	// added up. Step by step the arrows that run along the same edge in opposite directions cancel:
 	// inside the square, then on the straight-glued sides, then (or not!) on the bottom and the top.
 	import Svg from '$lib/components/svg/Svg.svelte';
@@ -30,31 +30,31 @@
 	});
 	const story = $derived([
 		{
-			label: t('Walk', 'پیمودن'),
+			label: t('Walk', 'دور زدن'),
 			text: t(
-				'Walk around every triangle counterclockwise. Each edge now carries two arrows, one from each of its two triangles; on the rim of the square, look for the second one on the opposite side.',
-				'دور هر مثلث پادساعتگرد بگردید. حالا هر یال دو پیکان دارد، از هر یک از دو مثلثش یکی؛ برای یال‌های لبهٔ مربع، پیکانِ دوم را روی ضلع روبه‌رو پیدا کنید.'
+				'Walk around every triangle anticlockwise. Each edge now carries two arrows, one from each of its two triangles; on the rim of the square, look for the second one on the opposite side.',
+				'دورِ هر مثلث پادساعتگرد بگردید. حالا روی هر یال دو پیکان هست، از هر کدام از دو مثلثش یکی؛ برای یال‌های لبهٔ مربع، پیکانِ دوم را روی ضلعِ روبه‌رو پیدا کنید.'
 			)
 		},
 		{
-			label: t('Inside', 'درون مربع'),
+			label: t('Inside', 'داخلِ مربع'),
 			text: t(
 				'Inside the square, the two arrows on an edge always run in opposite directions. They cancel, and only the rim is left.',
-				'درون مربع، دو پیکانِ هر یال همیشه در دو جهت مخالف می‌روند. یکدیگر را حذف می‌کنند و فقط لبه می‌ماند.'
+				'داخلِ مربع، دو پیکانِ هر یال همیشه در دو جهتِ مخالف‌اند. همدیگر را حذف می‌کنند و فقط لبه می‌ماند.'
 			)
 		},
 		{
 			label: t('Left and right', 'چپ و راست'),
 			text: t(
 				'The left side was walked down and the right side up. These sides are glued straight, so here too the arrows cancel, on both surfaces.',
-				'ضلع چپ رو به پایین پیموده شده است و ضلع راست رو به بالا. این دو ضلع بی‌وارونگی چسبانده شده‌اند، پس اینجا هم پیکان‌ها حذف می‌شوند، در هر دو رویه.'
+				'از ضلعِ چپ پایین آمده‌ایم و از ضلعِ راست بالا رفته‌ایم. این دو ضلع صاف به هم چسبیده‌اند، پس اینجا هم پیکان‌ها همدیگر را حذف می‌کنند، در هر دو سطح.'
 			)
 		},
 		{
 			label: t('The seam', 'درز'),
 			text: t(
-				'Read the numbers along the arrows. Below, both squares say \\(0 \\to 1 \\to 2 \\to 0\\). Above, the torus says \\(0 \\to 2 \\to 1 \\to 0\\), the opposite, and all is gone. The Klein bottle says \\(0 \\to 1 \\to 2 \\to 0\\) once more: the loop \\(a\\), twice.',
-				'عددها را در امتداد پیکان‌ها بخوانید. در پایین، هر دو مربع می‌گویند \\(0 \\to 1 \\to 2 \\to 0\\). در بالا، چنبره می‌گوید \\(0 \\to 2 \\to 1 \\to 0\\)، یعنی برعکس، و همه چیز از میان می‌رود. بطری کلاین دوباره می‌گوید \\(0 \\to 1 \\to 2 \\to 0\\): طوقهٔ \\(a\\)، دو بار.'
+				'Read the numbers along the arrows. Below, both squares say \\(0 \\to 1 \\to 2 \\to 0\\). Above, the torus says \\(0 \\to 2 \\to 1 \\to 0\\), the opposite, so nothing is left. The Klein bottle says \\(0 \\to 1 \\to 2 \\to 0\\) once more: the loop \\(a\\), twice.',
+				'شماره‌ها را در جهتِ پیکان‌ها بخوانید. پایین، در هر دو مربع نوشته \\(0 \\to 1 \\to 2 \\to 0\\). بالا، در چنبره نوشته \\(0 \\to 2 \\to 1 \\to 0\\)، یعنی برعکسش، پس چیزی باقی نمی‌ماند. در بطری کلاین باز هم نوشته \\(0 \\to 1 \\to 2 \\to 0\\): حلقهٔ \\(a\\)، دو بار.'
 			)
 		}
 	]);
@@ -87,12 +87,12 @@
 			maxHeight={340}
 			label={w === 'torus'
 				? t(
-						`The torus grid with every triangle walked counterclockwise; ${left.torus} arrows have not been cancelled`,
-						`شبکهٔ چنبره که همهٔ مثلث‌هایش پادساعتگرد پیموده شده‌اند؛ ${num(left.torus)} پیکان هنوز حذف نشده است`
+						`The torus grid with every triangle walked anticlockwise; ${left.torus} arrows have not been cancelled`,
+						`شبکهٔ چنبره که دورِ همهٔ مثلث‌هایش پادساعتگرد گشته‌ایم؛ هنوز ${num(left.torus)} پیکان حذف نشده است`
 					)
 				: t(
-						`The Klein bottle grid with every triangle walked counterclockwise; ${left.klein} arrows have not been cancelled`,
-						`شبکهٔ بطری کلاین که همهٔ مثلث‌هایش پادساعتگرد پیموده شده‌اند؛ ${num(left.klein)} پیکان هنوز حذف نشده است`
+						`The Klein bottle grid with every triangle walked anticlockwise; ${left.klein} arrows have not been cancelled`,
+						`شبکهٔ بطری کلاین که دورِ همهٔ مثلث‌هایش پادساعتگرد گشته‌ایم؛ هنوز ${num(left.klein)} پیکان حذف نشده است`
 					)}
 		>
 			{#each L.tris as d, j (j)}
@@ -111,7 +111,7 @@
 			{#if step === 3}
 				<TeX tex={w === 'torus' ? '\\partial\\big(\\textstyle\\sum \\pm t\\big) = 0' : '\\partial\\big(\\textstyle\\sum \\pm t\\big) = 2a'} />
 			{:else}
-				<span class="ui">{t(`${left[w]} arrows left`, `${num(left[w])} پیکان مانده`)}</span>
+				<span class="ui">{t(`${left[w]} arrows left`, `${num(left[w])} پیکان مانده است`)}</span>
 			{/if}
 		</div>
 	</div>
@@ -119,7 +119,7 @@
 
 <div class="story" bind:clientWidth={cw}>
 	{#if narrow}
-		<div class="pick"><Segmented bind:value={shown} options={[{ value: 'torus', label: names.torus }, { value: 'klein', label: names.klein }]} label={t('Surface', 'رویه')} /></div>
+		<div class="pick"><Segmented bind:value={shown} options={[{ value: 'torus', label: names.torus }, { value: 'klein', label: names.klein }]} label={t('Surface', 'سطح')} /></div>
 		{@render picture(shown)}
 	{:else}
 		<div class="pair">

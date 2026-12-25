@@ -131,11 +131,11 @@ export function rowReduceSteps(M0: number[][], field: Field): MatStep[] {
 			field === 'Z2'
 				? tr(
 						'Every entry is read modulo 2: each \\(-1\\) has become \\(1\\), because \\(-1 = 1\\) in \\(\\Z/2\\).',
-						'همهٔ درایه‌ها به پیمانهٔ ۲ خوانده شده‌اند: هر \\(-1\\) به \\(1\\) تبدیل شده است، چون در \\(\\Z/2\\) داریم \\(-1 = 1\\).'
+						'همهٔ درایه‌ها را به پیمانهٔ ۲ خوانده‌ایم: هر \\(-1\\) شده است \\(1\\)، چون در \\(\\Z/2\\) داریم \\(-1 = 1\\).'
 					)
 				: tr(
 						'The matrix over \\(\\Q\\): we may add any fraction of one row to another.',
-						'ماتریس روی \\(\\Q\\): هر مضرب گویایی از یک سطر را می‌شود به سطری دیگر افزود.'
+						'ماتریس روی \\(\\Q\\): هر سطر را می‌شود در هر کسری ضرب کرد و به سطری دیگر اضافه کرد.'
 					),
 		ops: []
 	});
@@ -180,11 +180,11 @@ export function rowReduceSteps(M0: number[][], field: Field): MatStep[] {
 			note: ops.some((o) => o.kind === 'add')
 				? tr(
 						`Pivot ${done.length}, in column ${c + 1}: every entry below it is cleared.`,
-						`درایهٔ محوریِ ${num(done.length)}، در ستون ${num(c + 1)}: همهٔ درایه‌های زیر آن پاک می‌شوند.`
+						`درایهٔ محوریِ شمارهٔ ${num(done.length)}، در ستونِ ${num(c + 1)}: همهٔ درایه‌های زیرش پاک می‌شوند.`
 					)
 				: tr(
 						`Pivot ${done.length}, in column ${c + 1}: there is nothing left to clear below it.`,
-						`درایهٔ محوریِ ${num(done.length)}، در ستون ${num(c + 1)}: زیر آن چیزی برای پاک کردن نمانده است.`
+						`درایهٔ محوریِ شمارهٔ ${num(done.length)}، در ستونِ ${num(c + 1)}: زیرش چیزی برای پاک کردن نمانده است.`
 					),
 			ops: opsTeX(ops)
 		});
@@ -198,7 +198,7 @@ export function rowReduceSteps(M0: number[][], field: Field): MatStep[] {
 		done: done.slice(),
 		note: tr(
 			`Echelon form: ${done.length} pivots, so the rank over \\(${field === 'Z2' ? '\\Z/2' : '\\Q'}\\) is \\(${done.length}\\).`,
-			`شکل پلکانی: ${num(done.length)} درایهٔ محوری، پس رتبه روی \\(${field === 'Z2' ? '\\Z/2' : '\\Q'}\\) برابر \\(${done.length}\\) است.`
+			`شکل پلکانی: ${num(done.length)} درایهٔ محوری داریم، پس رتبه روی \\(${field === 'Z2' ? '\\Z/2' : '\\Q'}\\) برابر \\(${done.length}\\) است.`
 		),
 		ops: []
 	});
@@ -243,7 +243,7 @@ export function smithSteps(M0: number[][]): SmithStepResult {
 		done: [],
 		note: tr(
 			'The integer matrix. Allowed moves: swap two rows or columns, change the sign of one, add an integer multiple of one row (or column) to another.',
-			'ماتریس صحیح. حرکت‌های مجاز: جابه‌جا کردن دو سطر یا دو ستون، عوض کردنِ علامت یکی، افزودن مضربی صحیح از یک سطر (یا ستون) به سطری (یا ستونی) دیگر.'
+			'ماتریس با درایه‌های صحیح. کارهای مجاز: دو سطر یا دو ستون را با هم عوض کنیم، علامتِ یکی را برگردانیم، یا مضربِ صحیحی از یک سطر (یا ستون) را به یکی دیگر اضافه کنیم.'
 		),
 		ops: []
 	});
@@ -362,11 +362,11 @@ export function smithSteps(M0: number[][]): SmithStepResult {
 				d === 1
 					? tr(
 							`Pivot ${t + 1}: a \\(1\\) is brought to the corner, and its row and column are cleared.`,
-							`درایهٔ محوریِ ${num(t + 1)}: یک \\(1\\) به گوشه می‌آید و سطر و ستونش پاک می‌شوند.`
+							`درایهٔ محوریِ شمارهٔ ${num(t + 1)}: یک \\(1\\) را به گوشه می‌آوریم و بقیهٔ سطر و ستونش را پاک می‌کنیم.`
 						)
 					: tr(
 							`Pivot ${t + 1}: the smallest entry left is \\(${d}\\), and integer moves cannot shrink it further. It is an invariant factor.`,
-							`درایهٔ محوریِ ${num(t + 1)}: کوچک‌ترین درایه‌ای که مانده \\(${d}\\) است و حرکت‌های صحیح نمی‌توانند کوچک‌ترش کنند. این یک عامل ناورداست.`
+							`درایهٔ محوریِ شمارهٔ ${num(t + 1)}: کوچک‌ترین درایه‌ای که مانده \\(${d}\\) است و با عمل‌های صحیح کوچک‌تر نمی‌شود. این یکی از عامل‌های ناورداست.`
 						),
 			ops: opsTeX(ops)
 		});
@@ -382,7 +382,7 @@ export function smithSteps(M0: number[][]): SmithStepResult {
 		done: done.slice(),
 		note: tr(
 			`Smith normal form: ${ones} ${ones === 1 ? 'entry' : 'entries'} equal to \\(1\\)${big.length ? ` and ${big.map((d) => `one \\(${d}\\)`).join(', ')}` : ''}, so the rank is \\(${diag.length}\\).`,
-			`فرم نرمال اسمیت: ${num(ones)} درایهٔ برابر \\(1\\)${big.length ? ` و ${big.map((d) => `یک \\(${d}\\)`).join('، ')}` : ''}، پس رتبه \\(${diag.length}\\) است.`
+			`فرم نرمال اسمیت: ${num(ones)} تا \\(1\\)${big.length ? ` و ${big.map((d) => `یک \\(${d}\\)`).join('، ')}` : ''}، پس رتبه \\(${diag.length}\\) است.`
 		),
 		ops: []
 	});

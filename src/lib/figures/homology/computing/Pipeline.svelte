@@ -124,7 +124,7 @@
 
 <div class="pipe">
 	<div class="top ui">
-		<Segmented bind:value={kind} options={(['torus', 'klein', 'rp2'] as Gluing[]).map((k) => ({ value: k, label: names[k] }))} label={t('Choose a surface', 'یک رویه انتخاب کنید')} />
+		<Segmented bind:value={kind} options={(['torus', 'klein', 'rp2'] as Gluing[]).map((k) => ({ value: k, label: names[k] }))} label={t('Choose a surface', 'یک سطح انتخاب کنید')} />
 	</div>
 	<div bind:clientWidth={cw}>
 		<Svg
@@ -132,7 +132,7 @@
 			maxHeight={narrow ? 670 : 300}
 			label={t(
 				`The homology machine for the ${names[kind].toLowerCase()}: a square cut into two triangles with its sides glued, its two boundary matrices, their normal forms, and the homology groups`,
-				`ماشین همولوژی برای ${names[kind]}: مربعی که به دو مثلث بریده شده و ضلع‌هایش چسبانده شده‌اند، دو ماتریس مرزی‌اش، فرم‌های نرمال آن‌ها، و گروه‌های همولوژی`
+				`ماشین همولوژی برای ${names[kind]}: مربعی که به دو مثلث تقسیم شده و ضلع‌هایش به هم چسبیده‌اند، دو ماتریس مرزی‌اش، فرم‌های نرمالشان، و گروه‌های همولوژی`
 			)}
 		>
 			<defs>

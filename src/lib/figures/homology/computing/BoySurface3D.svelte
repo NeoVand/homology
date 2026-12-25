@@ -135,19 +135,19 @@
 	const here = $derived(pathPoint(walk));
 	const say = $derived(
 		walk >= 0.999
-			? t('Once round the rim is twice round c.', isolateMath('یک دورِ کاملِ لبه، دو دورِ کامل روی c است.'))
+			? t('Once round the rim is twice round c.', isolateMath('یک دورِ کامل روی لبه یعنی دو دورِ کامل روی c.'))
 			: walk <= 0.001
-				? t('Walk once round the rim of the hexagon and watch the surface.', 'یک بار دور لبهٔ شش‌ضلعی بگردید و رویه را تماشا کنید.')
+				? t('Walk once round the rim of the hexagon and watch the surface.', 'یک بار دورِ لبهٔ شش‌ضلعی بگردید و حواستان به سطح باشد.')
 				: walk < 0.5
-					? t('Along c for the first time …', isolateMath('بار نخست روی c …'))
-					: t('… and along c again, on its other side.', isolateMath('… و دوباره روی c، این بار از سمت دیگرش.'))
+					? t('Along c for the first time …', isolateMath('بارِ اول روی c …'))
+					: t('… and along c again, on its other side.', isolateMath('… و دوباره روی c، این بار از آن طرفش.'))
 	);
 </script>
 
 <div class="boy">
 	<div class="stage">
 		<div class="flat">
-			<svg class="hex" viewBox={ex.L.viewBox} role="img" aria-label={t('The hexagon, with a walker going round its rim', 'شش‌ضلعی، با رهگذری که دور لبه‌اش می‌گردد')}>
+			<svg class="hex" viewBox={ex.L.viewBox} role="img" aria-label={t('The hexagon, with a walker going round its rim', 'شش‌ضلعی، با نقطه‌ای که دورِ لبه‌اش راه می‌رود')}>
 				{#each ex.L.tris as d, j (j)}
 					<polygon points={[d.a, d.b, d.c].map((i) => ex.L.verts[i].p.join(',')).join(' ')} class="tri" />
 				{/each}
@@ -165,13 +165,13 @@
 			camera={{ position: [0, 0.6, 4.4], target: [0, -0.45, 0] }}
 			label={t(
 				'Boy’s surface, a model of the real projective plane in space, drawn as glass, with the loop c glowing in gold and a teal trail that runs along it twice.',
-				`رویهٔ بوی، مدلی از صفحهٔ تصویریِ حقیقی در فضا، به شکل شیشه؛ طوقهٔ ${isolateMath('c')} طلایی می‌درخشد و ردّی فیروزه‌ای دو بار در امتداد آن می‌رود.`
+				`سطح بوی، مدلی از صفحهٔ تصویریِ حقیقی در فضا، از شیشه؛ حلقهٔ ${isolateMath('c')} طلایی می‌درخشد و یک ردِ فیروزه‌ای دو بار از کنارش می‌گذرد.`
 			)}
 		/>
 	</div>
 	<p class="say" aria-live="polite">{say}</p>
 	<div class="ctl ui">
-		<Timeline bind:value={walk} duration={11} label={t('Walk round the rim', 'گشتن دور لبه')} readout={(v) => t(`c × ${(2 * v).toFixed(1)}`, isolateMath(`c × ${(2 * v).toFixed(1)}`))} />
+		<Timeline bind:value={walk} duration={11} label={t('Walk round the rim', 'گشتن دورِ لبه')} readout={(v) => t(`c × ${(2 * v).toFixed(1)}`, isolateMath(`c × ${(2 * v).toFixed(1)}`))} />
 		<Toggle bind:checked={showMesh} label={t('show the ten triangles', 'نمایشِ ده مثلث')} />
 	</div>
 </div>

@@ -83,11 +83,11 @@
 				say: big.length
 					? t(
 							`The rose \\(${big[0]}\\) is an invariant factor bigger than \\(1\\): it leaves the torsion \\(\\Z/${big[0]}\\) in \\(H_1\\).`,
-							`عددِ صورتیِ \\(${big[0]}\\) عامل ناوردایی بزرگ‌تر از \\(1\\) است: تابِ \\(\\Z/${big[0]}\\) را در \\(H_1\\) به جا می‌گذارد.`
+							`آن \\(${big[0]}\\)ِ صورتی عاملِ ناوردایی بزرگ‌تر از \\(1\\) است، و تابِ \\(\\Z/${big[0]}\\) در \\(H_1\\) از همان می‌آید.`
 						)
 					: t(
 							'No invariant factor exceeds \\(1\\), so \\(H_1\\) has no torsion. The golden column is zero: a 2-cycle.',
-							'هیچ عامل ناوردایی از \\(1\\) بزرگ‌تر نیست، پس \\(H_1\\) تاب ندارد. ستون طلایی صفر است: یک ۲-دور.'
+							'هیچ عاملِ ناوردایی از \\(1\\) بزرگ‌تر نیست، پس \\(H_1\\) تاب ندارد. ستونِ طلایی صفر شده است، یعنی یک ۲-دور داریم.'
 						)
 			};
 		}
@@ -96,11 +96,11 @@
 			say: big.length
 				? t(
 						`The last pivot is \\(${S.values[S.done[r - 1][0]][S.done[r - 1][1]]}\\): a good pivot over \\(\\Q\\), but over \\(\\Z/2\\) it is zero.`,
-						`آخرین درایهٔ محوری \\(${S.values[S.done[r - 1][0]][S.done[r - 1][1]]}\\) است: روی \\(\\Q\\) درایهٔ محوریِ خوبی است، ولی روی \\(\\Z/2\\) صفر است.`
+						`آخرین درایهٔ محوری \\(${S.values[S.done[r - 1][0]][S.done[r - 1][1]]}\\) است: روی \\(\\Q\\) هیچ ایرادی ندارد، ولی روی \\(\\Z/2\\) صفر است.`
 					)
 				: t(
 						`The golden column has no pivot: the triangles have a combination without boundary, a 2-cycle over \\(${F}\\).`,
-						`ستون طلایی درایهٔ محوری ندارد: ترکیبی از مثلث‌ها مرز ندارد، یعنی یک ۲-دور روی \\(${F}\\) داریم.`
+						`ستونِ طلایی درایهٔ محوری ندارد: ترکیبی از مثلث‌ها پیدا شده که مرزش صفر است، یعنی یک ۲-دور روی \\(${F}\\).`
 					)
 		};
 	});
@@ -108,7 +108,7 @@
 	const summary = $derived(
 		t(
 			`The boundary matrix of the ${names[which].toLowerCase()}, ${M.length} rows by ${M[0].length} columns, step ${at + 1}`,
-			`ماتریس مرزیِ ${names[which]}، ${num(M.length)} سطر و ${num(M[0].length)} ستون، گام ${num(at + 1)}`
+			`ماتریس مرزیِ ${names[which]}، ${num(M.length)} سطر و ${num(M[0].length)} ستون، قدمِ ${num(at + 1)}`
 		)
 	);
 	function pick(v: Source) {
@@ -131,7 +131,7 @@
 				value={mode}
 				options={modes.map((m) => ({ value: m, label: modeNames[m] }))}
 				onchange={setMode}
-				label={t('Choose the number system', 'دستگاه عددها را انتخاب کنید')}
+				label={t('Choose the number system', 'یک دستگاه عددی انتخاب کنید')}
 			/>
 		{/if}
 	</div>
@@ -152,10 +152,10 @@
 			/>
 		</div>
 		<div class="side">
-			<div class="kicker ui">{t(`Step ${at + 1} of ${steps.length}`, `گام ${num(at + 1)} از ${num(steps.length)}`)}</div>
+			<div class="kicker ui">{t(`Step ${at + 1} of ${steps.length}`, `قدمِ ${num(at + 1)} از ${num(steps.length)}`)}</div>
 			<p class="note">{@html renderMathInText(S.note)}</p>
 			{#if S.ops.length}
-				<ul class="ops" aria-label={t('operations in this step', 'عمل‌های این گام')}>
+				<ul class="ops" aria-label={t('operations in this step', 'عمل‌های این قدم')}>
 					{#each S.ops as op, i (i)}<li>{@html tex(op)}</li>{/each}
 				</ul>
 			{/if}
@@ -166,7 +166,7 @@
 				</div>
 			{:else if at === 0}
 				<p class="legend">
-					{t('One row for each edge, one column for each triangle; a dot is a zero.', 'هر سطر یک یال است و هر ستون یک مثلث؛ نقطه‌ها صفرند.')}
+					{t('One row for each edge, one column for each triangle; a dot is a zero.', 'هر سطر مالِ یک یال است و هر ستون مالِ یک مثلث؛ نقطه‌ها صفرند.')}
 				</p>
 			{/if}
 		</div>

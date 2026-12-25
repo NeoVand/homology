@@ -45,21 +45,21 @@
 				tex: '\\im(\\times 2) = 2\\Z, \\qquad \\Z / 2\\Z \\cong \\Z/2',
 				text: t(
 					'One-to-one, but only the even numbers are reached. What is left over, even versus odd, is a group with two elements: torsion.',
-					'یک‌به‌یک است، ولی فقط به عددهای زوج می‌رسد. آنچه باقی می‌ماند، یعنی فرقِ زوج و فرد، گروهی است با دو عضو: تاب.'
+					'یک‌به‌یک است، ولی فقط به عددهای زوج می‌رسد. چیزی که باقی می‌ماند، یعنی زوج یا فرد بودن، گروهی است با دو عضو. تاب همین است.'
 				)
 			},
 			Q: {
 				tex: 'y = 2x \\iff x = \\tfrac{y}{2}, \\qquad \\rank(\\times 2) = 1',
 				text: t(
 					'Invertible. Every number is twice something, \\(3 = 2 \\cdot \\tfrac32\\) for instance, so nothing is left over. Division destroys the torsion.',
-					'وارون‌پذیر است. هر عددی دو برابرِ چیزی است، مثلاً \\(3 = 2 \\cdot \\tfrac32\\)، پس چیزی باقی نمی‌ماند. تقسیم تاب را از میان می‌برد.'
+					'وارون‌پذیر است. هر عددی دو برابرِ عددی هست، مثلاً \\(3 = 2 \\cdot \\tfrac32\\)، پس چیزی باقی نمی‌ماند. همین که بشود تقسیم کرد، تاب از بین می‌رود.'
 				)
 			},
 			Z2: {
 				tex: '2 \\cdot 1 = 2 = 0, \\qquad \\rank(\\times 2) = 0',
 				text: t(
-					'Modulo 2, doubling sends everything to 0: the map is zero. The 2 has become invisible.',
-					'به پیمانهٔ ۲، دو برابر کردن همه چیز را به ۰ می‌فرستد: نگاشت صفر است. عدد ۲ ناپدید شده است.'
+					'Modulo 2, doubling sends everything to 0: this is the zero map. The 2 has vanished without a trace.',
+					'به پیمانهٔ ۲ هر چیزی را دو برابر کنیم ۰ می‌شود: این نگاشت صفر است. از آن ۲ دیگر اثری نیست.'
 				)
 			}
 		}[lens]
@@ -75,10 +75,10 @@
 				{ value: 'Q', label: t('over ℚ', isolateMath('روی ℚ')) },
 				{ value: 'Z2', label: t('over ℤ/2', isolateMath('روی ℤ/2')) }
 			]}
-			label={t('Number system', 'دستگاه عددها')}
+			label={t('Number system', 'دستگاه عددی')}
 		/>
 	</div>
-	<Svg viewBox="0 0 {W} 262" maxHeight={300} label={t('The doubling map drawn as arrows from one row of numbers to another', 'نگاشت دو برابر کردن، به شکل پیکان‌هایی از یک ردیف عدد به ردیفی دیگر')}>
+	<Svg viewBox="0 0 {W} 262" maxHeight={300} label={t('The doubling map drawn as arrows from one row of numbers to another', 'نگاشتِ دو برابر کردن، به شکل پیکان‌هایی که از یک ردیف عدد به ردیفی دیگر می‌روند')}>
 		<line x1={start} y1={y0} x2={end} y2={y0} class="axis" />
 		<line x1={start} y1={y1} x2={end} y2={y1} class="axis" />
 		<SvgTeX x={start - 10} y={y0} tex="x" size={20} color="var(--ink-dim)" w={30} anchor="end" />

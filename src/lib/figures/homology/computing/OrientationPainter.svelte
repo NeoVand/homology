@@ -81,11 +81,11 @@
 				{ value: 'klein', label: tr('Klein bottle', 'بطری کلاین') }
 			]}
 			onchange={choose}
-			label={tr('Surface', 'رویه')}
+			label={tr('Surface', 'سطح')}
 		/>
 		<div class="btns">
-			<Button onclick={align}>{tr('Align neighbours', 'هم‌سو کردن همسایه‌ها')}</Button>
-			<Button onclick={ccwAll}>{tr('All counterclockwise', 'همه پادساعتگرد')}</Button>
+			<Button onclick={align}>{tr('Align neighbours', 'هم‌جهت کردنِ همسایه‌ها')}</Button>
+			<Button onclick={ccwAll}>{tr('All anticlockwise', 'همه پادساعتگرد')}</Button>
 			<Button onclick={scramble}>{tr('Scramble', 'به هم ریختن')}</Button>
 		</div>
 	</div>
@@ -95,8 +95,8 @@
 				viewBox={ex.L.viewBox}
 				maxHeight={390}
 				label={which === 'torus'
-					? tr('The torus grid with an orientation arrow in each triangle; clashing edges glow rose', 'شبکهٔ چنبره با یک پیکان جهت در هر مثلث؛ یال‌های ناسازگار صورتی می‌درخشند')
-					: tr('The Klein bottle grid with an orientation arrow in each triangle; clashing edges glow rose', 'شبکهٔ بطری کلاین با یک پیکان جهت در هر مثلث؛ یال‌های ناسازگار صورتی می‌درخشند')}
+					? tr('The torus grid with an orientation arrow in each triangle; clashing edges glow rose', 'شبکهٔ چنبره، با یک پیکانِ جهت در هر مثلث؛ یال‌های ناسازگار به رنگ صورتی می‌درخشند')
+					: tr('The Klein bottle grid with an orientation arrow in each triangle; clashing edges glow rose', 'شبکهٔ بطری کلاین، با یک پیکانِ جهت در هر مثلث؛ یال‌های ناسازگار به رنگ صورتی می‌درخشند')}
 			>
 				<FlatComplex
 					L={ex.L}
@@ -120,7 +120,7 @@
 			{#if n === 0}
 				<p class="ok">
 					{#if isFa()}
-						سازگار شد! همهٔ یال‌ها حذف می‌شوند، پس \(\sum \pm t\) یک ۲-دور است: \(H_2 \ne 0\).
+						جور شد! همهٔ یال‌ها خط می‌خورند، پس \(\sum \pm t\) یک ۲-دور است: \(H_2 \ne 0\).
 					{:else}
 						Coherent! Every edge cancels, so \(\sum \pm t\) is a 2-cycle: \(H_2 \ne 0\).
 					{/if}
@@ -130,16 +130,16 @@
 			{/if}
 			<div class="cls" class:zero={isZero}>
 				{#if isZero}
-					<TeX tex="[c] = 0" /> <span>{tr('the clashes can all be removed by flipping triangles', 'با برگرداندنِ مثلث‌ها می‌شود همهٔ ناسازگاری‌ها را از میان برد')}</span>
+					<TeX tex="[c] = 0" /> <span>{tr('the clashes can all be removed by flipping triangles', 'با برعکس کردنِ مثلث‌ها می‌شود همهٔ ناسازگاری‌ها را از بین برد')}</span>
 				{:else}
 					<TeX tex="[c] = [a] \ne 0,\quad 2[c] = 0" />
-					<span>{tr('no sequence of flips removes every clash', 'هیچ دنباله‌ای از برگرداندن‌ها همهٔ ناسازگاری‌ها را از میان نمی‌برد')}</span>
+					<span>{tr('no sequence of flips removes every clash', 'مثلث‌ها را هر جور هم که برعکس کنید، همهٔ ناسازگاری‌ها از بین نمی‌روند')}</span>
 				{/if}
 			</div>
 			<p class="hint">
 				{#if isFa()}
-					برای وارونه کردن پیکانِ یک مثلث روی آن بزنید. برگرداندنِ مثلثِ \(t\) به \(c\) مقدار \(\pm\partial t\) را می‌افزاید که یک مرز است، پس ردهٔ
-					\([c]\) هرگز عوض نمی‌شود.
+					روی هر مثلث بزنید تا پیکانش برعکس شود. مثلثِ \(t\) که برعکس شود، \(c\) به اندازهٔ \(\pm\partial t\) عوض می‌شود، که مرز است؛ پس ردهٔ
+					\([c]\) هیچ‌وقت عوض نمی‌شود.
 				{:else}
 					Click a triangle to reverse its arrow. Flipping a triangle \(t\) changes \(c\) by \(\pm\partial t\), a boundary, so the class
 					\([c]\) never changes.

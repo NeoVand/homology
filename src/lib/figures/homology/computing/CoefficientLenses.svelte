@@ -27,7 +27,7 @@
 		rp2: t('Projective plane', 'صفحهٔ تصویری'),
 		mobius: t('Möbius band', 'نوار موبیوس'),
 		genus2: t('Genus 2', 'گونهٔ ۲'),
-		wrap3: t('Triple-wrapped disk', 'قرصِ سه بار پیچیده')
+		wrap3: t('Triple-wrapped disk', 'قرصِ سه‌بارپیچیده')
 	});
 	let id = $state('klein');
 	const L = $derived(lensesOf(spaces[id].K));
@@ -76,13 +76,13 @@
 	const primesOf = (d: number) => [2, 3, 5, 7, 11, 13].filter((p) => d % p === 0);
 	const note = $derived.by(() => {
 		const tors = L.Z.flatMap((g, k) => g.torsion.map((d) => ({ k, d })));
-		if (!tors.length) return t('No torsion: all four lenses report the same Betti numbers.', 'تابی در کار نیست: هر چهار عینک عددهای بتیِ یکسانی نشان می‌دهند.');
+		if (!tors.length) return t('No torsion: all four lenses report the same Betti numbers.', 'این فضا تاب ندارد: با هر چهار عینک همان عددهای بتی را می‌بینیم.');
 		return tors
 			.map(({ k, d }) => {
 				const ps = primesOf(d).map((p) => `\\(${p}\\)`).join(t(' and ', ' و '));
 				return t(
 					`The \\(\\Z/${d}\\) in \\(H_${k}\\) disappears over \\(\\Q\\). Modulo ${ps} it is seen twice: in \\(H_${k}\\) and again in \\(H_${k + 1}\\).`,
-					`جمعوندِ \\(\\Z/${d}\\) در \\(H_${k}\\) روی \\(\\Q\\) ناپدید می‌شود. به پیمانهٔ ${ps} دو بار دیده می‌شود: یک بار در \\(H_${k}\\) و بار دیگر در \\(H_${k + 1}\\).`
+					`جمعوندِ \\(\\Z/${d}\\) در \\(H_${k}\\) روی \\(\\Q\\) ناپدید می‌شود. به پیمانهٔ ${ps} دو بار دیده می‌شود: یک بار در \\(H_${k}\\) و یک بار در \\(H_${k + 1}\\).`
 				);
 			})
 			.join(' ');
@@ -156,7 +156,7 @@
 		</svg>
 	</div>
 	<ul class="legend">
-		<li><i class="free"></i>{t('free part', 'بخش آزاد')}</li>
+		<li><i class="free"></i>{t('free part', 'قسمتِ آزاد')}</li>
 		<li><i class="here"></i>{t('torsion, in its own degree', 'تاب، در درجهٔ خودش')}</li>
 		<li><i class="up"></i>{t('the same torsion, one degree up', 'همان تاب، یک درجه بالاتر')}</li>
 		<li><i class="gone"></i>{t('torsion this lens cannot see', 'تابی که این عینک نمی‌بیند')}</li>

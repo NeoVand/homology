@@ -43,7 +43,7 @@
 		!ex
 			? ''
 			: mode === 'build'
-				? t('Your complex', 'همبافت شما')
+				? t('Your complex', 'همبافتِ شما')
 				: ex.id === 'wrap3'
 					? t('Triple-wrapped disk', 'قرصی که لبه‌اش سه بار پیچیده است')
 					: exampleName(ex)
@@ -132,7 +132,7 @@
 	{#if mode === 'build'}
 		<div class="editor ui">
 			<label for="facets">
-				{t('Simplices (maximal ones are enough; faces are added automatically)', 'سادک‌ها (بزرگ‌ترین‌ها کافی‌اند؛ وجه‌ها خودشان افزوده می‌شوند)')}
+				{t('Simplices (maximal ones are enough; faces are added automatically)', 'سادک‌ها (بزرگ‌ترین‌ها کافی‌اند؛ وجه‌هایشان خودبه‌خود اضافه می‌شوند)')}
 			</label>
 			<div class="ed-row">
 				<textarea id="facets" bind:value={text} rows="2" spellcheck="false" dir="ltr"></textarea>
@@ -140,12 +140,11 @@
 			</div>
 			<div class="ed-help">
 				{#if isFa()}
-					برای مثلثی با رأس‌های ۰، ۱، ۲ بنویسید <code>012</code>، برای یک یال <code>34</code>، و برای شماره‌های بزرگ‌تر از ۹
+					برای مثلثی با رأس‌های ۰ و ۱ و ۲ بنویسید <code>012</code>، برای یک یال <code>34</code>، و برای شماره‌های بزرگ‌تر از ۹
 					<code>[10,11,12]</code>. اول <button class="ex" onclick={() => ((text = '012, 023, 013'), apply())}>سه وجهِ یک چهاروجهی</button> را
-					امتحان کنید و بعد <code>123</code> را بیفزایید؛ یا <button class="ex" onclick={() => ((text = '012, 123, 234, 340, 401'), apply())}>یک نوار
-					موبیوس</button> را، و بعد مخروطِ
-					<button class="ex" dir="ltr" onclick={() => ((text = '012, 123, 234, 340, 401, 025, 135, 245, 035, 145'), apply())}>025, 135, 245, 035, 145</button>
-					را بیفزایید.
+					امتحان کنید و بعد <code>123</code> را اضافه کنید؛ یا <button class="ex" onclick={() => ((text = '012, 123, 234, 340, 401'), apply())}>یک نوار
+					موبیوس</button> را، و بعد این مخروط را:
+					<button class="ex" dir="ltr" onclick={() => ((text = '012, 123, 234, 340, 401, 025, 135, 245, 035, 145'), apply())}>025, 135, 245, 035, 145</button>.
 				{:else}
 					Write <code>012</code> for the triangle on vertices 0, 1, 2, <code>34</code> for an edge, <code>[10,11,12]</code> for labels above 9. Try
 					<button class="ex" onclick={() => ((text = '012, 023, 013'), apply())}>three faces of a tetrahedron</button>, then add <code>123</code>; or
@@ -206,9 +205,9 @@
 						{/if}
 					{/each}
 					{#if S.gens.every((l, k) => k === 0 || l.length === 0)}
-						<span class="none">{t('none above degree 0: there, mod 2, every cycle bounds', 'بالاتر از درجهٔ ۰ هیچ: در آنجا، به پیمانهٔ ۲، هر دوری مرز است')}</span>
+						<span class="none">{t('none above degree 0: there, mod 2, every cycle bounds', 'بالاتر از درجهٔ ۰ مولدی نیست: آنجا، به پیمانهٔ ۲، هر دوری مرز است')}</span>
 					{/if}
-					{#if hasLoops}<div class="all"><Toggle bind:checked={showAll} label={t('show all loops', 'نمایش همهٔ طوقه‌ها')} /></div>{/if}
+					{#if hasLoops}<div class="all"><Toggle bind:checked={showAll} label={t('show all loops', 'نمایشِ همهٔ حلقه‌ها')} /></div>{/if}
 				</div>
 			</div>
 
@@ -223,7 +222,7 @@
 				</div>
 				{#if S.closed}
 					<div class="row">
-						<span class="lb">{t('closed surface', 'رویهٔ بسته')}</span>
+						<span class="lb">{t('closed surface', 'سطحِ بسته')}</span>
 						<span class={S.orientable ? 'yes' : 'no'}>{S.orientable ? t('orientable', 'جهت‌پذیر') : t('non-orientable', 'جهت‌ناپذیر')}</span>
 					</div>
 				{/if}
@@ -251,7 +250,7 @@
 				</table>
 				<div class="sub">
 					{#if isFa()}
-						سه ستون آخر عددهای بتی (بُعدها) هستند. تاب باعث شده است که بعضی از آن‌ها با ستونِ <TeX tex={'\\Q'} /> فرق داشته باشند (اگر داشته باشند، صورتی‌اند).
+						سه ستونِ آخر عددهای بتی (بُعدها) هستند. هر عددی که با ستونِ <TeX tex={'\\Q'} /> فرق دارد (صورتی)، دلیلش تاب است.
 					{:else}
 						The last three columns are Betti numbers (dimensions). Where one differs from the <TeX tex={'\\Q'} /> column (rose), torsion is the cause.
 					{/if}
@@ -271,7 +270,7 @@
 					{/each}
 				</div>
 				{#if mode === 'gallery'}
-					<div class="edit"><Button variant="subtle" icon={ExerciseIcon} onclick={editCopy}>{t('Edit a copy of this complex', 'ویرایشِ یک رونوشت از این همبافت')}</Button></div>
+					<div class="edit"><Button variant="subtle" icon={ExerciseIcon} onclick={editCopy}>{t('Edit a copy of this complex', 'ویرایشِ یک کپی از این همبافت')}</Button></div>
 				{/if}
 			</div>
 		</div>
@@ -293,7 +292,7 @@
 						/>
 					</div>
 				{:else}
-					<p class="big">{t('Too large to display here.', 'بزرگ‌تر از آن است که اینجا نمایش داده شود.')}</p>
+					<p class="big">{t('Too large to display here.', 'بزرگ‌تر از آن است که اینجا جا شود.')}</p>
 				{/if}
 			{/each}
 		</details>

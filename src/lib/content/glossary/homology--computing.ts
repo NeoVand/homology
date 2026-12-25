@@ -22,7 +22,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'integer-row-operations',
 		term: 'Integer row and column operations',
-		def: 'Swapping two rows (or columns), negating one, or adding an integer multiple of one to another. These are exactly the moves that can be undone without fractions; they amount to changing bases of the chain groups.',
+		def: 'Swapping two rows (or columns), negating one, or adding an integer multiple of one to another. Each of these moves can be undone without fractions. They amount to changing the bases of the chain groups.',
 		chapter
 	},
 	{
@@ -41,7 +41,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'clash-cycle',
 		term: 'Clash cycle',
-		def: 'For any choice of orientations \\(\\varepsilon_t\\) of the triangles of a closed surface, \\(\\partial(\\sum \\varepsilon_t t) = 2c\\). The cycle \\(c\\) of clashing edges has a class that does not depend on the choice; it is zero exactly when the surface is orientable, and otherwise has order two.',
+		def: 'For any choice of orientations \\(\\varepsilon_t\\) of the triangles of a closed surface, \\(\\partial(\\sum \\varepsilon_t t) = 2c\\). The cycle \\(c\\) is made of the clashing edges, and its class does not depend on the choice: it is zero if the surface is orientable, and has order two if it is not.',
 		chapter
 	},
 	{
@@ -54,7 +54,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'projective-line',
 		term: 'Projective line',
-		def: 'In \\(\\RP^2\\), a loop that crosses the disk along a diameter, from a rim point to its opposite. It represents the non-zero class of \\(H_1(\\RP^2) \\cong \\Z/2\\). In the six-vertex triangulation the ten triangles of edges that are not faces, such as \\(1 \\to 2 \\to 4 \\to 1\\), play this part.',
+		def: 'In \\(\\RP^2\\), a loop that crosses the disk along a diameter, from a rim point to its opposite. It represents the non-zero class of \\(H_1(\\RP^2) \\cong \\Z/2\\). In the six-vertex triangulation, ten triples of vertices such as \\(1, 2, 4\\) have all their edges but no face; the loops around them, such as \\(1 \\to 2 \\to 4 \\to 1\\), are such lines.',
 		chapter
 	},
 	{
@@ -66,20 +66,20 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'mod-p-betti-number',
 		term: 'Mod-p Betti number',
-		def: '\\(\\dim H_k(K;\\Z/p)\\) for a prime \\(p\\). It exceeds the rational Betti number when \\(H_k\\) or \\(H_{k-1}\\) has torsion of order divisible by \\(p\\).',
+		def: '\\(\\dim H_k(K;\\Z/p)\\) for a prime \\(p\\). It is larger than the rational Betti number when \\(H_k\\) or \\(H_{k-1}\\) has a torsion summand of order divisible by \\(p\\), and equal to it otherwise.',
 		chapter,
 		see: ['universal-coefficient-count']
 	},
 	{
 		key: 'universal-coefficient-count',
 		term: 'Universal coefficients (counting form)',
-		def: '\\(\\dim H_k(K;\\Z/p) = b_k + t_k + t_{k-1}\\), where \\(t_k\\) counts the torsion summands of \\(H_k(K)\\) of order divisible by \\(p\\). Integer homology determines homology with any coefficients.',
+		def: '\\(\\dim H_k(K;\\Z/p) = b_k + t_k + t_{k-1}\\), where \\(t_k\\) counts the torsion summands of \\(H_k(K)\\) of order divisible by \\(p\\). Integer homology determines the homology with any other coefficients.',
 		chapter
 	},
 	{
 		key: 'column-reduction',
 		term: 'Column reduction',
-		def: 'The \\(\\Z/2\\) algorithm that reduces the columns of a boundary matrix from left to right while recording which original columns were added. Columns that become zero give cycles. It is the engine of persistent homology.',
+		def: 'The \\(\\Z/2\\) algorithm that reduces the columns of a boundary matrix from left to right while recording which original columns were added. Every column that becomes zero gives a cycle. Persistent homology is computed in the same way.',
 		chapter
 	},
 	{
@@ -98,7 +98,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'sparse-matrix',
 		term: 'Sparse matrix',
-		def: 'A matrix most of whose entries are zero. Boundary matrices are extremely sparse: each column of \\(\\partial_k\\) has exactly \\(k+1\\) non-zero entries.',
+		def: 'A matrix most of whose entries are zero. Boundary matrices are very sparse: each column of \\(\\partial_k\\) has only \\(k+1\\) non-zero entries.',
 		chapter
 	},
 	{
