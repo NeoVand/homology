@@ -108,29 +108,29 @@
 			const cl = classes[sel];
 			const how =
 				cl.length === 1
-					? t('This class has 1 member: a quarter turn leaves it unchanged.', 'این رده یک عضو دارد: چرخشِ ۹۰ درجه‌ای تغییری در آن نمی‌دهد.')
+					? t('This class has 1 member: a quarter turn leaves it unchanged.', 'این رده یک عضو دارد: یک‌چهارمِ دور که بچرخد، باز همان است که بود.')
 					: cl.length === 2
-						? t('This class has 2 members: a quarter turn swaps them.', 'این رده دو عضو دارد: چرخشِ ۹۰ درجه‌ای آن دو را به هم بدل می‌کند.')
-						: t('This class has 4 members: each quarter turn carries one to the next.', 'این رده چهار عضو دارد: هر چرخشِ ۹۰ درجه‌ای یکی را به بعدی می‌برد.');
-			return `${how} ${t('As an element of the quotient, the whole class is a single necklace.', 'همهٔ این رده، به‌عنوان عضوی از مجموعهٔ خارج‌قسمتی، تنها یک گردنبند است.')}`;
+						? t('This class has 2 members: a quarter turn swaps them.', 'این رده دو عضو دارد که با یک‌چهارمِ دور به هم تبدیل می‌شوند.')
+						: t('This class has 4 members: each quarter turn carries one to the next.', 'این رده چهار عضو دارد: با هر یک‌چهارمِ دور، از یکی به بعدی می‌رسیم.');
+			return `${how} ${t('As an element of the quotient, the whole class is a single necklace.', 'در مجموعهٔ خارج‌قسمتی، کلِ این رده فقط یک گردنبند است.')}`;
 		}
 		if (stage === 0) return t(
 				'Each corner is gold or violet: two choices at each of four corners make \\(2^4 = 16\\) colourings. Declare two colourings the same when a rotation turns one into the other.',
-				'هر گوشه طلایی یا بنفش است: دو انتخاب در هر یک از چهار گوشه، روی هم \\(2^4 = 16\\) رنگ‌آمیزی می‌دهد. دو رنگ‌آمیزی را یکی اعلام می‌کنیم اگر با یک چرخش به هم بدل شوند.'
+				'هر گوشه یا طلایی است یا بنفش: چهار گوشه داریم و برای هر کدام دو انتخاب، پس \\(2^4 = 16\\) جور رنگ‌آمیزی. قرار می‌گذاریم دو رنگ‌آمیزی یکی باشند اگر با چرخاندن به هم تبدیل شوند.'
 			);
 		if (stage === 1) return t(
 				'Sorted into classes (piles); ↻ is a quarter turn clockwise. Six piles, and \\(1+4+4+2+4+1 = 16\\).',
-				'رنگ‌آمیزی‌ها رده‌رده (دسته‌دسته) شده‌اند؛ ↻ یعنی چرخشِ ۹۰ درجه‌ای در جهت ساعت. شش دسته داریم و \\(1+4+4+2+4+1 = 16\\).'
+				'هر رده یک دسته شده است؛ ↻ یعنی یک‌چهارمِ دور در جهت عقربه‌های ساعت. شش دسته داریم و \\(1+4+4+2+4+1 = 16\\).'
 			);
 		return t(
-			'The quotient set has 6 elements: there are exactly 6 different necklaces with 4 beads in 2 colours.',
-			'مجموعهٔ خارج‌قسمتی ۶ عضو دارد: با ۴ مهره و ۲ رنگ دقیقاً ۶ گردنبندِ متفاوت می‌توان ساخت.'
+			'The quotient set has 6 elements: with 4 beads in 2 colours there are 6 different necklaces.',
+			'مجموعهٔ خارج‌قسمتی ۶ عضو دارد: با ۴ مهره و ۲ رنگ می‌شود ۶ گردنبندِ متفاوت ساخت.'
 		);
 	});
 </script>
 
 <div class="nk" bind:clientWidth={width}>
-	<Svg viewBox="0 0 {geo.W} {geo.H}" maxHeight={narrow ? 520 : 360} label={t('Sixteen colourings of the corners of a square, sorted into six rotation classes', 'شانزده رنگ‌آمیزیِ گوشه‌های یک مربع که با چرخش در شش رده جا گرفته‌اند')}>
+	<Svg viewBox="0 0 {geo.W} {geo.H}" maxHeight={narrow ? 520 : 360} label={t('Sixteen colourings of the corners of a square, sorted into six rotation classes', 'شانزده جور رنگ‌آمیزیِ گوشه‌های مربع که بر اساسِ چرخش شش رده شده‌اند')}>
 		{#if cur > 0.02}
 			{#each classes as cl, k (k)}
 				{@const p = L[1].pos[cl[0]]}
@@ -192,7 +192,7 @@
 			bind:value={stage}
 			options={[
 				{ value: 0, label: t('All 16 colourings', 'هر ۱۶ رنگ‌آمیزی') },
-				{ value: 1, label: t('Sort into classes', 'رده‌بندی') },
+				{ value: 1, label: t('Sort into classes', 'رده‌رده کردن') },
 				{ value: 2, label: t('One point per class', 'هر رده یک نقطه') }
 			]}
 			label={t('Stage', 'مرحله')}

@@ -112,7 +112,7 @@
 				const pileLbl: Pt = n === 1 ? [c[0], c[1] + off] : [c[0] + off * dirs[k][0], c[1] + off * dirs[k][1]];
 				return { tex: `[${k}]`, color: classColor(k), members: membersOf(els, k), shape: 'circle', pos: p, pileR: pileR[k], pileLbl, lbl: p };
 			});
-			const X = `X=\\Z\\ \\ \\text{(${t('a window of it', 'پنجره‌ای از آن')})}`;
+			const X = `X=\\Z\\ \\ \\text{(${t('a window of it', 'فقط بخشی از آن')})}`;
 			const heads = [
 				{ x: narrow ? 180 : 171, y: narrow ? 38 : 30, tex: X },
 				{ x: narrow ? 180 : 492, y: narrow ? 224 : 30, tex: `X/{\\sim}\\;=\\;\\Z/${n}` }
@@ -152,7 +152,7 @@
 				lbl: [p[0], p[1] + 46]
 			}));
 			const heads = [
-				{ x: narrow ? 180 : 182, y: narrow ? 38 : 30, tex: `X=\\text{${t('a bag of 16 marbles', 'کیسه‌ای با ۱۶ تیله')}}` },
+				{ x: narrow ? 180 : 182, y: narrow ? 38 : 30, tex: `X=\\text{${t('a bag of 16 marbles', 'یک کیسه با ۱۶ تیله')}}` },
 				{ x: narrow ? 180 : 495, y: narrow ? 554 : 30, tex: `X/{\\sim}\\;=\\;\\text{${t('the colours', 'رنگ‌ها')}}` }
 			];
 			return { W, H, els, classes, heads, tokenR: 25, elR: 13, pileElR: 13 };
@@ -306,12 +306,12 @@
 				return {
 					rule: t(
 						`${m('x\\sim y')} exactly when ${m('x')} and ${m('y')} leave the same remainder on division by ${m(`${n}`)}.`,
-						`${m('x\\sim y')} درست وقتی که باقی‌ماندهٔ تقسیمِ ${m('x')} و ${m('y')} بر ${m(`${n}`)} یکی باشد.`
+						`${m('x\\sim y')} اگر و تنها اگر باقی‌ماندهٔ تقسیمِ ${m('x')} و ${m('y')} بر ${m(`${n}`)} یکی باشد.`
 					),
 					detail:
 						n === 1
-							? t('Every remainder is 0: all the integers are in one pile.', 'همهٔ باقی‌مانده‌ها صفرند: همهٔ عددهای صحیح در یک دسته‌اند.')
-							: t(`Tap a number to light up its class. There are ${n}: ${m(list)}.`, `روی یک عدد بزنید تا رده‌اش روشن شود. ${num(n)} رده داریم: ${m(list)}.`)
+							? t('Every remainder is 0: all the integers are in one pile.', 'همهٔ باقی‌مانده‌ها صفر است، پس همهٔ عددهای صحیح یک دسته می‌شوند.')
+							: t(`Tap a number to light up its class. There are ${n}: ${m(list)}.`, `روی هر عددی بزنید رده‌اش روشن می‌شود. ${num(n)} رده داریم: ${m(list)}.`)
 				};
 			}
 			const five = [-2, -1, 0, 1, 2].map((j) => sel! + j * n);
@@ -320,15 +320,15 @@
 				rule: stage === 2 ? m(`\\cdots=${five.map((v) => `q(${v})`).join('=')}=\\cdots=[${sel}]`) : m(`[${sel}] = \\{\\dots,\\ ${five.join(',\\ ')},\\ \\dots\\}`),
 				detail:
 					stage === 2
-						? t(`One element of ${m(Zn)}, with infinitely many names: ${names}`, `یک عضوِ ${m(Zn)} با بی‌نهایت نام: ${names}`)
-						: t('One class: all the integers that are equivalent to one another.', 'یک رده: همهٔ عددهای صحیحی که با هم هم‌ارزند.')
+						? t(`One element of ${m(Zn)}, with infinitely many names: ${names}`, `یک عضوِ ${m(Zn)} که بی‌نهایت اسم دارد: ${names}`)
+						: t('One class: all the integers that are equivalent to one another.', 'این یک رده است: همهٔ عددهای صحیحی که با هم هم‌ارزند.')
 			};
 		}
 		if (mode === 'colour') {
 			if (sel === null)
 				return {
-					rule: t(`${m('x\\sim y')} exactly when ${m('x')} and ${m('y')} have the same colour.`, `${m('x\\sim y')} درست وقتی که ${m('x')} و ${m('y')} هم‌رنگ باشند.`),
-					detail: t('16 marbles, 4 classes. Tap a marble to light up its class.', '۱۶ تیله، ۴ رده. روی یک تیله بزنید تا رده‌اش روشن شود.')
+					rule: t(`${m('x\\sim y')} exactly when ${m('x')} and ${m('y')} have the same colour.`, `${m('x\\sim y')} اگر و تنها اگر ${m('x')} و ${m('y')} هم‌رنگ باشند.`),
+					detail: t('16 marbles, 4 classes. Tap a marble to light up its class.', '۱۶ تیله داریم و ۴ رده. روی هر تیله‌ای بزنید رده‌اش روشن می‌شود.')
 				};
 			const c = colourCounts[sel];
 			const name = colourName(sel);
@@ -336,23 +336,23 @@
 			return {
 				rule:
 					stage === 2
-						? t(`${m('q')} sends all ${c} ${name} marbles to the one point ${cls}.`, `${m('q')} هر ${num(c)} تیلهٔ ${name} را به تک‌نقطهٔ ${cls} می‌برد.`)
-						: t(`${cls} is the set of the ${c} ${name} marbles.`, `${cls} مجموعهٔ ${num(c)} تیلهٔ ${name} است.`),
+						? t(`${m('q')} sends all ${c} ${name} marbles to the one point ${cls}.`, `${m('q')} هر ${num(c)} تیلهٔ ${name} را به یک نقطه می‌برد: ${cls}.`)
+						: t(`${cls} is the set of the ${c} ${name} marbles.`, `${cls} یعنی مجموعهٔ همین ${num(c)} تیلهٔ ${name}.`),
 				detail:
 					stage === 2
 						? t(`Four colours, so ${m('X/{\\sim}')} has four elements.`, `چهار رنگ داریم، پس ${m('X/{\\sim}')} چهار عضو دارد.`)
-						: t(`A pile of ${c} marbles, but a single element of ${m('X/{\\sim}')}.`, `دسته‌ای از ${num(c)} تیله، اما تنها یک عضو از ${m('X/{\\sim}')}.`)
+						: t(`A pile of ${c} marbles, but a single element of ${m('X/{\\sim}')}.`, `${num(c)} تیله در یک دسته، ولی فقط یک عضوِ ${m('X/{\\sim}')}.`)
 			};
 		}
 		if (sel === null)
 			return {
 				rule: t(
 					`${m("(x,y)\\sim(x',y')")} exactly when ${m("x^2+y^2 = x'^2+y'^2")}: the same distance from ${m('0')}.`,
-					`${m("(x,y)\\sim(x',y')")} درست وقتی که ${m("x^2+y^2 = x'^2+y'^2")}: فاصلهٔ یکسان از ${m('0')}.`
+					`${m("(x,y)\\sim(x',y')")} اگر و تنها اگر ${m("x^2+y^2 = x'^2+y'^2")}، یعنی فاصلهٔ هر دو از ${m('0')} یکی باشد.`
 				),
 				detail: t(
 					`25 points, 6 classes, one for each distance ${m('0,1,\\sqrt2,2,\\sqrt5,2\\sqrt2')}.`,
-					`۲۵ نقطه، ۶ رده؛ یکی برای هر یک از فاصله‌های ${m('0,1,\\sqrt2,2,\\sqrt5,2\\sqrt2')}.`
+					`۲۵ نقطه داریم و ۶ رده، برای هر فاصله یکی: ${m('0,1,\\sqrt2,2,\\sqrt5,2\\sqrt2')}.`
 				)
 			};
 		const cnt = M.classes[sel]?.members.length ?? 0;
@@ -360,24 +360,26 @@
 		return {
 			rule:
 				cnt === 1
-					? t(`Distance ${D}: only the point ${m('(0,0)')} itself.`, `فاصلهٔ ${D}: تنها خودِ نقطهٔ ${m('(0,0)')}.`)
+					? t(`Distance ${D}: only the point ${m('(0,0)')} itself.`, `فاصلهٔ ${D}: فقط خودِ نقطهٔ ${m('(0,0)')}.`)
 					: t(`Distance ${D}: ${cnt} points, all on the circle ${m(`x^2+y^2=${r2s[sel]}`)}.`, `فاصلهٔ ${D}: ${num(cnt)} نقطه، همه روی دایرهٔ ${m(`x^2+y^2=${r2s[sel]}`)}.`),
 			detail:
 				stage === 2
-					? t(`${m('q')} swings each circle round to one point of the ray ${m('[0,\\infty)')}.`, `${m('q')} هر دایره را می‌چرخاند و به یک نقطه از نیم‌خطِ ${m('[0,\\infty)')} می‌رساند.`)
-					: t('Here each pile is a circle.', 'اینجا هر دسته یک دایره است.')
+					? t(`${m('q')} swings every point along its circle to the ray ${m('[0,\\infty)')}.`, `${m('q')} هر نقطه را روی دایرهٔ خودش می‌چرخاند تا به نیم‌خطِ ${m('[0,\\infty)')} برسد.`)
+					: cnt === 1
+						? t('A pile with a single member.', 'این دسته فقط یک عضو دارد.')
+						: t('The points of a pile lie on one circle.', 'نقطه‌های هر دسته روی یک دایره‌اند.')
 		};
 	});
 
 	const modeOptions = $derived<{ value: Mode; label: string }[]>([
-		{ value: 'mod', label: t('Same remainder', 'باقی‌ماندهٔ یکسان') },
+		{ value: 'mod', label: t('Same remainder', 'باقی‌ماندهٔ برابر') },
 		{ value: 'colour', label: t('Same colour', 'هم‌رنگ') },
 		{ value: 'distance', label: t('Same distance', 'هم‌فاصله') }
 	]);
 	const stageOptions = $derived([
 		{ value: 0, label: t('Paint', 'رنگ کردن') },
 		{ value: 1, label: t('Gather', 'دسته کردن') },
-		{ value: 2, label: t('Collapse', 'فشردن') }
+		{ value: 2, label: t('Collapse', 'یک نقطه کردن') }
 	]);
 	const describe = (e: El) => {
 		const c = spoken(M.classes[e.cls].tex);
@@ -389,7 +391,7 @@
 	<Svg
 		viewBox="0 0 {M.W} {M.H}"
 		maxHeight={narrow ? 660 : 480}
-		label={t('Elements painted by equivalence class; they gather into piles, and each pile collapses into a single point', 'عضوهایی که بر پایهٔ ردهٔ هم‌ارزی رنگ شده‌اند؛ دسته‌دسته گرد هم می‌آیند و هر دسته به یک نقطه فشرده می‌شود')}
+		label={t('Elements painted by equivalence class; they gather into piles, and each pile collapses into a single point', 'هر عضو به رنگِ ردهٔ خودش است؛ عضوها دسته‌دسته دور هم جمع می‌شوند و آخرش هر دسته یک نقطه می‌شود')}
 	>
 		{#if M.clock && M.clock.R > 0}
 			<circle cx={M.clock.c[0]} cy={M.clock.c[1]} r={M.clock.R} class="ring" style="opacity:{0.35 + 0.55 * u}" />
@@ -524,7 +526,7 @@
 
 	<Controls align="between">
 		<div class="which">
-			<Segmented bind:value={mode} options={modeOptions} label={t('Choose the relation', 'رابطه را انتخاب کنید')} onchange={restart} />
+			<Segmented bind:value={mode} options={modeOptions} label={t('Choose the relation', 'یک رابطه انتخاب کنید')} onchange={restart} />
 			{#if mode === 'mod'}
 				<Stepper bind:value={n} min={1} max={8} label="n" onchange={restart} />
 			{/if}

@@ -38,7 +38,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'equivalence-relation',
 		term: 'Equivalence relation',
-		def: 'A relation that is reflexive, symmetric and transitive: the precise meaning of “declaring things the same.” Example: congruence modulo \\(n\\) on \\(\\Z\\).',
+		def: 'A relation that is reflexive, symmetric and transitive: the precise meaning of “declaring things the same”. Example: congruence modulo \\(n\\) on \\(\\Z\\).',
 		chapter,
 		anchor: 'def-equivalence-relation',
 		see: ['equivalence-class', 'partition', 'quotient-set']
@@ -46,7 +46,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'congruence-mod-n',
 		term: 'Congruence modulo n',
-		def: '\\(x\\equiv y \\pmod n\\) means that \\(n\\) divides \\(x-y\\), i.e. \\(x\\) and \\(y\\) leave the same remainder on division by \\(n\\). Example: \\(15\\equiv 3\\pmod{12}\\).',
+		def: '\\(x\\equiv y \\pmod n\\) means that \\(n\\) divides \\(x-y\\), in other words, \\(x\\) and \\(y\\) leave the same remainder on division by \\(n\\). Example: \\(15\\equiv 3\\pmod{12}\\).',
 		chapter,
 		anchor: 'prop-congruence',
 		see: ['equivalence-relation', 'integers-mod-n']
@@ -85,7 +85,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'quotient-set',
 		term: 'Quotient set',
-		def: 'The set \\(X/{\\sim}\\) of all equivalence classes, one element per class. Each class is a *single* element of the quotient, however many members it has.',
+		def: 'The set \\(X/{\\sim}\\) of all equivalence classes, one element per class. Each class is a *single* element of the quotient, however many members it has. If \\(x\\sim y\\) means “same output of \\(f\\)”, there is one element for each output.',
 		chapter,
 		anchor: 'def-quotient',
 		see: ['quotient-projection', 'equivalence-class', 'integers-mod-n']
@@ -132,7 +132,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'constant-on-classes',
 		term: 'Constant on classes (factoring through a quotient)',
-		def: 'A function \\(F\\colon X\\to Y\\) is constant on classes if \\(x\\sim x\'\\) implies \\(F(x)=F(x\')\\). Then \\(F = f\\circ q\\) for exactly one \\(f\\colon X/{\\sim}\\to Y\\): \\(F\\) “factors through” the quotient.',
+		def: 'A function \\(F\\colon X\\to Y\\) is constant on classes if \\(x\\sim x\'\\) implies \\(F(x)=F(x\')\\). Then \\(F = f\\circ q\\) for exactly one \\(f\\colon X/{\\sim}\\to Y\\). We say that \\(F\\) *factors through* the quotient: first go to the class, then apply \\(f\\).',
 		chapter,
 		anchor: 'thm-descent',
 		see: ['well-defined', 'quotient-projection']

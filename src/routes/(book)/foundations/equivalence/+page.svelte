@@ -86,32 +86,31 @@
 >
 
 <p class="lead">
-	Is \(\tfrac12\) the same number as \(\tfrac24\)? Is three o’clock the same time as fifteen o’clock? Is a coffee mug the same
-	shape as a doughnut? Each time the honest answer is “yes — once you decide what to ignore.” Our job is to make that decision
-	precisely, and then to watch what it does: a whole pile of different things, once declared the same, becomes a single new
-	object.
+	Is \(\tfrac12\) the same number as \(\tfrac24\)? Is three o’clock the same time as fifteen o’clock? Is a coffee cup the same
+	shape as a doughnut? Each time the honest answer is “yes, once you have decided what to ignore”. In this chapter we make that
+	decision precisely, and then watch what it does: a whole pile of different things, once declared the same, becomes a single
+	new object.
 </p>
 
 <Ahead>
 	<p>
-		This chapter plants the single most important idea of the book. Declaring things the same and then treating each pile as
-		one object is called taking a <em>quotient</em>, and it is the first of the book’s four recurring ideas (the others are kernels and images, formal sums, and reversed
-		arrows, all coming in Part I). You will meet it
-		again when we build the clock groups \(\Z/n\) (<Ref to="foundations/groups" />) and quotient groups (<Ref
+		Declaring things the same, and then treating every pile of them as one object, is called taking a <em>quotient</em>. It is the
+		first of the four ideas that <Ref to="prelude/shape-of-a-question" /> promised you would keep meeting. (The others are kernels
+		and images, formal sums, and reversed arrows, which you have already met as preimages.) It comes back when the hours of a clock
+		learn to add (<Ref to="foundations/groups" />), when a whole group is divided by a smaller one (<Ref
 			to="foundations/abelian-groups"
-		/>), when we glue the sides of a square into a torus (<Ref to="topology/gluing" />), and above all in homology itself
-		(<Ref to="homology/homology-groups" />), where two loops are declared “the same” when together they enclose a region:
-		\(H_n = Z_n/B_n\) is literally a quotient. The “well-defined” check of this chapter is what later makes maps between
-		homology groups possible.
+		/>), when the sides of a square are glued together into a torus (<Ref to="topology/gluing" />), and in homology itself (<Ref
+			to="homology/homology-groups"
+		/>), where two loops count as the same when together they enclose a region.
 	</p>
 </Ahead>
 
 <h2 id="same-up-to">Same, up to what?</h2>
 
 <p>
-	Mathematicians say “the same” all the time, and they almost never mean “identical.” They mean <em>the same up to</em> something:
-	the same up to a whole number of days, the same up to cancelling a common factor, the same up to stretching and bending. The
-	phrase “up to” names what we have agreed to ignore.
+	Mathematicians say “the same” all the time, and they almost never mean “identical”. They mean <em>the same up to</em> something:
+	the same up to a full turn of the clock hand, the same up to cancelling a common factor, the same up to stretching and bending.
+	The phrase “up to” names what we have agreed to ignore.
 </p>
 
 <ul>
@@ -124,23 +123,28 @@
 		describes the same amount. A fraction ignores common factors of its top and bottom.
 	</li>
 	<li>
-		<strong>Shapes.</strong> In <Ref to="prelude/shape-of-a-question" /> a topologist declared the coffee mug and the doughnut the
+		<strong>Shapes.</strong> In <Ref to="prelude/shape-of-a-question" /> a topologist declared the coffee cup and the doughnut the
 		same, because one can be bent into the other without tearing. Topology ignores bending and stretching.
 	</li>
 	<li>
-		<strong>Parity.</strong> For many purposes the only thing that matters about a whole number is whether it is even or odd. Then
+		<strong>Parity.</strong> Often the only thing that matters about a whole number is whether it is even or odd. Then
 		2, 8 and −40 are “the same”, and so are 1, 7 and 101.
 	</li>
 </ul>
 
 <p>
-	In every case, many different things get one shared name, which is exactly what Poincaré meant in the epigraph <Cite
+	In every case many different things get one shared name, and that is what Poincaré meant in the epigraph <Cite
 		k="poincare1908"
 		loc="bk I, ch. II"
-	/>. But “declaring things the same” cannot be done carelessly. Suppose you decided that two numbers are the same whenever they are
-	close, say within \(0.1\) of each other. Then \(0\) would be the same as \(0.1\), which is the same as \(0.2\), which is the same
-	as \(0.3\), … and after a thousand small steps, \(0\) would be “the same” as \(100\). A notion of sameness that lets every
-	number be the same as every other is useless. So sameness must obey some rules, and finding the right rules is our first job.
+	/>.
+</p>
+
+<p>
+	But things cannot be declared the same carelessly. Suppose you decided that two numbers are the same whenever they are
+	close, say within \(0.1\) of each other. Then \(0\) is the same as \(0.1\), which is the same as \(0.2\), which is the same
+	as \(0.3\), and so on. If sameness may be passed along such a chain, then after a thousand small steps \(0\) is “the same” as
+	\(100\), and in the end every number is the same as every other. That is not what we meant by “close”. So sameness has to obey
+	some rules, and finding the right rules is our first job.
 </p>
 
 <p>We take the idea in five steps:</p>
@@ -168,9 +172,9 @@
 </ul>
 
 <p>
-	Such a question is completely described by listing the pairs for which the answer is “yes.” That list is a collection of
-	ordered pairs \((x, y)\) — a subset of the <Term t="cartesian-product">Cartesian product</Term> \(X\times X\) that you met in
-	<Ref to="foundations/sets-and-functions" />. And that is precisely the definition.
+	Such a question is completely described by listing the pairs for which the answer is “yes”. The list is a collection of
+	ordered pairs \((x, y)\), in other words a subset of the <Term t="cartesian-product">Cartesian product</Term> \(X\times X\) that
+	you met in <Ref to="foundations/sets-and-functions" />. So we take the list itself as the definition.
 </p>
 
 <Definition title="Relation" id="def-relation">
@@ -182,30 +186,32 @@
 </Definition>
 
 <p>
-	The symbol \(\sim\) is called a <em>tilde</em>. When we use it for a relation, think of it as a fill-in-the-blank: \(x\sim y\)
-	is the statement “the answer to our question about \((x,y)\) is yes,” and \(x \not\sim y\) means “the answer is no.”
+	The symbol \(\sim\) is called a <em>tilde</em>. Think of it as a blank, to be filled with whatever question we are asking at the
+	moment: \(x\sim y\) is the statement “the answer to our question about \((x,y)\) is yes”, and \(x \not\sim y\) means “the
+	answer is no”.
 </p>
 
 <Example title="“Less than” on four numbers">
 	<p>
-		Take \(X = \set{1,2,3,4}\) and the question “is \(x<y\)?” The answer is yes for exactly six ordered pairs, so the relation is
+		Take \(X = \set{1,2,3,4}\) and the question “is \(x<y\)?” The answer is yes for six ordered pairs, so the relation is
 	</p>
 	\[ R = \set{(1,2),\ (1,3),\ (1,4),\ (2,3),\ (2,4),\ (3,4)} \subseteq X\times X. \]
 	<p>
-		Notice that the <em>order</em> inside a pair matters: \((1,2)\in R\) because \(1<2\), but \((2,1)\notin R\). A relation is a
+		The <em>order</em> inside a pair matters: \((1,2)\in R\) because \(1<2\), but \((2,1)\notin R\). A relation is a
 		question about <em>ordered</em> pairs, and it is allowed to be lopsided.
 	</p>
 </Example>
 
-<p>There are two pictures of a relation that we will use constantly, and the next figure shows both side by side.</p>
+<p>There are two ways to draw a relation, and the next figure shows them side by side.</p>
 
 <ul>
 	<li>
 		<strong>The table.</strong> Draw the grid \(X\times X\): one row for each \(x\), one column for each \(y\). Mark the cell in row
-		\(x\) and column \(y\) when \(x\sim y\). The relation <em>is</em> the set of marked cells.
+		\(x\) and column \(y\) when \(x\sim y\). The relation <em>is</em> the set of marked cells. (Careful: in the grid of
+		Figure 1.1.2 the first entry of a pair ran across the page. In a table the first entry chooses the row, so here it runs down.)
 	</li>
 	<li>
-		<strong>The arrows.</strong> Draw each element as a dot and draw an arrow \(x\to y\) whenever \(x\sim y\). If \(x\sim x\), the
+		<strong>The arrows.</strong> Draw each element as a dot, and draw an arrow \(x\to y\) whenever \(x\sim y\). If \(x\sim x\), the
 		arrow starts and ends at the same dot: a little loop.
 	</li>
 </ul>
@@ -213,9 +219,9 @@
 <h2 id="equivalence-relations">Three rules for sameness</h2>
 
 <p>
-	Most relations have nothing to do with sameness: “less than” certainly doesn’t. So let us ask: what must be true of a question
-	like “are \(x\) and \(y\) the same (in the way we care about)?” Three things, which you have known all your life without
-	saying them out loud.
+	Most relations have nothing to do with sameness: “less than” certainly doesn’t. So let us ask what must be true of a question
+	like “are \(x\) and \(y\) the same, in the way we care about?” Three things, and you have known all of them all your life
+	without saying them out loud.
 </p>
 
 <ol>
@@ -228,7 +234,8 @@
 </ol>
 
 <p>
-	The third rule is the one that failed for “close to” in the first section. These three rules are the entire definition.
+	The third rule is the one that “close to” breaks: \(0\) is close to \(0.1\), and \(0.1\) is close to \(0.2\), but \(0\) and
+	\(0.2\) are already too far apart. These three rules are the entire definition.
 </p>
 
 <Definition title="Equivalence relation" id="def-equivalence-relation">
@@ -242,7 +249,7 @@
 </Definition>
 
 <p>
-	Each rule has a shape in each picture, and once you can see the shapes you can check the rules at a glance.
+	Each rule has a shape, and once you know the three shapes you can look for them in a picture.
 </p>
 
 <ul>
@@ -256,46 +263,54 @@
 	</li>
 	<li>
 		<strong>Transitive:</strong> whenever you can walk \(x\to y\to z\) in two steps, there is also a one-step shortcut
-		\(x\to z\).
+		\(x\to z\). (Trust the arrows for this one. In a table it is hard to see.)
 	</li>
 </ul>
 
 <Figure title="Three rules, checked live" hint="Tap cells to add or remove pairs · try the presets" num="1.2.1" id="fig-relations">
 	<RelationChecker />
 	{#snippet caption()}
-		A relation on \(\set{1,2,3,4}\), drawn as a table and as arrows. The three lights test the rules; when one
-		fails, a <em>witness</em> is highlighted: the gold arrows exist, the dashed rose arrow is the one the rule demands but which is
-		missing. “Close it up” adds exactly the pairs the rules force (shown in violet). Try <span class="nw">“\(|x-y|\le 1\)”:</span> it is
-		reflexive and symmetric, yet fails transitivity, just like “close to.” When all three lights are green, the numbers fall into
-		piles; we come to those in the next section.
+		A relation on \(\set{1,2,3,4}\), drawn as a table and as arrows. The three lights test the rules. When one
+		fails, the figure shows you a <em>witness</em>, a place where it goes wrong: the gold arrows are there, and the dashed rose arrow
+		is the one that the rule demands and that is missing. “Close it up” adds the pairs that the rules force, and no others (they
+		appear in violet). Try <span class="nw">“\(|x-y|\le 1\)”:</span> it is reflexive and symmetric, yet fails transitivity, just
+		like “close to”. When all three lights are green, the numbers fall into piles; we come to those in the next section.
 	{/snippet}
 </Figure>
 
-<h3>The star example: same remainder</h3>
+<h3>The main example: same remainder</h3>
 
 <p>
 	Fix a whole number \(n\ge1\). Two integers are <em>congruent modulo \(n\)</em> if they leave the same remainder when divided by
-	\(n\). With \(n = 3\): \(7\) and \(13\) are congruent (both leave remainder \(1\)), while \(7\) and \(8\) are not. Negative
-	numbers have remainders too, and a remainder is always one of \(0,1,\dots,n-1\): since \(-1 = 3\cdot(-1)+2\), the remainder of
-	\(-1\) is \(2\).
+	\(n\). With \(n = 3\): \(7\) and \(13\) are congruent (both leave remainder \(1\)), while \(7\) and \(8\) are not.
 </p>
 
 <p>
-	There is a neater way to say this that avoids talking about remainders. Two integers leave the same remainder when divided by
-	\(n\) exactly when their difference is a multiple of \(n\): \(13 - 7 = 6 = 3\cdot 2\). To see why, write the numbers as
-	\(x = nq + r\) and \(y = nq' + r'\), with remainders \(r\) and \(r'\). Then \(x - y = n(q-q') + (r-r')\), and the remainders differ
-	by less than \(n\); so \(x-y\) is a multiple of \(n\) only if \(r - r' = 0\).
+	Negative numbers have remainders too, and a remainder is always one of \(0,1,\dots,n-1\). Since \(-1 = 3\cdot(-1)+2\), the
+	remainder of \(-1\) is \(2\). Think of a clock with three hours, \(0\), \(1\) and \(2\): one hour before \(0\) it is \(2\) o’clock.
 </p>
 
 <p>
-	We write \(n\mid m\), read “\(n\) divides \(m\),” to mean that \(m = nk\) for some integer \(k\). (Careful: \(n \mid m\) is a
+	There is a neater way to say all this, without any remainders: two integers are congruent modulo \(n\) exactly when their
+	difference is a multiple of \(n\). For example, \(13 - 7 = 6 = 3\cdot 2\). To see why, write the numbers as
+	\(x = nq + r\) and \(y = nq' + r'\), with remainders \(r\) and \(r'\). Then
+</p>
+\[ x - y = n(q-q') + (r-r'). \]
+<p>
+	If the remainders are equal, the last bracket is \(0\), and \(x-y\) is a multiple of \(n\). Conversely, suppose \(x-y\) is a
+	multiple of \(n\). Then \(r-r'\) is one too. But two numbers between \(0\) and \(n-1\) differ by less than \(n\), and the only
+	multiple of \(n\) as small as that is \(0\). So \(r = r'\).
+</p>
+
+<p>
+	We write \(n\mid m\), read “\(n\) divides \(m\)”, to mean that \(m = nk\) for some integer \(k\). (Careful: \(n \mid m\) is a
 	statement, true or false; it is not the fraction \(n/m\).)
 </p>
 
 <Notation title="Congruence">
 	<p>
-		We write \(x\equiv y \pmod n\), read “\(x\) is congruent to \(y\) modulo \(n\),” to mean \(n\mid (x-y)\). For example
-		\(15\equiv 3 \pmod{12}\) — fifteen o’clock is three o’clock — and \(-1\equiv 2\pmod 3\).
+		We write \(x\equiv y \pmod n\), read “\(x\) is congruent to \(y\) modulo \(n\)”, to mean \(n\mid (x-y)\). For example
+		\(-1\equiv 2\pmod 3\), and \(15\equiv 3 \pmod{12}\): fifteen o’clock is three o’clock.
 	</p>
 </Notation>
 
@@ -320,18 +335,21 @@
 
 <p>
 	Each rule needed one everyday fact about the multiples of \(n\): \(0\) is one; the negative of one is one; the sum of two is
-	one. Keep that short list in mind. In <Ref to="foundations/groups" /> those three facts become the definition of a
-	<em>subgroup</em>, and the proof you have just read then works word for word for “differ by an element of a subgroup” — which
-	is how homology will declare two loops the same.
+	one. Keep that short list in mind. In <Ref to="foundations/groups" /> those three facts become the test for a
+	<em>subgroup</em>, and the proof you have just read then works word for word for “differ by an element of a subgroup”. That is
+	how homology will declare two loops the same.
 </p>
 
 <History title="Gauss and the triple bar" people="gauss">
 	<p>
-		The symbol \(\equiv\) for congruence was introduced by Gauss, aged twenty-four, in his <em
+		Carl Friedrich Gauss was twenty-four when he introduced the symbol \(\equiv\) for congruence, in his <em
 			>Disquisitiones Arithmeticae</em
-		> of 1801, the book that made arithmetic modulo \(n\) a systematic theory. A stipend from the Duke of Brunswick freed him to
+		> of 1801, the book that made arithmetic modulo \(n\) a systematic theory. A stipend from the Duke of Brunswick had freed him to
 		write it, and its last section held the discovery he had made as a student: a regular 17-sided polygon can be drawn with
-		ruler and compasses. A footnote explains the choice of symbol: “We have adopted
+		ruler and compasses.
+	</p>
+	<p>
+		A footnote explains the choice of symbol: “We have adopted
 		this sign because of the great analogy that is found between equality and congruence.” Adrien-Marie Legendre, Gauss adds,
 		had for the same reason simply used the equals sign itself, which Gauss “hesitated to imitate, lest ambiguity arise” <Cite
 			k="gauss1801"
@@ -344,12 +362,12 @@
 
 <ul>
 	<li>
-		<strong>Equality</strong>, \(x\sim y \iff x = y\), is an equivalence relation. It is the strictest one: it declares nothing the
-		same except a thing and itself.
+		<strong>Equality</strong>, \(x\sim y \iff x = y\), is an equivalence relation. It is the strictest one: nothing is the same as
+		anything but itself.
 	</li>
 	<li>
-		<strong>“Everything is related to everything”</strong> is also an equivalence relation, the most generous one: it declares all
-		elements the same.
+		<strong>“Everything is related to everything”</strong> is also an equivalence relation, the most generous one. It obeys all
+		three rules, and it tells us nothing.
 	</li>
 	<li>
 		<strong>Same colour</strong> on a bag of marbles; <strong>same birthday</strong> on a set of people; <strong
@@ -360,7 +378,8 @@
 	</li>
 	<li>
 		<strong>Same distance from the origin</strong>, for points of the plane: \((x,y)\sim(x',y')\) when \(x^2+y^2 = x'^2+y'^2\).
-		This is again “same answer to a question” — the question being “how far are you from \(0\)?”
+		(By Pythagoras, \(x^2+y^2\) is the square of the distance from \((x,y)\) to the origin \((0,0)\).) This is again “same answer
+		to a question”. The question is “how far are you from the origin?”
 	</li>
 </ul>
 
@@ -371,15 +390,17 @@
 </p>
 \[ x\sim x' \iff f(x) = f(x') \]
 <p>
-	is an equivalence relation on \(X\): “same output.” Every function quietly sorts its inputs into piles, one pile for each
-	output it actually produces. Remember this; it comes back in the last exercise of the chapter.
+	is an equivalence relation on \(X\): “same output”. Every function quietly sorts its inputs into piles, one pile for each
+	output it actually produces. And you know these piles already. The pile that belongs to the output \(y\) is the preimage
+	\(f^{-1}(\set{y})\) of <Ref to="foundations/sets-and-functions" />, the set of all inputs that land on \(y\). For the birthday
+	function, it is everybody who blows out candles on the same day.
 </p>
 
-<h3>Non-examples, each failing exactly one rule</h3>
+<h3>Non-examples, each breaking one rule</h3>
 
 <p>
-	The best way to understand a definition with several conditions is to look at examples that satisfy all but one of them. Each
-	of the following fails exactly one rule. (The first two are presets in Figure 1.2.1, on four numbers.)
+	A good way to understand a definition with several conditions is to look at things that satisfy all but one of them. Each
+	of the following relations breaks one rule and keeps the other two. (The first two are presets in Figure 1.2.1, on four numbers.)
 </p>
 
 <div class="table-wrap">
@@ -411,31 +432,34 @@
 </div>
 
 <p>
-	The third row is the subtle one. For nonzero numbers, \(xy>0\) says “\(x\) and \(y\) have the same sign,” which is a perfectly
-	good sameness. It fails reflexivity at a single point, \(0\), which is related to nothing at all — not even itself. And that
-	single point is enough to disqualify it.
+	The third row is the subtle one. For nonzero numbers, \(xy>0\) says “\(x\) and \(y\) have the same sign”, which is a perfectly
+	good sameness. The trouble comes from a single number, \(0\). It is related to nothing at all, not even to itself, and that one
+	number is enough to break the first rule.
 </p>
 
 <Warning title="A famous false proof">
 	<p>
-		Here is an argument that seems to show that symmetry and transitivity together imply reflexivity, so that the first rule is
-		redundant: “Take any \(x\). Pick \(y\) with \(x\sim y\). By symmetry \(y\sim x\). By transitivity, \(x\sim y\) and \(y \sim x\)
-		give \(x\sim x\).”
+		Here is an argument that seems to show that symmetry and transitivity together imply reflexivity, so that we could do without
+		the first rule: “Take any \(x\). Pick \(y\) with \(x\sim y\). By symmetry \(y\sim x\). By transitivity, \(x\sim y\) and
+		\(y \sim x\) give \(x\sim x\).”
 	</p>
 	<p>
-		The mistake is the word “pick.” The argument assumes that \(x\) is related to <em>something</em>. If \(x\) is related to
-		nothing — like \(0\) in the third row of the table, or the element \(2\) in the relation \(\set{(1,1)}\) on \(\set{1,2}\) —
-		there is no \(y\) to pick, and the argument never starts. So the reflexive rule is genuinely needed. (Try the preset “only
+		The mistake is the word “pick”. The argument assumes that \(x\) is related to <em>something</em>. If \(x\) is related to
+		nothing, like \(0\) in the third row of the table, or like the element \(2\) in the relation \(\set{(1,1)}\) on \(\set{1,2}\),
+		there is no \(y\) to pick, and the argument never starts. So we do need the first rule. (Try the preset “only
 		1 ∼ 1” in the figure.)
 	</p>
 </Warning>
 
 <Question title="Is “is a sibling of” an equivalence relation?">
 	<p>
-		Think before you read on. Are you your own sibling? Most people would say no — so the relation is not reflexive.
+		Think before you read on. Are you your own sibling?
+	</p>
+	<p>
+		Most people would say no, so the relation is not reflexive.
 		Transitivity fails too, and half-siblings show it: Ann and Ben can share a mother, and Ben and Cara a father, while Ann
-		and Cara share no parent at all. Now consider instead “has the same two parents as.” This is a “same answer to a question” relation,
-		so it <em>is</em> an equivalence relation, and its piles are exactly the families of full siblings, each person included in
+		and Cara share no parent at all. Now take “has the same two parents as” instead. This is a “same answer to a question”
+		relation, so it <em>is</em> an equivalence relation. Its piles are the families of full siblings, each person included in
 		their own pile. Small changes of wording matter.
 	</p>
 </Question>
@@ -445,20 +469,20 @@
 <p>
 	Sort the integers by their remainder on division by \(3\) and they fall into three piles: the multiples of \(3\), the numbers
 	one more than a multiple, and the numbers two more. Every equivalence relation sorts its set like this. Each element has a
-	<em>pile</em> — everything equivalent to it — and from here on the piles, rather than the elements, take centre stage.
+	<em>pile</em>, made of everything equivalent to it, and from here on we look at the piles rather than at the single elements.
 </p>
 
 <Definition title="Equivalence class" id="def-class">
 	<p>Let \(\sim\) be an equivalence relation on \(X\). The <dfn>equivalence class</dfn> of an element \(x \in X\) is the set</p>
 	\[ [x] = \setb{y \in X}{y\sim x}, \]
 	<p>
-		read “the class of \(x\).” Any element of a class is called a <dfn>representative</dfn> of that class.
+		read “the class of \(x\)”. Any element of a class is called a <dfn>representative</dfn> of that class.
 	</p>
 </Definition>
 
 <p>
 	(The notation \(\setb{y\in X}{y\sim x}\) is the set-builder notation of <Ref to="foundations/sets-and-functions" />: “the set of
-	all \(y\) in \(X\) such that \(y\sim x\).”)
+	all \(y\) in \(X\) such that \(y\sim x\)”.)
 </p>
 
 <Example title="The three classes modulo 3">
@@ -471,7 +495,7 @@
 	\end{aligned}
 	\]
 	<p>
-		Look at what happens if you ask for the class of \(4\): it is \(\set{\dots,-5,-2,1,4,7,\dots}\), the very same set as \([1]\).
+		Now ask for the class of \(4\). It is \(\set{\dots,-5,-2,1,4,7,\dots}\), the very same set as \([1]\).
 		So \([4] = [1]\), and also \([7] = [1]\) and \([-2] = [1]\). One class, many names: <em>every</em> member of a class can be used
 		to name it. This is the source of both the power and the danger of quotients.
 	</p>
@@ -479,9 +503,12 @@
 
 <Question title="Check yourself: how many classes?">
 	<p>
-		How many classes does congruence modulo \(1\) have? Modulo \(2\)? And equality on \(\Z\)? Every difference is a multiple of
-		\(1\), so modulo \(1\) all integers are equivalent: <em>one</em> class, the whole of \(\Z\). Modulo \(2\) there are two classes,
-		the evens and the odds. Equality has infinitely many classes, each containing a single integer.
+		How many classes does congruence modulo \(1\) have? Modulo \(2\)? And equality on \(\Z\)?
+	</p>
+	<p>
+		Every difference is a multiple of \(1\), so modulo \(1\) all integers are equivalent: <em>one</em> class, the whole of \(\Z\).
+		Modulo \(2\) there are two classes, the evens and the odds. Equality has infinitely many classes, each containing a single
+		integer.
 	</p>
 </Question>
 
@@ -536,33 +563,40 @@
 </Definition>
 
 <p>
-	So every equivalence relation gives a partition (its classes). The surprise is that it also works backwards, so that
-	equivalence relations and partitions are really the same thing in two costumes <Cite k="hammack2018" loc="§11.4" />.
+	So every equivalence relation gives a partition: its classes. It works backwards too. Give me any chopping of a set into
+	piles, and I can tell you the equivalence relation it came from: “is in the same pile as”. Equivalence relations and
+	partitions are the same thing, described once by a question and once by its answer <Cite k="hammack2018" loc="§11.4" />.
 </p>
 
 <Theorem title="Equivalence relations are partitions" id="thm-eq-partition">
 	<p>
-		Every equivalence relation on \(X\) determines a partition of \(X\) — its classes. Conversely, every partition of \(X\)
-		determines an equivalence relation, “\(x\sim y\) if \(x\) and \(y\) lie in the same block,” and its classes are exactly the
+		Every equivalence relation on \(X\) determines a partition of \(X\): its classes. Conversely, every partition of \(X\)
+		determines an equivalence relation, “\(x\sim y\) if \(x\) and \(y\) lie in the same block”, and its classes are the
 		blocks. Going there and back returns what you started with.
 	</p>
 </Theorem>
 
 <Proof>
 	<p>
-		The first half is the theorem above; no class is empty, because \(x\in[x]\). For the second, start with a partition and define \(x\sim y\) when \(x\) and \(y\) are in
-		the same block. This is a “same answer to a question” relation (the question being “which block are you in?” — there is
-		exactly one answer, because the blocks are disjoint and cover \(X\)), so it is an equivalence relation, and the class of \(x\)
-		is the block containing \(x\). Finally, starting from an equivalence relation, forming its partition into classes, and then
-		forming “same block,” gives back “same class,” which by the lemma is the original relation.
+		The first half is the theorem above; no class is empty, because \(x\in[x]\).
+	</p>
+	<p>
+		For the second half, start with a partition and define \(x\sim y\) when \(x\) and \(y\) are in
+		the same block. This is a “same answer to a question” relation. The question is “which block are you in?”, and every element
+		has one and only one answer, because the blocks are disjoint and cover \(X\). So it is an equivalence relation, and the class
+		of \(x\) is the block containing \(x\).
+	</p>
+	<p>
+		Finally, start from an equivalence relation, form the partition into its classes, and then form “same block”. That is “same
+		class”, which by the lemma is the relation we began with.
 	</p>
 </Proof>
 
 <Intuition title="Piles and surveys">
 	<p>
-		Imagine handing a survey with one question to everyone in a room — “what colour is your shirt?” — and asking people to stand
+		Imagine handing a survey with one question to everyone in a room (“what colour is your shirt?”) and asking people to stand
 		together with those who gave the same answer. The clusters that form are the classes. Nobody stands in two clusters, nobody is
-		left out, and two people are “equivalent” exactly when they stand together. An equivalence relation is the survey; the
+		left out, and two people are “equivalent” when they stand together. An equivalence relation is the survey; the
 		partition is the room after everyone has moved.
 	</p>
 </Intuition>
@@ -585,7 +619,7 @@
 <h2 id="quotient">The quotient set: one point per class</h2>
 
 <p>
-	Here is the bold step. We have sorted \(X\) into piles. Now we build a brand-new set whose elements <em>are the piles
+	Now comes the bold step. We have sorted \(X\) into piles. We build a brand-new set whose elements <em>are the piles
 	themselves</em>.
 </p>
 
@@ -596,7 +630,7 @@
 	</p>
 	\[ X/{\sim} \;=\; \setb{[x]}{x\in X}, \]
 	<p>
-		read “\(X\) modulo twiddle” or “\(X\) mod \(\sim\).” The <dfn>projection</dfn> (or <em>quotient map</em>) is the function
+		read “\(X\) modulo twiddle” or “\(X\) mod \(\sim\)”. The <dfn>projection</dfn> (or <em>quotient map</em>) is the function
 	</p>
 	\[ q\colon X\to X/{\sim},\qquad q(x) = [x], \]
 	<p>which sends each element to its class.</p>
@@ -611,44 +645,60 @@
 		\(q\) is <Term t="surjective">surjective</Term>: every class is the class of something (namely of any of its representatives).
 	</li>
 	<li>
-		\(q(x) = q(y)\) exactly when \(x\sim y\). That is the lemma above, rewritten: the projection “forgets” precisely the
+		\(q(x) = q(y)\) exactly when \(x\sim y\). That is the lemma above, rewritten: the projection forgets the
 		differences we declared unimportant, and nothing else.
 	</li>
 </ul>
 
+<p>
+	If the relation came from a function, as “same output”, there is a very concrete picture of its quotient. Each pile is a
+	preimage \(f^{-1}(\set{y})\), and there is one pile for each output \(y\) that occurs. So \(X/{\sim}\) has one point for each
+	output. Sort all the people in the world by birthday, turn every pile into a single point, and what you are holding is the
+	calendar.
+</p>
+
 <Question title="Check yourself: when does q forget nothing?">
 	<p>
-		When is the projection \(q\) <Term t="injective">injective</Term>? Exactly when \(q(x) = q(y)\) forces \(x = y\), that is, when
-		\(x\sim y\) only for \(x = y\): when the relation is equality, and every class has a single member. Then \(X/{\sim}\) is just
+		When is the projection \(q\) <Term t="injective">injective</Term>?
+	</p>
+	<p>
+		When \(q(x) = q(y)\) forces \(x = y\), that is, when
+		\(x\sim y\) only for \(x = y\). So the relation is equality, and every class has a single member. Then \(X/{\sim}\) is just
 		\(X\) with each element \(x\) renamed \([x]\). Every interesting quotient forgets something.
 	</p>
 </Question>
 
 <Notation title="The integers modulo n">
 	<p>
-		The quotient of \(\Z\) by congruence modulo \(n\) is written \(\Z/n\) and read “Z mod n.” It has exactly \(n\) elements,
+		The quotient of \(\Z\) by congruence modulo \(n\) is written \(\Z/n\) and read “Z mod n”. It has exactly \(n\) elements,
 	</p>
 	\[ \Z/n = \set{[0],[1],[2],\dots,[n-1]}, \]
 	<p>
-		because every integer leaves exactly one of the remainders \(0,1,\dots,n-1\), and numbers with different remainders lie in
-		different classes. Other books write \(\Z/n\Z\) or \(\Z_n\); in this book we
+		because every integer leaves one of the remainders \(0,1,\dots,n-1\), and numbers with different remainders lie in
+		different classes. Other books write \(\Z/n\Z\) or \(\Z_n\). In this book we
 		write \(\Z/n\), and keep \(\Z/n\Z\) for the moment in <Ref to="foundations/abelian-groups" /> when it is rebuilt as a
-		quotient group and shown to be the same thing. The two-element set \(\Z/2 = \set{[0],[1]} = \set{\text{even},\text{odd}}\) will be a hero of later
-		chapters, where it is also written \(\mathbb F_2\).
+		quotient group and shown to be the same thing. The two-element set \(\Z/2 = \set{[0],[1]} = \set{\text{even},\text{odd}}\)
+		will be busy in later chapters, where it is also written \(\mathbb F_2\).
 	</p>
 </Notation>
 
 <p>
 	Look back at the partition painter and press <em>Collapse</em>. Each pile shrinks to a single point, and the arrows are
-	\(q\). In the first mode you get \(\Z/n\), sitting on a clock face. In the third mode the piles are circles and the collapse has
-	a geometric meaning: every point swings round its circle to the positive \(x\)-axis, so points at the same distance land on the
-	same spot, and the quotient becomes a row of points on a ray, one per distance.
+	\(q\). In the first mode you get \(\Z/n\), sitting on a clock face.
+</p>
+
+<p>
+	In the third mode, “Same distance”, the set is a grid of 25 points, and the points of one pile all lie on one circle round
+	\(0\). Here the collapse has a geometric meaning: every point swings along its circle to the positive \(x\)-axis, so points at
+	the same distance land on the same spot. Six points in a row are left, one for each distance. (Do the same with <em>all</em> the
+	points of the plane, and the piles really are whole circles, apart from the lone point \(0\). What is left then is the whole
+	ray \([0,\infty)\).)
 </p>
 
 <KeyIdea>
 	<p>
-		<strong>A class is one thing.</strong> As a subset of \(X\), the class \([1]\in\Z/3\) contains infinitely many integers. As an
-		element of the quotient set \(\Z/3\), it is a single point — one of exactly three. Learning to hold both views at once, and to
+		<strong>A class is one thing.</strong> As a subset of \(\Z\), the class \([1]\in\Z/3\) contains infinitely many integers. As an
+		element of the quotient set \(\Z/3\), it is a single point, one of three. Learning to hold both views at once, and to
 		switch between them at will, is the main skill this chapter teaches.
 	</p>
 </KeyIdea>
@@ -665,7 +715,7 @@
 <ul>
 	<li>
 		<strong>Sealed envelopes.</strong> Put each pile into an envelope and seal it. The quotient set is the set of envelopes. You can
-		count envelopes, line them up, or hand one to a friend, without opening any of them — even if one contains infinitely many
+		count envelopes, line them up, or hand one to a friend, without opening any of them, even if one contains infinitely many
 		slips of paper.
 	</li>
 	<li>
@@ -681,27 +731,31 @@
 <p>
 	Which picture is “right”? All of them, and good mathematicians switch between them constantly. What matters is knowing which
 	operations are safe in which picture. Counting envelopes is always safe. Reading what is written on the label is not, because
-	the same envelope carries many labels — and that danger is the subject of <a href="#well-defined">the well-definedness
+	the same envelope carries many labels. That danger is the subject of <a href="#well-defined">the well-definedness
 	check</a> below.
 </p>
 
 <Warning title="ℤ/n is not a set of numbers">
 	<p>
-		It is tempting to say “\(\Z/3\) is just \(\set{0,1,2}\).” As a <em>shorthand</em> this is fine, and we will often write \(0, 1,
-		2\) for \([0],[1],[2]\). But the elements of \(\Z/3\) are classes, not the integers \(0, 1, 2\). The difference shows up the
-		moment you compute as on a clock (the rule is \([x]+[y]=[x+y]\), and we check it below): in \(\Z/3\),
-		\([2]+[2] = [4] = [1]\), whereas the integer \(2+2\) is \(4\), which is not one of \(0,1,2\) at all. The integers \(0,1,2\) are merely convenient representatives, one from each envelope.
+		It is tempting to say “\(\Z/3\) is just \(\set{0,1,2}\)”. As a <em>shorthand</em> this is fine, and we will often write \(0, 1,
+		2\) for \([0],[1],[2]\). But the elements of \(\Z/3\) are classes, not the integers \(0, 1, 2\). The difference shows
+		as soon as you count hours. On a three-hour clock, two hours after \(2\) o’clock it is \(1\) o’clock. The integer \(2+2\) is
+		\(4\), which is not one of \(0,1,2\) at all. The integers \(0,1,2\) are only convenient representatives, one from each
+		envelope.
 	</p>
 </Warning>
 
 <h3>Fractions are classes</h3>
 
 <p>
-	Here is an example you have used since childhood without knowing it was a quotient. A fraction is written with an integer on
+	You have used a quotient since childhood, probably without being told. A fraction is written with an integer on
 	top and a nonzero integer on the bottom, so it is described by a pair \((a, b)\) with \(b\neq 0\). But different pairs describe
-	the same fraction: \((1,2)\), \((2,4)\) and \((-3,-6)\) all describe one half. When do \((a,b)\) and \((c,d)\) describe the same
-	fraction? When \(\frac ab = \frac cd\), which — multiplying both sides by \(bd\) — says \(ad = bc\). That condition involves no
-	division at all, so we can use it as a definition.
+	the same fraction: \((1,2)\), \((2,4)\) and \((-3,-6)\) all describe one half.
+</p>
+
+<p>
+	When do \((a,b)\) and \((c,d)\) describe the same fraction? When \(\frac ab = \frac cd\). Multiply both sides by \(bd\), and
+	this says \(ad = bc\). That condition involves no division at all, so we can use it as a definition.
 </p>
 
 <Example title="The rational numbers as a quotient">
@@ -710,11 +764,14 @@
 	<p>
 		Reflexive: \(ab = ba\). Symmetric: if \(ad = bc\) then \(cb = da\). Transitive: suppose \(ad = bc\) and \(cf = de\). Multiply
 		the first equation by \(f\): \(adf = bcf = b(cf) = b(de)\). So \(d(af) = d(be)\), and since \(d\neq 0\) we may cancel \(d\) to
-		get \(af = be\), that is, \((a,b)\sim(e,f)\). (Notice where \(d\neq0\) was used: without it, transitivity would fail.)
+		get \(af = be\), that is, \((a,b)\sim(e,f)\). (Here \(d\neq0\) was needed. If the pair \((0,0)\) were allowed, it would be
+		related to every other pair, and transitivity would then make all fractions equal.)
 	</p>
 	<p>
 		The quotient set \(P/{\sim}\) <em>is</em> the set of rational numbers \(\Q\), and the fraction \(\tfrac12\) <em>is</em> the
-		class \([(1,2)] = \set{(1,2),(2,4),(3,6),(-1,-2),\dots}\). Writing a fraction “in lowest terms,” with a positive
+		class \([(1,2)] = \set{(1,2),(2,4),(3,6),(-1,-2),\dots}\). That settles the
+		question <Ref to="foundations/sets-and-functions" /> left open, which one number \(\tfrac12\) and \(\tfrac24\) both are. You can
+		point at it: it is this pile. Writing a fraction “in lowest terms”, with a positive
 		bottom, is choosing a favourite representative.
 	</p>
 </Example>
@@ -722,10 +779,14 @@
 <h3>The same up to rotation</h3>
 
 <p>
-	For a final example, colour each corner of a square gold or violet. There are \(2\times2\times2\times2=16\) colourings. But
-	suppose the square is a necklace of four beads that can be turned: then a colouring and its rotations should count as the same
-	necklace. “Can be turned into each other by a rotation” is an equivalence relation (turning by nothing is a rotation; a rotation
-	can be undone by turning back; two rotations in a row make a rotation). How many different necklaces are there?
+	One more example: colour each corner of a square gold or violet. There are \(2\times2\times2\times2=16\) colourings. But
+	suppose the square is a necklace of four beads, lying flat on a table, where it can be turned but not flipped over. Then a
+	colouring and its rotations should count as the same necklace.
+</p>
+
+<p>
+	“Can be turned into each other by a rotation” is an equivalence relation, because turning by nothing is a rotation, a rotation
+	can be undone by turning back, and two rotations in a row make a rotation. How many different necklaces are there?
 </p>
 
 <Figure title="Same up to rotation" hint="Switch stages · tap a necklace to light up its class" num="1.2.3">
@@ -738,24 +799,19 @@
 </Figure>
 
 <p>
-	Notice that the classes have different sizes. Nothing in the definition requires classes to be the same size — only that they
-	don’t overlap and that together they cover everything.
+	So there are six. (Group theory can find that number without drawing a single necklace. The method is called <em>Burnside’s
+	counting theorem</em>, and this book will not need it <Cite k="judson2025" loc="§14.3" />.)
 </p>
 
 <p>
-	There is a way to get the answer 6 without drawing a single necklace. For each of the four rotations, count the colourings it
-	leaves unchanged: turning by nothing fixes all \(16\), a quarter turn either way fixes only the \(2\) one-colour necklaces, and
-	a half turn fixes \(4\) (opposite corners must match). The average, \((16+2+4+2)/4\), is exactly \(6\). That this always works
-	is <em>Burnside’s counting theorem</em>, one of the first rewards of group theory, though this book will not need it <Cite
-		k="judson2025"
-		loc="§14.3"
-	/>.
+	Look at the sizes of the classes: they are not all equal, and nothing in the definition says that they must be. Classes may not
+	overlap, and together they have to cover everything. That is all.
 </p>
 
 <h2 id="well-defined">Functions on classes: the well-definedness check</h2>
 
 <p>
-	We now want to <em>compute</em> with classes, and the natural way is through representatives: to tell what a function does to a
+	We now want to <em>compute</em> with classes, and the natural way is through representatives: to say what a function does to a
 	class, say what it does to a member of the class. But a class has many members. The rule had better give the same answer no
 	matter which member you ask.
 </p>
@@ -763,7 +819,7 @@
 <Example title="A rule that works, and one that doesn’t">
 	<p>
 		<strong>On \(\Z/4\):</strong> define \(f([x]) = \) “even” if \(x\) is even, “odd” if \(x\) is odd. Is this a legitimate rule?
-		The class \([1]\) has members \(\dots,-3,1,5,9,\dots\) — all odd. The class \([2]\) has members \(\dots,-2,2,6,10,\dots\) — all
+		The class \([1]\) has members \(\dots,-3,1,5,9,\dots\), all odd. The class \([2]\) has members \(\dots,-2,2,6,10,\dots\), all
 		even. In general, members of one class differ by multiples of \(4\), and adding a multiple of \(4\) never changes whether a
 		number is even. Every member gives the same answer. The rule works.
 	</p>
@@ -774,29 +830,30 @@
 	</p>
 </Example>
 
-<Definition title="Well-defined" id="def-well-defined">
+<Definition title="Well defined" id="def-well-defined">
 	<p>
 		Let \(\sim\) be an equivalence relation on \(X\) and let \(F\colon X\to Y\) be a function. The rule \(f([x]) = F(x)\) is
-		<dfn>well-defined</dfn> on \(X/{\sim}\) if equivalent elements give equal answers:
+		<dfn>well defined</dfn> on \(X/{\sim}\) if equivalent elements give equal answers:
 	</p>
 	\[ x\sim x' \;\Longrightarrow\; F(x) = F(x'). \]
 	<p>In that case \(f\colon X/{\sim}\to Y\) is a genuine function.</p>
 </Definition>
 
 <p>
-	The name is a little misleading: “well-defined” does not mean “defined nicely.” It means “actually defined” — that the recipe,
-	which secretly depended on a choice of representative, turns out not to depend on that choice. Whenever a mathematician defines
-	something on classes using representatives, the very next sentence of the proof is the <Term t="well-defined"
+	The name is a little misleading. “Well defined” does not mean “nicely defined”. It means “really defined”: the recipe tells you
+	to pick a representative, and the answer turns out not to depend on your pick. Whenever a mathematician defines
+	something on classes by using representatives, the very next sentence is the <Term t="well-defined"
 		>well-definedness</Term
-	> check. (You met the word as a proof shape in <Ref to="prelude/reading-math" />.)
+	> check. (You met it among the proof shapes of <Ref to="prelude/reading-math" />.)
 </p>
 
 <Figure title="Ask every representative" hint="Pick a rule · change n · look for rose clashes" num="1.2.4">
 	<WellDefinedTester />
 	{#snippet caption()}
 		A rule on \(\Z/n\) given by a formula in a representative \(x\). For each class we ask four representatives,
-		\(k-n,\ k,\ k+n,\ k+2n\); if they disagree, the class turns rose. Discover the pattern: “remainder mod \(m\)” is well defined
-		on \(\Z/n\) exactly when \(m\) divides \(n\), while \([x]\mapsto[2x]\) and \([x]\mapsto[x^2]\) always work.
+		\(k-n,\ k,\ k+n,\ k+2n\); if they disagree, the class turns rose. When does “remainder mod \(m\)” work? Try to guess before you
+		read on: it is well defined on \(\Z/n\) exactly when \(m\) divides \(n\). The rules \([x]\mapsto[2x]\) and
+		\([x]\mapsto[x^2]\) always work, and \([x]\mapsto x\) never does.
 	{/snippet}
 </Figure>
 
@@ -814,16 +871,18 @@
 		“Adding fractions is well defined”).
 	</li>
 	<li>
-		<strong>Clock addition.</strong> On \(\Z/n\) define \([x]+[y] = [x+y]\). If we change representatives, \(x' = x + kn\) and \(y' =
-		y + \ell n\), then \(x'+y' = (x+y) + (k+\ell)n\), which is congruent to \(x+y\). So the answer does not depend on the
-		representatives: clock addition is well defined. This tiny check is what makes \(\Z/n\) into a number system with its own
+		<strong>Clock addition.</strong> On \(\Z/n\) define \([x]+[y] = [x+y]\). On the three-hour clock, for instance,
+		\([2]+[2] = [4] = [1]\). Does the answer depend on the names we use? Change the representatives, to \(x' = x + kn\) and \(y' =
+		y + \ell n\). Then \(x'+y' = (x+y) + (k+\ell)n\), which is congruent to \(x+y\). So the answer stays the same, and clock
+		addition is well defined. This tiny check is what makes \(\Z/n\) into a number system with its own
 		arithmetic, the subject of <Ref to="foundations/groups" />.
 	</li>
 </ul>
 
 <p>
 	There is a tidy way to package the whole idea. A function \(F\colon X\to Y\) that gives equal answers on equivalent elements is
-	said to be <em>constant on classes</em>. Such a function “factors through” the quotient:
+	said to be <em>constant on classes</em>. Such a function <em>factors through</em> the quotient. That means that \(F\) can be done
+	in two steps: first \(q\), which takes \(x\) to its class, and then a function \(f\), which only needs to know the class.
 </p>
 
 <Theorem title="Functions out of a quotient" id="thm-descent">
@@ -845,7 +904,7 @@
 
 <Proof>
 	<p>
-		The recipe \(f([x]) = F(x)\) is well defined precisely because \(F\) is constant on classes, and then \(f(q(x)) = f([x]) =
+		The recipe \(f([x]) = F(x)\) is well defined because \(F\) is constant on classes, and then \(f(q(x)) = f([x]) =
 		F(x)\) for every \(x\), so \(f\circ q = F\). It is the only possibility: if \(g\circ q = F\) too, then for any class \([x]\),
 		\(g([x]) = g(q(x)) = F(x) = f([x])\).
 	</p>
@@ -863,7 +922,7 @@
 
 <p>
 	So far our quotients have been sets of numbers or necklaces. Now apply the same idea to the points of a shape, and something
-	visual happens: declaring points the same <em>glues</em> them together.
+	you can see happens: declaring points the same <em>glues</em> them together.
 </p>
 
 <h3>An interval becomes a circle</h3>
@@ -874,14 +933,14 @@
 </p>
 \[ \set{0,1}\qquad\text{and}\qquad \set{x}\ \text{ for each } 0<x<1. \]
 <p>
-	So the quotient \(I/{\sim}\) has one point for the pair of endpoints and one point for each interior point. Picture a piece of
-	string whose two ends are tied together: a loop. The quotient of an interval by “its ends are the same” is a circle.
+	So the quotient \(I/{\sim}\) has one point for the pair of endpoints and one point for each point in between. Picture a piece of
+	string whose two ends are joined: a loop. The quotient of an interval by “its ends are the same” is a circle.
 </p>
 
 <Figure title="Gluing the ends" hint="Play or scrub the gluing" num="1.2.5">
 	<IntervalToCircle />
 	{#snippet caption()}
-		Bending the interval changes nothing about which points are the same; only when the ends meet do \(0\) and \(1\) become a
+		Bending the interval changes nothing about which points are the same. Only when the ends meet do \(0\) and \(1\) become a
 		single point, and the interval becomes a circle. The marks \(\tfrac14,\tfrac12,\tfrac34\) show that the points in between are
 		untouched.
 	{/snippet}
@@ -890,9 +949,9 @@
 <Remark title="An honest caveat">
 	<p>
 		Strictly speaking, a quotient <em>set</em> is only a set: a bag of points with no sense of which points are near which. To say
-		that \(I/{\sim}\) is a circle <em>as a shape</em>, we need to carry over the idea of nearness from \(I\), which is exactly
-		what the <em>quotient topology</em> of <Ref to="topology/gluing" /> does <Cite k="munkres2000" loc="§22" />. In this chapter, read “is a circle” as “has one point
-		for every point of a circle, arranged the way the picture suggests.”
+		that \(I/{\sim}\) is a circle <em>as a shape</em>, we need to carry over the idea of nearness from \(I\). That is
+		what the <em>quotient topology</em> of <Ref to="topology/gluing" /> does <Cite k="munkres2000" loc="§22" />. In this chapter,
+		read “is a circle” as “has one point for every point of a circle, arranged the way the picture suggests”.
 	</p>
 </Remark>
 
@@ -905,8 +964,13 @@
 \[ s\sim t \iff s - t\in\Z. \]
 <p>
 	(This is an equivalence relation for the same reasons as congruence: \(0\) is a whole number, the negative of a whole number is
-	a whole number, and so is the sum of two.) The class of \(0.3\) is \(\set{\dots,-1.7,-0.7,0.3,1.3,2.3,\dots}\), often written
-	\(0.3+\Z\). Every class has exactly one representative in \([0,1)\), so you might think the quotient \(\R/\Z\) “is” the
+	a whole number, and so is the sum of two.) The quotient is written \(\R/\Z\) and read “R mod Z”: the real numbers, with whole
+	numbers ignored. Its elements are classes such as the class of \(0.3\), which is \(\set{\dots,-1.7,-0.7,0.3,1.3,2.3,\dots}\).
+	That class is often written \(0.3+\Z\), “\(0.3\) plus any integer”.
+</p>
+
+<p>
+	What does \(\R/\Z\) look like? Every class has one and only one representative in \([0,1)\), so you might think that it is the
 	interval \([0,1)\). But walk along \(\R\) from \(0\) to \(1\): when you reach \(1\), you are back in the class of \(0\). The
 	quotient closes up into a circle, just like the glued interval.
 </p>
@@ -915,33 +979,40 @@
 	The figure below makes this visible by winding the line around a cylinder, one unit per turn, like a spring. Numbers in the
 	same class sit directly above one another, on one vertical line. The projection \(q\) drops every point straight down
 	onto the floor, where its shadow traces a circle. The integers wound the same way, with \(n\) points per turn, give \(\Z/n\):
-	exactly the clock face of the partition painter.
+	the clock face of the partition painter.
 </p>
 
 <Figure title="Winding the line" hint="Drag to rotate · change n or t · press Project" num="1.2.6">
 	<HelixQuotient />
 	{#snippet caption()}
-		The integers (or the real numbers) wound into a helix. Every class is a vertical “fibre”: in \(\Z\) with \(n = 5\), the
-		integers \(-5, 0, 5\) sit on one line above \([0]\). Pressing <em>Project</em> squashes the spring flat; what survives is one
-		point per class — the circle \(\R/\Z\), or the \(n\) points of \(\Z/n\).
+		The integers (or the real numbers) wound into a helix. Every class lies on one vertical line, called a <em>fibre</em>: in
+		\(\Z\) with \(n = 5\), the integers \(-5, 0, 5\) sit on one line above \([0]\). Pressing <em>Project</em> squashes the spring
+		flat. One point is left for each class: the circle \(\R/\Z\), or the \(n\) points of \(\Z/n\).
 	{/snippet}
 </Figure>
 
 <h3>A square becomes a torus</h3>
 
 <p>
-	Now take a filled square and glue its left side to its right side, point by point at the same height, and its bottom to its
-	top, point by point at the same horizontal position. The left–right gluing alone rolls the square into a tube (a cylinder); the
-	bottom–top gluing then joins the two ends of the tube into a doughnut surface — a <em>torus</em>. We will carry this out
-	carefully, with pictures in three dimensions, in <Ref to="topology/gluing" />. For now there is one subtle point that only
-	equivalence relations can settle.
+	You have seen a square like this before. In Figure 1.1.3 the torus was a square of pairs of angles, and since \(360^\circ\) is
+	\(0^\circ\) again, its opposite edges stood for the same points. Now we can say what that means: we declare them the same, and
+	take the quotient.
 </p>
 
 <p>
-	Our gluing instructions — “each left point is the same as the right point at the same height,” and so on — are a relation, but
-	not an equivalence relation: they do not say that a point is the same as itself, and they are not transitive. We use the
-	smallest equivalence relation that contains them, the one you get by adding everything the three rules force. (The
-	“close it up” button in <a href="#fig-relations">Figure 1.2.1</a> does exactly this.) Formally:
+	So take a filled square. Glue its left side to its right side, point by point at the same height, and its bottom to its
+	top, point by point at the same horizontal position. Sides that are glued to each other get the same name: call the bottom and
+	the top \(a\), and the left and the right side \(b\). Gluing the two sides \(b\) rolls the square into a tube (a cylinder).
+	Gluing the two sides \(a\), which are now the two ends of the tube, bends it round into a doughnut surface, a <em>torus</em>. We
+	will do this carefully in <Ref to="topology/gluing" />. For now there is one subtle point that only equivalence relations can
+	settle.
+</p>
+
+<p>
+	Our gluing instructions (“each left point is the same as the right point at the same height”, and so on) are a relation, but
+	they are not yet an equivalence relation. They do not even say that a point is the same as itself, and two gluings in a row
+	need not be on the list. So we use the smallest equivalence relation that contains them, the one you get by adding everything
+	the three rules force. (The “Close it up” button in <a href="#fig-relations">Figure 1.2.1</a> does just that.) Formally:
 </p>
 
 <Definition title="Generated equivalence relation" id="def-generated">
@@ -961,7 +1032,7 @@
 <p>
 	Now watch the corners. The bottom-left corner is glued to the bottom-right corner (left side to right side, at the bottom). It is
 	also glued to the top-left corner (bottom to top, at the left). And the top-left corner is glued to the top-right corner. By
-	transitivity, <em>all four corners become a single point</em>. A common mistake is to say the corners give two points, or
+	transitivity, <em>all four corners become a single point</em>. A common mistake is to say that the corners give two points, or
 	four; the chain of gluings says one. Play Figure 1.2.7 and watch the corner count: four, then two once the sides \(b\) are
 	glued, then one.
 </p>
@@ -971,8 +1042,8 @@
 	{#snippet caption()}
 		Gluing the sides marked \(a\) to each other and the sides marked \(b\) to each other, matching the arrows. Rolling the sheet
 		glues the \(b\)-sides together and bending it glues the \(a\)-sides; points of the same colour close in on each other and meet.
-		The counts underneath are the classes, measured as the sheet moves: the two \(p\text{’s}\) become one point, the two
-		\(q\text{’s}\) become one point, and the four corners become two points and then one, the point \(v\) of the torus where the
+		The line underneath counts how many different points there are at each moment. The two points \(p\) become one, the two points
+		\(r\) become one, and the four corners become two points and then one, the point \(v\) of the torus where the
 		loops \(a\) and \(b\) cross. (A preview of <Ref to="topology/gluing" />.)
 	{/snippet}
 </Figure>
@@ -982,8 +1053,8 @@
 <p>
 	One recipe has done all the work: declare some things the same, then treat each pile as a single new thing. Applied to
 	numbers it gave clocks and fractions; to beads, necklaces; to the points of a square, a torus. Along the way we learned the one
-	precaution it demands — check that nothing depends on which representative you picked. This recipe is the first of the four
-	ideas that run through the whole book, and it returns in every part of it:
+	precaution it demands: check that nothing depends on which representative you picked. The same recipe comes back in every part
+	of the book:
 </p>
 
 <ul>
@@ -996,19 +1067,19 @@
 		all quotients of a square by different gluing instructions.
 	</li>
 	<li>
-		<strong>Homology</strong> (<Ref to="homology/homology-groups" />): a loop on a surface may or may not enclose a region. Two
-		loops are declared the same when together they form the edge of a region between them. Set this beside congruence, where
-		\(x\equiv y\pmod n\) when \(x-y\) is a multiple of \(n\): homology plays the same game with loops, and “differ by a multiple of
-		\(n\)” becomes “differ by the edge of a region.” The piles of loops that result are the
-		elements of the first <Term t="homology">homology</Term> group, and each pile — like \([1]\in\Z/3\) — is one object with
-		infinitely many names. The formula \(H_n = Z_n/B_n\) at the centre of the book is this chapter’s \(X/{\sim}\) with new
-		letters.
+		<strong>Homology</strong> (<Ref to="homology/homology-groups" />): two numbers are congruent when \(x-y\) is a multiple of
+		\(n\). Homology plays the same game with loops, and “differ by a multiple of \(n\)” becomes “differ by the edge of a region”.
+		(What is “minus” for a loop? The same loop, walked backwards. Go round one loop forwards and round the other backwards: if that
+		is the whole edge of a region lying between them, the two count as the same.) The piles we get, of loops and of sums of loops, are
+		the elements of the first <Term t="homology">homology</Term> group. Each pile is one object with many names, like
+		\([1]\in\Z/3\).
 	</li>
 </ul>
 
 <p>
-	When you get there, you will already know the moves: choose a representative, do the computation, and check that the answer
-	does not depend on the choice.
+	You have already seen the formula in the Prelude: \(H_n(X) = \ker\partial_n/\im\partial_{n+1}\). You need not be able to read
+	all of it yet, but one sign you now know. The slash is the slash of \(X/{\sim}\) and of \(\Z/n\). When you get there, you will
+	also know the moves: choose a representative, do the computation, and check that the answer does not depend on the choice.
 </p>
 
 <p>
@@ -1021,16 +1092,23 @@
 	<p>
 		A network of dots and lines is the same as another “up to relabelling” if renaming the dots turns one into the other, and this
 		is an equivalence relation. Counting the lines, or how many neighbours each dot has, can prove that two networks are different,
-		but never that they are the same. That is exactly the position homology will be in for shapes.
+		but never that they are the same. Homology will be in the same position with shapes.
 	</p>
 </Conjecture>
+
+<p>
+	Back to the clock for a last look. We built \(\Z/n\) as a set of piles, and then found, almost in passing, that its piles can be
+	<em>added</em>: nine o’clock plus five hours is two o’clock, whichever name of nine o’clock you start from. What does this
+	addition have in common with turning a cardboard triangle until it fits its hole again? More than you would guess, and the
+	next chapter, <Ref to="foundations/groups" />, gives it a name.
+</p>
 
 <h2 id="exercises">Exercises</h2>
 
 <Exercise level={1} title="Which are equivalence relations?">
 	<p>For each relation, decide whether it is an equivalence relation. If it is, describe its classes; if not, name a rule that fails and give a witness.</p>
 	<ol type="a">
-		<li>On English words: “has the same number of letters as.”</li>
+		<li>On English words: “has the same number of letters as”.</li>
 		<li>On \(\Z\): \(x\sim y\) if \(x-y\) is even.</li>
 		<li>On \(\Z\): \(x\sim y\) if \(x-y\) is odd.</li>
 		<li>On the positive integers: \(x\sim y\) if \(x\) divides \(y\).</li>
@@ -1043,8 +1121,8 @@
 		<ol type="a">
 			<li>Yes (“same answer to: how many letters?”). One class for each word length: all three-letter words form one class, and so on.</li>
 			<li>Yes; it is congruence modulo 2. Two classes: the even integers and the odd integers.</li>
-			<li>No. Not reflexive: \(0 - 0 = 0\) is even, so \(0\not\sim 0\). (Not transitive either: \(0\sim1\) and \(1\sim2\), but \(0\not\sim2\).)</li>
-			<li>No. Reflexive and transitive, but not symmetric: \(1\) divides \(2\), but \(2\) does not divide \(1\).</li>
+			<li>No. It is not reflexive: \(0 - 0 = 0\) is even, so \(0\not\sim 0\). (It is not transitive either: \(0\sim1\) and \(1\sim2\), but \(0\not\sim2\).)</li>
+			<li>No. It is reflexive and transitive, but not symmetric: \(1\) divides \(2\), but \(2\) does not divide \(1\).</li>
 			<li>Yes (“same answer to: what is your square?”). The classes are \(\set{0}\) and the pairs \(\set{x,-x}\) for \(x>0\).</li>
 		</ol>
 	{/snippet}
@@ -1080,7 +1158,7 @@
 		\set{\set{2,3},\set1},\quad \set{\set{1,2,3}}.
 		\end{gathered}
 		\]
-		<p>The first is equality; the last is “everything is related.” So there are five equivalence relations.</p>
+		<p>The first is equality; the last is “everything is related to everything”. So there are five equivalence relations.</p>
 	{/snippet}
 </Exercise>
 
@@ -1124,7 +1202,10 @@
 		\[ (ad+bc)\,b'd \;=\; bd\,(a'd+b'c). \]
 		<p>
 			Expand both sides: the left is \(ab'd^2 + bb'cd\), the right is \(a'bd^2 + bb'cd\). The terms \(bb'cd\) match, and
-			\(ab'd^2 = a'bd^2\) because \(ab' = a'b\). So the two sides are equal. Changing \((c,d)\) is the same computation with the
+			\(ab'd^2 = a'bd^2\) because \(ab' = a'b\). So the two sides are equal.
+		</p>
+		<p>
+			Changing \((c,d)\) is the same computation with the
 			roles swapped, and changing both is changing one and then the other. (Also note \(bd\neq0\), so the answer is a legal
 			pair.)
 		</p>
@@ -1139,11 +1220,14 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			Every real number \(x\) can be written uniquely as \(x = m + r\) with \(m\in\Z\) and \(0\le r<1\) (take \(m\) to be the
-			largest integer not exceeding \(x\)). Doing this to both coordinates gives the unique representative \((r,s)\in[0,1)^2\) of
-			the class of \((x,y)\). In the closed square, a point \((0,y)\) on the left side is equivalent to \((1,y)\) on the right
-			side, a point \((x,0)\) on the bottom to \((x,1)\) on the top, and all four corners to each other. That is exactly the
-			gluing of Figure 1.2.7: the quotient is a torus.
+			Every real number \(x\) can be written in one and only one way as \(x = m + r\) with \(m\in\Z\) and \(0\le r<1\) (take
+			\(m\) to be the largest integer not exceeding \(x\)). Doing this to both coordinates gives the unique representative
+			\((r,s)\in[0,1)\times[0,1)\) of the class of \((x,y)\).
+		</p>
+		<p>
+			In the closed square, a point \((0,y)\) on the left side is equivalent to \((1,y)\) on the right
+			side, a point \((x,0)\) on the bottom to \((x,1)\) on the top, and all four corners to each other. That is
+			the gluing of Figure 1.2.7: the quotient is a torus.
 		</p>
 	{/snippet}
 </Exercise>
@@ -1156,17 +1240,19 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			(a) Two: \(\set{BL,BR}\) and \(\set{TL,TR}\). The tube has two boundary circles, and each contains one of these points.
+			(a) Two: \(\set{BL,BR}\) and \(\set{TL,TR}\). The square has become a tube with a circle at each end, and each circle holds
+			one of these two points.
 			(b) One: \(BL\sim BR\) and \(TL\sim TR\) from the first gluing, \(BL\sim TL\) and \(BR\sim TR\) from the second, and
 			transitivity joins all four.
 		</p>
 	{/snippet}
 </Exercise>
 
-<Exercise level={3} title="Every function is a quotient in disguise">
+<Exercise level={3} title="Every function hides a quotient">
 	<p>
 		Let \(f\colon X\to Y\) be any function, and let \(x\sim x'\) mean \(f(x)=f(x')\). Show that the rule \(\bar f([x]) = f(x)\)
-		defines a well-defined function \(\bar f\colon X/{\sim}\to f(X)\), and that \(\bar f\) is a bijection onto the image \(f(X)\).
+		is well defined, so that it gives a function \(\bar f\colon X/{\sim}\to f(X)\), and that \(\bar f\) is a bijection onto the
+		image \(f(X)\). (Read \(\bar f\) as “\(f\) bar”.)
 	</p>
 	{#snippet hint()}
 		<p>Well-definedness is immediate from the definition of \(\sim\). For injectivity, use the lemma \([x]=[x']\iff x\sim x'\).</p>
@@ -1175,9 +1261,11 @@
 		<p>
 			<em>Well defined:</em> if \(x\sim x'\) then \(f(x) = f(x')\) by the very definition of \(\sim\). <em>Surjective onto
 			\(f(X)\):</em> any element of \(f(X)\) is \(f(x) = \bar f([x])\) for some \(x\). <em>Injective:</em> if \(\bar f([x]) =
-			\bar f([x'])\) then \(f(x)=f(x')\), so \(x\sim x'\), so \([x]=[x']\). Hence the quotient of \(X\) by “same output” is in
-			perfect one-to-one correspondence with the set of outputs. This little fact grows up into the <em>First Isomorphism
-			Theorem</em> of <Ref to="foundations/abelian-groups" />.
+			\bar f([x'])\) then \(f(x)=f(x')\), so \(x\sim x'\), so \([x]=[x']\).
+		</p>
+		<p>
+			So the piles match the outputs, one to one: this is the birthday calendar again, with a proof. This little fact grows up into
+			the <em>First Isomorphism Theorem</em> of <Ref to="foundations/abelian-groups" />.
 		</p>
 	{/snippet}
 </Exercise>
@@ -1188,8 +1276,8 @@
 	<ul>
 		<li>A <strong>relation</strong> on \(X\) is a set of ordered pairs, \(R\subseteq X\times X\); we write \(x\sim y\) for \((x,y)\in R\).</li>
 		<li>
-			An <strong>equivalence relation</strong> is reflexive, symmetric and transitive — the three rules every notion of “the same”
-			must obey. “Same answer to a question” relations, such as congruence modulo \(n\), are always equivalence relations.
+			An <strong>equivalence relation</strong> is reflexive, symmetric and transitive: the three rules that every notion of “the
+			same” must obey. “Same answer to a question” relations, such as congruence modulo \(n\), are always equivalence relations.
 		</li>
 		<li>
 			The <strong>class</strong> \([x]\) collects everything equivalent to \(x\). Classes are equal or disjoint and cover \(X\):
@@ -1198,6 +1286,10 @@
 		<li>
 			The <strong>quotient set</strong> \(X/{\sim}\) has one element per class; the <strong>projection</strong> \(q(x) = [x]\) is
 			surjective and \(q(x)=q(y)\iff x\sim y\). A class is <em>one</em> element of the quotient, however many members it has.
+		</li>
+		<li>
+			If the relation is “same output” for a function \(f\), the classes are the preimages \(f^{-1}(\set{y})\), and the quotient has
+			one point for each output.
 		</li>
 		<li>
 			A rule on classes given through representatives is <strong>well defined</strong> when equivalent representatives give equal

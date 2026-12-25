@@ -31,10 +31,10 @@
 		{ id: 'eq', label: () => '\\(=\\)', make: () => fromPredicate(N, (i, j) => i === j) },
 		{ id: 'le', label: () => '\\(\\le\\)', make: () => fromPredicate(N, (i, j) => i <= j) },
 		{ id: 'near', label: () => '\\(|x-y|\\le 1\\)', make: () => fromPredicate(N, (i, j) => Math.abs(i - j) <= 1) },
-		{ id: 'parity', label: () => t('same parity', 'زوجیتِ یکسان'), make: () => fromPredicate(N, (i, j) => (i - j) % 2 === 0) },
+		{ id: 'parity', label: () => t('same parity', 'زوج و فرد'), make: () => fromPredicate(N, (i, j) => (i - j) % 2 === 0) },
 		{ id: 'lonely', label: () => t('only \\(1\\sim 1\\)', 'فقط \\(1\\sim 1\\)'), make: () => fromPredicate(N, (i, j) => i === 0 && j === 0) },
 		{ id: 'all', label: () => t('everything', 'همه با همه'), make: () => fromPredicate(N, () => true) },
-		{ id: 'none', label: () => t('empty', 'تهی'), make: () => fromPredicate(N, () => false) }
+		{ id: 'none', label: () => t('empty', 'خالی'), make: () => fromPredicate(N, () => false) }
 	];
 
 	let M = $state<Matrix>(presets[2].make());
@@ -86,21 +86,21 @@
 	const rel = (i: number, j: number) => `\\(${names[i]}\\sim ${names[j]}\\)`;
 	const reason = $derived({
 		refl: refl.ok
-			? t('every \\(x\\sim x\\) is there', 'هر \\(x\\sim x\\) هست')
-			: t('missing ', 'کم دارد: ') + refl.missing.map((i) => rel(i, i)).join(t(', ', '، ')),
+			? t('every \\(x\\sim x\\) is there', 'همهٔ زوج‌های \\(x\\sim x\\) هستند')
+			: t('missing ', 'این‌ها کم است: ') + refl.missing.map((i) => rel(i, i)).join(t(', ', '، ')),
 		sym:
 			sym.ok || !sym.bad
-				? t('every arrow has a partner coming back', 'هر پیکان جفتی دارد که برمی‌گردد')
+				? t('every arrow has a partner coming back', 'هر پیکانی یک پیکانِ برگشت دارد')
 				: t(
 						`${rel(sym.bad[0], sym.bad[1])} but not ${rel(sym.bad[1], sym.bad[0])}`,
-						`${rel(sym.bad[0], sym.bad[1])} هست اما ${rel(sym.bad[1], sym.bad[0])} نیست`
+						`${rel(sym.bad[0], sym.bad[1])} هست ولی ${rel(sym.bad[1], sym.bad[0])} نه`
 					),
 		trans:
 			trans.ok || !trans.bad
-				? t('every two-step path has a shortcut', 'هر راهِ دوقدمی میان‌بُر دارد')
+				? t('every two-step path has a shortcut', 'هر راهِ دوقدمی یک میان‌بُر دارد')
 				: t(
 						`${rel(trans.bad[0], trans.bad[1])} and ${rel(trans.bad[1], trans.bad[2])}, but not ${rel(trans.bad[0], trans.bad[2])}`,
-						`${rel(trans.bad[0], trans.bad[1])} و ${rel(trans.bad[1], trans.bad[2])} هست اما ${rel(trans.bad[0], trans.bad[2])} نیست`
+						`${rel(trans.bad[0], trans.bad[1])} و ${rel(trans.bad[1], trans.bad[2])} هستند ولی ${rel(trans.bad[0], trans.bad[2])} نه`
 					)
 	});
 
@@ -176,8 +176,8 @@
 <div class="rc">
 	<div class="panes">
 		<div class="pane">
-			<div class="cap ui">{@html renderMathInText(t('As a table: row \\(x\\), column \\(y\\)', 'به‌صورت جدول: سطرِ \\(x\\)، ستونِ \\(y\\)'))}</div>
-			<table class="grid ui" aria-label={t('The relation as a table: press a cell to add or remove a pair', 'رابطه به‌صورت جدول: برای افزودن یا برداشتنِ یک زوج روی خانه بزنید')}>
+			<div class="cap ui">{@html renderMathInText(t('As a table: row \\(x\\), column \\(y\\)', 'با جدول: سطرِ \\(x\\)، ستونِ \\(y\\)'))}</div>
+			<table class="grid ui" aria-label={t('The relation as a table: press a cell to add or remove a pair', 'جدولِ رابطه: روی هر خانه بزنید تا آن زوج اضافه یا حذف شود')}>
 				<thead>
 					<tr>
 						<th class="corner">∼</th>
@@ -212,9 +212,9 @@
 			</table>
 		</div>
 		<div class="pane">
-			<div class="cap ui">{@html renderMathInText(t('As arrows: \\(x\\to y\\) when \\(x\\sim y\\)', 'به‌صورت پیکان: \\(x\\to y\\) وقتی \\(x\\sim y\\)'))}</div>
+			<div class="cap ui">{@html renderMathInText(t('As arrows: \\(x\\to y\\) when \\(x\\sim y\\)', 'با پیکان: \\(x\\to y\\) یعنی \\(x\\sim y\\)'))}</div>
 			<div class="graph">
-				<Svg viewBox="0 0 240 240" maxHeight={250} label={t('The relation drawn as arrows between the elements 1, 2, 3, 4', 'رابطه به‌صورت پیکان‌هایی میان عضوهای ۱، ۲، ۳ و ۴')}>
+				<Svg viewBox="0 0 240 240" maxHeight={250} label={t('The relation drawn as arrows between the elements 1, 2, 3, 4', 'همان رابطه با پیکان‌هایی بین عضوهای ۱، ۲، ۳ و ۴')}>
 					{#each arrows as a (a.key)}
 						{#if a.kind === 'culprit'}<path d={a.d} class="arr-halo" />{/if}
 						<path d={a.d} class="arr {a.kind}" marker-end={markerFor(a.kind)} />
@@ -248,7 +248,7 @@
 	</div>
 	<div class="verdict" class:yes={isEq} aria-live="polite">
 		{#if isEq}
-			<span>{t('An equivalence relation! It sorts the numbers into piles:', 'این یک رابطهٔ هم‌ارزی است و عددها را دسته‌بندی می‌کند:')}</span>
+			<span>{t('An equivalence relation! It sorts the numbers into piles:', 'این شد رابطهٔ هم‌ارزی! عددها این‌طور دسته می‌شوند:')}</span>
 			<span class="piles">
 				{#each classes as c (c[0])}
 					<span class="pile">{#each c as i (i)}<span class="ball">{names[i]}</span>{/each}</span>
@@ -257,8 +257,8 @@
 		{:else}
 			<span
 				>{t(
-					'Not an equivalence relation. Press “Close it up”: it adds exactly the pairs that the three rules force.',
-					'این رابطهٔ هم‌ارزی نیست. دکمهٔ «کامل کردن» را بزنید تا درست همان زوج‌هایی اضافه شوند که سه قاعده لازم دارند.'
+					'Not an equivalence relation. Press “Close it up”: it adds the pairs that the three rules force, and no others.',
+					'هنوز رابطهٔ هم‌ارزی نیست. «کاملش کن» را بزنید تا زوج‌هایی که سه قاعده لازم دارند اضافه شوند، نه یکی بیشتر.'
 				)}</span
 			>
 		{/if}
@@ -271,7 +271,7 @@
 				<Button variant="ghost" active={active === p.id} onclick={() => load(p)}><span>{@html renderMathInText(p.label())}</span></Button>
 			{/each}
 		</div>
-		<Button variant="gold" onclick={closeUp} disabled={isEq}>{t('Close it up', 'کامل کردن')}</Button>
+		<Button variant="gold" onclick={closeUp} disabled={isEq}>{t('Close it up', 'کاملش کن')}</Button>
 	</Controls>
 </div>
 

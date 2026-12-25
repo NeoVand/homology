@@ -29,7 +29,7 @@
 		if (result.ok)
 			return t(
 				`Well defined on \\(\\Z/${n}\\): every class gives a single answer, so \\(${rule.tex}\\) is a genuine function on classes.`,
-				`روی \\(\\Z/${n}\\) خوش‌تعریف است: هر رده تنها یک پاسخ می‌دهد، پس \\(${rule.tex}\\) به‌راستی تابعی روی رده‌هاست.`
+				`روی \\(\\Z/${n}\\) خوش‌تعریف است: نماینده‌های هر رده همه یک جواب می‌دهند، پس \\(${rule.tex}\\) واقعاً تابعی روی رده‌هاست.`
 			);
 		const row = rows[result.badClass ?? 0];
 		// find two representatives that disagree
@@ -39,7 +39,7 @@
 		const b = row.reps[j];
 		return t(
 			`Not well defined: \\([${a}]=[${b}]\\) in \\(\\Z/${n}\\), yet the representative \\(${a}\\) gives \\(${rule.outTeX(a, n)}\\) while \\(${b}\\) gives \\(${rule.outTeX(b, n)}\\).`,
-			`خوش‌تعریف نیست: در \\(\\Z/${n}\\) داریم \\([${a}]=[${b}]\\)، اما نمایندهٔ \\(${a}\\) پاسخِ \\(${rule.outTeX(a, n)}\\) می‌دهد و نمایندهٔ \\(${b}\\) پاسخِ \\(${rule.outTeX(b, n)}\\).`
+			`خوش‌تعریف نیست: در \\(\\Z/${n}\\) داریم \\([${a}]=[${b}]\\)، ولی از نمایندهٔ \\(${a}\\) جوابِ \\(${rule.outTeX(a, n)}\\) درمی‌آید و از نمایندهٔ \\(${b}\\) جوابِ \\(${rule.outTeX(b, n)}\\).`
 		);
 	});
 </script>
@@ -65,7 +65,7 @@
 						</span>
 					{/each}
 				</span>
-				<span class="mark"><Mark ok={r.ok} label={r.ok ? t('consistent', 'سازگار') : t('inconsistent', 'ناسازگار')} /></span>
+				<span class="mark"><Mark ok={r.ok} label={r.ok ? t('consistent', 'همه یک جواب می‌دهند') : t('inconsistent', 'جواب‌ها یکی نیست')} /></span>
 			</div>
 		{/each}
 	</div>
@@ -73,7 +73,7 @@
 	<p class="verdict" class:ok={result.ok} aria-live="polite">{@html renderMathInText(verdict)}</p>
 
 	<Controls>
-		<div class="rulepick" role="radiogroup" aria-label={t('Choose a rule', 'قاعده را انتخاب کنید')}>
+		<div class="rulepick" role="radiogroup" aria-label={t('Choose a rule', 'یک قاعده انتخاب کنید')}>
 			{#each rules as r (r.id)}
 				<button class="rbtn" class:on={r.id === ruleId} role="radio" aria-checked={r.id === ruleId} onclick={() => (ruleId = r.id)}>
 					{@html tex(r.tex)}

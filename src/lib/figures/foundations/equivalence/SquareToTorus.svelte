@@ -1,9 +1,9 @@
 <script lang="ts">
 	// Teaser for §2.2: identify opposite sides of a square and you get a torus.
 	// The square is a flexible sheet with a few marked points: its four corners,
-	// a point p on each b-side and a point q on each a-side. Rolling glues the
+	// a point p on each b-side and a point r on each a-side. Rolling glues the
 	// b-sides together (the two p's meet, and the corners pair up: 4 → 2),
-	// bending glues the a-sides (the two q's meet, and the corner pairs meet:
+	// bending glues the a-sides (the two r's meet, and the corner pairs meet:
 	// 2 → 1); the counts underneath are measured in 3D as it happens. Everything
 	// on screen is a continuous function of the slider's value. The geometry is
 	// the gluing workshop's torus morph (topology/gluing/morphs.ts), whose tests
@@ -21,7 +21,7 @@
 
 	const torus = presets.torus;
 	const f = torus.f;
-	// where p sits on the b-sides and q on the a-sides
+	// where p sits on the b-sides and r on the a-sides (r, because q is the projection in this chapter)
 	const PV = 0.78;
 	const QU = 0.78;
 
@@ -34,19 +34,19 @@
 
 	const stage = $derived(
 		time < 0.015
-			? t('The square. Points of the same colour will become one point.', 'مربع. نقطه‌های هم‌رنگ یک نقطه خواهند شد.')
+			? t('The square. Points of the same colour will become one point.', 'این مربع است. نقطه‌های هم‌رنگ قرار است یک نقطه شوند.')
 			: time < 0.42
-				? t('Roll: each point of the left side closes in on its partner on the right.', 'لوله کردن: هر نقطهٔ ضلع چپ به جفتش در ضلع راست نزدیک می‌شود.')
+				? t('Roll: each point of the left side closes in on its partner on the right.', 'لوله می‌کنیم: هر نقطهٔ ضلعِ چپ به جفتش در ضلعِ راست نزدیک می‌شود.')
 				: time < 0.5
 					? t(
 							'The b-sides are glued: a tube. The two p’s are one point, and the corners have paired up.',
-							isolateMath('ضلع‌های b به هم چسبیدند: یک لوله. دو p یک نقطه شده‌اند و گوشه‌ها دوبه‌دو یکی شده‌اند.')
+							isolateMath('ضلع‌های b به هم چسبیدند و یک لوله داریم. دو نقطهٔ p یکی شدند و گوشه‌ها هم دوبه‌دو یکی شدند.')
 						)
 					: time < 0.985
-						? t('Bend: the two end circles (the a-sides) close in on each other.', isolateMath('خم کردن: دو دایرهٔ دو سر لوله (ضلع‌های a) به هم نزدیک می‌شوند.'))
+						? t('Bend: the two end circles (the a-sides) close in on each other.', isolateMath('خم می‌کنیم: دایره‌های دو سرِ لوله (ضلع‌های a) به هم نزدیک می‌شوند.'))
 						: t(
-								'Glued: a torus. The two q’s are one point, and all four corners are the single point v.',
-								isolateMath('چسبید: یک چنبره. دو q یک نقطه شده‌اند و هر چهار گوشه همان تک‌نقطهٔ v هستند.')
+								'Glued: a torus. The two r’s are one point, and all four corners are the single point v.',
+								isolateMath('چسبید: این هم چنبره. دو نقطهٔ r یکی شدند و هر چهار گوشه حالا یک نقطه‌اند، نقطهٔ v.')
 							)
 	);
 
@@ -89,7 +89,7 @@
 		const labA = twice('a', 'gold');
 		const labB = twice('b', 'teal');
 		const labP = twice('p', 'small', 'var(--rose)');
-		const labQ = twice('q', 'small', 'var(--violet)');
+		const labQ = twice('r', 'small', 'var(--violet)');
 		const labV: LabelHandle = ctx.label([0, 0, 0], tex('v'), { className: 'small' });
 
 		const p: P3 = { x: 0, y: 0, z: 0 };
@@ -202,7 +202,7 @@
 		controls={{ autoRotate: false }}
 		label={t(
 			'A flexible square sheet with its sides marked a and b and a few marked points; the sheet rolls into a tube, gluing the b-sides, then bends into a torus, gluing the a-sides, and the marked points meet',
-			'ورقهٔ مربعیِ نرمی با ضلع‌های a و b و چند نقطهٔ نشان‌دار؛ ورقه لوله می‌شود و ضلع‌های b به هم می‌چسبند، سپس خم می‌شود و به چنبره بدل می‌شود و ضلع‌های a به هم می‌چسبند، و نقطه‌های نشان‌دار به هم می‌رسند'
+			'یک ورقِ مربعیِ نرم با ضلع‌های a و b و چند نقطهٔ علامت‌دار؛ ورق لوله می‌شود و ضلع‌های b به هم می‌چسبند، بعد خم می‌شود تا ضلع‌های a هم به هم بچسبند و چنبره شود؛ در راه، نقطه‌های علامت‌دار به هم می‌رسند'
 		)}
 	/>
 	{#if !narrow}
@@ -218,9 +218,9 @@
 	<div class="classes" aria-live="polite">
 		<span class="cl"><span class="dot ivory"></span>{t('corners', 'گوشه‌ها')}: <b>{num(counts.corners)}</b> {points(counts.corners)}</span>
 		<span class="cl"><span class="dot rose"></span><TeX tex="p" />: <b>{num(counts.p)}</b> {points(counts.p)}</span>
-		<span class="cl"><span class="dot violet"></span><TeX tex="q" />: <b>{num(counts.q)}</b> {points(counts.q)}</span>
+		<span class="cl"><span class="dot violet"></span><TeX tex="r" />: <b>{num(counts.q)}</b> {points(counts.q)}</span>
 	</div>
-	<Timeline bind:value={time} duration={7} from={t('square', 'مربع')} to={t('torus', 'چنبره')} label={t('Gluing the square into a torus', 'چسباندن مربع و ساختن چنبره')} />
+	<Timeline bind:value={time} duration={7} from={t('square', 'مربع')} to={t('torus', 'چنبره')} label={t('Gluing the square into a torus', 'مربع را می‌چسبانیم تا چنبره شود')} />
 </div>
 
 <style>

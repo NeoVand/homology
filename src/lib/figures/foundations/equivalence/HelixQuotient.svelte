@@ -262,11 +262,11 @@
 		mode === 'int'
 			? t(
 					`Integers \\(k\\) and \\(k+${n}\\) sit on the same vertical line: they are one element of \\(\\Z/${n}\\). Dropping every point straight down is the projection \\(q\\colon \\Z\\to\\Z/${n}\\).`,
-					`عددهای \\(k\\) و \\(k+${n}\\) روی یک خط عمودی‌اند: هر دو یک عضوِ \\(\\Z/${n}\\) هستند. پایین انداختنِ همهٔ نقطه‌ها، راست به سوی کف، همان نگاشت تصویرِ \\(q\\colon \\Z\\to\\Z/${n}\\) است.`
+					`عددهای \\(k\\) و \\(k+${n}\\) روی یک خط عمودی‌اند: در \\(\\Z/${n}\\) هر دو یک عضوند. اگر همهٔ نقطه‌ها را صاف پایین بیندازید، نگاشت تصویرِ \\(q\\colon \\Z\\to\\Z/${n}\\) را ساخته‌اید.`
 				)
 			: t(
 					'The numbers \\(t\\), \\(t\\pm1\\), \\(t\\pm2,\\dots\\) sit on one vertical line: one point of the circle \\(\\R/\\Z\\). Squashing the spring flat is the projection \\(q\\colon\\R\\to\\R/\\Z\\).',
-					'عددهای \\(t\\)، \\(t\\pm1\\)، \\(t\\pm2,\\dots\\) روی یک خط عمودی‌اند: یک نقطه از دایرهٔ \\(\\R/\\Z\\). فشردن فنر تا تخت شود همان نگاشت تصویرِ \\(q\\colon\\R\\to\\R/\\Z\\) است.'
+					'عددهای \\(t\\)، \\(t\\pm1\\)، \\(t\\pm2,\\dots\\) روی یک خط عمودی‌اند و همه یک نقطهٔ دایرهٔ \\(\\R/\\Z\\) می‌شوند. فنر را که فشار بدهید تا کاملاً تخت شود، نگاشت تصویرِ \\(q\\colon\\R\\to\\R/\\Z\\) را می‌بینید.'
 				)
 	);
 </script>
@@ -278,7 +278,7 @@
 		controls={{ autoRotate: true, autoRotateSpeed: 0.45, minPolarAngle: 0.35, maxPolarAngle: 1.75 }}
 		camera={narrow ? { position: [0, 1.65, 9], target: [0, -0.32, 0] } : { position: [0, 1.9, 8.3], target: [0, -0.02, 0] }}
 		animate
-		label={t('A helix wound around a glass cylinder; points of the same class lie on one vertical line above a circle on the floor', 'مارپیچی که دور یک استوانهٔ شیشه‌ای پیچیده است؛ نقطه‌های هر رده روی یک خط عمودی‌اند، بالای دایره‌ای که روی کف است')}
+		label={t('A helix wound around a glass cylinder; points of the same class lie on one vertical line above a circle on the floor', 'مارپیچی که دورِ یک استوانهٔ شیشه‌ای پیچیده است؛ نقطه‌های هر رده روی یک خط عمودی‌اند و پایینشان، روی کف، یک دایره است')}
 	/>
 	<p class="readout" aria-live="polite">{@html renderMathInText(caption)}</p>
 	<Controls>
@@ -291,11 +291,11 @@
 			label={t('Which quotient', 'کدام خارج‌قسمت')}
 		/>
 		{#if mode === 'int'}
-			<Stepper bind:value={n} min={2} max={12} label={t('n (points per turn)', 'n (نقطه در هر دور)')} />
+			<Stepper bind:value={n} min={2} max={12} label={t('n (points per turn)', 'n (تعداد نقطه‌های هر دور)')} />
 		{:else}
 			<div class="sl"><Slider bind:value={tval} min={-0.5} max={0.5} step={0.01} label="t" /></div>
 		{/if}
-		<Button variant="gold" onclick={toggleDrop}>{dropped ? t('Lift the helix back up', 'بالا بردن دوبارهٔ مارپیچ') : t('Project: drop everything to the floor', 'تصویر کردن: پایین آوردن همه‌چیز روی کف')}</Button>
+		<Button variant="gold" onclick={toggleDrop}>{dropped ? t('Lift the helix back up', 'مارپیچ را دوباره بالا ببر') : t('Project: drop everything to the floor', 'تصویر کن: همه‌چیز را بینداز روی کف')}</Button>
 	</Controls>
 </div>
 
