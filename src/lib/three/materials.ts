@@ -251,6 +251,11 @@ const iridescentFragment = /* glsl */ `
 		bool outer = gl_FrontFacing;
 		vec3 N = normalize(vNormal);
 		if (!outer) N = -N;
+		#if defined(DAY) && defined(INSIDE)
+		// (three.js turns front and back round for BackSide, so here the inner side calls itself the front)
+		outer = false;
+		N = -N;
+		#endif
 		vec3 V = normalize(cameraPosition - vWorldPos);
 		float ndv = clamp(dot(N, V), 0.0, 1.0);
 		float fres = pow(1.0 - ndv, 2.2);
@@ -266,10 +271,13 @@ const iridescentFragment = /* glsl */ `
 		float spec2 = pow(max(dot(N, normalize(L2 + V)), 0.0), 24.0);
 
 		#ifdef DAY
+		// from inside, the light comes through the shell: hardly any shade there
+		if (!outer) diff = mix(diff, 1.0, 0.65);
 		// mother-of-pearl: a pale body with the film's colours washed into it, deeper towards the edge,
 		// where one looks through more of it, and a cool shade on the side away from the light
 		vec3 shade = mix(vec3(0.7, 0.73, 0.88), vec3(1.0), smoothstep(0.05, 0.95, diff));
-		vec3 col = pearl(sheen, ndv, diff, 0.2 + 0.16 * uRim);
+		// (under a tint the film stays quiet: blue glass with a rose sheen would be mud)
+		vec3 col = pearl(sheen, ndv, diff, (0.2 + 0.16 * uRim) * (1.0 - 0.85 * uTintMix));
 		// a tint is stained glass with the light coming through: brighter than the ink of the same name
 		vec3 glass = uTint / mix(1.0, max(uTint.r, max(uTint.g, uTint.b)), 0.6);
 		col = mix(col, mix(vec3(1.0), glass, 0.5) * shade, uTintMix * (1.0 - 0.4 * fres));
@@ -395,6 +403,7 @@ export interface IridescentOptions {
 export function iridescent(o: IridescentOptions = {}): THREE.ShaderMaterial {
 	const transparent = (o.opacity ?? 0.92) < 1;
 	const defines: Record<string, string> = dayDefine();
+	if (o.side === THREE.BackSide) defines.INSIDE = '';
 	const uniforms: Record<string, THREE.IUniform> = {
 		uTime: { value: 0 },
 		uOpacity: { value: o.opacity ?? 0.92 },

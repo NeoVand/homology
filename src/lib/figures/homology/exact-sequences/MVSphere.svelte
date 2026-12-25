@@ -4,7 +4,7 @@
 	// sphere (north cap + south cap) to the boundary of the north cap.
 	import { onMount } from 'svelte';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { iridescent, glowTube } from '$lib/three/materials';
+	import { iridescent, orientOutward, glowTube } from '$lib/three/materials';
 	import { sphere, surfaceGeometry, SurfaceCurve } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
@@ -72,6 +72,7 @@
 		const mk = (fn: ReturnType<typeof cap>, tint: string, nv: number) => {
 			const g = new THREE.Group();
 			const geo = surfaceGeometry(fn, 96, nv);
+			orientOutward(geo);
 			const back = new THREE.Mesh(geo, iridescent({ opacity: 0.5, tint, tintMix: 0.55, grid: [24, Math.round(nv / 3)], gridStrength: 0.2, side: THREE.BackSide, depthWrite: false, brightness: 0.75 }));
 			const front = new THREE.Mesh(geo, iridescent({ opacity: 0.5, tint, tintMix: 0.55, grid: [24, Math.round(nv / 3)], gridStrength: 0.2, side: THREE.FrontSide, depthWrite: false }));
 			back.renderOrder = 1;

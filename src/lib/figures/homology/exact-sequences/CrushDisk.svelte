@@ -51,7 +51,7 @@
 			for (let j = 0; j < NT; j++) {
 				const a = i * (NT + 1) + j;
 				const b = a + NT + 1;
-				idx.push(a, b, a + 1, b, b + 1, a + 1);
+				idx.push(a, a + 1, b, b, a + 1, b + 1); // the outer side of the sphere is the front
 			}
 		const geo = new THREE.BufferGeometry();
 		geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
