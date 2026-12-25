@@ -134,8 +134,7 @@
 <p>
 	Start with the flat spaces themselves. The line \(\R\) is the set of real numbers. The plane \(\R^2\) is the set of pairs \((x, y)\) of
 	real numbers, and ordinary space \(\R^3\) is the set of triples \((x, y, z)\). In general, \(\R^n\) (read “R n”) is the set of lists
-	\((x_1, x_2, \dots, x_n)\) of \(n\) real numbers, with the usual distance between two lists,
-	\(\sqrt{(x_1 - y_1)^2 + \dots + (x_n - y_n)^2}\). We call it <dfn>\(n\)-dimensional Euclidean space</dfn>, after Euclid, whose
+	\((x_1, x_2, \dots, x_n)\) of \(n\) real numbers, with the usual <Ref to="prelude/toolkit" hash="distance-in-n">distance</Ref> between two lists, \(\sqrt{(x_1 - y_1)^2 + \dots + (x_n - y_n)^2}\). We call it <dfn>\(n\)-dimensional Euclidean space</dfn>, after Euclid, whose
 	geometry it is. Nobody can picture \(\R^4\), but every question about it is a question about lists of four numbers, and that is enough
 	to do mathematics there.
 </p>
@@ -160,8 +159,7 @@
 <p>
 	Does it matter how big the neighbourhood is? In topology it does not: a small piece of \(\R^n\) is as good as the whole. Take the open
 	interval \((-1, 1)\) and the whole line. The map \(t \mapsto t/(1 - \abs{t})\) stretches the interval over the entire line and pushes its
-	two ends off to infinity: \(\tfrac12\) goes to \(1\), \(\tfrac{9}{10}\) goes to \(9\), \(\tfrac{99}{100}\) goes to \(99\). The map
-	\(s \mapsto s/(1 + \abs{s})\) undoes it. The same formula works in every dimension. With \(\abs{x}\) for the distance from \(x\) to the
+	two ends off to infinity: \(\tfrac12\) goes to \(1\), \(\tfrac{9}{10}\) goes to \(9\), \(\tfrac{99}{100}\) goes to \(99\). The map \(s \mapsto s/(1 + \abs{s})\) undoes it. (Take \(t \ge 0\) and \(s = t/(1-t)\). Then \(1 + s = 1/(1-t)\), and \(s/(1+s) = t\). Negative numbers are the mirror image.) The same formula works in every dimension. With \(\abs{x}\) for the distance from \(x\) to the
 	origin, \(x \mapsto x/(1 - \abs{x})\) is a homeomorphism from the open unit ball of \(\R^n\) onto all of \(\R^n\).
 </p>
 
@@ -199,6 +197,7 @@
 <Proposition title="Two spaces that are not manifolds">
 	<p>
 		The figure eight is not a 1-manifold, and the double cone \(\setb{(x, y, z)}{z^2 = x^2 + y^2}\) is not a 2-manifold.
+		(That equation is a <Ref to="prelude/toolkit" hash="slices">shape we have sliced before</Ref>: at height \(z\) it is a circle of radius \(\abs z\), so two ice-cream cones, tip to tip.)
 	</p>
 </Proposition>
 
@@ -207,7 +206,7 @@
 		Let \(x\) be the crossing point of the figure eight, and suppose some neighbourhood \(U\) of \(x\) were homeomorphic to an open interval, by a
 		homeomorphism \(h\). (We have just seen that an interval is as good as any other open subset of the line.) Near \(x\) the figure eight looks
 		like the letter X, so inside \(U\) we can find a smaller open neighbourhood \(V\) of \(x\) shaped like an X: four short arms meeting at \(x\).
-		Its image \(h(V)\) is an open, connected piece of the interval containing \(h(x)\), so it is itself an open interval. Now remove the middle
+		Its image \(h(V)\) is an open, connected piece of the interval containing \(h(x)\). Being connected it has no gaps, and being open it has no end points, so it is itself an open interval. Now remove the middle
 		points. \(V\) minus \(x\) falls into four pieces, the four arms; an open interval minus one of its points falls into two. But \(h\) restricts
 		to a homeomorphism between these two spaces, and homeomorphic spaces have the same number of pieces. Four is not two, so no such \(h\) exists.
 	</p>
@@ -270,8 +269,7 @@
 <Warning title="Locally Euclidean is not enough">
 	<p>
 		The line with two origins passes condition 1 at every point, but fails condition 2. One symptom: the sequence \(1, \tfrac12,
-		\tfrac13, \dots\) converges to <em>both</em> origins at once, since every neighbourhood of either origin contains all but finitely
-		many of its terms. In a Hausdorff space a sequence has at most one limit, and calculus would be a mess without that. So we insist on
+		\tfrac13, \dots\) <em>converges</em> to both origins at once, since every neighbourhood of either origin contains all its terms from some place on. In a Hausdorff space a sequence has at most one limit, and calculus would be a mess without that. So we insist on
 		it.
 	</p>
 </Warning>
@@ -394,9 +392,7 @@
 <Example title="Six charts for the sphere">
 	<p>
 		Let \(S^2 = \setb{(x, y, z) \in \R^3}{x^2 + y^2 + z^2 = 1}\). On the open northern hemisphere, where \(z > 0\), define
-		\(\varphi(x, y, z) = (x, y)\): forget the height. This is like photographing the hemisphere from far above. Every point lands in the
-		open unit disk \(u^2 + v^2 < 1\), and no two points land on the same spot, because the height can be recovered as
-		\(z = \sqrt{1 - u^2 - v^2}\). So \(\varphi\) is a homeomorphism from the hemisphere onto the open disk, with inverse
+		\(\varphi(x, y, z) = (x, y)\): forget the height. This is like photographing the hemisphere from far above. Call the two coordinates on the photograph \(u\) and \(v\). Since \(z > 0\), \(u^2 + v^2 = 1 - z^2\) is less than \(1\), so every point lands in the open unit disk. And no two points land on the same spot: \(z^2 = 1 - u^2 - v^2\) and \(z\) is positive, so the height can be recovered as \(z = \sqrt{1 - u^2 - v^2}\). Both directions are given by <Ref to="topology/spaces" hash="continuous-formulas">continuous formulas</Ref>. So \(\varphi\) is a homeomorphism from the hemisphere onto the open disk, with inverse
 	</p>
 	\[ \varphi^{-1}(u, v) = \bigl(u,\ v,\ \sqrt{1 - u^2 - v^2}\,\bigr). \]
 	<p>
@@ -449,8 +445,7 @@
 		which means that it is closed and bounded.
 	</p>
 	<p>
-		So \(V\) is open and closed at once, and it is not empty. But the plane is <Term t="connected">connected</Term>, and in a connected
-		space the only nonempty set of that kind is the whole space (<Ref to="topology/spaces" />). So \(V\) would have to be the whole plane,
+		So \(V\) is open and closed at once, and it is not empty. But the plane is <Term t="connected">connected</Term>, and in a connected space the only nonempty set of that kind is the whole space. (Such a set and its complement would otherwise split the space into two open pieces; see <Ref to="topology/spaces" />.) So \(V\) would have to be the whole plane,
 		which is not bounded. This contradiction shows that no such \(\varphi\) exists.
 	</p>
 </Proof>
@@ -481,8 +476,7 @@
 
 <Example title="The formulas">
 	<p>
-		The points on the line through \(N = (0, 1)\) and \(P = (x, y)\) are \(N + s(P - N) = \bigl(sx,\ 1 + s(y - 1)\bigr)\) for real
-		numbers \(s\). The second coordinate is zero when \(s = 1/(1 - y)\), and then the first coordinate is
+		The points on the line through \(N = (0, 1)\) and \(P = (x, y)\) are \(N + s(P - N) = \bigl(sx,\ 1 + s(y - 1)\bigr)\) for real numbers \(s\): start at \(N\) and go \(s\) times the <Ref to="prelude/toolkit" hash="from-a-to-b">way from \(N\) to \(P\)</Ref>. The second coordinate is zero when \(s(1 - y) = 1\), that is \(s = 1/(1 - y)\), and then the first coordinate is
 	</p>
 	\[ \varphi_N(x, y) = \frac{x}{1 - y} \qquad (P \neq N). \]
 	<p>
@@ -491,9 +485,9 @@
 	</p>
 	\[ \varphi_N \cdot \varphi_S = \frac{x^2}{1 - y^2} = \frac{x^2}{x^2} = 1, \]
 	<p>
-		because \(x^2 + y^2 = 1\). So the transition map from the northern chart to the southern one is \(t \mapsto 1/t\) on
+		because <Ref to="prelude/toolkit" hash="squares-of-sums">\((1-y)(1+y) = 1 - y^2\)</Ref> and \(x^2 + y^2 = 1\). So the transition map from the northern chart to the southern one is \(t \mapsto 1/t\) on
 		\(\R \setminus \set{0}\). The chart \(\varphi_N\) is a homeomorphism from \(S^1 \setminus \set{N}\) onto the <em>whole</em> line,
-		with inverse \(t \mapsto \bigl(2t/(t^2 + 1),\ (t^2 - 1)/(t^2 + 1)\bigr)\).
+		with inverse \(t \mapsto \bigl(2t/(t^2 + 1),\ (t^2 - 1)/(t^2 + 1)\bigr)\). Try it: \(t = 3\) gives the point \((\tfrac35, \tfrac45)\) of the circle, and \(\varphi_N\) sends that to \(\tfrac35 / (1 - \tfrac45) = 3\) again.
 	</p>
 </Example>
 
@@ -512,8 +506,7 @@
 <p>
 	a homeomorphism from \(S^2 \setminus \set{N}\) onto the whole plane. Projecting from the south pole gives
 	\(\varphi_S(x, y, z) = \bigl(x/(1 + z),\ y/(1 + z)\bigr)\). To pass from one to the other, call the northern coordinates \((u, v)\). Since
-	\(x^2 + y^2 = 1 - z^2\), we have \(u^2 + v^2 = (1 - z^2)/(1 - z)^2 = (1 + z)/(1 - z)\). Dividing \(u\) and \(v\) by this number turns the
-	denominator \(1 - z\) into \(1 + z\). So the transition map is
+	\(x^2 + y^2 = 1 - z^2\), we have \(u^2 + v^2 = (1 - z^2)/(1 - z)^2 = (1 + z)/(1 - z)\). Dividing by this number means multiplying by \((1 - z)/(1 + z)\), and \(\frac{x}{1 - z}\cdot\frac{1 - z}{1 + z} = \frac{x}{1 + z}\). So the transition map is
 </p>
 
 \[ (u, v) \longmapsto \frac{(u, v)}{u^2 + v^2}, \]
@@ -553,8 +546,7 @@
 </p>
 
 <p>
-	The <dfn>\(n\)-dimensional half-space</dfn> is \(\mathbb H^n = \setb{(x_1, \dots, x_n) \in \R^n}{x_n \ge 0}\), the points on or
-	above the hyperplane \(x_n = 0\). That hyperplane is its edge, written \(\partial \mathbb H^n\). For \(n = 2\), \(\mathbb H^2\) is the
+	The <dfn>\(n\)-dimensional half-space</dfn> is \(\mathbb H^n = \setb{(x_1, \dots, x_n) \in \R^n}{x_n \ge 0}\), the points on or above the hyperplane \(x_n = 0\). (A hyperplane is a flat piece with one dimension less than the space: a point of the line, a line in the plane, a plane in space.) That hyperplane is its edge, written \(\partial \mathbb H^n\). For \(n = 2\), \(\mathbb H^2\) is the
 	upper half-plane and its edge is the horizontal axis.
 </p>
 
@@ -564,6 +556,9 @@
 		neighbourhood homeomorphic to an open subset of the half-space \(\mathbb H^n\). A point that some such chart sends onto the edge
 		\(\partial \mathbb H^n\) is a <dfn>boundary point</dfn>; the set of all boundary points is the <dfn>boundary</dfn> \(\partial M\).
 		The remaining points are <dfn>interior points</dfn>.
+	</p>
+	<p>
+		(“Open” means open in \(\mathbb H^n\), not in \(\R^n\). A half-disk together with its straight edge is open there, just as \([0, \tfrac12)\) was open in \([0, 1]\) in <Ref to="topology/spaces" hash="open-sets" />.)
 	</p>
 </Definition>
 
@@ -852,16 +847,14 @@
 
 <Definition title="Orientation of a vector space" id="def-orientation">
 	<p>
-		Two ordered bases of \(\R^n\) have the <dfn>same orientation</dfn> if the matrix that changes one into the other has positive
-		determinant. This is an <Term t="equivalence-relation">equivalence relation</Term> with exactly two classes. An
+		Two ordered bases of \(\R^n\) have the <dfn>same orientation</dfn> if the matrix that changes one into the other has positive determinant. (That is the matrix of the linear map that sends the first vector of the one basis to the first of the other, the second to the second, and so on.) This is an <Term t="equivalence-relation">equivalence relation</Term> with exactly two classes. An
 		<dfn>orientation</dfn> of \(\R^n\), or of any \(n\)-dimensional real vector space, is a choice of one of the two classes, whose members
 		are then called <em>positive</em>.
 	</p>
 </Definition>
 
 <p>
-	In \(\R^2\) the two classes are “anticlockwise” and “clockwise”; in \(\R^3\) they are “right-handed” and “left-handed”. Why is this an
-	equivalence relation? A basis is related to itself by the identity matrix, of determinant \(1 > 0\). If \(A\) changes the first basis
+	In \(\R^2\) the two classes are “anticlockwise” and “clockwise”; in \(\R^3\) they are “right-handed” and “left-handed”. (Hold thumb, forefinger and middle finger along the three vectors, in this order: only one of your hands can do it.) Why is this an equivalence relation? Remember from <Ref to="foundations/linear-algebra" /> that a determinant is the factor by which a map multiplies areas or volumes, with a minus sign for a mirror image, and that factors multiply when one map follows another. A basis is related to itself by the identity matrix, of determinant \(1 > 0\). If \(A\) changes the first basis
 	into the second, then \(A^{-1}\) changes the second into the first, and \(\det A^{-1} = 1/\det A\) has the same sign. If \(A\) and then
 	\(B\) are changes of basis, the composite \(BA\) has \(\det(BA) = \det B \cdot \det A\), positive when both are. So orientation is a
 	quotient, the first of the book’s four ideas once more: take all the bases of a space, and forget everything about them except a sign.
@@ -1001,7 +994,7 @@
 	In <Ref to="topology/gluing" /> the Möbius band was called <em>one-sided</em>: an ant walking along it reaches the back of its starting
 	point without crossing the edge. Sidedness is a property of a surface sitting in a surrounding space, which supplies the “back”.
 	Orientability belongs to the surface alone: the creature in Figure 2.4.9 never leaves the band. For surfaces in ordinary space the two
-	notions agree: a surface in \(\R^3\) is two-sided if and only if it is orientable. And closed surfaces in space have no choice.
+	notions agree: a surface in \(\R^3\) is two-sided if and only if it is orientable. For if you stand on a chosen side, you can call a turn positive when it looks anticlockwise from there. So to choose a side everywhere is to choose an orientation, and the other way round. And closed surfaces in space have no choice.
 </p>
 
 <Theorem label="Theorem (Jordan–Brouwer separation)" id="thm-jordan-brouwer">
@@ -1113,21 +1106,20 @@
 
 <p>
 	Both this theorem and the example before it can be proved with scissors and glue. Take a polygon whose edges are glued in pairs, cut it
-	in two along a line between two corners, and glue the pieces together again along some other pair of edges. The surface has not changed,
-	only the way it is cut open. But the edge word has.
+	in two along a line between two corners, and glue the pieces together again along some other pair of edges. The surface has not changed, only the way it is cut open. But the edge word has.
+</p>
+<p>
+	Two rules tell you how the words change. A piece that is turned over is read backwards, with every arrow reversed: \(x\,y\,z^{-1}\) becomes \(z\,y^{-1}x^{-1}\). And two pieces that read \(P\,x\) and \(x^{-1}Q\), once they are glued along \(x\), read \(P\,Q\). You may also start reading at any corner you like.
 </p>
 
 <p>
 	Follow the first story of Figure 2.4.11 as you read. In the word \(abab^{-1}\) of the Klein bottle, the letter \(a\) appears twice the same
-	way round. Cut from the tip of the first arrow \(a\) to the tip of the second, and call the cut \(c\). Turn one piece over and glue it
-	back along \(a\). Both copies of \(a\) have disappeared inside the polygon, and round its rim you now read \(b^{-1}b^{-1}cc\): two
-	cross-caps.
+	way round. Cut from the tip of the first arrow \(a\) to the tip of the second, and call the cut \(c\). The two pieces read \(c\,b^{-1}a\) and \(b\,a\,c^{-1}\). Turn the second one over: it reads \(c\,a^{-1}b^{-1}\), or \(a^{-1}b^{-1}c\) if you start at \(a^{-1}\). Now glue the two along \(a\). Both copies of \(a\) have disappeared inside the polygon, and round its rim you read \(c\,b^{-1}b^{-1}c\), which is \(b^{-1}b^{-1}cc\) from another corner: two cross-caps.
 </p>
 
 <p>
 	The move works for any letter \(x\) that appears twice the same way round. Write the word as \(x\,A\,x\,B\), where \(A\) and \(B\) stand
-	for the letters in between. Cut from the tip of the first \(x\) to the tip of the second, turn one piece over, glue along \(x\), and the new
-	word is \(c\,c\,B\,A^{-1}\), where \(A^{-1}\) is \(A\) read backwards with every arrow reversed: a cross-cap, followed by everything else.
+	for the letters in between. Cut from the tip of the first \(x\) to the tip of the second. The pieces read \(c\,B\,x\) and \(A\,x\,c^{-1}\), and the second, turned over, reads \(x^{-1}A^{-1}c\). Glued along \(x\) they give \(c\,B\,A^{-1}c\), and from another corner this is \(c\,c\,B\,A^{-1}\), where \(A^{-1}\) is \(A\) read backwards with every arrow reversed: a cross-cap, followed by everything else.
 	(For the Klein bottle, \(x = a\), \(A = b\) and \(B = b^{-1}\), and the word comes out as \(ccb^{-1}b^{-1}\), the same one read from another
 	corner.)
 </p>
@@ -1469,7 +1461,7 @@
 		<li>
 			A chart \((U, \varphi)\) gives coordinates on an open set; an atlas covers the manifold; transition maps \(\psi \circ \varphi^{-1}\)
 			convert coordinates. The sphere needs at least two charts, and stereographic projection provides two, with transition map
-			\(t \mapsto 1/t\) for the circle and \(w \mapsto w/\abs{w}^2\) for the sphere.
+			\(t \mapsto 1/t\) for the circle and \((u, v) \mapsto (u, v)/(u^2 + v^2)\) for the sphere.
 		</li>
 		<li>
 			Manifolds with boundary are modelled on the half-space \(\mathbb H^n\). A boundary has no boundary: \(\partial(\partial M) =

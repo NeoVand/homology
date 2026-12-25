@@ -258,7 +258,7 @@
 	How many \(k\)-faces does an \(n\)-simplex have? Try the edges of a tetrahedron with corners 0, 1, 2, 3. An edge is a choice of two
 	corners: 01, 02, 03, 12, 13 or 23, which makes six. In general a \(k\)-face is determined by choosing which \(k+1\) of the \(n+1\)
 	vertices it uses, and every choice works, because any vertices of a simplex are in general position. So the number of \(k\)-faces of
-	an \(n\)-simplex is the number of ways to choose \(k+1\) things from \(n+1\):
+	an \(n\)-simplex is the number of ways to <Ref to="prelude/toolkit" hash="choose">choose \(k+1\) things from \(n+1\)</Ref>:
 </p>
 \[ \binom{n+1}{k+1}, \]
 <p>
@@ -308,17 +308,16 @@
 <h2 id="barycentric-coordinates">Barycentric coordinates: an address for every point</h2>
 
 <p>
-	Now the formula from the definition. Cut a triangle with corners \(v_0, v_1, v_2\) out of card so thin that it weighs nothing, and
-	hang weights at the corners: a weight \(t_0\) at \(v_0\), \(t_1\) at \(v_1\), \(t_2\) at \(v_2\), adding up to \(1\). There is one
-	place where you can put a pin under the card so that it balances. It is the centre of mass of the weights, the point
-	\[ p \;=\; t_0 v_0 + t_1 v_1 + t_2 v_2. \]
-	(To add points and multiply them by numbers, read each point as its list of coordinates and do the arithmetic coordinate by
-	coordinate.) A heavy weight at \(v_0\) pulls the balance point towards \(v_0\); equal weights put it in the middle.
+	Now the formula from the definition. For an edge you know it already. If \(t_0 + t_1 = 1\), then \(t_0 v_0 + t_1 v_1\) is the <Ref to="prelude/toolkit" hash="from-a-to-b">point on the way</Ref> from \(v_0\) to \(v_1\) where the fraction \(t_1\) of the way is done. A triangle has three corners, so it needs a mixture of three:
+	\[ p \;=\; t_0 v_0 + t_1 v_1 + t_2 v_2 \qquad\text{with } t_0 + t_1 + t_2 = 1. \]
+	The arithmetic is done coordinate by coordinate. Take the corners \((0,0)\), \((6,0)\) and \((0,6)\), with shares \(\tfrac12\), \(\tfrac13\) and \(\tfrac16\). The first coordinate is \(\tfrac12\cdot 0 + \tfrac13\cdot 6 + \tfrac16\cdot 0 = 2\), the second is \(\tfrac12\cdot 0 + \tfrac13\cdot 0 + \tfrac16\cdot 6 = 1\), and \(p = (2, 1)\).
+</p>
+<p>
+	You can feel this formula in your fingers. Cut the triangle out of card so thin that it weighs nothing, and hang weights \(t_0\), \(t_1\) and \(t_2\) at its corners. There is one place where a pin under the card keeps it in balance, and that place is \(p\). (Physics says so, and we need it only as a picture.) A heavy weight at \(v_0\) pulls the balance point towards \(v_0\); equal weights put it in the middle.
 </p>
 
 <p>
-	Every point of the triangle is the balance point of some weights, and of only one choice of them, because the corners are not in a
-	line. To see why, start at \(v_0\). The arrow from there to \(v_1\) and the arrow from there to \(v_2\) point in different directions,
+	Every point of the triangle comes from some choice of shares, and from only one, because the corners are not in a line. To see why, put \(t_0 = 1 - t_1 - t_2\) into the formula. It becomes \(p = v_0 + t_1(v_1 - v_0) + t_2(v_2 - v_0)\), which describes a walk that starts at \(v_0\). The arrow from there to \(v_1\) and the arrow from there to \(v_2\) point in different directions,
 	so there is just one way to reach \(p\) by going a fraction \(t_1\) of the first arrow and a fraction \(t_2\) of the second. And
 	\(t_0\) is whatever is then missing to make \(1\).
 </p>
@@ -326,8 +325,7 @@
 <p>
 	The three numbers \((t_0, t_1, t_2)\) are called the <dfn>barycentric coordinates</dfn> of \(p\) (from the Greek <em>barys</em>,
 	heavy: they describe a centre of weight). You can also see them without any weights. Join \(p\) to the three corners, and the triangle
-	is cut into three smaller ones. The small triangle <em>opposite</em> \(v_0\) takes up the fraction \(t_0\) of the whole area, and
-	likewise for the others.
+	is cut into three smaller ones. The small triangle <em>opposite</em> \(v_0\) takes up the fraction \(t_0\) of the whole area, and likewise for the others. (Measure heights above the side \(v_1v_2\). The corners have heights \(h\), \(0\) and \(0\), so \(p\) has height \(t_0h\), and <Ref to="prelude/toolkit" hash="areas">two triangles on the same base</Ref> have areas in the ratio of their heights.)
 </p>
 
 <Figure num="2.5.2" title="Barycentric coordinates" hint="Drag the point · use arrow keys">
@@ -364,7 +362,7 @@
 <p>
 	Barycentric coordinates also show that all \(n\)-simplices are really the same. To see it, we build a master copy. Take the \(n+1\)
 	points of \(\R^{n+1}\) with a single coordinate equal to \(1\) and the rest \(0\): for \(n = 2\), these are \((1,0,0)\), \((0,1,0)\)
-	and \((0,0,1)\). The simplex they span is the <dfn>standard \(n\)-simplex</dfn>
+	and \((0,0,1)\). For \(n = 2\), picture the corner of a room, with a point marked one step along each of the three edges that meet there. The triangle between the three marks hangs slantwise across the corner. In general, the simplex these points span is the <dfn>standard \(n\)-simplex</dfn>
 	\[ \Delta^n = \setb{(t_0, \dots, t_n) \in \R^{n+1}}{\text{all } t_i \ge 0,\ \textstyle\sum_i t_i = 1}, \]
 	read “the set of all lists \((t_0, \dots, t_n)\) of real numbers such that every \(t_i\) is at least zero and they add up to one”.
 </p>
@@ -676,9 +674,7 @@
 </p>
 
 <p>
-	The labels repeat in a regular pattern. Slide the plane so that one 0 lands on another 0, and every label lands on an equal one. So we
-	may declare points to be the same whenever such a slide carries one to the other. This rolls up the plane in two directions, and the
-	result is a torus, covered once by a patch of \(14\) triangles. Now stand on any corner. Its six neighbours carry the six other
+	The labels repeat in a regular pattern. Slide the plane so that one 0 lands on another 0. A slide adds the same number to every label, and here that number is 0, so every label lands on an equal one. We may therefore declare points to be the same whenever such a slide carries one to the other. All these slides can be made from two of them. The parallelogram that the two span has a 0 at each of its four corners, and its opposite sides are glued straight across. This is the square torus of <Ref to="topology/gluing" />, only slanted. And in the plane there are two triangles for every corner, the one to its right standing on its base and the one standing on its tip there. So seven labels own \(14\) triangles. Now stand on any corner. Its six neighbours carry the six other
 	labels, so on the torus every vertex is joined to every other.
 </p>
 
@@ -800,7 +796,7 @@
 
 <p>
 	The two entries need not even be neighbours. To exchange the first and the last of \([v_0, v_1, v_2]\), for instance, takes three swaps
-	of neighbours, and exchanging any two entries of a longer list always takes an odd number of them. So every single swap, near or far,
+	of neighbours, and exchanging any two entries of a longer list always takes an odd number of them. (If the two are \(k\) places apart, \(k\) swaps carry the first one across, and \(k - 1\) more bring the other one back: \(2k - 1\) in all.) So every single swap, near or far,
 	reverses the orientation. That gives us a definition that works in every dimension.
 </p>
 
@@ -948,7 +944,7 @@
 	The result is the <dfn>barycentric subdivision</dfn> \(\operatorname{sd} K\) (“sd” for <em>subdivision</em>). It is a new simplicial
 	complex with the same underlying space, so it triangulates the same shape. To count its simplices, count flags. In a triangle a flag is
 	a choice of a vertex (3 ways), then of an edge containing it (2 ways), so a triangle splits into \(3 \times 2 = 6\) small triangles; a
-	tetrahedron splits into \(4 \times 3 \times 2 = 24\) small tetrahedra, and an \(n\)-simplex into \((n+1)!\) small \(n\)-simplices. The
+	tetrahedron splits into \(4 \times 3 \times 2 = 24\) small tetrahedra, and an \(n\)-simplex into \((n+1)!\) small \(n\)-simplices (the <Ref to="prelude/toolkit" hash="factorial">factorial</Ref>: \(4! = 4\cdot3\cdot2\cdot1 = 24\)). The
 	subdivided triangle has \(7\) vertices, \(12\) edges and \(6\) triangles.
 </p>
 
@@ -1028,8 +1024,7 @@
 	<li>Start with some points: the 0-cells.</li>
 	<li>Attach 1-cells: take arcs, and glue the two ends of each arc to points already there.</li>
 	<li>
-		Attach 2-cells: take disks, and glue the boundary circle of each disk to the part already built, by a continuous map called its
-		<dfn>attaching map</dfn>.
+		Attach 2-cells: take disks, and glue the boundary circle of each disk to the part already built, by a continuous map \(f\) called its <dfn>attaching map</dfn>. That means: each point \(x\) of the rim is declared to be the same point as \(f(x)\), a quotient as in <Ref to="topology/gluing" />. Several points of the rim may go to the same place. That is how a rim can run round a loop twice, or shrink to a point.
 	</li>
 	<li>And so on in higher dimensions, gluing the boundary sphere of each \(n\)-cell to what has been built so far.</li>
 </ol>

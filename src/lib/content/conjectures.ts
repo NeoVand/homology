@@ -166,7 +166,7 @@ const source: Problem[] = [
 		name: 'The smooth Poincaré conjecture in dimension 4',
 		kind: 'conjecture',
 		posed: { by: '', year: 'the 1960s' },
-		statement: 'Every smooth 4-dimensional manifold that is homotopy equivalent to the 4-sphere \\(S^4\\) is not only homeomorphic to it but diffeomorphic: \\(S^4\\) has no *exotic* smooth structure.',
+		statement: 'Every smooth 4-dimensional manifold that is homotopy equivalent to the 4-sphere \\(S^4\\) is not only homeomorphic to it but diffeomorphic, that is, homeomorphic by a map that is smooth in both directions: \\(S^4\\) has no *exotic* smooth structure.',
 		status: 'claimed',
 		settled: {
 			by: 'OpenAI, with an unreleased AI model',

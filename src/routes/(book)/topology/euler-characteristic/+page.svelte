@@ -137,8 +137,7 @@
 </Figure>
 
 <p>
-	The five <dfn>Platonic solids</dfn> make a good first test. They have no dents (the word for that is <em>convex</em>), all their faces
-	are copies of one regular polygon, and the same number of faces meets at every corner.
+	The five <dfn>Platonic solids</dfn> make a good first test. They have no dents (the word for that is <em>convex</em>), all their faces are copies of one <Ref to="prelude/toolkit" hash="polygons">regular polygon</Ref>, and the same number of faces meets at every corner.
 </p>
 
 <div class="table-wrap">
@@ -360,7 +359,7 @@
 <p>
 	This always happens, for two reasons. First, the paths join up all the faces. If a group of faces were cut off from the rest, the
 	teal edges around it would have to form a loop, and a tree has none. Second, the paths contain no loop. A loop of paths would fence
-	off some vertices from the others, but the teal tree connects all the vertices, and no path crosses it. So the paths form a tree on
+	off some vertices from the others, but the teal tree connects all the vertices, and no path crosses it. (Both reasons lean on a fact we take on trust for now: a loop drawn on a sphere cuts it in two. It is the Jordan curve theorem, which waits in <Ref to="homology/invariance" />. On a torus it is false, and there this proof breaks down.) So the paths form a tree on
 	the \(F\) faces, and it has \(F - 1\) edges. Every edge of the polyhedron is either teal or crossed by a path, never both, so
 	\[ E = (V - 1) + (F - 1), \qquad\text{that is,}\qquad V - E + F = 2. \]
 	The 2 is \(1 + 1\): one for each tree.
@@ -519,8 +518,8 @@
 	directly below it, and add edges around them so that every face is a polygon without holes. This only cuts the surface finer, so the
 	count stays the same. Now drill from the one square to the other. The two little squares are gone: 2 faces lost. The walls of the
 	tunnel are new: 4 rectangles, and the 4 upright edges between them. The corners and sides of the two squares stay where they were, as
-	the two rims of the tunnel. Total change:
-	\[ \Delta V - \Delta E + \Delta F = 0 - 4 + (4 - 2) = -2. \]
+	the two rims of the tunnel. So \(V\) stays the same, \(E\) grows by \(4\), and \(F\) grows by \(4 - 2 = 2\). Altogether \(V - E + F\) changes by
+	\[ 0 - 4 + 2 = -2. \]
 	Lhuilier had already found the general rule: a polyhedron pierced by \(g\) separate tunnels has \(V - E + F = 2 - 2g\).
 </p>
 
@@ -647,7 +646,7 @@
 	Gluing \(k\) projective planes together (the word \(a_1 a_1 a_2 a_2 \cdots a_k a_k\), with \(k\) letters) gives a non-orientable
 	surface \(N_k\) with
 	\[ \chi(N_k) = 1 - k + 1 = 2 - k, \]
-	so for \(k =\) <Scrub bind:value={k} min={1} max={12} label="number of projective planes" /> it is <span class="nowrap"><TeX tex={`2 - ${k} = ${2 - k}`} />.</span>
+	since once more all \(2k\) corners become one point (the second \(a_1\) begins where the first one ends, and glued arrows match tail to tail, so each corner is glued to the next). For \(k =\) <Scrub bind:value={k} min={1} max={12} label="number of projective planes" /> it is <span class="nowrap"><TeX tex={`2 - ${k} = ${2 - k}`} />.</span>
 </p>
 
 <p>
@@ -721,7 +720,7 @@
 	</p>
 	<p>
 		The same happens for any two cell complexes \(X\) and \(Y\). The product of an \(i\)-cell of \(X\) and a \(j\)-cell of \(Y\) is an
-		\((i+j)\)-cell of \(X \times Y\), and multiplying out the two alternating sums gives \(\chi(X \times Y) = \chi(X)\,\chi(Y)\). A
+		\((i+j)\)-cell of \(X \times Y\), and multiplying out the two alternating sums gives \(\chi(X \times Y) = \chi(X)\,\chi(Y)\). (In the smallest case, \((c_0 - c_1)(d_0 - d_1) = c_0d_0 - (c_0d_1 + c_1d_0) + c_1d_1\): corners, minus edges, plus squares.) A
 		cylinder, for instance, is a circle times an interval, and has \(\chi = 0 \cdot 1 = 0\).
 	</p>
 </Remark>
@@ -765,15 +764,12 @@
 </KeyIdea>
 
 <p>
-	Now we can keep a promise from the last chapter: why can no torus be triangulated with fewer than seven vertices? In a
-	triangulated closed surface, \(E = 3(V - \chi)\) (see the exercise “Counting a triangulated surface”), so a triangulated torus
-	has \(E = 3V\). But there can be at most one edge for every pair of vertices, \(\binom{V}{2} = V(V-1)/2\) in all. So
-	\(3V \le V(V-1)/2\), which forces \(V \ge 7\). With seven vertices we need \(21\) edges, and there are \(21\) pairs. The seven-vertex
+	Now we can keep a promise from the last chapter: why can no torus be triangulated with fewer than seven vertices? In a triangulated closed surface every triangle has \(3\) edges and every edge lies in \(2\) triangles, so \(3F = 2E\) and \(F = \tfrac23E\). On a torus \(V - E + F = 0\), so \(V = E - \tfrac23E = \tfrac13E\) and \(E = 3V\). But there can be at most one edge for every <Ref to="prelude/toolkit" hash="choose">pair of vertices</Ref>, \(\binom{V}{2} = V(V-1)/2\) in all. So \(3V \le V(V-1)/2\). Double both sides and divide by \(V\): \(6 \le V - 1\), and \(V \ge 7\). With seven vertices we need \(21\) edges, and there are \(21\) pairs. The seven-vertex
 	torus had no choice: every pair of its vertices had to be joined.
 </p>
 
 <p>
-	The same argument gives \(V \ge 6\) for the projective plane and \(V \ge 4\) for the sphere, and both bounds are reached. For the Klein
+	The same argument (it is an exercise) gives \(V \ge 6\) for the projective plane. For the sphere the count alone would allow \(V = 3\), \(E = 3\), \(F = 2\). But that means two triangles with the same three corners, which a simplicial complex forbids, so \(V \ge 4\). Both bounds are reached. For the Klein
 	bottle, with the same \(\chi = 0\) as the torus, it gives \(V \ge 7\) again. Here the count is too optimistic: as we mentioned in
 	<Ref to="topology/simplicial-complexes" />, Franklin showed that seven points cannot all be joined to each other on a Klein bottle without
 	crossings, and it takes eight.
@@ -859,7 +855,7 @@
 
 <p>
 	The Euler characteristic turns up far beyond counting. Here is the promised answer to Descartes’s puzzle. A face with \(k\) corners
-	has angles adding up to \((k - 2) \times 180°\), because diagonals cut it into \(k - 2\) triangles. Add this up over all the faces. A face
+	has angles adding up to \((k - 2) \times 180°\), as you know from <Ref to="prelude/toolkit" hash="polygons">the walk round a polygon</Ref>. Add this up over all the faces. A face
 	with \(k\) corners also has \(k\) edges, and every edge borders two faces, so the \(k\)’s add up to \(2E\), and the angles of all the faces
 	together come to
 	\[ 2E \times 180° - F \times 360° \;=\; 360° \times (E - F). \]
@@ -953,7 +949,7 @@
 			Let there be \(p\) pentagons and \(h\) hexagons. As in the exercise “The football”, \(E = (5p + 6h)/2\) and \(V = (5p + 6h)/3\), and \(F
 			= p + h\). So
 			\[ 2 = V - E + F = (5p + 6h)\Big(\tfrac13 - \tfrac12\Big) + p + h = -\frac{5p + 6h}{6} + p + h = \frac{p}{6}, \]
-			and \(p = 12\). The number of hexagons cancels out completely.
+			since \(-\frac{5p}{6} + p = \frac p6\) and \(-\frac{6h}{6} + h = 0\). So \(p = 12\). The number of hexagons cancels out completely.
 		</p>
 	{/snippet}
 </Exercise>
@@ -990,9 +986,7 @@
 			From \(3F = 2E\) we get \(F = \tfrac23 E\), and \(\chi = V - E + \tfrac23 E = V - \tfrac13 E\), so \(E = 3(V - \chi)\) and \(F =
 			2(V - \chi)\). Since an edge is determined by its two endpoints, \(E \le \binom{V}{2} = \tfrac{V(V-1)}{2}\). For the torus (\(\chi
 			= 0\)): \(3V \le V(V-1)/2\) gives \(V - 1 \ge 6\), so \(V \ge 7\). For the projective plane (\(\chi = 1\)): \(3(V - 1) \le
-			V(V-1)/2\) gives \(V \ge 6\). For the sphere (\(\chi = 2\)): \(3V - 6 \le V(V-1)/2\), i.e. \(V^2 - 7V + 12 = (V-3)(V-4) \ge 0\), so
-			\(V \le 3\) or \(V \ge 4\); and \(V = 3\) is impossible (it would need \(E = 3\) and \(F = 2\): two triangles with the same three
-			corners). So \(V \ge 4\). All three bounds are attained, by the 7-vertex torus, the 6-vertex projective plane and the hollow
+			V(V-1)/2\) gives \(V \ge 6\). For the sphere (\(\chi = 2\)): \(E = 3(V - 2)\) and \(F = 2(V - 2)\). With \(V = 1\) or \(2\) there would be no triangle at all, and \(V = 3\) would need \(E = 3\) and \(F = 2\), two triangles with the same three corners. So \(V \ge 4\). All three bounds are attained, by the 7-vertex torus, the 6-vertex projective plane and the hollow
 			tetrahedron.
 		</p>
 	{/snippet}
