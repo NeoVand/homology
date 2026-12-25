@@ -52,6 +52,11 @@ and will show through.
 - **Definitions, theorems and proofs** are exact and sober, in the wording Iranian textbooks
   use: «فرض کنید … باشد.»، «… را … می‌گوییم اگر …»، «اگر و تنها اگر»، «برای هر … یک … وجود دارد که …»، «حکم ثابت شد.». Here
   too short sentences win.
+- **No English shorthand.** English can drop the verb and still be clear; Persian then becomes a
+  riddle. «برای هر n یکی» (*one for each n*) → «برای هر n یک عدد» or «یکی برای هر n»؛ «یک راه هست و فقط یکی»
+  (*one and only one*) → «دقیقاً یک راه هست»؛ «یک خط نماد و تمامِ دایره!» → a whole sentence with a verb. The same for
+  «هست/نیست» answering a question asked three clauses earlier. The test: would a reader who has
+  never seen the English understand the sentence the first time?
 - **Read it aloud, without the English.** If you stumble, or can hear the English sentence
   behind it, write it again.
 
@@ -138,6 +143,14 @@ Chapter 0.1 (`prelude/shape-of-a-question`) is the model for the voice of the wh
 - Signs typed as plain text (∈, ⊆, →, ≤ in a title, a button or a glossary term
   that is not TeX) are mirrored or moved by the browser in a Persian line. Set
   them as formulas, or wrap them in U+2066 … U+2069; `isolateMath()` does it.
+
+**A letter gets its word.** An English reader sees \(\R\) and hears *real*; a Persian reader
+sees a bare letter. So where a letter that is the initial of a foreign word first appears, say so
+in half a sentence, with the word in its own script and its meaning: «(حرف اولِ
+`<span lang="en" dir="ltr">real</span>`، یعنی «حقیقی»)»; `lang="de"` for the German ones (Zahlen, Zyklus,
+Klasse). In English say it only where the word is not obvious. Only certain origins, no guesses.
+Every such letter is also listed in `src/lib/content/letters.ts`, which the notation page shows as
+“Where the letters come from”.
 
 ## 4. Terms
 

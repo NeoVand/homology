@@ -208,7 +208,7 @@
 	controls={{ autoRotate: false, maxPolarAngle: 1.5 }}
 	label={t(
 		'A ring trail on the rim of a crater lake. Three height profiles float above it, one for each hiker, at different levels because each altimeter has its own zero. Bars on the three shared stretches show how far neighbouring profiles disagree.',
-		'مسیری که دورِ یک دریاچهٔ آتشفشانی می‌گردد. بالای آن سه نیم‌رخ در هوا ایستاده‌اند، برای هر کوهنورد یکی، و چون هر ارتفاع‌سنج صفرِ خودش را دارد، هم‌تراز نیستند. میله‌های روی سه قسمتِ مشترک نشان می‌دهند که نیم‌رخ‌های همسایه چقدر با هم اختلاف دارند.'
+		'مسیری که دورِ یک دریاچهٔ آتشفشانی می‌گردد. بالای آن سه نیم‌رخ در هوا ایستاده‌اند، یکی برای هر کوهنورد، و چون هر ارتفاع‌سنج صفرِ خودش را دارد، هم‌تراز نیستند. میله‌های روی سه قسمتِ مشترک نشان می‌دهند که نیم‌رخ‌های همسایه چقدر با هم اختلاف دارند.'
 	)}
 />
 

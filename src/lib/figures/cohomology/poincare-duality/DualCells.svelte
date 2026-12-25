@@ -119,7 +119,7 @@
 				text: isFull(sel.i)
 					? t(
 							`The dual face around this vertex has ${sides} sides, one for each edge at the vertex, and ${sides} corners, one for each triangle.`,
-							`وجه دوگانِ این رأس ${num(sides)} ضلع دارد، برای هر یالی که به رأس می‌رسد یکی، و ${num(sides)} گوشه، برای هر مثلثِ دورش یکی.`
+							`وجه دوگانِ این رأس ${num(sides)} ضلع دارد، یکی برای هر یالی که به رأس می‌رسد، و ${num(sides)} گوشه، یکی برای هر مثلثِ دورش.`
 						)
 					: t('This vertex lies on the rim of the patch, so its dual face is cut off there.', 'این رأس روی لبه است، پس وجه دوگانش همان‌جا بریده می‌شود.')
 			};

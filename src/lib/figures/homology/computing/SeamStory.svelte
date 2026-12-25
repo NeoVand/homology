@@ -33,7 +33,7 @@
 			label: t('Walk', 'دور زدن'),
 			text: t(
 				'Walk around every triangle anticlockwise. Each edge now carries two arrows, one from each of its two triangles; on the rim of the square, look for the second one on the opposite side.',
-				'دورِ هر مثلث پادساعتگرد بگردید. حالا روی هر یال دو پیکان هست، از هر کدام از دو مثلثش یکی؛ برای یال‌های لبهٔ مربع، پیکانِ دوم را روی ضلعِ روبه‌رو پیدا کنید.'
+				'دورِ هر مثلث پادساعتگرد بگردید. حالا روی هر یال دو پیکان هست، یکی از هر کدام از دو مثلثش؛ برای یال‌های لبهٔ مربع، پیکانِ دوم را روی ضلعِ روبه‌رو پیدا کنید.'
 			)
 		},
 		{

@@ -130,7 +130,7 @@
 			case 4:
 				return {
 					tex: `p'(${by}) = ${by}\\bmod ${m} = 0 \\;\\Rightarrow\\; ${by} = i'(z) = ${m}z,\\; z = ${z}`,
-					text: t('Because the square commutes, p′(b(y)) = c(p(y)) = c(x) = 0. Exactness of the bottom row says b(y) comes from a unique z in A′.', isolateMath('چون مربع جابه‌جایی است، p′(b(y)) = c(p(y)) = c(x) = 0. سطرِ پایین دقیق است، پس b(y) از یک z در A′ آمده، و فقط از یکی.'))
+					text: t('Because the square commutes, p′(b(y)) = c(p(y)) = c(x) = 0. Exactness of the bottom row says b(y) comes from a unique z in A′.', isolateMath('چون مربع جابه‌جایی است، p′(b(y)) = c(p(y)) = c(x) = 0. سطرِ پایین دقیق است، پس دقیقاً یک z در A′ هست که b(y) از آن آمده باشد.'))
 				};
 			case 5:
 				return {

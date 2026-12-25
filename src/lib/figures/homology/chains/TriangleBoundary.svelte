@@ -95,7 +95,7 @@
 			viewBox="0 26 240 234"
 			maxHeight={262}
 			label={signs
-				? t('The six endpoints: at each vertex one copy with a plus and one with a minus; the pairs cancel.', 'شش سرِ یال‌ها: از هر رأس دو نسخه، یکی با علامت مثبت و یکی با علامت منفی، که با هم خط می‌خورند.')
+				? t('The six endpoints: at each vertex one copy with a plus and one with a minus; the pairs cancel.', 'شش سرِ یال‌ها: هر رأس دو نسخه دارد، یکی با علامت مثبت و یکی با علامت منفی، که با هم خط می‌خورند.')
 				: t('The six endpoints: two copies of each vertex; the pairs cancel.', 'شش سرِ یال‌ها: از هر رأس دو نسخه، که با هم خط می‌خورند.')}
 		>
 			<polygon points={T.map((p) => p.join(',')).join(' ')} class="ghost" />

@@ -352,7 +352,7 @@
 				),
 				detail: t(
 					`25 points, 6 classes, one for each distance ${m('0,1,\\sqrt2,2,\\sqrt5,2\\sqrt2')}.`,
-					`۲۵ نقطه داریم و ۶ رده، برای هر فاصله یکی: ${m('0,1,\\sqrt2,2,\\sqrt5,2\\sqrt2')}.`
+					`۲۵ نقطه داریم و ۶ رده، یکی برای هر فاصله: ${m('0,1,\\sqrt2,2,\\sqrt5,2\\sqrt2')}.`
 				)
 			};
 		const cnt = M.classes[sel]?.members.length ?? 0;
