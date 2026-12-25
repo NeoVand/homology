@@ -107,7 +107,7 @@
 		const from = b.birth.toFixed(2);
 		const to = b.death.toFixed(2);
 		return b.death === Infinity
-			? t(`H${b.dim} bar from ${from}, never ending`, isolateMath(`میلهٔ H${b.dim} از ${from} که پایان ندارد`))
+			? t(`H${b.dim} bar from ${from}, never ending`, isolateMath(`میلهٔ H${b.dim} از ${from}، که هیچ‌وقت تمام نمی‌شود`))
 			: t(`H${b.dim} bar from ${from} to ${to}`, isolateMath(`میلهٔ H${b.dim} از ${from} تا ${to}`));
 	};
 	function alive(b: BarDatum) {

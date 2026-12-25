@@ -116,7 +116,7 @@
 		role="img"
 		aria-label={t(
 			'A landscape with lakes filling the valleys up to a water level that you can drag',
-			'چشم‌اندازی از کوه و دره که دره‌هایش تا سطحی از آب پُر شده و دریاچه شده‌اند؛ سطح آب را می‌توان با کشیدن جابه‌جا کرد'
+			'منظره‌ای از کوه و درّه؛ آب تا یک سطح بالا آمده و درّه‌ها دریاچه شده‌اند. سطح آب را با کشیدن بالا و پایین ببرید'
 		)}
 		onpointerdown={(e) => {
 			dragging = true;
@@ -161,7 +161,7 @@
 		<Barcode {bars} xmax={1} now={level} height={130} dims={[0]} axis="t" label={t('Barcode of the lakes', 'بارکد دریاچه‌ها')} onscrub={(v) => (level = Math.max(0.05, v))} />
 	</div>
 	<div class="controls ui">
-		<Timeline bind:value={level} min={0.05} max={1} duration={7} from={t('dry', 'خشک')} to={t('flooded', 'غرق')} label={t('Raising the water level', 'بالا بردن سطح آب')} />
+		<Timeline bind:value={level} min={0.05} max={1} duration={7} from={t('dry', 'خشک')} to={t('flooded', 'زیر آب')} label={t('Raising the water level', 'بالا بردن سطح آب')} />
 	</div>
 </div>
 

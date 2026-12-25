@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Grow a disc around every point and count the pieces and holes of the union.
+	// Grow a disk around every point and count the pieces and holes of the union.
 	// (Holes are counted exactly, through the Čech complex and the nerve theorem.)
 	import CloudSvg from './CloudSvg.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
@@ -43,7 +43,7 @@
 	const path1 = $derived(stairs(curve1, max1, rowH + 8));
 	const ticks = [0, 0.25, 0.5, 0.75, 1, 1.25];
 
-	// While there is a hole, the discs cover the polygon through the seventeen points of the ring,
+	// While there is a hole, the disks cover the polygon through the seventeen points of the ring,
 	// so the hole is what they leave free inside it.
 	const ring = pts.slice(0, 17);
 
@@ -58,11 +58,11 @@
 	const mood = $derived.by(() => {
 		if (b[1] > 0)
 			return b[0] === 1
-				? t('A ring: one piece with a hole in it.', 'حلقه: یک تکه با یک حفره در میان.')
+				? t('A ring: one piece with a hole in it.', 'حلقه: یک تکه، با یک حفره در وسط.')
 				: t('Almost a ring: one straggler is still on its own.', 'تقریباً حلقه: یک نقطهٔ جامانده هنوز تنهاست.');
-		if (b[0] > 8) return t('Dust: many separate pieces, no holes.', 'غبار: تکه‌های جدا از هم و بدون حفره.');
-		if (b[0] > 1) return t('The pieces are joining up.', 'تکه‌ها دارند به هم می‌پیوندند.');
-		return t('A blob: one piece, no holes.', 'توده: یک تکه، بدون حفره.');
+		if (b[0] > 8) return t('Dust: many separate pieces, no holes.', 'غبار: کلی تکهٔ جدا از هم، بدون حفره.');
+		if (b[0] > 1) return t('The pieces are joining up.', 'تکه‌ها دارند به هم وصل می‌شوند.');
+		return t('A blob: one piece, no holes.', 'لکه: یک تکه، بدون حفره.');
 	});
 </script>
 
@@ -74,7 +74,7 @@
 		clip
 		maxHeight={320}
 		pointRadius={4.6}
-		label={t('Eighteen points with a disc of radius r around each', 'هجده نقطه که دور هر کدام قرصی به شعاع r کشیده شده است')}
+		label={t('Eighteen points with a disk of radius r around each', 'هجده نقطه، دورِ هر کدام قرصی به شعاع r')}
 	>
 		{#snippet overlay(X, Y, s)}
 			{#if b[1] > 0}
@@ -101,8 +101,8 @@
 			viewBox="0 0 {W} {2 * rowH + 30}"
 			role="img"
 			aria-label={t(
-				'The number of pieces and of holes of the union of discs, as functions of the radius r',
-				'تعداد تکه‌ها و تعداد حفره‌های اجتماع قرص‌ها، برحسب شعاع r'
+				'The number of pieces and of holes of the union of disks, as functions of the radius r',
+				'تعداد تکه‌ها و حفره‌های اجتماعِ قرص‌ها، برای هر شعاع r'
 			)}
 			onpointerdown={(e) => {
 				scrubbing = true;
@@ -131,7 +131,7 @@
 		</svg>
 	</div>
 	<div class="controls ui">
-		<Timeline bind:value={r} min={0} max={RMAX} duration={7} label={t('Growing every disc', 'بزرگ شدن همهٔ قرص‌ها')} />
+		<Timeline bind:value={r} min={0} max={RMAX} duration={7} label={t('Growing every disk', 'بزرگ کردن همهٔ قرص‌ها')} />
 	</div>
 </div>
 

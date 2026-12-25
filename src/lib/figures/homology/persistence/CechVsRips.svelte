@@ -73,7 +73,7 @@
 	const C = $derived(pieces(cech));
 	const R = $derived(pieces(rips));
 
-	// spots that are enclosed by a Rips triangle but covered by no disc
+	// spots that are enclosed by a Rips triangle but covered by no disk
 	const gaps = $derived.by(() => {
 		const out: Pt[] = [];
 		const inC = new Set(C.tris.map((f) => f.join(',')));
@@ -94,10 +94,10 @@
 	const labels = $derived(pts.map((_, i) => String(i)));
 	const bt = (b: number[]) => `b_0 = ${b[0]},\\;\\; b_1 = ${b[1]},\\;\\; b_2 = ${b[2]}`;
 	const verdict = $derived.by(() => {
-		if (rB[2] > 0 && cB[2] === 0) return t('Rips has a hollow 2-dimensional void that the discs do not have.', 'ریپس کاواکی دوبعدی دارد که قرص‌ها ندارند.');
-		if (cB[1] > rB[1]) return t('The discs leave a gap (rose dot): Čech sees the hole, Rips has filled it in.', 'میان قرص‌ها شکافی مانده است (نقطهٔ صورتی): چِک حفره را می‌بیند، ریپس پُرش کرده است.');
-		if (cB.every((v, i) => v === rB[i])) return t('Here the two complexes have the same Betti numbers.', 'اینجا عددهای بتیِ دو همبافت یکی است.');
-		return t('The two complexes disagree here.', 'اینجا دو همبافت با هم نمی‌خوانند.');
+		if (rB[2] > 0 && cB[2] === 0) return t('Rips encloses a cavity that the disks do not have.', 'ریپس محفظه‌ای دارد که قرص‌ها ندارند.');
+		if (cB[1] > rB[1]) return t('The disks leave a gap (rose dot): Čech sees the hole, Rips has filled it in.', 'بینِ قرص‌ها شکافی مانده (نقطهٔ صورتی): چِک حفره را می‌بیند، ریپس پُرش کرده است.');
+		if (cB.every((v, i) => v === rB[i])) return t('Here the two complexes have the same Betti numbers.', 'اینجا عددهای بتیِ هر دو همبافت یکی است.');
+		return t('The two complexes disagree here.', 'اینجا دو همبافت با هم اختلاف دارند.');
 	});
 </script>
 
@@ -113,7 +113,7 @@
 	<div class="pair">
 		<div class="side">
 			<div class="name ui">{t('Čech complex', 'همبافت چِک')}</div>
-			<div class="rule ui">{t('a simplex when the discs share a point', 'سادک، وقتی قرص‌ها نقطهٔ مشترک دارند')}</div>
+			<div class="rule ui">{t('a simplex when the disks share a point', 'سادک، وقتی قرص‌ها نقطهٔ مشترک دارند')}</div>
 			<CloudSvg
 				{pts}
 				{box}
@@ -125,7 +125,7 @@
 				onmove={moveTo}
 				maxHeight={330}
 				labelSize={22}
-				label={t('The Čech complex of the points at the chosen radius', 'همبافت چِکِ نقطه‌ها در شعاع انتخاب‌شده')}
+				label={t('The Čech complex of the points at the chosen radius', 'همبافت چِکِ این نقطه‌ها در شعاعی که انتخاب کرده‌اید')}
 			>
 				{#snippet overlay(X, Y)}
 					{#each gaps as g, k (k)}
@@ -138,7 +138,7 @@
 		</div>
 		<div class="side">
 			<div class="name ui">{t('Vietoris–Rips complex', 'همبافت ویتوریس–ریپس')}</div>
-			<div class="rule ui">{t('a simplex when the discs meet in pairs', 'سادک، وقتی قرص‌ها دوبه‌دو به هم می‌رسند')}</div>
+			<div class="rule ui">{t('a simplex when the disks meet in pairs', 'سادک، وقتی قرص‌ها دوبه‌دو به هم برسند')}</div>
 			<CloudSvg
 				{pts}
 				{box}
@@ -157,7 +157,7 @@
 	</div>
 	<p class="verdict ui">{verdict}</p>
 	<div class="controls ui">
-		<Timeline bind:value={r} min={0} max={1.4} duration={7} label={t('Growing the radius', 'بزرگ شدن شعاع')} readout={(v) => `r = ${v.toFixed(2)}`} />
+		<Timeline bind:value={r} min={0} max={1.4} duration={7} label={t('Growing the radius', 'بزرگ کردن شعاع')} readout={(v) => `r = ${v.toFixed(2)}`} />
 	</div>
 </div>
 

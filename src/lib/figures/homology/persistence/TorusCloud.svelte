@@ -107,7 +107,7 @@
 	height={400}
 	controls={{ autoRotate: true, autoRotateSpeed: 0.5 }}
 	camera={{ position: narrow ? [0, 4.9, 8.9] : [0, 3.3, 6.0] }}
-	label={t('A cloud of points sampled from the surface of a doughnut (torus), slowly rotating', 'ابری از نقطه‌ها که از رویهٔ یک دونات (چنبره) برداشته شده‌اند و آرام می‌چرخد')}
+	label={t('A cloud of points sampled from the surface of a doughnut (torus), slowly rotating', 'ابری از نقطه‌ها که از سطح یک دونات (چنبره) برداشته‌ایم و آرام می‌چرخد')}
 />
 <div class="controls ui">
 	<Segmented
@@ -120,7 +120,7 @@
 			{ value: MAXN, label: num(MAXN) }
 		]}
 	/>
-	<Toggle bind:checked={showSurface} label={t('Reveal the surface', 'نشان دادن رویه')} />
+	<Toggle bind:checked={showSurface} label={t('Show the surface', 'نمایشِ سطح')} />
 </div>
 
 <style>

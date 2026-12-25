@@ -2,7 +2,7 @@
 	// Six evenly spaced points: at radius √3/2 ≤ r < 1 the Vietoris–Rips complex joins every pair
 	// except opposite points. Drawn on the page it looks like a filled hexagon. Lifting every other
 	// point shows what it is: an octahedron, a hollow sphere that the data do not have. The drawing on
-	// the page is its shadow. The discs stay on the page, with their own small hole in the middle.
+	// the page is its shadow. The disks stay on the page, with their own small hole in the middle.
 	import { now } from '$lib/theme';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
@@ -25,7 +25,7 @@
 	});
 	let api = $state.raw<{ set(lift: number, discs: boolean): void } | null>(null);
 
-	/** the page: the union of the six discs, and the part in the middle that they leave free */
+	/** the page: the union of the six disks, and the part in the middle that they leave free */
 	function drawPage(): HTMLCanvasElement {
 		const S = 1024;
 		const c = document.createElement('canvas');
@@ -33,7 +33,7 @@
 		const g = c.getContext('2d')!;
 		const at = (k: number): [number, number] => [S / 2 + (onPage(k)[0] * S) / 4, S / 2 - (onPage(k)[1] * S) / 4];
 		const rad = (R * S) / 4;
-		// the free part: everything inside the hexagon, minus the discs
+		// the free part: everything inside the hexagon, minus the disks
 		g.beginPath();
 		for (let k = 0; k < 6; k++) g.lineTo(...at(k));
 		g.closePath();
@@ -71,7 +71,7 @@
 		world.scale.setScalar(1.3);
 		scene.add(world);
 
-		// the page with the six discs
+		// the page with the six disks
 		const map = new THREE.CanvasTexture(drawPage());
 		map.colorSpace = THREE.SRGBColorSpace;
 		map.anisotropy = 8;
@@ -184,7 +184,7 @@
 		world.add(glow);
 
 		const names = full.map((_, k) => label([0, 0, 0], tex(String(k))));
-		const voidLabel = label([0, 0, 0], `<span class="ui">${t('void', 'کاواک')}</span>`, { className: 'rose tag' });
+		const voidLabel = label([0, 0, 0], `<span class="ui">${t('cavity', 'محفظه')}</span>`, { className: 'rose tag' });
 
 		const m4 = new THREE.Matrix4();
 		api = {
@@ -231,10 +231,10 @@
 	});
 	const note = $derived(
 		lift < 0.03
-			? t('On the page it looks like a filled hexagon. Press play to lift it off.', 'روی صفحه مثل یک شش‌ضلعیِ پُر به نظر می‌رسد. پخش کنید تا از صفحه بلند شود.')
+			? t('On the page it looks like a filled hexagon. Press play to lift it off.', 'روی کاغذ شبیهِ یک شش‌ضلعیِ توپُر است. پخش کنید تا از کاغذ بلند شود.')
 			: lift < 0.97
-				? t('No edge or triangle is added or torn: only the drawing changes.', 'هیچ یال یا مثلثی اضافه یا پاره نمی‌شود؛ فقط طرزِ کشیدنش عوض می‌شود.')
-				: t('Eight triangles around a void. The drawing on the page was only its shadow.', 'هشت مثلث گرداگردِ یک کاواک. نقشِ روی صفحه فقط سایه‌اش بود.')
+				? t('No edge or triangle is added or torn: only the drawing changes.', 'هیچ یال یا مثلثی اضافه یا پاره نمی‌شود؛ فقط آن را جورِ دیگری کشیده‌ایم.')
+				: t('Eight triangles around a cavity. The drawing on the page was only its shadow.', 'هشت مثلث دورِ یک محفظه. شکلِ روی کاغذ فقط سایه‌اش بود.')
 	);
 </script>
 
@@ -244,15 +244,15 @@
 	controls={{ autoRotate: true, autoRotateSpeed: 0.35 }}
 	camera={{ position: narrow ? [3.6, 5.9, 7.4] : [2.9, 4.6, 6], fov: 38 }}
 	label={t(
-		'Six points on a circle, joined by every edge except the three long diagonals. As the points are lifted, every other one higher, the flat drawing stands up as an octahedron around a glowing void, while the six discs stay on the page below it.',
-		'شش نقطه روی یک دایره که همهٔ یال‌های میانشان کشیده شده، جز سه قطر بلند. وقتی نقطه‌ها، یک‌درمیان بلندتر، بالا می‌روند، نقشِ تخت برمی‌خیزد و هشت‌وجهی‌ای گرداگردِ کاواکی درخشان می‌شود و شش قرص زیر آن روی صفحه می‌مانند.'
+		'Six points on a circle, joined by every edge except the three long diagonals. As the points are lifted, every other one higher, the flat drawing stands up as an octahedron around a glowing cavity, while the six disks stay on the page below it.',
+		'شش نقطه روی یک دایره، که همهٔ یال‌های بینشان جز سه قطرِ بلند کشیده شده است. نقطه‌ها یکی‌درمیان بالاتر می‌روند، شکلِ تخت از کاغذ بلند می‌شود و هشت‌وجهی‌ای دورِ یک محفظهٔ درخشان می‌شود؛ شش قرص زیر آن روی کاغذ می‌مانند.'
 	)}
 />
 <div class="foot ui">
 	<p class="note">{note}</p>
 	<div class="chips">
 		<span class="chip"><span class="k">{t('Vietoris–Rips', 'ویتوریس–ریپس')}</span> <TeX tex={'b_0 = 1,\\; b_1 = 0,\\; b_2 = 1'} /></span>
-		<span class="chip"><span class="k">{t('union of the discs', 'اجتماع قرص‌ها')}</span> <TeX tex={'b_0 = 1,\\; b_1 = 1,\\; b_2 = 0'} /></span>
+		<span class="chip"><span class="k">{t('union of the disks', 'اجتماع قرص‌ها')}</span> <TeX tex={'b_0 = 1,\\; b_1 = 1,\\; b_2 = 0'} /></span>
 	</div>
 	<div class="controls">
 		<div class="tl">
@@ -261,12 +261,12 @@
 				min={0}
 				max={1}
 				duration={3.5}
-				from={t('on the page', 'روی صفحه')}
+				from={t('on the page', 'روی کاغذ')}
 				to={t('lifted', 'بلندشده')}
-				label={t('Lifting the complex off the page', 'بلند کردن همبافت از روی صفحه')}
+				label={t('Lifting the complex off the page', 'بلند کردن همبافت از روی کاغذ')}
 			/>
 		</div>
-		<Toggle bind:checked={discs} label={t('Discs', 'قرص‌ها')} />
+		<Toggle bind:checked={discs} label={t('Disks', 'قرص‌ها')} />
 	</div>
 </div>
 

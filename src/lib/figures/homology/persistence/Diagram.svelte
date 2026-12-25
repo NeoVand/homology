@@ -71,7 +71,7 @@
 		const from = p.birth.toFixed(2);
 		const to = p.death.toFixed(2);
 		return p.death === Infinity
-			? t(`H${p.dim} point, born at ${from}, never dies`, isolateMath(`نقطهٔ H${p.dim}، تولد در ${from}، بدون مرگ`))
+			? t(`H${p.dim} point, born at ${from}, never dies`, isolateMath(`نقطهٔ H${p.dim}، تولد در ${from}، هیچ‌وقت نمی‌میرد`))
 			: t(`H${p.dim} point, born at ${from}, dies at ${to}`, isolateMath(`نقطهٔ H${p.dim}، تولد در ${from}، مرگ در ${to}`));
 	};
 	function diamond(cx: number, cy: number, r: number) {

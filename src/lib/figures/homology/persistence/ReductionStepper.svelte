@@ -51,8 +51,8 @@
 			pairs: [],
 			title: t('The boundary matrix', 'ماتریس مرزی'),
 			body: t(
-				`Rows and columns list the seven simplices in the order they appear. Column ${nm(5)} has 1s in rows ${nm(0)} and ${nm(2)}, its two endpoints; the vertex columns are empty, since a point has no boundary. The lowest 1 of a column is its **low**; we will make all the lows different, working from left to right.`,
-				`سطرها و ستون‌ها هفت سادک را به ترتیبِ ورودشان فهرست می‌کنند. ستونِ ${nm(5)} در سطرهای ${nm(0)} و ${nm(2)}، یعنی دو سرِ این یال، درایهٔ ۱ دارد. ستون رأس‌ها خالی است، چون نقطه مرز ندارد. در هر ستون به **پایین‌ترین درایهٔ ناصفر** نگاه می‌کنیم. می‌خواهیم کاری کنیم که پایین‌ترین درایهٔ ناصفرِ ستون‌ها همه در سطرهای متفاوت باشند، و از چپ به راست پیش می‌رویم.`
+				`Rows and columns list the seven simplices in the order they arrive. Column ${nm(5)} has 1s in rows ${nm(0)} and ${nm(2)}, its two endpoints. The columns of the vertices are empty, since a point has no boundary. The lowest 1 of a column is its **low**. We work from left to right, until all the lows are in different rows.`,
+				`سطرها و ستون‌ها هفت سادک‌اند، به ترتیبِ ورود. ستونِ ${nm(5)} در سطرهای ${nm(0)} و ${nm(2)}، یعنی دو سرِ این یال، ۱ دارد. ستونِ رأس‌ها خالی است، چون نقطه مرز ندارد. در هر ستون به **پایین‌ترین ۱** نگاه می‌کنیم، و از چپ به راست آن‌قدر پیش می‌رویم که پایین‌ترین ۱ در هر ستون سطرِ جداگانه‌ای داشته باشد.`
 			),
 			time: -1,
 			changed: new Set()
@@ -68,30 +68,30 @@
 				title = t(`Column ${names[j]}: a vertex`, `ستون ${names[j]}: یک رأس`);
 				body = t(
 					`Column ${nm(j)} is empty: vertex ${nm(j)} has no boundary. Each new point creates a new piece, so a class is **born** at time 0.`,
-					`ستونِ ${nm(j)} خالی است: رأسِ ${nm(j)} مرز ندارد. هر نقطهٔ تازه یک تکهٔ تازه می‌سازد، پس در زمانِ ۰ رده‌ای **متولد می‌شود**.`
+					`ستونِ ${nm(j)} خالی است: رأسِ ${nm(j)} مرز ندارد. هر نقطهٔ تازه یک تکهٔ تازه است، پس در زمانِ ۰ رده‌ای **متولد می‌شود**.`
 				);
 			} else if (st.kind === 'pivot') {
 				const i = st.row!;
 				const pair = `\\((\\mathtt{${names[i]}}, \\mathtt{${names[j]}})\\)`;
 				const bar = `\\([${simplices[i].value}, ${simplices[j].value})\\)`;
 				const H = `\\(H_${simplices[i].verts.length - 1}\\)`;
-				title = t(`Column ${names[j]}: low = ${names[i]}`, `ستون ${names[j]}: پایین‌ترین درایهٔ ناصفر در سطر ${names[i]}`);
+				title = t(`Column ${names[j]}: low = ${names[i]}`, `ستون ${names[j]}: پایین‌ترین ۱ در سطر ${names[i]}`);
 				body = t(
-					`The lowest 1 of column ${nm(j)} is in row ${nm(i)}, and no earlier column has that low. So ${nm(j)} **kills** the class born with ${nm(i)}: the pair ${pair} gives the bar ${bar} in ${H}.`,
-					`پایین‌ترین درایهٔ ناصفرِ ستونِ ${nm(j)} در سطرِ ${nm(i)} است و پایین‌ترین درایهٔ ناصفرِ هیچ ستونِ پیشینی در این سطر نیست. پس ${nm(j)} رده‌ای را که با ${nm(i)} متولد شده بود **می‌کُشد**: زوجِ ${pair} میلهٔ ${bar} را در ${H} می‌دهد.`
+					`The lowest 1 of column ${nm(j)} is in row ${nm(i)}, and no earlier column has its low there. So ${nm(j)} **kills** the class born with ${nm(i)}: the pair ${pair} gives the bar ${bar} in ${H}.`,
+					`پایین‌ترین ۱ در ستونِ ${nm(j)} در سطرِ ${nm(i)} است، و این سطر را هیچ ستونِ دیگری پیش از آن نگرفته است. پس ${nm(j)} رده‌ای را که با ${nm(i)} متولد شده بود **می‌کُشد**: جفتِ ${pair} میلهٔ ${bar} را در ${H} می‌دهد.`
 				);
 			} else if (st.kind === 'clash') {
-				title = t(`Column ${names[j]}: add column ${names[st.other!]}`, `ستون ${names[j]}: ستون ${names[st.other!]} را به آن بیفزایید`);
+				title = t(`Column ${names[j]}: add column ${names[st.other!]}`, `ستون ${names[j]}: ستون ${names[st.other!]} را با آن جمع کنید`);
 				body = t(
-					`Column ${nm(j)} has its low in row ${nm(st.row!)}, but the earlier column ${nm(st.other!)} already has that low. So add column ${nm(st.other!)} to column ${nm(j)}, mod 2: the result is ${set(st.R[j])}.`,
-					`پایین‌ترین درایهٔ ناصفرِ ستونِ ${nm(j)} در سطرِ ${nm(st.row!)} است، ولی این سطر پیش‌تر از آنِ ستونِ ${nm(st.other!)} شده است. پس ستونِ ${nm(st.other!)} را به پیمانهٔ ۲ به ستونِ ${nm(j)} می‌افزاییم. حاصل ${set(st.R[j])} است.`
+					`Column ${nm(j)} has its low in row ${nm(st.row!)}, but that row is already taken by column ${nm(st.other!)}. So we add column ${nm(st.other!)} to column ${nm(j)}, mod 2. The result is ${set(st.R[j])}.`,
+					`پایین‌ترین ۱ در ستونِ ${nm(j)} در سطرِ ${nm(st.row!)} است، ولی این سطر را ستونِ ${nm(st.other!)} قبلاً گرفته است. پس ستونِ ${nm(st.other!)} را به پیمانهٔ ۲ با ستونِ ${nm(j)} جمع می‌کنیم. حاصل ${set(st.R[j])} است.`
 				);
 			} else {
 				const added = `\\(${st.v.map((i) => `\\mathtt{${names[i]}}`).join(' + ')}\\)`;
 				title = t(`Column ${names[j]} becomes zero`, `ستون ${names[j]} صفر می‌شود`);
 				body = t(
-					`Column ${nm(j)} has become zero. That means ${nm(j)} did not kill anything: it **created** a new 1-dimensional class at time ${simplices[j].value}. The columns we added record the cycle that was born: ${added}, the loop around the triangle.`,
-					`ستونِ ${nm(j)} صفر شد. یعنی ${nm(j)} چیزی را نکشته است، بلکه در زمانِ ${num(simplices[j].value)} یک ردهٔ یک‌بعدیِ تازه **ساخته است**. ستون‌هایی که با هم جمع کردیم خودِ دوری را که متولد شد ثبت کرده‌اند: ${added}، یعنی طوقهٔ دورِ مثلث.`
+					`Column ${nm(j)} has become zero. That means ${nm(j)} did not kill anything: it **created** a new 1-dimensional class at time ${simplices[j].value}. The columns we added tell us which cycle was born: ${added}, the loop around the triangle.`,
+					`ستونِ ${nm(j)} صفر شد. یعنی ${nm(j)} چیزی را نکشته، و به‌جایش در زمانِ ${num(simplices[j].value)} یک ردهٔ یک‌بعدیِ تازه **ساخته است**. ستون‌هایی که جمع کردیم می‌گویند کدام دور متولد شد: ${added}، حلقهٔ دورِ مثلث.`
 				);
 			}
 			// while a column is still being reduced, the barcode shows what is known so far (up to the previous column)
@@ -103,10 +103,10 @@
 			R: final.R,
 			j: null,
 			pairs: trace[trace.length - 1].pairs,
-			title: t('Read off the barcode', 'خواندن بارکد'),
+			title: t('Read off the barcode', 'بارکد را بخوانیم'),
 			body: t(
-				'Every nonzero column \\(j\\) pairs \\(\\mathrm{low}(j)\\) with \\(j\\): bars \\([0,1)\\) and \\([0,2)\\) in \\(H_0\\), and \\([3,4)\\) in \\(H_1\\). A zero column that is nobody’s low never dies: vertex \\(\\mathtt{0}\\) gives the bar \\([0,\\infty)\\). That is the whole barcode.',
-				'هر ستونِ ناصفرِ \\(j\\)، سادکِ \\(\\mathrm{low}(j)\\) را با \\(j\\) جفت می‌کند: میله‌های \\([0,1)\\) و \\([0,2)\\) در \\(H_0\\) و میلهٔ \\([3,4)\\) در \\(H_1\\). ستونِ صفری که پایین‌ترین درایهٔ ناصفرِ هیچ ستونی در سطرِ آن نیست هرگز نمی‌میرد: رأسِ \\(\\mathtt{0}\\) میلهٔ \\([0,\\infty)\\) را می‌دهد. بارکد همین است، کامل.'
+				'Every nonzero column \\(j\\) pairs \\(\\mathrm{low}(j)\\) with \\(j\\). That gives the bars \\([0,1)\\) and \\([0,2)\\) in \\(H_0\\), and \\([3,4)\\) in \\(H_1\\). A zero column whose row is nobody’s low stands for a class that never dies: vertex \\(\\mathtt{0}\\) gives the bar \\([0,\\infty)\\). That is the whole barcode.',
+				'در هر ستونِ ناصفرِ \\(j\\) سادکِ \\(\\mathrm{low}(j)\\) با \\(j\\) جفت می‌شود. این‌ها میله‌هایمان‌اند: \\([0,1)\\) و \\([0,2)\\) در \\(H_0\\) و میلهٔ \\([3,4)\\) در \\(H_1\\). اگر ستونی صفر باشد و پایین‌ترین ۱ در هیچ ستونی هم به سطرِ آن نرسیده باشد، ردهٔ آن هیچ‌وقت نمی‌میرد: رأسِ \\(\\mathtt{0}\\) میلهٔ \\([0,\\infty)\\) را می‌دهد. بارکد همین است و تمام.'
 			),
 			time: 5,
 			changed: new Set()
@@ -143,12 +143,12 @@
 		<div class="mat">
 			<MatrixView {M} rowLabels={tex} colLabels={tex} highlightCols={hiCols} highlightRows={hiRows} {cellClass} />
 			<div class="legend ui">
-				<span><i class="sw pivot"></i>{t('a low (pivot)', 'پایین‌ترین درایهٔ ناصفرِ ستون')}</span>
-				<span><i class="sw rose"></i>{t('just changed', 'تازه عوض‌شده')}</span>
+				<span><i class="sw pivot"></i>{t('low of a column', 'پایین‌ترین ۱ در ستون')}</span>
+				<span><i class="sw rose"></i>{t('just changed', 'همین الان عوض شد')}</span>
 			</div>
 		</div>
 		<div class="side">
-			<svg viewBox="0 0 180 150" class="cx" role="img" aria-label={t('The triangle 012, with the simplices present so far', 'مثلث ۰۱۲، با سادک‌هایی که تا اینجا وارد شده‌اند')}>
+			<svg viewBox="0 0 180 150" class="cx" role="img" aria-label={t('The triangle 012, with the simplices present so far', 'مثلث ۰۱۲، با سادک‌هایی که تا اینجا آمده‌اند')}>
 				{#if presentUpTo >= 6}
 					<polygon points={P.map((p) => p.join(',')).join(' ')} class="tri" class:cur={v.j === 6} />
 				{/if}
@@ -164,7 +164,7 @@
 					{/if}
 				{/each}
 			</svg>
-			<div class="pairs ui">{t('Pairs found:', 'جفت‌های پیداشده:')} {@html renderMathInText(pairedText)}</div>
+			<div class="pairs ui">{t('Pairs found:', 'جفت‌هایی که پیدا شده‌اند:')} {@html renderMathInText(pairedText)}</div>
 			<Barcode {bars} xmax={5} now={v.time < 0 ? 0 : v.time} growing height={120} ticks={[0, 1, 2, 3, 4, 5]} axis="t" />
 		</div>
 	</div>

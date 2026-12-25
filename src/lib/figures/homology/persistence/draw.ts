@@ -88,7 +88,7 @@ export function ripsAt(pts: Pt[], r: number) {
 	return { edges, tris };
 }
 
-/** The union of discs of radius r: one translucent fill (no darker overlaps) plus fine outlines. */
+/** The union of disks of radius r: one translucent fill (no darker overlaps) plus fine outlines. */
 export function drawBalls(
 	ctx: CanvasRenderingContext2D,
 	v: View,

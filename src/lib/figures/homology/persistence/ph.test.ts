@@ -386,7 +386,7 @@ describe('bottleneck distance and stability', () => {
 
 // ─── the figures against independent computations ─────────────────────────
 
-/** Pieces and holes of a union of discs, counted on a grid of pixels (no complex, no matrix). */
+/** Pieces and holes of a union of disks, counted on a grid of pixels (no complex, no matrix). */
 function countOnGrid(pts: Pt[], r: number, step = 0.01) {
 	const x0 = Math.min(...pts.map((p) => p[0])) - r - 3 * step;
 	const y0 = Math.min(...pts.map((p) => p[1])) - r - 3 * step;
@@ -405,7 +405,7 @@ function countOnGrid(pts: Pt[], r: number, step = 0.01) {
 		while (stack.length) {
 			const c = stack.pop()!;
 			const [i, j] = [c % nx, Math.floor(c / nx)];
-			// the outside also runs diagonally, or a narrow notch between two discs would count as a hole
+			// the outside also runs diagonally, or a narrow notch between two disks would count as a hole
 			const next = [[i - 1, j], [i + 1, j], [i, j - 1], [i, j + 1]];
 			if (!v) next.push([i - 1, j - 1], [i + 1, j - 1], [i - 1, j + 1], [i + 1, j + 1]);
 			for (const [a, b] of next) {
@@ -428,7 +428,7 @@ describe('Figure 3.8.2', () => {
 		expect(gone[0].death - gone[0].birth).toBeLessThan(0.001);
 	});
 
-	it('counts the pieces and holes of the union of discs, as a grid of pixels does', () => {
+	it('counts the pieces and holes of the union of disks, as a grid of pixels does', () => {
 		for (const r of [0.05, 0.12, 0.2, 0.3, 0.33, 0.38, 0.44, 0.48, 0.6, 0.75, 0.9, 0.97, 1.1, 1.3]) expect(bettiAt(bars, r, 1), `r = ${r}`).toEqual(countOnGrid(pts, r));
 	});
 
@@ -465,7 +465,7 @@ describe('the picture, the readout and the barcode of the playground', () => {
 					const { edges, tris } = ripsAt(pts, r);
 					expect(edges.length).toBe(ph.edgesAt(r));
 					expect(tris.length).toBe(ph.trianglesAt(r));
-					// an edge is drawn exactly when the two discs meet
+					// an edge is drawn exactly when the two disks meet
 					for (const [i, j] of edges) expect(dist(pts[i], pts[j])).toBeLessThanOrEqual(2 * r + 1e-9);
 					// b₀ of the picture, by walking along its edges
 					const parent = pts.map((_, i) => i);
@@ -516,7 +516,7 @@ describe('Figure 3.8.10: the hexagon stands up as an octahedron', () => {
 		for (const [i, j] of oct.edges) expect(d(P[i], P[j])).toBeCloseTo(Math.sqrt(3), 12);
 		for (const p of P) expect(d(p, [0, 0, oct.LIFT / 2])).toBeCloseTo(Math.sqrt(1.5), 12);
 	});
-	it('the middle is free of the discs until r = 1', () => {
+	it('the middle is free of the disks until r = 1', () => {
 		for (const p of hexagon) expect(Math.hypot(...p)).toBeCloseTo(1, 12);
 		expect(countOnGrid(hexagon, 0.9)).toEqual([1, 1]);
 		expect(countOnGrid(hexagon, 1.01)).toEqual([1, 0]);

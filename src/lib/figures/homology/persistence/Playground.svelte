@@ -172,8 +172,8 @@
 	<div class="bar-top ui">
 		<Segmented value={preset} options={presets} label={t('Data set', 'مجموعهٔ داده')} onchange={(p) => loadPreset(p, seed)} />
 		<span class="spacer"></span>
-		<Button variant="subtle" icon={ShuffleIcon} onclick={resample} title={t('Draw a new random sample of the same shape', 'نمونهٔ تصادفیِ تازه‌ای از همین شکل')}>{t('New sample', 'نمونهٔ تازه')}</Button>
-		<Button variant="subtle" icon={ClearIcon} onclick={clearAll} title={t('Remove all points and draw your own', 'همهٔ نقطه‌ها را بردارید و شکل خودتان را بکشید')}>{t('Clear', 'پاک کردن')}</Button>
+		<Button variant="subtle" icon={ShuffleIcon} onclick={resample} title={t('Draw a new random sample of the same shape', 'یک نمونهٔ تصادفیِ دیگر از همین شکل')}>{t('New sample', 'نمونهٔ تازه')}</Button>
+		<Button variant="subtle" icon={ClearIcon} onclick={clearAll} title={t('Remove all points and draw your own', 'همهٔ نقطه‌ها را پاک کنید و شکل خودتان را بکشید')}>{t('Clear', 'صفحهٔ خالی')}</Button>
 	</div>
 
 	<div class="stage" bind:clientWidth={cw}>
@@ -181,8 +181,8 @@
 			bind:this={canvas}
 			style="width:{cw}px; height:{ch}px; cursor:{cursor}"
 			aria-label={t(
-				'Editable point cloud with discs of radius r around each point and the Vietoris–Rips complex at that radius. Use the data set buttons and the radius timeline to explore without a pointer.',
-				isolateMath('ابر نقاطی که می‌توان ویرایشش کرد، با قرصی به شعاع r دور هر نقطه و همبافت ویتوریس–ریپس در همان شعاع. بدون ماوس هم می‌توانید با دکمه‌های مجموعهٔ داده و نوار شعاع آن را بکاوید.')
+				'Editable point cloud with disks of radius r around each point and the Vietoris–Rips complex at that radius. Use the data set buttons and the radius timeline to explore without a pointer.',
+				isolateMath('ابر نقاطی که می‌توانید عوضش کنید، با قرصی به شعاع r دور هر نقطه و همبافت ویتوریس–ریپس در همان شعاع. بدون ماوس هم با دکمه‌های مجموعهٔ داده و لغزندهٔ شعاع می‌شود با آن کار کرد.')
 			)}
 			onpointerdown={onDown}
 			onpointermove={onMove}
@@ -193,17 +193,17 @@
 		<div class="tools ui">
 			<Segmented
 				bind:value={tool}
-				label={t('Editing tool', 'ابزار ویرایش')}
+				label={t('Editing tool', 'با نقطه‌ها چه کنیم؟')}
 				options={[
-					{ value: 'move', label: t('Move', 'جابه‌جا') },
-					{ value: 'add', label: t('Add', 'افزودن') },
-					{ value: 'erase', label: t('Erase', 'حذف') }
+					{ value: 'move', label: t('Move', 'جابه‌جا کن') },
+					{ value: 'add', label: t('Add', 'اضافه کن') },
+					{ value: 'erase', label: t('Erase', 'پاک کن') }
 				]}
 			/>
 			<span class="count nums">{t(`${pts.length}/${MAXPTS} points`, `${num(pts.length)} نقطه از ${num(MAXPTS)}`)}</span>
 		</div>
 		{#if pts.length === 0}
-			<div class="empty ui">{t('Tap anywhere to add points.', 'هر جا بزنید نقطه‌ای اضافه می‌شود.')}</div>
+			<div class="empty ui">{t('Tap anywhere to add points.', 'هر جا بزنید یک نقطه اضافه می‌شود.')}</div>
 		{/if}
 	</div>
 
@@ -216,7 +216,7 @@
 
 	<div class="panels">
 		<div class="pane">
-			<div class="ptitle ui">{t('Barcode', 'بارکد')} <span class="sub">{t('— drag across it to move r', isolateMath('— برای تغییر r روی آن بکشید'))}</span></div>
+			<div class="ptitle ui">{t('Barcode', 'بارکد')} <span class="sub">{t('(drag across it to move r)', isolateMath('(روی آن بکشید تا r عوض شود)'))}</span></div>
 			<Barcode {bars} {xmax} now={r} bind:hover bind:selected height={250} onscrub={(x) => (r = x)} />
 		</div>
 		<div class="pane">
@@ -231,13 +231,13 @@
 			<span class="dot gold"></span>
 			{#if isFa()}
 				<span
-					>این <b class="gold">طوقه</b> در <TeX tex={`r = ${fmt(active.birth)}`} /> متولد می‌شود، وقتی یالِ <Tone night="سفید" day="تیره" /> آن را می‌بندد، و در
-					<TeX tex={`r = ${fmt(active.death)}`} /> می‌میرد، وقتی مثلثِ فیروزه‌ای پُرش می‌کند. پایایی‌اش حدود <TeX tex={life} /> است.</span
+					>این <b class="gold">حلقه</b> در <TeX tex={`r = ${fmt(active.birth)}`} /> متولد می‌شود، وقتی یالِ <Tone night="سفید" day="تیره" /> آن را می‌بندد، و در
+					<TeX tex={`r = ${fmt(active.death)}`} /> می‌میرد، وقتی مثلثِ فیروزه‌ای پُرش می‌کند. پایایی‌اش حدودِ <TeX tex={life} /> است.</span
 				>
 			{:else}
 				<span
 					>This <b class="gold">loop</b> is born at <TeX tex={`r = ${fmt(active.birth)}`} />, when the <Tone night="white" day="dark" /> edge closes it, and dies at
-					<TeX tex={`r = ${fmt(active.death)}`} />, when the teal triangle fills it in: it persists for about
+					<TeX tex={`r = ${fmt(active.death)}`} />, when the teal triangle fills it in. Its persistence is about
 					<TeX tex={life} />.</span
 				>
 			{/if}
@@ -245,13 +245,13 @@
 			<span class="dot teal"></span>
 			{#if isFa()}
 				<span
-					>این <b class="teal">مؤلفه</b> (نقطه‌های حلقه‌دار) از <TeX tex="r = 0" /> تا <TeX tex={`r = ${fmt(active.death)}`} /> زنده است. در آن
-					لحظه یالِ خط‌چین آن را به مؤلفه‌ای قدیمی‌تر می‌پیوندد و بنا بر قاعدهٔ ارشدیت، میلهٔ تکهٔ جوان‌تر پایان می‌گیرد.</span
+					>این <b class="teal">تکه</b> (نقطه‌هایی که دورشان خط کشیده‌ایم) از <TeX tex="r = 0" /> تا <TeX tex={`r = ${fmt(active.death)}`} /> زنده است. در آن
+					لحظه یالِ خط‌چین آن را به تکه‌ای پیرتر وصل می‌کند، و طبق قاعدهٔ ارشدیت میلهٔ جوان‌تر تمام می‌شود.</span
 				>
 			{:else}
 				<span
-					>This <b class="teal">component</b> (ringed) exists from <TeX tex="r = 0" /> until <TeX tex={`r = ${fmt(active.death)}`} />,
-					when the dashed edge joins it to an older one — and, by the elder rule, the younger piece is the one whose bar ends.</span
+					>This <b class="teal">piece</b> (ringed) lives from <TeX tex="r = 0" /> until <TeX tex={`r = ${fmt(active.death)}`} />.
+					Then the dashed edge joins it to an older piece, and by the elder rule the bar of the younger one ends.</span
 				>
 			{/if}
 		{:else if active && active.dim === 0}
@@ -259,7 +259,7 @@
 			<span
 				>{t(
 					'The bar that never ends: there is always at least one piece. Eventually every point belongs to it.',
-					'میله‌ای که هرگز پایان نمی‌یابد: همیشه دست‌کم یک تکه هست و سرانجام همهٔ نقطه‌ها به آن می‌پیوندند.'
+					'میله‌ای که هیچ‌وقت تمام نمی‌شود: همیشه دست‌کم یک تکه هست، و آخرش همهٔ نقطه‌ها عضوِ آن می‌شوند.'
 				)}</span
 			>
 		{:else}
@@ -267,23 +267,23 @@
 			<span
 				>{t(
 					'Hover or tap a bar (or a point of the diagram) to see the feature it tracks.',
-					'نشانگر را روی یک میله (یا نقطه‌ای از نمودار) ببرید یا روی آن بزنید تا ببینید چه چیزی را دنبال می‌کند.'
+					'نشانگر را روی یک میله (یا یک نقطهٔ نمودار) ببرید یا رویش بزنید تا ببینید چه چیزی را دنبال می‌کند.'
 				)}
 				{h1count === 0
-					? t('This cloud has no loops at all.', 'این ابر هیچ طوقه‌ای ندارد.')
+					? t('This cloud has no loops at all.', 'این ابر هیچ حلقه‌ای ندارد.')
 					: h1count === 1
-						? t('This cloud has a single loop in all. Is its bar long?', 'این ابر روی‌هم فقط یک طوقه دارد. آیا میله‌اش بلند است؟')
-						: t(`This cloud has ${h1count} loops in total — how many are long?`, `این ابر روی‌هم ${num(h1count)} طوقه دارد. چندتایشان عمرِ بلند دارند؟`)}</span
+						? t('This cloud has a single loop in all. Is its bar long?', 'این ابر روی‌هم فقط یک حلقه دارد. میله‌اش بلند است؟')
+						: t(`This cloud has ${h1count} loops in all. How many of their bars are long?`, `این ابر روی‌هم ${num(h1count)} حلقه دارد. میلهٔ چندتایشان بلند است؟`)}</span
 			>
 		{/if}
 	</div>
 
 	<div class="controls ui">
 		<div class="slider">
-			<Timeline bind:value={r} min={0} max={xmax} duration={7} label={t('Growing the balls', 'بزرگ شدن قرص‌ها')} />
+			<Timeline bind:value={r} min={0} max={xmax} duration={7} label={t('Growing the disks', 'بزرگ کردن قرص‌ها')} />
 		</div>
 		<div class="toggles">
-			<Toggle bind:checked={showBalls} label={t('Balls', 'قرص‌ها')} />
+			<Toggle bind:checked={showBalls} label={t('Disks', 'قرص‌ها')} />
 			<Toggle bind:checked={showComplex} label={t('Complex', 'همبافت')} />
 		</div>
 	</div>

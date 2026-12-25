@@ -34,9 +34,9 @@
 	const kindLabel = $derived({
 		start: t('birth of five pieces', 'تولد پنج تکه'),
 		merge: t('an H₀ bar ends', isolateMath('پایان یک میلهٔ H₀')),
-		loop: t('an H₁ bar begins', isolateMath('آغاز یک میلهٔ H₁')),
-		'instant-loop': t('a loop closes…', 'طوقه‌ای بسته می‌شود…'),
-		'instant-fill': t('…and is filled at once', '… و در دم پُر می‌شود'),
+		loop: t('an H₁ bar begins', isolateMath('شروع یک میلهٔ H₁')),
+		'instant-loop': t('a loop closes…', 'حلقه‌ای بسته می‌شود…'),
+		'instant-fill': t('…and is filled at once', '… و فوراً پُر می‌شود'),
 		fill: t('an H₁ bar ends', isolateMath('پایان یک میلهٔ H₁'))
 	});
 </script>
@@ -61,7 +61,7 @@
 				maxHeight={300}
 				labelSize={21}
 				pointRadius={5.5}
-				label={t('Five points and the Vietoris–Rips complex built so far', 'پنج نقطه و همبافت ویتوریس–ریپس، تا جایی که ساخته شده')}
+				label={t('Five points and the Vietoris–Rips complex built so far', 'پنج نقطه و همبافت ویتوریس–ریپسشان، تا اینجای کار')}
 			/>
 		</div>
 		<div class="code">

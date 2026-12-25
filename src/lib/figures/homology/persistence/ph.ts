@@ -254,9 +254,9 @@ function circumcircle(a: Pt, b: Pt, c: Pt): { x: number; y: number; r: number } 
 }
 
 /**
- * Radius of the smallest disc containing all the points. A Čech simplex appears
- * exactly at this radius: discs of radius r around the points share a common
- * point iff some disc of radius r contains all the points (its centre is the
+ * Radius of the smallest disk containing all the points. A Čech simplex appears
+ * exactly at this radius: disks of radius r around the points share a common
+ * point iff some disk of radius r contains all the points (its centre is the
  * common point).
  */
 export function minEnclosingRadius(pts: Pt[]): number {

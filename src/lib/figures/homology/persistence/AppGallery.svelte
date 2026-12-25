@@ -10,10 +10,10 @@
 	const cards = $derived([
 		{
 			key: 'sensors',
-			title: t('Coverage without coordinates', 'پوشش کامل، بی هیچ مختصاتی'),
+			title: t('Coverage without coordinates', 'پوشش کامل، بدون مختصات'),
 			text: t(
-				'Sensors that know only which neighbours they can hear — not where anyone is — can still certify that their sensing discs cover a fenced region with no gaps. The certificate is a homology computation on the Rips complex of the “who hears whom” graph. Here one sensor has failed, and a loop of six links that no triangle fills gives the gap away.',
-				'حسگرهایی که فقط می‌دانند صدای کدام همسایه‌ها را می‌شنوند، نه اینکه هر کس کجاست، باز می‌توانند گواهی دهند که قرص‌های دیدشان ناحیه‌ای حصارکشیده را بی هیچ شکافی می‌پوشاند. گواهی‌شان یک محاسبهٔ همولوژی روی همبافت ریپسِ گرافِ «چه کسی صدای که را می‌شنود» است. اینجا یک حسگر از کار افتاده و طوقه‌ای از شش پیوند که هیچ مثلثی پُرش نمی‌کند جای شکاف را لو می‌دهد.'
+				'These sensors do not know where they are. They only know which neighbours they can hear. That is enough to certify that their sensing disks cover a fenced region without a gap: one computes the homology of the Rips complex of the graph “who hears whom”. Here one sensor has failed, and a loop of six links that no triangle fills gives the gap away.',
+				'این حسگرها نمی‌دانند کجا هستند؛ فقط می‌دانند صدای کدام همسایه‌ها را می‌شنوند. همین کافی است تا مطمئن شویم قرص‌های حس شدنشان ناحیه‌ای حصارکشیده را بدون هیچ شکافی می‌پوشانند: همولوژیِ همبافت ریپسِ گرافِ «چه کسی صدای چه کسی را می‌شنود» را حساب می‌کنیم. اینجا یک حسگر از کار افتاده، و حلقه‌ای از شش یال که هیچ مثلثی پُرش نمی‌کند جای شکاف را لو می‌دهد.'
 			),
 			cite: 'de Silva & Ghrist, Algebraic & Geometric Topology 7 (2007)'
 		},
@@ -21,20 +21,20 @@
 			key: 'patches',
 			title: t('The shape of image patches', 'شکلِ تکه‌های عکس'),
 			text: t(
-				'High-contrast 3×3 patches cut from photographs crowd around a circle of “edge” patches — one long H₁ bar. At finer settings three circles appear, and the evidence points to a Klein bottle that contains them.',
+				'High-contrast 3×3 patches cut from photographs crowd around a circle of “edge” patches: one long H₁ bar. At finer settings three circles appear, and the evidence points to a Klein bottle that contains them.',
 				isolateMath(
-					'تکه‌های ۳ در ۳ و پُرکنتراستی که از عکس‌ها بریده شده‌اند گرد دایره‌ای از تکه‌های «لبه‌دار» جمع می‌شوند: یک میلهٔ بلند در H₁. با تنظیم‌های ظریف‌تر سه دایره پیدا می‌شود و شواهد به بطری کلاینی اشاره می‌کنند که هر سه را در بر دارد.'
+					'تکه‌های ۳×۳ و پُرکنتراستِ عکس‌ها دورِ دایره‌ای از تکه‌های «لبه‌دار» جمع می‌شوند: یک میلهٔ بلند در H₁. دقیق‌تر که نگاه کنیم سه دایره پیدا می‌شود، و همه‌چیز به بطری کلاینی اشاره می‌کند که هر سه در آن جا دارند.'
 				)
 			),
 			cite: 'Carlsson, Ishkhanov, de Silva & Zomorodian, Int. J. Computer Vision 76 (2008)'
 		},
 		{
 			key: 'evolution',
-			title: t('Loops in the tree of life', 'طوقه در درخت زندگی'),
+			title: t('Loops in the tree of life', 'حلقه در درخت زندگی'),
 			text: t(
-				'Descent from a single parent draws a tree, and a tree has no loops. Persistent H₁ in genetic-distance data signals reassortment and recombination, where lineages swap genes.',
+				'Descent from a single parent draws a tree, and a tree has no loops. So persistent H₁ in genetic-distance data is a sign that lineages have swapped genes: biologists speak of reassortment and recombination.',
 				isolateMath(
-					'تبار بردن از یک والد نقش یک درخت را می‌کشد و درخت طوقه ندارد. وقتی در داده‌های فاصلهٔ ژنتیکی H₁ پایا دیده می‌شود، نشانهٔ بازآرایی و نوترکیبی است، یعنی جایی که دودمان‌ها با هم ژن مبادله کرده‌اند.'
+					'اگر هر موجود فقط یک والد داشته باشد، شجره‌نامه یک درخت است و درخت حلقه ندارد. پس اگر در داده‌های فاصلهٔ ژنتیکی H₁ پایا ببینیم، یعنی بعضی شاخه‌ها با هم ژن رد و بدل کرده‌اند. زیست‌شناس‌ها به آن بازآرایی و نوترکیبی می‌گویند.'
 				)
 			),
 			cite: 'Chan, Carlsson & Rabadán, PNAS 110 (2013)'
@@ -43,17 +43,17 @@
 			key: 'neurons',
 			title: t('Geometry in neural activity', 'هندسه در فعالیت مغز'),
 			text: t(
-				'From correlations between neurons alone, the Betti curves of the clique complexes they generate tell geometrically organised activity — such as hippocampal place cells — from random structure.',
-				'فقط از روی همبستگیِ میان نورون‌ها، منحنی‌های بتیِ همبافت‌های خوشه‌ای‌شان فعالیتی را که سامانی هندسی دارد، مانند فعالیت سلول‌های مکانِ هیپوکامپ، از ساختار تصادفی بازمی‌شناسد.'
+				'Join two neurons when their activity is strongly correlated, relax “strongly” step by step, and count the holes. The Betti curves tell activity organised by a geometry, such as that of the brain’s place cells, from random structure.',
+				'هر دو نورون را که فعالیتشان همبستگیِ شدیدی دارد به هم وصل کنید، بعد کم‌کم معنیِ «شدید» را آسان‌تر بگیرید و حفره‌ها را بشمارید. از روی منحنی‌های بتی می‌شود فهمید که پشتِ این فعالیت هندسه‌ای هست، مثل سلول‌های مکانِ مغز، یا فقط ساختاری تصادفی است.'
 			),
 			cite: 'Giusti, Pastalkova, Curto & Itskov, PNAS 112 (2015)'
 		},
 		{
 			key: 'glass',
-			title: t('Rings in glass', 'حلقه‌های درون شیشه'),
+			title: t('Rings in glass', 'حلقه‌های داخلِ شیشه'),
 			text: t(
-				'Atoms in an amorphous solid form rings on many scales. Persistence diagrams of atomic configurations separate liquid, glass and crystal, and reveal a hierarchy of ring structures.',
-				'اتم‌های یک جامدِ بی‌شکل در مقیاس‌های گوناگون حلقه می‌سازند. نمودارهای پایاییِ آرایش اتم‌ها مایع و شیشه و بلور را از هم جدا می‌کنند و سلسله‌مراتبی از حلقه‌ها را آشکار می‌سازند.'
+				'In glass the atoms form rings on many scales, with rings inside rings. Persistence diagrams of the positions of the atoms tell liquid, glass and crystal apart, and show how the rings are nested.',
+				'در شیشه، اتم‌ها در اندازه‌های مختلف حلقه می‌سازند، حلقه‌هایی داخلِ حلقه‌های دیگر. از روی نمودارهای پایاییِ جای اتم‌ها می‌شود مایع و شیشه و بلور را از هم تشخیص داد و دید که حلقه‌ها چطور تودرتو نشسته‌اند.'
 			),
 			cite: 'Hiraoka et al., PNAS 113 (2016)'
 		},
@@ -61,8 +61,8 @@
 			key: 'cosmos',
 			title: t('The cosmic web', 'شبکهٔ کیهانی'),
 			text: t(
-				'Galaxies gather in clusters, filaments and walls around enormous voids. In models of this web, persistent Betti numbers pick out every one of these features: as pieces, tunnels and voids.',
-				'کهکشان‌ها در خوشه‌ها و رشته‌ها و دیواره‌هایی گرد تهی‌جاهایی عظیم جمع شده‌اند. در مدل‌های این شبکه، عددهای بتیِ پایا تک‌تک این ویژگی‌ها را نشان می‌دهند: به‌صورت تکه، تونل و کاواک.'
+				'Galaxies gather in clusters, filaments and walls around enormous voids. In models of this web, persistent Betti numbers pick out each of these features, as pieces, tunnels and cavities.',
+				'کهکشان‌ها در خوشه‌ها و رشته‌ها و دیواره‌هایی دورِ فضاهای خالیِ عظیم جمع شده‌اند. در مدل‌های این شبکه، عددهای بتیِ پایا هر کدام از این‌ها را پیدا می‌کنند: یکی تکه است، یکی تونل، یکی محفظه.'
 			),
 			cite: 'Pranav et al., Monthly Notices of the RAS 465 (2017)'
 		}
@@ -72,7 +72,7 @@
 <div class="gallery">
 	{#each cards as c (c.key)}
 		<article class="card">
-			<svg viewBox="0 0 200 124" class="art" role="img" aria-label={t(`Schematic illustration: ${c.title}`, `طرحی نمادین: ${c.title}`)}>
+			<svg viewBox="0 0 200 124" class="art" role="img" aria-label={t(`Schematic illustration: ${c.title}`, `طرحِ کلی: ${c.title}`)}>
 				{#if c.key === 'sensors'}
 					<mask id="{uid}-free" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="124">
 						<rect width="200" height="124" fill="white" />

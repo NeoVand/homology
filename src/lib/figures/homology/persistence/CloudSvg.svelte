@@ -34,7 +34,7 @@
 		labelSize = 16,
 		clip = false,
 		maxHeight = 380,
-		label = t('Points with discs around them', 'نقطه‌هایی با قرص‌هایی دورشان'),
+		label = t('Points with disks around them', 'چند نقطه، با قرص‌هایی دورشان'),
 		overlay
 	}: {
 		pts: Pt[];
@@ -63,7 +63,7 @@
 		pointRadius?: number;
 		/** font size of the point labels, in viewBox units */
 		labelSize?: number;
-		/** hide whatever spills outside the box (big discs) */
+		/** hide whatever spills outside the box (big disks) */
 		clip?: boolean;
 		maxHeight?: number;
 		label?: string;
@@ -235,7 +235,7 @@
 			class:grab={draggable}
 			role={draggable ? 'button' : undefined}
 			tabindex={draggable ? 0 : undefined}
-			aria-label={draggable ? t(`point ${i}: drag it, or focus it and use the arrow keys`, `نقطهٔ ${num(i)}: آن را بکشید، یا انتخابش کنید و کلیدهای جهت‌نما را بزنید`) : undefined}
+			aria-label={draggable ? t(`point ${i}: drag it, or focus it and use the arrow keys`, `نقطهٔ ${num(i)}: آن را بکشید، یا انتخابش کنید و کلیدهای پیکان را بزنید`) : undefined}
 			onpointerdown={(e) => down(e, i)}
 			onkeydown={(e) => key(e, i)}
 		/>

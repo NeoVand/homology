@@ -6,7 +6,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'point-cloud',
 		term: 'Point cloud',
-		def: 'A finite set of points \\(P = \\set{p_1, \\dots, p_n}\\) in some space \\(\\R^d\\), together with the distances between them — the typical shape of data in topological data analysis.',
+		def: 'A finite set of points \\(P = \\set{p_1, \\dots, p_n}\\) in some space \\(\\R^d\\), together with the distances between them. Data usually come to topological data analysis in this form.',
 		chapter,
 		anchor: 'point-clouds',
 		see: ['union-of-balls', 'vietoris-rips-complex']
@@ -30,7 +30,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'good-cover',
 		term: 'Good cover',
-		def: 'A family of sets in which every nonempty intersection of some of the sets is contractible — for example, any finite family of convex sets in \\(\\R^d\\), such as balls. The nerve theorem applies to good covers by open sets, and to finite families of closed convex sets.',
+		def: 'A family of sets in which every nonempty intersection of some of the sets is contractible. An example is any finite family of convex sets in \\(\\R^d\\), such as balls. The nerve theorem applies to good covers by open sets, and to finite families of closed convex sets.',
 		chapter,
 		anchor: 'thm-nerve',
 		see: ['nerve-theorem']
@@ -70,7 +70,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'filtration',
 		term: 'Filtration',
-		def: 'A nested family of subcomplexes \\(K_r \\subseteq K_s\\) (for \\(r \\le s\\)) of a simplicial complex — a “film” of growing complexes, such as the Vietoris–Rips complexes of a point cloud as the radius grows.',
+		def: 'A nested family of subcomplexes \\(K_r \\subseteq K_s\\) (for \\(r \\le s\\)) of a simplicial complex. Picture a film in which a complex grows: for instance the Vietoris–Rips complexes of a point cloud as the radius grows.',
 		chapter,
 		anchor: 'def-filtration',
 		see: ['entrance-time', 'persistent-homology']
@@ -118,7 +118,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'persistence-diagram',
 		term: 'Persistence diagram',
-		def: 'The barcode drawn as points \\((b, d)\\) in the plane — birth across, death up. All points lie above the diagonal; points far from it are long-lived, points near it short-lived.',
+		def: 'The barcode drawn as points \\((b, d)\\) in the plane, birth across and death up. All points lie above the diagonal. Points far from it are long-lived, points near it short-lived.',
 		chapter,
 		anchor: 'def-barcode',
 		see: ['barcode', 'bottleneck-distance']
@@ -166,7 +166,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'low-of-a-column',
 		term: 'Low of a column',
-		def: '\\(\\mathrm{low}(j)\\) is the row index of the lowest nonzero entry of column \\(j\\) of a matrix; for a filtration boundary matrix, the most recently added face in the boundary of the \\(j\\)-th simplex.',
+		def: '\\(\\mathrm{low}(j)\\) is the row of the lowest nonzero entry in column \\(j\\) of a matrix. In a filtration boundary matrix this row belongs to the youngest simplex in the boundary that the column describes, the one that arrived last.',
 		chapter,
 		anchor: 'def-reduction',
 		see: ['reduction-algorithm']

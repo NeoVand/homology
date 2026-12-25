@@ -57,11 +57,11 @@
 	const shortOnes = $derived(B.bars.filter((b) => b.dim === 1 && toDiagonal([b.birth, b.death]) <= delta).length);
 	const note = $derived.by(() => {
 		const long = longest.toFixed(2);
-		const first = t(`Longest loop now lives for ${long}`, `عمرِ بلندترین طوقه حالا ${num(+long)} است`);
+		const first = t(`The longest-lived loop now lives for ${long}`, `پرعمرترین حلقه حالا ${num(+long)} عمر می‌کند`);
 		if (shortOnes === 0) return `${first}.`;
 		return t(
-			`${first} · ${shortOnes} short loop${shortOnes === 1 ? '' : 's'} inside the pink band (allowed to appear or vanish).`,
-			`${first} · ${num(shortOnes)} طوقهٔ کوتاه درون نوار صورتی (اجازه دارند پیدا یا ناپدید شوند).`
+			`${first} · ${shortOnes} short loop${shortOnes === 1 ? '' : 's'} inside the rose band (allowed to appear or vanish).`,
+			`${first} · ${num(shortOnes)} حلقهٔ کم‌عمر داخلِ نوارِ صورتی (این‌ها اجازه دارند پیدا یا ناپدید شوند).`
 		);
 	});
 </script>
@@ -69,8 +69,8 @@
 <div class="st">
 	<div class="grid">
 		<div class="cloud">
-			<div class="ptitle ui">{t('The points, before (rings) and after (dots)', 'نقطه‌ها، پیش (حلقه) و پس از جابه‌جایی (نقطه)')}</div>
-			<CloudSvg pts={moved} {box} ghost={base} maxHeight={300} pointRadius={4} label={t('The original points as rings and the jiggled points as dots', 'جای نخستِ نقطه‌ها با حلقه و جای تازه‌شان با نقطه نشان داده شده است')}>
+			<div class="ptitle ui">{t('The points, before (rings) and after (dots)', 'نقطه‌ها، قبل (توخالی) و بعد (توپُر)')}</div>
+			<CloudSvg pts={moved} {box} ghost={base} maxHeight={300} pointRadius={4} label={t('The original points as rings and the jiggled points as dots', 'دایره‌های توخالی جای اولِ نقطه‌ها را نشان می‌دهند و نقطه‌های توپُر جای تازه‌شان را')}>
 				{#snippet overlay(X, Y)}
 					{#each base as p, i (i)}
 						<line x1={X(p[0])} y1={Y(p[1])} x2={X(moved[i][0])} y2={Y(moved[i][1])} class="move" />
@@ -79,7 +79,7 @@
 			</CloudSvg>
 		</div>
 		<div class="dgm">
-			<div class="ptitle ui">{t('Diagrams, before (hollow) and after (solid)', 'نمودارها، پیش (توخالی) و پس از جابه‌جایی (توپُر)')}</div>
+			<div class="ptitle ui">{t('Diagrams, before (hollow) and after (solid)', 'نمودارها، قبل (توخالی) و بعد (توپُر)')}</div>
 			<Diagram {points} max={MAX} {ghost} {matching} boxes={showBoxes ? delta : 0} band={showBoxes ? delta : 0} maxSize={300} />
 		</div>
 	</div>
@@ -101,8 +101,8 @@
 		<div class="sl">
 			<Slider bind:value={delta} min={0} max={0.3} step={0.005} label={t('Noise: every point moves by at most δ', isolateMath('نویز: هر نقطه حداکثر به اندازهٔ δ جابه‌جا می‌شود'))} format={(v) => v.toFixed(2)} />
 		</div>
-		<Button variant="ghost" icon={ShuffleIcon} onclick={() => seed++}>{t('New noise', 'نویز تازه')}</Button>
-		<Toggle bind:checked={showBoxes} label={t('Boxes and band', 'کادرها و نوار')} />
+		<Button variant="ghost" icon={ShuffleIcon} onclick={() => seed++}>{t('New noise', 'نویزِ تازه')}</Button>
+		<Toggle bind:checked={showBoxes} label={t('Boxes and band', 'خانه‌ها و نوار')} />
 	</div>
 </div>
 
