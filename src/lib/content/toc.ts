@@ -362,8 +362,8 @@ const source: Part[] = [
 				subtitle: 'When geometry knows topology',
 				blurb:
 					'Vector bundles and their twisting, the hairy ball theorem, Gauss–Bonnet, Euler and Chern classes, magnetic monopoles and topological matter.',
-				prereqs: ['cohomology/de-rham', 'cohomology/poincare-duality'],
-				minutes: 50
+				prereqs: ['cohomology/de-rham', 'cohomology/poincare-duality', 'cohomology/sheaves'],
+				minutes: 60
 			}
 		]
 	},
