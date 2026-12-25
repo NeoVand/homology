@@ -32,6 +32,7 @@
 	import MobiusDouble from '$lib/figures/homology/exact-sequences/MobiusDouble.svelte';
 	import RimWalk from '$lib/figures/homology/exact-sequences/RimWalk.svelte';
 	import CellularCalc from '$lib/figures/homology/exact-sequences/CellularCalc.svelte';
+	import ComplexTimes from '$lib/figures/homology/exact-sequences/ComplexTimes.svelte';
 </script>
 
 <Epigraph author="Allen Hatcher" source="Algebraic Topology (2002), Chapter 2"
@@ -851,16 +852,52 @@
 	So \(\RP^3\) has \(H_3\cong\Z\): it is orientable, like every odd-dimensional projective space. With \(\Z/2\) coefficients every \(d_k\) becomes \(0\), and \(H_k(\RP^n;\Z/2)\cong\Z/2\) for every \(0\le k\le n\). Try both in the second mode of the calculator.
 </p>
 
-<h3>Complex projective space</h3>
+<h3 id="complex-numbers">Points you can multiply: the complex numbers</h3>
 <p>
-	The complex projective space \(\CP^n\) is built in the same way, with the complex numbers \(\C\) in place of the real ones. In case you have not met them: a complex number \(x + iy\) is a point \((x,y)\) of the plane, and the rule \(i^2 = -1\) lets us add, multiply and divide such points like ordinary numbers. We need nothing more. A <em>complex line</em> through the origin of \(\C^{n+1}\) consists of all complex multiples of one nonzero vector \((z_0,\dots,z_n)\), and \(\CP^n\) is the set of these lines, a space of \(2n\) real dimensions.
+	One more family of spaces is waiting, and it is built from numbers you may not have met. Two points of the plane can be <Ref to="prelude/toolkit" hash="adding-points">added</Ref>: \((2,1) + (1,3) = (3,4)\), one walk after the other. Can they also be multiplied, and give a point again? They can, and in a way that keeps all the usual rules of arithmetic.
 </p>
 <p>
-	A line that contains a vector with \(z_n\ne0\) contains just one with \(z_n = 1\): divide by \(z_n\). So these lines form a copy of \(\C^n\), the inside of a cell of dimension \(2n\). The other lines have \(z_n = 0\) throughout; they lie in \(\C^n\) and form \(\CP^{n-1}\). Repeat, and \(\CP^n\) has one cell in each <em>even</em> dimension \(0,2,4,\dots,2n\), and no others. No two cells sit in adjacent dimensions, so every boundary map is zero, and
+	Write the point \((x,y)\) as \(x + iy\). So \(1\) is the point \((1,0)\), \(i\) is the point \((0,1)\), and the ordinary numbers lie along the level axis. A point written like this is called a <dfn>complex number</dfn>, and the plane, with its points used in this way, is written \(\C\). To multiply, <Ref to="prelude/toolkit" hash="brackets">open the brackets</Ref> as you always do, with one extra rule: \(i\cdot i = -1\). For example,
+</p>
+\[ (1+i)(2+i) = 2 + i + 2i + i\cdot i = 1 + 3i. \]
+<p>
+	A number whose square is negative? On the number line <Ref to="prelude/toolkit" hash="squares-are-not-negative">there is none</Ref>. But now we are in the plane, where multiplying is a movement. Multiply every point by \(i\): \(x + iy\) goes to \(ix - y\), that is, the point \((x,y)\) goes to \((-y,x)\). This is a <Ref to="prelude/toolkit" hash="dot-product">quarter turn</Ref> anticlockwise about \(0\). Do it twice and you have made half a turn, which carries every point to the opposite one, and \(1\) to \(-1\). That is all the rule \(i\cdot i = -1\) says.
+</p>
+<p>
+	And multiplying by some other number \(z\)? It takes \(1\) to \(z\), and it takes \(i\) to \(iz\), a quarter turn further on and just as far from \(0\). Since products open like brackets, all the squares of the grid go along with these two. So the whole plane turns, and it is stretched alike in every direction.
+</p>
+
+<Figure num="3.6.12" title="Multiplying turns and stretches" hint="Drag z and w · multiply · try the other two settings">
+	<ComplexTimes />
+	{#snippet caption()}
+		Multiplying by \(z\) turns the plane about \(0\) and stretches it, so that \(1\) lands on \(z\). Every other point goes along, and the thin triangle keeps its shape. In the second setting \(z\) is multiplied by itself: the angle is doubled. In the third it is multiplied by the number that brings it back to \(1\).
+	{/snippet}
+</Figure>
+
+<p>
+	There is one rule to remember. To multiply two complex numbers, <strong>multiply their distances from \(0\) and add their angles</strong>. The distance of \(z = x + iy\) from \(0\) is written \(\abs z\), and by <Ref to="prelude/toolkit" hash="distance">Pythagoras</Ref> \(\abs z^2 = x^2 + y^2\). Take \((1+i)^2 = 1 + 2i - 1 = 2i\): the angle has gone from \(45^\circ\) to \(90^\circ\), and the distance from \(\sqrt2\) to \(2\).
+</p>
+<p>
+	We can divide, too. To undo a multiplication by \(z\), turn back by the same angle and shrink where \(z\) stretched. The mirror image \(\bar z = x - iy\) of \(z\) in the level axis (read “\(z\) bar”) has the opposite angle, and \(z\bar z = (x+iy)(x-iy) = x^2 + y^2 = \abs z^2\). So
+</p>
+\[ \frac1z = \frac{\bar z}{\abs z^2}, \qquad \frac1{1+i} = \frac{1-i}{2}, \]
+<p>
+	and every complex number except \(0\) has a reciprocal. In the language of <Ref to="foundations/linear-algebra" />, \(\C\) is a <Term t="field">field</Term>, so there are vector spaces over it: \(\C^2\) consists of all pairs \((z_0, z_1)\) of complex numbers. Such a pair has four real coordinates, and \(\abs{z_0}^2 + \abs{z_1}^2 = 1\) is the equation of the sphere \(S^3\).
+</p>
+
+<h3>Complex projective space</h3>
+<p>
+	The complex projective space \(\CP^n\) is built in the same way as \(\RP^n\), with \(\C\) in place of \(\R\). A <em>complex line</em> through the origin of \(\C^{n+1}\) consists of all complex multiples of one nonzero vector \((z_0,\dots,z_n)\), and \(\CP^n\) is the set of these lines, a space of \(2n\) real dimensions.
+</p>
+<p>
+	Begin with \(n = 1\). If \(z_1 \ne 0\), the line of \((z_0, z_1)\) also contains \((z_0/z_1,\ 1)\). So it is known by one complex number, the ratio \(z_0/z_1\), and every complex number occurs as such a ratio. That is a whole plane of lines. Only one line is missing, the one with \(z_1 = 0\), and it is approached when the ratio grows beyond all bounds. So \(\CP^1\) is the plane \(\C\) with one point added at infinity, and by <Ref to="topology/manifolds" hash="stereographic">stereographic projection</Ref> that is a sphere.
+</p>
+<p>
+	The same works for every \(n\). A line that contains a vector with \(z_n\ne0\) contains just one with \(z_n = 1\): divide by \(z_n\). So these lines form a copy of \(\C^n\), the inside of a cell of dimension \(2n\). The other lines have \(z_n = 0\) throughout; they lie in \(\C^n\) and form \(\CP^{n-1}\). Repeat, and \(\CP^n\) has one cell in each <em>even</em> dimension \(0,2,4,\dots,2n\), and no others. No two cells sit in adjacent dimensions, so every boundary map is zero, and
 </p>
 \[ H_{2k}(\CP^n)\cong\Z\ \ (0\le k\le n),\qquad H_{\text{odd}}(\CP^n) = 0, \]
 <p>
-	with no computation at all. For \(n = 1\) this is a sphere: \(\CP^1\) is the plane \(\C\) with one point added at infinity.
+	with no computation at all. For \(n = 1\) these are the groups of the sphere, as they should be.
 </p>
 <p>
 	Now look at \(\CP^2\), with its three groups \(\Z\) in degrees \(0\), \(2\) and \(4\). The wedge \(S^2\vee S^4\) has the same three. Yet the two spaces are different, and nothing in this chapter can tell. The cup product of <Ref to="cohomology/cup-product" /> can.
@@ -883,6 +920,23 @@
 		</p>
 		<p>(b) By the rank rule, \(3 - \rank B + 2 = 0\), so \(\rank B = 5\).</p>
 		<p>(c) Exactness would make \(\Z/2\to\Z\) injective. But a homomorphism sends the element of order \(2\) to an element \(x\) with \(2x = 0\), and in \(\Z\) only \(x = 0\) qualifies. So the map is zero, which is not injective.</p>
+	{/snippet}
+</Exercise>
+
+<Exercise level={1} title="Numbers that turn">
+	<p>
+		(a) Work out \((2+i)(1+2i)\), and check the answer with distances and angles. (b) Find \(\frac1i\) and \(\frac1{3+4i}\). (c) Which complex number turns the plane by \(45^\circ\) without stretching it? What is its eighth power?
+	</p>
+	{#snippet solution()}
+		<p>
+			(a) \(2 + 4i + i + 2\,i\cdot i = 5i\). Both factors are at distance \(\sqrt5\) from \(0\), and \(\sqrt5\cdot\sqrt5 = 5\). The points \((2,1)\) and \((1,2)\) are mirror images in the diagonal, so their angles add up to \(90^\circ\).
+		</p>
+		<p>
+			(b) \(\frac1i = -i\), since \(i\cdot(-i) = 1\): a quarter turn back undoes a quarter turn. And \(\frac1{3+4i} = \frac{3-4i}{25}\), because \(\abs{3+4i}^2 = 9+16 = 25\).
+		</p>
+		<p>
+			(c) The point of the unit circle at \(45^\circ\), which is \(\frac{1+i}{\sqrt2}\). Eight turns of \(45^\circ\) make one whole turn, so its eighth power is \(1\).
+		</p>
 	{/snippet}
 </Exercise>
 

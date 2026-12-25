@@ -840,28 +840,15 @@
 <h3 id="complex-numbers">Points you can multiply: the complex numbers</h3>
 
 <p>
-	The first case, and a good part of the next chapter, uses <dfn>complex numbers</dfn>. If you know them, skip ahead to the square
-	roots. If you have never met them, here is all you will need. A complex number is a point of the plane, treated as a number.
-	The point \((x, y)\) is written \(x + iy\). So \(1\) is the point \((1, 0)\), \(i\) is the point \((0, 1)\), and the ordinary
-	numbers lie along the horizontal axis. The plane, with its points used in this way, is written \(\C\).
+	The first case, and a good part of the next chapter, uses the <Ref to="homology/exact-sequences" hash="complex-numbers">complex numbers</Ref> we met when we built \(\CP^n\). In short: a complex number is a point of the plane, treated as a number. The point \((x, y)\) is written \(x + iy\), and the plane, with its points used in this way, is written \(\C\).
 </p>
 
 <p>
-	Complex numbers add like arrows: \((2 + i) + (1 + 3i) = 3 + 4i\). To multiply them, open the brackets as you always do, with one
-	extra rule: \(i\cdot i = -1\). For example \((2 + i)(1 + 3i) = 2 + 6i + i + 3\,i\cdot i = -1 + 7i\).
+	Complex numbers add like arrows, and to multiply them you open the brackets and use \(i\cdot i = -1\). Multiplying by \(i\) is a quarter turn of the plane about \(0\), anticlockwise, which takes \((x, y)\) to \((-y, x)\). Two quarter turns take \(1\) to \(-1\), and that is all the rule says.
 </p>
 
 <p>
-	A number whose square is negative? Look at what multiplying by \(i\) does to the plane. It takes \(x + iy\) to \(ix - y\), that is,
-	the point \((x, y)\) to the point \((-y, x)\). This is a quarter turn anticlockwise about \(0\). Do it twice and you have made half
-	a turn, which carries every point to the opposite one, and \(1\) to \(-1\). That is all the rule \(i\cdot i = -1\) says.
-</p>
-
-<p>
-	Other points of the unit circle turn the plane too, each by its own angle. You know from <Ref
-		to="topology/spaces"
-		hash="cos-and-sin"
-	/> that the point at angle \(\theta\) on the unit circle is \((\cos\theta, \sin\theta)\). As a complex number it is written
+	Other points of the unit circle turn the plane too, each by its own angle. You know from <Ref to="prelude/toolkit" hash="cos-and-sin">the walk round the circle</Ref> that the point at angle \(\theta\) on the unit circle is \((\cos\theta, \sin\theta)\). As a complex number it is written
 	\[ e^{i\theta} = \cos\theta + i\sin\theta. \]
 	For us, \(e^{i\theta}\) is only a name for this point: \(e^{i\pi/2} = i\), \(e^{i\pi} = -1\), and \(e^{2\pi i} = 1\), since a full
 	turn brings you home. Multiplying by \(e^{i\theta}\) carries \(1\) to \(e^{i\theta}\), and \(i\) to the point a quarter turn
@@ -875,7 +862,7 @@
 
 <p>
 	Finally, a point \(z \neq 0\) at distance \(r\) from \(0\), in the direction \(\theta\), is a point of the unit circle stretched
-	\(r\) times: \(z = r e^{i\theta}\). Hence the one rule to remember. To multiply two complex numbers, <strong>multiply the
+	\(r\) times: \(z = r e^{i\theta}\). That is why the rule for multiplying is so short. To multiply two complex numbers, <strong>multiply the
 	distances from \(0\) and add the angles</strong>.
 </p>
 
