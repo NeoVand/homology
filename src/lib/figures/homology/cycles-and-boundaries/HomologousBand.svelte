@@ -109,7 +109,7 @@
 		camera={{ position: [0, 2.1, 6.4], fov: 38 }}
 		label={t(
 			'A transparent straw (an open cylinder) with two gold loops around it, A near the bottom and B higher up, and the band of straw between them shaded teal.',
-			'یک نیِ شفاف (استوانه‌ای دو سر باز) با دو طوقهٔ طلایی به دورش، A نزدیک پایین و B بالاتر؛ نوارِ میانشان فیروزه‌ای است.'
+			'یک نیِ شفاف (استوانه‌ای که دو سرش باز است) با دو حلقهٔ طلایی دورش، A نزدیکِ پایین و B بالاتر؛ نوارِ بینشان فیروزه‌ای است.'
 		)}
 	/>
 
@@ -118,8 +118,8 @@
 			{#if atTop}
 				<span class="badge teal">{t('two ends, one hole', 'دو سر، یک حفره')}</span>
 				{#if isFa()}
-					حالا <TeX tex="B" /> خودِ سرِ بالاییِ نی است. اگر <TeX tex="A" /> را هم تا پایین ببرید، <b>دو سرِ</b> نی با هم لبهٔ همهٔ دیواره‌اند: یک حفره، که از دو
-					سر دیده می‌شود.
+					حالا <TeX tex="B" /> خودِ سرِ بالاییِ نی است. در ذهنتان <TeX tex="A" /> را هم تا پایین ببرید: <b>دو سرِ</b> نی با هم لبهٔ کلِ دیواره‌اند، یعنی یک حفره که
+					از دو سر دیده می‌شود.
 				{:else}
 					<TeX tex="B" /> is now the top end of the straw. Slide <TeX tex="A" /> to the bottom in your mind, and the two <b>ends</b> together are the rim of
 					the whole wall: one hole, seen from two ends.
@@ -127,7 +127,7 @@
 			{:else}
 				<span class="badge gold"><TeX tex={String.raw`A \sim B`} /></span>
 				{#if isFa()}
-					هیچ‌کدام از دو طوقه به‌تنهایی مرزِ چیزی روی نی نیست. اما با هم درست لبهٔ نوار فیروزه‌ای‌اند:
+					هیچ‌کدام از این دو حلقه به‌تنهایی مرزِ چیزی روی نی نیست. ولی دو تایی با هم لبهٔ کاملِ نوارِ فیروزه‌ای‌اند:
 					<TeX tex={String.raw`\cyc{A} + \cyc{B}`} /> <span class="b">لبهٔ نوار</span> است. پس <TeX tex="A" /> و <TeX tex="B" /> <b>همولوگ</b>‌اند.
 				{:else}
 					Neither loop bounds anything on the straw. But together they are the whole rim of the teal band:
@@ -145,12 +145,12 @@
 			max={0.97}
 			loop
 			duration={4}
-			from={t('near A', 'نزدیک A')}
+			from={t('near A', 'نزدیکِ A')}
 			to={t('the top', 'سرِ بالا')}
-			label={t('Sliding loop B along the straw', 'لغزاندن طوقهٔ B در طول نی')}
+			label={t('Sliding loop B along the straw', 'سُر دادنِ حلقهٔ B در طول نی')}
 		/>
-		<Toggle bind:checked={wiggly} label={t('Wiggle B', 'موج انداختن در B')} />
-		<Toggle bind:checked={showBand} label={t('Shade the band', 'رنگ کردن نوار')} />
+		<Toggle bind:checked={wiggly} label={t('Wiggle B', 'به B موج بدهید')} />
+		<Toggle bind:checked={showBand} label={t('Shade the band', 'نوار را رنگ کنید')} />
 	</Controls>
 </div>
 

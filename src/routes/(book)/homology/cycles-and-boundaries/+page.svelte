@@ -35,36 +35,37 @@
 <Epigraph author="Robert Ghrist" source="Barcodes: The Persistent Topology of Data (2008)">…a hole is a hole no matter how fragile or fine.</Epigraph>
 
 <p class="lead">
-	Ever since the first page of this book we have been promising that homology “counts holes”. It is time to make good on that promise — and the
-	first thing to admit is that nobody has yet told you what a hole is. That is not an oversight. It is the whole difficulty, and the way round it is the
-	idea on which this entire part of the book rests.
+	The Prelude gave you a slogan: <em>a hole is a loop that does not bound</em>. A slogan is easy to nod at. Now try to use it. How many holes does a T-shirt
+	have? It has four openings, and the answer is not four. To count holes, and to be sure of the count, we need to know what may be called a loop, what it
+	means for a loop to bound, and when two different loops have found the same hole. This chapter answers all three questions with pictures and a pencil.
 </p>
 
 <p>
 	A hole is a strange kind of object: it is made of nothing. You cannot pick one up or weigh it. You know it is there only because of what surrounds it. So
 	instead of pointing at holes, we will look at the <em>loops</em> that go around them, and ask one question of every loop: <em>is it the edge of
 		something?</em> Draw a loop in pencil on a sheet of paper, and it is the edge of the patch of paper inside it. Now draw a loop on a flat metal washer,
-	running once around the middle. The patch it ought to enclose has a piece missing — the hole itself — so the loop is the edge of no piece of the washer. A
+	running once around the middle. The patch it ought to enclose has a piece missing, the hole itself, so the loop is the edge of no piece of the washer. A
 	loop that is the edge of nothing is our witness that a hole is there.
 </p>
 
 <Ahead>
 	<p>
-		This chapter builds the central picture of homology with nothing but drawings and counting: <strong>cycles</strong> (closed loops),
-		<strong>boundaries</strong> (loops that are the edge of something filled in), and <strong>holes</strong> (cycles that are not boundaries). The next two
-		chapters turn the picture into algebra. <Ref to="homology/chains" /> makes “the edge of” into a precise operation, the boundary operator
-		\(\partial\); <Ref to="homology/homology-groups" /> defines the homology groups \(H_k\), which count holes exactly. Every definition there is a careful
-		restatement of something you will see and play with here — so time spent on these pictures is time saved later.
+		This chapter draws the central picture of homology: <strong>cycles</strong> (closed loops), <strong>boundaries</strong> (loops that are the edge of
+		something filled in), and <strong>holes</strong> (cycles that are not boundaries). The next two chapters turn the picture into algebra.
+		<Ref to="homology/chains" /> makes “the edge of” into an operation you can calculate with, the boundary operator \(\partial\), and
+		<Ref to="homology/homology-groups" /> uses it to define the homology groups \(H_k\). Every definition there restates, in symbols, something you will see
+		and play with here.
 	</p>
 </Ahead>
 
 <h2 id="what-is-a-hole">What is a hole, really?</h2>
 
 <p>
-	Back in <Ref to="prelude/shape-of-a-question" /> we asked a question that sounds childish and is not: how many holes does a drinking straw have? In 2021
-	the mathematician David Richeson opened an article in <em>Quanta Magazine</em> with it, alongside two other famous argument-starters: is Pluto a planet,
-	and is a hot dog a sandwich? The first two, he noted, have people arguing yes or no. The straw question is worse: it produces confident answers of two,
-	one, and even zero. Now we are ready to settle it.
+	Back in <Ref to="prelude/shape-of-a-question" /> we asked a question that sounds childish and is not: how many holes does a drinking straw have? The
+	mathematician David Richeson opened a 2021 article in <em>Quanta Magazine</em> with it, alongside two other famous argument-starters: is Pluto a planet,
+	and is a hot dog a sandwich? Those two, he noted, have people arguing yes or no. The straw question is worse: it produces confident answers of two, one,
+	and even zero. The Prelude gave the verdict, one, by threading a necklace. In this chapter we find the reason, and the reason will work for shapes that no
+	necklace can reach.
 </p>
 
 <p>Each answer has a reasonable story behind it.</p>
@@ -82,15 +83,14 @@
 
 <p>
 	Nobody here is confused about the straw. They are disagreeing about the <em>word</em>. Everyday English uses “hole” for several different things: a dent
-	(the inside of a cup), a tunnel (through a bead), an opening (the neck of a shirt), a puncture (in a tyre), a cavity (a bubble in bread). A word that
-	means five things cannot be counted.
+	(a hole in the road), a tunnel (through a bead), an opening (the neck of a shirt), a puncture (in a tyre), a cavity (a bubble in bread). You cannot count
+	with a word that means five things.
 </p>
 
 <p>
-	Topologists side with the “one” camp, and they have a way to make the answer precise. Bernhard Riemann, in the 1850s, counted holes by <em>cutting</em>:
-	how many cuts can you make, each running from an edge to an edge, without the object falling into two pieces? <Cite k="riemann1857" /> Slit a straw from
-	end to end and it opens into a flat sheet, still in one piece; any second cut across the sheet splits it. One cut, so one hole. Richeson’s article puts the
-	payoff memorably:
+	Topologists side with the “one” camp, and they can say why. Bernhard Riemann, in the 1850s, counted holes by <em>cutting</em>: how many cuts can you make,
+	each running from an edge to an edge, without the object falling into two pieces? <Cite k="riemann1857" /> Slit a straw from end to end and it opens into
+	a flat sheet, still in one piece; any second cut across the sheet splits it. One cut, so one hole. Richeson’s article puts the payoff memorably:
 </p>
 
 <blockquote>
@@ -99,54 +99,53 @@
 </blockquote>
 
 <p>
-	By the end of this chapter you will be able to say how many each has — three for the shirt, two for the trousers — and, more interestingly, why the
-	shirt’s <em>four</em> openings make only three holes (Figure 3.1.8 lets you check).
+	By the end of this chapter you will be able to say how many each has (three for the shirt, two for the trousers) and, more interestingly, why the
+	shirt’s <em>four</em> openings make only three holes. Figures 3.1.8 and 3.1.9 let you check it by hand.
 </p>
 
 <KeyIdea>
 	<p>
 		“Hole” is the word we want to explain; “loop” and “edge of” are words we can make exact. So we will never point at a hole. We will point at
-		<strong>loops</strong> — and, in higher dimensions, at closed surfaces — and ask of each one whether it is the edge of something. The holes will reveal
+		<strong>loops</strong> (and, in higher dimensions, at closed surfaces) and ask of each one whether it is the edge of something. The holes will reveal
 		themselves as the loops that are the edge of nothing.
 	</p>
 </KeyIdea>
 
 <p>
 	To make “is it the edge of something?” into a question with a definite answer, we need shapes made of definite pieces. So we start where everything is as
-	simple as possible: with graphs, which are shapes built from dots and lines and nothing else.
+	simple as possible: with graphs, which are built from dots and lines and nothing else.
 </p>
 
 <h2 id="loops-in-a-graph">Loops in a graph</h2>
 
 <p>
-	A <dfn>graph</dfn> is a collection of dots, called <dfn>vertices</dfn>, together with lines, called <dfn>edges</dfn>, each joining two different vertices.
-	In the language of <Ref to="topology/simplicial-complexes" />, a graph is a
-	<Term t="simplicial-complex">simplicial complex</Term> with only vertices and edges: no triangles, nothing filled in. The graph we will play with is a little
+	You met graphs at the end of the last chapter. A <dfn>graph</dfn> is a collection of dots, called <dfn>vertices</dfn>, together with lines, called
+	<dfn>edges</dfn>, each joining two different vertices. In the language of <Ref to="topology/simplicial-complexes" />, it is a
+	<Term t="simplicial-complex">simplicial complex</Term> with only vertices and edges, and nothing filled in. The graph we will play with is a little
 	bow-tie with an arch on top, with eight vertices \(a, b, \dots, h\) and twelve edges. We name an edge by its two ends, so \(bc\) is the edge joining \(b\) and
 	\(c\).
 </p>
 
 <p>
-	A <dfn>closed walk</dfn> is what you would get by putting a pencil on a vertex, moving along edges, and stopping back where you started — for instance \(a
-	\to b \to c \to a\), which runs around one of the triangles. Closed walks are the obvious candidates for “loops”. But a walk carries baggage we do not want:
-	a starting point, a direction, and the freedom to wander back and forth along the same edge. The walks \(a \to b \to c \to a\) and \(b \to c \to a \to b\)
-	trace exactly the same loop, starting at different places. Allen Hatcher’s textbook describes what happens when you stop caring about where a loop starts:
-	“Thus loops become cycles, without a chosen basepoint.” <Cite k="hatcher2002" loc="p. 99" />
+	What should a loop in a graph be? Put a pencil on a vertex, move along edges, and stop back where you started: that is a <dfn>closed walk</dfn>. For
+	instance, \(a \to b \to c \to a\) runs around one of the triangles. But a walk carries baggage we do not want: a starting point, a direction, and the
+	freedom to wander back and forth along the same edge. The walks \(a \to b \to c \to a\) and \(b \to c \to a \to b\) trace the same loop and only start at
+	different places. A hole does not care where you begin to walk round it.
 </p>
 
 <p>
-	So let us throw away the baggage and remember only <em>which edges a loop uses</em>. In this chapter we will even forget how many times an edge is used and
-	in which direction — we record each edge as merely <em>in</em> or <em>out</em>. That is a deliberate simplification (the box “What counting mod 2 forgets”,
-	further on, is honest about what it costs), and it turns out to be exactly enough to count holes.
+	So let us throw away the baggage and remember only <em>which edges a loop uses</em>. We will even forget how many times an edge is used, and in which
+	direction: each edge is simply <em>in</em> or <em>out</em>. That is a deliberate simplification, and it has its price; the box “What counting mod 2
+	forgets”, further on, is honest about it. For counting the holes of every shape in this chapter it is enough.
 </p>
 
 <h3>The parity test</h3>
 
 <p>
-	Here is the key observation. Follow a closed walk that never reuses an edge, and watch any one vertex \(v\). Every time the walk arrives at \(v\) along one
-	edge, it leaves along another. Arrivals and departures come in pairs, so the walk uses an <em>even</em> number of the edges at \(v\): zero if it never
-	visits, two if it passes through once, four if it passes through twice, and so on. The starting vertex is no exception — the first departure pairs up
-	with the final arrival.
+	How can you tell from a mere set of edges that it closes up? Follow a closed walk that never reuses an edge, and watch any one vertex \(v\). Every time the
+	walk arrives at \(v\) along one edge, it leaves along another. Arrivals and departures come in pairs, so the walk uses an <em>even</em> number of the edges
+	at \(v\): zero if it never visits, two if it passes through once, four if it passes through twice, and so on. The starting vertex is no exception, because
+	the first departure pairs up with the final arrival.
 </p>
 
 <Definition id="def-cycle" title="Degree, and cycles in a graph">
@@ -161,64 +160,65 @@
 </Definition>
 
 <p>
-	Notice what this definition does <em>not</em> say. It does not ask for a walk, a starting point or a direction. It is a <strong>local</strong> test — you can
-	check it one vertex at a time, without ever looking at the whole loop — and yet it captures a <strong>global</strong> property, closedness. Try it.
+	Notice what this definition does <em>not</em> say. It does not ask for a walk, a starting point or a direction. It is a <strong>local</strong> test: you
+	can check it one vertex at a time, without ever looking at the whole loop. And yet it captures a <strong>global</strong> property, that the loop closes.
+	Try it.
 </p>
 
 <Figure num="3.1.1" title="The parity test" hint="Tap edges to select · add face rims">
 	<CycleExplorer />
 	{#snippet caption()}
-		Tap edges to choose a set \(S\). Vertices of odd degree — loose ends — glow red. When nothing glows, \(S\) is a cycle. Can you find a cycle that is
+		Tap edges to choose a set \(S\). Vertices of odd degree, the loose ends, glow red. When nothing glows, \(S\) is a cycle. Can you find a cycle that is
 		<em>not</em> a single circle? The “add a face rim” chips add the three or four edges around a face \(f_i\): watch what happens to an edge that is added
 		twice.
 	{/snippet}
 </Figure>
 
 <p>
-	A few things you may have discovered. A single edge is not a cycle: it has two loose ends, one at each end. A path \(a \to b \to d\) has loose ends
-	exactly at its two endpoints, \(a\) and \(d\) — the middle vertex \(b\) has degree 2. Close the path up with the edges \(dc\) and \(ca\) and the loose ends
-	vanish. And there are cycles that are not single circles: choose the rims of both diamonds (\(ab, bd, dc, ca\) and
-	\(de, eg, gf, fd\)) together. Every vertex has degree 2, except \(d\), which has degree 4 — even, so this “figure eight” passes the test.
+	A few things you may have discovered. A single edge is not a cycle: it has two loose ends, one at each end. A path \(a \to b \to d\) has loose ends at its
+	two endpoints, \(a\) and \(d\), and nowhere else, because the middle vertex \(b\) has degree 2. Close the path up with the edges \(dc\) and \(ca\) and the
+	loose ends vanish. And there are cycles that are not single circles: choose the rims of both diamonds (\(ab, bd, dc, ca\) and \(de, eg, gf, fd\)) together.
+	Every vertex on them has degree 2, except \(d\), which has degree 4. Four is even, so this “figure eight” passes the test.
 </p>
 
 <Question>
 	<p>Is the empty set of edges a cycle?</p>
 	<p>
-		Yes. In the empty set every vertex has degree \(0\), which is even. It is a perfectly good cycle — the <em>zero cycle</em> — and we will need it, just
-		as arithmetic needs the number \(0\).
+		Yes. In the empty set every vertex has degree \(0\), which is even. It is a perfectly good cycle, the <em>zero cycle</em>, and we will need it just as
+		arithmetic needs the number \(0\).
 	</p>
 </Question>
 
 <History title="The bridges of Königsberg">
 	<p>
-		The parity test is older than topology. In 1736 Leonhard Euler took up a puzzle from Königsberg: could anyone take a walk through the city crossing each
-		of its seven bridges exactly once? He replaced the city by four land masses joined by seven bridges and noticed that a walker who passes through a land
-		mass uses two of its bridges, one in and one out. So every land mass except the start and the finish must touch an even number of bridges, and a round
-		trip needs all of them even. In Königsberg the counts were \(5, 3, 3, 3\): all odd. No such walk exists, round trip or not <Cite k="euler1741" />.
-		Euler’s paper is often called the first paper of graph theory, and its central idea is exactly our test for being a cycle.
+		Leonhard Euler used the parity test before topology had a name. In 1736 he took up a puzzle from Königsberg: could anyone take a walk through the city
+		crossing each of its seven bridges once and only once? He replaced the city by four land masses joined by seven bridges and noticed that a walker who
+		passes through a land mass uses two of its bridges, one in and one out. So every land mass except the start and the finish must touch an even number of
+		bridges, and a round trip needs all of them even. In Königsberg the counts were \(5, 3, 3, 3\): all odd. No such walk exists, round trip or not
+		<Cite k="euler1741" />. Euler’s paper is often called the first paper of graph theory, and its central idea is our test for being a cycle.
 	</p>
 </History>
 
 <p>
-	Is the parity test too generous? Could some set of edges pass the test without being made of closed loops? No. Euler claimed, and Carl Hierholzer proved
-	(in a paper published in 1873, two years after his death), that every connected set of edges in which all degrees are even can be traced as a single
-	closed walk using each edge exactly once <Cite k="hierholzer1873" />; a modern proof takes half a page <Cite k="diestel2025" loc="Thm 1.8.1" />. So a
-	nonempty cycle in our sense is always a union of one or more closed walks with no edge repeated. The parity definition loses nothing.
+	Is the parity test too lax? Could some set of edges pass it without being made of closed loops? No. Euler claimed, and Carl Hierholzer proved (in a paper
+	published in 1873, two years after his death), that every connected set of edges in which all degrees are even can be traced as a single closed walk using
+	each edge once <Cite k="hierholzer1873" />; a modern proof takes half a page <Cite k="diestel2025" loc="Thm 1.8.1" />. So a nonempty cycle in our sense is
+	always a union of one or more closed walks with no edge repeated. The parity definition loses nothing.
 </p>
 
 <h2 id="adding-cycles">Adding cycles: the cycle space</h2>
 
 <p>
-	Cycles can be combined. Lay two cycles \(A\) and \(B\) on top of each other. An edge used by only one of them is used once; an edge used by both is used
-	twice — and since we only record whether an edge is used an odd or even number of times, an edge used twice drops out. The result is the set of edges
-	that lie in <em>exactly one</em> of \(A\) and \(B\).
+	Cycles can be combined. Lay two cycles \(A\) and \(B\) on top of each other. An edge used by only one of them is used once. An edge used by both is used
+	twice, and since we only record whether an edge is used an odd or an even number of times, an edge used twice drops out. The result is the set of edges
+	that lie in one of \(A\) and \(B\) but not in both.
 </p>
 
 <Definition id="def-symmetric-difference" title="Sum of edge sets (symmetric difference)">
 	<p>
 		For sets of edges \(A\) and \(B\), their <dfn>sum</dfn> \(A + B\) is the set of edges that belong to exactly one of them. This is the
-		<Term t="symmetric-difference">symmetric difference</Term> of the two sets, also written \(A \mathbin{\triangle} B\): exactly the addition of vectors over
-		\(\Z/2\) from <Ref to="foundations/linear-algebra" hash="vectors" />, with one switch for each edge.
+		<Term t="symmetric-difference">symmetric difference</Term> of the two sets, also written \(A \mathbin{\triangle} B\). You have added sets like this before:
+		it is the addition of vectors over \(\Z/2\) from <Ref to="foundations/linear-algebra" hash="vectors" />, with one switch for each edge.
 	</p>
 </Definition>
 
@@ -235,14 +235,14 @@
 </Example>
 
 <p>
-	Here is the first small miracle: <strong>the sum of two cycles is always a cycle.</strong> Watch one vertex \(v\). Suppose \(v\) has degree \(\alpha\) in
-	\(A\), degree \(\beta\) in \(B\), and that \(\gamma\) of these edges belong to both. In \(A + B\) the shared edges disappear from both counts, so the degree
-	of \(v\) is
+	The diamond’s rim is again a cycle, and that was no luck: <strong>the sum of two cycles is always a cycle.</strong> To see why, watch one vertex \(v\).
+	Suppose \(v\) has degree \(\alpha\) in \(A\) and degree \(\beta\) in \(B\), and that \(\gamma\) of the edges at \(v\) belong to both. In \(A + B\) the shared
+	edges disappear from both counts, so the degree of \(v\) is
 </p>
 \[ \alpha + \beta - 2\gamma. \]
 <p>
-	If \(\alpha\) and \(\beta\) are even, so is this number. No loose ends are created. (Try it in the figure: add face rims in any combination — you will never
-	see a red vertex.)
+	If \(\alpha\) and \(\beta\) are even, so is this number. No loose ends are created. (Try it in the figure: add face rims in any combination, and you will
+	never see a red vertex.)
 </p>
 
 <p>This addition obeys the rules you learnt at school, plus one that would get you marked wrong there:</p>
@@ -267,22 +267,24 @@
 
 <p>
 	Every vector space has a dimension: the size of a <em>basis</em>, a list of elements from which everything can be built by adding, with no element of the
-	list buildable from the others. In the bow-tie, the five face rims \(f_1, \dots, f_5\) form a basis. Every cycle is a sum of some of them — the outer rim,
-	for instance, is \(f_1 + f_2 + f_3 + f_4 + f_5\), because every inner edge lies on exactly two faces and cancels. And no sum of face rims is empty unless
-	you chose none of them. So the cycle space of the bow-tie has dimension \(5\), and it contains exactly \(2^5 = 32\) cycles, the empty one included: for
-	each of the five faces, include its rim or not.
+	list buildable from the others. In the bow-tie, the five face rims \(f_1, \dots, f_5\) form a basis. Every cycle is a sum of some of them, namely of the
+	rims of the faces it encloses. The outer rim, for instance, is \(f_1 + f_2 + f_3 + f_4 + f_5\), because every inner edge lies on two faces and cancels. And
+	no face rim can be built from the others, since each one has an edge on the outside that belongs to no other: \(ab\) for \(f_1\), \(cd\) for \(f_2\), and
+	so on. So the cycle space of the bow-tie has dimension \(5\), and it contains \(2^5 = 32\) cycles, the empty one included: for each of the five faces,
+	take its rim or leave it.
 </p>
 
 <p>
-	Notice what the face rims do together with the outer rim: they use every edge exactly twice. An inner edge borders two faces, and an
-	edge on the outside borders one face and the outside. Whether every network has a list of cycles with this property was one of the
-	best-known open problems of graph theory for half a century, until the summer of 2026.
+	A short detour, which you may skip; nothing later depends on it. Look at what the face rims do together with the outer rim: they use every edge exactly
+	twice. An inner edge borders two faces, and an edge on the outside borders one face and the outside. Does every network in which each edge lies on
+	some loop have a list of cycles with this property, even a network that cannot be drawn flat? For half a century this was one of the best-known open problems of graph theory, until the summer of 2026.
 </p>
 
 <Conjecture k="cycle-double-cover">
 	<p>
-		A cycle here can be read in this chapter’s sense, any set of edges with even degrees, since such a set always splits into
-		simple loops. A bridge must be excluded: no cycle can use it, since removing it would leave the two ends in different pieces.
+		A cycle here can be read in this chapter’s sense, any set of edges with even degrees, since such a set always splits into simple loops. And a bridge here
+		is an edge, not one of Königsberg’s. It must be excluded because no cycle can use it: removing it would leave its two ends in different pieces, so there
+		is no way round from one end to the other.
 	</p>
 </Conjecture>
 
@@ -297,18 +299,19 @@
 <Warning title="What counting mod 2 forgets">
 	<p>
 		Recording each edge as merely “in” or “out” throws information away. Going twice around a loop gives \(A + A = \varnothing\), the same as not going at
-		all; and a loop cannot tell clockwise from anticlockwise. For counting holes in this chapter that loss is harmless — but it is a real loss. Some shapes
-		(the Klein bottle, the projective plane) have a kind of twisting that only shows up when you remember directions and multiplicities. <Ref
-			to="homology/chains"
-		/> brings both back with integer coefficients.
+		all; and our cycles cannot tell clockwise from anticlockwise. For counting the holes of this chapter’s shapes that loss is harmless, but it is a real
+		loss. Some shapes (the Klein bottle and the projective plane among them) have a kind of twisting that only shows up when you remember directions and
+		multiplicities. <Ref to="homology/chains" /> brings both back, with whole numbers as coefficients.
 	</p>
 </Warning>
 
 <h2 id="counting-cycles">Trees, and how many cycles there are</h2>
 
 <p>
-	For the bow-tie we found a basis by looking at faces. But a graph need not be drawn in the plane, and then it has no faces to look at. Is there a way to
-	count independent cycles that works for every graph? There is, and it was found by a physicist wiring up electrical circuits.
+	For the bow-tie we found a basis by looking at faces. But a graph need not be drawn in the plane, and then it has no faces to look at. You already know a
+	count that works for every graph, from <Ref to="topology/euler-characteristic" />: choose a spanning tree, and count the edges it leaves out, because each
+	of them closes one loop. What that chapter left open was the word <em>independent</em>. Now we have a meaning for it: no cycle on the list can be built
+	from the others. With it, Kirchhoff’s formula becomes a theorem that we can prove.
 </p>
 
 <Definition id="def-tree" title="Trees and spanning trees">
@@ -318,24 +321,25 @@
 	</p>
 </Definition>
 
-<p>Trees are the graphs with no holes at all, and two facts about them do all the work.</p>
+<p>Trees are the graphs with no holes at all. We need two facts about them.</p>
 
 <p>
-	First, <strong>a tree with \(V\) vertices has exactly \(V - 1\) edges.</strong> To see why, regrow the tree from a single vertex, one edge at a time,
-	each edge reaching a vertex you have not visited yet. The tree is connected, so you can keep going until every vertex is reached; each edge brought
-	exactly one new vertex with it, so by then you have used \(V - 1\) edges. None is left over: a leftover edge, together with the path you grew between its
-	two ends, would be a nonempty cycle.
+	First, <strong>a tree with \(V\) vertices has \(V - 1\) edges.</strong> This is the fact you met in the proof with two trees. Regrow the tree from a single
+	vertex, one edge at a time; each new edge brings in one new vertex, so when all the vertices are there you have used \(V - 1\) edges. Could an edge of the
+	tree have been missed? No: together with the path you grew between its two ends it would make a cycle, and a tree has none.
 </p>
 
 <p>
 	Second, <strong>between any two vertices of a tree there is exactly one path.</strong> There is at least one because the tree is connected. There cannot
-	be two, because two different paths between the same vertices would add up to a nonempty cycle.
+	be two. Two paths between the same vertices have the same two loose ends, so in their sum the loose ends cancel; if the paths were different, the sum would
+	be a nonempty cycle.
 </p>
 
 <p>
 	Every connected graph has a spanning tree, and a greedy recipe finds one: go through the edges one by one, keeping an edge whenever it joins two vertices
-	not yet connected by kept edges. (Why the kept edges contain no cycle is a nice puzzle; the box after the proof below solves it.) Now look at an edge
-	\(e\) that the tree leaves out. Its two ends are joined by exactly one path in the tree, and that path together with \(e\) is a cycle.
+	not yet connected by kept edges. The kept edges reach everything, because an edge was refused only when its two ends were already joined. (Why the kept
+	edges contain no cycle is a nice puzzle; the box after the proof below solves it.) Now look at an edge \(e\) that the tree leaves out. Its two ends are
+	joined by one path in the tree, and that path together with \(e\) is a cycle.
 </p>
 
 <Definition id="def-fundamental-cycle" title="Fundamental cycles">
@@ -348,15 +352,15 @@
 <Figure num="3.1.2" title="Trees and fundamental cycles" hint="Tap a numbered edge · switch to “Cut edges”">
 	<SpanningTree />
 	{#snippet caption()}
-		A spanning tree (blue) reaches every vertex using \(V - 1 = 7\) edges. Each of the \(5\) edges it leaves out (dashed, numbered) closes up exactly one
-		fundamental cycle — tap one to see it. “Another spanning tree” changes which cycles you get, but never how many. In “Cut edges” mode, delete edges and
-		watch the count \(E - V + c\): cutting an edge inside a loop removes a hole; cutting a bridge splits the graph instead.
+		A spanning tree (blue) reaches every vertex using \(V - 1 = 7\) edges. Each of the \(5\) edges it leaves out (dashed, numbered) closes up one fundamental
+		cycle; tap one to see it. “Another spanning tree” changes which cycles you get, but never how many. In “Cut edges” mode, delete edges and watch the count
+		\(E - V + c\): cutting an edge that lies on a loop removes a hole; cutting an edge that lies on no loop (a bridge) splits the graph instead.
 	{/snippet}
 </Figure>
 
 <Theorem id="thm-kirchhoff" label="Theorem (Kirchhoff)">
 	<p>
-		The fundamental cycles of a spanning tree form a basis of the cycle space. Consequently a connected graph with \(V\) vertices and \(E\) edges has exactly
+		The fundamental cycles of a spanning tree form a basis of the cycle space. Consequently a connected graph with \(V\) vertices and \(E\) edges has
 		\(E - V + 1\) independent cycles, and a graph with \(c\) connected pieces has
 	</p>
 	\[ b_1 = E - V + c. \]
@@ -364,18 +368,18 @@
 
 <Proof>
 	<p>
-		<em>Independent.</em> Each fundamental cycle \(C_e\) contains exactly one edge outside the tree, namely \(e\) itself. If we add up several different
+		<em>Independent.</em> Each fundamental cycle \(C_e\) contains only one edge outside the tree, namely \(e\) itself. If we add up several different
 		fundamental cycles, their outside edges are all different, so none of them can cancel: the sum is not empty.
 	</p>
 	<p>
 		<em>Spanning.</em> Take any cycle \(Z\), and add to it the fundamental cycle \(C_e\) of each outside edge \(e\) that \(Z\) contains. Call the result
 		\(D\). Every outside edge of \(Z\) now appears twice and cancels, and the \(C_e\) bring in no other outside edges, so \(D\) uses only tree edges. But \(D\)
-		is a sum of cycles, hence a cycle — and a tree has no nonempty cycles. So \(D = \varnothing\), which says precisely that \(Z\) is the sum of those
-		fundamental cycles.
+		is a sum of cycles, hence a cycle, and a tree has no nonempty cycles. So \(D = \varnothing\), which says that \(Z\) is the sum of those fundamental
+		cycles.
 	</p>
 	<p>
-		<em>Counting.</em> There is one fundamental cycle per edge outside the tree, and the tree has \(V - 1\) edges, so there are \(E - (V - 1)\) of them. A
-		graph with \(c\) pieces has a spanning tree in each piece, with \(V - c\) edges in total, which gives \(E - V + c\). (For the same theorem in a graph
+		<em>Counting.</em> There is one fundamental cycle for each edge outside the tree, and the tree has \(V - 1\) edges, so there are \(E - (V - 1)\) of them.
+		A graph with \(c\) pieces has a spanning tree in each piece, with \(V - c\) edges in total, which gives \(E - V + c\). (For the same theorem in a graph
 		theory textbook, see <Cite k="diestel2025" loc="Thm 1.9.5" text />.)
 	</p>
 </Proof>
@@ -386,7 +390,7 @@
 		without reusing an edge. Whenever you enter a vertex other than your starting point, you have used an odd number of its edges, so at least one unused
 		edge remains to leave by. You can only get stuck back where you started: the walk closes up into a loop. Now suppose all the loop’s edges were kept by
 		the recipe, and look at the one it kept last. When that edge was considered, the rest of the loop already joined its two ends, so the recipe would have
-		thrown it away. Contradiction — the kept edges contain no nonempty cycle.
+		thrown it away. That is a contradiction, so the kept edges contain no nonempty cycle.
 	</p>
 </Remark>
 
@@ -401,9 +405,9 @@
 
 <History title="Kirchhoff’s loops" people="kirchhoff">
 	<p>
-		Gustav Kirchhoff was born in Königsberg, the city of Euler’s bridges, and was still a student there when, in 1845, he announced his laws for
-		the currents in an electrical network. His voltage law gives one equation for every loop of wires — but loops that are sums of other loops give equations that are sums of
-		other equations, and so carry no new information. In 1847 he showed how to choose independent loops, exactly as we did: remove wires until no closed
+		Gustav Kirchhoff was born in Königsberg, the city of Euler’s bridges, and was still a student there when, in 1845, he announced his laws for the currents
+		in an electrical network. His voltage law gives one equation for every loop of wires. But a loop that is a sum of other loops gives an equation that is a
+		sum of other equations, and so carries no new information. In 1847 he showed how to choose independent loops, just as we did: remove wires until no closed
 		loop is left (what remains is a spanning tree), and let each removed wire close up its own loop <Cite k="kirchhoff1847" />. He never counted trees,
 		although the theorem that counts them is often given his name <Cite k="kirby2016" />. Later, working with Robert Bunsen in Heidelberg, he read the
 		chemistry of the sun’s atmosphere from the dark lines in its spectrum <Cite k="oconnor-robertson-kirchhoff" />.
@@ -411,33 +415,35 @@
 </History>
 
 <p>
-	Rearranging Kirchhoff’s formula gives something you have met before. Since \(b_1 = E - V + b_0\),
+	Rearrange Kirchhoff’s formula and an old friend appears. Since \(b_1 = E - V + b_0\),
 </p>
 \[ V - E = b_0 - b_1. \]
 <p>
-	The left side is the <Term t="euler-characteristic">Euler characteristic</Term> of the graph, from <Ref to="topology/euler-characteristic" />. The right side
-	counts pieces and holes. One side counts the building blocks, the other counts features of the shape that do not depend on how it was built. That
-	coincidence is the first glimpse of a theorem (the Euler–Poincaré formula) that explains why \(V - E + F\) never changes when you subdivide.
+	The left side is the <Term t="euler-characteristic">Euler characteristic</Term> of the graph: it counts the building blocks. The right side counts pieces
+	and holes, features of the shape that do not depend on how it was built. You saw this equation in <Ref to="topology/euler-characteristic" />, where we
+	reached it by adding one edge at a time. It is the Euler–Poincaré formula in the case of graphs. <Ref to="homology/homology-groups" />
+	will prove the formula in every dimension. And once <Ref to="homology/invariance" /> has shown that holes belong to the shape and not to the way it was cut
+	up, we shall know at last why \(V - E + F\) refuses to change.
 </p>
 
 <h2 id="filling-in">Filling in: cycles that bound</h2>
 
 <p>
-	In a graph every nonempty cycle encloses a hole, because nothing is filled in: there is only wire. Now we add the second ingredient of homology. Let us
+	In a graph every nonempty cycle goes round a hole, because nothing is filled in: there is only wire. Now we add the second ingredient of homology. Let us
 	allow some triangles to be <em>filled</em>, like a membrane stretched across a frame. In the language of <Ref to="topology/simplicial-complexes" />, we are
 	adding 2-simplices to the graph.
 </p>
 
 <p>
 	Fill a triangle, and its three sides become the edge of something: the triangle itself. Fill several neighbouring triangles, and they form a region whose
-	edge is its outer rim. Where two filled triangles meet, their shared side is <em>inside</em> the region and not on its rim — it is a side of two triangles,
-	used twice, and it cancels. So the rim of a region is the sum of the rims of its triangles, with exactly the same addition as before.
+	edge is its outer rim. Where two filled triangles meet, their shared side is <em>inside</em> the region and not on its rim. It is a side of two triangles,
+	so it is used twice, and it cancels. So the rim of a region is the sum of the rims of its triangles, with the same addition as before.
 </p>
 
 <Definition id="def-boundary" title="Boundaries">
 	<p>
-		The <dfn>rim</dfn> of a set \(R\) of filled triangles is the set of edges that are sides of an odd number of triangles in \(R\) — equivalently, the sum
-		of the rims of the triangles in \(R\). A cycle is a <dfn>boundary</dfn> if it is the rim of some set of filled triangles.
+		The <dfn>rim</dfn> of a set \(R\) of filled triangles is the set of edges that are sides of an odd number of triangles in \(R\). In other words, it is the
+		sum of the rims of the triangles in \(R\). A cycle is a <dfn>boundary</dfn> if it is the rim of some set of filled triangles.
 	</p>
 </Definition>
 
@@ -453,6 +459,11 @@
 	</p>
 </KeyIdea>
 
+<p>
+	This is the Prelude’s slogan, and now both of its words mean something you can check with a pencil. One question is still open: when do two such cycles
+	count as <em>the same</em> hole? First, try the definition out.
+</p>
+
 <Figure num="3.1.3" title="Fill it in" hint="Tap edges to draw a loop · switch mode to fill triangles">
 	<FillIn />
 	{#snippet caption()}
@@ -463,21 +474,21 @@
 </Figure>
 
 <p>
-	Spend a minute with Figure 3.1.3. The “small loop” runs around one filled triangle: it glows teal — it is the boundary of that triangle. The “tight loop”
-	runs around the empty triangle \(h_1\): no set of filled triangles has it as a rim, so it is a hole. Now switch to filling mode, tap \(h_1\)
-	to fill it, and look again. Same loop, new verdict: it has become a boundary. <strong>Filling in a triangle kills a hole.</strong> Empty a triangle and you
-	create one.
+	Spend a minute with Figure 3.1.3. The “small loop” runs around one filled triangle, and it glows teal: it is the boundary of that triangle. The “tight
+	loop” runs around the empty triangle \(h_1\). No set of filled triangles has it as a rim, so it marks a hole. Now switch to filling mode, tap \(h_1\) to
+	fill it, and look again. Same loop, new verdict: it has become a boundary. <strong>In a flat patch, filling in a triangle removes a hole,</strong> and
+	emptying a triangle creates one. (On a closed surface the last triangle does something else, as we shall see with the sphere.)
 </p>
 
 <p>
 	The figure also keeps count. With all its edges present, the patch has \(E - V + 1 = 19 - 10 + 1 = 10\) independent cycles, by Kirchhoff. Each filled
-	triangle turns one of them into a boundary, and different triangles never conspire to make a rim vanish — a nonempty region of a flat patch always has an
-	edge. So with \(F\) triangles filled,
+	triangle turns one of them into a boundary, and different triangles never conspire to make a rim vanish, because a nonempty region of a flat patch always
+	has an edge. So with \(F\) triangles filled,
 </p>
 \[ \text{number of holes} = \underbrace{(E - V + 1)}_{\text{independent cycles}} - \underbrace{F}_{\text{independent boundaries}}. \]
 <p>
-	That is the shape of the general formula: <strong>holes = cycles minus boundaries</strong>, counted as dimensions. In <Ref to="homology/homology-groups" /> this
-	becomes a precise statement about vector spaces.
+	With eight triangles filled that makes \(10 - 8 = 2\), one hole for each empty triangle. And this is the shape of the general formula: <strong>holes =
+		cycles minus boundaries</strong>, counted as dimensions. In <Ref to="homology/homology-groups" /> it becomes a precise statement about vector spaces.
 </p>
 
 <Warning title="Bounding depends on the space">
@@ -491,23 +502,21 @@
 <h2 id="homologous">Homologous cycles: the same hole, seen twice</h2>
 
 <p>
-	In Figure 3.1.3, choose the “wider loop”. It also surrounds \(h_1\) — but it encloses three filled triangles as well. Is it a different hole
-	from the tight loop, or the same hole seen from further away? Intuition says the same hole. Here is why the mathematics agrees. Add the two loops. Each
-	edge they share cancels, and what is left is exactly the rim of the three filled triangles between them. The two loops <em>together</em> bound a region,
-	even though neither bounds alone.
+	In Figure 3.1.3, choose the “wider loop”. It also surrounds \(h_1\), but it encloses three filled triangles as well. Is it a different hole from the tight
+	loop, or the same hole seen from further away? Intuition says the same hole, and the mathematics agrees. Add the two loops. Each edge they share cancels,
+	and what is left is the rim of the three filled triangles between them. The two loops <em>together</em> bound a region, even though neither bounds alone.
 </p>
 
 <Definition id="def-homologous" title="Homologous cycles">
 	<p>
 		Two cycles \(z\) and \(z'\) are <dfn>homologous</dfn>, written \(z \sim z'\), if \(z + z'\) is a boundary. Picture it this way: together, the two cycles
-		are the rim of a filled region — they sweep out a surface between them.
+		are the rim of a filled region. They sweep out a surface between them.
 	</p>
 </Definition>
 
 <p>
-	A cycle is a boundary exactly when it is homologous to the empty cycle (since \(z + \varnothing = z\)); such a cycle is called <dfn>null-homologous</dfn>.
-	With integer coefficients, in the next chapters, the definition will read “\(z - z'\) is a boundary”. Mod 2, plus and minus are the same thing, because \(1
-	= -1\) in \(\Z/2\).
+	A cycle that is itself a boundary is homologous to the empty cycle, since \(z + \varnothing = z\); it is called <dfn>null-homologous</dfn>. (Later, when we
+	calculate with whole numbers, the definition will read “\(z - z'\) is a boundary”. Mod 2 the sign makes no difference, because \(1 = -1\) in \(\Z/2\).)
 </p>
 
 <p>
@@ -525,18 +534,29 @@
 
 <History title="Riemann’s lemma">
 	<p>
-		That last argument is older than the word “homology”. Riemann met it in 1857, while studying integrals along closed curves on a surface: such an integral
-		vanishes when the curves form the complete boundary of a region. To show that his count of independent curves did not depend on which curves he chose,
-		he needed a lemma. If curves \(A\) and \(B\) together bound one region, and \(A\) and \(C\) together bound another, then \(B\) and \(C\) together bound a
-		third: the two regions added, with their overlap thrown away <Cite k="riemann1857" />. Charles Weibel’s history of homological algebra points out that
-		this is, in modern terms, exactly addition of cycles mod 2 <Cite k="weibel1999" />.
+		Bernhard Riemann used that last argument long before anyone spoke of homology. In 1857 he was studying integrals along closed curves on a surface: such an
+		integral vanishes when the curves form the complete boundary of a region. To show that his count of independent curves did not depend on which curves he
+		chose, he needed a lemma. If curves \(A\) and \(B\) together bound one region, and \(A\) and \(C\) together bound another, then \(B\) and \(C\) together
+		bound a third: the two regions added, with their overlap thrown away <Cite k="riemann1857" />. In modern terms, says Charles Weibel’s history of
+		homological algebra, this is addition of cycles mod 2 <Cite k="weibel1999" />. In 1895 Henri Poincaré built a theory on the same idea, in every
+		dimension, and called such a relation a <em>homology</em>. His cycles were not sets of edges but whole manifolds sitting inside a space, and a homology
+		between them says that together they are the boundary of a manifold one dimension higher
+		<Cite k="poincare1895" />.
 	</p>
 </History>
 
 <p>
-	So cycles fall into classes of mutually homologous cycles, and <strong>holes are counted by classes</strong>, not by individual loops. Two loops around the
-	same hole are one hole. A loop around two holes is not a third hole: it is homologous to the sum of the loops around each. This is the heart of what
-	<Ref to="homology/homology-groups" /> will call “cycles modulo boundaries”.
+	So the cycles fall into classes, and two loops around the same hole lie in the same class. Declaring things equal when they differ by something we have
+	decided to ignore: that is the <em>quotient</em> of <Ref to="foundations/equivalence" />, the first of the four ideas that run through this book. Here the
+	thing we ignore is a boundary, and what <Ref to="homology/homology-groups" /> will call “cycles modulo boundaries” is nothing more than this.
+</p>
+
+<p>
+	How many holes are there, then? Not one for each class. The patch of Figure 3.1.3 has two empty triangles, and besides the class of the loops that bound it
+	has three more: round \(h_1\), round \(h_2\), and round both. (The “outer rim” is a loop of this last kind.) But a loop around two holes is not a third hole.
+	It is homologous to the sum of a loop around the one and a loop around the other. What we count, therefore, is <em>independent</em> classes: <strong>the
+		number of holes, \(b_1\), is the size of the largest list of cycles in which no sum of one or more of them is a boundary.</strong> For the patch that
+	number is two, the count we found above.
 </p>
 
 <p>Here is the same idea in three dimensions, on the most famous object in the hole debate.</p>
@@ -546,22 +566,21 @@
 	{#snippet caption()}
 		Loops \(\cyc{A}\) and \(\cyc{B}\) both go once around a straw. Neither is the rim of anything on the straw, but together they are the rim of the teal band
 		between them, so \(A \sim B\). Wiggle \(B\) or slide it: the band follows. Straighten it and slide it all the way to the top, and the two
-		<em>ends</em> of the straw turn out to be homologous — one hole, seen from two ends.
+		<em>ends</em> of the straw turn out to be homologous: one hole, seen from two ends.
 	{/snippet}
 </Figure>
 
 <Intuition title="Sweeping">
 	<p>
 		If you can slide a loop across a surface into another loop, the slide sweeps out a band whose rim is the two loops, so they are homologous. That is a
-		good first picture. But homology is more generous than sliding: loops may also merge and split along the way. On a pair of trousers the waistband is
-		homologous to the sum of the two cuffs — the fabric of the trousers is a region whose rim is all three — although no single loop slides onto two.
+		good first picture. But homology allows more than sliding: loops may also merge and split along the way. On a pair of trousers the waistband is
+		homologous to the sum of the two cuffs, because the fabric of the trousers is a region whose rim is all three. And yet no single loop slides onto two.
 	</p>
 	<p>
-		The same generosity separates <em>bounding</em> from <em>shrinking</em>. Sliding a loop sweeps out a band; shrinking it to a point sweeps out a disk;
-		bounding allows any surface at all. Draw a loop around the waist of a surface with two handles, between the handles. It bounds either half, since each
-		half is a region whose whole rim is that loop, so homology counts it as zero. Yet it cannot be shrunk to a point: whichever way you pull it, a handle is
-		in the way. (André Henriques draws this surface on the blackboard in his Oxford lecture on chains and cycles, with one half hatched.) The section
-		<Ref to="homology/invariance" hash="hurewicz">“Homology versus homotopy”</Ref> of §3.5 makes the difference precise and lets you try both kinds of filling.
+		The same freedom separates <em>bounding</em> from <em>shrinking</em>. Sliding a loop sweeps out a band; shrinking it to a point sweeps out a disk;
+		bounding allows any surface at all. So a loop that shrinks always bounds, but a loop that bounds need not shrink. Remember the band round the waist of the
+		surface with two handles, in the Prelude: it is the edge of either half, so homology counts it as zero, and yet no pulling will shrink it, because
+		whichever way it slides a handle is in the way. In <Ref to="homology/invariance" hash="hurewicz" /> you can try both kinds of filling on it.
 	</p>
 </Intuition>
 
@@ -569,13 +588,14 @@
 
 <p>
 	Graphs and flat patches were our training ground. Now for surfaces. Imagine a surface finely <Term t="triangulation">triangulated</Term>, with every triangle
-	filled — it is a surface, after all, not a skeleton of wires. Which loops bound?
+	filled: it is a surface, after all, not a skeleton of wires. Which loops bound?
 </p>
 
 <p>
-	On the <strong>sphere</strong>, all of them. A loop of latitude is the rim of the cap above it — and also of the cap below it. (Mod 2 the two caps add up to
+	On the <strong>sphere</strong>, all of them. A loop of latitude is the rim of the cap above it, and also of the cap below it. (Mod 2 the two caps add up to
 	the whole sphere, and the sphere has no rim at all: that will matter in a moment.) Wiggly loops, loops that cross themselves, sums of several loops: on the
-	sphere, every cycle is a boundary. The sphere has no 1-dimensional holes: \(b_1 = 0\).
+	sphere, every cycle is a boundary. The sphere has no 1-dimensional holes: \(b_1 = 0\). (If you would like a proof, one is coming, as soon as
+	we have looked at the torus.)
 </p>
 
 <Figure num="3.1.5" title="The sphere: every loop bounds" hint="Drag to rotate · choose what to look at">
@@ -587,68 +607,82 @@
 </Figure>
 
 <p>
-	The <strong>torus</strong> — the surface of a doughnut — is different. A small loop drawn on it bounds a little disk, exactly as on the sphere. But a
-	<dfn>meridian</dfn>, a loop going once around the tube, bounds nothing: there is no region of the torus whose whole rim is that loop. Here is a quick way to
-	convince yourself. If a loop that does not cross itself is the rim of a region, then cutting along the loop cuts that region off: the surface falls into
-	two pieces. Cut a torus along a meridian, though, and it stays in one piece — it opens into a tube. Cut it along a <dfn>longitude</dfn>, a loop going once
-	around the central hole, and again it stays in one piece.
+	The <strong>torus</strong>, the surface of a doughnut, is different. A small loop drawn on it bounds a little disk, just as on the sphere. But a
+	<dfn>meridian</dfn>, a loop going once around the tube, bounds nothing: there is no region of the torus whose whole rim is that loop. Scissors will convince
+	you. If a cycle is the rim of a region, then cutting along the cycle cuts the region off, and the surface falls apart. Cut a torus along a
+	meridian, though, and it stays in one piece; it opens into a tube. Cut it along a <dfn>longitude</dfn>, a loop going once around the central hole, and again
+	it stays in one piece.
 </p>
 
 <Figure num="3.1.6" title="Loops on a torus" hint="Drag to rotate · choose a loop · cut along it">
 	<TorusLoops />
 	{#snippet caption()}
-		A small loop is the rim of a teal disk; it can shrink away. The meridian, the longitude, and every \((p, q)\) loop (going \(p\) times around the hole and
-		\(q\) times around the tube) with \(p\) and \(q\) coprime bound nothing. Turn on “cut along the loop”: for the small loop the disk lifts off — two
-		pieces — while for the others the torus stays in one piece. What happens for \((2, 2)\), and for \((3, 3)\)?
+		A small loop is the rim of a teal disk; it can shrink away. The meridian and the longitude bound nothing, and neither does any \((p, q)\) loop (going
+		\(p\) times around the hole and \(q\) times around the tube) as long as \(p\) and \(q\) have no common factor. Turn on “cut along the loop”: for the small
+		loop the disk lifts off, which makes two pieces, while for the others the torus stays in one piece. What happens for \((2, 2)\), and for \((3, 3)\)?
 	{/snippet}
 </Figure>
 
 <p>
-	What about the meridian and the longitude <em>together</em>? Are they homologous — two views of one hole, like the two ends of the straw? No: no region of
-	the torus has exactly those two loops as its rim, so their sum is not a boundary. Neither is the diagonal \((1, 1)\) loop, which goes around the tube
-	and around the hole at once and is homologous to that sum. The meridian and the longitude are two genuinely independent holes. So the torus has
+	What about the meridian and the longitude <em>together</em>? Are they homologous, two views of one hole like the two ends of the straw? The scissors answer
+	this too. Cut along both at once, and the torus opens into a single square, the very square it was glued from in <Ref to="topology/gluing" />. It is still
+	one piece, so no region has been cut off, and the sum of the two loops is not a boundary. Neither is the diagonal \((1, 1)\) loop, which goes around the
+	tube and around the hole at once and is homologous to that sum. So the meridian and the longitude are two independent holes.
 </p>
-\[ b_1(T^2) = 2. \]
 
 <p>
-	This is the classic surprise. Ask anyone how many holes a doughnut has and they will say one. But the <em>surface</em> of a doughnut carries two
-	independent non-bounding loops. One goes around the hole in the middle; the other goes around the tube, encircling the hole <em>inside</em> the tube where
-	the dough would be. A doughnut’s surface is hollow, and its hollowness is a second hole.
+	Could there be a third? The last chapter lets us settle that by counting. Cut the torus into triangles, with \(V\) vertices, \(E\) edges and \(F\)
+	triangles. By Kirchhoff there are \(E - V + 1\) independent cycles. The boundaries are built from the \(F\) rims of the triangles, and on a closed surface
+	these rims are not quite independent: all of them together add up to nothing, because every edge is a side of two triangles. No smaller collection does that, because
+	wherever a set of triangles stops, it has a rim. That is one relation, so there are \(F - 1\) independent boundaries, and
+</p>
+\[ b_1 = (E - V + 1) - (F - 1) = 2 - (V - E + F) = 2 - \chi. \]
+<p>
+	The torus has \(\chi(T^2) = 0\), so \(b_1(T^2) = 2\): two holes and no third. Nothing in this count was special to the torus. The sphere has
+	\(\chi(S^2) = 2\), so \(b_1(S^2) = 0\), and that is the proof we owed you: on a sphere, however wild the loop, it bounds.
+</p>
+
+<p>
+	Ask anyone how many holes a doughnut has and they will say one. Yet the swimming ring of the Prelude took two necklaces, and here they are again, as loops:
+	one goes around the hole in the middle, the other around the tube. Because the surface is hollow, the loop round the tube has nothing to bound. In a solid
+	doughnut a slice of dough would fill it. (The hollow itself is a different kind of hole, and we shall count it separately in a moment.)
 </p>
 
 <Warning title="b₁ is not the everyday number of holes">
 	<p>
-		A surface with \(g\) handles — a surface of <Term t="genus-g-surface">genus</Term> \(g\) (see <Ref to="topology/manifolds" />) — has \(b_1 = 2g\), not \(g\): each
-		handle carries two independent loops, one going around the handle the way your fingers wrap around a mug’s handle, and one going through it. A pretzel
-		surface with three handles has \(b_1 = 6\). This is why the honest answer to “is \(b_1\) the number of holes?” is “sometimes”. The precise statement is
-		the one we have been building: \(b_1\) is the number of <em>independent cycles that are not boundaries</em>.
+		A surface with \(g\) handles, that is, a surface of <Term t="genus-g-surface">genus</Term> \(g\) (see <Ref to="topology/manifolds" />), has
+		\(\chi = 2 - 2g\), so our count gives \(b_1 = 2g\), not \(g\). Each handle carries two independent loops: one going around the handle, the way your fingers
+		wrap around the handle of a mug, and one running along the handle and back through the body of the mug. A pretzel surface with three handles has
+		\(b_1 = 6\). So is \(b_1\) “the number of holes”? Only if a hole means what we have made it mean: \(b_1\) is the number of cycles that are
+		<em>independent once boundaries count as nothing</em>.
 	</p>
 </Warning>
 
 <p>
 	The torus loops in Figure 3.1.6 are drawn as smooth curves on a smooth surface, while our definitions are about edges and triangles. The two pictures agree:
-	draw a fine triangulation on the torus, and any smooth loop can be nudged onto a nearby path of edges without changing which loops it is homologous to. A
-	precise version of this — that the answer does not depend on how you triangulate — is one of the main theorems of <Ref to="homology/invariance" />.
+	draw a fine triangulation on the torus, and any smooth loop can be nudged onto a nearby path of edges without changing which loops it is homologous to. And
+	the answer does not depend on which triangulation you draw. That is one of the main theorems of <Ref to="homology/invariance" />.
 </p>
 
 <h2 id="every-dimension">Holes in every dimension</h2>
 
 <p>
 	Look again at the whole sphere in Figure 3.1.5. A loop on it always bounds. But the surface itself is a closed thing with no rim, and it surrounds an empty
-	space. That empty space is a hole too — a hole of a different dimension, which no loop can detect. A loop is too thin to notice a cavity. To detect a
-	cavity you need a surface that wraps around it.
+	space. That empty space is a hole too, a hole of a different dimension, which no loop can detect: a loop is too thin to notice a cavity. To detect a cavity
+	you need a surface that wraps around it.
 </p>
 
 <p>
 	Everything we have done generalises by raising the dimension of the pieces by one. A set of triangles can have <em>loose edges</em>: edges that are sides
 	of an odd number of its triangles. A single triangle has three loose edges; two triangles sharing a side have four. A set of triangles with no loose edges
-	closes up like a surface without an edge — the four faces of a hollow tetrahedron, say, or the eight faces of an octahedron.
+	closes up like a surface without an edge. The four faces of a hollow tetrahedron do this, for example, and so do the eight faces of an octahedron.
 </p>
 
 <Definition id="def-k-cycle" title="Cycles, boundaries and holes in each dimension">
 	<p>
 		A <dfn>2-cycle</dfn> is a set of triangles in which every edge is a side of an even number of them: no loose edges. A <dfn>2-boundary</dfn> is the
-		outer skin of a set of filled solid tetrahedra: the triangles that are faces of an odd number of them. A <dfn>void</dfn>, or 2-dimensional hole, is a 2-cycle that is not a 2-boundary.
+		outer skin of a set of filled solid tetrahedra: the triangles that are faces of an odd number of them. A <dfn>void</dfn>, or 2-dimensional hole, is a
+		2-cycle that is not a 2-boundary.
 	</p>
 	<p>
 		In general, a <dfn>\(k\)-cycle</dfn> is a collection of \(k\)-dimensional pieces with no loose \((k-1)\)-dimensional pieces, a \(k\)-boundary is the rim of a
@@ -658,30 +692,39 @@
 
 <p>
 	The hollow sphere is a 2-cycle that is not a boundary, because the solid ball inside is not part of it: the sphere has one void, \(b_2 = 1\). Fill in the
-	ball and the void disappears, just as filling a triangle killed a loop’s hole. The surface of a torus also encloses a void — the air in an inner tube — so
-	\(b_2(T^2) = 1\) as well. A much-loved answer on Math StackExchange puts it memorably: \(b_2\) counts the separate plugs you would need to inflate the
+	ball and the void disappears, just as filling the triangle \(h_1\) removed a hole of the patch. The surface of a torus also encloses a void, the air in an
+	inner tube, so \(b_2(T^2) = 1\) as well. An answer on Math StackExchange puts it memorably: \(b_2\) counts the separate plugs you would need to inflate the
 	object <Cite k="mse40151" />. That is one half of Daniel Tubbenhauer’s “necklaces and plugs” test from <Ref to="prelude/shape-of-a-question" />
-	<Cite k="tubbenhauer2021" />, and the other half now checks out too: a swimming ring takes two independent necklaces, one through the middle and one
-	running round inside the air chamber, to match \(b_1(T^2) = 2\).
+	<Cite k="tubbenhauer2021" />, and the necklaces were the other half. The swimming ring’s \(1, 2, 1\) is now complete, apart from its first number.
 </p>
 
 <p>
 	What about dimension zero? The pieces are now single points, and a single point has no edge at all, so every set of points counts as a 0-cycle. A set of
 	points is a 0-boundary if it is the set of loose ends of some set of edges. The two ends of a path from \(p\) to \(q\) form the pair \(\set{p, q}\), so
-	<strong>two points bound exactly when a path joins them</strong>. Two points in different pieces of a space form a 0-cycle that bounds nothing: a
-	0-dimensional hole is a <em>gap</em> between pieces. Counted carefully (see the last exercise of this chapter), the number of independent 0-cycles modulo 0-boundaries is the number
-	of pieces, \(b_0 = c\). That is why the number of pieces belongs in the same family as the number of holes.
+	<strong>two points bound exactly when a path joins them</strong>. Two points in different pieces of a space bound nothing: in that sense the gap between the
+	pieces is a 0-dimensional hole.
+</p>
+
+<p>
+	But careful with the count, as the last chapter warned. A single point bounds nothing either, since loose ends never come alone. So even a space in one piece has \(b_0 = 1\), without
+	any gap. What \(b_0\) counts is the pieces, \(b_0 = c\), one more than the number of gaps between them. (The last exercise of this chapter proves it, and
+	<Ref to="homology/homology-groups" /> shows how to trim the extra 1.) So the number of pieces belongs to the same family as the number of holes: it is the
+	same question, asked of points instead of loops.
 </p>
 
 <Figure num="3.1.7" title="Holes in dimensions 0, 1 and 2" hint="Drag to turn">
 	<HolesByDimension />
 	{#snippet caption()}
-		Dimension 0: \(p\) and \(q\) lie in different pieces, so no path has them as its ends — \(b_0\) counts the pieces. Dimension 1: a loop
-		around an empty disk. Dimension 2: a closed surface around an empty ball. In each dimension a hole is detected by a cycle (gold) that is not the rim of anything in the space.
+		Dimension 0: \(p\) and \(q\) lie in different pieces, so no path has them as its ends; \(b_0\) counts the pieces. Dimension 1: a loop around an empty
+		disk. Dimension 2: a closed surface around an empty ball. In each dimension a hole is detected by a cycle (gold) that is not the rim of anything in the
+		space.
 	{/snippet}
 </Figure>
 
-<p>Here are the Betti numbers of the shapes we have met. Every entry can be checked with the reasoning of this chapter.</p>
+<p>
+	Here are the Betti numbers of the shapes we have met. You can check almost every entry with the reasoning of this chapter; the straw, the trousers and the
+	T-shirt have their turn in the next section. One thing we take on sight for now: nothing in the dough of a solid doughnut fills the loop around its hole.
+</p>
 
 <div class="table-wrap">
 	<table>
@@ -707,32 +750,34 @@
 <h2 id="back-to-the-straw">Back to the straw</h2>
 
 <p>
-	We can now settle — or at least sharpen — the argument we began with. Figure 3.1.8 shows some everyday objects with their rims and loops. Select rims and
-	ask the figure whether they bound.
+	Now we can finish the argument we began with. Figure 3.1.8 shows some everyday objects with their rims and loops. Select rims and ask the figure whether
+	they bound.
 </p>
 
 <Figure num="3.1.8" title="How many holes?" hint="Choose an object · tap rims and loops · drag to turn">
 	<HoleGallery />
 	{#snippet caption()}
 		Each opening of a straw, trousers or T-shirt has a rim, and every rim is a cycle that bounds nothing on its own. But all the rims of an object together
-		are exactly the edge of the fabric — so one rim is always the sum of the others. That single relation is why there is one fewer independent hole than
+		are the whole edge of the fabric, so one rim is always the sum of the others. That single relation is why there is one fewer independent hole than
 		openings.
 	{/snippet}
 </Figure>
 
 <p>
-	<strong>The straw.</strong> Its two end-rims are cycles, and neither bounds anything on the straw. But together they are the rim of the straw’s wall, so they
-	are homologous: they are one hole, seen from two ends. \(b_1 = 1\). The “two” camp was counting rims; the “one” camp was counting homology classes. And the
-	“zero” camp was answering a different question — how the straw was <em>made</em>. Homology looks only at the finished shape, and gives the same answer
-	for a sheet of paper rolled into a tube and for a rod with a tunnel drilled through it.
+	<strong>The straw.</strong> Here is the reason the Prelude left out. Take any region of the straw’s wall. Wherever the region stops in the middle of the
+	wall, it has a piece of rim there. So if its rim is to lie on the two ends of the straw and nowhere else, the region may not stop anywhere: it is the whole
+	wall, and then its rim is both ends. Hence neither end bounds alone, and the two together do. They are homologous, one hole seen from two ends, and
+	\(b_1 = 1\). The “two” camp was counting rims; the “one” camp was counting homology classes. And the “zero” camp was answering a different question, how the
+	straw was <em>made</em>. Homology looks only at the finished shape, and gives the same answer for a sheet of paper rolled into a tube and for a rod with a
+	tunnel drilled through it.
 </p>
 
 <p>
-	<strong>Trousers and T-shirts.</strong> Trousers have three openings — waist and two cuffs — and the three rims together bound the fabric. So any one rim
-	is homologous to the sum of the other two, and only two are independent: \(b_1 = 2\). A T-shirt has four openings — neck, waist and two sleeves — and \(b_1 =
-	3\). In general, a sphere with \(k\) disks removed has \(b_1 = k - 1\) (an exercise in
-	<Ref to="homology/exact-sequences" hash="exercises" /> proves it). Different numbers of holes: Richeson’s justification that a shirt is not a pair of
-	trousers.
+	<strong>Trousers and T-shirts.</strong> Trousers have three openings, the waist and two cuffs, and the three rims together bound the fabric. So any one rim
+	is homologous to the sum of the other two, and only two are independent: \(b_1 = 2\). A T-shirt has four openings, for the neck, the waist and two sleeves,
+	and \(b_1 = 3\). So the numbers of holes are different, and there is Richeson’s justification that a shirt is not a pair of trousers. (It fits with
+	the last chapter, which found \(\chi = -1\) for the trousers and \(\chi = -2\) for the T-shirt: both times that is \(b_0 - b_1\), with \(b_0 = 1\).)
+	In general, a sphere with \(k\) disks removed has \(b_1 = k - 1\); an exercise in <Ref to="homology/exact-sequences" hash="exercises" /> proves it.
 </p>
 
 <p>
@@ -751,28 +796,29 @@
 <p>
 	The waist was an opening like the others until we decided to stretch it. We could just as well have pulled a cuff wide, and then the waist would be one of
 	the two holes. Which rim plays the outer edge is up to you; that one of them must is not. The relation \(\text{waist} \sim \text{left cuff} +
-	\text{right cuff}\) says the same thing without having to choose.
+	\text{right cuff}\) says the same thing without having to choose. And a flat disk with two holes in it is an old acquaintance: it is the patch of Figure
+	3.1.3 with its two empty triangles, where Kirchhoff’s count gave two holes. In the same way the straw, laid flat, is a patch with one empty triangle, and
+	whatever loops you draw on it, the count says one.
 </p>
 
 <p>
 	<strong>The mug.</strong> The rim of the cup bounds the inside surface of the cup, so the cavity you pour coffee into is a dent, not a hole. A ring drawn
-	around the handle’s arm bounds a slice of solid ceramic. Only a loop going around the handle’s opening bounds nothing. One hole — exactly like a solid
-	doughnut, whose meridian bounds a slice of dough while its longitude bounds nothing. That is the homology half of the old joke that a topologist cannot
-	tell a coffee mug from a doughnut. (The joke claims more: that one can be squashed into the other. Equal numbers of holes are evidence of that, not proof.)
+	around the handle’s arm bounds a slice of solid ceramic. Only a loop going around the handle’s opening bounds nothing. One hole, then, like a solid
+	doughnut, whose meridian bounds a slice of dough while its longitude bounds nothing. That is one half of the old joke that a topologist cannot tell a coffee
+	mug from a doughnut. (The joke claims more: that one can be squashed into the other. Equal numbers of holes are evidence of that, not proof.)
 </p>
 
 <p>
-	Homology does not declare the “two” camp wrong. They are counting something real: openings. What homology offers is a family of numbers — \(b_0, b_1, b_2,
-	\dots\) — each with an exact definition, which do not change when the object is stretched or bent. That last claim, that Betti numbers are
+	Homology does not declare the “two” camp wrong. They are counting something real: openings. What homology offers is a family of numbers \(b_0, b_1, b_2,
+	\dots\), each with an exact definition, which do not change when the object is stretched or bent. That last claim, that Betti numbers are
 	<em>invariants</em>, is not obvious at all, and it takes up much of <Ref to="homology/invariance" />.
 </p>
 
 <h2 id="what-comes-next">From pictures to algebra</h2>
 
 <p>
-	Everything in this chapter was done by looking. To compute holes in shapes too complicated to look at — a 7-vertex torus with every pair of vertices joined,
-	a Klein bottle, a cloud of ten thousand data points — we need to turn the looking into algebra. Here is precisely what the next two chapters do, item by
-	item.
+	Most of this chapter was done by looking. Some shapes are too complicated to look at: a 7-vertex torus with every pair of vertices joined, a Klein
+	bottle, a cloud of ten thousand data points. For these we need to turn the looking into algebra, and the next two chapters do it, item by item.
 </p>
 
 <div class="table-wrap">
@@ -794,9 +840,9 @@
 </div>
 
 <p>
-	The single most important fact on that list is the fourth one: the rim of a region never has loose ends. It is the reason every boundary is a cycle, the
-	reason the quotient in \(H_k = Z_k / B_k\) makes sense, and — in Part IV — the reason the whole of cohomology works. The next chapter proves it, first by
-	counting mod 2, then with signs.
+	The line to remember is the fourth: the rim of a region never has loose ends. It is the reason every boundary is a cycle, the reason the quotient in
+	\(H_k = Z_k / B_k\) makes sense, and, in Part IV, the reason the whole of cohomology works. The next chapter proves it, first by counting mod 2, then with
+	signs.
 </p>
 
 <h2 id="exercises">Exercises</h2>
@@ -812,8 +858,8 @@
 	{#snippet solution()}
 		<p>
 			(i) Degrees \(a{:}\,2, b{:}\,2, c{:}\,2, d{:}\,0\): a cycle (a triangle). (ii) All degrees \(2\): a cycle (the square). (iii) \(a\) and \(c\) have degree
-			\(3\): not a cycle — the loose ends are \(a\) and \(c\). (iv) \(a\) has degree \(2\), but \(b\) and \(c\) have degree \(1\): not a cycle. (v) All degrees
-			\(0\): the zero cycle. Notice that (ii) \(=\) (i) \(+\) \(\set{ac, cd, da}\).
+			\(3\), so they are loose ends: not a cycle. (iv) \(a\) has degree \(2\), but \(b\) and \(c\) have degree \(1\): not a cycle. (v) All degrees \(0\): the
+			zero cycle. Notice that (ii) \(=\) (i) \(+\) \(\set{ac, cd, da}\).
 		</p>
 	{/snippet}
 </Exercise>
@@ -821,21 +867,22 @@
 <Exercise level={1} title="Counting with Kirchhoff">
 	<p>
 		Compute \(b_1 = E - V + c\) for: (a) the complete graph \(K_4\) (four vertices, every pair joined); (b) the edges of a cube; (c) two separate triangles;
-		(d) a tree with \(10\) vertices; (e) the Königsberg bridge graph (four land masses, seven bridges — Kirchhoff’s count works for graphs with repeated edges
+		(d) a tree with \(10\) vertices; (e) the Königsberg bridge graph (four land masses, seven bridges; Kirchhoff’s count works for graphs with repeated edges
 		too).
 	</p>
 	{#snippet solution()}
 		<p>
-			(a) \(6 - 4 + 1 = 3\). (b) \(12 - 8 + 1 = 5\) — the five faces other than one, matching the fact that the six face rims of a cube add up to \(\varnothing\).
-			(c) \(6 - 6 + 2 = 2\). (d) \(9 - 10 + 1 = 0\): trees have no holes. (e) \(7 - 4 + 1 = 4\).
+			(a) \(6 - 4 + 1 = 3\). (b) \(12 - 8 + 1 = 5\). The rims of five of the six faces will do as a basis; the sixth rim is the sum of the other five, because
+			the six rims of a cube add up to \(\varnothing\). (c) \(6 - 6 + 2 = 2\). (d) \(9 - 10 + 1 = 0\): trees have no holes. (e) \(7 - 4 + 1 = 4\).
 		</p>
 	{/snippet}
 </Exercise>
 
 <Exercise level={2} title="All the cycles of K₄">
 	<p>
-		By (a) above, the cycle space of \(K_4\) has dimension \(3\), so it should contain \(2^3 = 8\) cycles. List them all, and check that the sum of any two is
-		in your list.
+		In <Ref to="topology/euler-characteristic" /> we said that \(K_4\) has seven different loops, but only three independent ones. Now you can see how these
+		numbers fit together. By the previous exercise the cycle space of \(K_4\) has dimension \(3\), so it should contain \(2^3 = 8\) cycles. List them all, and
+		check that the sum of any two is in your list.
 	</p>
 	{#snippet hint()}
 		<p>Draw \(K_4\) as a triangle with a vertex in the middle joined to all three corners. Count triangles and squares.</p>
@@ -843,9 +890,9 @@
 	{#snippet solution()}
 		<p>
 			With vertices \(1, 2, 3, 4\): the empty cycle; the four triangles \(\set{12, 23, 13}\), \(\set{12, 24, 14}\), \(\set{13, 34, 14}\), \(\set{23, 34, 24}\);
-			and the three squares \(\set{12, 23, 34, 14}\), \(\set{12, 24, 34, 13}\), \(\set{13, 23, 24, 14}\). That is \(1 + 4 + 3 = 8\). For example, the first
-			two triangles share the edge \(12\), and their sum is the square \(\set{23, 13, 24, 14}\). The sum of all four triangles is empty: every edge lies on
-			exactly two of them.
+			and the three squares \(\set{12, 23, 34, 14}\), \(\set{12, 24, 34, 13}\), \(\set{13, 23, 24, 14}\). That is \(1 + 4 + 3 = 8\): the seven loops, and the
+			empty cycle. For example, the first two triangles share the edge \(12\), and their sum is the square \(\set{23, 13, 24, 14}\). The sum of all four
+			triangles is empty, because every edge lies on two of them.
 		</p>
 	{/snippet}
 </Exercise>
@@ -857,8 +904,8 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			\(\set{ab, bc, ca}\) is the rim of the filled triangle: a boundary. \(\set{ac, cd, da}\) is the rim of an empty triangle, and no other set of filled
-			triangles has it as a rim: a hole. The square \(\set{ab, bc, cd, da}\) is not a boundary either (the only filled triangle has a different rim). There is
+			\(\set{ab, bc, ca}\) is the rim of the filled triangle: a boundary. \(\set{ac, cd, da}\) is the rim of an empty triangle, and no set of filled triangles
+			has it as a rim, so it is not a boundary. The square \(\set{ab, bc, cd, da}\) is not one either (the only filled triangle has a different rim). There is
 			one hole: \(E - V + 1 - F = 5 - 4 + 1 - 1 = 1\). And yes, the square and \(\set{ac, cd, da}\) are homologous: their sum is \(\set{ab, bc, ca}\), the rim
 			of the filled triangle between them.
 		</p>
@@ -872,28 +919,33 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			Together they are the rim of the upper half of the torus — the band of surface running over the top from the outer equator to the inner one. (They are
+			Together they are the rim of the upper half of the torus, the band of surface running over the top from the outer equator to the inner one. (They are
 			also the rim of the lower half.) So they are homologous. Neither is a boundary: each is a longitude, and cutting along a single longitude leaves the
-			torus in one piece, a tube.
+			torus in one piece.
 		</p>
 	{/snippet}
 </Exercise>
 
 <Exercise level={3} title="Openings and holes">
 	<p>
-		A sphere with \(k \geq 1\) small disks removed has \(k\) rims \(r_1, \dots, r_k\). Explain why \(r_1 + r_2 + \dots + r_k\) is a boundary, and why (granting
-		that no smaller nonempty set of rims bounds) the surface has \(b_1 = k - 1\). What does this say about a disk (\(k = 1\))?
+		A sphere with \(k \geq 1\) small disks removed has \(k\) rims \(r_1, \dots, r_k\). Explain why \(r_1 + r_2 + \dots + r_k\) is a boundary, and why no
+		smaller nonempty set of rims bounds. Conclude that the surface has \(b_1 = k - 1\). (You may take for granted that every cycle on it is homologous to a sum
+		of rims.) What does this say about a disk (\(k = 1\))?
 	</p>
 	{#snippet hint()}
-		<p>Which region of the surface has all the rims together as its edge? For the count, show that \(r_1, \dots, r_{k-1}\) are independent and that \(r_k\) is homologous to their sum.</p>
+		<p>Which region of the surface has all the rims together as its edge? For the smaller sets, use the argument for the straw: where may a region stop? For the count, show that \(r_1, \dots, r_{k-1}\) are independent and that \(r_k\) is homologous to their sum.</p>
 	{/snippet}
 	{#snippet solution()}
 		<p>
-			The whole surface is a region, and its rim is the set of all its edge-circles: \(r_1 + \dots + r_k\). So that sum bounds. Since the sum bounds, \(r_k
-			\sim r_1 + \dots + r_{k-1}\) — every rim is homologous to the sum of the others — so \(r_1, \dots, r_{k-1}\) already account for all the rims. They are
-			independent because, by the assumption, no nonempty set of fewer than \(k\) rims bounds. (Every cycle on this surface is homologous to a sum of rims,
-			which is plausible from the pictures and will follow from the methods of <Ref to="homology/exact-sequences" />.) So \(b_1 = k - 1\). For a disk,
-			\(k = 1\): its single rim bounds the disk itself, and \(b_1 = 0\).
+			The whole surface is a region, and its rim is the set of all its edge-circles: \(r_1 + \dots + r_k\). So that sum bounds. Now take any nonempty region
+			whose rim is made of some of the \(r_i\). It stops nowhere in the middle of the surface, so it is the whole surface, and then its rim is all of them. So
+			no smaller set of rims bounds.
+		</p>
+		<p>
+			Since the sum of all the rims bounds, \(r_k \sim r_1 + \dots + r_{k-1}\): the last rim is homologous to the sum of the others, and
+			\(r_1, \dots, r_{k-1}\) already account for all the rims, hence for all the cycles. They are independent, because no nonempty set of fewer than \(k\) rims
+			bounds. So \(b_1 = k - 1\). For a disk, \(k = 1\): its single rim bounds the disk itself, and \(b_1 = 0\). (That every cycle is homologous to a sum of
+			rims looks plausible in the pictures; <Ref to="homology/exact-sequences" /> supplies the proof.)
 		</p>
 	{/snippet}
 </Exercise>
@@ -910,11 +962,16 @@
 	{#snippet solution()}
 		<p>
 			(a) Fix a set \(S\) of edges and a piece \(P\). The sum of the degrees in \(S\) of the vertices of \(P\) counts each edge of \(S\) inside \(P\) twice, so
-			it is even. A sum of numbers is even only if an even number of them are odd: \(P\) contains an even number of loose ends. (b) Within each piece, pair
-			the chosen vertices up and pick a path joining each pair. The sum of these paths (shared edges cancel) has loose ends exactly at the chosen vertices,
-			because each path contributes loose ends at its two endpoints only. (c) Two sets \(X\) and \(Y\) are homologous when \(X + Y\) is a 0-boundary, i.e. by
-			(a) and (b) when \(X + Y\) has an even number of vertices in each piece — when \(X\) and \(Y\) have the same parity in each piece. So a class is
-			determined by \(c\) independent bits, one per piece, and \(b_0 = c\).
+			it is even. A sum of whole numbers is even only if an even number of them are odd: \(P\) contains an even number of loose ends.
+		</p>
+		<p>
+			(b) Within each piece, pair the chosen vertices up and pick a path joining each pair. The sum of these paths (shared edges cancel) has its loose ends at
+			the chosen vertices and nowhere else, because each path contributes loose ends at its two endpoints only.
+		</p>
+		<p>
+			(c) Two sets \(X\) and \(Y\) are homologous when \(X + Y\) is a 0-boundary. By (a) and (b) that happens when \(X + Y\) has an even number of vertices in
+			each piece, which means that \(X\) and \(Y\) have the same parity in each piece. So a class is determined by \(c\) independent bits, one for each piece,
+			and \(b_0 = c\).
 		</p>
 	{/snippet}
 </Exercise>
@@ -924,13 +981,13 @@
 <Recap>
 	<ul>
 		<li>“Hole” is an everyday word with many meanings. Homology does not define holes directly: it detects them by cycles that bound nothing.</li>
-		<li>In a graph, a <strong>cycle</strong> (mod 2) is a set of edges with no loose ends — every vertex has even degree. Closed walks give cycles, and every cycle is made of closed walks (Euler, Hierholzer).</li>
+		<li>In a graph, a <strong>cycle</strong> (mod 2) is a set of edges with no loose ends: every vertex has even degree. A closed walk that repeats no edge gives a cycle, and every cycle is made of such walks (Euler, Hierholzer).</li>
 		<li>Cycles add by <strong>symmetric difference</strong>: shared edges cancel. They form a vector space over \(\Z/2\), the cycle space.</li>
 		<li>A spanning tree has \(V - 1\) edges; each edge it leaves out closes one <strong>fundamental cycle</strong>, and these form a basis. So \(b_1 = E - V + c\) (Kirchhoff), and \(V - E = b_0 - b_1\).</li>
 		<li>Filling triangles creates <strong>boundaries</strong>: rims of filled regions. Every boundary is a cycle. <strong>A hole is a cycle that is not a boundary.</strong></li>
-		<li>Two cycles are <strong>homologous</strong> if together they bound: their sum is a boundary. Holes are counted by classes of homologous cycles.</li>
-		<li>On the sphere every loop bounds; on the torus the meridian, the longitude and their sum do not, so \(b_1(T^2) = 2\). A genus-\(g\) surface has \(b_1 = 2g\).</li>
-		<li>The same story runs in every dimension: \(b_0\) counts pieces, \(b_1\) independent loops, \(b_2\) voids — closed surfaces around cavities.</li>
+		<li>Two cycles are <strong>homologous</strong> if together they bound: their sum is a boundary. Homologous cycles count as the same hole, and \(b_1\) counts the cycles that are independent once boundaries count as nothing.</li>
+		<li>On the sphere every loop bounds; on the torus the meridian, the longitude and their sum do not, and \(b_1(T^2) = 2\). A genus-\(g\) surface has \(b_1 = 2g\).</li>
+		<li>The same story runs in every dimension: \(b_0\) counts pieces, \(b_1\) independent loops that bound nothing, \(b_2\) voids (closed surfaces around cavities).</li>
 	</ul>
 </Recap>
 
@@ -950,7 +1007,7 @@
 			title: 'How Mathematicians Use Homology to Make Sense of Topology',
 			author: 'Kelsey Houston-Edwards (Quanta Magazine, 2021)',
 			url: 'https://www.quantamagazine.org/how-mathematicians-use-homology-to-make-sense-of-topology-20210511/',
-			note: 'Holes of different dimensions — rubber bands and hollow balls — explained with pictures and no formulas.',
+			note: 'Holes of different dimensions, with rubber bands and hollow balls, explained in pictures and no formulas.',
 			kind: 'web',
 			free: true
 		},
@@ -982,7 +1039,7 @@
 			title: 'You Could Have Invented Homology, Part 3: Boundaries & The Big Idea',
 			author: 'Boarbarktree (David Farrell), YouTube, 2021',
 			url: 'https://www.youtube.com/watch?v=j9JJJoTjIpY',
-			note: 'Hand-animated and unhurried. The series stops before the formal definition, but this episode ends on the idea at the heart of this chapter: put the edge of a triangle into a space and ask whether it can be filled.',
+			note: 'Hand-animated and unhurried. The series stops before the formal definition, but this episode ends on the question this whole chapter asks: put the edge of a triangle into a space; can it be filled?',
 			kind: 'video',
 			free: true
 		},

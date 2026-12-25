@@ -18,11 +18,11 @@
 			say: () =>
 				t(
 					'Dimension 0: a triangle and a separate edge; a gold point p on the triangle and a gold point q on the edge cannot be joined by a path.',
-					'بُعد ۰: یک مثلث و یک یال جدا از آن؛ نقطهٔ طلایی p روی مثلث و نقطهٔ طلایی q روی یال را با هیچ مسیری نمی‌توان به هم وصل کرد.'
+					'بُعد ۰: یک مثلث و یک یال جدا از آن. نقطهٔ طلاییِ p روی مثلث است و نقطهٔ طلاییِ q روی یال، و هیچ مسیری این دو را به هم وصل نمی‌کند.'
 				)
 		},
-		{ b: 'b_1 = 1', what: () => t('one loop', 'یک طوقه'), say: () => t('Dimension 1: a gold loop around an empty disk.', 'بُعد ۱: طوقه‌ای طلایی دور قرصی خالی.') },
-		{ b: 'b_2 = 1', what: () => t('one void', 'یک کاواک'), say: () => t('Dimension 2: a gold sphere around an empty glowing ball.', 'بُعد ۲: کره‌ای طلایی دور گویی خالی و درخشان.') }
+		{ b: 'b_1 = 1', what: () => t('one loop', 'یک حلقه'), say: () => t('Dimension 1: a gold loop around an empty disk.', 'بُعد ۱: یک حلقهٔ طلایی دورِ یک قرصِ خالی.') },
+		{ b: 'b_2 = 1', what: () => t('one void', 'یک محفظه'), say: () => t('Dimension 2: a gold sphere around an empty glowing ball.', 'بُعد ۲: یک کرهٔ طلایی دورِ یک گویِ خالی و درخشان.') }
 	];
 	let cw = $state(800);
 	const narrow = $derived(cw < 560);
@@ -73,7 +73,7 @@
 			(a, p) => p.set(0, R * Math.sin(a), R * Math.cos(a))
 		];
 		for (const f of hoops) ball.add(glowTube(curveOf((s, p) => f(2 * Math.PI * s, p)), { color: 'goldBright', radius: 0.016, closed: true, haloScale: 3, xray: 0 }));
-		label(2, [0, 0, 0], t('void', 'کاواک'), { className: 'rose' });
+		label(2, [0, 0, 0], t('void', 'محفظه'), { className: 'rose' });
 
 		let time = 0;
 		return {

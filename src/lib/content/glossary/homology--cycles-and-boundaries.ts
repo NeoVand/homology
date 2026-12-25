@@ -6,7 +6,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'hole',
 		term: 'Hole',
-		def: 'Informally, an empty place surrounded by a shape. Precisely, a *k*-dimensional hole is detected by a *k*-cycle that is not a boundary: a loop (or closed surface) that is not the rim of anything in the space. Holes are counted by classes of homologous cycles.',
+		def: 'Informally, an empty place surrounded by a shape. Precisely, a *k*-dimensional hole is detected by a *k*-cycle that is not a boundary: a loop (or closed surface) that is not the rim of anything in the space. What is counted is not the cycles but their independent classes: homologous cycles have found the same hole.',
 		chapter,
 		anchor: 'what-is-a-hole',
 		see: ['cycle', 'boundary', 'homologous']
@@ -29,21 +29,21 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'loose-end',
 		term: 'Loose end',
-		def: 'A vertex of odd degree in a set of edges. A path has loose ends at its two endpoints; a cycle has none. Mod 2, the loose ends of a set of edges are exactly its boundary.',
+		def: 'A vertex of odd degree in a set of edges. A path has loose ends at its two endpoints; a cycle has none. Mod 2, the loose ends of a set of edges are its boundary.',
 		chapter,
 		anchor: 'def-cycle'
 	},
 	{
 		key: 'closed-walk',
 		term: 'Closed walk',
-		def: 'A route along the edges of a graph that ends where it started. Forgetting the start and the direction, and recording only which edges are used, turns a closed walk into a cycle.',
+		def: 'A route along the edges of a graph that ends where it started. Forget the start and the direction, and keep only the edges that were used an odd number of times: what is left is a cycle.',
 		chapter,
 		anchor: 'loops-in-a-graph'
 	},
 	{
 		key: 'cycle',
 		term: 'Cycle',
-		def: 'In a graph (mod 2): a set of edges in which every vertex has even degree — no loose ends. More generally, a *k*-cycle is a collection of *k*-dimensional pieces with no loose \\((k-1)\\)-dimensional pieces; in symbols, a chain with zero boundary.',
+		def: 'In a graph (mod 2): a set of edges in which every vertex has even degree, so that there are no loose ends. More generally, a *k*-cycle is a collection of *k*-dimensional pieces with no loose \\((k-1)\\)-dimensional pieces; in symbols, a chain with zero boundary.',
 		chapter,
 		anchor: 'def-cycle',
 		see: ['boundary', 'hole']
@@ -110,7 +110,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'boundary',
 		term: 'Boundary',
-		def: 'A cycle that is the rim of something filled in: in dimension 1, the rim of a set of filled triangles; in dimension *k*, the rim of a collection of \\((k+1)\\)-dimensional pieces. Every boundary is a cycle; the converse fails exactly where there are holes.',
+		def: 'A cycle that is the rim of something filled in: in dimension 1, the rim of a set of filled triangles; in dimension *k*, the rim of a collection of \\((k+1)\\)-dimensional pieces. Every boundary is a cycle; a cycle that is not a boundary is a hole.',
 		chapter,
 		anchor: 'def-boundary',
 		see: ['cycle', 'hole', 'homologous']
@@ -125,7 +125,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'null-homologous',
 		term: 'Null-homologous',
-		def: 'Homologous to the zero cycle — that is, a boundary.',
+		def: 'Homologous to the zero cycle; in other words, a boundary.',
 		chapter,
 		anchor: 'def-homologous'
 	},
@@ -148,7 +148,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'two-cycle',
 		term: '2-cycle',
-		def: 'A set of triangles in which every edge is a side of an even number of them — a closed surface, such as the four faces of a hollow tetrahedron.',
+		def: 'A set of triangles in which every edge is a side of an even number of them, so that it closes up like a surface without an edge. The four faces of a hollow tetrahedron are an example.',
 		chapter,
 		anchor: 'def-k-cycle'
 	},
@@ -169,7 +169,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'konigsberg',
 		term: 'Bridges of Königsberg',
-		def: 'Euler’s 1736 puzzle: a round trip crossing each of seven bridges once is impossible, because a closed walk uses up the bridges at each land mass in pairs, one in and one out, and all four land masses have an odd number. The first instance of the parity test for cycles.',
+		def: 'Euler’s 1736 puzzle: a round trip crossing each of seven bridges once is impossible, because a closed walk uses up the bridges at each land mass in pairs, one in and one out, while all four land masses have an odd number. This was the first use of the parity test for cycles.',
 		chapter,
 		anchor: 'loops-in-a-graph'
 	}

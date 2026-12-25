@@ -21,9 +21,9 @@
 		return [...z];
 	};
 	const presets: { label: () => string; R: number[] }[] = [
-		{ label: () => t('Small loop', 'طوقهٔ کوچک'), R: [7] },
-		{ label: () => t('Tight loop', 'طوقهٔ تنگ'), R: [3] },
-		{ label: () => t('Wider loop', 'طوقهٔ گشادتر'), R: [0, 3, 5, 6] },
+		{ label: () => t('Small loop', 'حلقهٔ کوچک'), R: [7] },
+		{ label: () => t('Tight loop', 'حلقهٔ تنگ'), R: [3] },
+		{ label: () => t('Wider loop', 'حلقهٔ گشادتر'), R: [0, 3, 5, 6] },
 		{ label: () => t('Outer rim', 'لبهٔ بیرونی'), R: P.tris.map((_, i) => i) }
 	];
 
@@ -57,7 +57,7 @@
 <div class="wrap" bind:clientWidth={width}>
 	<Svg viewBox={portrait ? '14 40 330 520' : '40 10 520 330'} maxHeight={portrait ? 560 : 430} label={t(
 			'A triangulated patch of ten triangles. Some triangles are empty (holes). Tap edges to draw a loop, or switch mode and tap triangles to fill or empty them.',
-			'تکه‌ای مثلث‌بندی‌شده با ده مثلث که بعضی از آن‌ها خالی‌اند (حفره). روی یال‌ها بزنید تا طوقه‌ای بکشید، یا حالت را عوض کنید و مثلث‌ها را پر یا خالی کنید.'
+			'وصله‌ای که از ده مثلث درست شده و بعضی از مثلث‌هایش خالی‌اند (حفره). روی یال‌ها بزنید تا حلقه‌ای بکشید، یا حالت را عوض کنید و مثلث‌ها را پُر یا خالی کنید.'
 		)}>
 		<GraphCanvas
 			{pos}
@@ -66,8 +66,8 @@
 			hit={34}
 			interactive={mode === 'loop' ? ['edge'] : ['tri']}
 			onpick={pick}
-			edgeName={(i) => t(`edge ${P.edges[i].join('–')}${selSet.has(i) ? ', in the loop' : ''}`, `یال ${P.edges[i].map(num).join('–')}${selSet.has(i) ? '، در طوقه' : ''}`)}
-			triName={(i) => t(`triangle ${P.tris[i].join('–')}, ${emptySet.has(i) ? 'empty' : 'filled'}`, `مثلث ${P.tris[i].map(num).join('–')}، ${emptySet.has(i) ? 'خالی' : 'پر'}`)}
+			edgeName={(i) => t(`edge ${P.edges[i].join('–')}${selSet.has(i) ? ', in the loop' : ''}`, `یال ${P.edges[i].map(num).join('–')}${selSet.has(i) ? '، در حلقه' : ''}`)}
+			triName={(i) => t(`triangle ${P.tris[i].join('–')}, ${emptySet.has(i) ? 'empty' : 'filled'}`, `مثلث ${P.tris[i].map(num).join('–')}، ${emptySet.has(i) ? 'خالی' : 'پُر'}`)}
 			triLook={(i) => {
 				const inR = regionSet.has(i);
 				if (emptySet.has(i))
@@ -97,14 +97,14 @@
 		</div>
 		<div class="status" class:ok={bounds} class:hole={isCycle && !bounds}>
 			{#if sel.length === 0}
-				{t('Tap edges to draw a closed loop — or pick one of the loops below.', 'روی یال‌ها بزنید تا طوقه‌ای بسته بکشید، یا یکی از طوقه‌های آمادهٔ پایین را انتخاب کنید.')}
+				{t('Tap edges to draw a closed loop, or pick one of the loops below.', 'روی یال‌ها بزنید تا یک حلقهٔ بسته بکشید، یا یکی از حلقه‌های آمادهٔ پایین را انتخاب کنید.')}
 			{:else if !isCycle}
 				<span class="badge red">{t('not closed', 'بسته نیست')}</span>
-				{t(`loose ends at ${odd.length} vertices: keep going.`, `در ${num(odd.length)} رأس سرِ آزاد هست: ادامه بدهید.`)}
+				{t(`loose ends at ${odd.length} vertices: keep going.`, `${num(odd.length)} رأس سرِ آزاد است: ادامه بدهید.`)}
 			{:else if bounds}
 				<span class="badge teal">{t('boundary', 'مرز است')}</span>
 				{#if isFa()}
-					این دور لبهٔ {region.length === 1 ? 'مثلث فیروزه‌ای' : `${num(region.length)} مثلث فیروزه‌ای`} است، یعنی <b class="t">مرز</b> است.
+					این دور لبهٔ {region.length === 1 ? 'مثلثِ فیروزه‌ای' : `آن ${num(region.length)} مثلثِ فیروزه‌ای`} است، پس <b class="t">مرز</b> است.
 				{:else}
 					This cycle is the rim of the {region.length === 1 ? '' : `${region.length} `}teal triangle{region.length === 1 ? '' : 's'}: it is a
 					<b class="t">boundary</b>.
@@ -112,10 +112,10 @@
 			{:else}
 				<span class="badge rose">{t('hole', 'حفره')}</span>
 				{#if isFa()}
-					این دور {holesInside.length === 1 ? 'مثلث خالیِ' : 'مثلث‌های خالیِ'} <TeX tex={holeList} /> را در بر می‌گیرد، پس اینجا مرزِ هیچ چیز نیست.
+					این حلقه دورِ {holesInside.length === 1 ? 'مثلثِ خالیِ' : 'مثلث‌های خالیِ'} <TeX tex={holeList} /> می‌گردد، پس اینجا مرزِ هیچ چیز نیست.
 					{#if region.length > holesInside.length}
-						با {holesInside.length === 1 ? 'لبهٔ' : 'جمعِ لبه‌های'} <TeX tex={holeList} /> <b class="g">همولوگ</b> است: با هم مرزِ مثلث‌های فیروزه‌ایِ کم‌رنگِ
-						میانشان‌اند.
+						با {holesInside.length === 1 ? 'لبهٔ' : 'جمعِ لبه‌های'} <TeX tex={holeList} /> <b class="g">همولوگ</b> است: با هم مرزِ همان مثلث‌های فیروزه‌ایِ
+						کم‌رنگی‌اند که بینشان افتاده.
 					{/if}
 				{:else}
 					It surrounds the empty triangle{holesInside.length === 1 ? '' : 's'}
@@ -132,17 +132,17 @@
 	<Controls>
 		<Segmented
 			bind:value={mode}
-			label={t('What a tap does', 'کارِ هر ضربه')}
+			label={t('What a tap does', 'با هر بار زدن چه بشود؟')}
 			options={[
-				{ value: 'loop', label: t('Tap edges: draw a loop', 'یال‌ها: کشیدن طوقه') },
-				{ value: 'fill', label: t('Tap triangles: fill / empty', 'مثلث‌ها: پر و خالی کردن') }
+				{ value: 'loop', label: t('Tap edges: draw a loop', 'یال‌ها: کشیدن حلقه') },
+				{ value: 'fill', label: t('Tap triangles: fill / empty', 'مثلث‌ها: پُر و خالی کردن') }
 			]}
 		/>
 		<div class="presets">
 			{#each presets as p (p.R.join())}
 				<Button variant="ghost" onclick={() => ((sel = rim(p.R)), (mode = 'loop'))}>{p.label()}</Button>
 			{/each}
-			<Button variant="subtle" onclick={() => (sel = [])}>{t('Clear loop', 'پاک کردن طوقه')}</Button>
+			<Button variant="subtle" onclick={() => (sel = [])}>{t('Clear loop', 'پاک کردن حلقه')}</Button>
 		</div>
 	</Controls>
 </div>

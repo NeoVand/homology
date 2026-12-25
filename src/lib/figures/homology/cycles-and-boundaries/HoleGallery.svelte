@@ -41,16 +41,16 @@
 			{ id: 'neck', name: ['neck', 'یقه'], cls: 1 },
 			{ id: 'lsleeve', name: ['left sleeve', 'آستین چپ'], cls: 2 },
 			{ id: 'rsleeve', name: ['right sleeve', 'آستین راست'], cls: 4 },
-			{ id: 'hem', name: ['waist hem', 'لبهٔ پایین'], cls: 7 }
+			{ id: 'hem', name: ['waist hem', 'پایینِ لباس'], cls: 7 }
 		],
 		mug: [
 			{ id: 'rim', name: ['rim of the cup', 'لبهٔ فنجان'], cls: 0 },
 			{ id: 'arm', name: ['ring around the handle’s arm', 'حلقه‌ای دورِ بازوی دسته'], cls: 0 },
-			{ id: 'hole', name: ['loop around the handle’s hole', 'طوقه‌ای دورِ سوراخِ دسته'], cls: 1 }
+			{ id: 'hole', name: ['loop around the handle’s hole', 'حلقه‌ای دورِ سوراخِ دسته'], cls: 1 }
 		],
 		ring: [
 			{ id: 'mer', name: ['meridian (around the tube)', 'نصف‌النهار (دورِ لوله)'], cls: 1 },
-			{ id: 'lon', name: ['longitude (around the hole)', 'طوقهٔ طولی (دورِ حفره)'], cls: 2 }
+			{ id: 'lon', name: ['longitude (around the hole)', 'حلقهٔ طولی (دورِ سوراخ)'], cls: 2 }
 		]
 	};
 
@@ -345,10 +345,10 @@
 		camera={{ position: [0, 3.4, 9.4], target: [0, 0, 0], fov: 25 }}
 		label={t(
 			'The chosen everyday object in glass, with its rims or loops drawn on it. Drag to turn it; tap a loop to select it.',
-			'شیء انتخاب‌شده از شیشه، با لبه‌ها یا طوقه‌هایی که رویش کشیده شده‌اند. بکشید تا بچرخد؛ روی یک طوقه بزنید تا انتخاب شود.'
+			'وسیله‌ای که انتخاب کرده‌اید، از جنس شیشه، با لبه‌ها یا حلقه‌هایی که رویش کشیده‌ایم. با کشیدن بچرخانید؛ روی یک حلقه بزنید تا انتخاب شود.'
 		)}
 	/>
-	<div class="chips ui" role="group" aria-label={rimsSurface ? t('Rims', 'لبه‌ها') : t('Loops', 'طوقه‌ها')}>
+	<div class="chips ui" role="group" aria-label={rimsSurface ? t('Rims', 'لبه‌ها') : t('Loops', 'حلقه‌ها')}>
 		{#each current as l (l.id)}
 			<button type="button" class="chip" class:on={selSet.has(l.id)} class:bounds={selSet.has(l.id) && bounds} aria-pressed={selSet.has(l.id)} onclick={() => toggle(l.id)}
 				><i></i>{t(...l.name)}</button
@@ -360,27 +360,27 @@
 		<div class="facts">
 			{#if f.openings !== null}<span>{t('openings:', 'دهانه‌ها:')} <b>{num(f.openings)}</b></span>{/if}
 			<span>{t('independent holes:', 'حفره‌های مستقل:')} <TeX tex={String.raw`b_1 = \hole{${b1}}`} /></span>
-			{#if b2}<span>{t('voids:', 'کاواک‌ها:')} <TeX tex={String.raw`b_2 = \hole{${b2}}`} /></span>{/if}
+			{#if b2}<span>{t('voids:', 'محفظه‌ها:')} <TeX tex={String.raw`b_2 = \hole{${b2}}`} /></span>{/if}
 		</div>
 		<p class="status">
 			{#if sel.length === 0}
 				{rimsSurface
-					? t('Tap a rim to select it, then try selecting several.', 'روی یک لبه بزنید تا انتخاب شود؛ بعد چند لبه را با هم انتخاب کنید.')
-					: t('Tap a loop to select it.', 'روی یک طوقه بزنید تا انتخاب شود.')}
+					? t('Tap a rim to select it, then try selecting several.', 'روی یک لبه بزنید تا انتخاب شود؛ بعد چند تا را با هم انتخاب کنید.')
+					: t('Tap a loop to select it.', 'روی یک حلقه بزنید تا انتخاب شود.')}
 			{:else if bounds}
 				<span class="badge teal">{t('boundary', 'مرز است')}</span>
 				{#if isFa()}
 					{#if rimsSurface}
-						هر {num(current.length)} لبه روی هم لبهٔ کاملِ {obj === 'tshirt' ? 'تی‌شرت' : obj === 'trousers' ? 'شلوار' : 'نی'} را می‌سازند: با هم مرزِ همهٔ {obj ===
+						هر {num(current.length)} لبه با هم کلِ لبهٔ {obj === 'tshirt' ? 'تی‌شرت' : obj === 'trousers' ? 'شلوار' : 'نی'} را می‌سازند، پس مرزِ کلِ {obj ===
 						'straw'
 							? 'دیواره'
-							: 'پارچه'} (فیروزه‌ای) هستند. همین یک رابطه است که تعداد حفره‌ها را یکی کمتر از دهانه‌ها می‌کند.
+							: 'پارچه'} (فیروزه‌ای) هستند. به خاطرِ همین یک رابطه است که حفره‌ها یکی کمتر از دهانه‌ها هستند.
 					{:else if obj === 'mug'}
-						{#if selSet.has('rim') && selSet.has('arm')}هر دو مرزند: لبهٔ فنجان مرزِ سطحِ درونی آن است، و حلقه مرزِ برشی از دسته.
-						{:else if selSet.has('rim')}لبهٔ فنجان لبهٔ سطحِ درونی آن (فیروزه‌ای) است، پس مرز است. گودیِ فنجان فرورفتگی است، نه حفره.
-						{:else}این حلقه مرزِ برشی از سرامیکِ توپُر است که عمود بر دسته بریده شده (فیروزه‌ای).{/if}
+						{#if selSet.has('rim') && selSet.has('arm')}هر دو مرزند: لبهٔ فنجان مرزِ سطحِ داخلیِ فنجان است و آن یکی مرزِ برشی از دسته.
+						{:else if selSet.has('rim')}لبهٔ فنجان لبهٔ سطحِ داخلیِ آن (فیروزه‌ای) است، پس مرز است. گودیِ فنجان فقط گودی است، نه حفره.
+						{:else}این حلقه مرزِ یک برشِ توپُر از سرامیک است که دسته را از وسط قطع می‌کند (فیروزه‌ای).{/if}
 					{:else}
-						نصف‌النهارِ یک دوناتِ <b>توپُر</b> مرزِ برشی از خمیر است به شکل قرص (فیروزه‌ای).
+						نصف‌النهارِ یک دوناتِ <b>توپُر</b> مرزِ یک برشِ گرد از خمیر است (فیروزه‌ای).
 					{/if}
 				{:else if rimsSurface}
 					{obj === 'straw' ? 'The two ends' : `All ${current.length} rims`} together are exactly the edge of the {obj === 'tshirt' ? 'shirt' : obj}
@@ -396,21 +396,20 @@
 			{:else}
 				<span class="badge rose">{t('bounds nothing', 'مرزِ هیچ چیز نیست')}</span>
 				{#if isFa()}
-					{#if obj === 'straw'}یک سر به‌تنهایی مرزِ چیزی روی نی نیست؛ اما با سرِ دیگر همولوگ است: دو سر با هم مرزِ دیواره‌اند.
+					{#if obj === 'straw'}یک سر به‌تنهایی مرزِ چیزی روی نی نیست، ولی با سرِ دیگر همولوگ است: دو سر با هم مرزِ دیواره‌اند.
 					{:else if rimsSurface}
-						{sel.length === 1 ? 'این لبه به‌تنهایی مرزِ چیزی نیست، اما با' : 'این لبه‌ها با هم مرزِ چیزی نیستند، اما با'}
-						{others.length === 1 ? 'لبهٔ باقی‌مانده' : 'جمعِ لبه‌های باقی‌مانده'} ({others.join('، ')}) {sel.length === 1 ? 'همولوگ است' : 'همولوگ‌اند'}: همه با هم مرزِ
-						پارچه‌اند.
+						{sel.length === 1 ? 'این لبه به‌تنهایی مرزِ چیزی نیست، ولی با' : 'این لبه‌ها با هم مرزِ چیزی نیستند، ولی جمعشان با'}
+						{others.length === 1 ? 'لبهٔ باقی‌مانده' : 'جمعِ لبه‌های باقی‌مانده'} ({others.join('، ')}) همولوگ است: همه با هم مرزِ پارچه‌اند.
 					{:else if obj === 'mug'}
-						{idle ? 'یکی از این طوقه‌ها' : 'این طوقه'} دورِ سوراخِ دسته می‌گردد و هیچ تکه‌ای از فنجان آن سوراخ را پر نمی‌کند. {idle
-							? 'آنچه علاوه بر آن انتخاب کرده‌اید مرز است و چیزی را عوض نمی‌کند.'
+						{idle ? 'یکی از این حلقه‌ها' : 'این حلقه'} دورِ سوراخِ دسته می‌گردد و هیچ جای فنجان آن سوراخ را پُر نمی‌کند. {idle
+							? 'چیزی که به آن اضافه کرده‌اید مرز است، پس فرقی نمی‌کند.'
 							: 'این تنها حفرهٔ فنجان است.'}
 					{:else if solid}
-						طوقهٔ طولی دورِ حفرهٔ دونات می‌گردد و هیچ چیز آن را پر نمی‌کند. {idle
-							? 'نصف‌النهار اینجا مرز است، پس افزودنش چیزی را عوض نمی‌کند.'
-							: 'دوناتِ توپُر فقط همین یک حفرهٔ مستقل را دارد.'}
+						حلقهٔ طولی دورِ سوراخِ دونات می‌گردد و هیچ چیز آن را پُر نمی‌کند. {idle
+							? 'اینجا نصف‌النهار مرز است، پس اضافه کردنش فرقی نمی‌کند.'
+							: 'دوناتِ توپُر همین یک حفرهٔ مستقل را دارد.'}
 					{:else}
-						روی تیوبِ توخالی نه نصف‌النهار مرز است، نه طوقهٔ طولی و نه جمعشان: دو حفرهٔ مستقل. هوای درون تیوب هم یک کاواک است.
+						روی تیوبِ توخالی نه نصف‌النهار مرز است، نه حلقهٔ طولی، نه جمعشان: دو حفرهٔ مستقل داریم. هوای داخلِ تیوب هم یک محفظه است.
 					{/if}
 				{:else if obj === 'straw'}One end alone bounds nothing on the straw, yet it is homologous to the other end: the two together bound the wall.
 				{:else if rimsSurface}
@@ -438,7 +437,7 @@
 		<Segmented
 			value={obj}
 			onchange={(v) => choose(v)}
-			label={t('Object', 'شیء')}
+			label={t('Object', 'وسیله')}
 			options={[
 				{ value: 'straw', label: t('Straw', 'نی') },
 				{ value: 'trousers', label: t('Trousers', 'شلوار') },

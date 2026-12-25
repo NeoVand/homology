@@ -24,7 +24,7 @@
 		waist: () => t('waist', 'کمر'),
 		left: () => t('left cuff', 'پاچهٔ چپ'),
 		right: () => t('right cuff', 'پاچهٔ راست'),
-		hem: () => t('waist hem', 'لبهٔ پایین'),
+		hem: () => t('waist hem', 'پایینِ لباس'),
 		neck: () => t('neck', 'یقه'),
 		lsleeve: () => t('left sleeve', 'آستین چپ'),
 		rsleeve: () => t('right sleeve', 'آستین راست')
@@ -145,7 +145,7 @@
 		camera={{ position: [0, 2.1, 6.4], fov: 38 }}
 		label={t(
 			'A garment of coloured glass whose rims glow gold. As the slider moves, one rim is pulled wide and the cloth settles into a flat disk; the other rims are left as round holes in the disk.',
-			'لباسی از شیشهٔ رنگی که لبه‌هایش به رنگ طلایی می‌درخشند. با حرکت لغزنده یکی از لبه‌ها باز و بازتر می‌شود و پارچه به شکل قرصی تخت پهن می‌شود؛ لبه‌های دیگر به شکل سوراخ‌هایی گرد در قرص می‌مانند.'
+			'لباسی از شیشهٔ رنگی که لبه‌هایش طلایی می‌درخشند. لغزنده را که ببرید یکی از لبه‌ها باز و بازتر می‌شود و پارچه پهن می‌شود و یک قرصِ تخت می‌سازد؛ لبه‌های دیگر سوراخ‌های گردی در این قرص می‌شوند.'
 		)}
 	/>
 
@@ -153,16 +153,16 @@
 		<div class="facts">
 			<span>{t('openings:', 'دهانه‌ها:')} <b>{num(g.rims.length)}</b></span>
 			{#if flat}
-				<span>{t('outer edge:', 'لبهٔ بیرونی:')} <b>{num(1)}</b></span>
+				<span>{t('outer edge:', 'دورِ بیرونی:')} <b>{num(1)}</b></span>
 				<span class="r">{t('holes:', 'حفره‌ها:')} <TeX tex={`b_1 = \\hole{${holes.length}}`} /></span>
 			{/if}
 		</div>
 		<p>
 			{#if flat}
 				{#if isFa()}
-					حالا <b class="g">{outer}</b> فقط لبهٔ بیرونیِ یک قرص است و کسی لبهٔ بیرونی را حفره نمی‌شمارد. آنچه مانده {holes.length === 1
+					حالا <b class="g">{outer}</b> فقط دورِ بیرونیِ یک قرص است، و هیچ‌کس دورِ بیرونی را حفره حساب نمی‌کند. می‌ماند {holes.length === 1
 						? 'یک حفره'
-						: `${num(holes.length)} حفره`} است. همهٔ پارچه میان آن‌ها جا دارد، پس {@render relation()}.
+						: `${num(holes.length)} حفره`}. کلِ پارچه بینِ این لبه‌هاست، پس {@render relation()}.
 				{:else}
 					The <b class="g">{outer}</b> is now nothing but the outer edge of a disk, and nobody counts an outer edge as a hole. What is left
 					{holes.length === 1 ? 'is one hole' : `are ${holes.length} holes`}. The whole cloth lies between them, so {@render relation()}.
@@ -170,12 +170,12 @@
 			{:else if x < 0.03}
 				{t(
 					`${g.rims.length} openings, ${g.rims.length} rims. Press play to pull one rim wide and lay the cloth flat.`,
-					`${num(g.rims.length)} دهانه و ${num(g.rims.length)} لبه. دکمهٔ پخش را بزنید تا یک لبه از هم باز شود و پارچه تخت شود.`
+					`${num(g.rims.length)} دهانه و ${num(g.rims.length)} لبه. پخش را بزنید تا یکی از لبه‌ها را باز کنیم و پارچه تخت پهن شود.`
 				)}
 			{:else}
 				{t(
 					`The ${outer} is being pulled wide. Nothing is cut and nothing is glued: this is the same surface all the way.`,
-					`${outer} دارد از هم باز می‌شود. نه چیزی بریده می‌شود و نه چیزی چسبانده؛ از اول تا آخر همان رویه است.`
+					`${outer} دارد باز و بازتر می‌شود. نه چیزی را می‌بریم و نه چیزی را می‌چسبانیم؛ از اول تا آخر همان سطح است.`
 				)}
 			{/if}
 		</p>
@@ -184,7 +184,7 @@
 	<Controls>
 		<Segmented
 			bind:value={which}
-			label={t('Object', 'شیء')}
+			label={t('Object', 'وسیله')}
 			options={[
 				{ value: 'straw', label: t('Straw', 'نی') },
 				{ value: 'trousers', label: t('Trousers', 'شلوار') },

@@ -55,7 +55,7 @@
 <div class="wrap" bind:clientWidth={width}>
 	<Svg viewBox={portrait ? '0 30 340 510' : '20 0 532 340'} maxHeight={portrait ? 560 : 420} label={t(
 			'A graph with eight vertices a to h and twelve edges, drawn as a bow-tie with an arch on top. Clicking edges selects them.',
-			'گرافی با هشت رأس از a تا h و دوازده یال، به شکل پاپیونی با یک طاق بالای آن. با کلیک روی هر یال انتخاب می‌شود.'
+			'گرافی با هشت رأس از a تا h و دوازده یال، شبیه پاپیونی که طاقی بالای سرش باشد. روی هر یال که بزنید انتخاب می‌شود.'
 		)}>
 		<GraphCanvas
 			{pos}
@@ -90,23 +90,23 @@
 		<div class="status" class:ok={isCycle && sel.length > 0} class:bad={!isCycle} class:none={sel.length === 0}>
 			{#if sel.length === 0}
 				<span class="badge">{t('empty', 'تهی')}</span>
-				{t('No edges chosen. (The empty set passes the test too — it is the “zero cycle”.)', 'هنوز یالی انتخاب نشده است. (مجموعهٔ تهی هم از آزمون می‌گذرد: همان «دور صفر» است.)')}
+				{t('No edges chosen. (The empty set passes the test too: it is the “zero cycle”.)', 'هنوز یالی انتخاب نکرده‌اید. (مجموعهٔ تهی هم از آزمون قبول می‌شود: همان «دورِ صفر» است.)')}
 			{:else if isCycle}
 				<span class="badge"><Mark ok size={12} /> {t('cycle', 'دور')}</span>
-				{t('Every vertex has even degree: no loose ends.', 'درجهٔ همهٔ رأس‌ها زوج است: هیچ سرِ آزادی نیست.')}
+				{t('Every vertex has even degree: no loose ends.', 'درجهٔ همهٔ رأس‌ها زوج است: سرِ آزاد ندارد.')}
 			{:else}
 				<span class="badge"><Mark ok={false} size={12} /> {t('not a cycle', 'دور نیست')}</span>
-				{t(`${odd.length} loose ends (odd degree):`, `${num(odd.length)} سرِ آزاد (با درجهٔ فرد):`)} <TeX tex={oddTeX} />
+				{t(`${odd.length} loose ends (odd degree):`, `${num(odd.length)} سرِ آزاد (درجهٔ فرد):`)} <TeX tex={oddTeX} />
 			{/if}
 		</div>
-		<div class="count nums">{t(`${sel.length} edge${sel.length === 1 ? '' : 's'} chosen`, `${num(sel.length)} یال انتخاب شده`)}</div>
+		<div class="count nums">{t(`${sel.length} edge${sel.length === 1 ? '' : 's'} chosen`, `${num(sel.length)} یال انتخاب کرده‌اید`)}</div>
 	</div>
 
 	<Controls>
 		<span class="lbl">{t('Add a face rim:', 'لبهٔ یک وجه را اضافه کنید:')}</span>
 		<div class="chips">
 			{#each G.faces as f, k (f.name)}
-				<button class="chip" onclick={() => addFace(k)} aria-label={t(`add the rim of face ${k + 1}`, `افزودن لبهٔ وجه ${num(k + 1)}`)}><TeX tex={`+ ${f.name}`} /></button>
+				<button class="chip" onclick={() => addFace(k)} aria-label={t(`add the rim of face ${k + 1}`, `لبهٔ وجه ${num(k + 1)} را اضافه کنید`)}><TeX tex={`+ ${f.name}`} /></button>
 			{/each}
 		</div>
 		<Button variant="subtle" onclick={clear}>{t('Clear', 'پاک کردن')}</Button>

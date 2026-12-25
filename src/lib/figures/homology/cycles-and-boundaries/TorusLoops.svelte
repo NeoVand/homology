@@ -33,7 +33,7 @@
 	const prim = $derived<[number, number]>(g ? [pq[0] / g, pq[1] / g] : [0, 0]);
 	const cancels = $derived(g > 0 && g % 2 === 0);
 	const times = (n: number) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
-	const bar = (n: number) => (n === 0 ? 'هیچ بار' : `${num(n)} بار`);
+	const bar = (n: number) => (n === 0 ? 'صفر بار' : `${num(n)} بار`);
 
 	interface Api {
 		show(kind: Kind, p: number, q: number, cut: boolean): void;
@@ -201,38 +201,38 @@
 		camera={{ position: [0, 3.3, 6.0], fov: 38 }}
 		label={t(
 			'A see-through torus with one highlighted loop: a small loop on top that shrinks to a point, a meridian around the tube, a longitude around the hole, or a (p, q) loop winding around both. In cut mode the torus is shown cut open along the loop.',
-			'چنبره‌ای شفاف با یک طوقهٔ درخشان: طوقه‌ای کوچک در بالا که تا یک نقطه جمع می‌شود، نصف‌النهاری دورِ لوله، طوقه‌ای طولی دورِ حفره، یا طوقه‌ای از نوع (p, q) که دور هر دو می‌پیچد. در حالت برش، چنبره در امتداد همان طوقه بریده شده است.'
+			'یک چنبرهٔ شفاف با یک حلقهٔ درخشان: حلقه‌ای کوچک در بالا که جمع می‌شود تا یک نقطه شود، نصف‌النهاری دورِ لوله، حلقه‌ای طولی دورِ سوراخ، یا یک حلقهٔ (p, q) که دورِ هر دو می‌پیچد. در حالتِ برش، چنبره را می‌بینید که از روی همان حلقه بریده شده است.'
 		)}
 	/>
 
 	<div class="readout ui" aria-live="polite">
 		{#if degenerate}
-			<p>{t('Choose p and q not both zero.', 'دست‌کم یکی از p و q را ناصفر بگیرید.')}</p>
+			<p>{t('Choose p and q not both zero.', 'p و q نباید هر دو صفر باشند.')}</p>
 		{:else if isFa()}
 			{#if kind === 'small'}
 				<p>
-					<span class="badge teal">مرز است</span> این طوقه لبهٔ قرص فیروزه‌ای است. روی همان قرص می‌لغزد و تا یک نقطه جمع می‌شود.
-					{#if cut}اگر چنبره را در امتداد آن ببرید <b>دو</b> تکه می‌شود: قرص از جا بلند می‌شود.{/if}
+					<span class="badge teal">مرز است</span> این حلقه لبهٔ قرصِ فیروزه‌ای است. روی همان قرص سُر می‌خورد و جمع می‌شود تا یک نقطه شود.
+					{#if cut}از روی آن که ببُرید <b>دو</b> تکه می‌شود: قرص از جایش کنده می‌شود.{/if}
 				</p>
 			{:else}
 				<p>
 					{#if cancels}<span class="badge blue">دورِ صفر</span>{:else}<span class="badge rose">مرزِ هیچ چیز نیست</span>{/if}
 					{#if kind === 'meridian'}نصف‌النهار یک بار دورِ لوله می‌گردد.
-					{:else if kind === 'longitude'}طوقهٔ طولی یک بار دورِ حفره می‌گردد.
-					{:else}این طوقه <b>{bar(pq[0])}</b> دورِ حفره و <b>{bar(pq[1])}</b> دورِ لوله می‌گردد{#if kind === 'diag'}: یک نصف‌النهار و یک طوقهٔ طولی در هم آمیخته{/if}.
+					{:else if kind === 'longitude'}حلقهٔ طولی یک بار دورِ سوراخ می‌گردد.
+					{:else}این حلقه <b>{bar(pq[0])}</b> دورِ سوراخ و <b>{bar(pq[1])}</b> دورِ لوله می‌گردد{#if kind === 'diag'}: یک نصف‌النهار و یک حلقهٔ طولی که یکی شده‌اند{/if}.
 					{/if}
 					{#if g > 1}
-						چون <TeX tex={String.raw`\gcd(${pq[0]},${pq[1]}) = ${g}`} />، این مسیر {bar(g)} روی طوقهٔ ساده‌ترِ <TeX tex={`(${prim.join(',')})`} /> می‌رود.
+						چون <TeX tex={String.raw`\gcd(${pq[0]},${pq[1]}) = ${g}`} />، این مسیر {bar(g)} از روی حلقهٔ ساده‌ترِ <TeX tex={`(${prim.join(',')})`} /> رد می‌شود.
 						{#if cancels}
-							در شمارشِ به پیمانهٔ ۲، {bar(g)} رفتن روی همان یال‌ها یعنی هیچ: همه با هم خط می‌خورند و دور صفر می‌ماند.
+							وقتی به پیمانهٔ ۲ می‌شماریم، {bar(g)} رد شدن از همان یال‌ها یعنی هیچ: همه حذف می‌شوند و دورِ صفر می‌ماند.
 						{:else}
-							در شمارشِ به پیمانهٔ ۲، {bar(g)} رفتن با یک بار رفتن فرقی ندارد، و هیچ ناحیه‌ای از چنبره نیست که همهٔ لبه‌اش همین طوقه باشد.
+							وقتی به پیمانهٔ ۲ می‌شماریم، {bar(g)} رد شدن با یک بار رد شدن فرقی ندارد، و هیچ ناحیه‌ای از چنبره نیست که لبه‌اش همین حلقه باشد و بس.
 						{/if}
 					{:else}
-						هیچ ناحیه‌ای از چنبره نیست که همهٔ لبه‌اش همین طوقه باشد.
+						هیچ ناحیه‌ای از چنبره نیست که لبه‌اش همین حلقه باشد و بس.
 					{/if}
 					{#if cut}
-						{g > 1 ? 'در امتداد طوقهٔ ساده‌تر ببریدش' : 'در امتداد آن ببریدش'}: چنبره <b>یک‌تکه</b> می‌ماند و لوله‌ای می‌شود که دو سرش، هر دو صورتی، دو لبهٔ برش‌اند.
+						{g > 1 ? 'از روی حلقهٔ ساده‌تر ببُریدش' : 'از روی آن ببُریدش'}: چنبره <b>یک‌تکه</b> می‌ماند و یک لوله می‌شود. دو سرِ صورتیِ لوله همان دو لبهٔ برش‌اند.
 					{/if}
 				</p>
 			{/if}
@@ -269,19 +269,19 @@
 	<Controls>
 		<Segmented
 			bind:value={kind}
-			label={t('Which loop', 'کدام طوقه')}
+			label={t('Which loop', 'کدام حلقه؟')}
 			options={[
-				{ value: 'small', label: t('Small loop', 'طوقهٔ کوچک') },
+				{ value: 'small', label: t('Small loop', 'حلقهٔ کوچک') },
 				{ value: 'meridian', label: t('Around the tube', 'دورِ لوله') },
-				{ value: 'longitude', label: t('Around the hole', 'دورِ حفره') },
+				{ value: 'longitude', label: t('Around the hole', 'دورِ سوراخ') },
 				{ value: 'diag', label: t('Both: (1, 1)', 'هر دو: (1, 1)') },
-				{ value: 'pq', label: t('Your own (p, q)', 'به انتخاب شما: (p, q)') }
+				{ value: 'pq', label: t('Your own (p, q)', 'به انتخابِ خودتان: (p, q)') }
 			]}
 		/>
-		<Toggle bind:checked={cut} label={t('Cut along the loop', 'برش در امتداد طوقه')} />
+		<Toggle bind:checked={cut} label={t('Cut along the loop', 'از روی حلقه ببُرید')} />
 		{#if kind === 'pq'}
 			<div class="sliders">
-				<Stepper bind:value={p} min={0} max={4} label={t('p: around the hole', 'p: دورِ حفره')} />
+				<Stepper bind:value={p} min={0} max={4} label={t('p: around the hole', 'p: دورِ سوراخ')} />
 				<Stepper bind:value={q} min={0} max={4} label={t('q: around the tube', 'q: دورِ لوله')} />
 			</div>
 		{/if}

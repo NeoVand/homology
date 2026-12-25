@@ -103,7 +103,7 @@
 		const ball = body('teal', true);
 		const intensity = (m: THREE_NS.Mesh, v: number) => ((m.material as THREE_NS.ShaderMaterial).uniforms.uI.value = v);
 
-		const voidLabel = label([0, 0, 0], `<span class="ui">${t('void', 'کاواک')}</span>`, { className: 'rose tag' });
+		const voidLabel = label([0, 0, 0], `<span class="ui">${t('void', 'محفظه')}</span>`, { className: 'rose tag' });
 		const ballLabel = label([0, 0, 0], `<span class="ui">${t('solid ball', 'گویِ توپُر')}</span>`, { className: 'ivory tag' });
 		const loopLabel = label([0, 0, 0], tex('\\gamma'), { className: 'teal' });
 
@@ -193,7 +193,7 @@
 		camera={{ position: [0, 1.6, 6.1], fov: 38 }}
 		label={t(
 			'A transparent sphere. In the first mode a circle of latitude can be moved up and down, and one of the two caps it bounds is shaded teal. In the second the whole surface is gold around a glowing rose void. In the third a solid teal ball grows until it fills the inside.',
-			'کره‌ای شفاف. در حالت اول می‌توان یک مدارِ آن را بالا و پایین برد و یکی از دو کلاهکی که مرزشان است فیروزه‌ای می‌شود. در حالت دوم همهٔ رویه طلایی است و درونش کاواکی صورتی می‌درخشد. در حالت سوم گویی توپُر و فیروزه‌ای بزرگ می‌شود تا درون کره را پر کند.'
+			'یک کرهٔ شفاف. در حالت اول مداری را بالا و پایین می‌برید و یکی از دو کلاهکی که این مدار مرزشان است فیروزه‌ای می‌شود. در حالت دوم کلِ سطح طلایی است و محفظه‌ای صورتی داخلش می‌درخشد. در حالت سوم گویی توپُر و فیروزه‌ای بزرگ می‌شود تا داخلِ کره را پُر کند.'
 		)}
 	/>
 
@@ -201,18 +201,18 @@
 		{#if isFa()}
 			{#if mode === 'loop'}
 				<p>
-					<span class="badge teal">مرز است</span> <TeX tex="\gamma" /> هر جا باشد لبهٔ یک کلاهک است؛ اینجا کلاهکِ {other ? 'پایینی' : 'بالایی'} رنگ شده است.
-					کلید «کلاهک دیگر» را بزنید: مرزِ آن <b>هم</b> هست. روی کره هر طوقه‌ای مرزِ چیزی است.
+					<span class="badge teal">مرز است</span> <TeX tex="\gamma" /> را هر جا ببرید لبهٔ یک کلاهک است؛ اینجا کلاهکِ {other ? 'پایینی' : 'بالایی'} را رنگ کرده‌ایم.
+					«کلاهکِ دیگر» را بزنید: مرزِ آن <b>هم</b> هست. روی کره هر حلقه‌ای مرزِ چیزی است.
 				</p>
 			{:else if mode === 'sphere'}
 				<p>
-					<span class="badge gold">۲-دور</span> همهٔ رویه را یک‌جا در نظر بگیرید. هیچ لبه‌ای ندارد، پس یک <b>۲-دور</b> است. آیا مرزِ چیزی است؟ در خودِ کره نه:
-					تنها چیزی که کره می‌توانست مرزِ آن باشد گویِ توپُرِ درون است، و آن گوی جزو فضا نیست. این درونِ خالی یک <b class="rose">کاواک</b> است، یعنی حفره‌ای ۲-بعدی.
+					<span class="badge gold">۲-دور</span> کلِ سطح را یک‌جا بردارید. هیچ لبه‌ای ندارد، پس یک <b>۲-دور</b> است. مرزِ چیزی هم هست؟ در خودِ کره نه: تنها
+					چیزی که می‌توانست مرزش باشد گویِ توپُرِ داخلش است، و آن گوی جزءِ فضا نیست. این جای خالی یک <b class="rose">محفظه</b> است، یعنی یک حفرهٔ ۲-بعدی.
 				</p>
 			{:else}
 				<p>
-					<span class="badge teal">مرز است</span> حالا درونش را پر کنید. در گویِ توپُر، کره مرزِ گوی است و دیگر کاواکی نمی‌ماند؛ درست همان‌طور که پر کردن یک
-					مثلث، حفرهٔ ۱-بعدی را از بین می‌برد.
+					<span class="badge teal">مرز است</span> حالا داخلش را پُر کنید. در گویِ توپُر، کره مرزِ گوی است و دیگر محفظه‌ای نمی‌ماند؛ همان‌طور که وقتی مثلثِ خالیِ
+					وصله را پُر کردیم، یک حفرهٔ ۱-بعدی از بین رفت.
 				</p>
 			{/if}
 		{:else if mode === 'loop'}
@@ -229,7 +229,7 @@
 		{:else}
 			<p>
 				<span class="badge teal">boundary</span> Now fill the inside in. In the solid ball the sphere is the boundary of the solid, so the void is gone, just
-				as filling a triangle destroys a 1-dimensional hole.
+				as filling the empty triangle of the patch removed a 1-dimensional hole.
 			</p>
 		{/if}
 	</div>
@@ -237,11 +237,11 @@
 	<Controls>
 		<Segmented
 			bind:value={mode}
-			label={t('What to look at', 'چه چیزی را ببینیم')}
+			label={t('What to look at', 'چه چیزی را ببینیم؟')}
 			options={[
-				{ value: 'loop', label: t('A loop', 'یک طوقه') },
+				{ value: 'loop', label: t('A loop', 'یک حلقه') },
 				{ value: 'sphere', label: t('The whole sphere', 'کلِ کره') },
-				{ value: 'ball', label: t('Fill the inside', 'پر کردن درون') }
+				{ value: 'ball', label: t('Fill the inside', 'داخلش را پُر کنید') }
 			]}
 		/>
 		{#if mode === 'loop'}
@@ -253,9 +253,9 @@
 				duration={4}
 				from={t('north', 'شمال')}
 				to={t('south', 'جنوب')}
-				label={t('Sweeping the loop down the sphere', 'پایین بردن طوقه روی کره')}
+				label={t('Sweeping the loop down the sphere', 'پایین بردن حلقه روی کره')}
 			/>
-			<Toggle bind:checked={other} label={t('Other cap', 'کلاهک دیگر')} />
+			<Toggle bind:checked={other} label={t('Other cap', 'کلاهکِ دیگر')} />
 		{/if}
 	</Controls>
 </div>
