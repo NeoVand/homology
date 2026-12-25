@@ -16,6 +16,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import Tone from '$lib/components/prose/Tone.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Conjecture from '$lib/components/prose/Conjecture.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
@@ -813,7 +814,7 @@
 	<GeneratorExplorer />
 	{#snippet caption()}
 		اگر از \(0\) شروع کنیم و پیاپی \(k\) را بیفزاییم، ستاره‌ای کشیده می‌شود که با برگشتن به \(0\) بسته می‌شود. نقطه‌هایی که در
-		راه به آن‌ها سر می‌زند زیرگروه \(\langle k \rangle\) را می‌سازند. (پیکان سفید قدم اول است.) کدام \(k\)ها به همهٔ نقطه‌ها سر
+		راه به آن‌ها سر می‌زند زیرگروه \(\langle k \rangle\) را می‌سازند. (پیکان <Tone night="سفید" day="تیره" /> قدم اول است.) کدام \(k\)ها به همهٔ نقطه‌ها سر
 		می‌زنند؟ وقتی \(n\) اول باشد چه می‌شود؟ دکمه‌ها همهٔ زیرگروه‌های \(\Z/n\) را فهرست می‌کنند: برای هر مقسوم‌علیهِ \(n\) درست
 		یکی.
 	{/snippet}

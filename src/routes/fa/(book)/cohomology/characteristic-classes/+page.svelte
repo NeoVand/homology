@@ -15,6 +15,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import Tone from '$lib/components/prose/Tone.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Conjecture from '$lib/components/prose/Conjecture.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
@@ -647,7 +648,7 @@
 <Figure num="4.8.8" title="مجسمه‌سازِ گاوس–بونه" hint="تغییر شکل را پخش کنید · روی رویه کلیک کنید تا فرو برود یا بیرون بیاید · بکشید تا بچرخد">
 	<GaussBonnetSculptor />
 	{#snippet caption()}
-		کره‌ای ساخته از ۲۰٬۴۸۰ مثلثِ تخت (یا چنبره‌ای از ۲۸٬۸۰۰ مثلث) که رنگش انحنا را نشان می‌دهد، یعنی کسری زاویه در واحدِ مساحت: طلایی جایی که رویه مثل توپ خم شده، فیروزه‌ای جایی که مثل زین خم شده، و خطی روشن
+		کره‌ای ساخته از ۲۰٬۴۸۰ مثلثِ تخت (یا چنبره‌ای از ۲۸٬۸۰۰ مثلث) که رنگش انحنا را نشان می‌دهد، یعنی کسری زاویه در واحدِ مساحت: طلایی جایی که رویه مثل توپ خم شده، فیروزه‌ای جایی که مثل زین خم شده، و خطی <Tone night="روشن" day="تیره" />
 		جایی که علامتِ انحنا عوض می‌شود. از رویهٔ گرد آغاز کنید، بگذارید برآمدگی‌ها و موج‌ها بزرگ شوند، لهش کنید، بپیچانیدش: رنگ‌ها همه‌جا عوض می‌شوند، بخش‌های مثبت و منفی باد می‌کنند و آب می‌روند، و انحنای کل درست
 		\(2\pi\chi\) می‌ماند: \(4\pi\) برای کره، که \(\chi = 2\) دارد، و \(0\) برای چنبره.
 	{/snippet}

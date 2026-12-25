@@ -14,6 +14,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import Tone from '$lib/components/prose/Tone.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
@@ -153,7 +154,7 @@
 
 <Figure title="زاویه به شکل پلکان مارپیچ" hint="برای چرخاندن بکشید · راه رفتن را پخش کنید یا دستی جلو ببرید" num="4.4.2">
 	<Helicoid />
-	{#snippet caption()}مارپیچ‌واره برای هر مقدارِ ممکنِ زاویه یک برگ دارد؛ فاصلهٔ طبقه‌هایش \(2\pi\) است، و محور صورتی همان مبدأِ غایب است. سه پاگردِ روشن، جایی که \(\theta\) برابر \(0\) و \(2\pi\) و \(4\pi\) است، همه بالای یک پرتوِ کفِ شکل‌اند. طوقهٔ طلاییِ روی کف به مسیر طلاییِ روی شیب‌راهه ترفیع پیدا می‌کند. دور حفره، هر دور درست یک طبقه بالا می‌رود: انتگرالِ \(d\theta\) روی طوقه همان ارتفاعی است که به دست آمده. کنار حفره، مسیر به ارتفاع آغازش برمی‌گردد. (این رویه تصویری است از آنچه ریاضی‌دان‌ها رویهٔ ریمانیِ لگاریتم می‌نامند.){/snippet}
+	{#snippet caption()}مارپیچ‌واره برای هر مقدارِ ممکنِ زاویه یک برگ دارد؛ فاصلهٔ طبقه‌هایش \(2\pi\) است، و محور صورتی همان مبدأِ غایب است. سه پاگردِ <Tone night="روشن" day="تیره" />، جایی که \(\theta\) برابر \(0\) و \(2\pi\) و \(4\pi\) است، همه بالای یک پرتوِ کفِ شکل‌اند. طوقهٔ طلاییِ روی کف به مسیر طلاییِ روی شیب‌راهه ترفیع پیدا می‌کند. دور حفره، هر دور درست یک طبقه بالا می‌رود: انتگرالِ \(d\theta\) روی طوقه همان ارتفاعی است که به دست آمده. کنار حفره، مسیر به ارتفاع آغازش برمی‌گردد. (این رویه تصویری است از آنچه ریاضی‌دان‌ها رویهٔ ریمانیِ لگاریتم می‌نامند.){/snippet}
 </Figure>
 
 <h3 id="winding">عدد پیچش</h3>

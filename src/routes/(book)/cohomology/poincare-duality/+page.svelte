@@ -15,6 +15,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import Tone from '$lib/components/prose/Tone.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Conjecture from '$lib/components/prose/Conjecture.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
@@ -236,7 +237,7 @@
 <Figure num="4.6.2" title="Kepler’s weddings" hint="Rotate · let the partner grow · press a pair to colour the partners alike">
 	<KeplerWeddings />
 	{#snippet caption()}
-		A Platonic solid (ivory) and its partner (violet), one corner over the middle of each face. Let the partner grow: from
+		A Platonic solid (<Tone night="ivory" day="grey" />) and its partner (violet), one corner over the middle of each face. Let the partner grow: from
 		inside the solid it passes through it, and in the end the solid sits inside the partner in exactly the same way. Corners
 		are matched with faces, faces with corners, and every edge with the one edge that crosses it. The tetrahedron is its own
 		partner, turned over.
@@ -269,7 +270,7 @@
 <Figure num="4.6.3" title="Dual cells" hint="Point at any cell · play or scrub between the two worlds">
 	<DualCells />
 	{#snippet caption()}
-		A triangulation (ivory) and its dual (violet). Point at a vertex, an edge or a triangle and its partner
+		A triangulation (<Tone night="ivory" day="dark" />) and its dual (violet). Point at a vertex, an edge or a triangle and its partner
 		lights up: a dual face, a dual edge crossing it, a dual vertex inside it. The timeline fades one
 		decomposition into the other, and you point at whichever is in front. In the plane the dual of the
 		triangular grid is the honeycomb; on the torus every dual face is a (slanted) hexagon.

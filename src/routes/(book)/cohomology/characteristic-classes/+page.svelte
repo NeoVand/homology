@@ -15,6 +15,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import Tone from '$lib/components/prose/Tone.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Conjecture from '$lib/components/prose/Conjecture.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
@@ -776,7 +777,7 @@
 	<GaussBonnetSculptor />
 	{#snippet caption()}
 		A sphere made of 20,480 flat triangles (or a torus of 28,800), coloured by curvature — angle defect per unit area:
-		gold where the surface curves like a ball, teal where it curves like a saddle, a bright line where the curvature
+		gold where the surface curves like a ball, teal where it curves like a saddle, a <Tone night="bright" day="dark" /> line where the curvature
 		changes sign. Start from the round surface, let bumps and ripples grow, squash it, twist it: the colours change
 		everywhere, the positive and negative parts swell and shrink, and the total stays exactly \(2\pi\chi\): \(4\pi\) for the sphere, where \(\chi = 2\), and \(0\) for the torus.
 	{/snippet}

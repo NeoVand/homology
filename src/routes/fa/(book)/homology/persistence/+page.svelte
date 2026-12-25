@@ -16,6 +16,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import Tone from '$lib/components/prose/Tone.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
@@ -573,7 +574,7 @@
 	<Playground />
 	{#snippet caption()}
 		بارکد (\(H_0\) فیروزه‌ای، \(H_1\) طلایی) و نمودار پایاییِ پالایش ویتوریس–ریپسِ ابرِ بالا، که شعاعِ فعلی، \(r\)، در هر دو نشانه‌گذاری شده است. نشانگر را
-		روی میله‌ای طلایی ببرید یا رویش بزنید تا طوقه‌ای را که دنبال می‌کند ببینید: یالِ سفیدی که هنگام تولد آن را می‌بندد و مثلثِ فیروزه‌ای که هنگام مرگ پُرش
+		روی میله‌ای طلایی ببرید یا رویش بزنید تا طوقه‌ای را که دنبال می‌کند ببینید: یالِ <Tone night="سفیدی" day="تیره‌ای" /> که هنگام تولد آن را می‌بندد و مثلثِ فیروزه‌ای که هنگام مرگ پُرش
 		می‌کند. میلهٔ فیروزه‌ای تکه‌ای را نشان می‌دهد که می‌میرد.
 	{/snippet}
 </Figure>

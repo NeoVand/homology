@@ -16,6 +16,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import Tone from '$lib/components/prose/Tone.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
@@ -748,7 +749,7 @@
 	<SliceSurfaces />
 	{#snippet caption()}
 		دو نیمهٔ هر رویه که مثل کتاب باز شده‌اند. در چنبره، نیمه‌های \(U\) (آبی) و \(V\) (بنفش) استوانه‌اند و برش از دو دایرهٔ طلایی ساخته شده
-		است. در بطری کلاین نیمه‌ها دو نوار موبیوس‌اند، تصویر آینه‌ایِ یکدیگر، و برش فقط یک دایرهٔ طلایی است که مهرهٔ سفید یک‌نفس همه‌اش را
+		است. در بطری کلاین نیمه‌ها دو نوار موبیوس‌اند، تصویر آینه‌ایِ یکدیگر، و برش فقط یک دایرهٔ طلایی است که مهرهٔ <Tone night="سفید" day="تیره" /> یک‌نفس همه‌اش را
 		می‌پیماید. هر نیمه را کمی از خطِ برش آن‌سوتر ببرید؛ اشتراکِ \(U\cap V\) تاج دایرهٔ باریکی دورِ هر دایرهٔ طلایی می‌شود. (در فضای ما بطری
 		ناچار از خودش می‌گذرد، پس هر یک از دو نوار هم آنجا که گردن وارد بدنه می‌شود از خودش می‌گذرد.)
 	{/snippet}
@@ -793,7 +794,7 @@
 </p>
 \[ \Phi_1\colon\Z\to\Z^2,\qquad 1\mapsto(2,\,-2). \]
 
-<Figure num="3.6.9" title="مرزِ نوار موبیوس دو بار می‌گردد" hint="گشت را پخش کنید، یا مهرهٔ سفید را بکشید · برای چرخاندن بکشید">
+<Figure num="3.6.9" title="مرزِ نوار موبیوس دو بار می‌گردد" hint="گشت را پخش کنید، یا مهره را بکشید · برای چرخاندن بکشید">
 	<MobiusDouble />
 	{#snippet caption()}
 		مهره‌ای یک بار مرزِ فیروزه‌ایِ نوار موبیوس را، که یک خم بستهٔ یکپارچه است، می‌پیماید. سایه‌اش روی دایرهٔ مرکزیِ طلایی <em>دو بار</em>

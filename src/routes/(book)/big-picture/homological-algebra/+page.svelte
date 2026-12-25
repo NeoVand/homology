@@ -881,7 +881,7 @@
 <Figure num="5.2.7" title="Turning the pages" hint="Choose a page · switch examples and coefficients">
 	<SpectralPages />
 	{#snippet caption()}
-		Above, a space built in three stages, the new cells of each stage bright. Below, each cell is a dot, placed at (stage, degree −
+		Above, a space built in three stages, the new cells of each stage in strong colours. Below, each cell is a dot, placed at (stage, degree −
 		stage); cells about to cancel are rose, in both pictures. <em>Two disks on a segment:</em> on \(E^1\) two \(d^1\) arrows cancel
 		\(t\) against \(w\) (the segment joins the two points) and \(f\) against \(b\); on \(E^2\) a \(d^2\), of slope \((-2,1)\), cancels
 		the disk \(e\) against the loop \(c\) it fills, two stages earlier; \(E^3 = E^\infty\) leaves one dot, so the space has the homology of

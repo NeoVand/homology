@@ -16,6 +16,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import Tone from '$lib/components/prose/Tone.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Conjecture from '$lib/components/prose/Conjecture.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
@@ -840,7 +841,7 @@
 	<GeneratorExplorer />
 	{#snippet caption()}
 		Starting at \(0\) and repeatedly adding \(k\) traces a star that closes up when it returns to <span class="nw">\(0\).</span> The dots it
-		visits form the subgroup <span class="nw">\(\langle k \rangle\).</span> (The white arrow is the first step.) Which \(k\) visit every dot? What happens when \(n\) is prime? The
+		visits form the subgroup <span class="nw">\(\langle k \rangle\).</span> (The <Tone night="white" day="dark" /> arrow is the first step.) Which \(k\) visit every dot? What happens when \(n\) is prime? The
 		chips list every subgroup of <span class="nw">\(\Z/n\):</span> there is exactly one for each divisor of <span class="nw">\(n\).</span>
 	{/snippet}
 </Figure>

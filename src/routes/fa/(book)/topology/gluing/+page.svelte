@@ -15,6 +15,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import Tone from '$lib/components/prose/Tone.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import Cite from '$lib/components/prose/Cite.svelte';
@@ -327,7 +328,7 @@
 <Figure num="2.2.4" title="کارگاه چسباندن" hint="یک رویه انتخاب کنید · چسباندن را پخش کنید یا لغزنده را بکشید · برای چرخاندن، تصویر را بکشید">
 	<GluingWorkshop />
 	{#snippet caption()}
-		شش رویه از یک مربع. یال‌های طلایی \(a\) و یال‌های فیروزه‌ای \(b\) نام دارند؛ یال‌های خط‌چینِ عاجی آزادند و مرز را می‌سازند.
+		شش رویه از یک مربع. یال‌های طلایی \(a\) و یال‌های فیروزه‌ای \(b\) نام دارند؛ یال‌های خط‌چینِ <Tone night="عاجی" day="تیره" /> آزادند و مرز را می‌سازند.
 		گوشه‌های هم‌رنگ سرانجام به یک نقطه می‌رسند. بطری کلاین و صفحهٔ تصویری را نمی‌شود تمام کرد مگر آنکه ورقه از خودش بگذرد؛ جای
 		گذشتن به رنگ صورتی کشیده شده است.
 	{/snippet}

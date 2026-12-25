@@ -2,6 +2,7 @@
 	import Epigraph from '$lib/components/prose/Epigraph.svelte';
 	import Ahead from '$lib/components/prose/Ahead.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import Tone from '$lib/components/prose/Tone.svelte';
 	import Definition from '$lib/components/prose/Definition.svelte';
 	import Theorem from '$lib/components/prose/Theorem.svelte';
 	import Proposition from '$lib/components/prose/Proposition.svelte';
@@ -511,10 +512,10 @@
 	\(H_1\) makes of all this.
 </p>
 
-<Figure num="5.1.3" title="A functor turns spaces into groups" hint="Follow the white point · change p, q (the loop) and r, s (the map)">
+<Figure num="5.1.3" title="A functor turns spaces into groups" hint="Follow the moving point · change p, q (the loop) and r, s (the map)">
 	<FunctorCamera />
 	{#snippet caption()}
-		The white point goes round the first circle, its image \(f(z)\) runs along the gold loop, and \(g(f(z))\) goes round the last
+		The <Tone night="white" day="dark" /> point goes round the first circle, its image \(f(z)\) runs along the gold loop, and \(g(f(z))\) goes round the last
 		circle. \(H_1\) sends each circle to \(\Z\), the torus to \(\Z^2\), and each map to a matrix: \(f_*\) sends the generator \(1\) to the
 		class \((p,q)\) of the gold loop, and \(g_*(a,b) = ra + sb\). The composite \(g\circ f\) winds the circle \(rp+sq\) times around
 		the circle on the right, and \(H_1\) turns it into multiplication by \(rp+sq\) — which is exactly the matrix product

@@ -14,6 +14,7 @@
 	import Question from '$lib/components/prose/Question.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import Tone from '$lib/components/prose/Tone.svelte';
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Conjecture from '$lib/components/prose/Conjecture.svelte';
@@ -203,10 +204,10 @@
 	پرسشی که این فصل را پیش می‌برد این است. در صفحه‌ای که سوراخی در آن زده‌اند، دو مسیر از نقطهٔ \(x_0\) به نقطهٔ \(x_1\) بردارید. <em>آیا
 	می‌شود یکی از این دو را پیوسته لغزاند تا روی دیگری بیفتد، بی‌آنکه دو سرش از جا تکان بخورند و بی‌آنکه هیچ‌وقت از روی سوراخ رد
 	شود؟</em> همین پایین امتحان کنید: مسیر طلاییِ \(\gamma_0\) سر جایش می‌ماند؛ مهرهٔ فیروزه‌ای را بکشید تا شکل \(\gamma_1\) عوض شود، بعد مهرهٔ
-	سفید را در طول ردش بکشید تا فیلمی پخش شود که یکی را روی دیگری می‌لغزاند.
+	<Tone night="سفید" day="تیره" /> را در طول ردش بکشید تا فیلمی پخش شود که یکی را روی دیگری می‌لغزاند.
 </p>
 
-<Figure num="2.3.1" title="مسیرهایی دور یک سوراخ" hint="مهرهٔ فیروزه‌ای را بکشید تا γ₁ شکل عوض کند · مهرهٔ سفید را بکشید تا فیلم جلو برود">
+<Figure num="2.3.1" title="مسیرهایی دور یک سوراخ" hint="مهرهٔ فیروزه‌ای را بکشید تا γ₁ شکل عوض کند · مهرهٔ وسطی را بکشید تا فیلم جلو برود">
 	<PathHomotopy />
 	{#snippet caption()}
 		فیلمِ خط راست، \(H(s,t) = (1-t)\,\gamma_0(s) + t\,\gamma_1(s)\): هر نقطهٔ \(\gamma_0\) روی خطی راست (خط‌های کم‌رنگ) تا نقطهٔ متناظرش روی
@@ -560,7 +561,7 @@
 	<Timetable />
 	{#snippet caption()}
 		مربعِ یک هموتوپیِ \(H\)، که در آن زمان سفر، \(s\)، رو به راست می‌رود و زمان فیلم، \(t\)، رو به بالا؛ و خودِ فضا، با سه طوقه در \(x_0\). هر
-		نقطهٔ \((s,t)\) از مربع جایی از فضا را نشان می‌دهد، \(H(s,t)\): مهرهٔ سفید. وقتی دو نقطهٔ جدایی از \(\tfrac14, \tfrac12\) تا
+		نقطهٔ \((s,t)\) از مربع جایی از فضا را نشان می‌دهد، \(H(s,t)\): مهرهٔ <Tone night="سفید" day="تیره" />. وقتی دو نقطهٔ جدایی از \(\tfrac14, \tfrac12\) تا
 		\(\tfrac12, \tfrac34\) بلغزند، \((\alpha\cdot\beta)\cdot\gamma\) به \(\alpha\cdot(\beta\cdot\gamma)\) تبدیل می‌شود. «وارون‌ها» را انتخاب
 		کنید تا ببینید \(\alpha\cdot\bar\alpha\) چطور به طوقهٔ ثابت جمع می‌شود: مسافر هر بار زودتر از پیش روی \(\alpha\) برمی‌گردد، همیشه در
 		لحظهٔ خط‌چینِ \(s = \tfrac12\)؛ در طول هر خم نازک در مربع، مسافر در یک نقطهٔ ثابت از \(\alpha\) است.

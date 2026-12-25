@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Epigraph from '$lib/components/prose/Epigraph.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import Tone from '$lib/components/prose/Tone.svelte';
 	import Definition from '$lib/components/prose/Definition.svelte';
 	import Theorem from '$lib/components/prose/Theorem.svelte';
 	import Example from '$lib/components/prose/Example.svelte';
@@ -415,7 +416,7 @@
 	<HodgeDecomp />
 	{#snippet caption()}
 		A flow on a triangulated annulus (or a rectangle with two holes) and its three Hodge parts, drawn as arrows whose thickness shows
-		their size. The gradient part (teal) climbs from low potential to high, from the dark vertices to the bright ones; the curl part
+		their size. The gradient part (teal) climbs from low potential to high, from the <Tone night="dark vertices to the bright ones" day="pale vertices to the deep teal ones" />; the curl part
 		(violet) circulates around individual triangles; the harmonic part (rose) circulates around the holes. Click an edge to change the
 		flow, and watch the energy \(\|f\|^2\) split into the three energies. However you edit, the harmonic part stays in a space of
 		dimension \(b_1\): on the annulus it is always the same pattern, only stronger or weaker or reversed.
@@ -691,7 +692,7 @@
 	{#snippet caption()}
 		The fibres of the Hopf map, drawn in ordinary space by stereographic projection from the 3-sphere. Each coloured circle sits over
 		the point of the same colour on the little base sphere: the circles over one circle of latitude fill a torus (switch on “Show the
-		tori”), and the tori are nested. The two white fibres sit over the poles (the white dots): over the north pole, the flat circle at
+		tori”), and the tori are nested. The two <Tone night="white" day="dark" /> fibres sit over the poles (the <Tone night="white" day="dark" /> dots): over the north pole, the flat circle at
 		the core of every torus; over the south pole, the vertical axis — a circle through the point at infinity. The gold and teal circles
 		are the fibres over the gold and the teal point. Drag either point anywhere on the little sphere: the circles tilt, swell and
 		shrink, and stay linked exactly once.

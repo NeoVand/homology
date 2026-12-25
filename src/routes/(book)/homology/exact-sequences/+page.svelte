@@ -16,6 +16,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import Tone from '$lib/components/prose/Tone.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
@@ -548,7 +549,7 @@
 <Figure num="3.6.7" title="Slice the bagel, saw the bottle" hint="Choose a surface · open and close it · drag to rotate">
 	<SliceSurfaces />
 	{#snippet caption()}
-		The two halves of each surface, opened like a book. The halves \(U\) (blue) and \(V\) (violet) of the torus are cylinders, and the cut consists of two gold circles. The halves of the Klein bottle are Möbius bands, mirror images of each other, and the cut is a single gold circle, which the white bead travels in one go. Thicken each half a little beyond the cut, and the overlap \(U\cap V\) is a thin annulus around each gold circle. (In space the bottle has to pass through itself, so each band crosses itself where the neck enters the body.)
+		The two halves of each surface, opened like a book. The halves \(U\) (blue) and \(V\) (violet) of the torus are cylinders, and the cut consists of two gold circles. The halves of the Klein bottle are Möbius bands, mirror images of each other, and the cut is a single gold circle, which the <Tone night="white" day="dark" /> bead travels in one go. Thicken each half a little beyond the cut, and the overlap \(U\cap V\) is a thin annulus around each gold circle. (In space the bottle has to pass through itself, so each band crosses itself where the neck enters the body.)
 	{/snippet}
 </Figure>
 
@@ -582,7 +583,7 @@
 </p>
 \[ \Phi_1\colon\Z\to\Z^2,\qquad 1\mapsto(2,\,-2). \]
 
-<Figure num="3.6.9" title="The boundary of a Möbius band goes around twice" hint="Play the walk, or drag the white bead · drag to rotate">
+<Figure num="3.6.9" title="The boundary of a Möbius band goes around twice" hint="Play the walk, or drag the bead · drag to rotate">
 	<MobiusDouble />
 	{#snippet caption()}
 		A bead walks once along the teal boundary of a Möbius band, which is a single closed curve. Its shadow on the gold core circle goes around <em>twice</em>. That factor \(2\) is the \(\Phi_1(1) = (2,-2)\) of the Klein bottle computation, and it is where the torsion \(\Z/2\) comes from.

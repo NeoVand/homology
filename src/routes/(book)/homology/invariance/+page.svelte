@@ -18,6 +18,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import Tone from '$lib/components/prose/Tone.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Conjecture from '$lib/components/prose/Conjecture.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
@@ -292,7 +293,7 @@
 <Figure num="3.5.4" title="Chop and slide" hint="Play or scrub · take another loop">
 	<ChopAndSlide />
 	{#snippet caption()}
-		A singular \(1\)-cycle, a wiggly loop, in a ring that has been cut into triangles. The white dots chop it into pieces, each with its own nearest corner. Then every point slides towards the nearest corner of the triangle it is in. This is a homotopy, and no point ever leaves its triangle. In the end the loop lies along the edges (a last tiny nudge puts it exactly on them): it has become a simplicial cycle in the same homology class, because, as the next section shows, a homotopy cannot change the class. A loop round the hole ends as a cycle round the hole; one that does not go round it ends as a boundary.
+		A singular \(1\)-cycle, a wiggly loop, in a ring that has been cut into triangles. The hollow dots chop it into pieces, each with its own nearest corner. Then every point slides towards the nearest corner of the triangle it is in. This is a homotopy, and no point ever leaves its triangle. In the end the loop lies along the edges (a last tiny nudge puts it exactly on them): it has become a simplicial cycle in the same homology class, because, as the next section shows, a homotopy cannot change the class. A loop round the hole ends as a cycle round the hole; one that does not go round it ends as a boundary.
 	{/snippet}
 </Figure>
 
@@ -637,7 +638,7 @@
 <Figure num="3.5.11" title="Counting preimages with signs" hint="Drag the point y · change n and a">
 	<DegreeHelix />
 	{#snippet caption()}
-		A map \(f\) from the circle to the circle, drawn as a graph on a glass cylinder: \(n\) steady turns with a wobble of size \(a\) added, such as \(f(\theta) = n\theta + a\sin\theta\). Height is the position \(\theta\) on the domain circle; the direction from the axis is where \(f\) sends it. The graph’s shadow on the blue target circle winds \(n\) times. The white line rises from a target point \(y\) and meets the graph at every preimage of \(y\): green where \(f\) turns forwards, rose where it turns backwards. Once the wobble is large enough the graph folds back on itself, and preimages appear or vanish in pairs, one of each sign, so the count \(\#(+) - \#(-)\) stays \(n\).
+		A map \(f\) from the circle to the circle, drawn as a graph on a glass cylinder: \(n\) steady turns with a wobble of size \(a\) added, such as \(f(\theta) = n\theta + a\sin\theta\). Height is the position \(\theta\) on the domain circle; the direction from the axis is where \(f\) sends it. The graph’s shadow on the blue target circle winds \(n\) times. The <Tone night="white" day="dark" /> line rises from a target point \(y\) and meets the graph at every preimage of \(y\): green where \(f\) turns forwards, rose where it turns backwards. Once the wobble is large enough the graph folds back on itself, and preimages appear or vanish in pairs, one of each sign, so the count \(\#(+) - \#(-)\) stays \(n\).
 	{/snippet}
 </Figure>
 
@@ -830,7 +831,7 @@
 <Figure num="3.5.14" title="A loop that bounds but cannot shrink" hint="Drag the teal loop, on the torus or on the square">
 	<CommutatorTorus />
 	{#snippet caption()}
-		A torus with a hole (rim in rose), and beside it the same torus cut open along \(a\) and \(b\). The teal loop runs along \(a\), then \(b\), then \(a\) backwards, then \(b\) backwards; follow the white bead. Drag it towards the hole. At every stage it is the boundary of the shaded teal surface, so it is \(0\) in \(H_1\). Yet it is the commutator \(aba^{-1}b^{-1}\neq 1\) in \(\pi_1\): it hugs the hole and cannot be shrunk.
+		A torus with a hole (rim in rose), and beside it the same torus cut open along \(a\) and \(b\). The teal loop runs along \(a\), then \(b\), then \(a\) backwards, then \(b\) backwards; follow the <Tone night="white" day="dark" /> bead. Drag it towards the hole. At every stage it is the boundary of the shaded teal surface, so it is \(0\) in \(H_1\). Yet it is the commutator \(aba^{-1}b^{-1}\neq 1\) in \(\pi_1\): it hugs the hole and cannot be shrunk.
 	{/snippet}
 </Figure>
 

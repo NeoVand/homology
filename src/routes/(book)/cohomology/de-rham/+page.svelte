@@ -14,6 +14,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import Tone from '$lib/components/prose/Tone.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
@@ -153,7 +154,7 @@
 
 <Figure title="The angle as a spiral staircase" hint="Drag to rotate · play or scrub the walk" num="4.4.2">
 	<Helicoid />
-	{#snippet caption()}The helicoid has one sheet for each possible value of the angle; its storeys are \(2\pi\) apart, and the rose axis is the missing origin. The three pale landings, where \(\theta\) is \(0\), \(2\pi\) and \(4\pi\), lie over one and the same ray of the floor. The gold loop in the floor lifts to the gold path on the ramp. Around the hole, each lap climbs exactly one storey — the integral of \(d\theta\) along the loop is the height gained. Beside the hole, the path returns to its starting height. (This surface is a picture of what mathematicians call the Riemann surface of the logarithm.){/snippet}
+	{#snippet caption()}The helicoid has one sheet for each possible value of the angle; its storeys are \(2\pi\) apart, and the rose axis is the missing origin. The three <Tone night="pale" day="dark" /> landings, where \(\theta\) is \(0\), \(2\pi\) and \(4\pi\), lie over one and the same ray of the floor. The gold loop in the floor lifts to the gold path on the ramp. Around the hole, each lap climbs exactly one storey — the integral of \(d\theta\) along the loop is the height gained. Beside the hole, the path returns to its starting height. (This surface is a picture of what mathematicians call the Riemann surface of the logarithm.){/snippet}
 </Figure>
 
 <h3 id="winding">Winding numbers</h3>

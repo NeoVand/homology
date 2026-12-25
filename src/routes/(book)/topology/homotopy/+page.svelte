@@ -14,6 +14,7 @@
 	import Question from '$lib/components/prose/Question.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import Tone from '$lib/components/prose/Tone.svelte';
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Conjecture from '$lib/components/prose/Conjecture.svelte';
@@ -203,11 +204,11 @@
 <p>
 	Here is the question that drives the chapter. In the plane with a hole punched in it, take two paths from a point \(x_0\) to a point
 	\(x_1\). <em>Can one path be continuously slid onto the other, keeping its ends pinned down, without ever passing through the
-	hole?</em> Try it below: the gold path \(\gamma_0\) stays put; drag the teal bead to reshape \(\gamma_1\), then drag the white bead
+	hole?</em> Try it below: the gold path \(\gamma_0\) stays put; drag the teal bead to reshape \(\gamma_1\), then drag the <Tone night="white" day="dark" /> bead
 	along its track to run the movie that slides one onto the other.
 </p>
 
-<Figure num="2.3.1" title="Paths around a hole" hint="Drag the teal bead to reshape γ₁ · drag the white bead to run the movie">
+<Figure num="2.3.1" title="Paths around a hole" hint="Drag the teal bead to reshape γ₁ · drag the middle bead to run the movie">
 	<PathHomotopy />
 	{#snippet caption()}
 		The straight-line movie \(H(s,t) = (1-t)\,\gamma_0(s) + t\,\gamma_1(s)\): every point of \(\gamma_0\) slides along a straight
@@ -566,7 +567,7 @@
 	<Timetable />
 	{#snippet caption()}
 		The square of a homotopy \(H\), with trip time \(s\) running across and movie time \(t\) running up, and the space, three
-		loops at \(x_0\). Each point \((s,t)\) of the square is a position \(H(s,t)\) in the space: the white bead. Sliding the two
+		loops at \(x_0\). Each point \((s,t)\) of the square is a position \(H(s,t)\) in the space: the <Tone night="white" day="dark" /> bead. Sliding the two
 		breakpoints from \(\tfrac14, \tfrac12\) to \(\tfrac12, \tfrac34\) turns \((\alpha\cdot\beta)\cdot\gamma\) into
 		\(\alpha\cdot(\beta\cdot\gamma)\). Choose “Inverses” to see \(\alpha\cdot\bar\alpha\) shrink to the constant loop by turning back
 		earlier and earlier on \(\alpha\), always at the dashed moment \(s = \tfrac12\); along each thin curve in the square the traveller

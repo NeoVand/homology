@@ -16,6 +16,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import Tone from '$lib/components/prose/Tone.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
@@ -599,7 +600,7 @@
 	<Playground />
 	{#snippet caption()}
 		The barcode (\(H_0\) teal, \(H_1\) gold) and persistence diagram of the Vietoris–Rips filtration of the cloud above, with the
-		current radius \(r\) marked in both. Hover over or tap a gold bar to see the loop it tracks: the white edge that closes it at its
+		current radius \(r\) marked in both. Hover over or tap a gold bar to see the loop it tracks: the <Tone night="white" day="dark" /> edge that closes it at its
 		birth and the teal triangle that fills it at its death. A teal bar shows the piece that dies.
 	{/snippet}
 </Figure>

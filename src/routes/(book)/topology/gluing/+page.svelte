@@ -15,6 +15,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import Tone from '$lib/components/prose/Tone.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import Cite from '$lib/components/prose/Cite.svelte';
@@ -330,7 +331,7 @@
 <Figure num="2.2.4" title="The gluing workshop" hint="Pick a surface · play or scrub the gluing · drag the picture to turn it">
 	<GluingWorkshop />
 	{#snippet caption()}
-		Six surfaces from one square. Gold edges are called \(a\), teal edges \(b\); dashed ivory edges are free and become the
+		Six surfaces from one square. Gold edges are called \(a\), teal edges \(b\); dashed <Tone night="ivory" day="dark" /> edges are free and become the
 		boundary. Corners of the same colour end up at the same point. The Klein bottle and the projective plane cannot be finished
 		without the sheet passing through itself; the crossing is drawn in rose.
 	{/snippet}
