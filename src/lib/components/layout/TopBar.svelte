@@ -7,6 +7,7 @@
 	import { ui, setSidebar, syncSidebar } from '$lib/stores/ui.svelte';
 	import Logo from './Logo.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
+	import LightSwitch from './LightSwitch.svelte';
 	import DuoIcon from '$lib/components/ui/DuoIcon.svelte';
 	import { mapItem, shelf } from '$lib/content/shelf';
 	import { ChevronDownIcon, MenuIcon, SearchIcon, ShelfIcon, SidebarIcon } from '$lib/icons';
@@ -148,6 +149,7 @@
 				</div>
 			{/if}
 		</div>
+		<LightSwitch />
 		<a class="lang" href={otherHref} hreflang={other} lang={other} title={t('این صفحه به فارسی', 'This page in English')}>{t('فارسی', 'English')}</a>
 	</nav>
 
@@ -224,7 +226,12 @@
 		letter-spacing: 0.16em;
 		text-transform: uppercase;
 		font-size: 0.92rem;
-		background: linear-gradient(180deg, #fff3d6 0%, #f2d08f 45%, #c4974c 100%);
+		background: linear-gradient(
+			180deg,
+			var(--day, #b98224) var(--night, #fff3d6) 0%,
+			var(--day, #93640e) var(--night, #f2d08f) 45%,
+			var(--day, #6d4708) var(--night, #c4974c) 100%
+		);
 		-webkit-background-clip: text;
 		background-clip: text;
 		color: transparent;

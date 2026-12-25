@@ -2,7 +2,8 @@
 	// A fixed, hand-drawn night sky behind the whole site. Drawn once into a
 	// canvas (and again on resize), when the browser is idle after the page has
 	// loaded, then faded in: no per-frame cost and nothing in the way of loading.
-	import { onMount } from 'svelte';
+	import { theme } from '$lib/theme';
+	import { onMount, untrack } from 'svelte';
 
 	let canvas: HTMLCanvasElement;
 	let drawn = $state(false);
@@ -18,6 +19,44 @@
 		};
 	}
 
+	/** By day the page is a sheet of handmade paper, with flecks of gold leaf and threads of colour in it. */
+	function drawPaper(ctx: CanvasRenderingContext2D, w: number, h: number) {
+		const rand = mulberry32(1895);
+		const clouds = [
+			{ x: 0.86, y: 0.16, r: 0.42, c: '150,126,240', a: 0.085 },
+			{ x: 0.08, y: 0.66, r: 0.48, c: '96,178,220', a: 0.09 },
+			{ x: 0.62, y: 1.0, r: 0.45, c: '240,150,190', a: 0.075 },
+			{ x: 0.42, y: 0.0, r: 0.42, c: '244,196,96', a: 0.12 }
+		];
+		for (const n of clouds) {
+			const g = ctx.createRadialGradient(n.x * w, n.y * h, 0, n.x * w, n.y * h, n.r * Math.max(w, h));
+			g.addColorStop(0, `rgba(${n.c},${n.a})`);
+			g.addColorStop(1, `rgba(${n.c},0)`);
+			ctx.fillStyle = g;
+			ctx.fillRect(0, 0, w, h);
+		}
+		// flecks: small torn pieces of leaf, most of them hardly there
+		const count = Math.round((w * h) / 5200);
+		for (let i = 0; i < count; i++) {
+			const x = rand() * w;
+			const y = rand() * h;
+			const m = Math.pow(rand(), 4);
+			const r = 0.4 + m * 1.7;
+			const tint = rand();
+			ctx.globalAlpha = 0.16 + 0.42 * m;
+			ctx.fillStyle = tint < 0.7 ? 'rgb(202,150,46)' : tint < 0.85 ? 'rgb(110,130,205)' : 'rgb(206,120,150)';
+			ctx.beginPath();
+			const turn = rand() * Math.PI;
+			for (let k = 0; k < 5; k++) {
+				const a = turn + (k * 2 * Math.PI) / 5;
+				const q = r * (0.65 + 0.6 * rand());
+				ctx.lineTo(x + q * Math.cos(a), y + q * Math.sin(a));
+			}
+			ctx.fill();
+		}
+		ctx.globalAlpha = 1;
+	}
+
 	function draw() {
 		const dpr = Math.min(window.devicePixelRatio || 1, 2);
 		const w = window.innerWidth;
@@ -30,6 +69,12 @@
 		if (!ctx) return;
 		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 		ctx.clearRect(0, 0, w, h);
+		if (theme.day) {
+			drawPaper(ctx, w, h);
+			twinkles = [];
+			drawn = true;
+			return;
+		}
 		const rand = mulberry32(1895); // the year of Analysis Situs
 
 		// faint nebulae
@@ -101,6 +146,12 @@
 		twinkles = tw;
 		drawn = true;
 	}
+
+	$effect(() => {
+		void theme.day;
+		// (the first drawing waits until the page has loaded, see below)
+		if (untrack(() => drawn)) untrack(draw);
+	});
 
 	onMount(() => {
 		const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));

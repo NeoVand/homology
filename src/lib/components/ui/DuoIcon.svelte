@@ -8,7 +8,7 @@
 		tone: string;
 		fill: number[];
 		accent: number[];
-		motion: 'hop' | 'write' | 'tilt' | 'lean';
+		motion: 'hop' | 'write' | 'tilt' | 'lean' | 'spin';
 	}
 </script>
 
@@ -67,6 +67,10 @@
 			transform-origin: 20px 21px;
 			animation: lean 0.7s var(--ease);
 		}
+		:global(:is(a, button):is(:hover, :focus-visible)) .m-spin .accent {
+			transform-origin: 12px 12px;
+			animation: spin 0.9s var(--ease);
+		}
 	}
 	@keyframes hop {
 		35% {
@@ -90,6 +94,11 @@
 		}
 		65% {
 			transform: rotate(7deg);
+		}
+	}
+	@keyframes spin {
+		to {
+			transform: rotate(45deg);
 		}
 	}
 	@keyframes lean {

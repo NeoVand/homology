@@ -63,5 +63,7 @@ export {
 	PiSquareIcon as NotationSquareIcon,
 	PuzzleIcon,
 	LibraryIcon as SourcesIcon,
-	Bookshelf01Icon as ShelfIcon
+	Bookshelf01Icon as ShelfIcon,
+	Sun03Icon as SunIcon,
+	Moon02Icon as MoonIcon
 } from '@hugeicons/core-free-icons';
