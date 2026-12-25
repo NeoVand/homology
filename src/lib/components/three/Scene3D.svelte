@@ -53,11 +53,12 @@
 
 <script lang="ts">
 	import { t } from '$lib/i18n';
-	import { onMount, type Snippet } from 'svelte';
+	import { onMount, untrack, type Snippet } from 'svelte';
 	import * as THREE from 'three';
 	import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 	import { register, unregister, wake, type LiveScene } from '$lib/three/manager';
 	import { disposeTree, tickMaterials } from '$lib/three/materials';
+	import { theme } from '$lib/theme';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import { ResetIcon } from '$lib/icons';
 
@@ -106,6 +107,15 @@
 	let engaged = $state(false);
 	let resetView: (() => void) | null = null;
 	let setEngaged: ((on: boolean) => void) | null = null;
+	// the reader has changed between night and day: the scene is built again in the other materials,
+	// seen from where the reader had turned it
+	let rebuild: (() => void) | null = null;
+	let madeFor = untrack(() => theme.day);
+	$effect(() => {
+		if (theme.day === madeFor) return;
+		madeFor = theme.day;
+		rebuild?.();
+	});
 
 	onMount(() => {
 		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -115,10 +125,19 @@
 		let destroyFn: (() => void) | null = null;
 		let creating = false;
 		let visible = false;
+		let view: { eye: THREE.Vector3; at: THREE.Vector3 | null } | null = null;
+		rebuild = () => {
+			if (!live) return;
+			keepView?.();
+			destroyFn?.();
+			if (visible) create();
+		};
+		let keepView: (() => void) | null = null;
 
 		async function create() {
 			if (creating || live) return;
 			creating = true;
+			const day = theme.day;
 			let renderer: THREE.WebGLRenderer;
 			try {
 				renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -166,6 +185,13 @@
 					canvas.style.touchAction = 'pan-y';
 				}
 			}
+			if (view && controls) {
+				cam.position.copy(view.eye);
+				if (view.at) controls.target.copy(view.at);
+				controls.update();
+			}
+			view = null;
+			keepView = () => (view = { eye: cam.position.clone(), at: controls?.target.clone() ?? null });
 			resetView = () => {
 				cam.position.copy(p0);
 				controls?.target.copy(t0);
@@ -377,6 +403,7 @@
 				live = null;
 				destroyFn = null;
 				resetView = null;
+				keepView = null;
 				setEngaged = null;
 				status = 'idle';
 				shown = false;
@@ -387,6 +414,8 @@
 			status = 'live';
 			creating = false;
 			wake();
+			// the light was changed while the scene was being made
+			if (theme.day !== day) rebuild?.();
 		}
 
 		const io = new IntersectionObserver(
@@ -409,6 +438,7 @@
 		io.observe(container);
 
 		return () => {
+			rebuild = null;
 			io.disconnect();
 			destroyFn?.();
 		};

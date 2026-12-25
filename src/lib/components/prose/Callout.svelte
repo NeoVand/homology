@@ -1,4 +1,5 @@
 <script lang="ts" module>
+	import { both } from '$lib/theme';
 	import {
 		AheadIcon,
 		ConjectureIcon,
@@ -47,7 +48,7 @@
 		key: { label: 'Key idea', fa: 'ایدهٔ کلیدی', color: 'var(--gold-bright)', icon: KeyIdeaIcon },
 		warning: { label: 'Careful', fa: 'دقت کنید', color: 'var(--amber)', icon: WarningIcon },
 		remark: { label: 'Remark', fa: 'نکته', color: 'var(--ink-faint)', icon: RemarkIcon },
-		history: { label: 'A little history', fa: 'کمی تاریخ', color: '#c9a77a', icon: HistoryIcon },
+		history: { label: 'A little history', fa: 'کمی تاریخ', color: both('#c9a77a'), icon: HistoryIcon },
 		recap: { label: 'Recap', fa: 'جمع‌بندی', color: 'var(--gold)', icon: RecapIcon },
 		question: { label: 'Pause and ponder', fa: 'کمی درنگ کنید', color: 'var(--rose)', icon: QuestionIcon },
 		notation: { label: 'Notation', fa: 'نمادگذاری', color: 'var(--blue)', icon: NotationIcon },

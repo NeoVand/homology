@@ -1,6 +1,14 @@
 // The book's 3D look: iridescent "thin-film" glass surfaces with fine
 // parametric grid lines, glowing gold curves, and soft luminous points.
+//
+// By day the same things are made of other stuff: the glass is mother-of-pearl, the curves are
+// lacquer lit from above, and light that was added to the dark becomes a faint wash of colour on the
+// paper. A material is made for the edition the reader is in; Scene3D builds a scene again when the
+// reader changes over, so a figure only has to take its colours from color() and shaderColor(), and
+// its glows from glowBlending() and glowOpacity().
 import * as THREE from 'three';
+import { now, theme } from '$lib/theme';
+import { dayText } from '$lib/theme/twin.js';
 import { GAP_LAYER, gapGLSL, gapVertexGLSL, type Gaps } from './gaps';
 
 /** The semantic palette, mirrored from app.css. */
@@ -22,14 +30,43 @@ export const palette = {
 
 export type PaletteName = keyof typeof palette;
 
+/** the same by day: a little lighter than the ink of the page, because shading darkens them */
+const dayPalette: Record<PaletteName, number> = {
+	gold: 0xc4850f,
+	goldDeep: 0xa87a2c,
+	goldPale: 0x6b4708,
+	goldBright: 0xb0730a,
+	teal: 0x0d938b,
+	violet: 0x6d53e6,
+	rose: 0xd4337f,
+	blue: 0x2f6fe0,
+	green: 0x2b9156,
+	amber: 0xc96a0c,
+	red: 0xd43c3c,
+	ivory: 0x232a4a,
+	ink: 0xfdfbf6
+};
+
+/** The definition a shader tests (#ifdef DAY) to shade for paper instead of the night. */
+export const dayDefine = (): Record<string, string> => (theme.day ? { DAY: '' } : {});
+/** How a glow meets what is behind it: added to the night, laid thinly over the paper. */
+export const glowBlending = (): THREE.Blending => (theme.day ? THREE.NormalBlending : THREE.AdditiveBlending);
+export const glowOpacity = (night: number, day = night * 0.45): number => (theme.day ? day : night);
+/** A colour that fades away as k goes from 1 to 0, for vertex colours: into the dark, or into the paper. */
+export function faded(c: THREE.Color, k: number, out = new THREE.Color()): THREE.Color {
+	return theme.day ? out.set(0xfbf7ee).lerp(c, k) : out.copy(c).multiplyScalar(k);
+}
+
 /**
  * A colour for three.js's built-in materials (MeshBasicMaterial, SpriteMaterial,
  * PointsMaterial…). three.js stores colours in linear space and converts them back
- * to sRGB when it draws, so these come out exactly as the CSS palette.
+ * to sRGB when it draws, so these come out exactly as the CSS palette. Every colour is
+ * given as it looks at night; by day its twin comes back (see $lib/theme).
  */
 export function color(c: PaletteName | number | string): THREE.Color {
-	if (typeof c === 'string' && c in palette) return new THREE.Color(palette[c as PaletteName]);
-	return new THREE.Color(c as THREE.ColorRepresentation);
+	if (typeof c === 'string' && c in palette) return new THREE.Color((theme.day ? dayPalette : palette)[c as PaletteName]);
+	if (typeof c === 'number') c = '#' + c.toString(16).padStart(6, '0');
+	return new THREE.Color(now(c));
 }
 
 /**
@@ -39,6 +76,35 @@ export function color(c: PaletteName | number | string): THREE.Color {
  */
 export function shaderColor(c: PaletteName | number | string): THREE.Color {
 	return color(c).convertLinearToSRGB();
+}
+
+/**
+ * The daylight body of a glass surface, for shaders that draw one of their own: mother-of-pearl, washed
+ * with the film's colours, deeper towards the edge, with a cool shade away from the light (diff: 0–1).
+ */
+export const pearlGLSL = /* glsl */ `
+	vec3 pearl(vec3 sheen, float ndv, float diff, float wash) {
+		vec3 shade = mix(vec3(0.7, 0.73, 0.88), vec3(1.0), smoothstep(0.05, 0.95, diff));
+		vec3 c = mix(vec3(0.97, 0.975, 1.0), sheen, wash) * shade;
+		return mix(c, sheen * vec3(0.6, 0.58, 0.72), 0.75 * pow(1.0 - ndv, 2.6));
+	}
+`;
+
+/**
+ * Lines whose vertex colours carry how strong they are: a colour times a strength from 0 to 1. By night they
+ * are added to the dark, so that strength 0 is nothing; by day the strength is how much ink there is.
+ */
+export function streakMaterial(opacity = 1): THREE.LineBasicMaterial {
+	const m = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity, depthWrite: false, blending: glowBlending() });
+	if (theme.day)
+		m.onBeforeCompile = (s) => {
+			s.fragmentShader = s.fragmentShader.replace(
+				'#include <color_fragment>',
+				`float ink = max(vColor.r, max(vColor.g, vColor.b));
+				diffuseColor = vec4(vColor.rgb / max(ink, 1e-4) * 0.5, diffuseColor.a * min(1.0, 1.9 * ink));`
+			);
+		};
+	return m;
 }
 
 // ── iridescent surface ─────────────────────────────────────────────────────
@@ -160,6 +226,7 @@ const iridescentFragment = /* glsl */ `
 	varying vec2 vUv;
 	#include <common>
 	#include <clipping_planes_pars_fragment>
+	${pearlGLSL}
 
 	// cosine palette tuned to a cyan → violet → rose → gold thin-film sheen
 	vec3 film(float t) {
@@ -198,6 +265,15 @@ const iridescentFragment = /* glsl */ `
 		float spec = pow(max(dot(N, normalize(L1 + V)), 0.0), 70.0);
 		float spec2 = pow(max(dot(N, normalize(L2 + V)), 0.0), 24.0);
 
+		#ifdef DAY
+		// mother-of-pearl: a pale body with the film's colours washed into it, deeper towards the edge,
+		// where one looks through more of it, and a cool shade on the side away from the light
+		vec3 shade = mix(vec3(0.7, 0.73, 0.88), vec3(1.0), smoothstep(0.05, 0.95, diff));
+		vec3 col = pearl(sheen, ndv, diff, 0.2 + 0.16 * uRim);
+		// a tint is stained glass with the light coming through: brighter than the ink of the same name
+		vec3 glass = uTint / mix(1.0, max(uTint.r, max(uTint.g, uTint.b)), 0.6);
+		col = mix(col, mix(vec3(1.0), glass, 0.5) * shade, uTintMix * (1.0 - 0.4 * fres));
+		#else
 		vec3 deep = vec3(0.05, 0.08, 0.2);
 		vec3 body = mix(deep, vec3(0.16, 0.22, 0.52), diff);
 		vec3 col = body * (0.55 + 0.45 * diff);
@@ -205,12 +281,17 @@ const iridescentFragment = /* glsl */ `
 		col += vec3(1.0, 0.96, 0.88) * spec * 0.85;
 		col += sheen * spec2 * 0.35;
 		col = mix(col, uTint * (0.35 + 0.75 * diff) + sheen * 0.15 * fres, uTintMix);
+		#endif
 
 		// highlight band in uv space (used to paint regions on surfaces)
 		if (uHighlight > 0.0) {
 			float inU = step(uHighlightRect.x, vUv.x) * step(vUv.x, uHighlightRect.y);
 			float inV = step(uHighlightRect.z, vUv.y) * step(vUv.y, uHighlightRect.w);
+			#ifdef DAY
+			col = mix(col, mix(vec3(1.0), uHighlightColor, 0.72) * shade, uHighlight * inU * inV * 0.85);
+			#else
 			col = mix(col, uHighlightColor * (0.5 + 0.6 * diff) + vec3(0.15) * fres, uHighlight * inU * inV * 0.8);
+			#endif
 		}
 
 		#ifdef IMPLICIT_GRID
@@ -236,6 +317,13 @@ const iridescentFragment = /* glsl */ `
 		#else
 		float g = max(gridLine(vUv.x, uGrid.x), gridLine(vUv.y, uGrid.y));
 		#endif
+		#ifdef DAY
+		col = mix(col, uGridColor, clamp(g * uGridStrength * (0.95 + 0.3 * fres), 0.0, 1.0));
+		col += (1.0 - col) * (0.85 * spec + 0.25 * spec2);
+		// dimmed is closer to the paper
+		col = 1.0 - (1.0 - col) * uBrightness;
+		if (!outer) col = mix(col, uInnerTint * shade, uInnerTintMix) * mix(1.0, uInnerBrightness, 0.42);
+		#else
 		col += uGridColor * g * uGridStrength * (0.55 + 0.45 * fres);
 
 		col += vec3(0.55, 0.78, 1.0) * pow(fres, 3.0) * uRim;
@@ -243,9 +331,13 @@ const iridescentFragment = /* glsl */ `
 
 		// the inner side (seen through a cut or an open end) is darker and cooler
 		if (!outer) col = mix(col, uInnerTint * (0.35 + 0.75 * diff) + sheen * 0.15 * fres, uInnerTintMix) * uInnerBrightness;
+		#endif
 
 		float alpha = clamp(mix(uOpacity, 1.0, fres * 0.55) + g * uGridStrength * 0.25, 0.0, 1.0) * uFade;
-		gl_FragColor = vec4(col * mix(0.4, 1.0, uFade), alpha);
+		#ifndef DAY
+		col *= mix(0.4, 1.0, uFade);
+		#endif
+		gl_FragColor = vec4(col, alpha);
 	}
 `;
 
@@ -302,7 +394,7 @@ export interface IridescentOptions {
 
 export function iridescent(o: IridescentOptions = {}): THREE.ShaderMaterial {
 	const transparent = (o.opacity ?? 0.92) < 1;
-	const defines: Record<string, string> = {};
+	const defines: Record<string, string> = dayDefine();
 	const uniforms: Record<string, THREE.IUniform> = {
 		uTime: { value: 0 },
 		uOpacity: { value: o.opacity ?? 0.92 },
@@ -312,7 +404,7 @@ export function iridescent(o: IridescentOptions = {}): THREE.ShaderMaterial {
 		uGridColor: { value: shaderColor(o.gridColor ?? 0xbfe4ff) },
 		uFilm: { value: o.film ?? 1.1 },
 		uHue: { value: o.hue ?? 0.0 },
-		uTint: { value: shaderColor(o.tint ?? 'violet') },
+		uTint: { value: washColor(o.tint ?? 'violet').convertLinearToSRGB() },
 		uTintMix: { value: o.tintMix ?? 0 },
 		uRim: { value: o.rim ?? 0.6 },
 		uBrightness: { value: o.brightness ?? 1 },
@@ -567,16 +659,30 @@ const glowCoreFragment = /* glsl */ `
 		vec3 V = normalize(cameraPosition - vWorldPos);
 		float ndv = abs(dot(N, V));
 		float core = pow(ndv, 1.6);
+		#ifdef DAY
+		// lacquer: lit from above, darker towards its edges, with a small bright highlight
+		vec3 Nf = dot(N, V) < 0.0 ? -N : N;
+		vec3 L = normalize(vec3(0.45, 0.85, 0.55));
+		vec3 col = uColor * (0.7 + 0.18 * core + 0.2 * (0.5 + 0.5 * dot(Nf, L)));
+		col += (1.0 - col) * 0.5 * pow(max(dot(Nf, normalize(L + V)), 0.0), 36.0);
+		// dimmed is closer to the paper
+		col = mix(vec3(0.965, 0.95, 0.92), col, clamp(uIntensity, 0.0, 1.0));
+		#else
 		// peak ≈ 1.05 × the palette colour, so bright tubes keep their hue instead of
 		// bleaching to white; a faint sheen along the centre line suggests a glossy tube
 		vec3 col = uColor * (0.6 + 0.45 * core) * uIntensity;
 		col += mix(uColor, vec3(1.0), 0.35) * pow(ndv, 12.0) * 0.12 * uIntensity;
+		#endif
 		#ifdef FLOW
 		// the way the curve runs: pulses of light drifting along it, each brightening slowly towards a
 		// sharp head that points forward (its middle a little ahead of its edges)
 		float x = fract(vAlong * uFlowCount - 0.3 * uTime + 0.25 * (1.0 - ndv));
 		float pulse = pow(x, 3.0) * (1.0 - smoothstep(0.8, 1.0, x));
+		#ifdef DAY
+		col = mix(col, mix(uColor, vec3(1.0), 0.75), 0.85 * pulse);
+		#else
 		col = mix(col, mix(uColor, vec3(1.0), 0.5) * 1.12 * uIntensity, 0.6 * pulse);
+		#endif
 		#endif
 		float a = uOpacity;
 		#ifdef GAPS
@@ -597,7 +703,11 @@ const haloFragment = /* glsl */ `
 		vec3 V = normalize(cameraPosition - vWorldPos);
 		float ndv = abs(dot(N, V));
 		float a = pow(ndv, 2.4) * 0.38 * uIntensity;
+		#ifdef DAY
+		gl_FragColor = vec4(uColor, 0.34 * a);
+		#else
 		gl_FragColor = vec4(uColor * a, a);
+		#endif
 	}
 `;
 
@@ -605,6 +715,7 @@ export function glowCore(c: PaletteName | number | string = 'gold', intensity = 
 	return new THREE.ShaderMaterial({
 		vertexShader: glowVertex,
 		fragmentShader: glowCoreFragment,
+		defines: dayDefine(),
 		uniforms: {
 			uColor: { value: shaderColor(c) },
 			uIntensity: { value: intensity },
@@ -618,10 +729,11 @@ export function glowHalo(c: PaletteName | number | string = 'gold', intensity = 
 	return new THREE.ShaderMaterial({
 		vertexShader: glowVertex,
 		fragmentShader: haloFragment,
+		defines: dayDefine(),
 		uniforms: { uColor: { value: shaderColor(c) }, uIntensity: { value: intensity } },
 		transparent: true,
 		depthWrite: false,
-		blending: THREE.AdditiveBlending
+		blending: glowBlending()
 	});
 }
 
@@ -763,7 +875,7 @@ export function gradientTube(
 		const uv = geo.getAttribute('uv');
 		const col = new Float32Array(uv.count * 3);
 		for (let i = 0; i < uv.count; i++) {
-			const c = colorAt(uv.getX(i));
+			const c = theme.day ? colorAt(uv.getX(i)).clone().convertLinearToSRGB() : colorAt(uv.getX(i));
 			col.set([c.r, c.g, c.b], i * 3);
 		}
 		geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
@@ -773,6 +885,7 @@ export function gradientTube(
 		paint(new THREE.TubeGeometry(curve, segs, radius, rs, o.closed ?? true)),
 		new THREE.ShaderMaterial({
 			vertexShader: gradientVertex,
+			defines: dayDefine(),
 			fragmentShader: glowCoreFragment.replace('uniform vec3 uColor;', 'varying vec3 vColor;').replaceAll('uColor', 'vColor'),
 			uniforms: { uIntensity: { value: o.intensity ?? 1 }, uOpacity: { value: 1 } }
 		})
@@ -783,11 +896,12 @@ export function gradientTube(
 		paint(new THREE.TubeGeometry(curve, segs, radius * (o.haloScale ?? 2.6), rs, o.closed ?? true)),
 		new THREE.ShaderMaterial({
 			vertexShader: gradientVertex,
+			defines: dayDefine(),
 			fragmentShader: haloFragment.replace('uniform vec3 uColor;', 'varying vec3 vColor;').replaceAll('uColor', 'vColor'),
 			uniforms: { uIntensity: { value: o.intensity ?? 1 } },
 			transparent: true,
 			depthWrite: false,
-			blending: THREE.AdditiveBlending
+			blending: glowBlending()
 		})
 	);
 	halo.renderOrder = 6;
@@ -830,24 +944,32 @@ export function setGlowColor(root: THREE.Object3D, c: PaletteName | number | str
 
 // ── luminous points ────────────────────────────────────────────────────────
 
-let _dotTex: THREE.Texture | null = null;
-export function dotTexture(): THREE.Texture {
-	if (_dotTex) return _dotTex;
+const dots = new Map<string, THREE.Texture>();
+function softDot(name: string, stops: [number, number][]): THREE.Texture {
+	const had = dots.get(name);
+	if (had) return had;
 	const s = 128;
 	const c = document.createElement('canvas');
 	c.width = c.height = s;
 	const ctx = c.getContext('2d')!;
 	const g = ctx.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
-	g.addColorStop(0, 'rgba(255,255,255,1)');
-	g.addColorStop(0.12, 'rgba(255,255,255,0.95)');
-	g.addColorStop(0.28, 'rgba(255,255,255,0.35)');
-	g.addColorStop(0.6, 'rgba(255,255,255,0.07)');
-	g.addColorStop(1, 'rgba(255,255,255,0)');
+	for (const [at, a] of stops) g.addColorStop(at, `rgba(255,255,255,${a})`);
 	ctx.fillStyle = g;
 	ctx.fillRect(0, 0, s, s);
-	_dotTex = new THREE.CanvasTexture(c);
-	_dotTex.colorSpace = THREE.SRGBColorSpace;
-	return _dotTex;
+	const tex = new THREE.CanvasTexture(c);
+	tex.colorSpace = THREE.SRGBColorSpace;
+	dots.set(name, tex);
+	return tex;
+}
+/** A soft round dot with a halo: a star by night; by day a clear dot with a breath of colour round it. */
+export function dotTexture(): THREE.Texture {
+	return theme.day
+		? softDot('day', [[0, 1], [0.2, 1], [0.27, 0.32], [0.45, 0.1], [0.75, 0.02], [1, 0]])
+		: softDot('night', [[0, 1], [0.12, 0.95], [0.28, 0.35], [0.6, 0.07], [1, 0]]);
+}
+/** The halo alone, for the light round something that is drawn already. */
+export function haloTexture(): THREE.Texture {
+	return theme.day ? softDot('halo', [[0, 0.42], [0.25, 0.26], [0.5, 0.1], [0.75, 0.025], [1, 0]]) : dotTexture();
 }
 
 /** A glowing point: a solid bead plus an additive sprite halo. */
@@ -869,11 +991,11 @@ export function glowPoint(
 	const bead = new THREE.Mesh(beadGeo, glowCore(o.color ?? 'ivory', 1.1));
 	bead.renderOrder = 7;
 	const spriteMat = new THREE.SpriteMaterial({
-		map: dotTexture(),
+		map: haloTexture(),
 		color: color(o.color ?? 'gold'),
 		transparent: true,
 		depthWrite: false,
-		blending: THREE.AdditiveBlending,
+		blending: glowBlending(),
 		opacity: 0.9
 	});
 	const sprite = new THREE.Sprite(spriteMat);
@@ -907,16 +1029,22 @@ export function pointCloud(
 		transparent: true,
 		opacity: o.opacity ?? 1,
 		depthWrite: false,
-		blending: THREE.AdditiveBlending,
+		blending: glowBlending(),
 		sizeAttenuation: true
 	});
 	return new THREE.Points(geo, mat);
 }
 
+/** The colour of a thin layer over an area: deep gold laid thinly would be brown, so by day a wash of gold is a lighter one. */
+export function washColor(c: PaletteName | number | string): THREE.Color {
+	const night = typeof c === 'string' && c in palette ? palette[c as PaletteName] : c;
+	return theme.day ? new THREE.Color(dayText(typeof night === 'number' ? '#' + night.toString(16).padStart(6, '0') + '40' : night, 'wash').replace(/^rgba\(([^)]*),[^,]*\)$/, 'rgb($1)')) : color(c);
+}
+
 /** A flat, softly lit translucent material for faces of complexes. */
 export function faceMaterial(c: PaletteName | number | string = 'violet', opacity = 0.35) {
 	return new THREE.MeshBasicMaterial({
-		color: color(c),
+		color: washColor(c),
 		transparent: true,
 		opacity,
 		side: THREE.DoubleSide,
@@ -932,7 +1060,7 @@ export function disposeTree(root: THREE.Object3D) {
 		const m = mesh.material as THREE.Material | THREE.Material[] | undefined;
 		if (!m) return;
 		for (const mm of Array.isArray(m) ? m : [m]) {
-			for (const v of Object.values(mm)) if (v instanceof THREE.Texture && v !== _dotTex) v.dispose();
+			for (const v of Object.values(mm)) if (v instanceof THREE.Texture && ![...dots.values()].includes(v)) v.dispose();
 			mm.dispose();
 		}
 	});

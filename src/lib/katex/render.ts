@@ -1,6 +1,7 @@
 // Runtime KaTeX helpers (used by <TeX> and by build-time endpoints).
 import katex from 'katex';
 import { keepDimension } from '$lib/i18n';
+import { both, plain } from '$lib/theme';
 import { katexOptions } from './macros.js';
 import { inPersian, joinTail, labelKatex, mathTail, persianWords } from './a11y.js';
 
@@ -8,12 +9,16 @@ const cache = new Map<string, string>();
 
 /** Render a TeX string to HTML. Never throws: errors render as red source. */
 export function tex(src: string, display = false): string {
+	// a \textcolor may have been handed a colour for night and day together: KaTeX only knows plain ones
+	src = plain(src);
 	const key = (display ? 'D|' : 'I|') + src;
 	const hit = cache.get(key);
 	if (hit !== undefined) return hit;
 	let html: string;
 	try {
 		html = labelKatex(katex.renderToString(persianWords(src), { ...katexOptions, displayMode: display, throwOnError: false, output: 'html' }), src);
+		// … and what it writes gets its day twin again here
+		if (src.includes('textcolor')) html = html.replace(/(style="[^"]*?color:)(#\w+)/g, (_, before, c) => before + both(c));
 	} catch {
 		html = `<span class="tex-error">${escapeHtml(src)}</span>`;
 	}

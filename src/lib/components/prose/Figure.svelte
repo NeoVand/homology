@@ -66,8 +66,12 @@
 		position: relative;
 		border-radius: var(--radius);
 		background:
-			radial-gradient(120% 90% at 50% 0%, rgba(40, 56, 100, 0.28), transparent 70%),
-			linear-gradient(180deg, rgba(13, 19, 36, 0.92), rgba(7, 11, 21, 0.94));
+			radial-gradient(120% 90% at 50% 0%, var(--day, rgba(255, 255, 255, 0.9)) var(--night, rgba(40, 56, 100, 0.28)), transparent 70%),
+			linear-gradient(
+				180deg,
+				var(--day, rgba(255, 253, 248, 0.96)) var(--night, rgba(13, 19, 36, 0.92)),
+				var(--day, rgba(254, 250, 241, 0.96)) var(--night, rgba(7, 11, 21, 0.94))
+			);
 		border: 1px solid var(--line);
 		box-shadow:
 			0 24px 60px -30px rgba(0, 0, 0, 0.95),

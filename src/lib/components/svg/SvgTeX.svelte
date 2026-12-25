@@ -1,6 +1,7 @@
 <script lang="ts">
 	// KaTeX inside SVG via <foreignObject>, centred on (x, y).
 	import { tex as render } from '$lib/katex/render';
+	import { plain } from '$lib/theme';
 
 	let {
 		x,
@@ -28,7 +29,7 @@
 	// dark text sits on a light fill (a chip that is switched on, say): there the dark halo that keeps
 	// light labels legible over the plate would only smudge it
 	const dark = $derived.by(() => {
-		const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(color);
+		const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(plain(color));
 		if (!m) return false;
 		const [r, g, b] = m.slice(1).map((h) => parseInt(h, 16) / 255);
 		return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.3;

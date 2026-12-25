@@ -122,13 +122,17 @@
 		flex-direction: column;
 		gap: 0.7rem;
 	}
-	/* the dark that entries scroll away under, fading out on every side */
+	/* the ground that entries scroll away under, fading out on every side */
 	.tools::before {
 		content: '';
 		position: absolute;
 		inset: 0 -1.25rem;
 		z-index: -1;
-		background: linear-gradient(180deg, rgba(5, 8, 15, 0.98) calc(100% - 1rem), rgba(5, 8, 15, 0));
+		background: linear-gradient(
+			180deg,
+			var(--day, #fbf6eb) var(--night, rgba(5, 8, 15, 0.98)) calc(100% - 1rem),
+			var(--day, rgba(251, 246, 235, 0)) var(--night, rgba(5, 8, 15, 0))
+		);
 		mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
 		pointer-events: none;
 	}

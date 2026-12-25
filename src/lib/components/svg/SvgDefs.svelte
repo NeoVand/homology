@@ -5,16 +5,18 @@
 	// and the gold vertex gradient (url(#vertex-fill)). Any SVG on the page can
 	// refer to them. The holder is zero-sized rather than display:none, because
 	// definitions inside an undisplayed SVG do not render.
+	import { both } from '$lib/theme';
+
 	const colors: Record<string, string> = {
-		gold: '#f2d08f',
-		teal: '#5fd6cf',
-		violet: '#a493ff',
-		rose: '#f28db6',
-		blue: '#74a9ff',
-		green: '#84d9a2',
-		amber: '#f4b55f',
-		ivory: '#ebe5d5',
-		dim: '#8b8676'
+		gold: both('#f2d08f'),
+		teal: both('#5fd6cf'),
+		violet: both('#a493ff'),
+		rose: both('#f28db6'),
+		blue: both('#74a9ff'),
+		green: both('#84d9a2'),
+		amber: both('#f4b55f'),
+		ivory: both('#ebe5d5'),
+		dim: both('#8b8676')
 	};
 </script>
 
@@ -49,17 +51,22 @@
 		<!-- the region is given in drawing units: measured by the bounding box, it would be empty for an exactly
 		     horizontal or vertical line, and the line would vanish -->
 		<filter id="glow" filterUnits="userSpaceOnUse" x="-5000" y="-5000" width="10000" height="10000">
-			<feGaussianBlur stdDeviation="3" result="b" />
+			<feGaussianBlur stdDeviation="3" result="blur" />
+			<!-- a glow is light: by day only a breath of it is left -->
+			<feFlood style="flood-opacity: var(--glow)" />
+			<feComposite in="blur" operator="in" result="b" />
 			<feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
 		</filter>
 		<filter id="glow-strong" filterUnits="userSpaceOnUse" x="-5000" y="-5000" width="10000" height="10000">
-			<feGaussianBlur stdDeviation="6" result="b" />
+			<feGaussianBlur stdDeviation="6" result="blur" />
+			<feFlood style="flood-opacity: var(--glow)" />
+			<feComposite in="blur" operator="in" result="b" />
 			<feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
 		</filter>
 		<radialGradient id="vertex-fill" cx="35%" cy="35%" r="70%">
-			<stop offset="0" stop-color="#fffaf0" />
-			<stop offset="0.55" stop-color="#f2d08f" />
-			<stop offset="1" stop-color="#a5803f" />
+			<stop offset="0" stop-color="var(--day, #ffe9b8) var(--night, #fffaf0)" />
+			<stop offset="0.55" stop-color="var(--day, #cd9430) var(--night, #f2d08f)" />
+			<stop offset="1" stop-color="var(--day, #7d5208) var(--night, #a5803f)" />
 		</radialGradient>
 	</defs>
 </svg>
