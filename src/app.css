@@ -13,6 +13,41 @@
 @import '@fontsource-variable/vazirmatn';
 @import 'katex/dist/katex.min.css';
 
+/* Two editions: night (the book's own) and day. Every colour outside this file is written as it looks at
+   night, and the build puts its day twin beside it (see $lib/theme): var(--day, …) var(--night, …). Of
+   the two switches one is empty and the other is not set, so exactly one of the two colours counts. */
+:root {
+	--day: ;
+	--night: initial;
+	--glow: 100%; /* how much of its colour a glow has */
+}
+html[data-theme='day'] {
+	--day: initial;
+	--night: ;
+	--glow: 40%;
+}
+
+/* a word that differs between the two editions: see Tone.svelte */
+html[data-theme='day'] .tone-night,
+html:not([data-theme='day']) .tone-day {
+	display: none;
+}
+
+/* on a narrow screen the washes of the sky lie over one another and would dull the paper */
+@media (max-width: 700px) {
+	html[data-theme='day'] {
+		--sky-violet: rgba(168, 146, 240, 0.07);
+		--sky-blue: rgba(104, 178, 214, 0.05);
+	}
+}
+
+/* gold is deep by day so that it can be read; on lines and shapes there is nothing to read, and it is lighter */
+html[data-theme='day'] :is(path, line, polyline, polygon, circle, ellipse, rect) {
+	--gold: var(--leaf);
+	--gold-bright: var(--leaf);
+	--gold-ink: var(--leaf);
+}
+
 :root {
 	/* ink & paper */
 	--bg-0: #04060c;
@@ -20,6 +55,9 @@
 	--bg-2: #0c1222;
 	--bg-3: #121a2f;
 	--bg-4: #1a2440;
+	--sky-gold: rgba(232, 190, 110, 0.13);
+	--sky-violet: rgba(118, 92, 230, 0.1);
+	--sky-blue: rgba(56, 140, 190, 0.08);
 	--panel: linear-gradient(180deg, rgba(18, 26, 47, 0.78), rgba(9, 14, 27, 0.86));
 	--panel-solid: #0d1426;
 
@@ -98,6 +136,64 @@
 	--counter: decimal-leading-zero;
 }
 
+/* The day edition: navy ink on ivory paper, the gold burnished, the jewel colours deep enough to read.
+   The palette is the one in $lib/theme/twin.js. */
+html[data-theme='day'] {
+	--bg-0: #f9f3e6;
+	--bg-1: #fdfaf3;
+	--bg-2: #f6f0e3;
+	--bg-3: #f0e8d7;
+	--bg-4: #e6dcc6;
+	--sky-gold: rgba(243, 190, 92, 0.24);
+	--sky-violet: rgba(168, 146, 240, 0.13);
+	--sky-blue: rgba(104, 178, 214, 0.13);
+	--panel: linear-gradient(180deg, rgba(255, 254, 251, 0.88), rgba(253, 249, 240, 0.92));
+	--panel-solid: #fffdf8;
+
+	--ink: #272d45;
+	--ink-bright: #121730;
+	--ink-dim: #555b73;
+	--ink-faint: #71768b;
+	--ink-ghost: #a6a8b2;
+
+	--gold: #94681a;
+	--gold-bright: #90600a;
+	--gold-pale: #5d3f0c;
+	--gold-deep: #b48c43;
+	--gold-glow: rgba(196, 146, 44, 0.3);
+	--line: rgba(150, 108, 32, 0.28);
+	--line-strong: rgba(150, 108, 32, 0.52);
+	--line-faint: rgba(150, 108, 32, 0.15);
+
+	--glass: linear-gradient(180deg, rgba(255, 247, 226, 0.95), rgba(246, 224, 175, 0.62));
+	--glass-hover: linear-gradient(180deg, rgba(255, 249, 232, 1), rgba(245, 215, 150, 0.8));
+	--glass-line: rgba(172, 122, 28, 0.55);
+	--glass-ink: #61400a;
+	--glass-glow: 0 6px 18px -8px rgba(170, 118, 24, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+	--glass-glow-hover: 0 9px 24px -8px rgba(170, 118, 24, 0.6), inset 0 1px 0 #fff;
+
+	--teal: #0b7f79;
+	--violet: #6046d8;
+	--rose: #c42d73;
+	--blue: #2563cf;
+	--green: #26804b;
+	--amber: #ae5a08;
+	--red: #c93434;
+
+	--teal-soft: rgba(11, 127, 121, 0.1);
+	--violet-soft: rgba(96, 70, 216, 0.09);
+	--rose-soft: rgba(196, 45, 115, 0.09);
+	--blue-soft: rgba(37, 99, 207, 0.09);
+	--green-soft: rgba(38, 128, 75, 0.1);
+	--amber-soft: rgba(174, 90, 8, 0.1);
+	--gold-soft: rgba(223, 166, 58, 0.16);
+	--leaf: #b07910; /* the golds on lines and shapes, where nothing has to be read */
+	--gold-wash: #dfa63a; /* for thin layers over an area: see `wash` in $lib/theme/twin.js */
+
+	--iridescent: linear-gradient(115deg, #15849e 0%, #6447dc 38%, #c93a80 70%, #b9761a 100%);
+	--shadow: 0 18px 44px -24px rgba(92, 66, 22, 0.32), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+}
+
 *,
 *::before,
 *::after {
@@ -113,6 +209,9 @@ html {
 	scroll-padding-top: calc(var(--topbar-h) + 1.5rem);
 	background: var(--bg-0);
 	color-scheme: dark;
+}
+html[data-theme='day'] {
+	color-scheme: light;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -137,9 +236,9 @@ body {
 	font-variant-numeric: lining-nums;
 	color: var(--ink);
 	background:
-		radial-gradient(1200px 520px at 50% -140px, rgba(232, 190, 110, 0.13), transparent 70%),
-		radial-gradient(900px 700px at 105% 18%, rgba(118, 92, 230, 0.1), transparent 70%),
-		radial-gradient(900px 800px at -10% 60%, rgba(56, 140, 190, 0.08), transparent 70%),
+		radial-gradient(1200px 520px at 50% -140px, var(--sky-gold), transparent 70%),
+		radial-gradient(900px 700px at 105% 18%, var(--sky-violet), transparent 70%),
+		radial-gradient(900px 800px at -10% 60%, var(--sky-blue), transparent 70%),
 		linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
 	background-attachment: fixed;
 	-webkit-font-smoothing: antialiased;
@@ -157,7 +256,7 @@ body {
 }
 
 ::selection {
-	background: rgba(216, 178, 110, 0.35);
+	background: var(--day, rgba(148,104,26,0.35)) var(--night, rgba(216, 178, 110, 0.35));
 	color: var(--ink-bright);
 }
 
@@ -239,7 +338,7 @@ blockquote {
 a.link {
 	color: var(--gold-bright);
 	text-decoration: underline;
-	text-decoration-color: rgba(244, 215, 156, 0.4);
+	text-decoration-color: var(--day, rgba(131,86,10,0.4)) var(--night, rgba(244, 215, 156, 0.4));
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.18em;
 	transition:
@@ -268,7 +367,7 @@ a.link:hover {
 	font-style: normal;
 	font-weight: 640;
 	color: var(--gold-bright);
-	background: linear-gradient(transparent 62%, rgba(216, 178, 110, 0.2) 62%);
+	background: linear-gradient(transparent 62%, var(--day, rgba(232, 178, 66, 0.34)) var(--night, rgba(216, 178, 110, 0.2)) 62%);
 	padding: 0 0.1em;
 }
 
@@ -300,7 +399,7 @@ a.link:hover {
 	height: 0.36em;
 	transform: rotate(45deg);
 	background: var(--gold);
-	box-shadow: 0 0 8px var(--gold-glow);
+	box-shadow: 0 0 8px color-mix(in srgb, var(--gold-glow) var(--glow), transparent);
 	border-radius: 1px;
 }
 
@@ -329,9 +428,9 @@ code {
 	font-size: 0.84em;
 	padding: 0.1em 0.38em;
 	border-radius: 5px;
-	background: rgba(116, 169, 255, 0.1);
-	border: 1px solid rgba(116, 169, 255, 0.18);
-	color: #cfe0ff;
+	background: var(--day, rgba(37,99,207,0.1)) var(--night, rgba(116, 169, 255, 0.1));
+	border: 1px solid var(--day, rgba(37,99,207,0.18)) var(--night, rgba(116, 169, 255, 0.18));
+	color: var(--day, #3c517c) var(--night, #cfe0ff);
 }
 
 .prose pre {
@@ -340,7 +439,7 @@ code {
 	line-height: 1.6;
 	padding: 1rem 1.2rem;
 	border-radius: var(--radius-sm);
-	background: rgba(5, 9, 18, 0.8);
+	background: var(--day, rgba(253,251,248,0.8)) var(--night, rgba(5, 9, 18, 0.8));
 	border: 1px solid var(--line-faint);
 	overflow-x: auto;
 }
@@ -378,7 +477,7 @@ code {
 }
 
 .prose tbody tr:hover {
-	background: rgba(216, 178, 110, 0.04);
+	background: var(--day, rgba(148,104,26,0.04)) var(--night, rgba(216, 178, 110, 0.04));
 }
 
 .table-wrap {
@@ -386,7 +485,7 @@ code {
 	margin: 1.4em 0;
 	border-radius: var(--radius-sm);
 	border: 1px solid var(--line-faint);
-	background: rgba(8, 12, 24, 0.6);
+	background: var(--day, rgba(252,250,247,0.6)) var(--night, rgba(8, 12, 24, 0.6));
 }
 
 .table-wrap table {
@@ -491,7 +590,13 @@ code {
 }
 
 .gold-text {
-	background: linear-gradient(180deg, #fff3d6 0%, #f2d08f 40%, #c4974c 75%, #9c7434 100%);
+	background: linear-gradient(
+		180deg,
+		var(--day, #c18a2b) var(--night, #fff3d6) 0%,
+		var(--day, #9c6a12) var(--night, #f2d08f) 40%,
+		var(--day, #7f530a) var(--night, #c4974c) 75%,
+		var(--day, #5f3d06) var(--night, #9c7434) 100%
+	);
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;
@@ -530,7 +635,7 @@ code {
 
 /* scrollbars */
 * {
-	scrollbar-color: rgba(216, 178, 110, 0.3) transparent;
+	scrollbar-color: var(--day, rgba(148,104,26,0.3)) var(--night, rgba(216, 178, 110, 0.3)) transparent;
 }
 
 ::-webkit-scrollbar {
@@ -538,7 +643,7 @@ code {
 	height: 8px;
 }
 ::-webkit-scrollbar-thumb {
-	background: rgba(216, 178, 110, 0.22);
+	background: var(--day, rgba(148,104,26,0.22)) var(--night, rgba(216, 178, 110, 0.22));
 	border-radius: 10px;
 	border: 2px solid transparent;
 	background-clip: padding-box;
@@ -565,6 +670,16 @@ button {
 }
 
 /* ── from page to page (started in routes/+layout.svelte) ─────────────── */
+
+/* the change between night and day is one movement of the whole window (see $lib/theme) */
+html[data-turning] * {
+	view-transition-name: none !important;
+}
+html[data-turning]::view-transition-old(root),
+html[data-turning]::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
 
 ::view-transition-old(root) {
 	animation: page-out 0.16s ease both;

@@ -11,6 +11,7 @@ export default defineConfig({
 	},
 	test: {
 		include: ['src/**/*.test.ts'],
-		environment: 'node'
+		environment: 'node',
+		css: { include: [/app\.css/] } // the test of the theme reads the palette in it
 	}
 });

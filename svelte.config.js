@@ -1,5 +1,6 @@
 import adapter from '@sveltejs/adapter-static';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
+import { dayPreprocess } from './src/lib/theme/preprocess.js';
 import { katexPreprocess } from './src/lib/katex/preprocess.js';
 
 const base = process.env.BASE_PATH ?? '';
@@ -8,7 +9,8 @@ const base = process.env.BASE_PATH ?? '';
 const config = {
 	// KaTeX first: it turns \( … \) and \[ … \] in markup into prerendered HTML,
 	// before Svelte ever sees the TeX braces.
-	preprocess: [katexPreprocess(), vitePreprocess()],
+	// Then every colour in the styles and the markup gets its day twin beside it.
+	preprocess: [katexPreprocess(), dayPreprocess(), vitePreprocess()],
 	kit: {
 		adapter: adapter({
 			pages: 'build',
