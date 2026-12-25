@@ -251,8 +251,40 @@ has the voice, the typography and the word list.
 | green | `var(--green)` / `\hlg{}` / `'green'` | exercises; success; "consistent" |
 | amber | `var(--amber)` | warnings |
 
-Surfaces use the iridescent material. Backgrounds are always the dark night-sky
-panel; never use white backgrounds inside figures.
+Surfaces use the iridescent material. The background is always the panel that
+`Figure` provides (night sky, or paper by day); never paint one of your own.
+
+### Night and day
+
+The book has two editions: a dark one (gold and ivory on a night sky, the first one a reader
+sees) and a light one (navy ink on ivory paper). **You only ever draw the night.** Write
+colours as you always would: the build gives each its day twin (`$lib/theme/twin.js` holds the
+rules, `$lib/theme/preprocess.js` writes both into the styles and the markup). A glow becomes a
+faint wash, the dark halo behind a label becomes paper, gold is deep in letters and lighter on
+lines. The night edition is never changed by any of this, and a test says so.
+
+What the build cannot see is a colour that a script hands out:
+
+| Where the colour goes | Write | Why |
+|---|---|---|
+| an attribute, a style, KaTeX, a label | `both('#5fd6cf')` | both colours at once; CSS picks the right one at any moment |
+| a 2D canvas | `now('#5fd6cf')`, and read `theme.day` in the `$effect` that draws | a canvas takes one colour, so it is drawn again when the reader changes over |
+| three.js | the helpers of `$lib/three` (`color`, `glowTube`, `iridescent` …) | they make the material for the present edition; `Scene3D` builds the scene again when it changes |
+| your own shader | `defines: dayDefine()` and `#ifdef DAY` | add light by night, take it away by day: `col += …` has nothing to add on white paper |
+
+All of these come from `$lib/theme`, except `dayDefine`, which is in `$lib/three/materials`.
+
+- **When a twin is not good enough**, choose it yourself: `both('#f9e9c4', '#c9932f')` in a script,
+  `var(--day, #c9932f) var(--night, #f9e9c4)` in a style, or a rule that begins with
+  `:global(html[data-theme='day'])`.
+- **Thin layers of gold** go beige by day. Backgrounds and fills are looked after; in three.js use
+  `washColor('gold')` for a thin sheet.
+- **Words for colours**: gold, teal, violet, rose and blue are true in both editions. White, dark,
+  bright and pale are not. Say what the thing is (“the moving point”), or write
+  `<Tone night="white" day="dark" />`.
+- **Portraits** are gold on black. After adding one, run `python3 scripts/portrait-day.py name`
+  to print it in sepia for the day.
+- Look at every new figure in both editions: the sun or moon in the top bar changes over.
 
 ## 7. Components
 
@@ -497,6 +529,7 @@ radius r = L/2 — convert in the UI.
   `$lib/content/portraits`; from these every portrait is framed inside the box with heads of the same size.
   Every portrait is then drawn once more with one or two others, as one plate, so that they all match (people
   who share a box always together): `scripts/portrait-plates.py` has the steps (sheet, draw, cut) and the prompt.
+  Last, `scripts/portrait-day.py` prints it in sepia for the light edition.
 - History boxes: dates and names must be right; prefer one vivid, accurate
   detail over a list.
 - Further reading: real books, papers, notes and videos with working URLs, taken
