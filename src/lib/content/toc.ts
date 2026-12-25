@@ -164,7 +164,7 @@ const source: Part[] = [
 				subtitle: 'Spaces that look flat up close',
 				blurb:
 					'Charts and atlases, smooth manifolds and tangent spaces, orientability and the Möbius band, and the classification of surfaces.',
-				prereqs: ['topology/gluing'],
+				prereqs: ['topology/spaces', 'topology/gluing', 'foundations/linear-algebra'],
 				minutes: 60
 			},
 			{
