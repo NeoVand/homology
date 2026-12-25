@@ -148,31 +148,31 @@
 			return isolateMath(
 				t(
 					`These two do not compose: the arrow before ended at ${e}, but this one starts at ${s}. A new path begins here.`,
-					`این دو ترکیب نمی‌شوند: پیکانِ قبلی در ${e} تمام شد، اما این یکی از ${s} شروع می‌شود. مسیرِ تازه‌ای از اینجا آغاز شد.`
+					`این دو ترکیب نمی‌شوند: پیکان قبلی در ${e} تمام شد، ولی این یکی از ${s} شروع می‌شود. از همین‌جا یک مسیر تازه شروع کردیم.`
 				)
 			);
 		}
-		if (path.length === 0) return t('Click an arrow to start a path.', 'برای شروعِ مسیر روی یک پیکان بزنید.');
+		if (path.length === 0) return t('Click an arrow to start a path.', 'روی یک پیکان بزنید تا مسیر شروع شود.');
 		const last = arrById.get(path[path.length - 1])!;
 		if (path.length === 1) {
 			const at = objText(last.tgt);
-			return isolateMath(t(`Now click an arrow that starts where this one ends, at ${at}.`, `حالا روی پیکانی بزنید که از پایانِ این یکی، یعنی ${at}، شروع شود.`));
+			return isolateMath(t(`Now click an arrow that starts where this one ends, at ${at}.`, `حالا روی پیکانی بزنید که از آخر این یکی شروع می‌شود، یعنی از ${at}.`));
 		}
 		if (path.length === 2) {
 			const r = arrById.get(result!)!;
-			if (path.some((p) => arrById.get(p)!.kind === 'id')) return t('Composing with an identity changes nothing: that is the unit law.', 'ترکیب با پیکانِ همانی چیزی را عوض نمی‌کند: این همان قانونِ همانی است.');
+			if (path.some((p) => arrById.get(p)!.kind === 'id')) return t('Composing with an identity changes nothing. This is the unit law.', 'ترکیب با پیکان همانی چیزی را عوض نمی‌کند. این همان قانون همانی است.');
 			if (presetId === 'divisors') {
 				const [a, b] = path[0].split('|').map((x) => num(+x));
 				const c = num(+path[1].split('|')[1]);
 				return t(
 					`${a} divides ${b} and ${b} divides ${c}, so ${a} divides ${c}. Add a third arrow to test associativity.`,
-					`${a} عددِ ${b} را عاد می‌کند و ${b} عددِ ${c} را؛ پس ${a} عددِ ${c} را عاد می‌کند. پیکانِ سومی اضافه کنید تا شرکت‌پذیری را بیازمایید.`
+					`${a} عدد ${b} را عاد می‌کند و ${b} عدد ${c} را، پس ${a} عدد ${c} را عاد می‌کند. پیکان سومی اضافه کنید و شرکت‌پذیری را امتحان کنید.`
 				);
 			}
-			if (r.kind === 'comp') return t('The composite is an arrow of the category in its own right. Add a third arrow to test associativity.', 'این ترکیب خودش پیکانی از رسته است. پیکانِ سومی اضافه کنید تا شرکت‌پذیری را بیازمایید.');
-			return t('One rotation after another is again a rotation: an arrow that was already there. Add a third to test associativity.', 'چرخشی پس از چرخشِ دیگر باز یک چرخش است: پیکانی که از پیش بود. سومی را اضافه کنید تا شرکت‌پذیری را بیازمایید.');
+			if (r.kind === 'comp') return t('The composite is an arrow of the category in its own right. Add a third arrow to test associativity.', 'این ترکیب خودش هم یکی از پیکان‌های رسته است. پیکان سومی اضافه کنید و شرکت‌پذیری را امتحان کنید.');
+			return t('One rotation after another is again a rotation, an arrow that was already there. Add a third to test associativity.', 'دو دوران پشت سر هم باز یک دوران است، پیکانی که از قبل داشتیم. پیکان سومی اضافه کنید و شرکت‌پذیری را امتحان کنید.');
 		}
-		return t('Both ways of bracketing give the same arrow: composition is associative.', 'هر دو شیوهٔ پرانتزگذاری یک پیکان به دست می‌دهند: ترکیب شرکت‌پذیر است.');
+		return t('Both ways of bracketing give the same arrow: composition is associative.', 'پرانتز را هر جا بگذارید همان پیکان به دست می‌آید: ترکیب شرکت‌پذیر است.');
 	});
 
 	/** the places of an arrow in the path: "1", or "1, 2" when it was taken twice */
@@ -196,7 +196,7 @@
 </script>
 
 <div class="explorer" bind:clientWidth={width}>
-	<Svg {viewBox} maxHeight={470} label={t('A small category drawn as dots and arrows; click arrows to compose them', 'رسته‌ای کوچک که با نقطه و پیکان کشیده شده است؛ برای ترکیبِ پیکان‌ها رویشان بزنید')}>
+	<Svg {viewBox} maxHeight={470} label={t('A small category drawn as dots and arrows; click arrows to compose them', 'رسته‌ای کوچک که با نقطه و پیکان کشیده شده؛ برای ترکیب پیکان‌ها رویشان بزنید')}>
 		<!-- faint backdrop -->
 		<defs>
 			<radialGradient id="ce-node" cx="40%" cy="35%" r="70%">
@@ -245,7 +245,7 @@
 					class="hit"
 					role="button"
 					tabindex={hidden ? -1 : 0}
-					aria-label={isolateMath(t(`arrow ${arrowName(a.id)} from ${objText(a.src)} to ${objText(a.tgt)}`, `پیکانِ ${arrowName(a.id)} از ${objText(a.src)} به ${objText(a.tgt)}`))}
+					aria-label={isolateMath(t(`arrow ${arrowName(a.id)} from ${objText(a.src)} to ${objText(a.tgt)}`, `پیکان ${arrowName(a.id)} از ${objText(a.src)} به ${objText(a.tgt)}`))}
 					onclick={() => pick(a.id)}
 					onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), pick(a.id))}
 				/>
@@ -288,12 +288,12 @@
 			onchange={changePreset}
 			label={t('Which category', 'کدام رسته')}
 			options={[
-				{ value: 'path', label: t('A small category', 'رسته‌ای کوچک') },
+				{ value: 'path', label: t('A small category', 'یک رستهٔ کوچک') },
 				{ value: 'divisors', label: t('Divisors of 12', 'مقسوم‌علیه‌های ۱۲') },
 				{ value: 'rotations', label: t('A group', 'یک گروه') }
 			]}
 		/>
-		<Button variant="subtle" onclick={reset}>{t('Clear path', 'پاک کردنِ مسیر')}</Button>
+		<Button variant="subtle" onclick={reset}>{t('Clear path', 'پاک کردن مسیر')}</Button>
 	</Controls>
 </div>
 

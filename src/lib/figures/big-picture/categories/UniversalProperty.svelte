@@ -23,11 +23,12 @@
 	const kp = $derived(Math.min(1.5, Math.max(1, (0.9 * 440) / (width || 640)))); // the cropped poset
 
 	// ── 1. product of sets ────────────────────────────────────────────────
-	const Xs = ['u', 'v', 'w'];
+	const Xs = ['x', 'y', 'z'];
 	const As = ['1', '2', '3'];
 	const Bs = ['a', 'b'];
-	let fx = $state([0, 2, 2]); // f(u)=1, f(v)=3, f(w)=3
-	let gx = $state([1, 0, 1]); // g(u)=b, g(v)=a, g(w)=b
+	let fx = $state([0, 2, 2]); // f(x)=1, f(y)=3, f(z)=3
+	let gx = $state([1, 0, 1]); // g(x)=b, g(y)=a, g(z)=b
+	// the arrow X → A × B, which the text calls u
 	let h = $state<[number, number][]>([
 		[0, 1],
 		[2, 0],
@@ -49,15 +50,15 @@
 	}
 	const bad = $derived(Xs.map((_, i) => ({ p1: h[i][0] !== fx[i], p2: h[i][1] !== gx[i] })));
 	const allGood = $derived(bad.every((b) => !b.p1 && !b.p2));
-	/** places where a triangle fails, the chosen element first: p₁(h(v)) = 1 ≠ 3 = f(v) */
+	/** places where a triangle fails, the chosen element first: p₁(u(y)) = 1 ≠ 3 = f(y) */
 	const faults = $derived(
 		[active, 0, 1, 2]
 			.filter((i, n, all) => all.indexOf(i) === n)
 			.flatMap((i) => {
 				const x = Xs[i];
 				return [
-					...(bad[i].p1 ? [`p_1(h(${x})) = ${As[h[i][0]]} \\neq ${As[fx[i]]} = f(${x})`] : []),
-					...(bad[i].p2 ? [`p_2(h(${x})) = ${Bs[h[i][1]]} \\neq ${Bs[gx[i]]} = g(${x})`] : [])
+					...(bad[i].p1 ? [`p_1(u(${x})) = ${As[h[i][0]]} \\neq ${As[fx[i]]} = f(${x})`] : []),
+					...(bad[i].p2 ? [`p_2(u(${x})) = ${Bs[h[i][1]]} \\neq ${Bs[gx[i]]} = g(${x})`] : [])
 				];
 			})
 			.slice(0, 2)
@@ -169,7 +170,7 @@
 
 <div class="up" bind:clientWidth={width}>
 	{#if tab === 'set'}
-		<Svg viewBox="20 0 640 410" maxHeight={440} label={t('The product of two finite sets and the unique map into it', 'حاصل‌ضربِ دو مجموعهٔ متناهی و نگاشتِ یکتا به آن')}>
+		<Svg viewBox="20 0 640 410" maxHeight={440} label={t('The product of two finite sets and the unique map into it', 'حاصل‌ضرب دو مجموعهٔ متناهی و تنها نگاشت مناسب به آن')}>
 			<!-- boxes -->
 			<rect x="214" y="34" width="220" height="56" rx="16" class="box" />
 			<SvgTeX x={194 - 6 * (k - 1)} y={62} tex="X" size={18 * k} color="var(--ink)" w={30 * k} h={26 * k} />
@@ -198,12 +199,12 @@
 			{/each}
 			<SvgTeX x={names.f[0]} y={names.f[1]} tex="f" size={17 * k} color="var(--gold-bright)" w={26 * k} h={24 * k} />
 			<SvgTeX x={names.g[0]} y={names.g[1]} tex="g" size={17 * k} color="var(--teal)" w={26 * k} h={24 * k} />
-			<SvgTeX x={names.h[0]} y={names.h[1]} tex="h" size={17 * k} color={bad[active].p1 || bad[active].p2 ? 'var(--rose)' : 'var(--violet)'} w={26 * k} h={24 * k} />
+			<SvgTeX x={names.h[0]} y={names.h[1]} tex="u" size={17 * k} color={bad[active].p1 || bad[active].p2 ? 'var(--rose)' : 'var(--violet)'} w={26 * k} h={24 * k} />
 
 			<!-- elements -->
 			{#each Xs as x, i (i)}
 				{@const [px, py] = XP(i)}
-				<g class="el" class:act={active === i} role="button" tabindex="0" aria-label={isolateMath(t(`element ${x}`, `عضوِ ${x}`))} onclick={() => (active = i)} onkeydown={(e) => e.key === 'Enter' && (active = i)}>
+				<g class="el" class:act={active === i} role="button" tabindex="0" aria-label={isolateMath(t(`element ${x}`, `عضو ${x}`))} onclick={() => (active = i)} onkeydown={(e) => e.key === 'Enter' && (active = i)}>
 					<circle cx={px} cy={py} r={14 * ke} class="dotX" />
 					<SvgTeX x={px} y={py} tex={x} size={15 * ke} color="#1a1206" w={20 * ke} h={20 * ke} />
 				</g>
@@ -222,7 +223,7 @@
 				{#each Bs as b, j (j)}
 					{@const [px, py] = PP(i, j)}
 					{@const hit = h[active][0] === i && h[active][1] === j}
-					<g class="cell" role="button" tabindex="0" aria-label={isolateMath(t(`pair (${a}, ${b})`, `زوجِ (${a}, ${b})`))} onclick={() => (h[active] = [i, j])} onkeydown={(e) => e.key === 'Enter' && (h[active] = [i, j])}>
+					<g class="cell" role="button" tabindex="0" aria-label={isolateMath(t(`pair (${a}, ${b})`, `زوج (${a}, ${b})`))} onclick={() => (h[active] = [i, j])} onkeydown={(e) => e.key === 'Enter' && (h[active] = [i, j])}>
 						<rect x={px - 44} y={py - 17} width="88" height="34" rx="10" class="pair" class:hit />
 						<SvgTeX x={px} y={py} tex={`(\\cyc{${a}},\\bdy{${b}})`} size={14 * k} color="var(--ink)" w={80 * k} h={22 * k} />
 					</g>
@@ -231,17 +232,17 @@
 		</Svg>
 		<div class="readout ui tall">
 			{#if allGood}
-				<span class="ok"><Mark ok /> {t('Both triangles commute:', 'هر دو مثلث جابه‌جایی‌اند:')} <span style="white-space:nowrap"><TeX tex={'p_1\\circ h = f,\\; p_2\\circ h = g'} /></span></span>
+				<span class="ok"><Mark ok /> {t('Both triangles commute:', 'هر دو مثلث جابه‌جا می‌شوند:')} <span style="white-space:nowrap"><TeX tex={'p_1\\circ u = f,\\; p_2\\circ u = g'} /></span></span>
 				<span>
 					{#if isFa()}
-						{num(216)} تابع از <TeX tex="X" /> به <TeX tex={'A\\times B'} /> هست ({num(6)} انتخاب برای هر یک از {num(3)} عضو) و فقط همین یکی از پس این کار برمی‌آید. تابعِ دیگری را امتحان کنید: روی عضوی از <TeX tex="X" /> بزنید و بعد روی یک زوج.
+						از <TeX tex="X" /> به <TeX tex={'A\\times B'} /> {num(216)} تابع داریم ({num(6)} انتخاب برای هر کدام از {num(3)} عضو)، و فقط همین یکی به درد می‌خورد. یکی دیگر را امتحان کنید: روی عضوی از <TeX tex="X" /> بزنید و بعد روی یک زوج.
 					{:else}
 						There are 216 functions from <TeX tex="X" /> to <TeX tex={'A\\times B'} /> (6 choices for each of 3 elements), and only this one does it. Try another: click an element of <TeX tex="X" />, then a pair.
 					{/if}
 				</span>
 			{:else}
-				<span class="bad"><Mark ok={false} /> {t('Does not commute:', 'جابه‌جایی نیست:')} {#each faults as x, i (x)}{#if i}<br />{/if}<span style="white-space:nowrap"><TeX tex={x} /></span>{/each}</span>
-				<Button variant="subtle" onclick={resetH}>{#if isFa()}برگرداندنِ <TeX tex="h" />{:else}Put <TeX tex="h" /> right{/if}</Button>
+				<span class="bad"><Mark ok={false} /> {t('Does not commute:', 'جابه‌جا نمی‌شود:')} {#each faults as x, i (x)}{#if i}<br />{/if}<span style="white-space:nowrap"><TeX tex={x} /></span>{/each}</span>
+				<Button variant="subtle" onclick={resetH}>{#if isFa()}درست کردن <TeX tex="u" />{:else}Put <TeX tex="u" /> right{/if}</Button>
 			{/if}
 		</div>
 		<div class="table ui" dir="ltr">
@@ -255,7 +256,7 @@
 			{/each}
 		</div>
 	{:else if tab === 'gcd'}
-		<Svg viewBox={narrow ? '100 0 440 420' : '0 0 640 420'} maxHeight={440} label={t('The divisors of 36 ordered by divisibility; the gcd is a product and the lcm a coproduct', 'مقسوم‌علیه‌های ۳۶ با ترتیبِ عاد کردن؛ ب.م.م حاصل‌ضرب است و ک.م.م هم‌ضرب')}>
+		<Svg viewBox={narrow ? '100 0 440 420' : '0 0 640 420'} maxHeight={440} label={t('The divisors of 36 ordered by divisibility; the gcd is a product and the lcm a coproduct', 'مقسوم‌علیه‌های ۳۶ با ترتیب عاد کردن؛ ب.م.م حاصل‌ضرب است و ک.م.م هم‌ضرب')}>
 			{#each steps as s (s.id)}
 				<path d={s.g.d} class="hasse" marker-end="url(#arrow-dim)" />
 			{/each}
@@ -270,7 +271,7 @@
 			{/each}
 			{#each divs as d (d.n)}
 				{@const [x, y] = DP(d.i, d.j)}
-				<g class="dv" role="button" tabindex="0" aria-label={t(`choose ${d.n}`, `انتخابِ ${num(d.n)}`)} onclick={() => pickDiv(d.n)} onkeydown={(e) => e.key === 'Enter' && pickDiv(d.n)}>
+				<g class="dv" role="button" tabindex="0" aria-label={t(`choose ${d.n}`, `انتخاب ${num(d.n)}`)} onclick={() => pickDiv(d.n)} onkeydown={(e) => e.key === 'Enter' && pickDiv(d.n)}>
 					<circle cx={x} cy={y} r={d.n === best ? 22 : 19} class="dnode" class:cone={cone.includes(d.n)} class:sel={d.n === pa || d.n === pb} class:best={d.n === best} />
 					<SvgTeX x={x} y={y} tex={String(d.n)} size={15 * kp} color={d.n === best ? '#1a1206' : d.n === pa || d.n === pb ? 'var(--teal)' : 'var(--ink)'} w={36} h={22} />
 				</g>
@@ -281,20 +282,20 @@
 			<b class="eq"><TeX tex={co ? `\\operatorname{lcm}(${pa}, ${pb}) = ${best}` : `\\gcd(${pa}, ${pb}) = ${best}`} /></b>
 			{#if co}
 				<span>{t(
-					`The violet and gold numbers are the ones that both ${pa} and ${pb} divide. Among them, ${best} divides every other, by a unique dashed arrow. It is the property of the product with all arrows turned round, so ${best} is the coproduct of ${pa} and ${pb}.`,
-					`عددهای بنفش و طلایی آن‌هایی‌اند که هم بر ${num(pa)} بخش‌پذیرند و هم بر ${num(pb)}. در میانشان ${num(best)} همهٔ بقیه را عاد می‌کند، با یک پیکانِ خط‌چینِ یکتا. این همان ویژگیِ حاصل‌ضرب است با پیکان‌های برگشته؛ پس ${num(best)} هم‌ضربِ ${num(pa)} و ${num(pb)} است.`
+					`The violet and gold numbers are the ones that both ${pa} and ${pb} divide. Among them, ${best} divides every other, by a unique dashed arrow. This is the property of the product with all arrows turned round, so ${best} is the coproduct of ${pa} and ${pb}.`,
+					`عددهای بنفش و طلایی هم بر ${num(pa)} بخش‌پذیرند و هم بر ${num(pb)}. بین آن‌ها، ${num(best)} همهٔ بقیه را عاد می‌کند، هر کدام را فقط با یک پیکان خط‌چین. این همان ویژگی حاصل‌ضرب است با پیکان‌های برعکس، پس ${num(best)} هم‌ضرب ${num(pa)} و ${num(pb)} است.`
 				)}</span>
 			{:else}
 				<span>{t(
 					`The violet and gold numbers are the ones that divide both ${pa} and ${pb}. Among them, ${best} is the one that every other divides, by a unique dashed arrow. So ${best} is the product of ${pa} and ${pb} in this category.`,
-					`عددهای بنفش و طلایی آن‌هایی‌اند که هم ${num(pa)} را عاد می‌کنند و هم ${num(pb)} را. در میانشان ${num(best)} همانی است که همهٔ بقیه آن را عاد می‌کنند، هر کدام با یک پیکانِ خط‌چینِ یکتا. پس ${num(best)} در این رسته حاصل‌ضربِ ${num(pa)} و ${num(pb)} است.`
+					`عددهای بنفش و طلایی هم ${num(pa)} را عاد می‌کنند و هم ${num(pb)} را. بین آن‌ها، ${num(best)} را همهٔ بقیه عاد می‌کنند، هر کدام فقط با یک پیکان خط‌چین. پس ${num(best)} در این رسته حاصل‌ضرب ${num(pa)} و ${num(pb)} است.`
 				)}</span>
 			{/if}
-			<span class="faint">{t('Click two numbers to change the pair.', 'برای عوض کردنِ این جفت روی دو عدد بزنید.')}</span>
+			<span class="faint">{t('Click two numbers to change the pair.', 'روی دو عدد بزنید تا جفت عوض شود.')}</span>
 		</div>
 	{:else}
 		<div class="kgrid">
-			<Svg viewBox="0 0 340 360" maxHeight={390} label={t('The plane, the kernel line of f(x, y) = x + y, and a draggable vector', 'صفحه، خطِ هستهٔ \u2066f(x, y) = x + y\u2069 و برداری که می‌توان کشید')} bind:svg={ksvg} onpointermove={(e) => kdrag && kpos(e)} onpointerup={() => (kdrag = false)} onpointerleave={() => (kdrag = false)}>
+			<Svg viewBox="0 0 340 360" maxHeight={390} label={t('The plane, the kernel line of f(x, y) = x + y, and a draggable vector', 'صفحه، خط هستهٔ \u2066f(x, y) = x + y\u2069 و برداری که می‌شود کشید')} bind:svg={ksvg} onpointermove={(e) => kdrag && kpos(e)} onpointerup={() => (kdrag = false)} onpointerleave={() => (kdrag = false)}>
 				<defs><clipPath id="up-kclip"><rect x="14" y="36" width="312" height="308" rx="10" /></clipPath></defs>
 				<rect x="14" y="36" width="312" height="308" rx="10" class="bg" />
 				<g clip-path="url(#up-kclip)">
@@ -316,7 +317,7 @@
 					class="handle"
 					role="slider"
 					tabindex="0"
-					aria-label={isolateMath(t('the vector g(1); arrow keys move it', 'بردارِ g(1)؛ با کلیدهای جهت حرکت می‌کند'))}
+					aria-label={isolateMath(t('the vector g(1); arrow keys move it', 'بردار g(1)؛ با کلیدهای جهت حرکت می‌کند'))}
 					aria-valuenow={wv[0]}
 					aria-valuetext="({wv[0]}, {wv[1]})"
 					onpointerdown={kdown}
@@ -326,7 +327,7 @@
 				<SvgTeX x={KX(wv[0]) + (wv[0] > 2.2 ? -30 : 30)} y={KY(wv[1]) + (wv[1] > 2.6 ? 18 : -16)} tex={'g(1)'} size={15} color={onLine ? 'var(--teal)' : 'var(--gold-bright)'} w={50} h={20} />
 				<text x="16" y="24" class="t-ui">{t('the plane, with the lines where f is constant', 'صفحه، با خط‌هایی که \u2066f\u2069 رویشان ثابت است')}</text>
 			</Svg>
-			<Svg viewBox="0 0 300 360" maxHeight={390} label={t('The commutative diagram of the kernel’s universal property', 'نمودار جابه‌جاییِ ویژگیِ جهانیِ هسته')}>
+			<Svg viewBox="0 0 300 360" maxHeight={390} label={t('The commutative diagram of the kernel’s universal property', 'نمودار جابه‌جایی برای ویژگی جهانی هسته')}>
 				<text x="10" y="24" class="t-ui">{t('the diagram', 'نمودار')}</text>
 				<SvgTeX x={60} y={82} tex={'\\R'} size={20} w={30} h={26} />
 				<SvgTeX x={60} y={232} tex="K" size={20} color="var(--teal)" w={30} h={26} />
@@ -348,14 +349,14 @@
 					<SvgTeX x={150} y={322} tex={`\\hat g(1) = ${fmt(wv[0])}\\cdot(1,-1),\\quad g = \\iota\\circ\\hat g`} size={15} color="var(--violet)" w={290} h={24} />
 				{:else}
 					<SvgTeX x={150} y={290} tex={`f(g(1)) = ${fmt(wv[0])} + ${term(wv[1])} = ${fmt(fw)} \\neq 0`} size={15} color="var(--rose)" w={290} h={24} />
-					<SvgTeX x={150} y={322} tex={t('\\text{no }\\hat g\\text{ exists}', '\\text{نگاشتِ $\\hat g$ وجود ندارد}')} size={15} color="var(--ink-dim)" w={290} h={24} />
+					<SvgTeX x={150} y={322} tex={t('\\text{no }\\hat g\\text{ exists}', '\\text{نگاشت $\\hat g$ نداریم}')} size={15} color="var(--ink-dim)" w={290} h={24} />
 				{/if}
 			</Svg>
 		</div>
 		<div class="readout ui">
 			<span>
 				{#if isFa()}
-					<TeX tex={'g(1)'} /> را بکشید. وقتی <TeX tex={'f\\circ g = 0'} />، این بردار روی خطِ هسته می‌افتد و دقیقاً یک <TeX tex={'\\hat g\\colon \\R\\to K'} /> هست که <TeX tex={'\\iota\\circ\\hat g = g'} />: همان بردار، این بار به‌عنوان عضوی از <TeX tex="K" />.
+					<TeX tex={'g(1)'} /> را بکشید. وقتی <TeX tex={'f\\circ g = 0'} />، بردار روی خط هسته می‌افتد و فقط یک <TeX tex={'\\hat g\\colon \\R\\to K'} /> داریم که <TeX tex={'\\iota\\circ\\hat g = g'} />: همان بردار است، ولی حالا عضو <TeX tex="K" /> حسابش می‌کنیم.
 				{:else}
 					Drag <TeX tex={'g(1)'} />. When <TeX tex={'f\\circ g = 0'} />, the vector lies on the kernel line, and there is exactly one <TeX tex={'\\hat g\\colon \\R\\to K'} /> with <TeX tex={'\\iota\\circ\\hat g = g'} />: the same vector, now seen as an element of <TeX tex="K" />.
 				{/if}
@@ -366,9 +367,9 @@
 	<Controls align="between">
 		<Segmented
 			bind:value={tab}
-			label={t('Which universal property', 'کدام ویژگیِ جهانی')}
+			label={t('Which universal property', 'کدام ویژگی جهانی')}
 			options={[
-				{ value: 'set', label: t('Product of sets', 'ضربِ مجموعه‌ها') },
+				{ value: 'set', label: t('Product of sets', 'ضرب مجموعه‌ها') },
 				{ value: 'gcd', label: t('Divisors', 'مقسوم‌علیه‌ها') },
 				{ value: 'ker', label: t('Kernel', 'هسته') }
 			]}

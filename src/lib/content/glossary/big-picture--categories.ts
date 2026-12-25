@@ -38,7 +38,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'homotopy-category',
 		term: 'Homotopy category',
-		def: 'The category \\(\\mathsf{hTop}\\) whose objects are spaces and whose arrows are homotopy classes of continuous maps. Its isomorphisms are exactly the homotopy equivalences, and homology is a functor on it.',
+		def: 'The category \\(\\mathsf{hTop}\\) whose objects are spaces and whose arrows are homotopy classes of continuous maps. Its isomorphisms are the homotopy equivalences, and homology is a functor on it.',
 		chapter,
 		anchor: 'gallery',
 		see: ['homotopy-equivalence', 'category']
@@ -46,7 +46,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'poset',
 		term: 'Poset (as a category)',
-		def: 'A partially ordered set — a set with a relation \\(\\le\\) that is reflexive, antisymmetric and transitive — viewed as a category with exactly one arrow \\(a\\to b\\) when \\(a\\le b\\) and none otherwise. Transitivity gives composition and reflexivity gives identities.',
+		def: 'A partially ordered set is a set with a relation \\(\\le\\) that is reflexive, antisymmetric and transitive. It becomes a category with one arrow \\(a\\to b\\) when \\(a\\le b\\) and none otherwise. Transitivity gives composition and reflexivity gives identities.',
 		chapter,
 		anchor: 'gallery',
 		see: ['category']
@@ -70,7 +70,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'functor',
 		term: 'Functor',
-		def: 'A map between categories, \\(F\\colon\\mathcal C\\to\\mathcal D\\): it sends objects to objects and arrows to arrows, preserving identities and composition, \\(F(g\\circ f) = F(g)\\circ F(f)\\). Homology \\(H_n\\colon\\Top\\to\\Ab\\) is the motivating example; the word first appears for it in Chapter 3.5.',
+		def: 'A map between categories, \\(F\\colon\\mathcal C\\to\\mathcal D\\): it sends objects to objects and arrows to arrows, preserving identities and composition, \\(F(g\\circ f) = F(g)\\circ F(f)\\). Homology \\(H_n\\colon\\Top\\to\\Ab\\) is the example that started it all, and the first one we meet, in Chapter 3.5.',
 		chapter,
 		anchor: 'def-functor',
 		see: ['functoriality', 'contravariant-functor', 'natural-transformation']
@@ -134,7 +134,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'double-dual',
 		term: 'Double dual',
-		def: 'The dual of the dual, \\(V^{**}\\). For finite-dimensional \\(V\\), evaluation \\(v\\mapsto(\\varphi\\mapsto\\varphi(v))\\) is an isomorphism \\(V\\to V^{**}\\) that needs no choice of basis — the standard example of a natural isomorphism.',
+		def: 'The dual of the dual, \\(V^{**}\\). For finite-dimensional \\(V\\), evaluation \\(v\\mapsto(\\varphi\\mapsto\\varphi(v))\\) is an isomorphism \\(V\\to V^{**}\\) that needs no choice of basis. It is the standard example of a natural isomorphism.',
 		chapter,
 		anchor: 'double-dual',
 		see: ['dual-space', 'natural-isomorphism']
@@ -158,7 +158,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'coproduct',
 		term: 'Coproduct',
-		def: 'The dual of a product: an object \\(Q\\) with arrows from \\(A\\) and from \\(B\\) such that every pair of arrows \\(A\\to X\\), \\(B\\to X\\) comes from exactly one arrow \\(Q\\to X\\). The disjoint union for sets and spaces; the direct sum \\(A\\oplus B\\) for abelian groups, where it is also the product.',
+		def: 'The dual notion to a product: an object \\(Q\\) with arrows from \\(A\\) and from \\(B\\) such that every pair of arrows \\(A\\to X\\), \\(B\\to X\\) comes from exactly one arrow \\(Q\\to X\\). The disjoint union for sets and spaces; the direct sum \\(A\\oplus B\\) for abelian groups, where it is also the product.',
 		chapter,
 		anchor: 'coproducts',
 		see: ['categorical-product', 'direct-sum']

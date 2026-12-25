@@ -96,7 +96,7 @@
 </script>
 
 <div class="fc" bind:clientWidth={width} bind:this={host}>
-	<Svg viewBox="0 0 720 {510 + 26 * (k - 1)}" maxHeight={520} label={say('Spaces and maps on top; the groups and matrices that the functor assigns to them below', 'بالا فضاها و نگاشت‌ها، و پایین گروه‌ها و ماتریس‌هایی که تابعگون به آن‌ها نسبت می‌دهد')}>
+	<Svg viewBox="0 0 720 {510 + 26 * (k - 1)}" maxHeight={520} label={say('Spaces and maps on top; the groups and matrices that the functor assigns to them below', 'بالا فضاها و نگاشت‌ها، و پایین گروه‌ها و ماتریس‌هایی که تابعگون از آن‌ها می‌سازد')}>
 		<defs>
 			<linearGradient id="{uid}-torus" x1="0" y1="0" x2="1" y2="1">
 				<stop offset="0" stop-color="#6fd6e8" stop-opacity="0.22" />
@@ -194,11 +194,11 @@
 		<TeX tex={readout} display />
 		<p class="ui note">
 			{#if showCo}
-				{say('Arrows turned around, matrices transposed, and the order of composition reversed; yet the composite still matches.', 'پیکان‌ها برگشته‌اند، ماتریس‌ها ترانهاده شده‌اند و ترتیبِ ترکیب وارونه شده است؛ با این همه، حاصلِ ترکیب باز هم جور درمی‌آید.')}
+				{say('The arrows have turned around, the matrices are transposed, and the order of composition is reversed. The composite still matches.', 'پیکان‌ها برگشته‌اند، ماتریس‌ها ترانهاده شده‌اند و ترتیب ترکیب برعکس شده است. ولی ترکیب باز هم جور درمی‌آید.')}
 			{:else}
 				{say(
 					`While the point goes once round the first circle, its image goes ${times(p)} round the tube, ${times(q)} round the hole, and ${times(w)} round the last circle.`,
-					`وقتی نقطه یک بار دایرهٔ اول را دور می‌زند، نگاره‌اش ${times(p)} دورِ لوله، ${times(q)} دورِ حفره و ${times(w)} دورِ دایرهٔ آخر می‌گردد.`
+					`وقتی نقطه یک بار دایرهٔ اول را دور می‌زند، نگاره‌اش ${times(p)} دور لوله، ${times(q)} دور سوراخ وسط و ${times(w)} دور دایرهٔ آخر می‌گردد.`
 				)}
 			{/if}
 		</p>
@@ -206,12 +206,12 @@
 
 	<Controls>
 		<div class="group">
-			<span class="cap ui">{say('loop', 'طوقهٔ')} <TeX tex="f" /></span>
+			<span class="cap ui">{say('loop', 'حلقهٔ')} <TeX tex="f" /></span>
 			<Stepper bind:value={p} min={-3} max={3} label="p" />
 			<Stepper bind:value={q} min={-3} max={3} label="q" />
 		</div>
 		<div class="group">
-			<span class="cap ui">{say('map', 'نگاشتِ')} <TeX tex="g" /></span>
+			<span class="cap ui">{say('map', 'نگاشت')} <TeX tex="g" /></span>
 			<Stepper bind:value={r} min={-3} max={3} label="r" />
 			<Stepper bind:value={s} min={-3} max={3} label="s" />
 		</div>
@@ -226,7 +226,7 @@
 				]}
 			/>
 		{/if}
-		<Button variant="subtle" icon={moving ? PauseIcon : PlayIcon} onclick={() => (moving = !moving)}>{moving ? say('Stop the point', 'نگه داشتنِ نقطه') : say('Move the point', 'حرکتِ نقطه')}</Button>
+		<Button variant="subtle" icon={moving ? PauseIcon : PlayIcon} onclick={() => (moving = !moving)}>{moving ? say('Stop the point', 'نقطه بایستد') : say('Move the point', 'نقطه راه بیفتد')}</Button>
 	</Controls>
 </div>
 

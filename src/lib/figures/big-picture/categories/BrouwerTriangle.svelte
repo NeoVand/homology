@@ -12,26 +12,26 @@
 
 	let step = $state(0);
 	const labels = $derived([
-		t('The rim sits inside the disk', 'لبه درونِ قرص می‌نشیند'),
-		isolateMath(t('Suppose a retraction r exists', 'فرض کنید درون‌بریِ r وجود دارد')),
-		isolateMath(t('Then r ∘ i is the identity', 'آنگاه r ∘ i نگاشت همانی است')),
-		isolateMath(t('Apply the functor H₁', 'تابعگونِ H₁ را اثر دهید')),
-		t('Follow the generator 1', 'مولدِ ۱ را دنبال کنید'),
-		t('Contradiction: no retraction', 'تناقض: درون‌بری‌ای نیست')
+		t('The rim sits inside the disk', 'لبه داخل قرص نشسته است'),
+		isolateMath(t('Suppose a retraction r exists', 'فرض کنید یک درون‌بری r داشته باشیم')),
+		isolateMath(t('Then r ∘ i is the identity', 'پس r ∘ i نگاشت همانی است')),
+		isolateMath(t('Apply the functor H₁', 'تابعگون H₁ را به کار ببرید')),
+		t('Follow the generator 1', 'مولد ۱ را دنبال کنید'),
+		t('Contradiction: no retraction', 'تناقض: درون‌بری نداریم')
 	]);
 	const texts = $derived<{ tex: string; text: string }[]>([
-		{ tex: 'i\\colon S^1 \\hookrightarrow D^2', text: isolateMath(t('The inclusion i puts the circle into the disk as its rim.', 'نگاشت شمولِ i دایره را به‌عنوان لبهٔ قرص درونِ آن می‌گذارد.')) },
+		{ tex: 'i\\colon S^1 \\hookrightarrow D^2', text: isolateMath(t('The inclusion i puts the circle into the disk as its rim.', 'نگاشت شمول i دایره را روی لبهٔ قرص می‌گذارد.')) },
 		{
 			tex: `r\\colon D^2 \\to S^1,\\quad r(x) = x ${t('\\text{ for } x\\in S^1', '\\quad\\text{برای هر $x\\in S^1$}')}`,
-			text: t('A retraction would push every point of the disk onto the rim continuously, keeping rim points where they are.', 'درون‌بری باید همهٔ نقطه‌های قرص را پیوسته به لبه براند و نقطه‌های خودِ لبه را سرِ جایشان نگه دارد.')
+			text: t('A retraction would push every point of the disk onto the rim continuously, keeping rim points where they are.', 'درون‌بری باید همهٔ نقطه‌های قرص را پیوسته روی لبه ببرد و به نقطه‌های خود لبه دست نزند.')
 		},
-		{ tex: 'r\\circ i = \\id_{S^1}', text: t('Going into the disk and then back out to the rim does nothing at all: the triangle commutes.', 'رفتن به درونِ قرص و برگشتن به لبه هیچ کاری نمی‌کند: مثلث جابه‌جایی است.') },
-		{ tex: 'H_1(r)\\circ H_1(i) = H_1(r\\circ i) = H_1(\\id_{S^1}) = \\id_{\\Z}', text: t('A functor turns the commuting triangle of spaces into a commuting triangle of groups.', 'تابعگون مثلثِ جابه‌جاییِ فضاها را به مثلثی جابه‌جایی از گروه‌ها تبدیل می‌کند.') },
+		{ tex: 'r\\circ i = \\id_{S^1}', text: t('Going into the disk and then back out to the rim does nothing at all: the triangle commutes.', 'از لبه داخل قرص برویم و دوباره به لبه برگردیم، انگار کاری نکرده‌ایم: مثلث جابه‌جا می‌شود.') },
+		{ tex: 'H_1(r)\\circ H_1(i) = H_1(r\\circ i) = H_1(\\id_{S^1}) = \\id_{\\Z}', text: t('A functor turns the commuting triangle of spaces into a commuting triangle of groups.', 'تابعگون از این مثلث فضاها یک مثلث از گروه‌ها می‌سازد که آن هم جابه‌جا می‌شود.') },
 		{
 			tex: '1 \\;\\mapsto\\; i_*(1) = 0 \\;\\mapsto\\; r_*(0) = 0',
-			text: t('In the disk the rim shrinks to a point, so its class is 0, and a homomorphism sends 0 to 0. But the identity sends 1 to 1.', 'درونِ قرص، لبه جمع می‌شود و به یک نقطه می‌رسد، پس ردهٔ آن ۰ است، و هم‌ریختی ۰ را به ۰ می‌برد. اما همانی ۱ را به ۱ می‌برد.')
+			text: t('In the disk the rim shrinks to a point, so its class is 0, and a homomorphism sends 0 to 0. But the identity sends 1 to 1.', 'لبه داخل قرص جمع می‌شود و به یک نقطه می‌رسد، پس رده‌اش ۰ است، و هم‌ریختی ۰ را به ۰ می‌برد. ولی نگاشت همانی ۱ را به ۱ می‌برد.')
 		},
-		{ tex: `0 \\neq 1 \\;\\Longrightarrow\\; \\text{${t('no retraction', 'درون‌بری‌ای نیست')}}`, text: isolateMath(t('So r cannot exist. That is the heart of Brouwer’s fixed-point theorem.', 'پس r نمی‌تواند وجود داشته باشد. قلبِ قضیهٔ نقطهٔ ثابتِ براوئر همین است.')) }
+		{ tex: `0 \\neq 1 \\;\\Longrightarrow\\; \\text{${t('no retraction', 'درون‌بری نداریم')}}`, text: isolateMath(t('So r cannot exist. From here Brouwer’s fixed point theorem is one short step away.', 'پس چنین r ای وجود ندارد. از اینجا تا قضیهٔ نقطهٔ ثابت براوئر یک قدم کوتاه مانده است.')) }
 	]);
 
 	const SL: Pt = [150, 190];
@@ -90,7 +90,7 @@
 </script>
 
 <div class="brouwer" bind:clientWidth={width}>
-	<Svg viewBox="0 0 640 520" maxHeight={560} label={t('The triangle of spaces S¹ to D² to S¹, and its image under H₁: ℤ to 0 to ℤ', 'مثلث فضاها از S¹ به D² و به S¹، و نگاره‌اش زیر H₁: از ℤ به گروهِ صفر و به ℤ')}>
+	<Svg viewBox="0 0 640 520" maxHeight={560} label={t('The triangle of spaces S¹ to D² to S¹, and its image under H₁: ℤ to 0 to ℤ', 'مثلث فضاها از S¹ به D² و بعد به S¹، و چیزی که H₁ از آن می‌سازد: از ℤ به گروه صفر و بعد به ℤ')}>
 		<defs>
 			<radialGradient id="bt-disk" cx="45%" cy="40%" r="65%">
 				<stop offset="0" stop-color="#5fd6cf" stop-opacity="0.34" />
@@ -138,7 +138,7 @@
 			{#if step >= 2}
 				<path d={seg(SL, SR, 42)} class="map idm" marker-end="url(#arrow-gold)" />
 				<SvgTeX x={320} y={SL[1] + 17 + 5 * (k - 1)} tex={'\\id_{S^1}'} size={15 * k} color="var(--gold-bright)" w={70 * k} h={24 * k} />
-				{#if step < 5}<text x="320" y={SL[1] - 14} text-anchor="middle" class="t-ui good" style="font-size:{12 * k}px">{t('commutes', 'جابه‌جایی است')}</text>{/if}
+				{#if step < 5}<text x="320" y={SL[1] - 14} text-anchor="middle" class="t-ui good" style="font-size:{12 * k}px">{t('commutes', 'جابه‌جا می‌شود')}</text>{/if}
 			{/if}
 		</g>
 

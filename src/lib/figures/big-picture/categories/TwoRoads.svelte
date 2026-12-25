@@ -85,7 +85,7 @@
 {/snippet}
 
 <div class="roads" bind:clientWidth={width}>
-	<Svg viewBox="0 0 640 410" maxHeight={450} label={t('A square of temperature conversions with a thermometer at each corner; two routes lead from the top left to the bottom right', 'مربعی از تبدیل‌های دما با یک دماسنج در هر گوشه؛ دو راه از گوشهٔ بالا چپ به گوشهٔ پایین راست می‌رسند')}>
+	<Svg viewBox="0 0 640 410" maxHeight={450} label={t('A square of temperature conversions with a thermometer at each corner; two routes lead from the top left to the bottom right', 'مربعی از تبدیل‌های دما با یک دماسنج در هر گوشه؛ دو راه از گوشهٔ بالا سمت چپ به گوشهٔ پایین سمت راست می‌روند')}>
 		<!-- arrows -->
 		<path d="M {TL[0] + W / 2 + 8} {TL[1]} L {TR[0] - W / 2 - 10} {TR[1]}" class="ar a" marker-end="url(#arrow-gold)" />
 		<path d="M {TR[0]} {TR[1] + H / 2 + 8} L {BR[0]} {BR[1] - H / 2 - 10}" class="ar a" class:odd={!commutes && arrived} marker-end="url(#arrow-gold)" />
@@ -97,7 +97,7 @@
 		<SvgTeX x={TR[0] + 46 + 14 * (k - 1)} y={204} tex={`+${warm}\\,^\\circ\\mathrm{F}`} size={16 * k} color={commutes ? 'var(--gold-bright)' : 'var(--rose)'} w={90 * k} h={24 * k} />
 		{#if arrived}
 			<g transform="translate(320 204)">
-				<text text-anchor="middle" y="5" class="t-ui verdict" class:bad={!commutes} style="font-size:{14 * k}px">{commutes ? t('commutes', 'جابه‌جایی است') : t('does not commute', 'جابه‌جایی نیست')}</text>
+				<text text-anchor="middle" y="5" class="t-ui verdict" class:bad={!commutes} style="font-size:{14 * k}px">{commutes ? t('commutes', 'جابه‌جا می‌شود') : t('does not commute', 'جابه‌جا نمی‌شود')}</text>
 			</g>
 		{/if}
 
@@ -138,29 +138,29 @@
 	</Svg>
 	<div class="out ui" aria-live="polite">
 		{#if arrived}
-			<span class="ga">{t('gold road: convert, then warm by', 'راه طلایی: اول تبدیل، بعد گرم کردن به اندازهٔ')} {said(+warm, 'F')}{t(':', '؛ حاصل:')} <b>{said(routeA, 'F')}</b></span>
-			<span class="te">{t('teal road: warm by', 'راه فیروزه‌ای: اول گرم کردن به اندازهٔ')} {said(10, 'C')}{t(', then convert:', '، بعد تبدیل؛ حاصل:')} <b>{said(routeB, 'F')}</b></span>
+			<span class="ga">{t('gold road: convert, then warm by', 'راه طلایی: اول تبدیل، بعد گرم کردن به اندازهٔ')} {said(+warm, 'F')}{t(':', '؛ می‌رسیم به')} <b>{said(routeA, 'F')}</b></span>
+			<span class="te">{t('teal road: warm by', 'راه فیروزه‌ای: اول گرم کردن به اندازهٔ')} {said(10, 'C')}{t(', then convert:', '، بعد تبدیل؛ می‌رسیم به')} <b>{said(routeB, 'F')}</b></span>
 			<span class:ok={commutes} class:no={!commutes}
 				>{commutes
-					? t('Every starting temperature gives the same answer both ways: move the slider and see.', 'از هر دمایی که شروع کنید، هر دو راه یک پاسخ می‌دهند: لغزنده را حرکت دهید و ببینید.')
-					: isolateMath(t('Warming by 10°F lifts the liquid less than warming by 10°C.', 'گرم کردن به اندازهٔ ۱۰°F مایع را کمتر از گرم کردن به اندازهٔ ۱۰°C بالا می‌برد.'))}</span
+					? t('Every starting temperature gives the same answer both ways: move the slider and see.', 'از هر دمایی شروع کنید، هر دو راه یک جواب می‌دهند. لغزنده را حرکت بدهید و ببینید.')
+					: isolateMath(t('Warming by 10°F lifts the liquid less than warming by 10°C.', 'با ۱۰°F گرم کردن، مایع کمتر بالا می‌رود تا با ۱۰°C.'))}</span
 			>
 		{:else}
-			<span>{t('Converting only changes the scale beside the tube; warming lifts the liquid.', 'تبدیل کردن فقط درجه‌بندیِ کنارِ لوله را عوض می‌کند؛ گرم کردن مایع را بالا می‌برد.')}</span>
-			<span>{t('Will the two roads arrive at the same reading?', 'آیا دو راه به یک دما می‌رسند؟')}</span>
+			<span>{t('Converting only changes the scale beside the tube; warming lifts the liquid.', 'تبدیل کردن فقط درجه‌بندی کنار لوله را عوض می‌کند؛ گرم کردن مایع را بالا می‌برد.')}</span>
+			<span>{t('Will the two roads arrive at the same reading?', 'به نظرتان هر دو راه به یک دما می‌رسند؟')}</span>
 		{/if}
 	</div>
 	<Controls>
-		<Slider bind:value={c} min={-20} max={40} step={1} label={t('Start at', 'دمای آغاز')} format={(v) => `\u2066${num(v).replace('-', '−')}°C\u2069`} />
+		<Slider bind:value={c} min={-20} max={40} step={1} label={t('Start at', 'دمای شروع')} format={(v) => `\u2066${num(v).replace('-', '−')}°C\u2069`} />
 		<Segmented
 			bind:value={warm}
-			label={t('The gold arrow that warms', 'پیکانِ طلاییِ گرم‌کننده')}
+			label={t('The gold arrow that warms', 'پیکان طلایی که گرم می‌کند')}
 			options={[
 				{ value: '18', label: '\u2066' + t('+18°F', '+۱۸°F') + '\u2069' },
 				{ value: '10', label: '\u2066' + t('+10°F', '+۱۰°F') + '\u2069' }
 			]}
 		/>
-		<Button variant="gold" onclick={go} disabled={running}>{t('Follow both roads', 'پیمودن هر دو راه')}</Button>
+		<Button variant="gold" onclick={go} disabled={running}>{t('Follow both roads', 'هر دو راه را بروید')}</Button>
 	</Controls>
 </div>
 

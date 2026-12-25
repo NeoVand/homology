@@ -17,12 +17,12 @@
 	let tId = $state('shear');
 	const T = $derived(presetsT.find((p) => p.id === tId)!.T);
 	const names = $derived<Record<string, string>>({
-		id: t('Do nothing', 'هیچ'),
+		id: t('Do nothing', 'بی‌تغییر'),
 		rot: t('Rotate 90°', 'دوران ۹۰°'),
 		flip: t('Reflect', 'بازتاب'),
 		double: t('Double', 'دو برابر'),
 		shear: t('Shear', 'کج کردن'),
-		stretch: t('Stretch sideways', 'کشیدن از پهلو')
+		stretch: t('Stretch sideways', 'کشیدن به پهلو')
 	});
 	let v = $state<V2>([1, 1]);
 
@@ -125,7 +125,7 @@
 		maxHeight={620}
 		label={t(
 			'A naturality square with a picture at each corner: a vector v, its image Tv, a measurement made from v, and at the last corner the two answers',
-			'مربعِ طبیعی بودن با تصویری در هر گوشه: بردارِ v، نگاره‌اش Tv، اندازه‌گیری‌ای که از v ساخته می‌شود، و در گوشهٔ آخر دو پاسخ'
+			'مربع طبیعی بودن با یک تصویر در هر گوشه: بردار v، نگاره‌اش Tv، اندازه‌گیری‌ای که از v ساخته می‌شود، و در گوشهٔ آخر دو جواب'
 		)}
 		bind:svg={svgEl}
 		onpointermove={(e) => dragging && drag(e)}
@@ -211,37 +211,37 @@
 		<p class="how">
 			{#if which === 'beta'}
 				{#if isFa()}
-					اندازه‌گیریِ <TeX tex={'\\beta(v)'} /> یعنی «ضرب داخلی با <TeX tex="v" />». خط‌هایش بر <TeX tex="v" /> عمودند و هرچه <TeX tex="v" /> بلندتر باشد فشرده‌ترند.
+					اندازه‌گیری <TeX tex={'\\beta(v)'} /> یعنی «ضرب داخلی در <TeX tex="v" />». خط‌هایش بر <TeX tex="v" /> عمودند، و هرچه <TeX tex="v" /> بلندتر باشد به هم نزدیک‌ترند.
 				{:else}
 					The measurement <TeX tex={'\\beta(v)'} /> is “dot with <TeX tex="v" />”. Its lines stand perpendicular to <TeX tex="v" />, and closer together the longer <TeX tex="v" /> is.
 				{/if}
 			{:else if isFa()}
-				ماشینِ <TeX tex={'\\mathrm{ev}_v'} /> با یک حلقه در <TeX tex="v" /> کشیده شده است: هر اندازه‌گیری‌ای به آن بدهید، مقدارش را همان‌جا می‌خواند.
+				ماشین <TeX tex={'\\mathrm{ev}(v)'} /> را با یک دایرهٔ کوچک دور <TeX tex="v" /> نشان داده‌ایم: هر اندازه‌گیری‌ای به آن بدهید، مقدارش را در همان نقطه می‌خواند.
 			{:else}
-				The machine <TeX tex={'\\mathrm{ev}_v'} /> is drawn as a ring at <TeX tex="v" />: give it any measurement and it reads off the value there.
+				The machine <TeX tex={'\\mathrm{ev}(v)'} /> is drawn as a ring at <TeX tex="v" />: give it any measurement and it reads off the value there.
 			{/if}
 		</p>
 		<div class="routes">
 			<div>
 				<i class="sw carried" class:ring={which === 'ev'}></i>
-				<span>{t('across, then down (carried along by T):', 'اول به کنار، بعد به پایین (همراهِ \u2066T\u2069 برده می‌شود):')}</span>
-				<TeX tex={which === 'ev' ? `T^{**}(\\mathrm{ev}_v)\\leftrightarrow ${vec(ev.across)}` : `(T^{-1})^*\\beta(v)\\leftrightarrow ${vec(be.across)}`} />
+				<span>{t('across, then down (carried along by T):', 'اول به راست، بعد به پایین (\u2066T\u2069 آن را با خودش می‌برد):')}</span>
+				<TeX tex={which === 'ev' ? `T^{**}(\\mathrm{ev}(v))\\leftrightarrow ${vec(ev.across)}` : `(T^{-1})^*\\beta(v)\\leftrightarrow ${vec(be.across)}`} />
 			</div>
 			<div>
 				<i class="sw rebuilt" class:ring={which === 'ev'}></i>
-				<span>{t('down, then across (made afresh from Tv):', 'اول به پایین، بعد به کنار (از نو با \u2066Tv\u2069 ساخته می‌شود):')}</span>
-				<TeX tex={which === 'ev' ? `\\mathrm{ev}_{Tv}\\leftrightarrow ${vec(ev.down)}` : `\\beta(Tv)\\leftrightarrow ${vec(be.down)}`} />
+				<span>{t('down, then across (made afresh from Tv):', 'اول به پایین، بعد به راست (از نو با \u2066Tv\u2069 ساخته می‌شود):')}</span>
+				<TeX tex={which === 'ev' ? `\\mathrm{ev}(Tv)\\leftrightarrow ${vec(ev.down)}` : `\\beta(Tv)\\leftrightarrow ${vec(be.down)}`} />
 			</div>
 		</div>
 		{#if which === 'ev'}
-			<div class="verdict ok"><Mark ok /> {t('The square commutes, whatever T and v are.', 'مربع جابه‌جایی است، \u2066T\u2069 و \u2066v\u2069 هرچه باشند.')}</div>
+			<div class="verdict ok"><Mark ok /> {t('The square commutes, whatever T and v are.', 'مربع جابه‌جا می‌شود، \u2066T\u2069 و \u2066v\u2069 هرچه باشند.')}</div>
 		{:else if agree}
 			<div class="verdict ok">
 				<Mark ok />
-				{isOrthogonal(T) ? t('The two answers agree: this T keeps lengths and angles.', 'دو پاسخ یکی است: این \u2066T\u2069 طول‌ها و زاویه‌ها را نگه می‌دارد.') : t('The two answers agree for this v; drag v and they part.', 'برای این \u2066v\u2069 دو پاسخ یکی است؛ \u2066v\u2069 را بکشید تا از هم جدا شوند.')}
+				{isOrthogonal(T) ? t('The two answers agree: this T keeps lengths and angles.', 'دو جواب یکی است: این \u2066T\u2069 طول‌ها و زاویه‌ها را عوض نمی‌کند.') : t('The two answers agree for this v; drag v and they part.', 'برای این \u2066v\u2069 دو جواب یکی است؛ \u2066v\u2069 را بکشید تا از هم جدا شوند.')}
 			</div>
 		{:else}
-			<div class="verdict bad"><Mark ok={false} /> {t('The two answers differ: the square does not commute.', 'دو پاسخ با هم فرق دارند: مربع جابه‌جایی نیست.')}</div>
+			<div class="verdict bad"><Mark ok={false} /> {t('The two answers differ: the square does not commute.', 'دو جواب با هم فرق دارند: مربع جابه‌جا نمی‌شود.')}</div>
 		{/if}
 	</div>
 
@@ -254,7 +254,7 @@
 				{ value: 'ev', label: t('Evaluation ev', 'مقداریابی \u2066ev\u2069') }
 			]}
 		/>
-		<Segmented bind:value={tId} onchange={changed} label={t('Change of perspective T', 'تغییرِ دیدگاهِ T')} options={presetsT.map((p) => ({ value: p.id, label: names[p.id] }))} />
+		<Segmented bind:value={tId} onchange={changed} label={t('Change of perspective T', 'تغییر دیدگاه T')} options={presetsT.map((p) => ({ value: p.id, label: names[p.id] }))} />
 		<span class="mat"><TeX tex={matrix} /></span>
 	</Controls>
 </div>
