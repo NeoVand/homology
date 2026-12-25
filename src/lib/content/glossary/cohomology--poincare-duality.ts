@@ -14,7 +14,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'betti-number-symmetry',
 		term: 'Symmetry of Betti numbers',
-		def: 'For a closed orientable \\(n\\)-manifold, \\(b_k = b_{n-k}\\): the list of Betti numbers reads the same backwards (the torus has \\(1, 2, 1\\)). Mod 2 Betti numbers are palindromes for every closed manifold.',
+		def: 'For a closed orientable \\(n\\)-manifold, \\(b_k = b_{n-k}\\): the list of Betti numbers reads the same backwards (the torus has \\(1, 2, 1\\)). For Betti numbers mod 2 this is true of every closed manifold, orientable or not.',
 		chapter,
 		anchor: 'consequences',
 		see: ['poincare-duality', 'betti-number']
@@ -30,7 +30,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'fundamental-class',
 		term: 'Fundamental class',
-		def: 'For a closed, connected, orientable \\(n\\)-manifold \\(M\\), the class \\([M] \\in H_n(M;\\Z) \\cong \\Z\\) of the sum of all top simplices, coherently oriented: the whole manifold as a cycle. Evaluating a top-dimensional cochain on it is the discrete version of integrating over \\(M\\).',
+		def: 'For a closed, connected, orientable \\(n\\)-manifold \\(M\\), the class \\([M] \\in H_n(M;\\Z) \\cong \\Z\\) of the sum of all top simplices, coherently oriented: the whole manifold, written as one cycle. Evaluating a cochain of degree \\(n\\) on it is the discrete version of integrating over \\(M\\).',
 		chapter,
 		anchor: 'def-fundamental-class',
 		see: ['mod-2-fundamental-class', 'coherent-orientation', 'orientable']
@@ -38,7 +38,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'mod-2-fundamental-class',
 		term: 'Mod-2 fundamental class',
-		def: 'The class \\([M]_2 \\in H_n(M;\\Z/2)\\) of the plain sum of all top simplices. It exists for every closed manifold, orientable or not, because mod 2 every face is counted twice and the signs no longer matter.',
+		def: 'The class \\([M]_2 \\in H_n(M;\\Z/2)\\) of the plain sum of all top simplices. It exists for every closed manifold, orientable or not, because every \\((n-1)\\)-dimensional face lies in two top simplices and mod 2 twice is zero, whatever the signs.',
 		chapter,
 		anchor: 'def-fundamental-class',
 		see: ['fundamental-class']
@@ -46,7 +46,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'dual-cell',
 		term: 'Dual cell',
-		def: 'For a \\(k\\)-simplex \\(\\sigma\\) of a triangulated \\(n\\)-manifold, the \\((n-k)\\)-dimensional cell \\(\\sigma^*\\) built from the barycentric subdivision, running outwards from the barycentre of \\(\\sigma\\). It crosses \\(\\sigma\\) in exactly one point: a vertex has a dual face, an edge a dual edge, a triangle of a surface a dual vertex.',
+		def: 'For a \\(k\\)-simplex \\(\\sigma\\) of a triangulated \\(n\\)-manifold, the \\((n-k)\\)-dimensional cell \\(\\sigma^*\\) made of the small simplices of the barycentric subdivision whose corners are all barycentres of simplices containing \\(\\sigma\\). It crosses \\(\\sigma\\) in exactly one point: a vertex has a dual face, an edge a dual edge, a triangle of a surface a dual vertex.',
 		chapter,
 		anchor: 'def-dual-cells',
 		see: ['dual-cell-decomposition', 'barycentric-subdivision']
@@ -54,7 +54,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'dual-cell-decomposition',
 		term: 'Dual cell decomposition',
-		def: 'The cell decomposition \\(K^*\\) of a triangulated closed manifold formed by all the dual cells. Matching each simplex with its dual cell turns cochains of \\(K\\) into chains of \\(K^*\\) and the coboundary into the boundary — the idea behind Poincaré duality.',
+		def: 'The cell decomposition \\(K^*\\) of a triangulated closed manifold formed by all the dual cells. Matching each simplex with its dual cell turns cochains of \\(K\\) into chains of \\(K^*\\) and the coboundary into the boundary. That is the idea behind Poincaré duality.',
 		chapter,
 		anchor: 'def-dual-cells',
 		see: ['dual-cell', 'poincare-duality']
@@ -86,7 +86,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'intersection-number',
 		term: 'Intersection number',
-		def: 'For oriented closed curves \\(C_1, C_2\\) on an oriented surface, crossing each other cleanly, the sum over crossing points of \\(+1\\) or \\(-1\\) according to whether \\(C_2\\) crosses \\(C_1\\) from right to left or from left to right. It depends only on the homology classes, and equals the cup product of the Poincaré duals evaluated on \\([M]\\).',
+		def: 'For oriented closed curves \\(C_1, C_2\\) on an oriented surface, in general position, the crossings counted with signs: \\(+1\\) where \\(C_2\\) crosses \\(C_1\\) from right to left, \\(-1\\) where it crosses from left to right. It depends only on the homology classes, and equals the cup product of the Poincaré duals evaluated on \\([M]\\).',
 		chapter,
 		anchor: 'def-intersection-number',
 		see: ['poincare-dual', 'intersection-pairing']
@@ -94,7 +94,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'intersection-pairing',
 		term: 'Intersection pairing',
-		def: 'The pairing between \\(H_k(M)\\) and \\(H_{n-k}(M)\\) of a closed oriented \\(n\\)-manifold that counts signed intersections of cycles. By Poincaré duality it is perfect: over a field, every nonzero class is met a nonzero number of times by some class of complementary dimension; over \\(\\Z\\), once torsion is ignored, a class that is not a proper multiple of another is met exactly once.',
+		def: 'The pairing between \\(H_k(M)\\) and \\(H_{n-k}(M)\\) of a closed oriented \\(n\\)-manifold that counts signed intersections of cycles. By Poincaré duality it is perfect: over a field, every nonzero class is met a nonzero number of times by some class of complementary dimension; over \\(\\Z\\), once torsion is ignored, a class that is not a proper multiple of another has intersection number \\(1\\) with some class.',
 		chapter,
 		anchor: 'intersections',
 		see: ['intersection-number', 'intersection-form']
@@ -118,7 +118,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'signature',
 		term: 'Signature',
-		def: 'The number of positive eigenvalues minus the number of negative ones of a symmetric form. The signature of the intersection form is an invariant of a closed oriented 4-manifold, and changes sign with the orientation: \\(1\\) for \\(\\CP^2\\), \\(0\\) for \\(S^2 \\times S^2\\).',
+		def: 'For a symmetric form, written as a diagonal matrix by a change of basis over \\(\\R\\), the number of positive entries minus the number of negative ones. (Equivalently, count positive and negative eigenvalues.) The signature of the intersection form is an invariant of a closed oriented 4-manifold, and changes sign with the orientation: \\(1\\) for \\(\\CP^2\\), \\(0\\) for \\(S^2 \\times S^2\\).',
 		chapter,
 		anchor: 'intersection-form',
 		see: ['intersection-form']
@@ -142,7 +142,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'alexander-duality',
 		term: 'Alexander duality',
-		def: 'For a compact, locally contractible, nonempty proper subspace \\(K\\) of the sphere \\(S^n\\), \\(\\tilde H_i(S^n \\setminus K) \\cong \\tilde H^{n-i-1}(K)\\): the homology of the space around \\(K\\) depends only on the cohomology of \\(K\\). It implies the Jordan curve theorem, and that every knot complement has \\(H_1 \\cong \\Z\\).',
+		def: 'For a compact, locally contractible, nonempty proper subspace \\(K\\) of the sphere \\(S^n\\), \\(\\tilde H_i(S^n \\setminus K) \\cong \\tilde H^{n-i-1}(K)\\): the homology of the space around \\(K\\) depends only on the cohomology of \\(K\\). It implies the Jordan curve theorem, that no Klein bottle fits into \\(\\R^3\\) without crossing itself, and that every knot complement has \\(H_1 \\cong \\Z\\).',
 		chapter,
 		anchor: 'alexander',
 		see: ['jordan-curve-theorem', 'linking-number']

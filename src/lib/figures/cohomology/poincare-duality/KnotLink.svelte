@@ -248,7 +248,7 @@
 			controls={{ autoRotate: true, autoRotateSpeed: 0.4 }}
 			label={say(
 				'A glowing gold knot (a trefoil or a round circle) with a thin teal loop near it that can be dragged along the knot. The loop goes once or twice around the knot’s strand, or sits beside it without linking. For the round circle, a glassy disk spans it and rose points mark where the loop pierces the disk.',
-				'گرهی طلایی و درخشان (گرهِ سه‌پَر یا دایره‌ای گرد) و کنارش طوقه‌ای باریک و فیروزه‌ای که می‌شود آن را در طول گره کشید. طوقه یک یا دو بار دور رشتهٔ گره می‌گردد، یا کنار آن است و به آن پیوند نخورده. در دایرهٔ گرد، قرصی شیشه‌ای درون آن را پر می‌کند و نقطه‌های صورتی جاهایی را نشان می‌دهند که طوقه از قرص می‌گذرد.'
+				'یک گرهِ طلاییِ درخشان (سه‌پَر یا یک دایرهٔ ساده) و کنارش حلقه‌ای نازک و فیروزه‌ای که می‌شود آن را در طولِ گره کشید. حلقه یک یا دو بار دورِ رشتهٔ گره پیچیده، یا کنارِ آن است و به آن بند نیست. وقتی گره یک دایرهٔ ساده است، قرصی شیشه‌ای داخلش را پر می‌کند و نقطه‌های صورتی نشان می‌دهند حلقه کجا قرص را سوراخ می‌کند.'
 			)}
 		/>
 		<!-- the keyboard way to move the loop: focus the picture and use the arrow keys -->
@@ -256,20 +256,20 @@
 			class="keys"
 			role="slider"
 			tabindex="0"
-			aria-label={say('The loop γ: arrow keys move it along the knot', isolateMath('طوقهٔ γ: با کلیدهای جهت‌دار در طول گره جابه‌جا می‌شود'))}
+			aria-label={say('The loop γ: arrow keys move it along the knot', isolateMath('حلقهٔ γ: با کلیدهای جهت آن را در طولِ گره جابه‌جا کنید'))}
 			aria-valuemin={0}
 			aria-valuemax={99}
 			aria-valuenow={Math.round(t0 * 100)}
-			aria-valuetext={say(`${Math.round(t0 * 100)}% of the way along the knot; linking number ${lkInt}`, `${num(Math.round(t0 * 100))} درصد از راه در طول گره؛ عدد پیوندی: ${num(lkInt)}`)}
+			aria-valuetext={say(`${Math.round(t0 * 100)}% of the way along the knot; linking number ${lkInt}`, `${num(Math.round(t0 * 100))} درصد از طولِ گره؛ عدد پیوندی: ${num(lkInt)}`)}
 			onkeydown={key}
 		></div>
 	</div>
 	<div class="read ui" aria-live="polite">
-		<div class="row"><span class="k">{say('Gauss linking integral', 'انتگرال پیوندیِ گاوس')}</span><TeX tex={`\\mathrm{lk}(\\gamma, K) = ${sim.lk.toFixed(3).replace('-0.000', '0.000')}`} /></div>
-		<div class="row"><span class="k">{say('class of the loop', 'ردهٔ طوقه')}</span><TeX tex={classTeX} /></div>
+		<div class="row"><span class="k">{say('Gauss linking integral', 'انتگرالِ گاوس')}</span><TeX tex={`\\mathrm{lk}(\\gamma, K) = ${sim.lk.toFixed(3).replace('-0.000', '0.000')}`} /></div>
+		<div class="row"><span class="k">{say('class of the loop', 'ردهٔ حلقه')}</span><TeX tex={classTeX} /></div>
 		{#if knot === 'unknot'}
 			<div class="row">
-				<span class="k">{say('piercings of the disk', 'گذرها از قرص')}</span><TeX
+				<span class="k">{say('piercings of the disk', 'سوراخ کردنِ قرص')}</span><TeX
 					tex={sim.pierce.length ? sim.pierce.map((p) => (p.sign > 0 ? '(+1)' : '(-1)')).join('+') + ` = ${sim.pierce.reduce((a, p) => a + p.sign, 0)}` : `0\\quad(\\text{${say('none', 'هیچ')}})`}
 				/>
 			</div>
@@ -280,17 +280,17 @@
 			bind:value={knot}
 			label={say('Which knot', 'کدام گره')}
 			options={[
-				{ value: 'trefoil', label: say('Trefoil', 'گرهِ سه‌پَر') },
+				{ value: 'trefoil', label: say('Trefoil', 'سه‌پَر') },
 				{ value: 'unknot', label: say('Unknot (with a disk)', 'گرهِ بدیهی (با قرص)') }
 			]}
 		/>
 		<Segmented
 			bind:value={kind}
-			label={say('Which loop', 'کدام طوقه')}
+			label={say('Which loop', 'کدام حلقه')}
 			options={[
-				{ value: 'meridian', label: say('once around', 'یک بار دور گره') },
-				{ value: 'double', label: say('twice around', 'دو بار دور گره') },
-				{ value: 'far', label: say('not linked', 'پیوندنخورده') }
+				{ value: 'meridian', label: say('once around', 'یک دور') },
+				{ value: 'double', label: say('twice around', 'دو دور') },
+				{ value: 'far', label: say('not linked', 'به گره بند نیست') }
 			]}
 		/>
 	</div>

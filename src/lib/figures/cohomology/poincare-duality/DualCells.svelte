@@ -114,33 +114,33 @@
 		if (sel.kind === 'v') {
 			const sides = C.dualFace[sel.i].length;
 			return {
-				a: t('vertex (0-cell)', 'رأس (سلول صفربعدی)'),
-				b: t('dual face (2-cell)', 'وجه دوگان (سلول دوبعدی)'),
+				a: t('vertex (0-cell)', 'رأس (۰-سلول)'),
+				b: t('dual face (2-cell)', 'وجه دوگان (۲-سلول)'),
 				text: isFull(sel.i)
 					? t(
-							`The dual face around this vertex is a ${sides}-sided region: one side for each edge at the vertex, one corner for each triangle.`,
-							`وجه دوگانِ دور این رأس ناحیه‌ای ${num(sides)}ضلعی است: برای هر یالِ این رأس یک ضلع دارد و برای هر مثلثِ آن یک گوشه.`
+							`The dual face around this vertex has ${sides} sides, one for each edge at the vertex, and ${sides} corners, one for each triangle.`,
+							`وجه دوگانِ این رأس ${num(sides)} ضلع دارد، برای هر یالی که به رأس می‌رسد یکی، و ${num(sides)} گوشه، برای هر مثلثِ دورش یکی.`
 						)
-					: t('This vertex lies on the rim of the patch, so its dual face is cut off there.', 'این رأس روی لبهٔ تکه است، پس وجه دوگانش همان‌جا بریده می‌شود.')
+					: t('This vertex lies on the rim of the patch, so its dual face is cut off there.', 'این رأس روی لبه است، پس وجه دوگانش همان‌جا بریده می‌شود.')
 			};
 		}
 		if (sel.kind === 'e')
 			return {
-				a: t('edge (1-cell)', 'یال (سلول یک‌بعدی)'),
-				b: t('dual edge (1-cell)', 'یال دوگان (سلول یک‌بعدی)'),
+				a: t('edge (1-cell)', 'یال (۱-سلول)'),
+				b: t('dual edge (1-cell)', 'یال دوگان (۱-سلول)'),
 				text: edgeFull(sel.i)
 					? t(
 							'The dual edge joins the centres of the two triangles on either side and crosses the edge once, at its midpoint.',
-							'یال دوگان مرکز دو مثلثِ دو سوی این یال را به هم وصل می‌کند و یک بار، در وسط یال، از آن می‌گذرد.'
+							'یال دوگان مرکزِ مثلث‌های دو طرفِ این یال را به هم وصل می‌کند و یک بار، درست وسطِ یال، از رویش رد می‌شود.'
 						)
-					: t('An edge on the rim has only one triangle beside it, so its dual edge stops there.', 'کنار یالی که روی لبه است فقط یک مثلث هست، پس یال دوگانش همان‌جا تمام می‌شود.')
+					: t('This edge lies on the rim and has only one triangle beside it, so its dual edge stops there.', 'این یال روی لبه است و فقط یک مثلث کنارش دارد، پس یال دوگانش همان‌جا تمام می‌شود.')
 			};
 		return {
-			a: t('triangle (2-cell)', 'مثلث (سلول دوبعدی)'),
-			b: t('dual vertex (0-cell)', 'رأس دوگان (سلول صفربعدی)'),
+			a: t('triangle (2-cell)', 'مثلث (۲-سلول)'),
+			b: t('dual vertex (0-cell)', 'رأس دوگان (۰-سلول)'),
 			text: t(
-				'The dual vertex is the centre of the triangle. Its three dual edges cross the three sides of the triangle.',
-				'رأس دوگان مرکز مثلث است. سه یالِ دوگانِ آن از سه ضلع مثلث می‌گذرند.'
+				'The dual vertex is the centre of the triangle. Three dual edges leave it, one across each side of the triangle.',
+				'رأس دوگان مرکزِ مثلث است. سه یال دوگان از آن بیرون می‌آیند و هر کدام از روی یک ضلعِ مثلث رد می‌شود.'
 			)
 		};
 	});
@@ -163,8 +163,8 @@
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div class="pic" onpointermove={(e) => e.pointerType === 'mouse' && locate(e)} onpointerdown={locate}>
 		<Svg bind:svg={svgEl} viewBox="0 0 {VB.w} {VB.h}" maxHeight={460} label={t(
-				'A triangulated surface drawn together with its dual cell decomposition. Pointing at a vertex, edge or triangle highlights the dual face, dual edge or dual vertex that corresponds to it.',
-				'رویه‌ای مثلث‌بندی‌شده همراه با تجزیهٔ آن به سلول‌های دوگان. با اشاره به هر رأس، یال یا مثلث، وجه، یال یا رأس دوگانِ متناظرش روشن می‌شود.'
+				'A triangulated surface drawn together with its dual cells. Pointing at a vertex, edge or triangle lights up its dual face, dual edge or dual vertex.',
+				'سطحی مثلث‌بندی‌شده همراه با سلول‌های دوگانش. روی هر رأس، یال یا مثلث که بروید، وجه، یال یا رأس دوگانش روشن می‌شود.'
 			)}>
 			{#if mode === 'torus'}
 				<GluingSquare preset="torus" x={90} y={40} size={340} fill={false} />
@@ -218,7 +218,7 @@
 		</Svg>
 	</div>
 	<div class="ctl ui">
-		<Timeline bind:value={fade} from={t('original', 'اصلی')} to={t('dual', 'دوگان')} duration={2.4} label={t('Fading from the triangulation to its dual', 'گذر از مثلث‌بندی به دوگانش')} />
+		<Timeline bind:value={fade} from={t('original', 'اصلی')} to={t('dual', 'دوگان')} duration={2.4} label={t('Fading from the triangulation to its dual', 'از مثلث‌بندی تا دوگانش')} />
 	</div>
 	<div class="read ui" aria-live="polite">
 		<div class="pair"><span class="own">{describe.a}</span> <span aria-hidden="true">⟷</span> <span class="its">{describe.b}</span></div>
@@ -227,7 +227,7 @@
 			{#if mode === 'torus'}
 				<TeX tex={`V=${D.nV},\\ E=${D.edges.length},\\ F=${D.tris.length} \\quad\\longleftrightarrow\\quad F^*=${D.nV},\\ E^*=${D.edges.length},\\ V^*=${D.tris.length}`} />
 			{:else}
-				{t('7 vertices inside the patch ⟷ 7 complete hexagons', '۷ رأس درون تکه ⟷ ۷ شش‌ضلعیِ کامل')}
+				{t('7 vertices inside the patch ⟷ 7 complete hexagons', '۷ رأس در داخلِ تکه ⟷ ۷ شش‌ضلعیِ کامل')}
 			{/if}
 		</div>
 	</div>

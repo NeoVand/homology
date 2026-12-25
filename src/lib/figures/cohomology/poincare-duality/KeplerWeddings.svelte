@@ -149,12 +149,12 @@
 	]);
 	const says = $derived(
 		u < 0.02
-			? t('The partner is inside: each of its corners is the middle of a face.', 'جفت، درون جسم است: هر گوشه‌اش وسط یک وجه جسم نشسته است.')
+			? t('The partner is inside: each of its corners sits in the middle of a face.', 'جفت داخلِ جسم است و هر گوشه‌اش وسطِ یک وجه نشسته است.')
 			: u > 0.98
-				? t('The roles are swapped: now each corner of the first solid is the middle of a face of its partner.', 'نقش‌ها عوض شده‌اند: حالا هر گوشهٔ جسم اول وسط یک وجهِ جفتش است.')
+				? t('The roles are swapped: now each corner of the first solid sits in the middle of a face of its partner.', 'جاها عوض شد: حالا هر گوشهٔ جسمِ اول وسطِ یک وجه از جفتش نشسته است.')
 				: Math.abs(u - 0.5) < 0.03
-					? t('Every edge crosses its partner at a right angle, middle to middle.', 'هر یال جفت خود را با زاویهٔ قائمه قطع می‌کند، وسط به وسط.')
-					: t('Every corner points at the middle of a face, and every edge lies across its partner.', 'هر گوشه رو به وسط یک وجه است و هر یال عمود بر جفت خود.')
+					? t('Every edge crosses its partner at a right angle, middle to middle.', 'هر یال از وسطِ جفتش رد می‌شود، با زاویهٔ قائمه.')
+					: t('Every corner points at the middle of a face, and every edge lies across its partner.', 'هر گوشه روبه‌روی وسطِ یک وجه است و هر یال عمود بر جفتش.')
 	);
 </script>
 
@@ -166,7 +166,7 @@
 			options={[
 				{ value: 'cube', label: t('Cube and octahedron', 'مکعب و هشت‌وجهی') },
 				{ value: 'dodecahedron', label: t('Dodecahedron and icosahedron', 'دوازده‌وجهی و بیست‌وجهی') },
-				{ value: 'tetrahedron', label: t('Tetrahedron and itself', 'چهاروجهی با خودش') }
+				{ value: 'tetrahedron', label: t('Tetrahedron and itself', 'چهاروجهی و خودش') }
 			]}
 		/>
 	</div>
@@ -177,12 +177,12 @@
 		controls={{ autoRotate: true, autoRotateSpeed: 0.7 }}
 		label={t(
 			'Two glass solids with a common centre, one ivory and one violet. Each corner of either solid lies over the middle of a face of the other, and each edge crosses an edge of the other.',
-			'دو جسم شیشه‌ای با یک مرکز، یکی عاجی و یکی بنفش. هر گوشهٔ هر کدام روبه‌روی وسط یک وجهِ دیگری است و هر یال از یک یالِ دیگری می‌گذرد.'
+			'دو جسمِ شیشه‌ای با یک مرکز، یکی عاجی و یکی بنفش. هر گوشهٔ این یکی روبه‌روی وسطِ یک وجهِ آن یکی است و هر یالِ این یکی از روی یک یالِ آن یکی رد می‌شود.'
 		)}
 	/>
 	<p class="says ui" aria-live="polite">{says}</p>
 	<div class="ctl ui">
-		<Timeline bind:value={u} from={t('inside', 'درون')} to={t('outside', 'بیرون')} duration={4} label={t('Growing the partner from inside the solid to outside it', 'بزرگ شدن جفت از درون جسم تا بیرون آن')} />
+		<Timeline bind:value={u} from={t('inside', 'داخل')} to={t('outside', 'بیرون')} duration={4} label={t('Growing the partner from inside the solid to outside it', 'بزرگ شدنِ جفت، از داخلِ جسم تا بیرونش')} />
 	</div>
 	<div class="match ui">
 		<div class="who"><span class="p">{solidName(couple)}</span><span class="q">{solidName(partner[couple])}</span></div>

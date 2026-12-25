@@ -117,7 +117,7 @@
 		maxHeight={390}
 		label={t(
 			'An annulus with dashed rims. Either its core circle is drawn with the fence along it, crossed by a path between two points of the rim, or a radial rung with the fence along it, crossed by a loop going round the ring. Every crossing carries a sign.',
-			'یک تاج دایره با لبه‌های خط‌چین. یا دایرهٔ مرکزی‌اش با پرچینِ روی آن کشیده شده و مسیری میان دو نقطهٔ لبه از آن می‌گذرد، یا یک پلهٔ شعاعی با پرچینِ روی آن، که طوقه‌ای دور حلقه از آن می‌گذرد. هر تقاطع علامتی دارد.'
+			'یک تاج دایره با لبه‌های خط‌چین. یا دایرهٔ مرکزی‌اش با پرچینِ خودش کشیده شده و مسیری بینِ دو نقطهٔ لبه از رویش رد می‌شود، یا یک پلهٔ راست با پرچینِ خودش، و حلقه‌ای که دورِ تاج می‌گردد از رویش رد می‌شود. هر عبور یک علامت دارد.'
 		)}
 	>
 		<defs>
@@ -167,7 +167,7 @@
 					y={p[1]}
 					r={7}
 					color="var(--violet)"
-					label={k === 'a' ? t('Start of the test path', 'ابتدای مسیر آزمون') : t('End of the test path', 'انتهای مسیر آزمون')}
+					label={k === 'a' ? t('Start of the test path', 'اولِ مسیرِ آزمایشی') : t('End of the test path', 'آخرِ مسیرِ آزمایشی')}
 					valuetext={rimName(e)}
 					ondrag={(q) => dragEnd(k, q)}
 					onkey={(dx, dy) => keyEnd(k, dx, dy)}
@@ -175,21 +175,21 @@
 			{/each}
 		{:else}
 			{@const p = xy([R1, phi])}
-			<Handle x={p[0]} y={p[1]} r={7} label={t('The rung: turn it round the ring', 'پله: آن را دور حلقه بچرخانید')} ondrag={(q) => (phi = near(polar(q)[1], phi))} onkey={(dx, dy) => (phi -= (dx + dy) * 0.05)} />
+			<Handle x={p[0]} y={p[1]} r={7} label={t('The rung: turn it round the ring', 'پله: آن را دورِ تاج بچرخانید')} ondrag={(q) => (phi = near(polar(q)[1], phi))} onkey={(dx, dy) => (phi -= (dx + dy) * 0.05)} />
 		{/if}
 	</Svg>
 	<div class="ctl ui">
 		{#if pair === 'rung'}
 			<div class="pick">
-				<span class="lbl">{t('the loop goes round', 'طوقه دور حلقه می‌زند')}</span>
+				<span class="lbl">{t('the loop goes round', 'حلقه دورِ تاج می‌گردد:')}</span>
 				<Segmented
 					bind:value={times}
-					label={t('How often the test loop goes round', 'طوقهٔ آزمون چند بار دور می‌زند')}
+					label={t('How often the test loop goes round', 'حلقهٔ آزمایشی چند بار دور می‌زند')}
 					options={[
-						{ value: 0, label: t('not at all', 'هیچ بار') },
+						{ value: 0, label: t('not at all', 'هیچ') },
 						{ value: 1, label: t('once', 'یک بار') },
 						{ value: 2, label: t('twice', 'دو بار') },
-						{ value: -1, label: t('once backwards', 'یک بار وارونه') }
+						{ value: -1, label: t('once backwards', 'یک بار برعکس') }
 					]}
 				/>
 			</div>
@@ -198,11 +198,11 @@
 		<p class="read">
 			{#if isFa()}
 				{#if pair === 'core'}
-					پرچینِ روی \(C\) به لبه نمی‌رسد، پس رده‌ای در \(H^1(A,\partial A)\) است؛ دوگانی آن را با خود \(C\) جفت می‌کند. دو سر مسیر را بکشید:
-					مسیری که از لبهٔ درونی به لبهٔ بیرونی می‌رود \(1\) می‌گیرد و مسیری که به همان لبه برمی‌گردد \(0\)، هر راهی هم که برود.
+					پرچینِ \(C\) به لبه نمی‌رسد، پس رده‌ای در \(H^1(A,\partial A)\) است و دوگانی آن را با خودِ \(C\) جفت می‌کند. دو سرِ مسیر را بکشید: مسیری که از لبهٔ
+					درونی به لبهٔ بیرونی برود \(1\) می‌گیرد، و مسیری که به همان لبهٔ اول برگردد \(0\)، از هر راهی هم که برود.
 				{:else}
-					پرچینِ روی \(R\) می‌شمارد که طوقه چند بار دور حلقه می‌زند، پس رده‌ای در \(H^1(A)\) است؛ دوگانی آن را با \(R\) جفت می‌کند، که دور
-					نسبی به حساب می‌آید. پله را دور حلقه بچرخانید: تقاطع‌ها جابه‌جا می‌شوند، ولی شمارش نه.
+					پرچینِ \(R\) می‌شمارد که حلقه چند بار دورِ تاج می‌گردد، پس رده‌ای در \(H^1(A)\) است و دوگانی آن را با \(R\) جفت می‌کند، که یک دور نسبی است.
+					پله را دورِ تاج بچرخانید: عبورها جابه‌جا می‌شوند، ولی شمارش عوض نمی‌شود.
 				{/if}
 			{:else if pair === 'core'}
 				The fence along \(C\) never reaches the rim, so it is a class in \(H^1(A,\partial A)\); duality matches it with \(C\) itself. Drag the

@@ -271,7 +271,7 @@
 			camera={{ position: [0.2, 3.4, 5.4], fov: 38 }}
 			label={say(
 				'A glassy torus carrying a gold curve C, drawn either as a loop with beads gliding along it, or as a fence band with chevrons, together with a violet test loop gamma that can be dragged across the surface. Their crossings glow rose with signs.',
-				'چنبره‌ای شیشه‌ای با یک خم طلایی، C، که یا به شکل طوقه‌ای با مهره‌های لغزان کشیده شده یا به شکل پرچینی با پیکانک، همراه با طوقهٔ آزمونِ بنفش، گاما، که می‌شود آن را روی رویه کشید. تقاطع‌هایشان صورتی و با علامت می‌درخشند.'
+				'چنبره‌ای شیشه‌ای با یک منحنیِ طلایی به اسمِ C. این منحنی یا به شکلِ حلقه‌ای است که مهره‌ها رویش راه می‌روند، یا به شکلِ پرچینی با پیکان‌های کوچک. یک حلقهٔ آزمایشیِ بنفش هم هست، گاما، که می‌شود آن را روی سطح کشید. جاهایی که گاما از روی C رد می‌شود صورتی است و علامت دارد.'
 			)}
 		/>
 		<!-- the keyboard way to move γ: focus the picture and use the arrow keys -->
@@ -279,31 +279,31 @@
 			class="keys"
 			role="slider"
 			tabindex="0"
-			aria-label={say('Test loop γ: arrow keys slide it sideways across the torus', isolateMath('طوقهٔ آزمون γ: با کلیدهای جهت‌دار روی چنبره به پهلو می‌لغزد'))}
+			aria-label={say('Test loop γ: arrow keys slide it sideways across the torus', isolateMath('حلقهٔ آزمایشیِ γ: با کلیدهای جهت آن را روی چنبره به پهلو سُر بدهید'))}
 			aria-valuemin={0}
 			aria-valuemax={99}
 			aria-valuenow={offset}
 			aria-valuetext={say(
 				`γ crosses C ${sim.crossings.length} ${sim.crossings.length === 1 ? 'time' : 'times'}, signed count ${signedSum}`,
-				isolateMath(`γ ${num(sim.crossings.length)} بار از C می‌گذرد؛ شمارش با علامت: `) + num(signedSum)
+				isolateMath(`γ ${num(sim.crossings.length)} بار از روی C رد می‌شود؛ با علامت که بشماریم: `) + num(signedSum)
 			)}
 			onkeydown={key}
 		></div>
 	</div>
 	<div class="read ui" aria-live="polite">
-		<div class="row" class:dim={view !== 'loop'}><span class="k">{say('as a loop', 'به چشم طوقه')}</span><TeX tex={loopTeX} /></div>
-		<div class="row" class:dim={view !== 'fence'}><span class="k">{say('as a fence', 'به چشم پرچین')}</span><TeX tex={fenceTeX} /></div>
-		<div class="row"><span class="k">{say('signed crossings', 'تقاطع‌ها با علامت')}</span><TeX tex={countTeX} /></div>
+		<div class="row" class:dim={view !== 'loop'}><span class="k">{say('as a loop', 'به شکل حلقه')}</span><TeX tex={loopTeX} /></div>
+		<div class="row" class:dim={view !== 'fence'}><span class="k">{say('as a fence', 'به شکل پرچین')}</span><TeX tex={fenceTeX} /></div>
+		<div class="row"><span class="k">{say('signed crossings', 'عبورها، با علامت')}</span><TeX tex={countTeX} /></div>
 	</div>
 	<div class="ctl ui">
 		<div class="pick">
-			<span class="lbl">{say('See C as', isolateMath('C را ببینید'))}</span>
+			<span class="lbl">{say('See C as', isolateMath('C را نشان بده'))}</span>
 			<Segmented
 				bind:value={view}
-				label={say('See C as', isolateMath('C را ببینید'))}
+				label={say('See C as', isolateMath('C را نشان بده'))}
 				options={[
-					{ value: 'loop', label: say('a loop (homology)', 'به چشم طوقه (همولوژی)') },
-					{ value: 'fence', label: say('a fence (cohomology)', 'به چشم پرچین (کوهمولوژی)') }
+					{ value: 'loop', label: say('a loop (homology)', 'به شکل حلقه (همولوژی)') },
+					{ value: 'fence', label: say('a fence (cohomology)', 'به شکل پرچین (کوهمولوژی)') }
 				]}
 			/>
 		</div>
@@ -313,7 +313,7 @@
 		</div>
 		<div class="pick">
 			<span class="lbl">{say('class of γ', isolateMath('ردهٔ γ'))}</span>
-			<Segmented bind:value={tst} label={say('Class of the test loop', 'ردهٔ طوقهٔ آزمون')} options={opts} />
+			<Segmented bind:value={tst} label={say('Class of the test loop', 'ردهٔ حلقهٔ آزمایشی')} options={opts} />
 		</div>
 	</div>
 </div>

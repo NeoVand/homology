@@ -60,7 +60,7 @@
 {/snippet}
 
 <div class="bm" bind:clientWidth={cw}>
-	<div class="chips ui" role="radiogroup" aria-label={t('Choose a space', 'انتخاب فضا')}>
+	<div class="chips ui" role="radiogroup" aria-label={t('Choose a space', 'یک فضا انتخاب کنید')}>
 		{#each manifolds as e (e.id)}{@render chip(e)}{/each}
 		<span class="others">
 			<span class="cap">{t('not closed manifolds:', 'خمینهٔ بسته نیستند:')}</span>
@@ -72,7 +72,7 @@
 		maxHeight={330}
 		label={t(
 			'A bar chart of the Betti numbers of the chosen space, with a mirror line in the middle and a bracket joining each degree to its partner. Reflecting the chart shows whether the sequence reads the same backwards.',
-			'نمودار میله‌ایِ عددهای بتیِ فضای انتخاب‌شده، با خط آینه در وسط و قلابی که هر درجه را به جفتش وصل می‌کند. بازتابِ نمودار نشان می‌دهد که دنباله از دو سو یکی خوانده می‌شود یا نه.'
+			'نمودارِ ستونیِ عددهای بتیِ فضایی که انتخاب کرده‌اید، با یک خطِ آینه در وسط و قلاب‌هایی که هر درجه را به جفتش وصل می‌کنند. نمودار را در آینه که برگردانید معلوم می‌شود فهرست از هر دو طرف یکی است یا نه.'
 		)}
 	>
 		<defs>
@@ -133,18 +133,18 @@
 		{/if}
 	</Svg>
 	<div class="ctl ui">
-		<Button onclick={() => (flipped = !flipped)} variant="ghost">{flipped ? t('Reflect back', 'برگرداندن') : t('Reflect in the mirror', 'بازتاب در آینه')}</Button>
+		<Button onclick={() => (flipped = !flipped)} variant="ghost">{flipped ? t('Reflect back', 'برگردان سرِ جایش') : t('Reflect in the mirror', 'در آینه برگردان')}</Button>
 		{#if E.b2}
 			<Segmented
 				bind:value={coeff}
-				label={t('Coefficients', 'ضرایب')}
+				label={t('Coefficients', 'ضریب‌ها')}
 				options={[
 					{ value: 'Q', label: t('over ℚ', isolateMath('روی ℚ')) },
 					{ value: 'Z2', label: t('over ℤ/2', isolateMath('روی ℤ/2')) }
 				]}
 			/>
 		{/if}
-		<span class="verdict" class:yes={pal} class:no={!pal}>{pal ? t('reads the same backwards', 'از هر دو سو یکی خوانده می‌شود') : t('not a palindrome', 'از دو سو یکی خوانده نمی‌شود')}</span>
+		<span class="verdict" class:yes={pal} class:no={!pal}>{pal ? t('reads the same backwards', 'از هر دو طرف یکی است') : t('not a palindrome', 'از دو طرف یکی نیست')}</span>
 	</div>
 	<div class="read ui" aria-live="polite">
 		<div class="row"><span class="who"><strong>{E.name()}</strong>&ensp;<TeX tex={E.tex} /></span> <TeX tex={seqTeX} /></div>

@@ -104,7 +104,7 @@
 	<div class="pic">
 		<Svg viewBox="0 0 460 400" maxHeight={420} label={t(
 				'The 3 by 3 torus grid with a fence and the loop produced from it by the cap product with the fundamental class; tapping vertices adds coboundaries to the cocycle.',
-				'شبکهٔ ۳ در ۳ چنبره با یک پرچین و طوقه‌ای که ضرب کَپ با ردهٔ بنیادی از آن می‌سازد؛ زدن روی رأس‌ها به هم‌دور هم‌مرز اضافه می‌کند.'
+				'شبکهٔ ۳ در ۳ روی چنبره با یک پرچین، و حلقه‌ای که با ضرب کَپ در ردهٔ بنیادی از آن پرچین درمی‌آید. روی رأس‌ها که بزنید، یک هم‌مرز به هم‌دور اضافه می‌شود.'
 			)}>
 			<GluingSquare
 				preset="torus"
@@ -181,7 +181,7 @@
 						class:on={f[v] !== 0}
 						role="button"
 						tabindex="0"
-						aria-label={t('vertex: add the coboundary of the function that is 1 here', 'رأس: افزودن هم‌مرزِ تابعی که اینجا ۱ است')}
+						aria-label={t('vertex: add the coboundary of the function that is 1 here', 'رأس: هم‌مرزِ تابعی را که اینجا ۱ است اضافه کنید')}
 						onclick={() => toggle(v)}
 						onkeydown={(ev) => (ev.key === 'Enter' || ev.key === ' ') && toggle(v)}
 					/>
@@ -202,23 +202,23 @@
 		<div class="read" aria-live="polite">
 			<div class="k">{t('the cocycle (numbers on the edges)', 'هم‌دور (عددهای روی یال‌ها)')}</div>
 			<TeX tex={`\\varphi = ${phiTeX}`} />
-			<div class="k">{t('its dual, a 1-chain (rose)', 'دوگانش، یک زنجیر یک‌بعدی (صورتی)')}</div>
+			<div class="k">{t('its dual, a 1-chain (rose)', 'دوگانش، یک ۱-زنجیر (صورتی)')}</div>
 			<TeX tex={`D(\\varphi) = [T^2]\\frown\\varphi = \\textstyle\\sum_\\sigma \\pm\\,\\varphi(\\text{${t('front', 'جلویی')}})\\cdot\\text{${t('back', 'پشتی')}}`} />
-			<div class="k">{t('is it a cycle?', 'آیا دور است؟')}</div>
-			<div>{isCycle ? t('yes: its boundary is zero', 'بله: مرزش صفر است') : t('no', 'نه')}</div>
+			<div class="k">{t('is it a cycle?', 'دور هست؟')}</div>
+			<div>{isCycle ? t('yes: its boundary is zero', 'بله، مرزش صفر است') : t('no', 'نه')}</div>
 			<div class="k">{t('its homology class', 'ردهٔ همولوژی‌اش')}</div>
 			<TeX tex={`[D(\\varphi)] = ${classTeX} \\in H_1(T^2)`} />
 		</div>
 		<div class="btns">
-			<Button onclick={() => (f = f.map(() => 0))} variant="subtle" disabled={!touched}>{t('Remove the coboundaries', 'برداشتن هم‌مرزها')}</Button>
+			<Button onclick={() => (f = f.map(() => 0))} variant="subtle" disabled={!touched}>{t('Remove the coboundaries', 'هم‌مرزها را بردار')}</Button>
 		</div>
 		<p class="lg">
 			{#if isFa()}
-				روی رأس‌ها بزنید تا \(\delta f\) اضافه شود؛ \(f\) روی رأس‌هایی که زده‌اید \(1\) است. دور صورتی عوض می‌شود، ولی
-				رده‌اش نه: دوگانی روی رده‌ها خوش‌تعریف است.
+				روی رأس‌ها بزنید تا \(\delta f\) اضافه شود؛ \(f\) در رأس‌هایی که زده‌اید \(1\) است و در بقیه \(0\). دورِ صورتی عوض می‌شود، ولی
+				رده‌اش نه: دوگانی فقط رده را نگاه می‌کند.
 			{:else}
-				Tap vertices to add \(\delta f\), where \(f\) is \(1\) on the tapped vertices. The rose cycle changes, yet its
-				class does not: duality is well defined on classes.
+				Tap vertices to add \(\delta f\), where \(f\) is \(1\) on the tapped vertices and \(0\) on the others. The rose cycle changes,
+				but its class does not: duality only looks at the class.
 			{/if}
 		</p>
 	</div>

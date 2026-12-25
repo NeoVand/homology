@@ -169,7 +169,7 @@
 	<div class="pic">
 		<Svg viewBox="0 0 460 400" maxHeight={420} label={t(
 				'The torus as a square with opposite sides glued, carrying two straight closed curves, a gold one and a teal one. Their crossing points are marked with plus or minus signs.',
-				'چنبره به شکل مربعی با ضلع‌های روبه‌روی به‌هم‌چسبیده، و روی آن دو خم بستهٔ راست، یکی طلایی و یکی فیروزه‌ای. نقطه‌های تقاطعشان با علامت مثبت یا منفی مشخص شده است.'
+				'چنبره به شکلِ مربعی که ضلع‌های روبه‌رویش به هم می‌چسبند، با دو منحنیِ بستهٔ راست رویش، یکی طلایی و یکی فیروزه‌ای. کنارِ هر نقطهٔ تقاطع علامتِ مثبت یا منفی نوشته شده است.'
 			)}>
 			<defs>
 				<filter id="ig-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="460" height="400">
@@ -219,7 +219,7 @@
 					y={h[1]}
 					color="var(--teal)"
 					r={8}
-					label={t('Teal curve C₂: drag or use the arrow keys to slide it', isolateMath('خم فیروزه‌ای C₂: آن را بکشید یا با کلیدهای جهت‌دار بلغزانید'))}
+					label={t('Teal curve C₂: drag or use the arrow keys to slide it', isolateMath('منحنیِ فیروزه‌ایِ C₂: آن را بکشید یا با کلیدهای جهت سُر بدهید'))}
 					valuetext={zero1 ? undefined : t(`${cross.length} ${cross.length === 1 ? 'crossing' : 'crossings'}, signed sum ${fmt(signedSum)}`, `${num(cross.length)} تقاطع، جمع با علامت: ${num(signedSum)}`)}
 					ondrag={dragBead}
 					onkey={(dx, dy) => nudge(dx * 4, dy * 4)}
@@ -238,21 +238,21 @@
 		</div>
 		<p class="lg">
 			{#if isFa()}
-				خم <span class="gold">طلاییِ</span> \(C_1\) از ردهٔ \(p_1a+q_1b\) است: \(p_1\) بار در جهت افقی دور می‌زند و \(q_1\) بار در
-				جهت عمودی؛ خم <span class="teal">فیروزه‌ایِ</span> \(C_2\) هم همین‌طور با \(p_2\) و \(q_2\). خم فیروزه‌ای را بکشید تا دور چنبره بلغزد.
+				منحنیِ <span class="gold">طلایی</span>، \(C_1\)، از ردهٔ \(p_1a+q_1b\) است: \(p_1\) بار افقی دور می‌زند و \(q_1\) بار عمودی.
+				منحنیِ <span class="teal">فیروزه‌ای</span>، \(C_2\)، هم همین‌طور است، با \(p_2\) و \(q_2\). منحنیِ فیروزه‌ای را بکشید تا دورِ چنبره سُر بخورد.
 			{:else}
-				The <span class="gold">gold</span> curve \(C_1\) has the class \(p_1a+q_1b\): it goes \(p_1\) times around horizontally and \(q_1\) times vertically;
-				the <span class="teal">teal</span> \(C_2\) likewise with \(p_2\) and \(q_2\). Drag the teal curve to slide it around the torus.
+				The <span class="gold">gold</span> curve \(C_1\) has the class \(p_1a+q_1b\): it goes \(p_1\) times around horizontally and \(q_1\) times vertically.
+				The <span class="teal">teal</span> curve \(C_2\) does the same with \(p_2\) and \(q_2\). Drag the teal curve to slide it around the torus.
 			{/if}
 		</p>
 		{#if zero1 || zero2}
-			<p class="warn">{t('Choose a nonzero class for both curves.', 'برای هر دو خم رده‌ای ناصفر انتخاب کنید.')}</p>
+			<p class="warn">{t('Choose a nonzero class for both curves.', 'برای هر دو منحنی یک ردهٔ ناصفر انتخاب کنید.')}</p>
 		{:else}
 			<div class="read" aria-live="polite">
 				<div class="k">{t('crossings', 'تقاطع‌ها')}</div>
 				<div>
 					{#if isFa()}
-						در کل {num(cross.length)} تقاطع: <span class="pos">{num(pos)} مثبت</span> و <span class="negc">{num(neg)} منفی</span>؛ جمع با علامت: <strong>{num(signedSum)}</strong>
+						روی هم {num(cross.length)} تقاطع: <span class="pos">{num(pos)} مثبت</span> و <span class="negc">{num(neg)} منفی</span>؛ جمع با علامت: <strong>{num(signedSum)}</strong>
 					{:else}
 						{cross.length} in all: <span class="pos">{pos} positive</span>, <span class="negc">{neg} negative</span>; signed sum <strong>{fmt(signedSum)}</strong>
 					{/if}
