@@ -16,18 +16,18 @@
 
 	const labels = $derived<Record<string, string>>({
 		tree: say('A tree', 'درخت'),
-		closes: say('A loop that closes', 'طوقه‌ای که بسته می‌شود'),
-		staircase: say('A loop that does not', 'طوقه‌ای که بسته نمی‌شود'),
-		'two-loops': say('Two loops', 'دو طوقه')
+		closes: say('A loop that closes', 'حلقه‌ای که بسته می‌شود'),
+		staircase: say('A loop that does not', 'حلقه‌ای که بسته نمی‌شود'),
+		'two-loops': say('Two loops', 'دو حلقه')
 	});
 	const notes = $derived<Record<string, string>>({
-		tree: say('A tree has no loops, so nothing can go wrong.', 'درخت طوقه‌ای ندارد، پس ممکن نیست چیزی جور درنیاید.'),
-		closes: say('Around the loop: 2 + 3 − 1 − 4 = 0.', isolateMath('دورِ طوقه: 2 + 3 − 1 − 4 = 0.')),
+		tree: say('A tree has no loops, so nothing can go wrong.', 'درخت حلقه ندارد، پس هیچ چیز نمی‌تواند خراب شود.'),
+		closes: say('Around the loop: 2 + 3 − 1 − 4 = 0.', isolateMath('دورِ حلقه: 2 + 3 − 1 − 4 = 0.')),
 		staircase: say(
 			'Every step is +1, so the loop sum is 4: an impossible staircase.',
-			`هر پله ${isolated(1)} است، پس مجموع دور طوقه ۴ می‌شود: پلکانی ناممکن.`
+			`هر پله ${isolated(1)} است، پس مجموع دورِ حلقه ۴ می‌شود: یک پلکان غیرممکن.`
 		),
-		'two-loops': say('Two independent loops to check. Does each of them close?', 'دو طوقهٔ مستقل را باید آزمود. آیا هر دو بسته می‌شوند؟')
+		'two-loops': say('Two independent loops to check. Does each of them close?', 'دو حلقهٔ مستقل را باید امتحان کنیم. هر دو بسته می‌شوند؟')
 	});
 
 	let pid = $state('staircase');
@@ -152,35 +152,35 @@
 		if (run) {
 			if (run.phase === 'tree') return say(
 					'Walking a spanning tree from the root: each new height is the old one plus the number on the edge (minus it, against the arrow).',
-					'از ریشه روی یک درخت فراگیر راه می‌رویم: هر ارتفاعِ تازه همان ارتفاع قبلی به‌اضافهٔ عددِ یال است (و اگر خلاف پیکان برویم، منهای آن).'
+					'از ریشه راه می‌افتیم و روی یک درخت فراگیر جلو می‌رویم: ارتفاعِ قبلی به‌اضافهٔ عددِ یال می‌شود ارتفاعِ بعدی (اگر برعکسِ پیکان برویم، منهای آن).'
 				);
 			if (badDefect)
 				return say(
 					`The leftover edge says ${signed(P.psi[badDefect.e])}, but across it our heights change by ${signed(byHeights(badDefect.e))}. Its loop sums to ${signed(badDefect.value)}, not 0, so no heights can ever work.`,
-					`یالِ باقی‌مانده می‌گوید ${isolated(P.psi[badDefect.e])}، ولی ارتفاع‌های ما روی آن ${isolated(byHeights(badDefect.e))} تغییر می‌کنند. مجموع دورِ طوقه‌اش ${isolated(badDefect.value)} است، نه ۰؛ پس هیچ ارتفاعی جور درنمی‌آید.`
+					`یالِ باقی‌مانده می‌گوید ${isolated(P.psi[badDefect.e])}، ولی ارتفاع‌های ما روی آن ${isolated(byHeights(badDefect.e))} عوض می‌شوند. مجموع دورِ حلقه‌اش ${isolated(badDefect.value)} است، نه ۰؛ پس هیچ ارتفاعی جور درنمی‌آید.`
 				);
 			if (run.phase === 'done') return run.I.defects.length
 					? say(
 							'Every leftover edge agrees: every loop sums to 0, so these numbers are a gradient.',
-							'همهٔ یال‌های باقی‌مانده جور درمی‌آیند: مجموع دورِ هر طوقه صفر است، پس این عددها گرادیان‌اند.'
+							'همهٔ یال‌های باقی‌مانده جورند: مجموع دورِ هر حلقه‌ای صفر است، پس این عددها گرادیان‌اند.'
 						)
 					: say(
 							'A tree: every edge was used to build the heights, so nothing could go wrong.',
-							'درخت است: همهٔ یال‌ها صرف ساختن ارتفاع‌ها شدند، پس چیزی نمانده که جور درنیاید.'
+							'درخت است: همهٔ یال‌ها در ساختنِ ارتفاع‌ها مصرف شدند، پس چیزی نمانده که خراب شود.'
 						);
-			return say('Now test each leftover edge against the heights we built…', 'حالا هر یالِ باقی‌مانده را با ارتفاع‌هایی که ساخته‌ایم می‌آزماییم…');
+			return say('Now test each leftover edge against the heights we built…', 'حالا یال‌های باقی‌مانده را یکی‌یکی با ارتفاع‌هایی که ساختیم امتحان می‌کنیم…');
 		}
-		if (allAssigned && nOk === P.edges.length) return say('Solved! Every edge is the difference of the heights at its ends.', 'حل شد! عددِ هر یال اختلاف ارتفاعِ دو سرِ آن است.');
+		if (allAssigned && nOk === P.edges.length) return say('Solved! Every edge is the difference of the heights at its ends.', 'حل شد! عددِ هر یال اختلافِ ارتفاعِ دو سرش است.');
 		return notes[P.id];
 	});
 	const tone = $derived(badDefect ? 'bad' : run?.phase === 'done' || (allAssigned && nOk === P.edges.length) ? 'ok' : 'neutral');
 </script>
 
 <Controls>
-	<Segmented bind:value={pid} options={puzzles.map((p) => ({ value: p.id, label: labels[p.id] }))} label={say('Choose a puzzle', 'انتخاب معما')} />
+	<Segmented bind:value={pid} options={puzzles.map((p) => ({ value: p.id, label: labels[p.id] }))} label={say('Choose a puzzle', 'یک معما انتخاب کنید')} />
 </Controls>
 <div class="board">
-	<Svg viewBox="30 30 440 300" maxHeight={400} label={say('A graph with numbers on its edges; find heights on the vertices that produce them', 'گرافی با عددهایی روی یال‌ها؛ ارتفاع‌هایی روی رأس‌ها پیدا کنید که این عددها را بسازند')}>
+	<Svg viewBox="30 30 440 300" maxHeight={400} label={say('A graph with numbers on its edges; find heights on the vertices that produce them', 'گرافی که روی یال‌هایش عدد نوشته‌ایم؛ روی رأس‌ها ارتفاع‌هایی بگذارید که این عددها را بسازند')}>
 		<OGraphView
 			pos={P.pos}
 			edges={P.edges}
@@ -212,7 +212,7 @@
 		{#if selected !== null}
 			{@const h = f[selected]}
 			<Stepper
-				label={say('Height of the selected vertex', 'ارتفاع رأسِ انتخاب‌شده')}
+				label={say('Height of the selected vertex', 'ارتفاعِ رأسِ انتخاب‌شده')}
 				value={h ?? 0}
 				min={-20}
 				max={20}
@@ -232,7 +232,7 @@
 		{/if}
 		<span class="dot">·</span>
 		<span>
-			{say('loops to check:', 'تعداد طوقه‌هایی که باید آزمود:')}
+			{say('loops to check:', 'حلقه‌هایی که باید امتحان کنیم:')}
 			<span dir="ltr">E − V + c = {P.edges.length} − {P.n} + 1 = <b class="nums">{cycleRank(P)}</b></span>
 		</span>
 	</div>

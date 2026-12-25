@@ -174,7 +174,7 @@
 		maxHeight={440}
 		label={say(
 			'A map with contour lines, seven junctions with their heights, and nine trails labelled with the climb along each',
-			'نقشه‌ای با خط‌های تراز، هفت دوراهی با ارتفاعشان، و نُه مسیر که روی هر کدام مقدار صعود نوشته شده است'
+			'نقشه‌ای با خط‌های تراز، هفت دوراهی با ارتفاعشان، و نُه مسیر که روی هر کدام نوشته‌ایم چقدر بالا می‌رود'
 		)}
 	>
 		{#each layers as { level, d } (level)}
@@ -219,9 +219,9 @@
 		<Toggle bind:checked={terrain} label={say('Terrain view', 'نمای برجسته')} />
 	</div>
 	<div class="row readout">
-		<Button icon={ArrowRightIcon} onclick={() => (loopIx = (loopIx + 1) % trailLoops.length)}>{say('Next loop', 'طوقهٔ بعدی')}</Button>
+		<Button icon={ArrowRightIcon} onclick={() => (loopIx = (loopIx + 1) % trailLoops.length)}>{say('Next loop', 'حلقهٔ بعدی')}</Button>
 		<span class="loop ui">
-			{say('Climbs around the', 'صعودها دورِ')} <span class="gold">{say('gold loop', 'طوقهٔ طلایی')}</span>:
+			{say('Climbs around the', 'صعودها دورِ')} <span class="gold">{say('gold loop', 'حلقهٔ طلایی')}</span>:
 			<span class="sum" dir="ltr"><TeX tex={loopTeX} /></span>
 		</span>
 	</div>

@@ -23,7 +23,7 @@
 		example: say('Example', 'مثال'),
 		heights: say('Pure heights', 'فقط ارتفاع'),
 		swirl: say('Pure swirl', 'فقط چرخش'),
-		hole: say('Around the hole', 'دور حفره')
+		hole: say('Around the hole', 'دورِ حفره')
 	});
 	let pid = $state('example');
 	let flow = $state<number[]>([...presets.example]);
@@ -69,7 +69,7 @@
 </script>
 
 <Controls>
-	<Segmented bind:value={pid} options={Object.keys(presets).map((value) => ({ value, label: labels[value] }))} label={say('Choose a flow', 'انتخاب جریان')} onchange={choose} />
+	<Segmented bind:value={pid} options={Object.keys(presets).map((value) => ({ value, label: labels[value] }))} label={say('Choose a flow', 'یک جریان انتخاب کنید')} onchange={choose} />
 </Controls>
 <div class="panels">
 	{#each panels as P (P.key)}
@@ -121,11 +121,11 @@
 			</Svg>
 			<div class="pnote ui">
 				{#if P.key === 'x'}
-					{say('Tap an edge, then use ±1.', `روی یالی بزنید و بعد از ${ltr('±1')} کمک بگیرید.`)}
+					{say('Tap an edge, then use ±1.', `روی یک یال بزنید و بعد ${ltr('±1')} را.`)}
 				{:else if P.key === 'g'}
 					{say('heights (a ranking):', 'ارتفاع‌ها (یک رتبه‌بندی):')} <span dir="ltr" class="nw">{ranking}</span>
 				{:else if P.key === 'c'}
-					{say('around the filled triangle:', 'دور مثلثِ پُر:')} <span dir="ltr" class="nw">{fracText(Math.abs(swirl))}</span> {say('on each edge', 'روی هر یال')}
+					{say('around the filled triangle:', 'دورِ مثلثِ پُر:')} <span dir="ltr" class="nw">{fracText(Math.abs(swirl))}</span> {say('on each edge', 'روی هر یال')}
 				{:else}
 					{say('loop sum around the hole:', 'مجموع دورِ حفره:')} <span dir="ltr" class="nw">{fracText(holeSum)}</span>
 				{/if}

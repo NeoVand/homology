@@ -83,16 +83,16 @@
 				{ value: 'edit', label: say('Change an edge', 'تغییرِ یک یال') },
 				{ value: 'bump', label: say('Raise a vertex', 'بالا بردنِ یک رأس') }
 			]}
-			label={say('What a tap chooses', 'با زدن چه چیزی انتخاب شود')}
+			label={say('What a tap chooses', 'وقتی می‌زنید چه چیزی انتخاب شود')}
 		/>
 		<Segmented
 			bind:value={loopId}
 			options={[
-				{ value: 'inner', label: say('Inner loop', 'طوقهٔ درونی') },
-				{ value: 'outer', label: say('Outer loop', 'طوقهٔ بیرونی') },
-				{ value: 'bounds', label: say('A loop that bounds', 'طوقه‌ای که مرز است') }
+				{ value: 'inner', label: say('Inner loop', 'حلقهٔ داخلی') },
+				{ value: 'outer', label: say('Outer loop', 'حلقهٔ بیرونی') },
+				{ value: 'bounds', label: say('A loop that bounds', 'حلقه‌ای که مرز است') }
 			]}
-			label={say('Which loop to test', 'کدام طوقه آزموده شود')}
+			label={say('Which loop to test', 'کدام حلقه را امتحان کنیم')}
 		/>
 	</div>
 </Controls>
@@ -102,7 +102,7 @@
 		maxHeight={450}
 		label={say(
 			'A triangulated annulus with numbers on its edges and fences crossing them; the triangle tests pass but the loop around the hole sums to 1',
-			'تاج دایره‌ای مثلث‌بندی‌شده با عددهایی روی یال‌ها و پرچین‌هایی که از آن‌ها می‌گذرند؛ آزمون مثلث‌ها درست است ولی مجموعِ دور حفره ۱ می‌شود'
+			'تاج دایره‌ای که به مثلث‌ها تقسیم شده، با عددهایی روی یال‌ها و پرچین‌هایی که از رویشان رد می‌شوند؛ همهٔ مثلث‌ها در آزمونشان قبول‌اند ولی مجموع دورِ حفره ۱ است'
 		)}
 	>
 		<defs>
@@ -166,25 +166,25 @@
 			<Button onclick={() => change(1)}>+1</Button>
 		</span>
 		<span class="sp"></span>
-		<Button variant="gold" onclick={smooth}>{say('Smooth it out', 'پخش کردنِ یکنواخت')}</Button>
+		<Button variant="gold" onclick={smooth}>{say('Smooth it out', 'پخش کردنِ یکدست')}</Button>
 		<Button variant="subtle" onclick={() => (psi = [...A.psi])}>{say('Start over', 'از نو')}</Button>
 	</div>
 	<div class="row tests ui" aria-live="polite">
 		<span class="t" class:ok={allPass} class:bad={!allPass}>
-			{say(`Local tests: ${nPass} of ${curls.length} triangles pass`, `آزمون‌های موضعی: ${num(nPass)} مثلث از ${num(curls.length)} مثلث درست`)}
+			{say(`Local tests: ${nPass} of ${curls.length} triangles pass`, `آزمون‌های موضعی: ${num(nPass)} مثلث از ${num(curls.length)} مثلث قبول`)}
 			<Mark ok={allPass} />
 		</span>
 		<span class="t" class:ok={near(total)} class:bad={!near(total)}>
-			{say('Loop', 'طوقهٔ')} <span dir="ltr" class="nm">{loop.map((v) => names[v]).join(' → ')}</span>:
+			{say('Loop', 'حلقهٔ')} <span dir="ltr" class="nm">{loop.map((v) => names[v]).join(' → ')}</span>:
 			<span dir="ltr" class="nm"><TeX tex={loopTeX} /></span>
 		</span>
 		<span class="dim">
 			{#if !drawn}
-				{say('Too many fences to draw.', 'پرچین‌ها بیش از آن‌اند که کشیده شوند.')}
+				{say('Too many fences to draw.', 'پرچین‌ها آن‌قدر زیادند که نمی‌شود کشیدشان.')}
 			{:else if (unit ?? 1) > 1}
 				{say(`Each thin fence is one step of 1/${unit}.`, `هر پرچینِ نازک یک پلهٔ ${ltr(`1/${unit}`)} است.`)}
 			{:else}
-				{say('Each fence is one step up, on the side of its ticks.', 'هر پرچین یک پله رو به بالاست، به سمتِ خارهایش.')}
+				{say('Each fence is one step up, on the side of its ticks.', 'هر پرچین یک پله بالا می‌رود، به طرفِ خارهایش.')}
 			{/if}
 		</span>
 	</div>

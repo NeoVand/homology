@@ -104,7 +104,7 @@
 </script>
 
 <div class="gears" bind:this={host} bind:clientWidth={width}>
-	<Svg viewBox="20 6 420 392" maxHeight={430} label={say('A ring of gears; an even ring turns, an odd ring locks', 'حلقه‌ای از چرخ‌دنده‌ها؛ با تعداد زوج می‌چرخد و با تعداد فرد قفل می‌شود')}>
+	<Svg viewBox="20 6 420 392" maxHeight={430} label={say('A ring of gears; an even ring turns, an odd ring locks', 'حلقه‌ای از چرخ‌دنده‌ها؛ اگر تعدادشان زوج باشد می‌چرخد و اگر فرد باشد قفل می‌شود')}>
 		<defs>
 			<linearGradient id="gear-gold" x1="0" y1="0" x2="1" y2="1">
 				<stop offset="0" stop-color="#fbe3b4" />
@@ -174,7 +174,7 @@
 		{:else}
 			{say(
 				`${n} gears: the last mesh asks gear ${n} and gear 1 to spin opposite ways, but they already spin the same way. The ring locks.`,
-				`${num(n)} چرخ‌دنده: آخرین درگیری از چرخ‌دنده‌های ${num(n)} و ${num(1)} می‌خواهد خلاف هم بچرخند، ولی آن‌ها از پیش هم‌جهت‌اند. حلقه قفل می‌شود.`
+				`${num(n)} چرخ‌دنده: چرخ‌دنده‌های ${num(n)} و ${num(1)} با هم درگیرند و باید برعکسِ هم بچرخند، ولی همین حالا هم‌جهت‌اند. حلقه قفل می‌شود.`
 			)}
 		{/if}
 	</div>
@@ -183,10 +183,10 @@
 	<div class="row">
 		<Stepper bind:value={n} min={3} max={12} label={say('Number of gears', 'تعداد چرخ‌دنده‌ها')} format={(v) => num(v)} />
 		<Button variant="gold" onclick={startFollow}>{say('Follow the spins', 'دنبال کردنِ جهت‌ها')}</Button>
-		<Toggle bind:checked={showZ2} label={say('Show the ℤ/2 labels', `نمایش برچسب‌های ${ltr('ℤ/2')}`)} />
+		<Toggle bind:checked={showZ2} label={say('Show the ℤ/2 labels', `نمایشِ عددهای ${ltr('ℤ/2')}`)} />
 	</div>
 	<div class="row sum" class:ok={even} class:bad={!even}>
-		<span class="ui lbl">{say('Loop sum in ℤ/2:', `مجموع دور حلقه در ${ltr('ℤ/2')}:`)}</span>
+		<span class="ui lbl">{say('Loop sum in ℤ/2:', `مجموع دورِ حلقه در ${ltr('ℤ/2')}:`)}</span>
 		<span dir="ltr"><TeX tex={sumTeX} /></span>
 	</div>
 </Controls>

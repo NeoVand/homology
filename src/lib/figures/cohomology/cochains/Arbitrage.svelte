@@ -85,7 +85,7 @@
 </script>
 
 <div class="arb">
-	<Svg viewBox="30 14 420 312" maxHeight={380} label={say('Four currencies trading around a square, with exchange rates on the edges', 'چهار ارز که دورِ یک مربع با هم مبادله می‌شوند، با نرخ مبادله روی هر یال')}>
+	<Svg viewBox="30 14 420 312" maxHeight={380} label={say('Four currencies trading around a square, with exchange rates on the edges', 'چهار ارز که دورِ یک مربع با هم مبادله می‌شوند، با یک نرخ روی هر یال')}>
 		<OGraphView
 			pos={market.pos}
 			{edges}
@@ -122,25 +122,25 @@
 <Controls>
 	<div class="row">
 		<Slider bind:value={gbpJpy} min={190} max={210} step={1} label={say('Yen per pound (£ → ¥)', `ین برای هر پوند (${ltr('£ → ¥')})`)} />
-		<Toggle bind:checked={logs} label={say('Show logarithms', 'نمایش لگاریتم‌ها')} />
-		<Toggle bind:checked={diagonal} label={say('Open a € ↔ ¥ market', `باز کردنِ بازار ${ltr('€ ↔ ¥')}`)} />
+		<Toggle bind:checked={logs} label={say('Show logarithms', 'نمایشِ لگاریتم‌ها')} />
+		<Toggle bind:checked={diagonal} label={say('Open a € ↔ ¥ market', `بازارِ ${ltr('€ ↔ ¥')} باز باشد`)} />
 	</div>
 	<div class="readout ui">
 		<div class="line">
-			<Button variant="gold" onclick={send}>{say('Send $1,000 round', `فرستادنِ ${ltr('$1,000')} به دورِ طوقه`)}</Button>
+			<Button variant="gold" onclick={send}>{say('Send $1,000 round', `${ltr('$1,000')} را یک دور بفرست`)}</Button>
 			<span class="val" class:ok={fair} class:bad={!fair} dir="ltr">{profit >= 0.005 ? '+' : profit <= -0.005 ? '−' : ''}${money(Math.abs(profit))}</span>
 			<span class="note">
 				{#if fair}
-					{say('No free money: these rates come from values.', 'پولِ بادآورده در کار نیست: این نرخ‌ها از ارزش‌ها می‌آیند.')}
+					{say('No free money: these rates come from values.', 'پولِ بادآورده‌ای نیست: این نرخ‌ها از ارزش‌ها آمده‌اند.')}
 				{:else if profit > 0}
-					{say('Money from nothing: an arbitrage loop.', 'پول از هیچ: یک طوقهٔ آربیتراژ.')}
+					{say('Money from nothing: an arbitrage loop.', 'پول از هیچ: یک حلقهٔ آربیتراژ.')}
 				{:else}
-					{say('A loss this way round, so go round the other way and gain.', 'از این طرف ضرر است؛ پس از طرف دیگر دور بزنید و سود کنید.')}
+					{say('A loss this way round, so go round the other way and gain.', 'از این طرف ضرر می‌کنید؛ پس از آن طرف دور بزنید و سود کنید.')}
 				{/if}
 			</span>
 		</div>
 		<div class="line">
-			<span class="lbl">{say('Sum of logs round the loop:', 'مجموعِ لگاریتم‌ها دور طوقه:')}</span>
+			<span class="lbl">{say('Sum of logs round the loop:', 'جمعِ لگاریتم‌ها دورِ حلقه:')}</span>
 			<span class="m" class:ok={fair} class:bad={!fair} dir="ltr"><TeX tex={logSum} /></span>
 		</div>
 	</div>

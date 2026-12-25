@@ -43,11 +43,11 @@
 		maxHeight={430}
 		label={say(
 			'Chains with boundary maps that lower the dimension, cochains with coboundary maps that raise it, joined column by column by the pairing; an example gives 5 in both columns',
-			'زنجیرها با نگاشت‌های مرزی که بُعد را کم می‌کنند، و هم‌زنجیرها با نگاشت‌های هم‌مرزی که بُعد را زیاد می‌کنند؛ ستون‌به‌ستون با جفت‌سازی به هم وصل‌اند و در یک مثال هر دو ستون ۵ می‌دهند'
+			'زنجیرها با نگاشت‌های مرزی که بُعد را پایین می‌آورند، و هم‌زنجیرها با نگاشت‌های هم‌مرزی که بُعد را بالا می‌برند. جفت‌سازی ستون‌هایشان را به هم وصل می‌کند، و در یک مثال جوابِ هر دو ستون ۵ است'
 		)}
 	>
 		<text x={narrow ? 204 : 320} y="16" class="t-ui cap violet">{say('PLACES: CHAINS', 'مکان‌ها: زنجیرها')}</text>
-		<text x={narrow ? 204 : 320} y="384" class="t-ui cap gold">{say('MEASUREMENTS: COCHAINS', 'اندازه‌گیری‌ها: هم‌زنجیرها')}</text>
+		<text x={narrow ? 204 : 320} y="384" class="t-ui cap gold">{say('MEASUREMENTS: COCHAINS', 'اندازه‌ها: هم‌زنجیرها')}</text>
 
 		<!-- the mirror -->
 		<line x1="14" x2={narrow ? 394 : 626} y1={mid} y2={mid} class="mirror" />

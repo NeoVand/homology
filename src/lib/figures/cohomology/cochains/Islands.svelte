@@ -131,7 +131,7 @@
 	<Svg
 		viewBox="14 6 448 292"
 		maxHeight={420}
-		label={say('Three islands in the sea, with trails between posts of given heights', 'سه جزیره در دریا، با مسیرهایی میان تیرک‌هایی با ارتفاع‌های داده‌شده')}
+		label={say('Three islands in the sea, with trails between posts of given heights', 'سه جزیره در دریا، با تیرک‌هایی که هر کدام ارتفاعی دارند و مسیرهایی که تیرک‌ها را به هم وصل می‌کنند')}
 	>
 		<defs>
 			<radialGradient id="ci-sea" cx="50%" cy="58%" r="62%">
@@ -196,13 +196,13 @@
 		{/each}
 	</div>
 	<div class="row readout">
-		<Button onclick={levelAll}>{say('Level each island', 'هموار کردنِ هر جزیره')}</Button>
+		<Button onclick={levelAll}>{say('Level each island', 'تراز کردنِ جزیره‌ها')}</Button>
 		<Button icon={ShuffleIcon} onclick={scramble}>{say('Shake them', 'به هم ریختن')}</Button>
 		<span class="says ui" aria-live="polite">
 			{#if uneven === 0}
 				<span class="ok">{say('δf = 0 on every edge', 'روی همهٔ یال‌ها δf = 0')}</span>{say(
 					': every island is level, and each has a height of its own. Three free numbers.',
-					': همهٔ جزیره‌ها هموارند و هر کدام ارتفاع خودش را دارد؛ سه عددِ آزاد.'
+					': همهٔ جزیره‌ها ترازند و هر کدام ارتفاعِ خودش را دارد؛ سه عددِ آزاد.'
 				)}
 			{:else}
 				<span class="bad">{say('δf ≠ 0', 'δf ≠ 0')}</span>

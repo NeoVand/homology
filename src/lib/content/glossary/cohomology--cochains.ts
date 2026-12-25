@@ -22,7 +22,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'edge-labelling',
 		term: 'Edge labelling',
-		def: 'A choice of a number (or of an element of a group) on every oriented edge — the same thing as a 1-cochain. Reversing the arrow on an edge changes the sign of its number. Also called an edge flow.',
+		def: 'A choice of a number (or of an element of a group) for every oriented edge. It is the same thing as a 1-cochain. Reversing the arrow on an edge changes the sign of its number. Also called an edge flow.',
 		chapter,
 		anchor: 'the-gradient-puzzle',
 		see: ['cochain', 'loop-sum']
@@ -30,7 +30,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'loop-sum',
 		term: 'Loop sum',
-		def: 'The sum of an edge labelling around a closed walk, where edges walked against their arrows count with a minus sign. It is the pairing of the labelling with the loop, and the certificate that a labelling is not a gradient when it is not zero.',
+		def: 'The sum of an edge labelling around a closed walk, where edges walked against their arrows count with a minus sign. It is the pairing of the labelling with the loop, and if it is not zero, it certifies that the labelling is not a gradient.',
 		chapter,
 		anchor: 'the-gradient-puzzle',
 		see: ['gradient-test', 'pairing']
@@ -85,7 +85,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'locally-constant-function',
 		term: 'Locally constant function',
-		def: 'A function that is constant on each connected piece of a space but may take different values on different pieces. On a graph these are exactly the potentials with \\(\\delta f = 0\\).',
+		def: 'A function that is constant on each connected piece of a space but may take different values on different pieces. On a graph these are the potentials with \\(\\delta f = 0\\).',
 		chapter,
 		anchor: 'what-never-changes',
 		see: ['zeroth-cohomology']
@@ -109,7 +109,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'local-obstruction',
 		term: 'Local obstruction',
-		def: 'A failure that can be detected by looking at one small piece at a time — for an edge labelling, a nonzero curl on a single filled triangle.',
+		def: 'A failure that can be detected by looking at one small piece at a time: for an edge labelling, a nonzero curl on a single filled triangle.',
 		chapter,
 		anchor: 'local-and-global',
 		see: ['global-obstruction', 'discrete-curl']
@@ -117,7 +117,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'global-obstruction',
 		term: 'Global obstruction',
-		def: 'A failure that passes every local test but shows up around a loop that bounds nothing, such as the loop sum around the hole of an annulus. It is a nonzero cohomology class.',
+		def: 'A failure that no local test can see, but that shows up around a loop that bounds nothing. An example is a nonzero loop sum around the hole of an annulus. Such a failure is a nonzero cohomology class.',
 		chapter,
 		anchor: 'local-and-global',
 		see: ['local-obstruction', 'cocycle', 'coboundary']
@@ -125,7 +125,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'cochain',
 		term: 'Cochain',
-		def: 'A \\(k\\)-cochain assigns a number (or an element of a group \\(G\\)) to every \\(k\\)-simplex, and is extended to chains by adding up. Chains are places; cochains are measurements.',
+		def: 'A \\(k\\)-cochain assigns a number (or an element of an abelian group) to every \\(k\\)-simplex, and is extended to chains by adding up. A chain says where, a cochain says how much.',
 		chapter,
 		anchor: 'def-cochains',
 		see: ['pairing', 'coboundary-operator', 'cochain-group']
@@ -165,7 +165,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'coboundary',
 		term: 'Coboundary (exact cochain)',
-		def: 'A cochain of the form \\(\\delta g\\) for some cochain \\(g\\) one degree lower — for an edge labelling, a gradient. Every coboundary is a cocycle because \\(\\delta\\delta = 0\\); the converse can fail around holes.',
+		def: 'A cochain of the form \\(\\delta g\\) for some cochain \\(g\\) one degree lower. For an edge labelling this means a gradient. Every coboundary is a cocycle because \\(\\delta\\delta = 0\\); the converse can fail around holes.',
 		chapter,
 		anchor: 'def-cocycles',
 		see: ['cocycle', 'discrete-gradient']
@@ -181,7 +181,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'penrose-triangle',
 		term: 'Penrose triangle (tribar)',
-		def: 'Three square beams joined at right angles into an impossible triangle. Roger Penrose (1991) explained it as a nonzero cohomology class whose coefficients are scale factors, combined by multiplication.',
+		def: 'Three square beams joined at right angles into an impossible triangle. Roger Penrose explained it as a nonzero cohomology class whose coefficients are scale factors, combined by multiplication.',
 		chapter,
 		anchor: 'impossible-figures',
 		see: ['penrose-staircase']
@@ -189,7 +189,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'arbitrage',
 		term: 'Arbitrage',
-		def: 'A loop of currency trades that ends with more money than it began with. Using logarithms of exchange rates as an edge labelling, a market is free of arbitrage exactly when the labelling is a gradient.',
+		def: 'A loop of currency trades that ends with more money than it began with. Using logarithms of exchange rates as an edge labelling, a market is free of arbitrage if and only if the labelling is a gradient.',
 		chapter,
 		anchor: 'impossible-figures',
 		see: ['gradient-test', 'loop-sum']
@@ -197,7 +197,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'hodge-decomposition',
 		term: 'Hodge decomposition',
-		def: 'Every edge flow splits in exactly one way into a gradient, a curl part (swirls around filled triangles) and a harmonic part, the three being mutually perpendicular. The harmonic part represents the global obstruction.',
+		def: 'Every edge flow is, in one and only one way, the sum of a gradient, a curl part (swirls around filled triangles) and a harmonic part, the three being mutually perpendicular. The harmonic part represents the global obstruction.',
 		chapter,
 		anchor: 'hodge-decomposition',
 		see: ['harmonic-flow', 'hodgerank']
@@ -213,7 +213,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'harmonic-flow',
 		term: 'Harmonic flow',
-		def: 'An edge flow with zero curl on every filled triangle and zero net flow at every vertex. Harmonic flows live around the holes; each cohomology class (over \\(\\mathbb{R}\\)) contains exactly one, its most spread-out representative.',
+		def: 'An edge flow with zero curl on every filled triangle and with as much flowing into every vertex as out of it. Harmonic flows live around the holes; each cohomology class (over \\(\\mathbb{R}\\)) contains one and only one, its most evenly spread representative.',
 		chapter,
 		anchor: 'hodge-decomposition',
 		see: ['hodge-decomposition']

@@ -380,7 +380,7 @@
 	controls={{ zoom: false, pan: false }}
 	label={say(
 		'A Penrose staircase built as a real three-dimensional object, seen from the single direction in which it appears to climb forever; turning it reveals a hidden cliff. A second mode shows the Penrose tribar built the same way.',
-		'پلکان پنروز که به شکل جسمی سه‌بعدی و واقعی ساخته شده و از تنها جهتی دیده می‌شود که انگار تا ابد بالا می‌رود؛ وقتی بچرخد پرتگاهِ پنهانش پیدا می‌شود. حالت دوم سه‌میلهٔ پنروز را نشان می‌دهد که به همین شیوه ساخته شده است.'
+		'پلکان پنروز که مثل یک جسمِ سه‌بعدیِ واقعی ساخته شده و از تنها زاویه‌ای می‌بینیمش که انگار تا ابد بالا می‌رود؛ بچرخانیدش تا پرتگاهِ پنهانش پیدا شود. در حالتِ دوم سه‌میلهٔ پنروز را می‌بینید که به همین روش ساخته شده.'
 	)}
 >
 	{#if which === 'stairs'}
@@ -397,30 +397,30 @@
 			{ value: 'stairs', label: say('Staircase', 'پلکان') },
 			{ value: 'tribar', label: say('Tribar', 'سه‌میله') }
 		]}
-		label={say('Which impossible object', 'کدام شیء ناممکن')}
+		label={say('Which impossible object', 'کدام شیءِ غیرممکن')}
 	/>
 	<Button variant={turned ? 'ghost' : 'gold'} onclick={() => ((turned = !turned), api?.turn(turned))}>
-		{turned ? say('Back to the magic view', 'برگشت به زاویهٔ جادویی') : say('Turn it to find the trick', 'بچرخانید تا حقه پیدا شود')}
+		{turned ? say('Back to the magic view', 'برگشت به زاویهٔ جادویی') : say('Turn it to find the trick', 'بچرخانید تا دستش رو شود')}
 	</Button>
 	{#if which === 'stairs'}
-		<Toggle bind:checked={colour} label={say('Colour by height', 'رنگ بر پایهٔ ارتفاع')} />
+		<Toggle bind:checked={colour} label={say('Colour by height', 'رنگ از روی ارتفاع')} />
 		<Toggle bind:checked={walking} label={say('Walk', 'راه رفتن')} />
 	{/if}
 	<p class="says ui" aria-live="polite">
 		{#if which === 'stairs' && !turned}
 			{say(
 				`Every step you can see is +1, and one lap has ${STAIRS.N} of them: the loop sum looks like +${STAIRS.N}.`,
-				`هر پله‌ای که می‌بینید ${ltr('+1')} است و یک دور ${num(STAIRS.N)} پله دارد: مجموع دور طوقه انگار ${ltr(`+${STAIRS.N}`)} است.`
+				`هر پله‌ای که می‌بینید ${ltr('+1')} است و یک دور ${num(STAIRS.N)} پله دارد: مجموع دورِ حلقه انگار ${ltr(`+${STAIRS.N}`)} است.`
 			)}
 		{:else if which === 'stairs'}
 			{say(
 				`Really there are ${STAIRS.N - 1} steps of +1 and one cliff of −${STAIRS.N - 1}: the loop sum is 0.`,
-				`در واقع ${num(STAIRS.N - 1)} پلهٔ ${ltr('+1')} هست و یک پرتگاهِ ${ltr(`−${STAIRS.N - 1}`)}: مجموع دور طوقه ۰ است.`
+				`راستش ${num(STAIRS.N - 1)} پلهٔ ${ltr('+1')} داریم و یک پرتگاهِ ${ltr(`−${STAIRS.N - 1}`)}: مجموع دورِ حلقه ۰ است.`
 			)}
 		{:else if !turned}
-			{say('Three right-angled corners. Each is a perfectly good joint; together they are impossible.', 'سه گوشهٔ قائمه. هر کدام به‌تنهایی اتصالی بی‌عیب است؛ هر سه با هم ناممکن‌اند.')}
+			{say('Three right-angled corners. Each is a perfectly good joint; together they are impossible.', 'سه گوشهٔ قائمه. هر کدام به‌تنهایی هیچ عیبی ندارد؛ هر سه با هم غیرممکن‌اند.')}
 		{:else}
-			{say('All three corners are honest. One of the beams is cut, and its two ends lie on one line of sight.', 'هر سه گوشه واقعی‌اند. یکی از میله‌ها بریده است و دو سرِ بریده‌اش روی یک خطِ دید قرار دارند.')}
+			{say('All three corners are honest. One of the beams is cut, and its two ends lie on one line of sight.', 'هر سه گوشه واقعی‌اند. کلک در یکی از میله‌هاست که بریده است، و دو سرِ بریده‌اش روی یک خطِ دید افتاده‌اند.')}
 		{/if}
 	</p>
 </Controls>

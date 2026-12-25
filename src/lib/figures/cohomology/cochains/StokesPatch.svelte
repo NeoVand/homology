@@ -63,16 +63,16 @@
 		bind:value={kind}
 		options={[
 			{ value: 'any', label: say('Any numbers', 'عددهای دلخواه') },
-			{ value: 'closed', label: say('All local tests pass', 'همهٔ آزمون‌های موضعی درست') }
+			{ value: 'closed', label: say('All local tests pass', 'همهٔ آزمون‌های موضعی قبول') }
 		]}
-		label={say('Which numbers on the edges', 'کدام عددها روی یال‌ها')}
+		label={say('Which numbers on the edges', 'روی یال‌ها چه عددهایی باشد')}
 	/>
 </Controls>
 <div class="patch">
 	<Svg
 		viewBox="6 -26 428 268"
 		maxHeight={380}
-		label={say('Ten triangles with numbers on their edges; tap triangles to add up the numbers round a region', 'ده مثلث با عددهایی روی یال‌ها؛ روی مثلث‌ها بزنید تا عددهای دورِ یک ناحیه جمع شوند')}
+		label={say('Ten triangles with numbers on their edges; tap triangles to add up the numbers round a region', 'ده مثلث با عددهایی روی یال‌ها؛ روی مثلث‌ها بزنید تا عددهای دورِ یک ناحیه با هم جمع شوند')}
 	>
 		<OGraphView
 			pos={K.pos}
@@ -106,10 +106,10 @@
 <Controls>
 	<div class="row sums ui" aria-live="polite">
 		{#if inside.length}
-			<span class="line"><span class="dim">{say('Triangle sums inside:', 'مجموعِ مثلث‌های درون:')}</span> <span dir="ltr" class="in">{sum(inside)}<b>{total(inside)}</b></span></span>
+			<span class="line"><span class="dim">{say('Triangle sums inside:', 'جمعِ مثلث‌های داخل:')}</span> <span dir="ltr" class="in">{sum(inside)}<b>{total(inside)}</b></span></span>
 			<span class="line"><span class="dim">{say('Once around the teal edge:', 'یک دور روی لبهٔ فیروزه‌ای:')}</span> <span dir="ltr" class="out">{sum(around)}<b>{total(around)}</b></span></span>
 		{:else}
-			<span class="dim">{say('Tap a triangle to start a region.', 'روی مثلثی بزنید تا ناحیه‌ای شروع شود.')}</span>
+			<span class="dim">{say('Tap a triangle to start a region.', 'روی یک مثلث بزنید تا ناحیه شروع شود.')}</span>
 		{/if}
 	</div>
 	<div class="row">
