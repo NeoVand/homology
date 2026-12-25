@@ -105,7 +105,7 @@
 		const on = distSpecial(k, p) < 0.04;
 		const shrink = t(
 			`Your sphere is big enough to reach ${reach(k)}. Shrink it: being a manifold is about <em>small</em> neighbourhoods, and close up this point is ordinary.`,
-			`کرهٔ شما آن‌قدر بزرگ است که به ${reach(k)} می‌رسد. کوچکش کنید: خمینه بودن به همسایگی‌های <em>کوچک</em> مربوط است، و از نزدیک این نقطه معمولی است.`
+			`کره‌تان آن‌قدر بزرگ است که به ${reach(k)} هم رسیده. کوچکش کنید: برای خمینه بودن فقط همسایگی‌های <em>کوچک</em> مهم‌اند، و این نقطه از نزدیک معمولی است.`
 		);
 		if (k === 'eight') {
 			if (beads === 2)
@@ -114,7 +114,7 @@
 					title: t('Two points', 'دو نقطه'),
 					text: t(
 						'Near this point the figure eight looks like a line: a small neighbourhood is an open interval, with two ends.',
-						'نزدیک این نقطه، هشتِ لاتین مثل خط است: همسایگیِ کوچکش بازه‌ای باز است، با دو سر.'
+						'هشتِ لاتین نزدیکِ این نقطه مثل یک خط است: همسایگیِ کوچکش بازه‌ای باز است و دو سر دارد.'
 					)
 				};
 			if (beads === 4 && on)
@@ -123,7 +123,7 @@
 					title: t('Four points', 'چهار نقطه'),
 					text: t(
 						'Four branches meet here. Remove the point from a small neighbourhood and four pieces remain; an interval would leave two.',
-						'چهار شاخه اینجا به هم می‌رسند. نقطه را که از همسایگیِ کوچکی بردارید چهار تکه می‌ماند؛ از یک بازه دو تکه می‌ماند.'
+						'اینجا چهار شاخه به هم می‌رسند. نقطه را که از همسایگیِ کوچکش بردارید چهار تکه می‌ماند؛ اگر بازه بود، دو تکه می‌ماند.'
 					)
 				};
 			return { kind: 'warn', title: t(`${beads} points`, `${num(beads)} نقطه`), text: shrink };
@@ -136,17 +136,17 @@
 				title: t('Off the edge of the picture', 'بیرون از لبهٔ شکل'),
 				text: t(
 					'Your sphere pokes out past the edge of the drawing. Move the point inwards or shrink the sphere.',
-					'کرهٔ شما از لبهٔ شکل بیرون زده است. نقطه را به میانهٔ شکل ببرید یا کره را کوچک کنید.'
+					'کره‌تان از لبهٔ شکل بیرون زده. نقطه را به وسطِ شکل نزدیک‌تر کنید یا کره را کوچک کنید.'
 				)
 			};
 		if (k === 'disk' && open === 1 && closed === 0)
 			return on
 				? {
 						kind: 'edge',
-						title: t('An arc with two ends', 'کمانی با دو سر'),
+						title: t('An arc with two ends', 'یک کمان با دو سر'),
 						text: t(
 							'This is how a point on the edge of a half-plane looks: a <strong>boundary point</strong>. The disk is a manifold <em>with boundary</em>.',
-							'نقطه‌ای روی لبهٔ یک نیم‌صفحه همین شکل را دارد: این یک <strong>نقطهٔ مرزی</strong> است. قرص خمینه‌ای <em>مرزدار</em> است.'
+							'نقطه‌های لبهٔ نیم‌صفحه هم همین شکل را دارند: این <strong>نقطهٔ مرزی</strong> است. قرص خمینهٔ <em>مرزدار</em> است.'
 						)
 					}
 				: { kind: 'warn', title: t('An arc', 'یک کمان'), text: shrink };
@@ -157,13 +157,13 @@
 					title: t('One circle, even at the tip', 'یک دایره، حتی در نوک'),
 					text: t(
 						'Topologically the tip of a cone is an ordinary point: squash the cone flat and it becomes a disk. It fails only the <em>smooth</em> test, for there is no tangent plane there.',
-						'از نگاه توپولوژی، نوکِ مخروط نقطه‌ای معمولی است: مخروط را که تخت کنید قرص می‌شود. فقط در آزمونِ <em>هموار بودن</em> رد می‌شود، چون آنجا صفحهٔ مماسی نیست.'
+						'از نظر توپولوژی، نوکِ مخروط نقطه‌ای معمولی است: مخروط را که فشار بدهید تا تخت شود، قرص می‌شود. فقط در آزمونِ <em>هموار بودن</em> رد می‌شود، چون آنجا صفحهٔ مماس ندارد.'
 					)
 				};
 			return {
 				kind: 'ok',
 				title: t('One circle', 'یک دایره'),
-				text: t('Just like a point of the plane: a small neighbourhood is a disk.', 'درست مثل نقطه‌ای از صفحه: همسایگیِ کوچکش یک قرص است.')
+				text: t('Just like a point of the plane: a small neighbourhood is a disk.', 'مثل هر نقطهٔ صفحه: همسایگیِ کوچکش یک قرص است.')
 			};
 		}
 		if (closed === 2 && links.length === 2) {
@@ -172,10 +172,10 @@
 			if (crossing)
 				return {
 					kind: 'bad',
-					title: t('Two circles that cross', 'دو دایره که همدیگر را می‌برند'),
+					title: t('Two circles that cross', 'دو دایره که همدیگر را قطع می‌کنند'),
 					text: t(
 						'Four half-planes meet along the line, like four leaves at the spine of a book. A point of a plane would give a single circle.',
-						'چهار نیم‌صفحه در امتداد این خط به هم می‌رسند، مثل چهار برگ در عطف یک کتاب. از نقطهٔ یک صفحه فقط یک دایره به دست می‌آید.'
+						'چهار نیم‌صفحه در این خط به هم می‌رسند، مثل چهار ورق که به عطفِ یک کتاب چسبیده‌اند. نقطهٔ یک صفحهٔ تنها فقط یک دایره می‌داد.'
 					)
 				};
 			return {
@@ -183,14 +183,14 @@
 				title: t('Two separate circles', 'دو دایرهٔ جدا از هم'),
 				text: t(
 					'Remove the tip from a small neighbourhood and it falls into two pieces, upper and lower. A disk with its centre removed stays in one piece.',
-					'نوک را که از همسایگیِ کوچکی بردارید، آن همسایگی دو تکه می‌شود، بالایی و پایینی. قرصی که مرکزش برداشته شده یکپارچه می‌ماند.'
+					'نوک را که از همسایگیِ کوچکش بردارید دو تکه می‌ماند، یکی بالا و یکی پایین. ولی قرص را اگر مرکزش را بردارید باز هم یک‌تکه است.'
 				)
 			};
 		}
 		return {
 			kind: 'warn',
-			title: t('Something complicated', 'چیزی پیچیده'),
-			text: t('Shrink the sphere until the picture is simple.', 'کره را آن‌قدر کوچک کنید که شکل ساده شود.')
+			title: t('Something complicated', 'یک چیزِ پیچیده'),
+			text: t('Shrink the sphere until the picture is simple.', 'کره را کوچک کنید تا شکل ساده شود.')
 		};
 	}
 
@@ -483,7 +483,7 @@ gl_FragColor = vec4(vec3(0.8, 0.88, 1.0) * a, a);
 		controls={{ autoRotate: false }}
 		label={t(
 			'A shape with a small glass sphere around one of its points; where the sphere meets the shape is drawn in teal',
-			'شکلی با یک کرهٔ شیشه‌ایِ کوچک دور یکی از نقطه‌هایش؛ جایی که کره شکل را می‌بُرد فیروزه‌ای است'
+			'شکلی با یک کرهٔ شیشه‌ایِ کوچک دورِ یکی از نقطه‌هایش؛ جایی که کره به شکل می‌خورد فیروزه‌ای است'
 		)}
 	/>
 	<div class="verdict ui {verdict.kind}" aria-live="polite">
@@ -511,8 +511,8 @@ gl_FragColor = vec4(vec3(0.8, 0.88, 1.0) * a, a);
 			format={() => num(rho.toFixed(2)).replace('.', t('.', '٫'))}
 			onchange={(k) => resize(k > sizeIx ? 1 : -1)}
 		/>
-		<Button onclick={() => (centre = special[key])}>{t(`Probe ${reach(key)}`, `آزمودن ${reach(key)}`)}</Button>
-		<Button onclick={() => (centre = ordinary[key])}>{t('Probe an ordinary point', 'آزمودن نقطه‌ای معمولی')}</Button>
+		<Button onclick={() => (centre = special[key])}>{t(`Probe ${reach(key)}`, `امتحانِ ${reach(key)}`)}</Button>
+		<Button onclick={() => (centre = ordinary[key])}>{t('Probe an ordinary point', 'امتحانِ یک نقطهٔ معمولی')}</Button>
 	</Controls>
 </div>
 

@@ -192,7 +192,7 @@
 		controls={{ autoRotate: false }}
 		label={t(
 			'A glass sphere cut by the plane of its equator. A ray from the north pole through a point P of the sphere meets the plane at the image of P; when the figure plays, the sphere opens and spreads over the plane.',
-			'کره‌ای شیشه‌ای که صفحهٔ استوایش آن را بریده است. پرتویی که از قطب شمال و از نقطهٔ P روی کره می‌گذرد صفحه را در تصویر P قطع می‌کند؛ با پخش شکل، کره باز می‌شود و روی صفحه پهن می‌شود.'
+			'کره‌ای شیشه‌ای که صفحهٔ استوا از وسطش رد شده است. پرتوی که از قطب شمال و از نقطهٔ P روی کره می‌گذرد، در تصویرِ P به صفحه می‌خورد؛ وقتی شکل را پخش کنید، کره باز می‌شود و روی صفحه پهن می‌شود.'
 		)}
 	/>
 	<div class="readout ui" aria-live="polite">
@@ -200,11 +200,11 @@
 		<span class="n"><TeX tex={`\\varphi_N(P) = \\Bigl(\\dfrac{x}{1-z},\\ \\dfrac{y}{1-z}\\Bigr) = (${f2(q[0])},\\ ${f2(q[1])})`} /></span>
 		<span class="note">
 			{#if s2 < 0.97}
-				{#if isFa()}\(P\) در نیم‌کرهٔ جنوبی است و تصویرش درون دایرهٔ واحد.{:else}\(P\) lies in the southern half, and its image inside the unit circle.{/if}
+				{#if isFa()}\(P\) در نیم‌کرهٔ جنوبی است و تصویرش داخلِ دایرهٔ واحد.{:else}\(P\) lies in the southern half, and its image inside the unit circle.{/if}
 			{:else if s2 > 1.03}
-				{#if isFa()}\(P\) در نیم‌کرهٔ شمالی است و تصویرش بیرون دایرهٔ واحد.{:else}\(P\) lies in the northern half, and its image outside the unit circle.{/if}
+				{#if isFa()}\(P\) در نیم‌کرهٔ شمالی است و تصویرش بیرونِ دایرهٔ واحد.{:else}\(P\) lies in the northern half, and its image outside the unit circle.{/if}
 			{:else}
-				{#if isFa()}\(P\) روی استواست: تصویرش خودش است.{:else}\(P\) is on the equator: it is its own image.{/if}
+				{#if isFa()}\(P\) روی استواست و تصویرش خودش است.{:else}\(P\) is on the equator: it is its own image.{/if}
 			{/if}
 		</span>
 	</div>
@@ -216,10 +216,10 @@
 			duration={4}
 			from={t('sphere', 'کره')}
 			to={t('plane', 'صفحه')}
-			label={t('Opening the sphere onto the plane', 'باز شدن کره روی صفحه')}
+			label={t('Opening the sphere onto the plane', 'باز شدنِ کره روی صفحه')}
 		/>
-		<Button onclick={() => (q = [-0.9, -2.2])}>{t('P near the north pole', 'P نزدیک قطب شمال')}</Button>
-		<Button onclick={() => (q = [-0.15, -0.35])}>{t('P near the south pole', 'P نزدیک قطب جنوب')}</Button>
+		<Button onclick={() => (q = [-0.9, -2.2])}>{t('P near the north pole', 'P نزدیکِ قطب شمال')}</Button>
+		<Button onclick={() => (q = [-0.15, -0.35])}>{t('P near the south pole', 'P نزدیکِ قطب جنوب')}</Button>
 	</Controls>
 </div>
 

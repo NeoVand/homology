@@ -94,7 +94,7 @@
 		maxHeight={360}
 		label={t(
 			'The unit circle with its north and south poles. A point P on the circle is projected from the north pole to the horizontal line (gold) and from the south pole (teal).',
-			'دایرهٔ واحد با قطب شمال و قطب جنوبش. نقطهٔ P از دایره یک بار از قطب شمال (طلایی) و یک بار از قطب جنوب (فیروزه‌ای) روی خط افقی تصویر می‌شود.'
+			'دایرهٔ واحد با قطب شمال و قطب جنوبش. نقطهٔ P از دایره یک بار از قطب شمال (طلایی) و یک بار از قطب جنوب (فیروزه‌ای) روی خطِ افقی می‌افتد.'
 		)}
 		onpointermove={(e) => dragging && setFromPointer(e)}
 		onpointerup={() => (dragging = false)}
@@ -171,7 +171,7 @@
 			y={sy(py)}
 			r={8}
 			color="var(--violet)"
-			label={t('The point P on the circle: drag it round, or use the arrow keys', 'نقطهٔ P روی دایره: آن را بکشید یا از کلیدهای جهت‌نما استفاده کنید')}
+			label={t('The point P on the circle: drag it round, or use the arrow keys', 'نقطهٔ P روی دایره: بکشیدش و بگردانید، یا با کلیدهای جهت‌دار جابه‌جایش کنید')}
 			valuetext={t(`${deg}°`, `${num(deg)} درجه`)}
 			ondrag={setFromPoint}
 			onkey={(dx, dy) => (deg = (deg + 2 * (dx || -dy) + 360) % 360)}
@@ -195,20 +195,20 @@
 			<span class="note">
 				{t(
 					'P is the north pole, the one point the gold chart cannot see; only the teal chart covers it.',
-					'P همان قطب شمال است، تنها نقطه‌ای که کارت طلایی نمی‌بیند؛ فقط کارت فیروزه‌ای آن را می‌پوشاند.'
+					'حالا P خودِ قطب شمال است، همان یک نقطه‌ای که نقشهٔ طلایی نمی‌بیند؛ فقط روی نقشهٔ فیروزه‌ای هست.'
 				)}
 			</span>
 		{:else if atS}
 			<span class="note">
 				{t(
 					'P is the south pole, the one point the teal chart cannot see; only the gold chart covers it.',
-					'P همان قطب جنوب است، تنها نقطه‌ای که کارت فیروزه‌ای نمی‌بیند؛ فقط کارت طلایی آن را می‌پوشاند.'
+					'حالا P خودِ قطب جنوب است، همان یک نقطه‌ای که نقشهٔ فیروزه‌ای نمی‌بیند؛ فقط روی نقشهٔ طلایی هست.'
 				)}
 			</span>
 		{:else}
 			<span class="note">
 				{#if isFa()}
-					حاصل‌ضرب: <TeX tex={productTeX} />، پس روی اشتراک دو کارت <TeX tex={'\\varphi_S = 1/\\varphi_N'} />
+					حاصل‌ضرب: <TeX tex={productTeX} />، پس در قسمتِ مشترکِ دو نقشه <TeX tex={'\\varphi_S = 1/\\varphi_N'} />
 				{:else}
 					Product: <TeX tex={productTeX} />, so on the overlap <TeX tex={'\\varphi_S = 1/\\varphi_N'} />
 				{/if}
@@ -216,7 +216,7 @@
 		{/if}
 	</div>
 	<Controls>
-		<Button onclick={() => (deg = 80)}>{t('Near the north pole', 'نزدیک قطب شمال')}</Button>
+		<Button onclick={() => (deg = 80)}>{t('Near the north pole', 'نزدیکِ قطب شمال')}</Button>
 		<Button onclick={() => (deg = 90)}>{t('At the north pole', 'روی قطب شمال')}</Button>
 		<Button onclick={() => (deg = 270)}>{t('At the south pole', 'روی قطب جنوب')}</Button>
 	</Controls>

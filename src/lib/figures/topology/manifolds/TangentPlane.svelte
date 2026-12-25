@@ -369,7 +369,7 @@
 		controls={{ autoRotate: false }}
 		label={t(
 			'A sphere or torus with a gold point, a golden glass square in its tangent plane, a teal curve through the point, and the curve’s velocity arrow lying in the plane',
-			'کره یا چنبره‌ای با یک نقطهٔ طلایی، مربعی از شیشهٔ طلایی در صفحهٔ مماسش، خمی فیروزه‌ای که از نقطه می‌گذرد، و پیکانِ سرعت خم که در همان صفحه است'
+			'کره یا چنبره‌ای با یک نقطهٔ طلایی، مربعی از شیشهٔ طلایی در صفحهٔ مماسِ آن نقطه، یک منحنی فیروزه‌ای که از نقطه می‌گذرد، و پیکانِ سرعتِ منحنی که داخلِ همان صفحه است'
 		)}
 	/>
 	<div class="readout ui" aria-live="polite">
@@ -381,13 +381,13 @@
 			<span class="v">
 				<TeX tex={`\\gamma'(0) = ${f2(readout.a)}\\,\\dfrac{\\partial X}{\\partial u} ${readout.b < -0.005 ? '-' : '+'} ${f2(Math.abs(readout.b))}\\,\\dfrac{\\partial X}{\\partial v}`} />
 			</span>
-			<span>{t('a combination of the two coordinate velocities', 'ترکیبی از دو سرعتِ مختصاتی')}</span>
+			<span>{t('a combination of the two coordinate velocities', 'ترکیبی از دو سرعت مختصاتی')}</span>
 		{/if}
 		<span class="gap">
 			{#if zoom < 0.02}
-				{t('Start the microscope, and watch the gap between the surface and the square close.', 'میکروسکوپ را راه بیندازید و ببینید فاصلهٔ رویه و مربع چطور از بین می‌رود.')}
+				{t('Start the microscope, and watch the gap between the surface and the square close.', 'میکروسکوپ را پخش کنید و ببینید فاصلهٔ سطح و مربع چطور از بین می‌رود.')}
 			{:else if isFa()}
-				با {times} برابر بزرگ‌نمایی، به اندازهٔ نصفِ ضلع مربع که از \(p\) دور شویم فاصلهٔ رویه از صفحه دست بالا {percent}٪ همین مقدار است.
+				با {times} برابر بزرگ‌نمایی: اگر به اندازهٔ نصفِ ضلعِ مربع از \(p\) دور شویم، سطح حداکثر به اندازهٔ {percent}٪ همین فاصله از صفحه جدا شده است.
 			{:else}
 				Magnified {times} times: half a side of the square away from \(p\), the surface strays from the plane by at most {percent}% of that
 				distance.
@@ -410,7 +410,7 @@
 				{ value: 'sphere', label: t('Sphere', 'کره') },
 				{ value: 'torus', label: t('Torus', 'چنبره') }
 			]}
-			label={t('Which surface', 'کدام رویه')}
+			label={t('Which surface', 'کدام سطح')}
 			onchange={(s) => {
 				presetIx = 0;
 				uv = presets[s][0];
@@ -421,11 +421,11 @@
 			value={dirIx}
 			min={-1}
 			max={24}
-			label={t('Direction', 'راستا')}
+			label={t('Direction', 'جهت')}
 			format={() => `${num(angle)}°`}
 			onchange={(k) => turn(k > dirIx ? 1 : -1)}
 		/>
-		<Button onclick={nextPoint}>{t('Another point', 'نقطه‌ای دیگر')}</Button>
+		<Button onclick={nextPoint}>{t('Another point', 'یک نقطهٔ دیگر')}</Button>
 	</Controls>
 </div>
 

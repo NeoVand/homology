@@ -16,9 +16,9 @@
 	let api: { set(step: number): void } | null = null;
 	const labels = $derived([
 		t('Two tori', 'دو چنبره'),
-		t('Cut a small disk out of each', 'از هر کدام قرص کوچکی ببُرید'),
-		t('Join the two circles with a tube', 'دو دایره را با لوله‌ای به هم وصل کنید'),
-		t('Smooth it out: genus two', 'هموارش کنید: رویه‌ای با گونهٔ ۲')
+		t('Cut a small disk out of each', 'از هر کدام یک قرص کوچک ببُرید'),
+		t('Join the two circles with a tube', 'دو دایره را با یک لوله به هم وصل کنید'),
+		t('Smooth it out: genus two', 'صافش کنید: سطح گونهٔ ۲')
 	]);
 	const SWING = 0.82; // how far each torus turns to show its hole
 
@@ -178,7 +178,7 @@
 		controls={{ autoRotate: false }}
 		label={t(
 			'Two tori; a small disk is cut out of each, the two boundary circles are joined by a tube, and the result is smoothed into a surface with two holes',
-			'دو چنبره؛ از هر کدام قرص کوچکی بریده می‌شود، دو دایرهٔ مرزی با لوله‌ای به هم وصل می‌شوند، و حاصل به رویه‌ای هموار با دو سوراخ تبدیل می‌شود'
+			'دو چنبره؛ از هر کدام قرص کوچکی بریده می‌شود، دو دایرهٔ مرزی با یک لوله به هم وصل می‌شوند، و حاصل صاف می‌شود: سطحی با دو سوراخ'
 		)}
 	/>
 	<Controls>

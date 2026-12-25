@@ -6,7 +6,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'manifold',
 		term: 'Manifold',
-		def: 'A space that looks like \\(\\R^n\\) near every point: a Hausdorff, second countable topological space in which every point has an open neighbourhood homeomorphic to an open subset of \\(\\R^n\\). The number \\(n\\) is its dimension.',
+		def: 'A space that looks like \\(\\R^n\\) when you zoom in on any of its points: a Hausdorff, second countable topological space in which every point has an open neighbourhood homeomorphic to an open subset of \\(\\R^n\\). The number \\(n\\) is its dimension.',
 		chapter,
 		anchor: 'def-manifold',
 		see: ['locally-euclidean', 'chart', 'surface']
@@ -14,7 +14,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'locally-euclidean',
 		term: 'Locally Euclidean',
-		def: 'A space is locally Euclidean of dimension \\(n\\) if every point has an open neighbourhood homeomorphic to an open subset of \\(\\R^n\\) — equivalently, to an open ball, or to all of \\(\\R^n\\). The first and main condition in the definition of a manifold.',
+		def: 'A space is locally Euclidean of dimension \\(n\\) if every point has an open neighbourhood homeomorphic to an open subset of \\(\\R^n\\). It comes to the same thing to ask for an open ball, or for all of \\(\\R^n\\). This is the first and main condition in the definition of a manifold.',
 		chapter,
 		anchor: 'def-manifold',
 		see: ['manifold']
@@ -22,7 +22,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'surface',
 		term: 'Surface',
-		def: 'A 2-dimensional manifold: a space in which every point has a neighbourhood that looks like a piece of the plane. Examples: the sphere, the torus, the Klein bottle.',
+		def: 'A 2-dimensional manifold: a space that looks like a piece of the plane near every point. Examples: the sphere, the torus, the Klein bottle.',
 		chapter,
 		anchor: 'def-manifold',
 		see: ['manifold', 'classification-of-surfaces']
@@ -30,7 +30,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'second-countable',
 		term: 'Second countable',
-		def: 'A space is second countable if it has a countable collection of open sets from which every open set is a union. For a locally Euclidean space this means it can be covered by countably many chart domains. The condition rules out monsters such as the long line.',
+		def: 'A space is second countable if it has a countable collection of open sets from which every open set is a union. For a locally Euclidean space this means it can be covered by countably many chart domains. The condition keeps out monsters such as the long line.',
 		chapter,
 		anchor: 'def-manifold',
 		see: ['manifold']
@@ -46,7 +46,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'small-sphere-test',
 		term: 'Small-sphere test',
-		def: 'To see whether a point of a space in \\(\\R^3\\) is a manifold point, look at where a small sphere around it meets the space: two points for a point of a curve, one circle for a point of a surface, an arc for a boundary point. Anything else, however small the sphere, signals a non-manifold point.',
+		def: 'To see whether a point of a space in \\(\\R^3\\) is a manifold point, look at where a small sphere around it meets the space: two points for a point of a curve, one circle for a point of a surface, an arc for a boundary point. If something else appears however small the sphere, the space is not a manifold there.',
 		chapter,
 		anchor: 'small-sphere-test',
 		see: ['manifold', 'cut-point']
@@ -70,7 +70,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'transition-map',
 		term: 'Transition map',
-		def: 'For two overlapping charts \\((U, \\varphi)\\) and \\((V, \\psi)\\), the map \\(\\psi \\circ \\varphi^{-1}\\colon \\varphi(U \\cap V) \\to \\psi(U \\cap V)\\), which converts the coordinates of a point in the first chart into its coordinates in the second.',
+		def: 'For two charts that overlap, \\((U, \\varphi)\\) and \\((V, \\psi)\\), the map \\(\\psi \\circ \\varphi^{-1}\\colon \\varphi(U \\cap V) \\to \\psi(U \\cap V)\\), which converts the coordinates of a point in the first chart into its coordinates in the second.',
 		chapter,
 		anchor: 'def-transition-map',
 		see: ['chart', 'smooth-manifold']
@@ -78,7 +78,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'stereographic-projection',
 		term: 'Stereographic projection',
-		def: 'Projecting a sphere from its north pole onto a plane through its equator: each point \\(P \\neq N\\) goes to where the line through \\(N\\) and \\(P\\) meets the plane. It shows that a sphere minus one point is homeomorphic to \\(\\R^n\\); for the circle it is \\((x, y) \\mapsto x/(1-y)\\).',
+		def: 'Projection of a sphere from its north pole onto the plane of its equator: each point \\(P \\neq N\\) goes to where the line through \\(N\\) and \\(P\\) meets the plane. It shows that a sphere minus one point is homeomorphic to \\(\\R^n\\); for the circle it is \\((x, y) \\mapsto x/(1-y)\\).',
 		chapter,
 		anchor: 'stereographic',
 		see: ['chart', 'atlas']
@@ -110,7 +110,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'closed-manifold',
 		term: 'Closed manifold',
-		def: 'A compact manifold with empty boundary, such as a sphere, a torus or a Klein bottle. Not to be confused with a closed set: the plane is not a closed manifold, and neither is the closed disk.',
+		def: 'A compact manifold with empty boundary, such as a sphere, a torus or a Klein bottle. This is a different idea from a closed set: neither the plane nor the closed disk is a closed manifold.',
 		chapter,
 		anchor: 'def-closed-manifold',
 		see: ['boundary-of-a-manifold', 'compact']
@@ -118,7 +118,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'smooth-manifold',
 		term: 'Smooth manifold',
-		def: 'A manifold with an atlas whose transition maps are all smooth (infinitely differentiable). Smooth structure is what makes calculus possible: a function is smooth if it is smooth in every chart.',
+		def: 'A manifold with an atlas whose transition maps are all smooth (infinitely differentiable). On such a manifold calculus makes sense: a function is smooth if it is smooth in every chart.',
 		chapter,
 		anchor: 'def-smooth-manifold',
 		see: ['transition-map', 'tangent-space']
@@ -126,7 +126,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'regular-level-set',
 		term: 'Regular level set',
-		def: 'A solution set \\(F = c\\), not empty, of a smooth function \\(F\\) on an open subset of \\(\\R^{n+1}\\), on which the gradient \\(\\nabla F\\) never vanishes. By the implicit function theorem it is a smooth \\(n\\)-manifold; the sphere \\(x^2 + y^2 + z^2 = 1\\) is an example.',
+		def: 'The set of solutions of \\(F = c\\), where \\(F\\) is a smooth function on an open subset of \\(\\R^{n+1}\\), when the set is not empty and the gradient \\(\\nabla F\\) is not zero at any of its points. By the implicit function theorem it is a smooth \\(n\\)-manifold; the sphere \\(x^2 + y^2 + z^2 = 1\\) is an example.',
 		chapter,
 		anchor: 'thm-level-sets',
 		see: ['smooth-manifold']
@@ -150,7 +150,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'differential-of-a-map',
 		term: 'Differential (of a smooth map)',
-		def: 'For a smooth map \\(f\\colon M \\to N\\), the linear map \\(df_p\\colon T_pM \\to T_{f(p)}N\\) that sends the velocity of a curve \\(\\gamma\\) to the velocity of \\(f \\circ \\gamma\\): the best linear approximation to \\(f\\) near \\(p\\). It pushes vectors forward and is also written \\(f_*\\).',
+		def: 'For a smooth map \\(f\\colon M \\to N\\), the linear map \\(df_p\\colon T_pM \\to T_{f(p)}N\\) that sends the velocity of a curve \\(\\gamma\\) to the velocity of \\(f \\circ \\gamma\\): the best linear approximation to \\(f\\) near \\(p\\). It pushes vectors forward, so it is also written \\(f_*\\).',
 		chapter,
 		anchor: 'tangent-spaces',
 		see: ['tangent-space']
@@ -158,7 +158,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'orientation',
 		term: 'Orientation',
-		def: 'For a vector space: a choice of one of the two classes of ordered bases, where two bases are equivalent if the change-of-basis matrix has positive determinant ("anticlockwise" or "clockwise" in the plane). For a manifold: a choice of orientation of every tangent space, varying continuously.',
+		def: 'For a surface: a small turning arrow at every point, chosen so that neighbouring arrows agree. For a vector space: a choice of one of the two classes of ordered bases, where two bases are in the same class if the change-of-basis matrix has positive determinant; in the plane the two classes are “anticlockwise” and “clockwise”. For a manifold: an orientation of every tangent space, varying continuously.',
 		chapter,
 		anchor: 'def-orientation',
 		see: ['orientable', 'determinant']
@@ -166,7 +166,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'orientable',
 		term: 'Orientable',
-		def: 'A manifold is orientable if a sense of "anticlockwise" can be chosen at every point, continuously. The sphere and the torus are orientable; the Möbius band, the Klein bottle and the projective plane are not. A surface is orientable exactly when it contains no Möbius band.',
+		def: 'A manifold is orientable if it has an orientation. For a surface this means that a small turning arrow can be drawn at every point so that all neighbours agree. The sphere and the torus are orientable; the Möbius band, the Klein bottle and the projective plane are not. A surface is orientable if and only if it contains no Möbius band.',
 		chapter,
 		anchor: 'def-orientable',
 		see: ['orientation', 'non-orientable', 'orientation-reversing-loop']
@@ -174,7 +174,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'non-orientable',
 		term: 'Non-orientable',
-		def: 'Not orientable: no continuous choice of orientation exists, because some loop brings a traveller home as its own mirror image. Examples: the Möbius band, the Klein bottle, \\(\\RP^2\\).',
+		def: 'Not orientable: turning arrows cannot be chosen everywhere so that neighbours agree, because some loop brings a traveller home as its own mirror image. Examples: the Möbius band, the Klein bottle, \\(\\RP^2\\).',
 		chapter,
 		anchor: 'def-orientable',
 		see: ['orientable', 'orientation-reversing-loop']
@@ -182,7 +182,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'oriented-atlas',
 		term: 'Oriented atlas',
-		def: 'A smooth atlas all of whose transition maps have positive Jacobian determinant, so that "anticlockwise" means the same thing in every chart. A smooth manifold is orientable exactly when it has an oriented atlas.',
+		def: 'A smooth atlas all of whose transition maps have positive Jacobian determinant, so that “anticlockwise” means the same thing in every chart. A smooth manifold is orientable if and only if it has an oriented atlas.',
 		chapter,
 		anchor: 'orienting-surfaces',
 		see: ['orientation', 'transition-map']
@@ -190,7 +190,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'orientation-reversing-loop',
 		term: 'Orientation-reversing loop',
-		def: 'A loop in a manifold along which a traveller carrying an orientation comes home mirror-reversed, like the core circle of a Möbius band. A surface is non-orientable exactly when it has one.',
+		def: 'A loop in a manifold along which a traveller carrying an orientation comes home mirror-reversed, like the core circle of a Möbius band. A surface is non-orientable if and only if it has such a loop.',
 		chapter,
 		anchor: 'prop-mobius-test',
 		see: ['non-orientable', 'mobius-band']
@@ -198,7 +198,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'one-sided',
 		term: 'One-sided surface',
-		def: 'A surface sitting in a space on which an ant can walk from one side to the other without crossing an edge, like the Möbius band in \\(\\R^3\\). One-sidedness depends on the surrounding space; for surfaces in \\(\\R^3\\) it is the same as non-orientability.',
+		def: 'A surface inside a space is one-sided if an ant can walk from one of its sides to the other without crossing an edge, like the Möbius band in \\(\\R^3\\). One-sidedness depends on the surrounding space; for surfaces in \\(\\R^3\\) it is the same as non-orientability.',
 		chapter,
 		anchor: 'sides',
 		see: ['non-orientable']
@@ -206,7 +206,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'jordan-brouwer-separation',
 		term: 'Jordan–Brouwer separation theorem',
-		def: 'A closed connected surface embedded in \\(\\R^3\\) separates space into a bounded inside and an unbounded outside. Hence closed surfaces in \\(\\R^3\\) are two-sided and orientable, and the Klein bottle and \\(\\RP^2\\) cannot be embedded there.',
+		def: 'A closed connected surface embedded in \\(\\R^3\\) separates space into a bounded inside and an unbounded outside. So closed surfaces in \\(\\R^3\\) are two-sided and orientable, and neither the Klein bottle nor \\(\\RP^2\\) can be embedded there.',
 		chapter,
 		anchor: 'thm-jordan-brouwer',
 		see: ['orientable', 'immersion']
@@ -238,7 +238,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'dycks-theorem',
 		term: 'Dyck’s theorem',
-		def: '\\(T^2 \\mathbin{\\#} \\RP^2 \\cong \\RP^2 \\mathbin{\\#} \\RP^2 \\mathbin{\\#} \\RP^2\\) (Walther von Dyck, 1888): in the presence of a cross-cap, a handle can be traded for two cross-caps. So mixing handles and cross-caps produces nothing new.',
+		def: '\\(T^2 \\mathbin{\\#} \\RP^2 \\cong \\RP^2 \\mathbin{\\#} \\RP^2 \\mathbin{\\#} \\RP^2\\) (Walther von Dyck, 1888): once a surface has a cross-cap, a handle can be traded for two more cross-caps. So mixing handles and cross-caps gives nothing new.',
 		chapter,
 		anchor: 'thm-dyck',
 		see: ['connected-sum', 'cross-cap']

@@ -217,20 +217,20 @@
 		if (s < 0.005)
 			return t(
 				'At the start, just ahead of its faint ghost. Play the walk, or drag the F along the band.',
-				'در آغاز راه، یک قدم جلوتر از سایهٔ کم‌رنگش. پخش را بزنید، یا حرف F را روی نوار بکشید.'
+				'اولِ راه، یک قدم جلوتر از شبحِ کم‌رنگش. پیاده‌روی را پخش کنید، یا F را روی نوار بکشید.'
 			);
 		if (!home)
 			return s < 1
-				? t(`The creature has walked ${part(laps)} of the way round.`, `موجود ${part(laps)} دور را رفته است.`)
-				: t(`Second lap: ${part(laps - 1)} of the way round again.`, `دور دوم: ${part(laps - 1)} دور دیگر را رفته است.`);
+				? t(`The creature has walked ${part(laps)} of the way round.`, `تا حالا ${part(laps)} دور راه رفته.`)
+				: t(`Second lap: ${part(laps - 1)} of the way round again.`, `دورِ دوم: ${part(laps - 1)} دورِ دیگر هم رفته.`);
 		if (band === 'cylinder')
-			return t('Back home, exactly as it left: the F still matches its ghost.', 'به خانه برگشته، درست همان‌طور که رفته بود: F هنوز با سایه‌اش جور است.');
+			return t('Back home, just as it left: the F still matches its ghost.', 'برگشته خانه، همان‌طور که رفته بود: F هنوز با شبحش جور است.');
 		return Math.round(s) === 1
 			? t(
 					'Back home, as its own mirror image: the F is reversed, and its arrow turns the other way from the ghost’s.',
-					'به خانه برگشته، ولی به شکل تصویر آینه‌ایِ خودش: F وارونه شده و پیکانش برخلاف پیکانِ سایه می‌چرخد.'
+					'برگشته خانه، ولی تصویر آینه‌ایِ خودش شده: F برعکس است و پیکانش خلافِ پیکانِ شبح می‌چرخد.'
 				)
-			: t('After a second lap the mirror image is undone: home again, unchanged.', 'دور دوم آینه را پس می‌گیرد: دوباره در خانه، بی هیچ تغییری.');
+			: t('After a second lap the mirror image is undone: home again, unchanged.', 'با دورِ دوم، اثرِ آینه هم از بین رفت: دوباره خانه، مثل روزِ اول.');
 	});
 </script>
 
@@ -242,7 +242,7 @@
 		controls={{ autoRotate: false }}
 		label={t(
 			'A flat creature shaped like the letter F, with a circular arrow, walks around a band. On a Möbius band it returns mirror-reversed compared with its faint ghost at the start; on a cylinder it returns unchanged.',
-			'موجودی تخت به شکل حرف F، با پیکانی چرخان، دور یک نوار راه می‌رود. روی نوار موبیوس که برمی‌گردد نسبت به سایهٔ کم‌رنگش در آغاز راه آینه‌ای شده است؛ روی استوانه بی‌تغییر برمی‌گردد.'
+			'موجودی تخت به شکل حرف F، با پیکانی چرخان، دورِ یک نوار راه می‌رود. روی نوار موبیوس وقتی برمی‌گردد، نسبت به شبحِ کم‌رنگی که از او در نقطهٔ شروع مانده آینه‌ای شده است؛ روی استوانه بدون تغییر برمی‌گردد.'
 		)}
 	/>
 	<p class="msg ui" aria-live="polite">{message}</p>
@@ -261,9 +261,9 @@
 			min={0}
 			max={2}
 			duration={7.2}
-			from={t('start', 'آغاز')}
+			from={t('start', 'شروع')}
 			to={t('two laps', 'دو دور')}
-			label={t('The creature’s walk round the band', 'راه رفتن موجود دور نوار')}
+			label={t('The creature’s walk round the band', 'پیاده‌رویِ موجودِ تخت دورِ نوار')}
 		/>
 	</Controls>
 </div>

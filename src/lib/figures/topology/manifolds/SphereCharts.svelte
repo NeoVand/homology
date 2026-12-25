@@ -253,8 +253,8 @@ gl_FragColor = vec4(uColor * a, a);
 			camera={{ position: [2.2, 2.6, 5.4], fov: 38 }}
 			controls={{ autoRotate: false }}
 			label={t(
-				'A glass sphere with coloured caps: each cap is a hemisphere chart containing the gold point; a translucent disk shows the flat map of the selected chart and a dashed line projects the point onto it',
-				'کره‌ای شیشه‌ای با کلاهک‌های رنگی: هر کلاهک نیم‌کره‌ای است که کارتش نقطهٔ طلایی را در بر دارد؛ قرصی نیمه‌شفاف نقشهٔ تخت کارت انتخاب‌شده را نشان می‌دهد و خط‌چینی نقطه را روی آن تصویر می‌کند'
+				'A glass sphere with coloured caps: each cap is the hemisphere of a chart that contains the gold point; a translucent disk shows the flat map of the selected chart, and a dashed line projects the point onto it',
+				'کره‌ای شیشه‌ای با کلاهک‌های رنگی: هر کلاهک نیم‌کرهٔ یکی از نقشه‌هایی است که نقطهٔ طلایی در آن‌هاست؛ قرصی نیمه‌شفاف نقشهٔ تختِ انتخاب‌شده را نشان می‌دهد و خط‌چینی جای نقطه را روی آن معلوم می‌کند'
 			)}
 		/>
 	</div>
@@ -263,8 +263,8 @@ gl_FragColor = vec4(uColor * a, a);
 			viewBox="0 -6 420 306"
 			role="group"
 			aria-label={t(
-				'The six flat chart maps, each showing the point’s coordinates if the point lies in that chart',
-				'نقشهٔ تخت شش کارت؛ هر کدام، اگر نقطه در آن کارت باشد، مختصات نقطه را نشان می‌دهد'
+				'The flat maps of the six charts, each showing the point’s coordinates if the point lies in that chart',
+				'شش نقشهٔ تخت؛ هر کدام، اگر نقطه رویش باشد، مختصات آن را نشان می‌دهد'
 			)}
 		>
 			{#each cells as { c, cx, cy } (c.id)}
@@ -276,7 +276,7 @@ gl_FragColor = vec4(uColor * a, a);
 					class:on
 					role="button"
 					tabindex="0"
-					aria-label="{t('chart', 'کارت')} {c.tex}"
+					aria-label="{t('chart', 'نقشهٔ')} {c.tex}"
 					aria-pressed={sel}
 					onclick={() => on && (active = c.id)}
 					onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && on && (active = c.id)}
@@ -295,7 +295,7 @@ gl_FragColor = vec4(uColor * a, a);
 						</foreignObject>
 					{:else}
 						<foreignObject x={-D - 10} y={D + 4} width={2 * D + 20} height="22">
-							<div class="coord off">{t('not in this chart', 'بیرون از این کارت')}</div>
+							<div class="coord off">{t('not in this chart', 'در این نقشه نیست')}</div>
 						</foreignObject>
 					{/if}
 					<foreignObject x={-D} y={-D - 28} width={2 * D} height="20">
@@ -309,7 +309,7 @@ gl_FragColor = vec4(uColor * a, a);
 <div class="readout ui" aria-live="polite">
 	<div>
 		{#if isFa()}
-			نقطهٔ <TeX tex={pTeX} /> در <strong>{num(containing.length)}</strong> کارت است.
+			نقطهٔ <TeX tex={pTeX} /> در <strong>{num(containing.length)}</strong> نقشه هست.
 		{:else}
 			The point <TeX tex={pTeX} /> lies in <strong>{containing.length}</strong>
 			{containing.length === 1 ? 'chart' : 'charts'}.
@@ -333,13 +333,13 @@ gl_FragColor = vec4(uColor * a, a);
 	{/if}
 </div>
 <Controls>
-	<Button onclick={() => preset([0.08, -0.06, 1])}>{t('Near the north pole', 'نزدیک قطب شمال')}</Button>
+	<Button onclick={() => preset([0.08, -0.06, 1])}>{t('Near the north pole', 'نزدیکِ قطب شمال')}</Button>
 	<Button onclick={() => preset([0.7, -0.7, 0.04])}>{t('On the equator', 'روی استوا')}</Button>
 	<Button onclick={() => preset([0.5, -0.45, 0.74])}>{t('A typical point', 'یک نقطهٔ معمولی')}</Button>
 	<span class="tip">
 		{t(
 			'Hover over the globe or tap it to move the point; click a map to make it the active chart.',
-			'برای جابه‌جا کردن نقطه، نشانگر را روی کره ببرید یا رویش ضربه بزنید؛ با کلیک روی هر نقشه، آن کارت فعال می‌شود.'
+			'نشانگر را روی کره ببرید یا رویش بزنید تا نقطه جابه‌جا شود؛ روی هر نقشهٔ تختی بزنید، همان انتخاب می‌شود.'
 		)}
 	</span>
 </Controls>

@@ -53,7 +53,7 @@
 		maxHeight={250}
 		label={t(
 			'Two copies of the real line glued at every point except zero: one line with two origins, one above and one below the gap. An interval around the upper origin and one around the lower origin overlap on both sides of the gap.',
-			'دو نسخه از خط حقیقی که در همهٔ نقطه‌ها جز صفر به هم چسبیده‌اند: یک خط با دو مبدأ، یکی بالای شکاف و یکی زیر آن. بازه‌ای دور مبدأ بالایی و بازه‌ای دور مبدأ پایینی در هر دو سوی شکاف روی هم می‌افتند.'
+			'دو نسخه از خط حقیقی که همه‌جا غیر از صفر به هم چسبیده‌اند: یک خط با دو مبدأ، یکی بالای شکاف و یکی پایینش. بازهٔ دورِ مبدأ بالایی و بازهٔ دورِ مبدأ پایینی در هر دو طرفِ شکاف روی هم می‌افتند.'
 		)}
 	>
 		<!-- which points will be glued -->
@@ -97,7 +97,7 @@
 			x={X(r1)}
 			y={y1}
 			r={8}
-			label={t('Size of the neighbourhood of the first origin', 'اندازهٔ همسایگی مبدأ اول')}
+			label={t('Size of the neighbourhood of the first origin', 'اندازهٔ همسایگیِ مبدأ اول')}
 			valuetext={num(f2(r1))}
 			ondrag={([x]) => (r1 = clampR((x - O) / U))}
 			onkey={(dx) => (r1 = clampR(r1 + 0.02 * dx))}
@@ -107,7 +107,7 @@
 			y={y2}
 			r={8}
 			color="var(--teal)"
-			label={t('Size of the neighbourhood of the second origin', 'اندازهٔ همسایگی مبدأ دوم')}
+			label={t('Size of the neighbourhood of the second origin', 'اندازهٔ همسایگیِ مبدأ دوم')}
 			valuetext={num(f2(r2))}
 			ondrag={([x]) => (r2 = clampR((x - O) / U))}
 			onkey={(dx) => (r2 = clampR(r2 - 0.02 * dx))}
@@ -117,16 +117,16 @@
 		<TeX tex={glued ? `U_1 \\cap U_2 = (-${f2(m)},\\ 0) \\cup (0,\\ ${f2(m)})` : 'U_1 \\cap U_2 = \\varnothing'} />
 		<span class="note">
 			{#if !glued}
-				{t('Two separate lines: the two neighbourhoods have nothing in common.', 'دو خطِ جدا: دو همسایگی هیچ نقطهٔ مشترکی ندارند.')}
+				{t('Two separate lines: the two neighbourhoods have nothing in common.', 'دو خطِ جدا از هم: دو همسایگی هیچ نقطهٔ مشترکی ندارند.')}
 			{:else if terms && outside === 0}
-				{t('All the terms of 1, 1/2, 1/3, … lie in both neighbourhoods.', 'همهٔ جمله‌های دنباله در هر دو همسایگی‌اند.')}
+				{t('All the terms of 1, 1/2, 1/3, … lie in both neighbourhoods.', 'همهٔ جمله‌های دنباله در هر دو همسایگی هستند.')}
 			{:else if terms}
 				{t(
 					`All terms of 1, 1/2, 1/3, … after the first ${outside} lie in both neighbourhoods.`,
-					`همهٔ جمله‌های دنباله، پس از ${num(outside)} جملهٔ اول، در هر دو همسایگی‌اند.`
+					`همهٔ جمله‌های دنباله، بعد از ${num(outside)} جملهٔ اول، در هر دو همسایگی هستند.`
 				)}
 			{:else}
-				{t('However small you make them, they overlap on both sides of the origins.', 'هر قدر هم کوچکشان کنید، در هر دو سوی مبدأها روی هم می‌افتند.')}
+				{t('However small you make them, they overlap on both sides of the origins.', 'هرقدر هم کوچکشان کنید، در دو طرفِ مبدأها روی هم می‌افتند.')}
 			{/if}
 		</span>
 	</div>
@@ -136,7 +136,7 @@
 			duration={2.6}
 			from={t('two lines', 'دو خط')}
 			to={t('glued', 'چسبیده')}
-			label={t('Gluing the two lines', 'چسباندن دو خط')}
+			label={t('Gluing the two lines', 'چسباندنِ دو خط')}
 		/>
 		<Toggle bind:checked={terms} label={t('The sequence 1, 1/2, 1/3, …', 'دنبالهٔ ۱، ۱/۲، ۱/۳، …')} />
 	</Controls>

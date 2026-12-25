@@ -36,10 +36,10 @@
 			word: 'aa^{-1}',
 			note: t(
 				'No handles. The sphere is the “zero” of connected sum: \\(S^2 \\mathbin{\\#} M \\cong M\\).',
-				'بی هیچ دسته‌ای. کره «صفرِ» جمع همبند است: \\(S^2 \\mathbin{\\#} M \\cong M\\).'
+				'بدون دسته. کره «صفرِ» جمع همبند است: \\(S^2 \\mathbin{\\#} M \\cong M\\).'
 			)
 		},
-		'1': { name: 'T^2 = \\Sigma_1', orient: true, chi: 0, count: 1, word: 'aba^{-1}b^{-1}', note: t('A sphere with one handle.', 'کره‌ای با یک دسته.') },
+		'1': { name: 'T^2 = \\Sigma_1', orient: true, chi: 0, count: 1, word: 'aba^{-1}b^{-1}', note: t('A sphere with one handle.', 'کره با یک دسته.') },
 		'2': {
 			name: '\\Sigma_2 = T^2 \\mathbin{\\#} T^2',
 			orient: true,
@@ -64,7 +64,7 @@
 			word: 'aa',
 			note: t(
 				'Drawn as Boy’s surface. In \\(\\R^3\\) it has to pass through itself, along the rose curve; the projective plane itself has no crossings.',
-				'به شکل رویهٔ بوی کشیده شده است. در \\(\\R^3\\) ناچار است در امتداد خم صورتی از خودش بگذرد؛ خودِ صفحهٔ تصویری هیچ تقاطعی ندارد.'
+				'به شکل سطح بوی کشیده‌ایمش. در \\(\\R^3\\) چاره‌ای ندارد جز اینکه در منحنیِ صورتی خودش را قطع کند؛ خودِ صفحهٔ تصویری هیچ‌جا خودش را قطع نمی‌کند.'
 			)
 		},
 		klein: {
@@ -75,7 +75,7 @@
 			word: 'abab^{-1} \\ \\to\\ aabb',
 			note: t(
 				'The rose circle, where the neck passes through the wall, is forced by \\(\\R^3\\): in four dimensions the bottle fits without crossing itself. One cut turns its usual word into two cross-caps.',
-				'دایرهٔ صورتی، جایی که گردن از دیواره می‌گذرد، از تنگیِ \\(\\R^3\\) است: در چهار بُعد بطری بی‌آنکه از خودش بگذرد جا می‌شود. یک برش واژهٔ همیشگی‌اش را به دو کلاهک ضربدری تبدیل می‌کند.'
+				'دایرهٔ صورتی، جایی که گردن از دیواره رد می‌شود، تقصیرِ \\(\\R^3\\) است: در چهار بُعد بطری بدون اینکه خودش را قطع کند جا می‌شود. با یک برش، کلمهٔ همیشگی‌اش دو کلاهک ضربدری می‌شود.'
 			)
 		}
 	});
@@ -249,11 +249,11 @@
 		controls={{ autoRotate: true, autoRotateSpeed: 0.55 }}
 		label={t(
 			'A gallery of closed surfaces: sphere, torus, surfaces of genus two and three with a gold loop round each tube and a teal loop round each hole, the projective plane and the Klein bottle',
-			'گالری رویه‌های بسته: کره، چنبره، رویه‌هایی با گونهٔ دو و سه که دور هر لوله‌شان طوقه‌ای طلایی و دور هر سوراخشان طوقه‌ای فیروزه‌ای است، صفحهٔ تصویری و بطری کلاین'
+			'نمایشگاهی از سطح‌های بسته: کره، چنبره، سطح‌های گونهٔ دو و سه با یک حلقهٔ طلایی دورِ هر لوله و یک حلقهٔ فیروزه‌ای دورِ هر سوراخ، صفحهٔ تصویری و بطری کلاین'
 		)}
 	/>
 	<Controls>
-		<Segmented bind:value={key} {options} label={t('Which closed surface', 'کدام رویهٔ بسته')} />
+		<Segmented bind:value={key} {options} label={t('Which closed surface', 'کدام سطح بسته')} />
 	</Controls>
 	<div class="info ui" aria-live="polite">
 		<div class="name">{@html tex(cur.name)}</div>
@@ -264,7 +264,7 @@
 			</div>
 			<div><dt>{cur.orient ? t('genus', 'گونه') : t('cross-caps', 'کلاهک ضربدری')}</dt><dd>{num(cur.count)}</dd></div>
 			<div><dt>{t('Euler characteristic', 'مشخصهٔ اویلر')}</dt><dd>{@html tex(`\\chi = ${cur.chi}`)}</dd></div>
-			<div><dt>{t('edge word', 'واژهٔ یال‌ها')}</dt><dd>{@html tex(cur.word)}</dd></div>
+			<div><dt>{t('edge word', 'کلمهٔ ضلع‌ها')}</dt><dd>{@html tex(cur.word)}</dd></div>
 		</dl>
 		<p class="note">{@html cur.note.replace(/\\\((.+?)\\\)/g, (_m: string, f: string) => tex(f))}</p>
 	</div>

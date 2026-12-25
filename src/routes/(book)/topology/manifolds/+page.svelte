@@ -37,7 +37,7 @@
 		{
 			title: 'The Shape of Space',
 			author: 'Jeffrey Weeks',
-			note: 'A gentle, picture-filled book (3rd edition, CRC Press, 2020) in which Flatlanders explore tori, Klein bottles and projective planes from the inside — the ant’s-eye view of this chapter — before moving on to three-dimensional universes. No prerequisites.',
+			note: 'A gentle, picture-filled book (3rd edition, CRC Press, 2020) in which Flatlanders explore tori, Klein bottles and projective planes from the inside, the ant’s-eye view of this chapter, and then move on to three-dimensional universes. No prerequisites.',
 			kind: 'book' as const
 		},
 		{
@@ -60,7 +60,7 @@
 			title: 'A Guide to the Classification Theorem for Compact Surfaces',
 			author: 'Jean Gallier and Dianna Xu',
 			url: 'https://www.cis.upenn.edu/~jean/surfclass-n.pdf',
-			note: 'A whole book on the theorem at the end of this chapter: a careful proof via triangulations and cut-and-paste, with the history from Möbius to Radó. The authors’ draft is free on Gallier’s page; the final version is published by Springer (2013).',
+			note: 'A whole book on the theorem at the end of this chapter: a careful proof with triangles, scissors and glue, and the history from Möbius to Radó. The authors’ draft is free on Gallier’s page; the final version is published by Springer (2013).',
 			kind: 'book' as const,
 			free: true
 		},
@@ -74,7 +74,7 @@
 			title: 'Differentiable Manifolds (lecture notes)',
 			author: 'Nigel Hitchin',
 			url: 'https://people.maths.ox.ac.uk/~joyce/Nairobi2019/Hitchin-DifferentiableManifolds.pdf',
-			note: 'Oxford lecture notes that go from charts and atlases to tangent bundles, differential forms and de Rham cohomology in about a hundred pages.',
+			note: 'Oxford lecture notes that go from charts and atlases to tangent bundles, differential forms and de Rham cohomology in about a hundred pages. For the day when you have read Part IV of this book.',
 			kind: 'notes' as const,
 			free: true
 		},
@@ -105,31 +105,27 @@
 <p class="lead">
 	Stand in a field and the Earth looks flat: as far as you can tell, the ground around you is a piece of a plane. Many early cultures
 	pictured the world that way. Seeing past it took careful reasoning: Aristotle noticed that the shadow the Earth casts on the Moon
-	during an eclipse is always round, and only a ball casts a round shadow from every angle. Each small patch of ground looks flat; the
-	whole Earth curves round and closes up. Spaces like
-	this, flat in every small piece while the whole may be curved, twisted or closed up in surprising ways, are called
-	<em>manifolds</em>. Spheres, tori, Klein bottles, the space we live in and the spacetime of relativity are all manifolds, and they
-	are the natural home of homology and cohomology.
+	during an eclipse is always round, and only a ball casts a round shadow from every angle. Spaces like the Earth’s surface, flat in every
+	small piece while the whole may be curved, twisted or closed up in surprising ways, are called <em>manifolds</em>. Spheres, tori, Klein
+	bottles, the space we live in and the spacetime of relativity are all manifolds.
 </p>
 
 <p>
-	Cartographers already know how to handle such a space: no single flat map shows the whole Earth, so they bind many into an atlas.
-	Mathematicians do the same, and the atlas will carry us to edges, to tangent planes, and to the question of whether “clockwise”
-	makes sense on a surface at all. The reward at the end is a complete list of every closed surface there can be. Every one of them,
-	however tangled, is a sphere with handles added, or with Möbius bands sewn in.
+	In <Ref to="topology/gluing" /> we built surfaces one at a time: the sphere, the torus, the Klein bottle, the projective plane, the
+	surfaces with many handles. We never asked what they have in common, or whether there are any others. What they have in common is that
+	field: wherever you stand on them, the ground looks flat. Cartographers know how to handle such a space. No single flat map shows the
+	whole Earth, so they bind many of them into an atlas, and mathematicians do the same. The atlas will carry us to edges, and to the
+	question of whether “clockwise” makes sense on a surface at all. The reward at the end is a complete list of every closed surface there
+	can be. Every one of them, however tangled, is a sphere with handles added, or with Möbius bands sewn in.
 </p>
 
 <Ahead>
 	<p>
-		Much of the rest of this book happens on manifolds. The boundary operator \(\partial\) of homology (<Ref
-			to="homology/chains"
-		/>) is a combinatorial shadow of the boundary of a manifold, and its basic law \(\partial\partial = 0\) echoes this chapter’s slogan
-		“a boundary has no boundary”. Orientation decides whether the top homology group of a connected closed surface is \(\Z\) or \(0\) (<Ref
-			to="homology/computing"
-		/>). Differential forms and de Rham cohomology (<Ref to="cohomology/differential-forms" />, <Ref to="cohomology/de-rham" />) live on
-		the smooth manifolds and tangent spaces built here. Poincaré duality (<Ref to="cohomology/poincare-duality" />) is a symmetry of
-		closed manifolds, which other spaces need not have. And the classification of surfaces gives us a complete catalogue of two-dimensional test cases, on
-		which homology will rediscover the classification all by itself.
+		Three things from this chapter come back when we start to count holes. The first is a slogan, “a boundary has no boundary”: in
+		homology it turns into the law \(\partial\partial = 0\), and everything there is built on it (<Ref to="homology/chains" />). The second
+		is <em>orientation</em>, the question of whether “anticlockwise” can mean the same thing all over a surface. Once homology has learnt
+		to count with plus and minus signs, it feels the difference (<Ref to="homology/computing" />). The third is the list of surfaces
+		itself, a complete catalogue on which every new tool can be tried out. Homology will rediscover the whole of it.
 	</p>
 </Ahead>
 
@@ -145,30 +141,34 @@
 </p>
 
 <p>
-	A manifold of dimension \(n\) is a space in which every point has a small neighbourhood that looks like \(\R^n\) — not in size or
-	shape, but up to <Term t="homeomorphism">homeomorphism</Term> (<Ref to="topology/spaces" />): a rubber-sheet copy. The surface of the
-	Earth is a 2-dimensional manifold, because around each point there is a patch that can be flattened onto a piece of the plane without
-	tearing. A circle is a 1-dimensional manifold: magnify any point and you see a short arc, which straightens out into an interval of the
-	line.
+	A manifold of dimension \(n\) is a space in which every point has a small neighbourhood that looks like \(\R^n\). It need not have the
+	same size or shape; it must be a rubber-sheet copy, the same up to <Term t="homeomorphism">homeomorphism</Term>
+	(<Ref to="topology/spaces" />). The surface of the Earth is a 2-dimensional manifold, because around each point there is a patch that can
+	be flattened onto a piece of the plane without tearing. A circle is a 1-dimensional manifold: magnify it around any of its points and you
+	see a short arc, which straightens out into an interval of the line.
 </p>
 
 <Intuition title="The ant’s-eye view">
 	<p>
 		Imagine a tiny ant living <em>in</em> a surface, who can see only a little way around itself. On a sphere, a torus or a Klein bottle,
 		the ant’s world looks like a flat plane in every direction; only by going on long journeys can it discover the global shape. This
-		view from the inside is the point of view of manifold theory. The definition will talk only about small neighbourhoods, and it will
-		never mention a bigger space in which the manifold might sit.
+		view from the inside is the one we take in this chapter. The definition will talk only about small neighbourhoods, and it will never
+		mention a bigger space in which the manifold might sit.
 	</p>
 </Intuition>
 
 <p>
-	“Small neighbourhood” sounds like a weakening, but in topology small pieces are as good as big ones. The open interval
-	\((-1, 1)\) and the whole line are homeomorphic: the map \(t \mapsto t/(1 - \abs{t})\) stretches the interval over the entire line,
-	pushing the two ends off to infinity, and \(s \mapsto s/(1 + \abs{s})\) undoes it. In the same way \(x \mapsto x/(1 - \abs{x})\) is a
-	homeomorphism from the open unit ball of \(\R^n\) onto all of \(\R^n\), where \(\abs{x}\) is the distance from \(x\) to the origin.
-	So “every point has a neighbourhood homeomorphic to \(\R^n\)”, “… to an open ball in \(\R^n\)” and “… to an open subset of
-	\(\R^n\)” all say the same thing: an open subset of \(\R^n\) contains a small open ball around each of its points, and that ball is
-	a copy of the whole of \(\R^n\).
+	Does it matter how big the neighbourhood is? In topology it does not: a small piece of \(\R^n\) is as good as the whole. Take the open
+	interval \((-1, 1)\) and the whole line. The map \(t \mapsto t/(1 - \abs{t})\) stretches the interval over the entire line and pushes its
+	two ends off to infinity: \(\tfrac12\) goes to \(1\), \(\tfrac{9}{10}\) goes to \(9\), \(\tfrac{99}{100}\) goes to \(99\). The map
+	\(s \mapsto s/(1 + \abs{s})\) undoes it. The same formula works in every dimension. With \(\abs{x}\) for the distance from \(x\) to the
+	origin, \(x \mapsto x/(1 - \abs{x})\) is a homeomorphism from the open unit ball of \(\R^n\) onto all of \(\R^n\).
+</p>
+
+<p>
+	So there are three ways to describe a manifold, and they say the same thing: every point has a neighbourhood homeomorphic to \(\R^n\),
+	or to an open ball in \(\R^n\), or to some open subset of \(\R^n\). (For the last one, remember that an open subset of \(\R^n\) contains a
+	small open ball around each of its points, and that ball is a copy of the whole of \(\R^n\).) Use whichever is handiest.
 </p>
 
 <h3 id="small-sphere-test">The small-sphere test</h3>
@@ -176,7 +176,7 @@
 <p>
 	Which spaces are <em>not</em> manifolds? Here is a test you can do by eye. Put a small sphere around a point \(p\) and look at where it
 	meets the space, like a radar picture of the neighbourhood of \(p\). If \(p\) lies on a curve, the small sphere meets the curve in two
-	points, one on each side — Riemann’s “forwards or backwards”. If \(p\) lies in the middle of a surface, the sphere meets it in a closed
+	points, one on each side: Riemann’s “forwards or backwards”. If \(p\) lies in the middle of a surface, the sphere meets it in a closed
 	loop: a circle’s worth of directions in which you can walk away from \(p\). Any other answer is a warning sign.
 </p>
 
@@ -204,12 +204,12 @@
 
 <Proof>
 	<p>
-		Let \(x\) be the crossing point of the figure eight, and suppose some neighbourhood \(U\) of \(x\) were homeomorphic to an open
-		interval, by a homeomorphism \(h\). Near \(x\) the figure eight looks like the letter X, so inside \(U\) we can find a smaller open
-		neighbourhood \(V\) of \(x\) shaped like an X: four short arms meeting at \(x\). Its image \(h(V)\) is an open, connected piece of the
-		interval containing \(h(x)\), so it is itself an open interval. Now remove the middle points. \(V\) minus \(x\) falls into four pieces,
-		the four arms; an open interval minus one of its points falls into two. But \(h\) restricts to a homeomorphism between these two
-		spaces, and homeomorphic spaces have the same number of pieces. Four is not two, so no such \(h\) exists.
+		Let \(x\) be the crossing point of the figure eight, and suppose some neighbourhood \(U\) of \(x\) were homeomorphic to an open interval, by a
+		homeomorphism \(h\). (We have just seen that an interval is as good as any other open subset of the line.) Near \(x\) the figure eight looks
+		like the letter X, so inside \(U\) we can find a smaller open neighbourhood \(V\) of \(x\) shaped like an X: four short arms meeting at \(x\).
+		Its image \(h(V)\) is an open, connected piece of the interval containing \(h(x)\), so it is itself an open interval. Now remove the middle
+		points. \(V\) minus \(x\) falls into four pieces, the four arms; an open interval minus one of its points falls into two. But \(h\) restricts
+		to a homeomorphism between these two spaces, and homeomorphic spaces have the same number of pieces. Four is not two, so no such \(h\) exists.
 	</p>
 	<p>
 		The double cone works the same way. A small neighbourhood of the tip, minus the tip, falls into two pieces, the upper and the lower
@@ -220,8 +220,8 @@
 
 <p>
 	For two planes crossing along a line the cut-point trick is too weak: remove a point of the crossing line and what is left is still in
-	one piece. The small-sphere picture — two circles that cross, instead of one circle — is the right instinct, and a tool called
-	local homology (<Ref to="homology/exact-sequences" />) turns that instinct into a proof.
+	one piece. The small-sphere picture is the right instinct: two circles that cross, instead of one circle. A tool called local homology
+	(<Ref to="homology/exact-sequences" hash="local-homology" />) turns that instinct into a proof.
 </p>
 
 <Warning title="Corners are invisible">
@@ -235,8 +235,8 @@
 <h2 id="definition">The definition of a manifold</h2>
 
 <p>
-	Here is the official definition. The first condition is the one we have been discussing; the other two are housekeeping, which rule
-	out pathological spaces that nobody wants to call manifolds.
+	Here is the official definition. The first condition is the one we have been discussing; the other two are housekeeping: they
+	rule out pathological spaces that nobody wants to call manifolds.
 </p>
 
 <Definition title="Manifold" id="def-manifold">
@@ -253,7 +253,7 @@
 </Definition>
 
 <p>
-	Condition 1 is the heart of the matter. Condition 2 rules out a strange creature that you met while gluing spaces in
+	Condition 1 does the real work. Condition 2 rules out a strange creature that you met while gluing spaces in
 	<Ref to="topology/gluing" />.
 </p>
 
@@ -288,20 +288,23 @@
 
 <History title="Riemann’s manifoldness" people="riemann,weyl">
 	<p>
-		The word “manifold” comes from Bernhard Riemann’s <em>Mannigfaltigkeit</em>, in the lecture he gave at Göttingen on 10 June 1854 to
-		qualify as a university teacher <Cite k="riemann1854" />. Riemann, a Lutheran pastor’s son, had entered the university to study
-		theology. For the lecture he offered three topics, and Carl Friedrich Gauss, who was in the audience, chose the one on the
-		foundations of geometry, against Riemann’s expectations. The lecture was published only in 1868, two years after Riemann died of
-		tuberculosis in Italy, aged thirty-nine. Hermann Weyl, a student of Hilbert, gave the first modern, intrinsic definition — for
-		surfaces, by neighbourhoods and coordinate charts — in his 1913 book on Riemann surfaces <Cite k="weyl1913" />, the year he moved to a
-		chair in Zürich and spent a year as Einstein’s colleague.
+		Bernhard Riemann gave us the word. In German it is <em>Mannigfaltigkeit</em>, “manifoldness”, and it comes from the lecture with which
+		he qualified as a university teacher in Göttingen, on 10 June 1854 <Cite k="riemann1854" />. Riemann, a Lutheran pastor’s son, had
+		entered the university to study theology. For the lecture he offered three topics, and Carl Friedrich Gauss, who was in the audience,
+		chose the one on the foundations of geometry, against Riemann’s expectations. The lecture was published only in 1868, two years after
+		Riemann had died of tuberculosis in Italy, aged thirty-nine.
+	</p>
+	<p>
+		The first modern definition, which speaks only of neighbourhoods and coordinate charts and of no surrounding space, came from Hermann
+		Weyl, a student of Hilbert. He gave it for surfaces, in his 1913 book on Riemann surfaces <Cite k="weyl1913" />. That year he moved to
+		a chair in Zürich, and for a year he was Einstein’s colleague.
 	</p>
 </History>
 
 <p>
-	Could a space be a 2-manifold and a 3-manifold at the same time? Intuition says no — a sheet of paper is not a block of wood — but
-	remember that continuous maps can do wild things: Giuseppe Peano found in 1890 a continuous map from an interval <em>onto</em> a whole
-	square <Cite k="peano1890" />. The reassuring answer is a famous theorem.
+	Could a space be a 2-manifold and a 3-manifold at the same time? Intuition says no: a sheet of paper is not a block of wood. But
+	continuous maps can do wild things. In 1890 Giuseppe Peano found a continuous map from an interval <em>onto</em> a whole square
+	<Cite k="peano1890" />. The reassuring answer is a famous theorem.
 </p>
 
 <Theorem label="Theorem (invariance of dimension)" id="thm-invariance-of-dimension">
@@ -334,10 +337,11 @@
 			The definition never asks a manifold to sit inside \(\R^3\), so the Klein bottle’s difficulties with ordinary space are no obstacle.
 		</li>
 		<li>
-			<strong>Dimension 3.</strong> Ordinary space \(\R^3\); the 3-sphere \(S^3\), the points of \(\R^4\) at distance 1 from the
-			origin; the 3-torus, a cube whose opposite faces are glued, so that leaving through one wall brings you back through the opposite
-			one — the world of old video games, upgraded to three dimensions. And the space around a knot: remove a knotted loop of string
-			from \(\R^3\) and what is left is a 3-manifold, whose shape records the knot (<Ref to="homology/knots" />).
+			<strong>Dimension 3.</strong> Ordinary space \(\R^3\). The <em>3-sphere</em> \(S^3\), the points of \(\R^4\) at distance 1 from the
+			origin. The <em>3-torus</em>: take a room and glue each wall to the opposite one, and the floor to the ceiling, so that whoever
+			walks out through one wall comes back in through the opposite one. It is the screen of <em>Asteroids</em> from
+			<Ref to="topology/gluing" />, with one more dimension. And the space around a knot: remove a knotted loop of string from
+			\(\R^3\), and what is left is a 3-manifold whose shape remembers the knot (<Ref to="homology/knots" />).
 		</li>
 		<li><strong>Dimension 4.</strong> The spacetime of general relativity: three dimensions of space and one of time.</li>
 	</ul>
@@ -345,16 +349,21 @@
 
 <p>
 	Two constructions make new manifolds from old. An <Term t="open-set">open subset</Term> of an \(n\)-manifold is again an
-	\(n\)-manifold: around each of its points, a small enough chart neighbourhood fits inside it. And the product \(M \times N\) of an \(m\)-manifold and an \(n\)-manifold is an
-	\((m+n)\)-manifold, because a product of an open ball in \(\R^m\) with one in \(\R^n\) is an open subset of \(\R^{m+n}\). The torus is
-	the product \(S^1 \times S^1\). Manifolds also arise as spaces of <em>states</em>, just as Riemann foresaw: the two angles of a double
-	pendulum can each be anything on a circle, so the positions of the pendulum form a torus.
+	\(n\)-manifold, because a small enough neighbourhood of each of its points still fits inside it. And the product \(M \times N\) of an
+	\(m\)-manifold and an \(n\)-manifold is an \((m+n)\)-manifold, because a product of an open ball in \(\R^m\) with one in \(\R^n\) is an
+	open subset of \(\R^{m+n}\). The torus is the product \(S^1 \times S^1\).
+</p>
+
+<p>
+	Manifolds also arise as spaces of <em>states</em>, just as Riemann foresaw. Hang one pendulum from the end of another, and let both of
+	them swing all the way round if they like. The position of each is an angle, a point on a circle. So the positions of this double
+	pendulum form a torus.
 </p>
 
 <Question>
 	<p>
-		Which capital letters, drawn as thin curves in a plain font, are 1-manifolds? Which fail, and at which points? (The first
-		exercise checks some of them.)
+		Which capital letters, drawn as thin curves in a plain font, are 1-manifolds? Which fail, and at which points? (The exercise
+		“Letters as curves” checks some of them.)
 	</p>
 </Question>
 
@@ -378,8 +387,8 @@
 
 <p>
 	Read \(\varphi\) (“phi”) as the map that prints one page of the atlas: it turns points of \(M\) into coordinates. Its inverse
-	\(\varphi^{-1}\) reads the page back, turning coordinates into points. Condition 1 of the definition of a manifold says precisely that
-	\(M\) has an atlas.
+	\(\varphi^{-1}\) reads the page back, turning coordinates into points. In these words, condition 1 in the
+	definition of a manifold says that \(M\) has an atlas.
 </p>
 
 <Example title="Six charts for the sphere">
@@ -401,8 +410,8 @@
 	<SphereCharts />
 	{#snippet caption()}
 		The six hemisphere charts of the sphere. The gold point lies in up to three of them (the coloured caps), and each of those flat maps
-		shows its coordinates. A point on the rim of a hemisphere is missing from that chart — every chart is an open set — but another
-		chart always picks it up. The readout shows the transition map between two charts that both contain the point.
+		shows its coordinates. A point on the rim of a hemisphere is missing from that chart, because the domain of a chart is
+		always open, but another chart always picks it up. The readout shows the transition map between two charts that both contain the point.
 	{/snippet}
 </Figure>
 
@@ -423,10 +432,10 @@
 \[ (u, v) \longmapsto \bigl(v,\ \sqrt{1 - u^2 - v^2}\,\bigr), \]
 
 <p>
-	defined on the half-disk where \(u > 0\) (the points that are in both hemispheres). Check it against Figure 2.4.3: the typical point has
-	northern coordinates \((0.50, -0.45)\), and \(\sqrt{1 - 0.25 - 0.2025} \approx 0.74\), so its eastern coordinates are
-	\((-0.45, 0.74)\), just as the eastern map shows. Being a composite of homeomorphisms, every transition map is a homeomorphism between
-	open subsets of \(\R^n\).
+	defined on the half-disk where \(u > 0\) (the points that are in both hemispheres). Check it against Figure 2.4.3. Press <em>A typical
+	point</em>: its northern coordinates are \((0.50, -0.45)\). Since \(\sqrt{1 - 0.25 - 0.2025} \approx 0.74\), its eastern coordinates
+	should be \((-0.45, 0.74)\), and that is what the eastern map shows. Being a composite of homeomorphisms, every transition map is a
+	homeomorphism between open subsets of \(\R^n\).
 </p>
 
 <Proposition title="One chart is not enough">
@@ -436,22 +445,26 @@
 <Proof>
 	<p>
 		Suppose \(\varphi\colon S^2 \to V\) were a homeomorphism onto an open subset \(V\) of the plane. The sphere is
-		<Term t="compact">compact</Term>, and a continuous image of a compact space is compact, so \(V\) is a compact subset of \(\R^2\),
-		which means it is closed and bounded. So \(V\) is a nonempty subset of the plane that is both open and closed. The plane is
-		<Term t="connected">connected</Term>, so its only such subset is the whole plane (<Ref to="topology/spaces" />). But the whole plane
-		is not bounded. This contradiction shows that no such \(\varphi\) exists.
+		<Term t="compact">compact</Term>, and a continuous image of a compact space is compact. So \(V\) is a compact subset of \(\R^2\),
+		which means that it is closed and bounded.
+	</p>
+	<p>
+		So \(V\) is open and closed at once, and it is not empty. But the plane is <Term t="connected">connected</Term>, and in a connected
+		space the only nonempty set of that kind is the whole space (<Ref to="topology/spaces" />). So \(V\) would have to be the whole plane,
+		which is not bounded. This contradiction shows that no such \(\varphi\) exists.
 	</p>
 </Proof>
 
 <p>
-	The same argument shows that no compact manifold of positive dimension fits on a single page. Every flat map of the whole Earth must
+	The same argument shows that no nonempty compact manifold of positive dimension fits on a single page. Every flat map of the whole Earth must
 	cheat somewhere; the Mercator projection, for instance, leaves out the two poles and cuts the globe open along a meridian.
 </p>
 
 <h3 id="stereographic">Stereographic projection: two charts are enough</h3>
 
 <p>
-	Six charts are more than we need. A classical construction, used since antiquity to draw maps of the stars, covers the sphere with two.
+	Six charts are more than we need. A classical construction, used since antiquity to draw maps of the stars (the plate of an astrolabe is
+	one of them), covers the sphere with two.
 	Start one dimension down, with the circle \(S^1 = \setb{(x, y)}{x^2 + y^2 = 1}\). Take the north pole \(N = (0, 1)\) and any other point \(P\)
 	of the circle, and draw the straight line through them. It meets the horizontal line \(y = 0\) at a single point, and the position of
 	that point is a number \(\varphi_N(P)\): the coordinate of \(P\) as seen from the north pole.
@@ -498,8 +511,9 @@
 
 <p>
 	a homeomorphism from \(S^2 \setminus \set{N}\) onto the whole plane. Projecting from the south pole gives
-	\(\varphi_S(x, y, z) = \bigl(x/(1 + z),\ y/(1 + z)\bigr)\), and a short calculation, like the one for the circle, shows that the
-	transition map is
+	\(\varphi_S(x, y, z) = \bigl(x/(1 + z),\ y/(1 + z)\bigr)\). To pass from one to the other, call the northern coordinates \((u, v)\). Since
+	\(x^2 + y^2 = 1 - z^2\), we have \(u^2 + v^2 = (1 - z^2)/(1 - z)^2 = (1 + z)/(1 - z)\). Dividing \(u\) and \(v\) by this number turns the
+	denominator \(1 - z\) into \(1 + z\). So the transition map is
 </p>
 
 \[ (u, v) \longmapsto \frac{(u, v)}{u^2 + v^2}, \]
@@ -525,7 +539,7 @@
 		A manifold has many atlases: six hemispheres, two stereographic projections, projections from any pair of opposite points, and
 		countless others. None of them is the “right” one. The definitions of manifold theory are arranged so that nothing important depends
 		on the choice of atlas, and checking this is a recurring theme: whenever we define something using charts, we must check that
-		another chart gives the same answer. Transition maps are exactly the tool for that check.
+		another chart gives the same answer. Transition maps are the tool for that check.
 	</p>
 </Remark>
 
@@ -565,15 +579,18 @@
 
 <p>
 	Could one point be a boundary point for one chart and an interior point for another? No, but the proof needs the same tool as
-	invariance of dimension, local homology (<Ref to="homology/exact-sequences" />): it detects a hole around an interior point that is
-	missing around a point on the edge of \(\mathbb H^n\). Granting this, a manifold in the earlier sense is exactly a manifold with
-	boundary whose boundary is empty. Some examples:
+	invariance of dimension, local homology (<Ref to="homology/exact-sequences" hash="local-homology" />): it detects a hole around an interior point that is
+	missing around a point on the edge of \(\mathbb H^n\). Granting this, a manifold in the earlier sense is the same thing as a manifold
+	with boundary whose boundary is empty. Some examples:
 </p>
 
 <ul>
 	<li>the interval \([0, 1]\) is a 1-manifold with boundary \(\partial [0, 1] = \set{0, 1}\), two points;</li>
 	<li>the closed disk has boundary \(\partial D^2 = S^1\), and the solid ball \(D^3\) has boundary \(\partial D^3 = S^2\);</li>
-	<li>the cylinder \(S^1 \times [0, 1]\) has two boundary circles, its top and bottom;</li>
+	<li>
+		the cylinder \(S^1 \times [0, 1]\), a drinking straw, has two boundary circles, its top and its bottom; a pair of trousers has three,
+		and a T-shirt four;
+	</li>
 	<li>
 		the Möbius band has <em>one</em> boundary circle: run your finger along its edge and you go twice around the band before coming
 		back (<Ref to="topology/gluing" />).
@@ -584,11 +601,17 @@
 	<p>
 		The boundary of an \(n\)-manifold with boundary is an \((n-1)\)-manifold with <em>no</em> boundary of its own:
 		\(\partial(\partial M) = \varnothing\). The rim of a disk is a circle, which has no endpoints; the surface of a ball is a sphere,
-		which has no edge. Keep this slogan in mind. In <Ref to="homology/chains" /> we build the boundary operator \(\partial\) of homology,
-		which sends a triangle to its three edges and an edge to its two endpoints, and its basic law \(\partial \circ \partial = 0\) is the
-		combinatorial echo of this fact.
+		which has no edge. Keep the slogan in mind. In <Ref to="homology/chains" /> we build the boundary operator \(\partial\) of homology,
+		which sends a triangle to its three edges and an edge to its two endpoints, and its basic law \(\partial \circ \partial = 0\) is this fact
+		again, told in triangles.
 	</p>
 </KeyIdea>
+
+<p>
+	The surface of the Earth has two good points for a traveller: you can never fall off an edge, and you can never get infinitely far from
+	home. In <Ref to="topology/gluing" /> we called such surfaces <em>closed</em>, and the word is used in every dimension. Closed manifolds are
+	the heroes of the rest of this chapter, and of <Ref to="cohomology/poincare-duality" />.
+</p>
 
 <Definition title="Closed manifold" id="def-closed-manifold">
 	<p>
@@ -605,25 +628,44 @@
 	</p>
 </Warning>
 
-<h2 id="smooth">Smooth manifolds and tangent spaces</h2>
+<h2 id="smooth">A side road: smooth manifolds and tangent spaces</h2>
 
 <p>
-	Topology cannot see corners: the surface of a cube and the round sphere are the same topological manifold. Calculus can. To speak of
-	velocities, derivatives and integrals on a manifold we must know which functions on it are smooth, and the definition of a topological
-	manifold does not tell us.
+	Topology cannot see corners: to it, the surface of a cube and the round sphere are the same manifold. Calculus can. To speak of
+	velocities and slopes on a manifold we must know which functions on it are smooth, and the definition of a topological manifold does not
+	tell us.
 </p>
 
 <p>
-	The natural idea is to declare a function \(f\colon M \to \R\) <em>smooth</em> if it is smooth in coordinates, that is, if
-	\(f \circ \varphi^{-1}\) is smooth for every chart \(\varphi\). Here “smooth” means infinitely differentiable: all partial derivatives
-	of all orders exist and are continuous. But there is a catch. If \(f\) looks smooth on one page of the atlas, does it look smooth on an
-	overlapping page \(\psi\)? On the second page,
+	This is a side road, and the only place in Part II that works with calculus. If you have met derivatives before, come along. If you have
+	not, you have two good choices. Walk through for the pictures and do not stop at the formulas, or go straight on to
+	<a href="#orientation">orientation</a> and come back another day: <Ref to="cohomology/differential-forms" /> teaches slopes and
+	derivatives from nothing. All that the rest of this chapter borrows from here is one picture, the flat
+	<em>tangent plane</em> that touches a surface at a point.
+</p>
+
+<p>
+	Two words are enough to set out with. The <em>derivative</em> of a moving point is its velocity: how fast it moves, and in which
+	direction. A map is <em>smooth</em> if it has no jumps, corners or kinks, however closely you look, so that such velocities always exist.
+	(In full: they exist, they have no jumps, corners or kinks themselves, and so on without end.)
+</p>
+
+<p>
+	Which functions \(f\colon M \to \R\) on a manifold should be called smooth? The natural idea is to look at \(f\) in coordinates: call it
+	smooth if \(f \circ \varphi^{-1}\) is smooth for every chart \(\varphi\). This is an ordinary function of \(n\) numbers, and smooth means
+	that all its partial derivatives, of all orders, exist and are continuous. (A <em>partial</em> derivative, written
+	\(\partial F/\partial x\), is the rate at which \(F\) changes when only \(x\) moves. The curly \(\partial\) is the same sign as in
+	\(\partial M\), but it does another job here: it has nothing to do with boundaries.)
+</p>
+
+<p>
+	There is a catch. If \(f\) looks smooth on one page of the atlas, does it look smooth on an overlapping page \(\psi\)? On the second page,
 </p>
 
 \[ f \circ \psi^{-1} = \bigl(f \circ \varphi^{-1}\bigr) \circ \bigl(\varphi \circ \psi^{-1}\bigr), \]
 
 <p>
-	and a composite of smooth maps is smooth (that is the chain rule). So the answer is yes, <em>provided the transition map
+	and a composite of smooth maps is smooth (the chain rule of calculus sees to that). So the answer is yes, <em>provided the transition map
 	\(\varphi \circ \psi^{-1}\) is itself smooth</em>. That is the condition we impose.
 </p>
 
@@ -639,12 +681,16 @@
 	<p>
 		The hemisphere transition maps, such as \((u, v) \mapsto \bigl(v, \sqrt{1 - u^2 - v^2}\bigr)\), are smooth on their domains,
 		because the square root is smooth wherever its argument is positive, and inside the open disk \(1 - u^2 - v^2 > 0\). The
-		stereographic transition map \((u, v) \mapsto (u, v)/(u^2 + v^2)\) is smooth away from the origin, which is exactly where it is
-		defined. Both atlases make the sphere a smooth manifold — the same one, in fact.
+		stereographic transition map \((u, v) \mapsto (u, v)/(u^2 + v^2)\) is smooth away from the origin, and the origin is not in its domain.
+		Both atlases make the sphere a smooth manifold, and in fact the same one.
 	</p>
 </Example>
 
-<p>Most smooth manifolds you will meet arrive as solution sets of equations, and there is a convenient test for those.</p>
+<p>
+	Most smooth manifolds you will meet arrive as solution sets of equations, and there is a convenient test for those. It uses the
+	<em>gradient</em> \(\nabla F\) (read “grad F”) of a function \(F\) of three numbers: the arrow whose coordinates are the three partial
+	derivatives. It points in the direction in which \(F\) grows fastest.
+</p>
 
 <Theorem title="Regular level sets" id="thm-level-sets">
 	<p>
@@ -657,21 +703,26 @@
 
 <p>
 	This is a form of the implicit function theorem from calculus. Near each point of the level set, the equation \(F = c\) can be solved
-	for one of the three coordinates as a smooth function of the other two, which presents the surface locally as a graph — and a graph is a
-	chart, as the northern hemisphere was. The sphere is the level set \(x^2 + y^2 + z^2 = 1\), and \(\nabla F = (2x, 2y, 2z)\) is
-	nonzero on it. The torus is the level set \(\bigl(\sqrt{x^2 + y^2} - R\bigr)^2 + z^2 = r^2\), with \(0 < r < R\): the points at
-	distance \(r\) from a circle of radius \(R\). Its left-hand side is smooth away from the \(z\)-axis, which the torus does not meet,
-	and its gradient has length \(2r\) at every point of the torus. The pretzel surfaces in the gallery at the end of this chapter were
-	drawn by the computer in the same way, as the level set \(F = 0\) of a function that blends several tori together.
+	for one of the three coordinates as a smooth function of the other two. So the surface is locally a graph, and a graph is a chart, as the
+	northern hemisphere was.
+</p>
+
+<p>
+	The sphere is the level set \(x^2 + y^2 + z^2 = 1\), and \(\nabla F = (2x, 2y, 2z)\) is nonzero on it. The torus is the level set
+	\(\bigl(\sqrt{x^2 + y^2} - R\bigr)^2 + z^2 = r^2\), with \(0 < r < R\): the points at distance \(r\) from a circle of radius \(R\). Its
+	left-hand side is smooth away from the \(z\)-axis, which the torus does not meet, and its gradient has length \(2r\) at every point of the
+	torus.
 </p>
 
 <Warning title="The cone, revisited">
 	<p>
-		The cone \(z = \sqrt{x^2 + y^2}\) is a topological manifold — vertical projection is a homeomorphism onto the plane — but as it sits
-		in \(\R^3\) it is not smooth at its tip, where there is no tangent plane. Smoothness is extra structure, not a topological property,
-		and it can behave strangely: some topological manifolds admit no smooth atlas at all, and in 1956 John Milnor discovered that the
-		seven-dimensional sphere carries several genuinely different smooth structures <Cite k="milnor1956" />. Surfaces are tame: every
-		surface admits a smooth structure, and it is essentially unique.
+		The cone \(z = \sqrt{x^2 + y^2}\) is a topological manifold, since vertical projection is a homeomorphism onto the plane. But as it
+		sits in \(\R^3\) it is not smooth at its tip, where there is no tangent plane.
+	</p>
+	<p>
+		Smoothness is extra structure, not a topological property, and it can behave strangely. Some topological manifolds admit no smooth
+		atlas at all, and in 1956 John Milnor discovered that the seven-dimensional sphere carries several genuinely different smooth
+		structures <Cite k="milnor1956" />. Surfaces are tame: every surface admits a smooth structure, and it is essentially unique.
 	</p>
 </Warning>
 
@@ -713,18 +764,20 @@
 	So every velocity is a combination of the two <em>coordinate velocities</em> \(\partial X/\partial u\) and \(\partial X/\partial v\),
 	and every combination occurs (take \(u(t) = u_0 + at\) and \(v(t) = v_0 + bt\)). Hence \(T_pM\) is the plane spanned by these two
 	vectors. They are linearly independent, since they are \((1, 0, \partial h/\partial u)\) and \((0, 1, \partial h/\partial v)\). Any other
-	smooth parametrization with independent coordinate velocities describes the same plane; the usual one of the torus is in the exercises.
+	smooth parametrisation with independent coordinate velocities describes the same plane; the usual one of the torus is in the exercises.
 </p>
 
 <Example title="Tangent planes of the sphere">
 	<p>
-		If \(\gamma(t)\) stays on the unit sphere, then \(\gamma(t) \cdot \gamma(t) = 1\) for all \(t\). Differentiate both sides:
-		\(2\,\gamma(t) \cdot \gamma'(t) = 0\), so at \(t = 0\), \(p \cdot \gamma'(0) = 0\). Every velocity at \(p\) is perpendicular to the
-		radius through \(p\), and in fact
+		The <em>dot product</em> of two arrows, \(v \cdot w = v_1w_1 + v_2w_2 + v_3w_3\), is \(0\) if and only if they are perpendicular, and
+		\(p \cdot p\) is the square of the length of \(p\). So if \(\gamma(t)\) stays on the unit sphere, then \(\gamma(t) \cdot \gamma(t) = 1\) for
+		all \(t\). Differentiate both sides: \(2\,\gamma(t) \cdot \gamma'(t) = 0\), so at \(t = 0\), \(p \cdot \gamma'(0) = 0\). Every velocity at
+		\(p\) is perpendicular to the radius through \(p\). The tangent plane therefore lies inside the plane of all arrows perpendicular to
+		\(p\). Both are planes through the origin, one inside the other, so they are equal:
 	</p>
-	\[ T_pS^2 = \setb{v \in \R^3}{v \cdot p = 0}, \]
+	\[ T_pS^2 = \setb{v \in \R^3}{v \cdot p = 0}. \]
 	<p>
-		the plane perpendicular to \(p\). At the north pole \(p = (0, 0, 1)\), the tangent plane is the horizontal plane
+		At the north pole \(p = (0, 0, 1)\), the tangent plane is the horizontal plane
 		\(\setb{(a, b, 0)}{a, b \in \R}\).
 	</p>
 </Example>
@@ -741,23 +794,38 @@
 
 <Remark title="Tangent vectors without a surrounding space">
 	<p>
-		Our definition used the surrounding \(\R^3\). For an abstract manifold, tangent vectors are defined intrinsically — for instance as
-		velocities of curves written in a chart, with the velocities in two charts identified by the derivative of the transition map. All the
-		standard definitions give an \(n\)-dimensional vector space \(T_pM\) at each point of an \(n\)-manifold. A smooth map
-		\(f\colon M \to N\) carries curves through \(p\) to curves through \(f(p)\), and so it carries velocities to velocities. The result is
-		a linear map \(df_p\colon T_pM \to T_{f(p)}N\), the <dfn>differential</dfn> of \(f\) at \(p\): the best linear approximation to
-		\(f\) near \(p\). It pushes vectors forward, which is why it is also written \(f_*\), with a lower star. Together, all the tangent
-		spaces form the <em>tangent bundle</em> \(TM\), which returns in <Ref to="cohomology/characteristic-classes" />; and differential
-		forms (<Ref to="cohomology/differential-forms" />) are devices that measure tangent vectors.
+		Our definition used the surrounding \(\R^3\). For an abstract manifold, tangent vectors are defined from the inside, for instance as
+		velocities of curves written in a chart, where the derivative of the transition map tells you which velocity in one chart is the same
+		as which velocity in another. All the standard definitions give an \(n\)-dimensional vector space \(T_pM\) at each point of an
+		\(n\)-manifold.
+	</p>
+	<p>
+		A smooth map \(f\colon M \to N\) carries curves through \(p\) to curves through \(f(p)\), and so it carries velocities to velocities. The
+		result is a linear map \(df_p\colon T_pM \to T_{f(p)}N\), the <dfn>differential</dfn> of \(f\) at \(p\): the best linear approximation to
+		\(f\) near \(p\). It pushes vectors forward, and so it is also written \(f_*\), with a lower star, as the rule of
+		<Ref to="prelude/reading-math" /> asks: subscripts push forward, superscripts pull back.
+	</p>
+	<p>
+		Together, all the tangent spaces form the <em>tangent bundle</em> \(TM\), which returns in
+		<Ref to="cohomology/characteristic-classes" />. The differential forms of <Ref to="cohomology/differential-forms" />, from which
+		<Ref to="cohomology/de-rham" /> is built, are devices that measure tangent vectors.
 	</p>
 </Remark>
 
 <h2 id="orientation">Orientation: which way is anticlockwise?</h2>
 
 <p>
-	Draw a small circle on a sheet of paper, with an arrow running anticlockwise. You can draw the same arrow at every point of the sheet,
-	consistently. Can you do the same on every surface? To answer, we first need to say precisely what a “sense of rotation” is, and linear
-	algebra does it with a single number: the <Term t="determinant">determinant</Term>.
+	Back on the main road. Draw a small circle on a sheet of paper, with an arrow running round it anticlockwise. You can draw the same
+	turning arrow at every point of the sheet, so that neighbouring arrows always agree. Can you do the same on every surface? The pilot of
+	<Ref to="topology/gluing" /> would say no. In Klein bottle mode the ship left through the top of the screen and came back through the
+	bottom as its own mirror image, with the rose stripe on the other wing. An arrow painted next to that stripe would have come home turning
+	the other way.
+</p>
+
+<p>
+	This is the question of <em>orientation</em>. Before we can take it to a surface we need a way to catch a sense of turning in a
+	calculation. Linear algebra does it with a single number, the <Term t="determinant">determinant</Term>
+	(<Ref to="foundations/linear-algebra" />).
 </p>
 
 <p>
@@ -785,9 +853,9 @@
 <Definition title="Orientation of a vector space" id="def-orientation">
 	<p>
 		Two ordered bases of \(\R^n\) have the <dfn>same orientation</dfn> if the matrix that changes one into the other has positive
-		determinant. This is an <Term t="equivalence-relation">equivalence relation</Term> with exactly two classes, and an
-		<dfn>orientation</dfn> of \(\R^n\) — or of any \(n\)-dimensional real vector space — is a choice of one of the two classes, whose
-		members are then called <em>positive</em>.
+		determinant. This is an <Term t="equivalence-relation">equivalence relation</Term> with exactly two classes. An
+		<dfn>orientation</dfn> of \(\R^n\), or of any \(n\)-dimensional real vector space, is a choice of one of the two classes, whose members
+		are then called <em>positive</em>.
 	</p>
 </Definition>
 
@@ -795,81 +863,109 @@
 	In \(\R^2\) the two classes are “anticlockwise” and “clockwise”; in \(\R^3\) they are “right-handed” and “left-handed”. Why is this an
 	equivalence relation? A basis is related to itself by the identity matrix, of determinant \(1 > 0\). If \(A\) changes the first basis
 	into the second, then \(A^{-1}\) changes the second into the first, and \(\det A^{-1} = 1/\det A\) has the same sign. If \(A\) and then
-	\(B\) are changes of basis, the composite \(BA\) has \(\det(BA) = \det B \cdot \det A\), positive when both are. Orientation is yet
-	another quotient: all the bases of a space, with everything forgotten except a sign.
+	\(B\) are changes of basis, the composite \(BA\) has \(\det(BA) = \det B \cdot \det A\), positive when both are. So orientation is a
+	quotient, the first of the book’s four ideas once more: take all the bases of a space, and forget everything about them except a sign.
 </p>
 
 <h3 id="orienting-surfaces">Orienting a surface</h3>
 
 <p>
-	An <dfn>orientation of a surface</dfn> is a choice of orientation of each tangent plane — a choice of “anticlockwise” at every point —
-	that varies continuously as the point moves. For a topological surface, which has no tangent planes, one instead chooses a sense of
-	rotation on each small disk, consistently where the disks overlap. For a manifold given by an atlas, the same idea becomes an
+	Now the turning arrows. An <dfn>orientation of a surface</dfn> is a choice of a small turning arrow at every point, such that
+	neighbouring arrows always agree. On a small disk it is clear what “agree” means: a small disk is a copy of a piece of the plane, so you
+	can slide one arrow to the place of the other inside the disk and see whether they turn the same way. An orientation passes this test on
+	every small disk of the surface. (In the next chapter surfaces are made of triangles, and there one arrow in each triangle will do.)
+</p>
+
+<p>
+	Two other ways of saying this will be useful later, and you may pass them by if you skipped the side road. On a smooth surface, a turning
+	arrow at \(p\) is an orientation of the tangent plane \(T_pM\) in the sense of the definition above, and “neighbouring arrows agree” means
+	that it varies continuously with \(p\). This version works in every dimension. For a manifold given by an atlas, the same idea becomes an
 	<dfn>oriented atlas</dfn>: one whose transition maps all have positive Jacobian determinant (the determinant of their matrix of partial
 	derivatives), so that “anticlockwise” on one page of the atlas means “anticlockwise” on every other <Cite k="lee2013" loc="Ch. 15" />.
 </p>
 
 <Definition title="Orientable" id="def-orientable">
 	<p>
-		A manifold is <dfn>orientable</dfn> if it admits an orientation, and <dfn>non-orientable</dfn> otherwise. A connected orientable
-		manifold has exactly two orientations.
+		A manifold is <dfn>orientable</dfn> if it has an orientation, and <dfn>non-orientable</dfn> otherwise. A connected orientable manifold
+		has exactly two orientations: reverse every arrow of one, and you have the other.
 	</p>
 </Definition>
 
 <p>
 	The plane is orientable: use the same “anticlockwise” everywhere. So is the sphere: at each point, call a rotation positive if it looks
-	anticlockwise to someone standing outside the sphere. The surprise is that not every surface is orientable.
+	anticlockwise to someone standing outside the sphere. But not every surface can be oriented, and you can find out by taking a walk.
 </p>
 
 <Figure num="2.4.9" title="A walk round a band" hint="Choose a band · play the walk, or drag the F along the band · drag elsewhere to turn">
 	<OrientationWalk />
 	{#snippet caption()}
-		A flat creature — the letter F with a turning arrow — walks once around the middle of a band, while a faint ghost stays at the start.
+		A flat creature, the letter F with a turning arrow, walks once around the middle of a band, while a faint ghost stays at the start.
 		On the cylinder it comes home unchanged. On the Möbius band it comes home as its own mirror image: the F is reversed and its arrow
 		turns the other way. A second lap undoes the reflection.
 	{/snippet}
 </Figure>
 
 <Proposition title="The Möbius band is not orientable">
-	<p>No continuous choice of “anticlockwise” exists on the Möbius band.</p>
+	<p>There is no way to choose an “anticlockwise” at every point of the Möbius band so that neighbouring points always agree.</p>
 </Proposition>
 
 <Proof>
 	<p>
-		Suppose we had chosen an orientation, and let the creature walk once around the central circle, carrying its arrow. At the start, its
-		arrow agrees with the chosen orientation. As it walks, its arrow and the orientation at its current position both vary continuously,
-		and there are only two possible orientations at each point, so they cannot drift apart without a jump. (Precisely: the set of moments
-		at which the two agree is both open and closed in the time interval, so by connectedness it is the whole interval.) Hence they still
-		agree when the creature arrives home. But the creature arrives home mirror-reversed, with its arrow turning the opposite way from the
-		arrow it set off with — and both arrows are supposed to agree with the single orientation chosen at the starting point. This is
-		impossible, so no orientation exists.
+		Suppose we had found such a choice, and painted it on the band as a turning arrow at every point. Let the creature walk once around the
+		central circle, carrying an arrow of its own, and at the start let its arrow agree with the painted one. As it walks, compare its arrow
+		with the one painted under its feet. There are only two ways to turn, and neither arrow ever changes with a jump, so the two cannot
+		drift apart. (Precisely: the set of moments at which the two agree is both open and closed in the time interval, so by connectedness it
+		is the whole interval.) Hence they still agree when the creature arrives home. But it arrives home mirror-reversed: its arrow now turns
+		the opposite way from the arrow it set off with, and the arrow painted at the starting point is the same as before. It cannot agree with
+		both. This is impossible, so no orientation exists.
 	</p>
 </Proof>
 
 <p>
-	A loop along which a traveller comes home mirror-reversed is called an <dfn>orientation-reversing loop</dfn>. If the loop does not
-	cross itself, a thin strip around it is a Möbius band. If it does, split it at a crossing into two shorter loops; one of the two must
-	reverse orientation, and after finitely many splittings we reach a loop without crossings. Conversely, on a connected surface on which no loop reverses
-	orientation, choose an orientation at one point and carry it along paths to every other point; two paths to the same point together
-	form a loop, which does not reverse orientation, so the result does not depend on the path, and we have built an orientation. This gives
-	a practical test.
+	A loop along which a traveller comes home mirror-reversed is called an <dfn>orientation-reversing loop</dfn>. If the loop does not cross
+	itself, take a thin strip of the surface along it. The strip closes up into one of the two bands of Figure 2.4.9, and it cannot be the
+	cylinder, for on a cylinder the creature comes home unchanged. So it is a Möbius band.
+</p>
+
+<p>
+	What if the loop does cross itself? Wiggle it a little, if need be, so that it crosses itself only finitely often, and split it at a
+	crossing into two shorter loops. If neither of them reversed orientation, the whole loop would not either. So one of the two does, and it
+	has fewer crossings than before. Go on like this, and after finitely many splittings you hold a reversing loop without any crossing, and
+	around it a Möbius band.
+</p>
+
+<p>
+	Now suppose that no loop reverses orientation, on a connected surface. Then the surface can be oriented. Choose a turning arrow at one
+	point and carry it along a path to any other. Could two paths to the same point deliver two different arrows? Together they form a loop,
+	and no loop reverses orientation. So the answer does not depend on the path, and we have drawn an arrow at every point of the surface.
+	(If the surface has several pieces, do this on each.) All this gives a practical test.
 </p>
 
 <Proposition title="The Möbius band test" id="prop-mobius-test">
 	<p>
-		A surface is non-orientable if and only if it contains an orientation-reversing loop — equivalently, if and only if it contains a
-		Möbius band.
+		A surface is non-orientable if and only if it contains an orientation-reversing loop, or, what comes to the same thing, if and only if
+		it contains a Möbius band.
 	</p>
 </Proposition>
 
 <h3 id="words">Reading orientability from a gluing word</h3>
 
 <p>
-	For surfaces made from a single polygon by an <Term t="edge-word">edge word</Term> (<Ref to="topology/gluing" />), orientability can be
-	read off the word. Orient the polygon anticlockwise. If a letter appears once as \(a\) and once as \(a^{-1}\), the two edges are glued
-	the way neighbouring floor tiles meet, and a creature crossing from one to the other keeps its orientation. If a letter appears twice
-	the <em>same</em> way round, as \(\dots a \dots a \dots\), then the strip of the polygon joining the two edges becomes a Möbius band
-	when they are glued.
+	For surfaces made from a single polygon by an <Term t="edge-word">edge word</Term> (<Ref to="topology/gluing" />), you can read
+	orientability off the word. Draw anticlockwise arrows all over the polygon, and let the creature walk out through one edge and in again
+	through its partner. Does its own arrow agree with those it finds there?
+</p>
+
+<p>
+	If a letter appears once as \(a\) and once as \(a^{-1}\), it does. Picture two square floor tiles side by side, and walk anticlockwise
+	round each. Along their common edge you walk up on the one tile and down on the other, so one of them reads \(a\) and the other
+	\(a^{-1}\). Edges marked \(a\) and \(a^{-1}\) are glued just as neighbouring tiles meet, and nothing happens to a creature that crosses.
+</p>
+
+<p>
+	If a letter appears twice the <em>same</em> way round, as in \(\dots a \dots a \dots\), the second edge is glued on with a flip, and the
+	creature comes back in as its own mirror image. The strip of the polygon that joins the two edges has become a Möbius band. (A walk can
+	always be nudged off the corners of the polygon, so the edges are all we need to check.)
 </p>
 
 <Proposition title="The word test" id="prop-word-test">
@@ -887,22 +983,25 @@
 <KeyIdea title="The torus and the Klein bottle are different">
 	<p>
 		Orientability is a topological property: a homeomorphism carries Möbius bands to Möbius bands. The Klein bottle contains a Möbius
-		band and the torus does not, so they are not homeomorphic — even though both are made from one square, both have Euler characteristic
-		\(0\) (<Ref to="topology/euler-characteristic" />) and, as <Ref to="homology/homology-groups" /> will show, both have the same
-		homology mod 2. That the torus contains no Möbius band <em>anywhere</em>, and not just none that we have spotted, is guaranteed by
-		its orientation: the anticlockwise arrows drawn on the square survive the gluing \(aba^{-1}b^{-1}\). A second proof comes from homology
-		over the integers in <Ref to="homology/computing" />, where the top homology group of the torus is \(\Z\) and that of the Klein
-		bottle is \(0\).
+		band and the torus does not, so they are not homeomorphic, even though both are made from one square, and corners − edges + faces is
+		\(0\) for both (<Ref to="topology/gluing" />).
 	</p>
 </KeyIdea>
+
+<p>
+	How can we be sure that the torus contains no Möbius band <em>anywhere</em>, and not just none that we have spotted? Its orientation is the
+	guarantee: the anticlockwise arrows drawn on the square survive the gluing \(aba^{-1}b^{-1}\), and where all the arrows agree no creature
+	can come home reversed. Remember this pair of surfaces. They will give homology its first hard test
+	(<Ref to="homology/homology-groups" />).
+</p>
 
 <h3 id="sides">One-sided surfaces, and the space around them</h3>
 
 <p>
 	In <Ref to="topology/gluing" /> the Möbius band was called <em>one-sided</em>: an ant walking along it reaches the back of its starting
-	point without crossing the edge. Sidedness is a property of a surface sitting in a surrounding space, which supplies the “back”;
-	orientability belongs to the surface alone — the creature in Figure 2.4.9 never leaves the band. For surfaces in ordinary space the two
-	notions agree: a surface in \(\R^3\) is two-sided exactly when it is orientable. And closed surfaces in space have no choice.
+	point without crossing the edge. Sidedness is a property of a surface sitting in a surrounding space, which supplies the “back”.
+	Orientability belongs to the surface alone: the creature in Figure 2.4.9 never leaves the band. For surfaces in ordinary space the two
+	notions agree: a surface in \(\R^3\) is two-sided if and only if it is orientable. And closed surfaces in space have no choice.
 </p>
 
 <Theorem label="Theorem (Jordan–Brouwer separation)" id="thm-jordan-brouwer">
@@ -913,13 +1012,23 @@
 </Theorem>
 
 <p>
-	Its one-dimension-lower cousin, the Jordan curve theorem, appears in <Ref to="homology/invariance" />, and both can be proved with
-	homology <Cite k="hatcher2002" loc="§2.B and §3.3" />. The consequence is striking: the Klein bottle and the projective plane cannot be built in ordinary space without passing
-	through themselves. Every glass Klein bottle you have seen is an <Term t="immersion">immersion</Term>, with a circle along which the
-	surface crosses itself, and <Term t="boys-surface">Boy’s surface</Term> is an immersion of the projective plane. With a fourth
-	dimension to move in, the crossings can be avoided: the Klein bottle embeds in \(\R^4\). Hassler Whitney proved in 1944 that every
-	smooth \(n\)-manifold can be embedded in \(\R^{2n}\) — so every surface fits in \(\R^4\) — and immersed in \(\R^{2n-1}\) when
-	\(n \ge 2\) <Cite k="whitney1944a,whitney1944b" />. The definition of a manifold never needed a surrounding space; Whitney’s theorem says that one can always be found.
+	One dimension lower stands its famous cousin, the Jordan curve theorem, which we meet in <Ref to="homology/invariance" />. Both can be
+	proved with homology <Cite k="hatcher2002" loc="§2.B and §3.3" />.
+</p>
+
+<p>
+	In <Ref to="topology/gluing" /> you took the first half of this theorem on trust, and an ant did the rest: she showed that the Klein bottle
+	and the projective plane cannot be built in ordinary space without passing through themselves. Now the reason fits in one line. They are
+	closed, and they are not orientable. (A Möbius band alone is not closed, and it has no such trouble.) Every glass Klein bottle you have
+	seen is an <Term t="immersion">immersion</Term>, with a circle along which the surface crosses itself, and
+	<Term t="boys-surface">Boy’s surface</Term> is an immersion of the projective plane.
+</p>
+
+<p>
+	With a fourth dimension to move in, the crossings can be avoided: the Klein bottle embeds in \(\R^4\). Hassler Whitney proved in 1944 that
+	every smooth \(n\)-manifold can be embedded in \(\R^{2n}\), so every surface fits in \(\R^4\), and that it can be immersed in
+	\(\R^{2n-1}\) when \(n \ge 2\) <Cite k="whitney1944a,whitney1944b" />. The definition of a manifold never asked for a surrounding space.
+	Whitney’s theorem says that one can always be found.
 </p>
 
 <h2 id="connected-sum">Connected sums: building surfaces like Lego</h2>
@@ -931,7 +1040,7 @@
 <Definition title="Connected sum" id="def-connected-sum">
 	<p>
 		Let \(M\) and \(N\) be connected surfaces. Cut a small open disk out of each (the inside of a little closed disk lying in a chart),
-		leaving two surfaces with one boundary circle each. Glue the two boundary circles together by a homeomorphism. The result is the
+		leaving two surfaces with one new boundary circle each. Glue these two circles together by a homeomorphism. The result is the
 		<dfn>connected sum</dfn> \(M \mathbin{\#} N\), read “\(M\) connect \(N\)”.
 	</p>
 </Definition>
@@ -947,7 +1056,8 @@
 </Figure>
 
 <p>
-	It takes some work to show that the result does not depend on where the disks are cut or how the circles are glued, so that
+	Like every gluing, a connected sum is a quotient: two surfaces, with the points of one circle declared equal to the points of another. It
+	takes some work to show that the result does not depend on where the disks are cut or how the circles are glued, so that
 	\(M \mathbin{\#} N\) is well defined up to homeomorphism. Granting that, connected sum behaves very much like addition.
 </p>
 
@@ -966,25 +1076,31 @@
 	</li>
 	<li>
 		Adding a projective plane adds a <Term t="cross-cap">cross-cap</Term>. The projective plane with a disk removed is a Möbius band, so
-		\(M \mathbin{\#} \RP^2\) is \(M\) with a disk cut out and a Möbius band sewn into the hole along its single edge.
+		\(M \mathbin{\#} \RP^2\) is \(M\) with a disk cut out and a Möbius band sewn into the hole along its single edge. A creature that walks
+		once through a cross-cap comes home as its own mirror image.
 	</li>
 </ul>
 
 <p>
-	For surfaces glued from polygons, connected sum could not be simpler: write one edge word after the other. Cut the disk out of each
-	polygon right at a corner. The corner opens up, and the rim of the hole becomes one new edge between its two halves. Now glue the two
-	polygons along their new edges: what is left is a single polygon, on which the two old words follow each other. So
-	\(T^2 \mathbin{\#} T^2\) has the word \(aba^{-1}b^{-1}\,cdc^{-1}d^{-1}\), the octagon of <Ref to="topology/gluing" />, and
-	\(\RP^2 \mathbin{\#} \RP^2\) has the word \(aabb\).
+	For surfaces glued from polygons, connected sum could not be simpler: write one edge word after the other. To see why, cut the disk out of
+	each polygon right at a corner. The corner opens up, and the rim of the hole becomes one new edge between its two halves. Now glue the two
+	polygons along their new edges. What is left is a single polygon, on which the two old words follow each other.
+</p>
+
+<p>
+	Try it on two copies of the word \(aa\), a polygon with only two edges. Call the edges of the second copy \(b\), to keep them apart.
+	Opening a corner of the first gives a three-sided piece with the word \(aax\), where \(x\) is the rim of the hole; the second gives
+	\(x^{-1}bb\). Glue along \(x\), and round the outside you read \(aabb\). That is \(\RP^2 \mathbin{\#} \RP^2\). In the same way
+	\(T^2 \mathbin{\#} T^2\) has the word \(aba^{-1}b^{-1}\,cdc^{-1}d^{-1}\), the octagon of <Ref to="topology/gluing" />.
 </p>
 
 <Example title="Two projective planes make a Klein bottle">
 	<p>
-		By the last item, \(\RP^2 \mathbin{\#} \RP^2\) is two Möbius bands glued along their boundary circles. And that is the Klein bottle.
-		On its gluing square, draw two lines from one twisted edge to the other, placed symmetrically about the middle. Together they make one
-		circle, and the bottle falls apart along it into two pieces: the middle strip, and the two outer strips, which join up across the
-		straight gluing. Each piece is a strip whose ends are glued with a twist, a Möbius band. (This was an exercise in
-		<Ref to="topology/gluing" hash="ex-two-mobius" />.) So \(K \cong \RP^2 \mathbin{\#} \RP^2\).
+		We have just seen that a projective plane with a disk removed is a Möbius band. So \(\RP^2 \mathbin{\#} \RP^2\) is two Möbius bands glued
+		along their boundary circles. And that is the Klein bottle. On its gluing square, draw two lines from one twisted edge to the other, placed
+		symmetrically about the middle. Together they make one circle, and the bottle falls apart along it into two pieces: the middle strip, and the
+		two outer strips, which join up across the straight gluing. Each piece is a strip whose ends are glued with a twist, a Möbius band. (This was
+		an exercise in <Ref to="topology/gluing" hash="ex-two-mobius" />.) So \(K \cong \RP^2 \mathbin{\#} \RP^2\).
 	</p>
 </Example>
 
@@ -997,11 +1113,23 @@
 
 <p>
 	Both this theorem and the example before it can be proved with scissors and glue. Take a polygon whose edges are glued in pairs, cut it
-	in two along a line between two corners, and glue the pieces together again along some other pair of edges. The surface has not
-	changed, only the way it is cut open; but the edge word has. If a letter \(x\) appears twice the same way round, one such move brings
-	its two copies together. Write the word as \(x\,A\,x\,B\), where \(A\) and \(B\) stand for the letters in between, and cut from the tip of the first
-	arrow \(x\) to the tip of the second. Turn one piece over, glue along \(x\), and the new word is \(c\,c\,B\,A^{-1}\), where \(c\) is the
-	cut and \(A^{-1}\) is \(A\) read backwards with every arrow reversed: a cross-cap, followed by everything else.
+	in two along a line between two corners, and glue the pieces together again along some other pair of edges. The surface has not changed,
+	only the way it is cut open. But the edge word has.
+</p>
+
+<p>
+	Follow the first story of Figure 2.4.11 as you read. In the word \(abab^{-1}\) of the Klein bottle, the letter \(a\) appears twice the same
+	way round. Cut from the tip of the first arrow \(a\) to the tip of the second, and call the cut \(c\). Turn one piece over and glue it
+	back along \(a\). Both copies of \(a\) have disappeared inside the polygon, and round its rim you now read \(b^{-1}b^{-1}cc\): two
+	cross-caps.
+</p>
+
+<p>
+	The move works for any letter \(x\) that appears twice the same way round. Write the word as \(x\,A\,x\,B\), where \(A\) and \(B\) stand
+	for the letters in between. Cut from the tip of the first \(x\) to the tip of the second, turn one piece over, glue along \(x\), and the new
+	word is \(c\,c\,B\,A^{-1}\), where \(A^{-1}\) is \(A\) read backwards with every arrow reversed: a cross-cap, followed by everything else.
+	(For the Klein bottle, \(x = a\), \(A = b\) and \(B = b^{-1}\), and the word comes out as \(ccb^{-1}b^{-1}\), the same one read from another
+	corner.)
 </p>
 
 <Figure num="2.4.11" title="Cut, turn over, glue" hint="Step through, or press play · choose a surface">
@@ -1023,9 +1151,9 @@
 
 <Remark title="Euler characteristic almost adds">
 	<p>
-		Cutting a disk out of each surface and gluing along a circle changes the
-		<Term t="euler-characteristic">Euler characteristic</Term> in a simple way:
-		\(\chi(M \mathbin{\#} N) = \chi(M) + \chi(N) - 2\). The proof, by counting vertices, edges and faces, is in
+		You have met the <Term t="euler-characteristic">Euler characteristic</Term> \(\chi\), the count corners − edges + faces. Cutting a
+		disk out of each surface and gluing along a circle changes it in a simple way:
+		\(\chi(M \mathbin{\#} N) = \chi(M) + \chi(N) - 2\). The proof, by careful counting, is in
 		<Ref to="topology/euler-characteristic" />. For example \(\chi(\Sigma_2) = 0 + 0 - 2 = -2\).
 	</p>
 </Remark>
@@ -1033,8 +1161,8 @@
 <h2 id="classification">The classification of closed surfaces</h2>
 
 <p>
-	We can now state the theorem promised in <Ref to="topology/gluing" />. It says that the closed surfaces we already know are all the
-	closed surfaces there are.
+	We can now state the theorem promised in <Ref to="topology/gluing" />. It says that there is nothing to add: the closed surfaces we
+	already know are all the closed surfaces there are.
 </p>
 
 <Theorem title="Classification of closed surfaces" id="thm-classification">
@@ -1067,6 +1195,12 @@
 	{/snippet}
 </Figure>
 
+<p>
+	Here is the whole list on one page. The column \(\chi\) is the count corners − edges + faces of the edge word, as in
+	<Ref to="topology/gluing" />. The last column is a preview. \(H_1\) (read “H one”) is the first homology group, the prize of Part III. For
+	now, notice only that no two surfaces of the list have the same one.
+</p>
+
 <div class="table-wrap">
 	<table>
 		<thead>
@@ -1086,15 +1220,17 @@
 <p>
 	Why “exactly one”? Two different surfaces in the list are never homeomorphic: orientability separates the two families, and within
 	each family the Euler characteristic, \(2 - 2g\) or \(2 - k\), pins down the number of handles or cross-caps
-	(<Ref to="topology/euler-characteristic" />). The last column of the table, computed with homology in <Ref to="homology/computing" />,
-	separates them too: homology alone recovers the whole classification.
+	(<Ref to="topology/euler-characteristic" />). The last column of the table separates them too. We shall compute the groups of the torus, the
+	Klein bottle and the projective plane in <Ref to="homology/computing" />, and all the others in <Ref to="homology/exact-sequences" />. Homology alone
+	recovers the whole classification.
 </p>
 
 <Remark title="How the proof goes">
 	<ol>
 		<li>
 			<strong>Triangulate.</strong> Cut the surface into triangles that meet edge to edge. That every surface can be triangulated was
-			proved by Tibor Radó in 1925; it is the hard, analytic step. For surfaces given by gluing diagrams it comes for free.
+			proved by Tibor Radó in 1925. This is the hard step. (For surfaces given by gluing diagrams it is no trouble at all: draw triangles in
+			the polygon.)
 		</li>
 		<li>
 			<strong>Make one polygon.</strong> Glue the triangles together one at a time, each along a single edge, so that the growing
@@ -1109,7 +1245,7 @@
 		<li><strong>Read off the answer.</strong> The final word is one of the normal forms in the theorem.</li>
 	</ol>
 	<p>
-		John Conway found a slicker argument, the “ZIP proof”, in which a surface is assembled from disks joined by zips. He asked that it
+		John Conway found a shorter way, the “ZIP proof”, in which a surface is assembled from disks joined by zips. He asked that it
 		always be called by that name, “otherwise there’s a real danger that its origin would be lost, since everyone who hears it
 		immediately regards it as the obvious proof” <Cite k="francis-weeks1999" />. The write-up by Francis and Weeks is short and full
 		of pictures; <Cite k="gallier-xu2013" text /> give the classical proof in full.
@@ -1118,37 +1254,45 @@
 
 <History title="From Möbius to Conway" people="dyck">
 	<p>
-		Surfaces were classified long before the definition was settled. In the 1860s August Möbius and Camille Jordan independently
-		classified the closed orientable surfaces; Walther von Dyck added the non-orientable ones in 1888, proving the theorem that bears
-		his name along the way <Cite k="dyck1888" />. Dyck, a painter’s son and once Klein’s assistant, had already been the first to study
-		groups systematically by generators and relations, and later helped found the Deutsches Museum in Munich. None of these
-		classifiers had a definition of “surface” to work with. Max Dehn and Poul Heegaard gave a far more careful proof in 1907, Henry
-		Brahana the first fully rigorous one in 1921, for surfaces built from polygons, and Radó’s triangulation theorem closed the last gap in 1925 <Cite k="gallier-xu2013" />. Around 1992 John Conway found
-		the ZIP proof — the name stands for “zero irrelevancy proof” <Cite k="francis-weeks1999" />.
+		August Möbius and Camille Jordan, working independently, classified the closed orientable surfaces in the 1860s. Walther von Dyck added
+		the non-orientable ones in 1888, and proved the theorem that bears his name along the way <Cite k="dyck1888" />. Dyck, a painter’s son
+		and once Klein’s assistant, had already been the first to study groups systematically by generators and relations. Later he helped to
+		found the Deutsches Museum in Munich.
+	</p>
+	<p>
+		The gaps closed slowly. Max Dehn and Poul Heegaard gave a far more careful proof in 1907, and Henry Brahana the first fully rigorous
+		one in 1921, for surfaces built from polygons. Radó’s theorem on triangulations did the rest in 1925 <Cite k="gallier-xu2013" />.
+		Around 1992 John Conway found the ZIP proof; the name stands for “zero irrelevancy proof” <Cite k="francis-weeks1999" />. And the men
+		who began it all, Möbius, Jordan and Dyck, had no definition of “surface” to work with.
 	</p>
 </History>
 
 <h3 id="higher-dimensions">Higher dimensions</h3>
 
 <p>
-	Closed curves are easy: every connected one is a circle. Closed surfaces are decided by two pieces of data. In dimension three the
-	story is far harder, and the first question anyone asked about it became the most famous problem in topology.
+	Closed curves are easy: every connected one is a circle. Closed surfaces are decided by two pieces of data, orientability and the Euler
+	characteristic. In dimension three the story is far harder, and the first question anyone asked about it became the most famous problem in
+	topology.
 </p>
 
 <Conjecture k="poincare-conjecture">
 	<p>
-		A loop that can be shrunk to a point is the subject of <Ref to="topology/homotopy" />, where a space with this property is
-		called <Term t="simply-connected">simply connected</Term>. Among closed surfaces, only the sphere is simply connected; the
+		In <Ref to="topology/homotopy" /> we shrank loops to points, and a connected space in which every loop can be shrunk was called
+		<Term t="simply-connected">simply connected</Term>. Among closed surfaces, only the sphere is simply connected; the
 		conjecture says the same is true one dimension up. Perelman proved it on the way to something larger, William Thurston’s
 		description of all closed 3-manifolds by pieces with a geometry of their own <Cite k="perelman2003" />.
 	</p>
 </Conjecture>
 
 <p>
-	In dimension four no complete list is possible, in a precise sense: in 1958 A. A. Markov proved that no algorithm can decide whether
-	two given closed 4-manifolds are homeomorphic <Cite k="markov1958" />. Poincaré’s question has a sharper version, which asks for more
-	than a homeomorphism, and in dimension four that version resisted for more than half a century. In December 2026 an answer was
-	claimed; experts are still checking it.
+	In dimension four no classification like ours is possible. In 1958 A. A. Markov proved that no algorithm can decide whether two given
+	closed 4-manifolds are homeomorphic <Cite k="markov1958" />. A list would be of little use to us, because we could not always find our
+	manifold on it.
+</p>
+
+<p>
+	Poincaré’s question has a sharper version, which asks for more than a homeomorphism, and in dimension four that version resisted for
+	more than half a century. In December 2026 an answer was claimed; experts are still checking it.
 </p>
 
 <Conjecture k="smooth-poincare-4">
@@ -1159,7 +1303,10 @@
 </Conjecture>
 
 <p>
-	Algebraic topology was invented to bring order to this zoo, and homology is its first and most useful tool.
+	Homology is the tool that was invented to bring order to this zoo. But homology counts, and a surface has infinitely many points. The proof
+	of the classification has already shown us the way out: cut the surface into triangles. A finite collection
+	of triangles can be written down as a list, and with a list you can calculate. So the next chapter,
+	<Ref to="topology/simplicial-complexes" />, rebuilds our surfaces from a handful of triangles, few enough to write on a napkin.
 </p>
 
 <h2 id="exercises">Exercises</h2>
@@ -1201,15 +1348,19 @@
 
 <Exercise level={2} title="No compact manifold fits on one page">
 	<p>
-		Show that a nonempty compact manifold of dimension \(n \ge 1\) cannot be covered by a single chart. Is the same true of the open
-		disk?
+		The proof that the sphere does not fit on one page works, word for word, for every nonempty compact manifold of dimension \(n \ge 1\).
+		And yet the open disk does fit on one page, and so does a single point, a manifold of dimension 0. Which step of the proof fails for
+		the open disk? Which step fails for the point?
 	</p>
 	{#snippet solution()}
 		<p>
-			Suppose \(\varphi\colon M \to V\) is a homeomorphism onto an open subset \(V\) of \(\R^n\). As \(M\) is compact, so is \(V\), hence
-			\(V\) is closed and bounded. Then \(V\) is nonempty, open and closed in the connected space \(\R^n\), so \(V = \R^n\), which is not
-			bounded (here \(n \ge 1\) is used: \(\R^0\) is a single point, and is bounded). Contradiction. The open disk is not compact, and one
-			chart does cover it: the identity map onto itself, an open subset of \(\R^2\).
+			The open disk is an open subset of \(\R^2\) already, so the map that leaves every point where it is will do as its one chart. The
+			proof fails at the first step: the disk is not compact, so nothing forces its image \(V\) to be closed.
+		</p>
+		<p>
+			The point is compact, and its image \(V\) in \(\R^0\) is nonempty, open and closed, so \(V\) is the whole of \(\R^0\). So far
+			everything works. But \(\R^0\) is itself a single point, and that <em>is</em> bounded. There is no contradiction at the last step. For
+			\(n \ge 1\) the space \(\R^n\) is not bounded, and there the proof uses the dimension.
 		</p>
 	{/snippet}
 </Exercise>
@@ -1231,7 +1382,7 @@
 
 <Exercise level={2} title="A tangent plane of the torus">
 	<p>
-		The torus can be parametrized by
+		(For readers who know partial derivatives.) The torus can be parametrised by
 		\(X(u, v) = \bigl((R + r\cos v)\cos u,\ (R + r\cos v)\sin u,\ r\sin v\bigr)\) with \(0 < r < R\). Compute the coordinate
 		velocities \(\partial X/\partial u\) and \(\partial X/\partial v\) at \((u, v) = (0, 0)\), and describe the tangent plane at the
 		point \(p = X(0, 0) = (R + r, 0, 0)\).
@@ -1271,8 +1422,8 @@
 			By induction on \(g\): \(\chi(\Sigma_1) = 0 = 2 - 2\), and
 			\(\chi(\Sigma_{g+1}) = \chi(\Sigma_g \mathbin{\#} T^2) = (2 - 2g) + 0 - 2 = 2 - 2(g + 1)\). Likewise \(\chi(N_1) = 1 = 2 - 1\) and
 			\(\chi(N_{k+1}) = (2 - k) + 1 - 2 = 2 - (k + 1)\). For Dyck’s theorem, \(\chi(T^2 \mathbin{\#} \RP^2) = 0 + 1 - 2 = -1\) and
-			\(\chi(N_3) = 2 - 3 = -1\). (Equal Euler characteristics alone prove nothing — the torus and the Klein bottle share one too. With the fact that both sides
-			are non-orientable, the classification confirms Dyck’s theorem; but that is a consistency check, not a proof, since the proof of the
+			\(\chi(N_3) = 2 - 3 = -1\). (Equal Euler characteristics alone prove nothing: the torus and the Klein bottle share one too. Both sides are
+			also non-orientable, so the classification confirms Dyck’s theorem. But that is a check, not a proof, since the proof of the
 			classification uses Dyck’s theorem.)
 		</p>
 	{/snippet}
@@ -1280,9 +1431,9 @@
 
 <Exercise level={3} title="Orienting the hemisphere atlas">
 	<p>
-		Take the northern chart \((x, y, z) \mapsto (x, y)\) on \(z > 0\), the eastern chart \((x, y, z) \mapsto (y, z)\) on \(x > 0\), and
-		the chart \((x, y, z) \mapsto (x, z)\) on \(y > 0\). Compute the Jacobian determinants of the transition maps from the northern chart
-		to the other two. Is the six-chart atlas oriented as it stands? If not, how can you repair it?
+		(For readers who know partial derivatives.) Take the northern chart \((x, y, z) \mapsto (x, y)\) on \(z > 0\), the eastern chart
+		\((x, y, z) \mapsto (y, z)\) on \(x > 0\), and the chart \((x, y, z) \mapsto (x, z)\) on \(y > 0\). Compute the Jacobian determinants of the
+		transition maps from the northern chart to the other two. Is the six-chart atlas oriented as it stands? If not, how can you repair it?
 	</p>
 	{#snippet hint()}
 		<p>
@@ -1308,8 +1459,8 @@
 <Recap>
 	<ul>
 		<li>
-			An \(n\)-manifold is a Hausdorff, second countable space in which every point has a neighbourhood homeomorphic to \(\R^n\) — or,
-			equivalently, to an open ball or an open subset of \(\R^n\). Its dimension is well defined (invariance of dimension).
+			An \(n\)-manifold is a Hausdorff, second countable space in which every point has a neighbourhood homeomorphic to \(\R^n\) (or,
+			equivalently, to an open ball or an open subset of \(\R^n\)). Its dimension is well defined (invariance of dimension).
 		</li>
 		<li>
 			Points that are not manifold points, such as the crossing of a figure eight or the tip of a double cone, can be detected by
@@ -1325,14 +1476,17 @@
 			\varnothing\). A closed manifold is compact with empty boundary.
 		</li>
 		<li>
-			A smooth manifold has smooth transition maps; level sets with nonzero gradient are smooth. The tangent space \(T_pM\) is the
-			vector space of velocities of curves through \(p\), and a smooth map pushes tangent vectors forward by its differential.
+			The side road: a smooth manifold has smooth transition maps; level sets with nonzero gradient are smooth. The tangent space
+			\(T_pM\) is the vector space of velocities of curves through \(p\), and a smooth map pushes tangent vectors forward by its
+			differential.
 		</li>
 		<li>
-			An orientation of a vector space is a class of ordered bases up to positive determinant; an orientation of a manifold is a
-			continuous choice of these. A surface is non-orientable if and only if it contains a Möbius band; for one-polygon words, if and only
-			if some letter appears twice with the same exponent. Closed surfaces in \(\R^3\) are orientable, so the Klein bottle and
-			\(\RP^2\) only immerse there; they embed in \(\R^4\).
+			An orientation of a surface is a turning arrow at every point, with all neighbours agreeing. For a vector space it is one of the two
+			classes of ordered bases; two bases are in the same class if the matrix between them has positive determinant. A surface is non-orientable
+			if and only if it contains a Möbius band; for one-polygon words, if and only if some letter appears twice with the same exponent.
+		</li>
+		<li>
+			Closed surfaces in \(\R^3\) are orientable, so the Klein bottle and \(\RP^2\) can only be immersed there. In \(\R^4\) they fit.
 		</li>
 		<li>
 			Connected sum: \(S^2\) is the zero, \(T^2\) adds a handle, \(\RP^2\) adds a cross-cap; \(\RP^2 \mathbin{\#} \RP^2 \cong K\) and
@@ -1340,7 +1494,7 @@
 		</li>
 		<li>
 			Classification: every closed connected surface is exactly one of \(S^2\), \(\Sigma_g\) or \(N_k\), told apart by orientability
-			and Euler characteristic — and, as we will see, by homology.
+			and Euler characteristic, and, as we shall see, by homology.
 		</li>
 	</ul>
 </Recap>

@@ -77,7 +77,7 @@
 		maxHeight={380}
 		label={t(
 			'Two draggable arrows u and v from the origin, the parallelogram they span with a letter F drawn in it, and a curved arrow turning from u to v',
-			'دو پیکان u و v که از مبدأ بیرون می‌آیند و می‌شود آن‌ها را کشید، متوازی‌الاضلاعی که می‌سازند با حرف F در آن، و پیکانی خمیده که از u به سوی v می‌چرخد'
+			'دو پیکانِ u و v که از مبدأ شروع می‌شوند و می‌شود نوکشان را کشید، متوازی‌الاضلاعی که می‌سازند و حرف F داخلش، و پیکانی خمیده که از u به طرفِ v می‌چرخد'
 		)}
 	>
 		{#each cols as k (k)}<line x1={X(k)} y1="0" x2={X(k)} y2={VH} class="grid" />{/each}
@@ -91,13 +91,13 @@
 		{/if}
 		<line x1={X(0)} y1={Y(0)} x2={X(u[0])} y2={Y(u[1])} class="vec gold" />
 		<line x1={X(0)} y1={Y(0)} x2={X(v[0])} y2={Y(v[1])} class="vec teal" />
-		<Handle x={X(u[0])} y={Y(u[1])} r={8} label={t('The tip of u', 'سرِ بردار u')} valuetext={`(${f(u[0])}, ${f(u[1])})`} ondrag={drag('u')} onkey={key('u')} />
+		<Handle x={X(u[0])} y={Y(u[1])} r={8} label={t('The tip of u', 'نوکِ بردار u')} valuetext={`(${f(u[0])}, ${f(u[1])})`} ondrag={drag('u')} onkey={key('u')} />
 		<Handle
 			x={X(v[0])}
 			y={Y(v[1])}
 			r={8}
 			color="var(--teal)"
-			label={t('The tip of v', 'سرِ بردار v')}
+			label={t('The tip of v', 'نوکِ بردار v')}
 			valuetext={`(${f(v[0])}, ${f(v[1])})`}
 			ondrag={drag('v')}
 			onkey={key('v')}
@@ -111,19 +111,19 @@
 		</span>
 		<span class="verdict">
 			{#if kind === 'pos'}
-				{#if isFa()}چرخش از \(u\) به \(v\) پادساعتگرد است: پایه‌ای <strong>مثبت</strong>.{:else}From \(u\) to \(v\) is anticlockwise: a <strong>positive</strong> basis.{/if}
+				{#if isFa()}از \(u\) به \(v\) پادساعتگرد می‌چرخیم: پایهٔ <strong>مثبت</strong>.{:else}From \(u\) to \(v\) is anticlockwise: a <strong>positive</strong> basis.{/if}
 			{:else if kind === 'neg'}
-				{#if isFa()}چرخش از \(u\) به \(v\) ساعتگرد است: پایه‌ای <strong>منفی</strong>، و F آینه‌ای شده است.{:else}From \(u\) to \(v\) is clockwise: a <strong>negative</strong> basis, and the F is mirrored.{/if}
+				{#if isFa()}از \(u\) به \(v\) ساعتگرد می‌چرخیم: پایهٔ <strong>منفی</strong>، و F آینه‌ای شده است.{:else}From \(u\) to \(v\) is clockwise: a <strong>negative</strong> basis, and the F is mirrored.{/if}
 			{:else}
-				{#if isFa()}\(u\) و \(v\) روی یک خط‌اند: پایه نیستند و جهتی ندارند.{:else}\(u\) and \(v\) lie on one line: they are not a basis, and have no orientation.{/if}
+				{#if isFa()}\(u\) و \(v\) روی یک خط افتاده‌اند: نه پایه‌اند، نه جهتی دارند.{:else}\(u\) and \(v\) lie on one line: they are not a basis, and have no orientation.{/if}
 			{/if}
 		</span>
 	</div>
 	<Controls>
-		<Button onclick={() => ([u, v] = [v, u])}>{t('Swap u and v', 'جابه‌جا کردن u و v')}</Button>
-		<Button onclick={() => (v = [-v[0], -v[1]])}>{t('Reverse v', 'وارونه کردن v')}</Button>
-		<Button onclick={() => ((u = [u[0], -u[1]]), (v = [v[0], -v[1]]))}>{t('Reflect in the horizontal axis', 'بازتاب در محور افقی')}</Button>
-		<Button onclick={() => ((u = [-u[1], u[0]]), (v = [-v[1], v[0]]))}>{t('Turn by 90°', 'چرخاندن به اندازهٔ ۹۰ درجه')}</Button>
+		<Button onclick={() => ([u, v] = [v, u])}>{t('Swap u and v', 'عوض کردنِ جای u و v')}</Button>
+		<Button onclick={() => (v = [-v[0], -v[1]])}>{t('Reverse v', 'برعکس کردنِ v')}</Button>
+		<Button onclick={() => ((u = [u[0], -u[1]]), (v = [v[0], -v[1]]))}>{t('Reflect in the horizontal axis', 'بازتاب نسبت به محور افقی')}</Button>
+		<Button onclick={() => ((u = [-u[1], u[0]]), (v = [-v[1], v[0]]))}>{t('Turn by 90°', '۹۰ درجه چرخاندن')}</Button>
 	</Controls>
 </div>
 

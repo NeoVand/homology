@@ -104,7 +104,7 @@
 		maxHeight={narrow ? 600 : 350}
 		label={t(
 			'A closed disk with an interior point p and a boundary point q, and a chart that flattens the disk without its top point onto the half-plane: the disk around p goes to a disk, and the half-disk at q to a half-disk on the edge',
-			'قرصی بسته با نقطهٔ درونی p و نقطهٔ مرزی q، و کارتی که قرصِ بدون بالاترین نقطه‌اش را روی نیم‌صفحه تخت می‌کند: قرص دور p به یک قرص می‌رود و نیم‌قرصِ q به نیم‌قرصی روی لبه'
+			'قرصی بسته با نقطهٔ درونی p و نقطهٔ مرزی q، و نقشه‌ای که همهٔ قرص، غیر از بالاترین نقطه‌اش، را روی نیم‌صفحه پهن می‌کند: قرصِ دورِ p باز هم قرص می‌شود و نیم‌قرصِ دورِ q نیم‌قرصی روی لبه'
 		)}
 	>
 		<defs>
@@ -142,12 +142,12 @@
 		<SvgTeX x={D.x - D.r * 0.82} y={D.y - D.r * 0.86} tex={'D^2'} size={16} color="var(--ink)" w={40} h={24} />
 		<SvgTeX x={H.x + 20} y={H.top + 16} tex={'\\mathbb H^2'} size={16} color="var(--ink)" w={40} h={24} />
 		<SvgTeX x={H.x + H.w - 24} y={H.edge + 18} tex={'\\partial\\mathbb H^2'} size={14} color="var(--teal)" w={50} h={22} />
-		<text x={D.x} y={D.y - D.r - 13} class="gone-label">{t('missing from this chart', 'در این کارت نیست')}</text>
+		<text x={D.x} y={D.y - D.r - 13} class="gone-label">{t('missing from this chart', 'در این نقشه نیست')}</text>
 
 		{@const keyP = (dx: number, dy: number) => moveP([fp[0] + 0.05 * dx, fp[1] - 0.05 * dy])}
 		{@const keyQ = (dx: number) => moveQ(fq[0] + 0.05 * dx)}
 		{@render bead(inDisk(p), t('The interior point p', 'نقطهٔ درونی p'), 'p', 'var(--violet)', -20, dragPDisk, keyP)}
-		{@render bead(inHalf(fp), t('The image of p', 'تصویر p'), '\\varphi(p)', 'var(--violet)', -20, dragPHalf, keyP)}
+		{@render bead(inHalf(fp), t('The image of p', 'جای p در نیم‌صفحه'), '\\varphi(p)', 'var(--violet)', -20, dragPHalf, keyP)}
 		{@render bead(
 			[inDisk(q)[0], inDisk(q)[1]],
 			t('The boundary point q', 'نقطهٔ مرزی q'),
@@ -157,11 +157,11 @@
 			dragQDisk,
 			keyQ
 		)}
-		{@render bead(inHalf(fq), t('The image of q', 'تصویر q'), '\\varphi(q)', 'var(--amber)', 22, dragQHalf, keyQ)}
+		{@render bead(inHalf(fq), t('The image of q', 'جای q در نیم‌صفحه'), '\\varphi(q)', 'var(--amber)', 22, dragQHalf, keyQ)}
 	</Svg>
 	<div class="readout ui" aria-live="polite">
-		<span class="p"><TeX tex={`\\varphi(p) = (${f2(fp[0])},\\ ${f2(fp[1])})`} /> <span class="say">{t('above the edge: an interior point', 'بالای لبه: نقطه‌ای درونی')}</span></span>
-		<span class="q"><TeX tex={`\\varphi(q) = (${f2(fq[0])},\\ 0)`} /> <span class="say">{t('on the edge: a boundary point', 'روی لبه: نقطه‌ای مرزی')}</span></span>
+		<span class="p"><TeX tex={`\\varphi(p) = (${f2(fp[0])},\\ ${f2(fp[1])})`} /> <span class="say">{t('above the edge: an interior point', 'بالای لبه: نقطهٔ درونی')}</span></span>
+		<span class="q"><TeX tex={`\\varphi(q) = (${f2(fq[0])},\\ 0)`} /> <span class="say">{t('on the edge: a boundary point', 'روی لبه: نقطهٔ مرزی')}</span></span>
 	</div>
 </div>
 

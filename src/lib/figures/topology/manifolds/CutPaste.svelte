@@ -235,22 +235,22 @@
 	const gather = (l: string) =>
 		t(
 			`Turn one piece over and glue it back along ${l}.`,
-			`یک تکه را پشت‌ورو کنید و در امتداد ${isolateMath(l)} بچسبانید.`
+			`یک تکه را پشت‌ورو کنید و از روی ${isolateMath(l)} دوباره بچسبانید.`
 		);
 	const labels = $derived.by(() => {
 		const out = [
 			key === 'klein'
-				? t('The Klein bottle. Its two edges a run the same way round.', `بطری کلاین. دو یالِ ${isolateMath('a')} در آن هم‌سو می‌چرخند.`)
-				: t('A torus with a cross-cap: a handle, then the pair cc.', `چنبره‌ای با یک کلاهک ضربدری: یک دسته، و بعد جفتِ ${isolateMath('cc')}.`)
+				? t('The Klein bottle. Its two edges a run the same way round.', `بطری کلاین. دو ضلعِ ${isolateMath('a')} در یک جهت‌اند.`)
+				: t('A torus with a cross-cap: a handle, then the pair cc.', `چنبره با یک کلاهک ضربدری: یک دسته، و بعد جفتِ ${isolateMath('cc')}.`)
 		];
 		moves.forEach((m, i) => {
-			out.push(t(`Cut from corner to corner, along a new edge ${m.cut}.`, `از گوشه‌ای تا گوشه‌ای دیگر، در امتداد یال تازهٔ ${isolateMath(m.cut)}، ببُرید.`));
+			out.push(t(`Cut from corner to corner, along a new edge ${m.cut}.`, `از یک گوشه تا گوشهٔ دیگر ببُرید: ضلعِ تازهٔ ${isolateMath(m.cut)}.`));
 			out.push(
 				i < moves.length - 1
 					? gather(m.glue)
 					: key === 'klein'
-						? t('Turn one piece over and glue it back along a. Two cross-caps are left.', `یک تکه را پشت‌ورو کنید و در امتداد ${isolateMath('a')} بچسبانید. دو کلاهک ضربدری می‌ماند.`)
-						: t('One last turn, glued along d. Three cross-caps are left.', `یک بار دیگر، این بار در امتداد ${isolateMath('d')}. سه کلاهک ضربدری می‌ماند.`)
+						? t('Turn one piece over and glue it back along a. Two cross-caps are left.', `یک تکه را پشت‌ورو کنید و از روی ${isolateMath('a')} دوباره بچسبانید. دو کلاهک ضربدری می‌ماند.`)
+						: t('One last turn, glued along d. Three cross-caps are left.', `یک بار دیگر، این دفعه از روی ${isolateMath('d')}. سه کلاهک ضربدری می‌ماند.`)
 			);
 		});
 		return out;
@@ -263,7 +263,7 @@
 		maxHeight={360}
 		label={t(
 			'A polygon with lettered edges is cut along a chord, one piece is turned over and glued back along another edge, and the result is redrawn as a polygon',
-			'چندضلعی‌ای با یال‌های حرف‌دار در امتداد یک وتر بریده می‌شود، یک تکه پشت‌ورو می‌شود و از یال دیگری می‌چسبد، و حاصل دوباره به شکل چندضلعی کشیده می‌شود'
+			'چندضلعی‌ای که هر ضلعش یک حرف دارد از گوشه به گوشه بریده می‌شود، یک تکه پشت‌ورو می‌شود و از روی ضلعِ دیگری دوباره می‌چسبد، و حاصل را از نو به شکل یک چندضلعی می‌کشیم'
 		)}
 	>
 		{#if scene.whole}
@@ -305,9 +305,9 @@
 			value={key}
 			options={[
 				{ value: 'klein', label: t('Klein bottle', 'بطری کلاین') },
-				{ value: 'dyck', label: t('Handle beside a cross-cap', 'دسته کنار کلاهک ضربدری') }
+				{ value: 'dyck', label: t('Handle beside a cross-cap', 'دسته کنارِ کلاهک ضربدری') }
 			]}
-			label={t('Which surface', 'کدام رویه')}
+			label={t('Which surface', 'کدام سطح')}
 			onchange={choose}
 		/>
 		{#key key}
