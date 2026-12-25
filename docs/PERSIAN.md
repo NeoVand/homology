@@ -277,6 +277,7 @@ Use exactly these words, in chapters, figures and glossary alike:
 | induction: base case, inductive step | استقرا: پایهٔ استقرا، گام استقرا |
 | non-example; undecidable; proof assistant | نامثال؛ تصمیم‌ناپذیر؛ دستیار اثبات |
 | subscript / superscript; tilde | اندیس پایین / اندیس بالا؛ تیلدا |
+| subscripts push forward, superscripts pull back (the slogan of 0.2) | اندیس پایین رو به جلو، اندیس بالا رو به عقب |
 | tolerance | رواداری |
 | pigeonhole principle; diagonal argument | اصل لانهٔ کبوتری؛ استدلال قطری |
 | cardinality; same cardinality | عدد اصلی؛ هم‌توان |

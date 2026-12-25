@@ -57,7 +57,7 @@ const source: Part[] = [
 				blurb:
 					'A gentle guide to mathematical notation and logic: sets of symbols, Greek letters, quantifiers, “if and only if”, and how definitions, theorems and proofs fit together.',
 				prereqs: [],
-				minutes: 45
+				minutes: 50
 			}
 		]
 	},
