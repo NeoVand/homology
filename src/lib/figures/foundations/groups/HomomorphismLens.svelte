@@ -45,7 +45,7 @@
 </script>
 
 <div class="lens" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 {W} 268" maxHeight={330} label={t('Arrows from the elements of Z/m to their images in Z/n', 'پیکان‌هایی از عضوهای Z/m به نگارهٔ آن‌ها در Z/n')}>
+	<Svg viewBox="0 0 {W} 268" maxHeight={330} label={t('Arrows from the elements of Z/m to their images in Z/n', 'پیکان‌هایی که هر عضوِ Z/m را به نگاره‌اش در Z/n وصل می‌کنند')}>
 		<text x={xName} y={yTop + 5} text-anchor="end" class="rowlbl">ℤ/{m}</text>
 		<text x={xName} y={yBot + 5} text-anchor="end" class="rowlbl">ℤ/{n}</text>
 		{#each Array.from({ length: m }, (_, x) => x) as x (x)}
@@ -117,20 +117,20 @@
 		</div>
 		<div class="facts">
 			<span class:yes={ker.length === 1}>{ker.length === 1
-					? t('injective (the kernel is just 0)', 'یک‌به‌یک (هسته فقط ۰ است)')
-					: t('not injective (the kernel is more than just 0)', 'یک‌به‌یک نیست (هسته چیزی جز ۰ هم دارد)')}</span>
-			<span class:yes={img.length === n}>{img.length === n ? t('surjective', 'پوشا') : t('not surjective', 'پوشا نیست')}</span>
+					? t('injective (the kernel is just 0)', 'یک‌به‌یک است (هسته فقط ۰ است)')
+					: t('not injective (the kernel is more than just 0)', 'یک‌به‌یک نیست (در هسته چیزی جز ۰ هم هست)')}</span>
+			<span class:yes={img.length === n}>{img.length === n ? t('surjective', 'پوشاست') : t('not surjective', 'پوشا نیست')}</span>
 			<span class="count"><TeX tex={`|\\ker\\varphi| \\cdot |\\im\\varphi| = ${ker.length} \\cdot ${img.length} = ${m}`} /></span>
 		</div>
 		<div class="hov">
 			{#if hover !== null}
 				{#if isFa()}
-					هرچه به همان جایی می‌رود که <TeX tex={String(hover)} /> می‌رود: <TeX tex={sibTeX} />
+					این‌ها با <TeX tex={String(hover)} /> به یک جا می‌روند: <TeX tex={sibTeX} />
 				{:else}
 					Everything that lands where <TeX tex={String(hover)} /> lands: <TeX tex={sibTeX} />
 				{/if}
 			{:else}
-				{t('Hover over a top dot, or tap it, to see which elements share its image.', 'نشانگر را روی یک نقطهٔ بالایی ببرید یا آن را بزنید تا ببینید کدام عضوها نگارهٔ یکسانی با آن دارند.')}
+				{t('Hover over a top dot, or tap it, to see which elements share its image.', 'نشانگر را روی یکی از نقطه‌های بالا ببرید یا رویش بزنید تا ببینید چه عضوهایی با آن به یک جا می‌روند.')}
 			{/if}
 		</div>
 	</div>
@@ -143,7 +143,7 @@
 		{#snippet labelSnippet()}<TeX tex="n" /> ({t('target', 'مقصد')} <TeX tex={'\\mathbb{Z}/n'} />){/snippet}
 	</Stepper>
 	<div class="ks ui">
-		<span class="kl">{t('choose', 'انتخابِ')} <TeX tex={'\\varphi(1)'} />:</span>
+		<span class="kl">{t('choose', 'مقدارِ')} <TeX tex={'\\varphi(1)'} />:</span>
 		<div class="kbs">
 			{#each Array.from({ length: n }, (_, y) => y) as y (y)}
 				<button
@@ -153,7 +153,7 @@
 					onclick={() => (k = y)}
 					title={valid.includes(y)
 						? `φ(1) = ${y}`
-						: t(`not allowed: ${m}·${y} is not 0 in ℤ/${n}`, `مجاز نیست: ${ltr(`${m}·${y}`)} در ${ltr(`ℤ/${n}`)} صفر نمی‌شود`)}>{y}</button
+						: t(`not allowed: ${m}·${y} is not 0 in ℤ/${n}`, `نمی‌شود: ${ltr(`${m}·${y}`)} در ${ltr(`ℤ/${n}`)} صفر نیست`)}>{y}</button
 				>
 			{/each}
 		</div>

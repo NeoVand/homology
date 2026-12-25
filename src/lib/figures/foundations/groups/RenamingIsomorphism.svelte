@@ -37,8 +37,8 @@
 		<div class="pane">
 			<div class="shape">
 				<Svg viewBox="-80 -62 160 124" maxHeight={120} label={kind === 'square'
-					? t('A square with a quarter-turn arrow', 'مربعی با پیکانِ یک ربع‌دور')
-					: t('A rectangle with its two mirror axes and a half-turn arrow', 'مستطیلی با دو محور آینه و پیکانِ یک نیم‌دور')}>
+					? t('A square with a quarter-turn arrow', 'مربعی با پیکانِ یک‌چهارمِ دور')
+					: t('A rectangle with its two mirror lines and a half-turn arrow', 'مستطیلی با دو خطِ آینه و پیکانِ نیم‌دور')}>
 					{#if kind === 'square'}
 						<rect x="-40" y="-40" width="80" height="80" rx="3" fill="rgba(164,147,255,0.18)" stroke="#b9b0ff" stroke-width="1.8" />
 						<circle cx="-40" cy="-40" r="5" fill="#f2d08f" />
@@ -56,7 +56,7 @@
 					{/if}
 				</Svg>
 			</div>
-			<div class="cap ui">{t('Its own table (names)', 'جدول خودش (با نام‌ها)')}</div>
+			<div class="cap ui">{t('Its own table', 'جدولِ خودش')}</div>
 			<div class="grid">
 				<div class="h"><TeX tex={'\\circ'} /></div>
 				{#each G.names as nm, j (j)}<div class="h"><TeX tex={nm} /></div>{/each}
@@ -71,7 +71,7 @@
 		</div>
 
 		<div class="arrow ui" aria-hidden="true">
-			<span>{t('rename', 'نام‌گذاری دوباره')}</span>
+			<span>{t('rename', 'نام‌گذاریِ دوباره')}</span>
 			<svg viewBox="0 0 60 20" width="60" height="20"><path d="M2 10 H 52" stroke="#d8b26e" stroke-width="1.5" /><path d="M48 5 L 56 10 L 48 15" fill="none" stroke="#d8b26e" stroke-width="1.5" /></svg>
 		</div>
 
@@ -81,8 +81,8 @@
 					<span class="mp"><TeX tex={`${nm} \\mapsto ${name[el]}`} /></span>
 				{/each}
 			</div>
-			<button class="next ui" onclick={() => (ri = (ri + 1) % 6)}>{t(`Try another renaming (${ri + 1}/6)`, `یک نام‌گذاریِ دیگر (${num(ri + 1)} از ۶)`)}</button>
-			<div class="cap ui">{t('After renaming, compared with', 'پس از نام‌گذاری دوباره، در مقایسه با')} <TeX tex={'\\mathbb{Z}/4'} /></div>
+			<button class="next ui" onclick={() => (ri = (ri + 1) % 6)}>{t(`Try another renaming (${ri + 1}/6)`, `نام‌گذاریِ بعدی (${num(ri + 1)} از ۶)`)}</button>
+			<div class="cap ui">{t('After renaming, compared with', 'با اسم‌های تازه، در مقایسه با')} <TeX tex={'\\mathbb{Z}/4'} /></div>
 			<div class="grid">
 				<div class="h"><TeX tex={'+'} /></div>
 				{#each [0, 1, 2, 3] as q (q)}<div class="h">{q}</div>{/each}
@@ -102,14 +102,14 @@
 	<div class="verdict ui" class:iso>
 		{#if isFa()}
 			{#if iso}
-				هر ۱۶ خانه با <TeX tex={'\\mathbb{Z}/4'} /> یکی است: این نام‌گذاری یک <b>یک‌ریختی</b> است.
+				هر ۱۶ خانه با <TeX tex={'\\mathbb{Z}/4'} /> یکی شد: این نام‌گذاری <b>یک‌ریختی</b> است.
 			{:else}
-				{num(matches)} خانه از ۱۶ تا یکی است.
+				از ۱۶ خانه {num(matches)} تا یکی شد.
 				{#if kind === 'rect'}
-					هیچ نام‌گذاری‌ای جواب نمی‌دهد: هر تقارن مستطیل را که دو بار انجام دهیم <TeX tex={'e'} /> می‌شود، ولی در
+					هیچ نام‌گذاری‌ای جواب نمی‌دهد: هر تقارنِ مستطیل را که دو بار انجام بدهیم <TeX tex={'e'} /> می‌شود، ولی در
 					<TeX tex={'\\mathbb{Z}/4'} /> داریم <span class="nw"><TeX tex={'1 + 1 = 2 \\neq 0'} />.</span>
 				{:else}
-					این یکی نشد؛ یک نام‌گذاریِ دیگر را امتحان کنید.
+					این یکی نشد؛ بعدی را امتحان کنید.
 				{/if}
 			{/if}
 		{:else if iso}

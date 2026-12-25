@@ -29,10 +29,10 @@
 	}
 
 	const rows = $derived<{ id: string; name: string; v: Verdict; what: string }[]>([
-		{ id: 'closure', name: t('Closure', 'بسته بودن'), v: c.closure, what: t('combining two elements stays inside the set', 'ترکیب دو عضو درون مجموعه می‌ماند') },
+		{ id: 'closure', name: t('Closure', 'بسته بودن'), v: c.closure, what: t('combining two elements stays inside the set', 'با ترکیبِ دو عضو بیرون نمی‌افتیم') },
 		{ id: 'assoc', name: t('Associativity', 'شرکت‌پذیری'), v: c.assoc, what: t('brackets do not matter', 'جای پرانتزها مهم نیست') },
 		{ id: 'identity', name: t('Identity', 'عضو همانی'), v: c.identity, what: t('some element does nothing', 'عضوی هست که هیچ کاری نمی‌کند') },
-		{ id: 'inverses', name: t('Inverses', 'وارون‌ها'), v: c.inverses, what: t('every element can be undone', 'هر عضو را می‌توان خنثی کرد') }
+		{ id: 'inverses', name: t('Inverses', 'وارون‌ها'), v: c.inverses, what: t('every element can be undone', 'هر عضوی را می‌شود خنثی کرد') }
 	]);
 
 	const allShown = $derived(shown.every(Boolean));
@@ -51,7 +51,7 @@
 </script>
 
 <div class="ax">
-	<div class="chips ui" role="radiogroup" aria-label={t('Candidate set and operation', 'مجموعه و عملِ نامزد')}>
+	<div class="chips ui" role="radiogroup" aria-label={t('Candidate set and operation', 'نامزدها: یک مجموعه و یک عمل')}>
 		{#each candidates as cand, i (cand.id)}
 			<button class="chip" class:on={i === ci} role="radio" aria-checked={i === ci} onclick={() => choose(i)}>
 				<TeX tex={`(${cand.set},\\, ${cand.op})`} />
@@ -78,10 +78,10 @@
 						<span class="what">{r.what}</span>
 						{#if shown[i]}
 							<span class="mark" class:ok={r.v.ok === true} class:bad={r.v.ok === false} class:na={r.v.ok === null}>
-								{#if r.v.ok === true}<Mark ok label="" /> {t('holds', 'برقرار است')}{:else if r.v.ok === false}<Mark ok={false} label="" /> {t('fails', 'برقرار نیست')}{:else}{t('not applicable', 'بی‌معنا')}{/if}
+								{#if r.v.ok === true}<Mark ok label="" /> {t('holds', 'برقرار است')}{:else if r.v.ok === false}<Mark ok={false} label="" /> {t('fails', 'برقرار نیست')}{:else}{t('not applicable', 'معنی ندارد')}{/if}
 							</span>
 						{:else}
-							<span class="mark ask">{t('check?', 'بررسی؟')}</span>
+							<span class="mark ask">{t('check?', 'درست است؟')}</span>
 						{/if}
 					</button>
 					{#if shown[i]}
@@ -95,35 +95,35 @@
 			{#if allShown}
 				{#if isGroup}
 					<span class="ok">{c.abelian
-							? t('A group — and an abelian one.', 'گروه است، آن هم گروهی آبلی.')
-							: t('A group — but not an abelian one.', 'گروه است، ولی آبلی نیست.')}</span>
+							? t('A group, and an abelian one.', 'گروه است، آبلی هم هست.')
+							: t('A group, but not an abelian one.', 'گروه است، ولی آبلی نیست.')}</span>
 				{:else}
 					<span class="bad">{t('Not a group.', 'گروه نیست.')}</span>
 				{/if}
 				<span class="note">{@html renderMathInText(c.note)}</span>
 			{:else}
-				<span class="dim">{t('Predict each axiom, then tap it to check.', 'دربارهٔ هر اصل حدس بزنید، بعد روی آن بزنید تا بررسی شود.')}</span>
+				<span class="dim">{t('Predict each rule, then tap it to check.', 'اول حدس بزنید، بعد روی هر قاعده بزنید تا ببینید.')}</span>
 				<Button variant="subtle" onclick={() => (shown = [true, true, true, true])}>{t('Reveal all', 'همه را نشان بده')}</Button>
 			{/if}
 		</div>
 	</div>
 
 	<div class="bench">
-		<div class="bench-title ui">{t('Test bench — choose elements:', 'میز آزمایش؛ عضوها را انتخاب کنید:')}</div>
+		<div class="bench-title ui">{t('Test bench. Choose elements:', 'میزِ آزمایش. سه عضو انتخاب کنید:')}</div>
 		<div class="pickers ui">
 			{#each [['a', ia], ['b', ib], ['c', ic]] as [lbl, idx], k (lbl)}
 				<span class="picker">
 					<span class="pl"><TeX tex={String(lbl)} /><span class="eq">&nbsp;=</span></span>
 					<button
 						class="st"
-						aria-label={t(`previous value for ${lbl}`, `مقدار پیشینِ ${lbl}`)}
+						aria-label={t(`previous value for ${lbl}`, `مقدارِ قبلیِ ${lbl}`)}
 						onclick={() => (k === 0 ? (ia = cycle(ia, -1)) : k === 1 ? (ib = cycle(ib, -1)) : (ic = cycle(ic, -1)))}
 						><Icon icon={ChevronLeftIcon} size={15} stroke={1.8} /></button
 					>
 					<span class="pv"><TeX tex={c.fmt(c.sample[idx as number])} /></span>
 					<button
 						class="st"
-						aria-label={t(`next value for ${lbl}`, `مقدار بعدیِ ${lbl}`)}
+						aria-label={t(`next value for ${lbl}`, `مقدارِ بعدیِ ${lbl}`)}
 						onclick={() => (k === 0 ? (ia = cycle(ia, 1)) : k === 1 ? (ib = cycle(ib, 1)) : (ic = cycle(ic, 1)))}
 						><Icon icon={ChevronRightIcon} size={15} stroke={1.8} /></button
 					>
@@ -133,20 +133,20 @@
 		<div class="tests">
 			<div class="t">
 				<TeX tex={`${c.fmt(A)} ${c.op} ${arg(B)} = ${c.fmt(ab)}`} />
-				<span class="tag" class:ok={c.inSet(ab)} class:bad={!c.inSet(ab)}>{c.inSet(ab) ? t('in the set', 'درون مجموعه') : t('outside the set!', 'بیرون از مجموعه!')}</span>
+				<span class="tag" class:ok={c.inSet(ab)} class:bad={!c.inSet(ab)}>{c.inSet(ab) ? t('in the set', 'در مجموعه هست') : t('outside the set!', 'بیرون افتاد!')}</span>
 			</div>
 			<div class="t">
 				<TeX tex={`(${c.fmt(A)} ${c.op} ${arg(B)}) ${c.op} ${arg(C)} = ${c.fmt(left)}`} />
-				<span class="sep">{t('vs', 'در برابر')}</span>
+				<span class="sep">{t('vs', 'و')}</span>
 				<TeX tex={`${c.fmt(A)} ${c.op} (${c.fmt(B)} ${c.op} ${arg(C)}) = ${c.fmt(right)}`} />
 				<span class="tag" class:ok={sameValue(left, right)} class:bad={!sameValue(left, right)}
-					>{sameValue(left, right) ? t('same', 'یکسان') : t('different!', 'متفاوت!')}</span
+					>{sameValue(left, right) ? t('same', 'یکی‌اند') : t('different!', 'فرق دارند!')}</span
 				>
 			</div>
 			<div class="t">
 				<TeX tex={`${c.fmt(B)} ${c.op} ${arg(A)} = ${c.fmt(ba)}`} />
 				<span class="tag" class:ok={sameValue(ab, ba)} class:warn={!sameValue(ab, ba)}
-					>{#if isFa()}{sameValue(ab, ba) ? 'برابر با' : 'نابرابر با'}{:else}{sameValue(ab, ba) ? 'same as' : 'differs from'}{/if} <TeX tex={`a ${c.op} b`} /></span
+					>{#if isFa()}{sameValue(ab, ba) ? 'مساوی با' : 'فرق دارد با'}{:else}{sameValue(ab, ba) ? 'same as' : 'differs from'}{/if} <TeX tex={`a ${c.op} b`} /></span
 				>
 			</div>
 		</div>

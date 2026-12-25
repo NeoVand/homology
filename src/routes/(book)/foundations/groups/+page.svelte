@@ -67,7 +67,7 @@
 			title: 'A Book of Abstract Algebra',
 			author: 'Charles C. Pinter',
 			url: 'https://store.doverpublications.com/products/9780486474175',
-			note: 'A famously friendly classic (Dover, 2nd ed. 2010). Its early chapters on groups, subgroups and homomorphisms are written for exactly the reader of this book.',
+			note: 'A famously friendly classic (Dover, 2nd ed. 2010). Its early chapters on groups, subgroups and homomorphisms could have been written for the reader of this book.',
 			kind: 'book' as const
 		},
 		{
@@ -88,27 +88,30 @@
 
 <p class="lead">
 	Cut an equilateral triangle out of card and lay it back in the hole it came from. In how many ways can you pick it
-	up and put it down so that it fits again? Now glance at a clock: nine o’clock plus five hours is two o’clock. One
-	question is about shapes, the other about counting — and yet underneath both of them lie the same four simple
-	rules. A collection of things obeying those rules is called a <em>group</em>, and groups are the raw material from
+	up and put it down so that it fits again? Now glance at a clock: nine o’clock plus five hours is two o’clock. The
+	triangle is about shapes, the clock about counting, and yet the same four simple rules lie underneath both. Things
+	that can be combined by those rules form what is called a <em>group</em>, and groups are the raw material from
 	which homology is built.
 </p>
 
 <p>
-	We will play with the triangle and the clock until the shared rules jump out at you, write them down, and test them
-	on a gallery of groups and impostors. Then come the few ideas the rest of the book leans on: <em>abelian</em> groups,
-	<em>subgroups</em> and <em>generators</em>, and the structure-preserving maps called <em>homomorphisms</em>, with
-	their <em>kernels</em> and <em>images</em>.
+	You have met the clock already: in <Ref to="foundations/equivalence" /> its hours were piles of whole numbers.
+	Here the piles learn to add. We will play with the triangle and the clock until the rules they share jump out at
+	you, write those rules down, and test them on a gallery of groups and impostors. Then come the ideas the rest of
+	the book leans on: <em>abelian</em> groups, <em>subgroups</em> and <em>generators</em>, and the maps called
+	<em>homomorphisms</em>, which carry the arithmetic of one group over to another, with their <em>kernels</em> and
+	<em>images</em>.
 </p>
 
 <Ahead>
 	<p>
-		Homology turns a shape into a list of groups. Its raw material will be <em>chains</em>: sums of the edges and
-		triangles of a shape, such as “this edge plus that edge minus a third”, and chains form a group. The
-		<em>boundary</em> operation will be a homomorphism; its <em>kernel</em> will be the <em>cycles</em> (the chains
-		with no boundary) and its <em>image</em> will be the <em>boundaries</em>. Homology will then be a
-		<em>quotient group</em>, cycles modulo boundaries — the subject of <Ref to="foundations/abelian-groups" />. The
-		algebra in this paragraph (group, homomorphism, kernel, image, quotient) is all born in this chapter or the next.
+		Homology turns a shape into a list of groups. It starts from sums of the pieces of a shape, such as “this edge
+		plus that edge minus a third”. These sums are called <em>chains</em>, and they form a group. Taking the
+		<em>boundary</em> of a chain will be a homomorphism; its <em>kernel</em> will be the <em>cycles</em>, the
+		chains that have no boundary, and its <em>image</em> will be the <em>boundaries</em>. A hole, you may remember
+		from <Ref to="prelude/shape-of-a-question" />, is a cycle that is not a boundary. This chapter explains the
+		words group, homomorphism, kernel and image; the <em>quotient group</em>, which puts them together, waits in
+		<Ref to="foundations/abelian-groups" />.
 	</p>
 </Ahead>
 
@@ -116,10 +119,11 @@
 <h2 id="symmetry">Symmetry: moves that change nothing</h2>
 
 <p>
-	Let us take the triangle seriously. Imagine an equilateral triangle cut from card, resting in a triangular slot. Close
-	your eyes while a friend lifts it out and drops it back into the slot. When you open your eyes, can you tell whether
-	anything happened? If the card is blank, you cannot: every corner looks like every other corner. That is what it
-	means for a move to be a <dfn>symmetry</dfn> — it leaves the object looking exactly as it did before.
+	Let us take the triangle seriously. Imagine an equilateral triangle cut from card, resting in the hole it was cut
+	from; we will call that hole the <em>slot</em>. Close your eyes while a friend lifts the triangle out and drops it
+	back into the slot. When you open your eyes, can you tell whether anything happened? If the card is blank, you
+	cannot: every corner looks like every other corner. A move like that, which leaves the object looking just as it
+	did before, is called a <dfn>symmetry</dfn>.
 </p>
 
 <p>
@@ -129,16 +133,20 @@
 
 <ul>
 	<li>
-		do nothing at all — we call this move \(e\) (the letter is traditionally said to come from the German <em>Einheit</em>,
-		“unity”);
+		do nothing at all. We call this move \(e\) (the letter is traditionally said to come from the German
+		<em>Einheit</em>, “unity”);
 	</li>
 	<li>
-		rotate the card by a third of a turn, \(120^\circ\) anticlockwise — we call this <span class="nw">\(r\);</span>
+		rotate the card anticlockwise by a third of a turn, \(120^\circ\). We call this \(r\);
 	</li>
-	<li>rotate it by two thirds of a turn, \(240^\circ\) — which is the same as doing \(r\) twice, so we call it <span class="nw">\(r^2\);</span></li>
+	<li>
+		rotate it by two thirds of a turn, \(240^\circ\). That is the same as doing \(r\) twice, so we call it
+		\(r^2\);
+	</li>
 	<li>
 		flip the card over, turning it about one of the three mirror lines of the slot (they are dashed in Figure 1.3.1). Call the three flips
-		<span class="nw">\(f_1\),</span> <span class="nw">\(f_2\),</span> <span class="nw">\(f_3\):</span> \(f_1\) turns the card about the vertical line through the top of the slot, \(f_2\)
+		<span class="nw">\(f_1\),</span> <span class="nw">\(f_2\),</span> <span class="nw">\(f_3\):</span> \(f_1\)
+		turns the card about the vertical line through the top of the slot, \(f_2\)
 		about the line through the bottom-left corner of the slot, and \(f_3\) about the line through the bottom-right
 		corner.
 	</li>
@@ -151,17 +159,19 @@
 </p>
 
 <p>
-	Why exactly six moves? Because a move is completely decided by two pieces of information: where corner \(A\) ends up
-	(three possible places) and whether the card ends up face up or face down (two possibilities). Once you know those,
-	the positions of \(B\) and \(C\) are forced. Three times two is six, and our list has six different moves, so nothing
-	is missing from it. Try them for yourself:
+	Why six moves, and not seven? Because a move is completely decided by two pieces of information: where corner
+	\(A\) ends up (three possible places) and whether the card ends up face up or face down (two possibilities). Once
+	you know those, the positions of \(B\) and \(C\) are forced. Three times two is six, and our list has six
+	different moves, so nothing is missing from it. Try them for yourself:
 </p>
 
 <Figure num="1.3.1" title="The six symmetries of a triangle" hint="Press the moves · tap a table cell to replay it">
 	<TrianglePlayground />
 	{#snippet caption()}
-		Every move lands the card back in its slot, so every sequence of moves is again one of the six. Each time you press
-		a move \(g\) while the card shows the net move <span class="nw">\(h\),</span> you discover one entry of the table: the result of “first
+		Every move lands the card back in its slot, so every sequence of moves is again one of the six. The “net move”
+		is the single move that does the work of everything you have pressed so far. Each time you press a move \(g\)
+		while the card shows the net move <span class="nw">\(h\),</span> you discover one entry of the table: the
+		result of “first
 		<span class="nw">\(h\),</span> then <span class="nw">\(g\)”.</span> The arrow printed on the card reverses whenever the card is turned over. Find the two cells that
 		show that \(r\) followed by \(f_1\) is <em>not</em> the same as \(f_1\) followed by <span class="nw">\(r\).</span>
 	{/snippet}
@@ -170,27 +180,29 @@
 <h3 id="composing">Doing one move after another</h3>
 
 <p>
-	The interesting thing about symmetries is that you can <em>combine</em> them. Do one move, then another: the card is
-	still in its slot, so the combination is itself a symmetry — one of the same six. For example, if you first flip with
-	\(f_1\) and then rotate with <span class="nw">\(r\),</span> the card ends up exactly as if you had done the single flip <span class="nw">\(f_3\).</span> You can check
-	this in Figure 1.3.1: press <em>Reset</em>, then <span class="nw">\(f_1\),</span> then <span class="nw">\(r\),</span> and compare with <em>Reset</em> followed by
-	<span class="nw">\(f_3\).</span>
+	The interesting thing about symmetries is that you can <em>combine</em> them. Do one move, then another: the card
+	is still in its slot, so the combination is itself a symmetry, one of the same six. For example, if you first flip
+	with \(f_1\) and then rotate with \(r\), the card ends up just as if you had done the single flip \(f_3\). You can
+	check this in Figure 1.3.1: press <em>Reset</em>, then \(f_1\), then \(r\), and compare with <em>Reset</em>
+	followed by \(f_3\).
 </p>
 
 <Notation title="Writing “first h, then g”">
 	<p>
-		We write <span class="nw">\(g \circ h\),</span> read <span class="nw">“\(g\)</span> after <span class="nw">\(h\)”,</span> for the move “first do <span class="nw">\(h\),</span> then do <span class="nw">\(g\)”.</span> Often we drop the
+		We write <span class="nw">\(g \circ h\),</span> read <span class="nw">“\(g\)</span> after
+		<span class="nw">\(h\)”,</span> for the move “first do <span class="nw">\(h\),</span> then do
+		<span class="nw">\(g\)”.</span> Often we drop the
 		little circle and write simply <span class="nw">\(gh\).</span> So the experiment above says
 	</p>
 	\[ r \circ f_1 = f_3, \qquad\text{or simply}\qquad r f_1 = f_3 . \]
 	<p>
 		Reading right to left may feel backwards, but it is the same convention as for composing functions in
-		<Ref to="foundations/sets-and-functions" />: a move <em>is</em> a function — it sends each point of the slot to a
-		new point — and \(r \circ f_1\) is literally the composite function, which applies \(f_1\) first.
+		<Ref to="foundations/sets-and-functions" />. A move <em>is</em> a function: it sends each point of the slot to
+		a new point. And \(r \circ f_1\) is literally the composite function, the one that applies \(f_1\) first.
 	</p>
 </Notation>
 
-<p>Playing with the triangle for a few minutes reveals five facts. Keep them in mind; they are the whole chapter in miniature.</p>
+<p>Playing with the triangle for a few minutes reveals five facts. Keep the list at hand; the clock will soon be measured against it.</p>
 
 <ol>
 	<li><strong>Combining stays inside.</strong> Doing two symmetries in a row gives a symmetry.</li>
@@ -204,9 +216,11 @@
 		the card over twice about the same line returns it to where it was, so <span class="nw">\(f_1 \circ f_1 = e\).</span>
 	</li>
 	<li>
-		<strong>Brackets do not matter.</strong> If you do three moves <span class="nw">\(f\),</span> then <span class="nw">\(g\),</span> then <span class="nw">\(h\),</span> it makes no
+		<strong>Brackets do not matter.</strong> If you do three moves <span class="nw">\(f\),</span> then
+		<span class="nw">\(g\),</span> then <span class="nw">\(h\),</span> it makes no
 		difference whether you first combine \(f\) and \(g\) into one move, or \(g\) and <span class="nw">\(h\):</span> in symbols,
-		<span class="nw">\((h \circ g) \circ f = h \circ (g \circ f)\).</span> Both sides mean <span class="nw">“\(f\),</span> then <span class="nw">\(g\),</span> then <span class="nw">\(h\)”.</span>
+		<span class="nw">\((h \circ g) \circ f = h \circ (g \circ f)\).</span> Both sides mean
+		<span class="nw">“\(f\),</span> then <span class="nw">\(g\),</span> then <span class="nw">\(h\)”.</span>
 	</li>
 	<li>
 		<strong>But the order can matter.</strong> First \(f_1\) then \(r\) gives <span class="nw">\(f_3\);</span> first \(r\) then \(f_1\) gives
@@ -223,37 +237,37 @@
 </Question>
 
 <p>
-	Here is one way to see it: follow the corner \(A\), which starts at the top. Rotate first, and \(A\) goes to the
-	bottom left; the flip \(f_1\) then carries it across to the bottom right. Flip first, and \(A\) stays at the top, because
-	it sits on the mirror line; the rotation then takes it to the bottom left. The same two moves, in the two orders, leave
-	\(A\) in different places.
+	One way to see it is to follow the corner \(A\), which starts at the top. Rotate first, and \(A\) goes to the
+	bottom left; the flip \(f_1\) then carries it across to the bottom right. Flip first, and \(A\) stays at the top,
+	because it sits on the mirror line; the rotation then takes it to the bottom left. The same two moves, in the two
+	orders, leave \(A\) in different places.
 </p>
 
 <p>
-	There is nothing strange about this. Walking forward and then turning left is not the same as turning left and then
-	walking forward, and “first put on your socks, then your shoes” is famously different from the opposite order. It is
-	the triangle’s way of telling us that symmetries have a richer arithmetic than numbers do.
+	There is nothing strange about this. Walking forward and then turning left is not the same as turning left and
+	then walking forward, and “first put on your socks, then your shoes” is famously different from the opposite
+	order. It is the addition of numbers that has spoilt us: \(3 + 5\) and \(5 + 3\) always agree. Moves make no such
+	promise.
 </p>
 
 <p>
-	One more observation, which will come back much later in the book: the rotations keep the card <em>face up</em> and
-	the arrow on it turning anticlockwise, while the flips turn the card <em>face down</em> and reverse the arrow. A
-	consistent “direction of turning” is called an <em>orientation</em>. A torus has one and a Klein bottle does not, and
-	homology can tell the difference (<Ref to="topology/manifolds" />, <Ref to="homology/computing" />).
+	One more observation, for much later in the book. A rotation leaves the arrow on the card turning anticlockwise; a
+	flip reverses it. To choose a direction of turning is to choose an <em>orientation</em>. On a card that is easy.
+	On some surfaces, as you will see in <Ref to="topology/manifolds" />, it is impossible.
 </p>
 
 <!-- ─────────────────────────────────────────────────────────────────── -->
 <h2 id="clock">Counting in circles: clock arithmetic</h2>
 
 <p>
-	Our second example comes from counting rather than from shapes. If it is 9 o’clock now, what time will it be in 5
-	hours? Not 14 o’clock — on an ordinary clock the hand goes past 12 and starts again, so the answer is 2 o’clock. We
-	have just computed <span class="nw">“\(9 + 5 = 2\)”,</span> which is perfectly correct on a clock.
+	Our second example comes from counting. It is 9 o’clock now; what time will it be in 5 hours? Not 14 o’clock: on
+	an ordinary clock the hand goes past 12 and starts again, so the answer is 2 o’clock. We have just computed
+	<span class="nw">“\(9 + 5 = 2\)”,</span> which is perfectly correct on a clock.
 </p>
 
 <p>
-	Mathematicians make two small changes to the clock. First, they write \(0\) at the top instead of \(12\) — on a clock,
-	12 o’clock and 0 o’clock are the same position, and \(0\) is the more natural name, as we will see. Second, they
+	Mathematicians make two small changes to the clock. First, they write \(0\) at the top instead of \(12\). Both
+	name the same position, and \(0\) is the better name, because adding it changes nothing. Second, they
 	allow any number of hours, not just twelve. A clock with \(n\) hours has the positions
 	\[ 0,\ 1,\ 2,\ \dots,\ n-1 , \]
 	and we add two positions by walking around the clock: start at <span class="nw">\(0\),</span> walk \(a\) steps, then walk \(b\) more steps.
@@ -265,29 +279,29 @@
 <Definition id="def-zn">
 	{#snippet head()}Clock arithmetic \(\Z/n\){/snippet}
 	<p>
-		For a whole number <span class="nw">\(n \ge 1\),</span> \(\Z/n\) (read “zed mod <span class="nw">\(n\)”,</span> or “the integers mod <span class="nw">\(n\)”)</span> is the set
-		\(\{0, 1, \dots, n-1\}\) with the addition of an \(n\)-hour clock: \(a + b\) is the remainder of the ordinary sum
-		when divided by <span class="nw">\(n\).</span>
+		For a whole number \(n \ge 1\), \(\Z/n\) (read <span class="nw">“\(\Z\)</span> mod \(n\)”, or “the integers
+		mod \(n\)”) is the set of the \(n\) positions \(0, 1, \dots, n-1\) of an \(n\)-hour clock, with this addition:
+		\(a + b\) is the remainder of the ordinary sum when divided by \(n\).
 	</p>
 </Definition>
 
 <p>
-	The symbol \(\Z\) (a blackboard-bold Z, from the German <em>Zahlen</em>, “numbers”) stands for the
-	<dfn>integers</dfn>: the whole numbers \(0, 1, 2, \dots\) together with their negatives <span class="nw">\(-1, -2, \dots\).</span> The notation
-	\(\Z/n\) is a reminder of where clock arithmetic comes from: the integers, with every multiple of \(n\) declared to be
-	equal to <span class="nw">\(0\).</span> You met this idea in <Ref to="foundations/equivalence" />, where
-	\(\Z/n\) appeared as a set of <Term t="equivalence-class">equivalence classes</Term> — the hours “1 o’clock”, “13
-	o’clock” and “25 o’clock” are all the same class. Here we are adding those classes.
+	The symbol \(\Z\) stands for the integers, as in <Ref to="foundations/sets-and-functions" />: the whole numbers
+	\(0, 1, 2, \dots\) together with their negatives \(-1, -2, \dots\). The notation \(\Z/n\) is a reminder of where
+	clock arithmetic comes from: the integers, with every multiple of \(n\) declared to be equal to \(0\). You met
+	this set in <Ref to="foundations/equivalence" />, where its elements were <Term t="equivalence-class">equivalence
+	classes</Term>: “1 o’clock”, “13 o’clock” and “25 o’clock” all lie in one pile. What is new here is that we add
+	the piles.
 </p>
 
 <Remark title="An honest word about the elements of ℤ/n">
 	<p>
-		Strictly speaking, the elements of \(\Z/n\) are classes of integers, and \(0, 1, \dots, n-1\) are just convenient
-		<em>names</em> for them (one representative from each class). Adding by adding the names and then wrapping around is
-		safe — the answer does not depend on which names you pick — but that needs an argument: it is the well-definedness
-		check of <Ref to="foundations/equivalence" />, and it returns in full generality in
-		<Ref to="foundations/abelian-groups" />. For this chapter you can picture \(\Z/n\) as nothing more than the \(n\)
-		positions on a clock face.
+		Strictly speaking, the elements of \(\Z/n\) are those piles, and \(0, 1, \dots, n-1\) are only convenient
+		<em>names</em> for them, one representative from each. We add the names, wrap around, and trust that the
+		answer does not depend on which names we picked. The trust is justified: that was the well-definedness check
+		of <Ref to="foundations/equivalence" />, and it returns in full generality in
+		<Ref to="foundations/abelian-groups" />. For this chapter you can picture \(\Z/n\) as the \(n\) positions on a
+		clock face, and nothing more.
 	</p>
 </Remark>
 
@@ -295,8 +309,9 @@
 	<ClockArithmetic />
 	{#snippet caption()}
 		The gold arc walks \(a\) steps, the teal arc \(b\) more; when the walk passes \(0\) it simply keeps going round. In
-		the addition table every value has its own colour. Notice the diagonal stripes, and notice that every row and every
-		column contains every colour exactly once. Switch on <em>show inverses</em>: each number is joined to the number
+		the addition table every value has its own colour. Look for the diagonal stripes, and check that every row and
+		every column contains every colour exactly once. Switch on <em>show inverses</em>: each number is joined to
+		the number
 		that cancels it, and the ringed ones cancel themselves.
 	{/snippet}
 </Figure>
@@ -312,40 +327,41 @@
 		\(7\) is <span class="nw">\(5\).</span> We write it as <span class="nw">\(-7\):</span> on this clock, <span class="nw">\(-7 = 5\).</span>
 	</li>
 	<li>
-		<strong>Brackets do not matter:</strong> <span class="nw">\((a + b) + c = a + (b + c)\),</span> because both are “walk <span class="nw">\(a\),</span> then <span class="nw">\(b\),</span>
+		<strong>Brackets do not matter:</strong> <span class="nw">\((a + b) + c = a + (b + c)\),</span> because both
+		are “walk <span class="nw">\(a\),</span> then <span class="nw">\(b\),</span>
 		then <span class="nw">\(c\)”.</span>
 	</li>
 </ol>
 
 <p>
-	The fifth fact is different: on a clock, the order <em>never</em> matters, since walking \(a\) and then \(b\) steps
-	gets you to the same place as walking \(b\) and then <span class="nw">\(a\).</span> In the table this shows up as a mirror symmetry across the
-	diagonal.
+	The fifth fact is different: on a clock, the order <em>never</em> matters. Walking \(a\) and then \(b\) steps gets
+	you to the same place as walking \(b\) and then \(a\). In the table this shows up as a mirror symmetry across the
+	diagonal that runs from the top left corner to the bottom right.
 </p>
 
 <p>
 	The smallest interesting clock, <span class="nw">\(\Z/2\),</span> deserves a special mention. It has just two positions, \(0\) and <span class="nw">\(1\),</span> and
 	the one surprising rule <span class="nw">\(1 + 1 = 0\).</span> It is the arithmetic of <em>even</em> and <em>odd</em>: read \(0\) as “even”
 	and \(1\) as “odd”, and the rules <span class="nw">\(0 + 0 = 0\),</span> <span class="nw">\(0 + 1 = 1\),</span> \(1 + 1 = 0\) say “even plus even is even, even plus
-	odd is odd, odd plus odd is even”. You will also see \(\Z/2\) written \(\mathbb F_2\) (“the field with two elements”).
-	It is the first number system homology will use (<Ref to="homology/chains" />), precisely because in it \(1 = -1\) and
-	every question of sign disappears.
+	odd is odd, odd plus odd is even”. You will also see \(\Z/2\) written \(\mathbb F_2\) (“the field with two
+	elements”; what a field is can wait until <Ref to="foundations/linear-algebra" />).
+	It is the first number system homology will use (<Ref to="homology/chains" />), because in it \(1 = -1\), and with that every question of plus or minus disappears.
 </p>
 
 <p>
-	Finally, notice that the three rotations of the triangle behave exactly like <span class="nw">\(\Z/3\).</span> Rotating by \(a\) thirds of a
-	turn and then by \(b\) more thirds is rotating by \(a + b\) thirds, wrapping past a full turn: <span class="nw">\(r^a \circ r^b =
-	r^{a+b}\),</span> with the exponent computed on a 3-hour clock. For instance <span class="nw">\(r^2 \circ r^2 = r^4 = r^1\).</span> Two worlds, one
-	structure: that is what the next section is about.
+	Finally, look at the three rotations of the triangle again: they behave just like \(\Z/3\). Write \(r^k\) for
+	\(r\) done \(k\) times. Rotating by \(a\) thirds of a turn and then by \(b\) more thirds is rotating by \(a + b\)
+	thirds, wrapping past a full turn: \(r^a \circ r^b = r^{a+b}\), with the exponent computed on a 3-hour clock. For
+	instance \(r^2 \circ r^2 = r^4 = r^1\). Two worlds, one structure.
 </p>
 
 <!-- ─────────────────────────────────────────────────────────────────── -->
 <h2 id="axioms">The rules of the game: what a group is</h2>
 
 <p>
-	We have seen two very different worlds — moves of a card, positions on a clock — obeying the same four rules. The
-	great trick of modern mathematics is to stop asking <em>what</em> the things are and to keep only the rules they obey.
-	Whatever we then prove from the rules alone will be true in every world that obeys them, at once.
+	We have seen two very different worlds, moves of a card and positions on a clock, obeying the same four rules. The
+	great trick of modern mathematics is to stop asking <em>what</em> the things are and to keep only the rules they
+	obey. Whatever we then prove from the rules alone is true, at one stroke, in every world that obeys them.
 </p>
 
 <Definition id="def-group" title="Group">
@@ -379,7 +395,9 @@
 		<span class="nw">\(\circ\).</span> A rule that combines two elements into one like this is called a <dfn>binary operation</dfn>.
 	</li>
 	<li>
-		<span class="nw">“\(a\)</span> in <span class="nw">\(G\)”</span> is often written <span class="nw">\(a \in G\),</span> read <span class="nw">“\(a\)</span> is an element of <span class="nw">\(G\)”,</span> as in
+		<span class="nw">“\(a\)</span> in <span class="nw">\(G\)”</span> is often written
+		<span class="nw">\(a \in G\),</span> read <span class="nw">“\(a\)</span> is an element of
+		<span class="nw">\(G\)”,</span> as in
 		<Ref to="foundations/sets-and-functions" />.
 	</li>
 	<li>
@@ -393,7 +411,7 @@
 		subtraction of numbers is <em>not</em> associative, since \((5 - 3) - 1 = 1\) but <span class="nw">\(5 - (3 - 1) = 3\).</span>
 	</li>
 	<li>
-		The <strong>identity</strong> is the element that does nothing — the move <span class="nw">\(e\),</span> the number \(0\) on the clock.
+		The <strong>identity</strong> is the element that does nothing: the move \(e\), the number \(0\) on the clock.
 	</li>
 	<li>
 		\(a^{-1}\) is read <span class="nw">“\(a\)</span> inverse”. It is just a name for the element that undoes <span class="nw">\(a\);</span> it does <em>not</em> mean
@@ -404,79 +422,82 @@
 <Intuition title="A job description, not a list of ingredients">
 	<p>
 		The definition never says what the elements of a group <em>are</em>. They could be moves, numbers, colours, or the
-		tables, chairs and beer mugs of Hilbert’s quip at the start of <Ref to="foundations/sets-and-functions" />. The
-		axioms are a job description. Anything that can perform the four roles — combine, combine without caring about
-		brackets, contain a do-nothing element, allow undoing — is a group, and everything we prove about groups applies
+		tables, chairs and beer mugs of Hilbert’s quip at the start of <Ref to="foundations/sets-and-functions" />.
+		The four rules, also called the <em>axioms</em>, are a job description. Anything that can do the four jobs
+		(combine, combine without caring about brackets, contain a do-nothing element, allow undoing) is a group, and
+		everything we prove about groups applies
 		to it.
 	</p>
 </Intuition>
 
 <p>
-	Most of the time we write the operation as plain juxtaposition, \(ab\) instead of <span class="nw">\(a * b\),</span> and speak of “the group
-	<span class="nw">\(G\)”</span> even though, strictly, the group is the set <em>together with</em> its operation. When the operation could be
-	in doubt, we write the pair: \((\Z, +)\) is “the integers under addition”.
+	Most of the time we leave out the star and write \(ab\) instead of \(a * b\), and we speak of
+	<span class="nw">“the group \(G\)”</span> even though, strictly, the group is the set <em>together with</em> its
+	operation. When the operation could be in doubt, we write the pair: \((\Z, +)\) is “the integers under addition”.
 </p>
 
 <h3 id="first-proofs">Your first proofs about groups</h3>
 
 <p>
-	Here is a first taste of how much follows from the four rules alone. The definition says there is <em>an</em>
-	identity element and <em>an</em> inverse of each element. Could there be two different identities? Could an element
-	have two different inverses? The rules say no.
+	A surprising amount follows from the four rules alone. Here is a first taste. The definition says there is
+	<em>an</em> identity element and <em>an</em> inverse of each element. Could there be two different identities?
+	Could an element have two different inverses? The rules say no. (The small facts of this section are proved in the
+	same spirit in Judson’s free textbook <Cite k="judson2025" loc="§3.2" />.)
 </p>
 
 <Proposition title="Identities and inverses are unique">
 	<p>
 		A group has only one identity element, and each element \(a\) has only one inverse.
-		<Cite k="judson2025" loc="Props 3.2.10–3.2.11" />
 	</p>
 </Proposition>
 
 <Proof>
 	<p>
 		Suppose \(e\) and \(e'\) (read “e prime”) are both identity elements. Combine them: <span class="nw">\(e e'\).</span> Because \(e\) is an
-		identity, <span class="nw">\(e e' = e'\).</span> Because \(e'\) is an identity, <span class="nw">\(e e' = e\).</span> So <span class="nw">\(e = e e' = e'\):</span> they were the same
+		identity, <span class="nw">\(e e' = e'\).</span> Because \(e'\) is an identity,
+		<span class="nw">\(e e' = e\).</span> So <span class="nw">\(e = e e' = e'\):</span> they were the same
 		element all along.
 	</p>
 	<p>
 		Now suppose \(b\) and \(c\) are both inverses of <span class="nw">\(a\),</span> so \(ba = e\) and <span class="nw">\(ac = e\).</span> Then
 		\[ b \;=\; b e \;=\; b (a c) \;=\; (b a) c \;=\; e c \;=\; c . \]
-		Each step uses exactly one rule: the identity, then <span class="nw">\(ac = e\),</span> then associativity, then <span class="nw">\(ba = e\),</span> then the
+		Each step uses one rule: the identity, then <span class="nw">\(ac = e\),</span> then associativity, then <span class="nw">\(ba = e\),</span> then the
 		identity again. So <span class="nw">\(b = c\).</span>
 	</p>
 </Proof>
 
 <p>
-	Here is a second fact, which explains the experiment with the triangle. How do you undo “first <span class="nw">\(h\),</span> then <span class="nw">\(g\)”?</span>
-	You must undo the <em>last</em> move first: undo <span class="nw">\(g\),</span> then undo <span class="nw">\(h\).</span> In symbols,
+	Here is a second fact, about undoing. How do you undo <span class="nw">“first \(h\),</span> then \(g\)”? You must
+	undo the <em>last</em> move first: undo \(g\), then undo \(h\). In symbols,
 	\[ (gh)^{-1} = h^{-1} g^{-1} . \]
-	To check it, combine: \((gh)(h^{-1}g^{-1}) = g(hh^{-1})g^{-1} = geg^{-1} = gg^{-1} = e\), so \(h^{-1}g^{-1}\) undoes
-	\(gh\), and by uniqueness it is <em>the</em> inverse <Cite k="judson2025" loc="Prop 3.2.12" />. This is often called the
-	<em>socks-and-shoes rule</em>: you put on socks, then shoes, but you take off the shoes first.
+	To check it, combine: \((gh)(h^{-1}g^{-1}) = g(hh^{-1})g^{-1} = geg^{-1} = gg^{-1} = e\), and the other order
+	works in the same way. So \(h^{-1}g^{-1}\) undoes \(gh\), and since inverses are unique, it is <em>the</em>
+	inverse. This is often called the <em>socks-and-shoes rule</em>: you put on socks, then shoes, but you take off
+	the shoes first.
 </p>
 
 <h3 id="cayley-tables">Cayley tables and the Sudoku property</h3>
 
 <p>
-	For a finite group we can write down the whole operation as a table, like the one you filled in for the triangle: the
-	entry in row \(g\) and column \(h\) is <span class="nw">\(gh\).</span> Such a table is called a <dfn>Cayley table</dfn>. In both of our tables
-	you may have noticed that <em>every element appears exactly once in every row and exactly once in every column</em>,
-	like the digits of a Sudoku. It is no coincidence. Cayley, in the 1854 paper that introduced such tables, already
-	observed that “as well each line as each column of the square will contain all the symbols” <Cite k="cayley1854" />:
-	every row, and every column too. Here is why.
+	For a finite group we can write down the whole operation as a table, like the one you filled in for the triangle:
+	the entry in row \(g\) and column \(h\) is \(gh\). Such a table is called a <dfn>Cayley table</dfn>. In both of
+	our tables you may have noticed that <em>every element appears exactly once in every row and exactly once in every
+	column</em>, like the digits of a Sudoku. This happens in every group. Arthur Cayley, in the 1854 paper that
+	introduced such tables, already observed that “as well each line as each column of the square will contain all the
+	symbols” <Cite k="cayley1854" />: every row, and every column too. The reason is a small law.
 </p>
 
 <Proposition title="The cancellation law">
 	<p>
-		In a group, if \(ab = ac\) then <span class="nw">\(b = c\).</span> Likewise, if \(ba = ca\) then <span class="nw">\(b = c\).</span>
-		<Cite k="judson2025" loc="Prop 3.2.15" />
+		In a group, if \(ab = ac\) then \(b = c\). Likewise, if \(ba = ca\) then \(b = c\).
 	</p>
 </Proposition>
 
 <Proof>
 	<p>
 		Multiply both sides of \(ab = ac\) on the left by <span class="nw">\(a^{-1}\):</span> <span class="nw">\(a^{-1}(ab) = a^{-1}(ac)\).</span> By associativity this is
-		<span class="nw">\((a^{-1}a)b = (a^{-1}a)c\),</span> that is <span class="nw">\(eb = ec\),</span> that is <span class="nw">\(b = c\).</span> The second statement is proved the same way,
+		<span class="nw">\((a^{-1}a)b = (a^{-1}a)c\),</span> that is <span class="nw">\(eb = ec\),</span> that is
+		<span class="nw">\(b = c\).</span> The second statement is proved the same way,
 		multiplying on the right.
 	</p>
 </Proof>
@@ -499,19 +520,24 @@
 
 <History title="Galois and Cayley" people="galois,cayley">
 	<p>
-		The word “group” (<em>groupe</em>) was first used in this sense by Évariste Galois, who used groups of permutations
-		to decide which polynomial equations can be solved by a formula. A paper he sent to the Academy was lost when Fourier,
-		its secretary, died. Galois died after a duel in May 1832, aged twenty; the night before, he wrote a long letter to his
-		friend Auguste Chevalier summarising his discoveries <Cite k="neumann2011" />. Chevalier had the letter printed within
-		months, but the main papers waited until 1846. Twenty-two years after the duel Arthur Cayley, then a practising lawyer,
-		gave the first abstract definition of a group (this chapter’s epigraph) and displayed his groups as tables, which now
-		carry his name. In his fourteen years at the bar he published about 250 papers. He paid his debt in a footnote: “The
-		idea of a group as applied to permutations or substitutions is due to Galois” <Cite k="cayley1854" />.
+		Évariste Galois was the first to use the word “group” (<em>groupe</em>) in this sense. With groups of
+		rearrangements, or <em>permutations</em>, he decided which equations can be solved by a formula with roots in
+		it, like the one for quadratic equations. A paper he sent to the Academy of Sciences in Paris was lost when
+		Fourier, its secretary, died. Galois himself died after a duel in May 1832, aged twenty; the night before the
+		duel he wrote a long letter to his friend Auguste Chevalier, summarising his discoveries
+		<Cite k="neumann2011" />. Chevalier had the letter printed within months, but the main papers waited until
+		1846.
+	</p>
+	<p>
+		Arthur Cayley, then a practising lawyer, gave the first abstract definition of a group twenty-two years after
+		the duel (it is this chapter’s epigraph) and displayed his groups as tables, which now carry his name. In his
+		fourteen years at the bar he published about 250 papers. He paid his debt in a footnote: “The idea of a group
+		as applied to permutations or substitutions is due to Galois” <Cite k="cayley1854" />.
 	</p>
 </History>
 
 <!-- ─────────────────────────────────────────────────────────────────── -->
-<h2 id="examples">A gallery of groups — and some impostors</h2>
+<h2 id="examples">A gallery of groups, and some impostors</h2>
 
 <p>
 	A definition earns its keep through its examples. Here are the groups we will meet again and again; after them come
@@ -521,21 +547,19 @@
 <ul>
 	<li>
 		<strong>\((\Z, +)\)</strong>, the integers under addition. The identity is <span class="nw">\(0\);</span> the inverse of \(a\) is <span class="nw">\(-a\).</span>
-		This is the most important group in this book: homology will count the hole in a circle with one copy of \(\Z\),
-		and the two independent holes of a torus with two.
+		You will meet it in almost every chapter: homology will report the hole of a circle as one copy of \(\Z\), and the two independent holes of a torus as two.
 	</li>
 	<li>
 		<strong>\((\Z/n, +)\)</strong>, clock arithmetic with \(n\) hours. The identity is <span class="nw">\(0\);</span> the inverse of \(a\) is
 		\(n - a\) (and \(0\) is its own inverse).
 	</li>
 	<li>
-		<strong>\((\R, +)\)</strong>, the real numbers — all the points of the number line, including fractions and numbers
-		like \(\sqrt 2\) and \(\pi\) — under addition.
+		<strong>\((\R, +)\)</strong>, the real numbers, that is, all the points of the number line, under addition.
 	</li>
 	<li>
-		<strong>\((\R \setminus \{0\}, \times)\)</strong>, the nonzero real numbers under multiplication. (The symbol
-		\(\setminus\) means “remove”: \(\R \setminus \{0\}\) is “the real numbers with \(0\) removed”.) Here the identity
-		is <span class="nw">\(1\),</span> and the inverse of \(a\) is <span class="nw">\(1/a\).</span>
+		<strong>\((\R \setminus \{0\}, \times)\)</strong>, the nonzero real numbers under multiplication. (Remember
+		the symbol \(\setminus\), “without”: \(\R \setminus \{0\}\) is \(\R\) with \(0\) removed.) Here the identity
+		is \(1\), and the inverse of \(a\) is \(1/a\).
 	</li>
 	<li>
 		<strong>\((\{+1, -1\}, \times)\)</strong>, the two signs under multiplication: <span class="nw">\((-1)\times(-1) = +1\).</span>
@@ -567,18 +591,20 @@
 	<li>
 		<strong>The <dfn>trivial group</dfn></strong> <span class="nw">\(\{0\}\),</span> with a single element and the only possible rule
 		<span class="nw">\(0 + 0 = 0\).</span> It is the smallest group there is, and it will be the answer to many homology questions
-		(“no holes here”), so it is usually written plain <span class="nw">\(0\).</span>
+		(“no holes here”), so it is usually written plain \(0\). The sign \(0\) thus has three jobs: a number, the
+		do-nothing element of a group, and the group that contains nothing else. The context always tells which is
+		meant.
 	</li>
 </ul>
 
 <p>
-	The number of elements of a group \(G\) is called its <dfn>order</dfn> and written <span class="nw">\(|G|\).</span> So <span class="nw">\(|D_3| = 6\),</span>
-	<span class="nw">\(|\Z/n| = n\),</span> and \(\Z\) and \(\R\) have infinite order.
+	The number of elements of a group \(G\) is called its <dfn>order</dfn> and written \(|G|\). So \(|D_3| = 6\),
+	\(|\Z/n| = n\), and \(\Z\) and \(\R\) have infinite order. (This has nothing to do with the order in which moves
+	are done. Mathematics has more ideas than words.)
 </p>
 
 <p>
-	And here are some impostors — pairs of a set and an operation that fail at least one rule. Each failure teaches
-	something.
+	And here are some impostors: pairs of a set and an operation that fail at least one rule.
 </p>
 
 <ul>
@@ -599,8 +625,10 @@
 	</li>
 	<li>
 		<strong>\((\Z/6 \setminus \{0\}, \times)\)</strong>, the nonzero numbers on a 6-hour clock under clock
-		multiplication, is not closed either: <span class="nw">\(2 \times 3 = 6 = 0\),</span> which has been removed. Strangely,
-		\((\Z/5 \setminus \{0\}, \times)\) <em>is</em> a group. The difference is that \(5\) is prime and \(6\) is not.
+		multiplication (multiply as usual, then wrap around), is not closed either: \(2 \times 3 = 6 = 0\), which has
+		been removed. Strangely, \((\Z/5 \setminus \{0\}, \times)\) <em>is</em> a group. The difference is that \(5\)
+		is prime and \(6\) is not. A prime number divides a product only if it divides one of the factors, so on a
+		5-hour clock two nonzero numbers can never multiply to \(0\).
 	</li>
 </ul>
 
@@ -630,20 +658,28 @@
 
 <History title="Abel’s pamphlet" people="abel">
 	<p>
-		The word honours the Norwegian mathematician Niels Henrik Abel, who, like Galois, died young and changed the theory of
-		equations. In 1824, poor as he always was, he proved that the general equation of the fifth degree cannot be solved by
-		a formula, and printed the proof at his own expense, squeezed onto six pages to save money. He sent a
-		copy to Gauss, in whose papers it was found after his death, unopened. At Christmas 1828 Abel fell seriously ill on a
-		sledge journey to visit his fiancée, and he died in April 1829, aged twenty-six; two days later his friend August
-		Crelle wrote to tell him that a post had been found for him in Berlin. The word
-		is usually written with a small “a”, as if it were an ordinary word — which, in algebra, it now is.
+		Niels Henrik Abel, the Norwegian mathematician after whom these groups are named, died young, as Galois did,
+		and like him changed the theory of equations. In 1824, poor as he always was, he proved that the general
+		equation of the fifth degree cannot be solved by a formula with roots in it, and printed the proof at his own
+		expense, squeezed onto six pages to save money. He sent a copy to Gauss. It was found among Gauss’s papers
+		after Gauss had died, unopened.
+	</p>
+	<p>
+		At Christmas 1828 Abel fell seriously ill on a sledge journey to visit his fiancée, and he died in April 1829,
+		aged twenty-six. Two days later his friend August Crelle wrote to tell him that a post had been found for him
+		in Berlin. The word “abelian” is usually written with a small “a”, as if it were an ordinary word. In algebra,
+		by now, it is.
 	</p>
 </History>
 
 <p>
-	Most of our examples are abelian: <span class="nw">\(\Z\),</span> <span class="nw">\(\Z/n\),</span> <span class="nw">\(\R\),</span> <span class="nw">\(\R \setminus \{0\}\),</span> the two signs, the rotations of a
-	square, the symmetries of a rectangle. The triangle group \(D_3\) is not: \(r f_1 = f_3\) but <span class="nw">\(f_1 r = f_2\).</span> One
-	way to see why is to follow the arrow on the card. A flip reverses the arrow, so “flip, rotate anticlockwise, flip
+	Most of our examples are abelian: <span class="nw">\(\Z\),</span> <span class="nw">\(\Z/n\),</span>
+	<span class="nw">\(\R\),</span> <span class="nw">\(\R \setminus \{0\}\),</span> the two signs, the rotations of a
+	square, the symmetries of a rectangle. The group of braids is not, and neither is the triangle group \(D_3\): \(r f_1 = f_3\) but \(f_1 r = f_2\).
+</p>
+
+<p>
+	To see why, follow the arrow on the card. A flip reverses the arrow, so “flip, rotate anticlockwise, flip
 	back” is the same as rotating <em>clockwise</em>:
 	\[ f_1 \, r \, f_1 = r^2 = r^{-1} . \]
 	If \(D_3\) were abelian, the left side would simplify to <span class="nw">\(f_1 f_1 r = r\),</span> and we would get <span class="nw">\(r = r^{-1}\),</span> which is
@@ -652,16 +688,16 @@
 
 <Warning title="“Abelian” is about every pair">
 	<p>
-		Some pairs of elements of \(D_3\) do commute — \(r\) and <span class="nw">\(r^2\),</span> for instance, or \(e\) and anything. That does not
-		make \(D_3\) abelian. The definition asks for \(ab = ba\) for <em>all</em> pairs, and one failing pair is enough to
-		spoil it.
+		Some pairs of elements of \(D_3\) do <em>commute</em>, meaning that their order does not matter: \(r\) and
+		\(r^2\), for instance, or \(e\) and anything. That does not make \(D_3\) abelian. The definition asks for
+		\(ab = ba\) for <em>all</em> pairs, and one failing pair is enough to spoil it.
 	</p>
 </Warning>
 
 <h3 id="additive-notation">Additive notation</h3>
 
 <p>
-	For abelian groups there is a special, very convenient way of writing. Since the operation behaves like addition, we
+	For abelian groups there is a special, very convenient notation. Since the operation behaves like addition, we
 	write it as addition.
 </p>
 
@@ -681,7 +717,7 @@
 		</table>
 	</div>
 	<p>
-		We use \(+\) <em>only</em> for abelian groups. Seeing a plus sign is a promise that the order of the terms does not
+		We use \(+\) <em>only</em> for abelian groups. A plus sign is a promise that the order of the terms does not
 		matter, so <span class="nw">\(a + b - c = -c + b + a\).</span>
 	</p>
 </Notation>
@@ -701,9 +737,8 @@
 	<p>
 		Non-abelian groups will still have their say, among knots and braids (<Ref to="homology/knots" />) and above all in
 		the <em>fundamental group</em> of a shape, which records how loops can be combined (<Ref to="topology/homotopy" />).
-		For a figure-eight that group is not abelian. A theorem of Witold Hurewicz (<Ref to="homology/invariance" />) says
-		that, for a shape in which any two points can be joined by a path, the first homology group is exactly the
-		fundamental group made abelian <Cite k="hatcher2002" loc="Thm 2A.1" />.
+		For a figure eight, two loops joined at a point, that group is not abelian. A theorem of Witold Hurewicz (<Ref to="homology/invariance" />) says
+		that, for a shape in which any two points can be joined by a path, the first homology group is the fundamental group made abelian <Cite k="hatcher2002" loc="Thm 2A.1" />.
 	</p>
 </KeyIdea>
 
@@ -730,8 +765,15 @@
 </Definition>
 
 <p>
-	(Associativity never needs checking for a subgroup: it holds for all elements of <span class="nw">\(G\),</span> so in particular for those of
-	<span class="nw">\(H\).)</span> Some examples, in additive notation where the group is abelian:
+	(Associativity never needs checking for a subgroup: it holds for all elements of \(G\), so in particular for those
+	of \(H\).)
+</p>
+
+<p>
+	You have met these three conditions before. In <Ref to="foundations/equivalence" /> they were the three everyday
+	facts that made “same remainder” an equivalence relation: \(0\) is a multiple of \(n\), the negative of a multiple
+	is a multiple, and so is the sum of two. In our new words, the multiples of \(n\) form a subgroup of \(\Z\). Here
+	they are again among some examples, in additive notation where the group is abelian:
 </p>
 
 <ul>
@@ -745,7 +787,9 @@
 	</li>
 	<li>\(\{0, 2, 4\}\) is a subgroup of <span class="nw">\(\Z/6\),</span> and so is \(\{0, 3\}\) (on a 6-hour clock, <span class="nw">\(3 + 3 = 0\)).</span></li>
 	<li>
-		In <span class="nw">\(D_3\):</span> the rotations <span class="nw">\(\{e, r, r^2\}\),</span> and also each <span class="nw">\(\{e, f_1\}\),</span> <span class="nw">\(\{e, f_2\}\),</span> <span class="nw">\(\{e, f_3\}\).</span>
+		In <span class="nw">\(D_3\):</span> the rotations <span class="nw">\(\{e, r, r^2\}\),</span> and also each
+		<span class="nw">\(\{e, f_1\}\),</span> <span class="nw">\(\{e, f_2\}\),</span>
+		<span class="nw">\(\{e, f_3\}\).</span>
 	</li>
 	<li>Every group has two boring subgroups: the trivial subgroup \(\{e\}\) and the whole group <span class="nw">\(G\).</span></li>
 </ul>
@@ -760,10 +804,10 @@
 
 <Warning title="ℤ/n is not a subgroup of ℤ">
 	<p>
-		It is tempting to think of \(\Z/n\) as the numbers \(\{0, 1, \dots, n-1\}\) sitting inside <span class="nw">\(\Z\).</span> But that set is
-		not a subgroup of <span class="nw">\(\Z\):</span> in <span class="nw">\(\Z\),</span> <span class="nw">\(1 + (n-1) = n\),</span> which is not in the set. Clock arithmetic is not a piece of
-		integer arithmetic; it is integer arithmetic <em>with some things declared equal</em>. That process — building a new
-		group by collapsing, rather than by cutting out a piece — is the subject of the next chapter.
+		It is tempting to think of \(\Z/n\) as the numbers \(\{0, 1, \dots, n-1\}\) sitting inside \(\Z\). But that
+		set is not a subgroup of \(\Z\): in \(\Z\), \(1 + (n-1) = n\), which is not in the set. Clock arithmetic is
+		not a piece of integer arithmetic; it is integer arithmetic <em>with some things declared equal</em>. Building
+		a new group in that way, by collapsing and not by cutting out a piece, is the subject of the next chapter.
 	</p>
 </Warning>
 
@@ -771,8 +815,10 @@
 
 <p>
 	Pick an element \(a\) of an abelian group and ask: what is the smallest subgroup that contains it? It must contain
-	<span class="nw">\(a + a = 2a\),</span> and <span class="nw">\(3a\),</span> and so on; it must contain <span class="nw">\(0\),</span> and <span class="nw">\(-a\),</span> <span class="nw">\(-2a\),</span> and so on. And the collection of all
-	these multiples is already a subgroup (the sum of two multiples of \(a\) is a multiple of <span class="nw">\(a\)).</span> So the answer is
+	<span class="nw">\(a + a = 2a\),</span> and <span class="nw">\(3a\),</span> and so on; it must contain
+	<span class="nw">\(0\),</span> and <span class="nw">\(-a\),</span> <span class="nw">\(-2a\),</span> and so on. And
+	the collection of all
+	these multiples is already a subgroup (sums and negatives of multiples of \(a\) are multiples of <span class="nw">\(a\)).</span> So the answer is
 	\[ \langle a \rangle = \{\, ka \;:\; k \in \Z \,\} = \{\dots, -2a, -a, 0, a, 2a, 3a, \dots\} , \]
 	read “the subgroup generated by <span class="nw">\(a\)”.</span> (In multiplicative notation it consists of the powers <span class="nw">\(a^k\).)</span> The colon
 	inside the braces is read “such that” or “where”: “all <span class="nw">\(ka\),</span> where \(k\) is an integer”.
@@ -803,10 +849,14 @@
 <h3 id="order">The order of an element</h3>
 
 <p>
-	On a clock, keep adding the same number and you must eventually come back to <span class="nw">\(0\).</span> On a 12-hour clock, starting
-	from \(0\) and adding \(3\) each time gives <span class="nw">\(3, 6, 9, 12 = 0\):</span> four steps. That count will matter in
-	homology. A Klein bottle carries a loop that is not the edge of any piece of the surface, yet the same loop traced twice
-	<em>is</em> the edge of a piece. In homology it behaves like a clock hand that returns after two steps
+	On a clock, keep adding the same number and you must eventually come back to \(0\). On a 12-hour clock, starting
+	from \(0\) and adding \(3\) each time gives \(3, 6, 9, 12 = 0\): four steps.
+</p>
+
+<p>
+	That count will matter in homology. The <em>Klein bottle</em>, a surface you will glue together yourself in
+	<Ref to="topology/gluing" />, carries a strange loop. The loop is not the edge of any piece of the surface; yet go
+	round it twice, and the double loop is. In homology it behaves like a clock hand that comes home after two steps
 	(<Ref to="homology/computing" />).
 </p>
 
@@ -818,9 +868,18 @@
 </Definition>
 
 <p>
-	The order of \(a\) is exactly the number of elements of <span class="nw">\(\langle a \rangle\):</span> the walk \(0, a, 2a, \dots\) visits new
-	elements until it first returns to <span class="nw">\(0\),</span> and then repeats. In <span class="nw">\(\Z\),</span> every element except \(0\) has infinite order —
-	adding \(3\) to itself never gives <span class="nw">\(0\).</span> In <span class="nw">\(D_3\),</span> the flips have order \(2\) and <span class="nw">\(r\),</span> \(r^2\) have order <span class="nw">\(3\).</span>
+	Suppose \(a\) has order \(k\), and follow the walk \(0, a, 2a, \dots\) from the start. It visits new elements until it returns to
+	\(0\) at step \(k\), and from then on it repeats. (It cannot get caught in a loop that misses \(0\): if two stops
+	\(ia\) and \(ja\) with \(0 \lt i \lt j\) were equal, then \((j - i)a\) would be \(0\), and the walk would have
+	been home already.) Walking backwards finds nothing new either, since \(-a = (k-1)a\). So \(\langle a \rangle\)
+	has exactly \(k\) elements.
+</p>
+
+<p>
+	In other words, the order of the <em>element</em> \(a\) is the order, in the earlier sense, of the <em>group</em>
+	\(\langle a \rangle\) that it generates. One word, one number. In \(\Z\), every element except \(0\) has infinite
+	order: adding \(3\) to itself never gives \(0\). In \(D_3\), the flips have order \(2\), and \(r\) and \(r^2\)
+	have order \(3\).
 </p>
 
 <p>
@@ -828,7 +887,8 @@
 	whole number that divides both \(n\) and <span class="nw">\(k\);</span> for example \(\gcd(12, 9) = 3\) and <span class="nw">\(\gcd(12, 5) = 1\).</span> Then the
 	order of \(k\) in \(\Z/n\) is
 	\[ \operatorname{order}(k) = \frac{n}{\gcd(n, k)} . \]
-	(For <span class="nw">\(k \ge 1\),</span> the walk \(0, k, 2k, \dots\) returns to \(0\) the first time it reaches a common multiple of \(k\) and <span class="nw">\(n\),</span> and the
+	(For <span class="nw">\(k \ge 1\),</span> the walk \(0, k, 2k, \dots\) returns to \(0\) the first time it reaches
+	a common multiple of \(k\) and <span class="nw">\(n\),</span> and the
 	smallest such is <span class="nw">\(nk / \gcd(n,k)\),</span> reached after \(n/\gcd(n,k)\) steps; <Cite
 		k="judson2025"
 		loc="Thm 4.1.13"
@@ -841,41 +901,40 @@
 	<GeneratorExplorer />
 	{#snippet caption()}
 		Starting at \(0\) and repeatedly adding \(k\) traces a star that closes up when it returns to <span class="nw">\(0\).</span> The dots it
-		visits form the subgroup <span class="nw">\(\langle k \rangle\).</span> (The <Tone night="white" day="dark" /> arrow is the first step.) Which \(k\) visit every dot? What happens when \(n\) is prime? The
+		visits form the subgroup <span class="nw">\(\langle k \rangle\).</span> (The <Tone night="white" day="dark" />
+		arrow is the first step.) Which \(k\) visit every dot? What happens when \(n\) is prime? The
 		chips list every subgroup of <span class="nw">\(\Z/n\):</span> there is exactly one for each divisor of <span class="nw">\(n\).</span>
 	{/snippet}
 </Figure>
 
 <p>
-	In a finite group every element has finite order: the walk \(e, a, a^2, \dots\) must eventually repeat, and if \(a^i = a^j\) with
-	<span class="nw">\(i < j\),</span> cancelling gives <span class="nw">\(a^{j-i} = e\).</span> In 1902 William
-	Burnside asked about the converse. Suppose a group is generated by finitely many elements and every element has finite order; must
-	the group be finite? In general the answer is no, as Evgeny Golod and Igor Shafarevich showed in 1964. But Burnside also asked a
-	sharper version, in which one fixed number \(n\) works for everybody, \(g^n = e\) for every element <span class="nw">\(g\),</span> and one small case of it has
-	resisted for more than a century.
+	A side trip, which you may skip. In a finite group every element has finite order: the walk \(e, a, a^2, \dots\)
+	must eventually repeat, and if \(a^i = a^j\) with \(i < j\), cancelling gives \(a^{j-i} = e\). In 1902 William
+	Burnside asked about the converse. Suppose a group is generated by finitely many elements and every element has
+	finite order; must the group be finite? In general the answer is no, as Evgeny Golod and Igor Shafarevich showed
+	in 1964. But Burnside also asked a stricter version, in which one fixed number \(n\) works for everybody:
+	\(g^n = e\) for every element \(g\). One small case of it has resisted for more than a century.
 </p>
 
 <Conjecture k="burnside">
 	<p>
-		Every element of \(B(2,5)\) has order \(1\) or \(5\), and two elements generate the whole group. The question is whether
-		these two facts force the group to be finite.
+		Two generators and a single rule: every element, taken five times, gives the identity. Nobody knows whether
+		that is enough to make the group finite.
 	</p>
 </Conjecture>
 
 <h3 id="subgroups-of-z">All the subgroups of the integers</h3>
 
 <p>
-	Which subsets of \(\Z\) are subgroups? We have found \(n\Z\) for every <span class="nw">\(n\).</span> Could there be stranger
-	ones — say, the smallest subgroup containing both \(4\) and <span class="nw">\(6\)?</span> Try it: that subgroup must contain
-	<span class="nw">\(6 - 4 = 2\),</span> hence every even number; and anything built from \(4\)s and \(6\)s by adding and subtracting is even, so it
-	contains nothing odd. It is
-	\(2\Z\) all over again. That is no accident.
+	Which subsets of \(\Z\) are subgroups? We have found \(n\Z\) for every \(n\). Could there be stranger ones? Take
+	the smallest subgroup containing both \(4\) and \(6\). It must contain \(6 - 4 = 2\), hence every even number. And
+	anything built from \(4\)s and \(6\)s by adding and subtracting is even, so it contains nothing odd. It is \(2\Z\)
+	once more. The same happens every time.
 </p>
 
 <Theorem title="Subgroups of ℤ">
 	<p>
-		Every subgroup of \(\Z\) is <span class="nw">\(n\Z\),</span> the multiples of some whole number <span class="nw">\(n \ge 0\).</span>
-		<Cite k="judson2025" loc="Cor 4.1.11" />
+		Every subgroup of \(\Z\) is \(n\Z\), the multiples of some whole number \(n \ge 0\).
 	</p>
 </Theorem>
 
@@ -894,23 +953,23 @@
 </Proof>
 
 <p>
-	(For \(4\) and <span class="nw">\(6\),</span> the proof’s \(n\) is <span class="nw">\(2 = \gcd(4, 6)\).)</span> The theorem will pay off in the next chapter,
-	which collapses a subgroup of \(\Z\) to zero: since every subgroup is some <span class="nw">\(n\Z\),</span> the clocks \(\Z/n\) (and \(\Z\)
-	itself, for <span class="nw">\(n = 0\))</span> are the only possible results.
+	(For \(4\) and \(6\), the proof’s \(n\) is \(2 = \gcd(4, 6)\).) We will need this in the next chapter, where a
+	subgroup of \(\Z\) is collapsed to zero: since every subgroup is some \(n\Z\), the clocks \(\Z/n\) (and \(\Z\)
+	itself, for \(n = 0\)) are the only possible results.
 </p>
 
 <!-- ─────────────────────────────────────────────────────────────────── -->
 <h2 id="homomorphisms">Maps that respect the rules: homomorphisms</h2>
 
 <p>
-	Every integer is either even or odd, and there are well-known rules: even plus odd is odd, odd plus odd is even. Look
-	at what those rules let you do. To decide whether \(a + b\) is even you never need \(a\) and \(b\) themselves —
-	only whether <em>they</em> are even. Write \(p(m)\) for the parity of <span class="nw">\(m\):</span> \(p(m) = 0\) if
-	\(m\) is even and \(p(m) = 1\) if \(m\) is odd. Then the parity rules say
+	Every integer is either even or odd, and there are well-known rules: even plus odd is odd, odd plus odd is even.
+	Look at what those rules let you do. To decide whether \(a + b\) is even you never need \(a\) and \(b\)
+	themselves, only whether <em>they</em> are even. Write \(p(m)\) for the parity of \(m\): \(p(m) = 0\) if \(m\) is
+	even and \(p(m) = 1\) if \(m\) is odd. Then the parity rules say
 	\[ p(a + b) = p(a) + p(b) \qquad \text{for all integers } a, b, \]
-	where the addition on the right is the addition of <span class="nw">\(\Z/2\).</span> The function \(p\colon \Z \to \Z/2\) translates the
-	arithmetic of \(\Z\) faithfully into the arithmetic of <span class="nw">\(\Z/2\).</span> It loses a great deal of information — it forgets
-	everything about a number except its parity — but what it keeps, it keeps correctly.
+	where the addition on the right is the addition of \(\Z/2\). The function \(p\colon \Z \to \Z/2\) translates the
+	arithmetic of \(\Z\) into the arithmetic of \(\Z/2\). It forgets almost everything about a number, but what it
+	keeps, it keeps correctly.
 </p>
 
 <p>
@@ -924,20 +983,22 @@
 
 <Definition id="def-homomorphism" title="Homomorphism">
 	<p>
-		A <dfn>homomorphism</dfn> from a group \(G\) to a group \(H\) is a function \(\varphi\colon G \to H\) such that
+		Let \(G\) and \(H\) be two groups. A <dfn>homomorphism</dfn> from \(G\) to \(H\) is a function
+		\(\varphi\colon G \to H\) such that
 		\[ \varphi(ab) = \varphi(a)\, \varphi(b) \qquad \text{for all } a, b \in G . \]
-		For abelian groups written additively, the condition reads <span class="nw">\(\varphi(a + b) = \varphi(a) + \varphi(b)\).</span>
+		For abelian groups written additively, the condition reads \(\varphi(a + b) = \varphi(a) + \varphi(b)\).
 	</p>
 </Definition>
 
 <p>
-	The Greek letter \(\varphi\) is read “phi” (rhymes with “fie”). The word comes from the Greek for “same shape”: a
-	homomorphism carries the shape of the operation across. On the left of the equation we combine in \(G\) and then
-	apply <span class="nw">\(\varphi\);</span> on the right we apply \(\varphi\) and then combine in <span class="nw">\(H\).</span> A homomorphism is a map for which the
-	two routes agree.
+	The Greek letter \(\varphi\) is read “phi” (rhymes with “fie”), and \(H\) is now simply the name of a second
+	group; it is not the subgroup \(H\) of the last section. The word <em>homomorphism</em> comes from the Greek for
+	“same shape”: the map carries the shape of the operation across. On the left of the equation we combine in \(G\)
+	and then apply \(\varphi\); on the right we apply \(\varphi\) and then combine in \(H\). A homomorphism is a map
+	for which the two routes agree.
 </p>
 
-<p>Two consequences follow immediately, and both are used constantly. In additive notation:</p>
+<p>Two consequences follow immediately, and we will use both all the time. In additive notation:</p>
 
 <ul>
 	<li>
@@ -953,7 +1014,9 @@
 <Example title="Homomorphisms and impostors">
 	<ul>
 		<li>
-			Doubling, <span class="nw">\(x \mapsto 2x\),</span> is a homomorphism <span class="nw">\(\Z \to \Z\):</span> <span class="nw">\(2(a + b) = 2a + 2b\).</span> (The arrow \(\mapsto\) is
+			Doubling, <span class="nw">\(x \mapsto 2x\),</span> is a homomorphism
+			<span class="nw">\(\Z \to \Z\):</span> <span class="nw">\(2(a + b) = 2a + 2b\).</span> (The arrow
+			\(\mapsto\) is
 			read “goes to”.)
 		</li>
 		<li>
@@ -976,7 +1039,7 @@
 	{#snippet caption()}
 		The number line is coiled into a spring with \(n\) integers per turn. Look straight down, and the whole spring closes
 		up onto the dial: each integer lands on one of its \(n\) positions. This is the homomorphism <span class="nw">\(\varphi\colon \Z \to \Z/n\).</span> The gold beads
-		are everything that lands on \(0\) — the multiples of \(n\) — and they stack up in a single column. Choose a
+		are everything that lands on \(0\), that is, the multiples of \(n\), and they stack up in a single column. Choose a
 		nonzero \(a\) to light up, in teal, the integers that land on <span class="nw">\(a\):</span> another column, the gold one shifted by <span class="nw">\(a\).</span>
 	{/snippet}
 </Figure>
@@ -984,8 +1047,10 @@
 <h3 id="kernel-image">Kernel and image</h3>
 
 <p>
-	Every homomorphism comes with two subgroups that describe it. Figure 1.3.5 shows both: the gold column is one, and
-	the fact that every position of the dial is hit is the other.
+	Here we meet the second of the book’s four recurring ideas. (The first was the quotient, in
+	<Ref to="foundations/equivalence" />.) About any homomorphism you can ask two questions. What does it send to
+	zero? And what can it reach? You have just seen both answers in Figure 1.3.5: the gold column is everything that
+	lands on \(0\), and every position on the dial is reached. The two answers have names.
 </p>
 
 <Definition title="Kernel and image">
@@ -1007,17 +1072,19 @@
 </Definition>
 
 <p>
-	The kernel lives in the starting group <span class="nw">\(G\);</span> the image lives in the target <span class="nw">\(H\).</span> (The image is the same as the image
-	of a function from <Ref to="foundations/sets-and-functions" />; the kernel is the <Term t="preimage">preimage</Term>
-	of <span class="nw">\(0\).)</span> Let us compute them for our examples.
+	The kernel lives in the starting group \(G\); the image lives in the target \(H\). (The image is the same as the
+	image of a function from <Ref to="foundations/sets-and-functions" />; the kernel is the
+	<Term t="preimage">preimage</Term> of the set \(\{0\}\).) Let us compute them for our examples.
 </p>
 
 <ul>
 	<li>
-		Parity <span class="nw">\(p\colon \Z \to \Z/2\):</span> the kernel is the even integers <span class="nw">\(2\Z\);</span> the image is all of <span class="nw">\(\Z/2\).</span>
+		Parity <span class="nw">\(p\colon \Z \to \Z/2\):</span> the kernel is the even integers
+		<span class="nw">\(2\Z\);</span> the image is all of <span class="nw">\(\Z/2\).</span>
 	</li>
 	<li>
-		Reduction <span class="nw">\(\Z \to \Z/n\):</span> the kernel is <span class="nw">\(n\Z\),</span> the gold column in Figure 1.3.5; the image is all of <span class="nw">\(\Z/n\).</span>
+		Reduction <span class="nw">\(\Z \to \Z/n\):</span> the kernel is <span class="nw">\(n\Z\),</span> the gold
+		column in Figure 1.3.5; the image is all of <span class="nw">\(\Z/n\).</span>
 	</li>
 	<li>
 		The sign <span class="nw">\(s\colon D_3 \to \{+1, -1\}\):</span> the kernel is everything sent to the identity <span class="nw">\(+1\),</span> namely the rotations
@@ -1032,12 +1099,12 @@
 
 <Intuition title="Three ways to think about a kernel">
 	<p>
-		<strong>What gets crushed.</strong> Think of \(\varphi\) as a lens or a shadow. The kernel is the part of \(G\)
-		that the lens cannot see at all — everything flattened onto the single point <span class="nw">\(0\).</span>
+		<strong>What gets crushed.</strong> Think of \(\varphi\) as a lamp that throws a shadow of \(G\) onto \(H\).
+		The kernel is everything whose shadow falls on the single point \(0\).
 	</p>
 	<p>
 		<strong>The solutions of an equation.</strong> The kernel is the set of solutions \(x\) of the equation
-		<span class="nw">\(\varphi(x) = 0\).</span> If you have met linear equations, this is the “homogeneous equation” of linear algebra
+		\(\varphi(x) = 0\). If you have met linear equations, this is the “homogeneous equation” of linear algebra
 		(<Ref to="foundations/linear-algebra" />).
 	</p>
 	<p>
@@ -1045,8 +1112,8 @@
 		\(\varphi\) can detect: \(\varphi(a + k) = \varphi(a) + \varphi(k) = \varphi(a) + 0 = \varphi(a)\).
 	</p>
 	<p>
-		And the image is <strong>the shadow</strong>: everything that can be reached, or equivalently the set of \(b\) for
-		which the equation \(\varphi(x) = b\) has a solution.
+		And the image is <strong>the whole shadow</strong>: everything that can be reached or, put differently, the
+		set of all \(b\) for which the equation \(\varphi(x) = b\) has a solution.
 	</p>
 </Intuition>
 
@@ -1071,12 +1138,18 @@
 
 <KeyIdea title="Remember this pair">
 	<p>
-		In homology, the boundary operation \(\partial\) (read “del” or “boundary”) will be a homomorphism. Its
-		<strong>kernel</strong> will be the <span class="tx-gold">cycles</span> — the chains with no boundary, like a loop
-		— and its <strong>image</strong> will be the <span class="tx-teal">boundaries</span> — the chains that are the edge
-		of something filled in. (There will be one \(\partial\) for each dimension; the cycles are the kernel of one of them
-		and the boundaries are the image of the next one up.) A hole is a cycle that is not a boundary. Kernel and image are
-		the two words homology is built from.
+		In homology, the boundary operation \(\partial\) (read “del” or “boundary”) will be a homomorphism between
+		groups of chains. To an edge from a point \(p\) to a point \(q\) it assigns \(q - p\), “the end minus the start”. Add up the
+		edges of a path, one after the other, and every point in the middle cancels: what is left is the last point
+		minus the first. If the path is a loop, these two are the same point, and the answer is \(0\). So loops are in
+		the kernel.
+	</p>
+	<p>
+		In general, the <strong>kernel</strong> of \(\partial\) will be the <span class="tx-gold">cycles</span>, the
+		chains with no boundary, and its <strong>image</strong> will be the <span class="tx-teal">boundaries</span>,
+		the chains that are the edge of something filled in. (There will be one \(\partial\) for each dimension; the
+		cycles are the kernel of one of them and the boundaries are the image of the next one up.) A hole is a cycle
+		that is not a boundary. Kernel and image are the two words homology is built from.
 	</p>
 </KeyIdea>
 
@@ -1084,8 +1157,10 @@
 	<HomomorphismLens />
 	{#snippet caption()}
 		A homomorphism from \(\Z/m\) is completely decided by where it sends <span class="nw">\(1\),</span> since every element is
-		<span class="nw">\(1 + 1 + \dots + 1\).</span> When \(m\) and \(n\) differ, only some choices are allowed (try <span class="nw">\(m = 4\),</span> <span class="nw">\(n = 6\):</span> the
-		greyed-out choices would not respect <span class="nw">\(m \cdot 1 = 0\)).</span> The kernel glows gold and the image teal. Hover over a top dot, or tap it, to see everything that lands in the same place: always a copy of
+		<span class="nw">\(1 + 1 + \dots + 1\).</span> When \(m\) and \(n\) differ, some choices may be forbidden: try
+		\(m = 4\), \(n = 6\). (The greyed-out ones would not respect <span class="nw">\(m \cdot 1 = 0\).)</span> The
+		kernel glows gold and the image teal. Hover over a top dot, or tap it, to see everything that lands in the
+		same place: always a copy of
 		the kernel, shifted. Notice that the number of elements in the kernel times the number in the image is always
 		<span class="nw">\(m\).</span>
 	{/snippet}
@@ -1107,10 +1182,11 @@
 
 <Proof>
 	<p>
-		Everything rests on one observation. For any <span class="nw">\(a, b \in G\),</span>
+		Everything rests on one observation. For any \(a, b \in G\),
 		\[ \varphi(a) = \varphi(b) \iff \varphi(a) - \varphi(b) = 0 \iff \varphi(a - b) = 0 \iff a - b \in \ker\varphi . \]
-		(The double arrow \(\iff\) is read “if and only if”: each statement holds exactly when the next one does.) In words:
-		<em>two elements have the same image exactly when they differ by an element of the kernel.</em>
+		(The double arrow \(\iff\) is read “if and only if”: each statement holds exactly when the next one does. The
+		middle step uses \(\varphi(a - b) = \varphi(a) + \varphi(-b) = \varphi(a) - \varphi(b)\).) In words: <em>two
+		elements have the same image exactly when they differ by an element of the kernel.</em>
 	</p>
 	<p>
 		Suppose \(\varphi\) is injective. If <span class="nw">\(a \in \ker\varphi\),</span> then <span class="nw">\(\varphi(a) = 0 = \varphi(0)\),</span> so \(a = 0\) by
@@ -1123,11 +1199,16 @@
 </Proof>
 
 <p>
-	The observation in the proof is worth more than the theorem. It says that the elements landing on the same point as
-	\(a\) are exactly the elements \(a + k\) with \(k\) in the kernel — a copy of the kernel, shifted to <span class="nw">\(a\).</span> You saw
-	these shifted copies as the teal column in Figure 1.3.5 and as the highlighted dots in Figure 1.3.6. The kernel
-	measures precisely how far \(\varphi\) is from being injective. In the next chapter, these shifted copies get a name
-	— <em>cosets</em> — and become the elements of a new group.
+	The observation in the proof is worth more than the theorem. It says that the elements landing on the same point
+	as \(a\) are the elements \(a + k\) with \(k\) in the kernel: a copy of the kernel, shifted to \(a\). You saw
+	these shifted copies as the teal column in Figure 1.3.5 and as the highlighted dots in Figure 1.3.6. The bigger
+	the kernel, the further \(\varphi\) is from being injective.
+</p>
+
+<p>
+	Compare this with <Ref to="foundations/equivalence" />. There every function sorted its inputs into piles, one for
+	each output, and the piles could have any sizes. For a homomorphism, all the piles are copies of one of them, the
+	kernel. In the next chapter these copies get a name, <em>cosets</em>, and become the elements of a new group.
 </p>
 
 <!-- ─────────────────────────────────────────────────────────────────── -->
@@ -1135,9 +1216,10 @@
 
 <p>
 	Write out the table of the rotations of a square, <span class="nw">\(\{e, \rho, \rho^2, \rho^3\}\),</span> and next to it the addition table
-	of <span class="nw">\(\Z/4\).</span> Rename <span class="nw">\(e \mapsto 0\),</span> <span class="nw">\(\rho \mapsto 1\),</span> <span class="nw">\(\rho^2 \mapsto 2\),</span> <span class="nw">\(\rho^3 \mapsto 3\),</span> and the first table
-	turns into the second, entry for entry. The two groups are made of different things — turns of a square, hours on a
-	clock — but as groups they are indistinguishable.
+	of <span class="nw">\(\Z/4\).</span> Rename <span class="nw">\(e \mapsto 0\),</span>
+	<span class="nw">\(\rho \mapsto 1\),</span> <span class="nw">\(\rho^2 \mapsto 2\),</span>
+	<span class="nw">\(\rho^3 \mapsto 3\),</span> and the first table
+	turns into the second, entry for entry. The two groups are made of different things, turns of a square and hours on a clock, but as groups they are indistinguishable.
 </p>
 
 <Definition title="Isomorphism">
@@ -1149,46 +1231,62 @@
 </Definition>
 
 <p>
-	An isomorphism is exactly a <em>renaming</em>: a way of matching up the elements of \(G\) and \(H\) one for one so
+	An isomorphism is a <em>renaming</em>: a way of matching up the elements of \(G\) and \(H\) one for one so
 	that the table of \(G\) becomes the table of <span class="nw">\(H\).</span> (The inverse of an isomorphism is automatically an isomorphism
 	too, so the relationship goes both ways.) Some examples:
 </p>
 
 <ul>
 	<li>The rotations of a square <span class="nw">\(\cong \Z/4\),</span> by <span class="nw">\(\rho^k \mapsto k\).</span></li>
-	<li>The two signs \(\{+1, -1\}\) under multiplication <span class="nw">\(\cong \Z/2\),</span> by <span class="nw">\(+1 \mapsto 0\),</span> <span class="nw">\(-1 \mapsto 1\).</span></li>
+	<li>The two signs \(\{+1, -1\}\) under multiplication <span class="nw">\(\cong \Z/2\),</span> by
+	<span class="nw">\(+1 \mapsto 0\),</span> <span class="nw">\(-1 \mapsto 1\).</span></li>
 	<li>The rotations of the triangle <span class="nw">\(\{e, r, r^2\} \cong \Z/3\).</span></li>
 	<li>
-		<span class="nw">\((\Z/5 \setminus \{0\}, \times) \cong \Z/4\):</span> the powers of \(2\) on a 5-hour clock are <span class="nw">\(2^0 = 1\),</span> <span class="nw">\(2^1 = 2\),</span>
+		<span class="nw">\((\Z/5 \setminus \{0\}, \times) \cong \Z/4\):</span> the powers of \(2\) on a 5-hour clock
+		are <span class="nw">\(2^0 = 1\),</span> <span class="nw">\(2^1 = 2\),</span>
 		<span class="nw">\(2^2 = 4\),</span> <span class="nw">\(2^3 = 8 = 3\),</span> so the renaming \(k \mapsto 2^k\) turns clock <em>addition</em> mod 4 into clock
 		<em>multiplication</em> mod 5.
 	</li>
 	<li>
-		<span class="nw">\(\Z \cong 2\Z\),</span> by <span class="nw">\(x \mapsto 2x\).</span> An infinite group can be isomorphic to a part of itself — the integers and
-		the even integers are “the same group”, merely with every name doubled.
+		<span class="nw">\(\Z \cong 2\Z\),</span> by <span class="nw">\(x \mapsto 2x\).</span> An infinite group can
+		be isomorphic to a part of itself: the integers and the even integers are “the same group”, merely with every
+		name doubled.
 	</li>
 </ul>
+
+<p>
+	The first four lines are really one argument. Suppose a single element \(a\) generates a group with \(n\)
+	elements. The walk \(0, a, 2a, \dots\) visits every element once and comes home at step \(n\), like the hand of an
+	\(n\)-hour clock. And since \(ka + la = (k + l)a\), adding elements is adding hours. So the renaming
+	\(ka \mapsto k\) turns the group into that clock: <em>every cyclic group with
+	\(n\) elements is isomorphic to \(\Z/n\)</em>. And if the group is infinite, the walk never comes home, and the
+	same renaming, with negative \(k\) as well, turns the group into \(\Z\).
+</p>
 
 <Figure num="1.3.7" title="An isomorphism is a renaming" hint="Switch the group · try the renamings">
 	<RenamingIsomorphism />
 	{#snippet caption()}
-		The first table is a group’s own table, coloured by the number each element is renamed to. In the second, the
-		renamed table is compared cell by cell with the addition table of <span class="nw">\(\Z/4\):</span> green where they agree, rose where they
-		do not.
+		The first table is the group’s own; each element wears the colour of the number it is renamed to. In the
+		second table the names have been changed, and the result is compared cell by cell with the addition table of
+		\(\Z/4\): green where the two agree, rose where they do not.
 		For the square, two of the six renamings work. For the rectangle, none does.
 	{/snippet}
 </Figure>
 
 <p>
-	How can we be sure that <em>no</em> renaming turns the rectangle’s table into that of <span class="nw">\(\Z/4\)?</span> A homomorphism sends the
-	identity to the identity, so \(e\) must become <span class="nw">\(0\),</span> and the other three names can be handed out in six ways. Trying all
-	six is one way to be sure, but there is a better one. An isomorphism preserves every property that can be stated in terms of the operation
-	— being abelian, the number of subgroups, the orders of elements <Cite k="judson2025" loc="Thm 9.1.6" />. (For orders: a walk of
-	\(k\) steps that returns to the identity is carried to a walk of \(k\) steps that returns to the identity, and the inverse
-	carries it back.) In \(\Z/4\) the element \(1\) has order <span class="nw">\(4\).</span> In
-	the rectangle group every element has order \(1\) or <span class="nw">\(2\):</span> every symmetry of a rectangle, done twice, is
-	<span class="nw">\(e\).</span> An isomorphism would have to send \(1\) to an element of order <span class="nw">\(4\),</span> and there is none. So the two groups are
-	not isomorphic, even though both have four elements.
+	How can we be sure that <em>no</em> renaming turns the rectangle’s table into that of \(\Z/4\)? We could try them
+	all. A homomorphism sends the identity to the identity, so \(e\) must become \(0\), and the other three names can
+	be handed out in only six ways. But there is a shorter argument. In \(\Z/4\) the element \(1\) has order \(4\). In
+	the rectangle group every move, done twice, is \(e\), so no element has an order larger than \(2\). An isomorphism
+	would have to match \(1\) with an element of order \(4\), and there is none. So the two groups are not isomorphic,
+	even though both have four elements.
+</p>
+
+<p>
+	Why must orders match? Because a walk of \(k\) steps that returns to the identity is carried to a walk of \(k\)
+	steps that returns to the identity, and the inverse carries it back. The same goes for every property that can be
+	stated in terms of the operation alone, such as being abelian or having a certain number of subgroups: isomorphic
+	groups share it <Cite k="judson2025" loc="Thm 9.1.6" />.
 </p>
 
 <p>
@@ -1200,21 +1298,21 @@
 
 <Remark title="Giving the same name to different things">
 	<p>
-		Poincaré’s motto from the epigraph of <Ref to="foundations/equivalence" /> — “mathematics is the art of giving the
-		same name to different things” <Cite k="poincare1908" /> — could stand over this section: isomorphism is that art
-		made precise. When we write <span class="nw">\(G \cong H\),</span> we are saying that, as far as the group operation can tell,
-		\(G\) and \(H\) are the same thing with different labels. Most of the time we will happily treat isomorphic groups
-		as equal — homology groups are only ever determined “up to isomorphism” — but the symbol \(\cong\) is there to
-		remind us that a renaming has taken place (the levels of sameness were introduced in
-		<Ref to="prelude/reading-math" />).
+		Poincaré’s motto from the epigraph of <Ref to="foundations/equivalence" />, “mathematics is the art of giving
+		the same name to different things” <Cite k="poincare1908" />, could stand over this section too: isomorphism
+		is that art made precise. When we write \(G \cong H\), we are saying that, as far as the group operation can
+		tell, \(G\) and \(H\) are the same thing with different labels. Most of the time we will happily treat
+		isomorphic groups as equal, and say “the first homology of the circle is \(\Z\)” when we mean that it is
+		isomorphic to \(\Z\). The symbol \(\cong\) is there to remind us that a renaming has taken place. (The levels
+		of sameness were introduced in <Ref to="prelude/reading-math" />.)
 	</p>
 </Remark>
 
 <p>
 	That completes the vocabulary, and leaves one question hanging. The warning “\(\Z/n\) is not a subgroup of \(\Z\)”
-	said that clock arithmetic is the integers with the multiples of \(n\) <em>declared equal to zero</em>. How do you do
-	that to any group and any subgroup, and get a group back? The answer, the <em>quotient group</em>, opens the next
-	chapter. It is the piece of algebra on which the definition of homology rests.
+	said that clock arithmetic is the integers with the multiples of \(n\) <em>declared equal to zero</em>. Can we do
+	that to any abelian group and any subgroup of it, and get a group back? We can. The answer, the <em>quotient
+	group</em>, opens the next chapter, and it is the piece of algebra on which the definition of homology rests.
 </p>
 
 <!-- ─────────────────────────────────────────────────────────────────── -->
@@ -1234,7 +1332,9 @@
 			(a) Yes: \(0\) is even, sums and negatives of even numbers are even. (b) Yes: it is the trivial group. (c) Yes:
 			a product of positive numbers is positive, the identity is <span class="nw">\(1\),</span> and the inverse of \(a\) is <span class="nw">\(1/a\),</span> which is
 			positive. (d) No: \(2 \times 2 = 4 = 0\) on a 4-hour clock, and \(0\) is not in the set, so closure fails. (Also
-			\(2\) has no inverse: <span class="nw">\(2 \times 1 = 2\),</span> <span class="nw">\(2 \times 2 = 0\),</span> <span class="nw">\(2 \times 3 = 6 = 2\),</span> never <span class="nw">\(1\).)</span>
+			\(2\) has no inverse: <span class="nw">\(2 \times 1 = 2\),</span>
+			<span class="nw">\(2 \times 2 = 0\),</span> <span class="nw">\(2 \times 3 = 6 = 2\),</span> never
+			<span class="nw">\(1\).)</span>
 		</p>
 	{/snippet}
 </Exercise>
@@ -1245,7 +1345,8 @@
 		move is the result? Are the two answers related?
 	</p>
 	{#snippet hint()}
-		<p>\(f_1 f_2\) means “first <span class="nw">\(f_2\),</span> then <span class="nw">\(f_1\)”.</span> Press Reset, then <span class="nw">\(f_2\),</span> then <span class="nw">\(f_1\).</span></p>
+		<p>\(f_1 f_2\) means “first <span class="nw">\(f_2\),</span> then <span class="nw">\(f_1\)”.</span> Press
+		Reset, then <span class="nw">\(f_2\),</span> then <span class="nw">\(f_1\).</span></p>
 	{/snippet}
 	{#snippet solution()}
 		<p>
@@ -1263,8 +1364,10 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			There are four: <span class="nw">\(\{0\}\),</span> <span class="nw">\(\{0, 3\}\),</span> \(\{0, 2, 4\}\) and \(\Z/6\) itself — one for each divisor \(1, 2, 3, 6\)
-			of \(6\) (they are <span class="nw">\(\langle 0 \rangle\),</span> <span class="nw">\(\langle 3 \rangle\),</span> <span class="nw">\(\langle 2 \rangle\),</span> <span class="nw">\(\langle 1 \rangle\)).</span>
+			There are four: <span class="nw">\(\{0\}\),</span> <span class="nw">\(\{0, 3\}\),</span> \(\{0, 2, 4\}\)
+			and \(\Z/6\) itself, one for each divisor \(1, 2, 3, 6\) of \(6\) (they are
+			<span class="nw">\(\langle 0 \rangle\),</span> <span class="nw">\(\langle 3 \rangle\),</span>
+			<span class="nw">\(\langle 2 \rangle\),</span> <span class="nw">\(\langle 1 \rangle\)).</span>
 			The set \(\{0, 1, 5\}\) is not closed: \(1 + 1 = 2\) is missing. Any subgroup containing \(1\) contains everything
 			that \(1\) generates, which is all of <span class="nw">\(\Z/6\).</span>
 		</p>
@@ -1278,25 +1381,29 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			Using order <span class="nw">\(= 12/\gcd(12, k)\):</span> \(0\) has order <span class="nw">\(1\);</span> \(1, 5, 7, 11\) have order <span class="nw">\(12\);</span> \(2, 10\) have order
-			<span class="nw">\(6\);</span> \(3, 9\) have order <span class="nw">\(4\);</span> \(4, 8\) have order <span class="nw">\(3\);</span> \(6\) has order <span class="nw">\(2\).</span> The generators are the
+			Using order <span class="nw">\(= 12/\gcd(12, k)\):</span> \(0\) has order <span class="nw">\(1\);</span>
+			\(1, 5, 7, 11\) have order <span class="nw">\(12\);</span> \(2, 10\) have order
+			<span class="nw">\(6\);</span> \(3, 9\) have order <span class="nw">\(4\);</span> \(4, 8\) have order
+			<span class="nw">\(3\);</span> \(6\) has order <span class="nw">\(2\).</span> The generators are the
 			elements of order <span class="nw">\(12\):</span> <span class="nw">\(1, 5, 7, 11\),</span> exactly the numbers sharing no factor with <span class="nw">\(12\).</span>
 		</p>
 	{/snippet}
 </Exercise>
 
-<Exercise level={2} title="Doubling on a 6-hour clock">
+<Exercise level={2} title="Tripling on a 12-hour clock">
 	<p>
-		Show that <span class="nw">\(\varphi\colon \Z/6 \to \Z/6\),</span> <span class="nw">\(\varphi(x) = 2x\),</span> is a homomorphism. Find its kernel and image. Is it
-		injective? Surjective?
+		Show that \(\varphi\colon \Z/12 \to \Z/12\), \(\varphi(x) = 3x\), is a homomorphism. Find its kernel and its
+		image. Is it injective? Surjective? Multiply the number of elements of the kernel by the number of elements of
+		the image. What do you get?
 	</p>
 	{#snippet solution()}
 		<p>
-			It is a homomorphism because \(2(a + b) = 2a + 2b\) (doubling distributes over addition, and reducing mod 6 at
-			the end does not change that). The values at \(0, 1, 2, 3, 4, 5\) are <span class="nw">\(0, 2, 4, 0, 2, 4\).</span> So
-			\(\ker\varphi = \{0, 3\}\) and <span class="nw">\(\im\varphi = \{0, 2, 4\}\).</span> It is not injective, since the kernel contains
-			\(3 \neq 0\) (indeed <span class="nw">\(\varphi(0) = \varphi(3)\)),</span> and not surjective, since \(1\) is never reached. Notice that
-			\(|\ker\varphi| \cdot |\im\varphi| = 2 \cdot 3 = 6\).
+			It is a homomorphism because \(3(a + b) = 3a + 3b\) for ordinary whole numbers, and reducing mod 12 at the
+			end does not change that. As \(x\) runs through \(0, 1, 2, \dots, 11\), the values are \(0, 3, 6, 9\),
+			three times over. So \(\ker\varphi = \{0, 4, 8\}\) and \(\im\varphi = \{0, 3, 6, 9\}\). It is not
+			injective, since the kernel contains \(4 \neq 0\) (indeed \(\varphi(0) = \varphi(4) = \varphi(8)\)), and
+			not surjective, since \(1\) is never reached. Finally, \(|\ker\varphi| \cdot |\im\varphi| = 3 \cdot 4 =
+			12\), the number of hours on the clock.
 		</p>
 	{/snippet}
 </Exercise>
@@ -1314,9 +1421,11 @@
 			Applying \(\varphi\) to \(1 + 1 + 1 + 1 = 0\) gives \(4\varphi(1) = \varphi(0) = 0\) in <span class="nw">\(\Z/6\).</span> With
 			\(\varphi(1) = 1\) this would say \(4 = 0\) on a 6-hour clock, which is false. In general a homomorphism is
 			determined by \(k = \varphi(1)\) (then <span class="nw">\(\varphi(x) = kx\)),</span> and the only condition is \(4k = 0\) in <span class="nw">\(\Z/6\),</span>
-			i.e. \(4k\) is a multiple of <span class="nw">\(6\).</span> (The condition is enough, too: when \(4k = 0\), wrapping \(x\) around the 4-hour
-			clock does not change <span class="nw">\(kx\),</span> so <span class="nw">\(k(x + y) = kx + ky\)</span> survives the wrapping.) Checking <span class="nw">\(k = 0, \dots, 5\):</span> <span class="nw">\(4k = 0, 4, 8, 12, 16, 20\),</span> and only
-			\(0\) and \(12\) are multiples of 6. So there are exactly two homomorphisms: \(x \mapsto 0\) and <span class="nw">\(x \mapsto 3x\).</span>
+			that is, \(4k\) must be a multiple of <span class="nw">\(6\).</span> (The condition is enough, too: when \(4k = 0\), wrapping \(x\) around the 4-hour
+			clock does not change <span class="nw">\(kx\),</span> so <span class="nw">\(k(x + y) = kx + ky\)</span>
+			survives the wrapping.) Checking <span class="nw">\(k = 0, \dots, 5\):</span>
+			<span class="nw">\(4k = 0, 4, 8, 12, 16, 20\),</span> and only \(0\) and \(12\) are multiples of 6. So
+			there are two homomorphisms: \(x \mapsto 0\) and <span class="nw">\(x \mapsto 3x\).</span>
 			Figure 1.3.6 with <span class="nw">\(m = 4\),</span> \(n = 6\) shows the same two choices.
 		</p>
 	{/snippet}
@@ -1329,7 +1438,8 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			Take <span class="nw">\(g = r\),</span> <span class="nw">\(h = f_1\).</span> Then <span class="nw">\(gh = r f_1 = f_3\),</span> whose inverse is <span class="nw">\(f_3\).</span> But
+			Take <span class="nw">\(g = r\),</span> <span class="nw">\(h = f_1\).</span> Then
+			<span class="nw">\(gh = r f_1 = f_3\),</span> whose inverse is <span class="nw">\(f_3\).</span> But
 			<span class="nw">\(g^{-1} h^{-1} = r^2 f_1 = f_2\).</span> The correct rule is <span class="nw">\((gh)^{-1} = h^{-1} g^{-1} = f_1 r^2\),</span> which is indeed
 			<span class="nw">\(f_3\).</span> In an abelian group <span class="nw">\(h^{-1} g^{-1} = g^{-1} h^{-1}\),</span> so both formulas agree; in additive notation it is
 			the familiar <span class="nw">\(-(a + b) = -a - b\).</span>
@@ -1383,8 +1493,9 @@
 			<span class="nw">\(\{0\}\).</span> Elements with the same image differ by an element of the kernel.
 		</li>
 		<li>
-			An <strong>isomorphism</strong> is a bijective homomorphism — a renaming. Isomorphic groups share every
-			structural property, which is how we prove two groups are different.
+			An <strong>isomorphism</strong> is a bijective homomorphism, a renaming. Isomorphic groups share every
+			structural property, and that is how we prove that two groups are different. Every cyclic group with \(n\)
+			elements is isomorphic to \(\Z/n\).
 		</li>
 	</ul>
 </Recap>

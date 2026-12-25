@@ -67,7 +67,7 @@
 
 <div class="clock-fig" bind:clientWidth={width}>
 	<div class="clockbox">
-		<Svg viewBox="-150 -150 300 300" maxHeight={340} label={t('A clock face with n positions showing the addition a + b in ℤ/n', 'صفحهٔ ساعتی با n جایگاه که جمع a + b را در ℤ/n نشان می‌دهد')}>
+		<Svg viewBox="-150 -150 300 300" maxHeight={340} label={t('A clock face with n positions showing the addition a + b in ℤ/n', 'صفحهٔ ساعتی با n جایگاه که جمعِ a + b را در ℤ/n نشان می‌دهد')}>
 			<defs>
 				<radialGradient id="ca-face" cx="50%" cy="45%" r="55%">
 					<stop offset="0" stop-color="#1d2750" stop-opacity="0.85" />
@@ -135,7 +135,7 @@
 				<span class="big"><TeX tex={`${a} + ${b} = ${res}`} /></span>
 			{:else}
 				<span class="big"><TeX tex={`${a} + ${b} = ${res}`} /></span>
-				<span class="dim">{t('(no wrap needed)', '(از ۰ رد نمی‌شویم)')}</span>
+				<span class="dim">{t('(no wrap needed)', '(دور نمی‌زنیم)')}</span>
 			{/if}
 			<div class="inv">
 				{#if a === 0}
@@ -153,7 +153,7 @@
 
 	<div class="tablebox">
 		<div class="cap ui">
-			{t('Addition table of', 'جدول جمع')} <TeX tex={`\\mathbb{Z}/${n}`} />{t(' — tap a cell', '؛ روی یک خانه بزنید')}
+			{t('Addition table of', 'جدول جمع')} <TeX tex={`\\mathbb{Z}/${n}`} />{t(': tap a cell', '؛ روی یک خانه بزنید')}
 		</div>
 		<div class="grid" style="--n:{n + 1}">
 			<div class="h plus"><TeX tex={'+'} /></div>
@@ -173,7 +173,7 @@
 							a = i;
 							b = j;
 						}}
-						aria-label={t(`${i} plus ${j} is ${v}`, `${i} به‌اضافهٔ ${j} می‌شود ${v}`)}>{v}</button
+						aria-label={t(`${i} plus ${j} is ${v}`, `${i} به‌علاوهٔ ${j} می‌شود ${v}`)}>{v}</button
 					>
 				{/each}
 			{/each}
@@ -181,8 +181,8 @@
 	</div>
 </div>
 <Controls>
-	<Stepper bind:value={n} min={2} max={12} label={t('clock size n', 'اندازهٔ ساعت، n')}>
-		{#snippet labelSnippet()}<span class="long">{t('clock size', 'اندازهٔ ساعت')}&nbsp;</span><TeX tex="n" />{/snippet}
+	<Stepper bind:value={n} min={2} max={12} label={t('number of hours, n', 'تعداد ساعت‌ها، n')}>
+		{#snippet labelSnippet()}<span class="long">{t('hours', 'تعداد ساعت‌ها')}&nbsp;</span><TeX tex="n" />{/snippet}
 	</Stepper>
 	<Stepper bind:value={a} min={0} max={n - 1} label="a">
 		{#snippet labelSnippet()}<TeX tex="a" />{/snippet}
@@ -190,8 +190,8 @@
 	<Stepper bind:value={b} min={0} max={n - 1} label="b">
 		{#snippet labelSnippet()}<TeX tex="b" />{/snippet}
 	</Stepper>
-	<Toggle bind:checked={showInv} label={width < 480 ? t('inverses', 'وارون‌ها') : t('show inverses', 'نمایش وارون‌ها')} />
-	<Button icon={PlayIcon} onclick={play} title={t('Replay the walk', 'پخش دوبارهٔ پیمایش')}><span class="long">{t('Replay', 'پخش دوباره')}</span></Button>
+	<Toggle bind:checked={showInv} label={width < 480 ? t('inverses', 'وارون‌ها') : t('show inverses', 'نمایشِ وارون‌ها')} />
+	<Button icon={PlayIcon} onclick={play} title={t('Replay the walk', 'قدم‌ها را دوباره نشان بده')}><span class="long">{t('Replay', 'پخشِ دوباره')}</span></Button>
 </Controls>
 
 <style>

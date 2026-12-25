@@ -237,8 +237,8 @@
 	controls={{ autoRotate: true, autoRotateSpeed: 0.45 }}
 	camera={{ position: eye(SIDE.polar, SIDE.azimuth), target: TARGET, fov: FOV }}
 	label={t(
-		'The integers placed on a helix with n integers per turn; below it a dial with n positions. The multiples of n line up above position 0.',
-		'عددهای صحیح روی یک مارپیچ با n عدد در هر دور؛ زیرِ آن صفحهٔ ساعتی با n جایگاه. مضرب‌های n درست بالای جایگاه ۰ روی هم می‌افتند.'
+		'The integers on a spring with n integers per turn; below it a dial with n positions. The multiples of n line up above position 0.',
+		'عددهای صحیح روی فنری که هر دورش n عدد دارد، و زیرِ آن صفحهٔ ساعتی با n جایگاه. مضرب‌های n همه بالای جایگاهِ ۰ در یک ستون‌اند.'
 	)}
 >
 	<div class="map" class:hide={above} aria-hidden="true">
@@ -259,10 +259,10 @@
 	<Stepper bind:value={n} min={2} max={8} label={t('n, integers per turn', 'n، تعداد عددها در هر دور')}>
 		{#snippet labelSnippet()}<TeX tex="n" /> <span class="long">{t('(integers per turn)', '(تعداد عددها در هر دور)')}</span>{/snippet}
 	</Stepper>
-	<Stepper bind:value={a} min={0} max={n - 1} label={t('highlight what lands on a', 'روشن کردن آنچه روی a می‌افتد')}>
-		{#snippet labelSnippet()}<span class="long">{t('highlight what lands on', 'روشن کردن هرچه می‌افتد روی')}</span> <TeX tex="a" />{/snippet}
+	<Stepper bind:value={a} min={0} max={n - 1} label={t('light up what lands on a', 'عددهایی که روی a می‌افتند روشن شوند')}>
+		{#snippet labelSnippet()}<span class="long">{t('light up what lands on', 'عددهایی که می‌افتند روی')}</span> <TeX tex="a" />{/snippet}
 	</Stepper>
-	<Button onclick={() => api?.look(!above)}>{above ? t('Back to the side', 'برگشت به نمای پهلو') : t('Look straight down', 'نگاه از بالا')}</Button>
+	<Button onclick={() => api?.look(!above)}>{above ? t('Back to the side', 'از پهلو نگاه کن') : t('Look straight down', 'از بالا نگاه کن')}</Button>
 </Controls>
 
 <style>

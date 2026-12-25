@@ -124,7 +124,7 @@
 
 <div class="tp">
 	<div class="stage">
-		<Svg viewBox="-160 -160 320 252" maxHeight={330} label={t('An equilateral triangle with corners A, B, C sitting in a triangular slot, with three mirror axes', 'مثلثی متساوی‌الاضلاع با گوشه‌های A و B و C که در قالبی مثلثی نشسته است، همراه با سه محور آینه')}>
+		<Svg viewBox="-160 -160 320 252" maxHeight={330} label={t('An equilateral triangle with corners A, B, C sitting in a triangular slot, with its three mirror lines', 'یک مثلث متساوی‌الاضلاع با گوشه‌های A و B و C که در قالبش نشسته است، با سه خطِ آینه')}>
 			<defs>
 				<radialGradient id="tp-up" cx="40%" cy="30%" r="80%">
 					<stop offset="0" stop-color="#8f86ff" stop-opacity="0.55" />
@@ -215,20 +215,20 @@
 				<span class="word dim">{t('Press a move below.', 'یکی از حرکت‌های پایین را بزنید.')}</span>
 			{/if}
 		</div>
-		<div class="moves ui" role="group" aria-label={t('Symmetry moves', 'حرکت‌های تقارنی')}>
+		<div class="moves ui" role="group" aria-label={t('Symmetry moves', 'تقارن‌ها')}>
 			{#each D3 as g (g.id)}
 				<button class="mv" style="--c:{g.color}" onclick={() => press(g.id)} title={g.words} aria-label="{g.label}: {g.words}">
 					<TeX tex={g.tex} />
 				</button>
 			{/each}
-			<Button icon={ResetIcon} onclick={reset} title={t('Put the triangle back to the start', 'مثلث را به حالت آغازین برگردان')}>{t('Reset', 'از نو')}</Button>
+			<Button icon={ResetIcon} onclick={reset} title={t('Put the triangle back to the start', 'مثلث را به حالت اول برگردان')}>{t('Reset', 'از نو')}</Button>
 		</div>
 	</div>
 
 	<div class="tablebox">
 		<div class="thead ui">
 			{#if isFa()}
-				<span>جدول کیلی: در سطر \(g\) و ستون \(h\) حاصلِ \(g \circ h\) نشسته است</span>
+				<span>جدول کیلی: در سطر \(g\) و ستون \(h\) حاصلِ \(g \circ h\) را می‌بینید</span>
 			{:else}
 				<span>Cayley table: row \(g\), column \(h\) holds \(g \circ h\)</span>
 			{/if}
@@ -253,8 +253,8 @@
 						style="--c:{D3[v].color}"
 						onclick={() => playCell(g.id, h.id)}
 						aria-label={k
-							? t(`${g.label} after ${h.label} is ${D3[v].label}`, `${g.label} پس از ${h.label} می‌شود ${D3[v].label}`)
-							: t(`${g.label} after ${h.label}: not yet discovered; click to play`, `${g.label} پس از ${h.label}: هنوز کشف نشده؛ برای پخش بزنید`)}
+							? t(`${g.label} after ${h.label} is ${D3[v].label}`, `${g.label} بعد از ${h.label} می‌شود ${D3[v].label}`)
+							: t(`${g.label} after ${h.label}: not found yet; press to play it`, `${g.label} بعد از ${h.label}: هنوز پیدا نشده؛ بزنید تا پخش شود`)}
 					>
 						{#if k}<TeX tex={D3[v].tex} />{:else}<span class="q">·</span>{/if}
 					</button>
@@ -262,10 +262,10 @@
 			{/each}
 		</div>
 		<div class="tfoot ui">
-			<span class="count">{#if isFa()}<b>{num(discovered)}</b> حاصل از ۳۶ تا کشف شده{:else}<b>{discovered}</b> of 36 products discovered{/if}</span>
+			<span class="count">{#if isFa()}<b>{num(discovered)}</b> تا از ۳۶ خانه پیدا شده{:else}<b>{discovered}</b> of 36 entries found{/if}</span>
 			<span class="btns">
 				<Button variant="subtle" onclick={fillAll} disabled={discovered === 36}>{t('Fill in the rest', 'بقیه را پر کن')}</Button>
-				<Button variant="subtle" onclick={clearTable} disabled={discovered === 0}>{t('Clear', 'پاک کردن')}</Button>
+				<Button variant="subtle" onclick={clearTable} disabled={discovered === 0}>{t('Clear', 'پاک کن')}</Button>
 			</span>
 		</div>
 		<div class="news ui" aria-live="polite">
@@ -285,8 +285,8 @@
 			{:else}
 				<p class="dim">
 					{t(
-						'Each move you make from the current position fills in one entry. Tap any cell to watch that product.',
-						'هر حرکتی که از وضعیت کنونی انجام دهید یک خانه را پر می‌کند. روی هر خانه بزنید تا همان ترکیب را ببینید.'
+						'Each move you make from the current position fills in one entry. Tap any cell to watch its two moves.',
+						'با هر حرکت، از همین حالتی که مثلث دارد، یک خانهٔ جدول پر می‌شود. روی هر خانه که بزنید، همان دو حرکت را می‌بینید.'
 					)}
 				</p>
 			{/if}

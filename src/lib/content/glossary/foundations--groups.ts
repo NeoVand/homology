@@ -6,7 +6,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'symmetry',
 		term: 'Symmetry',
-		def: 'A move that leaves an object looking exactly as it did before, such as turning an equilateral triangle by 120°. Doing one symmetry after another gives another symmetry, so the symmetries of an object form a group.',
+		def: 'A move that leaves an object looking just as it did before, such as turning an equilateral triangle by 120°. Doing one symmetry after another gives another symmetry, so the symmetries of an object form a group.',
 		chapter,
 		anchor: 'symmetry',
 		see: ['group', 'dihedral-group']
@@ -22,7 +22,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'group',
 		term: 'Group',
-		def: 'A set with an operation that is closed, associative, has an identity element and inverses. Groups capture symmetry (moves of a triangle) and counting (clock arithmetic) in one definition.',
+		def: 'A set with an operation that is closed and associative, has an identity element, and has inverses. The definition covers both symmetry (moves of a triangle) and counting (clock arithmetic).',
 		chapter,
 		anchor: 'def-group',
 		see: ['abelian-group', 'identity-element', 'inverse-element', 'associativity']
@@ -38,7 +38,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'identity-element',
 		term: 'Identity element',
-		def: 'The element that does nothing: \\(e * a = a * e = a\\) for every \\(a\\). Written \\(e\\) (or \\(1\\)) in general groups and \\(0\\) in abelian groups. A group has exactly one.',
+		def: 'The element that does nothing: \\(e * a = a * e = a\\) for every \\(a\\). Written \\(e\\) (or \\(1\\)) in general groups and \\(0\\) in abelian groups. A group has only one.',
 		chapter,
 		anchor: 'def-group',
 		see: ['group', 'inverse-element']
@@ -46,7 +46,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'inverse-element',
 		term: 'Inverse (of an element)',
-		def: 'The element that undoes \\(a\\): \\(a^{-1}\\) with \\(a a^{-1} = a^{-1} a = e\\). In additive notation it is written \\(-a\\). Each element has exactly one inverse, and \\((ab)^{-1} = b^{-1}a^{-1}\\).',
+		def: 'The element that undoes \\(a\\): \\(a^{-1}\\) with \\(a a^{-1} = a^{-1} a = e\\). In additive notation it is written \\(-a\\). Each element has only one inverse, and \\((ab)^{-1} = b^{-1}a^{-1}\\).',
 		chapter,
 		anchor: 'def-group',
 		see: ['identity-element', 'group']
@@ -102,7 +102,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'klein-four-group',
 		term: 'Symmetries of a rectangle',
-		def: 'The four symmetries \\(e, h, v, t\\) of a non-square rectangle (two flips and a half turn). Each one is undone by itself, so it is not isomorphic to \\(\\Z/4\\); it is often called the Klein four-group.',
+		def: 'The four symmetries \\(e, h, v, t\\) of a rectangle that is not a square (doing nothing, two flips and a half turn). Each one is undone by itself, so it is not isomorphic to \\(\\Z/4\\); it is often called the Klein four-group.',
 		chapter,
 		anchor: 'isomorphism',
 		see: ['isomorphism']
@@ -182,7 +182,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'homomorphism',
 		term: 'Homomorphism',
-		def: 'A function between groups that respects the operation: \\(\\varphi(a + b) = \\varphi(a) + \\varphi(b)\\) (or \\(\\varphi(ab) = \\varphi(a)\\varphi(b)\\)). It automatically sends \\(0\\) to \\(0\\) and \\(-a\\) to \\(-\\varphi(a)\\).',
+		def: 'A function from one group to another that respects the operation: \\(\\varphi(a + b) = \\varphi(a) + \\varphi(b)\\) (or \\(\\varphi(ab) = \\varphi(a)\\varphi(b)\\)). It automatically sends \\(0\\) to \\(0\\) and \\(-a\\) to \\(-\\varphi(a)\\).',
 		chapter,
 		anchor: 'def-homomorphism',
 		see: ['kernel', 'isomorphism']

@@ -53,7 +53,7 @@
 
 <div class="gen">
 	<div class="ringbox">
-		<Svg viewBox="-150 -150 300 300" maxHeight={360} label={t('The elements of Z/n on a circle, with the walk 0, k, 2k, … drawn as a star polygon', 'عضوهای Z/n روی یک دایره، و پیمایش ۰، k، ۲k، … که به شکل یک ستاره کشیده شده است')}>
+		<Svg viewBox="-150 -150 300 300" maxHeight={360} label={t('The elements of Z/n on a circle, with the walk 0, k, 2k, … drawn as a star polygon', 'عضوهای Z/n روی یک دایره، و مسیرِ ۰، k، ۲k، … که به شکل ستاره کشیده شده است')}>
 			<defs>
 				<radialGradient id="ge-bg" cx="50%" cy="50%" r="50%">
 					<stop offset="0" stop-color="#2b2a66" stop-opacity="0.45" />
@@ -86,7 +86,7 @@
 					class="dot"
 					role="button"
 					tabindex="0"
-					aria-label={t(`choose k = ${j}`, `انتخاب k = ${j}`)}
+					aria-label={t(`choose k = ${j}`, `k = ${j} را انتخاب کن`)}
 					onclick={() => (k = j)}
 					onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (k = j)}
 				/>
@@ -98,19 +98,19 @@
 	<div class="info ui">
 		<div class="line big"><TeX tex={`\\langle ${k} \\rangle = ${listTeX}`} /></div>
 		<div class="line">
-			{t('The order of', 'مرتبهٔ')} <TeX tex={String(k)} /> {t('is the number of dots visited:', 'یعنی تعداد نقطه‌هایی که به آن‌ها سر زده‌ایم:')}
+			{t('The order of', 'مرتبهٔ')} <TeX tex={String(k)} /> {t('is the number of dots visited:', 'یعنی تعداد نقطه‌هایی که از آن‌ها رد شدیم:')}
 			<div class="formula">
 				<TeX tex={`\\operatorname{order}(${k}) = \\dfrac{${n}}{\\gcd(${n}, ${k})} = \\dfrac{${n}}{${g}} = ${ord}`} />
 			</div>
 		</div>
 		<div class="line verdict" class:yes={ord === n}>
 			{#if ord === n}
-				<TeX tex={String(k)} /> {t('generates all of', 'همهٔ')} <TeX tex={`\\mathbb{Z}/${n}`} />{t('.', ' را تولید می‌کند.')}
+				<TeX tex={String(k)} /> {t('generates all of', 'کلِ')} <TeX tex={`\\mathbb{Z}/${n}`} />{t('.', ' را تولید می‌کند.')}
 			{:else if k === 0}
 				<TeX tex={'0'} /> {t('generates only the trivial subgroup', 'فقط زیرگروه بدیهیِ')} <TeX tex={'\\{0\\}'} />{t('.', ' را تولید می‌کند.')}
 			{:else}
 				<TeX tex={String(k)} />
-				{t(`generates a subgroup with only ${ord} of the ${n} elements.`, `زیرگروهی تولید می‌کند که از ${num(n)} عضو فقط ${num(ord)} تا را دارد.`)}
+				{t(`generates only ${ord} of the ${n} elements.`, `فقط ${num(ord)} تا از ${num(n)} عضو را تولید می‌کند.`)}
 			{/if}
 		</div>
 		<div class="subs">
@@ -121,14 +121,14 @@
 				</button>
 			{/each}
 		</div>
-		<div><Toggle bind:checked={showGens} label={t('show all generators', 'نمایش همهٔ مولدها')} /></div>
+		<div><Toggle bind:checked={showGens} label={t('show all generators', 'نمایشِ همهٔ مولدها')} /></div>
 		{#if showGens}
 			<div class="line gl">
 				{#if isFa()}
-					مولدها (حلقه‌های فیروزه‌ای): <TeX tex={'\\{' + [...gens].join(', ') + '\\}'} />، یعنی درست همان مقدارهای
-					<TeX tex={'k'} /> که برایشان <TeX tex={`\\gcd(k, ${n}) = 1`} />.
+					مولدها (حلقه‌های فیروزه‌ای): <TeX tex={'\\{' + [...gens].join(', ') + '\\}'} />، یعنی همهٔ
+					<TeX tex={'k'} />هایی که <TeX tex={`\\gcd(k, ${n}) = 1`} />.
 				{:else}
-					Generators (teal rings): <TeX tex={'\\{' + [...gens].join(', ') + '\\}'} /> — exactly the
+					Generators (teal rings): <TeX tex={'\\{' + [...gens].join(', ') + '\\}'} />, the numbers
 					<TeX tex={'k'} /> with <TeX tex={`\\gcd(k, ${n}) = 1`} />.
 				{/if}
 			</div>
