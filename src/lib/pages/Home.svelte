@@ -9,7 +9,9 @@
 	import { chapterById, parts } from '$lib/content/toc';
 	import { chapterHref, href } from '$lib/util/paths';
 	import { progress } from '$lib/stores/progress.svelte';
+	import DuoIcon from '$lib/components/ui/DuoIcon.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
+	import { mapItem } from '$lib/content/shelf';
 	import '@fontsource/gulzar/arabic-400.css';
 	import { smoothNextJump } from '$lib/stores/ui.svelte';
 	import { ArrowRightIcon, ChevronDownIcon } from '$lib/icons';
@@ -80,7 +82,7 @@
 					{resume ? t(`Continue with ${resume.num} ${resume.title}`, `ادامه از ${num(resume.num)} ${resume.title}`) : t('Begin the journey', 'سفر را آغاز کنید')}
 					<Icon icon={ArrowRightIcon} size={18} stroke={1.8} />
 				</a>
-				<a class="btn ghost" href={href('/map/')}>{t('See the map', 'نقشهٔ راه')}</a>
+				<a class="btn ghost" href={href(mapItem.path)}><DuoIcon duo={mapItem.duo} size={19} />{t('See the map', 'نقشهٔ راه')}</a>
 			</div>
 			<!-- two groups, so that on a phone the line breaks between them and
 			     never leaves a separator dangling at the start or end of a line -->
@@ -388,7 +390,7 @@
 	.btn :global(svg) {
 		transition: translate 0.25s var(--ease);
 	}
-	.btn:hover :global(svg) {
+	.btn:hover :global(svg.icon) {
 		translate: calc(3px * var(--sign)) 0;
 	}
 	.btn.ghost {

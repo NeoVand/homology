@@ -285,6 +285,12 @@ All live in `src/lib/components/`. Import them explicitly.
 `StepControls bind:step count labels interval`, `Controls` (a styled bar to hold
 controls under a figure: `<Controls>…</Controls>`).
 
+The one main action of a place is `variant="gold"`: tinted glass (`--glass…` in
+`app.css`), never a solid block of gold. Badges and pressed chips are tinted too:
+`color-mix(in srgb, var(--gold) 15–22%, transparent)` with a thin edge of the same
+colour. `DuoIcon` draws a two-colour icon that moves when it is pointed at; the
+reference pages and their icons are listed in `$lib/content/shelf.ts`.
+
 ### 2D diagrams (`svg/`)
 
 - `Svg viewBox maxHeight label` — responsive canvas with shared defs:

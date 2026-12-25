@@ -54,10 +54,6 @@
 	let shelfOpen = $state(false);
 	let shelfBox = $state<HTMLElement>();
 	$effect(() => {
-		void page.url.pathname;
-		shelfOpen = false;
-	});
-	$effect(() => {
 		if (!shelfOpen) return;
 		const away = (e: Event) => {
 			if (!(e.target instanceof Node && shelfBox?.contains(e.target))) shelfOpen = false;
@@ -144,7 +140,7 @@
 			{#if shelfOpen}
 				<div class="shelf-pop" id="shelf" transition:scale={{ start: 0.96, duration: 160 }}>
 					{#each shelf as it (it.path)}
-						<a href={href(it.path)} class:active={is(it.path)}>
+						<a href={href(it.path)} class:active={is(it.path)} onclick={() => (shelfOpen = false)}>
 							<span class="tile" style="--tone:{it.duo.tone}"><DuoIcon duo={it.duo} size={22} /></span>
 							<span class="txt"><b>{it.name}</b><small>{it.what}</small></span>
 						</a>
@@ -172,16 +168,14 @@
 		gap: 0.7rem;
 		padding-block: 0;
 		padding-inline: max(0.75rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+		background: rgba(5, 8, 15, 0.78);
+		backdrop-filter: blur(14px) saturate(140%);
+		-webkit-backdrop-filter: blur(14px) saturate(140%);
 		border-bottom: 1px solid transparent;
-		transition:
-			border-color 0.3s var(--ease),
-			background 0.3s var(--ease);
+		transition: border-color 0.3s var(--ease);
 	}
 	.topbar.scrolled {
 		border-bottom-color: var(--line-faint);
-		background: rgba(5, 8, 15, 0.8);
-		backdrop-filter: blur(14px) saturate(140%);
-		-webkit-backdrop-filter: blur(14px) saturate(140%);
 	}
 	.tool {
 		display: grid;
@@ -464,7 +458,7 @@
 	/* phones: the search and the other edition stay; the map and the reference pages are
 	   one tap away in the menu */
 	@media (max-width: 460px) {
-		.hide-xs {
+		.links > .hide-xs {
 			display: none;
 		}
 	}

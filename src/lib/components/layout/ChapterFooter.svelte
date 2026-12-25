@@ -3,7 +3,9 @@
 	import { neighbours } from '$lib/content/toc';
 	import { chapterHref, href } from '$lib/util/paths';
 	import Ornament from './Ornament.svelte';
+	import DuoIcon from '$lib/components/ui/DuoIcon.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
+	import { mapItem } from '$lib/content/shelf';
 	import { ArrowLeftIcon, ArrowRightIcon } from '$lib/icons';
 
 	let { id }: { id: string } = $props();
@@ -36,7 +38,7 @@
 		{:else}
 			<a class="prev" href={href('/')}><Icon icon={ArrowLeftIcon} size={15} />{t('Home', 'خانه')}</a>
 		{/if}
-		<a class="prev" href={href('/map/')}>{t('Map of the journey', 'نقشهٔ سفر')}</a>
+		<a class="prev" href={href(mapItem.path)}><DuoIcon duo={mapItem.duo} size={18} />{mapItem.name}</a>
 	</div>
 </footer>
 
