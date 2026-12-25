@@ -554,7 +554,7 @@
 	<p>
 		Nothing is wrong with the surface, which is still a sphere. The trouble is the ring-shaped face. Add one edge across the ring, from an
 		inner corner to an outer corner, and the ring becomes a single disk-shaped face: now \(E = 25\), \(F\) is still \(11\), and
-		\(V - E + F = 2\) again. The Euler characteristic counts faces that are disks (in a CW complex, cells that are open disks). For this
+		\(V - E + F = 2\) again. The Euler characteristic counts faces that are disks (as the 2-cells of a CW complex always are). For this
 		reason our definition of a polyhedron asked for polygons with no holes.
 	</p>
 </Warning>
