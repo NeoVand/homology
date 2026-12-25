@@ -38,7 +38,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'open-set',
 		term: 'Open set',
-		def: 'In a metric space: a set in which every point has some wiggle room — a ball around it inside the set. In a topological space: any member of the chosen collection of open sets.',
+		def: 'In a metric space: a set in which every point has some wiggle room, that is, a ball around it inside the set. In a topological space: any member of the chosen collection of open sets.',
 		chapter,
 		anchor: 'def-open',
 		see: ['closed-set', 'topology-on-a-set']
@@ -54,7 +54,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'limit-point',
 		term: 'Limit point',
-		def: 'A point \\(x\\) is a limit point of a set \\(A\\) if every ball around \\(x\\), however small, contains a point of \\(A\\) other than \\(x\\). A set is closed exactly when it contains all of its limit points.',
+		def: 'A point \\(x\\) is a limit point of a set \\(A\\) if every ball around \\(x\\), however small, contains a point of \\(A\\) other than \\(x\\). A set is closed if and only if it contains all of its limit points.',
 		chapter,
 		anchor: 'def-closed',
 		see: ['closed-set']
@@ -86,7 +86,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'neighbourhood',
 		term: 'Neighbourhood',
-		def: 'An open set containing a given point — a region that gives the point some room.',
+		def: 'An open set containing a given point: a region that gives the point some room.',
 		chapter,
 		anchor: 'neighbourhoods',
 		see: ['open-set']
@@ -140,6 +140,14 @@ export const entries: GlossaryEntry[] = [
 		see: ['continuous-map']
 	},
 	{
+		key: 'cosine-and-sine',
+		term: 'Cosine, sine and tangent',
+		def: 'Start at \\((1, 0)\\) and walk a distance \\(\\theta\\) anticlockwise along the circle of radius \\(1\\) around the origin. You arrive at \\((\\cos\\theta, \\sin\\theta)\\): the cosine says how far to the right you are, the sine how far up. A full turn is \\(2\\pi\\). The tangent is \\(\\tan\\theta = \\sin\\theta/\\cos\\theta\\).',
+		chapter,
+		anchor: 'cos-and-sin',
+		see: ['continuous-map']
+	},
+	{
 		key: 'homeomorphism',
 		term: 'Homeomorphism',
 		def: 'A bijection \\(f \\colon X \\to Y\\) with \\(f\\) and \\(f^{-1}\\) both continuous: a stretching that can be perfectly undone. If one exists, \\(X\\) and \\(Y\\) are homeomorphic, \\(X \\cong Y\\).',
@@ -150,7 +158,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'topological-invariant',
 		term: 'Topological property',
-		def: 'A property or number that homeomorphic spaces always share — also called a topological invariant. Connectedness, compactness and the number of cut points are examples; if two spaces differ in one of them, they are not homeomorphic.',
+		def: 'A property or number that homeomorphic spaces always share, also called a topological invariant. Connectedness, compactness and the number of cut points are examples; if two spaces differ in one of them, they are not homeomorphic.',
 		chapter,
 		anchor: 'invariants',
 		see: ['invariant', 'homeomorphism']

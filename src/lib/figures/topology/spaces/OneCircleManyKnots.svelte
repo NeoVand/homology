@@ -193,14 +193,14 @@
 
 	const status = $derived(
 		near
-			? t('Here the strand passes through itself: allowed for a map, impossible for a string.', 'اینجا رشته از درون خودش می‌گذرد: برای نگاشت مجاز است و برای نخِ واقعی ناممکن.')
+			? t('Here the strand passes through itself: allowed for a map, impossible for a string.', 'اینجا رشته از وسطِ خودش رد می‌شود: برای نگاشت آزاد است، برای نخِ واقعی محال.')
 			: s === 0
-				? t(`Every point of ${nameOf(which)} has the colour of the point of the circle it came from.`, `هر نقطهٔ ${nameOf(which)} رنگِ همان نقطه‌ای از دایره را دارد که از آن آمده است.`)
+				? t(`Every point of ${nameOf(which)} has the colour of the point of the circle it came from.`, `هر نقطهٔ ${nameOf(which)} همرنگِ نقطه‌ای از دایره است که از آن آمده.`)
 				: model.events.length === 0
-					? t(`Still ${now}, and it never had to pass through itself.`, `هنوز ${now} است و هیچ‌جا لازم نشد از درون خودش بگذرد.`)
+					? t(`Still ${now}, and it never had to pass through itself.`, `هنوز ${now} است، و هیچ‌جا لازم نشد از وسطِ خودش رد شود.`)
 					: passed
-						? t(`Now ${now}. On the way, the strand passed through itself.`, `حالا ${now} است. رشته در راه از درون خودش گذشت.`)
-						: t(`Still ${now}: nothing has passed through anything yet.`, `هنوز ${now} است: هنوز چیزی از درون چیز دیگری نگذشته.`)
+						? t(`Now ${now}. On the way, the strand passed through itself.`, `حالا ${now} است. رشته در راه از وسطِ خودش رد شد.`)
+						: t(`Still ${now}: nothing has passed through anything yet.`, `هنوز ${now} است: فعلاً هیچ‌چیز از وسطِ چیزی رد نشده.`)
 	);
 </script>
 
@@ -213,7 +213,7 @@
 		controls={{ autoRotate: false }}
 		label={t(
 			'A round circle coloured like a colour wheel beside a knot whose points carry the colours of the circle’s points, in the same order. A slider slides every point of the knot straight towards a round circle; at one moment the strand passes through itself, marked by a rose glow.',
-			'دایره‌ای با رنگ‌های چرخ رنگ، در کنار گرهی که نقطه‌هایش رنگ نقطه‌های دایره را با همان ترتیب دارند. با یک لغزنده، هر نقطهٔ گره یک‌راست به سوی دایره‌ای گرد می‌لغزد؛ در یک لحظه رشته از درون خودش می‌گذرد و آنجا نوری صورتی می‌درخشد.'
+			'دایره‌ای با رنگ‌های چرخ رنگ، و کنارش گرهی که همان رنگ‌ها را با همان ترتیب دارد. با یک لغزنده، هر نقطهٔ گره یک‌راست به طرف جایش روی یک دایره می‌رود؛ در یک لحظه رشته از وسطِ خودش رد می‌شود و آنجا نوری صورتی می‌درخشد.'
 		)}
 	/>
 	<p class="status ui" class:pass={!!near} aria-live="polite">{status}</p>
@@ -228,7 +228,7 @@
 			]}
 		/>
 	</div>
-	<div class="tl"><Timeline bind:value={s} duration={6} from={t('knot', 'گره')} to={t('circle', 'دایره')} label={t('Pushing every point straight towards a round circle', 'لغزاندنِ همهٔ نقطه‌ها یک‌راست به سوی دایره')} /></div>
+	<div class="tl"><Timeline bind:value={s} duration={6} from={t('knot', 'گره')} to={t('circle', 'دایره')} label={t('Pushing every point straight towards a round circle', 'بردنِ همهٔ نقطه‌ها، یک‌راست به طرف دایره')} /></div>
 </div>
 
 <style>

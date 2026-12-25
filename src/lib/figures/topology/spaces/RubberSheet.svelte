@@ -95,13 +95,13 @@
 		const isOut = winding(loop, outside) === 0;
 		return [
 			torn
-				? { ok: false, s: t('the loop is torn open', 'طوقه پاره شده است') }
+				? { ok: false, s: t('the loop is torn open', 'حلقه پاره شده است') }
 				: glued
-					? { ok: false, s: t('the loop is stuck to itself: its inside is now two rooms', 'طوقه به خودش چسبیده و درونش دو قسمت شده است') }
-					: { ok: true, s: t('the loop is one simple closed curve', 'طوقه یک خمِ بستهٔ ساده است') },
-			torn ? { ok: false, s: t('the rose point is no longer shut in', 'نقطهٔ صورتی دیگر در محاصره نیست') } : { ok: isIn, s: t('the rose point is inside the loop', 'نقطهٔ صورتی درون طوقه است') },
-			{ ok: isOut, s: t('the teal point is outside it', 'نقطهٔ فیروزه‌ای بیرون آن است') },
-			{ ok: n === 2, s: t(`the violet curve crosses it ${n} times`, `خمِ بنفش ${num(n)} بار از آن می‌گذرد`) }
+					? { ok: false, s: t('the loop is stuck to itself: its inside is now two rooms', 'حلقه به خودش چسبیده و داخلش دو قسمت شده است') }
+					: { ok: true, s: t('the loop is one closed curve', 'حلقه یک منحنیِ بسته است') },
+			torn ? { ok: false, s: t('the rose point is no longer shut in', 'نقطهٔ صورتی دیگر زندانی نیست') } : { ok: isIn, s: t('the rose point is inside the loop', 'نقطهٔ صورتی داخل حلقه است') },
+			{ ok: isOut, s: t('the teal point is outside it', 'نقطهٔ فیروزه‌ای بیرون حلقه است') },
+			{ ok: n === 2, s: t(`the violet curve crosses it ${n} times`, `منحنیِ بنفش ${num(n)} بار حلقه را قطع می‌کند`) }
 		];
 	});
 
@@ -172,7 +172,7 @@
 		maxHeight={430}
 		label={t(
 			'A rubber sheet with a gold loop, a rose point inside it, a teal point outside it and a violet curve crossing it. Five gold pins stretch the sheet',
-			'یک صفحهٔ لاستیکی با یک طوقهٔ طلایی، یک نقطهٔ صورتی درون آن، یک نقطهٔ فیروزه‌ای بیرون آن و خمی بنفش که از آن می‌گذرد. با پنج سنجاقِ طلایی می‌شود صفحه را کشید'
+			'یک صفحهٔ لاستیکی با یک حلقهٔ طلایی، یک نقطهٔ صورتی داخل حلقه، یک نقطهٔ فیروزه‌ای بیرونش و یک منحنیِ بنفش که حلقه را قطع می‌کند. با پنج سنجاقِ طلایی می‌شود صفحه را کشید'
 		)}
 		onpointerdown={down}
 		onpointermove={move}
@@ -206,7 +206,7 @@
 				x={p[0]}
 				y={p[1]}
 				r={narrow ? 12 : 8.5}
-				label={t(`Pin ${i + 1}: drag it, or use the arrow keys, to stretch the sheet`, `سنجاقِ ${num(i + 1)}: برای کشیدنِ صفحه آن را بکشید یا کلیدهای جهت‌دار را بزنید`)}
+				label={t(`Pin ${i + 1}: drag it, or use the arrow keys, to stretch the sheet`, `سنجاقِ ${num(i + 1)}: آن را بکشید، یا کلیدهای جهت‌دار را بزنید، تا صفحه کش بیاید`)}
 				ondrag={(q) => pull(p, inFrame(q))}
 				onkey={(dx, dy) => pull(p, [p[0] + 8 * Math.sign(dx), p[1] + 8 * Math.sign(dy)])}
 			/>
@@ -215,15 +215,15 @@
 	<div class="panel ui">
 		<div class="cols">
 			<div class="col">
-				<h4>{t('Changes when you stretch', 'با کشیدن تغییر می‌کند')}</h4>
+				<h4>{t('Changes when you stretch', 'با کشیدن عوض می‌شود')}</h4>
 				<ul>
-					<li>{t('length of the loop', 'طولِ طوقه:')} <b>{pct(lengthOf(loop) / L0)}</b></li>
-					<li>{t('area inside it', 'مساحتِ درونش:')} <b>{torn ? '—' : pct(areaOf(loop) / A0)}</b></li>
-					<li>{t('angles, straightness, roundness', 'زاویه‌ها، راستیِ خط‌ها، گردی')}</li>
+					<li>{t('length of the loop', 'طولِ حلقه:')} <b>{pct(lengthOf(loop) / L0)}</b></li>
+					<li>{t('area inside it', 'مساحتِ داخلش:')} <b>{torn ? '—' : pct(areaOf(loop) / A0)}</b></li>
+					<li>{t('angles, straightness, roundness', 'زاویه‌ها، صاف یا گرد بودنِ خط‌ها')}</li>
 				</ul>
 			</div>
 			<div class="col" aria-live="polite">
-				<h4>{t('Survives any stretching', 'از هر کشیدنی جان به در می‌برد')}</h4>
+				<h4>{t('Survives any stretching', 'هرچه بکشید عوض نمی‌شود')}</h4>
 				<ul>
 					{#each facts as f, i (i)}
 						<li class:ok={f.ok} class:bad={!f.ok}><Mark ok={f.ok} label={f.ok ? t('yes', 'بله') : t('no', 'نه')} /> {f.s}</li>
@@ -235,7 +235,7 @@
 			<Segmented
 				bind:value={mode}
 				onchange={change}
-				label={t('What to do to the sheet', 'با صفحه چه کنیم')}
+				label={t('What to do to the sheet', 'با صفحه چه کار کنیم')}
 				options={[
 					{ value: 'stretch', label: t('Only stretch', 'فقط کشیدن') },
 					{ value: 'tear', label: t('Tear it', 'پاره کردن') },

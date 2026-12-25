@@ -61,7 +61,7 @@
 			contains: inDisk,
 			open: true,
 			closed: false,
-			why: t('Every point of the set has a little ball around it; the rim is not part of the set.', 'هر نقطهٔ مجموعه گویِ کوچکی دور خود دارد؛ لبه جزو مجموعه نیست.')
+			why: t('Every point of the set has a little ball around it; the rim is not part of the set.', 'هر نقطهٔ مجموعه دور خودش گویِ کوچکی دارد؛ لبه جزو مجموعه نیست.')
 		},
 		closed: {
 			label: t('Closed disk', 'قرص بسته'),
@@ -69,7 +69,7 @@
 			contains: (x, y) => inDisk(x, y) || onCircle(x, y),
 			open: false,
 			closed: true,
-			why: t('The rim belongs to the set, and rim points have no wiggle room.', 'لبه جزو مجموعه است و نقطه‌های لبه جای تکان خوردن ندارند.')
+			why: t('The rim belongs to the set, and rim points have no wiggle room.', 'لبه جزو مجموعه است، و نقطه‌های لبه جای تکان خوردن ندارند.')
 		},
 		half: {
 			label: t('Half-open square', 'مربع نیم‌باز'),
@@ -86,7 +86,7 @@
 			closed: false,
 			why: t(
 				'Neither: it contains some edge points (so it is not open) but misses others (so it is not closed).',
-				'هیچ‌کدام: بعضی از نقطه‌های لبه را دارد، پس باز نیست؛ و بعضی را ندارد، پس بسته نیست.'
+				'هیچ‌کدام: بعضی نقطه‌های لبه را دارد، پس باز نیست؛ بعضی را هم ندارد، پس بسته نیست.'
 			)
 		},
 		punct: {
@@ -97,15 +97,15 @@
 			closed: false,
 			without: [[CX, CY]],
 			puncture: [CX, CY],
-			why: t('Still open: removing a single point leaves every remaining point some room.', 'هنوز باز است: با برداشتنِ یک نقطه، باز هم برای هر نقطهٔ دیگر کمی جا می‌ماند.')
+			why: t('Still open: removing a single point leaves every remaining point some room.', 'هنوز باز است: یک نقطه را که بردارید، برای بقیه باز هم کمی جا می‌ماند.')
 		},
 		plane: {
-			label: t('Whole plane', 'تمامِ صفحه'),
+			label: t('Whole plane', 'کلِ صفحه'),
 			pieces: [],
 			contains: () => true,
 			open: true,
 			closed: true,
-			why: t('Both! Every point has room, and there is no edge to leave out.', 'هر دو! همهٔ نقطه‌ها جا دارند و لبه‌ای هم نیست که جا مانده باشد.')
+			why: t('Both! Every point has room, and there is no edge to leave out.', 'هر دو! همهٔ نقطه‌ها جا دارند، و لبه‌ای هم نیست که جا مانده باشد.')
 		}
 	});
 	const R = $derived(regions[region]);
@@ -158,7 +158,7 @@
 		[px, py] = best;
 	}
 	const ruler = $derived({ euclid: t('straight-line', 'خط راست'), taxi: t('taxicab', 'تاکسی'), max: t('max', 'ماکسیمم') }[metric]);
-	const verdict = $derived(!inside ? t('outside the set', 'بیرون مجموعه') : onEdge ? t('in the set, on its edge', 'در مجموعه، روی لبهٔ آن') : t('in the set', 'در مجموعه'));
+	const verdict = $derived(!inside ? t('outside the set', 'بیرون مجموعه') : onEdge ? t('in the set, on its edge', 'داخل مجموعه، روی لبه‌اش') : t('in the set', 'داخل مجموعه'));
 </script>
 
 {#snippet yes(v: boolean)}<b class={v ? 'yes' : 'no'}>{v ? t('yes', 'بله') : t('no', 'نه')}</b>{/snippet}
@@ -167,7 +167,7 @@
 	<Svg
 		viewBox={narrow ? '120 20 360 340' : '0 0 600 380'}
 		maxHeight={420}
-		label={t('A region of the plane with a draggable point and the largest ball around it that stays inside the region', 'ناحیه‌ای از صفحه با نقطه‌ای که می‌شود جابه‌جایش کرد و بزرگ‌ترین گویی به مرکز آن که درون ناحیه می‌ماند')}
+		label={t('A region of the plane with a draggable point and the largest ball around it that stays inside the region', 'ناحیه‌ای از صفحه با یک نقطه که می‌شود جابه‌جایش کرد، و بزرگ‌ترین گویی دور آن نقطه که از ناحیه بیرون نمی‌زند')}
 	>
 		<defs>
 			<pattern id="wig-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
@@ -253,13 +253,13 @@
 		<div class="read" aria-live="polite">
 			{#if isFa()}
 				{#if !inside}
-					<p><strong class="dim"><TeX tex="x" /> در مجموعه نیست.</strong> آن را به درون بکشید.</p>
+					<p><strong class="dim"><TeX tex="x" /> در مجموعه نیست.</strong> بکشیدش تو.</p>
 				{:else if onEdge}
-					<p><strong class="rose">هیچ گویی جا نمی‌شود:</strong> <TeX tex="x" /> روی لبه‌ای نشسته است که جزو مجموعه است، پس هر گویی به مرکز آن، هرقدر هم کوچک، از مجموعه بیرون می‌زند.</p>
+					<p><strong class="rose">هیچ گویی جا نمی‌شود:</strong> <TeX tex="x" /> روی لبه‌ای نشسته که جزو مجموعه است، پس هر گویی دورش، هرقدر هم کوچک، از مجموعه بیرون می‌زند.</p>
 				{:else if fit.r === Infinity}
-					<p><strong class="teal">تا بخواهید جا هست.</strong> هر گویی به مرکز <TeX tex="x" />، هرقدر هم بزرگ، در صفحه جا می‌شود.</p>
+					<p><strong class="teal">تا بخواهید جا هست.</strong> هر گویی دور <TeX tex="x" />، هرقدر هم بزرگ، در صفحه جا می‌شود.</p>
 				{:else}
-					<p><strong class="teal">جای تکان خوردن هست.</strong> با فاصلهٔ {ruler}، بزرگ‌ترین گوی به مرکز <TeX tex="x" /> که درون مجموعه می‌ماند شعاع <span class="nb"><TeX tex={`r \\approx ${(fit.r / U).toFixed(2)}`} /></span> دارد.</p>
+					<p><strong class="teal">جای تکان خوردن هست.</strong> با فاصلهٔ {ruler}، بزرگ‌ترین گویی که دور <TeX tex="x" /> در مجموعه جا می‌شود شعاعِ <span class="nb"><TeX tex={`r \\approx ${(fit.r / U).toFixed(2)}`} /></span> دارد.</p>
 				{/if}
 			{:else}
 				{#if !inside}

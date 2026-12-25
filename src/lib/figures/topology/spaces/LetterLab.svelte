@@ -167,7 +167,7 @@
 				tabindex="0"
 				aria-label={t(
 					`The letter ${current}, drawn as thin strokes. Click a point of it to remove that point; or press Enter to step through its special points.`,
-					`حرف ${current} با خط‌های نازک. روی نقطه‌ای از آن بزنید تا برداشته شود؛ یا با کلید Enter نقطه‌های خاصش را یکی‌یکی امتحان کنید.`
+					`حرف ${current} با خط‌های نازک. روی هر نقطه‌اش بزنید تا برداشته شود، یا با کلید Enter نقطه‌های خاصش را یکی‌یکی امتحان کنید.`
 				)}
 				onpointermove={onMove}
 				onpointerleave={() => (hover = null)}
@@ -200,7 +200,7 @@
 			<div class="big-ch">{current}</div>
 			{#if result && cut}
 				<p class="verdict">
-					{#if isFa()}با برداشتنِ این نقطه، <strong class={result.pieces > 1 ? 'many' : 'one'}>{pieceWord(result.pieces)}</strong> می‌ماند.{:else}Removing this point leaves
+					{#if isFa()}این نقطه را که برداریم، <strong class={result.pieces > 1 ? 'many' : 'one'}>{pieceWord(result.pieces)}</strong> می‌ماند.{:else}Removing this point leaves
 						<strong class={result.pieces > 1 ? 'many' : 'one'}>{pieceWord(result.pieces)}</strong>.{/if}
 				</p>
 				<p class="sub">
@@ -210,10 +210,10 @@
 							? t('It lies inside a stroke: two arms meet here.', 'وسطِ یک خط است: دو شاخه اینجا به هم می‌رسند.')
 							: t(`It is a junction: ${words[arms]} arms meet here.`, `محل انشعاب است: ${words[arms]} شاخه اینجا به هم می‌رسند.`)}
 				</p>
-				<Button variant="subtle" onclick={() => (cut = null)}>{t('Put the point back', 'نقطه را برگردان')}</Button>
+				<Button variant="subtle" onclick={() => (cut = null)}>{t('Put the point back', 'برگرداندنِ نقطه')}</Button>
 			{:else}
 				<p class="verdict">{t('Click a point of the letter to remove it.', 'روی نقطه‌ای از حرف بزنید تا برداشته شود.')}</p>
-				<p class="sub">{t('Try the junctions, and a point on a loop.', 'محل‌های انشعاب را امتحان کنید، و نقطه‌ای روی یک حلقه را.')}</p>
+				<p class="sub">{t('Try the junctions, and a point on a loop.', 'محل‌های انشعاب را امتحان کنید، و یک نقطه روی حلقه را.')}</p>
 			{/if}
 			<dl class="fp">
 				<div><dt>{t('free ends', 'سرِ آزاد')}</dt><dd>{num(sig.ends)}</dd></div>
@@ -222,13 +222,13 @@
 				<div><dt>{t('loops', 'حلقه')}</dt><dd>{num(sig.loops)}</dd></div>
 			</dl>
 			{#if showClasses}
-				<p class="sub">{t('Homeomorphic in this font:', 'همسان‌ریخت در این قلم:')} <strong><bdi>{[...myClass.members].join(' ')}</bdi></strong></p>
+				<p class="sub">{t('Homeomorphic in this font:', 'همسان‌ریخت در این فونت:')} <strong><bdi>{[...myClass.members].join(' ')}</bdi></strong></p>
 			{/if}
 		</div>
 	</div>
 
 	<div class="toggles ui">
-		<Toggle bind:checked={showPoints} label={t('Mark ends and junctions', 'نشان دادنِ سرهای آزاد و انشعاب‌ها')} />
+		<Toggle bind:checked={showPoints} label={t('Mark ends and junctions', 'نمایشِ سرهای آزاد و انشعاب‌ها')} />
 		<Toggle bind:checked={showClasses} label={t('Sort the whole alphabet', 'دسته‌بندیِ همهٔ الفبا')} />
 	</div>
 

@@ -13,14 +13,14 @@
 
 	const stage = $derived(
 		k < 0.04
-			? t('A coffee mug. Its dent is not a hole; its handle has one.', 'یک فنجان قهوه. گودیِ آن حفره نیست؛ حفره در دستهٔ آن است.')
+			? t('A coffee mug. Its dent is not a hole; its handle has one.', 'یک فنجان قهوه. گودی‌اش سوراخ نیست؛ سوراخ در دسته است.')
 			: k < 0.3
-				? t('The dent fills in: no tearing, no gluing.', 'گودی پر می‌شود: نه پاره شدنی در کار است، نه چسباندنی.')
+				? t('The dent fills in: no tearing, no gluing.', 'گودی پر می‌شود: نه چیزی پاره می‌شود، نه چیزی می‌چسبد.')
 				: k < 0.86
-					? t('The cup shrinks into the handle as the handle thickens.', 'بدنهٔ فنجان کوچک می‌شود و در دسته فرو می‌رود، و دسته کلفت می‌شود.')
+					? t('The cup shrinks into the handle as the handle thickens.', 'بدنهٔ فنجان جمع می‌شود و توی دسته فرو می‌رود، و دسته کلفت می‌شود.')
 					: k < 0.995
 						? t('Almost there…', 'چیزی نمانده…')
-						: t('A doughnut, with the very same hole.', 'یک دونات، با همان حفره.')
+						: t('A doughnut, with the very same hole.', 'یک دونات، با همان سوراخِ قبلی.')
 	);
 
 	let api: { set(t: number, loop: boolean): void } | null = null;
@@ -97,13 +97,13 @@
 		height={430}
 		camera={{ position: [0.25, 2.2, 6.1], fov: 36 }}
 		controls={{ autoRotate: false, minPolarAngle: 0.35, maxPolarAngle: 2.6 }}
-		label={t('A glassy coffee mug that smoothly deforms into a doughnut; a gold ring threads the hole of the handle throughout', 'فنجانی شیشه‌ای و دسته‌دار که نرم‌نرم به دونات تبدیل می‌شود؛ طوقه‌ای طلایی در تمام مدت از حفرهٔ دسته می‌گذرد')}
+		label={t('A glassy coffee mug that smoothly deforms into a doughnut; a gold ring threads the hole of the handle throughout', 'فنجانی شیشه‌ای و دسته‌دار که نرم‌نرم به دونات تبدیل می‌شود؛ یک حلقهٔ طلایی در تمام این مدت از سوراخِ دسته رد شده است')}
 	/>
 	<div class="stage ui" aria-live="polite">{stage}</div>
 </div>
 <div class="bar ui">
 	<Timeline bind:value={k} duration={4.2} from={t('mug', 'فنجان')} to={t('doughnut', 'دونات')} label={t('Deforming the mug into a doughnut', 'تبدیلِ فنجان به دونات')} />
-	<Toggle bind:checked={showLoop} label={t('Show the loop through the hole', 'نمایشِ طوقه‌ای که از حفره می‌گذرد')} />
+	<Toggle bind:checked={showLoop} label={t('Show the loop through the hole', 'نمایشِ حلقه‌ای که از سوراخ رد شده')} />
 </div>
 
 <style>

@@ -46,7 +46,7 @@
 		maxHeight={380}
 		label={t(
 			'The open interval from 0 to 1, the same interval bent into a half circle, and the whole number line below it. A ray from the centre of the half circle through the point x lands on the line',
-			'بازهٔ بازِ ۰ تا ۱، همان بازه که به شکل نیم‌دایره خم شده، و زیر آن‌ها سراسرِ خط اعداد. پرتویی از مرکز نیم‌دایره از نقطهٔ x می‌گذرد و روی خط می‌افتد'
+			'بازهٔ بازِ ۰ تا ۱، همان بازه که به شکل نیم‌دایره خم شده، و زیر آن‌ها کلِ خط اعداد. پرتوی نوری از مرکز نیم‌دایره از نقطهٔ x رد می‌شود و روی خط می‌افتد'
 		)}
 	>
 		<!-- nine evenly spaced points and their shadows -->
@@ -124,7 +124,7 @@
 		<span class="f"><TeX tex={`x=${x.toFixed(3)}\\ \\longmapsto\\ y=\\tan\\bigl(\\pi(x-\\tfrac12)\\bigr)=${y.toFixed(2)}`} /></span>
 		<span class="say">
 			{outside
-				? t('The shadow is off the picture, but it is still a point of the line.', 'سایه از قاب بیرون رفته، اما هنوز نقطه‌ای از خط است.')
+				? t('The shadow is off the picture, but it is still a point of the line.', 'سایه از قاب بیرون رفته، ولی هنوز نقطه‌ای از خط است.')
 				: t('Every x has one shadow, and every point of the line is the shadow of one x.', 'هر x یک سایه دارد و هر نقطهٔ خط سایهٔ یک x است.')}
 		</span>
 	</div>

@@ -48,8 +48,8 @@
 		s < 0.001
 			? t('The teal set is in two pieces, at opposite ends of the interval.', 'مجموعهٔ فیروزه‌ای دو تکه است، در دو سرِ بازه.')
 			: closed
-				? t('Now it is one piece, the arc U around p. Go back and watch p and q.', 'حالا یک تکه است: کمانِ U در اطرافِ p. به عقب برگردید و p و q را تماشا کنید.')
-				: t('Bending tears nothing. Going back, the circle opens at p and its neighbour q ends up at the far end.', 'خم کردن چیزی را پاره نمی‌کند. در راهِ برگشت، دایره در p باز می‌شود و همسایه‌اش q به آن سرِ دیگر می‌افتد.')
+				? t('Now it is one piece, the arc U around p. Go back and watch p and q.', 'حالا یک تکه شد: کمانِ U دور p. برگردید عقب و p و q را تماشا کنید.')
+				: t('Bending tears nothing. Going back, the circle opens at p and its neighbour q ends up at the far end.', 'خم کردن چیزی را پاره نمی‌کند. ولی در راهِ برگشت دایره در p باز می‌شود و همسایه‌اش q می‌افتد آن سرِ بازه.')
 	);
 	const label = $derived((u: number, side: number): P => {
 		// beside the string, along its normal at u
@@ -66,7 +66,7 @@
 		maxHeight={narrow ? 620 : 380}
 		label={t(
 			'The interval from 0 to 1, with 0 included and 1 left out, bends round until it closes into a circle. A small arc around the point where the ends meet comes from two separate pieces at the two ends of the interval',
-			'بازهٔ ۰ تا ۱ که ۰ را دارد و ۱ را ندارد، خم می‌شود تا به شکل دایره بسته شود. کمان کوچکی در اطراف نقطه‌ای که دو سر در آن به هم می‌رسند، از دو تکهٔ جدا در دو سر بازه می‌آید'
+			'بازهٔ ۰ تا ۱، که ۰ را دارد و ۱ را ندارد، آن‌قدر خم می‌شود که به شکل دایره بسته شود. کمان کوچکی دور نقطه‌ای که دو سر به هم می‌رسند از دو تکهٔ جدا آمده است، هر تکه از یک سرِ بازه'
 		)}
 	>
 		<!-- where the string starts and where it ends -->
@@ -109,7 +109,7 @@
 	</Svg>
 	<div class="bar ui">
 		<p class="status" aria-live="polite">{status}</p>
-		<Timeline bind:value={s} duration={3.2} loop from={t('interval', 'بازه')} to={t('circle', 'دایره')} label={t('Wrapping the interval round the circle, and back', 'پیچیدنِ بازه دور دایره و برگشت')} />
+		<Timeline bind:value={s} duration={3.2} loop from={t('interval', 'بازه')} to={t('circle', 'دایره')} label={t('Wrapping the interval round the circle, and back', 'پیچیدنِ بازه دور دایره، و برگشت')} />
 	</div>
 </div>
 

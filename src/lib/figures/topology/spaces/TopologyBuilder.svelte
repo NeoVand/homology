@@ -82,11 +82,11 @@
 
 	const nameOf = $derived.by(() => {
 		if (!check.ok) return '';
-		if (open.size === 8) return t('This is the discrete topology: every subset is open.', 'این توپولوژیِ گسسته است: همهٔ زیرمجموعه‌ها بازند.');
-		if (open.size === 2) return t('This is the indiscrete topology: only the two compulsory sets are open.', 'این توپولوژیِ ناگسسته است: فقط همان دو مجموعهٔ اجباری بازند.');
+		if (open.size === 8) return t('This is the discrete topology: every subset is open.', 'این همان توپولوژیِ گسسته است: همهٔ زیرمجموعه‌ها بازند.');
+		if (open.size === 2) return t('This is the indiscrete topology: only the two compulsory sets are open.', 'این همان توپولوژیِ ناگسسته است: فقط آن دو مجموعهٔ اجباری بازند.');
 		const S = [...open].sort((x, y) => popcount(x) - popcount(y));
 		const chain = S.every((A, i) => i === 0 || (S[i - 1] & A) === S[i - 1]);
-		if (chain) return t('Its open sets are nested: each contains all the smaller ones.', 'مجموعه‌های بازش تودرتویند: هر کدام همهٔ کوچک‌ترها را در بر دارد.');
+		if (chain) return t('Its open sets are nested: each contains all the smaller ones.', 'مجموعه‌های بازش تودرتو هستند: هر کدام همهٔ کوچک‌ترها را در خودش دارد.');
 		return t('All three rules hold.', 'هر سه قاعده برقرار است.');
 	});
 
@@ -99,7 +99,7 @@
 </script>
 
 <div class="tb" bind:clientWidth={cw}>
-	<Svg viewBox={narrow ? '0 0 380 330' : '0 0 600 330'} maxHeight={360} label={t('The eight subsets of a three-point set arranged by inclusion; click a subset to make it open', 'هشت زیرمجموعهٔ یک مجموعهٔ سه‌عضوی، چیده بر پایهٔ شمول؛ روی هر کدام بزنید تا باز شود')}>
+	<Svg viewBox={narrow ? '0 0 380 330' : '0 0 600 330'} maxHeight={360} label={t('The eight subsets of a three-point set arranged by inclusion; click a subset to make it open', 'هشت زیرمجموعهٔ یک مجموعهٔ سه‌عضوی، از کوچک به بزرگ؛ هر کدام به زیرمجموعه‌هایی وصل است که یک عضو بیشتر دارند. روی هر کدام بزنید تا باز شود')}>
 		{#each links as [A, B] (A + ':' + B)}
 			<line
 				x1={X(pos[A][0])}
@@ -143,7 +143,7 @@
 				<span class="mark"><Mark ok={!check.t2} label={!check.t2 ? t('holds', 'برقرار است') : t('fails', 'برقرار نیست')} /></span>
 				<span>
 					{t('unions of open sets are open', 'اجتماعِ مجموعه‌های باز، باز است')}{#if check.t2}<span class="why"
-							>{#if isFa()}، اما <TeX tex={`${texOf(check.t2.a)} \\cup ${texOf(check.t2.b)} = ${texOf(check.t2.r)}`} /> کم است{:else}, but <TeX tex={`${texOf(check.t2.a)} \\cup ${texOf(check.t2.b)} = ${texOf(check.t2.r)}`} /> is missing{/if}
+							>{#if isFa()}، ولی <TeX tex={`${texOf(check.t2.a)} \\cup ${texOf(check.t2.b)} = ${texOf(check.t2.r)}`} /> کم است{:else}, but <TeX tex={`${texOf(check.t2.a)} \\cup ${texOf(check.t2.b)} = ${texOf(check.t2.r)}`} /> is missing{/if}
 						</span>
 					{/if}
 				</span>
@@ -152,14 +152,14 @@
 				<span class="mark"><Mark ok={!check.t3} label={!check.t3 ? t('holds', 'برقرار است') : t('fails', 'برقرار نیست')} /></span>
 				<span>
 					{t('intersections of two open sets are open', 'اشتراکِ هر دو مجموعهٔ باز، باز است')}{#if check.t3}<span class="why"
-							>{#if isFa()}، اما <TeX tex={`${texOf(check.t3.a)} \\cap ${texOf(check.t3.b)} = ${texOf(check.t3.r)}`} /> کم است{:else}, but <TeX tex={`${texOf(check.t3.a)} \\cap ${texOf(check.t3.b)} = ${texOf(check.t3.r)}`} /> is missing{/if}
+							>{#if isFa()}، ولی <TeX tex={`${texOf(check.t3.a)} \\cap ${texOf(check.t3.b)} = ${texOf(check.t3.r)}`} /> کم است{:else}, but <TeX tex={`${texOf(check.t3.a)} \\cap ${texOf(check.t3.b)} = ${texOf(check.t3.r)}`} /> is missing{/if}
 						</span>
 					{/if}
 				</span>
 			</li>
 		</ol>
 		<p class="verdict">
-			{#if check.ok}<strong class="ok">{t('A topology!', 'یک توپولوژی!')}</strong> {nameOf}{:else}<strong class="no">{t('Not a topology yet.', 'هنوز توپولوژی نیست.')}</strong>{/if}
+			{#if check.ok}<strong class="ok">{t('A topology!', 'توپولوژی شد!')}</strong> {nameOf}{:else}<strong class="no">{t('Not a topology yet.', 'هنوز توپولوژی نیست.')}</strong>{/if}
 		</p>
 		<div class="tray">
 			<div class="row">

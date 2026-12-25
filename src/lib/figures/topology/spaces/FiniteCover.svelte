@@ -65,7 +65,7 @@
 		maxHeight={400}
 		label={t(
 			'The interval from 0 to 1 and the open patches from 1 over n to 1 stacked below it. A lens shows what the patches kept so far leave uncovered next to 0',
-			'بازهٔ ۰ تا ۱ و وصله‌های بازِ ۱ روی n تا ۱ که زیر آن روی هم چیده شده‌اند. یک ذره‌بین نشان می‌دهد وصله‌هایی که نگه داشته‌ایم در کنار صفر چه چیزی را نمی‌پوشانند'
+			'بازهٔ ۰ تا ۱، و زیرش وصله‌های بازِ ۱ روی n تا ۱ که زیر هم چیده شده‌اند. یک ذره‌بین نشان می‌دهد وصله‌هایی که نگه داشته‌ایم کنار صفر چه جایی را نمی‌پوشانند'
 		)}
 	>
 		<!-- the lens: the first three N-ths of the interval, drawn as wide as the whole -->
@@ -102,7 +102,7 @@
 		<div class="row">
 			<Segmented
 				bind:value={space}
-				label={t('The space to be covered', 'فضایی که باید پوشانده شود')}
+				label={t('The space to be covered', 'فضایی که باید بپوشانیم')}
 				options={[
 					{ value: 'open', label: t('Open interval', 'بازهٔ باز') },
 					{ value: 'closed', label: t('Closed interval', 'بازهٔ بسته') }
@@ -123,11 +123,11 @@
 					<strong class="rose">باز هم جا می‌ماند.</strong> وصله‌های <TeX tex={'U_2'} /> تا <TeX tex={`U_{${N}}`} /> روی هم فقط <TeX tex={`(\\tfrac1{${N}},1)`} /> را می‌پوشانند؛
 					<TeX tex={`(0,\\tfrac1{${N}}]`} /> بیرون می‌ماند.
 				{:else if covered}
-					<strong class="ok">همه‌جا پوشیده شد.</strong> وصلهٔ کنارِ صفر از <TeX tex={`\\tfrac1{${N}}`} /> رد شده است، پس همین سه وصله بس است: <TeX tex={`[0,\\,${eps.toFixed(2)})`} />،
+					<strong class="ok">همه‌جا پوشیده شد.</strong> وصلهٔ کنارِ صفر از <TeX tex={`\\tfrac1{${N}}`} /> رد شده، پس همین سه وصله بس است: <TeX tex={`[0,\\,${eps.toFixed(2)})`} />،
 					<TeX tex={`(\\tfrac1{${N}},1)`} /> و <TeX tex={`(${RIGHT},\\,1]`} />.
 				{:else}
 					<strong class="rose">هنوز نه.</strong> وصلهٔ کنار صفر تا <TeX tex={eps.toFixed(2)} /> می‌رسد و بازهٔ <TeX tex={`[${eps.toFixed(2)},\\,\\tfrac1{${N}}]`} /> بیرون مانده است.
-					از <TeX tex={`N=${need}`} /> به بعد، شکاف بسته می‌شود.
+					از <TeX tex={`N=${need}`} /> به بعد شکاف بسته می‌شود.
 				{/if}
 			{:else}
 				{#if !closed}

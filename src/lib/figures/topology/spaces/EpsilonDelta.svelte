@@ -1,5 +1,5 @@
 <script lang="ts">
-	// The ε–δ game: the challenger picks ε (a band around f(a)); you answer with δ
+	// The ε–δ game: the Sceptic picks ε (a band around f(a)); you answer with δ
 	// (a window around a). You win if the whole graph over the window stays in the band.
 	// a, ε and δ are all dragged in the picture: a along the x-axis, ε by an edge of
 	// the band on the y-axis, δ by an edge of the window along the top.
@@ -151,7 +151,7 @@
 </script>
 
 <div class="ed" bind:clientWidth={cw}>
-	<Svg viewBox={narrow ? '0 0 400 374' : '0 0 600 374'} maxHeight={410} label={t('The graph of a function with a horizontal epsilon band around f(a) and a vertical delta window around a', 'نمودار یک تابع، با نواری افقی به پهنای اپسیلون در دو طرفِ f(a) و پنجره‌ای عمودی به پهنای دلتا در دو طرفِ a')}>
+	<Svg viewBox={narrow ? '0 0 400 374' : '0 0 600 374'} maxHeight={410} label={t('The graph of a function with a horizontal epsilon band around f(a) and a vertical delta window around a', 'نمودار یک تابع، با یک نوار افقی که از هر طرفِ f(a) به اندازهٔ اپسیلون جا دارد، و یک پنجرهٔ عمودی که از هر طرفِ a به اندازهٔ دلتا جا دارد')}>
 		<!-- axes -->
 		<line x1={X0} y1={Y0} x2={X1 + 8} y2={Y0} stroke="rgba(200,192,170,0.45)" stroke-width="1.4" marker-end="url(#arrow-dim)" />
 		<line x1={X0} y1={Y0} x2={X0} y2={Y1 - 6} stroke="rgba(200,192,170,0.45)" stroke-width="1.4" marker-end="url(#arrow-dim)" />
@@ -214,7 +214,7 @@
 			y={epsY}
 			r={7.5}
 			color="var(--teal)"
-			label={t('ε, the challenger’s tolerance: drag the edge of the band up or down, or use the arrow keys', 'ε، رواداریِ حریف: لبهٔ نوار را بالا و پایین بکشید یا کلیدهای جهت‌دار را بزنید')}
+			label={t('ε, the Sceptic’s tolerance: drag the edge of the band up or down, or use the arrow keys', 'ε، رواداریِ شکاک: لبهٔ نوار را بالا و پایین بکشید یا کلیدهای جهت‌دار را بزنید')}
 			valuetext={`ε = ${eps.toFixed(2)}`}
 			ondrag={([, py]) => setEps(Math.abs(uy(py) - fa))}
 			onkey={(_, dy) => setEps(eps + (epsUp ? -dy : dy) * 0.01)}
@@ -244,10 +244,10 @@
 	<div class="row">
 		<Segmented bind:value={fn} options={[
 				{ value: 'smooth', label: t('Smooth', 'هموار') },
-				{ value: 'jump', label: t('With a jump', 'دارای پرش') },
-				{ value: 'steep', label: t('Steep but unbroken', 'تند، اما بی‌گسست') }
+				{ value: 'jump', label: t('With a jump', 'با پرش') },
+				{ value: 'steep', label: t('Steep but unbroken', 'تند، ولی بدون پرش') }
 			]} label={t('Function', 'تابع')} />
-		<Button variant="ghost" onclick={challenge}>{t('Challenger: smaller ε!', 'حریف: ε کوچک‌تر!')}</Button>
+		<Button variant="ghost" onclick={challenge}>{t('Sceptic: smaller ε!', 'شکاک: ε کوچک‌تر!')}</Button>
 		<span class="vals nums" aria-hidden="true">
 			<span><i class="a">a</i> = {a.toFixed(2)}</span>
 			<span><i class="e">ε</i> = {eps.toFixed(2)}</span>
@@ -257,17 +257,17 @@
 	<p class="verdict" aria-live="polite">
 		{#if isFa()}
 			{#if windowPts.ok}
-				<strong class="ok">این دور را بردید:</strong> هر ورودی‌ای که فاصله‌اش از <TeX tex="a" /> کمتر از <TeX tex={'\\delta'} /> باشد، خروجی‌ای دارد که فاصله‌اش از
-				<TeX tex="f(a)" /> کمتر از <TeX tex={'\\varepsilon'} /> است.
+				<strong class="ok">این دور را بردید:</strong> هر ورودی‌ای که فاصله‌اش از <TeX tex="a" /> کمتر از <TeX tex={'\\delta'} /> باشد، خروجی‌اش هم فاصله‌ای کمتر از
+				<TeX tex={'\\varepsilon'} /> با <TeX tex="f(a)" /> دارد.
 			{:else}
-				<strong class="no">این <TeX tex={'\\delta'} /> نشد:</strong> بخشی از نمودار که بالای پنجره است از نوار بیرون می‌زند (صورتی).
+				<strong class="no">این <TeX tex={'\\delta'} /> نشد:</strong> تکه‌ای از نمودار که در پنجره است از نوار بیرون می‌زند (صورتی).
 			{/if}
 			{#if bestDelta === Infinity}
-				<span class="hint">اینجا هر <TeX tex={'\\delta'} />‌ای کار می‌کند: کلِ نمودار درون نوار می‌ماند.</span>
+				<span class="hint">اینجا هر <TeX tex={'\\delta'} />‌ای کار می‌کند: کلِ نمودار توی نوار می‌ماند.</span>
 			{:else if bestDelta > 0}
 				<span class="hint">بزرگ‌ترین <TeX tex={'\\delta'} />‌ای که اینجا کار می‌کند تقریباً <TeX tex={bestDelta.toFixed(3)} /> است.</span>
 			{:else}
-				<span class="hint bad">برای این <TeX tex={'\\varepsilon'} /> هیچ <TeX tex={'\\delta'} />‌ای کار نمی‌کند: هرقدر هم به <TeX tex="a" /> نزدیک شوید، نمودار باز می‌پرد. تابع در <TeX tex="a" /> پیوسته نیست.</span>
+				<span class="hint bad">برای این <TeX tex={'\\varepsilon'} /> هیچ <TeX tex={'\\delta'} />‌ای کار نمی‌کند: هرقدر هم به <TeX tex="a" /> نزدیک شوید، نمودار باز هم می‌پرد. تابع در <TeX tex="a" /> پیوسته نیست.</span>
 			{/if}
 		{:else}
 			{#if windowPts.ok}
