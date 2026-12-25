@@ -114,7 +114,7 @@
 	camera={{ position: [0.4, 5.2, 6.9], target: [0, -0.1, 0] }}
 	label={t(
 		'The real line coils into a helix and flattens into a circle; the points t0 + k for every integer k end up at a single point of the circle.',
-		isolateMath('خط حقیقی به شکل فنر می‌پیچد و سپس تخت می‌شود و دایره می‌شود؛ نقطه‌های t0 + k، برای همهٔ عددهای صحیحِ k، سرانجام به یک نقطهٔ دایره می‌رسند.')
+		isolateMath('خط حقیقی مثل فنر می‌پیچد و بعد می‌خوابد و دایره می‌شود؛ نقطه‌های t0 + k، برای هر عدد صحیحِ k، آخرِ کار روی یک نقطهٔ دایره‌اند.')
 	)}
 />
 <div class="read ui">
@@ -122,20 +122,20 @@
 	<div class="dim">
 		{#if wrap > 0.97}
 			{#if isFa()}
-				حالا همهٔ مهره‌های طلایی روی یک نقطه‌اند: کل هم‌دسته <em>یک</em> نقطه از دایرهٔ <TeX tex={'\\mathbb{R}/\\mathbb{Z}'} /> شده است.
+				همهٔ مهره‌های طلایی روی یک نقطه جمع شدند: کلِ هم‌دسته حالا <em>یک</em> نقطه از دایرهٔ <TeX tex={'\\mathbb{R}/\\mathbb{Z}'} /> است.
 			{:else}
 				Every gold bead now sits at the same point: the whole coset has become <em>one</em> point of the circle
 				<TeX tex={'\\mathbb{R}/\\mathbb{Z}'} />.
 			{/if}
 		{:else if wrap < 0.03}
-			{t('The real line, with the integers in teal and one coset in gold. Press play, or scrub.', 'خط حقیقی، با عددهای صحیح به رنگ فیروزه‌ای و یک هم‌دسته به رنگ طلایی. دکمهٔ پخش را بزنید یا لغزنده را بکشید.')}
+			{t('The real line, with the integers in teal and one coset in gold. Press play, or scrub.', 'خط حقیقی؛ عددهای صحیح فیروزه‌ای‌اند و یک هم‌دسته طلایی. پخش کنید یا لغزنده را بکشید.')}
 		{:else}
-			{t('Coiling: one unit of length becomes one full turn…', 'در حال پیچیدن: هر یک واحد طول یک دور کامل می‌شود…')}
+			{t('Coiling: one unit of length becomes one full turn…', 'دارد می‌پیچد: هر واحدِ طول یک دورِ کامل می‌شود…')}
 		{/if}
 	</div>
 </div>
 <Controls>
-	<Timeline bind:value={wrap} from={t('line', 'خط')} to={t('circle', 'دایره')} duration={3.2} label={t('Wrapping the line around the circle', 'پیچیدن خط دور دایره')} />
+	<Timeline bind:value={wrap} from={t('line', 'خط')} to={t('circle', 'دایره')} duration={3.2} label={t('Wrapping the line around the circle', 'پیچیدنِ خط دورِ دایره')} />
 	<Slider bind:value={t0} min={0} max={0.99} step={0.01} label={t('the coset t₀ + ℤ', isolateMath('هم‌دستهٔ t₀ + ℤ'))} format={(v) => v.toFixed(2)} />
 </Controls>
 

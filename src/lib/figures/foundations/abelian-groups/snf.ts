@@ -53,19 +53,19 @@ export function snfFull(A0: Matrix, record = true): SnfFull {
 	const log = (text: string, extra: Omit<SnfStep, 'text' | 'M'> = {}) => {
 		if (record) steps.push({ text, M: clone(A), ...extra });
 	};
-	log(tr('Start: one row for each generator, one column for each relation.', 'آغاز: برای هر مولد یک سطر و برای هر رابطه یک ستون.'));
+	log(tr('Start: one row for each generator, one column for each relation.', 'شروع: هر مولد یک سطر، هر رابطه یک ستون.'));
 
 	const swapRows = (i: number, j: number, t: number) => {
 		if (i === j) return;
 		[A[i], A[j]] = [A[j], A[i]];
 		[U[i], U[j]] = [U[j], U[i]];
-		log(tr(`Swap ${R(i)} and ${R(j)} (re-order the generators).`, `جای ${R(i)} و ${R(j)} را عوض کنید (تغییر ترتیب مولدها).`), { pivot: [t, t], rows: [i, j] });
+		log(tr(`Swap ${R(i)} and ${R(j)} (re-order the generators).`, `جای ${R(i)} و ${R(j)} را عوض کنید (ترتیبِ مولدها عوض می‌شود).`), { pivot: [t, t], rows: [i, j] });
 	};
 	const swapCols = (i: number, j: number, t: number) => {
 		if (i === j) return;
 		for (const row of A) [row[i], row[j]] = [row[j], row[i]];
 		for (const row of V) [row[i], row[j]] = [row[j], row[i]];
-		log(tr(`Swap ${C(i)} and ${C(j)} (re-order the relations).`, `جای ${C(i)} و ${C(j)} را عوض کنید (تغییر ترتیب رابطه‌ها).`), { pivot: [t, t], cols: [i, j] });
+		log(tr(`Swap ${C(i)} and ${C(j)} (re-order the relations).`, `جای ${C(i)} و ${C(j)} را عوض کنید (ترتیبِ رابطه‌ها عوض می‌شود).`), { pivot: [t, t], cols: [i, j] });
 	};
 	// row_i ← row_i − q·row_t
 	const subRow = (i: number, t: number, q: number, piv: number) => {
@@ -73,8 +73,8 @@ export function snfFull(A0: Matrix, record = true): SnfFull {
 		for (let c = 0; c < m; c++) U[i][c] -= q * U[t][c];
 		log(
 			q > 0
-				? tr(`Subtract ${times(q, R(t))} from ${R(i)} (a change of generators).`, `${times(q, R(t))} را از ${R(i)} کم کنید (تغییر مولدها).`)
-				: tr(`Add ${times(-q, R(t))} to ${R(i)} (a change of generators).`, `${times(-q, R(t))} را به ${R(i)} بیفزایید (تغییر مولدها).`),
+				? tr(`Subtract ${times(q, R(t))} from ${R(i)} (a change of generators).`, `${times(q, R(t))} را از ${R(i)} کم کنید (مولدها عوض می‌شوند).`)
+				: tr(`Add ${times(-q, R(t))} to ${R(i)} (a change of generators).`, `${times(-q, R(t))} را به ${R(i)} اضافه کنید (مولدها عوض می‌شوند).`),
 			{ pivot: [piv, piv], rows: [i] }
 		);
 	};
@@ -84,8 +84,8 @@ export function snfFull(A0: Matrix, record = true): SnfFull {
 		for (let r = 0; r < k; r++) V[r][j] -= q * V[r][t];
 		log(
 			q > 0
-				? tr(`Subtract ${times(q, C(t))} from ${C(j)} (combine the relations).`, `${times(q, C(t))} را از ${C(j)} کم کنید (ترکیب رابطه‌ها).`)
-				: tr(`Add ${times(-q, C(t))} to ${C(j)} (combine the relations).`, `${times(-q, C(t))} را به ${C(j)} بیفزایید (ترکیب رابطه‌ها).`),
+				? tr(`Subtract ${times(q, C(t))} from ${C(j)} (combine the relations).`, `${times(q, C(t))} را از ${C(j)} کم کنید (رابطه‌ها با هم ترکیب می‌شوند).`)
+				: tr(`Add ${times(-q, C(t))} to ${C(j)} (combine the relations).`, `${times(-q, C(t))} را به ${C(j)} اضافه کنید (رابطه‌ها با هم ترکیب می‌شوند).`),
 			{ pivot: [piv, piv], cols: [j] }
 		);
 	};
@@ -94,8 +94,8 @@ export function snfFull(A0: Matrix, record = true): SnfFull {
 		for (let c = 0; c < m; c++) U[t][c] += U[i][c];
 		log(
 			tr(
-				`Add ${R(i)} to ${R(t)}, so that the corner entry must divide everything (a change of generators).`,
-				`${R(i)} را به ${R(t)} بیفزایید تا سرانجام همهٔ درایه‌ها بر درایهٔ گوشه بخش‌پذیر شوند (تغییر مولدها).`
+				`Add ${R(i)} to ${R(t)}, so that in the end the corner entry divides everything (a change of generators).`,
+				`${R(i)} را به ${R(t)} اضافه کنید تا آخرِ کار درایهٔ گوشه همه را عاد کند (مولدها عوض می‌شوند).`
 			),
 			{ pivot: [t, t], rows: [t] }
 		);
@@ -166,7 +166,7 @@ export function snfFull(A0: Matrix, record = true): SnfFull {
 	}
 	if (record) {
 		steps.push({
-			text: tr('Done: the matrix is diagonal, and each diagonal entry divides the next.', 'پایان: ماتریس قطری شده است و هر درایهٔ قطر بر درایهٔ پیش از خود بخش‌پذیر است.'),
+			text: tr('Done: the matrix is diagonal, and each diagonal entry divides the next.', 'تمام: ماتریس قطری است و هر درایهٔ قطر درایهٔ بعدی را عاد می‌کند.'),
 			M: clone(A),
 			rows: [],
 			cols: []

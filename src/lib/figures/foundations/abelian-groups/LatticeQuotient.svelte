@@ -180,7 +180,7 @@
 
 <div class="lq">
 	<div class="stage">
-		<Svg bind:svg={svgEl} viewBox="{-G * U - 16} {-G * U - 16} {2 * G * U + 32} {2 * G * U + 32}" maxHeight={430} label={t('The integer lattice coloured by cosets of the sublattice spanned by v and w', isolateMath('شبکهٔ صحیح که بر پایهٔ هم‌دسته‌های زیرشبکهٔ ساخته‌شده از v و w رنگ شده است'))}>
+		<Svg bind:svg={svgEl} viewBox="{-G * U - 16} {-G * U - 16} {2 * G * U + 32} {2 * G * U + 32}" maxHeight={430} label={t('The integer lattice coloured by cosets of the sublattice spanned by v and w', isolateMath('شبکهٔ صحیح؛ رنگ هر نقطه هم‌دسته‌اش را نشان می‌دهد، نسبت به زیرشبکه‌ای که v و w می‌سازند'))}>
 			<defs>
 				<clipPath id="lq-clip"><rect x={-G * U - 10} y={-G * U - 10} width={2 * G * U + 20} height={2 * G * U + 20} rx="10" /></clipPath>
 			</defs>
@@ -235,7 +235,7 @@
 					class:active={dragging === name}
 					role="slider"
 					tabindex="0"
-					aria-label={t(`vector ${name} = (${P[0]}, ${P[1]}); drag it, or use the arrow keys`, isolateMath(`بردار ${name} = (${P[0]}, ${P[1]})؛ آن را بکشید یا از کلیدهای جهت‌نما استفاده کنید`))}
+					aria-label={t(`vector ${name} = (${P[0]}, ${P[1]}); drag it, or use the arrow keys`, isolateMath(`بردار ${name} = (${P[0]}, ${P[1]})؛ بکشیدش یا با کلیدهای جهت‌دار جابه‌جایش کنید`))}
 					aria-valuenow={P[0]}
 					aria-valuetext="({P[0]}, {P[1]})"
 					onpointerdown={(e) => {
@@ -252,8 +252,8 @@
 			{/each}
 		</Svg>
 		<div class="tap ui">
-			<span>{t('Drag the arrow tips, or tap a point to move', 'نوک پیکان‌ها را بکشید، یا روی نقطه‌ای بزنید تا نوکِ این بردار به آنجا برود:')}</span>
-			<Segmented bind:value={moving} options={[{ value: 'v', label: 'v' }, { value: 'w', label: 'w' }]} label={t('Which vector to move', 'کدام بردار جابه‌جا شود')} />
+			<span>{t('Drag the arrow tips, or tap a point to move', 'نوکِ پیکان‌ها را بکشید، یا روی نقطه‌ای بزنید تا نوکِ این بردار به آنجا برود:')}</span>
+			<Segmented bind:value={moving} options={[{ value: 'v', label: 'v' }, { value: 'w', label: 'w' }]} label={t('Which vector to move', 'کدام بردار جابه‌جا شود؟')} />
 		</div>
 	</div>
 
@@ -265,16 +265,16 @@
 		<div class="row">
 			{#if isFa()}
 				{#if finite}
-					تعداد هم‌دسته‌ها (رنگ‌ها) برابر است با <TeX tex={`|\\det| = ${N}`} />. کاشیِ سایه‌دار از هر رنگ درست صاحب یک نقطه است (نقطه‌های حلقه‌دار).
+					تعداد هم‌دسته‌ها، یعنی رنگ‌ها: <TeX tex={`|\\det| = ${N}`} />. سهمِ کاشیِ رنگ‌شده از هر رنگ یک نقطه است (حلقه‌دارها).
 				{:else}
-					<TeX tex={'\\det = 0'} />: دو بردار روی یک خط‌اند، پس <b>بی‌نهایت</b> هم‌دسته داریم (رنگ‌ها تکرار می‌شوند).
+					<TeX tex={'\\det = 0'} />: دو بردار روی یک خط افتاده‌اند، پس <b>بی‌نهایت</b> هم‌دسته داریم (رنگ‌ها کم آمده‌اند و تکراری‌اند).
 				{/if}
 			{:else if finite}
-				Number of cosets (colours) <TeX tex={`= |\\det| = ${N}`} />. The shaded tile owns exactly one point of each
+				Number of cosets (colours) <TeX tex={`= |\\det| = ${N}`} />. The shaded tile owns one point of each
 				colour (ringed).
 			{:else}
-				<TeX tex={'\\det = 0'} />: the vectors lie on one line, so there are <b>infinitely many</b> cosets (the colours
-				repeat).
+				<TeX tex={'\\det = 0'} />: the vectors lie on one line, so there are <b>infinitely many</b> cosets (we have
+				to repeat colours).
 			{/if}
 		</div>
 		<div class="row">
@@ -299,7 +299,7 @@
 			</svg>
 			<span class="dim">
 				{#if isFa()}
-					هر رنگ را به یک نقطه بفشارید: این همان گروه خارج‌قسمتی است. نقطهٔ حلقه‌دار <TeX tex="H" /> است، صفرِ آن.
+					هر رنگ یک نقطه شده، و این گروه خارج‌قسمتی است. نقطهٔ حلقه‌دار <TeX tex="H" /> است، یعنی صفر.
 				{:else}
 					Collapse each colour to one dot: this is the quotient group. The ringed dot is <TeX tex="H" />, its zero.
 				{/if}

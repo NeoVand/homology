@@ -38,7 +38,7 @@
 			title: 'Quotient Groups',
 			author: 'Keith Conrad',
 			url: 'https://kconrad.math.uconn.edu/blurbs/grouptheory/quotientgroups.pdf',
-			note: 'A careful, example-rich expository note at undergraduate level. It starts from ℤ/mℤ, explains why non-abelian groups need normal subgroups, and works through many examples, including the circle ℝ/2πℤ of our epigraph.',
+			note: 'A careful note at undergraduate level, full of examples. It starts from ℤ/mℤ, explains why non-abelian groups need normal subgroups, and visits the circle ℝ/2πℤ of our epigraph.',
 			kind: 'notes' as const,
 			free: true
 		},
@@ -46,7 +46,7 @@
 			title: 'What’s a Quotient Group, Really? (Parts 1 and 2)',
 			author: 'Tai-Danae Bradley (Math3ma)',
 			url: 'https://www.math3ma.com/blog/whats-a-quotient-group-really-part-1',
-			note: 'Two short, friendly blog posts on cosets as “piles” and quotients as “the set of piles”. Part 2 is the source of the many-ways-to-be-wrong saying.',
+			note: 'Two short, friendly blog posts on cosets as “piles” and quotients as “the set of piles”. The saying about the many ways to be wrong is in Part 2.',
 			kind: 'web' as const,
 			free: true
 		},
@@ -54,7 +54,7 @@
 			title: 'The First Isomorphism Theorem, Intuitively',
 			author: 'Tai-Danae Bradley (Math3ma)',
 			url: 'https://www.math3ma.com/blog/the-first-isomorphism-theorem-intuitively',
-			note: 'The theorem of this chapter told as a picture story: dots, coloured piles, one dot per pile.',
+			note: 'The theorem told as a picture story: dots, coloured piles, one dot for each pile.',
 			kind: 'web' as const,
 			free: true
 		},
@@ -62,7 +62,7 @@
 			title: 'Abstract Algebra: Theory and Applications',
 			author: 'Thomas W. Judson',
 			url: 'https://judsonbooks.org/abstract-algebra-theory-and-applications/',
-			note: 'Free textbook. Chapters 6 (cosets and Lagrange’s theorem), 9.2 (direct products), 10 (factor groups), 11 (homomorphisms) and 13.1 (finite and finitely generated abelian groups) are the standard next step, including the non-abelian story.',
+			note: 'Free textbook. Chapters 6 (cosets and Lagrange’s theorem), 9.2 (direct products), 10 (factor groups), 11 (homomorphisms) and 13.1 (finite and finitely generated abelian groups) are the natural next step, and they include the non-abelian story.',
 			kind: 'book' as const,
 			free: true
 		},
@@ -70,7 +70,7 @@
 			title: 'Algebraic Topology for Data Scientists',
 			author: 'Michael S. Postol',
 			url: 'https://arxiv.org/abs/2308.10825',
-			note: 'Long notes that build homology from scratch for readers from data science; the “fruit stand” picture of free abelian groups comes from here.',
+			note: 'Long notes that build homology from scratch for readers from data science. Our market stall is his “fruit stand”.',
 			kind: 'notes' as const,
 			free: true
 		},
@@ -78,42 +78,50 @@
 			title: 'Algebraic Topology, Chapter 2',
 			author: 'Allen Hatcher',
 			url: 'https://pi.math.cornell.edu/~hatcher/AT/AT.pdf',
-			note: 'The standard graduate text, free online. Look at the opening pages of Chapter 2 once you reach Part III: free abelian groups of chains and quotient groups appear exactly as they do here.',
+			note: 'The standard graduate text, free online. Open it at Chapter 2 once you have reached Part III: free abelian groups and quotient groups appear on its first pages, and you will know them.',
 			kind: 'book' as const,
 			free: true
 		}
 	];
 </script>
 
-<Epigraph author="Keith Conrad" source="“Quotient Groups”">Subgroups are inside a group while quotient groups are a type of collapsing of a group, generalizing the way \(\R\) can be wrapped around to form the circle group <span class="nw">\(\R/2\pi\Z\).</span></Epigraph>
+<Epigraph author="Keith Conrad" source="“Quotient Groups”">Subgroups are inside a group while quotient groups are a type of collapsing of a group, generalizing the way \(\R\) can be wrapped around to form the circle group \(\R/2\pi\Z\).</Epigraph>
 
 <p class="lead">
-	You have met clock arithmetic twice now: as a set of classes in <Ref to="foundations/equivalence" />, and as a group in
-	<Ref to="foundations/groups" />. Behind it stands a construction so important that homology itself is an instance of
-	it: take a group, choose a subgroup, and declare every element of that subgroup to be zero. What survives is a new
-	group, called a <em>quotient</em>. Beside it we build a second kind of group that homology needs just as much: the
-	group of <em>formal sums</em>, the algebra of inventories. Put the two together and you can describe every abelian
-	group homology will ever produce.
+	What is left of the whole numbers if you decide that 12 is nothing? Thirteen becomes one, and so does twenty-five; nothing
+	new ever happens after eleven. You are holding a clock. You have seen that clock twice, as a set of piles in
+	<Ref to="foundations/equivalence" /> and as a group in <Ref to="foundations/groups" />. This time we look at the decision
+	itself. Take a group, choose a subgroup, and declare everything in it to be zero. What survives is a new group, called a
+	<em>quotient</em>, and homology is one of these.
 </p>
 
 <p>
-	We go slowly, because this is the algebraic engine of the whole book. Shifted copies of a subgroup, the
-	<em>cosets</em>, get collapsed to points to make <em>quotient groups</em>, which we watch happen to the integers, the
-	real line and a lattice in the plane. The <em>First Isomorphism Theorem</em> then ties quotients to homomorphisms.
-	After that come inventories (<em>free abelian groups</em>), a way to build groups from rules (<em>generators and
-	relations</em>), and a theorem that gives a standard name to every group the homology of a finite shape can produce. A
-	first look at <em>exact sequences</em> closes the chapter.
+	Beside it we build a second kind of group, which homology needs just as much: the group of <em>formal sums</em>, the
+	algebra of inventories. Put the two together, and you can describe every group that the homology of a finite shape will
+	ever produce.
+</p>
+
+<p>
+	We go slowly. First we shift a subgroup about; its shifted copies are called <em>cosets</em>. Then we collapse each copy
+	to a single point, which gives a <em>quotient group</em>, and we watch this happen to the integers, to the real line and
+	to a grid of points in the plane. The <em>First Isomorphism Theorem</em> ties quotients to homomorphisms. After that come
+	the inventories (<em>free abelian groups</em>), a way to build groups from rules (<em>generators and relations</em>), and a
+	theorem that gives every group in this story a standard name. A first look at <em>exact sequences</em> closes the chapter.
 </p>
 
 <Ahead>
 	<p>
-		The <em>chains</em> of <Ref to="homology/chains" /> are formal sums, such as \(2a - b + c\) for edges \(a, b, c\) of a
-		shape: elements of a free abelian group. The boundary map is a homomorphism between such groups, and the homology
-		group \(H_k = Z_k / B_k\) is a quotient group: the cycles, with the boundaries collapsed to zero — the collapse you
-		will perform by hand in the first figure. The classification theorem then says that every homology group of a
-		finite shape looks like \(\Z^r \oplus \Z/d_1 \oplus \dots \oplus \Z/d_k\). The number \(r\) counts holes (it will be
-		called a Betti number), and the finite part, called <em>torsion</em>, records twisting: the first homology of a Klein
-		bottle, <span class="nw">\(\Z \oplus \Z/2\),</span> has some, and that of a torus, <span class="nw">\(\Z^2\),</span> has none.
+		In <Ref to="homology/chains" /> a loop on a shape will be written as a formal sum of edges, such as \(a + b - c\),
+		and there will be a homomorphism that finds the boundary of such a sum. Homology is then a quotient group, \(H_k = Z_k / B_k\):
+		the cycles, with the boundaries collapsed to zero. It is the same collapse that you will perform by hand in the first
+		figure. (\(Z_k\) is not a clock. The letter stands for <em>Zyklus</em>, the German word for a cycle.)
+	</p>
+	<p>
+		The big theorem of this chapter says what the answer can look like. Every homology group of a finite shape looks like
+		\(\Z^r \oplus \Z/d_1 \oplus \dots \oplus \Z/d_k\), that is, some copies of the whole numbers and some clocks, side by side (that
+		is what the sign \(\oplus\) means; we come to it below). The number \(r\) counts holes and will be called a Betti number. The
+		clocks are called <em>torsion</em>, and they record twisting. The torus has none: its first homology is \(\Z^2\). The
+		Klein bottle, a surface that you will glue together in <Ref to="topology/gluing" />, has one: \(\Z \oplus \Z/2\).
 	</p>
 </Ahead>
 
@@ -122,23 +130,29 @@
 
 <p>
 	In this chapter every group is abelian and written additively, as announced in <Ref to="foundations/groups" hash="abelian" />.
-	Start with the integers \(\Z\) and the subgroup of multiples of three,
-	\[ 3\Z = \{\dots, -6, -3, 0, 3, 6, 9, \dots\} . \]
-	Now <em>shift</em> it: add \(1\) to every element. You get
-	\[ 1 + 3\Z = \{\dots, -5, -2, 1, 4, 7, 10, \dots\}, \]
-	the numbers that leave remainder \(1\) when divided by three. Shift by \(2\) instead and you get
-	<span class="nw">\(2 + 3\Z = \{\dots, -4, -1, 2, 5, 8, \dots\}\).</span> Shift by \(3\) and nothing new happens: \(3 + 3\Z\) is \(3\Z\)
-	again. Shift by \(4\) and you are back to <span class="nw">\(1 + 3\Z\);</span> shift by \(-1\) and you get <span class="nw">\(2 + 3\Z\).</span>
 </p>
 
 <p>
-	So there are exactly three different shifted copies of <span class="nw">\(3\Z\),</span> and together they contain every integer exactly once.
-	Each integer belongs to one copy: the one named by its remainder.
+	Suppose we want \(3\) to count as zero. Then \(6\) and \(9\) and \(-3\) must count as zero as well, because they are made of
+	threes, and so must every other member of the subgroup
+	\[ 3\Z = \{\dots, -6, -3, 0, 3, 6, 9, \dots\} . \]
+	And \(1\) can no longer be told from \(4\), since the two differ by something that counts as zero. Which numbers become the
+	same as \(1\)? Take the multiples of three and <em>shift</em> them all by one:
+	\[ 1 + 3\Z = \{\dots, -5, -2, 1, 4, 7, 10, \dots\} . \]
+	These are the numbers that leave remainder \(1\) when divided by three. Shift by \(2\) instead and you get
+	\(2 + 3\Z = \{\dots, -4, -1, 2, 5, 8, \dots\}\). Shift by \(3\) and nothing new happens: \(3 + 3\Z\) is \(3\Z\)
+	again. Shift by \(4\) and you are back at \(1 + 3\Z\); shift by \(-1\) and you get \(2 + 3\Z\).
+</p>
+
+<p>
+	So \(3\Z\) has three different shifted copies, and together they contain every integer exactly once: each integer belongs to
+	the copy named by its remainder. You know these three sets. They are the classes of congruence modulo \(3\) from
+	<Ref to="foundations/equivalence" />. What is new is how we got them: by shifting one subgroup. And that works in any group.
 </p>
 
 <Definition id="def-coset" title="Coset">
 	<p>
-		Let \(H\) be a subgroup of an abelian group <span class="nw">\(G\),</span> and let <span class="nw">\(a \in G\).</span> The <dfn>coset</dfn> of \(H\) containing
+		Let \(H\) be a subgroup of an abelian group \(G\), and let \(a \in G\). The <dfn>coset</dfn> of \(H\) containing
 		\(a\) is the shifted copy
 		\[ a + H = \{\, a + h \;:\; h \in H \,\} . \]
 		Any element of a coset is called a <dfn>representative</dfn> of it.
@@ -146,99 +160,111 @@
 </Definition>
 
 <p>
-	A coset usually has many names. <span class="nw">\(1 + 3\Z\),</span> \(4 + 3\Z\) and \(-5 + 3\Z\) are three names for one and the same set.
-	When do two names describe the same coset? Exactly when the two representatives differ by an element of <span class="nw">\(H\):</span>
+	A coset usually has many names. \(1 + 3\Z\), \(4 + 3\Z\) and \(-5 + 3\Z\) are three names for one and the same set.
+	When do two names describe the same coset? When the two representatives differ by an element of \(H\), and only then:
 </p>
 
 <Proposition id="prop-same-coset" title="When are two cosets equal?">
-	<p>\(a + H = b + H\) if and only if <span class="nw">\(a - b \in H\).</span></p>
+	<p>\(a + H = b + H\) if and only if \(a - b \in H\).</p>
 </Proposition>
 
 <Proof>
 	<p>
-		Suppose <span class="nw">\(a + H = b + H\).</span> The element \(a = a + 0\) lies in <span class="nw">\(a + H\),</span> hence in <span class="nw">\(b + H\),</span> so \(a = b + h\) for some
-		<span class="nw">\(h \in H\).</span> Then <span class="nw">\(a - b = h \in H\).</span>
+		Suppose \(a + H = b + H\). The element \(a = a + 0\) lies in \(a + H\), hence in \(b + H\), so \(a = b + h\) for some
+		\(h \in H\). Then \(a - b = h \in H\).
 	</p>
 	<p>
-		Conversely, suppose \(a - b = h_0\) with <span class="nw">\(h_0 \in H\).</span> Any element of \(a + H\) has the form <span class="nw">\(a + h = b + (h_0 +
-		h)\),</span> and \(h_0 + h \in H\) because \(H\) is a subgroup; so it lies in <span class="nw">\(b + H\).</span> This shows \(a + H \subseteq b +
-		H\) (read “is contained in”). Since \(b - a = -h_0\) is also in <span class="nw">\(H\),</span> the same argument with the roles swapped
-		gives <span class="nw">\(b + H \subseteq a + H\).</span> So the two sets are equal.
+		Conversely, suppose \(a - b = h_0\) with \(h_0 \in H\). Any element of \(a + H\) has the form \(a + h = b + (h_0 +
+		h)\), and \(h_0 + h \in H\) because \(H\) is a subgroup; so it lies in \(b + H\). This shows that \(a + H \subseteq b +
+		H\) (read “is contained in”). Since \(b - a = -h_0\) is also in \(H\), the same argument with the roles swapped
+		gives \(b + H \subseteq a + H\). So the two sets are equal.
 	</p>
 </Proof>
 
 <p>
-	This proposition says that the cosets of \(H\) are exactly the classes of the relation <span class="nw">“\(a \sim b\)</span> when <span class="nw">\(a - b \in
-	H\)”,</span> and this is an <Term t="equivalence-relation">equivalence relation</Term> in the sense of
+	In other words, the cosets of \(H\) are the classes of the relation <span class="nw">“\(a \sim b\)</span> when \(a - b \in H\)”, and
+	this is an <Term t="equivalence-relation">equivalence relation</Term> in the sense of
 	<Ref to="foundations/equivalence" />. The proof is the one given there for congruence, with \(n\Z\) replaced by
-	<span class="nw">\(H\):</span> each of the three requirements uses one property of a subgroup. It is
-	<em>reflexive</em> because <span class="nw">\(a - a = 0 \in H\);</span> <em>symmetric</em> because if \(a - b \in H\) then its negative
-	\(b - a\) is in <span class="nw">\(H\);</span> and <em>transitive</em> because if \(a - b\) and \(b - c\) are in <span class="nw">\(H\),</span> so is their sum
-	<span class="nw">\(a - c\).</span> Therefore the cosets form a <Term t="partition">partition</Term> of <span class="nw">\(G\):</span> every element lies in exactly one
-	coset, and two cosets are either identical or have nothing in common.
+	\(H\), and each of the three requirements uses one property of a subgroup. It is
+	<em>reflexive</em> because \(a - a = 0 \in H\). It is <em>symmetric</em> because if \(a - b \in H\), then its negative
+	\(b - a\) is in \(H\). It is <em>transitive</em> because if \(a - b\) and \(b - c\) are in \(H\), so is their sum \(a - c\).
+</p>
+
+<p>
+	Therefore the cosets form a <Term t="partition">partition</Term> of \(G\): every element lies in exactly one coset, and two
+	cosets are either identical or have nothing in common.
 </p>
 
 <Intuition title="Many ways to be wrong">
 	<p>
 		Think of \(H\) as the set of “right answers” and sort every element of \(G\) by <em>how</em> it fails to be in
-		<span class="nw">\(H\).</span> The multiples of three are right; the numbers in \(1 + 3\Z\) are all wrong in the same way (one too many);
+		\(H\). The multiples of three are right; the numbers in \(1 + 3\Z\) are all wrong in the same way (one too many);
 		those in \(2 + 3\Z\) are wrong in another way. Tai-Danae Bradley, on her blog Math3ma, sums it up with an old
-		saying: “There are many ways to be wrong, but only one way to be right!” <Cite k="bradley2016" /> Exactly one coset
-		is “right” — the subgroup \(H\) itself, the only coset containing <span class="nw">\(0\).</span>
+		saying: “There are many ways to be wrong, but only one way to be right!” <Cite k="bradley2016" /> The one coset
+		that is right is \(H\) itself, the coset that contains \(0\).
 	</p>
 </Intuition>
 
 <Warning title="Only one coset is a subgroup">
 	<p>
-		A coset \(a + H\) with \(a \notin H\) is <em>not</em> a subgroup: it does not even contain <span class="nw">\(0\).</span> (Is \(0\) in
-		<span class="nw">\(1 + 3\Z\)?</span> No.) Cosets are shifted copies of a subgroup, not subgroups themselves.
+		If \(a \notin H\), the coset \(a + H\) is <em>not</em> a subgroup: it does not even contain \(0\). (Look for \(0\) in
+		\(1 + 3\Z\); you will not find it.) A shifted copy of a subgroup is a copy of the set, and the shift has moved its zero
+		away.
 	</p>
 </Warning>
 
 <p>
-	A picture worth keeping in mind: in the plane <span class="nw">\(\R^2\),</span> take \(H\) to be a straight line through the origin. Its
-	cosets are all the lines <em>parallel</em> to <span class="nw">\(H\),</span> one through each point of the plane. Every point lies on exactly
-	one of them. You also met cosets, without the name, in <Ref to="foundations/groups" hash="injective" />: the elements
-	that a homomorphism \(\varphi\) sends to the same place as \(a\) are exactly <span class="nw">\(a + \ker\varphi\).</span>
+	A picture worth keeping: in the plane \(\R^2\), where points are added coordinate by coordinate, take \(H\) to be a straight
+	line through the origin. Its cosets are the lines <em>parallel</em> to \(H\), and every point of the plane lies on exactly one
+	of them.
+</p>
+
+<p>
+	And you have met cosets before, when they had no name yet. In <Ref to="foundations/groups" hash="injective" /> we saw that the
+	elements which a homomorphism \(\varphi\) sends to the same place as \(a\) form a copy of the kernel, shifted to \(a\). That copy
+	is the coset \(a + \ker\varphi\).
 </p>
 
 <h3 id="lagrange">Counting cosets: Lagrange’s theorem</h3>
 
 <p>
-	All cosets of \(H\) have the same size as <span class="nw">\(H\).</span> Indeed, the rule \(h \mapsto a + h\) matches the elements of \(H\)
-	one-for-one with the elements of <span class="nw">\(a + H\):</span> every element of \(a + H\) is hit, and no two elements of \(H\) are sent to
-	the same place (if \(a + h = a + h'\) then <span class="nw">\(h = h'\)).</span> For a finite group, that observation is already a theorem.
+	All cosets of \(H\) have the same size as \(H\). Indeed, the rule \(h \mapsto a + h\) matches the elements of \(H\)
+	one for one with the elements of \(a + H\): every element of \(a + H\) is hit, and no two elements of \(H\) are sent to
+	the same place (if \(a + h = a + h'\), then \(h = h'\)). For a finite group, that observation is already a theorem.
 </p>
 
 <Theorem title="Lagrange’s theorem">
 	<p>
 		If \(G\) is a finite group and \(H\) a subgroup, then the number of elements of \(H\) divides the number of
-		elements of <span class="nw">\(G\).</span> More precisely, <span class="nw">\(|G| = [G : H] \cdot |H|\),</span> where <span class="nw">\([G : H]\),</span> the <dfn>index</dfn> of <span class="nw">\(H\),</span> is
+		elements of \(G\). More precisely, \(|G| = [G : H] \cdot |H|\), where \([G : H]\), the <dfn>index</dfn> of \(H\), is
 		the number of cosets. <Cite k="judson2025" loc="Thm 6.2.2" />
 	</p>
 </Theorem>
 
 <Proof>
 	<p>
-		The cosets cut \(G\) into \([G : H]\) pieces with no overlaps, and each piece has exactly \(|H|\) elements.
+		The cosets cut \(G\) into \([G : H]\) pieces with no overlaps, and each piece has \(|H|\) elements.
 	</p>
 </Proof>
 
 <p>
-	For example, the subgroups of \(\Z/6\) found in <Ref to="foundations/groups" /> have \(1, 2, 3\) and \(6\) elements —
-	all divisors of <span class="nw">\(6\).</span> There is no subgroup of \(\Z/6\) with four elements, and Lagrange tells us there could not
-	be. Since the order of an element \(a\) is the size of the subgroup <span class="nw">\(\langle a \rangle\),</span> it follows that
+	For example, the subgroups of \(\Z/6\) found in <Ref to="foundations/groups" /> have \(1\), \(2\), \(3\) and \(6\) elements,
+	all divisors of \(6\). A subgroup of \(\Z/6\) with four elements? Lagrange tells us not to bother looking. And since the order
+	of an element \(a\) is the size of the subgroup \(\langle a \rangle\), it follows that
 	<em>the order of every element of a finite group divides the order of the group</em>.
 </p>
 
 <History title="Older than the word “group”" people="lagrange">
 	<p>
-		Born in Turin as Giuseppe Lodovico Lagrangia, Lagrange was a professor at the Royal Artillery School there at nineteen. He
-		refused to go to Berlin while Euler was there, and accepted the post when Euler left for St
-		Petersburg in 1766. In Berlin, in 1770–71, he met this theorem, while studying why the known formulas for equations of
-		degree three and four work and whether anything like them could work in degree five. In his version it says that a
-		function of the \(n\) roots of an equation, with the roots shuffled in all \(n!\) possible ways, takes a number of
-		different values that divides <span class="nw">\(n!\)</span> <Cite k="roth2001" />.
+		Joseph-Louis Lagrange was born in Turin as Giuseppe Lodovico Lagrangia, and at nineteen he was a professor at the Royal
+		Artillery School there. He refused to go to Berlin while Euler was there, and accepted the post when Euler left for St
+		Petersburg in 1766.
+	</p>
+	<p>
+		In Berlin, in 1770–71, he met this theorem. He was studying why the known formulas for equations of
+		degree three and four work, and whether anything like them could work in degree five. In his version it says: take an
+		expression built from the \(n\) roots of an equation, and shuffle the roots in all \(n!\) possible ways; then the number of
+		different values it takes divides \(n!\) <Cite k="roth2001" />. Nobody spoke of groups yet.
 	</p>
 </History>
 
@@ -246,219 +272,253 @@
 <h2 id="quotient-groups">Collapsing each coset to a point: quotient groups</h2>
 
 <p>
-	Here is the decisive step. Instead of looking at the individual integers, look at the three cosets
-	<span class="nw">\(3\Z\),</span> \(1 + 3\Z\) and <span class="nw">\(2 + 3\Z\),</span> and treat each of them as <em>a single object</em> — one dot, standing for the
-	whole infinite pile of integers in it. Can we add these dots?
+	You have taken the next step once before. In <Ref to="foundations/equivalence" /> you sealed each pile in an envelope and
+	from then on treated the envelope as one thing. Then you checked that the envelopes of \(\Z/n\) can be added. Now we do the same
+	with the cosets of <em>any</em> subgroup.
 </p>
 
 <p>
-	Research on how people learn group theory singles out this step, treating a whole set as one thing, as the hard one
-	<Cite k="dubinsky1994" />. It is worth doing it with your own hands.
+	So stop looking at the individual integers. Look at the three cosets \(3\Z\), \(1 + 3\Z\) and \(2 + 3\Z\), and treat each of
+	them as <em>a single object</em>: one dot, standing for the whole infinite pile of integers in it. Can we add these dots?
+	(This is the step that students find hardest, as you may remember <Cite k="dubinsky1994" />. The best cure is to take it with
+	your own hands.)
 </p>
 
 <Figure num="1.4.1" title="Collapse the cosets" hint="Choose a stage · tap two integers (or two dots) to add">
 	<CosetCollapse />
 	{#snippet caption()}
-		Stage 1: the integers, coloured by their coset of <span class="nw">\(n\Z\);</span> the gold hops run through \(n\Z\) itself. Stage 2: sorted into rows; each row is one coset, a shifted
-		copy of <span class="nw">\(n\Z\).</span> Stage 3: each row collapses to a single dot, and these \(n\) dots <em>are</em> the group
-		<span class="nw">\(\Z/n\Z\).</span> In stage 2, tap a representative \(a\) of one row and a representative \(b\) of another: the row
-		containing \(a + b\) never depends on which representatives you tapped. That is why adding the dots makes sense.
+		Stage 1: the integers, coloured by their coset of \(n\Z\); the gold hops run through \(n\Z\) itself. Stage 2: sorted into
+		rows, one row for each coset. Stage 3: each row collapses to a single dot, and these \(n\) dots <em>are</em> the group
+		\(\Z/n\Z\). In stage 2, tap a representative \(a\) of one row and a representative \(b\) of another, and see in which row
+		\(a + b\) lies. Then try other representatives of the same two rows.
 	{/snippet}
 </Figure>
 
 <p>
-	The natural rule for adding cosets is: to add two cosets, pick a representative of each, add the representatives, and
-	take the coset of the result:
+	If you played with stage 2, you have found the rule for adding cosets: pick a representative of each, add the
+	representatives, and take the coset of the result.
 	\[ (a + H) + (b + H) = (a + b) + H . \]
 	But there is a worry, and it is not a small one. A coset has many representatives. If somebody else picked different
 	representatives of the same two cosets, would they get the same answer? If not, the “rule” would not be a rule at
-	all. (This is the question of being <Term t="well-defined">well defined</Term>, from
-	<Ref to="foundations/equivalence" />.) In \(\Z\) with <span class="nw">\(H = 3\Z\),</span> for example: \(1 + 3\Z\) is also <span class="nw">\(4 + 3\Z\),</span> and
-	\(2 + 3\Z\) is also <span class="nw">\(-1 + 3\Z\).</span> Adding the first names gives <span class="nw">\(1 + 2 = 3\);</span> adding the second names gives
-	\(4 + (-1) = 3\) too. Lucky? No:
+	all. This is the old question of being <Term t="well-defined">well defined</Term>, from
+	<Ref to="foundations/equivalence" />.
+</p>
+
+<p>
+	Take \(H = 3\Z\) in \(\Z\). The coset \(1 + 3\Z\) is also \(4 + 3\Z\), and \(2 + 3\Z\) is also \(5 + 3\Z\). The first pair of names
+	gives \(1 + 2 = 3\); the second pair gives \(4 + 5 = 9\). Two different numbers, but they lie in the same coset. Lucky? No:
 </p>
 
 <Proposition id="prop-well-defined" title="Adding cosets is well defined">
 	<p>
-		If \(a + H = a' + H\) and <span class="nw">\(b + H = b' + H\),</span> then <span class="nw">\((a + b) + H = (a' + b') + H\).</span>
+		If \(a + H = a' + H\) and \(b + H = b' + H\), then \((a + b) + H = (a' + b') + H\).
 	</p>
 </Proposition>
 
 <Proof>
 	<p>
-		By the proposition on equal cosets, \(a - a' \in H\) and <span class="nw">\(b - b' \in H\).</span> Their sum is in \(H\) too, because \(H\)
+		By the proposition on equal cosets, \(a - a' \in H\) and \(b - b' \in H\). Their sum is in \(H\) too, because \(H\)
 		is a subgroup. Rearranging (which is allowed because \(G\) is abelian),
 		\[ (a - a') + (b - b') = (a + b) - (a' + b') , \]
-		so <span class="nw">\((a + b) - (a' + b') \in H\),</span> and by the same proposition <span class="nw">\((a + b) + H = (a' + b') + H\).</span>
+		so \((a + b) - (a' + b') \in H\), and by the same proposition \((a + b) + H = (a' + b') + H\).
 	</p>
 </Proof>
 
 <Definition id="def-quotient" title="Quotient group">
 	<p>
-		Let \(H\) be a subgroup of an abelian group <span class="nw">\(G\).</span> The <dfn>quotient group</dfn> \(G/H\) (read <span class="nw">“\(G\)</span> mod <span class="nw">\(H\)”</span> or
-		<span class="nw">“\(G\)</span> modulo <span class="nw">\(H\)”)</span> is the set of cosets of <span class="nw">\(H\),</span> with the addition
+		Let \(H\) be a subgroup of an abelian group \(G\). The <dfn>quotient group</dfn> \(G/H\) (read <span class="nw">“\(G\)</span> mod \(H\)” or
+		<span class="nw">“\(G\)</span> modulo \(H\)”) is the set of cosets of \(H\), with the addition
 		\[ (a + H) + (b + H) = (a + b) + H . \]
-		Its zero is the coset <span class="nw">\(0 + H = H\),</span> and the negative of \(a + H\) is <span class="nw">\(-a + H\).</span> The function
+		Its zero is the coset \(0 + H = H\), and the negative of \(a + H\) is \(-a + H\). The function
 		\[ q\colon G \to G/H, \qquad q(a) = a + H , \]
 		which sends each element to its coset, is called the <dfn>quotient homomorphism</dfn>.
 	</p>
 </Definition>
 
 <p>
-	Everything here has already been checked: the addition is well defined; it is associative and commutative because
-	the addition of \(G\) is; <span class="nw">\(H + (a + H) = (0 + a) + H = a + H\),</span> so \(H\) is the zero; and <span class="nw">\((a + H) + (-a + H) = 0
-	+ H\).</span> The quotient homomorphism \(q\) is a homomorphism because <span class="nw">\(q(a + b) = (a + b) + H = q(a) + q(b)\);</span> it is
-	surjective (every coset is the coset of something); and its kernel is exactly <span class="nw">\(H\),</span> since \(q(a) = H\) means <span class="nw">\(a + H
-	= 0 + H\),</span> which means <span class="nw">\(a \in H\).</span>
+	Let us make sure that this really is a group. The addition is well defined, as we have just seen. It is associative and
+	commutative because the addition of \(G\) is. The coset \(H\) is the zero, since \(H + (a + H) = (0 + a) + H = a + H\). And every
+	coset has a negative, since \((a + H) + (-a + H) = 0 + H\).
+</p>
+
+<p>
+	The quotient homomorphism deserves its name, because \(q(a + b) = (a + b) + H = q(a) + q(b)\). It is surjective: every coset is
+	the coset of something. And its kernel is \(H\) itself, since \(q(a) = H\) means \(a + H = 0 + H\), which means \(a \in H\).
 </p>
 
 <KeyIdea title="A quotient declares a subgroup to be zero">
 	<p>
-		In <span class="nw">\(G/H\),</span> an element \(a\) becomes zero exactly when <span class="nw">\(a \in H\).</span> Two elements become equal exactly when they
-		differ by an element of <span class="nw">\(H\).</span> So passing from \(G\) to \(G/H\) means: <em>keep the addition, but declare
+		In \(G/H\), an element \(a\) becomes zero if and only if \(a \in H\). Two elements become equal if and only if they
+		differ by an element of \(H\). So passing from \(G\) to \(G/H\) means: <em>keep the addition, but declare
 		everything in \(H\) to be zero</em>. Clock arithmetic \(\Z/n\Z\) is the integers with every multiple of \(n\)
 		declared zero. Homology will be cycles with every boundary declared zero.
+	</p>
+	<p>
+		This is the first of the book’s four ideas, <em>declaring different things the same</em>, now for groups: we may still add
+		after we have declared.
 	</p>
 </KeyIdea>
 
 <h3 id="three-views">Three ways to look at \(\Z/n\Z\)</h3>
 
 <p>
-	With \(G = \Z\) and <span class="nw">\(H = n\Z\),</span> the quotient \(\Z/n\Z\) is our clock arithmetic \(\Z/n\) (we will prove the two are
-	isomorphic in a moment, but you can already see it in Figure 1.4.1). Daniel Siebert and Steven Williams, studying how
-	students understand <span class="nw">\(\Z/n\),</span> describe three different pictures of its elements <Cite k="siebert-williams2003" />. All
-	three are correct, and you should be able to switch between them at will.
+	With \(G = \Z\) and \(H = n\Z\), the quotient \(\Z/n\Z\) is our clock arithmetic \(\Z/n\). (We will prove in a moment that the two
+	are isomorphic, but you can already see it in Figure 1.4.1.) Beside the envelopes of <Ref to="foundations/equivalence" />, here
+	are three pictures of its elements. Daniel Siebert and Steven Williams described them when they studied how
+	students understand \(\Z/n\) <Cite k="siebert-williams2003" />. All three are correct, and it pays to be able to
+	switch between them.
 </p>
 
 <ol>
 	<li>
 		<strong>An element is an infinite set.</strong> The element we call \(2\) in \(\Z/5\Z\) is
-		<span class="nw">\(\{\dots, -8, -3, 2, 7, 12, \dots\}\).</span> This picture explains <em>why</em> the addition rule is what it is: add
+		\(\{\dots, -8, -3, 2, 7, 12, \dots\}\). This picture explains <em>why</em> the addition rule is what it is: add
 		any member of one set to any member of another, and every sum lands in the same set.
 	</li>
 	<li>
-		<strong>An element is a shifted copy of the subgroup.</strong> The same element is <span class="nw">\(2 + 5\Z\),</span> “the multiples
+		<strong>An element is a shifted copy of the subgroup.</strong> The same element is \(2 + 5\Z\), “the multiples
 		of five, moved two steps to the right”. This is the picture used in proofs: shift by \(a\), then by \(b\), and you
-		have shifted by <span class="nw">\(a + b\).</span>
+		have shifted by \(a + b\).
 	</li>
 	<li>
 		<strong>An element is named by a representative.</strong> We write <span class="nw">“\(2\)”</span> and compute with names:
-		<span class="nw">\(3 + 4 = 7 = 2\).</span> This is the picture for fast arithmetic, and it is safe <em>precisely because</em>
-		addition of cosets is well defined: any names give the same answer.
+		\(3 + 4 = 7 = 2\). This is the picture for fast arithmetic. It is safe <em>because</em> addition of cosets is well
+		defined: any names give the same answer.
 	</li>
 </ol>
 
 <p>
 	In every picture the element is <em>one</em> thing. In Figure 1.4.1, after the collapse, the whole infinite set is a
-	single dot, and \(\Z/5\Z\) has exactly five of them.
+	single dot, and \(\Z/5\Z\) has five of them.
 </p>
 
 <Warning title="A quotient is not a subgroup">
 	<p>
 		Keith Conrad puts it bluntly in his notes on quotient groups: “Don’t confuse quotient groups and subgroups!”
-		<Cite k="conrad-quotients" loc="§3" /> The
-		names \(\{0, 1, \dots, {n-1}\}\) are integers, but \(\Z/n\Z\) does not sit inside <span class="nw">\(\Z\):</span> that set is not closed under
-		the addition of <span class="nw">\(\Z\),</span> and in \(\Z/n\Z\) every element has finite order while in \(\Z\) no nonzero element does. A
-		subgroup is a <em>part</em> of a group; a quotient is the <em>whole</em> group, collapsed.
+		<Cite k="conrad-quotients" loc="§3" /> The names \(0, 1, \dots, n - 1\) are integers, but \(\Z/n\Z\) does not sit inside
+		\(\Z\). On a 12-hour clock \(7 + 8\) is \(3\); in \(\Z\) it is \(15\). And in \(\Z/n\Z\) every element has finite order, while in
+		\(\Z\) only \(0\) has.
+	</p>
+	<p>
+		A subgroup is a <em>part</em> of a group. A quotient is the <em>whole</em> group, collapsed.
 	</p>
 </Warning>
 
 <Remark title="What changes for non-abelian groups">
 	<p>
 		The proof that adding cosets is well defined used commutativity, in the rearranging step. For non-abelian groups the
-		same construction only works for special subgroups, called <em>normal</em> subgroups. Since homology lives
-		entirely in the abelian world, we never need them; Conrad’s notes and Judson’s book in the further reading explain
-		the general story.
+		same construction works only for special subgroups, called <em>normal</em> subgroups. Homology lives in the abelian world,
+		so we shall need one only once, in passing, in <Ref to="homology/invariance" />. Conrad’s notes and Judson’s
+		book, both listed under further reading, tell the general story.
 	</p>
 </Remark>
 
 <h3 id="circle">The real line wrapped into a circle</h3>
 
 <p>
-	Now take <span class="nw">\(G = \R\),</span> the real numbers, and <span class="nw">\(H = \Z\),</span> the integers inside them. Two real numbers lie in the same
-	coset when they differ by a whole number: <span class="nw">\(0.3\),</span> <span class="nw">\(1.3\),</span> \(2.3\) and \(-0.7\) all belong to the coset <span class="nw">\(0.3 +
-	\Z\).</span> Each coset contains exactly one number in the interval \(0 \le t < 1\) (the “fractional part”), so you might
-	think \(\R/\Z\) is just that interval. But look at what happens near the ends: \(0.99\) and \(0.01\) are very far
-	apart in the interval, yet adding \(0.02\) to the first gives <span class="nw">\(1.01\),</span> which is in the coset of <span class="nw">\(0.01\).</span> In \(\R/\Z\)
-	the two ends of the interval are glued together, and the result is a <em>circle</em>.
+	You have already wound the real line into a circle, in <Ref to="foundations/equivalence" hash="gluing" />: two numbers became
+	one point when they differed by a whole number. In our new words, the points of that circle are the cosets of \(\Z\) in \(\R\).
+	The numbers \(0.3\), \(1.3\), \(2.3\) and \(-0.7\) all belong to the coset \(0.3 + \Z\). And \(0.99\) and \(0.01\), which look far apart,
+	name two points only \(0.02\) of a turn from each other: add \(0.02\) to the first and you get \(1.01\), which lies in \(0.01 + \Z\).
 </p>
 
 <Figure num="1.4.2" title="ℝ/ℤ is a circle" hint="Press play or scrub · move the coset · drag to rotate">
 	<CircleQuotient3D />
 	{#snippet caption()}
 		The real line, with the integers marked in teal and one coset \(t_0 + \Z\) in gold, coils into a spring whose every
-		turn has length <span class="nw">\(1\),</span> and then flattens. Every gold bead ends on the same point, and every teal bead on another:
-		each coset of \(\Z\) has become a single point of a circle. Adding cosets is adding angles — a quarter turn plus a
-		half turn is three quarters of a turn, whatever representatives you use.
+		turn has length \(1\), and then flattens. Every gold bead ends on the same point, and every teal bead on another:
+		each coset of \(\Z\) has become a single point of a circle.
 	{/snippet}
 </Figure>
 
 <p>
-	Adding in \(\R/\Z\) is adding fractions of a turn: <span class="nw">\(0.7 + 0.5 = 1.2\),</span> which lies in the coset <span class="nw">\(0.2 + \Z\),</span> so in
-	\(\R/\Z\) “seven tenths of a turn plus half a turn is a fifth of a turn”. This is why \(\R/\Z\) is called the
-	<dfn>circle group</dfn>. Conrad’s sentence at the top of this chapter uses the same circle with a different
-	circumference, <span class="nw">\(\R/2\pi\Z\):</span> the real numbers with multiples of \(2\pi\) declared zero, which is how angles in
-	radians behave. You made the same circle in <Ref to="foundations/equivalence" hash="gluing" />, by gluing the ends of an
-	interval; it is the simplest example of a <em>shape</em> built as a quotient — the subject of <Ref to="topology/gluing" />.
+	What the new words give us, and the picture alone did not, is that the points of the circle can now be <em>added</em>. Adding
+	in \(\R/\Z\) is adding fractions of a turn. For instance \(0.7 + 0.5 = 1.2\), which lies in the coset \(0.2 + \Z\): seven tenths
+	of a turn and then half a turn leave you a fifth of a turn from where you started. So \(\R/\Z\) is not only a circle, it is a
+	group, the <dfn>circle group</dfn>.
+</p>
+
+<p>
+	Conrad’s sentence at the top of this chapter uses the same circle with a different circumference, \(\R/2\pi\Z\): the real
+	numbers with multiples of \(2\pi\) declared zero. That is how angles behave when they are measured in radians, where a full turn
+	is \(2\pi\), the length of a circle of radius \(1\).
 </p>
 
 <h3 id="lattice-quotients">Collapsing a lattice</h3>
 
 <p>
-	For a two-dimensional example, take <span class="nw">\(G = \Z^2\),</span> the points of the plane whose two coordinates are integers, added
-	coordinate by coordinate: <span class="nw">\((1, 2) + (3, -1) = (4, 1)\).</span> (This is the <dfn>integer lattice</dfn>; we will meet it
-	again as the direct sum <span class="nw">\(\Z \oplus \Z\).)</span> For <span class="nw">\(H\),</span> take all integer combinations of the two vectors \(v = (2, 1)\)
-	and <span class="nw">\(w = (1, 2)\):</span>
+	For a two-dimensional example, take \(G = \Z^2\), the points of the plane whose two coordinates are integers, added
+	coordinate by coordinate: \((1, 2) + (3, -1) = (4, 1)\). This is the <dfn>integer lattice</dfn>. For \(H\), take all
+	integer combinations of two vectors (arrows that start at the origin), \(v = (2, 1)\) and \(w = (1, 2)\):
 	\[ H = \langle v, w \rangle = \{\, m\,(2, 1) + n\,(1, 2) \;:\; m, n \in \Z \,\} . \]
-	How many cosets does \(H\) have, and what group is <span class="nw">\(\Z^2/H\)?</span> Explore before reading on.
+	How many cosets does \(H\) have, and what group is \(\Z^2/H\)? Count the colours in the figure before you read on.
 </p>
 
 <Figure num="1.4.3" title="Collapsing a lattice" hint="Drag the tips of v and w · or tap points · try the presets">
 	<LatticeQuotient />
 	{#snippet caption()}
-		Every lattice point is coloured by its coset of <span class="nw">\(H\);</span> the points of \(H\) itself are the large glowing ones. The
-		shaded parallelogram spanned by \(v\) and \(w\) owns exactly one point of each colour (ringed; the points on its two
-		far sides belong to the neighbouring tiles), and its translates tile the plane, so the number of cosets equals its
-		area, the absolute value of the determinant. The small picture shows the quotient itself, one dot for each coset. Drag the
-		vectors until they line up (determinant zero): suddenly there are infinitely many cosets, and the quotient contains
-		a copy of <span class="nw">\(\Z\).</span>
+		Every lattice point is coloured by its coset of \(H\); the points of \(H\) itself are the large glowing ones. The
+		shaded tile spanned by \(v\) and \(w\) owns one point of each colour, the ringed ones, and its area is the number of
+		cosets. The small picture shows the quotient itself, one dot for each coset. Drag the
+		vectors until they line up, and suddenly there are infinitely many cosets: the quotient now contains
+		a copy of \(\Z\).
 	{/snippet}
 </Figure>
 
 <p>
-	With \(v = (2, 1)\) and \(w = (1, 2)\) there are three colours. The shaded tile, the parallelogram with corners <span class="nw">\(0,
-	v, v + w, w\),</span> has area
+	With \(v = (2, 1)\) and \(w = (1, 2)\) there are three colours. And \(3\) is also the area of the shaded tile, the parallelogram
+	with corners \(0, v, v + w, w\). (To check that, put the tile into a box of \(3 \times 3\) unit squares. The parts of the box
+	outside the tile have area \(6\).) There is a formula for such areas. Write the two vectors as the columns of a small table of
+	numbers, a <em>matrix</em>, multiply crosswise and subtract:
 	\[ \det\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} = 2 \cdot 2 - 1 \cdot 1 = 3 . \]
-	(For a \(2 \times 2\) matrix, the <Term t="determinant">determinant</Term> \(\det\begin{pmatrix} p & q \\ r & s \end{pmatrix} = ps - qr\)
-	is the signed area of the parallelogram spanned by its columns; <Ref to="foundations/linear-algebra" /> explains why.)
-	Why should the number of cosets equal the area? The translates of the tile cover the plane without overlapping, and
-	each tile contains exactly one point of each coset, once we agree who owns the border: a tile keeps its corner
-	\(0\) and the two sides that leave it, without their far ends, and everything else on the border belongs to its neighbours. A large region of area \(A\) contains about \(A\) lattice points
-	and about \(A/3\) tiles, so each tile must hold \(3\) points: three cosets. And a group with three elements must be
-	\(\Z/3\) (by Lagrange, each nonzero element has order dividing <span class="nw">\(3\),</span> so it generates everything). So
+	In general the <Term t="determinant">determinant</Term> \(\det\begin{pmatrix} p & q \\ r & s \end{pmatrix} = ps - qr\)
+	is the area of the parallelogram spanned by the two columns, with a minus sign in front when the second column lies clockwise
+	from the first. You will see more of it in <Ref to="foundations/linear-algebra" />.
+</p>
+
+<p>
+	Why should the number of cosets be the area? Slide copies of the shaded tile until they cover the plane. (A point on a border
+	touches several tiles; let it belong to just one of them, by a fixed rule.) Sliding from one tile to the next means
+	adding an element of \(H\), and that never changes a colour. So every tile shows the same colours, and that means all of them. Can
+	a colour show up twice in one tile? No: two points of one colour are whole steps of \(v\) and \(w\) apart, and a whole step always leads out of one tile and into another. So every tile shows every colour once, and <em>there are as many cosets as points in a tile</em>.
+</p>
+
+<p>
+	Now count points. A big region of area \(A\) holds about \(A\) lattice points, one for each unit square, and about \(A/3\) tiles.
+	So there are three points in each tile, and three cosets.
+</p>
+
+<p>
+	Which group has three elements? Take an element \(a\) that is not zero. By Lagrange its order divides \(3\), so it is \(3\), and
+	\(0\), \(a\), \(2a\) are the whole group: the three hours of a small clock. So
 	\[ \Z^2 / \langle (2,1), (1,2) \rangle \;\cong\; \Z/3 . \]
-	Other choices give other answers: <span class="nw">\(v = (2, 0)\),</span> \(w = (0, 2)\) gives four cosets, forming the group we will call <span class="nw">\(\Z/2 \oplus \Z/2\)</span> in the section on
-	direct sums;
-	<span class="nw">\(v = (2, 0)\),</span> \(w = (0, 3)\) gives six, forming <span class="nw">\(\Z/6\).</span> When the determinant is zero the quotient is infinite. How
-	to name the quotient in general is the subject of the sections on direct sums and on generators and relations; the
-	figure already uses the method.
+</p>
+
+<p>
+	Other tiles give other groups. With \(v = (2, 0)\) and \(w = (0, 2)\) there are four cosets, and they form a group that we shall
+	soon call \(\Z/2 \oplus \Z/2\). With \(v = (2, 0)\) and \(w = (0, 3)\) there are six, and they form \(\Z/6\). When the determinant is
+	zero the tile is squashed flat, and there are infinitely many cosets. How to find the name of the quotient in general is a
+	question for the sections on direct sums and on generators and relations; the figure already uses the method.
 </p>
 
 <!-- ─────────────────────────────────────────────────────────────────── -->
 <h2 id="first-isomorphism">The First Isomorphism Theorem</h2>
 
 <p>
-	Quotients and homomorphisms are two sides of one coin. Every quotient comes with a homomorphism, <span class="nw">\(q\colon G \to
-	G/H\),</span> whose kernel is <span class="nw">\(H\).</span> Conversely, every homomorphism comes with a quotient: in
-	<Ref to="foundations/groups" hash="injective" /> we saw that the elements a homomorphism \(\varphi\) sends to the same
-	point form a coset of its kernel, <span class="nw">\(a + \ker\varphi\).</span> Collapse those cosets, and the homomorphism stops losing
-	information.
+	Quotients and homomorphisms come in pairs. Every quotient brings a homomorphism with it, \(q\colon G \to G/H\), whose kernel is
+	\(H\). And every homomorphism \(\varphi\) brings a quotient. Put two elements into one pile when \(\varphi\) sends them to the same
+	place: these piles are the cosets of the kernel, \(a + \ker\varphi\).
+</p>
+
+<p>
+	In the last exercise of <Ref to="foundations/equivalence" /> you did this for functions between sets. The “same output” piles
+	of a function match its outputs, one pile to one output. For groups the match also respects addition. That is the whole theorem.
 </p>
 
 <Theorem id="thm-first-iso" title="First Isomorphism Theorem">
 	<p>
 		Let \(\varphi\colon G \to H\) be a homomorphism of abelian groups. (Here \(H\) is any abelian group, not a subgroup of
-		<span class="nw">\(G\).)</span> Then the rule
+		\(G\).) Then the rule
 		\[ \bar\varphi(a + \ker\varphi) = \varphi(a) \]
 		is a well-defined isomorphism \(\bar\varphi\colon G/\ker\varphi \to \im\varphi\). In short,
 		\[ G/\ker\varphi \;\cong\; \im\varphi . \]
@@ -467,26 +527,26 @@
 </Theorem>
 
 <p>
-	(The bar in <span class="nw">\(\bar\varphi\),</span> read “phi bar”, marks the new map that \(\varphi\) induces on the quotient.) Before the
+	(The bar in \(\bar\varphi\), read “phi bar”, marks the new map that \(\varphi\) gives us on the quotient.) Before the
 	proof, watch it happen.
 </p>
 
 <Figure num="1.4.4" title="The First Isomorphism Theorem" hint="Step through · choose k">
 	<FirstIsoTheorem />
 	{#snippet caption()}
-		The homomorphism \(\varphi(x) = kx\) on <span class="nw">\(\Z/12\).</span> Colour each element by where it lands; elements of the same colour
+		The homomorphism \(\varphi(x) = kx\) on \(\Z/12\). Colour each element by where it lands; elements of the same colour
 		form a coset of the kernel (gold). Pile each coset above the point it lands on, collapse each pile to one dot, and
-		what remains matches the image perfectly, one dot to one point. Collapse what \(\varphi\) cannot see, and what
-		remains is exactly what it reaches.
+		what remains matches the image, one dot to one point. Collapse what \(\varphi\) cannot see, and what
+		remains is what it reaches.
 	{/snippet}
 </Figure>
 
 <Proof>
-	<p>Write <span class="nw">\(K = \ker\varphi\).</span> There are four things to check.</p>
+	<p>Write \(K = \ker\varphi\). There are four things to check.</p>
 	<p>
 		<em>Well defined.</em> A coset has many representatives, so we must check that \(\varphi(a)\) does not depend on
-		which one we use. If <span class="nw">\(a + K = a' + K\),</span> then <span class="nw">\(a - a' \in K\),</span> so \(\varphi(a) - \varphi(a') = \varphi(a - a') =
-		0\), that is, <span class="nw">\(\varphi(a) = \varphi(a')\).</span>
+		which one we use. If \(a + K = a' + K\), then \(a - a' \in K\), so \(\varphi(a) - \varphi(a') = \varphi(a - a') =
+		0\), that is, \(\varphi(a) = \varphi(a')\).
 	</p>
 	<p>
 		<em>A homomorphism.</em> \[ \begin{aligned}
@@ -498,100 +558,133 @@
 	</p>
 	<p>
 		<em>Injective.</em> By the theorem of <Ref to="foundations/groups" hash="injective" />, it is enough to show that the
-		kernel of \(\bar\varphi\) contains only the zero of <span class="nw">\(G/K\).</span> If <span class="nw">\(\bar\varphi(a + K) = 0\),</span> then <span class="nw">\(\varphi(a) = 0\),</span>
-		so <span class="nw">\(a \in K\),</span> so <span class="nw">\(a + K = K\),</span> which is the zero of <span class="nw">\(G/K\).</span>
+		kernel of \(\bar\varphi\) contains only the zero of \(G/K\). If \(\bar\varphi(a + K) = 0\), then \(\varphi(a) = 0\),
+		so \(a \in K\), so \(a + K = K\), which is the zero of \(G/K\).
 	</p>
 	<p>
-		<em>Onto the image.</em> Every element of \(\im\varphi\) has the form <span class="nw">\(\varphi(a) = \bar\varphi(a + K)\).</span>
+		<em>Onto the image.</em> Every element of \(\im\varphi\) has the form \(\varphi(a) = \bar\varphi(a + K)\).
 	</p>
 </Proof>
 
 <Example title="The theorem at work">
 	<ul>
 		<li>
-			Reduction \(\Z \to \Z/n\) (the clock reading) has kernel \(n\Z\) and image everything, so <span class="nw">\(\Z/n\Z \cong \Z/n\).</span>
+			Reduction \(\Z \to \Z/n\) (the clock reading) has kernel \(n\Z\) and its image is everything, so \(\Z/n\Z \cong \Z/n\).
 			This is the promised proof that the quotient of Figure 1.4.1 <em>is</em> clock arithmetic.
 		</li>
 		<li>
-			The map <span class="nw">\(\Z^2 \to \Z\),</span> <span class="nw">\((a, b) \mapsto a - b\),</span> is a homomorphism. Its kernel is \(\{(t, t) : t \in \Z\} =
-			\langle (1, 1) \rangle\), the diagonal; its image is all of \(\Z\) (the point \((m, 0)\) goes to <span class="nw">\(m\)).</span> So
-			<span class="nw">\(\Z^2 / \langle (1, 1) \rangle \cong \Z\):</span> collapsing every diagonal line of the lattice to a point leaves a copy
+			You know that every cyclic group is a clock, or \(\Z\) itself. The theorem proves it in one breath. If \(a\) generates \(G\), then \(k \mapsto ka\) is a homomorphism from \(\Z\)
+			onto \(G\). Its kernel is a subgroup of \(\Z\), so it is \(n\Z\) for some \(n \ge 0\), as we saw in
+			<Ref to="foundations/groups" hash="subgroups-of-z" />. Hence \(G \cong \Z/n\), or \(G \cong \Z\) if \(n = 0\).
+		</li>
+		<li>
+			The map \(\Z^2 \to \Z\), \((a, b) \mapsto a - b\), is a homomorphism. Its kernel is the diagonal, \(\{(t, t) : t \in \Z\} =
+			\langle (1, 1) \rangle\), and its image is all of \(\Z\) (the point \((m, 0)\) goes to \(m\)). So
+			\(\Z^2 / \langle (1, 1) \rangle \cong \Z\): collapse every diagonal line of the lattice to a point, and what is left is a copy
 			of the number line.
 		</li>
 		<li>
-			Doubling on a 6-hour clock, <span class="nw">\(\varphi(x) = 2x\),</span> has kernel \(\{0, 3\}\) and image <span class="nw">\(\{0, 2, 4\}\).</span> So
-			<span class="nw">\((\Z/6)/\{0, 3\} \cong \{0, 2, 4\} \cong \Z/3\).</span>
+			Doubling on a 6-hour clock, \(\varphi(x) = 2x\), has kernel \(\{0, 3\}\) and image \(\{0, 2, 4\}\). So
+			\((\Z/6)/\{0, 3\} \cong \{0, 2, 4\} \cong \Z/3\).
 		</li>
 	</ul>
 </Example>
 
 <Corollary title="Counting">
 	<p>
-		If \(G\) is finite and \(\varphi\colon G \to H\) is a homomorphism, then <span class="nw">\(|G| = |\ker\varphi| \cdot
-		|\im\varphi|\).</span>
+		If \(G\) is finite and \(\varphi\colon G \to H\) is a homomorphism, then \(|G| = |\ker\varphi| \cdot
+		|\im\varphi|\).
 	</p>
 </Corollary>
 
 <p>
-	(By Lagrange, <span class="nw">\(|G/\ker\varphi| = |G| / |\ker\varphi|\),</span> and by the theorem this is <span class="nw">\(|\im\varphi|\).)</span> This is the
-	pattern you noticed in Figure 1.3.6. Its counterpart for vector spaces, “dimension of the kernel plus dimension of the
-	image equals dimension of the domain”, is the rank–nullity theorem of <Ref to="foundations/linear-algebra" />, and it
-	will be the reason the Euler characteristic can be computed from homology.
+	By Lagrange, \(|G/\ker\varphi| = |G| / |\ker\varphi|\), and by the theorem this is \(|\im\varphi|\). It is the
+	pattern you noticed in Figure 1.3.6. Vector spaces have a counterpart, with dimensions in place of sizes and a sum in place of
+	the product. It is called rank–nullity, you will meet it in <Ref to="foundations/linear-algebra" />, and one day it will let us
+	compute the Euler characteristic from homology.
+</p>
+
+<p>
+	Look back at the proof once more. Its first two steps used only one thing about \(K\): that \(\varphi\) sends all of it to zero.
+	So they work for any such subgroup, not only for the whole kernel. This gives us a rule that we shall use again and again.
+</p>
+
+<Proposition id="prop-out-of-quotient" title="Homomorphisms out of a quotient">
+	<p>
+		Let \(H\) be a subgroup of an abelian group \(G\), and let \(\varphi\colon G \to A\) be a homomorphism that sends every element of
+		\(H\) to zero. Then
+		\[ \bar\varphi\colon G/H \to A, \qquad \bar\varphi(a + H) = \varphi(a) , \]
+		is a well-defined homomorphism. Every homomorphism out of \(G/H\) arises in this way, from exactly one \(\varphi\).
+	</p>
+</Proposition>
+
+<p>
+	The last sentence is quickly checked: if \(\psi\) is a homomorphism out of \(G/H\), then \(\varphi\) can only be “first \(q\), then
+	\(\psi\)”, and that does send \(H\) to zero. So <em>a homomorphism out of \(G/H\) is the same thing as a homomorphism out of \(G\)
+	that sends \(H\) to zero</em>. It is the theorem on
+	<Ref to="foundations/equivalence" hash="thm-descent">functions out of a quotient</Ref>, now for groups.
+</p>
+
+<p>
+	For example, does “the remainder after division by \(4\)” make sense on a 12-hour clock? Yes, because \(12\) leaves remainder
+	\(0\), and then so do all multiples of \(12\). The remainder after division by \(5\) does not, because \(12\) leaves \(2\): noon would
+	have to be \(0\) and \(2\) at the same time. With this rule a map between shapes will become a map between their homology groups, in
+	<Ref to="homology/invariance" />.
 </p>
 
 <!-- ─────────────────────────────────────────────────────────────────── -->
 <h2 id="direct-sums">Side by side: direct sums</h2>
 
 <p>
-	Quotients make groups smaller. The opposite construction puts two groups side by side.
+	Quotients cut groups down. Now we build them up, and the simplest way to do that is to put two groups side by side.
 </p>
 
 <Definition title="Direct sum">
 	<p>
-		The <dfn>direct sum</dfn> \(G \oplus H\) (read <span class="nw">“\(G\)</span> direct sum <span class="nw">\(H\)”,</span> or <span class="nw">“\(G\)</span> plus <span class="nw">\(H\)”)</span> of two abelian groups
-		is the set of pairs \((g, h)\) with \(g \in G\) and <span class="nw">\(h \in H\),</span> added coordinate by coordinate:
+		The <dfn>direct sum</dfn> \(G \oplus H\) (read <span class="nw">“\(G\)</span> direct sum \(H\)”, or <span class="nw">“\(G\)</span> plus \(H\)”) of two abelian groups
+		is the set of pairs \((g, h)\) with \(g \in G\) and \(h \in H\), added coordinate by coordinate:
 		\[ (g, h) + (g', h') = (g + g', \; h + h') . \]
-		Similarly for more than two groups; we write \(\Z^n\) for \(\Z \oplus \Z \oplus \dots \oplus \Z\) <span class="nw">(\(n\)</span> copies).
+		Similarly for more than two groups; we write \(\Z^n\) for \(\Z \oplus \Z \oplus \dots \oplus \Z\) (\(n\) copies).
 	</p>
 </Definition>
 
 <p>
-	Think of two dials that turn independently: the first coordinate lives on one dial, the second on the other, and an
-	addition turns each dial by its own amount. Its zero is \((0, 0)\) and <span class="nw">\(-(g, h) = (-g, -h)\).</span> Some examples:
+	Think of two dials that turn independently. The first coordinate lives on one dial, the second on the other, and an
+	addition turns each dial by its own amount. The zero of \(G \oplus H\) is \((0, 0)\), and \(-(g, h) = (-g, -h)\). Some examples:
 </p>
 
 <ul>
-	<li>\(\Z \oplus \Z = \Z^2\) is the integer lattice of the previous section.</li>
+	<li>\(\Z \oplus \Z = \Z^2\) is the integer lattice of Figure 1.4.3.</li>
 	<li>
-		\(\Z/2 \oplus \Z/2\) has four elements, <span class="nw">\((0,0), (1,0), (0,1), (1,1)\),</span> each of which added to itself gives
-		<span class="nw">\((0,0)\).</span> It is the group of symmetries of a rectangle from <Ref to="foundations/groups" hash="isomorphism" />, with
-		<span class="nw">\(h \mapsto (1, 0)\),</span> <span class="nw">\(v \mapsto (0, 1)\),</span> <span class="nw">\(t \mapsto (1, 1)\).</span>
+		\(\Z/2 \oplus \Z/2\) has four elements, \((0,0), (1,0), (0,1), (1,1)\), and each of them added to itself gives
+		\((0,0)\). It is the group of symmetries of a rectangle from <Ref to="foundations/groups" hash="isomorphism" />, with
+		\(h \mapsto (1, 0)\), \(v \mapsto (0, 1)\), \(t \mapsto (1, 1)\).
 	</li>
 	<li>
-		\(\Z \oplus \Z/2\) is like a ladder with two rails: a copy of the integers on each rail, where adding \((0, 1)\)
-		hops to the other rail and hopping twice brings you back.
+		\(\Z \oplus \Z/2\) is like a ladder with two rails. Each rail carries a copy of the integers; adding \((0, 1)\)
+		hops to the other rail, and hopping twice brings you back.
 	</li>
 </ul>
 
 <p>
-	A direct sum inherits orders in a simple way: the multiple \(k\cdot(g, h)\) is zero exactly when \(kg = 0\) and <span class="nw">\(kh =
-	0\).</span> So, when \(g\) and \(h\) have finite order, the order of \((g, h)\) is the smallest positive number that is a multiple
-	of both orders: their <dfn>least common multiple</dfn>, <span class="nw">\(\operatorname{lcm}\).</span> For instance in \(\Z/4 \oplus \Z/6\) the element \((1, 1)\) has order
-	<span class="nw">\(\operatorname{lcm}(4, 6) = 12\).</span>
+	What is the order of a pair? The multiple \(k\cdot(g, h)\) is zero when \(kg = 0\) and \(kh =
+	0\), both at once. So, when \(g\) and \(h\) have finite order, the order of \((g, h)\) is the smallest positive number that is a
+	multiple of both orders. It is called their <dfn>least common multiple</dfn>, written \(\operatorname{lcm}\). For instance, in
+	\(\Z/4 \oplus \Z/6\) the element \((1, 1)\) has order \(\operatorname{lcm}(4, 6) = 12\).
 </p>
 
 <h3 id="crt">When are two clocks one clock?</h3>
 
 <p>
 	Here is a puzzle that shows why we must be careful with names. Both \(\Z/2 \oplus \Z/3\) and \(\Z/6\) have six
-	elements. Are they the same group? And \(\Z/2 \oplus \Z/2\) and <span class="nw">\(\Z/4\),</span> with four elements each?
+	elements. Are they the same group? And \(\Z/2 \oplus \Z/2\) and \(\Z/4\), with four elements each?
 </p>
 
 <Figure num="1.4.5" title="Two clocks ticking together" hint="Step or play · change m and n">
 	<GearsCRT />
 	{#snippet caption()}
-		Each step adds <span class="nw">\((1, 1)\):</span> both hands advance one hour. The grid has one cell for each pair of hours, and the
-		number in a cell is the step that reached it; a walk that leaves the grid on one side re-enters on the other, as on a
+		Each step adds \((1, 1)\): both hands advance one hour. The grid has one cell for each pair of hours, and the
+		number in a cell is the step that reached it. A walk that leaves the grid on one side comes back on the opposite side, as on a
 		torus. With \(m = 2\) and \(n = 3\) the walk visits all six cells before coming home, so \((1,1)\) generates
 		everything. With \(m = n = 2\) it comes home after two steps, having seen only half the cells.
 	{/snippet}
@@ -599,41 +692,50 @@
 
 <Theorem title="When ℤ/m ⊕ ℤ/n is cyclic">
 	<p>
-		\(\Z/m \oplus \Z/n \cong \Z/mn\) if and only if <span class="nw">\(\gcd(m, n) = 1\).</span>
+		\(\Z/m \oplus \Z/n \cong \Z/mn\) if and only if \(\gcd(m, n) = 1\).
 		<Cite k="judson2025" loc="Thm 9.2.9" />
 	</p>
 </Theorem>
 
 <Proof>
 	<p>
-		The element \((1, 1)\) has order <span class="nw">\(\operatorname{lcm}(m, n)\).</span> If <span class="nw">\(\gcd(m, n) = 1\),</span> then <span class="nw">\(\operatorname{lcm}(m,
-		n) = mn\),</span> the number of elements of the group; so the first \(mn\) multiples of \((1, 1)\) are all different and fill the
-		whole group, which is therefore cyclic of order <span class="nw">\(mn\),</span> that is, isomorphic to <span class="nw">\(\Z/mn\).</span>
+		We use a fact from school: the greatest common divisor and the least common multiple of two numbers, multiplied together, give
+		the product of the numbers. (For \(4\) and \(6\) that is \(2 \cdot 12 = 24\).)
 	</p>
 	<p>
-		If <span class="nw">\(\gcd(m, n) = d > 1\),</span> then \(L = \operatorname{lcm}(m, n) = mn/d\) is smaller than <span class="nw">\(mn\).</span> Every element
-		\((a, b)\) satisfies <span class="nw">\(L\cdot(a, b) = (La, Lb) = (0, 0)\),</span> because \(L\) is a multiple of both \(m\) and <span class="nw">\(n\).</span> So
-		every element has order at most <span class="nw">\(L < mn\),</span> and none can generate the group. Since \(\Z/mn\) <em>does</em> have an
-		element of order <span class="nw">\(mn\),</span> the two groups are not isomorphic.
+		The element \((1, 1)\) has order \(\operatorname{lcm}(m, n)\). If \(\gcd(m, n) = 1\), then \(\operatorname{lcm}(m,
+		n) = mn\), the number of elements of the group. So the first \(mn\) multiples of \((1, 1)\) are all different and fill the
+		whole group, which is therefore cyclic of order \(mn\), that is, isomorphic to \(\Z/mn\).
+	</p>
+	<p>
+		If \(\gcd(m, n) = d > 1\), then \(L = \operatorname{lcm}(m, n) = mn/d\) is smaller than \(mn\). Every element
+		\((a, b)\) satisfies \(L\cdot(a, b) = (La, Lb) = (0, 0)\), because \(L\) is a multiple of both \(m\) and \(n\). So
+		every element has order at most \(L < mn\), and none can generate the group. Since \(\Z/mn\) <em>does</em> have an
+		element of order \(mn\), the two groups are not isomorphic.
 	</p>
 </Proof>
 
 <p>
-	So \(\Z/2 \oplus \Z/3 \cong \Z/6\) and <span class="nw">\(\Z/3 \oplus \Z/4 \cong \Z/12\),</span> while \(\Z/2 \oplus \Z/2 \not\cong \Z/4\)
-	and <span class="nw">\(\Z/2 \oplus \Z/4 \not\cong \Z/8\).</span> The same group can wear very different names — \(\Z/6\) “is” \(\Z/2 \oplus
-	\Z/3\) — which is why we will need a standard way of naming abelian groups.
+	So \(\Z/2 \oplus \Z/3 \cong \Z/6\) and \(\Z/3 \oplus \Z/4 \cong \Z/12\), while \(\Z/2 \oplus \Z/2 \not\cong \Z/4\)
+	and \(\Z/2 \oplus \Z/4 \not\cong \Z/8\). One group can go by very different names, and one day we shall want a standard name for
+	each.
 </p>
 
 <History title="The Chinese remainder theorem">
 	<p>
-		The theorem on cyclic direct sums is a form of the <em>Chinese remainder theorem</em>, whose name recalls a puzzle in the
-		<em>Sunzi suanjing</em> (“Master Sun’s Mathematical Manual”, written some time between the third and fifth centuries).
-		Problem 26 of its third chapter asks for a number of things that leave 2 over when counted in threes, 3 over when
-		counted in fives, and 2 over when counted in sevens <Cite k="lam-ang2004" />. In our language, the puzzle asks for the
-		element of \(\Z/105\) that corresponds to \((2, 3, 2)\) in <span class="nw">\(\Z/3 \oplus \Z/5 \oplus \Z/7\).</span> Master
-		Sun’s answer is 23, and since \(3\), \(5\) and \(7\) share no factors, it is the only answer below <span class="nw">\(105\).</span> A full
-		grid in Figure 1.4.5 is a table of such answers: with \(m = 3\) and <span class="nw">\(n = 5\),</span> the cell in row \(2\) and column \(3\)
-		holds the number <span class="nw">\(8\),</span> the only one below \(15\) that leaves \(2\) over in threes and \(3\) over in fives.
+		Master Sun, Sunzi in Chinese, gave his name to the <em>Sunzi suanjing</em> (“Master Sun’s Mathematical Manual”), written some
+		time between the third and fifth centuries. Problem 26 of its third chapter asks for a number of things that leave
+		2 over when counted in threes, 3 over when counted in fives, and 2 over when counted in sevens
+		<Cite k="lam-ang2004" />. Our theorem on two clocks is a form of the <em>Chinese remainder theorem</em>, whose name recalls this
+		puzzle.
+	</p>
+	<p>
+		In our language, the puzzle asks for the element of \(\Z/105\) that corresponds to \((2, 3, 2)\) in \(\Z/3 \oplus \Z/5
+		\oplus \Z/7\). Master Sun’s answer is 23. Since no two of \(3\), \(5\) and \(7\) share a factor, it is the only answer below \(105\).
+	</p>
+	<p>
+		A full grid in Figure 1.4.5 is a table of such answers. With \(m = 3\) and \(n = 5\), the cell in row \(2\) and column \(3\)
+		holds the number \(8\), the only one below \(15\) that leaves \(2\) over in threes and \(3\) over in fives.
 	</p>
 </History>
 
@@ -644,57 +746,61 @@
 	Imagine a market stall that sells apples, bananas and cherries. At the end of the day the stallholder writes down
 	what changed hands: “two apples sold, four bananas sold, one cherry returned”. A compact way to write this is
 	\[ 2a + 4b - c , \]
-	where the letters are <em>names</em> of the three kinds of fruit, not numbers. This is a <dfn>formal sum</dfn>:
-	“formal” because it is not evaluated — \(a + b\) does not simplify to anything, it simply records one apple and one
-	banana. (The fruit-stand picture is borrowed from Michael Postol’s notes in the further reading.)
+	where the letters are <em>names</em> of the three kinds of fruit, not numbers. This is a <dfn>formal sum</dfn>. It is
+	“formal” because nobody works it out: \(a + b\) does not simplify to anything, it only records one apple and one
+	banana. (The fruit stand is borrowed from Michael Postol’s notes, listed under further reading.)
 </p>
 
 <p>Formal sums obey the arithmetic of inventories:</p>
 
 <ul>
 	<li>
-		they are added and subtracted kind by kind: \({(2a + 4b - c)} + {(a - 4b + 3c)} = 3a + 2c\) — the bananas cancel, and a
-		term with coefficient \(0\) is simply not written;
+		They are added and subtracted kind by kind, as in \({(2a + 4b - c)} + {(a - 4b + 3c)} = 3a + 2c\). The bananas have cancelled,
+		and a term with coefficient \(0\) is not written.
 	</li>
-	<li>the empty inventory, with every coefficient zero, is written <span class="nw">\(0\);</span></li>
-	<li>negative coefficients are debts, and every inventory can be cancelled by its negative;</li>
-	<li>the order in which the items are listed never matters.</li>
+	<li>The empty inventory, with every coefficient zero, is written \(0\).</li>
+	<li>Negative coefficients are debts, and every inventory can be cancelled by its negative.</li>
+	<li>The order in which the items are listed never matters.</li>
 </ul>
 
 <p>In other words, inventories form an abelian group.</p>
 
 <Definition id="def-free" title="Free abelian group">
 	<p>
-		Let \(S\) be a finite set of symbols. The <dfn>free abelian group</dfn> on <span class="nw">\(S\),</span> written <span class="nw">\(\Z[S]\),</span> is the set of
+		Let \(S\) be a finite set of symbols. The <dfn>free abelian group</dfn> on \(S\), written \(\Z[S]\), is the set of
 		formal sums
 		\[ n_1 s_1 + n_2 s_2 + \dots + n_k s_k \qquad (s_i \in S,\ n_i \in \Z), \]
-		added coefficient by coefficient. Two formal sums are equal exactly when every symbol has the same coefficient in
+		added coefficient by coefficient. Two formal sums are equal if and only if every symbol has the same coefficient in
 		both.
 	</p>
 </Definition>
 
 <p>
-	If \(S = \{a, b, c\}\) then \(\Z[S]\) is just \(\Z^3\) in disguise: the formal sum \(2a - b + 3c\) corresponds to the
-	triple of coefficients <span class="nw">\((2, -1, 3)\),</span> and adding formal sums is adding triples. The only difference is that the
-	coordinates have <em>names</em>. That difference matters for us, because the names will be the pieces of a shape. In
-	the next figure the three symbols are drawn as the three edges of a triangle, each with a chosen direction.
+	Formal sums are the third of the book’s four ideas: <em>lists of pieces that can be added</em>. (The first was the
+	quotient, the second the kernel and image of a homomorphism.) They look harmless. But in Part III we shall put
+	edges and triangles in place of apples and bananas, and from then on we can calculate with the pieces of a shape.
+</p>
+
+<p>
+	If \(S = \{a, b, c\}\), then \(\Z[S]\) is \(\Z^3\) with names attached. The formal sum \(2a - b + 3c\) corresponds to the
+	triple of coefficients \((2, -1, 3)\), and adding formal sums is adding triples. The names matter to us, because they will be
+	the pieces of a shape. In the next figure the three symbols are the three edges of a triangle, each with a chosen direction.
 </p>
 
 <Figure num="1.4.6" title="Inventories of edges" hint="Step the coefficients · choose + or − · try the presets">
 	<InventoryCalculator />
 	{#snippet caption()}
 		The symbols \(a, b, c\) are the edges of a triangle, each with an arrow. A coefficient is drawn as the thickness of
-		an edge, and a negative coefficient reverses its arrow. Sums are computed coefficient by coefficient; terms with
-		coefficient zero vanish (dashed). The preset “around the triangle” produces <span class="nw">\(a + b - c\):</span> walking once around the
-		triangle uses \(a\) and \(b\) forwards and \(c\) backwards. Soon such formal sums will be called
-		<em>chains</em>, and those that go around a loop, <em>cycles</em>.
+		an edge, and a negative coefficient reverses its arrow. Sums are computed coefficient by coefficient; edges with
+		coefficient zero are dashed. Try the preset “around the triangle”.
 	{/snippet}
 </Figure>
 
 <p>
-	Look at \(a + b - c\) in the figure: it records a walk once around the triangle, with the minus sign saying that edge
-	\(c\) is traversed against its arrow. This is precisely how <Ref to="homology/chains" /> will describe a loop in a
-	shape: as a formal sum of edges, with signs for direction. And \(2{(a + b - c)}\) goes around twice.
+	Look at \(a + b - c\) in the figure. It records a walk once around the triangle: along \(a\), along \(b\), and then back along
+	\(c\) against its arrow, which is what the minus sign says. And \(2{(a + b - c)}\) goes around twice. This is how
+	<Ref to="homology/chains" /> will write down a loop on a shape. Formal sums of edges will be called <em>chains</em>, and those that
+	close up, like this one, <em>cycles</em>.
 </p>
 
 <h3 id="bases">Bases and rank</h3>
@@ -709,69 +815,76 @@
 <Definition title="Basis and rank">
 	<p>
 		A <dfn>basis</dfn> of an abelian group \(F\) is a set of elements \(e_1, \dots, e_r\) such that every element of
-		\(F\) can be written as \(n_1 e_1 + \dots + n_r e_r\) with integers <span class="nw">\(n_i\),</span> in exactly one way. A group with a
+		\(F\) can be written as \(n_1 e_1 + \dots + n_r e_r\) with integers \(n_i\), in exactly one way. A group with a
 		finite basis is called <em>free</em>, and the number of elements of a basis is its <dfn>rank</dfn>.
 	</p>
 </Definition>
 
 <p>
-	Take <span class="nw">\(\Z[a, b]\).</span> The pair \(\{a, b\}\) is a basis, of course. So is <span class="nw">\(\{a, a + b\}\):</span> any element \(pa + qb\) equals
-	<span class="nw">\((p - q)\,a + q\,(a + b)\),</span> and in only one way. But \(\{2a, b\}\) is not a basis — you cannot reach \(a\) itself,
-	because \(n \cdot 2a + m b = a\) would need <span class="nw">\(2n = 1\).</span> And \(\{a, b, a + b\}\) is not a basis either: it reaches
-	everything, but \(a + b\) can be written in two ways (as <span class="nw">\(1 \cdot (a + b)\),</span> or as <span class="nw">\(1 \cdot a + 1 \cdot b\)).</span>
+	Take \(\Z[a, b]\). The pair \(\{a, b\}\) is a basis, of course. So is \(\{a, a + b\}\): any element \(pa + qb\) equals
+	\((p - q)\,a + q\,(a + b)\), and it can be written in no other way. But \(\{2a, b\}\) is not a basis. You cannot reach \(a\)
+	itself, because \(n \cdot 2a + m b = a\) would need \(2n = 1\). And \(\{a, b, a + b\}\) is not a basis either. It reaches
+	everything, but \(a + b\) can be written in two ways, as \(1 \cdot (a + b)\) or as \(1 \cdot a + 1 \cdot b\).
 </p>
 
 <Warning title="No dividing allowed">
 	<p>
-		If you know some linear algebra, \(\{2a, b\}\) looks like a perfectly good basis: just divide by <span class="nw">\(2\).</span> Over the
-		integers you may not divide, and this single restriction is the source of everything interesting in this chapter,
-		from \(\Z/n\) to torsion. Linear algebra over \(\Z\) is “linear algebra where you are not allowed to divide”.
+		In the next chapter, where fractions are allowed, \(\{2a, b\}\) will be a perfectly good basis: to reach \(a\), take half of
+		\(2a\). Over the integers you may not divide, and this one restriction is where everything interesting in this chapter comes
+		from, clocks and torsion included.
 	</p>
 </Warning>
 
 <p>
-	Is the rank well defined — could one free group have bases of different sizes? No: every basis of \(\Z^r\) has exactly
-	\(r\) elements. Here is a short reason. If \(e_1, \dots, e_r\) is a basis of <span class="nw">\(F\),</span> then the quotient \(F/2F\) (where
-	\(2F\) is the subgroup of doubles <span class="nw">\(2x\))</span> consists of the combinations \(n_1 e_1 + \dots + n_r e_r\) with each \(n_i\)
-	only mattering mod <span class="nw">\(2\),</span> so it has exactly \(2^r\) elements. Since \(F/2F\) was defined without mentioning any basis,
-	<span class="nw">\(2^r\),</span> and hence <span class="nw">\(r\),</span> cannot depend on the basis. (The trivial group counts as free too: its basis is empty, and
-	its rank is <span class="nw">\(0\).)</span>
+	Is the rank well defined? Could one free group have bases of different sizes? No: every basis of \(\Z^r\) has
+	\(r\) elements. Here is a short reason. Let \(e_1, \dots, e_r\) be a basis of \(F\), and declare all doubles \(2x\) to be zero, that
+	is, form the quotient \(F/2F\). In it, only the parity of each coefficient of \(n_1 e_1 + \dots + n_r e_r\) still matters. That is
+	two choices for each of the \(r\) coefficients, so \(F/2F\) has \(2^r\) elements. But \(F/2F\) was defined without mentioning any
+	basis. So \(2^r\), and with it \(r\), cannot depend on the basis.
+</p>
+
+<p>
+	(The trivial group counts as free too: its basis is empty, and its rank is \(0\).)
 </p>
 
 <h3 id="linearity">Defining a homomorphism on a basis</h3>
 
 <p>
-	Free abelian groups have one more property that makes them indispensable: it is very easy to define homomorphisms out
-	of them.
+	Why are free abelian groups so useful? Because it is very easy to define homomorphisms out of them.
 </p>
 
 <Proposition title="Homomorphisms are decided by a basis">
 	<p>
-		Let \(F\) be free with basis <span class="nw">\(e_1, \dots, e_r\),</span> and let \(G\) be any abelian group. For <em>any</em> choice of
+		Let \(F\) be free with basis \(e_1, \dots, e_r\), and let \(G\) be any abelian group. For <em>any</em> choice of
 		elements \(g_1, \dots, g_r\) of \(G\) there is exactly one homomorphism \(\varphi\colon F \to G\) with
-		<span class="nw">\(\varphi(e_i) = g_i\),</span> namely
+		\(\varphi(e_i) = g_i\), namely
 		\[ \varphi(n_1 e_1 + \dots + n_r e_r) = n_1 g_1 + \dots + n_r g_r . \]
 	</p>
 </Proposition>
 
 <p>
 	This is well defined because each element of \(F\) has exactly one expression in the basis, and it respects addition
-	because coefficients add. In words: <em>say where each basis element goes, and the rest is forced</em>. In homology the
-	boundary map is defined in just this way — by saying what the boundary of each single edge or triangle is — and then
-	extended to all formal sums (the exercises give a first taste).
+	because coefficients add. In words: <em>say where each basis element goes, and the rest is forced</em>. The boundary map of
+	homology is defined in this way. We shall say what the boundary of one edge or one triangle is, and the rule extends it to all
+	formal sums. One of the exercises gives you a first taste.
+</p>
+
+<p>
+	We now have two rules for making homomorphisms, and it helps to see them side by side. Out of a free group, you may send the
+	basis anywhere you like. Out of a quotient \(G/H\), you may use any homomorphism out of \(G\), provided that it sends \(H\) to zero.
 </p>
 
 <Warning title="Free abelian is not free">
 	<p>
-		There is also a “free group” on the letters <span class="nw">\(a, b\),</span> in which \(ab\) and \(ba\) are different. It is not abelian,
-		it is much bigger than <span class="nw">\(\Z^2\),</span> and it is the fundamental group of a figure-eight (<Ref to="topology/homotopy" />).
+		There is also a “free group” on the letters \(a, b\), in which \(ab\) and \(ba\) are different. It is not abelian,
+		it is much bigger than \(\Z^2\), and it is the fundamental group of a figure-eight (<Ref to="topology/homotopy" />).
 		Our free <em>abelian</em> group is what you get if, on top of everything, you let the letters commute.
 	</p>
 </Warning>
 
 <p>
 	Finally, a fact we will use without proof: <em>every subgroup of \(\Z^r\) is itself free, of rank at most \(r\)</em>.
-	For example the subgroup \(2\Z \oplus 0\) of \(\Z^2\) is free with basis <span class="nw">\(\{(2, 0)\}\).</span> In homology this guarantees
+	For example, the subgroup \(2\Z \oplus 0\) of \(\Z^2\) is free with basis \(\{(2, 0)\}\). In homology this tells us
 	that the cycles and the boundaries, which are subgroups of a free abelian group of chains, are free too.
 </p>
 
@@ -782,43 +895,48 @@
 	A free abelian group is built from generators that obey no rules except commutativity. To build other groups, we add
 	rules. The notation
 	\[ \langle\, a \mid 3a = 0 \,\rangle \]
-	(read “the group generated by <span class="nw">\(a\),</span> subject to <span class="nw">\(3a = 0\)”)</span> means: start with all the integer multiples of a symbol
-	<span class="nw">\(a\),</span> and impose the single rule \(3a = 0\) together with everything it implies <span class="nw">(\(6a = 0\),</span> <span class="nw">\(4a = a\),</span> and so on),
-	but nothing more. The result has the three elements <span class="nw">\(0, a, 2a\):</span> it is <span class="nw">\(\Z/3\).</span> Think of generators as Lego bricks
-	and relations as the rules about which constructions count as “nothing”.
+	is read “the group generated by \(a\), subject to \(3a = 0\)”. The brackets are the ones from \(\langle a \rangle\) in
+	<Ref to="foundations/groups" />; what is new is the list of rules after the bar. It means: start with all the integer multiples
+	of a symbol \(a\), and impose the single rule \(3a = 0\) together with everything that follows from it (\(6a = 0\), \(4a = a\), and
+	so on), but nothing more. The result has the three elements \(0, a, 2a\): it is \(\Z/3\). Think of generators as Lego bricks
+	and of relations as the rules about which constructions count as “nothing”.
 </p>
 
 <ul>
-	<li>\(\langle\, a, b \mid 2a = 0 \,\rangle \cong \Z/2 \oplus \Z\): \(a\) is a twist that undoes itself when doubled, and \(b\) is free.</li>
-	<li>\(\langle\, a, b \mid a - b = 0 \,\rangle \cong \Z\): the relation says <span class="nw">\(a = b\),</span> so there is really one generator.</li>
-	<li><span class="nw">\(\langle\, a, b \mid \;\rangle \cong \Z^2\):</span> no relations at all gives the free abelian group.</li>
+	<li>\(\langle\, a, b \mid 2a = 0 \,\rangle \cong \Z/2 \oplus \Z\): \(a\) comes back to zero when doubled, and \(b\) is free.</li>
+	<li>\(\langle\, a, b \mid a - b = 0 \,\rangle \cong \Z\): the relation says \(a = b\), so there is really one generator.</li>
+	<li>\(\langle\, a, b \mid \;\rangle \cong \Z^2\): no relations at all gives the free abelian group.</li>
 </ul>
 
 <p>
-	Precisely: a relation is a formal sum declared to be zero, and declaring things zero is exactly what a quotient does.
+	So a relation is a formal sum that we declare to be zero. And declaring things to be zero is what a quotient does. Here the two
+	halves of the chapter meet.
 </p>
 
 <Definition title="Presentation">
 	<p>
 		The group \(\langle\, g_1, \dots, g_m \mid r_1 = 0, \dots, r_k = 0 \,\rangle\), where each \(r_j\) is a formal sum of
-		the <span class="nw">\(g_i\),</span> is the quotient of the free abelian group \(\Z[g_1, \dots, g_m] \cong \Z^m\) by the subgroup generated by
-		<span class="nw">\(r_1, \dots, r_k\).</span> Writing the coefficients of each relation as a column gives an \(m \times k\)
-		<dfn>relation matrix</dfn> <span class="nw">\(A\),</span> with one row for each generator and one column for each relation; then the group
-		is \(\Z^m\) modulo the integer combinations of the columns of <span class="nw">\(A\).</span>
+		the \(g_i\), is the quotient of the free abelian group \(\Z[g_1, \dots, g_m] \cong \Z^m\) by the subgroup generated by
+		\(r_1, \dots, r_k\). Such a description of a group, by generators and relations, is called a <dfn>presentation</dfn>.
+	</p>
+	<p>
+		Writing the coefficients of each relation as a column gives an \(m \times k\)
+		<dfn>relation matrix</dfn> \(A\), with one row for each generator and one column for each relation. Then the group
+		is \(\Z^m\) modulo the integer combinations of the columns of \(A\).
 	</p>
 </Definition>
 
 <p>
 	For example, \(\langle\, a, b \mid 2a + b = 0,\ a + 2b = 0 \,\rangle\) has relation matrix
-	<span class="nw">\(\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}\):</span> it is \(\Z^2\) modulo the integer combinations of \((2, 1)\) and <span class="nw">\((1,
-	2)\),</span> which is exactly the lattice quotient of Figure 1.4.3. We found that it has three elements. Here are two ways to
-	see which group it is.
+	\(\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}\). It is \(\Z^2\) modulo the integer combinations of \((2, 1)\) and \((1,
+	2)\), which is the lattice quotient of Figure 1.4.3. So we already know the answer, \(\Z/3\). There we needed a picture. Here are
+	two ways that need none, and the second works for any list of relations.
 </p>
 
 <p>
-	<strong>By substitution.</strong> The second relation says <span class="nw">\(a = -2b\).</span> Substitute into the first: <span class="nw">\(2(-2b) + b = -3b =
-	0\),</span> so <span class="nw">\(3b = 0\).</span> Every element can be written using \(b\) alone, and the only rule left is <span class="nw">\(3b = 0\).</span> So the group
-	is <span class="nw">\(\langle\, b \mid 3b = 0 \,\rangle \cong \Z/3\).</span>
+	<strong>By substitution.</strong> The second relation says \(a = -2b\). Substitute into the first: \(2(-2b) + b = -3b =
+	0\), so \(3b = 0\). Every element can be written using \(b\) alone, and the only rule left is \(3b = 0\). So the group
+	is \(\langle\, b \mid 3b = 0 \,\rangle \cong \Z/3\).
 </p>
 
 <p>
@@ -827,22 +945,22 @@
 
 <ul>
 	<li>
-		<em>column operations</em> — swap two columns, multiply a column by <span class="nw">\(-1\),</span> or add an integer multiple of one column
-		to another — replace the relations by an equivalent list (each new relation follows from the old ones and vice
-		versa, so the same things are declared zero);
+		<em>Column operations</em>: swap two columns, multiply a column by \(-1\), or add an integer multiple of one column
+		to another. They replace the relations by an equivalent list. Each new relation follows from the old ones and vice
+		versa, so the same things are declared zero.
 	</li>
 	<li>
-		<em>row operations</em> of the same three kinds correspond to choosing new generators (for instance, using
-		\(a' = a + 2b\) in place of <span class="nw">\(a\)).</span>
+		<em>Row operations</em> of the same three kinds. They correspond to choosing new generators. For instance, take
+		\(a' = a + 2b\) in place of \(a\). Then \(a = a' - 2b\), and the relation \(2a + b = 0\) turns into \(2a' - 3b = 0\). In the
+		matrix, twice the row of \(a\) has been subtracted from the row of \(b\).
 	</li>
 </ul>
 
 <p>
-	Using these operations, every integer matrix can be brought to a diagonal form in which each diagonal entry divides the
-	next, called its <Term t="smith-normal-form">Smith normal form</Term>, after Henry John Stephen Smith, who studied it
-	in 1861 <Cite k="smith1861" />; the general algorithm is in <Ref to="foundations/linear-algebra" hash="smith-normal-form"
-	/>. For our matrix: swap the two columns; subtract twice the
-	first row from the second; subtract twice the first column from the second; multiply the second row by <span class="nw">\(-1\):</span>
+	With these operations every integer matrix can be brought to a diagonal form in which each diagonal entry divides the
+	next. This is its <Term t="smith-normal-form">Smith normal form</Term>; the general recipe, and the man it is named after, are
+	waiting for you in <Ref to="foundations/linear-algebra" hash="smith-normal-form" />. For our matrix: swap the two columns; subtract
+	twice the first row from the second; subtract twice the first column from the second; multiply the second row by \(-1\):
 	\[
 		\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} \to
 		\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix} \to
@@ -850,19 +968,25 @@
 		\begin{pmatrix} 1 & 0 \\ 0 & -3 \end{pmatrix} \to
 		\begin{pmatrix} 1 & 0 \\ 0 & 3 \end{pmatrix} .
 	\]
-	A diagonal matrix is easy to read: the new generators \(a', b'\) are subject only to \(1\cdot a' = 0\) and <span class="nw">\(3 b' =
-	0\).</span> The first relation kills \(a'\) entirely, and the second makes \(b'\) a 3-hour clock: the group is <span class="nw">\(0 \oplus
-	\Z/3 = \Z/3\).</span> In general, a diagonal entry \(d \ge 1\) contributes a factor \(\Z/d\) (nothing at all when
-	<span class="nw">\(d = 1\)),</span> while a diagonal entry \(0\), or a generator with no diagonal entry at all, contributes a free
-	<span class="nw">\(\Z\).</span>
+</p>
+
+<p>
+	A diagonal matrix is easy to read. The new generators \(a', b'\) are subject only to \(1\cdot a' = 0\) and \(3 b' =
+	0\). The first relation removes \(a'\) altogether, and the second makes \(b'\) a 3-hour clock: the group is \(0 \oplus
+	\Z/3 = \Z/3\).
+</p>
+
+<p>
+	In general, a diagonal entry \(d \ge 1\) contributes a summand \(\Z/d\) (which is nothing at all when \(d = 1\)). A diagonal entry
+	\(0\), or a generator with no diagonal entry at all, contributes a free \(\Z\).
 </p>
 
 <Figure num="1.4.7" title="From relations to a group" hint="Edit the matrix · step through · try the presets">
 	<ClassificationExplorer />
 	{#snippet caption()}
-		Type any small relation matrix: one row per generator, one column per relation. The stepper diagonalises it by
-		integer row and column operations — each step changes the presentation but never the group — until each diagonal
-		entry divides the next. Then the group can be read off. The presets include the presentations that homology will
+		Type any small relation matrix: one row for each generator, one column for each relation. The stepper diagonalises it by
+		integer row and column operations until each diagonal entry divides the next. Every step changes the presentation and leaves
+		the group alone. Then the group can be read off. The presets include the presentations that homology will
 		produce for the torus, the Klein bottle and the projective plane.
 	{/snippet}
 </Figure>
@@ -871,57 +995,63 @@
 <h2 id="classification">The shape of every finite answer</h2>
 
 <p>
-	We now have a machine: relations in, diagonal matrix out, group read off. Two questions remain. Does the machine
-	accept every group homology will hand it? And could two different-looking answers, such as \(\Z/6\) and
-	<span class="nw">\(\Z/2 \oplus \Z/3\),</span> secretly be the same group? The first needs a word. A group is <dfn>finitely
-	generated</dfn> if some finite set of its elements generates it. Every finite group is, \(\Z^r\) is, and so is every
-	homology group of a shape built from finitely many pieces. Such groups always have a finite presentation, and the
-	Smith normal form then turns that presentation into a standard name. The result is a complete catalogue, in which
-	every such group appears exactly once.
+	We now have a method: relations in, diagonal matrix out, group read off. Two questions remain. Does it work for every group that
+	homology will hand us? And does every group get only one name? We have seen that \(\Z/6\) and \(\Z/2 \oplus \Z/3\) are one group
+	with two names, so the second question is a serious one.
+</p>
+
+<p>
+	For the first we need a word. A group is <dfn>finitely generated</dfn> if some finite set of its elements generates it. Every
+	finite group is, \(\Z^r\) is, and so is every homology group of a shape built from finitely many pieces. For such groups the
+	answer to both questions is yes, provided that we insist on one thing: the size of each clock must divide the size of the next.
 </p>
 
 <Theorem id="thm-classification" title="Classification of finitely generated abelian groups">
 	<p>Every finitely generated abelian group \(G\) is isomorphic to exactly one group of the form</p>
 	\[ \Z^r \;\oplus\; \Z/d_1 \;\oplus\; \Z/d_2 \;\oplus\; \dots \;\oplus\; \Z/d_k , \qquad d_1 \mid d_2 \mid \dots \mid d_k , \]
 	<p>
-		where \(r \ge 0\) and each <span class="nw">\(d_i \ge 2\).</span> The vertical bar \(d_1 \mid d_2\) is read <span class="nw">“\(d_1\)</span> divides <span class="nw">\(d_2\)”.</span>
-		The number \(r\) is the <dfn>rank</dfn> of <span class="nw">\(G\),</span> and \(d_1, \dots, d_k\) are its <dfn>invariant factors</dfn>.
+		where \(r \ge 0\) and each \(d_i \ge 2\). (There may be no \(d_i\) at all.) The vertical bar \(d_1 \mid d_2\) is read
+		<span class="nw">“\(d_1\)</span> divides \(d_2\)”. The number \(r\) is the <dfn>rank</dfn> of \(G\), and \(d_1, \dots, d_k\) are its
+		<dfn>invariant factors</dfn>.
 	</p>
 </Theorem>
 
 <p>
-	<em>Why it is true.</em> Existence is what you just watched: present \(G\) by generators and relations (a finite list
-	suffices, by the fact about subgroups of \(\Z^m\) quoted earlier), and diagonalise the relation matrix. Uniqueness —
-	that two different lists can never give isomorphic groups — needs a separate argument: counting the
-	elements of each finite order finds the numbers <span class="nw">\(d_i\),</span> and then the number of elements of \(G/2G\) finds
-	<span class="nw">\(r\).</span> We will not carry it out here. You will find the theorem in <Cite
-		k="judson2025"
-		loc="Thm 13.1.10"
-		text
-	/>, with a proof for finite groups. It lists the clocks by prime powers instead (as \(\Z/4 \oplus \Z/3\) rather than <span class="nw">\(\Z/12\));</span>
-	the theorem on \(\Z/m \oplus \Z/n\) above converts one list into the other.
+	<em>Why there is such a name.</em> You have seen all the pieces. Choose generators \(g_1, \dots, g_m\) of \(G\). Sending the
+	basis of \(\Z^m\) to them gives a homomorphism from \(\Z^m\) onto \(G\); call its kernel \(K\). By the First Isomorphism Theorem,
+	\(G \cong \Z^m/K\). As a subgroup of \(\Z^m\), the kernel is free, with a finite basis, and that basis is a complete list of
+	relations. So \(G\) has a finite relation matrix. Diagonalise it and read off the group.
 </p>
 
 <p>
-	The theorem says that every finitely generated abelian group is “some free directions and some clocks”: a lattice
-	\(\Z^r\) of independent infinite directions, together with a finite collection of clocks. The condition
-	\(d_1 \mid d_2 \mid \dots\) is what makes the name unique: without it, \(\Z/2 \oplus \Z/3\) and \(\Z/6\) would be two
-	names for one group.
+	<em>Why there is only one.</em> Two different lists can never give isomorphic groups, but that needs a separate argument, which
+	we will not carry out here. (Counting the elements of each finite order finds the numbers \(d_i\), and then the number of elements
+	of \(G/2G\) finds \(r\).) You will find the theorem in <Cite
+		k="judson2025"
+		loc="Thm 13.1.10"
+		text
+	/>, with a proof for finite groups. It lists the clocks by prime powers instead, as \(\Z/4 \oplus \Z/3\) rather than \(\Z/12\);
+	our theorem on \(\Z/m \oplus \Z/n\) turns one list into the other.
+</p>
+
+<p>
+	So every finitely generated abelian group is “some free directions and some clocks”: a lattice
+	\(\Z^r\) of independent infinite directions, together with a finite collection of clocks.
 </p>
 
 <Example title="Naming some groups">
 	<ul>
 		<li>
-			The abelian groups with eight elements are <span class="nw">\(\Z/8\),</span> \(\Z/2 \oplus \Z/4\) and \(\Z/2 \oplus \Z/2 \oplus \Z/2\) —
-			exactly three, one for each way of writing \(8\) as a product \(d_1 d_2 \cdots\) with each factor dividing the
+			There are three abelian groups with eight elements: \(\Z/8\), \(\Z/2 \oplus \Z/4\) and \(\Z/2 \oplus \Z/2 \oplus \Z/2\).
+			There is one for each way of writing \(8\) as a product \(d_1 d_2 \cdots\) of factors greater than \(1\), each dividing the
 			next.
 		</li>
 		<li>
 			\(\Z/4 \oplus \Z/6\) is not in standard form (4 does not divide 6). Since \(\Z/6 \cong \Z/2 \oplus \Z/3\) and
-			<span class="nw">\(\Z/4 \oplus \Z/3 \cong \Z/12\),</span> it is <span class="nw">\(\Z/2 \oplus \Z/12\).</span>
+			\(\Z/4 \oplus \Z/3 \cong \Z/12\), it is \(\Z/2 \oplus \Z/12\).
 		</li>
 		<li>
-			Similarly <span class="nw">\(\Z/12 \oplus \Z/18 \cong \Z/6 \oplus \Z/36\).</span> Try both in Figure 1.4.7.
+			Similarly \(\Z/12 \oplus \Z/18 \cong \Z/6 \oplus \Z/36\). Try both in Figure 1.4.7.
 		</li>
 	</ul>
 </Example>
@@ -929,42 +1059,47 @@
 <h3 id="torsion">Torsion</h3>
 
 <p>
-	The two halves of the catalogue behave very differently. Add a nonzero element of \(\Z^r\) to itself again and again and
-	it marches off for ever; do the same to an element of a clock \(\Z/d\) and it comes home to \(0\). The part that comes
+	The two parts of such a name behave very differently. Add a nonzero element of \(\Z^r\) to itself again and again, and
+	it marches off for ever. Do the same to an element of a clock \(\Z/d\), and it comes home to \(0\). The part that comes
 	home has a name.
 </p>
 
 <Definition title="Torsion">
 	<p>
-		An element of an abelian group is a <dfn>torsion element</dfn> if it has finite order: some multiple \(ka\) with
-		\(k \ge 1\) is zero. The torsion elements form a subgroup, the <dfn>torsion subgroup</dfn>. A group whose only
+		An element \(a\) of an abelian group is a <dfn>torsion element</dfn> if it has finite order, that is, if some multiple \(ka\)
+		with \(k \ge 1\) is zero. The torsion elements form a subgroup, the <dfn>torsion subgroup</dfn>. A group whose only
 		torsion element is \(0\) is called <dfn>torsion-free</dfn>.
 	</p>
 </Definition>
 
 <p>
-	In \(\Z^r \oplus \Z/d_1 \oplus \dots \oplus \Z/d_k\), an element is torsion exactly when its \(\Z^r\) part is zero
-	(a nonzero integer vector never becomes zero when multiplied). So the torsion subgroup is the finite part <span class="nw">\(\Z/d_1
-	\oplus \dots \oplus \Z/d_k\),</span> and the classification can be read as
+	(Why a subgroup? If \(ka = 0\) and \(\ell b = 0\), then \(k\ell\,(a + b) = 0\), so sums of torsion elements are torsion elements
+	too. For negatives it is clear.)
+</p>
+
+<p>
+	In \(\Z^r \oplus \Z/d_1 \oplus \dots \oplus \Z/d_k\), an element is torsion if and only if its \(\Z^r\) part is zero, because a nonzero list of integers, multiplied by any \(k \ge 1\), stays nonzero. So the torsion subgroup is the finite part \(\Z/d_1
+	\oplus \dots \oplus \Z/d_k\), and the classification can be read as
 	\[ G \;\cong\; \underbrace{\Z^r}_{\text{free part}} \;\oplus\; \underbrace{T(G)}_{\text{torsion}} . \]
-	For example, in \(\Z \oplus \Z/3\) the torsion subgroup is \(0 \oplus \Z/3\) and the rank is <span class="nw">\(1\).</span>
+	For example, in \(\Z \oplus \Z/3\) the torsion subgroup is \(0 \oplus \Z/3\) and the rank is \(1\).
 </p>
 
 <Warning title="Two cautions">
 	<p>
-		<strong>“Rank” means several things.</strong> The rank of a group (the \(r\) above), the rank of a matrix
-		(<Ref to="foundations/linear-algebra" />) and the smallest number of generators are different numbers. \(\Z/6\) has
-		rank \(0\) but needs one generator, even though it is also <span class="nw">\(\Z/2 \oplus \Z/3\).</span>
+		<strong>The rank is not the number of generators.</strong> The rank counts only the free directions. \(\Z/6\) has rank \(0\),
+		and yet it needs a generator. (Matrices have a rank too, and that is a third number; see
+		<Ref to="foundations/linear-algebra" />.)
 	</p>
 	<p>
-		<strong>“Finitely generated” matters.</strong> A finitely generated torsion-free abelian group is free, <span class="nw">\(\cong \Z^r\).</span> Without
-		finite generation this fails: the rational numbers \(\Q\) under addition are torsion-free but have no basis.
+		<strong>“Finitely generated” matters.</strong> A finitely generated torsion-free abelian group is free, by the
+		classification. Without finite generation this fails. The rational numbers \(\Q\) under addition are torsion-free, but they have
+		no basis: in \(\Q\) every number can be halved, and an element of a basis never can.
 	</p>
 </Warning>
 
 <p>
-	Now the payoff. In Part III we will compute the first homology groups of some surfaces. Here, on trust, are the
-	answers, already in classified form:
+	What is all this for? In Part III we will compute the first homology groups of some shapes. Here, on trust, are the
+	answers, already in standard form. (The Klein bottle and the projective plane are surfaces that Part II will glue together.)
 </p>
 
 <div class="table-wrap">
@@ -983,29 +1118,23 @@
 </div>
 
 <p>
-	The rank will be called the <em>Betti number</em> <span class="nw">\(b_1\):</span> it counts independent loops that never bound anything, however many times you go around them. The
-	torsion is subtler. On the Klein bottle there is a loop that does not bound anything, but which, <em>travelled
-	twice</em>, does: an element of order two, which the rank does not count. That is the <span class="nw">\(\Z/2\),</span> the homological trace of the bottle’s
-	one-sidedness, and <Ref to="homology/computing" /> finds it by exactly the matrix steps of Figure 1.4.7.
+	The rank will be called the <em>Betti number</em> \(b_1\). It counts independent loops that never bound anything, however many
+	times you go around them. The torsion is subtler. On the Klein bottle there is a loop that does not bound anything, but which,
+	<em>travelled twice</em>, does: an element of order two, which the rank does not count. That is the \(\Z/2\). It is the trace that
+	the bottle’s one-sidedness leaves in homology, and <Ref to="homology/computing" /> finds it by the very matrix steps of Figure
+	1.4.7.
 </p>
 
 <History title="Why “torsion”?">
 	<p>
-		The word comes from topology, not algebra. Poincaré discovered torsion in 1900 <Cite k="poincare1900" /> and chose
-		the name because, as his translator John Stillwell explains, it occurs only in shapes “such as the Möbius band, that
-		are non-orientable and hence ‘twisted onto themselves’ in some way”. (For closed surfaces this is exactly right: a
-		surface has torsion in its first homology precisely when it cannot be oriented. The Möbius band itself has an edge,
-		and no torsion; glue a disc to that edge and you get the projective plane, which has. In higher dimensions torsion can
-		also appear in orientable shapes.) Stillwell continues: “When Emmy Noether built the Betti numbers and torsion
-		numbers into the homology groups in 1926, the word ‘torsion’ took up residence in algebra, much to the
-		mystification of group theory students who were not informed of its origin in topology” <Cite
-			k="stillwell-intro2010"
-		/>. (Noether’s talk was in January 1925; Stillwell’s date is that of the printed report.) Before Noether, Betti numbers and torsion coefficients were read off from tables of incidence numbers; after
-		her, they were invariants of groups. As Hatcher puts it, “It is a curious historical fact that homology was not
-		thought of originally as a sequence of groups, but rather as Betti numbers and torsion coefficients” <Cite
-			k="hatcher2002"
-			loc="p. 130"
-		/>.
+		Henri Poincaré gave torsion its name in 1900 <Cite k="poincare1900" />. He was not thinking of clocks. He was thinking of
+		shapes, and of surfaces that are twisted back onto themselves, as the Klein bottle and the projective plane are.
+		<Ref to="homology/computing" /> tells the story.
+	</p>
+	<p>
+		For Poincaré the entries \(d_1, \dots, d_k\) were just numbers, read off from a table. A quarter of a century later Emmy Noether,
+		whom you met in <Ref to="prelude/shape-of-a-question" />, pointed out that such numbers describe a <em>group</em>. That is how a
+		word about twisted surfaces came to live in algebra.
 	</p>
 </History>
 
@@ -1014,36 +1143,39 @@
 
 <p>
 	We end with a piece of bookkeeping that will become one of the main tools of Part III. Often several groups are linked
-	by a chain of homomorphisms,
+	in a row by homomorphisms,
 	\[ A \xrightarrow{\;f\;} B \xrightarrow{\;g\;} C , \]
-	and the question is how two subgroups of the middle group compare: the image of \(f\), everything \(f\) can reach,
-	and the kernel of \(g\), everything \(g\) sends to zero.
+	and we want to compare two subgroups of the middle group: the image of \(f\), everything that \(f\) can reach,
+	and the kernel of \(g\), everything that \(g\) sends to zero.
 </p>
 
 <Definition title="Exactness">
 	<p>
-		The sequence \(A \xrightarrow{f} B \xrightarrow{g} C\) is <dfn>exact</dfn> at \(B\) if <span class="nw">\(\im f = \ker g\).</span> A longer
+		The sequence \(A \xrightarrow{f} B \xrightarrow{g} C\) is <dfn>exact</dfn> at \(B\) if \(\im f = \ker g\). A longer
 		sequence \(\dots \to A_1 \to A_2 \to A_3 \to \dots\) is exact if it is exact at every group that has a map coming in
 		and a map going out.
 	</p>
 </Definition>
 
 <p>
-	Read it as: <em>what \(f\) produces is exactly what \(g\) kills</em>. Two things are packed into the equality.
-	First, <span class="nw">\(\im f \subseteq \ker g\):</span> everything \(f\) produces is killed by <span class="nw">\(g\),</span> or in other words \(g(f(a)) = 0\) for
-	all \(a\) — doing \(f\) and then \(g\) gives zero. Second, <span class="nw">\(\ker g \subseteq \im f\):</span> nothing else is killed by <span class="nw">\(g\).</span>
-	Two special cases are worth memorising (here \(0\) is the trivial group, and the maps to and from it are the only
-	possible ones):
+	Read it as: <em>what \(f\) reaches is what \(g\) kills</em>. Two things are packed into the equality.
+	First, \(\im f \subseteq \ker g\): everything that \(f\) reaches is killed by \(g\). In other words \(g(f(a)) = 0\) for
+	all \(a\); doing \(f\) and then \(g\) gives zero. Second, \(\ker g \subseteq \im f\): nothing else is killed by \(g\).
+</p>
+
+<p>
+	Two special cases are worth remembering. (Here \(0\) is the trivial group, and the maps to and from it are the only
+	possible ones.)
 </p>
 
 <ul>
 	<li>
-		\(0 \to A \xrightarrow{f} B\) is exact at \(A\) exactly when \(f\) is <Term t="injective">injective</Term>: the image
-		of the map from \(0\) is <span class="nw">\(\{0\}\),</span> so exactness says <span class="nw">\(\ker f = \{0\}\).</span>
+		\(0 \to A \xrightarrow{f} B\) is exact at \(A\) if and only if \(f\) is <Term t="injective">injective</Term>: the image
+		of the map from \(0\) is \(\{0\}\), so exactness says \(\ker f = \{0\}\).
 	</li>
 	<li>
-		\(B \xrightarrow{g} C \to 0\) is exact at \(C\) exactly when \(g\) is <Term t="surjective">surjective</Term>: the
-		map \(C \to 0\) kills everything, so exactness says <span class="nw">\(\im g = C\).</span>
+		\(B \xrightarrow{g} C \to 0\) is exact at \(C\) if and only if \(g\) is <Term t="surjective">surjective</Term>: the
+		map \(C \to 0\) kills everything, so exactness says \(\im g = C\).
 	</li>
 </ul>
 
@@ -1053,24 +1185,24 @@
 	<p>A <dfn>short exact sequence</dfn> is an exact sequence of the form</p>
 	\[ 0 \to A \xrightarrow{\;f\;} B \xrightarrow{\;g\;} C \to 0 . \]
 	<p>
-		Exactness at the three spots says: \(f\) is injective, <span class="nw">\(\im f = \ker g\),</span> and \(g\) is surjective.
+		Exactness at the three spots says: \(f\) is injective, \(\im f = \ker g\), and \(g\) is surjective.
 	</p>
 </Definition>
 
 <p>
-	By the First Isomorphism Theorem, <span class="nw">\(C \cong B/\ker g = B/f(A)\).</span> So a short exact sequence says: <em>\(B\) contains a
-	copy of <span class="nw">\(A\),</span> and collapsing that copy leaves \(C\)</em>. The fundamental example is
+	By the First Isomorphism Theorem, \(C \cong B/\ker g = B/f(A)\). So a short exact sequence says: <em>\(B\) contains a
+	copy of \(A\), and collapsing that copy leaves \(C\)</em>. The example to keep in mind is our clock:
 	\[ 0 \to \Z \xrightarrow{\;\times n\;} \Z \xrightarrow{\;\bmod n\;} \Z/n \to 0 . \]
-	Multiplying by \(n\) is injective (for <span class="nw">\(n \neq 0\));</span> its image is <span class="nw">\(n\Z\);</span> the kernel of reduction mod \(n\) is also
-	<span class="nw">\(n\Z\);</span> and reduction is surjective.
+	Multiplying by \(n\) is injective (for \(n \neq 0\)), and its image is \(n\Z\). The kernel of reduction mod \(n\) is also
+	\(n\Z\), and reduction is surjective.
 </p>
 
 <Figure num="1.4.8" title="A short exact sequence" hint="Change n">
 	<SesPicture />
 	{#snippet caption()}
 		\(0 \to \Z \xrightarrow{\times n} \Z \xrightarrow{\bmod n} \Z/n \to 0\). The teal arrows show multiplication by
-		<span class="nw">\(n\):</span> no two integers land together (injective), and what they reach, the multiples of <span class="nw">\(n\),</span> is exactly what the
-		gold arrows send to <span class="nw">\(0\).</span> Every point of \(\Z/n\) is reached (surjective).
+		\(n\): no two integers land together (injective). What they reach, the multiples of \(n\), is what the
+		gold arrows send to \(0\). Every point of \(\Z/n\) is reached (surjective).
 	{/snippet}
 </Figure>
 
@@ -1080,17 +1212,29 @@
 		0 \to \Z/2 \xrightarrow{\times 2} \Z/4 \xrightarrow{\bmod 2} \Z/2 \to 0 \\
 		0 \to \Z/2 \to \Z/2 \oplus \Z/2 \to \Z/2 \to 0
 	\end{gathered} \]
-	are exact (in the second, the maps are \(x \mapsto (x, 0)\) and <span class="nw">\((x, y) \mapsto y\)),</span> yet <span class="nw">\(\Z/4 \not\cong \Z/2
-	\oplus \Z/2\).</span> Knowing the two ends tells you the size of the middle, but not always its structure — a subtlety that
-	will matter when homology is assembled from pieces.
+	are exact (in the second, the maps are \(x \mapsto (x, 0)\) and \((x, y) \mapsto y\)), yet \(\Z/4 \not\cong \Z/2
+	\oplus \Z/2\). Knowing the two ends tells you the size of the middle, but not always its structure. Remember this when homology
+	is assembled from pieces.
 </p>
 
 <p>
-	The second sequence is the simplest kind: the middle is just the two ends side by side, \(B\cong A\oplus C\), with the obvious
-	maps. Such a sequence is said to <dfn>split</dfn>. If \(C\) is free abelian, every short exact sequence ending in \(C\) splits:
-	pick, for each basis element of \(C\), one element of \(B\) that \(g\) sends to it, and those choices define a copy of \(C\)
-	inside \(B\) next to \(f(A)\). The first sequence shows that \(\Z/2\), which is not free, can fail. Now turn the question round. Suppose
-	all we know about \(C\) is that every short exact sequence \(0 \to \Z \to B \to C \to 0\), beginning with the integers, splits. Must \(C\) be free?
+	The second sequence is of the simplest kind: the middle is the two ends side by side, \(B\cong A\oplus C\), with the obvious
+	maps. Such a sequence is said to <dfn>split</dfn>.
+</p>
+
+<p>
+	If \(C\) is free, every short exact sequence that ends in \(C\) splits. Here is why. For each basis element of \(C\) pick an
+	element of \(B\) that \(g\) sends to it. By the rule for homomorphisms on a basis, these choices give a homomorphism
+	\(s\colon C \to B\) with \(g(s(c)) = c\). Now every \(b\) in \(B\) falls into two parts,
+	\(b = s(g(b)) + \big(b - s(g(b))\big)\). The first lies in \(s(C)\), a copy of \(C\). The second is killed by \(g\), so it lies in
+	\(f(A)\), the copy of \(A\). And the two copies have only \(0\) in common, because \(g(s(c)) = 0\) means \(c = 0\).
+</p>
+
+<p>
+	A side trip, which you may skip: the first sequence shows that \(\Z/2\), which is not free, can fail. So turn the question round.
+	Suppose all we know about \(C\) is that every short exact sequence \(0 \to \Z \to B \to C \to 0\), beginning with the integers,
+	splits. Must \(C\) be free? If \(C\) is finitely generated, the answer is yes, and the homology of finite shapes gives us no other
+	groups. But what if it is not?
 </p>
 
 <Conjecture k="whitehead-problem">
@@ -1101,18 +1245,18 @@
 </Conjecture>
 
 <p>
-	Finally, what if a sequence is <em>not</em> exact? Suppose only that doing \(f\) and then \(g\) gives zero, so that
-	<span class="nw">\(\im f \subseteq \ker g\).</span> Then the quotient \(\ker g / \im f\) measures exactly how far the sequence is from being
-	exact: it is zero precisely when the sequence is exact. Try it.
+	Back on the main road, one question is left. What if a sequence is <em>not</em> exact? Suppose we know only that doing \(f\) and
+	then \(g\) gives zero, so that \(\im f \subseteq \ker g\). Then we can form the quotient \(\ker g / \im f\), and it measures how far
+	the sequence is from being exact: it is zero if and only if the sequence is exact. Try it.
 </p>
 
 <Figure num="1.4.9" title="Exact, or not?" hint="Choose n and the two multipliers">
 	<ExactnessExplorer />
 	{#snippet caption()}
-		Three copies of <span class="nw">\(\Z/n\),</span> joined by multiplication maps whose composite is zero. In the middle, the image of \(f\)
+		Three copies of \(\Z/n\), joined by multiplication maps, where doing both gives zero. In the middle, the image of \(f\)
 		is filled teal and the kernel of \(g\) is ringed. When every ringed dot is teal the sequence is exact. When some are
-		not (rose), the leftover \(\ker g / \im f\) is a nonzero group. Try \(n = 8\) with \(f = \times 4\) and <span class="nw">\(g = \times
-		2\),</span> then change \(g\) to <span class="nw">\(\times 4\).</span>
+		not (rose), the leftover \(\ker g / \im f\) is a nonzero group. Try \(n = 8\) with \(f = \times 4\) and \(g = \times
+		2\), then change \(g\) to \(\times 4\).
 	{/snippet}
 </Figure>
 
@@ -1120,53 +1264,60 @@
 	<p>
 		In <Ref to="homology/chains" /> the boundary maps will form a long sequence of homomorphisms
 		\(\dots \to C_2 \xrightarrow{\partial_2} C_1 \xrightarrow{\partial_1} C_0 \to 0\) in which doing two maps in a row
-		always gives zero (“the boundary of a boundary is zero”). So the image of each map lies inside the kernel of the
-		next — the boundaries lie inside the cycles. The homology group \(H_1 = \ker\partial_1 / \im\partial_2\) is exactly
-		the leftover of the last figure: it measures how far the sequence of chains is from being exact at <span class="nw">\(C_1\),</span>
-		and a hole in the shape shows itself as a failure of exactness.
+		always gives zero (“the boundary of a boundary is zero”). So the image of each map, the boundaries, lies inside the kernel of the
+		next, the cycles. The homology group \(H_1 = \ker\partial_1 / \im\partial_2\) is the leftover of the last figure. A hole in the
+		shape is a place where the sequence fails to be exact.
 	</p>
 </KeyIdea>
+
+<p>
+	You could read off the leftover in the last figure by counting dots. A real shape may have thousands of them. But twice in this
+	chapter a small table of whole numbers has done the counting for us: once by giving the area of a tile, and once by showing the name of a group on its diagonal. Such tables have a theory of their own, linear algebra, and it finds kernels and images without a single
+	picture. That is <Ref to="foundations/linear-algebra" />. It begins with a puzzle that fits in a pocket.
+</p>
 
 <!-- ─────────────────────────────────────────────────────────────────── -->
 <h2 id="exercises">Exercises</h2>
 
 <Exercise level={1} title="Cosets on a 12-hour clock">
 	<p>
-		List the cosets of the subgroup \(H = \{0, 4, 8\}\) of <span class="nw">\(\Z/12\).</span> How many are there? Which familiar group is
-		<span class="nw">\((\Z/12)/H\)?</span>
+		List the cosets of the subgroup \(H = \{0, 4, 8\}\) of \(\Z/12\). How many are there? Which familiar group is
+		\((\Z/12)/H\)?
 	</p>
 	{#snippet solution()}
 		<p>
-			There are four: <span class="nw">\(\{0, 4, 8\}\),</span> <span class="nw">\(\{1, 5, 9\}\),</span> <span class="nw">\(\{2, 6, 10\}\),</span> \(\{3, 7, 11\}\) — as Lagrange predicts, <span class="nw">\(12/3
-			= 4\).</span> The coset \(1 + H\) generates the quotient, since \(4 \cdot 1 = 4 \in H\) and no smaller positive multiple of \(1\)
-			lies in <span class="nw">\(H\);</span> so \((\Z/12)/H\) is cyclic of order four, <span class="nw">\(\cong \Z/4\).</span> (By the First Isomorphism Theorem, this is
-			also because reduction \(\Z/12 \to \Z/4\) is surjective with kernel <span class="nw">\(H\).)</span>
+			There are four: \(\{0, 4, 8\}\), \(\{1, 5, 9\}\), \(\{2, 6, 10\}\), \(\{3, 7, 11\}\). Lagrange predicts it: \(12/3
+			= 4\). The coset \(1 + H\) generates the quotient, since \(4 \cdot 1 = 4 \in H\) and no smaller positive multiple of \(1\)
+			lies in \(H\); so \((\Z/12)/H\) is cyclic of order four, \(\cong \Z/4\). (The First Isomorphism Theorem gives another
+			proof: reduction \(\Z/12 \to \Z/4\) is surjective with kernel \(H\).)
 		</p>
 	{/snippet}
 </Exercise>
 
 <Exercise level={1} title="Well defined or not?">
 	<p>
-		Is the rule <span class="nw">“\(a + 6\Z \mapsto\)</span> the parity of <span class="nw">\(a\)”</span> a well-defined function <span class="nw">\(\Z/6\Z \to \Z/2\)?</span> What about
-		<span class="nw">“\(a + 7\Z \mapsto\)</span> the parity of <span class="nw">\(a\)”</span> on <span class="nw">\(\Z/7\Z\)?</span>
+		Is the rule <span class="nw">“\(a + 6\Z \mapsto\)</span> the parity of \(a\)” a well-defined function \(\Z/6\Z \to \Z/2\)? What about
+		<span class="nw">“\(a + 7\Z \mapsto\)</span> the parity of \(a\)” on \(\Z/7\Z\)?
 	</p>
 	{#snippet hint()}
-		<p>Two representatives of the same coset differ by a multiple of \(6\) (respectively <span class="nw">\(7\)).</span> Can they have different parities?</p>
+		<p>Two representatives of the same coset differ by a multiple of \(6\) (respectively \(7\)). Can they have different parities?</p>
 	{/snippet}
 	{#snippet solution()}
 		<p>
-			On <span class="nw">\(\Z/6\Z\):</span> yes. Two representatives differ by a multiple of <span class="nw">\(6\),</span> which is even, so they have the same parity.
-			(It is the homomorphism \(\Z/6 \to \Z/2\) of reduction mod 2.) On <span class="nw">\(\Z/7\Z\):</span> no. The integers \(0\) and \(7\)
+			On \(\Z/6\Z\): yes. Two representatives differ by a multiple of \(6\), which is even, so they have the same parity.
+			(It is the homomorphism \(\Z/6 \to \Z/2\) of reduction mod 2.) On \(\Z/7\Z\): no. The integers \(0\) and \(7\)
 			represent the same coset, but \(0\) is even and \(7\) is odd, so the “rule” gives two different answers for one
-			element.
+			element. In the language of the
+			<a href="#prop-out-of-quotient">proposition on homomorphisms out of a quotient</a>: parity sends
+			all of \(6\Z\) to zero, but not all of \(7\Z\).
 		</p>
 	{/snippet}
 </Exercise>
 
 <Exercise level={2} title="Collapsing a steeper line">
 	<p>
-		Show that <span class="nw">\(\varphi\colon \Z^2 \to \Z\),</span> <span class="nw">\(\varphi(a, b) = 2a - b\),</span> is a homomorphism, find its kernel and image, and
-		conclude that <span class="nw">\(\Z^2/\langle (1, 2) \rangle \cong \Z\).</span>
+		Show that \(\varphi\colon \Z^2 \to \Z\), \(\varphi(a, b) = 2a - b\), is a homomorphism, find its kernel and image, and
+		conclude that \(\Z^2/\langle (1, 2) \rangle \cong \Z\).
 	</p>
 	{#snippet solution()}
 		<p>
@@ -1177,8 +1328,8 @@
 				&\qquad = (2a - b) + (2a' - b') ,
 			\end{aligned} \]
 			so it is a homomorphism. The
-			kernel consists of the pairs with <span class="nw">\(b = 2a\),</span> that is <span class="nw">\(\{(t, 2t)\} = \langle (1, 2) \rangle\).</span> The image is all of
-			<span class="nw">\(\Z\),</span> since <span class="nw">\(\varphi(0, -m) = m\).</span> By the First Isomorphism Theorem, <span class="nw">\(\Z^2/\langle (1, 2) \rangle \cong \Z\).</span>
+			kernel consists of the pairs with \(b = 2a\), that is \(\{(t, 2t)\} = \langle (1, 2) \rangle\). The image is all of
+			\(\Z\), since \(\varphi(0, -m) = m\). By the First Isomorphism Theorem, \(\Z^2/\langle (1, 2) \rangle \cong \Z\).
 		</p>
 	{/snippet}
 </Exercise>
@@ -1188,13 +1339,13 @@
 		Show that \(\Z^2/\langle (2, 2) \rangle \cong \Z \oplus \Z/2\). Which coset is a nonzero torsion element?
 	</p>
 	{#snippet hint()}
-		<p>Use the basis <span class="nw">\(e_1 = (1, 1)\),</span> \(e_2 = (0, 1)\) of <span class="nw">\(\Z^2\).</span> What is \((2, 2)\) in this basis?</p>
+		<p>Use the basis \(e_1 = (1, 1)\), \(e_2 = (0, 1)\) of \(\Z^2\). What is \((2, 2)\) in this basis?</p>
 	{/snippet}
 	{#snippet solution()}
 		<p>
-			\(\{(1, 1), (0, 1)\}\) is a basis: <span class="nw">\((p, q) = p\,(1, 1) + (q - p)\,(0, 1)\),</span> uniquely. In this basis the subgroup is
-			generated by <span class="nw">\((2, 2) = 2e_1 + 0e_2\).</span> So the quotient is \(\langle e_1, e_2 \mid 2e_1 = 0 \rangle \cong \Z/2 \oplus
-			\Z\). The torsion element is the coset of <span class="nw">\((1, 1)\):</span> it is not in <span class="nw">\(\langle (2, 2) \rangle\),</span> but twice it is.
+			\(\{(1, 1), (0, 1)\}\) is a basis: \((p, q) = p\,(1, 1) + (q - p)\,(0, 1)\), uniquely. In this basis the subgroup is
+			generated by \((2, 2) = 2e_1 + 0e_2\). So the quotient is \(\langle e_1, e_2 \mid 2e_1 = 0 \rangle \cong \Z/2 \oplus
+			\Z\). The torsion element is the coset of \((1, 1)\): it is not in \(\langle (2, 2) \rangle\), but twice it is.
 			(Check with the single relation column \((2, 2)\) in Figure 1.4.7, or with the
 			preset “(2,2), (4,4)” in Figure 1.4.3, where the second vector adds nothing new.)
 		</p>
@@ -1203,18 +1354,18 @@
 
 <Exercise level={2} title="Standard names">
 	<p>
-		(a) Is \(\Z/6 \oplus \Z/10\) cyclic? Write it in the standard form of the classification theorem. (b) The text lists
+		(a) Is \(\Z/6 \oplus \Z/10\) cyclic? Write it in the standard form of the classification theorem. (b) The chapter names
 		three abelian groups with eight elements. Tell them apart by counting their elements of order two.
 	</p>
 	{#snippet solution()}
 		<p>
-			(a) No: <span class="nw">\(\gcd(6, 10) = 2\),</span> so every element has order at most <span class="nw">\(\operatorname{lcm}(6, 10) = 30 < 60\).</span> Since
-			\(\Z/6 \cong \Z/2 \oplus \Z/3\) and <span class="nw">\(\Z/3 \oplus \Z/10 \cong \Z/30\),</span> the standard form is <span class="nw">\(\Z/2 \oplus \Z/30\).</span>
+			(a) No: \(\gcd(6, 10) = 2\), so every element has order at most \(\operatorname{lcm}(6, 10) = 30 < 60\). Since
+			\(\Z/6 \cong \Z/2 \oplus \Z/3\) and \(\Z/3 \oplus \Z/10 \cong \Z/30\), the standard form is \(\Z/2 \oplus \Z/30\).
 		</p>
 		<p>
 			(b) An element of order two is a nonzero
-			\(x\) with <span class="nw">\(2x = 0\).</span> In \(\Z/8\) there is one <span class="nw">(\(4\));</span> in \(\Z/2 \oplus \Z/4\) there are three <span class="nw">(\((1, 0)\),</span>
-			<span class="nw">\((0, 2)\),</span> <span class="nw">\((1, 2)\));</span> in \(\Z/2 \oplus \Z/2 \oplus \Z/2\) all seven nonzero elements. Since isomorphisms
+			\(x\) with \(2x = 0\). In \(\Z/8\) there is one <span class="nw">(\(4\));</span> in \(\Z/2 \oplus \Z/4\) there are three <span class="nw">(\((1, 0)\),</span>
+			\((0, 2)\), \((1, 2)\)); in \(\Z/2 \oplus \Z/2 \oplus \Z/2\) all seven nonzero elements. Since isomorphisms
 			preserve orders, the three groups are different.
 		</p>
 	{/snippet}
@@ -1222,10 +1373,10 @@
 
 <Exercise level={2} title="A boundary teaser">
 	<p>
-		A triangle has vertices \(v_0, v_1, v_2\) and edges \(a\) from \(v_0\) to <span class="nw">\(v_1\),</span> \(b\) from \(v_1\) to <span class="nw">\(v_2\),</span> and \(c\) from
+		A triangle has vertices \(v_0, v_1, v_2\) and edges \(a\) from \(v_0\) to \(v_1\), \(b\) from \(v_1\) to \(v_2\), and \(c\) from
 		\(v_0\) to \(v_2\) (as in Figure 1.4.6). Define a homomorphism \(\partial\) from \(\Z[a, b, c]\) to the free abelian group
 		on the vertices, \(\Z[v_0, v_1, v_2]\), by saying where each edge goes: an edge from \(p\) to \(q\) goes to \(q - p\)
-		(“end minus start”). Compute \(\partial(a + b - c)\) and <span class="nw">\(\partial(a + b)\).</span> What do the answers mean?
+		(“end minus start”). Compute \(\partial(a + b - c)\) and \(\partial(a + b)\). What do the answers mean?
 	</p>
 	{#snippet solution()}
 		<p>
@@ -1237,8 +1388,8 @@
 				&= v_2 - v_0 .
 			\end{aligned} \]
 			The walk \(a + b - c\) goes once around the
-			triangle and has no end and no start: its “boundary” is zero, so it lies in the kernel of <span class="nw">\(\partial\).</span> The walk
-			\(a + b\) starts at \(v_0\) and ends at <span class="nw">\(v_2\),</span> and its boundary records exactly that. This \(\partial\) is the
+			triangle and has no end and no start: its “boundary” is zero, so it lies in the kernel of \(\partial\). The walk
+			\(a + b\) starts at \(v_0\) and ends at \(v_2\), and its boundary records just that. This \(\partial\) is the
 			boundary map of <Ref to="homology/chains" />, and its kernel will be called the cycles.
 		</p>
 	{/snippet}
@@ -1248,18 +1399,18 @@
 	<p>
 		(a) Check that \(0 \to \Z \xrightarrow{\times 3} \Z \xrightarrow{\bmod 3} \Z/3 \to 0\) is exact at each of its three
 		inner spots. (b) Is \(\Z/8 \xrightarrow{\times 4} \Z/8 \xrightarrow{\times 4} \Z/8\) exact in the middle? If not,
-		compute <span class="nw">\(\ker / \im\).</span>
+		compute \(\ker / \im\).
 	</p>
 	{#snippet solution()}
 		<p>
-			(a) At the first <span class="nw">\(\Z\):</span> the kernel of \(\times 3\) is <span class="nw">\(\{0\}\),</span> the image of <span class="nw">\(0 \to \Z\).</span> In the middle: the
-			image of \(\times 3\) is <span class="nw">\(3\Z\),</span> and the kernel of reduction mod 3 is also <span class="nw">\(3\Z\).</span> At <span class="nw">\(\Z/3\):</span> reduction is
-			surjective, so its image is everything, which is the kernel of <span class="nw">\(\Z/3 \to 0\).</span>
+			(a) At the first \(\Z\): the kernel of \(\times 3\) is \(\{0\}\), the image of \(0 \to \Z\). In the middle: the
+			image of \(\times 3\) is \(3\Z\), and the kernel of reduction mod 3 is also \(3\Z\). At \(\Z/3\): reduction is
+			surjective, so its image is everything, which is the kernel of \(\Z/3 \to 0\).
 		</p>
 		<p>
-			(b) The composite is \(\times 16 = 0\) on <span class="nw">\(\Z/8\),</span> so <span class="nw">\(\im \subseteq \ker\).</span> The image of \(\times 4\) is <span class="nw">\(\{0,
-			4\}\);</span> the kernel of \(\times 4\) is <span class="nw">\(\{0, 2, 4, 6\}\).</span> They differ, so the sequence is not exact, and \(\ker/\im =
-			\{0, 2, 4, 6\}/\{0, 4\}\) has two elements: it is <span class="nw">\(\Z/2\).</span> (Check with Figure 1.4.9.)
+			(b) The composite is \(\times 16 = 0\) on \(\Z/8\), so \(\im \subseteq \ker\). The image of \(\times 4\) is \(\{0,
+			4\}\); the kernel of \(\times 4\) is \(\{0, 2, 4, 6\}\). They differ, so the sequence is not exact, and \(\ker/\im =
+			\{0, 2, 4, 6\}/\{0, 4\}\) has two elements: it is \(\Z/2\). (Check with Figure 1.4.9.)
 		</p>
 	{/snippet}
 </Exercise>
@@ -1269,14 +1420,14 @@
 		Identify the group \(\langle\, a, b, c \mid {a + b + c = 0},\ {2a + 2b = 0} \,\rangle\) in standard form.
 	</p>
 	{#snippet hint()}
-		<p>Use the first relation to eliminate <span class="nw">\(c\).</span></p>
+		<p>Use the first relation to eliminate \(c\).</p>
 	{/snippet}
 	{#snippet solution()}
 		<p>
-			The first relation says <span class="nw">\(c = -a - b\),</span> so the group is generated by \(a\) and \(b\) alone, subject to the remaining
-			relation <span class="nw">\(2a + 2b = 0\).</span> Change generators to \(a' = a + b\) and \(b\) (a basis of <span class="nw">\(\Z[a, b]\),</span> since <span class="nw">\(a = a' -
-			b\)).</span> The relation becomes <span class="nw">\(2a' = 0\),</span> with no condition on <span class="nw">\(b\).</span> So the group is <span class="nw">\(\Z/2 \oplus \Z\),</span> of rank
-			\(1\) with torsion <span class="nw">\(\Z/2\).</span> In Figure 1.4.7, the matrix with columns \((1, 1, 1)\) and \((2, 2, 0)\) has Smith
+			The first relation says \(c = -a - b\), so the group is generated by \(a\) and \(b\) alone, subject to the remaining
+			relation \(2a + 2b = 0\). Change generators to \(a' = a + b\) and \(b\) (a basis of \(\Z[a, b]\), since \(a = a' -
+			b\)). The relation becomes \(2a' = 0\), with no condition on \(b\). So the group is \(\Z/2 \oplus \Z\), of rank
+			\(1\) with torsion \(\Z/2\). In Figure 1.4.7, the matrix with columns \((1, 1, 1)\) and \((2, 2, 0)\) has Smith
 			normal form with diagonal entries \(1, 2\): the \(1\) contributes \(\Z/1 = 0\), so the group has the single invariant factor \(2\)
 			and one free generator.
 		</p>
@@ -1289,38 +1440,42 @@
 <Recap>
 	<ul>
 		<li>
-			A <strong>coset</strong> \(a + H\) is a shifted copy of a subgroup; \(a + H = b + H\) exactly when <span class="nw">\(a - b \in
-			H\).</span> The cosets partition \(G\) into pieces of equal size (<strong>Lagrange</strong>).
+			A <strong>coset</strong> \(a + H\) is a shifted copy of a subgroup; \(a + H = b + H\) if and only if \(a - b \in
+			H\). The cosets cut \(G\) into pieces of equal size (<strong>Lagrange</strong>).
 		</li>
 		<li>
-			The <strong>quotient group</strong> \(G/H\) has the cosets as its elements, each treated as one object, added
-			through representatives — which is well defined. It is \(G\) with \(H\) declared zero: \(\Z/n\Z\) is clock
+			The <strong>quotient group</strong> \(G/H\) has the cosets as its elements. We add them through representatives, and
+			this is well defined. It is \(G\) with \(H\) declared zero: \(\Z/n\Z\) is clock
 			arithmetic, \(\R/\Z\) is a circle, and \(\Z^2/H\) has \(|\det|\) elements when the determinant is not zero.
 		</li>
 		<li>
-			<strong>First Isomorphism Theorem:</strong> <span class="nw">\(G/\ker\varphi \cong \im\varphi\).</span> Collapse what \(\varphi\) cannot see,
+			<strong>First Isomorphism Theorem:</strong> \(G/\ker\varphi \cong \im\varphi\). Collapse what \(\varphi\) cannot see,
 			and what remains is what it reaches.
 		</li>
 		<li>
-			<strong>Direct sums</strong> put groups side by side; \(\Z/m \oplus \Z/n \cong \Z/mn\) exactly when <span class="nw">\(\gcd(m,n) =
-			1\).</span>
+			A homomorphism out of \(G/H\) is the same thing as a homomorphism out of \(G\) that sends \(H\) to zero.
 		</li>
 		<li>
-			A <strong>free abelian group</strong> \(\Z[S]\) consists of formal sums — inventories — of the symbols in <span class="nw">\(S\).</span>
-			Homomorphisms out of it are decided by where the basis goes. Chains will be formal sums of edges and triangles.
+			<strong>Direct sums</strong> put groups side by side; \(\Z/m \oplus \Z/n \cong \Z/mn\) if and only if \(\gcd(m,n) =
+			1\).
 		</li>
 		<li>
-			Groups can be <strong>presented</strong> by generators and relations; integer row and column operations
-			diagonalise the relation matrix (the Smith normal form) and reveal the group.
+			A <strong>free abelian group</strong> \(\Z[S]\) consists of formal sums of the symbols in \(S\): lists of pieces that can
+			be added, the third of the four ideas. A homomorphism out of it is decided by where the basis goes. Chains will be formal
+			sums of edges and triangles.
+		</li>
+		<li>
+			Groups can be <strong>presented</strong> by generators and relations. Integer row and column operations
+			bring the relation matrix to a diagonal form (the Smith normal form), and then you can read off the group.
 		</li>
 		<li>
 			<strong>Classification:</strong> every finitely generated abelian group is \(\Z^r \oplus \Z/d_1 \oplus \dots \oplus
-			\Z/d_k\) with <span class="nw">\(d_1 \mid \dots \mid d_k\).</span> The rank \(r\) will count holes; the <strong>torsion</strong> detects
+			\Z/d_k\) with \(d_1 \mid \dots \mid d_k\). The rank \(r\) will count holes; the <strong>torsion</strong> detects
 			twisting.
 		</li>
 		<li>
 			A sequence is <strong>exact</strong> where image equals kernel; short exact sequences \(0 \to A \to B \to C \to 0\)
-			say <span class="nw">\(C \cong B/A\).</span> Homology will measure the failure of exactness.
+			say that \(C\) is \(B\) with a copy of \(A\) collapsed. Homology will measure the failure of exactness.
 		</li>
 	</ul>
 </Recap>

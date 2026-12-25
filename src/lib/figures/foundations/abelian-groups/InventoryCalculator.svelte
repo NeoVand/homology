@@ -37,7 +37,7 @@
 		const times = Math.abs(k);
 		return t(
 			`${times === 1 ? 'once' : `${times} times`}${k < 0 ? ' backwards' : ''} around the triangle`,
-			`${times === 1 ? 'یک' : num(times)} دور گرد مثلث${k < 0 ? '، رو به عقب' : ''}`
+			`${times === 1 ? 'یک' : num(times)} بار دورِ مثلث${k < 0 ? '، برعکس' : ''}`
 		);
 	}
 
@@ -67,8 +67,8 @@
 
 	const presets: { en: string; fa: string; X: Vec; Y: Vec; op: '+' | '-' }[] = [
 		{ en: '(2a − b + 3c) + (a + b − 3c)', fa: isolateMath('(2a − b + 3c) + (a + b − 3c)'), X: [2, -1, 3], Y: [1, 1, -3], op: '+' },
-		{ en: 'around the triangle', fa: 'یک دور گرد مثلث', X: [1, 0, 0], Y: [0, 1, -1], op: '+' },
-		{ en: 'everything cancels', fa: 'همه‌چیز خط می‌خورد', X: [1, 2, -1], Y: [1, 2, -1], op: '-' }
+		{ en: 'around the triangle', fa: 'یک بار دورِ مثلث', X: [1, 0, 0], Y: [0, 1, -1], op: '+' },
+		{ en: 'everything cancels', fa: 'همه‌چیز حذف می‌شود', X: [1, 2, -1], Y: [1, 2, -1], op: '-' }
 	];
 </script>
 
@@ -126,8 +126,8 @@
 
 <div class="inv">
 	<div class="box">
-		<div class="ptitle ui">{t('first inventory', 'سیاههٔ اول')}</div>
-		{@render tri('x', X, t('first inventory', 'سیاههٔ اول'), false)}
+		<div class="ptitle ui">{t('first inventory', 'فهرست اول')}</div>
+		{@render tri('x', X, t('first inventory', 'فهرست اول'), false)}
 		<div class="expr"><TeX tex={texOf(X)} /></div>
 		{@render stepper('X', X)}
 	</div>
@@ -142,8 +142,8 @@
 		/>
 	</div>
 	<div class="box">
-		<div class="ptitle ui">{t('second inventory', 'سیاههٔ دوم')}</div>
-		{@render tri('y', Y, t('second inventory', 'سیاههٔ دوم'), false)}
+		<div class="ptitle ui">{t('second inventory', 'فهرست دوم')}</div>
+		{@render tri('y', Y, t('second inventory', 'فهرست دوم'), false)}
 		<div class="expr"><TeX tex={texOf(Y)} /></div>
 		{@render stepper('Y', Y)}
 	</div>

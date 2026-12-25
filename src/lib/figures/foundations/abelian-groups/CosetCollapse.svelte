@@ -108,7 +108,7 @@
 <div class="cc" bind:clientWidth={cw}>
 	<Svg viewBox="0 0 {W} {H}" maxHeight={360} label={t(
 			'The integers coloured by coset of nZ, sorted into rows and collapsed into the n elements of Z/nZ',
-			isolateMath('عددهای صحیح که بر پایهٔ هم‌دستهٔ nZ رنگ شده‌اند، در سطرها مرتب می‌شوند و هر سطر به یکی از n عضوِ Z/nZ فشرده می‌شود')
+			isolateMath('عددهای صحیح به رنگ هم‌دسته‌شان نسبت به nZ؛ در سطرها مرتب می‌شوند و بعد هر سطر یک نقطه می‌شود، یعنی یکی از n عضوِ Z/nZ')
 		)}>
 		<defs>
 			<radialGradient id="cc-glow" cx="50%" cy="50%" r="50%">
@@ -247,10 +247,10 @@
 			<span class="dim">
 				{#if isFa()}
 					{#if stage === 2}
-						روی دو تا از نقطه‌های \(\Z/n\Z\) بزنید تا با هم جمع شوند.
+						روی دو نقطه از \(\Z/n\Z\) بزنید تا جمعشان را ببینید.
 					{:else}
-						{#if stage === 0}طلایی: زیرگروهِ <TeX tex={`${n}\\mathbb{Z}`} />.{/if}
-						روی یک عدد صحیح بزنید تا \(a\) شود و روی یکی دیگر تا \(b\) شود.
+						{#if stage === 0}طلایی‌ها زیرگروهِ <TeX tex={`${n}\\mathbb{Z}`} /> هستند.{/if}
+						روی یک عدد بزنید تا \(a\) باشد، بعد روی یکی دیگر تا \(b\) باشد.
 					{/if}
 				{:else if stage === 2}
 					Tap two of the dots of \(\Z/n\Z\) to add them.
@@ -268,13 +268,13 @@
 				<span class="sumline"
 					><TeX tex={`${bracketed(mod(a, n))} + ${bracketed(mod(b, n))} = ${cosetTeX(mod(sum, n))}`} /></span
 				>
-				<span class="dim">{t('computed with the representatives', 'با نماینده‌های')} <TeX tex={`${a}`} /> {t('and', 'و')} <TeX tex={`${b}`} />: <TeX class="nb" tex={sumTeX} /></span>
+				<span class="dim">{t('computed with the representatives', 'حسابش با نماینده‌های')} <TeX tex={`${a}`} /> {t('and', 'و')} <TeX tex={`${b}`} />: <TeX class="nb" tex={sumTeX} /></span>
 			{:else}
 				<span class="sumline"><TeX tex={`a + b = ${sumTeX} \\in ${cosetTeX(mod(sum, n))}`} /></span>
 				<span class="dim">
 					{stage === 0
-						? t('Pick other integers of the same two colours: the answer’s colour never changes.', 'از همین دو رنگ عددهای دیگری بردارید: رنگ جواب هرگز عوض نمی‌شود.')
-						: t('Pick other representatives of the same two rows: the answer’s row never changes.', 'از همین دو سطر نماینده‌های دیگری بردارید: سطر جواب هرگز عوض نمی‌شود.')}
+						? t('Pick other integers of the same two colours: the answer’s colour never changes.', 'از همین دو رنگ عددهای دیگری بردارید: رنگِ جواب همان می‌ماند.')
+						: t('Pick other representatives of the same two rows: the answer’s row never changes.', 'از همین دو سطر نماینده‌های دیگری بردارید: سطرِ جواب همان می‌ماند.')}
 				</span>
 			{/if}
 		{/if}
@@ -284,9 +284,9 @@
 	<Segmented
 		bind:value={stage}
 		options={[
-			{ value: 0, label: narrow ? t('1 · Line', '۱ · محور') : t('1 · Number line', '۱ · محور عددها') },
-			{ value: 1, label: narrow ? t('2 · Cosets', '۲ · هم‌دسته') : t('2 · Sort into cosets', '۲ · مرتب کردن در هم‌دسته‌ها') },
-			{ value: 2, label: t('3 · Collapse', '۳ · فشردن') }
+			{ value: 0, label: narrow ? t('1 · Line', '۱ · خط') : t('1 · Number line', '۱ · خط عددها') },
+			{ value: 1, label: narrow ? t('2 · Cosets', '۲ · هم‌دسته‌ها') : t('2 · Sort into cosets', '۲ · هر هم‌دسته در یک سطر') },
+			{ value: 2, label: t('3 · Collapse', '۳ · یک نقطه') }
 		]}
 		label={t('Stage', 'مرحله')}
 	/>

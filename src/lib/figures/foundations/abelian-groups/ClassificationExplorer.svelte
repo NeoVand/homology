@@ -54,13 +54,13 @@
 	});
 
 	const presets: { en: string; fa?: string; tex?: string; A: Matrix }[] = [
-		{ en: 'the lattice example', fa: 'مثال شبکه', A: [[2, 1], [1, 2]] },
+		{ en: 'the lattice example', fa: 'همان مثالِ شبکه', A: [[2, 1], [1, 2]] },
 		{ en: 'Klein bottle, H₁', fa: isolateMath('بطری کلاین، H₁'), A: [[2], [0]] },
 		{ en: 'torus, H₁', fa: isolateMath('چنبره، H₁'), A: [[0], [0]] },
 		{ en: 'projective plane, H₁', fa: isolateMath('صفحهٔ تصویری، H₁'), A: [[2]] },
 		{ en: 'ℤ/4 ⊕ ℤ/6', tex: '\\mathbb{Z}/4 \\oplus \\mathbb{Z}/6', A: [[4, 0], [0, 6]] },
 		{ en: 'ℤ/12 ⊕ ℤ/18', tex: '\\mathbb{Z}/12 \\oplus \\mathbb{Z}/18', A: [[12, 0], [0, 18]] },
-		{ en: 'a 3 × 3 example', fa: 'یک مثال ۳ در ۳', A: [[2, 4, 4], [-6, 6, 12], [10, -4, -16]] }
+		{ en: 'a 3 × 3 example', fa: 'یک مثالِ ۳ در ۳', A: [[2, 4, 4], [-6, 6, 12], [10, -4, -16]] }
 	];
 </script>
 
@@ -92,7 +92,7 @@
 						type="number"
 						inputmode="numeric"
 						value={val}
-						aria-label={t(`coefficient of ${gens[i]} in relation ${j + 1}`, `ضریب ${gens[i]} در رابطهٔ ${num(j + 1)}`)}
+						aria-label={t(`coefficient of ${gens[i]} in relation ${j + 1}`, `ضریبِ ${gens[i]} در رابطهٔ ${num(j + 1)}`)}
 						oninput={(e) => setEntry(i, j, (e.currentTarget as HTMLInputElement).value)}
 					/>
 				{/each}
@@ -120,11 +120,11 @@
 		<div class="result">
 			<div class="diag ui">
 				{t('nonzero diagonal entries:', 'درایه‌های ناصفرِ قطر:')} {#if res.diag.length}<TeX tex={res.diag.join(',\\ ')} />{:else}{t('none', 'هیچ')}{/if}
-				{#if res.diag.some((d) => d === 1)}<span class="dim">{t('(each 1 contributes nothing)', '(هر ۱ سهمی در گروه ندارد)')}</span>{/if}
+				{#if res.diag.some((d) => d === 1)}<span class="dim">{t('(each 1 contributes nothing)', '(از هر ۱ هیچ چیزی نمی‌آید)')}</span>{/if}
 			</div>
 			<div class="grp"><TeX tex={`\\cong\\; ${groupTeX(free, torsion)}`} /></div>
 			<div class="facts ui">
-				<span>{t('rank (free part):', 'رتبه (بخش آزاد):')} <b>{num(free)}</b></span>
+				<span>{t('rank (free part):', 'رتبه (قسمت آزاد):')} <b>{num(free)}</b></span>
 				<span>{t('torsion:', 'تاب:')} <TeX tex={torsion.length ? torsion.map((d) => `\\mathbb{Z}/${d}`).join(' \\oplus ') : '0'} /></span>
 				{#if torsion.length}<span>{t(`torsion has ${order} elements`, `زیرگروه تاب ${num(order)} عضو دارد`)}</span>{/if}
 			</div>

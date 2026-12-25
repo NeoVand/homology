@@ -49,7 +49,7 @@
 {/snippet}
 
 <div class="ex" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 {W} 296" maxHeight={380} label={t('Three copies of Z/n connected by multiplication maps; the image of the first map and the kernel of the second are highlighted in the middle copy', isolateMath('سه رونوشت از Z/n که نگاشت‌های ضرب آن‌ها را به هم وصل می‌کنند؛ نگارهٔ نگاشت اول و هستهٔ نگاشت دوم در رونوشت میانی مشخص شده‌اند'))}>
+	<Svg viewBox="0 0 {W} 296" maxHeight={380} label={t('Three copies of Z/n connected by multiplication maps; the image of the first map and the kernel of the second are highlighted in the middle copy', isolateMath('سه نسخه از Z/n که با نگاشتِ ضرب به هم وصل‌اند؛ در نسخهٔ وسط، نگارهٔ نگاشت اول و هستهٔ نگاشت دوم مشخص شده‌اند'))}>
 		<text x="6" y={yA + 4} class="rowlbl">A</text>
 		<text x="6" y={yB + 4} class="rowlbl">B</text>
 		<text x="6" y={yC + 4} class="rowlbl">C</text>
@@ -105,14 +105,14 @@
 				{#if exact}
 					<TeX tex={'\\im f = \\ker g'} />: دنباله در <TeX tex="B" /> <b>دقیق</b> است.
 				{:else}
-					دقیق نیست: عضوهای صورتی را <TeX tex="g" /> به صفر می‌برد، ولی <TeX tex="f" /> به آن‌ها نمی‌رسد. آنچه می‌ماند
-					<TeX tex={`\\ker g / \\im f \\cong \\mathbb{Z}/${q}`} /> است: نخستین نگاه به همولوژی.
+					دقیق نیست: عضوهای صورتی را <TeX tex="g" /> صفر می‌کند، ولی <TeX tex="f" /> به آن‌ها نمی‌رسد. چیزی که زیاد می‌آید
+					<TeX tex={`\\ker g / \\im f \\cong \\mathbb{Z}/${q}`} /> است، و این اولین نگاهِ ما به همولوژی است.
 				{/if}
 			{:else if exact}
 				<TeX tex={'\\im f = \\ker g'} />: the sequence is <b>exact</b> at <TeX tex="B" />.
 			{:else}
-				Not exact: the rose elements are killed by <TeX tex="g" /> but not produced by <TeX tex="f" />. What is left over is
-				<TeX tex={`\\ker g / \\im f \\cong \\mathbb{Z}/${q}`} /> — a first glimpse of homology.
+				Not exact: the rose elements are killed by <TeX tex="g" /> but not reached by <TeX tex="f" />. What is left over is
+				<TeX tex={`\\ker g / \\im f \\cong \\mathbb{Z}/${q}`} />, a first glimpse of homology.
 			{/if}
 		</div>
 	</div>
@@ -138,7 +138,7 @@
 				class="kb"
 				class:on={x === b}
 				disabled={!validB(a, x)}
-				title={validB(a, x) ? '' : t(`g∘f would not be zero: ${a}·${x} is not 0 in ℤ/${n}`, isolateMath(`آن‌وقت g∘f صفر نمی‌شد: ${a}·${x} در ℤ/${n} صفر نیست`))}
+				title={validB(a, x) ? '' : t(`g∘f would not be zero: ${a}·${x} is not 0 in ℤ/${n}`, isolateMath(`آن‌وقت g∘f صفر نمی‌شود: ${a}·${x} در ℤ/${n} صفر نیست`))}
 				onclick={() => (b = x)}>{x}</button
 			>
 		{/each}

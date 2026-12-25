@@ -6,7 +6,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'coset',
 		term: 'Coset',
-		def: 'A shifted copy \\(a + H = \\{a + h : h \\in H\\}\\) of a subgroup \\(H\\). Two cosets are either equal or disjoint, and \\(a + H = b + H\\) exactly when \\(a - b \\in H\\). The cosets of \\(3\\Z\\) in \\(\\Z\\) are \\(3\\Z\\), \\(1 + 3\\Z\\) and \\(2 + 3\\Z\\).',
+		def: 'A shifted copy \\(a + H = \\{a + h : h \\in H\\}\\) of a subgroup \\(H\\). Two cosets are either equal or have nothing in common, and \\(a + H = b + H\\) if and only if \\(a - b \\in H\\). The cosets of \\(3\\Z\\) in \\(\\Z\\) are \\(3\\Z\\), \\(1 + 3\\Z\\) and \\(2 + 3\\Z\\).',
 		chapter,
 		anchor: 'def-coset',
 		see: ['quotient-group', 'index-of-a-subgroup']
@@ -22,7 +22,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'lagranges-theorem',
 		term: 'Lagrange’s theorem',
-		def: 'In a finite group the size of every subgroup divides the size of the group, because the cosets cut the group into pieces of equal size. In particular the order of every element divides \\(|G|\\).',
+		def: 'In a finite group the size of every subgroup divides the size of the group, because the cosets cut the group into pieces of equal size. So the order of every element divides \\(|G|\\) too.',
 		chapter,
 		anchor: 'lagrange',
 		see: ['coset', 'index-of-a-subgroup']
@@ -30,7 +30,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'quotient-group',
 		term: 'Quotient group',
-		def: '\\(G/H\\) (“\\(G\\) mod \\(H\\)”): the cosets of \\(H\\), each treated as a single element, added by \\((a + H) + (b + H) = (a + b) + H\\). It is \\(G\\) with every element of \\(H\\) declared to be zero. Homology groups are quotient groups.',
+		def: '\\(G/H\\) (“\\(G\\) mod \\(H\\)”): the cosets of \\(H\\), each treated as a single element, added by \\((a + H) + (b + H) = (a + b) + H\\). It is \\(G\\) with every element of \\(H\\) declared to be zero. A homomorphism out of \\(G/H\\) is the same thing as a homomorphism out of \\(G\\) that sends \\(H\\) to zero. Homology groups are quotient groups.',
 		chapter,
 		anchor: 'def-quotient',
 		see: ['coset', 'quotient-homomorphism']
@@ -38,7 +38,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'quotient-homomorphism',
 		term: 'Quotient homomorphism',
-		def: 'The map \\(q\\colon G \\to G/H\\), \\(a \\mapsto a + H\\), sending each element to its coset. It is surjective and its kernel is exactly \\(H\\).',
+		def: 'The map \\(q\\colon G \\to G/H\\), \\(a \\mapsto a + H\\), sending each element to its coset. It is surjective and its kernel is \\(H\\).',
 		chapter,
 		anchor: 'def-quotient',
 		see: ['quotient-group', 'kernel']
@@ -46,7 +46,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'circle-group',
 		term: 'The circle ℝ/ℤ',
-		def: 'The real numbers modulo the integers: numbers that differ by a whole number are identified. Wrapping the real line around a circle of circumference 1 shows that \\(\\R/\\Z\\) is a circle; adding cosets adds angles.',
+		def: 'The real numbers modulo the integers: numbers that differ by a whole number count as the same. Wrapping the real line around a circle of circumference 1 shows that \\(\\R/\\Z\\) is a circle; adding cosets adds angles.',
 		chapter,
 		anchor: 'circle',
 		see: ['quotient-group']
@@ -62,7 +62,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'fundamental-domain',
 		term: 'Fundamental domain',
-		def: 'For a sublattice spanned by \\(v\\) and \\(w\\), the half-open parallelogram \\(\\{sv + tw : 0 \\le s, t < 1\\}\\). It contains exactly one point of each coset, so the number of cosets is its area \\(|\\det(v\\ w)|\\).',
+		def: 'For a sublattice spanned by \\(v\\) and \\(w\\), the half-open parallelogram \\(\\{sv + tw : 0 \\le s, t < 1\\}\\). It contains one point of each coset, so the number of cosets is its area \\(|\\det(v\\ w)|\\).',
 		chapter,
 		anchor: 'lattice-quotients',
 		see: ['integer-lattice', 'coset']
@@ -70,7 +70,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'first-isomorphism-theorem',
 		term: 'First Isomorphism Theorem',
-		def: 'For a homomorphism \\(\\varphi\\colon G \\to H\\), the rule \\(a + \\ker\\varphi \\mapsto \\varphi(a)\\) is a well-defined isomorphism \\(G/\\ker\\varphi \\cong \\im\\varphi\\): collapse what \\(\\varphi\\) cannot see, and what remains is exactly what it reaches.',
+		def: 'For a homomorphism \\(\\varphi\\colon G \\to H\\), the rule \\(a + \\ker\\varphi \\mapsto \\varphi(a)\\) is a well-defined isomorphism \\(G/\\ker\\varphi \\cong \\im\\varphi\\): collapse what \\(\\varphi\\) cannot see, and what remains is what it reaches.',
 		chapter,
 		anchor: 'first-isomorphism',
 		see: ['quotient-group', 'kernel']
@@ -86,7 +86,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'chinese-remainder-theorem',
 		term: 'Chinese remainder theorem',
-		def: '\\(\\Z/m \\oplus \\Z/n \\cong \\Z/mn\\) exactly when \\(\\gcd(m, n) = 1\\). For example \\(\\Z/2 \\oplus \\Z/3 \\cong \\Z/6\\), but \\(\\Z/2 \\oplus \\Z/2\\) is not \\(\\Z/4\\).',
+		def: '\\(\\Z/m \\oplus \\Z/n \\cong \\Z/mn\\) if and only if \\(\\gcd(m, n) = 1\\). For example \\(\\Z/2 \\oplus \\Z/3 \\cong \\Z/6\\), but \\(\\Z/2 \\oplus \\Z/2\\) is not \\(\\Z/4\\).',
 		chapter,
 		anchor: 'crt',
 		see: ['direct-sum', 'cyclic-group']
@@ -94,7 +94,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'formal-sum',
 		term: 'Formal sum',
-		def: 'An integer combination of named pieces, such as \\(2a - b + 3c\\), kept as an inventory rather than evaluated. Formal sums are added coefficient by coefficient. Chains in homology are formal sums of edges, triangles, and so on.',
+		def: 'An integer combination of named pieces, such as \\(2a - b + 3c\\), kept as an inventory; nobody works it out. Formal sums are added coefficient by coefficient. Chains in homology are formal sums of edges, triangles, and so on.',
 		chapter,
 		anchor: 'free-abelian-groups',
 		see: ['free-abelian-group']
@@ -126,7 +126,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'extension-by-linearity',
 		term: 'Defining a map on a basis',
-		def: 'A homomorphism out of a free abelian group can be defined by choosing, freely, where each basis element goes; it then extends uniquely: \\(\\varphi(\\sum n_s s) = \\sum n_s \\varphi(s)\\). The boundary map of homology is defined this way.',
+		def: 'A homomorphism out of a free abelian group can be defined by choosing where each basis element goes, in any way you like. The rest is then forced: \\(\\varphi(\\sum n_s s) = \\sum n_s \\varphi(s)\\). The boundary map of homology is defined this way.',
 		chapter,
 		anchor: 'linearity',
 		see: ['free-abelian-group', 'homomorphism']
@@ -134,7 +134,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'presentation',
 		term: 'Presentation (generators and relations)',
-		def: '\\(\\langle a, b, \\dots \\mid \\text{relations} \\rangle\\): the abelian group generated by the given symbols subject only to the given relations (and their consequences). It is the free abelian group on the generators modulo the subgroup generated by the relations.',
+		def: '\\(\\langle a, b, \\dots \\mid \\text{relations} \\rangle\\): the abelian group generated by the given symbols subject only to the given relations and what follows from them. It is the free abelian group on the generators modulo the subgroup generated by the relations.',
 		chapter,
 		anchor: 'presentations',
 		see: ['relation-matrix', 'quotient-group']
@@ -142,7 +142,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'relation-matrix',
 		term: 'Relation matrix',
-		def: 'The integer matrix of a presentation, with one row per generator and one column per relation. The group it presents is \\(\\Z^m\\) modulo the span of its columns; integer row and column operations do not change the group.',
+		def: 'The integer matrix of a presentation, with one row for each generator and one column for each relation. The group it presents is \\(\\Z^m\\) modulo the span of its columns; integer row and column operations do not change the group.',
 		chapter,
 		anchor: 'presentations',
 		see: ['presentation', 'invariant-factors']
@@ -150,7 +150,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'invariant-factors',
 		term: 'Invariant factors',
-		def: 'For a group, the numbers \\(d_1 \\mid d_2 \\mid \\dots \\mid d_k\\), each at least \\(2\\), in \\(G \\cong \\Z^r \\oplus \\Z/d_1 \\oplus \\dots \\oplus \\Z/d_k\\). For an integer matrix, the nonzero diagonal entries of its Smith normal form (Chapter 1.5); entries equal to \\(1\\) contribute \\(\\Z/1 = 0\\), and the others are the invariant factors of the cokernel.',
+		def: 'For a group, the numbers \\(d_1 \\mid d_2 \\mid \\dots \\mid d_k\\), each at least \\(2\\), in \\(G \\cong \\Z^r \\oplus \\Z/d_1 \\oplus \\dots \\oplus \\Z/d_k\\). For an integer matrix, the nonzero diagonal entries of its Smith normal form (Chapter 1.5); entries equal to \\(1\\) contribute \\(\\Z/1 = 0\\), and the others are the invariant factors of the group that the matrix presents.',
 		chapter,
 		anchor: 'classification',
 		see: ['classification-of-abelian-groups', 'relation-matrix']
@@ -198,7 +198,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'exact-sequence',
 		term: 'Exact sequence',
-		def: 'A chain of homomorphisms \\(\\dots \\to A \\xto{f} B \\xto{g} C \\to \\dots\\) in which, at every inner group, the image of the incoming map equals the kernel of the outgoing one: what \\(f\\) produces is exactly what \\(g\\) kills.',
+		def: 'Homomorphisms in a row, \\(\\dots \\to A \\xto{f} B \\xto{g} C \\to \\dots\\), such that at every inner group the image of the incoming map equals the kernel of the outgoing one: what \\(f\\) reaches is what \\(g\\) kills.',
 		chapter,
 		anchor: 'exact-sequences',
 		see: ['short-exact-sequence', 'kernel']

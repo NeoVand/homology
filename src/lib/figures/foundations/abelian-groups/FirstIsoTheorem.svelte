@@ -75,15 +75,15 @@
 
 	const labels = $derived([
 		t('The homomorphism', 'خودِ هم‌ریختی'),
-		t('Colour by image', 'رنگ کردن بر پایهٔ نگاره'),
-		t('Pile up the cosets', 'روی هم چیدن هم‌دسته‌ها'),
-		t('Collapse each pile', 'فشردن هر ستون'),
-		t('A one-to-one match', 'تناظر یک‌به‌یک')
+		t('Colour by image', 'رنگ، از روی نگاره'),
+		t('Pile up the cosets', 'هم‌دسته‌ها روی هم'),
+		t('Collapse each pile', 'هر ستون یک نقطه'),
+		t('A one-to-one match', 'نقطه به نقطه')
 	]);
 </script>
 
 <div class="fit" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 {W} 352" maxHeight={430} label={t('The First Isomorphism Theorem: cosets of the kernel collapse to points that match the image one-to-one', 'قضیهٔ اول یک‌ریختی: هم‌دسته‌های هسته به نقطه‌هایی فشرده می‌شوند که با نگاره تناظر یک‌به‌یک دارند')}>
+	<Svg viewBox="0 0 {W} 352" maxHeight={430} label={t('The First Isomorphism Theorem: cosets of the kernel collapse to points that match the image one-to-one', 'قضیهٔ اول یک‌ریختی: هر هم‌دستهٔ هسته یک نقطه می‌شود و این نقطه‌ها یکی‌یکی با نقطه‌های نگاره جفت می‌شوند')}>
 		<text x="6" y="12" class="rowlbl">{t('domain ℤ/12', isolateMath('دامنه: ℤ/12'))}</text>
 		<text x="6" y={yTok - 54} class="rowlbl" opacity={Math.min(1, Math.max(0, (sv - 2.5) * 2))}>{t('quotient', 'خارج‌قسمت')}</text>
 		<text x="6" y={yCod + 46} class="rowlbl">{t('target ℤ/12', isolateMath('هم‌دامنه: ℤ/12'))}</text>
@@ -191,14 +191,14 @@
 			<TeX tex={`\\varphi\\colon \\mathbb{Z}/12 \\to \\mathbb{Z}/12, \\qquad \\varphi(x) = ${k}x`} />
 		{:else if isFa()}
 			{#if step === 1}
-				هم‌رنگ یعنی با نگارهٔ یکسان. طلایی هسته است: <TeX tex={`\\ker\\varphi = ${setTeX(ker)}`} />.
+				هم‌رنگ یعنی به یک جا می‌روند. طلایی‌ها هسته‌اند: <TeX tex={`\\ker\\varphi = ${setTeX(ker)}`} />.
 			{:else if step === 2}
-				تفاوتِ عضوهایی که نگارهٔ یکسان دارند عضوی از هسته است، پس با هم یک هم‌دستهٔ <TeX tex={'x + \\ker\\varphi'} /> می‌سازند.
-				اینجا {num(img.length)} هم‌دسته داریم، هر یک با {num(g)} عضو.
+				تفاضلِ دو عضوی که به یک جا می‌روند در هسته است، پس این‌ها با هم یک هم‌دسته‌اند: <TeX tex={'x + \\ker\\varphi'} />.
+				{num(img.length)} هم‌دسته داریم، هر کدام با {num(g)} عضو.
 			{:else if step === 3}
-				هر هم‌دسته را به یک نقطه بفشارید: این {num(img.length)} نقطه گروه خارج‌قسمتیِ <TeX tex={'(\\mathbb{Z}/12)/\\ker\\varphi'} /> است.
+				هر هم‌دسته را یک نقطه کنید: این {num(img.length)} نقطه گروه خارج‌قسمتیِ <TeX tex={'(\\mathbb{Z}/12)/\\ker\\varphi'} /> هستند.
 			{:else}
-				حالا هر نقطه به جایی <em>متفاوت</em> می‌رود و به همهٔ نقطه‌های <TeX tex={`\\im\\varphi = ${setTeX(img)}`} /> هم می‌رسیم:
+				حالا هر نقطه جای <em>خودش</em> را دارد، و به همهٔ <TeX tex={`\\im\\varphi = ${setTeX(img)}`} /> هم می‌رسیم:
 				<span class="res"><TeX tex={`(\\mathbb{Z}/12)/\\ker\\varphi \\;\\cong\\; \\im\\varphi \\;\\cong\\; \\mathbb{Z}/${img.length}`} /></span>
 			{/if}
 		{:else if step === 1}
