@@ -62,11 +62,20 @@ export function scatter(geo: THREE.BufferGeometry, count: number, rand: () => nu
 export const spectrumGLSL = /* glsl */ `
 	vec3 spectrum(float t) {
 		float x = fract(t) * 5.0;
+		#ifdef DAY
+		// ground deeper, to be laid on paper
+		vec3 teal = vec3(0.04, 0.53, 0.5);
+		vec3 blue = vec3(0.14, 0.41, 0.86);
+		vec3 violet = vec3(0.41, 0.3, 0.88);
+		vec3 rose = vec3(0.82, 0.2, 0.48);
+		vec3 gold = vec3(0.76, 0.51, 0.06);
+		#else
 		vec3 teal = vec3(0.37, 0.84, 0.81);
 		vec3 blue = vec3(0.42, 0.62, 1.0);
 		vec3 violet = vec3(0.64, 0.55, 1.0);
 		vec3 rose = vec3(0.97, 0.52, 0.72);
 		vec3 gold = vec3(0.98, 0.77, 0.44);
+		#endif
 		vec3 c = mix(teal, blue, smoothstep(0.0, 1.0, x));
 		c = mix(c, violet, smoothstep(1.0, 2.0, x));
 		c = mix(c, rose, smoothstep(2.0, 3.0, x));

@@ -6,7 +6,7 @@
 	import { isFa, t } from '$lib/i18n';
 	import Scene3D, { type SceneContext, type SceneHandle } from '$lib/components/three/Scene3D.svelte';
 	import { DynTube } from '$lib/three/dynTube';
-	import { disposeTree, dotTexture } from '$lib/three/materials';
+	import { disposeTree, dotTexture, glowBlending, dayDefine, color } from '$lib/three/materials';
 	import { tex } from '$lib/katex/render';
 	import { BEADS, perimeter, ring, tighten, winding, type Hole } from './bands';
 	import { pace } from './rest';
@@ -68,15 +68,35 @@
 			float spec = 0.75 * pow(hv, 90.0) + 0.3 * pow(hv, 16.0);
 			float d = length(vPos.xz - uHole);
 			vec3 sheen = spectrum(0.32 + 0.045 * vPos.x - 0.03 * vPos.z + 0.35 * N.x + 0.4 * N.z + 0.012 * uTime);
+			#ifdef DAY
+			// a sheet of silk on the paper: folds in soft shade, a breath of colour, a fine net
+			float lit = 0.5 + 0.5 * dot(N, normalize(vec3(-0.5, 0.75, -0.35)));
+			vec3 col = mix(vec3(1.0, 0.995, 0.98), sheen, 0.13 + 0.3 * fres) * (0.7 + 0.33 * smoothstep(0.35, 0.95, lit));
+			col += (1.0 - col) * 0.7 * spec;
+			#else
 			vec3 col = vec3(0.012, 0.02, 0.05) + sheen * (0.05 + 0.6 * fres) + mix(sheen, vec3(1.0, 0.94, 0.85), 0.28 * spec) * spec * 0.5;
+			#endif
 			float g = max(line(vPos.x * 2.0), line(vPos.z * 2.0));
+			#ifdef DAY
+			col = mix(col, sheen * 0.75, g * 0.3);
+			#else
 			col += mix(sheen, vec3(0.8, 0.9, 1.0), 0.3) * g * 0.16;
+			#endif
 			// the hole: rose light at its lip, and nothing inside
 			float lip = exp(-pow((d - ${(RIM - 0.06).toFixed(2)}) / 0.2, 2.0));
+			#ifdef DAY
+			col = mix(col, vec3(0.8, 0.2, 0.47), lip * (0.3 + 0.45 * uGlow));
+			#else
 			col += vec3(0.95, 0.5, 0.68) * lip * (0.1 + 0.42 * uGlow);
+			#endif
 			// the ring that runs out from where a band has vanished
 			float r = length(vPos.xz - uRipple.xy) - 2.0 * uRipple.z;
-			col += vec3(0.37, 0.84, 0.81) * 0.6 * exp(-pow(r / 0.16, 2.0)) * exp(-2.4 * uRipple.z);
+			float ring = 0.6 * exp(-pow(r / 0.16, 2.0)) * exp(-2.4 * uRipple.z);
+			#ifdef DAY
+			col = mix(col, vec3(0.04, 0.53, 0.5), ring);
+			#else
+			col += vec3(0.37, 0.84, 0.81) * ring;
+			#endif
 			vec2 e = abs(vPos.xz - vec2(0.0, 0.0)) / uReach;
 			float a = (1.0 - smoothstep(0.55, 1.0, e.x)) * (1.0 - smoothstep(0.4, 1.0, vPos.z < 0.0 ? e.y : 0.0));
 			a *= smoothstep(${(R0 - 0.02).toFixed(2)}, ${(R0 + 0.3).toFixed(2)}, d); // the night below shows through
@@ -100,7 +120,11 @@
 			gl_Position = projectionMatrix * vp;
 			vec2 e = abs(p) / uReach;
 			float glint = pow(0.5 + 0.5 * sin(uTime * (0.6 + aSeed.x) + 60.0 * aSeed.y), 6.0);
+			#ifdef DAY
+			vCol = mix(spectrum(0.3 + 0.05 * p.x + 0.3 * aSeed.x), vec3(0.78, 0.54, 0.1), 0.55);
+			#else
 			vCol = mix(spectrum(0.3 + 0.05 * p.x + 0.3 * aSeed.x), vec3(1.0, 0.9, 0.7), 0.55);
+			#endif
 			vAlpha = step(0.85, d) * (0.12 + 0.8 * glint) * (1.0 - smoothstep(0.5, 1.0, e.x)) * (1.0 - smoothstep(0.35, 1.0, e.y));
 			vCore = 0.4;
 			gl_PointSize = uPx * (0.8 + 1.4 * aSeed.x) / vCore / -vp.z;
@@ -149,7 +173,7 @@
 		geo.setIndex(idx);
 		const sheet = new THREE.Mesh(
 			geo,
-			new THREE.ShaderMaterial({ vertexShader: sheetVertex, fragmentShader: sheetFragment, uniforms, transparent: true, side: THREE.DoubleSide })
+			new THREE.ShaderMaterial({ defines: dayDefine(), vertexShader: sheetVertex, fragmentShader: sheetFragment, uniforms, transparent: true, side: THREE.DoubleSide })
 		);
 		sheet.frustumCulled = false;
 		scene.add(sheet);
@@ -167,7 +191,7 @@
 		dustGeo.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 2));
 		const dust = new THREE.Points(
 			dustGeo,
-			new THREE.ShaderMaterial({ vertexShader: dustVertex, fragmentShader: grainFragment, uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })
+			new THREE.ShaderMaterial({ defines: dayDefine(), vertexShader: dustVertex, fragmentShader: grainFragment, uniforms, transparent: true, depthWrite: false, blending: glowBlending() })
 		);
 		dust.frustumCulled = false;
 		dust.renderOrder = 4;
@@ -242,7 +266,7 @@
 		const pen = new DynTube(140, { color: 'goldBright', radius: 0.036, haloScale: 3.4, xray: 0.2 });
 		pen.visible = false;
 		scene.add(pen.group);
-		const tip = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTexture(), color: 0xfff1cf, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+		const tip = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTexture(), color: color(0xfff1cf), transparent: true, depthWrite: false, depthTest: false, blending: glowBlending() }));
 		tip.scale.setScalar(0.75);
 		tip.visible = false;
 		tip.renderOrder = 9;

@@ -8,7 +8,7 @@
 	// nothing jumps when the scene wakes up again.
 	import { t } from '$lib/i18n';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { glassMesh, glowCore, glowHalo, ghostCore, dotTexture, color } from '$lib/three/materials';
+	import { glassMesh, glowCore, glowHalo, ghostCore, dotTexture, color, glowBlending, glowOpacity } from '$lib/three/materials';
 	import { torus, surfaceGeometry } from '$lib/three/surfaces';
 	import { ElasticTorus } from '$lib/three/elasticTorus';
 	import { tex } from '$lib/katex/render';
@@ -259,7 +259,7 @@
 		// light pulses running along a and b, and a bright head on the winding loop
 		const sprite = (hex: number, size: number) => {
 			const s = new THREE.Sprite(
-				new THREE.SpriteMaterial({ map: dotTexture(), color: hex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })
+				new THREE.SpriteMaterial({ map: dotTexture(), color: color(hex), transparent: true, depthWrite: false, blending: glowBlending() })
 			);
 			s.scale.setScalar(size);
 			s.renderOrder = 10;
@@ -309,7 +309,7 @@
 				vertexColors: true,
 				transparent: true,
 				depthWrite: false,
-				blending: THREE.AdditiveBlending
+				blending: glowBlending()
 			})
 		);
 		cloud.frustumCulled = false;
@@ -326,7 +326,7 @@
 
 		// soft glow behind the torus
 		const halo = new THREE.Sprite(
-			new THREE.SpriteMaterial({ map: dotTexture(), color: 0x6d5bd0, transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending })
+			new THREE.SpriteMaterial({ map: dotTexture(), color: color(0x6d5bd0), transparent: true, opacity: glowOpacity(0.22, 0.13), depthWrite: false, blending: glowBlending() })
 		);
 		halo.scale.set(9, 9, 1);
 		halo.position.set(0, 0, -2.5);

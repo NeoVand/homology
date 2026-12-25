@@ -2,6 +2,7 @@
 	// The road ahead as a climb: a mountain of triangles at night, a golden trail up
 	// to the summit, and one light on it for every chapter. The text scrolls over the
 	// picture; the camera follows it from part to part.
+	import { theme } from '$lib/theme';
 	import { goto } from '$app/navigation';
 	import { isFa, num, partName, partNumeral, t } from '$lib/i18n';
 	import { chapters, parts, type Chapter } from '$lib/content/toc';
@@ -10,7 +11,7 @@
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import { VisitedIcon } from '$lib/icons';
 	import Scene3D, { type SceneContext, type SceneHandle } from '$lib/components/three/Scene3D.svelte';
-	import { shaderColor, type PaletteName } from '$lib/three/materials';
+	import { shaderColor, type PaletteName, glowBlending, glowOpacity, dayDefine, color } from '$lib/three/materials';
 	import { landscape, stationAt, SUMMIT, trail } from './mountain';
 	import { grainFragment, seeded, spectrumGLSL } from './stardust';
 	import { pace } from './rest';
@@ -73,12 +74,26 @@
 			vec3 w = fwidth(vCorner);
 			vec3 e = 1.0 - smoothstep(w * 0.25, w * 0.95, vCorner);
 			float line = max(e.x, max(e.y, e.z));
+			#ifdef DAY
+			// folded paper, washed with colour, with light on one side of every ridge
+			float side = 0.5 + 0.5 * dot(N, L);
+			col = mix(vec3(0.995, 0.99, 0.98), sheen, 0.1 + 0.2 * veil * (1.0 - 0.5 * lit)) * (0.74 + 0.28 * smoothstep(0.2, 0.95, side));
+			col = mix(col, vec3(1.0, 0.99, 0.965), 0.4 * lit * (fold - 0.35));
+			col = mix(col, mix(sheen, vec3(0.62, 0.42, 0.08), 0.45), line * (0.32 + 0.25 * veil));
+			#else
 			vec3 wire = mix(sheen, vec3(1.0, 0.85, 0.6), 0.5);
 			col += wire * line * (0.07 + 0.3 * silk + 0.1 * veil);
+			#endif
 			// the night takes the far slopes and the foot of the hills
 			float d = length((vPos - uFocus) * vec3(1.0, 0.8, 1.0));
 			float near = mix(1.0 - smoothstep(2.5, 9.0, d), 1.0, uFar);
+			#ifdef DAY
+			// mist instead of night: the far slopes pale into the paper
+			vec3 mist = vec3(0.973, 0.966, 0.965);
+			col = mix(mist, col, 0.24 + 0.76 * near);
+			#else
 			col *= 0.3 + 0.7 * near;
+			#endif
 			float a = (1.0 - smoothstep(9.5, 15.5, abs(vPos.x))) * (1.0 - smoothstep(6.5, 11.5, vPos.z)) * smoothstep(-10.5, -5.0, vPos.z);
 			gl_FragColor = vec4(col * a, a);
 		}
@@ -114,7 +129,17 @@
 			float run = pow(x, 5.0) * (1.0 - smoothstep(0.9, 1.0, x)) * 1.6;
 			float start = smoothstep(0.0, 0.035, vAlong); // the trail comes out of the dark
 			float k = mix(uAhead, 1.0, done) + 0.4 * run * mix(uAhead, 1.0, done);
+			#ifdef DAY
+			vec3 gold = mix(vec3(0.78, 0.55, 0.14), vec3(0.62, 0.4, 0.03), clamp(0.6 * done + 0.5 * run, 0.0, 1.0));
+			if (uHalo > 0.5) {
+				gl_FragColor = vec4(0.93, 0.68, 0.22, pow(ndv, 2.6) * 0.26 * min(k, 1.0) * start);
+				return;
+			}
+			gl_FragColor = vec4(gold * (0.85 + 0.2 * ndv), start * min(1.0, 0.25 + k));
+			return;
+			#else
 			vec3 gold = mix(vec3(0.93, 0.7, 0.36), vec3(1.0, 0.92, 0.72), clamp(0.25 * done + 0.7 * run, 0.0, 1.0));
+			#endif
 			if (uHalo > 0.5) {
 				float a = pow(ndv, 2.6) * 0.34 * k * start;
 				gl_FragColor = vec4(gold * a, a);
@@ -154,6 +179,7 @@
 		geo.setAttribute('aCorner', new THREE.BufferAttribute(land.corner, 3));
 		geo.setAttribute('aChance', new THREE.BufferAttribute(land.chance, 1));
 		const rock = new THREE.ShaderMaterial({
+			defines: dayDefine(),
 			vertexShader: rockVertex,
 			fragmentShader: rockFragment,
 			uniforms: { uTime: time, uFocus: { value: new V3() }, uFar: { value: 1 } },
@@ -181,7 +207,7 @@
 			g.setAttribute('aLight', new THREE.BufferAttribute(li, 4));
 			const p = new THREE.Points(
 				g,
-				new THREE.ShaderMaterial({ vertexShader: lightVertex, fragmentShader: grainFragment, uniforms: { uTime: time, uPx: px }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })
+				new THREE.ShaderMaterial({ defines: dayDefine(), vertexShader: lightVertex, fragmentShader: grainFragment, uniforms: { uTime: time, uPx: px }, transparent: true, depthWrite: false, blending: glowBlending() })
 			);
 			p.frustumCulled = false;
 			scene.add(p);
@@ -219,12 +245,13 @@
 			const m = new THREE.Mesh(
 				new THREE.TubeGeometry(curve, 700, 0.022, 8, false),
 				new THREE.ShaderMaterial({
+					defines: dayDefine(),
 					vertexShader: pathVertex,
 					fragmentShader: pathFragment,
 					uniforms: { uAt: at, uAhead: ahead, uTime: time, uHalo: { value: halo }, uFat: { value: halo ? 0.1 : 0 } },
 					transparent: true,
 					depthWrite: !halo,
-					blending: halo ? THREE.AdditiveBlending : THREE.NormalBlending
+					blending: halo ? glowBlending() : THREE.NormalBlending
 				})
 			);
 			m.renderOrder = 4 + halo;
@@ -242,7 +269,7 @@
 		const beadLight = beads.geometry.attributes.aLight as import('three').BufferAttribute;
 		const swell = new Float32Array(list.length);
 
-		const star = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTexture(THREE), color: 0xfff1cf, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+		const star = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTexture(THREE), color: theme.day ? color('goldRich') : color(0xfff1cf), transparent: true, depthWrite: false, depthTest: false, blending: glowBlending() }));
 		star.position.set(0, SUMMIT + 0.08, 0);
 		star.renderOrder = 8;
 		scene.add(star);

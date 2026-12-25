@@ -2,6 +2,7 @@
 	// Poincaré's sentence as a picture: a mug and a doughnut made of the same dust.
 	// Every grain has its place in both; it rests in one, drifts over to the other,
 	// rests, and drifts back, so that both shapes are always there.
+	import { glowBlending, dayDefine } from '$lib/three/materials';
 	import { t } from '$lib/i18n';
 	import Scene3D, { type SceneContext, type SceneHandle } from '$lib/components/three/Scene3D.svelte';
 	import { surfaceGeometry, torus } from '$lib/three/surfaces';
@@ -59,7 +60,11 @@
 			float twinkle = 0.75 + 0.25 * sin(uTime * (0.8 + 2.0 * aSeed.w) + 40.0 * aSeed.z);
 			float along = dot(p, mix(vec3(1.0, 0.0, 0.0), vec3(0.0, -1.0, 0.0), uUpright));
 			vec3 sheen = spectrum(0.32 + 0.085 * along + 0.16 * N.y + 0.1 * N.x + 0.25 * (aSeed.y - 0.5) * fly + 0.01 * uTime);
+			#ifdef DAY
+			vec3 gold = vec3(0.66, 0.42, 0.03);
+			#else
 			vec3 gold = vec3(1.0, 0.84, 0.55);
+			#endif
 			vCol = mix(sheen, gold, clamp(0.75 * smoothstep(0.4, 0.95, rim) + 0.35 * step(0.88, aSeed.z), 0.0, 1.0) * (1.0 - 0.6 * fly));
 			vAlpha = mix(0.085 + 0.95 * rim, 0.5, fly) * twinkle * (0.55 + 0.75 * aSeed.w);
 			// a few grains are stars
@@ -105,6 +110,7 @@
 		geo.setAttribute('aRingN', new THREE.BufferAttribute(shuffled(ring.normals), 3));
 		geo.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 4));
 		const mat = new THREE.ShaderMaterial({
+			defines: dayDefine(),
 			vertexShader: vertex,
 			fragmentShader: grainFragment,
 			uniforms: {
@@ -119,7 +125,7 @@
 			transparent: true,
 			depthTest: false,
 			depthWrite: false,
-			blending: THREE.AdditiveBlending
+			blending: glowBlending()
 		});
 		const dust = new THREE.Points(geo, mat);
 		dust.frustumCulled = false;

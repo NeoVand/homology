@@ -2,9 +2,10 @@
 	// What cohomology measures: Penrose's staircase, a real solid that closes up
 	// only from one side. A pearl climbs it for ever. Turned by hand it shows where
 	// the first step and the last are torn apart; let go, and it closes again.
+	import { theme } from '$lib/theme';
 	import { isFa, t } from '$lib/i18n';
 	import Scene3D, { type SceneContext, type SceneHandle } from '$lib/components/three/Scene3D.svelte';
-	import { dotTexture } from '$lib/three/materials';
+	import { dotTexture, glowBlending, glowOpacity, dayDefine, color } from '$lib/three/materials';
 	import { penroseStairs } from '$lib/figures/cohomology/cochains/impossible';
 	import { pace } from './rest';
 	import { spectrumGLSL } from './stardust';
@@ -61,12 +62,24 @@
 			col += vec3(1.0, 0.8, 0.48) * (top ? 0.5 : 0.18 * exp(-2.0 * depth)) * exp(-away * away * 0.9);
 			// gold edges: all round the tread, and down the walls until they fade
 			vec2 q = min(at, vSize - at);
+			#ifdef DAY
+			// ivory, with the light from above and the same slow bands of colour in it
+			if (top) col = mix(vec3(1.0, 0.996, 0.985), sheen, 0.05 + 0.13 * s * s2);
+			else col = mix(vKind < 1.5 ? vec3(0.86, 0.865, 0.93) : vec3(0.765, 0.775, 0.875), sheen, 0.1 + 0.1 * s);
+			col = mix(col, vec3(0.97, 0.76, 0.3), (top ? 0.42 : 0.3 * exp(-2.0 * depth)) * exp(-away * away * 0.9));
+			vec3 gold = vec3(0.67, 0.46, 0.08);
+			#else
 			vec3 gold = vec3(0.95, 0.76, 0.44);
+			#endif
 			float g = top ? max(edge(q.x, 0.55), edge(q.y, 0.55)) : max(edge(depth, 0.55), 0.55 * edge(q.x, 0.3)) * exp(-1.1 * depth);
 			col = mix(col, gold * (0.85 + 0.5 * exp(-away * away * 0.6)), g * 0.85);
 			// the walls sink into the dark
 			float a = top ? 1.0 : 1.0 - smoothstep(0.35, 0.97, 1.0 - vUv.y);
+			#ifdef DAY
+			gl_FragColor = vec4(col, 1.0) * a;
+			#else
 			gl_FragColor = vec4(col * a, 1.0) * a;
+			#endif
 		}
 	`;
 
@@ -106,6 +119,7 @@
 		geo.setAttribute('aSize', new THREE.Float32BufferAttribute(size, 2));
 		geo.setAttribute('aFace', new THREE.Float32BufferAttribute(face, 3));
 		const mat = new THREE.ShaderMaterial({
+			defines: dayDefine(),
 			vertexShader: vertex,
 			fragmentShader: fragment,
 			uniforms: { uTime: { value: 0 }, uAt: { value: 0 }, uCount: { value: N } },
@@ -125,15 +139,15 @@
 
 		// ── the pearl and its trail ──
 		const pearl = new THREE.Group();
-		pearl.add(new THREE.Mesh(new THREE.SphereGeometry(0.115, 24, 16), new THREE.MeshBasicMaterial({ color: 0xfffaf0 })));
-		const shine = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTexture(), color: 0xffe2a8, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+		pearl.add(new THREE.Mesh(new THREE.SphereGeometry(0.115, 24, 16), new THREE.MeshBasicMaterial({ color: theme.day ? color('goldRich') : color(0xfffaf0) })));
+		const shine = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTexture(), color: theme.day ? color('goldRich') : color(0xffe2a8), transparent: true, depthWrite: false, blending: glowBlending() }));
 		shine.scale.setScalar(1.15);
 		pearl.add(shine);
 		stairs.add(pearl);
 		const TRAIL = 26;
 		const trail = Array.from({ length: TRAIL }, (_, i) => {
 			const sp = new THREE.Sprite(
-				new THREE.SpriteMaterial({ map: dotTexture(), color: 0xf6c869, transparent: true, opacity: 0.5 * (1 - i / TRAIL) ** 2, depthWrite: false, blending: THREE.AdditiveBlending })
+				new THREE.SpriteMaterial({ map: dotTexture(), color: theme.day ? color('goldRich') : color(0xf6c869), transparent: true, opacity: 0.5 * (1 - i / TRAIL) ** 2, depthWrite: false, blending: glowBlending() })
 			);
 			sp.scale.setScalar(0.42 * (1 - (0.6 * i) / TRAIL));
 			sp.renderOrder = 6;

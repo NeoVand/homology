@@ -79,7 +79,7 @@
 		z-index: -1;
 		inset-block: 12%;
 		inset-inline: -14rem 45%;
-		background: radial-gradient(closest-side, rgba(5, 8, 15, 0.82) 20%, rgba(5, 8, 15, 0.5) 60%, transparent);
+		background: radial-gradient(closest-side, var(--day, rgba(253, 250, 243, 0.86)) var(--night, rgba(5, 8, 15, 0.82)) 20%, var(--day, rgba(253, 250, 243, 0.55)) var(--night, rgba(5, 8, 15, 0.5)) 60%, transparent);
 	}
 	.end .words::before {
 		content: none;
