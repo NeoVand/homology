@@ -29,7 +29,7 @@
 			teal: ['[v_2v_3]', '\\xmapsto{\\;f_\\#\\;}\\; [20]=-[02]', '\\xmapsto{\\;\\partial\\;}\\; -\\bigl([2]-[0]\\bigr)=[0]-[2]']
 		},
 		{
-			name: () => t('An edge squashed to a point', 'یالی که در یک نقطه جمع می‌شود'),
+			name: () => t('An edge squashed to a point', 'یالی که به یک نقطه جمع می‌شود'),
 			sq: 2,
 			v: [['v_0', 0], ['v_1', 0]],
 			gold: ['[v_0v_1]', '\\xmapsto{\\;\\partial\\;}\\; [v_1]-[v_0]', '\\xmapsto{\\;f_\\#\\;}\\; [0]-[0]=0'],
@@ -98,7 +98,7 @@
 </script>
 
 <div class="ladder" dir="ltr" bind:clientWidth={width}>
-	<Svg viewBox="0 0 480 208" maxHeight={270} label={t('A ladder of two chain complexes joined by the chain map; each square commutes', 'نردبانی از دو همبافت زنجیری که نگاشت زنجیری به هم وصلشان می‌کند؛ هر خانه جابه‌جایی است')}>
+	<Svg viewBox="0 0 480 208" maxHeight={270} label={t('A ladder of two chain complexes joined by the chain map; each square commutes', 'نردبانی از دو همبافت زنجیری که نگاشت زنجیری پله‌هایش است؛ هر خانهٔ نردبان جابه‌جا می‌شود')}>
 		{#each [0, 1, 2] as i (i)}
 			{@const s = from(i)}
 			{@const e = to(i)}
@@ -144,7 +144,7 @@
 		{#if now}
 			{@const h = home(now.v.length)}
 			<div class="pic">
-				<Svg viewBox="0 0 300 126" maxHeight={150} label={t('The simplex, and the place where the map puts it', 'سادک، و جایی که نگاشت آن را می‌گذارد')}>
+				<Svg viewBox="0 0 300 126" maxHeight={150} label={t('The simplex, and the place where the map puts it', 'سادک، و جایی که نگاشت آن را می‌برد')}>
 					{#if h.length === 3}<polygon points={pts(h)} class="face" />{/if}
 					{#each h as p, i (i)}
 						{#each h.slice(i + 1) as q, j (j)}

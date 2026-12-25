@@ -71,26 +71,26 @@
 		if (s < 0.015)
 			return t(
 				`A singular cycle that ignores the triangulation. Cut it wherever its nearest corner changes: ${pieces.length} pieces.`,
-				`یک دورِ تکین که کاری به مثلث‌بندی ندارد. هر جا نزدیک‌ترین گوشه عوض می‌شود آن را ببُرید: ${num(pieces.length)} تکه.`
+				`یک دورِ تکین که کاری به مثلث‌بندی ندارد. هر جا که نزدیک‌ترین گوشه عوض می‌شود، حلقه را ببُرید: ${num(pieces.length)} تکه.`
 			);
 		if (!done)
 			return t(
 				'Every point slides towards the nearest corner of its own triangle. No point leaves its triangle, so nothing jumps across the hole.',
-				'هر نقطه به‌سوی نزدیک‌ترین گوشهٔ مثلثِ خودش می‌لغزد. هیچ نقطه‌ای از مثلثش بیرون نمی‌رود، پس هیچ چیز از روی حفره نمی‌پرد.'
+				'هر نقطه به طرفِ نزدیک‌ترین گوشهٔ مثلثِ خودش سُر می‌خورد. هیچ نقطه‌ای از مثلثش بیرون نمی‌رود، پس چیزی از روی حفره رد نمی‌شود.'
 			);
 		if (!chain.length)
 			return t(
 				'Everything has cancelled: the loop has become 0. It went round no hole, so that is as it should be.',
-				'همه چیز خنثی شد: طوقه به ۰ تبدیل شد. دورِ حفره‌ای نمی‌گشت، پس باید هم همین‌طور باشد.'
+				'همه‌چیز با هم خط خورد و از حلقه ۰ ماند. حلقه دورِ حفره نمی‌گشت، پس باید هم همین‌طور می‌شد.'
 			);
 		if (!round)
 			return t(
 				`A cycle made of ${chain.length} edges. It bounds the teal triangles, so no hole has been invented.`,
-				`دوری ساخته از ${num(chain.length)} یال. مرزِ مثلث‌های فیروزه‌ای است، پس حفره‌ای از خودمان نساخته‌ایم.`
+				`دوری با ${num(chain.length)} یال. مرزِ مثلث‌های فیروزه‌ای است، پس حفره‌ای از خودمان درنیاورده‌ایم.`
 			);
 		return t(
 			`A simplicial cycle made of ${chain.length} edges, homologous to the loop we began with. The hole has not been lost.`,
-			`یک دورِ سادکی ساخته از ${num(chain.length)} یال، همولوگ با طوقه‌ای که با آن شروع کردیم. حفره گم نشده است.`
+			`یک دورِ سادکی با ${num(chain.length)} یال، همولوگ با حلقه‌ای که با آن شروع کردیم. حفره گم نشده است.`
 		);
 	});
 	function chevron(a: Pt, b: Pt, size = 6.5): string {
@@ -102,7 +102,7 @@
 </script>
 
 <div class="chop">
-	<Svg viewBox="28 6 404 344" maxHeight={420} label={t('A triangulated ring with a wiggly loop that slides onto its edges', 'حلقه‌ای مثلث‌بندی‌شده با طوقه‌ای پیچان که روی یال‌های آن می‌لغزد')}>
+	<Svg viewBox="28 6 404 344" maxHeight={420} label={t('A triangulated ring with a wiggly loop that slides onto its edges', 'یک تاجِ مثلث‌بندی‌شده و حلقه‌ای کج‌وکوله که سُر می‌خورد و روی یال‌ها می‌نشیند')}>
 		{#each R.triangles as tri, i (i)}
 			<polygon points={at(tri)} class="tri" />
 		{/each}
@@ -137,14 +137,14 @@
 <Controls>
 	<Segmented
 		bind:value={() => kind, (v) => ((kind = v), (s = 0))}
-		label={t('Which loop', 'کدام طوقه')}
+		label={t('Which loop', 'کدام حلقه')}
 		options={[
 			{ value: 'round', label: t('Round the hole', 'دورِ حفره') },
-			{ value: 'not', label: t('Not round it', 'نه دورِ حفره') }
+			{ value: 'not', label: t('Not round it', 'کنارِ حفره') }
 		]}
 	/>
-	<Button icon={ShuffleIcon} onclick={() => ((seed += 1), (s = 0))}>{t('Another loop', 'طوقه‌ای دیگر')}</Button>
-	<Timeline bind:value={s} from={t('wiggly', 'پیچان')} to={t('on the edges', 'روی یال‌ها')} label={t('Sliding the loop onto the edges', 'لغزاندنِ طوقه روی یال‌ها')} duration={3.4} />
+	<Button icon={ShuffleIcon} onclick={() => ((seed += 1), (s = 0))}>{t('Another loop', 'یک حلقهٔ دیگر')}</Button>
+	<Timeline bind:value={s} from={t('wiggly', 'کج‌وکوله')} to={t('on the edges', 'روی یال‌ها')} label={t('Sliding the loop onto the edges', 'سُر دادنِ حلقه تا روی یال‌ها')} duration={3.4} />
 </Controls>
 
 <style>

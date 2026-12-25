@@ -117,7 +117,7 @@
 		bind:svg
 		viewBox="-250 -170 500 340"
 		maxHeight={430}
-		label={t('A room seen from above, with a small map of the same room lying on its floor', 'اتاقی از بالا، با نقشهٔ کوچکی از همان اتاق که روی کفِ آن افتاده است')}
+		label={t('A room seen from above, with a small map of the same room lying on its floor', 'اتاقی که از بالا می‌بینیم، با نقشهٔ کوچکی از همان اتاق که کفِ آن افتاده است')}
 		onpointermove={move}
 		onpointerup={up}
 	>
@@ -148,17 +148,17 @@
 		{#if zoom > 0.02}
 			{t(
 				'Map upon map upon map, and all of them agree about one spot: there the map lies exactly on the place it shows.',
-				'نقشه روی نقشه روی نقشه، و همه بر سرِ یک نقطه توافق دارند: آنجا نقشه درست روی همان جایی است که نشانش می‌دهد.'
+				'نقشه روی نقشه روی نقشه، و همه سرِ یک نقطه هم‌نظرند: آنجا نقشه دقیقاً روی همان جایی افتاده که نشانش می‌دهد.'
 			)}
 		{:else if Math.hypot(middle[0] - p[0], middle[1] - p[1]) < 6}
 			{t(
 				'Just now the spot is the middle of the map, lying on the middle of the room.',
-				'همین حالا آن نقطه وسطِ نقشه است که درست روی وسطِ اتاق افتاده.'
+				'فعلاً آن نقطه وسطِ نقشه است، که درست روی وسطِ اتاق افتاده.'
 			)}
 		{:else}
 			{t(
 				'Drag the map, turn it, take a smaller one. The marked spot moves, but it is always there, and with a flat map there is only one.',
-				'نقشه را بکشید، بچرخانید، یکی کوچک‌تر بردارید. نقطهٔ نشان‌دار جابه‌جا می‌شود، اما همیشه هست؛ و وقتی نقشه صاف باشد فقط یکی است.'
+				'نقشه را بکشید، بچرخانید، یکی کوچک‌تر بردارید. نقطه‌ای که علامت زده‌ایم جابه‌جا می‌شود، ولی همیشه هست؛ و تا وقتی نقشه صاف باشد، فقط یکی است.'
 			)}
 		{/if}
 	</p>
@@ -167,7 +167,7 @@
 	<Slider bind:value={turn} min={-180} max={180} step={1} label={t('Turn', 'چرخش')} format={(v) => num(v) + '°'} />
 	<Slider bind:value={scale} min={0.25} max={0.55} step={0.01} label={t('Size', 'اندازه')} format={(v) => num(Math.round(100 * v)) + t('%', '٪')} />
 	<Button icon={ShuffleIcon} onclick={again}>{t('Drop it again', 'دوباره بیندازید')}</Button>
-	<Timeline bind:value={zoom} max={3} from={t('the room', 'اتاق')} to={t('closer', 'نزدیک‌تر')} label={t('Zooming in on the fixed point', 'بزرگ‌نمایی روی نقطهٔ ثابت')} duration={6} />
+	<Timeline bind:value={zoom} max={3} from={t('the room', 'اتاق')} to={t('closer', 'نزدیک‌تر')} label={t('Zooming in on the fixed point', 'نزدیک شدن به نقطهٔ ثابت')} duration={6} />
 </Controls>
 
 <style>

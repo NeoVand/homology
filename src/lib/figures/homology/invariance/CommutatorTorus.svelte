@@ -159,7 +159,7 @@
 		scene.add(glowTube(new SurfaceCurve(f, (t) => uvAt(0, PHI0 + TAU * t), 0.008), { color: 'rose', closed: true, radius: 0.016, intensity: 0.85 }));
 		const holeP = new THREE.Vector3();
 		f(UC, VC, holeP);
-		label(holeP, say('hole', 'حفره'), { className: 'rose small' });
+		label(holeP, say('hole', 'سوراخ'), { className: 'rose small' });
 
 		// a and b
 		const aLoop = glowTube(new SurfaceCurve(f, (t) => [UC + 0.5, t], 0.014), { color: 'gold', closed: true, radius: 0.017, intensity: 0.95, haloScale: 2.6 });
@@ -347,10 +347,10 @@
 	}
 	const where = $derived(
 		slide < 0.02
-			? say('on the edge of the square, running a, b, a⁻¹, b⁻¹', 'روی لبهٔ مربع، در طول a، b، a⁻¹، b⁻¹')
+			? say('on the edge of the square, running a, b, a⁻¹, b⁻¹', 'روی لبهٔ مربع: a، بعد b، بعد a⁻¹، بعد b⁻¹')
 			: slide > 0.98
-				? say('on the rim of the hole', 'روی لبهٔ حفره')
-				: say(`${Math.round(slide * 100)}% of the way to the rim of the hole`, `${num(Math.round(slide * 100))}٪ راه تا لبهٔ حفره`)
+				? say('on the rim of the hole', 'روی لبهٔ سوراخ')
+				: say(`${Math.round(slide * 100)}% of the way to the rim of the hole`, `${num(Math.round(slide * 100))}٪ از راهِ لبهٔ سوراخ را رفته است`)
 	);
 </script>
 
@@ -364,14 +364,14 @@
 		camera={{ position: [-0.7, 4.5, -5.0], target: [0, -0.15, 0] }}
 		label={say(
 			'A torus with a hole. The teal loop, which runs a, then b, then a backwards, then b backwards, can be dragged down onto the rim of the hole; it always bounds the teal surface but never shrinks to a point',
-			'چنبره‌ای با یک حفره. طوقهٔ فیروزه‌ای را، که a، سپس b، سپس وارونهٔ a و سپس وارونهٔ b را می‌پیماید، می‌شود تا لبهٔ حفره کشید؛ همیشه مرزِ رویهٔ فیروزه‌ای است اما هرگز در یک نقطه جمع نمی‌شود'
+			'چنبره‌ای که یک سوراخ دارد. حلقهٔ فیروزه‌ای a را می‌رود، بعد b را، بعد a را برعکس و بعد b را برعکس. می‌شود آن را تا لبهٔ سوراخ کشید؛ همیشه مرزِ سطحِ فیروزه‌ای است، ولی هیچ‌وقت به یک نقطه جمع نمی‌شود'
 		)}
 	/>
 	<div
 		class="keys"
 		role="slider"
 		tabindex="0"
-		aria-label={say('The teal loop: arrow keys slide it towards the hole', 'طوقهٔ فیروزه‌ای: کلیدهای جهت‌دار آن را به‌سوی حفره می‌لغزانند')}
+		aria-label={say('The teal loop: arrow keys slide it towards the hole', 'حلقهٔ فیروزه‌ای: با کلیدهای جهت‌دار آن را به طرفِ سوراخ سُر بدهید')}
 		aria-valuemin={0}
 		aria-valuemax={100}
 		aria-valuenow={Math.round(slide * 100)}
@@ -386,7 +386,7 @@
 		role="img"
 		aria-label={say(
 			'The same torus cut open along a and b into a square with a hole in the middle; the teal loop runs just inside the edge of the square',
-			'همان چنبره که در طول a و b بریده و به مربعی با حفره‌ای در وسط باز شده است؛ طوقهٔ فیروزه‌ای درست کنار لبهٔ مربع می‌دود'
+			'همان چنبره که از روی a و b بریده‌ایم و باز کرده‌ایم: مربعی با یک سوراخ در وسط. حلقهٔ فیروزه‌ای درست کنارِ لبهٔ مربع می‌گردد'
 		)}
 		onpointerdown={grab}
 		onpointermove={pull}
@@ -411,10 +411,10 @@
 </div>
 </div>
 <Controls>
-	<Toggle bind:checked={showAB} label={say('Show a and b', 'نمایش a و b')} />
+	<Toggle bind:checked={showAB} label={say('Show a and b', 'نمایشِ a و b')} />
 	<div class="read">
-		<div><span class="tag">{say('homology', 'همولوژی')}</span> <TeX tex={say(String.raw`[\text{loop}] = [\partial(\text{shaded})] = 0 \in H_1`, String.raw`[\text{طوقه}] = [\partial(\text{رویه})] = 0 \in H_1`)} /></div>
-		<div><span class="tag">{say('homotopy', 'هموتوپی')}</span> <TeX tex={say(String.raw`\text{loop} \simeq aba^{-1}b^{-1} \neq 1 \in \pi_1`, String.raw`\text{طوقه} \simeq aba^{-1}b^{-1} \neq 1 \in \pi_1`)} /></div>
+		<div><span class="tag">{say('homology', 'همولوژی')}</span> <TeX tex={say(String.raw`[\text{loop}] = [\partial(\text{shaded})] = 0 \in H_1`, String.raw`[\text{حلقه}] = [\partial(\text{سطح})] = 0 \in H_1`)} /></div>
+		<div><span class="tag">{say('homotopy', 'هموتوپی')}</span> <TeX tex={say(String.raw`\text{loop} \simeq aba^{-1}b^{-1} \neq 1 \in \pi_1`, String.raw`\text{حلقه} \simeq aba^{-1}b^{-1} \neq 1 \in \pi_1`)} /></div>
 	</div>
 </Controls>
 

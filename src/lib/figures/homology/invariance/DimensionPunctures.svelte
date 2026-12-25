@@ -18,9 +18,9 @@
 	const far = 2.95;
 	const shells = [0.3, 0.6, 1.45, 2, 2.6];
 	const names = [
-		{ tex: '\\R\\setminus\\{0\\}\\simeq S^0', h: '\\tilde H_0 \\cong \\Z', say: () => t('A line without a point shrinks onto two points', 'خطِ بدون یک نقطه روی دو نقطه جمع می‌شود') },
-		{ tex: '\\R^2\\setminus\\{0\\}\\simeq S^1', h: '\\tilde H_1 \\cong \\Z', say: () => t('A plane without a point shrinks onto a circle', 'صفحهٔ بدون یک نقطه روی یک دایره جمع می‌شود') },
-		{ tex: '\\R^3\\setminus\\{0\\}\\simeq S^2', h: '\\tilde H_2 \\cong \\Z', say: () => t('Space without a point shrinks onto a sphere', 'فضای بدون یک نقطه روی یک کره جمع می‌شود') }
+		{ tex: '\\R\\setminus\\{0\\}\\simeq S^0', h: '\\tilde H_0 \\cong \\Z', say: () => t('A line without a point shrinks onto two points', 'خطی که یک نقطه‌اش را برداشته‌ایم به دو نقطه جمع می‌شود') },
+		{ tex: '\\R^2\\setminus\\{0\\}\\simeq S^1', h: '\\tilde H_1 \\cong \\Z', say: () => t('A plane without a point shrinks onto a circle', 'صفحه‌ای که یک نقطه‌اش را برداشته‌ایم به یک دایره جمع می‌شود') },
+		{ tex: '\\R^3\\setminus\\{0\\}\\simeq S^2', h: '\\tilde H_2 \\cong \\Z', say: () => t('Space without a point shrinks onto a sphere', 'فضایی که یک نقطه‌اش را برداشته‌ایم به یک کره جمع می‌شود') }
 	];
 
 	let cw = $state(800);
@@ -183,9 +183,9 @@
 <Controls>
 	<Timeline
 		bind:value={s}
-		from={t('one point removed', 'یک نقطه برداشته شده')}
+		from={t('one point removed', 'بدونِ یک نقطه')}
 		to={t('a sphere', 'یک کره')}
-		label={t('Sliding every point along its ray to distance 1', 'لغزاندنِ هر نقطه روی پرتوِ خودش تا فاصلهٔ ۱')}
+		label={t('Sliding every point along its ray to distance 1', 'سُر دادنِ هر نقطه روی نیم‌خطِ خودش تا فاصلهٔ ۱')}
 		duration={2.8}
 	/>
 </Controls>

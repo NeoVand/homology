@@ -14,10 +14,10 @@
 	let step = $state(0);
 	const labels = $derived([
 		say('The prism over an edge', 'منشور روی یک یال'),
-		say('Cut it into two triangles', 'آن را به دو مثلث ببُرید'),
-		say('Its boundary', 'مرزِ آن'),
+		say('Cut it into two triangles', 'بریدنش به دو مثلث'),
+		say('Its boundary', 'مرزش'),
 		say('The prism over a cycle', 'منشور روی یک دور'),
-		say('Shared sides cancel', 'پهلوهای مشترک خنثی می‌شوند'),
+		say('Shared sides cancel', 'پهلوهای مشترک خط می‌خورند'),
 		say('Top and bottom are homologous', 'بالا و پایین همولوگ‌اند')
 	]);
 	const captions = $derived([
@@ -71,7 +71,7 @@
 </script>
 
 <div class="prism">
-	<Svg viewBox="0 0 420 340" maxHeight={380} label={say('The prism operator: a square cut into two triangles, then an annulus between two triangles', 'عملگر منشور: مربعی که به دو مثلث بریده می‌شود، سپس تاجی میان دو مثلث')}>
+	<Svg viewBox="0 0 420 340" maxHeight={380} label={say('The prism operator: a square cut into two triangles, then an annulus between two triangles', 'عملگر منشور: اول مربعی که به دو مثلث بریده می‌شود، بعد تاجی بینِ دو مثلث')}>
 		<!-- ───────── panel A ───────── -->
 		<g class="layer" class:show={showA}>
 			<polygon points="{v0} {v1} {w1} {w0}" class="prismfill" />

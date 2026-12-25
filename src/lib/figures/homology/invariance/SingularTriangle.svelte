@@ -24,10 +24,10 @@
 	/** (u, v) ↦ (260 − 110u² + 40v, 190 + 35u − 130v): the halves u < 0 and u > 0 land on top of each other */
 	const folded: Patch = [[150, 155], [150, 225], [300, 60], [370, 190], [280, 142.5], [280, 107.5]];
 	const presets: { name: () => string; patch: Patch }[] = [
-		{ name: () => t('Laid flat', 'تخت'), patch: flat([115, 205], [290, 205], [203, 58]) },
-		{ name: () => t('Bent', 'خمیده'), patch: [[80, 180], [305, 215], [225, 48], [195, 120], [350, 110], [80, 60]] },
+		{ name: () => t('Laid flat', 'صاف'), patch: flat([115, 205], [290, 205], [203, 58]) },
+		{ name: () => t('Bent', 'خم‌شده'), patch: [[80, 180], [305, 215], [225, 48], [195, 120], [350, 110], [80, 60]] },
 		{ name: () => t('Folded', 'تاخورده'), patch: folded },
-		{ name: () => t('Squashed onto a curve', 'له‌شده روی یک خم'), patch: onCurve },
+		{ name: () => t('Squashed onto a curve', 'له‌شده روی یک منحنی'), patch: onCurve },
 		{ name: () => t('All on one point', 'همه روی یک نقطه'), patch: flat([200, 140], [200, 140], [200, 140]) }
 	];
 
@@ -139,19 +139,19 @@
 		{
 			plain: t(
 				'No folds here. The boundary is made of the images of the three sides, with their signs.',
-				'هیچ‌جا تا نخورده است. مرزش از نگاره‌های سه ضلع، با علامت‌هایشان، ساخته می‌شود.'
+				'اینجا چیزی تا نخورده است. مرزش از نگاره‌های سه ضلع ساخته می‌شود، با علامت‌هایشان.'
 			),
 			folded: t(
 				'Folded: the rose part lies upside down, on top of the rest. That is allowed, because σ only has to be continuous.',
-				'تا خورده است: بخش صورتی پشت‌ورو روی بقیه افتاده. هیچ اشکالی ندارد؛ تنها شرطِ σ پیوستگی است.'
+				'تا خورده است: قسمتِ صورتی پشت‌ورو روی بقیه افتاده. اشکالی هم ندارد، چون σ فقط باید پیوسته باشد.'
 			),
 			curve: t(
 				'Squashed onto a curve. No area is left, yet it is still a singular triangle, and it still has three sides.',
-				'روی یک خم له شده است. مساحتی نمانده، اما هنوز یک مثلثِ تکین است و هنوز سه ضلع دارد.'
+				'روی یک منحنی له شده است. مساحتی از آن نمانده، ولی هنوز یک مثلثِ تکین است و هنوز سه ضلع دارد.'
 			),
 			point: t(
 				'The constant map: the whole triangle sits on one point. It counts as a singular triangle too.',
-				'نگاشتِ ثابت: همهٔ مثلث روی یک نقطه نشسته است. این هم یک مثلثِ تکین به حساب می‌آید.'
+				'نگاشتِ ثابت: همهٔ مثلث روی یک نقطه افتاده است. این هم یک مثلثِ تکین حساب می‌شود.'
 			)
 		}[shape]
 	);

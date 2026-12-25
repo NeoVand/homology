@@ -34,28 +34,28 @@
 	const TAU = Math.PI * 2;
 	const verdicts: Record<Space, Record<Test, { ok: boolean; text: () => string }>> = {
 		plane: {
-			disk: { ok: true, text: () => t('A disk fits. Pull the triangle’s edge in to a point: the loop shrinks.', 'یک قرص جا می‌شود. لبهٔ مثلث را به درون بکشید تا یک نقطه شود: طوقه جمع می‌شود.') },
-			surface: { ok: true, text: () => t('A surface fits: the same disk. The loop is a boundary, zero in H₁.', 'یک رویه جا می‌شود: همان قرص. طوقه مرز است، یعنی در H₁ صفر است.') }
+			disk: { ok: true, text: () => t('A disk fits. Pull the triangle’s edge in to a point: the loop shrinks.', 'قرص جا می‌شود. لبهٔ مثلث را به طرفِ داخل بکشید تا یک نقطه شود: حلقه جمع می‌شود.') },
+			surface: { ok: true, text: () => t('A surface fits: the same disk. The loop is a boundary, zero in H₁.', 'سطح هم جا می‌شود: همان قرص. حلقه مرز است، یعنی در H₁ صفر است.') }
 		},
 		cylinder: {
-			disk: { ok: false, text: () => t('No disk fits. Any disk with this edge must cross the empty inside of the tube, off the surface. The loop cannot shrink.', 'هیچ قرصی جا نمی‌شود. هر قرصی با این لبه باید از فضای خالیِ درونِ لوله بگذرد، یعنی از رویه بیرون بزند. طوقه جمع‌شدنی نیست.') },
+			disk: { ok: false, text: () => t('No disk fits. Any disk with this edge must cross the empty inside of the tube, off the surface. The loop cannot shrink.', 'هیچ قرصی جا نمی‌شود. هر قرصی با این لبه باید از فضای خالیِ داخلِ لوله رد شود، یعنی از سطح بیرون بزند. حلقه جمع نمی‌شود.') },
 			surface: {
 				ok: false,
 				text: () =>
 					t(
 						'No surface fits either. A piece of the cylinder cut off by the loop always has a second edge, here the bottom rim. The loop is not a boundary: it generates H₁ ≅ ℤ.',
-						'هیچ رویه‌ای هم جا نمی‌شود. تکه‌ای از استوانه که طوقه جدا می‌کند همیشه لبهٔ دومی هم دارد؛ اینجا لبهٔ پایینِ استوانه. طوقه مرز نیست، بلکه مولدِ ⁦H₁ ≅ ℤ⁩ است.'
+						'هیچ سطحی هم جا نمی‌شود. تکه‌ای از استوانه که حلقه جدا می‌کند همیشه یک لبهٔ دیگر هم دارد، اینجا لبهٔ پایینِ استوانه. حلقه مرز نیست؛ مولدِ ⁦H₁ ≅ ℤ⁩ است.'
 					)
 			}
 		},
 		genus2: {
-			disk: { ok: false, text: () => t('No disk fits. A disk with this edge must cut through the inside of the waist, off the surface. The loop cannot shrink.', 'هیچ قرصی جا نمی‌شود. قرصی با این لبه باید از درونِ کمر بگذرد، یعنی از رویه بیرون بزند. طوقه جمع‌شدنی نیست.') },
+			disk: { ok: false, text: () => t('No disk fits. A disk with this edge must cut through the inside of the waist, off the surface. The loop cannot shrink.', 'هیچ قرصی جا نمی‌شود. قرصی با این لبه باید از داخلِ کمر رد شود، یعنی از سطح بیرون بزند. حلقه جمع نمی‌شود.') },
 			surface: {
 				ok: true,
 				text: () =>
 					t(
 						'A surface fits: one whole half, a surface with one handle whose only edge is the loop. The loop is a boundary, zero in H₁, although it can never shrink.',
-						'یک رویه جا می‌شود: یک نیمهٔ کامل، رویه‌ای با یک دسته که تنها لبه‌اش همین طوقه است. طوقه مرز است و در H₁ صفر، هرچند هرگز جمع نمی‌شود.'
+						'سطح جا می‌شود: یک نصفهٔ کامل، سطحی با یک دسته که تنها لبه‌اش همین حلقه است. حلقه مرز است و در H₁ صفر، ولی هیچ‌وقت جمع نمی‌شود.'
 					)
 			}
 		}
@@ -176,8 +176,8 @@
 			{ color: 'rose', closed: true, radius: 0.026, segments: 120, intensity: 1.2 }
 		);
 		cyl.add(rim);
-		const rimLabel = label(v3(0, BOTTOM - 0.32, 1.1), t('a second edge', 'لبهٔ دوم'), { className: 'rose small' });
-		const cylDiskLabel = label(v3(1.72, 0.1, 0), t('off the surface', 'بیرون از رویه'), { className: 'rose small' });
+		const rimLabel = label(v3(0, BOTTOM - 0.32, 1.1), t('a second edge', 'یک لبهٔ دیگر'), { className: 'rose small' });
+		const cylDiskLabel = label(v3(1.72, 0.1, 0), t('off the surface', 'بیرون از سطح'), { className: 'rose small' });
 
 		// ── the closed two-holed surface, cut by its waist (the plane x = 0) ──
 		const g2 = genusShape(2);
@@ -256,8 +256,8 @@
 		};
 		gen.rotation.y = -0.62;
 		gen.scale.setScalar(0.98);
-		const genDiskLabel = label(v3(0, 0.98, 0), t('off the surface', 'بیرون از رویه'), { className: 'rose small' });
-		const genHalfLabel = label(v3(1.35, 0.95, 0.2), t('one half', 'یک نیمه'), { className: 'teal small' });
+		const genDiskLabel = label(v3(0, 0.98, 0), t('off the surface', 'بیرون از سطح'), { className: 'rose small' });
+		const genHalfLabel = label(v3(1.35, 0.95, 0.2), t('one half', 'یک نصفه'), { className: 'teal small' });
 
 		scene.add(plane, cyl, gen);
 
@@ -306,7 +306,7 @@
 	camera={{ position: [0.4, 3.0, 5.4], target: [0, -0.1, 0] }}
 	label={t(
 		'A loop drawn as the edge of a triangle, on a plane, around a cylinder, or around the waist of a two-holed surface, and an attempt to fill it with a disk or with any surface',
-		'طوقه‌ای که به شکل لبهٔ یک مثلث کشیده شده، روی صفحه، دور استوانه یا دورِ کمرِ رویه‌ای با دو حفره، و تلاش برای پر کردنش با یک قرص یا با هر رویه‌ای'
+		'حلقه‌ای که آن را لبهٔ یک مثلث کشیده‌ایم، روی صفحه، دورِ استوانه یا دورِ کمرِ سطحی با دو سوراخ، و تلاش برای پُر کردنش با یک قرص یا با یک سطحِ دلخواه'
 	)}
 />
 <Controls>
@@ -316,18 +316,18 @@
 		options={[
 			{ value: 'plane', label: t('Plane', 'صفحه') },
 			{ value: 'cylinder', label: t('Cylinder', 'استوانه') },
-			{ value: 'genus2', label: t('Two-holed surface', 'رویهٔ دوحفره‌ای') }
+			{ value: 'genus2', label: t('Two-holed surface', 'سطحِ دوسوراخه') }
 		]}
 	/>
 	<Segmented
 		bind:value={test}
 		label={t('The test', 'آزمون')}
 		options={[
-			{ value: 'disk', label: t('Fill with a disk', 'پر کردن با قرص') },
-			{ value: 'surface', label: t('Fill with any surface', 'پر کردن با هر رویه‌ای') }
+			{ value: 'disk', label: t('Shrinking: a disk', 'جمع شدن: قرص') },
+			{ value: 'surface', label: t('Bounding: any surface', 'مرز بودن: هر سطحی') }
 		]}
 	/>
-	<Timeline bind:value={grown} from={t('loop', 'طوقه')} to={t('filled', 'پر شده')} label={t('Growing the filling', 'رشدِ پرکننده')} duration={2.4} />
+	<Timeline bind:value={grown} from={t('loop', 'حلقه')} to={t('filled', 'پُرشده')} label={t('Growing the filling', 'پُر کردنِ حلقه')} duration={2.4} />
 </Controls>
 <p class="verdict ui" class:ok={verdict.ok} aria-live="polite">
 	<span class="mark"><Icon icon={verdict.ok ? CheckIcon : CrossIcon} size={16} stroke={2} /></span>

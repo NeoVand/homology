@@ -88,7 +88,7 @@
 			new THREE.LineBasicMaterial({ color: color(0xf2d08f), transparent: true, opacity: 0.35 })
 		);
 		scene.add(drop);
-		label([-R - 0.62, Y0 + 0.62 * H, 0], t('graph of f', 'نمودار f'), { className: 'gold small' });
+		label([-R - 0.62, Y0 + 0.62 * H, 0], t('graph of f', 'نمودارِ f'), { className: 'gold small' });
 		const topLbl = label([0, 0, 0], tex('\\theta = 2\\pi'), { className: 'small' });
 		const botLbl = label([0, 0, 0], tex('\\theta = 0'), { className: 'small' });
 
@@ -250,14 +250,14 @@
 		camera={{ position: [0.4, 1.35, 6.4], target: [0, -0.3, 0] }}
 		label={t(
 			'A gold curve climbs a glass cylinder, winding n times around it; a vertical line rises from a target point y on the base circle and meets the curve at the preimages of y, marked green or rose by orientation. The target point can be dragged around the circle.',
-			'خمی طلایی از استوانه‌ای شیشه‌ای بالا می‌رود و n بار دورش می‌پیچد؛ خطی قائم از نقطهٔ مقصدِ y روی دایرهٔ پایین برمی‌خیزد و خم را در پیش‌نگاره‌های y قطع می‌کند که به‌حسبِ جهت سبز یا صورتی‌اند. نقطهٔ مقصد را می‌شود دور دایره کشید.'
+			'یک منحنیِ طلایی از استوانه‌ای شیشه‌ای بالا می‌رود و n بار دورش می‌پیچد. از نقطهٔ مقصد، یعنی y، روی دایرهٔ پایین خطی عمودی بالا می‌رود و در پیش‌نگاره‌های y به منحنی می‌رسد؛ رنگشان، بسته به جهت، سبز یا صورتی است. نقطهٔ مقصد را می‌شود دورِ دایره کشید.'
 		)}
 	/>
 	<div
 		class="keys"
 		role="slider"
 		tabindex="0"
-		aria-label={t('Target point y: arrow keys move it around the circle', 'نقطهٔ مقصد y: کلیدهای جهت‌دار آن را دور دایره می‌برند')}
+		aria-label={t('Target point y: arrow keys move it around the circle', 'نقطهٔ مقصد، y: با کلیدهای جهت‌دار دورِ دایره ببریدش')}
 		aria-valuemin={0}
 		aria-valuemax={359}
 		aria-valuenow={reading}
@@ -266,11 +266,11 @@
 	></div>
 </div>
 <Controls>
-	<Stepper bind:value={n} min={-3} max={3} label={t('degree n', 'درجه n')} />
+	<Stepper bind:value={n} min={-3} max={3} label={t('degree n', 'درجهٔ n')} />
 	<Slider bind:value={a} min={0} max={4.5} step={0.05} label={t('wobble a', 'موج a')} format={(v) => num(Number(v.toFixed(2)))} />
 	<div class="hud ui">
-		<div class="row"><span class="dot g"></span>{t(`${plus} preimage${plus === 1 ? '' : 's'}, f runs forwards`, `${num(plus)} پیش‌نگاره، f رو به جلو`)}</div>
-		<div class="row"><span class="dot r"></span>{t(`${minus} preimage${minus === 1 ? '' : 's'}, f runs backwards`, `${num(minus)} پیش‌نگاره، f رو به عقب`)}</div>
+		<div class="row"><span class="dot g"></span>{t(`${plus} preimage${plus === 1 ? '' : 's'}, f runs forwards`, `${num(plus)} پیش‌نگاره: f جلو می‌رود`)}</div>
+		<div class="row"><span class="dot r"></span>{t(`${minus} preimage${minus === 1 ? '' : 's'}, f runs backwards`, `${num(minus)} پیش‌نگاره: f عقب می‌رود`)}</div>
 		<div class="deg"><TeX tex={`\\deg f = ${plus} - ${minus} = ${plus - minus}`} /></div>
 	</div>
 </Controls>

@@ -217,7 +217,7 @@
 				bind:this={svg}
 				viewBox="-1.15 -1.15 2.3 2.3"
 				role="img"
-				aria-label={say('The unit disk coloured by the direction in which each point moves under the stirring map; fixed points glow', 'قرص یکه؛ رنگِ هر نقطه جهتِ حرکتش را زیر نگاشتِ هم‌زدن نشان می‌دهد و نقطه‌های ثابت می‌درخشند')}
+				aria-label={say('The unit disk coloured by the direction in which each point moves under the stirring map; fixed points glow', 'قرصِ واحد. رنگِ هر نقطه نشان می‌دهد که با هم زدن به کدام طرف می‌رود، و نقطه‌های ثابت می‌درخشند')}
 				onpointermove={move}
 				onpointerup={up}
 				onpointercancel={up}
@@ -271,7 +271,7 @@
 					class="handle"
 					role="slider"
 					tabindex="0"
-					aria-label={say('where the centre is carried (drag it, or use the arrow keys)', 'جایی که مرکز به آن می‌رود (آن را بکشید یا از کلیدهای جهت‌دار استفاده کنید)')}
+					aria-label={say('where the centre is carried (drag it, or use the arrow keys)', 'جایی که مرکزِ قرص می‌رود (آن را بکشید یا از کلیدهای جهت‌دار استفاده کنید)')}
 					aria-valuenow={0}
 					onpointerdown={(e) => down(e, 'shift')}
 					onkeydown={(e) => key(e, 'shift')}
@@ -293,7 +293,7 @@
 			<div class="legend">
 				<div class="wheel" aria-hidden="true" style="background:{wheel}"></div>
 				{#if isFa()}
-					<p>رنگ یعنی جهتِ حرکتِ نقطه؛ تیره یعنی تقریباً بی‌حرکت. دورِ لبه، رنگ‌ها یک بار همهٔ رنگین‌کمان را می‌پیمایند، پس جایی در درون باید همه به هم برسند: <b>یک نقطهٔ ثابت</b>.</p>
+					<p>رنگِ هر نقطه نشان می‌دهد به کدام طرف می‌رود؛ هر جا تیره است، نقطه تقریباً از جایش تکان نمی‌خورد. یک بار که دورِ لبه بگردید، همهٔ رنگین‌کمان را یک بار می‌بینید. پس همهٔ رنگ‌ها باید جایی آن وسط به هم برسند: <b>یک نقطهٔ ثابت</b>.</p>
 				{:else}
 					<p>Colour is the direction in which a point is moved; dark means it barely moves. Around the rim the colours run once through the whole rainbow, so somewhere inside they must all meet: <b>a fixed point</b>.</p>
 				{/if}
@@ -301,7 +301,7 @@
 		</div>
 	</div>
 	<Controls>
-		<Timeline bind:value={twist} min={0} max={12} duration={5} from={say('still', 'آرام')} to={say('stirred', 'هم‌زده')} label={say('Stirring the disk', 'هم زدن قرص')} readout={(v) => (isFa() ? `${num(Number(v.toFixed(1)))} رادیان` : `${v.toFixed(1)} rad`)} />
+		<Timeline bind:value={twist} min={0} max={12} duration={5} from={say('still', 'هم‌نزده')} to={say('stirred', 'هم‌زده')} label={say('Stirring the disk', 'هم زدن قرص')} readout={(v) => (isFa() ? `${num(Number(v.toFixed(1)))} رادیان` : `${v.toFixed(1)} rad`)} />
 		<Segmented
 			bind:value={scale}
 			label={say('Squeeze', 'فشردگی')}
@@ -311,7 +311,7 @@
 				{ value: 0.4, label: say('strong', 'زیاد') }
 			]}
 		/>
-		<Toggle bind:checked={rays} label={say('Try to retract (rays from f(x) through x)', 'تلاش برای درون‌بری (پرتو از \u2066f(x)\u2069 به x)')} />
+		<Toggle bind:checked={rays} label={say('Try to retract (rays from f(x) through x)', 'بردنِ قرص روی لبه (نیم‌خط از \u2066f(x)\u2069 به طرفِ x)')} />
 		<Button
 			variant="subtle"
 			icon={ResetIcon}

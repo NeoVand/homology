@@ -17,10 +17,10 @@
 
 	type Pt = [number, number];
 	const presets: { name: () => string; labels: number[] }[] = [
-		{ name: () => t('Wrap twice', 'دو بار دور زدن'), labels: [0, 1, 2, 0, 1, 2] },
-		{ name: () => t('Wrap once', 'یک بار دور زدن'), labels: [0, 0, 1, 1, 2, 2] },
+		{ name: () => t('Wrap twice', 'دو بار پیچیدن'), labels: [0, 1, 2, 0, 1, 2] },
+		{ name: () => t('Wrap once', 'یک بار پیچیدن'), labels: [0, 0, 1, 1, 2, 2] },
 		{ name: () => t('There and back', 'رفت و برگشت'), labels: [0, 1, 2, 2, 1, 0] },
-		{ name: () => t('Backwards twice', 'دو بار، برعکس'), labels: [0, 2, 1, 0, 2, 1] },
+		{ name: () => t('Backwards twice', 'دو بار برعکس'), labels: [0, 2, 1, 0, 2, 1] },
 		{ name: () => t('One edge, there and back', 'یک یال، رفت و برگشت'), labels: [0, 0, 0, 1, 1, 1] }
 	];
 	let labels = $state<number[]>([0, 1, 2, 0, 1, 2]);
@@ -163,9 +163,9 @@
 	<div class="panes" dir="ltr">
 		<div class="pane">
 			<div class="ptitle ui" dir={isFa() ? 'rtl' : 'ltr'}>
-				{#if isFa()}شش‌ضلعی <TeX tex={'K'} />: روی رأس‌ها بزنید{:else}The hexagon <TeX tex={'K'} />: click its vertices{/if}
+				{#if isFa()}شش‌ضلعیِ <TeX tex={'K'} />: روی رأس‌ها بزنید{:else}The hexagon <TeX tex={'K'} />: click its vertices{/if}
 			</div>
-			<Svg viewBox="0 0 340 320" maxHeight={330} label={t('A hexagon whose vertices are labelled by the vertex of the triangle they map to', 'شش‌ضلعی‌ای که روی هر رأسش شمارهٔ رأسی از مثلث نوشته شده که به آن می‌رود')}>
+			<Svg viewBox="0 0 340 320" maxHeight={330} label={t('A hexagon whose vertices are labelled by the vertex of the triangle they map to', 'شش‌ضلعی‌ای که روی هر رأسش نوشته‌ایم به کدام رأسِ مثلث می‌رود')}>
 				<!-- edges -->
 				{#each hexPos as p, i (i)}
 					{@const q = hexPos[(i + 1) % 6]}
@@ -210,7 +210,7 @@
 						class="hv"
 						role="button"
 						tabindex="0"
-						aria-label={t(`vertex v${i}, mapped to ${labels[i]}; press to change`, `رأس v${i} که به ${labels[i]} می‌رود؛ برای تغییر بزنید`)}
+						aria-label={t(`vertex v${i}, mapped to ${labels[i]}; press to change`, `رأس v${i} که به ${labels[i]} می‌رود؛ بزنید تا عوض شود`)}
 						onclick={() => cycle(i)}
 						onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), cycle(i))}
 					>
@@ -230,9 +230,9 @@
 		</div>
 		<div class="pane">
 			<div class="ptitle ui" dir={isFa() ? 'rtl' : 'ltr'}>
-				{#if isFa()}مثلث توخالی <TeX tex={'L'} />: هر یال چند بار{:else}The hollow triangle <TeX tex={'L'} />: net count on each edge{/if}
+				{#if isFa()}مثلث توخالیِ <TeX tex={'L'} />: از هر یال چند بار{:else}The hollow triangle <TeX tex={'L'} />: net count on each edge{/if}
 			</div>
-			<Svg viewBox="0 0 340 320" maxHeight={330} label={t('The hollow triangle with the net number of times its edges are covered', 'مثلث توخالی، با تعداد خالصِ دفعه‌هایی که هر یالش پیموده می‌شود')}>
+			<Svg viewBox="0 0 340 320" maxHeight={330} label={t('The hollow triangle with the net number of times its edges are covered', 'مثلث توخالی. روی هر یال نوشته‌ایم که، با حسابِ جهت، چند بار از آن رد می‌شویم')}>
 				{#each triEdges as [a, b], r (r)}
 					{@const p = triPos[a]}
 					{@const q = triPos[b]}
@@ -267,7 +267,7 @@
 					<text x={p[0]} y={p[1] + 5.5} text-anchor="middle" class="vlab">{vname[j]}</text>
 				{/each}
 				<SvgTeX x={TX[0]} y={TX[1] + 16} tex={`f_\\#(z) = ${w === 0 ? '0' : w === 1 ? '' : w === -1 ? '-' : w}${w === 0 ? '' : "z'"}`} size={16} color="var(--gold-bright)" w={120} h={28} />
-				<text x={TX[0]} y={302} text-anchor="middle" class="turns ui">{t(`the bead has gone round ${turns.toFixed(2)} times`, `مهره تا اینجا ${num(turns.toFixed(2).replace('.', '٫').replace('-', '−'))} دور زده است`)}</text>
+				<text x={TX[0]} y={302} text-anchor="middle" class="turns ui">{t(`the bead has gone round ${turns.toFixed(2)} times`, `مهره تا اینجا ${num(turns.toFixed(2).replace('.', '٫').replace('-', '−'))} دور چرخیده است`)}</text>
 			</Svg>
 		</div>
 	</div>
@@ -280,15 +280,15 @@
 		<p class="small">
 			{#if isFa()}
 				{#if w === 0}
-					نگارهٔ دور <b>صفر</b> است: رفت و برگشت‌ها همدیگر را خنثی می‌کنند و طوقهٔ شش‌ضلعی به ردهٔ صفر می‌رود.
+					نگارهٔ دور <b>صفر</b> است: هرچه جلو رفته‌ایم برگشته‌ایم، پس حلقهٔ شش‌ضلعی به <TeX tex={'0'} /> می‌رود.
 				{:else}
-					یک دورِ کامل روی شش‌ضلعی، <b>{num(Math.abs(w))}</b> دور روی مثلث است{w < 0 ? '، در جهت وارونه' : ''}. روی همولوژی،
-					<TeX tex={'f_*'} /> یعنی ضرب در <TeX tex={String(w)} />.
+					یک بار که دورِ شش‌ضلعی بگردیم، <b>{num(Math.abs(w))}</b> بار دورِ مثلث گشته‌ایم{w < 0 ? '، ولی برعکس' : ''}. پس <TeX tex={'f_*'} /> روی همولوژی
+					ضرب در <TeX tex={String(w)} /> است.
 				{/if}
 			{:else if w === 0}
-				The image cycle is <b>zero</b>: going forwards and backwards cancels, so the hexagon’s loop is sent to the trivial class.
+				The image cycle is <b>zero</b>: every step forwards is undone by a step backwards, so the hexagon’s loop goes to <TeX tex={'0'} />.
 			{:else}
-				Going once around the hexagon goes <b>{Math.abs(w)}</b> time{Math.abs(w) === 1 ? '' : 's'} around the triangle{w < 0 ? ', backwards' : ''}: on homology,
+				One trip around the hexagon goes <b>{Math.abs(w)}</b> time{Math.abs(w) === 1 ? '' : 's'} around the triangle{w < 0 ? ', backwards' : ''}. On homology,
 				<TeX tex={'f_*'} /> is multiplication by <b>{w}</b>.
 			{/if}
 		</p>
@@ -309,7 +309,7 @@
 		{#each presets as p, i (i)}
 			<Button variant="ghost" active={p.labels.join() === labels.join()} onclick={() => (labels = p.labels.slice())}>{p.name()}</Button>
 		{/each}
-		<Toggle bind:checked={animate} label={t('Run the bead', 'حرکت مهره')} />
+		<Toggle bind:checked={animate} label={t('Run the bead', 'حرکتِ مهره')} />
 	</Controls>
 </div>
 

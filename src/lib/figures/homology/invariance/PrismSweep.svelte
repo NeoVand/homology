@@ -140,11 +140,11 @@
 	camera={{ position: [0.6, 3.1, 5.6], target: [0, -0.1, 0.4] }}
 	label={say(
 		'A loop on a torus slides along a homotopy and sweeps out a violet band whose boundary is the final loop minus the initial loop',
-		'طوقه‌ای روی چنبره در طول یک هموتوپی می‌لغزد و نواری بنفش جارو می‌کند که مرزش طوقهٔ پایانی منهای طوقهٔ آغازی است'
+		'حلقه‌ای روی چنبره با یک هموتوپی سُر می‌خورد و پشتِ سرش نواری بنفش می‌ماند. مرزِ این نوار حلقهٔ آخر منهای حلقهٔ اول است'
 	)}
 />
 <Controls>
-	<Timeline bind:value={t} from="s = 0" to="s = 1" label={say('Sliding the loop along the homotopy', 'لغزاندنِ طوقه در طول هموتوپی')} duration={3.2} />
+	<Timeline bind:value={t} from="s = 0" to="s = 1" label={say('Sliding the loop along the homotopy', 'سُر دادنِ حلقه با هموتوپی')} duration={3.2} />
 	<span class="eq"><TeX tex={String.raw`\partial\,P(z) = g_\#(z) - f_\#(z)`} /></span>
 </Controls>
 

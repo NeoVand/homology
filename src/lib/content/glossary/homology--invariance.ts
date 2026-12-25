@@ -6,7 +6,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'retraction',
 		term: 'Retraction',
-		def: 'A continuous map \\(r\\colon X\\to A\\) onto a subspace that fixes every point of \\(A\\). There is no retraction of the disk \\(D^n\\) onto its boundary sphere \\(S^{n-1}\\), and that is what proves Brouwer’s fixed point theorem.',
+		def: 'A continuous map \\(r\\colon X\\to A\\) from a space onto a subspace that fixes every point of \\(A\\). There is no retraction of the disk \\(D^n\\) onto its boundary sphere \\(S^{n-1}\\), and Brouwer’s fixed point theorem follows from that.',
 		chapter,
 		anchor: 'def-retraction',
 		see: ['deformation-retraction', 'brouwer-fixed-point-theorem']
@@ -38,7 +38,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'functoriality',
 		term: 'Functoriality',
-		def: 'The rules \\((g\\circ f)_* = g_*\\circ f_*\\) and \\((\\mathrm{id})_* = \\mathrm{id}\\): homology turns spaces into groups and maps into homomorphisms, respecting composition. This is what it means for homology to be a *functor*.',
+		def: 'The rules \\((g\\circ f)_* = g_*\\circ f_*\\) and \\((\\mathrm{id})_* = \\mathrm{id}\\): homology turns spaces into groups and maps into homomorphisms, and respects composition. This is what we mean when we call homology a *functor*.',
 		chapter,
 		anchor: 'thm-functoriality',
 		see: ['induced-map']
@@ -62,7 +62,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'homotopy-invariance',
 		term: 'Homotopy invariance',
-		def: 'Homotopic maps induce the same homomorphisms on homology. Consequently homotopy equivalent spaces — in particular homeomorphic ones — have isomorphic homology groups.',
+		def: 'Homotopic maps induce the same homomorphisms on homology. So homotopy equivalent spaces, and in particular homeomorphic ones, have isomorphic homology groups.',
 		chapter,
 		anchor: 'thm-homotopy-invariance',
 		see: ['chain-homotopy', 'prism-operator']
@@ -70,7 +70,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'prism-operator',
 		term: 'Prism operator',
-		def: 'The chain homotopy \\(P\\) built from a homotopy \\(H\\): it sends a simplex \\(\\sigma\\) to the prism swept out by \\(\\sigma\\), cut into simplices. Its boundary is top minus bottom minus sides: \\(\\partial P(\\sigma) = g_\\#\\sigma - f_\\#\\sigma - P(\\partial\\sigma)\\).',
+		def: 'The chain homotopy \\(P\\) built from a homotopy \\(H\\): it sends a simplex \\(\\sigma\\) to the prism that \\(\\sigma\\) sweeps out, cut into simplices. The boundary of the prism is top minus bottom minus sides: \\(\\partial P(\\sigma) = g_\\#\\sigma - f_\\#\\sigma - P(\\partial\\sigma)\\).',
 		chapter,
 		anchor: 'homotopy-invariance',
 		see: ['chain-homotopy']
@@ -110,7 +110,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'fixed-point-index',
 		term: 'Fixed-point index',
-		def: 'A sign (or integer) attached to an isolated fixed point, measuring how the map turns around it; for a nondegenerate fixed point it is the sign of \\(\\det(I - Df)\\). The indices of all fixed points add up to the Lefschetz number.',
+		def: 'An integer attached to an isolated fixed point. In the plane it says how many times the direction from \\(x\\) to \\(f(x)\\) turns as \\(x\\) walks once around the point, with a sign for the direction of turning. The indices of all the fixed points add up to the Lefschetz number; for a map of the disk to itself that is \\(1\\).',
 		chapter,
 		anchor: 'brouwer',
 		see: ['lefschetz-number']
@@ -150,7 +150,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'antipodal-map',
 		term: 'Antipodal map',
-		def: 'The map \\(x\\mapsto -x\\) of a sphere, sending each point to the opposite point. On \\(S^n\\) it has degree \\((-1)^{n+1}\\): orientation-preserving on odd spheres, reversing on even ones.',
+		def: 'The map \\(x\\mapsto -x\\) of a sphere, sending each point to the opposite point. On \\(S^n\\) it has degree \\((-1)^{n+1}\\): it keeps orientation when \\(n\\) is odd and reverses it when \\(n\\) is even.',
 		chapter,
 		anchor: 'prop-degree',
 		see: ['degree', 'hairy-ball-theorem']
@@ -158,7 +158,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'tangent-vector-field',
 		term: 'Tangent vector field (on a sphere)',
-		def: 'A continuous choice of a vector \\(v(x)\\) tangent to the sphere at each point \\(x\\), i.e. with \\(x\\cdot v(x) = 0\\). Picture hair lying flat; a zero is a cowlick.',
+		def: 'A continuous choice of a vector \\(v(x)\\) tangent to the sphere at each point \\(x\\), that is, with \\(x\\cdot v(x) = 0\\). Picture hair lying flat; a zero is a cowlick.',
 		chapter,
 		anchor: 'hairy-ball',
 		see: ['hairy-ball-theorem']
@@ -166,7 +166,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'hairy-ball-theorem',
 		term: 'Hairy ball theorem',
-		def: '\\(S^n\\) has a nowhere-zero continuous tangent vector field exactly when \\(n\\) is odd. So every tangent field on the ordinary sphere \\(S^2\\) vanishes somewhere, while a torus can be combed flat.',
+		def: '\\(S^n\\) has a nowhere-zero continuous tangent vector field if and only if \\(n\\) is odd. So every tangent field on the ordinary sphere \\(S^2\\) vanishes somewhere, while a torus can be combed with no calm spot.',
 		chapter,
 		anchor: 'thm-hairy-ball',
 		see: ['tangent-vector-field', 'antipodal-map', 'degree']
@@ -182,7 +182,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'lefschetz-fixed-point-theorem',
 		term: 'Lefschetz fixed point theorem',
-		def: 'If \\(X\\) is a finite simplicial complex (or a retract of one, such as a compact manifold) and \\(\\tau(f)\\neq 0\\), then \\(f\\colon X\\to X\\) has a fixed point. It generalizes Brouwer’s theorem.',
+		def: 'If \\(X\\) is a finite simplicial complex (or a space onto which one retracts, such as a compact manifold) and \\(\\tau(f)\\neq 0\\), then \\(f\\colon X\\to X\\) has a fixed point. Brouwer’s theorem is the case of a disk.',
 		chapter,
 		anchor: 'thm-lefschetz',
 		see: ['lefschetz-number', 'brouwer-fixed-point-theorem']

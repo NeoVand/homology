@@ -58,7 +58,7 @@
 		bind:svg
 		viewBox="0 0 600 400"
 		maxHeight={420}
-		label={say('A serpentine closed curve; a draggable probe with a ray to the right', 'خم بستهٔ مارپیچی، با کاوشگری که می‌شود آن را کشید و پرتوی که از آن به راست می‌رود')}
+		label={say('A serpentine closed curve; a draggable probe with a ray to the right', 'یک منحنیِ بستهٔ مارپیچی، و نقطه‌ای که می‌شود جابه‌جایش کرد؛ از این نقطه نیم‌خطی به راست کشیده‌ایم')}
 		onpointermove={move}
 		onpointerup={up}
 		onpointerleave={up}
@@ -82,7 +82,7 @@
 			<text x={c[0] + 8} y={c[1] - 10 - 3 * (k - 1)} text-anchor="start" class="num" style="font-size:{15 * k}px">{i + 1}</text>
 		{/each}
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-		<g class="probe" role="slider" tabindex="0" aria-label={say('probe point; drag it or use the arrow keys', 'کاوشگر؛ آن را بکشید یا از کلیدهای جهت‌دار استفاده کنید')} aria-valuenow={crossings.length} onpointerdown={down} onkeydown={key}>
+		<g class="probe" role="slider" tabindex="0" aria-label={say('probe point; drag it or use the arrow keys', 'نقطهٔ آزمایش؛ آن را بکشید یا از کلیدهای جهت‌دار استفاده کنید')} aria-valuenow={crossings.length} onpointerdown={down} onkeydown={key}>
 			<circle cx={probe[0]} cy={probe[1]} r="18" fill="transparent" />
 			<circle cx={probe[0]} cy={probe[1]} r="11" class="halo" class:in={inside} />
 			<circle cx={probe[0]} cy={probe[1]} r="6" class="dot" class:in={inside} />
@@ -95,9 +95,9 @@
 					`${num(crossings.length)} برخورد: ${crossings.length % 2 === 1 ? 'فرد' : 'زوج'}`
 				)}</span>
 			<span class="pill">{say('winding number', 'عدد پیچش:')} <TeX tex={say(`= ${w}`, `${w}`)} /></span>
-			<span class="verdict" class:in={inside}>{inside ? say('inside', 'درون') : say('outside', 'بیرون')}</span>
+			<span class="verdict" class:in={inside}>{inside ? say('inside', 'داخل') : say('outside', 'بیرون')}</span>
 		</div>
-		<Toggle bind:checked={reveal} label={say('Reveal the inside', 'نمایش درون')} />
+		<Toggle bind:checked={reveal} label={say('Reveal the inside', 'نمایشِ داخل')} />
 	</Controls>
 </div>
 

@@ -22,10 +22,10 @@
 
 	const RS = 1.45; // display radius of the sphere
 	const info: Record<Mode, { zeros: [number, number, number][]; idx: string[]; note: () => string }> = {
-		whirl: { zeros: [[0, 1, 0], [0, -1, 0]], idx: ['+1', '+1'], note: () => t('Spin the hair around an axis: two calm spots, at the poles.', 'موها را دورِ یک محور بچرخانید: دو نقطهٔ آرام می‌ماند، در دو قطب.') },
-		flow: { zeros: [[0, 1, 0], [0, -1, 0]], idx: ['+1', '+1'], note: () => t('Comb everything “northwards”: hair parts at the south pole and piles up at the north.', 'همه را «رو به شمال» شانه کنید: موها در قطب جنوب از هم باز می‌شوند و در قطب شمال به هم می‌رسند.') },
-		cowlick: { zeros: [[0, 1, 0]], idx: ['+2'], note: () => t('The cleverest combing: a single cowlick. But that one you cannot get rid of.', 'زیرکانه‌ترین شانه: فقط یک گردابِ مو می‌ماند؛ اما از همین یکی نمی‌شود خلاص شد.') },
-		torus: { zeros: [], idx: [], note: () => t('On a doughnut, comb around the hole (with a slight spiral): no calm spot anywhere.', 'روی دونات، دورِ حفره شانه کنید (با کمی پیچش): هیچ نقطهٔ آرامی نمی‌ماند.') }
+		whirl: { zeros: [[0, 1, 0], [0, -1, 0]], idx: ['+1', '+1'], note: () => t('Spin the hair around an axis: two calm spots, at the poles.', 'موها را دورِ یک محور شانه کنید: دو نقطهٔ آرام می‌ماند، در دو قطب.') },
+		flow: { zeros: [[0, 1, 0], [0, -1, 0]], idx: ['+1', '+1'], note: () => t('Comb everything “northwards”: hair parts at the south pole and piles up at the north.', 'همه را «رو به شمال» شانه کنید: موها در قطب جنوب از هم باز می‌شوند و در قطب شمال روی هم جمع می‌شوند.') },
+		cowlick: { zeros: [[0, 1, 0]], idx: ['+2'], note: () => t('The cleverest combing: a single cowlick. But that one you cannot get rid of.', 'زرنگ‌ترین شانه: فقط یک گردابِ مو می‌ماند. ولی از شرِ همین یکی نمی‌شود خلاص شد.') },
+		torus: { zeros: [], idx: [], note: () => t('On a doughnut, comb around the hole (with a slight spiral): no calm spot anywhere.', 'روی دونات، دورِ سوراخ شانه کنید (کمی هم مارپیچ): هیچ نقطهٔ آرامی نمی‌ماند.') }
 	};
 
 	/** tangent fields on the unit sphere */
@@ -284,7 +284,7 @@
 	camera={{ position: [0, 2.3, 5.6] }}
 	label={t(
 		'Streaks flowing along a tangent vector field: on the sphere there is always a point where the field vanishes; on the torus there need not be',
-		'رگه‌هایی که در راستای یک میدان برداری مماس جاری‌اند: روی کره همیشه نقطه‌ای هست که میدان در آن صفر می‌شود؛ روی چنبره لازم نیست باشد'
+		'رگه‌هایی که در جهتِ یک میدان برداریِ مماس جاری‌اند. روی کره همیشه نقطه‌ای هست که میدان در آن صفر است؛ روی چنبره می‌شود چنین نقطه‌ای نباشد'
 	)}
 >
 	<div class="note ui">{info[mode].note()}</div>
@@ -294,7 +294,7 @@
 		bind:value={mode}
 		label={t('Choose a combing', 'یک شانه انتخاب کنید')}
 		options={[
-			{ value: 'whirl', label: t('Sphere: whirl', 'کره: چرخان') },
+			{ value: 'whirl', label: t('Sphere: whirl', 'کره: چرخشی') },
 			{ value: 'flow', label: t('Sphere: northwards', 'کره: رو به شمال') },
 			{ value: 'cowlick', label: t('Sphere: one cowlick', 'کره: یک گرداب') },
 			{ value: 'torus', label: t('Torus: combed', 'چنبره: شانه‌شده') }
