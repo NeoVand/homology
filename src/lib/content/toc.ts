@@ -303,7 +303,7 @@ const source: Part[] = [
 				blurb:
 					'The cochain complex, δ∘δ = 0, cohomology groups and their computation, contravariance, and the Universal Coefficient Theorem with its surprising torsion shift.',
 				prereqs: ['cohomology/cochains', 'foundations/linear-algebra'],
-				minutes: 40
+				minutes: 50
 			},
 			{
 				id: 'cohomology/differential-forms',
@@ -323,7 +323,7 @@ const source: Part[] = [
 				blurb:
 					'The vortex field around a puncture, closed versus exact forms, the Poincaré lemma, de Rham’s theorem, and integration as the pairing of homology with cohomology.',
 				prereqs: ['cohomology/differential-forms', 'cohomology/cohomology-groups'],
-				minutes: 40
+				minutes: 50
 			},
 			{
 				id: 'cohomology/cup-product',
