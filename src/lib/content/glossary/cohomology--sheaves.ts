@@ -35,7 +35,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'holonomy',
 		term: 'Holonomy (loop test)',
-		def: 'What you accumulate by going once around a loop of overlaps — for three arcs on a circle, \\(c_{01}+c_{12}-c_{02}\\) (or a product, for multiplicative groups). It vanishes exactly for coboundaries.',
+		def: 'What you collect by going once around a loop of overlaps: for three arcs on a circle, \\(c_{01}+c_{12}-c_{02}\\) (or a product, if the group is written with multiplication). For three arcs it vanishes if and only if the cochain is a coboundary.',
 		chapter
 	},
 	{
@@ -92,7 +92,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'monodromy',
 		term: 'Monodromy',
-		def: 'The change in a local solution after following it continuously around a loop — for example, a branch of \\(\\sqrt z\\) comes back as its negative after one turn around \\(0\\).',
+		def: 'The change in a local solution when you follow it continuously around a loop. For example, a branch of \\(\\sqrt z\\) comes back as its negative after one turn around \\(0\\).',
 		chapter
 	},
 	{
@@ -104,7 +104,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'orientation-sheaf',
 		term: 'Orientation sheaf',
-		def: 'The sheaf whose sections over an open set are its orientations. It has a global section exactly when the surface is orientable; on the Möbius band its Čech class is nonzero.',
+		def: 'The sheaf whose sections over an open set are its orientations. It has a global section if and only if the surface is orientable; on the Möbius band its Čech class is nontrivial.',
 		chapter
 	},
 	{
@@ -124,7 +124,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'cellular-sheaf',
 		term: 'Cellular sheaf',
-		def: 'Vector spaces (stalks) on the vertices and edges of a graph — or the cells of a complex — with a linear restriction map from each vertex to each edge at it. \\(H^0\\) is the space of global sections.',
+		def: 'Vector spaces (stalks) on the vertices and edges of a graph, or on the cells of a complex, with a linear restriction map from each vertex to each edge at it. \\(H^0\\) is the space of global sections.',
 		chapter,
 		anchor: 'def-cellular-sheaf',
 		see: ['sheaf-laplacian']
@@ -132,7 +132,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'stalk',
 		term: 'Stalk',
-		def: 'The data a sheaf attaches at a single place. At a point \\(x\\) of a space it consists of the *germs* at \\(x\\): sections defined near \\(x\\), two of them counted the same when they agree on a smaller neighbourhood of \\(x\\). In a cellular sheaf it is the vector space on one vertex or edge.',
+		def: 'The values a sheaf allows at a single place. At a point \\(x\\) of a space they are the *germs* at \\(x\\): sections defined near \\(x\\), where two of them count as the same if they agree on some smaller neighbourhood of \\(x\\). In a cellular sheaf it is the vector space on one vertex or edge.',
 		chapter,
 		anchor: 'def-cellular-sheaf'
 	},

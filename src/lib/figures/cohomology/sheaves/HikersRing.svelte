@@ -121,7 +121,7 @@
 			return m;
 		});
 		const barLbl = MEET.map(() => label([0, 0, 0], '', { className: 'hr-gap' }));
-		const names = [t('first hiker', 'کوهنورد اول'), t('second hiker', 'کوهنورد دوم'), t('third hiker', 'کوهنورد سوم')];
+		const names = [t('first hiker', 'کوهنوردِ اول'), t('second hiker', 'کوهنوردِ دوم'), t('third hiker', 'کوهنوردِ سوم')];
 		const nameLbl = names.map((s, k) => label([0, 0, 0], s, { className: `${COLOURS[k]} small` }));
 
 		api = {
@@ -208,30 +208,30 @@
 	controls={{ autoRotate: false, maxPolarAngle: 1.5 }}
 	label={t(
 		'A ring trail on the rim of a crater lake. Three height profiles float above it, one for each hiker, at different levels because each altimeter has its own zero. Bars on the three shared stretches show how far neighbouring profiles disagree.',
-		'مسیری حلقه‌ای روی لبهٔ یک دریاچهٔ آتشفشانی. سه نیمرخ ارتفاع بالای آن شناورند، یکی برای هر کوهنورد، و چون هر ارتفاع‌سنج صفرِ خودش را دارد در سطح‌های متفاوتی قرار گرفته‌اند. میله‌هایی روی سه بخش مشترک نشان می‌دهند که نیمرخ‌های همسایه چقدر اختلاف دارند.'
+		'مسیری که دورِ یک دریاچهٔ آتشفشانی می‌گردد. بالای آن سه نیم‌رخ در هوا ایستاده‌اند، برای هر کوهنورد یکی، و چون هر ارتفاع‌سنج صفرِ خودش را دارد، هم‌تراز نیستند. میله‌های روی سه قسمتِ مشترک نشان می‌دهند که نیم‌رخ‌های همسایه چقدر با هم اختلاف دارند.'
 	)}
 />
 
 <div class="readout ui" aria-live="polite">
 	<div class="line">
-		<span class="k">{t('Differences, once round the ring', 'اختلاف‌ها، یک دور کامل')}</span>
+		<span class="k">{t('Differences, once round the ring', 'اختلاف‌ها در یک دورِ کامل')}</span>
 		<span class="sum" class:ok={sum === 0}><TeX tex={`${term(g[0], true)} ${term(g[1])} ${term(g[2])} = ${sum}`} /></span>
 	</div>
 	<p class:ok={closed === 3} class:bad={sum !== 0 && closed === 2}>
 		{#if closed === 3}
 			{t(
 				'All three gaps are closed: the profiles join into one height map of the whole ring.',
-				'هر سه شکاف بسته شد: نیمرخ‌ها به هم پیوستند و نقشهٔ ارتفاع کلِ حلقه به دست آمد.'
+				'هر سه شکاف بسته شد: نیم‌رخ‌ها به هم رسیدند و نقشهٔ ارتفاعِ کلِ حلقه را داریم.'
 			)}
 		{:else if sum !== 0 && closed === 2}
 			{t(
 				`Two gaps are closed, and the whole sum, ${DRIFT} metres, has gathered in the third. Close that one, and another opens.`,
-				`دو شکاف بسته شد و همهٔ مجموع، یعنی ${num(DRIFT)} متر، در شکاف سوم جمع شد. آن را که ببندید، یکی دیگر باز می‌شود.`
+				`دو شکاف بسته شد و کلِ آن ${num(DRIFT)} متر رفت در شکافِ سوم. آن را هم که ببندید، یکی دیگر باز می‌شود.`
 			)}
 		{:else}
 			{t(
 				'Move a zero: one of the hiker’s two differences grows and the other shrinks by the same amount. The sum does not notice.',
-				'یکی از صفرها را جابه‌جا کنید: از دو اختلاف آن کوهنورد یکی زیاد می‌شود و دیگری به همان اندازه کم. مجموع تکان نمی‌خورد.'
+				'صفرِ یکی را جابه‌جا کنید: از دو اختلافش یکی زیاد می‌شود و دیگری همان‌قدر کم. جمعشان تکان نمی‌خورد.'
 			)}
 		{/if}
 	</p>
@@ -242,16 +242,16 @@
 		bind:value={story}
 		options={[
 			{ value: 'honest', label: t('Good altimeters', 'ارتفاع‌سنج‌های سالم') },
-			{ value: 'drift', label: t('One that drifts', 'یکی که خطا می‌کند') }
+			{ value: 'drift', label: t('One that drifts', 'یکی خراب است') }
 		]}
 		label={t('Altimeters', 'ارتفاع‌سنج‌ها')}
 	/>
-	<Button onclick={() => glide(BASE[1], BASE[2])}>{t('Line them up', 'هم‌تراز کردن')}</Button>
+	<Button onclick={() => glide(BASE[1], BASE[2])}>{t('Line them up', 'به هم برسانید')}</Button>
 	<Button onclick={() => glide(0, 0)}>{t('Start again', 'از نو')}</Button>
 </Controls>
 <Controls>
-	<Slider bind:value={f2} min={0} max={90} step={5} label={t('Second hiker’s zero moves up by', 'بالا بردن صفرِ کوهنورد دوم')} format={metres} oninput={stop} />
-	<Slider bind:value={f3} min={0} max={90} step={5} label={t('Third hiker’s zero moves up by', 'بالا بردن صفرِ کوهنورد سوم')} format={metres} oninput={stop} />
+	<Slider bind:value={f2} min={0} max={90} step={5} label={t('Second hiker’s zero moves up by', 'بالا بردنِ صفرِ کوهنوردِ دوم')} format={metres} oninput={stop} />
+	<Slider bind:value={f3} min={0} max={90} step={5} label={t('Third hiker’s zero moves up by', 'بالا بردنِ صفرِ کوهنوردِ سوم')} format={metres} oninput={stop} />
 </Controls>
 
 <style>

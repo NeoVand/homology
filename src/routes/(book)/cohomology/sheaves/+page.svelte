@@ -36,7 +36,7 @@
 			title: 'Sheaf Theory through Examples',
 			author: 'Daniel Rosiak (MIT Press, 2022)',
 			url: 'https://doi.org/10.7551/mitpress/12581.001.0001',
-			note: 'The gentlest book-length introduction: sheaves met through colourings, data, chess and music before any formalism. Open access.',
+			note: 'The gentlest book-length introduction: you meet sheaves through colourings, data, chess and music before any formalism. Open access.',
 			kind: 'book' as const,
 			free: true
 		},
@@ -52,7 +52,7 @@
 			title: 'Toward a Spectral Theory of Cellular Sheaves',
 			author: 'Jakob Hansen and Robert Ghrist (J. Appl. Comput. Topology, 2019)',
 			url: 'https://arxiv.org/abs/1808.01513',
-			note: 'Clean definitions of cellular sheaves, the sheaf Laplacian, and the heat flow that settles on global sections — the mathematics behind the currency figure.',
+			note: 'Clean definitions of cellular sheaves, the sheaf Laplacian, and the heat flow that settles on global sections: the mathematics behind the coffee prices of our last figure.',
 			kind: 'paper' as const,
 			free: true
 		},
@@ -67,7 +67,7 @@
 			title: 'Coverage in sensor networks via persistent homology',
 			author: 'Vin de Silva and Robert Ghrist (Algebr. Geom. Topol. 7, 2007)',
 			url: 'https://doi.org/10.2140/agt.2007.7.339',
-			note: 'How to certify that a region is covered by sensors using only who-can-hear-whom information — nerves and homology at work. Research level, open access.',
+			note: 'How to be sure that sensors cover a region when all you know is who can hear whom: nerves and homology at work. Research level, open access.',
 			kind: 'paper' as const,
 			free: true
 		},
@@ -75,7 +75,7 @@
 			title: 'On the Cohomology of Impossible Figures',
 			author: 'Roger Penrose (Structural Topology 17, 1991; reprinted in Leonardo 25, 1992)',
 			url: 'https://doi.org/10.2307/1575844',
-			note: 'Penrose’s own short paper: impossible figures as Čech cohomology classes with coefficients in the positive reals.',
+			note: 'Penrose’s own short paper: impossible figures as Čech cohomology classes with coefficients in the positive real numbers. After this chapter you can read it.',
 			kind: 'paper' as const
 		},
 		{
@@ -113,7 +113,7 @@
 			title: 'Contextuality, Cohomology and Paradox',
 			author: 'Samson Abramsky, Rui Soares Barbosa, Kohei Kishida, Raymond Lal, Shane Mansfield (2015)',
 			url: 'https://arxiv.org/abs/1502.03097',
-			note: 'For the adventurous: the same local-to-global obstructions detect “contextuality” in quantum mechanics and logical paradoxes.',
+			note: 'For the adventurous: the same obstructions, from local to global, detect “contextuality” in quantum mechanics and paradoxes in logic.',
 			kind: 'paper' as const,
 			free: true
 		}
@@ -133,37 +133,38 @@
 </p>
 
 <p>
-	This tension between <em>local</em> and <em>global</em> has followed us through the whole of Part IV. In <Ref
+	The last chapter looked at a whole manifold at once. In this one we never see more than a page at a time. The tension
+	between <em>local</em> and <em>global</em> has followed us through the whole of Part IV: in <Ref
 		to="cohomology/cochains"
-	/> an impossible staircase was a set of step heights that looked fine around every corner but could not come from any
-	actual height. In <Ref to="cohomology/de-rham" /> the angle around the origin was a perfectly good function near every
-	point of the punctured plane but not on the plane as a whole. Both times, cohomology measured exactly how the local
-	pieces failed to fit together. Now the theme becomes a definition: describe a space by how it is <em>covered</em> by
-	small pieces, describe data by how it lives on those pieces, and decide — from the overlaps alone — whether the pieces
-	can be glued.
+	/> a staircase looked fine around every corner, and yet no heights could produce it; in <Ref to="cohomology/de-rham" /> the
+	angle around the origin was a perfectly good function near every point of the punctured plane, but not on the plane as a
+	whole. Both times, cohomology measured how the local pieces failed to fit together.
+</p>
+
+<p>
+	Now we turn this theme into a definition. We describe a space by the small pieces that <em>cover</em> it, and we describe data
+	by how they live on those pieces. Then we ask the overlaps, and nothing but the overlaps, whether the pieces can be glued.
 </p>
 
 <Ahead>
 	<p>
-		One question runs through the chapter: <em>when do local pieces of data fit together into one global piece?</em>
-		Three tools answer it. The <strong>nerve</strong> of a cover turns a pattern of overlapping pieces into a simplicial
-		complex with the same holes; it lets sensors that do not know where they are find a gap in their coverage, and it is
-		how persistent homology (<Ref to="homology/persistence" />) builds shapes from data. <strong>Čech cohomology</strong>
-		computes the cohomology groups you already know from the overlaps alone. <strong>Sheaves</strong> let the data
-		change from place to place — heights, square roots, orientations, depths, prices — so that one kind of cohomology
-		class can say exactly why each of them fails to glue. In the next chapter (<Ref
-			to="cohomology/characteristic-classes"
-		/>) the same Čech cocycles, now with values in groups such as \(\{\pm 1\}\) and the circle of phases, classify twisted
-		families of vector spaces — from the Möbius band to the magnetic monopole.
+		One question runs through the chapter: <em>when do local pieces of data fit together into one global piece?</em> We shall
+		answer it with three tools. The <strong>nerve</strong> of a cover turns a pattern of overlapping pieces into a simplicial
+		complex with the same holes. <strong>Čech cohomology</strong> finds the cohomology groups you already know by looking only
+		at the overlaps. And <strong>sheaves</strong> let the data be nearly anything that can be cut down to a smaller piece:
+		heights, square roots, orientations, depths, prices. One and the same kind of cohomology class will then say why each of
+		them can fail to glue. In the next chapter (<Ref to="cohomology/characteristic-classes" />) this bookkeeping sorts out
+		twisted families of vector spaces, from the Möbius band to the magnetic monopole.
 	</p>
 </Ahead>
 
 <h2 id="local-and-global">Local pieces, global questions</h2>
 
 <p>
-	Imagine a circular ridge trail around a crater lake, and three hikers who split it between them. Each carries an
-	altimeter that has not been calibrated: it measures heights correctly, but from its own arbitrary zero. So each hiker
-	can draw a perfect height profile of her own stretch of trail, but her numbers mean “metres above <em>my</em> zero”.
+	Imagine a ridge trail that runs in a ring around a crater lake, and three hikers who split it between them. Each carries an
+	altimeter that nobody has calibrated: it measures differences in height correctly, but from an arbitrary zero of its own. So
+	each hiker can draw a perfect height profile of her own stretch of trail, but her numbers mean “metres above <em>my</em>
+	zero”.
 </p>
 
 <p>
@@ -174,7 +175,7 @@
 
 <Question>
 	<p>
-		Can the three hikers agree on <em>one</em> zero — that is, can they shift their readings so that all three profiles
+		Can the three hikers agree on <em>one</em> zero? In other words, can they shift their readings so that all three profiles
 		join into a single, consistent height map of the whole ring?
 	</p>
 </Question>
@@ -191,37 +192,44 @@
 <p>
 	Try it with numbers. Walk once round the ring, and each time you pass from one hiker’s stretch into the next, note how
 	much higher the new hiker’s numbers run: say \(+40\), then \(+25\), then \(-65\). These add up to zero, and that settles
-	it. Fix the first hiker’s zero, and the other two are forced: the second must move her zero up by \(40\) metres, the
-	third by \(65\). Now suppose the third altimeter loses height while its owner walks
-	alone, so that the last offset comes out as \(-35\). Stitch the profiles together as you walk, and by the time you are
-	back where you started, the stitched profile lies \(30\) metres below its own beginning: the trail has become an Escher
-	staircase, descending for ever (climbing, if you walk the other way) and yet returning to its start. No shifting of zeros can help. Moving one hiker’s
-	zero raises one of her two offsets and lowers the other by the same amount, so the sum around the ring never changes.
-	You met exactly this test in <Ref to="cohomology/cochains" />: a labelling of the edges of a loop is a gradient exactly
-	when its sum around the loop is zero.
+	it. Leave the first hiker’s zero alone, and the other two have no choice. The second must move her zero up by \(40\) metres,
+	which makes all her readings \(40\) smaller, and the third must move hers up by \(40 + 25 = 65\). Now all three gaps are closed.
 </p>
 
-<p>The example has three ingredients, and each will get its own section.</p>
+<p>
+	Next, suppose that the third altimeter loses height while its owner walks alone, so that the last offset comes out as
+	\(-35\). The offsets now add up to \(40 + 25 - 35 = 30\), and not to \(0\). Stitch the profiles together as you walk, and by
+	the time you are back where you started, the stitched profile lies \(30\) metres below its own beginning: the trail has
+	become an Escher staircase, descending for ever (climbing, if you walk the other way) and yet returning to its start.
+</p>
+
+<p>
+	No shifting of zeros can help. Moving one hiker’s zero raises one of her two offsets and lowers the other by the same amount,
+	so the sum around the ring never changes. This is the gradient test of <Ref to="cohomology/cochains" />: numbers on the
+	edges of a loop come from heights if and only if their sum around the loop is zero.
+</p>
+
+<p>The example has three ingredients, and each will get a section of its own, in this order.</p>
 
 <ol>
 	<li>
-		<strong>A space covered by overlapping pieces</strong> — the ring, covered by three stretches of trail. This is an
+		<strong>A space covered by overlapping pieces:</strong> the ring, covered by three stretches of trail. This is an
 		<em>open cover</em>, and the pattern of overlaps is recorded by its <em>nerve</em>.
 	</li>
 	<li>
-		<strong>Data on the pieces, with a rule for comparing data on overlaps</strong> — height profiles that can be cut down
-		to smaller stretches. This is a <em>sheaf</em>.
+		<strong>Bookkeeping that decides whether local data fit together:</strong> the offsets, and their sum around the ring. This
+		is <em>Čech cohomology</em>.
 	</li>
 	<li>
-		<strong>Bookkeeping that decides whether local data assemble into global data</strong> — the offsets and their sum
-		around the ring. This is <em>Čech cohomology</em>.
+		<strong>Data on the pieces, which can be compared on the overlaps:</strong> height profiles, which can be cut down to
+		shorter stretches. This is a <em>sheaf</em>.
 	</li>
 </ol>
 
 <KeyIdea>
 	<p>
-		Cohomology measures the failure of local solutions to glue into a global one. Zero means “everything glues”; a nonzero
-		class is a precise, computable certificate that it cannot.
+		Cohomology measures the failure of local solutions to glue into a global one. Zero means “everything glues”. A nonzero
+		class is a proof that they cannot be glued, and a proof you can compute.
 	</p>
 </KeyIdea>
 
@@ -233,7 +241,7 @@
 	Recall from <Ref to="topology/spaces" /> that the <Term t="open-set">open sets</Term> of a space are the sets that contain
 	a little elbow room around each of their points: an open interval of the line, an open disk in the plane, an open arc of
 	a circle (an arc without its two endpoints). Open sets are the natural “pieces” of a space because they have no hard
-	edges; two of them can overlap in a set that is again open.
+	edges, and where two of them overlap, the overlap is again open.
 </p>
 
 <Definition title="Open cover" id="def-open-cover">
@@ -264,7 +272,7 @@
 		pole. They overlap in a wide band around the equator.
 	</li>
 	<li>
-		A region of the plane covered by <strong>disks</strong> — think of the ranges of radio sensors scattered over a field.
+		A region of the plane covered by <strong>disks</strong>. Think of the ranges of radio sensors scattered over a field.
 	</li>
 	<li>
 		A manifold covered by the domains of its <Term t="chart">charts</Term> (<Ref to="topology/manifolds" />): an atlas is
@@ -275,9 +283,10 @@
 <h3>The nerve</h3>
 
 <p>
-	A cover is a lot of information. Here is a way to throw almost all of it away and keep only the <em>pattern of
-	overlaps</em>. Draw one dot for each piece. Join two dots by an edge if the two pieces overlap. Fill in a triangle
-	whenever three pieces have a point in common, a solid tetrahedron whenever four do, and so on.
+	A cover is a lot of information. We can throw almost all of it away and keep only the <em>pattern of overlaps</em>. You did
+	this once in <Ref to="homology/persistence" />, for disks around data points; now the pieces may have any shape. Draw one dot
+	for each piece. Join two dots by an edge if the two pieces overlap. Fill in a triangle whenever three pieces have a point in
+	common, a solid tetrahedron whenever four do, and so on.
 </p>
 
 <Definition title="Nerve of a cover" id="def-nerve">
@@ -293,17 +302,18 @@
 <p>
 	Why is this a simplicial complex (<Ref to="topology/simplicial-complexes" />)? The one rule to check is that every face
 	of a simplex is again a simplex. If some point lies in all of \(U_{i_0}, \dots, U_{i_p}\), it certainly lies in any
-	smaller selection of them; so every subset of a simplex spans a simplex. That is all.
+	smaller selection of them. So every subset of a simplex spans a simplex, and that is all we need.
 </p>
 
 <Example title="Nerves of familiar covers">
 	<p>
 		<strong>Three arcs on a circle.</strong> Each pair overlaps, but no point lies in all three. So the nerve has three
-		vertices, three edges, and no triangle: a hollow triangle — which is a circle!
+		vertices, three edges, and no triangle: a hollow triangle, which is a circle!
 	</p>
 	<p>
 		<strong>Two caps on a sphere.</strong> Two vertices, joined by one edge (the caps overlap). That nerve is a segment,
-		which has no holes at all. Hold on to your suspicion: we will see in a moment what went wrong.
+		which has no holes at all, while the sphere has a cavity. Hold on to your suspicion: we will see in a moment what went
+		wrong.
 	</p>
 	<p>
 		<strong>Three disks with a common point.</strong> Three vertices, three edges and a filled triangle: a solid triangle,
@@ -321,10 +331,10 @@
 </Figure>
 
 <p>
-	Play with the figure. Pull one disk out of the ring and the hole opens out to the outside: the cycle of edges breaks
+	Play with the figure. Pull one disk out of the ring and the hole opens to the outside: the cycle of edges breaks
 	and \(b_1\) drops to zero. Push the disks together until three of them share a point and a gold triangle appears, filling
 	in a little loop of the nerve before it can be counted as a hole. In the readout, the number of holes is computed directly
-	from the shape of the covered region, and \(b_1\) from the nerve alone. They always agree. That is no accident.
+	from the shape of the covered region, and \(b_1\) from the nerve alone. The two always agree, and there is a theorem behind it.
 </p>
 
 <h3>The nerve theorem</h3>
@@ -346,31 +356,38 @@
 
 <Theorem label="Theorem (the nerve theorem)" id="thm-nerve">
 	<p>
-		If \(\mathcal U\) is a good open cover of a reasonable space \(X\) — any manifold, any simplicial complex and any
-		subset of \(\R^n\) qualifies — then the nerve \(N(\mathcal U)\) is <Term t="homotopy-equivalence"
+		If \(\mathcal U\) is a good open cover of a reasonable space \(X\) (any manifold, any simplicial complex and any
+		subset of \(\R^n\) qualifies), then the nerve \(N(\mathcal U)\) is <Term t="homotopy-equivalence"
 			>homotopy equivalent</Term
 		> to \(X\). In particular \(N(\mathcal U)\) and \(X\) have the same homology and cohomology groups.
 	</p>
 </Theorem>
 
 <p>
-	“Reasonable” has a precise meaning, <em>paracompact</em>, and <Cite k="hatcher2002" loc="Cor. 4G.3" text /> proves
-	the theorem in that generality. We will not prove it here; versions of it go back to Jean Leray in the 1940s and to Karol Borsuk <Cite
+	You met a first version of this in <Ref to="homology/persistence" />: the Čech complex of a point cloud is the nerve of the
+	disks around the points. Disks are convex, so every intersection of disks is convex, and therefore contractible. Here the
+	pieces need not be disks, and the space need not sit in \(\R^n\).
+</p>
+
+<p>
+	The word “reasonable” has a precise meaning, <em>paracompact</em>, and <Cite k="hatcher2002" loc="Cor. 4G.3" text /> proves
+	the theorem in that generality; versions of it go back to Jean Leray in the 1940s and to Karol Borsuk <Cite
 		k="borsuk1948"
-	/>. But the idea is easy to believe. If every piece and every overlap is a featureless blob, then the only way the
-	space can have a hole is for the pieces to
-	be arranged <em>around</em> it — and the arrangement is precisely what the nerve records. You already met the theorem in
-	<Ref to="homology/persistence" />: the Čech complex of a point cloud is the nerve of the disks around the points, and
-	disks are convex, so every intersection of disks is convex and therefore contractible.
+	/>. We will not prove it here, but the idea is easy to believe. If every piece and every overlap is a featureless blob, then
+	the only way for the space to have a hole is that the pieces are arranged <em>around</em> it. And the arrangement is what the
+	nerve records.
 </p>
 
 <Warning title="The hypothesis matters">
 	<p>
 		For the two caps on the sphere, the overlap is a band around the equator, which contains a loop that cannot be shrunk:
-		the cover is not good. Its nerve is a segment — contractible — while the sphere is not. The theorem says nothing here,
-		and indeed it would be wrong. A good cover of the sphere needs more pieces: thicken the four faces of a tetrahedron
-		drawn on the sphere. Any three of them meet near a corner, but no point is near all four faces, so the nerve is the
-		hollow tetrahedron — a sphere, as it should be (Exercise 2).
+		the cover is not good. Its nerve is a segment, which is contractible, and the sphere is not. The theorem says nothing here,
+		and indeed its conclusion would be wrong.
+	</p>
+	<p>
+		A good cover of the sphere needs more pieces. Draw a tetrahedron on the sphere and thicken its four faces a little. Any
+		three of them meet near a corner, but no point is near all four, so the nerve is the hollow tetrahedron: a sphere, as it
+		should be. (The exercise “Covering the sphere” checks the details.)
 	</p>
 </Warning>
 
@@ -388,13 +405,17 @@
 <p>
 	Scatter cheap radio sensors over a field. Each one can detect intruders within some range, a disk around itself, and
 	can talk to the sensors whose disks overlap its own. Nobody knows where the sensors are. Can the network decide, from who
-	can talk to whom, whether there is a hole in its coverage — a pocket where an intruder could hide?
+	can talk to whom, whether there is a hole in its coverage, a pocket where an intruder could hide?
 </p>
 
 <p>
-	The nerve theorem says that the information needed is exactly the nerve: record which pairs of disks overlap and which
-	triples share a point, compute \(b_1\) of the resulting simplicial complex, and you know how many holes the covered region
-	has — without knowing a single position. In practice sensors cannot easily tell whether <em>three</em> of them share a
+	The nerve theorem says what information would be enough. Record which pairs of disks overlap and which triples share a point,
+	compute \(b_1\) of the resulting simplicial complex, and you know how many holes the covered region has, without knowing a
+	single position.
+</p>
+
+<p>
+	In practice sensors cannot easily tell whether <em>three</em> of them share a
 	point; they only know pairs. Vin de Silva and Robert Ghrist showed how to certify coverage of a whole region from
 	pairwise information alone, using the homology of a related complex (the Vietoris–Rips complex of <Ref
 		to="homology/persistence"
@@ -406,21 +427,25 @@
 <h2 id="cech-cohomology">Čech cohomology: bookkeeping on overlaps</h2>
 
 <p>
-	The nerve keeps the <em>shape</em> of a cover. Now we attach <em>numbers</em> to it, exactly as cochains attached numbers
-	to the simplices of a complex in <Ref to="cohomology/cochains" />. The new point of view is that the numbers live on the
-	pieces of the space and on their overlaps.
+	The nerve keeps the <em>shape</em> of a cover. Now we attach <em>numbers</em> to it, as cochains attached numbers
+	to the simplices of a complex in <Ref to="cohomology/cochains" />. What is new is where the numbers live: on the
+	pieces of the space, and on their overlaps.
 </p>
 
 <h3>Back to the hikers</h3>
 
 <p>
-	Cover the ring trail \(X = S^1\) by three open arcs \(U_0, U_1, U_2\), the stretches of the three hikers. Fix a group of
-	values \(G\) — the real numbers \(\R\), or the integers \(\Z\). Hiker \(i\) may move her zero up by some amount
-	\(f_i \in G\), which lowers all her readings by \(f_i\). On the overlap \(U_{ij}\) of two stretches, with \(i \lt j\),
-	let \(c_{ij}\) be the offset: how much higher hiker \(j\)’s readings run than hiker \(i\)’s. Moving the zeros by \(f\)
-	removes every offset exactly when
+	Cover the ring trail \(X = S^1\) by three open arcs \(U_0, U_1, U_2\), the stretches of the three hikers. (We count them from
+	zero, as we count vertices, so the first hiker is now hiker \(0\).) Fix a group of values \(G\): the real numbers \(\R\), say, or
+	the integers \(\Z\).
+</p>
+
+<p>
+	Hiker \(i\) may move her zero up by some amount \(f_i \in G\), which lowers all her readings by \(f_i\). On the overlap
+	\(U_{ij}\) of two stretches, with \(i \lt j\), let \(c_{ij}\) be the offset: how much higher hiker \(j\)’s readings run than
+	hiker \(i\)’s. After the moves, the offset is \(c_{ij} - f_j + f_i\). So the moves \(f\) remove every offset if and only if
 	\[ c_{ij} = f_j - f_i \quad\text{on every overlap } U_{ij}. \]
-	That is a system of three equations in three unknowns — and a familiar one.
+	That is a system of three equations in three unknowns, and a familiar one.
 </p>
 
 <Definition title="Čech cochains and coboundary (constant coefficients)" id="def-cech">
@@ -431,7 +456,10 @@
 		each nonempty overlap \(U_{ij}\) with \(i \lt j\); a <dfn>Čech \(2\)-cochain</dfn> assigns an element \(a_{ijk}\) to
 		each nonempty triple overlap with \(i \lt j \lt k\); and so on. They form groups \(\check C^0(\mathcal U;G)\),
 		\(\check C^1(\mathcal U;G)\) and so on. (For now every nonempty overlap is assumed to be in one piece; the two-arc
-		cover below shows what changes when it is not.) The <dfn>Čech coboundary</dfn> \(\delta\) is
+		cover below shows what changes when it is not.)
+	</p>
+	<p>
+		The <dfn>Čech coboundary</dfn> \(\delta\) is
 		\[ (\delta f)_{ij} = f_j - f_i, \qquad (\delta c)_{ijk} = c_{jk} - c_{ik} + c_{ij}, \]
 		and in general \((\delta c)_{i_0\cdots i_{p+1}} = \sum_{k=0}^{p+1} (-1)^k\, c_{i_0 \cdots \widehat{i_k} \cdots
 		i_{p+1}}\), where the hat means “leave this index out”.
@@ -444,7 +472,7 @@
 	/>), with “piece” for “vertex”, “overlap” for “edge”, and “triple overlap” for “triangle”. In particular
 	\(\delta\circ\delta = 0\): for instance
 	\[ (\delta\delta f)_{ijk} = (f_k - f_j) - (f_k - f_i) + (f_j - f_i) = 0. \]
-	So we may take cohomology, cocycles modulo coboundaries, just as before.
+	So every coboundary is a cocycle, and we may divide the one by the other, just as before.
 </p>
 
 <Definition title="Čech cohomology of a cover">
@@ -458,18 +486,23 @@
 </Definition>
 
 <p>
-	What do the first two groups say? A \(0\)-cochain \(f\) is a <em>cocycle</em> when \(\delta f = 0\), that is \(f_i =
-	f_j\) on every overlap: the local numbers agree wherever they can be compared. A \(1\)-cochain \(c\) is a <em>coboundary</em>
-	when \(c = \delta f\): the offsets come from shifting local zeros. And a \(1\)-cochain is a <em>cocycle</em> when
-	\(c_{ik} = c_{ij} + c_{jk}\) on every triple overlap — the offsets are consistent wherever three pieces meet, which is
-	the least we could ask of honest data.
+	What do the first two groups say? A \(0\)-cochain \(f\) is a <em>cocycle</em> when \(\delta f = 0\), that is, when \(f_i =
+	f_j\) on every overlap: the local numbers agree wherever they can be compared.
+</p>
+
+<p>
+	A \(1\)-cochain \(c\) is a <em>cocycle</em> when \(c_{ik} = c_{ij} + c_{jk}\) on every triple overlap: going from \(i\) to
+	\(k\) directly, or by way of \(j\), gives the same offset. It is the least we could ask of the data. And \(c\) is a
+	<em>coboundary</em> when \(c = \delta f\): the offsets come from shifting local zeros, and nothing else is wrong. Once more we
+	have a kernel modulo an image. \(\check H^1\) takes the offsets that pass every local test, and ignores those that are only a
+	matter of where somebody put her zero.
 </p>
 
 <Figure num="4.7.4" title="Čech cohomology of the circle" hint="Use − and + to set the offsets · switch between three and two arcs">
 	<CechCircle />
 	{#snippet caption()}
 		Three arcs cover the circle; the gold arcs are their overlaps, labelled with the offsets \(c_{ij}\). The triangle is the nerve, where the figure tries \(f_0 = 0\), \(f_1 = c_{01}\), \(f_2 = c_{02}\), which fixes two overlaps, and checks the
-		third. The loop glows green when the offsets come from a global zero and rose when a class survives in
+		third. The loop glows green when the offsets come from shifted zeros, and rose when a class survives in
 		\(\check H^1\). Switch to two arcs to see the overlap fall apart into two pieces.
 	{/snippet}
 </Figure>
@@ -486,15 +519,16 @@
 <ul>
 	<li>
 		<strong>\(\check H^0\).</strong> The cocycles are the \(f\) with \(f_0 = f_1 = f_2\): the constant choices. So
-		\(\check H^0(\mathcal U; G) \cong G\) — one free choice, because the circle is connected.
+		\(\check H^0(\mathcal U; G) \cong G\): one free choice, because the circle is connected.
 	</li>
 	<li>
 		<strong>\(\check H^1\).</strong> Define the <em>loop test</em>, or <dfn>holonomy</dfn>, of a \(1\)-cochain:
 		\[ h(c) = \cyc{c_{01} + c_{12} - c_{02}}. \]
-		It is the total offset accumulated by walking once around the circle (the minus sign because \(U_{02}\) is crossed
+		It is the total offset collected by walking once around the circle (the minus sign because \(U_{02}\) is crossed
 		from \(2\) back to \(0\)). For a coboundary, \(h(\delta f) = (f_1 - f_0) + (f_2 - f_1) - (f_2 - f_0) = 0\).
 		Conversely, if \(h(c) = 0\), then \(f = (0, c_{01}, c_{02})\) satisfies \(\delta f = c\). So the coboundaries are
-		exactly the cochains with zero holonomy, and \(h\) gives an isomorphism
+		the cochains with zero holonomy. And \(h\) reaches every element of \(G\): put it on \(U_{01}\), with \(0\) on the other two
+		overlaps. By the first isomorphism theorem, then, \(h\) gives an isomorphism
 		\[ \check H^1(\mathcal U; G) = G^3/\im\delta \;\xrightarrow{\;\cong\;}\; G, \qquad [c] \mapsto c_{01} + c_{12} -
 		c_{02}. \]
 	</li>
@@ -503,14 +537,14 @@
 <p>
 	For the hikers, \(c_{01} = 40\), \(c_{12} = 25\) and \(c_{02} = 65\). The loop test gives \(40 + 25 - 65 = 0\), and
 	\(f = (0, 40, 65)\) is the shift we found by hand. With the altimeter that drifts, \(c_{02}\) is \(35\), the loop test
-	gives \(30\), and the class \([c]\in\check H^1 \cong G\) is exactly those stray \(30\) metres.
+	gives \(30\), and the class \([c]\in\check H^1 \cong G\) is those \(30\) stray metres.
 </p>
 
 <p>
-	These are \(H^0(S^1;G) = G\) and \(H^1(S^1;G) = G\), the cohomology of the circle from <Ref
+	The groups we have found are \(H^0(S^1;G) = G\) and \(H^1(S^1;G) = G\), the cohomology of the circle from <Ref
 		to="cohomology/cohomology-groups"
-	/>. And the matrix is the very one you met there for the hollow triangle — of course: the nerve <em>is</em> a hollow
-	triangle. This is the nerve theorem doing its job.
+	/>. Even the matrix is the one you met there, for the hollow triangle. Of course it is: the nerve of the three arcs <em>is</em> a
+	hollow triangle. This is the nerve theorem doing its job.
 </p>
 
 <Theorem label="Theorem (Čech = simplicial, for good covers)">
@@ -523,7 +557,8 @@
 <h3>Two arcs: a cautionary tale</h3>
 
 <p>
-	Why not cover the circle with just <em>two</em> arcs, \(U\) (the top, a bit more than half) and \(V\) (the bottom)? Look
+	Why not cover the circle with just <em>two</em> arcs, \(U\) (the top, a bit more than half) and \(V\) (the bottom)? These two
+	have a record: in <Ref to="homology/persistence" /> they defeated the nerve theorem. Look
 	at the overlap: \(U\cap V\) is not one arc but <em>two</em>, one on the right and one on the left. Call them \(W_1\) and
 	\(W_2\). The nerve has only two vertices and one edge, and a segment has no holes; if we trusted it, we would conclude
 	that \(\check H^1 = 0\). Wrong!
@@ -535,8 +570,20 @@
 	\(c_1, c_2\). So \(\check C^1 = G^2\), not \(G\), and
 	\[ \delta(f_U, f_V) = (f_V - f_U,\; f_V - f_U). \]
 	The image is the diagonal \(\{(a,a)\}\), so \(\check H^0 \cong G\) and \(\check H^1 = G^2/\{(a,a)\} \cong G\) via
-	\((c_1, c_2)\mapsto c_2 - c_1\). The correct answer again. Try it in the figure: whenever \(c_{W_1} \neq c_{W_2}\) the
-	two hikers’ zeros disagree on one side or the other, however they shift.
+	\((c_1, c_2)\mapsto c_2 - c_1\). The correct answer is back. Try it in the figure: whenever \(c_{W_1} \neq c_{W_2}\), the
+	two hikers disagree on one side or the other, however they shift their zeros.
+</p>
+
+<p>
+	With two pieces, this is an old friend. What agrees on the overlap is \(\check H^0\). What is left over on the overlap, after
+	every shift has been tried, goes into \(\check H^1\). That is how the Mayer–Vietoris sequence begins, and in <Ref
+		to="cohomology/de-rham"
+		hash="mayer-vietoris"
+	/> the same two arcs and the same difference \(c_2 - c_1\) caught the angle form. When we built that sequence, in <Ref
+		to="homology/exact-sequences"
+		hash="mayer-vietoris"
+	/>, we promised that it has a twin in Čech cohomology. Here it is, and it has grown: Čech cohomology is the idea of
+	Mayer–Vietoris, carried on from two pieces to as many as you like.
 </p>
 
 <Warning title="Data on overlaps, not on edges of the nerve">
@@ -544,28 +591,36 @@
 		The Čech complex is built from the actual overlaps, with one copy of \(G\) for each connected piece of each overlap,
 		and it gets the right answer for the two-arc cover. The <em>nerve</em> forgets that \(U\cap V\) has two pieces, so it
 		gets the wrong shape: the two-arc cover is not good, and the nerve theorem does not apply. Leray’s theorem, below, says
-		precisely when a cover’s Čech complex can be trusted.
+		when a cover’s Čech complex can be trusted.
 	</p>
 </Warning>
 
 <Remark title="Refinements">
 	<p>
-		For an arbitrary space there may be no good cover at all, and different covers can give different answers. The Čech
-		cohomology \(\check H^p(X;G)\) of the <em>space</em> is defined by passing to finer and finer covers — a limit over
-		refinements <Cite k="hatcher2002" loc="§3.3, pp. 256–257" />. On a smooth manifold or a simplicial complex every cover can be
+		For an arbitrary space there may be no good cover at all, and different covers can give different answers. So the Čech
+		cohomology \(\check H^p(X;G)\) of the <em>space</em> is defined by <em>refining</em> covers, that is, by replacing them with
+		covers whose pieces fit inside the old pieces, finer and finer, and taking a limit <Cite k="hatcher2002" loc="§3.3, pp. 256–257" />. On a
+		smooth manifold or a simplicial complex every cover can be
 		refined to a good one, and all good covers give the same answer, so you may always compute with any one good cover.
 	</p>
 </Remark>
 
 <History title="Nerves and Čech" people="alexandrov,cech">
 	<p>
-		Set by his teacher Nikolai Luzin to settle the continuum hypothesis, the young Pavel Alexandrov failed — as anyone would have, since it
-		can be neither proved nor disproved — decided that he had no future in mathematics, and went off to produce plays in a provincial
-		theatre. Back in Moscow, he introduced the nerve of a cover in the 1920s, as a way to approximate a compact space by
-		polyhedra <Cite k="alexandroff1928,oconnor-robertson-alexandrov" />. In 1932 Eduard Čech used the nerves of finer and finer covers to
-		define homology for arbitrary spaces, however wild — spaces that cannot be triangulated at all <Cite k="cech1932" />. After the
-		Germans closed the Czech universities, his topology seminar in Brno went on meeting in the flat of one of its members, Bedřich Pospíšil, until the Gestapo arrested Pospíšil in 1941 <Cite k="oconnor-robertson-cech" />. Cohomology itself would only be invented three years
-		after Čech’s paper; the Čech theory we use today is its dual, built on the same nerves.
+		Pavel Alexandrov was a student when his teacher Nikolai Luzin set him the continuum hypothesis: is there an infinity strictly between
+		that of the whole numbers and that of the real numbers? He failed, as anyone would have, since the usual axioms can neither prove nor
+		disprove it. He decided that he had no future in mathematics and went off to produce plays in a provincial theatre. Back in Moscow, in
+		the 1920s, he introduced the nerve of a cover, as a way to approximate a compact space by polyhedra <Cite
+			k="alexandroff1928,oconnor-robertson-alexandrov"
+		/>.
+	</p>
+	<p>
+		In 1932 Eduard Čech used the nerves of finer and finer covers to define homology for arbitrary spaces, however wild, even spaces that
+		cannot be triangulated at all <Cite k="cech1932" />. After the Germans closed the Czech universities, his topology seminar in Brno went
+		on meeting in the flat of one of its members, Bedřich Pospíšil, until the Gestapo arrested Pospíšil in 1941 <Cite
+			k="oconnor-robertson-cech"
+		/>. Cohomology itself would only be invented three years after Čech’s paper; the Čech theory we use today is its dual, built on the same
+		nerves.
 	</p>
 </History>
 
@@ -573,8 +628,9 @@
 
 <p>
 	So far the data on every piece was a single number. Most interesting data are richer: a height profile on a stretch of
-	trail, a temperature field on a region, a solution of a differential equation on an interval, a choice of square root of
-	\(z\) near some point. What all of these share is that data on a set can be <em>cut down</em> to data on any smaller set.
+	trail, a temperature field on a region, a solution of a differential equation (an equation about a function and its derivatives)
+	on an interval, a choice of square root for every number in some region. What all of these share is that data on a set can be
+	<em>cut down</em> to data on any smaller set.
 </p>
 
 <h3>Data that can be restricted</h3>
@@ -597,6 +653,12 @@
 	</p>
 </Definition>
 
+<p>
+	Why “sections”? Picture a stalk standing above every point of \(X\), with the possible values strung along it. An element of
+	\(F(U)\) picks one value above each point of \(U\), so it slices through all the stalks over \(U\) at once. In the next figure
+	the slice is the graph of a function.
+</p>
+
 <Figure num="4.7.5" title="A presheaf in one picture" hint="Drag the ends of V and W">
 	<RestrictionMaps />
 	{#snippet caption()}
@@ -607,9 +669,9 @@
 </Figure>
 
 <p>
-	Here is one of the book’s four recurring ideas, <strong>reversed arrows</strong>, in its purest form. Sets get smaller
-	along inclusions \(W\to V \to U\), but data travels the other way, \(F(U)\to F(V)\to F(W)\). That is the same reversal
-	as cochains pulling back along maps, and it is why cohomology, not homology, is the natural home for local data.
+	<strong>Reversed arrows</strong> are one of the book’s four recurring ideas, and a presheaf is made of nothing else. Sets get
+	smaller along inclusions \(W\to V \to U\), but data travels the other way, \(F(U)\to F(V)\to F(W)\). Cochains reversed arrows in
+	the same way when we pulled them back along maps, and it is why cohomology, not homology, is the natural home for local data.
 </p>
 
 <Example title="Presheaves everywhere">
@@ -619,8 +681,8 @@
 			ordinary sense. Likewise the smooth functions on open subsets of \(\R\).
 		</li>
 		<li>
-			<strong>Solutions of an equation.</strong> \(F(U)\) = the functions \(f\) on \(U\subseteq \R\) with \(f'' + f = 0\).
-			The restriction of a solution is a solution.
+			<strong>Solutions of an equation.</strong> \(F(U)\) = the functions \(f\) on \(U\subseteq \R\) with \(f'' + f = 0\), where
+			\(f''\) is the derivative of the derivative. (Sine and cosine are two of them.) The restriction of a solution is a solution.
 		</li>
 		<li>
 			<strong>Locally constant functions.</strong> \(F(U)\) = the functions \(U\to G\) that are constant near every point,
@@ -633,7 +695,9 @@
 		<li><strong>Bounded functions.</strong> \(F(U)\) = the continuous functions \(f\) on \(U\) with \(|f|\) bounded.</li>
 		<li>
 			<strong>Square roots.</strong> On open subsets \(U\) of the punctured plane, \(F(U)\) = the continuous functions
-			\(g\colon U\to\C\) with \(g(z)^2 = z\) for every \(z\) in \(U\). (More about these soon.)
+			\(g\colon U\to\C\) with \(g(z)^2 = z\) for every \(z\) in \(U\). (Here points of the plane are multiplied, as <em>complex
+			numbers</em>. You will meet them <Ref to="cohomology/sheaves" hash="complex-numbers">further down</Ref>, before we need them;
+			until then you may skip this line.)
 		</li>
 	</ul>
 </Example>
@@ -641,12 +705,15 @@
 <h3>The sheaf axioms</h3>
 
 <p>
-	Some of these presheaves are better behaved than others. Ask two questions of any kind of local data. <em>If two
+	Some of these presheaves are better behaved than others. Put two questions to any kind of local data. <em>If two
 	pieces of data agree on every piece of a cover, are they the same?</em> And: <em>if data given piece by piece agree
-	wherever the pieces overlap, do they come from data on the whole?</em> For the hikers’ height profiles, once the
-	altimeters are calibrated, both answers are yes: two height maps of the ring that agree on every stretch are the same
-	map, and profiles that agree on the overlaps join into one. Data for which local knowledge is enough, in exactly this
-	sense, form a sheaf.
+	wherever the pieces overlap, do they come from data on the whole?</em>
+</p>
+
+<p>
+	For the hikers’ height profiles, once the altimeters are calibrated, both answers are yes. Two height maps of the ring that
+	agree on every stretch are the same map, and profiles that agree on the overlaps join into one. When the answer is yes both
+	times, local knowledge is enough, and the data form a sheaf.
 </p>
 
 <Definition title="Sheaf" id="def-sheaf">
@@ -669,12 +736,15 @@
 </Definition>
 
 <p>
-	Continuous functions form a sheaf. Locality holds because every point lies in some piece, so functions that agree on every piece agree everywhere. For gluing,
-	define \(s(x) = s_i(x)\) for any \(i\) with \(x\in U_i\); this does not depend on the choice of \(i\), because the
-	pieces agree on overlaps, and \(s\) is continuous because continuity can be checked near each point, where \(s\) agrees with
-	one of the continuous \(s_i\). The same argument works for smooth functions and for solutions of a differential equation,
-	because <em>being a solution</em> is also checked point by point. The square roots form a sheaf too, and so do the locally
-	constant functions.
+	Continuous functions form a sheaf. Locality holds because every point lies in some piece, so functions that agree on every
+	piece agree everywhere. For gluing, define \(s(x) = s_i(x)\) for any \(i\) with \(x\in U_i\). It does not matter which \(i\)
+	you take, because the pieces agree on overlaps. And \(s\) is continuous, because continuity can be checked near each point, and
+	there \(s\) agrees with one of the continuous \(s_i\).
+</p>
+
+<p>
+	The same argument works for smooth functions and for solutions of a differential equation, because <em>being a solution</em> is
+	also checked point by point. The square roots form a sheaf too, and so do the locally constant functions.
 </p>
 
 <p>Two presheaves on the list fail.</p>
@@ -686,9 +756,10 @@
 		\(x\mapsto x\) on the whole line, which is not bounded. Gluing fails.
 	</li>
 	<li>
-		<strong>Constant functions.</strong> Let \(U\) be two disjoint intervals, covered by themselves. The constant \(0\) on
-		one and the constant \(1\) on the other agree on the overlap — vacuously, since there is no overlap — but no constant
-		function on \(U\) restricts to both. Gluing fails again; the sheafy version is “locally constant”.
+		<strong>Constant functions.</strong> Let \(U\) be two disjoint intervals, covered by themselves. Take the constant \(0\) on
+		one and the constant \(1\) on the other. They agree on the overlap, because there is no overlap on which they could
+		disagree. But no constant function on \(U\) restricts to both, so gluing fails again. The version that does form a sheaf is
+		“locally constant”.
 	</li>
 </ul>
 
@@ -703,28 +774,21 @@
 
 <Intuition title="A sheafy property is a local one">
 	<p>
-		Ask of any property: <em>can I check it by looking near each point separately?</em> Continuity, differentiability,
-		“satisfies this differential equation”, “\(|f|\le 1\)”, “is a square root of \(z\)” — yes, and the corresponding
-		presheaves are sheaves. Boundedness, “is constant”, “has at most one zero” — no: each looks at the whole of \(U\) at
-		once, and gluing fails. A sheaf is the mathematical shape of <em>data whose correctness is local</em>.
+		Ask of any property: <em>can I check it by looking near each point separately?</em> For “is continuous”, “is
+		differentiable”, “satisfies this differential equation”, “\(|f|\le 1\)” and “is a square root of \(z\)” the answer is yes, and
+		the corresponding presheaves are sheaves. For “is bounded”, “is constant” and “has at most one zero” the answer is no: each of
+		them looks at the whole of \(U\) at once, and gluing fails. A sheaf is the mathematical shape of <em>data whose correctness is
+		local</em>.
 	</p>
 </Intuition>
 
 <h3>Sections and global sections</h3>
 
 <p>
-	The word <em>section</em> comes from a picture you will see properly in <Ref to="cohomology/characteristic-classes" />:
-	above each point of \(X\) stands a “stalk” of possible values, and a section over \(U\) slices through the stalks above
-	\(U\), picking one value above each point. (Leray’s own word, <em>faisceau</em>, is French for a bundle, of
-	sticks or of rays. English made it a sheaf, as of wheat, and so its parts became stalks.)
-</p>
-
-<p>
-	What exactly are those values? For the sheaf of continuous functions, more than the number \(s(x)\). The <dfn>stalk</dfn>
-	of \(F\) at a point \(x\) consists of the <em>germs</em> at \(x\): take the sections defined near \(x\), and count two of
-	them as the same if they agree on some smaller neighbourhood of \(x\). A germ remembers how a section behaves near \(x\),
-	however closely you look, and forgets everything further away. For locally constant functions a germ is just a value, and
-	the stalk is \(G\).
+	A word about words. Leray called these objects <em>faisceaux</em>, French for bundles, of sticks or of rays. English made them
+	sheaves, as of wheat, and so their parts became stalks. The <dfn>stalk</dfn> of \(F\) at a point \(x\) holds the possible
+	values there. For functions, “value” means more than the number \(s(x)\): it means how the function behaves near \(x\), however
+	closely you look. For locally constant functions the number says it all, and the stalk is \(G\).
 </p>
 
 <Definition title="Global sections">
@@ -735,59 +799,102 @@
 </Definition>
 
 <p>
-	The sheaf axioms say something sharp in the language of Čech cochains. With a presheaf \(F\) in place of the constant
-	group \(G\), a Čech \(0\)-cochain is a family of local sections \(s_i\in F(U_i)\), and \(\delta s = 0\) says that they
-	agree on all overlaps. Locality and gluing say that such families correspond exactly to global sections:
+	In the language of Čech cochains the sheaf axioms take one line. Put a sheaf \(F\) of abelian groups in place of the constant
+	group \(G\). A Čech \(0\)-cochain is then a family of local sections \(s_i\in F(U_i)\), and \(\delta s = 0\) says that they
+	agree on all overlaps. By gluing, such a family comes from a global section; by locality, from only one.
 </p>
 
 <KeyIdea>
-	<p>For a sheaf \(F\) and any open cover \(\mathcal U\) of \(X\),</p>
+	<p>For a sheaf \(F\) of abelian groups and any open cover \(\mathcal U\) of \(X\),</p>
 	<p>
 		\[ \check H^0(\mathcal U; F) = \Gamma(X; F) = F(X). \]
 	</p>
 	<p>
-		Zeroth cohomology <em>is</em> the space of global solutions. The interesting question is what \(\check H^1\) records
+		Zeroth cohomology <em>is</em> the group of global solutions. The interesting question is what \(\check H^1\) records
 		when global solutions do not exist.
 	</p>
 </KeyIdea>
 
 <History title="Open sets, and a seminar" people="cartan">
 	<p>
-		Élie Cartan’s son (<Ref to="cohomology/de-rham" />) and a founding member of Bourbaki, he was perhaps the first person to understand
-		Leray’s new theory. Leray’s sheaves gave groups to closed sets. In his Paris seminar of 1950–51 Cartan rebuilt
-		the theory on open sets, wrote \(\Gamma\) for sections and defined sheaf cohomology by axioms; by 1953 a sheaf was, for him, a presheaf
-		satisfying the gluing conditions, as above, though the word “presheaf” had to wait for Grothendieck <Cite k="miller2000" />. This is the work Leray had in
-		mind in the epigraph of this chapter. The seminar’s notes, written up at the suggestion of Serre, then his student, appeared until 1964 <Cite k="jackson1999" />. Cartan lived to 104; in the 1970s he
-		campaigned for the mathematician Leonid Plyushch, held in a Soviet psychiatric hospital until his release in 1976 <Cite
-			k="oconnor-robertson-henri-cartan"
-		/>.
+		Henri Cartan, son of the Élie Cartan of <Ref to="cohomology/de-rham" /> and a founding member of Bourbaki, was perhaps the first person
+		to understand Leray’s new theory. Leray’s sheaves gave groups to closed sets. In his Paris seminar of 1950–51 Cartan rebuilt
+		the theory on open sets, wrote \(\Gamma\) for sections and defined sheaf cohomology by axioms. By 1953 a sheaf was, for him, a presheaf
+		satisfying the gluing conditions, as above, though the word “presheaf” had to wait for Grothendieck <Cite k="miller2000" />. This is the
+		work Leray had in mind in the epigraph of this chapter.
+	</p>
+	<p>
+		The seminar’s notes, written up at the suggestion of Serre, then his student, appeared until 1964 <Cite k="jackson1999" />. Cartan lived
+		to 104. In the 1970s he campaigned for the mathematician Leonid Plyushch, held in a Soviet psychiatric hospital until his release in
+		1976 <Cite k="oconnor-robertson-henri-cartan" />.
 	</p>
 </History>
 
 <h2 id="when-gluing-fails">When local solutions refuse to glue</h2>
 
 <p>
-	A sheaf guarantees that <em>compatible</em> local sections glue. Very often, though, we can find local sections
-	everywhere and yet cannot make them compatible. Here are three classic cases, and the cohomology class that measures each
-	failure.
+	A sheaf guarantees that local sections glue <em>if they agree</em>. Very often there are local sections everywhere, and yet no
+	way to choose them so that they agree. Here are three classic cases, each with the cohomology class that measures the failure.
+</p>
+
+<h3 id="complex-numbers">Points you can multiply: the complex numbers</h3>
+
+<p>
+	The first case, and a good part of the next chapter, uses <dfn>complex numbers</dfn>. If you know them, skip ahead to the square
+	roots. If you have never met them, here is all you will need. A complex number is a point of the plane, treated as a number.
+	The point \((x, y)\) is written \(x + iy\). So \(1\) is the point \((1, 0)\), \(i\) is the point \((0, 1)\), and the ordinary
+	numbers lie along the horizontal axis. The plane, with its points used in this way, is written \(\C\).
+</p>
+
+<p>
+	Complex numbers add like arrows: \((2 + i) + (1 + 3i) = 3 + 4i\). To multiply them, open the brackets as you always do, with one
+	extra rule: \(i\cdot i = -1\). For example \((2 + i)(1 + 3i) = 2 + 6i + i + 3\,i\cdot i = -1 + 7i\).
+</p>
+
+<p>
+	A number whose square is negative? Look at what multiplying by \(i\) does to the plane. It takes \(x + iy\) to \(ix - y\), that is,
+	the point \((x, y)\) to the point \((-y, x)\). This is a quarter turn anticlockwise about \(0\). Do it twice and you have made half
+	a turn, which carries every point to the opposite one, and \(1\) to \(-1\). That is all the rule \(i\cdot i = -1\) says.
+</p>
+
+<p>
+	Other points of the unit circle turn the plane too, each by its own angle. You know from <Ref
+		to="topology/spaces"
+		hash="cos-and-sin"
+	/> that the point at angle \(\theta\) on the unit circle is \((\cos\theta, \sin\theta)\). As a complex number it is written
+	\[ e^{i\theta} = \cos\theta + i\sin\theta. \]
+	For us, \(e^{i\theta}\) is only a name for this point: \(e^{i\pi/2} = i\), \(e^{i\pi} = -1\), and \(e^{2\pi i} = 1\), since a full
+	turn brings you home. Multiplying by \(e^{i\theta}\) carries \(1\) to \(e^{i\theta}\), and \(i\) to the point a quarter turn
+	further on; the whole grid of the plane goes round with them, so it is the turn by the angle \(\theta\).
+</p>
+
+<p>
+	Now you can see why the name is well chosen. A turn by \(\varphi\) followed by a turn by \(\theta\) is a turn by \(\theta +
+	\varphi\), so \(e^{i\theta} e^{i\varphi} = e^{i(\theta + \varphi)}\), as you would expect of powers.
+</p>
+
+<p>
+	Finally, a point \(z \neq 0\) at distance \(r\) from \(0\), in the direction \(\theta\), is a point of the unit circle stretched
+	\(r\) times: \(z = r e^{i\theta}\). Hence the one rule to remember. To multiply two complex numbers, <strong>multiply the
+	distances from \(0\) and add the angles</strong>.
 </p>
 
 <h3>Square roots and logarithms</h3>
 
 <p>
-	A complex number \(z\neq 0\) can be written in polar form as \(z = r e^{i\theta}\): \(r \gt 0\) is its distance from
-	\(0\) and \(\theta\) the angle it makes with the positive real axis. Multiplying complex numbers multiplies distances and
-	adds angles, so \(z\) has exactly two square roots,
+	Which numbers have square \(z = r e^{i\theta}\)? Squaring squares the distance and doubles the angle. So \(\sqrt r\,
+	e^{i\theta/2}\) is a square root of \(z\), and so is the opposite point, half a turn further on, because the doubling turns
+	half a turn into a full turn, which changes nothing. There are two square roots, and no more:
 	\[ \pm\sqrt{r}\, e^{i\theta/2}. \]
-	On a small disk away from \(0\) we can choose one of them continuously — say the one with positive real part near
-	\(z = 1\). So the sheaf of square roots has sections over every small disk: two of them, \(g\) and \(-g\).
+	On a small disk away from \(0\) we can choose one of them continuously. Near \(z = 1\), for instance, take the one that lies to the
+	right of \(0\). So the sheaf of square roots has two sections over every small disk, \(g\) and \(-g\).
 </p>
 
 <p>
 	Now walk once around the origin, following your chosen root continuously. The angle \(\theta\) grows from \(0\) to
 	\(2\pi\), so \(\theta/2\) grows from \(0\) to \(\pi\): you come back to the same point \(z\) holding \(\sqrt r e^{i\pi} =
-	-\sqrt r\), the <em>other</em> square root. Walk around again and you return to where you began. This phenomenon —
-	following a local solution around a loop and coming back to a different one — is called <dfn>monodromy</dfn>.
+	-\sqrt r\), the <em>other</em> square root. Walk around once more and you have the first one back. When a local solution is followed
+	around a loop and comes back as a different one, we speak of <dfn>monodromy</dfn>.
 </p>
 
 <Figure num="4.7.7" title="Following a branch around the puncture" hint="Drag the gold point to walk · play the walk · drag elsewhere to rotate">
@@ -795,38 +902,46 @@
 	{#snippet caption()}
 		The walker circles the origin in the plane below; play the walk, or drag the walker around \(0\) yourself. Above
 		it, its chosen value is followed continuously on the <em>Riemann surface</em> of the function. For \(\sqrt z\)
-		(height = real part) the surface has two sheets, and one turn moves you from one to the other; the dial shows
-		the value turning only half a turn. For \(\log z\) the surface is a spiral ramp, and every turn adds \(2\pi i\).
+		(the height is the horizontal coordinate of the root) the surface has two sheets, and one turn moves you from one to the other;
+		the dial shows the value turning only half a turn. For \(\log z\) the surface is a spiral ramp, and every turn adds \(2\pi i\).
 	{/snippet}
 </Figure>
 
 <p>
-	So the sheaf of square roots on \(\C\setminus\{0\}\) has local sections everywhere but <strong>no global section</strong>:
-	there is no continuous square root on the whole punctured plane (or even on a circle around \(0\)). Čech cohomology says
-	why, in numbers. Cover a circle around \(0\) by three arcs and choose a root \(g_i\) on each arc. On each overlap two
+	So the sheaf of square roots on the punctured plane \(\C\setminus\{0\}\) has local sections everywhere but <strong>no global
+	section</strong>. There is no continuous square root on the whole punctured plane, or even on a circle around \(0\).
+</p>
+
+<p>
+	Čech cohomology says why, in numbers. Cover a circle around \(0\) by three arcs and choose a root \(g_i\) on each arc. On each overlap two
 	choices are either equal or opposite: \(g_j = \varepsilon_{ij}\, g_i\) with \(\varepsilon_{ij}\in\{+1,-1\}\). Changing
 	the choice on arc \(i\) flips the signs of both overlaps at that arc, and therefore cannot change the product around the
 	loop,
 	\[ \varepsilon_{01}\,\varepsilon_{12}\,\varepsilon_{02}^{-1} = -1. \]
-	This is the multiplicative version of the loop test: a class in \(\check H^1(S^1;\{\pm1\})\), and it is not the trivial
-	one.
+	This is the loop test for a group whose operation is multiplication, and the answer is not \(1\): we have a nontrivial class in
+	\(\check H^1(S^1;\{\pm1\})\).
 </p>
 
 <p>
-	The logarithm behaves the same way with a different group. Its values on a small disk are \(\ln r + i\theta\) with
-	\(\theta\) determined up to adding a multiple of \(2\pi\). Two local choices differ by a constant \(2\pi i k\) with
-	\(k\in\Z\), and up to a sign fixed by our conventions, the loop test gives \(2\pi i\) times the number of times the loop winds around \(0\): a class in
-	\(\check H^1(S^1; 2\pi i\,\Z)\cong \Z\). The imaginary part of \(\log z\) is the angle \(\theta\), and this class is our
-	old friend from <Ref to="cohomology/de-rham" />, the class of \(d\theta\).
+	The logarithm behaves the same way with a different group. The logarithm \(\ln r\) of a positive number \(r\) is the power to which the number \(e \approx 2.718\) must be raised to give \(r\). If powers are to go on adding, then \(e^{\ln r + i\theta} = e^{\ln r}\, e^{i\theta} = r
+	e^{i\theta} = z\), so \(\log z\) has to be \(\ln r + i\theta\), and here \(\theta\) is known only up to full turns.
+</p>
+
+<p>
+	So two local choices of \(\log z\) differ by a constant \(2\pi i k\) with \(k\in\Z\). Up to a sign fixed by our conventions, the
+	loop test gives \(2\pi i\) times the number of times the loop winds around \(0\): a class in \(\check H^1(S^1; 2\pi i\,\Z)\cong
+	\Z\). The part of \(\log z\) that will not glue is the angle \(\theta\), and this class is our old friend from <Ref
+		to="cohomology/de-rham"
+	/>, the class of \(d\theta\).
 </p>
 
 <Remark title="Riemann surfaces">
 	<p>
 		Bernhard Riemann’s response to monodromy, in his doctoral thesis <Cite k="riemann1851" />, was to change the space
-		rather than the function: glue together all the local branches into a new surface lying over the plane, on which the
-		branch becomes an honest single-valued function.
+		rather than the function. He glued all the local branches together into a new surface lying over the plane, and on that surface the
+		branch becomes an ordinary function, with one value at each point.
 		The spiral ramp of \(\log z\) and the two-sheeted surface of \(\sqrt z\) in the figure are those surfaces. (The two
-		sheets of \(\sqrt z\) seem to pass through each other along the negative real axis only because we drew them in
+		sheets of \(\sqrt z\) seem to pass through each other along the negative horizontal axis only because we drew them in
 		three dimensions; the surface itself does not cross itself.)
 	</p>
 </Remark>
@@ -836,9 +951,9 @@
 <p>
 	Recall from <Ref to="topology/manifolds" /> that an <Term t="orientation">orientation</Term> of a small patch of surface
 	is a choice of which way is “anticlockwise” there; equivalently, by the right-hand rule, a choice of which side the normal
-	arrow points to. Every small patch has exactly two orientations, and orientations restrict to smaller patches, so they
-	form a sheaf: the <dfn>orientation sheaf</dfn>. A global section is an orientation of the whole surface, so a surface is
-	<Term t="orientable">orientable</Term> exactly when its orientation sheaf has a global section.
+	arrow points to. Every small patch has two orientations, and orientations restrict to smaller patches, so they
+	form a sheaf: the <dfn>orientation sheaf</dfn>. A global section is an orientation of the whole surface. So a surface is
+	<Term t="orientable">orientable</Term> if and only if its orientation sheaf has a global section.
 </p>
 
 <Figure num="4.7.8" title="The orientation sheaf of the Möbius band" hint="Drag to rotate · flip patches · carry the arrow">
@@ -853,10 +968,14 @@
 
 <p>
 	The figure computes the Čech cocycle of this sheaf. On each patch \(U_i\) choose an orientation \(o_i\); on an overlap,
-	\(o_j = g_{ij}\, o_i\) for a sign \(g_{ij}\in\{\pm1\}\). These signs satisfy the cocycle condition (on a triple overlap,
-	comparing \(i\) with \(k\) directly or via \(j\) gives the same answer), and changing the choice on one patch multiplies
-	\(g\) by a coboundary. The product around the core circle is \(-1\) for the Möbius band whatever you do: the orientation
-	sheaf has no global section, and the obstruction is a nonzero class in \(\check H^1(S^1;\{\pm 1\})\). In <Ref
+	\(o_j = g_{ij}\, o_i\) for a sign \(g_{ij}\in\{\pm1\}\). These signs satisfy the cocycle condition: on a triple overlap,
+	comparing \(i\) with \(k\) directly or by way of \(j\) gives the same answer. Changing the choice on one patch multiplies
+	\(g\) by a coboundary.
+</p>
+
+<p>
+	Whatever you do, the product around the band is \(-1\). So the orientation sheaf has no global section, and the obstruction is a
+	nontrivial class in \(\check H^1(S^1;\{\pm 1\})\), where \(S^1\) is the circle along the middle of the band. In <Ref
 		to="cohomology/characteristic-classes"
 	/> this class gets a name, the first Stiefel–Whitney class \(w_1\).
 </p>
@@ -864,55 +983,68 @@
 <h3>The impossible triangle</h3>
 
 <p>
-	In 1958 the psychiatrist and geneticist Lionel Penrose and his son Roger, then a young mathematician, published a drawing of an
-	impossible object: a triangle of three square beams, each meeting the next at a right angle <Cite k="penrose1958" />. (The
-	Swedish artist Oscar Reutersvärd had drawn a version made of cubes in 1934.) Every corner of the drawing is a perfectly
-	ordinary corner. The whole thing cannot exist. In 1991 Roger Penrose explained why, in a short paper titled <em>On the
-	cohomology of impossible figures</em> <Cite k="penrose1992" />.
+	You know the <em>tribar</em> from <Ref to="cohomology/cochains" />: three square beams in a triangle, each meeting the next at a
+	right angle. Every corner of the drawing is a perfectly ordinary corner, and the whole thing cannot exist. The first chapter of
+	this book mentioned a paper of 1991, reprinted a year later, in which Roger Penrose explains why. By now we can read its title: <em>On the
+	cohomology of impossible figures</em> <Cite k="penrose1992" />. Here is his argument.
 </p>
 
 <p>
 	Cover the drawing by three overlapping pieces \(U_1, U_2, U_3\), each containing one corner. Each piece on its own is a
-	drawing of a real three-dimensional object: an L-shaped corner. But a drawing never tells you how far away an object is.
-	If you double every distance from your eye, the object grows to twice the size and looks <em>exactly</em> the same. So
-	each piece determines a real object only up to a scale factor \(\lambda_i \gt 0\), its distance from the eye.
+	drawing of a real three-dimensional object: an L-shaped corner. But a drawing never tells you how far away an object is. A small
+	thing nearby and a large thing far off can look the same: if every distance from your eye is doubled, the object grows to twice
+	its size, and the picture does not change at all. So each piece determines a real object only up to a scale factor
+	\(\lambda_i \gt 0\). We are free to enlarge it or shrink it about the eye.
 </p>
 
 <p>
-	On an overlap, say \(U_1\cap U_2\), both pieces show the same stretch of beam, and the two interpretations put it at
-	distances whose ratio is some number \(d_{12} \gt 0\). Rescaling the pieces changes the ratios — rescaling piece \(i\)
-	by \(\lambda_i\) multiplies \(d_{ij}\) by \(\lambda_i/\lambda_j\) — and the three pieces fit together into one real
-	object exactly when we can make every ratio equal to \(1\), that is, when \(d_{ij} = \lambda_j/\lambda_i\) for some
+	On the overlap \(U_1\cap U_2\) both pieces show the same stretch of beam. Read piece \(1\) as a real corner, and it puts that
+	stretch at some distance from the eye. Read piece \(2\) as a real corner, and it puts the same stretch at a distance of its own.
+	Divide the first distance by the second:
+	\[ d_{12} = \frac{\text{distance according to piece 1}}{\text{distance according to piece 2}}. \]
+	If \(d_{12} = 1\), the two pieces agree. If \(d_{12} = 2\), piece \(1\) puts the beam twice as far away as piece \(2\) does. (It
+	does not matter at which point of the shared stretch you measure, because one reading is the other enlarged about the eye.) The
+	numbers \(d_{23}\) and \(d_{31}\) are defined in the same way: the distance according to the piece named first, divided by the
+	distance according to the piece named second.
+</p>
+
+<p>
+	Rescaling piece \(i\) by \(\lambda_i\) multiplies \(d_{ij}\) by \(\lambda_i/\lambda_j\). The three pieces fit together into one real
+	object if and only if we can make every ratio equal to \(1\), that is, if and only if \(d_{ij} = \lambda_j/\lambda_i\) for some
 	choice of the \(\lambda\)’s. In the language of this chapter, \(d\) is a Čech \(1\)-cochain with values in the group
-	\((\R_{\gt 0},\times)\) of positive numbers under multiplication, and the figure is realizable exactly when \(d\) is a
-	coboundary. The loop test, written multiplicatively, is
+	\((\R_{\gt 0},\times)\) of positive numbers under multiplication, and the object can be built if and only if \(d\) is a
+	coboundary: where we used to subtract, we now divide. The loop test, written with multiplication, is
 	\[ d_{12}\, d_{23}\, d_{31} = 1. \]
 </p>
 
 <Figure num="4.7.9" title="Penrose’s cocycle" hint="Pull the pieces apart · rescale them">
 	<TribarCocycle />
 	{#snippet caption()}
-		The impossible triangle is three overlapping pieces, each a genuine corner — pull them apart to check. Rescaling a piece about the eye does not change its drawing, but it moves the piece along the line of sight, and so it
-		changes the depth ratios on its two overlaps. The ring and the dot show where the two pieces of an overlap put the beam
-		they share. You can make any two
-		overlaps agree; the product \(d_{12}d_{23}d_{31}\) stays put, so the third overlap always disagrees.
+		The impossible triangle is three overlapping pieces, each a genuine corner: pull them apart to check. Rescaling a piece about the eye
+		does not change its drawing, but it moves the piece along the line of sight, and so it changes the depth ratios on its two overlaps.
+		In the row for \(d_{12}\) the ring shows where piece \(1\) puts the shared beam, the dot where piece \(2\) puts it, and \(d_{12}\)
+		is the ring’s distance from the eye divided by the dot’s; the other rows work the same way. You can make any two overlaps agree. The
+		product \(d_{12}d_{23}d_{31}\) stays put, so the third overlap always disagrees.
 	{/snippet}
 </Figure>
 
 <p>
 	For the tribar the product is not \(1\). Go around the triangle one way, and every corner tells you
-	that the next beam comes closer to you; go around the other way, and every next beam lies further off. In both directions
-	the depth ratios compound instead of cancelling. The drawing is a nonzero class in \(\check H^1\) of an annulus
-	(the shape of the drawing) with coefficients in the positive real numbers. Penrose’s analysis gives a new meaning to the
-	slogan of this chapter: an impossible figure is a <em>locally consistent</em> picture whose consistency fails to glue.
+	that the next beam comes closer to you; go around the other way, and every next beam lies further off. The steps never cancel. In
+	our figure one full round brings you back to the beam you started from, but at about \(0.71\) of its distance.
+</p>
+
+<p>
+	So the drawing is a nontrivial class in \(\check H^1\) of an annulus (the shape of the drawing) with coefficients in the positive
+	real numbers. The slogan of this chapter fits it word for word: every piece of the figure makes sense, and the pieces do not glue.
 </p>
 
 <p>
 	You can even see the class in three dimensions. Build the three beams for real, as an open chain, and look at it from
-	exactly the right point: the end of the last beam then sits in front of the start of the first, and the gap closes.
+	one carefully chosen point. The end of the last beam then sits in front of the start of the first, and the gap closes.
 </p>
 
-<Figure num="4.7.10" title="Possible — from one eye only" hint="Step aside, or drag to look from elsewhere · zoom">
+<Figure num="4.7.10" title="Possible, from one eye only" hint="Step aside, or drag to look from elsewhere · zoom">
 	<TribarEye />
 	{#snippet caption()}
 		Three real beams. From the eye (where the view starts) they form a closed triangle; step aside and the gap opens. The rose
@@ -923,11 +1055,11 @@
 	{/snippet}
 </Figure>
 
-<KeyIdea title="One pattern, three disguises">
+<KeyIdea title="One pattern, three times">
 	<p>
-		Square roots, orientations and depth readings all share one structure: on each piece there are local solutions, any two
-		of which differ by an element of a group (\(\{\pm 1\}\), \(\{\pm1\}\), \(\R_{\gt 0}\)); comparing choices on overlaps
-		gives a Čech \(1\)-cocycle; and a global solution exists exactly when that cocycle is a coboundary. The class in
+		Square roots, orientations and depth readings share one structure. On each piece there are local solutions, any two
+		of which differ by an element of a group (\(\{\pm 1\}\), \(\{\pm1\}\), \(\R_{\gt 0}\)). Comparing choices on the overlaps
+		gives a Čech \(1\)-cocycle. And a global solution exists if and only if that cocycle is a coboundary. The class in
 		\(\check H^1\) is the obstruction.
 	</p>
 </KeyIdea>
@@ -953,11 +1085,10 @@
 </Definition>
 
 <p>
-	(The symbol \(\prod\) means a list with one entry for each choice of indices — one section on each overlap of
-	\(p+1\) pieces.)
-	With the constant sheaf of locally constant \(G\)-valued functions we recover exactly the previous section: a locally
-	constant function on an overlap is one element of \(G\) per connected piece, which is the repair we needed for the two
-	arcs.
+	The symbol \(\prod\) means a list with one entry for each choice of indices: one section on each overlap of
+	\(p+1\) pieces. If \(F\) is the sheaf of locally constant functions with values in \(G\), called the <em>constant sheaf</em>, we are
+	back in the section on Čech cohomology. A locally constant function on an overlap is one element of \(G\) for each connected
+	piece of it, which is the repair we needed for the two arcs.
 </p>
 
 <h3>What the groups mean</h3>
@@ -968,41 +1099,45 @@
 		encodes.
 	</li>
 	<li>
-		<strong>\(\check H^1(X;F)\)</strong>: the obstructions. A \(1\)-cocycle is a recipe for comparing local data on
-		overlaps that is consistent on triple overlaps; it is a coboundary when the comparisons can be absorbed by changing the
-		local data. Nonzero classes are “twisted” versions of the trivial situation: twisted line bundles in the next chapter,
-		impossible figures here.
+		<strong>\(\check H^1(X;F)\)</strong>: the obstructions. A \(1\)-cocycle says how the local data compare on each overlap, and
+		says it without contradiction on triple overlaps. It is a coboundary when you can make every difference vanish by changing the
+		local data. Nonzero classes are “twisted” versions of the trivial situation: impossible figures here, twisted line bundles in
+		the next chapter.
 	</li>
 	<li>
-		<strong>Higher \(\check H^p\)</strong>: obstructions to resolving the obstructions — inconsistencies on triple overlaps
+		<strong>Higher \(\check H^p\)</strong>: obstructions to removing the obstructions. These are inconsistencies on triple overlaps
 		that cannot be absorbed by changing the data on pairs, and so on.
 	</li>
 </ul>
 
 <p>
-	Here is the recipe behind every example so far, and it shows how \(\check H^1\) arises from a <em>failure to glue</em>.
-	Suppose that the solutions of some equation form a sheaf, that every point has a neighbourhood on which there is a
-	solution, that any two solutions on the same open set differ by a section of a sheaf of abelian groups \(A\), and that
-	adding a section of \(A\) to a solution always gives a solution again. Pick local solutions \(s_i\) on a cover; on each overlap \(s_j - s_i =
-	c_{ij}\) is a section of \(A\); these differences automatically satisfy \(c_{ik} = c_{ij} + c_{jk}\), so \(c\) is a
-	cocycle; and a global solution exists exactly when \([c] = 0\) in \(\check H^1(X; A)\). (If \(c = \delta a\), the
-	corrected solutions \(s_i - a_i\) agree on every overlap and glue.) The hikers, the logarithm and the depth readings are
-	all instances.
+	All our examples follow one recipe, and it shows how \(\check H^1\) grows out of a <em>failure to glue</em>. We need a sheaf
+	of solutions of some problem, and a sheaf \(A\) of abelian groups which contains the differences between solutions. Near every
+	point there should be a solution. Any two solutions on the same open set should differ by a section of \(A\), and adding a section
+	of \(A\) to a solution should always give a solution again.
+</p>
+
+<p>
+	Now pick local solutions \(s_i\) on the pieces of a cover. On each overlap the difference \(s_j - s_i = c_{ij}\) is a section of
+	\(A\). These differences automatically satisfy \(c_{ik} = c_{ij} + c_{jk}\), so \(c\) is a cocycle. And a global solution exists
+	if and only if \([c] = 0\) in \(\check H^1(X; A)\): if \(c = \delta a\), the corrected solutions \(s_i - a_i\) agree on every overlap,
+	and they glue. The hikers, the logarithm, the square roots and the depth readings all fit the recipe. (For square roots and depths,
+	read “ratio” for “difference” and “multiply” for “add”.)
 </p>
 
 <h3>Leray’s theorem: when one cover is enough</h3>
 
 <p>
-	The true sheaf cohomology \(H^p(X;F)\) is defined without choosing any cover, either as the limit of
-	\(\check H^p(\mathcal U;F)\) over finer and finer covers, or through the machinery of derived functors that Alexander
-	Grothendieck introduced in 1957 <Cite k="grothendieck1957" />. For the spaces in this book every reasonable definition
-	gives the same groups. To compute them, one well-chosen cover suffices.
+	The true sheaf cohomology \(H^p(X;F)\) belongs to the space and the sheaf, not to a cover. You can define it as the limit of
+	\(\check H^p(\mathcal U;F)\) over finer and finer covers, or by the general method that Alexander
+	Grothendieck introduced in 1957 <Cite k="grothendieck1957" />, which waits for you in <Ref to="big-picture/homological-algebra" />.
+	For the spaces in this book every reasonable definition gives the same groups. To compute them, one well-chosen cover is enough.
 </p>
 
 <Theorem label="Theorem (Leray)" id="thm-leray">
 	<p>
-		If every finite intersection \(U_{i_0\cdots i_p}\) of the pieces of \(\mathcal U\) has no higher cohomology with
-		coefficients in \(F\) — that is, \(H^q(U_{i_0\cdots i_p}; F) = 0\) for all \(q\ge 1\) — then
+		Suppose that every finite intersection \(U_{i_0\cdots i_p}\) of the pieces of \(\mathcal U\) has no higher cohomology with
+		coefficients in \(F\), that is, \(H^q(U_{i_0\cdots i_p}; F) = 0\) for all \(q\ge 1\). Then
 		\[ \check H^p(\mathcal U; F) \cong H^p(X;F) \quad \text{for every } p. \]
 		For a proof, see the <Cite k="stacks-project" loc="Lemma 20.11.6, Tag 01ET" text />.
 	</p>
@@ -1010,40 +1145,51 @@
 
 <p>
 	Such a cover is called a <dfn>Leray cover</dfn> for \(F\). For constant coefficients it is enough that every intersection
-	be a disjoint union of contractible pieces — which explains the cautionary tale: the overlap of the two arcs is two
-	contractible pieces, so the two-arc cover is a Leray cover, and its Čech complex (done honestly, one number per piece)
-	computes \(H^1(S^1) = G\) correctly, even though its nerve does not look like a circle.
+	be a disjoint union of contractible pieces. That explains the cautionary tale. The overlap of the two arcs is two contractible
+	pieces, so the two-arc cover is a Leray cover, and its Čech complex, with one number for each piece of the overlap, gives the right
+	answer \(H^1(S^1) = G\), even though its nerve does not look like a circle.
 </p>
 
 <h3>de Rham, revisited</h3>
 
 <p>
-	Here is the bridge between this chapter and <Ref to="cohomology/de-rham" />. Let \(\omega\) be a <Term t="closed-form"
+	<Ref to="cohomology/de-rham" /> told you of a letter in which André Weil proved de Rham’s theorem by comparing local data on overlaps.
+	You now know enough to follow the first step of the argument. Let \(\omega\) be a <Term t="closed-form"
 		>closed</Term
-	> \(1\)-form on a manifold \(M\), and take a good cover. On each contractible piece \(U_i\) the Poincaré lemma gives a
-	function \(f_i\) with \(df_i = \omega\). On an overlap, \(d(f_j - f_i) = \omega - \omega = 0\), so \(f_j - f_i\) is a
-	constant \(c_{ij}\) on each (connected) overlap — a Čech \(1\)-cocycle with values in \(\R\). Changing the local
-	primitives by constants changes \(c\) by a coboundary, and \(\omega\) is exact exactly when the local primitives can be
-	chosen to agree, that is, when \([c] = 0\). So \([\omega]\mapsto[c]\) is a well-defined, one-to-one map; with a
-	<em>partition of unity</em> (a tool for blending local functions into a global one) you can show that every Čech class
-	arises this way, and the map is an isomorphism
+	> \(1\)-form on a manifold \(M\), and take a good cover. Each piece \(U_i\) is contractible, so the Poincaré lemma gives a
+	function \(f_i\) on it with \(df_i = \omega\). On an overlap, \(d(f_j - f_i) = \omega - \omega = 0\). A function whose derivative is
+	zero is constant on a connected piece, so \(f_j - f_i\) is a constant \(c_{ij}\), and these constants form a Čech \(1\)-cocycle with
+	values in \(\R\).
+</p>
+
+<p>
+	Now the recipe applies. Changing the local functions \(f_i\) by constants changes \(c\) by a coboundary. And \(\omega\) is exact if and
+	only if the \(f_i\) can be chosen to agree, that is, if and only if \([c] = 0\). So \([\omega]\mapsto[c]\) is a well-defined, one-to-one
+	map. With a <em>partition of unity</em> (a tool for blending local functions into a global one) you can show that every Čech class
+	arises in this way, and the map is an isomorphism
 	\[ H^1_{\dR}(M) \;\cong\; \check H^1(M;\R). \]
-	For the angle form on the circle with our three arcs, numbered anticlockwise, the local primitives are three branches
-	of the angle, and the offsets are \(c_{01} = c_{12} = 0\) and \(c_{02} = 2\pi\): holonomy \(-2\pi \ne 0\) (the sign is
-	an artefact of our conventions), the class of \(d\theta\). The same argument in every degree, organised by Bott and Tu
-	into the “tic-tac-toe” Čech–de Rham complex, proves de Rham’s theorem <Cite k="bott-tu1982" loc="§8" />.
+</p>
+
+<p>
+	Take the angle form on the circle, for example, with our three arcs numbered anticlockwise. The local functions are three branches
+	of the angle, and the offsets are \(c_{01} = c_{12} = 0\) and \(c_{02} = 2\pi\). The holonomy is \(-2\pi \ne 0\), where the sign
+	comes only from our conventions, and there is the class of \(d\theta\) once more. The same argument in every degree, which Bott and Tu
+	arrange in a “tic-tac-toe” diagram, the Čech–de Rham complex, proves de Rham’s theorem <Cite k="bott-tu1982" loc="§8" />.
 </p>
 
 <History title="A topologist in captivity" people="leray" id="leray-captivity">
 	<p>
-		An army officer and an expert on fluid dynamics, he was captured in 1940 and spent the next five years in Oflag XVII-A, an officers’
-		camp in Austria. The MacTutor biography records the reason for his change of field: “Not wishing the Germans to know that he was an
+		Jean Leray was an army officer and an expert on fluid dynamics when he was captured in 1940. He spent the next five years in Oflag XVII-A,
+		an officers’ camp in Austria. The MacTutor biography records the reason for his change of field: “Not wishing the Germans to know that he was an
 		expert in hydrodynamics, since he feared that if they found out he would be forced to undertake war work for them, Leray claimed to be a
-		topologist” <Cite k="oconnor-robertson-leray" />. The prisoners organised a university in captivity, with Leray as its rector. The
+		topologist” <Cite k="oconnor-robertson-leray" />.
+	</p>
+	<p>
+		The prisoners organised a university in captivity, with Leray as its rector. The
 		course he gave there was sent to a journal in Paris, approved by Heinz Hopf in neutral Zürich, and published in 1945 as “a course in
-		algebraic topology taught in captivity”; in 1946 he announced sheaves, sheaf cohomology and spectral sequences <Cite k="miller2000" />.
-		Jean-Pierre Serre made sheaves the language of algebraic geometry in 1955 <Cite k="serre1955" />, and Grothendieck’s 1957 paper made
-		sheaf cohomology a derived functor.
+		algebraic topology taught in captivity”. In 1946 he announced sheaves, sheaf cohomology and spectral sequences <Cite k="miller2000" />.
+		Jean-Pierre Serre made sheaves the language of algebraic geometry in 1955 <Cite k="serre1955" />, and two years later came
+		Grothendieck’s general definition.
 	</p>
 </History>
 
@@ -1051,7 +1197,7 @@
 
 <p>
 	Sheaves can sound forbiddingly abstract. In applied topology they are now a practical tool, thanks to a combinatorial
-	version that lives on graphs and cell complexes. It goes back to Allen Shepard’s 1985 thesis; Justin Curry, whose 2014
+	version that lives on graphs and cell complexes. It goes back to Allen Shepard’s 1985 thesis. Justin Curry, whose 2014
 	thesis turned it into a tool for data, networks and sensors, describes cellular sheaves as “finite families of vector
 	spaces and maps parametrized by a cell complex” <Cite k="curry2014" />. Here is the version on a graph.
 </p>
@@ -1067,14 +1213,18 @@
 </Definition>
 
 <p>
-	The data at a vertex restrict to its edges just as data on an open set restrict to smaller sets. (Think of a vertex as
+	These are the stalks of our picture, one for every vertex and one for every edge. The data at a vertex restrict to its edges, just
+	as data on an open set restrict to smaller sets. (Think of a vertex as
 	standing for the little star-shaped open set around it, and an edge for the smaller open set around the edge’s middle.)
+</p>
+
+<p>
 	The cochains are \(C^0 = \bigoplus_v F(v)\) and \(C^1 = \bigoplus_e F(e)\), and the coboundary measures disagreement on
 	each edge \(e\) from \(u\) to \(v\):
 	\[ (\delta x)_e = F_{v\trianglelefteq e}\,x_v - F_{u\trianglelefteq e}\,x_u, \]
 	and as always
 	\[ H^0(F) = \ker\delta = \{\text{global sections}\}, \qquad H^1(F) = C^1/\im\delta. \]
-	With every stalk equal to \(\R\) and every map the identity, this is exactly the graph cohomology of <Ref
+	With every stalk equal to \(\R\) and every map the identity, this is the graph cohomology of <Ref
 		to="cohomology/cochains"
 	/>. The point of a sheaf is that the maps need not be identities.
 </p>
@@ -1084,48 +1234,65 @@
 	{#snippet caption()}
 		Each vertex holds the price of the same coffee in its own currency; each edge converts one price into the other’s
 		currency and compares. A global section is a consistent price list. With honest rates there is a one-dimensional space
-		of them; with an arbitrage loop, only the zero price list is consistent. “Let prices settle” runs the sheaf heat
-		equation, which slides to the nearest consistent list.
+		of them; with an arbitrage loop, only the zero price list is consistent. “Let prices settle” makes every price move a little
+		towards agreement with its neighbours, again and again; the text below explains the rule.
 	{/snippet}
 </Figure>
 
 <Example title="Currencies as a sheaf">
 	<p>
-		In the figure, the stalk at every vertex and edge is \(\R\). The edge from the euro vertex to the dollar vertex compares
+		In the figure, the euro, the dollar and the pound form a triangle, and the Swiss franc hangs on the euro by a single edge. The stalk
+		at every vertex and edge is \(\R\). The edge from the euro vertex to the dollar vertex compares
 		prices in euros: the restriction map from the euro vertex is \(1\), and the one from the dollar vertex is
-		\(1/1.10\), which converts dollars into euros. A global section is a price list such that every conversion agrees.
+		\(1/1.10\), which converts dollars into euros. A global section is a price list on which every conversion agrees.
 	</p>
 	<p>
-		Count dimensions. \(C^0 = \R^4\) (four prices) and \(C^1 = \R^4\) (four comparisons). With honest rates — the
-		conversion around the triangle multiplies money by \(1.10\times 0.80\div 0.88 = 1\) — choosing the euro price forces
-		all the others, so \(\dim H^0 = 1\), the rank of \(\delta\) is \(3\), and \(\dim H^1 = 4 - 3 = 1\). Change one rate so
-		that going around the triangle multiplies money by \(1.257\) and the only consistent price list is \(0\): \(\dim H^0 =
-		0\), and then \(\dim H^1 = 0\) too. In both cases \(\dim H^0 - \dim H^1 = \dim C^0 - \dim C^1 = 0\): the
-		<em>Euler characteristic</em> of a sheaf on a graph does not depend on its maps (Exercise 7).
+		Count dimensions. \(C^0 = \R^4\) (four prices) and \(C^1 = \R^4\) (four comparisons). Honest rates are rates for which a trip round
+		the triangle leaves your money as it was: it is multiplied by \(1.10\times 0.80\div 0.88 = 1\). Then the euro price forces
+		all the others, so \(\dim H^0 = 1\), the rank of \(\delta\) is \(3\), and \(\dim H^1 = 4 - 3 = 1\).
+	</p>
+	<p>
+		Now change one rate, so
+		that going around the triangle multiplies money by \(1.257\). The only consistent price list is \(0\): \(\dim H^0 =
+		0\), and then \(\dim H^1 = 0\) too. In both cases \(\dim H^0 - \dim H^1 = \dim C^0 - \dim C^1 = 0\). The
+		<em>Euler characteristic</em> of a sheaf on a graph does not depend on its maps, as you can prove in the exercise “Sheaves on graphs”.
 	</p>
 </Example>
 
 <h3>Consensus and data fusion</h3>
 
 <p>
-	The same pattern describes many problems where local measurements must be fused into a global picture: sensors measuring
-	one quantity in different units or coordinate frames, cameras that see overlapping parts of a scene, agents in a network
-	trying to agree. The global sections are the consistent global pictures, \(H^0\); edge data that cannot be explained by
-	any vertex data are the classes in \(H^1\).
+	Many problems have this pattern. Sensors measure one quantity in different units, cameras see overlapping parts of a scene, the members
+	of a network try to agree, and every time local measurements must be combined into a global picture. The consistent global pictures
+	are the global sections, \(H^0\). Data on the edges that no data on the vertices can explain give the classes in \(H^1\).
 </p>
 
 <p>
-	There is even a natural way for a network to <em>find</em> a global section using only local communication. The <dfn
-		>sheaf Laplacian</dfn
-	> \(L = \delta^{\mathsf T}\delta\) generalises the graph Laplacian, and the heat equation \(\frac{dx}{dt} = -Lx\) lets
-	every vertex nudge its value to reduce its disagreement with its neighbours: the total disagreement \(\norm{\delta x}^2\)
-	only ever goes down. The part of \(x\) that is already a global section (it lies in \(\ker\delta = \ker L\)) never moves,
-	and everything else decays, so the flow settles on the global section closest to the starting data — consensus, when
-	every map is the identity. Jakob Hansen and Robert Ghrist call the study of such Laplacians “spectral sheaf theory — an
-	extension of spectral graph theory to cellular sheaves” <Cite k="hansen-ghrist2019" />. Press “Let prices settle” in
-	the figure to watch it work: with
-	honest rates the prices converge to a consistent list; with an arbitrage loop they drain away to zero, the only
+	A network can even <em>find</em> a global section by itself, with every vertex talking only to its neighbours. Write \(x\) for the list of all
+	the data on the vertices, and let the <dfn>sheaf Laplacian</dfn> be \(L = \delta^{\mathsf T}\delta\), where \(\delta^{\mathsf T}\) is
+	the matrix of \(\delta\) with rows and columns exchanged. The rule is the heat equation \(\frac{dx}{dt} = -Lx\), which gives
+	the speed at which \(x\) changes. It lets every vertex nudge its value so as to reduce its disagreement with its neighbours, and the
+	total disagreement \(\norm{\delta x}^2\) only ever goes down.
+</p>
+
+<p>
+	The part of \(x\) that is already a global section (it lies in \(\ker\delta = \ker L\)) never moves,
+	and everything else dies away. So the flow settles on the global section closest to the starting data. When every map is the
+	identity, that is consensus: all the vertices end up with the same value. Jakob Hansen and Robert Ghrist call the study of such Laplacians “spectral sheaf theory — an
+	extension of spectral graph theory to cellular sheaves” <Cite k="hansen-ghrist2019" />.
+</p>
+
+<p>
+	Press “Let prices settle” in the figure and watch it work. With
+	honest rates the prices converge to a consistent list. With an arbitrage loop they drain away to zero, the only
 	consistent list there is.
+</p>
+
+<p>
+	All through this chapter the data on a piece were small: a height, a sign, a scale factor, a price. The next chapter puts a whole
+	line, or a whole plane, over every point of a space, like the stalks of our picture. Where two pieces overlap, their planes have to be
+	fitted together with a turn. Collect these turns as we collected the hikers’ offsets, and you get the last family of
+	cohomology classes in Part IV, the subject of <Ref to="cohomology/characteristic-classes" />.
 </p>
 
 <h2 id="exercises">Exercises</h2>
@@ -1144,8 +1311,8 @@
 			The nerve has four vertices and the four edges \(01, 12, 23, 03\), and no triangles: a square, which is a circle.
 			\(\delta f = (f_1 - f_0,\; f_2 - f_1,\; f_3 - f_2,\; f_3 - f_0)\). Walking around, the offsets accumulate to
 			\[ h(c) = c_{01} + c_{12} + c_{23} - c_{03}, \]
-			with a minus sign on \(c_{03}\) because that overlap is crossed from \(3\) back to \(0\). For a coboundary the sum
-			telescopes to \(0\); conversely if \(h(c) = 0\), then \(f = (0,\, c_{01},\, c_{01}+c_{12},\, c_{03})\) satisfies
+			with a minus sign on \(c_{03}\) because that overlap is crossed from \(3\) back to \(0\). For a coboundary everything in the sum
+			cancels, and \(h(c) = 0\). Conversely, if \(h(c) = 0\), then \(f = (0,\, c_{01},\, c_{01}+c_{12},\, c_{03})\) satisfies
 			\(\delta f = c\). So \(\im\delta = \ker h\), \(h\) is onto \(G\), and \(\check H^1 \cong G\). Also \(\ker\delta\) is
 			the constants, so \(\check H^0\cong G\).
 		</p>
@@ -1168,12 +1335,12 @@
 			not apply; indeed the sphere is not contractible.
 		</p>
 		<p>
-			(b) Every two faces of a tetrahedron share an edge and every three share a vertex, so enlarged slightly, every pair
+			(b) Every two faces of a tetrahedron share an edge and every three share a vertex. So, once they are enlarged a little, every pair
 			and every triple of pieces overlaps; but no point is close to all four faces, so there is no \(3\)-simplex. The nerve
 			is the boundary of a tetrahedron: four vertices, six edges, four triangles. Each piece is a disk, each overlap of two
-			pieces is a thin strip along an edge, and each overlap of three is a small disk around a corner — all contractible —
-			so the cover is good and the nerve theorem says the sphere is homotopy equivalent to the hollow tetrahedron — which has
-			\(H^0 = \Z\), \(H^1 = 0\), \(H^2 = \Z\), the cohomology of \(S^2\).
+			pieces is a thin strip along an edge, and each overlap of three is a small disk around a corner. All of these are
+			contractible, so the cover is good, and the nerve theorem says that the sphere is homotopy equivalent to the hollow tetrahedron. The
+			hollow tetrahedron has \(H^0 = \Z\), \(H^1 = 0\), \(H^2 = \Z\), the cohomology of \(S^2\).
 		</p>
 	{/snippet}
 </Exercise>
@@ -1196,7 +1363,7 @@
 			(a), (b) and (e) are sheaves: each property is checked point by point, so glued functions still have it (for (e),
 			the glued function is differentiable near each point, with \(f' = f\) there). (c) is not (the pieces of \(x\mapsto
 			x\) on \((n-1,n+1)\) glue to an unbounded function). (d) is not (two different constants on two disjoint intervals).
-			(f) is a presheaf — cutting a function down cannot create zeros — but not a sheaf: the zeros of \(\sin x\) are
+			(f) is a presheaf, because cutting a function down cannot create zeros, but it is not a sheaf: the zeros of \(\sin x\) are
 			\(\pi\) apart, so on each interval \((n-1, n+1)\), of length \(2 \lt \pi\), it has at most one zero, yet the glued
 			function \(\sin x\) on \(\R\) has infinitely many.
 		</p>
@@ -1220,11 +1387,11 @@
 			The cube roots of \(re^{i\theta}\) are \(r^{1/3}e^{i\theta/3}\) times \(1\), \(\omega = e^{2\pi i/3}\) and
 			\(\omega^2\). Following one continuously, the angle \(\theta/3\) grows by \(2\pi/3\) per turn, so one walk multiplies
 			the root by \(\omega\), two by \(\omega^2\), and three bring it back. The factors \(\varepsilon_{ij}\) are cube roots
-			of unity, a group \(\{1,\omega,\omega^2\}\cong\Z/3\) under multiplication. Multiplying the root on one arc by a cube
-			root of unity \(\zeta\) multiplies the product \(\varepsilon_{01}\,\varepsilon_{12}\,\varepsilon_{02}^{-1}\) by
+			of \(1\), a group \(\{1,\omega,\omega^2\}\cong\Z/3\) under multiplication. Multiplying the root on one arc by a cube
+			root \(\zeta\) of \(1\) multiplies the product \(\varepsilon_{01}\,\varepsilon_{12}\,\varepsilon_{02}^{-1}\) by
 			\(\zeta\) once and by \(\zeta^{-1}\) once, so the product does not change. With the arcs numbered anticlockwise it is
-			\(\omega^{-1} = \omega^2\) (numbered clockwise, it is \(\omega\)) — never \(1\), whatever local choices are made: a
-			nonzero class in \(\check H^1(S^1;\Z/3)\).
+			\(\omega^{-1} = \omega^2\) (numbered clockwise, it is \(\omega\)). It is never \(1\), whatever local choices are made: a
+			nontrivial class in \(\check H^1(S^1;\Z/3)\).
 		</p>
 	{/snippet}
 </Exercise>
@@ -1249,15 +1416,14 @@
 
 <Exercise level={2} title="Penrose’s invariant">
 	<p>
-		Show that rescaling the three pieces of the tribar by \(\lambda_1,\lambda_2,\lambda_3 \gt 0\) does not change
-		\(d_{12}d_{23}d_{31}\). Conclude that the three pieces can be assembled into one real object only if this product is
-		\(1\), and conversely that if it is \(1\) they can.
+		Take any drawing cut into three pieces like the tribar. Show that rescaling the pieces by \(\lambda_1,\lambda_2,\lambda_3 \gt 0\) does
+		not change \(d_{12}d_{23}d_{31}\). Conclude that the pieces can be assembled into one real object if and only if this product is \(1\).
 	</p>
 	{#snippet solution()}
 		<p>
 			Rescaling multiplies \(d_{ij}\) by \(\lambda_i/\lambda_j\), so the product is multiplied by
-			\((\lambda_1/\lambda_2)(\lambda_2/\lambda_3)(\lambda_3/\lambda_1) = 1\). A real object fitting all three pieces would
-			make every ratio \(1\), hence the product \(1\); since the product never changes, it must have been \(1\) to begin
+			\((\lambda_1/\lambda_2)(\lambda_2/\lambda_3)(\lambda_3/\lambda_1) = 1\). If one real object fits all three pieces, then some rescaling
+			makes every ratio \(1\), and the product with them. Since the product never changes, it must have been \(1\) to begin
 			with. Conversely, if \(d_{12}d_{23}d_{31} = 1\), choose \(\lambda_1 = 1\), \(\lambda_2 = d_{12}\), \(\lambda_3 =
 			d_{12}d_{23}\); then the new ratios are \(d_{12}\cdot\lambda_1/\lambda_2 = 1\), \(d_{23}\cdot \lambda_2/\lambda_3 =
 			1\) and \(d_{31}\cdot\lambda_3/\lambda_1 = d_{31}d_{12}d_{23} = 1\).
@@ -1279,7 +1445,7 @@
 		<p>
 			(a) Choose \(x\) at one vertex. Each edge condition \(F_{u\trianglelefteq e}x_u = F_{v\trianglelefteq e}x_v\)
 			determines the value at the far end from the near end, and in a tree each vertex is reached along exactly one path, so
-			every section is determined by one number and every number works: \(\dim H^0 = 1\). Then \(\dim H^1 = E - \rank\delta
+			every section is determined by one number and every number works: \(\dim H^0 = 1\). A tree with \(V\) vertices has \(V - 1\) edges, and \(\rank\delta = V - \dim H^0 = V - 1\). So \(\dim H^1 = E - \rank\delta
 			= (V-1) - (V - 1) = 0\).
 		</p>
 		<p>
@@ -1305,7 +1471,7 @@
 			Label the new pieces \(U_0 = U\), \(U_1 = V_1\) (containing \(W_1\)), \(U_2 = V_2\) (containing \(W_2\)). On
 			\(U_{01} = W_1\) use \(c_1\); on \(U_{02} = W_2\) use \(c_2\); and on \(U_{12}\), which lies inside \(V\) where the
 			old cochain has a single zero, use \(0\). The loop test is \(c_{01} + c_{12} - c_{02} = c_1 + 0 - c_2 = -(c_2 -
-			c_1)\). So the two covers give the same group \(G\), and the classes match up to the orientation of the loop: replacing a Leray cover by another Leray cover, finer or not, does not change Čech cohomology.
+			c_1)\). So the two covers give the same group \(G\), and the classes match up to the direction of the loop. This is Leray’s theorem at work: replacing a Leray cover by another one does not change the Čech cohomology.
 		</p>
 	{/snippet}
 </Exercise>
@@ -1316,8 +1482,8 @@
 	<ul>
 		<li>
 			An <strong>open cover</strong> splits a space into overlapping pieces; its <strong>nerve</strong> records which pieces
-			overlap. For a <strong>good cover</strong> (contractible overlaps), the nerve has the same shape as the space — the
-			nerve theorem, used to find holes in sensor networks.
+			overlap. For a <strong>good cover</strong> (contractible overlaps), the nerve is homotopy equivalent to the space. This is the
+			nerve theorem, and it can find holes in sensor networks.
 		</li>
 		<li>
 			<strong>Čech cochains</strong> put data on pieces and overlaps; the coboundary \((\delta f)_{ij} = f_j - f_i\) is the
@@ -1325,8 +1491,8 @@
 			test \(c_{01} + c_{12} - c_{02}\).
 		</li>
 		<li>
-			With two arcs the overlap has two pieces: the Čech complex (one value per piece) still gives the right answer, but the
-			one-edge nerve does not. <strong>Leray’s theorem</strong> says when a cover computes true cohomology.
+			With two arcs the overlap has two pieces. The Čech complex, with one value for each piece, still gives the right answer; the
+			nerve, with its single edge, does not. <strong>Leray’s theorem</strong> says when a cover computes the true cohomology.
 		</li>
 		<li>
 			A <strong>presheaf</strong> is data on open sets with restriction maps (arrows reversed); a <strong>sheaf</strong>
@@ -1334,13 +1500,16 @@
 			functions do not. For a sheaf, \(\check H^0 = F(X)\), the global sections.
 		</li>
 		<li>
-			Monodromy of \(\sqrt z\) and \(\log z\), the orientation sheaf of the Möbius band, and Penrose’s impossible triangle
-			are all nonzero classes in \(\check H^1\): local solutions exist, but their comparisons on overlaps do not come from a
-			global choice.
+			<strong>Complex numbers</strong> are points of the plane that can be multiplied: multiply the distances from \(0\), add the
+			angles. The point of the unit circle at angle \(\theta\) is \(e^{i\theta}\).
 		</li>
 		<li>
-			<strong>Cellular sheaves</strong> on graphs bring all this to data: \(H^0\) is the space of consistent global pictures,
-			and the sheaf Laplacian’s heat flow finds them by local averaging.
+			The monodromy of \(\sqrt z\) and \(\log z\), the orientations of the Möbius band and Penrose’s impossible triangle
+			are all nontrivial classes in \(\check H^1\). Local solutions exist everywhere, and no choice of them agrees on every overlap.
+		</li>
+		<li>
+			<strong>Cellular sheaves</strong> on graphs bring all this to data. \(H^0\) is the space of consistent global pictures,
+			and the heat flow of the sheaf Laplacian finds them, with every vertex listening only to its neighbours.
 		</li>
 	</ul>
 </Recap>

@@ -137,7 +137,7 @@
 			});
 		}
 
-		const lblStart = label([rho, 0, 0], t('start', 'آغاز'), { className: 'small' });
+		const lblStart = label([rho, 0, 0], t('start', 'شروع'), { className: 'small' });
 		const lblSheet = label([0, 0, 0], '', { className: 'gold small' });
 
 		api = {
@@ -265,14 +265,14 @@
 		controls={{ autoRotate: false }}
 		label={t(
 			'A point walks around the origin of the plane; it can be dragged by hand. Above it, the value of the square root (two crossing sheets) or of the logarithm (a spiral ramp) is followed continuously; after one full turn the point is back where it started but its value is not.',
-			'نقطه‌ای دور مبدأ صفحه راه می‌رود و می‌شود آن را با دست کشید. بالای آن، مقدار ریشهٔ دوم (دو برگ که از هم می‌گذرند) یا لگاریتم (یک سطح مارپیچ) پیوسته دنبال می‌شود؛ بعد از یک دور کامل، نقطه به جای اولش برگشته ولی مقدارش نه.'
+			'نقطه‌ای دورِ مبدأِ صفحه راه می‌رود؛ خودتان هم می‌توانید آن را بکشید. بالای سرش مقدارِ ریشهٔ دوم (دو برگ که از هم رد می‌شوند) یا لگاریتم (یک سراشیبیِ مارپیچ) پیوسته دنبال می‌شود. بعد از یک دورِ کامل نقطه سر جای اولش است ولی مقدارش نه.'
 		)}
 	/>
 	<div
 		class="keys"
 		role="slider"
 		tabindex="0"
-		aria-label={t('Distance of the walker from 0: arrow keys change it', 'فاصلهٔ رونده از ۰: با کلیدهای جهت‌دار عوض می‌شود')}
+		aria-label={t('Distance of the walker from 0: arrow keys change it', 'فاصلهٔ رهگذر از ۰: با کلیدهای جهت‌دار عوضش کنید')}
 		aria-valuemin={RHO_MIN}
 		aria-valuemax={RHO_MAX}
 		aria-valuenow={rho}
@@ -311,7 +311,7 @@
 	</div>
 	<div class="nums-col">
 		<div>
-			<span class="k">{t('walked', 'پیموده‌شده')}</span> <span class="nums v">{t(`${deg}°`, `${num(deg)} درجه`)}</span>
+			<span class="k">{t('walked', 'راهِ رفته')}</span> <span class="nums v">{t(`${deg}°`, `${num(deg)} درجه`)}</span>
 			{#if deg >= 360}<span class="past">{deg === 360 ? t('one full turn', 'یک دور کامل') : deg === 720 ? t('two full turns', 'دو دور کامل') : t('past one full turn', 'بیش از یک دور کامل')}</span>{/if}
 		</div>
 		{#if mode === 'sqrt'}
@@ -321,13 +321,13 @@
 			</div>
 			<div class="note">
 				{#if deg < 355}
-					{t('Back at the start after 360°, the arrow will have turned only half a turn.', 'وقتی بعد از ۳۶۰ درجه به آغاز برگردید، پیکان فقط نیم دور چرخیده است.')}
+					{t('Back at the start after 360°, the arrow will have turned only half a turn.', 'بعد از ۳۶۰ درجه که به نقطهٔ شروع برگردید، پیکان فقط نیم‌دور چرخیده است.')}
 				{:else if deg < 365}
-					{t('Back where we started, but the value is now the negative of the starting value.', 'به جای اول برگشته‌ایم، ولی مقدار حالا قرینهٔ مقدار آغازین است.')}
+					{t('Back where we started, but the value is now the negative of the starting value.', 'برگشتیم سر جای اول، ولی مقدار حالا قرینهٔ مقدارِ اولش است.')}
 				{:else if deg < 715}
-					{t('On the second sheet. One more turn will bring the original value back.', 'روی برگ دوم هستیم. یک دور دیگر مقدار اول را برمی‌گرداند.')}
+					{t('On the second sheet. One more turn will bring the original value back.', 'حالا روی برگِ دومیم. با یک دورِ دیگر مقدارِ اول برمی‌گردد.')}
 				{:else}
-					{t('Two full turns: the original square root again.', 'دو دور کامل: دوباره همان ریشهٔ اول.')}
+					{t('Two full turns: the original square root again.', 'دو دورِ کامل: باز هم همان ریشهٔ اول.')}
 				{/if}
 			</div>
 		{:else}
@@ -337,7 +337,7 @@
 			</div>
 			<div class="note">
 				{#if isFa()}
-					هر دور کامل <TeX tex={'2\\pi i'} /> به لگاریتم اضافه می‌کند: این سطح مارپیچ هرگز بسته نمی‌شود.
+					هر دورِ کامل <TeX tex={'2\\pi i'} /> به لگاریتم اضافه می‌کند. این سراشیبی هیچ‌وقت به خودش نمی‌رسد.
 				{:else}
 					Every full turn adds <TeX tex={'2\\pi i'} /> to the logarithm: the ramp never closes up.
 				{/if}
@@ -355,7 +355,7 @@
 		]}
 		label={t('Function', 'تابع')}
 	/>
-	<Timeline bind:value={angle} min={0} max={2 * TAU} duration={10} from={t('start', 'آغاز')} to={t('two turns', 'دو دور')} label={t('Walking twice around 0', 'دو بار گشتن به دور ۰')} />
+	<Timeline bind:value={angle} min={0} max={2 * TAU} duration={10} from={t('start', 'شروع')} to={t('two turns', 'دو دور')} label={t('Walking twice around 0', 'دو دور گشتن دورِ ۰')} />
 </Controls>
 
 <style>

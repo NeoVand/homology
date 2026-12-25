@@ -191,7 +191,7 @@
 			{#if hol !== 0}
 				<SvgTeX x={478} y={322} tex={`f_2 - f_1 = ${sgn(three.f[2] - three.f[1])} \\neq c_{12}`} size={15} color="var(--rose)" w={220} />
 			{:else}
-				<text x="478" y="326" text-anchor="middle" class="cap">{t('a hollow triangle: the shape of a circle', 'مثلث توخالی، هم‌شکل دایره')}</text>
+				<text x="478" y="326" text-anchor="middle" class="cap">{t('a hollow triangle: the shape of a circle', 'مثلثِ توخالی، هم‌شکلِ دایره')}</text>
 			{/if}
 		{:else}
 			<text x="432" y="30" text-anchor="middle" class="cap">{t('Čech data', 'داده‌های چِک')}</text>
@@ -203,7 +203,7 @@
 			<SvgTeX x={432} y={292} tex="V" size={17} color="var(--teal)" w={30} />
 			<SvgTeX x={499} y={180} tex={`W_1{:}\\,${sgn(w1)}`} size={15} color="var(--gold-bright)" w={60} />
 			<SvgTeX x={365} y={180} tex={`W_2{:}\\,${sgn(w2)}`} size={15} color="var(--gold-bright)" w={60} />
-			<text x="432" y="326" text-anchor="middle" class="cap">{t('one number per piece', 'هر تکه یک عدد')}</text>
+			<text x="432" y="326" text-anchor="middle" class="cap">{t('one number per piece', 'برای هر تکه یک عدد')}</text>
 			<!-- the naive nerve -->
 			<g opacity="0.8">
 				<text x="580" y="30" text-anchor="middle" class="cap">{t('the nerve', 'عصب')}</text>
@@ -211,7 +211,7 @@
 				<circle cx="580" cy="92" r="8" fill="var(--violet)" />
 				<circle cx="580" cy="268" r="8" fill="var(--teal)" />
 				<path d="M 566 166 L 594 194 M 594 166 L 566 194" stroke="var(--rose)" stroke-width="3" stroke-linecap="round" />
-				<text x="580" y="326" text-anchor="middle" class="cap">{t('one edge: no hole', 'یک یال، بی‌حفره')}</text>
+				<text x="580" y="326" text-anchor="middle" class="cap">{t('one edge: no hole', 'یک یال: بدونِ حفره')}</text>
 			</g>
 		{/if}
 	</g>
@@ -219,10 +219,10 @@
 
 <div class="wrap" bind:clientWidth={width}>
 	{#if narrow}
-		<Svg viewBox="-12 4 366 356" maxHeight={420} label={t('A circle covered by open arcs, with numbers on the overlaps.', 'دایره‌ای که با کمان‌های باز پوشانده شده، با عددهایی روی هم‌پوشانی‌ها.')}>
+		<Svg viewBox="-12 4 366 356" maxHeight={420} label={t('A circle covered by open arcs, with numbers on the overlaps.', 'دایره‌ای پوشیده از کمان‌های باز، با عددهایی روی هم‌پوشانی‌ها.')}>
 			{@render circlePanel()}
 		</Svg>
-		<Svg viewBox="330 8 310 340" maxHeight={340} label={t('The nerve of the cover, with the numbers on its vertices and edges.', 'عصب پوشش، با عددها روی رأس‌ها و یال‌هایش.')}>
+		<Svg viewBox="330 8 310 340" maxHeight={340} label={t('The nerve of the cover, with the numbers on its vertices and edges.', 'عصبِ پوشش، با عددهایی روی رأس‌ها و یال‌هایش.')}>
 			{@render nervePanel()}
 		</Svg>
 	{:else}
@@ -231,7 +231,7 @@
 			maxHeight={420}
 			label={t(
 				'A circle covered by open arcs, with numbers on the overlaps, and beside it the nerve of the cover.',
-				'دایره‌ای که با کمان‌های باز پوشانده شده، با عددهایی روی هم‌پوشانی‌ها، و کنارش عصب پوشش.'
+				'دایره‌ای پوشیده از کمان‌های باز، با عددهایی روی هم‌پوشانی‌ها، و کنارش عصبِ پوشش.'
 			)}
 		>
 			{@render circlePanel()}
@@ -243,7 +243,7 @@
 	<div class="readout ui" aria-live="polite">
 		{#if mode === 'three'}
 			<div class="formula">
-				<span class="k">{t('Loop test', 'آزمون طوقه')}</span>
+				<span class="k">{t('Loop test', 'آزمونِ حلقه')}</span>
 				<TeX tex={`c_{01} + c_{12} - c_{02} = ${sgn(c01)} + ${c12 < 0 ? `(${sgn(c12)})` : c12} - ${c02 < 0 ? `(${sgn(c02)})` : c02} = ${sgn(three.holonomy)}`} />
 			</div>
 		{:else}
@@ -256,13 +256,13 @@
 			{#if hol === 0}
 				{t(
 					'Consistent: the numbers on the overlaps are differences of numbers on the arcs (a coboundary), so local readings glue to one global reading.',
-					'سازگار است: عددهای روی هم‌پوشانی‌ها تفاضل عددهای روی کمان‌ها هستند (یک هم‌مرز)، پس خوانده‌های موضعی به هم می‌چسبند و یک خواندهٔ سراسری می‌سازند.'
+					'همه‌چیز جور است: عددهای روی هم‌پوشانی‌ها تفاضلِ عددهای روی کمان‌ها هستند (یعنی یک هم‌مرز)، پس داده‌های موضعی به هم می‌چسبند و یک دادهٔ سراسری می‌سازند.'
 				)}
 			{:else if isFa()}
-				هیچ انتخابی از عددها روی کمان‌ها این اختلاف‌ها را از بین نمی‌برد: در یک دور کامل، مجموعشان <TeX tex={sgn(hol)} /> می‌شود.
-				این عدد همان رده‌ای است که در <TeX tex={'\\check H^1'} /> باقی می‌ماند.
+				هر عددی هم روی کمان‌ها بگذارید، این اختلاف‌ها از بین نمی‌روند: در یک دورِ کامل جمعشان <TeX tex={sgn(hol)} /> می‌شود. این عدد
+				همان رده‌ای است که در <TeX tex={'\\check H^1'} /> می‌ماند.
 			{:else}
-				No choice of numbers on the arcs absorbs these offsets: going once around, they add up to <TeX tex={sgn(hol)} />. This
+				No choice of numbers on the arcs can remove these offsets: once around the circle, they add up to <TeX tex={sgn(hol)} />. This
 				number is the class that survives in <TeX tex={'\\check H^1'} />.
 			{/if}
 		</div>

@@ -139,7 +139,7 @@
 		maxHeight={470}
 		label={t(
 			'Disks covering part of a field; the nerve of the cover is drawn on top: a vertex for each disk, an edge for each overlap, a filled triangle for each triple overlap. Uncovered pockets enclosed by disks are shaded as holes.',
-			'قرص‌هایی که بخشی از یک دشت را می‌پوشانند؛ عصب پوشش رویشان کشیده شده: یک رأس برای هر قرص، یک یال برای هر هم‌پوشانی، یک مثلث توپُر برای هر هم‌پوشانی سه‌تایی. جاهای پوشیده‌نشدهٔ محصور میان قرص‌ها به شکل حفره رنگ شده‌اند.'
+			'قرص‌هایی که قسمتی از یک دشت را می‌پوشانند. عصبِ پوشش را رویشان کشیده‌ایم: برای هر قرص یک رأس، برای هر هم‌پوشانی یک یال، و برای هر هم‌پوشانیِ سه‌تایی یک مثلثِ توپُر. جاهای خالی‌ای که قرص‌ها دورشان را گرفته‌اند حفره‌اند و رنگ شده‌اند.'
 		)}
 		onpointermove={move}
 		onpointerup={up}
@@ -180,7 +180,7 @@
 						class:active={dragging === i}
 						role="button"
 						tabindex="0"
-						aria-label={t(`Disk ${i + 1}: drag or use the arrow keys to move it`, `قرص ${num(i + 1)}: با کشیدن یا کلیدهای جهت‌دار جابه‌جایش کنید`)}
+						aria-label={t(`Disk ${i + 1}: drag or use the arrow keys to move it`, `قرص ${num(i + 1)}: بکشیدش یا با کلیدهای جهت‌دار جابه‌جایش کنید`)}
 						onpointerdown={(e) => down(i, e)}
 						onkeydown={(e) => key(i, e)}
 					/>
@@ -220,7 +220,7 @@
 			</span>
 		</div>
 		<div class="row">
-			<span class="k">{t('Its homology', 'همولوژی عصب')}</span>
+			<span class="k">{t('Its homology', 'همولوژیِ عصب')}</span>
 			<span class="v"><TeX tex={`b_0 = ${nerve.b0},\\quad \\htmlClass{tx-gold}{b_1 = ${nerve.b1}}`} /></span>
 		</div>
 		<div class="row">
@@ -229,9 +229,9 @@
 		</div>
 		<div class="verdict" class:ok={agree}>
 			{#if agree}
-				{t('The nerve’s loops that bound nothing match the holes one for one: the nerve theorem at work.', 'طوقه‌هایی از عصب که مرز هیچ چیز نیستند، یک‌به‌یک با حفره‌ها جور درمی‌آیند: قضیهٔ عصب در عمل.')}
+				{t('The loops of the nerve that bound nothing match the holes one for one: the nerve theorem at work.', 'هر حلقهٔ عصب که مرزِ چیزی نیست جفتِ یک حفره است، یکی به یکی: قضیهٔ عصب سرِ کار است.')}
 			{:else}
-				{t('Two disks are exactly tangent here; nudge one and the counts agree again.', 'اینجا دو قرص درست بر هم مماس‌اند؛ یکی را کمی جابه‌جا کنید تا دو عدد باز برابر شوند.')}
+				{t('Two disks only just touch here. Nudge one and the counts agree again.', 'اینجا دو قرص فقط به هم مماس‌اند. یکی را کمی تکان بدهید تا دو عدد باز یکی شوند.')}
 			{/if}
 		</div>
 	</div>
@@ -241,14 +241,14 @@
 			bind:value={preset}
 			options={[
 				{ value: 'ring', label: t('Ring', 'حلقه') },
-				{ value: 'field', label: t('Sensor field', 'دشت حسگرها') },
+				{ value: 'field', label: t('Sensor field', 'دشتِ حسگرها') },
 				{ value: 'islands', label: t('Islands', 'جزیره‌ها') }
 			]}
-			label={t('Starting configuration', 'چیدمان آغازین')}
+			label={t('Starting configuration', 'چیدمانِ اول')}
 			onchange={(v) => load(v)}
 		/>
-		<Slider bind:value={radius} min={30} max={110} step={1} label={t('Sensor range', 'بُرد حسگر')} format={(v) => num(v)} />
-		<Button icon={PlusIcon} onclick={addDisk}>{t('Add sensor', 'یک حسگر دیگر')}</Button>
+		<Slider bind:value={radius} min={30} max={110} step={1} label={t('Sensor range', 'بُردِ حسگر')} format={(v) => num(v)} />
+		<Button icon={PlusIcon} onclick={addDisk}>{t('Add sensor', 'یک حسگرِ دیگر')}</Button>
 		<Button icon={MinusIcon} onclick={removeDisk} disabled={pts.length <= 1}>{t('Remove sensor', 'یک حسگر کمتر')}</Button>
 		<Toggle bind:checked={showDisks} label={t('Disks', 'قرص‌ها')} />
 		<Toggle bind:checked={showNerve} label={t('Nerve', 'عصب')} />

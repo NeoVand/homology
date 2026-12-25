@@ -65,7 +65,7 @@
 		maxHeight={430}
 		label={t(
 			'Three open intervals, W inside V inside U, one below the other. Above each stands the same function, cut down to it. Inclusions point up the page and restriction maps point down; one long arrow restricts from U to W in one step.',
-			'سه بازهٔ باز زیر هم: W درون V و V درون U. بالای هر کدام همان تابع ایستاده است، بریده‌شده به اندازهٔ همان بازه. شمول‌ها رو به بالای صفحه‌اند و نگاشت‌های تحدید رو به پایین؛ یک پیکان بلند هم یک‌باره از U به W تحدید می‌کند.'
+			'سه بازهٔ باز زیرِ هم: W داخلِ V است و V داخلِ U. بالای هر کدام همان یک تابع را کشیده‌ایم که به همان بازه محدود شده. پیکانِ شمول‌ها رو به بالاست و پیکانِ تحدیدها رو به پایین؛ یک پیکانِ بلند هم یک‌ضرب از U به W محدود می‌کند.'
 		)}
 	>
 		<defs>
@@ -109,7 +109,7 @@
 					marker-end="url(#arrow-dim)"
 				/>
 				<text x={L.X0 - (narrow ? 30 : 49)} y={(Y[i] + Y[i + 1]) / 2 + 4} class="word faint" text-anchor="start" style:font-size="{L.word}px"
-					>{t('inside', 'درونِ')}</text
+					>{t('inside', 'داخلِ')}</text
 				>
 			{/if}
 		{/each}
@@ -125,9 +125,9 @@
 			opacity="0.85"
 		/>
 		{#if narrow}
-			<text x={L.W - 6} y={Y[1] + 14} class="word halo" text-anchor="end" style:font-size="{L.word}px">{t('one step', 'یک‌باره')}</text>
+			<text x={L.W - 6} y={Y[1] + 14} class="word halo" text-anchor="end" style:font-size="{L.word}px">{t('one step', 'یک‌ضرب')}</text>
 		{:else}
-			<text x={L.W - 79} y={Y[1] - 24} class="word" text-anchor="start" style:font-size="{L.word}px">{t('in one step', 'یک‌باره')}</text>
+			<text x={L.W - 79} y={Y[1] - 24} class="word" text-anchor="start" style:font-size="{L.word}px">{t('in one step', 'یک‌ضرب')}</text>
 		{/if}
 
 		<!-- U is fixed; the ends of V and W can be dragged -->

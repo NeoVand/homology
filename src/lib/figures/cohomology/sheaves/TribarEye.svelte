@@ -145,7 +145,7 @@
 			const l = Math.hypot(dx, dy) || 1;
 			return p.add(q).multiplyScalar(0.5).addScaledVector(right, (-dy / l) * off).addScaledVector(upward, (dx / l) * off);
 		};
-		const eyeLbl = label(toV(towardsEye).addScaledVector(upward, 0.8), t('towards the eye', 'به سوی چشم'), { className: 'rose small' });
+		const eyeLbl = label(toV(towardsEye).addScaledVector(upward, 0.8), t('towards the eye', 'به طرفِ چشم'), { className: 'rose small' });
 		const names = [
 			label(beside([N, 0.5, 0.5], [0.5, 0.5, 0.5], -1.9), t('beam A', 'تیر A'), { className: 'small' }),
 			label(beside([N + 0.5, 0.5, 0.5], [N + 0.5, N + 0.5, 0.5], 1.9), t('beam B', 'تیر B'), { className: 'small' }),
@@ -213,15 +213,15 @@
 	camera={{ position: eyeScene, target: tgt, fov: 15 }}
 	controls={{ autoRotate: false, zoom: true, minDistance: 8, maxDistance: 95 }}
 	label={t(
-		'Three straight beams forming an open chain. Seen from one particular point, the eye, the end of the last beam lies exactly in front of the start of the first, and the chain looks like a closed impossible triangle.',
-		'سه تیر راست که زنجیره‌ای باز ساخته‌اند. از یک نقطهٔ خاص، یعنی چشم، سرِ تیر آخر درست جلوی سرِ تیر اول می‌افتد و زنجیره مثل یک مثلث بستهٔ ناممکن دیده می‌شود.'
+		'Three straight beams forming an open chain. Seen from one particular point, the eye, the end of the last beam lies in front of the start of the first, and the chain looks like a closed impossible triangle.',
+		'سه تیرِ راست که زنجیری باز ساخته‌اند. فقط از یک نقطه، یعنی از جای چشم، تهِ تیرِ آخر جلوی سرِ تیرِ اول می‌افتد و زنجیر مثلِ یک مثلثِ بستهٔ غیرممکن دیده می‌شود.'
 	)}
 />
 
 <Controls>
-	<Button onclick={() => api?.aside()}>{t('Step aside', 'یک قدم کنار')}</Button>
-	<Button onclick={() => api?.home()}>{t('Back to the eye', 'برگشت به چشم')}</Button>
-	<Toggle bind:checked={showGhost} label={t('Show U₃’s version of beam A', 'نمایش تیر A از دیدِ U₃')} />
+	<Button onclick={() => api?.aside()}>{t('Step aside', 'یک قدم کنار بروید')}</Button>
+	<Button onclick={() => api?.home()}>{t('Back to the eye', 'برگردید جای چشم')}</Button>
+	<Toggle bind:checked={showGhost} label={t('Show U₃’s version of beam A', 'نمایشِ تیر A از دیدِ U₃')} />
 	<span class="mu" dir="ltr"><TeX tex={`\\mu \\approx ${mu.toFixed(3)}`} /></span>
 </Controls>
 

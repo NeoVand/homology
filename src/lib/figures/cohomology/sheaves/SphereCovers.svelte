@@ -142,7 +142,7 @@
 	controls={{ autoRotate: false }}
 	label={t(
 		'A sphere covered by overlapping pieces that can be pulled apart, with the nerve of the cover between them: two caps give a segment, four enlarged faces of a tetrahedron give a hollow tetrahedron.',
-		'کره‌ای با تکه‌هایی پوشانده شده که هم‌پوشانی دارند و می‌شود از هم دورشان کرد؛ عصب پوشش میان آن‌هاست: دو کلاهک یک پاره‌خط می‌دهند و چهار وجه بزرگ‌شدهٔ یک چهاروجهی، یک چهاروجهی توخالی.'
+		'کره‌ای پوشیده از تکه‌هایی روی‌هم‌افتاده که می‌شود از هم دورشان کرد. عصبِ پوشش بینِ آن‌هاست: از دو کلاهک یک پاره‌خط به دست می‌آید و از چهار وجهِ بزرگ‌شدهٔ یک چهاروجهی، یک چهاروجهیِ توخالی.'
 	)}
 />
 
@@ -151,26 +151,26 @@
 		<p class="bad">
 			{t(
 				'Nerve: 2 vertices, 1 edge. A segment has no holes, but the sphere has a cavity: the nerve is wrong.',
-				'عصب: ۲ رأس و ۱ یال. پاره‌خط هیچ حفره‌ای ندارد، ولی کره کاواک دارد: عصب اشتباه می‌گوید.'
+				'عصب: ۲ رأس و ۱ یال. پاره‌خط هیچ حفره‌ای ندارد ولی کره یک محفظه دارد: عصب اشتباه می‌گوید.'
 			)}
 		</p>
 		<p>
 			{t(
-				'The one overlap is a band round the equator, and the rose loop in it cannot be shrunk to a point: the cover is not good.',
-				'تنها هم‌پوشانی، نواری دور استواست و طوقهٔ صورتی درونش به یک نقطه جمع نمی‌شود: پوشش خوب نیست.'
+				'The only overlap is a band around the equator, and the rose loop in it cannot be shrunk to a point: the cover is not good.',
+				'تنها هم‌پوشانی نواری دورِ استواست و حلقهٔ صورتیِ داخلش جمع نمی‌شود تا یک نقطه شود: پوشش خوب نیست.'
 			)}
 		</p>
 	{:else}
 		<p class="ok">
 			{t(
 				'Nerve: 4 vertices, 6 edges, 4 triangles, and no solid tetrahedron. It is hollow, like the sphere.',
-				'عصب: ۴ رأس، ۶ یال، ۴ مثلث، بی‌آنکه درونِ چهاروجهی پُر باشد. توخالی است، درست مثل کره.'
+				'عصب: ۴ رأس، ۶ یال و ۴ مثلث، ولی داخلِ چهاروجهی پُر نیست. توخالی است، مثلِ خودِ کره.'
 			)}
 		</p>
 		<p>
 			{t(
 				'Two pieces share a thin strip along an edge, three share a small patch at a corner, and no point lies in all four.',
-				'هر دو تکه نوار باریکی کنار یک یال مشترک دارند و هر سه تکه لکهٔ کوچکی کنار یک گوشه؛ هیچ نقطه‌ای در هر چهار تکه نیست.'
+				'هر دو تکه در نوارِ باریکی کنارِ یک یال مشترک‌اند و هر سه تکه در لکهٔ کوچکی کنارِ یک گوشه. هیچ نقطه‌ای در هر چهار تکه نیست.'
 			)}
 		</p>
 	{/if}
@@ -185,7 +185,7 @@
 		]}
 		label={t('Cover', 'پوشش')}
 	/>
-	<Timeline bind:value={apart} duration={1.6} from={t('together', 'کنار هم')} to={t('apart', 'جدا از هم')} label={t('Pulling the pieces apart', 'دور کردن تکه‌ها از هم')} />
+	<Timeline bind:value={apart} duration={1.6} from={t('together', 'کنار هم')} to={t('apart', 'جدا از هم')} label={t('Pulling the pieces apart', 'دور کردنِ تکه‌ها از هم')} />
 </Controls>
 
 <style>

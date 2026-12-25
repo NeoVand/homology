@@ -135,7 +135,7 @@
 			if ((o as THREE_NS.Mesh).isMesh) (o as THREE_NS.Mesh).material = ghostMat;
 		});
 		scene.add(traveller, ghost);
-		const startLbl = label([0, 0, 0], t('start', 'آغاز'), { className: 'small' });
+		const startLbl = label([0, 0, 0], t('start', 'شروع'), { className: 'small' });
 		const signLbls = [0, 1, 2].map(() => label([0, 0, 0], '', { className: 'tag' }));
 		const patchLbls = [0, 1, 2].map((k) => label([0, 0, 0], `U<sub>${k + 1}</sub>`, { className: ['violet', 'blue', 'teal'][k] }));
 
@@ -298,7 +298,7 @@
 	controls={{ autoRotate: false }}
 	label={t(
 		'A Möbius band (or a cylinder) covered by three overlapping patches. Arrows show a chosen orientation on each patch; signs on the overlaps say whether neighbouring choices agree. A golden arrow is carried around the band.',
-		'یک نوار موبیوس (یا یک استوانه) که با سه وصلهٔ هم‌پوشان پوشانده شده است. پیکان‌ها جهت انتخاب‌شده روی هر وصله را نشان می‌دهند و علامت‌های روی هم‌پوشانی‌ها می‌گویند انتخاب‌های همسایه یکی هستند یا نه. یک پیکان طلایی هم دور نوار حمل می‌شود.'
+		'نوار موبیوس (یا استوانه‌ای) که سه وصلهٔ روی‌هم‌افتاده آن را پوشانده‌اند. پیکان‌ها جهتی را نشان می‌دهند که روی هر وصله انتخاب کرده‌ایم، و علامت‌های روی هم‌پوشانی‌ها می‌گویند انتخابِ دو همسایه یکی است یا نه. یک پیکانِ طلایی هم دورِ نوار می‌گردد.'
 	)}
 />
 
@@ -310,19 +310,19 @@
 	<div class="note">
 		{#if kind === 'mobius'}
 			{t(
-				'Flip any patch you like: two signs change together, and the product stays −1. There is no way to choose orientations that agree everywhere.',
-				'هر وصله‌ای را خواستید برگردانید: دو علامت با هم عوض می‌شوند و حاصل‌ضرب همان منفی یک می‌ماند. هیچ راهی نیست که جهت‌ها همه‌جا با هم بخوانند.'
+				'Flip any patch you like: two signs change together, and the product stays −1. No choice of orientations agrees everywhere.',
+				'هر وصله‌ای را که خواستید پشت‌ورو کنید: دو علامت با هم عوض می‌شود و حاصل‌ضرب همان منفیِ یک می‌ماند. هیچ انتخابی نیست که همه‌جا با هم بخواند.'
 			)}
 		{:else}
 			{t(
 				'On the cylinder you can make all three signs +1: the local orientations glue to a global one.',
-				'روی استوانه می‌شود هر سه علامت را مثبت کرد: جهت‌های موضعی به هم می‌چسبند و یک جهت سراسری می‌سازند.'
+				'روی استوانه می‌شود هر سه علامت را مثبت کرد: جهت‌های موضعی به هم می‌چسبند و یک جهتِ سراسری می‌سازند.'
 			)}
 		{/if}
 		{#if kind === 'mobius' && carry > 0.98 && carry < 1.02}
-			<strong class="flip">{t('The carried arrow is back at the start, pointing the other way.', 'پیکان طلایی به جای اولش برگشته، ولی وارونه.')}</strong>
+			<strong class="flip">{t('The carried arrow is back at the start, pointing the other way.', 'پیکانِ طلایی برگشته سر جای اولش، ولی سروته!')}</strong>
 		{:else if kind === 'mobius' && carry > 1.98}
-			<strong class="flip">{t('After a second lap it points the original way again.', 'بعد از دور دوم دوباره همان جهت اول را دارد.')}</strong>
+			<strong class="flip">{t('After a second lap it points the original way again.', 'بعد از دورِ دوم باز هم رو به همان طرفِ اول است.')}</strong>
 		{/if}
 	</div>
 </div>
@@ -334,12 +334,12 @@
 			{ value: 'mobius', label: t('Möbius band', 'نوار موبیوس') },
 			{ value: 'cylinder', label: t('Cylinder', 'استوانه') }
 		]}
-		label={t('Surface', 'رویه')}
+		label={t('Surface', 'سطح')}
 	/>
-	<Button onclick={() => flip(0)}>{t('Flip', 'برگرداندن')} <bdi>U₁</bdi></Button>
-	<Button onclick={() => flip(1)}>{t('Flip', 'برگرداندن')} <bdi>U₂</bdi></Button>
-	<Button onclick={() => flip(2)}>{t('Flip', 'برگرداندن')} <bdi>U₃</bdi></Button>
-	<Timeline bind:value={carry} min={0} max={2} duration={8} from={t('start', 'آغاز')} to={t('two laps', 'دو دور')} label={t('Carrying the gold arrow around the band', 'حمل پیکان طلایی به دور نوار')} />
+	<Button onclick={() => flip(0)}>{t('Flip', 'پشت‌ورو کردنِ')} <bdi>U₁</bdi></Button>
+	<Button onclick={() => flip(1)}>{t('Flip', 'پشت‌ورو کردنِ')} <bdi>U₂</bdi></Button>
+	<Button onclick={() => flip(2)}>{t('Flip', 'پشت‌ورو کردنِ')} <bdi>U₃</bdi></Button>
+	<Timeline bind:value={carry} min={0} max={2} duration={8} from={t('start', 'شروع')} to={t('two laps', 'دو دور')} label={t('Carrying the gold arrow around the band', 'گرداندنِ پیکانِ طلایی دورِ نوار')} />
 </Controls>
 
 <style>
