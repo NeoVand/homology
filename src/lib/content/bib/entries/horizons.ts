@@ -49,6 +49,15 @@ export const works: Work[] = [
 		kind: 'paper'
 	},
 	{
+		key: 'atiyah1961',
+		authors: ['Michael F. Atiyah'],
+		year: 1961,
+		title: 'Bordism and cobordism',
+		venue: 'Proceedings of the Cambridge Philosophical Society 57(2), 200–208',
+		doi: '10.1017/S0305004100035064',
+		kind: 'paper'
+	},
+	{
 		key: 'brown1962',
 		authors: ['Edgar H. Brown'],
 		year: 1962,
