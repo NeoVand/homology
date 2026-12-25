@@ -4,6 +4,7 @@
 	// zero of index k the colours cycle |k| times. A dial in the corner shows which
 	// colour is which direction, and records how far the arrow has turned. A draggable
 	// test loop reports its winding number: the sum of the indices of the zeros inside it.
+	import { both, theme } from '$lib/theme';
 	import { onMount } from 'svelte';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -55,7 +56,7 @@
 		const b = stops[(i + 1) % stops.length];
 		return [0, 1, 2].map((k) => (a[k] + (b[k] - a[k]) * f) * dim) as [number, number, number];
 	}
-	const css = (c: [number, number, number]) => `rgb(${c.map((v) => Math.round(v)).join(',')})`;
+	const css = (c: [number, number, number]) => both(`rgb(${c.map((v) => Math.round(v)).join(',')})`);
 
 	// background image of directions
 	let bg = $state('');
@@ -75,7 +76,9 @@
 				const x = fromX(((i + 0.5) / w) * W);
 				const y = fromY(((j + 0.5) / h) * H);
 				const [vx, vy] = fieldAt(zeros, x, y);
-				const c = colourOf(Math.atan2(vy, vx), 0.42);
+				const a = Math.atan2(vy, vx);
+				// by night the colours are dimmed towards the dark, by day washed onto the paper
+				const c = theme.day ? colourOf(a).map((v, i) => 0.46 * v + 0.54 * [255, 251, 243][i]) : colourOf(a, 0.42);
 				const k = 4 * (j * w + i);
 				img.data[k] = c[0];
 				img.data[k + 1] = c[1];
@@ -88,6 +91,7 @@
 	let raf = 0;
 	$effect(() => {
 		void W;
+		void theme.day;
 		void zeros.map((z) => z.x + z.y);
 		cancelAnimationFrame(raf);
 		raf = requestAnimationFrame(paint);

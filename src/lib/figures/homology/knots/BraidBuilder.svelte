@@ -6,6 +6,7 @@
 	// closure has (one per cycle); the Jones polynomial says which knot or link
 	// it is, when it is one the book has met. σ₁σ₂σ₁ and σ₂σ₁σ₂ are the same braid
 	// (the braid relation), so their closures share every invariant.
+	import { both } from '$lib/theme';
 	import { untrack } from 'svelte';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
@@ -35,7 +36,7 @@
 	const MAX = 12;
 
 	// one colour per component, the same in the drawing, the closure and the formulas
-	const CSS = ['#f4d79c', '#5fd6cf', '#a493ff', '#f28db6'];
+	const CSS = ['#f4d79c', '#5fd6cf', '#a493ff', '#f28db6'].map((c) => both(c));
 	const GL: PaletteName[] = ['gold', 'teal', 'violet', 'rose'];
 	const MACRO = ['\\cyc', '\\bdy', '\\chn', '\\hole'];
 

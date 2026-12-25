@@ -8,7 +8,7 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glassMesh, glowPoint, glowTube } from '$lib/three/materials';
+	import { glassMesh, glowPoint, glowTube, color, washColor } from '$lib/three/materials';
 	import { sphere as sphereFn, surfaceGeometry } from '$lib/three/surfaces';
 	import { t } from '$lib/i18n';
 	import type * as THREE_NS from 'three';
@@ -60,7 +60,7 @@
 		});
 		const names = ['α', 'β', 'γ'];
 		const labels = [0, 1, 2].map((k) => label([0, 0, 0], '', { className: 'angle' }));
-		const fillMat = new THREE.MeshBasicMaterial({ color: 0xf2d08f, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false });
+		const fillMat = new THREE.MeshBasicMaterial({ color: washColor(0xf2d08f), transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false });
 
 		const v = (p: V3, s = 1) => new THREE.Vector3(p[0] * R * s, p[1] * R * s, p[2] * R * s);
 		function rebuild() {

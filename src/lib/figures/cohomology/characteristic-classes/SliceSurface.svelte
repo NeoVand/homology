@@ -11,7 +11,7 @@
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
-	import { glassMesh, glowPoint, glowTube } from '$lib/three/materials';
+	import { glassMesh, glowPoint, glowTube, color } from '$lib/three/materials';
 	import { surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import { t } from '$lib/i18n';
@@ -61,7 +61,7 @@
 		const knife = new THREE.Group();
 		const sheet = new THREE.Mesh(
 			new THREE.PlaneGeometry(2 * RHO + 0.5, HIGH - LOW),
-			new THREE.MeshBasicMaterial({ color: 0x8fb6ff, transparent: true, opacity: 0.13, side: THREE.DoubleSide, depthWrite: false })
+			new THREE.MeshBasicMaterial({ color: color(0x8fb6ff), transparent: true, opacity: 0.13, side: THREE.DoubleSide, depthWrite: false })
 		);
 		sheet.position.y = (HIGH + LOW) / 2;
 		sheet.renderOrder = 3;
@@ -73,7 +73,7 @@
 				new THREE.Vector3(w, HIGH, 0),
 				new THREE.Vector3(-w, HIGH, 0)
 			]),
-			new THREE.LineBasicMaterial({ color: 0x9fc0ff, transparent: true, opacity: 0.6 })
+			new THREE.LineBasicMaterial({ color: color(0x9fc0ff), transparent: true, opacity: 0.6 })
 		);
 		knife.add(sheet, rim);
 		scene.add(knife);
@@ -82,7 +82,7 @@
 		scene.add(glowPoint([0, 0, 0], { color: 'ivory', size: 0.05, halo: 6 }));
 		const up = new THREE.LineCurve3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0.95, 0));
 		scene.add(glowTube(up, { color: 'ivory', radius: 0.014, segments: 2, halo: false }));
-		const tip = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.14, 18), new THREE.MeshBasicMaterial({ color: 0xfff6dc }));
+		const tip = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.14, 18), new THREE.MeshBasicMaterial({ color: color(0xfff6dc) }));
 		tip.position.y = 1.0;
 		scene.add(tip);
 		const tags: LabelHandle[] = [

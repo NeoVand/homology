@@ -4,6 +4,7 @@
 	// land and the whole island rises, and no trail notices. All differences are
 	// 0 exactly when every island is level, and each level island still has a
 	// height of its own: three free numbers, the dimension of H⁰.
+	import { both } from '$lib/theme';
 	import { num, t as say } from '$lib/i18n';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -66,10 +67,17 @@
 		[70, 66, 112],
 		[142, 116, 84]
 	];
+	const soilByDay = [
+		[205, 219, 238],
+		[222, 216, 240],
+		[242, 218, 170]
+	];
 	function shade(h: number, k = 1) {
 		const u = Math.max(0, Math.min(1, h / hi)) * 2;
 		const s = u < 1 ? 0 : 1;
-		return `rgb(${soil[s].map((a, i) => Math.round((a + (soil[s + 1][i] - a) * (u - s)) * k)).join(',')})`;
+		const at = (S: number[][], k: number) => `rgb(${S[s].map((a, i) => Math.round((a + (S[s + 1][i] - a) * (u - s)) * k)).join(',')})`;
+		// by day the cliffs lie in a softer shadow
+		return both(at(soil, k), at(soilByDay, 0.58 + 0.42 * k));
 	}
 
 	// one post

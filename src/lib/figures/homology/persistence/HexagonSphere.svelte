@@ -3,11 +3,12 @@
 	// except opposite points. Drawn on the page it looks like a filled hexagon. Lifting every other
 	// point shows what it is: an octahedron, a hollow sphere that the data do not have. The drawing on
 	// the page is its shadow. The discs stay on the page, with their own small hole in the middle.
+	import { now } from '$lib/theme';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { color, glassMesh, glowPoint, glowTube, shaderColor } from '$lib/three/materials';
+	import { color, glassMesh, glowPoint, glowTube, shaderColor, glowBlending, dayDefine } from '$lib/three/materials';
 	import { tex } from '$lib/katex/render';
 	import { t } from '$lib/i18n';
 	import { edges, height, onPage, triangles } from './octahedron';
@@ -36,7 +37,7 @@
 		g.beginPath();
 		for (let k = 0; k < 6; k++) g.lineTo(...at(k));
 		g.closePath();
-		g.fillStyle = 'rgba(242, 141, 182, 1)';
+		g.fillStyle = now('#f28db6');
 		g.fill();
 		g.globalCompositeOperation = 'destination-out';
 		for (let k = 0; k < 6; k++) {
@@ -45,7 +46,7 @@
 			g.fill();
 		}
 		g.globalCompositeOperation = 'destination-over';
-		g.fillStyle = 'rgba(70, 100, 215, 0.36)';
+		g.fillStyle = now('rgba(70, 100, 215, 0.36)', 'rgba(70, 110, 220, 0.2)');
 		g.beginPath();
 		for (let k = 0; k < 6; k++) {
 			const [x, y] = at(k);
@@ -54,7 +55,7 @@
 		}
 		g.fill('nonzero');
 		g.globalCompositeOperation = 'source-over';
-		g.strokeStyle = 'rgba(170, 190, 255, 0.5)';
+		g.strokeStyle = now('rgba(170, 190, 255, 0.5)', 'rgba(50, 86, 190, 0.55)');
 		g.lineWidth = 2.5;
 		for (let k = 0; k < 6; k++) {
 			g.beginPath();
@@ -152,6 +153,7 @@
 		const glow = new THREE.Mesh(
 			new THREE.SphereGeometry(0.62, 40, 28),
 			new THREE.ShaderMaterial({
+				defines: dayDefine(),
 				uniforms: { uColor: { value: shaderColor('rose') }, uI: { value: 0 } },
 				vertexShader: /* glsl */ `
 					varying vec3 vN; varying vec3 vW;
@@ -166,12 +168,16 @@
 					void main() {
 						float ndv = abs(dot(normalize(vN), normalize(cameraPosition - vW)));
 						float a = pow(ndv, 2.2) * 0.55 * uI;
+						#ifdef DAY
+						gl_FragColor = vec4(uColor, 0.7 * a);
+						#else
 						gl_FragColor = vec4(uColor * a, a);
+						#endif
 					}`,
 				transparent: true,
 				depthWrite: false,
 				depthTest: false,
-				blending: THREE.AdditiveBlending
+				blending: glowBlending()
 			})
 		);
 		glow.renderOrder = 1;

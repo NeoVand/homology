@@ -5,9 +5,10 @@
 	// surface always equals the total divergence inside — even with a wind
 	// blowing through. Arrows that leave are gold and start on the glass; arrows
 	// that enter are teal and end on it, so both kinds are seen from outside.
+	import { theme } from '$lib/theme';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
-	import { glowPoint, pointCloud } from '$lib/three/materials';
+	import { glowPoint, pointCloud, color, glowBlending, streakMaterial, dayDefine } from '$lib/three/materials';
 	import { sphere, surfaceGeometry } from '$lib/three/surfaces';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -67,7 +68,8 @@
 				transparent: true,
 				depthWrite: false,
 				side: side ? THREE.FrontSide : THREE.BackSide,
-				blending: THREE.AdditiveBlending,
+				blending: glowBlending(),
+				defines: dayDefine(),
 				vertexShader: `varying vec3 vN; varying vec3 vV; varying vec2 vUv;
 					void main() { vec4 p = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * position); vV = normalize(-p.xyz); vUv = uv; gl_Position = projectionMatrix * p; }`,
 				fragmentShader: `varying vec3 vN; varying vec3 vV; varying vec2 vUv;
@@ -76,7 +78,11 @@
 						float f = 1.0 - abs(dot(normalize(vN), normalize(vV)));
 						float lines = max(net(vUv.x * 24.0), net(vUv.y * 12.0));
 						float a = ${side ? '0.05 + 0.5 * pow(f, 3.0) + 0.16 * lines' : '0.02 + 0.07 * lines'};
+						#ifdef DAY
+						gl_FragColor = vec4(mix(vec3(0.36, 0.5, 0.86), vec3(0.22, 0.34, 0.72), f), 0.9 * a);
+						#else
 						gl_FragColor = vec4(mix(vec3(0.42, 0.56, 0.95), vec3(0.72, 0.8, 1.0), f), a);
+						#endif
 					}`
 			});
 		const sph = new THREE.Group();
@@ -98,10 +104,11 @@
 			dirs.push([r * Math.cos(ga * i), y, r * Math.sin(ga * i)]);
 		}
 		const arrows = makeArrows(ctx, NA, { radius: 0.013, headLength: 0.14 });
-		const gold = new THREE.Color(0xf2c46c);
-		const teal = new THREE.Color(0x3fc4bd);
+		const gold = color(0xf2c46c);
+		const teal = color(0x3fc4bd);
 
 		// streaming particles
+		const streak = theme.day ? color('gold') : { r: 0.96, g: 0.86, b: 0.6 };
 		const NP = reducedMotion ? 0 : 520;
 		const K = 7;
 		const hist = new Float32Array(NP * K * 3);
@@ -117,7 +124,7 @@
 		const pPos = heads.geometry.attributes.position.array as Float32Array;
 		const trails = new THREE.LineSegments(
 			tGeo,
-			new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })
+			streakMaterial()
 		);
 		if (NP) scene.add(trails, heads);
 
@@ -192,10 +199,10 @@
 					const fa = A * (1 - k / (K - 1)) * 0.7;
 					const fb = A * (1 - (k + 1) / (K - 1)) * 0.7;
 					tPos.set([hist[b + 3 * k], hist[b + 3 * k + 1], hist[b + 3 * k + 2]], 3 * li);
-					tCol.set([0.96 * fa, 0.86 * fa, 0.6 * fa], 3 * li);
+					tCol.set([streak.r * fa, streak.g * fa, streak.b * fa], 3 * li);
 					li++;
 					tPos.set([hist[b + 3 * k + 3], hist[b + 3 * k + 4], hist[b + 3 * k + 5]], 3 * li);
-					tCol.set([0.96 * fb, 0.86 * fb, 0.6 * fb], 3 * li);
+					tCol.set([streak.r * fb, streak.g * fb, streak.b * fb], 3 * li);
 					li++;
 				}
 			}
@@ -208,12 +215,12 @@
 		const { canvas, camera, controls, project } = ctx;
 		// the rim: a thin ring on the sphere's silhouette, shown while it can be grabbed
 		const rimMat = new THREE.MeshBasicMaterial({
-			color: 0xf6d394,
+			color: color(0xf6d394),
 			transparent: true,
 			opacity: 0,
 			depthTest: false,
 			depthWrite: false,
-			blending: THREE.AdditiveBlending
+			blending: glowBlending()
 		});
 		const rim = new THREE.Mesh(new THREE.RingGeometry(0.99, 1.01, 160), rimMat);
 		rim.renderOrder = 6;

@@ -1,6 +1,8 @@
 // Small 2D helpers shared by the figures of §1.5: a world ↔ SVG view,
 // vector arithmetic, clipping infinite lines to the canvas, and formatting.
 
+import { both } from '$lib/theme';
+
 export type V2 = [number, number];
 
 export const add = (a: V2, b: V2): V2 => [a[0] + b[0], a[1] + b[1]];
@@ -122,15 +124,15 @@ export function colTeX(v: number[], digits = 2): string {
 
 /** The book's palette as literal colours (for SVG attributes and KaTeX \textcolor). */
 export const C = {
-	gold: '#f2d08f',
-	goldDeep: '#d8b26e',
-	teal: '#5fd6cf',
-	violet: '#a493ff',
-	rose: '#f28db6',
-	blue: '#74a9ff',
-	green: '#84d9a2',
-	amber: '#f4b55f',
-	ivory: '#ebe5d5',
-	dim: '#8b8676',
-	ghost: '#5d5a50'
+	gold: both('#f2d08f'),
+	goldDeep: both('#d8b26e'),
+	teal: both('#5fd6cf'),
+	violet: both('#a493ff'),
+	rose: both('#f28db6'),
+	blue: both('#74a9ff'),
+	green: both('#84d9a2'),
+	amber: both('#f4b55f'),
+	ivory: both('#ebe5d5'),
+	dim: both('#8b8676'),
+	ghost: both('#5d5a50')
 } as const;

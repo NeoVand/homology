@@ -1,4 +1,6 @@
-// Canvas drawing for point clouds, balls and Rips complexes (night-sky style).
+// Canvas drawing for point clouds, balls and Rips complexes (night-sky style; by day the same in ink).
+// Colours are given as they are at night, or as pairs for night and day: now() turns them into the present one.
+import { now, theme } from '$lib/theme';
 import type { Pt } from './ph';
 
 export interface Box {
@@ -48,6 +50,9 @@ export function prepare(canvas: HTMLCanvasElement, w: number, h: number): Canvas
 	ctx.clearRect(0, 0, w, h);
 	return ctx;
 }
+
+/** light spreads round a line by night; by day only a little of its colour does */
+const glow = (px: number) => (theme.day ? px * 0.35 : px);
 
 export const ink = {
 	ballFill: 'rgba(116, 150, 255, 0.10)',
@@ -102,14 +107,14 @@ export function drawBalls(
 		ctx.arc(x, y, R, 0, Math.PI * 2);
 	}
 	if (o.soft !== false) {
-		ctx.shadowColor = 'rgba(120, 150, 255, 0.35)';
-		ctx.shadowBlur = 18;
+		ctx.shadowColor = now('rgba(120, 150, 255, 0.35)');
+		ctx.shadowBlur = glow(18);
 	}
-	ctx.fillStyle = o.fill ?? ink.ballFill;
+	ctx.fillStyle = now(o.fill ?? ink.ballFill);
 	ctx.fill('nonzero');
 	ctx.shadowBlur = 0;
 	ctx.lineWidth = 1;
-	ctx.strokeStyle = o.edge ?? ink.ballEdge;
+	ctx.strokeStyle = now(o.edge ?? ink.ballEdge);
 	ctx.stroke();
 	ctx.restore();
 }
@@ -143,7 +148,7 @@ export function drawComplex(
 			ctx.lineTo(cx, cy);
 			ctx.closePath();
 		}
-		ctx.fillStyle = o.tri ?? ink.triFill;
+		ctx.fillStyle = now(o.tri ?? ink.triFill);
 		ctx.fill('nonzero');
 	}
 	if (edges.length) {
@@ -153,7 +158,7 @@ export function drawComplex(
 			ctx.lineTo(v.sx(pts[b][0]), v.sy(pts[b][1]));
 		}
 		ctx.lineWidth = o.width ?? 1.1;
-		ctx.strokeStyle = o.edge ?? ink.edge;
+		ctx.strokeStyle = now(o.edge ?? ink.edge);
 		ctx.lineCap = 'round';
 		ctx.stroke();
 	}
@@ -179,14 +184,14 @@ export function drawGlowEdges(
 		ctx.lineTo(v.sx(pts[b][0]), v.sy(pts[b][1]));
 	}
 	ctx.setLineDash(dash);
-	ctx.shadowColor = color;
-	ctx.shadowBlur = 14;
-	ctx.strokeStyle = color;
+	ctx.shadowColor = now(color);
+	ctx.shadowBlur = glow(14);
+	ctx.strokeStyle = now(color);
 	ctx.globalAlpha = 0.45;
 	ctx.lineWidth = width * 2.6;
 	ctx.stroke();
 	ctx.globalAlpha = 1;
-	ctx.shadowBlur = 6;
+	ctx.shadowBlur = glow(6);
 	ctx.lineWidth = width;
 	ctx.stroke();
 	ctx.restore();
@@ -199,13 +204,13 @@ export function drawTriangle(ctx: CanvasRenderingContext2D, v: View, pts: Pt[], 
 	ctx.lineTo(v.sx(pts[t[1]][0]), v.sy(pts[t[1]][1]));
 	ctx.lineTo(v.sx(pts[t[2]][0]), v.sy(pts[t[2]][1]));
 	ctx.closePath();
-	ctx.fillStyle = fill;
-	ctx.shadowColor = stroke;
-	ctx.shadowBlur = 16;
+	ctx.fillStyle = now(fill);
+	ctx.shadowColor = now(stroke);
+	ctx.shadowBlur = glow(16);
 	ctx.fill();
 	ctx.shadowBlur = 0;
 	ctx.lineWidth = 1.6;
-	ctx.strokeStyle = stroke;
+	ctx.strokeStyle = now(stroke);
 	ctx.stroke();
 	ctx.restore();
 }
@@ -238,7 +243,7 @@ export function drawPoints(
 ) {
 	const rad = o.radius ?? 3.3;
 	const hs = o.haloSize ?? 11;
-	const spr = sprite(o.halo ?? 'rgba(242, 208, 143, 0.55)', hs);
+	const spr = sprite(now(o.halo ?? 'rgba(242, 208, 143, 0.55)', o.halo ? undefined : 'rgba(223, 166, 58, 0.5)'), hs);
 	ctx.save();
 	for (const p of pts) ctx.drawImage(spr, v.sx(p[0]) - hs, v.sy(p[1]) - hs, hs * 2, hs * 2);
 	pts.forEach((p, i) => {
@@ -248,19 +253,19 @@ export function drawPoints(
 		if (ring) {
 			ctx.beginPath();
 			ctx.arc(x, y, rad + 4.5, 0, Math.PI * 2);
-			ctx.strokeStyle = ring;
+			ctx.strokeStyle = now(ring);
 			ctx.lineWidth = 2;
-			ctx.shadowColor = ring;
-			ctx.shadowBlur = 10;
+			ctx.shadowColor = now(ring);
+			ctx.shadowBlur = glow(10);
 			ctx.stroke();
 			ctx.shadowBlur = 0;
 		}
 		ctx.beginPath();
 		ctx.arc(x, y, rad, 0, Math.PI * 2);
-		ctx.fillStyle = o.core ?? '#fff8e8';
+		ctx.fillStyle = now(o.core ?? '#fff8e8');
 		ctx.fill();
 		ctx.lineWidth = 1;
-		ctx.strokeStyle = 'rgba(165, 128, 63, 0.9)';
+		ctx.strokeStyle = now('rgba(165, 128, 63, 0.9)');
 		ctx.stroke();
 	});
 	ctx.restore();

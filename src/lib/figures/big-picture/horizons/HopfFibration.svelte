@@ -4,6 +4,7 @@
 	// space. Circles over one circle of latitude fill a torus; any two are linked.
 	// The gold and the teal point of the little base sphere can be dragged: their
 	// circles follow, and their linking number, computed on the spot, stays 1.
+	import { both } from '$lib/theme';
 	import { isFa, num, t } from '$lib/i18n';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -44,7 +45,7 @@
 		const [r, g, b] = hsl(h, 0.72, 0.68);
 		return {
 			hex: (Math.round(r * 255) << 16) | (Math.round(g * 255) << 8) | Math.round(b * 255),
-			css: `rgb(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)})`
+			css: both(`rgb(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)})`)
 		};
 	}
 
@@ -172,7 +173,7 @@
 		)
 	);
 	const poleDots = [project(0, 0), project(Math.PI, 0)];
-	const pairColors = ['#f2d08f', '#5fd6cf'];
+	const pairColors = [both('#f2d08f'), both('#5fd6cf')];
 	const pairDots = $derived(chosen.map((c) => project(c.theta, c.phi)));
 
 	let inset: SVGSVGElement | undefined = $state();

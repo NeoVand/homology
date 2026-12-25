@@ -121,9 +121,9 @@
 	>
 		<defs>
 			<radialGradient id="ph-nail" cx="0.35" cy="0.3" r="0.8">
-				<stop offset="0" stop-color="#f4f1e6" />
-				<stop offset="0.5" stop-color="#8f94a8" />
-				<stop offset="1" stop-color="#3a3f55" />
+				<stop offset="0" stop-color="var(--day, #fbfaf6) var(--night, #f4f1e6)" />
+				<stop offset="0.5" stop-color="var(--day, #9ca2b8) var(--night, #8f94a8)" />
+				<stop offset="1" stop-color="var(--day, #3f4560) var(--night, #3a3f55)" />
 			</radialGradient>
 			<linearGradient id="ph-frame" x1="0" y1="0" x2="1" y2="1">
 				<stop offset="0" stop-color="#e9cb92" />

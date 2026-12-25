@@ -2,6 +2,7 @@
 	// Points push forward along a map; measurements pull back.
 	// The reflex behind subscripts (homology, f_*) and superscripts (cohomology, f^*).
 	// The map f itself never changes: only what is carried along it does.
+	import { both } from '$lib/theme';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -53,7 +54,7 @@
 		];
 		const k = u < 0.5 ? 0 : 1;
 		const s = u * 2 - k;
-		return `rgb(${stops[k].map((v, i) => Math.round(v + (stops[k + 1][i] - v) * s)).join(',')})`;
+		return both(`rgb(${stops[k].map((v, i) => Math.round(v + (stops[k + 1][i] - v) * s)).join(',')})`);
 	}
 	const temp = (j: number) => mix(j / (g.length - 1));
 

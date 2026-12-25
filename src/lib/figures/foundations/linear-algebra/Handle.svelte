@@ -1,6 +1,7 @@
 <script lang="ts">
 	// A draggable point inside an SVG drawn with a `View` from geom.ts.
 	// Large invisible hit area for fingers, arrow keys for keyboards.
+	import { both } from '$lib/theme';
 	import { t } from '$lib/i18n';
 	import { svgCoords, type V2, type View } from './geom';
 
@@ -8,7 +9,7 @@
 		view,
 		svg,
 		pos,
-		color = '#a493ff',
+		color = both('#a493ff'),
 		label,
 		r = 7,
 		step = 0.5,

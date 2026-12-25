@@ -6,6 +6,7 @@
 	// product, and the merges and splits assemble into a chain complex graded
 	// two ways. Its homology is the knot invariant; its graded Euler
 	// characteristic is the Jones polynomial, times q + 1/q.
+	import { both } from '$lib/theme';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { smoothDrawing, loopsOfState, stateCurves } from '$lib/knots/smooth';
@@ -73,7 +74,7 @@
 		)
 	);
 
-	const palette = ['#f4d79c', '#5fd6cf', '#a493ff', '#f28db6', '#74a9ff'];
+	const palette = [both('#f4d79c'), both('#5fd6cf'), both('#a493ff'), both('#f28db6'), both('#74a9ff')];
 	function pathsIn(st: number, x: number, y: number) {
 		const b = sd.box;
 		const pad = 8;

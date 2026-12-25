@@ -106,7 +106,7 @@
 		{/each}
 		<defs>
 			<radialGradient id="{uid}-{key}" cx="35%" cy="35%" r="70%">
-				<stop offset="0" stop-color="#fffaf0" /><stop offset="0.6" stop-color="#d8d2bf" /><stop offset="1" stop-color="#8b8676" />
+				<stop offset="0" stop-color="var(--day, #b9bdd0) var(--night, #fffaf0)" /><stop offset="0.6" stop-color="var(--day, #4a5170) var(--night, #d8d2bf)" /><stop offset="1" stop-color="var(--day, #1d2340) var(--night, #8b8676)" />
 			</radialGradient>
 		</defs>
 	</svg>

@@ -2,6 +2,7 @@
 	// The persistence playground: a point cloud you can edit, the balls and the
 	// Vietoris–Rips complex at radius r, and the barcode + diagram of the whole
 	// filtration, all linked. Persistence is recomputed only when the points change.
+	import { both } from '$lib/theme';
 	import Barcode, { type BarDatum } from './Barcode.svelte';
 	import Diagram from './Diagram.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
@@ -13,6 +14,7 @@
 	import { isFa, isolateMath, num, t } from '$lib/i18n';
 	import { RipsPH, presetCloud, type Preset, type Pt, type RipsBar } from './ph';
 	import { makeView, prepare, drawBalls, drawComplex, drawPoints, drawGlowEdges, drawTriangle, ripsAt, pick, ink, type Box } from './draw';
+	import Tone from '$lib/components/prose/Tone.svelte';
 
 	const MAXPTS = 64;
 	const box: Box = { x0: -2.45, x1: 2.45, y0: -1.53, y1: 1.53 };
@@ -100,9 +102,9 @@
 		const bar = active;
 		let ring: ((i: number) => string | null) | undefined;
 		if (bar && bar.dim === 1 && bar.creator.every((i) => i < pts.length)) {
-			if (bar.destroyer) drawTriangle(ctx, v, pts, bar.destroyer, 'rgba(95, 214, 207, 0.30)', ink.teal);
+			if (bar.destroyer) drawTriangle(ctx, v, pts, bar.destroyer, both('rgba(95, 214, 207, 0.30)'), ink.teal);
 			drawGlowEdges(ctx, v, pts, ph.cycle(bar), ink.gold, 2.4);
-			drawGlowEdges(ctx, v, pts, [[bar.creator[0], bar.creator[1]]], '#ffffff', 2.6);
+			drawGlowEdges(ctx, v, pts, [[bar.creator[0], bar.creator[1]]], both('#ffffff'), 2.6);
 		} else if (bar && bar.dim === 0) {
 			const comp = new Set(ph.components.get(bar.id) ?? []);
 			if (bar.destroyer) drawGlowEdges(ctx, v, pts, [[bar.destroyer[0], bar.destroyer[1]]], ink.teal, 2.2, [5, 5]);
@@ -229,12 +231,12 @@
 			<span class="dot gold"></span>
 			{#if isFa()}
 				<span
-					>این <b class="gold">طوقه</b> در <TeX tex={`r = ${fmt(active.birth)}`} /> متولد می‌شود، وقتی یالِ سفید آن را می‌بندد، و در
+					>این <b class="gold">طوقه</b> در <TeX tex={`r = ${fmt(active.birth)}`} /> متولد می‌شود، وقتی یالِ <Tone night="سفید" day="تیره" /> آن را می‌بندد، و در
 					<TeX tex={`r = ${fmt(active.death)}`} /> می‌میرد، وقتی مثلثِ فیروزه‌ای پُرش می‌کند. پایایی‌اش حدود <TeX tex={life} /> است.</span
 				>
 			{:else}
 				<span
-					>This <b class="gold">loop</b> is born at <TeX tex={`r = ${fmt(active.birth)}`} />, when the white edge closes it, and dies at
+					>This <b class="gold">loop</b> is born at <TeX tex={`r = ${fmt(active.birth)}`} />, when the <Tone night="white" day="dark" /> edge closes it, and dies at
 					<TeX tex={`r = ${fmt(active.death)}`} />, when the teal triangle fills it in: it persists for about
 					<TeX tex={life} />.</span
 				>

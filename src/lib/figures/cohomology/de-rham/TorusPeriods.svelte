@@ -4,6 +4,7 @@
 	// on the round torus. The two loops can be dragged and the form can be wobbled by
 	// the differential of a function: ∮ω over a and over b stay p and q. Picking a
 	// point (p, q) of the plane of periods picks a class of H¹(T²) ≅ ℝ².
+	import { theme } from '$lib/theme';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Slider from '$lib/components/ui/Slider.svelte';
@@ -11,7 +12,7 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { isFa, t } from '$lib/i18n';
 	import { tex } from '$lib/katex/render';
-	import { disposeTree, glowTube } from '$lib/three/materials';
+	import { disposeTree, glowTube, dayDefine } from '$lib/three/materials';
 	import { surfaceGeometry } from '$lib/three/surfaces';
 	import { fovFitter, liftPoint, orientedTorus } from '$lib/figures/cohomology/cup-product/bands3d';
 	import { F, H_GLSL, LINES, alongA, alongB, omega } from './periods';
@@ -39,7 +40,7 @@
 	const PX = 300; // canvas pixels
 	let canvas: HTMLCanvasElement | undefined = $state();
 	$effect(() => {
-		const [p1, q1, s1] = [p, q, s];
+		const [p1, q1, s1, day] = [p, q, s, theme.day];
 		const g = canvas?.getContext('2d');
 		if (!g) return;
 		const img = g.createImageData(PX, PX);
@@ -58,9 +59,16 @@
 				// between two lines the shade brightens uphill
 				const shade = grad < 1e-6 ? 0.25 : step;
 				const o = 4 * (j * PX + i);
-				img.data[o] = 16 + 34 * shade + 150 * line;
-				img.data[o + 1] = 24 + 62 * shade + 145 * line;
-				img.data[o + 2] = 56 + 74 * shade + 120 * line;
+				if (day) {
+					const at = (a: number, b: number, ink: number) => (a + (b - a) * shade) * (1 - 0.8 * line) + ink * 0.8 * line;
+					img.data[o] = at(196, 238, 32);
+					img.data[o + 1] = at(218, 246, 70);
+					img.data[o + 2] = at(234, 250, 112);
+				} else {
+					img.data[o] = 16 + 34 * shade + 150 * line;
+					img.data[o + 1] = 24 + 62 * shade + 145 * line;
+					img.data[o + 2] = 56 + 74 * shade + 120 * line;
+				}
 				img.data[o + 3] = 255;
 			}
 		g.putImageData(img, 0, 0);
@@ -109,6 +117,7 @@
 	function setup(ctx: SceneContext) {
 		const { THREE, scene, label, invalidate } = ctx;
 		const mat = new THREE.ShaderMaterial({
+			defines: dayDefine(),
 			uniforms: { uP: { value: 1 }, uQ: { value: 1 }, uS: { value: 0 } },
 			side: THREE.DoubleSide,
 			vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vW;
@@ -129,6 +138,11 @@
 					vec3 col = (vec3(0.05, 0.08, 0.2) + vec3(0.13, 0.24, 0.3) * shade) * lit;
 					col += vec3(0.6, 0.66, 0.68) * line * (0.6 + 0.4 * lit);
 					col += vec3(0.4, 0.55, 0.95) * fres * 0.45;
+					#ifdef DAY
+					col = mix(vec3(0.77, 0.855, 0.917), vec3(0.933, 0.965, 0.98), shade) * (0.62 + 0.4 * lit);
+					col = mix(col, vec3(0.13, 0.28, 0.42), 0.75 * line);
+					col = mix(col, vec3(0.42, 0.5, 0.8), 0.55 * fres);
+					#endif
 					gl_FragColor = vec4(col, 1.0);
 				}`
 		});

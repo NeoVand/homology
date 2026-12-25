@@ -271,7 +271,7 @@
 		background: #336bd9;
 	}
 	.legend .fast {
-		background: #ffd180;
+		background: var(--day, #eb9a26) var(--night, #ffd180);
 	}
 	.legend .rose {
 		background: var(--rose);

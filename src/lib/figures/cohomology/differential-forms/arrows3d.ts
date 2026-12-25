@@ -1,5 +1,6 @@
 // Solid little arrows for the 3D figures of this chapter: a shaft and a cone each,
 // drawn as two instanced meshes. They are lit softly, so add `softLight(ctx)` once.
+import { color } from '$lib/three/materials';
 import type { SceneContext } from '$lib/components/three/Scene3D.svelte';
 import type * as THREE_NS from 'three';
 
@@ -22,7 +23,7 @@ export interface Arrows {
 
 /** `radius` is that of the shaft; the head is `head` times as wide, and never longer than half the arrow. */
 export function makeArrows({ THREE, scene }: SceneContext, count: number, { radius = 0.014, head = 3.1, headLength = 0.13 } = {}): Arrows {
-	const mat = () => new THREE.MeshLambertMaterial({ color: 0xffffff });
+	const mat = () => new THREE.MeshLambertMaterial() /* white: every arrow brings its own colour */;
 	const shaftGeo = new THREE.CylinderGeometry(1, 1, 1, 10).translate(0, 0.5, 0);
 	const headGeo = new THREE.ConeGeometry(1, 1, 16).translate(0, 0.5, 0);
 	const shafts = new THREE.InstancedMesh(shaftGeo, mat(), count);

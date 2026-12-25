@@ -3,6 +3,7 @@
 	// Convert Celsius to Fahrenheit and warm up, in either order. Each corner is a
 	// thermometer: converting only rewrites the scale (the liquid stays where it is),
 	// warming lifts the liquid. So the two roads agree when both end at one level.
+	import { both } from '$lib/theme';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -60,9 +61,9 @@
 	const ticks = [-20, 0, 20, 40];
 	type Corner = { id: string; at: Pt; unit: 'C' | 'F'; value: number; color: string };
 	const corners = $derived<Corner[]>([
-		{ id: 'TL', at: TL, unit: 'C', value: c, color: '#ebe5d5' },
-		{ id: 'TR', at: TR, unit: 'F', value: F(c), color: '#f2d08f' },
-		{ id: 'BL', at: BL, unit: 'C', value: c + 10, color: '#5fd6cf' }
+		{ id: 'TL', at: TL, unit: 'C', value: c, color: both('#ebe5d5') },
+		{ id: 'TR', at: TR, unit: 'F', value: F(c), color: both('#f2d08f') },
+		{ id: 'BL', at: BL, unit: 'C', value: c + 10, color: both('#5fd6cf') }
 	]);
 	const unitName = (u: 'C' | 'F') => (u === 'C' ? t('Celsius', 'سلسیوس') : t('Fahrenheit', 'فارنهایت'));
 	const kb = $derived(Math.min(k, 1.3));

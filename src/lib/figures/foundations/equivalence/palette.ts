@@ -2,19 +2,21 @@
 // palette; the rest are harmonious extras so that up to 12 classes stay distinct.
 // Colour is never the only cue: every class also carries a label.
 
+import { both } from '$lib/theme';
+
 export const classColors = [
-	'#f2d08f', // gold
-	'#5fd6cf', // teal
-	'#a493ff', // violet
-	'#f28db6', // rose
-	'#74a9ff', // blue
-	'#84d9a2', // green
-	'#f4b55f', // amber
-	'#ff9e8a', // coral
-	'#d2c2ff', // lilac
-	'#9be3ff', // sky
-	'#e3df8f', // lime
-	'#e7a8e9' // orchid
+	both('#f2d08f'), // gold
+	both('#5fd6cf'), // teal
+	both('#a493ff'), // violet
+	both('#f28db6'), // rose
+	both('#74a9ff'), // blue
+	both('#84d9a2'), // green
+	both('#f4b55f'), // amber
+	both('#ff9e8a'), // coral
+	both('#d2c2ff'), // lilac
+	both('#9be3ff'), // sky
+	both('#e3df8f'), // lime
+	both('#e7a8e9') // orchid
 ];
 
 export function classColor(k: number): string {
@@ -34,7 +36,7 @@ export function rampColor(t: number): string {
 	const i = Math.min(ramp.length - 2, Math.floor(x));
 	const f = x - i;
 	const c = ramp[i].map((v, j) => Math.round(v + (ramp[i + 1][j] - v) * f));
-	return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+	return both(`rgb(${c[0]}, ${c[1]}, ${c[2]})`);
 }
 
 /** Deterministic pseudo-random numbers (mulberry32), so that SSR and the browser agree. */

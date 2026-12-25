@@ -268,11 +268,11 @@
 		border-radius: 10px;
 	}
 	.swatch.gold {
-		background: radial-gradient(circle at 35% 30%, #fff3d6, #f2d08f 45%, #b98c45);
+		background: radial-gradient(circle at 35% 30%, var(--day, #ffeec4) var(--night, #fff3d6), var(--day, #d79d35) var(--night, #f2d08f) 45%, var(--day, #8c5d0d) var(--night, #b98c45));
 		box-shadow: 0 0 22px rgba(242, 208, 143, 0.5);
 	}
 	.swatch.violet {
-		background: radial-gradient(circle at 35% 30%, #eeeaff, #a493ff 45%, #5b4bc4);
+		background: radial-gradient(circle at 35% 30%, #eeeaff, var(--day, #8371ee) var(--night, #a493ff) 45%, var(--day, #4c39b4) var(--night, #5b4bc4));
 		box-shadow: 0 0 22px rgba(164, 147, 255, 0.5);
 	}
 	.why {

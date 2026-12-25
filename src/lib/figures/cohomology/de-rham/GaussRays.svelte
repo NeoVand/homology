@@ -4,9 +4,10 @@
 	// Where a ray leaves the closed surface it counts +1 (gold), where it enters −1
 	// (teal). Along every ray the sum is 1 with the charge inside and 0 outside, so
 	// the flux of the solid-angle form is 4π or 0, whatever the surface looks like.
+	import { theme } from '$lib/theme';
 	import Scene3D, { type LabelHandle, type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
-	import { glowPoint, glowTube, disposeTree } from '$lib/three/materials';
+	import { glowPoint, glowTube, disposeTree, color, glowBlending, streakMaterial, dayDefine } from '$lib/three/materials';
 	import { surfaceGeometry } from '$lib/three/surfaces';
 	import Slider from '$lib/components/ui/Slider.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -51,7 +52,8 @@
 				transparent: true,
 				depthWrite: false,
 				side: front ? THREE.FrontSide : THREE.BackSide,
-				blending: THREE.AdditiveBlending,
+				blending: glowBlending(),
+				defines: dayDefine(),
 				vertexShader: `varying vec3 vN; varying vec3 vV; varying vec2 vUv;
 					void main() { vec4 p = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-p.xyz); vUv = uv; gl_Position = projectionMatrix * p; }`,
 				fragmentShader: `varying vec3 vN; varying vec3 vV; varying vec2 vUv;
@@ -60,7 +62,11 @@
 						float f = 1.0 - abs(dot(normalize(vN), normalize(vV)));
 						float lines = max(net(vUv.x * 36.0), net(vUv.y * 16.0));
 						float a = ${front ? '0.09 + 0.34 * pow(f, 2.2) + 0.2 * lines' : '0.03 + 0.07 * lines'};
+						#ifdef DAY
+						gl_FragColor = vec4(mix(vec3(0.36, 0.5, 0.86), vec3(0.22, 0.34, 0.72), f), 0.9 * a);
+						#else
 						gl_FragColor = vec4(mix(vec3(0.42, 0.56, 0.95), vec3(0.72, 0.8, 1.0), f), a);
+						#endif
 					}`
 			});
 		// (u, v) with ∂u × ∂v pointing outwards: u round the pole, v from the south pole up
@@ -88,18 +94,18 @@
 		rayGeo.setAttribute('color', new THREE.BufferAttribute(rayCol, 3));
 		const raysObj = new THREE.LineSegments(
 			rayGeo,
-			new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })
+			streakMaterial()
 		);
 		raysObj.frustumCulled = false;
 		scene.add(raysObj);
 
 		const MAXDOT = N * 5;
-		const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.036, 14, 10), new THREE.MeshBasicMaterial({ color: 0xffffff }), MAXDOT);
+		const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.036, 14, 10), new THREE.MeshBasicMaterial(), MAXDOT);
 		dots.frustumCulled = false;
 		dots.renderOrder = 4;
 		scene.add(dots);
-		const gold = new THREE.Color(0xf2c46c);
-		const teal = new THREE.Color(0x3fc4bd);
+		const gold = color(0xf2c46c);
+		const teal = color(0x3fc4bd);
 		const m4 = new THREE.Matrix4();
 
 		const followed = new THREE.Group();
@@ -116,7 +122,7 @@
 					const reach = Math.max(0.5, (list.at(-1)?.s ?? 0) + 0.45);
 					// start a little way out, so that the rays do not pile up in a white blot
 					rayPos.set([c[0] + 0.24 * d[0], c[1] + 0.24 * d[1], c[2] + 0.24 * d[2], c[0] + d[0] * reach, c[1] + d[1] * reach, c[2] + d[2] * reach], 6 * i);
-					rayCol.set([0.34, 0.31, 0.24, 0.12, 0.11, 0.1], 6 * i);
+					rayCol.set(theme.day ? [0.07, 0.09, 0.2, 0.025, 0.03, 0.07] : [0.34, 0.31, 0.24, 0.12, 0.11, 0.1], 6 * i);
 					for (const h of list) {
 						if (k >= MAXDOT) break;
 						dots.setMatrixAt(k, m4.makeTranslation(...h.p));
@@ -192,7 +198,7 @@
 			</div>
 			<div class="eqs">
 				<TeX tex={String.raw`\iint_\Sigma \sigma = 4\pi\cdot\frac{${out - back}}{${N}} = ${wraps === 0 ? '0' : '4\\pi'}`} />
-				<span class="one"><span class="ui">{t('the bright ray:', 'پرتوِ روشن:')}</span> <TeX tex={chosenTeX} /></span>
+				<span class="one"><span class="ui">{t('the ray with signs:', 'پرتوِ علامت‌دار:')}</span> <TeX tex={chosenTeX} /></span>
 			</div>
 		{/if}
 		{#if !onSurface}

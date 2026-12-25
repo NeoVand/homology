@@ -2,6 +2,7 @@
 	// ℝP² as a hexagon with opposite rim points glued. Orient all ten triangles
 	// counterclockwise: interior edges cancel and the rim survives, and the rim
 	// reads c and then c again. So ∂(Σ t) = 2c. Then: try to bound c alone.
+	import { both } from '$lib/theme';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
@@ -72,7 +73,7 @@
 		return 0;
 	}
 	function edgeColor(e: number) {
-		if (step === 2 && !rimEdges.has(e)) return 'rgba(164,147,255,0.35)';
+		if (step === 2 && !rimEdges.has(e)) return both('rgba(164,147,255,0.35)');
 		if (step === 4) {
 			if (dS.has(e)) return 'var(--teal)';
 			if (rimEdges.has(e)) return 'var(--gold)';

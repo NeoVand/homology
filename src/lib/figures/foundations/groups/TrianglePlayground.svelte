@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Rotate and flip a triangle; every move you make fills in one entry of the
 	// Cayley table of D₃. Row g, column h holds g∘h ("first h, then g").
+	import { both } from '$lib/theme';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
@@ -13,9 +14,9 @@
 	const R = 92;
 	const table = cayleyTable();
 	const corners = [
-		{ name: 'A', fill: '#f2d08f' },
-		{ name: 'B', fill: '#74a9ff' },
-		{ name: 'C', fill: '#84d9a2' }
+		{ name: 'A', fill: both('#f2d08f') },
+		{ name: 'B', fill: both('#74a9ff') },
+		{ name: 'C', fill: both('#84d9a2') }
 	];
 
 	let net = $state(0);

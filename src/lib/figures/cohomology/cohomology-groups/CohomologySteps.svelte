@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Figure: H* of the circle and of the torus, computed one step at a time:
 	// cochains → coboundary matrices → cocycles → coboundaries → the quotient.
+	import { both } from '$lib/theme';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import GluingSquare from '$lib/components/svg/GluingSquare.svelte';
@@ -70,7 +71,7 @@
 		return null;
 	}
 	const cEdgeColor = (e: number) =>
-		step === 4 ? 'var(--teal)' : step === 5 && e === 0 ? 'var(--gold-bright)' : step === 3 ? 'var(--gold-bright)' : 'rgba(206,198,176,0.6)';
+		step === 4 ? 'var(--teal)' : step === 5 && e === 0 ? 'var(--gold-bright)' : step === 3 ? 'var(--gold-bright)' : both('rgba(206,198,176,0.6)');
 
 	// torus square: (x0, y0) top-left in SVG, size S
 	const x0 = 90;

@@ -4,6 +4,7 @@
 	// angles change, but the loop stays one closed curve, "inside" stays inside and
 	// the curve goes on crossing it twice, unless the sheet is torn or glued.
 	// The deformation itself is in rubber.ts.
+	import { both } from '$lib/theme';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Handle from '$lib/components/svg/Handle.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
@@ -57,7 +58,7 @@
 			const pts = [...between(A, B, 4), ...between(B, C, 4), ...between(C, D, 4), ...between(D, A, 4)].map((p) => place(p));
 			const ratio = Math.max(0.02, areaOf(pts) / cellArea);
 			const h = (i / NX + j / NY) / 2;
-			return { d: path(pts) + 'Z', fill: `hsl(${195 + 130 * h} 78% 72%)`, o: Math.min(0.42, Math.max(0.035, 0.11 * Math.pow(ratio, -0.75))) };
+			return { d: path(pts) + 'Z', fill: both(`hsl(${195 + 130 * h} 78% 72%)`), o: Math.min(0.42, Math.max(0.035, 0.11 * Math.pow(ratio, -0.75))) };
 		})
 	);
 

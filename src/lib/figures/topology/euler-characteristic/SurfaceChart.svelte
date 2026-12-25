@@ -101,10 +101,10 @@
 	<Svg viewBox={vb} maxHeight={vert ? 600 : 345} label={t('A chart of closed surfaces by Euler characteristic and orientability', 'جدول رویه‌های بسته بر حسب مشخصهٔ اویلر و جهت‌پذیری')}>
 		<defs>
 			<radialGradient id="chart-or" gradientUnits="userSpaceOnUse" cx="-9" cy="-11" r="40">
-				<stop offset="0" stop-color="#9cc3ff" /><stop offset="0.4" stop-color="#4a72bd" /><stop offset="1" stop-color="#16234a" />
+				<stop offset="0" stop-color="var(--day, #eaf2ff) var(--night, #9cc3ff)" /><stop offset="0.4" stop-color="var(--day, #a9c6f7) var(--night, #4a72bd)" /><stop offset="1" stop-color="var(--day, #5d86d6) var(--night, #16234a)" />
 			</radialGradient>
 			<radialGradient id="chart-non" gradientUnits="userSpaceOnUse" cx="-9" cy="-11" r="40">
-				<stop offset="0" stop-color="#ffc0d6" /><stop offset="0.4" stop-color="#b0567f" /><stop offset="1" stop-color="#3a1732" />
+				<stop offset="0" stop-color="var(--day, #fff0f5) var(--night, #ffc0d6)" /><stop offset="0.4" stop-color="var(--day, #f2abc8) var(--night, #b0567f)" /><stop offset="1" stop-color="var(--day, #c8588d) var(--night, #3a1732)" />
 			</radialGradient>
 			<marker id="chart-head" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#f2d08f" /></marker>
 		</defs>

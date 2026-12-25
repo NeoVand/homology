@@ -4,6 +4,7 @@
 	// of disjoint loops. The bracket adds up, over all 2ⁿ states,
 	// A^(#A − #B) · d^(loops − 1), with d = −A² − A⁻². Corrected by the writhe
 	// it becomes the Jones polynomial, which tells the trefoil from its mirror.
+	import { both } from '$lib/theme';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
@@ -48,7 +49,7 @@
 		return null;
 	});
 
-	const palette = ['#f4d79c', '#5fd6cf', '#a493ff', '#f28db6', '#74a9ff'];
+	const palette = [both('#f4d79c'), both('#5fd6cf'), both('#a493ff'), both('#f28db6'), both('#74a9ff')];
 	const fit = (W: number, H: number, pad: number) => {
 		const b = sd.box;
 		const k = Math.min((W - 2 * pad) / (b.maxx - b.minx), (H - 2 * pad) / (b.maxy - b.miny));

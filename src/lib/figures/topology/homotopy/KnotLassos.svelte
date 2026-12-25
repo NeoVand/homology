@@ -7,6 +7,7 @@
 	// relation per crossing. Then send each lasso to a flip of the triangle
 	// (Chapter 1.3): if every crossing's relation holds there, the flips are a
 	// faithful picture of the loops, and flips do not commute.
+	import { both } from '$lib/theme';
 	import type * as THREE_NS from 'three';
 	import Scene3D, { type LabelHandle, type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
@@ -146,7 +147,7 @@
 			strings.forEach((g, i) => setGlowColor(g, first ? STRING : flips[assign[i]].color));
 			lassos.forEach(({ g, name }, i) => {
 				setGlowColor(g, first ? 'teal' : flips[assign[i]].color);
-				name.el.style.color = first ? '' : flips[assign[i]].color;
+				name.el.style.color = first ? '' : both(flips[assign[i]].color);
 			});
 			spots.forEach(({ ring, mark }, n) => {
 				const m = ring.material as THREE_NS.ShaderMaterial;
@@ -299,7 +300,7 @@
 					<TeX tex={`${name}\\mapsto ${flips[f].tex}`} />
 					<svg viewBox="-20 -20 40 36" aria-hidden="true">
 						<polygon points={corners} class="tri" />
-						<line {...b} style="stroke:{flips[f].color}" class="axis" />
+						<line {...b} style="stroke:{both(flips[f].color)}" class="axis" />
 					</svg>
 				</button>
 			{/each}

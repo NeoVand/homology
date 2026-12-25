@@ -1,6 +1,7 @@
 <script lang="ts">
 	// The gluing workshop: a square with arrows on the left, and on the right an
 	// iridescent sheet that bends — without tearing — into the glued surface.
+	import { both } from '$lib/theme';
 	import Scene3D, { type SceneContext, type LabelHandle } from '$lib/components/three/Scene3D.svelte';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import GluingSquare from '$lib/components/svg/GluingSquare.svelte';
@@ -21,7 +22,7 @@
 	const P = $derived(presets[preset]);
 	// the surface's name mid-sentence: proper names keep their capital
 	const noun = $derived(t(/^(Klein|Möbius)/.test(P.label[0]) ? P.label[0] : P.label[0].toLowerCase(), P.label[1]));
-	const classColors = ['#fbf6e8', '#f28db6', '#a493ff'];
+	const classColors = [both('#fbf6e8'), both('#f28db6'), both('#a493ff')];
 	const classColor3 = ['ivory', 'rose', 'violet'] as const;
 	const nClasses = $derived(new Set(P.corners).size);
 	const rules = $derived(P.rule.split(',\\ '));

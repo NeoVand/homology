@@ -7,6 +7,7 @@
 	// it lies on the image, rose when it does not).
 	// When b is off the image, a "measurement" y with yA = 0 but y·b ≠ 0
 	// certifies that there is no solution.
+	import { both } from '$lib/theme';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
@@ -19,7 +20,7 @@
 
 	const view = makeView(300, 300, 33);
 	// the solution set is a coset of the kernel: the kernel's gold, paler (and dashed)
-	const GOLD_PALE = '#f9e9c4';
+	const GOLD_PALE = both('#f9e9c4', '#a9741a');
 	let svgL = $state<SVGSVGElement>();
 	let svgR = $state<SVGSVGElement>();
 
@@ -269,17 +270,17 @@
 		opacity: 0.16;
 	}
 	.sol {
-		stroke: var(--gold-pale);
+		stroke: var(--day, #c9932f) var(--night, var(--gold-pale));
 		stroke-width: 2.6;
 		stroke-dasharray: 8 5;
 	}
 	.sol-halo {
-		stroke: var(--gold-pale);
+		stroke: var(--day, #c9932f) var(--night, var(--gold-pale));
 		stroke-width: 11;
 		opacity: 0.12;
 	}
 	.xp {
-		fill: var(--gold-pale);
+		fill: var(--day, #c9932f) var(--night, var(--gold-pale));
 		stroke: var(--gold-bright);
 		stroke-width: 1.5;
 	}
@@ -326,7 +327,7 @@
 		font-weight: 600;
 	}
 	.gp {
-		color: var(--gold-pale);
+		color: var(--day, #a9741a) var(--night, var(--gold-pale));
 		font-weight: 600;
 	}
 	.t {

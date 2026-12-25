@@ -11,7 +11,7 @@
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
 	import { makeArrows, softLight } from '$lib/figures/cohomology/differential-forms/arrows3d';
-	import { disposeTree, glassMesh, glowPoint, glowTube } from '$lib/three/materials';
+	import { disposeTree, glassMesh, glowPoint, glowTube, color, streakMaterial } from '$lib/three/materials';
 	import { cylinder, surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
@@ -37,9 +37,9 @@
 		const Y0 = -2.3;
 		const Y1 = 2.3;
 		softLight(ctx);
-		const teal = new THREE.Color(0x5fd6cf);
-		const violet = new THREE.Color(0xa493ff);
-		const ivory = new THREE.Color(0xfff1d0);
+		const teal = color(0x5fd6cf);
+		const violet = color(0xa493ff);
+		const ivory = color(0xfff1d0);
 
 		const ringCurve = (r: number, y: number) =>
 			new THREE.CatmullRomCurve3(
@@ -167,7 +167,7 @@
 		geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
 		const streaks = new THREE.LineSegments(
 			geo,
-			new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })
+			streakMaterial()
 		);
 		streaks.frustumCulled = false;
 		scene.add(streaks);

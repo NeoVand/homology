@@ -2,6 +2,7 @@
 	// A step-by-step homology computation: picture + boundary matrix + text.
 	// All texts and matrices of the chosen space lie on top of one another and only
 	// the current one shows, so that playing the steps never moves the page.
+	import { both } from '$lib/theme';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import MatrixView from '$lib/components/prose/MatrixView.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
@@ -51,13 +52,13 @@
 		if (!hcell) return null;
 		if (S.matrix.k === 1 && hcell.j === e) return 'var(--blue)';
 		if (S.matrix.k === 2 && hcell.i === e) return 'var(--teal)';
-		if (S.matrix.k === 2 && matrix[e]?.[hcell.j]) return 'rgba(95,214,207,0.75)';
+		if (S.matrix.k === 2 && matrix[e]?.[hcell.j]) return both('rgba(95,214,207,0.75)');
 		return null;
 	}
 	function vertexColor(i: number) {
 		if (hcell && S.matrix.k === 1) {
 			if (hcell.i === i) return 'var(--teal)';
-			if (matrix[i]?.[hcell.j]) return 'rgba(95,214,207,0.8)';
+			if (matrix[i]?.[hcell.j]) return both('rgba(95,214,207,0.8)');
 		}
 		return S.vertexColor ?? null;
 	}

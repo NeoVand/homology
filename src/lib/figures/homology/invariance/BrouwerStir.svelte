@@ -2,6 +2,7 @@
 	// Stir the disk: f(p) = shift + scale · (rotate p by twist·(1 − |p|²)).
 	// Colour = direction of the displacement f(p) − p; fixed points are where every
 	// colour meets. The "retraction" view shows the ray from f(p) through p.
+	import { both, theme } from '$lib/theme';
 	import { onMount } from 'svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
@@ -31,6 +32,9 @@
 		const c = (o: number) => 0.52 + 0.48 * Math.cos(2 * Math.PI * (t + o));
 		return [c(0.02), c(0.36), c(0.62)];
 	}
+	/** by day the colours are washed onto the paper, v from 0 (bare paper) to 1 */
+	const PAPER = [0.985, 0.975, 0.95];
+	const washed = (r: number, g: number, b: number, v: number) => [r, g, b].map((c, i) => PAPER[i] + (0.94 * c - PAPER[i]) * 0.62 * v);
 	function draw() {
 		if (!canvas) return;
 		const ctx = canvas.getContext('2d');
@@ -51,14 +55,18 @@
 				const dx = fx - x;
 				const dy = fy - y;
 				const m = Math.hypot(dx, dy);
-				const [r, g, b] = palette(Math.atan2(dy, dx) / (2 * Math.PI));
-				const v = 0.16 + 0.84 * (1 - Math.exp(-m / 0.09));
+				let [r, g, b] = palette(Math.atan2(dy, dx) / (2 * Math.PI));
+				let v = 0.16 + 0.84 * (1 - Math.exp(-m / 0.09));
 				// soften towards the rim for a vignette
 				const edge = Math.min(1, (1 - Math.sqrt(r2)) * 60);
+				if (theme.day) {
+					[r, g, b] = washed(r, g, b, v);
+					v = 1;
+				}
 				d[k] = 255 * r * v;
 				d[k + 1] = 255 * g * v;
 				d[k + 2] = 255 * b * v;
-				d[k + 3] = 255 * (0.82 * edge + 0.0);
+				d[k + 3] = 255 * (theme.day ? 1 : 0.82) * edge;
 			}
 		}
 		ctx.putImageData(img, 0, 0);
@@ -68,6 +76,7 @@
 	});
 	$effect(() => {
 		void P;
+		void theme.day;
 		draw();
 	});
 
@@ -189,7 +198,8 @@
 		const stops: string[] = [];
 		for (let k = 0; k <= 24; k++) {
 			const [r, g, b] = palette(1 - k / 24);
-			stops.push(`rgb(${Math.round(255 * r)},${Math.round(255 * g)},${Math.round(255 * b)}) ${(k / 24) * 360}deg`);
+			const css = (c: number[]) => `rgb(${c.map((x) => Math.round(255 * x))})`;
+			stops.push(`${both(css([r, g, b]), css(washed(r, g, b, 1)))} ${(k / 24) * 360}deg`);
 		}
 		return `conic-gradient(from 90deg, ${stops.join(', ')})`;
 	})();

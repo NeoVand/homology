@@ -6,7 +6,7 @@
 	import Scene3D, { type SceneContext, type LabelHandle } from '$lib/components/three/Scene3D.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
-	import { glassMesh, glowPoint, glowTube, setGlowColor, dotTexture, shaderColor } from '$lib/three/materials';
+	import { glassMesh, glowPoint, glowTube, setGlowColor, dotTexture, shaderColor, color, glowBlending } from '$lib/three/materials';
 	import { sphere, torus, surfaceGeometry, SurfaceCurve, loopPath } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import { isNarrow } from '$lib/figures/homology/invariance/three-fit';
@@ -60,7 +60,7 @@
 		const sph = glassMesh(surfaceGeometry(sphere(1.2), 96, 64), { opacity: 0.78, grid: [28, 14], gridStrength: 0.18 });
 		pivots[2].add(sph);
 		const sphGlow = new THREE.Sprite(
-			new THREE.SpriteMaterial({ map: dotTexture(), color: 0xf28db6, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })
+			new THREE.SpriteMaterial({ map: dotTexture(), color: color(0xf28db6), transparent: true, depthWrite: false, blending: glowBlending(), opacity: 0 })
 		);
 		sphGlow.scale.set(2.6, 2.6, 1);
 		pivots[2].add(sphGlow);
@@ -76,7 +76,7 @@
 		torGroup.add(longi, meri);
 		const cavity = new THREE.Mesh(
 			surfaceGeometry(torus(1.05, 0.26), 100, 40),
-			new THREE.MeshBasicMaterial({ color: 0xf28db6, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })
+			new THREE.MeshBasicMaterial({ color: color(0xf28db6), transparent: true, opacity: 0, depthWrite: false, blending: glowBlending() })
 		);
 		torGroup.add(cavity);
 		pivots[3].add(torGroup);

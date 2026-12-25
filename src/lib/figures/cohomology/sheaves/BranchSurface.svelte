@@ -10,7 +10,7 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glassMesh, glowPoint, glowTube } from '$lib/three/materials';
+	import { glassMesh, glowPoint, glowTube, color } from '$lib/three/materials';
 	import { surfaceGeometry, type SurfaceFn } from '$lib/three/surfaces';
 	import type * as THREE_NS from 'three';
 	import { fmt } from './svgutil';
@@ -95,7 +95,7 @@
 		const stemGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
 		const stem = new THREE.Line(
 			stemGeo,
-			new THREE.LineDashedMaterial({ color: 0xf2d08f, dashSize: 0.06, gapSize: 0.05, transparent: true, opacity: 0.7 })
+			new THREE.LineDashedMaterial({ color: color(0xf2d08f), dashSize: 0.06, gapSize: 0.05, transparent: true, opacity: 0.7 })
 		);
 		scene.add(stem);
 

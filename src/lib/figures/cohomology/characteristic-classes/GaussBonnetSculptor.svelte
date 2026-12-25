@@ -5,6 +5,7 @@
 	// ball, cool teal where it is curved like a saddle, a bright line where it is
 	// flat. However wildly the colours change, the total angle defect stays
 	// exactly 2π·χ: 4π for the sphere, 0 for the torus.
+	import { dayDefine } from '$lib/three/materials';
 	import { onMount } from 'svelte';
 	import { t } from '$lib/i18n';
 	import { dec } from './say';
@@ -98,6 +99,18 @@
 			// faint contour lines of curvature
 			float c = abs(fract(t * 5.0 + 0.5) - 0.5) / max(fwidth(t * 5.0), 1e-4);
 			col += vec3(0.07) * (1.0 - smoothstep(0.0, 1.0, c));
+			#ifdef DAY
+			// porcelain, with the curvature washed into it
+			neutral = vec3(0.93, 0.93, 0.965);
+			vec3 hot = mix(vec3(0.97, 0.78, 0.36), vec3(0.93, 0.42, 0.5), smoothstep(0.6, 1.0, t));
+			vec3 cold = mix(vec3(0.42, 0.83, 0.8), vec3(0.4, 0.56, 0.96), smoothstep(0.6, 1.0, -t));
+			base = t >= 0.0 ? mix(neutral, hot, smoothstep(0.0, 0.6, t)) : mix(neutral, cold, smoothstep(0.0, 0.6, -t));
+			col = base * (0.66 + 0.36 * max(dot(N, L1), 0.0) + 0.1 * max(dot(N, L2), 0.0));
+			col = mix(col, sheen * vec3(0.6, 0.58, 0.72), 0.5 * fres);
+			col = mix(col, vec3(0.15, 0.18, 0.34), line * 0.85);
+			col *= 1.0 - 0.1 * (1.0 - smoothstep(0.0, 1.0, abs(fract(t * 5.0 + 0.5) - 0.5) / max(fwidth(t * 5.0), 1e-4)));
+			col += (1.0 - col) * spec * 0.7;
+			#endif
 			gl_FragColor = vec4(col, 1.0);
 		}
 	`;
@@ -111,6 +124,7 @@
 		// on a narrow (portrait) canvas, step back so the sculpted surface stays in frame
 		const unfit = fitCamera(ctx, 1.5);
 		const material = new THREE.ShaderMaterial({
+			defines: dayDefine(),
 			vertexShader: vert,
 			fragmentShader: frag,
 			uniforms: { uTime: { value: 0 } },

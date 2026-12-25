@@ -7,7 +7,7 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
-	import { glassMesh, glowTube, shaderColor } from '$lib/three/materials';
+	import { glassMesh, glowTube, shaderColor, dayDefine, glowBlending } from '$lib/three/materials';
 	import { sphere, surfaceGeometry, SurfaceCurve } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import TeX from '$lib/components/prose/TeX.svelte';
@@ -49,6 +49,7 @@
 			const m = new THREE.Mesh(
 				new THREE.SphereGeometry(1, 64, 40),
 				new THREE.ShaderMaterial({
+					defines: dayDefine(),
 					uniforms: { uColor: { value: shaderColor(color) }, uI: { value: 0 } },
 					vertexShader: /* glsl */ `
 						varying vec3 vN; varying vec3 vW;
@@ -67,6 +68,9 @@
 							float lit = max(0.0, dot(N, normalize(vec3(-0.45, 0.8, 0.5))));
 							float edge = pow(1.0 - max(0.0, dot(N, V)), 2.5);
 							vec3 col = uColor * (0.2 + 0.62 * lit) + uColor * edge * 0.45;
+							#ifdef DAY
+							col = uColor * (0.72 + 0.4 * lit) + 0.25 * pow(lit, 8.0);
+							#endif
 							gl_FragColor = vec4(col, 0.94 * uI);
 						}`
 						: /* glsl */ `
@@ -75,13 +79,17 @@
 						void main() {
 							float ndv = abs(dot(normalize(vN), normalize(cameraPosition - vW)));
 							float a = (pow(1.0 - ndv, 2.0) * 0.6 + pow(ndv, 3.0) * 0.3) * uI;
+							#ifdef DAY
+							gl_FragColor = vec4(uColor, 0.7 * a);
+							#else
 							gl_FragColor = vec4(uColor * a, a);
+							#endif
 						}`,
 					transparent: true,
 					depthWrite: false,
 					// the glass lays down its depth first and would hide whatever is inside it
 					depthTest: false,
-					blending: solid ? THREE.NormalBlending : THREE.AdditiveBlending
+					blending: solid ? THREE.NormalBlending : glowBlending()
 				})
 			);
 			m.visible = false;

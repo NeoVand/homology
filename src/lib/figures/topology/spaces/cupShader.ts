@@ -8,6 +8,8 @@
 // smooth union moves surfaces by at most k/4 ≤ 0.075. A gold loop threads the
 // hole the whole time — the "cycle" that detects it.
 
+import { pearlGLSL } from '$lib/three/materials';
+
 export const cupVertex = /* glsl */ `
 	void main() {
 		gl_Position = vec4(position.xy, 0.0, 1.0);
@@ -113,6 +115,7 @@ export const cupFragment = /* glsl */ `
 		return (1.0 - smoothstep(0.0, 1.3, d)) * (1.0 - smoothstep(0.18, 0.5, w));
 	}
 
+	${pearlGLSL}
 	vec3 shade(vec3 p, vec3 N, vec3 V) {
 		float ndv = clamp(dot(N, V), 0.0, 1.0);
 		float fres = pow(1.0 - ndv, 2.2);
@@ -123,6 +126,9 @@ export const cupFragment = /* glsl */ `
 		float spec2 = pow(max(dot(N, normalize(L2 + V)), 0.0), 22.0);
 		float phase = 1.1 * (1.0 - ndv) * 0.9 + 0.06 * sin(p.y * 1.7 + p.x * 0.9 + uTime * 0.25);
 		vec3 sheen = film(phase);
+		#ifdef DAY
+		vec3 col = pearl(sheen, ndv, diff, 0.3);
+		#else
 		vec3 deep = vec3(0.05, 0.08, 0.2);
 		vec3 body = mix(deep, vec3(0.16, 0.22, 0.52), diff);
 		vec3 col = body * (0.55 + 0.45 * diff);
@@ -132,6 +138,7 @@ export const cupFragment = /* glsl */ `
 		// a soft sky reflection keeps it glassy
 		vec3 Rf = reflect(-V, N);
 		col += mix(vec3(0.02, 0.03, 0.08), vec3(0.25, 0.3, 0.55), 0.5 + 0.5 * Rf.y) * fres * 0.5;
+		#endif
 		// grid: cylinder lines on the mug, torus lines on the doughnut
 		vec3 q = p - c;
 		q.y /= ky;
@@ -143,8 +150,13 @@ export const cupFragment = /* glsl */ `
 		float flat_ = smoothstep(0.6, 0.9, abs(N.y));
 		float gM = max(lineAA(th * 24.0) * mix(1.0, smoothstep(0.1, 0.45, length(p.xz)), flat_), mix(lineAA(p.y * 5.0), lineAA(length(p.xz) * 5.0), flat_));
 		float g = mix(gM, gT, smoothstep(0.35, 0.75, uT));
+		#ifdef DAY
+		col = mix(col, vec3(0.13, 0.36, 0.53), g * 0.28 * (0.95 + 0.3 * fres));
+		col += (1.0 - col) * (0.85 * spec + 0.25 * spec2);
+		#else
 		col += vec3(0.75, 0.89, 1.0) * g * 0.28 * (0.55 + 0.45 * fres);
 		col += vec3(0.55, 0.78, 1.0) * pow(fres, 3.0) * 0.6;
+		#endif
 		return col;
 	}
 
@@ -180,7 +192,11 @@ export const cupFragment = /* glsl */ `
 			t += h.x * 0.85;
 			if (t > tEnd) break;
 		}
+		#ifdef DAY
+		vec3 gold = vec3(0.769, 0.522, 0.059);
+		#else
 		vec3 gold = vec3(0.953, 0.769, 0.424); // palette gold #f3c46c, as the glow tubes use
+		#endif
 		if (hit) {
 			vec3 p = ro + rd * t;
 			vec3 V = -rd;
@@ -193,12 +209,22 @@ export const cupFragment = /* glsl */ `
 			}
 			vec3 N = normalAt(p);
 			vec3 col = shade(p, N, V);
+			#ifdef DAY
+			col = mix(col, gold, 0.16 * min(glow, 1.0));
+			#else
 			col += gold * min(glow, 1.0) * 0.45;
+			#endif
 			gl_FragColor = vec4(col, 1.0);
 		} else {
 			// soft anti-aliased silhouette and the loop's halo
 			float cov = 1.0 - smoothstep(0.0, 1.0, minCov);
 			float gw = min(glow, 1.0) * 0.8;
+			#ifdef DAY
+			gw *= 0.2;
+			float ink = max(cov * 0.8, gw);
+			gl_FragColor = vec4(mix(gold, vec3(0.5, 0.56, 0.78), cov) * ink, ink); // (the canvas keeps its colours multiplied by their opacity)
+			return;
+			#endif
 			vec3 col = vec3(0.45, 0.62, 0.95) * cov * 0.8 + gold * gw;
 			float a = clamp(max(cov * 0.8, gw), 0.0, 1.0);
 			gl_FragColor = vec4(col, a);

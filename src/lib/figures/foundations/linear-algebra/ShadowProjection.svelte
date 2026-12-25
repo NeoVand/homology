@@ -49,7 +49,7 @@
 		scene.add(floor);
 
 		// faint axes
-		const axisMat = new THREE.LineBasicMaterial({ color: 0xebe5d5, transparent: true, opacity: 0.22 });
+		const axisMat = new THREE.LineBasicMaterial({ color: color(0xebe5d5), transparent: true, opacity: 0.22 });
 		for (const d of [
 			[1, 0, 0],
 			[0, 1, 0],
@@ -75,15 +75,15 @@
 		const edgeBase = (edgesGeo.attributes.position.array as Float32Array).slice();
 		const edges = new THREE.LineSegments(
 			edgesGeo,
-			new THREE.LineBasicMaterial({ color: 0xb9adff, transparent: true, opacity: 0.85 })
+			new THREE.LineBasicMaterial({ color: color(0xb9adff), transparent: true, opacity: 0.85 })
 		);
 		edges.renderOrder = 4;
 		scene.add(edges);
 
 		const pts: number[] = [];
 		const cols: number[] = [];
-		const cA = new THREE.Color(0x74a9ff);
-		const cB = new THREE.Color(0xa493ff);
+		const cA = color(0x74a9ff);
+		const cB = color(0xa493ff);
 		for (let i = 0; i < 4; i++)
 			for (let j = 0; j < 4; j++)
 				for (let l = 0; l < 4; l++) {

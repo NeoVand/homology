@@ -4,6 +4,8 @@
 	// have signed areas dx∧dy, dy∧dz, dz∧dx of the pair (u, v). Seen from inside
 	// the room, a shadow is positive (gold) when the turn from u's shadow to v's
 	// is counterclockwise, negative (rose) when it is clockwise.
+	import { both } from '$lib/theme';
+	import { color } from '$lib/three/materials';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
 	import Slider from '$lib/components/ui/Slider.svelte';
@@ -55,14 +57,14 @@
 		for (let k = 0; k < 3; k++) {
 			const quad = new THREE.BufferGeometry().setFromPoints([at(point(k, 0, 0)), at(point(k, L, 0)), at(point(k, L, L)), at(point(k, 0, L))]);
 			quad.setIndex([0, 1, 2, 0, 2, 3]);
-			const wall = new THREE.Mesh(quad, new THREE.MeshBasicMaterial({ color: k === 2 ? 0x16203c : 0x111a33, side: THREE.DoubleSide }));
+			const wall = new THREE.Mesh(quad, new THREE.MeshBasicMaterial({ color: color(k === 2 ? 0x16203c : 0x111a33), side: THREE.DoubleSide }));
 			scene.add(wall);
 			const lines: ReturnType<typeof at>[] = [];
 			for (let i = 0; i <= L; i++) lines.push(at(point(k, i, 0, 0.005)), at(point(k, i, L, 0.005)), at(point(k, 0, i, 0.005)), at(point(k, L, i, 0.005)));
-			scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(lines), new THREE.LineBasicMaterial({ color: 0x6f86bd, transparent: true, opacity: 0.32 })));
+			scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(lines), new THREE.LineBasicMaterial({ color: color(0x6f86bd), transparent: true, opacity: 0.32 })));
 		}
 		const axes = makeArrows(ctx, 3, { radius: 0.016, headLength: 0.16 });
-		const pale = new THREE.Color(0xc9d2ea);
+		const pale = color(0xc9d2ea);
 		for (let k = 0; k < 3; k++) {
 			const from: V3 = [0, 0, 0];
 			const to: V3 = [0, 0, 0];
@@ -75,14 +77,14 @@
 		axes.commit();
 
 		// ── the piece and its shadows ──
-		const sheet = (color: number, opacity: number) => {
+		const sheet = (hue: number, opacity: number) => {
 			const g = new THREE.BufferGeometry();
 			g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3));
 			g.setIndex([0, 1, 2, 0, 2, 3]);
-			const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false }));
+			const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: color(hue), transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false }));
 			const rim = new THREE.BufferGeometry(); // the same corners, without the diagonal of the two triangles
 			rim.setAttribute('position', g.attributes.position);
-			const edge = new THREE.LineLoop(rim, new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.95 }));
+			const edge = new THREE.LineLoop(rim, new THREE.LineBasicMaterial({ color: color(hue), transparent: true, opacity: 0.95 }));
 			m.frustumCulled = edge.frustumCulled = false;
 			scene.add(m, edge);
 			return {
@@ -92,8 +94,8 @@
 					g.attributes.position.needsUpdate = true;
 				},
 				tint(h: number) {
-					m.material.color.set(h);
-					edge.material.color.set(h);
+					m.material.color.copy(color(h));
+					edge.material.color.copy(color(h));
 				}
 			};
 		};
@@ -101,13 +103,13 @@
 		const shade = [0, 1, 2].map(() => sheet(0xf2c46c, 0.42));
 		const dropGeo = new THREE.BufferGeometry();
 		dropGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(72), 3));
-		const drops = new THREE.LineSegments(dropGeo, new THREE.LineBasicMaterial({ color: 0xb9c6ea, transparent: true, opacity: 0.17, depthWrite: false }));
+		const drops = new THREE.LineSegments(dropGeo, new THREE.LineBasicMaterial({ color: color(0xb9c6ea), transparent: true, opacity: 0.17, depthWrite: false }));
 		drops.frustumCulled = false;
 		scene.add(drops);
 		const uv = makeArrows(ctx, 2, { radius: 0.036, headLength: 0.26, head: 2.7 });
 		const flat = makeArrows(ctx, 6, { radius: 0.02, headLength: 0.17, head: 2.8 });
-		const gold = new THREE.Color(0xf2c46c);
-		const teal = new THREE.Color(0x3fc4bd);
+		const gold = color(0xf2c46c);
+		const teal = color(0x3fc4bd);
 		const labU = label([0, 0, 0], tex(String.raw`\mathbf u`), { className: 'gold' });
 		const labV = label([0, 0, 0], tex(String.raw`\mathbf v`), { className: 'teal' });
 		const tags = [point(0, L * 0.5, L + 0.3), point(1, L + 0.3, L * 0.5), point(2, L + 0.55, L * 0.5)].map((p) => label(at(p), '', {}));
@@ -135,7 +137,7 @@
 						d.set(arr(p), 24 * k + 6 * i);
 						d.set(arr(on[i]), 24 * k + 6 * i + 3);
 					});
-					tags[k].set(`<span style="color:${col(s[k])}">${tex(ctx.container.clientWidth < 480 ? FORMS[k] : `${FORMS[k]} = ${f(s[k])}`)}</span>`);
+					tags[k].set(`<span style="color:${both(col(s[k]))}">${tex(ctx.container.clientWidth < 480 ? FORMS[k] : `${FORMS[k]} = ${f(s[k])}`)}</span>`);
 				}
 				flat.commit();
 				dropGeo.attributes.position.needsUpdate = true;

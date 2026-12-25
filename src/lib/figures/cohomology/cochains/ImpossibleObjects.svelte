@@ -3,6 +3,7 @@
 	// seen through an orthographic camera from the one "magic" direction in which
 	// their far end hides exactly in front of their near end. Turn them to find
 	// the cliff — the one place where the heights must jump.
+	import { theme } from '$lib/theme';
 	import { num, t as say } from '$lib/i18n';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -10,7 +11,7 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import type * as THREE_NS from 'three';
-	import { glowPoint } from '$lib/three/materials';
+	import { glowPoint, color } from '$lib/three/materials';
 	import { penroseStairs, penroseTribar, unionOutline, unionSkin, type Box, type V3 } from './impossible';
 	import { ltr } from './graph';
 
@@ -46,20 +47,26 @@
 		};
 
 		const ramp = (u: number) => {
-			const stops = [
-				[0.25, 0.65, 0.77],
-				[0.64, 0.58, 1.0],
-				[0.96, 0.84, 0.61]
-			];
+			const stops = theme.day
+				? [
+						[0.45, 0.8, 0.9],
+						[0.68, 0.62, 0.98],
+						[0.95, 0.77, 0.42]
+					]
+				: [
+						[0.25, 0.65, 0.77],
+						[0.64, 0.58, 1.0],
+						[0.96, 0.84, 0.61]
+					];
 			const s = u < 0.5 ? 0 : 1;
 			const k = u < 0.5 ? u * 2 : (u - 0.5) * 2;
 			return new THREE.Color(...stops[s].map((a, i) => a + (stops[s + 1][i] - a) * k));
 		};
 		// face order of BoxGeometry: +x, −x, +y, −y, +z, −z
-		const shade = [0.74, 0.5, 1.0, 0.38, 0.56, 0.46];
-		const neutralStairs = new THREE.Color(0.86, 0.83, 0.78);
+		const shade = [0.74, 0.5, 1.0, 0.38, 0.56, 0.46].map((f) => (theme.day ? 0.36 + 0.64 * f : f));
+		const neutralStairs = theme.day ? new THREE.Color(0.9, 0.88, 0.86) : new THREE.Color(0.86, 0.83, 0.78);
 
-		const edgeMat = new THREE.LineBasicMaterial({ color: 0x070b16, transparent: true, opacity: 0.9 });
+		const edgeMat = new THREE.LineBasicMaterial({ color: theme.day ? color('ink') : color(0x070b16), transparent: true, opacity: 0.9 });
 
 		function boxMesh(b: Box, base: THREE_NS.Color) {
 			const geo = new THREE.BoxGeometry(...b.size);
@@ -87,7 +94,7 @@
 			new THREE.Color(0.25, 0.22, 0.45),
 			new THREE.Color(0.33, 0.29, 0.66),
 			new THREE.Color(0.28, 0.25, 0.5)
-		];
+		].map((c) => (theme.day ? c.lerp(new THREE.Color(1, 1, 1), 0.36) : c));
 
 		// ── the staircase ──
 		const stairs = new THREE.Group();
@@ -258,7 +265,7 @@
 		};
 
 		// ── the hidden gap: a dashed line from the end back to the start, along the line of sight ──
-		const gapMat = new THREE.MeshBasicMaterial({ color: 0xf28db6, transparent: true, opacity: 0, depthTest: false });
+		const gapMat = new THREE.MeshBasicMaterial({ color: color(0xf28db6), transparent: true, opacity: 0, depthTest: false });
 		function gap(parent: THREE_NS.Object3D, a: V3, b: V3, every: number) {
 			const [A, B] = [new THREE.Vector3(...a), new THREE.Vector3(...b)];
 			const n = Math.max(3, Math.round(A.distanceTo(B) / every));

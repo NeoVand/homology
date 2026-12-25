@@ -1,5 +1,6 @@
 <script lang="ts">
 	// Letters as topological spaces: snip out a point and count the pieces.
+	import { both } from '$lib/theme';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { letters, letterByChar, edgePoints, degrees, signature, cutLetter, armsAt, classes, type Cut, type Pt, type Letter } from './letters';
@@ -17,7 +18,7 @@
 	const sig = $derived(signature(L));
 	const result = $derived(cut ? cutLetter(L, cut) : null);
 	const myClass = $derived(classes.find((c) => c.members.includes(current))!);
-	const pieceColors = ['#f4d79c', '#5fd6cf', '#a493ff', '#f28db6'];
+	const pieceColors = [both('#f4d79c'), both('#5fd6cf'), both('#a493ff'), both('#f28db6')];
 
 	function choose(ch: string) {
 		current = ch;
@@ -51,7 +52,7 @@
 		L.edges.forEach(([a, b], i) => {
 			const pts = edgePoints(L, i);
 			if (!result || !cut) {
-				out.push({ d: path(pts), c: '#ebe5d5' });
+				out.push({ d: path(pts), c: both('#ebe5d5') });
 				return;
 			}
 			const [c0, c1] = result.edgeComp[i];

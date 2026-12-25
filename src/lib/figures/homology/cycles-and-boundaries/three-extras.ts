@@ -3,7 +3,7 @@
 // and a torus cut open along a (p, q) loop.
 import * as THREE from 'three';
 import { ParametricGeometry } from 'three/addons/geometries/ParametricGeometry.js';
-import { shaderColor, type PaletteName } from '$lib/three/materials';
+import { shaderColor, type PaletteName, dayDefine } from '$lib/three/materials';
 import type { SurfaceFn } from '$lib/three/surfaces';
 
 /**
@@ -14,6 +14,7 @@ import type { SurfaceFn } from '$lib/three/surfaces';
  */
 export function bandMaterial(c: PaletteName | number | string = 'teal', opacity = 0.5) {
 	return new THREE.ShaderMaterial({
+		defines: dayDefine(),
 		uniforms: {
 			uColor: { value: shaderColor(c) },
 			uOpacity: { value: opacity },
@@ -55,6 +56,9 @@ export function bandMaterial(c: PaletteName | number | string = 'teal', opacity 
 				float edge = min(vUv.y - lo, hi - vUv.y);
 				float rimGlow = exp(-edge * 90.0);
 				vec3 col = uColor * (0.55 + 0.45 * ndv) + uColor * rimGlow * 0.6 + vec3(0.9, 1.0, 1.0) * fres * 0.18;
+				#ifdef DAY
+				col = uColor * (0.86 + 0.2 * ndv - 0.12 * rimGlow);
+				#endif
 				gl_FragColor = vec4(col, uOpacity * (0.75 + 0.25 * fres) + rimGlow * 0.25);
 			}
 		`,

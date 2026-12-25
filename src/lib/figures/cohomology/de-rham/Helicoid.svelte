@@ -7,7 +7,7 @@
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
 	import type { Object3D, Vector3 } from 'three';
-	import { disposeTree, glassMesh, glowPoint, glowTube, setGlowColor } from '$lib/three/materials';
+	import { disposeTree, glassMesh, glowPoint, glowTube, setGlowColor, color } from '$lib/three/materials';
 	import { surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
@@ -118,7 +118,7 @@
 		const dropGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
 		const drop = new THREE.Line(
 			dropGeo,
-			new THREE.LineDashedMaterial({ color: 0xf6dca0, dashSize: 0.06, gapSize: 0.05, transparent: true, opacity: 0.7 })
+			new THREE.LineDashedMaterial({ color: color(0xf6dca0), dashSize: 0.06, gapSize: 0.05, transparent: true, opacity: 0.7 })
 		);
 		scene.add(drop);
 

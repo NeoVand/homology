@@ -9,7 +9,7 @@
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glowTube, glowPoint } from '$lib/three/materials';
+	import { glowTube, glowPoint, color, washColor } from '$lib/three/materials';
 	import type * as THREE_NS from 'three';
 	import { N, eyeModel, type Vec3 } from './tribar';
 	import { ease } from './svgutil';
@@ -67,11 +67,11 @@
 		const toV = (p: Vec3) => new THREE.Vector3(...toScene(p));
 
 		const shade = {
-			x: new THREE.MeshBasicMaterial({ color: 0xc9a25d, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
-			y: new THREE.MeshBasicMaterial({ color: 0x6d5129, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
-			z: new THREE.MeshBasicMaterial({ color: 0xf4e2b8, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })
+			x: new THREE.MeshBasicMaterial({ color: color(0xc9a25d), polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
+			y: new THREE.MeshBasicMaterial({ color: color(0x6d5129), polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
+			z: new THREE.MeshBasicMaterial({ color: color(0xf4e2b8), polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })
 		};
-		const edgeMat = new THREE.LineBasicMaterial({ color: 0x24190b });
+		const edgeMat = new THREE.LineBasicMaterial({ color: color(0x24190b) });
 
 		// a box [x0,x1]×[y0,y1]×[z0,z1] in chain coordinates, faces coloured by normal
 		function box(a: Vec3, b: Vec3, scaleAbout?: { c: Vec3; s: number }) {
@@ -113,8 +113,8 @@
 		const ghostGroup = new THREE.Group();
 		const gg = box([0, 0, 0], [N + 1, 1, 1], { c: E as Vec3, s: mu });
 		ghostGroup.add(
-			new THREE.Mesh(gg, new THREE.MeshBasicMaterial({ color: 0xf4d79c, transparent: true, opacity: 0.32, depthWrite: false })),
-			new THREE.LineSegments(new THREE.EdgesGeometry(gg), new THREE.LineBasicMaterial({ color: 0xf4d79c, transparent: true, opacity: 0.9 }))
+			new THREE.Mesh(gg, new THREE.MeshBasicMaterial({ color: washColor(0xf4d79c), transparent: true, opacity: 0.32, depthWrite: false })),
+			new THREE.LineSegments(new THREE.EdgesGeometry(gg), new THREE.LineBasicMaterial({ color: color(0xf4d79c), transparent: true, opacity: 0.9 }))
 		);
 		world.add(ghostGroup);
 

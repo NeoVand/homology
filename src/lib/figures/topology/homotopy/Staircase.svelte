@@ -5,7 +5,7 @@
 	// so at the end it shows the winding number: how many storeys of rail are left.
 	import { isFa, num, t } from '$lib/i18n';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { color, glowPoint, glowTube } from '$lib/three/materials';
+	import { color, glowPoint, glowTube, streakMaterial } from '$lib/three/materials';
 	import { DynTube } from '$lib/three/dynTube';
 	import { tex } from '$lib/katex/render';
 	import TeX from '$lib/components/prose/TeX.svelte';
@@ -74,7 +74,7 @@
 		const geo = new THREE.BufferGeometry();
 		geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
 		geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
-		scene.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })));
+		scene.add(new THREE.LineSegments(geo, streakMaterial()));
 
 		// the whole numbers: all of them stand above the basepoint
 		const home = floor(0, new THREE.Vector3());

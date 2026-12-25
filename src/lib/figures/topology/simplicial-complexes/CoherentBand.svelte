@@ -10,7 +10,7 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Mark from '$lib/components/ui/Mark.svelte';
-	import { faceMaterial, glassMesh, glowTube, disposeTree } from '$lib/three/materials';
+	import { faceMaterial, glassMesh, glowTube, disposeTree, color } from '$lib/three/materials';
 	import { cylinder, mobius, surfaceGeometry, type SurfaceFn } from '$lib/three/surfaces';
 	import { num, t } from '$lib/i18n';
 	import { bandClashes, bandTriangles, type V2 } from './data';
@@ -117,7 +117,7 @@
 				}
 				marks = new THREE.Group();
 				const bad = bandClashes(f, s === 'twisted');
-				faces.forEach((m, i) => (m.material as THREE.MeshBasicMaterial).color.set(f[i] ? 0xa493ff : 0xf2d08f));
+				faces.forEach((m, i) => (m.material as THREE.MeshBasicMaterial).color.copy(color(f[i] ? 0xa493ff : 0xf2d08f)));
 				for (let i = 0; i < 6; i++)
 					for (let k = 0; k < 3; k++) {
 						const [a, b] = side(i, k, f[i]);

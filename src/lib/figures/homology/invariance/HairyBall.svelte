@@ -3,7 +3,7 @@
 	// On the sphere every field has a zero (a cowlick, glowing rose); on the torus
 	// a field can be nowhere zero.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { iridescent, glowPoint, disposeTree } from '$lib/three/materials';
+	import { iridescent, glowPoint, disposeTree, color, streakMaterial } from '$lib/three/materials';
 	import { sphere, torus, surfaceGeometry } from '$lib/three/surfaces';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -70,7 +70,7 @@
 			const geo = new THREE.BufferGeometry();
 			geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
 			geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-			const mat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false });
+			const mat = streakMaterial(0.95);
 			const lines = new THREE.LineSegments(geo, mat);
 			lines.renderOrder = 4;
 			lines.frustumCulled = false;
@@ -111,8 +111,8 @@
 		const v = new Float32Array(3);
 		const a = new THREE.Vector3();
 		const b = new THREE.Vector3();
-		const gold = new THREE.Color(0xf2c66f);
-		const teal = new THREE.Color(0x5fd6cf);
+		const gold = color(0xf2c66f);
+		const teal = color(0x5fd6cf);
 
 		let current: Mode = mode;
 		const zeroMarks: THREE_NS.Object3D[] = [];

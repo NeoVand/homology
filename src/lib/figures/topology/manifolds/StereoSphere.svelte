@@ -4,7 +4,7 @@
 	// lower half ends up inside the unit circle, the upper half outside, and the
 	// equator does not move. Drag the point P, or play the opening.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { glowPoint, glowTube } from '$lib/three/materials';
+	import { glowPoint, glowTube, color } from '$lib/three/materials';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
@@ -61,7 +61,7 @@
 		for (let i = 0; i < 12; i++) seg(polar(1, (i * Math.PI) / 6), polar(REACH, (i * Math.PI) / 6));
 		const floorGeo = new THREE.BufferGeometry();
 		floorGeo.setAttribute('position', new THREE.Float32BufferAttribute(lines, 3));
-		const floorMat = new THREE.LineBasicMaterial({ color: 0xebe5d5, transparent: true, opacity: 0.16, depthWrite: false });
+		const floorMat = new THREE.LineBasicMaterial({ color: color(0xebe5d5), transparent: true, opacity: 0.16, depthWrite: false });
 		scene.add(new THREE.LineSegments(floorGeo, floorMat));
 		const equator = Array.from({ length: 96 }, (_, i) => new THREE.Vector3(R * Math.cos((i * Math.PI) / 48), 0, R * Math.sin((i * Math.PI) / 48)));
 		scene.add(glowTube(new THREE.CatmullRomCurve3(equator, true), { color: 'blue', closed: true, radius: 0.014, segments: 240 }));

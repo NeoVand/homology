@@ -3,6 +3,7 @@
 	// chord (a new letter), turns one piece over, glues it back along an old
 	// letter, and redraws the result as a regular polygon. One move turns abab⁻¹,
 	// the Klein bottle, into two cross-caps; four moves prove Dyck’s theorem.
+	import { both } from '$lib/theme';
 	import { onDestroy, untrack } from 'svelte';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
@@ -189,7 +190,7 @@
 	const X = (p: P): P => [VW / 2 + fit.s * (p[0] - fit.cx), VH / 2 - fit.s * (p[1] - fit.cy)];
 	const poly = (pts: P[]) => pts.map((p) => X(p).map((v) => v.toFixed(1)).join(',')).join(' ');
 
-	const COLOURS: Record<string, string> = { a: '#f2d08f', b: '#5fd6cf', c: '#a493ff', d: '#74a9ff', e: '#f28db6', f: '#84d9a2', g: '#f4b55f' };
+	const COLOURS: Record<string, string> = { a: both('#f2d08f'), b: both('#5fd6cf'), c: both('#a493ff'), d: both('#74a9ff'), e: both('#f28db6'), f: both('#84d9a2'), g: both('#f4b55f') };
 	interface Drawn {
 		id: string;
 		a: P;

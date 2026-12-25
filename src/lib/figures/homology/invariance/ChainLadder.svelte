@@ -2,6 +2,7 @@
 	// Figure 3.5.2 — a chain map is a ladder. Above, the two chain complexes and the
 	// rungs f_#; a chosen square shows its two routes. Below, one simplex is actually
 	// sent along both, and the two routes arrive at the same chain.
+	import { both } from '$lib/theme';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
@@ -83,7 +84,7 @@
 	const k = $derived(Math.min(1.4, Math.max(1, (0.9 * 480) / (width || 480))));
 
 	// ── the picture: a simplex, and where it lands in the triangle L ──
-	const tone = ['#74a9ff', '#a493ff', '#5fd6cf'];
+	const tone = [both('#74a9ff'), both('#a493ff'), both('#5fd6cf')];
 	const home = (n: number): Pt[] => (n === 2 ? [[26, 64], [104, 64]] : [[26, 100], [108, 100], [67, 28]]);
 	const L: Pt[] = [[186, 100], [274, 100], [230, 24]];
 	const pts = (a: Pt[]) => a.map((p) => p.join(',')).join(' ');

@@ -7,7 +7,7 @@
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { num, t } from '$lib/i18n';
 	import { tex } from '$lib/katex/render';
-	import { color, dotTexture, faceMaterial, glassMesh, glowPoint, glowTube } from '$lib/three/materials';
+	import { color, dotTexture, faceMaterial, glassMesh, glowPoint, glowTube, glowBlending } from '$lib/three/materials';
 	import { shelf } from '$lib/three/shelf';
 	import { curveOf, flatCircle, sphere, surfaceGeometry } from '$lib/three/surfaces';
 
@@ -61,7 +61,7 @@
 		// ── one void, inside a sphere
 		const R = 1.12;
 		const glow = new THREE.Sprite(
-			new THREE.SpriteMaterial({ map: dotTexture(), color: color('rose'), transparent: true, opacity: 0.62, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending })
+			new THREE.SpriteMaterial({ map: dotTexture(), color: color('rose'), transparent: true, opacity: 0.62, depthWrite: false, depthTest: false, blending: glowBlending() })
 		);
 		glow.scale.setScalar(2.5);
 		glow.renderOrder = 1;

@@ -2,7 +2,7 @@
 // fence's co-orientation (the direction in which crossing it counts +1), and
 // rose patches where two bands cross.
 import * as THREE from 'three';
-import { color, shaderColor, type PaletteName } from '$lib/three/materials';
+import { color, shaderColor, type PaletteName, dayDefine } from '$lib/three/materials';
 import { surfaceNormal, torus, type SurfaceFn } from '$lib/three/surfaces';
 
 export type UV = [number, number];
@@ -56,12 +56,16 @@ const bandFragment = /* glsl */ `
 		float front = mix(0.28, 1.0, smoothstep(-0.15, 0.2, dot(N, V)));
 		float a = uOpacity * clamp(0.46 + 0.5 * rim + 0.55 * chev, 0.0, 1.0) * front;
 		vec3 col = uColor * (0.78 + 0.45 * rim) + vec3(1.0, 0.97, 0.9) * 0.55 * chev;
+		#ifdef DAY
+		col = uColor * (0.95 + 0.1 * rim) * (1.0 - 0.35 * chev);
+		#endif
 		gl_FragColor = vec4(col, a);
 	}
 `;
 
 export function bandMaterial(c: PaletteName | number | string, o: { opacity?: number; along?: number; anim?: number; chevrons?: boolean } = {}) {
 	return new THREE.ShaderMaterial({
+		defines: dayDefine(),
 		vertexShader: bandVertex,
 		fragmentShader: bandFragment,
 		uniforms: {

@@ -2,6 +2,7 @@
 	// The homology machine in four stages: a complex (a square cut into two triangles, its sides glued),
 	// its boundary matrices, their normal forms, and the homology groups read off from them. Everything
 	// shown is computed from the gluing the reader chooses.
+	import { both } from '$lib/theme';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
@@ -85,7 +86,7 @@
 		};
 	}
 	const corners = $derived([sq.S, sq.T, sq.R, sq.Q]);
-	const vcol = ['url(#vertex-fill)', '#8fa7d8'];
+	const vcol = ['url(#vertex-fill)', both('#8fa7d8')];
 
 	// stages 2 and 3
 	const cell = 34;

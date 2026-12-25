@@ -7,7 +7,7 @@
 	// it and zoom in.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
-	import { glowPoint, glowTube } from '$lib/three/materials';
+	import { glowPoint, glowTube, glowBlending, dayDefine } from '$lib/three/materials';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Stepper from '$lib/components/ui/Stepper.svelte';
@@ -238,12 +238,19 @@
 		const hlMats: InstanceType<typeof THREE.ShaderMaterial>[] = [];
 		const hlMat = () => {
 			const m = new THREE.ShaderMaterial({
+				defines: dayDefine(),
 				uniforms: { uC: { value: new THREE.Vector3() }, uR: { value: 0.4 } },
 				vertexShader: /* glsl */ `varying vec3 vP; void main(){ vec4 wp = modelMatrix*vec4(position,1.0); vP = wp.xyz; gl_Position = projectionMatrix*viewMatrix*wp; }`,
-				fragmentShader: /* glsl */ `uniform vec3 uC; uniform float uR; varying vec3 vP; void main(){ float d = distance(vP, uC); if (d > uR) discard; float a = 0.34 * (1.0 - smoothstep(uR * 0.75, uR, d)) + 0.1; gl_FragColor = vec4(vec3(0.62, 0.55, 1.0) * a, a); }`,
+				fragmentShader: /* glsl */ `uniform vec3 uC; uniform float uR; varying vec3 vP; void main(){ float d = distance(vP, uC); if (d > uR) discard; float a = 0.34 * (1.0 - smoothstep(uR * 0.75, uR, d)) + 0.1; 
+#ifdef DAY
+gl_FragColor = vec4(0.43, 0.33, 0.9, a);
+#else
+gl_FragColor = vec4(vec3(0.62, 0.55, 1.0) * a, a);
+#endif
+}`,
 				transparent: true,
 				depthWrite: false,
-				blending: THREE.AdditiveBlending,
+				blending: glowBlending(),
 				side: THREE.DoubleSide,
 				polygonOffset: true,
 				polygonOffsetFactor: -2,
@@ -298,11 +305,18 @@
 		const probe = new THREE.Mesh(
 			new THREE.SphereGeometry(1, 48, 24),
 			new THREE.ShaderMaterial({
+				defines: dayDefine(),
 				vertexShader: /* glsl */ `varying vec3 vN; varying vec3 vP; void main(){ vec4 wp = modelMatrix*vec4(position,1.0); vP = wp.xyz; vN = normalize(mat3(modelMatrix)*normal); gl_Position = projectionMatrix*viewMatrix*wp; }`,
-				fragmentShader: /* glsl */ `varying vec3 vN; varying vec3 vP; void main(){ vec3 V = normalize(cameraPosition - vP); float f = pow(1.0 - abs(dot(normalize(vN), V)), 2.5); float a = 0.05 + 0.75 * f; gl_FragColor = vec4(vec3(0.8, 0.88, 1.0) * a, a); }`,
+				fragmentShader: /* glsl */ `varying vec3 vN; varying vec3 vP; void main(){ vec3 V = normalize(cameraPosition - vP); float f = pow(1.0 - abs(dot(normalize(vN), V)), 2.5); float a = 0.05 + 0.75 * f; 
+#ifdef DAY
+gl_FragColor = vec4(0.2, 0.32, 0.66, 0.8 * a);
+#else
+gl_FragColor = vec4(vec3(0.8, 0.88, 1.0) * a, a);
+#endif
+}`,
 				transparent: true,
 				depthWrite: false,
-				blending: THREE.AdditiveBlending
+				blending: glowBlending()
 			})
 		);
 		probe.renderOrder = 9;

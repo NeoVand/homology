@@ -354,7 +354,7 @@
 		width: 0.85rem;
 		height: 0.85rem;
 		border-radius: 50%;
-		background: radial-gradient(circle at 35% 35%, #fffaf0, #f2d08f 55%, #a5803f);
+		background: radial-gradient(circle at 35% 35%, var(--day, #ffefc9) var(--night, #fffaf0), var(--day, #cd9430) var(--night, #f2d08f) 55%, var(--day, #85580b) var(--night, #a5803f));
 		box-shadow: 0 0 10px rgba(242, 205, 135, 0.6);
 	}
 	.cell.added {
@@ -362,7 +362,7 @@
 		border-color: rgba(164, 147, 255, 0.6);
 	}
 	.cell.added .dot {
-		background: radial-gradient(circle at 35% 35%, #f3f0ff, #a493ff 60%, #6b5cc4);
+		background: radial-gradient(circle at 35% 35%, #f3f0ff, var(--day, #7a67ea) var(--night, #a493ff) 60%, var(--day, #4a37b0) var(--night, #6b5cc4));
 		box-shadow: 0 0 10px rgba(164, 147, 255, 0.7);
 	}
 	.cell.culprit {
@@ -517,7 +517,7 @@
 		width: 1.55rem;
 		height: 1.55rem;
 		border-radius: 50%;
-		background: radial-gradient(circle at 35% 35%, #fffaf0, #f2d08f 55%, #a5803f);
+		background: radial-gradient(circle at 35% 35%, var(--day, #ffefc9) var(--night, #fffaf0), var(--day, #cd9430) var(--night, #f2d08f) 55%, var(--day, #85580b) var(--night, #a5803f));
 		color: #120d05;
 		font-family: var(--font-ui);
 		font-size: 0.8rem;

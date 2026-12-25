@@ -4,7 +4,7 @@
 	// ship crosses them without noticing.
 	import { t } from '$lib/i18n';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { glowPoint } from '$lib/three/materials';
+	import { glowPoint, color } from '$lib/three/materials';
 	import { presets, edgeSpecs, rp2Place, rp2Stages } from './morphs';
 	import { doubleCurveOf } from './immersions';
 	import { ParamSheet, layeredSheetMesh, CurveLines, type P3 } from './sheet';
@@ -38,14 +38,14 @@
 		shape.setAttribute('position', new THREE.Float32BufferAttribute(xy.flatMap((c, i) => (i % 2 ? [c, 0] : [c])), 3));
 		shape.addGroup(0, 6, 0);
 		shape.addGroup(6, 3, 1);
-		const paint = (color: number, k: number) =>
-			new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4 * k, polygonOffsetUnits: -40 * k });
+		const paint = (hue: number, k: number) =>
+			new THREE.MeshBasicMaterial({ color: color(hue), side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4 * k, polygonOffsetUnits: -40 * k });
 		const craft = new THREE.Mesh(shape, [paint(0xfbf6e8, 1), paint(0xf0588f, 2)]);
 		craft.matrixAutoUpdate = false;
 		craft.frustumCulled = false;
 		// the same ship once more, faintly, over everything: so that it is never lost behind a wall
-		const ghostMat = (color: number) =>
-			new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity: 0.42, depthTest: false, depthWrite: false });
+		const ghostMat = (hue: number) =>
+			new THREE.MeshBasicMaterial({ color: color(hue), side: THREE.DoubleSide, transparent: true, opacity: 0.42, depthTest: false, depthWrite: false });
 		const ghost = new THREE.Mesh(shape, [ghostMat(0xfbf6e8), ghostMat(0xf0588f)]);
 		ghost.matrixAutoUpdate = false;
 		ghost.frustumCulled = false;

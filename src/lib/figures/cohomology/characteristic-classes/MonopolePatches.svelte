@@ -13,7 +13,7 @@
 	import Slider from '$lib/components/ui/Slider.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glassMesh, glowPoint, glowTube } from '$lib/three/materials';
+	import { glassMesh, glowPoint, glowTube, color } from '$lib/three/materials';
 	import { surfaceGeometry, type SurfaceFn } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import { num, t } from '$lib/i18n';
@@ -80,7 +80,7 @@
 			}
 		}
 		const cone = (at: THREE_NS.Vector3, dir: THREE_NS.Vector3, r: number, h: number, c: number) => {
-			const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 14), new THREE.MeshBasicMaterial({ color: c }));
+			const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 14), new THREE.MeshBasicMaterial({ color: color(c) }));
 			m.position.copy(at);
 			m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
 			return m;

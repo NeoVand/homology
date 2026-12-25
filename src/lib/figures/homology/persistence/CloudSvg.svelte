@@ -2,6 +2,7 @@
 	// A small point set drawn in SVG: the union of balls (one translucent fill, so
 	// overlaps do not darken), a simplicial complex, highlights, labels, and
 	// optionally draggable points.
+	import { both } from '$lib/theme';
 	import type { Snippet } from 'svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import { num, t } from '$lib/i18n';
@@ -26,9 +27,9 @@
 		ring = [],
 		ringColor = 'var(--teal)',
 		ghost = [],
-		ballFill = 'rgba(116, 150, 255, 0.13)',
-		ballEdge = 'rgba(170, 190, 255, 0.38)',
-		triFill = 'rgba(140, 150, 255, 0.26)',
+		ballFill = both('rgba(116, 150, 255, 0.13)'),
+		ballEdge = both('rgba(170, 190, 255, 0.38)'),
+		triFill = both('rgba(140, 150, 255, 0.26)'),
 		pointRadius = 5,
 		labelSize = 16,
 		clip = false,

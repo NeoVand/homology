@@ -5,7 +5,7 @@
 	// its own mirror image. Two laps undo the flip. Play the walk, or take the
 	// creature and drag it along the band yourself.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { glowTube } from '$lib/three/materials';
+	import { glowTube, color } from '$lib/three/materials';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
@@ -73,7 +73,7 @@
 			for (const [x, y] of F.slice(1)) sh.lineTo(x, y);
 			sh.closePath();
 			const mat = (c: number) =>
-				new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity, side: THREE.DoubleSide, depthTest: false, depthWrite: false });
+				new THREE.MeshBasicMaterial({ color: color(c), transparent: true, opacity, side: THREE.DoubleSide, depthTest: false, depthWrite: false });
 			const f = new THREE.Mesh(new THREE.ShapeGeometry(sh), mat(colF));
 			f.renderOrder = 20;
 			g.add(f);

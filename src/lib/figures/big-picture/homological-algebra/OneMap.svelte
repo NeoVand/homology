@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Figure: the single map behind ⊗, Tor, Hom and Ext of ℤ/d with G: "multiply by d" on G.
 	// Its kernel is Tor(ℤ/d, G) and also Hom(ℤ/d, G); its cokernel G/dG is ℤ/d ⊗ G and also Ext(ℤ/d, G).
+	import { both } from '$lib/theme';
 	import { t, num, isolateMath } from '$lib/i18n';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import { fitLabel } from '$lib/components/svg/fit';
@@ -31,7 +32,7 @@
 	const XC = $derived((c: number) => cx + (c - (g - 1) / 2) * Math.min(narrow ? 44 : 62, (W - 110) / g));
 
 	// one colour per class of G/dG; class 0 is the image, teal like every image and boundary in the book
-	const hues = ['#5fd6cf', '#a493ff', '#74a9ff', '#f4b55f', '#84d9a2', '#e7a1f0', '#c9d36a', '#8fb8c9'];
+	const hues = [both('#5fd6cf'), both('#a493ff'), both('#74a9ff'), both('#f4b55f'), both('#84d9a2'), both('#e7a1f0'), both('#c9d36a'), both('#8fb8c9')];
 	const hue = (y: number) => hues[(((y % g) + g) % g) % hues.length];
 
 	$effect(() => {

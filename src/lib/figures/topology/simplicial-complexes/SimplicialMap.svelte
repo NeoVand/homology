@@ -2,6 +2,7 @@
 	// Figure: simplicial maps. Vertices are sent to vertices, and every simplex is
 	// carried along (straight lines go to straight lines). Two examples: a hexagon
 	// wrapping twice around a triangle, and a triangle collapsing onto an edge.
+	import { both } from '$lib/theme';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
@@ -18,7 +19,7 @@
 	const nk = $derived(narrow ? 1.6 : 1); // vertex numbers
 	let s = $state(0); // how far the source has travelled towards its image
 
-	const colours = ['#f2d08f', '#5fd6cf', '#a493ff'];
+	const colours = [both('#f2d08f'), both('#5fd6cf'), both('#a493ff')];
 	const C: P = [320, 198];
 	const polar = (r: number, deg: number): P => [C[0] + r * Math.cos((deg * Math.PI) / 180), C[1] - r * Math.sin((deg * Math.PI) / 180)];
 	// target triangle a0, a1, a2

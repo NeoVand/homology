@@ -2,6 +2,7 @@
 	// One panel of the Hodge figure: a planar complex with an edge flow drawn as
 	// arrows (thickness ∝ size), optional vertex shading (a potential: brighter is
 	// higher) and triangle shading (a circulation).
+	import { both } from '$lib/theme';
 	import { t, num } from '$lib/i18n';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
@@ -13,7 +14,7 @@
 		pos,
 		flow,
 		scale = 1,
-		color = '#f2d08f',
+		color = both('#f2d08f'),
 		potential,
 		circulation,
 		sign = '',
@@ -74,7 +75,7 @@
 	function potColor(x: number) {
 		const u = (x / potMax + 1) / 2;
 		const mix = (a: number, b: number) => Math.round(a + (b - a) * u);
-		return `rgb(${mix(38, 170)}, ${mix(62, 250)}, ${mix(120, 240)})`;
+		return both(`rgb(${mix(38, 170)}, ${mix(62, 250)}, ${mix(120, 240)})`, `rgb(${mix(186, 6)}, ${mix(206, 118)}, ${mix(240, 122)})`);
 	}
 </script>
 

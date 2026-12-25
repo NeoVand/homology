@@ -426,7 +426,7 @@
 	.cell.on .lamp {
 		width: 62%;
 		height: 62%;
-		background: radial-gradient(circle at 40% 35%, #fffaf0, #f6d690 45%, #c99a4a 80%);
+		background: radial-gradient(circle at 40% 35%, var(--day, #fff3cf) var(--night, #fffaf0), var(--day, #eeb646) var(--night, #f6d690) 45%, var(--day, #b67c14) var(--night, #c99a4a) 80%);
 		box-shadow: 0 0 16px rgba(255, 214, 140, 0.8);
 	}
 	.cell.flash {

@@ -5,6 +5,7 @@
 	// colour or all different). Using more than one colour is possible for the
 	// trefoil but never for the unknot, however it is drawn: a first proof that
 	// knots exist, by linear algebra over ℤ/p.
+	import { both } from '$lib/theme';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
@@ -66,7 +67,7 @@
 		}
 	}
 
-	const palette = ['#f4d79c', '#5fd6cf', '#a493ff', '#f28db6', '#74a9ff', '#84d9a2', '#f4b55f'];
+	const palette = [both('#f4d79c'), both('#5fd6cf'), both('#a493ff'), both('#f28db6'), both('#74a9ff'), both('#84d9a2'), both('#f4b55f')];
 	const W = 560;
 	const H = 380;
 	const fit = $derived.by(() => {

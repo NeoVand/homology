@@ -7,7 +7,7 @@
 	// The picture is turned so that θ = π, where a large wobble folds the graph back,
 	// faces the reader. The state `phiDeg` is the place of y in the picture.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { glassMesh, glowTube, glowPoint, disposeTree } from '$lib/three/materials';
+	import { glassMesh, glowTube, glowPoint, disposeTree, color } from '$lib/three/materials';
 	import { cylinder, surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import Slider from '$lib/components/ui/Slider.svelte';
@@ -85,7 +85,7 @@
 		scene.add(runner, shadow);
 		const drop = new THREE.Line(
 			new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
-			new THREE.LineBasicMaterial({ color: 0xf2d08f, transparent: true, opacity: 0.35 })
+			new THREE.LineBasicMaterial({ color: color(0xf2d08f), transparent: true, opacity: 0.35 })
 		);
 		scene.add(drop);
 		label([-R - 0.62, Y0 + 0.62 * H, 0], t('graph of f', 'نمودار f'), { className: 'gold small' });

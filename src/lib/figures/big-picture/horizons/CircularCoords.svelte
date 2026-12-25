@@ -5,6 +5,7 @@
 	// cocycle ᾱ = α + δf, and θ = f mod 1 is an angle for every data point.
 	// The smoothing slider shows α + s·δf and θ = s·f mod 1 for s from 0 to 1:
 	// the jump, all of it on the fence at first, spreads round the whole loop.
+	import { both } from '$lib/theme';
 	import { isFa, num, t } from '$lib/i18n';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
@@ -45,7 +46,7 @@
 	const C = 170;
 	const X = (x: number) => C + x * S;
 	const Y = (y: number) => C - y * S;
-	const hue = (h: number) => `hsl(${Math.round(360 * h)}, 78%, 66%)`;
+	const hue = (h: number) => both(`hsl(${Math.round(360 * h)}, 78%, 66%)`);
 	const trueAngle = (p: [number, number]) => (Math.atan2(p[1], p[0]) / (2 * Math.PI) + 1) % 1;
 </script>
 

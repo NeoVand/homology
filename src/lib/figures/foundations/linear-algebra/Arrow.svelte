@@ -1,5 +1,6 @@
 <script lang="ts">
 	// A glowing vector arrow from `from` to `to` (world coordinates).
+	import { both } from '$lib/theme';
 	import { headPoints, shaftEnd } from './arrow';
 	import type { V2, View } from './geom';
 
@@ -7,7 +8,7 @@
 		view,
 		from = [0, 0],
 		to,
-		color = '#a493ff',
+		color = both('#a493ff'),
 		width = 3,
 		head = 12,
 		glow = true,

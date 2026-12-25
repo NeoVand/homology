@@ -4,6 +4,7 @@
 	// fundamental domain) owns exactly one point of each colour, and the number
 	// of colours is |det(v w)|. The quotient group is computed by the Smith
 	// normal form, and drawn beside the lattice with one dot for each coset.
+	import { both } from '$lib/theme';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
@@ -135,7 +136,7 @@
 			const uy = len ? Y(P) / len : -1;
 			return { name, P, col, mk, len, tx: ux * (len - 11), ty: uy * (len - 11), lx: X(P) - uy * out * 20 + ux * 5, ly: Y(P) + ux * out * 20 + uy * 5 };
 		};
-		return [make('v', v, '#f2d08f', 'gold', side), make('w', w, '#5fd6cf', 'teal', -side)].sort((a, b) => b.len - a.len);
+		return [make('v', v, both('#f2d08f'), 'gold', side), make('w', w, both('#5fd6cf'), 'teal', -side)].sort((a, b) => b.len - a.len);
 	});
 
 	// The quotient, with one dot per coset: a ring when it is cyclic, otherwise a

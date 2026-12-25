@@ -3,6 +3,7 @@
 	// across each edge, a dual face around each vertex. Point at anything to see
 	// its partner; the timeline fades from one decomposition to the other, and
 	// the pointer picks cells in whichever is in front.
+	import { both } from '$lib/theme';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
@@ -145,7 +146,7 @@
 	});
 	const primalOp = $derived(1 - 0.78 * fade);
 	const dualOp = $derived(0.18 + 0.82 * fade);
-	const hue = (v: number) => ['rgba(164,147,255,0.16)', 'rgba(116,169,255,0.14)', 'rgba(242,141,182,0.12)'][v % 3];
+	const hue = (v: number) => [both('rgba(164,147,255,0.16)'), both('rgba(116,169,255,0.14)'), both('rgba(242,141,182,0.12)')][v % 3];
 </script>
 
 <div class="dc">

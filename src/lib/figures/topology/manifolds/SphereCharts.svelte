@@ -4,7 +4,7 @@
 	// on its flat map. Where two charts overlap, the transition map converts one
 	// set of coordinates into the other.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { glowPoint, glowTube } from '$lib/three/materials';
+	import { glowPoint, glowTube, color, glowBlending, dayDefine } from '$lib/three/materials';
 	import { sphere, surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import { isFa, num, t } from '$lib/i18n';
@@ -61,12 +61,19 @@
 		const capGeo = new THREE.SphereGeometry(SR * 1.008, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2);
 		const capMat = (hex: string) =>
 			new THREE.ShaderMaterial({
-				uniforms: { uColor: { value: new THREE.Color(hex) } },
+				defines: dayDefine(),
+				uniforms: { uColor: { value: color(hex) } },
 				vertexShader: /* glsl */ `varying vec3 vN; varying vec3 vP; void main(){ vec4 wp = modelMatrix*vec4(position,1.0); vP = wp.xyz; vN = normalize(mat3(modelMatrix)*normal); gl_Position = projectionMatrix*viewMatrix*wp; }`,
-				fragmentShader: /* glsl */ `uniform vec3 uColor; varying vec3 vN; varying vec3 vP; void main(){ vec3 V = normalize(cameraPosition - vP); float f = pow(1.0 - abs(dot(normalize(vN), V)), 2.0); float a = 0.07 + 0.2 * f; gl_FragColor = vec4(uColor * a, a); }`,
+				fragmentShader: /* glsl */ `uniform vec3 uColor; varying vec3 vN; varying vec3 vP; void main(){ vec3 V = normalize(cameraPosition - vP); float f = pow(1.0 - abs(dot(normalize(vN), V)), 2.0); float a = 0.07 + 0.2 * f; 
+#ifdef DAY
+gl_FragColor = vec4(sqrt(uColor), 1.6 * a);
+#else
+gl_FragColor = vec4(uColor * a, a);
+#endif
+}`,
 				transparent: true,
 				depthWrite: false,
-				blending: THREE.AdditiveBlending,
+				blending: glowBlending(),
 				side: THREE.DoubleSide
 			});
 		const axisVec = (c: Chart) => {
@@ -96,13 +103,13 @@
 		const flat = new THREE.Group();
 		const disk = new THREE.Mesh(
 			new THREE.CircleGeometry(SR, 72),
-			new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide })
+			new THREE.MeshBasicMaterial({ color: color(0xffffff), transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide })
 		);
 		disk.rotation.x = -Math.PI / 2;
 		flat.add(disk);
 		scene.add(flat);
 		// the chart's own grid (latitudes and longitudes seen from above the plane)
-		const gridMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.45, depthWrite: false });
+		const gridMat = new THREE.LineBasicMaterial({ color: color(0xffffff), transparent: true, opacity: 0.45, depthWrite: false });
 		let gridLines: InstanceType<typeof THREE.LineSegments> | null = null;
 		let gridFor = '';
 		const axisDir: Record<string, V3> = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] };
@@ -137,11 +144,11 @@
 			g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
 			gridLines = new THREE.LineSegments(g, gridMat);
 			gridLines.renderOrder = 4;
-			gridMat.color.set(c.color);
+			gridMat.color.copy(color(c.color));
 			scene.add(gridLines);
 		}
 		const lineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
-		const line = new THREE.Line(lineGeo, new THREE.LineDashedMaterial({ color: 0xffffff, dashSize: 0.06, gapSize: 0.05, transparent: true, opacity: 0.8 }));
+		const line = new THREE.Line(lineGeo, new THREE.LineDashedMaterial({ color: color(0xffffff), dashSize: 0.06, gapSize: 0.05, transparent: true, opacity: 0.8 }));
 		scene.add(line);
 		const dot = glowPoint([0, 0, 0], { color: 'gold', size: 0.07 });
 		const shadow = glowPoint([0, 0, 0], { color: 'ivory', size: 0.045 });
@@ -158,11 +165,11 @@
 				dot.position.copy(P).multiplyScalar(1.012);
 				N.copy(axisVec(a));
 				flat.quaternion.setFromUnitVectors(up, N);
-				(disk.material as InstanceType<typeof THREE.MeshBasicMaterial>).color.set(a.color);
+				(disk.material as InstanceType<typeof THREE.MeshBasicMaterial>).color.copy(color(a.color));
 				buildGrid(a);
 				const foot = P.clone().addScaledVector(N, -P.dot(N));
 				shadow.position.copy(foot);
-				(shadow.children[1] as InstanceType<typeof THREE.Sprite>).material.color.set(a.color);
+				(shadow.children[1] as InstanceType<typeof THREE.Sprite>).material.color.copy(color(a.color));
 				lineGeo.setFromPoints([P, foot]);
 				line.computeLineDistances();
 				ctx.invalidate();

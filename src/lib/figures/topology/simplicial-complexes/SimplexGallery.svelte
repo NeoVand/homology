@@ -8,7 +8,7 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { iridescent, disposeTree, setGlowColor } from '$lib/three/materials';
+	import { iridescent, disposeTree, setGlowColor, color, glowBlending, washColor } from '$lib/three/materials';
 	import { tex } from '$lib/katex/render';
 	import { isFa, num, t } from '$lib/i18n';
 	import PascalTriangle from './PascalTriangle.svelte';
@@ -120,12 +120,12 @@
 				const ov = new THREE.Mesh(
 					g,
 					new THREE.MeshBasicMaterial({
-						color: 0xf2d08f,
+						color: washColor(0xf2d08f),
 						transparent: true,
 						opacity: 0,
 						side: THREE.DoubleSide,
 						depthWrite: false,
-						blending: THREE.AdditiveBlending
+						blending: glowBlending()
 					})
 				);
 				ov.renderOrder = 3;

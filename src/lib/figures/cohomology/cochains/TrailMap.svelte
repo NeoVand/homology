@@ -4,6 +4,7 @@
 	// up or down and the mountain changes under it. The terrain view lifts every
 	// contour to its own height. Flip a trail's arrow to see orientation at work,
 	// and check that the climbs round every loop add up to 0.
+	import { both } from '$lib/theme';
 	import { onMount, untrack } from 'svelte';
 	import { t as say } from '$lib/i18n';
 	import Svg from '$lib/components/svg/Svg.svelte';
@@ -126,11 +127,22 @@
 		[43, 43, 88],
 		[116, 92, 62]
 	];
+	const stopsByDay = [
+		[14, 118, 146],
+		[104, 80, 216],
+		[186, 128, 20]
+	];
+	const soilByDay = [
+		[214, 233, 238],
+		[224, 219, 243],
+		[246, 226, 184]
+	];
 	function ramp(h: number, S: number[][], dim = 1) {
 		const u = Math.max(0, Math.min(1, (h - lo) / (hi - lo)));
 		const s = u < 0.5 ? 0 : 1;
 		const k = u < 0.5 ? u * 2 : (u - 0.5) * 2;
-		return `rgb(${S[s].map((a, i) => Math.round((a + (S[s + 1][i] - a) * k) * dim)).join(',')})`;
+		const at = (S: number[][], dim: number) => `rgb(${S[s].map((a, i) => Math.round((a + (S[s + 1][i] - a) * k) * dim)).join(',')})`;
+		return both(at(S, dim), at(S === soil ? soilByDay : stopsByDay, 0.6 + 0.4 * dim));
 	}
 
 	let dragStart: number | null = null;

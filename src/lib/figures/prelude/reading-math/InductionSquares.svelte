@@ -2,6 +2,7 @@
 	// 1 + 3 + 5 + … + (2n − 1) = n²: each odd number is an L-shaped layer
 	// that turns an n × n square into an (n+1) × (n+1) square. The square on the
 	// diagonal of each layer carries the number of squares in that layer.
+	import { both } from '$lib/theme';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Stepper from '$lib/components/ui/Stepper.svelte';
@@ -11,7 +12,7 @@
 	import { prefersReducedMotion } from 'svelte/motion';
 
 	let n = $state(4);
-	const colors = ['#f2d08f', '#5fd6cf', '#a493ff', '#f28db6', '#74a9ff', '#84d9a2', '#f4b55f', '#ff9e8a'];
+	const colors = [both('#f2d08f'), both('#5fd6cf'), both('#a493ff'), both('#f28db6'), both('#74a9ff'), both('#84d9a2'), both('#f4b55f'), both('#ff9e8a')];
 	// cells shrink once the square would outgrow the canvas
 	const cell = $derived(232 / Math.max(n, 4));
 	const off = $derived((280 - n * cell) / 2);

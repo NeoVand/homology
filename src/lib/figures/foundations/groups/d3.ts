@@ -9,6 +9,7 @@
 //
 // Composition follows the book's convention for functions: g∘h ("g after h")
 // means "first do h, then do g", so (g∘h)[i] = g[h[i]].
+import { both } from '$lib/theme';
 import { t } from '$lib/i18n';
 
 export type Perm = readonly [number, number, number];
@@ -33,12 +34,12 @@ export interface D3Element {
 }
 
 export const D3: D3Element[] = [
-	{ id: 0, key: 'e', tex: 'e', label: 'e', perm: [0, 1, 2], kind: 'rotation', angle: 0, color: '#ebe5d5', get words() { return t('do nothing', 'هیچ کاری نکن'); } },
-	{ id: 1, key: 'r', tex: 'r', label: 'r', perm: [1, 2, 0], kind: 'rotation', angle: 120, color: '#f2d08f', get words() { return t('rotate 120° anticlockwise', 'چرخش ۱۲۰ درجه، پادساعتگرد'); } },
-	{ id: 2, key: 'r2', tex: 'r^2', label: 'r²', perm: [2, 0, 1], kind: 'rotation', angle: 240, color: '#f4b55f', get words() { return t('rotate 240° anticlockwise', 'چرخش ۲۴۰ درجه، پادساعتگرد'); } },
-	{ id: 3, key: 'f1', tex: 'f_1', label: 'f₁', perm: [0, 2, 1], kind: 'flip', angle: 90, color: '#5fd6cf', get words() { return t('flip in the vertical axis', 'پشت‌ورو کردن نسبت به محور قائم'); } },
-	{ id: 4, key: 'f2', tex: 'f_2', label: 'f₂', perm: [2, 1, 0], kind: 'flip', angle: 210, color: '#a493ff', get words() { return t('flip in the axis through the bottom-left corner', 'پشت‌ورو کردن نسبت به محورِ گوشهٔ پایین‌چپ'); } },
-	{ id: 5, key: 'f3', tex: 'f_3', label: 'f₃', perm: [1, 0, 2], kind: 'flip', angle: 330, color: '#f28db6', get words() { return t('flip in the axis through the bottom-right corner', 'پشت‌ورو کردن نسبت به محورِ گوشهٔ پایین‌راست'); } }
+	{ id: 0, key: 'e', tex: 'e', label: 'e', perm: [0, 1, 2], kind: 'rotation', angle: 0, color: both('#ebe5d5'), get words() { return t('do nothing', 'هیچ کاری نکن'); } },
+	{ id: 1, key: 'r', tex: 'r', label: 'r', perm: [1, 2, 0], kind: 'rotation', angle: 120, color: both('#f2d08f'), get words() { return t('rotate 120° anticlockwise', 'چرخش ۱۲۰ درجه، پادساعتگرد'); } },
+	{ id: 2, key: 'r2', tex: 'r^2', label: 'r²', perm: [2, 0, 1], kind: 'rotation', angle: 240, color: both('#f4b55f'), get words() { return t('rotate 240° anticlockwise', 'چرخش ۲۴۰ درجه، پادساعتگرد'); } },
+	{ id: 3, key: 'f1', tex: 'f_1', label: 'f₁', perm: [0, 2, 1], kind: 'flip', angle: 90, color: both('#5fd6cf'), get words() { return t('flip in the vertical axis', 'پشت‌ورو کردن نسبت به محور قائم'); } },
+	{ id: 4, key: 'f2', tex: 'f_2', label: 'f₂', perm: [2, 1, 0], kind: 'flip', angle: 210, color: both('#a493ff'), get words() { return t('flip in the axis through the bottom-left corner', 'پشت‌ورو کردن نسبت به محورِ گوشهٔ پایین‌چپ'); } },
+	{ id: 5, key: 'f3', tex: 'f_3', label: 'f₃', perm: [1, 0, 2], kind: 'flip', angle: 330, color: both('#f28db6'), get words() { return t('flip in the axis through the bottom-right corner', 'پشت‌ورو کردن نسبت به محورِ گوشهٔ پایین‌راست'); } }
 ];
 
 export const byKey = Object.fromEntries(D3.map((g) => [g.key, g])) as Record<D3Key, D3Element>;

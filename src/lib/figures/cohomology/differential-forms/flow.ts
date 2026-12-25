@@ -4,10 +4,11 @@
 //    is the Forssell–Cohen animation trick), tinted by speed, curl or
 //    divergence, with optional level lines of a potential;
 //  • a few hundred glowing particles with fading trails, advected on the CPU.
+import { theme } from '$lib/theme';
 import * as THREE from 'three';
 import { FIELD_GLSL, type FieldPreset } from './fields';
 import type { Vec2 } from './calc';
-import { shaderColor } from '$lib/three/materials';
+import { shaderColor, glowBlending, dayDefine } from '$lib/three/materials';
 
 export const OVERLAY = { flow: 0, curl: 1, div: 2, potential: 3 } as const;
 
@@ -74,16 +75,30 @@ const frag = /* glsl */ `
 			base = mix(vec3(0.36, 0.40, 0.58), c > 0.0 ? pos : neg, clamp(abs(c) * 1.15, 0.0, 1.0));
 		} else if (uOverlay == 2) {
 			float d = tanh(divF(p) * 0.6);
+			#ifdef DAY
+			vec3 pos = vec3(0.96, 0.62, 0.14);
+			#else
 			vec3 pos = vec3(1.0, 0.80, 0.45);    // gold: source
+			#endif
 			vec3 neg = vec3(0.42, 0.62, 1.0);    // blue: sink
 			base = mix(vec3(0.36, 0.40, 0.58), d > 0.0 ? pos : neg, clamp(abs(d) * 1.15, 0.0, 1.0));
 		} else {
 			float t = clamp(0.55 * log(1.0 + 2.2 * speed), 0.0, 1.0);
 			vec3 mid = vec3(0.50, 0.42, 0.95);
+			#ifdef DAY
+			vec3 hot = vec3(0.96, 0.62, 0.14);
+			#else
 			vec3 hot = vec3(1.0, 0.82, 0.50);
+			#endif
 			base = t < 0.5 ? mix(vec3(0.20, 0.42, 0.85), mid, t * 2.0) : mix(mid, hot, t * 2.0 - 1.0);
 		}
+		#ifdef DAY
+		// by day the streams are washed in ink on the paper: the brush is where the light was
+		base = pow(base, vec3(1.5)) * 0.92;
+		vec3 col = mix(vec3(0.985, 0.975, 0.955), base, 0.05 + 0.6 * lic * lic);
+		#else
 		vec3 col = deep + base * (0.03 + 0.92 * lic * lic);
+		#endif
 
 		// level lines of a potential (where one exists)
 		if (uOverlay == 3 && hasPot()) {
@@ -91,19 +106,30 @@ const frag = /* glsl */ `
 			float v = potF(p) / sp;
 			float d = abs(fract(v + 0.5) - 0.5) * sp / max(speed * px, 1e-6);
 			float line = 1.0 - smoothstep(0.6, 1.7, d);
+			#ifdef DAY
+			col = mix(col, vec3(0.03, 0.47, 0.45), line * 0.9);
+			#else
 			col = mix(col, vec3(0.45, 0.95, 0.90), line * 0.85);
+			#endif
 		}
 
 		// soft vignette, and hide singular points
 		vec2 uv = gl_FragCoord.xy / uRes - 0.5;
+		#ifdef DAY
+		vec3 paper = vec3(0.985, 0.975, 0.955);
+		if (uField == 5) col = mix(paper, col, smoothstep(0.035, 0.11, length(p)) * uMask + (1.0 - uMask));
+		gl_FragColor = vec4(mix(paper, col, uBright), 1.0);
+		#else
 		col *= 1.0 - 0.35 * dot(uv, uv);
 		if (uField == 5) col *= smoothstep(0.035, 0.11, length(p)) * uMask + (1.0 - uMask);
 		gl_FragColor = vec4(col * uBright, 1.0);
+		#endif
 	}
 `;
 
 export function licMaterial(preset: FieldPreset, overlay = 0, extent = 2.2): THREE.ShaderMaterial {
 	return new THREE.ShaderMaterial({
+		defines: dayDefine(),
 		vertexShader: vert,
 		fragmentShader: frag,
 		uniforms: {
@@ -151,13 +177,23 @@ const pFrag = /* glsl */ `
 		float r = length(d);
 		float a = smoothstep(0.5, 0.04, r);
 		a = a * a * 1.25;
+		#ifdef DAY
+		gl_FragColor = vec4(uColor, min(1.0, a) * vA);
+		#else
 		gl_FragColor = vec4(uColor * a * vA, a * vA);
+		#endif
 	}
 `;
 const lFrag = /* glsl */ `
 	uniform vec3 uColor;
 	varying float vA;
-	void main() { gl_FragColor = vec4(uColor * vA, vA); }
+	void main() {
+		#ifdef DAY
+		gl_FragColor = vec4(uColor, vA);
+		#else
+		gl_FragColor = vec4(uColor * vA, vA);
+		#endif
+	}
 `;
 
 export interface ParticleOptions {
@@ -218,9 +254,9 @@ export class FlowParticles {
 			uSize: { value: this.o.size },
 			uColor: { value: shaderColor(this.o.color) }
 		});
-		const blend = { transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending };
-		const headMat = new THREE.ShaderMaterial({ vertexShader: pVert, fragmentShader: pFrag, uniforms: uniforms(), ...blend });
-		const lineMat = new THREE.ShaderMaterial({ vertexShader: pVert, fragmentShader: lFrag, uniforms: uniforms(), ...blend });
+		const blend = { transparent: true, depthTest: false, depthWrite: false, blending: glowBlending() };
+		const headMat = new THREE.ShaderMaterial({ vertexShader: pVert, fragmentShader: pFrag, uniforms: uniforms(), defines: dayDefine(), ...blend });
+		const lineMat = new THREE.ShaderMaterial({ vertexShader: pVert, fragmentShader: lFrag, uniforms: uniforms(), defines: dayDefine(), ...blend });
 		this.materials.push(headMat, lineMat);
 
 		this.headGeo = new THREE.BufferGeometry();
@@ -242,7 +278,7 @@ export class FlowParticles {
 		for (const m of this.materials) {
 			m.uniforms.uClip.value.set(clip[0], clip[1]);
 			m.uniforms.uCenter.value.set(center[0], center[1]);
-			m.uniforms.uSize.value = this.o.size * dpr;
+			m.uniforms.uSize.value = this.o.size * dpr * (theme.day ? 0.8 : 1);
 		}
 	}
 

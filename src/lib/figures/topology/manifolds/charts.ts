@@ -1,6 +1,8 @@
 // The six hemisphere charts of the unit sphere S² ⊂ ℝ³, in math coordinates
 // (x, y, z) with z up. Chart U_{a±} = { ±a > 0 } and φ forgets the a-coordinate.
 
+import { both } from '$lib/theme';
+
 export type Axis = 'x' | 'y' | 'z';
 export interface Chart {
 	id: string;
@@ -15,12 +17,12 @@ export interface Chart {
 const idx: Record<Axis, number> = { x: 0, y: 1, z: 2 };
 
 export const charts: Chart[] = [
-	{ id: 'z+', axis: 'z', sign: 1, keep: ['x', 'y'], color: '#f2d08f', tex: 'z>0' },
-	{ id: 'x+', axis: 'x', sign: 1, keep: ['y', 'z'], color: '#5fd6cf', tex: 'x>0' },
-	{ id: 'y+', axis: 'y', sign: 1, keep: ['x', 'z'], color: '#74a9ff', tex: 'y>0' },
-	{ id: 'z-', axis: 'z', sign: -1, keep: ['x', 'y'], color: '#f28db6', tex: 'z<0' },
-	{ id: 'x-', axis: 'x', sign: -1, keep: ['y', 'z'], color: '#a493ff', tex: 'x<0' },
-	{ id: 'y-', axis: 'y', sign: -1, keep: ['x', 'z'], color: '#84d9a2', tex: 'y<0' }
+	{ id: 'z+', axis: 'z', sign: 1, keep: ['x', 'y'], color: both('#f2d08f'), tex: 'z>0' },
+	{ id: 'x+', axis: 'x', sign: 1, keep: ['y', 'z'], color: both('#5fd6cf'), tex: 'x>0' },
+	{ id: 'y+', axis: 'y', sign: 1, keep: ['x', 'z'], color: both('#74a9ff'), tex: 'y>0' },
+	{ id: 'z-', axis: 'z', sign: -1, keep: ['x', 'y'], color: both('#f28db6'), tex: 'z<0' },
+	{ id: 'x-', axis: 'x', sign: -1, keep: ['y', 'z'], color: both('#a493ff'), tex: 'x<0' },
+	{ id: 'y-', axis: 'y', sign: -1, keep: ['x', 'z'], color: both('#84d9a2'), tex: 'y<0' }
 ];
 
 export type V3 = [number, number, number];

@@ -2,6 +2,7 @@
 	// Figure 3.1.2 — a spanning tree (blue) of the bow-tie graph; every edge the
 	// tree leaves out (gold, numbered) closes up exactly one "fundamental cycle".
 	// In "cut" mode the reader deletes edges and watches b₁ = E − V + c.
+	import { both } from '$lib/theme';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
@@ -18,7 +19,7 @@
 	const portrait = $derived(width < 540);
 	const pos = $derived(portrait ? transposePts(G.pos) : G.pos);
 	const offs = $derived(portrait ? transposePts(bowtieLabelOffsets) : bowtieLabelOffsets);
-	const compColors = ['var(--gold-bright)', 'var(--teal)', 'var(--violet)', 'var(--rose)', 'var(--green)', 'var(--amber)', 'var(--blue)', '#e8e2d0'];
+	const compColors = ['var(--gold-bright)', 'var(--teal)', 'var(--violet)', 'var(--rose)', 'var(--green)', 'var(--amber)', 'var(--blue)', both('#e8e2d0')];
 
 	let mode = $state<'tree' | 'cut'>('tree');
 	let cut = $state<number[]>([]);

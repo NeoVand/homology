@@ -10,7 +10,7 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glassMesh, glowTube, setGlowColor, disposeTree } from '$lib/three/materials';
+	import { glassMesh, glowTube, setGlowColor, disposeTree, color } from '$lib/three/materials';
 	import { torus, surfaceGeometry, SurfaceCurve, surfaceNormal } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import { num, t } from '$lib/i18n';
@@ -129,7 +129,7 @@
 				edgeObjs.forEach((e, i) => setGlowColor(e, edgeColor(P.edges[i].corners), 1.0));
 				const face = (i: number, c: number, opacity: number) => {
 					const m = triObjs[i].material as THREE.MeshBasicMaterial;
-					m.color.set(c);
+					m.color.copy(color(c));
 					m.opacity = opacity;
 				};
 				// every other triangle a little lighter, as on the square

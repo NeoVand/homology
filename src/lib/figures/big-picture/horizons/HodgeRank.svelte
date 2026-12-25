@@ -2,6 +2,7 @@
 	// Figure: HodgeRank. Five teams, six games. Edit the score margins; the
 	// least-squares ranking (gradient part) and the two kinds of inconsistency
 	// (curl around the filled triangle, harmonic around the unfilled cycle) update.
+	import { both } from '$lib/theme';
 	import { isFa, num, t } from '$lib/i18n';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
@@ -47,7 +48,7 @@
 	const R = $derived(hodgeRank(5, games));
 	const edges = $derived(R.K.simplices[1]);
 	const shown = $derived(view === 'flow' ? R.flow : view === 'gradient' ? R.parts.gradient : view === 'curl' ? R.parts.curl : R.parts.harmonic);
-	const colors = { flow: '#f2d08f', gradient: '#5fd6cf', curl: '#a493ff', harmonic: '#f28db6' } as const;
+	const colors = { flow: both('#f2d08f'), gradient: both('#5fd6cf'), curl: both('#a493ff'), harmonic: both('#f28db6') } as const;
 	const scale = $derived(Math.max(1, ...R.flow.map(Math.abs)));
 	const order = $derived(teams.map((x, i) => ({ ...x, r: R.ratings[i] })).sort((a, b) => b.r - a.r));
 	const rMax = $derived(Math.max(0.5, ...R.ratings.map(Math.abs)));
@@ -226,7 +227,7 @@
 		stroke-width: 1.2;
 	}
 	.team {
-		fill: rgb(244 215 156 / calc(0.55 + var(--g)));
+		fill: rgb(var(--day, 176 121 16) var(--night, 244 215 156) / calc(0.55 + var(--g)));
 		stroke: #fff6dc;
 		stroke-width: 1.5;
 		filter: url(#glow);

@@ -1,6 +1,7 @@
 <script lang="ts">
 	// The iconic homeomorphism: a (solid) coffee mug deforms into a (solid)
 	// doughnut. Ray-marched signed distance field; see cupShader.ts.
+	import { dayDefine } from '$lib/three/materials';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
@@ -48,6 +49,7 @@
 			uLoop: { value: 1 }
 		};
 		const mat = new THREE.ShaderMaterial({
+			defines: dayDefine(),
 			vertexShader: cupVertex,
 			fragmentShader: cupFragment,
 			uniforms,

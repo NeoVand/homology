@@ -2,6 +2,7 @@
 	// Figure: a constellation of the fields that grew out of homology. Click a
 	// star for a paragraph and references. The sky is drawn twice, once broad and
 	// once upright for narrow plates, and the plate's width decides which is shown.
+	import { both } from '$lib/theme';
 	import { t } from '$lib/i18n';
 	import Svg from '$lib/components/svg/Svg.svelte';
 
@@ -283,7 +284,7 @@
 		['tqft', 'phases']
 	];
 	const byId = $derived(new Map(nodes.map((n) => [n.id, n])));
-	const colors: Record<Group, string> = { core: '#f2d08f', pure: '#b3a4ff', applied: '#5fd6cf', physics: '#f28db6' };
+	const colors: Record<Group, string> = { core: both('#f2d08f'), pure: both('#b3a4ff'), applied: both('#5fd6cf'), physics: both('#f28db6') };
 	const groupNames = $derived<Record<Group, string>>({
 		core: t('This book', 'این کتاب'),
 		pure: t('Pure mathematics', 'ریاضیات محض'),

@@ -2,6 +2,7 @@
 	// A simplicial map from a hexagon (a circle with 6 edges) to the hollow triangle
 	// (a circle with 3 edges). The reader relabels vertices; the induced chain map
 	// and its effect on H₁ (multiplication by the winding number) update live.
+	import { both } from '$lib/theme';
 	import { onMount } from 'svelte';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
@@ -26,7 +27,7 @@
 	let animate = $state(true);
 	let hoverEdge = $state<number | null>(null);
 
-	const vcol = ['#74a9ff', '#a493ff', '#5fd6cf'];
+	const vcol = [both('#74a9ff'), both('#a493ff'), both('#5fd6cf')];
 	const vname = ['0', '1', '2'];
 
 	// hexagon: vertex i at angle 240° + 60° i (counterclockwise on screen)

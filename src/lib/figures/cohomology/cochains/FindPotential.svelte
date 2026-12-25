@@ -2,6 +2,7 @@
 	// Figure: the gradient puzzle. Numbers are given on the edges; find heights on
 	// the vertices whose differences produce them — by hand, or by letting the
 	// app "integrate" along a spanning tree and then test the leftover edges.
+	import { both } from '$lib/theme';
 	import { onMount, onDestroy } from 'svelte';
 	import { isFa, isolateMath, num, t as say } from '$lib/i18n';
 	import Svg from '$lib/components/svg/Svg.svelte';
@@ -142,10 +143,10 @@
 			if (treeShown.has(e)) return 'var(--teal)';
 			const d = checkedDefects.find((x) => x.e === e);
 			if (d) return d.value === 0 ? 'var(--green)' : 'var(--rose)';
-			return 'rgba(206,198,176,0.4)';
+			return both('rgba(206,198,176,0.4)');
 		}
 		const s = status[e];
-		return s === 'ok' ? 'var(--green)' : s === 'bad' ? 'var(--rose)' : 'rgba(206,198,176,0.45)';
+		return s === 'ok' ? 'var(--green)' : s === 'bad' ? 'var(--rose)' : both('rgba(206,198,176,0.45)');
 	}
 	const message = $derived.by(() => {
 		if (run) {

@@ -6,7 +6,7 @@
 	// gap between the two shrinks away.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
-	import { glowPoint, glowTube } from '$lib/three/materials';
+	import { glowPoint, glowTube, color } from '$lib/three/materials';
 	import { sphere, torus, type SurfaceFn } from '$lib/three/surfaces';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
@@ -104,7 +104,7 @@
 		scene.add(curve.group);
 		const buf = new Float32Array(3 * 161);
 		const arrow = new THREE.Group();
-		const arrowMat = new THREE.MeshBasicMaterial({ color: 0x8ff0ea });
+		const arrowMat = new THREE.MeshBasicMaterial({ color: color(0x8ff0ea) });
 		const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.78, 12), arrowMat);
 		shaft.position.y = 0.39;
 		const head = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.2, 16), arrowMat);

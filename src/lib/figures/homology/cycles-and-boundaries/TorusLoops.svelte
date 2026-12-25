@@ -10,7 +10,7 @@
 	import Stepper from '$lib/components/ui/Stepper.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glassMesh, glowTube, faceMaterial } from '$lib/three/materials';
+	import { glassMesh, glowTube, faceMaterial, color } from '$lib/three/materials';
 	import { torus, surfaceGeometry, SurfaceCurve, surfaceNormal } from '$lib/three/surfaces';
 	import { patchGeometry, cutTorusGeometry, ease, fitOnNarrow } from './three-extras';
 	import { gcd, unimodularPartner } from './graphs';
@@ -70,7 +70,7 @@
 		disk.renderOrder = 4;
 		scene.add(disk);
 		// the "hole" left behind when the disk is lifted off (cut mode)
-		const holeMat = new THREE.MeshBasicMaterial({ color: 0x03050b, transparent: true, opacity: 0.92, depthWrite: false, side: THREE.DoubleSide });
+		const holeMat = new THREE.MeshBasicMaterial({ color: color(0x03050b), transparent: true, opacity: 0.92, depthWrite: false, side: THREE.DoubleSide });
 		const hole = new THREE.Mesh(patchGeometry(f, U0, V0, du, dv, 0.006), holeMat);
 		hole.renderOrder = 3;
 		scene.add(hole);

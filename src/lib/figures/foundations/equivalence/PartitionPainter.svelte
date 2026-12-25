@@ -4,6 +4,7 @@
 	// class, the elements gathered into piles, and every pile collapsed to a single
 	// point of the quotient set X/∼. In the last stage gold arrows show where the
 	// projection q sends the elements of one class.
+	import { both } from '$lib/theme';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -70,7 +71,7 @@
 	const at = new Tween(0, { duration: 950, easing: cubicInOut });
 
 	const colourName = (k: number) => [t('gold', 'طلایی'), t('teal', 'فیروزه‌ای'), t('violet', 'بنفش'), t('rose', 'صورتی')][k];
-	const colourHex = ['#f2d08f', '#5fd6cf', '#a493ff', '#f28db6'];
+	const colourHex = [both('#f2d08f'), both('#5fd6cf'), both('#a493ff'), both('#f28db6')];
 	const colourShapes: Shape[] = ['circle', 'square', 'triangle', 'diamond'];
 	const colourCounts = [5, 4, 4, 3];
 	// squared distances from (0, 0) of the points with −2 ≤ x, y ≤ 2

@@ -5,6 +5,7 @@
 	// height: each fence is one unit up. Change an edge and a fence breaks off in
 	// a triangle; raise a vertex and the fences only bend; nothing local removes
 	// the fence that joins the hole to the outside.
+	import { both } from '$lib/theme';
 	import { num, t as say } from '$lib/i18n';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -69,7 +70,7 @@
 	function edgeColor(e: number) {
 		if (loopEdges.has(e)) return near(total) ? 'var(--green)' : 'var(--rose)';
 		if (selE === e && mode === 'edit') return 'var(--gold-bright)';
-		return near(psi[e]) ? 'rgba(206,198,176,0.42)' : 'rgba(242,208,143,0.8)';
+		return near(psi[e]) ? both('rgba(206,198,176,0.42)') : both('rgba(242,208,143,0.8)');
 	}
 	const edgeName = (e: number) => `${names[A.edges[e][0]]} → ${names[A.edges[e][1]]}`;
 </script>

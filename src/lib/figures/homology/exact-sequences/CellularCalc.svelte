@@ -2,6 +2,7 @@
 	// A cellular homology calculator. Mode 1: type a polygon word (one 2-cell glued
 	// along it); see the polygon, the vertex classes, the cellular chain complex and
 	// H₀, H₁, H₂. Mode 2: the cell ladders of ℝPⁿ, ℂPⁿ and Sⁿ.
+	import { both } from '$lib/theme';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import MatrixView from '$lib/components/prose/MatrixView.svelte';
@@ -35,8 +36,8 @@
 	const H = $derived(P ? polygonHomology(P) : null);
 	const info = $derived(P ? identifySurface(P) : null);
 
-	const edgeColors = ['#f4d79c', '#5fd6cf', '#a493ff', '#f28db6', '#74a9ff', '#84d9a2', '#f4b55f', '#ebe5d5'];
-	const vertexColors = ['#fff1d0', '#74a9ff', '#f28db6', '#84d9a2', '#a493ff', '#5fd6cf', '#f4b55f', '#ebe5d5'];
+	const edgeColors = [both('#f4d79c'), both('#5fd6cf'), both('#a493ff'), both('#f28db6'), both('#74a9ff'), both('#84d9a2'), both('#f4b55f'), both('#ebe5d5')];
+	const vertexColors = [both('#fff1d0'), both('#74a9ff'), both('#f28db6'), both('#84d9a2'), both('#a493ff'), both('#5fd6cf'), both('#f4b55f'), both('#ebe5d5')];
 	const vName = (i: number) => 'PQRSTUVWXYZ'[i] ?? `v_{${i}}`;
 	const isZero = (g: HomologyGroup) => g.rank === 0 && g.torsion.length === 0;
 	const power = (n: number) => (n === 1 ? '\\mathbb Z' : `\\mathbb Z^{${n}}`);

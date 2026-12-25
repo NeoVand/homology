@@ -77,7 +77,7 @@
 			{#each Array.from({ length: N + 1 }, (_, j) => j) as j (j)}
 				{@const on = i === j}
 				{#if on}<circle cx={xC(j)} cy={yR(i)} r="13.2" class="ring" class:done={i < step} class:now={i === step - 1} />{/if}
-				<text x={xC(j)} y={yR(i) + 5.5} class="d" class:diag={on && i < step}>{list[i][j]}</text>
+				<text x={xC(j)} y={yR(i) + 5.5} class="d" class:diag={on && i < step} class:now={on && i === step - 1}>{list[i][j]}</text>
 			{/each}
 			<text x={xC(N + 1) - 6} y={yR(i) + 5.5} class="d faint">…</text>
 		</g>
@@ -145,8 +145,11 @@
 		filter: drop-shadow(0 0 6px rgba(164, 147, 255, 0.8));
 	}
 	.d.diag {
-		fill: #fff !important;
+		fill: var(--day, #4a33b8) var(--night, #fff) !important;
 		font-weight: 700;
+	}
+	.d.diag.now {
+		fill: #fff !important;
 	}
 	.new {
 		fill: rgba(242, 208, 143, 0.08);

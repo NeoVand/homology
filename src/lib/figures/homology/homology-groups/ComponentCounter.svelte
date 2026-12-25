@@ -1,6 +1,7 @@
 <script lang="ts">
 	// H₀ counts pieces: toggle edges of a graph, watch the components and the
 	// rank of ∂₁ change, and see why two vertices in one piece are homologous.
+	import { both } from '$lib/theme';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
@@ -62,7 +63,7 @@
 	const E = $derived(presentEdges.length);
 	const b1 = $derived(E - r1);
 
-	const palette = ['var(--gold-bright)', 'var(--teal)', 'var(--violet)', 'var(--rose)', 'var(--blue)', 'var(--green)', 'var(--amber)', '#c9a77a', '#9fd3ff', '#e7b0ff'];
+	const palette = ['var(--gold-bright)', 'var(--teal)', 'var(--violet)', 'var(--rose)', 'var(--blue)', 'var(--green)', 'var(--amber)', both('#c9a77a'), both('#9fd3ff'), both('#e7b0ff')];
 	// colour each component by its smallest vertex, in order of appearance
 	const compColor = $derived.by(() => {
 		const order: number[] = [];

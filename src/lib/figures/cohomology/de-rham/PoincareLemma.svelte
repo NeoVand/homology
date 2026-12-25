@@ -3,6 +3,7 @@
 	// 1-form along the rays from the centre builds a potential (animated as a
 	// growing coloured map with level lines, played or scrubbed). On an annulus with dθ the rays from
 	// a centre are blocked by the hole, and the two ways around it disagree by 2π.
+	import { theme } from '$lib/theme';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
@@ -32,12 +33,19 @@
 
 	function palette(v: number): [number, number, number] {
 		// deep blue → violet → rose → gold
-		const stops: [number, number, number][] = [
-			[22, 36, 96],
-			[96, 72, 196],
-			[214, 112, 168],
-			[246, 214, 150]
-		];
+		const stops: [number, number, number][] = theme.day
+			? [
+					[190, 208, 244],
+					[190, 176, 246],
+					[246, 178, 208],
+					[250, 220, 150]
+				]
+			: [
+					[22, 36, 96],
+					[96, 72, 196],
+					[214, 112, 168],
+					[246, 214, 150]
+				];
 		const x = clamp(v, 0, 1) * 3;
 		const i = Math.min(2, Math.floor(x));
 		const f = x - i;
@@ -77,6 +85,7 @@
 		for (const v of field) if (!isNaN(v)) ((lo = Math.min(lo, v)), (hi = Math.max(hi, v)));
 		if (mode === 'annulus') ((lo = -Math.PI), (hi = Math.PI));
 		const sp = mode === 'star' ? 0.2 : TAU / 24;
+		const ink = theme.day ? [11, 127, 121] : [95, 214, 207]; // teal
 		const pxw = W / CW / S; // world size of a canvas pixel
 		for (let j = 0; j < CH; j++)
 			for (let i = 0; i < CW; i++) {
@@ -95,16 +104,17 @@
 					const d = (Math.abs((((v / sp) % 1) + 1.5) % 1 - 0.5) * sp) / Math.max(1e-6, g * pxw);
 					const line = 1 - Math.min(1, Math.max(0, (d - 0.4) / 1.0));
 					const edge = Math.min(1, (reveal - frac) * 40);
-					img.data[o] = rr + (95 - rr) * line * 0.75;
-					img.data[o + 1] = gg + (214 - gg) * line * 0.75;
-					img.data[o + 2] = bb + (207 - bb) * line * 0.75;
+					img.data[o] = rr + (ink[0] - rr) * line * 0.75;
+					img.data[o + 1] = gg + (ink[1] - gg) * line * 0.75;
+					img.data[o + 2] = bb + (ink[2] - bb) * line * 0.75;
 					img.data[o + 3] = 255 * (0.55 + 0.45 * edge);
 				} else if (shadow[k]) {
 					const hatch = (i + j) % 8 < 2;
-					img.data[o] = hatch ? 242 : 40;
-					img.data[o + 1] = hatch ? 141 : 20;
-					img.data[o + 2] = hatch ? 182 : 40;
-					img.data[o + 3] = hatch ? 150 : 90;
+					const [r, g, b, a] = theme.day ? (hatch ? [196, 45, 115, 130] : [196, 45, 115, 26]) : hatch ? [242, 141, 182, 150] : [40, 20, 40, 90];
+					img.data[o] = r;
+					img.data[o + 1] = g;
+					img.data[o + 2] = b;
+					img.data[o + 3] = a;
 				}
 			}
 		ctx.putImageData(img, 0, 0);
@@ -115,6 +125,7 @@
 	$effect(() => {
 		const k = `${mode}|${c[0].toFixed(3)},${c[1].toFixed(3)}`;
 		void reveal;
+		void theme.day;
 		if (!canvas) return;
 		if (k !== lastKey) {
 			lastKey = k;

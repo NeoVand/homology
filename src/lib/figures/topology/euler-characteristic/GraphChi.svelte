@@ -2,6 +2,7 @@
 	// Figure: the Euler characteristic of a graph, V − E, and what it counts:
 	// (number of pieces) − (number of independent loops). Every new edge either
 	// joins two pieces or closes a new loop; tap a gold edge to see the loop it closes.
+	import { both } from '$lib/theme';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
@@ -152,7 +153,7 @@
 		return i < 0 ? null : i;
 	});
 	const loopSet = $derived(shown !== null && !A.inTree[shown] ? new Set(fundamentalLoop(edges, A.inTree, shown)) : new Set<number>());
-	const pieceCols = ['#74a9ff', '#5fd6cf', '#a493ff', '#f28db6', '#84d9a2', '#f4b55f'];
+	const pieceCols = [both('#74a9ff'), both('#5fd6cf'), both('#a493ff'), both('#f28db6'), both('#84d9a2'), both('#f4b55f')];
 	const P = (id: number): Pt => {
 		const v = verts.find((x) => x.id === id)!;
 		return [v.x, v.y];

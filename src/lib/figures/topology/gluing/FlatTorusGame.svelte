@@ -2,6 +2,7 @@
 	// A Jeff-Weeks-style flight game on a glued square. Fly off one edge and you
 	// come back through the edge it is glued to — mirror-reversed if the arrows say so.
 	// Beside the square, the same flight on the glued surface.
+	import { now, theme } from '$lib/theme';
 	import { onMount } from 'svelte';
 	import { isFa, num, t } from '$lib/i18n';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
@@ -114,12 +115,12 @@
 
 	function drawSquare(ctx: CanvasRenderingContext2D, S: number, main: boolean, mx: boolean) {
 		const g = ctx.createLinearGradient(0, 0, S, S);
-		g.addColorStop(0, 'rgba(111,214,232,0.10)');
-		g.addColorStop(0.5, 'rgba(143,124,247,0.09)');
-		g.addColorStop(1, 'rgba(238,143,191,0.10)');
+		g.addColorStop(0, now('rgba(111,214,232,0.10)'));
+		g.addColorStop(0.5, now('rgba(143,124,247,0.09)'));
+		g.addColorStop(1, now('rgba(238,143,191,0.10)'));
 		ctx.fillStyle = g;
 		ctx.fillRect(0, 0, S, S);
-		ctx.strokeStyle = 'rgba(191,228,255,0.07)';
+		ctx.strokeStyle = now('rgba(191,228,255,0.07)', 'rgba(40,80,130,0.13)');
 		ctx.lineWidth = 1;
 		for (let k = 1; k < 8; k++) {
 			ctx.beginPath();
@@ -132,7 +133,7 @@
 		// edges with arrows (bottom/top = a gold, left/right = b teal)
 		const lw = Math.max(2, S * 0.008);
 		const edge = (x1: number, y1: number, x2: number, y2: number, col: string, dir: number, marks: number) => {
-			ctx.strokeStyle = col;
+			ctx.strokeStyle = now(col);
 			ctx.lineWidth = lw;
 			ctx.beginPath();
 			ctx.moveTo(x1, y1);
@@ -172,7 +173,7 @@
 		const RUN = 12;
 		for (let k = 1; k < trail.length; k += RUN) {
 			const f = k / trail.length;
-			ctx.strokeStyle = `rgba(244,215,156,${0.05 + 0.75 * f * f})`;
+			ctx.strokeStyle = now(`rgba(244,215,156,${0.05 + 0.75 * f * f})`, `rgba(173,116,9,${0.05 + 0.8 * f * f})`);
 			ctx.lineWidth = Math.max(1.8, S * 0.006) * (0.4 + f);
 			ctx.beginPath();
 			ctx.moveTo(X(trail[k - 1].x), Y(trail[k - 1].y));
@@ -193,14 +194,14 @@
 		if (mir) ctx.scale(1, -1);
 		// glow
 		const g = ctx.createRadialGradient(0, 0, 0, 0, 0, L * 2.2);
-		g.addColorStop(0, 'rgba(255,240,210,0.35)');
-		g.addColorStop(1, 'rgba(255,240,210,0)');
+		g.addColorStop(0, now('rgba(255,240,210,0.35)', 'rgba(223,166,58,0.35)'));
+		g.addColorStop(1, now('rgba(255,240,210,0)', 'rgba(223,166,58,0)'));
 		ctx.fillStyle = g;
 		ctx.beginPath();
 		ctx.arc(0, 0, L * 2.2, 0, Math.PI * 2);
 		ctx.fill();
 		// body
-		ctx.fillStyle = '#fbf6e8';
+		ctx.fillStyle = now('#fbf6e8');
 		ctx.beginPath();
 		ctx.moveTo(L, 0);
 		ctx.lineTo(-L * 0.7, L * 0.62);
@@ -209,14 +210,14 @@
 		ctx.closePath();
 		ctx.fill();
 		// a rose stripe on the left wing only — so mirror images look different
-		ctx.fillStyle = ROSE;
+		ctx.fillStyle = now(ROSE);
 		ctx.beginPath();
 		ctx.moveTo(L * 0.25, -L * 0.14);
 		ctx.lineTo(-L * 0.7, -L * 0.62);
 		ctx.lineTo(-L * 0.42, -L * 0.18);
 		ctx.closePath();
 		ctx.fill();
-		ctx.fillStyle = TEAL;
+		ctx.fillStyle = now(TEAL);
 		ctx.beginPath();
 		ctx.arc(L * 0.18, L * 0.12, L * 0.11, 0, Math.PI * 2);
 		ctx.fill();

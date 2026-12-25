@@ -2,6 +2,7 @@
 	// Figure: the Künneth formula as a grid. Cell (i, j) holds H_i(X) ⊗ H_j(Y);
 	// anti-diagonals i + j = n add up to H_n(X × Y), together with Tor terms that
 	// arrive from the diagonal below. Checked against the product chain complex.
+	import { both } from '$lib/theme';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
@@ -19,7 +20,7 @@
 	const direct = $derived(homologyOf(tensorComplex(X.chains, Y.chains)));
 	const ok = $derived(K.every((e, n) => equal(e.total, direct[n])));
 	// one colour per degree n (never rose, which is kept for the Tor terms)
-	const hues = ['#f2d08f', '#5fd6cf', '#a493ff', '#84d9a2', '#74a9ff', '#f4b55f', '#c9d36a'];
+	const hues = [both('#f2d08f'), both('#5fd6cf'), both('#a493ff'), both('#84d9a2'), both('#74a9ff'), both('#f4b55f'), both('#c9d36a')];
 	const opts = [
 		{ value: 'S1', label: 'S¹' },
 		{ value: 'S2', label: 'S²' },

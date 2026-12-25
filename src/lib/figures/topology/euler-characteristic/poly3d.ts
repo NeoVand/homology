@@ -1,7 +1,7 @@
 // Render a polygonal surface (polyhedron) in 3D: stained-glass iridescent faces,
 // glowing edges and luminous vertices, each recolourable, with picking helpers.
 import * as THREE from 'three';
-import { iridescent, setGlowColor } from '$lib/three/materials';
+import { iridescent, setGlowColor, color, glowBlending, washColor } from '$lib/three/materials';
 import { edgeTube, vertexBead, setPointColor, polygonGeometry, polygonsGeometry, pickCylinder, type C } from '../simplicial-complexes/kit3d';
 import type { V3 } from './polyhedra';
 
@@ -61,12 +61,12 @@ export function buildPolyView(pos: V3[], faces: number[][], o: PolyViewOptions =
 		const ov = new THREE.Mesh(
 			g,
 			new THREE.MeshBasicMaterial({
-				color: 0xf2d08f,
+				color: washColor(0xf2d08f),
 				transparent: true,
 				opacity: 0,
 				side: THREE.DoubleSide,
 				depthWrite: false,
-				blending: THREE.AdditiveBlending
+				blending: glowBlending()
 			})
 		);
 		ov.renderOrder = 3;
@@ -128,7 +128,7 @@ export function buildPolyView(pos: V3[], faces: number[][], o: PolyViewOptions =
 			const ov = overlays[i];
 			if (!ov) return;
 			const m = ov.material as THREE.MeshBasicMaterial;
-			if (c) m.color.set(typeof c === 'string' && c in colorMap ? colorMap[c as keyof typeof colorMap] : (c as THREE.ColorRepresentation));
+			if (c) m.color.copy(color(typeof c === 'string' && c in colorMap ? colorMap[c as keyof typeof colorMap] : c));
 			m.opacity = c ? (opacity ?? 0.3) : 0;
 		},
 		reset() {

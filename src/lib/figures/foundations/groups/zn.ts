@@ -1,5 +1,7 @@
 // Small exact helpers for the integers and the cyclic groups ℤ/n.
 
+import { both } from '$lib/theme';
+
 /** The representative of a in {0, 1, …, n−1}. */
 export function mod(a: number, n: number): number {
 	return ((a % n) + n) % n;
@@ -82,7 +84,8 @@ export function isHom(m: number, n: number, f: (x: number) => number): boolean {
 /** A perceptually even colour wheel for the elements of ℤ/n, starting from gold at 0. */
 export function residueColor(a: number, n: number, lightness = 80, chroma = 0.13): string {
 	const h = (85 + (360 * mod(a, n)) / n) % 360;
-	return `oklch(${lightness}% ${chroma} ${h.toFixed(1)})`;
+	// by day the same wheel, ground deeper
+	return both(`oklch(${lightness}% ${chroma} ${h.toFixed(1)})`, `oklch(${(lightness * 0.3 + 35).toFixed(1)}% ${chroma} ${h.toFixed(1)})`);
 }
 
 /** Format an integer with a proper minus sign. */

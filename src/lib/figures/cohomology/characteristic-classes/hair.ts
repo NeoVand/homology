@@ -2,6 +2,8 @@
 // tangent vector field and stand up where the field vanishes. All strands are
 // one mesh of ribbons that face the reader (so a hair is equally thick on every
 // screen); changing the field re-combs them on the GPU.
+import { dayDefine } from '$lib/three/materials';
+import { theme } from '$lib/theme';
 import * as THREE from 'three';
 import { normalAt, roots, toSurface, vec, type Field, type Vec } from './comb';
 
@@ -94,6 +96,9 @@ const fragment = /* glsl */ `
 		float diff = sqrt(max(0.0, 1.0 - tl * tl));
 		float spec = pow(sqrt(max(0.0, 1.0 - th * th)), 60.0);
 		float form = 0.42 + 0.58 * smoothstep(-0.55, 0.9, dot(vNor, L));
+		#ifdef DAY
+		form = 0.72 + 0.36 * smoothstep(-0.55, 0.9, dot(vNor, L));
+		#endif
 		vec3 c = mix(uDark, uMid, smoothstep(0.0, 0.55, s));
 		c = mix(c, uTip, smoothstep(0.55, 1.0, s) * (0.55 + 0.45 * vStrand.y));
 		c *= (0.4 + 0.6 * diff) * form * (0.62 + 0.5 * vStrand.y);
@@ -154,15 +159,17 @@ export class Hair {
 		this.material = new THREE.ShaderMaterial({
 			vertexShader: vertex,
 			fragmentShader: fragment,
+			defines: dayDefine(),
 			side: THREE.DoubleSide,
 			uniforms: {
 				uTime: { value: 0 },
 				uRun: { value: run ? 1 : 0 },
 				uMix: { value: 1 },
 				uWidth: { value: 0.0052 },
-				uDark: { value: rgb(0x3a2410) },
-				uMid: { value: rgb(0xb98035) },
-				uTip: { value: rgb(0xffe2a6) }
+				// by day it is fairer, and stands before the paper
+				uDark: { value: rgb(theme.day ? 0x8a5a1c : 0x3a2410) },
+				uMid: { value: rgb(theme.day ? 0xdca043 : 0xb98035) },
+				uTip: { value: rgb(theme.day ? 0xffe9b8 : 0xffe2a6) }
 			}
 		});
 		this.mesh = new THREE.Mesh(g, this.material);
@@ -193,6 +200,7 @@ export class Hair {
 /** The scalp under the hair: dark, opaque, with a soft blue edge. */
 export function scalp(geometry: THREE.BufferGeometry): THREE.Mesh {
 	const m = new THREE.ShaderMaterial({
+		defines: dayDefine(),
 		vertexShader: /* glsl */ `
 			varying vec3 vN;
 			varying vec3 vP;
@@ -212,7 +220,11 @@ export function scalp(geometry: THREE.BufferGeometry): THREE.Mesh {
 				if (dot(N, V) < 0.0) N = -N;
 				float rim = pow(1.0 - max(0.0, dot(N, V)), 2.5);
 				float top = 0.5 + 0.5 * N.y;
+				#ifdef DAY
+				vec3 c = mix(vec3(0.5, 0.34, 0.14), vec3(0.72, 0.52, 0.25), top) + rim * vec3(0.2, 0.18, 0.12);
+				#else
 				vec3 c = mix(vec3(0.035, 0.04, 0.1), vec3(0.09, 0.1, 0.24), top) + rim * vec3(0.1, 0.2, 0.4);
+				#endif
 				gl_FragColor = vec4(c, 1.0);
 			}
 		`,

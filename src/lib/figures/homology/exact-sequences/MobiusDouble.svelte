@@ -4,7 +4,7 @@
 	// the core goes around twice.
 	import { onMount } from 'svelte';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { glassMesh, glowTube, glowPoint } from '$lib/three/materials';
+	import { glassMesh, glowTube, glowPoint, color } from '$lib/three/materials';
 	import { mobius, surfaceGeometry, SurfaceCurve } from '$lib/three/surfaces';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -46,7 +46,7 @@
 		scene.add(bead, shadow);
 		const rung = new THREE.Line(
 			new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
-			new THREE.LineBasicMaterial({ color: 0xfbf6e8, transparent: true, opacity: 0.6 })
+			new THREE.LineBasicMaterial({ color: color(0xfbf6e8), transparent: true, opacity: 0.6 })
 		);
 		scene.add(rung);
 		const q = new THREE.Vector3();

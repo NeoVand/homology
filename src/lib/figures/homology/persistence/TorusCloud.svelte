@@ -1,6 +1,7 @@
 <script lang="ts">
 	// A cloud of points sampled from a doughnut in space. With enough points your
 	// eye fills in the surface; the toggle reveals it.
+	import { theme } from '$lib/theme';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
@@ -49,6 +50,11 @@
 		for (let i = 0; i < MAXN; i++) {
 			// warm gold with a hint of rose depending on height
 			const h = (pos[3 * i + 1] / r + 1) / 2;
+			if (theme.day) {
+				// ochre at the top, deep rose below
+				colors.set([0.62 - 0.02 * h, 0.09 + 0.17 * h, 0.13 - 0.11 * h], 3 * i);
+				continue;
+			}
 			colors[3 * i] = 0.95;
 			colors[3 * i + 1] = 0.78 - 0.18 * (1 - h);
 			colors[3 * i + 2] = 0.52 + 0.12 * (1 - h);

@@ -4,6 +4,7 @@
 	// climbs steadily and soon leaves zero far below; it splits into bands because
 	// an even number divisible by 3 (or 5) has noticeably more ways than its
 	// neighbours. Type any even number to see its own decompositions.
+	import { now } from '$lib/theme';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import { faDigits, isFa, num, t } from '$lib/i18n';
@@ -86,7 +87,7 @@
 		g.clearRect(0, 0, W, H);
 		const rad = limit > 20000 ? 0.75 : limit > 5000 ? 1 : 1.5;
 		for (const k of ['other', 'five', 'three'] as const) {
-			g.fillStyle = colour[k];
+			g.fillStyle = now(colour[k]);
 			g.globalAlpha = 0.85;
 			g.beginPath();
 			for (let m = 4; m <= limit; m += 2) {

@@ -156,7 +156,7 @@
 		transition: all 0.25s var(--ease);
 	}
 	.cell.on .lamp {
-		background: radial-gradient(circle at 35% 35%, #fff, var(--c) 60%);
+		background: radial-gradient(circle at 35% 35%, var(--day, color-mix(in srgb, #fff 62%, var(--c))) var(--night, #fff), var(--c) 60%);
 		border-color: var(--c);
 		box-shadow: 0 0 12px var(--c);
 	}

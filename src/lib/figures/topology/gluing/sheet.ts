@@ -4,7 +4,7 @@
 // with arrow barbs, free edges as faint ivory rims), a glowing tube whose
 // centre line can be moved every frame, and thin lines along curves.
 import * as THREE from 'three';
-import { glowCore, glowHalo, shaderColor, type PaletteName } from '$lib/three/materials';
+import { glowCore, glowHalo, shaderColor, type PaletteName, dayDefine, pearlGLSL } from '$lib/three/materials';
 
 export interface P3 {
 	x: number;
@@ -262,6 +262,7 @@ const frag = /* glsl */ `
 	// at this point. A glued edge also carries the barbs of its arrow (one or two) in the middle: each is
 	// half an arrowhead, a stroke from the edge back into the sheet, so that when the edge meets its
 	// partner the two halves close into one whole arrowhead across the seam.
+	${pearlGLSL}
 	vec4 edgeBand(float a, float s, float ka, float ks, float on, float dir, float marks, vec3 col) {
 		if (on == 0.0) return vec4(0.0);
 		float am = a * ka;                                 // distance from the edge
@@ -269,7 +270,11 @@ const frag = /* glsl */ `
 		float aw = max(fwidth(am), 1e-6);
 		float band = 1.0 - smoothstep(w - aw, w + aw, am);
 		if (on < 0.0) {
+			#ifdef DAY
+			return vec4(vec3(0.2, 0.23, 0.38), band * 0.8);
+			#else
 			return vec4(vec3(0.95, 0.92, 0.84) * 0.8, band * 0.8);
+			#endif
 		}
 		float reach = 3.4 * w;                             // how far a barb reaches into the sheet
 		float barb = 0.0;
@@ -286,7 +291,11 @@ const frag = /* glsl */ `
 		}
 		float m = max(band, barb);
 		if (m <= 0.0) return vec4(0.0);
+		#ifdef DAY
+		return vec4(col, m);
+		#else
 		return vec4((col * 0.95 + vec3(1.0, 0.97, 0.9) * 0.12) * uEdgeGlow, m);
+		#endif
 	}
 	void main() {
 		vec3 N = normalize(vNormal);
@@ -303,22 +312,37 @@ const frag = /* glsl */ `
 		float diff = 0.5 + 0.5 * dot(N, L1);
 		float spec = pow(max(dot(N, normalize(L1 + V)), 0.0), 70.0);
 		float spec2 = pow(max(dot(N, normalize(L2 + V)), 0.0), 24.0);
+		#ifdef DAY
+		vec3 col = pearl(sheen, ndv, diff, 0.2 + 0.16 * uRim);
+		#else
 		vec3 deep = vec3(0.05, 0.08, 0.2);
 		vec3 body = mix(deep, vec3(0.16, 0.22, 0.52), diff);
 		vec3 col = body * (0.55 + 0.45 * diff);
 		col += sheen * (0.28 + 0.72 * fres) * 0.85;
 		col += vec3(1.0, 0.96, 0.88) * spec * 0.85;
 		col += sheen * spec2 * 0.35;
+		#endif
 		if (uW4 > 0.0) {
 			// the 4th coordinate as colour: teal (−1) → violet (0) → gold (+1)
 			float w = clamp(vW4, -1.0, 1.0);
 			vec3 c4 = w < 0.0 ? mix(vec3(0.37, 0.84, 0.81), vec3(0.64, 0.58, 1.0), w + 1.0) : mix(vec3(0.64, 0.58, 1.0), vec3(0.96, 0.84, 0.56), w);
+			#ifdef DAY
+			c4 = w < 0.0 ? mix(vec3(0.1, 0.62, 0.58), vec3(0.5, 0.4, 0.95), w + 1.0) : mix(vec3(0.5, 0.4, 0.95), vec3(0.88, 0.62, 0.14), w);
+			col = mix(col, mix(vec3(1.0), c4, 0.72) * (0.76 + 0.28 * diff), 0.88 * uW4);
+			#else
 			col = mix(col, c4 * (0.3 + 0.7 * diff) + vec3(1.0) * spec * 0.6 + sheen * 0.18 * fres, 0.8 * uW4);
+			#endif
 		}
 		float g = max(gridLine(vUv.x, uGrid.x), gridLine(vUv.y, uGrid.y));
+		#ifdef DAY
+		col = mix(col, uGridColor, clamp(g * uGridStrength * (0.95 + 0.3 * fres), 0.0, 1.0));
+		col += (1.0 - col) * (0.85 * spec + 0.25 * spec2);
+		col = 1.0 - (1.0 - col) * uBrightness;
+		#else
 		col += uGridColor * g * uGridStrength * (0.55 + 0.45 * fres);
 		col += vec3(0.55, 0.78, 1.0) * pow(fres, 3.0) * uRim;
 		col *= uBrightness;
+		#endif
 		float alpha = clamp(mix(uOpacity, 1.0, fres * 0.55) + g * uGridStrength * 0.25, 0.0, 1.0);
 
 		vec4 e = edgeBand(vUv.x, vUv.y, vStretch.x, vStretch.y, uEdgeOn.x, uEdgeDir.x, uEdgeMarks.x, uEdgeColL);
@@ -328,7 +352,11 @@ const frag = /* glsl */ `
 		if (e2.a > e.a) e = e2;
 		if (e3.a > e.a) e = e3;
 		if (e4.a > e.a) e = e4;
+		#ifdef DAY
+		col = mix(col, e.rgb * (0.84 + 0.24 * diff), e.a);
+		#else
 		col = mix(col, e.rgb * (0.75 + 0.35 * diff) + vec3(0.25) * fres * e.a, e.a);
+		#endif
 		alpha = mix(alpha, 0.97, e.a);
 		gl_FragColor = vec4(col, alpha);
 	}
@@ -352,6 +380,7 @@ export interface SheetMaterialOptions {
 
 export function sheetMaterial(o: SheetMaterialOptions = {}, side: THREE.Side = THREE.DoubleSide): THREE.ShaderMaterial {
 	return new THREE.ShaderMaterial({
+		defines: dayDefine(),
 		vertexShader: vert,
 		fragmentShader: frag,
 		uniforms: {

@@ -2,6 +2,7 @@
 	// Figure: barycentric coordinates. Drag a point around a triangle; its three
 	// coordinates are the weights you would hang on the corners to balance it there,
 	// and also the shares of the area cut out by joining it to the corners.
+	import { both } from '$lib/theme';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
@@ -16,7 +17,7 @@
 		[320, 76]
 	];
 	const col = ['var(--gold-bright)', 'var(--teal)', 'var(--violet)'];
-	const hex = ['#f2d08f', '#5fd6cf', '#a493ff'];
+	const hex = [both('#f2d08f'), both('#5fd6cf'), both('#a493ff')];
 
 	/** the three weights */
 	let w = $state<[number, number, number]>([0.35, 0.25, 0.4]);
