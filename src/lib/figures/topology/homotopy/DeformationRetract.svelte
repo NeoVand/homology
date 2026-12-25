@@ -22,10 +22,10 @@
 	let api: { set(m: Mode, t: number): void } | null = null;
 
 	const options = $derived<{ value: Mode; label: string }[]>([
-		{ value: 'disk', label: tr('Disk onto a point', 'قرص به یک نقطه') },
-		{ value: 'annulus', label: tr('Annulus onto a circle', 'تاج دایره به دایره') },
-		{ value: 'mobius', label: tr('Möbius band onto a circle', 'نوار موبیوس به دایره') },
-		{ value: 'torus', label: tr('Punctured torus onto a figure eight', 'چنبرهٔ سوراخ‌شده به هشتِ لاتین') }
+		{ value: 'disk', label: tr('Disk onto a point', 'قرص روی یک نقطه') },
+		{ value: 'annulus', label: tr('Annulus onto a circle', 'تاج دایره روی دایره') },
+		{ value: 'mobius', label: tr('Möbius band onto a circle', 'نوار موبیوس روی دایره') },
+		{ value: 'torus', label: tr('Punctured torus onto a figure eight', 'چنبرهٔ سوراخ‌دار روی هشتِ لاتین') }
 	]);
 
 	// the flat model used for the inset (shares the torus model's square map)
@@ -203,10 +203,10 @@
 			: mode === 'annulus'
 				? tex('f_t(r,\\theta) = \\bigl((1-t)\\,r + t\\,r_c,\\ \\theta\\bigr)')
 				: mode === 'mobius'
-					? tr('every crosswise segment is squeezed to its midpoint', 'هر پاره‌خطِ عرضی به نقطهٔ میانی‌اش جمع می‌شود')
+					? tr('every segment across the band is squeezed to its midpoint', 'هر پاره‌خطِ عرضِ نوار به نقطهٔ وسطش جمع می‌شود')
 					: ended
-						? tr('the rim of the puncture has become the loop ', 'لبهٔ سوراخ حالا این طوقه است: ') + tex('a\\,b\\,a^{-1}b^{-1}')
-						: tr('every point slides straight away from the puncture', 'هر نقطه راست از سوراخ دور می‌شود')
+						? tr('the rim of the puncture has become the loop ', 'لبهٔ سوراخ حالا این حلقه است: ') + tex('a\\,b\\,a^{-1}b^{-1}')
+						: tr('every point slides straight away from the puncture', 'هر نقطه یک‌راست از سوراخ دور می‌شود')
 	);
 </script>
 
@@ -216,7 +216,7 @@
 		height={460}
 		camera={{ position: [1.55, 3.05, 4.65], fov: 40 }}
 		controls={{ autoRotate: false }}
-		label={tr('A space sliding continuously onto a subspace: a disk onto its centre, an annulus onto its middle circle, a Möbius band onto its core circle, or a torus with a hole onto a figure eight', 'فضایی که پیوسته روی زیرفضایی از خودش می‌لغزد: قرص روی مرکزش، تاج دایره روی دایرهٔ میانی‌اش، نوار موبیوس روی دایرهٔ مرکزی‌اش، یا چنبره‌ای با یک سوراخ روی هشتِ لاتین')}
+		label={tr('A space sliding continuously onto a subspace: a disk onto its centre, an annulus onto its middle circle, a Möbius band onto its core circle, or a torus with a hole onto a figure eight', 'فضایی که پیوسته سُر می‌خورد تا روی زیرفضایی از خودش جمع شود: قرص روی مرکزش، تاج دایره روی دایرهٔ وسطش، نوار موبیوس روی دایرهٔ مرکزی‌اش، یا چنبره‌ای با یک سوراخ روی هشتِ لاتین')}
 	>
 		<div class="inset ui" aria-hidden="true">
 			<svg viewBox="0 0 120 124" width="100%" height="100%">
@@ -256,7 +256,7 @@
 					<path d={holePath} fill="#070b15" stroke="#f28db6" stroke-width="1.6" />
 				{/if}
 			</svg>
-			<span class="cap">{tr('flat picture', 'تصویر تخت')}</span>
+			<span class="cap">{tr('flat picture', 'شکلِ تخت')}</span>
 		</div>
 	</Scene3D>
 	<Controls>

@@ -1,8 +1,8 @@
 <script lang="ts">
-	// Two paths from x0 to x1 in the punctured plane, and the straight-line movie
+	// Two paths from x0 to x1 in the punctured plane, and the straight-line film
 	// H(s, t) = (1 − t)·γ0(s) + t·γ1(s) between them: every point slides along a
 	// straight track (drawn faintly). Drag the teal bead to reshape γ1, and the
-	// white bead along its track to run the movie. The movie is a homotopy exactly
+	// white bead along its track to run the film. The film is a homotopy exactly
 	// when no frame passes through the puncture; paths on opposite sides of the
 	// puncture are not homotopic at all.
 	import { onMount } from 'svelte';
@@ -36,7 +36,7 @@
 	const MID = N / 2;
 
 	let handle = $state<Pt>(BELOW);
-	/** the time of the movie, 0 … 1 */
+	/** the time of the film, 0 … 1 */
 	let now = $state(0.25);
 	let playing = $state(false);
 	let raf = 0;
@@ -114,7 +114,7 @@
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 {W} {H}" maxHeight={420} label={t('Two paths from x0 to x1 in a plane with a puncture, and the straight-line homotopy between them', 'دو مسیر از x0 به x1 در صفحه‌ای که سوراخی دارد، و هموتوپیِ خطِ راست میان آن‌ها')}>
+	<Svg viewBox="0 0 {W} {H}" maxHeight={420} label={t('Two paths from x0 to x1 in a plane with a puncture, and the straight-line homotopy between them', 'دو مسیر از x0 به x1 در صفحه‌ای که یک سوراخ دارد، و هموتوپیِ خط راست بین آن‌ها')}>
 		<defs>
 			<pattern id="ph-dots" width="20" height="20" patternUnits="userSpaceOnUse">
 				<circle cx="10" cy="10" r="0.9" fill="rgba(200,210,255,0.14)" />
@@ -129,10 +129,10 @@
 		<!-- the space X: the plane, with a puncture -->
 		<rect x="0" y="0" width={W} height={H} fill="url(#ph-dots)" />
 
-		<!-- the region swept by the movie -->
+		<!-- the region swept by the film -->
 		<path d={region} fill={wind !== 0 ? 'rgba(242,141,182,0.08)' : 'rgba(164,147,255,0.08)'} />
 
-		<!-- straight tracks and three frames of the movie -->
+		<!-- straight tracks and three frames of the film -->
 		{#each tracks as [a, b], i (i)}
 			<line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="rgba(235,229,213,0.13)" stroke-width="1" />
 		{/each}
@@ -175,7 +175,7 @@
 			y={bead[1]}
 			r={7.5}
 			color="#fbf6e8"
-			label={t('Movie time t: drag along the track, or use the arrow keys', 'زمانِ فیلم، t: در طول مسیر بکشید یا از کلیدهای جهت استفاده کنید')}
+			label={t('Film time t: drag along the track, or use the arrow keys', 'زمان فیلم، t: در طول خط بکشید یا کلیدهای جهت‌دار را بزنید')}
 			valuetext={`t = ${now.toFixed(2)}`}
 			ondrag={dragT}
 			onkey={(dx, dy) => {
@@ -187,8 +187,8 @@
 			x={handle[0]}
 			y={handle[1]}
 			color={g1Color}
-			label={t('The middle of the path gamma 1: drag it, or use the arrow keys', 'میانهٔ مسیر گاما یک: بکشیدش یا از کلیدهای جهت استفاده کنید')}
-			valuetext={side === 'same' ? t('on the same side of the puncture as gamma 0', 'همان طرفِ سوراخ که گاما صفر هست') : t('on the other side of the puncture', 'طرفِ دیگر سوراخ')}
+			label={t('The middle of the path gamma 1: drag it, or use the arrow keys', 'وسطِ مسیر گاما یک: آن را بکشید یا کلیدهای جهت‌دار را بزنید')}
+			valuetext={side === 'same' ? t('on the same side of the puncture as gamma 0', 'همان طرفِ سوراخ که گاما صفر هم هست') : t('on the other side of the puncture', 'آن طرفِ سوراخ')}
 			ondrag={(p) => (handle = clampPt(p))}
 			onkey={(dx, dy) => (handle = clampPt([handle[0] + dx * 6, handle[1] + dy * 6]))}
 		/>
@@ -197,9 +197,9 @@
 	<div class="readout ui" aria-live="polite">
 		{#if through}
 			<p>
-				<span class="chip bad"><Icon icon={CloseIcon} size={13} stroke={2} />{#if isFa()}مسیری در <TeX tex="X" /> نیست{:else}Not a path in <TeX tex="X" />{/if}</span>
+				<span class="chip bad"><Icon icon={CloseIcon} size={13} stroke={2} />{#if isFa()}این مسیر در <TeX tex="X" /> نیست{:else}Not a path in <TeX tex="X" />{/if}</span>
 				{#if isFa()}
-					<TeX tex={String.raw`\gamma_1`} /> از سوراخ می‌گذرد، و سوراخ جزو فضا نیست. مسیر را از آن دور کنید.
+					<TeX tex={String.raw`\gamma_1`} /> از سوراخ رد شده، ولی سوراخ جزو فضا نیست. مسیر را از رویش کنار بکشید.
 				{:else}
 					<TeX tex={String.raw`\gamma_1`} /> runs through the puncture, which is not part of the space. Drag it off.
 				{/if}
@@ -208,21 +208,21 @@
 			<p>
 				<span class="chip bad"><Icon icon={CloseIcon} size={13} stroke={2} />{t('Not homotopic', 'هموتوپ نیستند')}</span>
 				{#if isFa()}
-					دو مسیر از دو طرفِ سوراخ می‌گذرند، پس هر فیلمی که یکی را به دیگری برساند ناچار از روی سوراخ رد می‌شود.{#if hit}{' '}فیلمِ خط
+					دو مسیر از دو طرفِ سوراخ می‌روند، پس هر فیلمی که یکی را به دیگری برساند مجبور است از روی سوراخ رد شود.{#if hit}{' '}فیلمِ خط
 						راست در <TeX tex={'t \\approx ' + hit.t.toFixed(2)} /> به آن می‌خورد.{/if}
 				{:else}
-					The paths pass on opposite sides of the puncture, so every movie from one to the other has to sweep across it.{#if hit}{' '}The
-						straight-line movie hits it at <TeX tex={'t \\approx ' + hit.t.toFixed(2)} />.{/if}
+					The paths pass on opposite sides of the puncture, so every film from one to the other has to sweep across it.{#if hit}{' '}The
+						straight-line film hits it at <TeX tex={'t \\approx ' + hit.t.toFixed(2)} />.{/if}
 				{/if}
 			</p>
 		{:else}
 			<p>
 				<span class="chip good"><Icon icon={VisitedIcon} size={13} stroke={2} />{t('Homotopic', 'هموتوپ‌اند')}</span>
 				{#if isFa()}
-					هر دو مسیر از یک طرفِ سوراخ می‌گذرند، و فیلمِ خط راست <TeX tex={String.raw`\gamma_0`} /> را روی <TeX tex={String.raw`\gamma_1`} /> می‌لغزاند بی‌آنکه
-					هیچ‌وقت به سوراخ بخورد.
+					هر دو مسیر از یک طرفِ سوراخ می‌روند، و در فیلمِ خط راست <TeX tex={String.raw`\gamma_0`} /> روی <TeX tex={String.raw`\gamma_1`} /> سُر می‌خورد و هیچ‌وقت
+					به سوراخ نمی‌خورد.
 				{:else}
-					Both paths pass on the same side of the puncture, and the straight-line movie slides <TeX tex={String.raw`\gamma_0`} /> onto <TeX
+					Both paths pass on the same side of the puncture, and the straight-line film slides <TeX tex={String.raw`\gamma_0`} /> onto <TeX
 						tex={String.raw`\gamma_1`}
 					/> without ever touching it.
 				{/if}
@@ -231,12 +231,12 @@
 	</div>
 
 	<Controls>
-		<Button variant="gold" icon={playing ? PauseIcon : PlayIcon} onclick={play}>{playing ? t('Pause', 'توقف') : t('Play the movie', 'پخش فیلم')}</Button>
+		<Button variant="gold" icon={playing ? PauseIcon : PlayIcon} onclick={play}>{playing ? t('Pause', 'توقف') : t('Play the film', 'پخش فیلم')}</Button>
 		<Segmented
 			value={side}
-			label={t('Where γ1 passes', 'گاما یک از کجا می‌گذرد')}
+			label={t('Where γ1 passes', 'گاما یک از کدام طرف می‌رود')}
 			options={[
-				{ value: 'same', label: t('Same side', 'همان طرف') },
+				{ value: 'same', label: t('Same side', 'یک طرف') },
 				{ value: 'opposite', label: t('Opposite sides', 'دو طرف') }
 			]}
 			onchange={choose}

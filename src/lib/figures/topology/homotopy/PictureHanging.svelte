@@ -116,7 +116,7 @@
 		maxHeight={470}
 		label={t(
 			'A picture hanging from two nails by a string that is wound round them as the chosen word says. Pulling out a nail makes the picture swing to the other nail or fall to the floor.',
-			'تابلویی که با نخی از دو میخ آویزان است؛ نخ همان‌طور که واژهٔ انتخاب‌شده می‌گوید دور میخ‌ها پیچیده است. با کشیدن یک میخ، تابلو یا به میخ دیگر آویزان می‌ماند یا به زمین می‌افتد.'
+			'تابلویی که با یک نخ به دو میخ آویزان است؛ نخ را طبق کلمه‌ای که انتخاب کرده‌اید دور میخ‌ها پیچیده‌ایم. میخی را که بکشید، تابلو یا به میخ دیگر آویزان می‌ماند یا روی زمین می‌افتد.'
 		)}
 	>
 		<defs>
@@ -153,7 +153,7 @@
 				role="button"
 				tabindex={nails[k] ? 0 : -1}
 				aria-disabled={!nails[k]}
-				aria-label={t(`Pull out nail ${k}`, `میخ ${k} را بکشید`)}
+				aria-label={t(`Pull out nail ${k}`, `کشیدنِ میخ ${k}`)}
 				onclick={() => pull(k)}
 				onkeydown={(e) => {
 					if (e.key === 'Enter' || e.key === ' ') {
@@ -184,17 +184,17 @@
 		</div>
 		<p>
 			{#if both}
-				{t('Both nails are in. Nothing in this word cancels, so the string cannot come off.', 'هر دو میخ سر جایشان‌اند. در این واژه چیزی با چیزی ساده نمی‌شود، پس نخ آزاد نمی‌شود.')}
+				{t('Both nails are in. Nothing in this word cancels, so the string cannot come off.', 'هر دو میخ سر جایشان‌اند. در این کلمه چیزی خط نمی‌خورد، پس نخ آزاد نمی‌شود.')}
 			{:else if none && isFa()}
-				بدون میخ‌ها از واژه چیزی نمی‌ماند، و تابلو می‌افتد.
+				میخی نمانده و از کلمه هم چیزی نمانده است: تابلو می‌افتد.
 			{:else if none}
 				Without the nails nothing is left of the word, and the picture falls.
 			{:else if reduced.length === 0 && isFa()}
-				بدون میخ <TeX tex={nails.a ? 'b' : 'a'} />، از واژه <TeX tex={wordTeX(left)} /> می‌ماند که ساده می‌شود و از بین می‌رود: <strong class="falls">تابلو می‌افتد</strong>.
+				بدون میخ <TeX tex={nails.a ? 'b' : 'a'} />، از کلمه <TeX tex={wordTeX(left)} /> می‌ماند که خط می‌خورد: <strong class="falls">تابلو می‌افتد</strong>.
 			{:else if reduced.length === 0}
 				Without nail <TeX tex={nails.a ? 'b' : 'a'} /> the word is <span class="nw"><TeX tex={wordTeX(left)} />,</span> which cancels: <strong class="falls">the picture falls</strong>.
 			{:else if isFa()}
-				بدون میخ <TeX tex={nails.a ? 'b' : 'a'} />، از واژه <TeX tex={wordTeX(left)} /> می‌ماند. نخ هنوز دور میخ دیگر است و
+				بدون میخ <TeX tex={nails.a ? 'b' : 'a'} />، از کلمه <TeX tex={wordTeX(left)} /> می‌ماند. نخ هنوز دور آن یکی میخ است و
 				<strong class="hangs">تابلو آویزان می‌ماند</strong>.
 			{:else}
 				Without nail <TeX tex={nails.a ? 'b' : 'a'} /> the word is <span class="nw"><TeX tex={wordTeX(left)} />.</span> The string still goes round the other nail, and
@@ -215,7 +215,7 @@
 		/>
 		<Button onclick={() => pull('a')} disabled={!nails.a}>{t('Pull out', 'کشیدن')} <TeX tex="a" /></Button>
 		<Button onclick={() => pull('b')} disabled={!nails.b}>{t('Pull out', 'کشیدن')} <TeX tex="b" /></Button>
-		<Button icon={ResetIcon} onclick={() => again()} disabled={both}>{t('Hang it again', 'دوباره آویزان کنید')}</Button>
+		<Button icon={ResetIcon} onclick={() => again()} disabled={both}>{t('Hang it again', 'دوباره آویزانش کنید')}</Button>
 	</Controls>
 </div>
 

@@ -162,35 +162,35 @@
 		controls={{ autoRotate: false }}
 		label={t(
 			'A spiral staircase standing above a circle, one storey per turn. A gold walker moves on the staircase, and its teal shadow on the circle below runs the loop.',
-			'پلکانی مارپیچ بالای یک دایره، هر دور یک طبقه. رهروی طلایی روی پلکان می‌رود و سایهٔ فیروزه‌ای‌اش روی دایرهٔ پایین طوقه را می‌پیماید.'
+			'پلکانی مارپیچ بالای یک دایره، هر دور یک طبقه. آدمکِ طلایی روی پلکان راه می‌رود و سایهٔ فیروزه‌ای‌اش روی دایرهٔ پایین حلقه را می‌پیماید.'
 		)}
 	/>
 	<p class="readout ui" aria-live="polite">
 		{#if ended}
 			{#if isFa()}
-				سایه به خانه برگشته است، پس رهرو روی یک عدد صحیح ایستاده. از طبقهٔ {num(start)} راه افتاد و به طبقهٔ {num(start + change)} رسید:
+				سایه به خانه برگشته، پس آدمک روی یک عدد صحیح ایستاده است. از طبقهٔ {num(start)} راه افتاد و به طبقهٔ {num(start + change)} رسید:
 				<strong>عدد پیچش <TeX tex={String(change)} /></strong>.
 			{:else}
 				The shadow is home, so the walker stands on a whole number. From storey {num(start)} to storey {num(start + change)}:
 				<strong>winding number <TeX tex={String(change)} /></strong>.
 			{/if}
 		{:else}
-			{t('The walker is at height', 'رهرو در ارتفاع')} <strong class="nums">{dec(storey)}</strong>{t(
+			{t('The walker is at height', 'آدمک در ارتفاعِ')} <strong class="nums">{dec(storey)}</strong>{t(
 				'; the shadow is still under way on the circle.',
-				' است و سایه‌اش هنوز روی دایره در راه.'
+				' است و سایه‌اش هنوز روی دایره در راه است.'
 			)}
 		{/if}
 	</p>
 	<Controls>
-		<Timeline bind:value={s} duration={3.6} from="s = 0" to="s = 1" label={t('Time along the loop', 'زمان در طول طوقه')} />
+		<Timeline bind:value={s} duration={3.6} from="s = 0" to="s = 1" label={t('Time along the loop', 'زمان سفر روی حلقه')} />
 		<Segmented
 			bind:value={which}
-			label={t('Which loop the shadow runs', 'سایه کدام طوقه را می‌پیماید')}
+			label={t('Which loop the shadow runs', 'سایه کدام حلقه را می‌پیماید')}
 			options={[
 				{ value: 'once', label: t('Once round', 'یک دور') },
 				{ value: 'twice', label: t('Twice', 'دو دور') },
-				{ value: 'back', label: t('Backwards', 'وارونه') },
-				{ value: 'wander', label: t('To and fro', 'رفت و برگشت') }
+				{ value: 'back', label: t('Backwards', 'برعکس') },
+				{ value: 'wander', label: t('To and fro', 'رفت‌وبرگشت') }
 			]}
 		/>
 		<Stepper bind:value={start} min={-1} max={1} label={t('starting storey', 'طبقهٔ شروع')} />

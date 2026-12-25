@@ -209,8 +209,8 @@
 		camera={{ position: [0, 7.5, 6.1], target: [0, 0.42, 0], fov: 27 }}
 		controls={{ autoRotate: false, maxPolarAngle: 1.75 }}
 		label={t(
-			'A trefoil knot in space, seen from above and in front, with a basepoint high over it. From the basepoint three teal lassos x, y and z come down, one round each arc of the knot. A gold lasso can be slid under the strand on top at any of the three crossings; in the second view each lasso is sent to a flip of a triangle and each crossing shows whether its relation holds.',
-			'گرهِ سه‌پَر در فضا، از بالا و روبه‌رو، با نقطهٔ پایه‌ای در بلندی. از نقطهٔ پایه سه کمندِ فیروزه‌ای با نام‌های x و y و z پایین می‌آیند، هر یک دور یکی از کمان‌های گره. کمندی طلایی را می‌شود در هر یک از سه تقاطع از زیرِ رشتهٔ رویی لغزاند؛ در حالت دوم هر کمند به یکی از سه پشت‌ورو کردنِ مثلث فرستاده می‌شود و هر تقاطع نشان می‌دهد که رابطه‌اش برقرار است یا نه.'
+			'A trefoil knot in space, seen from above and in front, with a basepoint high over it. From the basepoint three teal lassos x, y and z come down, one round each arc of the knot. A gold lasso can be slid under the strand on top at each of the three crossings. In the second view each lasso is sent to a flip of a triangle, and each crossing shows whether its relation holds.',
+			'گرهِ سه‌پَر در فضا، از بالا و روبه‌رو، با نقطهٔ پایه‌ای خیلی بالاتر از گره. از این نقطه سه کمندِ فیروزه‌ای به اسم x و y و z پایین می‌آیند و هر کدام دور یکی از کمان‌های گره می‌پیچد. کمندِ طلایی را می‌شود در هر سه تقاطع از زیرِ رشتهٔ رویی رد کرد. در نمای دوم برای هر کمند یک جور پشت‌ورو کردنِ مثلث گذاشته‌ایم و کنار هر تقاطع معلوم است که رابطه‌اش برقرار است یا نه.'
 		)}
 	/>
 
@@ -222,7 +222,7 @@
 				duration={2.6}
 				from={t(`round ${names[c.in]}`, `دور ${names[c.in]}`)}
 				to={t(`round ${names[c.out]}`, `دور ${names[c.out]}`)}
-				label={t('Sliding the lasso under the crossing', 'لغزاندن کمند از زیر تقاطع')}
+				label={t('Sliding the lasso under the crossing', 'رد کردنِ کمند از زیر تقاطع')}
 			/>
 		</div>
 	{/if}
@@ -232,14 +232,14 @@
 			{#if isFa()}
 				{#if slide < 0.5}
 					<p>
-						این کمند <TeX tex={names[c.in]} /> است: از نقطهٔ پایه پایین می‌آید، یک بار دور رشته می‌پیچد و برمی‌گردد. از زیرِ رشتهٔ
+						این کمندِ <TeX tex={names[c.in]} /> است: از نقطهٔ پایه پایین می‌آید، یک بار دور رشته می‌پیچد و برمی‌گردد. حالا از زیر رشتهٔ
 						<TeX tex={names[c.over]} /> ردش کنید.
 					</p>
 				{:else}
 					<p>
-						همان کمند، پس از لغزیدن. در طولش بخوانید: از زیرِ <TeX tex={names[c.over]} />، بعد دور <TeX tex={names[c.out]} />، بعد از زیرِ
-						<TeX tex={names[c.over]} /> و برگشت. پس
-						<span class="nw"><TeX tex={afterSlide} />،</span> که همان رابطهٔ <span class="nw rel"><TeX tex={relation(picked)} /></span> است.
+						همان کمند است، بعد از رد شدن. نخش را دنبال کنید و بخوانید: از زیر <TeX tex={names[c.over]} />، دور <TeX tex={names[c.out]} />، دوباره از زیر
+						<TeX tex={names[c.over]} /> و برگشت به خانه. پس
+						<span class="nw"><TeX tex={afterSlide} />،</span> یعنی همان رابطهٔ <span class="nw rel"><TeX tex={relation(picked)} />.</span>
 					</p>
 				{/if}
 			{:else if slide < 0.5}
@@ -256,20 +256,20 @@
 			{/if}
 		{:else if !allHold}
 			<p class="bad">
-				{t('At least one crossing breaks its relation: these flips are not a picture of the loops.', 'دست‌کم یک تقاطع رابطه‌اش را نقض می‌کند: این سه پشت‌ورو کردن تصویری از طوقه‌ها نیستند.')}
+				{t('At least one crossing breaks its relation, so these flips cannot stand in for the lassos.', 'دست‌کم در یک تقاطع رابطه برقرار نیست، پس نمی‌شود این حرکت‌ها را به‌جای کمندها گذاشت.')}
 			</p>
 		{:else if distinct === 1}
 			<p>
 				{t(
-					'Every crossing checks out, but with one flip everywhere this proves nothing: a single loop round any knot does as much.',
-					'همهٔ تقاطع‌ها درست‌اند، ولی وقتی همه‌جا یک پشت‌ورو کردن نشسته باشد، این چیزی را ثابت نمی‌کند: هر گرهی از پسِ این کار برمی‌آید.'
+					'Every crossing checks out, but with the same flip everywhere this proves nothing: that works for every knot, and for a plain circle too.',
+					'همهٔ تقاطع‌ها درست درآمدند، ولی وقتی هر سه حرکت یکی باشد چیزی ثابت نمی‌شود: این کار با هر گرهی می‌شود، حتی با یک دایرهٔ ساده.'
 				)}
 			</p>
 		{:else if isFa()}
 			<p class="good">
-				همهٔ تقاطع‌ها درست‌اند، و پشت‌ورو کردن‌ها با هم جابه‌جا نمی‌شوند: <span class="nw"><TeX tex={`${flips[0].tex}${flips[1].tex} \\ne ${flips[1].tex}${flips[0].tex}`} />.</span> پس
-				کمندها هم نمی‌توانند جابه‌جا شوند: <span class="nw"><TeX tex="xy \ne yx" />.</span> دور دایره‌ای بی‌گره، هر طوقه توانی از یک کمند است و همه با هم جابه‌جا
-				می‌شوند. گرهِ سه‌پَر واقعاً گره خورده است.
+				همهٔ تقاطع‌ها درست درآمدند، و در پشت‌ورو کردن ترتیب مهم است: <span class="nw"><TeX tex={`${flips[0].tex}${flips[1].tex} \\ne ${flips[1].tex}${flips[0].tex}`} />.</span> پس
+				کمندها هم با هم جابه‌جا نمی‌شوند: <span class="nw"><TeX tex="xy \ne yx" />.</span> ولی دور دایره‌ای که گره نخورده، هر حلقه توانی از یک کمند است و
+				همه با هم جابه‌جا می‌شوند. پس گرهِ سه‌پَر واقعاً گره خورده است.
 			</p>
 		{:else}
 			<p class="good">
@@ -280,7 +280,7 @@
 		{/if}
 	</div>
 
-	<div class="chips ui" role="group" aria-label={mode === 'lassos' ? t('The three crossings', 'سه تقاطع') : t('Where each lasso goes', 'هر کمند به کجا می‌رود')} dir="ltr">
+	<div class="chips ui" role="group" aria-label={mode === 'lassos' ? t('The three crossings', 'سه تقاطع') : t('Where each lasso goes', 'به‌جای هر کمند چه گذاشته‌ایم')} dir="ltr">
 		{#if mode === 'lassos'}
 			{#each crossings as _, n (n)}
 				<button type="button" class="chip" class:on={picked === n} aria-pressed={picked === n} onclick={() => pick(n)}>
@@ -294,7 +294,7 @@
 				<button
 					type="button"
 					class="chip flip"
-					aria-label={t(`Lasso ${name} goes to the flip f${f + 1}; press to change it`, `کمند ${name} به پشت‌ورو کردنِ f${num(f + 1)} می‌رود؛ برای عوض کردن بزنید`)}
+					aria-label={t(`Lasso ${name} goes to the flip f${f + 1}; press to change it`, `به‌جای کمند ${name} پشت‌ورو کردنِ f${num(f + 1)} را گذاشته‌ایم؛ بزنید تا عوض شود`)}
 					onclick={() => cycle(i)}
 				>
 					<TeX tex={`${name}\\mapsto ${flips[f].tex}`} />
@@ -317,10 +317,10 @@
 	<div class="ctl ui">
 		<Segmented
 			bind:value={mode}
-			label={t('What to show', 'چه چیزی نشان داده شود')}
+			label={t('What to show', 'چه چیزی را نشان بدهیم')}
 			options={[
 				{ value: 'lassos', label: t('Lassos and relations', 'کمندها و رابطه‌ها') },
-				{ value: 'flips', label: t('Send them to the triangle', 'فرستادن به مثلث') }
+				{ value: 'flips', label: t('Send them to the triangle', 'امتحان با مثلث') }
 			]}
 		/>
 		{#if mode === 'flips'}

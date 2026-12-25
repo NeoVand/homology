@@ -102,11 +102,11 @@
 	}
 
 	const types = $derived([`\\simeq \\text{${t('a point', 'یک نقطه')}}`, String.raw`\simeq S^1`, String.raw`\simeq S^1 \vee S^1`]);
-	const next = $derived([t('shrink it onto its skeleton', 'جمعش کنید روی اسکلتش'), t('make it as small as it can get', 'تا جایی که می‌شود کوچکش کنید'), t('make it thick again', 'دوباره ضخیمش کنید')]);
+	const next = $derived([t('shrink it onto its skeleton', 'آن را روی اسکلتش جمع کنید'), t('make it as small as it can get', 'تا جایی که می‌شود کوچکش کنید'), t('make it thick again', 'دوباره ضخیمش کنید')]);
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 {W} {H}" maxHeight={460} label={t('Ten thick capital letters. Each can shrink onto its thin skeleton and then to a point, a circle or a figure eight; the letters sort into these three families', 'ده حرف بزرگ و ضخیم لاتین. هر یک می‌تواند روی اسکلت نازکش و سپس تا یک نقطه، یک دایره یا یک هشتِ لاتین جمع شود؛ حرف‌ها در همین سه خانواده جا می‌گیرند')}>
+	<Svg viewBox="0 0 {W} {H}" maxHeight={460} label={t('Ten thick capital letters. Each can shrink onto its thin skeleton and then to a point, a circle or a figure eight; the letters sort into these three families', 'ده حرف بزرگ و ضخیم لاتین. هر کدام اول روی اسکلتِ نازکش جمع می‌شود و بعد به یک نقطه، یک دایره یا یک هشتِ لاتین می‌رسد؛ حرف‌ها همین سه دسته‌اند')}>
 		<defs>
 			<linearGradient id="lm-fill" x1="0" y1="0" x2="100" y2="140" gradientUnits="userSpaceOnUse">
 				<stop offset="0" stop-color="#58a9c0" />
@@ -173,12 +173,12 @@
 			options={[
 				{ value: 0, label: t('Thick', 'ضخیم') },
 				{ value: 1, label: t('Thin', 'نازک') },
-				{ value: 2, label: t('As small as possible', 'هرچه کوچک‌تر') }
+				{ value: 2, label: t('As small as possible', 'تا حد ممکن کوچک') }
 			]}
 			label={t('Size of the letters', 'اندازهٔ حرف‌ها')}
 			onchange={(v) => v !== '' && setAll(v as Stage)}
 		/>
-		<Toggle bind:checked={sorted} label={t('Sort by homotopy type', 'دسته‌بندی بر اساس نوع هموتوپی')} />
+		<Toggle bind:checked={sorted} label={t('Sort by homotopy type', 'دسته‌بندی با نوع هموتوپی')} />
 	</Controls>
 </div>
 

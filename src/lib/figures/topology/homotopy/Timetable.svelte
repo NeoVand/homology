@@ -1,5 +1,5 @@
 <script lang="ts">
-	// A homotopy H : I × I → X drawn as a square (trip time s across, stage t up)
+	// A homotopy H : I × I → X drawn as a square (trip time s across, film time t up)
 	// next to the space X itself, a flower of three loops at x0. The point
 	// (s, t) in the square is where the traveller is at moment s of the stage-t
 	// trip: the bead on the flower. Associativity: (α·β)·γ and α·(β·γ) differ
@@ -134,7 +134,7 @@
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
-	<Svg viewBox={narrow ? '0 0 310 650' : '0 0 680 330'} maxHeight={narrow ? 720 : 430} label={tr('A homotopy drawn as a square next to a flower of three loops; a point of the square is the traveller’s position on the flower', 'هموتوپی به شکل یک مربع، کنار گلی با سه طوقه؛ هر نقطهٔ مربع جای مسافر را روی گل نشان می‌دهد')}>
+	<Svg viewBox={narrow ? '0 0 310 650' : '0 0 680 330'} maxHeight={narrow ? 720 : 430} label={tr('A homotopy drawn as a square, next to three loops that look like the petals of a flower; each point of the square says where on the flower the traveller is', 'هموتوپی به شکل یک مربع، کنار سه حلقه که مثل گلبرگ‌های یک گل‌اند؛ هر نقطهٔ مربع می‌گوید مسافر کجای گل است')}>
 		<!-- ── the square ─────────────────────────────────────────── -->
 		{#if mode === 'assoc'}
 			<path d="M{sx(0)} {ty(0)} L{sx(0.25)} {ty(0)} L{sx(0.5)} {ty(1)} L{sx(0)} {ty(1)} Z" fill="rgba(242,208,143,0.16)" />
@@ -172,7 +172,7 @@
 			<line x1={sx(0.5)} x2={sx(0.5)} y1={ty(0)} y2={ty(1)} stroke="var(--rose)" stroke-opacity="0.7" stroke-dasharray="4 4" />
 			<circle cx={sx(0.5)} cy={ty(t)} r="3.5" fill="var(--rose)" />
 			<SvgTeX x={sx(0.5)} y={ty(0) + 20} tex={String.raw`\alpha\cdot\bar\alpha`} size={15} w={80} h={24} />
-			<text x={sx(0.5)} y={ty(1) - 13} text-anchor="middle" class="words">{tr('the constant loop', 'طوقهٔ ثابت')}</text>
+			<text x={sx(0.5)} y={ty(1) - 13} text-anchor="middle" class="words">{tr('the constant loop', 'حلقهٔ ثابت')}</text>
 		{/if}
 		<rect x={X0} y={Y0} width={SZ} height={SZ} fill="none" stroke="rgba(216,178,110,0.4)" />
 		<SvgTeX x={X0 - 30} y={ty(0)} tex="t=0" size={narrow ? 14 : 12} w={56} h={20} color="var(--ink-faint)" />
@@ -215,7 +215,7 @@
 			y={ty(t)}
 			r={7.5}
 			color="#fbf6e8"
-			label={tr('The point (s, t) of the square: left and right change the moment s, up and down change the stage t', 'نقطهٔ (s, t) در مربع: چپ و راست لحظهٔ s و بالا و پایین مرحلهٔ t را عوض می‌کند')}
+			label={tr('The point (s, t) of the square: left and right change the trip time s, up and down change the film time t', 'نقطهٔ (s, t) در مربع: با چپ و راست زمان سفر s عوض می‌شود و با بالا و پایین زمان فیلم t')}
 			valuetext={`s = ${s.toFixed(2)}, t = ${t.toFixed(2)}`}
 			ondrag={setFrom}
 			onkey={(dx, dy) => {
@@ -278,20 +278,20 @@
 	<p class="readout ui" aria-live="polite">
 		{#if mode === 'assoc'}
 			{#if isFa()}
-				در مرحلهٔ <b class="nums">{isolateMath(`t = ${t.toFixed(2)}`)}</b> سفر تا لحظهٔ <span class="nums">{isolateMath(`s = ${b1.toFixed(2)}`)}</span>
-				روی <span class="a">α</span> است، تا <span class="nums">{isolateMath(`s = ${b2.toFixed(2)}`)}</span> روی <span class="b">β</span>، و پس از آن روی
-				<span class="c">γ</span>. از <span class="nums">{isolateMath('t = 0')}</span> تا <span class="nums">{isolateMath('t = 1')}</span> فقط زمان‌بندی عوض می‌شود.
+				در فریمِ <b class="nums">{isolateMath(`t = ${t.toFixed(2)}`)}</b> مسافر تا <span class="nums">{isolateMath(`s = ${b1.toFixed(2)}`)}</span>
+				روی <span class="a">α</span> است، بعد تا <span class="nums">{isolateMath(`s = ${b2.toFixed(2)}`)}</span> روی <span class="b">β</span>، و از آنجا به بعد روی
+				<span class="c">γ</span>. از <span class="nums">{isolateMath('t = 0')}</span> تا <span class="nums">{isolateMath('t = 1')}</span> فقط برنامهٔ زمانی عوض می‌شود.
 			{:else}
-				At stage <b class="nums">t = {t.toFixed(2)}</b> the trip runs <span class="a">α</span> until
+				In the frame <b class="nums">t = {t.toFixed(2)}</b> the trip runs <span class="a">α</span> until
 				<span class="nums">s = {b1.toFixed(2)}</span>, <span class="b">β</span> until <span class="nums">s = {b2.toFixed(2)}</span>, then
 				<span class="c">γ</span>. Only the timing changes from <span class="nums">t = 0</span> to <span class="nums">t = 1</span>.
 			{/if}
 		{:else if isFa()}
-			در مرحلهٔ <b class="nums">{isolateMath(`t = ${t.toFixed(2)}`)}</b> مسافر روی <span class="a">α</span> پیش می‌رود، {t < 0.995
-				? `پس از پیمودن ${num(Math.round((1 - t) * 100))}٪ از آن برمی‌گردد`
-				: 'همان اول برمی‌گردد'} و همان راه را پس می‌آید. در <span class="nums">{isolateMath('t = 1')}</span> اصلاً از <span class="nums">{isolateMath('x₀')}</span> دور نمی‌شود.
+			در فریمِ <b class="nums">{isolateMath(`t = ${t.toFixed(2)}`)}</b> مسافر روی <span class="a">α</span> راه می‌افتد، {t < 0.995
+				? `بعد از ${num(Math.round((1 - t) * 100))}٪ از راه دور می‌زند`
+				: 'همان اول دور می‌زند'} و از همان راه برمی‌گردد. در <span class="nums">{isolateMath('t = 1')}</span> اصلاً از <span class="nums">{isolateMath('x₀')}</span> تکان نمی‌خورد.
 		{:else}
-			At stage <b class="nums">t = {t.toFixed(2)}</b> the trip runs out along <span class="a">α</span>, turns back {t < 0.995
+			In the frame <b class="nums">t = {t.toFixed(2)}</b> the trip runs out along <span class="a">α</span>, turns back {t < 0.995
 				? `after ${Math.round((1 - t) * 100)}% of it`
 				: 'at once'}, and retraces its steps. At <span class="nums">t = 1</span> it never leaves x₀.
 		{/if}
@@ -306,7 +306,7 @@
 			]}
 			label={tr('Which homotopy', 'کدام هموتوپی')}
 		/>
-		<Button icon={playing ? PauseIcon : PlayIcon} onclick={play}>{playing ? tr('Pause', 'توقف') : tr('Run the trip', 'سفر را پخش کنید')}</Button>
+		<Button icon={playing ? PauseIcon : PlayIcon} onclick={play}>{playing ? tr('Pause', 'توقف') : tr('Run the trip', 'پخش سفر')}</Button>
 	</Controls>
 </div>
 

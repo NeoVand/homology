@@ -259,7 +259,7 @@
 
 <div class="grid">
 	<div class="plane">
-		<Svg viewBox="0 0 420 380" maxHeight={440} label={t('A closed curve in the plane around a puncture; a probe moves along it and the angle it sweeps is recorded', 'خمی بسته در صفحه، دور یک سوراخ؛ نشانگری روی آن می‌رود و زاویه‌ای که می‌پیماید ثبت می‌شود')}>
+		<Svg viewBox="0 0 420 380" maxHeight={440} label={t('A loop in the plane around a puncture; a probe moves along it, and the angle it sweeps is recorded', 'حلقه‌ای در صفحه، دور یک سوراخ؛ نشانگری روی آن راه می‌رود و زاویه‌ای که می‌چرخد ثبت می‌شود')}>
 			<defs>
 				<pattern id="wn-grid" width={S / 2} height={S / 2} patternUnits="userSpaceOnUse" x={CX} y={CY}>
 					<path d="M {S / 2} 0 L 0 0 0 {S / 2}" fill="none" stroke="rgba(160,180,255,0.07)" stroke-width="1" />
@@ -286,7 +286,7 @@
 						x={q[0]}
 						y={q[1]}
 						r={5.5}
-						label={t(`Control point ${i + 1} of the loop: drag it, or use the arrow keys`, `نقطهٔ کنترل شمارهٔ ${num(i + 1)} روی طوقه: بکشیدش یا از کلیدهای جهت استفاده کنید`)}
+						label={t(`Point ${i + 1} of the loop: drag it, or use the arrow keys`, `نقطهٔ شمارهٔ ${num(i + 1)} حلقه: آن را بکشید یا کلیدهای جهت‌دار را بزنید`)}
 						ondrag={(pt) => {
 							edit();
 							ctrl[i] = fromPx(pt);
@@ -306,7 +306,7 @@
 				y={holePx[1]}
 				r={9}
 				color="var(--rose)"
-				label={t('The puncture: drag it, or use the arrow keys', 'سوراخ: بکشیدش یا از کلیدهای جهت استفاده کنید')}
+				label={t('The puncture: drag it, or use the arrow keys', 'سوراخ: آن را بکشید یا کلیدهای جهت‌دار را بزنید')}
 				ondrag={(pt) => {
 					edit();
 					hole = fromPx(pt);
@@ -323,7 +323,7 @@
 				y={probePx[1]}
 				r={7}
 				color="var(--teal)"
-				label={t('The probe: drag it along the loop, or use the arrow keys', 'نشانگر: در طول طوقه بکشیدش یا از کلیدهای جهت استفاده کنید')}
+				label={t('The probe: drag it along the loop, or use the arrow keys', 'نشانگر: آن را روی حلقه بکشید یا کلیدهای جهت‌دار را بزنید')}
 				valuetext={t(`time ${tau.toFixed(2)}, ${fmt(swept)} turns`, `زمان ${dec(tau)}، ${fmt(swept)} دور`)}
 				ondrag={dragProbe}
 				onkey={(dx, dy) => {
@@ -334,8 +334,8 @@
 		</Svg>
 	</div>
 	<div class="lift">
-		<Svg viewBox="0 0 320 370" maxHeight={430} label={t('Graph of the total angle swept, in turns, against time along the loop', 'نمودار کل زاویهٔ پیموده، بر حسب دور، در برابر زمان در طول طوقه')}>
-			<text x="171" y="24" text-anchor="middle" class="axis">{t('angle swept, in turns', 'زاویهٔ پیموده، بر حسب دور')}</text>
+		<Svg viewBox="0 0 320 370" maxHeight={430} label={t('Graph of the angle swept up to each moment, in turns', 'نمودارِ زاویه‌ای که تا هر لحظه چرخیده‌ایم، بر حسب دور')}>
+			<text x="171" y="24" text-anchor="middle" class="axis">{t('angle swept, in turns', 'زاویهٔ چرخش، بر حسب دور')}</text>
 			{#each ints as k (k)}
 				<line x1={GX0} x2={GX1} y1={gy(k)} y2={gy(k)} stroke={k === 0 ? 'rgba(235,229,213,0.35)' : 'rgba(216,178,110,0.18)'} stroke-dasharray={k === 0 ? undefined : '3 5'} />
 				<SvgTeX x={GX0 - 16} y={gy(k)} tex={String(k)} size={13} color="var(--ink-dim)" w={28} h={20} />
@@ -379,12 +379,12 @@
 		<span class="warn"
 			>{t(
 				'The loop runs through the puncture: here the winding number is undefined. It jumps as you drag across.',
-				'طوقه از خودِ سوراخ می‌گذرد: اینجا عدد پیچش تعریف نمی‌شود. وقتی از روی سوراخ ردش می‌کنید، عدد می‌پرد.'
+				'حلقه از خودِ سوراخ رد شده و اینجا عدد پیچش تعریف نمی‌شود. از روی سوراخ که ردش کنید، عدد یک‌دفعه می‌پرد.'
 			)}</span
 		>
 	{:else}
 		<span
-			>{t('angle swept so far', 'زاویهٔ پیموده تا اینجا')}
+			>{t('angle swept so far', 'چرخش تا اینجا')}
 			<strong class="nums">{fmt(swept)}</strong>
 			{t('turns', 'دور')}</span
 		>
@@ -392,27 +392,27 @@
 		{#if film === 1}
 			<span class="done">
 				{#if isFa()}
-					ترفیع حالا سربالاییِ راستی است، و سایه‌اش طوقهٔ <TeX tex={`\\omega_{${winding}}`} />{winding === 0 ? '، یعنی طوقهٔ ثابت' : ''}.
+					ترفیع حالا صاف است، و سایه‌اش حلقهٔ <TeX tex={`\\omega_{${winding}}`} />{winding === 0 ? '، یعنی همان حلقهٔ ثابت' : ''} است.
 				{:else}
-					The lift is now a straight ramp, and its shadow is the loop <TeX tex={`\\omega_{${winding}}`} />{winding === 0 ? ', which stays at home' : ''}.
+					The lift is now a straight ramp, and its shadow is the loop <TeX tex={`\\omega_{${winding}}`} />{winding === 0 ? ', the constant loop' : ''}.
 				{/if}
 			</span>
 		{/if}
 	{/if}
 </div>
 <Controls>
-	<Button variant="gold" icon={playing ? PauseIcon : PlayIcon} onclick={play}>{playing ? t('Pause', 'توقف') : t('Run round', 'یک بار دور بزنید')}</Button>
+	<Button variant="gold" icon={playing ? PauseIcon : PlayIcon} onclick={play}>{playing ? t('Pause', 'توقف') : t('Run round', 'یک دور بزنید')}</Button>
 	<Button icon={straight ? ResetIcon : TightenIcon} onclick={toggleStraight} disabled={touching}
-		>{straight ? t('Let it go', 'رهایش کنید') : t('Straighten the lift', 'ترفیع را راست کنید')}</Button
+		>{straight ? t('Let it go', 'رهایش کنید') : t('Straighten the lift', 'ترفیع را صاف کنید')}</Button
 	>
 	<Segmented
 		bind:value={preset}
-		label={t('A loop to start from', 'طوقه‌ای برای شروع')}
+		label={t('A loop to start from', 'حلقه‌ای برای شروع')}
 		options={[
 			{ value: 'once', label: t('Once around', 'یک دور') },
 			{ value: 'twice', label: t('Twice', 'دو دور') },
-			{ value: 'backwards', label: t('Backwards', 'وارونه') },
-			{ value: 'zero', label: t('Not around', 'بی‌دور') }
+			{ value: 'backwards', label: t('Backwards', 'برعکس') },
+			{ value: 'zero', label: t('Not around', 'کنار سوراخ') }
 		]}
 		onchange={(v) => v && load(v)}
 	/>

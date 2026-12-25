@@ -134,8 +134,8 @@
 				onTorus(loopB, (x) => [u0 + x, 0.5 - w * tie(x) * (0.24 + 0.07 * Math.sin(5 * TAU * x))]);
 				nameA.show(k > 0.5);
 				nameB.show(k > 0.5);
-				lblS.set(gone ? `<span class="ok">${t('shrunk to a point', 'به یک نقطه جمع شد')}</span>` : t('a loop on the sphere', 'طوقه‌ای روی کره'));
-				lblT.set(k > 0.97 ? `<span class="stuck">${t('taut, but stuck', 'کشیده شدند، ولی گیر کردند')}</span>` : t('two loops on the torus', 'دو طوقه روی چنبره'));
+				lblS.set(gone ? `<span class="ok">${t('shrunk to a point', 'جمع شد و یک نقطه شد')}</span>` : t('a loop on the sphere', 'حلقه‌ای روی کره'));
+				lblT.set(k > 0.97 ? `<span class="stuck">${t('taut, but stuck', 'کشیده شدند و گیر کردند')}</span>` : t('two loops on the torus', 'دو حلقه روی چنبره'));
 				ctx.invalidate();
 			}
 		};
@@ -157,11 +157,11 @@
 		controls={{ autoRotate: false }}
 		label={t(
 			'A sphere with a wavy gold loop that slides round and shrinks into its basepoint, and a torus with a gold loop around the tube and a teal loop around the hole, which tighten but cannot shrink.',
-			'کره‌ای با یک طوقهٔ موج‌دار طلایی که می‌لغزد و در نقطهٔ پایه‌اش جمع می‌شود، و چنبره‌ای با طوقه‌ای طلایی دور لوله و طوقه‌ای فیروزه‌ای دور سوراخ، که کشیده می‌شوند ولی جمع نمی‌شوند.'
+			'کره‌ای با یک حلقهٔ طلاییِ موج‌دار که سُر می‌خورد و در نقطهٔ پایه‌اش جمع می‌شود، و چنبره‌ای با یک حلقهٔ طلایی دور لوله و یک حلقهٔ فیروزه‌ای دور سوراخ، که کشیده می‌شوند ولی جمع نمی‌شوند.'
 		)}
 	/>
 	<Controls>
-		<Timeline bind:value={s} duration={3.4} from={t('loose', 'شُل')} to={t('tight', 'کشیده')} label={t('Pulling the loops tight', 'کشیدن طوقه‌ها')} />
+		<Timeline bind:value={s} duration={3.4} from={t('loose', 'شُل')} to={t('tight', 'کشیده')} label={t('Pulling the loops tight', 'کشیدنِ حلقه‌ها')} />
 	</Controls>
 </div>
 

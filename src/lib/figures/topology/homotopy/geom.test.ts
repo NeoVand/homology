@@ -78,7 +78,7 @@ describe('straight-line homotopy in a punctured plane', () => {
 	it('paths on the same side sweep a region that misses the hole', () => {
 		expect(straightLineHit(over, over2, [5, -1])).toBeNull();
 	});
-	it('paths on opposite sides force the movie through the hole', () => {
+	it('paths on opposite sides force the film through the hole', () => {
 		const hit = straightLineHit(over, under, hole);
 		expect(hit).not.toBeNull();
 		expect(hit!.s).toBeCloseTo(0.5, 1);

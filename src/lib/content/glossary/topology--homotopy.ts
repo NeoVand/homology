@@ -6,7 +6,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'reparametrization',
 		term: 'Reparametrization',
-		def: 'Re-timing a path without changing the trail it traces, for example running it twice as fast. Reparametrized paths are homotopic.',
+		def: 'Changing the timing of a path but not the trail it leaves, for example by stopping for lunch on the way. A reparametrized path is homotopic to the original one, with the ends held still.',
 		chapter,
 		see: ['path', 'homotopy']
 	},
@@ -29,7 +29,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'path-homotopy',
 		term: 'Path homotopy',
-		def: 'A homotopy between two paths with the same ends that keeps both ends fixed throughout ("relative to the endpoints").',
+		def: 'A homotopy between two paths with the same ends that holds both ends still for the whole film (“relative to the endpoints”).',
 		chapter,
 		anchor: 'def-path-homotopy',
 		see: ['homotopy', 'fundamental-group']
@@ -37,7 +37,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'homotopy-class',
 		term: 'Homotopy class',
-		def: 'The equivalence class \\([f]\\) of a map (or of a path, with ends fixed) under the relation "is homotopic to".',
+		def: 'The equivalence class \\([f]\\) of a map (or of a path, with ends fixed) under the relation “is homotopic to”.',
 		chapter,
 		see: ['homotopic']
 	},
@@ -58,7 +58,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'homotopy-equivalence',
 		term: 'Homotopy equivalence',
-		def: 'A map \\(f\\colon X \\to Y\\) with a map \\(g\\colon Y \\to X\\) back such that \\(g \\circ f \\simeq \\id_X\\) and \\(f \\circ g \\simeq \\id_Y\\). Spaces joined by one are **homotopy equivalent**, written \\(X \\simeq Y\\): "the same shape in a broader sense".',
+		def: 'A map \\(f\\colon X \\to Y\\) with a map \\(g\\colon Y \\to X\\) back such that \\(g \\circ f \\simeq \\id_X\\) and \\(f \\circ g \\simeq \\id_Y\\). Spaces joined by one are **homotopy equivalent**, written \\(X \\simeq Y\\).',
 		chapter,
 		anchor: 'def-homotopy-equivalence',
 		see: ['homotopy-type', 'deformation-retraction']
@@ -74,7 +74,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'deformation-retraction',
 		term: 'Deformation retraction',
-		def: 'A homotopy that starts at the identity of \\(X\\), ends with everything inside a subspace \\(A\\), and never moves the points of \\(A\\). Then \\(A \\simeq X\\). Example: the punctured plane onto a circle.',
+		def: 'A homotopy that starts at the identity of \\(X\\), ends with everything inside a subspace \\(A\\), and never moves the points of \\(A\\). Then \\(A \\simeq X\\). Examples: the punctured plane onto a circle, a cone onto its tip.',
 		chapter,
 		anchor: 'def-deformation-retraction',
 		see: ['homotopy-equivalence', 'retraction']
@@ -82,7 +82,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'contractible',
 		term: 'Contractible',
-		def: 'A space homotopy equivalent to a point; equivalently, its identity map is homotopic to a constant map. \\(\\R^n\\), disks and trees are contractible; circles and spheres are not.',
+		def: 'A space homotopy equivalent to a point; equivalently, its identity map is homotopic to a constant map. \\(\\R^n\\), disks, trees and cones are contractible; circles and spheres are not.',
 		chapter,
 		anchor: 'def-contractible',
 		see: ['homotopy-equivalence', 'simply-connected']
@@ -90,7 +90,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'null-homotopic',
 		term: 'Null-homotopic',
-		def: 'Homotopic to a constant map. A loop is null-homotopic when it can be shrunk to its basepoint within the space — equivalently, when it is the rim of a disk mapped into the space.',
+		def: 'Homotopic to a constant map. A loop is null-homotopic when it can be shrunk to its basepoint within the space or, equivalently, when it is the rim of a disk mapped into the space.',
 		chapter,
 		anchor: 'prop-shrink-fill',
 		see: ['loop', 'simply-connected']
@@ -121,7 +121,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'inverse-path',
 		term: 'Inverse (reverse) path',
-		def: 'The same journey run backwards: \\(\\bar\\alpha(s) = \\alpha(1-s)\\). A loop followed by its reverse is homotopic to the constant loop.',
+		def: 'The same trip taken backwards: \\(\\bar\\alpha(s) = \\alpha(1-s)\\). A loop followed by its reverse is homotopic to the constant loop.',
 		chapter,
 		anchor: 'def-concatenation',
 		see: ['concatenation']
@@ -145,7 +145,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'winding-number',
 		term: 'Winding number',
-		def: 'The net number of times a loop in the punctured plane (or the circle) goes round, counter-clockwise counted positive. It gives the isomorphism \\(\\pi_1(S^1) \\cong \\Z\\).',
+		def: 'The net number of times a loop in the punctured plane (or the circle) goes round, anticlockwise turns counting as positive. It gives the isomorphism \\(\\pi_1(S^1) \\cong \\Z\\).',
 		chapter,
 		anchor: 'def-winding-number',
 		see: ['lift', 'fundamental-group']
@@ -175,7 +175,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'commutator',
 		term: 'Commutator',
-		def: 'The element \\([a,b] = aba^{-1}b^{-1}\\) of a group; it is the identity exactly when \\(a\\) and \\(b\\) commute. On the figure eight it is a loop that cannot be shrunk although it goes round each circle zero times net.',
+		def: 'The element \\([a,b] = aba^{-1}b^{-1}\\) of a group; it is the identity if and only if \\(ab = ba\\). On the figure eight it is a loop that cannot be shrunk, although it goes round each circle as often one way as the other.',
 		chapter,
 		anchor: 'figure-eight',
 		see: ['free-group', 'abelianization']
@@ -191,7 +191,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'homotopy-invariant',
 		term: 'Homotopy invariant',
-		def: 'A quantity attached to spaces that is the same for homotopy-equivalent spaces, such as the fundamental group or, later, homology. It may be computed on the simplest space of a homotopy type.',
+		def: 'A label attached to spaces, such as a number or a group, that is the same for homotopy equivalent spaces. The fundamental group is one; later, homology is another. It may be computed on the simplest space of a homotopy type.',
 		chapter,
 		see: ['homotopy-equivalence', 'fundamental-group']
 	},
