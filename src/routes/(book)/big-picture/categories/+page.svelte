@@ -300,7 +300,7 @@
 		<strong>\(\mathsf{hTop}\)</strong>, the <dfn>homotopy category</dfn>: the same objects as \(\Top\), but an arrow \(X\to Y\) is a
 		<em>homotopy class</em> \([f]\) of continuous maps (<Ref to="topology/homotopy" />). We compose classes by composing
 		representatives, \([g]\circ[f] = [g\circ f]\). This is well defined: if \(f\simeq f'\) and \(g\simeq g'\), then \(g\circ
-		f\simeq g'\circ f'\), so the answer does not depend on which representatives you pick. It is the first of the book’s four ideas
+		f\simeq g'\circ f'\), so the answer does not depend on which representatives you pick. (Think of two films. First run the film from \(f\) to \(f'\) and follow every frame by \(g\). Then keep \(f'\), and run the film from \(g\) to \(g'\).) It is the first of the book’s four ideas
 		once more, a quotient. Declare homotopic maps equal, and you have a new world to work in.
 	</li>
 	<li>
@@ -381,7 +381,7 @@
 	<TwoRoads />
 	{#snippet caption()}
 		A commutative square from everyday life, with a thermometer at every corner. Converting only changes the scale beside the tube;
-		warming lifts the liquid. Converting Celsius to Fahrenheit and then warming by \(18^\circ\mathrm F\) gives the same reading as
+		warming lifts the liquid. (To convert, multiply by \(1.8\) and add \(32\). So a step of \(10\) degrees Celsius is a step of \(18\) degrees Fahrenheit, wherever you start.) Converting Celsius to Fahrenheit and then warming by \(18^\circ\mathrm F\) gives the same reading as
 		warming by \(10^\circ\mathrm C\) and then converting, for every starting temperature: the square commutes. Change the gold arrow
 		that warms to “\(+10^\circ\mathrm F\)” and it no longer does. A diagram is a <em>claim</em>, and a claim can be false.
 	{/snippet}
@@ -532,11 +532,10 @@
 </ul>
 
 <p>
-	The next figure shows one functor at work on a small diagram. On top are three spaces and two continuous maps. Think of a point of
-	the circle as a complex number \(z\) of size 1, and remember that multiplying two such numbers adds their angles. A point of the
+	The next figure shows one functor at work on a small diagram. On top are three spaces and two continuous maps. Think of a point of the circle as a <Ref to="homology/exact-sequences" hash="complex-numbers">complex number</Ref> \(z\) of size 1, and remember that multiplying two such numbers adds their angles. A point of the
 	torus is a pair of them: the first says how far round the tube, the second how far round the hole. The map \(f\colon S^1\to T^2\),
 	\(f(z) = (z^p, z^q)\), wraps the circle \(p\) times around the tube and \(q\) times around the hole. The map \(g\colon T^2\to S^1\)
-	sends \((x,y)\) to \(x^r y^s\): it multiplies the two angles by \(r\) and \(s\) and adds them. On the bottom is what \(H_1\) makes
+	sends \((x,y)\) to \(x^r y^s\): it multiplies the two angles by \(r\) and \(s\) and adds them. (So you can forget the complex numbers and think of angles alone: \(f\) sends \(\theta\) to the pair \((p\theta, q\theta)\), and \(g\) sends \((\alpha,\beta)\) to \(r\alpha + s\beta\). A negative number means going round backwards.) On the bottom is what \(H_1\) makes
 	of all this.
 </p>
 
@@ -796,7 +795,7 @@
 \[ \begin{array}{ccc} V & \xrightarrow{\;\mathrm{ev}_V\;} & V^{**} \\ {\scriptstyle T}\big\downarrow & & \big\downarrow{\scriptstyle T^{**}} \\ W & \xrightarrow[\;\mathrm{ev}_W\;]{} & W^{**} \end{array} \]
 <p>
 	commutes for <em>every</em> linear map \(T\). Here \(T^{**} = (T^*)^*\) is the double-dual map, \(T^{**}(\xi) = \xi\circ T^*\).
-	Check it on a vector \(v\): going across then down gives \(\mathrm{ev}_V(v)\circ T^*\), which eats \(\psi\in W^*\) and returns
+	Try it with numbers first. Take \(v = (3,5)\), let \(T\) double every vector, and let \(\psi\) be “add the two coordinates”. Across, then down: \(T^*\) turns \(\psi\) into “double, then add”, and at \(v\) that gives \(6 + 10 = 16\). Down, then across: \(Tv = (6,10)\), and \(\psi\) reads off \(16\). Now the same with letters, for any vector \(v\): going across then down gives \(\mathrm{ev}_V(v)\circ T^*\), which eats \(\psi\in W^*\) and returns
 	\(\mathrm{ev}_V(v)(T^*\psi) = (T^*\psi)(v) = \psi(Tv)\). Going down then across gives \(\mathrm{ev}_W(Tv)\), which eats \(\psi\)
 	and returns \(\psi(Tv)\). The same number, and that is the entire proof. Put any two functors in place of the two columns, and you have
 	the definition:
@@ -839,7 +838,7 @@
 		\(\beta(v)\) and \(\beta(Tv)\) drawn as stacks of level lines, as in <Ref to="cohomology/differential-forms" />. The last corner
 		shows both answers at once: dashed violet for “across, then down”, solid teal for “down, then across”. The two stacks coincide
 		for every \(v\) only when \(T\) is a rotation or a reflection. For “Double”, one route gives “dot with \(2v\)” and the other “dot
-		with \(\tfrac12 v\)”. The reason: \(\beta(v)\) is “take the dot product with \(v\)”, a measurement built from lengths and
+		with \(\tfrac12 v\)”. The reason: for \(v = (a,b)\), \(\beta(v) = a\,e_1^* + b\,e_2^*\) sends \((x,y)\) to \(ax + by\). It is “take the dot product with \(v\)”, a measurement built from lengths and
 		angles, and a general linear map does not preserve lengths and angles. Now switch to “Evaluation ev”: the two answers agree for
 		every \(T\), because in coordinates \(T^{**}\) is \(T\) again.
 	{/snippet}
@@ -885,8 +884,7 @@
 	</li>
 	<li>
 		<strong>The connecting homomorphism.</strong> In the long exact sequence of a pair (<Ref to="homology/exact-sequences" />), the
-		<Term t="connecting-homomorphism">connecting map</Term> \(\partial\colon H_n(X,A)\to H_{n-1}(A)\) is natural: a map of pairs
-		\(f\colon(X,A)\to(Y,B)\) gives a commuting square
+		<Term t="connecting-homomorphism">connecting map</Term> \(\partial\colon H_n(X,A)\to H_{n-1}(A)\) is natural. Take a <Term t="map-of-pairs">map of pairs</Term> \(f\colon(X,A)\to(Y,B)\), that is, a continuous map \(X\to Y\) that sends every point of \(A\) into \(B\). It gives a commuting square
 		\[ \begin{array}{ccc} H_n(X,A) & \xrightarrow{\;\partial\;} & H_{n-1}(A) \\ {\scriptstyle f_*}\big\downarrow & & \big\downarrow{\scriptstyle f_*} \\ H_n(Y,B) & \xrightarrow[\;\partial\;]{} & H_{n-1}(B) \end{array} \]
 		The two functors are \((X,A)\mapsto H_n(X,A)\) and \((X,A)\mapsto H_{n-1}(A)\), both defined on pairs of spaces, and \(\partial\)
 		is the natural transformation between them. So a map of pairs induces a whole ladder of commuting squares between two long exact
@@ -975,8 +973,7 @@
 	</li>
 	<li>
 		In a poset: a product of \(a\) and \(b\) is an element \(p\le a\), \(p\le b\) such that every \(x\) with \(x\le a\) and \(x\le b\)
-		satisfies \(x\le p\). It is their <em>greatest lower bound</em>. For the real numbers under \(\le\) it is \(\min(a,b)\); for positive
-		integers under divisibility it is the greatest common divisor.
+		satisfies \(x\le p\). It is their <em>greatest lower bound</em>. For the real numbers under \(\le\) it is \(\min(a,b)\); for positive integers under divisibility it is the greatest common divisor, because <Ref to="foundations/groups" hash="lem-gcd">every common divisor divides it</Ref>.
 	</li>
 </ul>
 
@@ -1106,7 +1103,7 @@
 	matrices we met above (objects \(0,1,2,\dots\), arrows matrices). In one direction, send \(n\) to \(\R^n\) and a matrix to the linear
 	map it defines. In the other direction, choose a basis for every space; then send \(V\) to the number \(\dim V\), and a linear map to
 	its matrix in the chosen bases. Go there and back and you may land on a different space, \(\R^n\) in place of \(V\), but the chosen
-	bases supply an isomorphism between the two, and these isomorphisms are natural. So the two categories are equivalent, even though
+	bases supply an isomorphism between the two, and these isomorphisms are natural. (Natural, although we chose? Yes. The matrix of a map was written in these very bases, so the squares commute by construction. With \(V\) and \(V^*\) the trouble was that no choice suits all maps at once.) So the two categories are equivalent, even though
 	one has a single object for each dimension and the other has a host of different-looking spaces. This is the precise sense in which
 	“doing linear algebra with matrices” loses nothing. In Mac Lane’s words, equivalence “allows us to compare categories which are
 	‘alike’ but of very different ‘sizes’” <Cite k="maclane1971" loc="§I.4" />.

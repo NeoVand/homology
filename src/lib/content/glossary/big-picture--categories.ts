@@ -186,5 +186,13 @@ export const entries: GlossaryEntry[] = [
 		chapter,
 		anchor: 'additive-abelian',
 		see: ['additive-category', 'exact-sequence', 'first-isomorphism-theorem']
+	},
+	{
+		key: 'map-of-pairs',
+		term: 'Map of pairs',
+		def: 'A continuous map \\(f\\colon X\\to Y\\) that sends every point of the subspace \\(A\\subseteq X\\) into the subspace \\(B\\subseteq Y\\), written \\(f\\colon(X,A)\\to(Y,B)\\). It induces homomorphisms \\(H_n(X,A)\\to H_n(Y,B)\\) of relative homology.',
+		chapter,
+		anchor: 'double-dual',
+		see: ['relative-homology', 'long-exact-sequence-of-a-pair']
 	}
 ];

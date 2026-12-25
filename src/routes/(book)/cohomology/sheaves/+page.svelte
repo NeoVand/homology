@@ -1261,7 +1261,7 @@
 </p>
 
 <p>
-	The part of \(x\) that is already a global section (it lies in \(\ker\delta\)) never moves. Nothing else stands still: if \(Lx = 0\), then \(\norm{\delta x}^2 = x\cdot Lx = 0\), and a sum of squares is \(0\) only when every disagreement is \(0\). So \(\ker L = \ker\delta\),
+	The part of \(x\) that is already a global section (it lies in \(\ker\delta\)) never moves. Nothing else stands still: if \(Lx = 0\), then \(\norm{\delta x}^2 = \delta x\cdot\delta x = x\cdot Lx = 0\), and a sum of squares is \(0\) only when every disagreement is \(0\). So \(\ker L = \ker\delta\),
 	and everything else dies away. So the flow settles on the global section closest to the starting data. When every map is the
 	identity, that is consensus: all the vertices end up with the same value. Jakob Hansen and Robert Ghrist call the study of such Laplacians “spectral sheaf theory — an
 	extension of spectral graph theory to cellular sheaves” <Cite k="hansen-ghrist2019" />.

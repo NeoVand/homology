@@ -19,6 +19,30 @@ export interface NotationGroup {
 
 const source: NotationGroup[] = [
 	{
+		title: 'Numbers and formulas',
+		rows: [
+			{ tex: 'a \\cdot b,\\ ab', read: '\\(a\\) times \\(b\\)', meaning: 'multiplication; next to a letter the sign may be left out', chapter: 'prelude/toolkit' },
+			{ tex: '\\tfrac ab,\\ a/b', read: '\\(a\\) over \\(b\\)', meaning: '\\(a\\) divided by \\(b\\)', chapter: 'prelude/toolkit' },
+			{ tex: 'a \\ne b,\\ a \\approx b', read: '\\(a\\) is not equal to \\(b\\); \\(a\\) is about \\(b\\)', meaning: '\\(\\approx\\) stands before a rounded number', chapter: 'prelude/toolkit' },
+			{ tex: 'a < b,\\ a \\le b', read: '\\(a\\) is less than \\(b\\); \\(a\\) is at most \\(b\\)', meaning: '\\(a\\) lies to the left of \\(b\\) on the number line; with \\(\\le\\) the two may be equal', chapter: 'prelude/toolkit' },
+			{ tex: '-a', read: 'minus \\(a\\)', meaning: 'the opposite of \\(a\\), on the other side of \\(0\\); add the two and you get \\(0\\)', chapter: 'prelude/toolkit' },
+			{ tex: '|x|', read: 'the absolute value of \\(x\\)', meaning: 'the distance from \\(x\\) to \\(0\\), never negative', chapter: 'prelude/toolkit' },
+			{ tex: 'x_1,\\ x_i', read: '\\(x\\) one, \\(x\\) \\(i\\)', meaning: 'the small number is a name tag, not a calculation', chapter: 'prelude/toolkit' },
+			{ tex: 'x^n,\\ x^{-n}', read: '\\(x\\) to the \\(n\\)', meaning: '\\(n\\) copies of \\(x\\) multiplied together; \\(x^0 = 1\\), and \\(x^{-n} = 1/x^n\\)', chapter: 'prelude/toolkit' },
+			{ tex: '\\sqrt x', read: 'the square root of \\(x\\)', meaning: 'the number that is not negative and whose square is \\(x\\)', chapter: 'prelude/toolkit' },
+			{ tex: '\\gcd(a, b)', read: 'the greatest common divisor of \\(a\\) and \\(b\\)', meaning: 'the largest whole number that divides both', chapter: 'prelude/toolkit' },
+			{ tex: 'n!', read: '\\(n\\) factorial', meaning: '\\(1\\cdot2\\cdot3\\cdots n\\): the number of ways to put \\(n\\) things in a row', chapter: 'prelude/toolkit' },
+			{ tex: '\\tbinom nk', read: '\\(n\\) choose \\(k\\)', meaning: 'the number of ways to choose \\(k\\) things out of \\(n\\)', chapter: 'prelude/toolkit' },
+			{ tex: '\\sum_{i=1}^{n} x_i', read: 'the sum of \\(x\\) \\(i\\), for \\(i\\) from \\(1\\) to \\(n\\)', meaning: '\\(x_1 + x_2 + \\cdots + x_n\\)', chapter: 'prelude/toolkit' },
+			{ tex: '(x, y)', read: 'the point \\(x\\), \\(y\\)', meaning: '\\(x\\) steps to the right and \\(y\\) steps up; also the arrow that leads there from \\((0,0)\\)', chapter: 'prelude/toolkit' },
+			{ tex: 'v \\cdot w', read: '\\(v\\) dot \\(w\\)', meaning: 'the dot product \\(v_1w_1 + v_2w_2 + \\cdots\\); it is \\(0\\) when the two arrows are perpendicular', chapter: 'prelude/toolkit' },
+			{ tex: '\\norm v', read: 'the length of \\(v\\)', meaning: '\\(\\sqrt{v \\cdot v}\\), by Pythagoras', chapter: 'cohomology/sheaves' },
+			{ tex: '\\pi', read: 'pi', meaning: 'half the length of a circle of radius \\(1\\), about \\(3.14159\\); as an angle, half a turn', chapter: 'prelude/toolkit' },
+			{ tex: '\\cos\\theta,\\ \\sin\\theta', read: 'cosine theta, sine theta', meaning: 'the two coordinates of the point of the unit circle at the angle \\(\\theta\\)', chapter: 'prelude/toolkit' },
+			{ tex: '\\infty', read: 'infinity', meaning: '“without end”; not a number', chapter: 'foundations/sets-and-functions' }
+		]
+	},
+	{
 		title: 'Logic',
 		rows: [
 			{ tex: 'P \\land Q', read: '\\(P\\) and \\(Q\\)', meaning: 'both statements are true', chapter: 'prelude/reading-math' },
@@ -123,6 +147,14 @@ const source: NotationGroup[] = [
 		]
 	},
 	{
+		title: 'Complex numbers',
+		rows: [
+			{ tex: 'x + iy', read: '\\(x\\) plus \\(i\\) \\(y\\)', meaning: 'the point \\((x, y)\\) of the plane, used as a number; \\(i\\cdot i = -1\\)', chapter: 'homology/exact-sequences' },
+			{ tex: '|z|,\\ \\bar z', read: 'the size of \\(z\\); \\(z\\) bar', meaning: 'the distance from \\(z\\) to \\(0\\), and the mirror image \\(x - iy\\) of \\(z = x + iy\\)', chapter: 'homology/exact-sequences' },
+			{ tex: 'e^{i\\theta}', read: '\\(e\\) to the \\(i\\) theta', meaning: 'the point of the unit circle at the angle \\(\\theta\\); multiplying by it turns the plane by \\(\\theta\\)', chapter: 'cohomology/sheaves' }
+		]
+	},
+	{
 		title: 'Knots',
 		rows: [
 			{ tex: '\\overline K', read: '\\(K\\) bar', meaning: 'the mirror image of the knot \\(K\\)', chapter: 'homology/knots' },
@@ -171,6 +203,9 @@ const source: NotationGroup[] = [
 	{
 		title: 'Calculus and forms',
 		rows: [
+			{ tex: '\\ln x', read: 'the logarithm of \\(x\\)', meaning: 'turns multiplying into adding: \\(\\ln(xy) = \\ln x + \\ln y\\)', chapter: 'cohomology/cochains' },
+			{ tex: '\\frac{\\partial f}{\\partial x}', read: 'the partial derivative of \\(f\\) in the direction of \\(x\\)', meaning: 'how fast \\(f\\) grows when only \\(x\\) changes', chapter: 'cohomology/differential-forms' },
+			{ tex: '\\int_a^b f(x)\\,dx', read: 'the integral of \\(f\\) from \\(a\\) to \\(b\\)', meaning: 'the area under the graph; parts below the axis count as negative', chapter: 'cohomology/differential-forms' },
 			{ tex: '\\Omega^k(M)', read: '\\(k\\)-forms on \\(M\\)', meaning: 'things you integrate over \\(k\\)-dimensional pieces', chapter: 'cohomology/differential-forms' },
 			{ tex: '\\nabla f', read: 'the gradient of \\(f\\); nabla \\(f\\)', meaning: 'the arrow of steepest climb of \\(f\\)', chapter: 'cohomology/differential-forms' },
 			{ tex: '\\operatorname{curl}\\mathbf F', read: 'the curl of \\(\\mathbf F\\)', meaning: 'twice the rate at which a small paddle wheel turns in the flow \\(\\mathbf F\\)', chapter: 'cohomology/differential-forms' },

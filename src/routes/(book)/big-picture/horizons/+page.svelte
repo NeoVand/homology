@@ -23,6 +23,7 @@
 	import CircularCoords from '$lib/figures/big-picture/horizons/CircularCoords.svelte';
 	import Cobordism from '$lib/figures/big-picture/horizons/Cobordism.svelte';
 	import HopfFibration from '$lib/figures/big-picture/horizons/HopfFibration.svelte';
+	import RoomToPass from '$lib/figures/big-picture/horizons/RoomToPass.svelte';
 	import SubjectMap from '$lib/figures/big-picture/horizons/SubjectMap.svelte';
 
 	const pure = [
@@ -373,8 +374,8 @@
 </Definition>
 
 <p>
-	Why does one equation hold two conditions? Because
-	\(h^{\mathsf T}L_1h = \|\delta_0^{\mathsf T}h\|^2 + \|\delta_1h\|^2\), and a sum of two squares is zero only if both of them are.
+	Why does one equation hold two conditions? Here \(x^{\mathsf T}y\) is short for the sum of the products \(x(e)\,y(e)\) over all the edges, the dot product of two long lists. It is \(0\) when the lists are <Ref to="prelude/toolkit" hash="perpendicular">perpendicular</Ref>, and \(\|x\|^2 = x^{\mathsf T}x\) is the sum of the squares, the <em>energy</em> of <Ref to="cohomology/cochains" hash="hodge-decomposition" />. A matrix may cross from one factor to the other if it is transposed on the way, so \(h^{\mathsf T}\delta_0\delta_0^{\mathsf T}h = (\delta_0^{\mathsf T}h)^{\mathsf T}(\delta_0^{\mathsf T}h) = \|\delta_0^{\mathsf T}h\|^2\). The other half works the same way. Together
+	\(h^{\mathsf T}L_1h = \|\delta_0^{\mathsf T}h\|^2 + \|\delta_1h\|^2\), and <Ref to="prelude/toolkit" hash="squares-are-not-negative">a sum of squares</Ref> is zero only if every one of them is.
 	So a harmonic flow passes every triangle test and is balanced at every vertex, like the third part of the flow in
 	<Ref to="cohomology/cochains" />.
 </p>
@@ -382,8 +383,14 @@
 <p>
 	Now the splitting. The curl of a gradient is zero, \(\delta_1\delta_0 = 0\), and this makes every gradient perpendicular to every
 	swirl: \((\delta_0f)^{\mathsf T}(\delta_1^{\mathsf T}\varphi) = (\delta_1\delta_0f)^{\mathsf T}\varphi = 0\). A flow that is
-	perpendicular to all the gradients has no divergence. A flow that is perpendicular to all the swirls has no curl. What is
-	perpendicular to both is therefore harmonic, and the three kinds of flow together fill the whole space \(C^1\).
+	perpendicular to all the gradients has no divergence. A flow that is perpendicular to all the swirls has no curl. What is perpendicular to both is therefore harmonic.
+</p>
+
+<p>
+	Why do the three kinds fill the whole space \(C^1\)? Take any flow \(X\), and among all the sums of a gradient and a swirl pick the one closest to it.
+	What is left over is perpendicular to every gradient and to every swirl, for otherwise a small step in that direction would bring us
+	closer still. So what is left over is harmonic. And why is there only one way to split \(X\)? If there were two, their difference would write
+	\(0\) as a sum of three perpendicular flows, one of each kind. By Pythagoras the three energies then add up to \(0\), so all three flows are \(0\).
 </p>
 
 <Theorem id="thm-hodge-discrete" label="Theorem (discrete Hodge decomposition)">
@@ -415,9 +422,7 @@
 
 <p>
 	To find the parts, use <strong>least squares</strong>. The gradient part is the gradient closest to \(X\): choose the heights
-	\(f\) so that \(\|\delta_0f - X\|^2\) is as small as possible. That means solving the normal equations
-	\(\delta_0^{\mathsf T}\delta_0\,f = \delta_0^{\mathsf T}X\), with the graph Laplacian of <Ref to="cohomology/cochains" /> on the
-	left-hand side. The curl part is found the same way, and the harmonic part is what is left. If \(X\) is a cocycle, its harmonic
+	\(f\) so that \(\|\delta_0f - X\|^2\) is as small as possible. What is left, \(X - \delta_0f\), then has to be perpendicular to every gradient, that is, balanced at every vertex: \(\delta_0^{\mathsf T}(X - \delta_0f) = 0\). These are the “in minus out” equations of <Ref to="cohomology/cochains" />, \(\delta_0^{\mathsf T}\delta_0\,f = \delta_0^{\mathsf T}X\), with the graph Laplacian on the left. In least squares they are called the <em>normal equations</em>, and “normal” is an old word for perpendicular. The curl part is found the same way, and the harmonic part is what is left. If \(X\) is a cocycle, its harmonic
 	part is the <em>smallest</em> cocycle in its class, the one with the least energy \(\|h\|^2\). This is what “best” meant all
 	along.
 </p>
@@ -520,7 +525,7 @@
 			k="hatcher2002"
 			loc="Thm 4.57"
 		/>:
-		\[ H^1(X;\Z)\;\cong\;[X, S^1]. \]
+		\[ H^1(X;\Z)\;\cong\;[X, S^1]. \] One direction you can see. Given a map from \(X\) to the circle, walk round any loop of \(X\) and count how many times its image goes round the circle. That is one whole number for every loop; it adds up when loops are added, and it is \(0\) for a loop that bounds. So it is a measurement of cycles, a class in \(H^1(X;\Z)\). That every class comes from a map, and from only one up to homotopy, is the theorem, and we will soon see how to find the map.
 		A homology class of degree 1 is something you <em>put into</em> a space: a loop. A cohomology class of degree 1 is a way of
 		<em>sending the space to a circle</em>: an angle for every point.
 	</p>
@@ -528,8 +533,7 @@
 
 <p>
 	Vin de Silva, Dmitriy Morozov and Mikael Vejdemo-Johansson turned this into an algorithm <Cite k="desilva2011" />. Build a
-	<Term t="vietoris-rips-complex">Vietoris–Rips complex</Term> of the data, at a scale where a persistent loop is alive. Persistent
-	cohomology hands you an integer cocycle \(\alpha\) that represents it. Typically \(\alpha\) is a “fence” of edges, each counting
+	<Term t="vietoris-rips-complex">Vietoris–Rips complex</Term> of the data, at a scale where a persistent loop is alive. Run the computation of <Ref to="homology/persistence" /> with the arrows turned round, on cochains (this is <em>persistent cohomology</em>, and the bars come out the same). It hands you an integer cocycle \(\alpha\) that represents the loop. Typically \(\alpha\) is a “fence” of edges, each counting
 	\(\pm1\) for crossing a cut, like the staircase. As an angle, a fence is terrible: it jumps by a whole turn across one set of edges
 	and stays constant everywhere else. So we smooth it, with the least squares of the previous section: among all real functions \(f\)
 	on the vertices, find the one that makes \(\bar\alpha = \alpha + \delta f\) as small as possible. Then \(\bar\alpha\) is the
@@ -704,10 +708,25 @@
 <p>
 	The <Term t="fundamental-group">fundamental group</Term> \(\pi_1\) of <Ref to="topology/homotopy" /> records loops up to deformation. Replace loops by spheres and you get
 	the <dfn>homotopy groups</dfn>: \(\pi_n(X)\) is the set of homotopy classes of maps from the \(n\)-sphere into \(X\) (sending a chosen
-	point to a chosen point), with a group structure defined much as for loops. For \(n\ge 2\) these groups are abelian. If you were
+	point to a chosen point), with a group structure defined much as for loops. If you were
 	asked to invent “higher-dimensional holes”, these groups are probably what you would think of first. And they are far harder to
 	compute than homology.
 </p>
+
+<p>
+	In one way they are simpler than \(\pi_1\), though. The loops of the <Ref to="topology/homotopy" hash="figure-eight">figure eight</Ref> taught us that \(\pi_1\) need not be abelian. For \(n\ge 2\) the
+	group \(\pi_n(X)\) always is. To see why, think of the \(n\)-sphere as an \(n\)-dimensional box whose whole rim has been sent to the chosen point. To add
+	two maps \(f\) and \(g\), put their boxes side by side. A box may be shrunk, and the space it leaves free is sent to the chosen point as well. That
+	leaves room to move, and in a square two small boxes can go round each other.
+</p>
+
+<Figure num="5.3.5" title="Room to pass" hint="Press play, or drag the bar">
+	<RoomToPass />
+	{#snippet caption()}
+		Above, for \(n = 2\): the boxes of \(f\) (gold) and \(g\) (teal) shrink, go round each other and grow again. Every moment of the film is a map
+		from the square, so \(f + g\) and \(g + f\) are homotopic. Below, for \(n = 1\): on a line there is no way round, and the order stays.
+	{/snippet}
+</Figure>
 
 <History title="Groups that were obviously commutative" people="hurewicz">
 	<p>
@@ -722,7 +741,7 @@
 
 <p>
 	For a first taste, compare spheres. Homology is simple: for \(n\ge1\), \(H_k(S^n)\) is \(\Z\) for \(k = 0, n\) and zero otherwise.
-	Homotopy starts the same way: \(\pi_k(S^n) = 0\) for \(k < n\), and \(\pi_n(S^n)\cong\Z\), where the integer is the
+	Homotopy starts the same way: \(\pi_k(S^n) = 0\) for \(k < n\) (a sphere of lower dimension can be pushed off some point of \(S^n\), and \(S^n\) without a point shrinks away), and \(\pi_n(S^n)\cong\Z\), where the integer is the
 	<Term t="degree">degree</Term> (<Ref to="homology/invariance" />). For simply connected spaces this is no accident. The
 	<Term t="hurewicz-theorem">Hurewicz theorem</Term> says that the first nonzero homotopy group and the first nonzero homology group
 	(in positive degree) occur in the same degree and are isomorphic <Cite k="hatcher2002" loc="Thm 4.32" />. But then the two part
@@ -768,15 +787,13 @@
 <h3 id="hopf-fibration">The Hopf fibration</h3>
 
 <p>
-	Think of the 3-sphere as the pairs of complex numbers \((z_1, z_2)\) with \(|z_1|^2 + |z_2|^2 = 1\). Think of the 2-sphere as the
+	Think of the 3-sphere as the pairs of <Ref to="homology/exact-sequences" hash="complex-numbers">complex numbers</Ref> \((z_1, z_2)\) with \(|z_1|^2 + |z_2|^2 = 1\): two complex numbers are four real ones, so these are the points of \(\R^4\) at distance \(1\) from the origin. Think of the 2-sphere as the
 	complex numbers together with one point at infinity, which is how stereographic projection showed it to us in
-	<Ref to="topology/manifolds" hash="stereographic" />. The <dfn>Hopf map</dfn> sends \((z_1, z_2)\) to the ratio \(z_1/z_2\) (and to
-	the point at infinity when \(z_2 = 0\)). Multiplying both \(z_1\) and \(z_2\) by the same unit complex number \(e^{it}\) does not
-	change the ratio, so the points of \(S^3\) that map to any one point of \(S^2\) form a whole circle, called a <em>fibre</em>. The
+	<Ref to="topology/manifolds" hash="stereographic" />. The <dfn>Hopf map</dfn> sends \((z_1, z_2)\) to the ratio \(z_1/z_2\) (and to the point at infinity when \(z_2 = 0\)). To divide two complex numbers, divide their sizes and subtract their angles. Multiplying both \(z_1\) and \(z_2\) by the same unit complex number \(e^{it}\) does not change the ratio. And nothing else keeps it: if two points of \(S^3\) have the same ratio, one is the other multiplied by some complex number, and since both have size \(1\), so has that number. So the points of \(S^3\) that map to any one point of \(S^2\) form a whole circle, called a <em>fibre</em>. The
 	3-sphere is a union of circles, one over each point of the 2-sphere, none of them intersecting <Cite k="hatcher2002" loc="Example 4.45" />.
 </p>
 
-<Figure num="5.3.5" title="The Hopf fibration" hint="Drag the gold and teal points on the little sphere · drag the scene to rotate">
+<Figure num="5.3.6" title="The Hopf fibration" hint="Drag the gold and teal points on the little sphere · drag the scene to rotate">
 	<HopfFibration />
 	{#snippet caption()}
 		The fibres of the Hopf map, drawn in ordinary space by stereographic projection from the 3-sphere. Each coloured circle sits over
@@ -792,7 +809,7 @@
 	Why does this show that \(\pi_3(S^2)\neq 0\)? The preimages of any two points of \(S^2\) are two circles that link once. Hopf showed
 	that their <Term t="linking-number">linking number</Term>, now called the Hopf invariant of the map, cannot change while the map is
 	deformed. For a constant map it is zero, because there is nothing to link. So the Hopf map cannot be deformed to a constant map.
-	(The readout under Figure 5.3.5 works out the linking number afresh while you drag, with a double integral that goes back to Gauss.
+	(The readout under Figure 5.3.6 works out the linking number afresh while you drag, with a double integral that goes back to Gauss.
 	Try as you may, it stays 1.) And Hopf’s integer counts the whole group: \(\pi_3(S^2)\cong\Z\). A linked pair of circles, a whole
 	space filled with them, and an integer that refuses to change: that is the \(\Z\) in the table.
 </p>
@@ -834,7 +851,7 @@
 
 <Example title="Riemann–Roch: topology inside algebra">
 	<p>
-		Take a compact Riemann surface of genus \(g\): a doughnut with \(g\) holes on which you can do calculus with complex numbers. Choose
+		This example is here for its flavour, and nothing later needs it. Take a compact Riemann surface of genus \(g\): a doughnut with \(g\) holes on which you can do calculus with complex numbers. Choose
 		\(d\) points on it, and allow functions to run off to infinity there, no faster than \(\frac1z\) does at \(0\) (a <em>simple
 		pole</em>), and nowhere else. How many independent functions of this kind are there? They are the global sections \(H^0(L)\) of a
 		line bundle \(L\) of degree \(d\), and the Riemann–Roch theorem, in its cohomological form, says
@@ -843,8 +860,7 @@
 		topological number.
 	</p>
 	<p>
-		Try the sphere (\(g = 0\)) with one allowed pole \(p\), so \(d = 1\). The functions are \(a+\frac{b}{z-p}\) with constant \(a\) and
-		\(b\). That makes two independent ones, and \(d+1-g = 2\). On other surfaces \(H^1(L)\) may take part, but its dimension is never
+		Try the sphere (\(g = 0\)) with one allowed pole \(p\), so \(d = 1\). The functions are \(a+\frac{b}{z-p}\) with constant \(a\) and \(b\). (Half a unit away from \(p\), \(\frac{1}{z-p}\) has size \(2\); a hundredth away it has size \(100\). That is what running off to infinity means.) That makes two independent ones, and \(d+1-g = 2\). On other surfaces \(H^1(L)\) may take part, but its dimension is never
 		negative. So counting holes guarantees functions: at least \(d+1-g\) independent ones, with poles only where they are allowed.
 	</p>
 </Example>
@@ -916,7 +932,7 @@
 	</li>
 </ul>
 
-<Figure num="5.3.6" title="A map of the subject" hint="Select a star to read about that field">
+<Figure num="5.3.7" title="A map of the subject" hint="Select a star to read about that field">
 	<SubjectMap />
 	{#snippet caption()}
 		Some of the fields that grew out of homology and cohomology, grouped as pure mathematics (violet), applications (teal) and physics
@@ -957,7 +973,7 @@
 
 <Exercise level={3} title="Linked circles everywhere">
 	<p>
-		In Figure 5.3.5, switch on the tori and watch a single torus while you rotate. (a) Convince yourself that each fibre on a torus winds
+		In Figure 5.3.6, switch on the tori and watch a single torus while you rotate. (a) Convince yourself that each fibre on a torus winds
 		once around in each direction, and that any two fibres on the same torus are linked once. (b) Why are two fibres on
 		<em>different</em> tori also linked? (c) What would it mean for \(\pi_3(S^2)\) if some pair of fibres were unlinked?
 	</p>

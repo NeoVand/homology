@@ -12,7 +12,7 @@ category theory) — with live 3D figures, explorable diagrams, and a built-in h
 
 ## What is inside
 
-A prelude and five parts, 33 chapters, more than 250,000 words and more than 320 figures:
+A prelude and five parts, 33 chapters, more than 250,000 words and more than 330 figures:
 
 | Part | Chapters |
 |---|---|
