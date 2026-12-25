@@ -1,4 +1,4 @@
-// From an octagon to a two-holed doughnut, continuously (Figure 2.2.8).
+// From an octagon to a two-holed doughnut, continuously (Figure 2.2.9).
 //
 // The octagon a₁b₁a₁⁻¹b₁⁻¹a₂b₂a₂⁻¹b₂⁻¹ is cut along the diagonal c into two pentagons. Each pentagon is a
 // sheet with coordinates (s, r): s runs once along its edges a, b, a⁻¹, b⁻¹ (a quarter each, at r = 1), and r

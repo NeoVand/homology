@@ -156,7 +156,7 @@
 </p>
 <p>
 	A point of the plane is a pair of numbers \(x = (x_1, x_2)\), which say how far east it lies and how far north. The
-	<strong>straight-line distance</strong> between \(x\) and \(y = (y_1, y_2)\) comes from Pythagoras’ theorem. The step
+	<strong>straight-line distance</strong> between \(x\) and \(y = (y_1, y_2)\) comes from <Ref to="prelude/toolkit" hash="distance">Pythagoras’ theorem</Ref>. The step
 	east–west and the step north–south are the two short sides of a right triangle, and the straight line is the long side:
 </p>
 \[ d_2(x, y) = \sqrt{(x_1 - y_1)^2 + (x_2 - y_2)^2}. \]
@@ -193,9 +193,7 @@
 <p>
 	Each rule is common sense. Distances are never negative, and the only point at distance zero from you is yourself. The way
 	there is as long as the way back. And the triangle inequality says that a detour through \(y\) can never be a shortcut: going
-	from \(x\) to \(z\) directly is at most as long as going via \(y\). All three of our distances obey all three rules. So does
-	the distance along a line, \(d(x, y) = \abs{x - y}\) for real numbers, and so does the straight-line distance in
-	three-dimensional space or in any dimension \(n\), where \(\R^n\) (read “R n”) is the set of lists of \(n\) real numbers.
+	from \(x\) to \(z\) directly is at most as long as going via \(y\). All three of our distances obey all three rules. For the straight-line distance, the third rule says that one side of a triangle is never longer than the other two together, an old theorem of Euclid’s, and we take it from him. The distance along a line, \(d(x, y) = \abs{x - y}\) for real numbers, obeys the rules too. So does the straight-line distance in any dimension \(n\), where \(\R^n\) (read “R n”) is the set of lists of \(n\) real numbers: <Ref to="prelude/toolkit" hash="distance-in-n">square the \(n\) differences, add them up and take the root</Ref>.
 </p>
 <p>
 	A slightly mischievous example shows how loose the definition is. On <em>any</em> set, declare that the distance between two
@@ -273,8 +271,7 @@
 
 <p id="balls-are-open">
 	And an open ball is an open set, as its name promises. Take a point \(y\) in \(B(x, r)\). Its distance to \(x\) is less than
-	\(r\), so \(s = r - d(x, y)\) is positive, and that is room enough: if \(d(y, z) < s\), then the triangle inequality gives
-	\(d(x, z) \le d(x, y) + d(y, z) < r\). So \(B(y, s)\) lies inside \(B(x, r)\), whatever the metric.
+	\(r\), so \(s = r - d(x, y)\) is positive, and that is room enough. If \(d(y, z) < r - d(x, y)\), then \(d(x, y) + d(y, z) < r\) (<Ref to="prelude/toolkit" hash="inequalities">add \(d(x, y)\) to both sides</Ref>), and the triangle inequality gives \(d(x, z) \le d(x, y) + d(y, z) < r\). So \(B(y, s)\) lies inside \(B(x, r)\), whatever the metric.
 </p>
 
 <p>
@@ -314,6 +311,9 @@
 	which sits inside the square. In general,
 </p>
 \[ d_\infty(x, y) \;\le\; d_2(x, y) \;\le\; d_1(x, y) \;\le\; 2\, d_\infty(x, y). \]
+<p>
+	Think of the right triangle between \(x\) and \(y\). Its longer leg is no longer than the long side, the long side is no longer than the two legs together, and the two legs together are at most twice the longer one.
+</p>
 <p>
 	The larger the distance, the harder it is to stay within \(r\) of a point, and so the smaller the ball. The taxicab distance is the
 	largest of the three, so it has the smallest ball: the diamond of radius \(r\) sits inside the disk of radius \(r\), and the disk
@@ -355,6 +355,10 @@
 	points (<a href="#ex-limit-points">an exercise</a> asks you to see why). The closed interval \([0, 1]\) is closed. So are a single
 	point and the set \(\Z\) of whole numbers: they have no limit points at all, so none is missing.
 </p>
+<p>
+	Two more words will be useful later. The points of \(A\) that have room inside \(A\), a whole little ball, make up the <dfn>interior</dfn> of \(A\), the largest open set inside it. If we add to \(A\) all its limit points instead, we get its <dfn>closure</dfn>, the smallest closed set around it. The interior of \([0, 1)\) is \((0, 1)\), and its closure is \([0, 1]\).
+</p>
+
 <p>
 	The words “open” and “closed” come from these examples, and they are a little unfortunate, because in everyday language a
 	door that is not open is closed. Sets are not like doors: as the epigraph of this chapter warns, a set can be open, or closed,
@@ -526,7 +530,7 @@
 	continuity. Let us discover the property on the real line first, where we can draw graphs.
 </p>
 <p>
-	Draw the graph of a function \(f\). Informally, \(f\) is continuous if you can draw its graph without lifting your pen. Look at
+	Draw the <Ref to="prelude/toolkit" hash="graphs">graph</Ref> of a function \(f\). Informally, \(f\) is continuous if you can draw its graph without lifting your pen. Look at
 	the function with a jump in Figure 2.1.5. Near \(a = 2\), the inputs are very close to each other, but the outputs leap from
 	about \(0.6\) to about \(1.6\). Points that were neighbours have been torn apart. Continuity is the promise that this never
 	happens: <em>inputs that are close enough produce outputs that are close</em>.
@@ -550,8 +554,10 @@
 
 <p>
 	The order of the quantifiers is the order of the moves. First the Sceptic picks \(\varepsilon\) (“for every
-	\(\varepsilon\)”), then you answer with \(\delta\) (“there exists \(\delta\)”), and your \(\delta\) may depend on the
-	\(\varepsilon\) you were given. Play a few rounds.
+	\(\varepsilon\)”), then you answer with \(\delta\) (“there exists \(\delta\)”), and your \(\delta\) may depend on the \(\varepsilon\) you were given.
+</p>
+<p>
+	Here is a round in numbers. Take \(f(x) = 2x\) and \(a = 3\), so \(f(a) = 6\). The Sceptic says \(\varepsilon = 0.1\): the output must stay between \(5.9\) and \(6.1\). You answer \(\delta = 0.05\), because an input between \(2.95\) and \(3.05\) has its output between \(5.9\) and \(6.1\). If the Sceptic says \(0.001\), you say \(0.0005\). You always answer half of what you are given, and you never lose. Now play a few rounds yourself.
 </p>
 
 <Figure num="2.1.5" title="The epsilon–delta game" hint="Drag the teal ε, then the violet δ · drag a along the axis · press “smaller ε!”">
@@ -584,8 +590,7 @@
 	(Despite the notation, this makes sense even when \(f\) has no inverse function: it simply asks “who lands in \(V\)?”) In this
 	language, “\(B(a, \delta)\) is sent inside \(V\)” means “\(B(a, \delta) \subseteq f^{-1}(V)\)”. So a function is continuous
 	at every point if and only if, for every open \(V\) in the target, every point of \(f^{-1}(V)\) has a little ball around it inside
-	\(f^{-1}(V)\). But a set whose points all have such a ball is an open set! In short, continuity means that <em>every preimage of an
-	open set is open</em>.
+	\(f^{-1}(V)\). But a set whose points all have such a ball is an open set! In short, continuity means that <em>every preimage of an open set is open</em>. Take \(f(x) = x^2\) and the open interval \((1, 4)\). Which numbers have their square between \(1\) and \(4\)? Those between \(1\) and \(2\), and those between \(-2\) and \(-1\). So \(f^{-1}\big((1, 4)\big) = (-2, -1) \cup (1, 2)\), which is open too.
 </p>
 
 <Theorem title="Continuity without distances" id="thm-preimage">
@@ -636,8 +641,7 @@
 </Intuition>
 
 <p id="cos-and-sin">
-	One of the examples below is a walk round a circle, and it needs two functions from school, <dfn>cosine</dfn> and <dfn>sine</dfn>. If
-	they are a distant memory, this is all the book will ask of you. Stand on the unit circle at \((1, 0)\), the point farthest to the
+	One of the examples below is the <Ref to="prelude/toolkit" hash="cos-and-sin">walk round the circle</Ref> that we packed for the journey, with its two functions, cosine and sine. Stand on the unit circle at \((1, 0)\), the point farthest to the
 	right, and walk anticlockwise. After a fraction \(t\) of a full turn you have reached some point of the plane, and its two
 	coordinates are written \((\cos 2\pi t, \sin 2\pi t)\): the cosine says how far to the right of the centre you are, the sine how
 	far above it. At \(t = \tfrac14\) you are at the top, \((0, 1)\). At \(t = \tfrac12\) you are at the far left, \((-1, 0)\). And
@@ -664,8 +668,11 @@
 			Every function <em>out of</em> a discrete space is continuous (every set there is open), and every function <em>into</em> an
 			indiscrete space is continuous (the only preimages we need are those of \(\varnothing\) and \(Y\)).
 		</li>
-		<li>
-			Wrapping the real line around the circle, \(t \mapsto (\cos 2\pi t, \sin 2\pi t)\), is continuous: a small step along the line
+		<li id="continuous-formulas">
+		<strong>Formulas.</strong> Sums, differences and products of continuous number-valued functions are continuous, and so are quotients wherever the bottom is not \(0\): small changes in the ingredients make small changes in the result. Square root, absolute value, cosine and sine are continuous too. A map into the plane, or into any product, is continuous when each of its coordinates is. And two continuous maps that agree where their domains meet, both of them closed, join up into one. From now on we use these facts without further notice.
+	</li>
+	<li>
+		Wrapping the real line around the circle, \(t \mapsto (\cos 2\pi t, \sin 2\pi t)\), is continuous: a small step along the line
 			is a small step round the circle. Yet it sends infinitely many points of the line to each point of the circle, because \(t\),
 			\(t + 1\), \(t + 2\) and so on all end up in the same place.
 		</li>
@@ -732,10 +739,9 @@
 			\(y \mapsto (y - c)/(d - c)\).
 		</li>
 		<li>
-			More surprisingly, \((0, 1) \cong \R\). Here the <dfn>tangent</dfn> helps, the sine divided by the cosine:
-			\(\tan\theta = \sin\theta/\cos\theta\). At the angle \(\theta = 0\) it is \(0\). Climb towards a quarter turn, and the sine
+			More surprisingly, \((0, 1) \cong \R\). Here the <dfn>tangent</dfn> helps, the sine divided by the cosine: \(\tan\theta = \sin\theta/\cos\theta\), the <Ref to="prelude/toolkit" hash="cos-and-sin-rules">slope of the radius</Ref>. At the angle \(\theta = 0\) it is \(0\). Climb towards a quarter turn, and the sine
 			approaches \(1\) while the cosine shrinks to \(0\), so the tangent grows beyond all bounds; turn the other way, and it falls
-			below all bounds. So \(x \mapsto \tan\!\big(\pi(x - \tfrac12)\big)\) stretches the short interval along the entire line, faster
+			below all bounds. While \(x\) goes from \(0\) to \(1\), the angle \(\pi(x - \tfrac12)\) goes from a quarter turn clockwise to a quarter turn anticlockwise. So \(x \mapsto \tan\!\big(\pi(x - \tfrac12)\big)\) stretches the short interval along the entire line, faster
 			and faster near the ends, and Figure 2.1.10 below draws it as a shadow. Topology cannot see length, not even the difference
 			between finite and infinite length.
 		</li>
@@ -848,9 +854,10 @@
 </Definition>
 
 <p>
-	The interval \([0, 1]\) is connected. That sounds harmless, but the proof is not: it rests on the fact that the real numbers have no
-	gaps, the same fact that makes a continuous function running from \(0\) to \(1\) take every value in between (the
-	<em>intermediate value theorem</em>). The space \([0, 1] \cup [2, 3]\) is not connected. Look only at this space, and \([0, 1]\) is
+	The interval \([0, 1]\) is connected. That sounds harmless, but the proof needs the fact that the real numbers have no gaps. Suppose \([0, 1]\) did split into two open pieces \(U\) and \(V\), with \(0\) in \(U\). Walk to the right from \(0\) for as long as you are in \(U\). The walk must stop somewhere, since there are points of \(V\) in the way, and because the line has no gaps there is an exact point \(s\) where it stops. Does \(s\) belong to \(U\)? Then it has some room in \(U\), and you could have walked a little further. Does it belong to \(V\)? Then it has some room in \(V\), and the points just before \(s\) were already in \(V\). Neither can be, so there is no such splitting. In the same way, a continuous function that runs from \(0\) to \(1\) must take every value in between (the <em>intermediate value theorem</em>).
+</p>
+<p>
+	The space \([0, 1] \cup [2, 3]\), on the other hand, is not connected. Look only at this space, and \([0, 1]\) is
 	what you see of the open interval \((-1, \tfrac32)\), so it is open <em>here</em>; likewise \([2, 3]\). The two of them split the
 	space in two. A space that is not connected falls apart into connected pieces, each as large as it can be, its <dfn>connected
 	components</dfn>, and the number of components is an invariant.
@@ -909,8 +916,10 @@
 </Definition>
 
 <p>
-	In other words: however you cover \(X\) with open patches, you can throw all but finitely many of them away and \(X\) is still
-	covered.
+	In other words: however you cover \(X\) with open patches, you can throw all but finitely many of them away and \(X\) is still covered.
+</p>
+<p>
+	Two quick cases first. A space with finitely many points is compact: keep one patch for each point. The line \(\R\) is not compact. The intervals \((-1, 1)\), \((-2, 2)\), \((-3, 3)\), … cover it, but any finitely many of them stop at the end of the largest one.
 </p>
 <p>
 	The interval \((0, 1)\) is not compact. The open intervals \((\tfrac12, 1)\), \((\tfrac13, 1)\), \((\tfrac14, 1)\), … cover it
@@ -931,7 +940,7 @@
 <p>
 	One cover proves nothing about all the others, of course, and compactness speaks of <em>every</em> open cover. For subsets of
 	\(\R^n\) there is a simple test, the <strong>Heine–Borel theorem</strong>: a subset of \(\R^n\) is compact if and only if it is
-	closed and bounded (fits inside some big ball) <Cite k="munkres2000" loc="Thm 27.3" />. So \([0, 1]\), the circle, the sphere, the
+	closed and bounded (fits inside some big ball) <Cite k="munkres2000" loc="Thm 27.3" />. We take it on trust. So \([0, 1]\), the circle, the sphere, the
 	torus and the solid doughnut are compact; \((0, 1)\), \(\R\) and the open disk are not.
 </p>
 <p>
@@ -970,8 +979,7 @@
 </Definition>
 
 <p>
-	If \(f \colon X \to Y\) is a homeomorphism, it restricts to a homeomorphism from \(X \setminus \set{p}\) to \(Y \setminus
-	\set{f(p)}\). So \(f\) matches cut points with cut points, and it keeps the count: if removing \(p\) leaves three pieces, so does
+	If \(f \colon X \to Y\) is a homeomorphism, it restricts to a homeomorphism from \(X \setminus \set{p}\) to \(Y \setminus \set{f(p)}\). (The open sets on both sides are the old ones with one point deleted, and \(f\) still matches them.) So \(f\) matches cut points with cut points, and it keeps the count: if removing \(p\) leaves three pieces, so does
 	removing \(f(p)\). This settles several questions at once:
 </p>
 <ul>
@@ -1022,8 +1030,7 @@
 </Definition>
 
 <p>
-	Every metric space is Hausdorff: if \(d(x, y) = r > 0\), the balls of radius \(r/2\) around \(x\) and \(y\) do not meet, by
-	the triangle inequality. In a Hausdorff space a sequence of points can approach at most one limit. Who would want a space without
+	Every metric space is Hausdorff: if \(d(x, y) = r > 0\), the balls of radius \(r/2\) around \(x\) and \(y\) do not meet: a point \(z\) in both would give \(d(x, y) \le d(x, z) + d(z, y) < \tfrac r2 + \tfrac r2 = r\). In a Hausdorff space a sequence of points can <dfn>converge</dfn> to at most one point. (It converges to \(x\) if every neighbourhood of \(x\), however small, contains all its points from some place on.) Who would want a space without
 	this property? Nobody, but in the next chapter we will glue spaces together, and careless gluing can destroy it. In
 	<Ref to="topology/manifolds" /> it will be part of the very definition of a manifold.
 </p>
@@ -1111,7 +1118,7 @@
 	{/snippet}
 	{#snippet solution()}
 		<p>
-			With \(a, b\) as in the hint, \(d_1 = a + b\) and \(d_2 = \sqrt{a^2 + b^2}\). First, \((a + b)^2 = a^2 + 2ab + b^2 \ge a^2 +
+			With \(a, b\) as in the hint, \(d_1 = a + b\) and \(d_2 = \sqrt{a^2 + b^2}\). We compare their squares, for of two numbers that are not negative, the one with the larger square is the larger. First, \((a + b)^2 = a^2 + 2ab + b^2 \ge a^2 +
 			b^2\), so \(d_1 \ge d_2\). Second, \((a + b)^2 = a^2 + 2ab + b^2 \le 2(a^2 + b^2)\), so \(d_1 \le \sqrt2\, d_2\). Now if
 			\(d_1(y, x) < r\) then \(d_2(y, x) < r\): the taxicab ball \(B_1(x, r)\) lies inside the round ball \(B_2(x, r)\). And if
 			\(d_2(y, x) < r/\sqrt2\) then \(d_1(y, x) < r\): the round ball \(B_2(x, r/\sqrt2)\) lies inside \(B_1(x, r)\). So whenever
@@ -1169,7 +1176,7 @@
 	</p>
 	{#snippet solution()}
 		<p>
-			(a) \(2x + 1\) lies in \((c, d)\) exactly when \(x\) lies in \(\big(\tfrac{c - 1}2, \tfrac{d - 1}2\big)\), an open interval.
+			(a) \(2x + 1\) lies in \((c, d)\) exactly when \(x\) lies in \(\big(\tfrac{c - 1}2, \tfrac{d - 1}2\big)\) (<Ref to="prelude/toolkit" hash="inequalities">subtract \(1\) everywhere, then halve</Ref>), an open interval.
 			Every open set is a union of open intervals, and preimages respect unions, so every preimage of an open set is open.
 		</p>
 		<p>(b) \(\abs{f(x) - f(a)} = 2\abs{x - a}\), so \(\delta = \varepsilon/2\) works.</p>

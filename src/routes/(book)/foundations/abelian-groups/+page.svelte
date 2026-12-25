@@ -406,7 +406,7 @@
 	<p>
 		The proof that adding cosets is well defined used commutativity, in the rearranging step. For non-abelian groups the
 		same construction works only for special subgroups, called <em>normal</em> subgroups. Homology lives in the abelian world,
-		so we shall need one only once, in passing, in <Ref to="homology/invariance" />. Conrad’s notes and Judson’s
+		so we shall need them only twice, in passing: in <Ref to="topology/homotopy" /> and in <Ref to="homology/invariance" />. Conrad’s notes and Judson’s
 		book, both listed under further reading, tell the general story.
 	</p>
 </Remark>

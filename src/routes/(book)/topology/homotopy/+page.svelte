@@ -27,6 +27,7 @@
 	import Timetable from '$lib/figures/topology/homotopy/Timetable.svelte';
 	import LoopShrink from '$lib/figures/topology/homotopy/LoopShrink.svelte';
 	import WindingNumber from '$lib/figures/topology/homotopy/WindingNumber.svelte';
+	import ShrinkFill from '$lib/figures/topology/homotopy/ShrinkFill.svelte';
 	import Staircase from '$lib/figures/topology/homotopy/Staircase.svelte';
 	import LoopWords from '$lib/figures/topology/homotopy/LoopWords.svelte';
 	import PictureHanging from '$lib/figures/topology/homotopy/PictureHanging.svelte';
@@ -201,8 +202,7 @@
 <Example title="Paths in the plane">
 	<p>
 		The straight segment from \(p\) to \(q\) in \(\R^2\) is the path \(\gamma(s) = (1-s)\,p + s\,q\). At \(s = 0\) it is at \(p\), at
-		\(s = 1\) at \(q\), and at \(s = \tfrac12\) at the midpoint. The formula \((1-s)p + sq\) is a weighted average of \(p\) and \(q\)
-		whose weight slides from \(p\) to \(q\). It will be our main tool for making films.
+		\(s = 1\) at \(q\), and at \(s = \tfrac12\) at the midpoint. The formula \((1-s)p + sq\) is a weighted average of \(p\) and \(q\) whose weight slides from \(p\) to \(q\), the <Ref to="prelude/toolkit" hash="from-a-to-b">walk from \(a\) to \(b\)</Ref> we packed for the journey. Points are added and multiplied by numbers coordinate by coordinate: a quarter of the way from \((0,0)\) to \((4,2)\) is \(\tfrac34(0,0) + \tfrac14(4,2) = (1, \tfrac12)\). It will be our main tool for making films.
 	</p>
 </Example>
 
@@ -283,8 +283,7 @@
 		\(\R^n\) are examples), then any two maps \(f, g\colon X \to Y\) are homotopic via
 		\[ H(x,t) = (1-t)\,f(x) + t\,g(x). \]
 		Each point \(f(x)\) slides along the straight segment to \(g(x)\), at constant speed, arriving at time \(1\). The frames stay in \(Y\)
-		because \(Y\) contains those segments, and \(H\) is continuous because it is built from \(f\), \(g\) and \(t\) by additions and
-		multiplications.
+		because \(Y\) contains those segments, and \(H\) is continuous because it is built from \(f\), \(g\) and \(t\) by <Ref to="topology/spaces" hash="continuous-formulas">additions and multiplications</Ref>.
 	</p>
 	<p>
 		This is the film that runs in Figure 2.3.1. But the punctured plane is not convex, and there the film can fail. It fails precisely
@@ -307,8 +306,7 @@
 	<li>
 		<strong>Transitive</strong> (if \(f \simeq g\) and \(g \simeq h\) then \(f \simeq h\)): show the first film and then the second, each
 		at double speed. If \(H\) runs from \(f\) to \(g\) and \(K\) from \(g\) to \(h\), the joined film is \(H(x, 2t)\) for
-		\(t \le \tfrac12\) and \(K(x, 2t-1)\) for \(t \ge \tfrac12\). At \(t = \tfrac12\) both formulas give \(g(x)\), so the two halves meet
-		without a jump.
+		\(t \le \tfrac12\) and \(K(x, 2t-1)\) for \(t \ge \tfrac12\). (While \(t\) runs from \(\tfrac12\) to \(1\), \(2t - 1\) runs from \(0\) to \(1\): the whole second film, in half the time.) At \(t = \tfrac12\) both formulas give \(g(x)\), so the two halves meet without a jump.
 	</li>
 </ul>
 
@@ -437,7 +435,7 @@
 	<p>
 		Let \(X = \R^2 \setminus \set{0}\), the plane with the origin removed, and \(A = S^1\), the unit circle. Define
 		\[ H(x,t) = (1-t)\,x + t\,\frac{x}{\abs{x}}, \]
-		where \(\abs{x}\) is the distance from \(x\) to the origin, so \(x/\abs{x}\) is the point of the circle in the direction of \(x\). At
+		where \(\abs{x}\) is the distance from \(x\) to the origin, so \(x/\abs{x}\) is the point of the circle in the direction of \(x\). For \(x = (3, 4)\), \(\abs{x} = 5\) and \(x/\abs{x} = (\tfrac35, \tfrac45)\). At
 		\(t = 0\) this is \(x\); at \(t = 1\) it is \(x/\abs{x} \in S^1\); and if \(x\) is already on the circle then \(\abs{x} = 1\) and
 		\(H(x,t) = x\) for all \(t\). Each point slides along its ray straight to the circle. The film never hits the forbidden origin, because
 		\(H(x,t)\) is the positive number \((1-t) + t/\abs{x}\) times \(x\), and \(x \neq 0\). The annulus in the figure is the same film,
@@ -582,7 +580,7 @@
 	<p>
 		The <dfn>concatenation</dfn> of loops \(\alpha\) and \(\beta\) at \(x_0\) is the loop
 		\[ (\alpha\cdot\beta)(s) = \begin{cases} \alpha(2s) & 0 \le s \le \tfrac12, \\ \beta(2s-1) & \tfrac12 \le s \le 1. \end{cases} \]
-		The <dfn>inverse</dfn> (or reverse) of \(\alpha\) is the loop \(\bar\alpha(s) = \alpha(1-s)\), the same trip taken backwards. The
+		(The big brace says: use the line whose condition holds.) The <dfn>inverse</dfn> (or reverse) of \(\alpha\) is the loop \(\bar\alpha(s) = \alpha(1-s)\), the same trip taken backwards. The
 		<dfn>constant loop</dfn> \(c(s) = x_0\) stays at home.
 	</p>
 </Definition>
@@ -682,7 +680,7 @@
 	The fundamental group is an invariant of the kind we wanted. A continuous map \(f\colon X \to Y\) carries loops at \(x_0\) to loops at
 	\(f(x_0)\), and films of loops to films of loops. So it gives a <Term t="homomorphism">homomorphism</Term>
 	\(f_*\colon \pi_1(X, x_0) \to \pi_1(Y, f(x_0))\), \([\alpha] \mapsto [f \circ \alpha]\). The lower star says that loops are carried
-	<em>forward</em>, in the same direction as \(f\) itself. With a little more work one shows:
+	<em>forward</em>, in the same direction as \(f\) itself. If \(f\) is a homeomorphism, then \(f_*\) can be undone: carry a loop over by \(f\) and back by \(f^{-1}\), and you have the old loop again. So homeomorphic spaces have isomorphic fundamental groups. With a little more work one shows that a homotopy equivalence is enough:
 </p>
 
 <Theorem title="Homotopy invariance of the fundamental group">
@@ -723,15 +721,13 @@
 <Proof>
 	<p>
 		Take a loop on \(S^2\), and suppose first that it misses some point \(p\) of the sphere. A sphere without one of its points is
-		homeomorphic to the plane (stereographic projection from \(p\) flattens the rest of the sphere onto \(\R^2\), as we shall see in
-		<Ref to="topology/manifolds" />), and in the plane the straight-line film shrinks any loop. So our loop shrinks inside
+		homeomorphic to the plane (stand a glass globe on a table and put a lamp at its top point \(p\): every other point of the globe casts one shadow on the table, and every point of the table is the shadow of one point; the formula comes in <Ref to="topology/manifolds" hash="stereographic" />), and in the plane the straight-line film shrinks any loop. So our loop shrinks inside
 		\(S^2 \setminus \set{p}\), hence inside \(S^2\).
 	</p>
 	<p>
 		The real difficulty is the words “misses some point”. There are continuous loops that pass through <em>every</em> point of the sphere,
 		“space-filling curves” like the famous ones of Peano and Hilbert. So we first replace the loop by a homotopic one that does miss a
-		point. Chop it into finitely many short arcs, each lying in a small round cap of the sphere, and slide each arc, inside its cap and with
-		its ends held still, onto the shortest arc of a great circle between the same two ends. The new loop is made of finitely many arcs of
+		point. Chop it into finitely many short arcs, each lying in a small round cap of the sphere (finitely many are enough because \(I\) is <Term t="compact">compact</Term>). Then slide each arc, inside its cap and with its ends held still, onto the shortest arc of a great circle between the same two ends. (A great circle is one as large as the equator.) The new loop is made of finitely many arcs of
 		great circles. Each of these is a thin curve with no area at all, so together they cannot cover the sphere, and we are back in the
 		first case. (Hatcher goes round the difficulty in another way: he cuts the loop into finitely many loops at \(x_0\), each of which
 		misses the north pole or the south pole <Cite k="hatcher2002" loc="Prop. 1.14" />.)
@@ -779,7 +775,7 @@
 	<dfn>lift</dfn> of the loop.
 </p>
 <p>
-	Here is a way to picture it. Wind the real line into an endless spiral staircase above the circle, one storey per turn. Then
+	Here is a way to picture it. Wind the real line into an endless spiral staircase above the circle, one storey per turn (you wound it once already, in Figure 1.2.6). Then
 	\(\tilde\alpha\) is the route of someone who walks up and down the staircase while their shadow traces the loop on the floor. This
 	staircase is an honest one: after a full turn anticlockwise you stand one storey higher. The impossible staircase of the Prelude claims
 	to climb and yet brings you back to where you began, and that is why nobody can build it.
@@ -804,7 +800,7 @@
 
 <p>
 	The next theorem says that the winding number is all there is to know about a loop in the circle. Its formula uses the walk round the
-	unit circle from <Ref to="topology/spaces" hash="cos-and-sin" />: after a fraction \(t\) of a full turn, you are at
+	unit circle from <Ref to="prelude/toolkit" hash="cos-and-sin" />: after a fraction \(t\) of a full turn, you are at
 	\((\cos 2\pi t, \sin 2\pi t)\).
 </p>
 
@@ -825,8 +821,7 @@
 		</li>
 		<li>
 			<strong>The winding number is a homotopy invariant.</strong> Lift a homotopy of loops. During the film the lifted endpoint can only
-			move continuously, yet at every moment it must sit on a whole number (the loop ends at home). A whole number that varies continuously
-			is constant. So homotopic loops have equal winding numbers, and it makes sense to speak of the winding number of a <em>class</em> in
+			move continuously, yet at every moment it must sit on a whole number (the loop ends at home). A whole number that varies continuously is constant: to get from \(1\) to \(2\) without a jump, it would have to pass through \(1\tfrac12\). So homotopic loops have equal winding numbers, and it makes sense to speak of the winding number of a <em>class</em> in
 			\(\pi_1(S^1)\).
 		</li>
 		<li>
@@ -866,20 +861,27 @@
 
 <Example title="The torus: two independent windings">
 	<p>
-		The torus is a product of two circles, \(T^2 = S^1 \times S^1\), and a loop in a product is the same thing as a pair of loops, one in
-		each factor. So a loop on the torus has two winding numbers: how many times it goes round the hole (the teal direction) and how many
+		The torus is a product of two circles, \(T^2 = S^1 \times S^1\), and a loop in a product is the same thing as a pair of loops, one in each factor. A film in the product is a pair of films, too, and pairs of whole numbers are added entry by entry. So a loop on the torus has two winding numbers: how many times it goes round the hole (the teal direction) and how many
 		times round the tube (the gold direction). Together they give \(\pi_1(T^2) \cong \Z \times \Z = \Z^2\)
 		<Cite k="hatcher2002" loc="Prop. 1.12" />.
 	</p>
 	<p>
 		<strong>And that settles the question on which <Ref to="topology/spaces" /> ended.</strong> Homeomorphic spaces have isomorphic
-		fundamental groups. The group of the sphere is trivial, and the group of the torus is \(\Z^2\). So a sphere is not a doughnut, and this
-		time we have proved it.
+		fundamental groups. The group of the sphere is trivial, and the group of the torus is \(\Z^2\). So a sphere is not a doughnut, and this time we have proved it (up to the lifting of paths and films, which we took from Hatcher).
 	</p>
 	<p>
 		One more thing. On the torus the order of trips does not matter: if \(a\) goes round the tube and \(b\) round the hole, then
 		\(ab = ba\) in \(\pi_1(T^2)\). You can see why in the gluing square. The loop \(aba^{-1}b^{-1}\) runs round the boundary of the square,
 		and the whole square is there for it to shrink across. Remember this; in a moment the square will be punctured.
+	</p>
+</Example>
+
+<Example title="What a map does to the winding numbers">
+	<p>
+		We can now work out an induced map \(f_*\). Let \(f \colon S^1 \to S^1\) wrap the circle twice round itself: the point at angle \(\theta\) goes to the point at angle \(2\theta\). A loop that went round \(n\) times now goes round \(2n\) times. So \(f_* \colon \Z \to \Z\) is doubling, \(n \mapsto 2n\).
+	</p>
+	<p>
+		Now let \(j \colon S^1 \to \R^2\) put the circle into the plane, every point where it is. In the plane every loop shrinks, so \(\pi_1(\R^2)\) is trivial and \(j_*\) sends every \(n\) to the one element there is. Both maps are perfectly good maps of spaces. What they do to loops is a homomorphism, and it can be as simple as this.
 	</p>
 </Example>
 
@@ -894,7 +896,7 @@
 	Let \(X = S^1 \vee S^1\) be two circles joined at one point, which we take as the basepoint \(x_0\). Let \(a\) be the loop once round
 	the first circle and \(b\) once round the second, both anticlockwise, and write \(a^{-1}, b^{-1}\) for their reverses. Any loop can be
 	pulled tight into a sequence of these four moves, recorded as a <dfn>word</dfn> such as \(a\,b\,a^{-1}\,b^{-1}\) or \(a^3 b^{-2} a\)
-	(read from left to right: first \(a\) three times, and so on).
+	(read from left to right: first \(a\) three times, then \(b^{-1}\) twice, then \(a\) once).
 </p>
 <p>
 	Different words can describe the same loop. For example, \(a\,a^{-1}\) goes round and straight back, and shrinks to nothing. If we
@@ -983,7 +985,7 @@
 </p>
 <p>
 	A lasso can slide along its arc freely. But if you slide it <em>under</em> a crossing it changes, because its tail now has to pass beneath
-	the strand on top. So each crossing ties three lassos together by a relation such as \(z = x^{-1}\,y\,x\). The lassos generate the whole
+	the strand on top. So each crossing ties three lassos together by a relation such as \(z = x^{-1}\,y\,x\). Read it from left to right: the lasso \(z\) beyond the crossing is the old lasso \(y\) with a detour. Go once round the upper strand backwards, then do \(y\), then go once round the upper strand forwards. The lassos generate the whole
 	group, and these relations are all there is: this is the <dfn>Wirtinger presentation</dfn> of the knot group
 	<Cite k="rolfsen1976" loc="Ch. 3" />, and like the group of the figure eight we take it on trust.
 </p>
@@ -1025,8 +1027,7 @@
 	group \(\Z^2\).
 </p>
 <p>
-	Forcing a group to become commutative in the most economical way is called <dfn>abelianization</dfn>. It is one more quotient: divide the
-	group by the subgroup generated by all commutators. For a free group the recipe is always “count each letter”.
+	Forcing a group to become commutative in the most economical way is called <dfn>abelianization</dfn>. It is one more quotient: divide the group by the subgroup generated by all commutators. In terms of words, two words count as the same when they differ only in the order of their letters. (In a group that is not abelian only special subgroups allow a quotient, as we said in <Ref to="foundations/abelian-groups" />, and this is one of them.) For a free group the recipe is always “count each letter”.
 </p>
 
 <p>
@@ -1046,11 +1047,16 @@
 		A film \(H\) that shrinks \(\alpha\) is a map of the square \(I \times I\). Its bottom edge shows \(\alpha\), and the other three
 		edges all sit at \(x_0\): the two sides because the basepoint never moves, the top because the last frame is the constant loop.
 		Collapse those three edges to a single point. Like the drawstring bag of <Ref to="topology/gluing" />, the square closes up, this time
-		into a disk whose rim is the bottom edge. And \(H\) passes to a continuous map of that disk, because it gives all the glued points the
-		same value. Run backwards, the same construction turns a disk that spans \(\alpha\) into a film that shrinks it
-		<Cite k="hatcher2002" loc="Ex. 1.1.5" />.
-	</p>
+		into a disk whose rim is the bottom edge. And \(H\) passes to a continuous map of that disk, because it gives all the glued points the same value. Figure 2.3.11 draws the three edges together. Run backwards, the same construction turns a disk that spans \(\alpha\) into a film that shrinks it <Cite k="hatcher2002" loc="Ex. 1.1.5" />.
+</p>
 </Proof>
+
+<Figure num="2.3.11" title="To shrink a loop is to fill it" hint="Draw the three edges together · run through the frames">
+	<ShrinkFill />
+	{#snippet caption()}
+		The square is the whole film: position \(s\) across, time \(t\) up, one frame (teal) at each height. The gold edges stay at \(x_0\) all the time. Drawn together, they become one point, and the frames become smaller and smaller loops that fill a disk with rim \(\alpha\).
+	{/snippet}
+</Figure>
 
 <p>
 	So the fundamental group asks of every loop: <em>is it the rim of a disk?</em> This is the rubber-band test of the Prelude, the test that

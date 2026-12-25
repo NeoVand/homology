@@ -226,5 +226,21 @@ export const entries: GlossaryEntry[] = [
 		chapter,
 		anchor: 'knots',
 		see: ['link', 'ambient-isotopy']
+	},
+	{
+		key: 'interior',
+		term: 'Interior',
+		def: 'The points of a set \\(A\\) that have a little ball around them inside \\(A\\). The interior is the largest open set contained in \\(A\\); for \\([0, 1)\\) it is \\((0, 1)\\).',
+		chapter,
+		anchor: 'open-sets',
+		see: ['closure']
+	},
+	{
+		key: 'closure',
+		term: 'Closure',
+		def: 'A set \\(A\\) together with all its limit points: the smallest closed set that contains \\(A\\). For \\([0, 1)\\) it is \\([0, 1]\\).',
+		chapter,
+		anchor: 'open-sets',
+		see: ['interior']
 	}
 ];

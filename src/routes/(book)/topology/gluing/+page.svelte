@@ -20,6 +20,7 @@
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import Cite from '$lib/components/prose/Cite.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
+	import GluedDisk from '$lib/figures/topology/gluing/GluedDisk.svelte';
 	import GluingWorkshop from '$lib/figures/topology/gluing/GluingWorkshop.svelte';
 	import FlatTorusGame from '$lib/figures/topology/gluing/FlatTorusGame.svelte';
 	import IntervalCircle from '$lib/figures/topology/gluing/IntervalCircle.svelte';
@@ -268,12 +269,11 @@
 <Proof>
 	<p>
 		Call the bijection \(g \colon X \to Y\). We must show that its inverse is continuous. Continuity can be tested on closed sets as
-		well as on open ones, because the preimage of a complement is the complement of the preimage. And the preimage of a set \(C\)
-		under \(g^{-1}\) is simply \(g(C)\). So what we need is this: if \(C\) is closed in \(X\), then \(g(C)\) is closed in \(Y\). It
+		well as on open ones, because the preimage of a complement is the complement of the preimage. And the preimage of a set \(C\) under \(g^{-1}\) is simply \(g(C)\): the points of \(Y\) that \(g^{-1}\) sends into \(C\) are the points that came from \(C\). So what we need is this: if \(C\) is closed in \(X\), then \(g(C)\) is closed in \(Y\). It
 		takes three steps.
 	</p>
 	<p>
-		<em>\(C\) is compact.</em> Take any open patches that cover \(C\), and add one more patch, the complement \(X \setminus C\),
+		<em>\(C\) is compact.</em> Take any open patches of \(X\) that cover \(C\) (an open patch of \(C\) itself is what you see in \(C\) of a patch of \(X\)), and add one more patch, the complement \(X \setminus C\),
 		which is open because \(C\) is closed. Now all of \(X\) is covered. Because \(X\) is compact, finitely many of these patches are
 		enough to cover it.
 		Throw \(X \setminus C\) away again, and the finitely many that remain still cover \(C\).
@@ -353,27 +353,35 @@
 	walk once around the square anticlockwise, and read the letters as you pass them. Write \(a\) if you walk along the arrow of an
 	edge called \(a\), and \(a^{-1}\) (read “\(a\) inverse”) if you walk against it. For the torus: along the bottom \(a\) (with the
 	arrow), up the right side \(b\) (with the arrow), back along the top \(a^{-1}\) (against it), down the left side \(b^{-1}\)
-	(against it). The torus is \(aba^{-1}b^{-1}\). One short word records the whole diagram, and you could dictate it over the
-	telephone.
+	(against it). The torus is \(aba^{-1}b^{-1}\). One short word records the whole diagram, and you could dictate it over the telephone. One gluing has several words, though. Start at another corner, walk the other way round, rename a letter or reverse both of its arrows, and the word changes while the gluing does not: \(ba^{-1}b^{-1}a\) is the torus too.
 </p>
 <p>
 	The second is about the corners. When edges are glued, so are their end points, and then the glue spreads. You followed the chain for
 	the torus in <Ref to="foundations/equivalence" />: bottom-left to bottom-right, bottom-left to top-left, top-left to top-right, and
 	so <em>all four corners become a single point</em>. The corners that end up as one point form a <dfn>corner class</dfn>. We shall
-	count the corner classes of every diagram in this chapter, because the count is needed later, for the Euler characteristic and for
-	homology.
+	count the corner classes of every diagram in this chapter, because the count is needed later, for the Euler characteristic and for homology.
 </p>
+<p>
+	What does the surface look like close to a point of an edge? The rule for open sets gives the answer. Before the gluing, a small disk about such a point was two half-disks, one at each of the two edges. About the corner of the torus it was four quarter-disks. Each piece on its own looks as if it ended at the edge, but after the gluing they lie together and make one round disk. That is why the pilot of Figure 2.2.1 notices nothing on the way across.
+</p>
+
+<Figure num="2.2.4" title="A disk about a glued point" hint="Drag the point to an edge, then to a corner · switch the surface">
+	<GluedDisk />
+	{#snippet caption()}
+		In the square, before the gluing, you see a point and a small disk about it. The large round disk is the same one after the gluing. Pieces of the same colour belong together. On the Klein bottle a piece that crosses the top edge is also turned over.
+	{/snippet}
+</Figure>
 
 <h3>The gluing workshop</h3>
 
 <p>
-	Now let us build. In Figure 2.2.4, pick a gluing. The flat square shows the diagram, its equivalence relation,
+	Now let us build. In Figure 2.2.5, pick a gluing. The flat square shows the diagram, its equivalence relation,
 	its word and its corner classes. Beside it, a rubber sheet with the same grid and the same coloured edges bends, without ever
 	tearing, into the glued surface. Watch for the moment when edges of the same colour meet: their chevrons line up, because the
 	arrows match.
 </p>
 
-<Figure num="2.2.4" title="The gluing workshop" hint="Pick a surface · play or scrub the gluing · drag the picture to turn it">
+<Figure num="2.2.5" title="The gluing workshop" hint="Pick a surface · play or scrub the gluing · drag the picture to turn it">
 	<GluingWorkshop />
 	{#snippet caption()}
 		Six surfaces from one square. Gold edges are called \(a\), teal edges \(b\); dashed <Tone night="ivory" day="dark" /> edges are
@@ -481,8 +489,7 @@
 </p>
 <p>
 	There is a Möbius band inside it. Draw a straight strip across the middle of the disk, from rim to rim. Its two ends are glued to
-	each other with a flip, so the strip is a Möbius band. Two caps are left over, one on each side of the strip. Their curved edges are
-	glued to each other, and so they join into a single disk. In short, the projective plane is a Möbius band with a disk sewn onto its
+	each other with a flip, so the strip is a Möbius band. Two caps are left over, one on each side of the strip. Turn the lower cap through half a turn and lay it on the upper one. Now every point of its curved edge lies on its partner, and the two curved edges are sewn together. What you hold is a pocket, open along the straight side. Pull it open, and it is a single disk. In short, the projective plane is a Möbius band with a disk sewn onto its
 	one boundary circle.
 </p>
 <p>
@@ -603,18 +610,18 @@
 </p>
 <p>
 	And why is there room in \(\R^4\)? A fourth dimension means a fourth number attached to every point. Show it as a
-	colour. In Figure 2.2.5, turn on the colour for one of the Klein bottles: at the rose curve, the two sheets that cross have
+	colour. In Figure 2.2.6, turn on the colour for one of the Klein bottles: at the rose curve, the two sheets that cross have
 	<em>different</em> colours. In four dimensions they are at different “heights” and do not meet at all, just as a bridge does not
 	meet the road it crosses, although on a map the two lines intersect.
 </p>
 <p>
 	For the projective plane a formula does it. Think of \(\RP^2\) as the sphere with opposite points glued, and send the point \((x,
 	y, z)\) of the sphere to \((x^2 - y^2,\ xy,\ yz,\ zx)\) in \(\R^4\). Changing all three signs changes none of the four numbers, so
-	opposite points land on the same spot, and a little algebra shows that no other two points do. The theorem “Compact to Hausdorff”
+	opposite points land on the same spot, since <Ref to="prelude/toolkit" hash="signs">minus times minus is plus</Ref>. That no other two points agree takes a little algebra, which we leave out, because nothing later depends on it. The theorem “Compact to Hausdorff”
 	does the rest.
 </p>
 
-<Figure num="2.2.5" title="Surfaces that must cross themselves" hint="Pick a surface · drag to turn it · try the fourth coordinate">
+<Figure num="2.2.6" title="Surfaces that must cross themselves" hint="Pick a surface · drag to turn it · try the fourth coordinate">
 	<Immersions />
 	{#snippet caption()}
 		Two pictures of the Klein bottle and two of the projective plane, each with its double curve in rose. Boy’s surface is a
@@ -680,12 +687,11 @@
 </p>
 \[ D^2/\partial D^2 \cong S^2. \]
 <p>
-	The same is true in every dimension, with \(D^n\) the solid ball and \(S^n\) the sphere bounding a ball in one dimension higher:
-	\(D^n/\partial D^n \cong S^n\). The case \(n = 1\) is our very first gluing: the “rim” of a segment \([0, 1]\) is its two end
-	points, and collapsing them to one gives a circle. Figure 2.2.6 shows the disk and four more collapses.
+	The same is true in every dimension, and here are the names. \(D^n\) is the set of points of \(\R^n\) at <Ref to="prelude/toolkit" hash="distance-in-n">distance</Ref> at most \(1\) from the origin, a solid ball. \(S^{n-1}\), its rim, is the set of those at distance exactly \(1\). For \(n = 4\) nobody can picture them, but distance is still the root of a sum of squares. Then \(D^n/\partial D^n \cong S^n\). The case \(n = 1\) is our very first gluing: the “rim” of a segment \([0, 1]\) is its two end
+	points, and collapsing them to one gives a circle. Figure 2.2.7 shows the disk and four more collapses.
 </p>
 
-<Figure num="2.2.6" title="Collapsing a subspace" hint="Pick an example · play or scrub the collapse · drag to turn">
+<Figure num="2.2.7" title="Collapsing a subspace" hint="Pick an example · play or scrub the collapse · drag to turn">
 	<CollapseLab />
 	{#snippet caption()}
 		In each example a gold circle shrinks to a single point. Collapsing the rim of a disk gives a sphere. Collapsing the top
@@ -711,7 +717,7 @@
 <p>
 	Even two points have a suspension. Together they are called \(S^0\), the sphere of dimension zero, because they are the points of
 	the line at distance \(1\) from \(0\), namely \(-1\) and \(1\). Their suspension is two segments with the tops glued and the
-	bottoms glued, and that is a circle, \(S^1\). In general \(\Sigma S^n \cong S^{n+1}\): suspension climbs up the dimensions.
+	bottoms glued, and that is a circle, \(S^1\). In general \(\Sigma S^n \cong S^{n+1}\): suspension climbs up the dimensions. To see why, slice \(S^{n+1}\) at every height. Each slice is a sphere one dimension down, and at the two poles it shrinks to a point. That is just what a suspension does.
 </p>
 <p>
 	A cone behaves quite differently. It fills its space in, and then the whole cone can be squashed down to its tip. (What
@@ -721,7 +727,7 @@
 	<Cite k="hatcher2002" loc="p. 9" />.
 </p>
 
-<Figure num="2.2.7" title="Three constructions" hint="Pick a construction and a space · play or scrub the gluing · drag to turn">
+<Figure num="2.2.8" title="Three constructions" hint="Pick a construction and a space · play or scrub the gluing · drag to turn">
 	<Constructions />
 	{#snippet caption()}
 		A wedge sum glues two spaces at a single point. A cone collapses the top \(X \times \set{1}\) of the cylinder over \(X\); a
@@ -738,7 +744,7 @@
 </p>
 \[ a_1\, b_1\, a_1^{-1}\, b_1^{-1}\; a_2\, b_2\, a_2^{-1}\, b_2^{-1}. \]
 <p>
-	The word is two copies of the torus word, one after the other. Figure 2.2.8 shows why the result has two holes. Cut the octagon
+	The word is two copies of the torus word, one after the other. Figure 2.2.9 shows why the result has two holes. Cut the octagon
 	along a diagonal \(c\) that separates the first four edges from the last four. Each half is a pentagon with word
 	\(a_1b_1a_1^{-1}b_1^{-1}c^{-1}\) or \(c\,a_2b_2a_2^{-1}b_2^{-1}\): a torus diagram with an extra free edge.
 </p>
@@ -750,12 +756,12 @@
 	\(c\), which undoes the cut, and you have a surface with two handles: the two-holed doughnut, written \(\Sigma_2\).
 </p>
 
-<Figure num="2.2.8" title="From an octagon to a two-holed doughnut" hint="Press play or drag the slider · drag the picture to turn it">
+<Figure num="2.2.9" title="From an octagon to a two-holed doughnut" hint="Press play or drag the slider · drag the picture to turn it">
 	<OctagonGenus2 />
 	{#snippet caption()}
 		The octagon \(a_1b_1a_1^{-1}b_1^{-1}a_2b_2a_2^{-1}b_2^{-1}\) is cut along its diagonal \(c\). Each half bends round
 		until its copy of \(c\) closes up into a circle, which opens out into a hole; then it rolls and bends, as the square does in
-		Figure 2.2.4, into a torus with that hole. Last, the two holes are drawn out into a neck and glued along \(c\), its waist. Each
+		Figure 2.2.5, into a torus with that hole. Last, the two holes are drawn out into a neck and glued along \(c\), its waist. Each
 		edge carries half of its arrowhead, so the arrowheads close up as the edges meet. On the finished surface \(a_i\) runs round a
 		tube and \(b_i\) round a hole. In the quotient all eight corners of the octagon are a single point, through which all five
 		loops pass; the picture draws that point stretched out, so that \(c\) is a separate circle and each torus has its own
@@ -964,7 +970,7 @@
 	{/snippet}
 	{#snippet solution()}
 		<p>
-			With the arrows of Figure 2.2.4 (bottom \(a\) pointing right, top \(a\) pointing left, both \(b\)’s pointing up), the
+			With the arrows of Figure 2.2.5 (bottom \(a\) pointing right, top \(a\) pointing left, both \(b\)’s pointing up), the
 			lower triangle reads \(a\,b\,c^{-1}\) and the upper one \(c\,a\,b^{-1}\). Both contain \(a\) the same way round, so before
 			gluing we turn the upper triangle over: its word becomes \(b\,a^{-1}c^{-1}\), or, starting from \(a^{-1}\), \(a^{-1}c^{-1}b\).
 		</p>
