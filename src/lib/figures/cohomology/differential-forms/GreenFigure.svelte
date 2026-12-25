@@ -100,7 +100,7 @@
 		<Button variant="subtle" onclick={() => (points = shapes.circle())}>{t('Circle', 'دایره')}</Button>
 		<Button variant="subtle" onclick={() => (points = shapes.blob())}>{t('Blob', 'لکه')}</Button>
 		<Button variant="subtle" onclick={() => (points = shapes.small())}>{t('Small', 'کوچک')}</Button>
-		<Button variant="subtle" onclick={() => (points = shapes.eight())}>{t('Figure eight', 'هشتِ انگلیسی')}</Button>
+		<Button variant="subtle" onclick={() => (points = shapes.eight())}>{t('Figure eight', 'هشتِ لاتین')}</Button>
 		<Button variant="subtle" onclick={() => (points = points.slice().reverse())}>{t('Reverse direction', 'برعکس کردن جهت')}</Button>
 	</Controls>
 	<div class="readout">

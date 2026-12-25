@@ -165,7 +165,7 @@ const source: Part[] = [
 				blurb:
 					'Charts and atlases, smooth manifolds and tangent spaces, orientability and the Möbius band, and the classification of surfaces.',
 				prereqs: ['topology/spaces', 'topology/gluing', 'foundations/linear-algebra'],
-				minutes: 60
+				minutes: 65
 			},
 			{
 				id: 'topology/simplicial-complexes',
@@ -204,7 +204,7 @@ const source: Part[] = [
 				blurb:
 					'The central intuition of homology, without any algebra yet: loops, the regions they enclose, and the loops that enclose nothing at all.',
 				prereqs: ['topology/euler-characteristic'],
-				minutes: 50
+				minutes: 55
 			},
 			{
 				id: 'homology/chains',
@@ -224,7 +224,7 @@ const source: Part[] = [
 				blurb:
 					'The definition Hₙ = ker ∂ₙ / im ∂ₙ₊₁, Betti numbers, and complete computations for the point, circle, disk, sphere and torus.',
 				prereqs: ['homology/chains'],
-				minutes: 50
+				minutes: 55
 			},
 			{
 				id: 'homology/computing',
@@ -244,7 +244,7 @@ const source: Part[] = [
 				blurb:
 					'Continuous maps induce maps on homology; homotopy invariance; singular homology; and the payoff: Brouwer’s fixed point theorem, degree, and the hairy ball theorem.',
 				prereqs: ['homology/homology-groups', 'topology/homotopy'],
-				minutes: 60
+				minutes: 65
 			},
 			{
 				id: 'homology/exact-sequences',
@@ -254,7 +254,7 @@ const source: Part[] = [
 				blurb:
 					'Exactness, the long exact sequence, relative homology, the Mayer–Vietoris sequence, and cellular homology — the power tools of computation.',
 				prereqs: ['homology/invariance'],
-				minutes: 45
+				minutes: 60
 			},
 			{
 				id: 'homology/knots',
@@ -293,7 +293,7 @@ const source: Part[] = [
 				blurb:
 					'Instead of adding up pieces of a shape, assign numbers to them. Potentials and their differences, Kirchhoff’s laws, and the puzzle of locally consistent but globally impossible data.',
 				prereqs: ['homology/homology-groups'],
-				minutes: 55
+				minutes: 60
 			},
 			{
 				id: 'cohomology/cohomology-groups',
@@ -313,7 +313,7 @@ const source: Part[] = [
 				blurb:
 					'Line integrals, 1-forms as stacks of sheets, the wedge product, the exterior derivative unifying grad, curl and div, d∘d = 0, and the generalized Stokes theorem.',
 				prereqs: ['topology/manifolds', 'foundations/linear-algebra'],
-				minutes: 60
+				minutes: 65
 			},
 			{
 				id: 'cohomology/de-rham',
@@ -323,7 +323,7 @@ const source: Part[] = [
 				blurb:
 					'The vortex field around a puncture, closed versus exact forms, the Poincaré lemma, de Rham’s theorem, and integration as the pairing of homology with cohomology.',
 				prereqs: ['cohomology/differential-forms', 'cohomology/cohomology-groups'],
-				minutes: 40
+				minutes: 55
 			},
 			{
 				id: 'cohomology/cup-product',
@@ -343,7 +343,7 @@ const source: Part[] = [
 				blurb:
 					'Dual cell decompositions, Hᵏ ≅ Hₙ₋ₖ for closed oriented manifolds, intersection numbers, and why cup products count intersections.',
 				prereqs: ['cohomology/cup-product'],
-				minutes: 40
+				minutes: 50
 			},
 			{
 				id: 'cohomology/sheaves',
@@ -382,7 +382,7 @@ const source: Part[] = [
 				blurb:
 					'Objects and arrows, functors and natural transformations, commutative diagrams and universal properties — the language that makes “homology is a functor” precise.',
 				prereqs: ['homology/invariance'],
-				minutes: 55
+				minutes: 60
 			},
 			{
 				id: 'big-picture/homological-algebra',
@@ -392,7 +392,7 @@ const source: Part[] = [
 				blurb:
 					'Chain complexes in the abstract, derived functors, Ext and Tor, a first glimpse of spectral sequences, and the Eilenberg–Steenrod axioms that characterize homology.',
 				prereqs: ['big-picture/categories', 'cohomology/cohomology-groups'],
-				minutes: 45
+				minutes: 60
 			},
 			{
 				id: 'big-picture/horizons',
@@ -402,7 +402,7 @@ const source: Part[] = [
 				blurb:
 					'Hodge theory, generalized cohomology theories, homotopy groups, applications from sensor networks to physics, and a guide to further study.',
 				prereqs: ['big-picture/homological-algebra'],
-				minutes: 35
+				minutes: 50
 			}
 		]
 	}

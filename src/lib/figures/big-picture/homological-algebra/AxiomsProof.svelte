@@ -73,7 +73,7 @@
 			tex: 'H_k(D^n, S^{n-1})\\;\\cong\\;\\tilde H_k(D^n/S^{n-1})\\;\\cong\\;\\tilde H_k(S^n)',
 			text: t(
 				'Excision, helped by homotopy and exactness, says that relative homology sees only the quotient. Pull the rim of a disk together into one point, like a drawstring bag, and you get a sphere.',
-				'اصلِ برش، با کمکِ هموتوپی و دقیق بودن، می‌گوید همولوژی نسبی فقط خارج‌قسمت را می‌بیند. لبهٔ قرص را مثل دهانهٔ کیسه‌ای که بندش را می‌کشند در یک نقطه جمع کنید؛ کُره درست می‌شود.'
+				'اصلِ برش، با کمکِ هموتوپی و دقیق بودن، می‌گوید همولوژی نسبی فقط خارج‌قسمت را می‌بیند. لبهٔ قرص را مثل دهانهٔ کیسه‌ای که بندش را می‌کشند در یک نقطه جمع کنید؛ کره درست می‌شود.'
 			)
 		},
 		{
@@ -82,7 +82,7 @@
 			tex: '\\tilde H_k(S^n)\\;\\cong\\;\\tilde H_{k-1}(S^{n-1})\\;\\cong\\;\\cdots\\;\\cong\\;\\tilde H_{k-n}(S^0)',
 			text: t(
 				'Together, the last two steps lower both the degree and the dimension by one. Repeat until you reach the 0-sphere.',
-				'دو قدمِ قبل روی هم درجه و بُعد را یکی کم می‌کنند. تکرار کنید تا به کُرهٔ ۰-بُعدی برسید.'
+				'دو قدمِ قبل روی هم درجه و بُعد را یکی کم می‌کنند. تکرار کنید تا به کرهٔ ۰-بُعدی برسید.'
 			)
 		},
 		{
@@ -91,7 +91,7 @@
 			tex: 'H_0(S^0) = H_0(\\mathrm{pt})\\oplus H_0(\\mathrm{pt}) = G\\oplus G,\\qquad \\tilde H_0(S^0)\\cong G',
 			text: t(
 				'The 0-sphere is two points. Additivity splits it; the dimension axiom says each point contributes G in degree 0 and nothing else.',
-				isolateMath('کُرهٔ ۰-بُعدی دو نقطه است. با جمع‌پذیری از هم جدایشان می‌کنیم، و اصلِ بُعد می‌گوید هر نقطه فقط در درجهٔ ۰ یک G می‌دهد.')
+				isolateMath('کرهٔ ۰-بُعدی دو نقطه است. با جمع‌پذیری از هم جدایشان می‌کنیم، و اصلِ بُعد می‌گوید هر نقطه فقط در درجهٔ ۰ یک G می‌دهد.')
 			)
 		},
 		{

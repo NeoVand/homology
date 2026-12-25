@@ -118,7 +118,7 @@
 				t('a segment and a second loop', 'یک پاره‌خط و حلقهٔ دوم'),
 				t('a disk in each loop', 'داخلِ هر حلقه یک قرص')
 			],
-			torus: [t('one point: the four corners are glued', 'یک نقطه: چهار گوشه به هم چسبیده‌اند'), t('two loops, a figure eight', 'دو حلقه: شکلِ هشت'), t('a square glued along aba⁻¹b⁻¹', isolateMath('مربعی که با aba⁻¹b⁻¹ می‌چسبد'))],
+			torus: [t('one point: the four corners are glued', 'یک نقطه: چهار گوشه به هم چسبیده‌اند'), t('two loops, a figure eight', 'دو حلقه: هشتِ لاتین'), t('a square glued along aba⁻¹b⁻¹', isolateMath('مربعی که با aba⁻¹b⁻¹ می‌چسبد'))],
 			rp2: [t('one point: the two dots are glued', 'یک نقطه: دو نقطه به هم چسبیده‌اند'), t('one loop: the two halves are glued', 'یک حلقه: دو نیمه به هم چسبیده‌اند'), t('a disk whose rim runs twice round a', isolateMath('قرصی که لبه‌اش دو بار دور a می‌گردد'))]
 		}[toyId]
 	);
