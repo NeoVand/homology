@@ -19,6 +19,8 @@
 	import Cite from '$lib/components/prose/Cite.svelte';
 	import Conjecture from '$lib/components/prose/Conjecture.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
+	import EndlessStack from '$lib/figures/homology/knots/EndlessStack.svelte';
+	import SkeinSteps from '$lib/figures/homology/knots/SkeinSteps.svelte';
 	import KnotGallery from '$lib/figures/homology/knots/KnotGallery.svelte';
 	import LetItRelax from '$lib/figures/homology/knots/LetItRelax.svelte';
 	import Reidemeister from '$lib/figures/homology/knots/Reidemeister.svelte';
@@ -63,7 +65,7 @@
 <Definition id="def-knot">
 	{#snippet head()}Knot, link, equivalence{/snippet}
 	<p>
-		A <Term t="knot">knot</Term> is a smooth closed curve \(K\) in \(\R^3\) that does not cross itself, so that \(K\) is homeomorphic to a circle. A <Term t="link">link</Term> is a finite collection of disjoint knots, its <dfn>components</dfn>.
+		A <Term t="knot">knot</Term> is a smooth closed curve \(K\) in \(\R^3\) (smooth: without corners or kinks) that does not cross itself, so that \(K\) is homeomorphic to a circle. A <Term t="link">link</Term> is a finite collection of disjoint knots, its <dfn>components</dfn>.
 	</p>
 	<p>
 		Two knots or links \(K\) and \(K'\) are <dfn>equivalent</dfn> if there is an <Term t="ambient-isotopy">ambient isotopy</Term> taking one to the other: a family of homeomorphisms \(h_t\colon\R^3\to\R^3\), depending continuously on \(t\in[0,1]\), with \(h_0\) the identity and \(h_1(K) = K'\). A knot equivalent to a round circle is the <dfn>unknot</dfn>.
@@ -269,14 +271,14 @@
 </p>
 
 <p>
-	Every knot can be questioned in this way. Strike out one equation and one unknown. The determinant of the square matrix that remains is, up to sign, the same whichever ones you strike, and whatever diagram of the knot you start from; its absolute value is the <Term t="knot-determinant">determinant</Term> of the knot. A knot has a non-constant \(p\)-colouring exactly when \(p\) divides its determinant. The figure-eight knot has determinant \(5\), the knot \(5_2\) has \(7\), and the stevedore knot \(6_1\) has \(9\), so it is \(3\)-colourable. The unknot has determinant \(1\) and no interesting colourings at all.
+	Every knot can be questioned in this way. Strike out one equation and one unknown. The determinant of the square matrix that remains is, up to sign, the same whichever ones you strike, and whatever diagram of the knot you start from; its absolute value is the <Term t="knot-determinant">determinant</Term> of the knot. For square matrices of every size the rule is the one we have just used: mod \(p\) there is a solution besides zero exactly when the determinant is \(0\). So a knot has a non-constant \(p\)-colouring exactly when \(p\) divides its determinant. (Larger determinants we leave to the machine.) The figure-eight knot has determinant \(5\), the knot \(5_2\) has \(7\), and the stevedore knot \(6_1\) has \(9\), so it is \(3\)-colourable. The unknot has determinant \(1\) and no interesting colourings at all.
 </p>
 
 <!-- ───────────────────────────────────────────────────────────────────── -->
 <h2 id="what-homology-sees">What homology sees, and what it misses</h2>
 
 <p>
-	Now bring in the machinery of this book. The knot itself is a circle, and its homology says nothing. The interesting space is the <dfn>knot complement</dfn>, everything except the knot. It will be convenient to add one point at infinity to space, which turns \(\R^3\) into the sphere \(S^3\), just as stereographic projection turns the plane plus one point into the sphere \(S^2\) (<Ref to="topology/manifolds" hash="stereographic" />). The extra point does not change the first homology group, which is the one we care about.
+	Now bring in the machinery of this book. The knot itself is a circle, and its homology says nothing. The interesting space is the <dfn>knot complement</dfn>, everything except the knot. It will be convenient to add one point at infinity to space, which turns \(\R^3\) into the sphere \(S^3\), just as stereographic projection turns the plane plus one point into the sphere \(S^2\) (<Ref to="topology/manifolds" hash="stereographic" />). The extra point does not change the first homology group, which is the one we care about: a loop, and any surface that fills it, can be nudged off a single point of space.
 </p>
 
 <p>
@@ -314,11 +316,11 @@
 </Proof>
 
 <p>
-	Look again at the longitude. Many loops run once along the tube, and they differ in how often they turn around it on the way. In \(H_1(E)\) each of them is some multiple \(n\,\mu_E\) of the meridian. Take the trefoil drawn with its three right-handed crossings, and the longitude that simply runs beside the string, on the same side of it all the way: here \(n = 3\). Let it turn three times around the tube on its way, against the direction of the meridian, and its class becomes \(0\). For every knot some number of turns does this. The result is the preferred longitude, which bounds in the complement. It is the teal loop of Figure 3.7.5.
+	Look again at the longitude. Many loops run once along the tube, and they differ in how often they turn around it on the way. In \(H_1(E)\) each of them is some multiple \(n\,\mu_E\) of the meridian. Take the trefoil drawn with its three right-handed crossings, and the longitude that simply runs beside the string, on the same side of it all the way: here \(n = 3\), as we shall count in a moment. Let it turn three times around the tube on its way, against the direction of the meridian, and its class becomes \(0\). For every knot some number of turns does this. The result is the preferred longitude, which bounds in the complement. It is the teal loop of Figure 3.7.5.
 </p>
 
 <p>
-	The theorem gives every loop \(\gamma\) in the complement an integer: the \(n\) with \([\gamma] = n[\mu]\) in \(H_1(S^3\setminus K)\cong\Z\). This is the <Term t="linking-number">linking number</Term> \(\operatorname{lk}(\gamma, K)\): how many times \(\gamma\) winds around the knot, counted with signs. (To fix the sign, let the thumb of your right hand point along the knot; \(\mu\) goes round it the way your fingers curl.) For two components of a link drawn in a diagram it can be read off from the crossings between them: it is half the sum of their signs. The Hopf link has linking number \(\pm1\), and Solomon’s knot, despite its name a link of two components, has \(\pm2\). Gauss found an integral for the linking number of two closed curves in 1833 <Cite k="ricca-nipoti2011" />, and <Ref to="cohomology/poincare-duality" /> computes it that way.
+	The theorem gives every loop \(\gamma\) in the complement an integer: the \(n\) with \([\gamma] = n[\mu]\) in \(H_1(S^3\setminus K)\cong\Z\). This is the <Term t="linking-number">linking number</Term> \(\operatorname{lk}(\gamma, K)\): how many times \(\gamma\) winds around the knot, counted with signs. (To fix the sign, let the thumb of your right hand point along the knot; \(\mu\) goes round it the way your fingers curl.) For two components of a link drawn in a diagram it can be read off from the crossings between them: it is half the sum of their signs. (Why? Switch one of these crossings. Its sign changes from \(+1\) to \(-1\) or back, so half the sum changes by \(1\). And to pull the loop through the string adds or removes one turn, so the linking number changes by \(1\) as well, in the same direction. Go on switching until the loop lies wholly on top of the string. Then it lifts off, and both numbers are \(0\). So they agreed all along.) Take the longitude that runs beside the string of the trefoil. Each of the three crossings of the string gives two crossings between the string and its companion, all of sign \(+1\), and half of \(6\) is \(3\). The Hopf link has linking number \(\pm1\), and Solomon’s knot, despite its name a link of two components, has \(\pm2\). Gauss found an integral for the linking number of two closed curves in 1833 <Cite k="ricca-nipoti2011" />, and <Ref to="cohomology/poincare-duality" /> computes it that way.
 </p>
 
 <Warning title="Homology cannot see the knot">
@@ -415,7 +417,7 @@
 </p>
 
 <p>
-	Braids also throw light on the knot group. In the trefoil’s Wirtinger presentation one relation expresses the third lasso through the other two, and what remains is \(\langle x, y\mid xyx = yxy\rangle\). Write \(\sigma_1\) for \(x\) and \(\sigma_2\) for \(y\), and this is Artin’s presentation of \(B_3\). The trefoil’s knot group is the braid group on three strands, although it took only two strands to make the trefoil. And unlike groups in general, braid groups have a solved word problem: there is an algorithm, going back to Artin, that decides whether two braid words describe the same braid <Cite k="artin1925,artin1947" />.
+	Braids also throw light on the knot group. In the trefoil’s Wirtinger presentation one relation expresses the third lasso through the other two. The first is \(z = x^{-1}yx\), and the second is \(x = y^{-1}zy\), or \(yx = zy\). Put the first into it: \(yx = x^{-1}yxy\), and so \(xyx = yxy\). (The third relation then says nothing new.) What remains is \(\langle x, y\mid xyx = yxy\rangle\). Write \(\sigma_1\) for \(x\) and \(\sigma_2\) for \(y\), and this is Artin’s presentation of \(B_3\). The trefoil’s knot group is the braid group on three strands, although it took only two strands to make the trefoil. And unlike groups in general, braid groups have a solved word problem: there is an algorithm, going back to Artin, that decides whether two braid words describe the same braid <Cite k="artin1925,artin1947" />.
 </p>
 
 <History title="A number theorist’s braids" people="artin">
@@ -438,7 +440,7 @@
 		<li>Fill each Seifert circle with a disk; if circles are nested, stack the inner disk above the outer one.</li>
 		<li>Where each crossing was, join the two disks by a small band with a half twist, twisted the way the crossing went.</li>
 	</ol>
-	<p>The result is an oriented surface whose boundary is the knot.</p>
+	<p>The result is an oriented surface whose boundary is the knot. (Why does it have two sides? Colour each disk teal on top if its circle runs anticlockwise, and violet on top if it runs clockwise. The crossings were cut along the arrows, and because of that a band with its half twist always joins teal to teal and violet to violet.)</p>
 </Theorem>
 
 <p>
@@ -472,7 +474,7 @@
 </Definition>
 
 <p>
-	The unknot is the only knot of genus \(0\), since genus \(0\) with one boundary circle means a disk. Genus adds up under connected sum: \(g(K_1\#K_2) = g(K_1) + g(K_2)\). One inequality is easy, since two Seifert surfaces can be joined along the cut to give one for the sum; the other takes real work <Cite k="rolfsen1976" />. This has a striking consequence: if \(K_1\#K_2\) is the unknot, both genera are \(0\), so both knots were unknots to begin with. <strong>A knot cannot be cancelled by tying another knot in the same string.</strong> Horst Schubert built on this in 1949 to prove that every knot is a connected sum of prime knots in exactly one way, just as every whole number is a product of primes <Cite k="schubert1949" />.
+	The unknot is the only knot of genus \(0\), since genus \(0\) with one boundary circle means a disk, and a knot that is the edge of a disk can be drawn in across the disk until it is a tiny round ring. Genus adds up under connected sum: \(g(K_1\#K_2) = g(K_1) + g(K_2)\). One inequality is easy, since two Seifert surfaces can be joined along the cut to give one for the sum; the other takes real work <Cite k="rolfsen1976" />. This has a striking consequence: if \(K_1\#K_2\) is the unknot, both genera are \(0\), so both knots were unknots to begin with. <strong>A knot cannot be cancelled by tying another knot in the same string.</strong> Horst Schubert built on this in 1949 to prove that every knot is a connected sum of prime knots in exactly one way, just as every whole number is a product of primes <Cite k="schubert1949" />.
 </p>
 
 <p>
@@ -489,7 +491,7 @@
 <h2 id="polynomials">Knot polynomials</h2>
 
 <p>
-	So far our invariants have been numbers, which say little, and groups, which are hard to compare. A polynomial lies nicely in between: it says more than one number, and anyone can see whether two polynomials are the same. Those of this section may also contain negative powers of the variable, as in \(t - 1 + t^{-1}\). Such an expression is called a <dfn>Laurent polynomial</dfn>.
+	So far our invariants have been numbers, which say little, and groups, which are hard to compare. A polynomial lies nicely in between: it says more than one number, and anyone can see whether <Ref to="prelude/toolkit" hash="polynomials">two polynomials</Ref> are the same: they must have the same number in front of every power. Those of this section may also contain <Ref to="prelude/toolkit" hash="powers">negative powers</Ref> of the variable, as in \(t - 1 + t^{-1}\), where \(t^{-1}\) is \(1/t\). One multiplies them term by term, as ever: \((t - 1)(1 + t^{-1}) = t + 1 - 1 - t^{-1} = t - t^{-1}\). Such an expression is called a <dfn>Laurent polynomial</dfn>.
 </p>
 
 <h3 id="alexander-polynomial">The Alexander polynomial: homology of a cover</h3>
@@ -498,8 +500,24 @@
 	The first polynomial invariant came from homology, applied to a cleverer space than the complement. Think of the spiral staircase above the circle in <Ref to="topology/homotopy" />, where going once round brings you one storey higher. We build such a staircase above the complement \(E\). Cut \(E\) open along a Seifert surface \(F\). The result has two copies of \(F\) on its edge, the two sides of the cut. Now take infinitely many copies of the cut-open space, numbered by the integers, and glue the upper side of copy \(k\) to the lower side of copy \(k + 1\), for every \(k\). The result is an infinite stack \(\tilde E\), the <dfn>infinite cyclic cover</dfn> of the complement: whoever goes once round the knot arrives one storey higher. It comes with a symmetry \(t\colon\tilde E\to\tilde E\) that shifts every copy one step up the stack.
 </p>
 
+
 <p>
-	What does the shift do to the loops in the stack? For the trefoil, \(H_1(\tilde E)\cong\Z^2\), and with suitable generators \(a\) and \(b\) the shift takes \(a\) to \(b\) and \(b\) to \(b - a\). (This can be read off from the Seifert surface; we take it on trust.) Apply it again and again, and \(a\) becomes \(b\), then \(b - a\), then \(-a\), \(-b\), \(a - b\), and then \(a\) again. Six storeys up, every class is back where it was.
+	Take the unknot first. Its Seifert surface is a disk. The complement cut along the disk is everything outside a thin round slab, and in \(S^3\) the outside of a ball is a ball again. Squash it into the shape of a can, with one side of the cut as its floor and the other side as its ceiling. Now stack the cans. The result is an endless solid tube, and every loop in it shrinks to a point. So for the unknot \(H_1(\tilde E) = 0\).
+</p>
+
+<p>
+	The trefoil’s Seifert surface is a torus with a disk cut out. Draw it as a hexagon with opposite sides glued straight across and a hole in the middle; the rim of the hole is the knot. (Is that a torus? The six corners become two points and the six sides three edges, so \(\chi = 2 - 3 + 1 = 0\) before we cut the hole.) Again there is nothing but air between a floor and its ceiling, so a loop can slide straight up and down between the storeys. But the storeys are not stacked squarely. Each one stands on the one below turned by a sixth of a turn. (All this can be read off from the Seifert surface; we take it on trust.) Figure 3.7.8 shows the tower.
+</p>
+
+<Figure num="3.7.8" title="The endless stack" hint="Go up floor by floor · drag the tower to turn it · choose the unknot">
+	<EndlessStack />
+	{#snippet caption()}
+		Seven storeys of the infinite cyclic cover of the trefoil. Sides of the same colour are glued. The gold loop \(a\) leaves its floor by one side and comes back by the opposite one. The shift \(t\) carries it one storey up and turns it by a sixth of a turn. Slid straight back down (dashed), it is a loop on the lowest floor again, but a different one. For the unknot the floors are plain disks.
+	{/snippet}
+</Figure>
+
+<p>
+	What does the shift do to the loops in the stack? Every loop can be slid down to one floor, so \(H_1(\tilde E)\) is the first homology of a torus with a hole, \(\Z^2\), with two loops \(a\) and \(b\) that run straight across the hexagon as generators. The shift takes \(a\) to \(b\) and \(b\) to \(b - a\). Apply it again and again, and \(a\) becomes \(b\), then \(b - a\), then \(-a\), \(-b\), \(a - b\), and then \(a\) again. Six storeys up, every class is back where it was.
 </p>
 
 <p>
@@ -515,7 +533,7 @@
 </p>
 \[ \Delta_K(t)\doteq\det\left(V - t\,V^{\mathsf T}\right), \]
 <p>
-	where \(\doteq\) means equal up to a factor \(\pm t^k\). For the trefoil’s genus-one surface, with a suitable choice of the two loops, \(V = \begin{pmatrix}-1&1\\0&-1\end{pmatrix}\), and \(\det(V - tV^{\mathsf T}) = (t - 1)^2 + t = t^2 - t + 1\), as before. Since \(V\) is a \(2g\times2g\) matrix, the highest and the lowest power of \(t\) in the polynomial differ by at most \(2g\): <strong>the Alexander polynomial bounds the genus from below</strong>. For the trefoil this proves that no Seifert surface has genus \(0\), so its genus is \(1\).
+	where \(\doteq\) means equal up to a factor \(\pm t^k\). For the trefoil’s genus-one surface, with a suitable choice of the two loops, \(V = \begin{pmatrix}-1&1\\0&-1\end{pmatrix}\), and \(\det(V - tV^{\mathsf T}) = (t - 1)^2 + t = t^2 - t + 1\), as before. A determinant is a sum of products, each of which takes one entry from every row, and here every entry is a number plus a number times \(t\). So for a \(2g\times2g\) matrix no product contains more than \(2g\) factors \(t\), and the highest and the lowest power of \(t\) in the polynomial differ by at most \(2g\): <strong>the Alexander polynomial bounds the genus from below</strong>. For the trefoil this proves that no Seifert surface has genus \(0\), so its genus is \(1\).
 </p>
 
 <p>
@@ -523,11 +541,11 @@
 </p>
 
 <p>
-	In 1970 John Conway found a way to compute \(\Delta\) without any homology at all. Pick a crossing in a diagram and compare three links that differ only there: \(L_+\), where the crossing is right-handed, \(L_-\), where it is switched to left-handed, and \(L_0\), where it is smoothed along the arrows, as in Seifert’s algorithm. Conway showed that the polynomial \(\nabla(z)\) defined by \(\Delta(t) = \nabla\bigl(t^{1/2} - t^{-1/2}\bigr)\) obeys the <dfn>skein relation</dfn>
+	In 1970 John Conway found a way to compute \(\Delta\) without any homology at all. Pick a crossing in a diagram and compare three links that differ only there: \(L_+\), where the crossing is right-handed, \(L_-\), where it is switched to left-handed, and \(L_0\), where it is smoothed along the arrows, as in Seifert’s algorithm. Conway rewrote \(\Delta\) in a new variable. Let \(s\) be a letter with \(s^2 = t\), and put \(z = s - s^{-1}\). Then \(z^2 = s^2 - 2 + s^{-2} = t - 2 + t^{-1}\), so a polynomial in \(z\) can be turned back into one in \(t\). Written with \(z\), the Alexander polynomial is called \(\nabla(z)\) (\(\nabla\) is read “nabla”), and Conway showed that it obeys the <dfn>skein relation</dfn>
 </p>
 \[ \nabla(L_+) - \nabla(L_-) = z\,\nabla(L_0),\qquad \nabla(\text{unknot}) = 1. \]
 <p>
-	Any knot can be unknotted, and any link taken apart, by switching crossings, so the relation computes \(\nabla\) of everything, starting from the unknot <Cite k="conway1970" />.
+	Any knot can be unknotted, and any link taken apart, by switching crossings. (Walk along the string from some starting point, one component after the other, and switch crossings so that you pass each one on top the first time you come to it. A string like that only ever climbs down, and it falls open.) So the relation computes \(\nabla\) of everything, starting from the unknot <Cite k="conway1970" />.
 </p>
 
 <Example title="The trefoil by skein relation">
@@ -541,9 +559,16 @@
 		<strong>The Hopf link.</strong> Switching one of its crossings gives two separate circles, and smoothing it gives one circle with a twist, an unknot. So \(\nabla(\text{Hopf}) = 0 + z\cdot1 = z\).
 	</p>
 	<p>
-		<strong>The trefoil.</strong> Switching a crossing gives the unknot, and smoothing it gives the Hopf link. So \(\nabla(3_1) = 1 + z\cdot z = 1 + z^2\). Now put \(z = t^{1/2} - t^{-1/2}\). Then \(z^2 = t - 2 + t^{-1}\), and \(\Delta(t) = t - 1 + t^{-1}\), as before.
+		<strong>The trefoil.</strong> Switching a crossing gives the unknot, and smoothing it gives the Hopf link. So \(\nabla(3_1) = 1 + z\cdot z = 1 + z^2\). Now \(z^2 = t - 2 + t^{-1}\), so \(\Delta(t) = t - 1 + t^{-1}\), as before.
 	</p>
 </Example>
+
+<Figure num="3.7.9" title="One crossing, three ways" hint="Step from the twisted circle to the trefoil, and beyond">
+	<SkeinSteps />
+	{#snippet caption()}
+		The three steps of the example, and two more. In each step the three links are the same outside the dashed circle. Inside it the crossing is right-handed in \(L_+\), left-handed in \(L_-\) and smoothed along the arrows in \(L_0\). Two of the three polynomials are always known already, and the relation gives the third. Each new one is the last but one plus \(z\) times the last, so the trefoil leads on to Solomon’s knot and the cinquefoil.
+	{/snippet}
+</Figure>
 
 <p>
 	The Alexander polynomial is a strong invariant, but it has a blind spot: a knot and its mirror image always have the same one. It cannot tell the trefoil from its mirror, nor the granny knot from the square knot.
@@ -558,7 +583,7 @@
 <h3 id="jones-polynomial">The Jones polynomial</h3>
 
 <p>
-	In 1984 Vaughan Jones found a new polynomial invariant, and it can see mirror images <Cite k="jones1985" />. The quickest route to it is Louis Kauffman’s, from 1987 <Cite k="kauffman1987" />. Every crossing can be <dfn>smoothed</dfn> in two ways, removing the crossing and reconnecting the four ends in pairs without regard to the arrows. Turn the over-strand anticlockwise until it lies along the under-strand: it sweeps across two of the four corners at the crossing. The <dfn>A-smoothing</dfn> opens a channel joining those two corners; the <dfn>B-smoothing</dfn> joins the other two. (Figure 3.7.8 draws both, with the two corners shaded.)
+	In 1984 Vaughan Jones found a new polynomial invariant, and it can see mirror images <Cite k="jones1985" />. The quickest route to it is Louis Kauffman’s, from 1987 <Cite k="kauffman1987" />. Every crossing can be <dfn>smoothed</dfn> in two ways, removing the crossing and reconnecting the four ends in pairs without regard to the arrows. Turn the over-strand anticlockwise until it lies along the under-strand: it sweeps across two of the four corners at the crossing. The <dfn>A-smoothing</dfn> opens a channel joining those two corners; the <dfn>B-smoothing</dfn> joins the other two. (Figure 3.7.10 draws both, with the two corners shaded.)
 </p>
 
 <Definition id="def-bracket">
@@ -573,17 +598,17 @@
 </Definition>
 
 <p>
-	The odd factor \(-A^2 - A^{-2}\) is chosen so that the bracket survives moves II and III: expand both sides of the move, and the extra states cancel (the exercise “The bracket and move II” does one of them). Move I is different. Removing a kink multiplies the bracket by \(-A^{3}\) or \(-A^{-3}\), depending on the kink. But move I also changes the writhe of Section 2 by one, so the two defects can be made to cancel.
+	The odd factor \(-A^2 - A^{-2}\) is chosen so that the bracket survives moves II and III: expand both sides of the move, and the extra states cancel (the exercise “The bracket and move II” does one of them). Move I is different. Removing a kink multiplies the bracket by \(-A^{3}\) or \(-A^{-3}\), depending on the kink. But move I also changes the writhe of Section 2 by one, so the two defects can be made to cancel: multiply by \(-A^{-3}\) once for every unit of writhe.
 </p>
 
 <Theorem id="thm-jones" label="Theorem (Jones; Kauffman)">
 	<p>For an oriented knot or link with diagram \(D\), the Laurent polynomial</p>
-	\[ V(t) = \bigl(-A^{3}\bigr)^{-w(D)}\,\langle D\rangle\quad\text{with } A = t^{-1/4} \]
-	<p>does not depend on the diagram. It is the <Term t="jones-polynomial">Jones polynomial</Term>.</p>
+	\[ V(t) = \bigl(-A^{3}\bigr)^{-w(D)}\,\langle D\rangle\quad\text{with } t = A^{-4} \]
+	<p>does not depend on the diagram. It is the <Term t="jones-polynomial">Jones polynomial</Term>. (For a knot only the powers \(A^{4}, A^{8}, A^{-4}, \dots\) are left, so we can write everything with \(t\). For a link with an even number of components a factor \(\sqrt t\) may remain.)</p>
 </Theorem>
 
 <p>
-	For the trefoil with its three right-handed crossings, the eight states give \(\langle D\rangle = -A^{5} - A^{-3} + A^{-7}\) and \(w(D) = 3\), so
+	For the trefoil with its three right-handed crossings, write \(d\) for \(-A^2 - A^{-2}\) and go through the eight states. With three A-smoothings there are \(2\) loops; with two, in three states, \(1\) loop; with one, in three states, \(2\) loops; with none, \(3\) loops. So \(\langle D\rangle = A^3d + 3A + 3A^{-1}d + A^{-3}d^2\). Multiply out, and all but three terms cancel: \(\langle D\rangle = -A^{5} - A^{-3} + A^{-7}\). The writhe is \(w(D) = 3\), so we multiply by \(-A^{-9}\) and get \(A^{-4} + A^{-12} - A^{-16}\), that is,
 </p>
 \[ V_{3_1}(t) = t + t^{3} - t^{4}. \]
 <p>
@@ -594,7 +619,7 @@
 	Where do all those powers of \(A\) come from? The figure lays the states out side by side.
 </p>
 
-<Figure num="3.7.8" title="The bracket, state by state" hint="Choose a diagram · tap a state to see its smoothing · try the mirror image">
+<Figure num="3.7.10" title="The bracket, state by state" hint="Choose a diagram · tap a state to see its smoothing · try the mirror image">
 	<BracketStates />
 	{#snippet caption()}
 		Every state of the diagram, with its loops and its term \(A^{a-b}d^{\,\ell-1}\), where \(d = -A^2-A^{-2}\); the bracket is their sum, and the writhe correction turns it into the Jones polynomial. Mirror the diagram and every \(A\) becomes \(A^{-1}\): the trefoil’s Jones polynomial changes, the figure-eight knot’s does not.
@@ -657,7 +682,7 @@
 	How do thirty basis vectors shrink to four? The figure shows the whole cube.
 </p>
 
-<Figure num="3.7.9" title="The Khovanov cube" hint="Choose a diagram · switch between chain groups and homology">
+<Figure num="3.7.11" title="The Khovanov cube" hint="Choose a diagram · switch between chain groups and homology">
 	<KhovanovCube />
 	{#snippet caption()}
 		The states of the diagram in columns by their number of B-smoothings, joined by merges (gold) and splits (teal). The table shows the dimensions of the chain groups in each bidegree, or of the homology. Most of the chain groups cancel out, and what survives is the knot invariant. For the twisted unknot, a diagram with a crossing, everything cancels except the homology of a round circle.
@@ -681,7 +706,7 @@
 	Every invariant in this chapter has a blind spot, and for each one there are pairs of different knots that it cannot tell apart. Knot theory has advanced by finding such pairs and then finding invariants that see the difference. Which invariant wins which fight? The figure lines them up against a few famous pairs.
 </p>
 
-<Figure num="3.7.10" title="The arms race of invariants" hint="Choose a famous pair, or any two knots">
+<Figure num="3.7.12" title="The arms race of invariants" hint="Choose a famous pair, or any two knots">
 	<ArmsRace />
 	{#snippet caption()}
 		For each pair, the invariants from the simplest to the strongest. Rows where the two knots agree are greyed out; the first row that differs proves the knots different. The trefoil and its mirror image fool everything before the Jones polynomial, and so do the granny and square knots; \(6_1\) and \(9_{46}\) have the same Alexander polynomial but different numbers of colourings; \(10_{132}\) and the mirror image of \(5_1\) have the same Jones polynomial, and only Khovanov homology tells them apart.

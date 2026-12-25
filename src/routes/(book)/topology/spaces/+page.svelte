@@ -355,7 +355,7 @@
 	points (<a href="#ex-limit-points">an exercise</a> asks you to see why). The closed interval \([0, 1]\) is closed. So are a single
 	point and the set \(\Z\) of whole numbers: they have no limit points at all, so none is missing.
 </p>
-<p>
+<p id="interior-and-closure">
 	Two more words will be useful later. The points of \(A\) that have room inside \(A\), a whole little ball, make up the <dfn>interior</dfn> of \(A\), the largest open set inside it. If we add to \(A\) all its limit points instead, we get its <dfn>closure</dfn>, the smallest closed set around it. The interior of \([0, 1)\) is \((0, 1)\), and its closure is \([0, 1]\).
 </p>
 

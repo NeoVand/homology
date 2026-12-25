@@ -133,7 +133,7 @@ const source: NotationGroup[] = [
 			{ tex: 'g(K)', read: 'the genus of \\(K\\)', meaning: 'the least genus of a Seifert surface for \\(K\\)', chapter: 'homology/knots' },
 			{ tex: 'w(D)', read: 'the writhe of \\(D\\)', meaning: 'the sum of the signs of the crossings of a diagram', chapter: 'homology/knots' },
 			{ tex: '\\langle D \\rangle', read: 'the bracket of \\(D\\)', meaning: 'the Kauffman bracket: a sum over the states of a diagram', chapter: 'homology/knots' },
-			{ tex: 'V_K(t)', read: 'the Jones polynomial of \\(K\\)', meaning: '\\((-A^3)^{-w(D)}\\,\\langle D\\rangle\\) with \\(A = t^{-1/4}\\)', chapter: 'homology/knots' },
+			{ tex: 'V_K(t)', read: 'the Jones polynomial of \\(K\\)', meaning: '\\((-A^3)^{-w(D)}\\,\\langle D\\rangle\\) with \\(t = A^{-4}\\)', chapter: 'homology/knots' },
 			{ tex: '\\Delta_K(t)', read: 'the Alexander polynomial of \\(K\\)', meaning: '\\(\\det(V - tV^{\\mathsf T})\\) for a Seifert matrix \\(V\\)', chapter: 'homology/knots' },
 			{ tex: '\\mathit{Kh}^{i,j}(K)', read: 'Khovanov homology of \\(K\\)', meaning: 'a bigraded homology whose graded Euler characteristic is the Jones polynomial', chapter: 'homology/knots' },
 			{ tex: 'u(K)', read: 'the unknotting number of \\(K\\)', meaning: 'the fewest crossing changes that untie \\(K\\)', chapter: 'homology/knots' }

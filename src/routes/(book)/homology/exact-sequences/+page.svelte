@@ -109,7 +109,7 @@
 
 <Question>
 	<p>
-		Suppose \(0\to\Z\to G\to\Z/2\to0\) is an exact sequence of abelian groups. What can \(G\) be? Since \(G/\Z\cong\Z/2\), the group \(G\) is built from one copy of \(\Z\) and one “half step”. The two examples above show both possibilities. Either \(G\cong\Z\), and the half step is a new element whose double is the generator of the old \(\Z\) (the old \(\Z\) sits inside the new one as the even numbers); or \(G\cong\Z\oplus\Z/2\), and the half step can be chosen to have order two. There is no third group. Exactness narrows things down; it does not always decide.
+		Suppose \(0\to\Z\to G\to\Z/2\to0\) is an exact sequence of abelian groups. What can \(G\) be? Since \(G/\Z\cong\Z/2\), the group \(G\) is built from one copy of \(\Z\) and one “half step”. The two examples above show both possibilities. Either \(G\cong\Z\), and the half step is a new element whose double is the generator of the old \(\Z\) (the old \(\Z\) sits inside the new one as the even numbers); or \(G\cong\Z\oplus\Z/2\), and the half step can be chosen to have order two. There is no third group. (Take any half step \(x\). Its double \(2x\) lies in the old \(\Z\), so it is a number \(n\). Subtract whole steps from \(x\), and \(n\) goes down by \(2\) each time, until it is \(0\) or \(1\). If it is \(0\), the half step has order two. If it is \(1\), the half step generates everything.) Exactness narrows things down; it does not always decide.
 	</p>
 </Question>
 
@@ -151,7 +151,7 @@
 </p>
 \[ \sum_i (-1)^i\,\rank A_i = 0. \]
 <p>
-	The reason is rank–nullity (<Ref to="foundations/linear-algebra" />), applied at each spot. The rank of \(A_i\) splits into two parts: the rank of what the next map kills, and the rank of what it sends on. By exactness, what \(A_i\) sends on is what \(A_{i-1}\) kills. So every part is counted twice, in two neighbouring groups, with opposite signs, and the whole sum cancels. For example, \(0\to\Z\to\Z^3\to\Z^2\to0\) passes the test, \(1 - 3 + 2 = 0\), while no exact sequence \(0\to\Z\to\Z^3\to\Z\to0\) can exist.
+	The reason is rank–nullity (<Ref to="foundations/linear-algebra" />), applied at each spot. (Count with fractions as coefficients, as in <Ref to="homology/computing" />. The torsion disappears, and ranks become dimensions.) The rank of \(A_i\) splits into two parts: the rank of what the next map kills, and the rank of what it sends on. By exactness, what \(A_i\) sends on is what \(A_{i-1}\) kills. So every part is counted twice, in two neighbouring groups, with opposite signs, and the whole sum cancels. For example, \(0\to\Z\to\Z^3\to\Z^2\to0\) passes the test, \(1 - 3 + 2 = 0\), while no exact sequence \(0\to\Z\to\Z^3\to\Z\to0\) can exist.
 </p>
 
 <!-- ───────────────────────────────────────────────────────────────────── -->
@@ -226,8 +226,8 @@
 		<li>\(0\to G\to H\to0\) exact forces \(G\cong H\).</li>
 		<li>\(0\to G\to 0\) exact forces \(G = 0\).</li>
 		<li>
-			\(A\xrightarrow{f}B\to G\to C\xrightarrow{g}D\) exact builds \(G\) from two parts: \(0\to\operatorname{coker} f\to G\to\ker g\to0\) is a short exact sequence. Here \(\operatorname{coker} f = B/\im f\), the <dfn>cokernel</dfn> of \(f\), is what is left of \(B\) when everything that \(f\) reaches counts as zero.
-		</li>
+			\(A\xrightarrow{f}B\to G\to C\xrightarrow{g}D\) exact builds \(G\) from two parts: \(0\to\operatorname{coker} f\to G\to\ker g\to0\) is a short exact sequence. Here \(\operatorname{coker} f = B/\im f\), the <dfn>cokernel</dfn> of \(f\), is what is left of \(B\) when everything that \(f\) reaches counts as zero. Why is this so? What \(B\) sends into \(G\) is \(B\) with everything that dies on the way counted as zero, and by exactness that is \(\im f\). So \(\operatorname{coker} f\) sits inside \(G\). Dividing \(G\) by it leaves what \(G\) sends on to \(C\), and by exactness that is \(\ker g\).
+	</li>
 	</ul>
 </Intuition>
 
@@ -308,7 +308,7 @@
 </p>
 
 <p>
-	The sequence also gets on well with maps. A continuous map \(f\colon X\to Y\) that takes \(A\) into \(B\) takes relative cycles of \((X,A)\) to relative cycles of \((Y,B)\). Write the long sequence of \((X,A)\) above the long sequence of \((Y,B)\) and join them by the induced maps. The result is a ladder, like the ladder of a chain map in the last chapter, and every square of it commutes. What you know about one rail and most of the rungs often settles the rest.
+	The sequence also gets on well with maps. A continuous map \(f\colon X\to Y\) that takes \(A\) into \(B\) is called a <dfn>map of pairs</dfn>, written \((X,A)\to(Y,B)\). It takes relative cycles of \((X,A)\) to relative cycles of \((Y,B)\). Write the long sequence of \((X,A)\) above the long sequence of \((Y,B)\) and join them by the induced maps. The result is a ladder, like the ladder of a chain map in the last chapter, and every square of it commutes. What you know about one rail and most of the rungs often settles the rest.
 </p>
 
 <Example title="Disks relative to their boundary spheres">
@@ -329,7 +329,7 @@
 
 <Theorem id="thm-excision" label="Theorem (excision)">
 	<p>
-		Let \(Z\subseteq A\subseteq X\), with the closure of \(Z\) contained in the interior of \(A\). Then the inclusion \((X\setminus Z,\,A\setminus Z)\hookrightarrow(X,A)\) induces isomorphisms
+		Let \(Z\subseteq A\subseteq X\), with the closure of \(Z\) contained in the interior of \(A\). (That is, \(Z\) stays clear of the edge of \(A\); for the two words see <Ref to="topology/spaces" hash="interior-and-closure" />.) Then the inclusion \((X\setminus Z,\,A\setminus Z)\hookrightarrow(X,A)\) induces isomorphisms
 	</p>
 	\[ H_n(X\setminus Z,\,A\setminus Z)\;\cong\;H_n(X,A)\quad\text{for all $n$.} \]
 </Theorem>
@@ -543,14 +543,14 @@
 
 <Proof>
 	<p>
-		Suppose some cycle \(z\) in \(S^2\setminus B\) is not a boundary there (for \(k = 0\), take \(z\) with coefficients adding up to \(0\)). Cut \(B\) at its midpoint \(m\) into two halves \(B_1\) and \(B_2\), and use the open sets \(U = S^2\setminus B_1\) and \(V = S^2\setminus B_2\). Their intersection is \(S^2\setminus B\). Their union is \(S^2\setminus\{m\}\), a copy of the plane, which is contractible. So the Mayer–Vietoris sequence says that
+		Suppose some cycle \(z\) in \(S^2\setminus B\) is not a boundary there (for \(k = 0\), take \(z\) with coefficients adding up to \(0\)). Cut \(B\) at its midpoint \(m\) into two halves \(B_1\) and \(B_2\), and use the sets \(U = S^2\setminus B_1\) and \(V = S^2\setminus B_2\). (They are open, because an arc is compact and so closed in the sphere.) Their intersection is \(S^2\setminus B\). Their union is \(S^2\setminus\{m\}\), a copy of the plane, which is contractible. So the Mayer–Vietoris sequence says that
 	</p>
 	\[ \tilde H_k(S^2\setminus B)\to\tilde H_k(S^2\setminus B_1)\oplus\tilde H_k(S^2\setminus B_2) \]
 	<p>
 		is an isomorphism. Hence \(z\) is still not a boundary in the complement of at least one of the halves. Keep that half, cut it in two, and repeat. The result is a sequence of shorter and shorter arcs, each inside the one before, shrinking to a single point \(x\), and \(z\) is not a boundary in the complement of any of them.
 	</p>
 	<p>
-		But the complement of the point \(x\) is contractible, so there \(z = \partial w\) for some chain \(w\). The finitely many simplices of \(w\) fill a compact set that misses \(x\), so it misses a whole neighbourhood of \(x\), and therefore misses the arcs from some stage on. In the complement of those arcs \(z\) <em>is</em> a boundary. This contradiction proves the lemma.
+		But the complement of the point \(x\) is contractible, so there \(z = \partial w\) for some chain \(w\). The chain \(w\) has finitely many simplices. A simplex is <Ref to="topology/spaces" hash="def-compact">compact</Ref>, so its image is compact and therefore closed, and a point outside a closed set has room around it. So \(w\) misses a whole neighbourhood of \(x\), and therefore misses the arcs from some stage on. In the complement of those arcs \(z\) <em>is</em> a boundary. This contradiction proves the lemma.
 	</p>
 </Proof>
 
@@ -561,7 +561,7 @@
 	</p>
 	\[ 0\to\underbrace{H_1(S^2\setminus\{p,q\})}_{\Z}\xrightarrow{\ \partial\ }\tilde H_0(S^2\setminus C)\to0 \]
 	<p>
-		is exact, and \(\tilde H_0(S^2\setminus C)\cong\Z\). In other words, \(S^2\setminus C\) has two path components. Remove the point at infinity to return to the plane. A connected open set stays connected when it loses one point, so there are still two pieces: an unbounded one, which had the point at infinity in it, and a bounded one, which did not.
+		is exact, and \(\tilde H_0(S^2\setminus C)\cong\Z\). In other words, \(S^2\setminus C\) has two path components. Remove the point at infinity to return to the plane. A connected open set of the sphere stays connected when it loses one point, because a path that ran through the point can go round it inside a small disk. So there are still two pieces: an unbounded one, which had the point at infinity in it, and a bounded one, which did not.
 	</p>
 	<p>
 		The curve is also the edge of both pieces, as the theorem claims. Take a point \(x\) of \(C\) and this time let \(A\) be a short arc of \(C\) around \(x\), as short as you like, and \(B\) the rest of the curve. By the lemma, some path in \(S^2\setminus B\) runs from an inside point to an outside point. It has to meet \(C\), and it can only do so on \(A\). Just before the first meeting it is still inside, so there are inside points as close to \(x\) as you like. Follow the path from its other end, and the same holds for outside points.
@@ -683,7 +683,7 @@
 <p>The theory of this chapter gives three facts about skeletons:</p>
 <ol>
 	<li>
-		<strong>Each step adds its cells and nothing else.</strong> \(H_k(X^n,X^{n-1})\) is zero unless \(k = n\), and \(H_n(X^n,X^{n-1})\) is free abelian with one generator for each \(n\)-cell. The pair is good, and \(X^n/X^{n-1}\) is a wedge of \(n\)-spheres, one for each \(n\)-cell, whose homology we now know. (For \(n = 0\), read \(X^{-1}\) as empty: \(H_0(X^0)\) is free on the points.)
+		<strong>Each step adds its cells and nothing else.</strong> \(H_k(X^n,X^{n-1})\) is zero unless \(k = n\), and \(H_n(X^n,X^{n-1})\) is free abelian with one generator for each \(n\)-cell. The pair is good, and \(X^n/X^{n-1}\) is a wedge of \(n\)-spheres, one for each \(n\)-cell. The homology of a sphere we now know, and over a wedge reduced homology adds up (see the exercise <a href="#ex-figure-eight">“The figure eight by Mayer–Vietoris”</a>). (For \(n = 0\), read \(X^{-1}\) as empty: \(H_0(X^0)\) is free on the points.)
 	</li>
 	<li>
 		<strong>There is nothing above the top.</strong> \(H_k(X^n) = 0\) for \(k\gt n\). By fact 1 and the long exact sequence of the pair, \(H_k(X^{n-1})\) maps onto \(H_k(X^n)\). Go down one skeleton at a time until you reach a set of points, which has no \(H_k\) with \(k\gt0\).
@@ -835,7 +835,7 @@
 
 <h3>Real projective space</h3>
 <p>
-	The real projective space \(\RP^n\) is the sphere \(S^n\) with each pair of opposite points identified, or, what is the same, the set of lines through the origin in \(\R^{n+1}\). We met \(\RP^2\) in <Ref to="topology/gluing" />. Building it up one dimension at a time gives a cell structure with one cell in each dimension \(0,1,\dots,n\). The \(k\)-cell is attached by the map \(S^{k-1}\to\RP^{k-1}\) that identifies opposite points.
+	The real projective space \(\RP^n\) is the sphere \(S^n\) with each pair of opposite points identified, or, what is the same, the set of lines through the origin in \(\R^{n+1}\). We met \(\RP^2\) in <Ref to="topology/gluing" />. Build it up one dimension at a time. Of each pair of opposite points of \(S^k\) keep the one in the upper half, which is a disk of dimension \(k\). Only on its rim, the equator, do pairs remain, and the equator with opposite points glued is \(\RP^{k-1}\). So there is one cell in each dimension \(0,1,\dots,n\). The \(k\)-cell is attached by the map \(S^{k-1}\to\RP^{k-1}\) that identifies opposite points.
 </p>
 <p>
 	What is \(d_k\)? Look at the first two cases. The \(1\)-cell is an edge whose two ends are glued to the same point, so \(d_1 = 1 - 1 = 0\). The \(2\)-cell is a disk whose rim runs twice around the circle \(\RP^1\), both times forwards: it is the word \(aa\) again, and \(d_2 = 1 + 1 = 2\).
@@ -951,7 +951,7 @@
 	{/snippet}
 </Exercise>
 
-<Exercise level={2} title="The figure eight by Mayer–Vietoris">
+<Exercise level={2} title="The figure eight by Mayer–Vietoris" id="ex-figure-eight">
 	<p>
 		Let \(X = S^1\vee S^1\), two circles joined at a point. Take \(U\) to be the first circle together with a short open stretch of the second near the join, and \(V\) the same with the roles swapped. Compute \(H_*(X)\).
 	</p>

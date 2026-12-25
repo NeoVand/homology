@@ -166,7 +166,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'jones-polynomial',
 		term: 'Jones polynomial',
-		def: 'The knot invariant \\(V(t) = (-A^3)^{-w}\\langle D\\rangle\\) with \\(A = t^{-1/4}\\), discovered by Vaughan Jones in 1984. It tells the trefoil (\\(t + t^3 - t^4\\)) from its mirror image; whether it can recognise the unknot is open.',
+		def: 'The knot invariant \\(V(t) = (-A^3)^{-w}\\langle D\\rangle\\) with \\(t = A^{-4}\\), discovered by Vaughan Jones in 1984. It tells the trefoil (\\(t + t^3 - t^4\\)) from its mirror image; whether it can recognise the unknot is open.',
 		chapter,
 		anchor: 'thm-jones',
 		see: ['kauffman-bracket', 'khovanov-homology']

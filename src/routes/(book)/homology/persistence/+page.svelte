@@ -64,8 +64,7 @@
 <Ahead>
 	<p>
 		You need three things from the road behind you: chains with \(\Z/2\) coefficients (<Ref to="homology/chains" />), where adding two sets
-		keeps what occurs an odd number of times; Betti numbers (<Ref to="homology/homology-groups" />); and the reduction of boundary matrices
-		(<Ref to="homology/computing" />). To these we add one new idea. Instead of a single photograph of a shape we watch a whole
+		keeps what occurs an odd number of times; Betti numbers (<Ref to="homology/homology-groups" />); and the reduction of boundary matrices (<Ref to="homology/computing" />). For two of the theorems you also need to know when two spaces are homotopy equivalent (<Ref to="topology/homotopy" />) and what a map does to homology classes (<Ref to="homology/invariance" />). To these we add one new idea. Instead of a single photograph of a shape we watch a whole
 		<em>film</em>, and follow each hole from the frame in which it is born to the frame in which it dies.
 	</p>
 	<p>
@@ -83,8 +82,7 @@
 	\[ P = \set{p_1, p_2, \dots, p_n} \]
 	in some space \(\R^d\), together with the distances between them. Here \(\R^d\) (read “R d”) is the space of lists of \(d\) real
 	numbers: a point of \(\R^2\) is a pair \((x, y)\), a point of \(\R^3\) a triple, and a point of \(\R^{9}\) a list of nine numbers. The
-	distance between two points \(p = (x_1, \dots, x_d)\) and \(q = (y_1, \dots, y_d)\) comes from Pythagoras’ theorem, applied to the
-	differences of their coordinates:
+	distance between two points \(p = (x_1, \dots, x_d)\) and \(q = (y_1, \dots, y_d)\) comes from Pythagoras’ theorem, applied to the differences of their coordinates (for more than three coordinates the same rule is <Ref to="prelude/toolkit" hash="distance-in-n">the definition of distance</Ref>):
 	\[ \abs{p - q} = \sqrt{(x_1 - y_1)^2 + (x_2 - y_2)^2 + \dots + (x_d - y_d)^2}. \]
 	The left-hand side is read “the distance from \(p\) to \(q\)”. (Distances, balls and metric spaces were introduced in
 	<Ref to="topology/spaces" />.)
@@ -273,8 +271,7 @@
 	(Čech is pronounced roughly “check”, after the Czech mathematician Eduard Čech.) There is a handy way to test the condition: turn it
 	round. If the balls around some points all contain \(x\), then each of those points is within \(r\) of \(x\), so the ball around \(x\)
 	contains all of them; and the other way about. So a group of points enters the Čech complex at the radius of the <em>smallest ball that
-	encloses them</em>. For two points that is half their distance, as we saw. For three points it depends on the shape of their triangle: if
-	the triangle is acute, it is the radius of the circle through all three corners; if it is obtuse, it is half the longest side.
+	encloses them</em>. For two points that is half their distance, as we saw. For three points it depends on the shape of their triangle: if the triangle is acute (all three angles less than \(90^\circ\)), it is the radius of the circle through all three corners. If one angle is \(90^\circ\) or more, it is half the longest side, because the disk that has the longest side as its diameter already contains the third corner.
 </p>
 
 <p>
@@ -354,8 +351,7 @@
 </Figure>
 
 <p>
-	Let us check the three-point picture by hand. Put three points at the corners of an equilateral triangle with side \(2\). The distance
-	from each corner to the centre is \(2/\sqrt3 \approx 1.155\). All three edges appear at \(r = 1\), in both complexes. The Rips complex
+	Let us check the three-point picture by hand. Put three points at the corners of an equilateral triangle with side \(2\). The triangle has height \(\sqrt3\), <Ref to="prelude/toolkit" hash="ex-equilateral">by Pythagoras</Ref>, and the centre lies two thirds of the way down from each corner. So the distance from each corner to the centre is \(\frac23\sqrt3 = 2/\sqrt3 \approx 1.155\). All three edges appear at \(r = 1\), in both complexes. The Rips complex
 	fills the triangle at the same moment, since all three edges are present. The Čech complex waits until the three disks share a point, and
 	the first point they share is the centre, at \(r = 2/\sqrt 3\). So for \(1 \le r \lt 1.155\) the Čech complex is a hollow triangle with
 	\(b_1 = 1\), and the union of disks really does have a tiny hole in the middle. Čech is right about the union, as the nerve theorem
@@ -767,7 +763,7 @@
 	</p>
 	<p>
 		If the column becomes zero, then \(\partial\sigma_j\) was a boundary all along, and \(\sigma_j\) created a class. If instead the column
-		gets stuck at a low \(i\) that nobody owns, then no homologous cycle was complete any earlier than this one. It was complete the moment
+		gets stuck at a low \(i\) that nobody owns, then no homologous cycle was complete any earlier than this one. (Suppose there were one. Its difference from our column would be a boundary whose low is \(i\). But every boundary made so far is a sum of finished columns, and their lows are all different, so the low of the sum is the low of one of them. Then row \(i\) would have an owner.) Our cycle was complete the moment
 		\(\sigma_i\) arrived, and it is filled in the moment \(\sigma_j\) arrives: one birth, one death, one bar. (In dimension \(0\) the row
 		\(i\) is the oldest vertex of the younger piece. The elder rule is built into the word “lowest”.)
 	</p>
@@ -872,9 +868,8 @@
 </ul>
 <p>
 	This is the precise sense in which long bars are robust. Weinberger suggests a thought experiment <Cite k="weinberger2011" loc="p. 37" />.
-	Pour water into two valleys, the parabola \(x^2\) and the function \(x^2 + \sin(10000x)\). They never differ by more than \(1\), so their
-	diagrams are within distance \(\delta = 1\): the big valley is still there, its floor moved by at most \(1\). But the second function
-	wiggles about sixteen hundred times per unit of length, and as long as \(\abs{x} \lt 5000\) every wiggle makes a small valley of its own.
+	Pour water into two valleys. One is the smooth bowl of the parabola \(x^2\). The other is the same bowl covered all over with tiny ripples, each rising and falling by at most \(1\): the function \(x^2 + \sin(10000x)\). They never differ by more than \(1\), so their
+	diagrams are within distance \(\delta = 1\): the big valley is still there, its floor moved by at most \(1\). But the second function wiggles about sixteen hundred times per unit of length (one wave for every \(2\pi\) that \(10000x\) grows), and as long as \(\abs{x} \lt 5000\) every wiggle makes a small valley of its own.
 	(Farther out the parabola is steeper than the wiggles, and they no longer make valleys.) That is a flood of some sixteen million new bars!
 	Yet each of them has length at most \(2 = 2\delta\), the most that the theorem allows to appear out of nothing.
 </p>
@@ -988,8 +983,7 @@
 <h3>Rips can invent shapes</h3>
 
 <p>
-	We owe you the answer to the hexagon puzzle of Figure 3.8.3. Put six points evenly around a circle of radius \(1\). Neighbours are at
-	distance \(1\), points two apart at distance \(\sqrt 3 \approx 1.73\), and opposite points at distance \(2\). So for
+	We owe you the answer to the hexagon puzzle of Figure 3.8.3. Put six points evenly around a circle of radius \(1\). The hexagon is made of six equilateral triangles of side \(1\) that meet at the centre. So neighbours are at distance \(1\) and opposite points at distance \(2\). The line between two points that are two apart runs through two of the triangles, along a height of each, and a height is \(\frac12\sqrt3\). So their distance is \(\sqrt 3 \approx 1.73\). So for
 	\(\sqrt3/2 \le r \lt 1\) the Rips complex contains every edge except the three long diagonals: the opposite pairs
 	\(\set{0,3}\), \(\set{1,4}\), \(\set{2,5}\) are not joined, and every other pair is.
 </p>
@@ -1215,8 +1209,7 @@
 			therefore only die once triangles that surround the centre appear.
 		</p>
 		<p>
-			Which of those comes first? Among the triangles inscribed in a circle and surrounding its centre, the one whose longest side is
-			shortest is the equilateral triangle, with side \(\sqrt3 R\), so it appears at \(r = \sqrt3 R/2 \approx 0.87R\). If the points are
+			Which of those comes first? Among the triangles inscribed in a circle and surrounding its centre, the one whose longest side is shortest is the equilateral triangle, with side \(\sqrt3 R\). (If every side were shorter than that, each would span less than a third of the circle, and the three together could not go all the way round.) So it appears at \(r = \sqrt3 R/2 \approx 0.87R\). If the points are
 			evenly spaced and their number is divisible by 3, the loop dies at that very radius; for other samples, close to it.
 		</p>
 		<p>

@@ -159,10 +159,10 @@
 
 <Proof>
 	<p>
-		It suffices to check one oriented simplex \(\sigma = [v_0,\dots,v_k]\). If the images \(f(v_i)\) are all different, \(f\) just renames the vertices, and the boundary formula \(\partial\sigma = \sum_i (-1)^i [v_0,\dots,\widehat{v_i},\dots,v_k]\) is renamed with it. The new vertices may no longer be in increasing order, but the formula does not need them to be: swapping two vertices changes the sign of \([v_0,\dots,v_k]\) and of the whole sum on the right alike, so it holds for the vertices listed in any order.
+		It suffices to check one oriented simplex \(\sigma = [v_0,\dots,v_k]\). If the images \(f(v_i)\) are all different, \(f\) just renames the vertices, and the boundary formula \(\partial\sigma = \sum_i (-1)^i [v_0,\dots,\widehat{v_i},\dots,v_k]\) is renamed with it. The new vertices may no longer be in increasing order, but the formula does not need them to be: swapping two vertices changes the sign of \([v_0,\dots,v_k]\) and of the whole sum on the right alike (the second half of this was <Ref to="homology/chains" hash="exercises">an exercise</Ref>, “The boundary formula respects orientation”), so it holds for the vertices listed in any order.
 	</p>
 	<p>
-		Now suppose two images coincide, \(f(v_i) = f(v_j)\) with \(i \lt j\). Then \(f_\#\sigma = 0\), so we must show \(f_\#(\partial\sigma) = 0\). Every face that keeps both \(v_i\) and \(v_j\) is squashed too, so it goes to \(0\). Only the two faces that drop \(v_i\) or drop \(v_j\) survive. They have the same image vertices, listed in two orders that differ by moving one vertex across \(j-1-i\) others. That move costs \(j-1-i\) swaps, so the images are equal up to the sign \((-1)^{j-1-i}\). Together with their boundary signs \((-1)^i\) and \((-1)^j\), the two terms are \((-1)^i(-1)^{j-1-i}\tau + (-1)^j\tau = \bigl((-1)^{j-1} + (-1)^j\bigr)\tau = 0\). (If even more vertices coincide, both of those faces are squashed as well, and everything is \(0\).)
+		Now suppose two images coincide, \(f(v_i) = f(v_j)\) with \(i \lt j\). Then \(f_\#\sigma = 0\), so we must show \(f_\#(\partial\sigma) = 0\). Every face that keeps both \(v_i\) and \(v_j\) is squashed too, so it goes to \(0\). Only the two faces that drop \(v_i\) or drop \(v_j\) survive. They have the same image vertices, listed in two orders that differ by moving one vertex across \(j-1-i\) others. That move costs \(j-1-i\) swaps, so the images are equal up to the sign \((-1)^{j-1-i}\). Signs multiply by <Ref to="prelude/toolkit" hash="powers-of-minus-one">adding the exponents</Ref>. Together with their boundary signs \((-1)^i\) and \((-1)^j\), the two terms are \((-1)^i(-1)^{j-1-i}\tau + (-1)^j\tau = \bigl((-1)^{j-1} + (-1)^j\bigr)\tau = 0\). (If even more vertices coincide, both of those faces are squashed as well, and everything is \(0\).)
 	</p>
 </Proof>
 
@@ -545,8 +545,7 @@
 	<ul>
 		<li><strong>\(r(x)\) lies on the boundary sphere</strong>, by construction.</li>
 		<li>
-			<strong>\(r\) is continuous.</strong> Write \(u(x) = \dfrac{x - f(x)}{\abs{x - f(x)}}\) for the unit direction of the ray. It is continuous because \(f\) is and the denominator is never \(0\). The exit point is \(r(x) = x + t(x)\,u(x)\), where \(t(x) \ge 0\) solves \(\abs{x + t\,u}^2 = 1\). Explicitly,
-			\(t(x) = -x\cdot u + \sqrt{(x\cdot u)^2 + 1 - \abs{x}^2}\), a continuous formula.
+			<strong>\(r\) is continuous.</strong> Write \(u(x) = \dfrac{x - f(x)}{\abs{x - f(x)}}\) for the unit direction of the ray. It is continuous because \(f\) is and the denominator is never \(0\). So if \(x\) moves a little, the ray moves a little, and so does the point where it leaves the round ball. The only danger would be a ray without a direction, and that would need \(f(x) = x\), which we have excluded. (There is a formula too, if you like formulas: \(r(x) = x + t(x)\,u(x)\) with \(t(x) = -x\cdot u + \sqrt{(x\cdot u)^2 + 1 - \abs{x}^2}\). We shall not need it.)
 		</li>
 		<li><strong>\(r\) fixes the boundary.</strong> If \(x\) is already on the sphere, the ray from \(f(x)\), which lies in the disk, leaves the disk right there, at \(x\). So \(r(x) = x\).</li>
 	</ul>
@@ -561,7 +560,7 @@
 </Figure>
 
 <p>
-	The colours in Figure 3.5.7 hold a second proof, for the flat disk, and all it needs is the <Term t="winding-number">winding number</Term> of <Ref to="topology/homotopy" />. Suppose \(f\) had no fixed point. Then at every point \(x\) of the disk there is a definite direction, the one from \(x\) to \(f(x)\), and it varies continuously. Walk once around the rim and watch it. It always points into the disk, never straight out, so by the end of the walk it has turned once, just as you have.
+	The colours in Figure 3.5.7 hold a second proof, for the flat disk, and all it needs is the <Term t="winding-number">winding number</Term> of <Ref to="topology/homotopy" />. Suppose \(f\) had no fixed point. Then at every point \(x\) of the disk there is a definite direction, the one from \(x\) to \(f(x)\), and it varies continuously. Walk once around the rim and watch it. It always points into the disk, never straight out. So we can swing it, at every point of the rim at once, round to the direction of the centre, without ever passing through “straight out”. The number of turns cannot jump on the way, and an arrow that always points to the centre turns once as you walk round. So your arrow has turned once too.
 </p>
 
 <p>
@@ -659,7 +658,7 @@
 </Theorem>
 
 <p>
-	For a circle or a triangle this is obvious. But a simple closed curve can be fractal like the Koch snowflake, smooth nowhere, or so wiggly that it has positive area. For such curves the statement is easy to believe and slippery to prove.
+	For a circle or a triangle this is obvious. But a simple closed curve can be crinkled at every scale, like the outline of a snowflake that never stops branching. It can even be so wiggly that the curve itself, not its inside, takes up area. For such curves the statement is easy to believe and slippery to prove.
 </p>
 
 <p>
@@ -697,7 +696,7 @@
 <Conjecture k="inscribed-square">
 	<p>
 		The square must have its four corners on the curve, in any position and of any size. For a circle there are infinitely many such
-		squares; for a triangle whose angles are all acute there are three, one standing on each side. The difficulty is entirely in curves with no smoothness at all.
+		squares; for a triangle whose angles are all acute, that is, <Ref to="prelude/toolkit" hash="angles">smaller than a right angle</Ref>, there are three, one standing on each side. The difficulty is entirely in curves with no smoothness at all.
 	</p>
 </Conjecture>
 
@@ -733,7 +732,7 @@
 </p>
 
 <p>
-	There is also a way to <em>count</em> the degree. Pick a point \(y\) of the target sphere and look at all the points \(x\) that land on it, the preimages \(f^{-1}(y)\). For a reasonably nice (smooth) map and a typical \(y\), there are finitely many. Near each one, \(f\) either preserves orientation (\(+1\)) or reverses it (\(-1\)), and
+	There is also a way to <em>count</em> the degree. Pick a point \(y\) of the target sphere and look at all the points \(x\) that land on it, the preimages \(f^{-1}(y)\). For a reasonably nice (smooth) map and a typical \(y\), there are finitely many. Near each one, \(f\) either preserves orientation (\(+1\)) or reverses it (\(-1\)). On the circle this means: \(+1\) if the image runs forwards there, \(-1\) if it runs backwards. On the sphere, draw a small anticlockwise arrow about \(x\) and look whether its image still turns anticlockwise. The signs then add up to the degree, a fact we take on trust <Cite k="hatcher2002" loc="Prop 2.30" />:
 </p>
 \[ \deg f = \sum_{x\in f^{-1}(y)} \pm 1. \]
 <p>
@@ -765,13 +764,13 @@
 		(1)–(3) are functoriality and homotopy invariance. (4): if \(f\) misses a point \(p\), it factors as \(S^n \to S^n\setminus\{p\}\hookrightarrow S^n\). The middle space is homeomorphic to \(\R^n\) (stereographic projection), which is contractible, so \(f_*\) factors through \(H_n(\R^n) = 0\).
 	</p>
 	<p>
-		(5): build \(S^n\) from two \(n\)-simplices \(\Delta_1, \Delta_2\), the northern and southern hemispheres, glued along their common boundary. Then \(\Delta_1-\Delta_2\) is a cycle, and it generates \(H_n(S^n)\). A reflection across the equator swaps the hemispheres and sends \(\Delta_1-\Delta_2\) to \(\Delta_2 - \Delta_1\), its negative. For any other reflection, rotate the sphere until the mirror becomes the equator, reflect there, and rotate back. A rotation is homotopic to the identity (turn by less and less), so it has degree \(1\), and by (2) the whole composite has degree \(-1\).
+		(5): build \(S^n\) from two \(n\)-simplices \(\Delta_1, \Delta_2\), the northern and southern hemispheres, glued along their common boundary. The two have the same boundary, so \(\partial(p\Delta_1+q\Delta_2)=(p+q)\,\partial\Delta_1\), which is zero only for \(q=-p\), as with the two triangles of the torus. So \(\Delta_1-\Delta_2\) is a cycle, and it generates \(H_n(S^n)\). A reflection across the equator swaps the hemispheres and sends \(\Delta_1-\Delta_2\) to \(\Delta_2 - \Delta_1\), its negative. For any other reflection, rotate the sphere until the mirror becomes the equator, reflect there, and rotate back. A rotation is homotopic to the identity (turn by less and less), so it has degree \(1\), and by (2) the whole composite has degree \(-1\).
 	</p>
 	<p>
 		(6): the antipodal map flips all \(n+1\) coordinates, so it is a composite of \(n+1\) reflections. By (2) its degree is \((-1)^{n+1}\).
 	</p>
 	<p>
-		(7): if \(f(x)\neq x\) for all \(x\), the formula \(H(x,t) = \dfrac{(1-t)f(x) - t\,x}{\abs{(1-t)f(x) - t\,x}}\) is a homotopy from \(f\) to the antipodal map. The denominator could only vanish if \((1-t)f(x) = t\,x\); comparing lengths forces \(t = \tfrac12\), and then \(f(x) = x\), which we excluded. Now apply (3) and (6).
+		(7): suppose \(f(x)\neq x\) for all \(x\). Walk <Ref to="prelude/toolkit" hash="from-a-to-b">in a straight line</Ref> from \(f(x)\) to \(-x\). At time \(t\) you are at \((1-t)f(x) - t\,x\). The walk cuts through the inside of the ball, so push each of its points out to the sphere, by dividing by its length. This fails only if the line runs through the centre. The result, \(H(x,t) = \dfrac{(1-t)f(x) - t\,x}{\abs{(1-t)f(x) - t\,x}}\), is a homotopy from \(f\) to the antipodal map. The denominator could only vanish if \((1-t)f(x) = t\,x\); comparing lengths forces \(t = \tfrac12\), and then \(f(x) = x\), which we excluded. Now apply (3) and (6).
 	</p>
 </Proof>
 
@@ -788,7 +787,7 @@
 <h2 id="hairy-ball">You can’t comb a hairy ball</h2>
 
 <p>
-	Now for the tennis ball. To comb it is to choose, at every point \(x\), a direction \(v(x)\) for the hair there. The hair must lie flat, and neighbouring hairs must point in nearly the same direction. In general, a <dfn>tangent vector field</dfn> on the sphere \(S^n\subset\R^{n+1}\) assigns to each point \(x\) a vector \(v(x)\) that is tangent to the sphere there (perpendicular to \(x\), so \(x\cdot v(x) = 0\)) and varies continuously with \(x\). A <em>zero</em> of the field, a point where \(v(x) = 0\), is a cowlick or a bald spot.
+	Now for the tennis ball. To comb it is to choose, at every point \(x\), a direction \(v(x)\) for the hair there. The hair must lie flat, and neighbouring hairs must point in nearly the same direction. In general, a <dfn>tangent vector field</dfn> on the sphere \(S^n\subset\R^{n+1}\) assigns to each point \(x\) a vector \(v(x)\) that is tangent to the sphere there (perpendicular to \(x\), so that the <Ref to="prelude/toolkit" hash="dot-product">dot product</Ref> \(x\cdot v(x)\) is \(0\)) and varies continuously with \(x\). A <em>zero</em> of the field, a point where \(v(x) = 0\), is a cowlick or a bald spot.
 </p>
 
 <Theorem id="thm-hairy-ball" label="Theorem (the hairy ball theorem)">
@@ -803,10 +802,10 @@
 	</p>
 	\[ H(x,t) = \cos(\pi t)\,x + \sin(\pi t)\,v(x). \]
 	<p>
-		Because \(x\) and \(v(x)\) are perpendicular unit vectors, \(\abs{H(x,t)}^2 = \cos^2(\pi t) + \sin^2(\pi t) = 1\), so \(H(x,t)\) stays on the sphere. At \(t = 0\) it is \(x\), and at \(t = 1\) it is \(-x\). Each point walks half way around a great circle, in the direction its hair points, to its antipode. So the identity is homotopic to the antipodal map, and their degrees agree: \(1 = (-1)^{n+1}\). That forces \(n+1\) to be even, so \(n\) is odd.
+		The arrows \(x\) and \(v(x)\) have length \(1\) and are perpendicular. So \(\cos(\pi t)\,x\) and \(\sin(\pi t)\,v(x)\) are the two legs of a right-angled triangle, and <Ref to="prelude/toolkit" hash="pythagoras">Pythagoras</Ref> gives \(\abs{H(x,t)}^2 = \cos^2(\pi t) + \sin^2(\pi t)\). That is \(1\), because \((\cos, \sin)\) is <Ref to="prelude/toolkit" hash="cos-and-sin">a point of the unit circle</Ref>. So \(H(x,t)\) stays on the sphere. At \(t = 0\) it is \(x\), and at \(t = 1\) it is \(-x\). Each point walks half way around a great circle, in the direction its hair points, to its antipode. So the identity is homotopic to the antipodal map, and their degrees agree: \(1 = (-1)^{n+1}\). That forces \(n+1\) to be even, so \(n\) is odd.
 	</p>
 	<p>
-		<strong>Odd \(n\): here is one.</strong> Write \(n + 1 = 2m\) and set \(v(x_1,x_2,\dots,x_{2m-1},x_{2m}) = (-x_2,\,x_1,\,\dots,\,-x_{2m},\,x_{2m-1})\). Then \(x\cdot v(x) = -x_1x_2 + x_2x_1 + \dots = 0\) and \(\abs{v(x)} = \abs{x} = 1\). On \(S^1\) this is the field that pushes every point anticlockwise.
+		<strong>Odd \(n\): here is one.</strong> In the plane, <Ref to="prelude/toolkit" hash="dot-product">a quarter turn anticlockwise</Ref> takes \((x, y)\) to \((-y, x)\). Do this in each pair of coordinates. In a formula: write \(n + 1 = 2m\) and set \(v(x_1,x_2,\dots,x_{2m-1},x_{2m}) = (-x_2,\,x_1,\,\dots,\,-x_{2m},\,x_{2m-1})\). Then \(x\cdot v(x) = -x_1x_2 + x_2x_1 + \dots = 0\) and \(\abs{v(x)} = \abs{x} = 1\). On \(S^1\) this is the field that pushes every point anticlockwise.
 	</p>
 </Proof>
 
@@ -850,7 +849,7 @@
 
 <Example title="Fixed points of a cat">
 	<p>
-		Let \(A\) be a \(2\times 2\) matrix of integers. It moves the points of the plane by \(x\mapsto Ax\), and points that differ by whole numbers go to points that differ by whole numbers. So it defines a map of the torus \(\R^2/\Z^2\). On \(H_1(T^2;\Q) = \Q^2\) this map acts by \(A\) itself: the two basic loops go to the loops described by the two columns. On \(H_0\) it acts by \(1\). On \(H_2\) it acts by \(\det A\), because it covers the torus \(\det A\) times, counted with sign. So \(\tau = 1 - \operatorname{tr}A + \det A = \det(I - A)\).
+		Let \(A\) be a \(2\times 2\) matrix of integers. It moves the points of the plane by \(x\mapsto Ax\), and points that differ by whole numbers go to points that differ by whole numbers. So it defines a map of the torus \(\R^2/\Z^2\). On \(H_1(T^2;\Q) = \Q^2\) this map acts by \(A\) itself: the two basic loops go to the loops described by the two columns. On \(H_0\) it acts by \(1\). On \(H_2\) it acts by \(\det A\): the unit square goes to a parallelogram of area \(\det A\), counted with sign (<Ref to="foundations/linear-algebra" />), which is enough to cover the torus that many times. So \(\tau = 1 - \operatorname{tr}A + \det A = \det(I - A)\). (For the last step, multiply out \((1-a)(1-d) - bc = 1 - (a+d) + (ad - bc)\).)
 	</p>
 	<p>
 		Take \(A = \left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)\). Then \(\tau = 1 - 3 + 1 = -1\), so there must be a fixed point. In fact there is just one, the corner \((0,0)\). This is the “cat map” of Vladimir Arnold, who drew a cat’s head on the torus to show how thoroughly the map smears it. The map \(x\mapsto -x\) has more fixed points; the exercise “Combing the 3-sphere, and four fixed points” asks you to find them.
@@ -923,7 +922,7 @@
 
 <KeyIdea title="Shrink versus fill">
 	<p>
-		A loop can be <strong>shrunk</strong> to a point exactly when it can be filled by a <strong>disk</strong>: a map of a whole triangle into the space whose edge is the loop. It is <strong>zero in \(H_1\)</strong> exactly when it can be filled by <strong>some surface</strong>: a compact, orientable surface, perhaps with handles, whose only edge is the loop. (A loop that is a product of \(g\) commutators can be filled by a surface with \(g\) handles.) Homotopy asks for a disk; homology accepts any orientable surface.
+		A loop can be <strong>shrunk</strong> to a point exactly when it can be filled by a <strong>disk</strong>: a map of a whole triangle into the space whose edge is the loop. It is <strong>zero in \(H_1\)</strong> exactly when it can be filled by <strong>some surface</strong>: a compact, orientable surface, perhaps with handles, whose only edge is the loop. (Where does a surface come from? Take the triangles of the chain that fills the loop. Every edge except those of the loop cancels against another. Glue the triangles along these cancelling pairs, and there it is. A loop that is a product of \(g\) commutators can be filled by a surface with \(g\) handles.) Homotopy asks for a disk; homology accepts any orientable surface.
 	</p>
 </KeyIdea>
 
@@ -997,7 +996,7 @@
 
 <Exercise level={2} title="Brouwer in dimension one">
 	<p>
-		(a) Prove directly that every continuous \(f\colon[0,1]\to[0,1]\) has a fixed point, using the function \(g(x) = f(x) - x\) and the intermediate value theorem. (b) What does the homological proof in the text say in this case: what are \(D^1\), \(S^0\) and \(\tilde H_0\) here?
+		(a) Prove directly that every continuous \(f\colon[0,1]\to[0,1]\) has a fixed point, using the function \(g(x) = f(x) - x\) and the <em>intermediate value theorem</em>: a continuous function on an interval that starts at or above \(0\) and ends at or below \(0\) is equal to \(0\) somewhere. (Otherwise the places where it is positive and those where it is negative would split the interval into two open pieces.) (b) What does the homological proof in the text say in this case: what are \(D^1\), \(S^0\) and \(\tilde H_0\) here?
 	</p>
 	{#snippet solution()}
 		<p>
