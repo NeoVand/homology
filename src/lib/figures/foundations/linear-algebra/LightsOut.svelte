@@ -182,14 +182,14 @@
 					<span
 						>{t(
 							'All dark. Ask for a new puzzle, or press lights to make your own.',
-							'همه خاموش‌اند. معمای تازه‌ای بخواهید، یا با فشار دادن چراغ‌ها خودتان معمایی بسازید.'
+							'همه خاموش‌اند. معمای تازه بگیرید، یا چند چراغ را فشار بدهید و خودتان معما بسازید.'
 						)}</span
 					>
 				{:else if lit === 0}
 					<span class="win">{t(`All dark, in ${moves} press${moves === 1 ? '' : 'es'}!`, `همه خاموش شدند، با ${num(moves)} فشار!`)}</span>
 					{#if best !== null}{moves > best
-							? t(`It can be done in ${best}.`, `با ${num(best)} فشار هم می‌شود.`)
-							: t('That is the fewest possible.', 'با کمتر از این نمی‌شود.')}{/if}
+							? t(`It can be done in ${best}.`, `با ${num(best)} فشار هم می‌شد.`)
+							: t('That is the fewest possible.', 'با کمتر از این نمی‌شد.')}{/if}
 				{:else}
 					<span>
 						{t(
@@ -224,9 +224,9 @@
 				<div class="sub">
 					{#if isFa()}
 						{#if A.nullity === 0}
-							هر <TeX tex={pow(N)} /> آرایش حل‌شدنی است، و هر کدام درست به یک راه.
+							هر <TeX tex={pow(N)} /> آرایش حل‌شدنی است، هر کدام فقط به یک راه.
 						{:else}
-							آرایش‌های حل‌شدنی: <TeX tex={pow(A.rank)} /> تا از <TeX tex={pow(N)} /> تا، یعنی از هر {num(2 ** A.nullity)} آرایش یکی.
+							از <TeX tex={pow(N)} /> آرایش <TeX tex={pow(A.rank)} /> تا حل‌شدنی است، یعنی از هر {num(2 ** A.nullity)} تا یکی.
 							هر آرایشِ حل‌شدنی <TeX tex={`${pow(A.nullity)} = ${2 ** A.nullity}`} /> جواب دارد.
 						{/if}
 					{:else if A.nullity === 0}
@@ -258,8 +258,8 @@
 					{/each}
 					<div class="hint">
 						{t(
-							'Point at (or tap) a check to outline its cells. A board is solvable exactly when every check is even.',
-							'روی یک آزمون بروید (یا به آن ضربه بزنید) تا دور خانه‌هایش خط کشیده شود. یک آرایش درست وقتی حل‌شدنی است که همهٔ آزمون‌ها زوج باشند.'
+							'Point at (or tap) a check to outline its cells. A board is solvable if and only if every check is even.',
+							'نشانگر را روی یک آزمون ببرید یا رویش بزنید تا دورِ خانه‌هایش خط کشیده شود. آرایش حل‌شدنی است اگر و تنها اگر همهٔ آزمون‌ها زوج باشند.'
 						)}
 					</div>
 				</div>
@@ -271,15 +271,15 @@
 					<div class="qrow">
 						<Button variant="ghost" onclick={nextQuiet}>
 							{quietIdx < 0
-								? t('Show a quiet pattern', 'نمایش یک الگوی بی‌اثر')
+								? t('Show a quiet pattern', 'نمایشِ یک الگوی بی‌اثر')
 								: t(`Pattern ${quietIdx + 1} of ${quietList.length}`, `الگوی ${num(quietIdx + 1)} از ${num(quietList.length)}`)}
 						</Button>
-						<Button variant="subtle" onclick={() => pressSequence(quiet)} disabled={quietIdx < 0 || busy}>{t('Press it', 'فشار دادن الگو')}</Button>
+						<Button variant="subtle" onclick={() => pressSequence(quiet)} disabled={quietIdx < 0 || busy}>{t('Press it', 'فشارش بده')}</Button>
 					</div>
 					<div class="hint">
 						{t(
 							'Pressing every gold-dotted button changes nothing at all: each light is switched an even number of times.',
-							'فشار دادنِ همهٔ دکمه‌هایی که نقطهٔ طلایی دارند هیچ چیز را عوض نمی‌کند: هر چراغ به تعداد زوج بار روشن و خاموش می‌شود.'
+							'همهٔ دکمه‌هایی را که نقطهٔ طلایی دارند فشار بدهید: هیچ چیز عوض نمی‌شود، چون هر چراغ به تعدادِ زوجی بار روشن و خاموش می‌شود.'
 						)}
 					</div>
 				</div>
@@ -292,14 +292,14 @@
 	<div class="xray ui">
 		<div class="h">
 			{#if isFa()}
-				ماتریس <TeX tex={'A'} /> ({num(N)} × {num(N)}): ستون <TeX tex={'j'} /> = چراغ‌هایی که دکمهٔ <TeX tex={'j'} /> عوض می‌کند
+				ماتریسِ <TeX tex={'A'} /> ({num(N)} × {num(N)}): ستونِ <TeX tex={'j'} /> یعنی چراغ‌هایی که دکمهٔ <TeX tex={'j'} /> عوض می‌کند
 			{:else}
 				The matrix <TeX tex={'A'} /> ({N} × {N}): column <TeX tex={'j'} /> = the lights switched by button <TeX tex={'j'} />
 			{/if}
 		</div>
 		<svg viewBox="0 0 {N * 10 + 2} {N * 10 + 2}" class="mat" role="img" aria-label={t(
 				`The ${N} by ${N} Lights Out matrix; point at a cell of the board to highlight its column`,
-				`ماتریس ${num(N)} در ${num(N)} بازی چراغ‌ها؛ روی خانه‌ای از تخته بروید تا ستونش روشن شود`
+				`ماتریسِ ${num(N)} در ${num(N)} بازی چراغ‌ها؛ نشانگر را روی یکی از خانه‌های تخته ببرید تا ستونش روشن شود`
 			)}>
 			{#each cells as i (i)}
 				{#each cells as j (j)}
@@ -318,7 +318,7 @@
 		</svg>
 		<div class="hint">
 			{#if isFa()}
-				روی خانه‌ای از تخته بروید (یا به آن ضربه بزنید): ستونِ آن روشن می‌شود. <TeX tex={'A'} /> متقارن است: اگر تصویر را نسبت به
+				نشانگر را روی یکی از خانه‌های تخته ببرید یا رویش بزنید تا ستونش روشن شود. <TeX tex={'A'} /> متقارن است: تصویر را که دورِ
 				قطرش برگردانید، هیچ چیز عوض نمی‌شود.
 			{:else}
 				Point at (or tap) a cell of the board: its column lights up. <TeX tex={'A'} /> is symmetric: flipping the picture across its
@@ -333,10 +333,10 @@
 	{#if mode === 'full'}
 		<Segmented
 			bind:value={tool}
-			label={t('what a click does', 'کارِ هر کلیک')}
+			label={t('what a click does', 'با هر کلیک')}
 			options={[
-				{ value: 'press', label: t('press buttons', 'فشار دادن دکمه‌ها') },
-				{ value: 'paint', label: t('paint lights', 'چیدن چراغ‌ها') }
+				{ value: 'press', label: t('press buttons', 'فشار دادنِ دکمه‌ها') },
+				{ value: 'paint', label: t('paint lights', 'چیدنِ چراغ‌ها') }
 			]}
 		/>
 	{/if}
@@ -346,9 +346,9 @@
 	{/if}
 	<Button variant="subtle" onclick={clear}>{t('Clear', 'پاک کردن')}</Button>
 	{#if mode === 'full'}
-		<Button variant="gold" onclick={solveIt} disabled={!solvable || lit === 0 || busy}>{t('Solve it', 'حل کردن')}</Button>
-		<Toggle bind:checked={showSol} label={t('show the presses', 'نمایش فشارها')} />
-		<Toggle bind:checked={showMatrix} label={t('X-ray: show the matrix', 'پرتو ایکس: نمایش ماتریس')} />
+		<Button variant="gold" onclick={solveIt} disabled={!solvable || lit === 0 || busy}>{t('Solve it', 'حلش کن')}</Button>
+		<Toggle bind:checked={showSol} label={t('show the presses', 'نمایشِ فشارها')} />
+		<Toggle bind:checked={showMatrix} label={t('X-ray: show the matrix', 'اشعهٔ ایکس: نمایشِ ماتریس')} />
 	{/if}
 </Controls>
 

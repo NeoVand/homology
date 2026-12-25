@@ -118,11 +118,11 @@ export function rowReduce(A: number[][], field: Field): RRResult {
 		field === 'F2'
 			? tr(
 					'The starting matrix, read over ℤ/2: every entry is 0 or 1, and −1 = 1, so signs disappear.',
-					isolateMath('ماتریس آغازین، خوانده‌شده روی ℤ/2: هر درایه ۰ یا ۱ است، و چون \u2066−1 = 1\u2069، علامت‌ها از میان می‌روند.')
+					isolateMath('ماتریسِ اولیه، ولی روی ℤ/2: هر درایه یا ۰ است یا ۱، و چون \u2066−1 = 1\u2069 است، دیگر علامتی نداریم.')
 				)
 			: tr(
 					'The starting matrix. We sweep the columns from left to right, looking for pivots.',
-					'ماتریس آغازین. ستون‌ها را از چپ به راست می‌پیماییم و دنبال درایه‌های محوری می‌گردیم.'
+					'ماتریسِ اولیه. ستون‌ها را یکی‌یکی از چپ به راست نگاه می‌کنیم و دنبال درایه‌های محوری می‌گردیم.'
 				),
 		null,
 		null
@@ -142,7 +142,7 @@ export function rowReduce(A: number[][], field: Field): RRResult {
 				[],
 				tr(
 					`Column ${col + 1} has no non-zero entry in the rows still available, so it gets no pivot: x${subDigit(col + 1)} will be a free variable.`,
-					`ستون ${num(col + 1)} در سطرهای باقی‌مانده هیچ درایهٔ ناصفری ندارد، پس درایهٔ محوری نمی‌گیرد: \u2066x${subDigit(col + 1)}\u2069 متغیری آزاد خواهد بود.`
+					`در ستون ${num(col + 1)}، سطرهای باقی‌مانده درایهٔ ناصفری ندارند، پس این ستون درایهٔ محوری ندارد و \u2066x${subDigit(col + 1)}\u2069 متغیر آزاد می‌شود.`
 				),
 				col,
 				null
@@ -154,7 +154,7 @@ export function rowReduce(A: number[][], field: Field): RRResult {
 				[{ kind: 'swap', i: row, j: p }],
 				tr(
 					`Column ${col + 1}: the entry in row ${row + 1} is 0, so swap in row ${p + 1}, which has a non-zero entry.`,
-					`ستون ${num(col + 1)}: درایهٔ سطر ${num(row + 1)} صفر است، پس جای این سطر را با سطر ${num(p + 1)} عوض می‌کنیم که درایه‌ای ناصفر دارد.`
+					`ستون ${num(col + 1)}: درایهٔ سطر ${num(row + 1)} صفر است، پس جایش را با سطر ${num(p + 1)} عوض می‌کنیم که آنجا درایهٔ ناصفر دارد.`
 				),
 				col,
 				[row, col]
@@ -186,7 +186,7 @@ export function rowReduce(A: number[][], field: Field): RRResult {
 					? tr(
 							`Pivot in row ${row + 1}, column ${col + 1}. Add row ${row + 1} to every other row with a 1 in this column (over ℤ/2, adding and subtracting are the same).`,
 							isolateMath(
-								`درایهٔ محوری در سطر ${num(row + 1)}، ستون ${num(col + 1)}. سطر ${num(row + 1)} را به هر سطر دیگری که در این ستون ۱ دارد اضافه می‌کنیم (روی ℤ/2، جمع و تفریق یکی است).`
+								`درایهٔ محوری در سطر ${num(row + 1)}، ستون ${num(col + 1)}. سطر ${num(row + 1)} را به هر سطر دیگری که در این ستون ۱ دارد اضافه می‌کنیم (روی ℤ/2 جمع و تفریق یکی‌اند).`
 							)
 						)
 					: tr(
@@ -201,7 +201,7 @@ export function rowReduce(A: number[][], field: Field): RRResult {
 				[],
 				tr(
 					`Pivot in row ${row + 1}, column ${col + 1}; the rest of the column is already 0.`,
-					`درایهٔ محوری در سطر ${num(row + 1)}، ستون ${num(col + 1)}؛ بقیهٔ این ستون از پیش ۰ است.`
+					`درایهٔ محوری در سطر ${num(row + 1)}، ستون ${num(col + 1)}؛ بقیهٔ این ستون خودش ۰ است.`
 				),
 				col,
 				[row, col]
@@ -228,7 +228,7 @@ export function rowReduce(A: number[][], field: Field): RRResult {
 		[],
 		tr(
 			`Done: this is the reduced row echelon form. ${pivots.length} pivot${pivots.length === 1 ? '' : 's'}, so the rank is ${pivots.length}.`,
-			`تمام شد: این شکل پلکانیِ کاهش‌یافته است. ${num(pivots.length)} درایهٔ محوری دارد، پس رتبه ${num(pivots.length)} است.`
+			`تمام شد: این شکل پلکانیِ کاهش‌یافته است، با ${num(pivots.length)} درایهٔ محوری، پس رتبه ${num(pivots.length)} است.`
 		),
 		null,
 		null

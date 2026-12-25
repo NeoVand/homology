@@ -81,7 +81,7 @@
 		`\\begin{pmatrix} ${A.map((r) => (field === 'F2' ? ((r[j] % 2) + 2) % 2 : r[j])).join(' \\\\ ')} \\end{pmatrix}`;
 	const fieldName = $derived(field === 'Q' ? '\\mathbb Q' : '\\mathbb Z/2');
 	const labels = $derived(steps.map((s, i) => 
-			i === 0 ? t('Start', 'آغاز') : i === steps.length - 1 ? t('Done', 'پایان') : t(`Step ${i}`, `گام ${num(i)}`)
+			i === 0 ? t('Start', 'شروع') : i === steps.length - 1 ? t('Done', 'تمام شد') : t(`Step ${i}`, `مرحلهٔ ${num(i)}`)
 		));
 </script>
 
@@ -106,11 +106,11 @@
 		{#if cur.tex}
 			<TeX tex={cur.tex} />
 		{:else if step === 0}
-			<span class="muted ui">{t('start', 'آغاز')}</span>
+			<span class="muted ui">{t('start', 'شروع')}</span>
 		{:else if last}
 			<span class="muted ui">{t('reduced row echelon form', 'شکل پلکانیِ کاهش‌یافته')}</span>
 		{:else}
-			<span class="muted ui">{t('no row operation needed', 'عمل سطری لازم نیست')}</span>
+			<span class="muted ui">{t('no row operation needed', 'به عمل سطری نیازی نیست')}</span>
 		{/if}
 	</div>
 
@@ -138,7 +138,7 @@
 				<span class="k teal">{t('image', 'نگاره')}</span>
 				<span class="v">
 					{#if result.pivotCols.length}
-						{t('spanned by the pivot columns of the original matrix:', 'فضای تولیدشده با ستون‌های محوریِ ماتریسِ اصلی:')}
+						{t('spanned by the pivot columns of the original matrix:', 'فضایی که ستون‌های محوریِ ماتریسِ اولیه تولید می‌کنند:')}
 						<TeX tex={result.pivotCols.map((j) => colTeX(j)).join(',\\ ')} />
 					{:else}
 						{t('just', 'فقط')} <TeX tex={'\\{\\mathbf 0\\}'} />
@@ -149,12 +149,12 @@
 				<span class="k gold">{t('kernel', 'هسته')}</span>
 				<span class="v">
 					{#if result.kernelBasis.length}
-						{t('one basis vector per free variable', 'یک بردار پایه به‌ازای هر متغیر آزاد')}
+						{t('one basis vector per free variable', 'به‌ازای هر متغیر آزاد یک بردار پایه')}
 						(<TeX tex={result.freeCols.map((j) => `x_{${j + 1}}`).join(', ')} />):
 						<TeX tex={result.kernelBasis.map(vecTeX).join(',\\ ')} />
 					{:else}
 						{#if isFa()}
-							فقط <TeX tex={'\\mathbf 0'} />، چون متغیر آزادی در کار نیست
+							فقط <TeX tex={'\\mathbf 0'} />، چون متغیر آزادی نداریم
 						{:else}
 							only <TeX tex={'\\mathbf 0'} />, since there are no free variables
 						{/if}
@@ -162,7 +162,7 @@
 				</span>
 			</div>
 			<div class="s-row">
-				<span class="k">{t('check', 'آزمون')}</span>
+				<span class="k">{t('check', 'امتحان')}</span>
 				<span class="v"
 					>{#if isFa()}
 						<TeX

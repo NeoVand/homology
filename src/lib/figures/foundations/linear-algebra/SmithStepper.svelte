@@ -10,7 +10,7 @@
 
 	const presets = $derived({
 		parity: {
-			label: t('parity', 'زوجیت'),
+			label: t('parity', 'زوج و فرد'),
 			A: [
 				[1, 1],
 				[1, -1]
@@ -70,7 +70,7 @@
 		return undefined;
 	}
 	const labels = $derived(res.steps.map((_, i) => 
-			i === 0 ? t('Start', 'آغاز') : i === res.steps.length - 1 ? t('Done', 'پایان') : t(`Step ${i}`, `گام ${num(i)}`)
+			i === 0 ? t('Start', 'شروع') : i === res.steps.length - 1 ? t('Done', 'تمام شد') : t(`Step ${i}`, `مرحلهٔ ${num(i)}`)
 		));
 	const diagTeX = $derived(`\\operatorname{diag}(${res.diagonal.join(',\\,') || '\\,'})`);
 	const torsion = $derived(res.diagonal.filter((d) => d > 1));
@@ -89,7 +89,7 @@
 		{#if cur.tex}
 			<TeX tex={cur.tex} />
 		{:else if step === 0}
-			<span class="muted ui">{t('start', 'آغاز')}</span>
+			<span class="muted ui">{t('start', 'شروع')}</span>
 		{:else}
 			<span class="muted ui">{t('Smith normal form', 'فرم نرمال اسمیت')}</span>
 		{/if}
@@ -116,7 +116,7 @@
 			</div>
 			{#if order !== null}
 				<div class="s-row">
-					<span class="k">{t('check', 'آزمون')}</span>
+					<span class="k">{t('check', 'امتحان')}</span>
 					<span class="v"><TeX tex={`${res.diagonal.join(' \\cdot ')} = ${order} = |\\det A|`} />{t(', the number of elements of the cokernel', '، تعداد عضوهای هم‌هسته')}</span>
 				</div>
 			{/if}
@@ -128,11 +128,11 @@
 				<span class="k">{t('over ℚ', isolateMath('روی ℚ'))}</span>
 				<span class="v">
 					{#if isFa()}
-						رتبه همچنان {num(res.diagonal.length)} است، ولی هر <TeX tex={'d_i'} /> را می‌شد با تقسیم به ۱ رساند و تاب بی‌هیچ ردّی ناپدید
-						می‌شد.
+						رتبه باز هم {num(res.diagonal.length)} است، ولی هر <TeX tex={'d_i'} /> را می‌شود با تقسیم به ۱ رساند، و تاب بدونِ هیچ ردّی
+						ناپدید می‌شود.
 					{:else}
-						the rank is still {res.diagonal.length}, but every <TeX tex={'d_i'} /> could be divided down to 1, and the torsion would
-						vanish without a trace.
+						the rank is still {res.diagonal.length}, but every <TeX tex={'d_i'} /> can be divided down to 1, and the torsion
+						vanishes without a trace.
 					{/if}
 				</span>
 			</div>

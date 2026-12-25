@@ -38,7 +38,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'symmetric-difference',
 		term: 'Symmetric difference',
-		def: 'The set of elements that lie in exactly one of two sets. Viewing vectors over \\(\\Z/2\\) as sets, it is exactly vector addition: \\(\\{a,c,d\\} + \\{c,e\\} = \\{a,d,e\\}\\).',
+		def: 'The set of elements that lie in one of two sets but not in both. If vectors over \\(\\Z/2\\) are read as sets, this is vector addition: \\(\\{a,c,d\\} + \\{c,e\\} = \\{a,d,e\\}\\).',
 		chapter,
 		anchor: 'vectors'
 	},
@@ -107,7 +107,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'determinant',
 		term: 'Determinant',
-		def: 'For the \\(2 \\times 2\\) matrix \\(\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}\\) it is \\(ad - bc\\), the signed factor by which the map multiplies areas. It is zero exactly when the columns are dependent, so that the map flattens the plane. Larger square matrices have one too, which measures volumes.',
+		def: 'For the \\(2 \\times 2\\) matrix \\(\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}\\) it is \\(ad - bc\\), the signed factor by which the map multiplies areas. It is zero if and only if the columns are dependent, which means that the map flattens the plane. Larger square matrices have one too, which measures volumes.',
 		chapter,
 		anchor: 'linear-maps'
 	},
@@ -130,7 +130,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'matrix-rank',
 		term: 'Rank (of a matrix)',
-		def: 'The dimension of the image of a linear map: the number of independent columns, which is also the number of pivots after row reduction, and also the number of independent rows.',
+		def: 'The dimension of the image of a linear map: the largest number of independent columns that one can find. It is also the number of pivots after row reduction, and the largest number of independent rows.',
 		chapter,
 		anchor: 'def-kernel-image',
 		see: ['rank-nullity']
@@ -189,7 +189,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'lights-out',
 		term: 'Lights Out',
-		def: 'A puzzle on a grid of lights in which each press switches a light and its neighbours. Over \\(\\Z/2\\) it is the linear system \\(A\\mathbf x = \\mathbf b\\); on the \\(5 \\times 5\\) board, \\(A\\) has rank 23 and nullity 2.',
+		def: 'A puzzle on a grid of lights: each press switches a light and its neighbours, and the goal is to turn all of them off. Over \\(\\Z/2\\) it is the linear system \\(A\\mathbf x = \\mathbf b\\); on the \\(5 \\times 5\\) board, \\(A\\) has rank 23 and nullity 2.',
 		chapter,
 		anchor: 'lights-out',
 		see: ['quiet-pattern']
@@ -236,7 +236,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'annihilator',
 		term: 'Annihilator',
-		def: 'For a set \\(U\\) of covectors, the subspace \\(U^\\perp\\) of vectors that every covector in \\(U\\) sends to 0. Duality theorem: \\(\\im A = (\\ker A^{\\mathsf T})^\\perp\\), so a target is unreachable exactly when some measurement certifies it.',
+		def: 'For a set \\(U\\) of covectors, the subspace \\(U^\\perp\\) of vectors that every covector in \\(U\\) sends to 0. Duality theorem: \\(\\im A = (\\ker A^{\\mathsf T})^\\perp\\), so a target is unreachable if and only if some measurement certifies it.',
 		chapter,
 		anchor: 'thm-duality',
 		see: ['transpose']

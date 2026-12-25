@@ -224,14 +224,14 @@
 	camera={{ position: [4.9, 3.5, 5.6], target: [0, 0.15, 0], fov: 40 }}
 	label={tr(
 		'A glass cube floats above a teal floor, the image. Applying a linear map slides every point along one slanted gold direction until it reaches the floor: the cube flattens into its shadow, the gold line through the origin (the kernel) shrinks to a single point, and four thin pale-gold lines parallel to it each collapse to one teal point on the floor.',
-		'مکعبی شیشه‌ای بالای کفی فیروزه‌ای، یعنی نگاره، شناور است. نگاشتی خطی همهٔ نقطه‌ها را در راستای مایل و طلاییِ ثابتی می‌لغزاند تا به کف برسند: مکعب در سایهٔ خودش تخت می‌شود، خط طلاییِ گذرنده از مبدأ (هسته) به یک نقطه جمع می‌شود، و چهار خط باریکِ طلاییِ کم‌رنگ که با آن موازی‌اند هر کدام در یک نقطهٔ فیروزه‌ای کف جمع می‌شوند.'
+		'مکعبی شیشه‌ای در هوا، بالای کفی فیروزه‌ای که همان نگاره است. نگاشتی خطی همهٔ نقطه‌ها را در یک راستای مایل و طلایی سُر می‌دهد تا به کف برسند: مکعب له می‌شود و سایهٔ خودش می‌شود، خط طلایی‌ای که از مبدأ می‌گذرد (هسته) در یک نقطه جمع می‌شود، و چهار خط باریکِ طلاییِ کم‌رنگ که با آن موازی‌اند هر کدام در یک نقطهٔ فیروزه‌ایِ کف جمع می‌شوند.'
 	)}
 >
 	<div class="badge ui">{@html badge}</div>
 </Scene3D>
 <Controls>
-	<Timeline bind:value={t} duration={2.2} from={tr('cube', 'مکعب')} to={tr('shadow', 'سایه')} label={tr('Applying the map', 'اثر دادن نگاشت')} />
-	<Toggle bind:checked={showFibres} label={tr('show parallel lines (fibres)', 'نمایش خط‌های موازی (تارها)')} />
+	<Timeline bind:value={t} duration={2.2} from={tr('cube', 'مکعب')} to={tr('shadow', 'سایه')} label={tr('Applying the map', 'اثر دادنِ نگاشت')} />
+	<Toggle bind:checked={showFibres} label={tr('show parallel lines (fibres)', 'نمایشِ خط‌های موازی (تارها)')} />
 </Controls>
 
 <style>

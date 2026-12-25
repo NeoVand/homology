@@ -92,8 +92,8 @@
 
 <div class="qp" bind:clientWidth={cw}>
 	<Svg viewBox="0 0 {view.w} {view.h}" maxHeight={380} bind:svg label={t(
-			'The plane filled with faint gold lines, all parallel to a bold gold line W through the origin. Two draggable points p and q pick out a violet and a blue line; their sum p plus q picks out a green line. Each line meets the horizontal axis exactly once, at a point marked with its number, and the numbers of the first two lines add up to the number of the third.',
-			'صفحه‌ای پر از خط‌های طلاییِ کم‌رنگ، همه موازی با خط طلاییِ پررنگ W که از مبدأ می‌گذرد. دو نقطهٔ کشیدنیِ p و q یک خط بنفش و یک خط آبی را مشخص می‌کنند و مجموعشان، p به‌علاوهٔ q، یک خط سبز را. هر خط محور افقی را درست یک بار قطع می‌کند، در نقطه‌ای که عددش کنارش نوشته شده است، و عددهای دو خط اول روی هم عدد خط سوم می‌شوند.'
+			'The plane filled with faint gold lines, all parallel to a bold gold line W through the origin. Two draggable points p and q pick out a violet and a blue line; their sum p plus q picks out a green line. Each line meets the horizontal axis once, at a point marked with its number, and the numbers of the first two lines add up to the number of the third.',
+			'صفحه‌ای پر از خط‌های طلاییِ کم‌رنگ، همه موازیِ خط طلاییِ پررنگ W که از مبدأ می‌گذرد. دو نقطهٔ p و q، که می‌شود آن‌ها را کشید، یک خط بنفش و یک خط آبی را مشخص می‌کنند و جمعشان، p به‌علاوهٔ q، یک خط سبز را. هر خط محور افقی را در یک نقطه قطع می‌کند که عددش کنارش نوشته شده، و جمعِ عددهای دو خطِ اول عددِ خط سوم است.'
 		)}>
 		<!-- the family of cosets -->
 		{#each family as o (o.c)}
@@ -156,13 +156,13 @@
 	<p>
 		{#if isFa()}
 			{#if same}
-				<strong class="g">همان خط!</strong> تفاضل <TeX tex={'\\mathbf p'} /> و <TeX tex={'\\mathbf q'} /> برابر
-				<TeX tex={`(${tfmt(p[0] - q[0])},\\ ${tfmt(p[1] - q[1])})`} /> است که در <TeX tex={'W'} /> قرار دارد، پس
-				<TeX tex={'\\mathbf p + W = \\mathbf q + W'} />: این دو در خارج‌قسمت یک عضوِ واحدند.
+				<strong class="g">هر دو روی یک خط‌اند!</strong> تفاضل <TeX tex={'\\mathbf p'} /> و <TeX tex={'\\mathbf q'} /> برابر
+				<TeX tex={`(${tfmt(p[0] - q[0])},\\ ${tfmt(p[1] - q[1])})`} /> است، که در <TeX tex={'W'} /> است، پس
+				<TeX tex={'\\mathbf p + W = \\mathbf q + W'} />: در خارج‌قسمت، این دو یک عضوند.
 			{:else}
-				هر خط موازی با <TeX tex={'W'} /> <em>یک</em> عضوِ <TeX tex={'\\mathbb R^2/W'} /> است و محور افقی را درست یک بار قطع می‌کند: خطی که از
-				<TeX tex={'(x, y)'} /> می‌گذرد در عددِ <TeX tex={'x - 2y'} />. جمع کردن خط‌ها این عددها را جمع می‌کند، پس خارج‌قسمت درست مثل خط اعداد
-				رفتار می‌کند: <TeX tex={'\\mathbb R^2/W \\cong \\mathbb R'} />.
+				هر خط موازی با <TeX tex={'W'} /> <em>یک</em> عضوِ <TeX tex={'\\mathbb R^2/W'} /> است و محور افقی را در یک نقطه قطع می‌کند: خطی که از
+				<TeX tex={'(x, y)'} /> می‌گذرد، در عددِ <TeX tex={'x - 2y'} />. خط‌ها را که جمع کنید این عددها جمع می‌شوند، پس خارج‌قسمت همان رفتارِ
+				خط اعداد را دارد: <TeX tex={'\\mathbb R^2/W \\cong \\mathbb R'} />.
 			{/if}
 		{:else if same}
 			<strong class="g">Same line!</strong> <TeX tex={'\\mathbf p'} /> and <TeX tex={'\\mathbf q'} /> differ by
@@ -170,14 +170,14 @@
 			<TeX tex={'\\mathbf p + W = \\mathbf q + W'} />: in the quotient they are one and the same element.
 		{:else}
 			Each line parallel to <TeX tex={'W'} /> is <em>one</em> element of <TeX tex={'\\mathbb R^2/W'} />, and each crosses the
-			horizontal axis exactly once: the line through <TeX tex={'(x, y)'} /> crosses at the number <TeX tex={'x - 2y'} />.
-			Adding lines adds these numbers, so the quotient behaves exactly like the number line: <TeX tex={'\\mathbb R^2/W \\cong \\mathbb R'} />.
+			horizontal axis once: the line through <TeX tex={'(x, y)'} /> crosses at the number <TeX tex={'x - 2y'} />.
+			Adding lines adds these numbers, so the quotient behaves just like the number line: <TeX tex={'\\mathbb R^2/W \\cong \\mathbb R'} />.
 		{/if}
 	</p>
 </div>
 <Controls>
-	<Button variant="subtle" onclick={slide}>{t('Slide p along its line', 'لغزاندن p روی خطش')}</Button>
-	<Button variant="subtle" onclick={joinP}>{t('Put q on p’s line', 'گذاشتن q روی خطِ p')}</Button>
+	<Button variant="subtle" onclick={slide}>{t('Slide p along its line', 'p را روی خطش سُر بده')}</Button>
+	<Button variant="subtle" onclick={joinP}>{t('Put q on p’s line', 'q را روی خطِ p بگذار')}</Button>
 </Controls>
 
 <style>

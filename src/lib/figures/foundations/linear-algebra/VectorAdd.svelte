@@ -79,7 +79,7 @@
 			bind:svg
 			label={t(
 				'Two draggable arrows u and v from the origin. A dashed copy of v starts at the tip of u and a dashed copy of u starts at the tip of v; both end at the gold arrow u plus v, the diagonal of a parallelogram.',
-				'دو پیکان کشیدنی، u و v، از مبدأ. رونوشتِ خط‌چینِ v از نوک u و رونوشتِ خط‌چینِ u از نوک v آغاز می‌شود؛ هر دو به نوک پیکان طلاییِ u به‌علاوهٔ v می‌رسند که قطر یک متوازی‌الاضلاع است.'
+				'دو پیکانِ u و v که از مبدأ شروع می‌شوند و نوکشان را می‌شود کشید. یک نسخهٔ خط‌چین از v از نوکِ u شروع می‌شود و یک نسخهٔ خط‌چین از u از نوکِ v؛ هر دو به نوکِ پیکان طلاییِ u به‌علاوهٔ v می‌رسند، که قطرِ یک متوازی‌الاضلاع است.'
 			)}
 		>
 			{#each grid as g, i (i)}
@@ -116,7 +116,7 @@
 			<Handle {view} {svg} pos={v} color={C.blue} label={t('tip of vector v', 'نوک بردار v')} onmove={(w) => set('v', w)} />
 			<!-- drawn last, so that at c = 1 (where it sits on the tip of u) it can still be dragged away -->
 			{#if len(u) > 0}
-				<Handle {view} {svg} pos={cu} color={C.green} r={5.5} label={t(`tip of c·u, on the line through u (c = ${tfmt(c)})`, isolateMath(`نوک c·u، روی خط گذرنده از u (c = ${tfmt(c)})`))} onmove={moveC} />
+				<Handle {view} {svg} pos={cu} color={C.green} r={5.5} label={t(`tip of c·u, on the line through u (c = ${tfmt(c)})`, isolateMath(`نوک c·u، روی خطی که از u می‌گذرد (c = ${tfmt(c)})`))} onmove={moveC} />
 			{/if}
 			{@const pu = off(u, [u[0] - v[0], u[1] - v[1]])}
 			{@const pv = off(v, [v[0] - u[0], v[1] - u[1]])}
@@ -139,11 +139,11 @@
 		</div>
 		<p class="note">
 			{#if isFa()}
-				چه اول در امتداد <span class="vv">u</span> بروید و بعد در امتداد <span class="bb">v</span>، چه برعکس، به یک نقطه می‌رسید:
-				سرِ <span class="gg">قطر طلایی</span>. به زبان مختصات، این چیزی نیست جز جمع کردنِ درایه‌های متناظرِ دو فهرست.
+				اول <span class="vv">u</span> را بروید و بعد <span class="bb">v</span> را، یا برعکس: به یک نقطه می‌رسید، به سرِ
+				<span class="gg">قطر طلایی</span>. با مختصات کارِ ساده‌ای است: عددهای هم‌ردیفِ دو فهرست را با هم جمع کنید.
 			{:else}
 				Walking along <span class="vv">u</span> and then along <span class="bb">v</span> (or the other way round) ends at the
-				same point: the <span class="gg">gold diagonal</span>. In coordinates that is nothing but adding the lists entry by entry.
+				same point: the <span class="gg">gold diagonal</span>. In coordinates, just add the two lists entry by entry.
 			{/if}
 		</p>
 	</div>

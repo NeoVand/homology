@@ -64,20 +64,20 @@
 
 	<p class="note" dir={isFa() ? 'rtl' : 'ltr'}>
 		{#if isFa()}
-			در حاصل‌جمع، کلیدی روشن است که <em>درست در یکی</em> از <span class="vv">u</span> و <span class="bb">v</span> روشن باشد. جایی که
-			هر دو روشن‌اند همدیگر را حذف می‌کنند: <TeX tex={'1+1=0'} />. به زبان زیرمجموعه‌ها، حاصل‌جمع همان <em>تفاضل متقارن</em> است:
-			هر چه در یکی از دو مجموعه هست، ولی در هر دو نیست.
+			کلیدی در جمع روشن است که <em>فقط در یکی</em> از <span class="vv">u</span> و <span class="bb">v</span> روشن باشد. جایی که
+			هر دو روشن‌اند همدیگر را خنثی می‌کنند: <TeX tex={'1+1=0'} />. به زبان زیرمجموعه‌ها، جمع همان <em>تفاضل متقارن</em> است:
+			هر چه در یکی از دو مجموعه هست ولی در هر دو نیست.
 		{:else}
-			A switch is on in the sum when it is on in <em>exactly one</em> of <span class="vv">u</span> and
+			A switch is on in the sum when it is on in <em>only one</em> of <span class="vv">u</span> and
 			<span class="bb">v</span>. Where both are on, they cancel: <TeX tex={'1+1=0'} />. As subsets, the sum is the
 			<em>symmetric difference</em>: everything in one set or the other, but not in both.
 		{/if}
 	</p>
 </div>
 <Controls>
-	<Button variant="subtle" onclick={() => (v = [...u])}>{t('Make v equal to u', 'برابر کردن v با u')}</Button>
-	<Button variant="subtle" onclick={() => (v = [0, 0, 0, 0, 0, 0])}>{t('Make v zero', 'صفر کردن v')}</Button>
-	<Button variant="subtle" onclick={() => (v = u.map((x) => 1 - x))}>{t('Make v the complement of u', 'برابر کردن v با متمم u')}</Button>
+	<Button variant="subtle" onclick={() => (v = [...u])}>{t('Make v equal to u', 'v را مثل u کن')}</Button>
+	<Button variant="subtle" onclick={() => (v = [0, 0, 0, 0, 0, 0])}>{t('Make v zero', 'v را صفر کن')}</Button>
+	<Button variant="subtle" onclick={() => (v = u.map((x) => 1 - x))}>{t('Make v the complement of u', 'v را برعکسِ u کن')}</Button>
 </Controls>
 
 <style>

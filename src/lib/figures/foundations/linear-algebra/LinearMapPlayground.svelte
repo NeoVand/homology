@@ -148,11 +148,11 @@
 
 	const presets = $derived<{ label: string; c1: V2; c2: V2 }[]>([
 		{ label: tr('Identity', 'همانی'), c1: [1, 0], c2: [0, 1] },
-		{ label: tr('Rotate 90°', 'چرخش ۹۰ درجه'), c1: [0, 1], c2: [-1, 0] },
+		{ label: tr('Rotate 90°', '۹۰ درجه چرخاندن'), c1: [0, 1], c2: [-1, 0] },
 		{ label: tr('Shear', 'کج کردن'), c1: [1, 0], c2: [1, 1] },
 		{ label: tr('Stretch', 'کشیدن'), c1: [2, 0], c2: [0, 0.5] },
-		{ label: tr('Reflect', 'بازتاب'), c1: [0, 1], c2: [1, 0] },
-		{ label: tr('Flatten', 'تخت کردن'), c1: [1, 2], c2: [2, 4] },
+		{ label: tr('Reflect', 'قرینه کردن'), c1: [0, 1], c2: [1, 0] },
+		{ label: tr('Flatten', 'له کردن'), c1: [1, 2], c2: [2, 4] },
 		{ label: tr('Zero', 'صفر'), c1: [0, 0], c2: [0, 0] }
 	]);
 
@@ -187,7 +187,7 @@
 			bind:svg
 			label={tr(
 				'A square grid in the plane, deformed by a linear map. Two draggable arrows show where the basis vectors e1 and e2 land; when they line up, the plane flattens onto a teal line (the image) and a gold line (the kernel) is crushed to the origin.',
-				'شبکه‌ای مربعی در صفحه که نگاشتی خطی شکلش را عوض می‌کند. دو پیکان کشیدنی نشان می‌دهند که بردارهای پایهٔ e1 و e2 کجا می‌نشینند؛ وقتی هر دو روی یک خط بیفتند، صفحه روی خطی فیروزه‌ای (نگاره) تخت می‌شود و خطی طلایی (هسته) در مبدأ فشرده می‌شود.'
+				'شبکه‌ای مربعی در صفحه که نگاشتی خطی شکلش را عوض می‌کند. دو پیکان، که می‌شود آن‌ها را کشید، نشان می‌دهند بردارهای پایهٔ e1 و e2 کجا می‌نشینند؛ وقتی هر دو روی یک خط بیفتند، صفحه له می‌شود و روی خطی فیروزه‌ای (نگاره) می‌ریزد و خطی طلایی (هسته) در مبدأ جمع می‌شود.'
 			)}
 		>
 			<defs>
@@ -308,9 +308,9 @@
 
 		<div class="dims" aria-label={tr(`rank ${rank}, nullity ${2 - rank}`, `رتبه ${num(rank)}، پوچی ${num(2 - rank)}`)}>
 			<div class="dimrow">
-				<span class="dimlbl">{tr('the two input directions:', 'دو راستای ورودی:')}</span>
+				<span class="dimlbl">{tr('the two input directions:', 'دو جهتِ ورودی:')}</span>
 				{#each [0, 1] as i (i)}
-					<span class="cell" class:img={i < rank} class:ker={i >= rank}>{i < rank ? tr('survives', 'می‌ماند') : tr('crushed', 'فشرده می‌شود')}</span>
+					<span class="cell" class:img={i < rank} class:ker={i >= rank}>{i < rank ? tr('survives', 'می‌ماند') : tr('crushed', 'له می‌شود')}</span>
 				{/each}
 			</div>
 			<div class="dimtext">
@@ -321,15 +321,15 @@
 		<p class="explain">
 			{#if isFa()}
 				{#if rank === 2}
-					هیچ چیز تخت نمی‌شود: ورودی‌های متفاوت به جاهای متفاوت می‌روند. هسته فقط <TeX tex={'\\{\\mathbf 0\\}'} /> است و نگاره
+					هیچ چیز له نمی‌شود: ورودی‌های متفاوت به جاهای متفاوت می‌روند. هسته فقط <TeX tex={'\\{\\mathbf 0\\}'} /> است و نگاره
 					کل صفحه.
-					{#if det < 0}دترمینان منفی است: نگاشت، صفحه را مثل آینه پشت‌ورو هم می‌کند.{/if}
+					{#if det < 0}دترمینان منفی است: نگاشت صفحه را پشت‌ورو هم می‌کند، مثل تصویرِ توی آینه.{/if}
 				{:else if rank === 1}
-					ستون‌ها روی یک خط‌اند، پس کل صفحه روی <span class="t">خط فیروزه‌ایِ نگاره</span> تخت می‌شود.
-					<span class="g">خط طلاییِ هسته</span> در تک‌نقطهٔ <TeX tex={'\\mathbf 0'} /> فشرده می‌شود. نگاشت را در پایین پخش کنید تا
-					این را ببینید.
+					ستون‌ها روی یک خط‌اند، پس کل صفحه له می‌شود و روی <span class="t">خط فیروزه‌ایِ نگاره</span> می‌ریزد.
+					<span class="g">خط طلاییِ هسته</span> هم همه‌اش در نقطهٔ <TeX tex={'\\mathbf 0'} /> جمع می‌شود. حرکت را پایینِ شکل پخش
+					کنید تا ببینید.
 				{:else}
-					همهٔ بردارها به <TeX tex={'\\mathbf 0'} /> می‌روند: نگاره یک نقطهٔ تنهاست و هسته کل صفحه.
+					همهٔ بردارها به <TeX tex={'\\mathbf 0'} /> می‌روند: نگاره فقط یک نقطه است و هسته کل صفحه.
 				{/if}
 			{:else if rank === 2}
 				Nothing is flattened: different inputs land in different places. The kernel is just
@@ -352,7 +352,7 @@
 			<Button variant="subtle" onclick={() => animateTo(p.c1, p.c2)}>{p.label}</Button>
 		{/each}
 	</div>
-	<Timeline bind:value={t} bind:playing duration={1.4} from={tr('before', 'قبل')} to={tr('after', 'بعد')} label={tr('Applying the map to the plane', 'اثر دادن نگاشت بر صفحه')} />
+	<Timeline bind:value={t} bind:playing duration={1.4} from={tr('before', 'قبل')} to={tr('after', 'بعد')} label={tr('Applying the map to the plane', 'اثر دادنِ نگاشت روی صفحه')} />
 </Controls>
 
 <style>

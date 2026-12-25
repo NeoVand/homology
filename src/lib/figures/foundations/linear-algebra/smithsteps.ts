@@ -97,7 +97,7 @@ export function intOpTeX(op: IntOp): string {
 
 const signed = (x: number) => String(x).replace('-', '−');
 const remainderLeft = () =>
-	tr(' The division does not come out even, so a remainder is left.', ' تقسیم جور درنمی‌آید و باقی‌مانده‌ای می‌ماند.');
+	tr(' The division does not come out even, so a remainder is left.', ' تقسیم کامل نیست و باقی‌مانده‌ای می‌ماند.');
 
 /** Smith normal form with a record of every step. */
 export function smithSteps(A0: number[][]): SnfResult {
@@ -135,7 +135,7 @@ export function smithSteps(A0: number[][]): SnfResult {
 		[],
 		tr(
 			'The starting integer matrix. Only whole-number row and column operations are allowed: no dividing.',
-			'ماتریسِ آغازین، با درایه‌های صحیح. فقط عمل‌های سطری و ستونی با عددهای صحیح مجازند: تقسیم در کار نیست.'
+			'ماتریسِ اولیه، با درایه‌های صحیح. فقط عمل‌های سطری و ستونی با عددهای صحیح مجازند؛ تقسیم نداریم.'
 		),
 		null
 	);
@@ -164,7 +164,7 @@ export function smithSteps(A0: number[][]): SnfResult {
 		if (bi === -1) break; // the rest is all zero
 		moveTo(t, bi, bj, tr(
 				`Bring the smallest non-zero entry (in size), ${signed(M[bi][bj])}, to the pivot position.`,
-				`کوچک‌ترین درایهٔ ناصفر (بدون توجه به علامت)، یعنی ${num(M[bi][bj])}، را به جایگاه محوری می‌آوریم.`
+				`کوچک‌ترین درایهٔ ناصفر را (بدون علامت)، یعنی ${num(M[bi][bj])} را، می‌آوریم به جایگاهِ درایهٔ محوری.`
 			));
 
 		let guard = 0;
@@ -183,7 +183,7 @@ export function smithSteps(A0: number[][]): SnfResult {
 					rowOps,
 					tr(
 						`Clear column ${t + 1} below the pivot ${signed(p)}: add or subtract whole-number multiples of row ${t + 1}.`,
-						`زیرِ درایهٔ محوریِ ${num(p)}، ستون ${num(t + 1)} را پاک می‌کنیم: مضرب‌های صحیحی از سطر ${num(t + 1)} را اضافه یا کم می‌کنیم.`
+						`ستون ${num(t + 1)} را زیرِ درایهٔ محوریِ ${num(p)} پاک می‌کنیم: مضرب‌های صحیحی از سطر ${num(t + 1)} را به سطرهای پایین اضافه یا از آن‌ها کم می‌کنیم.`
 					) + (left ? remainderLeft() : ''),
 					[t, t]
 				);
@@ -198,7 +198,7 @@ export function smithSteps(A0: number[][]): SnfResult {
 					colOps,
 					tr(
 						`Clear row ${t + 1} to the right of the pivot ${signed(p)}: add or subtract whole-number multiples of column ${t + 1}.`,
-						`سمتِ راستِ درایهٔ محوریِ ${num(p)}، سطر ${num(t + 1)} را پاک می‌کنیم: مضرب‌های صحیحی از ستون ${num(t + 1)} را اضافه یا کم می‌کنیم.`
+						`سطر ${num(t + 1)} را سمت راستِ درایهٔ محوریِ ${num(p)} پاک می‌کنیم: مضرب‌های صحیحی از ستون ${num(t + 1)} را به ستون‌های بعدی اضافه یا از آن‌ها کم می‌کنیم.`
 					) + (M[t].some((x, j) => j > t && x % p !== 0) ? remainderLeft() : ''),
 					[t, t]
 				);
@@ -217,8 +217,8 @@ export function smithSteps(A0: number[][]): SnfResult {
 					si,
 					sj,
 					tr(
-						`A remainder ${signed(M[si][sj])} is left over, smaller than the pivot. It becomes the new pivot, and we clear again.`,
-						`باقی‌ماندهٔ ${num(M[si][sj])} مانده است که از درایهٔ محوری کوچک‌تر است. همین درایهٔ محوریِ تازه می‌شود و دوباره پاک می‌کنیم.`
+						`A remainder ${signed(M[si][sj])} is left over, smaller in size than the pivot. It becomes the new pivot, and we clear again.`,
+						`باقی‌ماندهٔ ${num(M[si][sj])} به جا ماند که اندازه‌اش از درایهٔ محوری کوچک‌تر است. همین را درایهٔ محوریِ تازه می‌کنیم و دوباره پاک می‌کنیم.`
 					)
 				);
 				continue;
@@ -236,7 +236,7 @@ export function smithSteps(A0: number[][]): SnfResult {
 					[{ kind: 'addRow', target: t, source: bad[0], k: 1 }],
 					tr(
 						`The pivot ${signed(p)} does not divide ${signed(M[bad[0]][bad[1]])}. Add row ${bad[0] + 1} to row ${t + 1} to bring that entry into the pivot’s row, then clear again.`,
-						`درایهٔ محوریِ ${num(p)} عددِ ${num(M[bad[0]][bad[1]])} را عاد نمی‌کند. سطر ${num(bad[0] + 1)} را به سطر ${num(t + 1)} اضافه می‌کنیم تا آن درایه به سطرِ درایهٔ محوری بیاید، و بعد دوباره پاک می‌کنیم.`
+						`درایهٔ محوریِ ${num(p)} عددِ ${num(M[bad[0]][bad[1]])} را عاد نمی‌کند. سطر ${num(bad[0] + 1)} را به سطر ${num(t + 1)} اضافه می‌کنیم تا آن درایه بیاید به سطرِ محوری، و دوباره پاک می‌کنیم.`
 					),
 					[t, t]
 				);
@@ -250,7 +250,7 @@ export function smithSteps(A0: number[][]): SnfResult {
 				[{ kind: 'negRow', i: t }],
 				tr(
 					`Multiply row ${t + 1} by −1 so that the diagonal entry is positive. It is now final.`,
-					`سطر ${num(t + 1)} را در ${num(-1)} ضرب می‌کنیم تا درایهٔ قطری مثبت شود. کارِ این درایه تمام است.`
+					`سطر ${num(t + 1)} را در ${num(-1)} ضرب می‌کنیم تا درایهٔ قطری مثبت شود. کارِ این یکی تمام شد.`
 				),
 				[t, t]
 			);

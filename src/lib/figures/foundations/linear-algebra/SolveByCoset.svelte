@@ -84,7 +84,7 @@
 		</div>
 		<Svg viewBox="0 0 {view.w} {view.h}" maxHeight={330} bind:svg={svgL} label={tr(
 				'The input plane. A solid gold line through the origin is the kernel of A. When b is reachable, a dashed pale-gold line parallel to it holds all solutions of A x = b. A violet point x can be dragged.',
-				isolateMath('صفحهٔ ورودی. خط طلاییِ پُر که از مبدأ می‌گذرد هستهٔ A است. وقتی b دست‌یافتنی باشد، خط‌چینی به رنگ طلاییِ کم‌رنگ و موازی با آن همهٔ جواب‌های A x = b را در بر دارد. نقطهٔ بنفش x را می‌توان کشید.')
+				isolateMath('صفحهٔ ورودی. خط طلاییِ پُر که از مبدأ می‌گذرد هستهٔ A است. وقتی بشود به b رسید، خط‌چینی طلایی و کم‌رنگ، موازی با آن، همهٔ جواب‌های A x = b را نشان می‌دهد. نقطهٔ بنفشِ x را می‌شود کشید.')
 			)}>
 			{#each grid as g, i (i)}
 				<line x1={g.x1} y1={g.y1} x2={g.x2} y2={g.y2} class="grid" class:axis={g.axis} />
@@ -118,7 +118,7 @@
 		</div>
 		<Svg viewBox="0 0 {view.w} {view.h}" maxHeight={330} bind:svg={svgR} label={tr(
 				'The output plane. The teal line through the origin is the image of A. A draggable target b is teal when it lies on the image and rose when it does not; then a family of rose level lines of the measurement y = 2u − v shows that b is out of reach.',
-				isolateMath('صفحهٔ خروجی. خط فیروزه‌ایِ گذرنده از مبدأ نگارهٔ A است. هدفِ کشیدنیِ b اگر روی نگاره باشد فیروزه‌ای است و اگر نباشد صورتی؛ در این حالت دسته‌ای از خط‌های تراز صورتی برای اندازه‌گیریِ y = 2u − v نشان می‌دهد که b دست‌نیافتنی است.')
+				isolateMath('صفحهٔ خروجی. خط فیروزه‌ای که از مبدأ می‌گذرد نگارهٔ A است. هدفِ b را می‌شود کشید: روی نگاره فیروزه‌ای است و بیرون از آن صورتی. وقتی بیرون باشد، دسته‌ای خط صورتی، که خط‌های ترازِ اندازه‌گیریِ y = 2u − v هستند، نشان می‌دهد نمی‌شود به b رسید.')
 			)}>
 			{#each grid as g, i (i)}
 				<line x1={g.x1} y1={g.y1} x2={g.x2} y2={g.y2} class="grid" class:axis={g.axis} />
@@ -145,19 +145,19 @@
 	{#if isFa()}
 		{#if solvable}
 			<p class="ok">
-				<strong>جواب دارد.</strong> یک جواب <TeX tex={`\\mathbf x_p = (${tfmt(xp[0])},\\ 0)`} /> است، و <em>هر</em> جواب به شکل
-				<TeX tex={`\\mathbf x_p + t\\,(2,-1)`} /> است: یعنی نقطه‌های <span class="gp">خط‌چینِ طلایی</span>، رونوشتی از
-				<span class="g">هستهٔ طلایی</span> که لغزیده است تا از <TeX tex={'\\mathbf x_p'} /> بگذرد. {#if hit}بردارِ
-					<TeX tex={'\\mathbf x'} /> شما یکی از همین‌هاست.{:else}<TeX tex={'\\mathbf x'} /> را روی خط‌چین بکشید و ببینید که
+				<strong>جواب دارد.</strong> یکی از جواب‌ها <TeX tex={`\\mathbf x_p = (${tfmt(xp[0])},\\ 0)`} /> است و <em>همهٔ</em> جواب‌ها به شکلِ
+				<TeX tex={`\\mathbf x_p + t\\,(2,-1)`} /> هستند: یعنی <span class="gp">خط‌چینِ طلایی</span>، نسخه‌ای از
+				<span class="g">هستهٔ طلایی</span> که سُر خورده تا از <TeX tex={'\\mathbf x_p'} /> بگذرد. {#if hit}بردارِ
+					<TeX tex={'\\mathbf x'} /> شما هم یکی از همین‌هاست.{:else}<TeX tex={'\\mathbf x'} /> را بکشید روی خط‌چین و ببینید که
 					<TeX tex={'A\\mathbf x'} /> روی <TeX tex={'\\mathbf b'} /> می‌نشیند.{/if}
 			</p>
 		{:else}
 			<p class="no">
-				<strong>جواب ندارد.</strong> <TeX tex={'\\mathbf x'} /> هر چه باشد، <TeX tex={'A\\mathbf x'} /> روی
-				<span class="t">خط فیروزه‌ای</span>، یعنی نگاره، می‌ماند. اندازه‌گیریِ <TeX tex={'y(u,v) = 2u - v'} /> این را اثبات می‌کند: روی هر دو
-				ستون ۰ می‌دهد، <TeX tex={'y(1,2) = 0'} /> و <TeX tex={'y(2,4) = 0'} />، پس روی هر چه <TeX tex={'A'} /> به آن می‌رسد ۰ می‌دهد، ولی
-				<TeX tex={`y(\\mathbf b) = ${tfmt(yb)} \\neq 0`} />. خط‌های صورتی جاهایی‌اند که <TeX tex={'y'} /> برابر <TeX tex={'\\pm 1'} />،
-				<TeX tex={'\\pm 2'} /> و … است؛ روی خط فیروزه‌ای ۰ است.
+				<strong>جواب ندارد.</strong> <TeX tex={'\\mathbf x'} /> هر چه باشد، <TeX tex={'A\\mathbf x'} /> از
+				<span class="t">خط فیروزه‌ای</span>، یعنی نگاره، بیرون نمی‌رود. گواهی‌اش اندازه‌گیریِ <TeX tex={'y(u,v) = 2u - v'} /> است: روی هر دو
+				ستون ۰ می‌دهد، <TeX tex={'y(1,2) = 0'} /> و <TeX tex={'y(2,4) = 0'} />، پس روی هر چیزی که <TeX tex={'A'} /> به آن می‌رسد هم ۰ می‌دهد، ولی
+				<TeX tex={`y(\\mathbf b) = ${tfmt(yb)} \\neq 0`} />. روی خط‌های صورتی، <TeX tex={'y'} /> برابرِ <TeX tex={'\\pm 1'} />،
+				<TeX tex={'\\pm 2'} /> و … است و روی خط فیروزه‌ای ۰.
 			</p>
 		{/if}
 	{:else if solvable}
@@ -178,9 +178,9 @@
 	{/if}
 </div>
 <Controls>
-	<Button variant="subtle" onclick={snapB}>{tr('Put b on the image', 'گذاشتن b روی نگاره')}</Button>
-	<Button variant="subtle" onclick={() => (b = [2, 1])}>{tr('Move b off the image', 'بیرون بردن b از نگاره')}</Button>
-	<Button variant="subtle" onclick={() => (x = [...xp])} disabled={!solvable}>{tr('Jump x to a solution', 'بردن x روی یک جواب')}</Button>
+	<Button variant="subtle" onclick={snapB}>{tr('Put b on the image', 'b را روی نگاره بگذار')}</Button>
+	<Button variant="subtle" onclick={() => (b = [2, 1])}>{tr('Move b off the image', 'b را از نگاره بیرون ببر')}</Button>
+	<Button variant="subtle" onclick={() => (x = [...xp])} disabled={!solvable}>{tr('Jump x to a solution', 'x را روی یک جواب ببر')}</Button>
 </Controls>
 
 <style>

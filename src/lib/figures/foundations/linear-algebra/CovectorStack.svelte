@@ -46,7 +46,7 @@
 		shear: { label: t('shear', 'کج کردن'), M: [[1, 1], [0, 1]] },
 		stretch: { label: t('stretch', 'کشیدن'), M: [[2, 0], [0, 0.5]] },
 		rotate: { label: t('rotate', 'چرخاندن'), M: [[0, -1], [1, 0]] },
-		flatten: { label: t('flatten (rank 1)', 'تخت کردن (رتبهٔ ۱)'), M: [[1, 0.5], [2, 1]] }
+		flatten: { label: t('flatten (rank 1)', 'له کردن (رتبهٔ ۱)'), M: [[1, 0.5], [2, 1]] }
 	});
 	const M = $derived(maps[mapKey].M);
 	const Av = $derived<V2>([M[0][0] * v[0] + M[0][1] * v[1], M[1][0] * v[0] + M[1][1] * v[1]]);
@@ -169,14 +169,14 @@
 	<div class="cs" bind:clientWidth={cw}>
 		<Svg viewBox="0 0 {viewM.w} {viewM.h}" maxHeight={380} bind:svg={svgW} label={t(
 				'A family of parallel blue lines, numbered 0, 1, 2 and so on, drawn evenly across the plane: the level lines of a measurement. A violet arrow v can be dragged; gold dots mark where it crosses the lines after line 0, and the level its tip reaches is the value of the measurement on v.',
-				'دسته‌ای خط آبیِ موازی و هم‌فاصله در سراسر صفحه با شماره‌های ۰ و ۱ و ۲ و به همین ترتیب: خط‌های تراز یک اندازه‌گیری. پیکان بنفش v را می‌توان کشید؛ نقطه‌های طلایی جاهایی را نشان می‌دهند که پیکان پس از خط ۰ خط‌ها را قطع می‌کند، و ترازی که نوکش به آن می‌رسد مقدار اندازه‌گیری روی v است.'
+				'دسته‌ای خط آبیِ موازی و هم‌فاصله در همه جای صفحه با شماره‌های ۰ و ۱ و ۲ و همین‌طور تا آخر: خط‌های ترازِ یک اندازه‌گیری. پیکان بنفشِ v را می‌شود کشید؛ نقطه‌های طلایی جاهایی‌اند که پیکان بعد از خط ۰ از خط‌ها رد می‌شود، و ترازی که نوکش به آن می‌رسد مقدارِ اندازه‌گیری روی v است.'
 			)}>
 			{@render gridLines(gridM)}
 			{@render stackLines(viewM, stackM)}
 			<Arrow view={viewM} to={v} color={C.violet} width={3} />
 			<circle cx={viewM.X(0)} cy={viewM.Y(0)} r="3.5" class="origin" />
 			<Handle view={viewM} svg={svgW} pos={v} color={C.violet} label={t('tip of the vector v', 'نوک بردار v')} onmove={(w) => setV(w, viewM)} />
-			<Handle view={viewM} svg={svgW} pos={h} color={C.blue} r={6} label={t('the measurement: drag the line marked 1', 'اندازه‌گیری: خطی را که با ۱ نشان شده بکشید')} onmove={(w) => setH(w, viewM)} step={0.1} />
+			<Handle view={viewM} svg={svgW} pos={h} color={C.blue} r={6} label={t('the measurement: drag the line marked 1', 'اندازه‌گیری: خطِ شمارهٔ ۱ را بکشید')} onmove={(w) => setH(w, viewM)} step={0.1} />
 			<!-- above the handles, so that no crossing hides under one -->
 			{#each crossM as c, i (i)}
 				<circle cx={viewM.X(c[0])} cy={viewM.Y(c[1])} r="4.2" class="cross" />
@@ -193,15 +193,15 @@
 		<p>
 			{#if isFa()}
 				{#if Math.abs(valueW) < 1e-9}
-					پیکان در امتداد خط‌ها می‌رود و هیچ‌کدام را قطع نمی‌کند: اندازه‌گیری عدد <TeX tex={'0'} /> را نشان می‌دهد.
+					پیکان در امتداد خط‌ها خوابیده و از هیچ‌کدام رد نمی‌شود: اندازه‌اش <TeX tex={'0'} /> است.
 				{:else if nCross === 0}
-					پیکان پیش از رسیدن به خط بعدی تمام می‌شود: اندازه‌گیری فقط <TeX tex={tfmt(valueW)} /> را نشان می‌دهد.
+					پیکان به خط بعدی نمی‌رسد: اندازه‌اش فقط <TeX tex={tfmt(valueW)} /> است.
 				{:else}
-					پیکان <strong class="g">{num(nCross)}</strong> خط را در جهتِ {valueW > 0 ? 'بالا رفتنِ' : 'پایین آمدنِ'} شماره‌ها قطع می‌کند، و
-					اندازه‌گیری عدد <TeX tex={tfmt(valueW)} /> را نشان می‌دهد.
+					پیکان از <strong class="g">{num(nCross)}</strong> خط رد می‌شود، رو به شماره‌های {valueW > 0 ? 'بیشتر' : 'کمتر'}، و اندازه‌اش
+					<TeX tex={tfmt(valueW)} /> است.
 				{/if}
-				دستگیرهٔ آبیِ کوچک را (روی خطی که شمارهٔ ۱ دارد) بکشید تا اندازه‌گیری عوض شود: اگر آن را <em>بیرون</em> بکشید خط‌ها از هم دور
-				می‌شوند و اندازه‌گیری <em>کوچک‌تر</em> می‌شود.
+				دستگیرهٔ آبیِ کوچک را (روی خطِ شمارهٔ ۱) بکشید تا خودِ اندازه‌گیری عوض شود: اگر آن را از مبدأ <em>دور</em> کنید، خط‌ها از هم فاصله
+				می‌گیرند و هم‌بردار <em>کوچک‌تر</em> می‌شود.
 			{:else}
 				{#if Math.abs(valueW) < 1e-9}
 					The arrow runs along the lines and crosses none of them: the measurement reads <TeX tex={'0'} />.
@@ -219,8 +219,8 @@
 	</div>
 	<Controls>
 		<Button variant="subtle" onclick={() => ((h = [0.8, 0.4]), (v = V0))}>{t('Reset', 'از نو')}</Button>
-		<Button variant="subtle" onclick={() => (h = [h[0] / 2, h[1] / 2])}>{t('Double φ (lines twice as dense)', 'دو برابر کردن φ (خط‌ها دو برابر فشرده‌تر)')}</Button>
-		<Button variant="subtle" onclick={layV}>{t('Lay v along the lines', 'خواباندن v در امتداد خط‌ها')}</Button>
+		<Button variant="subtle" onclick={() => (h = [h[0] / 2, h[1] / 2])}>{t('Double φ (lines twice as dense)', 'φ را دو برابر کن (خط‌ها دو برابر فشرده‌تر)')}</Button>
+		<Button variant="subtle" onclick={layV}>{t('Lay v along the lines', 'v را در امتداد خط‌ها بخوابان')}</Button>
 	</Controls>
 {:else}
 	<div class="pb" bind:clientWidth={cw}>
@@ -230,7 +230,7 @@
 			</div>
 			<Svg viewBox="0 0 {viewP.w} {viewP.h}" maxHeight={330} bind:svg={svgV} label={t(
 					'The space V, with a draggable violet vector v and the level lines of the pulled-back measurement A-transpose phi.',
-					'فضای V، با بردار بنفشِ کشیدنیِ v و خط‌های ترازِ اندازه‌گیریِ پس‌کشیده، ترانهادهٔ A روی φ.'
+					'فضای V، با بردار بنفشِ v که می‌شود آن را کشید، و خط‌های ترازِ اندازه‌گیریِ پس‌کشیده، یعنی اثرِ ترانهادهٔ A روی φ.'
 				)}>
 				{@render gridLines(gridP)}
 				{@render stackLines(viewP, stackV)}
@@ -253,13 +253,13 @@
 			</div>
 			<Svg viewBox="0 0 {viewP.w} {viewP.h}" maxHeight={330} bind:svg={svgW} label={t(
 					'The space W, with the image A v of the vector and the level lines of the measurement phi, whose spacing and direction can be dragged.',
-					'فضای W، با نگارهٔ بردار، یعنی \u2066A v\u2069، و خط‌های ترازِ اندازه‌گیریِ φ که فاصله و جهتشان را می‌توان با کشیدن عوض کرد.'
+					'فضای W، با نگارهٔ بردار، یعنی \u2066A v\u2069، و خط‌های ترازِ اندازه‌گیریِ φ که فاصله و جهتشان با کشیدن عوض می‌شود.'
 				)}>
 				{@render gridLines(gridP)}
 				{@render stackLines(viewP, stackW)}
 				<Arrow view={viewP} to={Av} color={C.violet} width={2.8} head={11} />
 				<circle cx={viewP.X(0)} cy={viewP.Y(0)} r="3" class="origin" />
-				<Handle view={viewP} svg={svgW} pos={h} color={C.blue} r={6} step={0.1} label={t('the measurement phi: drag the line marked 1', 'اندازه‌گیری φ: خطی را که با ۱ نشان شده بکشید')} onmove={(w) => setH(w, viewP)} />
+				<Handle view={viewP} svg={svgW} pos={h} color={C.blue} r={6} step={0.1} label={t('the measurement phi: drag the line marked 1', 'اندازه‌گیریِ φ: خطِ شمارهٔ ۱ را بکشید')} onmove={(w) => setH(w, viewP)} />
 				{#each crossW as c, i (i)}
 					<circle cx={viewP.X(c[0])} cy={viewP.Y(c[1])} r="3.8" class="cross" />
 				{/each}
@@ -278,15 +278,15 @@
 		</div>
 		<p>
 			{#if isFa()}
-				عدد در هر دو طرف یکی است: اندازه گرفتنِ <TeX tex={'A\\mathbf v'} /> با <TeX tex={'\\varphi'} /> همان اندازه گرفتنِ
-				<TeX tex={'\\mathbf v'} /> با اندازه‌گیریِ پس‌کشیدهٔ <TeX tex={'A^{\\mathsf T}\\varphi'} /> است. خط‌های آن در
-				<TeX tex={'V'} /> درست همان نقطه‌هایی‌اند که <TeX tex={'A'} /> روی خط‌های <TeX tex={'W'} /> می‌برد.
+				عدد در هر دو طرف یکی است: چه <TeX tex={'A\\mathbf v'} /> را با <TeX tex={'\\varphi'} /> اندازه بگیرید، چه
+				<TeX tex={'\\mathbf v'} /> را با اندازه‌گیریِ پس‌کشیدهٔ <TeX tex={'A^{\\mathsf T}\\varphi'} />. خط‌های این یکی در
+				<TeX tex={'V'} /> همان نقطه‌هایی‌اند که <TeX tex={'A'} /> روی خط‌های <TeX tex={'W'} /> می‌نشاند.
 				{#if len(pull) < 1e-9}<strong class="r">اینجا <TeX tex={'A^{\\mathsf T}\\varphi = 0'} />:</strong>
-					<TeX tex={'\\varphi'} /> روی هر چه <TeX tex={'A'} /> به آن می‌رسد صفر است، پس در <TeX tex={'V'} /> چیزی برای اندازه گرفتن
-					نمی‌ماند.{/if}
+					<TeX tex={'\\varphi'} /> روی هر چیزی که <TeX tex={'A'} /> به آن می‌رسد صفر است، پس در <TeX tex={'V'} /> چیزی برای اندازه
+					گرفتن نمی‌ماند.{/if}
 			{:else}
 				Same number on both sides: measuring <TeX tex={'A\\mathbf v'} /> with <TeX tex={'\\varphi'} /> is the same as measuring
-				<TeX tex={'\\mathbf v'} /> with the pulled-back <TeX tex={'A^{\\mathsf T}\\varphi'} />. Its lines in <TeX tex={'V'} /> are exactly the
+				<TeX tex={'\\mathbf v'} /> with the pulled-back <TeX tex={'A^{\\mathsf T}\\varphi'} />. Its lines in <TeX tex={'V'} /> are the
 				points that <TeX tex={'A'} /> sends onto the lines in <TeX tex={'W'} />.
 				{#if len(pull) < 1e-9}<strong class="r">Here <TeX tex={'A^{\\mathsf T}\\varphi = 0'} />:</strong> <TeX tex={'\\varphi'} />
 					vanishes on everything <TeX tex={'A'} /> can reach, so nothing is left to measure in <TeX tex={'V'} />.{/if}
@@ -300,7 +300,7 @@
 			options={(Object.keys(maps) as MapKey[]).map((k) => ({ value: k, label: maps[k].label }))}
 		/>
 		{#if mapKey === 'flatten'}
-			<Button variant="subtle" onclick={() => (h = [0.8, -0.4])}>{t('Make φ vanish on the image', 'صفر کردن φ روی نگاره')}</Button>
+			<Button variant="subtle" onclick={() => (h = [0.8, -0.4])}>{t('Make φ vanish on the image', 'φ را روی نگاره صفر کن')}</Button>
 		{/if}
 	</Controls>
 {/if}

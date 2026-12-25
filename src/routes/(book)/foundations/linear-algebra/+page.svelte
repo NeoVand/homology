@@ -130,38 +130,41 @@
 <p>
 	If you played for a minute, you probably discovered two facts. The <em>order</em> of presses does not matter: in the end each light
 	has simply been switched some number of times. And pressing the same button twice does nothing at all: the light and its neighbours
-	flip, then flip back. Some boards also start to feel suspicious. Is every arrangement of lights solvable? When one is, how many
-	different solutions does it have? And if one is <em>not</em>, how could you ever prove it, short of trying all
-	\(2^{25} = 33{,}554{,}432\) possible sets of presses?
+	flip, then flip back. Every puzzle in the figure can be solved, because we made it by pressing buttons. But suppose a mischievous
+	friend simply switches on some lights by hand. Can every arrangement be switched off? When one can, in how many different ways? And
+	when one <em>cannot</em>, how could you ever be sure, short of trying all \(2^{25} = 33{,}554{,}432\) possible sets of presses?
 </p>
 
 <p>
-	The answers turn out to be startlingly crisp. Exactly a quarter of all boards can be solved. Every solvable board has exactly
-	four solutions. And two parity tests, each checkable in ten seconds, tell the solvable boards from the rest. All three answers
-	come from one tool, <strong>linear algebra</strong>, the mathematics of things that can be added together and scaled. Engineers,
-	statisticians and physicists use it every day, and for this book it is the engine room: almost every computation in homology is
-	a computation in linear algebra.
+	The answers are surprisingly sharp. On the \(5 \times 5\) board, exactly a quarter of all arrangements can be switched off, and each
+	of those in exactly four ways. Two quick tests, in which you only count lights, tell the good arrangements from the hopeless ones.
+	All of this comes from one tool, <strong>linear algebra</strong>, the mathematics of things that can be added together and scaled.
+	Engineers, statisticians and physicists use it every day, and so will we: almost every computation in homology is a computation in
+	linear algebra. You have used a piece of it already. The row and column moves that named a group in the last chapter belong here.
 </p>
 
 <p>
-	Kaplansky was owning up for himself and his friend Paul Halmos, whose 1942 book <em>Finite-Dimensional Vector Spaces</em> is the
-	classic of the coordinate-free style <Cite k="kaplansky1991" loc="p. 88" />. The confession describes the two halves of the
-	subject. One half is pictures and ideas: arrows, grids, shadows, things crushed and things reached. The other half is tables of
-	numbers, pushed around by rules until they give up their secrets. Each idea below gets its picture first; then we close the
-	office door and compute.
+	The epigraph is a confession by Irving Kaplansky, speaking for himself and for his friend Paul Halmos, whose 1942 book
+	<em>Finite-Dimensional Vector Spaces</em> is the classic of the coordinate-free style <Cite k="kaplansky1991" loc="p. 88" />. It
+	describes the two halves of the subject. One half is pictures and ideas: arrows, grids, shadows, things crushed and things reached.
+	The other half is tables of numbers, pushed around by rules until they give up their secrets. Each idea below gets its picture
+	first; then we close the office door and compute.
 </p>
 
 <Ahead>
 	<p>
-		Homology is computed with linear algebra. In <Ref to="homology/chains" /> a shape becomes a list of <em>boundary matrices</em>
-		\(\partial_k\), and in <Ref to="homology/homology-groups" /> its number of \(k\)-dimensional holes turns out to be
+		Homology is computed with linear algebra. In <Ref to="homology/chains" /> a shape becomes a list of tables of numbers, its
+		<em>boundary matrices</em> \(\partial_k\), and in <Ref to="homology/homology-groups" /> its number of \(k\)-dimensional holes comes
+		out as
 		\[ b_k \;=\; n_k - \rank \partial_k - \rank \partial_{k+1}, \]
-		a count of building blocks minus two <em>ranks</em>. By the end of this chapter you will know what every symbol in that formula
-		means, why the formula is true, and how to compute it by hand; <Ref to="homology/computing" /> lets a machine do it. The second
-		half of the chapter, on <em>duality</em>, prepares for cohomology: in <Ref to="cohomology/cohomology-groups" /> the coboundary map
-		is literally the <em>transpose</em> \(\partial^{\mathsf T}\) of the boundary matrix, and the parity tests of Lights Out are
-		prototypes of cohomology classes. Finally, the <em>Smith normal form</em> at the end of the chapter is how
-		<Ref to="homology/computing" /> detects torsion, such as the \(\Z/2\) hidden inside the Klein bottle.
+		where \(n_k\) counts the shape’s \(k\)-dimensional building blocks and the two <em>ranks</em> are numbers read off the matrices.
+		This chapter explains what a rank is, why ranks are the right thing to subtract, and how to find one by hand.
+	</p>
+	<p>
+		It is the longest chapter of the book, and you need not swallow it whole. If you are impatient for shapes, read as far as the
+		solution of Lights Out and go on to Part II. The two sections after it can wait: <em>duality</em>, which turns measurements into
+		vectors, until cohomology needs it in <Ref to="cohomology/cochains" /> and <Ref to="cohomology/cohomology-groups" />, and the
+		<em>Smith normal form</em>, which finds torsion such as the \(\Z/2\) of the Klein bottle, until <Ref to="homology/computing" />.
 	</p>
 </Ahead>
 
@@ -170,8 +173,8 @@
 <h2 id="vectors">Vectors: arrows, lists and switches</h2>
 
 <p>
-	The word <em>vector</em> has three everyday meanings in mathematics: an arrow, a list of numbers and, less obviously, a row of
-	switches. They look different, and the first job of this chapter is to convince you that they are one idea.
+	A <em>vector</em> can be an arrow, a list of numbers or, more surprisingly, a row of switches. The three look quite different, and
+	the first job of this chapter is to convince you that they are one idea.
 </p>
 
 <p>
@@ -221,7 +224,7 @@
 
 <p>
 	Arrows are not the only things that can be added and scaled. Polynomials can: \((x^2 + 1) + (3x - 1) = x^2 + 3x\). So can sound
-	waves, temperature maps and, as we will see in a moment, sets of edges in a network. Rather than develop a separate theory for each,
+	waves, temperature maps and, as we will see, sets of edges in a network. Rather than develop a separate theory for each,
 	mathematicians list the rules that adding and scaling always obey, and call anything that obeys them a <em>vector space</em>. Every
 	theorem proved from the rules then applies to all of these examples at once.
 </p>
@@ -242,8 +245,8 @@
 
 <p>
 	The rational numbers \(\Q\) (fractions) and the real numbers \(\R\) are fields. The integers \(\Z\) are <em>not</em> a field: the
-	number \(2\) has no reciprocal among the integers, because \(\tfrac12\) is not a whole number. Keep that failure in mind. It returns
-	at the end of the chapter, where it is responsible for torsion.
+	number \(2\) has no reciprocal among the integers, because \(\tfrac12\) is not a whole number. Keep that failure in mind. It
+	returns in the last section of the chapter, where it is responsible for torsion.
 </p>
 
 <Definition id="def-vector-space" title="Vector space">
@@ -277,54 +280,60 @@
 <p>
 	Now for a field you may not have met. In <Ref to="foundations/groups" /> you saw
 	<Term t="integers-mod-n">clock arithmetic</Term> with two hours,
-	\(\Z/2 = \set{0, 1}\) (read “Z mod 2”), in which \(1 + 1 = 0\). Think “odd plus odd is even”. Multiplication is the obvious one: \(0 \cdot 0 =
-	0 \cdot 1 = 0\) and \(1 \cdot 1 = 1\). This tiny number system is a field, because its only nonzero number is \(1\), whose
-	reciprocal is \(1\) itself. So it is a perfectly good choice of scalars. Many books write it \(\F_2\), read “F-two”, the F standing
-	for field; in this book we write \(\Z/2\).
+	\(\Z/2 = \set{0, 1}\) (read “Z mod 2”), in which \(1 + 1 = 0\). Think “odd plus odd is even”. Multiplication holds no surprises:
+	\(0 \cdot 0 = 0 \cdot 1 = 0\) and \(1 \cdot 1 = 1\). This tiny number system is a field, because its only nonzero number is \(1\),
+	whose reciprocal is \(1\) itself. So it is a perfectly good choice of scalars. Many books write it \(\F_2\), read “F-two”, the F
+	standing for field; in this book we write \(\Z/2\).
+</p>
+
+<p>
+	The same works on every clock with a prime number of hours. In \(\Z/5\), for example, \(2 \cdot 3 = 6 = 1\), so \(2\) and \(3\) are
+	each other’s reciprocals, and \(4 \cdot 4 = 16 = 1\), so \(4\) is its own. On a 6-hour clock it fails: there \(2 \cdot 3 = 0\), and
+	if \(2\) had a reciprocal, multiplying by it would give \(3 = 0\). In this chapter the clock with two hours is all we need.
 </p>
 
 <p>
 	A vector over \(\Z/2\) is a list of 0s and 1s, such as \((1,0,1,1,0,0)\). Picture it as a row of six switches, or as the set of
 	positions that are switched on: label the positions \(a, b, c, d, e, f\), and this vector is the set \(\set{a, c, d}\). Adding two
-	such vectors entry by entry, with \(1 + 1 = 0\), switches on exactly the positions that are on in one vector or the other
-	<em>but not in both</em>. For sets this operation has a name: the <dfn>symmetric difference</dfn>.
+	such vectors entry by entry, with \(1 + 1 = 0\), switches on the positions that are on in one vector or the other <em>but not in
+	both</em>. For sets this operation has a name: the <dfn>symmetric difference</dfn>.
 </p>
 
 <Figure num="1.5.3" title="Vectors over ℤ/2 are rows of switches" hint="Click the switches">
 	<SwitchAdder />
 	{#snippet caption()}
-		Adding over \(\Z/2\). A switch is on in \(\mathbf u + \mathbf v\) when it is on in exactly one of the two; where both are on they
-		cancel, since \(1 + 1 = 0\). Press <em>Make v equal to u</em>: every vector is its own negative, \(\mathbf v + \mathbf v =
-		\mathbf 0\).
+		Adding over \(\Z/2\). A switch is on in \(\mathbf u + \mathbf v\) when it is on in one of the two but not in the other; where both
+		are on they cancel, since \(1 + 1 = 0\). Press <em>Make v equal to u</em>: every vector is its own negative, \(\mathbf v + \mathbf v
+		= \mathbf 0\).
 	{/snippet}
 </Figure>
 
 <p>
 	Two features of \(\Z/2\) are worth savouring. First, \(\mathbf v + \mathbf v = \mathbf 0\) for every vector, so
 	\(-\mathbf v = \mathbf v\): there are no minus signs, ever. Second, there are only finitely many vectors. Each of the \(n\) entries
-	is 0 or 1, so the space \((\Z/2)^n\) of lists of \(n\) bits has exactly \(2^n\) elements.
+	is a <em>bit</em>, 0 or 1, so the space \((\Z/2)^n\) of lists of \(n\) bits has exactly \(2^n\) elements.
 </p>
 
 <p>
 	Both features are visible in Lights Out. A board is a list of 25 bits (on or off), so the boards form the vector space
 	\((\Z/2)^{25}\). A <em>plan of presses</em>, saying which buttons to press, is also a list of 25 bits, because the order of presses
-	does not matter and pressing a button twice is the same as not pressing it, exactly as \(1 + 1 = 0\). Lights Out lives entirely in
+	does not matter and pressing a button twice is the same as not pressing it: once more \(1 + 1 = 0\). The whole game is played over
 	\(\Z/2\).
 </p>
 
 <Intuition title="Why homology cares about switches">
 	<p>
-		In <Ref to="homology/chains" /> a <em>chain</em> on a shape will be a set of its edges, or of its triangles, added exactly like the
-		switches above: two copies of the same edge cancel. Working over \(\Z/2\) lets us ignore which way the edges point, and it is how
-		homology is first computed in this book.
+		In <Ref to="homology/chains" /> a <em>chain</em> on a shape will be a set of its edges, or of its triangles, and chains add just
+		like the switches above: two copies of the same edge cancel. Over \(\Z/2\) we can ignore which way the edges point, so that is how
+		this book first computes homology.
 	</p>
 </Intuition>
 
 <Warning>
 	<p>
 		Over \(\Z/2\) you cannot draw vectors as arrows, and words like “positive”, “length” or “angle” mean nothing. That is fine: the
-		definition of a vector space never mentions arrows. Pictures are servants, not masters. We will use arrows in the plane to build
-		intuition, and then check that the reasoning used nothing but the rules.
+		definition of a vector space never mentions arrows. We will use arrows in the plane to see what is going on, and then check that the
+		reasoning used nothing but the rules.
 	</p>
 </Warning>
 
@@ -332,7 +341,7 @@
 
 <h2 id="span-and-basis">Span, independence, basis, dimension</h2>
 
-<p>Given a few vectors, what can you build from them? That question organises the next four definitions.</p>
+<p>Given a few vectors, what can you build from them? The next four definitions all grow out of that question.</p>
 
 <Definition id="def-span" title="Span">
 	<p>
@@ -346,10 +355,13 @@
 	Two pieces of notation appear here. In this <Term t="set-builder-notation">set-builder notation</Term> the vertical bar is read
 	“such that”: the span is the set of all sums such that the \(a_i\) are scalars. And \(\sum_i a_i\mathbf v_i\), with a capital
 	sigma, is shorthand for the sum \(a_1\mathbf v_1 + \dots + a_k\mathbf v_k\): “add up \(a_i\mathbf v_i\) over all values of \(i\)”.
-	The span of a single nonzero vector \(\mathbf v\) consists of its multiples \(c\,\mathbf v\): a line through the origin. The span of
-	two vectors pointing along different lines is the whole plane, because any point can be reached by going some distance along one
-	and then some distance along the other. But if the second vector lies on the line of the first, it adds nothing new, and the span
-	is still only a line.
+</p>
+
+<p>
+	What do spans look like? A single nonzero vector \(\mathbf v\) spans the set of its multiples \(c\,\mathbf v\), which is a line
+	through the origin. Two vectors of the plane that point along different lines span the whole plane, because any point can be reached
+	by going some distance along one and then some distance along the other. But if the second vector lies on the line of the first, it
+	adds nothing new, and the span is still only a line.
 </p>
 
 <Figure num="1.5.4" title="Three spans">
@@ -371,9 +383,9 @@
 </p>
 
 <p>
-	The third panel shows waste: \(\mathbf w\) is redundant. Redundancy has a precise form. There, \(\mathbf w = -\tfrac34\mathbf
-	v\), so \(\tfrac34\mathbf v + \mathbf w = \mathbf 0\): a combination of the vectors whose coefficients are <em>not all zero</em>
-	produces the zero vector.
+	The third panel of the figure shows waste: \(\mathbf w\) is redundant. We can say precisely what that means. There,
+	\(\mathbf w = -\tfrac34\mathbf v\), so \(\tfrac34\mathbf v + \mathbf w = \mathbf 0\): a combination of the vectors whose
+	coefficients are <em>not all zero</em> produces the zero vector.
 </p>
 
 <Definition id="def-independence" title="Linear independence">
@@ -386,16 +398,16 @@
 
 <p>
 	Dependent vectors always contain a redundant one. If \(a_1\mathbf v_1 + \dots + a_k\mathbf v_k = \mathbf 0\) with, say,
-	\(a_j \neq 0\), move \(a_j\mathbf v_j\) to the other side and divide by \(a_j\) (division, the field property, at work): this writes
-	\(\mathbf v_j\) as a combination of the others. For example, \((1,0)\) and \((0,1)\) are independent, while \((1,2)\) and \((2,4)\)
-	are dependent, because \(2\,(1,2) - (2,4) = (0,0)\).
+	\(a_j \neq 0\), move \(a_j\mathbf v_j\) to the other side and divide by \(a_j\) (this is where we need a field): now \(\mathbf v_j\)
+	is written as a combination of the others. For example, \((1,0)\) and \((0,1)\) are independent, while \((1,2)\) and \((2,4)\) are
+	dependent, because \(2\,(1,2) - (2,4) = (0,0)\).
 </p>
 
 <p>
 	Over \(\Z/2\), the three vectors \((1,1,0)\), \((0,1,1)\) and \((1,0,1)\) are dependent: their sum is \((0,0,0)\), because each
-	position is switched on exactly twice. Remember this little dependency. If the three positions are the corners of a triangle, and
-	each vector is an edge (recorded as the set of its two endpoints), the dependency says that the three edges together close up into a
-	loop: every corner is touched twice. Loops in this sense are what homology counts.
+	position is switched on twice. Remember this little dependency. If the three positions are the corners of a triangle, and each
+	vector is an edge (recorded as the set of its two endpoints), the dependency says that the three edges together close up into a loop:
+	every corner is touched twice. Loops in this sense are what homology counts.
 </p>
 
 <Definition id="def-basis" title="Basis and dimension">
@@ -409,19 +421,24 @@
 	Two facts make this definition work. First, given a basis \(\mathbf v_1, \dots, \mathbf v_n\), every vector can be written as
 	\(a_1\mathbf v_1 + \dots + a_n\mathbf v_n\) in exactly <em>one</em> way. There is at least one way, because a basis spans; and if
 	there were two different ways, subtracting one from the other would give a combination equal to \(\mathbf 0\) with coefficients not
-	all zero, which independence forbids. The numbers \(a_1, \dots, a_n\) are the <dfn>coordinates</dfn> of the vector in that basis.
+	all zero, which independence forbids. So this is the notion you met in <Ref to="foundations/abelian-groups" />, where “in exactly
+	one way” was the definition. The numbers \(a_1, \dots, a_n\) are the <dfn>coordinates</dfn> of the vector in that basis.
+</p>
+
+<p>
 	Second, every basis of a given space has the same number of vectors. This is a genuine theorem, which we shall use without proof:
 	an independent list is never longer than a spanning list, a fact often proved by an <em>exchange lemma</em> that swaps the vectors
 	of one list into the other one at a time <Cite k="axler2024" loc="2.22 and 2.34" />. It also shows that in a space of dimension
-	\(n\), any \(n + 1\) vectors are dependent. So “the dimension” is well defined: it counts the <em>degrees of freedom</em>, the number of independent numbers you
-	need to pin down a vector.
+	\(n\), any \(n + 1\) vectors are dependent. So the dimension is a property of the space, not of the basis we happened to choose. It
+	counts the <em>degrees of freedom</em>: how many numbers you must be told, each free to be anything, before a vector is pinned down.
 </p>
 
 <p>
 	The <dfn>standard basis</dfn> of \(\R^2\) is \(\mathbf e_1 = (1,0)\), \(\mathbf e_2 = (0,1)\), and in general \(\dim \R^n = n\). A
 	line through the origin has dimension 1, a plane through the origin dimension 2, and the space \(\set{\mathbf 0}\) dimension 0: its
-	basis is the empty list, since the sum of no vectors at all is counted as \(\mathbf 0\). Over \(\Z/2\), \(\dim (\Z/2)^n = n\), with a basis made of the lists that contain a single 1. A subspace
-	of dimension \(d\) over \(\Z/2\) contains exactly \(2^d\) vectors, one for each choice of its \(d\) coordinates.
+	basis is the empty list, since the sum of no vectors at all is counted as \(\mathbf 0\). Over \(\Z/2\), too, \(\dim (\Z/2)^n = n\):
+	the lists that contain a single 1 form a basis. And a subspace of dimension \(d\) over \(\Z/2\) contains exactly \(2^d\) vectors,
+	one for each choice of its \(d\) coordinates.
 </p>
 
 <Question>
@@ -436,7 +453,7 @@
 		In <Ref to="foundations/abelian-groups" /> you met bases and rank for free abelian groups such as \(\Z^n\). Vector spaces are the
 		friendly version of that story: over a field, every independent list can be extended to a basis. Over \(\Z\) this fails. The
 		subgroup \(2\Z\) of even numbers has the basis \(\set{2}\), yet \(\set{2}\) cannot be extended to a basis of \(\Z\), whose only
-		bases are \(\set{1}\) and \(\set{-1}\). The last section of this chapter measures exactly this gap.
+		bases are \(\set{1}\) and \(\set{-1}\). The last section of this chapter measures this gap.
 	</p>
 </Remark>
 
@@ -447,9 +464,10 @@
 <p>
 	A vector space on its own just sits there. The action is in the functions between spaces, and the ones that matter here are
 	those that respect adding and scaling. Picture the plane covered by a square grid, and imagine moving every point of the plane
-	somewhere else. Most ways of doing this crumple the grid. The
-	<em>linear</em> ones keep it a grid: lines stay straight, parallel lines stay parallel, evenly spaced lines stay evenly spaced, and
-	the origin stays where it is. Such a map may rotate, stretch, shear, reflect or even flatten the plane, but it never bends anything.
+	somewhere else. Most ways of doing this crumple the grid. The <em>linear</em> ones keep it a grid: lines stay straight, parallel
+	lines stay parallel, evenly spaced lines stay evenly spaced, and the origin stays where it is. Such a map may rotate, stretch, shear
+	or reflect the plane, but it never bends anything. It may even flatten the plane onto a line. Then some lines of the grid are
+	squashed to points, and that will turn out to be the interesting case.
 </p>
 
 <Definition id="def-linear-map" title="Linear map">
@@ -485,7 +503,7 @@
 		its columns. Try <em>Flatten</em>, or drag one arrow onto the line of the other. The plane collapses onto the
 		<span class="tx-teal">teal line</span> (the image), while the <span class="tx-gold">gold line</span> (the kernel) is crushed to the
 		origin. The determinant is the area of the violet parallelogram, the image of the unit square, counted negative when the map flips
-		the plane over (the parallelogram then turns rose); it is \(0\) exactly when the plane is flattened.
+		the plane over (the parallelogram then turns rose). When the plane is flattened, the area is \(0\).
 	{/snippet}
 </Figure>
 
@@ -523,37 +541,43 @@
 	the parallelogram spanned by the two columns. Its area, with a sign attached, is the <dfn>determinant</dfn>
 	\[ \det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc. \]
 	Every region’s area is multiplied by \(\abs{\det A}\). The sign is negative when the map flips the plane over, like a mirror. And
-	\(\det A = 0\) exactly when the parallelogram is squashed flat, which happens exactly when the two columns lie on one line, that is,
-	when they are linearly dependent. (Square matrices of every size have a determinant, which measures volumes in the same way. Its
-	formula grows longer with the size, and we shall simply quote the few larger determinants we need.)
+	the determinant is \(0\) when the parallelogram is squashed flat, which happens if the two columns lie on one line, that is, if they
+	are linearly dependent, and not otherwise.
 </p>
 
 <p>
-	Volumes lead to one of the oldest open questions about matrices. Fill a square table with \(+1\)s and \(-1\)s: how far from \(0\) can
-	its determinant be? Think of the rows as the edges of a box. A box with edges of given lengths has the largest volume when its edges
-	are perpendicular, and two rows are perpendicular when their dot product is \(0\). For \(2\times2\) tables the best is
-	\(\begin{pmatrix} 1 & 1 \\ 1 & -1\end{pmatrix}\), whose rows have dot product \(1 - 1 = 0\) and whose determinant is \(-2\): an
-	area of \(2\).
-	Jacques Hadamard proved in 1893 that an \(n\times n\) table of \(\pm1\)s has \(\abs{\det}\le n^{n/2}\), with equality exactly
-	when every two rows are perpendicular <Cite k="hadamard1893" />. Tables like that are now called <dfn>Hadamard matrices</dfn>, and
-	they are used to build error-correcting codes.
+	Why \(ad - bc\)? Take four positive entries with \(ad > bc\). Draw the parallelogram, with corners \((0,0)\), \((a,c)\),
+	\((a+b,\,c+d)\) and \((b,d)\), inside an upright box of width \(a + b\) and height \(c + d\), and cut away the rest of the box. Off
+	come two triangles that together make a rectangle of area \(ac\), two more that make one of area \(bd\), and two rectangles of area
+	\(bc\). What remains is \((a+b)(c+d) - ac - bd - 2bc = ad - bc\). (Square matrices of every size have a determinant, which measures
+	volumes in the same way. Its formula grows longer with the size, and we shall simply quote the few larger determinants we need.)
+</p>
+
+<p>
+	Next comes a side trip, which you may skip. Volumes lead to one of the oldest open questions about matrices. Fill a square table with
+	\(+1\)s and \(-1\)s: how far from \(0\) can its determinant be? Think of the rows as the edges of a box. A box with edges of given
+	lengths has the largest volume when its edges are perpendicular, and two rows are perpendicular when their dot product is \(0\). For
+	\(2\times2\) tables the best is \(\begin{pmatrix} 1 & 1 \\ 1 & -1\end{pmatrix}\), whose rows have dot product \(1 - 1 = 0\) and whose
+	determinant is \(-2\): an area of \(2\). Jacques Hadamard proved in 1893 that an \(n\times n\) table of \(\pm1\)s has
+	\(\abs{\det}\le n^{n/2}\), with equality if and only if every two rows are perpendicular <Cite k="hadamard1893" />. Tables like that
+	are now called <dfn>Hadamard matrices</dfn>, and they are used to build error-correcting codes.
 </p>
 
 <Conjecture k="hadamard">
 	<p>
-		Two rows of \(\pm1\)s are perpendicular exactly when they agree in half of their places, since each agreement adds \(1\) to the
-		dot product and each disagreement subtracts \(1\). The puzzle is to make every pair of rows balanced at once.
+		For two rows of \(\pm1\)s to be perpendicular, they must agree in half of their places and disagree in the other half, since each
+		agreement adds \(1\) to the dot product and each disagreement subtracts \(1\). The puzzle is to make every pair of rows balanced at
+		once.
 	</p>
 </Conjecture>
 
 <p>
-	Everything works the same way over \(\Z/2\): a matrix is a table of 0s and 1s, and the arithmetic uses \(1 + 1 = 0\). Lights Out is
-	our example. Pressing the buttons of a plan \(\mathbf x\) changes the board by the sum of the effects of the individual buttons,
-	because each light ends up switched once for each pressed button that touches it, and only the parity of that count matters. So
-	“\(\text{plan of presses} \mapsto \text{change of lights}\)” (the arrow \(\mapsto\) is read “goes to”) is a linear map
-	\((\Z/2)^{25} \to (\Z/2)^{25}\). Its matrix \(A\) is
-	\(25 \times 25\), and column \(j\) is the plus-shaped pattern of lights switched by button \(j\). The figure in the Lights Out section
-	below can show you this matrix.
+	Back to matrices and vectors. Everything works the same way over \(\Z/2\): a matrix is a table of 0s and 1s, and the arithmetic uses
+	\(1 + 1 = 0\). Lights Out is our example. Pressing the buttons of a plan \(\mathbf x\) changes the board by the sum of the effects of
+	the individual buttons, because each light ends up switched once for each pressed button that touches it, and only the parity of that
+	count matters, that is, whether it is even or odd. So “\(\text{plan of presses} \mapsto \text{change of lights}\)” (the arrow
+	\(\mapsto\) is read “goes to”) is a linear map \((\Z/2)^{25} \to (\Z/2)^{25}\). Its matrix \(A\) is \(25 \times 25\), and column \(j\)
+	is the plus-shaped pattern of lights switched by button \(j\). The figure in the Lights Out section below can show you this matrix.
 </p>
 
 <h3>Matrix multiplication is composition</h3>
@@ -561,19 +585,20 @@
 <p>
 	Apply one linear map and then another: \(\mathbf x \mapsto B\mathbf x \mapsto A(B\mathbf x)\). The result is again linear, so it has
 	a matrix, which we call the <dfn>product</dfn> \(AB\). Since the columns of a matrix are the images of the basis vectors, column \(j\)
-	of \(AB\) is \(A\) applied to column \(j\) of \(B\). Working this out entry by entry gives the familiar rule
+	of \(AB\) is \(A\) applied to column \(j\) of \(B\). Working this out entry by entry gives the rule
 	\[ (AB)_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \dots + a_{ik}b_{kj}, \]
 	row \(i\) of \(A\) times column \(j\) of \(B\). The sizes must fit: an \(m \times k\) matrix times a \(k \times n\) matrix is an
 	\(m \times n\) matrix, because the \(k\) outputs of \(B\) must be the \(k\) inputs of \(A\).
 </p>
 
 <p>
-	Notice the order. \(AB\) means “first \(B\), then \(A\)”, just like the <Term t="composition">composition</Term> \(g \circ f\) of
+	Mind the order. \(AB\) means “first \(B\), then \(A\)”, just like the <Term t="composition">composition</Term> \(g \circ f\) of
 	<Ref to="foundations/sets-and-functions" />, read “g after f”. And order matters. With the rotation \(R\) and the shear \(S\) from the
 	zoo,
 	\[ RS = \begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix} \neq \begin{pmatrix} 1 & -1 \\ 1 & 0 \end{pmatrix} = SR: \]
-	shearing and then rotating is not the same as rotating and then shearing. The matrix that does nothing, with 1s down the diagonal and
-	0s elsewhere, is the <dfn>identity matrix</dfn> \(I\).
+	shearing and then rotating is not the same as rotating and then shearing. (To check one entry: the top left entry of \(RS\) is row 1
+	of \(R\) times column 1 of \(S\), which is \(0\cdot 1 + (-1)\cdot 0 = 0\).) The matrix that does nothing, with 1s down the diagonal
+	and 0s elsewhere, is the <dfn>identity matrix</dfn> \(I\).
 </p>
 
 <h3>Same dimension, same space</h3>
@@ -583,11 +608,15 @@
 	respects adding and scaling, so the two spaces are really one space with its vectors renamed. Coordinates hand us an isomorphism
 	for free. If \(\mathbf v_1, \dots, \mathbf v_n\) is a basis of a space \(V\) over a field \(F\), the map
 	\(F^n \to V\), \((a_1, \dots, a_n) \mapsto a_1\mathbf v_1 + \dots + a_n\mathbf v_n\), is linear, and it is a bijection because
-	every vector has exactly one list of coordinates. So <strong>every vector space of dimension \(n\) is a copy of \(F^n\)</strong>.
-	Two spaces over the same field are isomorphic exactly when they have the same dimension (an isomorphism carries a basis to a
-	basis, so it cannot change the count). The polynomials \(a + bx\), the pairs \((a, b)\) and the arrows in the plane are one space
-	in three costumes. For homology this is excellent news: over a field, each homology group will be pinned down completely by a
-	single number, its dimension (<Ref to="homology/computing" />).
+	every vector has one and only one list of coordinates. So <strong>every vector space of dimension \(n\) is a copy of
+	\(F^n\)</strong>. The arrows in the plane, the pairs \((a, b)\) of real numbers and the polynomials \(a + bx\) look like three
+	different worlds, and linear algebra cannot tell them apart.
+</p>
+
+<p>
+	It follows that two spaces over the same field are isomorphic if and only if they have the same dimension. (An isomorphism carries a
+	basis to a basis, so it cannot change the count.) For homology this is excellent news: over a field, each homology group will be
+	pinned down completely by a single number, its dimension (<Ref to="homology/computing" />).
 </p>
 
 <Remark title="Looking ahead">
@@ -627,7 +656,9 @@
 	these are the same <Term t="kernel">kernel</Term> and image, now with dimensions attached.
 </p>
 
-<p>The kernel deserves several pictures, because homology will lean on all of them.</p>
+<p>
+	You also met three pictures of the kernel there. Here they are again, and now you can see them. Homology will lean on all three.
+</p>
 <ul>
 	<li>
 		<strong>What gets crushed.</strong> The kernel is everything the map squashes onto the origin: the gold line in the playground
@@ -635,19 +666,20 @@
 	</li>
 	<li>
 		<strong>Solutions of the homogeneous equation.</strong> The kernel is the set of solutions of \(A\mathbf x = \mathbf 0\), the
-		equation with nothing on the right-hand side; “homogeneous” means exactly that.
+		equation with nothing on the right-hand side; “homogeneous” means just that.
 	</li>
 	<li>
 		<strong>Quiet patterns.</strong> In Lights Out, the kernel is the set of plans of presses that change nothing at all. The
-		\(5 \times 5\) board has a few of these, and they are the reason that not every board is solvable.
+		\(5 \times 5\) board has a few of these, and because of them some arrangements cannot be switched off. (If that surprises you,
+		good. Rank–nullity will explain it in a moment.)
 	</li>
 </ul>
 
 <p>
 	The image also has a concrete description. Since \(A\mathbf x\) is a combination of the columns of \(A\), the image is the span of
-	the columns, which is why it is also called the <dfn>column space</dfn>; the rank is the number of independent columns. In Lights
-	Out, the image is the set of boards you can produce from the dark board by pressing buttons. Since pressing the same buttons again
-	undoes them, it is exactly the set of boards that can be switched off: the solvable boards.
+	the columns, which is why it is also called the <dfn>column space</dfn>. The rank says how many independent columns you can find in
+	the matrix. In Lights Out, the image is the set of boards you can produce from the dark board by pressing buttons. Pressing the same
+	buttons again undoes them, so these are also the boards that can be switched off: the solvable boards.
 </p>
 
 <Example title="Kernel and image of a flattening map">
@@ -661,16 +693,16 @@
 </Example>
 
 <p>
-	The kernel tells you exactly how much information a map destroys. If \(A\mathbf x = A\mathbf y\), then \(A(\mathbf x - \mathbf y) =
+	The kernel tells you how much information a map destroys. If \(A\mathbf x = A\mathbf y\), then \(A(\mathbf x - \mathbf y) =
 	\mathbf 0\), so \(\mathbf x - \mathbf y\) lies in the kernel. Conversely, adding a kernel vector to an input never changes the
 	output. So \(A\) is <Term t="injective">injective</Term> (different inputs give different outputs) exactly when
-	\(\ker A = \set{\mathbf 0}\), and \(A\) is <Term t="surjective">surjective</Term> (every output is reached) exactly when \(\im A\) is
-	all of \(W\).
+	\(\ker A = \set{\mathbf 0}\). And \(A\) is <Term t="surjective">surjective</Term> (every output is reached) when \(\im A\) is all of
+	\(W\).
 </p>
 
 <p>
-	Here is a picture that ties kernel and image together: a linear map from space to itself, of rank 2. It works like a shadow cast by
-	slanted sunlight. Every point slides along one fixed direction until it reaches the floor.
+	One picture ties kernel and image together. Take a linear map from space to itself, of rank 2, that works like a shadow cast by
+	slanted sunlight: every point slides along one fixed direction until it reaches the floor.
 </p>
 
 <Figure num="1.5.6" title="Crushing one dimension" hint="Play or scrub the map · drag to rotate">
@@ -685,7 +717,7 @@
 
 <p>
 	Count dimensions in the picture. Space has 3. The floor, which is the image, has 2. The line that collapses, the kernel, has 1. And
-	\(3 = 2 + 1\). That is no coincidence.
+	\(3 = 2 + 1\). It always works out like this.
 </p>
 
 <Theorem id="thm-rank-nullity" title="Rank–nullity">
@@ -707,8 +739,9 @@
 	<p>
 		Choose a basis \(\mathbf k_1, \dots, \mathbf k_p\) of the kernel, and keep adding vectors \(\mathbf v_1, \dots, \mathbf v_r\), each
 		outside the span of those already chosen, until the list spans all of \(V\). A vector outside the span keeps the list
-		independent, and an independent list in \(V\) has at most \(\dim V\) vectors, so this comes to an end, with a basis of \(V\). Then \(\dim V = p + r\), and it remains to
-		show that \(A\mathbf v_1, \dots, A\mathbf v_r\) is a basis of the image, so that \(\rank A = r\).
+		independent, and an independent list in \(V\) has at most \(\dim V\) vectors, so this comes to an end, with a basis of \(V\). Then
+		\(\dim V = p + r\), and it remains to show that \(A\mathbf v_1, \dots, A\mathbf v_r\) is a basis of the image, so that
+		\(\rank A = r\).
 	</p>
 	<p>
 		<em>They span the image.</em> Any input can be written \(\mathbf x = \sum_i a_i \mathbf k_i + \sum_j b_j \mathbf v_j\), and \(A\)
@@ -724,15 +757,16 @@
 		Three classic slips. (1) Rank and nullity add up to the dimension of the <em>domain</em>, not of the codomain: for a \(3 \times
 		5\) matrix, \(5 = \rank + \operatorname{nullity}\). (2) The kernel is never empty; it always contains \(\mathbf 0\). A “trivial
 		kernel” means \(\ker A = \set{\mathbf 0}\). (3) The kernel lives in the domain and the image in the codomain, so in general the two
-		cannot even be compared.
+		cannot even be compared. (Homology will compare the image of <em>one</em> map with the kernel of the <em>next</em>. As in the exact
+		sequences of <Ref to="foundations/abelian-groups" />, both of those live in the space in the middle.)
 	</p>
 </Warning>
 
 <p>
 	Rank–nullity already answers questions without any computation. A linear map \(\R^5 \to \R^3\) can never be injective: its rank is
 	at most 3, so its nullity is at least \(5 - 3 = 2\). A linear map \(\R^3 \to \R^5\) can never be surjective: its rank is at most 3,
-	short of 5. And a map from a finite-dimensional space to itself is injective exactly when it is surjective, since nullity 0 means
-	rank equal to the full dimension.
+	short of 5. And a map from a finite-dimensional space to itself is injective if and only if it is surjective, since nullity 0 means
+	that the rank is the full dimension.
 </p>
 
 <!-- ───────────────────────────────────────────────────────────────────── -->
@@ -741,19 +775,23 @@
 
 <p>
 	So far we have found kernels by staring. That works for \(2 \times 2\) matrices and fails long before \(25 \times 25\). We need a
-	mechanical procedure that computes ranks, kernels and images of any matrix, over any field. It is called <dfn>row reduction</dfn>, or
-	Gaussian elimination, and it is the same elimination you may have used at school to solve two equations in two unknowns.
+	recipe that finds the rank, the kernel and the image of any matrix, over any field, without a single clever idea. There is one. It is
+	called <dfn>row reduction</dfn>, or Gaussian elimination, and it is the elimination you may have used at school to solve two
+	equations in two unknowns.
 </p>
 
 <History title="The Nine Chapters" people="liu-hui">
 	<p>
-		The method is about two thousand years old. Chapter Eight of the Chinese classic <em>The Nine Chapters on the Mathematical
-		Art</em>, “Rectangular Arrays”, solves eighteen systems of equations by the same systematic elimination. Liu Hui, who lived
-		in the kingdom of Wei, finished a commentary on the book in 263; no likeness of him survives. When he could not find the
-		volume of a sphere, he said so, leaving the problem “to whoever can tell the truth”
-		<Cite k="oconnor-robertson-nine-chapters" />. Gauss did not invent the method, and called it “common” elimination himself.
-		In 1810 he devised a compact notation for eliminating in the least-squares problems of astronomy; professional human computers adopted his notation, his name stuck to the
-		method, and after the Second World War “Gaussian elimination” became the standard name for the ordinary school procedure
+		Liu Hui, who lived in the kingdom of Wei, finished a commentary on the Chinese classic <em>The Nine Chapters on the Mathematical
+		Art</em> in the year 263. No likeness of him survives, but we know that he was an honest man: when he could not find the volume of a
+		sphere, he said so, leaving the problem “to whoever can tell the truth”. Chapter Eight of the classic, “Rectangular Arrays”, solves
+		eighteen systems of equations by the same systematic elimination, which makes the method about two thousand years old
+		<Cite k="oconnor-robertson-nine-chapters" />.
+	</p>
+	<p>
+		So Gauss did not invent it, and he himself called it “common” elimination. In 1810 he devised a compact notation for the
+		eliminations needed in the least-squares problems of astronomy. Professional human computers adopted the notation, his name stuck to
+		the method, and after the Second World War “Gaussian elimination” became the standard name for the ordinary school procedure
 		<Cite k="grcar2011" />.
 	</p>
 </History>
@@ -836,9 +874,9 @@
 <Warning>
 	<p>
 		Row operations keep the kernel, but they change the column space: the reduced matrix above has a zero last row, while the original
-		columns do not lie in the plane “third entry = 0”. What survives is the <em>relationships</em> among the columns, since a relation
-		among the columns is exactly a kernel vector. That is why the pivot columns of the reduced matrix tell you <em>which</em> columns to
-		take, but you must take them from the original matrix.
+		columns do not lie in the plane “third entry = 0”. What survives is the <em>relations</em> among the columns, since a relation
+		among the columns is the same thing as a kernel vector. That is why the pivot columns of the reduced matrix tell you <em>which</em>
+		columns to take, but you must take them from the original matrix.
 	</p>
 </Warning>
 
@@ -847,7 +885,7 @@
 <p>
 	Over \(\Z/2\) the procedure is even simpler. The only nonzero number is 1, so there is never anything to divide by, and adding a row
 	is the same as subtracting it. Row reduction becomes: find a 1, swap it into place, and add its row to every other row that has a 1
-	in that column. Here is the “triangle matrix”, whose columns are the three edges of a triangle, each edge recorded by its two
+	in that column. Try it on the “triangle matrix”, whose columns are the three edges of a triangle, each edge recorded by its two
 	corners:
 	\[ \begin{aligned} \begin{pmatrix} 1 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix} &\xrightarrow{R_2 \leftarrow R_2 + R_1} \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 0 & 1 & 1 \end{pmatrix} \\[4pt] &\xrightarrow{\substack{R_1 \leftarrow R_1 + R_2 \\ R_3 \leftarrow R_3 + R_2}} \begin{pmatrix} \bdy{1} & 0 & 1 \\ 0 & \bdy{1} & 1 \\ 0 & 0 & 0 \end{pmatrix}. \end{aligned} \]
 	Rank 2. The free variable \(x_3\) gives the kernel vector \((1,1,1)\): all three edges together, the loop around the triangle. The
@@ -870,10 +908,13 @@
 	Kernels answer the question “which inputs give zero?”. Most real questions ask instead: given a target \(\mathbf b\), which inputs
 	give \(\mathbf b\)? In Lights Out, \(\mathbf b\) is the board in front of you, and you want a plan \(\mathbf x\) with
 	\(A\mathbf x = \mathbf b\). Pressing \(\mathbf x\) adds \(A\mathbf x\) to the board, and \(\mathbf b + \mathbf b = \mathbf 0\) over
-	\(\Z/2\), so the board goes dark exactly when \(A\mathbf x = \mathbf b\). Two questions: is there a solution, and if so, how many?
+	\(\Z/2\), so the board goes dark when \(A\mathbf x = \mathbf b\), and for no other plan. Two questions: is there a solution, and if
+	so, how many?
 </p>
 
-<p><strong>Existence</strong> is a matter of definitions: there is a solution exactly when \(\mathbf b\) lies in the image of \(A\).</p>
+<p>
+	<strong>Existence</strong> is a matter of definitions: there is a solution if and only if \(\mathbf b\) lies in the image of \(A\).
+</p>
 
 <p>
 	<strong>How many</strong> is answered by the kernel. Suppose \(\mathbf x_p\) is one solution, a <dfn>particular solution</dfn>. If
@@ -890,16 +931,16 @@
 	{#snippet caption()}
 		This \(A\) flattens the plane onto its image, the <span class="tx-teal">teal line</span> in the output space. Put \(\mathbf b\) on that
 		line and the solutions appear in the input space: a dashed, paler gold line parallel to the <span class="tx-gold">gold
-		kernel</span>, a coset of the kernel in the kernel’s colour. Drag
-		\(\mathbf x\) along it and \(A\mathbf x\) stays on \(\mathbf b\). Move \(\mathbf b\) off the line and there is no solution; a
-		<span class="tx-rose">rose measurement</span> appears that proves it, a hint of the duality section to come.
+		kernel</span>, a coset of the kernel in the kernel’s colour. Drag \(\mathbf x\) along it and \(A\mathbf x\) stays on \(\mathbf b\).
+		Move \(\mathbf b\) off the line and there is no solution. A <span class="tx-rose">rose line</span> appears: the certificate that we
+		shall learn to read in the section on duality.
 	{/snippet}
 </Figure>
 
 <p>
-	So over \(\R\) or \(\Q\) there are exactly three possibilities: no solution (\(\mathbf b\) is not in the image), exactly one (the
-	kernel is \(\set{\mathbf 0}\)), or infinitely many (the kernel is a line or bigger). Over \(\Z/2\) the count is finite: a kernel of
-	dimension \(d\) has \(2^d\) elements, so a solvable equation has exactly \(2^d\) solutions.
+	So over \(\R\) or \(\Q\) there are three possibilities: no solution (\(\mathbf b\) is not in the image), one (the kernel is
+	\(\set{\mathbf 0}\)), or infinitely many (the kernel is a line or bigger). Over \(\Z/2\) the count is finite: a kernel of dimension
+	\(d\) has \(2^d\) elements, so a solvable equation has exactly \(2^d\) solutions.
 </p>
 
 <p>
@@ -910,10 +951,15 @@
 
 <Example title="A small system over ℤ/2">
 	<p>
-		Solve \(x + y = 1\), \(y + z = 0\), \(x + z = 1\) over \(\Z/2\). Adding the first equation to the third gives \(y + z = 0\), the
-		same as the second equation, so one equation is redundant and \(z\) is free. Taking \(z = 0\) gives \((x,y,z) = (1,0,0)\), and
-		taking \(z = 1\) gives \((0,1,1)\). The solution set is \((1,0,0) + \set{(0,0,0),\ (1,1,1)}\), a coset of the triangle’s kernel,
-		with \(2^1 = 2\) elements, as promised.
+		Solve \(x + y = 1\), \(y + z = 0\), \(x + z = 1\) over \(\Z/2\). With the right-hand sides attached, the rows are
+		\((1\;1\;0 \mid 1)\), \((0\;1\;1 \mid 0)\) and \((1\;0\;1 \mid 1)\). Add row 1 to row 3, which becomes \((0\;1\;1 \mid 0)\), and add
+		row 2 to that: \((0\;0\;0 \mid 0)\), so one equation was redundant. Finally add row 2 to row 1, which becomes
+		\((1\;0\;1 \mid 1)\). The staircase is finished, and \(z\) is free.
+	</p>
+	<p>
+		The first two rows now say \(x = 1 + z\) and \(y = z\). Taking \(z = 0\) gives \((x,y,z) = (1,0,0)\), and taking \(z = 1\) gives
+		\((0,1,1)\). The solution set is \((1,0,0) + \set{(0,0,0),\ (1,1,1)}\), a coset of the triangle’s kernel, with \(2^1 = 2\) elements,
+		as promised.
 	</p>
 </Example>
 
@@ -922,8 +968,8 @@
 <h2 id="quotient-spaces">Quotient spaces: blurring out a subspace</h2>
 
 <p>
-	In the last figure, all the points of one dashed gold line are “the same” as far as \(A\) is concerned, since \(A\) sends them all to the
-	same \(\mathbf b\). It is natural to treat each such line as a single object. You have done this kind of thing twice already: in
+	In the last figure, all the points of one dashed gold line are “the same” as far as \(A\) is concerned, since \(A\) sends them all to
+	the same \(\mathbf b\). So let us treat each such line as a single object. You have done this kind of thing twice already: in
 	<Ref to="foundations/equivalence" /> you formed <Term t="quotient-set">quotient sets</Term> by declaring equivalent things equal, and in
 	<Ref to="foundations/abelian-groups" /> you formed <Term t="quotient-group">quotient groups</Term> \(G/H\) by collapsing a subgroup.
 	Vector spaces have quotients too, and they are where homology lives.
@@ -950,9 +996,9 @@
 	<QuotientPlane />
 	{#snippet caption()}
 		Here \(W\) is the <span class="tx-gold">gold line</span>, and each element of \(\R^2/W\) is a whole line parallel to it, like the
-		faint gold lines; \(W\) itself is the zero element. Sliding
-		\(\mathbf p\) along its line does not change its coset. Every such line crosses the horizontal axis exactly once, and adding cosets
-		adds the crossing points, at the start \(-3 + 5 = 2\): so \(\R^2/W\) is a copy of the number line, of dimension \({2 - 1 = 1}\).
+		faint gold lines; \(W\) itself is the zero element. Sliding \(\mathbf p\) along its line does not change its coset. Every such line
+		crosses the horizontal axis once, and adding cosets adds the crossing points, at the start \(-3 + 5 = 2\): so \(\R^2/W\) is a copy
+		of the number line, of dimension \({2 - 1 = 1}\).
 	{/snippet}
 </Figure>
 
@@ -962,21 +1008,20 @@
 	\[ \dim V/W = \dim V - \dim W. \]
 	To see it, extend a basis \(\mathbf w_1, \dots, \mathbf w_m\) of \(W\) to a basis of \(V\) by adding vectors
 	\(\mathbf v_1, \dots, \mathbf v_r\); then the cosets \(\mathbf v_1 + W, \dots, \mathbf v_r + W\) form a basis of \(V/W\)
-	<Cite k="axler2024" loc="3.105" />. Over
-	\(\Z/2\) you can even count: the cosets split \(V\) into pieces of \(2^{\dim W}\) vectors each, so \(V/W\) has
-	\(2^{\dim V}/2^{\dim W}\) elements. For instance, \((\Z/2)^3\) modulo \(\set{000, 111}\) has \(8/2 = 4\) elements.
+	<Cite k="axler2024" loc="3.105" />. Over \(\Z/2\) you can even count: the cosets split \(V\) into pieces of \(2^{\dim W}\) vectors
+	each, so \(V/W\) has \(2^{\dim V}/2^{\dim W}\) elements. For instance, \((\Z/2)^3\) modulo \(\set{000, 111}\) has \(8/2 = 4\)
+	elements.
 </p>
 
 <p>
 	Look back at the shadow figure with this in mind. Each thin pale gold line, parallel to the kernel, is a coset of the kernel, and the map
 	squashes each of them to a single point of the floor. Different lines land on different points, and every point of the floor is hit.
-	So the cosets of the kernel correspond exactly to the points of the image:
+	So the cosets of the kernel correspond one for one to the points of the image:
 	\[ V/\ker A \;\cong\; \im A, \]
 	where \(\cong\) is read “is <Term t="isomorphism">isomorphic</Term> to”: sending each coset \(\mathbf v + \ker A\) to \(A\mathbf v\) is a
-	linear bijection.
-	This is the <Term t="first-isomorphism-theorem">first isomorphism theorem</Term> of <Ref to="foundations/abelian-groups" />, for
-	vector spaces. Take the dimensions of both sides and you get \(\dim V - \operatorname{nullity} A = \rank A\): rank–nullity again,
-	seen from a new angle.
+	linear bijection. This is the <Term t="first-isomorphism-theorem">First Isomorphism Theorem</Term> of
+	<Ref to="foundations/abelian-groups" />, for vector spaces. Take the dimensions of both sides and you get
+	\(\dim V - \operatorname{nullity} A = \rank A\): rank–nullity again, seen from a new angle.
 </p>
 
 <KeyIdea>
@@ -998,7 +1043,7 @@
 		edge to its two corners; its matrix is the triangle matrix we row reduced, of rank 2. Its kernel, the cycles, is
 		\(\set{0,\ ab + ac + bc}\): the loop around the triangle. There are no filled-in triangles, so there are no boundaries yet, and
 		\(\dim H_1 = 3 - 2 - 0 = 1\): one hole. Now fill the triangle in. The new face has boundary \(ab + ac + bc\), so the loop becomes a
-		boundary and \(\dim H_1 = 3 - 2 - 1 = 0\): the hole is gone. Part III of this book is built on exactly this computation.
+		boundary and \(\dim H_1 = 3 - 2 - 1 = 0\): the hole is gone. Part III does this same computation for one shape after another.
 	</p>
 </Example>
 
@@ -1006,7 +1051,7 @@
 
 <h2 id="lights-out">Lights Out, solved</h2>
 
-<p>We now have every tool needed to settle the puzzle. Translate it into linear algebra over \(\Z/2\):</p>
+<p>We now have every tool we need to settle the puzzle. Translate it into linear algebra over \(\Z/2\):</p>
 <ul>
 	<li>a board is a vector \(\mathbf b\) in \((\Z/2)^{25}\), with 1 for on;</li>
 	<li>a plan of presses is a vector \(\mathbf x\) in \((\Z/2)^{25}\), with 1 for press;</li>
@@ -1014,28 +1059,27 @@
 		the effect of a plan is \(A\mathbf x\), where column \(j\) of the \(25 \times 25\) matrix \(A\) is the plus-shaped set of lights
 		around button \(j\);
 	</li>
-	<li>the board can be switched off exactly when \(A\mathbf x = \mathbf b\) has a solution.</li>
+	<li>the board can be switched off if and only if \(A\mathbf x = \mathbf b\) has a solution.</li>
 </ul>
 
 <p>
-	Row reducing \(A\) over \(\Z/2\) takes a long afternoon by hand and a millisecond by machine. (This book’s code does it, and its tests
-	check every number in this section.) The result is: <strong>rank 23, nullity 2.</strong> Everything else follows from the theorems
-	we have proved.
+	Row reducing \(A\) over \(\Z/2\) takes a long afternoon by hand and a millisecond by machine. The result is: <strong>rank 23,
+	nullity 2.</strong> Everything else follows from the theorems we have proved.
 </p>
 
 <ol>
 	<li>
 		<strong>Quiet patterns.</strong> The kernel has dimension 2, so it has \(2^2 = 4\) elements: “press nothing” and three non-trivial
-		<dfn>quiet patterns</dfn>, plans that leave every light exactly as it was. Show them in the figure below and press one: nothing
-		changes, because every light is switched an even number of times.
+		<dfn>quiet patterns</dfn>, plans that leave every light as it was. Show them in the figure below and press one: nothing changes,
+		because every light is switched an even number of times.
 	</li>
 	<li>
-		<strong>Solvable boards.</strong> The image has dimension 23, so exactly \(2^{23}\) of the \(2^{25}\) boards are solvable:
-		<em>one board in four</em>.
+		<strong>Solvable boards.</strong> Every dimension that the kernel takes is missing from the image. The image has dimension 23, not
+		25, so \(2^{23}\) of the \(2^{25}\) boards are solvable: <em>one board in four</em>.
 	</li>
 	<li>
 		<strong>Number of solutions.</strong> The solutions of a solvable board form a coset of the kernel, so every solvable board has
-		exactly 4 solutions. The figure’s solver uses the one with the fewest presses. The board with every light on, for instance, is
+		exactly 4 of them. The figure’s solver uses the one with the fewest presses. The board with every light on, for instance, is
 		solvable, and its shortest solution takes 15 presses.
 	</li>
 </ol>
@@ -1043,7 +1087,7 @@
 <Figure num="1.5.10" title="Lights Out under the X-ray" hint="Click to press · tap a check">
 	<LightsOut mode="full" />
 	{#snippet caption()}
-		The full machinery, starting from the board with every light on. <em>Solve it</em> presses the shortest solution; switch on
+		The whole story in one figure, starting from the board with every light on. <em>Solve it</em> presses the shortest solution; switch on
 		<em>show the presses</em> to see it as violet rings. <em>Show a quiet pattern</em> marks a <span class="tx-gold">kernel</span>
 		element with gold rings and dots, and <em>Press it</em> shows that it changes nothing. The two <span class="tx-rose">parity checks</span>
 		decide solvability, as the next section explains. <em>X-ray</em> displays the matrix \(A\) itself. Switch to <em>paint lights</em>
@@ -1053,10 +1097,10 @@
 
 <p>
 	Other sizes behave differently, and the figure lets you compare. On the \(3 \times 3\) board the matrix has rank 9 and nullity 0.
-	There are no quiet patterns, so every board is solvable, in exactly one way. On the \(4 \times 4\) board the nullity is 4, so the kernel has
-	\(2^4 = 16\) elements, fifteen quiet patterns and “press nothing”, and only one board in sixteen is solvable. For \(n \times n\) boards with \(n = 1, 2, \dots, 9\) the nullities are
-	\(0, 0, 0, 4, 2, 0, 0, 0, 8\), and the sequence continues irregularly: \(0, 6, 0, 0, 4, 0, 8, 2, \dots\)
-	<Cite k="oeis-a159257" />.
+	There are no quiet patterns, so every board is solvable, in one way only. On the \(4 \times 4\) board the nullity is 4, so the kernel
+	has \(2^4 = 16\) elements, fifteen quiet patterns and “press nothing”, and only one board in sixteen is solvable. For
+	\(n \times n\) boards with \(n = 1, 2, \dots, 9\) the nullities are \(0, 0, 0, 4, 2, 0, 0, 0, 8\), and the sequence goes on without
+	any pattern that meets the eye: \(0, 6, 0, 0, 4, 0, 8, 2, \dots\) <Cite k="oeis-a159257" />.
 </p>
 
 <Remark title="An experiment">
@@ -1069,30 +1113,36 @@
 
 <History>
 	<p>
-		<em>Lights Out</em> was released as an electronic toy by Tiger Electronics in 1995. Three years later, Marlow Anderson and Todd
-		Feil analysed it with linear algebra in <em>Mathematics Magazine</em>, in an article called “Turning Lights Out with Linear
-		Algebra” <Cite k="anderson-feil1998" />. They proved that not every board is solvable and that every solvable \(5 \times 5\)
-		board has exactly four solutions: the two facts we have just read off from rank 23 and nullity 2.
+		Marlow Anderson and Todd Feil published “Turning Lights Out with Linear Algebra” in <em>Mathematics Magazine</em> in 1998
+		<Cite k="anderson-feil1998" />, three years after Tiger Electronics had released <em>Lights Out</em> as an electronic toy. They
+		proved that not every board is solvable and that every solvable \(5 \times 5\) board has exactly four solutions: the two facts we
+		have just read off from rank 23 and nullity 2.
 	</p>
 </History>
+
+<p>
+	The puzzle is solved, and this is a good place to stop for today. If you are longing for shapes, go straight on to Part II, and come
+	back when torsion or cohomology sends for you. What follows asks a deeper question about the same board, and the answer will be the
+	seed of cohomology.
+</p>
 
 <!-- ───────────────────────────────────────────────────────────────────── -->
 
 <h2 id="duality">Duality: measurements and reversed arrows</h2>
 
 <p>
-	One question is still open. When a board is <em>not</em> solvable, how can we be sure? “A computer row reduced a big matrix” is
-	convincing, but it does not explain anything. We would like a <em>certificate</em>: a short reason that anyone can check by hand.
+	When a board is <em>not</em> solvable, how can we be sure? “A computer row reduced a big matrix” is convincing, but it does not
+	explain anything. We would like a <em>certificate</em>: a short reason that anyone can check by hand.
 </p>
 
 <h3>Certificates of impossibility</h3>
 
 <p>
 	Here is one. Look at the twelve cells in columns 1, 3 and 5 of the board, leaving out the middle row: the cells of “check 1” in the
-	Lights Out figure above. Every button’s plus shape covers an <em>even</em> number of these cells, either 0 or 2; check a few. So every press changes
-	the number of lit lights among those twelve cells by an even amount, and the <em>parity</em> of that number, even or odd, never
-	changes however you press. The dark board has 0 lights on there, an even number. So a board with an odd number of lit lights among
-	those cells can never be switched off. Checking that takes ten seconds, however many plans of presses there are.
+	Lights Out figure above. Every button’s plus shape covers an <em>even</em> number of these cells, either 0 or 2; check a few. So
+	every press changes the number of lit lights among those twelve cells by an even amount, and the <em>parity</em> of that number, even
+	or odd, never changes however you press. The dark board has 0 lights on there, an even number. So a board with an odd number of lit
+	lights among those cells can never be switched off. Checking that takes ten seconds, however many plans of presses there are.
 </p>
 
 <p>
@@ -1118,7 +1168,7 @@
 	for two numbers \(a\) and \(b\), because, like any linear map, it is determined by its values on \(\mathbf e_1\) and \(\mathbf e_2\).
 	Its matrix is a single row, \(\begin{pmatrix} a & b \end{pmatrix}\), and measuring a vector means multiplying that row by the column
 	\(\mathbf v\). So <strong>vectors are columns and covectors are rows</strong>. On \(\R^n\) a covector is a row of \(n\) numbers, so
-	\(\dim V^* = \dim V\) for finite-dimensional spaces, which are the only ones we use.
+	\(\dim V^* = \dim V\) for finite-dimensional spaces, which are the only ones this chapter needs.
 </p>
 
 <p>
@@ -1140,7 +1190,7 @@
 
 <Warning>
 	<p>
-		A covector is not a vector in disguise. Change units from metres to centimetres: the coordinates of every vector become 100 times
+		A covector is not just a vector written sideways. Change units from metres to centimetres: the coordinates of every vector become 100 times
 		bigger, but the coefficients of a covector must become 100 times <em>smaller</em>, so that the measured values stay the same.
 		Vectors and covectors change in opposite ways. On \(\R^n\) you can turn a row into a column by tipping it over, but that trick
 		depends on the coordinates you happen to use.
@@ -1158,8 +1208,8 @@
 	<p>
 		For the basis \(\mathbf b_1 = (1,0)\), \(\mathbf b_2 = (1,1)\) of \(\R^2\), the dual basis is \(\mathbf b_1^*(x,y) = x - y\) and
 		\(\mathbf b_2^*(x,y) = y\). Check: \(\mathbf b_1^*(1,0) = 1\), \(\mathbf b_1^*(1,1) = 0\), \(\mathbf b_2^*(1,0) = 0\),
-		\(\mathbf b_2^*(1,1) = 1\). Notice that \(\mathbf b_1 = \mathbf e_1\), and yet \(\mathbf b_1^* \neq \mathbf e_1^*\): a coordinate
-		reader depends on all the basis vectors, not only on its own.
+		\(\mathbf b_2^*(1,1) = 1\). Compare the two first readers: \(\mathbf b_1 = \mathbf e_1\), and yet
+		\(\mathbf b_1^* \neq \mathbf e_1^*\). A coordinate reader depends on all the basis vectors, not only on its own.
 	</p>
 </Example>
 
@@ -1175,18 +1225,24 @@
 </p>
 
 <p>
-	In matrices: if \(\varphi\) is the row \(\mathbf y\), then \(\varphi \circ A\) is the row \(\mathbf y A\). Written as a column, that is
-	\(A^{\mathsf T}\mathbf y\), where \(A^{\mathsf T}\) is the matrix \(A\) flipped across its diagonal: the entry in row \(i\) and column
-	\(j\) of \(A^{\mathsf T}\) is the entry in row \(j\) and column \(i\) of \(A\). So the transpose you may know as “swap rows and
-	columns” is exactly the act of pulling measurements back.
+	This is the fourth of our recurring ideas, <strong>reversed arrows</strong>. You met it with preimages in
+	<Ref to="foundations/sets-and-functions" />: points push forward, questions pull back. This time the arrow that runs backwards has a
+	matrix of its own.
+</p>
+
+<p>
+	Which matrix? If \(\varphi\) is the row \(\mathbf y\), then \(\varphi \circ A\) is the row \(\mathbf y A\). Written as a column, that
+	is \(A^{\mathsf T}\mathbf y\), where \(A^{\mathsf T}\) is the matrix \(A\) flipped across its diagonal: the entry in row \(i\) and
+	column \(j\) of \(A^{\mathsf T}\) is the entry in row \(j\) and column \(i\) of \(A\). You may know the transpose as “swap rows and
+	columns”. Now you know what the swapping is for: it pulls measurements back.
 </p>
 
 <Figure num="1.5.12" title="Pulling a measurement back" hint="Drag v and φ · change A">
 	<CovectorStack mode="pullback" />
 	{#snippet caption()}
 		\(A\) carries \(\mathbf v\) forward to \(A\mathbf v\); the transpose carries the measurement \(\varphi\) back to
-		\(A^{\mathsf T}\varphi = \varphi\circ A\). Its lines in \(V\) are exactly the points that \(A\) sends onto \(\varphi\)’s
-		lines in \(W\), so both sides always count the same crossings: \((A^{\mathsf T}\varphi)(\mathbf v) = \varphi(A\mathbf v)\).
+		\(A^{\mathsf T}\varphi = \varphi\circ A\). Its lines in \(V\) are the points that \(A\) sends onto \(\varphi\)’s lines in \(W\),
+		so both sides always count the same crossings: \((A^{\mathsf T}\varphi)(\mathbf v) = \varphi(A\mathbf v)\).
 		With the rank-1 map, make \(\varphi\) vanish on the image, and the pulled-back measurement becomes zero.
 	{/snippet}
 </Figure>
@@ -1195,19 +1251,23 @@
 	Because the arrows reverse, so does the order of composition. Applying \(B\) and then \(A\) to vectors means pulling measurements back
 	along \(A\) first and then along \(B\):
 	\[ (AB)^{\mathsf T} = B^{\mathsf T}A^{\mathsf T}. \]
-	Think of socks and shoes: you put on your socks and then your shoes, but you take off your shoes and then your socks. One more fact,
-	which row reduction makes visible: \(\rank A^{\mathsf T} = \rank A\). The rank of \(A^{\mathsf T}\) is the number of independent
-	<em>rows</em> of \(A\). Row operations do not change the span of the rows, and in the reduced row echelon form the nonzero rows, one
-	per pivot, are visibly independent. So the number of independent rows is the number of pivots, which is \(\rank A\).
+	It is the socks-and-shoes rule of <Ref to="foundations/groups" /> again: what went on last comes off first.
+</p>
+
+<p>
+	One more fact, which row reduction makes visible: \(\rank A^{\mathsf T} = \rank A\). The rank of \(A^{\mathsf T}\) is the number of
+	independent <em>rows</em> of \(A\). Row operations do not change the span of the rows, and in the reduced row echelon form the nonzero
+	rows, one per pivot, are independent, because each has a 1 where all the others have a 0. So the number of independent rows is the
+	number of pivots, which is \(\rank A\).
 </p>
 
 <h3>Which targets can be reached?</h3>
 
 <p>
-	Now we can state the theorem the Lights Out certificate was hinting at. If \(\mathbf b = A\mathbf x\) can be reached, then any
-	measurement \(\varphi\) that is blind to everything \(A\) produces, meaning \(\varphi \circ A = 0\), or \(A^{\mathsf T}\varphi =
-	0\), is also blind to \(\mathbf b\). The surprise is the converse: if no such measurement sees \(\mathbf b\), then
-	\(\mathbf b\) can be reached. Whenever something is impossible, a certificate of its impossibility exists.
+	Now we can state the theorem the Lights Out certificate was hinting at. Suppose a measurement \(\varphi\) is blind to everything
+	\(A\) produces, meaning that \(\varphi \circ A = 0\), or \(A^{\mathsf T}\varphi = 0\). If \(\mathbf b = A\mathbf x\) can be reached,
+	then \(\varphi\) is blind to \(\mathbf b\) as well. The surprise is the converse: if no such measurement sees \(\mathbf b\), then
+	\(\mathbf b\) can be reached. Whenever a target is out of reach, there is a certificate that says so.
 </p>
 
 <Theorem id="thm-duality" title="Solvability and duality">
@@ -1240,18 +1300,20 @@
 </p>
 
 <p>
-	Over \(\R\) you may have met this theorem in another costume. Tip every row over into a column, and it says that the column space
-	of \(A\) and the null space of \(A^{\mathsf T}\) are perpendicular and together span the codomain: half of what Gilbert Strang calls
-	the <em>fundamental theorem of linear algebra</em> <Cite k="strang1993" />. The version with measurements needs no angles, which
-	is why it also works over \(\Z/2\). <Cite k="axler2024" loc="3.128" text /> proves its twin in the same language: the kernel of
-	\(A^{\mathsf T}\) consists of exactly those measurements that give 0 on all of \(\im A\).
+	If you have taken a course in linear algebra, you may know this theorem over \(\R\) in other words. Tip every row over into a column,
+	and it says that the column space of \(A\) and the null space (another name for the kernel) of \(A^{\mathsf T}\) are perpendicular and
+	together span the codomain: half of what Gilbert Strang calls the <em>fundamental theorem of linear algebra</em>
+	<Cite k="strang1993" />. The version with measurements needs no angles, which is why it also works over \(\Z/2\).
+	<Cite k="axler2024" loc="3.128" text /> proves its twin in the same language: the kernel of \(A^{\mathsf T}\) consists of the
+	measurements that give 0 on all of \(\im A\).
 </p>
 
 <p>
-	For Lights Out the theorem becomes concrete, thanks to a symmetry: button \(i\) switches light \(j\) exactly when button
-	\(j\) switches light \(i\), since both say that the two cells are equal or neighbours. So the matrix equals its own transpose,
-	\(A^{\mathsf T} = A\), and the measurements that are blind to every button are exactly the measurements “add up the lights in a
-	quiet pattern”. Two quiet patterns span the kernel, so:
+	For Lights Out the theorem becomes concrete, thanks to a symmetry: if button \(i\) switches light \(j\), then button \(j\) switches
+	light \(i\), since both say that the two cells are equal or neighbours. So the matrix equals its own transpose,
+	\(A^{\mathsf T} = A\). The measurements that are blind to every button are therefore the ones of the form “add up the lights in a
+	quiet pattern”, and two quiet patterns are enough to span them all. So we have found the two quick tests that the beginning of the
+	chapter promised:
 </p>
 
 <KeyIdea>
@@ -1264,10 +1326,14 @@
 
 <p>
 	The third non-trivial quiet pattern is the sum of these two, so its check is the sum of their checks and tells us nothing new. The
-	cells that belong to neither pattern are the centre and its four diagonal neighbours, and that is why a single light can be switched
-	off on its own exactly there. Notice also the double role of a quiet pattern. As a set of <em>presses</em>, it is an element of the
-	kernel of \(A\): it changes nothing. As a set of <em>cells to count</em>, it is a measurement in the kernel of \(A^{\mathsf T}\): it
-	detects unsolvable boards. Only the symmetry \(A = A^{\mathsf T}\) allows one pattern to play both parts.
+	cells that belong to neither pattern are the centre and its four diagonal neighbours, and that settles the experiment with a single
+	lamp: only there can it be switched off on its own.
+</p>
+
+<p>
+	Look once more at the double role of a quiet pattern. As a set of <em>presses</em>, it is an element of the kernel of \(A\): it changes
+	nothing. As a set of <em>cells to count</em>, it is a measurement in the kernel of \(A^{\mathsf T}\): it detects unsolvable boards. Only
+	the symmetry \(A = A^{\mathsf T}\) allows one pattern to play both parts.
 </p>
 
 <Warning>
@@ -1281,20 +1347,26 @@
 <h3>The seed of cohomology</h3>
 
 <p>
-	Here, in plain words, is why this section matters for the rest of the book. Homology will ask: which cycles are boundaries? That is a
-	question about the image of a boundary map \(\partial\), exactly like “which boards are solvable?”. Cohomology asks the dual question,
-	with all the arrows reversed. Its objects, called <em>cochains</em>, are measurements on chains, and its basic map, the coboundary, is
-	the transpose \(\delta = \partial^{\mathsf T}\). A measurement that gives 0 on every boundary but not on some cycle \(z\) is a
-	certificate that \(z\) is not a boundary, that \(z\) goes around a hole, in exactly the way that a parity check certifies that a
-	board can never be switched off.
+	Why does this section matter for the rest of the book? Homology will ask: which loops, and which of their higher-dimensional cousins,
+	the <em>cycles</em>, are boundaries? That is a question about the image of a boundary map \(\partial\), just like “which boards are
+	solvable?”. Cohomology asks the dual question, with all the arrows reversed. Its objects, called <em>cochains</em>, are measurements
+	on chains, and its basic map, the coboundary, is the transpose \(\delta = \partial^{\mathsf T}\). A measurement that gives 0 on every
+	boundary but not on some cycle \(z\) is a certificate that \(z\) is not a boundary, that \(z\) goes around a hole, just as a parity
+	check certifies that a board can never be switched off.
+</p>
+
+<p>
+	Even the impossible staircase of the Prelude falls to a check of this kind. Add up the steps once around the square. If the staircase
+	could be built, the sum would be zero, because you are back at the height you started from. In the figure the sum was 12. One number,
+	and the case is closed.
 </p>
 
 <KeyIdea>
 	<p>
 		<strong>Duality is the seed of cohomology.</strong> Kernels and images of \(\partial\) give homology; kernels and images of its
-		transpose \(\partial^{\mathsf T}\) give cohomology. The parity checks of Lights Out are prototypes of cohomology classes:
-		measurements that see what no combination of boundaries can produce. <Ref to="cohomology/cochains" /> and
-		<Ref to="cohomology/cohomology-groups" /> grow this seed.
+		transpose \(\partial^{\mathsf T}\) give cohomology. The parity checks of Lights Out are its first small examples: measurements that
+		see what no combination of boundaries can produce. <Ref to="cohomology/cochains" /> and <Ref to="cohomology/cohomology-groups" />
+		grow this seed.
 	</p>
 </KeyIdea>
 
@@ -1305,12 +1377,14 @@
 <p>
 	Everything so far relied on a field: we divided freely, for instance to turn pivots into 1s. But homology is most informative with
 	integer coefficients. Chains will be <Term t="formal-sum">formal sums</Term> with whole-number coefficients, elements of the free
-	abelian groups of
-	<Ref to="foundations/abelian-groups" />, and boundary matrices will have integer entries. In \(\Z\) we may not divide, and that
-	changes the story.
+	abelian groups of <Ref to="foundations/abelian-groups" />, and boundary matrices will have integer entries. In \(\Z\) we may not
+	divide, and that changes the story.
 </p>
 
-<p>The smallest example says it all: the \(1 \times 1\) matrix \((2)\), the map “multiply by 2”.</p>
+<p>
+	The smallest example already shows the change: the \(1 \times 1\) matrix \((2)\), the map “multiply by 2”. Look at it over three
+	number systems.
+</p>
 <ul>
 	<li>Over \(\Q\) it is invertible, since its inverse multiplies by \(\tfrac12\): kernel 0, image everything.</li>
 	<li>Over \(\Z/2\) it is the zero map, because \(2 = 0\) there: kernel everything, image 0.</li>
@@ -1322,7 +1396,10 @@
 </ul>
 <p>Torsion is information that division destroys. To keep it, we must work with integer operations only.</p>
 
-<p>Which operations are allowed? The integer versions of the row operations, and now the same operations on columns as well:</p>
+<p>
+	Which operations are allowed? The ones you used to name a group in <Ref to="foundations/abelian-groups" />: the integer versions of
+	the row operations, and the same operations on columns as well.
+</p>
 <ol>
 	<li>swap two rows, or two columns;</li>
 	<li>multiply a row, or a column, by \(-1\) (the only integers with integer reciprocals are \(\pm 1\));</li>
@@ -1343,8 +1420,7 @@
 		with positive integers \(d_i\), each dividing the next (\(d_1 \mid d_2\) is read “\(d_1\) divides \(d_2\)”), and zeros everywhere
 		else. The numbers \(d_1, \dots, d_r\), called the <dfn>invariant factors</dfn> of the matrix, depend only on \(A\), not on the
 		operations chosen. Those equal to \(1\) contribute \(\Z/1 = 0\) below; the others are the invariant factors of the group, in the
-		sense of <Ref to="foundations/abelian-groups" />.
-		Consequently, for \(A\colon \Z^n \to \Z^m\),
+		sense of <Ref to="foundations/abelian-groups" />. Consequently, for \(A\colon \Z^n \to \Z^m\),
 		\[ \begin{aligned} \Z^m/\im A &\cong \Z/d_1 \oplus \dots \oplus \Z/d_r \oplus \Z^{m-r}, \\ \ker A &\cong \Z^{n-r}. \end{aligned} \]
 	</p>
 </Theorem>
@@ -1354,17 +1430,30 @@
 	in 1861 while studying systems of linear equations to be solved in whole numbers <Cite k="smith1861" />. We abbreviate a
 	diagonal matrix by listing its diagonal, as in \(\operatorname{diag}(d_1, \dots, d_r)\); the symbol \(\oplus\) is the
 	<Term t="direct-sum">direct sum</Term> of <Ref to="foundations/abelian-groups" />, and \(\Z/1\) is the group with one element.
-	Reading off the answer is easy once the matrix is diagonal, because the map then does independent things to independent
-	coordinates: it multiplies the \(i\)-th coordinate by \(d_i\). A factor \(d_i = 1\) leaves nothing behind, since \(\Z/1 = 0\). A factor \(d_i > 1\) leaves the
-	torsion \(\Z/d_i\). And each of the \(m - r\) rows without a nonzero diagonal entry leaves a whole free copy of \(\Z\).
+</p>
+
+<p>
+	Once the matrix is diagonal, the answer can be read off, because the map does independent things to independent coordinates: it
+	multiplies the \(i\)-th coordinate by \(d_i\). A factor \(d_i = 1\) leaves nothing behind, since \(\Z/1 = 0\). A factor \(d_i > 1\)
+	leaves the torsion \(\Z/d_i\). And each of the \(m - r\) rows without a nonzero diagonal entry leaves a whole free copy of \(\Z\).
 </p>
 
 <p>
 	The algorithm imitates row reduction, with division replaced by division <em>with remainder</em>. Move the nonzero entry that is
-	smallest in size (ignoring its sign) to the top-left corner. Subtract whole multiples of its row and column to shrink the other entries of that row and column to their
-	remainders. If any remainder is nonzero, it is smaller in size than the pivot: make it the new pivot and repeat. Since the pivot
-	keeps shrinking, this stops, leaving the pivot alone in its row and column. Then make sure that the pivot divides every remaining entry (if
-	not, add a row to bring an offending entry into play and clear again), and move on to the rest of the matrix.
+	smallest in size (ignoring its sign) to the top-left corner. Subtract whole multiples of its row and column to shrink the other
+	entries of that row and column to their remainders. If any remainder is nonzero, it is smaller in size than the pivot: make it the
+	new pivot and repeat. Since the pivot keeps shrinking, this stops, leaving the pivot alone in its row and column. For instance, take
+	the single row \((4\;\;6)\). Subtract the first column from the second to get \((4\;\;2)\). The remainder 2 is smaller than 4, so swap
+	the columns, \((2\;\;4)\), and clear: \((2\;\;0)\). The pivot that is left is the greatest common divisor of 4 and 6, just as in
+	<Ref to="foundations/groups" /> the subgroup of \(\Z\) generated by 4 and 6 turned out to be \(2\Z\).
+</p>
+
+<p>
+	Then make sure that the pivot divides every remaining entry. If it does not, add the row of an offending entry to the pivot row and
+	clear again. The matrix \(\operatorname{diag}(2, 3)\), for example, is diagonal, but 2 does not divide 3. Add the second row to the
+	first, whose entries become \((2\;\;3)\), and the same dance leaves the pivot 1 there, and 6 in the next place on the diagonal. So \(\operatorname{diag}(2, 3)\)
+	turns into \(\operatorname{diag}(1, 6)\), which says that \(\Z/2 \oplus \Z/3 \cong \Z/6\): an old friend. When the pivot divides
+	everything that remains, move on to the rest of the matrix.
 </p>
 
 <Example title="A parity obstruction">
@@ -1373,9 +1462,9 @@
 		integer operations finish it:
 		\[ \begin{aligned} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} &\xrightarrow{R_2 \leftarrow R_2 - R_1} \begin{pmatrix} 1 & 1 \\ 0 & -2 \end{pmatrix} \\[4pt] &\xrightarrow{C_2 \leftarrow C_2 - C_1} \begin{pmatrix} 1 & 0 \\ 0 & -2 \end{pmatrix} \\[4pt] &\xrightarrow{R_2 \leftarrow -R_2} \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}. \end{aligned} \]
 		So \(\Z^2/\im A \cong \Z/1 \oplus \Z/2 \cong \Z/2\). Indeed, \(x + y\) and \(x - y\) always have the same parity, since their
-		difference \(2y\) is even. The reachable pairs \((a, b)\) are exactly those with \(a + b\) even, and the leftover \(\Z/2\) is “the
-		parity of \(a + b\)”. Over \(\Q\) the same matrix is invertible (its determinant is \(-2 \neq 0\)) and every pair is reachable:
-		the obstruction is invisible to fractions.
+		difference \(2y\) is even. The reachable pairs \((a, b)\) are those with \(a + b\) even, and the leftover \(\Z/2\) is “the parity
+		of \(a + b\)”. Over \(\Q\) the same matrix is invertible (its determinant is \(-2 \neq 0\)) and every pair is reachable: the
+		obstruction is invisible to fractions.
 	</p>
 </Example>
 
@@ -1384,9 +1473,9 @@
 	{#snippet caption()}
 		Only integer operations: each step is shown above the matrix, remainders become new pivots, and finished diagonal entries turn
 		teal: in the new bases they generate the image. At the end the figure reads off the <span class="tx-gold">kernel</span> and the
-		<span class="tx-rose">cokernel</span>, with its torsion. Try the \(\Z/2 \oplus \Z/3\)
-		example, where the divisibility rule turns \(\operatorname{diag}(2, 3)\) into \(\operatorname{diag}(1, 6)\), and the
-		\(3 \times 3\) example, whose cokernel \(\Z/2 \oplus \Z/6 \oplus \Z/12\) has \(144 = \abs{\det A}\) elements.
+		<span class="tx-rose">cokernel</span>, with its torsion. Try the \(\Z/2 \oplus \Z/3\) example, where you can watch
+		\(\operatorname{diag}(2, 3)\) turn into \(\operatorname{diag}(1, 6)\), and the \(3 \times 3\) example, whose cokernel
+		\(\Z/2 \oplus \Z/6 \oplus \Z/12\) has \(144 = \abs{\det A}\) elements.
 	{/snippet}
 </Figure>
 
@@ -1394,31 +1483,32 @@
 	This is the algorithm behind the <Term t="classification-of-abelian-groups">classification theorem</Term> of
 	<Ref to="foundations/abelian-groups" />: every finitely generated abelian group is
 	\(\Z^r \oplus \Z/d_1 \oplus \dots \oplus \Z/d_k\) with \(d_1 \mid d_2 \mid \cdots\). (There \(r\) is the rank of the
-	<em>group</em>, which is \(m\) minus the rank of the relation matrix, and only the factors \(d_i\ge2\) are listed.) Describe the group by generators and
-	relations, write the relations as the columns of a matrix, and the Smith normal form reads off the decomposition. For instance, the
-	group \(\Z^2/\langle (2,4), (6,8) \rangle\), integer pairs modulo the subgroup generated by \((2,4)\) and \((6,8)\), comes from the
-	matrix with those two columns. Its Smith form is \(\operatorname{diag}(2, 4)\), so the group is \(\Z/2 \oplus \Z/4\), with
-	\(8 = \abs{\det}\) elements. (This is how the lattice figure of <Ref to="foundations/abelian-groups" hash="lattice-quotients" />
-	names its quotients.)
+	<em>group</em>, which is \(m\) minus the rank of the relation matrix, and only the factors \(d_i\ge2\) are listed.) Describe the group
+	by generators and relations, write the relations as the columns of a matrix, and the Smith normal form reads off the decomposition.
+	For instance, the group \(\Z^2/\langle (2,4), (4,2) \rangle\), integer pairs modulo the subgroup generated by \((2,4)\) and
+	\((4,2)\), comes from the matrix with those two columns. Its Smith form is \(\operatorname{diag}(2, 6)\), so the group is
+	\(\Z/2 \oplus \Z/6\), with \(12 = \abs{\det}\) elements. (This is how the lattice figure of
+	<Ref to="foundations/abelian-groups" hash="lattice-quotients" /> names its quotients.)
 </p>
 
 <p>
-	It is also how homology finds torsion. In <Ref to="topology/gluing" /> the Klein bottle is made from a square by gluing its sides
-	according to the word \(abab^{-1}\), and in <Ref to="homology/exact-sequences" hash="cellular-examples" /> it is rebuilt from one
-	vertex, two edges \(a, b\) and one face. Walking around the face’s rim reads \(a + b + a - b = 2a + 0b\), so the boundary matrix is
-	the single column \((2, 0)\), already in Smith form with \(d_1 = 2\). With only one vertex, every combination of edges is a cycle,
-	so the first homology, cycles modulo boundaries, is \(\Z^2/\im \partial_2 \cong \Z \oplus \Z/2\): one ordinary loop, and one loop
-	that becomes a boundary when it is traversed twice. The real projective plane, glued by the word \(aa\), gives the
-	\(1 \times 1\) matrix \((2)\) and the torsion \(\Z/2\).
+	It is also how homology finds torsion. Take on trust, for one paragraph, how a Klein bottle is made: from a square whose four sides
+	are glued together in pairs, in such a way that a walk around its rim passes a side \(a\), then a side \(b\), then \(a\) again, and
+	then \(b\) <em>backwards</em>, and all four corners become one point. As a formal sum, the rim is \(a + b + a - b = 2a + 0b\), so the
+	boundary matrix is the single column \((2, 0)\), already in Smith form with \(d_1 = 2\). Both \(a\) and \(b\) now start and end at the
+	same point, so every combination of them is a cycle. The first homology, cycles modulo boundaries, is therefore
+	\(\Z^2/\im \partial_2 \cong \Z \oplus \Z/2\): one ordinary loop, and one loop that becomes a boundary when it is traversed twice. The
+	real projective plane, another surface that Part II will build, gives the \(1 \times 1\) matrix \((2)\) and the torsion \(\Z/2\).
+	(The gluing is done in <Ref to="topology/gluing" />, and calculations of this kind in
+	<Ref to="homology/exact-sequences" hash="cellular-examples" />.)
 </p>
 
 <p>
 	Finally, the Smith form explains the puzzle of the triangle matrix. Over \(\Q\), the rank of an integer matrix is the number of its
 	invariant factors, since each \(d_i\) can be divided away. Over \(\Z/2\), the even factors become 0, so the rank is the number of
-	<em>odd</em> invariant factors. The triangle matrix has invariant factors \(1, 1, 2\): rank 3 over \(\Q\), rank 2 over \(\Z/2\).
-	Ranks over \(\Z/2\) and over \(\Q\) differ exactly when some \(d_i\) is even, that is, when there is 2-torsion around. That is why
-	mod-2 homology and rational homology can disagree, and why integer homology, which sees the \(d_i\) themselves, knows more than
-	either.
+	<em>odd</em> invariant factors. The triangle matrix has invariant factors \(1, 1, 2\): rank 3 over \(\Q\), rank 2 over \(\Z/2\). In
+	general the two ranks differ as soon as some \(d_i\) is even, that is, when there is 2-torsion around. That is why mod-2 homology and
+	rational homology can disagree, and why integer homology, which sees the \(d_i\) themselves, knows more than either.
 </p>
 
 <Warning>
@@ -1430,14 +1520,27 @@
 
 <Remark title="Torsion and duality">
 	<p>
-		Measurements with values in \(\Z\) cannot see torsion: a homomorphism \(\varphi\colon \Z/2 \to \Z\) must send the class of 1 to an
-		integer \(g\) with \(2g = \varphi(1 + 1) = \varphi(0) = 0\), so \(g = 0\). Yet torsion is not lost under duality; it moves. Take
-		the map “multiply by 2” from the 2-dimensional piece of the real projective plane to its 1-dimensional piece. Its cokernel, the
-		torsion \(\Z/2\), sits in degree 1. The transpose is again “multiply by 2”, but it points the other way, from degree 1 to degree 2,
-		so the same \(\Z/2\) reappears as a cokernel in degree 2. This shift of torsion up by one degree is the Universal Coefficient
-		Theorem of <Ref to="cohomology/cohomology-groups" />, in miniature.
+		This remark is for a second reading, once you have met homology. Measurements with values in \(\Z\) cannot see torsion: a
+		homomorphism \(\varphi\colon \Z/2 \to \Z\) must send the class of 1 to an integer \(g\) with
+		\(2g = \varphi(1 + 1) = \varphi(0) = 0\), so \(g = 0\). Yet torsion is not lost under duality; it moves. Take the map “multiply by
+		2” from the 2-dimensional piece of the real projective plane to its 1-dimensional piece. Its cokernel, the torsion \(\Z/2\), sits in
+		degree 1. The transpose is again “multiply by 2”, but it points the other way, from degree 1 to degree 2, so the same \(\Z/2\)
+		reappears as a cokernel in degree 2. This shift of torsion up by one degree is the Universal Coefficient Theorem of
+		<Ref to="cohomology/cohomology-groups" />, in miniature.
 	</p>
 </Remark>
+
+<p>
+	That closes the toolbox of Part I. You can declare different things to be the same and work with what is left: a quotient. You can say
+	what a map crushes and what it reaches: its kernel and its image. You can keep an inventory and add it to another: a formal sum. And
+	you can carry measurements backwards along a map: a reversed arrow. The Prelude promised that these four ideas would keep coming
+	back. By now you have held each of them in your hands.
+</p>
+
+<p>
+	What is missing is something to use them on. Part II brings the shapes, and in <Ref to="topology/spaces" /> it picks up the lump of
+	clay from the first page of the book.
+</p>
 
 <!-- ───────────────────────────────────────────────────────────────────── -->
 
@@ -1451,7 +1554,7 @@
 	{#snippet solution()}
 		<p>
 			Entry by entry, \((1+0,\ 0+1,\ 1+1,\ 1+0) = (1,1,0,1)\). As sets, \(\set{1,3,4} + \set{2,3} = \set{1,2,4}\): position 3 was in
-			both sets and cancelled, while 1, 4 and 2 were each in exactly one. Every entry of \(\mathbf v + \mathbf v\) is either
+			both sets and cancelled, while 1, 4 and 2 were each in only one. Every entry of \(\mathbf v + \mathbf v\) is either
 			\(0 + 0 = 0\) or \(1 + 1 = 0\), so \(\mathbf v + \mathbf v = \mathbf 0\).
 		</p>
 	{/snippet}
@@ -1474,25 +1577,32 @@
 	{/snippet}
 </Exercise>
 
-<Exercise level={2} title="A flattening map">
+<Exercise level={2} title="Two triangles that share an edge">
 	<p>
-		Let \(A = \begin{pmatrix}1&2\\2&4\end{pmatrix}\). (a) Find the kernel and the image of \(A\) and check rank–nullity. (b) Find all
-		solutions of \(A\mathbf x = (3, 6)\). (c) Show that \(A\mathbf x = (1, 0)\) has no solution by finding a measurement that certifies
-		it.
+		Two hollow triangles share an edge, like a square with one of its diagonals. The corners are \(0, 1, 2, 3\) and the edges are
+		\(01, 02, 12, 13, 23\). (a) Write down the \(4 \times 5\) matrix over \(\Z/2\) whose columns, in this order, record the two corners of
+		each edge. (b) Row reduce it. What are its rank and its nullity? (c) List all the vectors of the kernel and describe each one as a
+		set of edges. How many holes does the figure have?
 	</p>
+	{#snippet hint()}
+		<p>Draw the figure first. Every column has two 1s. The kernel vectors are the sets of edges that touch every corner an even number of times.</p>
+	{/snippet}
 	{#snippet solution()}
 		<p>
-			(a) The second column \((2,4)\) is twice the first, \((1,2)\), so the image is the line spanned by \((1,2)\) and the rank is 1.
-			The relation \(2\,(\text{column 1}) - (\text{column 2}) = \mathbf 0\) gives the kernel, the line spanned by \((2,-1)\), so the
-			nullity is 1, and \(2 = 1 + 1\).
+			(a) and (b) Row 1 belongs to corner 0, row 2 to corner 1, and so on. The matrix and its reduced row echelon form are
+			\[ \begin{pmatrix} 1 & 1 & 0 & 0 & 0 \\ 1 & 0 & 1 & 1 & 0 \\ 0 & 1 & 1 & 0 & 1 \\ 0 & 0 & 0 & 1 & 1 \end{pmatrix} \to \begin{pmatrix} \bdy{1} & 0 & 1 & 0 & 1 \\ 0 & \bdy{1} & 1 & 0 & 1 \\ 0 & 0 & 0 & \bdy{1} & 1 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}. \]
+			There are three pivots, so the rank is 3, and the two free columns, the third and the fifth, give nullity 2.
 		</p>
 		<p>
-			(b) \((3,6) = 3\,(1,2) = A(3,0)\), so \(\mathbf x_p = (3, 0)\) is a particular solution and all solutions are
-			\((3,0) + t\,(2,-1) = (3 + 2t,\ -t)\) for real \(t\). Check: \[ A(3+2t, -t) = (3 + 2t - 2t,\ 6 + 4t - 4t) = (3,6). \]
+			(c) Setting the third variable to 1 and the fifth to 0 gives \((1,1,1,0,0)\), that is, \(01 + 02 + 12\): the first triangle. The
+			other way round gives \((1,1,0,1,1)\), that is, \(01 + 02 + 13 + 23\): the walk \(0 \to 1 \to 3 \to 2 \to 0\) around the outside.
+			Their sum is \((0,0,1,1,1)\), or \(12 + 13 + 23\): the second triangle. With the zero vector, that is the whole kernel,
+			\(2^2 = 4\) vectors.
 		</p>
 		<p>
-			(c) The measurement \(y(u,v) = 2u - v\) gives \(y(1,2) = 0\) and \(y(2,4) = 0\), so it gives 0 on every \(A\mathbf x\). But
-			\(y(1,0) = 2 \neq 0\). If \(A\mathbf x = (1,0)\) we would get \(2 = y(A\mathbf x) = 0\), which is absurd.
+			So there are two independent loops, and the figure has two holes. The outside walk is not a third one, since it is the sum of the
+			two triangles. You have just computed your first homology group of a shape: with nothing filled in, there are no boundaries to
+			divide by, and the kernel is the whole answer.
 		</p>
 	{/snippet}
 </Exercise>
@@ -1523,8 +1633,8 @@
 <Exercise level={2} title="Lights Out on a 2 × 2 board">
 	<p>
 		On a \(2 \times 2\) board, number the cells \(1, 2\) (top row) and \(3, 4\) (bottom row); each cell has two neighbours. (a) Write
-		down the \(4 \times 4\) matrix \(A\). (b) Show that pressing buttons 1, 2 and 3 lights only cell 1. (c) Conclude that every board
-		is solvable in exactly one way.
+		down the \(4 \times 4\) matrix \(A\). (b) Starting from the dark board, show that pressing buttons 1, 2 and 3 lights only cell 1.
+		(c) Conclude that every board is solvable in exactly one way.
 	</p>
 	{#snippet solution()}
 		<p>
@@ -1552,7 +1662,7 @@
 			For \(\mathbf b_1^* = ax + cy\): \(2a + c = 1\) and \(a + c = 0\), so \(a = 1\), \(c = -1\), and \(\mathbf b_1^*(x,y) = x - y\).
 			For \(\mathbf b_2^*\): \(2a + c = 0\) and \(a + c = 1\), so \(a = -1\), \(c = 2\), and \(\mathbf b_2^*(x,y) = -x + 2y\). The dual
 			basis vectors are the coordinate readers: \(\mathbf b_1^*(3,1) = 2\) and \(\mathbf b_2^*(3,1) = -1\), so
-			\((3,1) = 2\,(2,1) - (1,1)\), which is easy to confirm.
+			\((3,1) = 2\,(2,1) - (1,1)\). Check: \((4,2) - (1,1) = (3,1)\).
 		</p>
 	{/snippet}
 </Exercise>
@@ -1575,19 +1685,20 @@
 		</p>
 		<p>
 			(b) \(D^{\mathsf T} f = (f_1 - f_0,\ f_2 - f_0,\ f_2 - f_1)\): on each edge, the value at its end minus the value at its start. It
-			is a discrete <em>gradient</em>, recording how \(f\) changes along each edge.
+			is a discrete <em>gradient</em>, recording how \(f\) changes along each edge. Think of \(f\) as heights and of
+			\(D^{\mathsf T} f\) as the climbs along the paths between them.
 		</p>
 		<p>
-			(c) \(D^{\mathsf T} f = 0\) exactly when \(f_0 = f_1 = f_2\): the constant labellings, a space of dimension 1, one dimension for
-			each connected piece of the shape.
+			(c) \(D^{\mathsf T} f = 0\) means \(f_0 = f_1 = f_2\): the constant labellings, a space of dimension 1. In general you get one
+			dimension for each connected piece of the shape.
 		</p>
 		<p>
-			(d) Apply the theorem to \(D^{\mathsf T}\), whose transpose is \(D\): \(g\) is in the image of \(D^{\mathsf T}\) exactly when
+			(d) Apply the theorem to \(D^{\mathsf T}\), whose transpose is \(D\): \(g\) is in the image of \(D^{\mathsf T}\) if and only if
 			every vector of \(\ker D\) measures \(g\) as zero. Since \(\ker D\) is spanned by the loop \((1,-1,1)\), the condition is
 			\(g_{01} - g_{02} + g_{12} = 0\): the total change around the loop must be zero. For example, \(g = (1, 0, 0)\) is not a gradient.
-			Here the loop, an element of the kernel of \(D\), plays the role of the certificate. The constant labellings and the single
-			condition around the loop are the cohomology groups \(H^0\) and \(H^1\) of a circle in disguise; see
-			<Ref to="cohomology/cochains" />.
+			It is an impossible staircase, and the loop, an element of the kernel of \(D\), is the certificate. The constant labellings and
+			the single condition around the loop will come back in Part IV as the cohomology groups \(H^0\) and \(H^1\) of a circle. That story
+			begins in <Ref to="cohomology/cochains" />.
 		</p>
 	{/snippet}
 </Exercise>
@@ -1657,7 +1768,8 @@
 		</li>
 		<li>
 			Over \(\Z\) we may not divide. The <strong>Smith normal form</strong> \(\operatorname{diag}(d_1, \dots, d_r)\), with
-			\(d_1 \mid d_2 \mid \cdots\), reveals \(\Z^{m-r} \oplus \Z/d_1 \oplus \dots \oplus \Z/d_r\): the source of torsion in homology.
+			\(d_1 \mid d_2 \mid \cdots\), reveals the cokernel \(\Z^{m-r} \oplus \Z/d_1 \oplus \dots \oplus \Z/d_r\): the source of torsion in
+			homology.
 		</li>
 	</ul>
 </Recap>
