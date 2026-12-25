@@ -22,7 +22,7 @@
 	const pos = (m: number, j: number) => [x0 + (j - m / 2) * dx, y0 + m * dy] as const;
 </script>
 
-<Svg viewBox="0 0 {W} {y0 + (rows - 1) * dy + 28}" maxHeight={300} label={t('Pascal’s triangle; row n+1 counts the faces of the n-simplex', 'مثلث پاسکال؛ سطر n+1 وجه‌های سادک n‌بعدی را می‌شمارد')}>
+<Svg viewBox="0 0 {W} {y0 + (rows - 1) * dy + 28}" maxHeight={300} label={t('Pascal’s triangle; row n+1 counts the faces of the n-simplex', 'مثلث پاسکال؛ سطر n+1 وجه‌های سادکِ n‌بعدی را می‌شمارد')}>
 	<!-- the active row -->
 	{#if n + 1 < rows}
 		{@const [ax] = pos(n + 1, 0)}

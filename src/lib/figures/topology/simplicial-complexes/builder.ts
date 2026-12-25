@@ -260,22 +260,22 @@ export function describe(p: Problem, name: (s: number[]) => string): [en: string
 	const b = p.parts[1] ? name(p.parts[1]) : '';
 	switch (p.kind) {
 		case 'missing-face':
-			return [`Rule 1: the edge ${a} of triangle ${b} is missing.`, `قاعدهٔ ۱: یال ${a} از مثلث ${b} کم است.`];
+			return [`Rule 1: the edge ${a} of triangle ${b} is missing.`, `قاعدهٔ ۱: مثلثِ ${b} یالِ ${a} را کم دارد.`];
 		case 'vertex-on-edge':
-			return [`Rule 2: vertex ${a} sits on edge ${b}, but is not one of its faces.`, `قاعدهٔ ۲: رأس ${a} روی یال ${b} نشسته، ولی وجه آن نیست.`];
+			return [`Rule 2: vertex ${a} sits on edge ${b}, but is not one of its faces.`, `قاعدهٔ ۲: رأسِ ${a} روی یالِ ${b} نشسته، ولی وجهِ آن نیست.`];
 		case 'vertex-in-triangle':
-			return [`Rule 2: vertex ${a} sits inside triangle ${b}.`, `قاعدهٔ ۲: رأس ${a} درون مثلث ${b} است.`];
+			return [`Rule 2: vertex ${a} sits inside triangle ${b}.`, `قاعدهٔ ۲: رأسِ ${a} داخلِ مثلثِ ${b} است.`];
 		case 'edges-cross':
-			return [`Rule 2: edges ${a} and ${b} cross at a point that is not a vertex.`, `قاعدهٔ ۲: یال‌های ${a} و ${b} در نقطه‌ای همدیگر را می‌برند که رأس نیست.`];
+			return [`Rule 2: edges ${a} and ${b} cross at a point that is not a vertex.`, `قاعدهٔ ۲: یال‌های ${a} و ${b} در نقطه‌ای همدیگر را قطع می‌کنند که رأس نیست.`];
 		case 'edges-overlap':
 			return [`Rule 2: edges ${a} and ${b} lie on top of each other.`, `قاعدهٔ ۲: یال‌های ${a} و ${b} روی هم افتاده‌اند.`];
 		case 'edge-through-triangle':
-			return [`Rule 2: edge ${a} runs through the inside of triangle ${b}.`, `قاعدهٔ ۲: یال ${a} از درون مثلث ${b} می‌گذرد.`];
+			return [`Rule 2: edge ${a} runs through the inside of triangle ${b}.`, `قاعدهٔ ۲: یالِ ${a} از داخلِ مثلثِ ${b} می‌گذرد.`];
 		case 'triangles-overlap':
 			return [`Rule 2: triangles ${a} and ${b} overlap.`, `قاعدهٔ ۲: مثلث‌های ${a} و ${b} روی هم افتاده‌اند.`];
 		case 'flat-triangle':
-			return [`Triangle ${a} is squashed flat: its corners lie on one line.`, `مثلث ${a} تخت شده است: گوشه‌هایش روی یک خط‌اند.`];
+			return [`Triangle ${a} is squashed flat: its corners lie on one line.`, `مثلثِ ${a} له شده است: گوشه‌هایش روی یک خط‌اند.`];
 		case 'same-point':
-			return [`Vertices ${a} and ${b} sit on the same spot.`, `رأس‌های ${a} و ${b} روی یک نقطه‌اند.`];
+			return [`Vertices ${a} and ${b} sit on the same spot.`, `رأس‌های ${a} و ${b} روی هم افتاده‌اند.`];
 	}
 }

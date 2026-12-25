@@ -62,7 +62,7 @@
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
-	<Svg viewBox="60 60 540 310" maxHeight={380} label={t('A triangle with an edge attached, and its barycentric subdivisions', 'مثلثی که یالی به آن وصل است، و زیرتقسیم‌های گرانیگاهی آن')}>
+	<Svg viewBox="60 60 540 310" maxHeight={380} label={t('A triangle with an edge attached, and its barycentric subdivisions', 'مثلثی که یک یال به آن چسبیده، و زیرتقسیم‌های گرانیگاهی‌اش')}>
 		{#key step}
 			<g>
 				{#each st.K.simplices[2] ?? [] as T, i (i)}
@@ -105,23 +105,23 @@
 		</div>
 		{#if flag}
 			<div class="flagtxt">
-				{t('The corners of this small triangle are the centres of a vertex, an edge and a triangle, each inside the next:', 'گوشه‌های این مثلث کوچک مرکزهای یک رأس، یک یال و یک مثلث‌اند، هر کدام درون بعدی:')}
+				{t('The corners of this small triangle are the centres of a vertex, an edge and a triangle, each inside the next:', 'گوشه‌های این مثلثِ کوچک مرکزِ یک رأس، یک یال و یک مثلث‌اند، هر کدام داخلِ بعدی:')}
 				<span class="chain"><span class="g">{t('vertex', 'رأس')}</span> ⊂ <span class="t">{t('edge', 'یال')}</span> ⊂ <span class="vio">{t('triangle', 'مثلث')}</span></span>
 			</div>
 		{:else if step > 0}
-			<div class="flagtxt dim">{t('Hover or tap a small triangle to see the chain of faces it comes from.', 'روی یک مثلث کوچک بروید یا بزنید تا زنجیرهٔ وجه‌هایی را ببینید که از آن‌ها آمده است.')}</div>
+			<div class="flagtxt dim">{t('Hover or tap a small triangle to see the flag it comes from.', 'نشانگر را روی یک مثلثِ کوچک ببرید یا رویش بزنید تا پرچمش را ببینید.')}</div>
 		{:else}
-			<div class="flagtxt dim">{t('A triangle with an edge attached. Step forward to subdivide.', 'مثلثی که یالی به آن وصل است. یک گام جلو بروید تا زیرتقسیم شود.')}</div>
+			<div class="flagtxt dim">{t('A triangle with an edge attached. Step forward to subdivide.', 'مثلثی که یک یال به آن چسبیده. یک قدم جلو بروید تا زیرتقسیم شود.')}</div>
 		{/if}
 		<div class="legend">
-			<span><i style="background:var(--gold-bright)"></i>{t('old vertex', 'رأس قدیمی')}</span>
-			<span><i style="background:var(--teal)"></i>{t('centre of an edge', 'مرکز یک یال')}</span>
-			<span><i style="background:var(--violet)"></i>{t('centre of a triangle', 'مرکز یک مثلث')}</span>
+			<span><i style="background:var(--gold-bright)"></i>{t('old vertex', 'رأسِ قبلی')}</span>
+			<span><i style="background:var(--teal)"></i>{t('centre of an edge', 'وسطِ یک یال')}</span>
+			<span><i style="background:var(--violet)"></i>{t('centre of a triangle', 'مرکزِ یک مثلث')}</span>
 		</div>
 	</div>
 </div>
 <div class="bar ui">
-	<StepControls bind:step count={3} labels={[t('The complex K', 'همبافت K'), t('One barycentric subdivision', 'یک زیرتقسیم گرانیگاهی'), t('Two subdivisions', 'دو زیرتقسیم')]} interval={2200} />
+	<StepControls bind:step count={3} labels={[t('The complex K', 'همبافتِ K'), t('One barycentric subdivision', 'یک زیرتقسیم گرانیگاهی'), t('Two subdivisions', 'دو زیرتقسیم')]} interval={2200} />
 </div>
 
 <style>

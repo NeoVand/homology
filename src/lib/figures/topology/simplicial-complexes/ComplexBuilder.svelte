@@ -22,7 +22,7 @@
 
 	const presets: Record<string, { name: [en: string, fa: string]; verts: Vtx[]; gens: number[][] }> = {
 		glued: {
-			name: ['Good complex', 'همبافت درست'],
+			name: ['Good complex', 'همبافتِ درست'],
 			verts: [
 				{ id: 0, x: 120, y: 300 },
 				{ id: 1, x: 270, y: 310 },
@@ -40,7 +40,7 @@
 			])
 		},
 		hollow: {
-			name: ['Hollow triangle', 'مثلث توخالی'],
+			name: ['Hollow triangle', 'مثلثِ توخالی'],
 			verts: [
 				{ id: 0, x: 200, y: 320 },
 				{ id: 1, x: 440, y: 320 },
@@ -296,9 +296,9 @@
 	const hint = $derived(
 		{
 			move: t('Drag a vertex to move it.', 'رأس را بکشید تا جابه‌جا شود.'),
-			vertex: t('Tap empty space to add a vertex.', 'روی جای خالی بزنید تا رأسی اضافه شود.'),
-			edge: t('Tap two vertices (or empty space) to join them by an edge.', 'روی دو رأس (یا جای خالی) بزنید تا یالی آن‌ها را به هم وصل کند.'),
-			triangle: t('Tap three vertices (or empty space) to fill a triangle.', 'روی سه رأس (یا جای خالی) بزنید تا مثلثی پر شود.'),
+			vertex: t('Tap empty space to add a vertex.', 'روی جای خالی بزنید تا یک رأس اضافه شود.'),
+			edge: t('Tap two vertices (or empty space) to join them by an edge.', 'روی دو رأس (یا جای خالی) بزنید تا با یک یال به هم وصل شوند.'),
+			triangle: t('Tap three vertices (or empty space) to fill a triangle.', 'روی سه رأس (یا جای خالی) بزنید تا مثلثشان پُر شود.'),
 			erase: t('Tap a vertex, edge or triangle to delete it.', 'روی یک رأس، یال یا مثلث بزنید تا پاک شود.')
 		}[tool]
 	);
@@ -312,7 +312,7 @@
 			viewBox="0 0 {W} {H}"
 			maxHeight={420}
 			bind:svg={svgEl}
-			label={t('A drawing board for building a simplicial complex from vertices, edges and triangles', 'صفحه‌ای برای ساختن همبافت سادکی از رأس، یال و مثلث')}
+			label={t('A drawing board for building a simplicial complex from vertices, edges and triangles', 'صفحه‌ای که روی آن می‌شود با رأس و یال و مثلث همبافت سادکی ساخت')}
 			onpointerdown={down}
 			onpointermove={move}
 			onpointerup={up}
@@ -376,7 +376,7 @@
 				{#each problems.slice(0, 3) as pr, i (i)}
 					<li class:amber={pr.kind === 'missing-face'}>{t(...describe(pr, name))}</li>
 				{/each}
-				{#if problems.length > 3}<li class="more">{t(`…and ${problems.length - 3} more.`, `… و ${num(problems.length - 3)} تای دیگر.`)}</li>{/if}
+				{#if problems.length > 3}<li class="more">{t(`…and ${problems.length - 3} more.`, `… و ${num(problems.length - 3)} تا ایرادِ دیگر.`)}</li>{/if}
 			</ul>
 		{/if}
 		<div class="hint">{hint}</div>
@@ -384,10 +384,10 @@
 </div>
 <div class="bar ui">
 	<Segmented bind:value={tool} options={tools} label={t('Tool', 'ابزار')} />
-	<Toggle bind:checked={autofill} label={t('Fill in missing faces (rule 1)', 'پر کردن وجه‌های جاافتاده (قاعدهٔ ۱)')} />
+	<Toggle bind:checked={autofill} label={t('Fill in missing faces (rule 1)', 'پُر کردنِ وجه‌های جاافتاده (قاعدهٔ ۱)')} />
 </div>
 <div class="bar presets ui">
-	<span class="plabel">{t('Start from:', 'شروع از:')}</span>
+	<span class="plabel">{t('Start from:', 'شروع با:')}</span>
 	{#each Object.entries(presets) as [k, p] (k)}
 		<Button variant="subtle" onclick={() => load(k)}>{t(...p.name)}</Button>
 	{/each}
@@ -397,7 +397,7 @@
 			verts = [];
 			gens = [];
 			pending = [];
-		}}>{t('Clear', 'پاک کردن')}</Button
+		}}>{t('Clear', 'صفحهٔ خالی')}</Button
 	>
 </div>
 

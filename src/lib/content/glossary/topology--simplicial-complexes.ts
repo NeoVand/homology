@@ -6,7 +6,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'simplex',
 		term: 'Simplex',
-		def: 'The simplest solid shape of a given dimension: an \\(n\\)-simplex is the filled-in shape spanned by \\(n+1\\) points in general position — a point (\\(n=0\\)), an edge, a triangle, a tetrahedron, …. Plural: simplices.',
+		def: 'The simplest solid shape of a given dimension: an \\(n\\)-simplex is the filled-in shape spanned by \\(n+1\\) points in general position. So it is a point (\\(n=0\\)), an edge, a triangle, a tetrahedron, and so on. Plural: simplices.',
 		chapter,
 		anchor: 'def-simplex',
 		see: ['face', 'standard-simplex', 'simplicial-complex']
@@ -14,7 +14,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'general-position',
 		term: 'General position (affinely independent)',
-		def: 'Points \\(v_0, \\dots, v_n\\) are in general position if none of them lies on the line, plane or flat space through the others; then they span an honest \\(n\\)-simplex. Three points in a row are not in general position.',
+		def: 'Points \\(v_0, \\dots, v_n\\) are in general position if none of them lies on the line, plane or flat space through the others; then they span an \\(n\\)-simplex. Three points in a row are not in general position.',
 		chapter,
 		anchor: 'def-simplex',
 		see: ['simplex']
@@ -22,7 +22,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'face',
 		term: 'Face (of a simplex)',
-		def: 'A simplex spanned by some (at least one) of the vertices of a given simplex. An \\(n\\)-simplex has \\(\\binom{n+1}{k+1}\\) faces of dimension \\(k\\) — row \\(n+1\\) of Pascal’s triangle — and \\(2^{n+1}-1\\) faces in all.',
+		def: 'A simplex spanned by some (at least one) of the vertices of a given simplex. An \\(n\\)-simplex has \\(\\binom{n+1}{k+1}\\) faces of dimension \\(k\\), as in row \\(n+1\\) of Pascal’s triangle, and \\(2^{n+1}-1\\) faces in all.',
 		chapter,
 		anchor: 'def-face',
 		see: ['simplex']
@@ -126,7 +126,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'mobius-torus',
 		term: 'Seven-vertex (Möbius) torus',
-		def: 'The smallest triangulation of the torus: 7 vertices, 21 edges, 14 triangles \\(\\{i, i+1, i+3\\}\\), \\(\\{i, i+2, i+3\\}\\) (labels mod 7). Every pair of vertices is joined by an edge. Described by A. F. Möbius.',
+		def: 'The smallest triangulation of the torus: 7 vertices, 21 edges, 14 triangles \\(\\{i, i+1, i+3\\}\\), \\(\\{i, i+2, i+3\\}\\) (labels mod 7). Every pair of vertices is joined by an edge. Found in the notes of August Ferdinand Möbius.',
 		chapter,
 		anchor: 'seven-vertex-torus',
 		see: ['csaszar-polyhedron', 'triangulation']
@@ -134,7 +134,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'csaszar-polyhedron',
 		term: 'Császár polyhedron',
-		def: 'A polyhedron with 7 vertices, 21 edges and 14 flat triangular faces, found by Ákos Császár in 1949: the seven-vertex torus built in space without self-crossings. It has no diagonals — every pair of corners is an edge.',
+		def: 'A polyhedron with 7 vertices, 21 edges and 14 flat triangular faces, found by Ákos Császár in 1949: the seven-vertex torus built in space without self-crossings. It has no diagonals, because every pair of corners is joined by an edge.',
 		chapter,
 		anchor: 'seven-vertex-torus',
 		see: ['mobius-torus']
@@ -158,7 +158,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'even-and-odd-orderings',
 		term: 'Even and odd orderings',
-		def: 'An ordering of labels is even or odd according to whether it takes an even or odd number of swaps to reach it from the increasing order — equivalently, whether the number of pairs out of order is even or odd. \\([1,2,0]\\) is even; \\([1,0,2]\\) is odd.',
+		def: 'An ordering of labels is even or odd according to whether it takes an even or odd number of swaps to reach it from the increasing order. It comes to the same to ask whether the number of pairs out of order is even or odd. \\([1,2,0]\\) is even; \\([1,0,2]\\) is odd.',
 		chapter,
 		anchor: 'orientation',
 		see: ['orientation-of-a-simplex']
@@ -166,7 +166,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'coherent-orientation',
 		term: 'Coherent orientation',
-		def: 'An orientation of every triangle of a triangulated surface such that any two triangles sharing an edge run along it in opposite directions. Possible exactly when the surface is orientable.',
+		def: 'An orientation of every triangle of a triangulated surface such that any two triangles sharing an edge run along it in opposite directions. Such a choice is possible if and only if the surface is orientable.',
 		chapter,
 		anchor: 'orientation',
 		see: ['orientation-of-a-simplex']
@@ -182,7 +182,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'barycentric-subdivision',
 		term: 'Barycentric subdivision',
-		def: 'The finer complex \\(\\operatorname{sd} K\\) with a vertex at the barycentre of every simplex of \\(K\\), and a simplex for every chain of faces \\(\\sigma_0 \\subset \\sigma_1 \\subset \\dots\\). A triangle becomes 6 triangles; an \\(n\\)-simplex becomes \\((n+1)!\\) pieces.',
+		def: 'The finer complex \\(\\operatorname{sd} K\\) with a vertex at the barycentre of every simplex of \\(K\\), and a simplex for every flag of faces \\(\\sigma_0 \\subset \\sigma_1 \\subset \\dots\\), each contained in the next. A triangle becomes 6 small triangles; an \\(n\\)-simplex becomes \\((n+1)!\\) small ones.',
 		chapter,
 		anchor: 'barycentric-subdivision',
 		see: ['barycentre']
@@ -198,7 +198,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'cell',
 		term: 'Cell (n-cell)',
-		def: 'An open \\(n\\)-dimensional disk used as a building block: a 0-cell is a point, a 1-cell an open arc, a 2-cell an open disk, a 3-cell an open ball.',
+		def: 'An \\(n\\)-dimensional disk, rim included, used as a building block: a 0-cell is a point, a 1-cell an arc with its two ends, a 2-cell a disk with its boundary circle, a 3-cell a solid ball with its boundary sphere. It is glued on by its rim; the inside is what it adds to the space, and some books call only the inside the cell.',
 		chapter,
 		anchor: 'cw-complexes',
 		see: ['cw-complex', 'attaching-map']

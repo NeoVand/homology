@@ -74,7 +74,7 @@
 
 <div class="wrap">
 	<div class="panels">
-		<Svg viewBox="0 30 260 240" maxHeight={290} label={t('An oriented edge; the arrow follows the order of its vertices', 'یالی جهت‌دار؛ پیکان از ترتیب رأس‌ها پیروی می‌کند')}>
+		<Svg viewBox="0 30 260 240" maxHeight={290} label={t('An oriented edge; the arrow follows the order of its vertices', 'یالی جهت‌دار؛ پیکان به ترتیبِ رأس‌ها می‌رود')}>
 			<line x1={EV[0][0]} y1={EV[0][1]} x2={EV[1][0]} y2={EV[1][1]} class="e" />
 			<path d={chevron(EV[edge[0]], EV[edge[1]], 12)} class="chev" class:violet={edge[0] === 1} />
 			{#each EV as v, i (i)}
@@ -83,7 +83,7 @@
 			{/each}
 			<SvgTeX x={130} y={245} tex={list(edge)} size={19} color={edge[0] === 0 ? 'var(--gold-bright)' : 'var(--violet)'} w={160} h={30} />
 		</Svg>
-		<Svg viewBox="0 0 320 270" maxHeight={300} label={t('An oriented triangle; the arrows follow the order of its vertices', 'مثلثی جهت‌دار؛ پیکان‌ها از ترتیب رأس‌ها پیروی می‌کنند')}>
+		<Svg viewBox="0 0 320 270" maxHeight={300} label={t('An oriented triangle; the arrows follow the order of its vertices', 'مثلثی جهت‌دار؛ پیکان‌ها به ترتیبِ رأس‌ها می‌روند')}>
 			<polygon points={TV.map((p) => p.join(',')).join(' ')} class="t" class:cw={!even} />
 			{#each [0, 1, 2] as k (k)}
 				{@const a = TV[tri[k]]}
@@ -119,12 +119,12 @@
 				{#if edge[0] === 0}
 					یال: <TeX tex="[v_0,v_1]" /> از <TeX tex="v_0" /> به <TeX tex="v_1" /> می‌رود.
 				{:else}
-					یال: <TeX tex="[v_1,v_0]" /> در جهت عکس می‌رود، پس می‌نویسیم <TeX tex="[v_1,v_0] = -[v_0,v_1]" />.
+					یال: <TeX tex="[v_1,v_0]" /> برعکس می‌رود، پس می‌نویسیم <TeX tex="[v_1,v_0] = -[v_0,v_1]" />.
 				{/if}
 			</div>
 			<div>
-				مثلث: تا اینجا {num(swaps)} جابه‌جایی. <TeX tex={list(tri)} /> با تعداد {even ? 'زوجی' : 'فردی'} جابه‌جایی از <TeX tex="[v_0,v_1,v_2]" /> به دست می‌آید:
-				<span class:gold={even} class:violet={!even}>{even ? 'همان جهت' : 'جهت عکس'}</span>.
+				مثلث: تا اینجا {num(swaps)} جابه‌جایی. <TeX tex={list(tri)} /> با تعدادِ {even ? 'زوجی' : 'فردی'} جابه‌جایی از <TeX tex="[v_0,v_1,v_2]" /> به دست می‌آید:
+				<span class:gold={even} class:violet={!even}>{even ? 'همان جهت' : 'جهتِ عکس'}</span>.
 			</div>
 		{:else}
 			<div>
@@ -144,12 +144,12 @@
 <div class="bar ui">
 	<div class="group">
 		<span class="who">{t('Edge', 'یال')}</span>
-		<Button variant="ghost" onclick={() => (edge = [edge[1], edge[0]])}>{t('swap the ends', 'جابه‌جایی دو سر')}</Button>
+		<Button variant="ghost" onclick={() => (edge = [edge[1], edge[0]])}>{t('swap the ends', 'جابه‌جاییِ دو سر')}</Button>
 	</div>
 	<div class="group">
 		<span class="who">{t('Triangle', 'مثلث')}</span>
-		<Button variant="ghost" onclick={() => swapTri(0, 1)}>{t('swap 1st and 2nd', 'جابه‌جایی اولی و دومی')}</Button>
-		<Button variant="ghost" onclick={() => swapTri(1, 2)}>{t('swap 2nd and 3rd', 'جابه‌جایی دومی و سومی')}</Button>
+		<Button variant="ghost" onclick={() => swapTri(0, 1)}>{t('swap 1st and 2nd', 'جابه‌جاییِ اولی و دومی')}</Button>
+		<Button variant="ghost" onclick={() => swapTri(1, 2)}>{t('swap 2nd and 3rd', 'جابه‌جاییِ دومی و سومی')}</Button>
 		<Button
 			variant="ghost"
 			onclick={() => {

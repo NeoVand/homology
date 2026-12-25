@@ -155,17 +155,17 @@
 	}
 
 	const shapes = $derived([
-		{ value: 'straight' as const, label: t('Closed straight', 'بستن بی‌پیچ') },
+		{ value: 'straight' as const, label: t('Closed straight', 'بستنِ صاف') },
 		{ value: 'twisted' as const, label: t('Closed with a half twist', 'بستن با نیم‌پیچ') }
 	]);
 </script>
 
 <div class="two">
 	<div class="flat">
-		<Svg viewBox="0 0 440 174" maxHeight={230} label={t('A strip of six triangles, each with arrows showing its direction of travel; the first and last sides are glued', 'نواری از شش مثلث که پیکان‌های هر کدام جهت دور زدنش را نشان می‌دهد؛ ضلع اول و آخر به هم چسبیده‌اند')}>
+		<Svg viewBox="0 0 440 174" maxHeight={230} label={t('A strip of six triangles, each with arrows showing its direction of travel; the first and last sides are glued', 'نواری از شش مثلث؛ پیکان‌های هر مثلث نشان می‌دهند از کدام طرف دورش می‌گردیم؛ یالِ اول و آخرِ نوار به هم چسبیده‌اند')}>
 			{#each band as { corners }, i (i)}
 				<!-- svelte-ignore a11y_click_events_have_key_events -->
-				<g class="tri" class:turned={flipped[i]} role="button" tabindex="-1" aria-label="{t('Turn triangle', 'برگرداندن مثلث')} {num(i + 1)}" onclick={() => flip(i)}>
+				<g class="tri" class:turned={flipped[i]} role="button" tabindex="-1" aria-label="{t('Turn triangle', 'برعکس کردنِ جهتِ مثلث')} {num(i + 1)}" onclick={() => flip(i)}>
 					<polygon points={corners.map((p) => at(p).join(',')).join(' ')} class="face" />
 					{#each [0, 1, 2] as k (k)}
 						{@const [a, b] = side(i, k, flipped[i]).map(at)}
@@ -196,27 +196,27 @@
 			height={300}
 			camera={{ position: [0.4, 2.7, 4.4], fov: 38 }}
 			controls={{ autoRotate: true, autoRotateSpeed: 0.4 }}
-			label={t('The same six triangles closed up into a band', 'همان شش مثلث که به‌صورت یک نوار بسته شده‌اند')}
+			label={t('The same six triangles closed up into a band', 'همان شش مثلث، وقتی دو سرِ نوار به هم رسیده‌اند')}
 		/>
 	</div>
 </div>
 <p class="readout ui" aria-live="polite">
 	{#if count === 0}
-		<span class="good">{t('No clashes: this band is coherently oriented', 'ناسازگاری نیست: این نوار جهت سازگار دارد')} <Mark ok /></span>
+		<span class="good">{t('No clashes: this band is coherently oriented', 'هیچ ناسازگاری‌ای نیست: جهت‌های این نوار سازگارند')} <Mark ok /></span>
 	{:else}
 		<b>{t(count === 1 ? '1 clash' : `${count} clashes`, `${num(count)} ناسازگاری`)}</b>
 		{#if shape === 'straight'}
-			{t('(rose). Tap triangles to turn them round until none is left.', '(صورتی). روی مثلث‌ها بزنید و برشان گردانید تا هیچ ناسازگاری‌ای نماند.')}
+			{t('(rose). Tap triangles to turn them round until none is left.', '(صورتی). روی مثلث‌ها بزنید و جهتشان را برعکس کنید تا هیچ‌کدام نماند.')}
 		{:else}
 			{t(
-				'(rose). Turning a triangle changes two of the shared edges, so the number of clashes stays odd: it can never be 0.',
-				'(صورتی). برگرداندن هر مثلث وضع دو یال مشترک را عوض می‌کند، پس تعداد ناسازگاری‌ها همیشه فرد می‌ماند و هرگز صفر نمی‌شود.'
+				'(rose). Turning a triangle changes both of its shared edges, so the number of clashes stays odd: it can never be 0.',
+				'(صورتی). جهتِ هر مثلث را که برعکس کنید، وضعِ هر دو یالِ مشترکش عوض می‌شود. پس تعدادِ ناسازگاری‌ها فرد می‌ماند و هیچ‌وقت صفر نمی‌شود.'
 			)}
 		{/if}
 	{/if}
 </p>
 <div class="bar ui">
-	<Segmented bind:value={shape} options={shapes} label={t('How the strip is closed', 'نوار چگونه بسته شود')} />
+	<Segmented bind:value={shape} options={shapes} label={t('How the strip is closed', 'نوار چطور بسته شود')} />
 	<Button variant="ghost" onclick={() => (flipped = [...START])}>{t('Start again', 'از نو')}</Button>
 </div>
 

@@ -20,7 +20,7 @@
 		{
 			ok: true,
 			title: ['Glued along an edge', 'چسبیده در یک یال'],
-			why: ['They meet in a whole common edge.', 'برخوردشان یک یال کامل و مشترک است.'],
+			why: ['They meet in a whole common edge.', 'اشتراکشان یک یالِ کامل است.'],
 			tris: [
 				[
 					[30, 130],
@@ -43,7 +43,7 @@
 		{
 			ok: true,
 			title: ['Glued at a corner', 'چسبیده در یک گوشه'],
-			why: ['They meet in a single common vertex.', 'برخوردشان فقط یک رأس مشترک است.'],
+			why: ['They meet in a single common vertex.', 'اشتراکشان فقط یک رأس است.'],
 			tris: [
 				[
 					[24, 120],
@@ -67,7 +67,7 @@
 		{
 			ok: false,
 			title: ['A missing edge', 'یک یال کم است'],
-			why: ['Rule 1 fails: a face of the triangle is not in the list.', 'قاعدهٔ ۱ برقرار نیست: یکی از وجه‌های مثلث در فهرست نیست.'],
+			why: ['Rule 1 fails: a face of the triangle is missing.', 'قاعدهٔ ۱ برقرار نیست: یکی از وجه‌های مثلث جا مانده.'],
 			tris: [
 				[
 					[40, 130],
@@ -90,7 +90,7 @@
 		{
 			ok: false,
 			title: ['A corner on an edge', 'گوشه‌ای روی یک یال'],
-			why: ['Rule 2 fails: they meet in a point that is a vertex of one but not of the other.', 'قاعدهٔ ۲ برقرار نیست: نقطهٔ برخورد رأسِ یکی هست ولی رأس دیگری نیست.'],
+			why: ['Rule 2 fails: they meet in a point that is a vertex of one but not of the other.', 'قاعدهٔ ۲ برقرار نیست: نقطهٔ مشترکشان رأسِ یکی هست ولی رأسِ دیگری نیست.'],
 			tris: [
 				[
 					[20, 130],
@@ -115,8 +115,8 @@
 		},
 		{
 			ok: false,
-			title: ['Overlapping triangles', 'مثلث‌های روی هم افتاده'],
-			why: ['Rule 2 fails: they share a whole region that is not a face of either.', 'قاعدهٔ ۲ برقرار نیست: ناحیهٔ مشترکشان وجه هیچ‌کدام نیست.'],
+			title: ['Overlapping triangles', 'مثلث‌هایی که روی هم افتاده‌اند'],
+			why: ['Rule 2 fails: they share a whole region that is not a face of either.', 'قاعدهٔ ۲ برقرار نیست: ناحیهٔ مشترکشان وجهِ هیچ‌کدام نیست.'],
 			tris: [
 				[
 					[25, 130],
@@ -145,7 +145,7 @@
 		},
 		{
 			ok: false,
-			title: ['Edges that cross', 'یال‌هایی که همدیگر را می‌برند'],
+			title: ['Edges that cross', 'یال‌هایی که همدیگر را قطع می‌کنند'],
 			why: ['Rule 2 fails: two edges meet at a point that is not a vertex.', 'قاعدهٔ ۲ برقرار نیست: دو یال در نقطه‌ای به هم می‌رسند که رأس نیست.'],
 			tris: [],
 			edges: [

@@ -24,15 +24,15 @@
 		return shape === 'torus'
 			? [
 					{ label: point, cells: [1, 0, 0], a: 0, b: 0, disk: 0, s: 0 },
-					{ label: t('A 1-cell: the loop a, both ends at v', isolateMath('یک ۱-سلول: طوقهٔ a، که هر دو سرش در v است')), cells: [1, 1, 0], a: 1, b: 0, disk: 0, s: 0 },
-					{ label: t('Another 1-cell: the loop b', isolateMath('یک ۱-سلول دیگر: طوقهٔ b')), cells: [1, 2, 0], a: 1, b: 1, disk: 0, s: 0 },
-					{ label: t('A disk, its rim marked a, b, a⁻¹, b⁻¹', isolateMath('یک قرص که روی لبه‌اش a، b، a⁻¹، b⁻¹ نوشته شده')), cells: [1, 2, 0], a: 1, b: 1, disk: 1, s: 0 },
-					{ label: t('Its rim is glued to the loops: a 2-cell', 'لبه‌اش به طوقه‌ها می‌چسبد: یک ۲-سلول'), cells: [1, 2, 1], a: 1, b: 1, disk: 1, s: 1 }
+					{ label: t('A 1-cell: the loop a, both ends at v', isolateMath('یک ۱-سلول: حلقهٔ a، که هر دو سرش به v چسبیده')), cells: [1, 1, 0], a: 1, b: 0, disk: 0, s: 0 },
+					{ label: t('Another 1-cell: the loop b', isolateMath('یک ۱-سلولِ دیگر: حلقهٔ b')), cells: [1, 2, 0], a: 1, b: 1, disk: 0, s: 0 },
+					{ label: t('A disk, its rim marked a, b, a⁻¹, b⁻¹', isolateMath('یک قرص؛ روی لبه‌اش نوشته‌ایم a، b، a⁻¹، b⁻¹')), cells: [1, 2, 0], a: 1, b: 1, disk: 1, s: 0 },
+					{ label: t('Its rim is glued to the loops: a 2-cell', 'لبه‌اش به حلقه‌ها می‌چسبد: یک ۲-سلول'), cells: [1, 2, 1], a: 1, b: 1, disk: 1, s: 1 }
 				]
 			: [
 					{ label: point, cells: [1, 0, 0], a: 0, b: 0, disk: 0, s: 0 },
 					{ label: t('A disk', 'یک قرص'), cells: [1, 0, 0], a: 0, b: 0, disk: 1, s: 0 },
-					{ label: t('Its whole rim is glued to the point: a 2-cell', 'همهٔ لبه‌اش به نقطه می‌چسبد: یک ۲-سلول'), cells: [1, 0, 1], a: 0, b: 0, disk: 1, s: 1 }
+					{ label: t('Its whole rim is glued to the point: a 2-cell', 'کلِ لبه‌اش به نقطه می‌چسبد: یک ۲-سلول'), cells: [1, 0, 1], a: 0, b: 0, disk: 1, s: 1 }
 				];
 	});
 	// the two constructions have different lengths: never read past the end of one
@@ -155,7 +155,7 @@
 			if (side !== lastSide) {
 				lastSide = side;
 				const color = side % 2 ? 'var(--teal)' : 'var(--gold-bright)';
-				labR.set(`<span style="color:${color}">${t('along', 'در راستای')} ${tex(words[side])}</span>`);
+				labR.set(`<span style="color:${color}">${t('along', 'روی')} ${tex(words[side])}</span>`);
 			}
 			return true;
 		}
@@ -211,14 +211,14 @@
 		height={440}
 		camera={{ position: [0, 4.1, 4.5], fov: 40 }}
 		controls={{ autoRotate: true, autoRotateSpeed: 0.35 }}
-		label={t('A shape built from cells: a point, loops through it, and a disk whose rim is glued to them', 'شکلی که از سلول‌ها ساخته می‌شود: یک نقطه، طوقه‌هایی که از آن می‌گذرند، و قرصی که لبه‌اش به آن‌ها می‌چسبد')}
+		label={t('A shape built from cells: a point, loops through it, and a disk whose rim is glued to them', 'شکلی که از سلول‌ها می‌سازیم: یک نقطه، حلقه‌هایی که از آن می‌گذرند، و قرصی که لبه‌اش به آن‌ها می‌چسبد')}
 	/>
 </div>
 <div class="readout ui" aria-live="polite">
 	<div class="cells">
-		<span>{t('Built so far:', 'تا اینجا:')}</span>
+		<span>{t('Built so far:', 'تا اینجا داریم:')}</span>
 		<span>{@render count(cells[0], ['point', 'points'], 'نقطه')}</span>
-		<span>{@render count(cells[1], ['loop', 'loops'], 'طوقه')}</span>
+		<span>{@render count(cells[1], ['loop', 'loops'], 'حلقه')}</span>
 		<span>{@render count(cells[2], ['disk', 'disks'], 'قرص')}</span>
 	</div>
 	<div class="alt">

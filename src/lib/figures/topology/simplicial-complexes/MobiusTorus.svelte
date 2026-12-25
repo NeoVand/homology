@@ -224,7 +224,7 @@
 <div class="two">
 	<div class="flat" bind:clientWidth={cw}>
 		<!-- on phones, crop the empty margins round the hexagon so the numbered vertices are drawn larger -->
-		<Svg viewBox={cw < 400 ? '92 40 336 300' : '40 30 440 340'} maxHeight={380} label={t('The triangulated plane with each vertex labelled by a number from 0 to 6; the labels repeat periodically', 'صفحهٔ مثلث‌بندی‌شده که هر رأسش شماره‌ای از ۰ تا ۶ دارد؛ شماره‌ها به‌طور منظم تکرار می‌شوند')}>
+		<Svg viewBox={cw < 400 ? '92 40 336 300' : '40 30 440 340'} maxHeight={380} label={t('The triangulated plane with each vertex labelled by a number from 0 to 6; the labels repeat periodically', 'صفحه‌ای که با مثلث پوشانده شده و هر رأسش شماره‌ای از ۰ تا ۶ دارد؛ شماره‌ها با نظم تکرار می‌شوند')}>
 			{#each homeTris as T, i (i)}
 				<polygon points={T.map((p) => `${X(p)},${Y(p)}`).join(' ')} class="home" />
 			{/each}
@@ -257,7 +257,7 @@
 				</g>
 			{/each}
 		</Svg>
-		<div class="keys ui" role="group" aria-label={t('Choose a vertex', 'یک رأس را انتخاب کنید')}>
+		<div class="keys ui" role="group" aria-label={t('Choose a vertex', 'یک رأس انتخاب کنید')}>
 			{#each [0, 1, 2, 3, 4, 5, 6] as L (L)}
 				<button class:on={picked === L} style="--c:{sevenCss[L]}" onclick={() => pick(L)} aria-pressed={picked === L}>{num(L)}</button>
 			{/each}
@@ -269,7 +269,7 @@
 			height={400}
 			camera={{ position: [0, 3.2, 5.0], fov: 40 }}
 			controls={{ autoRotate: true, autoRotateSpeed: 0.45 }}
-			label={t('The seven-vertex torus in space: every pair of its seven coloured vertices is joined by an edge', 'چنبرهٔ هفت‌رأسی در فضا: هر دو رأس از هفت رأس رنگی آن با یالی به هم وصل‌اند')}
+			label={t('The seven-vertex torus in space: every pair of its seven coloured vertices is joined by an edge', 'چنبرهٔ هفت‌رأسی در فضا: هفت رأسِ رنگی دارد و هر دو تایشان با یک یال به هم وصل‌اند')}
 		/>
 	</div>
 </div>
@@ -279,13 +279,13 @@
 			>{t('Vertex', 'رأس')} <b style="color:{sevenCss[picked]}">{num(picked)}</b>
 			{t('is joined to', 'به')}
 			{#each [...neighbours].sort((a, b) => a - b) as m, i (m)}<b style="color:{sevenCss[m]}">{num(m)}</b>{i < 5 ? t(', ', '، ') : ''}{/each}
-			{t('— all six others.', 'وصل است، یعنی به هر شش رأس دیگر.')}</span
+			{t('(all six others).', 'وصل است، یعنی به هر شش رأسِ دیگر.')}</span
 		>
 	{:else}
 		<span>{t('Tap a vertex.', 'روی یک رأس بزنید.')}</span>
 	{/if}
 	<span class="tally" class:done={seen.size === 21}
-		>{t(`Pairs checked: ${seen.size} of 21`, `جفت‌های دیده‌شده: ${num(seen.size)} از ۲۱`)}{#if seen.size === 21}{t(': every pair is an edge', '؛ هر جفت یک یال است')} <Mark ok />{/if}</span
+		>{t(`Pairs checked: ${seen.size} of 21`, `جفت‌هایی که دیده‌اید: ${num(seen.size)} از ۲۱`)}{#if seen.size === 21}{t(': every pair is an edge', '؛ همهٔ جفت‌ها یال‌اند')} <Mark ok />{/if}</span
 	>
 </div>
 <div class="bar ui">
@@ -295,9 +295,9 @@
 			{ value: 'torus', label: t('Drawn on a torus', 'روی چنبره') },
 			{ value: 'csaszar', label: t('Császár’s polyhedron', 'چندوجهی چاسار') }
 		]}
-		label={t('How to show it in space', 'چگونه در فضا نشان داده شود')}
+		label={t('How to show it in space', 'در فضا به چه شکلی دیده شود')}
 	/>
-	<Button variant="subtle" onclick={() => ((seen = new Set()), (picked = null))}>{t('Reset count', 'شمارش از نو')}</Button>
+	<Button variant="subtle" onclick={() => ((seen = new Set()), (picked = null))}>{t('Reset count', 'شمردن از نو')}</Button>
 </div>
 
 <style>

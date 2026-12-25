@@ -220,7 +220,7 @@
 			height={400}
 			camera={{ position: [0.4, 0.7, 5.6], fov: 38 }}
 			controls={{ autoRotate: true, autoRotateSpeed: 0.55 }}
-			label={t('A simplex drawn in 3D with its faces of one dimension lit up one at a time while they are counted', 'سادکی در فضا که وجه‌هایش با یک بُعد معین یکی‌یکی روشن و شمرده می‌شوند')}
+			label={t('A simplex drawn in 3D with its faces of one dimension lit up one at a time while they are counted', 'سادکی در فضا؛ همهٔ وجه‌هایی که یک بُعد دارند یکی‌یکی روشن و شمرده می‌شوند')}
 		/>
 	</div>
 	<div class="side ui">
@@ -250,7 +250,7 @@
 		<PascalTriangle bind:n bind:k />
 		<p class="cap">
 			{#if isFa()}
-				سطر {num(n + 1)} مثلث پاسکال تعداد وجه‌های <TeX tex={`\\Delta^{${n}}`} /> را می‌دهد. روی یک عدد بزنید.
+				سطر {num(n + 1)} مثلث پاسکال تعدادِ وجه‌های <TeX tex={`\\Delta^{${n}}`} /> را می‌دهد. روی یک عدد بزنید.
 			{:else}
 				Row {n + 1} of Pascal’s triangle counts the faces of <TeX tex={`\\Delta^{${n}}`} />. Tap an entry.
 			{/if}
@@ -258,7 +258,7 @@
 	</div>
 </div>
 <div class="bar ui">
-	<Segmented bind:value={n} options={nOptions} label={t('Dimension of the simplex', 'بُعد سادک')} />
+	<Segmented bind:value={n} options={nOptions} label={t('Dimension of the simplex', 'بُعدِ سادک')} />
 	<Button variant="ghost" onclick={() => replay++}>{t('Count again', 'دوباره بشمار')}</Button>
 </div>
 

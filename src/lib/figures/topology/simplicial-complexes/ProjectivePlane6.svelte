@@ -116,7 +116,7 @@
 
 <div class="two">
 	<div class="flat">
-		<Svg viewBox="20 20 360 360" maxHeight={380} label={t('The six-vertex projective plane drawn as a disk: a centre vertex, and ten points on the boundary circle where opposite points carry the same label', 'صفحهٔ تصویری شش‌رأسی به شکل یک قرص: یک رأس در مرکز، و ده نقطه روی دایرهٔ مرزی که نقطه‌های روبه‌روی آن یک شماره دارند')}>
+		<Svg viewBox="20 20 360 360" maxHeight={380} label={t('The six-vertex projective plane drawn as a disk: a centre vertex, and ten points on the boundary circle where opposite points carry the same label', 'صفحهٔ تصویریِ شش‌رأسی به شکلِ قرص: یک رأس در مرکز، و ده نقطه روی دایرهٔ مرز، که هر دو نقطهٔ روبه‌رویش یک شماره دارند')}>
 			<circle cx={C} cy={C} r={R + 0.5} class="rim" />
 			{#each pic.triangles as T, i (i)}
 				<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
@@ -175,23 +175,23 @@
 	</div>
 </div>
 <div class="below ui">
-	<div class="keys" role="group" aria-label={t('Choose a vertex', 'یک رأس را انتخاب کنید')}>
+	<div class="keys" role="group" aria-label={t('Choose a vertex', 'یک رأس انتخاب کنید')}>
 		{#each [0, 1, 2, 3, 4, 5] as L (L)}
 			<button class:on={vertex === L} onclick={() => pickVertex(L)} aria-pressed={vertex === L}>{num(L)}</button>
 		{/each}
 	</div>
 	<p class="note" aria-live="polite">
 		{#if triangle !== null}
-			{t('One triangle of the projective plane, and the two opposite triangles of the icosahedron that become it:', 'یک مثلث صفحهٔ تصویری، و دو مثلث روبه‌روی بیست‌وجهی که با چسباندن همین یک مثلث می‌شوند:')}
+			{t('One triangle of the projective plane, and the two opposite triangles of the icosahedron that become it:', 'یک مثلث از صفحهٔ تصویری، و دو مثلثِ روبه‌روی بیست‌وجهی که با چسباندن همین یک مثلث شده‌اند:')}
 			<TeX tex={`\\{${[...pic.labelTriangles[triangle]].sort((a, b) => a - b).join(', ')}\\}`} />
 		{:else if vertex === null}
 			{t('Tap a vertex or a triangle.', 'روی یک رأس یا یک مثلث بزنید.')}
 		{:else if vertex === 0}
-			{t('Vertex 0 is in the middle of the disk, and it is two opposite corners of the icosahedron. It is joined to all five others.', 'رأس ۰ در وسط قرص است، و دو گوشهٔ روبه‌روی بیست‌وجهی. به هر پنج رأس دیگر وصل است.')}
+			{t('Vertex 0 is in the middle of the disk, and it is two opposite corners of the icosahedron. It is joined to all five others.', 'رأسِ ۰ وسطِ قرص است و در بیست‌وجهی دو گوشهٔ روبه‌روی هم. به هر پنج رأسِ دیگر وصل است.')}
 		{:else}
 			{t(
 				`Vertex ${vertex} appears twice on the circle, at opposite points, and is two opposite corners of the icosahedron. It is joined to all five others.`,
-				`رأس ${num(vertex)} دو بار روی دایره آمده، در دو نقطهٔ روبه‌رو، و دو گوشهٔ روبه‌روی بیست‌وجهی است. به هر پنج رأس دیگر وصل است.`
+				`رأسِ ${num(vertex)} دو بار روی دایره آمده، در دو نقطهٔ روبه‌روی هم، و در بیست‌وجهی دو گوشهٔ روبه‌روی هم است. به هر پنج رأسِ دیگر وصل است.`
 			)}
 		{/if}
 	</p>

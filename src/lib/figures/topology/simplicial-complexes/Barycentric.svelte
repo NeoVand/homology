@@ -103,7 +103,7 @@
 			const i = neg.indexOf(true);
 			return {
 				kind: 'outside',
-				text: t(`The point is outside the triangle, because t${S[i]} is negative.`, isolateMath(`نقطه بیرون مثلث است، چون t${S[i]} منفی است.`))
+				text: t(`The point is outside the triangle, because t${S[i]} is negative.`, isolateMath(`نقطه بیرونِ مثلث است، چون t${S[i]} منفی است.`))
 			};
 		}
 		const nz = zero.filter(Boolean).length;
@@ -111,7 +111,7 @@
 			const i = zero.indexOf(false);
 			return {
 				kind: 'vertex',
-				text: t(`The point is at the corner v${S[i]}: a 0-dimensional face.`, isolateMath(`نقطه روی گوشهٔ v${S[i]} است: وجهی با بُعد صفر.`)),
+				text: t(`The point is at the corner v${S[i]}: a 0-dimensional face.`, isolateMath(`نقطه روی گوشهٔ v${S[i]} است: وجهی با بُعدِ صفر.`)),
 				face: [i]
 			};
 		}
@@ -121,11 +121,11 @@
 			const e = `[v${S[f[0]]}, v${S[f[1]]}]`;
 			return {
 				kind: 'edge',
-				text: t(`The point is on the edge ${e}: a 1-dimensional face (t${S[i]} = 0).`, isolateMath(`نقطه روی یال ${e} است: وجهی یک‌بعدی (t${S[i]} = 0).`)),
+				text: t(`The point is on the edge ${e}: a 1-dimensional face (t${S[i]} = 0).`, isolateMath(`نقطه روی یالِ ${e} است: وجهی یک‌بعدی (t${S[i]} = 0).`)),
 				face: f
 			};
 		}
-		return { kind: 'inside', text: t('The point is inside the triangle: all three coordinates are positive.', 'نقطه درون مثلث است: هر سه مختصه مثبت‌اند.') };
+		return { kind: 'inside', text: t('The point is inside the triangle: all three coordinates are positive.', 'نقطه داخلِ مثلث است: هر سه مختصه مثبت‌اند.') };
 	});
 	/** a term of the sum, "+ 0.35 v₁", with the sign of its weight */
 	const term = (i: number) => {
@@ -137,7 +137,7 @@
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
-	<Svg viewBox="0 0 640 {k > 1 ? 424 : 442}" maxHeight={440} bind:svg={svgEl} label={t('A triangle with a draggable point and its three barycentric coordinates', 'مثلثی با نقطه‌ای که می‌شود آن را کشید، و سه مختصهٔ گرانیگاهی آن')}>
+	<Svg viewBox="0 0 640 {k > 1 ? 424 : 442}" maxHeight={440} bind:svg={svgEl} label={t('A triangle with a draggable point and its three barycentric coordinates', 'مثلثی با یک نقطه که می‌شود آن را کشید، و سه مختصهٔ گرانیگاهیِ نقطه')}>
 		<!-- the three sub-triangles: each has area proportional to the weight of the opposite corner -->
 		{#if showAreas && where.kind !== 'outside'}
 			{#each [0, 1, 2] as i (i)}
@@ -189,7 +189,7 @@
 			class:dragging
 			role="slider"
 			tabindex="0"
-			aria-label={t('Point inside the triangle; use arrow keys to move', 'نقطهٔ درون مثلث؛ با کلیدهای جهت حرکتش دهید')}
+			aria-label={t('Point inside the triangle; use arrow keys to move', 'نقطهٔ داخلِ مثلث؛ با کلیدهای جهت حرکتش بدهید')}
 			aria-valuemin={0}
 			aria-valuemax={100}
 			aria-valuenow={Math.round(w[0] * 100)}
@@ -218,7 +218,7 @@
 </div>
 <div class="bar ui">
 	<Button variant="ghost" onclick={() => (w = [1 / 3, 1 / 3, 1 / 3])}>{t('Centre', 'مرکز')}</Button>
-	<Button variant="ghost" onclick={() => (w = [0.5, 0.5, 0])}>{t('Midpoint of an edge', 'وسط یک یال')}</Button>
+	<Button variant="ghost" onclick={() => (w = [0.5, 0.5, 0])}>{t('Midpoint of an edge', 'وسطِ یک یال')}</Button>
 	<Button variant="ghost" onclick={() => (w = [0, 0, 1])}>{t('A corner', 'یک گوشه')}</Button>
 	<Toggle bind:checked={showAreas} label={t('Show areas', 'نمایش مساحت‌ها')} />
 </div>

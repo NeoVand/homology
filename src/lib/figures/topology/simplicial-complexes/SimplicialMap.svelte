@@ -51,7 +51,7 @@
 </script>
 
 <div class="wrap" bind:clientWidth={cw}>
-	<Svg viewBox={narrow ? '100 6 440 384' : '0 0 640 400'} maxHeight={400} label={t('A simplicial map shown as a morph: the source is carried vertex by vertex onto its image', 'یک نگاشت سادکی به‌صورت حرکت: مبدأ رأس به رأس روی نگاره‌اش برده می‌شود')}>
+	<Svg viewBox={narrow ? '100 6 440 384' : '0 0 640 400'} maxHeight={400} label={t('A simplicial map shown as a morph: the source is carried vertex by vertex onto its image', 'یک نگاشت سادکی به‌صورت حرکت: هر رأسِ مبدأ به طرفِ نگاره‌اش می‌رود')}>
 		{#if ex === 'wrap'}
 			<!-- the target: a hollow triangle -->
 			<polygon points={tri.map((p) => p.join(',')).join(' ')} class="target" />
@@ -92,7 +92,7 @@
 				<span><TeX tex={'f(2)=f(5)=\\textcolor{#a493ff}{w_2}'} /></span></span
 			>
 			{#if isFa()}
-				<span>هر یال <TeX tex={'[i,\\,i+1]'} /> روی یکی از یال‌های مثلث می‌نشیند، پس شش‌ضلعی دو بار مثلث را دور می‌زند.</span>
+				<span>هر یال <TeX tex={'[i,\\,i+1]'} /> روی یکی از یال‌های مثلث می‌نشیند، پس شش‌ضلعی دو بار دورِ مثلث می‌گردد.</span>
 			{:else}
 				<span>Every edge <TeX tex={'[i,\\,i+1]'} /> lands on an edge of the triangle, so the hexagon goes round the triangle twice.</span>
 			{/if}
@@ -102,7 +102,7 @@
 				<span><TeX tex={'f(1)=f(2)=\\textcolor{#5fd6cf}{w_1}'} /></span></span
 			>
 			{#if isFa()}
-				<span>مثلث <TeX tex="[0,1,2]" /> روی یال <TeX tex="[w_0,w_1]" /> می‌نشیند: نگاشت سادکی می‌تواند سادکی را له کند.</span>
+				<span>مثلثِ <TeX tex="[0,1,2]" /> روی یالِ <TeX tex="[w_0,w_1]" /> می‌نشیند: نگاشت سادکی گاهی یک سادک را له می‌کند.</span>
 			{:else}
 				<span>The triangle <TeX tex="[0,1,2]" /> lands on the edge <TeX tex="[w_0,w_1]" />: a simplicial map may squash a simplex flat.</span>
 			{/if}
@@ -114,12 +114,12 @@
 		bind:value={ex}
 		options={[
 			{ value: 'wrap', label: t('Wrap twice', 'دو بار پیچیدن') },
-			{ value: 'collapse', label: t('Collapse', 'فروکاستن') }
+			{ value: 'collapse', label: t('Collapse', 'جمع شدن') }
 		]}
 		label={t('Example', 'مثال')}
 		onchange={() => (s = 0)}
 	/>
-	<Timeline bind:value={s} duration={2} from={t('source', 'مبدأ')} to={t('image', 'نگاره')} label={t('Carrying the source along the map', 'بردن مبدأ با نگاشت')} />
+	<Timeline bind:value={s} duration={2} from={t('source', 'مبدأ')} to={t('image', 'نگاره')} label={t('Carrying the source along the map', 'بردنِ مبدأ با نگاشت')} />
 </div>
 
 <style>

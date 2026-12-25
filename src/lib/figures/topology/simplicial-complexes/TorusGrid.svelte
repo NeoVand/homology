@@ -202,7 +202,7 @@
 
 <div class="two">
 	<div class="flat" bind:clientWidth={cw}>
-		<Svg viewBox="0 0 420 390" maxHeight={400} label={t('The square with opposite sides glued, cut into a grid of triangles, with vertex labels', 'مربعی که ضلع‌های روبه‌رویش به هم چسبیده‌اند، بریده به شبکه‌ای از مثلث‌ها، با شمارهٔ رأس‌ها')}>
+		<Svg viewBox="0 0 420 390" maxHeight={400} label={t('The square with opposite sides glued, cut into a grid of triangles, with vertex labels', 'مربعی که ضلع‌های روبه‌رویش به هم چسبیده‌اند و به شبکه‌ای از مثلث‌ها بریده شده، با شمارهٔ رأس‌ها')}>
 			<GluingSquare preset="torus" x={X0} y={Y0} size={S} />
 			{#each pieces.triangles as T, i (i)}
 				<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
@@ -257,40 +257,40 @@
 			height={380}
 			camera={{ position: [0, 3.6, 4.6], fov: 40 }}
 			controls={{ autoRotate: true, autoRotateSpeed: 0.4 }}
-			label={t('A torus with the grid triangulation drawn on it; each vertex label appears once', 'چنبره‌ای که مثلث‌بندی شبکه روی آن کشیده شده؛ هر شماره یک بار آمده است')}
+			label={t('A torus with the grid triangulation drawn on it; each vertex label appears once', 'چنبره‌ای که همان مثلث‌ها رویش کشیده شده؛ هر شماره یک بار آمده است')}
 		/>
 	</div>
 </div>
 <div class="readout ui" aria-live="polite">
 	<p>
-		{t(`${defects.vertices} vertices, ${defects.edgeCount} edges, ${defects.triangleCount} triangles`, `${num(defects.vertices)} رأس، ${num(defects.edgeCount)} یال، ${num(defects.triangleCount)} مثلث`)}{#if n === 2}{t('; but 4 vertices only form', '؛ ولی ۴ رأس فقط')}
+		{t(`${defects.vertices} vertices, ${defects.edgeCount} edges, ${defects.triangleCount} triangles`, `${num(defects.vertices)} رأس، ${num(defects.edgeCount)} یال، ${num(defects.triangleCount)} مثلث`)}{#if n === 2}{t('; but 4 vertices only form', '؛ ولی از ۴ رأس فقط')}
 			<TeX tex={`\\binom{4}{2} = ${binom(4, 2)}`} />
 			{t('pairs and', 'جفت و')}
 			<TeX tex={`\\binom{4}{3} = ${binom(4, 3)}`} />
-			{t('triples', 'سه‌تایی می‌سازند')}{/if}.
+			{t('triples', 'سه‌تایی درمی‌آید')}{/if}.
 	</p>
 	{#if n === 2 && current}
 		<p class="bad">
 			{current.kind === 'edge'
-				? t('Two different edges (rose and violet) have the same endpoints', 'دو یال متفاوت (صورتی و بنفش) دو سر یکسان دارند')
-				: t('Two different triangles (rose and violet) have the same corners', 'دو مثلث متفاوت (صورتی و بنفش) گوشه‌های یکسان دارند')}{t(':', ':')}
+				? t('Two different edges (rose and violet) have the same endpoints', 'دو یالِ متفاوت (صورتی و بنفش) همان دو سر را دارند')
+				: t('Two different triangles (rose and violet) have the same corners', 'دو مثلثِ متفاوت (صورتی و بنفش) همان سه گوشه را دارند')}{t(':', ':')}
 			<TeX tex={set((current.kind === 'edge' ? pieces.edges : pieces.triangles)[current.ids[0]].labels)} />
 			<Mark ok={false} />
 		</p>
 	{:else if chosen !== null}
 		<p class="pick">
-			{t('No other triangle has the corners', 'هیچ مثلث دیگری این گوشه‌ها را ندارد:')}
+			{t('No other triangle has the corners', 'هیچ مثلثِ دیگری این سه گوشه را ندارد:')}
 			<TeX tex={set(pieces.triangles[chosen].labels)} />
 			<Mark ok />
 		</p>
 	{:else}
-		<p class="ok">{t('Every edge has its own pair of endpoints and every triangle its own three corners', 'هر یال دو سرِ خودش را دارد و هر مثلث سه گوشهٔ خودش را')} <Mark ok /></p>
+		<p class="ok">{t('Every edge has its own pair of endpoints and every triangle its own three corners', 'هر یال دو سرِ مخصوصِ خودش را دارد و هر مثلث سه گوشهٔ مخصوصِ خودش را')} <Mark ok /></p>
 	{/if}
 </div>
 <div class="bar ui">
 	<Segmented bind:value={n} options={grids} label={t('Grid size', 'اندازهٔ شبکه')} onchange={() => ((problem = 0), (triangle = null), (vertex = null))} />
 	{#if n === 2}
-		<Button variant="ghost" onclick={() => (problem = (problem + 1) % problems.length)}>{t('Show another problem', 'یک ایراد دیگر')}</Button>
+		<Button variant="ghost" onclick={() => (problem = (problem + 1) % problems.length)}>{t('Show another problem', 'یک ایرادِ دیگر')}</Button>
 	{/if}
 </div>
 

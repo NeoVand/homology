@@ -164,7 +164,7 @@
 
 <div class="grid" class:side bind:clientWidth={cw}>
 	<div class="cell one">
-		<Svg viewBox={box} maxHeight={200} label={t('One edge whose two ends are glued to one vertex, which gives a circle', 'یک یال که دو سرش به یک رأس چسبیده‌اند و دایره‌ای می‌سازد')}>
+		<Svg viewBox={box} maxHeight={200} label={t('One edge whose two ends are glued to one vertex, which gives a circle', 'یک یال که دو سرش به یک رأس چسبیده؛ نتیجه‌اش دایره است')}>
 			<line x1="40" y1="90" x2="180" y2="90" class="e" style="stroke:{cols[0]}" />
 			<path d={chev([40, 90], [180, 90], 8)} class="chev" style="stroke:{cols[0]}" />
 			{#each [40, 180] as x (x)}
@@ -177,7 +177,7 @@
 		{#if side}{@render words(t('A circle', 'دایره'), t('1 vertex, 1 edge', '۱ رأس، ۱ یال'))}{/if}
 	</div>
 	<div class="cell two">
-		<Svg viewBox={box} maxHeight={200} label={t('Two triangles glued along their whole boundaries, which gives a sphere with the three edges round its equator', 'دو مثلث که سراسر مرزهایشان به هم چسبیده است و کره‌ای می‌سازند با سه یال دور استوایش')}>
+		<Svg viewBox={box} maxHeight={200} label={t('Two triangles glued along their whole boundaries, which gives a sphere with the three edges round its equator', 'دو مثلث که سرتاسرِ مرزشان به هم چسبیده؛ نتیجه‌اش کره‌ای است که سه یال دورِ استوایش هست')}>
 			{#each [0, 110] as ox, k (k)}
 				{@const Q = sphereTri(ox)}
 				<polygon points={Q.map((p) => p.join(',')).join(' ')} class="tri" class:second={k === 1} />
@@ -196,7 +196,7 @@
 		{#if side}{@render words(t('A sphere', 'کره'), t('3 vertices, 3 edges, and 2 triangles with the same three corners', '۳ رأس، ۳ یال و ۲ مثلث با همان سه گوشه'))}{/if}
 	</div>
 	<div class="cell three">
-		<Svg viewBox={box} maxHeight={200} label={t('A square with opposite sides glued, cut by one diagonal into two triangles, and the torus it gives with the three edges on it; all four corners are one vertex', 'مربعی که ضلع‌های روبه‌رویش به هم چسبیده‌اند و یک قطر آن را دو مثلث کرده است، و چنبره‌ای که از آن به دست می‌آید با سه یال رویش؛ هر چهار گوشه یک رأس‌اند')}>
+		<Svg viewBox={box} maxHeight={200} label={t('A square with opposite sides glued, cut by one diagonal into two triangles, and the torus it gives with the three edges on it; all four corners are one vertex', 'مربعی که ضلع‌های روبه‌رویش به هم چسبیده‌اند و یک قطر آن را دو مثلث کرده، و چنبره‌ای که از آن درمی‌آید، با سه یال رویش؛ هر چهار گوشه یک رأس‌اند')}>
 			<polygon points="56,24 164,24 56,132" class="tri" />
 			<polygon points="164,24 164,132 56,132" class="tri second" />
 			<GluingSquare preset="torus" x={56} y={24} size={108} corners />
@@ -215,7 +215,7 @@
 				{setup}
 				height={side ? 570 : 215}
 				camera={{ position: [0, 11.5, 17.4], target: [0, 0, 0], fov: 9 }}
-				label={t('What the pieces glue up to: a circle, a sphere with three edges round its equator, and a torus with three curves on it. Drag to turn them.', 'آنچه از چسباندنِ تکه‌ها به دست می‌آید: دایره، کره‌ای با سه یال دور استوایش، و چنبره‌ای با سه خم رویش. بکشید تا بچرخند.')}
+				label={t('What the parts glue up to: a circle, a sphere with three edges round its equator, and a torus with three curves on it. Drag to turn them.', 'نتیجهٔ چسباندنِ قطعه‌ها: دایره، کره‌ای با سه یال دورِ استوایش، و چنبره‌ای با سه منحنی رویش. با کشیدن بچرخانید.')}
 			/>
 		{/key}
 	</div>
