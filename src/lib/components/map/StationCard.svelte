@@ -60,11 +60,11 @@
 				</ul>
 				{#if up.size > before.length}<p class="more">{t(`and ${up.size - before.length} more further back`, `و ${num(up.size - before.length)} فصلِ دیگر، عقب‌تر`)}</p>{/if}
 			{:else}
-				<p class="more">{t('Nothing: a place to start.', 'هیچ: از همین‌جا می‌توان شروع کرد.')}</p>
+				<p class="more">{t('Nothing: a place to start.', 'هیچ: از همین‌جا می‌شود شروع کرد.')}</p>
 			{/if}
 		</section>
 		<section class="desc">
-			<h3><i></i>{t('Leads to', 'راه می‌برد به')}</h3>
+			<h3><i></i>{t('Leads to', 'به کجا می‌رسد')}</h3>
 			{#if after.length}
 				<ul>
 					{#each after as c (c.id)}
@@ -73,11 +73,11 @@
 				</ul>
 				{#if down.size > after.length}<p class="more">{t(`and ${down.size - after.length} more further on`, `و ${num(down.size - after.length)} فصلِ دیگر، جلوتر`)}</p>{/if}
 			{:else}
-				<p class="more">{t('Nothing further in this book.', 'در این کتاب، دیگر هیچ.')}</p>
+				<p class="more">{t('Nothing further in this book.', 'در این کتاب، دیگر هیچ‌جا.')}</p>
 			{/if}
 		</section>
 		{#if mode !== 'tap'}
-			<p class="how">{mode === 'key' ? t('Press Enter to open it.', 'برای باز کردن، Enter را بزنید.') : t('Click the station to open it.', 'برای باز کردن، روی ایستگاه کلیک کنید.')}</p>
+			<p class="how">{mode === 'key' ? t('Press Enter to open it.', 'برای باز کردن، Enter را بزنید.') : t('Click the station to open it.', 'برای باز کردن، روی ایستگاه بزنید.')}</p>
 		{/if}
 	</div>
 </div>

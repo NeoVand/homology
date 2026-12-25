@@ -6,31 +6,31 @@
 	const apps = $derived([
 		{
 			title: t('Fixed points', 'نقطه‌های ثابت'),
-			text: t('Stir a cup of coffee: some point always ends up where it began (Brouwer).', 'فنجان قهوه را هم بزنید: همیشه نقطه‌ای هست که به جای نخستش برمی‌گردد (براوئر).'),
+			text: t('Stir a cup of coffee: some point always ends up where it began (Brouwer).', 'قهوه را هم بزنید: همیشه نقطه‌ای هست که آخرِ کار سر جای اولش است (براوئر).'),
 			ch: 'homology/invariance',
 			icon: 'swirl'
 		},
 		{
 			title: t('The shape of data', 'شکلِ داده‌ها'),
-			text: t('Persistent homology finds loops and voids hidden in clouds of data points.', 'همولوژی پایا حلقه‌ها و فضاهای خالیِ پنهان در ابر نقاط را پیدا می‌کند.'),
+			text: t('Persistent homology finds loops and voids hidden in clouds of data points.', 'همولوژی پایا حلقه‌ها و فضاهای خالی را در انبوهی از داده‌ها پیدا می‌کند.'),
 			ch: 'homology/persistence',
 			icon: 'cloud'
 		},
 		{
 			title: t('Sensor networks', 'شبکه‌های حسگر'),
-			text: t('Detect holes in coverage knowing only which sensors can hear each other.', 'یافتن حفره‌های پوشش، تنها با دانستن اینکه کدام حسگرها صدای هم را می‌شنوند.'),
+			text: t('Detect holes in coverage knowing only which sensors can hear each other.', 'فقط با دانستنِ اینکه کدام حسگرها صدای هم را می‌شنوند، می‌فهمیم کجا پوشش ندارد.'),
 			ch: 'cohomology/sheaves',
 			icon: 'sensors'
 		},
 		{
-			title: t('Impossible figures', 'شکل‌های ناممکن'),
-			text: t('Penrose’s stairs and triangle are cohomology classes in disguise.', 'پلکان و مثلثِ پنروز در واقع رده‌های کوهمولوژی‌اند.'),
+			title: t('Impossible figures', 'شکل‌های غیرممکن'),
+			text: t('Penrose’s stairs and triangle are cohomology classes in disguise.', 'پلکان و مثلثِ پنروز در واقع همان رده‌های کوهمولوژی‌اند.'),
 			ch: 'cohomology/cochains',
 			icon: 'stairs'
 		},
 		{
 			title: t('Rankings', 'رتبه‌بندی'),
-			text: t('Separate a consistent ranking from the cycles of “A beats B beats C beats A”.', 'جدا کردنِ یک رتبه‌بندیِ سازگار از چرخه‌هایی مثل «الف از ب می‌بَرد، ب از پ، و پ از الف».'),
+			text: t('Separate a consistent ranking from the cycles of “A beats B beats C beats A”.', 'رتبه‌بندیِ درست را از وضع‌هایی مثل «الف از ب می‌برد، ب از پ، و پ از الف» جدا می‌کند.'),
 			ch: 'big-picture/horizons',
 			icon: 'rank'
 		},

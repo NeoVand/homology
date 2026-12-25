@@ -13,16 +13,16 @@
 			body: t(
 				'A list of all the essentially different n-dimensional holes of X, packaged so that holes can be added and compared. For n = 1 these are the loops that go around tunnels; for n = 2, the hollow cavities.',
 				isolateMath(
-					'فهرستِ همهٔ حفره‌های n-بعدیِ X که واقعاً با هم فرق دارند، به شکلی بسته‌بندی‌شده که می‌شود آن‌ها را با هم جمع کرد و سنجید. برای n = 1 این‌ها طوقه‌هایی هستند که دور تونل‌ها می‌گردند، و برای n = 2 کاواک‌های توخالی.'
+					'فهرستِ همهٔ حفره‌های n-بعدیِ X که واقعاً با هم فرق دارند، طوری مرتب شده که بشود آن‌ها را با هم جمع و مقایسه کرد. برای n = 1 این‌ها حلقه‌هایی‌اند که دورِ تونل‌ها می‌گردند، و برای n = 2 محفظه‌های توخالی.'
 				)
 			),
 			chapters: ['homology/homology-groups']
 		},
 		eq: {
-			title: t('is defined to be', 'بنا به تعریف برابر است با'),
+			title: t('is defined to be', 'طبق تعریف یعنی'),
 			body: t(
 				'The left side is a new name; the right side says how to build it.',
-				'سمت چپ یک نام تازه است؛ سمت راست می‌گوید چگونه باید آن را ساخت.'
+				'سمت چپ یک اسمِ تازه است؛ سمت راست می‌گوید چطور باید آن را ساخت.'
 			),
 			chapters: ['prelude/reading-math']
 		},
@@ -31,25 +31,25 @@
 			body: t(
 				'All the closed loops (and closed surfaces, and their higher cousins) you can draw on X out of its building blocks — anything whose boundary is empty. The ∂ is the “boundary” operator; “ker” collects what it sends to zero.',
 				isolateMath(
-					'همهٔ طوقه‌های بسته (و رویه‌های بسته، و خویشاوندانشان در بُعدهای بالاتر) که می‌شود از خشت‌های سازندهٔ X روی آن کشید: هر چیزی که مرزش تهی است. ∂ عملگرِ «مرز» است و ker هر چه را ∂ به صفر می‌فرستد گرد می‌آورد.'
+					'همهٔ حلقه‌های بسته (و سطح‌های بسته، و مشابهشان در بُعدهای بالاتر) که می‌شود با تکه‌های X روی آن ساخت: هر چیزی که مرز ندارد. ∂ عملگرِ «مرز» است و ker همهٔ چیزهایی را جمع می‌کند که ∂ آن‌ها را به صفر می‌فرستد.'
 				)
 			),
 			chapters: ['homology/chains']
 		},
 		over: {
-			title: t('modulo: treat these as zero', 'به پیمانهٔ: این‌ها را صفر بگیرید'),
+			title: t('modulo: treat these as zero', 'به پیمانهٔ: این‌ها را صفر حساب کنید'),
 			body: t(
 				'Divide out: two cycles count as the same when they differ by something on the right-hand side. This is the same move as calling 13 o’clock and 1 o’clock the same hour.',
-				'تقسیم کنید: دو دور یکی به شمار می‌آیند، اگر تفاوتشان چیزی از سمت راست باشد. این همان کاری است که وقتی ساعتِ ۱۳ و ساعتِ ۱ را یکی می‌گیریم انجام می‌دهیم.'
+				'تقسیم کنید: دو دور را یکی حساب کنید اگر فرقشان چیزی از سمت راست باشد. مثل وقتی که ساعتِ ۱۳ و ساعتِ ۱ را یکی حساب می‌کنیم.'
 			),
 			chapters: ['foundations/equivalence', 'foundations/abelian-groups']
 		},
 		im: {
-			title: t('the boundaries: cycles that enclose something', 'مرزها: دورهایی که چیزی را در بر می‌گیرند'),
+			title: t('the boundaries: cycles that enclose something', 'مرزها: دورهایی که داخلشان پُر است'),
 			body: t(
 				'All the cycles that are the edge of a filled-in piece of X, one dimension up. They enclose a region of the shape itself, so they surround no hole.',
 				isolateMath(
-					'همهٔ دورهایی که لبهٔ تکه‌ای توپُر از X هستند، تکه‌ای که یک بُعد بالاتر است. آن‌ها ناحیه‌ای از خودِ شکل را در بر می‌گیرند، پس دور هیچ حفره‌ای نمی‌گردند.'
+					'همهٔ دورهایی که لبهٔ یک تکهٔ توپُر از X هستند، تکه‌ای که یک بُعد بیشتر دارد. داخلِ این دورها قسمتی از خودِ شکل است، پس دورِ هیچ حفره‌ای نمی‌گردند.'
 				)
 			),
 			chapters: ['homology/cycles-and-boundaries']
@@ -69,13 +69,13 @@
 			{tones}
 			names={order.map((p) => info[p].title)}
 			bind:active={() => order.indexOf(active), (i) => (active = order[i])}
-			label={t('The formula: H n of X equals the kernel of boundary n modulo the image of boundary n plus one, piece by piece', 'فرمول، تکه به تکه: H n از X برابر است با هستهٔ مرز n به پیمانهٔ نگارهٔ مرز n به‌علاوهٔ یک')}
+			label={t('The formula: H n of X equals the kernel of boundary n modulo the image of boundary n plus one, piece by piece', 'فرمول، تکه به تکه: H n از X برابر است با هستهٔ مرزِ n به پیمانهٔ نگارهٔ مرزِ n به‌علاوهٔ یک')}
 		/>
 	</div>
 	<div class="explain">
 		<div class="e-title p-{active}">{info[active].title}</div>
 		<p>{info[active].body}</p>
-		<div class="e-where ui">{t('explained fully in', 'شرح کامل در')} {where(info[active].chapters)}</div>
+		<div class="e-where ui">{t('explained fully in', 'توضیح کامل در')} {where(info[active].chapters)}</div>
 	</div>
 </div>
 

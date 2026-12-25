@@ -46,13 +46,13 @@
 		example: { label: 'Example', fa: 'مثال', color: 'var(--blue)', icon: ExampleIcon },
 		intuition: { label: 'Intuition', fa: 'شهود', color: 'var(--teal)', icon: IntuitionIcon },
 		key: { label: 'Key idea', fa: 'ایدهٔ کلیدی', color: 'var(--gold-bright)', icon: KeyIdeaIcon },
-		warning: { label: 'Careful', fa: 'دقت کنید', color: 'var(--amber)', icon: WarningIcon },
+		warning: { label: 'Careful', fa: 'حواستان باشد', color: 'var(--amber)', icon: WarningIcon },
 		remark: { label: 'Remark', fa: 'نکته', color: 'var(--ink-faint)', icon: RemarkIcon },
 		history: { label: 'A little history', fa: 'کمی تاریخ', color: both('#c9a77a'), icon: HistoryIcon },
-		recap: { label: 'Recap', fa: 'جمع‌بندی', color: 'var(--gold)', icon: RecapIcon },
-		question: { label: 'Pause and ponder', fa: 'کمی درنگ کنید', color: 'var(--rose)', icon: QuestionIcon },
+		recap: { label: 'Recap', fa: 'خلاصه', color: 'var(--gold)', icon: RecapIcon },
+		question: { label: 'Pause and ponder', fa: 'یک لحظه فکر کنید', color: 'var(--rose)', icon: QuestionIcon },
 		notation: { label: 'Notation', fa: 'نمادگذاری', color: 'var(--blue)', icon: NotationIcon },
-		ahead: { label: 'Where this is going', fa: 'این راه به کجا می‌رود', color: 'var(--teal)', icon: AheadIcon },
+		ahead: { label: 'Where this is going', fa: 'این راه به کجا می‌رسد؟', color: 'var(--teal)', icon: AheadIcon },
 		conjecture: { label: 'Conjecture', fa: 'حدس', color: 'var(--rose)', icon: ConjectureIcon },
 		proof: { label: 'Proof', fa: 'اثبات', color: 'var(--ink-dim)', icon: null }
 	};

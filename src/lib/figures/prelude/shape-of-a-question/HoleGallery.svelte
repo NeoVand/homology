@@ -172,17 +172,17 @@
 		b0: () =>
 			t(
 				'Each shape is a single connected piece, so each has exactly one “0-dimensional hole”: b₀ = 1.',
-				isolateMath('هر یک از این شکل‌ها یک تکهٔ به‌هم‌پیوسته است، پس هرکدام دقیقاً یک «حفرهٔ ۰-بعدی» دارد: b₀ = 1.')
+				isolateMath('هر کدام از این شکل‌ها یک‌تکه است، پس هر کدام دقیقاً یک «حفرهٔ ۰-بعدی» دارد: b₀ = 1.')
 			),
 		b1: () =>
 			t(
 				'The circle is itself a loop that bounds nothing; the torus has two independent ones — around the hole and around the tube.',
-				'دایره خودش طوقه‌ای است که مرزِ چیزی نیست؛ چنبره دو طوقهٔ مستقل از این دست دارد: یکی دور حفره و یکی دور لوله.'
+				'دایره خودش حلقه‌ای است که مرزِ چیزی نیست؛ چنبره دو تا از این حلقه‌ها دارد که به هم ربطی ندارند: یکی دورِ سوراخ و یکی دورِ لوله.'
 			),
 		b2: () =>
 			t(
 				'The sphere and the torus each enclose a hollow cavity — a 2-dimensional hole. The point and the circle enclose nothing.',
-				'کره و چنبره هر یک کاواکی توخالی را در بر می‌گیرند که حفره‌ای ۲-بعدی است. نقطه و دایره چیزی را در بر نمی‌گیرند.'
+				'داخلِ کره و داخلِ چنبره یک محفظهٔ دربسته هست که یک حفرهٔ ۲-بعدی است. نقطه و دایره محفظه‌ای ندارند.'
 			)
 	};
 </script>
@@ -192,17 +192,17 @@
 	height={narrow ? 520 : 360}
 	camera={narrow ? { position: [0, 0.5, 15], fov: 36 } : { position: [0, 0.5, 10.6], fov: 36 }}
 	controls={false}
-	label={t('A point, a circle, a sphere and a torus, with their holes of each dimension highlighted', 'یک نقطه، یک دایره، یک کره و یک چنبره که حفره‌های هر بُعدشان برجسته شده است')}
+	label={t('A point, a circle, a sphere and a torus, with their holes of each dimension highlighted', 'یک نقطه، یک دایره، یک کره و یک چنبره که حفره‌هایشان در هر بُعد روشن شده است')}
 />
 <Controls align="between">
 	<Segmented
 		bind:value={mode}
 		options={[
 			{ value: 'b0', label: t('pieces (b₀)', 'تکه‌ها (b₀)') },
-			{ value: 'b1', label: t('loops (b₁)', 'طوقه‌ها (b₁)') },
-			{ value: 'b2', label: t('cavities (b₂)', 'کاواک‌ها (b₂)') }
+			{ value: 'b1', label: t('loops (b₁)', 'حلقه‌ها (b₁)') },
+			{ value: 'b2', label: t('cavities (b₂)', 'محفظه‌ها (b₂)') }
 		]}
-		label={t('Which kind of hole to show', 'کدام نوع حفره نشان داده شود')}
+		label={t('Which kind of hole to show', 'کدام جور حفره را نشان بدهیم')}
 	/>
 	<span class="cap">{captions[mode]()}</span>
 </Controls>

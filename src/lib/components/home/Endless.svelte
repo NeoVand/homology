@@ -260,6 +260,6 @@
 	camera={{ position: [10, 10, 10], fov: 30 }}
 	label={t(
 		'An endless staircase of dark glass with golden edges, and a pearl that climbs it for ever; turned by hand, it falls open',
-		'پلکانی بی‌پایان از شیشهٔ تیره با لبه‌های طلایی و مرواریدی که همواره از آن بالا می‌رود؛ وقتی آن را بچرخانید از هم باز می‌شود'
+		'پلکانی بی‌پایان از شیشهٔ تیره با لبه‌های طلایی، و مرواریدی که مدام از آن بالا می‌رود؛ وقتی بچرخانیدش از هم باز می‌شود'
 	)}
 />

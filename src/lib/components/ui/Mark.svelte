@@ -8,7 +8,7 @@
 	let { ok, size = 14, label }: { ok: boolean; size?: number; label?: string } = $props();
 </script>
 
-<Icon icon={ok ? CheckIcon : CrossIcon} {size} stroke={2.2} class="mark" label={label ?? (ok ? t('yes', 'بله') : t('no', 'خیر'))} />
+<Icon icon={ok ? CheckIcon : CrossIcon} {size} stroke={2.2} class="mark" label={label ?? (ok ? t('yes', 'بله') : t('no', 'نه'))} />
 
 <style>
 	:global(.icon.mark) {

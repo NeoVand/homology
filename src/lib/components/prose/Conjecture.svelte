@@ -25,10 +25,10 @@
 		claimed: 'claimed by'
 	};
 	const settledFa: Record<string, string> = {
-		proved: 'اثبات از',
-		disproved: 'رد شده به دست',
-		independent: 'اثباتِ تصمیم‌ناپذیری از',
-		claimed: 'ادعای حل از'
+		proved: 'اثباتِ',
+		disproved: 'ردش کرد:',
+		independent: 'اثباتِ تصمیم‌ناپذیری:',
+		claimed: 'ادعای حل:'
 	};
 </script>
 
@@ -37,7 +37,7 @@
 		<span class="badge">{statusText(p)}</span>
 		<span class="who">
 			{#if isFa()}
-				{#if p.posed.by}طرح از {p.posed.by}، {num(String(p.posed.year))}{:else}پرسشی از {num(String(p.posed.year))}{/if}{#if p.settled}؛ {settledFa[p.status]} {p.settled.by}، {num(String(p.settled.year))}{/if}
+				{#if p.posed.by}طرح از {p.posed.by}، {num(String(p.posed.year))}{:else}سؤالی از سالِ {num(String(p.posed.year))}{/if}{#if p.settled}؛ {settledFa[p.status]} {p.settled.by}، {num(String(p.settled.year))}{/if}
 			{:else}
 				{#if p.posed.by}Posed by {p.posed.by}, {p.posed.year}{:else}Asked since {p.posed.year}{/if}{#if p.settled}; {settledVerb[p.status]} {p.settled.by}, {p.settled.year}{/if}
 			{/if}
@@ -46,11 +46,11 @@
 	<p class="cj-statement">{@html renderMathInText(p.statement)}</p>
 	{#if children}{@render children()}{/if}
 	{#if p.settled}
-		<p><span class="cj-h">{p.status === 'claimed' ? t('What is claimed.', 'چه ادعایی شده است.') : t('How it was settled.', 'چگونه حل شد.')}</span> {@html renderMathInText(p.settled.how)}</p>
+		<p><span class="cj-h">{p.status === 'claimed' ? t('What is claimed.', 'چه ادعایی شده؟') : t('How it was settled.', 'چطور حل شد؟')}</span> {@html renderMathInText(p.settled.how)}</p>
 	{/if}
-	<p><span class="cj-h">{p.status === 'open' || p.status === 'claimed' ? t('What is known.', 'آنچه می‌دانیم.') : t('Before and after.', 'پیش و پس از آن.')}</span> {@html renderMathInText(p.known)}</p>
+	<p><span class="cj-h">{p.status === 'open' || p.status === 'claimed' ? t('What is known.', 'چه می‌دانیم؟') : t('Before and after.', 'قبل و بعدش.')}</span> {@html renderMathInText(p.known)}</p>
 	{#if p.wayIn}
-		<p><span class="cj-h">{t('A way in.', 'از کجا شروع کنیم.')}</span> {@html renderMathInText(p.wayIn)}</p>
+		<p><span class="cj-h">{t('A way in.', 'از کجا شروع کنیم؟')}</span> {@html renderMathInText(p.wayIn)}</p>
 	{/if}
 	<p class="cj-foot ui">
 		<span><Cite k={p.cite.join(',')} /></span>

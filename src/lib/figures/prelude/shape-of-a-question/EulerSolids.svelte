@@ -146,7 +146,7 @@
 		{setup}
 		height={340}
 		camera={{ position: [0, 0.4, 6], fov: 38 }}
-		label={t('A rotating polyhedron with glowing edges and vertices; counts of vertices, edges and faces are shown', 'یک چندوجهیِ چرخان با یال‌ها و رأس‌های درخشان؛ تعداد رأس‌ها، یال‌ها و وجه‌ها نوشته شده است')}
+		label={t('A rotating polyhedron with glowing edges and vertices; counts of vertices, edges and faces are shown', 'یک چندوجهی که می‌چرخد و یال‌ها و رأس‌هایش می‌درخشند؛ تعداد رأس‌ها، یال‌ها و وجه‌ها کنارش نوشته شده است')}
 	/>
 </div>
 <Controls>

@@ -5,7 +5,7 @@
 	let { children }: { children: Snippet } = $props();
 </script>
 
-<p class="note ui">ترجمهٔ فارسی این فصل در دست آماده‌سازی است. فعلاً می‌توانید متن انگلیسی آن را بخوانید.</p>
+<p class="note ui">ترجمهٔ فارسیِ این فصل هنوز آماده نیست. فعلاً می‌توانید متن انگلیسی‌اش را بخوانید.</p>
 <div lang="en" dir="ltr">
 	{@render children()}
 </div>

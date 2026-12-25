@@ -663,7 +663,7 @@
 		label="An iridescent torus with its two fundamental loops glowing in gold, and a third loop winding around it; drag to spin it, or grab the surface to stretch it"
 	>
 		{#if box.ready}
-			<div class="hint ui" class:on={hintOn} style="left:{box.cx}px; top:{box.top}px">{t('Drag to spin it · grab the surface to stretch it', 'بکشید تا بچرخد · سطح را بگیرید تا کش بیاید')}</div>
+			<div class="hint ui" class:on={hintOn} style="left:{box.cx}px; top:{box.top}px">{t('Drag to spin it · grab the surface to stretch it', 'بکشید تا بچرخد · سطحش را بگیرید تا کش بیاید')}</div>
 			<div class="cls" class:on={classOn} aria-live="polite" style="left:{box.cx}px; top:{box.bottom}px">{@html classHtml}</div>
 		{/if}
 	</Scene3D>

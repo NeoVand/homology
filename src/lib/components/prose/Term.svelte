@@ -94,13 +94,13 @@
 				<span class="p-links">
 					{#if entry.num}
 						<a href={chapterHref(entry.chapter, entry.anchor)}
-							>{t('Introduced in', 'معرفی در')} {num(entry.num)} {entry.title}<Icon icon={ArrowRightIcon} size={13} stroke={1.8} /></a
+							>{t('Introduced in', 'اولین بار در')} {num(entry.num)} {entry.title}<Icon icon={ArrowRightIcon} size={13} stroke={1.8} /></a
 						>
 					{/if}
 					<a href={href('/glossary/') + '#' + key}>{t('Glossary', 'واژه‌نامه')}</a>
 				</span>
 			{:else if missing}
-				<span class="p-def">{t('See the glossary.', 'واژه‌نامه را ببینید.')}</span>
+				<span class="p-def">{t('See the glossary.', 'در واژه‌نامه ببینید.')}</span>
 			{:else}
 				<span class="p-def">…</span>
 			{/if}

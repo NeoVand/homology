@@ -36,7 +36,7 @@
 		name="description"
 		content={t(
 			'An interactive, illustrated textbook that teaches homology and cohomology from first principles — every prerequisite included.',
-			'کتابی تعاملی و مصور که همولوژی و کوهمولوژی را از پایه و با همهٔ پیش‌نیازها آموزش می‌دهد.'
+			'کتابی تعاملی و پر از شکل که همولوژی و کوهمولوژی را از صفر و با همهٔ پیش‌نیازها یاد می‌دهد.'
 		)}
 	/>
 	<meta property="og:title" content={t('Homology & Cohomology — an illustrated journey', 'همولوژی و کوهمولوژی — سفری مصور')} />
@@ -59,7 +59,7 @@
 			<p class="eyebrow">
 				<span>{t('An illustrated journey', 'سفری مصور')}</span>
 				<span class="eb-dot" aria-hidden="true">·</span>
-				<span>{t('from first principles', 'از نخستین گام‌ها')}</span>
+				<span>{t('from first principles', 'از صفر')}</span>
 			</p>
 			<h1 class="title">
 				{#if isFa()}
@@ -74,12 +74,12 @@
 			<p class="sub">
 				{t(
 					'How mathematics learned to count holes — and to measure what cannot be done. A complete course for the curious, with every prerequisite taught along the way.',
-					'ریاضیات چگونه یاد گرفت حفره‌ها را بشمارد و آنچه را ناشدنی است اندازه بگیرد. یک دورهٔ کامل برای ذهن‌های کنجکاو، که هر پیش‌نیازی را در میانهٔ راه آموزش می‌دهد.'
+					'داستانِ اینکه ریاضی‌دان‌ها چطور یاد گرفتند حفره‌ها را بشمارند و حتی «نشدن» را اندازه بگیرند. یک دورهٔ کامل برای آدم‌های کنجکاو؛ هر پیش‌نیازی را هم سرِ راه یاد می‌گیرید.'
 				)}
 			</p>
 			<div class="ctas ui">
 				<a class="btn gold" href={chapterHref(resume?.id ?? 'prelude/shape-of-a-question')}>
-					{resume ? t(`Continue with ${resume.num} ${resume.title}`, `ادامه از ${num(resume.num)} ${resume.title}`) : t('Begin the journey', 'سفر را آغاز کنید')}
+					{resume ? t(`Continue with ${resume.num} ${resume.title}`, `ادامه از ${num(resume.num)} ${resume.title}`) : t('Begin the journey', 'سفر را شروع کنید')}
 					<Icon icon={ArrowRightIcon} size={18} stroke={1.8} />
 				</a>
 				<a class="btn ghost" href={href(mapItem.path)}><DuoIcon duo={mapItem.duo} size={19} />{t('See the map', 'نقشهٔ راه')}</a>
@@ -96,12 +96,12 @@
 				<span class="grp">
 					<span>{t('about', 'حدود')} <b>{num(Math.round(totalMinutes / 60))}</b> {t('hours', 'ساعت')}</span>
 					<span class="dot" aria-hidden="true">·</span>
-					<span>{t('no background needed', 'بدون نیاز به پیش‌زمینه')}</span>
+					<span>{t('no background needed', 'بدون هیچ پیش‌نیازی')}</span>
 				</span>
 			</div>
 		</div>
 	</div>
-	<a class="on" href="#names" onclick={smoothNextJump} aria-label={t('Scroll on', 'ادامهٔ صفحه')}><Icon icon={ChevronDownIcon} size={24} stroke={1.3} /></a>
+	<a class="on" href="#names" onclick={smoothNextJump} aria-label={t('Scroll on', 'پایین‌تر')}><Icon icon={ChevronDownIcon} size={24} stroke={1.3} /></a>
 </section>
 
 <span id="names"></span>
@@ -109,7 +109,7 @@
 	{#snippet art()}<SameName />{/snippet}
 	<blockquote>
 		{#if isFa()}
-			<p>ریاضیات هنرِ دادنِ یک نام به چیزهای متفاوت است.</p>
+			<p>ریاضیات یعنی هنرِ گذاشتنِ یک اسم روی چیزهای مختلف.</p>
 			<footer class="ui"><span class="who">آنری پوانکاره</span>، <i>علم و روش</i> (۱۹۰۸)</footer>
 		{:else}
 			<p>Mathematics is the art of giving the same name to different things.</p>
@@ -123,8 +123,8 @@
 	<h2>{t('What is homology?', 'همولوژی چیست؟')}</h2>
 	{#if isFa()}
 		<p>
-			حلقه‌ای بکشید و رهایش کنید. اگر جمع شد و ناپدید شد، فقط لبهٔ یک تکه از سطح بوده است. اگر گیر کرد، حفره‌ای پیدا کرده
-			است. <strong>همولوژی</strong> حلقه‌هایی را می‌شمارد که گیر می‌کنند.
+			یک حلقه بکشید و رهایش کنید. اگر جمع شد و از بین رفت، فقط لبهٔ یک تکه از سطح بوده است. اگر گیر کرد، یعنی حفره‌ای پیدا
+			کرده. <strong>همولوژی</strong> حلقه‌هایی را می‌شمارد که گیر می‌کنند.
 		</p>
 	{:else}
 		<p>
@@ -139,8 +139,8 @@
 	<h2>{t('What is cohomology?', 'کوهمولوژی چیست؟')}</h2>
 	{#if isFa()}
 		<p>
-			هر پله بالا می‌رود، و با این همه پلکان به همان جایی بازمی‌گردد که از آن آغاز شده بود. هر تکه به‌تنهایی درست است؛ کلِ آن
-			ناممکن است. <strong>کوهمولوژی</strong> اندازه می‌گیرد که در این میان چه چیزی جور درنمی‌آید.
+			همهٔ پله‌ها رو به بالاست، ولی پلکان به همان جایی می‌رسد که از آن شروع شده بود! هر قسمتش به‌تنهایی درست است؛ کلش غیرممکن
+			است. <strong>کوهمولوژی</strong> اندازه می‌گیرد که این وسط چه چیزی جور درنمی‌آید.
 		</p>
 	{:else}
 		<p>
@@ -155,7 +155,7 @@
 		<div class="closing">
 			<blockquote>
 				{#if isFa()}
-					<p>معیار موفقیت ما این است که آیا کارمان به مردم کمک می‌کند ریاضیات را روشن‌تر و کارآمدتر بفهمند و درباره‌اش بیندیشند.</p>
+					<p>موفقیتِ ما را باید با این سنجید که آیا کارمان کمک می‌کند مردم ریاضیات را بفهمند و روشن‌تر و بهتر به آن فکر کنند.</p>
 					<footer class="ui"><span class="who">ویلیام ترستن</span>، <i>دربارهٔ اثبات و پیشرفت در ریاضیات</i> (۱۹۹۴)</footer>
 				{:else}
 					<p>
@@ -166,7 +166,7 @@
 				{/if}
 			</blockquote>
 			<a class="btn gold ui" href={chapterHref('prelude/shape-of-a-question')}
-				>{t('Start with the first question', 'از نخستین پرسش آغاز کنید')} <Icon icon={ArrowRightIcon} size={18} stroke={1.8} /></a
+				>{t('Start with the first question', 'از اولین سؤال شروع کنید')} <Icon icon={ArrowRightIcon} size={18} stroke={1.8} /></a
 			>
 		</div>
 	{/snippet}

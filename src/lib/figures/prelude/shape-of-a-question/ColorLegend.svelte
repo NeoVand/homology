@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { t } from '$lib/i18n';
 	const items = $derived([
-		{ c: 'var(--gold-bright)', name: t('Gold', 'طلایی'), role: t('cycles — the loops and surfaces we are measuring; the main highlight', 'دورها، یعنی طوقه‌ها و رویه‌هایی که اندازه می‌گیریم؛ رنگِ اصلیِ برجسته‌سازی') },
+		{ c: 'var(--gold-bright)', name: t('Gold', 'طلایی'), role: t('cycles — the loops and surfaces we are measuring; the main highlight', 'دورها، یعنی حلقه‌ها و سطح‌هایی که اندازه می‌گیریم؛ هر چیزی که باید به چشم بیاید') },
 		{ c: 'var(--teal)', name: t('Teal', 'فیروزه‌ای'), role: t('boundaries and exact things — “this one bounds”', 'مرزها و چیزهای دقیق: «این یکی مرزِ چیزی است»') },
-		{ c: 'var(--violet)', name: t('Violet', 'بنفش'), role: t('chains and general elements — whatever you have selected', 'زنجیرها و عضوهای دلخواه: هر آنچه انتخاب کرده‌اید') },
+		{ c: 'var(--violet)', name: t('Violet', 'بنفش'), role: t('chains and general elements — whatever you have selected', 'زنجیرها و عضوهای دلخواه: هر چیزی که خودتان انتخاب کرده‌اید') },
 		{ c: 'var(--rose)', name: t('Rose', 'صورتی'), role: t('holes, obstructions and non-trivial classes', 'حفره‌ها، مانع‌ها و رده‌های نابدیهی') },
-		{ c: 'var(--blue)', name: t('Blue', 'آبی'), role: t('neutral structure and examples', 'ساختارِ خنثی و مثال‌ها') },
-		{ c: 'var(--green)', name: t('Green', 'سبز'), role: t('exercises, and anything consistent or solved', 'تمرین‌ها، و هر چیزِ سازگار یا حل‌شده') }
+		{ c: 'var(--blue)', name: t('Blue', 'آبی'), role: t('neutral structure and examples', 'چیزهای معمولیِ شکل، و مثال‌ها') },
+		{ c: 'var(--green)', name: t('Green', 'سبز'), role: t('exercises, and anything consistent or solved', 'تمرین‌ها، و هر چیزی که جور درآمده یا حل شده') }
 	]);
 </script>
 

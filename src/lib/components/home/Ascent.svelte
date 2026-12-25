@@ -477,7 +477,7 @@
 			camera={{ position: [0, 4, 22], fov: 34 }}
 			label={t(
 				'A mountain made of triangles at night; a golden trail winds up to the summit, with a light on it for every chapter',
-				'کوهی ساخته از مثلث‌ها در شب؛ راهی طلایی تا قله پیچ می‌خورد و برای هر فصل چراغی بر آن روشن است'
+				'کوهی از مثلث‌ها در شب؛ راهی طلایی پیچ‌پیچ تا قله می‌رود و برای هر فصل یک چراغ رویش روشن است'
 			)}
 		/>
 	</div>
@@ -485,7 +485,7 @@
 	<div class="steps" bind:this={steps}>
 		<header class="step intro">
 			<h2 id="journey-title">{t('A prelude, five parts, one summit', 'یک پیش‌درآمد، پنج بخش، یک قله')}</h2>
-			<p>{t('Nothing is assumed. Everything the climb needs is taught on the way up.', 'هیچ پیش‌فرضی در کار نیست. هر چه این صعود لازم دارد، در همین راه آموخته می‌شود.')}</p>
+			<p>{t('Nothing is assumed. Everything the climb needs is taught on the way up.', 'لازم نیست از قبل چیزی بلد باشید. هر چه برای بالا رفتن لازم است، سرِ راه یاد می‌گیرید.')}</p>
 		</header>
 		{#each parts as part, i (part.id)}
 			<article class="step part" class:on={active === i} style="--pc:{part.color}">

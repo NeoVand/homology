@@ -35,7 +35,7 @@
 					<img
 						class="tone-{edition}"
 						src={asset(`/portraits/${edition === 'day' ? 'day/' : ''}${p.key}.webp`)}
-						alt={t(`Drawing of ${p.name}${p.imagined ? ', after a later imagined likeness' : ''}`, `نقاشیِ چهرهٔ ${p.name}${p.imagined ? '، از روی چهره‌ای خیالی متعلق به دوره‌های بعد' : ''}`)}
+						alt={t(`Drawing of ${p.name}${p.imagined ? ', after a later imagined likeness' : ''}`, `نقاشیِ چهرهٔ ${p.name}${p.imagined ? '، از روی چهره‌ای خیالی که بعدها کشیده‌اند' : ''}`)}
 						style={p.css}
 						width="640"
 						height="640"

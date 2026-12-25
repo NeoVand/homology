@@ -34,8 +34,8 @@
 		tGroup.add(glassMesh(surfaceGeometry(tf, 140, 60), { opacity: 0.78, grid: [42, 16], gridStrength: 0.16, hue: 0.5 }));
 		scene.add(tGroup);
 
-		const stuckLabel = label([at(1)[0], at(1)[1] - 1.75, 0], t('this band is stuck', 'این کش گیر کرده است'), { className: 'tag small rose' });
-		const shrinkLabel = label([at(0)[0], at(0)[1] - 1.75, 0], t('shrinks to a point', 'به یک نقطه جمع می‌شود'), { className: 'tag small teal' });
+		const stuckLabel = label([at(1)[0], at(1)[1] - 1.75, 0], t('this band is stuck', 'این کش گیر کرده'), { className: 'tag small rose' });
+		const shrinkLabel = label([at(0)[0], at(0)[1] - 1.75, 0], t('shrinks to a point', 'جمع می‌شود و نقطه می‌شود'), { className: 'tag small teal' });
 
 		let dyn: THREE.Object3D[] = [];
 		const clear = () => {
@@ -113,10 +113,10 @@
 		camera={narrow ? { position: [0, -0.75, 12.6], target: [0, -0.75, 0], fov: 38 } : { position: [0, 0.3, 8.4], fov: 38 }}
 		label={t(
 			'Rubber bands on a sphere and on a torus. As they are pulled tight, the band on the sphere and a small band on the torus shrink to points, while the band around the torus’s tube cannot shrink.',
-			'کش‌هایی روی کره و چنبره. وقتی کشیده می‌شوند، کشِ روی کره و کشِ کوچکِ روی چنبره به یک نقطه جمع می‌شوند، اما کشی که دور لولهٔ چنبره است نمی‌تواند جمع شود.'
+			'چند کش روی کره و چنبره. وقتی جمع می‌شوند، کشِ روی کره و کشِ کوچکِ روی چنبره یک نقطه می‌شوند، ولی کشی که دورِ لولهٔ چنبره است گیر می‌کند.'
 		)}
 	/>
 </div>
 <Controls>
-	<Timeline bind:value={pull} duration={2.8} from={t('loose', 'شل')} to={t('pulled tight', 'کشیده')} label={t('Pulling the rubber bands tight', 'کشیدنِ کش‌ها')} />
+	<Timeline bind:value={pull} duration={2.8} from={t('loose', 'شل')} to={t('pulled tight', 'جمع‌شده')} label={t('Pulling the rubber bands tight', 'جمع شدنِ کش‌ها')} />
 </Controls>

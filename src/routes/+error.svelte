@@ -13,7 +13,7 @@
 	<p class="sub">
 		{t(
 			'A cycle with nothing inside it. The page you were looking for does not exist — but every chapter is one click away.',
-			'دوری که درونش خالی است. صفحه‌ای که دنبالش بودید وجود ندارد — اما همهٔ فصل‌ها فقط یک کلیک با شما فاصله دارند.'
+			'دوری که داخلش خالی است. صفحه‌ای که دنبالش بودید وجود ندارد، ولی همهٔ فصل‌ها یک کلیک آن‌طرف‌ترند.'
 		)}
 	</p>
 	<Ornament width={200} />

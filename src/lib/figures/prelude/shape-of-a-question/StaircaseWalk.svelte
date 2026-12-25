@@ -61,7 +61,7 @@
 		role="img"
 		aria-label={t(
 			'A closed loop of twelve stone steps, each labelled with its height change, with a walker going round',
-			'حلقه‌ای بسته از دوازده پلهٔ سنگی که کنار هر یک تغییر ارتفاعش نوشته شده و رهرویی که دور آن می‌گردد'
+			'دوازده پلهٔ سنگی که یک دور بسته می‌سازند، با تغییر ارتفاعِ هر پله در کنارش، و کسی که دور آن‌ها راه می‌رود'
 		)}
 	>
 		{#each pic.faces as f, i (i)}
@@ -71,7 +71,7 @@
 			{@const v = change(i)}
 			<text x={p[0]} y={p[1] + 5} text-anchor="middle" class="ch" class:down={v < 0}>{signed(v)}</text>
 		{/each}
-		<text x={pic.start[0]} y={pic.start[1] + 4} text-anchor="middle" class="lbl st">{t('start', 'آغاز')}</text>
+		<text x={pic.start[0]} y={pic.start[1] + 4} text-anchor="middle" class="lbl st">{t('start', 'شروع')}</text>
 		<circle cx={pic.tops[0][0]} cy={pic.tops[0][1]} r="13" class="start" />
 		<ellipse cx={walker[0]} cy={walker[1]} rx="9" ry="5" class="shadow" />
 		<circle cx={walker[0]} cy={walker[1] - 9} r="9" class="walker" />
@@ -89,24 +89,24 @@
 				class:bad={!consistent && climbed > 0 && pos === 0}
 			/>
 			<line x1="-6" x2="42" y1={296 - (12 / 36) * 292} y2={296 - (12 / 36) * 292} class="zero" />
-			<text x="50" y={300 - (12 / 36) * 292} class="lbl wide">{t('start height', 'ارتفاع آغاز')}</text>
+			<text x="50" y={300 - (12 / 36) * 292} class="lbl wide">{t('start height', 'ارتفاع شروع')}</text>
 			<text x="50" y={300 - (12 / 36) * 292} class="lbl narrow"
-				><tspan x="50" dy="-10">{t('start', 'ارتفاع')}</tspan><tspan x="50" dy="22">{t('height', 'آغاز')}</tspan></text
+				><tspan x="50" dy="-10">{t('start', 'ارتفاع')}</tspan><tspan x="50" dy="22">{t('height', 'شروع')}</tspan></text
 			>
 			<text x="50" y="22" class="big nums">{signed(climbed)}</text>
-			<text x="50" y="42" class="lbl wide">{t('height gained', 'ارتفاعِ پیموده')}</text>
-			<text x="50" y="48" class="lbl narrow"><tspan x="50">{t('height', 'ارتفاعِ')}</tspan><tspan x="50" dy="22">{t('gained', 'پیموده')}</tspan></text>
+			<text x="50" y="42" class="lbl wide">{t('height gained', 'مقدارِ بالا رفتن')}</text>
+			<text x="50" y="48" class="lbl narrow"><tspan x="50">{t('height', 'مقدارِ')}</tspan><tspan x="50" dy="22">{t('gained', 'بالا رفتن')}</tspan></text>
 		</g>
 	</svg>
 	<div class="status ui">
 		{#if pos === 0 && climbed !== 0}
-			<span class="bad">{t(`Back at the start — but ${climbed} steps higher. No consistent heights exist.`, `به نقطهٔ آغاز برگشتید، اما ${num(climbed)} پله بالاتر! هیچ ارتفاعِ سازگاری وجود ندارد.`)}</span>
+			<span class="bad">{t(`Back at the start — but ${climbed} steps higher. No consistent heights exist.`, `برگشتید سر جای اولتان، ولی ${num(climbed)} پله بالاتر! نمی‌شود ارتفاعی نوشت که با همهٔ پله‌ها جور باشد.`)}</span>
 		{:else if pos === 0 && climbed === 0 && consistent}
-			<span class="good">{t('Every step is fine, and going round brings you back to the same height.', 'همهٔ پله‌ها درست‌اند و یک دور کامل شما را به همان ارتفاعِ نخست برمی‌گرداند.')}</span>
+			<span class="good">{t('Every step is fine, and going round brings you back to the same height.', 'همهٔ پله‌ها درست‌اند و یک دور که بزنید، به همان ارتفاعِ اول برمی‌گردید.')}</span>
 		{:else}
-			<span>{t('Each step on its own makes perfect sense…', 'هر پله به‌تنهایی کاملاً معقول است…')}</span>
+			<span>{t('Each step on its own makes perfect sense…', 'هر پله به‌تنهایی هیچ مشکلی ندارد…')}</span>
 		{/if}
-		<span class="sum">{t('sum around the loop:', 'مجموعِ دور طوقه:')} <TeX tex={`\\textstyle\\sum = ${loopSum}`} /></span>
+		<span class="sum">{t('sum around the loop:', 'مجموعِ یک دور:')} <TeX tex={`\\textstyle\\sum = ${loopSum}`} /></span>
 	</div>
 </div>
 <Controls>

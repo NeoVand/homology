@@ -88,7 +88,7 @@
 </script>
 
 <div class="timeline ui" role="group" aria-label={label}>
-	<button type="button" class="play" aria-label={playing ? t('Pause', 'توقف') : atEnd && !loop ? t('Play again', 'پخشِ دوباره') : t('Play', 'پخش')} onclick={toggle}>
+	<button type="button" class="play" aria-label={playing ? t('Pause', 'توقف') : atEnd && !loop ? t('Play again', 'پخش دوباره') : t('Play', 'پخش')} onclick={toggle}>
 		<Icon icon={playing ? PauseIcon : atEnd && !loop ? ResetIcon : PlayIcon} size={15} stroke={1.8} />
 	</button>
 	{#if from}<span class="end">{from}</span>{/if}
@@ -99,8 +99,8 @@
 		step="any"
 		bind:value
 		oninput={() => playing && stop()}
-		aria-label={t(`${label}: scrub`, `${label}: جابه‌جایی در زمان`)}
-		aria-valuetext={readout ? readout(value) : from && to ? t(`${Math.round(pct)}% of the way from ${from} to ${to}`, `${num(Math.round(pct))}٪ از راهِ ${from} تا ${to}`) : `${Math.round(pct)}%`}
+		aria-label={t(`${label}: scrub`, `${label}: عقب و جلو بردن`)}
+		aria-valuetext={readout ? readout(value) : from && to ? t(`${Math.round(pct)}% of the way from ${from} to ${to}`, `${num(Math.round(pct))}٪ راه، از ${from} تا ${to}`) : `${Math.round(pct)}%`}
 		style="--p:{pct}%"
 	/>
 	{#if to}<span class="end">{to}</span>{/if}

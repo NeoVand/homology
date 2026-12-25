@@ -24,9 +24,9 @@
 		</a>
 	{:else}
 		<a class="next panel" href={href('/map/')}>
-			<span class="eyebrow">{t('You have reached the end', 'به پایان رسیدید')}</span>
-			<span class="ntitle gold-text">{t('Look back over the map', 'نگاهی دوباره به نقشه')}</span>
-			<span class="nblurb">{t('See how every idea in the book connects — and where to go next.', 'ببینید ایده‌های کتاب چگونه به هم می‌پیوندند — و از اینجا به کجا می‌توان رفت.')}</span>
+			<span class="eyebrow">{t('You have reached the end', 'رسیدید به آخرش!')}</span>
+			<span class="ntitle gold-text">{t('Look back over the map', 'یک نگاهِ دیگر به نقشه')}</span>
+			<span class="nblurb">{t('See how every idea in the book connects — and where to go next.', 'ببینید همه‌چیزِ این کتاب چطور به هم وصل می‌شود و از اینجا به کجا می‌شود رفت.')}</span>
 			<Icon icon={ArrowRightIcon} size={26} stroke={1.3} class="arrow" />
 		</a>
 	{/if}

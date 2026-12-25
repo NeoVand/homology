@@ -24,7 +24,7 @@
 	});
 
 	const counts = (tunnels: number, cavities: number) =>
-		`<span class="tag">${t('tunnels', 'تونل:')} ${num(tunnels)}&ensp;${t('cavities', 'کاواک:')} ${num(cavities)}</span>`;
+		`<span class="tag">${t('tunnels', 'تونل:')} ${num(tunnels)}&ensp;${t('cavities', 'محفظه:')} ${num(cavities)}</span>`;
 
 	function setup(ctx: SceneContext) {
 		const { THREE, scene, label, onFrame, canvas, controls, pick, reducedMotion } = ctx;
@@ -141,13 +141,13 @@
 		controls={{ autoRotate: false }}
 		label={t(
 			'A sphere and a torus being stretched and squeezed into lumpy shapes; the sphere never gains a tunnel and the torus never loses its tunnel',
-			'کره و چنبره‌ای که کشیده و فشرده و کج‌وکوله می‌شوند؛ کره هرگز تونلی پیدا نمی‌کند و چنبره هرگز تونلش را از دست نمی‌دهد'
+			'یک کره و یک چنبره که کشیده و فشرده و کج‌وکوله می‌شوند؛ کره هیچ‌وقت تونل پیدا نمی‌کند و چنبره هیچ‌وقت تونلش را از دست نمی‌دهد'
 		)}
 	/>
 </div>
 <Controls>
-	<Button icon={kneading ? PauseIcon : PlayIcon} onclick={() => (kneading = !kneading)}>{kneading ? t('Pause the kneading', 'توقفِ ورز دادن') : t('Knead again', 'ورز دادنِ دوباره')}</Button>
-	<span class="tip ui">{t('Press and hold on a shape to pull it out', 'روی یک شکل فشار دهید و نگه دارید تا بیرون کشیده شود')}</span>
+	<Button icon={kneading ? PauseIcon : PlayIcon} onclick={() => (kneading = !kneading)}>{kneading ? t('Pause the kneading', 'ورز ندهید') : t('Knead again', 'دوباره ورز بدهید')}</Button>
+	<span class="tip ui">{t('Press and hold on a shape to pull it out', 'انگشت یا ماوس را روی شکل نگه دارید تا کشیده شود')}</span>
 </Controls>
 
 <style>

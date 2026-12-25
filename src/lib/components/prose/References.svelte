@@ -13,7 +13,7 @@
 
 {#if works.length}
 	<section class="references" id="references" aria-labelledby="references-h">
-		<h2 id="references-h" class="ui">{t('References', 'مراجع')}</h2>
+		<h2 id="references-h" class="ui">{t('References', 'منابع')}</h2>
 		<ol dir="ltr">
 			{#each works as w (w.key)}
 				{@const link = workLink(w)}

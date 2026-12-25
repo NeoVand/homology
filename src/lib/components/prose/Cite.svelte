@@ -39,7 +39,7 @@
 		card.style.setProperty('--dx', `${dx}px`);
 		if (r.top < 64) card.classList.add('below');
 	}
-	const linkLabel = (w: Work) => (w.free ? t('Read it free', 'خواندنِ رایگان') : w.url ? t('Publisher’s page', 'صفحهٔ ناشر') : w.doi ? 'DOI' : 'arXiv');
+	const linkLabel = (w: Work) => (w.free ? t('Read it free', 'نسخهٔ رایگان') : w.url ? t('Publisher’s page', 'صفحهٔ ناشر') : w.doi ? 'DOI' : 'arXiv');
 </script>
 
 {#snippet one(w: Work, last: boolean)}

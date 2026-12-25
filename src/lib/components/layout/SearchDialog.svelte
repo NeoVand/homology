@@ -136,7 +136,7 @@
 	const labels = $derived({
 		chapter: t('Chapter', 'فصل'),
 		section: t('Section', 'بخش'),
-		term: t('Glossary', 'واژه'),
+		term: t('Glossary', 'اصطلاح'),
 		symbol: t('Symbol', 'نماد'),
 		problem: t('Problem', 'مسئله')
 	});
@@ -151,7 +151,7 @@
 				bind:this={input}
 				bind:value={q}
 				onkeydown={onKey}
-				placeholder={t('Search chapters, sections, terms, symbols…', 'جست‌وجو در فصل‌ها، بخش‌ها، اصطلاح‌ها و نمادها…')}
+				placeholder={t('Search chapters, sections, terms, symbols…', 'فصل، بخش، اصطلاح یا نماد…')}
 				aria-label={t('Search the book', 'جست‌وجو در کتاب')}
 				role="combobox"
 				aria-expanded="true"
@@ -199,7 +199,7 @@
 		</ul>
 		<div class="foot ui">
 			{#if isFa()}
-				<kbd>↑</kbd><kbd>↓</kbd> برای جابه‌جایی · <kbd>enter</kbd> برای باز کردن · <kbd>/</kbd> یا <kbd>ctrl k</kbd> برای جست‌وجو از هر جا
+				<kbd>↑</kbd><kbd>↓</kbd> بالا و پایین · <kbd>enter</kbd> برای باز کردن · <kbd>/</kbd> یا <kbd>ctrl k</kbd> جست‌وجو از هر جای کتاب
 			{:else}
 				<kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>enter</kbd> to open · <kbd>/</kbd> or <kbd>ctrl k</kbd> to search anywhere
 			{/if}

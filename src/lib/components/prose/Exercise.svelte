@@ -47,7 +47,7 @@
 	{/if}
 	{#if solution}
 		<details class="reveal sol">
-			<summary class="ui"><span>{t('Solution', 'حل')}</span></summary>
+			<summary class="ui"><span>{t('Solution', 'جواب')}</span></summary>
 			<div class="r-body">{@render solution()}</div>
 		</details>
 	{/if}

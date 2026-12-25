@@ -492,6 +492,6 @@
 	camera={{ position: [0, 5, 10], fov: 34 }}
 	label={t(
 		'A wide dark sheet with one hole. A loop drawn on it pulls itself tight: it vanishes, unless it goes round the hole',
-		'سطحی گسترده و تاریک با یک حفره. طوقه‌ای که روی آن کشیده شود خودش را جمع می‌کند و ناپدید می‌شود، مگر آنکه گردِ حفره باشد'
+		'سطحی بزرگ و تاریک با یک حفره. هر حلقه‌ای رویش بکشید جمع می‌شود و از بین می‌رود، مگر اینکه دورِ حفره باشد'
 	)}
 />

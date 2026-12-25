@@ -35,13 +35,13 @@
 
 <div class="steps ui">
 	<div class="btns">
-		<button type="button" class="b" aria-label={t('Previous step', 'گام قبلی')} disabled={step === 0} onclick={() => (stop(), step--)}>
+		<button type="button" class="b" aria-label={t('Previous step', 'مرحلهٔ قبل')} disabled={step === 0} onclick={() => (stop(), step--)}>
 			<Icon icon={ChevronLeftIcon} size={16} stroke={1.8} />
 		</button>
 		<button type="button" class="b play" class:on={playing} aria-label={playing ? t('Pause', 'توقف') : t('Play', 'پخش')} onclick={play}>
 			<Icon icon={playing ? PauseIcon : PlayIcon} size={15} stroke={1.8} />
 		</button>
-		<button type="button" class="b" aria-label={t('Next step', 'گام بعدی')} disabled={step >= count - 1} onclick={() => (stop(), step++)}>
+		<button type="button" class="b" aria-label={t('Next step', 'مرحلهٔ بعد')} disabled={step >= count - 1} onclick={() => (stop(), step++)}>
 			<Icon icon={ChevronRightIcon} size={16} stroke={1.8} />
 		</button>
 	</div>
@@ -52,7 +52,7 @@
 				class="dot"
 				class:on={i === step}
 				class:done={i < step}
-				aria-label={t('Step', 'گام') + ` ${num(i + 1)}` + (labels[i] ? `: ${labels[i]}` : '')}
+				aria-label={t('Step', 'مرحلهٔ') + ` ${num(i + 1)}` + (labels[i] ? `: ${labels[i]}` : '')}
 				aria-current={i === step ? 'step' : undefined}
 				onclick={() => (stop(), (step = i))}
 			></button>

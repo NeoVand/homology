@@ -210,6 +210,6 @@
 	camera={{ position: [0, 0, 14], fov: 30 }}
 	label={t(
 		'A mug and a doughnut made of golden dust; the grains drift from one to the other and back',
-		'فنجانی و دوناتی از غبار طلایی؛ دانه‌های غبار از یکی به دیگری می‌روند و بازمی‌گردند'
+		'یک فنجان و یک دونات از ذره‌های طلایی؛ ذره‌ها از یکی به دیگری می‌روند و برمی‌گردند'
 	)}
 />
