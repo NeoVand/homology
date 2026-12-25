@@ -87,12 +87,12 @@
 
 <div class="pull">
 	<div class="pb-panel">
-		<Svg bind:svg={lsvg} viewBox="0 0 300 330" maxHeight={340} label={t('The rectangle of polar coordinates r and theta, with one highlighted grid cell.', 'مستطیل مختصات قطبیِ r و تتا، با یک خانهٔ برجستهٔ شبکه.')}>
+		<Svg bind:svg={lsvg} viewBox="0 0 300 330" maxHeight={340} label={t('The rectangle of polar coordinates r and theta, with one highlighted grid cell.', 'مستطیلِ مختصات قطبیِ r و تتا، که یک خانه از شبکه‌اش روشن است.')}>
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 			<g
 				role="slider"
 				tabindex="0"
-				aria-label={t('Grid cell: arrow keys move it', 'خانهٔ شبکه: کلیدهای جهت جابه‌جایش می‌کنند')}
+				aria-label={t('Grid cell: arrow keys move it', 'خانهٔ شبکه: با کلیدهای جهت جابه‌جا می‌شود')}
 				aria-valuenow={i}
 				class="pad"
 				onpointerdown={(e) => down(e, 'l')}
@@ -123,16 +123,16 @@
 		<div class="way fwd">
 			<TeX class="across" tex={String.raw`\xrightarrow{\ \ \varphi\ \ }`} />
 			<TeX class="along" tex={String.raw`\Big\downarrow\,\varphi`} />
-			<span class="ui">{t('points go forward', 'نقطه‌ها پیش می‌روند')}</span>
+			<span class="ui">{t('points go forward', 'نقطه‌ها جلو می‌روند')}</span>
 		</div>
 		<div class="way bwd">
 			<TeX class="across" tex={String.raw`\xleftarrow{\ \ \varphi^*\ \ }`} />
 			<TeX class="along" tex={String.raw`\Big\uparrow\,\varphi^*`} />
-			<span class="ui">{t('forms come back', 'فرم‌ها پس می‌آیند')}</span>
+			<span class="ui">{t('forms come back', 'فرم‌ها برمی‌گردند')}</span>
 		</div>
 	</div>
 	<div class="pb-panel">
-		<Svg bind:svg={rsvg} viewBox="0 0 320 330" maxHeight={340} label={t('The plane with its polar grid; the image of the highlighted cell is a curved wedge.', 'صفحه با شبکهٔ قطبی‌اش؛ نگارهٔ خانهٔ برجسته، تکه‌ای خمیده است.')}>
+		<Svg bind:svg={rsvg} viewBox="0 0 320 330" maxHeight={340} label={t('The plane with its polar grid; the image of the highlighted cell is a curved wedge.', 'صفحه با شبکهٔ قطبی. نگارهٔ خانهٔ روشن تکه‌ای خمیده است.')}>
 			<!-- svelte-ignore a11y_no_static_element_interactions -->
 			<g class="pad" onpointerdown={(e) => down(e, 'r')} onpointermove={move} onpointerup={() => (dragging = null)} onpointercancel={() => (dragging = null)}>
 				<circle cx={C.x} cy={C.y} r={C.s * 2.25} class="bg" />
@@ -152,11 +152,11 @@
 </div>
 <div class="readout">
 	<div>
-		<span class="cap ui">{#if isFa()}مساحت خانه در مستطیلِ \((r, \theta)\){:else}area of the cell in the \((r, \theta)\) rectangle{/if}</span>
+		<span class="cap ui">{#if isFa()}مساحتِ خانه در مستطیلِ \((r, \theta)\){:else}area of the cell in the \((r, \theta)\) rectangle{/if}</span>
 		<TeX tex={String.raw`\Delta r\,\Delta\theta = ${fmtTeX(DR, 2)}\times ${fmtTeX(DT, 3)} = ${fmtTeX(DR * DT, 3)}`} />
 	</div>
 	<div>
-		<span class="cap ui">{t('area of its image in the plane', 'مساحت نگارهٔ آن در صفحه')}</span>
+		<span class="cap ui">{t('area of its image in the plane', 'مساحتِ نگاره‌اش در صفحه')}</span>
 		<TeX tex={String.raw`\bar r\,\Delta r\,\Delta\theta = ${fmtTeX(r0 + DR / 2, 3)}\times ${fmtTeX(DR * DT, 3)} = ${fmtTeX(imageArea, 3)}`} />
 	</div>
 </div>

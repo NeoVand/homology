@@ -75,7 +75,7 @@
 		particleOptions={{ count: 420 }}
 		label={t(
 			'A vector field coloured by its curl or divergence, with a closed loop you can reshape.',
-			'میدانی برداری که با کرل یا دیورژانسش رنگ شده است، با طوقه‌ای بسته که می‌شود شکلش را عوض کرد.'
+			'یک میدان برداری که از روی کرل یا دیورژانسش رنگ شده، و حلقه‌ای بسته که می‌شود شکلش را عوض کرد.'
 		)}
 	>
 		{#snippet fg(v)}
@@ -96,16 +96,16 @@
 		<Segmented bind:value={key} label={t('Field', 'میدان')} options={keys.map((k) => ({ value: k, label: fields[k].label }))} />
 	</Controls>
 	<Controls>
-		<span class="lbl ui">{t('Loop:', 'طوقه:')}</span>
+		<span class="lbl ui">{t('Loop:', 'حلقه:')}</span>
 		<Button variant="subtle" onclick={() => (points = shapes.circle())}>{t('Circle', 'دایره')}</Button>
 		<Button variant="subtle" onclick={() => (points = shapes.blob())}>{t('Blob', 'لکه')}</Button>
 		<Button variant="subtle" onclick={() => (points = shapes.small())}>{t('Small', 'کوچک')}</Button>
-		<Button variant="subtle" onclick={() => (points = shapes.eight())}>{t('Figure eight', 'هشت لاتین')}</Button>
-		<Button variant="subtle" onclick={() => (points = points.slice().reverse())}>{t('Reverse direction', 'وارونه کردن جهت')}</Button>
+		<Button variant="subtle" onclick={() => (points = shapes.eight())}>{t('Figure eight', 'هشتِ انگلیسی')}</Button>
+		<Button variant="subtle" onclick={() => (points = points.slice().reverse())}>{t('Reverse direction', 'برعکس کردن جهت')}</Button>
 	</Controls>
 	<div class="readout">
 		<div class="side edge">
-			<div class="cap ui">{mode === 'circ' ? t('Circulation around the loop', 'گردش دور طوقه') : t('Flux out through the loop', 'شار بیرون‌رونده از طوقه')}</div>
+			<div class="cap ui">{mode === 'circ' ? t('Circulation around the loop', 'گردش دورِ حلقه') : t('Flux out through the loop', 'شار بیرون‌رونده از حلقه')}</div>
 			<div class="eq">
 				{#if mode === 'circ'}
 					<TeX tex={String.raw`\oint_{\partial R} \mathbf F\cdot d\mathbf r = ${fmt(boundary, 3).replace('−', '-')}`} />
@@ -116,7 +116,7 @@
 		</div>
 		<div class="equals" aria-hidden="true">=</div>
 		<div class="side in">
-			<div class="cap ui">{mode === 'circ' ? t('Total curl inside', 'همهٔ کرلِ درون') : t('Total divergence inside', 'همهٔ دیورژانسِ درون')}</div>
+			<div class="cap ui">{mode === 'circ' ? t('Total curl inside', 'کلِ کرلِ داخل') : t('Total divergence inside', 'کلِ دیورژانسِ داخل')}</div>
 			<div class="eq">
 				{#if mode === 'circ'}
 					<TeX tex={String.raw`\iint_R \operatorname{curl}\mathbf F\, dA = ${fmt(inside, 3).replace('−', '-')}`} />
@@ -129,14 +129,14 @@
 			{#if selfCrossing === 'mixed'}
 				{t(
 					'The loop crosses itself, so each piece of the inside counts as many times as the loop winds around it, with the sign of the winding.',
-					'طوقه خودش را قطع می‌کند؛ پس هر تکه از درون به تعداد دفعه‌هایی که طوقه گرد آن می‌پیچد به حساب می‌آید، با علامتِ همان پیچش.'
+					'حلقه خودش را قطع کرده است. هر تکه از داخل به تعداد دفعه‌هایی حساب می‌شود که حلقه دورش می‌پیچد، و علامتش هم علامتِ همان پیچش است.'
 				)}
 			{:else if selfCrossing === 'cw'}
-				{t('The loop runs clockwise, so both numbers flip sign: the inside now counts negatively.', 'طوقه ساعتگرد می‌گردد و علامت هر دو عدد عوض می‌شود: حالا درون با علامت منفی به حساب می‌آید.')}
+				{t('The loop runs clockwise, so both numbers have changed sign: the inside now counts as negative.', 'حلقه ساعتگرد شده و علامت هر دو عدد برگشته است: حالا داخل منفی حساب می‌شود.')}
 			{:else}
 				{t(
-					'Two very different computations — one along the curve, one over the region inside — and they agree.',
-					'دو محاسبهٔ کاملاً متفاوت، یکی روی خم و یکی روی ناحیهٔ درون آن، و هر دو یک جواب می‌دهند.'
+					'Two very different computations, one along the curve and one over the region inside it, and they agree.',
+					'دو حسابِ به‌کلی متفاوت، یکی روی خودِ منحنی و یکی روی ناحیهٔ داخلش، و هر دو به یک عدد می‌رسند.'
 				)}
 			{/if}
 		</p>

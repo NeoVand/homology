@@ -26,7 +26,7 @@
 	const forms = [0, 1, 2, 3].map((k) => String.raw`\Omega^${k}`);
 	const chains = [0, 1, 2, 3].map((k) => `C_${k}`);
 	const formNames = $derived([t('functions', 'تابع‌ها'), t('1-forms', '۱-فرم‌ها'), t('2-forms', '۲-فرم‌ها'), t('3-forms', '۳-فرم‌ها')]);
-	const chainNames = $derived([t('points', 'نقطه‌ها'), t('curves', 'خم‌ها'), t('surfaces', 'رویه‌ها'), t('solids', 'اجسام')]);
+	const chainNames = $derived([t('points', 'نقطه‌ها'), t('curves', 'منحنی‌ها'), t('surfaces', 'سطح‌ها'), t('solids', 'جسم‌ها')]);
 	const ops = [String.raw`\operatorname{grad}`, String.raw`\operatorname{curl}`, String.raw`\operatorname{div}`];
 
 	const lit = (i: number) => rung === i;
@@ -45,7 +45,7 @@
 		maxHeight={460}
 		label={t(
 			'Forms of degree 0 to 3 joined by d, pieces of dimension 0 to 3 joined by the boundary operator, and integration pairing each column. One square of the ladder is lit at a time.',
-			'فرم‌های درجهٔ ۰ تا ۳ که با d به هم وصل‌اند، تکه‌های بُعد ۰ تا ۳ که با عملگر مرزی به هم وصل‌اند، و انتگرال که هر ستون را جفت می‌کند. هر بار یک خانه از نردبان روشن می‌شود.'
+			'بالا فرم‌های درجهٔ ۰ تا ۳ که d به هم وصلشان می‌کند، پایین تکه‌های بُعد ۰ تا ۳ که عملگر مرزی به هم وصلشان می‌کند، و انتگرال که دو سرِ هر ستون را به هم می‌رساند. هر بار یک خانهٔ نردبان روشن است.'
 		)}
 	>
 		<!-- the squares of the ladder: click one to light it -->
@@ -159,16 +159,16 @@
 	<div class="say">
 		{#if rung === 0}
 			<p>\(\displaystyle \int_\gamma df \;=\; f(B) - f(A)\)</p>
-			<p>{#if isFa()}قضیهٔ گرادیان. مرز خمِ \(\gamma\) از \(A\) تا \(B\)، انتهایش منهای ابتدایش است: \(\partial\gamma = B - A\).{:else}The gradient theorem. The boundary of a curve \(\gamma\) from \(A\) to \(B\) is its end minus its start: \(\partial\gamma = B - A\).{/if}</p>
+			<p>{#if isFa()}قضیهٔ گرادیان. منحنیِ \(\gamma\) از \(A\) به \(B\) می‌رود و مرزش انتها منهای ابتداست: \(\partial\gamma = B - A\).{:else}The gradient theorem. The boundary of a curve \(\gamma\) from \(A\) to \(B\) is its end minus its start: \(\partial\gamma = B - A\).{/if}</p>
 		{:else if rung === 1}
 			<p>\(\displaystyle \iint_S d\omega \;=\; \oint_{\partial S} \omega\)</p>
-			<p>{#if isFa()}قضیهٔ کلوین–استوکس. مرز رویهٔ \(S\) خمی است که دورِ لبه‌اش می‌گردد.{:else}The Kelvin–Stokes theorem. The boundary of a surface \(S\) is the curve that runs round its edge.{/if}</p>
+			<p>{#if isFa()}قضیهٔ کلوین–استوکس. مرزِ سطحِ \(S\) همان منحنی‌ای است که لبهٔ آن را دور می‌زند.{:else}The Kelvin–Stokes theorem. The boundary of a surface \(S\) is the curve that runs round its edge.{/if}</p>
 		{:else if rung === 2}
 			<p>\(\displaystyle \iiint_V d\eta \;=\; \iint_{\partial V} \eta\)</p>
-			<p>{#if isFa()}قضیهٔ دیورژانس. مرز جسمِ \(V\) پوستهٔ آن است.{:else}The divergence theorem. The boundary of a solid \(V\) is its skin.{/if}</p>
+			<p>{#if isFa()}قضیهٔ دیورژانس. مرزِ جسمِ \(V\) پوستش است.{:else}The divergence theorem. The boundary of a solid \(V\) is its skin.{/if}</p>
 		{:else}
 			<p>\(d\circ d = 0, \qquad \partial\circ\partial = 0\)</p>
-			<p>{#if isFa()}دو گام پیاپی در هر سطر به صفر می‌رسد. در بالا: \(\operatorname{curl}(\operatorname{grad} f) = 0\) و \(\operatorname{div}(\operatorname{curl}\mathbf F) = 0\). در پایین: لبهٔ یک رویه سر و ته ندارد، و پوستهٔ یک جسم لبه ندارد.{:else}Two steps along either row give zero. Above: \(\operatorname{curl}(\operatorname{grad} f) = 0\) and \(\operatorname{div}(\operatorname{curl}\mathbf F) = 0\). Below: the edge of a surface has no ends, and the skin of a solid has no edge.{/if}</p>
+			<p>{#if isFa()}در هر کدام از دو سطر، دو گامِ پشت سر هم به صفر می‌رسد. بالا: \(\operatorname{curl}(\operatorname{grad} f) = 0\) و \(\operatorname{div}(\operatorname{curl}\mathbf F) = 0\). پایین: لبهٔ یک سطح سر و ته ندارد، و پوستِ یک جسم لبه ندارد.{:else}Two steps along either row give zero. Above: \(\operatorname{curl}(\operatorname{grad} f) = 0\) and \(\operatorname{div}(\operatorname{curl}\mathbf F) = 0\). Below: the edge of a surface has no ends, and the skin of a solid has no edge.{/if}</p>
 		{/if}
 	</div>
 </div>

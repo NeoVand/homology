@@ -388,14 +388,14 @@
 			animate
 			label={t(
 				'A glowing source of fluid with particles streaming out of it, and a transparent sphere, which can be dragged along its axis and resized by its rim. Arrows on its surface show the flux: gold ones leave, teal ones enter.',
-				'چشمهٔ درخشانی از شاره که ذره‌ها از آن بیرون می‌ریزند، و کره‌ای شفاف که می‌شود آن را در راستای محورش جابه‌جا کرد و از لبه‌اش بزرگ و کوچک کرد. پیکان‌های روی کره شار را نشان می‌دهند: طلایی‌ها بیرون می‌روند و فیروزه‌ای‌ها به درون می‌آیند.'
+				'چشمه‌ای درخشان که ذره‌ها از آن بیرون می‌پاشند، و کره‌ای شفاف که می‌شود روی محورش جابه‌جایش کرد یا لبه‌اش را کشید تا بزرگ و کوچک شود. پیکان‌های روی کره شار را نشان می‌دهند: طلایی‌ها بیرون می‌روند و فیروزه‌ای‌ها داخل می‌آیند.'
 			)}
 		/>
 		<div
 			class="keys"
 			role="slider"
 			tabindex="0"
-			aria-label={t('Position of the sphere: arrow keys move it along its axis', 'جای کره: کلیدهای جهت آن را در راستای محورش جابه‌جا می‌کنند')}
+			aria-label={t('Position of the sphere: arrow keys move it along its axis', 'جای کره: با کلیدهای جهت روی محورش جابه‌جا می‌شود')}
 			aria-valuemin={CX_MIN}
 			aria-valuemax={CX_MAX}
 			aria-valuenow={cx}
@@ -406,7 +406,7 @@
 			class="keys"
 			role="slider"
 			tabindex="0"
-			aria-label={t('Radius of the sphere: arrow keys resize it', 'شعاع کره: کلیدهای جهت آن را بزرگ و کوچک می‌کنند')}
+			aria-label={t('Radius of the sphere: arrow keys resize it', 'شعاع کره: با کلیدهای جهت بزرگ و کوچک می‌شود')}
 			aria-valuemin={R_MIN}
 			aria-valuemax={R_MAX}
 			aria-valuenow={R}
@@ -417,7 +417,7 @@
 	<Controls>
 		<Toggle bind:checked={wind} label={t('Add a wind', 'باد هم بوزد')} />
 		<span class="key"><i class="k-out"></i>{t('flows out', 'بیرون می‌رود')}</span>
-		<span class="key"><i class="k-in"></i>{t('flows in', 'به درون می‌آید')}</span>
+		<span class="key"><i class="k-in"></i>{t('flows in', 'داخل می‌آید')}</span>
 	</Controls>
 	<div class="readout">
 		<div class="side">
@@ -427,7 +427,7 @@
 		</div>
 		<div class="equals" aria-hidden="true">=</div>
 		<div class="side">
-			<div class="cap ui violet">{t('Total divergence inside', 'همهٔ دیورژانسِ درون')}</div>
+			<div class="cap ui violet">{t('Total divergence inside', 'کلِ دیورژانسِ داخل')}</div>
 			<TeX tex={String.raw`\textstyle\iiint_{B} \operatorname{div}\mathbf F\,dV = ${fmtTeX(inside, 3)}`} />
 		</div>
 	</div>

@@ -115,7 +115,7 @@
 </script>
 
 <div class="ftc" bind:clientWidth={width}>
-	<Svg bind:svg viewBox="0 -14 640 {424 + 14 * (k - 1)}" maxHeight={540} label={t('The graph of a function F and of its slope F prime, with draggable endpoints a and b.', 'نمودار تابع F و نمودار شیب آن، F پریم، با دو سرِ a و b که می‌شود آن‌ها را کشید.')}>
+	<Svg bind:svg viewBox="0 -14 640 {424 + 14 * (k - 1)}" maxHeight={540} label={t('The graph of a function F and of its slope F prime, with draggable endpoints a and b.', 'نمودار تابع F و زیرش نمودار شیبِ آن، یعنی F پریم. دو سرِ a و b را می‌شود کشید.')}>
 		<defs>
 			<linearGradient id="ftc-rect" x1="0" y1="0" x2="0" y2="1">
 				<stop offset="0" stop-color="#a493ff" stop-opacity="0.55" />
@@ -178,7 +178,7 @@
 			class="aim"
 			role="slider"
 			tabindex="0"
-			aria-label={t('The piece that is lit: arrow keys move it', 'تکهٔ برجسته: کلیدهای جهت جابه‌جایش می‌کنند')}
+			aria-label={t('The piece that is lit: arrow keys move it', 'تکهٔ روشن: با کلیدهای جهت جابه‌جا می‌شود')}
 			aria-valuemin={1}
 			aria-valuemax={n}
 			aria-valuenow={lit + 1}
@@ -223,9 +223,9 @@
 		/>
 	</Controls>
 	<div class="readout">
-		<div class="piece"><span class="cap ui gold">{t('The lit piece: slope × width = predicted rise', 'تکهٔ برجسته: شیب × پهنا = بالا رفتنِ پیش‌بینی‌شده')}</span><TeX tex={String.raw`F'(x_i)\,\Delta x = ${L.slope < 0 ? `(${fmtTeX(L.slope, 2)})` : fmtTeX(L.slope, 2)} \times ${fmtTeX(dx, 2)} \approx ${fmtTeX(L.rise, 2)}`} /></div>
-		<div><span class="cap ui violet">{t('Sum of predicted rises (signed area)', 'جمع بالا رفتن‌های پیش‌بینی‌شده (مساحت علامت‌دار)')}</span><TeX tex={String.raw`\textstyle\sum_{i} F'(x_i)\,\Delta x = ${fmtTeX(sum, 3)}`} /></div>
-		<div><span class="cap ui teal">{t('Actual change in height', 'تغییر واقعیِ ارتفاع')}</span><TeX tex={String.raw`F(b) - F(a) = ${fmtTeX(exact, 3)}`} /></div>
+		<div class="piece"><span class="cap ui gold">{t('The lit piece: slope × width = predicted rise', 'تکهٔ روشن: شیب × پهنا = صعودِ پیش‌بینی‌شده')}</span><TeX tex={String.raw`F'(x_i)\,\Delta x = ${L.slope < 0 ? `(${fmtTeX(L.slope, 2)})` : fmtTeX(L.slope, 2)} \times ${fmtTeX(dx, 2)} \approx ${fmtTeX(L.rise, 2)}`} /></div>
+		<div><span class="cap ui violet">{t('Sum of predicted rises (signed area)', 'جمعِ صعودهای پیش‌بینی‌شده (مساحت علامت‌دار)')}</span><TeX tex={String.raw`\textstyle\sum_{i} F'(x_i)\,\Delta x = ${fmtTeX(sum, 3)}`} /></div>
+		<div><span class="cap ui teal">{t('Actual change in height', 'تغییرِ واقعیِ ارتفاع')}</span><TeX tex={String.raw`F(b) - F(a) = ${fmtTeX(exact, 3)}`} /></div>
 	</div>
 </div>
 

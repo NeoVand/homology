@@ -37,98 +37,129 @@
 
 <Epigraph author="Michael Spivak" source="Calculus on Manifolds (1965), p. 104">Stokes’ theorem shares three important attributes with many fully evolved major theorems: 1. It is trivial. 2. It is trivial because the terms appearing in it have been properly defined. 3. It has significant consequences.</Epigraph>
 
-<p class="lead">In the last two chapters you met a curious kind of calculus that lives on the edges of a graph. You put heights on the vertices, took differences along the edges, and discovered that some edge labellings could not come from any heights at all — the impossible staircase. That discrete calculus has an older, smooth sibling: the calculus of slopes, flows, areas and volumes that engineers and physicists have used for three centuries. This chapter rebuilds it from nothing, in a language called <em>differential forms</em>. In that language the calculus can feel the shape of the space it lives on, holes and all.</p>
+<p class="lead">In 1854 the Swiss mathematician Jakob Amsler introduced the <em>polar planimeter</em>: two hinged arms, a pointer and a small measuring wheel <Cite k="foote-levi-tabachnikov2013" />. Lay a map on the table, set the pivot of the instrument down beside a wheat field, trace the outline of the field once round with the pointer, and the wheel reports the area of the field. The instrument never visits the inside. How can it know what is in there?</p>
 
-<p>Here is a puzzle to carry with you. In 1854 the Swiss mathematician Jakob Amsler introduced the <em>polar planimeter</em>: two hinged arms, a pointer and a small measuring wheel <Cite k="foote-levi-tabachnikov2013" />. Set its pivot down beside a field on a map, trace the field’s outline once round with the pointer, and the wheel reports the field’s area. The instrument never visits the inside. How can it know what is in there?</p>
+<p>You already own a small version of the answer. In the last two chapters you wrote numbers on the edges of a patch of triangles. Add them up once round the rim, and you get a total over all the triangles inside: the rim knows about the inside. That calculus on graphs has an older, smooth sibling: the calculus of slopes, flows, areas and volumes that engineers and physicists have used for three centuries. This chapter rebuilds it from nothing, in a language called <em>differential forms</em>. In that language the calculus can feel the shape of the space it lives on, holes and all.</p>
 
-<p>The answer is a theorem about insides and boundaries, which comes in four famous versions: the fundamental theorem of calculus, Green’s theorem, Stokes’ theorem and the divergence theorem. In the language of forms all four collapse into one line, \(\int_{\partial M} \omega = \int_M d\omega\). You do not need to remember any calculus: we relearn slopes and areas with pictures first, and only then jump to forms.</p>
+<p>The secret of the planimeter is a theorem about insides and boundaries. It has four famous versions: the fundamental theorem of calculus, Green’s theorem, Stokes’ theorem and the divergence theorem. And there is one short line that says all four at once. We shall climb to that line slowly. You do not need to remember any calculus, or to have met it at all: we begin with the steepness of a road, and the pictures come before the formulas.</p>
+
+<p>It is a long climb with a good resting place in the middle. If slopes and integrals are new to you, take the first three sections in one sitting and the forms in another. If curl and Green’s theorem are old friends, you may start at <a href="#one-forms">covectors and 1-forms</a>.</p>
 
 <Ahead>
-	<p>Differential forms are the smooth version of the <Term t="cochain">cochains</Term> of <Ref to="cohomology/cochains" />: a 1-form is something you can add up along any curve, just as a 1-cochain gives a number to each edge. The exterior derivative \(d\) is the smooth version of the coboundary \(\delta\), and Stokes’ theorem is the smooth version of the rule \((\delta\varphi)(c) = \varphi(\partial c)\). In <Ref to="cohomology/de-rham" /> we will use forms to detect holes with calculus: a form whose derivative is zero everywhere, yet which is not the derivative of anything, is a hole announcing itself. De Rham’s theorem will then say that this smooth story and the combinatorial one compute the same cohomology.</p>
+	<p>Differential forms are the smooth version of the <Term t="cochain">cochains</Term> of <Ref to="cohomology/cochains" />: a 1-form gives a number to every curve, just as a 1-cochain gives a number to every edge. The exterior derivative \(d\) takes the part of the coboundary \(\delta\), and Stokes’ theorem the part of the rule \((\delta\varphi)(c) = \varphi(\partial c)\). In <Ref to="cohomology/de-rham" /> we will use forms to detect holes with calculus: a form whose derivative is zero everywhere, yet which is not the derivative of anything, gives a hole away. De Rham’s theorem will then say that this smooth story and the combinatorial one compute the same cohomology.</p>
 </Ahead>
 
-<h2 id="calculus-refresher">A calculus refresher in pictures</h2>
+<h2 id="calculus-refresher">Calculus from the beginning, in pictures</h2>
 
-<p>We need three ideas from ordinary calculus: the <em>derivative</em> (a rate), the <em>integral</em> (a total), and the theorem that links them. If you already know them, skim this section for the pictures, because the pictures are what we will generalise.</p>
+<p>We need three ideas from ordinary calculus: the <em>derivative</em> (a rate), the <em>integral</em> (a total), and the theorem that links them. If you know them already, skim this section for the pictures, because the pictures are what we will generalise. If you do not, take your time: every step is spelled out, and the numbers are small enough to check by hand.</p>
 
 <h3 id="slopes-and-rates">Slopes and rates</h3>
 
-<p>Imagine walking along a hilly road. Let \(F(x)\) be your height above sea level when you are at horizontal position \(x\). Between two nearby positions \(x\) and \(x + h\), the road rises by \(F(x+h) - F(x)\) over a horizontal distance \(h\), so its average steepness there is</p>
+<p>Imagine walking along a hilly road. Let \(F(x)\) be your height above sea level when you have come a horizontal distance \(x\) from the start. How steep is the road? If it rises 3 metres while you move forward 10 metres, its steepness there is \(\tfrac{3}{10} = 0.3\): on average, every metre forward lifts you 30 centimetres. In general, between the positions \(x\) and \(x + h\) the road rises by \(F(x+h) - F(x)\) over a horizontal distance \(h\), so its average steepness there is</p>
 \[ \frac{\text{rise}}{\text{run}} = \frac{F(x+h) - F(x)}{h}. \]
-<p>As \(h\) shrinks towards \(0\), this ratio settles down (for the smooth roads we will consider) to a single number, the <dfn>derivative</dfn> \(F'(x)\), read “\(F\) prime of \(x\)” and also written \(\tfrac{dF}{dx}\). It is the slope of the graph at \(x\): positive going uphill, negative going downhill, zero at a summit. If \(F(t)\) were your position along a straight road at time \(t\) instead, \(F'(t)\) would be your velocity: the number on the speedometer, with a minus sign while you are reversing.</p>
+<p>That is an average over a stretch of road. To learn how steep the road is at one <em>spot</em>, make the stretch shorter and shorter. For the smooth roads we will consider, the ratio settles down to a single number as \(h\) shrinks towards \(0\). That number is the <dfn>derivative</dfn> \(F'(x)\), read “\(F\) prime of \(x\)” and also written \(\tfrac{dF}{dx}\). It is the slope of the graph at \(x\): positive where the road climbs, negative where it falls, zero at a summit or at the bottom of a valley.</p>
 
-<p>Try it on the parabola \(F(x) = x^2\). The rise over a run \(h\) is \(\tfrac{(x+h)^2 - x^2}{h} = \tfrac{2xh + h^2}{h} = 2x + h\), and as \(h\) shrinks this settles to \(F'(x) = 2x\). At \(x = 3\) the parabola climbs 6 units for every unit of run; at \(x = 0\) it is momentarily flat. The same expansion gives \(x^3\) the slope \(3x^2\), and in general \(x^n\) the slope \(n x^{n-1}\). Constant factors ride along (\(5x^2\) has slope \(10x\)), and a sum has the sum of the slopes. That is nearly all the differentiating this chapter will ask of you.</p>
+<p>The same idea measures motion. If \(F(t)\) is your position along a straight road at time \(t\), then “rise over run” is distance over time, and \(F'(t)\) is your <em>velocity</em>: the number on the speedometer, taken with a minus sign whenever you are driving back towards the start.</p>
 
-<p>Here is the reformulation that matters for this chapter. Turn the definition around: for a <em>small</em> step \(\Delta x\) (read “delta \(x\)”, a small change in \(x\)), the change in height is approximately</p>
+<p>Let us watch a ratio settle down. Take the parabola \(F(x) = x^2\) at \(x = 3\), where its height is \(9\). A run of \(1\) brings you to height \(4^2 = 16\), a rise of \(7\), so the average slope is \(7\). A run of \(0.1\) brings you to \(3.1^2 = 9.61\), and the slope is \(0.61/0.1 = 6.1\). A run of \(0.01\) gives \(6.01\). The slopes are heading for \(6\). A line of school algebra does this for every \(x\) at once: \(\tfrac{(x+h)^2 - x^2}{h} = \tfrac{2xh + h^2}{h} = 2x + h\), and as \(h\) shrinks, only \(2x\) is left. So \(F'(x) = 2x\). At \(x = 3\) that is \(6\), as the numbers promised, and at \(x = 0\) it is \(0\): the bottom of the bowl is flat. (We never put \(h = 0\) into the fraction, since \(0/0\) means nothing. We only watch where it is heading.)</p>
+
+<p>Four small rules cover nearly all the differentiating in this chapter.</p>
+<ul>
+	<li>A level road, where \(F\) is constant, has slope \(0\).</li>
+	<li>\(x^2\) has slope \(2x\), \(x^3\) has slope \(3x^2\), and in general \(x^n\) has slope \(n x^{n-1}\): the power comes down in front and drops by one. (In particular \(x\) itself has slope \(1\).) The algebra is the same as for \(x^2\), with a longer bracket.</li>
+	<li>Constant factors ride along. The graph of \(5x^2\) is everywhere five times as high as that of \(x^2\), so it climbs five times as fast, with slope \(10x\).</li>
+	<li>A sum has the sum of the slopes: \(x^2 + x^3\) has slope \(2x + 3x^2\).</li>
+</ul>
+
+<p>Now turn the definition around, for this is how the rest of the chapter will use it. If the road climbs about \(F'(x)\) units for every unit forward, then a <em>small</em> step \(\Delta x\) (read “delta \(x\)”, a small change in \(x\)) changes your height by about</p>
 \[ \Delta F \;\approx\; F'(x)\,\Delta x . \]
-<p>So the derivative is a little machine: feed it a small step, and it predicts how much you will climb. Notice that the prediction is <em>linear</em> in the step — twice the step, twice the climb; a step backwards, a negative climb. Keep this machine in mind. It is the seed from which differential forms grow.</p>
+<p>On the parabola at \(x = 3\), a step of \(0.1\) should lift you by about \(6 \times 0.1 = 0.6\); the true climb is \(0.61\). A step of \(0.01\) should give \(0.06\), and the truth is \(0.0601\). The smaller the step, the better the prediction.</p>
+
+<p>So a derivative is a little fortune-teller: hand it a small step, and it tells you how much you will climb. Its answers are <em>linear</em> in the step: twice the step, twice the climb; a step backwards, a negative climb. Keep this reading in mind, a step going in and a number coming out. It is the seed from which differential forms grow.</p>
 
 <h3 id="totals">Totals</h3>
 
-<p>The second idea runs the other way: from a rate to a total. If you know your speed at every moment, how far did you travel? At a steady 60 kilometres an hour for 2 hours the answer is 120 kilometres: speed times time, the area of a 2-by-60 rectangle under the graph of speed. When the speed varies, chop the time into many short pieces of length \(\Delta t\); on each piece the speed hardly changes, so distance \(\approx\) speed \(\times\) \(\Delta t\); add the pieces up. As the pieces get shorter, these sums approach a single number. For a function \(f\) on an interval \([a, b]\), cut the interval into \(n\) equal pieces of width \(\Delta x = (b - a)/n\), pick a point \(x_i\) in the \(i\)-th piece, and let \(n\) grow: the limit is the <dfn>integral</dfn></p>
+<p>The second idea runs the other way, from a rate to a total. If you know your speed at every moment, how far did you travel? At a steady 60 kilometres an hour for 2 hours, the answer is 120 kilometres: speed times time. In the graph of the speed, that is the area of a rectangle 2 wide and 60 high. If you drive at 60 for the first hour and at 80 for the second, you add two rectangles, \(60 + 80 = 140\).</p>
+
+<p>And if the speed changes all the time? Chop the time into many short pieces of length \(\Delta t\). On each piece the speed hardly changes, so the distance is about the speed times \(\Delta t\), a thin rectangle; then add up the pieces. The shorter the pieces, the smaller the error, and the sums approach a single number, the distance you really travelled.</p>
+
+<p>The recipe works for any continuous function \(f\) on an interval \([a, b]\). Cut the interval into \(n\) equal pieces of width \(\Delta x = (b - a)/n\), pick a point \(x_i\) in the \(i\)-th piece, and add up the products \(f(x_i)\,\Delta x\). The number that these sums approach as \(n\) grows is called their <em>limit</em>, written \(\lim_{n\to\infty}\), and this limit is the <dfn>integral</dfn> of \(f\) from \(a\) to \(b\):</p>
 \[ \int_a^b f(x)\,dx \;=\; \lim_{n\to\infty} \sum_{i=1}^{n} f(x_i)\,\Delta x . \]
-<p>The long S, \(\int\), is an old-fashioned letter S for “sum”; \(a\) and \(b\) are where the adding starts and stops; \(dx\) remembers the little widths \(\Delta x\). In a picture, each term \(f(x_i)\,\Delta x\) is the area of a thin rectangle, so the integral is the area under the graph of \(f\) — with the convention that area below the axis counts as negative.</p>
+<p>The long S, \(\int\), is an old-fashioned letter S for “sum”; \(a\) and \(b\) are where the adding starts and stops; \(dx\) remembers the little widths \(\Delta x\). In a picture each term \(f(x_i)\,\Delta x\) is the area of a thin rectangle, so the integral is the area under the graph of \(f\), with the convention that area below the axis counts as negative. For instance, \(\int_0^3 2x\,dx\) is the area of a triangle with base \(3\) and height \(6\), which is \(9\). Remember that \(9\) for a moment.</p>
 
 <h3 id="fundamental-theorem">The fundamental theorem</h3>
 
-<p>Now put the two ideas together. Take \(f = F'\), the slope of our road. Cut the interval from \(a\) to \(b\) at the points \(a = x_0 \lt x_1 \lt \cdots \lt x_n = b\), and on each piece use the slope \(F'(x_i)\) at its left end to predict the rise, \(F'(x_i)\,\Delta x\). Each predicted rise is close to the actual rise \(F(x_{i+1}) - F(x_i)\) on its piece, and the actual rises add up in a wonderfully lazy way. With three pieces:</p>
+<p>Now put the two ideas together. Take \(f = F'\), the slope of our road, and walk from \(a\) to \(b\). Cut the way into short pieces at the points \(a = x_0 \lt x_1 \lt \cdots \lt x_n = b\) (now \(x_i\) names the cuts). On each piece use the slope \(F'(x_i)\) at its left end to predict the rise, \(F'(x_i)\,\Delta x\). Each predicted rise is close to the actual rise \(F(x_{i+1}) - F(x_i)\) on its piece, and the actual rises add up in a wonderfully lazy way. With three pieces:</p>
 \[ \big[F(x_1) - F(x_0)\big] + \big[F(x_2) - F(x_1)\big] + \big[F(x_3) - F(x_2)\big] = F(x_3) - F(x_0). \]
-<p>Every intermediate height appears once with a plus sign and once with a minus sign, and cancels. Only the two ends survive. Sums that collapse like this are called <em>telescoping</em>, after the way a pocket telescope folds up. Letting the pieces shrink gives the most important theorem of calculus.</p>
+<p>The sum <em>telescopes</em>, just as the climbs did on the trail map of <Ref to="cohomology/cochains" />: every height in between comes once with a plus sign and once with a minus sign, and only the two ends survive. Meanwhile the predictions improve as the pieces shrink. Each error becomes small even compared with the width of its piece, so all the errors together shrink to nothing, and the sum of the predicted rises becomes the integral of \(F'\). This is the theorem on which calculus rests.</p>
 
 <Theorem id="thm-ftc" title="Fundamental theorem of calculus">
 	<p>If \(F\) has a continuous derivative \(F'\) on \([a, b]\), then \(\displaystyle\int_a^b F'(x)\,dx = F(b) - F(a)\).</p>
 </Theorem>
 
+<p>Test it on the triangle. We know that \(2x\) is the slope of \(x^2\), so the theorem promises \(\int_0^3 2x\,dx = 3^2 - 0^2 = 9\). No rectangles, no limit: two heights and one subtraction.</p>
+
 <Figure title="Adding up little rises" hint="Drag a and b · change the number of pieces · point at a piece" num="4.3.1">
 	<FtcFigure />
-	{#snippet caption()}Top: a road \(F\) and a gold broken line that starts at height \(F(a)\) and climbs, on each piece, by the rise that the slope predicts. Bottom: the slope \(F'\), with rectangles whose signed areas are those same predicted rises (rose ones, below the axis, count as negative). As the pieces get thinner, the gold line hugs the road and the total of the rectangles approaches the actual change \(F(b) - F(a)\), the teal bar at \(b\).{/snippet}
+	{#snippet caption()}Top: a road \(F\) and a gold broken line that starts at height \(F(a)\) and climbs, on each piece, by the rise that the slope predicts. Bottom: the slope \(F'\), with rectangles whose signed areas are those same predicted rises (rose ones, below the axis, count as negative). As the pieces get thinner, the gold line hugs the road, and the total of the rectangles approaches the actual change \(F(b) - F(a)\), the teal bar at \(b\).{/snippet}
 </Figure>
 
-<p>Read the theorem as a sentence about <em>insides and boundaries</em>. The left side adds up a derivative over the inside of the interval \([a, b]\). The right side looks only at the boundary of the interval — its two endpoints — counting the end \(b\) with a plus sign and the start \(a\) with a minus sign. You have seen exactly this signed boundary before: in <Ref to="homology/chains" /> the boundary of an edge \([a, b]\) was \(\partial[a,b] = b - a\). Hold on to this sentence. The rest of the chapter is about making it true in every dimension:</p>
+<p>Read the theorem as a sentence about <em>insides and boundaries</em>. The left side adds up a derivative over the inside of the interval \([a, b]\). The right side looks only at the boundary of the interval, its two endpoints, counting the end \(b\) with a plus sign and the start \(a\) with a minus sign. You have seen this signed boundary before: in <Ref to="homology/chains" /> the boundary of an edge \([a, b]\) was \(\partial[a,b] = b - a\). Hold on to this sentence. The rest of the chapter is about making it true in every dimension:</p>
 
 <KeyIdea>
 	<p>The total of a derivative over a region equals the total of the original quantity over the region’s boundary.</p>
 </KeyIdea>
 
 <Question>
-	<p>You drive from home to the shops and back, and add up your velocity over the whole trip, \(\int F'(t)\,dt\), with the speedometer readings on the way back counting as negative. What total does the theorem predict, without looking at a single reading? And what does that tell you about how much of the journey an integral of a derivative can see?</p>
+	<p>You drive from home to the shops and back, and add up your velocity over the whole trip, \(\int F'(t)\,dt\), with the speedometer readings on the way back counting as negative. What total does the theorem predict, without looking at a single reading? And which parts of the journey leave no trace in that total?</p>
 </Question>
 
 <h2 id="vector-fields">Arrows everywhere: vector fields and work</h2>
 
 <h3 id="slopes-in-two-directions">Slopes in two directions</h3>
 
-<p>A landscape is a function of two variables: the height \(f(x, y)\) at the point with east–west coordinate \(x\) and north–south coordinate \(y\). Standing at a point, the slope depends on which way you face. Two directions are especially easy. Walking due east, \(y\) stays fixed while \(x\) changes, and the slope you feel is the <dfn>partial derivative</dfn> \(\tfrac{\partial f}{\partial x}\), read “partial \(f\) partial \(x\)”. It is computed exactly like an ordinary derivative while pretending \(y\) is a constant. Walking due north gives \(\tfrac{\partial f}{\partial y}\). For example, if \(f(x,y) = x^2 y\) then \(\tfrac{\partial f}{\partial x} = 2xy\) (the \(y\) rides along like the 5 in \(5x^2\)) and \(\tfrac{\partial f}{\partial y} = x^2\). We will often shorten these to \(f_x\) and \(f_y\).</p>
+<p>From a road we step out into a landscape. Now the height is a function of two variables: \(f(x, y)\) at the point with east–west coordinate \(x\) and north–south coordinate \(y\). Standing at a point, the slope you feel depends on which way you face, and two directions are especially easy. Walk due east: \(y\) stays fixed while \(x\) changes, and the slope is the <dfn>partial derivative</dfn> \(\tfrac{\partial f}{\partial x}\), read “partial \(f\) partial \(x\)”. You compute it like an ordinary derivative, pretending that \(y\) is a constant. Walking due north gives \(\tfrac{\partial f}{\partial y}\) in the same way, with \(x\) held fixed.</p>
 
-<p>For a small step \((\Delta x, \Delta y)\) in any direction, the change in height is approximately the eastward part of the step times the eastward slope, plus the northward part times the northward slope:</p>
+<p>For example, let \(f(x,y) = x^2 y\). Then \(\tfrac{\partial f}{\partial x} = 2xy\), because the \(y\) rides along like the \(5\) in \(5x^2\). And \(\tfrac{\partial f}{\partial y} = x^2\), because now \(x^2\) is the constant factor and \(y\) has slope \(1\). We will often shorten the two to \(f_x\) and \(f_y\).</p>
+
+<p>What about a small step \((\Delta x, \Delta y)\) in some other direction? Take it in two parts, first east and then north. The change in height is about the eastward part of the step times the eastward slope, plus the northward part times the northward slope:</p>
 \[ \Delta f \;\approx\; \frac{\partial f}{\partial x}\,\Delta x + \frac{\partial f}{\partial y}\,\Delta y. \]
-<p>Again a machine that eats a step and predicts a climb — and again linear in the step. The two slopes are often packaged as an arrow, the <dfn>gradient</dfn> \(\nabla f = \big(\tfrac{\partial f}{\partial x}, \tfrac{\partial f}{\partial y}\big)\) (the symbol \(\nabla\) is read “nabla” or simply “grad”). Its length is the steepness, and wherever it is not zero it points straight uphill, perpendicular to the contour lines of the map, along which the height does not change.</p>
+<p>At the point \((3, 1)\) of our example the height is \(9\) and the two slopes are \(6\) and \(9\). A step of \((0.1, 0.1)\) should climb about \(0.6 + 0.9 = 1.5\); the true climb is \(1.571\). Once again a step goes in and a prediction comes out, and once again the prediction is linear in the step.</p>
+
+<p>The two slopes are often packed into an arrow, the <dfn>gradient</dfn> \(\nabla f = \big(\tfrac{\partial f}{\partial x}, \tfrac{\partial f}{\partial y}\big)\) (the symbol \(\nabla\) is read “nabla”, or simply “grad”). Wherever this arrow is not zero it points straight uphill, and its length is the slope in that steepest direction. It stands at right angles to the contour lines of the map, along which the height does not change.</p>
 
 <h3 id="arrows-everywhere">Arrows everywhere</h3>
 
-<p>A <dfn>vector field</dfn> is a choice of arrow at every point: the wind on a weather map, the current in a river, the gravitational pull at each point of space. In the plane we write it as \(\mathbf F(x, y) = \big(P(x,y),\, Q(x,y)\big)\): at the point \((x, y)\) the arrow goes \(P\) units east and \(Q\) units north. Bold letters like \(\mathbf F\) are a reminder that the value is an arrow, not a number.</p>
+<p>A <dfn>vector field</dfn> is a choice of arrow at every point: the wind on a weather map, the current in a river, the pull of gravity at each point of space. In the plane we write it as \(\mathbf F(x, y) = \big(P(x,y),\, Q(x,y)\big)\): at the point \((x, y)\) the arrow goes \(P\) units east and \(Q\) units north. The bold letter \(\mathbf F\) is a reminder that the value is an arrow, not a number.</p>
 
-<p>The gradient of a landscape is one example. Others are the rotation \(\mathbf F = (-y, x)\), which spins the plane counterclockwise, and the source \(\mathbf F = (x, y)\), which streams out of the origin. Figure 4.3.2 shows them as they are best seen: alive. The particles ride along the arrows, and the streaky texture behind them traces the flow lines everywhere at once.</p>
+<p>The gradient of a landscape is one example. Others are the rotation \(\mathbf F = (-y, x)\), which spins the plane anticlockwise, and the source \(\mathbf F = (x, y)\), which streams out of the origin. (Try a point or two: at \((1, 0)\) the rotation gives the arrow \((0, 1)\), straight up.) Figure 4.3.2 shows such fields as they are best seen, alive. The particles ride along the arrows, and the streaky texture behind them traces the flow lines everywhere at once.</p>
 
 <Figure title="A gallery of vector fields" hint="Pick a field · switch the colouring · drag the paddle wheel" num="4.3.2">
 	<FieldExplorer />
-	{#snippet caption()}Six planar vector fields. The gold paddle wheel turns at the rate the fluid rotates around it; the colourings (curl, divergence, potential) are explained in the next section. Try the <em>shear</em> field: its flow lines are perfectly straight, yet the paddle wheel turns. And try <em>vortex</em> with the potential colouring: its level lines are rays, an object we will meet again.{/snippet}
+	{#snippet caption()}Six planar vector fields. The gold paddle wheel turns at the rate the fluid rotates around it. Of the colourings, <em>curl</em> and <em>divergence</em> are explained in the next section; <em>potential</em> draws the contour lines of the landscape whose gradient the field is, when there is one. Try the <em>shear</em> field: its flow lines are perfectly straight, yet the paddle wheel turns. Then look at the <em>vortex</em> with the potential switched on: the contour lines are rays, all meeting at one point. No landscape looks like that, and we shall come back to it.{/snippet}
 </Figure>
 
 <h3 id="work-along-a-path">Work along a path</h3>
 
-<p>Suppose \(\mathbf F\) is a force and you carry an object along a path \(\gamma\) (the Greek letter gamma). On a short straight step \(\Delta\mathbf r = (\Delta x, \Delta y)\), the work done by the force is the part of the force pointing along the step, times the length of the step. In coordinates this is the <dfn>dot product</dfn></p>
+<p>Let the arrows of \(\mathbf F\) be a force, a wind for instance, and carry an object along a path \(\gamma\) (the Greek letter gamma). On a short straight step the <em>work</em> done by the force is the part of the force that points along the step, times the length of the step. On a step \(\Delta x\) due east only the eastward part \(P\) counts, and the work is \(P\,\Delta x\). On a step \(\Delta y\) due north it is \(Q\,\Delta y\). Any small step \(\Delta\mathbf r = (\Delta x, \Delta y)\) amounts to one of these followed by the other, so its work is the sum of the two, the <dfn>dot product</dfn></p>
 \[ \mathbf F\cdot\Delta\mathbf r = P\,\Delta x + Q\,\Delta y . \]
-<p>Pushing with the motion counts positively, against it negatively, sideways not at all. Chop the path into many small steps, add up the work of each, and let the steps shrink: the result is the <dfn>line integral</dfn></p>
+<p>Pushing with the motion counts positively, against it negatively, sideways not at all. Now chop the whole path into many small steps, add up the work of each, and let the steps shrink. The result is the <dfn>line integral</dfn></p>
 \[ \int_\gamma \mathbf F\cdot d\mathbf r \;=\; \int_\gamma P\,dx + Q\,dy . \]
-<p>A path has a direction of travel, and walking it backwards reverses every step and flips the sign of the answer. When \(\gamma\) is a closed loop we write \(\oint_\gamma\), with a little circle on the integral sign.</p>
+<p>A path has a direction of travel. Walk it backwards, and every step is reversed and the answer changes its sign. When \(\gamma\) is a closed loop we write \(\oint_\gamma\), with a little circle on the integral sign.</p>
 
-<p>Now suppose the force is a gradient, \(\mathbf F = \nabla f\). Then the work of each small step is approximately the change \(\Delta f\) of \(f\) on that step, the changes telescope exactly as on the road, and</p>
+<p>Suppose the force is a gradient, \(\mathbf F = \nabla f\). Then the work of each small step is about the change \(\Delta f\) of \(f\) on that step, the changes telescope as they did on the road, and</p>
 \[ \int_\gamma \nabla f\cdot d\mathbf r \;=\; f(\text{end}) - f(\text{start}). \]
-<p>This is the fundamental theorem again, now along a curved path in the plane. It has two striking consequences. The work does not depend on the route, only on where you start and finish. And around any closed loop, where the start is the end, the work is zero. Fields with these properties are called <dfn>conservative</dfn>. Gravity near the ground is one, with \(f = -mgy\): the weight \(mg\) times the height \(y\), with a minus sign because gravity pulls down. Haul a suitcase up three flights of stairs by any route you like, and gravity does the same (negative) work.</p>
+<p>This is the fundamental theorem again, now along a curved path in the plane. It has two striking consequences. The work does not depend on the route, only on where you start and finish. And around a closed loop, where the end is the start, the work is zero. Fields with these properties are called <dfn>conservative</dfn>. They are the smooth cousins of the gradients of <Ref to="cohomology/cochains" />, the edge labellings whose loop sums all vanish.</p>
+
+<p>Gravity near the ground is conservative, with \(f = -mgy\): the weight \(mg\) times the height \(y\), with a minus sign because gravity pulls down. Haul a suitcase up three flights of stairs by any route you like, and gravity does the same (negative) work.</p>
+
+<p>To show that a field is <em>not</em> a gradient, one loop is enough. The handiest loop is the unit circle, so a word about its two functions first. In <Ref to="topology/spaces" hash="cos-and-sin" /> cosine and sine were your two coordinates on a walk round this circle, and \(t\) was the fraction of the lap behind you. In this chapter \(t\) is the <em>distance</em> you have walked. A full lap of the unit circle has length \(2\pi\), so \(t\) runs from \(0\) to \(2\pi\), and after a distance \(t\) you stand at \((\cos t, \sin t)\). You are always at distance \(1\) from the centre, so Pythagoras says \(\cos^2 t + \sin^2 t = 1\), where \(\cos^2 t\) is short for \((\cos t)^2\).</p>
+
+<p>And which way are you heading? At right angles to the radius, a quarter turn anticlockwise from it. A quarter turn sends east to north and north to west, so it takes any arrow \((a, b)\) to \((-b, a)\), and the radius \((\cos t, \sin t)\) to \((-\sin t, \cos t)\). You cover one unit of distance for each unit of \(t\), so this arrow of length \(1\) is your velocity.</p>
 
 <Example title="A field that is not a gradient">
-	<p>Take the rotation \(\mathbf F = (-y, x)\) and walk once counterclockwise around the unit circle, \(\gamma(t) = (\cos t, \sin t)\) for \(0 \le t \le 2\pi\). At time \(t\) you are at \((\cos t, \sin t)\), your small step is \(\Delta\mathbf r \approx (-\sin t, \cos t)\,\Delta t\) (on the unit circle you move at unit speed, at right angles to the radius \((\cos t, \sin t)\)), and the force there is \((-\sin t, \cos t)\). Their dot product is \((\sin^2 t + \cos^2 t)\,\Delta t = \Delta t\). The force always pushes you along, and the total work is \(\oint_\gamma \mathbf F\cdot d\mathbf r = 2\pi\), not zero. So no landscape \(f\) has \(\nabla f = (-y, x)\): there is no consistent “height” whose slopes are these arrows. Remember the impossible staircase of <Ref to="cohomology/cochains" />? This is the same phenomenon in smooth clothing.</p>
+	<p>Take the rotation \(\mathbf F = (-y, x)\) and walk once anticlockwise around the unit circle, \(\gamma(t) = (\cos t, \sin t)\) for \(0 \le t \le 2\pi\). While \(t\) grows by a little \(\Delta t\), your step is \(\Delta\mathbf r \approx (-\sin t, \cos t)\,\Delta t\). And the force where you stand, found by putting \(x = \cos t\) and \(y = \sin t\) into \((-y, x)\), is \((-\sin t, \cos t)\) as well: wherever you are on the circle, the force points the way you are going. The dot product is \((\sin^2 t + \cos^2 t)\,\Delta t = \Delta t\), and adding up a whole lap of these gives \(\oint_\gamma \mathbf F\cdot d\mathbf r = 2\pi\), not zero.</p>
+	<p>So no landscape \(f\) has \(\nabla f = (-y, x)\). If there were one, you could walk round the circle once and come home \(2\pi\) higher than you left. Remember the impossible staircase of <Ref to="cohomology/cochains" />? This is the same thing in smooth clothing.</p>
 </Example>
 
 <h2 id="swirl-and-spread">Swirl and spread: three famous theorems</h2>
@@ -137,53 +168,60 @@
 
 <h3 id="circulation-and-curl">Circulation and curl</h3>
 
-<p>Shrink the loop to a tiny square of side \(h\) with its lower-left corner at \((x, y)\), and walk it counterclockwise. Along the bottom edge (going east) the work is about \(P(x, y)\,h\); along the top edge (going west) about \(-P(x, y + h)\,h\). Together they give \(-\big(P(x, y+h) - P(x, y)\big)\,h \approx -\tfrac{\partial P}{\partial y}\,h^2\). The right and left edges similarly give \(\tfrac{\partial Q}{\partial x}\,h^2\). So the circulation around the tiny square is approximately</p>
+<p>Shrink the loop to a tiny square of side \(h\) with its lower-left corner at \((x, y)\), and walk it anticlockwise. Along the bottom edge you go east, and the work is about \(P(x, y)\,h\). Along the top edge you go west, and it is about \(-P(x, y + h)\,h\). If \(P\) were the same at the two heights they would cancel. What is left is the difference, \(-\big(P(x, y+h) - P(x, y)\big)\,h\), and since a step north of length \(h\) changes \(P\) by about \(\tfrac{\partial P}{\partial y}\,h\), this is about \(-\tfrac{\partial P}{\partial y}\,h^2\). In the same way the right and left edges leave \(\tfrac{\partial Q}{\partial x}\,h^2\). So the circulation around the tiny square is approximately</p>
 \[ \Big(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\Big)\,h^2 \;=\; \operatorname{curl}\mathbf F \times \text{area}. \]
 
 <Definition id="def-curl" title="Curl (in the plane)">
-	<p>The <dfn>curl</dfn> of \(\mathbf F = (P, Q)\) is \(\operatorname{curl}\mathbf F = \dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\): the circulation per unit area around a tiny counterclockwise loop.</p>
+	<p>The <dfn>curl</dfn> of \(\mathbf F = (P, Q)\) is \(\operatorname{curl}\mathbf F = \dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\): the circulation per unit area around a tiny anticlockwise loop.</p>
 </Definition>
 
-<p>A physical picture: drop a tiny paddle wheel into the flow. It turns counterclockwise where the curl is positive, clockwise where it is negative, and the rate at which it turns is exactly half the curl. For the rotation \((-y, x)\) the curl is \(1 - (-1) = 2\) everywhere. For the shear \((y, 0)\) it is \(0 - 1 = -1\): the flow lines are straight, but the water above the wheel moves faster to the right than the water below it, so the wheel turns clockwise. Switch on the curl colouring in Figure 4.3.2 and watch.</p>
+<p>This is where <Ref to="cohomology/cochains" /> borrowed the word: there the tiny loop was the rim of a triangle.</p>
 
-<p>The <em>vortex</em> of Figure 4.3.2, \(\mathbf F = \big(\tfrac{-y}{x^2+y^2}, \tfrac{x}{x^2+y^2}\big)\), springs the opposite surprise. It is roughly how water swirls round a plughole, and its flow lines are circles, yet its curl is \(0\) everywhere it is defined (everywhere except the origin). The water near the centre moves faster than the water farther out, by exactly enough to cancel the turning, so a paddle wheel carried round the plughole keeps facing the same way. Curl measures the spin of a tiny wheel, not the bending of the flow lines. We will meet this field again.</p>
+<p>You can watch the curl. Drop a tiny paddle wheel into the flow. It turns anticlockwise where the curl is positive and clockwise where it is negative, and its rate of turning is half the curl. For the rotation \((-y, x)\) the curl is \(1 - (-1) = 2\) everywhere. For the shear \((y, 0)\) it is \(0 - 1 = -1\): the flow lines are straight, but the water above the wheel moves faster to the right than the water below it, so the wheel turns clockwise. Switch on the curl colouring in Figure 4.3.2 and watch.</p>
 
-<p>For a gradient, \(P = f_x\) and \(Q = f_y\), so \(\operatorname{curl}\nabla f = f_{yx} - f_{xy}\): the difference of the two “mixed” second derivatives, taken in the two possible orders. Try it on \(f = x^2 y\): differentiating \(f_x = 2xy\) by \(y\) gives \(2x\), and differentiating \(f_y = x^2\) by \(x\) gives \(2x\) as well. For every function with continuous second derivatives the two orders agree — a classical fact usually credited to Schwarz or Clairaut — so a gradient has zero curl everywhere. Zero curl is the <em>local</em> shadow of having zero circulation.</p>
+<p>The <em>vortex</em> of Figure 4.3.2, \(\mathbf F = \big(\tfrac{-y}{x^2+y^2}, \tfrac{x}{x^2+y^2}\big)\), springs the opposite surprise. It is roughly how water swirls round a plughole, and its flow lines are circles, yet its curl is \(0\) everywhere it is defined, which means everywhere except the origin. The water near the centre moves faster than the water farther out, by just enough to cancel the turning, so a paddle wheel carried round the plughole keeps facing the same way. Curl measures the spin of a tiny wheel, not the bending of the flow lines.</p>
+
+<p>What is the curl of a gradient? Try \(f = x^2 y\), whose gradient is \((2xy, x^2)\). The slope of \(Q = x^2\) in the direction of \(x\) is \(2x\), the slope of \(P = 2xy\) in the direction of \(y\) is \(2x\) too, and the curl is \(2x - 2x = 0\). That is no accident. Write \(f_{xy}\) for what you get by differentiating first by \(x\) and then the result by \(y\), and \(f_{yx}\) for the other order. A gradient has \(P = f_x\) and \(Q = f_y\), so \(\operatorname{curl}\nabla f = f_{yx} - f_{xy}\), the difference of the two “mixed” second derivatives. For every function with continuous second derivatives the two orders agree, a classical fact usually credited to Schwarz or Clairaut. So a gradient has zero curl everywhere: zero curl is the <em>local</em> shadow of having zero circulation.</p>
 
 <h3 id="flux-and-divergence">Flux and divergence</h3>
 
-<p>Circulation measures flow <em>along</em> a curve. The other natural question is how much flows <em>across</em> it. The <dfn>flux</dfn> of \(\mathbf F\) out of a closed curve is \(\oint \mathbf F\cdot\mathbf n\,ds\), where \(\mathbf n\) is the outward-pointing unit arrow perpendicular to the curve and \(ds\) is the length of a small piece. Back to the tiny square. Fluid leaves through its east edge at a rate of about \(P(x + h, y)\,h\) and enters through the west edge at about \(P(x, y)\,h\), a net outflow of about \(\tfrac{\partial P}{\partial x}\,h^2\); the north and south edges compare \(Q\) in the same way. So the outward flux of a tiny square is about</p>
+<p>Circulation measures flow <em>along</em> a curve. The other natural question is how much flows <em>across</em> it. At each small piece of a closed curve, take the part of \(\mathbf F\) that points straight out, times the length of the piece, and add up all the way round. The total is the <dfn>flux</dfn> of \(\mathbf F\) out of the curve, written \(\oint \mathbf F\cdot\mathbf n\,ds\), where \(\mathbf n\) is the outward-pointing arrow of length \(1\) perpendicular to the curve and \(ds\) stands for the length of a small piece.</p>
+
+<p>Back to the tiny square. Fluid leaves through its east edge at a rate of about \(P(x + h, y)\,h\) and enters through its west edge at about \(P(x, y)\,h\), a net outflow of about \(\tfrac{\partial P}{\partial x}\,h^2\). The north and south edges compare \(Q\) in the same way. So the outward flux of a tiny square is about</p>
 \[ \Big(\frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y}\Big)\,h^2 \;=\; \operatorname{div}\mathbf F \times\text{area}. \]
-<p>The <dfn>divergence</dfn> \(\operatorname{div}\mathbf F = \tfrac{\partial P}{\partial x} + \tfrac{\partial Q}{\partial y}\) is the outflow per unit area: positive at a source, where fluid appears; negative at a sink, where it disappears. The source \((x, y)\) has divergence \(2\) everywhere; the rotation has divergence \(0\).</p>
+<p>The <dfn>divergence</dfn> \(\operatorname{div}\mathbf F = \tfrac{\partial P}{\partial x} + \tfrac{\partial Q}{\partial y}\) is the outflow per unit area: positive at a source, where fluid appears, and negative at a sink, where it disappears. The source \((x, y)\) has divergence \(1 + 1 = 2\) everywhere; the rotation has divergence \(0\).</p>
 
 <h3 id="greens-theorem">Green’s theorem</h3>
 
-<p>Here is the idea that turns local into global. Take a region \(R\) in the plane and tile it with tiny squares. Add up the circulations of all the tiles. Each interior edge belongs to two neighbouring tiles, which walk it in opposite directions, so its contributions cancel. Only the edges on the outer boundary survive, and they make up the counterclockwise walk around the boundary of \(R\), written \(\partial R\). (In front of a region, \(\partial\) means “the boundary of”, as it did for chains in <Ref to="homology/chains" />; in \(\tfrac{\partial Q}{\partial x}\) the same sign marks a partial derivative.)</p>
+<p>One idea now turns local into global, and you have seen it at work. Take a region \(R\) in the plane and tile it with tiny squares. Add up the circulations of all the tiles. Each interior edge belongs to two neighbouring tiles, which walk it in opposite directions, so its contributions cancel, as they did for the triangles of <Ref to="cohomology/cochains" /> (Figure 4.1.5). Only the edges on the outer boundary survive, and they make up the anticlockwise walk around the boundary of \(R\), written \(\partial R\). (In front of a region, \(\partial\) means “the boundary of”, as it did for chains in <Ref to="homology/chains" />; in \(\tfrac{\partial Q}{\partial x}\) the same sign marks a partial derivative.)</p>
 
 <p>On the other hand, each tile’s circulation is about its curl times its area, and these add up to the total curl inside. Such a total over a region is a <em>double integral</em>, written \(\iint_R g\,dA\). It is the integral of the first section, one dimension up: cut \(R\) into small tiles, multiply the value of \(g\) on each tile by the tile’s area \(dA\), add everything up, and let the tiles shrink.</p>
 
 <Figure title="Why the inside talks to the boundary" hint="Step through, or press play" num="4.3.3">
 	<TilesFigure />
-	{#snippet caption()}Tile a region with small squares, each walked counterclockwise. An edge shared by two tiles (teal) is walked once in each direction, so it cancels; only the outer boundary (gold) is left. This is the same cancellation that makes the boundary of a sum of triangles in <Ref to="homology/chains" /> lose all its interior edges.{/snippet}
+	{#snippet caption()}Tile a region with small squares, each walked anticlockwise. An edge shared by two tiles (teal) is walked once in each direction, so it cancels; only the outer boundary (gold) is left. This is the same cancellation that makes the boundary of a sum of triangles in <Ref to="homology/chains" /> lose all its interior edges.{/snippet}
 </Figure>
 
 <Theorem id="thm-green" title="Green’s theorem">
-	<p>Let \(R\) be a bounded region in the plane whose boundary \(\partial R\) consists of finitely many piecewise smooth closed curves, each walked with \(R\) on your left (so the outer edge is walked counterclockwise). For a vector field \(\mathbf F = (P, Q)\) with continuous partial derivatives on and around \(R\),</p>
+	<p>Let \(R\) be a bounded region in the plane whose boundary \(\partial R\) consists of finitely many piecewise smooth closed curves, each walked with \(R\) on your left (so the outer edge is walked anticlockwise). For a vector field \(\mathbf F = (P, Q)\) with continuous partial derivatives on and around \(R\),</p>
 	\[ \oint_{\partial R} P\,dx + Q\,dy \;=\; \iint_R \Big(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\Big)\,dA . \]
 	<p>The same reasoning with outward flux gives \(\oint_{\partial R} \mathbf F\cdot\mathbf n\,ds = \iint_R \operatorname{div}\mathbf F\,dA\).</p>
 </Theorem>
 
-<p>The tiling argument is the whole idea of the proof; making “about” precise is a matter of careful estimates. Rather than take it on trust, test it. In Figure 4.3.4 the computer evaluates the two sides independently — one by walking along your curve, the other by adding up over the region inside it — and you can drag the curve wherever you like.</p>
+<p>In words: the push you feel on a walk round the edge is the sum of all the little swirls inside. And the flow that leaves through the edge is the sum of all that is created inside.</p>
+
+<p>The tiling argument is the whole idea of the proof; making “about” precise is a matter of careful estimates. Rather than take it on trust, test it. In Figure 4.3.4 the computer finds the two sides separately, one by walking along your curve and the other by adding up over the region inside it, and you can drag the curve wherever you like.</p>
 
 <Figure title="Green’s theorem, live" hint="Drag the round handles to reshape · the diamond moves the loop" num="4.3.4">
 	<GreenFigure />
-	{#snippet caption()}The background is coloured by the curl (rose counterclockwise, teal clockwise) or the divergence (gold source, blue sink). One total is computed along the gold curve, the other over the shaded region inside it. Put the loop around one eddy, then around both: their swirls cancel. Make a figure eight: the two lobes are walked in opposite senses and count with opposite signs.{/snippet}
+	{#snippet caption()}The background is coloured by the curl (rose anticlockwise, teal clockwise) or by the divergence (gold source, blue sink). One total is computed along the gold curve, the other over the shaded region inside it. Put the loop around one eddy, then around both: their swirls cancel. Make a figure eight: the two lobes are walked in opposite senses and count with opposite signs.{/snippet}
 </Figure>
 
 <Example title="How the planimeter knows the area">
 	<p>Now the puzzle from the start of the chapter. Take the field \(\mathbf F = (0, x)\), so that \(P = 0\) and \(Q = x\). Its curl is \(\tfrac{\partial Q}{\partial x} - \tfrac{\partial P}{\partial y} = 1\) everywhere, so Green’s theorem says that for every region \(R\)</p>
 	\[ \oint_{\partial R} x\,dy \;=\; \iint_R 1\,dA \;=\; \text{the area of } R . \]
-	<p>A walk around the edge, adding up \(x\) times each small northward step, measures the area inside. A planimeter does this kind of sum mechanically. Its wheel is mounted on the tracer arm with its axle along the arm, so it rolls when the arm moves sideways and merely skids when the arm slides lengthways: as the pointer travels, the wheel adds up the sideways part of each small step. That is the line integral of a field built from the geometry of the two arms, and a calculation with that geometry shows that its curl is the same at every point, \(1/L\), where \(L\) is the length of the tracer arm <Cite k="gatterdam1981" />. By Green’s theorem, the wheel’s total roll is the area divided by \(L\). The instrument does not need to visit the inside, because Green’s theorem has already moved the inside onto the edge. Figure 4.3.5 lets you use one.</p>
+	<p>A walk around the edge, adding up \(x\) times each small northward step, measures the area inside. A planimeter does this kind of sum mechanically. Its wheel is mounted on the tracer arm with its axle along the arm, so it rolls when the arm moves sideways and merely skids when the arm slides lengthways: as the pointer travels, the wheel adds up the sideways part of each small step.</p>
+	<p>That is the line integral of a field built from the geometry of the two arms, and a calculation with that geometry shows that its curl is the same at every point, \(1/L\), where \(L\) is the length of the tracer arm <Cite k="gatterdam1981" />. By Green’s theorem, the wheel’s total roll is the area divided by \(L\). The instrument does not need to visit the inside, because Green’s theorem has already moved the inside onto the edge. Figure 4.3.5 lets you use one.</p>
 </Example>
 
 <Figure title="A polar planimeter at work" hint="Press play, or drag the bar · move the violet pivot" num="4.3.5">
@@ -193,16 +231,26 @@
 
 <h3 id="in-three-dimensions">In three dimensions</h3>
 
-<p>In space a vector field has three components, \(\mathbf F = (P, Q, R)\). A tiny loop can now face in any direction, so the curl becomes an arrow, \(\operatorname{curl}\mathbf F = \big(R_y - Q_z,\; P_z - R_x,\; Q_x - P_y\big)\), whose component in a direction \(\mathbf n\) is the circulation per unit area around a tiny loop facing \(\mathbf n\). Hold a paddle wheel in a flow in space and how fast it turns depends on where you point its axle; it turns fastest with the axle along the curl arrow. The divergence is \(\operatorname{div}\mathbf F = P_x + Q_y + R_z\), the outflow per unit volume of a tiny box. The tiling argument, with tiny squares on a curved surface or tiny cubes in a solid, gives two more theorems (\(\iiint_V\) adds up over a solid \(V\) as \(\iint\) does over a region: value times the volume \(dV\) of a small box):</p>
+<p>Hold the paddle wheel in a flow in space, a river say, and how fast it turns depends on where you point its axle. There is one best direction, in which it turns fastest. So in space the curl is itself an arrow. It points along the best axle, and its component in any direction \(\mathbf n\) is the circulation per unit area around a tiny loop that faces \(\mathbf n\). For a field with three components, \(\mathbf F = (P, Q, R)\), it is \(\operatorname{curl}\mathbf F = \big(R_y - Q_z,\; P_z - R_x,\; Q_x - P_y\big)\). Its last component is the old curl, for a wheel lying flat in the \(xy\)-plane; the other two are the same formula for wheels standing upright in the other two coordinate planes.</p>
+
+<p>The divergence needs no such care. It is \(\operatorname{div}\mathbf F = P_x + Q_y + R_z\), the outflow per unit volume of a tiny box. And a total over a solid \(V\) is a triple integral \(\iiint_V\): it adds up value times the volume \(dV\) of a small box, as \(\iint\) adds up value times area.</p>
+
+<p>The tiling argument works here too. Tile a curved surface with tiny squares, and you find that the push you feel on a walk round its rim is the total curl through the surface. Fill a solid with tiny cubes, and you find that what flows out through its skin is what was created inside. In symbols:</p>
 \[ \oint_{\partial S} \mathbf F\cdot d\mathbf r = \iint_S (\operatorname{curl}\mathbf F)\cdot\mathbf n\,dA \quad\text{(Kelvin–Stokes)}, \qquad \iint_{\partial V} \mathbf F\cdot\mathbf n\,dA = \iiint_V \operatorname{div}\mathbf F\,dV \quad\text{(Gauss)}. \]
-<p>In the first, \(S\) is a surface with boundary curve \(\partial S\), and \(\mathbf n\) is a unit arrow perpendicular to \(S\), always on the same side; walk along \(\partial S\) standing on that side, and \(S\) must be on your left. In the second, \(V\) is a solid with boundary surface \(\partial V\), and \(\mathbf n\) points outward. The second one is the <dfn>divergence theorem</dfn>: what flows out through the skin is what was created inside.</p>
+<p>You need only the shape of these two formulas, not the details: a derivative on the inside, the field itself on the boundary. For the record, in the first one \(S\) is a surface with boundary curve \(\partial S\), and \(\mathbf n\) is a unit arrow perpendicular to \(S\), always on the same side; walk along \(\partial S\) standing on that side, and \(S\) must be on your left. In the second, \(V\) is a solid with boundary surface \(\partial V\), and \(\mathbf n\) points outward. The second one is the <dfn>divergence theorem</dfn>.</p>
 
 <Figure title="The divergence theorem in space" hint="Drag the sphere to move it, its rim to resize · drag elsewhere to rotate" num="4.3.6">
 	<Flux3D />
-	{#snippet caption()}The glowing blob is a source: the field’s divergence is concentrated there. Arrows on the glass sphere show the flow through its surface (gold out, teal in). Both totals are computed independently, by adding up over the sphere’s surface and over its solid inside. Drag the sphere off the blob and the flux drops to zero; switch on the wind and arrows point inward on one side and outward on the other, but the total does not change, because a uniform wind creates nothing.{/snippet}
+	{#snippet caption()}The glowing blob is a source: the field’s divergence is concentrated there. Arrows on the glass sphere show the flow through its surface (gold out, teal in). The two totals are computed separately, one over the sphere’s surface and one over its solid inside. Drag the sphere off the blob, and the flux drops to zero. Switch on the wind, and arrows point inward on one side and outward on the other, but the total does not change, because a uniform wind creates nothing.{/snippet}
 </Figure>
 
-<p>Line up what we have so far:</p>
+<p>Curl and divergence are also the language of rivers and winds, and before we go on, that language is worth a detour. A fluid that cannot be compressed, like water, has a velocity field \(\mathbf u\) with \(\operatorname{div}\mathbf u = 0\) everywhere, and \(\operatorname{curl}\mathbf u\) tells how it swirls. Newton’s law of motion for such a fluid, with friction included, is the system of Navier–Stokes equations, and one of the most famous problems in mathematics asks whether its solutions can break down.</p>
+
+<Conjecture k="navier-stokes">
+	<p>“Break down” means that the velocity, or its rate of change, becomes infinite at some point after a finite time, though everything started out smooth. Weather forecasts and aircraft design solve these equations numerically every day; the question is whether the mathematics behind them can fail.</p>
+</Conjecture>
+
+<p>Back to our theorems. Line up what we have so far:</p>
 
 <div class="table-wrap">
 	<table>
@@ -218,48 +266,35 @@
 	</table>
 </div>
 
-<p>Four theorems, one shape: <em>a derivative integrated over the inside equals the original thing integrated over the boundary</em>. Four different kinds of derivative (slope, gradient, curl, divergence), four kinds of integral (along intervals, curves, surfaces, solids). It is hard to believe this is a coincidence, and it is not. To see the single theorem behind all four, we need the right things to integrate.</p>
-
-<p>
-	Curl and divergence are also the language of fluids. A fluid that cannot be compressed, like water, has a velocity field with
-	\(\operatorname{div}\mathbf u = 0\) everywhere, and \(\operatorname{curl}\mathbf u\) measures how it swirls. Newton’s law of motion
-	for such a fluid, with friction included, is the system of Navier–Stokes equations, and one of the most famous problems in
-	mathematics asks whether its solutions can break down.
-</p>
-
-<Conjecture k="navier-stokes">
-	<p>
-		“Break down” means that the velocity, or its rate of change, becomes infinite at some point after a finite time, though everything
-		started out smooth. Weather forecasts and aircraft design solve these equations numerically every day; the question is whether the
-		mathematics behind them can fail.
-	</p>
-</Conjecture>
+<p>Four theorems, one shape: <em>a derivative integrated over the inside equals the original thing integrated over the boundary</em>. There are four different kinds of derivative (slope, gradient, curl, divergence) and four kinds of integral (along intervals, curves, surfaces, solids). It is hard to believe this is a coincidence, and it is not. To see the single theorem behind all four, we need the right things to integrate.</p>
 
 <History title="A postscript and an exam question" people="kelvin,stokes">
-	<p>The theorem we now call Stokes’ theorem first appeared in a postscript to a letter from William Thomson (later Lord Kelvin) to George Stokes, dated 2 July 1850; the two friends corresponded for more than fifty years. Thomson had entered Glasgow University at ten, and as a student there mastered Fourier’s book on heat in a fortnight <Cite k="oconnor-robertson-thomson" />. Stokes, a rector’s son from County Sligo, once told his wavering fiancée that without her he might “go to the grave a thinking machine” <Cite k="oconnor-robertson-stokes" />. He set Cambridge’s Smith’s Prize examination, and put Thomson’s theorem on the paper of February 1854 as question 8 <Cite k="stokes1854,spivak1965" loc="Preface" />. The 22-year-old James Clerk Maxwell, joint winner that year, stated it in his <em>Treatise</em> of 1873 with a footnote: “This theorem was given by Professor Stokes. Smith’s Prize Examination, 1854, question 8” <Cite k="maxwell1873" loc="art. 24" />. So the theorem carries the name of the examiner, not of its discoverer.</p>
-	<p>The single formula of this chapter came later. Vito Volterra in 1889 and Henri Poincaré in 1899 stated versions in any number of dimensions; Élie Cartan created the calculus of differential forms in 1899 <Cite k="cartan1899" />, and in 1945 he wrote the theorem in the form \(\int_{\partial M}\omega = \int_M d\omega\) <Cite k="katz1979" />.</p>
+	<p>William Thomson, later Lord Kelvin, added a postscript to a letter he wrote to George Stokes on 2 July 1850, and in it stands, for the first time, the theorem we now call Stokes’ theorem. The two friends corresponded for more than fifty years. Thomson had entered Glasgow University at ten, and as a student there mastered Fourier’s book on heat in a fortnight <Cite k="oconnor-robertson-thomson" />. Stokes, a rector’s son from County Sligo, once told his wavering fiancée that without her he might “go to the grave a thinking machine” <Cite k="oconnor-robertson-stokes" />. He set Cambridge’s Smith’s Prize examination, and put Thomson’s theorem on the paper of February 1854 as question 8 <Cite k="stokes1854,spivak1965" loc="Preface" />. The 22-year-old James Clerk Maxwell, joint winner that year, stated it in his <em>Treatise</em> of 1873 with a footnote: “This theorem was given by Professor Stokes. Smith’s Prize Examination, 1854, question 8” <Cite k="maxwell1873" loc="art. 24" />. So the theorem carries the name of the examiner, not of its discoverer.</p>
+	<p>The one line that says everything at once came later. Vito Volterra in 1889 and Henri Poincaré in 1899 stated versions in any number of dimensions; Élie Cartan created the calculus of differential forms in 1899 <Cite k="cartan1899" />, and in 1945 he wrote the theorem in the form \(\int_{\partial M}\omega = \int_M d\omega\) <Cite k="katz1979" />.</p>
 </History>
 
 <h2 id="one-forms">Covectors and 1-forms: stacks of sheets</h2>
 
-<p>Look again at the integrand of a line integral, \(P\,dx + Q\,dy\). What is it, really? Not quite the arrow \(\mathbf F\): it is a <em>recipe that turns a small step into a number</em>. That recipe is the hero of this section.</p>
+<p>Look again at the integrand of a line integral, \(P\,dx + Q\,dy\). What is it, really? Not quite the arrow \(\mathbf F\): it is a <em>recipe that turns a small step into a number</em>. In this section we take the recipe itself as our object, and everything we have built comes along under a new name. The arrow field \((P, Q)\) becomes the form \(\omega = P\,dx + Q\,dy\) (\(\omega\) is the Greek letter omega). Its work becomes \(\int\omega\). The gradient becomes \(df\), and the curl will become \(d\omega\).</p>
 
 <h3 id="measuring-devices">Measuring devices</h3>
 
-<p>Picture a measuring device for arrows. You hand it an arrow, it hands you back a number, and it respects arrow arithmetic: the reading of a sum is the sum of the readings, and doubling the arrow doubles the reading. Such a device is called a <dfn>covector</dfn>. You met covectors in <Ref to="foundations/linear-algebra" /> under another name: the covectors on a vector space \(V\) are the elements of its <Term t="dual-space">dual space</Term> \(V^*\), the linear functions from \(V\) to the numbers.</p>
+<p>Picture a measuring device for arrows. You hand it an arrow, it hands you back a number, and it respects arrow arithmetic: the reading of a sum is the sum of the readings, and doubling the arrow doubles the reading. You met such devices in <Ref to="foundations/linear-algebra" />. They are the <dfn>covectors</dfn>, the elements of the <Term t="dual-space">dual space</Term> \(V^*\) of a vector space \(V\).</p>
 
-<p>In the plane there are two especially simple measuring devices. The covector \(dx\) reads off how far east an arrow goes, and \(dy\) reads off how far north:</p>
+<p>In the plane two measuring devices are especially simple. The covector \(dx\) reads off how far east an arrow goes, and \(dy\) reads off how far north:</p>
 \[ dx(\mathbf v) = v_1, \qquad dy(\mathbf v) = v_2 \qquad\text{for } \mathbf v = (v_1, v_2). \]
 <p>Every covector on the plane is a combination \(\alpha = a\,dx + b\,dy\), with \(\alpha(\mathbf v) = a v_1 + b v_2\). For instance, with \(\mathbf v = (3, 4)\): \(dx(\mathbf v) = 3\), \(dy(\mathbf v) = 4\), and \((2\,dx + dy)(\mathbf v) = 2\cdot 3 + 4 = 10\).</p>
 
 <Notation title="Why the d?">
-	<p>The symbols \(dx\) and \(dy\) look like the “infinitely small changes” of old calculus books, and that resemblance is deliberate — but it is safest to ignore it for now. Keenan Crane, who teaches this subject to computer-graphics students, puts it this way: “Stay sane: think of these symbols as bases; forget they look like derivatives!” <Cite k="crane-forms2019" /> Shortly we will define an operator \(d\), and then \(dx\) will turn out to be, honestly, \(d\) applied to the function \(x\).</p>
+	<p>The symbols \(dx\) and \(dy\) look like the “infinitely small changes” of old calculus books, and that resemblance is deliberate, but it is safest to ignore it for now. Keenan Crane, who teaches this subject to computer-graphics students, puts it this way: “Stay sane: think of these symbols as bases; forget they look like derivatives!” <Cite k="crane-forms2019" /> Shortly we will define an operator \(d\), and then \(dx\) will honestly be \(d\) applied to the function \(x\).</p>
 </Notation>
 
-<p>How should you <em>picture</em> a covector? An arrow is the wrong picture. Draw instead the lines where the linear function \(a x + b y\) takes the values \(\ldots, -2, -1, 0, 1, 2, \ldots\): a <em>stack</em> of evenly spaced parallel lines, with a marked direction in which the value increases. Then \(\alpha(\mathbf v)\) is the number of lines the arrow \(\mathbf v\) crosses, counted positively in the marked direction and negatively against it. (Fractions count too: an arrow that stretches over two and a half gaps reads \(2\tfrac12\).) A large covector is a dense stack; \(dx\) is the stack of vertical lines one unit apart. The picture was made famous by the physics textbook <em>Gravitation</em> by Charles Misner, Kip Thorne and John Wheeler, who draw a 1-form as a family of surfaces and its value on an arrow as the number of surfaces the arrow pierces <Cite k="mtw1973" />.</p>
+<p>You also know how to <em>picture</em> a covector. In <Ref to="foundations/linear-algebra" /> we drew it as a <em>stack</em>: the evenly spaced parallel lines where \(a x + b y\) takes the values \(\ldots, -2, -1, 0, 1, 2, \ldots\), a ruler for arrows with the lines as its marks. The value \(\alpha(\mathbf v)\) is the number of lines the arrow \(\mathbf v\) crosses, counted as negative when it runs down the numbering, with fractions for partial steps. A large covector is a dense stack; \(dx\) is the stack of vertical lines one unit apart. Keep that picture: from now on there is a small ruler at every point.</p>
+
+<p>The picture was made famous by the physics textbook <em>Gravitation</em> by Charles Misner, Kip Thorne and John Wheeler. They draw a 1-form in space as a family of surfaces, and its value on an arrow is the number of surfaces the arrow pierces <Cite k="mtw1973" />.</p>
 
 <Warning title="Arrows and stacks are different kinds of thing">
-	<p>It is tempting to identify the covector \(a\,dx + b\,dy\) with the arrow \((a, b)\). They behave differently, though. Change units from metres to centimetres: the components of an arrow get <em>multiplied</em> by 100 (a 3-metre arrow is a 300-centimetre arrow), while the components of a covector get <em>divided</em> by 100 (a slope of 2 per metre is 0.02 per centimetre). Turning one into the other requires extra structure — a choice of dot product — and on curved spaces that choice is real information. Covectors are the natural objects to integrate; arrows are not.</p>
+	<p>It is tempting to say that the covector \(a\,dx + b\,dy\) is the arrow \((a, b)\) written differently. Remember what happens when metres become centimetres: the components of an arrow get <em>multiplied</em> by 100, and those of a covector get <em>divided</em> by 100 (a slope of 2 per metre is 0.02 per centimetre). To turn one into the other you need extra structure, a choice of dot product, and on curved spaces that choice is real information. Covectors are the natural objects to integrate; arrows are not.</p>
 </Warning>
 
 <h3 id="fields-of-covectors">A covector at every point</h3>
@@ -270,41 +305,45 @@
 	<p>At the point \(p\), it measures a small arrow \(\mathbf v\) based at \(p\) by \(\omega_p(\mathbf v) = P(p)\,v_1 + Q(p)\,v_2\). The set of all 1-forms on a region \(U\) is written \(\Omega^1(U)\), and smooth functions are called <em>0-forms</em>, \(\Omega^0(U)\).</p>
 </Definition>
 
-<p>The most important example comes from a function. Our “step in, climb out” machine \(\Delta f \approx f_x\,\Delta x + f_y\,\Delta y\) is exactly a 1-form, the <dfn>differential</dfn> of \(f\):</p>
-\[ df = \frac{\partial f}{\partial x}\,dx + \frac{\partial f}{\partial y}\,dy. \]
-<p>Apply this to the function \(f(x, y) = x\): its partial derivatives are \(1\) and \(0\), so \(d(x) = 1\,dx + 0\,dy\). The basic covector \(dx\) really is “\(d\) of \(x\)”, which justifies the notation.</p>
+<p>For example, \(\omega = x\,dy\) hands the point \((2, 5)\) the covector \(2\,dy\), and the point \((3, 5)\) the covector \(3\,dy\). The same arrow \((0, 1)\) measures \(2\) at the first point and \(3\) at the second. (\(\Omega\) is the capital omega.)</p>
 
-<p>The stack picture now becomes a map. A 1-form is a field of tiny stacks, one at each point. For \(df\) the stacks fit together into the <Term t="level-set">level curves</Term> \(f = 0, \pm\varepsilon, \pm 2\varepsilon, \ldots\) of \(f\), for some small spacing \(\varepsilon\) (epsilon): the contour lines of a hiking map. And \(dx\) is the stack of vertical lines \(x = \text{const}\): “\(dx\) counts how many \(x\)-sheets you cross”.</p>
+<p>The first supply of 1-forms comes from functions. Our prediction “step in, climb out”, \(\Delta f \approx f_x\,\Delta x + f_y\,\Delta y\), was a 1-form all along, the <dfn>differential</dfn> of \(f\):</p>
+\[ df = \frac{\partial f}{\partial x}\,dx + \frac{\partial f}{\partial y}\,dy. \]
+<p>Apply this to the function \(f(x, y) = x\). Its partial derivatives are \(1\) and \(0\), so \(d(x) = 1\,dx + 0\,dy\): the basic covector \(dx\) really is “\(d\) of \(x\)”.</p>
+
+<p>The stack picture now becomes a map. A 1-form is a field of tiny stacks, one at each point. For \(df\) the stacks fit together into the <Term t="level-set">level curves</Term> \(f = 0, \pm\varepsilon, \pm 2\varepsilon, \ldots\) of \(f\), for some small spacing \(\varepsilon\) (epsilon): the contour lines of a hiking map. We call these lines the <em>sheets</em> of the form, because in space they are surfaces. The sheets of \(dx\) are the vertical lines \(x = \text{const}\), so “\(dx\) counts how many \(x\)-sheets you cross”.</p>
 
 <h3 id="integrating-one-forms">Integrating a 1-form</h3>
 
-<p>A 1-form eats small steps, so it can be added up along a path: chop the oriented curve \(\gamma\) into small steps \(\Delta\mathbf r_i\) starting at points \(p_i\), add up \(\omega_{p_i}(\Delta\mathbf r_i)\), and refine. The limit is \(\int_\gamma\omega\). For \(\omega = P\,dx + Q\,dy\) it is the same number as the work \(\int_\gamma \mathbf F\cdot d\mathbf r\) of the field \(\mathbf F = (P, Q)\) — but notice that no arrows were needed. The 1-form <em>is</em> the thing you integrate along curves. In practice, if \(\gamma(t) = (x(t), y(t))\) for \(a \le t \le b\), then</p>
-\[ \int_\gamma \omega = \int_a^b \Big( P\big(\gamma(t)\big)\,x'(t) + Q\big(\gamma(t)\big)\,y'(t) \Big)\,dt , \]
-<p>and the answer does not depend on how fast you travel along \(\gamma\), only on the route and its direction.</p>
+<p>A 1-form is made for small steps, so it can be added up along a path: chop the oriented curve \(\gamma\) into small steps \(\Delta\mathbf r_i\) starting at points \(p_i\), add up the readings \(\omega_{p_i}(\Delta\mathbf r_i)\), and refine. The limit is \(\int_\gamma\omega\). For \(\omega = P\,dx + Q\,dy\) it is the same number as the work \(\int_\gamma \mathbf F\cdot d\mathbf r\) of the field \(\mathbf F = (P, Q)\), but this time no arrows were needed. The 1-form <em>is</em> the thing you integrate along curves.</p>
 
-<p>In the stack picture, \(\int_\gamma\omega\) is the net number of sheets the path crosses (forwards minus backwards), each sheet worth \(\varepsilon\); the count is a little off when \(\varepsilon\) is large, and becomes exact as the sheets get finer. For \(\omega = df\), crossing level curves from \(f(A)\) to \(f(B)\) gives the gradient theorem in its most memorable form:</p>
+<p>In practice you walk along the curve with a clock. If you are at \(\gamma(t) = (x(t), y(t))\) at time \(t\), for \(a \le t \le b\), then in a short time \(\Delta t\) your step is about \((x'(t)\,\Delta t,\; y'(t)\,\Delta t)\), and so</p>
+\[ \int_\gamma \omega = \int_a^b \Big( P\big(\gamma(t)\big)\,x'(t) + Q\big(\gamma(t)\big)\,y'(t) \Big)\,dt , \]
+<p>an ordinary integral over a time interval. The answer does not depend on how fast you travel along \(\gamma\), only on the route and its direction.</p>
+
+<p>In the stack picture, \(\int_\gamma\omega\) is the net number of sheets the path crosses (forwards minus backwards), each sheet worth \(\varepsilon\). The count is a little off when \(\varepsilon\) is large, and becomes exact in the limit of finer and finer sheets. For \(\omega = df\), crossing level curves from \(f(A)\) to \(f(B)\) gives the gradient theorem in its most memorable form:</p>
 \[ \int_\gamma df \;=\; f(B) - f(A) \qquad\text{(count the contour lines you climb).} \]
 
 <Figure title="A 1-form as a stack of sheets" hint="Drag the endpoints A, B and the middle of the path" num="4.3.7">
 	<SheetsPath />
-	{#snippet caption()}Teal curves are the sheets of \(\omega = df\) (the small arrows show which way across counts as \(+1\)). Green dots mark forward crossings, rose rings backward ones. Bend the path as much as you like: the net count — and so the integral — depends only on the endpoints. Drag \(B\) close to \(A\) to see a covector measuring a single short arrow.{/snippet}
+	{#snippet caption()}Teal curves are the sheets of \(\omega = df\) (the small arrows show which way across counts as \(+1\)). Green dots mark forward crossings, rose rings backward ones. Bend the path as much as you like: the net count, and so the integral, depends only on the endpoints. Drag \(B\) close to \(A\) to see a covector measuring a single short arrow.{/snippet}
 </Figure>
 
 <Warning title="Where the sheet picture stops being literal">
-	<p>The stacks are exact at each single point, and they glue into honest curves for forms like \(df\). For a general 1-form they need not. In the plane, the sheets of a form such as \(x\,dy\) must <em>end</em> somewhere (that is the subject of the section on \(d\) below). In space it can be worse: the stacks of \(dz - y\,dx\) twist so that no family of surfaces fits them on any region, however small (a consequence of the Frobenius theorem <Cite k="lee2013" loc="ch. 19" />). So treat the sheets as a local picture and a counting device, not as literal global surfaces.</p>
+	<p>At each single point the stack is exact, and for forms like \(df\) the stacks glue into honest curves. For a general 1-form they need not. In the plane, the sheets of a form such as \(x\,dy\) must <em>end</em> somewhere, as we shall see in the section on \(d\) below. In space it can be worse: the stacks of \(dz - y\,dx\) twist so that no family of surfaces fits them on any region, however small (a consequence of the Frobenius theorem <Cite k="lee2013" loc="ch. 19" />). So treat the sheets as a local picture and a counting device, not as literal global surfaces.</p>
 </Warning>
 
 <h2 id="wedge">The wedge product: oriented area and volume</h2>
 
-<p>A 1-form measures tiny arrows, so it can be integrated along curves. To integrate over a surface we need something that measures tiny <em>parallelograms</em>. Since a parallelogram is spanned by two arrows, we want a measuring device that eats two arrows and returns an area.</p>
+<p>A 1-form measures tiny arrows, so it can be integrated along curves. To integrate over a surface we need something that measures tiny <em>parallelograms</em>. A parallelogram is spanned by two arrows, so we want a measuring device that takes two arrows and returns an area.</p>
 
 <h3 id="oriented-area">Oriented area</h3>
 
-<p>The parallelogram spanned by \(\mathbf u = (u_1, u_2)\) and \(\mathbf v = (v_1, v_2)\) has area \(\abs{u_1 v_2 - u_2 v_1}\). Drop the absolute value and you get the <dfn>signed area</dfn> \(u_1 v_2 - u_2 v_1\), the <em>determinant</em> of the matrix with columns \(\mathbf u\) and \(\mathbf v\) from <Ref to="foundations/linear-algebra" />. Its sign records an orientation: it is positive when turning from \(\mathbf u\) to \(\mathbf v\) is a counterclockwise turn, and negative when it is clockwise. Three rules make the signed area tick: swapping \(\mathbf u\) and \(\mathbf v\) flips its sign; if \(\mathbf v\) is parallel to \(\mathbf u\) the area is \(0\); and it is linear in each arrow separately.</p>
+<p>The parallelogram spanned by \(\mathbf u = (u_1, u_2)\) and \(\mathbf v = (v_1, v_2)\) has area \(\abs{u_1 v_2 - u_2 v_1}\). Drop the absolute value and you get the <dfn>signed area</dfn> \(u_1 v_2 - u_2 v_1\), the <em>determinant</em> of the matrix with columns \(\mathbf u\) and \(\mathbf v\) from <Ref to="foundations/linear-algebra" />. Its sign records an orientation: it is positive when the turn from \(\mathbf u\) to \(\mathbf v\) is anticlockwise, and negative when it is clockwise. Three rules govern the signed area. Swap \(\mathbf u\) and \(\mathbf v\), and it changes its sign. If \(\mathbf v\) is parallel to \(\mathbf u\), it is \(0\). And it is linear in each arrow separately.</p>
 
 <Figure title="The wedge product measures oriented area" hint="Drag the tips of u and v · swap them" num="4.3.8">
 	<WedgeFigure />
-	{#snippet caption()}The signed area of the parallelogram spanned by \(\mathbf u\) and \(\mathbf v\). When \(\mathbf v\) lies counterclockwise from \(\mathbf u\) the area is positive (gold); push \(\mathbf v\) past the line of \(\mathbf u\) and it turns negative (hatched rose). The dashed square is the unit of area.{/snippet}
+	{#snippet caption()}The signed area of the parallelogram spanned by \(\mathbf u\) and \(\mathbf v\). When \(\mathbf v\) lies anticlockwise from \(\mathbf u\) the area is positive (gold); push \(\mathbf v\) past the line of \(\mathbf u\) and it turns negative (hatched rose). The dashed square is the unit of area.{/snippet}
 </Figure>
 
 <Definition id="def-wedge" title="Wedge product">
@@ -313,13 +352,13 @@
 	<p>In particular \((dx\wedge dy)(\mathbf u, \mathbf v) = u_1 v_2 - u_2 v_1\) is the signed area.</p>
 </Definition>
 
-<p>Directly from the formula: \(\alpha\wedge\beta = -\beta\wedge\alpha\), and so \(\alpha\wedge\alpha = 0\); in particular \(dx\wedge dx = 0\) and \(dy\wedge dx = -dx\wedge dy\). These two rules are all you need to compute. For example,</p>
+<p>Two rules can be read off the formula. Swapping the factors changes the sign, \(\alpha\wedge\beta = -\beta\wedge\alpha\), and a covector wedged with itself gives nothing, \(\alpha\wedge\alpha = 0\). In particular \(dy\wedge dx = -dx\wedge dy\) and \(dx\wedge dx = 0\). These two rules are all you need for computing. Multiply out the brackets as in school, and tidy up:</p>
 \[ (a\,dx + b\,dy)\wedge(p\,dx + q\,dy) = ap\,\underbrace{dx\wedge dx}_{0} + aq\,dx\wedge dy + bp\,\underbrace{dy\wedge dx}_{-dx\wedge dy} + bq\,\underbrace{dy\wedge dy}_{0} = (aq - bp)\,dx\wedge dy . \]
-<p>Out pops the determinant \(aq - bp\) of the coefficients. So \((dx + 2\,dy)\wedge(3\,dx - dy) = (1\cdot(-1) - 2\cdot 3)\,dx\wedge dy = -7\,dx\wedge dy\).</p>
+<p>Out pops the determinant \(aq - bp\) of the coefficients. For example, \((dx + 2\,dy)\wedge(3\,dx - dy) = (1\cdot(-1) - 2\cdot 3)\,dx\wedge dy = -7\,dx\wedge dy\).</p>
 
 <h3 id="k-forms">2-forms, 3-forms, k-forms</h3>
 
-<p>A <dfn>2-form</dfn> on the plane is a smoothly varying multiple of \(dx\wedge dy\), say \(g(x, y)\,dx\wedge dy\). It is integrated over a region \(R\) by chopping \(R\) into tiny parallelograms, measuring each, and adding: if \(R\) carries the standard counterclockwise orientation, \(\iint_R g\,dx\wedge dy\) is the ordinary area integral \(\iint_R g\,dA\), and reversing the orientation flips the sign.</p>
+<p>A <dfn>2-form</dfn> on the plane is a smoothly varying multiple of \(dx\wedge dy\), say \(g(x, y)\,dx\wedge dy\). To integrate it over a region \(R\), chop \(R\) into tiny parallelograms, measure each, and add. If \(R\) carries the usual anticlockwise orientation, \(\iint_R g\,dx\wedge dy\) is the ordinary area integral \(\iint_R g\,dA\); reverse the orientation, and the sign flips.</p>
 
 <p>In space, with coordinates \(x, y, z\), there is more room:</p>
 <ul>
@@ -330,10 +369,10 @@
 
 <Figure title="Three shadows of one parallelogram" hint="Tilt and turn the piece · swap its arrows · drag to look around" num="4.3.9">
 	<Shadows3D />
-	{#snippet caption()}A parallelogram of area \(3\) in the corner of a room ruled in unit squares, and what the three basic 2-forms say about it. Seen from inside the room, a shadow counts as positive (gold) when turning from the shadow of \(\mathbf u\) to the shadow of \(\mathbf v\) is a counterclockwise turn, and as negative (rose) when it is clockwise. As the piece turns, its shadows trade area: one can shrink only if another grows.{/snippet}
+	{#snippet caption()}A parallelogram of area \(3\) in the corner of a room ruled in unit squares, and what the three basic 2-forms say about it. Seen from inside the room, a shadow counts as positive (gold) when the turn from the shadow of \(\mathbf u\) to the shadow of \(\mathbf v\) is anticlockwise, and as negative (rose) when it is clockwise. As the piece turns, its shadows trade area: one can shrink only if another grows.{/snippet}
 </Figure>
 
-<p>Counting the basic pieces gives \(1, 3, 3, 1\) in degrees \(0, 1, 2, 3\): a row of Pascal’s triangle. In \(n\) dimensions a <dfn>k-form</dfn> measures tiny oriented \(k\)-dimensional parallelepipeds, the parallelogram’s cousins in dimension \(k\). There are \(\binom{n}{k}\) basic ones (read “\(n\) choose \(k\)”: the number of ways to choose \(k\) of the \(n\) coordinates), and there are no nonzero \(k\)-forms with \(k > n\), because some \(dx_i\) would have to appear twice and \(dx_i\wedge dx_i = 0\). The space of \(k\)-forms on \(U\) is written \(\Omega^k(U)\).</p>
+<p>Count the basic pieces in degrees \(0, 1, 2, 3\) and you find \(1, 3, 3, 1\), a row of Pascal’s triangle. In \(n\) dimensions a <dfn>k-form</dfn> measures tiny oriented \(k\)-dimensional parallelepipeds, the parallelogram’s cousins in dimension \(k\). A basic \(k\)-form is a wedge of \(k\) different \(dx_i\)’s, so there are \(\binom{n}{k}\) of them (read “\(n\) choose \(k\)”: the number of ways to choose \(k\) of the \(n\) coordinates). And there are no nonzero \(k\)-forms with \(k > n\), because some \(dx_i\) would have to appear twice, and \(dx_i\wedge dx_i = 0\). The space of \(k\)-forms on \(U\) is written \(\Omega^k(U)\).</p>
 
 <KeyIdea>
 	<p>A \(k\)-form is something you integrate over oriented \(k\)-dimensional pieces: 0-forms (functions) at points, 1-forms along curves, 2-forms over surfaces, 3-forms over solids. The degree of the form must match the dimension of the piece.</p>
@@ -341,31 +380,38 @@
 
 <h2 id="exterior-derivative">The exterior derivative: where sheets end</h2>
 
-<p>We have one derivative already: \(d\) turns a function \(f\) into the 1-form \(df\), and \(\int_\gamma df = f(B) - f(A)\) is the fundamental theorem in the new language. Green’s theorem asks for the next rung. Whatever “\(d\) of a 1-form” turns out to be, its integral over a region ought to equal the integral of the 1-form round the region’s edge. For \(\omega = P\,dx + Q\,dy\) that means it had better be the curl, \((Q_x - P_y)\,dx\wedge dy\). One short rule delivers exactly this, and keeps working in every degree: differentiate the coefficient, and wedge the result onto what was already there.</p>
+<p>We have one derivative already: \(d\) turns a function \(f\) into the 1-form \(df\), and \(\int_\gamma df = f(B) - f(A)\) is the fundamental theorem in the new language. Green’s theorem asks for the next rung. Whatever “\(d\) of a 1-form” may be, its integral over a region ought to equal the integral of the 1-form round the region’s edge. For \(\omega = P\,dx + Q\,dy\) that means it had better be the curl, \((Q_x - P_y)\,dx\wedge dy\).</p>
+
+<p>One short rule delivers this, and keeps working in every degree: <em>differentiate the coefficient, and wedge the result onto what was already there</em>. While we build it, keep the impossible staircase in mind. This is the tool that will recognise it.</p>
 
 <Definition id="def-d" title="Exterior derivative">
 	<p>The <dfn>exterior derivative</dfn> \(d\colon\Omega^k \to \Omega^{k+1}\) acts on functions by \(df = \sum_i \tfrac{\partial f}{\partial x_i}\,dx_i\), on sums term by term, and on a single term by</p>
 	\[ d\big(f\,dx_{i_1}\wedge\cdots\wedge dx_{i_k}\big) = df\wedge dx_{i_1}\wedge\cdots\wedge dx_{i_k}. \]
 </Definition>
 
-<p>Let us compute it for a general 1-form in the plane, \(\omega = P\,dx + Q\,dy\). By the rule,</p>
+<p>Let us compute it for a general 1-form in the plane, \(\omega = P\,dx + Q\,dy\). The coefficients are \(P\) and \(Q\), so the rule says</p>
 \[ d\omega = dP\wedge dx + dQ\wedge dy = (P_x\,dx + P_y\,dy)\wedge dx + (Q_x\,dx + Q_y\,dy)\wedge dy . \]
-<p>Two of the four products contain \(dx\wedge dx\) or \(dy\wedge dy\) and vanish, and \(dy\wedge dx = -dx\wedge dy\), leaving</p>
+<p>Two of the four products contain \(dx\wedge dx\) or \(dy\wedge dy\) and vanish, and \(dy\wedge dx = -dx\wedge dy\), which leaves</p>
 \[ d(P\,dx + Q\,dy) = \Big(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\Big)\,dx\wedge dy . \]
 <p>There is the curl, produced by a rule that never mentioned it. For example, \(d(x^2 y\,dx + xy\,dy) = (y - x^2)\,dx\wedge dy\). Now Green’s theorem can be written without a single arrow:</p>
 \[ \oint_{\partial R}\omega = \iint_R d\omega . \]
 
 <h3 id="where-sheets-end">Where sheets end</h3>
 
-<p>What does \(d\omega\) look like? Take \(\omega = x\,dy\), whose integral around a loop measured area in the planimeter example. Its covectors are multiples of \(dy\), so its sheets are horizontal lines; but at a horizontal position \(x \gt 0\) the stack is \(x\) times as dense as the stack of \(dy\), so the lines crowd together as you move right. Horizontal lines whose density grows towards the right cannot all run forever: new lines must <em>begin</em>. Mark each beginning with a dot. The dots turn out to be spread perfectly evenly, one dot for every \(\varepsilon\) of area if each sheet is worth \(\varepsilon\), and that even sprinkling is the 2-form \(dx\wedge dy = d(x\,dy)\). By contrast the sheets of \(dy\), or the contour lines of any function, never begin or end, and indeed \(d(dy) = 0\) and \(d(df) = 0\).</p>
+<p>What does \(d\omega\) look like? Take \(\omega = x\,dy\), whose integral around a loop measured area in the planimeter example. Choose it in Figure 4.3.10, a little further down, and read along.</p>
+
+<p>The covectors of \(x\,dy\) are multiples of \(dy\), so its sheets are horizontal lines. But to the right of the \(y\)-axis, at the position \(x\), the covector is \(x\) times as large as \(dy\), and a large covector is a dense stack. Let each sheet be worth \(\varepsilon\). A vertical segment of length \(1\) at \(x = 1\) measures \(1\), so it is crossed by \(1/\varepsilon\) lines. The same segment at \(x = 2\) measures \(2\), so it is crossed by \(2/\varepsilon\) lines. All the lines run horizontally, from left to right, so the extra ones can only have <em>begun</em> somewhere in between.</p>
+
+<p>Mark every beginning with a dot. Between \(x = 1\) and \(x = 2\), in one unit of area, there are \(1/\varepsilon\) dots; between \(x = 2\) and \(x = 3\) there are \(1/\varepsilon\) again. The dots are spread perfectly evenly, one for every \(\varepsilon\) of area, and that even sprinkling is the 2-form \(dx\wedge dy = d(x\,dy)\). By contrast the sheets of \(dy\), or the contour lines of any function, never begin or end, and indeed \(d(dy) = 0\) and \(d(df) = 0\).</p>
 
 <Intuition title="d marks where the sheets end">
-	<p>Picture a 1-form as a field of sheets. Wherever sheets begin or end, leave a dot, with a sign recording whether the count goes up or down there. The dots are the 2-form \(d\omega\). This picture comes from an informal note by Dan Piponi; Duarte Maia retells it with many drawings <Cite k="maia2025" />. It explains Stokes’ theorem at a glance: the net number of sheets crossing the boundary of a region equals the number of sheet-ends inside it, because every sheet that enters must either leave again or end inside.</p>
+	<p>Picture a 1-form as a field of sheets. Wherever sheets begin or end, leave a dot, with a sign recording whether the count goes up or down there. The dots are the 2-form \(d\omega\). This picture comes from an informal note by Dan Piponi; Duarte Maia retells it with many drawings <Cite k="maia2025" />.</p>
+	<p>It explains Stokes’ theorem at a glance. Follow the sheets through a region. A sheet that comes in must go out again or end inside; a sheet that goes out either came in or began inside. So the net number of sheets that cross the boundary is the signed number of ends inside.</p>
 </Intuition>
 
 <Figure title="Where the sheets end" hint="Pick a form · drag the rectangle, or its corner to resize" num="4.3.10">
 	<SheetEnds />
-	{#snippet caption()}Each 1-form is drawn as co-oriented curves (ticks mark the side that counts \(+1\)); dots mark where curves begin — gold for positive, rose rings for negative — and together the dots are \(d\omega\). For every rectangle, the net number of curves piercing its counterclockwise boundary equals the signed number of dots inside: Stokes’ theorem as pure counting. The form \(d\theta = \frac{x\,dy - y\,dx}{x^2+y^2}\), on the plane with the origin removed, has no dots at all, yet curves stream out of any rectangle around the origin.{/snippet}
+	{#snippet caption()}Each 1-form is drawn as curves with ticks on the side that counts \(+1\). Dots mark where curves begin or end, gold for positive and rose rings for negative, and together the dots are \(d\omega\). For every rectangle, the net number of curves that cross its boundary, walked anticlockwise, equals the signed number of dots inside: Stokes’ theorem as pure counting. The form \(d\theta = \frac{x\,dy - y\,dx}{x^2+y^2}\), on the plane with the origin removed, has no dots at all, yet curves stream out of any rectangle around the origin.{/snippet}
 </Figure>
 
 <h3 id="grad-curl-div">Gradient, curl and divergence are one operator</h3>
@@ -388,18 +434,21 @@
 </Theorem>
 
 <Proof>
-	<p>Here is the heart of it, for a function \(f\) on the plane. First \(df = f_x\,dx + f_y\,dy\). Then, by the formula for \(d\) of a 1-form with \(P = f_x\) and \(Q = f_y\),</p>
+	<p>First for a function \(f\) on the plane, where all the ideas show. We have \(df = f_x\,dx + f_y\,dy\). Then, by the formula for \(d\) of a 1-form with \(P = f_x\) and \(Q = f_y\),</p>
 	\[ d(df) = \big(f_{yx} - f_{xy}\big)\,dx\wedge dy = 0, \]
-	<p>because the mixed partial derivatives are equal. In general the same thing happens: \(d(d\omega)\) is a sum of terms \(\tfrac{\partial^2 f}{\partial x_i\,\partial x_j}\,dx_i\wedge dx_j\wedge\cdots\), and each pair \(i \ne j\) appears twice, with equal coefficients but with \(dx_i\wedge dx_j = -dx_j\wedge dx_i\), so everything cancels; the terms with \(i = j\) vanish because \(dx_i\wedge dx_i = 0\).</p>
+	<p>because the mixed partial derivatives are equal. In general the same thing happens: \(d(d\omega)\) is a sum of terms \(\tfrac{\partial^2 f}{\partial x_i\,\partial x_j}\,dx_i\wedge dx_j\wedge\cdots\). Each pair \(i \ne j\) appears twice, with equal coefficients but with \(dx_i\wedge dx_j = -dx_j\wedge dx_i\), so the two cancel. The terms with \(i = j\) vanish because \(dx_i\wedge dx_i = 0\).</p>
 </Proof>
 
-<p>In the language of vector calculus, \(d\circ d = 0\) on functions says \(\operatorname{curl}(\operatorname{grad} f) = 0\), and on 1-forms says \(\operatorname{div}(\operatorname{curl}\mathbf F) = 0\). In the sheet picture it says something lovely: <em>the ends of sheets have no ends</em>. And it should ring a bell. In <Ref to="homology/chains" /> you proved \(\partial\circ\partial = 0\), “the boundary of a boundary is empty”, and in <Ref to="cohomology/cochains" /> its mirror image \(\delta\circ\delta = 0\). The exterior derivative belongs to the same family. Whenever an operator squares to zero, its image sits inside its kernel, and the gap between them — the things killed by \(d\) that are not produced by \(d\) — is going to measure something.</p>
+<p>In the language of vector calculus, \(d\circ d = 0\) on functions says \(\operatorname{curl}(\operatorname{grad} f) = 0\), and on 1-forms says \(\operatorname{div}(\operatorname{curl}\mathbf F) = 0\). In the sheet picture it says something lovely: <em>the ends of sheets have no ends</em>.</p>
+
+<p>And it should ring a bell. In <Ref to="homology/chains" /> you proved \(\partial\circ\partial = 0\), “the boundary of a boundary is zero”, and in <Ref to="cohomology/cochains" /> its mirror image \(\delta\circ\delta = 0\). The exterior derivative belongs to the same family, and one of the book’s four recurring ideas, kernels and images, is back at work. Whenever an operator squares to zero, its image sits inside its kernel, and the gap between them (whatever \(d\) kills without having produced it) is going to measure something.</p>
 
 <Remark title="A preview of the next chapter">
-	<p>A form with \(d\omega = 0\) is called <em>closed</em>, and a form \(\omega = d\eta\) is called <em>exact</em>. Because \(d\circ d = 0\), every exact form is closed. Is every closed form exact — is every curl-free field a gradient? Figure 4.3.10 has already hinted at the answer. The form \(d\theta = \frac{x\,dy - y\,dx}{x^2+y^2}\) on the punctured plane is the vortex field of Figure 4.3.2 written as a form. It is closed, yet a walk round a circle about the origin crosses all of its sheets, the rays from the origin, in the same direction, while a walk round any loop crosses the contour lines of a function as often backwards as forwards. Its name is a warning, not a promise: near any point it is \(d\) of the polar angle \(\theta\), but no single function on the whole punctured plane has it as its \(d\). That gap is where cohomology lives.</p>
+	<p>A form with \(d\omega = 0\) is called <em>closed</em>, and a form \(\omega = d\eta\) is called <em>exact</em>, the same two words as for the edge labellings of <Ref to="cohomology/cochains" />. Because \(d\circ d = 0\), every exact form is closed. Is every closed form exact? In other words, is every curl-free field a gradient?</p>
+	<p>Figure 4.3.10 has already hinted at the answer. The form \(d\theta = \frac{x\,dy - y\,dx}{x^2+y^2}\) on the punctured plane is the vortex field of Figure 4.3.2 written as a form. It is closed, yet a walk round a circle about the origin crosses all of its sheets, the rays from the origin, in the same direction, while a walk round any loop crosses the contour lines of a function as often backwards as forwards. Its name is a warning, not a promise: near any point it is \(d\) of the polar angle \(\theta\), but no single function on the whole punctured plane has it as its \(d\). That gap is where cohomology lives.</p>
 </Remark>
 
-<p>One last rule, for computing: \(d\) satisfies a product rule, \(d(f\,\omega) = df\wedge\omega + f\,d\omega\), and more generally \(d(\alpha\wedge\beta) = d\alpha\wedge\beta + (-1)^k\,\alpha\wedge d\beta\) when \(\alpha\) is a \(k\)-form. You will not need it often in this book.</p>
+<p>One last rule, for computing. The exterior derivative satisfies a product rule, \(d(f\,\omega) = df\wedge\omega + f\,d\omega\), and more generally \(d(\alpha\wedge\beta) = d\alpha\wedge\beta + (-1)^k\,\alpha\wedge d\beta\) when \(\alpha\) is a \(k\)-form. You will not need it often in this book.</p>
 
 <h2 id="pullbacks-and-manifolds">Pullbacks, manifolds and integration</h2>
 
@@ -407,7 +456,9 @@
 
 <p>A disk is awkward to chop into little squares, but it is easy to describe in polar coordinates: every point of the disk of radius \(R\) is \((r\cos\theta,\, r\sin\theta)\) for some distance \(r\) between \(0\) and \(R\) and some angle \(\theta\) between \(0\) and \(2\pi\). So the map \(\varphi(r, \theta) = (r\cos\theta,\, r\sin\theta)\) takes a plain rectangle of \((r, \theta)\) values and wraps it round onto the disk. Can we find the disk’s area, the integral of \(dx\wedge dy\), by working on the rectangle instead? To do that we must move the form from the disk back to the rectangle. The same need arises whenever we integrate over a curved surface, which is never a flat region but can be described by one.</p>
 
-<p>In general, suppose \(\varphi\colon U \to V\) (phi) is a smooth map between regions. A small arrow \(\mathbf v\) at a point \(p\) of \(U\) is carried by \(\varphi\) to a small arrow \(D\varphi_p(\mathbf v)\) at \(\varphi(p)\) — its image under the best linear approximation of \(\varphi\) at \(p\), the matrix of partial derivatives. (This is the differential of \(\varphi\) from <Ref to="topology/manifolds" />; we write it with a capital \(D\) here, to keep the small \(d\) for forms.) A form \(\omega\) on \(V\) can then measure arrows in \(U\): carry them across, and measure their images.</p>
+<p>In general, suppose \(\varphi\colon U \to V\) is a smooth map between regions. (In the last two chapters the letter phi stood for a cochain; here it is a map.) Close to a point \(p\) of \(U\), a smooth map is almost linear, so it carries a small arrow \(\mathbf v\) at \(p\) to a small arrow at \(\varphi(p)\). We write that arrow \(D\varphi_p(\mathbf v)\), where \(D\varphi_p\) is the matrix of partial derivatives of \(\varphi\) at \(p\). (It is the differential of \(\varphi\) from <Ref to="topology/manifolds" />, with a capital \(D\) to keep the small \(d\) for forms.) Now a form \(\omega\) on \(V\) can measure arrows in \(U\) as well: carry them across, and measure their images.</p>
+
+<p>The definition says just that. It looks heavy, but computing with it is only substitution, as the example after it shows.</p>
 
 <Definition id="def-pullback" title="Pullback">
 	<p>The <dfn>pullback</dfn> \(\varphi^*\omega\) of a \(k\)-form \(\omega\) on \(V\) is the \(k\)-form on \(U\) given by</p>
@@ -416,9 +467,9 @@
 </Definition>
 
 <Example title="Polar coordinates">
-	<p>Back to the disk and \(\varphi(r, \theta) = (r\cos\theta,\, r\sin\theta)\). Substituting \(x = r\cos\theta\) and \(y = r\sin\theta\) gives \(dx = \cos\theta\,dr - r\sin\theta\,d\theta\) and \(dy = \sin\theta\,dr + r\cos\theta\,d\theta\). (The slopes of \(\cos\theta\) and \(\sin\theta\) are \(-\sin\theta\) and \(\cos\theta\): they are the velocity \((-\sin t, \cos t)\) of the walker round the unit circle in the rotation-field example.) Wedge them together, remembering \(dr\wedge dr = d\theta\wedge d\theta = 0\) and \(d\theta\wedge dr = -dr\wedge d\theta\):</p>
+	<p>Back to the disk and \(\varphi(r, \theta) = (r\cos\theta,\, r\sin\theta)\). We need the slopes of the two functions \(\cos\theta\) and \(\sin\theta\), and we have met them: they are \(-\sin\theta\) and \(\cos\theta\), the two components of your velocity \((-\sin t, \cos t)\) on the walk round the unit circle. So substituting \(x = r\cos\theta\) and \(y = r\sin\theta\) gives \(dx = \cos\theta\,dr - r\sin\theta\,d\theta\) and \(dy = \sin\theta\,dr + r\cos\theta\,d\theta\). Wedge them together, remembering \(dr\wedge dr = d\theta\wedge d\theta = 0\) and \(d\theta\wedge dr = -dr\wedge d\theta\):</p>
 	\[ \varphi^*(dx\wedge dy) = \big(\cos\theta\cdot r\cos\theta - (-r\sin\theta)\sin\theta\big)\,dr\wedge d\theta = r\,dr\wedge d\theta . \]
-	<p>So the area of a disk of radius \(R\) is \(\int_0^{2\pi}\int_0^R r\,dr\,d\theta = 2\pi\cdot\tfrac{R^2}{2} = \pi R^2\), where \(\int_0^R r\,dr = \tfrac{R^2}{2}\) is the fundamental theorem at work: \(\tfrac{r^2}{2}\) has slope \(r\). Calculus books call the factor \(r\) the “Jacobian” of polar coordinates; Figure 4.3.12 shows where it comes from.</p>
+	<p>Now integrate over the rectangle, first along \(r\) and then along \(\theta\). Since \(\tfrac{r^2}{2}\) has slope \(r\), the fundamental theorem gives \(\int_0^R r\,dr = \tfrac{R^2}{2}\), and so the area of a disk of radius \(R\) is \(\int_0^{2\pi}\int_0^R r\,dr\,d\theta = 2\pi\cdot\tfrac{R^2}{2} = \pi R^2\), the formula you learned at school. Calculus books call the factor \(r\) the “Jacobian” of polar coordinates; Figure 4.3.12 shows where it comes from.</p>
 </Example>
 
 <Figure title="Pulling back area" hint="Drag the highlighted cell in either picture · arrow keys" num="4.3.12">
@@ -426,25 +477,27 @@
 	{#snippet caption()}A grid cell in the \((r, \theta)\) rectangle is carried by \(\varphi\) to a curved cell in the plane. Its area there is exactly \(\bar r\,\Delta r\,\Delta\theta\), where \(\bar r\) is the cell’s middle radius: cells farther out are stretched more. That stretching factor is why \(\varphi^*(dx\wedge dy) = r\,dr\wedge d\theta\).{/snippet}
 </Figure>
 
-<p>Notice the direction of travel. The map \(\varphi\) carries points from \(U\) to \(V\), but the pullback carries forms the other way, from \(V\) back to \(U\). This is our fourth recurring idea, <em>reversed arrows</em>, again: preimages of sets in <Ref to="foundations/sets-and-functions" />, transposes of matrices, cochains in <Ref to="cohomology/cochains" /> — and now forms. Measuring devices always travel against the map.</p>
+<p>Look at the direction of travel. The map \(\varphi\) carries points from \(U\) to \(V\), but the pullback carries forms the other way, from \(V\) back to \(U\). This is the fourth of our four recurring ideas, <em>reversed arrows</em>, once more: preimages of sets in <Ref to="foundations/sets-and-functions" />, transposes of matrices, cochains in <Ref to="cohomology/cochains" />, and now forms. Measuring devices always travel against the map.</p>
 
-<p>Two facts make pullbacks indispensable. First, integrals are defined through them: for a curve \(\gamma\colon[a,b]\to\R^2\), the recipe for \(\int_\gamma\omega\) above is exactly \(\int_a^b\gamma^*\omega\). Second, pullback respects everything we have built <Cite k="lee2013" loc="ch. 14" />:</p>
+<p>Two facts make pullbacks indispensable. First, integrals are defined through them: for a curve \(\gamma\colon[a,b]\to\R^2\), the recipe for \(\int_\gamma\omega\) above is nothing but \(\int_a^b\gamma^*\omega\). Second, pullback respects everything we have built <Cite k="lee2013" loc="ch. 14" />:</p>
 \[ \varphi^*(\alpha\wedge\beta) = \varphi^*\alpha\wedge\varphi^*\beta, \qquad \varphi^*(d\omega) = d(\varphi^*\omega). \]
 <p>The second identity says that \(d\) does not care which coordinates you compute it in. That is what allows us to leave flat space.</p>
 
 <h3 id="forms-on-manifolds">Forms on manifolds</h3>
 
-<p>Recall from <Ref to="topology/manifolds" /> that a smooth <Term t="manifold">manifold</Term> \(M\) of dimension \(n\) looks, near each point, like a piece of \(\R^n\) — via <Term t="chart">charts</Term> that overlap smoothly — and that at each point \(p\) it has a <Term t="tangent-space">tangent space</Term> \(T_pM\) of little arrows. A <dfn>\(k\)-form on \(M\)</dfn> is a choice, at every point, of a measuring device that eats \(k\) tangent arrows, is linear in each, and flips sign when two arrows are swapped — varying smoothly. In each chart it looks exactly like the forms above; on overlaps, the two descriptions are related by pullback along the transition map. Because pullback commutes with \(d\), the exterior derivative computed in one chart agrees with the one computed in any other, so \(d\colon\Omega^k(M)\to\Omega^{k+1}(M)\) makes sense on the whole manifold.</p>
+<p>On the globe no single pair of coordinates serves everywhere, but every small region has a flat map. That was the idea of a <Term t="manifold">manifold</Term> in <Ref to="topology/manifolds" />. A smooth manifold \(M\) of dimension \(n\) looks, near each point, like a piece of \(\R^n\); its flat maps are the <Term t="chart">charts</Term>, and where two of them overlap, they fit together smoothly. At each point \(p\) it has a <Term t="tangent-space">tangent space</Term> \(T_pM\), the space of all the little arrows that start at \(p\).</p>
+
+<p>So we know what there is to measure. A <dfn>\(k\)-form on \(M\)</dfn> is a choice of measuring device at every point, varying smoothly. The device takes \(k\) tangent arrows, is linear in each of them, and changes its sign when two arrows are swapped. In each chart it looks like the forms above, and where two charts overlap, the two descriptions are related by pullback along the transition map. Pullback commutes with \(d\), so the exterior derivative computed in one chart agrees with the one computed in any other, and \(d\colon\Omega^k(M)\to\Omega^{k+1}(M)\) makes sense on the whole manifold.</p>
 
 <p>To integrate an \(n\)-form over a compact \(n\)-dimensional manifold, chop the manifold into pieces that each lie in a chart, pull the form back to \(\R^n\) on each piece, integrate there, and add. (Doing the chopping smoothly uses a device called a partition of unity, which we will not need to see.) One requirement is essential: the manifold must be <Term t="orientable">oriented</Term>, so that every chart agrees on which way round is positive. On a Möbius band there is no consistent choice, and 2-forms cannot be integrated over it.</p>
 
-<p>More generally, a \(k\)-form can be integrated over any oriented \(k\)-dimensional piece of a manifold: a curve, a surface, a smooth triangle, or a <em>formal sum</em> of such pieces, \(c = \sum a_i\sigma_i\), by \(\int_c\omega = \sum a_i\int_{\sigma_i}\omega\). Formal sums of pieces are the <Term t="chain">chains</Term> of Part III, except that the pieces are now smooth and the coefficients \(a_i\) may be any real numbers. So integration gives a pairing</p>
+<p>More generally, a \(k\)-form can be integrated over any oriented \(k\)-dimensional piece of a manifold, a curve, a surface or a smooth triangle, and over a <em>formal sum</em> of such pieces, \(c = \sum a_i\sigma_i\), by \(\int_c\omega = \sum a_i\int_{\sigma_i}\omega\). Formal sums of pieces are the <Term t="chain">chains</Term> of Part III, except that the pieces are now smooth and the coefficients \(a_i\) may be any real numbers. So integration gives a pairing</p>
 \[ \ip{\omega}{c} = \int_c \omega \]
-<p>between \(k\)-forms and \(k\)-chains — the same kind of pairing as between cochains and chains in <Ref to="cohomology/cochains" />.</p>
+<p>between \(k\)-forms and \(k\)-chains, of the same kind as the pairing between cochains and chains in <Ref to="cohomology/cochains" />.</p>
 
 <h2 id="stokes">Stokes’ theorem in one line</h2>
 
-<p>Everything is now in place to state the theorem that this chapter has been circling. An oriented region \(M\) has a boundary \(\partial M\), and the boundary inherits an orientation by the rule “outward first”: at a boundary point, an arrow pointing out of \(M\), followed by the boundary’s own orientation, should give the orientation of \(M\). In the plane this means walking the boundary counterclockwise, with the region on your left; for an interval \([a, b]\) it means \(b\) counts plus and \(a\) counts minus.</p>
+<p>Everything is now in place to state the theorem that this chapter has been circling. An oriented region \(M\) has a boundary \(\partial M\), and the boundary inherits an orientation by the rule “outward first”: at a boundary point, an arrow pointing out of \(M\), followed by the boundary’s own orientation, should give the orientation of \(M\). In the plane this means walking the boundary anticlockwise, with the region on your left; for an interval \([a, b]\) it means that \(b\) counts plus and \(a\) counts minus.</p>
 
 <Theorem id="thm-stokes" label="Theorem (Stokes)">
 	<p>Let \(M\) be a compact oriented \(k\)-dimensional manifold with boundary \(\partial M\), carrying the boundary orientation, and let \(\omega\) be a smooth \((k-1)\)-form on \(M\). Then</p>
@@ -452,7 +505,7 @@
 	<p>The same holds with \(M\) replaced by any smooth \(k\)-chain \(c\): \(\int_{\partial c}\omega = \int_c d\omega\). <Cite k="spivak1965" loc="Theorems 4-13 and 5-5" /></p>
 </Theorem>
 
-<p>Here is what it says in each dimension, with the old theorems as special cases:</p>
+<p>This is the line we have been climbing to. Go through it dimension by dimension, and the old theorems come back one after another:</p>
 
 <div class="table-wrap">
 	<table>
@@ -469,37 +522,42 @@
 	</table>
 </div>
 
-<p>Why is it true? You have already seen both reasons. The first is the tiling argument of Figure 4.3.3: chop \(M\) into tiny cubes; for a single tiny cube the theorem is the fundamental theorem of calculus applied in each direction; and when the cubes are put back together, every interior face is counted twice with opposite orientations and cancels, leaving only \(\partial M\). The second is the sheet picture of Figure 4.3.10: \(\int_{\partial M}\omega\) counts the sheets of \(\omega\) entering and leaving through the boundary, each sheet that enters must leave again or end inside, and the ends inside are what \(d\omega\) counts.</p>
+<p>Why is it true? You have already seen both reasons. The first is the tiling argument of Figure 4.3.3. Chop \(M\) into tiny cubes. For a single tiny cube the theorem is the fundamental theorem of calculus, applied in each direction. And when the cubes are put back together, every interior face is counted twice with opposite orientations and cancels, leaving only \(\partial M\).</p>
 
-<p>Spivak’s verdict, in the epigraph of this chapter, is that the theorem is <em>trivial</em> — “because the terms appearing in it have been properly defined”. He goes on: “Since this entire chapter was little more than a series of definitions which made the statement and proof of Stokes’ theorem possible, the reader should be willing to grant the first two of these attributes to Stokes’ theorem” <Cite k="spivak1965" loc="p. 104" />. The difficulty was never in the theorem. It was in finding the right objects — forms, \(d\), oriented chains — for which it becomes a single honest line.</p>
+<p>The second is the sheet picture of Figure 4.3.10. The left side \(\int_{\partial M}\omega\) counts the sheets of \(\omega\) that cross the boundary. The books can balance in only one way: a surplus of sheets at the boundary is made up of sheets that began or ended inside, and those ends are what \(d\omega\) counts.</p>
+
+<p>Spivak’s verdict, in the epigraph of this chapter, is that the theorem is <em>trivial</em>, “because the terms appearing in it have been properly defined”. He goes on: “Since this entire chapter was little more than a series of definitions which made the statement and proof of Stokes’ theorem possible, the reader should be willing to grant the first two of these attributes to Stokes’ theorem” <Cite k="spivak1965" loc="p. 104" />. The difficulty was never in the theorem. It was in finding the right objects (forms, \(d\), oriented chains) for which it becomes a single honest line.</p>
 
 <h3 id="d-and-boundary">d and ∂ are mirror images</h3>
 
 <p>Write Stokes’ theorem with the pairing \(\ip{\omega}{c} = \int_c\omega\):</p>
 \[ \ip{d\omega}{c} \;=\; \ip{\omega}{\partial c}. \]
-<p>This is exactly the discrete Stokes theorem of <Ref to="cohomology/cochains" />, \(\ip{\delta\varphi}{c} = \ip{\varphi}{\partial c}\). There the coboundary \(\delta\) was <em>defined</em> to make it true, and turned out to be the transpose of \(\partial\); here the identity is a theorem about honest derivatives and integrals. So differential forms behave like cochains, with \(d\) in the role of \(\delta\). Two consequences follow in one line each, and they are the doorway to the next chapter.</p>
+<p>This is the discrete Stokes theorem of <Ref to="cohomology/cochains" />, \(\ip{\delta\varphi}{c} = \ip{\varphi}{\partial c}\), letter for letter. There the coboundary \(\delta\) was <em>defined</em> to make it true, as the transpose of \(\partial\); here the identity is a theorem about honest derivatives and integrals. So differential forms behave like cochains, with \(d\) in the role of \(\delta\). Two consequences follow in one line each, and they are the doorway to the next chapter.</p>
 <ul>
 	<li>If \(\omega = d\eta\) is exact and \(z\) is a cycle (\(\partial z = 0\)), then \(\int_z\omega = \int_{\partial z}\eta = 0\). <em>Exact forms integrate to zero over every cycle.</em></li>
 	<li>If \(d\omega = 0\) and \(z = \partial b\) is a boundary, then \(\int_z\omega = \int_b d\omega = 0\). <em>Closed forms integrate to zero over every boundary.</em></li>
 </ul>
-<p>So when a closed form is integrated over a cycle, the answer depends only on the cycle up to boundaries, and only on the form up to exact forms. Integrating closed forms over cycles is a way of pairing homology with something new. That something is de Rham cohomology.</p>
 
 <KeyIdea>
 	<p>Forms are measurements that can be made everywhere at once; chains are the places where we measure. The exterior derivative \(d\) and the boundary \(\partial\) are mirror images under integration, \(\int_c d\omega = \int_{\partial c}\omega\), and both satisfy “twice is zero”.</p>
 </KeyIdea>
+
+<p>So when a closed form is integrated over a cycle, the answer depends only on the cycle up to boundaries, and only on the form up to exact forms. Integrating closed forms over cycles pairs homology with something new.</p>
+
+<p>What is that something? One form in this chapter has been asking the question all along. The vortex form \(d\theta\) has no swirl at any point, and still a walk round the missing origin adds up to \(2\pi\). By our two consequences, \(d\theta\) cannot be exact, and the circle cannot be the boundary of anything in the punctured plane. The form has found the hole. Was that luck? In <Ref to="cohomology/de-rham" /> we put the same question to every closed form.</p>
 
 <h2 id="exercises">Exercises</h2>
 
 <Exercise level={1} title="Measuring arrows">
 	<p>Let \(\alpha = dx - 2\,dy\). Compute \(\alpha(\mathbf u)\) for \(\mathbf u = (3, 1)\) and \(\alpha(\mathbf w)\) for \(\mathbf w = (2, 1)\). Draw the stack of lines for \(\alpha\), and check both answers by counting crossings. Which arrows does \(\alpha\) measure as zero?</p>
 	{#snippet hint()}<p>\(dx\) reads the first component, \(dy\) the second; covectors are linear. The stack consists of the lines \(x - 2y = k\) for whole numbers \(k\).</p>{/snippet}
-	{#snippet solution()}<p>\(\alpha(\mathbf u) = 3 - 2\cdot 1 = 1\) and \(\alpha(\mathbf w) = 2 - 2\cdot 1 = 0\). The arrow \(\mathbf u\) from \((0,0)\) starts on the line \(k = 0\) and ends on the line \(k = 1\): one crossing, in the increasing direction. The arrow \(\mathbf w\) runs along the line \(x - 2y = 0\) and crosses nothing. In general \(\alpha(\mathbf v) = 0\) exactly when \(v_1 = 2v_2\), that is, for the multiples of \((2, 1)\): the arrows parallel to the lines of the stack. Every nonzero covector on the plane has such a line of “invisible” arrows.</p>{/snippet}
+	{#snippet solution()}<p>\(\alpha(\mathbf u) = 3 - 2\cdot 1 = 1\) and \(\alpha(\mathbf w) = 2 - 2\cdot 1 = 0\). Drawn from \((0,0)\), the arrow \(\mathbf u\) starts on the line \(k = 0\) and ends on the line \(k = 1\): one step up the numbering. The arrow \(\mathbf w\) runs along the line \(x - 2y = 0\) and crosses nothing. In general \(\alpha(\mathbf v) = 0\) when \(v_1 = 2v_2\) and at no other time, that is, for the multiples of \((2, 1)\): the arrows parallel to the lines of the stack. Every nonzero covector on the plane has such a line of “invisible” arrows.</p>{/snippet}
 </Exercise>
 
 <Exercise level={1} title="Wedges are determinants">
 	<p>Compute \((2\,dx + dy)\wedge(dx + 3\,dy)\). Then, with \(\alpha = 2\,dx + dy\), \(\beta = dx + 3\,dy\), \(\mathbf u = (1, 2)\) and \(\mathbf v = (2, 1)\), evaluate \((\alpha\wedge\beta)(\mathbf u, \mathbf v)\) directly from the definition and check that it agrees. Why is the answer negative?</p>
 	{#snippet hint()}<p>Use \(dx\wedge dx = dy\wedge dy = 0\) and \(dy\wedge dx = -dx\wedge dy\), or the determinant rule \((a\,dx + b\,dy)\wedge(p\,dx + q\,dy) = (aq - bp)\,dx\wedge dy\).</p>{/snippet}
-	{#snippet solution()}<p>Expanding, \(2\,dx\wedge dx + 6\,dx\wedge dy + dy\wedge dx + 3\,dy\wedge dy = 6\,dx\wedge dy - dx\wedge dy = 5\,dx\wedge dy\). Directly: \(\alpha(\mathbf u) = 4\), \(\alpha(\mathbf v) = 5\), \(\beta(\mathbf u) = 7\), \(\beta(\mathbf v) = 5\), so \((\alpha\wedge\beta)(\mathbf u,\mathbf v) = 4\cdot 5 - 7\cdot 5 = -15\). That matches \(5\,(dx\wedge dy)(\mathbf u, \mathbf v) = 5\,(1\cdot 1 - 2\cdot 2) = 5\cdot(-3)\). The sign is negative because turning from \(\mathbf u = (1,2)\) to \(\mathbf v = (2,1)\) is a clockwise turn: the parallelogram they span has area \(3\), and \(dx\wedge dy\) gives it the sign of its orientation.</p>{/snippet}
+	{#snippet solution()}<p>Expanding, \(2\,dx\wedge dx + 6\,dx\wedge dy + dy\wedge dx + 3\,dy\wedge dy = 6\,dx\wedge dy - dx\wedge dy = 5\,dx\wedge dy\). Directly: \(\alpha(\mathbf u) = 4\), \(\alpha(\mathbf v) = 5\), \(\beta(\mathbf u) = 7\), \(\beta(\mathbf v) = 5\), so \((\alpha\wedge\beta)(\mathbf u,\mathbf v) = 4\cdot 5 - 7\cdot 5 = -15\). That matches \(5\,(dx\wedge dy)(\mathbf u, \mathbf v) = 5\,(1\cdot 1 - 2\cdot 2) = 5\cdot(-3)\). The sign is negative because the turn from \(\mathbf u = (1,2)\) to \(\mathbf v = (2,1)\) is clockwise: the parallelogram they span has area \(3\), and \(dx\wedge dy\) gives it the sign of its orientation.</p>{/snippet}
 </Exercise>
 
 <Exercise level={2} title="A test for being df">
@@ -514,13 +572,13 @@
 </Exercise>
 
 <Exercise level={2} title="Green’s theorem on a square">
-	<p>Let \(R = [0,1]\times[0,1]\) be the unit square with its counterclockwise boundary, and \(\omega = x\,dy\). Compute \(\oint_{\partial R}\omega\) edge by edge, and compare with \(\iint_R d\omega\). Then do the same for \(\omega = -y\,dx + x\,dy\).</p>
+	<p>Let \(R = [0,1]\times[0,1]\) be the unit square with its anticlockwise boundary, and \(\omega = x\,dy\). Compute \(\oint_{\partial R}\omega\) edge by edge, and compare with \(\iint_R d\omega\). Then do the same for \(\omega = -y\,dx + x\,dy\).</p>
 	{#snippet hint()}<p>Along a horizontal edge \(dy = 0\); along a vertical edge \(x\) is constant.</p>{/snippet}
 	{#snippet solution()}<p>For \(\omega = x\,dy\): the bottom and top edges are horizontal, so \(dy = 0\) and they contribute nothing. The left edge has \(x = 0\), so it contributes nothing either. The right edge has \(x = 1\) and is walked upwards from \(y = 0\) to \(y = 1\), contributing \(\int_0^1 1\,dy = 1\). On the other side, \(d\omega = dx\wedge dy\), whose integral over the square is its area, \(1\). They agree.</p><p>For \(\omega = -y\,dx + x\,dy\): \(d\omega = 2\,dx\wedge dy\), so the area integral is \(2\). Along the edges: bottom (\(y = 0\), going right) gives \(0\); right (\(x = 1\), going up) gives \(\int_0^1 dy = 1\); top (\(y = 1\), going left, so \(x\) runs from \(1\) to \(0\)) gives \(\int_1^0 -1\,dx = 1\); left (\(x = 0\)) gives \(0\). The total is \(2\).</p>{/snippet}
 </Exercise>
 
 <Exercise level={2} title="Area by walking round the edge">
-	<p>Show that for a region \(R\) with counterclockwise boundary, \(\oint_{\partial R} x\,dy\), \(-\oint_{\partial R} y\,dx\) and \(\tfrac12\oint_{\partial R}(x\,dy - y\,dx)\) all equal the area of \(R\). Then find the area of the ellipse \(x^2/a^2 + y^2/b^2 \le 1\) by walking once round its edge, \(x = a\cos t\), \(y = b\sin t\) for \(0 \le t \le 2\pi\).</p>
+	<p>Show that for a region \(R\) with anticlockwise boundary, \(\oint_{\partial R} x\,dy\), \(-\oint_{\partial R} y\,dx\) and \(\tfrac12\oint_{\partial R}(x\,dy - y\,dx)\) all equal the area of \(R\). Then find the area of the ellipse \(x^2/a^2 + y^2/b^2 \le 1\) by walking once round its edge, \(x = a\cos t\), \(y = b\sin t\) for \(0 \le t \le 2\pi\).</p>
 	{#snippet hint()}<p>Compute \(d\) of each form and use Stokes’ theorem. On the ellipse, the third form is the easiest.</p>{/snippet}
 	{#snippet solution()}<p>\(d(x\,dy) = dx\wedge dy\) and \(d(-y\,dx) = -dy\wedge dx = dx\wedge dy\), so the third form, their average, also has \(d = dx\wedge dy\). By Stokes’ theorem each boundary integral equals \(\iint_R dx\wedge dy\), the area. On the ellipse, \(dx = -a\sin t\,dt\) and \(dy = b\cos t\,dt\), so \(x\,dy - y\,dx = (ab\cos^2 t + ab\sin^2 t)\,dt = ab\,dt\), and the area is \(\tfrac12\int_0^{2\pi} ab\,dt = \pi ab\). For \(a = b = r\) this is the area \(\pi r^2\) of a disk.</p>{/snippet}
 </Exercise>
@@ -538,21 +596,21 @@
 
 <Exercise level={3} title="A closed form that refuses to be exact">
 	<p>On the plane with the origin removed, let \(\omega = \dfrac{-y\,dx + x\,dy}{x^2 + y^2}\). Show that \(d\omega = 0\), and that \(\oint\omega = 2\pi\) around the unit circle. Explain why \(\omega\) cannot equal \(df\) for any smooth function \(f\) on the punctured plane.</p>
-	{#snippet hint()}<p>With \(P = -y/(x^2+y^2)\) and \(Q = x/(x^2+y^2)\), compute \(Q_x\) and \(P_y\) with the quotient rule. For the circle use \(x = \cos t\), \(y = \sin t\).</p>{/snippet}
-	{#snippet solution()}<p>By the quotient rule, \(Q_x = \dfrac{(x^2+y^2) - x\cdot 2x}{(x^2+y^2)^2} = \dfrac{y^2 - x^2}{(x^2+y^2)^2}\) and \(P_y = \dfrac{-(x^2+y^2) + y\cdot 2y}{(x^2+y^2)^2} = \dfrac{y^2 - x^2}{(x^2+y^2)^2}\), so \(d\omega = (Q_x - P_y)\,dx\wedge dy = 0\). On the unit circle, \(x^2 + y^2 = 1\), \(dx = -\sin t\,dt\) and \(dy = \cos t\,dt\), so \(\omega = (\sin^2 t + \cos^2 t)\,dt = dt\), and \(\oint\omega = 2\pi\). If \(\omega\) were \(df\), the integral around any closed loop would be \(f(\text{end}) - f(\text{start}) = 0\). This is the form \(d\theta\) of Figure 4.3.10 and the vortex of Figure 4.3.2, and it is the hero of <Ref to="cohomology/de-rham" />.</p>{/snippet}
+	{#snippet hint()}<p>With \(P = -y/(x^2+y^2)\) and \(Q = x/(x^2+y^2)\), compute \(Q_x\) and \(P_y\) with the quotient rule of calculus: the slope of \(u/v\) is \((u'v - uv')/v^2\). For the circle use \(x = \cos t\), \(y = \sin t\).</p>{/snippet}
+	{#snippet solution()}<p>By the quotient rule, \(Q_x = \dfrac{(x^2+y^2) - x\cdot 2x}{(x^2+y^2)^2} = \dfrac{y^2 - x^2}{(x^2+y^2)^2}\) and \(P_y = \dfrac{-(x^2+y^2) + y\cdot 2y}{(x^2+y^2)^2} = \dfrac{y^2 - x^2}{(x^2+y^2)^2}\), so \(d\omega = (Q_x - P_y)\,dx\wedge dy = 0\). On the unit circle, \(x^2 + y^2 = 1\), \(dx = -\sin t\,dt\) and \(dy = \cos t\,dt\), so \(\omega = (\sin^2 t + \cos^2 t)\,dt = dt\), and \(\oint\omega = 2\pi\). If \(\omega\) were \(df\), the integral around any closed loop would be \(f(\text{end}) - f(\text{start}) = 0\). This is the form \(d\theta\) of Figure 4.3.10 and the vortex of Figure 4.3.2, and it will be the hero of <Ref to="cohomology/de-rham" />.</p>{/snippet}
 </Exercise>
 
 <h2 id="summary">Summary</h2>
 
 <Recap>
 	<ul>
-		<li>The derivative is a rate; the integral is a total; the fundamental theorem says that the total of a derivative over an interval is the value at the end minus the value at the start: \(\int_a^b F'(x)\,dx = F(b) - F(a)\).</li>
-		<li>Vector fields assign arrows to points. Their line integrals measure work; curl measures circulation per area, divergence outflow per area. Green’s, Stokes’ and the divergence theorem all say “derivative inside = original on the boundary”, and all come from cancelling interior edges.</li>
-		<li>A covector is a linear measuring device for arrows, pictured as a stack of lines; a 1-form is a covector at every point, pictured as local stacks of sheets. Line integrals count sheets crossed, and \(\int_\gamma df = f(B) - f(A)\).</li>
-		<li>The wedge product measures oriented area: \((dx\wedge dy)(\mathbf u, \mathbf v) = u_1v_2 - u_2v_1\). \(k\)-forms measure oriented \(k\)-dimensional pieces and are integrated over them.</li>
-		<li>The exterior derivative \(d\) is gradient, curl and divergence in one; pictorially it marks where sheets end. It satisfies \(d\circ d = 0\), the cousin of \(\partial\circ\partial = 0\).</li>
-		<li>Forms pull back along maps (arrows reverse), and pullback commutes with \(d\), so forms and \(d\) live on manifolds.</li>
-		<li>Stokes’ theorem \(\int_{\partial M}\omega = \int_M d\omega\) unifies the classical theorems and says that \(d\) is the mirror image of \(\partial\) under integration.</li>
+		<li>The derivative is a rate and the integral a total. The fundamental theorem links them: the total of a derivative over an interval is the value at the end minus the value at the start, \(\int_a^b F'(x)\,dx = F(b) - F(a)\).</li>
+		<li>A vector field puts an arrow at every point, and its line integrals measure work. Curl is circulation per unit area, divergence is outflow per unit area. Green’s, Stokes’ and the divergence theorem all say “derivative inside = original on the boundary”, because interior edges cancel.</li>
+		<li>A covector is a linear measuring device for arrows, drawn as a stack of lines. A 1-form is a covector at every point, drawn as sheets. Line integrals count the sheets crossed, and \(\int_\gamma df = f(B) - f(A)\).</li>
+		<li>The wedge product measures oriented area: \((dx\wedge dy)(\mathbf u, \mathbf v) = u_1v_2 - u_2v_1\). A \(k\)-form measures oriented \(k\)-dimensional pieces and is integrated over them.</li>
+		<li>The exterior derivative \(d\) is gradient, curl and divergence in one. In the picture it marks where sheets end. It satisfies \(d\circ d = 0\), like \(\partial\circ\partial = 0\) and \(\delta\circ\delta = 0\).</li>
+		<li>Forms travel backwards along maps (reversed arrows), and pullback commutes with \(d\), so forms and \(d\) make sense on manifolds.</li>
+		<li>Stokes’ theorem \(\int_{\partial M}\omega = \int_M d\omega\) holds the classical theorems in one line, and says that \(d\) is the mirror image of \(\partial\) under integration.</li>
 	</ul>
 </Recap>
 
@@ -564,7 +622,7 @@
 			title: 'Integration and the fundamental theorem of calculus (Essence of calculus, chapter 8)',
 			author: 'Grant Sanderson (3Blue1Brown)',
 			url: 'https://www.youtube.com/watch?v=rfG8ce4nNh0',
-			note: 'An animated explanation of why adding up a rate gives a total, and why the area under a slope is a change in height: the first section of this chapter at a gentler pace. The rest of his Essence of calculus series fills in any calculus you want more of.',
+			note: 'An animated explanation of why adding up a rate gives a total, and why the area under a slope is a change in height: a second telling of the first section of this chapter, with motion. The rest of his Essence of calculus series fills in any calculus you want more of.',
 			kind: 'video',
 			free: true
 		},
@@ -595,7 +653,7 @@
 			title: 'Visual Differential Geometry and Forms',
 			author: 'Tristan Needham',
 			url: 'https://press.princeton.edu/books/paperback/9780691203706/visual-differential-geometry-and-forms',
-			note: 'A lavishly drawn tour of curvature, with a final act on forms in the geometric spirit of this chapter.',
+			note: 'A lavishly drawn tour of curvature, whose last act is about forms, in the geometric spirit of this chapter.',
 			kind: 'book'
 		},
 		{
@@ -640,7 +698,7 @@
 			title: 'Differential Forms in Algebraic Topology',
 			author: 'Raoul Bott and Loring Tu',
 			url: 'https://link.springer.com/book/10.1007/978-1-4757-3951-0',
-			note: 'The graduate classic that uses forms to do topology. Read after the next chapter.',
+			note: 'The graduate classic that uses forms to do topology. Read it after the next chapter.',
 			kind: 'book'
 		}
 	]}

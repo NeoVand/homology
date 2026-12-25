@@ -54,7 +54,7 @@ export const scale = (a: Vec2, k: number): Vec2 => [a[0] * k, a[1] * k];
 export const len = (a: Vec2) => Math.hypot(a[0], a[1]);
 export const lerp2 = (a: Vec2, b: Vec2, t: number): Vec2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 
-/** Signed area of a closed polygon (shoelace); positive when counterclockwise. */
+/** Signed area of a closed polygon (shoelace); positive when anticlockwise. */
 export function signedArea(poly: Vec2[]): number {
 	let s = 0;
 	for (let i = 0; i < poly.length; i++) s += cross(poly[i], poly[(i + 1) % poly.length]);
@@ -97,7 +97,7 @@ export function lineIntegral(poly: Vec2[], F: VField, closed = true): number {
 
 /**
  * Flux of F = (P, Q) across a closed polygon: ∮ P dy − Q dx.
- * For a counterclockwise curve this is the outward flux ∮ F·n ds.
+ * For an anticlockwise curve this is the outward flux ∮ F·n ds.
  */
 export function fluxIntegral(poly: Vec2[], F: VField, closed = true): number {
 	return lineIntegral(poly, (x, y) => {
@@ -108,7 +108,7 @@ export function fluxIntegral(poly: Vec2[], F: VField, closed = true): number {
 
 /**
  * ∬ g(p) · wind(γ, p) dA over the plane, for the closed polygon γ.
- * For a simple counterclockwise loop this is just ∬_inside g dA.
+ * For a simple anticlockwise loop this is just ∬_inside g dA.
  *
  * The region is split into the fan of signed triangles (c, pᵢ, pᵢ₊₁) from a
  * centre c — an exact identity for winding-weighted integrals — and each
@@ -220,7 +220,7 @@ export function closedCatmullRom(pts: Vec2[], perSeg = 24): Vec2[] {
 	return out;
 }
 
-/** Points on a circle, counterclockwise. */
+/** Points on a circle, anticlockwise. */
 export function circlePoly(c: Vec2, r: number, n = 256, phase = 0): Vec2[] {
 	const out: Vec2[] = [];
 	for (let i = 0; i < n; i++) {

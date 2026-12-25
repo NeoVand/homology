@@ -88,7 +88,7 @@ export const fields: Record<string, FieldPreset> = {
 		tex: String.raw`\mathbf F = (-y,\ x)`,
 		curlTex: '2',
 		divTex: '0',
-		blurb: 'A rigid rotation: the whole plane spins counterclockwise, faster farther out.'
+		blurb: 'The whole plane spins anticlockwise in one piece: the farther out, the faster.'
 	},
 	source: {
 		key: 'source',
@@ -126,7 +126,7 @@ export const fields: Record<string, FieldPreset> = {
 		tex: String.raw`\mathbf F = (y,\ 0)`,
 		curlTex: '-1',
 		divTex: '0',
-		blurb: 'Straight streamlines, but faster above than below — a paddle wheel still turns.'
+		blurb: 'The flow lines are straight, but it is faster above than below, so a paddle wheel still turns.'
 	},
 	vortex: {
 		key: 'vortex',
@@ -157,7 +157,7 @@ export const fields: Record<string, FieldPreset> = {
 		tex: String.raw`\mathbf F = (\partial_y \psi,\ -\partial_x \psi)`,
 		curlTex: String.raw`-\nabla^2\psi`,
 		divTex: '0',
-		blurb: 'A counterclockwise eddy on the right and a clockwise one on the left.'
+		blurb: 'An anticlockwise eddy on the right and a clockwise one on the left.'
 	},
 	sourcesink: {
 		key: 'sourcesink',
@@ -179,14 +179,14 @@ export const fields: Record<string, FieldPreset> = {
 
 // the Persian names; each field's `label` and `blurb` answer in the language of the page
 const persian: Record<string, Pick<FieldPreset, 'label' | 'blurb'>> = {
-	hills: { label: 'گرادیان', blurb: 'گرادیانِ چشم‌اندازی با دو تپه: هر پیکان درست رو به سربالایی است.' },
-	rotation: { label: 'دوران', blurb: 'دورانی صُلب: همهٔ صفحه پادساعتگرد می‌چرخد و هر چه دورتر، تندتر.' },
-	source: { label: 'چشمه', blurb: 'همه چیز رو به بیرون روان است، انگار در هر نقطه شارهٔ تازه‌ای پدید می‌آید.' },
-	saddle: { label: 'زین', blurb: 'شاره از بالا و پایین می‌رسد و به چپ و راست می‌رود.' },
-	shear: { label: 'برشی', blurb: 'خط‌های جریان راست‌اند، ولی بالا تندتر از پایین می‌رود: چرخ پره‌دار باز هم می‌چرخد.' },
-	vortex: { label: 'گرداب', blurb: 'گردابی گردِ نقطه‌ای که نیست: دور مبدأ می‌گردد، ولی هیچ‌جا چرخشی در خود ندارد.' },
-	eddies: { label: 'دو گردابه', blurb: 'گردابه‌ای پادساعتگرد در سمت راست و گردابه‌ای ساعتگرد در سمت چپ.' },
-	sourcesink: { label: 'چشمه و چاه', blurb: 'شاره در سمت چپ پدید می‌آید و در سمت راست ناپدید می‌شود.' }
+	hills: { label: 'گرادیان', blurb: 'گرادیانِ زمینی با دو تپه: هر پیکان یک‌راست سربالایی را نشان می‌دهد.' },
+	rotation: { label: 'دوران', blurb: 'کلِ صفحه یک‌تکه پادساعتگرد می‌چرخد: هرچه از مرکز دورتر، تندتر.' },
+	source: { label: 'چشمه', blurb: 'همه‌چیز از مبدأ دور می‌شود، انگار در هر نقطه مدام شارهٔ تازه درست می‌شود.' },
+	saddle: { label: 'زین', blurb: 'شاره از بالا و پایین می‌آید و به چپ و راست می‌رود.' },
+	shear: { label: 'برشی', blurb: 'خط‌های جریان صاف‌اند، ولی بالا تندتر از پایین است؛ برای همین چرخ پره‌دار باز هم می‌چرخد.' },
+	vortex: { label: 'گرداب', blurb: 'گردابی دورِ یک نقطهٔ غایب: دور مبدأ می‌گردد، ولی چرخ پره‌دار را هیچ‌جا نمی‌چرخاند.' },
+	eddies: { label: 'دو گردابه', blurb: 'سمت راست گردابه‌ای پادساعتگرد، سمت چپ گردابه‌ای ساعتگرد.' },
+	sourcesink: { label: 'چشمه و چاه', blurb: 'سمت چپ شاره درست می‌شود و سمت راست فرو می‌رود.' }
 };
 for (const k of Object.keys(persian)) fields[k] = localized(fields[k], persian[k]);
 

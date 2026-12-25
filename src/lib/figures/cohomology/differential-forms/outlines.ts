@@ -1,4 +1,4 @@
-// Outlines for the planimeter to trace, in centimetres on the map, counterclockwise.
+// Outlines for the planimeter to trace, in centimetres on the map, anticlockwise.
 import { closedCatmullRom, type Vec2 } from './calc';
 
 export const outlines: Record<string, { key: string; poly: () => Vec2[] }> = {

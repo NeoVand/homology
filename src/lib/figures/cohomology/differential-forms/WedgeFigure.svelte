@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Figure: the wedge product dx∧dy as oriented area. Drag the tips of u and
 	// v; the parallelogram they span has signed area dx∧dy(u, v) = u₁v₂ − u₂v₁,
-	// positive when v is counterclockwise from u, negative (hatched) otherwise.
+	// positive when v is anticlockwise from u, negative (hatched) otherwise.
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -105,7 +105,7 @@
 </script>
 
 <div class="wedge" bind:clientWidth={width}>
-	<Svg bind:svg viewBox="0 0 {W} {H}" maxHeight={550} label={t('Two draggable arrows u and v and the parallelogram they span, shaded by its signed area.', 'دو پیکان u و v که می‌شود آن‌ها را کشید، و متوازی‌الاضلاعی که می‌سازند، رنگ‌شده با مساحت علامت‌دارش.')}>
+	<Svg bind:svg viewBox="0 0 {W} {H}" maxHeight={550} label={t('Two draggable arrows u and v and the parallelogram they span, shaded by its signed area.', 'دو پیکانِ u و v که می‌شود آن‌ها را کشید، و متوازی‌الاضلاعشان که رنگش علامتِ مساحت را نشان می‌دهد.')}>
 		<defs>
 			<pattern id="wedge-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
 				<rect width="8" height="8" fill="rgba(242,141,182,0.12)" />
@@ -162,15 +162,15 @@
 	</Svg>
 	<div class="sign ui" class:pos={sign > 0} class:neg={sign < 0} aria-live="polite">
 		{#if sign > 0}
-			{#if isFa()}<b>مثبت:</b> چرخش از \(\mathbf u\) به \(\mathbf v\) پادساعتگرد است{:else}<b>positive:</b> \(\mathbf v\) is counterclockwise from \(\mathbf u\){/if}
+			{#if isFa()}<b>مثبت:</b> از \(\mathbf u\) تا \(\mathbf v\) پادساعتگرد می‌چرخیم{:else}<b>positive:</b> \(\mathbf v\) is anticlockwise from \(\mathbf u\){/if}
 		{:else if sign < 0}
-			{#if isFa()}<b>منفی:</b> چرخش از \(\mathbf u\) به \(\mathbf v\) ساعتگرد است{:else}<b>negative:</b> \(\mathbf v\) is clockwise from \(\mathbf u\){/if}
+			{#if isFa()}<b>منفی:</b> از \(\mathbf u\) تا \(\mathbf v\) ساعتگرد می‌چرخیم{:else}<b>negative:</b> \(\mathbf v\) is clockwise from \(\mathbf u\){/if}
 		{:else}
-			{t('flat: no area at all', 'تخت: هیچ مساحتی ندارد')}
+			{t('flat: no area at all', 'تختِ تخت: مساحتی در کار نیست')}
 		{/if}
 	</div>
 	<Controls>
-		<Button variant="subtle" onclick={() => ([u, v] = [v, u])}>{t('Swap u and v', 'جابه‌جا کردن u و v')}</Button>
+		<Button variant="subtle" onclick={() => ([u, v] = [v, u])}>{t('Swap u and v', 'عوض کردن جای u و v')}</Button>
 		<Button variant="subtle" onclick={() => (v = [u[0] * 0.5, u[1] * 0.5])}>{t('Make v parallel to u', 'موازی کردن v با u')}</Button>
 		<Button variant="subtle" onclick={() => ((u = [2, 0.5]), (v = [0.75, 1.75]))}>{t('Reset', 'از نو')}</Button>
 	</Controls>

@@ -4,7 +4,7 @@
 //   along a path is ε × (net number of level curves crossed), up to < ε.
 // • General 1-forms are drawn as families of curves that may *end*; each
 //   end is a dot of the 2-form dω. For every rectangle R, the net number of
-//   sheets crossing ∂R (counterclockwise, with signs) equals the signed number
+//   sheets crossing ∂R (anticlockwise, with signs) equals the signed number
 //   of sheet-ends inside R — a combinatorial Stokes theorem.
 import { localized } from '$lib/i18n';
 import { cross, dot, vdc, type Vec2 } from './calc';
@@ -331,7 +331,7 @@ export const endPresets: Record<string, EndPreset> = {
 			}
 			return out;
 		},
-		note: 'Twenty-four rays that never begin or end, except at the origin, which is not part of the punctured plane. Keep this one in mind: it is the hero of the next chapter.'
+		note: 'Twenty-four rays that never begin or end, except at the origin, which is not part of the punctured plane. Keep this one in mind: the next chapter opens with it.'
 	},
 	bowl: {
 		key: 'bowl',
@@ -358,12 +358,12 @@ export const endPresets: Record<string, EndPreset> = {
 
 // the Persian notes; each preset's `note` answers in the language of the page
 const persianNotes: Record<string, string> = {
-	dy: 'خط‌های هم‌فاصله‌ای که تا بی‌نهایت می‌روند: هیچ ورقه‌ای پایان ندارد.',
-	xdy: 'هر چه از محور \\(y\\) دور می‌شوید، خط‌ها فشرده‌تر می‌شوند؛ پس باید خط‌های تازه‌ای آغاز شوند. هر آغاز یک نقطه از \\(d\\omega\\) است و نقطه‌ها یکنواخت پخش شده‌اند: \\(d\\omega = dx\\wedge dy\\).',
-	ydx: 'همان تصویر که به پهلو خوابیده است، اما این بار آغازها جهت مخالف دارند، پس نقطه‌ها منفی‌اند: \\(d\\omega = -\\,dx\\wedge dy\\).',
-	rot: 'ورقه‌هایش پرتوهایی از مبدأ هستند و هر چه دورتر می‌روید پرتوهای بیشتری آغاز می‌شوند. آغازها یکنواخت پخش شده‌اند، با چگالیِ دو برابرِ \\(x\\,dy\\).',
-	dtheta: 'بیست و چهار پرتو که نه آغازی دارند و نه پایانی، مگر در مبدأ، که جزو صفحهٔ سوراخ‌دار نیست. این یکی را به خاطر بسپارید: قهرمان فصل بعد است.',
-	bowl: 'دایره‌های ترازِ یک تابع خم‌های بسته‌اند و هرگز پایان نمی‌یابند، پس \\(d(df) = 0\\).'
+	dy: 'خط‌هایی با فاصله‌های مساوی که تا بی‌نهایت می‌روند: هیچ ورقه‌ای تمام نمی‌شود.',
+	xdy: 'هرچه از محور \\(y\\) دورتر شوید خط‌ها فشرده‌ترند، پس باید خط‌های تازه‌ای شروع شوند. هر شروع یک نقطه از \\(d\\omega\\) است، و نقطه‌ها یکنواخت پخش شده‌اند: \\(d\\omega = dx\\wedge dy\\).',
+	ydx: 'همان تصویر است که به پهلو خوابیده، ولی این بار جهتِ شروع‌ها برعکس است و نقطه‌ها منفی‌اند: \\(d\\omega = -\\,dx\\wedge dy\\).',
+	rot: 'ورقه‌هایش پرتوهایی‌اند که از مبدأ دور می‌شوند، و هرچه دورتر بروید پرتوهای بیشتری شروع می‌شوند. شروع‌ها یکنواخت پخش شده‌اند، دو برابر فشرده‌تر از \\(x\\,dy\\).',
+	dtheta: 'بیست‌وچهار پرتو که هیچ‌جا شروع یا تمام نمی‌شوند، مگر در مبدأ؛ و مبدأ جزو صفحهٔ سوراخ‌دار نیست. این یکی یادتان بماند: فصل بعد با آن شروع می‌شود.',
+	bowl: 'دایره‌های ترازِ یک تابع منحنی‌های بسته‌اند و هیچ‌وقت تمام نمی‌شوند، پس \\(d(df) = 0\\).'
 };
 for (const k of Object.keys(persianNotes)) endPresets[k] = localized(endPresets[k], { note: persianNotes[k] });
 
@@ -371,7 +371,7 @@ for (const k of Object.keys(persianNotes)) endPresets[k] = localized(endPresets[
 
 export type Rect = [number, number, number, number]; // x0, x1, y0, y1
 
-/** counterclockwise edges of a rectangle, as (start, end, tangent) */
+/** anticlockwise edges of a rectangle, as (start, end, tangent) */
 function rectEdges([x0, x1, y0, y1]: Rect): [Vec2, Vec2, Vec2][] {
 	return [
 		[[x0, y0], [x1, y0], [1, 0]],
@@ -399,7 +399,7 @@ export interface Piercing {
 	sign: 1 | -1;
 }
 
-/** Signed crossings of the sheets by the counterclockwise boundary of R. */
+/** Signed crossings of the sheets by the anticlockwise boundary of R. */
 export function boundaryPiercings(sheets: Sheet[], R: Rect): Piercing[] {
 	const out: Piercing[] = [];
 	for (const [e0, e1, T] of rectEdges(R)) {

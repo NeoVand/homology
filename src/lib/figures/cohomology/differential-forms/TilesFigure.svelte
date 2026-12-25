@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Figure (step-through): why Green's theorem is true. Every tile is walked
-	// counterclockwise. Slide two tiles together and the edge they share is walked
+	// anticlockwise. Slide two tiles together and the edge they share is walked
 	// once in each direction: the two walks cancel. In a whole tiling only the outer
 	// edge survives.
 	import { untrack } from 'svelte';
@@ -80,7 +80,7 @@
 		y2: number;
 		inner: boolean;
 	}
-	// the four sides of every tile, walked counterclockwise on the screen: bottom, right, top, left
+	// the four sides of every tile, walked anticlockwise on the screen: bottom, right, top, left
 	const edges = $derived.by(() => {
 		const out: Edge[] = [];
 		const s = L.size;
@@ -145,8 +145,8 @@
 		viewBox={narrow ? '96 4 468 312' : '0 0 640 320'}
 		maxHeight={430}
 		label={t(
-			'Squares, each walked counterclockwise. When they are pushed together, the two walks along a shared edge cancel and only the outer edge is left.',
-			'مربع‌هایی که هر کدام پادساعتگرد پیموده می‌شوند. وقتی به هم می‌چسبند، دو پیمایشِ هر ضلع مشترک یکدیگر را حذف می‌کنند و فقط لبهٔ بیرونی می‌ماند.'
+			'Squares, each walked anticlockwise. When they are pushed together, the two walks along a shared edge cancel and only the outer edge is left.',
+			'چند مربع که دور هر کدام پادساعتگرد می‌چرخیم. وقتی به هم بچسبند، دو رفت‌وآمد روی ضلعِ مشترک با هم حذف می‌شوند و فقط لبهٔ بیرونی می‌ماند.'
 		)}
 	>
 		{#key step === 2 ? 1 : step}
@@ -188,19 +188,19 @@
 	<div class="note">
 		{#if step === 0}
 			{#if isFa()}<p>\(\displaystyle\oint_{\square} \mathbf F\cdot d\mathbf r \;\approx\; \operatorname{curl}\mathbf F \times \text{مساحت}\)</p>{:else}<p>\(\displaystyle\oint_{\square} \mathbf F\cdot d\mathbf r \;\approx\; \operatorname{curl}\mathbf F \times \text{area}\)</p>{/if}
-			<p>{t('Walk once round a small square, counterclockwise.', 'یک دور پادساعتگرد گرد مربعی کوچک بزنید.')}</p>
+			<p>{t('Walk once round a small square, anticlockwise.', 'یک بار پادساعتگرد دورِ یک مربع کوچک راه بروید.')}</p>
 		{:else if step === 1}
 			<p>\(\displaystyle\oint_{\square} \;+\; \oint_{\square}\)</p>
-			<p>{t('Two neighbours. The edges that face each other are walked in opposite directions.', 'دو همسایه. دو ضلعی که رودرروی هم‌اند در جهت‌های مخالف پیموده می‌شوند.')}</p>
+			<p>{t('Two neighbours. Of the two edges that face each other, one is walked up and the other down.', 'دو همسایه. از دو ضلعی که روبه‌روی هم‌اند، یکی را رو به بالا می‌رویم و یکی را رو به پایین.')}</p>
 		{:else if step === 2}
 			<p>\(\displaystyle\oint_{\square} \;+\; \oint_{\square} \;=\; \oint_{\square\!\square}\)</p>
-			<p>{t('On the shared edge, what one walk adds the other takes away. The rest is the walk round both.', 'روی ضلع مشترک، هر چه یکی می‌افزاید دیگری کم می‌کند. آنچه می‌ماند یک دور گردِ هر دو مربع است.')}</p>
+			<p>{t('On the shared edge, what one walk adds the other takes away. The rest is the walk round both.', 'روی ضلع مشترک، هرچه یکی اضافه کند دیگری کم می‌کند. می‌ماند یک دور راه رفتن دورِ هر دو مربع.')}</p>
 		{:else if step === 3}
 			{#if isFa()}<p>\(\displaystyle\sum_{\text{کاشی‌ها}} \oint_{\square} \;=\; \oint_{\text{لبهٔ بیرونی}}\)</p>{:else}<p>\(\displaystyle\sum_{\text{tiles}} \oint_{\square} \;=\; \oint_{\text{outer edge}}\)</p>{/if}
-			<p>{t('Every inner edge is shared, so every inner edge cancels.', 'هر ضلع درونی مشترک است، پس هر ضلع درونی حذف می‌شود.')}</p>
+			<p>{t('Every inner edge is shared, so every inner edge cancels.', 'هر ضلعِ داخلی مالِ دو مربع است، پس همهٔ ضلع‌های داخلی حذف می‌شوند.')}</p>
 		{:else}
 			<p>\(\displaystyle\oint_{\partial R} \mathbf F\cdot d\mathbf r \;=\; \iint_R \operatorname{curl}\mathbf F\,dA\)</p>
-			<p>{t('Smaller and smaller tiles fill any region, and their outer edge settles on its boundary.', 'کاشی‌های کوچک و کوچک‌تر هر ناحیه‌ای را پر می‌کنند و لبهٔ بیرونی‌شان بر مرز آن می‌نشیند.')}</p>
+			<p>{t('Smaller and smaller tiles fill any region, and their outer edge settles on its boundary.', 'کاشی‌ها را ریز و ریزتر کنید: هر ناحیه‌ای پر می‌شود و لبهٔ بیرونیِ کاشی‌ها روی مرزِ ناحیه می‌نشیند.')}</p>
 		{/if}
 	</div>
 	<Controls>

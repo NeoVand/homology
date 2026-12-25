@@ -13,14 +13,14 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'integral',
 		term: 'Integral',
-		def: 'An accumulated total: \\(\\int_a^b f(x)\\,dx\\) is the limit of the sums \\(\\sum f(x_i)\\,\\Delta x\\) over finer and finer subdivisions of \\([a,b]\\) — the signed area under the graph.',
+		def: 'An accumulated total: \\(\\int_a^b f(x)\\,dx\\) is the limit of the sums \\(\\sum f(x_i)\\,\\Delta x\\) over finer and finer subdivisions of \\([a,b]\\). In a picture it is the signed area under the graph.',
 		chapter,
 		anchor: 'totals'
 	},
 	{
 		key: 'fundamental-theorem-of-calculus',
 		term: 'Fundamental theorem of calculus',
-		def: '\\(\\int_a^b F\'(x)\\,dx = F(b) - F(a)\\): adding up the small changes of \\(F\\) over an interval leaves only its values at the two boundary points.',
+		def: '\\(\\int_a^b F\'(x)\\,dx = F(b) - F(a)\\): add up the small changes of \\(F\\) over an interval, and only its values at the two boundary points are left.',
 		chapter,
 		anchor: 'thm-ftc',
 		see: ['stokes-theorem']
@@ -71,7 +71,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'greens-theorem',
 		term: 'Green’s theorem',
-		def: 'For a region \\(R\\) in the plane with counterclockwise boundary, \\(\\oint_{\\partial R} P\\,dx + Q\\,dy = \\iint_R (\\partial Q/\\partial x - \\partial P/\\partial y)\\,dA\\): circulation around the edge equals total curl inside.',
+		def: 'For a region \\(R\\) in the plane with anticlockwise boundary, \\(\\oint_{\\partial R} P\\,dx + Q\\,dy = \\iint_R (\\partial Q/\\partial x - \\partial P/\\partial y)\\,dA\\): circulation around the edge equals total curl inside.',
 		chapter,
 		anchor: 'thm-green',
 		see: ['stokes-theorem']
@@ -87,7 +87,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'one-form',
 		term: 'Differential 1-form',
-		def: 'A covector at every point, varying smoothly: \\(\\omega = P\\,dx + Q\\,dy\\). It eats a small step and returns a number, so it can be integrated along oriented curves.',
+		def: 'A covector at every point, varying smoothly: \\(\\omega = P\\,dx + Q\\,dy\\). It takes a small step and returns a number, so it can be integrated along oriented curves.',
 		chapter,
 		anchor: 'def-one-form',
 		see: ['covector', 'k-form']
@@ -110,7 +110,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'exterior-derivative',
 		term: 'Exterior derivative',
-		def: 'The operator \\(d\\colon \\Omega^k \\to \\Omega^{k+1}\\) with \\(d(f\\,dx_I) = df\\wedge dx_I\\), where \\(dx_I\\) is any wedge of basic forms \\(dx_i\\). In \\(\\R^3\\) it is the gradient, curl and divergence; pictorially it marks where the sheets of a form end.',
+		def: 'The operator \\(d\\colon \\Omega^k \\to \\Omega^{k+1}\\) with \\(d(f\\,dx_I) = df\\wedge dx_I\\), where \\(dx_I\\) is any wedge of basic forms \\(dx_i\\). In \\(\\R^3\\) it is the gradient, the curl and the divergence in one. In pictures it marks where the sheets of a form end.',
 		chapter,
 		anchor: 'def-d',
 		see: ['d-squared-zero']
@@ -118,7 +118,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'd-squared-zero',
 		term: 'd∘d = 0',
-		def: 'Applying the exterior derivative twice always gives zero. It packages \\(\\operatorname{curl}\\operatorname{grad} = 0\\) and \\(\\operatorname{div}\\operatorname{curl} = 0\\), and mirrors \\(\\partial\\circ\\partial = 0\\) for chains.',
+		def: 'Apply the exterior derivative twice, and the result is always zero. This contains both \\(\\operatorname{curl}\\operatorname{grad} = 0\\) and \\(\\operatorname{div}\\operatorname{curl} = 0\\), and it is the mirror image of \\(\\partial\\circ\\partial = 0\\) for chains.',
 		chapter,
 		anchor: 'thm-dd',
 		see: ['exterior-derivative']
@@ -126,7 +126,7 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'boundary-orientation',
 		term: 'Boundary orientation',
-		def: 'The orientation a boundary inherits from the region it bounds: “outward first”. In the plane the boundary is walked with the region on the left, so the outer edge goes counterclockwise.',
+		def: 'The orientation a boundary inherits from the region it bounds: “outward first”. In the plane the boundary is walked with the region on the left, so the outer edge goes anticlockwise.',
 		chapter,
 		anchor: 'thm-stokes'
 	},
@@ -141,14 +141,14 @@ export const entries: GlossaryEntry[] = [
 	{
 		key: 'signed-area',
 		term: 'Signed area',
-		def: 'The area of the parallelogram spanned by \\(\\mathbf u\\) and \\(\\mathbf v\\), with a plus sign if \\(\\mathbf v\\) is counterclockwise from \\(\\mathbf u\\) and a minus sign if it is clockwise: the determinant \\(u_1v_2 - u_2v_1\\).',
+		def: 'The area of the parallelogram spanned by \\(\\mathbf u\\) and \\(\\mathbf v\\), with a plus sign if \\(\\mathbf v\\) is anticlockwise from \\(\\mathbf u\\) and a minus sign if it is clockwise: the determinant \\(u_1v_2 - u_2v_1\\).',
 		chapter,
 		anchor: 'oriented-area'
 	},
 	{
 		key: 'level-set',
 		term: 'Level set',
-		def: 'The set of points where a function takes one fixed value, such as a contour line on a map. The level sets \\(f = k\\varepsilon\\) form the stack of sheets that pictures the 1-form \\(df\\).',
+		def: 'The set of points where a function takes one fixed value, such as a contour line on a map. The level sets \\(f = k\\varepsilon\\), for whole numbers \\(k\\), are the stack of sheets with which we draw the 1-form \\(df\\).',
 		chapter,
 		anchor: 'fields-of-covectors'
 	}

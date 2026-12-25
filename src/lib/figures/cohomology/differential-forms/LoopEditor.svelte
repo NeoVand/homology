@@ -133,7 +133,7 @@
 		transform="translate({ctr[0]} {ctr[1]})"
 		role="slider"
 		tabindex="0"
-		aria-label={t('Move the whole loop (arrow keys)', 'جابه‌جا کردن کل طوقه (کلیدهای جهت)')}
+		aria-label={t('Move the whole loop (arrow keys)', 'جابه‌جا کردن کلِ حلقه (با کلیدهای جهت)')}
 		aria-valuenow={0}
 		onpointerdown={(e) => down(e, -1)}
 		onpointermove={(e) => move(e, -1)}
@@ -151,7 +151,7 @@
 			transform="translate({q[0]} {q[1]})"
 			role="slider"
 			tabindex="0"
-			aria-label={t(`Loop control point ${i + 1} (arrow keys move it)`, `دستگیرهٔ ${num(i + 1)} طوقه (با کلیدهای جهت جابه‌جا می‌شود)`)}
+			aria-label={t(`Loop control point ${i + 1} (arrow keys move it)`, `دستگیرهٔ شمارهٔ ${num(i + 1)} حلقه (با کلیدهای جهت جابه‌جا می‌شود)`)}
 			aria-valuenow={i}
 			onpointerdown={(e) => down(e, i)}
 			onpointermove={(e) => move(e, i)}

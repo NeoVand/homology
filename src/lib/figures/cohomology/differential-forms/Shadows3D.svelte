@@ -3,7 +3,7 @@
 	// hangs in the corner of a room; its shadows on the floor and the two walls
 	// have signed areas dx∧dy, dy∧dz, dz∧dx of the pair (u, v). Seen from inside
 	// the room, a shadow is positive (gold) when the turn from u's shadow to v's
-	// is counterclockwise, negative (rose) when it is clockwise.
+	// is anticlockwise, negative (rose) when it is clockwise.
 	import { both } from '$lib/theme';
 	import { color } from '$lib/three/materials';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
@@ -169,13 +169,13 @@
 		controls={{ minPolarAngle: 0.35, maxPolarAngle: 1.5 }}
 		label={t(
 			'A parallelogram spanned by arrows u and v, hanging in the corner of a room, with its shadows on the floor and on two walls. Positive shadows are gold, negative ones rose.',
-			'متوازی‌الاضلاعی که پیکان‌های u و v می‌سازند، آویزان در کنج یک اتاق، با سایه‌هایش روی کف و دو دیوار. سایه‌های مثبت طلایی‌اند و سایه‌های منفی صورتی.'
+			'متوازی‌الاضلاعی با ضلع‌های u و v که در کنجِ اتاق آویزان است، و سایه‌هایش روی کف و دو دیوار. سایه‌های مثبت طلایی و سایه‌های منفی صورتی‌اند.'
 		)}
 	/>
 	<Controls>
 		<div class="sl"><Slider bind:value={tilt} min={0} max={180} step={1} label={t('Tilt', 'کج کردن')} format={(v) => `${num(v)}°`} /></div>
 		<div class="sl"><Slider bind:value={turn} min={0} max={360} step={1} label={t('Turn', 'چرخاندن')} format={(v) => `${num(v)}°`} /></div>
-		<Button variant="subtle" onclick={() => (swap = !swap)}>{t('Swap u and v', 'جابه‌جا کردن u و v')}</Button>
+		<Button variant="subtle" onclick={() => (swap = !swap)}>{t('Swap u and v', 'عوض کردن جای u و v')}</Button>
 		<Button variant="subtle" onclick={() => ((tilt = 0), (turn = 0))}>{t('Lay it flat', 'خواباندن روی کف')}</Button>
 	</Controls>
 	<div class="readout">
@@ -186,7 +186,7 @@
 			</div>
 		{/each}
 		<div class="sum">
-			<span class="cap ui">{t('the three squares add up to the square of the piece’s own area', 'جمعِ سه مربع، مربعِ مساحت خودِ تکه است')}</span>
+			<span class="cap ui">{t('the three squares add up to the square of the piece’s own area', 'جمعِ این سه مربع با مربعِ مساحتِ خودِ تکه برابر است')}</span>
 			<TeX tex={`${[2, 0, 1].map((k) => `${areas[k] < -0.005 ? `(${f(areas[k])})` : f(areas[k])}^2`).join(' + ')} \\approx ${AREA}^2`} />
 		</div>
 	</div>

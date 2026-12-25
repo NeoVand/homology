@@ -35,7 +35,7 @@
 		particles = true,
 		particleOptions = {},
 		brightness = 1,
-		label = t('An animated picture of a vector field', 'تصویر متحرکی از یک میدان برداری'),
+		label = t('An animated picture of a vector field', 'تصویرِ متحرکِ یک میدان برداری'),
 		fg
 	}: {
 		preset: FieldPreset;

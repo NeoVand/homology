@@ -70,7 +70,7 @@ const frag = /* glsl */ `
 		vec3 base;
 		if (uOverlay == 1) {
 			float c = tanh(curlF(p) * 0.8);
-			vec3 pos = vec3(0.95, 0.45, 0.66);   // rose: counterclockwise
+			vec3 pos = vec3(0.95, 0.45, 0.66);   // rose: anticlockwise
 			vec3 neg = vec3(0.30, 0.82, 0.80);   // teal: clockwise
 			base = mix(vec3(0.36, 0.40, 0.58), c > 0.0 ? pos : neg, clamp(abs(c) * 1.15, 0.0, 1.0));
 		} else if (uOverlay == 2) {

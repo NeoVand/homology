@@ -102,7 +102,7 @@
 <svelte:window bind:innerWidth />
 
 <div class="explorer" bind:this={root}>
-	<FieldView {preset} {overlay} {height} label={t('An animated vector field: glowing particles flow along the arrows of the chosen field.', 'میدان برداریِ زنده‌ای که ذره‌های درخشان در راستای پیکان‌هایش جاری‌اند.')}>
+	<FieldView {preset} {overlay} {height} label={t('An animated vector field: glowing particles flow along the arrows of the chosen field.', 'میدان برداریِ زنده: ذره‌های درخشان در جهتِ پیکان‌های میدانی که انتخاب کرده‌اید راه می‌روند.')}>
 		{#snippet fg(v)}
 			{@const c = v.toPx(probe)}
 			{@const R = 22}
@@ -127,7 +127,7 @@
 					transform="translate({c[0]} {c[1]})"
 					role="slider"
 					tabindex="0"
-					aria-label={t('Paddle wheel; the arrow keys move it', 'چرخ پره‌دار؛ کلیدهای جهت جابه‌جایش می‌کنند')}
+					aria-label={t('Paddle wheel; the arrow keys move it', 'چرخ پره‌دار: با کلیدهای جهت جابه‌جا می‌شود')}
 					aria-valuenow={curl}
 					onpointerdown={down}
 					onpointermove={(e) => move(e, v)}
@@ -150,21 +150,21 @@
 	</FieldView>
 	<div class="legend ui">
 		{#if overlay === 1}
-			<span><i class="rose"></i>{t('counterclockwise swirl', 'چرخش پادساعتگرد')} <TeX tex={String.raw`(\operatorname{curl} > 0)`} /></span>
+			<span><i class="rose"></i>{t('anticlockwise swirl', 'چرخش پادساعتگرد')} <TeX tex={String.raw`(\operatorname{curl} > 0)`} /></span>
 			<span><i class="teal"></i>{t('clockwise swirl', 'چرخش ساعتگرد')} <TeX tex={String.raw`(\operatorname{curl} < 0)`} /></span>
 		{:else if overlay === 2}
-			<span><i class="gold"></i>{t('spreading out', 'واگرا')} <TeX tex={String.raw`(\operatorname{div} > 0)`} /></span>
-			<span><i class="blue"></i>{t('converging', 'همگرا')} <TeX tex={String.raw`(\operatorname{div} < 0)`} /></span>
+			<span><i class="gold"></i>{t('spreading out', 'پخش می‌شود')} <TeX tex={String.raw`(\operatorname{div} > 0)`} /></span>
+			<span><i class="blue"></i>{t('coming together', 'جمع می‌شود')} <TeX tex={String.raw`(\operatorname{div} < 0)`} /></span>
 		{:else if overlay === 3}
 			{#if preset.potential}
-				<span><i class="teal"></i>{#if isFa()}خط‌های ترازِ پتانسیلی مانند \(f\) با \(\nabla f = \mathbf F\){:else}level lines of a potential \(f\) with \(\nabla f = \mathbf F\){/if}</span>
+				<span><i class="teal"></i>{#if isFa()}خط‌های ترازِ پتانسیلِ \(f\)، یعنی تابعی با \(\nabla f = \mathbf F\){:else}contour lines of a potential \(f\), a function with \(\nabla f = \mathbf F\){/if}</span>
 			{:else if key === 'vortex'}
-				<span><i class="teal"></i>{#if isFa()}خط‌های ترازِ زاویهٔ \(\theta\)، پتانسیلی که فقط به‌طور موضعی وجود دارد{:else}level lines of the angle \(\theta\), a potential that exists only locally{/if}</span>
+				<span><i class="teal"></i>{#if isFa()}خط‌های ترازِ زاویهٔ \(\theta\)، که در هر تکهٔ کوچک پتانسیل است ولی در کلِ صفحه نه{:else}contour lines of the angle \(\theta\): a potential on small patches, but not on the whole plane{/if}</span>
 			{:else}
-				<span>{t('This field has no potential: it swirls.', 'این میدان پتانسیل ندارد: می‌چرخد.')}</span>
+				<span>{t('This field has no potential: it swirls.', 'این میدان پتانسیل ندارد، چون می‌چرخد.')}</span>
 			{/if}
 		{:else}
-			<span><i class="slow"></i>{t('slow', 'کند')}</span>
+			<span><i class="slow"></i>{t('slow', 'آهسته')}</span>
 			<span><i class="fast"></i>{t('fast', 'تند')}</span>
 		{/if}
 	</div>
@@ -172,7 +172,7 @@
 		<Segmented bind:value={key} label={t('Field', 'میدان')} options={order.map((k) => ({ value: k, label: fields[k].label }))} />
 		<Segmented
 			bind:value={overlay}
-			label={t('Colour by', 'رنگ بر پایهٔ')}
+			label={t('Colour by', 'رنگ از روی')}
 			options={[
 				{ value: 0, label: t('Speed', 'تندی') },
 				{ value: 1, label: t('Curl', 'کرل') },
@@ -192,7 +192,7 @@
 			</div>
 		</div>
 		<div class="col probe-read">
-			<div class="lbl">{t('Paddle wheel at', 'چرخ پره‌دار در')} <TeX tex={v2tex(probe)} /></div>
+			<div class="lbl">{t('Paddle wheel at', 'چرخ پره‌دار در نقطهٔ')} <TeX tex={v2tex(probe)} /></div>
 			<div><TeX tex={String.raw`\mathbf F = ${v2tex(F)}`} /></div>
 			<div><TeX tex={String.raw`\operatorname{curl} = ${fmt(curl, 2)}, \quad \operatorname{div} = ${fmt(div, 2)}`} /></div>
 		</div>

@@ -102,7 +102,7 @@
 </script>
 
 <div class="sheets" bind:clientWidth={width}>
-	<Svg bind:svg viewBox="0 0 {W} {H}" maxHeight={570} label={t('Level lines of a function, and a path crossing them.', 'خط‌های تراز یک تابع، و مسیری که از آن‌ها می‌گذرد.')}>
+	<Svg bind:svg viewBox="0 0 {W} {H}" maxHeight={570} label={t('Level lines of a function, and a path crossing them.', 'خط‌های ترازِ یک تابع و مسیری که آن‌ها را قطع می‌کند.')}>
 		<g class="levels">
 			{#each levels as l, i (i)}
 				<path d={levelD(l)} />
@@ -151,11 +151,11 @@
 	</Controls>
 	<div class="readout">
 		<div class="cell">
-			<span class="cap ui">{t('The form and its function', 'فرم و تابعِ آن')}</span>
+			<span class="cap ui">{t('The form and its function', 'فرم و تابعش')}</span>
 			<TeX tex={String.raw`\omega = ${P.omegaTeX} = d\big(${P.fTeX}\big)`} />
 		</div>
 		<div class="cell">
-			<span class="cap ui">{t('Sheets crossed', 'ورقه‌هایی که مسیر از آن‌ها می‌گذرد')}</span>
+			<span class="cap ui">{t('Sheets crossed', 'ورقه‌هایی که مسیر از آن‌ها رد می‌شود')}</span>
 			<span class="counts">
 				<span class="p">{t(`${c.pos} forward`, `${num(c.pos)} رو به جلو`)}</span> · <span class="m">{t(`${c.neg} backward`, `${num(c.neg)} رو به عقب`)}</span> ·
 				{t('net', 'خالص')} <b>{num(c.net)}</b>

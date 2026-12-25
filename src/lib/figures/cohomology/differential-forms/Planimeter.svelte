@@ -84,7 +84,7 @@
 		maxHeight={570}
 		label={t(
 			'A planimeter seen from above: a bar turns about a pivot, a second arm is hinged to it, its far end follows the outline of a region, and a small wheel on that arm rolls as it moves sideways.',
-			'پلانی‌متری که از بالا دیده می‌شود: میله‌ای دور یک میخ می‌چرخد، بازوی دومی به آن لولا شده، سرِ آزاد این بازو مرز ناحیه‌ای را دنبال می‌کند، و چرخ کوچکی روی همان بازو با حرکت پهلویی‌اش می‌چرخد.'
+			'پلانی‌متر از بالا: میله‌ای دور یک میخ می‌چرخد و بازوی دوم به آن لولا شده است. نوکِ بازوی دوم مرزِ ناحیه را دنبال می‌کند، و هر وقت این بازو به پهلو برود چرخ کوچکِ رویش می‌غلتد.'
 		)}
 	>
 		<defs>
@@ -136,7 +136,7 @@
 			<line x1={-7 * Math.sin(needle)} y1={7 * Math.cos(needle)} x2={24 * Math.sin(needle)} y2={-24 * Math.cos(needle)} class="needle" />
 			<circle r="3" class="hub" />
 		</g>
-		<text x={dial[0] + 46} y={dial[1] + 5} class="dlabel" class:big={narrow}>{t('the wheel’s dial', 'عقربهٔ چرخ')}</text>
+		<text x={dial[0] + 46} y={dial[1] + 5} class="dlabel" class:big={narrow}>{t('the wheel’s dial', 'شمارندهٔ چرخ')}</text>
 	</Svg>
 	<Controls>
 		<Segmented
@@ -145,15 +145,15 @@
 			label={t('The region', 'ناحیه')}
 			options={[
 				{ value: 'field', label: t('A field', 'یک زمین') },
-				{ value: 'square', label: t('A 3 × 3 square', 'مربع ۳ در ۳') },
+				{ value: 'square', label: t('A 3 × 3 square', 'مربعِ ۳ در ۳') },
 				{ value: 'bay', label: t('A bay', 'یک خلیج') }
 			]}
 		/>
-		<Timeline bind:value={s} duration={9} label={t('Tracing the outline once', 'یک بار پیمودن مرز')} />
+		<Timeline bind:value={s} duration={9} label={t('Tracing the outline once', 'یک دور رفتن روی مرز')} />
 	</Controls>
 	<div class="readout">
 		<div>
-			<span class="cap ui gold">{t('Roll of the wheel × length of its arm', 'غلتش چرخ × طول بازویش')}</span>
+			<span class="cap ui gold">{t('Roll of the wheel × length of its arm', 'غلتیدنِ چرخ × طول بازویش')}</span>
 			<TeX tex={`${fmtTeX(roll, 2)}${cm} \\times ${link.L}${cm} \\approx ${fmtTeX(roll * link.L, 2)}${cm}^2`} />
 		</div>
 		<div>
@@ -162,11 +162,11 @@
 		</div>
 		<p class="note">
 			{#if done}
-				{t('Once round, and the two numbers agree. The pointer never went inside.', 'یک دور کامل شد و دو عدد برابرند. نوک دستگاه هیچ‌وقت به درون ناحیه نرفت.')}
+				{t('Once round, and the two numbers agree. The pointer never went inside.', 'یک دور تمام شد و دو عدد با هم برابرند. نوک دستگاه یک بار هم پا به داخل نگذاشت.')}
 			{:else if at === 0}
-				{t('Send the pointer once round the outline, back to where it starts.', 'نوک دستگاه را یک دور روی مرز بفرستید تا به جای نخست برگردد.')}
+				{t('Send the pointer once round the outline, back to where it starts.', 'نوک دستگاه را یک دور کامل روی مرز ببرید تا به جای اولش برگردد.')}
 			{:else}
-				{t('Part-way round, the product means nothing yet: it becomes the area when the outline closes.', 'در میانهٔ راه این حاصل‌ضرب هنوز معنایی ندارد؛ وقتی مرز بسته شود همان مساحت است.')}
+				{t('Part-way round, the product means nothing yet: it becomes the area when the outline closes.', 'وسط راه این حاصل‌ضرب هنوز معنایی ندارد. دور که کامل شود، همان مساحت است.')}
 			{/if}
 		</p>
 	</div>

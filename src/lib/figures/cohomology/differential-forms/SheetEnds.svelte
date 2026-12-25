@@ -120,7 +120,7 @@
 		const l = 13; // half an arrow
 		const s = 6;
 		const o = 12; // outside the rectangle, clear of the crossing marks
-		// counterclockwise on screen: bottom → right, right ↑, top ←, left ↓
+		// anticlockwise on screen: bottom → right, right ↑, top ←, left ↓
 		return [
 			`M ${mx - l} ${y1 + o} H ${mx + l} m ${-s} ${-s} l ${s} ${s} l ${-s} ${s}`,
 			`M ${x1 + o} ${my + l} V ${my - l} m ${-s} ${s} l ${s} ${-s} l ${s} ${s}`,
@@ -133,7 +133,7 @@
 </script>
 
 <div class="ends">
-	<Svg bind:svg viewBox="0 0 {W} {H}" maxHeight={570} label={t('A 1-form drawn as curves, with dots where curves begin, and a movable rectangle.', 'یک ۱-فرم که با خم‌ها کشیده شده است، با نقطه‌هایی در آغاز خم‌ها، و مستطیلی که جابه‌جا می‌شود.')}>
+	<Svg bind:svg viewBox="0 0 {W} {H}" maxHeight={570} label={t('A 1-form drawn as curves, with dots where curves begin or end, and a movable rectangle.', 'یک ۱-فرم که با منحنی‌ها کشیده شده، نقطه‌هایی در جاهایی که منحنی‌ها شروع یا تمام می‌شوند، و مستطیلی که جابه‌جا می‌شود.')}>
 		<defs>
 			<clipPath id="ends-clip"><rect x="0" y="0" width={W} height={H} /></clipPath>
 		</defs>
@@ -208,14 +208,14 @@
 			<TeX tex={P.dTeX} />
 		</div>
 		<div class="counts ui">
-			<div><span class="lbl">{t('Net sheets piercing the boundary', 'شمار خالص ورقه‌هایی که از مرز می‌گذرند')}</span><b class="gold">{signed(nP)}</b></div>
-			<div><span class="lbl">{t('Sheet-ends (dots) inside', 'سرِ ورقه‌ها (نقطه‌ها) در درون')}</span><b class="gold">{signed(nE)}</b></div>
+			<div><span class="lbl">{t('Net sheets crossing the boundary', 'تعداد خالصِ ورقه‌هایی که از مرز رد می‌شوند')}</span><b class="gold">{signed(nP)}</b></div>
+			<div><span class="lbl">{t('Sheet-ends (dots) inside', 'سرِ ورقه‌ها (نقطه‌ها) در داخل')}</span><b class="gold">{signed(nE)}</b></div>
 		</div>
 		<p class="note">
 			{#if holeInside}
 				{t(
 					'The rectangle surrounds the missing origin, so it is not a region of the punctured plane: its boundary crosses all the rays in the same direction, although none of them ends inside. Stokes’ theorem does not apply here.',
-					'مستطیل مبدأ را، که نیست، در میان گرفته است و دیگر ناحیه‌ای از صفحهٔ سوراخ‌دار نیست: مرزش از همهٔ پرتوها در یک جهت می‌گذرد، با آنکه هیچ‌کدام درون آن پایان نمی‌یابد. قضیهٔ استوکس اینجا به کار نمی‌آید.'
+					'مبدأ از صفحه برداشته شده و حالا وسطِ مستطیل افتاده است، پس این مستطیل دیگر ناحیه‌ای از صفحهٔ سوراخ‌دار نیست. مرزش همهٔ پرتوها را در یک جهت قطع می‌کند، با اینکه هیچ‌کدام داخل آن تمام نمی‌شود. قضیهٔ استوکس اینجا به کار نمی‌آید.'
 				)}
 			{:else}
 				{@html renderMathInText(P.note)}
