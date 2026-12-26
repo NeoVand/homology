@@ -147,14 +147,14 @@
 		// ── glowing tubes we can bend in place (the knot and the circles move every frame of a step) ──
 		interface Tube {
 			group: InstanceType<typeof THREE.Group>;
-			set(pts: Float32Array): void;
+			set(pts: Float32Array, width?: Float32Array): void;
 			fade(x: number): void;
 		}
 		// (a knot also stops short on either side of each strand that passes over it)
 		const gaps = knotGaps(ctx);
 		// (and pulses of light drifting along a tube show which way it runs: `flow` of them)
 		function tube(count: number, radius: number, color: string, o: { haloScale?: number; order?: number; gaps?: boolean; flow?: number } = {}): Tube {
-			const RAD = 10;
+			const RAD = 16;
 			const make = () => {
 				const g = new THREE.BufferGeometry();
 				const nv = (count + 1) * (RAD + 1);
@@ -192,12 +192,13 @@
 			// scratch frames, reused
 			const Tn = new Float32Array(count * 3);
 			const Nn = new Float32Array(count * 3);
-			function fill(g: BufferGeometry, pts: Float32Array, r: number) {
+			function fill(g: BufferGeometry, pts: Float32Array, thick: number, width?: Float32Array) {
 				const P = g.attributes.position.array as Float32Array;
 				const Nr = g.attributes.normal.array as Float32Array;
 				for (let i = 0; i <= count; i++) {
 					const k = i % count;
 					const t = 3 * k;
+					const r = thick * (width?.[k] ?? 1);
 					const nx = Nn[t];
 					const ny = Nn[t + 1];
 					const nz = Nn[t + 2];
@@ -226,7 +227,7 @@
 			}
 			return {
 				group,
-				set(pts) {
+				set(pts, width) {
 					if (o.gaps) {
 						let L = 0;
 						for (let i = 0; i < count; i++) {
@@ -283,8 +284,8 @@
 						Nn[t + 1] = y * cs + (Tn[t + 2] * x - Tn[t] * z) * sn;
 						Nn[t + 2] = z * cs + (Tn[t] * y - Tn[t + 1] * x) * sn;
 					}
-					fill(core, pts, radius);
-					fill(halo, pts, radius * (o.haloScale ?? 2.4));
+					fill(core, pts, radius, width);
+					fill(halo, pts, radius * (o.haloScale ?? 2.4), width);
 				},
 				fade(x) {
 					mCore.uniforms.uOpacity.value = x;
@@ -297,6 +298,7 @@
 		// ── everything for the current knot ──
 		let B: ClosedBraid;
 		let knotPts: Float32Array;
+		let knotWidth: Float32Array;
 		let knotTube: Tube;
 		let circleTubes: Tube[] = [];
 		let circlePts: Float32Array;
@@ -371,6 +373,7 @@
 			// the knot: its point count never changes with λ
 			const first = knotAt(B, 0)[0];
 			knotPts = new Float32Array(first.length * 3);
+			knotWidth = new Float32Array(first.length);
 			// pulses drifting along the knot and the circles show the orientation: every strand runs the same
 			// way (counterclockwise seen from above) round the axis
 			knotTube = tube(first.length, 0.052, 'gold', { gaps: true, flow: 3 * n });
@@ -404,8 +407,16 @@
 			root.scale.setScalar(scale);
 			// the knot
 			const K = knotAt(B, st.lambda)[0];
-			K.forEach((p, i) => put(knotPts, 3 * i, p[0], p[1], p[2]));
-			knotTube.set(knotPts);
+			// where a Seifert circle sheathes it, the knot tapers away inside, so that it leaves the
+			// sheath with a clean round edge instead of a ragged one
+			const slots = Array.from({ length: n }, (_, k) => slotAt(B, k, st.lambda));
+			K.forEach((p, i) => {
+				put(knotPts, 3 * i, p[0], p[1], p[2]);
+				const d = Math.min(...slots.map(([r, z]) => Math.hypot(Math.hypot(p[0], p[1]) - r, p[2] - z)));
+				const x = Math.min(1, d / 0.07);
+				knotWidth[i] = 1 - 0.8 * st.circles * (1 - x * x * (3 - 2 * x));
+			});
+			knotTube.set(knotPts, knotWidth);
 			knotTube.fade(st.knot);
 			// the circles
 			for (let k = 0; k < n; k++) {
