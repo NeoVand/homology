@@ -90,7 +90,7 @@
 		{
 			ok: false,
 			title: ['A corner on an edge', 'گوشه‌ای روی یک یال'],
-			why: ['Rule 2 fails: they meet in a point that is a vertex of one but not of the other.', 'قاعدهٔ ۲ برقرار نیست: نقطهٔ مشترکشان رأسِ یکی هست ولی رأسِ دیگری نیست.'],
+			why: ['Rule 2 fails: they meet in a point that is a vertex of one but not of the other.', 'قاعدهٔ ۲ برقرار نیست: نقطهٔ مشترکشان فقط رأسِ یکی از دو مثلث است.'],
 			tris: [
 				[
 					[20, 130],

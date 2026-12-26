@@ -193,7 +193,7 @@
 			{/each}
 			{@render arrow()}
 		</Svg>
-		{#if side}{@render words(t('A sphere', 'کره'), t('3 vertices, 3 edges, and 2 triangles with the same three corners', '۳ رأس، ۳ یال و ۲ مثلث با همان سه گوشه'))}{/if}
+		{#if side}{@render words(t('A sphere', 'کره'), t('3 vertices, 3 edges, and 2 triangles with the same three corners', '۳ رأس، ۳ یال، ۲ مثلث با سه گوشهٔ مشترک'))}{/if}
 	</div>
 	<div class="cell three">
 		<Svg viewBox={box} maxHeight={200} label={t('A square with opposite sides glued, cut by one diagonal into two triangles, and the torus it gives with the three edges on it; all four corners are one vertex', 'مربعی که ضلع‌های روبه‌رویش به هم چسبیده‌اند و یک قطر آن را دو مثلث کرده، و چنبره‌ای که از آن درمی‌آید، با سه یال رویش؛ هر چهار گوشه یک رأس‌اند')}>
@@ -221,7 +221,7 @@
 	</div>
 	{#if !side}
 		{@render words(t('A circle', 'دایره'), t('1 vertex, 1 edge', '۱ رأس، ۱ یال'))}
-		{@render words(t('A sphere', 'کره'), t('3 vertices, 3 edges, and 2 triangles with the same three corners', '۳ رأس، ۳ یال و ۲ مثلث با همان سه گوشه'))}
+		{@render words(t('A sphere', 'کره'), t('3 vertices, 3 edges, and 2 triangles with the same three corners', '۳ رأس، ۳ یال، ۲ مثلث با سه گوشهٔ مشترک'))}
 		{@render words(t('A torus', 'چنبره'), t('1 vertex, 3 edges, 2 triangles', '۱ رأس، ۳ یال، ۲ مثلث'))}
 	{/if}
 </div>

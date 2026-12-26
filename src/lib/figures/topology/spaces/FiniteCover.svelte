@@ -120,7 +120,7 @@
 		<p class="read" aria-live="polite">
 			{#if isFa()}
 				{#if !closed}
-					<strong class="rose">باز هم جا می‌ماند.</strong> وصله‌های <TeX tex={'U_2'} /> تا <TeX tex={`U_{${N}}`} /> روی هم فقط <TeX tex={`(\\tfrac1{${N}},1)`} /> را می‌پوشانند؛
+					<strong class="rose">همیشه چیزی جا می‌ماند.</strong> وصله‌های <TeX tex={'U_2'} /> تا <TeX tex={`U_{${N}}`} /> روی هم فقط <TeX tex={`(\\tfrac1{${N}},1)`} /> را می‌پوشانند؛
 					<TeX tex={`(0,\\tfrac1{${N}}]`} /> بیرون می‌ماند.
 				{:else if covered}
 					<strong class="ok">همه‌جا پوشیده شد.</strong> وصلهٔ کنارِ صفر از <TeX tex={`\\tfrac1{${N}}`} /> رد شده، پس همین سه وصله بس است: <TeX tex={`[0,\\,${eps.toFixed(2)})`} />،

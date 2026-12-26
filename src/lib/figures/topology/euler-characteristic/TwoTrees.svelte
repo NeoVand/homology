@@ -164,7 +164,7 @@
 				{#if isFa()}
 					این یال یک <span class="gold">حلقهٔ طلایی</span> می‌بندد. حلقه مثل حصار است: {fenced.size === 1
 						? 'وجهی که داخلش مانده'
-						: `${num(fenced.size)} وجهی که داخلش مانده‌اند`} دیگر به بیرون راه ندارد و درختِ بنفش دو تکه شده است. روی هر یالِ حلقه که بزنید برداشته می‌شود و هر دو دوباره درخت می‌شوند.
+						: `${num(fenced.size)} وجهی که داخلش مانده`} دیگر به بیرون راه ندارد و درختِ بنفش دو تکه شده است. روی هر یالِ حلقه که بزنید برداشته می‌شود و هر دو دوباره درخت می‌شوند.
 				{:else}
 					This edge closes a <span class="gold">gold loop</span>. The loop is a fence: {fenced.size === 1 ? 'the face' : `the ${fenced.size} faces`} inside {fenced.size === 1
 						? 'is'

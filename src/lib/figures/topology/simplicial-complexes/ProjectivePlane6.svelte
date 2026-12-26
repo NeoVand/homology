@@ -182,7 +182,7 @@
 	</div>
 	<p class="note" aria-live="polite">
 		{#if triangle !== null}
-			{t('One triangle of the projective plane, and the two opposite triangles of the icosahedron that become it:', 'یک مثلث از صفحهٔ تصویری، و دو مثلثِ روبه‌روی بیست‌وجهی که با چسباندن همین یک مثلث شده‌اند:')}
+			{t('One triangle of the projective plane, and the two opposite triangles of the icosahedron that become it:', 'این مثلثِ صفحهٔ تصویری در بیست‌وجهی دو مثلثِ روبه‌روی هم است که با چسباندن یکی شده‌اند:')}
 			<TeX tex={`\\{${[...pic.labelTriangles[triangle]].sort((a, b) => a - b).join(', ')}\\}`} />
 		{:else if vertex === null}
 			{t('Tap a vertex or a triangle.', 'روی یک رأس یا یک مثلث بزنید.')}

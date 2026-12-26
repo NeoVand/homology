@@ -288,8 +288,8 @@
 			{/if}
 		{:else if isFa()}
 			در فریمِ <b class="nums">{isolateMath(`t = ${t.toFixed(2)}`)}</b> مسافر روی <span class="a">α</span> راه می‌افتد، {t < 0.995
-				? `بعد از ${num(Math.round((1 - t) * 100))}٪ از راه دور می‌زند`
-				: 'همان اول دور می‌زند'} و از همان راه برمی‌گردد. در <span class="nums">{isolateMath('t = 1')}</span> اصلاً از <span class="nums">{isolateMath('x₀')}</span> تکان نمی‌خورد.
+				? `بعد از ${num(Math.round((1 - t) * 100))}٪ از راه می‌ایستد`
+				: 'همان اول می‌ایستد'} و از همان راه برمی‌گردد. در <span class="nums">{isolateMath('t = 1')}</span> اصلاً از <span class="nums">{isolateMath('x₀')}</span> تکان نمی‌خورد.
 		{:else}
 			In the frame <b class="nums">t = {t.toFixed(2)}</b> the trip runs out along <span class="a">α</span>, turns back {t < 0.995
 				? `after ${Math.round((1 - t) * 100)}% of it`
