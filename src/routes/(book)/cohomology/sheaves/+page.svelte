@@ -558,7 +558,7 @@
 
 <p>
 	Why not cover the circle with just <em>two</em> arcs, \(U\) (the top, a bit more than half) and \(V\) (the bottom)? These two
-	have a record: in <Ref to="homology/persistence" /> they defeated the nerve theorem. Look
+	have a record: in <Ref to="homology/persistence" /> their nerve gave the wrong answer. Look
 	at the overlap: \(U\cap V\) is not one arc but <em>two</em>, one on the right and one on the left. Call them \(W_1\) and
 	\(W_2\). The nerve has only two vertices and one edge, and a segment has no holes; if we trusted it, we would conclude
 	that \(\check H^1 = 0\). Wrong!
@@ -1026,7 +1026,7 @@
 
 <p>
 	You can even see the class in three dimensions. Build the three beams for real, as an open chain, and look at it from
-	one carefully chosen point. The end of the last beam then sits in front of the start of the first, and the gap closes.
+	one carefully chosen point. The end of the last beam then sits in front of the start of the first, and the gap seems to close.
 </p>
 
 <Figure num="4.7.10" title="Possible, from one eye only" hint="Step aside, or drag to look from elsewhere · zoom">

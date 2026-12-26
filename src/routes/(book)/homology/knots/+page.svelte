@@ -669,7 +669,7 @@
 
 <Theorem id="thm-khovanov" label="Theorem (Khovanov)">
 	<p>
-		The groups \(\mathit{Kh}^{i,j}(K)\) do not depend on the diagram, so they are invariants of the knot, called its <Term t="khovanov-homology">Khovanov homology</Term>. For a knot, their graded Euler characteristic is the Jones polynomial:
+		The groups \(\mathit{Kh}^{i,j}(K)\) do not depend on the diagram, so they are invariants of the knot, called its <Term t="khovanov-homology">Khovanov homology</Term>. For a knot, their graded Euler characteristic is the Jones polynomial, up to a change of variable and one extra factor:
 	</p>
 	\[ \sum_{i,j}(-1)^i\,q^{\,j}\,\dim\mathit{Kh}^{i,j}(K) = \bigl(q + q^{-1}\bigr)\,V_K\bigl(q^2\bigr). \]
 </Theorem>
@@ -709,7 +709,7 @@
 <Figure num="3.7.12" title="The arms race of invariants" hint="Choose a famous pair, or any two knots">
 	<ArmsRace />
 	{#snippet caption()}
-		For each pair, the invariants from the simplest to the strongest. Rows where the two knots agree are greyed out; the first row that differs proves the knots different. The trefoil and its mirror image fool everything before the Jones polynomial, and so do the granny and square knots; \(6_1\) and \(9_{46}\) have the same Alexander polynomial but different numbers of colourings; \(10_{132}\) and the mirror image of \(5_1\) have the same Jones polynomial, and only Khovanov homology tells them apart.
+		For each pair, the invariants, roughly from the simplest to the most elaborate. Rows where the two knots agree are greyed out; the first row that differs proves the knots different. The trefoil and its mirror image fool everything before the Jones polynomial, and so do the granny and square knots; \(6_1\) and \(9_{46}\) have the same Alexander polynomial but different numbers of colourings; \(10_{132}\) and the mirror image of \(5_1\) have the same Jones polynomial, and only Khovanov homology tells them apart.
 	{/snippet}
 </Figure>
 

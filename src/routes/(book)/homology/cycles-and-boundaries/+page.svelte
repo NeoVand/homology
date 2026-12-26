@@ -354,7 +354,7 @@
 	{#snippet caption()}
 		A spanning tree (blue) reaches every vertex using \(V - 1 = 7\) edges. Each of the \(5\) edges it leaves out (dashed, numbered) closes up one fundamental
 		cycle; tap one to see it. “Another spanning tree” changes which cycles you get, but never how many. In “Cut edges” mode, delete edges and watch the count
-		\(E - V + c\): cutting an edge that lies on a loop removes a hole; cutting an edge that lies on no loop (a bridge) splits the graph instead.
+		\(E - V + c\), where \(c\) is the number of pieces: cutting an edge that lies on a loop removes a hole; cutting an edge that lies on no loop (a bridge) splits the graph instead.
 	{/snippet}
 </Figure>
 

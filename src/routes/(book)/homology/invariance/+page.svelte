@@ -162,7 +162,7 @@
 		It suffices to check one oriented simplex \(\sigma = [v_0,\dots,v_k]\). If the images \(f(v_i)\) are all different, \(f\) just renames the vertices, and the boundary formula \(\partial\sigma = \sum_i (-1)^i [v_0,\dots,\widehat{v_i},\dots,v_k]\) is renamed with it. The new vertices may no longer be in increasing order, but the formula does not need them to be: swapping two vertices changes the sign of \([v_0,\dots,v_k]\) and of the whole sum on the right alike (the second half of this was <Ref to="homology/chains" hash="exercises">an exercise</Ref>, “The boundary formula respects orientation”), so it holds for the vertices listed in any order.
 	</p>
 	<p>
-		Now suppose two images coincide, \(f(v_i) = f(v_j)\) with \(i \lt j\). Then \(f_\#\sigma = 0\), so we must show \(f_\#(\partial\sigma) = 0\). Every face that keeps both \(v_i\) and \(v_j\) is squashed too, so it goes to \(0\). Only the two faces that drop \(v_i\) or drop \(v_j\) survive. They have the same image vertices, listed in two orders that differ by moving one vertex across \(j-1-i\) others. That move costs \(j-1-i\) swaps, so the images are equal up to the sign \((-1)^{j-1-i}\). Signs multiply by <Ref to="prelude/toolkit" hash="powers-of-minus-one">adding the exponents</Ref>. Together with their boundary signs \((-1)^i\) and \((-1)^j\), the two terms are \((-1)^i(-1)^{j-1-i}\tau + (-1)^j\tau = \bigl((-1)^{j-1} + (-1)^j\bigr)\tau = 0\). (If even more vertices coincide, both of those faces are squashed as well, and everything is \(0\).)
+		Now suppose two images coincide, \(f(v_i) = f(v_j)\) with \(i \lt j\). Then \(f_\#\sigma = 0\), so we must show \(f_\#(\partial\sigma) = 0\). Every face that keeps both \(v_i\) and \(v_j\) is squashed too, so it goes to \(0\). Only the two faces that drop \(v_i\) or drop \(v_j\) survive. They have the same image vertices, listed in two orders that differ by moving one vertex across \(j-1-i\) others. That move costs \(j-1-i\) swaps, so the images are equal up to the sign \((-1)^{j-1-i}\). Call the image of the face that drops \(v_j\) by the name \(\tau\); the other image is \((-1)^{j-1-i}\tau\). Signs multiply by <Ref to="prelude/toolkit" hash="powers-of-minus-one">adding the exponents</Ref>. Together with their boundary signs \((-1)^i\) and \((-1)^j\), the two terms are \((-1)^i(-1)^{j-1-i}\tau + (-1)^j\tau = \bigl((-1)^{j-1} + (-1)^j\bigr)\tau = 0\). (If even more vertices coincide, both of those faces are squashed as well, and everything is \(0\).)
 	</p>
 </Proof>
 
@@ -685,7 +685,7 @@
 </p>
 
 <p>
-	In higher dimensions only the separation survives. An embedded \((n-1)\)-sphere in \(S^n\) splits it into exactly two pieces (the Jordan–Brouwer separation theorem, proved the same way), but the pieces can be strange. In 1924 J. W. Alexander built a wildly tangled “horned sphere” in \(\R^3\) whose outside is not simply connected <Cite k="alexander1924" />: a loop there can be caught on the horns and never pulled free, so the outside looks nothing like the outside of a round ball.
+	In higher dimensions this last fact fails, but the separation survives. An embedded \((n-1)\)-sphere in \(S^n\) splits it into exactly two pieces (the Jordan–Brouwer separation theorem, proved the same way), but the pieces can be strange. In 1924 J. W. Alexander built a wildly tangled “horned sphere” in \(\R^3\) whose outside is not simply connected <Cite k="alexander1924" />: a loop there can be caught on the horns and never pulled free, so the outside looks nothing like the outside of a round ball.
 </p>
 
 <p>

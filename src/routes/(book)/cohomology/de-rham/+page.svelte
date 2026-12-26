@@ -369,7 +369,7 @@
 
 <h3 id="conservative">Conservative forces</h3>
 
-<p>A force field \(\mathbf F\) is <em>conservative</em> if the work it does around every closed path is zero. Then it is a gradient, and physicists write \(\mathbf F = -\nabla U\), minus the gradient of a function \(U\) called the potential energy: the force pushes you downhill. In the language of forms, the work 1-form is exact. Gravity near the ground, with \(U = mgy\), is the classic example. On a region without holes, the Poincaré lemma says that “no curl” already guarantees a potential. On a region with holes it need not.</p>
+<p>A force field \(\mathbf F\) is <em>conservative</em> if the work it does around every closed path is zero. Then it is a gradient, and physicists write \(\mathbf F = -\nabla U\), minus the gradient of a function \(U\) called the potential energy: the force pushes you downhill. In the language of forms, the work 1-form is exact. Gravity near the ground, with \(U = mgy\), is the classic example. On a star-shaped region, such as a ball or the whole of space, the Poincaré lemma says that “no curl” already guarantees a potential. On a region with holes it need not.</p>
 
 <h3 id="ampere">The field around a wire</h3>
 

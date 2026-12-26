@@ -99,7 +99,7 @@
 			title: 'The Manifold Page',
 			author: 'Frank H. Lutz',
 			url: 'https://www3.math.tu-berlin.de/IfM/Nachrufe/Frank_Lutz/stellar/',
-			note: 'Lists of all small triangulated surfaces and 3-manifolds, as plain lists of vertices: abstract simplicial complexes in the wild.',
+			note: 'Lists of all small triangulated surfaces and 3-manifolds, each written as a plain list of vertex sets: abstract simplicial complexes in the wild.',
 			kind: 'web' as const,
 			free: true
 		},
@@ -756,7 +756,7 @@
 </Conjecture>
 
 <p>
-	This is one reason why Part III will not stop at triangulated shapes, but define homology also for spaces that nobody has cut up.
+	So some manifolds cannot be cut into simplices at all. This is one reason why Part III will not stop at triangulated shapes, but define homology also for spaces that nobody has cut up.
 </p>
 
 <h2 id="orientation">Orientation: giving simplices a direction</h2>

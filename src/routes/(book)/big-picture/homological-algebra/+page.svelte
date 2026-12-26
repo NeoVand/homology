@@ -399,7 +399,7 @@
 			to="foundations/abelian-groups"
 			hash="prop-out-of-quotient">rule for homomorphisms out of a quotient</Ref
 		>, a homomorphism \(\Z/n\to G\) is the same thing as an element \(x = f(1)\) of \(G\) with \(nx = 0\). In \(\Z\) only \(x = 0\) will
-		do. An element of finite order has nowhere to go in a group without torsion.
+		do. An element of finite order has nowhere to go but \(0\) in a group without torsion.
 	</li>
 	<li>
 		\(\Hom(\Z/n,\Z/m)\cong\Z/\gcd(m,n)\). By the same rule, \(f(1) = x\) only needs \(nx\equiv 0\pmod m\), and there are \(\gcd(m,n)\) such
@@ -881,7 +881,7 @@
 	\(i\)-cell of \(X\) and a \(j\)-cell of \(Y\), of dimension \(i+j\). The circle has a 0-cell and a 1-cell, so the torus gets cells of
 	dimension \(0+0\), \(0+1\), \(1+0\) and \(1+1\): one vertex, two edges, one face, the familiar square with opposite sides glued. The cellular chain complex of the product is the <em>tensor product</em> of the two chain complexes: in degree \(n\) it has one piece \(C_i(X)\otimes C_j(Y)\) for every pair with \(i + j = n\), and its boundary is given by a Leibniz rule,
 	\[ \partial(a\otimes b) = \partial a\otimes b + (-1)^{i}\,a\otimes\partial b \qquad \text{(for $a$ an $i$-cell).} \]
-	Why the sign? Try it on a square. Let \(I\) be the segment from \(a\) to \(b\), so \(\partial I = b - a\). Then \[ \partial(I\otimes I) = b\otimes I - a\otimes I - I\otimes b + I\otimes a. \] Read it as a walk: up the right side, down the left side, back along the top, forwards along the bottom. That is once round the square. With a plus sign in the rule the arrows would not follow one another. So computing \(H_n(X\times Y)\) is a purely algebraic question about the homology of a tensor product of complexes, and the answer is:
+	Why the sign? Try it on a square. Let \(I\) be the segment from \(a\) to \(b\), so \(\partial I = b - a\). Then \[ \partial(I\otimes I) = b\otimes I - a\otimes I - I\otimes b + I\otimes a. \] Read it as a walk: up the right side (the first term), back along the top (the third), down the left side (the second), forwards along the bottom (the last). That is once round the square. With a plus sign in the rule the arrows would not follow one another. So computing \(H_n(X\times Y)\) is a purely algebraic question about the homology of a tensor product of complexes, and the answer is:
 </p>
 
 <Theorem id="thm-kunneth" label="Theorem (Künneth)">
@@ -1111,7 +1111,7 @@
 
 <Definition id="def-homology-theory" title="Homology theory (Eilenberg–Steenrod)">
 	<p>
-		A <dfn>homology theory</dfn> assigns to each pair of spaces \((X, A)\) (with \(A\subseteq X\)) abelian groups \(H_n(X, A)\), one for each integer \(n\), functorially in <Ref to="big-picture/categories" hash="naturality">maps of pairs</Ref> (maps \(X\to Y\) that send \(A\) into \(B\)), together with natural <em>connecting homomorphisms</em> \(\partial\colon
+		A <dfn>homology theory</dfn> assigns to each pair of spaces \((X, A)\) (with \(A\subseteq X\)) abelian groups \(H_n(X, A)\), one for each integer \(n\), functorially in <Ref to="big-picture/categories" hash="naturality">maps of pairs</Ref> \((X,A)\to(Y,B)\) (maps \(X\to Y\) that send \(A\) into \(B\)), together with natural <em>connecting homomorphisms</em> \(\partial\colon
 		H_n(X,A)\to H_{n-1}(A)\) (where \(H_n(A)\) means \(H_n(A,\varnothing)\)), such that:
 	</p>
 	<ol>

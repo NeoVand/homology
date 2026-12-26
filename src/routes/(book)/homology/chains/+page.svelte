@@ -714,7 +714,7 @@
 </p>
 \[ \dim(\text{cycles}) = n_k - \rank \partial_k, \qquad \dim(\text{boundaries}) = \rank \partial_{k+1}. \]
 <p>
-	Take the house of Figure 3.2.6. It has \(5\) vertices and \(7\) edges and is in one piece, so by Kirchhoff’s formula the 1-cycles form a space of dimension \(7 - 5 + 1 = 3\), and \(\partial_1\) has rank \(7 - 3 = 4\). The rims of the two triangles are different and neither is empty, so \(\partial_2\) has rank \(2\), and the 1-boundaries form a space of dimension \(2\). Three independent cycles, two independent boundaries: one hole, the empty triangle in the roof. Computing ranks
+	Take the house of Figure 3.2.6, and count over \(\Z/2\). It has \(5\) vertices and \(7\) edges and is in one piece, so by Kirchhoff’s formula the 1-cycles form a space of dimension \(7 - 5 + 1 = 3\), and \(\partial_1\) has rank \(7 - 3 = 4\). The rims of the two triangles are different and neither is empty, so \(\partial_2\) has rank \(2\), and the 1-boundaries form a space of dimension \(2\). Three independent cycles, two independent boundaries: one hole, the empty triangle in the roof. Computing ranks
 	efficiently, by row reduction, is the business of <Ref to="homology/computing" />.
 </p>
 
