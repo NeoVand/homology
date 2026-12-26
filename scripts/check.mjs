@@ -15,6 +15,11 @@ const args = ['svelte-check', '--tsconfig', './tsconfig.json', '--output', 'mach
 if (!process.env.NO_SYNC) spawnSync('npx', ['svelte-kit', 'sync'], { stdio: 'inherit' });
 const r = spawnSync('npx', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const lines = (r.stdout || '').split('\n');
+// a checker that stopped half-way (out of memory, say) has found nothing wrong only because it did not look
+if (!lines.some((l) => /^\d+ COMPLETED /.test(l))) {
+	console.error(`svelte-check did not finish (${r.signal ?? r.error?.message ?? `exit ${r.status}`})\n${r.stderr || ''}`);
+	process.exit(2);
+}
 
 const cache = new Map();
 function mathRanges(file) {
