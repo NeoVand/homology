@@ -171,9 +171,9 @@
 		<Segmented
 			bind:value={preset}
 			onchange={(p) => load(p)}
-			label={t('Season', 'فصلِ بازی‌ها')}
+			label={t('Season', 'کدام لیگ')}
 			options={[
-				{ value: 'season', label: t('an ordinary season', 'یک فصلِ معمولی') },
+				{ value: 'season', label: t('an ordinary season', 'یک لیگِ معمولی') },
 				{ value: 'consistent', label: t('consistent', 'سازگار') },
 				{ value: 'rps', label: t('rock–paper–scissors', 'سنگ، کاغذ، قیچی') },
 				{ value: 'cycle', label: t('round the houses', 'دورِ شهر') }

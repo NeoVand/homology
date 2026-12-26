@@ -60,6 +60,21 @@ and will show through.
 - **Read it aloud, without the English.** If you stumble, or can hear the English sentence
   behind it, write it again.
 
+**What a line-by-line reading found.** In December 2026 the whole edition was read once more by eyes that did not have the
+English beside them, and about twelve hundred sentences were repaired. Nearly all of them stumbled in one of these ways:
+
+- **A pointing word with nothing to point at.** «این یکی», «آن دو», «همان», «همین», «خودش», «بقیه» are clear in English, where *the
+  former* or *that one* still echoes. In Persian, name the thing again: «آن یکی را از رویش رد کنید» → «حلقهٔ کوچک را از روی حلقهٔ بزرگ رد کنید».
+- **A sentence without its verb**, above all in captions, lists and answers: «هر دو \(k\)-فرم هم یک ضرب داخلی» → «… یک ضرب داخلی دارند»؛
+  «یکی برای هر عضو» → «برای هر عضو یکی داریم».
+- **Words that can be read two ways.** «صحیح» is *integer* or *correct*: «هم‌دوری با مقدارهای صحیح», «ماتریسی از عددهای صحیح», not «هم‌دورِ صحیح»؛
+  «دور» is a cycle, a turn or *far*: «دورِ همان مثلث می‌چرخد»؛ «فصل» is a chapter or a season: a sports season is «لیگ»؛ «بردارید» is *take*
+  or *remove*: to remove is «حذف کنید» or «کنار بگذارید»؛ «پُر» is *filled* or *full of*: a filled triangle is «مثلثِ توپُر», the opposite of «توخالی».
+- **An English idiom translated word by word:** «از آزمون قبول شدن» → «در آزمون قبول شدن»؛ «دوا را می‌پیچد» → «همین کار را می‌کند»؛ «زیرِ بارِ عوض شدن
+  نمی‌رود» → «هیچ‌وقت عوض نمی‌شود»؛ «یک دنیا بالاتر» → say which world.
+- **One thing, two names** in the same passage, or in the text and on the button. The reader looks for a second thing.
+- **One coordinate** is «مختصه»; «مختصات» is the whole set. Never «مختص».
+
 Four real passages, before and after:
 
 > *Nobody here is confused about the straw. They are disagreeing about the word. Everyday English uses “hole” for several
@@ -327,6 +342,9 @@ Use exactly these words, in chapters, figures and glossary alike:
 | open cover; patch; cut point | پوشش باز؛ وصله؛ نقطهٔ برش |
 | connected / path component | مؤلفهٔ همبندی / مؤلفهٔ مسیری |
 | solid torus; ambient isotopy | چنبرهٔ توپُر؛ ایزوتوپی محیطی |
+| filled triangle; hollow triangle | مثلثِ توپُر (never «مثلثِ پُر»)؛ مثلثِ توخالی |
+| coordinate (one); coordinates | مختصه؛ مختصات |
+| integer matrix, integer cocycle | ماتریسی از عددهای صحیح، هم‌دوری با مقدارهای صحیح (never «ماتریسِ صحیح») |
 | Heine–Borel; intermediate value theorem | هاینه–بورل؛ قضیهٔ مقدار میانی |
 | path-connected; component | همبند مسیری؛ مؤلفه |
 | homeomorphism, homeomorphic | همسان‌ریختی، همسان‌ریخت |

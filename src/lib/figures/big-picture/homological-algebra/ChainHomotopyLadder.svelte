@@ -100,7 +100,7 @@
 				fg: t('Add the two. The side paths come with opposite signs and cancel, and f(c) − g(c) is left.', isolateMath('این دو را جمع کنید. مسیرهای کناری با علامت‌های مخالف آمده‌اند و حذف می‌شوند، و f(c) − g(c) می‌ماند.'))
 			}[term];
 		return {
-			all: t('Now c is a cycle, a closed loop. The homotopy sweeps out a ring between g(c) and f(c).', isolateMath('حالا c یک دور است، یعنی یک حلقهٔ بسته. هموتوپی که آن را می‌برد، بین g(c) و f(c) یک تاج دایره درست می‌شود.')),
+			all: t('Now c is a cycle, a closed loop. The homotopy sweeps out a ring between g(c) and f(c).', isolateMath('حالا c یک دور است، یعنی یک حلقهٔ بسته. وقتی هموتوپی آن را جابه‌جا می‌کند، بین g(c) و f(c) یک تاج دایره درست می‌شود.')),
 			ds: t('The ring has no sides: its boundary is f(c) minus g(c) and nothing else.', isolateMath('این تاج ضلعِ کناری ندارد: مرزش فقط f(c) منهای g(c) است.')),
 			sd: t('A cycle has no boundary: ∂c = 0, so s(∂c) = 0. There is nothing to draw.', isolateMath('دور مرز ندارد: ∂c = 0، پس s(∂c) = 0. چیزی نداریم که بکشیم.')),
 			fg: t('So f(c) − g(c) is the boundary of the ring. The two loops are homologous: f and g do the same to the class of c.', isolateMath('پس f(c) − g(c) مرزِ این تاج است. دو حلقه همولوگ‌اند: f و g با ردهٔ c یک کار می‌کنند.'))

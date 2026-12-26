@@ -273,7 +273,7 @@
 				{#if turns}
 					<SvgTeX x={0} y={112 + 6 * (ls - 1)} tex={turns} size={14 * ls} color="var(--gold-pale)" w={260} h={26 * ls} />
 				{:else}
-					<text y={116 + 4 * (ls - 1)} text-anchor="middle" class="t-ui" style="font-size:{12 * ls}px">{t('one corner is marked', 'یک گوشه نشان دارد')}</text>
+					<text y={116 + 4 * (ls - 1)} text-anchor="middle" class="t-ui" style="font-size:{12 * ls}px">{t('one corner is marked', 'یک گوشه علامت دارد')}</text>
 				{/if}
 			</g>
 		{/if}

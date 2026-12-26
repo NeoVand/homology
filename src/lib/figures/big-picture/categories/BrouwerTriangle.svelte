@@ -31,7 +31,7 @@
 			tex: '1 \\;\\mapsto\\; i_*(1) = 0 \\;\\mapsto\\; r_*(0) = 0',
 			text: t('In the disk the rim shrinks to a point, so its class is 0, and a homomorphism sends 0 to 0. But the identity sends 1 to 1.', 'لبه داخل قرص جمع می‌شود و به یک نقطه می‌رسد، پس رده‌اش ۰ است، و هم‌ریختی ۰ را به ۰ می‌برد. ولی نگاشت همانی ۱ را به ۱ می‌برد.')
 		},
-		{ tex: `0 \\neq 1 \\;\\Longrightarrow\\; \\text{${t('no retraction', 'درون‌بری نداریم')}}`, text: isolateMath(t('So r cannot exist. From here Brouwer’s fixed point theorem is one short step away.', 'پس چنین r ای وجود ندارد. از اینجا تا قضیهٔ نقطهٔ ثابت براوئر یک قدم کوتاه مانده است.')) }
+		{ tex: `0 \\neq 1 \\;\\Longrightarrow\\; \\text{${t('no retraction', 'درون‌بری نداریم')}}`, text: isolateMath(t('So r cannot exist. From here Brouwer’s fixed point theorem is one short step away.', 'پس چنین نگاشتی وجود ندارد. از اینجا تا قضیهٔ نقطهٔ ثابت براوئر یک قدم کوتاه مانده است.')) }
 	]);
 
 	const SL: Pt = [150, 190];
