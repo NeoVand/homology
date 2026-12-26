@@ -48,7 +48,7 @@
 	<div class="sub">{@html renderMathInText(words)}</div>
 </div>
 <div class="pic" bind:clientWidth={W} style="height:{H}px">
-	<Svg viewBox="0 0 {W} {H}" maxHeight={H} label={t('One bar for each term of the sum', 'برای هر جمله‌ی جمع یک ستون')}>
+	<Svg viewBox="0 0 {W} {H}" maxHeight={H} label={t('One bar for each term of the sum', 'برای هر جملهٔ جمع یک ستون')}>
 		<line x1={x0} x2={x0 + cell * MAX} y1={Y0} y2={Y0} class="ground" />
 		{#each terms as v, i (i)}
 			{@const h = Math.abs(v) * u}

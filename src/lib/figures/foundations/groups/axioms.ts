@@ -248,7 +248,7 @@ export const candidates: Candidate[] = [
 		inverses: v(false, '\\(2 \\cdot x\\) is always \\(0\\), \\(2\\) or \\(4\\) in \\(\\Z/6\\), never \\(1\\): \\(2\\) has no inverse.', 'در \\(\\Z/6\\)، \\(2 \\cdot x\\) همیشه \\(0\\) یا \\(2\\) یا \\(4\\) می‌شود و هیچ‌وقت \\(1\\) نمی‌شود: \\(2\\) وارون ندارد.'),
 		abelian: true,
 		get note() {
-			return t('Compare with \\(\\Z/5 \\setminus \\{0\\}\\): \\(5\\) is prime, \\(6\\) is not.', 'با \\(\\Z/5 \\setminus \\{0\\}\\) مقایسه کنید: \\(5\\) اول است و \\(6\\) نه.');
+			return t('Compare with \\(\\Z/5 \\setminus \\{0\\}\\): \\(5\\) is prime, \\(6\\) is not.', 'با \\(\\Z/5 \\setminus \\{0\\}\\) مقایسه کنید: \\(5\\) عددِ اول است و \\(6\\) نه.');
 		}
 	},
 	{
@@ -262,7 +262,7 @@ export const candidates: Candidate[] = [
 		apply: (a, b) => m(a * b, 5),
 		inSet: (x) => isInt(x) && x >= 1 && x < 5,
 		fmt: fmtNum,
-		closure: v(true, '5 is prime, so a product of numbers not divisible by 5 is not divisible by 5.', '۵ اول است، پس اگر دو عدد بر ۵ بخش‌پذیر نباشند، حاصل‌ضربشان هم بر ۵ بخش‌پذیر نیست.'),
+		closure: v(true, '5 is prime, so a product of numbers not divisible by 5 is not divisible by 5.', '۵ عددِ اول است، پس اگر دو عدد بر ۵ بخش‌پذیر نباشند، حاصل‌ضربشان هم بر ۵ بخش‌پذیر نیست.'),
 		assoc: v(true, 'Inherited from ordinary multiplication.', 'چون ضربِ معمولی شرکت‌پذیر است.'),
 		identity: v(true, 'The number \\(1\\) does nothing.', 'عدد \\(1\\) هیچ کاری نمی‌کند.'),
 		inverses: v(true, '\\(1\\cdot 1 = 1\\), \\(2 \\cdot 3 = 6 = 1\\), \\(4 \\cdot 4 = 16 = 1\\).', '\\(1\\cdot 1 = 1\\) و \\(2 \\cdot 3 = 6 = 1\\) و \\(4 \\cdot 4 = 16 = 1\\).'),

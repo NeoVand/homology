@@ -12,7 +12,7 @@
 		{ id: 'primes', q: t('The largest number that divides both \\(12\\) and \\(18\\)?', 'بزرگ‌ترین عددی که هم \\(12\\) بر آن بخش‌پذیر است و هم \\(18\\)؟'), a: '\\(6\\)', go: t('Remainders and primes', 'باقی‌مانده و عددهای اول') },
 		{ id: 'counting', q: t('Seven people all shake hands. How many handshakes?', 'هفت نفر همه با هم دست می‌دهند. چند بار دست داده می‌شود؟'), a: '\\(\\tfrac{7\\cdot 6}{2} = 21\\)', go: t('Counting', 'شمردن') },
 		{ id: 'sigma', q: '\\(\\displaystyle\\sum_{k=1}^{3} k^2 = {?}\\)', a: '\\(1 + 4 + 9 = 14\\)', go: t('The sign Σ', 'علامتِ Σ') },
-		{ id: 'equations-as-shapes', q: t('Which points \\((x,y)\\) have \\(x^2+y^2=4\\)?', 'کدام نقطه‌های \\((x,y)\\) در \\(x^2+y^2=4\\) صدق می‌کنند؟'), a: t('A circle of radius \\(2\\)', 'دایره‌ای به شعاعِ \\(2\\)'), go: t('Equations as shapes', 'معادله به شکلِ شکل') },
+		{ id: 'equations-as-shapes', q: t('Which points \\((x,y)\\) have \\(x^2+y^2=4\\)?', 'کدام نقطه‌های \\((x,y)\\) در \\(x^2+y^2=4\\) صدق می‌کنند؟'), a: t('A circle of radius \\(2\\)', 'دایره‌ای به شعاعِ \\(2\\)'), go: t('Equations as shapes', 'معادله می‌تواند شکل باشد') },
 		{ id: 'angles', q: t('Two angles of a triangle are \\(90^\\circ\\) and \\(50^\\circ\\). The third?', 'دو زاویهٔ یک مثلث \\(90^\\circ\\) و \\(50^\\circ\\) است. سومی چند است؟'), a: '\\(40^\\circ\\)', go: t('Angles', 'زاویه‌ها') },
 		{ id: 'pythagoras', q: t('A right triangle has short sides \\(3\\) and \\(4\\). The long side?', 'ضلع‌های کوتاهِ یک مثلثِ قائم‌الزاویه \\(3\\) و \\(4\\) است. ضلعِ بلندش؟'), a: '\\(\\sqrt{9 + 16} = 5\\)', go: t('Pythagoras', 'فیثاغورس') },
 		{ id: 'circle', q: t('A quarter turn, in radians?', 'یک‌چهارمِ دور چند رادیان است؟'), a: '\\(\\tfrac{\\pi}{2}\\)', go: t('The circle', 'دایره') },

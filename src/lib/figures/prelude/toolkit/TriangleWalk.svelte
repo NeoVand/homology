@@ -102,7 +102,7 @@
 					style="--c:var(--{HUE[i]})"
 					role="slider"
 					tabindex="0"
-					aria-label={t(`corner ${i + 1}: drag it`, `گوشه‌ی ${i + 1}: جابه‌جایش کنید`)}
+					aria-label={t(`corner ${i + 1}: drag it`, `گوشهٔ ${i + 1}: جابه‌جایش کنید`)}
 					aria-valuenow={180 - deg[i]}
 					aria-valuemin={0}
 					aria-valuemax={180}

@@ -99,7 +99,7 @@
 			class="grip"
 			role="slider"
 			tabindex="0"
-			aria-label={t('the point on the circle', 'نقطه‌ی روی دایره')}
+			aria-label={t('the point on the circle', 'نقطهٔ روی دایره')}
 			aria-valuemin={0}
 			aria-valuemax={360}
 			aria-valuenow={deg}

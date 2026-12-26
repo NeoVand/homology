@@ -80,7 +80,7 @@
 	<div class="top ui">
 		<Segmented
 			bind:value={key}
-			label={t('integer matrix', 'ماتریس صحیح')}
+			label={t('integer matrix', 'ماتریسِ عددهای صحیح')}
 			options={(Object.keys(presets) as Key[]).map((k) => ({ value: k, label: presets[k].label }))}
 		/>
 	</div>

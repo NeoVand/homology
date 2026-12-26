@@ -44,7 +44,7 @@
 </script>
 
 <div class="scene">
-	<Svg viewBox="-34 -30 {S * U + 68} {S * U + 62}" maxHeight={390} label={t('Four equal right triangles in a square; the free space is the square on the long side, or the two squares on the short sides', 'چهار مثلثِ قائم‌الزاویه‌ی یکسان در یک مربع؛ جای خالی یا مربعِ ضلعِ بلند است یا دو مربعِ ضلع‌های کوتاه')}>
+	<Svg viewBox="-34 -30 {S * U + 68} {S * U + 62}" maxHeight={390} label={t('Four equal right triangles in a square; the free space is the square on the long side, or the two squares on the short sides', 'چهار مثلثِ قائم‌الزاویهٔ یکسان در یک مربع؛ جای خالی یا مربعِ ضلعِ بلند است یا دو مربعِ ضلع‌های کوتاه')}>
 		<rect x="0" y="0" width={S * U} height={S * U} class="free" />
 		{#if late > 0}
 			<rect x={px(0)} y={py(S)} width={a * U} height={a * U} class="sq violet" style="opacity:{late}" />

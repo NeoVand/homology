@@ -102,13 +102,13 @@
 			<path d="M {p.x - 72} {p.y + HANG} H {p.x + 72} Q {p.x + 60} {p.y + HANG + 13} {p.x} {p.y + HANG + 13} Q {p.x - 60} {p.y + HANG + 13} {p.x - 72} {p.y + HANG} Z" class="pan" />
 			{@const lay = layout(p.pan)}
 			{#each lay.pebbles as q, i (i)}
-				<g class="thing" role="button" tabindex="0" aria-label={t('a pebble: take it away', 'یک سنگ‌ریزه: برش دارید')} onclick={() => take(p.side, 'c')} onkeydown={press(() => take(p.side, 'c'))}>
+				<g class="thing" role="button" tabindex="0" aria-label={t('a pebble: take it away', 'یک سنگ‌ریزه: آن را بردارید')} onclick={() => take(p.side, 'c')} onkeydown={press(() => take(p.side, 'c'))}>
 					<circle cx={p.x + q.x} cy={p.y + HANG + q.y - 1} r="9" class="hit" />
 					<circle cx={p.x + q.x} cy={p.y + HANG + q.y - 1} r="5.9" class="pebble" />
 				</g>
 			{/each}
 			{#each lay.bags as bx, i (i)}
-				<g class="thing" role="button" tabindex="0" aria-label={t('a bag: take it away', 'یک کیسه: برش دارید')} onclick={() => take(p.side, 'x')} onkeydown={press(() => take(p.side, 'x'))}>
+				<g class="thing" role="button" tabindex="0" aria-label={t('a bag: take it away', 'یک کیسه: آن را بردارید')} onclick={() => take(p.side, 'x')} onkeydown={press(() => take(p.side, 'x'))}>
 					<rect x={p.x + bx - 14} y={p.y + HANG - 34} width="28" height="34" class="hit" />
 					<Bag x={p.x + bx} y={p.y + HANG - 1.5} scale={0.8} />
 				</g>

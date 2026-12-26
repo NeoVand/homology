@@ -28,7 +28,7 @@ export const pairs = (): Pair[] => {
 			why: [
 				t('Yes: the same two elements, so one and the same set.', 'بله: عضوها همان دو تا هستند، پس مجموعه هم همان مجموعه است.'),
 				t('Yes: a thing always matches itself.', 'بله: هر چیزی با خودش جور است.'),
-				t('Yes: what is equal passes every looser test.', 'بله: اگر برابر باشند، از آزمون‌های آسان‌گیرتر هم قبول می‌شوند.')
+				t('Yes: what is equal passes every looser test.', 'بله: اگر برابر باشند، در آزمون‌های آسان‌گیرتر هم قبول می‌شوند.')
 			]
 		},
 		{

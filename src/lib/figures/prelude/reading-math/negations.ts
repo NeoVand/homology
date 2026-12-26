@@ -9,10 +9,10 @@ export interface Rule {
 }
 
 export const rules = (): Rule[] => [
-	{ tex: String.raw`\neg\,\forall x\,P \;\equiv\; \exists x\,\neg P`, name: t('not all = some not', 'نه همه = یکی هست که نه') },
-	{ tex: String.raw`\neg\,\exists x\,P \;\equiv\; \forall x\,\neg P`, name: t('not some = all not', 'حتی یکی هم نه = همه نه') },
-	{ tex: String.raw`\neg(P\wedge Q) \;\equiv\; \neg P\vee\neg Q`, name: t('not both = at least one fails', 'نه هر دو = دست‌کم یکی نه') },
-	{ tex: String.raw`\neg(P\vee Q) \;\equiv\; \neg P\wedge\neg Q`, name: t('not either = neither', 'نه (این یا آن) = هیچ‌کدام') },
+	{ tex: String.raw`\neg\,\forall x\,P \;\equiv\; \exists x\,\neg P`, name: t('not all = some not', 'نقیضِ «همه»: یکی هست که نه') },
+	{ tex: String.raw`\neg\,\exists x\,P \;\equiv\; \forall x\,\neg P`, name: t('not some = all not', 'نقیضِ «یکی هست»: هیچ‌کدام') },
+	{ tex: String.raw`\neg(P\wedge Q) \;\equiv\; \neg P\vee\neg Q`, name: t('not both = at least one fails', 'نقیضِ «هر دو»: دست‌کم یکی نه') },
+	{ tex: String.raw`\neg(P\vee Q) \;\equiv\; \neg P\wedge\neg Q`, name: t('not either = neither', 'نقیضِ «این یا آن»: هیچ‌کدام') },
 	{ tex: String.raw`\neg(P\Rightarrow Q) \;\equiv\; P\wedge\neg Q`, name: t('a broken promise', 'قولِ شکسته') },
 	{ tex: String.raw`\neg(a<b) \;\equiv\; a\ge b`, name: t('negate the basic fact', 'نقیضِ گزارهٔ ساده') }
 ];
@@ -83,7 +83,7 @@ export const machines = (): Machine[] => [
 		steps: [
 			{ tex: String.raw`x>0\ \wedge\ y>0`, rule: -1, note: t('Start: “\\(x\\) and \\(y\\) are both positive.”', 'شروع: «\\(x\\) و \\(y\\) هر دو مثبت‌اند.»') },
 			{ tex: String.raw`\hole{\neg}\big(x>0\ \wedge\ y>0\big)`, rule: -1, note: t('Negate it.', 'نقیضش کنید.') },
-			{ tex: String.raw`\hole{\neg}(x>0)\ \cyc{\vee}\ \hole{\neg}(y>0)`, rule: 2, note: t('De Morgan: “not both” means “at least one fails”.', 'دمورگان: «نه هر دو» یعنی «دست‌کم یکی نه».') },
+			{ tex: String.raw`\hole{\neg}(x>0)\ \cyc{\vee}\ \hole{\neg}(y>0)`, rule: 2, note: t('De Morgan: “not both” means “at least one fails”.', 'دمورگان: «این‌طور نیست که هر دو» یعنی «دست‌کم یکی نه».') },
 			{ tex: String.raw`\cyc{x\le0}\ \vee\ \cyc{y\le0}`, rule: 5, note: t('Negate each basic fact: not \\(>\\) is \\(\\le\\).', 'هر دو گزارهٔ ساده را نقیض کنید: نقیضِ \\(>\\) می‌شود \\(\\le\\).') }
 		],
 		english: t(
