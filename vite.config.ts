@@ -12,6 +12,7 @@ export default defineConfig({
 	test: {
 		include: ['src/**/*.test.ts'],
 		environment: 'node',
+		testTimeout: 30_000, // many tests compute a lot, and GitHub's machines are several times slower than a desk
 		css: { include: [/app\.css/] } // the test of the theme reads the palette in it
 	}
 });
