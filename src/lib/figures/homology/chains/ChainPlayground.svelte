@@ -155,7 +155,7 @@
 						{:else}<span class="note"
 								>{t(
 									'No loose ends, but no set of filled triangles has it as its rim: it goes around the empty triangle.',
-									'سرِ آزاد ندارد، ولی هر چند مثلث توپُر که بردارید این لبه‌شان نمی‌شود: دورِ مثلث خالی می‌گردد.'
+									'سرِ آزاد ندارد، ولی لبهٔ هیچ مجموعه‌ای از مثلث‌های توپُر هم نیست: دورِ مثلث خالی می‌گردد.'
 								)}</span
 							>{/if}
 					{:else}

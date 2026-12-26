@@ -192,7 +192,7 @@ export function identifySurface(P: PolygonComplex): SurfaceInfo {
 			chi,
 			closed,
 			orientable: null,
-			name: contractible ? t('a space with the homology of a point', 'فضایی با همولوژیِ یک نقطه') : t('a space that is not a closed surface', 'فضایی که سطح بسته نیست'),
+			name: contractible ? t('a space with the homology of a point', 'فضایی با همولوژیِ یک نقطه') : t('a space that is not a closed surface', 'فضایی غیر از سطح‌های بسته'),
 			tex: ''
 		};
 	}

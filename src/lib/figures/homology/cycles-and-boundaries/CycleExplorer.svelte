@@ -90,7 +90,7 @@
 		<div class="status" class:ok={isCycle && sel.length > 0} class:bad={!isCycle} class:none={sel.length === 0}>
 			{#if sel.length === 0}
 				<span class="badge">{t('empty', 'تهی')}</span>
-				{t('No edges chosen. (The empty set passes the test too: it is the “zero cycle”.)', 'هنوز یالی انتخاب نکرده‌اید. (مجموعهٔ تهی هم از آزمون قبول می‌شود: همان «دورِ صفر» است.)')}
+				{t('No edges chosen. (The empty set passes the test too: it is the “zero cycle”.)', 'هنوز یالی انتخاب نکرده‌اید. (مجموعهٔ تهی هم در آزمون قبول می‌شود: همان «دورِ صفر» است.)')}
 			{:else if isCycle}
 				<span class="badge"><Mark ok size={12} /> {t('cycle', 'دور')}</span>
 				{t('Every vertex has even degree: no loose ends.', 'درجهٔ همهٔ رأس‌ها زوج است: سرِ آزاد ندارد.')}

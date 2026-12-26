@@ -149,7 +149,7 @@
 								یک سطح بسته: <b>{info.name}</b>
 								{#if info.tex}<TeX tex={`(${info.tex})`} />{/if}، {info.orientable ? 'جهت‌پذیر' : 'جهت‌ناپذیر'}.
 							{:else}
-								همهٔ حرف‌ها دو بار نیامده‌اند: این <b>{info.name}</b> است.
+								بعضی از حرف‌ها دقیقاً دو بار نیامده‌اند: این <b>{info.name}</b> است.
 							{/if}
 						{:else if info.closed}
 							A closed surface: <b>{info.name}</b>

@@ -143,7 +143,7 @@
 					برای مثلثی با رأس‌های ۰ و ۱ و ۲ بنویسید <code>012</code>، برای یک یال <code>34</code>، و برای شماره‌های بزرگ‌تر از ۹
 					<code>[10,11,12]</code>. اول <button class="ex" onclick={() => ((text = '012, 023, 013'), apply())}>سه وجهِ یک چهاروجهی</button> را
 					امتحان کنید و بعد <code>123</code> را اضافه کنید؛ یا <button class="ex" onclick={() => ((text = '012, 123, 234, 340, 401'), apply())}>یک نوار
-					موبیوس</button> را، و بعد این مخروط را:
+					موبیوس</button> را امتحان کنید و بعد این مخروط را به لبه‌اش اضافه کنید:
 					<button class="ex" dir="ltr" onclick={() => ((text = '012, 123, 234, 340, 401, 025, 135, 245, 035, 145'), apply())}>025, 135, 245, 035, 145</button>.
 				{:else}
 					Write <code>012</code> for the triangle on vertices 0, 1, 2, <code>34</code> for an edge, <code>[10,11,12]</code> for labels above 9. Try

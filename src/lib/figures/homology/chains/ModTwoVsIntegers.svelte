@@ -119,7 +119,7 @@
 		<div class="line"><TeX tex={String.raw`\partial\bigl(${chainStr}\bigr) = ${bdStr}`} /></div>
 		<div class="line note">
 			{#if !both}
-				{#if isFa()}هر دو مثلث را بردارید تا ببینید سرِ یالِ مشترک، \([1,2]\)، چه می‌آید.
+				{#if isFa()}هر دو مثلث را انتخاب کنید تا ببینید سرِ یالِ مشترک، \([1,2]\)، چه می‌آید.
 				{:else}Take both triangles to see what happens on the shared edge \([1,2]\).{/if}
 			{:else if shared === 0}
 				<span class="badge gold">{t('cancels', 'خط می‌خورد')}</span>
@@ -129,13 +129,13 @@
 				{:else if isFa()}ضریبِ یالِ مشترک \(a + b = 0\) است: دو مثلث در یک جهت می‌چرخند، پس در دو جهتِ مخالف از \([1,2]\) رد می‌شوند.
 				{:else}The shared edge gets the coefficient \(a + b = 0\): the triangles turn the same way, so they run along \([1,2]\) in opposite directions.{/if}
 			{:else if a * b > 0}
-				<span class="badge rose">{t('adds up', 'روی هم می‌رود')}</span>
+				<span class="badge rose">{t('adds up', 'جمع می‌شود')}</span>
 				{#if isFa()}ضریبِ یالِ مشترک <TeX tex={`a + b = ${a + b}`} /> است: دو مثلث در جهت‌های مخالف می‌چرخند، پس در <em>یک</em> جهت از \([1,2]\) رد می‌شوند و سهم‌هایشان
 					با هم جمع می‌شود.
 				{:else}The shared edge gets the coefficient <TeX tex={`a + b = ${a + b}`} />: the two triangles turn opposite ways, so they run along \([1,2]\) in the
 					<em>same</em> direction and their contributions add.{/if}
 			{:else}
-				<span class="badge rose">{t('partly cancels', 'کمی خط می‌خورد')}</span>
+				<span class="badge rose">{t('partly cancels', 'قسمتی خط می‌خورد')}</span>
 				{#if isFa()}ضریبِ یالِ مشترک <TeX tex={`a + b = ${a + b}`} /> است: دو سهم در جهت‌های مخالف‌اند، ولی اندازه‌هایشان یکی نیست.
 				{:else}The shared edge gets the coefficient <TeX tex={`a + b = ${a + b}`} />: the two contributions run in opposite directions but have different sizes.{/if}
 			{/if}

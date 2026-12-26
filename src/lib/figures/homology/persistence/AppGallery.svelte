@@ -13,7 +13,7 @@
 			title: t('Coverage without coordinates', 'پوشش کامل، بدون مختصات'),
 			text: t(
 				'These sensors do not know where they are. They only know which neighbours they can hear. That is enough to certify that their sensing disks cover a fenced region without a gap: one computes the homology of the Rips complex of the graph “who hears whom”. Here one sensor has failed, and a loop of six links that no triangle fills gives the gap away.',
-				'این حسگرها نمی‌دانند کجا هستند؛ فقط می‌دانند صدای کدام همسایه‌ها را می‌شنوند. همین کافی است تا مطمئن شویم قرص‌های حس شدنشان ناحیه‌ای حصارکشیده را بدون هیچ شکافی می‌پوشانند: همولوژیِ همبافت ریپسِ گرافِ «چه کسی صدای چه کسی را می‌شنود» را حساب می‌کنیم. اینجا یک حسگر از کار افتاده، و حلقه‌ای از شش یال که هیچ مثلثی پُرش نمی‌کند جای شکاف را لو می‌دهد.'
+				'این حسگرها نمی‌دانند کجا هستند؛ فقط می‌دانند صدای کدام همسایه‌ها را می‌شنوند. همین کافی است تا مطمئن شویم در یک ناحیهٔ حصارکشیده هیچ جایی از بُردِ حسگرها بیرون نمانده است: از روی گرافِ «چه کسی صدای چه کسی را می‌شنود» همبافت ریپس را می‌سازیم و همولوژی‌اش را حساب می‌کنیم. اینجا یک حسگر از کار افتاده، و حلقه‌ای از شش یال که هیچ مثلثی پُرش نمی‌کند جای شکاف را لو می‌دهد.'
 			),
 			cite: 'de Silva & Ghrist, Algebraic & Geometric Topology 7 (2007)'
 		},
@@ -34,7 +34,7 @@
 			text: t(
 				'Descent from a single parent draws a tree, and a tree has no loops. So persistent H₁ in genetic-distance data is a sign that lineages have swapped genes: biologists speak of reassortment and recombination.',
 				isolateMath(
-					'اگر هر موجود فقط یک والد داشته باشد، شجره‌نامه یک درخت است و درخت حلقه ندارد. پس اگر در داده‌های فاصلهٔ ژنتیکی H₁ پایا ببینیم، یعنی بعضی شاخه‌ها با هم ژن رد و بدل کرده‌اند. زیست‌شناس‌ها به آن بازآرایی و نوترکیبی می‌گویند.'
+					'اگر هر موجود فقط یک والد داشته باشد، شجره‌نامه یک درخت است و درخت حلقه ندارد. پس اگر در داده‌های فاصلهٔ ژنتیکی حلقه‌ای پایا در H₁ ببینیم، یعنی بعضی شاخه‌ها با هم ژن رد و بدل کرده‌اند. زیست‌شناس‌ها به آن بازآرایی و نوترکیبی می‌گویند.'
 				)
 			),
 			cite: 'Chan, Carlsson & Rabadán, PNAS 110 (2013)'
@@ -44,7 +44,7 @@
 			title: t('Geometry in neural activity', 'هندسه در فعالیت مغز'),
 			text: t(
 				'Join two neurons when their activity is strongly correlated, relax “strongly” step by step, and count the holes. The Betti curves tell activity organised by a geometry, such as that of the brain’s place cells, from random structure.',
-				'هر دو نورون را که فعالیتشان همبستگیِ شدیدی دارد به هم وصل کنید، بعد کم‌کم معنیِ «شدید» را آسان‌تر بگیرید و حفره‌ها را بشمارید. از روی منحنی‌های بتی می‌شود فهمید که پشتِ این فعالیت هندسه‌ای هست، مثل سلول‌های مکانِ مغز، یا فقط ساختاری تصادفی است.'
+				'هر دو نورون را که فعالیتشان همبستگیِ شدیدی دارد به هم وصل کنید، بعد کم‌کم معنیِ «شدید» را آسان‌تر بگیرید و حفره‌ها را بشمارید. از روی منحنی‌های بتی می‌شود فهمید که این فعالیت فقط ساختاری تصادفی دارد یا پشتش هندسه‌ای هست، همان‌طور که در سلول‌های مکانِ مغز هست.'
 			),
 			cite: 'Giusti, Pastalkova, Curto & Itskov, PNAS 112 (2015)'
 		},
@@ -62,7 +62,7 @@
 			title: t('The cosmic web', 'شبکهٔ کیهانی'),
 			text: t(
 				'Galaxies gather in clusters, filaments and walls around enormous voids. In models of this web, persistent Betti numbers pick out each of these features, as pieces, tunnels and cavities.',
-				'کهکشان‌ها در خوشه‌ها و رشته‌ها و دیواره‌هایی دورِ فضاهای خالیِ عظیم جمع شده‌اند. در مدل‌های این شبکه، عددهای بتیِ پایا هر کدام از این‌ها را پیدا می‌کنند: یکی تکه است، یکی تونل، یکی محفظه.'
+				'کهکشان‌ها در خوشه‌ها و رشته‌ها و دیواره‌هایی دورِ فضاهای خالیِ عظیم جمع شده‌اند. در مدل‌های این شبکه، عددهای بتیِ پایا این ساختارها را پیدا می‌کنند، به شکلِ تکه و تونل و محفظه.'
 			),
 			cite: 'Pranav et al., Monthly Notices of the RAS 465 (2017)'
 		}

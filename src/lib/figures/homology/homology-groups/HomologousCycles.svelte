@@ -219,7 +219,7 @@
 					<span class="g-t"
 						>{t(
 							`Shrink-wrap the rim onto the hole: a loop of 3 edges. Now ${len} edges, after ${history.length} push${history.length === 1 ? '' : 'es'}.`,
-							`لبه را آن‌قدر جمع کنید که به حفره بچسبد: حلقه‌ای با ۳ یال. حالا ${num(len)} یال، بعد از ${num(history.length)} حرکت.`
+							`لبه را آن‌قدر جمع کنید که به حفره بچسبد: حلقه‌ای با ۳ یال. حالا ${num(len)} یال دارد، بعد از ${num(history.length)} حرکت.`
 						)}</span
 					>
 				{/if}

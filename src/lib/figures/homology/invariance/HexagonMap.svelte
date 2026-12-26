@@ -230,7 +230,7 @@
 		</div>
 		<div class="pane">
 			<div class="ptitle ui" dir={isFa() ? 'rtl' : 'ltr'}>
-				{#if isFa()}مثلث توخالیِ <TeX tex={'L'} />: از هر یال چند بار{:else}The hollow triangle <TeX tex={'L'} />: net count on each edge{/if}
+				{#if isFa()}مثلث توخالیِ <TeX tex={'L'} />: چند بار از هر یال رد می‌شویم{:else}The hollow triangle <TeX tex={'L'} />: net count on each edge{/if}
 			</div>
 			<Svg viewBox="0 0 340 320" maxHeight={330} label={t('The hollow triangle with the net number of times its edges are covered', 'مثلث توخالی. روی هر یال نوشته‌ایم که، با حسابِ جهت، چند بار از آن رد می‌شویم')}>
 				{#each triEdges as [a, b], r (r)}

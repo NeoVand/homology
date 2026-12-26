@@ -110,7 +110,7 @@
 		</p>
 	</div>
 	<div class="pane">
-		<Svg viewBox="0 0 220 220" maxHeight={250} label={t('Graphs of the net number of turns around each loop during the walk', 'نمودارِ حاصل‌جمعِ دورها روی هر حلقه، از اولِ راه تا هر لحظه')}>
+		<Svg viewBox="0 0 220 220" maxHeight={250} label={t('Graphs of the net number of turns around each loop during the walk', 'نمودارِ اینکه تا هر لحظه چند بار دورِ هر حلقه گشته‌ایم، با حسابِ جهت')}>
 			{#each Array.from({ length: Math.max(2, top) + 1 }, (_, y) => y) as y (y)}
 				<line x1={gx(0)} y1={gy(y)} x2={gx(m)} y2={gy(y)} class="gridline" class:zero={y === 0} />
 				<text x="22" y={gy(y) + 4.5} class="ax">{y}</text>
@@ -125,7 +125,7 @@
 				<circle cx={gx(m)} cy={gy(P.d2[e][0])} r="7.5" class="goal" stroke={COLORS[e]} />
 			{/each}
 		</Svg>
-		<p class="cap ui">{t('net turns around each loop', 'حاصل‌جمعِ دورها روی هر حلقه')}</p>
+		<p class="cap ui">{t('net turns around each loop', 'چند بار دورِ هر حلقه، با حسابِ جهت')}</p>
 	</div>
 </div>
 <p class="res" class:done={s > 0.995}>

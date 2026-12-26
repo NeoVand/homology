@@ -163,7 +163,7 @@
 					><span class="key gold"></span>{t(`left out: ${nonTree.length} edge${nonTree.length === 1 ? '' : 's'}`, `بیرون مانده: ${num(nonTree.length)} یال`)}</span
 				>
 				{#if c > 1}<span class="fact"
-						>{t(`${c} pieces, so the “tree” is a forest: one tree per piece`, `${num(c)} تکه داریم، پس «درخت» در واقع جنگل است: هر تکه یک درخت`)}</span
+						>{t(`${c} pieces, so the “tree” is a forest: one tree per piece`, `${num(c)} تکه داریم، پس «درخت» در واقع جنگل است: هر تکه یک درخت دارد`)}</span
 					>{/if}
 			{:else}
 				<span class="fact"

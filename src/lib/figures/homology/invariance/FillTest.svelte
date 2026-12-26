@@ -34,28 +34,28 @@
 	const TAU = Math.PI * 2;
 	const verdicts: Record<Space, Record<Test, { ok: boolean; text: () => string }>> = {
 		plane: {
-			disk: { ok: true, text: () => t('A disk fits. Pull the triangle’s edge in to a point: the loop shrinks.', 'قرص جا می‌شود. لبهٔ مثلث را به طرفِ داخل بکشید تا یک نقطه شود: حلقه جمع می‌شود.') },
-			surface: { ok: true, text: () => t('A surface fits: the same disk. The loop is a boundary, zero in H₁.', 'سطح هم جا می‌شود: همان قرص. حلقه مرز است، یعنی در H₁ صفر است.') }
+			disk: { ok: true, text: () => t('A disk fits. Pull the triangle’s edge in to a point: the loop shrinks.', 'حلقه با یک قرص پر می‌شود. لبهٔ مثلث را به طرفِ داخل بکشید تا یک نقطه شود: حلقه جمع می‌شود.') },
+			surface: { ok: true, text: () => t('A surface fits: the same disk. The loop is a boundary, zero in H₁.', 'حلقه با یک سطح هم پر می‌شود: همان قرص. حلقه مرز است، یعنی در H₁ صفر است.') }
 		},
 		cylinder: {
-			disk: { ok: false, text: () => t('No disk fits. Any disk with this edge must cross the empty inside of the tube, off the surface. The loop cannot shrink.', 'هیچ قرصی جا نمی‌شود. هر قرصی با این لبه باید از فضای خالیِ داخلِ لوله رد شود، یعنی از سطح بیرون بزند. حلقه جمع نمی‌شود.') },
+			disk: { ok: false, text: () => t('No disk fits. Any disk with this edge must cross the empty inside of the tube, off the surface. The loop cannot shrink.', 'حلقه با هیچ قرصی پر نمی‌شود. هر قرصی با این لبه باید از فضای خالیِ داخلِ لوله رد شود، یعنی از سطح بیرون بزند. حلقه جمع نمی‌شود.') },
 			surface: {
 				ok: false,
 				text: () =>
 					t(
 						'No surface fits either. A piece of the cylinder cut off by the loop always has a second edge, here the bottom rim. The loop is not a boundary: it generates H₁ ≅ ℤ.',
-						'هیچ سطحی هم جا نمی‌شود. تکه‌ای از استوانه که حلقه جدا می‌کند همیشه یک لبهٔ دیگر هم دارد، اینجا لبهٔ پایینِ استوانه. حلقه مرز نیست؛ مولدِ ⁦H₁ ≅ ℤ⁩ است.'
+						'حلقه با هیچ سطحی هم پر نمی‌شود. تکه‌ای از استوانه که حلقه جدا می‌کند همیشه یک لبهٔ دیگر هم دارد، اینجا لبهٔ پایینِ استوانه. حلقه مرز نیست؛ مولدِ ⁦H₁ ≅ ℤ⁩ است.'
 					)
 			}
 		},
 		genus2: {
-			disk: { ok: false, text: () => t('No disk fits. A disk with this edge must cut through the inside of the waist, off the surface. The loop cannot shrink.', 'هیچ قرصی جا نمی‌شود. قرصی با این لبه باید از داخلِ کمر رد شود، یعنی از سطح بیرون بزند. حلقه جمع نمی‌شود.') },
+			disk: { ok: false, text: () => t('No disk fits. A disk with this edge must cut through the inside of the waist, off the surface. The loop cannot shrink.', 'حلقه با هیچ قرصی پر نمی‌شود. قرصی با این لبه باید از داخلِ کمر رد شود، یعنی از سطح بیرون بزند. حلقه جمع نمی‌شود.') },
 			surface: {
 				ok: true,
 				text: () =>
 					t(
 						'A surface fits: one whole half, a surface with one handle whose only edge is the loop. The loop is a boundary, zero in H₁, although it can never shrink.',
-						'سطح جا می‌شود: یک نصفهٔ کامل، سطحی با یک دسته که تنها لبه‌اش همین حلقه است. حلقه مرز است و در H₁ صفر، ولی هیچ‌وقت جمع نمی‌شود.'
+						'حلقه با یک سطح پر می‌شود: یک نصفهٔ کامل از سطحِ دوسوراخه، که یک دسته دارد و تنها لبه‌اش همین حلقه است. حلقه مرز است و در H₁ صفر، ولی هیچ‌وقت جمع نمی‌شود.'
 					)
 			}
 		}

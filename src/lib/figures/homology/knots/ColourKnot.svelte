@@ -165,7 +165,7 @@
 			<p class="ui small">
 				{t(
 					`One row per crossing, one column per arc; a colouring is a column of colours that every row turns into a multiple of ${p}:`,
-					`هر تقاطع یک سطر است و هر کمان یک ستون. رنگ‌آمیزی یعنی ستونی از رنگ‌ها که حاصلش با هر سطر مضربی از ${num(p)} شود:`
+					`هر تقاطع یک سطر است و هر کمان یک ستون. رنگ‌آمیزی یعنی ستونی از رنگ‌ها که هر سطر را در آن ضرب کنید، حاصل مضربی از ${num(p)} شود:`
 				)}
 			</p>
 			<TeX tex={eqTeX} display />

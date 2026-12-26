@@ -141,7 +141,7 @@
 				{:else}
 					{t(
 						`Not to link the knot, the longitude has to turn ${Math.abs(model.turns)} time${Math.abs(model.turns) === 1 ? '' : 's'} round the tube on its way.`,
-						`حلقهٔ طولی برای اینکه دور گره نپیچد، باید در راهش ${num(Math.abs(model.turns))} بار دور لوله بچرخد.`
+						`حلقهٔ طولی باید در راهش ${num(Math.abs(model.turns))} بار دور لوله بچرخد تا روی هم صفر بار دور گره پیچیده باشد.`
 					)}
 				{/if}
 			</span>

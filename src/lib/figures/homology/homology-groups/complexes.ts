@@ -33,7 +33,7 @@ export function exampleName(ex: { id: string; name: string }): string {
 		'two-points': 'دو نقطه',
 		interval: 'یک یال',
 		circle: 'مثلث توخالی',
-		disk: 'مثلث پُر',
+		disk: 'مثلث توپُر',
 		sphere: 'چهاروجهی توخالی',
 		'figure-eight': 'هشتِ لاتین',
 		ball: 'چهاروجهی توپُر',
