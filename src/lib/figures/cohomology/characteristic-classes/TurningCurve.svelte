@@ -192,7 +192,7 @@
 				{:else if k === 0}
 					{t('The left turns and the right turns cancel, as for a figure eight.', 'پیچ‌های چپ و راست همدیگر را خنثی می‌کنند، مثلِ هشتِ لاتین.')}
 				{:else}
-					{t('Each extra loop adds one whole turn, never a fraction of one.', 'هر حلقهٔ اضافه یک دورِ کامل اضافه می‌کند، هیچ‌وقت نه کسری از دور.')}
+					{t('Each extra loop adds one whole turn, never a fraction of one.', 'هر حلقهٔ اضافه یک دورِ کامل اضافه می‌کند؛ هیچ‌وقت کسری از دور به دست نمی‌آید.')}
 				{/if}
 			{/if}
 		</div>

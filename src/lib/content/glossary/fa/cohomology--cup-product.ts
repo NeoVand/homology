@@ -16,7 +16,7 @@ export const entries: Record<string, GlossaryText> = {
 	'leibniz-rule': {
 		term: 'قاعدهٔ لایبنیتس (برای ضرب کاپ)',
 		en: 'Leibniz rule',
-		def: 'اگر \\(\\varphi\\) یک \\(p\\)-هم‌زنجیر باشد، \\(\\delta(\\varphi\\smile\\psi) = \\delta\\varphi\\smile\\psi + (-1)^p\\varphi\\smile\\delta\\psi\\). این قاعده همزادِ \\(d(\\alpha\\wedge\\beta)=d\\alpha\\wedge\\beta+(-1)^k\\alpha\\wedge d\\beta\\) است و به خاطر آن است که هم‌دور ضربدر هم‌دور باز هم‌دور می‌شود.'
+		def: 'اگر \\(\\varphi\\) یک \\(p\\)-هم‌زنجیر باشد، \\(\\delta(\\varphi\\smile\\psi) = \\delta\\varphi\\smile\\psi + (-1)^p\\varphi\\smile\\delta\\psi\\). این قاعده همزادِ \\(d(\\alpha\\wedge\\beta)=d\\alpha\\wedge\\beta+(-1)^k\\alpha\\wedge d\\beta\\) است. نتیجه‌اش این است که هم‌دور ضربدر هم‌دور، باز هم‌دور می‌شود.'
 	},
 	ring: {
 		term: 'حلقهٔ جبری',
@@ -74,7 +74,7 @@ export const entries: Record<string, GlossaryText> = {
 	},
 	'diagonal-map': {
 		term: 'نگاشت قطری',
-		def: 'نگاشتِ \\(X\\to X\\times X\\) که \\(x\\) را به \\((x,x)\\) می‌برد. هر فضایی یکی از این نگاشت‌ها دارد، و چون اندازه‌ها را می‌شود در امتدادِ آن پس کشید، کوهمولوژی ضرب دارد.'
+		def: 'نگاشتِ \\(X\\to X\\times X\\) که \\(x\\) را به \\((x,x)\\) می‌برد. هر فضایی یکی از این نگاشت‌ها دارد، و چون اندازه‌گیری‌ها را می‌شود در امتدادِ آن پس کشید، کوهمولوژی ضرب دارد.'
 	},
 	'cross-product': {
 		term: 'ضرب ضربدری (در کوهمولوژی)',

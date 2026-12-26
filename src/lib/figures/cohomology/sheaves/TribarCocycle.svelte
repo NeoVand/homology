@@ -204,7 +204,7 @@
 		<p class="head">
 			{t(
 				'How far from the eye is the shared beam? The ring answers for the first piece of each pair, the dot for the second, and d is the ring’s distance divided by the dot’s.',
-				'تیرِ مشترک چقدر از چشم دور است؟ در هر جفت، حلقه جوابِ تکهٔ اول است و نقطه جوابِ تکهٔ دوم. d یعنی فاصلهٔ حلقه تقسیم بر فاصلهٔ نقطه.'
+				'تیرِ مشترک چقدر از چشم دور است؟ در هر جفت، دایرهٔ توخالی جوابِ تکهٔ اول است و نقطهٔ توپُر جوابِ تکهٔ دوم. d یعنی فاصلهٔ دایرهٔ توخالی تقسیم بر فاصلهٔ نقطه.'
 			)}
 		</p>
 		<div class="rows">
@@ -235,7 +235,7 @@
 	<Controls>
 		<Timeline bind:value={explode} duration={1.2} from={t('together', 'کنار هم')} to={t('apart', 'جدا از هم')} label={t('Pulling the pieces apart', 'دور کردنِ تکه‌ها از هم')} />
 		<Button onclick={matchTwo}>{t('Agree on two overlaps', 'توافق در دو هم‌پوشانی')}</Button>
-		<Button onclick={spread}>{t('Spread the blame', 'تقسیمِ تقصیر')}</Button>
+		<Button onclick={spread}>{t('Spread the blame', 'پخش کردنِ اختلاف')}</Button>
 	</Controls>
 	<Controls>
 		<span class="lead">{t('Rescale a piece about the eye: its drawing does not change', 'تکه‌ای را نسبت به چشم بزرگ یا کوچک کنید: نقاشی‌اش هیچ فرقی نمی‌کند')}</span>

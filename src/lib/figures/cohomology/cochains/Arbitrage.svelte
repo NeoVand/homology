@@ -127,11 +127,11 @@
 	</div>
 	<div class="readout ui">
 		<div class="line">
-			<Button variant="gold" onclick={send}>{say('Send $1,000 round', `${ltr('$1,000')} را یک دور بفرست`)}</Button>
+			<Button variant="gold" onclick={send}>{say('Send $1,000 round', `${ltr('$1,000')} را یک دور بفرستید`)}</Button>
 			<span class="val" class:ok={fair} class:bad={!fair} dir="ltr">{profit >= 0.005 ? '+' : profit <= -0.005 ? '−' : ''}${money(Math.abs(profit))}</span>
 			<span class="note">
 				{#if fair}
-					{say('No free money: these rates come from values.', 'پولِ بادآورده‌ای نیست: این نرخ‌ها از ارزش‌ها آمده‌اند.')}
+					{say('No free money: these rates come from values.', 'پولِ بادآورده‌ای نیست: هر نرخ نسبتِ ارزشِ دو ارز است.')}
 				{:else if profit > 0}
 					{say('Money from nothing: an arbitrage loop.', 'پول از هیچ: یک حلقهٔ آربیتراژ.')}
 				{:else}

@@ -98,7 +98,7 @@ export const gallery: Record<string, GalleryForm> = {
 		get blurb() {
 			return t(
 				'Closed but not exact on the punctured plane: loops beside the hole give 0, loops once around it give 2π.',
-				isolateMath('روی صفحهٔ سوراخ‌دار بسته است ولی دقیق نیست: حلقه‌های کنار حفره صفر می‌دهند، ولی حلقه‌ای که یک بار دورش بگردد نه: 2π.')
+				isolateMath('روی صفحهٔ سوراخ‌دار بسته است ولی دقیق نیست: حلقه‌های کنار حفره صفر می‌دهند، ولی حلقه‌ای که یک بار دورش بگردد 2π می‌دهد.')
 			);
 		}
 	},

@@ -205,7 +205,7 @@
 		{#if groups.length}
 			<span>{t('Zeros:', 'صفرها:')}</span>
 			{#each groups as g (g.type)}
-				<button type="button" style="--c:var(--{hue(g.index)})" onclick={() => show(g.at)} title={t('Turn the picture to show it', 'شکل را بچرخان تا دیده شود')}>
+				<button type="button" style="--c:var(--{hue(g.index)})" onclick={() => show(g.at)} title={t('Turn the picture to show it', 'شکل را بچرخانید تا دیده شود')}>
 					{num(g.at.length)}
 					{names(g.type, g.at.length)}
 					<b dir="ltr">{signed(g.index)}</b>

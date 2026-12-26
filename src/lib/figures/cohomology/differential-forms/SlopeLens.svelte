@@ -189,7 +189,7 @@
 		label={t('Curve', 'منحنی')}
 		options={[
 			{ value: 'square', label: t('parabola', 'سهمی') },
-			{ value: 'cube', label: t('cube', 'مکعب') },
+			{ value: 'cube', label: t('cube', 'توانِ سوم') },
 			{ value: 'corner', label: t('a corner', 'یک گوشه') }
 		]}
 	/>

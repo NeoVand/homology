@@ -125,7 +125,7 @@
 				{:else if P.key === 'g'}
 					{say('heights (a ranking):', 'ارتفاع‌ها (یک رتبه‌بندی):')} <span dir="ltr" class="nw">{ranking}</span>
 				{:else if P.key === 'c'}
-					{say('around the filled triangle:', 'دورِ مثلثِ پُر:')} <span dir="ltr" class="nw">{fracText(Math.abs(swirl))}</span> {say('on each edge', 'روی هر یال')}
+					{say('around the filled triangle:', 'دورِ مثلثِ توپُر:')} <span dir="ltr" class="nw">{fracText(Math.abs(swirl))}</span> {say('on each edge', 'روی هر یال')}
 				{:else}
 					{say('loop sum around the hole:', 'مجموع دورِ حفره:')} <span dir="ltr" class="nw">{fracText(holeSum)}</span>
 				{/if}

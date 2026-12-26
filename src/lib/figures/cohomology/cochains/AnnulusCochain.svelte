@@ -184,7 +184,7 @@
 			{:else if (unit ?? 1) > 1}
 				{say(`Each thin fence is one step of 1/${unit}.`, `هر پرچینِ نازک یک پلهٔ ${ltr(`1/${unit}`)} است.`)}
 			{:else}
-				{say('Each fence is one step up, on the side of its ticks.', 'هر پرچین یک پله بالا می‌رود، به طرفِ خارهایش.')}
+				{say('Each fence is one step up, on the side of its ticks.', 'از هر پرچین که به طرفِ خارهایش رد شوید، یک پله بالا رفته‌اید.')}
 			{/if}
 		</span>
 	</div>

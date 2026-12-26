@@ -56,7 +56,7 @@
 	/>
 </Controls>
 <div class="tri-fig">
-	<Svg viewBox="20 10 320 270" maxHeight={330} label={say('One filled triangle with numbers on its edges and the sum around it', 'یک مثلثِ پُر با عددهایی روی یال‌ها، و مجموعشان در یک دور')}>
+	<Svg viewBox="20 10 320 270" maxHeight={330} label={say('One filled triangle with numbers on its edges and the sum around it', 'یک مثلثِ توپُر با عددهایی روی یال‌ها، و مجموعشان در یک دور')}>
 		<OGraphView
 			{pos}
 			{edges}

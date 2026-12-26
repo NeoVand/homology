@@ -94,7 +94,7 @@
 	);
 	const jamIx = $derived(n - 1); // the mesh between the last gear and the first
 	const sumTeX = $derived(
-		`\\underbrace{1 + 1 + \\cdots + 1}_{\\text{${say(`${n} meshes`, `${num(n)} درگیری`)}}} = ${n} \\equiv ${n % 2} \\pmod 2`
+		`\\underbrace{1 + 1 + \\cdots + 1}_{\\text{${say(`${n} meshes`, `${num(n)} جفتِ درگیر`)}}} = ${n} \\equiv ${n % 2} \\pmod 2`
 	);
 	const known = (i: number) => follow < 0 || follow > i;
 	const walkedAll = $derived(follow < 0 || follow > n);

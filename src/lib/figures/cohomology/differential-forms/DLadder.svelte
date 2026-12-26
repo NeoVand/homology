@@ -168,7 +168,7 @@
 			<p>{#if isFa()}قضیهٔ دیورژانس. مرزِ جسمِ \(V\) پوستش است.{:else}The divergence theorem. The boundary of a solid \(V\) is its skin.{/if}</p>
 		{:else}
 			<p>\(d\circ d = 0, \qquad \partial\circ\partial = 0\)</p>
-			<p>{#if isFa()}در هر کدام از دو سطر، دو گامِ پشت سر هم به صفر می‌رسد. بالا: \(\operatorname{curl}(\operatorname{grad} f) = 0\) و \(\operatorname{div}(\operatorname{curl}\mathbf F) = 0\). پایین: لبهٔ یک سطح سر و ته ندارد، و پوستِ یک جسم لبه ندارد.{:else}Two steps along either row give zero. Above: \(\operatorname{curl}(\operatorname{grad} f) = 0\) and \(\operatorname{div}(\operatorname{curl}\mathbf F) = 0\). Below: the edge of a surface has no ends, and the skin of a solid has no edge.{/if}</p>
+			<p>{#if isFa()}در هر کدام از دو سطر، دو گامِ پشت سر هم به صفر می‌رسد. بالا: \(\operatorname{curl}(\operatorname{grad} f) = 0\) و \(\operatorname{div}(\operatorname{curl}\mathbf F) = 0\). پایین: لبهٔ یک سطح منحنیِ بسته است و سرِ آزاد ندارد، و پوستِ یک جسم لبه ندارد.{:else}Two steps along either row give zero. Above: \(\operatorname{curl}(\operatorname{grad} f) = 0\) and \(\operatorname{div}(\operatorname{curl}\mathbf F) = 0\). Below: the edge of a surface has no ends, and the skin of a solid has no edge.{/if}</p>
 		{/if}
 	</div>
 </div>

@@ -229,7 +229,7 @@
 		</div>
 		<div class="verdict" class:ok={agree}>
 			{#if agree}
-				{t('The loops of the nerve that bound nothing match the holes one for one: the nerve theorem at work.', 'هر حلقهٔ عصب که مرزِ چیزی نیست جفتِ یک حفره است، یکی به یکی: قضیهٔ عصب سرِ کار است.')}
+				{t('The loops of the nerve that bound nothing match the holes one for one: the nerve theorem at work.', 'هر حلقهٔ عصب که مرزِ چیزی نیست جفتِ یک حفره است، یکی به یکی: این همان قضیهٔ عصب است.')}
 			{:else}
 				{t('Two disks only just touch here. Nudge one and the counts agree again.', 'اینجا دو قرص فقط به هم مماس‌اند. یکی را کمی تکان بدهید تا دو عدد باز یکی شوند.')}
 			{/if}

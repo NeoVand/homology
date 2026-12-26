@@ -41,7 +41,7 @@
 			),
 			three: t(
 				'The circle pierces the third wall in a single point: codimension \\(1+1+1=3\\). Slide the walls wherever you like: there is always one such point, and only one.',
-				'دایره در یک نقطه از دیوار سوم رد می‌شود: هم‌بُعد \\(1+1+1=3\\). دیوارها را هر جا می‌خواهید ببرید؛ این نقطه همیشه هست و همیشه هم یکی است.'
+				'دایره در یک نقطه از دیوار سوم رد می‌شود: هم‌بُعد \\(1+1+1=3\\). دیوارها را هر جا می‌خواهید ببرید؛ همیشه دقیقاً یک نقطهٔ برخورد هست.'
 			),
 			square: t(
 				'A wall and a copy pushed off it are parallel. They never meet, so the square is zero.',

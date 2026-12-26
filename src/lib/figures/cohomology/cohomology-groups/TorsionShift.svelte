@@ -45,7 +45,7 @@
 
 <div class="ts">
 	<div class="pic">
-		<Svg viewBox="30 0 300 280" maxHeight={300} label={t('The projective plane as a square with opposite sides glued with a twist, cut into two triangles', 'صفحهٔ تصویری: مربعی که ضلع‌های روبه‌رویش با تاب به هم چسبیده‌اند، بریده به دو مثلث')}>
+		<Svg viewBox="30 0 300 280" maxHeight={300} label={t('The projective plane as a square with opposite sides glued with a twist, cut into two triangles', 'صفحهٔ تصویری: مربعی که ضلع‌های روبه‌رویش سروته به هم چسبیده‌اند و به دو مثلث بریده شده است')}>
 			<GluingSquare
 				preset="rp2"
 				x={x0}
@@ -105,7 +105,7 @@
 		{#if isFa()}
 			{#if step === 0}
 				<p>
-					ضلع‌های روبه‌روی یک مربع را با تاب به هم بچسبانید: \(a\) به \(a\) و \(b\) به \(b\)، طوری که پیکان‌ها روی هم بیفتند. چهار گوشه دو رأس می‌شوند،
+					ضلع‌های روبه‌روی یک مربع را سروته به هم بچسبانید: \(a\) به \(a\) و \(b\) به \(b\)، طوری که پیکان‌ها روی هم بیفتند. چهار گوشه دو رأس می‌شوند،
 					\(v\) و \(w\). یال‌ها \(a\) و \(b\) هستند (از \(v\) به \(w\)) و قطرِ \(c\) (از \(w\) به \(w\)). مرزِ دو مثلث این است:
 				</p>
 				<p class="eq">\(\partial T_1 = a - b + c, \qquad \partial T_2 = -a + b + c.\)</p>

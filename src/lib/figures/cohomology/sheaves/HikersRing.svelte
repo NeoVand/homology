@@ -226,7 +226,7 @@
 		{:else if sum !== 0 && closed === 2}
 			{t(
 				`Two gaps are closed, and the whole sum, ${DRIFT} metres, has gathered in the third. Close that one, and another opens.`,
-				`دو شکاف بسته شد و کلِ آن ${num(DRIFT)} متر رفت در شکافِ سوم. آن را هم که ببندید، یکی دیگر باز می‌شود.`
+				`دو شکاف بسته شد و همهٔ جمعِ اختلاف‌ها، یعنی ${num(DRIFT)} متر، رفت در شکافِ سوم. آن را هم که ببندید، یکی دیگر باز می‌شود.`
 			)}
 		{:else}
 			{t(
