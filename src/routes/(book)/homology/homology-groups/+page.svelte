@@ -35,6 +35,7 @@
 	import TorusKleinPair from '$lib/figures/homology/homology-groups/TorusKleinPair.svelte';
 	import RankBudget from '$lib/figures/homology/homology-groups/RankBudget.svelte';
 	import Gallery from '$lib/figures/homology/homology-groups/Gallery.svelte';
+	import Machine from '$lib/figures/homology/homology-groups/Machine.svelte';
 	import FlatComplex from '$lib/figures/homology/homology-groups/FlatComplex.svelte';
 	import { hollowTriangle, filledTriangle, hollowTetrahedron, torusGrid, kleinGrid } from '$lib/figures/homology/homology-groups/complexes';
 
@@ -558,6 +559,13 @@
 <Figure num="3.3.12" title="Same numbers, different surfaces" hint="Drag to rotate">
 	<TorusKleinPair lens="Z2" />
 	{#snippet caption()}The torus and the Klein bottle, each built from the 3×3 grid. Through the \(\Z/2\) lens they look identical: one piece, two independent loops \(a\) and \(b\), and the sum of all triangles (violet) as a 2-cycle. Yet one surface is orientable and the other is not.{/snippet}
+</Figure>
+
+<p>Now the whole chapter as a single machine. A shape goes in, and while it is still half outside, its homology begins to come out on the other side: \(H_0\), \(H_1\) and \(H_2\), in that order. Send the shapes through with whole numbers first. Then switch to \(\Z/2\) and watch the last two.</p>
+
+<Figure num="3.3.13" title="The machine" hint="Press play · or push the shapes through by hand">
+	<Machine />
+	{#snippet caption()}Shapes on the left of the line, algebra on the right. The question marks stand for what we have not computed yet: over the integers we only know \(H_0\) of the Klein bottle. Mod 2 we know all three, and what comes out for it is what came out for the torus.{/snippet}
 </Figure>
 
 <p>So here are two surfaces that <Ref to="topology/manifolds" /> showed to be different. One is orientable and the other is not; one sits happily in space and the other cannot. And yet they have the same Euler characteristic and the same mod-2 Betti numbers. Has homology failed us?</p>

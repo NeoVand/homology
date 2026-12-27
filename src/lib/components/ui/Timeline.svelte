@@ -3,7 +3,7 @@
 	// play/pause, and a scrub bar with the two end states named at its ends.
 	// It owns the animation, so a figure only binds `value`.
 	import { num, t } from '$lib/i18n';
-	import { onDestroy } from 'svelte';
+	import { onDestroy, untrack } from 'svelte';
 	import Icon from './Icon.svelte';
 	import { PauseIcon, PlayIcon, ResetIcon } from '$lib/icons';
 
@@ -20,6 +20,7 @@
 		label,
 		/** play forwards then backwards forever, instead of stopping at the end */
 		loop = false,
+		/** whether it runs; set it to false to stop it */
 		playing = $bindable(false),
 		readout
 	}: {
@@ -84,6 +85,9 @@
 		if (playing) stop();
 		else run();
 	}
+	$effect(() => {
+		if (!playing) untrack(stop);
+	});
 	onDestroy(stop);
 </script>
 
