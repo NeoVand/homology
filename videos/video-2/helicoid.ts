@@ -1,0 +1,20 @@
+// the line of numbers, and what becomes of it when it is turned: every number draws a thread, and all of them together make a winding band
+import { THREE, clamp } from '../v1/eng';
+import { Thread } from '../v1/thread';
+import { V, pebble } from './parts';
+export interface HelicoidOpts { /** numbers from −n to n */ n: number; u: number; /** height of one half turn */ h: number; /** how many half turns are stacked */ turns?: number; r?: number; glass?: boolean; width?: number }
+export function helicoid(o: HelicoidOpts) {
+	const N = o.turns ?? 1, g = new THREE.Group(), T: { n: number; th: Thread }[] = [], top = (N * o.h) / 2, bars: { k: number; th: Thread; b: THREE.Object3D[] }[] = [], R = o.n * o.u;
+	const P = (n: number, y: number, a: number, v: THREE.Vector3) => v.set(n * o.u * Math.cos(a), y, -n * o.u * Math.sin(a));
+	for (let n = -o.n; n <= o.n; n++) { const th = new Thread(150, { width: o.width ?? 1.05, halo: 9, waves: 0.8, phase: 0.07 * (n + o.n), hue: n < 0 ? 0.42 : n ? 0 : 0.1 }); g.add(th.mesh); T.push({ n, th }); }
+	for (let k = 0; k <= N; k++) { const th = new Thread(60, { width: 1.5, halo: 11, waves: 0.8 }), b = Array.from({ length: 2 * o.n + 1 }, (_, i) => pebble(V(), i === o.n ? 'ivory' : i < o.n ? 'violet' : 'gold', (o.r ?? 0.045) * (i === o.n ? 1.1 : 1), 5)); g.add(th.mesh, ...b); bars.push({ k, th, b }); }
+	const m = 40, k = 26, pos = new Float32Array(3 * (m + 1) * (N * k + 1)), uv: number[] = [], idx: number[] = []; for (let j = 0; j <= N * k; j++) for (let i = 0; i <= m; i++) { uv.push(i / m, j / k); if (i < m && j < N * k) { const q = j * (m + 1) + i; idx.push(q, q + 1, q + m + 2, q, q + m + 2, q + m + 1); } }
+	const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(pos, 3)); G.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); G.setIndex(idx); G.computeVertexNormals(); const uK = { value: 1 }, uT = { value: 0 }, skin = new THREE.Mesh(G, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { k: uK, uTime: uT }, vertexShader: 'varying vec3 N,P; varying vec2 q; void main(){ q=uv; N=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.); P=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }', fragmentShader: 'uniform float k,uTime; varying vec3 N,P; varying vec2 q; void main(){ vec3 n=normalize(N),v=normalize(cameraPosition-P); float d=abs(dot(n,v)), f=pow(1.-d,1.8); float g=1.-d; vec3 c=mix(vec3(.10,.13,.44),vec3(.13,.40,.72),smoothstep(.05,.55,g)); c=mix(c,vec3(.52,.36,.86),smoothstep(.5,.85,g)); c=mix(c,vec3(.90,.46,.76),smoothstep(.84,1.,g)); c*=1.+.08*sin(uTime*.3+P.y*2.); gl_FragColor=vec4(c,(.16+.34*f)*k); }' })); skin.frustumCulled = false; skin.renderOrder = 1.8; if (o.glass !== false) g.add(skin); const v = V(), last = { a: NaN };
+	/** turned: 0 = straight down, 1 = half a turn for each storey (or, as a list, the angle of every storey, in half turns); how much is there */
+	const at = (t: number, turned: number, op = 1, star?: number) => {
+		if (last.a !== turned) { last.a = turned; const A = (y: number) => clamp((top - y) / (N * o.h)) * N * turned * Math.PI; for (const { n, th } of T) th.lay((x, q) => { const y = top - x * N * o.h; P(n, y, A(y), q); }); for (const { k: q, th, b } of bars) { const y = top - q * o.h, a = A(y); th.lay((x, z) => P((2 * x - 1) * (o.n + 0.45), y, a, z)); b.forEach((x, i) => P(i - o.n, y, a, x.position)); }
+			for (let j = 0; j <= N * k; j++) for (let i = 0; i <= m; i++) { const y = top - (j / k) * o.h; P(((2 * i) / m - 1) * o.n, y, A(y), v); const q = 3 * (j * (m + 1) + i); pos[q] = v.x; pos[q + 1] = v.y; pos[q + 2] = v.z; } G.attributes.position.needsUpdate = true; G.computeVertexNormals(); }
+		g.visible = op > 0.003; for (const { n, th } of T) th.at(t, 1, op * (n ? 0.85 : 0.5) * (star === undefined ? 1 : n === star ? 1.7 : 0.5)); for (const { th, b } of bars) { th.at(t, 1, op); for (const x of b) x.visible = op > 0.3; } uK.value = op; uT.value = t;
+	};
+	return { g, at, P, top, R, bars };
+}
