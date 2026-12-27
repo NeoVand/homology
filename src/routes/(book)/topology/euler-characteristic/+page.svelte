@@ -128,11 +128,11 @@
 	\(F\), the number of faces. Then we compute \(V - E + F\). Try it in the gallery below; the figure does the counting with you.
 </p>
 
-<Figure num="2.6.1" title="A gallery of polyhedra" hint="Choose a solid · tap a count · drag to rotate">
+<Figure num="2.6.1" title="A gallery of polyhedra" hint="Choose a solid · count it · drag to rotate">
 	<PolyhedronGallery />
 	{#snippet caption()}
-		Pick a solid and tap \(V\), \(E\) or \(F\) to watch the vertices, edges or faces counted one by one. However the numbers change,
-		\(V - E + F\) is always \(2\).
+		Pick a solid and let it be counted: its vertices light up one by one, then its edges, then its faces, and the sum writes itself
+		behind them. However the numbers change, \(V - E + F\) is always \(2\).
 	{/snippet}
 </Figure>
 
