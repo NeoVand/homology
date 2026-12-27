@@ -769,8 +769,8 @@ export function ghostCore(c: PaletteName | number | string, opacity: number) {
 }
 
 /**
- * A bead is solid: it marks the pixels it covers, and neither the faint line behind it nor a halo is drawn
- * over them. (Glass is different: lines do show through it.)
+ * A bead is solid: it marks the pixels it covers, and the faint line behind it is not drawn over them. (Glass
+ * is different: lines do show through it.)
  */
 const BEAD = 1;
 function markBead(m: THREE.Material) {
@@ -1113,7 +1113,8 @@ export function glowPoint(
 		opacity: 0.9
 	});
 	ahead(spriteMat, 0.28);
-	notOnBeads(spriteMat);
+	// at night the halo is light and lies over its bead too; by day it is a shade, and would only darken it
+	if (theme.day) notOnBeads(spriteMat);
 	const sprite = new THREE.Sprite(spriteMat);
 	const hs = size * (o.halo ?? 9);
 	sprite.scale.set(hs, hs, 1);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { holeRim, JoinedTori, smoothed } from './connectedSum';
+import { holeRim, JoinedTori } from './connectedSum';
 import { eulerCharacteristic, torusField } from './implicit';
 
 const J = new JoinedTori(0.05);
@@ -63,7 +63,10 @@ describe('the connected sum of two tori, as one moving surface', () => {
 	});
 
 	it('is smoothed into the surface of genus two without folding on the way', () => {
-		const end = smoothed(mesh, J.cs, J.g2);
+		// worked out in small bits, as in the figure
+		expect(J.prepare(1)).toBe(false);
+		while (!J.prepare(5));
+		const end = J.finish();
 		let off = 0;
 		for (let i = 0; i < end.positions.length; i += 3) off = Math.max(off, Math.abs(J.g2.f(end.positions[i], end.positions[i + 1], end.positions[i + 2])));
 		expect(off).toBeLessThan(1e-3);

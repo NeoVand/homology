@@ -105,7 +105,7 @@
 				normal.needsUpdate = true;
 			}
 			// once the two circles have met there is only one
-			if (meet >= 1) sum.seam(phase >= 3 ? sum.finish() : (position.array as Float32Array), RIM, tori[0].rim.points);
+			if (meet >= 1) sum.seam(phase >= 3 ? sum.finish().positions : (position.array as Float32Array), RIM, tori[0].rim.points);
 			tori.forEach(({ rim }, k) => {
 				setGlowFade(rim.group, k && meet >= 1 ? 0 : clamp(open * 8));
 				if (rim.visible) rim.update();
@@ -138,8 +138,15 @@
 		};
 		draw();
 		api.set(step);
+		// the last step takes some working out: a little at a time, long before it is needed
+		let later = 0;
+		const prepare = () => {
+			if (!sum.prepare(6)) later = window.setTimeout(prepare, 24);
+		};
+		later = window.setTimeout(prepare, 300);
 		return {
 			dispose: () => {
+				clearTimeout(later);
 				api = null;
 			}
 		};

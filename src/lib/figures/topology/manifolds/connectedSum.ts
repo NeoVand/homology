@@ -6,13 +6,14 @@
 import { connectedSumShapes, genusShape, gradient, project, surfaceNets, torusField, type Field, type GenusShape, type Mesh } from './implicit';
 
 type P3 = [number, number, number];
+type Smoothed = { positions: Float32Array; normals: Float32Array };
 const TAU = 2 * Math.PI;
 const smooth = (x: number) => x * x * (3 - 2 * x);
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 
 /** where fn changes from negative to positive between lo and hi */
 function root(fn: (x: number) => number, lo: number, hi: number) {
-	for (let i = 0; i < 40; i++) {
+	for (let i = 0; i < 26; i++) {
 		const mid = (lo + hi) / 2;
 		if (fn(mid) < 0) lo = mid;
 		else hi = mid;
@@ -53,7 +54,8 @@ export class JoinedTori {
 	/** corners near the holes, which the finished tube has lifted off the torus a little, and by how much */
 	private readonly near: { i: number; shift: P3 }[] = [];
 
-	private end: { positions: Float32Array; normals: Float32Array } | null = null;
+	private work: Generator<void, Smoothed> | null = null;
+	private end: Smoothed | null = null;
 	private middle: number[] | null = null;
 
 	constructor(h = 0.05, hole = 0.36) {
@@ -202,19 +204,29 @@ export class JoinedTori {
 
 	/** The surface on its way from the joined tori (m = 0) to the surface of genus two (m = 1). */
 	smoothOut(m: number, positions: Float32Array, normals: Float32Array) {
-		this.end ??= smoothed(this.mesh, this.cs, this.g2);
 		const { positions: P, normals: N } = this.mesh;
-		const { positions: Q, normals: M } = this.end;
+		const { positions: Q, normals: M } = this.finish();
 		for (let i = 0; i < P.length; i++) {
 			positions[i] = P[i] + (Q[i] - P[i]) * m;
 			normals[i] = N[i] + (M[i] - N[i]) * m;
 		}
 	}
 
-	/** The corners at the end of the way, on the surface of genus two. */
-	finish() {
-		this.end ??= smoothed(this.mesh, this.cs, this.g2);
-		return this.end.positions;
+	/** Work out where every corner goes in the end, for about so many milliseconds at a time; true when it is done. */
+	prepare(ms: number): boolean {
+		this.work ??= smoothing(this.mesh, this.cs, this.g2);
+		const from = performance.now();
+		while (!this.end && performance.now() - from < ms) {
+			const { done, value } = this.work.next();
+			if (done) this.end = value;
+		}
+		return !!this.end;
+	}
+
+	/** The surface of genus two, corner by corner. */
+	finish(): Smoothed {
+		this.prepare(Infinity);
+		return this.end!;
 	}
 
 	/** Where the moving surface meets the plane x = 0: the circle along which the two pieces are glued. */
@@ -223,7 +235,7 @@ export class JoinedTori {
 			// only triangles that are across the plane at one end of the way, or change sides, can ever cross it
 			this.middle = [];
 			const { positions: P, indices } = this.mesh;
-			const Q = this.finish();
+			const Q = this.finish().positions;
 			for (let t = 0; t < indices.length; t += 3) {
 				const xs = [0, 1, 2].flatMap((e) => [P[3 * indices[t + e]], Q[3 * indices[t + e]]]);
 				if (Math.min(...xs) <= 0 && Math.max(...xs) >= 0) this.middle.push(indices[t], indices[t + 1], indices[t + 2]);
@@ -261,9 +273,9 @@ export class JoinedTori {
  * Where each corner of the joined tori goes when they are smoothed into the surface of genus two: the rings keep
  * their shape, and the tube shortens and swells into the neck. Every corner is moved near its place by
  * squeezing along x and stretching across, then pulled onto the surface; some rounds of relaxing even out the
- * triangles, so that none of them turns over on the way.
+ * triangles, so that none of them turns over on the way. It takes a while, so it can be done bit by bit.
  */
-export function smoothed(m: Mesh, cs: ReturnType<typeof connectedSumShapes>, g2: GenusShape, rounds = 36): { positions: Float32Array; normals: Float32Array } {
+function* smoothing(m: Mesh, cs: ReturnType<typeof connectedSumShapes>, g2: GenusShape, rounds = 36): Generator<void, Smoothed> {
 	const { c, R, r, facing, tube } = cs;
 	const to = Math.abs(g2.centres[0]);
 	const squeeze = (u: number) => {
@@ -295,6 +307,7 @@ export function smoothed(m: Mesh, cs: ReturnType<typeof connectedSumShapes>, g2:
 	const between: number[] = [];
 	const free = new Uint8Array(n);
 	for (let i = 0; i < n; i++) {
+		if (i % 1000 === 999) yield;
 		const [x, y, z] = [m.positions[3 * i], m.positions[3 * i + 1], m.positions[3 * i + 2]];
 		const u = Math.abs(x);
 		const X = squeeze(u);
@@ -333,10 +346,12 @@ export function smoothed(m: Mesh, cs: ReturnType<typeof connectedSumShapes>, g2:
 			settle(g2.f);
 			P.set(p, 3 * i);
 		}
+		yield;
 	}
 	const N = new Float32Array(3 * n);
 	const g: P3 = [0, 0, 0];
 	for (let i = 0; i < n; i++) {
+		if (i % 1000 === 999) yield;
 		p[0] = P[3 * i];
 		p[1] = P[3 * i + 1];
 		p[2] = P[3 * i + 2];
