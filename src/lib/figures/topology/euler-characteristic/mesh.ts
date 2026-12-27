@@ -129,3 +129,27 @@ export function isClosedOrientedSurface(m: PolyMesh): boolean {
 	}
 	return true;
 }
+
+/** Does the edge ab lie on the edge cd? */
+function liesOn(a: V3, b: V3, c: V3, d: V3): boolean {
+	const cd = sub(d, c);
+	const L = norm(cd);
+	return [a, b].every((p) => {
+		const cp = sub(p, c);
+		const s = (cp[0] * cd[0] + cp[1] * cd[1] + cp[2] * cd[2]) / L;
+		return norm(cross(cp, cd)) / L < 1e-6 && s > -1e-6 && s < L + 1e-6;
+	});
+}
+
+/**
+ * What one mesh has and the other, from which it was made by moves, has not: the corners, and the edges that are
+ * not simply a part of an old edge. (New corners always come at the end of the list.)
+ */
+export function newParts(old: PolyMesh, m: PolyMesh): { corners: number[]; edges: [number, number][] } {
+	const before = meshEdges(old);
+	const keys = new Set(before.map((e) => e.join(',')));
+	return {
+		corners: m.pos.map((_, i) => i).filter((i) => i >= old.pos.length),
+		edges: meshEdges(m).filter(([a, b]) => !keys.has(`${a},${b}`) && !before.some(([c, d]) => liesOn(m.pos[a], m.pos[b], old.pos[c], old.pos[d])))
+	};
+}
