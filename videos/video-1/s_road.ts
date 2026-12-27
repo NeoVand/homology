@@ -1,3 +1,4 @@
+import { cornerMark } from './ergo';
 import { Thread } from './thread';
 // the road through the book, four ideas to hold on to, and the way out
 import { THREE, W, H, type Shot, words, seg, lin, lerp, key, win, dim, grow, clamp, ease, TAU, row } from './eng';
@@ -75,7 +76,7 @@ export const shots: Record<string, Shot> = {
 		a: c_('in the next video') - 0.5, b: 753.633,
 		make(s) {
 			const nx = c_('with numbers'), be = c_('we start at the very'), see = c_('see you there'); const X0 = 330, D = 210, Y = 560, g = s.draw('g'), ln = s.draw('path', { d: `M${X0 - 90} ${Y}H${X0 + 6 * D + 90}`, stroke: 'var(--blue)', 'stroke-width': 4, 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': '1 2' }, g); const tk = [0, 1, 2, 3, 4, 5, 6].map((k) => { const t = be + 0.2 + 0.2 * k; s.cue(t, 'step', { v: k, p: -0.6 + 0.2 * k }); return { t, e: s.draw('path', { d: `M${X0 + k * D} ${Y - 20}v40`, stroke: 'var(--blue)', 'stroke-width': 4, 'stroke-linecap': 'round' }, g), i: s.tex(String(k), { x: X0 + k * D, y: Y + 92, s: 92, in: [t, 0.6], out: [see - 0.5, 0.8] }) }; }); const hal = s.draw('circle', { cy: Y, r: 40, fill: 'var(--gold)', opacity: 0.25 }, g), dot = s.draw('circle', { cy: Y, r: 15, fill: 'var(--gold)' }, g); void nx;
-			s.word('Homology and cohomology', { x: 960, y: 505, s: 100, w: 600, in: [see + 0.4, 1.1], out: [752.5, 1.0] }); s.word('from scratch', { x: 960, y: 610, s: 58, it: true, c: 'var(--gold)', in: [see + 0.85, 1.1], out: [752.5, 1.0] }); s.word('neovand.github.io/homology', { x: 960, y: 760, s: 44, c: 'var(--dim)', in: [see + 1.25, 1.1], out: [752.5, 1.0] }); s.cue(see + 0.3, 'end');
+			s.word('Homology and cohomology', { x: 960, y: 505, s: 100, w: 600, in: [see + 0.4, 1.1], out: [752.5, 1.0] }); s.word('from scratch', { x: 960, y: 610, s: 58, it: true, c: 'var(--gold)', in: [see + 0.85, 1.1], out: [752.5, 1.0] }); s.word('neovand.github.io/homology', { x: 960, y: 760, s: 44, c: 'var(--dim)', in: [see + 1.25, 1.1], out: [752.5, 1.0] }); s.cue(see + 0.3, 'end'); cornerMark(s, 748.45);
 			s.on((t) => { ln.setAttribute('stroke-dashoffset', (1 - seg(t, s.a + 0.3, s.a + 1.9)).toFixed(4)); tk.forEach(({ t: u, e }) => e.setAttribute('opacity', seg(t, u - 0.2, u + 0.3).toFixed(3))); const x = key(t, [[be + 0.1, 0], [be + 1.8, 6], [see - 0.2, 6.02]]); for (const c of [dot, hal]) { c.setAttribute('cx', (X0 + D * x).toFixed(1)); c.setAttribute('opacity', (seg(t, be - 0.4, be + 0.2) * (c === hal ? 0.25 : 1)).toFixed(3)); } g.setAttribute('opacity', (1 - seg(t, see - 0.5, see + 0.3)).toFixed(3)); s.orbit(0, 0, 10); });
 		}
 	}

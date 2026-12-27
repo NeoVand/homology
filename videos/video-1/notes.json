@@ -1,0 +1,251 @@
+[
+[
+124.75,
+135.3,
+[
+"$\\Z$ is the group of all whole numbers: $\\dots,-2,-1,0,1,2,\\dots$ and $\\Z\\oplus\\Z$ is made of pairs of them.",
+"$\\R^2$, the plane, is a vector space. We’ll build both slowly."
+],
+"Chapters 1.3 to 1.5"
+],
+[
+138.3,
+143.2,
+[
+"Their first homology groups. $0$ is the group with a single element."
+],
+"Chapter 3.3"
+],
+[
+146.0,
+151.55,
+[
+"Three groups for every shape: its homology $H_0,\\,H_1,\\,H_2$. $\\Z^2$ is short for $\\Z\\oplus\\Z$."
+],
+"Chapter 3.3"
+],
+[
+152.0,
+155.15,
+[
+"$\\Z/2$ is the group of $0$ and $1$ in which $1+1=0$."
+],
+"Chapter 1.3"
+],
+[
+187.4,
+191.9,
+[
+"$V-E+F$ is called",
+"the Euler characteristic."
+],
+"Chapter 2.6"
+],
+[
+264.6,
+269.7,
+[
+"$\\sim$ is read “is homologous to”: together,",
+"the two sides bound a region."
+],
+"Chapter 3.1"
+],
+[
+294.2,
+299.4,
+[
+"$\\partial$ is the boundary operator: triangles go",
+"to their edges, and edges to their ends."
+],
+"Chapter 3.2"
+],
+[
+300.7,
+305.3,
+[
+"The kernel is what a matrix takes to zero.",
+"The rank is the size of what it reaches."
+],
+"Chapters 1.5 and 3.4"
+],
+[
+307.7,
+311.2,
+[
+"$S^{10}$ is the sphere of dimension ten."
+],
+"Chapter 2.2"
+],
+[
+323.5,
+327.6,
+[
+"$H_1$ is the first homology group, $S^2$ the sphere, $T^2$ the torus."
+],
+"Chapter 3.3"
+],
+[
+334.2,
+343.3,
+[
+"The kernel, $\\ker$: what has no boundary. The image, $\\im$: what is a boundary.",
+"The bar means that cycles count as the same when they differ by a boundary."
+],
+"Chapter 3.3"
+],
+[
+364.4,
+367.8,
+[
+"$c$ is a torsion element: a multiple of it is zero."
+],
+"Chapter 3.4",
+1090
+],
+[
+373.2,
+381.6,
+[
+"$K$ is the Klein bottle. $\\Z/2$ is the group",
+"of $0$ and $1$ in which $1+1=0$."
+],
+"Chapter 3.4",
+1190
+],
+[
+391.4,
+402.6,
+[
+"$f_*$ is the map of groups made from $f$.",
+"$g\\circ f$ means first $f$, then $g$."
+],
+"Chapter 3.5"
+],
+[
+423.9,
+427.2,
+[
+"$f(x)=x$ says that the point $x$ stays where it is."
+],
+"Chapter 3.5"
+],
+[
+432.3,
+436.2,
+[
+"$H_1$ of a circle, a disk,",
+"and a circle."
+],
+"Chapter 3.5"
+],
+[
+441.4,
+446.6,
+[
+"$p$ and $q$ are the strategies of two players.",
+"Neither gains by changing alone."
+],
+null
+],
+[
+454.7,
+459.3,
+[
+"$H^n$, with the $n$ on top, is cohomology.",
+"$\\varphi$ is a cocycle: it measures loops."
+],
+"Chapter 4.2",
+1262
+],
+[
+487.4,
+491.6,
+[
+"$[d]$ is a cohomology class. For any real object, it is $1$."
+],
+"Chapter 4.7"
+],
+[
+509.5,
+512.3,
+[
+"$H^1=0$ would mean: local pieces always fit."
+],
+"Chapter 4.7"
+],
+[
+523.9,
+529.9,
+[
+"$\\omega$ is a differential form, $d\\omega$ is its derivative, and $\\partial M$ is the boundary of $M$."
+],
+"Chapter 4.3"
+],
+[
+535.4,
+543.6,
+[
+"$K$ is the curvature at a point, and $\\int_S$ adds it up over the whole surface."
+],
+"Chapter 4.8"
+],
+[
+546.4,
+550.9,
+[
+"$\\chi(S)$ is the Euler characteristic, the number from before."
+],
+"Chapter 4.8"
+],
+[
+553.9,
+557.8,
+[
+"$b_0,\\,b_1,\\,b_2$ are the Betti numbers, the ranks of homology."
+],
+"Chapter 3.3",
+1010
+],
+[
+574.9,
+582.0,
+[
+"$\\sigma_{xy}$ is the Hall conductance. $e$ is the charge of an electron, and $h$ is Planck’s constant."
+],
+"Chapter 4.8"
+],
+[
+586.2,
+591.6,
+[
+"$\\nu$ is a Chern number: $F$ is a curvature on $T^2$, the torus of an electron’s momenta."
+],
+"Chapter 4.8"
+],
+[
+611.9,
+616.7,
+[
+"$b_1$ counts the independent loops, and $b_2$ the closed surfaces."
+],
+"Chapter 3.8"
+],
+[
+625.7,
+629.0,
+[
+"$\\mathit{Kh}$ is Khovanov homology. Rank $2$: it can be undone."
+],
+"Chapter 3.7",
+545
+],
+[
+706.6,
+714.7,
+[
+"$X/{\\sim}$ is a quotient, $\\ker f$ a kernel, $\\im f$ an image, and $a+b+c$ a formal sum.",
+"$f_*$ and $f^*$ are the maps of homology and of cohomology."
+],
+"Chapters 1.2 to 1.5, 3.5 and 4.2"
+]
+]

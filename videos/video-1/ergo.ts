@@ -1,5 +1,5 @@
 // the mark of the channel: a trefoil knot that holds the three dots of ∴, "therefore". The curve is measured from the logo itself.
-import { THREE, W, H, type Stage, clamp, seg } from './eng';
+import { THREE, W, H, type Stage, clamp, seg, lerp } from './eng';
 import C from './ergo.json';
 const L = `normalize(vec3(-.42,.74,.62))`;
 const vs = `attribute float aAO; attribute float aS; varying vec3 N,P; varying float A,S; void main(){ N=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.); P=w.xyz; A=aAO; S=aS; gl_Position=projectionMatrix*viewMatrix*w; }`;
@@ -32,4 +32,10 @@ export class Ergo {
 		this.balls.forEach((b, i) => { const e = dots[i], u = (b.material as THREE.ShaderMaterial).uniforms; u.k.value = e * k; b.visible = e * k > 0.003; b.scale.setScalar(0.6 + 0.4 * e); });
 	}
 }
-void W; void H; void seg;
+/** the mark in the corner at the bottom right of a scene, 210 px: it begins at t0, ties itself, stays, and goes with the picture (5.1 s) */
+export function cornerMark(s: Stage, t0: number, n = 210, x = 1671, y = 812) {
+	const D = devicePixelRatio, r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }), sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(18, 1, 0.1, 200), m = new Ergo({ add: (o: any) => (sc.add(o), o) } as any, true), c = document.createElement('canvas'), g = c.getContext('2d')!;
+	r.setClearColor(0, 0); r.setPixelRatio(1); r.setSize(2 * n * D, 2 * n * D); c.width = c.height = n * D; c.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${n}px;height:${n}px;visibility:visible`; s.layer.append(c); cam.position.set(0, 0, 38); cam.lookAt(0, 0, 0); g.imageSmoothingQuality = 'high';
+	s.on((T) => { const t = T - t0; g.clearRect(0, 0, c.width, c.height); if (t < 0 || t > 5.2) return; const k = seg(t, 0.1, 0.7) * (1 - seg(t, 4.0, 5.1)); m.draw(seg(t, 0.3, 2.7), [0, 1, 2].map((i) => seg(t, 0.05 + 0.34 * i, 0.8 + 0.34 * i)), k); (m.knot.material as any).uniforms.uTime.value = t; m.root.rotation.set(lerp(-0.22, 0, seg(t, 0, 3.8)), lerp(-0.85, 0.1, seg(t, 0, 4.2)) + 0.05 * Math.sin(0.9 * t), 0); r.render(sc, cam); g.drawImage(r.domElement, 0, 0, c.width, c.height); });
+}
+void W; void H;
