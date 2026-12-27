@@ -2,13 +2,15 @@
 
 Everything new that is made for the video series and could make the book better.
 
-**Nothing here goes into the book before the video it comes from has been signed off as perfect.** Then: port it, in both languages, for day and night, with tests and photographs, push, check the live site, and tick it off here.
+**As soon as a video is finished, its list goes into the book, while the next video is being made.** The drawings and the code of the video are used as they are, not made a second time. Each piece is ported in both languages, for day and night, with tests and photographs, pushed, checked on the live site, and ticked off here.
 
-This folder is a safe place for the pieces until then. The book does not use anything in it.
+**Once a video is on YouTube, it is embedded in the book**, in the chapter it belongs to.
+
+This folder keeps the pieces safe. The book itself does not use anything in it.
 
 ## Video 1: The shape of a question
 
-Not signed off yet. The files are in `video-1/`: the drawing code of the video (it runs in the film studio, not in the book) and the portraits.
+Going into the book now. The files are in `video-1/`: the drawing code of the video (it runs in the film studio, not in the book) and the portraits.
 
 | Done | Kind | What | Why | Where in the book | Made in |
 |---|---|---|---|---|---|
