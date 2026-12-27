@@ -56,9 +56,10 @@
 		for (const [q, p] of all.places.entries()) {
 			const from = 0.2 * q;
 			const on = seg(played, from, from + 0.5);
-			if (!on) continue;
-			c.globalAlpha = on;
+			// (before its turn a table is empty, but it is there)
+			c.globalAlpha = lerp(0.6, 1, on);
 			sheet(c, p.x, p.y, p.w, p.h, p.k === k);
+			if (!on) continue;
 			const { cols, rows, entries } = tables[q];
 			const [cw, ch] = [p.w / cols, p.h / rows];
 			const dot = clamp(Math.max(cw, ch) * 0.85, 0.85, 3.4);
