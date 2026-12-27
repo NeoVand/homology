@@ -1,6 +1,6 @@
 // "Let's begin with two shapes": sphere and torus, the many ways to bend one, and the algebra that stays
 import { who } from './who';
-import { THREE, type Shot, words, seg, win, lerp, key, clamp, dim, grow, TAU, row } from './eng';
+import { THREE, type Shot, words, seg, ease, win, lerp, key, clamp, dim, grow, TAU, row } from './eng';
 import { glassMesh, setGlassFade, glowTube } from '$lib/three/materials';
 import { sphere, SurfaceCurve } from '$lib/three/surfaces';
 import { genusMesh, ball, ring, knead, geoOf, bottle } from './kit';
@@ -64,13 +64,14 @@ export const shots: Record<string, Shot> = {
 			const go = w('shape goes in'), out = w('goes in algebra');
 			// a stream of shapes crosses a line of light; what comes out is their homology, H0, H1, H2
 			const L: [any, string][] = [[S0(), '\\Z,\\;0,\\;\\Z'], [T0(), '\\Z,\\;\\Z^2,\\;\\Z'], [genusMesh(2, 0.62), '\\Z,\\;\\Z^4,\\;\\Z'], [glassMesh(geoOf(bottle(0.66), 260, 90), { film: 1.15, grid: [32, 12], gridStrength: 0.2 }), '\\Z,\\;\\Z\\oplus\\Z/2,\\;0'], [genusMesh(3, 0.55), '\\Z,\\;\\Z^6,\\;\\Z'], [S0(), '\\Z,\\;0,\\;\\Z'], [T0(), '\\Z,\\;\\Z^2,\\;\\Z']];
-			const gap = 3.25, v = 1.28, X0 = 0.0; const I = L.map(([g, q], k) => { s.add(g); const i = s.tex(`\\htmlClass{x}{${q}}`, { x: 0, y: 540, s: 74, in: -1e6 }); s.cue(go + 0.3 + (k * gap) / v, 'pass', { v: k * 2, p: 0 }); // the shape goes into the line and the algebra comes out of it: nothing of a shape is drawn to the right of the line, nothing of a formula to its left
+			const gap = 3.25, v = 1.28, X0 = 0.0, HALF = [225, 305, 190, 225, 260, 225, 305]; const I = L.map(([g, q], k) => { s.add(g); const i = s.tex(`\\htmlClass{x}{${q}}`, { x: 0, y: 540, s: 74, in: -1e6 }); s.cue(go + 0.3 + (k * gap) / v, 'pass', { v: k * 2, p: 0 }); // the shape goes into the line and the algebra comes out of it: nothing of a shape is drawn to the right of the line, and the formula appears whole when its shape is gone
 				g.traverse((o: any) => { if (!o.isMesh) return; const b = o.onBeforeRender, c = o.onAfterRender; o.onBeforeRender = function (...a: any[]) { b?.apply(this, a); const x = s.r.getContext(); x.enable(x.SCISSOR_TEST); x.scissor(0, 0, Math.round(960 * devicePixelRatio), Math.round(1080 * devicePixelRatio)); }; o.onAfterRender = function (...a: any[]) { c?.apply(this, a); const x = s.r.getContext(); x.disable(x.SCISSOR_TEST); }; });
 				return [g, i, i.el.querySelector<HTMLElement>('.katex-display')!] as const; });
 			const line = s.draw('rect', { x: 959, y: 120, width: 2.4, height: 840, fill: 'url(#beam)' }), gr = s.draw('linearGradient', { id: 'beam', x1: 0, y1: 0, x2: 0, y2: 1 }); [[0, 0], [0.3, 1], [0.7, 1], [1, 0]].forEach(([o, a]) => s.draw('stop', { offset: o, 'stop-color': 'var(--gold)', 'stop-opacity': a }, gr));
 			s.on((t) => {
 				(line as any).style.opacity = seg(t, s.a + 0.3, s.a + 1.4); s.orbit(0, 0, 12, [0, 0, 0]); const ppu = 1080 / (2 * 12 * Math.tan((12 * Math.PI) / 180));
-				I.forEach(([g, i, h], k) => { const x = X0 + v * (t - go - 0.3) - k * gap, px = 960 + x * ppu, cut = 960 - (px - i.el.offsetWidth / 2 + h.offsetLeft), edge = clamp((960 + ppu * 6.4 - Math.abs(px - 960) - 120) / 260); g.position.set(x, 0, 0); g.rotation.set(0.5, 0.3 * (t - s.a) + k * 1.7, 0); if (k === 3) g.rotation.set(0.1, 0.5 * Math.sin(0.4 * t) + 0.4, 0); setGlassFade(g, edge); g.visible = x < 1.6; if (g.userData.materials[0].uniforms.uWobble) knead(g, 0.2, 0.4 * t + k * 5); g.scale.setScalar(0.86); i.q.x = px; i.o = (cut < i.el.offsetWidth ? 1 : 0) * clamp((1920 - px - 40) / 260); h.style.maskImage = cut > -40 ? `linear-gradient(90deg,transparent ${(cut + 4).toFixed(1)}px,#000 ${(cut + 34).toFixed(1)}px)` : 'none'; }); void out;
+				I.forEach(([g, i, h], k) => { const x = X0 + v * (t - go - 0.3) - k * gap, px = 960 + x * ppu, w2 = h.offsetWidth / 2, edge = ease(clamp((px - HALF[k] - 12) / 200)); // a shape is seen only once all of it is inside the picture
+					 g.position.set(x, 0, 0); g.rotation.set(0.5, 0.3 * (t - s.a) + k * 1.7, 0); if (k === 3) g.rotation.set(0.1, 0.5 * Math.sin(0.4 * t) + 0.4, 0); setGlassFade(g, edge); g.visible = x < 1.6; if (g.userData.materials[0].uniforms.uWobble) knead(g, 0.2, 0.4 * t + k * 5); g.scale.setScalar(0.86); i.q.x = px; i.o = ease(clamp((px - w2 - 966) / 120)) * ease(clamp((1860 - w2 - px) / 200)); }); void out;
 			});
 		}
 	}

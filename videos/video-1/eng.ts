@@ -64,7 +64,7 @@ export class Item {
 	el: HTMLDivElement; dx = 0; dy = 0; k = 1; o = 1; private last = ''; private P: { el: HTMLElement[]; s: [number, number]; e: [number, number]; w: boolean; m: string }[] = []; private C: { el: HTMLElement[]; c: string; a: number; b: number }[] = [];
 	constructor(layer: HTMLElement, html: string, public q: TexOpts) {
 		const e = (this.el = document.createElement('div')); e.className = 'it'; e.innerHTML = html; e.style.cssText = `font-size:${q.s ?? 64}px;color:${q.c ?? 'var(--ink)'};${q.w ? `font-weight:${q.w};` : ''}${q.it ? 'font-style:italic;' : ''}${q.ls ? `letter-spacing:${q.ls}em;` : ''}`; layer.append(e);
-		for (const [n, v] of Object.entries(q.parts ?? {})) { const el = [...e.querySelectorAll<HTMLElement>('.p-' + n)]; if (!el.length) throw new Error('no part ' + n + ' in ' + html.slice(0, 60)); const p: Part = typeof v === 'number' || Array.isArray(v) ? { in: v } : v; if (p.c) for (const x of el) x.style.color = p.c; this.P.push({ el, s: span(p.in, p.write ? 1.1 : 0.7), e: p.out === undefined ? [1e9, 1] : span(p.out, 0.7), w: !!p.write, m: '' }); }
+		for (const [n, v] of Object.entries(q.parts ?? {})) { const el = [...e.querySelectorAll<HTMLElement>('.p-' + n)]; if (!el.length) throw new Error('no part ' + n + ' in ' + html.slice(0, 60)); const p: Part = typeof v === 'number' || Array.isArray(v) ? { in: v } : v; if (p.c) for (const x of el) x.style.color = p.c; if (p.write) for (const x of el) { x.style.padding = '1.2em .12em'; x.style.margin = '-1.2em -.12em'; } /* room for tall and slanted letters while the part is being written */ this.P.push({ el, s: span(p.in, p.write ? 1.1 : 0.7), e: p.out === undefined ? [1e9, 1] : span(p.out, 0.7), w: !!p.write, m: '' }); }
 		for (const [n, [c, a, b]] of Object.entries(q.tint ?? {})) { const el = [...e.querySelectorAll<HTMLElement>('.p-' + n)]; if (!el.length) throw new Error('no part ' + n); this.C.push({ el, c, a, b: b ?? 1e9 }); }
 	}
 	draw(t: number) {
@@ -73,7 +73,7 @@ export class Item {
 		const tx = q.a === 'l' ? '0%' : q.a === 'r' ? '-100%' : '-50%', m = q.how === 'write' && up < 1 ? `linear-gradient(90deg,#000 ${(ease(up) * 130 - 30).toFixed(2)}%,transparent ${(ease(up) * 130).toFixed(2)}%)` : 'none';
 		s.visibility = 'visible'; s.opacity = o.toFixed(4); s.transform = `translate(${(q.x + this.dx).toFixed(2)}px,${(q.y + this.dy).toFixed(2)}px) scale(${this.k.toFixed(4)}) translate(${tx},-50%)`;
 		if (m !== this.last) { s.maskImage = m; this.last = m; }
-		for (const p of this.P) { const l = lin(t, p.s[0], p.s[0] + p.s[1]), v = ((p.w ? (l > 0 ? 1 : 0) : ease(l)) * (1 - seg(t, p.e[0], p.e[0] + p.e[1]))).toFixed(3), g = p.w && l < 1 ? `linear-gradient(90deg,#000 ${(ease(l) * 130 - 30).toFixed(2)}%,transparent ${(ease(l) * 130).toFixed(2)}%)` : 'none'; for (const x of p.el) x.style.opacity = v; if (g !== p.m) { p.m = g; for (const x of p.el) { x.style.maskImage = g; x.style.maskRepeat = 'repeat-y'; (x.style as any).maskClip = 'no-clip'; } } }
+		for (const p of this.P) { const l = lin(t, p.s[0], p.s[0] + p.s[1]), v = ((p.w ? (l > 0 ? 1 : 0) : ease(l)) * (1 - seg(t, p.e[0], p.e[0] + p.e[1]))).toFixed(3), g = p.w && l < 1 ? `linear-gradient(90deg,#000 ${(ease(l) * 130 - 30).toFixed(2)}%,transparent ${(ease(l) * 130).toFixed(2)}%)` : 'none'; for (const x of p.el) x.style.opacity = v; if (g !== p.m) { p.m = g; for (const x of p.el) { x.style.maskImage = g; x.style.maskRepeat = 'no-repeat'; } } }
 		for (const c of this.C) { const v = seg(t, c.a, c.a + 0.5) * (1 - seg(t, c.b, c.b + 0.5)); for (const x of c.el) x.style.color = v > 0.001 ? `color-mix(in oklab, ${c.c} ${(v * 100).toFixed(1)}%, var(--ink))` : ''; }
 	}
 }
@@ -109,10 +109,16 @@ export interface Shot { a: number; b: number; day?: boolean; make: (s: Stage) =>
 
 // ── small helpers on three.js things ───────────────────────────────────────
 /** draws a tube only up to the fraction p of its length (and from q) */
-export function grow(g: THREE.Object3D, p: number, q = 0) { g.traverse((o) => { const m = o as THREE.Mesh; if (!m.geometry?.index) return; const n = m.geometry.index.count, T = (m.geometry as any).parameters?.radialSegments ? 6 * (m.geometry as any).parameters.radialSegments : 60, a = Math.round((clamp(q) * n) / T) * T, b = Math.round((clamp(p) * n) / T) * T; m.geometry.setDrawRange(a, Math.max(0, b - a)); }); g.visible = p > q + 1e-4; }
+/** the round ends of a line that is still growing: a small ball sits just inside the first and the last ring of the tube */
+function ends(m: THREE.Mesh, a: number, b: number) {
+	const P = (m.geometry as any).parameters; if (!P?.path || m.renderOrder !== 5) return; // the core only, not its halo and not the faint line behind the glass
+	const E = (m.userData.ends ??= [0, 1].map(() => { const s = new THREE.Mesh(new THREE.SphereGeometry(P.radius * 0.985, 20, 14), m.material); s.userData.cap = true; s.renderOrder = 5; m.add(s); return s; })) as THREE.Mesh[], pos = m.geometry.attributes.position, rs = P.radialSegments, N = P.tubularSegments, T = 6 * rs;
+	E.forEach((s, k) => { const i = Math.min(N, Math.round((k ? b : a) / T)), j = i * (rs + 1); s.visible = b > a; s.position.set(0, 0, 0); for (let v = 0; v < rs; v++) { s.position.x += pos.getX(j + v) / rs; s.position.y += pos.getY(j + v) / rs; s.position.z += pos.getZ(j + v) / rs; } });
+}
+export function grow(g: THREE.Object3D, p: number, q = 0) { const todo: [THREE.Mesh, number, number][] = []; g.traverse((o) => { const m = o as THREE.Mesh; if (!m.geometry?.index || m.userData.cap) return; const n = m.geometry.index.count, T = (m.geometry as any).parameters?.radialSegments ? 6 * (m.geometry as any).parameters.radialSegments : 60, a = Math.round((clamp(q) * n) / T) * T, b = Math.round((clamp(p) * n) / T) * T; m.geometry.setDrawRange(a, Math.max(0, b - a)); todo.push([m, a, b]); }); for (const [m, a, b] of todo) ends(m, a, b); g.visible = p > q + 1e-4; }
 /** opacity of a glow tube or a point: cores become transparent, halos dim */
 /** a line whose last part is still to come stands in the middle, and moves over when the part arrives */
-export function makeRoom(it: Item, part: string, at: number) { const e = it.el.querySelector<HTMLElement>('.p-' + part)!; let w = -1; return (t: number) => { if (w < 0) w = (e.getBoundingClientRect().width * it.el.offsetWidth) / it.el.getBoundingClientRect().width; it.dx = (w / 2) * (1 - seg(t, at - 0.25, at + 0.45)); }; }
+export function makeRoom(it: Item, part: string, at: number) { const e = it.el.querySelector<HTMLElement>('.p-' + part)!; let w = -1; return (t: number) => { if (w < 0) w = (e.getBoundingClientRect().width * it.el.offsetWidth) / it.el.getBoundingClientRect().width - parseFloat(getComputedStyle(e).paddingLeft) * 2; it.dx = (w / 2) * (1 - seg(t, at - 0.25, at + 0.45)); }; }
 export function dim(g: THREE.Object3D, k: number) {
 	g.visible = k > 0.003; if (!g.visible) return;
 	g.traverse((o) => { const m = (o as THREE.Mesh).material as any; if (!m) return; m.userData.k0 ??= { o: m.uniforms?.uOpacity?.value ?? m.opacity, i: m.uniforms?.uIntensity?.value, t: m.transparent }; const z = m.userData.k0;
