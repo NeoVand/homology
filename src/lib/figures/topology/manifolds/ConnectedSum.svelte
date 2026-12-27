@@ -1,16 +1,16 @@
 <script lang="ts">
-	// The connected sum T² # T², step by step: two tori; cut a small disk out of
-	// each (they swing towards the viewer, so that the holes are seen); join the two
-	// boundary circles with a tube; smooth the result into the surface of genus two,
-	// on which one gold circle still shows where the two pieces meet.
+	// The connected sum T² # T², step by step: two tori; cut a small disk out of each (they swing towards the
+	// viewer, so that the holes are seen); a tube grows out of the two holes until its ends meet; the two boundary
+	// circles slide together into one, and the surface is smoothed into the surface of genus two.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { glowTube } from '$lib/three/materials';
+	import { setGlowFade } from '$lib/three/materials';
+	import { DynTube } from '$lib/three/dynTube';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
 	import { t } from '$lib/i18n';
-	import { connectedSumShapes, genusShape, gradient, project, surfaceNets, torusField, type Field } from './implicit';
+	import { surfaceNets, torusField, type Mesh } from './implicit';
 	import { implicitGlass } from './implicitMaterial';
-	import { linkOfPatch, type V3 } from './link';
+	import { holeRim, JoinedTori } from './connectedSum';
 
 	let step = $state(0);
 	let api: { set(step: number): void } | null = null;
@@ -27,127 +27,108 @@
 		ctx.camera.near = 0.5;
 		ctx.camera.far = 80;
 		ctx.camera.updateProjectionMatrix();
-		const cs = connectedSumShapes();
-		const g2 = genusShape(2);
-		const cutR = 0.36;
-		const { c, R, r } = cs;
+		const sum = new JoinedTori(0.05);
+		const { c, R, r } = sum.cs;
+		const TAU = 2 * Math.PI;
+		const clamp = (x: number) => Math.min(1, Math.max(0, x));
+		const smooth = (x: number) => clamp(x) ** 2 * (3 - 2 * clamp(x));
 
-		const meshOf = (f: Field, min: V3, max: V3, h: number) => {
-			const m = surfaceNets(f, min, max, h);
+		const geometryOf = (m: Mesh) => {
 			const geo = new THREE.BufferGeometry();
 			geo.setAttribute('position', new THREE.BufferAttribute(m.positions, 3));
 			geo.setAttribute('normal', new THREE.BufferAttribute(m.normals, 3));
 			geo.setIndex(new THREE.BufferAttribute(m.indices, 1));
 			return geo;
 		};
-		const loop = (pts: V3[], closed = true) =>
-			glowTube(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), closed), { color: 'gold', closed, radius: 0.024, segments: 160 });
-		/** pull points onto the surface f = 0 and lift them a hair above it */
-		const onto = (f: Field, pts: V3[]) =>
-			pts.map((q): V3 => {
-				const p: V3 = [...q];
-				project(f, p, 8);
-				const n = gradient(f, p[0], p[1], p[2], [0, 0, 0]);
-				const l = Math.hypot(...n) || 1;
-				return [p[0] + (0.012 * n[0]) / l, p[1] + (0.012 * n[1]) / l, p[2] + (0.012 * n[2]) / l];
-			});
-
+		const look = { R, grid: [28, 14] as [number, number], opacity: 0.82 };
 		const root = new THREE.Group();
 		scene.add(root);
 
-		// ── two tori, each turning about its own axis ──
+		// ── two tori, each turning about its own axis, and the gold rim of the hole in each ──
 		const ext = R + r + 0.2;
-		const torusGeo = meshOf(torusField(0, 0, R, r), [-ext, -r - 0.2, -ext], [ext, r + 0.2, ext], 0.045);
-		const patch = {
-			periodicU: true,
-			fn: (u: number, v: number): V3 => {
-				const th = 2 * Math.PI * (u + 0.25);
-				const ph = 2 * Math.PI * (v + 0.5);
-				const w = R + r * Math.cos(ph);
-				return [w * Math.cos(th), r * Math.sin(ph), w * Math.sin(th)];
-			}
-		};
+		const torusGeo = geometryOf(surfaceNets(torusField(0, 0, R, r), [-ext, -r - 0.2, -ext], [ext, r + 0.2, ext], 0.045));
+		const RIM = 120;
 		const tori = [-1, 1].map((sgn) => {
-			const glass = implicitGlass(torusGeo, { centres: [0], R, grid: [28, 14], opacity: 0.82 });
-			const hole: V3 = [-sgn * (R + r), 0, 0]; // the point that faces the other torus
-			const rims = new THREE.Group();
-			for (const l of linkOfPatch(patch, hole, cutR, 160, 160)) rims.add(loop(l.points, l.closed));
-			const g = new THREE.Group();
-			g.add(glass.group, rims);
-			g.position.x = sgn * c;
-			root.add(g);
-			return {
-				g,
-				sgn,
-				rims,
-				setFade: glass.setFade,
-				cut: (on: boolean) => glass.setCuts(on ? [...hole, cutR] : [0, 0, 0, 0], [0, 0, 0, 0])
-			};
+			const glass = implicitGlass(torusGeo, { ...look, centres: [0] });
+			glass.group.position.x = sgn * c;
+			const rim = new DynTube(RIM, { color: 'gold', closed: true, radius: 0.024 });
+			root.add(glass.group, rim.group);
+			return { glass, sgn, rim };
 		});
 
-		// ── the two tori joined by a tube, and the surface of genus two ──
-		const joined = implicitGlass(meshOf(cs.joined.f, cs.joined.min, cs.joined.max, 0.045), { centres: [-c, c], R, grid: [28, 14], opacity: 0.82 });
-		const pretzel = implicitGlass(meshOf(g2.f, g2.min, g2.max, 0.045), { centres: g2.centres, R: g2.R, grid: [28, 14], opacity: 0.82 });
+		// ── the two tori and the tube as one surface, and the surface of genus two ──
+		const moving = geometryOf({ ...sum.mesh, positions: sum.mesh.positions.slice(), normals: sum.mesh.normals.slice() });
+		const { position, normal } = moving.attributes;
+		const joined = implicitGlass(moving, { ...look, centres: [-c, c] });
+		const pretzel = implicitGlass(geometryOf(surfaceNets(sum.g2.f, sum.g2.min, sum.g2.max, 0.045)), { ...look, centres: sum.g2.centres });
 		root.add(joined.group, pretzel.group);
-		const ring = (n: number, fn: (a: number) => V3) => Array.from({ length: n }, (_, i) => fn((2 * Math.PI * i) / n));
-		const ends = new THREE.Group();
-		for (const sgn of [-1, 1]) ends.add(loop(onto(cs.joined.f, ring(72, (a) => [sgn * (cs.facing - 0.12), 0.36 * Math.sin(a), 0.36 * Math.cos(a)]))));
-		const neck = new THREE.Group();
-		neck.add(loop(onto(g2.f, ring(96, (a) => [0, 0.5 * Math.sin(a), 1.02 * Math.cos(a)]))));
-		root.add(ends, neck);
 
 		const dist = ctx.camera.position.length();
 		const visible = 2 * dist * Math.tan((ctx.camera.fov * Math.PI) / 360) * (ctx.container.clientWidth / Math.max(1, ctx.container.clientHeight));
 		root.scale.setScalar(Math.min(1, (0.88 * visible) / (2 * (c + R + r))));
 
-		// ── from step to step ──
-		const stageOf = (k: number) => (k <= 1 ? 0 : k - 1);
-		let swing = 0;
-		let fade = [1, 0, 0];
+		// ── everything is a function of the phase, which runs from step to step ──
+		let phase = step;
+		const p: [number, number, number] = [0, 0, 0];
 		const draw = () => {
-			for (const x of tori) {
-				x.g.rotation.y = x.sgn * swing;
-				x.setFade(fade[0]);
-				x.g.visible = fade[0] > 0.001;
+			const swing = SWING * smooth(phase / 0.7) * (1 - smooth((phase - 1) / 0.4));
+			const open = smooth((phase - 0.3) / 0.7);
+			const grown = smooth((phase - 1.4) / 0.6);
+			const meet = smooth((phase - 2) / 0.45);
+			const melt = smooth((phase - 2.4) / 0.6);
+			const apart = phase <= 1.4;
+			for (const { glass, sgn, rim } of tori) {
+				glass.group.visible = apart;
+				glass.group.rotation.y = sgn * swing;
+				// a hole opens at the point that faces the other torus
+				const radius = sum.hole * open;
+				glass.setCuts([-sgn * (R + r), 0, 0, radius], [0, 0, 0, 0]);
+				if (apart) {
+					for (let k = 0; k < RIM; k++) {
+						holeRim(R, r, Math.max(radius, 0.01), (TAU * k) / RIM, p);
+						const x = sgn * p[0];
+						rim.points[3 * k] = sgn * c + x * Math.cos(sgn * swing) + p[2] * Math.sin(sgn * swing);
+						rim.points[3 * k + 1] = p[1];
+						rim.points[3 * k + 2] = p[2] * Math.cos(sgn * swing) - x * Math.sin(sgn * swing);
+					}
+				} else if (meet < 1) sum.circle(meet, grown, sgn, RIM, rim.points);
 			}
-			joined.setFade(fade[1]);
-			pretzel.setFade(fade[2]);
-			ends.visible = fade[1] > 0.6;
-			neck.visible = fade[2] > 0.6;
+			joined.group.visible = !apart && phase < 3;
+			pretzel.group.visible = phase >= 3;
+			if (joined.group.visible) {
+				const [P, N] = [position.array as Float32Array, normal.array as Float32Array];
+				if (melt > 0) sum.smoothOut(melt, P, N);
+				else sum.grow(grown, P, N);
+				moving.setDrawRange(0, grown < 1 ? sum.closing : Infinity);
+				joined.setCentres([-1, 1].map((sgn) => sgn * (c + (sum.g2.centres[1] - c) * melt)));
+				position.needsUpdate = true;
+				normal.needsUpdate = true;
+			}
+			// once the two circles have met there is only one
+			if (meet >= 1) sum.seam(phase >= 3 ? sum.finish().positions : (position.array as Float32Array), RIM, tori[0].rim.points);
+			tori.forEach(({ rim }, k) => {
+				setGlowFade(rim.group, k && meet >= 1 ? 0 : clamp(open * 8));
+				if (rim.visible) rim.update();
+			});
 			ctx.invalidate();
 		};
-		const smooth = (x: number) => x * x * (3 - 2 * x);
 		let stop: (() => void) | null = null;
 		api = {
 			set(k) {
 				stop?.();
 				stop = null;
-				const target = stageOf(k);
-				const s1 = k === 1 ? SWING : 0;
-				for (const x of tori) {
-					x.cut(k >= 1);
-					x.rims.visible = k >= 1;
-				}
-				const s0 = swing;
-				const f0 = [...fade];
-				const f1 = [0, 1, 2].map((i) => (i === target ? 1 : 0));
-				const turn = Math.abs(s1 - s0) > 0.01 ? [(e: number) => (swing = s0 + (s1 - s0) * e)] : [];
-				const blend = f0.some((x, i) => Math.abs(x - f1[i]) > 0.001) ? [(e: number) => (fade = f0.map((x, i) => x + (f1[i] - x) * e))] : [];
-				// the tori turn back before the tube comes, and turn only after it has gone
-				const phases = target === 0 ? [...blend, ...turn] : [...turn, ...blend];
-				if (ctx.reducedMotion || !phases.length) {
-					for (const p of phases) p(1);
+				if (ctx.reducedMotion || Math.abs(k - phase) < 1e-6) {
+					phase = k;
 					draw();
 					return;
 				}
-				let x = 0;
+				// one step takes a second and a half; several at once (going back to the start) hardly longer
+				const speed = Math.max(1, Math.abs(k - phase)) / (1.5 + 0.4 * Math.max(0, Math.abs(k - phase) - 1));
 				stop = ctx.onFrame((_t, dt) => {
-					x = Math.min(phases.length, x + Math.min(dt, 0.05) / 0.75);
-					const i = Math.min(phases.length - 1, Math.floor(x));
-					for (let j = 0; j < i; j++) phases[j](1);
-					phases[i](smooth(Math.min(1, x - i)));
+					const d = Math.min(dt, 0.05) * speed;
+					phase = Math.abs(k - phase) <= d ? k : phase + Math.sign(k - phase) * d;
 					draw();
-					if (x >= phases.length) {
+					if (phase === k) {
 						stop?.();
 						stop = null;
 					}
@@ -157,8 +138,15 @@
 		};
 		draw();
 		api.set(step);
+		// the last step takes some working out: a little at a time, long before it is needed
+		let later = 0;
+		const prepare = () => {
+			if (!sum.prepare(6)) later = window.setTimeout(prepare, 24);
+		};
+		later = window.setTimeout(prepare, 300);
 		return {
 			dispose: () => {
+				clearTimeout(later);
 				api = null;
 			}
 		};

@@ -1,6 +1,7 @@
 // The people whose portraits appear in the book's history boxes. Each portrait
 // is a drawing made with an image model from a historical portrait (references
 // from the MacTutor History of Mathematics archive), in the book's gold-line style.
+// Nash, Roger Penrose and Thouless were drawn for the first film of the book.
 
 import { faDigits, localized } from '$lib/i18n';
 import { peopleFa } from './people.fa';
@@ -18,7 +19,7 @@ export interface Person {
 	imagined?: boolean;
 }
 
-const datesFa = (dates: string) => faDigits(dates).replaceAll('c.', 'حدود').replace('BC', 'پ.م.');
+const datesFa = (dates: string) => faDigits(dates).replaceAll('c.', 'حدود').replace('born', 'متولد').replace('BC', 'پ.م.');
 
 const P = (key: string, name: string, dates: string, mactutor?: string, extra: Partial<Person> = {}): Person =>
 	localized({ key, name, dates, mactutor, ...extra }, { name: peopleFa[key], dates: datesFa(dates) });
@@ -91,6 +92,9 @@ export const people: Record<string, Person> = Object.fromEntries(
 		P('bott', 'Raoul Bott', '1923 – 2005', 'Bott'),
 		P('hirzebruch', 'Friedrich Hirzebruch', '1927 – 2012', 'Hirzebruch'),
 		P('grothendieck', 'Alexander Grothendieck', '1928 – 2014', 'Grothendieck'),
+		P('nash', 'John Nash', '1928 – 2015', 'Nash'),
+		P('roger-penrose', 'Roger Penrose', 'born 1931', 'Penrose'),
+		P('thouless', 'David Thouless', '1934 – 2019', undefined, { url: 'https://en.wikipedia.org/wiki/David_J._Thouless' }),
 		P('conway', 'John Horton Conway', '1937 – 2020', 'Conway'),
 		P('vaughan-jones', 'Vaughan Jones', '1952 – 2020', 'Jones_Vaughan'),
 		P('atiyah', 'Michael Atiyah', '1929 – 2019', 'Atiyah')

@@ -471,7 +471,8 @@
 
 <p>
 	The same theorem and its relatives guarantee that equilibria exist in economics and in games: John Nash’s proof
-	that every finite game has an equilibrium is an application of it <Cite k="nash1951" />. Persistent homology (<Ref
+	that every finite game has an <Term t="nash-equilibrium">equilibrium</Term> is an application of it <Cite k="nash1951" />, and you will read it
+	<Ref to="homology/invariance" hash="games">in the same chapter</Ref>. Persistent homology (<Ref
 		to="homology/persistence"
 	/>) finds loops and voids in clouds of data points, from the shapes of proteins to the firing of neurons <Cite
 		k="xia-wei2014,giusti2015"

@@ -125,7 +125,7 @@
 		let destroyFn: (() => void) | null = null;
 		let creating = false;
 		let visible = false;
-		let view: { eye: THREE.Vector3; at: THREE.Vector3 | null } | null = null;
+		let view: { eye: THREE.Vector3; at: THREE.Vector3 } | null = null;
 		rebuild = () => {
 			if (!live) return;
 			keepView?.();
@@ -140,7 +140,7 @@
 			const day = theme.day;
 			let renderer: THREE.WebGLRenderer;
 			try {
-				renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+				renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, stencil: true, powerPreference: 'high-performance' });
 			} catch (e) {
 				console.warn('[Scene3D] WebGL unavailable', e);
 				status = 'error';
@@ -185,21 +185,23 @@
 					canvas.style.touchAction = 'pan-y';
 				}
 			}
-			if (view && controls) {
-				cam.position.copy(view.eye);
-				if (view.at) controls.target.copy(view.at);
-				controls.update();
-			}
-			view = null;
-			keepView = () => (view = { eye: cam.position.clone(), at: controls?.target.clone() ?? null });
+			const seen = () => ({ eye: cam.position.clone(), at: controls?.target.clone() ?? t0.clone() });
+			keepView = () => (view = seen());
+			let home = seen(); // (taken again after setup: a figure may choose its own place, or step back on a narrow screen)
 			resetView = () => {
-				cam.position.copy(p0);
-				controls?.target.copy(t0);
-				cam.lookAt(t0);
-				controls?.update();
+				look(home, true);
 				needs = true;
 				wake();
 			};
+			/** Look from the side of `v`. How far away is the figure's own business, unless the reader can zoom. */
+			function look(v: { eye: THREE.Vector3; at: THREE.Vector3 }, aim: boolean) {
+				if (!controls) return;
+				const far = controls.enableZoom ? v.eye.distanceTo(v.at) : cam.position.distanceTo(controls.target);
+				if (aim || controls.enablePan) controls.target.copy(v.at);
+				cam.position.copy(v.eye).sub(v.at).setLength(far).add(controls.target);
+				cam.lookAt(controls.target);
+				controls.update();
+			}
 			setEngaged = (on: boolean) => {
 				if (!controls) return;
 				controls.enabled = on;
@@ -235,6 +237,10 @@
 			let heightPx = 1;
 			const tmp = new THREE.Vector3();
 			const camDir = new THREE.Vector3();
+
+			// Many figures bend their meshes in place or in the shader, and three.js would judge from the shape they
+			// were made in whether they are in view, and drop them at the edge of the canvas: draw everything
+			const always = (o: THREE.Object3D) => void (o.frustumCulled = false);
 
 			const project = (v: THREE.Vector3) => {
 				tmp.copy(v).project(cam);
@@ -344,9 +350,12 @@
 			} catch (e) {
 				console.error('[Scene3D] setup failed', e);
 			}
+			home = seen();
+			if (view) look(view, false);
+			view = null;
 			// test hook: performance and rendering checks read scenes from here
 			const dbg = (window as unknown as { __h3d?: unknown[] }).__h3d;
-			if (dbg) dbg.push({ label, scene, renderer, frameCbs, state: () => ({ idle, needs, autoRotate: controls?.autoRotate }) });
+			if (dbg) dbg.push({ label, scene, camera: cam, controls, renderer, frameCbs, state: () => ({ idle, needs, autoRotate: controls?.autoRotate }) });
 
 			let elapsed = 0;
 			let lastFrameAt = 0;
@@ -375,6 +384,7 @@
 					needs = false;
 					if (ambient) tickMaterials(scene, (ambientT += dt));
 					for (const cb of preCbs) cb();
+					scene.traverse(always);
 					renderer.render(scene, cam);
 					if (!shown) shown = true;
 					placeLabels();

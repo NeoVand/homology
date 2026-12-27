@@ -932,6 +932,15 @@
 	</li>
 </ul>
 
+<History title="Whole numbers, twice" people="thouless">
+	<p>
+		David Thouless, a physicist born in Scotland, found topology in matter twice. In the early 1970s, in Birmingham, he and Michael Kosterlitz explained how a very thin film can change its state through tiny vortices <Cite k="kosterlitz-thouless1973" />. Each vortex carries a winding number (<Ref to="topology/homotopy" />). In the cold, vortices come in tightly bound pairs whose winding numbers cancel; above a certain temperature the pairs come apart. The second time was the paper of 1982 on the Hall conductance, whose whole numbers are Chern numbers <Cite k="tknn1982" />.
+	</p>
+	<p>
+		In the language of this book, the first whole number is a class in \(H^1\) of a circle drawn round the vortex, and the second a class in \(H^2\) of a torus. Half of the Nobel Prize in Physics of 2016 went to Thouless; Kosterlitz and Duncan Haldane shared the other half <Cite k="nobel2016" />.
+	</p>
+</History>
+
 <Figure num="5.3.7" title="A map of the subject" hint="Select a star to read about that field">
 	<SubjectMap />
 	{#snippet caption()}

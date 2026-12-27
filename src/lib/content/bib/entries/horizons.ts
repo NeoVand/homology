@@ -199,5 +199,14 @@ export const works: Work[] = [
 		url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Atiyah/',
 		free: true,
 		kind: 'web'
+	},
+	{
+		key: 'kosterlitz-thouless1973',
+		authors: ['J. Michael Kosterlitz', 'David J. Thouless'],
+		year: 1973,
+		title: 'Ordering, metastability and phase transitions in two-dimensional systems',
+		venue: 'Journal of Physics C: Solid State Physics 6(7), 1181–1203',
+		doi: '10.1088/0022-3719/6/7/010',
+		kind: 'paper'
 	}
 ];

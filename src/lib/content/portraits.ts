@@ -4,7 +4,8 @@
 // portrait needs its three numbers here (people.test.ts asks for them).
 // The portraits were drawn in twos and threes on one plate, and cut apart
 // (scripts/portrait-plates.py), people who share a box together. On a plate every head is at
-// .100, .630, .500; six were drawn a little smaller, to leave room for long hair or a hand.
+// .100, .630, .500; six were drawn a little smaller, to leave room for long hair or a hand. Nash,
+// Roger Penrose and Thouless were drawn one by one, in the same hand, for the first film of the book.
 export type Head = [crown: number, chin: number, middle: number];
 
 export const heads: Record<string, Head> = {
@@ -61,17 +62,20 @@ export const heads: Record<string, Head> = {
 	'mac-lane': [.100, .630, .500],
 	mayer: [.100, .630, .500],
 	mobius: [.100, .630, .500],
+	nash: [.078, .643, .478],
 	noether: [.100, .630, .500],
 	poincare: [.100, .630, .500],
 	pythagoras: [.100, .630, .500],
 	reidemeister: [.100, .630, .500],
 	riemann: [.100, .630, .500],
+	'roger-penrose': [.083, .640, .528],
 	seifert: [.100, .630, .500],
 	smith: [.100, .630, .500],
 	steenrod: [.100, .630, .500],
 	stiefel: [.100, .630, .500],
 	stokes: [.100, .630, .500],
 	tait: [.100, .630, .500],
+	thouless: [.060, .578, .488],
 	'vaughan-jones': [.100, .630, .500],
 	vietoris: [.100, .630, .500],
 	weyl: [.100, .630, .500],

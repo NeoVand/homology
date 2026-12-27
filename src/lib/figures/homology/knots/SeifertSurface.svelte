@@ -121,7 +121,7 @@
 			lambda,
 			fill: ease((phi - 1.45) / 0.55), // the disks fill in from their rims
 			grow: ease((phi - 2) / 0.9), // the bands reach down from disk to disk
-			circles: ease(phi / 0.6) * (1 - 0.7 * ease((phi - 2.1) / 0.6)) * (1 - ease((phi - 3.05) / 0.6)),
+			circles: ease(phi / 0.6) * (1 - ease((phi - 2.1) / 0.6)), // they swell out of the knot, and sink back into it
 			knot: 1 - 0.55 * ease(phi / 0.6) + 0.55 * ease((phi - 3.05) / 0.7),
 			polar: 0.62 + 0.56 * ease((phi - 1) / 0.85) // from looking down on the diagram to looking at the stack
 		};
@@ -299,6 +299,7 @@
 		let B: ClosedBraid;
 		let knotPts: Float32Array;
 		let knotWidth: Float32Array;
+		let circleWidth: Float32Array;
 		let knotTube: Tube;
 		let circleTubes: Tube[] = [];
 		let circlePts: Float32Array;
@@ -381,6 +382,7 @@
 			// the Seifert circles, a touch thicker so that they sheathe the knot where they run along it
 			// (drawn after it, so that where they do the circles are teal, not teal over gold)
 			circlePts = new Float32Array(CIRC * 3);
+			circleWidth = new Float32Array(CIRC);
 			circleTubes = Array.from({ length: n }, () => {
 				const t = tube(CIRC, 0.064, 'teal', { haloScale: 2.1, order: 5.5, flow: 3 });
 				root.add(t.group);
@@ -419,11 +421,12 @@
 			knotTube.set(knotPts, knotWidth);
 			knotTube.fade(st.knot);
 			// the circles
+			circleWidth.fill(st.circles);
 			for (let k = 0; k < n; k++) {
 				const [r, z] = slotAt(B, k, st.lambda);
 				for (let j = 0; j < CIRC; j++) put(circlePts, 3 * j, r * Math.cos((TAU * j) / CIRC), r * Math.sin((TAU * j) / CIRC), z);
-				circleTubes[k].set(circlePts);
-				circleTubes[k].fade(st.circles);
+				circleTubes[k].set(circlePts, circleWidth);
+				circleTubes[k].fade(st.circles > 0.01 ? 1 : 0);
 			}
 			// the disks fill in from their rims
 			const dp = diskGeo.attributes.position.array as Float32Array;

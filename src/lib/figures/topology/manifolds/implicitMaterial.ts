@@ -28,6 +28,10 @@ export function implicitGlass(geometry: THREE.BufferGeometry, o: ImplicitGlassOp
 		setFade(x: number) {
 			setGlassFade(g, x);
 		},
+		/** move the axes that the grid lines run round */
+		setCentres(x: number[]) {
+			for (const m of mats) x.slice(0, 5).forEach((c, i) => (m.uniforms.uCentres.value[i] = c));
+		},
 		/** cut round holes (centre, radius) out of the surface; radius 0 = no hole */
 		setCuts(a: [number, number, number, number], b: [number, number, number, number]) {
 			for (const m of mats) {

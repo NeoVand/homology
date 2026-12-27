@@ -224,6 +224,7 @@ const vert = /* glsl */ `
 const frag = /* glsl */ `
 	uniform float uTime;
 	uniform float uOpacity;
+	uniform float uFade;
 	uniform vec2 uGrid;
 	uniform float uGridStrength;
 	uniform vec3 uGridColor;
@@ -358,7 +359,7 @@ const frag = /* glsl */ `
 		col = mix(col, e.rgb * (0.75 + 0.35 * diff) + vec3(0.25) * fres * e.a, e.a);
 		#endif
 		alpha = mix(alpha, 0.97, e.a);
-		gl_FragColor = vec4(col, alpha);
+		gl_FragColor = vec4(col, alpha * uFade);
 	}
 `;
 
@@ -386,6 +387,7 @@ export function sheetMaterial(o: SheetMaterialOptions = {}, side: THREE.Side = T
 		uniforms: {
 			uTime: { value: 0 },
 			uOpacity: { value: o.opacity ?? 0.86 },
+			uFade: { value: 1 },
 			uGrid: { value: new THREE.Vector2(...(o.grid ?? [8, 8])) },
 			uGridStrength: { value: o.gridStrength ?? 0.3 },
 			uGridColor: { value: shaderColor(0xbfe4ff) },

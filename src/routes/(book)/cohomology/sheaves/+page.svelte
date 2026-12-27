@@ -1040,6 +1040,15 @@
 	{/snippet}
 </Figure>
 
+<History title="The same groups, for light" people="roger-penrose">
+	<p>
+		Roger Penrose drew his triangle as a student, in 1954, and was close to sixty when he wrote down the argument above. In between, he had put the same groups to work in physics. In the 1960s he began to rebuild the geometry of space and time out of rays of light; he called this <em>twistor theory</em>. In the 1970s it turned out that a field such as light is, in that language, a class in \(\check H^1\), with values in a sheaf in the sense of the next section <Cite k="eastwood-penrose-wells1981" />. As with the triangle, there is nothing to see on any single piece. The field is in the way the pieces fail to match.
+	</p>
+	<p>
+		In 2020 he received half of the Nobel Prize in Physics <Cite k="nobel2020" />. It was for a proof of 1965 that, by Einstein’s theory of gravity, a star that has collapsed far enough cannot be saved from a singularity <Cite k="penrose1965" />. There too the decisive step is topological.
+	</p>
+</History>
+
 <KeyIdea title="One pattern, three times">
 	<p>
 		Square roots, orientations and depth readings share one structure. On each piece there are local solutions, any two

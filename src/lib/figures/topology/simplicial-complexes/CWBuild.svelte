@@ -7,7 +7,7 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glowTube, glowPoint, disposeTree } from '$lib/three/materials';
+	import { glowTube, glowPoint, growTube, disposeTree } from '$lib/three/materials';
 	import { tex } from '$lib/katex/render';
 	import { isolateMath, num, t } from '$lib/i18n';
 	import { ParamSheet, layeredSheetMesh, type P3 } from '../gluing/sheet';
@@ -69,13 +69,6 @@
 		const SEG = 200;
 		const tube = { a: glowTube(new RimCurve(0), { color: 'gold', radius: 0.032, segments: SEG, haloScale: 3 }), b: glowTube(new RimCurve(1), { color: 'teal', radius: 0.032, segments: SEG, haloScale: 3 }) };
 		loops.add(tube.a, tube.b);
-		function draw(g: THREE.Object3D, f: number) {
-			g.visible = f > 0.001;
-			g.traverse((o) => {
-				const geo = (o as THREE.Mesh).geometry;
-				if (geo?.index) geo.setDrawRange(0, Math.round(f * SEG) * (geo.index.count / SEG));
-			});
-		}
 		const torusSheet = new ParamSheet(120, 120);
 		const torusGlass = layeredSheetMesh(torusSheet.geometry, { opacity: 0.62, grid: [8, 8], gridStrength: 0.22, edgeWidth: 0.036 });
 		torusGlass.setEdges([
@@ -117,8 +110,8 @@
 
 		function paint() {
 			const torus = built === 'torus';
-			draw(tube.a, torus ? ease(cur.a) : 0);
-			draw(tube.b, torus ? ease(cur.b) : 0);
+			growTube(tube.a, torus ? ease(cur.a) : 0);
+			growTube(tube.b, torus ? ease(cur.b) : 0);
 			labA.show(torus && cur.a > 0.6);
 			labB.show(torus && cur.b > 0.6);
 			const on = cur.disk > 0.01;
@@ -135,7 +128,7 @@
 			}
 			rimPoint(built ?? 'torus', 0, 1, p);
 			bead.position.set(p.x, p.y, p.z);
-			labV.position.set(p.x + 0.16, p.y + 0.24, p.z);
+			labV.position.set(p.x + 0.34, p.y + 0.02, p.z);
 		}
 		function run(dt: number) {
 			// a bead travels round the rim and says which letter it is on

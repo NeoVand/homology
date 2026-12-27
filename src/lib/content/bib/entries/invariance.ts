@@ -142,5 +142,15 @@ export const works: Work[] = [
 		url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Lefschetz/',
 		free: true,
 		kind: 'web'
+	},
+	{
+		key: 'nash1950',
+		authors: ['John F. Nash'],
+		year: 1950,
+		title: 'Equilibrium points in n-person games',
+		venue: 'Proceedings of the National Academy of Sciences 36(1), 48–49',
+		doi: '10.1073/pnas.36.1.48',
+		free: true,
+		kind: 'paper'
 	}
 ];
