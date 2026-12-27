@@ -561,7 +561,7 @@
 	{#snippet caption()}The torus and the Klein bottle, each built from the 3×3 grid. Through the \(\Z/2\) lens they look identical: one piece, two independent loops \(a\) and \(b\), and the sum of all triangles (violet) as a 2-cycle. Yet one surface is orientable and the other is not.{/snippet}
 </Figure>
 
-<p>Now the whole chapter as a single machine. A shape goes in, and while it is still half outside, its homology begins to come out on the other side: \(H_0\), \(H_1\) and \(H_2\), in that order. Send the shapes through with whole numbers first. Then switch to \(\Z/2\) and watch the last two.</p>
+<p>Now the whole chapter as a single machine. A shape goes in, and while it is still half outside, its homology begins to come out on the other side. It is written as a list, always in the order \(H_0\), \(H_1\), \(H_2\). Send the shapes through with whole numbers first. Then switch to \(\Z/2\) and watch the last two.</p>
 
 <Figure num="3.3.13" title="The machine" hint="Press play · or push the shapes through by hand">
 	<Machine />

@@ -12,10 +12,10 @@
 	import Stepper from '$lib/components/ui/Stepper.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glassMesh, glowPoint, glowTube, growTube, faceMaterial, color, setGlowFade } from '$lib/three/materials';
+	import { glassMesh, glowPoint, glowTube, growTube, faceMaterial, setGlowFade } from '$lib/three/materials';
 	import { clamp, ease, lin, seg } from '$lib/three/motion';
 	import { torus, surfaceGeometry, SurfaceCurve, surfaceNormal } from '$lib/three/surfaces';
-	import { patchGeometry, fitOnNarrow } from './three-extras';
+	import { patchGeometry, openPatch, fitOnNarrow } from './three-extras';
 	import { clearOfTorus, CutOpen, drawn, OpenTorus, wander } from './openTorus';
 	import { gcd } from './graphs';
 	import { isFa, num, t } from '$lib/i18n';
@@ -83,22 +83,20 @@
 		const disk = new THREE.Mesh(patchGeometry(f, U0, V0, du, dv, 0.009), faceMaterial('teal', 0.5));
 		disk.renderOrder = 4;
 		scene.add(disk);
-		// the "hole" left behind when the disk is lifted off (cut mode)
-		const holeMat = new THREE.MeshBasicMaterial({ color: color(0x03050b), transparent: true, opacity: 0.92, depthWrite: false, side: THREE.DoubleSide });
-		const hole = new THREE.Mesh(patchGeometry(f, U0, V0, du, dv, 0.006), holeMat);
-		hole.renderOrder = 3;
-		scene.add(hole);
+		// the torus that is left when the disk is lifted off: one looks in through the opening
+		const pierced = glassMesh(openPatch(surfaceGeometry(f, 180, 72), f, U0, V0, du, dv), { opacity: 0.8, grid: [48, 16] });
+		scene.add(pierced);
 		const lifted = new THREE.Group();
-		const liftedDisk = new THREE.Mesh(patchGeometry(f, U0, V0, du, dv, 0.009), faceMaterial('teal', 0.6));
+		const liftedDisk = new THREE.Mesh(patchGeometry(f, U0, V0, du, dv, 0.009), faceMaterial('teal', 0.5));
 		const liftedRim = glowTube(
 			new SurfaceCurve(f, (a) => [U0 + du * Math.cos(2 * Math.PI * a), V0 + dv * Math.sin(2 * Math.PI * a)], 0.016),
-			{ color: 'teal', closed: true, radius: 0.022, segments: 96 }
+			{ color: 'teal', closed: true, radius: 0.026, segments: 96 }
 		);
 		lifted.add(liftedDisk, liftedRim);
 		const nrm = surfaceNormal(f, U0, V0, new THREE.Vector3()).multiplyScalar(f.normalSign ?? 1); // outwards
 		scene.add(lifted);
 
-		lifted.visible = hole.visible = false;
+		lifted.visible = pierced.visible = false;
 
 		// essential loops, and the torus cut open along each, built on demand and cached
 		interface Line {
@@ -210,11 +208,11 @@
 			const k = ease(here);
 			// the small loop, its disk, and the disk lifted off
 			small.forEach((l) => (l.visible = false));
-			if (isSmall && opened === 0) setGlowFade(small[Math.round(size(shrink) * (FRAMES - 1))], k);
+			if (isSmall) setGlowFade(small[Math.round(size(shrink) * (FRAMES - 1))], k); // (also the rim of the opening)
 			setGlowFade(disk, isSmall && opened === 0 ? k : 0);
 			lifted.visible = isSmall && opened > 0;
 			lifted.position.copy(nrm).multiplyScalar(0.55 * x);
-			setGlowFade(hole, isSmall ? lin(x, 0, 0.25) : 0);
+			pierced.visible = lifted.visible;
 			// the loops
 			let cutting = false;
 			for (const [key, line] of lines) {
@@ -232,7 +230,7 @@
 				} else growTube(line.tube, 1);
 			}
 			if (cutting) openFor(now.p / g, now.q / g).open(x);
-			glass.visible = !cutting;
+			glass.visible = !cutting && !lifted.visible;
 			// the light on the tip
 			if (pen >= 0 && w && !isSmall) {
 				const at = g * wander(pen, now.p + now.q);

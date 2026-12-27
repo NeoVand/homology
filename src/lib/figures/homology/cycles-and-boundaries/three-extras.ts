@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { ParametricGeometry } from 'three/addons/geometries/ParametricGeometry.js';
 import { shaderColor, type PaletteName, dayDefine } from '$lib/three/materials';
-import type { SurfaceFn } from '$lib/three/surfaces';
+import { surfaceNormal, type SurfaceFn } from '$lib/three/surfaces';
 
 /**
  * A translucent glowing material that is visible only where
@@ -91,6 +91,41 @@ export function patchGeometry(f: SurfaceFn, uc: number, vc: number, du: number, 
 		12
 	);
 	g.computeVertexNormals();
+	return g;
+}
+
+/**
+ * The surface f (its geometry `g`, with the parameters u, v as texture coordinates) without the elliptical patch
+ * around (uc, vc): what is left when the patch has been cut out and taken away. The vertices just inside move out to
+ * the rim, so that the edge of the opening is as smooth as the loop that was cut along. `g` itself becomes the result.
+ */
+export function openPatch(g: THREE.BufferGeometry, f: SurfaceFn, uc: number, vc: number, du: number, dv: number): THREE.BufferGeometry {
+	const [pos, nor, uv] = [g.attributes.position, g.attributes.normal, g.attributes.uv] as THREE.BufferAttribute[];
+	const from = (k: number) => Math.hypot((uv.getX(k) - uc) / du, (uv.getY(k) - vc) / dv);
+	const old = g.index!;
+	const index: number[] = [];
+	const rim = new Set<number>();
+	for (let i = 0; i < old.count; i += 3) {
+		const tri = [old.getX(i), old.getX(i + 1), old.getX(i + 2)];
+		const inside = tri.filter((k) => from(k) < 1);
+		if (inside.length === 3) continue;
+		index.push(...tri);
+		inside.forEach((k) => rim.add(k));
+	}
+	const p = new THREE.Vector3();
+	const n = new THREE.Vector3();
+	const was = new THREE.Vector3();
+	for (const k of rim) {
+		const d = from(k);
+		const u = uc + (d > 1e-6 ? (uv.getX(k) - uc) / d : du);
+		const v = vc + (d > 1e-6 ? (uv.getY(k) - vc) / d : 0);
+		uv.setXY(k, u, v);
+		f(u, v, p);
+		pos.setXYZ(k, p.x, p.y, p.z);
+		if (surfaceNormal(f, u, v, n).dot(was.fromBufferAttribute(nor, k)) < 0) n.negate();
+		nor.setXYZ(k, n.x, n.y, n.z);
+	}
+	g.setIndex(index);
 	return g;
 }
 
