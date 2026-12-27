@@ -1,0 +1,121 @@
+// The stage of the video series: a 1920 × 1080 picture that depends on nothing but the time t (seconds on the
+// clock of the narration). Three.js underneath, typeset mathematics on top, and a list of cues for the sound.
+import * as THREE from 'three';
+import katex from 'katex';
+import { katexOptions } from '$lib/katex/macros.js';
+import { theme } from '$lib/theme';
+import { tickMaterials } from '$lib/three/materials';
+import talk from './talk.json';
+
+export { THREE };
+export const W = 1920, H = 1080, TAU = Math.PI * 2;
+export const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+export const ease = (x: number) => { x = clamp(x); return x * x * x * (x * (6 * x - 15) + 10); };
+export const lerp = (a: number, b: number, x: number) => a + (b - a) * x;
+/** 0 before a, 1 after b, smooth between */
+export const seg = (t: number, a: number, b: number) => ease((t - a) / (b - a));
+/** the same, straight */
+export const lin = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
+/** in at a (over d), out at b (over e) */
+export const win = (t: number, a: number, b: number, d = 0.8, e = 0.8) => seg(t, a, a + d) * (1 - seg(t, b, b + e));
+/** smooth path through [time, value] pairs (monotone cubic, at rest at both ends): no corners, no overshoot */
+export function key(t: number, K: [number, number][]): number {
+	const n = K.length; if (t <= K[0][0]) return K[0][1]; if (t >= K[n - 1][0]) return K[n - 1][1];
+	const d = K.slice(1).map((k, i) => (k[1] - K[i][1]) / (k[0] - K[i][0])), m = K.map((_, i) => (i === 0 || i === n - 1 ? 0 : d[i - 1] * d[i] <= 0 ? 0 : (2 * d[i - 1] * d[i]) / (d[i - 1] + d[i])));
+	let i = 0; while (t > K[i + 1][0]) i++; const h = K[i + 1][0] - K[i][0], s = (t - K[i][0]) / h, s2 = s * s, s3 = s2 * s;
+	return (2 * s3 - 3 * s2 + 1) * K[i][1] + (s3 - 2 * s2 + s) * h * m[i] + (3 * s2 - 2 * s3) * K[i + 1][1] + (s3 - s2) * h * m[i + 1];
+}
+
+// ── the clock ──────────────────────────────────────────────────────────────
+type Turn = { scene: string; who: string; a: number; b: number; text: string; words: [string, number, number][] };
+const TURNS = talk.turns as unknown as Turn[];
+const norm = (s: string) => s.toLowerCase().replace(/’/g, "'").replace(/é/g, 'e').match(/[a-z0-9]+(?:'[a-z]+)?/g) ?? [];
+/** when a phrase begins (or, with end, when it is over); it must occur exactly once in the scene */
+export function w(scene: string, phrase: string, end = false): number {
+	const P = norm(phrase), hits: number[] = [];
+	for (const q of TURNS) if (q.scene === scene) for (let i = 0; i + P.length <= q.words.length; i++) if (P.every((p, k) => q.words[i + k][0] === p)) hits.push(end ? q.words[i + P.length - 1][2] : q.words[i][1]);
+	if (hits.length !== 1) throw new Error(`"${phrase}" occurs ${hits.length} times in ${scene}`);
+	return hits[0];
+}
+export const words = (scene: string) => (p: string, end = false) => w(scene, p, end);
+export const turnsOf = (scene: string) => TURNS.filter((q) => q.scene === scene);
+
+// ── typeset things ─────────────────────────────────────────────────────────
+export interface TexOpts {
+	x: number; y: number; s?: number; c?: string;
+	/** where x sits: centre, left or right end */
+	a?: 'c' | 'l' | 'r';
+	/** [time, seconds] */
+	in?: number | [number, number]; out?: number | [number, number];
+	/** 'write': appears from left to right, as if written; 'fade': all at once */
+	how?: 'write' | 'fade';
+	/** parts marked \p{name}{…} that come in later: name → time or [time, seconds] */
+	parts?: Record<string, number | [number, number] | Part>;
+	/** parts that turn a colour: name → [colour, time, end time?] */
+	tint?: Record<string, [string, number, number?]>;
+	w?: number; it?: boolean; ls?: number; glow?: boolean;
+}
+/** a part of a formula: when it comes, when it goes, whether it is written from left to right, its colour */
+export interface Part { in: number | [number, number]; out?: number | [number, number]; write?: boolean; c?: string }
+/** things that stand under pictures, set by LaTeX as ONE line: every cell is centred on its x (px), all on one baseline. `s` is the size of the line. Give the result to tex() with x = the middle of the first and the last x */
+export const row = (s: number, cells: [number, string][]) => cells.map(([x, src], i) => (i ? `\\hspace{${((x - cells[i - 1][0]) / s).toFixed(5)}em}` : '') + `\\mathclap{${src}}`).join('');
+const span = (v: number | [number, number] | undefined, d: number): [number, number] => (v === undefined ? [-1e9, d] : Array.isArray(v) ? v : [v, d]);
+export class Item {
+	el: HTMLDivElement; dx = 0; dy = 0; k = 1; o = 1; private last = ''; private P: { el: HTMLElement[]; s: [number, number]; e: [number, number]; w: boolean; m: string }[] = []; private C: { el: HTMLElement[]; c: string; a: number; b: number }[] = [];
+	constructor(layer: HTMLElement, html: string, public q: TexOpts) {
+		const e = (this.el = document.createElement('div')); e.className = 'it'; e.innerHTML = html; e.style.cssText = `font-size:${q.s ?? 64}px;color:${q.c ?? 'var(--ink)'};${q.w ? `font-weight:${q.w};` : ''}${q.it ? 'font-style:italic;' : ''}${q.ls ? `letter-spacing:${q.ls}em;` : ''}`; layer.append(e);
+		for (const [n, v] of Object.entries(q.parts ?? {})) { const el = [...e.querySelectorAll<HTMLElement>('.p-' + n)]; if (!el.length) throw new Error('no part ' + n + ' in ' + html.slice(0, 60)); const p: Part = typeof v === 'number' || Array.isArray(v) ? { in: v } : v; if (p.c) for (const x of el) x.style.color = p.c; this.P.push({ el, s: span(p.in, p.write ? 1.1 : 0.7), e: p.out === undefined ? [1e9, 1] : span(p.out, 0.7), w: !!p.write, m: '' }); }
+		for (const [n, [c, a, b]] of Object.entries(q.tint ?? {})) { const el = [...e.querySelectorAll<HTMLElement>('.p-' + n)]; if (!el.length) throw new Error('no part ' + n); this.C.push({ el, c, a, b: b ?? 1e9 }); }
+	}
+	draw(t: number) {
+		const q = this.q, [a, d] = span(q.in, q.how === 'write' ? 1.1 : 0.8), [b, e] = q.out === undefined ? [1e9, 1] : span(q.out, 0.7), up = lin(t, a, a + d), off = seg(t, b, b + e), o = this.o * (q.how === 'write' ? (up > 0 ? 1 : 0) : ease(up)) * (1 - off), s = this.el.style;
+		if (o < 0.002) { if (s.visibility !== 'hidden') s.visibility = 'hidden'; return; }
+		const tx = q.a === 'l' ? '0%' : q.a === 'r' ? '-100%' : '-50%', m = q.how === 'write' && up < 1 ? `linear-gradient(90deg,#000 ${(ease(up) * 130 - 30).toFixed(2)}%,transparent ${(ease(up) * 130).toFixed(2)}%)` : 'none';
+		s.visibility = 'visible'; s.opacity = o.toFixed(4); s.transform = `translate(${(q.x + this.dx).toFixed(2)}px,${(q.y + this.dy).toFixed(2)}px) scale(${this.k.toFixed(4)}) translate(${tx},-50%)`;
+		if (m !== this.last) { s.maskImage = m; this.last = m; }
+		for (const p of this.P) { const l = lin(t, p.s[0], p.s[0] + p.s[1]), v = ((p.w ? (l > 0 ? 1 : 0) : ease(l)) * (1 - seg(t, p.e[0], p.e[0] + p.e[1]))).toFixed(3), g = p.w && l < 1 ? `linear-gradient(90deg,#000 ${(ease(l) * 130 - 30).toFixed(2)}%,transparent ${(ease(l) * 130).toFixed(2)}%)` : 'none'; for (const x of p.el) x.style.opacity = v; if (g !== p.m) { p.m = g; for (const x of p.el) { x.style.maskImage = g; x.style.maskRepeat = 'repeat-y'; (x.style as any).maskClip = 'no-clip'; } } }
+		for (const c of this.C) { const v = seg(t, c.a, c.a + 0.5) * (1 - seg(t, c.b, c.b + 0.5)); for (const x of c.el) x.style.color = v > 0.001 ? `color-mix(in oklab, ${c.c} ${(v * 100).toFixed(1)}%, var(--ink))` : ''; }
+	}
+}
+
+// ── the stage ──────────────────────────────────────────────────────────────
+export type Cue = { t: number; k: string; v?: number; p?: number; x?: number; d?: number };
+export class Stage {
+	r: THREE.WebGLRenderer; scene = new THREE.Scene(); cam: THREE.PerspectiveCamera; layer: HTMLElement; svg: SVGSVGElement; items: Item[] = []; hooks: ((t: number) => void)[] = []; cues: Cue[] = []; day = theme.day; flat = false;
+	constructor(host: HTMLElement, layer: HTMLElement, svg: SVGSVGElement, public a: number, public b: number) {
+		this.layer = layer; this.svg = svg; const r = (this.r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })); r.setPixelRatio(devicePixelRatio); r.setSize(W, H); host.append(r.domElement); this.cam = new THREE.PerspectiveCamera(24, W / H, 0.05, 200);
+		// the night (or the paper) of the book, with a breath of grain so that no bands show
+		const c = this.day ? ['255.,253.,248.', '251.,246.,234.', '241.,231.,210.'] : ['20.,29.,56.', '10.,16.,32.', '4.,6.,12.'];
+		const sky = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthWrite: false, depthTest: false, vertexShader: `varying vec2 q; void main(){ q=uv; gl_Position=vec4(position.xy,1.,1.); }`, fragmentShader: `varying vec2 q; float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); } void main(){ vec2 d=(q-vec2(.5,.58))/1.2; float t=length(d); vec3 a=vec3(${c[0]}),b=vec3(${c[1]}),c=vec3(${c[2]}); vec3 k=t<.48?mix(a,b,t/.48):mix(b,c,min(1.,(t-.48)/.52)); gl_FragColor=vec4((k+(h(gl_FragCoord.xy)+h(gl_FragCoord.yx+7.)-1.)*1.)/255.,1.); }` })); sky.renderOrder = -100; sky.frustumCulled = false; this.scene.add(sky);
+	}
+	on(f: (t: number) => void) { this.hooks.push(f); }
+	cue(t: number, k: string, o: Partial<Cue> = {}) { this.cues.push({ t: +t.toFixed(3), k, ...o }); }
+	/** the camera on a sphere about `at`, degrees; `off` moves the picture on the screen, in px */
+	orbit(az: number, el: number, dist: number, at: [number, number, number] = [0, 0, 0], off: [number, number] = [0, 0]) {
+		const A = (az * Math.PI) / 180, E = (el * Math.PI) / 180, c = this.cam; c.position.set(at[0] + dist * Math.cos(E) * Math.sin(A), at[1] + dist * Math.sin(E), at[2] + dist * Math.cos(E) * Math.cos(A)); c.up.set(0, 1, 0); c.lookAt(at[0], at[1], at[2]);
+		if (off[0] || off[1]) c.setViewOffset(W, H, -off[0], -off[1], W, H); else c.clearViewOffset(); c.updateMatrixWorld();
+	}
+	/** where a point of the world is on the screen, in px */
+	px(v: THREE.Vector3): [number, number] { const q = v.clone().project(this.cam); return [((q.x + 1) / 2) * W, ((1 - q.y) / 2) * H]; }
+	/** the world's length of one px at the distance of `at` */
+	add<T extends THREE.Object3D>(o: T): T { this.scene.add(o); return o; }
+	tex(src: string, q: TexOpts): Item { const i = new Item(this.layer, katex.renderToString(src, { ...katexOptions, macros: { ...katexOptions.macros, '\\p': '\\htmlClass{p-#1}{#2}', '\\chi': '\\mathord{\\raisebox{0.19em}{$χ$}}\\mkern1.6mu' }, displayMode: true, throwOnError: true, trust: true, strict: false, output: 'html' } as any), q); this.items.push(i); return i; }
+	word(src: string, q: TexOpts): Item { const i = new Item(this.layer, src, q); i.el.classList.add('wd'); this.items.push(i); return i; }
+	/** an SVG element drawn over the picture */
+	draw<K extends keyof SVGElementTagNameMap>(n: K, at: Record<string, string | number> = {}, into: SVGElement = this.svg): SVGElementTagNameMap[K] { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const [k, v] of Object.entries(at)) e.setAttribute(k, String(v)); into.append(e); return e; }
+	at(t: number) { tickMaterials(this.scene, t); for (const h of this.hooks) h(t); for (const i of this.items) i.draw(t); if (!this.flat || t === this.a) this.r.render(this.scene, this.cam); }
+}
+export interface Shot { a: number; b: number; day?: boolean; make: (s: Stage) => void; }
+
+// ── small helpers on three.js things ───────────────────────────────────────
+/** draws a tube only up to the fraction p of its length (and from q) */
+export function grow(g: THREE.Object3D, p: number, q = 0) { g.traverse((o) => { const m = o as THREE.Mesh; if (!m.geometry?.index) return; const n = m.geometry.index.count, T = (m.geometry as any).parameters?.radialSegments ? 6 * (m.geometry as any).parameters.radialSegments : 60, a = Math.round((clamp(q) * n) / T) * T, b = Math.round((clamp(p) * n) / T) * T; m.geometry.setDrawRange(a, Math.max(0, b - a)); }); g.visible = p > q + 1e-4; }
+/** opacity of a glow tube or a point: cores become transparent, halos dim */
+/** a line whose last part is still to come stands in the middle, and moves over when the part arrives */
+export function makeRoom(it: Item, part: string, at: number) { const e = it.el.querySelector<HTMLElement>('.p-' + part)!; let w = -1; return (t: number) => { if (w < 0) w = (e.getBoundingClientRect().width * it.el.offsetWidth) / it.el.getBoundingClientRect().width; it.dx = (w / 2) * (1 - seg(t, at - 0.25, at + 0.45)); }; }
+export function dim(g: THREE.Object3D, k: number) {
+	g.visible = k > 0.003; if (!g.visible) return;
+	g.traverse((o) => { const m = (o as THREE.Mesh).material as any; if (!m) return; m.userData.k0 ??= { o: m.uniforms?.uOpacity?.value ?? m.opacity, i: m.uniforms?.uIntensity?.value, t: m.transparent }; const z = m.userData.k0;
+		if (m.uniforms?.uOpacity) { m.uniforms.uOpacity.value = z.o * k; m.transparent = z.t || z.o < 1 || k < 1; } else if (m.uniforms?.uIntensity) m.uniforms.uIntensity.value = z.i * k; else if ('opacity' in m && m.transparent) m.opacity = z.o * k; });
+}
+export function moveTo(o: THREE.Object3D, x: number, y: number, z = 0) { o.position.set(x, y, z); return o; }
