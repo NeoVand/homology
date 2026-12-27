@@ -180,6 +180,7 @@ export function fitCamera(
 		container: HTMLElement;
 		controls: { target: THREE.Vector3; update(): unknown } | null;
 		invalidate(): void;
+		beforeRender?(cb: () => void): () => void;
 	},
 	radius: number
 ) {
@@ -187,10 +188,12 @@ export function fitCamera(
 	const target = controls?.target ?? new THREE.Vector3();
 	const d0 = camera.position.distanceTo(target);
 	const dir = new THREE.Vector3();
+	let size = '';
 	const apply = () => {
 		const w = container.clientWidth;
 		const h = container.clientHeight;
 		if (!w || !h) return;
+		size = `${w} ${h}`;
 		const vf = (camera.fov * Math.PI) / 180;
 		const hf = 2 * Math.atan(Math.tan(vf / 2) * (w / h));
 		const need = radius / Math.sin(Math.min(vf, hf) / 2);
@@ -205,7 +208,14 @@ export function fitCamera(
 	const ro = new ResizeObserver(apply);
 	ro.observe(container);
 	apply();
-	return () => ro.disconnect();
+	// a resized figure is drawn at once, maybe before the observer above has spoken
+	const off = ctx.beforeRender?.(() => {
+		if (size !== `${container.clientWidth} ${container.clientHeight}`) apply();
+	});
+	return () => {
+		ro.disconnect();
+		off?.();
+	};
 }
 
 /** Detect clicks (not drags) on a canvas; returns an unsubscribe. */

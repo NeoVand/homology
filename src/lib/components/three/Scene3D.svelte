@@ -323,6 +323,14 @@
 				}
 			}
 
+			const paint = () => {
+				needs = false;
+				for (const cb of preCbs) cb();
+				scene.traverse(always);
+				renderer.render(scene, cam);
+				placeLabels();
+			};
+
 			const resize = () => {
 				const r = container.getBoundingClientRect();
 				width = Math.max(1, r.width);
@@ -336,6 +344,8 @@
 				cam.aspect = width / heightPx;
 				cam.updateProjectionMatrix();
 				needs = true;
+				// a new size empties the canvas: fill it again before the browser shows it
+				if (shown && live?.visible) paint();
 				wake();
 			};
 			const ro = new ResizeObserver(resize);
@@ -376,13 +386,9 @@
 					if (handle?.update) said(handle.update(elapsed, dt));
 					for (const cb of frameCbs) said(cb(elapsed, dt));
 					if (!draw) return;
-					needs = false;
 					if (ambient) tickMaterials(scene, (ambientT += dt));
-					for (const cb of preCbs) cb();
-					scene.traverse(always);
-					renderer.render(scene, cam);
+					paint();
 					if (!shown) shown = true;
-					placeLabels();
 				},
 				evict: () => destroy()
 			};
