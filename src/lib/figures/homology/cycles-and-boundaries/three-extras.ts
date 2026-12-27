@@ -95,26 +95,6 @@ export function patchGeometry(f: SurfaceFn, uc: number, vc: number, du: number, 
 }
 
 /**
- * A torus cut open along the (p, q) loop through (u0, v0): parametrise by
- * (a, b) ↦ f(u0 + a p + b r, v0 + a q + b s) where p s − q r = 1, and leave
- * out a thin strip |b| < gap around the cut. The result is one annulus.
- */
-export function cutTorusGeometry(f: SurfaceFn, p: number, q: number, r: number, s: number, u0: number, v0: number, gap = 0.035): THREE.BufferGeometry {
-	const su = Math.max(96, 64 * (Math.abs(p) + Math.abs(q)));
-	const sv = Math.max(48, 48 * (Math.abs(r) + Math.abs(s)));
-	const g = new ParametricGeometry(
-		(a: number, t: number, target: THREE.Vector3) => {
-			const b = gap + t * (1 - 2 * gap);
-			f(u0 + a * p + b * r, v0 + a * q + b * s, target);
-		},
-		su,
-		sv
-	);
-	g.computeVertexNormals();
-	return g;
-}
-
-/**
  * The place beside a horizontal ring (radius r, height y, around the y-axis)
  * that is at its right-hand end as the reader sees it, whichever way the scene
  * has been turned.
