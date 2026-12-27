@@ -16,7 +16,7 @@ export const shots: Record<string, Shot> = {
 			const A = s.add(S0()), B = s.add(T0()); A.rotation.x = 0.35; B.rotation.x = 0.62;
 			s.cue(tS - 0.2, 'appear', { v: 0, p: -0.4 }); s.cue(tT - 0.2, 'appear', { v: 2, p: 0.4 }); s.cue(bend, 'knead', { d: q - bend + 3 });
 			// the crowd: small spheres, each bent its own way
-			const N = 13, M = 7, crowd: any[] = []; for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { if (i === 6 && j === 3) continue; const g: any = glassMesh(geoOf(sphere(1.12), 72, 44), { ...G, grid: [16, 8], hue: 0.02 }); g.position.set((i - 6) * 3.3 + (j % 2 ? 0.35 : -0.35), (3 - j) * 3.1, 0); g.userData.ph = (i * 7.31 + j * 13.7) % 40; g.userData.d = Math.hypot(i - 6, j - 3); s.add(g); crowd.push(g); }
+			const e1 = new THREE.Vector3(), e2 = new THREE.Vector3(1, 0, 0), N = 13, M = 7, crowd: any[] = []; for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { if (i === 6 && j === 3) continue; const g: any = glassMesh(geoOf(sphere(1.12), 72, 44), { ...G, grid: [16, 8], hue: 0.02 }); g.position.set((i - 6 + (j % 2 ? 0 : 0.5)) * 3.75, (3 - j) * 3.3, 0); g.userData.ph = (i * 7.31 + j * 13.7) % 40; g.userData.d = Math.hypot(i - 6, j - 3); s.add(g); crowd.push(g); }
 			for (let k = 0; k < 9; k++) s.cue(fan + 0.5 + k * 0.42, 'bead', { v: k, p: ((k % 3) - 1) * 0.5 });
 			const mark = s.tex('\\p{q}{\\overset{?}{\\longrightarrow}}', { x: 960, y: 520, s: 92, in: [q + 0.2, 1], out: [fan - 0.3, 0.8], c: 'var(--gold)' });
 			s.on((t) => {
@@ -25,8 +25,9 @@ export const shots: Record<string, Shot> = {
 				const apart = seg(t, bend, bend + 2.4); A.position.x = lerp(-2.05 - 0.3 * apart, 0, Math.max(1 - seg(t, tT - 1.4, tT + 0.6), go)); B.position.x = lerp(3.4, 2.05 + 0.5 * apart, seg(t, tT - 1.2, tT + 1)) + 2.5 * go;
 				A.rotation.y = 0.14 * (t - t0); B.rotation.y = 0.16 * (t - t0); knead(A, amp, 0.42 * (t - t0)); knead(B, amp * 0.92, 0.42 * (t - t0) + 9);
 				A.scale.set(1 + 0.1 * amp * Math.sin(0.9 * t), 1 - 0.12 * amp * Math.sin(0.9 * t), 1);
-				for (const g of crowd) { const a = seg(t, fan + 0.1 + 0.34 * g.userData.d, fan + 1.3 + 0.34 * g.userData.d); setGlassFade(g, a); if (a > 0) { g.rotation.set(0.35, 0.14 * (t - t0) + g.userData.ph, 0); knead(g, 0.55, 0.42 * (t - t0) + g.userData.ph * 3.1); } }
-				s.orbit(0, 6 * go * (1 - 0.5 * far), key(t, [[fan - 0.6, 12.6], [miss + 5, 44]]), [0, 0, 0]);
+				s.orbit(0, 6 * go * (1 - 0.5 * far), key(t, [[fan - 0.6, 12.6], [fan + 2.4, 21], [miss + 5, 50]]), [0, 0, 0]);
+				s.cam.updateMatrixWorld();
+				for (const g of crowd) { const [cx, cy] = s.px(g.position), r = Math.abs(s.px(e1.copy(g.position).add(e2))[0] - cx) * 1.62, a = seg(t, fan + 0.9 + 0.26 * g.userData.d, fan + 2.1 + 0.26 * g.userData.d) * ease(clamp((Math.min(cx - r, 1920 - cx - r, cy - r, 1080 - cy - r) - 6) / (0.35 * r))); /* only shapes that are whole in the frame */ setGlassFade(g, a); if (a > 0) { g.rotation.set(0.35, 0.14 * (t - t0) + g.userData.ph, 0); knead(g, 0.55, 0.42 * (t - t0) + g.userData.ph * 3.1); } }
 				void mark;
 			});
 		}
