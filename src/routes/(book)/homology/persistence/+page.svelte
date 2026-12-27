@@ -31,6 +31,7 @@
 	import StabilityDemo from '$lib/figures/homology/persistence/StabilityDemo.svelte';
 	import AppGallery from '$lib/figures/homology/persistence/AppGallery.svelte';
 	import HexagonSphere from '$lib/figures/homology/persistence/HexagonSphere.svelte';
+	import FarClouds from '$lib/figures/homology/persistence/FarClouds.svelte';
 	import { readings } from '$lib/figures/homology/persistence/readings';
 </script>
 
@@ -1032,6 +1033,24 @@
 	involves, or what the cloud looks like away from its holes. Rotating or moving a cloud does not change its barcode at all, since the
 	distances are unchanged, and quite different clouds can share a barcode. It is a very good summary, and summaries lose information.
 </p>
+
+<p>
+	That a turn changes nothing is worth a second look, for it answers the question with which this chapter began. A cloud in space you can
+	turn until you see what it is. The two clouds of <a href="#fig-far-clouds">Figure 3.8.11</a> you cannot: one lies in \(\R^4\) and the other
+	in \(\R^{10}\). All we can draw is their shadow in three dimensions. As they turn, the shadow keeps changing, and most of the time it is a
+	muddle. The bars never change, and they name the shape before your eye has found it.
+</p>
+
+<Figure id="fig-far-clouds" num="3.8.11" title="Shapes in spaces you cannot see" hint="Press play to grow r · choose a cloud · then let the shape show itself">
+	<FarClouds />
+	{#snippet caption()}
+		Two clouds that turn in four and in ten dimensions, with their eight longest bars in each dimension of homology. Points at distance at
+		most \(2r\) are joined. (Only the links that appear up to \(r = 0.21\) are drawn, because the later ones would cover everything.) In four
+		dimensions the Betti numbers settle at \(1, 2, 1\), as for a torus, and over \(\Z/3\) they are the same, so it is not a Klein bottle. In
+		ten dimensions they settle at \(1, 1, 0\), as for a circle. The last switch turns each cloud until your eye can check it. The colours are
+		only there to help you follow the points.
+	{/snippet}
+</Figure>
 
 <h3>Cost and dimension</h3>
 
