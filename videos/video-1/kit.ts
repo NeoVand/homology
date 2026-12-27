@@ -56,10 +56,12 @@ export class Lines {
 /** edges on a surface, each drawn from its first end at its own time: P(u, v) places a point, E lists [u0, v0, u1, v1, birth, seconds] */
 export class Net {
 	lines: Lines; private a = new THREE.Vector3(); private b = new THREE.Vector3();
-	constructor(public E: number[][], public P: (u: number, v: number, o: THREE.Vector3) => void, public k = 8, o: any = {}) { this.nrm = o.nrm; this.lines = new Lines(E.length * k, { width: 3.2, ...o, facing: !!o.nrm }); }
+	constructor(public E: number[][], public P: (u: number, v: number, o: THREE.Vector3) => void, public k = 8, o: any = {}) { this.nrm = o.nrm; this.sink = o.sink ?? 0; this.lines = new Lines(E.length * k, { width: 3.2, ...o, facing: !!o.nrm }); }
+	/** how far the line is let down onto its surface from the points P gives: a line that floats above it would stick out over the rim */
+	sink: number;
 	/** the outward direction of the surface at the point p = P(u, v) */
 	nrm?: (p: THREE.Vector3, o: THREE.Vector3, u: number, v: number) => void; private m = new THREE.Vector3(); private n = new THREE.Vector3();
-	at(t: number) { const { E, P, k, a, b } = this; E.forEach((e, i) => { const g = Math.max(0, Math.min(1, (t - e[4]) / (e[5] ?? 0.8))), G = g * g * (3 - 2 * g); for (let j = 0; j < k; j++) { const s0 = (j / k) * G, s1 = ((j + 1) / k) * G; if (G <= 0) { this.lines.hide(i * k + j); continue; } P(e[0] + (e[2] - e[0]) * s0, e[1] + (e[3] - e[1]) * s0, a); P(e[0] + (e[2] - e[0]) * s1, e[1] + (e[3] - e[1]) * s1, b); this.lines.set(i * k + j, a, b); if (this.nrm) { this.nrm(a, this.m, e[0] + (e[2] - e[0]) * s0, e[1] + (e[3] - e[1]) * s0); this.nrm(b, this.n, e[0] + (e[2] - e[0]) * s1, e[1] + (e[3] - e[1]) * s1); this.lines.face(i * k + j, this.m, this.n); } } }); }
+	at(t: number) { const { E, P, k, a, b } = this; E.forEach((e, i) => { const g = Math.max(0, Math.min(1, (t - e[4]) / (e[5] ?? 0.8))), G = g * g * (3 - 2 * g); for (let j = 0; j < k; j++) { const s0 = (j / k) * G, s1 = ((j + 1) / k) * G; if (G <= 0) { this.lines.hide(i * k + j); continue; } P(e[0] + (e[2] - e[0]) * s0, e[1] + (e[3] - e[1]) * s0, a); P(e[0] + (e[2] - e[0]) * s1, e[1] + (e[3] - e[1]) * s1, b); if (!this.nrm) this.lines.set(i * k + j, a, b); else { this.nrm(a, this.m, e[0] + (e[2] - e[0]) * s0, e[1] + (e[3] - e[1]) * s0); this.nrm(b, this.n, e[0] + (e[2] - e[0]) * s1, e[1] + (e[3] - e[1]) * s1); a.addScaledVector(this.m.normalize(), -this.sink); b.addScaledVector(this.n.normalize(), -this.sink); this.lines.set(i * k + j, a, b); this.lines.face(i * k + j, this.m, this.n); } } }); }
 }
 /** a face with paper-like shading: a tint of a colour, lit from above, that can fade */
 export function face(pts: THREE.Vector3[], c: PaletteName, o = 0.55) {
