@@ -60,18 +60,18 @@ export const shots: Record<string, Shot> = {
 	},
 	// 4 · shape goes in, algebra comes out
 	machine: {
-		a: w('and that is a proof') - 0.6, b: w('most powerful ideas', true) + 1.6,
+		a: w('and that is a proof') - 0.6, b: w('most powerful ideas', true) + 4.55,
 		make(s) {
 			const go = w('shape goes in'), out = w('goes in algebra');
 			// a stream of shapes crosses a line of light; what comes out is their homology, H0, H1, H2
-			const L: [any, string][] = [[S0(), '\\Z,\\;0,\\;\\Z'], [T0(), '\\Z,\\;\\Z^2,\\;\\Z'], [genusMesh(2, 0.62), '\\Z,\\;\\Z^4,\\;\\Z'], [glassMesh(geoOf(bottle(0.66), 260, 90), { film: 1.15, grid: [32, 12], gridStrength: 0.2 }), '\\Z,\\;\\Z\\oplus\\Z/2,\\;0'], [genusMesh(3, 0.55), '\\Z,\\;\\Z^6,\\;\\Z'], [S0(), '\\Z,\\;0,\\;\\Z'], [T0(), '\\Z,\\;\\Z^2,\\;\\Z']];
-			const gap = 3.25, v = 1.28, X0 = 0.0, HALF = [225, 305, 190, 225, 260, 225, 305]; const I = L.map(([g, q], k) => { s.add(g); const i = s.tex(`\\htmlClass{x}{${q}}`, { x: 0, y: 540, s: 74, in: -1e6 }); s.cue(go + 0.3 + (k * gap) / v, 'pass', { v: k * 2, p: 0 }); // the shape goes into the line and the algebra comes out of it: nothing of a shape is drawn to the right of the line, and the formula appears whole when its shape is gone
+			const L: [any, string][] = [[S0(), '\\Z,\\;0,\\;\\Z'], [T0(), '\\Z,\\;\\Z^2,\\;\\Z'], [genusMesh(2, 0.62), '\\Z,\\;\\Z^4,\\;\\Z'], [glassMesh(geoOf(bottle(0.66), 260, 90), { film: 1.15, grid: [32, 12], gridStrength: 0.2 }), '\\Z,\\;\\Z\\oplus\\Z/2,\\;0']]; // the last one is the Klein bottle: it has the pause after the sentence to itself
+			const gap = 2.75, v = 1.28, X0 = 0.0, HALF = [225, 305, 190, 225]; const I = L.map(([g, q], k) => { s.add(g); const i = s.tex(`\\htmlClass{x}{${q}}`, { x: 0, y: 540, s: 74, in: -1e6 }); s.cue(go + 0.3 + (k * gap) / v, 'pass', { v: k * 2, p: 0 }); // the shape goes into the line and the algebra comes out of it: nothing of a shape is drawn to the right of the line, and the formula appears whole when its shape is gone
 				g.traverse((o: any) => { if (!o.isMesh) return; const b = o.onBeforeRender, c = o.onAfterRender; o.onBeforeRender = function (...a: any[]) { b?.apply(this, a); const x = s.r.getContext(); x.enable(x.SCISSOR_TEST); x.scissor(0, 0, Math.round(960 * devicePixelRatio), Math.round(1080 * devicePixelRatio)); }; o.onAfterRender = function (...a: any[]) { c?.apply(this, a); const x = s.r.getContext(); x.disable(x.SCISSOR_TEST); }; });
 				return [g, i, i.el.querySelector<HTMLElement>('.katex-display')!] as const; });
 			const line = s.draw('rect', { x: 959, y: 120, width: 2.4, height: 840, fill: 'url(#beam)' }), gr = s.draw('linearGradient', { id: 'beam', x1: 0, y1: 0, x2: 0, y2: 1 }); [[0, 0], [0.3, 1], [0.7, 1], [1, 0]].forEach(([o, a]) => s.draw('stop', { offset: o, 'stop-color': 'var(--gold)', 'stop-opacity': a }, gr));
 			s.on((t) => {
 				(line as any).style.opacity = seg(t, s.a + 0.3, s.a + 1.4); s.orbit(0, 0, 12, [0, 0, 0]); const ppu = 1080 / (2 * 12 * Math.tan((12 * Math.PI) / 180));
-				I.forEach(([g, i, h], k) => { const x = X0 + v * (t - go - 0.3) - k * gap, px = 960 + x * ppu, w2 = h.offsetWidth / 2, edge = ease(clamp((px - HALF[k] - 12) / 200)); // a shape is seen only once all of it is inside the picture
+				I.forEach(([g, i, h], k) => { const x = X0 + v * (t - go - 0.3) - k * gap, p0 = 960 + x * ppu, px = k === 3 && p0 > 1180 ? 1180 + 160 * (1 - Math.exp((1180 - p0) / 160)) : p0 /* the last answer comes to rest */, w2 = h.offsetWidth / 2, edge = ease(clamp((px - HALF[k] - 12) / 200)); // a shape is seen only once all of it is inside the picture
 					 g.position.set(x, 0, 0); g.rotation.set(0.5, 0.3 * (t - s.a) + k * 1.7, 0); if (k === 3) g.rotation.set(0.1, 0.5 * Math.sin(0.4 * t) + 0.4, 0); setGlassFade(g, edge); g.visible = x < 1.6; if (g.userData.materials[0].uniforms.uWobble) knead(g, 0.2, 0.4 * t + k * 5); g.scale.setScalar(0.86); i.q.x = px; i.o = ease(clamp((px - w2 - 966) / 120)) * ease(clamp((1860 - w2 - px) / 200)); }); void out;
 			});
 		}
