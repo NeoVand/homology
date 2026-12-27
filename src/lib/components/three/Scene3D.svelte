@@ -346,8 +346,9 @@
 				cam.aspect = width / heightPx;
 				cam.updateProjectionMatrix();
 				needs = true;
-				// a new size empties the canvas: fill it again before the browser shows it
-				if (shown && live?.visible) paint();
+				// A new size empties the canvas: fill it again before the browser shows it. Out of sight too: the reader may
+				// jump to it (and there are never more than a few live scenes).
+				if (shown) paint();
 				wake();
 			};
 			const ro = new ResizeObserver(resize);
