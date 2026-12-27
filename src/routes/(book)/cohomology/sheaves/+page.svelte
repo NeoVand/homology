@@ -1025,18 +1025,21 @@
 </p>
 
 <p>
-	You can even see the class in three dimensions. Build the three beams for real, as an open chain, and look at it from
-	one carefully chosen point. The end of the last beam then sits in front of the start of the first, and the gap seems to close.
+	You can even see the class in three dimensions. Build the three beams for real, as an open chain, and look at it from one carefully
+	chosen point, a long way off. There the end of the last beam and the start of the first lie on one line of sight, and the gap seems to
+	close.
 </p>
 
-<Figure num="4.7.10" title="Possible, from one eye only" hint="Step aside, or drag to look from elsewhere · zoom">
+<Figure num="4.7.10" title="Possible, from one eye only" hint="Step aside, or drag to look from elsewhere">
 	<TribarEye />
 	{#snippet caption()}
-		Three real beams. From the eye (where the view starts) they form a closed triangle; step aside and the gap opens. The rose
-		line is the line of sight through the start of beam A and the end of beam C. The gold ghost, visible from
-		the side, is how piece \(U_3\) reads beam
-		A, as a genuine corner: beam A shrunk towards the eye by the factor \(\mu\). In this model that single factor is the
-		product \(d_{12}d_{23}d_{31}\), and it is why no single object fits all three pieces.
+		Three real beams. From the eye (where the view starts) they are the impossible triangle, with all three corners alike. For that the
+		last beam ends in a slanted cut, which follows the line of sight just where the first beam has to pass in front. Step aside, and the gap
+		opens. The rose line is the line of sight through the start of beam A and the end of beam C. The gold ghost, visible from the side, is
+		how piece \(U_3\) reads beam A, as a genuine corner: beam A shrunk towards the eye by the factor \(\mu\), which is the product
+		\(d_{12}d_{23}d_{31}\). In Figure 4.7.9 the eye stood close, and the product was about \(0.71\). Here it stands very far away, or else the
+		nearest corner would look larger than the others, and so \(\mu\) is close to \(1\). But it is not \(1\), and that is why no single object
+		fits all three pieces.
 	{/snippet}
 </Figure>
 
