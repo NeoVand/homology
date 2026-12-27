@@ -125,7 +125,7 @@
 		let destroyFn: (() => void) | null = null;
 		let creating = false;
 		let visible = false;
-		let view: { eye: THREE.Vector3; at: THREE.Vector3 | null } | null = null;
+		let view: { eye: THREE.Vector3; at: THREE.Vector3 } | null = null;
 		rebuild = () => {
 			if (!live) return;
 			keepView?.();
@@ -185,21 +185,23 @@
 					canvas.style.touchAction = 'pan-y';
 				}
 			}
-			if (view && controls) {
-				cam.position.copy(view.eye);
-				if (view.at) controls.target.copy(view.at);
-				controls.update();
-			}
-			view = null;
-			keepView = () => (view = { eye: cam.position.clone(), at: controls?.target.clone() ?? null });
+			const seen = () => ({ eye: cam.position.clone(), at: controls?.target.clone() ?? t0.clone() });
+			keepView = () => (view = seen());
+			let home = seen(); // (taken again after setup: a figure may choose its own place, or step back on a narrow screen)
 			resetView = () => {
-				cam.position.copy(p0);
-				controls?.target.copy(t0);
-				cam.lookAt(t0);
-				controls?.update();
+				look(home, true);
 				needs = true;
 				wake();
 			};
+			/** Look from the side of `v`. How far away is the figure's own business, unless the reader can zoom. */
+			function look(v: { eye: THREE.Vector3; at: THREE.Vector3 }, aim: boolean) {
+				if (!controls) return;
+				const far = controls.enableZoom ? v.eye.distanceTo(v.at) : cam.position.distanceTo(controls.target);
+				if (aim || controls.enablePan) controls.target.copy(v.at);
+				cam.position.copy(v.eye).sub(v.at).setLength(far).add(controls.target);
+				cam.lookAt(controls.target);
+				controls.update();
+			}
 			setEngaged = (on: boolean) => {
 				if (!controls) return;
 				controls.enabled = on;
@@ -348,9 +350,12 @@
 			} catch (e) {
 				console.error('[Scene3D] setup failed', e);
 			}
+			home = seen();
+			if (view) look(view, false);
+			view = null;
 			// test hook: performance and rendering checks read scenes from here
 			const dbg = (window as unknown as { __h3d?: unknown[] }).__h3d;
-			if (dbg) dbg.push({ label, scene, renderer, frameCbs, state: () => ({ idle, needs, autoRotate: controls?.autoRotate }) });
+			if (dbg) dbg.push({ label, scene, camera: cam, controls, renderer, frameCbs, state: () => ({ idle, needs, autoRotate: controls?.autoRotate }) });
 
 			let elapsed = 0;
 			let lastFrameAt = 0;
