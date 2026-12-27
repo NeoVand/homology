@@ -11,22 +11,22 @@ function sheet(T: THREE.Texture, W: number) { const u = { t: { value: T }, k: { 
 export const shots: Record<string, Shot> = {
 	// 30 · a zero, and for every number a mirror image that cancels it
 	answer: {
-		a: w('so what does it take') - 0.6, b: w('keep that in mind') - 0.4,
+		a: w('so what does it take') - 0.6, b: w('the turns of a triangle') - 0.45,
 		make(s) {
-			const z = w('a zero and'), im = w('for every number'), ca = w('that cancels it'), u = 1.05, Y = 0.1, L = new NumberLine(s, { from: -5, to: 5, u, size: 56 }), P = pane(1.9, 2.5); s.add(P); P.rotation.y = Math.PI / 2; P.position.set(0, 1.25, 0);
+			const nn = w("with things that aren't"), z = w('a zero and'), im = w('for every number'), ca = w('that cancels it'), u = 1.05, Y = 0.1, L = new NumberLine(s, { from: -5, to: 5, u, size: 56 }), P = pane(1.9, 2.5); s.add(P); P.rotation.y = Math.PI / 2; P.position.set(0, 1.25, 0);
 			const A = [1, 2, 3, 4].flatMap((n) => [1, -1].map((q) => { const c: PaletteName = q > 0 ? 'gold' : 'violet', th = toned(new Thread(90, { width: 1.7, halo: 13, waves: 0.7 }), c), f = arch(q * n * u, 0, 0.3 + 0.36 * n, Y, 0.02), p = pebble(V(), c, 0.085, 7); th.lay(f); s.add(th.mesh); s.add(p); return { n, th, f, p, t0: ca - 1.5 + 0.3 * (n - 1) }; }));
-			s.tex('\\cyc{n}+({\\color{#a493ff}-n})=0', { x: 960, y: 930, s: 112, in: ca - 0.2 });
+			s.tex('\\cyc{n}+({\\color{#a493ff}-n})=0', { x: 960, y: 930, s: 112, in: ca - 0.2, out: nn - 0.2 });
 			s.on((t) => { s.orbit(-15 + 0.35 * (t - s.a), 14, 14, [0, 0, 0], [0, 60]); P.u.uTime.value = t; P.u.k.value = seg(t, im - 0.4, im + 0.8); A.forEach(({ n, th, f, p, t0 }) => { const g = seg(t, t0, t0 + 1.1); th.at(t, g, 1.1); f(g, p.position); p.visible = t > im + 0.5 + 0.15 * n && g < 0.995; p.scale.setScalar(Math.min(1, seg(t, im + 0.5 + 0.15 * n, im + 1 + 0.15 * n) + 0.001)); });
-				const o = (n: number) => (n >= 0 ? 1 : seg(t, im - 0.2 + 0.14 * -n, im + 0.5 + 0.14 * -n)); L.place(t, { shown: o, from: lerp(0, -5.8, seg(t, im - 0.3, im + 1)), lit: (n) => (n === 0 ? 0.95 * seg(t, z - 0.1, z + 0.4) : 0) }); });
+				const o = (n: number) => (n >= 0 ? 1 : seg(t, im - 0.2 + 0.14 * -n, im + 0.5 + 0.14 * -n)); L.place(t, { named: () => 1 - seg(t, nn, nn + 1), shown: o, from: lerp(0, -5.8, seg(t, im - 0.3, im + 1)), lit: (n) => (n === 0 ? 0.95 * seg(t, z - 0.1, z + 0.4) : 0) }); });
 		}
 	},
 	// 31 · turns and loops have mirror images too
 	again: {
-		a: w('keep that in mind') - 0.6, b: w('all the pictures from today') - 0.1,
+		a: w('the turns of a triangle') - 0.65, b: w('all the pictures from today') - 0.1,
 		make(s) {
 			const tr = w('the turns of a triangle'), lo = w('the loops on a surface'), P = pane(3.6, 5.0), X = 2.75, y1 = 1.3, y2 = -1.35; s.add(P); P.rotation.y = Math.PI / 2; const G = [1, -1].map((q) => { const g = new THREE.Group(), c: PaletteName = q > 0 ? 'gold' : 'violet', R = 0.86, T = [0, 1, 2].map((k) => V(R * Math.cos(Math.PI / 2 + (q * k * TAU) / 3), R * Math.sin(Math.PI / 2 + (q * k * TAU) / 3), 0)), f = facets(T, { ed: 0.13 }), th = toned(new Thread(120, { width: 1.8, halo: 13, waves: 0.8 }), c), a0 = Math.PI / 2 - q * 1.0, sw = q * 1.62 * Math.PI, r = 1.16; th.lay((x, o) => o.set(r * Math.cos(a0 + sw * x), r * Math.sin(a0 + sw * x), 0)); const e = a0 + sw, d = dart(V(r * Math.cos(e), r * Math.sin(e), 0), V(-q * Math.sin(e), q * Math.cos(e), 0), V(0, 0, 1), c, 0.26), dot = pebble(T[0].clone().multiplyScalar(0.72).setZ(0.02), c, 0.07, 5), I = new THREE.Group(); I.add(f, dot); g.add(I, th.mesh, d); s.add(g);
 				const K = new THREE.Group(), tor = ring(0.92, 0.4, { grid: [28, 12], gridStrength: 0.14, wobble: false }), lp = toned(new Thread(160, { width: 2.0, halo: 13, waves: 1 }), c), Q = onTorus(0.92, 0.4, 0.015), z = (x: number, o: THREE.Vector3) => Q(0.75 - q * x, 0.2, o); lp.lay(z); const h = V(), h2 = V(); Q(0.25 - q * 0.03, 0.2, h); Q(0.25 - q * 0.045, 0.2, h2); const ld = dart(h, h2.clone().sub(h), V(0, 0.95, 0.31), c, 0.24); K.add(tor, lp.mesh, ld); s.add(K); return { q, g, I, th, d, f, dot, K, tor, lp, ld }; });
-			s.on((t) => { P.u.uTime.value = t; P.u.k.value = seg(t, s.a, s.a + 1); s.orbit(9 - 0.5 * (t - s.a), 5, 14.4); G.forEach(({ q, g, I, th, d, f, dot, K, tor, lp, ld }) => { const o = seg(t, tr - 0.5, tr + 0.4), v = seg(t, lo - 0.5, lo + 0.4), go = seg(t, tr + 0.3, tr + 1.8); g.position.set(q * X, y1, 0); f.u.k.value = o; dot.visible = o > 0.5; I.rotation.z = (q * go * TAU) / 3; th.at(t, go, 1.2); (d.material as any).opacity = seg(go, 0.85, 1); K.position.set(q * X, y2, 0); K.rotation.set(0.5, 0, 0); tor.traverse((m: any) => { if (m.material?.uniforms?.uFade) m.material.uniforms.uFade.value = v; }); tor.visible = v > 0.003; const l = seg(t, lo + 0.3, lo + 1.7); lp.at(t, l, 1.2); (ld.material as any).opacity = seg(l, 0.3, 0.5); }); });
+			s.on((t) => { P.u.uTime.value = t; P.u.k.value = seg(t, s.a, s.a + 1); s.orbit(9 - 0.5 * (t - s.a), 5, 14.4); G.forEach(({ q, g, I, th, d, f, dot, K, tor, lp, ld }) => { const o = seg(t, tr - 0.35, tr + 0.4), v = seg(t, lo - 0.5, lo + 0.4), go = seg(t, tr + 0.3, tr + 1.8); g.position.set(q * X, y1, 0); f.u.k.value = o; dot.visible = o > 0.5; I.rotation.z = (q * go * TAU) / 3; th.at(t, go, 1.2); (d.material as any).opacity = seg(go, 0.85, 1); K.position.set(q * X, y2, 0); K.rotation.set(0.5, 0, 0); tor.traverse((m: any) => { if (m.material?.uniforms?.uFade) m.material.uniforms.uFade.value = v; }); tor.visible = v > 0.003; const l = seg(t, lo + 0.3, lo + 1.7); lp.at(t, l, 1.2); (ld.material as any).opacity = seg(l, 0.3, 0.5); }); });
 		}
 	},
 	// 32 · the pictures of the day, in the book
