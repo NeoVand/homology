@@ -1043,8 +1043,8 @@
 	{#snippet caption()}
 		The connected sum of two tori in four steps: cut a small disk out of each (the gold circles; the tori turn a little to show
 		them), join the two holes by a tube, and smooth the result. A tube is only a thickened circle, so joining by a tube is the same as
-		gluing the circles directly: in the last step a single gold circle shows where the two pieces meet. The connected sum
-		\(T^2 \mathbin{\#} T^2\) is the surface of genus two.
+		gluing the circles directly: in the last step the two circles run together, and the one gold circle that is left shows where the
+		two pieces meet. The connected sum \(T^2 \mathbin{\#} T^2\) is the surface of genus two.
 	{/snippet}
 </Figure>
 

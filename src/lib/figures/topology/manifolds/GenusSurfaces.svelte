@@ -4,7 +4,7 @@
 	// simplest non-orientable surfaces drawn as immersions in ℝ³, with the curves
 	// along which they cross themselves in rose (as in chapter 2.2).
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { glowTube } from '$lib/three/materials';
+	import { glowTube, setGlowFade } from '$lib/three/materials';
 	import { tex } from '$lib/katex/render';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
@@ -109,7 +109,6 @@
 			group.add(ig.group);
 			const loops = new THREE.Group();
 			group.add(loops);
-			const loopMats: { uniforms: Record<string, { value: number }> }[] = [];
 			// a gold loop round each tube and a teal loop round each hole
 			for (const c of s.centres) {
 				const ring = (fn: (u: number) => [number, number, number], col: 'gold' | 'teal') => {
@@ -125,12 +124,7 @@
 						const L = Math.hypot(nx, ny, nz) || 1;
 						pts.push(new THREE.Vector3(p[0] + (0.025 * nx) / L, p[1] + (0.025 * ny) / L, p[2] + (0.025 * nz) / L));
 					}
-					const tube = glowTube(new THREE.CatmullRomCurve3(pts, true, 'centripetal'), { color: col, closed: true, radius: 0.028, segments: 200 });
-					tube.traverse((o) => {
-						const mm = (o as InstanceType<typeof THREE.Mesh>).material as unknown as { uniforms?: Record<string, { value: number }> };
-						if (mm?.uniforms?.uIntensity) loopMats.push(mm as { uniforms: Record<string, { value: number }> });
-					});
-					loops.add(tube);
+					loops.add(glowTube(new THREE.CatmullRomCurve3(pts, true, 'centripetal'), { color: col, closed: true, radius: 0.028, segments: 200 }));
 				};
 				ring((u) => [c + s.R * Math.cos(2 * Math.PI * u), s.r + 0.05, s.R * Math.sin(2 * Math.PI * u)], 'teal');
 				ring((u) => [c, (s.r + 0.05) * Math.sin(2 * Math.PI * u), s.R + (s.r + 0.05) * Math.cos(2 * Math.PI * u)], 'gold');
@@ -141,8 +135,7 @@
 				group,
 				setFade(x) {
 					ig.setFade(x);
-					loops.visible = x > 0.35;
-					for (const mm of loopMats) mm.uniforms.uIntensity.value = Math.min(1, x * 1.2);
+					setGlowFade(loops, x);
 				}
 			};
 		}
@@ -177,16 +170,32 @@
 			return {
 				group,
 				setFade(x) {
-					mesh.setUniform('uBrightness', x);
-					mesh.setUniform('uOpacity', 0.7 * x);
-					lines.group.visible = x > 0.5;
+					mesh.setUniform('uFade', x);
+					mesh.group.visible = x > 0.001;
+					setGlowFade(lines.group, x);
 				}
 			};
 		}
 
-		let current: Built | null = null;
+		// one surface at a time: the old one goes all the way before the new one comes, so that they never overlap
+		let shown: { built: Built; size: number } | null = null;
+		let there = 0; // how far the one on show has come
 		let anim: (() => void) | null = null;
-		const ease = (x: number) => 1 - Math.pow(1 - x, 3);
+		const smooth = (x: number) => x * x * (3 - 2 * x);
+		const put = () => {
+			if (!shown) return;
+			shown.built.setFade(smooth(there));
+			shown.built.group.scale.setScalar(shown.size * (0.94 + 0.06 * smooth(there)));
+			ctx.invalidate();
+		};
+		const swap = (next: Built) => {
+			if (shown) {
+				shown.built.group.scale.setScalar(shown.size);
+				root.remove(shown.built.group);
+			}
+			shown = { built: next, size: next.group.scale.x };
+			root.add(next.group);
+		};
 
 		api = {
 			show(k) {
@@ -195,33 +204,24 @@
 					next = k === 'rp2' || k === 'klein' ? buildParam(k) : buildGenus(+k);
 					cache.set(k, next);
 				}
-				if (next === current) return;
 				anim?.();
 				anim = null;
-				// tidy up after an interrupted transition
-				for (const child of [...root.children]) if (child !== current?.group) root.remove(child);
-				const prev = current;
-				current = next;
-				root.add(next.group);
-				if (ctx.reducedMotion) {
-					if (prev) root.remove(prev.group);
-					next.setFade(1);
-					ctx.invalidate();
+				if (ctx.reducedMotion || !shown) {
+					if (shown?.built !== next) swap(next);
+					there = 1;
+					put();
 					return;
 				}
-				next.setFade(0);
-				const s0 = next.group.scale.x;
-				let t = 0;
-				const nextRef = next;
+				const goal = next;
 				anim = ctx.onFrame((_t, dt) => {
-					t += dt / 0.7;
-					const x = Math.min(1, t);
-					prev?.setFade(Math.max(0, 1 - x * 1.6));
-					nextRef.setFade(ease(x));
-					nextRef.group.scale.setScalar(s0 * (0.94 + 0.06 * ease(x)));
-					if (x >= 1) {
-						if (prev) root.remove(prev.group);
-						nextRef.group.scale.setScalar(s0);
+					const d = Math.min(dt, 0.05);
+					if (shown!.built === goal) there = Math.min(1, there + d / 0.5);
+					else {
+						there = Math.max(0, there - d / 0.35);
+						if (there === 0) swap(goal);
+					}
+					put();
+					if (there === 1 && shown!.built === goal) {
 						anim?.();
 						anim = null;
 					}

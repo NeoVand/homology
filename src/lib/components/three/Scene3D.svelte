@@ -140,7 +140,7 @@
 			const day = theme.day;
 			let renderer: THREE.WebGLRenderer;
 			try {
-				renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+				renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, stencil: true, powerPreference: 'high-performance' });
 			} catch (e) {
 				console.warn('[Scene3D] WebGL unavailable', e);
 				status = 'error';
@@ -235,6 +235,10 @@
 			let heightPx = 1;
 			const tmp = new THREE.Vector3();
 			const camDir = new THREE.Vector3();
+
+			// Many figures bend their meshes in place or in the shader, and three.js would judge from the shape they
+			// were made in whether they are in view, and drop them at the edge of the canvas: draw everything
+			const always = (o: THREE.Object3D) => void (o.frustumCulled = false);
 
 			const project = (v: THREE.Vector3) => {
 				tmp.copy(v).project(cam);
@@ -375,6 +379,7 @@
 					needs = false;
 					if (ambient) tickMaterials(scene, (ambientT += dt));
 					for (const cb of preCbs) cb();
+					scene.traverse(always);
 					renderer.render(scene, cam);
 					if (!shown) shown = true;
 					placeLabels();

@@ -9,13 +9,12 @@
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import { ParamSheet, layeredSheetMesh } from '../../topology/gluing/sheet';
-	import { glowPoint } from '$lib/three/materials';
+	import { glowPoint, growTube } from '$lib/three/materials';
 	import { tex } from '$lib/katex/render';
 	import { isolateMath, t } from '$lib/i18n';
 	import { projectivePlane } from '../homology-groups/complexes';
 	import { buildFlat3D, mapPoint, mappedLoop, boyMap, tubeAlong, type SurfaceMap } from '../homology-groups/surface3d';
 	import type { Pt } from '../homology-groups/flat';
-	import type { Mesh } from 'three';
 	import VertexDiscs from './VertexDiscs.svelte';
 
 	const ex = projectivePlane();
@@ -74,12 +73,11 @@
 		// c, seen through the glass wherever it runs behind it
 		scene.add(mappedLoop(map, rim.slice(0, 4), { color: 'gold', closed: false, radius: 0.028, lift: 0, xray: 0.85 }));
 
-		// the walker and its trail; the trail is one long tube of which only the walked part is drawn
+		// the walker and its trail; the trail is one long tube, drawn as far as the walk has come
 		const N = 480;
 		const pts = Array.from({ length: N + 1 }, (_, i) => mapPoint(map, pathPoint(i / N)));
 		const trail = tubeAlong(pts, { color: 'teal', radius: 0.02, halo: false, xray: 0.75 });
 		scene.add(trail);
-		const tubes = trail.children as Mesh[];
 		const walker = glowPoint([0, 0, 0], { color: 'ivory', size: 0.05, halo: 7 });
 		scene.add(walker);
 
@@ -96,12 +94,7 @@
 				invalidate();
 			},
 			walk(s) {
-				for (const m of tubes) {
-					const count = m.geometry.index!.count;
-					// whole rings of the tube, so its end is cut square
-					const rings = 2 * N;
-					m.geometry.setDrawRange(0, Math.round(s * rings) * (count / rings));
-				}
+				growTube(trail, s);
 				mapPoint(map, pathPoint(s), 0, p);
 				walker.position.copy(p);
 				invalidate();

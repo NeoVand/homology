@@ -585,10 +585,11 @@ export function glassMesh(geometry: THREE.BufferGeometry, o: GlassOptions = {}):
 		depthWrite: false,
 		inner: { brightness: o.inner?.brightness ?? 0.62, tint: o.inner?.tint ?? 0x1b2a6b, tintMix: o.inner?.tintMix ?? 0.4 }
 	});
+	// the depth comes first: made first, it is also drawn first when both have to wait their turn (setGlassFade)
+	const mp = (o.layers ?? 'nearest') === 'nearest' ? new THREE.Mesh(geometry, depthPrepass(face)) : null;
 	const mf = new THREE.Mesh(geometry, face);
 	mf.renderOrder = 2;
-	if ((o.layers ?? 'nearest') === 'nearest') {
-		const mp = new THREE.Mesh(geometry, depthPrepass(face));
+	if (mp) {
 		mp.renderOrder = -1;
 		g.add(mp, mf);
 		g.userData.prepass = mp;
@@ -601,13 +602,21 @@ export function glassMesh(geometry: THREE.BufferGeometry, o: GlassOptions = {}):
 }
 
 /**
- * Fade a glass surface in or out (x from 0 to 1). While it is partly faded its
- * depth pre-pass is switched off, so a fading surface never hides another one.
+ * Fade a glass surface in or out (x from 0 to 1). All the way only its nearest side shows, as when it is
+ * whole; without that it would seem to turn inside out. Whole, it lays down its depth before anything else is
+ * drawn; while it fades, just before its own colour, so that whatever stands behind it is drawn already and
+ * shows through.
  */
 export function setGlassFade(g: THREE.Object3D, x: number) {
 	for (const m of (g.userData.materials ?? []) as THREE.ShaderMaterial[]) m.uniforms.uFade.value = x;
-	const pre = g.userData.prepass as THREE.Object3D | undefined;
-	if (pre) pre.visible = x > 0.995;
+	const pre = g.userData.prepass as THREE.Mesh | undefined;
+	if (pre) {
+		pre.userData.order ??= pre.renderOrder;
+		const whole = x > 0.995;
+		// (a transparent material waits for its turn among the others, from far to near)
+		(pre.material as THREE.Material).transparent = !whole;
+		pre.renderOrder = whole ? pre.userData.order : g.children[1].renderOrder;
+	}
 	g.visible = x > 0.001;
 }
 
@@ -755,7 +764,24 @@ export function ghostCore(c: PaletteName | number | string, opacity: number) {
 	m.transparent = true;
 	m.depthWrite = false;
 	m.depthFunc = THREE.GreaterDepth;
+	notOnBeads(m);
 	return m;
+}
+
+/**
+ * A bead is solid: it marks the pixels it covers, and neither the faint line behind it nor a halo is drawn
+ * over them. (Glass is different: lines do show through it.)
+ */
+const BEAD = 1;
+function markBead(m: THREE.Material) {
+	m.stencilWrite = true;
+	m.stencilRef = BEAD;
+	m.stencilZPass = THREE.ReplaceStencilOp;
+}
+function notOnBeads(m: THREE.Material) {
+	m.stencilWrite = true; // (three.js tests the stencil only when this is on; the operations keep it as it is)
+	m.stencilRef = BEAD;
+	m.stencilFunc = THREE.NotEqualStencilFunc;
 }
 
 /**
@@ -831,6 +857,64 @@ export function glowTube(
 	if (o.gaps) cutGaps(core, o.gaps, radius, curve.getLength(), o.closed ?? false);
 	if (o.flow) showFlow(core.material as THREE.ShaderMaterial, Math.round(curve.getLength() / o.flow));
 	return g;
+}
+
+/** The round ends of a line that is still growing: a small ball sits just inside its first and its last ring. */
+function roundEnds(core: THREE.Mesh, from: number, to: number) {
+	const p = (core.geometry as THREE.TubeGeometry).parameters;
+	const ends = (core.userData.ends ??= [0, 1].map(() => {
+		const ball = new THREE.Mesh(new THREE.SphereGeometry(0.985 * p.radius, 20, 14), core.material);
+		ball.userData.end = true;
+		ball.renderOrder = core.renderOrder;
+		core.add(ball);
+		return ball;
+	})) as THREE.Mesh[];
+	const pos = core.geometry.attributes.position;
+	const around = p.radialSegments;
+	ends.forEach((ball, k) => {
+		ball.visible = to > from && (from > 0 || to < p.tubularSegments || !p.closed);
+		ball.position.set(0, 0, 0);
+		const first = (k ? to : from) * (around + 1);
+		for (let j = first; j < first + around; j++) {
+			ball.position.x += pos.getX(j) / around;
+			ball.position.y += pos.getY(j) / around;
+			ball.position.z += pos.getZ(j) / around;
+		}
+	});
+}
+
+/** Draw a glow tube only as far as the fraction `to` of its length (and only from `from` on), with round ends. */
+export function growTube(g: THREE.Object3D, to: number, from = 0) {
+	const at = (x: number, n: number) => Math.round(Math.max(0, Math.min(1, x)) * n);
+	const tubes: THREE.Mesh[] = [];
+	g.traverse((o) => {
+		if ((o as THREE.Mesh).geometry instanceof THREE.TubeGeometry) tubes.push(o as THREE.Mesh);
+	});
+	for (const m of tubes) {
+		const p = (m.geometry as THREE.TubeGeometry).parameters;
+		const [a, b] = [at(from, p.tubularSegments), at(to, p.tubularSegments)];
+		m.geometry.setDrawRange(6 * p.radialSegments * a, 6 * p.radialSegments * Math.max(0, b - a));
+		// (the bright core only: the glow round it and the faint line behind the glass fade out by themselves)
+		if (m.renderOrder === 5) roundEnds(m, a, b);
+	}
+	g.visible = to > from + 1e-4;
+}
+
+/** Fade a glow tube, a glowing point, or a group of them, in or out (k from 0 to 1). */
+export function setGlowFade(g: THREE.Object3D, k: number) {
+	g.visible = k > 0.003;
+	if (!g.visible) return;
+	g.traverse((o) => {
+		const m = (o as THREE.Mesh).material as (THREE.ShaderMaterial & THREE.SpriteMaterial) | undefined;
+		if (!m || Array.isArray(m)) return;
+		const u = m.uniforms as Record<string, THREE.IUniform> | undefined;
+		const whole = (m.userData.whole ??= { opacity: u?.uOpacity?.value ?? m.opacity, intensity: u?.uIntensity?.value, transparent: m.transparent });
+		if (u?.uOpacity) {
+			u.uOpacity.value = whole.opacity * k;
+			m.transparent = whole.transparent || k < 1;
+		} else if (u?.uIntensity) u.uIntensity.value = whole.intensity * k;
+		else if (!u && whole.transparent) m.opacity = whole.opacity * k;
+	});
 }
 
 /**
@@ -981,6 +1065,26 @@ export function haloTexture(): THREE.Texture {
 	return theme.day ? softDot('halo', [[0, 0.42], [0.25, 0.26], [0.5, 0.1], [0.75, 0.025], [1, 0]]) : dotTexture();
 }
 
+/**
+ * Judge a sprite's depth as if it stood a little nearer to the reader (by a share of its own width). A halo is
+ * a flat picture through the middle of its point, and the surface or the line on which the point sits would
+ * otherwise cut it in half.
+ */
+function ahead(m: THREE.SpriteMaterial, share: number) {
+	const at = 'gl_Position = projectionMatrix * mvPosition;';
+	m.onBeforeCompile = (s) => {
+		s.vertexShader = s.vertexShader.replace(
+			at,
+			`${at}
+	{
+		vec4 nearer = projectionMatrix * vec4(mvPosition.xy, min(mvPosition.z + ${share.toFixed(3)} * scale.x, 0.5 * mvPosition.z), 1.0);
+		gl_Position.z = nearer.z / nearer.w * gl_Position.w;
+	}`
+		);
+	};
+	m.customProgramCacheKey = () => `ahead ${share}`;
+}
+
 /** A glowing point: a solid bead plus an additive sprite halo. */
 export function glowPoint(
 	pos: THREE.Vector3 | [number, number, number],
@@ -999,6 +1103,7 @@ export function glowPoint(
 	const beadGeo = new THREE.SphereGeometry(size, 18, 12);
 	const bead = new THREE.Mesh(beadGeo, glowCore(o.color ?? 'ivory', 1.1));
 	bead.renderOrder = 7;
+	markBead(bead.material);
 	const spriteMat = new THREE.SpriteMaterial({
 		map: haloTexture(),
 		color: color(o.color ?? 'gold'),
@@ -1007,6 +1112,8 @@ export function glowPoint(
 		blending: glowBlending(),
 		opacity: 0.9
 	});
+	ahead(spriteMat, 0.28);
+	notOnBeads(spriteMat);
 	const sprite = new THREE.Sprite(spriteMat);
 	const hs = size * (o.halo ?? 9);
 	sprite.scale.set(hs, hs, 1);

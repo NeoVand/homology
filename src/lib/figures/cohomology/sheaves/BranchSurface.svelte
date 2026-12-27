@@ -10,7 +10,7 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glassMesh, glowPoint, glowTube, color } from '$lib/three/materials';
+	import { glassMesh, glowPoint, glowTube, growTube, color } from '$lib/three/materials';
 	import { surfaceGeometry, type SurfaceFn } from '$lib/three/surfaces';
 	import type * as THREE_NS from 'three';
 	import { fmt } from './svgutil';
@@ -128,14 +128,6 @@
 			baseTrail = glowTube(new THREE.CatmullRomCurve3(bpts), { color: 'gold', radius: 0.012, segments: SEG, radialSegments: 6, intensity: 0.7 });
 			scene.add(trail, baseTrail);
 		}
-		function setRange(g: THREE_NS.Group | null, frac: number, radial: number) {
-			if (!g) return;
-			const n = Math.max(0, Math.min(SEG, Math.round(frac * SEG))) * radial * 6;
-			g.traverse((o) => {
-				const m = o as THREE_NS.Mesh;
-				if (m.isMesh) m.geometry.setDrawRange(0, n);
-			});
-		}
 
 		const lblStart = label([rho, 0, 0], t('start', 'شروع'), { className: 'small' });
 		const lblSheet = label([0, 0, 0], '', { className: 'gold small' });
@@ -151,16 +143,22 @@
 				foot.position.set(rho * Math.cos(th), BASE, -rho * Math.sin(th));
 				lift.position.set(rho * Math.cos(th), y, -rho * Math.sin(th));
 				start.position.set(rho, y0, 0);
-				lblStart.position.set(rho + 0.05, y0 + 0.36, 0);
+				lblStart.position.set(rho + 0.42, y0 - 0.17, 0);
 				const p = stemGeo.attributes.position as THREE_NS.BufferAttribute;
 				p.setXYZ(0, foot.position.x, BASE, foot.position.z);
 				p.setXYZ(1, lift.position.x, y, lift.position.z);
 				p.needsUpdate = true;
 				stem.computeLineDistances();
-				setRange(trail, th / (2 * TAU), 8);
-				setRange(baseTrail, th / (2 * TAU), 6);
+				for (const g of [trail, baseTrail]) if (g) growTube(g, th / (2 * TAU));
 				const lap = th < TAU - 1e-6 ? 1 : 2;
-				lblSheet.position.set(lift.position.x * 1.16, y - 0.34, lift.position.z * 1.16);
+				// further out than the trail, which stays at the walker's distance: in the picture that is lower on
+				// the near side and higher on the far side
+				const towards = (lift.position.x * camera.position.x + lift.position.z * camera.position.z) / (rho * Math.hypot(camera.position.x, camera.position.z));
+				// (next to the start, whose own label is below it, straight above the walker)
+				const away = Math.min(1, (mode === 'sqrt' ? Math.min(th, 2 * TAU - th) : th) / 0.9);
+				const k = away * away * (3 - 2 * away);
+				const out = 1 + (0.05 + 0.4 * k) / rho;
+				lblSheet.position.set(lift.position.x * out, y + 0.36 * (1 - k) - 0.24 * towards * k, lift.position.z * out);
 				lblSheet.set(mode === 'sqrt' ? t(`sheet ${lap}`, `برگ ${num(lap)}`) : t(`turn ${lap}`, `دور ${num(lap)}`));
 				invalidate();
 			}

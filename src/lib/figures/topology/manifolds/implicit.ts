@@ -301,6 +301,7 @@ export function connectedSumShapes(o: { c?: number; R?: number; r?: number; tube
 		c,
 		R,
 		r,
+		tube,
 		facing,
 		apart: { f: ((x, y, z) => Math.min(L(x, y, z), Rt(x, y, z))) as Field, min, max },
 		joined: { f: ((x, y, z) => smin(Math.min(L(x, y, z), Rt(x, y, z)), cap(x, y, z), 0.22)) as Field, min, max }
