@@ -128,11 +128,11 @@
 	\(F\), the number of faces. Then we compute \(V - E + F\). Try it in the gallery below; the figure does the counting with you.
 </p>
 
-<Figure num="2.6.1" title="A gallery of polyhedra" hint="Choose a solid · tap a count · drag to rotate">
+<Figure num="2.6.1" title="A gallery of polyhedra" hint="Choose a solid · count it · drag to rotate">
 	<PolyhedronGallery />
 	{#snippet caption()}
-		Pick a solid and tap \(V\), \(E\) or \(F\) to watch the vertices, edges or faces counted one by one. However the numbers change,
-		\(V - E + F\) is always \(2\).
+		Pick a solid and let it be counted: its vertices light up one by one, then its edges, then its faces, and the sum writes itself
+		behind them. However the numbers change, \(V - E + F\) is always \(2\).
 	{/snippet}
 </Figure>
 
@@ -415,13 +415,20 @@
 
 <p>Try to break it.</p>
 
-<Figure num="2.6.5" title="Subdivide it yourself" hint="Pick a move · tap an edge or a face · drag to turn">
+<Figure num="2.6.5" title="Subdivide it yourself" hint="Pick a move and tap the cube · or watch it become a sphere">
 	<SubdivisionPlayground />
 	{#snippet caption()}
-		Every move changes at least two of \(V\), \(E\) and \(F\); the readout shows by how much. The value of \(V - E + F\) never moves from 2.
-		“Ten random moves” lets the computer try.
+		One move at a time, the readout shows how much \(V\), \(E\) and \(F\) change; “Ten random moves” lets the computer try. Or go from
+		cube to sphere: every triangle is cut into four, again and again, and at last the whole thing swells until it is round. The value
+		of \(V - E + F\) never moves from 2.
 	{/snippet}
 </Figure>
+
+<p>
+	The swollen cube at the end of the figure has no flat faces left and no straight edges, and still there is exactly as much to count as
+	before. So what do the cube, the icosahedron and the football have in common? The surface of each of them is a sphere, only cut into
+	pieces in its own way, and the 2 is the number of the sphere.
+</p>
 
 <p>
 	So let us define the number in general. From the last chapter we have two kinds of finite list. A simplicial complex has an f-vector
@@ -507,8 +514,8 @@
 <Figure num="2.6.6" title="Lhuilier’s exceptions" hint="Switch shapes · change the number of tunnels · drag to rotate">
 	<Tunnels />
 	{#snippet caption()}
-		Lhuilier’s picture frame has \(V - E + F = 0\). Switch to the slab of cubes and add tunnels: each one lowers \(V - E + F\) by 2, so a
-		slab with \(g\) tunnels has \(V - E + F = 2 - 2g\). The box with a cavity and the cube on a cube are the two other kinds of
+		Lhuilier’s picture frame has \(V - E + F = 0\), and so has a round torus, however you cut it into disks. Switch to the slab of cubes
+		and add tunnels: each one lowers \(V - E + F\) by 2, so a slab with \(g\) tunnels has \(V - E + F = 2 - 2g\). The box with a cavity and the cube on a cube are the two other kinds of
 		exception, explained below.
 	{/snippet}
 </Figure>

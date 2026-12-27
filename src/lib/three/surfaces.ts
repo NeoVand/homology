@@ -99,6 +99,27 @@ export function kleinBottle(scale = 0.2): SurfaceFn {
 	};
 }
 
+/**
+ * The Klein bottle as a bottle, standing upright round the origin: u runs once along it, v round the tube, and v
+ * comes back reversed. Its neck bends over and enters through the wall.
+ */
+export function bottle(scale = 0.62): SurfaceFn {
+	return (U, V, t) => {
+		const u = U * Math.PI;
+		const v = V * TAU;
+		const s = Math.sin(u);
+		const C = Math.cos(v);
+		const c = Array.from({ length: 8 }, (_, k) => Math.cos(u) ** k);
+		const x = (-2 / 15) * c[1] * (3 * C - 30 * s + 90 * c[4] * s - 60 * c[6] * s + 5 * c[1] * C * s);
+		const y =
+			(-1 / 15) *
+			s *
+			(3 * C - 3 * c[2] * C - 48 * c[4] * C + 48 * c[6] * C - 60 * s + 5 * c[1] * C * s - 5 * c[3] * C * s - 80 * c[5] * C * s + 80 * c[7] * C * s);
+		const z = (2 / 15) * (3 + 5 * c[1] * s) * Math.sin(v);
+		t.set(x * scale, (y - 2.05) * scale, z * scale);
+	};
+}
+
 /** Figure-eight immersion of the Klein bottle. */
 export function kleinFigure8(r = 2.2, scale = 0.55): SurfaceFn {
 	return (u, v, t) => {
@@ -155,6 +176,31 @@ export function boy(scale = 1.15): SurfaceFn {
 export function surfaceGeometry(fn: SurfaceFn, slicesU = 128, slicesV = 64): THREE.BufferGeometry {
 	const g = new ParametricGeometry(fn, slicesU, slicesV);
 	g.computeVertexNormals();
+	return g;
+}
+
+/** One normal for all vertices that are in the same place, so that a surface that is kneaded in the shader shows no seam. */
+export function weldNormals(g: THREE.BufferGeometry): THREE.BufferGeometry {
+	const pos = g.attributes.position as THREE.BufferAttribute;
+	const nor = g.attributes.normal as THREE.BufferAttribute;
+	const same = new Map<string, number[]>();
+	const r = (x: number) => Math.round(x * 2e4);
+	for (let i = 0; i < pos.count; i++) {
+		const k = `${r(pos.getX(i))},${r(pos.getY(i))},${r(pos.getZ(i))}`;
+		const list = same.get(k);
+		if (list) list.push(i);
+		else same.set(k, [i]);
+	}
+	const sum = new THREE.Vector3();
+	const n = new THREE.Vector3();
+	for (const list of same.values()) {
+		if (list.length < 2) continue;
+		sum.set(0, 0, 0);
+		for (const i of list) sum.add(n.fromBufferAttribute(nor, i));
+		if (sum.lengthSq() < 1e-9) continue;
+		sum.normalize();
+		for (const i of list) nor.setXYZ(i, sum.x, sum.y, sum.z);
+	}
 	return g;
 }
 

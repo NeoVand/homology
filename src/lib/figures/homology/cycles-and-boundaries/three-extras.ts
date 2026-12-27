@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { ParametricGeometry } from 'three/addons/geometries/ParametricGeometry.js';
 import { shaderColor, type PaletteName, dayDefine } from '$lib/three/materials';
-import type { SurfaceFn } from '$lib/three/surfaces';
+import { surfaceNormal, type SurfaceFn } from '$lib/three/surfaces';
 
 /**
  * A translucent glowing material that is visible only where
@@ -95,22 +95,37 @@ export function patchGeometry(f: SurfaceFn, uc: number, vc: number, du: number, 
 }
 
 /**
- * A torus cut open along the (p, q) loop through (u0, v0): parametrise by
- * (a, b) ↦ f(u0 + a p + b r, v0 + a q + b s) where p s − q r = 1, and leave
- * out a thin strip |b| < gap around the cut. The result is one annulus.
+ * The surface f (its geometry `g`, with the parameters u, v as texture coordinates) without the elliptical patch
+ * around (uc, vc): what is left when the patch has been cut out and taken away. The vertices just inside move out to
+ * the rim, so that the edge of the opening is as smooth as the loop that was cut along. `g` itself becomes the result.
  */
-export function cutTorusGeometry(f: SurfaceFn, p: number, q: number, r: number, s: number, u0: number, v0: number, gap = 0.035): THREE.BufferGeometry {
-	const su = Math.max(96, 64 * (Math.abs(p) + Math.abs(q)));
-	const sv = Math.max(48, 48 * (Math.abs(r) + Math.abs(s)));
-	const g = new ParametricGeometry(
-		(a: number, t: number, target: THREE.Vector3) => {
-			const b = gap + t * (1 - 2 * gap);
-			f(u0 + a * p + b * r, v0 + a * q + b * s, target);
-		},
-		su,
-		sv
-	);
-	g.computeVertexNormals();
+export function openPatch(g: THREE.BufferGeometry, f: SurfaceFn, uc: number, vc: number, du: number, dv: number): THREE.BufferGeometry {
+	const [pos, nor, uv] = [g.attributes.position, g.attributes.normal, g.attributes.uv] as THREE.BufferAttribute[];
+	const from = (k: number) => Math.hypot((uv.getX(k) - uc) / du, (uv.getY(k) - vc) / dv);
+	const old = g.index!;
+	const index: number[] = [];
+	const rim = new Set<number>();
+	for (let i = 0; i < old.count; i += 3) {
+		const tri = [old.getX(i), old.getX(i + 1), old.getX(i + 2)];
+		const inside = tri.filter((k) => from(k) < 1);
+		if (inside.length === 3) continue;
+		index.push(...tri);
+		inside.forEach((k) => rim.add(k));
+	}
+	const p = new THREE.Vector3();
+	const n = new THREE.Vector3();
+	const was = new THREE.Vector3();
+	for (const k of rim) {
+		const d = from(k);
+		const u = uc + (d > 1e-6 ? (uv.getX(k) - uc) / d : du);
+		const v = vc + (d > 1e-6 ? (uv.getY(k) - vc) / d : 0);
+		uv.setXY(k, u, v);
+		f(u, v, p);
+		pos.setXYZ(k, p.x, p.y, p.z);
+		if (surfaceNormal(f, u, v, n).dot(was.fromBufferAttribute(nor, k)) < 0) n.negate();
+		nor.setXYZ(k, n.x, n.y, n.z);
+	}
+	g.setIndex(index);
 	return g;
 }
 

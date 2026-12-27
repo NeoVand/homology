@@ -35,6 +35,7 @@
 	import TorusKleinPair from '$lib/figures/homology/homology-groups/TorusKleinPair.svelte';
 	import RankBudget from '$lib/figures/homology/homology-groups/RankBudget.svelte';
 	import Gallery from '$lib/figures/homology/homology-groups/Gallery.svelte';
+	import Machine from '$lib/figures/homology/homology-groups/Machine.svelte';
 	import FlatComplex from '$lib/figures/homology/homology-groups/FlatComplex.svelte';
 	import { hollowTriangle, filledTriangle, hollowTetrahedron, torusGrid, kleinGrid } from '$lib/figures/homology/homology-groups/complexes';
 
@@ -1069,6 +1070,17 @@
 	<TorusKleinPair lens="Z2" />
 	{#snippet caption()}چنبره و بطری کلاین، هر دو از شبکهٔ ۳×۳. از پشتِ عینکِ \(\Z/2\) هیچ فرقی با هم ندارند: یک تکه، دو حلقهٔ مستقلِ \(a\) و \(b\)، و جمعِ همهٔ
 		مثلث‌ها (بنفش) که یک ۲-دور است. ولی یکی جهت‌پذیر است و دیگری نه.{/snippet}
+</Figure>
+
+<p>
+	حالا همهٔ این فصل را در یک ماشین ببینید. شکل از یک طرف وارد می‌شود و هنوز نصفش بیرون است که همولوژی‌اش از آن طرف درمی‌آید. آن را
+	همیشه به این ترتیب می‌نویسیم: اول \(H_0\)، بعد \(H_1\) و آخر \(H_2\). شکل‌ها را اول با عددهای صحیح رد کنید. بعد بروید سراغِ \(\Z/2\) و حواستان به دو تای آخر باشد.
+</p>
+
+<Figure num="3.3.13" title="ماشین" hint="دکمهٔ پخش را بزنید · یا شکل‌ها را با دست جلو ببرید">
+	<Machine />
+	{#snippet caption()}سمتِ چپِ خط شکل‌ها را می‌بینید و سمتِ راستش جبر را. علامت سؤال جای چیزهایی است که هنوز حساب نکرده‌ایم: با عددهای صحیح،
+		از بطری کلاین فعلاً فقط \(H_0\) را می‌دانیم. به پیمانهٔ ۲ هر سه را داریم، و حاصلش همان است که از چنبره درآمد.{/snippet}
 </Figure>
 
 <p>

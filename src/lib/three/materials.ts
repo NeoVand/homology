@@ -205,6 +205,7 @@ const iridescentFragment = /* glsl */ `
 	uniform float uTintMix;
 	uniform float uRim;
 	uniform float uBrightness;
+	uniform vec2 uSheen; // how strong the film's colours are face on, and how much more towards the edge
 	uniform vec3 uHighlightColor;
 	uniform vec4 uHighlightRect; // (u0, u1, v0, v1) in uv space; highlight band(s)
 	uniform float uHighlight;
@@ -285,7 +286,7 @@ const iridescentFragment = /* glsl */ `
 		vec3 deep = vec3(0.05, 0.08, 0.2);
 		vec3 body = mix(deep, vec3(0.16, 0.22, 0.52), diff);
 		vec3 col = body * (0.55 + 0.45 * diff);
-		col += sheen * (0.28 + 0.72 * fres) * 0.85;
+		col += sheen * (uSheen.x + uSheen.y * fres) * 0.85;
 		col += vec3(1.0, 0.96, 0.88) * spec * 0.85;
 		col += sheen * spec2 * 0.35;
 		col = mix(col, uTint * (0.35 + 0.75 * diff) + sheen * 0.15 * fres, uTintMix);
@@ -383,6 +384,10 @@ export interface IridescentOptions {
 	tintMix?: number;
 	rim?: number;
 	brightness?: number;
+	/** at night: how strong the film's colours are where the glass faces the reader, and how much is added
+	 *  towards its edge (default [0.28, 0.72]). A flat pane seen from the side turns chalky with that much:
+	 *  give it [0.2, 0.26]. */
+	sheen?: [number, number];
 	side?: THREE.Side;
 	depthWrite?: boolean;
 	clippingPlanes?: THREE.Plane[];
@@ -417,6 +422,7 @@ export function iridescent(o: IridescentOptions = {}): THREE.ShaderMaterial {
 		uTintMix: { value: o.tintMix ?? 0 },
 		uRim: { value: o.rim ?? 0.6 },
 		uBrightness: { value: o.brightness ?? 1 },
+		uSheen: { value: new THREE.Vector2(...(o.sheen ?? [0.28, 0.72])) },
 		uHighlightColor: { value: shaderColor('gold') },
 		uHighlightRect: { value: new THREE.Vector4(0, 0, 0, 0) },
 		uHighlight: { value: 0 },

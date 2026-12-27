@@ -616,12 +616,13 @@
 	it stays in one piece.
 </p>
 
-<Figure num="3.1.6" title="Loops on a torus" hint="Drag to rotate · choose a loop · cut along it">
+<Figure num="3.1.6" title="Loops on a torus" hint="Drag to rotate · choose a loop · draw it, cut along it">
 	<TorusLoops />
 	{#snippet caption()}
 		A small loop is the rim of a teal disk; it can shrink away. The meridian and the longitude bound nothing, and neither does any \((p, q)\) loop (going
-		\(p\) times around the hole and \(q\) times around the tube) as long as \(p\) and \(q\) have no common factor. Turn on “cut along the loop”: for the small
-		loop the disk lifts off, which makes two pieces, while for the others the torus stays in one piece. What happens for \((2, 2)\), and for \((3, 3)\)?
+		\(p\) times around the hole and \(q\) times around the tube) as long as \(p\) and \(q\) have no common factor. Turn on “cut along it”: for the small
+		loop the disk lifts off, which makes two pieces, while along the others the torus stays in one piece and only opens. “Draw it” sends a single line
+		on its way: it may stop, go back and try again, but it closes up only when all its turns are done. What happens for \((2, 2)\), and for \((3, 3)\)?
 	{/snippet}
 </Figure>
 

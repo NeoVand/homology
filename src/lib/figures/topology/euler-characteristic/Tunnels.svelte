@@ -1,5 +1,6 @@
 <script lang="ts">
-	// Figure: Lhuilier's exceptions. The picture frame and a slab with g square tunnels (V − E + F = 2 − 2g); a cube
+	// Figure: Lhuilier's exceptions. The picture frame, the same surface as a round torus cut by circles (from the
+	// first film), and a slab with g square tunnels (V − E + F = 2 − 2g); a cube
 	// with a cavity, whose surface is two spheres (4); a small cube on a big one, where one face is a ring (3) until
 	// an extra edge cuts the ring open (2).
 	import * as THREE from 'three';
@@ -9,42 +10,59 @@
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { disposeTree } from '$lib/three/materials';
+	import Tally from './Tally.svelte';
 	import { isolateMath, num, t } from '$lib/i18n';
 	import { cavityBox, crestedCube, pictureFrame, tunnelSlab, tunnelWalls, type QuadSurface } from './tunnels';
 	import { meshCounts } from './mesh';
 	import { buildPolyView, fitPositions, type PolyViewOptions } from './poly3d';
+	import { pixelsPerUnit } from '$lib/three/lines';
+	import { clamp, ease } from '$lib/three/motion';
+	import { CutTorus, torusCount } from './cutTorus';
 	import { fitCamera } from '../simplicial-complexes/kit3d';
 
-	type Mode = 'frame' | 'slab' | 'cavity' | 'crest';
+	type Mode = 'frame' | 'torus' | 'slab' | 'cavity' | 'crest';
 	let mode = $state<Mode>('frame');
 	let g = $state(2);
 	let cut = $state(false);
+	let halved = $state(false);
 	const key = $derived(mode === 'slab' ? `slab-${g}` : mode === 'crest' ? `crest-${cut}` : mode);
 	const build = (): QuadSurface => (mode === 'frame' ? pictureFrame(3, 1.2, 1) : mode === 'slab' ? tunnelSlab(g) : mode === 'cavity' ? cavityBox() : crestedCube(cut));
-	const c = $derived(meshCounts(build()));
+	const c = $derived(mode === 'torus' ? torusCount(halved) : meshCounts(build()));
 
-	let show = $state.raw<(() => void) | null>(null);
+	let wake: (() => void) | null = null;
 	$effect(() => {
 		void key;
-		show?.();
+		void halved;
+		wake?.();
 	});
 
 	function setup(ctx: SceneContext) {
-		const { scene, invalidate } = ctx;
-		const offFit = fitCamera(ctx, 2.2);
+		const { scene, camera, canvas, invalidate, onFrame, beforeRender, reducedMotion } = ctx;
+		const offFit = fitCamera(ctx, 2.4);
 		const holder = new THREE.Group();
 		scene.add(holder);
 		let built = '';
 		let group: THREE.Group | null = null;
+		let round: CutTorus | null = null;
+		let fade: (x: number) => void;
 		const draw = () => {
-			if (key === built) return;
 			if (group) {
 				holder.remove(group);
 				disposeTree(group);
 			}
+			built = key;
+			const flat = mode === 'frame' || mode === 'slab' || mode === 'torus';
+			holder.rotation.y = flat ? 0.35 : 0.5;
+			round = null;
+			if (mode === 'torus') {
+				round = new CutTorus();
+				if (reducedMotion) round.finish(halved);
+				group = round.group;
+				fade = (x) => round?.fade(x);
+				holder.add(group);
+				return;
+			}
 			const s = build();
-			const flat = mode === 'frame' || mode === 'slab';
-			holder.rotation.set(flat ? 0.62 : 0.34, flat ? 0.35 : 0.5, 0);
 			const o: PolyViewOptions = { edgeRadius: 0.016, vertexSize: 0.038, faceOpacity: flat ? 0.68 : 0.5, hues: 7 };
 			const walls = flat ? tunnelWalls(s) : new Set<number>();
 			if (flat) o.faceStyle = (i) => (walls.has(i) ? { opacity: 0.2, hue: 0 } : undefined);
@@ -62,16 +80,34 @@
 				if (cut) v.edgeList.forEach(([a, b], i) => a === 7 && b === 11 && v.setEdge(i, 'gold', 2.2));
 			}
 			group = v.group;
+			fade = v.fade;
 			holder.add(group);
-			built = key;
-			invalidate();
 		};
-		show = draw;
 		draw();
+
+		// one shape goes before the next one comes
+		let whole = 1;
+		onFrame((_, dt) => {
+			dt = Math.min(dt, 0.05);
+			let moved = false;
+			if (built !== key || whole < 1) {
+				moved = true;
+				whole = clamp(whole + (built !== key ? -dt / 0.22 : dt / 0.35));
+				if (reducedMotion) whole = built === key ? 1 : 0;
+				if (built !== key && whole === 0) draw();
+				if (reducedMotion) whole = 1;
+				fade(ease(whole));
+			}
+			if (round && built === key && whole === 1) moved = round.play(reducedMotion ? Infinity : dt, halved) || moved;
+			return moved;
+		});
+		const offDraw = beforeRender(() => round?.look(camera.position, pixelsPerUnit(camera, canvas.clientHeight, camera.position.length())));
+		wake = invalidate;
 		return {
 			dispose() {
 				offFit();
-				show = null;
+				offDraw();
+				wake = null;
 			}
 		};
 	}
@@ -79,16 +115,18 @@
 	const name = $derived(
 		mode === 'frame'
 			? t('Lhuilier’s picture frame', 'قاب عکسِ لوئیلیه')
-			: mode === 'slab'
-				? g === 0
-					? t('A slab with no tunnel', 'تختهٔ بدون تونل')
-					: t(`A slab with ${g} tunnel${g === 1 ? '' : 's'}`, `تخته با ${num(g)} تونل`)
-				: mode === 'cavity'
-					? t('A box with a cavity', 'جعبه‌ای با محفظه')
-					: t('A cube on a cube', 'مکعب روی مکعب')
+			: mode === 'torus'
+				? t('A round torus', 'چنبرهٔ گرد')
+				: mode === 'slab'
+					? g === 0
+						? t('A slab with no tunnel', 'تختهٔ بدون تونل')
+						: t(`A slab with ${g} tunnel${g === 1 ? '' : 's'}`, `تخته با ${num(g)} تونل`)
+					: mode === 'cavity'
+						? t('A box with a cavity', 'جعبه‌ای با محفظه')
+						: t('A cube on a cube', 'مکعب روی مکعب')
 	);
 	const second = $derived(
-		mode === 'frame'
+		mode === 'frame' || mode === 'torus'
 			? '2 - 2g = 2 - 2\\cdot 1 = 0'
 			: mode === 'slab'
 				? `2 - 2g = 2 - 2\\cdot ${g} = ${2 - 2 * g}`
@@ -104,16 +142,26 @@
 					'Not 2! Each face is a flat polygon and every edge joins two faces, but there is a tunnel (rose) through the solid.',
 					'این بار ۲ نشد! هر وجه یک چندضلعیِ تخت است و هر یال بینِ دو وجه، ولی یک تونل (صورتی) از وسطِ جسم رد می‌شود.'
 				)
-			: mode === 'slab'
-				? t('Each tunnel lowers V − E + F by 2. Add one with +.', isolateMath('هر تونل V − E + F را ۲ تا پایین می‌آورد. با + یکی اضافه کنید.'))
-				: mode === 'cavity'
+			: mode === 'torus'
+				? halved
 					? t(
-							'The surface is in two pieces, the outer skin and the wall of the cavity. Each is a sphere, and each gives 2.',
-							'سطحِ این جسم دو تکه است: پوستهٔ بیرون و دیوارهٔ محفظه. هر کدام یک کره است و ۲ دارد.'
+							'Forty new edges and forty new faces: in the sum they cancel, as before. However you cut a torus into disks, you get 0.',
+							'چهل یالِ تازه و چهل وجهِ تازه، که باز همدیگر را خنثی می‌کنند. تا وقتی تکه‌ها قرص باشند، چنبره را هر جور ببُرید صفر درمی‌آید.'
 						)
-					: cut
-						? t('The new gold edge cuts the ring open. It is now a disk, and the count is right.', 'یالِ طلاییِ تازه وجهِ سوراخ‌دار را باز کرد. حالا این وجه قرص است و حساب درست درمی‌آید.')
-						: t('The rose face is a ring, not a disk. That spoils the count. Cut it open with one more edge.', 'وجهِ صورتی وسطش سوراخ دارد و قرص نیست؛ حساب برای همین به هم خورده. با یک یالِ دیگر بازش کنید.')
+					: t(
+							'The frame is a torus with corners. Here is a smooth one, cut by eight circles one way and five the other. Again the sum is 0.',
+							'قاب هم چنبره است، فقط گوشه دارد. این یکی گرد است و با هشت دایره از یک طرف و پنج دایره از طرفِ دیگر بریده شده. باز هم صفر می‌شود.'
+						)
+				: mode === 'slab'
+					? t('Each tunnel lowers V − E + F by 2. Add one with +.', isolateMath('هر تونل V − E + F را ۲ تا پایین می‌آورد. با + یکی اضافه کنید.'))
+					: mode === 'cavity'
+						? t(
+								'The surface is in two pieces, the outer skin and the wall of the cavity. Each is a sphere, and each gives 2.',
+								'سطحِ این جسم دو تکه است: پوستهٔ بیرون و دیوارهٔ محفظه. هر کدام یک کره است و ۲ دارد.'
+							)
+						: cut
+							? t('The new gold edge cuts the ring open. It is now a disk, and the count is right.', 'یالِ طلاییِ تازه وجهِ سوراخ‌دار را باز کرد. حالا این وجه قرص است و حساب درست درمی‌آید.')
+							: t('The rose face is a ring, not a disk. That spoils the count. Cut it open with one more edge.', 'وجهِ صورتی وسطش سوراخ دارد و قرص نیست؛ حساب برای همین به هم خورده. با یک یالِ دیگر بازش کنید.')
 	);
 </script>
 
@@ -122,7 +170,7 @@
 		<Scene3D
 			{setup}
 			height={400}
-			camera={{ position: [0, 1.2, 6.2], fov: 38 }}
+			camera={{ position: [0, 4.9, 6.9], fov: 30 }}
 			controls={{ autoRotate: true, autoRotateSpeed: 0.5 }}
 			label={t(
 				'A polyhedron that breaks Euler’s formula, with its numbers of vertices, edges and faces',
@@ -132,11 +180,7 @@
 	</div>
 	<div class="side ui" aria-live="polite">
 		<div class="name">{name}</div>
-		<div class="counts">
-			<div><span class="n v">{num(c.V)}</span><span class="k">{t('vertices', 'رأس')}</span></div>
-			<div><span class="n e">{num(c.E)}</span><span class="k">{t('edges', 'یال')}</span></div>
-			<div><span class="n f">{num(c.F)}</span><span class="k">{t('faces', 'وجه')}</span></div>
-		</div>
+		<Tally {c} />
 		<div class="formula">
 			<TeX
 				tex={`\\textcolor{#f2d08f}{V} - \\textcolor{#5fd6cf}{E} + \\textcolor{#a493ff}{F} = ${c.V} - ${c.E} + ${c.F} = ${c.chi}`}
@@ -152,6 +196,7 @@
 		bind:value={mode}
 		options={[
 			{ value: 'frame', label: t('Picture frame', 'قاب عکس') },
+			{ value: 'torus', label: t('Round torus', 'چنبرهٔ گرد') },
 			{ value: 'slab', label: t('Slab of cubes', 'تختهٔ مکعبی') },
 			{ value: 'cavity', label: t('Cavity', 'محفظه') },
 			{ value: 'crest', label: t('Cube on a cube', 'مکعب روی مکعب') }
@@ -160,6 +205,8 @@
 	/>
 	{#if mode === 'slab'}
 		<Stepper bind:value={g} min={0} max={4} label={t('Number of tunnels g', 'تعداد تونل‌ها g')} />
+	{:else if mode === 'torus'}
+		<Toggle bind:checked={halved} label={t('Cut every face in two', 'هر وجه را دو نیم کنید')} />
 	{:else if mode === 'crest'}
 		<Toggle bind:checked={cut} label={t('Cut the ring with an edge', 'یک یال، تا وجه باز شود')} />
 	{/if}
@@ -182,40 +229,6 @@
 		font-family: var(--font-elegant);
 		font-size: 1.35rem;
 		color: var(--ink-bright);
-	}
-	.counts {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 0.45rem;
-	}
-	.counts > div {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		padding: 0.45rem 0.2rem;
-		border-radius: 10px;
-		background: rgba(255, 255, 255, 0.03);
-		border: 1px solid var(--line-faint);
-	}
-	.n {
-		font-size: 1.5rem;
-		font-weight: 650;
-		font-variant-numeric: tabular-nums;
-	}
-	.n.v {
-		color: #f2d08f;
-	}
-	.n.e {
-		color: #5fd6cf;
-	}
-	.n.f {
-		color: #a493ff;
-	}
-	.k {
-		font-size: 0.66rem;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: var(--ink-faint);
 	}
 	.formula {
 		color: var(--ink-bright);
