@@ -604,6 +604,29 @@
 	</p>
 </History>
 
+<h3 id="games">Every game has an equilibrium</h3>
+
+<p>
+	Brouwer’s theorem also settles a question about games. Two players have a few moves each, and both choose at the same moment. The rules say how much each of them wins for every pair of moves. A player may also <em>mix</em>: play one move with probability \(0.3\), say, and another with probability \(0.7\). One mixture for each player makes a <dfn>Nash equilibrium</dfn> if neither player can win more on average by changing only their own. In rock, paper, scissors no two definite moves are an equilibrium, because whoever did not win would rather have played something else. But if both play each of the three moves one time in three, neither can do better.
+</p>
+
+<p>
+	Does every game have an equilibrium? Suppose, to keep things simple, that each player has two moves. Then a mixture is a number between \(0\) and \(1\), the probability of the first move, and a pair of mixtures is a point of a square. Now stir the square, as follows. At each point, work out for every move how much more its player would win by playing only that move than by playing the present mixture. Add that amount to the weight of the move (add nothing if the player would win less), and then shrink the two weights of each player in proportion until they add up to \(1\) again. The new weights depend continuously on the old ones. So this is a continuous map from the square to itself, and by Brouwer some point stays put.
+</p>
+
+<p>
+	That point is an equilibrium. Look at one of the players. What a mixture wins is an average of what its moves win, so at least one of the moves it uses wins no more than the mixture does, and nothing was added to the weight of that one. If anything had been added to the other move, the shrinking would have made this weight smaller, and the point would have moved. So nothing was added at all: no move wins more than the present mixture, and then no other mixture does either, since it wins an average too. With more players or more moves the square becomes a solid of higher dimension. It is still homeomorphic to a closed disk, and the argument does not change <Cite k="nash1951" />.
+</p>
+
+<History title="A proof at twenty-one" people="nash">
+	<p>
+		John Nash was twenty-one and a graduate student at Princeton when he wrote a two-page note with this theorem. Solomon Lefschetz, whose own fixed point theorem comes later in this chapter, passed it on to the National Academy of Sciences, which printed it <Cite k="nash1950" />. The proof in the note used a generalisation of Brouwer’s theorem by Shizuo Kakutani. A year later Nash published the argument above. He called it “a considerable improvement”, because it is based directly on Brouwer <Cite k="nash1951" />.
+	</p>
+	<p>
+		In 1994 the theorem brought him the Nobel memorial prize in economics, together with John Harsanyi and Reinhard Selten. In 2015 he shared the Abel Prize with Louis Nirenberg, for his work on differential equations and geometry.
+	</p>
+</History>
+
 <!-- ───────────────────────────────────────────────────────────────────── -->
 <h2 id="dimension-and-jordan">The shape of \(\R^n\): dimension and the Jordan curve</h2>
 

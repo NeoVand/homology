@@ -155,5 +155,34 @@ export const works: Work[] = [
 		url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Cartan_Henri/',
 		free: true,
 		kind: 'web'
+	},
+	{
+		key: 'penrose1965',
+		authors: ['Roger Penrose'],
+		year: 1965,
+		title: 'Gravitational collapse and space-time singularities',
+		venue: 'Physical Review Letters 14(3), 57–59',
+		doi: '10.1103/PhysRevLett.14.57',
+		kind: 'paper'
+	},
+	{
+		key: 'eastwood-penrose-wells1981',
+		authors: ['Michael G. Eastwood', 'Roger Penrose', 'R. O. Wells, Jr.'],
+		year: 1981,
+		title: 'Cohomology and massless fields',
+		venue: 'Communications in Mathematical Physics 78(3), 305–351',
+		doi: '10.1007/BF01942327',
+		kind: 'paper'
+	},
+	{
+		key: 'nobel2020',
+		authors: ['The Royal Swedish Academy of Sciences'],
+		label: 'Nobel Prize',
+		year: 2020,
+		title: 'The Nobel Prize in Physics 2020',
+		venue: 'NobelPrize.org',
+		url: 'https://www.nobelprize.org/prizes/physics/2020/summary/',
+		free: true,
+		kind: 'web'
 	}
 ];

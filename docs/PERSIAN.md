@@ -223,6 +223,7 @@ Use exactly these words, in chapters, figures and glossary alike:
 | homotopy / topological invariance | ناورداییِ هموتوپی / توپولوژیکی |
 | invariance of dimension / of domain | ناورداییِ بُعد / ناحیه |
 | fixed point; index; contraction principle | نقطهٔ ثابت؛ شاخص؛ اصل انقباض |
+| game; move; to mix, mixture; Nash equilibrium | بازی؛ حرکت؛ ترکیب کردن، ترکیب؛ تعادل نش |
 | no-retraction theorem; Lefschetz number | قضیهٔ نبودِ درون‌بری؛ عدد لفشتز |
 | antipodal map; reflection; rotation | نگاشت متقاطر؛ بازتاب؛ دوران |
 | tangent vector field; hairy ball; cowlick | میدان برداری مماس؛ توپ مودار؛ گردابِ مو |

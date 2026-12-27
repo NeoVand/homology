@@ -66,6 +66,9 @@ export const peopleFa: Record<string, string> = {
 	bott: 'رائول بات',
 	hirzebruch: 'فریدریش هیرتسبروخ',
 	grothendieck: 'الکساندر گروتندیک',
+	nash: 'جان نش',
+	'roger-penrose': 'راجر پنروز',
+	thouless: 'دیوید تاولس',
 	conway: 'جان هورتون کانوی',
 	'vaughan-jones': 'وان جونز',
 	atiyah: 'مایکل عطیه'

@@ -202,5 +202,13 @@ export const entries: GlossaryEntry[] = [
 		chapter,
 		anchor: 'homotopy-invariance',
 		see: ['homotopy-invariance', 'singular-homology']
+	},
+	{
+		key: 'nash-equilibrium',
+		term: 'Nash equilibrium',
+		def: 'A choice of one mixture of moves for each player of a game, such that no player can win more on average by changing only their own. Every game with finitely many players and moves has one, and Brouwer’s fixed point theorem proves it.',
+		chapter,
+		anchor: 'games',
+		see: ['brouwer-fixed-point-theorem', 'fixed-point']
 	}
 ];
