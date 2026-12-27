@@ -23,6 +23,8 @@ Not signed off yet. The files are in `video-1/`: the drawing code of the video (
 | ☐ | Figure | The crystal with a current round its edge | The sheet, the whole number, and the bent surface that carries the same number. | 5.3 and 4.8 | `s_why.ts (hall, chern)` |
 | ☐ | Animation | Curvature that moves but never changes its total | The surface is dented and stretched, and its color shows where it curves which way. | 4.8, figure 4.8.9 | `s_cohomology.ts, kglass.ts` |
 | ☐ | Animation | A machine for shapes | A shape goes in, its homology comes out, one after another. | 3.3 | `s_idea.ts (machine)` |
+| ☐ | Figure | Ten tables for a ten-dimensional sphere | All ten boundary matrices of a sphere built from 12 corners, every entry in its true place. They draw a pattern nobody planned. | 3.4, next to the matrices of the torus | `s_homology.ts (matrix)` |
+| ☐ | Animation | A loop cut open | The gold line splits in two and stays on both ends of the tube. | 3.1 | `s_homology.ts (loops)` |
 | ☐ | Animation | The torus that appears in a cloud of points | The points find each other, and the shape and its bars grow together. | 3.8, figure 3.8.2 | `s_why.ts (data)` |
 | ☐ | Animation | A single line that finds its way round | It stops, goes back, and tries again until it closes up. | 3.1, figure 3.1.6 | `s_road.ts (slowly)` |
 | ☐ | Detail | Cleaner lines on every solid | Lines that lie on the surface, points of light that are never cut, and glass that never turns inside out as it fades. | every 3D figure | `kit.ts, eng.ts` |
