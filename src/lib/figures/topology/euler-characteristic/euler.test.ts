@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import * as THREE from 'three';
 import { SimplicialComplex, isClosedSurface, isOrientable } from '$lib/math/complex';
 import * as ex from '$lib/math/examples';
 import { solids, counts, angleDefects, edgesOf, normalized, type Polyhedron } from './polyhedra';
@@ -6,8 +7,12 @@ import { cornerOf, seat, unfold } from './corner';
 import { cubeAt, HALF } from './cube';
 import { network, take } from './removal';
 import { addCrossCap, addHandle, chiOf } from './surfaces';
-import { splitEdge, starFace, addDiagonal, meshCounts, isClosedOrientedSurface, bestDiagonal, type PolyMesh } from './mesh';
+import { splitEdge, starFace, addDiagonal, meshCounts, meshEdges, isClosedOrientedSurface, bestDiagonal, newParts, type PolyMesh } from './mesh';
 import { cavityBox, crestedCube, pictureFrame, tunnelSlab, tunnelWalls, slab } from './tunnels';
+import { countOff, schedule, type Kind } from './counting';
+import { countingOrder } from './glassSolid';
+import { TALLY, place, rounds, RADIUS } from './swell';
+import { torusCount, torusCuts } from './cutTorus';
 import { analyseGraph, fundamentalLoop, rng, shuffled, DSU, type Edge } from './graph';
 import {
 	cubeLayouts,
@@ -40,6 +45,41 @@ describe('the polyhedron gallery', () => {
 			expect([c.V, c.E, c.F], k).toEqual(expected[k]);
 			expect(c.chi).toBe(2);
 		}
+	});
+	it('every corner, edge and face is counted once, from the top down, and every face looks outward', () => {
+		for (const [k, s] of Object.entries(solids)) {
+			const P = normalized(s.make());
+			const o = countingOrder(P.verts, P.faces);
+			const all = { V: o.P.length, E: o.edges.length, F: o.faces.length };
+			for (const kind of ['V', 'E', 'F'] as Kind[]) expect([...o.order[kind]].sort((a, b) => a - b), `${k} ${kind}`).toEqual(Array.from({ length: all[kind] }, (_, i) => i));
+			expect(o.beside.every((q) => q.length === 2)).toBe(true);
+			const top = o.P[o.order.V[0]].y;
+			expect(o.P.every((p) => p.y <= top + 1e-9)).toBe(true);
+			o.faces.forEach((f, q) => expect(o.normals[q].dot(o.P[f[0]])).toBeGreaterThan(0));
+		}
+	});
+	it('the sum is written term by term, each when its kind has been counted', () => {
+		for (const still of [false, true]) {
+			const total = { V: 12, E: 30, F: 20 };
+			const run = schedule(['V', 'E', 'F'], total, still);
+			let last = { V: -1, E: -1, F: -1, written: -1 };
+			for (run.t = 0; run.t < 12; run.t += 0.02) {
+				const { done, written, over } = countOff(run);
+				if (written > 0) expect(done.V).toBe(12);
+				if (written > 1) expect(done.E).toBe(30);
+				if (written > 2) expect(done.F).toBe(20);
+				if (done.E > 0) expect(done.V).toBe(12);
+				if (done.F > 0) expect(done.E).toBe(30);
+				for (const k of ['V', 'E', 'F'] as Kind[]) expect(done[k]).toBeGreaterThanOrEqual(last[k]);
+				expect(written).toBeGreaterThanOrEqual(last.written);
+				if (over) expect(written).toBe(4);
+				last = { ...done, written };
+			}
+			expect(last).toEqual({ ...total, written: 4 });
+		}
+		// one kind alone: the others stay as they are, and so does the sum
+		const run = schedule(['E'], { V: 8, E: 12, F: 6 });
+		expect(countOff(run)).toMatchObject({ done: { V: 8, E: 0, F: 6 }, written: 4 });
 	});
 	it('the soccer ball has 12 pentagons and 20 hexagons', () => {
 		const P = solids.soccer.make();
@@ -517,5 +557,60 @@ describe('the chart of closed surfaces', () => {
 			expect(chiOf(addCrossCap(s))).toBe(chiOf(s) - 1);
 			expect(addCrossCap(addHandle(s))).toEqual(addHandle(addCrossCap(s)));
 		}
+	});
+});
+
+describe('from cube to sphere', () => {
+	/** the corners and edges of the cube after a round, read off the lines that are drawn */
+	const drawn = (upTo: number) => {
+		const n = [1, 1, 1, 2, 4, 8][upTo];
+		const [corners, edges] = [new Set<string>(), new Set<string>()];
+		const key = (f: number, x: number, y: number) => place(f, x, y, 0, new THREE.Vector3()).toArray().map((c) => Math.round(c * 1e4)).join();
+		for (const cut of rounds().slice(0, upTo + 1).flat()) {
+			const steps = Math.round((Math.max(Math.abs(cut.to[0] - cut.from[0]), Math.abs(cut.to[1] - cut.from[1])) * n) / 2);
+			const at = (k: number) => key(cut.face, cut.from[0] + ((cut.to[0] - cut.from[0]) * k) / steps, cut.from[1] + ((cut.to[1] - cut.from[1]) * k) / steps);
+			for (let k = 0; k < steps; k++) {
+				corners.add(at(k)).add(at(k + 1));
+				edges.add([at(k), at(k + 1)].sort().join(' '));
+			}
+		}
+		return { V: corners.size, E: edges.size };
+	};
+	it('the lines that are drawn are the edges that are counted, and the sum is 2 after every round', () => {
+		TALLY.forEach((c, r) => {
+			expect(drawn(r), `round ${r}`).toEqual({ V: c.V, E: c.E });
+			expect(c.V - c.E + c.F).toBe(2);
+			// from round 2 on every face is a triangle
+			if (r >= 2) expect(3 * c.F).toBe(2 * c.E);
+		});
+	});
+	it('it ends as a sphere, and neighbouring faces stay joined on the way', () => {
+		const p = new THREE.Vector3();
+		for (let f = 0; f < 6; f++) for (const [x, y] of [[0, 0], [1, 1], [-0.3, 0.7]]) expect(place(f, x, y, 1, p).length()).toBeCloseTo(RADIUS, 9);
+		// the right side of face 0 is the left side of face 1
+		for (const mix of [0, 0.4, 1]) for (const y of [-1, 0.2, 1]) expect(place(0, 1, y, mix, new THREE.Vector3()).distanceTo(place(1, -1, y, mix, p))).toBeLessThan(1e-9);
+	});
+});
+
+describe('the round torus', () => {
+	it('is cut by 13 circles into 40 pieces, and by 40 diagonals into 80', () => {
+		const { circles, diagonals } = torusCuts();
+		expect([circles.length, diagonals.length]).toEqual([13, 40]);
+		expect(torusCount(false)).toEqual({ V: 40, E: 80, F: 40, chi: 0 });
+		expect(torusCount(true)).toEqual({ V: 40, E: 120, F: 80, chi: 0 });
+	});
+});
+
+describe('what is new after a move', () => {
+	const start: PolyMesh = { pos: solids.cube.make().verts, faces: solids.cube.make().faces };
+	it('half an edge is no new edge, but a cut across a face is one', () => {
+		const [a, b] = meshEdges(start)[0];
+		expect(newParts(start, splitEdge(start, a, b))).toEqual({ corners: [8], edges: [] });
+		expect(newParts(start, addDiagonal(start, 2)!)).toMatchObject({ corners: [] });
+		expect(newParts(start, addDiagonal(start, 2)!).edges).toHaveLength(1);
+		const star = newParts(start, starFace(start, 0));
+		expect(star.corners).toEqual([8]);
+		expect(star.edges).toHaveLength(4);
+		expect(newParts(start, start)).toEqual({ corners: [], edges: [] });
 	});
 });

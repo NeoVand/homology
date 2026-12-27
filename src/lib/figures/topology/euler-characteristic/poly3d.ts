@@ -1,7 +1,7 @@
 // Render a polygonal surface (polyhedron) in 3D: stained-glass iridescent faces,
 // glowing edges and luminous vertices, each recolourable, with picking helpers.
 import * as THREE from 'three';
-import { iridescent, setGlowColor, color, glowBlending, washColor } from '$lib/three/materials';
+import { iridescent, setGlowColor, setGlowFade, color, glowBlending, washColor } from '$lib/three/materials';
 import { edgeTube, vertexBead, setPointColor, polygonGeometry, polygonsGeometry, pickCylinder, type C } from '../simplicial-complexes/kit3d';
 import type { V3 } from './polyhedra';
 
@@ -17,6 +17,8 @@ export interface PolyView {
 	setVertex(i: number, c: C | null, scale?: number): void;
 	setFace(i: number, c: C | null, opacity?: number): void;
 	reset(): void;
+	/** all of it, from 0 to 1 */
+	fade(x: number): void;
 }
 
 export interface PolyViewOptions {
@@ -135,6 +137,12 @@ export function buildPolyView(pos: V3[], faces: number[][], o: PolyViewOptions =
 			edges.forEach((_, i) => api.setEdge(i, null));
 			verts.forEach((_, i) => api.setVertex(i, null));
 			overlays.forEach((_, i) => api.setFace(i, null));
+		},
+		fade(x) {
+			group.visible = x > 0.003;
+			if (!group.visible) return;
+			for (const m of mats.values()) m.uniforms.uFade.value = x;
+			for (const o of [...overlays, ...edges, ...verts]) setGlowFade(o, x);
 		}
 	};
 	return api;

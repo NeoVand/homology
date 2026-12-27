@@ -514,8 +514,8 @@
 <Figure num="2.6.6" title="Lhuilier’s exceptions" hint="Switch shapes · change the number of tunnels · drag to rotate">
 	<Tunnels />
 	{#snippet caption()}
-		Lhuilier’s picture frame has \(V - E + F = 0\). Switch to the slab of cubes and add tunnels: each one lowers \(V - E + F\) by 2, so a
-		slab with \(g\) tunnels has \(V - E + F = 2 - 2g\). The box with a cavity and the cube on a cube are the two other kinds of
+		Lhuilier’s picture frame has \(V - E + F = 0\), and so has a round torus, however you cut it into disks. Switch to the slab of cubes
+		and add tunnels: each one lowers \(V - E + F\) by 2, so a slab with \(g\) tunnels has \(V - E + F = 2 - 2g\). The box with a cavity and the cube on a cube are the two other kinds of
 		exception, explained below.
 	{/snippet}
 </Figure>
