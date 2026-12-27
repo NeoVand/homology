@@ -103,7 +103,7 @@ export class Stage {
 	word(src: string, q: TexOpts): Item { const i = new Item(this.layer, src, q); i.el.classList.add('wd'); this.items.push(i); return i; }
 	/** an SVG element drawn over the picture */
 	draw<K extends keyof SVGElementTagNameMap>(n: K, at: Record<string, string | number> = {}, into: SVGElement = this.svg): SVGElementTagNameMap[K] { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const [k, v] of Object.entries(at)) e.setAttribute(k, String(v)); into.append(e); return e; }
-	at(t: number) { tickMaterials(this.scene, t); for (const h of this.hooks) h(t); for (const i of this.items) i.draw(t); if (!this.flat || t === this.a) this.r.render(this.scene, this.cam); }
+	at(t: number) { tickMaterials(this.scene, t); for (const h of this.hooks) h(t); for (const i of this.items) i.draw(t); if (!(window as any).cullOld) this.scene.traverse((o) => { o.frustumCulled = false; }); if (!this.flat || t === this.a) this.r.render(this.scene, this.cam); }
 }
 export interface Shot { a: number; b: number; day?: boolean; make: (s: Stage) => void; }
 
