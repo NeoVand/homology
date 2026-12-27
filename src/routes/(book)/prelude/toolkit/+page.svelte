@@ -31,6 +31,7 @@
 	import BoxDiagonal from '$lib/figures/prelude/toolkit/BoxDiagonal.svelte';
 	import WheelUnroll from '$lib/figures/prelude/toolkit/WheelUnroll.svelte';
 	import CircleWalk from '$lib/figures/prelude/toolkit/CircleWalk.svelte';
+	import FourSigns from '$lib/figures/prelude/toolkit/FourSigns.svelte';
 
 	const reading = [
 		{
@@ -984,6 +985,14 @@
 		that something is missing, it is not you. Go back a few links, and take your time.
 	</p>
 </KeyIdea>
+
+<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.2.18">
+	<FourSigns />
+	{#snippet caption()}
+		The four kinds of arithmetic, in glass. Their eight strokes, bent and joined end to end, make a ring. Mathematicians call this
+		shape a <em>torus</em>. It will come back in every part of this book, and by then the arithmetic will be about the shape.
+	{/snippet}
+</Figure>
 
 <p>
 	One more thing before we leave, and it is not a piece of mathematics at all. A page of mathematics is not written like a page of a novel, and it is not
