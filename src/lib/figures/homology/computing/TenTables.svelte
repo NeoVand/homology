@@ -164,13 +164,18 @@
 		{/if}
 	</div>
 	<div class="one">
-		<div class="near" bind:clientWidth={nearW} style:min-height="{HIGH + 6}px">
+		<div
+			class="near"
+			bind:clientWidth={nearW}
+			style:min-height="{HIGH + 6}px"
+			role="img"
+			aria-label={t(`The boundary matrix number ${k}, seen from nearer`, `ماتریس مرزیِ شمارهٔ ${num(k)} از نزدیک`)}
+		>
 			<canvas
 				bind:this={near}
 				style:width="{size.w + 6}px"
 				style:height="{size.h + 6}px"
-				role="img"
-				aria-label={t(`The boundary matrix number ${k}, seen from nearer`, `ماتریس مرزیِ شمارهٔ ${num(k)} از نزدیک`)}
+				aria-hidden="true"
 				onpointerdown={(e) => {
 					near?.setPointerCapture(e.pointerId);
 					pick(e);
