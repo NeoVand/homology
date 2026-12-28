@@ -25,6 +25,8 @@
 	let view = $state<'tiles' | 'line'>('tiles');
 	const q = $derived(RIDDLES[which]);
 	const side = $derived(q.x + q.b);
+	// the line of numbers goes one step past everything that is said about it
+	const [from, to] = $derived([-side - q.b - 1, side + 1]);
 
 	// with tiles: has the strip been cut, which of its halves and the corner lie in their places, are the tiles counted
 	let cut = $state(false);
@@ -68,7 +70,7 @@
 	}
 	function stand(v: number) {
 		if (taken) return;
-		y = clamp(Math.round(v), -14, 9);
+		y = clamp(Math.round(v), from, to);
 		if (y === -side) found = true;
 		api?.wake();
 	}
@@ -241,14 +243,18 @@
 			const { x, b } = q;
 			const n = x + b;
 			const [u, Y] = [0.44, 0.1];
-			const L = new NumberLine(ctx, { from: -14, to: 9, u, r: 0.32, front: 0.85, names: [-n - b, -n, 0, x, n], size: narrow ? 0.9 : 1.1 });
-			const high = narrow ? 4.6 : 2.25;
-			const tall = narrow ? 2.9 : 1.9;
+			const [low, top] = [from, to];
+			const L = new NumberLine(ctx, { from: low, to: top, u, r: 0.32, front: 0.85, names: [-n - b, -n, 0, x, n], size: narrow ? 0.9 : 1.1 });
+			// how much of the line has to be seen; all heights go with it, so that no arch leaves the picture
+			// (seen from the left, so that end is nearer and needs more room)
+			const wide = (top - low + 1.6) * 1.12 * u;
+			const high = (narrow ? 0.38 : 0.24) * wide;
+			const tall = (narrow ? 0.24 : 0.16) * wide;
 			const mirror = new Pane(1.9, tall);
 			mirror.rotation.y = Math.PI / 2;
 			mirror.position.set(0, tall / 2 - 0.05, 0);
 			const across = new Hop(n * u, -n * u, high, { tone: 'violet', y: Y });
-			const less = [n, -n].map((a) => new Hop(a * u, (a - b) * u, 0.55, { tone: 'gold', y: Y, light: 0.075 }));
+			const less = [n, -n].map((a) => new Hop(a * u, (a - b) * u, 0.11 * b, { tone: 'gold', y: Y, light: 0.075 }));
 			const light = new Spark('gold', 0.095);
 			const G = new THREE.Group();
 			G.add(L.g, mirror, across.g, ...less.map((h) => h.g), light);
@@ -266,20 +272,20 @@
 					if (!start) stand(L.under(px));
 				},
 				key: (dx, dy) => stand(y + (dx || dy)),
-				value: () => ({ now: y, min: -14, max: 9, text: t(`${y}, squared ${y * y}`, `${y}، مربعش ${y * y}`) })
+				value: () => ({ now: y, min: low, max: top, text: t(`${y}, squared ${y * y}`, `${y}، مربعش ${y * y}`) })
 			});
 			return {
 				step(dt) {
 					return [stands.step(y, dt, reducedMotion), hop.step(found ? 1.3 : 0, dt, reducedMotion), off.step(taken ? 2 : 0, dt, reducedMotion), warm.step(touch.hot || touch.held ? 1 : 0, dt, reducedMotion)].some(Boolean);
 				},
 				pose() {
-					frame(ctx, { x: -2.5 * u, y: narrow ? 1.3 : 0.72, w: 24.6 * u, h: 3.7, up: 13, side: -9 });
+					frame(ctx, { x: ((low + top) / 2 - 0.25) * u, y: (narrow ? 0.107 : 0.09) * wide, w: wide, h: 0.3 * wide, up: 13, side: -9 });
 					const h = seg(hop.t, 0.1, 1.3);
 					across.at(h, 1);
 					less.forEach((l, i) => {
 						const s = seg(off.t, 0.35 * i, 1.1 + 0.35 * i);
 						l.at(s);
-						minus[i].pin(V(((i ? -n : n) - b / 2) * u, Y + 0.55, 0.02)).show(seg(s, 0.4, 0.9), 0, narrow ? -13 : -17);
+						minus[i].pin(V(((i ? -n : n) - b / 2) * u, Y + 0.11 * b, 0.02)).show(seg(s, 0.4, 0.9), -3, narrow ? -13 : -17);
 					});
 					const k = 1 - seg(off.t, 0, 0.5);
 					light.position.set(stands.x * u, Y + 0.09, 0.02);
