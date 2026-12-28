@@ -102,7 +102,7 @@ const box = (r: number, y0: number, y1: number): V3[] => [
 	[-r, y1, r]
 ];
 /** the faces of a box whose corners start at index n, counter-clockwise seen from outside: bottom, top, four walls */
-const boxFaces = (n: number): number[][] =>
+export const boxFaces = (n: number): number[][] =>
 	[
 		[0, 1, 2, 3],
 		[7, 6, 5, 4],
@@ -142,4 +142,11 @@ export function crestedCube(cut: boolean): CrestedCube {
 			[4, 7, 11, 8]
 		]
 	};
+}
+
+/** Fit a point set into a ball of radius r around the origin. */
+export function fitPositions(pos: V3[], r = 1.6): V3[] {
+	const c = pos.reduce((a, p) => [a[0] + p[0] / pos.length, a[1] + p[1] / pos.length, a[2] + p[2] / pos.length] as V3, [0, 0, 0] as V3);
+	const R = Math.max(...pos.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2])));
+	return pos.map((p) => [((p[0] - c[0]) * r) / R, ((p[1] - c[1]) * r) / R, ((p[2] - c[2]) * r) / R]);
 }

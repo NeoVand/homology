@@ -632,11 +632,14 @@
 	whole blocks are taken away, and so whole blocks are left. In letters: a number that divides both \(a\) and \(b\) also divides \(a-b\), for if
 	\(a = dk\) and \(b = dl\), then \(a-b = d(k-l)\). No common divisor is lost, and no new one appears, because we can add \(b\) back.
 	The pair of numbers gets smaller and smaller, and its \(\gcd\) never changes. In numbers:
-	\(\gcd(48,18) = \gcd(12,18) = \gcd(12,6) = 6\).
 </p>
 
+\[ \gcd(48,18) = \gcd(12,18) = \gcd(12,6) = 6. \]
+
 <p>
-	Something stays the same while everything around it changes. That is what we shall be looking for in this whole book.
+	Something stays the same while everything around it changes. We have seen this once already, in <Ref to="prelude/shape-of-a-question" hash="eulers-clue" />:
+	from solid to solid the numbers of corners, edges and faces change, and \(V - E + F\) is \(2\) every time. That is what we shall be looking
+	for in this whole book.
 </p>
 
 <History title="Two lines in Alexandria" people="euclid">
