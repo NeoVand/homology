@@ -4,9 +4,9 @@ TITLE
 DESCRIPTION
 There are a lot of points in the picture, and one of them is gold. How would you tell someone on the phone exactly which one you mean? You agree on a start, and then a few numbers are enough.
 
-With them, a whole portrait becomes a single point in a space with 784 dimensions, and you can calculate which face is closest to Descartes. (It's Leibniz. It must be the hair.) A ball walks over into a cube, an equation turns into a sphere, a train into a straight line, and two swinging pendulums into a torus.
+With them, a whole portrait becomes a single point in a space with 784 dimensions, and you can calculate which face is closest to Descartes. (It's Leibniz. It must be the hair.) A circle walks over into a square, and a ball into a cube. A sheet of glass cuts two cones and finds the path of a comet, a train draws a straight line, and two pendulums swing around on a torus.
 
-But the start was our choice. So which numbers belong to the shape, and not to us? The first answer is a walk around a triangle. The second one was in a notebook of Descartes that spent three days in the Seine.
+But the start was our choice. So which numbers belong to the shape, and not to us? The first answer is a walk around a triangle. The second one was in a notebook of Descartes that spent three days at the bottom of the Seine.
 
 This is the fourth video of a series on homology and cohomology from scratch. The whole course is also a free interactive book:
 https://neovand.github.io/homology/
@@ -17,20 +17,25 @@ https://neovand.github.io/homology/prelude/toolkit/
 CHAPTERS
 0:00 Which point do you mean?
 0:37 Three to the right, two up
-1:17 Descartes, in bed
-1:36 Three numbers, four numbers, 784
-2:43 Calculating with addresses
-3:17 How a ball becomes a cube
-3:43 An equation is a question
-4:24 Two cones, tip to tip
-4:55 A rule has a shape too
-5:50 An angle is a turn
-6:26 Two pendulums make a torus
-6:58 What belongs to the shape?
-7:29 A walk around a triangle
-8:18 The corner of a cube
-9:03 A theorem at the bottom of the Seine
-9:31 From corners to curvature
-9:55 What remains
+1:20 A curve by Descartes
+2:25 Three numbers, four numbers, 784
+2:58 A photo is a point
+4:22 A cloud of portraits
+5:36 Calculating with addresses
+5:54 Halfway from A to B
+7:14 How a circle becomes a square, and a ball a cube
+8:17 An equation is a question
+9:26 Cutting the cones
+10:24 A rule has a shape too
+10:58 A train, and how steep a line is
+11:53 An angle is a turn
+12:28 Two pendulums make a torus
+13:00 What belongs to the shape?
+13:31 A walk around a triangle
+14:26 The corner of a cube
+15:15 Always 720 degrees
+16:23 A theorem in the Seine
+17:19 From corners to curvature
+18:07 What remains
 
 Voices and music were made with ElevenLabs.
