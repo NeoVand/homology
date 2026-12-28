@@ -16,7 +16,7 @@
 			const h = S[n]; if (!h) throw new Error('no scene ' + n + ' · ' + (window as any).lost.join(' · ')); await document.fonts.load('600 40px "EB Garamond"'); await document.fonts.load('italic 40px "EB Garamond"'); await document.fonts.ready;
 			const s = new Stage(host, layer, svg, h.a, h.b); await h.make(s); await document.fonts.ready;
 			s.at(h.a); await Promise.all(['KaTeX_Main', 'italic 40px KaTeX_Math', 'KaTeX_AMS', 'KaTeX_Size1', 'KaTeX_Size2', 'KaTeX_Size3', 'KaTeX_Size4', 'KaTeX_Caligraphic'].map((f) => document.fonts.load(f.includes('px') ? f : `40px ${f}`)));
-			(window as any).at = (o: { t: number }) => s.at(o.t); (window as any).cues = s.cues; (window as any).stage = s;
+			await s.steady(); s.at(h.a); (window as any).at = (o: { t: number }) => s.at(o.t); (window as any).cues = s.cues; (window as any).stage = s;
 			// ?fn : the footnotes in the scene itself, for looking and checking
 			if (q.has('fn')) for (const x of notes) if (x[0] < h.b && x[1] > h.a) { const e = noteEl(x); layer.append(e); s.on((t) => { const o = seg(t, x[0], x[0] + 0.7) * (1 - seg(t, x[1] - 0.6, x[1])); e.style.opacity = o.toFixed(3); }); }
 		}

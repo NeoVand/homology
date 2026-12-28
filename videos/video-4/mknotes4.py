@@ -1,11 +1,11 @@
 # the footnotes of video 4 → routes/v4/notes.json  [from, to, lines, chapter, left?]
 import json,re
-R='/tmp/claude-0/s/522685247607/scratchpad/film/v1/src/routes/v4/'; Q=json.load(open(R+'talk.json'))['turns']; tok=lambda s:re.findall(r"[a-z0-9]+(?:'[a-z]+)?",s.lower().replace('é','e'))
+R='STUDIO/film/v1/src/routes/v4/'; Q=json.load(open(R+'talk.json'))['turns']; tok=lambda s:re.findall(r"[a-z0-9]+(?:'[a-z]+)?",s.lower().replace('é','e'))
 def w(sec,p,end=False):
     A=[x for q in Q if q['scene']==sec for x in q['words']]; p=tok(p); H=[i for i in range(len(A)-len(p)+1) if [x[0] for x in A[i:i+len(p)]]==p]; assert len(H)==1,(sec,p,H); return A[H[0]+len(p)-1][2] if end else A[H[0]][1]
 N=[[w('curve','x cubed plus')-.2, w('curve','take the tip of the leaf')-.2, ['The folium of Descartes, from his letters of 1638.','Folium is Latin for leaf.'],None,1180],
  [w('cloud','how far apart are two')+.2, w('cloud','the greater the distance',True)+1.0, ['For every tile, take the difference and square it.','Add them all up. The distance is the square root of the sum.'],None],
- [w('cloud','so we turn the cloud')+.6, w('cloud',"it only had the numbers",True)+1.2, ['This is called principal component analysis.','Some pictures are moved a little, so that nobody hides anybody.'],None],
+ [w('cloud','there now look')-1.6, w('cloud','on the left')-.35, ['This is called principal component analysis.','Some pictures are moved a little, so that nobody hides anybody.'],None],
  [w('cloud',"later on we'll learn")-.3, w('cloud','how to measure it',True)+1.3, ['Persistent homology, the shape of data.'],'Chapter 3.8'],
  [w('mix','one minus t times a')+.9, w('mix','one minus t times a')+6.2, ['$t$ is a parameter: it runs from $0$ to $1$,','and for every $t$, there is one point on the way.'],None],
  [w('morph','so go straight out from the center')-.2, w('morph','each point walks')-.1, ['$p$ : a point on the circle.','$q$ : where the ray from the center through $p$ meets the square.'],None],

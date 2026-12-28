@@ -1,7 +1,7 @@
 # everything the scenes about pictures need: a sheet of cut-out portraits, the grays of some of them, and the widest shadow of the whole cloud
 import json,os,numpy as np,cv2
 from PIL import Image
-S0='/tmp/claude-0/s/522685247607/scratchpad'; os.chdir(S0+'/film/v1'); Z=np.load(S0+'/series/ep04/pca.npz'); A,V,M,D=Z['A'],Z['V'],Z['M'],Z['D']; K=json.load(open('src/routes/v4/faces.json'))['keys']; n=len(K); X=(A-M)@V.T
+S0='STUDIO'; os.chdir(S0+'/film/v1'); Z=np.load(S0+'/series/ep04/pca.npz'); A,V,M,D=Z['A'],Z['V'],Z['M'],Z['D']; K=json.load(open('src/routes/v4/faces.json'))['keys']; n=len(K); X=(A-M)@V.T
 sg=np.array([1,1,1]); 
 # a poor shadow: two directions in which the pictures hardly differ
 N=(A-M)@V[[52,57]].T

@@ -1,5 +1,5 @@
 import json,os,sys,numpy as np,cv2
-S0='/tmp/claude-0/s/522685247607/scratchpad'; F=json.load(open(S0+'/film/v1/src/routes/v4/faces.json')); K=F['keys']
+S0='STUDIO'; F=json.load(open(S0+'/film/v1/src/routes/v4/faces.json')); K=F['keys']
 import glob
 from PIL import Image
 os.chdir(S0+'/film/v1'); G=[np.asarray(Image.open(f'static/portraits/{k}.webp').convert('L').resize((640,640),Image.LANCZOS),float)/255 for k in K]

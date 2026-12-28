@@ -1,0 +1,6 @@
+// does text that moves by a tenth of a pixel per picture really glide?
+import fs from 'node:fs'; import {launch} from '../../film2/eng.mjs'; import {lens,eye} from '../cam4k.mjs';
+const b=await launch(); fs.mkdirSync('look/glide',{recursive:true});
+await Promise.all([[1,''],[1,'.tx .it{will-change:opacity!important}'],[2,'.tx .it{will-change:opacity!important}'],[1,'.tx .it{will-change:opacity!important;text-rendering:geometricPrecision}'],[2,'.tx .it{will-change:opacity!important;text-rendering:geometricPrecision}']].map(async([D,c],q)=>{ const cx=await lens(b,D), p=await cx.newPage(); await p.goto('http://localhost:5300/v4?s=cross'); await p.waitForFunction(()=>window.at&&window.ready,null,{timeout:30000}); if(c) await p.addStyleTag({content:c}); const e=await eye(cx,p,D); await p.evaluate(()=>{ window.at({t:stage.a+20}); document.querySelectorAll('canvas').forEach(x=>x.style.visibility='hidden'); const L=[...document.querySelectorAll('.tx .it')].filter(x=>x.style.visibility==='visible'); window.E=L.at(-1); L.slice(0,-1).forEach(x=>x.style.visibility='hidden'); });
+ for(let i=0;i<24;i++){ await p.evaluate(i=>{ window.E.style.transform=`translate(${(700+.1*i).toFixed(2)}px,${(500+.07*i).toFixed(2)}px)`; },i); fs.writeFileSync(`look/glide/${q}-${String(i).padStart(2,'0')}.jpg`,await e.shot(100)); } await cx.close(); }));
+await b.close();

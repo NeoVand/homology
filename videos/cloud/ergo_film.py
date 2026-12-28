@@ -15,7 +15,7 @@ import glob, os, pathlib, secrets, subprocess, sys, time
 
 import modal
 
-ROOT = "/tmp/claude-0/s/522685247607/scratchpad"  # the studio finds its files under the same path as at home
+ROOT = "STUDIO"  # the studio finds its files under the same path as at home
 VOL = "/vol"
 
 if modal.is_local():

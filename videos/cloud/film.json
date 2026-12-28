@@ -1,1 +1,1 @@
-{"v":"v4","sc":"ep04/scenes.json","end":646.4,"nf":38784,"out":"video4","warm":"turn","same":[["cross","every"],["circle","sphere"],["move","around"],["around","inside"]]}
+{"v": "v4", "sc": "ep04/scenes.json", "end": 1124.6, "nf": 67476, "out": "video4", "warm": "turn", "same": [["cross", "every"], ["circle", "sphere"], ["cones", "tilt"], ["move", "around"], ["around", "inside"], ["round", "squeeze"]]}

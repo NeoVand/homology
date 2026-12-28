@@ -1,0 +1,3 @@
+// when.mjs "phrase" … : when a phrase is spoken in the current clock
+import fs from 'node:fs'; const d=JSON.parse(fs.readFileSync(new URL('../../film/v1/src/routes/v4/talk.json',import.meta.url))), T=d.turns; const n=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/ +/g,' ').trim();
+for(const q of process.argv.slice(2)) for(const t of T){ const W=t.words??t.w; if(!W) { console.log(Object.keys(t)); process.exit(); } const L=W.map(x=>Array.isArray(x)?x:[x.w??x.text,x.a??x.start,x.b??x.end]), s=L.map(x=>n(String(x[0]))); const m=n(q).split(' '); for(let i=0;i+m.length<=s.length;i++) if(m.every((w,k)=>s[i+k]===w)) console.log(q.padEnd(34),L[i].slice(1).join(' ')); }

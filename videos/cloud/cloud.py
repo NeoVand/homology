@@ -1,7 +1,7 @@
 # the film service on Modal, driven from here.   cloud.py ping | pack | try shot-k | film | join | get | clean
 #   HOST in cloud.host (the address, no secret; the key is added by the network). A film = one bundle (the studio as it is now) + one run (its pieces and parts).
 import sys,os,json,time,glob,subprocess,hashlib,concurrent.futures as cf, requests
-S0='/tmp/claude-0/s/522685247607/scratchpad'; os.chdir(S0+'/series'); HOST=open('cloud.host').read().strip(); Q=json.load(open('film.json')); EP=Q['v']; N=40; NF=Q['nf']; OUT=Q['out']
+S0='STUDIO'; os.chdir(S0+'/series'); HOST=open('cloud.host').read().strip(); Q=json.load(open('film.json')); EP=Q['v']; N=40; NF=Q['nf']; OUT=Q['out']
 ST='cloud.json'; st=json.load(open(ST)) if os.path.exists(ST) else {}
 def save(): json.dump(st,open(ST,'w'))
 def call(m,path,**k):
@@ -24,8 +24,9 @@ def pack(keep=False):
     st['calls']={}; save(); print('PACKED',flush=True)
 def start(size,jobs): r=call('POST','/run',json={'bundle':st['bundle'],'run':st['run'],'size':size,'jobs':jobs}).json(); st['calls'].update({n:i for n,i in r['calls']}); save()
 def job(n,k): return {'name':f'{n}-{k}','cmd':STUDIO.replace('VID',EP).replace('WARM',Q['warm']).replace('PORT',port()).replace(port()+'='+port(),'PORT='+port())+f'rm -f {EP}/vseg/*.lock {EP}/vseg/full-{n}-{k:02d}.*; mkdir -p {EP}/vseg; PIECE={n}-{k} NW=1 node vr2c.mjs full {n}; ls -la {EP}/vseg','out':[f'series/{EP}/vseg/full-{n}-{k:02d}.mkv',f'series/{EP}/vseg/full-{n}-{k:02d}.done']}
+HANG=600
 def wait(names,redo=None):
-    left=set(names); T=time.time(); tries={}
+    left=set(names); T=L0=time.time(); tries={}
     while left:
         L=sorted(left); r={}
         for i in range(0,len(L),40): r.update(call('POST','/poll',json={'ids':[st['calls'][n] for n in L[i:i+40]]}).json())
@@ -33,11 +34,14 @@ def wait(names,redo=None):
             x=r.get(st['calls'][n])
             if x is None: continue
             good=x['code']==0 and x['files']; 
-            if good: left.discard(n); st.setdefault('sec',{})[n]=x.get('seconds'); save(); continue
+            if good: left.discard(n); L0=time.time(); st.setdefault('sec',{})[n]=x.get('seconds'); save(); continue
             tries[n]=tries.get(n,0)+1; print('FAILED',n,x['code'],x['log'][-700:],flush=True)
             if redo and tries[n]<3: redo(n)
             else: sys.exit('stopped at '+n)
         print(f'{time.time()-T:.0f}s',len(names)-len(left),'of',len(names),flush=True); 
+        if left and redo and time.time()-L0>max(300,1.6*max(st.get('sec',{}).get(n) or 0 for n in left)):   # a machine that hangs never answers: after a long silence the rest is started again
+            print('SILENT, again:',*sorted(left),flush=True); L0=time.time()
+            for n in left: redo(n)
         if left: time.sleep(12)
 def pieces():
     s=json.load(open(Q['sc'])); F=60; return [(n,k) for n,a,b in s if n!='city' for k in range(-(-(round(b*F)-round(a*F))//300))]
@@ -77,12 +81,21 @@ if __name__=='__main__':
         m=sys.argv[2]; os.makedirs(EP+'/cl',exist_ok=True)
         for k in range(1,N+1): get(f'{m}-{k}.mp4',f'{EP}/cl/{m}-{k}.mp4')
     elif c=='draft':    # draft [keep] [scene …] : a moving draft in 1080p with the footnotes, one clip for every scene → v4/dr/name.mp4 and, small, v4/dr/name-s.mp4
-        A=sys.argv[2:]; keep='keep' in A; W=[a for a in A if a!='keep']; pack(keep); os.makedirs(EP+'/dr',exist_ok=True)
+        A=sys.argv[2:]; keep='keep' in A; more='more' in A; W=[a for a in A if a not in ('keep','more')]; more or pack(keep); os.makedirs(EP+'/dr',exist_ok=True)   # more: no new bundle, only what is missing on the shelf
         def D(n,k): j=job(n,k); q=f'{EP}/vseg/mid-{n}-{k:02d}'; j['cmd']=j['cmd'].replace('PIECE=','FN=1 PIECE=').replace('vr2c.mjs full','vr2c.mjs mid').replace('vseg/full-','vseg/mid-'); j['out']=[f'series/{q}.mkv',f'series/{q}.done']; return j
-        def C(n): return {'name':'clip-'+n,'cmd':f'''mkdir -p {EP}/dr; cd series; mkdir -p {EP}/dr; for f in $(ls $RUN/mid-{n}-[0-9][0-9].mkv | sort); do echo "file $f"; done > l.txt; ffmpeg -v error -y -f concat -safe 0 -r 60 -i l.txt -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p -movflags +faststart {EP}/dr/{n}.mp4 -vf scale=1280:720:flags=lanczos,fps=30 -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart {EP}/dr/{n}-s.mp4; ls -la {EP}/dr''','out':[f'series/{EP}/dr/{n}.mp4',f'series/{EP}/dr/{n}-s.mp4']}
+        def C(n): return {'name':'clip-'+n,'cmd':f'''mkdir -p {EP}/dr; cd series; mkdir -p {EP}/dr; for k in {' '.join(f'{k:02d}' for m,k in pieces() if m==n)}; do test -f $RUN/mid-{n}-$k.mkv || {{ echo "NO PIECE {n}-$k"; exit 7; }}; echo "file $RUN/mid-{n}-$k.mkv"; done > l.txt; ffmpeg -v error -y -f concat -safe 0 -r 60 -i l.txt -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p -movflags +faststart {EP}/dr/{n}.mp4 -vf scale=1280:720:flags=lanczos,fps=30 -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart {EP}/dr/{n}-s.mp4; ls -la {EP}/dr''','out':[f'series/{EP}/dr/{n}.mp4',f'series/{EP}/dr/{n}-s.mp4']}
         P=[p for p in pieces() if not W or p[0] in W]; N0=[]; [N0.append(n) for n,_ in P if n not in N0]; print(len(P),'pieces of',len(N0),'scenes',flush=True)
-        start('small',[D(*p) for p in P]); wait([f'{n}-{k}' for n,k in P],lambda m:start('small',[D(m.rsplit('-',1)[0],int(m.rsplit('-',1)[1]))]))
-        start('small',[C(n) for n in N0]); wait(['clip-'+n for n in N0],lambda m:start('small',[C(m[5:])]))
-        for n in N0: get(n+'.mp4',f'{EP}/dr/{n}.mp4'); get(n+'-s.mp4',f'{EP}/dr/{n}-s.mp4')
+        if more: have=call('GET',f"/list/{st['run']}").json(); P=[p for p in P if f'mid-{p[0]}-{p[1]:02d}.done' not in have]; N0=[n for n in N0 if n+'.mp4' not in have]; print('missing',len(P),'pieces',len(N0),'clips',flush=True)
+        def film(n):
+            Q0=[p for p in P if p[0]==n]
+            if Q0: wait([f'{a}-{k}' for a,k in Q0],lambda m:start('small',[D(m.rsplit('-',1)[0],int(m.rsplit('-',1)[1]))]))
+            H=call('GET',f"/list/{st['run']}").json(); M=[k for m,k in pieces() if m==n and f'mid-{n}-{k:02d}.mkv' not in H]
+            if M: print('MISSING',n,M,flush=True); start('small',[D(n,k) for k in M]); wait([f'{n}-{k}' for k in M],lambda m:start('small',[D(m.rsplit('-',1)[0],int(m.rsplit('-',1)[1]))]))
+            # on a big machine: a small one that is still warm does not see pieces filmed after it started
+            start('big',[C(n)]); wait(['clip-'+n],lambda m:start('big',[C(m[5:])])); get(n+'.mp4',f'{EP}/dr/{n}.mp4'); get(n+'-s.mp4',f'{EP}/dr/{n}-s.mp4')
+            a,b=next((x[1],x[2]) for x in json.load(open(Q['sc'])) if x[0]==n); got=int(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=nb_frames','-of','csv=p=0',f'{EP}/dr/{n}.mp4'],capture_output=True,text=True).stdout); print(('OK ' if got==round(b*60)-round(a*60) else 'WRONG LENGTH ')+n,got,round(b*60)-round(a*60),flush=True)
+        P1=[p for p in P if not (more and f'{p[0]}-{p[1]}' in st['calls'])]   # with more: what is still being filmed is only waited for
+        if P1: start('small',[D(*p) for p in P1])
+        with cf.ThreadPoolExecutor(6) as ex: list(ex.map(film,N0))   # every scene is put together and fetched as soon as its own pieces are there
         print('DRAFT READY')
     elif c=='clean': call('DELETE',f"/run/{st['run']}"); call('DELETE',f"/bundle/{st['bundle']}")
