@@ -96,19 +96,19 @@ Waits for the user to sign off the film. The files are in `video-4/`.
 | ☐ | Figure | A portrait taken apart into 784 numbers | A picture really is one single point. Turn it, and the tiles become columns. | 0.2, “An address for every point”; again in 3.8 (the shape of data) | `s_03.ts (tiles)` |
 | ☐ | Figure | The cloud of portraits | Everyone in the book as a point. Who is next to whom is calculated, not invented. | 0.2, “An address for every point”; again in 3.8 | `s_03.ts (cloud)` |
 | ☐ | Animation | Two walks that add up | Adding addresses, seen as walking on. | 0.2, “An address for every point” | `s_04.ts (add)` |
-| ☐ | Figure | The straight line as a mixture | (1 − t) a + t b with two colours of beads: the formula of every straight-line homotopy. | 0.2, “An address for every point”; linked from 2.3 | `s_04.ts (mix)` |
+| ☐ | Figure | The straight line as a mixture | (1 − t) a + t b with two colors of beads: the formula of every straight-line homotopy. | 0.2, “An address for every point”; linked from 2.3 | `s_04.ts (mix)` |
 | ☐ | Figure | The ball that walks into a cube | Every point takes its own straight path. With a slider for t. | 2.3, straight-line homotopies | `s_04.ts (morph)` |
-| ☐ | Figure | Ask the points | Each point is asked whether the equation is true for it. The ones that say yes form a circle. | 0.2, “An address for every point”, figure with PointTest | `s_05.ts (circle, sphere)` |
+| ☐ | Figure | Ask the points | Each point is asked whether the equation is true for it. The ones that say yes form a circle. | 0.2, “An address for every point”, with the figure that tests points | `s_05.ts (circle, sphere)` |
 | ☐ | Figure | Two cones, cut at any height | One equation, one slice at a time, and at zero a single point. | 0.2, “An address for every point”; again in 2.4, as a surface with one bad point | `s_05.ts (cones)` |
-| ☐ | Animation | Columns that make a graph | The rule puts a column on every number, and the tips draw the curve. | 0.2, “An address for every point”, figure with GraphLab | `s_06.ts (square)` |
-| ☐ | Figure | The train and its line | Where slope comes from: the same step up for every hour. | 0.2, “An address for every point”, figure with GraphLab | `s_06.ts (train)` |
+| ☐ | Animation | Columns that make a graph | The rule puts a column on every number, and the tips draw the curve. | 0.2, “An address for every point”, with the graph figure | `s_06.ts (square)` |
+| ☐ | Figure | The train and its line | Where slope comes from: the same step up for every hour. | 0.2, “An address for every point”, with the graph figure | `s_06.ts (train)` |
 | ☐ | Animation | A map that rises into a landscape | A rule with two numbers has a landscape for a graph. Mountains, valleys and passes come back with Morse theory. | 0.2, “An address for every point”; again in 3.4 (Morse) and 4.1 (potentials) | `s_06.ts (land)` |
 | ☐ | Animation | From 360 to 400 and back | Why a full turn has 360 parts, and that it could have been otherwise. | 0.2, “Angles” | `s_07.ts (babylon)` |
 | ☐ | Figure | A pendulum and its circle | All of its positions together make a circle. | 0.2, “Angles”; again in 2.4 | `s_07.ts (pendulum)` |
 | ☐ | Figure | The double pendulum and its torus | Both move at the same time: two angles are one point on the torus. | 2.4 and 0.2, “Angles” | `s_07.ts (torus)` |
 | ☐ | Figure | Move the grid | The addresses change and the triangle stays. The question behind the whole book. | 0.2, “Angles” | `s_08.ts (move)` |
-| ☐ | Figure | The walk around a triangle, with a dial | The dial turns along, and it is always one full turn. | 0.2, “Angles”, figure with TriangleWalk | `s_08.ts (around)` |
-| ☐ | Figure | Three angles make half a turn | The corners fly out of the triangle and always fill the same half disk. | 0.2, “Angles”, figure with TriangleWalk | `s_08.ts (inside)` |
+| ☐ | Figure | The walk around a triangle, with a dial | The dial turns along, and it is always one full turn. | 0.2, “Angles”, with the walk around the triangle | `s_08.ts (around)` |
+| ☐ | Figure | Three angles make half a turn | The corners fly out of the triangle and always fill the same half disk. | 0.2, “Angles”, with the walk around the triangle | `s_08.ts (inside)` |
 | ☐ | Figure | The corner that folds flat | A quarter turn is missing, and one can see where. | 2.6, figure on angle defect | `s_09.ts (corner)` |
 | ☐ | Figure | The missing angles in two dials | Eight times 90° and twenty times 36° fill the same two dials. | 2.6, Descartes’ theorem | `s_09.ts (eight, twenty)` |
 | ☐ | Animation | The notebook in the Seine | The boat sinks and the theorem survives. | 2.6, history box on Descartes | `s_09.ts (seine)` |
