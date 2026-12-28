@@ -129,6 +129,17 @@ export const works: Work[] = [
 		kind: 'paper'
 	},
 	{
+		key: 'qi-wu-zhang2006',
+		authors: ['Xiao-Liang Qi', 'Yong-Shi Wu', 'Shou-Cheng Zhang'],
+		year: 2006,
+		title: 'Topological quantization of the spin Hall effect in two-dimensional paramagnetic semiconductors',
+		venue: 'Physical Review B 74, 085308',
+		doi: '10.1103/PhysRevB.74.085308',
+		url: 'https://arxiv.org/abs/cond-mat/0505308',
+		free: true,
+		kind: 'paper'
+	},
+	{
 		key: 'hasan-kane2010',
 		authors: ['M. Zahid Hasan', 'Charles L. Kane'],
 		year: 2010,
