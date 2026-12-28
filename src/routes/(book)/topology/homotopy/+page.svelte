@@ -14,6 +14,7 @@
 	import Question from '$lib/components/prose/Question.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import SignNote from '$lib/components/prose/SignNote.svelte';
 	import Tone from '$lib/components/prose/Tone.svelte';
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
@@ -921,6 +922,7 @@
 
 <Figure num="2.3.8" title="Loops on the figure eight" hint="Build a word from the letter keys · tap a letter to remove it · pull it tight">
 	<LoopWords />
+	<SignNote to="homology/homology-groups">\(H_1\) is the first homology group of a shape.</SignNote>
 	{#snippet caption()}
 		First the loop, one petal per letter, numbered in order (dashed petals cancel). Then the same trip as a walk on an infinite tree, one
 		direction per letter. This tree is the “staircase” of the figure eight, and the end point of the walk is the reduced word. Last, the

@@ -961,7 +961,8 @@
 <p>
 	Now send a current through the sheet, measure the voltage across it, and divide the first by the second. This is the <em>Hall
 	conductance</em> \(\sigma_{xy}\). By the old theory it is proportional to the number \(n\) of electrons on each unit of area, and it grows as
-	the field \(B\) gets weaker: \(\sigma_{xy} = \frac{e\,n}{B}\), a straight line. The real one climbs in steps.
+	the field \(B\) gets weaker: \(\sigma_{xy} = \frac{e\,n}{B}\), a straight line. (Here \(e\) is the charge of an electron.) The real one
+	climbs in steps.
 </p>
 
 <Figure num="5.3.8" title="The staircase in a crystal" hint="Weaken the field · drag to rotate">
@@ -969,7 +970,7 @@
 	{#snippet caption()}
 		A sheet of crystal in a magnetic field (teal). Inside, the electrons go round in circles (violet). At the rim they skip along
 		(gold). When the field gets weaker the circles grow, and beside them the Hall conductance goes up. It is flat at every whole
-		multiple of \(\frac{e^2}{h}\), and climbs steeply from one to the next. The dotted line is the old formula. The picture is a sketch and not a
+		multiple of \(\frac{e^2}{h}\), where \(h\) is Planck’s constant, and climbs steeply from one to the next. The dotted line is the old formula. The picture is a sketch and not a
 		measurement, but the heights of the steps are the real ones.
 	{/snippet}
 </Figure>

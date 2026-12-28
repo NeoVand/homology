@@ -30,6 +30,7 @@ const ordered: [string, (src: string) => string[]][] = [
 	['callouts', (s) => list(markup(s), new RegExp(`<(${CALLOUTS})\\b`, 'g'))],
 	['ids', (s) => list(markup(s), /\sid="([^"]+)"/g)],
 	['figure numbers', (s) => list(markup(s), /<Figure[^>]*?\snum="([^"]+)"/g)],
+	['notes on signs', (s) => list(markup(s), /<SignNote\s+to="([^"]+)"/g)],
 	['exercise levels', (s) => list(markup(s), /<Exercise[^>]*?\slevel=\{(\d)\}/g)],
 	['people', (s) => list(markup(s), /<History[^>]*?\speople="([^"]+)"/g)],
 	['displayed formulas', (s) => list(markup(s), /\\\[([\s\S]*?)\\\]/g).map(formula)]

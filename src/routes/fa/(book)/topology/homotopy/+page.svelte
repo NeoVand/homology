@@ -14,6 +14,7 @@
 	import Question from '$lib/components/prose/Question.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import SignNote from '$lib/components/prose/SignNote.svelte';
 	import Tone from '$lib/components/prose/Tone.svelte';
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
@@ -920,6 +921,7 @@
 
 <Figure num="2.3.8" title="حلقه‌های هشتِ لاتین" hint="با دکمه‌های حروف یک کلمه بسازید · روی هر حرف بزنید تا حذف شود · کلمه را صاف کنید">
 	<LoopWords />
+	<SignNote to="homology/homology-groups">\(H_1\) اولین گروه همولوژیِ یک شکل است.</SignNote>
 	{#snippet caption()}
 		تصویرِ اول خودِ حلقه است: هر حرف یک گلبرگ دارد و گلبرگ‌ها به ترتیب شماره خورده‌اند (گلبرگ‌های خط‌چین با هم خط می‌خورند). تصویرِ دوم همان سفر است، ولی روی یک درختِ
 		بی‌انتها که برای هر حرف یک جهت دارد. این درخت همان «پلکانِ» هشتِ لاتین است، و نقطهٔ پایانِ سفر کلمهٔ کاهیده را نشان می‌دهد. تصویرِ سوم باز همان
