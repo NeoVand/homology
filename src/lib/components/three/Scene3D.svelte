@@ -162,6 +162,17 @@
 			const t0 = new THREE.Vector3(...(camOpts.target ?? [0, 0, 0]));
 			cam.position.copy(p0);
 			cam.lookAt(t0);
+			// Depth is stored most finely right before the eye, where there is nothing. So the nearest depth keeps a
+			// twentieth of the way to the thing one looks at, and lines that lie close to a surface do not flicker.
+			// (A figure that sets its own nearest depth keeps that.)
+			let nearest = cam.near;
+			const keepDepthFine = () => {
+				if (cam.near !== nearest) return;
+				const n = Math.min(2, Math.max(0.05, cam.position.distanceTo(controls?.target ?? t0) / 20));
+				if (Math.abs(n - nearest) < 0.1 * nearest) return;
+				cam.near = nearest = n;
+				cam.updateProjectionMatrix();
+			};
 
 			let controls: OrbitControls | null = null;
 			if (ctlOpts !== false) {
@@ -332,6 +343,7 @@
 			const paint = () => {
 				needs = false;
 				for (const cb of preCbs) cb();
+				keepDepthFine();
 				scene.traverse(always);
 				renderer.render(scene, cam);
 				placeLabels();

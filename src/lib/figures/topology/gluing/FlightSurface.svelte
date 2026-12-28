@@ -39,7 +39,7 @@
 		shape.addGroup(0, 6, 0);
 		shape.addGroup(6, 3, 1);
 		const paint = (hue: number, k: number) =>
-			new THREE.MeshBasicMaterial({ color: color(hue), side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4 * k, polygonOffsetUnits: -40 * k });
+			new THREE.MeshBasicMaterial({ color: color(hue), side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4 * k, polygonOffsetUnits: -240 * k });
 		const craft = new THREE.Mesh(shape, [paint(0xfbf6e8, 1), paint(0xf0588f, 2)]);
 		craft.matrixAutoUpdate = false;
 		craft.frustumCulled = false;
