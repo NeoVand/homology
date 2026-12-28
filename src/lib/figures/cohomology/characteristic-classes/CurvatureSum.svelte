@@ -154,7 +154,7 @@
 		.note {
 			grid-column: 1 / -1;
 			/* (its place is kept while there is nothing to say) */
-			min-height: 1.7em;
+			min-height: 2.1em;
 		}
 	}
 </style>
