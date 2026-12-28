@@ -863,14 +863,14 @@
 	region approaches the integral \(\iint K\,dA\) over it <Cite k="crane-ddg" loc="§5.5" />. Now play.
 </p>
 
-<Figure num="4.8.9" title="The Gauss–Bonnet sculptor" hint="Play the deformation · click the surface to push or pull it · drag to rotate">
+<Figure num="4.8.9" title="The Gauss–Bonnet sculptor" hint="Knead it · click the surface to pull or push · drag to rotate">
 	<GaussBonnetSculptor />
 	{#snippet caption()}
 		A sphere made of 20,480 flat triangles (or a torus of 28,800), coloured by curvature, that is, by angle defect per unit area:
-		gold where the surface curves like a ball, teal where it curves like a saddle, a <Tone night="bright" day="dark" /> line where the curvature
-		changes sign. Start from the round surface, let bumps and ripples grow, squash it, twist it. The colours change
-		everywhere, the positive and negative parts swell and shrink, and the total stays at \(2\pi\chi\): \(4\pi\) for the sphere, where
-		\(\chi = 2\), and \(0\) for the torus.
+		gold where the surface curves like a ball, teal where it curves like a saddle, <Tone night="violet" day="white" /> where it is
+		nearly flat. Knead it, and click to pull or push. The colours wander over the whole surface, and the two parts of the sum swell
+		and shrink. Their total stays. Before the division by \(2\pi\) it is \(4\pi\) for the sphere, where \(\chi = 2\), and \(0\) for the
+		torus. Every number is added up afresh from the angle defects of the surface you see.
 	{/snippet}
 </Figure>
 
