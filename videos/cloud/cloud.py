@@ -76,4 +76,13 @@ if __name__=='__main__':
     elif c=='get':
         m=sys.argv[2]; os.makedirs(EP+'/cl',exist_ok=True)
         for k in range(1,N+1): get(f'{m}-{k}.mp4',f'{EP}/cl/{m}-{k}.mp4')
+    elif c=='draft':    # draft [keep] [scene …] : a moving draft in 1080p with the footnotes, one clip for every scene → v4/dr/name.mp4 and, small, v4/dr/name-s.mp4
+        A=sys.argv[2:]; keep='keep' in A; W=[a for a in A if a!='keep']; pack(keep); os.makedirs(EP+'/dr',exist_ok=True)
+        def D(n,k): j=job(n,k); q=f'{EP}/vseg/mid-{n}-{k:02d}'; j['cmd']=j['cmd'].replace('PIECE=','FN=1 PIECE=').replace('vr2c.mjs full','vr2c.mjs mid').replace('vseg/full-','vseg/mid-'); j['out']=[f'series/{q}.mkv',f'series/{q}.done']; return j
+        def C(n): return {'name':'clip-'+n,'cmd':f'''mkdir -p {EP}/dr; cd series; mkdir -p {EP}/dr; for f in $(ls $RUN/mid-{n}-[0-9][0-9].mkv | sort); do echo "file $f"; done > l.txt; ffmpeg -v error -y -f concat -safe 0 -r 60 -i l.txt -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p -movflags +faststart {EP}/dr/{n}.mp4 -vf scale=1280:720:flags=lanczos,fps=30 -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart {EP}/dr/{n}-s.mp4; ls -la {EP}/dr''','out':[f'series/{EP}/dr/{n}.mp4',f'series/{EP}/dr/{n}-s.mp4']}
+        P=[p for p in pieces() if not W or p[0] in W]; N0=[]; [N0.append(n) for n,_ in P if n not in N0]; print(len(P),'pieces of',len(N0),'scenes',flush=True)
+        start('small',[D(*p) for p in P]); wait([f'{n}-{k}' for n,k in P],lambda m:start('small',[D(m.rsplit('-',1)[0],int(m.rsplit('-',1)[1]))]))
+        start('small',[C(n) for n in N0]); wait(['clip-'+n for n in N0],lambda m:start('small',[C(m[5:])]))
+        for n in N0: get(n+'.mp4',f'{EP}/dr/{n}.mp4'); get(n+'-s.mp4',f'{EP}/dr/{n}-s.mp4')
+        print('DRAFT READY')
     elif c=='clean': call('DELETE',f"/run/{st['run']}"); call('DELETE',f"/bundle/{st['bundle']}")

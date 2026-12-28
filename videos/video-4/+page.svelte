@@ -5,15 +5,15 @@
 	import { notes } from './notes';
 	import 'katex/dist/katex.min.css';
 	let host: HTMLDivElement, layer: HTMLDivElement, svg: SVGSVGElement;
-	const all = import.meta.glob('./s_*.ts', { eager: true }) as Record<string, { shots: Record<string, Shot> }>;
+	const all = import.meta.glob('./s_*.ts') as Record<string, () => Promise<{ shots: Record<string, Shot> }>>;
 	onMount(async () => {
-		const S: Record<string, Shot> = Object.assign({}, ...Object.values(all).map((m) => m.shots)), q = new URLSearchParams(location.search), n = q.get('s') ?? '';
-		(window as any).list = Object.entries(S).map(([k, v]) => ({ n: k, a: v.a, b: v.b, day: !!v.day }));
+		const got = await Promise.allSettled(Object.values(all).map((f) => f())), S: Record<string, Shot> = Object.assign({}, ...got.map((m) => (m.status === 'fulfilled' ? m.value.shots : {}))), q = new URLSearchParams(location.search), n = q.get('s') ?? '';
+		(window as any).lost = got.map((m, i) => (m.status === 'rejected' ? Object.keys(all)[i] + ': ' + String(m.reason).split('\n')[0] : '')).filter(Boolean); (window as any).list = Object.entries(S).map(([k, v]) => ({ n: k, a: v.a, b: v.b, day: !!v.day }));
 		const css = document.createElement('style'); css.textContent = fnCss; document.head.append(css);
 		// ?note : only the footnotes, one at a time, on nothing: they are laid over the finished film
 		if (q.has('note')) { document.documentElement.style.background = document.body.style.background = 'none'; const L = notes.map((x) => { const e = noteEl(x); e.style.opacity = '0'; layer.append(e); return e; }); await document.fonts.load('italic 31px "EB Garamond"'); await document.fonts.load('31px "EB Garamond"'); (window as any).note = async (i: number) => { L.forEach((e, k) => (e.style.opacity = k === i ? '1' : '0')); await document.fonts.ready; return [notes.length, notes[i]?.[0], notes[i]?.[1]]; }; await (window as any).note(0); }
 		if (n) {
-			const h = S[n]; await document.fonts.load('600 40px "EB Garamond"'); await document.fonts.load('italic 40px "EB Garamond"'); await document.fonts.ready;
+			const h = S[n]; if (!h) throw new Error('no scene ' + n + ' · ' + (window as any).lost.join(' · ')); await document.fonts.load('600 40px "EB Garamond"'); await document.fonts.load('italic 40px "EB Garamond"'); await document.fonts.ready;
 			const s = new Stage(host, layer, svg, h.a, h.b); await h.make(s); await document.fonts.ready;
 			s.at(h.a); await Promise.all(['KaTeX_Main', 'italic 40px KaTeX_Math', 'KaTeX_AMS', 'KaTeX_Size1', 'KaTeX_Size2', 'KaTeX_Size3', 'KaTeX_Size4', 'KaTeX_Caligraphic'].map((f) => document.fonts.load(f.includes('px') ? f : `40px ${f}`)));
 			(window as any).at = (o: { t: number }) => s.at(o.t); (window as any).cues = s.cues; (window as any).stage = s;

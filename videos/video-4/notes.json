@@ -1,39 +1,135 @@
 [
 [
-217.86,
-222.52,
+111.83,
+117.15,
 [
-"$(1-t)\\,a+t\\,b$ : a straight-line homotopy."
+"The folium of Descartes, from his letters of 1638.",
+"Folium is Latin for leaf."
+],
+null,
+1180
+],
+[
+261.82,
+270.43,
+[
+"For every tile, take the difference and square it.",
+"Add them all up. The distance is the square root of the sum."
+],
+null
+],
+[
+284.83,
+308.44,
+[
+"This is called principal component analysis.",
+"Some pictures are moved a little, so that nobody hides anybody."
+],
+null
+],
+[
+323.95,
+327.9,
+[
+"Persistent homology, the shape of data."
+],
+"Chapter 3.8"
+],
+[
+380.93,
+386.23,
+[
+"$t$ is a parameter: it runs from $0$ to $1$,",
+"and for every $t$, there is one point on the way."
+],
+null
+],
+[
+432.8,
+439.05,
+[
+"$p$ : a point on the circle.",
+"$q$ : where the ray from the center through $p$ meets the square."
+],
+null
+],
+[
+439.85,
+457.8,
+[
+"At time $t$, every $p$ has gone the fraction $t$ of its way to $q$."
+],
+null
+],
+[
+465.07,
+471.36,
+[
+"$p$ : a point on the ball. Divide it by its largest coordinate,",
+"without the sign, and you get $q$, on the cube."
+],
+null
+],
+[
+479.22,
+485.08,
+[
+"A straight-line homotopy."
 ],
 "Chapter 2.3"
 ],
 [
-403.25,
-410.29,
+595.14,
+599.64,
+[
+"The light leaves the shade as a cone,",
+"and the wall is the sheet of glass."
+],
+null
+],
+[
+697.18,
+701.78,
+[
+"Heights, steps and climbs."
+],
+"Chapter 4.1"
+],
+[
+756.9,
+763.94,
 [
 "The space of all positions of a double pendulum."
 ],
 "Chapter 2.4"
 ],
 [
-513.16,
-521.74,
+891.09,
+901.35,
 [
-"The missing angle is called the angle defect."
+"What is missing at a corner is called the angle defect."
 ],
 "Chapter 2.6"
 ],
 [
-563.37,
-570.53,
+1017.84,
+1024.19,
 [
 "$V-E+F$, the Euler characteristic."
 ],
 "Chapter 2.6"
 ],
 [
-577.77,
-584.11,
+1029.06,
+1035.53,
+[
+"$\\delta_1,\\delta_2,\\ldots$ : what is missing at the corners."
+],
+null
+],
+[
+1043.12,
+1047.7,
 [
 "The curvature $K$, added up",
 "over the whole sphere."
@@ -41,8 +137,16 @@
 "Chapter 4.8"
 ],
 [
-619.18,
-623.66,
+1069.36,
+1073.39,
+[
+"The sum is always $360^\\circ$ times the Euler characteristic."
+],
+"Chapter 4.8"
+],
+[
+1100.59,
+1105.07,
 [
 "$H_1$, the first homology group of the torus."
 ],
