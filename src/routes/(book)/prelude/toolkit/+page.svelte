@@ -204,8 +204,8 @@
 <Figure title="Think of a number" hint="Go through the steps · then change your number and try again" num="0.2.4">
 	<ThinkOfANumber />
 	{#snippet caption()}
-		Whatever you started with, you end at \(1\). The top row shows why. Your number is a closed box that nobody has looked into, and every
-		step treats the box in the same way, whatever is inside.
+		Whatever you started with, you end at \(1\). The box shows why: nobody has looked into it, and every step treats it in the same way,
+		whatever is inside.
 	{/snippet}
 </Figure>
 
@@ -248,11 +248,12 @@
 	and one cut down divide it into four tiles, and the area of the whole is the sum of the four.
 </p>
 
-<Figure title="Opening brackets with a knife" hint="Drag the crossing · switch between the square and any rectangle" num="0.2.5">
+<Figure title="Opening brackets with a knife" hint="Drag the crossing · then try the other three shapes" num="0.2.5">
 	<BracketTiles />
 	{#snippet caption()}
 		The whole area is the product of the sides; the four tiles are the four products. In the square, two of the tiles have the same area
-		\(ab\). They are the \(2ab\) that is so often forgotten.
+		\(ab\). They are the \(2ab\) that is so often forgotten: without them, \(13\cdot13\) would be \(109\). The cube is cut once more, in the
+		third direction, and falls into eight blocks.
 	{/snippet}
 </Figure>
 
@@ -261,7 +262,7 @@
 \[ (a+b)(c+d) = ac + ad + bc + bd . \]
 
 <p id="squares-of-sums">
-	Write \(x^2\), “\(x\) squared”, for \(x\cdot x\). Three cases come up all the time, and the book uses each of them more than once:
+	Write \(x^2\), “\(x\) squared”, for \(x\cdot x\), and \(x^3\), “\(x\) cubed”, for \(x\cdot x\cdot x\). Three cases come up all the time, and the book uses each of them more than once:
 </p>
 
 \[ \begin{aligned} (a+b)^2 &= a^2 + 2ab + b^2, \\ (a-b)^2 &= a^2 - 2ab + b^2, \\ (a-b)(a+b) &= a^2 - b^2 . \end{aligned} \]
@@ -277,6 +278,17 @@
 		formulas say the same thing, put in small numbers. One failure settles it. (Agreement does not settle it, but it is encouraging.)
 	</p>
 </Warning>
+
+<p id="cubes-of-sums">
+	Three equal brackets make a volume. Cut the cube in the figure once in each direction, and you have one large cube, three plates, three
+	rods and one small cube:
+</p>
+
+\[ (a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3 . \]
+
+<p>
+	Keep the numbers \(1, 3, 3, 1\) in mind. They come back as soon as we <a href="#choose">count choices</a>.
+</p>
 
 <p>
 	One thing to keep at the back of the bag. For numbers \(ab\) and \(ba\) are the same. Later we multiply other things, turns of a
@@ -594,6 +606,12 @@
 	There are \(k\) factors above the bar and \(k\) below. Whoever chooses three to come also chooses four to stay at home, so
 	\(\binom73 = \binom74\). We shall need these numbers when we count the corners, edges and triangles of a shape made of simplices: any
 	two corners of a pyramid are joined by an edge, just as any two guests shake hands.
+</p>
+
+<p>
+	You have met some of them already. Each of the eight blocks of <a href="#cubes-of-sums">the cut cube</a> measures \(a\) or \(b\) in each
+	of its three directions. There is one way to choose \(b\) in none of them, there are three ways to choose it in one, three ways to choose it in
+	two, and one way to choose it in all three: \(\binom30, \binom31, \binom32, \binom33\) are \(1, 3, 3, 1\).
 </p>
 
 <h3 id="sigma">The sign Σ</h3>

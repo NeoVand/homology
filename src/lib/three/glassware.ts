@@ -39,6 +39,15 @@ const blockFragment = /* glsl */ `
 	uniform float uTime, uTintMix, uOpacity, uFade, uHue, uGlow, uEdge, uLamp;
 	uniform vec3 uHalf, uTint;
 	varying vec3 N, P, O, M;
+	#ifdef CELLS
+	uniform vec3 uCells;
+	// the squares that are scored into its front side
+	float scored() {
+		vec2 q = (uHalf.xy + O.xy * uCells.yz) / uCells.x, w = max(fwidth(q), vec2(1e-4)), d = abs(q - floor(q + 0.5)) / w;
+		vec2 inside = smoothstep(0.3, 0.5, q) * smoothstep(0.3, 0.5, 2.0 * uHalf.xy / uCells.x - q);
+		return smoothstep(0.8, 0.95, abs(M.z)) * max(inside.x * (1.0 - smoothstep(0.3, 1.1, d.x)), inside.y * (1.0 - smoothstep(0.3, 1.1, d.y)));
+	}
+	#endif
 	${filmGLSL}
 	${pearlGLSL}
 	void main() {
@@ -68,6 +77,9 @@ const blockFragment = /* glsl */ `
 		c = mix(c, glass, 0.5 * uTintMix * clamp(uGlow - 1.0, 0.0, 1.0));
 		c = mix(c, vec3(1.0, 0.85, 0.5), clamp(uLamp * (0.25 + 0.7 * exp(-dot(O / uHalf, O / uHalf) * 1.1)), 0.0, 0.8));
 		c += (1.0 - c) * (0.7 * sp + 0.2 * sq);
+		#ifdef CELLS
+		c = mix(c, uTint * 0.8, 0.2 * scored());
+		#endif
 		float al = clamp(mix(uOpacity, 1.0, max(fr * 0.6, rim * 0.5)), 0.0, 1.0);
 		gl_FragColor = vec4(c, al * uFade);
 		#else
@@ -79,6 +91,9 @@ const blockFragment = /* glsl */ `
 		c += mix(sh, mix(uTint, vec3(1.0), 0.35), uTintMix) * hair * 0.42 * uGlow;
 		c += vec3(1.0, 0.96, 0.88) * sp * 0.8 + sh * sq * 0.25;
 		c += vec3(1.0, 0.80, 0.46) * uLamp * (0.22 + 0.75 * exp(-dot(O / uHalf, O / uHalf) * 1.1));
+		#ifdef CELLS
+		c += mix(uTint, vec3(1.0), 0.3) * 0.13 * scored();
+		#endif
 		float al = clamp(mix(uOpacity, 1.0, max(fr * 0.6, rim * 0.5)), 0.0, 1.0);
 		gl_FragColor = vec4(c * mix(0.5, 1.0, uFade), al * uFade);
 		#endif
@@ -112,6 +127,9 @@ export interface BlockOptions {
 	round?: boolean;
 	/** a geometry made before, for many blocks of the same size */
 	geometry?: THREE.BufferGeometry;
+	/** squares of this size are scored into its front side, counted from the corner `corner` (-1 or 1 each way) */
+	cells?: number;
+	corner?: [x: number, y: number];
 }
 
 /** A block of dark glass with flat sides. Only its nearest sides are drawn (its depth is laid down first). */
@@ -139,13 +157,14 @@ export class Block extends THREE.Group {
 			uHue: { value: o.hue ?? 0 },
 			uGlow: { value: 1 },
 			uEdge: { value: o.edge ?? Math.min(0.16, 0.22 * Math.max(Math.min(w, h), Math.min(Math.max(w, h), d))) },
-			uLamp: { value: 0 }
+			uLamp: { value: 0 },
+			uCells: { value: V(o.cells ?? 1, -(o.corner?.[0] ?? -1), -(o.corner?.[1] ?? 1)) }
 		};
 		const face = new THREE.Mesh(
 			this.geometry,
 			new THREE.ShaderMaterial({
 				uniforms: this.u,
-				defines: { ...dayDefine(), ...(o.round ? { ROUND: '' } : {}) },
+				defines: { ...dayDefine(), ...(o.round ? { ROUND: '' } : {}), ...(o.cells ? { CELLS: '' } : {}) },
 				vertexShader: blockVertex,
 				fragmentShader: blockFragment,
 				transparent: true,
