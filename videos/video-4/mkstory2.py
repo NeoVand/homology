@@ -15,16 +15,17 @@ FB=[('Whole grid lines, solid corners','I rebuilt every line of the film. Lines 
 ('The missing corner, slowly','Four squares, one is taken away, the gap closes, and the corner stands up. Then the same count for four solids.','fold'),
 ('A real notebook, a real boat','Leather, clasps and pages that turn. The boat sinks in water you can’t see through.','notebook'),
 ('Curvature','720 points of light, one for every degree. They move when the ball is squeezed, and on the torus they cancel out.','squeeze')]
-J=json.load(open('posters.json')) if os.path.exists('posters.json') else {}
+FIRST=('move',21.5); J=json.load(open('posters.json')) if os.path.exists('posters.json') else {}
 num={n:i+1 for i,(n,_,_) in enumerate(SC)}; assert all(n in T for n in num),[n for n in num if n not in T]
 def one(s):
-    n,a,b=s; shutil.copy(DR+n+'-s.mp4',f'{P}/v/{n}.mp4'); subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{J.get(n,.66)*(b-a):.2f}','-i',DR+n+'.mp4','-frames:v','1','-vf','scale=640:-2:flags=lanczos','-q:v','4',f'{P}/p/{n}.jpg'],check=True)
+    n,a,b=s; shutil.copy(S0+'/series/v4/web/'+n+'.mp4',f'{P}/v/{n}.mp4'); subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{J.get(n,.66)*(b-a):.2f}','-i',DR+n+'.mp4','-frames:v','1','-vf','scale=640:-2:flags=lanczos','-q:v','4',f'{P}/p/{n}.jpg'],check=True)
 if 'page' not in sys.argv:
     with ThreadPoolExecutor(3) as ex: list(ex.map(one,SC))
 def sent(u):
     k=0
     for p in [p for p in re.split(r"(?<=[.?!])\s+",u['text']) if p]:
         n=len([x for tok in p.split() for x in re.findall(r"[a-z0-9]+(?:'[a-z]+)?",tok.lower().replace('’',"'").replace('é','e'))]); W=u['words']; yield [round(W[min(k,len(W)-1)][1],2),round(W[min(k+n,len(W))-1][2]+.5,2),0 if u['who']=='neo' else 1,p]; k+=n
+subprocess.run(['ffmpeg','-v','error','-y','-ss',str(FIRST[1]),'-i',DR+FIRST[0]+'.mp4','-frames:v','1','-q:v','2',f'{P}/p/first.jpg'],check=True)   # the picture before play
 C=[x for u in TL for x in sent(u)]
-data=json.dumps(dict(s=[[n,T[n],round(a,3),round(b,3)] for n,a,b in SC],c=C,f=FB),ensure_ascii=False).replace('</','<\\/')
+data=json.dumps(dict(s=[[n,T[n],round(a,3),round(b,3)] for n,a,b in SC],c=C,f=FB,j=json.load(open('../film.json'))['same']),ensure_ascii=False).replace('</','<\\/')
 open(P+'/index.html','w').write(open('story2.html').read().replace('%DATA%',data)); print(len(SC),'scenes',len(C),'sentences',round(sum(os.path.getsize(f'{P}/v/{n}.mp4') for n in num if os.path.exists(f'{P}/v/{n}.mp4'))/2**20,1),'MiB of clips')

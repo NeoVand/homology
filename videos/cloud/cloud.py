@@ -39,7 +39,7 @@ def wait(names,redo=None):
             if redo and tries[n]<3: redo(n)
             else: sys.exit('stopped at '+n)
         print(f'{time.time()-T:.0f}s',len(names)-len(left),'of',len(names),flush=True); 
-        if left and redo and time.time()-L0>max(300,1.6*max(st.get('sec',{}).get(n) or 0 for n in left)):   # a machine that hangs never answers: after a long silence the rest is started again
+        if left and redo and time.time()-L0>max(120,1.6*max(st.get('sec',{}).get(n) or 0 for n in left),2*max([st.get('sec',{}).get(n) or 0 for n in names])):   # a machine that hangs never answers: after a long silence the rest is started again
             print('SILENT, again:',*sorted(left),flush=True); L0=time.time()
             for n in left: redo(n)
         if left: time.sleep(12)
@@ -98,4 +98,17 @@ if __name__=='__main__':
         if P1: start('small',[D(*p) for p in P1])
         with cf.ThreadPoolExecutor(6) as ex: list(ex.map(film,N0))   # every scene is put together and fetched as soon as its own pieces are there
         print('DRAFT READY')
+    elif c=='web':    # web SHELF scene … : the filmed scenes on a shelf as clips for the storyboard page, 1080p60, careful in the dark parts (no bands) → EP/web/name.mp4
+        R=sys.argv[2]; W=sys.argv[3:]; os.makedirs(EP+'/web',exist_ok=True); H=call('GET',f"/list/{R}").json()
+        for n in W: M=[k for m,k in pieces() if m==n and f'mid-{n}-{k:02d}.mkv' not in H]; M and sys.exit(f'not on this shelf: {n} {M}')
+        def J(n): return {'name':'web-'+n,'cmd':f'''mkdir -p series/{EP}/web; cd series; for k in {' '.join(f'{k:02d}' for m,k in pieces() if m==n)}; do echo "file $RUN/mid-{n}-$k.mkv"; done > l.txt; ffmpeg -v error -y -f concat -safe 0 -r 60 -i l.txt -c:v libx264 -preset medium -crf {os.environ.get('CRF','21')} -x264-params aq-mode=3:aq-strength=1.3:keyint=120 -pix_fmt yuv420p -movflags +faststart {EP}/web/web-{n}.mp4''','out':[f'series/{EP}/web/web-{n}.mp4']}
+        r=call('POST','/run',json={'bundle':st['bundle'],'run':R,'size':'big','jobs':[J(n) for n in W]}).json(); I=dict(r['calls']); L=set(I); SH=st['run']; T=time.time(); D=dict(x[:0] or (x[0],x[1:3]) for x in json.load(open(Q['sc'])))
+        while L:
+            time.sleep(6); r=call('POST','/poll',json={'ids':[I[n] for n in L]}).json()
+            for n in sorted(L):
+                x=r.get(I[n])
+                if x is None: continue
+                L.discard(n)
+                if x['code'] or not x['files']: print('FAILED',n,x['log'][-400:],flush=True); continue
+                st['run']=R; get(n+'.mp4',f'{EP}/web/{n[4:]}.mp4'); st['run']=SH; a,b=D[n[4:]]; g=int(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=nb_frames','-of','csv=p=0',f'{EP}/web/{n[4:]}.mp4'],capture_output=True,text=True).stdout); print('OK' if g==round(b*60)-round(a*60) else 'WRONG LENGTH',n[4:],g,os.path.getsize(f'{EP}/web/{n[4:]}.mp4')>>10,'KiB',f'{time.time()-T:.0f}s',flush=True)
     elif c=='clean': call('DELETE',f"/run/{st['run']}"); call('DELETE',f"/bundle/{st['bundle']}")
