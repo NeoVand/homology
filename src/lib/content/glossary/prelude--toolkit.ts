@@ -20,11 +20,28 @@ export const entries: GlossaryEntry[] = [
 		see: ['number-line']
 	},
 	{
+		key: 'distributive-law',
+		term: 'Distributive law',
+		def: '\\(a(b+c) = ab+ac\\): a factor in front of a bracket goes to everyone inside it. Used twice, it opens two brackets, \\((a+b)(c+d) = ac+ad+bc+bd\\). Read from right to left, it takes a common factor out.',
+		chapter,
+		anchor: 'brackets',
+		see: ['completing-the-square']
+	},
+	{
 		key: 'equation',
 		term: 'Equation, inequality',
 		def: 'An equation says that two things are equal, an inequality (with \\(<\\) or \\(\\le\\)) that one is less than the other. Whatever you do to one side of an equation you must do to the other. An inequality turns its sign when both sides are multiplied by a *negative* number.',
 		chapter,
-		anchor: 'equations'
+		anchor: 'equations',
+		see: ['completing-the-square']
+	},
+	{
+		key: 'completing-the-square',
+		term: 'Completing the square',
+		def: 'A way to solve an equation with \\(x^2\\) and \\(x\\) in it. Seen as areas, \\(x^2+2bx\\) is a square with side \\(x+b\\) in which one corner is missing. Add the corner, \\(b^2\\), to both sides, and \\(x\\) stands in one place only: \\((x+b)^2\\).',
+		chapter,
+		anchor: 'completing-the-square',
+		see: ['equation', 'square-root', 'distributive-law']
 	},
 	{
 		key: 'power',

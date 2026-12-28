@@ -299,7 +299,8 @@ Use exactly these words, in chapters, figures and glossary alike:
 | Venn diagram; arrow diagram | نمودار ون؛ نمودار پیکانی |
 | graph of a function | نمودار تابع |
 | interval; unit interval | بازه؛ بازهٔ واحد |
-| distributive law; De Morgan | قانون پخشی؛ دمورگان |
+| distributive law; De Morgan | قانون پخشی (در ۰.۲ یک بار هم «توزیع‌پذیری»)؛ دمورگان |
+| completing the square | کامل کردنِ مربع (در ۰.۲ یک بار هم «روشِ مربع کامل») |
 | hypothesis, conclusion; statement | فرض، حکم؛ گزاره |
 | truth table; vacuously true; inclusive or | جدول ارزش؛ درست به انتفای مقدم؛ «یا»ی غیرانحصاری |
 | proof by contradiction; double inclusion | برهان خلف؛ شمول دوطرفه |

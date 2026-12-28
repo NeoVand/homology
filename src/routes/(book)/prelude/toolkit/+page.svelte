@@ -223,8 +223,9 @@
 \[ a(b+c) = ab + ac . \]
 
 <p>
-	The factor in front goes to <em>everyone</em> inside the bracket. Read from right to left, the same line lets us take a common factor
-	out: \(6x+9 = 3(2x+3)\). A minus sign in front of a bracket is the factor \(-1\), so it too goes to everyone, and
+	The factor in front goes to <em>everyone</em> inside the bracket. This is called the <dfn>distributive law</dfn>, because the factor is
+	handed out, or distributed, over the sum. Read from right to left, the same line lets us take a common factor out:
+	\(6x+9 = 3(2x+3)\). A minus sign in front of a bracket is the factor \(-1\), so it too goes to everyone, and
 	turns every sign inside: \(-(a-b) = -a+b\), which is \(b-a\).
 </p>
 
@@ -241,7 +242,7 @@
 	{/snippet}
 </Figure>
 
-<p>So everyone in the first bracket meets everyone in the second:</p>
+<p>So everyone in the first bracket meets everyone in the second. It is the distributive law, used twice:</p>
 
 \[ (a+b)(c+d) = ac + ad + bc + bd . \]
 
@@ -318,6 +319,29 @@
 	number to both sides, and you may multiply both sides by the same <em>positive</em> number. But a negative factor turns the line
 	round, as we saw, and then left and right change places. From \(2\lt3\) we get \(-2 > -3\). So: when you multiply or divide an
 	inequality by a negative number, turn the sign as well.
+</p>
+
+<h3 id="completing-the-square">Completing the square</h3>
+
+<p>
+	Sometimes the riddle also contains the square of the secret number: \(x^2+10x = 39\). Taking the same away from both sides does not
+	help here. The letter stands in two places, and we cannot get it alone. So think of areas, as we did with the brackets. \(x^2\) is a
+	square with side \(x\), and \(10x\) is a strip, \(10\) long and \(x\) wide. Cut the strip into two halves and lay them along two sides of
+	the square. That is almost a larger square, with side \(x+5\). Only one corner is missing, and it measures \(5\) by \(5\). Add \(25\) to
+	both sides, and the corner is filled:
+</p>
+
+\[ (x+5)^2 = x^2+10x+25 = 39+25 = 64 . \]
+
+<p>
+	This is called <dfn>completing the square</dfn>. Now the letter stands in one place only, and the rest is easy. The square of \(8\) is
+	\(64\), so \(x+5 = 8\) and \(x = 3\). But minus times minus is plus, so the square of \(-8\) is \(64\) as well, and \(x+5 = -8\) gives
+	\(x = -13\). Check them both: \(9+30 = 39\), and \(169-130 = 39\). This equation has two answers.
+</p>
+
+<p>
+	It works with any number in place of \(10\). Halve it, and the square of that half is the corner you need:
+	\(x^2+2bx+b^2 = (x+b)^2\). You have met this line before. It is the first of the three under “Brackets”, read from right to left.
 </p>
 
 <History title="A word from Baghdad, a poet from Nishapur" people="al-khwarizmi,khayyam">
@@ -1173,7 +1197,7 @@
 		</li>
 		<li>
 			A letter is a number nobody has looked at. \((a+b)(c+d) = ac+ad+bc+bd\), and so \((a+b)^2 = a^2+2ab+b^2\) and
-			\((a-b)(a+b) = a^2-b^2\). In an equation, do the same to both sides.
+			\((a-b)(a+b) = a^2-b^2\). In an equation, do the same to both sides. If it contains \(x^2\) as well as \(x\), complete the square.
 		</li>
 		<li>
 			\(a^ma^n = a^{m+n}\), \(a^0 = 1\), \(a^{-n} = \frac1{a^n}\). \((-1)^n\) is a switch between plus and minus. Squares are never negative, and \(\sqrt a\)
