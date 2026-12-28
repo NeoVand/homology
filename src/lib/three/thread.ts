@@ -133,7 +133,7 @@ export class Thread {
 			uWidth: { value: o.width ?? 1.3 },
 			uTime: { value: 0 }, // (Scene3D lets it run while the scene moves)
 			uTo: { value: 1 },
-			uFrom: { value: 0 },
+			uFrom: { value: o.closed ? -1 : 0 },
 			uStrength: { value: 1 },
 			uPhase: { value: o.phase ?? 0 },
 			uSpeed: { value: calm() ? 0 : (o.speed ?? 0.16) },
@@ -190,7 +190,8 @@ export class Thread {
 	/** How much of it is drawn (up to `to`, from `from` on), and how strong it is. */
 	at(to = 1, strength = 1, from = 0) {
 		this.u.uTo.value = to;
-		this.u.uFrom.value = from;
+		// (a thread that has come round has no beginning either)
+		this.u.uFrom.value = this.u.uClosed.value && to >= 1 && from <= 0 ? -1 : from;
 		this.u.uStrength.value = strength;
 		this.mesh.visible = strength > 0.002 && to > 0.0005 && from < 0.9995;
 	}

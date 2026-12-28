@@ -393,9 +393,10 @@ export class Stone extends THREE.Group {
 		this.halo.renderOrder = 1.4;
 		this.add(this.glass, this.halo);
 	}
-	set(k: number, lit = 0) {
+	/** How much of it is there, and how brightly it shines; a stone that carries a name should only glow (`gleam` below 1). */
+	set(k: number, lit = 0, gleam = 1) {
 		setGlassFade(this.glass, k);
-		this.u.uBrightness.value = theme.day ? 1 - 0.25 * lit : 1 + 0.75 * lit;
+		this.u.uBrightness.value = theme.day ? 1 - 0.25 * lit : 1 + 0.75 * lit * gleam;
 		if (theme.day) {
 			this.u.uTint.value.copy(washColor('gold').convertLinearToSRGB());
 			this.u.uTintMix.value = 0.85 * lit;

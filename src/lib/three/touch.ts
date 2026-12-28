@@ -166,6 +166,39 @@ export function frame({ camera }: SceneContext, v: View) {
 	camera.updateProjectionMatrix();
 }
 
+/**
+ * Put the camera as near as it can go with all of these points still in the picture, seen from the side `side` and
+ * from `up` above (in degrees). The margins, in pixels, are for what stands round the points: names, haloes.
+ */
+export function fit({ camera, container }: SceneContext, points: THREE.Vector3[], o: { up?: number; side?: number; left?: number; right?: number; top?: number; bottom?: number } = {}) {
+	const [a, b] = [((o.up ?? 0) * Math.PI) / 180, ((o.side ?? 0) * Math.PI) / 180];
+	const [sa, ca, sb, cb] = [Math.sin(a), Math.cos(a), Math.sin(b), Math.cos(b)];
+	const half = Math.tan((camera.fov * Math.PI) / 360);
+	const [W, H] = [Math.max(1, container.clientWidth), Math.max(1, container.clientHeight)];
+	const room = (pad: number, size: number, k: number) => k * Math.max(0.2, 1 - (2 * pad) / size);
+	const [x0, x1] = [room(o.left ?? 12, W, half * camera.aspect), room(o.right ?? 12, W, half * camera.aspect)];
+	const [y0, y1] = [room(o.bottom ?? 12, H, half), room(o.top ?? 12, H, half)];
+	let [l, r, d, u, front] = [Infinity, -Infinity, Infinity, -Infinity, -Infinity];
+	for (const p of points) {
+		// how far it is to the right, how far up, and how far towards the camera
+		const [x, y, z] = [p.x * cb - p.z * sb, p.y * ca - (p.x * sb + p.z * cb) * sa, p.y * sa + (p.x * sb + p.z * cb) * ca];
+		l = Math.min(l, x - x0 * z);
+		r = Math.max(r, x + x1 * z);
+		d = Math.min(d, y - y0 * z);
+		u = Math.max(u, y + y1 * z);
+		front = Math.max(front, z);
+	}
+	const far = Math.max((r - l) / (x0 + x1), (u - d) / (y0 + y1), front + 0.5);
+	const [X, Y] = [(l + r + (x0 - x1) * far) / 2, (d + u + (y0 - y1) * far) / 2];
+	const at = new THREE.Vector3(X * cb - Y * sa * sb, Y * ca, -X * sb - Y * sa * cb);
+	camera.position.set(at.x + far * ca * sb, at.y + far * sa, at.z + far * ca * cb);
+	camera.lookAt(at);
+	camera.updateMatrixWorld();
+	[camera.near, camera.far] = [Math.max(0.05, 0.4 * (far - front)), far * 4];
+	camera.updateProjectionMatrix();
+	return far;
+}
+
 /** Turning a thing by dragging anywhere in the picture: `side` and `up` in radians, `up` within its limits. */
 export function turnable(ctx: SceneContext, o: { side?: number; up?: number; low?: number; high?: number; reach?: number; on?: () => boolean }) {
 	const { canvas, invalidate } = ctx;
