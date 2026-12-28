@@ -959,7 +959,8 @@
 </p>
 
 <p>
-	Now send a current through the sheet, measure the voltage across it, and divide the first by the second. This is the <em>Hall
+	Now send a current through the sheet and measure the voltage that appears sideways, between the two edges it runs along. Divide
+	the current by this voltage. This gives the <em>Hall
 	conductance</em> \(\sigma_{xy}\). By the old theory it is proportional to the number \(n\) of electrons on each unit of area, and it grows as
 	the field \(B\) gets weaker: \(\sigma_{xy} = \frac{e\,n}{B}\), a straight line. (Here \(e\) is the charge of an electron.) The real one
 	climbs in steps.

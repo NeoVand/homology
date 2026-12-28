@@ -413,6 +413,12 @@
 		border: 0;
 		background: none;
 	}
+	.sum .one th {
+		color: var(--gold-bright);
+	}
+	.sum .two th {
+		color: var(--teal);
+	}
 	.sum thead th {
 		color: var(--ink-faint);
 	}

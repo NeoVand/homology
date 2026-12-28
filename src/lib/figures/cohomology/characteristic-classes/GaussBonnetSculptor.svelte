@@ -210,7 +210,7 @@
 	controls={{ autoRotate: true, autoRotateSpeed: 0.5 }}
 	label={t(
 		'A kneaded sphere or torus of glass, coloured by its Gaussian curvature: gold where it curves like a ball, teal where it curves like a saddle. The numbers below add the curvature up; the total does not change.',
-		'کره یا چنبره‌ای شیشه‌ای که ورزش می‌دهند و رنگش انحنای گاوسی را نشان می‌دهد: طلایی هر جا که مثل توپ خم شده، فیروزه‌ای هر جا که مثل زین. عددهای پایین انحنا را جمع می‌زنند و جمعِ کل عوض نمی‌شود.'
+		'کره یا چنبره‌ای شیشه‌ای که ورز می‌دهند و رنگش انحنای گاوسی را نشان می‌دهد: طلایی هر جا که مثل توپ خم شده، فیروزه‌ای هر جا که مثل زین. عددهای پایین انحنا را جمع می‌زنند و جمعِ کل عوض نمی‌شود.'
 	)}
 />
 

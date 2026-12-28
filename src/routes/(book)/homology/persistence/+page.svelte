@@ -1046,8 +1046,8 @@
 	{#snippet caption()}
 		Two clouds that turn in four and in ten dimensions, with their eight longest bars in each dimension of homology. Points at distance at
 		most \(2r\) are joined. (Only the links that appear up to \(r = 0.21\) are drawn, because the later ones would cover everything.) In four
-		dimensions the Betti numbers settle at \(1, 2, 1\), as for a torus, and over \(\Z/3\) they are the same, so it is not a Klein bottle. In
-		ten dimensions they settle at \(1, 1, 0\), as for a circle. The last switch turns each cloud until your eye can check it. The colours are
+		dimensions the Betti numbers stay at \(1, 2, 1\) for a long time, as for a torus, and over \(\Z/3\) it is the same, so this is not a Klein
+		bottle. In ten dimensions they stay at \(1, 1, 0\), as for a circle. (Once \(r\) is large enough, everything is filled in, and one piece is left.) The last switch turns each cloud until your eye can check it. The colours are
 		only there to help you follow the points.
 	{/snippet}
 </Figure>
