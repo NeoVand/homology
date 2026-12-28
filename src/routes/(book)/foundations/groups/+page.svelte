@@ -905,6 +905,7 @@
 	a common multiple of \(k\) and <span class="nw">\(n\),</span> and the
 	smallest such is <span class="nw">\(nk / \gcd(n,k)\),</span> reached after \(n/\gcd(n,k)\) steps. The proof comes at the end of this section, as soon as we have <a href="#lem-gcd">the right tool</a> <Cite k="judson2025" loc="Thm 4.1.13" />.) In particular, \(k\) generates all of
 	\(\Z/n\) exactly when <span class="nw">\(\gcd(n, k) = 1\).</span> On a 12-hour clock the generators are <span class="nw">\(1, 5, 7, 11\).</span>
+	You have drawn such walks before: they are the <Ref to="prelude/toolkit" hash="walks-on-a-ring">stars on a ring</Ref>, and some of the stars left places out.
 </p>
 
 <Figure num="1.3.5" title="Walking around a clock" hint="Tap a dot to choose k · change n">
@@ -1297,7 +1298,7 @@
 		<span class="nw">\((\Z/5 \setminus \{0\}, \times) \cong \Z/4\):</span> the powers of \(2\) on a 5-hour clock
 		are <span class="nw">\(2^0 = 1\),</span> <span class="nw">\(2^1 = 2\),</span>
 		<span class="nw">\(2^2 = 4\),</span> <span class="nw">\(2^3 = 8 = 3\),</span> and \(2^4 = 16 = 1\) brings you home. Since <Ref to="prelude/toolkit" hash="powers">\(2^{a+b} = 2^a \cdot 2^b\)</Ref>, the renaming \(k \mapsto 2^k\) turns clock <em>addition</em> mod 4 into clock
-		<em>multiplication</em> mod 5.
+		<em>multiplication</em> mod 5. (On a ring with seven places the powers of \(2\) went round in a ring of three, <Ref to="prelude/toolkit" hash="calculating-with-remainders" />.)
 	</li>
 	<li>
 		<span class="nw">\(\Z \cong 2\Z\),</span> by <span class="nw">\(x \mapsto 2x\).</span> An infinite group can
