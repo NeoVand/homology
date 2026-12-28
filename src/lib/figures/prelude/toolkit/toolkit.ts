@@ -69,7 +69,7 @@ export function fourTriangles(a: number, b: number, t: number): P[][] {
 	];
 }
 
-/** One side of a balance: bags of unknown weight x, and pebbles of weight 1. */
+/** One side of a balance: boxes of unknown weight x, and pebbles of weight 1. */
 export interface Pan {
 	x: number;
 	c: number;
@@ -77,8 +77,8 @@ export interface Pan {
 
 /** A side of an equation in TeX: 3x + 2 */
 export function panTex({ x, c }: Pan): string {
-	const bags = x === 0 ? '' : x === 1 ? 'x' : `${x}x`;
-	return bags && c ? `${bags} + ${c}` : bags || String(c);
+	const boxes = x === 0 ? '' : x === 1 ? 'x' : `${x}x`;
+	return boxes && c ? `${boxes} + ${c}` : boxes || String(c);
 }
 
 /** Into how many equal shares both pans can be divided at once (1: not at all). */

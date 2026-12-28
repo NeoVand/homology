@@ -14,6 +14,16 @@ export const works: Work[] = [
 		kind: 'book'
 	},
 	{
+		key: 'tabari28',
+		authors: ['Muhammad ibn Jarir al-Tabari'],
+		label: 'al-Tabari, tr. McAuliffe',
+		year: 1995,
+		title: 'The History of al-Tabari, volume 28: ʿAbbasid Authority Affirmed',
+		venue: 'translated by Jane Dammen McAuliffe, State University of New York Press, Albany',
+		url: 'https://archive.org/details/tabarivolume28',
+		kind: 'book'
+	},
+	{
 		key: 'kasir1931',
 		authors: ['Omar Khayyam'],
 		label: 'Khayyam, tr. Kasir',

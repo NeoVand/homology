@@ -38,3 +38,46 @@ export function key(t: number, path: [number, number][]): number {
 	const s3 = s2 * s;
 	return (2 * s3 - 3 * s2 + 1) * path[i][1] + (s3 - 2 * s2 + s) * h * m[i] + (3 * s2 - 2 * s3) * path[i + 1][1] + (s3 - s2) * h * m[i + 1];
 }
+
+/**
+ * Something that follows where it is wanted: it sets off softly, arrives softly and never swings past. `quick` says
+ * how soon (about 5 / quick seconds until it is there).
+ */
+export class Follow {
+	v = 0;
+	constructor(
+		public x = 0,
+		public quick = 7
+	) {}
+	/** One step towards the goal; true while it is on its way. With `still` (reduced motion) it is there at once. */
+	step(goal: number, dt: number, still = false): boolean {
+		if (this.x === goal && this.v === 0) return false;
+		if (still) {
+			[this.x, this.v] = [goal, 0];
+			return true;
+		}
+		const q = this.quick;
+		// a critically damped spring, solved exactly, so that a slow frame cannot make it jump
+		const [d, e] = [this.x - goal, Math.exp(-q * dt)];
+		const c = this.v + q * d;
+		this.x = goal + (d + c * dt) * e;
+		this.v = (this.v - q * c * dt) * e;
+		if (Math.abs(this.x - goal) < 2e-4 && Math.abs(this.v) < 2e-3) [this.x, this.v] = [goal, 0];
+		return true;
+	}
+	/** Be there now. */
+	put(x: number) {
+		[this.x, this.v] = [x, 0];
+		return this;
+	}
+}
+
+/** A clock that runs from where it is to a goal at a steady speed (use it with seg, win and key). */
+export class Clock {
+	constructor(public t = 0) {}
+	step(goal: number, dt: number, still = false): boolean {
+		if (this.t === goal) return false;
+		this.t = still ? goal : this.t < goal ? Math.min(goal, this.t + dt) : Math.max(goal, this.t - dt);
+		return true;
+	}
+}

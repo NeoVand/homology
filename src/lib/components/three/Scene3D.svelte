@@ -572,6 +572,32 @@
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
 	}
+	/* what can be taken hold of in the picture: an invisible button over it (see $lib/three/touch) */
+	.scene3d > :global(.touch3d) {
+		position: absolute;
+		left: 0;
+		top: 0;
+		z-index: 2;
+		padding: 0;
+		border: 0;
+		border-radius: 10px;
+		background: none;
+		cursor: pointer;
+		outline: none;
+		-webkit-tap-highlight-color: transparent;
+	}
+	.scene3d > :global(.touch3d.round) {
+		border-radius: 50%;
+	}
+	.scene3d > :global(.touch3d.drag) {
+		cursor: grab;
+	}
+	.scene3d > :global(.touch3d.drag:active) {
+		cursor: grabbing;
+	}
+	.scene3d > :global(.touch3d:focus-visible) {
+		box-shadow: 0 0 0 2px var(--gold-bright);
+	}
 	.fallback {
 		position: absolute;
 		inset: 0;

@@ -19,6 +19,9 @@
 	import ThinkOfANumber from '$lib/figures/prelude/toolkit/ThinkOfANumber.svelte';
 	import BracketTiles from '$lib/figures/prelude/toolkit/BracketTiles.svelte';
 	import Balance from '$lib/figures/prelude/toolkit/Balance.svelte';
+	import CompleteSquare from '$lib/figures/prelude/toolkit/CompleteSquare.svelte';
+	import RoundCity from '$lib/figures/prelude/toolkit/RoundCity.svelte';
+	import OneSentence from '$lib/figures/prelude/toolkit/OneSentence.svelte';
 	import PowerLadder from '$lib/figures/prelude/toolkit/PowerLadder.svelte';
 	import EuclidSquares from '$lib/figures/prelude/toolkit/EuclidSquares.svelte';
 	import Handshakes from '$lib/figures/prelude/toolkit/Handshakes.svelte';
@@ -190,14 +193,14 @@
 <Figure title="Think of a number" hint="Go through the steps · then change your number and try again" num="0.2.3">
 	<ThinkOfANumber />
 	{#snippet caption()}
-		Whatever you started with, you end at \(1\). The top row shows why. Your number is a bag that nobody has looked into, and every
-		step treats the bag in the same way, whatever is inside.
+		Whatever you started with, you end at \(1\). The top row shows why. Your number is a closed box that nobody has looked into, and every
+		step treats the box in the same way, whatever is inside.
 	{/snippet}
 </Figure>
 
 <p>
-	That is all a letter is: a bag with a number in it that nobody has looked into. We call it \(n\), and then “add \(3\)” gives
-	\(n+3\), and “double the result” gives \(2(n+3)\), which is two bags and six pebbles, \(2n+6\). To try the trick on a thousand numbers you would need a thousand checks. With one letter you have done them all.
+	That is all a letter is: a closed box with a number in it that nobody has looked into. We call it \(n\), and then “add \(3\)” gives
+	\(n+3\), and “double the result” gives \(2(n+3)\), which is two boxes and six pebbles, \(2n+6\). To try the trick on a thousand numbers you would need a thousand checks. With one letter you have done them all.
 </p>
 
 <p id="reading-letters">
@@ -275,15 +278,15 @@
 
 <p>
 	An <dfn>equation</dfn> says that two things are equal. When there is a letter in it, it can be a riddle: for which number is this
-	true? Take \(3x+2 = x+8\). Three bags and two pebbles weigh as much as one bag and eight pebbles, and all bags are alike. How
-	many pebbles are in a bag?
+	true? Take \(3x+2 = x+8\). Three boxes and two pebbles weigh as much as one box and eight pebbles, and all boxes are alike.
+	How many pebbles are in a box?
 </p>
 
-<Figure title="An equation is a balance" hint="Tap a bag or a pebble to take it off · keep the beam level" num="0.2.5">
+<Figure title="An equation is a balance" hint="Tap a box or a pebble to take it off · keep the beam level" num="0.2.5">
 	<Balance />
 	{#snippet caption()}
 		Take something off one side only, and the beam tips. Do the same to both sides, and it stays level: the equation has changed, but the
-		weight of the bag has not. When one bag is alone on its side, the riddle is solved.
+		weight of the box has not. When one box is alone on its side, the riddle is solved.
 	{/snippet}
 </Figure>
 
@@ -339,6 +342,15 @@
 	\(x = -13\). Check them both: \(9+30 = 39\), and \(169-130 = 39\). This equation has two answers.
 </p>
 
+<Figure title="One corner is missing" hint="Cut the strip · drag the tiles into place · then look for the second answer" num="0.2.6">
+	<CompleteSquare />
+	{#snippet caption()}
+		The tiles are true to scale. Laid along two sides, the strip almost makes a larger square; the corner that is missing is added to
+		both sides of the equation. A tile cannot have a negative side. So for the second answer go to the line, where a mirror stands at
+		\(0\).
+	{/snippet}
+</Figure>
+
 <p>
 	It works with any number in place of \(10\). Halve it, and the square of that half is the corner you need:
 	\(x^2+2bx+b^2 = (x+b)^2\). You have met this line before. It is the first of the three under “Brackets”, read from right to left.
@@ -346,11 +358,23 @@
 
 <History title="A word from Baghdad, a poet from Nishapur" people="al-khwarizmi,khayyam">
 	<p>
-		In the early ninth century Muhammad ibn Musa al-Khwarizmi worked at the House of Wisdom in Baghdad. His name points to Khwarazm,
-		south of the Aral Sea. He wrote a book on solving equations, and one of the two moves in its title is <em>al-jabr</em>,
-		“completion”: when something is subtracted on one side, restore it on both. That is a move on our balance, and it is where the word
-		<em>algebra</em> comes from. The word <em>algorithm</em> comes from his own name. There is not one symbol in the book. The unknown,
-		its square and even the steps are all written out in words <Cite k="rosen1831" />.
+		In the early ninth century Muhammad ibn Musa al-Khwarizmi worked at the House of Wisdom in Baghdad. The city was some sixty years old
+		and round. When the caliph al-Mansur decided to build it, al-Tabari tells, he had its outline drawn on the ground with ashes, and
+		walked through the gates that were not there yet. Then he had cotton seeds and oil laid along the lines, lit them, and saw his whole
+		city burning on the plain <Cite k="tabari28" />.
+	</p>
+	<RoundCity>The round city of Baghdad, founded in 762. Nothing of it is standing; it is known from descriptions.</RoundCity>
+	<p>
+		Al-Khwarizmi’s name points to Khwarazm, south of the Aral Sea. He wrote a book on solving equations, and one of the two moves in its
+		title is <em>al-jabr</em>, “completion”: when something is subtracted on one side, restore it on both. That is a move on our balance,
+		and it is where the word <em>algebra</em> comes from. The word <em>algorithm</em> comes from his own name. There is not one symbol in
+		the book. Our riddle \(x^2+10x = 39\) is his, and in his book it is a sentence <Cite k="rosen1831" />.
+	</p>
+	<OneSentence />
+	<p>
+		His <em>root</em> is the side of the square, our \(x\), and a dirhem is a silver coin. He explains the answer with a drawing too: a square,
+		two strips along two of its sides, and in the corner a square of five by five that is still missing. He finds \(3\) and stops there. Of
+		\(-13\) he says nothing.
 	</p>
 	<p>
 		Omar Khayyam, born in Nishapur in 1048, is loved the world over for his poems. He also wrote an algebra, in which he sorted all the
@@ -380,7 +404,7 @@
 	us to stop there.
 </p>
 
-<Figure title="The ladder of powers" hint="Choose a base · step the exponent down past 0" num="0.2.6">
+<Figure title="The ladder of powers" hint="Choose a base · step the exponent down past 0" num="0.2.7">
 	<PowerLadder />
 	{#snippet caption()}
 		One step to the right multiplies by the base, one step to the left divides by it. So the exponent \(0\) must give \(1\), and the
@@ -486,7 +510,7 @@
 	idea more than two thousand years ago, and it can be done with paper and scissors.
 </p>
 
-<Figure title="Cutting off squares" hint="Change the two sides · cut again and again" num="0.2.7">
+<Figure title="Cutting off squares" hint="Change the two sides · cut again and again" num="0.2.8">
 	<EuclidSquares />
 	{#snippet caption()}
 		From a rectangle of paper cut off the largest square that fits, then again from what is left, and so on until nothing is left over.
@@ -526,7 +550,7 @@
 	Now for a party. Everybody shakes hands with everybody else, once. If \(7\) people are there, how many handshakes is that?
 </p>
 
-<Figure title="Handshakes" hint="Invite more guests · watch who is counted twice" num="0.2.8">
+<Figure title="Handshakes" hint="Invite more guests · watch who is counted twice" num="0.2.9">
 	<Handshakes />
 	{#snippet caption()}
 		Each of the \(n\) guests shakes \(n-1\) hands. That makes \(n(n-1)\), but every handshake has been counted twice, once by each of
@@ -569,7 +593,7 @@
 	have written.
 </p>
 
-<Figure title="Reading a sum" hint="Choose what is added · let the counter run" num="0.2.9">
+<Figure title="Reading a sum" hint="Choose what is added · let the counter run" num="0.2.10">
 	<SigmaReader />
 	{#snippet caption()}
 		One bar for each value of the counter. The last of the sums swings from side to side, because its sign is \((-1)^k\): this is
@@ -606,7 +630,7 @@
 	crossing \((0,0)\) is the <dfn>origin</dfn>. Negative numbers mean left and down.
 </p>
 
-<Figure title="Across, then up" hint="Drag the point · then switch and find an address yourself" num="0.2.10">
+<Figure title="Across, then up" hint="Drag the point · then switch and find an address yourself" num="0.2.11">
 	<PlaneGame />
 	{#snippet caption()}
 		Every point has one address, and every address belongs to one point. The order matters: \((3,2)\) and \((2,3)\) are two
@@ -649,7 +673,7 @@
 	\(1+1\) is only \(2\). Ask enough points, and those that said yes begin to draw something.
 </p>
 
-<Figure title="A question to every point" hint="Drag the point and try many places · then draw the shape" num="0.2.11">
+<Figure title="A question to every point" hint="Drag the point and try many places · then draw the shape" num="0.2.12">
 	<PointTest />
 	{#snippet caption()}
 		Gold: the two sides agree. The other two colours: the left side is too small, or too large. The points that pass the test
@@ -687,7 +711,7 @@
 	the shape of the equation \(y = f(x)\).
 </p>
 
-<Figure title="Four rules and their graphs" hint="Choose a rule · drag x · tilt and lift the line" num="0.2.12">
+<Figure title="Four rules and their graphs" hint="Choose a rule · drag x · tilt and lift the line" num="0.2.13">
 	<GraphLab />
 	{#snippet caption()}
 		Start at \(x\) on the level axis, go up to the curve, then across: there stands \(f(x)\). For the straight line the little stair
@@ -718,7 +742,7 @@
 	way you did at first, how much have you turned altogether?
 </p>
 
-<Figure title="Once round a triangle" hint="Drag a corner · then send the walker round" num="0.2.13">
+<Figure title="Once round a triangle" hint="Drag a corner · then send the walker round" num="0.2.14">
 	<TriangleWalk />
 	{#snippet caption()}
 		Whatever the triangle, the three turns make one whole turn, \(360^\circ\). The turn at a corner and the angle inside it make
@@ -764,7 +788,7 @@
 	</p>
 </Theorem>
 
-<Figure title="The same frame, the same triangles" hint="Push the triangles together · change their sides" num="0.2.14">
+<Figure title="The same frame, the same triangles" hint="Push the triangles together · change their sides" num="0.2.15">
 	<PythagorasProof />
 	{#snippet caption()}
 		Four copies of one triangle in a square frame of side \(a+b\). First they leave a tilted square free, with area \(c^2\). Slid
@@ -823,7 +847,7 @@
 	theorem twice.
 </p>
 
-<Figure title="Pythagoras twice" hint="Drag to look round · move the point with the sliders" num="0.2.15">
+<Figure title="Pythagoras twice" hint="Drag to look round · move the point with the sliders" num="0.2.16">
 	<BoxDiagonal />
 	{#snippet caption()}
 		First along the floor: \(\sqrt{x^2+y^2}\). This way and the height \(z\) meet at a right angle, so the theorem works
@@ -884,7 +908,7 @@
 	<dfn>unit circle</dfn>, it is \(2\pi\approx6.28\).
 </p>
 
-<Figure title="An angle is a length" hint="Roll the wheel" num="0.2.16">
+<Figure title="An angle is a length" hint="Roll the wheel" num="0.2.17">
 	<WheelUnroll />
 	{#snippet caption()}
 		A wheel of radius \(1\) lays its rim down on the ground. The length it has laid down measures how far it has turned. Once it has laid down
@@ -922,7 +946,7 @@
 
 \[ (\cos\theta,\ \sin\theta) . \]
 
-<Figure title="A walk round the circle" hint="Drag the point round · watch its shadows and the wave" num="0.2.17">
+<Figure title="A walk round the circle" hint="Drag the point round · watch its shadows and the wave" num="0.2.18">
 	<CircleWalk />
 	{#snippet caption()}
 		The cosine is the shadow on the level axis, the sine the shadow on the upright one. Unroll the walk to the right, and the height
@@ -1010,7 +1034,7 @@
 	</p>
 </KeyIdea>
 
-<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.2.18">
+<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.2.19">
 	<FourSigns />
 	{#snippet caption()}
 		The four kinds of arithmetic, in glass. Their eight strokes, bent and joined end to end, make a ring. Mathematicians call this
