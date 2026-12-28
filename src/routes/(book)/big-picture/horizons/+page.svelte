@@ -25,6 +25,7 @@
 	import HopfFibration from '$lib/figures/big-picture/horizons/HopfFibration.svelte';
 	import RoomToPass from '$lib/figures/big-picture/horizons/RoomToPass.svelte';
 	import SubjectMap from '$lib/figures/big-picture/horizons/SubjectMap.svelte';
+	import HallCrystal from '$lib/figures/big-picture/horizons/HallCrystal.svelte';
 
 	const pure = [
 		{
@@ -949,6 +950,35 @@
 		a census: every field here has neighbours that did not fit.
 	{/snippet}
 </Figure>
+
+<p>
+	Go up to one of these stars, the topological phases of matter. Take a very thin and very cold sheet of electrons, and put it in a
+	strong magnetic field. The field pushes every moving electron sideways, so its way bends into a circle, and in the middle of the
+	sheet it gets nowhere. At the rim there is no room for the circle. The electron runs into the rim, starts another arc, runs
+	into it again, and so it skips along the edge. All of them skip the same way round, and the sheet has a current round its edge.
+</p>
+
+<p>
+	Now send a current through the sheet, measure the voltage across it, and divide the first by the second. This is the <em>Hall
+	conductance</em> \(\sigma_{xy}\). By the old theory it is proportional to the number \(n\) of electrons on each unit of area, and it grows as
+	the field \(B\) gets weaker: \(\sigma_{xy} = \frac{e\,n}{B}\), a straight line. The real one climbs in steps.
+</p>
+
+<Figure num="5.3.8" title="The staircase in a crystal" hint="Weaken the field · drag to rotate">
+	<HallCrystal />
+	{#snippet caption()}
+		A sheet of crystal in a magnetic field (teal). Inside, the electrons go round in circles (violet). At the rim they skip along
+		(gold). When the field gets weaker the circles grow, and beside them the Hall conductance goes up. It is flat at every whole
+		multiple of \(\frac{e^2}{h}\), and climbs steeply from one to the next. The dotted line is the old formula. The picture is a sketch and not a
+		measurement, but the heights of the steps are the real ones.
+	{/snippet}
+</Figure>
+
+<p>
+	Why whole numbers? They count something that cannot change a little. For a crystal the number is a total curvature, over the torus of all the
+	momenta its electrons can have, and Figure 4.8.11 lets you add up one like it. The rim knows the number too. In the model crystal
+	of that figure, a sheet whose number is \(\nu\) has \(|\nu|\) one-way lanes along each edge <Cite k="qi-wu-zhang2006" />.
+</p>
 
 <h2 id="explorations">Explorations</h2>
 

@@ -23,6 +23,8 @@ export interface LineOptions {
 	facing?: boolean;
 	/** a glow: strongest along the middle, and nothing at its edges */
 	soft?: boolean;
+	/** pieces of different strength, such as a trail that dies away: say how strong each one is with strength() */
+	fading?: boolean;
 }
 
 function patch(source: string, find: string, put: string): string {
@@ -38,6 +40,7 @@ export class Lines {
 	private at: THREE.InterleavedBuffer;
 	private nA?: THREE.InstancedBufferAttribute;
 	private nB?: THREE.InstancedBufferAttribute;
+	private ab?: THREE.InstancedBufferAttribute;
 
 	constructor(
 		public n: number,
@@ -79,6 +82,17 @@ export class Lines {
 			strength = 'opacity * smoothstep( 0.03, 0.2, vFace )';
 			this.mat.fragmentShader = patch(this.mat.fragmentShader, 'void main() {', 'varying float vFace;\nvoid main() {');
 		}
+		if (o.fading) {
+			this.ab = new THREE.InstancedBufferAttribute(new Float32Array(2 * n).fill(1), 2);
+			g.setAttribute('strengthAB', this.ab);
+			this.mat.vertexShader = patch(
+				this.mat.vertexShader,
+				'void main() {',
+				'attribute vec2 strengthAB;\nvarying float vStrength;\nvoid main() {\nvStrength = position.y < 0.5 ? strengthAB.x : strengthAB.y;'
+			);
+			this.mat.fragmentShader = patch(this.mat.fragmentShader, 'void main() {', 'varying float vStrength;\nvoid main() {');
+			strength += ' * vStrength';
+		}
 		this.mat.fragmentShader = patch(
 			this.mat.fragmentShader,
 			last,
@@ -109,6 +123,11 @@ export class Lines {
 	hide(i: number) {
 		this.at.array.fill(1e4, 6 * i, 6 * i + 6);
 		this.at.needsUpdate = true;
+	}
+	/** How strong piece i is at either end, from 0 to 1. */
+	strength(i: number, a: number, b: number) {
+		this.ab!.setXY(i, a, b);
+		this.ab!.needsUpdate = true;
 	}
 	/** Which way the surface looks at either end of piece i. */
 	face(i: number, a: THREE.Vector3, b: THREE.Vector3) {
