@@ -24,6 +24,10 @@
 	import RoundCity from '$lib/figures/prelude/toolkit/RoundCity.svelte';
 	import OneSentence from '$lib/figures/prelude/toolkit/OneSentence.svelte';
 	import PowerLadder from '$lib/figures/prelude/toolkit/PowerLadder.svelte';
+	import WoundRound from '$lib/figures/prelude/toolkit/WoundRound.svelte';
+	import WeeksStayWeeks from '$lib/figures/prelude/toolkit/WeeksStayWeeks.svelte';
+	import Primes from '$lib/figures/prelude/toolkit/Primes.svelte';
+	import StarWalk from '$lib/figures/prelude/toolkit/StarWalk.svelte';
 	import EuclidSquares from '$lib/figures/prelude/toolkit/EuclidSquares.svelte';
 	import Handshakes from '$lib/figures/prelude/toolkit/Handshakes.svelte';
 	import SigmaReader from '$lib/figures/prelude/toolkit/SigmaReader.svelte';
@@ -508,24 +512,60 @@
 \[ x = nq + r, \qquad 0\le r\lt n, \]
 
 <p>
-	where \(q\) says how many times \(n\) goes into \(x\) and \(r\) what is left over. It works for negative numbers too, if we insist that the
-	remainder is not negative: \(-7 = 5\cdot(-2)+3\), so \(-7\) leaves the remainder \(3\). You use remainders every day. Forty hours from
-	now, a clock with twenty-four hours will have moved on by \(40 = 24\cdot1+16\) hours, that is, by \(16\).
+	where \(q\) says how many times \(n\) goes into \(x\) and \(r\) what is left over. You use remainders every day. If today is a Tuesday, what
+	day is it in a hundred days? The week is a ring with seven places, and \(100 = 7\cdot14+2\). After fourteen full rounds it is a Tuesday again,
+	and the two steps that are left lead to a Thursday. How many rounds there were makes no difference.
+</p>
+
+<Figure title="A hundred days round a week" hint="Wind up more steps · then look at it from above" num="0.2.9">
+	<WoundRound />
+	{#snippet caption()}
+		A number is wound round a ring, one step for each unit. The full rounds pile up into a tower, and the golden steps on top are the remainder.
+		From above the tower has no height, and the remainder is all that one sees.
+	{/snippet}
+</Figure>
+
+<p>
+	It works for negative numbers too, if we insist that the remainder is not negative. Ten days ago? Go back two whole weeks, which is four days
+	too many, and come four days forward again: \(-10 = 7\cdot(-2)+4\), so it was a Saturday.
 </p>
 
 <p id="congruence">
-	Two numbers that leave the same remainder when we divide them by \(n\) stop at the same place on a clock with \(n\) hours. Carl Friedrich Gauss gave
-	this a sign of its own, an equals sign with a third line. The week is such a clock, with seven days: \(8 \equiv 1 \pmod 7\), read
+	Two numbers that leave the same remainder when we divide them by \(n\) stop at the same place on the ring. Carl Friedrich Gauss gave
+	this a sign of its own, an equals sign with a third line. For the week \(8 \equiv 1 \pmod 7\), read
 	“\(8\) is congruent to \(1\) modulo \(7\)”, because eight days from now it will be the same day of the week as tomorrow. The sign gets
 	its proper definition in <Ref to="foundations/equivalence" hash="def-congruence" />, where numbers like these are made into a new kind of number.
+</p>
+
+<p id="calculating-with-remainders">
+	What is the sign good for? One may go on calculating with the steps that are left and forget the rounds. Nine days are a week and two days,
+	and twice nine days are two weeks and four days. The weeks stay weeks, they never turn into anything else. So from \(9 \equiv 2\) follows
+	\(2\cdot9 \equiv 2\cdot2 \pmod 7\). And now a large number: what day is it in \(2^{100}\) days? No calendar goes that far, for
+	\(2^{100}\) has thirty-one digits.
+</p>
+
+<Figure title="The weeks stay weeks" hint="Wind up the week and double it · then try the powers" num="0.2.10">
+	<WeeksStayWeeks />
+	{#snippet caption()}
+		Whatever is done to the days, a full week stays a full week and may be left out. So the remainders of the powers of a number go round in a ring
+		of their own, a small one, and it is enough to know where on it one stops.
+	{/snippet}
+</Figure>
+
+<p>
+	The remainders of \(1, 2, 4, 8, 16, 32, \dots\) are \(1, 2, 4, 1, 2, 4, \dots\), because \(8 \equiv 1\). After three doublings we are back
+	where we were. A hundred doublings are thirty-three such rounds, and one is left, \(100 = 3\cdot33+1\). So
+	\(2^{100} \equiv 2 \pmod 7\), and it is a Thursday again. We never counted.
 </p>
 
 <p id="even-and-odd">
 	When the remainder is \(0\), we say that \(n\) <dfn>divides</dfn> \(x\), or that \(x\) is a multiple of \(n\). The multiples of
 	\(2\) are the <dfn>even</dfn> numbers, and they are the numbers of the form \(2k\) with \(k\) whole. The others leave remainder \(1\).
-	They are the <dfn>odd</dfn> numbers, of the form \(2k+1\). Even and odd is the shortest arithmetic there is, two answers and no more,
-	and in Part III we shall count holes with it.
+	They are the <dfn>odd</dfn> numbers, of the form \(2k+1\). Theirs is a ring with only two places, the smallest that is of any use. Even and odd
+	is the shortest arithmetic there is, two answers and no more, and in Part III we shall do a good deal of homology with it.
 </p>
+
+<h3 id="taking-apart">Taking a number apart</h3>
 
 <p id="prime-numbers">
 	A <dfn>prime</dfn> is a whole number greater than \(1\) that only \(1\) and itself divide: \(2, 3, 5, 7, 11, 13, \dots\) Every other
@@ -533,14 +573,48 @@
 	\(1\)s as you please.
 </p>
 
+<Figure title="What a number is made of" hint="Tap a tile · then try the number with blocks" num="0.2.11">
+	<Primes />
+	{#snippet caption()}
+		Every number lights up the tiles that divide it, and for a prime only two of them shine. In blocks a prime is one long row and no other rectangle.
+		Sixty blocks make several rectangles, and whichever you begin with, they come apart into two, two, three and five.
+	{/snippet}
+</Figure>
+
+<h3 id="common-divisors">What two numbers have in common</h3>
+
 <p id="gcd">
 	Take two positive whole numbers \(a\) and \(b\). The largest whole number that divides both is their <dfn>greatest common divisor</dfn>, written \(\gcd(a,b)\). For
 	example \(\gcd(12,18) = 6\). If \(\gcd(a,b) = 1\), as for \(8\) and \(15\), the two have no common divisor except \(1\), and we call them
-	<dfn>prime to each other</dfn>, though neither need be a prime itself. How do we find the \(\gcd\) of two large numbers? Euclid had a wonderful
+	<dfn>prime to each other</dfn>, though neither need be a prime itself.
+</p>
+
+<p id="walks-on-a-ring">
+	What a common divisor does can be seen on a ring. Take one with twelve places and walk around it in steps of four. From \(0\) you come to \(4\) and
+	to \(8\), and then you are home again. The other nine places never get a visit. In steps of five you come by every one of them. Try the ring of the week
+	with its seven places: there every step takes you everywhere.
+</p>
+
+<Figure title="Who gets a visit?" hint="Change the ring and the step · watch the star" num="0.2.12">
+	<StarWalk />
+	{#snippet caption()}
+		The walk goes round in steps of one size until it is home. If the greatest common divisor is \(4\), it comes by one place in four.
+		The faint stars are the same walk begun somewhere else.
+	{/snippet}
+</Figure>
+
+<p>
+	The walk comes by every place exactly when the two numbers are prime to each other. Nothing goes into seven but \(1\) and \(7\) itself, and so on a ring with
+	seven places, or with any prime number of them, no step from \(1\) to \(6\) can fail. In <Ref to="foundations/groups" hash="order" /> we take this walk
+	again and prove it.
+</p>
+
+<p id="euclid">
+	How do we find the \(\gcd\) of two large numbers? Euclid had a wonderful
 	idea more than two thousand years ago, and it can be done with paper and scissors.
 </p>
 
-<Figure title="Cutting off squares" hint="Change the two sides · cut again and again" num="0.2.9">
+<Figure title="Cutting off squares" hint="Change the two sides · cut again and again" num="0.2.13">
 	<EuclidSquares />
 	{#snippet caption()}
 		From a rectangle of paper cut off the largest square that fits, then again from what is left, and so on until nothing is left over.
@@ -580,7 +654,7 @@
 	Now for a party. Everybody shakes hands with everybody else, once. If \(7\) people are there, how many handshakes is that?
 </p>
 
-<Figure title="Handshakes" hint="Invite more guests · watch who is counted twice" num="0.2.10">
+<Figure title="Handshakes" hint="Invite more guests · watch who is counted twice" num="0.2.14">
 	<Handshakes />
 	{#snippet caption()}
 		Each of the \(n\) guests shakes \(n-1\) hands. That makes \(n(n-1)\), but every handshake has been counted twice, once by each of
@@ -629,7 +703,7 @@
 	have written.
 </p>
 
-<Figure title="Reading a sum" hint="Choose what is added · let the counter run" num="0.2.11">
+<Figure title="Reading a sum" hint="Choose what is added · let the counter run" num="0.2.15">
 	<SigmaReader />
 	{#snippet caption()}
 		One bar for each value of the counter. The last of the sums swings from side to side, because its sign is \((-1)^k\): this is
@@ -666,7 +740,7 @@
 	crossing \((0,0)\) is the <dfn>origin</dfn>. Negative numbers mean left and down.
 </p>
 
-<Figure title="Across, then up" hint="Drag the point · then switch and find an address yourself" num="0.2.12">
+<Figure title="Across, then up" hint="Drag the point · then switch and find an address yourself" num="0.2.16">
 	<PlaneGame />
 	{#snippet caption()}
 		Every point has one address, and every address belongs to one point. The order matters: \((3,2)\) and \((2,3)\) are two
@@ -709,7 +783,7 @@
 	\(1+1\) is only \(2\). Ask enough points, and those that said yes begin to draw something.
 </p>
 
-<Figure title="A question to every point" hint="Drag the point and try many places · then draw the shape" num="0.2.13">
+<Figure title="A question to every point" hint="Drag the point and try many places · then draw the shape" num="0.2.17">
 	<PointTest />
 	{#snippet caption()}
 		Gold: the two sides agree. The other two colours: the left side is too small, or too large. The points that pass the test
@@ -747,7 +821,7 @@
 	the shape of the equation \(y = f(x)\).
 </p>
 
-<Figure title="Four rules and their graphs" hint="Choose a rule · drag x · tilt and lift the line" num="0.2.14">
+<Figure title="Four rules and their graphs" hint="Choose a rule · drag x · tilt and lift the line" num="0.2.18">
 	<GraphLab />
 	{#snippet caption()}
 		Start at \(x\) on the level axis, go up to the curve, then across: there stands \(f(x)\). For the straight line the little stair
@@ -767,7 +841,7 @@
 
 <p>
 	An <dfn>angle</dfn> is a turn. Turn right round once, until you face the way you did at the start, and you have turned by \(360\)
-	degrees, \(360^\circ\). (Why \(360\)? The astronomers of Babylon divided the circle that way, and nobody has ever wanted to change it back.) Half
+	degrees, \(360^\circ\). (Why \(360\)? The astronomers of Babylon divided the circle that way. After their Revolution the French tried to make it \(400\). It did not catch on.) Half
 	a turn is \(180^\circ\), and you look straight back. A quarter turn is \(90^\circ\), a <dfn>right angle</dfn>, and two lines that meet
 	at a right angle are <dfn>perpendicular</dfn>. An angle smaller than a right angle is <dfn>acute</dfn>, one between \(90^\circ\) and
 	\(180^\circ\) is <dfn>obtuse</dfn>.
@@ -778,7 +852,7 @@
 	way you did at first, how much have you turned altogether?
 </p>
 
-<Figure title="Once round a triangle" hint="Drag a corner · then send the walker round" num="0.2.15">
+<Figure title="Once round a triangle" hint="Drag a corner · then send the walker round" num="0.2.19">
 	<TriangleWalk />
 	{#snippet caption()}
 		Whatever the triangle, the three turns make one whole turn, \(360^\circ\). The turn at a corner and the angle inside it make
@@ -824,7 +898,7 @@
 	</p>
 </Theorem>
 
-<Figure title="The same frame, the same triangles" hint="Push the triangles together · change their sides" num="0.2.16">
+<Figure title="The same frame, the same triangles" hint="Push the triangles together · change their sides" num="0.2.20">
 	<PythagorasProof />
 	{#snippet caption()}
 		Four copies of one triangle in a square frame of side \(a+b\). First they leave a tilted square free, with area \(c^2\). Slid
@@ -883,7 +957,7 @@
 	theorem twice.
 </p>
 
-<Figure title="Pythagoras twice" hint="Drag to look round · move the point with the sliders" num="0.2.17">
+<Figure title="Pythagoras twice" hint="Drag to look round · move the point with the sliders" num="0.2.21">
 	<BoxDiagonal />
 	{#snippet caption()}
 		First along the floor: \(\sqrt{x^2+y^2}\). This way and the height \(z\) meet at a right angle, so the theorem works
@@ -944,7 +1018,7 @@
 	<dfn>unit circle</dfn>, it is \(2\pi\approx6.28\).
 </p>
 
-<Figure title="An angle is a length" hint="Roll the wheel" num="0.2.18">
+<Figure title="An angle is a length" hint="Roll the wheel" num="0.2.22">
 	<WheelUnroll />
 	{#snippet caption()}
 		A wheel of radius \(1\) lays its rim down on the ground. The length it has laid down measures how far it has turned. Once it has laid down
@@ -982,7 +1056,7 @@
 
 \[ (\cos\theta,\ \sin\theta) . \]
 
-<Figure title="A walk round the circle" hint="Drag the point round · watch its shadows and the wave" num="0.2.19">
+<Figure title="A walk round the circle" hint="Drag the point round · watch its shadows and the wave" num="0.2.23">
 	<CircleWalk />
 	{#snippet caption()}
 		The cosine is the shadow on the level axis, the sine the shadow on the upright one. Unroll the walk to the right, and the height
@@ -1070,7 +1144,7 @@
 	</p>
 </KeyIdea>
 
-<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.2.20">
+<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.2.24">
 	<FourSigns />
 	{#snippet caption()}
 		The four kinds of arithmetic, in glass. Their eight strokes, bent and joined end to end, make a ring. Mathematicians call this

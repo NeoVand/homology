@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cutSquares, divisions, fourTriangles, gcd, panTex, rules, shares, show, tests, total, turns } from './toolkit';
+import { brick, cutSquares, divide, divisions, fourTriangles, gcd, isPrime, panTex, primesOf, rounds, rules, shares, show, tests, total, turns } from './toolkit';
 
 const area = (p: [number, number][]) =>
 	Math.abs(p.reduce((s, [x, y], i) => s + x * p[(i + 1) % p.length][1] - p[(i + 1) % p.length][0] * y, 0)) / 2;
@@ -10,6 +10,54 @@ function inside(q: [number, number], t: [number, number][]) {
 	const s = [side(t[0], t[1]), side(t[1], t[2]), side(t[2], t[0])];
 	return s.every((v) => v > 1e-9) || s.every((v) => v < -1e-9);
 }
+
+describe('division with remainder', () => {
+	it('leaves a remainder from 0 up to n, on both sides of zero', () => {
+		for (let n = 1; n <= 24; n++)
+			for (let x = -60; x <= 100; x++) {
+				const { q, r } = divide(x, n);
+				expect(n * q + r).toBe(x);
+				expect(r >= 0 && r < n && Number.isInteger(q)).toBe(true);
+			}
+		expect(divide(-7, 5)).toEqual({ q: -2, r: 3 });
+		expect(divide(100, 7)).toEqual({ q: 14, r: 2 });
+	});
+});
+
+describe('the remainders of the powers', () => {
+	it('go round in a ring, and a hundred steps end where the remainder of a hundred does', () => {
+		expect(rounds(2, 7)).toEqual([1, 2, 4]);
+		for (const n of [7, 11, 13])
+			for (const b of [2, 3, 10]) {
+				const ring = rounds(b, n);
+				expect(new Set(ring).size).toBe(ring.length);
+				expect((n - 1) % ring.length).toBe(0);
+				expect(Number(BigInt(b) ** 100n % BigInt(n))).toBe(ring[100 % ring.length]);
+			}
+		expect(String(2n ** 100n)).toHaveLength(31);
+	});
+});
+
+describe('primes', () => {
+	it('multiply back to the number, and there are seventeen up to 60', () => {
+		for (let n = 1; n <= 200; n++) {
+			expect(primesOf(n).reduce((a, b) => a * b, 1)).toBe(n);
+			for (const p of primesOf(n)) for (let k = 2; k < p; k++) expect(p % k).not.toBe(0);
+		}
+		expect(primesOf(60)).toEqual([2, 2, 3, 5]);
+		expect(Array.from({ length: 60 }, (_, i) => i + 1).filter(isPrime)).toHaveLength(17);
+	});
+	it('sort the blocks into a brick in which no two lie in one place', () => {
+		for (let n = 2; n <= 60; n++) {
+			const P = primesOf(n);
+			const at = Array.from({ length: n }, (_, i) => brick(P, i, 1));
+			for (let i = 0; i < n; i++) {
+				at[i].at.forEach((x, k) => expect(x >= 0.499 && x <= at[i].size[k] - 0.499).toBe(true));
+				for (let j = 0; j < i; j++) expect(Math.max(...at[i].at.map((x, k) => Math.abs(x - at[j].at[k])))).toBeGreaterThan(0.999);
+			}
+		}
+	});
+});
 
 describe('cutting squares off a rectangle', () => {
 	it('fills the rectangle, and ends with the greatest common divisor', () => {

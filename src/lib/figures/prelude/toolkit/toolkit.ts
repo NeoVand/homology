@@ -9,6 +9,59 @@ export function show(v: number, d = 2): string {
 /** The same for TeX, where a hyphen already prints as a minus sign. */
 export const texNum = (v: number, d = 2) => show(v, d).replace('−', '-');
 
+/** x = nq + r with 0 ≤ r < n, for negative numbers too. */
+export function divide(x: number, n: number): { q: number; r: number } {
+	const q = Math.floor(x / n);
+	return { q, r: x - n * q };
+}
+
+/** The remainders of 1, b, b², … on division by n, up to where they begin again (for b and n without a common divisor). */
+export function rounds(b: number, n: number): number[] {
+	const out = [1 % n];
+	for (let x = b % n; x !== out[0] && out.length <= n; x = (x * b) % n) out.push(x);
+	return out;
+}
+
+/** The primes a number comes apart into, smallest first (none for 1). */
+export function primesOf(n: number): number[] {
+	const out: number[] = [];
+	for (let p = 2; n > 1; p++) for (; n % p === 0; n /= p) out.push(p);
+	return out;
+}
+export const isPrime = (n: number) => primesOf(n).length === 1;
+
+/**
+ * Where the i-th of so many blocks lies when they are sorted by the primes of their number: a row for one prime, a
+ * rectangle for two, a brick for more, with a joint after every group. `e` is the length of a block.
+ */
+export function brick(primes: number[], i: number, e: number): { at: [number, number, number]; size: [number, number, number] } {
+	const big = [...primes].reverse();
+	// which primes are counted along, upwards and in depth
+	const axes =
+		big.length <= 2 ? [[big[0]], [], big.slice(1)] : big[0] > 5 ? [[big[0]], big.slice(2).reverse(), [big[1]]] : [big.slice(2).reverse(), [big[0]], [big[1]]];
+	const joint = [0.36, 0.53, 0.8]; // between units, pairs, pairs of pairs … (as a share of a block)
+	const at: number[] = [];
+	const size: number[] = [];
+	let left = i;
+	axes.forEach((list, axis) => {
+		const many = list.reduce((a, b) => a * b, 1);
+		const place = (k: number) => {
+			let [x, group] = [k * e, 1];
+			list.forEach((p, level) => {
+				// a single row stays one piece, floors and rows stand a little apart
+				if (level || axis) x += Math.floor(k / group) * joint[Math.min(level, 2)] * e;
+				group *= p;
+			});
+			return x;
+		};
+		const k = left % many;
+		left = Math.floor(left / many);
+		at.push(place(k) + e / 2);
+		size.push(place(many - 1) + e);
+	});
+	return { at: at as [number, number, number], size: size as [number, number, number] };
+}
+
 export const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : Math.abs(a));
 
 export interface Square {
