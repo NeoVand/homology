@@ -160,6 +160,10 @@ export function frame({ camera }: SceneContext, v: View) {
 	camera.position.set((v.x ?? 0) + d * Math.cos(a) * Math.sin(b), (v.y ?? 0) + d * Math.sin(a), d * Math.cos(a) * Math.cos(b));
 	camera.lookAt(v.x ?? 0, v.y ?? 0, 0);
 	camera.updateMatrixWorld();
+	// a depth that is not wasted on the empty space before and behind the things, so that sides that lie close
+	// together are still told apart
+	[camera.near, camera.far] = [d * 0.2, d * 4];
+	camera.updateProjectionMatrix();
 }
 
 /** Turning a thing by dragging anywhere in the picture: `side` and `up` in radians, `up` within its limits. */

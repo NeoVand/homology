@@ -25,6 +25,7 @@
 	import Cite from '$lib/components/prose/Cite.svelte';
 
 	import TrianglePlayground from '$lib/figures/foundations/groups/TrianglePlayground.svelte';
+	import TwoMoves from '$lib/figures/foundations/groups/TwoMoves.svelte';
 	import ClockArithmetic from '$lib/figures/foundations/groups/ClockArithmetic.svelte';
 	import AxiomChecker from '$lib/figures/foundations/groups/AxiomChecker.svelte';
 	import GeneratorExplorer from '$lib/figures/foundations/groups/GeneratorExplorer.svelte';
@@ -252,6 +253,19 @@
 </p>
 
 <p>
+	You can feel it in your hands. Take a closed book, turn it a quarter turn to the right, then tip it a quarter turn towards you. Now put
+	it back and make the same two moves in the other order.
+</p>
+
+<Figure num="1.3.2" title="Two moves, two orders" hint="Choose the two moves · then try them with half turns">
+	<TwoMoves />
+	{#snippet caption()}
+		Above, one move and then the other. Below, the same two moves in the other order. As long as they are quarter turns about two different
+		axes, the book ends up in two different positions. Half turns are better behaved. So whether the order matters depends on the moves.
+	{/snippet}
+</Figure>
+
+<p>
 	One more observation, for much later in the book. A rotation leaves the arrow on the card turning anticlockwise; a
 	flip reverses it. To choose a direction of turning is to choose an <em>orientation</em>. On a card that is easy.
 	On some surfaces, as you will see in <Ref to="topology/manifolds" />, it is impossible.
@@ -306,7 +320,7 @@
 	</p>
 </Remark>
 
-<Figure num="1.3.2" title="Clock arithmetic" hint="Change n, a and b · tap a cell of the table">
+<Figure num="1.3.3" title="Clock arithmetic" hint="Change n, a and b · tap a cell of the table">
 	<ClockArithmetic />
 	{#snippet caption()}
 		The gold arc walks \(a\) steps, the teal arc \(b\) more; when the walk passes \(0\) it simply keeps going round. In
@@ -632,7 +646,7 @@
 	</li>
 </ul>
 
-<Figure num="1.3.3" title="Group or impostor?" hint="Pick a candidate · predict · tap to check">
+<Figure num="1.3.4" title="Group or impostor?" hint="Pick a candidate · predict · tap to check">
 	<AxiomChecker />
 	{#snippet caption()}
 		For each candidate, guess which of the four rules hold before you tap them. Then use the test bench to try the
@@ -893,7 +907,7 @@
 	\(\Z/n\) exactly when <span class="nw">\(\gcd(n, k) = 1\).</span> On a 12-hour clock the generators are <span class="nw">\(1, 5, 7, 11\).</span>
 </p>
 
-<Figure num="1.3.4" title="Walking around a clock" hint="Tap a dot to choose k · change n">
+<Figure num="1.3.5" title="Walking around a clock" hint="Tap a dot to choose k · change n">
 	<GeneratorExplorer />
 	{#snippet caption()}
 		Starting at \(0\) and repeatedly adding \(k\) traces a star that closes up when it returns to <span class="nw">\(0\).</span> The dots it
@@ -1073,7 +1087,7 @@
 	</ul>
 </Example>
 
-<Figure num="1.3.5" title="Wrapping the integers around a clock" hint="Drag to rotate · look straight down · change n">
+<Figure num="1.3.6" title="Wrapping the integers around a clock" hint="Drag to rotate · look straight down · change n">
 	<HelixWrap />
 	{#snippet caption()}
 		The number line is coiled into a spring with \(n\) integers per turn. Look straight down, and the whole spring closes
@@ -1088,7 +1102,7 @@
 <p>
 	Here we meet the second of the book’s four recurring ideas. (The first was the quotient, in
 	<Ref to="foundations/equivalence" />.) About any homomorphism you can ask two questions. What does it send to
-	zero? And what can it reach? You have just seen both answers in Figure 1.3.5: the gold column is everything that
+	zero? And what can it reach? You have just seen both answers in Figure 1.3.6: the gold column is everything that
 	lands on \(0\), and every position on the dial is reached. The two answers have names.
 </p>
 
@@ -1123,7 +1137,7 @@
 	</li>
 	<li>
 		Reduction <span class="nw">\(\Z \to \Z/n\):</span> the kernel is <span class="nw">\(n\Z\),</span> the gold
-		column in Figure 1.3.5; the image is all of <span class="nw">\(\Z/n\).</span>
+		column in Figure 1.3.6; the image is all of <span class="nw">\(\Z/n\).</span>
 	</li>
 	<li>
 		The sign <span class="nw">\(s\colon D_3 \to \{+1, -1\}\):</span> the kernel is everything sent to the identity <span class="nw">\(+1\),</span> namely the rotations
@@ -1192,7 +1206,7 @@
 	</p>
 </KeyIdea>
 
-<Figure num="1.3.6" title="A homomorphism under the lens" hint="Change m, n and φ(1) · hover over or tap the top dots">
+<Figure num="1.3.7" title="A homomorphism under the lens" hint="Change m, n and φ(1) · hover over or tap the top dots">
 	<HomomorphismLens />
 	{#snippet caption()}
 		A homomorphism from \(\Z/m\) is completely decided by where it sends <span class="nw">\(1\),</span> since every element is
@@ -1240,7 +1254,7 @@
 <p>
 	The observation in the proof is worth more than the theorem. It says that the elements landing on the same point
 	as \(a\) are the elements \(a + k\) with \(k\) in the kernel: a copy of the kernel, shifted to \(a\). You saw
-	these shifted copies as the teal column in Figure 1.3.5 and as the highlighted dots in Figure 1.3.6. The bigger
+	these shifted copies as the teal column in Figure 1.3.6 and as the highlighted dots in Figure 1.3.7. The bigger
 	the kernel, the further \(\varphi\) is from being injective.
 </p>
 
@@ -1301,7 +1315,7 @@
 	same renaming, with negative \(k\) as well, turns the group into \(\Z\).
 </p>
 
-<Figure num="1.3.7" title="An isomorphism is a renaming" hint="Switch the group · try the renamings">
+<Figure num="1.3.8" title="An isomorphism is a renaming" hint="Switch the group · try the renamings">
 	<RenamingIsomorphism />
 	{#snippet caption()}
 		The first table is the group’s own; each element wears the colour of the number it is renamed to. In the
@@ -1415,7 +1429,7 @@
 <Exercise level={2} title="Orders on a 12-hour clock">
 	<p>
 		Find the order of every element of <span class="nw">\(\Z/12\).</span> Which elements generate <span class="nw">\(\Z/12\)?</span> Check your answers with Figure
-		1.3.4.
+		1.3.5.
 	</p>
 	{#snippet solution()}
 		<p>
@@ -1464,7 +1478,7 @@
 			survives the wrapping.) Checking <span class="nw">\(k = 0, \dots, 5\):</span>
 			<span class="nw">\(4k = 0, 4, 8, 12, 16, 20\),</span> and only \(0\) and \(12\) are multiples of 6. So
 			there are two homomorphisms: \(x \mapsto 0\) and <span class="nw">\(x \mapsto 3x\).</span>
-			Figure 1.3.6 with <span class="nw">\(m = 4\),</span> \(n = 6\) shows the same two choices.
+			Figure 1.3.7 with <span class="nw">\(m = 4\),</span> \(n = 6\) shows the same two choices.
 		</p>
 	{/snippet}
 </Exercise>

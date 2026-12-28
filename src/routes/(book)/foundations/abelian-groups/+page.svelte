@@ -597,7 +597,7 @@
 
 <p>
 	By Lagrange, \(|G/\ker\varphi| = |G| / |\ker\varphi|\), and by the theorem this is \(|\im\varphi|\). It is the
-	pattern you noticed in Figure 1.3.6. Vector spaces have a counterpart, with dimensions in place of sizes and a sum in place of
+	pattern you noticed in Figure 1.3.7. Vector spaces have a counterpart, with dimensions in place of sizes and a sum in place of
 	the product. It is called rank–nullity, you will meet it in <Ref to="foundations/linear-algebra" />, and one day it will let us
 	compute the Euler characteristic from homology.
 </p>
