@@ -1,7 +1,7 @@
 # the film service on Modal, driven from here.   cloud.py ping | pack | try shot-k | film | join | get | clean
 #   HOST in cloud.host (the address, no secret; the key is added by the network). A film = one bundle (the studio as it is now) + one run (its pieces and parts).
 import sys,os,json,time,glob,subprocess,hashlib,concurrent.futures as cf, requests
-S0='/tmp/claude-0/s/522685247607/scratchpad'; os.chdir(S0+'/series'); HOST=open('cloud.host').read().strip(); EP='v2'; N=8
+S0='/tmp/claude-0/s/522685247607/scratchpad'; os.chdir(S0+'/series'); HOST=open('cloud.host').read().strip(); EP='v2'; N=40
 ST='cloud.json'; st=json.load(open(ST)) if os.path.exists(ST) else {}
 def save(): json.dump(st,open(ST,'w'))
 def call(m,path,**k):
@@ -14,15 +14,16 @@ def call(m,path,**k):
         except requests.RequestException as x: e=type(x).__name__
         print('again:',path,e,flush=True); time.sleep(3*2**tr)
     sys.exit('no answer: '+path)
-STUDIO='''cd film/v1 && sed -i "s#cacheDir: .*#cacheDir: '/tmp/vite',#" vite.config.ts && (curl -s -o /dev/null -m 2 http://localhost:5301/ || (nohup npm exec vite dev -- --port 5301 --strictPort >/tmp/vite.log 2>&1 &)); for i in $(seq 60); do curl -s -o /dev/null -m 60 "http://localhost:5301/v2?s=debt" && break; sleep 1; done; cd ../../series; export NODE_PATH=/usr/lib/node_modules; '''
-def pack():
+STUDIO='''cd film/v1 && sed -i "s#cacheDir: .*#cacheDir: '/tmp/vitePORT',#" vite.config.ts && (curl -s -o /dev/null -m 2 http://localhost:PORT/ || (nohup npm exec vite dev -- --port PORT --strictPort >/tmp/vite.log 2>&1 &)); for i in $(seq 60); do curl -s -o /dev/null -m 60 "http://localhost:PORT/v2?s=debt" && break; sleep 1; done; cd ../../series; export NODE_PATH=/usr/lib/node_modules PORT=PORT; '''   # every version of the studio has a port of its own, so a warm machine never films an old one
+def port(): return str(5400+int(st['bundle'][-6:],16)%4000)
+def pack(keep=False):
     P=['series/vr2c.mjs','series/cam4k.mjs','series/full2.py','series/bg-full.png','series/ep02/scenes.json','series/v2/film.wav','film2/eng.mjs','film2/atlas','film/v1/src','film/v1/static','film/v1/package.json','film/v1/svelte.config.js','film/v1/tsconfig.json','film/v1/vite.config.ts','film/v1/node_modules']
     f='bundle.tgz'; subprocess.run(['tar','-czf',f,'-C','/','--exclude=.cache','home/user/homology/node_modules',*[(S0+'/'+p)[1:] for p in P]],check=True)
-    b=open(f,'rb').read(); os.remove(f); st['bundle']=EP+'-'+hashlib.sha1(b).hexdigest()[:10]; st['run']=st['bundle']+'-full'; C=24<<20; parts=[b[i:i+C] for i in range(0,len(b),C)]; print(st['bundle'],len(b)>>20,'MiB',len(parts),'parts',flush=True)
+    b=open(f,'rb').read(); os.remove(f); st['bundle']=EP+'-'+hashlib.sha1(b).hexdigest()[:10]; st['run']=st['run'] if keep else st['bundle']+'-full'; C=24<<20; parts=[b[i:i+C] for i in range(0,len(b),C)]; print(st['bundle'],len(b)>>20,'MiB',len(parts),'parts',flush=True)
     with cf.ThreadPoolExecutor(3) as ex: list(ex.map(lambda k:call('PUT',f"/bundle/{st['bundle']}/{k}",data=parts[k]),range(len(parts))))
-    st['calls']={}; save(); print('PACKED')
+    st['calls']={}; save(); print('PACKED',flush=True)
 def start(size,jobs): r=call('POST','/run',json={'bundle':st['bundle'],'run':st['run'],'size':size,'jobs':jobs}).json(); st['calls'].update({n:i for n,i in r['calls']}); save()
-def job(n,k): return {'name':f'{n}-{k}','cmd':STUDIO+f'rm -f v2/vseg/*.lock; mkdir -p v2/vseg; PIECE={n}-{k} NW=1 node vr2c.mjs full {n}; ls -la v2/vseg','out':[f'series/v2/vseg/full-{n}-{k:02d}.mkv',f'series/v2/vseg/full-{n}-{k:02d}.done']}
+def job(n,k): return {'name':f'{n}-{k}','cmd':STUDIO.replace('PORT',port()).replace(port()+'='+port(),'PORT='+port())+f'rm -f v2/vseg/*.lock v2/vseg/full-{n}-{k:02d}.*; mkdir -p v2/vseg; PIECE={n}-{k} NW=1 node vr2c.mjs full {n}; ls -la v2/vseg','out':[f'series/v2/vseg/full-{n}-{k:02d}.mkv',f'series/v2/vseg/full-{n}-{k:02d}.done']}
 def wait(names,redo=None):
     left=set(names); T=time.time(); tries={}
     while left:
@@ -56,9 +57,23 @@ if __name__=='__main__':
     elif c=='film':
         have=call('GET',f"/list/{st['run']}").json(); J=[p for p in pieces() if f'full-{p[0]}-{p[1]:02d}.done' not in have]; print(len(J),'to film')
         if J: start('small',[job(*p) for p in J]); wait([f'{n}-{k}' for n,k in J],lambda m:start('small',[job(m.rsplit('-',1)[0],int(m.rsplit('-',1)[1]))])); print('FILMED',round(sum(v or 0 for v in st['sec'].values())/3600,2),'machine hours')
-    elif c=='join':
-        J=[{'name':f'part-{k}','cmd':f'mkdir -p series/v2/vseg series/v2/parts; ln -sf $RUN/full-*-[0-9][0-9].* series/v2/vseg/; cd series; python3 full2.py full {k}/{N}','out':[f'series/v2/parts/full-{k}.mp4']} for k in range(1,N+1)]
-        start('big',J); wait([j['name'] for j in J],lambda m:start('big',[j for j in J if j['name']==m])); print('PARTS READY')
+    elif c=='redo':     # redo scene scene … : the studio has changed; films only these scenes again and says which parts to join again
+        pack(True); W=set(sys.argv[2:]); J=[p for p in pieces() if p[0] in W]; assert {p[0] for p in J}==W
+        start('small',[job(*p) for p in J]); wait([f'{n}-{k}' for n,k in J],lambda m:start('small',[job(m.rsplit('-',1)[0],int(m.rsplit('-',1)[1]))]))
+        NF=42988; R={k for n,a,b in json.load(open('ep02/scenes.json')) if n in W for k in range(1,N+1) if NF*k//N>round(a*60)-60 and NF*(k-1)//N<round(b*60)+60}; print('FILMED; parts',*sorted(R)); open('v2/redo.txt','w').write(' '.join(map(str,sorted(R))))
+    elif c=='join':     # every part on a machine of its own: the 4K part and, from it, the same part in 1080p. A small bundle with a new name makes warm machines look at the shelf again.
+        f='jb.tgz'; subprocess.run(['tar','-czf',f,'-C','/',*[(S0+'/'+p)[1:] for p in ('series/full2.py','series/bg-full.png','series/ep02/scenes.json','series/v2/notes-full','film/v1/src/routes/v2/notes.json')]],check=True); b=open(f,'rb').read(); os.remove(f); B=f"{st['bundle']}-j{int(time.time())}"; call('PUT',f'/bundle/{B}/0',data=b)
+        P=[k for k in range(1,N+1) if len(sys.argv)<3 or str(k) in sys.argv[2:]]
+        def J(k): return {'name':f'part-{k}','cmd':f'mkdir -p series/v2/vseg series/v2/parts; ln -sf $RUN/full-*-[0-9][0-9].* series/v2/vseg/; cd series; python3 full2.py full {k}/{N} && ffmpeg -v error -y -i v2/parts/full-{k}.mp4 -vf scale=1920:1080:flags=lanczos -c:v libx264 -preset medium -crf 17 -x264-params aq-mode=3 -g 120 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv v2/parts/mid-{k}.mp4','out':[f'series/v2/parts/full-{k}.mp4',f'series/v2/parts/mid-{k}.mp4']}
+        def go(ks): r=call('POST','/run',json={'bundle':B,'run':st['run'],'size':'small','jobs':[J(k) for k in ks]}).json(); st['calls'].update({n:i for n,i in r['calls']}); save()
+        go(P); wait([f'part-{k}' for k in P],lambda n:go([int(n[5:])])); print('PARTS READY')
+    elif c=='mux':      # all parts and the sound into one film, on the shelf in the cloud
+        f='jb.tgz'; subprocess.run(['tar','-czf',f,'-C','/',(S0+'/series/v2/film.m4a')[1:]],check=True); b=open(f,'rb').read(); os.remove(f); B=f"{st['bundle']}-m{int(time.time())}"; C=24<<20
+        for i in range(0,len(b),C): call('PUT',f'/bundle/{B}/{i//C}',data=b[i:i+C])
+        J=[{'name':f'mux-{m}','cmd':f"cd series; python3 -c \"open('l.txt','w').write(''.join(f'file $RUN/{m}-{{k}}.mp4\\\\nduration {{(42988*k//{N}-42988*(k-1)//{N})/60:.9f}}\\\\n' for k in range(1,{N}+1)))\"; ffmpeg -v error -y -f concat -safe 0 -i l.txt -i v2/film.m4a -map 0:v -map 1:a -c copy -movflags +faststart -t 716.46 {o} && ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration:format=duration,size -of csv=p=0 {o}",'out':[f'series/{o}']} for m,o in (('full','video2-4k.mp4'),('mid','video2-1080p.mp4'))]
+        r=call('POST','/run',json={'bundle':B,'run':st['run'],'size':'small','jobs':J}).json(); st['calls'].update({n:i for n,i in r['calls']}); save(); wait([j['name'] for j in J]); print('FILM READY')
+    elif c=='fetch': get(sys.argv[2],sys.argv[3])
     elif c=='get':
-        for k in range(1,N+1): get(f'full-{k}.mp4',f'v2/parts/full-{k}.mp4')
+        m=sys.argv[2]; os.makedirs('v2/cl',exist_ok=True)
+        for k in range(1,N+1): get(f'{m}-{k}.mp4',f'v2/cl/{m}-{k}.mp4')
     elif c=='clean': call('DELETE',f"/run/{st['run']}"); call('DELETE',f"/bundle/{st['bundle']}")

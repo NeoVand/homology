@@ -1,0 +1,32 @@
+TITLE
+2. Why Is Minus Times Minus Plus? Numbers and Letters
+
+DESCRIPTION
+Turn around twice, and you're facing the way you did at first. That's why minus one, times minus one, is one.
+
+In this video we build the numbers below zero, see a sum cancel all the way around a torus, and let a letter do the work of infinitely many checks. At the end, all of it meets on a riddle al-Khwarizmi solved with tiles in Baghdad, twelve hundred years ago. And we find the answer he left out.
+
+This is the second video of a series on homology and cohomology from scratch. The whole course is also a free interactive book:
+https://neovand.github.io/homology/
+
+This video goes with chapter 0.2:
+https://neovand.github.io/homology/prelude/toolkit/
+
+CHAPTERS
+0:00 What is three minus five?
+0:46 The other side of zero
+1:43 A longer walk, and a cube
+2:28 Minus a minus
+2:58 Steps that cancel
+3:59 Multiplying the whole line
+4:53 Why minus times minus is plus
+5:27 Think of a number
+6:50 Letters
+7:14 Two brackets, four tiles
+8:28 A riddle on a balance
+9:11 Al-Khwarizmi's riddle
+10:35 The second answer
+11:11 What it takes to subtract
+11:42 A week is a ring
+
+Voices and music were made with ElevenLabs.

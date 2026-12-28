@@ -1,0 +1,874 @@
+1
+00:00:01,500 --> 00:00:03,879
+Take three, and add five.
+
+2
+00:00:03,919 --> 00:00:05,059
+That's eight.
+
+3
+00:00:05,099 --> 00:00:08,220
+With counting numbers,
+adding always works.
+
+4
+00:00:08,400 --> 00:00:11,140
+But what is three minus five?
+
+5
+00:00:12,779 --> 00:00:17,639
+You walk back from three, and after
+three steps, you've run out of numbers.
+
+6
+00:00:17,800 --> 00:00:20,759
+There are two steps left,
+and nowhere to go.
+
+7
+00:00:21,164 --> 00:00:25,004
+So what would it take to make
+subtraction always possible?
+
+8
+00:00:26,245 --> 00:00:28,024
+One small invention.
+
+9
+00:00:28,225 --> 00:00:32,585
+With it, we'll see why minus
+times minus has to be plus,
+
+10
+00:00:32,645 --> 00:00:36,684
+and how one letter can do the work
+of infinitely many numbers.
+
+11
+00:00:37,008 --> 00:00:40,048
+And at the end,
+we'll use all of it at once,
+
+12
+00:00:40,088 --> 00:00:43,268
+on a riddle that's twelve
+hundred years old.
+
+13
+00:00:46,628 --> 00:00:48,468
+There's nothing wrong with the line.
+
+14
+00:00:48,508 --> 00:00:50,788
+It goes on to the left just as well.
+
+15
+00:00:50,828 --> 00:00:52,607
+We've only run out of names.
+
+16
+00:00:53,328 --> 00:00:55,887
+So let's put a mirror at zero.
+
+17
+00:00:57,247 --> 00:01:00,327
+Now every number has an
+image on the other side.
+
+18
+00:01:00,448 --> 00:01:05,668
+One has minus one, two has minus two,
+and so on, as far as you like.
+
+19
+00:01:05,890 --> 00:01:11,190
+And three minus five? Three steps
+to the mirror, and two more behind it.
+
+20
+00:01:11,349 --> 00:01:12,549
+Minus two.
+
+21
+00:01:13,109 --> 00:01:14,969
+That's the whole invention.
+
+22
+00:01:15,090 --> 00:01:18,109
+For every number,
+there's another one that cancels it.
+
+23
+00:01:18,189 --> 00:01:20,630
+Three and minus three make zero.
+
+24
+00:01:20,876 --> 00:01:23,056
+And now nothing gets stuck.
+
+25
+00:01:23,195 --> 00:01:26,575
+Take any number on this line,
+subtract any other,
+
+26
+00:01:26,615 --> 00:01:28,336
+and you land on the line again.
+
+27
+00:01:28,676 --> 00:01:33,315
+All the whole numbers, on both sides
+of the mirror, are called the integers,
+
+28
+00:01:33,355 --> 00:01:36,136
+and we write them with this letter, a Z.
+
+29
+00:01:36,376 --> 00:01:39,776
+It comes from the German
+word for numbers, Zahlen.
+
+30
+00:01:43,156 --> 00:01:44,916
+Let's take a longer walk.
+
+31
+00:01:45,115 --> 00:01:49,336
+Eight steps to the right,
+twelve to the left, six to the right.
+
+32
+00:01:50,736 --> 00:01:53,776
+Two. And you may have
+seen that sum before.
+
+33
+00:01:53,975 --> 00:01:57,376
+Eight corners, twelve edges, six faces.
+
+34
+00:01:57,516 --> 00:01:58,716
+It was the cube.
+
+35
+00:01:58,846 --> 00:02:01,147
+Does it matter in which order we walk?
+
+36
+00:02:01,326 --> 00:02:04,027
+Eight, then six, and then twelve back.
+
+37
+00:02:05,507 --> 00:02:09,747
+Two again. With steps on a line,
+the order never matters.
+
+38
+00:02:09,787 --> 00:02:11,206
+But keep an eye on that.
+
+39
+00:02:11,326 --> 00:02:15,127
+Take a block, turn it to the right,
+and then tip it forward.
+
+40
+00:02:15,306 --> 00:02:18,067
+Now do the same two things
+in the other order.
+
+41
+00:02:19,727 --> 00:02:21,926
+And it doesn't end up the same way.
+
+42
+00:02:22,086 --> 00:02:25,567
+So that's something we'll have
+to be careful about, later.
+
+43
+00:02:28,907 --> 00:02:31,426
+What about subtracting a negative number?
+
+44
+00:02:31,627 --> 00:02:34,266
+Five, minus, minus three.
+
+45
+00:02:36,926 --> 00:02:41,307
+Think of coins. You have eight
+of them, but you owe three.
+
+46
+00:02:41,507 --> 00:02:44,027
+So what's really yours is five.
+
+47
+00:02:44,306 --> 00:02:47,167
+Now somebody comes along
+and takes away the debt.
+
+48
+00:02:48,106 --> 00:02:52,287
+Then you have eight.
+Five minus minus three is eight.
+
+49
+00:02:52,455 --> 00:02:55,594
+It's the only kind of theft
+that people hope for.
+
+50
+00:02:58,974 --> 00:03:04,055
+There's one more thing to see here,
+and later, a whole theory will rest on it.
+
+51
+00:03:04,275 --> 00:03:08,575
+Take one step forward and one step back,
+and you're where you started.
+
+52
+00:03:08,615 --> 00:03:10,275
+The two steps cancel.
+
+53
+00:03:10,543 --> 00:03:13,123
+That sounds almost too small to matter.
+
+54
+00:03:13,507 --> 00:03:16,426
+Then look at two triangles, side by side.
+
+55
+00:03:16,606 --> 00:03:21,027
+Walk around the first one, and around
+the second, both in the same sense.
+
+56
+00:03:21,167 --> 00:03:25,307
+The edge they share gets walked twice,
+once in each direction.
+
+57
+00:03:26,426 --> 00:03:31,106
+So it cancels. And what's left
+is the boundary of the two together.
+
+58
+00:03:31,887 --> 00:03:33,887
+Now take many triangles.
+
+59
+00:03:33,926 --> 00:03:38,167
+On the inside, everything cancels,
+and only the rim remains.
+
+60
+00:03:38,306 --> 00:03:41,447
+And what if they close up,
+into a torus, say?
+
+61
+00:03:43,967 --> 00:03:49,247
+Then there's no rim. Every single step
+cancels, and nothing is left at all.
+
+62
+00:03:49,537 --> 00:03:52,477
+And that's how we'll work
+with boundaries from now on.
+
+63
+00:03:52,516 --> 00:03:55,917
+We'll add up steps with signs,
+and look at what remains.
+
+64
+00:03:59,276 --> 00:04:01,037
+Now for multiplication.
+
+65
+00:04:01,257 --> 00:04:05,456
+Take the whole line,
+and multiply every number on it by two.
+
+66
+00:04:05,721 --> 00:04:08,600
+Everything moves twice as far from zero.
+
+67
+00:04:08,700 --> 00:04:11,941
+The line stretches,
+and zero stays where it is.
+
+68
+00:04:12,121 --> 00:04:14,901
+Multiply by a half, and it shrinks.
+
+69
+00:04:15,126 --> 00:04:19,685
+And multiply by zero, and the whole
+line lands on a single point.
+
+70
+00:04:19,805 --> 00:04:24,585
+There's no way back from there,
+and that's why nobody can divide by zero.
+
+71
+00:04:25,545 --> 00:04:27,605
+But what about minus one?
+
+72
+00:04:29,865 --> 00:04:31,705
+One goes to minus one.
+
+73
+00:04:31,966 --> 00:04:33,885
+Two goes to minus two.
+
+74
+00:04:34,065 --> 00:04:36,245
+And minus three goes to three.
+
+75
+00:04:36,605 --> 00:04:39,725
+Every number trades places
+with its mirror image.
+
+76
+00:04:39,766 --> 00:04:41,846
+The whole line turns around.
+
+77
+00:04:42,526 --> 00:04:46,025
+And there's the rule that so many
+people learned by heart and never
+
+78
+00:04:46,065 --> 00:04:47,265
+quite believed.
+
+79
+00:04:47,505 --> 00:04:50,605
+Why is minus times minus plus?
+
+80
+00:04:53,125 --> 00:04:57,265
+Because if you turn around twice,
+you're facing the way you did at first.
+
+81
+00:04:57,406 --> 00:05:00,465
+Minus one, times minus one, is one.
+
+82
+00:05:01,446 --> 00:05:04,085
+If you'd rather trust
+a pattern, here's one.
+
+83
+00:05:04,326 --> 00:05:07,286
+Two times minus four is minus eight.
+
+84
+00:05:07,545 --> 00:05:10,365
+One times minus four is minus four.
+
+85
+00:05:10,646 --> 00:05:13,325
+Zero times minus four is zero.
+
+86
+00:05:13,586 --> 00:05:16,645
+Every answer is four more
+than the one before.
+
+87
+00:05:16,906 --> 00:05:18,105
+What comes next?
+
+88
+00:05:21,045 --> 00:05:23,905
+Four. The pattern leaves it no choice.
+
+89
+00:05:27,286 --> 00:05:30,585
+Now think of a number,
+and keep it to yourself.
+
+90
+00:05:33,766 --> 00:05:34,966
+Add three.
+
+91
+00:05:37,605 --> 00:05:38,905
+Double the result.
+
+92
+00:05:42,146 --> 00:05:43,425
+Take away four.
+
+93
+00:05:46,125 --> 00:05:47,525
+Halve what you have.
+
+94
+00:05:50,565 --> 00:05:53,065
+And take away the number you started with.
+
+95
+00:05:55,685 --> 00:05:56,905
+You've got one.
+
+96
+00:05:57,177 --> 00:05:59,577
+It would be a nice trick
+if it worked for you.
+
+97
+00:05:59,617 --> 00:06:01,257
+But it works for everyone.
+
+98
+00:06:01,298 --> 00:06:06,057
+For seven, for minus a half,
+for a number with a thousand digits.
+
+99
+00:06:06,197 --> 00:06:08,817
+How can we know that,
+when we can't try them all?
+
+100
+00:06:11,137 --> 00:06:13,977
+Put your number in a box,
+and close the lid.
+
+101
+00:06:14,237 --> 00:06:17,737
+Add three, and that's one
+box and three pebbles.
+
+102
+00:06:17,937 --> 00:06:21,037
+Double it. Two boxes, six pebbles.
+
+103
+00:06:21,257 --> 00:06:22,457
+Take away four.
+
+104
+00:06:22,658 --> 00:06:24,737
+Two boxes, two pebbles.
+
+105
+00:06:24,937 --> 00:06:27,837
+Halve it. One box, one pebble.
+
+106
+00:06:28,072 --> 00:06:31,451
+And now take away the box,
+with whatever is inside.
+
+107
+00:06:32,271 --> 00:06:36,971
+One pebble. We never opened the lid,
+so it never mattered what was in there.
+
+108
+00:06:37,206 --> 00:06:38,906
+That's all a letter is.
+
+109
+00:06:38,987 --> 00:06:42,266
+A box with a number in it
+that nobody has looked into.
+
+110
+00:06:42,427 --> 00:06:47,246
+Call it n, and a few short lines do
+the work of infinitely many checks.
+
+111
+00:06:50,627 --> 00:06:53,366
+Letters follow the same rules as numbers.
+
+112
+00:06:53,466 --> 00:06:56,046
+Two times, n plus three.
+
+113
+00:06:56,206 --> 00:07:00,806
+That's two rows, and in every row
+there's a box and three pebbles.
+
+114
+00:07:00,906 --> 00:07:03,387
+So it's two n, plus six.
+
+115
+00:07:03,547 --> 00:07:06,586
+The factor goes to everyone
+inside the bracket.
+
+116
+00:07:06,786 --> 00:07:09,685
+And what if there are
+brackets on both sides?
+
+117
+00:07:09,906 --> 00:07:13,065
+a plus b, times c plus d.
+
+118
+00:07:14,846 --> 00:07:17,385
+Draw a rectangle with those two sides.
+
+119
+00:07:17,446 --> 00:07:21,705
+Cut it once across, and once down,
+and you get four tiles.
+
+120
+00:07:21,985 --> 00:07:25,625
+a c, a d, b c, b d.
+
+121
+00:07:25,906 --> 00:07:29,205
+Everyone in the first bracket
+meets everyone in the second.
+
+122
+00:07:29,360 --> 00:07:30,920
+Now make it a square.
+
+123
+00:07:31,240 --> 00:07:33,580
+a plus b, times itself.
+
+124
+00:07:33,920 --> 00:07:36,221
+One big tile, a squared.
+
+125
+00:07:36,420 --> 00:07:38,760
+One small tile, b squared.
+
+126
+00:07:38,901 --> 00:07:42,221
+And two tiles in between
+that have the same size.
+
+127
+00:07:42,422 --> 00:07:48,041
+Two a b. They may well be the most
+forgotten tiles in all of mathematics.
+
+128
+00:07:48,235 --> 00:07:51,155
+Then let's put them to work,
+so we remember them.
+
+129
+00:07:51,516 --> 00:07:54,915
+What's thirteen times thirteen,
+without a pencil?
+
+130
+00:07:58,235 --> 00:08:00,575
+Thirteen is ten plus three.
+
+131
+00:08:00,735 --> 00:08:04,096
+The big tile is a hundred,
+the small one is nine,
+
+132
+00:08:04,136 --> 00:08:06,635
+and the two in between are thirty each.
+
+133
+00:08:06,735 --> 00:08:09,015
+That makes a hundred and sixty-nine.
+
+134
+00:08:09,170 --> 00:08:13,569
+And if you forget the two in between,
+the floor is sixty tiles short,
+
+135
+00:08:13,610 --> 00:08:15,289
+and somebody will notice.
+
+136
+00:08:15,451 --> 00:08:17,830
+The same cut works in space, too.
+
+137
+00:08:17,990 --> 00:08:20,790
+A cube falls apart into eight blocks.
+
+138
+00:08:20,870 --> 00:08:25,170
+One big one, one small one,
+and three of each kind in between.
+
+139
+00:08:28,451 --> 00:08:30,670
+A letter can also be a riddle.
+
+140
+00:08:30,971 --> 00:08:35,751
+Three boxes and two pebbles weigh
+exactly as much as one box and
+
+141
+00:08:35,791 --> 00:08:36,991
+eight pebbles.
+
+142
+00:08:37,191 --> 00:08:38,990
+All the boxes are alike.
+
+143
+00:08:39,150 --> 00:08:41,071
+How many pebbles are in a box?
+
+144
+00:08:44,571 --> 00:08:47,711
+There's one rule,
+and it's the balance itself.
+
+145
+00:08:47,890 --> 00:08:50,890
+Whatever you do on one side,
+do on the other.
+
+146
+00:08:51,211 --> 00:08:53,550
+Take two pebbles from both sides.
+
+147
+00:08:53,711 --> 00:08:55,711
+Take one box from both sides.
+
+148
+00:08:55,971 --> 00:08:58,990
+Now two boxes weigh as
+much as six pebbles.
+
+149
+00:08:59,250 --> 00:09:01,471
+So one box holds three.
+
+150
+00:09:01,591 --> 00:09:05,951
+And we can check it. Three times three,
+plus two, is eleven.
+
+151
+00:09:06,150 --> 00:09:08,430
+Three plus eight is eleven too.
+
+152
+00:09:11,870 --> 00:09:14,230
+And that brings us to the old riddle.
+
+153
+00:09:14,390 --> 00:09:17,191
+In the early ninth century, in Baghdad,
+
+154
+00:09:17,230 --> 00:09:21,930
+Muhammad ibn Musa al-Khwarizmi wrote
+a book about solving equations.
+
+155
+00:09:22,171 --> 00:09:25,530
+One of the two moves
+in its title is al-jabr,
+
+156
+00:09:25,610 --> 00:09:28,451
+and that's where the word
+algebra comes from.
+
+157
+00:09:28,630 --> 00:09:31,571
+The word algorithm comes
+from his own name.
+
+158
+00:09:31,735 --> 00:09:34,475
+There isn't a single symbol in that book.
+
+159
+00:09:34,654 --> 00:09:36,954
+Everything is written out in words.
+
+160
+00:09:37,195 --> 00:09:41,735
+One square, and ten roots of the same,
+amount to thirty-nine.
+
+161
+00:09:42,654 --> 00:09:47,314
+In our letters, x squared,
+plus ten x, is thirty-nine.
+
+162
+00:09:47,475 --> 00:09:48,954
+We're looking for a number.
+
+163
+00:09:49,075 --> 00:09:53,735
+Its square, and ten times the number
+itself, make thirty-nine together.
+
+164
+00:09:56,034 --> 00:09:57,875
+He solved it with tiles.
+
+165
+00:09:58,034 --> 00:10:00,154
+Here's a square with side x.
+
+166
+00:10:00,434 --> 00:10:05,814
+Cut the ten x into two strips,
+five wide, and lay them along two sides.
+
+167
+00:10:06,674 --> 00:10:11,334
+It's almost a square.
+Only a corner is missing, five by five.
+
+168
+00:10:11,488 --> 00:10:14,107
+Twenty-five. So let's fill it in.
+
+169
+00:10:14,307 --> 00:10:17,327
+And whatever we do on one side,
+we do on the other.
+
+170
+00:10:17,488 --> 00:10:20,467
+Thirty-nine plus
+twenty-five is sixty-four.
+
+171
+00:10:20,715 --> 00:10:24,375
+Now it's a whole square,
+and it has sixty-four tiles.
+
+172
+00:10:24,434 --> 00:10:26,235
+So its side is eight.
+
+173
+00:10:27,095 --> 00:10:30,534
+Then x plus five is eight, and x is three.
+
+174
+00:10:30,735 --> 00:10:33,454
+Nine, plus thirty, is thirty-nine.
+
+175
+00:10:35,174 --> 00:10:36,535
+That's where he stopped.
+
+176
+00:10:36,575 --> 00:10:38,174
+But we have a mirror.
+
+177
+00:10:39,914 --> 00:10:42,014
+Eight times eight is sixty-four.
+
+178
+00:10:42,054 --> 00:10:45,754
+But minus eight, times minus eight,
+is sixty-four, too.
+
+179
+00:10:46,059 --> 00:10:51,860
+So x plus five can also be minus eight,
+and then x is minus thirteen.
+
+180
+00:10:52,019 --> 00:10:55,600
+Its square is a hundred and sixty-nine,
+we've just seen that one.
+
+181
+00:10:55,759 --> 00:10:59,400
+Ten times minus thirteen takes
+away a hundred and thirty.
+
+182
+00:10:59,440 --> 00:11:01,579
+And what's left is thirty-nine.
+
+183
+00:11:03,100 --> 00:11:08,199
+A second answer. And it was there all along,
+on the other side of zero.
+
+184
+00:11:11,700 --> 00:11:15,860
+So, what does it take to make
+subtraction always possible?
+
+185
+00:11:18,120 --> 00:11:22,860
+A zero, and for every number,
+a mirror image that cancels it.
+
+186
+00:11:23,033 --> 00:11:27,553
+Keep that in mind. We'll meet it again
+with things that aren't numbers at all.
+
+187
+00:11:27,854 --> 00:11:29,813
+The turns of a triangle.
+
+188
+00:11:29,933 --> 00:11:31,733
+The loops on a surface.
+
+189
+00:11:32,014 --> 00:11:35,413
+By then, it will have
+a name of its own, a group.
+
+190
+00:11:36,214 --> 00:11:38,494
+All the pictures from
+today are in the book,
+
+191
+00:11:38,533 --> 00:11:40,974
+and you can move every
+one of them yourself.
+
+192
+00:11:41,014 --> 00:11:42,333
+The link is below.
+
+193
+00:11:42,572 --> 00:11:44,351
+Next time, a question.
+
+194
+00:11:44,652 --> 00:11:48,991
+If today is Tuesday, what day
+will it be in a hundred days?
+
+195
+00:11:49,258 --> 00:11:52,057
+And we won't be counting on our fingers.

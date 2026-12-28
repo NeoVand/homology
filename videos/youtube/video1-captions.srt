@@ -1,0 +1,921 @@
+1
+00:00:01,500 --> 00:00:05,339
+What does the curvature of a surface
+have to do with the way electricity
+
+2
+00:00:05,379 --> 00:00:07,280
+flows through a thin crystal?
+
+3
+00:00:07,719 --> 00:00:11,339
+Or a knot, with the shape
+hidden in a cloud of data?
+
+4
+00:00:11,800 --> 00:00:16,160
+Or the theorems of calculus,
+with a staircase that can't exist?
+
+5
+00:00:17,239 --> 00:00:20,739
+They come from different subjects,
+and different centuries.
+
+6
+00:00:20,800 --> 00:00:23,939
+They were studied by people
+who mostly never met.
+
+7
+00:00:24,158 --> 00:00:27,398
+And underneath all of them
+runs the same idea.
+
+8
+00:00:27,559 --> 00:00:31,599
+It grew out of questions about shape,
+a little over a hundred years ago,
+
+9
+00:00:31,638 --> 00:00:36,058
+and it's been connecting distant parts
+of mathematics and science ever since.
+
+10
+00:00:36,539 --> 00:00:39,478
+The field is called algebraic topology.
+
+11
+00:00:39,579 --> 00:00:44,679
+This series is about its two central
+theories, homology and cohomology.
+
+12
+00:00:44,801 --> 00:00:46,881
+And we'll build them from scratch.
+
+13
+00:00:50,280 --> 00:00:52,021
+You don't need much to begin.
+
+14
+00:00:56,280 --> 00:00:59,761
+If you can add, subtract,
+multiply and divide,
+
+15
+00:00:59,801 --> 00:01:01,900
+we can build everything else together.
+
+16
+00:01:02,581 --> 00:01:06,541
+Today, we'd like to show you
+the whole landscape from above.
+
+17
+00:01:06,680 --> 00:01:08,861
+You don't have to follow every detail.
+
+18
+00:01:09,100 --> 00:01:13,881
+Each of these ideas will come back later,
+slowly, with everything it needs.
+
+19
+00:01:17,200 --> 00:01:19,141
+Let's begin with two shapes.
+
+20
+00:01:19,340 --> 00:01:24,181
+This is a sphere, and this is a torus,
+the surface of a ring.
+
+21
+00:01:24,441 --> 00:01:27,500
+You can bend them and stretch
+them as much as you like,
+
+22
+00:01:27,540 --> 00:01:29,221
+as long as nothing tears.
+
+23
+00:01:29,460 --> 00:01:31,961
+Could you ever turn one into the other?
+
+24
+00:01:34,421 --> 00:01:36,641
+It certainly looks impossible.
+
+25
+00:01:36,740 --> 00:01:38,701
+But how would you prove it?
+
+26
+00:01:38,861 --> 00:01:41,981
+There are infinitely many
+ways to bend a sphere.
+
+27
+00:01:42,141 --> 00:01:45,580
+You could try for a hundred years,
+and fail every time,
+
+28
+00:01:45,620 --> 00:01:48,001
+and maybe you just missed the right one.
+
+29
+00:01:48,980 --> 00:01:50,421
+That's the difficulty.
+
+30
+00:01:50,521 --> 00:01:53,000
+How do you show that
+something is impossible,
+
+31
+00:01:53,040 --> 00:01:55,521
+when you can't check every possibility?
+
+32
+00:01:55,840 --> 00:02:00,441
+In 1895, Henri Poincaré laid
+the foundations of an answer.
+
+33
+00:02:00,801 --> 00:02:05,181
+Stop working with the shape itself,
+and attach a piece of algebra to it.
+
+34
+00:02:05,281 --> 00:02:08,561
+It could be a number,
+or a group, or a vector space.
+
+35
+00:02:08,661 --> 00:02:12,701
+It has to be something you can calculate,
+and something that can't change,
+
+36
+00:02:12,741 --> 00:02:15,121
+no matter how the shape is deformed.
+
+37
+00:02:16,260 --> 00:02:20,521
+So if the algebra comes out different,
+the shapes have to be different.
+
+38
+00:02:20,600 --> 00:02:23,641
+And you never had to check
+a single deformation.
+
+39
+00:02:23,741 --> 00:02:28,081
+And that is a proof.
+Shape goes in, algebra comes out.
+
+40
+00:02:28,222 --> 00:02:32,622
+It turned out to be one of the most
+powerful ideas in all of mathematics.
+
+41
+00:02:35,981 --> 00:02:40,562
+The simplest piece of algebra you could
+attach to a shape is a single number.
+
+42
+00:02:40,801 --> 00:02:45,902
+Take a cube. It has eight corners,
+twelve edges, and six faces.
+
+43
+00:02:46,181 --> 00:02:49,622
+Eight, minus twelve, plus six, is two.
+
+44
+00:02:49,992 --> 00:02:51,992
+Now take an icosahedron.
+
+45
+00:02:52,092 --> 00:02:56,313
+It has twelve corners,
+thirty edges, and twenty faces.
+
+46
+00:02:57,293 --> 00:03:00,093
+Twelve, minus thirty, plus twenty.
+
+47
+00:03:00,173 --> 00:03:01,393
+That's two again.
+
+48
+00:03:01,612 --> 00:03:07,793
+In 1750, Leonhard Euler noticed that
+for solids like these, it's always two.
+
+49
+00:03:08,013 --> 00:03:09,212
+Why would that be?
+
+50
+00:03:12,212 --> 00:03:14,893
+Draw a new edge across one of the faces.
+
+51
+00:03:14,992 --> 00:03:20,152
+That's one more edge, and it splits
+the face in two, so that's one more face.
+
+52
+00:03:20,372 --> 00:03:22,212
+In the sum, they cancel.
+
+53
+00:03:22,413 --> 00:03:26,712
+You can cut the surface as finely as
+you want, and the number doesn't move.
+
+54
+00:03:27,122 --> 00:03:29,623
+So it was never really about the cube.
+
+55
+00:03:29,663 --> 00:03:32,103
+It belongs to the sphere underneath.
+
+56
+00:03:32,383 --> 00:03:35,563
+Now cut a torus into patches,
+and count again.
+
+57
+00:03:37,562 --> 00:03:40,483
+This time it's zero, however you cut it.
+
+58
+00:03:40,661 --> 00:03:44,397
+And once you know that the cutting
+doesn't matter, you have your proof.
+
+59
+00:03:44,621 --> 00:03:50,161
+Two is not zero, so no deformation
+will ever turn a sphere into a torus.
+
+60
+00:03:53,520 --> 00:03:57,061
+But one number can't tell you
+everything about a shape.
+
+61
+00:03:57,241 --> 00:04:00,721
+What is it that the torus has,
+and the sphere doesn't?
+
+62
+00:04:01,027 --> 00:04:02,848
+Draw a loop on the sphere.
+
+63
+00:04:03,048 --> 00:04:06,508
+Whatever loop you draw,
+it's the boundary of a region.
+
+64
+00:04:06,807 --> 00:04:10,367
+Now draw this loop on the torus,
+and cut along it.
+
+65
+00:04:12,407 --> 00:04:14,608
+The surface stays in one piece.
+
+66
+00:04:14,707 --> 00:04:17,827
+So this loop isn't
+the boundary of anything.
+
+67
+00:04:17,911 --> 00:04:20,551
+And here's a second one,
+running the other way.
+
+68
+00:04:20,911 --> 00:04:24,671
+Every other loop on the torus is,
+in a precise sense,
+
+69
+00:04:24,771 --> 00:04:28,531
+some number of the first,
+plus some number of the second.
+
+70
+00:04:30,012 --> 00:04:32,072
+That's the idea of homology.
+
+71
+00:04:32,291 --> 00:04:36,192
+Take all the closed loops,
+treat two of them as the same whenever
+
+72
+00:04:36,232 --> 00:04:39,551
+together they bound a region,
+and look at what's left.
+
+73
+00:04:39,742 --> 00:04:44,602
+Which means that a loop that bounds
+a region all by itself counts as zero.
+
+74
+00:04:44,802 --> 00:04:47,782
+That's why, on the sphere,
+nothing is left.
+
+75
+00:04:48,843 --> 00:04:52,043
+To calculate it,
+we cut the shape into triangles,
+
+76
+00:04:52,083 --> 00:04:55,342
+and we write down which edges
+belong to which triangle,
+
+77
+00:04:55,382 --> 00:04:57,902
+and which corners belong to which edge.
+
+78
+00:04:58,202 --> 00:05:02,902
+The shape becomes a few matrices,
+and the question becomes linear algebra.
+
+79
+00:05:03,161 --> 00:05:05,342
+You can do it by hand for a torus.
+
+80
+00:05:05,483 --> 00:05:10,502
+A computer can do it in ten dimensions,
+for shapes that nobody will ever see.
+
+81
+00:05:11,442 --> 00:05:15,822
+In 1925, Emmy Noether pointed out
+what these calculations had been
+
+82
+00:05:15,862 --> 00:05:17,382
+about all along.
+
+83
+00:05:17,663 --> 00:05:21,342
+Loops can be added and subtracted,
+so they form a group.
+
+84
+00:05:21,583 --> 00:05:24,082
+For the sphere, that group is zero.
+
+85
+00:05:24,223 --> 00:05:27,682
+For the torus, it's two
+copies of the integers.
+
+86
+00:05:27,843 --> 00:05:30,622
+And the whole idea fits in one line.
+
+87
+00:05:30,762 --> 00:05:33,483
+The cycles, modulo the boundaries.
+
+88
+00:05:35,382 --> 00:05:38,402
+It's a short line,
+and there's a lot inside it.
+
+89
+00:05:38,543 --> 00:05:42,382
+By the time we get there,
+every symbol will be an old friend.
+
+90
+00:05:45,723 --> 00:05:49,282
+Sometimes, the algebra
+sees what our eyes can't.
+
+91
+00:05:49,562 --> 00:05:51,442
+This is the Klein bottle.
+
+92
+00:05:51,583 --> 00:05:54,762
+There's a loop on it that isn't
+the boundary of anything.
+
+93
+00:05:54,923 --> 00:05:58,342
+But go around that same
+loop twice, and now it is.
+
+94
+00:06:01,002 --> 00:06:04,983
+So twice the loop is zero,
+but the loop itself isn't.
+
+95
+00:06:05,062 --> 00:06:07,522
+That can't happen with ordinary numbers.
+
+96
+00:06:07,862 --> 00:06:11,621
+With loops it can,
+and no drawing prepares you for that.
+
+97
+00:06:11,762 --> 00:06:15,121
+The algebra finds it on its own,
+and it's telling you something
+
+98
+00:06:15,161 --> 00:06:16,661
+true about the shape.
+
+99
+00:06:16,862 --> 00:06:20,601
+On this surface, nobody can
+say which way is clockwise.
+
+100
+00:06:23,982 --> 00:06:27,201
+So far, we've been turning
+shapes into algebra.
+
+101
+00:06:27,442 --> 00:06:31,541
+The step that made it a language
+is that homology also translates
+
+102
+00:06:31,581 --> 00:06:33,481
+the maps between shapes.
+
+103
+00:06:33,862 --> 00:06:36,641
+Send one space continuously into another,
+
+104
+00:06:36,682 --> 00:06:38,841
+and you get a map between their groups.
+
+105
+00:06:39,041 --> 00:06:42,382
+Do two maps in a row,
+and the algebra does the same.
+
+106
+00:06:43,141 --> 00:06:48,401
+And then an impossible map between
+shapes becomes an impossible equation.
+
+107
+00:06:48,661 --> 00:06:50,221
+Here's a famous example.
+
+108
+00:06:50,482 --> 00:06:55,721
+Take a disk, and move all its points around,
+continuously, any way you like,
+
+109
+00:06:55,762 --> 00:06:57,500
+without leaving the disk.
+
+110
+00:06:57,682 --> 00:07:01,221
+At least one of them ends up
+exactly where it started.
+
+111
+00:07:02,562 --> 00:07:04,481
+And there's no way around it.
+
+112
+00:07:04,581 --> 00:07:07,101
+This is Brouwer's fixed point theorem.
+
+113
+00:07:07,247 --> 00:07:10,907
+With homology, the heart
+of the proof is a single line.
+
+114
+00:07:11,067 --> 00:07:14,067
+You can't pass from the integers,
+through zero,
+
+115
+00:07:14,108 --> 00:07:16,227
+and come out as the integers again.
+
+116
+00:07:16,408 --> 00:07:20,149
+John Nash used this theorem
+to prove that every finite game has
+
+117
+00:07:20,189 --> 00:07:21,389
+an equilibrium.
+
+118
+00:07:21,588 --> 00:07:25,588
+So a fact about the points
+of a disk ends up in economics.
+
+119
+00:07:28,968 --> 00:07:30,948
+Then there's cohomology.
+
+120
+00:07:31,149 --> 00:07:35,128
+It looks at the same spaces,
+but it turns the question around.
+
+121
+00:07:35,269 --> 00:07:38,948
+Instead of collecting pieces
+of a shape, it measures them.
+
+122
+00:07:39,468 --> 00:07:41,868
+Go back to that impossible staircase.
+
+123
+00:07:42,108 --> 00:07:47,488
+Every flight goes up, and every corner,
+on its own, is perfectly possible.
+
+124
+00:07:47,749 --> 00:07:51,269
+But if you keep climbing,
+you arrive back where you started.
+
+125
+00:07:53,569 --> 00:07:56,228
+Nothing is wrong at any single place.
+
+126
+00:07:56,269 --> 00:07:58,228
+It's only wrong as a whole.
+
+127
+00:07:58,528 --> 00:08:00,628
+And this is more than a drawing.
+
+128
+00:08:00,788 --> 00:08:04,788
+Roger Penrose, who published
+it with his father in 1958,
+
+129
+00:08:04,848 --> 00:08:08,649
+later pointed out that the impossibility is,
+quite literally,
+
+130
+00:08:08,689 --> 00:08:10,488
+a cohomology class.
+
+131
+00:08:11,528 --> 00:08:14,348
+The same thing happens
+with a network of sensors.
+
+132
+00:08:14,509 --> 00:08:17,149
+Every pair of neighbors agrees, and still,
+
+133
+00:08:17,189 --> 00:08:19,948
+the readings don't come
+from any one picture.
+
+134
+00:08:20,168 --> 00:08:23,588
+It happens with exchange rates,
+and with heights on a map.
+
+135
+00:08:23,810 --> 00:08:27,310
+Cohomology measures exactly
+what stands in the way.
+
+136
+00:08:27,389 --> 00:08:30,709
+It's the mathematics of going
+from local to global.
+
+137
+00:08:32,470 --> 00:08:35,569
+When the space is smooth,
+it becomes calculus.
+
+138
+00:08:35,710 --> 00:08:39,288
+Green's theorem, the divergence
+theorem, Stokes' theorem.
+
+139
+00:08:39,490 --> 00:08:42,090
+They're usually taught
+as three separate facts,
+
+140
+00:08:42,129 --> 00:08:44,090
+and they all turn out to be one.
+
+141
+00:08:44,429 --> 00:08:46,410
+Add up the changes inside a region,
+
+142
+00:08:46,450 --> 00:08:49,329
+and the answer is already
+written on its boundary.
+
+143
+00:08:50,350 --> 00:08:52,189
+And then there's curvature.
+
+144
+00:08:52,470 --> 00:08:57,529
+Take any closed surface, and add up
+how much it curves, at every point.
+
+145
+00:08:57,730 --> 00:09:01,409
+Now bend it, stretch it,
+reshape it completely.
+
+146
+00:09:01,570 --> 00:09:03,649
+The total never changes.
+
+147
+00:09:04,750 --> 00:09:07,309
+And it's Euler's number, times two pi.
+
+148
+00:09:07,490 --> 00:09:11,769
+The same number we got from
+counting corners, edges and faces.
+
+149
+00:09:11,952 --> 00:09:16,793
+Geometry, calculus and counting,
+all telling you the same thing.
+
+150
+00:09:20,173 --> 00:09:22,673
+Which brings us back
+to the first question.
+
+151
+00:09:22,932 --> 00:09:26,812
+What does curvature have to do
+with electricity in a crystal?
+
+152
+00:09:27,393 --> 00:09:30,493
+Cool a very thin sheet
+of the right material,
+
+153
+00:09:30,533 --> 00:09:33,212
+and put it in a strong magnetic field.
+
+154
+00:09:33,472 --> 00:09:38,013
+Its conductance climbs in steps,
+and every step is a whole number
+
+155
+00:09:38,052 --> 00:09:41,972
+times one basic unit,
+with astonishing precision.
+
+156
+00:09:42,352 --> 00:09:45,132
+Those whole numbers are cohomology.
+
+157
+00:09:45,393 --> 00:09:49,773
+They come from the same kind of sum
+as the total curvature of a surface.
+
+158
+00:09:50,013 --> 00:09:54,232
+The explanation was part
+of the 2016 Nobel Prize in Physics.
+
+159
+00:09:55,312 --> 00:09:57,452
+That's where the precision comes from.
+
+160
+00:09:57,552 --> 00:10:00,052
+A whole number can't drift a little.
+
+161
+00:10:00,350 --> 00:10:02,329
+Now take a cloud of data.
+
+162
+00:10:02,470 --> 00:10:06,490
+Thousands of points,
+in more dimensions than anyone can picture.
+
+163
+00:10:06,730 --> 00:10:11,350
+Persistent homology can tell you that
+there's a circle in it, or a torus.
+
+164
+00:10:11,610 --> 00:10:16,189
+People have used it on the shapes
+of proteins, and on the activity of neurons.
+
+165
+00:10:17,029 --> 00:10:18,870
+And then there are knots.
+
+166
+00:10:19,049 --> 00:10:23,569
+You can't always tell, just by looking,
+whether a knot can be undone.
+
+167
+00:10:23,830 --> 00:10:28,149
+But there is a homology theory
+for knots, and it always knows.
+
+168
+00:10:29,149 --> 00:10:32,149
+Quantum matter, data, knots.
+
+169
+00:10:32,370 --> 00:10:35,350
+These ideas were invented
+to understand shapes,
+
+170
+00:10:35,389 --> 00:10:37,990
+and then they started
+turning up everywhere.
+
+171
+00:10:41,389 --> 00:10:43,250
+So here's the road ahead.
+
+172
+00:10:43,350 --> 00:10:44,970
+We begin with the language.
+
+173
+00:10:45,090 --> 00:10:50,350
+Numbers, letters, a little geometry,
+and how to read a page of mathematics.
+
+174
+00:10:50,649 --> 00:10:55,090
+Then the foundations. Sets,
+groups, and linear algebra,
+
+175
+00:10:55,230 --> 00:10:57,769
+always with a reason for why we need them.
+
+176
+00:10:58,690 --> 00:11:00,490
+Then we get to spaces.
+
+177
+00:11:00,669 --> 00:11:05,370
+What continuity really means,
+how to build surfaces by gluing,
+
+178
+00:11:05,429 --> 00:11:09,970
+and how mathematicians found a complete
+list of all the closed ones.
+
+179
+00:11:10,850 --> 00:11:16,929
+Then homology, from its first definition,
+to fixed points, to knots, to data.
+
+180
+00:11:17,125 --> 00:11:23,125
+Then cohomology. Measurement, calculus,
+duality, sheaves, and curvature.
+
+181
+00:11:23,306 --> 00:11:25,586
+And finally, the bigger picture.
+
+182
+00:11:25,826 --> 00:11:29,706
+Categories, and some of the places
+where people are working today.
+
+183
+00:11:30,645 --> 00:11:34,605
+It's a long road, so here are
+four ideas to hold on to.
+
+184
+00:11:35,005 --> 00:11:37,245
+Treating different things as the same.
+
+185
+00:11:37,686 --> 00:11:41,066
+Asking what a map sends to zero,
+and what it reaches.
+
+186
+00:11:41,365 --> 00:11:44,566
+Writing shapes as sums that
+you can calculate with.
+
+187
+00:11:44,725 --> 00:11:46,846
+And turning arrows around.
+
+188
+00:11:47,206 --> 00:11:49,485
+They come back again and again.
+
+189
+00:11:49,625 --> 00:11:53,645
+Each time you meet one of them,
+it will feel a little more like your own.
+
+190
+00:11:57,025 --> 00:12:00,625
+This subject has a reputation
+for being out of reach.
+
+191
+00:12:00,979 --> 00:12:04,559
+But every idea in it was
+confusing to someone once,
+
+192
+00:12:04,599 --> 00:12:06,698
+including the people who discovered it.
+
+193
+00:12:06,839 --> 00:12:11,458
+So go slowly. Stop,
+go back, try things out.
+
+194
+00:12:11,619 --> 00:12:13,739
+It doesn't mean that you're bad at this.
+
+195
+00:12:13,778 --> 00:12:15,078
+That's how it's done.
+
+196
+00:12:15,979 --> 00:12:18,918
+Everything you've seen today
+comes from a free book,
+
+197
+00:12:18,958 --> 00:12:23,198
+with figures that you can turn,
+and stretch, and take apart yourself.
+
+198
+00:12:23,318 --> 00:12:24,519
+The link is below.
+
+199
+00:12:24,720 --> 00:12:29,019
+In the next video, we start at
+the very beginning, with numbers.
+
+200
+00:12:29,296 --> 00:12:30,615
+See you there.

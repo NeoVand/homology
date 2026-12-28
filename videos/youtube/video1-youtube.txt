@@ -1,0 +1,30 @@
+TITLE
+1. Homology and Cohomology from Scratch: The Big Picture
+
+DESCRIPTION
+What does the curvature of a surface have to do with the way electricity flows through a thin crystal? More than you'd think, and the road from one to the other runs through some of the loveliest ideas in mathematics.
+
+This is the first video of a long series on homology and cohomology, the art of turning shapes into algebra. We start from adding, subtracting, multiplying and dividing, and build everything else together. No rush, and no skipped steps.
+
+The whole course is also a free interactive book, with every figure there for you to turn, stretch and take apart:
+https://neovand.github.io/homology/
+
+This video goes with chapter 0.1:
+https://neovand.github.io/homology/prelude/shape-of-a-question/
+
+CHAPTERS
+0:00 A crystal and a curved surface
+0:50 What you need to begin
+1:17 Can a sphere become a torus?
+2:35 One number for a shape
+3:53 What the torus has and the sphere doesn't
+4:30 The idea of homology
+5:45 The Klein bottle
+6:23 Maps between shapes, and a point that can't move
+7:28 Cohomology
+7:53 The Penrose triangle
+8:32 One theorem behind three
+9:20 Back to the crystal
+10:41 The road ahead
+
+Voices and music were made with ElevenLabs.

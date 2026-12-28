@@ -1,0 +1,12 @@
+TITLE
+Homology and Cohomology from Scratch
+
+DESCRIPTION
+A shape can be bent, stretched and twisted until you hardly recognize it. Some things about it never change, and algebra can find them. This series is about how that works, and why the same ideas turn up in geometry, physics and data.
+
+We start from adding, subtracting, multiplying and dividing, and build everything else together, one idea per video: numbers and letters, sets and maps, groups, vector spaces, surfaces, and then homology and cohomology themselves. No rush, and no skipped steps.
+
+The videos are numbered, so start with number 1 and follow along. Video 1 is the big picture: don't worry if some of it goes by quickly, because we come back to all of it, slowly.
+
+The whole course is also a free interactive book, in English and Persian, with figures you can turn, stretch and take apart:
+https://neovand.github.io/homology/
