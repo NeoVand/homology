@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fan, square, house, chainTeX, setTeX, permSign, orderedBoundary, orderedBoundaryTerms, tetraCascade, belt, chainKey, houseBoundary, incentre, inset } from './chains';
+import { fan, square, house, chainTeX, setTeX, permSign, orderedBoundary, orderedBoundaryTerms, tetraCascade, belt, chainKey, houseBoundary, incentre, inset, patch, torusTriangles, walkRound } from './chains';
 import { SimplicialComplex, key } from '$lib/math/complex';
 import { boundaryZ2, homology, Z2HomologyBasis } from '$lib/math/homology';
 import { matmul, rankZ2, rankQ } from '$lib/math/linalg';
@@ -110,7 +110,7 @@ describe('two triangles sharing an edge (Figure 3.2.5)', () => {
 	});
 });
 
-describe('the house of Figures 3.2.6–3.2.7', () => {
+describe('the house of Figures 3.2.7–3.2.8', () => {
 	const K = house.K;
 	it('has boundary matrices of sizes 5×7 and 7×2 whose product is zero', () => {
 		const d1 = K.boundaryMatrix(1);
@@ -157,7 +157,38 @@ describe('the tetrahedron cascade (Figure 3.2.3)', () => {
 	});
 });
 
-describe('the conveyor belt (Figure 3.2.7)', () => {
+describe('walks round many triangles (Figure 3.2.6)', () => {
+	it('leave the rim of a patch, and go round it once', () => {
+		for (const n of [1, 2, 3, 4]) {
+			const all = patch(n);
+			const w = walkRound(all.map((x) => x.tri));
+			expect([w.triangles, w.steps, w.left]).toEqual([6 * n * n, 18 * n * n, 6 * n]);
+			// (each ring adds its own triangles: the picture of size n is the big one without its outer rings)
+			expect(patch(4).filter((x) => x.ring <= n).length).toBe(all.length);
+			const next = new Map(w.rest.map((s) => s.split(' ') as [string, string]));
+			let at = w.rest[0].split(' ')[0];
+			const seen = new Set<string>();
+			while (!seen.has(at)) {
+				seen.add(at);
+				at = next.get(at)!;
+				const [i, j] = at.split(',').map(Number);
+				expect(Math.max(Math.abs(i), Math.abs(j), Math.abs(i + j))).toBe(n);
+			}
+			expect(seen.size).toBe(6 * n);
+		}
+	});
+	it('leave nothing on a torus', () => {
+		const [nu, nv] = [20, 10];
+		const w = walkRound(torusTriangles(nu, nv), ([i, j]) => `${i % nu},${j % nv}`);
+		expect([w.triangles, w.steps, w.left]).toEqual([400, 1200, 0]);
+	});
+	it('leave the outer sides of two triangles', () => {
+		const w = walkRound([[[0, 1], [-1, 0], [0, 0]], [[0, 0], [1, 0], [0, 1]]]);
+		expect([w.steps, w.left]).toEqual([6, 4]);
+	});
+});
+
+describe('the conveyor belt (Figure 3.2.8)', () => {
 	const K = house.K;
 	const all1 = subsets(K.count(1));
 	const isCycle = (c: number[]) => boundaryZ2(K, 1, c).length === 0;

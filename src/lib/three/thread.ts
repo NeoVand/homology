@@ -35,7 +35,7 @@ const vertex = /* glsl */ `
 `;
 
 const fragment = /* glsl */ `
-	uniform float uTime, uTo, uFrom, uStrength, uPhase, uSpeed, uWaves, uHue, uWidth, uHalo, uScale, uOwn;
+	uniform float uTime, uTo, uFrom, uStrength, uPhase, uSpeed, uWaves, uHue, uWidth, uHalo, uScale, uOwn, uClosed;
 	uniform vec3 uTone;
 	varying float U, X;
 	${lightGLSL}
@@ -58,12 +58,14 @@ const fragment = /* glsl */ `
 		// where the light is strongest, wandering along the thread
 		float w = 0.5 + 0.5 * cos(k * (U * uWaves - uTime * uSpeed - uPhase));
 		w = w * w * w;
-		float w2 = 0.5 + 0.5 * cos(k * (U * uWaves * 1.7 - uTime * uSpeed * 1.37 - uPhase * 2.3));
+		float w2 = 0.5 + 0.5 * cos(k * (U * uWaves * mix(1.7, 2.0, uClosed) - uTime * uSpeed * 1.37 - uPhase * 2.3));
 		float I = mix(0.34 + w, 0.60 + 0.42 * w, uOwn) + 0.18 * w2;
 		// the head of a thread that is still growing
 		float head = exp(-pow((U - uTo) / 0.02, 2.0)) * step(uTo, 0.9995);
 		I += 1.1 * head;
-		float e = smoothstep(0.0, 0.05, U) * smoothstep(1.0, 0.95, U) * (1.0 - smoothstep(uTo, uTo + 0.02, U)) * smoothstep(uFrom - 0.02, uFrom + 0.02, U);
+		// its ends are soft; a closed one has none once it has come round
+		float ends = mix(smoothstep(0.0, 0.05, U) * smoothstep(1.0, 0.95, U), 1.0, uClosed * smoothstep(0.96, 1.0, uTo));
+		float e = ends * (1.0 - smoothstep(uTo, uTo + 0.02, U)) * smoothstep(uFrom - 0.02, uFrom + 0.02, U);
 		// (never thinner than the finest line a screen can show)
 		float cw = max(uWidth, 0.55 / uScale);
 		float core = exp(-X * X / (2.0 * cw * cw));
@@ -92,6 +94,8 @@ export interface ThreadOptions {
 	hue?: number;
 	/** one colour of its own instead: then only the brightness travels */
 	tone?: PaletteName;
+	/** it comes back to where it began (give it a whole number of waves) */
+	closed?: boolean;
 	order?: number;
 }
 
@@ -136,7 +140,8 @@ export class Thread {
 			uWaves: { value: o.waves ?? 1 },
 			uHue: { value: o.hue ?? 0 },
 			uTone: { value: shaderColor(o.tone ?? 'gold') },
-			uOwn: { value: o.tone ? 1 : 0 }
+			uOwn: { value: o.tone ? 1 : 0 },
+			uClosed: { value: o.closed ? 1 : 0 }
 		};
 		this.mesh = new THREE.Mesh(
 			g,

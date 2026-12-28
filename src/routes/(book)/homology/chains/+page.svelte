@@ -25,6 +25,7 @@
 	import TetraCascade from '$lib/figures/homology/chains/TetraCascade.svelte';
 	import OrientationSigns from '$lib/figures/homology/chains/OrientationSigns.svelte';
 	import ModTwoVsIntegers from '$lib/figures/homology/chains/ModTwoVsIntegers.svelte';
+	import StepsThatCancel from '$lib/figures/homology/chains/StepsThatCancel.svelte';
 	import BoundaryMatrices from '$lib/figures/homology/chains/BoundaryMatrices.svelte';
 	import ConveyorBelt from '$lib/figures/homology/chains/ConveyorBelt.svelte';
 </script>
@@ -540,8 +541,22 @@
 	oriented triangles the inner edges cancel and only the outer rim survives, which is what mod 2 gave us for free.
 </p>
 
+<Figure num="3.2.6" title="Steps that cancel" hint="Let the steps cancel · try more triangles · drag to turn">
+	<StepsThatCancel />
+	{#snippet caption()}
+		The boundary of the sum of all the triangles, taken step by step. Every triangle is walked round once, all in the same direction of rotation. Each inner
+		edge then belongs to two walks, which take it in opposite directions, so both steps cancel. What is left, in teal, is the rim. On a torus every edge is an
+		inner edge.
+	{/snippet}
+</Figure>
+
 <p>
-	Can the triangles of a whole surface be oriented coherently? That is the question of orientability from <Ref to="topology/manifolds" />, and on a Möbius band
+	On the torus nothing is left over. Its four hundred triangles add up to a 2-chain whose boundary is \(0\), because the surface has no rim and because all the
+	triangles turn the same way.
+</p>
+
+<p>
+	Can the triangles of a whole surface always be oriented coherently? That is the question of orientability from <Ref to="topology/manifolds" />, and on a Möbius band
 	the answer is no. Take each of its triangles once, turned whichever way you like: at least one inner edge is left with a coefficient \(\pm 2\) that refuses to
 	cancel. Remember that \(2\). You will see it again in <Ref to="homology/computing" />.
 </p>
@@ -666,7 +681,7 @@
 	a square made of two filled triangles, and the roof is an empty triangle.
 </p>
 
-<Figure num="3.2.6" title="Boundary matrices" hint="Hover or tap any entry · reduce mod 2">
+<Figure num="3.2.7" title="Boundary matrices" hint="Hover or tap any entry · reduce mod 2">
 	<BoundaryMatrices />
 	{#snippet caption()}
 		Each column of \(\partial_1\) (\(5 \times 7\)) and \(\partial_2\) (\(7 \times 2\)) is the boundary of one simplex. Hovering over an entry lights up the column’s
@@ -696,7 +711,7 @@
 
 <Question title="Reading the rows">
 	<p>
-		In \(\partial_2\) of Figure 3.2.6, the row of the diagonal \([1,2]\) has two nonzero entries, the rows of \([0,1], [0,2], [1,3], [2,3]\) have one each, and the
+		In \(\partial_2\) of Figure 3.2.7, the row of the diagonal \([1,2]\) has two nonzero entries, the rows of \([0,1], [0,2], [1,3], [2,3]\) have one each, and the
 		rows of \([2,4]\) and \([3,4]\) are entirely zero. What do these three kinds of rows mean geometrically?
 	</p>
 	<p>
@@ -714,7 +729,7 @@
 </p>
 \[ \dim(\text{cycles}) = n_k - \rank \partial_k, \qquad \dim(\text{boundaries}) = \rank \partial_{k+1}. \]
 <p>
-	Take the house of Figure 3.2.6, and count over \(\Z/2\). It has \(5\) vertices and \(7\) edges and is in one piece, so by Kirchhoff’s formula the 1-cycles form a space of dimension \(7 - 5 + 1 = 3\), and \(\partial_1\) has rank \(7 - 3 = 4\). The rims of the two triangles are different and neither is empty, so \(\partial_2\) has rank \(2\), and the 1-boundaries form a space of dimension \(2\). Three independent cycles, two independent boundaries: one hole, the empty triangle in the roof. Computing ranks
+	Take the house of Figure 3.2.7, and count over \(\Z/2\). It has \(5\) vertices and \(7\) edges and is in one piece, so by Kirchhoff’s formula the 1-cycles form a space of dimension \(7 - 5 + 1 = 3\), and \(\partial_1\) has rank \(7 - 3 = 4\). The rims of the two triangles are different and neither is empty, so \(\partial_2\) has rank \(2\), and the 1-boundaries form a space of dimension \(2\). Three independent cycles, two independent boundaries: one hole, the empty triangle in the roof. Computing ranks
 	efficiently, by row reduction, is the business of <Ref to="homology/computing" />.
 </p>
 
@@ -781,10 +796,10 @@
 	</p>
 </Proof>
 
-<Figure num="3.2.7" title="A chain complex as a conveyor belt" hint="Step through · tap a chain">
+<Figure num="3.2.8" title="A chain complex as a conveyor belt" hint="Step through · tap a chain">
 	<ConveyorBelt />
 	{#snippet caption()}
-		Each little house is one chain, mod 2, of the complex in Figure 3.2.6. Chains travel along the belt, losing a dimension at each \(\partial\). The teal
+		Each little house is one chain, mod 2, of the complex in Figure 3.2.7. Chains travel along the belt, losing a dimension at each \(\partial\). The teal
 		region \(\bdy{B_1}\) is everything \(\partial_2\) produces; the gold region \(\cyc{Z_1}\) is everything \(\partial_1\) sends to \(0\). The law
 		\(\partial\partial = 0\) puts the teal inside the gold, and the gap between them, the rose row of the last step, is what homology measures.
 	{/snippet}
