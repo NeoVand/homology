@@ -2,7 +2,7 @@
 import { THREE, type Shot, words, seg, win, lerp, key, clamp, TAU } from '../v1/eng';
 import { cornerMark } from '../v1/ergo';
 import { Cloud, Lines, ring, onTorus } from '../v1/kit';
-import { V, bent, unseen, by, line, straight, pebble, Panels, Board, liveAddr, addr, rnd, GO, TE, VI } from './kit4';
+import { V, veil, bent, unseen, by, line, straight, pebble, Panels, Board, liveAddr, addr, rnd, GO, TE, VI } from './kit4';
 import { sheet, lamp } from '../v3/kit3';
 import { onSolid, wide, paint, N } from './s_01';
 import { who } from '../v1/who';
@@ -16,7 +16,7 @@ export const shots: Record<string, Shot> = {
 			const cross = (c: any[]) => { const g = new THREE.Group(); s.add(g); const L = [V(1), V(0, 1), V(0, 0, 1)].map((d, i) => line(g, straight(d.clone().multiplyScalar(-2.5), d.clone().multiplyScalar(2.5)), c[i], { width: 1.3, halo: 10, waves: 0.7 }, 40)); return { g, L }; }, X = cross(['gold', 'teal', 'violet']), Y = cross(['rose', 'rose', 'rose']), a: number[] = [0, 0, 0], b: number[] = [0, 0, 0], M4 = new THREE.Matrix4(), q = V();
 			const l1 = s.live(() => liveAddr(a), { x: 0, y: 0, s: 64, in: fe, out: [sa - 0.2, 0.7] }), l2 = s.live(() => `\\textcolor{#f28db6}{${liveAddr(b).replace(/\\textcolor\{#[0-9a-f]+\}/g, '')}}`, { x: 0, y: 0, s: 64, in: el - 0.1, out: [sa - 0.2, 0.7] }); s.tex(`720^\\circ`, { x: 960, y: 955, s: 120, c: 'var(--gold)', in: sa + 0.3 }); void be;
 			s.on((t) => { s.orbit(-4 + 0.4 * (t - s.a), 7, 14, [0, -0.12, 0]); const f = seg(t, s.a, s.a + 1); G.rotation.y = 0.4 + 0.07 * (t - s.a); G.updateMatrixWorld(true); const go = seg(t, sa - 0.4, sa + 1.2); for (let i = 0; i < N; i++) { const m = seg(t, s.a + 0.6 + 1.2 * rnd(i, 12), ag + 0.8 + 1.2 * rnd(i, 12)); v.copy(A[i]); if (i) { v.x += 0.1 * Math.sin(0.35 * t + 6 * rnd(i, 13)); v.y += 0.08 * Math.sin(0.3 * t + 6 * rnd(i, 14)); } v.lerp(P[i], m); C.p[3 * i] = v.x; C.p[3 * i + 1] = v.y; C.p[3 * i + 2] = v.z; if (!i) g.position.copy(v); } C.done(); C.k = f; g.fade(f); M.fade(go);
-				X.L.forEach((l, i) => l.at(t, seg(t, ag + 0.12 * i, ag + 1.2 + 0.12 * i), 0.95 * (1 - go))); Y.g.position.set(-0.75, -0.45, -0.45); Y.g.rotation.set(0.35, 0.5 + 0.1 * Math.sin(0.5 * (t - bu)), 0.42 + 0.12 * (t - bu)); Y.L.forEach((l, i) => l.at(t, seg(t, bu + 0.12 * i, bu + 1.2 + 0.12 * i), 0.95 * (1 - go))); Y.g.updateMatrixWorld(true); G.localToWorld(q.copy(g.position)); a[0] = q.x; a[1] = q.y; a[2] = q.z; by(s, l1, q, 250, -52); q.applyMatrix4(M4.copy(Y.g.matrixWorld).invert()); b[0] = q.x; b[1] = q.y; b[2] = q.z; by(s, l2, G.localToWorld(g.position.clone()), 268, 46); });
+				X.L.forEach((l, i) => l.at(t, seg(t, ag + 0.12 * i, ag + 1.2 + 0.12 * i), 0.95 * (1 - go))); Y.g.position.set(-0.75, -0.45, -0.45); Y.g.rotation.set(0.35, 0.5 + 0.1 * Math.sin(0.5 * (t - bu)), 0.42 + 0.12 * (t - bu)); Y.L.forEach((l, i) => l.at(t, seg(t, bu + 0.12 * i, bu + 1.2 + 0.12 * i), 0.95 * (1 - go))); Y.g.updateMatrixWorld(true); G.localToWorld(q.copy(g.position)); a[0] = q.x; a[1] = q.y; a[2] = q.z; by(s, l1, q, 250, -52); q.applyMatrix4(M4.copy(Y.g.matrixWorld).invert()); b[0] = q.x; b[1] = q.y; b[2] = q.z; by(s, l2, G.localToWorld(g.position.clone()), 268, 46); }); veil(s, s.scene, (t) => seg(t, sa - 0.4, sa + 1.2));
 		}
 	},
 	// two people cut the same shape in two different ways

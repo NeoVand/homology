@@ -7,7 +7,7 @@ const BO = { X: [-4, 4] as [number, number], Y: [-2, 3] as [number, number], u: 
 export const shots: Record<string, Shot> = {
 	// the origin, the line of numbers, a second one, and three walks
 	cross: {
-		a: w('so we choose a point') - 0.4, b: w('every point has one address') - 0.35,
+		a: w('so we choose a point') - 0.4, b: w('every point has one address') + 0.35 /* the sheet stays: this scene blends into the next one */,
 		make(s) {
 			const or = w('and call it the origin'), th = w('through it runs'), se = w('now take a second one'), tu = w('and turn it'), fr = w('from here our gold point'), r3 = w('is three to the right'), u2 = w('and two up'), ad = w("so that's its address"), q = w('and where do you end up'), so = w('somewhere else'), fi = w('the first number always'), mi = w('with a minus'), le = w('you go left'), B = new Board(s, BO), P = B.P.bind(B);
 			const O = pebble(P(0, 0, 0.1), 'gold', 0.1, 8); B.g.add(O); const wd = 0.62, y = 0.13, mk = (L: [number, number][], T: number[], C: any[]) => new Path(B.g, L.map(([a, b]) => P(a, b, y)), T, C, 0.55, 0.3, 0.1, 1.9);
@@ -15,8 +15,8 @@ export const shots: Record<string, Shot> = {
 			const la = s.tex(addr(3, 2), { x: 0, y: 0, s: 66, in: ad - 0.1 }), lb = s.tex(addr(2, 3), { x: 0, y: 0, s: 66, in: [q + 0.9, 0.7] }), lc = s.tex(addr('-3', '-1'), { x: 0, y: 0, s: 66, in: mi + 1.6 });
 			s.on((t) => { cam(s, t); const go = 1; const one = seg(t, th - 0.1, th + 1.2), two = seg(t, se - 0.1, se + 0.8), tn = seg(t, tu - 0.1, tu + 2.2), gr = seg(t, tu + 1.8, tu + 3.4);
 				B.place(t, { one, two, turn: tn, shift: 1.15 * (1 - seg(t, tu - 0.3, tu + 1.6)), lift: 0.34 * seg(t, se - 0.2, tu) * (1 - seg(t, tu + 1.7, tu + 2.6)), grid: gr, named: seg(t, th + 0.7, th + 1.6), named2: seg(t, tu + 2.2, tu + 3), shown: (n, i) => (i ? 1 : n === 0 ? 1 : 1), lit: (n, i) => (i ? 0 : n === 0 ? win(t, or - 0.2, fr, 0.8, 0.8) : 0) });
-				O.fade(seg(t, s.a + 0.2, s.a + 1) * (1 - seg(t, th + 0.4, th + 1.2))); const oa = seg(t, r3 - 0.5, r3); A.at(t, oa); const o2 = seg(t, so - 0.4, so); D.at(t, o2); M.at(t, seg(t, mi - 0.4, mi)); void go; void fi; void le;
-				by(s, la, P(3, 2, y), 92, -44); { const z = seg(t, so + 1.3, so + 2.2); by(s, lb, P(lerp(-2.5, 2, z), lerp(1.5, 3, z), y), 92 * z, -44 * z); lb.k = lerp(1.35, 1, z); } by(s, lc, P(-3, -1, y), -112, 40); });
+				/* the walk down from −3 passes where that number stands, so the number steps back first */ B.nm[0].get(-3)!.o *= 1 - seg(t, mi + 0.75, mi + 1.25); O.fade(seg(t, s.a + 0.2, s.a + 1) * (1 - seg(t, th + 0.4, th + 1.2))); const oa = seg(t, r3 - 0.5, r3); A.at(t, oa); const o2 = seg(t, so - 0.4, so); D.at(t, o2); M.at(t, seg(t, mi - 0.4, mi)); void go; void fi; void le;
+				by(s, la, P(3, 2, y), 92, -44); { const z = seg(t, so + 1.3, so + 2.2); by(s, lb, P(lerp(-2.5, 2, z), lerp(1.5, 3, z), y), 92 * z, -44 * z); lb.k = lerp(1.35, 1, z); } by(s, lc, P(-3, -1, y), -128, 48); });
 		}
 	},
 	// every point has one address
@@ -24,7 +24,7 @@ export const shots: Record<string, Shot> = {
 		a: w('every point has one address') - 0.4, b: w('rene descartes showed') - 0.4,
 		make(s) {
 			const co = w('the two numbers are called'), B = new Board(s, { ...BO, names: false }), P = B.P.bind(B), L: { x: number; y: number; it: any }[] = [], Q = new Beads(54, 0.06, 'gold', 'teal').add(B.g); for (let y = -2; y <= 3; y++) for (let x = -4; x <= 4; x++) L.push({ x, y, it: s.tex(addr(x, y), { x: 0, y: 0, s: 34 }) });
-			s.on((t) => { cam(s, t); const out = 1 - seg(t, s.b - 0.9, s.b - 0.1); B.place(t, { k: 1 - seg(t, s.b - 0.9, s.b - 0.1), shown: () => 1 - 0.75 * seg(t, s.a + 0.2, s.a + 1.4) }); L.forEach(({ x, y, it }, i) => { const d = Math.hypot(x, y), k = seg(t, s.a + 0.3 + 0.28 * d, s.a + 1.1 + 0.28 * d), g = clamp(1.2 - Math.abs(((t - co) * 2.2 - d + 60) % 60 - 0.6)) * seg(t, co, co + 0.1); Q.set(i, P(x, y, 0.1), k * out, clamp(0.15 + g), 1 + 0.35 * g); by(s, it, P(x, y, 0.05), 54, 25); it.o = k * out; }); });
+			s.on((t) => { cam(s, t); const out = 1 - seg(t, s.b - 0.9, s.b - 0.1); B.place(t, { k: 1 - seg(t, s.b - 0.9, s.b - 0.1), shown: () => 1 - 0.75 * seg(t, s.a + 0.2, s.a + 1.4) }); L.forEach(({ x, y, it }, i) => { const d = Math.hypot(x, y), k = seg(t, s.a + 0.3 + 0.28 * d, s.a + 1.1 + 0.28 * d), g = clamp(1.2 - Math.abs((t - co) * 2.2 - d - 1.2)); Q.set(i, P(x, y, 0.1), k * out, clamp(0.15 + g), 1 + 0.35 * g); by(s, it, P(x, y, 0.05), 54, 25); it.o = k * out; }); });
 		}
 	},
 	// Descartes, a curve with its equation, and a clock that shows eleven
