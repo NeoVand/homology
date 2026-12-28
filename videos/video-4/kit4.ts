@@ -13,7 +13,7 @@ const COL = [GO, TE, VI];
 export const addr = (...n: (number | string)[]) => `(${n.map((x, i) => `\\textcolor{${COL[i]}}{${x}}`).join(',\\,')})`;
 /** a number with a fixed width, so that nothing beside it moves while it runs */
 /** a number that moves through zero: its minus sign and the room for it come together, so nothing jumps and no room ever stands empty; `w` is how close to zero that happens, `keep` leaves the rest of the room behind the number, so a row keeps its width */
-export const signed = (x: number, d = 1, w = 0.6 * 10 ** -d, keep = false) => { const g = clamp((w - x) / (2 * w)), k = g * g * (3 - 2 * g), n = Math.abs(x).toFixed(d), r = keep && k < 0.999 ? `\\hspace{${(0.778 * (1 - k)).toFixed(3)}em}` : ''; return `${k > 0.999 ? '{-}' : k < 0.001 ? '' : `\\mathrlap{\\htmlStyle{display:inline-block;transform-origin:left;transform:scaleX(${k.toFixed(3)});opacity:${Math.min(1, 1.6 * k).toFixed(3)}}{{-}}}\\hspace{${(0.778 * k).toFixed(3)}em}`}${n}${r}`; };
+export const signed = (x: number, d = 1, w = 0.6 * 10 ** -d, keep = false) => { const g = clamp(-x / (1.25 * w)) /* a number that rests at zero has no sign at all */, k = g * g * (3 - 2 * g), n = Math.abs(x).toFixed(d), r = keep && k < 0.999 ? `\\hspace{${(0.778 * (1 - k)).toFixed(3)}em}` : ''; return `${k > 0.999 ? '{-}' : k < 0.001 ? '' : `\\mathrlap{\\htmlStyle{display:inline-block;transform-origin:left;transform:scaleX(${k.toFixed(3)});opacity:${Math.min(1, 1.6 * k).toFixed(3)}}{{-}}}\\hspace{${(0.778 * k).toFixed(3)}em}`}${n}${r}`; };
 /** an address that moves */
 export const liveAddr = (n: number[], d = 1) => `(${n.map((x, i) => `\\textcolor{${COL[i]}}{${signed(x, d)}}`).join(',\\,')})`;
 
