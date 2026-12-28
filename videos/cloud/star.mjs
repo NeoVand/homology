@@ -1,0 +1,4 @@
+import fs from 'node:fs'; import {launch} from '../film2/eng.mjs';
+const [out,dpr,o='{}',qs='']=process.argv.slice(2); const b=await launch(), c=await b.newContext({viewport:{width:1920,height:1080},deviceScaleFactor:+dpr}), p=await c.newPage(); p.on('pageerror',e=>console.log('ERR',e.message.slice(0,300))); p.on('console',m=>m.type()==='error'&&console.log(m.text().slice(0,400)));
+await p.goto('http://localhost:5300/filmstar?'+qs,{waitUntil:'load'}); await p.waitForFunction(()=>window.ready===true,null,{timeout:60000}); const cdp=await c.newCDPSession(p); await cdp.send('Emulation.setDefaultBackgroundColorOverride',{color:{r:0,g:0,b:0,a:0}});
+await p.evaluate(o=>window.knot(o),JSON.parse(o)); const r=await cdp.send('Page.captureScreenshot',{format:'png',clip:{x:0,y:0,width:1920,height:1080,scale:+(process.env.SC??1)}}); fs.writeFileSync(out,Buffer.from(r.data,'base64')); await b.close();
