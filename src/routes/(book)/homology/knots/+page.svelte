@@ -22,6 +22,7 @@
 	import EndlessStack from '$lib/figures/homology/knots/EndlessStack.svelte';
 	import SkeinSteps from '$lib/figures/homology/knots/SkeinSteps.svelte';
 	import KnotGallery from '$lib/figures/homology/knots/KnotGallery.svelte';
+	import TorusThreads from '$lib/figures/homology/knots/TorusThreads.svelte';
 	import LetItRelax from '$lib/figures/homology/knots/LetItRelax.svelte';
 	import Reidemeister from '$lib/figures/homology/knots/Reidemeister.svelte';
 	import ColourKnot from '$lib/figures/homology/knots/ColourKnot.svelte';
@@ -99,7 +100,7 @@
 </Figure>
 
 <p>
-	The gallery shows the families this chapter returns to. The <dfn>trefoil</dfn> \(3_1\) is the simplest knot after the unknot, and the <dfn>figure-eight knot</dfn> \(4_1\) comes next. The trefoil, the cinquefoil \(5_1\) and the septafoil \(7_1\) all lie on the surface of a doughnut, going twice around its hole while they wind three, five or seven times around its tube; they are <dfn>torus knots</dfn>. Every knot also has a <dfn>mirror image</dfn> \(\overline K\), its reflection in a plane. Whether a knot equals its mirror image is a real question: the figure-eight knot does, and in Section 7 we will prove that the trefoil does not. A knot that differs from its mirror image is <Term t="chiral-knot">chiral</Term>, like a hand.
+	The gallery shows the families this chapter returns to. The <dfn>trefoil</dfn> \(3_1\) is the simplest knot after the unknot, and the <dfn>figure-eight knot</dfn> \(4_1\) comes next. The trefoil, the cinquefoil \(5_1\) and the septafoil \(7_1\) can all be laid on a torus without crossing themselves, and <a href="#torus-knots">in a moment</a> we shall do that. They are <dfn>torus knots</dfn>. Every knot also has a <dfn>mirror image</dfn> \(\overline K\), its reflection in a plane. Whether a knot equals its mirror image is a real question: the figure-eight knot does, and in Section 7 we will prove that the trefoil does not. A knot that differs from its mirror image is <Term t="chiral-knot">chiral</Term>, like a hand.
 </p>
 
 <p>
@@ -110,13 +111,30 @@
 	The <dfn>Borromean rings</dfn> are the strangest exhibit. No two of the three rings are linked, as the figure shows by removing one: the other two simply drift apart. Yet the three together cannot be separated. Whatever tells us they are linked is not a statement about pairs, so the most natural measurement for links, the linking number of Section 4, cannot see it. The colourings of Section 3 can: three separate circles have \(27\) colourings with three colours, and the Borromean rings only the three that use a single one.
 </p>
 
+<h3 id="torus-knots">Threads on a torus</h3>
+
+<p>
+	Wind a thread evenly around a torus, \(p\) times the long way round and \(q\) times around the tube, and join its two ends. For \(p = 2\) and \(q = 3\) this works well: the thread comes back to where it began after its last round, and not before. Now try \(6\) and \(4\). After \(3\) rounds one way and \(2\) the other the thread is home already. Half of the rounds are still missing, and we need a second thread beside it. The number of threads is the <Ref to="prelude/toolkit" hash="common-divisors">greatest common divisor</Ref> of \(p\) and \(q\).
+</p>
+
+<Figure num="3.7.2" title="Threads on a torus" hint="Choose two numbers · switch to ropes · drag">
+	<TorusThreads />
+	{#snippet caption()}
+		\(\gcd(p,q)\) threads go \(p\) times the long way round and \(q\) times around the tube, all together. The ropes show which of them are knotted, and that they cannot be pulled apart.
+	{/snippet}
+</Figure>
+
+<p>
+	If \(p\) and \(q\) have no common divisor but \(1\), one thread is enough, and the knot that it makes is called \(T(p,q)\). The trefoil is \(T(2,3)\), the cinquefoil \(T(2,5)\) and the septafoil \(T(2,7)\). When one of the two numbers is \(1\), the thread isn’t knotted. (Say it goes only once the long way round. Then all its turns around the tube can be pulled tight, and a circle is left.) When both are at least \(2\) it is always knotted <Cite k="rolfsen1976" loc="Ch. 3" />. And now try \(3\) and \(2\) in place of \(2\) and \(3\). It looks like another knot, but it is the trefoil again: \(T(p,q)\) and \(T(q,p)\) are always the same.
+</p>
+
 <h3 id="letting-go">Letting a knot relax</h3>
 
 <p>
 	Real tangles are not as tidy as the knots of the gallery. If somebody hands you one, how do you find out which knot it is? One thing to try is to let it relax. Imagine that the strands push one another away, harder and harder the closer they come, and that the string resists being bent sharply. Call the strength of all this pushing the knot’s <dfn>energy</dfn>. Now let the knot move so that its energy falls, a little at a time. No strand will ever pass through another, because the energy grows without bound as two strands approach. Tangles loosen and loops round out, until the knot comes to rest in a shape it cannot improve, and there it is easy to recognise.
 </p>
 
-<Figure num="3.7.2" title="Let it relax" hint="Choose a knot · let it go, tangle it again, or lay it flat">
+<Figure num="3.7.3" title="Let it relax" hint="Choose a knot · let it go, tangle it again, or lay it flat">
 	<LetItRelax />
 	{#snippet caption()}
 		A knot from the table, tangled by a few random swirls (which carry the whole of space along, so they never change the knot), then let go. Its strands push one another apart and the energy falls; the little graph is drawn so that equal steps down mean dividing by the same number. When the knot has settled, its Jones polynomial (Section 7), computed from the settled shape, names it. “A surprise” keeps the name hidden until then. The flow is the one that shaped the knots of Figure 3.7.1, running live in your browser, and what falls is called the tangent-point energy <Cite k="yu-schumacher-crane2021" />. “Lay it flat” presses the knot into a drawing.
@@ -153,7 +171,7 @@
 	Why these three? Move a knot about in space and watch its shadow. Most of the time the shadow changes only by a deformation of the plane. It changes in an essential way only at isolated moments: when a little loop of the shadow pinches to a cusp and vanishes (move I), when two strands of the shadow touch and pass through each other (move II), or when a strand of the shadow passes across a crossing, so that three strands meet in one point (move III). Proving that these are the only events takes care, and we will trust it <Cite k="rolfsen1976" />.
 </p>
 
-<Figure num="3.7.3" title="Reidemeister’s three moves" hint="Play or scrub: all three moves at once">
+<Figure num="3.7.4" title="Reidemeister’s three moves" hint="Play or scrub: all three moves at once">
 	<Reidemeister />
 	{#snippet caption()}
 		The three moves, played together. Each takes place inside a small disk (dashed); outside it the strands, which stand for the rest of the diagram, do not move. Move I adds or removes one crossing, move II two at once, and move III keeps all three crossings but moves the top strand across the crossing of the other two. The crossings are circled and counted under each disk.
@@ -259,7 +277,7 @@
 	Is every knot caught in this way? Take the pencils and try.
 </p>
 
-<Figure num="3.7.4" title="Colour the knot" hint="Tap an arc to change its colour · choose the knot and the number of colours">
+<Figure num="3.7.5" title="Colour the knot" hint="Tap an arc to change its colour · choose the knot and the number of colours">
 	<ColourKnot />
 	{#snippet caption()}
 		Colour the arcs so that every crossing checks out: twice the over-arc equals the sum of the two under-arcs, mod \(p\). The trefoil has non-constant colourings with \(3\) colours, the figure-eight knot only with \(5\). The last diagram is a tangled drawing of the unknot: whatever you try, and however many colours, only the constant colourings survive.
@@ -289,7 +307,7 @@
 	The two pieces \(N\) and \(E\) meet along the surface of the tube, a torus \(T\), with \(H_1(T)\cong\Z^2\) (<Ref to="homology/exact-sequences" hash="torus-and-klein" />). On that torus live two special loops: a <Term t="knot-meridian">meridian</Term> \(\mu\), which goes once around the tube, and a <dfn>longitude</dfn> \(\lambda\), which runs once along it. Together they generate \(H_1(T)\). How do they look when the tube itself is tied in a knot?
 </p>
 
-<Figure num="3.7.5" title="Two loops on a thickened knot" hint="Choose a knot and what to show · drag to turn it">
+<Figure num="3.7.6" title="Two loops on a thickened knot" hint="Choose a knot and what to show · drag to turn it">
 	<MeridianLongitude />
 	{#snippet caption()}
 		The knot \(K\) (gold), its tube, and two loops on the tube’s surface: the meridian \(\mu\) (rose) goes once around the tube and the longitude \(\lambda\) (teal) runs once along it. The longitude shown is the one that does not link the knot. For the trefoil it has to turn around the tube on its way to manage that, and the readout says how many times.
@@ -316,7 +334,7 @@
 </Proof>
 
 <p>
-	Look again at the longitude. Many loops run once along the tube, and they differ in how often they turn around it on the way. In \(H_1(E)\) each of them is some multiple \(n\,\mu_E\) of the meridian. Take the trefoil drawn with its three right-handed crossings, and the longitude that simply runs beside the string, on the same side of it all the way: here \(n = 3\), as we shall count in a moment. Let it turn three times around the tube on its way, against the direction of the meridian, and its class becomes \(0\). For every knot some number of turns does this. The result is the preferred longitude, which bounds in the complement. It is the teal loop of Figure 3.7.5.
+	Look again at the longitude. Many loops run once along the tube, and they differ in how often they turn around it on the way. In \(H_1(E)\) each of them is some multiple \(n\,\mu_E\) of the meridian. Take the trefoil drawn with its three right-handed crossings, and the longitude that simply runs beside the string, on the same side of it all the way: here \(n = 3\), as we shall count in a moment. Let it turn three times around the tube on its way, against the direction of the meridian, and its class becomes \(0\). For every knot some number of turns does this. The result is the preferred longitude, which bounds in the complement. It is the teal loop of Figure 3.7.6.
 </p>
 
 <p>
@@ -395,7 +413,7 @@
 	Join the bottom hooks of a braid back up to the top hooks, around the side, and you get a link: the braid’s <Term t="braid-closure">closure</Term>. The closure of \(\sigma_1^3\) in \(B_2\) is the trefoil, of \(\sigma_1^2\) the Hopf link, and of \((\sigma_1\sigma_2^{-1})^2\) in \(B_3\) the figure-eight knot. What else can be made like this?
 </p>
 
-<Figure num="3.7.6" title="Build a braid, close it up" hint="Add crossings · tap a crossing to switch it · drag the closure to turn it">
+<Figure num="3.7.7" title="Build a braid, close it up" hint="Add crossings · tap a crossing to switch it · drag the closure to turn it">
 	<BraidBuilder />
 	{#snippet caption()}
 		Build a braid one crossing at a time, and press any crossing to switch which strand is on top. Beside it the braid is closed up in space, with one colour for each component: the permutation of the strands decides how many there are, one for each cycle. The readout names the closure when it is a knot or link from this chapter, judged by its Jones polynomial (Section 7). The examples give the trefoil \(\sigma_1^3\), the figure-eight knot \((\sigma_1\sigma_2^{-1})^2\) and the Borromean rings \((\sigma_1\sigma_2^{-1})^3\); the last two buttons build \(\sigma_1\sigma_2\sigma_1\) and \(\sigma_2\sigma_1\sigma_2\), which Artin’s relation says are the same braid.
@@ -447,7 +465,7 @@
 	Will the disks and the bands really fit together into one surface with two sides? Watch it being built.
 </p>
 
-<Figure num="3.7.7" title="Seifert’s algorithm" hint="Step through the algorithm · choose a knot · drag to turn it">
+<Figure num="3.7.8" title="Seifert’s algorithm" hint="Step through the algorithm · choose a knot · drag to turn it">
 	<SeifertSurface />
 	{#snippet caption()}
 		Each knot is drawn as a closed braid, with light drifting along it in the direction of travel. The crossings are smoothed along the arrows into Seifert circles, one for each strand; the circles are filled with stacked disks, and a half-twisted band at each crossing joins neighbouring disks. The finished surface is teal on one side and violet on the other, and its edge is the knot. The readout counts \(c\), \(s\), \(\chi = s - c\) and the genus. For \(5_2\) this diagram gives genus \(2\), although the knot has genus \(1\): Seifert’s algorithm only gives an upper bound, and a different diagram does better.
@@ -506,10 +524,10 @@
 </p>
 
 <p>
-	The trefoil’s Seifert surface is a torus with a disk cut out. Draw it as a hexagon with opposite sides glued straight across and a hole in the middle; the rim of the hole is the knot. (Is that a torus? The six corners become two points and the six sides three edges, so \(\chi = 2 - 3 + 1 = 0\) before we cut the hole.) Again there is nothing but air between a floor and its ceiling, so a loop can slide straight up and down between the storeys. But the storeys are not stacked squarely. Each one stands on the one below turned by a sixth of a turn. (All this can be read off from the Seifert surface; we take it on trust.) Figure 3.7.8 shows the tower.
+	The trefoil’s Seifert surface is a torus with a disk cut out. Draw it as a hexagon with opposite sides glued straight across and a hole in the middle; the rim of the hole is the knot. (Is that a torus? The six corners become two points and the six sides three edges, so \(\chi = 2 - 3 + 1 = 0\) before we cut the hole.) Again there is nothing but air between a floor and its ceiling, so a loop can slide straight up and down between the storeys. But the storeys are not stacked squarely. Each one stands on the one below turned by a sixth of a turn. (All this can be read off from the Seifert surface; we take it on trust.) Figure 3.7.9 shows the tower.
 </p>
 
-<Figure num="3.7.8" title="The endless stack" hint="Go up floor by floor · drag the tower to turn it · choose the unknot">
+<Figure num="3.7.9" title="The endless stack" hint="Go up floor by floor · drag the tower to turn it · choose the unknot">
 	<EndlessStack />
 	{#snippet caption()}
 		Seven storeys of the infinite cyclic cover of the trefoil. Sides of the same colour are glued. The gold loop \(a\) leaves its floor by one side and comes back by the opposite one. The shift \(t\) carries it one storey up and turns it by a sixth of a turn. Slid straight back down (dashed), it is a loop on the lowest floor again, but a different one. For the unknot the floors are plain disks.
@@ -563,7 +581,7 @@
 	</p>
 </Example>
 
-<Figure num="3.7.9" title="One crossing, three ways" hint="Step from the twisted circle to the trefoil, and beyond">
+<Figure num="3.7.10" title="One crossing, three ways" hint="Step from the twisted circle to the trefoil, and beyond">
 	<SkeinSteps />
 	{#snippet caption()}
 		The three steps of the example, and two more. In each step the three links are the same outside the dashed circle. Inside it the crossing is right-handed in \(L_+\), left-handed in \(L_-\) and smoothed along the arrows in \(L_0\). Two of the three polynomials are always known already, and the relation gives the third. Each new one is the last but one plus \(z\) times the last, so the trefoil leads on to Solomon’s knot and the cinquefoil.
@@ -583,7 +601,7 @@
 <h3 id="jones-polynomial">The Jones polynomial</h3>
 
 <p>
-	In 1984 Vaughan Jones found a new polynomial invariant, and it can see mirror images <Cite k="jones1985" />. The quickest route to it is Louis Kauffman’s, from 1987 <Cite k="kauffman1987" />. Every crossing can be <dfn>smoothed</dfn> in two ways, removing the crossing and reconnecting the four ends in pairs without regard to the arrows. Turn the over-strand anticlockwise until it lies along the under-strand: it sweeps across two of the four corners at the crossing. The <dfn>A-smoothing</dfn> opens a channel joining those two corners; the <dfn>B-smoothing</dfn> joins the other two. (Figure 3.7.10 draws both, with the two corners shaded.)
+	In 1984 Vaughan Jones found a new polynomial invariant, and it can see mirror images <Cite k="jones1985" />. The quickest route to it is Louis Kauffman’s, from 1987 <Cite k="kauffman1987" />. Every crossing can be <dfn>smoothed</dfn> in two ways, removing the crossing and reconnecting the four ends in pairs without regard to the arrows. Turn the over-strand anticlockwise until it lies along the under-strand: it sweeps across two of the four corners at the crossing. The <dfn>A-smoothing</dfn> opens a channel joining those two corners; the <dfn>B-smoothing</dfn> joins the other two. (Figure 3.7.11 draws both, with the two corners shaded.)
 </p>
 
 <Definition id="def-bracket">
@@ -619,7 +637,7 @@
 	Where do all those powers of \(A\) come from? The figure lays the states out side by side.
 </p>
 
-<Figure num="3.7.10" title="The bracket, state by state" hint="Choose a diagram · tap a state to see its smoothing · try the mirror image">
+<Figure num="3.7.11" title="The bracket, state by state" hint="Choose a diagram · tap a state to see its smoothing · try the mirror image">
 	<BracketStates />
 	{#snippet caption()}
 		Every state of the diagram, with its loops and its term \(A^{a-b}d^{\,\ell-1}\), where \(d = -A^2-A^{-2}\); the bracket is their sum, and the writhe correction turns it into the Jones polynomial. Mirror the diagram and every \(A\) becomes \(A^{-1}\): the trefoil’s Jones polynomial changes, the figure-eight knot’s does not.
@@ -682,7 +700,7 @@
 	How do thirty basis vectors shrink to four? The figure shows the whole cube.
 </p>
 
-<Figure num="3.7.11" title="The Khovanov cube" hint="Choose a diagram · switch between chain groups and homology">
+<Figure num="3.7.12" title="The Khovanov cube" hint="Choose a diagram · switch between chain groups and homology">
 	<KhovanovCube />
 	{#snippet caption()}
 		The states of the diagram in columns by their number of B-smoothings, joined by merges (gold) and splits (teal). The table shows the dimensions of the chain groups in each bidegree, or of the homology. Most of the chain groups cancel out, and what survives is the knot invariant. For the twisted unknot, a diagram with a crossing, everything cancels except the homology of a round circle.
@@ -706,7 +724,7 @@
 	Every invariant in this chapter has a blind spot, and for each one there are pairs of different knots that it cannot tell apart. Knot theory has advanced by finding such pairs and then finding invariants that see the difference. Which invariant wins which fight? The figure lines them up against a few famous pairs.
 </p>
 
-<Figure num="3.7.12" title="The arms race of invariants" hint="Choose a famous pair, or any two knots">
+<Figure num="3.7.13" title="The arms race of invariants" hint="Choose a famous pair, or any two knots">
 	<ArmsRace />
 	{#snippet caption()}
 		For each pair, the invariants, roughly from the simplest to the most elaborate. Rows where the two knots agree are greyed out; the first row that differs proves the knots different. The trefoil and its mirror image fool everything before the Jones polynomial, and so do the granny and square knots; \(6_1\) and \(9_{46}\) have the same Alexander polynomial but different numbers of colourings; \(10_{132}\) and the mirror image of \(5_1\) have the same Jones polynomial, and only Khovanov homology tells them apart.

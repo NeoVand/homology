@@ -648,6 +648,12 @@
 	</p>
 </History>
 
+<p>
+	The greatest common divisor also turns up where we don’t expect it. Wind a thread evenly around a torus, \(6\) times one way and \(4\) times the
+	other. It closes up too early, and it takes \(2\) threads to do the job, because \(\gcd(6,4) = 2\). In <Ref to="homology/knots" hash="torus-knots" />
+	we turn such threads into ropes, and most of them are knotted.
+</p>
+
 <p id="lcm">
 	The other way round, the smallest positive number that both \(a\) and \(b\) divide is their <dfn>least common multiple</dfn>. If one bus leaves every
 	\(4\) minutes and another every \(6\), and they have just left together, they will leave together again after \(12\) minutes, not
