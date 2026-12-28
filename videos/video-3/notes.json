@@ -1,7 +1,7 @@
 [
 [
-61.12,
-67.64,
+62.99,
+71.96,
 [
 "$0\\le r<n$ : $r$ is at least $0$,",
 "and smaller than $n$."
@@ -10,24 +10,24 @@
 1230
 ],
 [
-92.5,
-98.59,
+98.88,
+104.58,
 [
 "Odd plus odd is even: $1+1=0$."
 ],
 "Chapter 3.2"
 ],
 [
-185.07,
-191.39,
+196.35,
+202.53,
 [
 "Every number comes apart into primes in just one way."
 ],
 "Chapter 1.3"
 ],
 [
-228.25,
-234.72,
+241.12,
+248.08,
 [
 "$\\gcd(48,18)$ is short for the greatest",
 "common divisor of $48$ and $18$."
@@ -35,27 +35,37 @@
 "Chapter 0.2"
 ],
 [
-277.45,
-281.72,
+290.24,
+293.82,
 [
 "More about knots:"
 ],
 "Chapter 3.7"
 ],
 [
-387.33,
-391.11,
+406.08,
+410.1,
 [
 "$2^{-3}=\\frac{1}{2^3}$"
 ],
 "Chapter 0.2"
 ],
 [
-516.92,
-521.13,
+541.15,
+545.2,
 [
 "Read: the sum of all $k$, from $k=1$ to $100$."
 ],
 "Chapter 0.2"
+],
+[
+585.27,
+596.01,
+[
+"$a\\equiv b\\pmod n$ : $a$ and $b$ leave the same",
+"remainder when divided by $n$."
+],
+"Chapter 1.2",
+1330
 ]
 ]
