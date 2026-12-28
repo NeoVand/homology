@@ -236,7 +236,7 @@
 	faces it has or how irregular they are, as long as no face has a hole in it.
 </p>
 
-<Figure title="Counting corners, edges and faces" hint="Choose a solid · drag to rotate" num="0.1.3">
+<Figure title="Counting corners, edges and faces" hint="Count · choose a solid · drag to rotate" num="0.1.3">
 	<EulerSolids />
 	<SignNote to="topology/euler-characteristic">\(V - E + F\) is called the Euler characteristic.</SignNote>
 	{#snippet caption()}

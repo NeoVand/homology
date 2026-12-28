@@ -42,7 +42,7 @@ export const square = {
 	pos: [[120, 330] as Pt, [360, 330] as Pt, [120, 90] as Pt, [360, 90] as Pt]
 };
 
-/** The square plus an empty triangle on top (Figures 3.2.6–3.2.7): a hole at 2-3-4. */
+/** The square plus an empty triangle on top (Figures 3.2.7–3.2.8): a hole at 2-3-4. */
 export const house = {
 	K: new SimplicialComplex([
 		[0, 1, 2],
@@ -153,7 +153,49 @@ export function inset(t: Pt[], scale: number): Pt[] {
 	return t.map((p) => [c[0] + scale * (p[0] - c[0]), c[1] + scale * (p[1] - c[1])] as Pt);
 }
 
-// ── the conveyor belt (Figure 3.2.7): chains of the house, mod 2 ────────────
+// ── walks round many triangles (Figure 3.2.6) ──────────────────────────────
+
+/** A point of the grid of triangles, or of the grid on a torus. */
+export type Knot = [i: number, j: number];
+
+/** A six-sided patch of triangles, n rings of them, all walked round anticlockwise. */
+export function patch(n: number): { tri: [Knot, Knot, Knot]; ring: number }[] {
+	const far = ([i, j]: Knot) => Math.max(Math.abs(i), Math.abs(j), Math.abs(i + j));
+	const out: { tri: [Knot, Knot, Knot]; ring: number }[] = [];
+	for (let i = -n; i <= n; i++)
+		for (let j = -n; j <= n; j++)
+			for (const tri of [[[i, j], [i + 1, j], [i, j + 1]], [[i + 1, j], [i + 1, j + 1], [i, j + 1]]] as [Knot, Knot, Knot][]) {
+				const ring = Math.max(...tri.map(far));
+				if (ring <= n) out.push({ tri, ring });
+			}
+	return out;
+}
+
+/** The triangles of a torus: nu × nv four-sided pieces, each cut along its diagonal. */
+export function torusTriangles(nu: number, nv: number): [Knot, Knot, Knot][] {
+	const out: [Knot, Knot, Knot][] = [];
+	for (let i = 0; i < nu; i++)
+		for (let j = 0; j < nv; j++) {
+			out.push([[i, j], [i + 1, j], [i + 1, j + 1]], [[i, j], [i + 1, j + 1], [i, j + 1]]);
+		}
+	return out;
+}
+
+/** Walk once round every triangle: how many steps there are, and which are left when a step and its way back cancel. */
+export function walkRound(tris: [Knot, Knot, Knot][], name = (k: Knot) => k.join()) {
+	const left = new Map<string, number>();
+	for (const t of tris)
+		for (let i = 0; i < 3; i++) {
+			const [a, b] = [name(t[i]), name(t[(i + 1) % 3])];
+			const back = left.get(`${b} ${a}`) ?? 0;
+			if (back) left.set(`${b} ${a}`, back - 1);
+			else left.set(`${a} ${b}`, (left.get(`${a} ${b}`) ?? 0) + 1);
+		}
+	const rest = [...left].flatMap(([s, n]) => Array<string>(n).fill(s));
+	return { triangles: tris.length, steps: 3 * tris.length, left: rest.length, rest };
+}
+
+// ── the conveyor belt (Figure 3.2.8): chains of the house, mod 2 ────────────
 
 /** One chain of the house: its dimension and the indices of its simplices. */
 export interface Chain {

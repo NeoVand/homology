@@ -14,6 +14,37 @@ export const works: Work[] = [
 		kind: 'book'
 	},
 	{
+		key: 'tabari28',
+		authors: ['Muhammad ibn Jarir al-Tabari'],
+		label: 'al-Tabari, tr. McAuliffe',
+		year: 1995,
+		title: 'The History of al-Tabari, volume 28: ʿAbbasid Authority Affirmed',
+		venue: 'translated by Jane Dammen McAuliffe, State University of New York Press, Albany',
+		url: 'https://archive.org/details/tabarivolume28',
+		kind: 'book'
+	},
+	{
+		key: 'euclid-elements',
+		authors: ['Euclid'],
+		label: 'Euclid, tr. Heath',
+		year: 1908,
+		title: 'The Thirteen Books of Euclid’s Elements, volume 2: Books III–IX',
+		venue: 'translated by Thomas L. Heath, Cambridge University Press',
+		url: 'https://catalog.hathitrust.org/Record/000540434',
+		free: true,
+		kind: 'book'
+	},
+	{
+		key: 'hayes2006',
+		authors: ['Brian Hayes'],
+		year: 2006,
+		title: 'Gauss’s Day of Reckoning',
+		venue: 'American Scientist 94 (3), 200–205',
+		url: 'https://www.americanscientist.org/node/4372',
+		free: true,
+		kind: 'paper'
+	},
+	{
 		key: 'kasir1931',
 		authors: ['Omar Khayyam'],
 		label: 'Khayyam, tr. Kasir',

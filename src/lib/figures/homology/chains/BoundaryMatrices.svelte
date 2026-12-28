@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Figure 3.2.6 — boundary matrices next to the complex they describe.
+	// Figure 3.2.7 — boundary matrices next to the complex they describe.
 	// Column j of ∂_k lists the boundary of the j-th k-simplex. Hover (or tap) a
 	// cell: the column's simplex lights up in violet, its faces in teal, the row's
 	// simplex in gold. The product ∂₁∂₂ is the zero matrix, and hovering one of its

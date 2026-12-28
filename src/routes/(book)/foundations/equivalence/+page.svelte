@@ -306,10 +306,11 @@
 	statement, true or false; it is not the fraction \(n/m\).)
 </p>
 
-<Notation title="Congruence">
+<Notation title="Congruence" id="def-congruence">
 	<p>
 		We write \(x\equiv y \pmod n\), read “\(x\) is congruent to \(y\) modulo \(n\)”, to mean \(n\mid (x-y)\). For example
-		\(-1\equiv 2\pmod 3\), and \(15\equiv 3 \pmod{12}\): fifteen o’clock is three o’clock.
+		\(-1\equiv 2\pmod 3\), and \(15\equiv 3 \pmod{12}\): fifteen o’clock is three o’clock. You have
+		seen this sign before, <Ref to="prelude/toolkit" hash="congruence">with the days of the week</Ref>.
 	</p>
 </Notation>
 

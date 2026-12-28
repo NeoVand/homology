@@ -1,8 +1,8 @@
 <script lang="ts">
-	// Figure 3.2.7 — a chain complex as a conveyor belt
+	// Figure 3.2.8 — a chain complex as a conveyor belt
 	//     C₂ → C₁ → C₀ → 0,
 	// drawn with its actual elements: every tile is one chain, mod 2, of the
-	// "house" of Figure 3.2.6. All 4 chains of C₂ and all 8 cycles of C₁ are
+	// "house" of Figure 3.2.7. All 4 chains of C₂ and all 8 cycles of C₁ are
 	// there, with a few samples of the rest. The boundaries B (teal: what ∂
 	// produces) sit inside the cycles Z (gold: what the next ∂ sends to 0); what
 	// is left over (rose) are the cycles around the hole. Tapping a tile sends it
@@ -303,9 +303,9 @@
 		</div>
 		{#if step === 0}
 			<p>
-				{#if isFa()}هر خانهٔ کوچک یک زنجیر از همبافتِ شکل ۳.۲.۶ است، به پیمانهٔ ۲. \(C_2\) چهار زنجیر دارد و همه را کشیده‌ایم. \(C_1\) تعداد \(2^7 = 128\) زنجیر
+				{#if isFa()}هر خانهٔ کوچک یک زنجیر از همبافتِ شکل ۳.۲.۷ است، به پیمانهٔ ۲. \(C_2\) چهار زنجیر دارد و همه را کشیده‌ایم. \(C_1\) تعداد \(2^7 = 128\) زنجیر
 					دارد و \(C_0\) تعداد \(2^5 = 32\) زنجیر؛ از این دو فقط چند تا را کشیده‌ایم.
-				{:else}Each little house is one chain, mod 2, of the complex in Figure 3.2.6. \(C_2\) has four chains and all are here. \(C_1\) has \(2^7 = 128\) and
+				{:else}Each little house is one chain, mod 2, of the complex in Figure 3.2.7. \(C_2\) has four chains and all are here. \(C_1\) has \(2^7 = 128\) and
 					\(C_0\) has \(2^5 = 32\); of these only some are drawn.{/if}
 			</p>
 		{:else if step === 1}

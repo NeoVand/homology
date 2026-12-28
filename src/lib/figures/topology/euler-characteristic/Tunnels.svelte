@@ -9,16 +9,16 @@
 	import Stepper from '$lib/components/ui/Stepper.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { disposeTree } from '$lib/three/materials';
+	import { disposeTree, glassMesh, setGlassFade } from '$lib/three/materials';
 	import Tally from './Tally.svelte';
 	import { isolateMath, num, t } from '$lib/i18n';
-	import { cavityBox, crestedCube, pictureFrame, tunnelSlab, tunnelWalls, type QuadSurface } from './tunnels';
+	import { boxFaces, cavityBox, crestedCube, fitPositions, pictureFrame, tunnelSlab, tunnelWalls, type QuadSurface } from './tunnels';
 	import { meshCounts } from './mesh';
-	import { buildPolyView, fitPositions, type PolyViewOptions } from './poly3d';
-	import { pixelsPerUnit } from '$lib/three/lines';
+	import { Lines, pixelsPerUnit } from '$lib/three/lines';
 	import { clamp, ease } from '$lib/three/motion';
 	import { CutTorus, torusCount } from './cutTorus';
-	import { fitCamera } from '../simplicial-complexes/kit3d';
+	import { GlassSolid } from './glassSolid';
+	import { fitCamera, polygonsGeometry } from '../simplicial-complexes/kit3d';
 
 	type Mode = 'frame' | 'torus' | 'slab' | 'cavity' | 'crest';
 	let mode = $state<Mode>('frame');
@@ -44,44 +44,96 @@
 		let built = '';
 		let group: THREE.Group | null = null;
 		let round: CutTorus | null = null;
-		let fade: (x: number) => void;
+		/** what it is made of, in clear glass, and how these stand before one another */
+		let parts: GlassSolid[] = [];
+		let arrange: ((whole: number) => void) | null = null;
+		const ones = new Float32Array(400).fill(1);
 		const draw = () => {
 			if (group) {
 				holder.remove(group);
 				disposeTree(group);
 			}
 			built = key;
+			group = new THREE.Group();
+			holder.add(group);
 			const flat = mode === 'frame' || mode === 'slab' || mode === 'torus';
 			holder.rotation.y = flat ? 0.35 : 0.5;
 			round = null;
+			parts = [];
+			arrange = null;
 			if (mode === 'torus') {
 				round = new CutTorus();
 				if (reducedMotion) round.finish(halved);
-				group = round.group;
-				fade = (x) => round?.fade(x);
-				holder.add(group);
+				group.add(round.group);
 				return;
 			}
 			const s = build();
-			const o: PolyViewOptions = { edgeRadius: 0.016, vertexSize: 0.038, faceOpacity: flat ? 0.68 : 0.5, hues: 7 };
-			const walls = flat ? tunnelWalls(s) : new Set<number>();
-			if (flat) o.faceStyle = (i) => (walls.has(i) ? { opacity: 0.2, hue: 0 } : undefined);
-			if (mode === 'cavity') o.faceStyle = (i) => (i < 6 ? { opacity: 0.16 } : { opacity: 0.8 });
-			if (mode === 'crest') {
-				const ring = crestedCube(cut).ring;
-				o.patches = (i) => (i === 0 ? ring : undefined);
-				o.faceStyle = (i) => (i === 0 ? { opacity: 0.1, hue: 0 } : undefined);
+			if (flat) {
+				const walls = tunnelWalls(s);
+				const slab = mode === 'slab';
+				// (the i-th tunnel of the slab lies between 2i + 1 and 2i + 2)
+				const middle = (i: number) => s.faces[i].reduce((x, v) => x + s.pos[v][0], 0) / s.faces[i].length;
+				parts = [
+					new GlassSolid(fitPositions(s.pos, slab ? 2.15 : 1.75), s.faces, {
+						bead: slab ? 0.036 : 0.055,
+						tunnel: (i) => (walls.has(i) ? (slab ? Math.floor((middle(i) - 1) / 2) : 0) : -1),
+						pieces: slab ? 5 : 14,
+						fine: slab ? 0.62 : 0.85
+					})
+				];
+				group.add(parts[0].group);
+				return;
 			}
-			const v = buildPolyView(fitPositions(s.pos, mode === 'frame' ? 1.75 : mode === 'slab' ? 2.15 : mode === 'cavity' ? 1.85 : 1.95), s.faces, o);
-			walls.forEach((i) => v.setFace(i, 'rose', 0.3));
-			if (mode === 'crest') {
-				// rose while the ring has a hole in it, green once the new edge has made it a disk
-				v.setFace(0, cut ? 'green' : 'rose', cut ? 0.42 : 0.55);
-				if (cut) v.edgeList.forEach(([a, b], i) => a === 7 && b === 11 && v.setEdge(i, 'gold', 2.2));
+			// two boxes, one in the other or one on the other
+			const pos = fitPositions(s.pos, mode === 'cavity' ? 1.85 : 1.95);
+			const [big, small] = [pos.slice(0, 8), pos.slice(8)];
+			if (mode === 'cavity') {
+				parts = [new GlassSolid(big, boxFaces(0), { fine: 0.85, bead: 0.055 }), new GlassSolid(small, boxFaces(0), { fine: 0.85, bead: 0.055 })];
+				parts[1].stand(1.75, 2.9);
+			} else {
+				// the top of the big one is not a square but a ring, and the small one has no bottom
+				const [TOP, BOTTOM] = [1, 0];
+				parts = [new GlassSolid(big, boxFaces(0), { fine: 0.85, bead: 0.055, without: TOP }), new GlassSolid(small, boxFaces(0), { fine: 0.85, bead: 0.055, without: BOTTOM })];
+				const at = (v: number) => new THREE.Vector3(...pos[v]);
+				const color = cut ? 'green' : 'rose';
+				const ring = glassMesh(polygonsGeometry(crestedCube(cut).ring.map((q) => q.map(at))), {
+					grid: [0, 0],
+					gridStrength: 0,
+					film: 1,
+					tint: color,
+					tintMix: 0.8,
+					brightness: 1.05,
+					inner: { tint: color, tintMix: 0.8, brightness: 1 },
+					opacity: 0.62,
+					layers: 'all',
+					sheen: [0.2, 0.26],
+					rim: 0.12
+				});
+				const pane = ring.children[1] as THREE.Mesh;
+				(pane.material as THREE.Material).depthTest = false;
+				group.add(ring);
+				// the edge that cuts it open
+				const slit = cut ? new Lines(1, { color: 'gold', width: 0.03 }) : null;
+				if (slit) {
+					slit.mat.depthTest = false;
+					slit.set(0, at(7), at(11));
+					group.add(slit.obj);
+				}
+				const [eye, box] = [new THREE.Vector3(), group];
+				arrange = (whole) => {
+					// from above the small box stands before the big one, from below behind it
+					const above = box.worldToLocal(eye.copy(camera.position)).y > pos[4][1];
+					parts[0].stand(...((above ? [1, 3] : [3.2, 5.2]) as [number, number]));
+					parts[1].stand(...((above ? [3.2, 5.2] : [1, 3]) as [number, number]));
+					setGlassFade(ring, whole);
+					pane.renderOrder = above ? 2 : 3.2;
+					if (!slit) return;
+					slit.fit(pixelsPerUnit(camera, canvas.clientHeight, camera.position.length()));
+					slit.opacity = whole * (above ? 1 : 0.4);
+					slit.obj.renderOrder = above ? 2.75 : 3.3;
+				};
 			}
-			group = v.group;
-			fade = v.fade;
-			holder.add(group);
+			for (const p of parts) group.add(p.group);
 		};
 		draw();
 
@@ -96,12 +148,17 @@
 				if (reducedMotion) whole = built === key ? 1 : 0;
 				if (built !== key && whole === 0) draw();
 				if (reducedMotion) whole = 1;
-				fade(ease(whole));
+				round?.fade(ease(whole));
 			}
 			if (round && built === key && whole === 1) moved = round.play(reducedMotion ? Infinity : dt, halved) || moved;
 			return moved;
 		});
-		const offDraw = beforeRender(() => round?.look(camera.position, pixelsPerUnit(camera, canvas.clientHeight, camera.position.length())));
+		const offDraw = beforeRender(() => {
+			const scale = pixelsPerUnit(camera, canvas.clientHeight, camera.position.length());
+			round?.look(camera.position, scale);
+			arrange?.(ease(whole));
+			for (const p of parts) p.draw({ V: ones, E: ones, F: ones }, camera.position, scale, ease(whole));
+		});
 		wake = invalidate;
 		return {
 			dispose() {

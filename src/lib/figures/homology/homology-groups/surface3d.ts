@@ -68,13 +68,19 @@ const nrm = new THREE.Vector3();
  * non-orientable surface there is no consistent "outside").
  */
 export function glassUnderlay(geometry: THREE.BufferGeometry, o: Parameters<typeof glassMesh>[1] = {}) {
+	const BACK = 0.045; // (in the units of the scene)
 	const g = glassMesh(geometry, o);
+	const at = new THREE.Vector3();
 	g.traverse((x) => {
 		const m = (x as THREE.Mesh).material as THREE.Material | undefined;
 		if (!m) return;
 		m.polygonOffset = true;
 		m.polygonOffsetFactor = 2;
-		m.polygonOffsetUnits = 900;
+		// the offset is counted in steps of depth, and how long such a step is depends on the camera
+		x.onBeforeRender = (_renderer, _scene, camera) => {
+			const { near } = camera as THREE.PerspectiveCamera;
+			m.polygonOffsetUnits = (BACK * near * 2 ** 24) / at.setFromMatrixPosition(x.matrixWorld).distanceToSquared(camera.position);
+		};
 	});
 	return g;
 }

@@ -78,10 +78,10 @@
 			const u = ease(want);
 			const mix = (a: number, b: number) => a + (b - a) * u;
 			if (w < 560) {
-				const flat = Math.min(w * 0.4, h * 0.275);
+				const flat = Math.min(w * 0.4, h * 0.258);
 				return [
-					{ x: 0.5, y: mix(0.46, 0.19), size: mix(Math.min(w * 0.4, 165), Math.min(w * 0.27, h * 0.175)) },
-					{ x: 0.5, y: 0.625, size: flat }
+					{ x: 0.5, y: mix(0.46, 0.18), size: mix(Math.min(w * 0.4, 165), Math.min(w * 0.27, h * 0.165)) },
+					{ x: 0.5, y: 0.635, size: flat }
 				];
 			}
 			return [

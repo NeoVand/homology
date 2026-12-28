@@ -54,11 +54,12 @@
 		])
 			scene.add(glowTube(along(a0, a1, flat), { color: 'violet', radius: 0.042, segments: 60 }));
 
-		// the ramps: a translucent wall from the floor up to the potential, its edge a glowing curve
+		// the ramps: a translucent wall from the floor up to the potential, its edge a glowing curve. Over a closed gap
+		// the two curves are one and the same; the one of V is a little thicker, so that it covers the other cleanly
 		const N = 90;
 		const ramps = [
-			{ arc: ARC_U, posts: [36, 54, 72, 90, 108, 126, 144], colour: 'goldBright' as const, f: (d: number) => potU(form, d) },
-			{ arc: ARC_V, posts: [216, 234, 252, 270, 288, 306, 324], colour: 'teal' as const, f: (d: number) => potV(form, d, b) }
+			{ arc: ARC_U, posts: [36, 54, 72, 90, 108, 126, 144], colour: 'goldBright' as const, radius: 0.034, f: (d: number) => potU(form, d) },
+			{ arc: ARC_V, posts: [216, 234, 252, 270, 288, 306, 324], colour: 'teal' as const, radius: 0.038, f: (d: number) => potV(form, d, b) }
 		].map((r) => {
 			const wall = new THREE.PlaneGeometry(1, 1, N, 1);
 			const mesh = new THREE.Mesh(wall, faceMaterial(r.colour, 0.15));
@@ -87,8 +88,8 @@
 		const names = {
 			U: label([0, 0, 0], tex('U'), { className: 'gold big' }),
 			V: label([0, 0, 0], tex('V'), { className: 'teal big' }),
-			W1: label(at(180, -BASE, undefined, R + 0.34), tex('W_1'), { className: 'violet' }),
-			W2: label(at(0, -BASE, undefined, R + 0.34), tex('W_2'), { className: 'violet' })
+			W1: label(at(180, -BASE, undefined, R + (narrow ? 0.52 : 0.36)), tex('W_1'), { className: 'violet' }),
+			W2: label(at(0, -BASE, undefined, R + (narrow ? 0.52 : 0.36)), tex('W_2'), { className: 'violet' })
 		};
 		const cs: LabelHandle[] = [0, 1].map(() => label([0, 0, 0], '', { className: 'violet' }));
 		const rings: THREE_NS.Object3D[] = [];
@@ -114,7 +115,7 @@
 				});
 				lp.needsUpdate = true;
 				empty(r.top);
-				r.top.add(glowTube(along(r.arc[0], r.arc[1], r.f), { color: r.colour, radius: 0.034, segments: 120 }));
+				r.top.add(glowTube(along(r.arc[0], r.arc[1], r.f), { color: r.colour, radius: r.radius, segments: 120 }));
 			}
 			at(90, potU(form, 90), names.U.position).y += 0.27;
 			at(270, potV(form, 270, b), names.V.position).y += 0.27;

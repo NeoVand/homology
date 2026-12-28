@@ -5,7 +5,8 @@
 // The portraits were drawn in twos and threes on one plate, and cut apart
 // (scripts/portrait-plates.py), people who share a box together. On a plate every head is at
 // .100, .630, .500; six were drawn a little smaller, to leave room for long hair or a hand. Nash,
-// Roger Penrose and Thouless were drawn one by one, in the same hand, for the first film of the book.
+// Roger Penrose and Thouless were drawn one by one, in the same hand, for the first film of the book, and
+// Euclid for the third.
 export type Head = [crown: number, chin: number, middle: number];
 
 export const heads: Record<string, Head> = {
@@ -34,6 +35,7 @@ export const heads: Record<string, Head> = {
 	eilenberg: [.100, .630, .500],
 	'elie-cartan': [.100, .630, .500],
 	escher: [.100, .630, .500],
+	euclid: [.069, .503, .459],
 	euler: [.100, .630, .500],
 	frechet: [.100, .630, .500],
 	galois: [.100, .630, .500],

@@ -15,12 +15,22 @@
 	import Cite from '$lib/components/prose/Cite.svelte';
 	import History from '$lib/components/prose/History.svelte';
 	import PackingList from '$lib/figures/prelude/toolkit/PackingList.svelte';
+	import WalkTheLine from '$lib/figures/prelude/toolkit/WalkTheLine.svelte';
 	import TurnRound from '$lib/figures/prelude/toolkit/TurnRound.svelte';
 	import ThinkOfANumber from '$lib/figures/prelude/toolkit/ThinkOfANumber.svelte';
 	import BracketTiles from '$lib/figures/prelude/toolkit/BracketTiles.svelte';
 	import Balance from '$lib/figures/prelude/toolkit/Balance.svelte';
+	import CompleteSquare from '$lib/figures/prelude/toolkit/CompleteSquare.svelte';
+	import RoundCity from '$lib/figures/prelude/toolkit/RoundCity.svelte';
+	import OneSentence from '$lib/figures/prelude/toolkit/OneSentence.svelte';
 	import PowerLadder from '$lib/figures/prelude/toolkit/PowerLadder.svelte';
+	import WoundRound from '$lib/figures/prelude/toolkit/WoundRound.svelte';
+	import WeeksStayWeeks from '$lib/figures/prelude/toolkit/WeeksStayWeeks.svelte';
+	import Primes from '$lib/figures/prelude/toolkit/Primes.svelte';
+	import StarWalk from '$lib/figures/prelude/toolkit/StarWalk.svelte';
 	import EuclidSquares from '$lib/figures/prelude/toolkit/EuclidSquares.svelte';
+	import Lights from '$lib/figures/prelude/toolkit/Lights.svelte';
+	import HundredColumns from '$lib/figures/prelude/toolkit/HundredColumns.svelte';
 	import Handshakes from '$lib/figures/prelude/toolkit/Handshakes.svelte';
 	import SigmaReader from '$lib/figures/prelude/toolkit/SigmaReader.svelte';
 	import PlaneGame from '$lib/figures/prelude/toolkit/PlaneGame.svelte';
@@ -128,7 +138,8 @@
 	equal steps you meet \(2\), \(3\), \(4\), and the fractions lie in between, \(\frac12\) half-way from \(0\) to \(1\). This is the
 	<dfn>number line</dfn>. It also goes on to the left of \(0\), and there live the <dfn>negative numbers</dfn>: \(-1\) is one step to
 	the left, \(-2\) two steps. You know them from winter temperatures, from the buttons for the basement in a lift, and from what you
-	owe a friend.
+	owe a friend. It is as if a mirror stood at \(0\): every number has its image on the other side, just as far away, and the two together
+	make nothing, \(3+(-3) = 0\).
 </p>
 
 <p>
@@ -139,18 +150,27 @@
 	backwards twice over, which is forwards: \(5-(-3) = 8\). If somebody takes away your debt of three coins, you are three coins richer.
 </p>
 
+<Figure title="Walking on the line" hint="Drag the lights along the line · tap a coin in the third picture" num="0.2.2">
+	<WalkTheLine />
+	{#snippet caption()}
+		A mirror stands at \(0\), and each number has its image in it. In the second picture the sum \(8-12+6\) is folded into three
+		storeys, so that every step can still be seen. The order of the parts changes the walk but not its end. In the third a ring is a
+		coin that you owe.
+	{/snippet}
+</Figure>
+
 <p>
 	Multiplying does something to the whole line at once. Multiply every number by \(2\), and the line is stretched to twice its length
 	with \(0\) held still. Multiply by \(\frac12\), and it shrinks. And multiply by \(-1\)? Then \(1\) goes to \(-1\), \(2\) goes to
 	\(-2\), and \(-3\) goes to \(3\): the whole line turns round about \(0\).
 </p>
 
-<Figure title="Multiplying turns the line round" hint="Drag the slider past 0" num="0.2.2">
+<Figure title="Multiplying turns the line round" hint="Drag the slider past 0 · then turn the line in space" num="0.2.3">
 	<TurnRound />
 	{#snippet caption()}
 		Each thread joins a number on the upper line to its multiple below. While the factor \(k\) is positive the threads never cross:
 		right stays right. At \(k = 0\) everything collapses to one point. With a negative factor they all cross, and the line comes out
-		turned round.
+		turned round. In space, times \(-1\) is half a turn.
 	{/snippet}
 </Figure>
 
@@ -187,17 +207,17 @@
 	Think of a number, and keep it to yourself. Now do what the figure asks, one step at a time. At the end it will tell you your answer.
 </p>
 
-<Figure title="Think of a number" hint="Go through the steps · then change your number and try again" num="0.2.3">
+<Figure title="Think of a number" hint="Go through the steps · then change your number and try again" num="0.2.4">
 	<ThinkOfANumber />
 	{#snippet caption()}
-		Whatever you started with, you end at \(1\). The top row shows why. Your number is a bag that nobody has looked into, and every
-		step treats the bag in the same way, whatever is inside.
+		Whatever you started with, you end at \(1\). The box shows why: nobody has looked into it, and every step treats it in the same way,
+		whatever is inside.
 	{/snippet}
 </Figure>
 
 <p>
-	That is all a letter is: a bag with a number in it that nobody has looked into. We call it \(n\), and then “add \(3\)” gives
-	\(n+3\), and “double the result” gives \(2(n+3)\), which is two bags and six pebbles, \(2n+6\). To try the trick on a thousand numbers you would need a thousand checks. With one letter you have done them all.
+	That is all a letter is: a closed box with a number in it that nobody has looked into. We call it \(n\), and then “add \(3\)” gives
+	\(n+3\), and “double the result” gives \(2(n+3)\), which is two boxes and six pebbles, \(2n+6\). To try the trick on a thousand numbers you would need a thousand checks. With one letter you have done them all.
 </p>
 
 <p id="reading-letters">
@@ -223,8 +243,9 @@
 \[ a(b+c) = ab + ac . \]
 
 <p>
-	The factor in front goes to <em>everyone</em> inside the bracket. Read from right to left, the same line lets us take a common factor
-	out: \(6x+9 = 3(2x+3)\). A minus sign in front of a bracket is the factor \(-1\), so it too goes to everyone, and
+	The factor in front goes to <em>everyone</em> inside the bracket. This is called the <dfn>distributive law</dfn>, because the factor is
+	handed out, or distributed, over the sum. Read from right to left, the same line lets us take a common factor out:
+	\(6x+9 = 3(2x+3)\). A minus sign in front of a bracket is the factor \(-1\), so it too goes to everyone, and
 	turns every sign inside: \(-(a-b) = -a+b\), which is \(b-a\).
 </p>
 
@@ -233,20 +254,21 @@
 	and one cut down divide it into four tiles, and the area of the whole is the sum of the four.
 </p>
 
-<Figure title="Opening brackets with a knife" hint="Drag the crossing · switch between the square and any rectangle" num="0.2.4">
+<Figure title="Opening brackets with a knife" hint="Drag the crossing · then try the other three shapes" num="0.2.5">
 	<BracketTiles />
 	{#snippet caption()}
 		The whole area is the product of the sides; the four tiles are the four products. In the square, two of the tiles have the same area
-		\(ab\). They are the \(2ab\) that is so often forgotten.
+		\(ab\). They are the \(2ab\) that is so often forgotten: without them, \(13\cdot13\) would be \(109\). The cube is cut once more, in the
+		third direction, and falls into eight blocks.
 	{/snippet}
 </Figure>
 
-<p>So everyone in the first bracket meets everyone in the second:</p>
+<p>So everyone in the first bracket meets everyone in the second. It is the distributive law, used twice:</p>
 
 \[ (a+b)(c+d) = ac + ad + bc + bd . \]
 
 <p id="squares-of-sums">
-	Write \(x^2\), “\(x\) squared”, for \(x\cdot x\). Three cases come up all the time, and the book uses each of them more than once:
+	Write \(x^2\), “\(x\) squared”, for \(x\cdot x\), and \(x^3\), “\(x\) cubed”, for \(x\cdot x\cdot x\). Three cases come up all the time, and the book uses each of them more than once:
 </p>
 
 \[ \begin{aligned} (a+b)^2 &= a^2 + 2ab + b^2, \\ (a-b)^2 &= a^2 - 2ab + b^2, \\ (a-b)(a+b) &= a^2 - b^2 . \end{aligned} \]
@@ -263,6 +285,17 @@
 	</p>
 </Warning>
 
+<p id="cubes-of-sums">
+	Three equal brackets make a volume. Cut the cube in the figure once in each direction, and you have one large cube, three plates, three
+	rods and one small cube:
+</p>
+
+\[ (a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3 . \]
+
+<p>
+	Keep the numbers \(1, 3, 3, 1\) in mind. They come back as soon as we <a href="#choose">count choices</a>.
+</p>
+
 <p>
 	One thing to keep at the back of the bag. For numbers \(ab\) and \(ba\) are the same. Later we multiply other things, turns of a
 	triangle for instance, and there the order can matter. Brackets still open in the same way, as long as whatever stood on the left
@@ -274,15 +307,15 @@
 
 <p>
 	An <dfn>equation</dfn> says that two things are equal. When there is a letter in it, it can be a riddle: for which number is this
-	true? Take \(3x+2 = x+8\). Three bags and two pebbles weigh as much as one bag and eight pebbles, and all bags are alike. How
-	many pebbles are in a bag?
+	true? Take \(3x+2 = x+8\). Three boxes and two pebbles weigh as much as one box and eight pebbles, and all boxes are alike.
+	How many pebbles are in a box?
 </p>
 
-<Figure title="An equation is a balance" hint="Tap a bag or a pebble to take it off · keep the beam level" num="0.2.5">
+<Figure title="An equation is a balance" hint="Tap a box or a pebble to take it off · keep the beam level" num="0.2.6">
 	<Balance />
 	{#snippet caption()}
 		Take something off one side only, and the beam tips. Do the same to both sides, and it stays level: the equation has changed, but the
-		weight of the bag has not. When one bag is alone on its side, the riddle is solved.
+		weight of the box has not. When one box is alone on its side, the riddle is solved.
 	{/snippet}
 </Figure>
 
@@ -320,13 +353,57 @@
 	inequality by a negative number, turn the sign as well.
 </p>
 
+<h3 id="completing-the-square">Completing the square</h3>
+
+<p>
+	Sometimes the riddle also contains the square of the secret number: \(x^2+10x = 39\). Taking the same away from both sides does not
+	help here. The letter stands in two places, and we cannot get it alone. So think of areas, as we did with the brackets. \(x^2\) is a
+	square with side \(x\), and \(10x\) is a strip, \(10\) long and \(x\) wide. Cut the strip into two halves and lay them along two sides of
+	the square. That is almost a larger square, with side \(x+5\). Only one corner is missing, and it measures \(5\) by \(5\). Add \(25\) to
+	both sides, and the corner is filled:
+</p>
+
+\[ (x+5)^2 = x^2+10x+25 = 39+25 = 64 . \]
+
+<p>
+	This is called <dfn>completing the square</dfn>. Now the letter stands in one place only, and the rest is easy. The square of \(8\) is
+	\(64\), so \(x+5 = 8\) and \(x = 3\). But minus times minus is plus, so the square of \(-8\) is \(64\) as well, and \(x+5 = -8\) gives
+	\(x = -13\). Check them both: \(9+30 = 39\), and \(169-130 = 39\). This equation has two answers.
+</p>
+
+<Figure title="One corner is missing" hint="Cut the strip · drag the tiles into place · then look for the second answer" num="0.2.7">
+	<CompleteSquare />
+	{#snippet caption()}
+		The tiles are true to scale. Laid along two sides, the strip almost makes a larger square; the corner that is missing is added to
+		both sides of the equation. A tile cannot have a negative side. So for the second answer go to the line, where a mirror stands at
+		\(0\).
+	{/snippet}
+</Figure>
+
+<p>
+	It works with any number in place of \(10\). Halve it, and the square of that half is the corner you need:
+	\(x^2+2bx+b^2 = (x+b)^2\). You have met this line before. It is the first of the three under “Brackets”, read from right to left.
+</p>
+
 <History title="A word from Baghdad, a poet from Nishapur" people="al-khwarizmi,khayyam">
 	<p>
-		In the early ninth century Muhammad ibn Musa al-Khwarizmi worked at the House of Wisdom in Baghdad. His name points to Khwarazm,
-		south of the Aral Sea. He wrote a book on solving equations, and one of the two moves in its title is <em>al-jabr</em>,
-		“completion”: when something is subtracted on one side, restore it on both. That is a move on our balance, and it is where the word
-		<em>algebra</em> comes from. The word <em>algorithm</em> comes from his own name. There is not one symbol in the book. The unknown,
-		its square and even the steps are all written out in words <Cite k="rosen1831" />.
+		In the early ninth century Muhammad ibn Musa al-Khwarizmi worked at the House of Wisdom in Baghdad. The city was some sixty years old
+		and round. When the caliph al-Mansur decided to build it, al-Tabari tells, he had its outline drawn on the ground with ashes, and
+		walked through the gates that were not there yet. Then he had cotton seeds and oil laid along the lines, lit them, and saw his whole
+		city burning on the plain <Cite k="tabari28" />.
+	</p>
+	<RoundCity>The round city of Baghdad, founded in 762. Nothing of it is standing; it is known from descriptions.</RoundCity>
+	<p>
+		Al-Khwarizmi’s name points to Khwarazm, south of the Aral Sea. He wrote a book on solving equations, and one of the two moves in its
+		title is <em>al-jabr</em>, “completion”: when something is subtracted on one side, restore it on both. That is a move on our balance,
+		and it is where the word <em>algebra</em> comes from. The word <em>algorithm</em> comes from his own name. There is not one symbol in
+		the book. Our riddle \(x^2+10x = 39\) is his, and in his book it is a sentence <Cite k="rosen1831" />.
+	</p>
+	<OneSentence />
+	<p>
+		His <em>root</em> is the side of the square, our \(x\), and a dirhem is a silver coin. He explains the answer with a drawing too: a square,
+		two strips along two of its sides, and in the corner a square of five by five that is still missing. He finds \(3\) and stops there. Of
+		\(-13\) he says nothing.
 	</p>
 	<p>
 		Omar Khayyam, born in Nishapur in 1048, is loved the world over for his poems. He also wrote an algebra, in which he sorted all the
@@ -356,11 +433,12 @@
 	us to stop there.
 </p>
 
-<Figure title="The ladder of powers" hint="Choose a base · step the exponent down past 0" num="0.2.6">
+<Figure title="The ladder of powers" hint="Choose a base · step the exponent down past 0" num="0.2.8">
 	<PowerLadder />
 	{#snippet caption()}
 		One step to the right multiplies by the base, one step to the left divides by it. So the exponent \(0\) must give \(1\), and the
-		negative exponents give fractions. With base \(-1\) the ladder only swings between \(1\) and \(-1\).
+		negative exponents give fractions. The ladder has no lowest rung. With base \(-1\) every step is half a turn, and we only swing between
+		\(1\) and \(-1\).
 	{/snippet}
 </Figure>
 
@@ -378,7 +456,8 @@
 </p>
 
 <p id="powers-of-minus-one">
-	The powers of \(-1\) deserve a look of their own, for this book leans on them from Part III on. \((-1)^n\) is \(1\) when \(n\) is
+	The powers of \(-1\) deserve a look of their own, for this book leans on them from Part III on. Multiplying by \(-1\) is half a turn
+	of the number line, so with base \(-1\) the ladder becomes a winding stair, and on every floor the light has changed sides. \((-1)^n\) is \(1\) when \(n\) is
 	even and \(-1\) when \(n\) is odd. It is a switch: put it in front of something, and it decides between plus and minus.
 </p>
 
@@ -437,17 +516,60 @@
 \[ x = nq + r, \qquad 0\le r\lt n, \]
 
 <p>
-	where \(q\) says how many times \(n\) goes into \(x\) and \(r\) what is left over. It works for negative numbers too, if we insist that the
-	remainder is not negative: \(-7 = 5\cdot(-2)+3\), so \(-7\) leaves the remainder \(3\). You use remainders every day. Forty hours from
-	now, a clock with twenty-four hours will have moved on by \(40 = 24\cdot1+16\) hours, that is, by \(16\).
+	where \(q\) says how many times \(n\) goes into \(x\) and \(r\) what is left over. You use remainders every day. If today is a Tuesday, what
+	day is it in a hundred days? The week is a ring with seven places, and \(100 = 7\cdot14+2\). After fourteen full rounds it is a Tuesday again,
+	and the two steps that are left lead to a Thursday. How many rounds there were makes no difference.
+</p>
+
+<Figure title="A hundred days round a week" hint="Wind up more steps · then look at it from above" num="0.2.9">
+	<WoundRound />
+	{#snippet caption()}
+		A number is wound round a ring, one step for each unit. The full rounds pile up into a tower, and the golden steps on top are the remainder.
+		From above the tower has no height, and the remainder is all that one sees.
+	{/snippet}
+</Figure>
+
+<p>
+	It works for negative numbers too, if we insist that the remainder is not negative. Ten days ago? Go back two whole weeks, which is four days
+	too many, and come four days forward again: \(-10 = 7\cdot(-2)+4\), so it was a Saturday.
+</p>
+
+<p id="congruence">
+	Two numbers that leave the same remainder when we divide them by \(n\) stop at the same place on the ring. Carl Friedrich Gauss gave
+	this a sign of its own, an equals sign with a third line. For the week \(8 \equiv 1 \pmod 7\), read
+	“\(8\) is congruent to \(1\) modulo \(7\)”, because eight days from now it will be the same day of the week as tomorrow. The sign gets
+	its proper definition in <Ref to="foundations/equivalence" hash="def-congruence" />, where numbers like these are made into a new kind of number.
+</p>
+
+<p id="calculating-with-remainders">
+	What is the sign good for? One may go on calculating with the steps that are left and forget the rounds. Nine days are a week and two days,
+	and twice nine days are two weeks and four days. The weeks stay weeks, they never turn into anything else. So from \(9 \equiv 2\) follows
+	\(2\cdot9 \equiv 2\cdot2 \pmod 7\). And now a large number: what day is it in \(2^{100}\) days? No calendar goes that far, for
+	\(2^{100}\) has thirty-one digits.
+</p>
+
+<Figure title="The weeks stay weeks" hint="Wind up the week and double it · then try the powers" num="0.2.10">
+	<WeeksStayWeeks />
+	{#snippet caption()}
+		Whatever is done to the days, a full week stays a full week and may be left out. So the remainders of the powers of a number go round in a ring
+		of their own, a small one, and it is enough to know where on it one stops.
+	{/snippet}
+</Figure>
+
+<p>
+	The remainders of \(1, 2, 4, 8, 16, 32, \dots\) are \(1, 2, 4, 1, 2, 4, \dots\), because \(8 \equiv 1\). After three doublings we are back
+	where we were. A hundred doublings are thirty-three such rounds, and one is left, \(100 = 3\cdot33+1\). So
+	\(2^{100} \equiv 2 \pmod 7\), and it is a Thursday again. We never counted.
 </p>
 
 <p id="even-and-odd">
 	When the remainder is \(0\), we say that \(n\) <dfn>divides</dfn> \(x\), or that \(x\) is a multiple of \(n\). The multiples of
 	\(2\) are the <dfn>even</dfn> numbers, and they are the numbers of the form \(2k\) with \(k\) whole. The others leave remainder \(1\).
-	They are the <dfn>odd</dfn> numbers, of the form \(2k+1\). Even and odd is the shortest arithmetic there is, two answers and no more,
-	and in Part III we shall count holes with it.
+	They are the <dfn>odd</dfn> numbers, of the form \(2k+1\). Theirs is a ring with only two places, the smallest that is of any use. Even and odd
+	is the shortest arithmetic there is, two answers and no more, and in Part III we shall do a good deal of homology with it.
 </p>
+
+<h3 id="taking-apart">Taking a number apart</h3>
 
 <p id="prime-numbers">
 	A <dfn>prime</dfn> is a whole number greater than \(1\) that only \(1\) and itself divide: \(2, 3, 5, 7, 11, 13, \dots\) Every other
@@ -455,26 +577,84 @@
 	\(1\)s as you please.
 </p>
 
+<Figure title="What a number is made of" hint="Tap a tile · then try the number with blocks" num="0.2.11">
+	<Primes />
+	{#snippet caption()}
+		Every number lights up the tiles that divide it, and for a prime only two of them shine. In blocks a prime is one long row and no other rectangle.
+		Sixty blocks make several rectangles, and whichever you begin with, they come apart into two, two, three and five.
+	{/snippet}
+</Figure>
+
+<h3 id="common-divisors">What two numbers have in common</h3>
+
 <p id="gcd">
 	Take two positive whole numbers \(a\) and \(b\). The largest whole number that divides both is their <dfn>greatest common divisor</dfn>, written \(\gcd(a,b)\). For
 	example \(\gcd(12,18) = 6\). If \(\gcd(a,b) = 1\), as for \(8\) and \(15\), the two have no common divisor except \(1\), and we call them
-	<dfn>prime to each other</dfn>, though neither need be a prime itself. How do we find the \(\gcd\) of two large numbers? Euclid had a wonderful
-	idea more than two thousand years ago, and it can be done with paper and scissors.
+	<dfn>prime to each other</dfn>, though neither need be a prime itself.
 </p>
 
-<Figure title="Cutting off squares" hint="Change the two sides · cut again and again" num="0.2.7">
-	<EuclidSquares />
+<p id="walks-on-a-ring">
+	What a common divisor does can be seen on a ring. Take one with twelve places and walk around it in steps of four. From \(0\) you come to \(4\) and
+	to \(8\), and then you are home again. The other nine places never get a visit. In steps of five you come by every one of them. Try the ring of the week
+	with its seven places: there every step takes you everywhere.
+</p>
+
+<Figure title="Who gets a visit?" hint="Change the ring and the step · watch the star" num="0.2.12">
+	<StarWalk />
 	{#snippet caption()}
-		From a rectangle of paper cut off the largest square that fits, then again from what is left, and so on until nothing is left over.
-		The side of the last square is the greatest common divisor of the two sides. It is the largest square tile that covers the whole sheet.
+		The walk goes round in steps of one size until it is home. If the greatest common divisor is \(4\), it comes by one place in four.
+		The faint stars are the same walk begun somewhere else.
 	{/snippet}
 </Figure>
 
 <p>
-	Why does it work? A number that divides both \(a\) and \(b\) also divides \(a-b\), for if \(a = dk\) and \(b = dl\), then
-	\(a-b = d(k-l)\). So cutting off a square loses no common divisor, and it creates no new one, because we can add \(b\) back.
+	The walk comes by every place exactly when the two numbers are prime to each other. Nothing goes into seven but \(1\) and \(7\) itself, and so on a ring with
+	seven places, or with any prime number of them, no step from \(1\) to \(6\) can fail. In <Ref to="foundations/groups" hash="order" /> we take this walk
+	again and prove it.
+</p>
+
+<p id="euclid">
+	How do we find the \(\gcd\) of two large numbers? Euclid had a wonderful
+	idea more than two thousand years ago, and it can be done with paper and scissors.
+</p>
+
+<Figure title="Cutting off squares" hint="Cut again and again · then look at the rods" num="0.2.13">
+	<EuclidSquares />
+	{#snippet caption()}
+		Cut off the largest square that fits, then again from what is left, and so on until nothing is left over.
+		The side of the last square is the greatest common divisor of the two sides. It is the largest square tile that covers the whole sheet. The rods
+		show why.
+	{/snippet}
+</Figure>
+
+<p>
+	Why does it work? Look at the two rods in the figure. Both are built of the same blocks. If we take the short one away from the long one, only
+	whole blocks are taken away, and so whole blocks are left. In letters: a number that divides both \(a\) and \(b\) also divides \(a-b\), for if
+	\(a = dk\) and \(b = dl\), then \(a-b = d(k-l)\). No common divisor is lost, and no new one appears, because we can add \(b\) back.
 	The pair of numbers gets smaller and smaller, and its \(\gcd\) never changes. In numbers:
-	\(\gcd(48,18) = \gcd(12,18) = \gcd(12,6) = 6\).
+</p>
+
+\[ \gcd(48,18) = \gcd(12,18) = \gcd(12,6) = 6. \]
+
+<p>
+	Something stays the same while everything around it changes. We have seen this once already, in <Ref to="prelude/shape-of-a-question" hash="eulers-clue" />:
+	from solid to solid the numbers of corners, edges and faces change, and \(V - E + F\) is \(2\) every time. That is what we shall be looking
+	for in this whole book.
+</p>
+
+<History title="Two lines in Alexandria" people="euclid">
+	<p>
+		Euclid worked in Alexandria around 300 BC, and next to nothing is known about his life. In the seventh of the thirteen books of his
+		<em>Elements</em> he asks for the greatest number that measures two others. He draws both numbers as lines, takes the shorter one away from the
+		longer one, and goes on with what is left <Cite k="euclid-elements" loc="VII.2" />. The oldest complete copy of the <em>Elements</em> that carries a
+		date was written in Constantinople in 888, nearly twelve hundred years after him. Nobody knows what he looked like. The face here is imagined.
+	</p>
+</History>
+
+<p>
+	The greatest common divisor also turns up where we don’t expect it. Wind a thread evenly around a torus, \(6\) times one way and \(4\) times the
+	other. It closes up too early, and it takes \(2\) threads to do the job, because \(\gcd(6,4) = 2\). In <Ref to="homology/knots" hash="torus-knots" />
+	we turn such threads into ropes, and most of them are knotted.
 </p>
 
 <p id="lcm">
@@ -492,6 +672,20 @@
 	and there are \(2\cdot2\cdot2\cdot2\cdot2 = 2^5 = 32\) possible results.
 </p>
 
+<p id="lights">
+	A light is off or on. Put a second one next to it. Whatever the first one does, the second can be off or on, and so the list of all the ways has
+	become twice as long. Every new light doubles it again. The list also has a shape. With one light it is the two ends of a line, with two the corners of a
+	square, with three the corners of a cube. And with four?
+</p>
+
+<Figure title="The shape of a list" hint="Add a light · switch them · look at the shape" num="0.2.14">
+	<Lights />
+	{#snippet caption()}
+		All the ways to set up to four lights. Every way is a corner of the shape, and every edge switches one light. Stood on one corner, the cube sorts its
+		corners by how many lights are on: \(1, 3, 3, 1\).
+	{/snippet}
+</Figure>
+
 <p id="factorial">
 	Sometimes a choice does leave its mark on the next. In how many ways can three books stand on a shelf? For the first place there
 	are \(3\) books to choose from, for the second only \(2\) are left, and the last book has no choice: \(3\cdot2\cdot1 = 6\). For \(n\) books it is
@@ -502,11 +696,11 @@
 	Now for a party. Everybody shakes hands with everybody else, once. If \(7\) people are there, how many handshakes is that?
 </p>
 
-<Figure title="Handshakes" hint="Invite more guests · watch who is counted twice" num="0.2.8">
+<Figure title="Handshakes" hint="Choose a guest · count the hands" num="0.2.15">
 	<Handshakes />
 	{#snippet caption()}
 		Each of the \(n\) guests shakes \(n-1\) hands. That makes \(n(n-1)\), but every handshake has been counted twice, once by each of
-		the two people. So there are \(\frac{n(n-1)}2\).
+		the two people. So there are \(\frac{n(n-1)}2\). Counted one guest after another they make a staircase, and two staircases make a rectangle.
 	{/snippet}
 </Figure>
 
@@ -514,6 +708,12 @@
 	Each of the \(7\) shakes \(6\) hands, which gives \(42\). But this counts the handshake of Ada and Ben twice, once for Ada and once for Ben. So
 	it is \(\frac{7\cdot6}{2} = 21\). Remember the trick, it returns again and again: <strong>count too much on purpose, then divide by
 	how often each thing was counted.</strong>
+</p>
+
+<p id="staircase">
+	We can check it by counting in another way. Let the guests come in one at a time. The first one finds nobody to shake hands with, the second one shakes
+	one hand, the third one two, and the last one six. Together that is \(1+2+3+4+5+6\), a staircase. Two of the same staircase fit together into a rectangle,
+	\(6\) by \(7\), and so one of them is \(21\) again.
 </p>
 
 <p id="choose">
@@ -528,6 +728,13 @@
 	There are \(k\) factors above the bar and \(k\) below. Whoever chooses three to come also chooses four to stay at home, so
 	\(\binom73 = \binom74\). We shall need these numbers when we count the corners, edges and triangles of a shape made of simplices: any
 	two corners of a pyramid are joined by an edge, just as any two guests shake hands.
+</p>
+
+<p>
+	You have met some of them already. Each of the eight blocks of <a href="#cubes-of-sums">the cut cube</a> measures \(a\) or \(b\) in each
+	of its three directions. There is one way to choose \(b\) in none of them, there are three ways to choose it in one, three ways to choose it in
+	two, and one way to choose it in all three: \(\binom30, \binom31, \binom32, \binom33\) are \(1, 3, 3, 1\). The cube of the three lights, standing on
+	one corner, has the same numbers, floor by floor.
 </p>
 
 <h3 id="sigma">The sign Σ</h3>
@@ -545,7 +752,7 @@
 	have written.
 </p>
 
-<Figure title="Reading a sum" hint="Choose what is added · let the counter run" num="0.2.9">
+<Figure title="Reading a sum" hint="Choose what is added · let the counter run" num="0.2.16">
 	<SigmaReader />
 	{#snippet caption()}
 		One bar for each value of the counter. The last of the sums swings from side to side, because its sign is \((-1)^k\): this is
@@ -560,6 +767,29 @@
 	\(\sum_k 3a_k = 3\sum_k a_k\), a sum can be split into two, and the counter can be shifted: \(\sum_{k=1}^{n} a_{k-1}\) and
 	\(\sum_{k=0}^{n-1} a_k\) are the same sum.
 </p>
+
+<p id="hundred">
+	The best known of all sums is \(\sum_{k=1}^{100}k = 1+2+3+\dots+100\). It is a staircase with a hundred steps, and <a href="#staircase">we know what to do with a
+	staircase</a>. Put the same one upside down on top of it. The column with \(1\) gets \(100\) more, the column with \(2\) gets \(99\) more, and now all of them are
+	\(101\) high.
+</p>
+
+<Figure title="From one to a hundred" hint="Turn the staircase over · choose a column" num="0.2.17">
+	<HundredColumns />
+	{#snippet caption()}
+		A staircase with \(n\) steps, and the same one upside down on top of it: \(n\) columns, each of them \(n+1\) high. So the numbers from \(1\) to \(n\) add up to
+		\(\frac{n(n+1)}2\), and those from \(1\) to \(100\) to \(5050\).
+	{/snippet}
+</Figure>
+
+<History title="The numbers that nobody wrote down">
+	<p>
+		There is a story about this sum. When Carl Friedrich Gauss was a boy in Brunswick, his class was told to add up a long row of numbers, and he put his slate on the
+		table almost at once, with the right answer on it. We know it from Wolfgang Sartorius von Waltershausen, a friend of his old age, who published it in 1856, a year after Gauss had
+		died. The friend speaks of an arithmetic series, that is, of numbers that grow by equal steps, and he doesn’t say which numbers they were. The row from one to a hundred came
+		into the story much later, when others told it again <Cite k="hayes2006" />.
+	</p>
+</History>
 
 <p id="telescope">
 	One kind of sum is worth a smile. In \((a_1-a_0)+(a_2-a_1)+(a_3-a_2)\) each number in the middle comes once with a plus and once with
@@ -582,7 +812,7 @@
 	crossing \((0,0)\) is the <dfn>origin</dfn>. Negative numbers mean left and down.
 </p>
 
-<Figure title="Across, then up" hint="Drag the point · then switch and find an address yourself" num="0.2.10">
+<Figure title="Across, then up" hint="Drag the point · then switch and find an address yourself" num="0.2.18">
 	<PlaneGame />
 	{#snippet caption()}
 		Every point has one address, and every address belongs to one point. The order matters: \((3,2)\) and \((2,3)\) are two
@@ -625,7 +855,7 @@
 	\(1+1\) is only \(2\). Ask enough points, and those that said yes begin to draw something.
 </p>
 
-<Figure title="A question to every point" hint="Drag the point and try many places · then draw the shape" num="0.2.11">
+<Figure title="A question to every point" hint="Drag the point and try many places · then draw the shape" num="0.2.19">
 	<PointTest />
 	{#snippet caption()}
 		Gold: the two sides agree. The other two colours: the left side is too small, or too large. The points that pass the test
@@ -663,7 +893,7 @@
 	the shape of the equation \(y = f(x)\).
 </p>
 
-<Figure title="Four rules and their graphs" hint="Choose a rule · drag x · tilt and lift the line" num="0.2.12">
+<Figure title="Four rules and their graphs" hint="Choose a rule · drag x · tilt and lift the line" num="0.2.20">
 	<GraphLab />
 	{#snippet caption()}
 		Start at \(x\) on the level axis, go up to the curve, then across: there stands \(f(x)\). For the straight line the little stair
@@ -683,7 +913,7 @@
 
 <p>
 	An <dfn>angle</dfn> is a turn. Turn right round once, until you face the way you did at the start, and you have turned by \(360\)
-	degrees, \(360^\circ\). (Why \(360\)? The astronomers of Babylon divided the circle that way, and nobody has ever wanted to change it back.) Half
+	degrees, \(360^\circ\). (Why \(360\)? The astronomers of Babylon divided the circle that way. After their Revolution the French tried to make it \(400\). It did not catch on.) Half
 	a turn is \(180^\circ\), and you look straight back. A quarter turn is \(90^\circ\), a <dfn>right angle</dfn>, and two lines that meet
 	at a right angle are <dfn>perpendicular</dfn>. An angle smaller than a right angle is <dfn>acute</dfn>, one between \(90^\circ\) and
 	\(180^\circ\) is <dfn>obtuse</dfn>.
@@ -694,7 +924,7 @@
 	way you did at first, how much have you turned altogether?
 </p>
 
-<Figure title="Once round a triangle" hint="Drag a corner · then send the walker round" num="0.2.13">
+<Figure title="Once round a triangle" hint="Drag a corner · then send the walker round" num="0.2.21">
 	<TriangleWalk />
 	{#snippet caption()}
 		Whatever the triangle, the three turns make one whole turn, \(360^\circ\). The turn at a corner and the angle inside it make
@@ -740,7 +970,7 @@
 	</p>
 </Theorem>
 
-<Figure title="The same frame, the same triangles" hint="Push the triangles together · change their sides" num="0.2.14">
+<Figure title="The same frame, the same triangles" hint="Push the triangles together · change their sides" num="0.2.22">
 	<PythagorasProof />
 	{#snippet caption()}
 		Four copies of one triangle in a square frame of side \(a+b\). First they leave a tilted square free, with area \(c^2\). Slid
@@ -799,7 +1029,7 @@
 	theorem twice.
 </p>
 
-<Figure title="Pythagoras twice" hint="Drag to look round · move the point with the sliders" num="0.2.15">
+<Figure title="Pythagoras twice" hint="Drag to look round · move the point with the sliders" num="0.2.23">
 	<BoxDiagonal />
 	{#snippet caption()}
 		First along the floor: \(\sqrt{x^2+y^2}\). This way and the height \(z\) meet at a right angle, so the theorem works
@@ -860,7 +1090,7 @@
 	<dfn>unit circle</dfn>, it is \(2\pi\approx6.28\).
 </p>
 
-<Figure title="An angle is a length" hint="Roll the wheel" num="0.2.16">
+<Figure title="An angle is a length" hint="Roll the wheel" num="0.2.24">
 	<WheelUnroll />
 	{#snippet caption()}
 		A wheel of radius \(1\) lays its rim down on the ground. The length it has laid down measures how far it has turned. Once it has laid down
@@ -898,7 +1128,7 @@
 
 \[ (\cos\theta,\ \sin\theta) . \]
 
-<Figure title="A walk round the circle" hint="Drag the point round · watch its shadows and the wave" num="0.2.17">
+<Figure title="A walk round the circle" hint="Drag the point round · watch its shadows and the wave" num="0.2.25">
 	<CircleWalk />
 	{#snippet caption()}
 		The cosine is the shadow on the level axis, the sine the shadow on the upright one. Unroll the walk to the right, and the height
@@ -986,7 +1216,7 @@
 	</p>
 </KeyIdea>
 
-<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.2.18">
+<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.2.26">
 	<FourSigns />
 	{#snippet caption()}
 		The four kinds of arithmetic, in glass. Their eight strokes, bent and joined end to end, make a ring. Mathematicians call this
@@ -1074,24 +1304,30 @@
 	{/snippet}
 </Exercise>
 
-<Exercise level={2} title="Adding up to a hundred">
+<Exercise level={2} title="What was on the slate?">
 	<p>
-		It is said that a teacher once told his class to add up \(\sum_{k=1}^{100}k\), hoping for a quiet hour, and that young Gauss was finished at once. Write the sum down
-		forwards, and backwards beneath it. What do you notice in each column? Find a formula for \(\sum_{k=1}^n k\). Then explain
-		what the answer has to do with handshakes.
+		Nobody knows <a href="#hundred">which numbers young Gauss had to add up</a>. One of his biographers, E. T. Bell, gave him harder ones, a hundred numbers, each of them \(198\) greater than the one
+		before <Cite k="hayes2006" />:
 	</p>
+	\[ 81297+81495+81693+\dots+100899 . \]
+	<ol type="a">
+		<li>What should be on the slate?</li>
+		<li>Find a formula for the sum of the first \(n\) odd numbers, \(\sum_{k=1}^n(2k-1)\), in the same way.</li>
+	</ol>
 	{#snippet hint()}
-		<p>\(1+100\), \(2+99\), \(3+98\), …</p>
+		<p>Write the row down once more beneath itself, from the last number to the first. What do you notice in each column?</p>
 	{/snippet}
 	{#snippet solution()}
-		<p>
-			Every column adds up to \(101\), and there are \(100\) columns. So twice the sum is \(100\cdot101\), and the sum is \(5050\). In the same way
-			\(\sum_{k=1}^n k = \frac{n(n+1)}2\).
-		</p>
-		<p>
-			Let \(n+1\) guests arrive one after another, each shaking hands with those already there. The second shakes \(1\) hand, the third \(2\), the last \(n\). That
-			is \(1+2+\dots+n\), and by the formula for handshakes it is \(\frac{(n+1)n}2\).
-		</p>
+		<ol type="a">
+			<li>
+				The first column adds up to \(81297+100899 = 182196\). In the next one the upper number is \(198\) greater and the lower one \(198\) smaller, and so it goes on: all
+				hundred columns add up to the same. Twice the sum is \(100\cdot182196\), and the sum is \(9109800\).
+			</li>
+			<li>
+				The row goes from \(1\) to \(2n-1\), and here every column adds up to \(2n\). There are \(n\) columns, twice the sum is \(2n^2\), and the sum is \(n^2\). The
+				first \(n\) odd numbers add up to a square.
+			</li>
+		</ol>
 	{/snippet}
 </Exercise>
 
@@ -1173,7 +1409,7 @@
 		</li>
 		<li>
 			A letter is a number nobody has looked at. \((a+b)(c+d) = ac+ad+bc+bd\), and so \((a+b)^2 = a^2+2ab+b^2\) and
-			\((a-b)(a+b) = a^2-b^2\). In an equation, do the same to both sides.
+			\((a-b)(a+b) = a^2-b^2\). In an equation, do the same to both sides. If it contains \(x^2\) as well as \(x\), complete the square.
 		</li>
 		<li>
 			\(a^ma^n = a^{m+n}\), \(a^0 = 1\), \(a^{-n} = \frac1{a^n}\). \((-1)^n\) is a switch between plus and minus. Squares are never negative, and \(\sqrt a\)
