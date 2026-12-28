@@ -81,8 +81,10 @@ export function buildFan(c: Corner): Fan {
 		face.renderOrder = 2;
 		glass.push(paper);
 		g.add(face);
+		// where the last face comes to lie on the first, their edges may fall together: the upper ones cover the lower
+		const radius = over && i === n - 1 ? 0.0094 : 0.0085;
 		const line = (a: number, b: number, gold: boolean) => {
-			const e = edgeTube(p[a], p[b], gold ? { color: 'goldBright', radius: 0.0125, intensity: 1 } : { color: tint, radius: 0.0085, intensity: 0.95 });
+			const e = edgeTube(p[a], p[b], gold ? { color: 'goldBright', radius: 0.0125, intensity: 1 } : { color: tint, radius, intensity: 0.95 });
 			rims.push(e);
 			g.add(e);
 		};
@@ -127,6 +129,48 @@ export function buildFan(c: Corner): Fan {
 	const gapName = new THREE.Vector3();
 	const m = new THREE.Matrix4();
 
+	/**
+	 * Where the name of angle i is written, in the plane of its face: in the middle of the angle, a little way outside
+	 * the arc, or as near to that as the sides of the face leave room (a face can be a narrow strip).
+	 */
+	const nameSpots = (px: number): THREE.Vector2[] =>
+		c.outlines.map((o, i) => {
+			const a = c.angles[i];
+			// where the last face lies over the first, the two names keep to the part that is not covered
+			const hidden = over ? Math.min(0.9, -c.defect / a) : 0;
+			const from = i === 0 ? hidden : 0;
+			const to = i === n - 1 ? 1 - hidden : 1;
+			const spot = (k: number, d: number) => new THREE.Vector2(d * Math.cos(k * a), d * Math.sin(k * a));
+			const best = spot((from + to) / 2, r + ((a < 1.1 ? 30 : 23) + 2) / px);
+			const sides = o.map((p, j) => {
+				const q = o[(j + 1) % o.length];
+				return new THREE.Line3(new THREE.Vector3(p[0] / size, p[1] / size), new THREE.Vector3(q[0] / size, q[1] / size));
+			});
+			// (the edge of the other face that lies across this one)
+			const cut = [from, to].filter((k) => k > 0 && k < 1).map((k) => new THREE.Line3(new THREE.Vector3(), new THREE.Vector3(edge * Math.cos(k * a), edge * Math.sin(k * a))));
+			const at = new THREE.Vector3();
+			const near = new THREE.Vector3();
+			const room = (q: THREE.Vector2) => {
+				at.set(q.x, q.y, 0);
+				let inside = false;
+				let d = Infinity;
+				for (const { start: p, end: q } of sides) {
+					if (p.y > at.y !== q.y > at.y && at.x < p.x + ((at.y - p.y) / (q.y - p.y)) * (q.x - p.x)) inside = !inside;
+				}
+				for (const l of [...sides, ...cut]) d = Math.min(d, l.closestPointToPoint(at, true, near).distanceTo(at));
+				return inside ? d : -d;
+			};
+			const enough = 17 / px;
+			if (room(best) >= enough) return best;
+			const spots: { q: THREE.Vector2; d: number }[] = [];
+			for (let k = from + 0.04; k < to; k += 0.04) for (let d = r + 19 / px; d < 1; d += 3 / px) spots.push({ q: spot(k, d), d: 0 });
+			for (const x of spots) x.d = room(x.q);
+			const need = Math.min(enough, 0.95 * Math.max(...spots.map((x) => x.d)));
+			return need > 0 ? spots.filter((x) => x.d >= need).reduce((x, y) => (y.q.distanceTo(best) < x.q.distanceTo(best) ? y : x)).q : best;
+		});
+	let spots: THREE.Vector2[] = [];
+	let spotsFor = 0;
+
 	return {
 		group,
 		edge,
@@ -140,14 +184,12 @@ export function buildFan(c: Corner): Fan {
 			// just lifted off, the pieces are still on the faces they came from: they fade in over them
 			for (const x of glass) x.opacity = FILL * Math.min(1, s / 0.08);
 			for (const x of rims) x.visible = s > 0.004;
+			if (spotsFor !== px) spots = nameSpots((spotsFor = px));
 			pieces.forEach((p, i) => {
 				const [x, y, z] = u.planes[i].map(vec);
 				p.matrix.copy(m.makeBasis(x, y, z));
 				p.matrixWorldNeedsUpdate = true;
-				// where the last face lies over the first, the two names keep to the part that is not covered
-				const free = over ? Math.max(0.5, (1 - c.defect / c.angles[i]) / 2) : 0.5;
-				const k = i === 0 ? free : i === n - 1 ? 1 - free : 0.5;
-				names[i].at.copy(vec(arc(u.rays[i], u.rays[i + 1], k)).multiplyScalar(r + ((c.angles[i] < 1.1 ? 30 : 23) + 2) / px));
+				names[i].at.copy(x).multiplyScalar(spots[i].x).addScaledVector(y, spots[i].y);
 				names[i].out.copy(z);
 			});
 			bead.scale.setScalar(6.5 / (0.046 * px));
