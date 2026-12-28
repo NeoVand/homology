@@ -105,6 +105,27 @@ describe('discrete Gauss–Bonnet: total angle defect = 2πχ', () => {
 		expect(middle).toBeGreaterThan(0.12);
 		expect(tube).toBeGreaterThan(0.1);
 	});
+	it('ten pulls or ten pushes at one place do not break it either', () => {
+		const [ball, g] = [icosphere(3), torusGrid(100, 36)];
+		const [p, q] = [new Float64Array(ball.pos.length), new Float64Array(g.uv.length * 1.5)];
+		let [thin, middle, tube] = [9, 9, 9];
+		for (const amp of [0.5, -0.375])
+			for (let k = 0; k < 24; k++) {
+				const [t, a] = [1.7 * k, (k * Math.PI) / 4];
+				const ten = (at: [number, number, number], width: number) => Array.from({ length: 10 }, () => ({ at, amp, width }));
+				kneadSphere(ball.pos, p, { R: 1.42, depth: 0.85, t, bumps: ten([Math.cos(a), 0, Math.sin(a)], 0.24) });
+				for (let i = 0; i < p.length; i += 3) thin = Math.min(thin, Math.hypot(p[i], p[i + 1], p[i + 2]));
+				kneadTorus(g.uv, q, { R: 1.42, r: 0.6, depth: 0.85, t, bumps: ten([a, 3 * a, 0], 0.26) });
+				for (let i = 0; i < q.length; i += 3) {
+					const out = Math.hypot(q[i], q[i + 2]);
+					middle = Math.min(middle, out);
+					tube = Math.min(tube, Math.hypot(out - 1.42, q[i + 1]));
+				}
+			}
+		expect(thin).toBeGreaterThan(0.17);
+		expect(middle).toBeGreaterThan(0.12);
+		expect(tube).toBeGreaterThan(0.1);
+	});
 	it('defect / area approximates K = 1/R² on a round sphere', () => {
 		const m = icosphere(4);
 		const R = 2;

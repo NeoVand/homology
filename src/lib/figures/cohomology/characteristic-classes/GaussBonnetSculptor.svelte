@@ -36,7 +36,7 @@
 	let phase = 2;
 
 	const TAU = Math.PI * 2;
-	const PRESS = 0.42;
+	const PRESS = 0.5;
 	let stats = $state<{ pos: number; neg: number; V: number; E: number; F: number } | null>(null);
 	const count = $derived(stats ? stats.V - stats.E + stats.F : 0);
 
@@ -150,7 +150,10 @@
 			const i = hit.face.a;
 			const at: Bump['at'] = built === 'sphere' ? [base[3 * i], base[3 * i + 1], base[3 * i + 2]] : [base[2 * i], base[2 * i + 1], 0];
 			const goal = clickMode === 'pull' ? PRESS : -0.75 * PRESS;
-			dents = [...dents.slice(-9), { at, amp: 0, goal, width: built === 'sphere' ? 0.24 : 0.26 }];
+			// (of many dents the oldest smooths itself out)
+			const deep = dents.filter((d) => d.goal !== 0);
+			if (deep.length > 9) deep[0].goal = 0;
+			dents = [...dents, { at, amp: 0, goal, width: built === 'sphere' ? 0.24 : 0.26 }];
 			invalidate();
 		};
 		canvas.addEventListener('pointerdown', onDown);
@@ -178,6 +181,7 @@
 
 	function setMode(m: Mode) {
 		dents = [];
+		shown = 0; // (it comes in round, and is kneaded from there)
 		mode = m;
 		api?.build();
 	}

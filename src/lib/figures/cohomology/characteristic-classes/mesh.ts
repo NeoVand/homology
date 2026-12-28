@@ -198,16 +198,23 @@ export const knead = (x: number, y: number, z: number, t: number): number =>
 	0.18 * Math.sin(3.1 * x - 2.2 * z + 1.3 * t) +
 	0.12 * Math.cos(4.2 * y + 2.9 * z - 0.8 * t);
 
+/** However often the reader pulls at one place, the surface gives way only so far. */
+const firm = (pull: number) => 0.6 * Math.tanh(pull / 0.6);
+/** `q`, but never below `least`, and without a crease where it comes near: a tube is never pinched shut. */
+const atLeast = (q: number, least: number) => (q > 8 * least ? q : least + 0.4 * least * Math.log1p(Math.exp((q - least) / (0.4 * least))));
+
 /** The round sphere of radius R (its points are the unit vectors `base`), kneaded, with the reader's own dents. */
 export function kneadSphere(base: Float64Array, out: Float64Array, o: { R: number; depth: number; t: number; bumps: Bump[] }) {
 	for (let i = 0; i < base.length; i += 3) {
 		const [x, y, z] = [base[i], base[i + 1], base[i + 2]];
 		let q = o.R + (o.depth ? o.depth * knead(x * o.R, y * o.R, z * o.R, o.t) : 0);
+		let pull = 0;
 		for (const b of o.bumps) {
 			const c = Math.max(-1, Math.min(1, x * b.at[0] + y * b.at[1] + z * b.at[2]));
-			q += o.R * b.amp * Math.exp(-((Math.acos(c) / b.width) ** 2));
+			pull += b.amp * Math.exp(-((Math.acos(c) / b.width) ** 2));
 		}
-		q = Math.max(0.12 * o.R, q);
+		q += o.R * firm(pull);
+		q = atLeast(q, 0.12 * o.R);
 		out[i] = x * q;
 		out[i + 1] = y * q;
 		out[i + 2] = z * q;
@@ -222,11 +229,13 @@ export function kneadTorus(uv: Float64Array, out: Float64Array, o: { R: number; 
 		const [cu, su, cv, sv] = [Math.cos(u), Math.sin(u), Math.cos(v), Math.sin(v)];
 		const w = o.R + o.r * cv;
 		let q = o.r + (o.depth ? 0.45 * o.depth * knead(w * cu, o.r * sv, w * su, o.t) : 0);
+		let pull = 0;
 		for (const b of o.bumps) {
 			const [du, dv] = [(wrap(u - b.at[0]) * o.R) / o.r / 2, wrap(v - b.at[1])];
-			q += o.r * b.amp * Math.exp(-(du * du + dv * dv) / (4 * b.width * b.width));
+			pull += b.amp * Math.exp(-(du * du + dv * dv) / (4 * b.width * b.width));
 		}
-		q = Math.max(0.16 * o.r, Math.min(0.92 * o.R, q));
+		q += o.r * firm(pull);
+		q = Math.min(0.92 * o.R, atLeast(q, 0.17 * o.r));
 		out[3 * i] = (o.R + q * cv) * cu;
 		out[3 * i + 1] = q * sv;
 		out[3 * i + 2] = (o.R + q * cv) * su;
