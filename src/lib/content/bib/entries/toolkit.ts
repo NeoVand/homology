@@ -24,6 +24,17 @@ export const works: Work[] = [
 		kind: 'book'
 	},
 	{
+		key: 'euclid-elements',
+		authors: ['Euclid'],
+		label: 'Euclid, tr. Heath',
+		year: 1908,
+		title: 'The Thirteen Books of Euclid’s Elements, volume 2: Books III–IX',
+		venue: 'translated by Thomas L. Heath, Cambridge University Press',
+		url: 'https://catalog.hathitrust.org/Record/000540434',
+		free: true,
+		kind: 'book'
+	},
+	{
 		key: 'kasir1931',
 		authors: ['Omar Khayyam'],
 		label: 'Khayyam, tr. Kasir',

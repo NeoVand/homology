@@ -35,10 +35,17 @@ const blockVertex = /* glsl */ `
 		gl_Position = projectionMatrix * viewMatrix * q;
 	}
 `;
+/** a side that lies against its neighbour is not drawn at all, nor its small round edge, or it would shine through the seam */
+const partGLSL = 'if ((abs(M.x) > 0.0003 && (O.x > 0.0 ? uWall.x : uWall.y) < 0.5) || (abs(M.z) > 0.0003 && (O.z > 0.0 ? uWall.z : uWall.w) < 0.5)) discard;';
 const blockFragment = /* glsl */ `
 	uniform float uTime, uTintMix, uOpacity, uFade, uHue, uGlow, uEdge, uLamp;
 	uniform vec3 uHalf, uTint;
 	varying vec3 N, P, O, M;
+	#ifdef PART
+	uniform vec4 uOff, uWall;
+	uniform vec3 uAt, uWhole;
+	uniform vec2 uTile;
+	#endif
 	#ifdef CELLS
 	uniform vec3 uCells;
 	// the squares that are scored into its front side
@@ -55,16 +62,31 @@ const blockFragment = /* glsl */ `
 		if (!gl_FrontFacing) n = -n;
 		float dv = clamp(dot(n, v), 0.0, 1.0), fr = pow(1.0 - dv, 2.2);
 		// how far this point is from the nearest edge of its side: the glass gathers colour there, where one looks through more of it
-		vec3 a = abs(M), e = uHalf - abs(O);
+		vec3 a = abs(M), e = uHalf - abs(O), Q = O / uHalf;
+		float edge = uEdge, fine = uEdge * 0.16;
+		#ifdef PART
+		${partGLSL}
+		// the light along a side that is not there stays away, and the colours run through the whole sheet
+		e.x += O.x > 0.0 ? uOff.x : uOff.y;
+		e.z += O.z > 0.0 ? uOff.z : uOff.w;
+		Q = (O + uAt) / uWhole;
+		if (uTile.y > 0.0) {
+			vec2 w = 0.5 * (Q.xz + 1.0), q = abs(fract(w * 2.0 * uWhole.xz / uTile.x + 0.5) - 0.5) * uTile.x;
+			float k = smoothstep(0.0, 1.0, clamp(uTile.y * 1.5 - 0.25 * (w.x + w.y), 0.0, 1.0));
+			e.xz = min(e.xz, q + (k > 0.0 ? 0.5 * (1.0 - k) : 9.0));
+			edge = mix(uEdge, min(uEdge, 0.2 * uTile.x), k);
+			fine = max(edge * 0.16, min(fine, 0.012));
+		}
+		#endif
 		#ifdef ROUND
 		float d1 = a.z > 0.6 ? uHalf.x - length(O.xy) : e.z;
 		#else
 		float d1 = a.x > a.y && a.x > a.z ? min(e.y, e.z) : a.y > a.z ? min(e.x, e.z) : min(e.x, e.y);
 		#endif
-		float rim = exp(-max(d1, 0.0) / uEdge), hair = exp(-pow(max(d1, 0.0) / (uEdge * 0.16), 2.0));
+		float rim = exp(-max(d1, 0.0) / edge), hair = exp(-pow(max(d1, 0.0) / fine, 2.0));
 		vec3 L = normalize(vec3(0.45, 0.85, 0.55)), L2 = normalize(vec3(-0.75, 0.15, -0.45));
 		float df = 0.5 + 0.5 * dot(n, L), sp = pow(max(dot(n, normalize(L + v)), 0.0), 70.0), sq = pow(max(dot(n, normalize(L2 + v)), 0.0), 24.0);
-		float ph = uHue + 0.10 + 0.72 * (1.0 - dv) + 0.34 * rim + 0.10 * dot(O / uHalf, vec3(0.6, 0.5, 0.4)) + 0.05 * sin(P.y * 1.7 + P.x * 0.9 + uTime * 0.25);
+		float ph = uHue + 0.10 + 0.72 * (1.0 - dv) + 0.34 * rim + 0.10 * dot(Q, vec3(0.6, 0.5, 0.4)) + 0.05 * sin(P.y * 1.7 + P.x * 0.9 + uTime * 0.25);
 		vec3 sh = film(ph);
 		#ifdef DAY
 		// stained glass with the light coming through, deeper along its edges; without a tint, mother-of-pearl
@@ -86,7 +108,7 @@ const blockFragment = /* glsl */ `
 		vec3 body = mix(vec3(0.05, 0.08, 0.2), vec3(0.16, 0.22, 0.52), df) * (0.5 + 0.5 * df);
 		vec3 c = body + sh * (0.13 + 0.34 * rim + 0.55 * fr) * 0.85 * uGlow;
 		vec3 t2 = uTint * uTint;
-		vec3 T = mix(vec3(0.03, 0.05, 0.15), t2, 0.42) * (0.30 + 0.62 * df) + t2 * (0.10 + 0.10 * dot(O / uHalf, vec3(0.5, 0.7, 0.3))) + t2 * uTint * rim * 0.85 * uGlow + sh * 0.07 * rim + uTint * fr * 0.35;
+		vec3 T = mix(vec3(0.03, 0.05, 0.15), t2, 0.42) * (0.30 + 0.62 * df) + t2 * (0.10 + 0.10 * dot(Q, vec3(0.5, 0.7, 0.3))) + t2 * uTint * rim * 0.85 * uGlow + sh * 0.07 * rim + uTint * fr * 0.35;
 		c = mix(c, T, uTintMix);
 		c += mix(sh, mix(uTint, vec3(1.0), 0.35), uTintMix) * hair * 0.42 * uGlow;
 		c += vec3(1.0, 0.96, 0.88) * sp * 0.8 + sh * sq * 0.25;
@@ -130,6 +152,11 @@ export interface BlockOptions {
 	/** squares of this size are scored into its front side, counted from the corner `corner` (-1 or 1 each way) */
 	cells?: number;
 	corner?: [x: number, y: number];
+	/**
+	 * It is one piece of a larger sheet that lies flat: where its middle is in the sheet, and half the size of the
+	 * sheet. Pieces that lie together look like one, see `sides` and `tile`.
+	 */
+	part?: { at: THREE.Vector3; whole: THREE.Vector3 };
 }
 
 /** A block of dark glass with flat sides. Only its nearest sides are drawn (its depth is laid down first). */
@@ -158,13 +185,14 @@ export class Block extends THREE.Group {
 			uGlow: { value: 1 },
 			uEdge: { value: o.edge ?? Math.min(0.16, 0.22 * Math.max(Math.min(w, h), Math.min(Math.max(w, h), d))) },
 			uLamp: { value: 0 },
-			uCells: { value: V(o.cells ?? 1, -(o.corner?.[0] ?? -1), -(o.corner?.[1] ?? 1)) }
+			uCells: { value: V(o.cells ?? 1, -(o.corner?.[0] ?? -1), -(o.corner?.[1] ?? 1)) },
+			...(o.part && { uAt: { value: o.part.at }, uWhole: { value: o.part.whole }, uOff: { value: new THREE.Vector4(9, 9, 9, 9) }, uWall: { value: new THREE.Vector4() }, uTile: { value: new THREE.Vector2(1, 0) } })
 		};
 		const face = new THREE.Mesh(
 			this.geometry,
 			new THREE.ShaderMaterial({
 				uniforms: this.u,
-				defines: { ...dayDefine(), ...(o.round ? { ROUND: '' } : {}), ...(o.cells ? { CELLS: '' } : {}) },
+				defines: { ...dayDefine(), ...(o.round ? { ROUND: '' } : {}), ...(o.cells ? { CELLS: '' } : {}), ...(o.part ? { PART: '' } : {}) },
 				vertexShader: blockVertex,
 				fragmentShader: blockFragment,
 				transparent: true,
@@ -175,7 +203,8 @@ export class Block extends THREE.Group {
 			this.geometry,
 			new THREE.ShaderMaterial({
 				vertexShader: blockVertex,
-				fragmentShader: 'void main() { gl_FragColor = vec4(1.0); }',
+				uniforms: this.u,
+				fragmentShader: o.part ? `varying vec3 O, M; uniform vec4 uWall; void main() { ${partGLSL} gl_FragColor = vec4(1.0); }` : 'void main() { gl_FragColor = vec4(1.0); }',
 				colorWrite: false,
 				transparent: true, // so that it takes its turn in the drawing order
 				polygonOffset: true,
@@ -196,6 +225,17 @@ export class Block extends THREE.Group {
 		this.u.uFade.value = x;
 		this.visible = x > 0.003;
 		this.depth.visible = together || x > 0.999;
+		return this;
+	}
+	/** For a piece of a sheet: how far it is cut free on its sides (+x, −x, +z, −z), from 0 to 1. */
+	sides(...k: [number, number, number, number]) {
+		(this.u.uOff.value as THREE.Vector4).set(...(k.map((x) => (x <= 0 ? 9 : 0.5 * (1 - x))) as typeof k));
+		(this.u.uWall.value as THREE.Vector4).set(...(k.map((x) => (x > 0.045 ? 1 : 0)) as typeof k));
+		return this;
+	}
+	/** For a piece of a sheet: square tiles of this size are cut into the whole of it, from one corner to the other as k goes from 0 to 1. */
+	tile(size: number, k: number) {
+		(this.u.uTile.value as THREE.Vector2).set(size, k);
 		return this;
 	}
 	/** Other measures: the same block, longer or wider, its round edges unchanged. */

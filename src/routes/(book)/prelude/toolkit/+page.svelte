@@ -614,20 +614,35 @@
 	idea more than two thousand years ago, and it can be done with paper and scissors.
 </p>
 
-<Figure title="Cutting off squares" hint="Change the two sides · cut again and again" num="0.2.13">
+<Figure title="Cutting off squares" hint="Cut again and again · then look at the rods" num="0.2.13">
 	<EuclidSquares />
 	{#snippet caption()}
-		From a rectangle of paper cut off the largest square that fits, then again from what is left, and so on until nothing is left over.
-		The side of the last square is the greatest common divisor of the two sides. It is the largest square tile that covers the whole sheet.
+		Cut off the largest square that fits, then again from what is left, and so on until nothing is left over.
+		The side of the last square is the greatest common divisor of the two sides. It is the largest square tile that covers the whole sheet. The rods
+		show why.
 	{/snippet}
 </Figure>
 
 <p>
-	Why does it work? A number that divides both \(a\) and \(b\) also divides \(a-b\), for if \(a = dk\) and \(b = dl\), then
-	\(a-b = d(k-l)\). So cutting off a square loses no common divisor, and it creates no new one, because we can add \(b\) back.
+	Why does it work? Look at the two rods in the figure. Both are built of the same blocks. If we take the short one away from the long one, only
+	whole blocks are taken away, and so whole blocks are left. In letters: a number that divides both \(a\) and \(b\) also divides \(a-b\), for if
+	\(a = dk\) and \(b = dl\), then \(a-b = d(k-l)\). No common divisor is lost, and no new one appears, because we can add \(b\) back.
 	The pair of numbers gets smaller and smaller, and its \(\gcd\) never changes. In numbers:
 	\(\gcd(48,18) = \gcd(12,18) = \gcd(12,6) = 6\).
 </p>
+
+<p>
+	Something stays the same while everything around it changes. That is what we shall be looking for in this whole book.
+</p>
+
+<History title="Two lines in Alexandria" people="euclid">
+	<p>
+		Euclid worked in Alexandria around 300 BC, and next to nothing is known about his life. In the seventh of the thirteen books of his
+		<em>Elements</em> he asks for the greatest number that measures two others. He draws both numbers as lines, takes the shorter one away from the
+		longer one, and goes on with what is left <Cite k="euclid-elements" loc="VII.2" />. The oldest complete copy of the <em>Elements</em> that carries a
+		date was written in Constantinople in 888, nearly twelve hundred years after him. Nobody knows what he looked like. The face here is imagined.
+	</p>
+</History>
 
 <p id="lcm">
 	The other way round, the smallest positive number that both \(a\) and \(b\) divide is their <dfn>least common multiple</dfn>. If one bus leaves every

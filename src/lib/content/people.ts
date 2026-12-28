@@ -1,7 +1,7 @@
 // The people whose portraits appear in the book's history boxes. Each portrait
 // is a drawing made with an image model from a historical portrait (references
 // from the MacTutor History of Mathematics archive), in the book's gold-line style.
-// Nash, Roger Penrose and Thouless were drawn for the first film of the book.
+// Nash, Roger Penrose and Thouless were drawn for the first film of the book, Euclid for the third.
 
 import { faDigits, localized } from '$lib/i18n';
 import { peopleFa } from './people.fa';
@@ -28,6 +28,7 @@ export const people: Record<string, Person> = Object.fromEntries(
 	[
 		P('pythagoras', 'Pythagoras', 'c. 570 – c. 490 BC', 'Pythagoras', { imagined: true }),
 		P('aristotle', 'Aristotle', '384 – 322 BC', 'Aristotle'),
+		P('euclid', 'Euclid', 'c. 325 – c. 265 BC', 'Euclid', { imagined: true }),
 		P('liu-hui', 'Liu Hui', 'c. 220 – c. 280', undefined, { imagined: true, url: 'https://en.wikipedia.org/wiki/Liu_Hui' }),
 		P('al-khwarizmi', 'Al-Khwarizmi', 'c. 780 – c. 850', 'Al-Khwarizmi', { imagined: true }),
 		P('khayyam', 'Omar Khayyam', '1048 – 1131', 'Khayyam', { imagined: true }),

@@ -4,6 +4,7 @@ export const peopleFa: Record<string, string> = {
 	pythagoras: 'فیثاغورس',
 	aristotle: 'ارسطو',
 	'liu-hui': 'لیو هویی',
+	euclid: 'اقلیدس',
 	'al-khwarizmi': 'محمد بن موسی خوارزمی',
 	khayyam: 'عمر خیام نیشابوری',
 	kepler: 'یوهانس کپلر',
