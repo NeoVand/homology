@@ -15,6 +15,7 @@
 	import Cite from '$lib/components/prose/Cite.svelte';
 	import History from '$lib/components/prose/History.svelte';
 	import PackingList from '$lib/figures/prelude/toolkit/PackingList.svelte';
+	import WalkTheLine from '$lib/figures/prelude/toolkit/WalkTheLine.svelte';
 	import TurnRound from '$lib/figures/prelude/toolkit/TurnRound.svelte';
 	import ThinkOfANumber from '$lib/figures/prelude/toolkit/ThinkOfANumber.svelte';
 	import BracketTiles from '$lib/figures/prelude/toolkit/BracketTiles.svelte';
@@ -131,7 +132,8 @@
 	equal steps you meet \(2\), \(3\), \(4\), and the fractions lie in between, \(\frac12\) half-way from \(0\) to \(1\). This is the
 	<dfn>number line</dfn>. It also goes on to the left of \(0\), and there live the <dfn>negative numbers</dfn>: \(-1\) is one step to
 	the left, \(-2\) two steps. You know them from winter temperatures, from the buttons for the basement in a lift, and from what you
-	owe a friend.
+	owe a friend. It is as if a mirror stood at \(0\): every number has its image on the other side, just as far away, and the two together
+	make nothing, \(3+(-3) = 0\).
 </p>
 
 <p>
@@ -142,18 +144,27 @@
 	backwards twice over, which is forwards: \(5-(-3) = 8\). If somebody takes away your debt of three coins, you are three coins richer.
 </p>
 
+<Figure title="Walking on the line" hint="Drag the lights along the line · tap a coin in the third picture" num="0.2.2">
+	<WalkTheLine />
+	{#snippet caption()}
+		A mirror stands at \(0\), and each number has its image in it. In the second picture the sum \(8-12+6\) is folded into three
+		storeys, so that every step can still be seen. The order of the parts changes the walk but not its end. In the third a ring is a
+		coin that you owe.
+	{/snippet}
+</Figure>
+
 <p>
 	Multiplying does something to the whole line at once. Multiply every number by \(2\), and the line is stretched to twice its length
 	with \(0\) held still. Multiply by \(\frac12\), and it shrinks. And multiply by \(-1\)? Then \(1\) goes to \(-1\), \(2\) goes to
 	\(-2\), and \(-3\) goes to \(3\): the whole line turns round about \(0\).
 </p>
 
-<Figure title="Multiplying turns the line round" hint="Drag the slider past 0" num="0.2.2">
+<Figure title="Multiplying turns the line round" hint="Drag the slider past 0 · then turn the line in space" num="0.2.3">
 	<TurnRound />
 	{#snippet caption()}
 		Each thread joins a number on the upper line to its multiple below. While the factor \(k\) is positive the threads never cross:
 		right stays right. At \(k = 0\) everything collapses to one point. With a negative factor they all cross, and the line comes out
-		turned round.
+		turned round. In space, times \(-1\) is half a turn.
 	{/snippet}
 </Figure>
 
@@ -190,7 +201,7 @@
 	Think of a number, and keep it to yourself. Now do what the figure asks, one step at a time. At the end it will tell you your answer.
 </p>
 
-<Figure title="Think of a number" hint="Go through the steps · then change your number and try again" num="0.2.3">
+<Figure title="Think of a number" hint="Go through the steps · then change your number and try again" num="0.2.4">
 	<ThinkOfANumber />
 	{#snippet caption()}
 		Whatever you started with, you end at \(1\). The top row shows why. Your number is a closed box that nobody has looked into, and every
@@ -237,7 +248,7 @@
 	and one cut down divide it into four tiles, and the area of the whole is the sum of the four.
 </p>
 
-<Figure title="Opening brackets with a knife" hint="Drag the crossing · switch between the square and any rectangle" num="0.2.4">
+<Figure title="Opening brackets with a knife" hint="Drag the crossing · switch between the square and any rectangle" num="0.2.5">
 	<BracketTiles />
 	{#snippet caption()}
 		The whole area is the product of the sides; the four tiles are the four products. In the square, two of the tiles have the same area
@@ -282,7 +293,7 @@
 	How many pebbles are in a box?
 </p>
 
-<Figure title="An equation is a balance" hint="Tap a box or a pebble to take it off · keep the beam level" num="0.2.5">
+<Figure title="An equation is a balance" hint="Tap a box or a pebble to take it off · keep the beam level" num="0.2.6">
 	<Balance />
 	{#snippet caption()}
 		Take something off one side only, and the beam tips. Do the same to both sides, and it stays level: the equation has changed, but the
@@ -342,7 +353,7 @@
 	\(x = -13\). Check them both: \(9+30 = 39\), and \(169-130 = 39\). This equation has two answers.
 </p>
 
-<Figure title="One corner is missing" hint="Cut the strip · drag the tiles into place · then look for the second answer" num="0.2.6">
+<Figure title="One corner is missing" hint="Cut the strip · drag the tiles into place · then look for the second answer" num="0.2.7">
 	<CompleteSquare />
 	{#snippet caption()}
 		The tiles are true to scale. Laid along two sides, the strip almost makes a larger square; the corner that is missing is added to
@@ -404,7 +415,7 @@
 	us to stop there.
 </p>
 
-<Figure title="The ladder of powers" hint="Choose a base · step the exponent down past 0" num="0.2.7">
+<Figure title="The ladder of powers" hint="Choose a base · step the exponent down past 0" num="0.2.8">
 	<PowerLadder />
 	{#snippet caption()}
 		One step to the right multiplies by the base, one step to the left divides by it. So the exponent \(0\) must give \(1\), and the
@@ -510,7 +521,7 @@
 	idea more than two thousand years ago, and it can be done with paper and scissors.
 </p>
 
-<Figure title="Cutting off squares" hint="Change the two sides · cut again and again" num="0.2.8">
+<Figure title="Cutting off squares" hint="Change the two sides · cut again and again" num="0.2.9">
 	<EuclidSquares />
 	{#snippet caption()}
 		From a rectangle of paper cut off the largest square that fits, then again from what is left, and so on until nothing is left over.
@@ -550,7 +561,7 @@
 	Now for a party. Everybody shakes hands with everybody else, once. If \(7\) people are there, how many handshakes is that?
 </p>
 
-<Figure title="Handshakes" hint="Invite more guests · watch who is counted twice" num="0.2.9">
+<Figure title="Handshakes" hint="Invite more guests · watch who is counted twice" num="0.2.10">
 	<Handshakes />
 	{#snippet caption()}
 		Each of the \(n\) guests shakes \(n-1\) hands. That makes \(n(n-1)\), but every handshake has been counted twice, once by each of
@@ -593,7 +604,7 @@
 	have written.
 </p>
 
-<Figure title="Reading a sum" hint="Choose what is added · let the counter run" num="0.2.10">
+<Figure title="Reading a sum" hint="Choose what is added · let the counter run" num="0.2.11">
 	<SigmaReader />
 	{#snippet caption()}
 		One bar for each value of the counter. The last of the sums swings from side to side, because its sign is \((-1)^k\): this is
@@ -630,7 +641,7 @@
 	crossing \((0,0)\) is the <dfn>origin</dfn>. Negative numbers mean left and down.
 </p>
 
-<Figure title="Across, then up" hint="Drag the point · then switch and find an address yourself" num="0.2.11">
+<Figure title="Across, then up" hint="Drag the point · then switch and find an address yourself" num="0.2.12">
 	<PlaneGame />
 	{#snippet caption()}
 		Every point has one address, and every address belongs to one point. The order matters: \((3,2)\) and \((2,3)\) are two
@@ -673,7 +684,7 @@
 	\(1+1\) is only \(2\). Ask enough points, and those that said yes begin to draw something.
 </p>
 
-<Figure title="A question to every point" hint="Drag the point and try many places · then draw the shape" num="0.2.12">
+<Figure title="A question to every point" hint="Drag the point and try many places · then draw the shape" num="0.2.13">
 	<PointTest />
 	{#snippet caption()}
 		Gold: the two sides agree. The other two colours: the left side is too small, or too large. The points that pass the test
@@ -711,7 +722,7 @@
 	the shape of the equation \(y = f(x)\).
 </p>
 
-<Figure title="Four rules and their graphs" hint="Choose a rule · drag x · tilt and lift the line" num="0.2.13">
+<Figure title="Four rules and their graphs" hint="Choose a rule · drag x · tilt and lift the line" num="0.2.14">
 	<GraphLab />
 	{#snippet caption()}
 		Start at \(x\) on the level axis, go up to the curve, then across: there stands \(f(x)\). For the straight line the little stair
@@ -742,7 +753,7 @@
 	way you did at first, how much have you turned altogether?
 </p>
 
-<Figure title="Once round a triangle" hint="Drag a corner · then send the walker round" num="0.2.14">
+<Figure title="Once round a triangle" hint="Drag a corner · then send the walker round" num="0.2.15">
 	<TriangleWalk />
 	{#snippet caption()}
 		Whatever the triangle, the three turns make one whole turn, \(360^\circ\). The turn at a corner and the angle inside it make
@@ -788,7 +799,7 @@
 	</p>
 </Theorem>
 
-<Figure title="The same frame, the same triangles" hint="Push the triangles together · change their sides" num="0.2.15">
+<Figure title="The same frame, the same triangles" hint="Push the triangles together · change their sides" num="0.2.16">
 	<PythagorasProof />
 	{#snippet caption()}
 		Four copies of one triangle in a square frame of side \(a+b\). First they leave a tilted square free, with area \(c^2\). Slid
@@ -847,7 +858,7 @@
 	theorem twice.
 </p>
 
-<Figure title="Pythagoras twice" hint="Drag to look round · move the point with the sliders" num="0.2.16">
+<Figure title="Pythagoras twice" hint="Drag to look round · move the point with the sliders" num="0.2.17">
 	<BoxDiagonal />
 	{#snippet caption()}
 		First along the floor: \(\sqrt{x^2+y^2}\). This way and the height \(z\) meet at a right angle, so the theorem works
@@ -908,7 +919,7 @@
 	<dfn>unit circle</dfn>, it is \(2\pi\approx6.28\).
 </p>
 
-<Figure title="An angle is a length" hint="Roll the wheel" num="0.2.17">
+<Figure title="An angle is a length" hint="Roll the wheel" num="0.2.18">
 	<WheelUnroll />
 	{#snippet caption()}
 		A wheel of radius \(1\) lays its rim down on the ground. The length it has laid down measures how far it has turned. Once it has laid down
@@ -946,7 +957,7 @@
 
 \[ (\cos\theta,\ \sin\theta) . \]
 
-<Figure title="A walk round the circle" hint="Drag the point round · watch its shadows and the wave" num="0.2.18">
+<Figure title="A walk round the circle" hint="Drag the point round · watch its shadows and the wave" num="0.2.19">
 	<CircleWalk />
 	{#snippet caption()}
 		The cosine is the shadow on the level axis, the sine the shadow on the upright one. Unroll the walk to the right, and the height
@@ -1034,7 +1045,7 @@
 	</p>
 </KeyIdea>
 
-<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.2.19">
+<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.2.20">
 	<FourSigns />
 	{#snippet caption()}
 		The four kinds of arithmetic, in glass. Their eight strokes, bent and joined end to end, make a ring. Mathematicians call this

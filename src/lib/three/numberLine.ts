@@ -3,10 +3,10 @@
 import * as THREE from 'three';
 import type { SceneContext } from '$lib/components/three/Scene3D.svelte';
 import { Spark, Stone, V, hueOf } from './glassware';
-import type { PaletteName } from './materials';
-import { clamp, ease, lerp } from './motion';
+import { shaderColor, type PaletteName } from './materials';
+import { clamp, ease, lerp, lin, seg } from './motion';
 import { Tag } from './tags';
-import { Thread, arch } from './thread';
+import { Thread, arch, straight, type Path } from './thread';
 
 export interface NumberLineOptions {
 	from: number;
@@ -92,5 +92,69 @@ export class Hop {
 		if (!this.light) return;
 		this.path(clamp(x), this.light.position);
 		this.light.fade(x > 0 ? k * light : 0);
+	}
+}
+
+/** A long walk, folded: every leg lies one storey higher than the one before, with a small arch for every step. */
+export class Fold {
+	g = new THREE.Group();
+	light = new Spark('gold', 0.095);
+	/** how long the whole walk takes, in seconds */
+	total = 0;
+	/** where each leg ends, and when it is reached */
+	ends: { p: THREE.Vector3; t: number }[] = [];
+	private pool: Thread[] = [];
+	private parts: { f: Path; from: number; to: number }[] = [];
+	private plumb = new Thread(60, { width: 0.8, halo: 7, waves: 2 });
+	constructor(
+		private u: number,
+		private lift: number,
+		private y0 = 0.1
+	) {
+		this.g.add(this.plumb.mesh, this.light);
+	}
+	/** the legs one after the other, from 0: how many steps (to the left if negative), and the colour of each */
+	lay(legs: number[], tones: PaletteName[]) {
+		const { u, lift, y0 } = this;
+		this.parts = [];
+		this.ends = [];
+		let [t, a] = [0, 0];
+		const put = (f: Path, time: number, tone: PaletteName, phase: number) => {
+			const i = this.parts.length;
+			const thread = (this.pool[i] ??= new Thread(40, { width: 1.5, halo: 10, waves: 0.4, speed: 0.1, tone }));
+			if (!thread.mesh.parent) this.g.add(thread.mesh);
+			(thread.u.uTone.value as THREE.Color).copy(shaderColor(tone));
+			thread.u.uPhase.value = phase;
+			thread.lay(f);
+			this.parts.push({ f, from: t, to: t + time });
+			t += time;
+		};
+		legs.forEach((n, i) => {
+			const y = y0 + i * lift;
+			const [d, m, b] = [Math.sign(n), Math.abs(n), a + n];
+			for (let k = 0; k < m; k++) {
+				const from = a + d * k;
+				put((x, o) => o.set((from + d * x) * u, y + 0.42 * u * Math.sin(Math.PI * x), 0.02), clamp(1.4 / m, 0.09, 0.32), tones[i], 0.09 * k);
+			}
+			this.ends.push({ p: V(b * u, y, 0.02), t });
+			if (i < legs.length - 1) put((x, o) => o.set((b + (d || 1) * 0.3 * Math.sin(Math.PI * x)) * u, lerp(y, y + lift, x), 0.02), 0.4, tones[i], 0.4);
+			a = b;
+		});
+		this.total = t;
+		this.pool.forEach((thread, i) => (thread.mesh.visible = i < this.parts.length));
+		const end = this.ends[this.ends.length - 1].p;
+		this.plumb.lay(straight(end, V(end.x, 0.12, 0.02)));
+		return this;
+	}
+	/** what is drawn of it t seconds after the start; from `total` on a thin line goes down from its end to the number */
+	at(t: number) {
+		const v = this.light.position;
+		v.set(0, this.y0, 0.02);
+		this.parts.forEach(({ f, from, to }, i) => {
+			const x = lin(t, from, to);
+			this.pool[i].at(x, 1.15);
+			if (x > 0) f(x, v);
+		});
+		this.plumb.at(this.ends[this.ends.length - 1].p.y > 0.2 ? seg(t, this.total, this.total + 0.6) : 0, 0.7);
 	}
 }
