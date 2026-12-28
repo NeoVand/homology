@@ -1,15 +1,15 @@
 # full2.py mid|full part/n : video 2, joins all scenes, exact to the frame, with soft dissolves -> parts/<mode>-k.mp4 ; full.py mid join : parts + film.wav
 import subprocess,json,glob,sys,os,numpy as np
-mode=sys.argv[1]; W,H=(1920,1080) if mode=='mid' else (3840,2160); FPS=60; END=716.46; NF=round(END*FPS); FB=W*H*3//2; os.makedirs('v2/parts',exist_ok=True)
-S=[(n,round(a*FPS),round(b*FPS)) for n,a,b in json.load(open('ep02/scenes.json'))]
+mode=sys.argv[1]; Q=json.load(open('film.json')); V=Q['v']; W,H=(1920,1080) if mode=='mid' else (3840,2160); FPS=60; END=Q['end']; NF=Q['nf']; FB=W*H*3//2; os.makedirs(V+'/parts',exist_ok=True)
+S=[(n,round(a*FPS),round(b*FPS)) for n,a,b in json.load(open(Q['sc']))]
 if sys.argv[2]!='join':        # the exact first and last picture of every scene, as it was filmed
     for i,(n,a,b) in enumerate(S):
-        P=[json.load(open(f)) for f in sorted(glob.glob(f'v2/vseg/{mode}-{n}-[0-9][0-9].done'))]; assert P and all(x['e']==y['f'] for x,y in zip(P,P[1:])) and abs(P[0]['f']-a)<2 and abs(P[-1]['e']-b)<2,n; S[i]=(n,P[0]['f'],P[-1]['e'])
+        P=[json.load(open(f)) for f in sorted(glob.glob(f'{V}/vseg/{mode}-{n}-[0-9][0-9].done'))]; assert P and all(x['e']==y['f'] for x,y in zip(P,P[1:])) and abs(P[0]['f']-a)<2 and abs(P[-1]['e']-b)<2,n; S[i]=(n,P[0]['f'],P[-1]['e'])
 VF='scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=tv:out_range=tv,format=yuv420p'
-def files(n): return sorted(glob.glob(f'v2/vseg/{mode}-{n}-[0-9][0-9].mkv'))
+def files(n): return sorted(glob.glob(f'{V}/vseg/{mode}-{n}-[0-9][0-9].mkv'))
 if sys.argv[2]=='join':
-    n=len(glob.glob(f'v2/parts/{mode}-[0-9]*.mp4')); open('v2/parts/l.txt','w').write(''.join(f"file '{mode}-{k+1}.mp4'\n" for k in range(n)))
-    out=f'video2-{mode}.mp4'; subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-i','v2/parts/l.txt','-i','v2/film.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','320k','-movflags','+faststart','-t',str(END),out],check=True); print(subprocess.run(['ffprobe','-v','error','-show_entries','stream=codec_name,nb_frames,duration:format=duration,size','-of','csv=p=0',out],capture_output=True,text=True).stdout); sys.exit()
+    n=len(glob.glob(f'{V}/parts/{mode}-[0-9]*.mp4')); open(V+'/parts/l.txt','w').write(''.join(f"file '{mode}-{k+1}.mp4'\n" for k in range(n)))
+    out=f"{Q['out']}-{mode}.mp4"; subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-i',V+'/parts/l.txt','-i',V+'/film.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','320k','-movflags','+faststart','-t',str(END),out],check=True); print(subprocess.run(['ffprobe','-v','error','-show_entries','stream=codec_name,nb_frames,duration:format=duration,size','-of','csv=p=0',out],capture_output=True,text=True).stdout); sys.exit()
 k,n=map(int,sys.argv[2].split('/')); F0,F1=NF*(k-1)//n,NF*k//n
 for a,b in zip(S,S[1:]): assert b[1]>=a[1],(a,b)
 bad=[s[0] for s in S if s[1]<F1 and s[2]>F0 and not files(s[0])]; assert not bad,bad
@@ -18,12 +18,12 @@ class Src:
     def __init__(s,n,a,f):      # reads scene n (first film frame a) from film frame f on
         L=files(n); off=f-a
         j=off//300; L=L[j:]; off-=300*j
-        t=f'v2/parts/{mode}-{k}-{n}.txt'; open(t,'w').write(''.join(f"file '{os.path.abspath(x)}'\n" for x in L)); s.p=subprocess.Popen(['ffmpeg','-v','error','-f','concat','-safe','0','-i',t,'-vf',(f'trim=start_frame={off},setpts=PTS-STARTPTS,' if off else '')+VF,'-fps_mode','passthrough','-f','rawvideo','-'],stdout=subprocess.PIPE,bufsize=FB); s.n=n
+        t=f'{V}/parts/{mode}-{k}-{n}.txt'; open(t,'w').write(''.join(f"file '{os.path.abspath(x)}'\n" for x in L)); s.p=subprocess.Popen(['ffmpeg','-v','error','-f','concat','-safe','0','-i',t,'-vf',(f'trim=start_frame={off},setpts=PTS-STARTPTS,' if off else '')+VF,'-fps_mode','passthrough','-f','rawvideo','-'],stdout=subprocess.PIPE,bufsize=FB); s.n=n
     def get(s): d=s.p.stdout.read(FB); assert len(d)==FB,s.n; return d
     def end(s): s.p.stdout.close(); s.p.kill(); s.p.wait()
 x=np.linspace(0,1,4001); 
 def ease(u): u=min(1,max(0,u)); return u*u*(3-2*u)
-enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','yuv420p','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','medium' if mode=='mid' else 'fast','-crf','17','-x264-params','aq-mode=3','-g','120','-threads','2' if mode=='mid' else '4','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv',f'v2/parts/{mode}-{k}.mp4'],stdin=subprocess.PIPE)
+enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','yuv420p','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','medium' if mode=='mid' else 'fast','-crf','17','-x264-params','aq-mode=3','-g','120','-threads','2' if mode=='mid' else '4','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv',f'{V}/parts/{mode}-{k}.mp4'],stdin=subprocess.PIPE)
 # two scenes never lie on top of each other: the old one sinks into the night, then the new one rises. Only where the same shape stays in its place do they blend.
 SAME=set()
 def through(i): return i>0 and S[i-1][2]>S[i][1] and (S[i-1][0],S[i][0]) not in SAME
@@ -39,9 +39,9 @@ def beta(i,f):                  # and how it goes: into the night, the last 0.6 
 # the footnotes, laid over the finished picture (notes-<mode>/K.png, transparent, from notepng.mjs); 0.7 s to come, 0.6 s to go
 import cv2
 NT=[]
-for i,q in enumerate(json.load(open('../film/v1/src/routes/v2/notes.json'))):
+for i,q in enumerate(json.load(open(f'../film/v1/src/routes/{V}/notes.json'))):
     if q[0]*FPS>F1 or q[1]*FPS<F0: continue
-    im=cv2.imread(f'v2/notes-{mode}/{i}.png',-1).astype(np.float32); assert im.shape[:2]==(H,W); A=im[...,3]/255; ys,xs=np.where(A>0); y0,y1,x0,x1=ys.min()//2*2,(ys.max()+2)//2*2,xs.min()//2*2,(xs.max()+2)//2*2; A=A[y0:y1,x0:x1]; B,G,R=[im[y0:y1,x0:x1,c]/255 for c in range(3)]
+    im=cv2.imread(f'{V}/notes-{mode}/{i}.png',-1).astype(np.float32); assert im.shape[:2]==(H,W); A=im[...,3]/255; ys,xs=np.where(A>0); y0,y1,x0,x1=ys.min()//2*2,(ys.max()+2)//2*2,xs.min()//2*2,(xs.max()+2)//2*2; A=A[y0:y1,x0:x1]; B,G,R=[im[y0:y1,x0:x1,c]/255 for c in range(3)]
     Y=.2126*R+.7152*G+.0722*B; cb,cr=(B-Y)/1.8556,(R-Y)/1.5748; ds=lambda z:z.reshape(z.shape[0]//2,2,z.shape[1]//2,2).mean((1,3)); a2=ds(A); NT.append((q[0],q[1],y0,y1,x0,x1,A,16+219*Y,a2,*[128+224*ds(c*A)/np.maximum(a2,1e-6) for c in (cb,cr)]))
 def notes(d,f):
     t=(f+.5)/FPS

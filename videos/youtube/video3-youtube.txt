@@ -1,0 +1,31 @@
+TITLE
+3. What Day Is It in 2¹⁰⁰ Days? Powers, Primes and Counting
+
+DESCRIPTION
+If today is Tuesday, what day is it in two to the power of a hundred days? That's a number with thirty-one digits, and no calendar goes that far. But a week is a ring, and all that matters is what's left over.
+
+On the way there, we walk around a clock and meet the primes, cut a sheet of paper with Euclid until nothing is left, wind a thread around a torus until it turns out to be a knot, count eight ways to switch three lights, and find twenty-one handshakes without counting them. And we add up the numbers from one to a hundred, the way people say Gauss did as a boy.
+
+This is the third video of a series on homology and cohomology from scratch. The whole course is also a free interactive book:
+https://neovand.github.io/homology/
+
+This video goes with chapter 0.2:
+https://neovand.github.io/homology/prelude/toolkit/
+
+CHAPTERS
+0:00 What day is it in a hundred days?
+0:34 A week is a ring
+1:28 Even and odd
+1:45 Walking around in steps
+2:25 Primes
+3:23 Euclid and a pair of scissors
+4:30 A thread around a torus
+4:56 Three lights, eight ways
+5:54 One, three, three, one
+6:49 Powers of minus one
+7:11 Twenty-one handshakes
+8:09 From one to a hundred
+9:06 Two to the hundred days
+10:46 What remains
+
+Voices and music were made with ElevenLabs.

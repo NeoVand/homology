@@ -56,3 +56,30 @@ Goes into the book when the video is finished. The files are in `video-2/`.
 | ☐ | Figure | Two moves with a block, in either order | Try any two turns, one after the other and the other way round. | 1.2, where order starts to matter | `s_03.ts (tip)` |
 | ☐ | Figure | Steps that cancel | Two triangles, then a whole patch, then a torus: only the rim remains, and a torus has none. | 3.2, beside the boundary of a chain | `s_05.ts (two, many, closed)` |
 | ☐ | Words | “The distributive law” and “completing the square” | The footnotes of the video send the reader to chapter 0.2 for both names, so both have to be there before the video goes online. | 0.2, “Brackets” and “Equations” | `notes.json` |
+
+## Video 3: Powers, primes and counting
+
+Goes into the book when the video is finished. The files are in `video-3/`.
+
+| Done | Kind | What | Why | Where in the book | Made in |
+|---|---|---|---|---|---|
+| ☐ | Figure | Stars on a ring | Pick a ring and a step, and see who gets a visit: all of them on the week, only three on the clock. Readers find out for themselves what a common divisor does. | 0.2, “Remainders and primes”; again at the cyclic groups in 1.3 | `s_03.ts (star, clock)` |
+| ☐ | Figure | The tower of a hundred days | Any number of days wound around the week. Turned until one looks straight down, only the remainder still counts. | 0.2, “Remainders and primes”, where the remainder is explained | `s_02.ts (wind, back)` |
+| ☐ | Figure | The ring with two places | The shortest arithmetic there is, with a light that hops back and forth. Later on, a good deal of homology is done with it. | 0.2, “Remainders and primes”; linked from 3.4 | `s_02.ts (parity)` |
+| ☐ | Figure | A number as a brick | Sixty blocks come apart into two, two, three and five, whichever way one begins. A prime stays one long row. | 0.2, “Remainders and primes” | `s_04.ts (seven, sixty)` |
+| ☐ | Animation | The primes rise | Sixty tiles, and the primes come up out of them. | 0.2, “Remainders and primes” | `s_03.ts (primes)` |
+| ☐ | Portrait | Euclid | Nobody knows what he looked like, so the book has to say that it’s imagined, as it does for al-Khwarizmi. A version for the day is still missing. | 0.2, a small box at the figure with the squares; people page | `portraits/euclid.webp` |
+| ☐ | Figure | A sheet of glass that is cut into squares | The figure is in the book already, flat. In glass the squares come apart, and at the end tiles of the last size cover the whole sheet. | 0.2, figure 0.2.9 | `s_05.ts (sheet, piece)` |
+| ☐ | Figure | Two rods built of sixes | Why the method works: the rods shrink, the block that they are made of does not. | 0.2, right after figure 0.2.9 | `s_05.ts (same, both)` |
+| ☐ | Animation | Three solids, one two | Something that stays the same while everything around it changes: the idea of the whole book on one page. | 0.1 or the start of 2.6 | `s_05.ts (same)` |
+| ☐ | Figure | Threads on a torus | Choose how often a thread runs one way and how often the other. The greatest common divisor counts the threads, and ropes of glass show that they are knotted. | 3.7, at the torus knots; a first look in 0.2, after figure 0.2.9 | `s_05.ts (knots)` |
+| ☐ | Figure | Lights that double the list | Off or on, and every new light doubles everything. Choices that do not depend on each other multiply. | 0.2, “Counting” | `s_06.ts (switches)` |
+| ☐ | Figure | The shape of a list | From two ends of a line to a square, a cube, and the shadow of the four-dimensional cube, with little lights at the corners. | 0.2, “Counting” | `s_06.ts (corners)` |
+| ☐ | Figure | The cube on one corner | One, three, three, one: the corners sort themselves by how many lights are on. | 0.2, “Counting”, next to the cube in eight blocks | `s_06.ts (levels)` |
+| ☐ | Figure | The ladder of powers in glass | Each column is half as high as the one before, and it does not stop at one. | 0.2, figure 0.2.8 | `s_07.ts (ladder)` |
+| ☐ | Animation | The powers of minus one as a spiral | On every floor the light has changed sides. It is the switch between plus and minus in every boundary. | 0.2, “Powers and roots”; linked from 3.2 | `s_07.ts (minus)` |
+| ☐ | Figure | Handshakes counted at both ends | A bead for every hand. The two beads of one thread slide together, and forty-two becomes twenty-one. | 0.2, figure 0.2.10 | `s_08.ts (hands)` |
+| ☐ | Figure | Two staircases | The guests come in one at a time, and a second staircase turns the first one into a rectangle. | 0.2, figure 0.2.10 | `s_08.ts (arrive)` |
+| ☐ | Figure | A hundred columns | The staircase of Gauss, with a hundred golden columns that come down from above. | 0.2, “The sign Σ”, with the box on Gauss | `s_09.ts (gauss, pairs)` |
+| ☐ | Figure | Two rings that turn together | The remainders of the powers go round in a ring of their own. For any base and any week. | 0.2, after the congruence sign; again in 1.3 | `s_10.ts (double, gears)` |
+| ☐ | Figure | Nine beads, doubled | Why one may throw the full weeks away before one goes on: a week and two days, doubled. | 0.2, after the congruence sign | `s_10.ts (but)` |
