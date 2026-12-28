@@ -1,0 +1,36 @@
+TITLE
+4. How Do You Tell Someone Where a Point Is? Coordinates, Graphs and Angles
+
+DESCRIPTION
+There are a lot of points in the picture, and one of them is gold. How would you tell someone on the phone exactly which one you mean? You agree on a start, and then a few numbers are enough.
+
+With them, a whole portrait becomes a single point in a space with 784 dimensions, and you can calculate which face is closest to Descartes. (It's Leibniz. It must be the hair.) A ball walks over into a cube, an equation turns into a sphere, a train into a straight line, and two swinging pendulums into a torus.
+
+But the start was our choice. So which numbers belong to the shape, and not to us? The first answer is a walk around a triangle. The second one was in a notebook of Descartes that spent three days in the Seine.
+
+This is the fourth video of a series on homology and cohomology from scratch. The whole course is also a free interactive book:
+https://neovand.github.io/homology/
+
+This video goes with chapter 0.2:
+https://neovand.github.io/homology/prelude/toolkit/
+
+CHAPTERS
+0:00 Which point do you mean?
+0:37 Three to the right, two up
+1:17 Descartes, in bed
+1:36 Three numbers, four numbers, 784
+2:43 Calculating with addresses
+3:17 How a ball becomes a cube
+3:43 An equation is a question
+4:24 Two cones, tip to tip
+4:55 A rule has a shape too
+5:50 An angle is a turn
+6:26 Two pendulums make a torus
+6:58 What belongs to the shape?
+7:29 A walk around a triangle
+8:18 The corner of a cube
+9:03 A theorem at the bottom of the Seine
+9:31 From corners to curvature
+9:55 What remains
+
+Voices and music were made with ElevenLabs.

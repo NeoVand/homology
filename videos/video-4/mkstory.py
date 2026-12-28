@@ -1,6 +1,6 @@
 # the storyboard page of video 4: page/index.html and page/img/*.jpg
 import json,re,html,os,shutil
-S0='/tmp/claude-0/s/522685247607/scratchpad'; TL=json.load(open(S0+'/film/v1/src/routes/v4/talk.json'))['turns']; SC=json.load(open('scenes.json'))
+S0='STUDIO'; TL=json.load(open(S0+'/film/v1/src/routes/v4/talk.json'))['turns']; SC=json.load(open('scenes.json'))
 SHOT={l.split()[0]:l.split()[1:] for l in open('shots.txt') if l.strip()}
 SEC=[('open','A question to start with'),('plane','Two numbers'),('more','More than three'),('walk','Calculating with addresses'),('ask','An equation is a question'),('rule','A rule has a shape'),('angle','A turn is an address too'),('but','But we chose all of that'),('tri','Once around the triangle'),('cube','What a corner is missing'),('close','The same for everyone')]
 # title, what moves, new for the book (or '')

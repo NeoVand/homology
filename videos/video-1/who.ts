@@ -2,7 +2,7 @@
 import type { Stage } from './eng';
 import { people } from '$lib/content/people';
 /** drawn for the films, in the hand of the book's portraits */
-const drawn: Record<string, { name: string; dates: string }> = { 'roger-penrose': { name: 'Roger Penrose', dates: 'born 1931' }, nash: { name: 'John Nash', dates: '1928 – 2015' }, thouless: { name: 'David Thouless', dates: '1934 – 2019' } };
+const drawn: Record<string, { name: string; dates: string }> = { euclid: { name: 'Euclid', dates: 'around 300 BC' }, 'roger-penrose': { name: 'Roger Penrose', dates: 'born 1931' }, nash: { name: 'John Nash', dates: '1928 – 2015' }, thouless: { name: 'David Thouless', dates: '1934 – 2019' } };
 /** the drawing is gold on black: the black becomes transparent, the edge melts into the night */
 async function drawing(key: string) {
 	const im = new Image(); im.src = `/portraits/${key}.webp`; await im.decode(); const N = 640, cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d', { willReadFrequently: true })!; g.drawImage(im, 0, 0, N, N); const D = g.getImageData(0, 0, N, N), d = D.data;

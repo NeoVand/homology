@@ -5,7 +5,12 @@ import katex from 'katex';
 import { katexOptions } from '$lib/katex/macros.js';
 import { theme } from '$lib/theme';
 import { tickMaterials } from '$lib/three/materials';
-import talk from './talk.json';
+import talk1 from './talk.json';
+import talk2 from '../v2/talk.json';
+import talk3 from '../v3/talk.json';
+import talk4 from '../v4/talk.json';
+/** every video has its own clock */
+const at = typeof location !== 'undefined' ? location.pathname : '', talk: any = at.startsWith('/v4') ? talk4 : at.startsWith('/v3') ? talk3 : at.startsWith('/v2') ? talk2 : talk1;
 
 export { THREE };
 export const W = 1920, H = 1080, TAU = Math.PI * 2;
@@ -100,6 +105,8 @@ export class Stage {
 	/** the world's length of one px at the distance of `at` */
 	add<T extends THREE.Object3D>(o: T): T { this.scene.add(o); return o; }
 	tex(src: string, q: TexOpts): Item { const i = new Item(this.layer, katex.renderToString(src, { ...katexOptions, macros: { ...katexOptions.macros, '\\p': '\\htmlClass{p-#1}{#2}', '\\chi': '\\mathord{\\raisebox{0.19em}{$χ$}}\\mkern1.6mu' }, displayMode: true, throwOnError: true, trust: true, strict: false, output: 'html' } as any), q); this.items.push(i); return i; }
+	/** a formula whose numbers move: f(t) gives the LaTeX of this moment */
+	live(f: (t: number) => string, q: TexOpts): Item { const i = this.tex(f(this.a), q); let old = ''; this.hooks.push((t) => { const z = f(t); if (z !== old) { old = z; i.el.innerHTML = katex.renderToString(z, { ...katexOptions, macros: { ...katexOptions.macros, '\\p': '\\htmlClass{p-#1}{#2}' }, displayMode: true, throwOnError: true, trust: true, strict: false, output: 'html' } as any); } }); return i; }
 	word(src: string, q: TexOpts): Item { const i = new Item(this.layer, src, q); i.el.classList.add('wd'); this.items.push(i); return i; }
 	/** an SVG element drawn over the picture */
 	draw<K extends keyof SVGElementTagNameMap>(n: K, at: Record<string, string | number> = {}, into: SVGElement = this.svg): SVGElementTagNameMap[K] { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const [k, v] of Object.entries(at)) e.setAttribute(k, String(v)); into.append(e); return e; }

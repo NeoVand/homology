@@ -65,3 +65,15 @@ export class Panels {
 	fade(k: number) { this.u.k.value = k; this.m.visible = k > 0.003; return this; }
 }
 export type { Item, Stage, TexOpts };
+
+/** one thread along straight sides with true corners: at every corner the two halves meet in a clean mitre, so nothing overlaps and nothing kinks */
+export const bent = (s: { add: (o: any) => any }, Q: THREE.Vector3[], c: PaletteName | null = 'gold', o: any = {}) => {
+	const n = Q.length - 1, T = new Thread(n, { width: 1.7, halo: 12, waves: 0.7, ...o }), g = T.mesh.geometry, L = [0], P: number[] = [], A: number[] = [], B: number[] = [], S: number[] = [], d = new THREE.Vector3(); for (let i = 1; i <= n; i++) L.push(L[i - 1] + Q[i].distanceTo(Q[i - 1]));
+	const dir = (i: number) => { const k = Math.min(n - 1, Math.max(0, i)); return d.copy(Q[k + 1]).sub(Q[k]).normalize().multiplyScalar(0.01).toArray(); };
+	for (let i = 0; i <= n; i++) for (const y of [-1, 1]) { P.push(...Q[i].toArray()); A.push(...dir(i - 1)); B.push(...dir(i)); S.push(L[i] / L[n], y); }
+	for (const [k, v, m] of [['position', P, 3], ['aDir', A, 3], ['aNext', B, 3], ['aS', S, 2]] as [string, number[], number][]) g.setAttribute(k, new THREE.Float32BufferAttribute(v, m));
+	(T.mesh.material as THREE.ShaderMaterial).vertexShader = `attribute vec3 aDir,aNext; attribute vec2 aS; uniform vec2 res; uniform float hw; varying float U,X;
+		vec2 nor(mat4 M,vec4 p,vec3 e){ vec4 q=M*vec4(position+e,1.); vec2 d=normalize((q.xy/q.w-p.xy/p.w)*res); return vec2(-d.y,d.x); }
+		void main(){ mat4 M=projectionMatrix*modelViewMatrix; vec4 p=M*vec4(position,1.); vec2 a=nor(M,p,aDir), b=nor(M,p,aNext), m=normalize(a+b); p.xy+=m/max(.25,dot(m,a))*aS.y*hw/res*2.*p.w; U=aS.x; X=aS.y*hw; gl_Position=p; }`;
+	if (c) toned(T, c); s.add(T.mesh); return T;
+};
