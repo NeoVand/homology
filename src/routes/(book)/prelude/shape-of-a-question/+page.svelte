@@ -9,6 +9,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import SignNote from '$lib/components/prose/SignNote.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
@@ -177,6 +178,7 @@
 
 <Figure title="A first gallery of holes" hint="Drag to turn the shapes · choose which holes to light up" num="0.1.2">
 	<HoleGallery />
+	<SignNote to="homology/homology-groups#betti-numbers">\(b_0, b_1, b_2\) are the Betti numbers of a shape.</SignNote>
 	{#snippet caption()}
 		The Betti numbers of four basic shapes. The torus has \(b_1 = 2\): one loop around the central hole and one around
 		the tube, and neither can be shrunk away or turned into the other. Saying exactly what “independent” and
@@ -236,6 +238,7 @@
 
 <Figure title="Counting corners, edges and faces" hint="Choose a solid · drag to rotate" num="0.1.3">
 	<EulerSolids />
+	<SignNote to="topology/euler-characteristic">\(V - E + F\) is called the Euler characteristic.</SignNote>
 	{#snippet caption()}
 		For every solid shaped like a ball, \(V - E + F = 2\). The picture frame has a tunnel through it, and the count
 		drops to \(16 - 32 + 16 = 0\). The number \(V - E + F\) cannot see lengths or angles, but it can see tunnels.
@@ -408,6 +411,7 @@
 
 <Figure title="An impossible staircase" hint="Walk around the loop · then make the staircase possible" num="0.1.6">
 	<StaircaseWalk />
+	<SignNote to="prelude/toolkit#sigma">\(\textstyle\sum\), a Greek S, says: add them all up.</SignNote>
 	{#snippet caption()}
 		Every step says “up by one”, and each step on its own is perfectly reasonable. But after twelve steps up you are
 		back at the start. No assignment of heights to the landings can agree with every step, because the steps add up to

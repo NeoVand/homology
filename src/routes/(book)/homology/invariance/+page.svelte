@@ -32,6 +32,7 @@
 	import PrismSweep from '$lib/figures/homology/invariance/PrismSweep.svelte';
 	import PrismDiagram from '$lib/figures/homology/invariance/PrismDiagram.svelte';
 	import BrouwerStir from '$lib/figures/homology/invariance/BrouwerStir.svelte';
+	import GameStir from '$lib/figures/homology/invariance/GameStir.svelte';
 	import DimensionPunctures from '$lib/figures/homology/invariance/DimensionPunctures.svelte';
 	import DegreeHelix from '$lib/figures/homology/invariance/DegreeHelix.svelte';
 	import HairyBall from '$lib/figures/homology/invariance/HairyBall.svelte';
@@ -618,6 +619,13 @@
 	That point is an equilibrium. Look at one of the players. What a mixture wins is an average of what its moves win, so at least one of the moves it uses wins no more than the mixture does, and nothing was added to the weight of that one. If anything had been added to the other move, the shrinking would have made this weight smaller, and the point would have moved. So nothing was added at all: no move wins more than the present mixture, and then no other mixture does either, since it wins an average too. With more players or more moves the square becomes a solid of higher dimension. It is still homeomorphic to a closed disk, and the argument does not change <Cite k="nash1951" />.
 </p>
 
+<Figure num="3.5.9" title="A game stirs a square" hint="Drag the point with the arrow · choose a game · play the stirring">
+	<GameStir />
+	{#snippet caption()}
+		Every point of the square is a pair of mixtures: \(p\) is how often the first player chooses their first move, and \(q\) is the same for the second player. The small table says what each of them wins, the first player in gold and the second in teal. The large point is yours, and the arrow shows where Nash’s map takes it, with the sums beside it. Play, and hundreds of points are stirred, again and again. The golden points are the equilibria. They are the only ones that stay put. A game can have more than one, as the meeting does, and an equilibrium need not be good for anybody: the two suspects would both win more if both stayed silent.
+	{/snippet}
+</Figure>
+
 <History title="A proof at twenty-one" people="nash">
 	<p>
 		John Nash was twenty-one and a graduate student at Princeton when he wrote a two-page note with this theorem. Solomon Lefschetz, whose own fixed point theorem comes later in this chapter, passed it on to the National Academy of Sciences, which printed it <Cite k="nash1950" />. The proof in the note used a generalisation of Brouwer’s theorem by Shizuo Kakutani. A year later Nash published the argument above. He called it “a considerable improvement”, because it is based directly on Brouwer <Cite k="nash1951" />.
@@ -650,7 +658,7 @@
 	</p>
 </Proof>
 
-<Figure num="3.5.9" title="Puncture a line, a plane, a space" hint="Play or scrub · drag to turn">
+<Figure num="3.5.10" title="Puncture a line, a plane, a space" hint="Play or scrub · drag to turn">
 	<DimensionPunctures />
 	{#snippet caption()}
 		Remove a point from \(\R^n\) and let every other point slide along its ray until its distance from the puncture is \(1\). What is left is a sphere \(S^{n-1}\) around the puncture: two points for a line, a circle for a plane, a \(2\)-sphere for space. Homology sees the dimension of that sphere, and hence the dimension of the space.
@@ -696,7 +704,7 @@
 	and that is how reduced homology says “two pieces”. The proof chops the curve into smaller and smaller arcs <Cite k="hatcher2002" loc="Prop. 2B.1" />, and it needs a tool for putting the pieces back together. The next chapter builds that tool and gives the whole proof in <Ref to="homology/exact-sequences" hash="jordan-curve" />.
 </p>
 
-<Figure num="3.5.10" title="Inside or outside?" hint="Drag the probe (or use arrow keys)">
+<Figure num="3.5.11" title="Inside or outside?" hint="Drag the probe (or use arrow keys)">
 	<JordanProbe />
 	{#snippet caption()}
 		A Jordan curve shaped like a serpent. Is the probe inside? Count where the dashed ray to the right crosses the curve: odd means inside, even means outside. The <Term t="winding-number">winding number</Term> of the curve around the probe, the number of times the curve turns around it, is \(\pm 1\) inside and \(0\) outside. A whole number cannot change little by little, so it stays the same as long as the probe moves without touching the curve.
@@ -759,10 +767,10 @@
 </p>
 \[ \deg f = \sum_{x\in f^{-1}(y)} \pm 1. \]
 <p>
-	The individual preimages come and go as \(y\) moves, but the signed count never changes. Milnor’s little book <em>Topology from the Differentiable Viewpoint</em> builds the whole theory from this formula <Cite k="milnor1965" />. Figure 3.5.11 lets you watch it happen.
+	The individual preimages come and go as \(y\) moves, but the signed count never changes. Milnor’s little book <em>Topology from the Differentiable Viewpoint</em> builds the whole theory from this formula <Cite k="milnor1965" />. Figure 3.5.12 lets you watch it happen.
 </p>
 
-<Figure num="3.5.11" title="Counting preimages with signs" hint="Drag the point y · change n and a">
+<Figure num="3.5.12" title="Counting preimages with signs" hint="Drag the point y · change n and a">
 	<DegreeHelix />
 	{#snippet caption()}
 		A map \(f\) from the circle to the circle, drawn as a graph on a glass cylinder: \(n\) steady turns with a wobble of size \(a\) added, such as \(f(\theta) = n\theta + a\sin\theta\). Height is the position \(\theta\) on the domain circle; the direction from the axis is where \(f\) sends it. The graph’s shadow on the blue target circle winds \(n\) times. The <Tone night="white" day="dark" /> line rises from a target point \(y\) and meets the graph at every preimage of \(y\): green where \(f\) turns forwards, rose where it turns backwards. Once the wobble is large enough the graph folds back on itself, and preimages appear or vanish in pairs, one of each sign, so the count \(\#(+) - \#(-)\) stays \(n\).
@@ -832,7 +840,7 @@
 	</p>
 </Proof>
 
-<Figure num="3.5.12" title="A hairy ball and a combed doughnut" hint="Drag to rotate · choose a combing">
+<Figure num="3.5.13" title="A hairy ball and a combed doughnut" hint="Drag to rotate · choose a combing">
 	<HairyBall />
 	{#snippet caption()}
 		Tangent vector fields made visible as flowing streaks. However you comb the sphere, a calm spot appears where the field is zero (rose): two for a whirl, two for a north-flowing field, and one for the cleverest combing, but that one counts double. Each zero has a number, its <em>index</em>, which says how many times the hair turns as you walk once around it. The indices always add up to \(2 = \chi(S^2)\), a fact explained in <Ref to="cohomology/characteristic-classes" />. The torus, whose Euler characteristic is \(0\), can be combed with no calm spot at all.
@@ -840,7 +848,7 @@
 </Figure>
 
 <p>
-	So a coconut cannot be combed, and at every moment there is somewhere on Earth where the horizontal wind is calm (assuming the wind is a continuous tangent field on a round Earth). A doughnut can be combed perfectly. Brush every hair around the hole, all in the same direction, as in the last option of Figure 3.5.12.
+	So a coconut cannot be combed, and at every moment there is somewhere on Earth where the horizontal wind is calm (assuming the wind is a continuous tangent field on a round Earth). A doughnut can be combed perfectly. Brush every hair around the hole, all in the same direction, as in the last option of Figure 3.5.13.
 </p>
 
 <h3>A glimpse of Lefschetz’s fixed point theorem</h3>
@@ -949,7 +957,7 @@
 	</p>
 </KeyIdea>
 
-<Figure num="3.5.13" title="Fill it if you can" hint="Choose a space and a test · play or scrub the filling · drag to rotate">
+<Figure num="3.5.14" title="Fill it if you can" hint="Choose a space and a test · play or scrub the filling · drag to rotate">
 	<FillTest />
 	{#snippet caption()}
 		The loop is drawn as the edge of a triangle: three sides and three corners. On the plane it bounds a disk, so it passes both tests. Around the cylinder it bounds nothing at all: a disk has to leave the surface, and a band along the surface ends in a second edge. Around the waist of a two-holed surface, the loop from the Prelude, it bounds no disk, but it bounds a whole half of the surface, a piece with one handle. The idea of testing a space by trying to fill the edge of a triangle is the “big idea” of David Farrell’s video series <em>You Could Have Invented Homology</em>; the two-holed surface with its waist is a picture André Henriques draws in his Oxford lectures.
@@ -968,7 +976,7 @@
 	A punctured torus shows the difference with a loop you can move by hand. It deformation retracts onto the figure eight \(a\vee b\), so its \(\pi_1\) is the free group on \(a\) and \(b\). The loop \(aba^{-1}b^{-1}\), which runs around the edge of the gluing square, is a commutator. Slide it onto the rim of the hole. There it is the <em>boundary of the whole punctured torus</em>, a surface with one handle, so in \(H_1\) it is zero. But in \(\pi_1\) it is not the identity: the hole is in the way, and no amount of sliding will shrink it to a point.
 </p>
 
-<Figure num="3.5.14" title="A loop that bounds but cannot shrink" hint="Drag the teal loop, on the torus or on the square">
+<Figure num="3.5.15" title="A loop that bounds but cannot shrink" hint="Drag the teal loop, on the torus or on the square">
 	<CommutatorTorus />
 	{#snippet caption()}
 		A torus with a hole (rim in rose), and beside it the same torus cut open along \(a\) and \(b\). The teal loop runs along \(a\), then \(b\), then \(a\) backwards, then \(b\) backwards; follow the <Tone night="white" day="dark" /> bead. Drag it towards the hole. At every stage it is the boundary of the shaded teal surface, so it is \(0\) in \(H_1\). Yet it is the commutator \(aba^{-1}b^{-1}\neq 1\) in \(\pi_1\): it hugs the hole and cannot be shrunk.
@@ -1161,7 +1169,7 @@
 			title: 'You Could Have Invented Homology, Parts 1–3',
 			author: 'David Farrell (Boarbarktree)',
 			url: 'https://www.youtube.com/watch?v=pSjahcOnJvU',
-			note: 'An animated series that motivates homology from scratch: study a space by mapping simple shapes into it, and ask whether the edge of a triangle can be filled. It stops at that “big idea” (Part 3), which is the test of Figure 3.5.13.',
+			note: 'An animated series that motivates homology from scratch: study a space by mapping simple shapes into it, and ask whether the edge of a triangle can be filled. It stops at that “big idea” (Part 3), which is the test of Figure 3.5.14.',
 			kind: 'video',
 			free: true
 		},

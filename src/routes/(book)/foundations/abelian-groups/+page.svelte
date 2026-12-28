@@ -17,6 +17,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import SignNote from '$lib/components/prose/SignNote.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Conjecture from '$lib/components/prose/Conjecture.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
@@ -979,6 +980,7 @@
 
 <Figure num="1.4.7" title="From relations to a group" hint="Edit the matrix · step through · try the presets">
 	<ClassificationExplorer />
+	<SignNote to="homology/homology-groups">\(H_1\) is the first homology group of a shape.</SignNote>
 	{#snippet caption()}
 		Type any small relation matrix: one row for each generator, one column for each relation. The stepper diagonalises it by
 		integer row and column operations until each diagonal entry divides the next. Every step changes the presentation and leaves

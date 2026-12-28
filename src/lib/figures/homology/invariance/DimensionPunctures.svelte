@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Figure 3.5.9 — remove a point from ℝ, ℝ² and ℝ³. Every remaining point slides along
+	// Figure 3.5.10 — remove a point from ℝ, ℝ² and ℝ³. Every remaining point slides along
 	// its ray to distance 1 from the puncture, r ↦ r^(1−s), and what is left is a
 	// sphere of one dimension less: two points, a circle, a 2-sphere.
 	// The three stand side by side in one scene, each turning about its own centre.

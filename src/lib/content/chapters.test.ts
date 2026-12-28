@@ -25,6 +25,14 @@ describe('every chapter', () => {
 			expect(nums).toEqual(nums.map((_, k) => `${c.num}.${k + 1}`));
 		});
 
+		it(`${c.num} ${c.id}: its notes on signs name a place in a later chapter`, () => {
+			for (const m of src().matchAll(/<SignNote\s+to="([^"]+)"/g))
+				for (const [id, place] of m[1].split(' ').map((x) => x.split('#'))) {
+					expect(chapters.findIndex((x) => x.id === id), m[1]).toBeGreaterThan(chapters.indexOf(c));
+					if (place) expect(pages[`/src/routes/(book)/${id}/+page.svelte`], m[1]).toContain(`id="${place}"`);
+				}
+		});
+
 		it(`${c.num} ${c.id}: has unique section ids and the closing sections`, () => {
 			const ids = [...src().matchAll(/<h2 id="([^"]+)"/g)].map((m) => m[1]);
 			expect(new Set(ids).size).toBe(ids.length);

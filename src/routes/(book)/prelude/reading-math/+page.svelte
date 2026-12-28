@@ -14,6 +14,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import SignNote from '$lib/components/prose/SignNote.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
@@ -850,6 +851,7 @@
 
 <Figure title="Points forward, measurements back" hint="Switch direction · replay" num="0.3.10">
 	<PushPull />
+	<SignNote to="homology/homology-groups cohomology/cohomology-groups">\(H_n(X)\) is the homology of \(X\), and \(H^n(X)\) its cohomology.</SignNote>
 	{#snippet caption()}
 		The same map \(f\colon X\to Y\) carries points forward and measurements backward. The numbers in the second view
 		are temperatures. Homology is built from things made of points and uses subscripts, \(H_n\) and \(f_*\); cohomology is built from

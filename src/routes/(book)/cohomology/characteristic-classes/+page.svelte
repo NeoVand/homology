@@ -32,6 +32,7 @@
 
 	import GaussBonnetSculptor from '$lib/figures/cohomology/characteristic-classes/GaussBonnetSculptor.svelte';
 	import MonopolePatches from '$lib/figures/cohomology/characteristic-classes/MonopolePatches.svelte';
+	import MomentumTorus from '$lib/figures/cohomology/characteristic-classes/MomentumTorus.svelte';
 
 	const reading = [
 		{
@@ -863,14 +864,14 @@
 	region approaches the integral \(\iint K\,dA\) over it <Cite k="crane-ddg" loc="§5.5" />. Now play.
 </p>
 
-<Figure num="4.8.9" title="The Gauss–Bonnet sculptor" hint="Play the deformation · click the surface to push or pull it · drag to rotate">
+<Figure num="4.8.9" title="The Gauss–Bonnet sculptor" hint="Knead it · click the surface to pull or push · drag to rotate">
 	<GaussBonnetSculptor />
 	{#snippet caption()}
 		A sphere made of 20,480 flat triangles (or a torus of 28,800), coloured by curvature, that is, by angle defect per unit area:
-		gold where the surface curves like a ball, teal where it curves like a saddle, a <Tone night="bright" day="dark" /> line where the curvature
-		changes sign. Start from the round surface, let bumps and ripples grow, squash it, twist it. The colours change
-		everywhere, the positive and negative parts swell and shrink, and the total stays at \(2\pi\chi\): \(4\pi\) for the sphere, where
-		\(\chi = 2\), and \(0\) for the torus.
+		gold where the surface curves like a ball, teal where it curves like a saddle, <Tone night="violet" day="white" /> where it is
+		nearly flat. Knead it, and click to pull or push. The colours wander over the whole surface, and the two parts of the sum swell
+		and shrink. Their total stays. Before the division by \(2\pi\) it is \(4\pi\) for the sphere, where \(\chi = 2\), and \(0\) for the
+		torus. Every number is added up afresh from the angle defects of the surface you see.
 	{/snippet}
 </Figure>
 
@@ -1276,6 +1277,27 @@
 	Michael Kosterlitz “for theoretical discoveries of topological phase transitions and topological phases of matter”
 	<Cite k="nobel2016" />.
 </p>
+
+<p>
+	You can watch such a whole number hold its ground. Xiao-Liang Qi, Yong-Shi Wu and Shou-Cheng Zhang wrote down a small model crystal
+	with two bands <Cite k="qi-wu-zhang2006" />. In it an electron of momentum \((k_x, k_y)\) behaves like a spin in the field
+	\[ d(k_x, k_y) = (\sin k_x,\ \sin k_y,\ m - \cos k_x - \cos k_y), \]
+	where \(m\) is a number that describes the crystal. So Berry’s rule applies. The curvature \(F\) of a band over a small patch of
+	momenta is, up to sign, half the solid angle that the direction of \(d\) sweeps out there. Add it up over the whole torus and
+	divide by \(2\pi\). It is the sum of Figure 4.8.9 once more, with a complex line over every momentum in place of the tangent
+	planes.
+</p>
+
+<Figure num="4.8.11" title="A whole number in a crystal" hint="Slide m, or let it drift · drag to rotate">
+	<MomentumTorus />
+	{#snippet caption()}
+		The torus of momenta of the model crystal. The colour is the curvature of the lower band: gold where it is positive, teal where it
+		is negative. (It says nothing about how the torus itself bends in space.) Let \(m\) drift. The colours wander, the two
+		parts swell and shrink, and the total stays exactly \(1\). It can change only at \(m = 0\) and \(m = \pm 2\). There the field \(d\)
+		vanishes at one or two momenta, the points of light, and the two bands touch, so no line can be chosen. Between \(-2\) and \(0\)
+		the number is \(-1\), and beyond \(\pm 2\) it is \(0\).
+	{/snippet}
+</Figure>
 
 <KeyIdea title="Why physicists care">
 	<p>

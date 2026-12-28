@@ -14,6 +14,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import SignNote from '$lib/components/prose/SignNote.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
@@ -857,6 +858,7 @@
 
 <Figure title="نقطه‌ها جلو می‌روند، اندازه‌ها برمی‌گردند" hint="جهت را عوض کنید · دوباره پخش کنید" num="0.3.10">
 	<PushPull />
+	<SignNote to="homology/homology-groups cohomology/cohomology-groups">\(H_n(X)\) همولوژیِ \(X\) است و \(H^n(X)\) کوهمولوژیِ آن.</SignNote>
 	{#snippet caption()}
 		نگاشت در هر دو حالت همان \(f\colon X\to Y\) است؛ نقطه‌ها با آن جلو می‌روند و اندازه‌ها عقب. عددهای نمای دوم دما هستند. همولوژی را با
 		چیزهایی می‌سازیم که از نقطه‌ها درست شده‌اند، و اندیسش پایین است: \(H_n\) و \(f_*\). کوهمولوژی را با اندازه‌ها می‌سازیم، و اندیسش بالاست:

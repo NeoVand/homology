@@ -159,17 +159,21 @@ export function vertexAreas(m: TriMesh, out?: Float64Array): Float64Array {
 	return A;
 }
 
-/** V − E + F, counting each undirected edge once. */
-export function eulerCharacteristic(m: TriMesh): number {
-	const edges = new Set<string>();
-	const T = m.tri;
+/** The corners, edges and faces of a mesh of `V` vertices, counted; each undirected edge once. */
+export function countCells(V: number, T: Uint32Array): { V: number; E: number; F: number } {
+	const edges = new Set<number>();
 	for (let t = 0; t < T.length; t += 3)
 		for (let k = 0; k < 3; k++) {
-			const a = T[t + k];
-			const b = T[t + ((k + 1) % 3)];
-			edges.add(a < b ? `${a},${b}` : `${b},${a}`);
+			const [a, b] = [T[t + k], T[t + ((k + 1) % 3)]];
+			edges.add(Math.min(a, b) * V + Math.max(a, b));
 		}
-	return m.pos.length / 3 - edges.size + T.length / 3;
+	return { V, E: edges.size, F: T.length / 3 };
+}
+
+/** V − E + F, counting each undirected edge once. */
+export function eulerCharacteristic(m: TriMesh): number {
+	const { V, E, F } = countCells(m.pos.length / 3, m.tri);
+	return V - E + F;
 }
 
 export function sum(a: ArrayLike<number>): number {
@@ -187,76 +191,53 @@ export interface Bump {
 	width: number;
 }
 
-/** Deform the unit icosphere radially: r = R (1 + bumps + waves), then squash vertically. */
-export function shapeSphere(
-	base: Float64Array,
-	out: Float64Array,
-	o: { R: number; bumps: Bump[]; waves: number; squash: number; twist: number }
-) {
-	const n = base.length / 3;
-	for (let i = 0; i < n; i++) {
-		const x = base[3 * i];
-		const y = base[3 * i + 1];
-		const z = base[3 * i + 2];
-		let r = 1;
+/** The slow kneading of the first film: how far the surface is pushed out at a point, at a moment. */
+export const knead = (x: number, y: number, z: number, t: number): number =>
+	0.42 * Math.sin(1.7 * x + 0.9 * t) * Math.cos(1.3 * y - 0.6 * t) +
+	0.3 * Math.sin(2.3 * z + 1.1 * y + 0.7 * t) +
+	0.18 * Math.sin(3.1 * x - 2.2 * z + 1.3 * t) +
+	0.12 * Math.cos(4.2 * y + 2.9 * z - 0.8 * t);
+
+/** However often the reader pulls at one place, the surface gives way only so far. */
+const firm = (pull: number) => 0.6 * Math.tanh(pull / 0.6);
+/** `q`, but never below `least`, and without a crease where it comes near: a tube is never pinched shut. */
+const atLeast = (q: number, least: number) => (q > 8 * least ? q : least + 0.4 * least * Math.log1p(Math.exp((q - least) / (0.4 * least))));
+
+/** The round sphere of radius R (its points are the unit vectors `base`), kneaded, with the reader's own dents. */
+export function kneadSphere(base: Float64Array, out: Float64Array, o: { R: number; depth: number; t: number; bumps: Bump[] }) {
+	for (let i = 0; i < base.length; i += 3) {
+		const [x, y, z] = [base[i], base[i + 1], base[i + 2]];
+		let q = o.R + (o.depth ? o.depth * knead(x * o.R, y * o.R, z * o.R, o.t) : 0);
+		let pull = 0;
 		for (const b of o.bumps) {
 			const c = Math.max(-1, Math.min(1, x * b.at[0] + y * b.at[1] + z * b.at[2]));
-			const th = Math.acos(c);
-			r += b.amp * Math.exp(-((th / b.width) ** 2));
+			pull += b.amp * Math.exp(-((Math.acos(c) / b.width) ** 2));
 		}
-		if (o.waves) r += o.waves * (0.5 * Math.sin(3 * x + 1.3) * Math.cos(4 * y - 0.4) + 0.5 * Math.sin(5 * z + 2 * x));
-		r = Math.max(0.15, r);
-		let px = x * r * o.R;
-		let py = y * r * o.R * o.squash;
-		let pz = z * r * o.R;
-		if (o.twist) {
-			const a = o.twist * py;
-			const ca = Math.cos(a);
-			const sa = Math.sin(a);
-			[px, pz] = [px * ca - pz * sa, px * sa + pz * ca];
-		}
-		out[3 * i] = px;
-		out[3 * i + 1] = py;
-		out[3 * i + 2] = pz;
+		q += o.R * firm(pull);
+		q = atLeast(q, 0.12 * o.R);
+		out[i] = x * q;
+		out[i + 1] = y * q;
+		out[i + 2] = z * q;
 	}
 }
 
-/** A torus of revolution with bumps on the tube radius: r(u, v) = r (1 + bumps + waves). */
-export function shapeTorus(
-	uv: Float64Array,
-	out: Float64Array,
-	o: { R: number; r: number; bumps: Bump[]; waves: number; squash: number; twist: number }
-) {
-	const n = uv.length / 2;
-	const wrap = (a: number) => {
-		a = (a + Math.PI) % (2 * Math.PI);
-		if (a < 0) a += 2 * Math.PI;
-		return a - Math.PI;
-	};
-	for (let i = 0; i < n; i++) {
-		const u = uv[2 * i];
-		const v = uv[2 * i + 1];
-		let s = 1;
+/** The round torus with the same kneading and dents, which push its tube in and out. */
+export function kneadTorus(uv: Float64Array, out: Float64Array, o: { R: number; r: number; depth: number; t: number; bumps: Bump[] }) {
+	const wrap = (a: number) => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
+	for (let i = 0; i < uv.length / 2; i++) {
+		const [u, v] = [uv[2 * i], uv[2 * i + 1]];
+		const [cu, su, cv, sv] = [Math.cos(u), Math.sin(u), Math.cos(v), Math.sin(v)];
+		const w = o.R + o.r * cv;
+		let q = o.r + (o.depth ? 0.45 * o.depth * knead(w * cu, o.r * sv, w * su, o.t) : 0);
+		let pull = 0;
 		for (const b of o.bumps) {
-			const du = wrap(u - b.at[0]) * (o.R / o.r) * 0.5;
-			const dv = wrap(v - b.at[1]);
-			s += b.amp * Math.exp(-(du * du + dv * dv) / (b.width * b.width * 4));
+			const [du, dv] = [(wrap(u - b.at[0]) * o.R) / o.r / 2, wrap(v - b.at[1])];
+			pull += b.amp * Math.exp(-(du * du + dv * dv) / (4 * b.width * b.width));
 		}
-		if (o.waves) s += o.waves * 1.4 * (0.6 * Math.sin(3 * u + 2 * v) + 0.4 * Math.cos(5 * u - v + 1));
-		s = Math.max(0.12, s);
-		const rr = o.r * s;
-		const w = o.R + rr * Math.cos(v);
-		let px = w * Math.cos(u);
-		let py = rr * Math.sin(v) * o.squash;
-		let pz = w * Math.sin(u);
-		if (o.twist) {
-			const a = o.twist * py;
-			const ca = Math.cos(a);
-			const sa = Math.sin(a);
-			[px, pz] = [px * ca - pz * sa, px * sa + pz * ca];
-		}
-		out[3 * i] = px;
-		out[3 * i + 1] = py;
-		out[3 * i + 2] = pz;
+		q += o.r * firm(pull);
+		q = Math.min(0.92 * o.R, atLeast(q, 0.17 * o.r));
+		out[3 * i] = (o.R + q * cv) * cu;
+		out[3 * i + 1] = q * sv;
+		out[3 * i + 2] = (o.R + q * cv) * su;
 	}
 }

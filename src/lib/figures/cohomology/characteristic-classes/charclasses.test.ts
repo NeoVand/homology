@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { angleDefects, eulerCharacteristic, icosphere, shapeSphere, shapeTorus, sum, torusGrid, vertexAreas, type TriMesh } from './mesh';
+import { angleDefects, countCells, eulerCharacteristic, icosphere, kneadSphere, kneadTorus, sum, torusGrid, vertexAreas, type TriMesh } from './mesh';
 import * as lattice from './lattice';
 import * as slice from './slice';
 import { indexAround, isSphere, normalAt, roots, toSurface, vec, zeros as combZeros, type Field } from './comb';
@@ -39,19 +39,18 @@ describe('discrete Gauss–Bonnet: total angle defect = 2πχ', () => {
 			expect(sum(angleDefects(m))).toBeCloseTo(4 * Math.PI, 9);
 		}
 	});
-	it('a wildly sculpted sphere still has total defect exactly 4π', () => {
+	it('a wildly kneaded and dented sphere still has total defect exactly 4π', () => {
 		const base = icosphere(4);
 		const pos = new Float64Array(base.pos.length);
-		shapeSphere(base.pos, pos, {
-			R: 1.4,
+		kneadSphere(base.pos, pos, {
+			R: 1.42,
+			depth: 0.85,
+			t: 3.7,
 			bumps: [
-				{ at: [0, 1, 0], amp: 0.7, width: 0.35 },
-				{ at: [1, 0, 0], amp: -0.4, width: 0.5 },
-				{ at: [0, 0, 1], amp: 0.5, width: 0.25 }
-			],
-			waves: 0.25,
-			squash: 0.7,
-			twist: 0.6
+				{ at: [0, 1, 0], amp: 0.42, width: 0.24 },
+				{ at: [1, 0, 0], amp: -0.31, width: 0.24 },
+				{ at: [0, 0, 1], amp: 0.42, width: 0.24 }
+			]
 		});
 		const m: TriMesh = { pos, tri: base.tri };
 		const d = angleDefects(m);
@@ -64,7 +63,7 @@ describe('discrete Gauss–Bonnet: total angle defect = 2πχ', () => {
 		const g = torusGrid(96, 40);
 		const pos = new Float64Array(g.uv.length * 1.5);
 		for (const bumps of [[], [{ at: [1, 2, 0] as [number, number, number], amp: 0.8, width: 0.4 }]]) {
-			shapeTorus(g.uv, pos, { R: 1.6, r: 0.6, bumps, waves: 0.1, squash: 1.2, twist: 0.3 });
+			kneadTorus(g.uv, pos, { R: 1.42, r: 0.6, depth: 0.85, t: 2.9, bumps });
 			const m: TriMesh = { pos, tri: g.tri };
 			expect(eulerCharacteristic(m)).toBe(0);
 			expect(Math.abs(sum(angleDefects(m)))).toBeLessThan(1e-8);
@@ -73,7 +72,7 @@ describe('discrete Gauss–Bonnet: total angle defect = 2πχ', () => {
 	it('the round torus: positive curvature outside, negative inside, cancelling', () => {
 		const g = torusGrid(120, 60);
 		const pos = new Float64Array(g.uv.length * 1.5);
-		shapeTorus(g.uv, pos, { R: 1.6, r: 0.6, bumps: [], waves: 0, squash: 1, twist: 0 });
+		kneadTorus(g.uv, pos, { R: 1.6, r: 0.6, depth: 0, t: 0, bumps: [] });
 		const d = angleDefects({ pos, tri: g.tri });
 		let pos_ = 0;
 		let neg = 0;
@@ -81,6 +80,51 @@ describe('discrete Gauss–Bonnet: total angle defect = 2πχ', () => {
 		// ∫ K dA over the outer half = ∫cos v du dv over |v| < π/2 = 2π · 2 = 4π
 		expect(pos_).toBeCloseTo(4 * Math.PI, 1);
 		expect(neg).toBeCloseTo(-4 * Math.PI, 1);
+	});
+	it('the figure shows as many triangles as its caption says', () => {
+		const [ball, g] = [icosphere(5), torusGrid(200, 72)];
+		expect(countCells(ball.pos.length / 3, ball.tri)).toEqual({ V: 10242, E: 30720, F: 20480 });
+		expect(countCells(g.uv.length / 2, g.tri)).toEqual({ V: 14400, E: 43200, F: 28800 });
+	});
+	it('kneading never folds a surface up: the sphere stays star-shaped, the tube neither pinches off nor closes its middle', () => {
+		// as strongly as the slider goes, over a minute
+		const [ball, g] = [icosphere(3), torusGrid(60, 24)];
+		const [p, q] = [new Float64Array(ball.pos.length), new Float64Array(g.uv.length * 1.5)];
+		let [thin, middle, tube] = [9, 9, 9];
+		for (let t = 0; t < 120; t += 0.7) {
+			kneadSphere(ball.pos, p, { R: 1.42, depth: 0.85, t, bumps: [] });
+			for (let i = 0; i < p.length; i += 3) thin = Math.min(thin, Math.hypot(p[i], p[i + 1], p[i + 2]));
+			kneadTorus(g.uv, q, { R: 1.42, r: 0.6, depth: 0.85, t, bumps: [] });
+			for (let i = 0; i < q.length; i += 3) {
+				const out = Math.hypot(q[i], q[i + 2]);
+				middle = Math.min(middle, out);
+				tube = Math.min(tube, Math.hypot(out - 1.42, q[i + 1]));
+			}
+		}
+		expect(thin).toBeGreaterThan(0.45);
+		expect(middle).toBeGreaterThan(0.12);
+		expect(tube).toBeGreaterThan(0.1);
+	});
+	it('ten pulls or ten pushes at one place do not break it either', () => {
+		const [ball, g] = [icosphere(3), torusGrid(100, 36)];
+		const [p, q] = [new Float64Array(ball.pos.length), new Float64Array(g.uv.length * 1.5)];
+		let [thin, middle, tube] = [9, 9, 9];
+		for (const amp of [0.5, -0.375])
+			for (let k = 0; k < 24; k++) {
+				const [t, a] = [1.7 * k, (k * Math.PI) / 4];
+				const ten = (at: [number, number, number], width: number) => Array.from({ length: 10 }, () => ({ at, amp, width }));
+				kneadSphere(ball.pos, p, { R: 1.42, depth: 0.85, t, bumps: ten([Math.cos(a), 0, Math.sin(a)], 0.24) });
+				for (let i = 0; i < p.length; i += 3) thin = Math.min(thin, Math.hypot(p[i], p[i + 1], p[i + 2]));
+				kneadTorus(g.uv, q, { R: 1.42, r: 0.6, depth: 0.85, t, bumps: ten([a, 3 * a, 0], 0.26) });
+				for (let i = 0; i < q.length; i += 3) {
+					const out = Math.hypot(q[i], q[i + 2]);
+					middle = Math.min(middle, out);
+					tube = Math.min(tube, Math.hypot(out - 1.42, q[i + 1]));
+				}
+			}
+		expect(thin).toBeGreaterThan(0.17);
+		expect(middle).toBeGreaterThan(0.12);
+		expect(tube).toBeGreaterThan(0.1);
 	});
 	it('defect / area approximates K = 1/R² on a round sphere', () => {
 		const m = icosphere(4);

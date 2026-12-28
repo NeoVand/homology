@@ -17,6 +17,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import SignNote from '$lib/components/prose/SignNote.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Conjecture from '$lib/components/prose/Conjecture.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
@@ -939,6 +940,7 @@
 
 <Figure num="1.4.7" title="از رابطه‌ها تا گروه" hint="ماتریس را عوض کنید · قدم‌به‌قدم جلو بروید · نمونه‌های آماده را امتحان کنید">
 	<ClassificationExplorer />
+	<SignNote to="homology/homology-groups">\(H_1\) اولین گروه همولوژیِ یک شکل است.</SignNote>
 	{#snippet caption()}
 		هر ماتریس رابطه‌های کوچکی که دوست دارید بنویسید: هر مولد یک سطر، هر رابطه یک ستون. شکل با همان عمل‌های سطری و ستونی، ماتریس را قدم‌به‌قدم
 		قطری می‌کند تا هر درایهٔ قطر درایهٔ بعدی را عاد کند. هر قدم نمایش را عوض می‌کند، ولی به گروه دست نمی‌زند. آخرش گروه را از روی قطر

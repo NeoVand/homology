@@ -29,6 +29,7 @@
 	import OrientationPainter from '$lib/figures/homology/computing/OrientationPainter.svelte';
 	import CoefficientLenses from '$lib/figures/homology/computing/CoefficientLenses.svelte';
 	import HomologyCalculator from '$lib/figures/homology/computing/HomologyCalculator.svelte';
+	import TenTables from '$lib/figures/homology/computing/TenTables.svelte';
 </script>
 
 <Epigraph author="Michael Atiyah" source="Mathematics in the 20th Century (2001)">Algebra is the offer made by the devil to the mathematician. The devil says: ‘I will give you this powerful machine, and it will answer any question you like. All you need to do is give me your soul; give up geometry and you will have this marvellous machine.’</Epigraph>
@@ -342,7 +343,14 @@
 
 <blockquote>There is no recourse to chanting “Homology is just linear algebra” when faced with millions of simplices: one needs good algorithms.</blockquote>
 
-<p>Several things help.</p>
+<p>To see where the size comes from, take a sphere again, only a larger one. Three corners gave us the circle, as a hollow triangle, and four gave us the sphere, as a hollow tetrahedron. Go on in the same way. Take twelve corners and let every set of at most eleven of them be a simplex: that is \(S^{10}\), a sphere of dimension ten. Nobody can picture it, but anybody can list it. It has \(4094\) simplices and ten boundary matrices, and here they are, with every entry in its true place.</p>
+
+<Figure num="3.4.12" title="Ten tables for a ten-dimensional sphere" hint="Choose a table · slide along its columns · press play">
+	<TenTables />
+	{#snippet caption()}The boundary matrices \(\partial_1, \dots, \partial_{10}\) of the hollow simplex with twelve corners. Gold dots are \(+1\), violet dots \(-1\). (In the row at the top the large tables are packed more tightly than the small ones, or the small ones would vanish.) The formula beside the chosen table is the rank formula: the number of \(k\)-simplices, minus the two ranks. It gives \(0\) for every \(k\) from \(1\) to \(9\), and \(1\) for \(k = 10\). Add \(b_0 = 12 - 11 = 1\), and you have the homology of a ten-dimensional sphere.{/snippet}
+</Figure>
+
+<p>Nobody designed that pattern. It comes from the signs, and from writing the simplices in dictionary order. And see how empty the tables are: of their \(2{,}496{,}120\) entries only \(24{,}552\) are not zero, fewer than one in a hundred. This emptiness is the first of several things that help.</p>
 
 <ul>
 	<li><strong>Sparsity.</strong> A \(k\)-simplex has only \(k+1\) faces, so each column of \(\partial_k\) has just \(k+1\) non-zero entries, however large the complex. Algorithms that touch only the non-zero entries are usually far faster than elimination on a full matrix, whose cost grows like the cube of the matrix size.</li>

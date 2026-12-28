@@ -9,6 +9,7 @@
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
+	import SignNote from '$lib/components/prose/SignNote.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
@@ -168,6 +169,7 @@
 
 <Figure title="اولین نمایشگاه حفره‌ها" hint="با کشیدن بچرخانید · انتخاب کنید کدام حفره‌ها روشن شوند" num="0.1.2">
 	<HoleGallery />
+	<SignNote to="homology/homology-groups#betti-numbers">\(b_0, b_1, b_2\) عددهای بتیِ شکل‌اند.</SignNote>
 	{#snippet caption()}
 		عددهای بتیِ چهار شکل ساده. برای چنبره \(b_1 = 2\) است: یک حلقه دورِ سوراخِ وسط و یکی دورِ لوله، که نه جمع می‌شوند و نه
 		می‌شود یکی را به دیگری تبدیل کرد. اینکه «مستقل» و «واقعاً متفاوت» دقیقاً یعنی چه، می‌ماند برای بخش سوم کتاب.
@@ -219,6 +221,7 @@
 
 <Figure title="شمردن رأس‌ها، یال‌ها و وجه‌ها" hint="یک جسم انتخاب کنید · با کشیدن بچرخانید" num="0.1.3">
 	<EulerSolids />
+	<SignNote to="topology/euler-characteristic">به \(V - E + F\) می‌گویند مشخصهٔ اویلر.</SignNote>
 	{#snippet caption()}
 		برای هر جسمی که به شکل گوی باشد \(V - E + F = 2\) است. قاب عکس وسطش یک تونل دارد و حاصلش می‌شود \(16 - 32 + 16 = 0\). عددِ
 		\(V - E + F\) از طول و زاویه خبر ندارد، ولی تونل را می‌بیند.
@@ -373,6 +376,7 @@
 
 <Figure title="پلکان غیرممکن" hint="دور پلکان راه بروید · بعد پلکان را ممکن کنید" num="0.1.6">
 	<StaircaseWalk />
+	<SignNote to="prelude/toolkit#sigma">\(\textstyle\sum\) حرفِ سیگمای یونانی است و یعنی همه را با هم جمع بزنید.</SignNote>
 	{#snippet caption()}
 		هر پله یک واحد بالاتر از پلهٔ قبلی است و هیچ پله‌ای هم به‌تنهایی مشکلی ندارد. ولی دوازده پله که بالا می‌روید، می‌بینید سر جای اولتان هستید!
 		هر ارتفاعی هم برای پله‌ها بنویسید، نمی‌شود همهٔ تغییرها درست از آب دربیایند، چون مجموعشان در یک دور کامل ۱۲ است، نه ۰. پلکان

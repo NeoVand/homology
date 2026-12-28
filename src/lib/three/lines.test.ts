@@ -13,10 +13,11 @@ const ends = (l: Lines, i: number) => Array.from((l.obj.geometry.attributes.inst
 describe('fine lines', () => {
 	it('fit the line shader of three.js, whose words they change', () => {
 		// (Lines throws if the shader no longer says what it expects)
-		for (const o of [{}, { facing: true }, { soft: true }, { facing: true, soft: true }]) {
+		for (const o of [{}, { facing: true }, { soft: true }, { facing: true, soft: true }, { fading: true }, { facing: true, fading: true }]) {
 			const m = new Lines(2, o).mat;
 			expect(m.fragmentShader).toContain('strength');
 			expect(m.vertexShader.includes('vFace')).toBe('facing' in o);
+			expect(m.fragmentShader.includes('* vStrength')).toBe('fading' in o);
 		}
 	});
 	it('have the width they are given, in units of length, and never less than a hairline', () => {

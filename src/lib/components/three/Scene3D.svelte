@@ -196,6 +196,10 @@
 			/** Look from the side of `v`. How far away is the figure's own business, unless the reader can zoom. */
 			function look(v: { eye: THREE.Vector3; at: THREE.Vector3 }, aim: boolean) {
 				if (!controls) return;
+				// a turn that is still running out must not push the view off its place
+				controls.enableDamping = false;
+				controls.update();
+				controls.enableDamping = true;
 				const far = controls.enableZoom ? v.eye.distanceTo(v.at) : cam.position.distanceTo(controls.target);
 				if (aim || controls.enablePan) controls.target.copy(v.at);
 				cam.position.copy(v.eye).sub(v.at).setLength(far).add(controls.target);
