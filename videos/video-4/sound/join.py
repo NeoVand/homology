@@ -5,13 +5,9 @@ def rd(f): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-a
 out=[np.zeros(int(LEAD*SR))]; pos=LEAD; turns=[]; pieces=[]
 import difflib
 tok=lambda s:re.findall(r"[a-z0-9]+(?:'[a-z]+)?",s.lower().replace('’',"'").replace('é','e'))
-def times(n,L):          # start and end of every written word, from the independent transcription
-    sw=[(t,w['start'],w['end']) for w in json.load(open(f'talk/{n}.stt.json'))['words'] if w['type']=='word' for t in tok(w['text'])]
-    a=[(t,k) for k,q in enumerate(L) for t in tok(q[1])]; R=[None]*len(a)
-    for g,i,j,k,l in difflib.SequenceMatcher(None,[x[0] for x in a],[x[0] for x in sw],autojunk=False).get_opcodes():
-        for m in range(i,j):
-            if l>k: b=sw[k+min(l-k-1,(m-i)*(l-k)//(j-i))]; R[m]=(b[1],b[2])
-    assert all(R),n; return a,R
+def times(n,L):          # start and end of every written word (align.py)
+    w=[(t,x['start'],x['end']) for x in json.load(open(f'talk/{n}.fa.json'))['words'] for t in tok(x['text'])]; a=[(t,k) for k,q in enumerate(L) for t in tok(q[1])]; assert [x[0] for x in w]==[x[0] for x in a],n
+    return a,[(x[1],x[2]) for x in w]
 warn=0
 for si,(n,L) in enumerate(T):
     y=rd(f'talk/{n}.mp3'); a,R=times(n,L); env=np.convolve(np.abs(y),np.ones(720)/720,'same'); cuts=[0]
