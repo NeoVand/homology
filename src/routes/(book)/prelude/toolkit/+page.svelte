@@ -30,6 +30,7 @@
 	import StarWalk from '$lib/figures/prelude/toolkit/StarWalk.svelte';
 	import EuclidSquares from '$lib/figures/prelude/toolkit/EuclidSquares.svelte';
 	import Lights from '$lib/figures/prelude/toolkit/Lights.svelte';
+	import HundredColumns from '$lib/figures/prelude/toolkit/HundredColumns.svelte';
 	import Handshakes from '$lib/figures/prelude/toolkit/Handshakes.svelte';
 	import SigmaReader from '$lib/figures/prelude/toolkit/SigmaReader.svelte';
 	import PlaneGame from '$lib/figures/prelude/toolkit/PlaneGame.svelte';
@@ -756,6 +757,29 @@
 	\(\sum_{k=0}^{n-1} a_k\) are the same sum.
 </p>
 
+<p id="hundred">
+	The best known of all sums is \(\sum_{k=1}^{100}k = 1+2+3+\dots+100\). It is a staircase with a hundred steps, and <a href="#staircase">we know what to do with a
+	staircase</a>. Put the same one upside down on top of it. The column with \(1\) gets \(100\) more, the column with \(2\) gets \(99\) more, and now all of them are
+	\(101\) high.
+</p>
+
+<Figure title="From one to a hundred" hint="Turn the staircase over · choose a column" num="0.2.17">
+	<HundredColumns />
+	{#snippet caption()}
+		A staircase with \(n\) steps, and the same one upside down on top of it: \(n\) columns, each of them \(n+1\) high. So the numbers from \(1\) to \(n\) add up to
+		\(\frac{n(n+1)}2\), and those from \(1\) to \(100\) to \(5050\).
+	{/snippet}
+</Figure>
+
+<History title="The numbers that nobody wrote down">
+	<p>
+		There is a story about this sum. When Carl Friedrich Gauss was a boy in Brunswick, his class was told to add up a long row of numbers, and he put his slate on the
+		table almost at once, with the right answer on it. We know it from Wolfgang Sartorius von Waltershausen, a friend of his old age, who published it in 1856, a year after Gauss had
+		died. The friend speaks of an arithmetic series, that is, of numbers that grow by equal steps, and he doesn’t say which numbers they were. The row from one to a hundred came
+		into the story much later, when others told it again <Cite k="hayes2006" />.
+	</p>
+</History>
+
 <p id="telescope">
 	One kind of sum is worth a smile. In \((a_1-a_0)+(a_2-a_1)+(a_3-a_2)\) each number in the middle comes once with a plus and once with
 	a minus. They all cancel, and only the two ends survive: \(a_3-a_0\). If you were to keep one sentence of this chapter in mind for the
@@ -777,7 +801,7 @@
 	crossing \((0,0)\) is the <dfn>origin</dfn>. Negative numbers mean left and down.
 </p>
 
-<Figure title="Across, then up" hint="Drag the point · then switch and find an address yourself" num="0.2.17">
+<Figure title="Across, then up" hint="Drag the point · then switch and find an address yourself" num="0.2.18">
 	<PlaneGame />
 	{#snippet caption()}
 		Every point has one address, and every address belongs to one point. The order matters: \((3,2)\) and \((2,3)\) are two
@@ -820,7 +844,7 @@
 	\(1+1\) is only \(2\). Ask enough points, and those that said yes begin to draw something.
 </p>
 
-<Figure title="A question to every point" hint="Drag the point and try many places · then draw the shape" num="0.2.18">
+<Figure title="A question to every point" hint="Drag the point and try many places · then draw the shape" num="0.2.19">
 	<PointTest />
 	{#snippet caption()}
 		Gold: the two sides agree. The other two colours: the left side is too small, or too large. The points that pass the test
@@ -858,7 +882,7 @@
 	the shape of the equation \(y = f(x)\).
 </p>
 
-<Figure title="Four rules and their graphs" hint="Choose a rule · drag x · tilt and lift the line" num="0.2.19">
+<Figure title="Four rules and their graphs" hint="Choose a rule · drag x · tilt and lift the line" num="0.2.20">
 	<GraphLab />
 	{#snippet caption()}
 		Start at \(x\) on the level axis, go up to the curve, then across: there stands \(f(x)\). For the straight line the little stair
@@ -889,7 +913,7 @@
 	way you did at first, how much have you turned altogether?
 </p>
 
-<Figure title="Once round a triangle" hint="Drag a corner · then send the walker round" num="0.2.20">
+<Figure title="Once round a triangle" hint="Drag a corner · then send the walker round" num="0.2.21">
 	<TriangleWalk />
 	{#snippet caption()}
 		Whatever the triangle, the three turns make one whole turn, \(360^\circ\). The turn at a corner and the angle inside it make
@@ -935,7 +959,7 @@
 	</p>
 </Theorem>
 
-<Figure title="The same frame, the same triangles" hint="Push the triangles together · change their sides" num="0.2.21">
+<Figure title="The same frame, the same triangles" hint="Push the triangles together · change their sides" num="0.2.22">
 	<PythagorasProof />
 	{#snippet caption()}
 		Four copies of one triangle in a square frame of side \(a+b\). First they leave a tilted square free, with area \(c^2\). Slid
@@ -994,7 +1018,7 @@
 	theorem twice.
 </p>
 
-<Figure title="Pythagoras twice" hint="Drag to look round · move the point with the sliders" num="0.2.22">
+<Figure title="Pythagoras twice" hint="Drag to look round · move the point with the sliders" num="0.2.23">
 	<BoxDiagonal />
 	{#snippet caption()}
 		First along the floor: \(\sqrt{x^2+y^2}\). This way and the height \(z\) meet at a right angle, so the theorem works
@@ -1055,7 +1079,7 @@
 	<dfn>unit circle</dfn>, it is \(2\pi\approx6.28\).
 </p>
 
-<Figure title="An angle is a length" hint="Roll the wheel" num="0.2.23">
+<Figure title="An angle is a length" hint="Roll the wheel" num="0.2.24">
 	<WheelUnroll />
 	{#snippet caption()}
 		A wheel of radius \(1\) lays its rim down on the ground. The length it has laid down measures how far it has turned. Once it has laid down
@@ -1093,7 +1117,7 @@
 
 \[ (\cos\theta,\ \sin\theta) . \]
 
-<Figure title="A walk round the circle" hint="Drag the point round · watch its shadows and the wave" num="0.2.24">
+<Figure title="A walk round the circle" hint="Drag the point round · watch its shadows and the wave" num="0.2.25">
 	<CircleWalk />
 	{#snippet caption()}
 		The cosine is the shadow on the level axis, the sine the shadow on the upright one. Unroll the walk to the right, and the height
@@ -1181,7 +1205,7 @@
 	</p>
 </KeyIdea>
 
-<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.2.25">
+<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.2.26">
 	<FourSigns />
 	{#snippet caption()}
 		The four kinds of arithmetic, in glass. Their eight strokes, bent and joined end to end, make a ring. Mathematicians call this
@@ -1269,24 +1293,30 @@
 	{/snippet}
 </Exercise>
 
-<Exercise level={2} title="Adding up to a hundred">
+<Exercise level={2} title="What was on the slate?">
 	<p>
-		It is said that a teacher once told his class to add up \(\sum_{k=1}^{100}k\), hoping for a quiet hour, and that young Gauss was finished at once. Write the sum down
-		forwards, and backwards beneath it. What do you notice in each column? Find a formula for \(\sum_{k=1}^n k\). Then explain
-		what the answer has to do with handshakes.
+		Nobody knows <a href="#hundred">which numbers young Gauss had to add up</a>. One of his biographers, E. T. Bell, gave him harder ones, a hundred numbers, each of them \(198\) greater than the one
+		before <Cite k="hayes2006" />:
 	</p>
+	\[ 81297+81495+81693+\dots+100899 . \]
+	<ol type="a">
+		<li>What should be on the slate?</li>
+		<li>Find a formula for the sum of the first \(n\) odd numbers, \(\sum_{k=1}^n(2k-1)\), in the same way.</li>
+	</ol>
 	{#snippet hint()}
-		<p>\(1+100\), \(2+99\), \(3+98\), …</p>
+		<p>Write the row down once more beneath itself, from the last number to the first. What do you notice in each column?</p>
 	{/snippet}
 	{#snippet solution()}
-		<p>
-			Every column adds up to \(101\), and there are \(100\) columns. So twice the sum is \(100\cdot101\), and the sum is \(5050\). In the same way
-			\(\sum_{k=1}^n k = \frac{n(n+1)}2\).
-		</p>
-		<p>
-			Let \(n+1\) guests arrive one after another, each shaking hands with those already there. The second shakes \(1\) hand, the third \(2\), the last \(n\). That
-			is \(1+2+\dots+n\), and by the formula for handshakes it is \(\frac{(n+1)n}2\).
-		</p>
+		<ol type="a">
+			<li>
+				The first column adds up to \(81297+100899 = 182196\). In the next one the upper number is \(198\) greater and the lower one \(198\) smaller, and so it goes on: all
+				hundred columns add up to the same. Twice the sum is \(100\cdot182196\), and the sum is \(9109800\).
+			</li>
+			<li>
+				The row goes from \(1\) to \(2n-1\), and here every column adds up to \(2n\). There are \(n\) columns, twice the sum is \(2n^2\), and the sum is \(n^2\). The
+				first \(n\) odd numbers add up to a square.
+			</li>
+		</ol>
 	{/snippet}
 </Exercise>
 

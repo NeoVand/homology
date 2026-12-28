@@ -35,6 +35,16 @@ export const works: Work[] = [
 		kind: 'book'
 	},
 	{
+		key: 'hayes2006',
+		authors: ['Brian Hayes'],
+		year: 2006,
+		title: 'Gauss’s Day of Reckoning',
+		venue: 'American Scientist 94 (3), 200–205',
+		url: 'https://www.americanscientist.org/node/4372',
+		free: true,
+		kind: 'paper'
+	},
+	{
 		key: 'kasir1931',
 		authors: ['Omar Khayyam'],
 		label: 'Khayyam, tr. Kasir',
