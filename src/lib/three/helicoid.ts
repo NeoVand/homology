@@ -1,6 +1,6 @@
 // The line of numbers, and what becomes of it when it is turned (from the second film). Every number draws a thread, and
-// all of them together make a winding band. It has two storeys, one below the other: each can be a half turn, and the
-// second one can be folded away.
+// all of them together make a winding band. It has two storeys or more, one below the other: each can be a half turn, or
+// be folded away.
 import * as THREE from 'three';
 import { Spark, V } from './glassware';
 import { dayDefine } from './materials';
@@ -10,21 +10,24 @@ import { Thread } from './thread';
 export class Helicoid {
 	g = new THREE.Group();
 	/** the height at which each of its three bars lies, and how far it is turned there */
-	bars = [0, 1, 2].map(() => ({ y: 0, turn: 0, line: new Thread(60, { width: 1.5, halo: 11, waves: 0.8 }), dots: [] as Spark[] }));
+	bars: { y: number; turn: number; line: Thread; dots: Spark[] }[];
 	private threads: { n: number; thread: Thread }[] = [];
 	private skin: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
 	private last = '';
 	private static m = 40;
-	private static k = 64;
+	private k: number;
 
 	/** the numbers from -n to n, u apart */
 	constructor(
 		public n: number,
 		public u: number,
-		r = 0.055
+		r = 0.055,
+		public storeys = 2
 	) {
+		this.k = Math.max(64, 26 * storeys);
+		this.bars = Array.from({ length: storeys + 1 }, () => ({ y: 0, turn: 0, line: new Thread(60, { width: 1.5, halo: 11, waves: 0.8 }), dots: [] as Spark[] }));
 		for (let i = -n; i <= n; i++) {
-			const thread = new Thread(150, { width: 1.3, halo: 9, waves: 0.8, phase: 0.07 * (i + n), hue: i < 0 ? 0.42 : i ? 0 : 0.1 });
+			const thread = new Thread(Math.max(150, 60 * storeys), { width: 1.3, halo: 9, waves: 0.8, phase: 0.07 * (i + n), hue: i < 0 ? 0.42 : i ? 0 : 0.1 });
 			this.g.add(thread.mesh);
 			this.threads.push({ n: i, thread });
 		}
@@ -32,7 +35,7 @@ export class Helicoid {
 			for (let i = -n; i <= n; i++) bar.dots.push(new Spark(i === 0 ? 'ivory' : i < 0 ? 'violet' : 'gold', r * (i ? 1 : 1.1), 5));
 			this.g.add(bar.line.mesh, ...bar.dots);
 		}
-		const { m, k } = Helicoid;
+		const [m, k] = [Helicoid.m, this.k];
 		const uv: number[] = [];
 		const index: number[] = [];
 		for (let j = 0; j <= k; j++)
@@ -83,24 +86,29 @@ export class Helicoid {
 	}
 	/** the heights of the two storeys, and how far each of them turns (in half turns); a number to be picked out, and how much */
 	set(h1: number, h2: number, turn1: number, turn2: number, star = 0, how = 0) {
+		this.stack([h1, h2], [turn1, turn2], star, how);
+	}
+	/** the same for any number of storeys, from the top down */
+	stack(h: number[], turns: number[], star = 0, how = 0) {
 		const { n: N, threads, bars, skin } = this;
-		const top = (h1 + h2) / 2;
-		const now = [h1, h2, turn1, turn2].map((x) => x.toFixed(4)).join();
+		const top = h.reduce((a, b) => a + b, 0) / 2;
+		const floor = bars.map((_, i) => top - h.slice(0, i).reduce((a, b) => a + b, 0));
+		const now = [...h, ...turns].map((x) => x.toFixed(4)).join();
 		if (now !== this.last) {
 			this.last = now;
-			const angle = (y: number) => Math.PI * (turn1 * clamp((top - y) / h1) + (h2 > 1e-3 ? turn2 * clamp((top - h1 - y) / h2) : 0));
+			const angle = (y: number) => Math.PI * h.reduce((a, x, i) => a + (x > 1e-3 ? turns[i] * clamp((floor[i] - y) / x) : 0), 0);
 			for (const { n, thread } of threads)
 				thread.lay((x, o) => {
 					const y = top - x * 2 * top;
 					this.at(n, y, angle(y), o);
 				});
 			bars.forEach((bar, i) => {
-				bar.y = top - (i ? h1 : 0) - (i > 1 ? h2 : 0);
+				bar.y = floor[i];
 				bar.turn = angle(bar.y);
 				bar.line.lay((x, o) => this.at((2 * x - 1) * (N + 0.45), bar.y, bar.turn, o));
 				bar.dots.forEach((s, j) => this.at(j - N, bar.y, bar.turn, s.position));
 			});
-			const { m, k } = Helicoid;
+			const [m, k] = [Helicoid.m, this.k];
 			const p = skin.geometry.attributes.position;
 			const v = V();
 			for (let j = 0; j <= k; j++) {
@@ -116,7 +124,7 @@ export class Helicoid {
 		}
 		for (const { n, thread } of threads) thread.at(1, (n ? 0.85 : 0.5) * (1 + how * (n === star ? 0.7 : -0.5)));
 		bars.forEach((bar, i) => {
-			const k = i < 2 ? 1 : clamp(8 * h2);
+			const k = i < 2 ? 1 : clamp(8 * h[i - 1]);
 			bar.line.at(1, k);
 			for (const s of bar.dots) s.fade(k);
 		});

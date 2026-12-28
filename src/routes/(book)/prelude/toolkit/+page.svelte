@@ -437,7 +437,8 @@
 	<PowerLadder />
 	{#snippet caption()}
 		One step to the right multiplies by the base, one step to the left divides by it. So the exponent \(0\) must give \(1\), and the
-		negative exponents give fractions. With base \(-1\) the ladder only swings between \(1\) and \(-1\).
+		negative exponents give fractions. The ladder has no lowest rung. With base \(-1\) every step is half a turn, and we only swing between
+		\(1\) and \(-1\).
 	{/snippet}
 </Figure>
 
@@ -455,7 +456,8 @@
 </p>
 
 <p id="powers-of-minus-one">
-	The powers of \(-1\) deserve a look of their own, for this book leans on them from Part III on. \((-1)^n\) is \(1\) when \(n\) is
+	The powers of \(-1\) deserve a look of their own, for this book leans on them from Part III on. Multiplying by \(-1\) is half a turn
+	of the number line, so with base \(-1\) the ladder becomes a winding stair, and on every floor the light has changed sides. \((-1)^n\) is \(1\) when \(n\) is
 	even and \(-1\) when \(n\) is odd. It is a switch: put it in front of something, and it decides between plus and minus.
 </p>
 

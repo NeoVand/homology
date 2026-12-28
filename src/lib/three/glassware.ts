@@ -46,6 +46,9 @@ const blockFragment = /* glsl */ `
 	uniform vec3 uAt, uWhole;
 	uniform vec2 uTile;
 	#endif
+	#ifdef MIST
+	uniform vec2 uMist;
+	#endif
 	#ifdef CELLS
 	uniform vec3 uCells;
 	// the squares that are scored into its front side
@@ -58,6 +61,11 @@ const blockFragment = /* glsl */ `
 	${filmGLSL}
 	${pearlGLSL}
 	void main() {
+		float fade = uFade;
+		#ifdef MIST
+		fade *= 1.0 - smoothstep(uMist.x, uMist.y, P.y);
+		if (fade < 0.004) discard;
+		#endif
 		vec3 n = normalize(N), v = normalize(cameraPosition - P);
 		if (!gl_FrontFacing) n = -n;
 		float dv = clamp(dot(n, v), 0.0, 1.0), fr = pow(1.0 - dv, 2.2);
@@ -103,7 +111,7 @@ const blockFragment = /* glsl */ `
 		c = mix(c, uTint * 0.8, 0.2 * scored());
 		#endif
 		float al = clamp(mix(uOpacity, 1.0, max(fr * 0.6, rim * 0.5)), 0.0, 1.0);
-		gl_FragColor = vec4(c, al * uFade);
+		gl_FragColor = vec4(c, al * fade);
 		#else
 		vec3 body = mix(vec3(0.05, 0.08, 0.2), vec3(0.16, 0.22, 0.52), df) * (0.5 + 0.5 * df);
 		vec3 c = body + sh * (0.13 + 0.34 * rim + 0.55 * fr) * 0.85 * uGlow;
@@ -117,7 +125,7 @@ const blockFragment = /* glsl */ `
 		c += mix(uTint, vec3(1.0), 0.3) * 0.13 * scored();
 		#endif
 		float al = clamp(mix(uOpacity, 1.0, max(fr * 0.6, rim * 0.5)), 0.0, 1.0);
-		gl_FragColor = vec4(c * mix(0.5, 1.0, uFade), al * uFade);
+		gl_FragColor = vec4(c * mix(0.5, 1.0, fade), al * fade);
 		#endif
 	}
 `;
@@ -157,6 +165,8 @@ export interface BlockOptions {
 	 * sheet. Pieces that lie together look like one, see `sides` and `tile`.
 	 */
 	part?: { at: THREE.Vector3; whole: THREE.Vector3 };
+	/** it goes up into a mist: from the first of these heights on it can be seen less and less, and above the second not at all */
+	mist?: [from: number, to: number];
 }
 
 /** A block of dark glass with flat sides. Only its nearest sides are drawn (its depth is laid down first). */
@@ -186,13 +196,14 @@ export class Block extends THREE.Group {
 			uEdge: { value: o.edge ?? Math.min(0.16, 0.22 * Math.max(Math.min(w, h), Math.min(Math.max(w, h), d))) },
 			uLamp: { value: 0 },
 			uCells: { value: V(o.cells ?? 1, -(o.corner?.[0] ?? -1), -(o.corner?.[1] ?? 1)) },
+			...(o.mist && { uMist: { value: new THREE.Vector2(...o.mist) } }),
 			...(o.part && { uAt: { value: o.part.at }, uWhole: { value: o.part.whole }, uOff: { value: new THREE.Vector4(9, 9, 9, 9) }, uWall: { value: new THREE.Vector4() }, uTile: { value: new THREE.Vector2(1, 0) } })
 		};
 		const face = new THREE.Mesh(
 			this.geometry,
 			new THREE.ShaderMaterial({
 				uniforms: this.u,
-				defines: { ...dayDefine(), ...(o.round ? { ROUND: '' } : {}), ...(o.cells ? { CELLS: '' } : {}), ...(o.part ? { PART: '' } : {}) },
+				defines: { ...dayDefine(), ...(o.round ? { ROUND: '' } : {}), ...(o.cells ? { CELLS: '' } : {}), ...(o.part ? { PART: '' } : {}), ...(o.mist ? { MIST: '' } : {}) },
 				vertexShader: blockVertex,
 				fragmentShader: blockFragment,
 				transparent: true,
