@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { brick, cutSquares, divide, divisions, fourTriangles, gcd, isPrime, panTex, primesOf, rounds, rules, shares, show, tests, total, turns } from './toolkit';
+import { brick, cutSquares, divide, divisions, fourTriangles, gcd, isPrime, panTex, primesOf, rounds, rules, shadow, standing, shares, show, tests, total, turns } from './toolkit';
 
 const area = (p: [number, number][]) =>
 	Math.abs(p.reduce((s, [x, y], i) => s + x * p[(i + 1) % p.length][1] - p[(i + 1) % p.length][0] * y, 0)) / 2;
@@ -35,6 +35,25 @@ describe('the remainders of the powers', () => {
 				expect(Number(BigInt(b) ** 100n % BigInt(n))).toBe(ring[100 % ring.length]);
 			}
 		expect(String(2n ** 100n)).toHaveLength(31);
+	});
+});
+
+describe('the cube of all ways', () => {
+	const many = (a: number) => [0, 1, 2, 3].filter((j) => (a >> j) & 1).length;
+	it('stood on one corner, sorts its corners by how many lights are on', () => {
+		for (let n = 1; n <= 4; n++) {
+			const k = [0, 1, 2, 3].map((j) => (j < n ? 1 : 0));
+			const base = standing(k, 1);
+			for (const [i, e] of base.entries()) for (const [j, f] of base.entries()) expect(e.reduce((q, x, l) => q + x * f[l], 0)).toBeCloseTo(i === j ? 1 : 0);
+			for (const turn of [0, 1.1])
+				for (let a = 0; a < 1 << n; a++) {
+					const x = k.map((y, j) => (((a >> j) & 1) - 0.5) * 2 * y);
+					expect(shadow(base, x, turn, 0)[1]).toBeCloseTo((2 * many(a) - n) / Math.sqrt(n));
+				}
+		}
+	});
+	it('is not turned at all before it stands', () => {
+		expect(shadow(standing([1, 1, 1, 0], 0), [1, -1, 1, 0])).toEqual([1, -1, 1]);
 	});
 });
 

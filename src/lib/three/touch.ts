@@ -199,6 +199,20 @@ export function fit({ camera, container }: SceneContext, points: THREE.Vector3[]
 	return far;
 }
 
+/** A place for the camera on the way from one to another: each is set by its own call, and k goes from 0 to 1. */
+export function between({ camera }: SceneContext, k: number, first: () => void, second: () => void) {
+	if (k < 1) first();
+	if (k <= 0) return;
+	const [p, q, near, far] = [camera.position.clone(), camera.quaternion.clone(), camera.near, camera.far];
+	second();
+	if (k >= 1) return;
+	camera.position.lerp(p, 1 - k);
+	camera.quaternion.slerp(q, 1 - k);
+	[camera.near, camera.far] = [Math.min(camera.near, near), Math.max(camera.far, far)];
+	camera.updateMatrixWorld();
+	camera.updateProjectionMatrix();
+}
+
 /** Turning a thing by dragging anywhere in the picture: `side` and `up` in radians, `up` within its limits. */
 export function turnable(ctx: SceneContext, o: { side?: number; up?: number; low?: number; high?: number; reach?: number; on?: () => boolean }) {
 	const { canvas, invalidate } = ctx;

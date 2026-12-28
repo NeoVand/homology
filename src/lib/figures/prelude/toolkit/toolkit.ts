@@ -62,6 +62,35 @@ export function brick(primes: number[], i: number, e: number): { at: [number, nu
 	return { at: at as [number, number, number], size: size as [number, number, number] };
 }
 
+/** Four numbers: a point or a direction in a space with one direction more than ours. */
+export type Four = [number, number, number, number];
+
+/**
+ * The four directions of a cube with sides of length k (some of them may still be nothing), turned so that with s = 1
+ * the way from its first corner to its last points straight up, and with s = 0 not turned at all.
+ */
+export function standing(k: number[], s: number): Four[] {
+	const len = Math.hypot(...k) || 1;
+	const a = k.map((x) => x / len);
+	const up = [0, 1, 0, 0];
+	// turning happens in the plane of a and up; c lies in it, square to a
+	const rest = up.map((x, i) => x - a[1] * a[i]);
+	const r = Math.hypot(...rest);
+	const c = r > 1e-6 ? rest.map((x) => x / r) : [1, 0, 0, 0];
+	const phi = s * Math.acos(Math.min(1, Math.max(-1, a[1])));
+	const [co, si] = [Math.cos(phi) - 1, Math.sin(phi)];
+	return [0, 1, 2, 3].map((d) => a.map((_, i) => (i === d ? 1 : 0) + co * (a[d] * a[i] + c[d] * c[i]) + si * (a[d] * c[i] - c[d] * a[i])) as Four);
+}
+
+/** The shadow in our space of the point with coordinates x along these directions, after a turn into the fourth; `near` says how much larger things look that are nearer in the fourth direction. */
+export function shadow(base: Four[], x: number[], turn = 0, near = 1): [number, number, number] {
+	const q = [0, 1, 2, 3].map((i) => base.reduce((sum, e, d) => sum + x[d] * e[i], 0));
+	const [c, s] = [Math.cos(turn), Math.sin(turn)];
+	const [a, w] = [c * q[0] - s * q[3], s * q[0] + c * q[3]];
+	const f = 1 + near * (3.1 / (3.1 - w) - 1);
+	return [a * f, q[1] * f, q[2] * f];
+}
+
 export const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : Math.abs(a));
 
 export interface Square {

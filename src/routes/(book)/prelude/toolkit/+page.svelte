@@ -29,6 +29,7 @@
 	import Primes from '$lib/figures/prelude/toolkit/Primes.svelte';
 	import StarWalk from '$lib/figures/prelude/toolkit/StarWalk.svelte';
 	import EuclidSquares from '$lib/figures/prelude/toolkit/EuclidSquares.svelte';
+	import Lights from '$lib/figures/prelude/toolkit/Lights.svelte';
 	import Handshakes from '$lib/figures/prelude/toolkit/Handshakes.svelte';
 	import SigmaReader from '$lib/figures/prelude/toolkit/SigmaReader.svelte';
 	import PlaneGame from '$lib/figures/prelude/toolkit/PlaneGame.svelte';
@@ -659,6 +660,20 @@
 	and there are \(2\cdot2\cdot2\cdot2\cdot2 = 2^5 = 32\) possible results.
 </p>
 
+<p id="lights">
+	A light is off or on. Put a second one next to it. Whatever the first one does, the second can be off or on, and so the list of all the ways has
+	become twice as long. Every new light doubles it again. The list also has a shape. With one light it is the two ends of a line, with two the corners of a
+	square, with three the corners of a cube. And with four?
+</p>
+
+<Figure title="The shape of a list" hint="Add a light · switch them · look at the shape" num="0.2.14">
+	<Lights />
+	{#snippet caption()}
+		All the ways to set up to four lights. Every way is a corner of the shape, and every edge switches one light. Stood on one corner, the cube sorts its
+		corners by how many lights are on: \(1, 3, 3, 1\).
+	{/snippet}
+</Figure>
+
 <p id="factorial">
 	Sometimes a choice does leave its mark on the next. In how many ways can three books stand on a shelf? For the first place there
 	are \(3\) books to choose from, for the second only \(2\) are left, and the last book has no choice: \(3\cdot2\cdot1 = 6\). For \(n\) books it is
@@ -669,11 +684,11 @@
 	Now for a party. Everybody shakes hands with everybody else, once. If \(7\) people are there, how many handshakes is that?
 </p>
 
-<Figure title="Handshakes" hint="Invite more guests · watch who is counted twice" num="0.2.14">
+<Figure title="Handshakes" hint="Choose a guest · count the hands" num="0.2.15">
 	<Handshakes />
 	{#snippet caption()}
 		Each of the \(n\) guests shakes \(n-1\) hands. That makes \(n(n-1)\), but every handshake has been counted twice, once by each of
-		the two people. So there are \(\frac{n(n-1)}2\).
+		the two people. So there are \(\frac{n(n-1)}2\). Counted one guest after another they make a staircase, and two staircases make a rectangle.
 	{/snippet}
 </Figure>
 
@@ -681,6 +696,12 @@
 	Each of the \(7\) shakes \(6\) hands, which gives \(42\). But this counts the handshake of Ada and Ben twice, once for Ada and once for Ben. So
 	it is \(\frac{7\cdot6}{2} = 21\). Remember the trick, it returns again and again: <strong>count too much on purpose, then divide by
 	how often each thing was counted.</strong>
+</p>
+
+<p id="staircase">
+	We can check it by counting in another way. Let the guests come in one at a time. The first one finds nobody to shake hands with, the second one shakes
+	one hand, the third one two, and the last one six. Together that is \(1+2+3+4+5+6\), a staircase. Two of the same staircase fit together into a rectangle,
+	\(6\) by \(7\), and so one of them is \(21\) again.
 </p>
 
 <p id="choose">
@@ -700,7 +721,8 @@
 <p>
 	You have met some of them already. Each of the eight blocks of <a href="#cubes-of-sums">the cut cube</a> measures \(a\) or \(b\) in each
 	of its three directions. There is one way to choose \(b\) in none of them, there are three ways to choose it in one, three ways to choose it in
-	two, and one way to choose it in all three: \(\binom30, \binom31, \binom32, \binom33\) are \(1, 3, 3, 1\).
+	two, and one way to choose it in all three: \(\binom30, \binom31, \binom32, \binom33\) are \(1, 3, 3, 1\). The cube of the three lights, standing on
+	one corner, has the same numbers, floor by floor.
 </p>
 
 <h3 id="sigma">The sign Σ</h3>
@@ -718,7 +740,7 @@
 	have written.
 </p>
 
-<Figure title="Reading a sum" hint="Choose what is added · let the counter run" num="0.2.15">
+<Figure title="Reading a sum" hint="Choose what is added · let the counter run" num="0.2.16">
 	<SigmaReader />
 	{#snippet caption()}
 		One bar for each value of the counter. The last of the sums swings from side to side, because its sign is \((-1)^k\): this is
@@ -755,7 +777,7 @@
 	crossing \((0,0)\) is the <dfn>origin</dfn>. Negative numbers mean left and down.
 </p>
 
-<Figure title="Across, then up" hint="Drag the point · then switch and find an address yourself" num="0.2.16">
+<Figure title="Across, then up" hint="Drag the point · then switch and find an address yourself" num="0.2.17">
 	<PlaneGame />
 	{#snippet caption()}
 		Every point has one address, and every address belongs to one point. The order matters: \((3,2)\) and \((2,3)\) are two
@@ -798,7 +820,7 @@
 	\(1+1\) is only \(2\). Ask enough points, and those that said yes begin to draw something.
 </p>
 
-<Figure title="A question to every point" hint="Drag the point and try many places · then draw the shape" num="0.2.17">
+<Figure title="A question to every point" hint="Drag the point and try many places · then draw the shape" num="0.2.18">
 	<PointTest />
 	{#snippet caption()}
 		Gold: the two sides agree. The other two colours: the left side is too small, or too large. The points that pass the test
@@ -836,7 +858,7 @@
 	the shape of the equation \(y = f(x)\).
 </p>
 
-<Figure title="Four rules and their graphs" hint="Choose a rule · drag x · tilt and lift the line" num="0.2.18">
+<Figure title="Four rules and their graphs" hint="Choose a rule · drag x · tilt and lift the line" num="0.2.19">
 	<GraphLab />
 	{#snippet caption()}
 		Start at \(x\) on the level axis, go up to the curve, then across: there stands \(f(x)\). For the straight line the little stair
@@ -867,7 +889,7 @@
 	way you did at first, how much have you turned altogether?
 </p>
 
-<Figure title="Once round a triangle" hint="Drag a corner · then send the walker round" num="0.2.19">
+<Figure title="Once round a triangle" hint="Drag a corner · then send the walker round" num="0.2.20">
 	<TriangleWalk />
 	{#snippet caption()}
 		Whatever the triangle, the three turns make one whole turn, \(360^\circ\). The turn at a corner and the angle inside it make
@@ -913,7 +935,7 @@
 	</p>
 </Theorem>
 
-<Figure title="The same frame, the same triangles" hint="Push the triangles together · change their sides" num="0.2.20">
+<Figure title="The same frame, the same triangles" hint="Push the triangles together · change their sides" num="0.2.21">
 	<PythagorasProof />
 	{#snippet caption()}
 		Four copies of one triangle in a square frame of side \(a+b\). First they leave a tilted square free, with area \(c^2\). Slid
@@ -972,7 +994,7 @@
 	theorem twice.
 </p>
 
-<Figure title="Pythagoras twice" hint="Drag to look round · move the point with the sliders" num="0.2.21">
+<Figure title="Pythagoras twice" hint="Drag to look round · move the point with the sliders" num="0.2.22">
 	<BoxDiagonal />
 	{#snippet caption()}
 		First along the floor: \(\sqrt{x^2+y^2}\). This way and the height \(z\) meet at a right angle, so the theorem works
@@ -1033,7 +1055,7 @@
 	<dfn>unit circle</dfn>, it is \(2\pi\approx6.28\).
 </p>
 
-<Figure title="An angle is a length" hint="Roll the wheel" num="0.2.22">
+<Figure title="An angle is a length" hint="Roll the wheel" num="0.2.23">
 	<WheelUnroll />
 	{#snippet caption()}
 		A wheel of radius \(1\) lays its rim down on the ground. The length it has laid down measures how far it has turned. Once it has laid down
@@ -1071,7 +1093,7 @@
 
 \[ (\cos\theta,\ \sin\theta) . \]
 
-<Figure title="A walk round the circle" hint="Drag the point round · watch its shadows and the wave" num="0.2.23">
+<Figure title="A walk round the circle" hint="Drag the point round · watch its shadows and the wave" num="0.2.24">
 	<CircleWalk />
 	{#snippet caption()}
 		The cosine is the shadow on the level axis, the sine the shadow on the upright one. Unroll the walk to the right, and the height
@@ -1159,7 +1181,7 @@
 	</p>
 </KeyIdea>
 
-<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.2.24">
+<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.2.25">
 	<FourSigns />
 	{#snippet caption()}
 		The four kinds of arithmetic, in glass. Their eight strokes, bent and joined end to end, make a ring. Mathematicians call this
