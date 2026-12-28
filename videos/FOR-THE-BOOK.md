@@ -35,27 +35,27 @@ All of it is in the book. The files are in `video-1/`: the drawing code of the v
 
 ## Video 2: Numbers and letters
 
-Goes into the book when the video is finished. The files are in `video-2/`.
+All of it is in the book. The files are in `video-2/`.
 
 | Done | Kind | What | Why | Where in the book | Made in |
 |---|---|---|---|---|---|
-| ☐ | Figure | Completing the square, with tiles to move | The reader cuts the ten x, lays the two halves along the square and fills the corner. The name “completing the square” is not in the book yet. | 0.2, after figure 0.2.5 and the al-Khwarizmi box | `s_10.ts (strips)` |
-| ☐ | Figure | Al-Khwarizmi’s own sentence | His Arabic sentence, ours, and the formula, with threads between the same parts. | 0.2, in the al-Khwarizmi box | `s_10.ts (sentence), amiri.woff2` |
-| ☐ | Picture | The round city of Baghdad | Built from old descriptions, in glass, with lit windows and four gates. | 0.2, at the al-Khwarizmi box | `city.ts` |
-| ☐ | Animation | The winding band | Multiplying by minus one is half a turn of the line. Two half turns, and every number is home again. | 0.2, figure 0.2.2 | `helicoid.ts, s_06.ts (half)` |
-| ☐ | Figure | The mirror at zero | Stepping stones on both sides of a pane of glass. Walk any sum, and see where it lands. | 0.2, new figure in “Numbers on a line” | `s_02.ts, parts.ts` |
-| ☐ | Figure | A box of glass | The bag becomes a closed box with light inside. Boxes and pebbles do the same steps as the letters. | 0.2, figure 0.2.3 | `parts.ts (box), s_07.ts (boxes)` |
-| ☐ | Animation | Many numbers, one answer | A thread from every number to the same one. | 0.2, figure 0.2.3 | `s_07.ts (everyone)` |
-| ☐ | Figure | Tiles of glass that can be cut anywhere | The rectangle comes apart into four plates of glass, each with its name. | 0.2, figure 0.2.4 | `s_08.ts (tiles, square)` |
-| ☐ | Figure | The floor of 169 tiles | Thirteen times thirteen, and the sixty tiles that people forget. | 0.2, after figure 0.2.4 | `s_08.ts (floor)` |
-| ☐ | Figure | A cube in eight blocks | The same cut in space: one, three, three, one. | 0.2, with the powers of a bracket; again at “Counting” | `s_08.ts (cube)` |
-| ☐ | Figure | The balance in space | Beam and pans in glass and gold. Whatever leaves one side leaves the other. | 0.2, figure 0.2.5 | `s_09.ts` |
-| ☐ | Figure | The second answer | The mirror again: x is three, or minus thirteen. | 0.2, after the new figure on completing the square | `s_10.ts (second)` |
-| ☐ | Figure | Coins and rings of debt | Taking away a debt makes you richer. | 0.2, “Numbers on a line” | `s_04.ts (debt)` |
-| ☐ | Figure | A long sum as a folded walk | Eight, minus twelve, plus six, with every step still visible. | 0.2, “Numbers on a line”; the same sum in 2.6 | `s_03.ts (fold)` |
-| ☐ | Figure | Two moves with a block, in either order | Try any two turns, one after the other and the other way round. | 1.2, where order starts to matter | `s_03.ts (tip)` |
-| ☐ | Figure | Steps that cancel | Two triangles, then a whole patch, then a torus: only the rim remains, and a torus has none. | 3.2, beside the boundary of a chain | `s_05.ts (two, many, closed)` |
-| ☐ | Words | “The distributive law” and “completing the square” | The footnotes of the video send the reader to chapter 0.2 for both names, so both have to be there before the video goes online. | 0.2, “Brackets” and “Equations” | `notes.json` |
+| ☑ | Figure | Completing the square, with tiles to move | The reader cuts the ten x, lays the two halves along the square and fills the corner. The name “completing the square” is not in the book yet. | 0.2, new figure 0.2.7, with the name introduced under “Equations” | `s_10.ts (strips)` |
+| ☑ | Figure | Al-Khwarizmi’s own sentence | His Arabic sentence, ours, and the formula, with threads between the same parts. | 0.2, in the al-Khwarizmi box | `s_10.ts (sentence), amiri.woff2` |
+| ☑ | Picture | The round city of Baghdad | Built from old descriptions, in glass, with lit windows and four gates. | 0.2, in the al-Khwarizmi box | `city.ts` |
+| ☑ | Animation | The winding band | Multiplying by minus one is half a turn of the line. Two half turns, and every number is home again. | 0.2, figure 0.2.3, second view “In space” | `helicoid.ts, s_06.ts (half)` |
+| ☑ | Figure | The mirror at zero | Stepping stones on both sides of a pane of glass. Walk any sum, and see where it lands. | 0.2, new figure 0.2.2, “A mirror” | `s_02.ts, parts.ts` |
+| ☑ | Figure | A box of glass | The bag becomes a closed box with light inside. Boxes and pebbles do the same steps as the letters. | 0.2, figure 0.2.4, “One number” | `parts.ts (box), s_07.ts (boxes)` |
+| ☑ | Animation | Many numbers, one answer | A thread from every number to the same one. | 0.2, figure 0.2.4, “Every number” | `s_07.ts (everyone)` |
+| ☑ | Figure | Tiles of glass that can be cut anywhere | The rectangle comes apart into four plates of glass, each with its name. | 0.2, figure 0.2.5, “Any rectangle” and “A square” | `s_08.ts (tiles, square)` |
+| ☑ | Figure | The floor of 169 tiles | Thirteen times thirteen, and the sixty tiles that people forget. | 0.2, figure 0.2.5, “13 · 13” | `s_08.ts (floor)` |
+| ☑ | Figure | A cube in eight blocks | The same cut in space: one, three, three, one. | 0.2, figure 0.2.5, “A cube”, and in words at “Counting” | `s_08.ts (cube)` |
+| ☑ | Figure | The balance in space | Beam and pans in glass and gold. Whatever leaves one side leaves the other. | 0.2, figure 0.2.6 | `s_09.ts` |
+| ☑ | Figure | The second answer | The mirror again: x is three, or minus thirteen. | 0.2, figure 0.2.7, “Look in the mirror” | `s_10.ts (second)` |
+| ☑ | Figure | Coins and rings of debt | Taking away a debt makes you richer. | 0.2, figure 0.2.2, “A debt” | `s_04.ts (debt)` |
+| ☑ | Figure | A long sum as a folded walk | Eight, minus twelve, plus six, with every step still visible. | 0.2, figure 0.2.2, “A long walk”; in 2.6 the sum is counted already, in figure 2.6.1 | `s_03.ts (fold)` |
+| ☑ | Figure | Two moves with a block, in either order | Try any two turns, one after the other and the other way round. | 1.3, new figure 1.3.2, where the order of two moves starts to matter | `s_03.ts (tip)` |
+| ☑ | Figure | Steps that cancel | Two triangles, then a whole patch, then a torus: only the rim remains, and a torus has none. | 3.2, new figure 3.2.6 | `s_05.ts (two, many, closed)` |
+| ☑ | Words | “The distributive law” and “completing the square” | The footnotes of the video send the reader to chapter 0.2 for both names, so both have to be there before the video goes online. | 0.2, “Brackets” and “Equations”, and in the glossary | `notes.json` |
 
 ## Video 3: Powers, primes and counting
 
