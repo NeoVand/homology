@@ -17,7 +17,7 @@ export const shots: Record<string, Shot> = {
 			const p1 = pebble(V(3, Y, 0.02), 'gold', 0.085, 7), p2 = pebble(V(-3, Y, 0.02), 'violet', 0.085, 7); s.add(p1); s.add(p2);
 			s.on((t) => { P.u.uTime.value = t; P.u.k.value = seg(t, mi - 0.2, mi + 1.3); P.position.y = 1.12 + 0.5 * (1 - seg(t, mi - 0.2, mi + 1.3)); s.orbit(-19 + 0.12 * (t - s.a), 20, 13.4, [key(t, [[s.a, 1.2], [left + 2.4, 0]]), 0.35, 0], [0, -50]);
 				const wa = win(t, th, z - 0.6, 0.5, 0.5), ar = 1 - seg(t, th - 0.5, th + 0.3), m = seg(t, z + 0.5, z + 1.7); A.forEach(({ n, q }) => q.at(t, seg(t, born(-n) - 0.5, born(-n) + 0.5), ar * (1 - seg(t, z - 0.6, z)) + (n === 3 ? seg(t, z - 0.3, z + 0.3) : 0))); W.at(t, wa);
-				p1.visible = p2.visible = t > z - 0.2 && m < 0.98; arch(3, 0.02, 0.8, Y, 0.02)(m, p1.position); arch(-3, -0.02, 0.8, Y, 0.02)(m, p2.position);
+				{ const k = seg(t, z - 0.25, z + 0.3) * (1 - seg(t, z + 1.45, z + 1.85)); p1.fade(k); p2.fade(k); } arch(3, 0.02, 0.8, Y, 0.02)(m, p1.position); arch(-3, -0.02, 0.8, Y, 0.02)(m, p2.position);
 				L.place(t, { from: lerp(0, -7, seg(t, left, left + 2)), shown: (n) => (n < 0 ? 0.45 * seg(t, left + 0.25 * -n, left + 0.25 * -n + 0.8) + 0.55 * seg(t, born(n) - 0.4, born(n) + 0.3) : 1), named: (n) => (n < 0 ? seg(t, born(n), born(n) + 0.6) : 1), lit: (n) => Math.max(wa * W.lit(t, n), Math.abs(n) === 3 ? win(t, z, z + 0.8, 0.4, 0.5) : 0, n === 0 ? seg(t, z + 1.4, z + 1.9) * 0.8 : 0) }); });
 		}
 	},
