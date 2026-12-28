@@ -83,3 +83,37 @@ All of it is in the book. The files are in `video-3/`.
 | ☑ | Figure | A hundred columns | The staircase of Gauss, with a hundred golden columns that come down from above. | 0.2, new figure 0.2.17, with a box on Gauss | `s_09.ts (gauss, pairs)` |
 | ☑ | Figure | Two rings that turn together | The remainders of the powers go round in a ring of their own. For any base and any week. | 0.2, new figure 0.2.10, “Powers”; linked from 1.3 | `s_10.ts (double, gears)` |
 | ☑ | Figure | Nine beads, doubled | Why one may throw the full weeks away before one goes on: a week and two days, doubled. | 0.2, new figure 0.2.10, “Twice nine days” | `s_10.ts (but)` |
+
+## Video 4: An address for every point
+
+Waits for the user to sign off the film. The files are in `video-4/`.
+
+| Done | Kind | What | Why | Where in the book | Made in |
+|---|---|---|---|---|---|
+| ☐ | Figure | The walks to (3, 2) and (2, 3), side by side | One sees at once why the order of the two numbers matters, and what a minus sign does. | 0.2, “An address for every point” | `s_02.ts (cross)` |
+| ☐ | Animation | The curve of Descartes | He wrote it down himself in his letters. A point draws it, with its two numbers. | 0.2, “An address for every point”, history box | `s_02.ts (descartes)` |
+| ☐ | Figure | A point that flies, with a live address | The third number is the height. The step from the sheet into space. | 0.2, “An address for every point” | `s_03.ts (fly)` |
+| ☐ | Figure | A portrait taken apart into 784 numbers | A picture really is one single point. Turn it, and the tiles become columns. | 0.2, “An address for every point”; again in 3.8 (the shape of data) | `s_03.ts (tiles)` |
+| ☐ | Figure | The cloud of portraits | Everyone in the book as a point. Who is next to whom is calculated, not invented. | 0.2, “An address for every point”; again in 3.8 | `s_03.ts (cloud)` |
+| ☐ | Animation | Two walks that add up | Adding addresses, seen as walking on. | 0.2, “An address for every point” | `s_04.ts (add)` |
+| ☐ | Figure | The straight line as a mixture | (1 − t) a + t b with two colours of beads: the formula of every straight-line homotopy. | 0.2, “An address for every point”; linked from 2.3 | `s_04.ts (mix)` |
+| ☐ | Figure | The ball that walks into a cube | Every point takes its own straight path. With a slider for t. | 2.3, straight-line homotopies | `s_04.ts (morph)` |
+| ☐ | Figure | Ask the points | Each point is asked whether the equation is true for it. The ones that say yes form a circle. | 0.2, “An address for every point”, figure with PointTest | `s_05.ts (circle, sphere)` |
+| ☐ | Figure | Two cones, cut at any height | One equation, one slice at a time, and at zero a single point. | 0.2, “An address for every point”; again in 2.4, as a surface with one bad point | `s_05.ts (cones)` |
+| ☐ | Animation | Columns that make a graph | The rule puts a column on every number, and the tips draw the curve. | 0.2, “An address for every point”, figure with GraphLab | `s_06.ts (square)` |
+| ☐ | Figure | The train and its line | Where slope comes from: the same step up for every hour. | 0.2, “An address for every point”, figure with GraphLab | `s_06.ts (train)` |
+| ☐ | Animation | A map that rises into a landscape | A rule with two numbers has a landscape for a graph. Mountains, valleys and passes come back with Morse theory. | 0.2, “An address for every point”; again in 3.4 (Morse) and 4.1 (potentials) | `s_06.ts (land)` |
+| ☐ | Animation | From 360 to 400 and back | Why a full turn has 360 parts, and that it could have been otherwise. | 0.2, “Angles” | `s_07.ts (babylon)` |
+| ☐ | Figure | A pendulum and its circle | All of its positions together make a circle. | 0.2, “Angles”; again in 2.4 | `s_07.ts (pendulum)` |
+| ☐ | Figure | The double pendulum and its torus | Both move at the same time: two angles are one point on the torus. | 2.4 and 0.2, “Angles” | `s_07.ts (torus)` |
+| ☐ | Figure | Move the grid | The addresses change and the triangle stays. The question behind the whole book. | 0.2, “Angles” | `s_08.ts (move)` |
+| ☐ | Figure | The walk around a triangle, with a dial | The dial turns along, and it is always one full turn. | 0.2, “Angles”, figure with TriangleWalk | `s_08.ts (around)` |
+| ☐ | Figure | Three angles make half a turn | The corners fly out of the triangle and always fill the same half disk. | 0.2, “Angles”, figure with TriangleWalk | `s_08.ts (inside)` |
+| ☐ | Figure | The corner that folds flat | A quarter turn is missing, and one can see where. | 2.6, figure on angle defect | `s_09.ts (corner)` |
+| ☐ | Figure | The missing angles in two dials | Eight times 90° and twenty times 36° fill the same two dials. | 2.6, Descartes’ theorem | `s_09.ts (eight, twenty)` |
+| ☐ | Animation | The notebook in the Seine | The boat sinks and the theorem survives. | 2.6, history box on Descartes | `s_09.ts (seine)` |
+| ☐ | Animation | From twelve corners to the ball | The corners get finer and the missing angle spreads out, until it is curvature. | 2.6 and 4.8 | `s_10.ts (round)` |
+| ☐ | Figure | The square frame with gold and violet corners | Outside a quarter is missing, inside a quarter is too much, and together it is zero. | 2.6, at the torus; 4.8 | `s_10.ts (frame)` |
+| ☐ | Figure | One point with two addresses | Two people, two starts, two addresses, and one shape. | 0.2, “An address for every point” | `s_11.ts (start)` |
+| ☐ | Animation | One torus, cut in two ways | 28 − 84 + 56 and 112 − 336 + 224: both give 0, and the homology is the same. | 2.6 and 3.5 (the cutting does not matter) | `s_11.ts (cut)` |
+| ☐ | Helper | Glass that hides softly | While glass fades in, the threads behind it fade out just as slowly. For every figure in which a surface appears. | the drawing kit of the book | `kit4.ts (veil)` |
