@@ -303,10 +303,11 @@
 	\(n \mid m\) یک گزاره است، یا درست یا غلط؛ کسرِ \(n/m\) نیست.)
 </p>
 
-<Notation title="هم‌نهشتی">
+<Notation title="هم‌نهشتی" id="def-congruence">
 	<p>
 		می‌نویسیم \(x\equiv y \pmod n\) و می‌خوانیم «\(x\) به پیمانهٔ \(n\) با \(y\) هم‌نهشت است» وقتی \(n\mid (x-y)\). مثلاً
-		\(-1\equiv 2\pmod 3\)، و \(15\equiv 3 \pmod{12}\): ساعت پانزده همان ساعت سه است.
+		\(-1\equiv 2\pmod 3\)، و \(15\equiv 3 \pmod{12}\): ساعت پانزده همان ساعت سه است. این علامت را قبلاً هم
+		<Ref to="prelude/toolkit" hash="congruence">در روزهای هفته</Ref> دیده‌اید.
 	</p>
 </Notation>
 

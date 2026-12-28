@@ -501,6 +501,13 @@
 	now, a clock with twenty-four hours will have moved on by \(40 = 24\cdot1+16\) hours, that is, by \(16\).
 </p>
 
+<p id="congruence">
+	Two numbers that leave the same remainder when we divide them by \(n\) stop at the same place on a clock with \(n\) hours. Carl Friedrich Gauss gave
+	this a sign of its own, an equals sign with a third line. The week is such a clock, with seven days: \(8 \equiv 1 \pmod 7\), read
+	“\(8\) is congruent to \(1\) modulo \(7\)”, because eight days from now it will be the same day of the week as tomorrow. The sign gets
+	its proper definition in <Ref to="foundations/equivalence" hash="def-congruence" />, where numbers like these are made into a new kind of number.
+</p>
+
 <p id="even-and-odd">
 	When the remainder is \(0\), we say that \(n\) <dfn>divides</dfn> \(x\), or that \(x\) is a multiple of \(n\). The multiples of
 	\(2\) are the <dfn>even</dfn> numbers, and they are the numbers of the form \(2k\) with \(k\) whole. The others leave remainder \(1\).

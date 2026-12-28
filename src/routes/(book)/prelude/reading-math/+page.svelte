@@ -540,8 +540,8 @@
 </p>
 \[ \neg\,\forall x\,P(x)\ \equiv\ \exists x\,\neg P(x), \qquad \neg\,\exists x\,P(x)\ \equiv\ \forall x\,\neg P(x). \]
 <p>
-	(The symbol \(\equiv\) here means “says the same thing as”. In <Ref to="foundations/equivalence" /> the same sign will do another job,
-	between numbers.) “Not everyone passed” means “someone did not pass”. “There is no one who passed” means “everyone failed”. When “not”
+	(The symbol \(\equiv\) here means “says the same thing as”. Between numbers the same sign does another job, as in \(8\equiv1\pmod 7\)
+	in <Ref to="prelude/toolkit" hash="congruence" />.) “Not everyone passed” means “someone did not pass”. “There is no one who passed” means “everyone failed”. When “not”
 	passes “and”, “or” or “if … then”, it uses De Morgan’s laws and the rule of the broken promise,
 	\(\neg(P\Rightarrow Q)\equiv P\wedge\neg Q\).
 </p>
