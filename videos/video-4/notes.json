@@ -1,1 +1,51 @@
-[]
+[
+[
+211.57,
+215.97,
+[
+"$(1-t)\\,a+t\\,b$ : a straight-line homotopy."
+],
+"Chapter 2.3"
+],
+[
+393.98,
+400.82,
+[
+"The space of all positions of a double pendulum."
+],
+"Chapter 2.4"
+],
+[
+500.4,
+509.03,
+[
+"The missing angle is called the angle defect."
+],
+"Chapter 2.6"
+],
+[
+547.47,
+553.62,
+[
+"$V-E+F$, the Euler characteristic."
+],
+"Chapter 2.6"
+],
+[
+560.53,
+565.97,
+[
+"The curvature $K$, added up",
+"over the whole sphere."
+],
+"Chapter 4.8"
+],
+[
+602.51,
+605.17,
+[
+"$H_1$, the first homology group of the torus."
+],
+"Chapter 3.4"
+]
+]

@@ -12,7 +12,7 @@ export const addr = (...n: (number | string)[]) => `(${n.map((x, i) => `\\textco
 /** a number with a fixed width, so that nothing beside it moves while it runs */
 export const run = (x: number, d = 1) => { const v = Math.abs(x) < 0.5 * 10 ** -d ? 0 : x; return `${v < 0 ? '{-}' : '\\phantom{-}'}${Math.abs(v).toFixed(d)}`; };
 /** numbers that move: the room for a minus sign opens gently, just before the number gets there, so nothing ever jumps */
-export const liveAddr = (n: number[], d = 1) => `(${n.map((x, i) => { const v = Math.abs(x) < 0.5 * 10 ** -d ? 0 : x, g = clamp(1 - Math.max(0, v) / 0.4); return `\\textcolor{${COL[i]}}{${v < 0 ? '{-}' : g > 0.02 ? `\\hspace{${(0.778 * g * g * (3 - 2 * g)).toFixed(3)}em}` : ''}${Math.abs(v).toFixed(d)}}`; }).join(',\\,')})`;
+export const liveAddr = (n: number[], d = 1) => `(${n.map((x, i) => { const v = Math.abs(x) < 0.5 * 10 ** -d ? 0 : x, g = clamp(1 - Math.max(0, v) / 0.2); return `\\textcolor{${COL[i]}}{${v < 0 ? '{-}' : g > 0.02 ? `\\hspace{${(0.778 * g * g * (3 - 2 * g)).toFixed(3)}em}` : ''}${Math.abs(v).toFixed(d)}}`; }).join(',\\,')})`;
 
 /** the same for numbers that are never negative */
 export const pos1 = (n: number[], d = 1) => `(${n.map((x, i) => `\\textcolor{${COL[i]}}{${x.toFixed(d)}}`).join(',\\,')})`;
@@ -46,6 +46,8 @@ export class Path {
 }
 /** a label that keeps its distance (px) from a point of the world */
 export const by = (s: Stage, it: Item, p: THREE.Vector3, dx = 0, dy = 0) => { const q = s.px(p); it.q.x = q[0] + dx; it.q.y = q[1] + dy; };
+/** points whose colour is black are really gone */
+export const unseen = <T extends { obj: THREE.Points }>(C: T): T => { const m = C.obj.material as THREE.ShaderMaterial, a = 'vec3(.35)*smoothstep'; if (!m.fragmentShader.includes(a)) throw new Error('cloud'); m.fragmentShader = m.fragmentShader.replace(a, 'vec3(.35)*clamp(4.*max(C.r,max(C.g,C.b)),0.,1.)*smoothstep'); return C; };
 export const rnd = (i: number, k = 0) => { const x = Math.sin(i * 127.1 + k * 311.7 + 17.3) * 43758.5453; return x - Math.floor(x); };
 /** a slice of a disk of dark glass, lying in the plane z = 0 of its group: from angle a, opened by b (radians) */
 export class Wedge {

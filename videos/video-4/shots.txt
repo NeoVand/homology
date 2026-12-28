@@ -1,0 +1,36 @@
+dark 0.12 0.42 0.72
+cross 0.3 0.62 0.95
+every 0.7
+descartes 0.22 0.6
+fly 0.6 0.95
+dims 0.9
+tiles 0.1 0.4 0.66
+cloud 0.4 0.93
+add 0.55 0.96
+mix 0.35 0.93
+morph 0.3 0.45 0.62
+circle 0.42 0.72 0.95
+sphere 0.6 0.96
+cones 0.52 0.74 0.95
+square 0.6 0.95
+train 0.42 0.95
+land 0.5 0.95
+mountain 0.6
+turn 0.96
+babylon 0.4 0.8
+pendulum 0.6 0.95
+torus 0.2 0.5 0.76
+move 0.15 0.42 0.7
+around 0.42 0.62 0.86
+inside 0.45 0.75 0.95
+corner 0.42 0.68 0.96
+eight 0.96
+twenty 0.4 0.96
+seine 0.28 0.62 0.96
+two 0.95
+round 0.12 0.4 0.95
+frame 0.95
+start 0.4 0.55 0.95
+cut 0.4 0.95
+book 0.9
+far 0.37 0.8

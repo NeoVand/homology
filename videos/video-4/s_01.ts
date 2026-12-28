@@ -2,7 +2,7 @@
 import { THREE, type Shot, words, seg, win, lerp, key, clamp, TAU } from '../v1/eng';
 import { cornerMark } from '../v1/ergo';
 import { Cloud } from '../v1/kit';
-import { V, line, straight, pebble, Thread, toned, liveAddr, by, rnd } from './kit4';
+import { V, unseen, line, straight, pebble, Thread, toned, liveAddr, by, rnd } from './kit4';
 import { polyhedron } from './poly';
 import { color } from '$lib/three/materials';
 const w = words('open');
@@ -17,12 +17,12 @@ export const shots: Record<string, Shot> = {
 		a: 0, b: words('plane')('so we choose a point') - 0.4,
 		make(s) {
 			const le = w('a little to the left'), to = w('to the left of what'), tr = w("that's the trouble"), st = w('an address has to start'), ag = w("once we've agreed on a start"), sh = w('and whole shapes'), end = w("and at the end we'll find"), be = w('that was there before'), go = w('one of them is gold');
-			const G = new THREE.Group(); s.add(G); const C = new Cloud(N, 0.075), { P } = onSolid(), A = Array.from({ length: N }, (_, i) => wide(i)), v = V(), g = pebble(V(), 'gold', 0.07, 8); paint(C); G.add(C.obj, g); cornerMark(s, 1.2);
+			const G = new THREE.Group(); s.add(G); const C = unseen(new Cloud(N, 0.075)), { P } = onSolid(), A = Array.from({ length: N }, (_, i) => wide(i)), v = V(), g = pebble(V(), 'gold', 0.07, 8); paint(C); G.add(C.obj, g); cornerMark(s, 1.2); const size = Float32Array.from(C.s);
 			// a thin ring that searches: a little to the left, and then it does not know
 			const R = new Thread(90, { width: 1.5, halo: 11, waves: 2 }); s.add(R.mesh); toned(R, 'teal');
 			const X = [line(G, straight(V(-2.7), V(2.7)), 'gold', { width: 1.3, halo: 10 }), line(G, straight(V(0, -2.35), V(0, 2.35)), 'teal', { width: 1.3, halo: 10 }), line(G, straight(V(0, 0, -2.7), V(0, 0, 2.7)), 'violet', { width: 1.3, halo: 10 })], pos = V(), lab = s.live(() => liveAddr([pos.x, pos.y, pos.z]), { x: 0, y: 0, s: 62, in: ag + 1.3, out: [end + 0.3, 0.8] });
-			s.on((t) => { const m = (i: number) => seg(t, ag - 0.4 + 1.1 * rnd(i, 12), ag + 2.1 + 1.1 * rnd(i, 12)); s.orbit(-5 + 0.5 * t, 6, 14, [0, 0, 0]); G.rotation.y = 0.55 * seg(t, ag, ag + 3) + 0.055 * Math.max(0, t - ag); const f = seg(t, 0, 1.2); for (let i = 0; i < N; i++) { v.copy(A[i]); if (i) { v.x += 0.1 * Math.sin(0.35 * t + 6 * rnd(i, 13)); v.y += 0.08 * Math.sin(0.3 * t + 6 * rnd(i, 14)); } v.lerp(P[i], m(i)); C.p[3 * i] = v.x; C.p[3 * i + 1] = v.y; C.p[3 * i + 2] = v.z; if (!i) { g.position.copy(v); } } C.done(); C.k = f; g.fade(seg(t, go - 0.2, go + 0.5));
-				const ax = seg(t, st, st + 1.2) * (1 - seg(t, end + 0.2, end + 1.4)); X.forEach((L, i) => L.at(t, seg(t, st + 0.15 * i, st + 1.4 + 0.15 * i), 0.9 * ax)); pos.copy(g.position).applyAxisAngle(V(0, 1, 0), 0); by(s, lab, G.localToWorld(g.position.clone()), 0, -66); void sh; void be; void tr;
+			s.on((t) => { const m = (i: number) => seg(t, ag - 0.4 + 1.1 * rnd(i, 12), ag + 2.1 + 1.1 * rnd(i, 12)); s.orbit(-5 + 0.5 * t, 6, 14, [0, 0, 0]); G.rotation.y = 0.55 * seg(t, ag, ag + 3) + 0.055 * Math.max(0, t - ag); const f = seg(t, 0, 1.2); for (let i = 0; i < N; i++) { v.copy(A[i]); if (i) { v.x += 0.1 * Math.sin(0.35 * t + 6 * rnd(i, 13)); v.y += 0.08 * Math.sin(0.3 * t + 6 * rnd(i, 14)); } v.lerp(P[i], m(i)); C.p[3 * i] = v.x; C.p[3 * i + 1] = v.y; C.p[3 * i + 2] = v.z; if (!i) { g.position.copy(v); } } if (t < 14) { /* the stars step back a little where the knot ties itself */ const near = win(t, 0, 10.5, 0.01, 3); for (let i = 1; i < N; i++) { const z = 14 / (14 - C.p[3 * i + 2]), X = C.p[3 * i] * z - 3.92, Y = C.p[3 * i + 1] * z + 1.5, q = clamp(1.6 - Math.hypot(X, Y)) * near; C.s[i] = size[i] * (1 - 0.9 * q); } } C.done(); C.k = f; g.fade(seg(t, go - 0.2, go + 0.5));
+				const ax = seg(t, st, st + 1.2) * (1 - seg(t, end + 0.2, end + 1.4)); X.forEach((L, i) => L.at(t, seg(t, st + 0.15 * i, st + 1.4 + 0.15 * i), 0.9 * ax)); pos.copy(g.position).applyAxisAngle(V(0, 1, 0), 0); by(s, lab, G.localToWorld(g.position.clone()), 215, -34); void sh; void be; void tr;
 				const cx = lerp(2.6, 1.95, seg(t, le, le + 1.2)) + 0.12 * Math.sin(1.3 * t) * (1 - win(t, to - 0.3, to + 1.4)), cy = 1.05 + 0.1 * Math.sin(1.7 * t); R.lay((x, o) => o.set(cx + 0.26 * Math.cos(x * TAU), cy + 0.26 * Math.sin(x * TAU), 1.4)); R.at(t, 1, win(t, le - 0.7, tr + 0.2, 0.7, 0.7)); });
 		}
 	}
