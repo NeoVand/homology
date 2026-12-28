@@ -12,14 +12,17 @@ const COL = [GO, TE, VI];
 /** an address, each number in the colour of its direction: gold across, teal up, violet for the height */
 export const addr = (...n: (number | string)[]) => `(${n.map((x, i) => `\\textcolor{${COL[i]}}{${x}}`).join(',\\,')})`;
 /** a number with a fixed width, so that nothing beside it moves while it runs */
-export const run = (x: number, d = 1) => { const v = Math.abs(x) < 0.5 * 10 ** -d ? 0 : x; return `${v < 0 ? '{-}' : '\\phantom{-}'}${Math.abs(v).toFixed(d)}`; };
-/** numbers that move: the room for a minus sign opens gently, just before the number gets there, so nothing ever jumps */
-export const liveAddr = (n: number[], d = 1) => `(${n.map((x, i) => { const v = Math.abs(x) < 0.5 * 10 ** -d ? 0 : x, g = clamp(1 - Math.max(0, v) / 0.2); return `\\textcolor{${COL[i]}}{${v < 0 ? '{-}' : g > 0.02 ? `\\hspace{${(0.778 * g * g * (3 - 2 * g)).toFixed(3)}em}` : ''}${Math.abs(v).toFixed(d)}}`; }).join(',\\,')})`;
+/** a number that moves through zero: its minus sign and the room for it come together, so nothing jumps and no room ever stands empty; `w` is how close to zero that happens, `keep` leaves the rest of the room behind the number, so a row keeps its width */
+export const signed = (x: number, d = 1, w = 0.6 * 10 ** -d, keep = false) => { const g = clamp((w - x) / (2 * w)), k = g * g * (3 - 2 * g), n = Math.abs(x).toFixed(d), r = keep && k < 0.999 ? `\\hspace{${(0.778 * (1 - k)).toFixed(3)}em}` : ''; return `${k > 0.999 ? '{-}' : k < 0.001 ? '' : `\\mathrlap{\\htmlStyle{display:inline-block;transform-origin:left;transform:scaleX(${k.toFixed(3)});opacity:${Math.min(1, 1.6 * k).toFixed(3)}}{{-}}}\\hspace{${(0.778 * k).toFixed(3)}em}`}${n}${r}`; };
+/** an address that moves */
+export const liveAddr = (n: number[], d = 1) => `(${n.map((x, i) => `\\textcolor{${COL[i]}}{${signed(x, d)}}`).join(',\\,')})`;
 
 /** the same for numbers that are never negative */
 export const pos1 = (n: number[], d = 1) => `(${n.map((x, i) => `\\textcolor{${COL[i]}}{${x.toFixed(d)}}`).join(',\\,')})`;
 
 /** a sheet lying on the floor: the line of numbers from video 2, the same line once more and turned upright, and a fine grid. x runs to the right, y away from us, h up */
+/** moves a layer d units towards the eye (or, with a minus, away from it) and makes it smaller by just as much: nothing in the picture changes its place, only who covers whom. G hangs in a parent whose place is already known */
+export const toEye = (s: Stage, G: THREE.Object3D, d: number) => { const p = G.parent!; p.updateWorldMatrix(true, false); const c = p.worldToLocal(s.cam.position.clone()), k = 1 - d / c.length(); G.scale.setScalar(k); G.position.copy(c).multiplyScalar(1 - k); };
 export class Board {
 	g = new THREE.Group(); g2 = new THREE.Group(); st: [Map<number, ReturnType<typeof stone>>, Map<number, ReturnType<typeof stone>>] = [new Map(), new Map()]; nm: [Map<number, Item>, Map<number, Item>] = [new Map(), new Map()]; ax: Thread[] = []; grid: { T: Thread; d: number }[] = [];
 	constructor(public s: Stage, public q: { X: [number, number]; Y: [number, number]; u: number; r?: number; size?: number; names?: boolean; stones?: boolean; end?: number; /** other words for the numbers, axis 0 or 1 */ label?: (n: number, axis: number) => string; /** the names of the second line stand to its left */ left?: boolean }) {
@@ -31,11 +34,14 @@ export class Board {
 		this.ax = [mk(straight(V((X[0] - e) * u), V((X[1] + e) * u)), 1.7, 11, this.g, 0.8, null), mk(straight(V((Y[0] - e) * u), V((Y[1] + e) * u)), 1.7, 11, this.g2, 0.8, null)];
 		if (q.stones !== false) [X, Y].forEach((R, i) => { for (let n = R[0]; n <= R[1]; n++) { if (i && !n) continue; const b = stone(r, n < 0 ? { hue: 0.3 } : n === 0 ? { hue: 0.16 } : { hue: 0.02 }); b.position.set(n * u, 0, 0); (i ? this.g2 : this.g).add(b); this.st[i].set(n, b); if (q.names !== false && (n || !i)) this.nm[i].set(n, s.tex(q.label?.(n, i) ?? `${n}`, { x: 0, y: 0, s: q.size ?? 40, c: n < 0 ? VI : 'var(--ink)' })); } });
 	}
+	/** a layer in front of the sheet. It is the same sheet, only drawn smaller towards the eye: what lies on it stands exactly over its crossing, to the pixel, and nothing of the sheet can cover it */
+	front(d = 0.22) { const G = new THREE.Group(); this.g.add(G); this.fr.push({ G, d }); return G; }
+	private fr: { G: THREE.Group; d: number }[] = [];
 	P(x: number, y: number, h = 0) { const u = this.q.u; return V(x * u, h * u, -y * u); }
 	/** call after the camera has been placed. turn: 0 = the second line lies on the first, 1 = it stands upright */
-	place(t: number, f: { k?: number; one?: number; two?: number; turn?: number; lift?: number; shift?: number; grid?: number; named?: number; named2?: number; lit?: (n: number, axis: number) => number; shown?: (n: number, axis: number) => number } = {}) {
-		const k = f.k ?? 1, one = (f.one ?? 1) * k, two = (f.two ?? 1) * k, u = this.q.u, r = this.q.r ?? 0.105 * u; this.g2.rotation.y = ((f.turn ?? 1) * Math.PI) / 2; this.g2.position.set(0, f.lift ?? 0, -(f.shift ?? 0) * u); this.g.updateMatrixWorld(true); this.ax[0].at(t, 1, 0.75 * one); this.ax[1].at(t, 1, 0.75 * two); const G = f.grid ?? 1; for (const { T, d } of this.grid) T.at(t, 1, 0.5 * k * clamp(G * 1.6 - 0.1 * d));
-		this.st.forEach((M, i) => M.forEach((b, n) => b.set((i ? two : one) * (f.shown?.(n, i) ?? 1), f.lit?.(n, i) ?? 0)));
+	place(t: number, f: { k?: number; one?: number; two?: number; turn?: number; lift?: number; shift?: number; grid?: number; named?: number; named2?: number; lit?: (n: number, axis: number) => number; shown?: (n: number, axis: number) => number; /** a stone that is not shown gets small instead of dark */ sink?: boolean } = {}) {
+		const k = f.k ?? 1, one = (f.one ?? 1) * k, two = (f.two ?? 1) * k, u = this.q.u, r = this.q.r ?? 0.105 * u; this.g2.rotation.y = ((f.turn ?? 1) * Math.PI) / 2; this.g2.position.set(0, f.lift ?? 0, -(f.shift ?? 0) * u); for (const { G, d } of this.fr) toEye(this.s, G, d); this.g.updateMatrixWorld(true); this.ax[0].at(t, 1, 0.75 * one); this.ax[1].at(t, 1, 0.75 * two); const G = f.grid ?? 1; for (const { T, d } of this.grid) T.at(t, 1, 0.5 * k * clamp(G * 1.6 - 0.1 * d));
+		this.st.forEach((M, i) => M.forEach((b, n) => { const z = f.shown?.(n, i) ?? 1; if (f.sink) b.scale.setScalar(Math.max(z, 1e-3)); b.set((i ? two : one) * (f.sink ? clamp(4 * z) : z), f.lit?.(n, i) ?? 0); }));
 		this.nm.forEach((M, i) => M.forEach((it, n) => { const g = i ? this.g2 : this.g, q = this.q.size ?? 40, W = g.localToWorld(V(n * u, 0, 0)), c = this.s.px(W), lo = this.g.worldToLocal(W.clone()), d = this.s.px(this.g.localToWorld(lo.clone().add(V(0, 0, 0.4 * u)))), R = Math.hypot(...(this.s.px(this.g.localToWorld(lo.clone().add(V(r, 0, 0)))).map((x, k) => x - c[k]) as [number, number])), y = 0.42 * R + 0.50 * q, w = (n < 0 ? 0.64 : 0.25) * q; it.q.y = c[1] + y; it.q.x = c[0] + ((d[0] - c[0]) * y) / Math.max(1, d[1] - c[1]) - 0.62 * R - 0.13 * q - w; if (i && this.q.left) { it.q.y = c[1]; it.q.x = c[0] - R - 0.42 * q - it.el.offsetWidth / 2; } it.o = (i ? two : one) * (i ? (f.named2 ?? f.named ?? 1) : (f.named ?? 1)) * (f.shown?.(n, i) ?? 1); }));
 	}
 }
