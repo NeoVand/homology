@@ -21,7 +21,7 @@ export const shots: Record<string, Shot> = {
 		async make(s) {
 			const fr = w('the friend who wrote'), an = w('and he put the answer'), ev = w('it was every number'); await who(s, 'gauss', { x: 560, y: 455, w: 620, in: [s.a + 0.3, 1.4], size: 60 });
 			const n = 40, B = new Bars(n, 0.108, 0.14, null, 0.02); s.add(B.m); s.tex('1+2+3+\\cdots+100', { x: 1390, y: 850, s: 78, in: ev - 0.1 }); void fr; void an;
-			s.on((t) => { s.orbit(-7 + 0.25 * (t - s.a), 7, 14); for (let i = 0; i < n; i++) { const g = seg(t, s.a + 1.6 + 0.09 * i, s.a + 2.3 + 0.09 * i), h = 0.07 * (i + 1), dv = ((((t - s.a) * 7 - 24) % 60) + 60) % 60 - i, wv = t > s.a + 5.5 ? Math.exp((-dv * dv) / 10) : 0; B.set(i, 0.32 + 0.108 * i, -1.15, -1.15 + h * g, g, 0.5 * wv); } });
+			s.on((t) => { s.orbit(-7 + 0.25 * (t - s.a), 7, 14); for (let i = 0; i < n; i++) { const g = seg(t, s.a + 1.6 + 0.09 * i, s.a + 2.3 + 0.09 * i), h = 0.07 * (i + 1), dv = ((Math.max(0, t - s.a - 5.3) * 7) % 62) - 11 - i, /* the light comes in from outside and leaves again on the other side */ wv = Math.exp((-dv * dv) / 10); B.set(i, 0.32 + 0.108 * i, -1.15, -1.15 + h * g, g, 0.5 * wv); } });
 		}
 	},
 	// 26 · a hundred columns, a hundred and one high
@@ -40,7 +40,7 @@ export const shots: Record<string, Shot> = {
 		make(s) {
 			const gr = w("it's a greek s"), lo = w('below it'), hi = w('above it'), nx = w('and next to it'), n = 100, u = 0.084, A = new Bars(n, u, 0.12, null, 0.02); s.add(A.m);
 			s.tex('\\mathop{\\p{s}{\\displaystyle\\sum}}\\limits_{\\p{b}{k=1}}^{\\p{c}{100}}\\p{d}{k}\\p{e}{{}=5050}', { x: 960, y: 400, s: 160, in: gr - 0.4, parts: { s: { in: gr - 0.4 }, b: { in: lo + 0.2, c: 'var(--gold)' }, c: { in: hi + 0.2, c: 'var(--gold)' }, d: { in: nx + 0.2 }, e: { in: w("what we're adding", true) + 0.3 } } });
-			s.on((t) => { s.orbit(0, 8, 14.4); const run = key(t, [[lo + 0.6, 0], [hi + 0.3, 24], [hi + 1.4, 100]]); for (let i = 0; i < n; i++) { const a = seg(t, s.a + 0.006 * i, s.a + 0.7 + 0.006 * i), on = clamp(run - i), tip = clamp(1 - Math.abs(run - i - 0.5) / 2.5) * (run > 0 && run < 100 ? 1 : 0); A.set(i, (i - 49.5) * u, -2.3, -2.3 + 0.0165 * (i + 1) * a, a * (0.35 + 0.65 * Math.max(on, 1 - seg(t, lo - 0.3, lo + 0.4))), 0.25 * on + 0.75 * tip); } });
+			s.on((t) => { s.orbit(0, 8, 14.4); const run = key(t, [[lo + 0.6, 0], [hi + 0.3, 24], [hi + 1.4, 100]]); for (let i = 0; i < n; i++) { const a = seg(t, s.a + 0.006 * i, s.a + 0.7 + 0.006 * i), on = clamp(run - i), tip = clamp(1 - Math.abs(run - i - 0.5) / 2.5) * clamp(run / 3) * clamp((100 - run) / 6); A.set(i, (i - 49.5) * u, -2.3, -2.3 + 0.0165 * (i + 1) * a, a * (0.35 + 0.65 * Math.max(on, 1 - seg(t, lo - 0.3, lo + 0.4))), 0.25 * on + 0.75 * tip); } });
 		}
 	}
 };

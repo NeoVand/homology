@@ -6,7 +6,7 @@ import { V, week, Beads, line, pin } from './kit3';
 const w = words('open'), wr = words('ring');
 export const HUGE = '1\\,267\\,650\\,600\\,228\\,229\\,401\\,496\\,703\\,205\\,376';
 /** a road of days that runs to the horizon, each day a bead; `go` moves it towards us */
-export function road(g: THREE.Object3D, n = 420) { const B = new Beads(n, 0.055, 'gold', 'blue').add(g), v = V(); return (go: number, k: number, gold: (z: number) => number = () => 0) => { const f = ((go % 1) + 1) % 1; for (let i = 0; i < n; i++) { const d = i - f, z = 5.6 - 0.34 * d; v.set(0.9 * Math.sin(0.09 * (d + Math.floor(go) + f)) * Math.min(1, i / 40), -1.3, z); B.set(i, v, k * clamp(d / 2.5) * clamp((n - i) / 120) , gold(d)); } }; }
+export function road(g: THREE.Object3D, n = 420) { const B = new Beads(n, 0.055, 'gold', 'blue').add(g), v = V(); return (go: number, k: number, gold: (z: number) => number = () => 0) => { const f = ((go % 1) + 1) % 1; for (let i = 0; i < n; i++) { const d = i - f, z = 5.6 - 0.34 * d; v.set(0.9 * Math.sin(0.09 * (d + Math.floor(go) + f)) * clamp((d + 1) / 40), -1.3, z); B.set(i, v, k * clamp(d / 2.5) * clamp((n - 1 - d) / 120) , gold(d)); } }; }
 export const shots: Record<string, Shot> = {
 	// 1 · the week as a ring, and a hundred days
 	days: {
