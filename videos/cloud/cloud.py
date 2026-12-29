@@ -77,6 +77,10 @@ if __name__=='__main__':
         for i in range(0,len(b),C): call('PUT',f'/bundle/{B}/{i//C}',data=b[i:i+C])
         J=[{'name':f'mux-{m}','cmd':f"cd series; python3 -c \"open('l.txt','w').write(''.join(f'file $RUN/{m}-{{k}}.mp4\\\\nduration {{({NF}*k//{N}-{NF}*(k-1)//{N})/60:.9f}}\\\\n' for k in range(1,{N}+1)))\"; ffmpeg -v error -y -f concat -safe 0 -i l.txt -i {EP}/film.m4a -map 0:v -map 1:a -c copy -movflags +faststart -t {Q['end']} {o} && ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration:format=duration,size -of csv=p=0 {o}",'out':[f'series/{o}']} for m,o in (('full',OUT+'-4k.mp4'),('mid',OUT+'-1080p.mp4'))]
         r=call('POST','/run',json={'bundle':B,'run':st['run'],'size':'small','jobs':J}).json(); st['calls'].update({n:i for n,i in r['calls']}); save(); wait([j['name'] for j in J]); print('FILM READY')
+    elif c=='small':    # small MEGABYTES : a 1080p copy that stays below this size, made in two passes on a machine of its own
+        k=int(float(sys.argv[2])*8e6/Q['end']-330e3); o=OUT+'-small.mp4'; x=f"-c:v libx264 -preset medium -b:v {k} -maxrate {3*k} -bufsize {6*k} -x264-params aq-mode=3 -pix_fmt yuv420p"
+        J=[{'name':'small','cmd':f"cd series; ffmpeg -v error -y -i $RUN/{OUT}-1080p.mp4 {x} -pass 1 -an -f null /dev/null && ffmpeg -v error -y -i $RUN/{OUT}-1080p.mp4 {x} -pass 2 -c:a copy -movflags +faststart {o} && ls -la {o}",'out':[f'series/{o}']}]
+        r=call('POST','/run',json={'bundle':st['bundle'],'run':st['run'],'size':'small','jobs':J}).json(); st['calls'].update({n:i for n,i in r['calls']}); save(); wait(['small']); get(o,sys.argv[3])
     elif c=='fetch': get(sys.argv[2],sys.argv[3])
     elif c=='get':
         m=sys.argv[2]; os.makedirs(EP+'/cl',exist_ok=True)

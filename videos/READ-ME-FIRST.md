@@ -61,7 +61,7 @@ The rest of the style (night, glass, thin threads of light, formulas set whole, 
 | Video | State |
 | --- | --- |
 | 1–4 | finished and accepted |
-| 5 distance, “How far is it for a bird?” | second version (16:38) liked in its second half; **third version (20:16) in work**: the taxi meter is gone, a clear reason why seven stays seven, the detailed city and taxi used much more, a short part on what a distance is (Euclidean, Manhattan, the king's, three rules, metric), the shadow of the cloud of points |
+| 5 distance, “How far is it for a bird?” | **third version, 20:16, handed over in 4K** (tag `video5-20min`), waits for the user's verdict. New against the second one: no taxi meter, a clear reason why seven stays seven, city and taxi used much more, what a distance is (Euclidean, Manhattan, the king's, three rules, metric), the shadow of the cloud. Its new ideas are in chapter 0.5, both languages |
 | 1.1 “How to use this course” | 4:56, the user is uploading it; new thumbnail in the common layout |
 | 6 the circle, “How often did you go around?” | 11:28, checked in 4K down to the enlargements, handed over; waits for the user's verdict |
 

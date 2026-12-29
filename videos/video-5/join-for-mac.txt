@@ -1,17 +1,17 @@
 /bin/bash <<'END'
 cd ~/Downloads || exit
-out=video5-clean-17min-4k.mp4; files=()
-list=$(/usr/bin/find . -maxdepth 2 -type f \( -size 389013091c -o -size 389013090c \) -exec /sbin/md5 -r {} +)
-for p in 1:91e37f00b6bfef7e4e479baecb23e6fa 2:d8f4f41600b30f93d66caa525fb95a50 3:6d3b9c1ef34b6c0864b6d8fcdc79552f; do
+out=video5-20min-4k.mp4; files=()
+list=$(/usr/bin/find . -maxdepth 2 -type f \( -size 332489453c -o -size 332489452c \) -exec /sbin/md5 -r {} +)
+for p in 1:73771bbc385f50013c60c87421bfad9e 2:1166e855a5b42b00a59981fc46f3a4b0 3:d21d244999d8d3c76f7a1e29f341d5bc 4:ff308592709c1f46c80ec3c79531cf64 5:7cae68a2f53425b6f2bd46e346147140; do
   f=$(echo "$list" | /usr/bin/grep "^${p#*:}" | /usr/bin/head -1 | /usr/bin/cut -c34-)
   if [ -n "$f" ]; then echo "part ${p%%:*}: found, $f"; files+=("$f")
-  else echo "part ${p%%:*}: MISSING, please download video5-clean-17min-4k.part-${p%%:*}"; fi
+  else echo "part ${p%%:*}: MISSING, please download video5-20min-4k.part-${p%%:*}"; fi
 done
 /bin/rm -f "$out"
-if [ ${#files[@]} -eq 3 ]; then
+if [ ${#files[@]} -eq 5 ]; then
   /bin/cat "${files[@]}" > "$out"
-  if [ "$(/sbin/md5 -q "$out")" = b3494f766f1f3cbb7ace7e7a3b2a404e ]; then echo "COMPLETE: $out"; else echo "NOT COMPLETE, is the disk full?"; fi
+  if [ "$(/sbin/md5 -q "$out")" = 9421981989a0f1a5ad0253e1fd05b615 ]; then echo "COMPLETE: $out"; else echo "NOT COMPLETE, is the disk full?"; fi
 else
-  echo "Nothing joined yet. Your parts and their sizes:"; /usr/bin/wc -c video5-clean-17min*part-*
+  echo "Nothing joined yet. Your parts and their sizes:"; /usr/bin/wc -c video5-20min*part-*
 fi
 END

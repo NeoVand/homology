@@ -219,9 +219,3 @@ The film and chapter 0.6 follow the same chain. The files are in `video-6/`.
 | ☑ | Animation | The crystal with its whole number | The number that no dirt can change. | 5.3, figure 5.3.8, from video 1; 4.8, figure 4.8.13 | `s_08.ts`, `crystal.ts` |
 | ☐ | Scenery | The pond of the film, with cobbles, people, bench and lantern | It is far too heavy for a page. | figure 0.6.5 has a light pond of its own, for night and day, with the boat of the film | `pond.ts`, `folk.ts` |
 | ☐ | Idea | Tea or coffee? | The first stone of the next video. | belongs in 0.7; look at it again when video 7 is finished | `s_09.ts`, `cups.ts` |
-
-## Video 5, third version
-
-- **Why seven stays seven** (`s_04a.ts`, `s_04.ts`, `s_04b.ts`): the taxi only knows across and up. Chapter 0.5.
-- **What a distance is** (`s_04c.ts` to `s_04f.ts`, `chess.ts`): bird, taxi and king between the same two places (5, 7, 4), everything that is five away (circle, square on its corner, flat square), the three rules, one-way streets. Short in 0.5, in full in 2.1.
-- **What a shadow leaves out** (`s_09b.ts`, `shadow.json`): the cloud of 72 portraits turns, the distance in the shadow changes, the real one stays 5.004. Chapter 0.5, after the portraits.
