@@ -100,8 +100,8 @@
 <Ahead>
 	<p>
 		Every chapter is written in this language, and three phrases will be used again and again. The
-		<strong>contrapositive</strong> is how all of algebraic topology tells shapes apart: “if two shapes were the same, their holes
-		would match; their holes do not match; so the shapes are different” (<Ref to="homology/invariance" />). The
+		<strong>contrapositive</strong> is how all of algebraic topology tells shapes apart: “if two shapes were the same, their numbers
+		would match; the numbers do not match; so the shapes are different” (<Ref to="homology/invariance" />). The
 		<strong>well-defined</strong> check is the safety test we run whenever we declare different things to be the same (<Ref
 			to="foundations/equivalence"
 		/>). And the reflex <strong>subscripts push forward, superscripts pull back</strong> is the difference between homology
@@ -429,10 +429,12 @@
 <KeyIdea>
 	<p>
 		<strong>The contrapositive is how <Term t="invariant">invariants</Term> work.</strong> Much of this book proves theorems of the shape “if two spaces are the
-		same shape, then they have the same number of holes (of each dimension)”. Its contrapositive is the useful part: “if two spaces
-		have different numbers of holes, then they are not the same shape”. That is how we will prove, beyond doubt, that a sphere is not
-		a doughnut. But beware the converse, “same holes ⇒ same shape”, which is false: a single point and a solid disk are both in one
-		piece and have no holes, yet a point is not a disk.
+		same shape, then a certain number comes out the same for both”. One such number you know already, <Ref
+			to="prelude/shape-of-a-question"
+			hash="eulers-clue">Euler’s count</Ref
+		> \(V-E+F\). The contrapositive is the useful part: “if the number comes out differently, then the two spaces are not the same
+		shape”. For the sphere it is \(2\) and for the torus \(0\), so no stretching will ever turn a sphere into a torus. But beware the converse, “same
+		number ⇒ same shape”, which is false: a single point and a solid disk both give \(1\), yet a point is not a disk.
 	</p>
 </KeyIdea>
 
@@ -949,8 +951,8 @@
 </Figure>
 
 <p>
-	Read in words, the formula says: <em>the holes of a shape are its cycles (pieces with no loose ends), where two cycles count as
-	the same if they differ by a boundary, and a cycle that is itself a boundary counts as no hole at all.</em> If you can say that
+	Read in words, the formula says: <em>the homology of a shape is made of its cycles (pieces with no loose ends), where two cycles count as
+	the same if they differ by a boundary, and a cycle that is itself a boundary counts as nothing at all.</em> If you can say that
 	sentence but could not yet explain it to a friend, you are where you should be. Every word in it will be given an exact meaning, a
 	picture, and a set of examples you can play with. By the end of Part III, \(H_n(X) = \ker\partial_n/\im\partial_{n+1}\) will read as
 	naturally as \(2+2=4\).
