@@ -33,7 +33,7 @@ export const shots: Record<string, Shot> = {
 				for (const T of [Ta, Tl]) T.done(); R.done();
 				const h = side / 2, sr = seg(t, ro - 0.1, ro + 0.8), st = seg(t, di - 0.1, di + 1.1); F.set([V(-h, Y0 - h, 0.03), V(h, Y0 - h, 0.03), V(h, Y0 + h, 0.03), V(-h, Y0 + h, 0.03)]); F.at(t, 1.1 * sr * gone);
 				/* the lower side of the square is the distance: it leaves the square and stretches from one to the other */ const x1 = lerp(h, X - 14 * S - 0.27, st), y1 = lerp(Y0 - h, Y0, st); K.lay(straight(V(-x1, y1, 0.05), V(x1, y1, 0.05))); K.at(t, seg(t, ro + 0.5, ro + 1.3), 1.25 * seg(t, ro + 0.5, ro + 0.7)); K.mesh.renderOrder = 6;
-				by(s, l59, V(0, lerp(Y0 - h, Y0, st), 0), 0, lerp(46, -48, st)); [-X, X].forEach((x, i) => { by(s, names[i], V(x, Y0 - 14 * S, 0), 0, 52); by(s, dates[i], V(x, Y0 - 14 * S, 0), 0, 98); });
+				by(s, l59, V(0, lerp(Y0 - h, Y0, st), 0), 0, lerp(46, 50, st)); [-X, X].forEach((x, i) => { by(s, names[i], V(x, Y0 - 14 * S, 0), 0, 52); by(s, dates[i], V(x, Y0 - 14 * S, 0), 0, 98); });
 			});
 		}
 	},

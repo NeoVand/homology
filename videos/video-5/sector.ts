@@ -27,7 +27,7 @@ export class Sector {
 			 float hA=ar*HALO(dA,Wa,hw*1.25), h0=on*HALO(d0,Ws,hw), h1=on*HALO(d1,Ws,hw), ha=1.-(1.-.42*hA)*(1.-.34*h0)*(1.-.34*h1);
 			 float hot=max(kA*exp(-rr*rr/(.55*Wa*Wa)),kS*exp(-pow(min(k0,k1),2.)/(.55*Ws*Ws)));
 			 vec3 L=mix(col,vec3(1.,.97,.95),clamp((.42+.16*w)*hot,0.,.92))*core*.94+col*ha*(1.-.55*core)*(.75+.4*w); L*=Q*step(1e-3,sp);
-			 /* the glass inside */ float ins=isin*step(r,R), dg=min(-rr,full>.5?1e3:min(l0>0.?s0:1e3,l1>0.?s1:1e3)); float rim=exp(-max(dg,0.)/46.), G=ins*f*step(1e-3,sp); vec3 g=col*col*(.26+.06*sin(3.*u+2.4*r/R-t*.5))+col*(.03+.20*rim); float ga=G*(.40+.22*rim);
+			 /* the glass inside */ float ins=isin*step(r,R), dg=min(-rr,full>.5?1e3:min(k0,k1)); float rim=exp(-max(dg,0.)/46.), G=ins*f*step(1e-3,sp); vec3 g=col*col*(.26+.06*sin(3.*u+2.4*r/R-t*.5))+col*(.03+.20*rim); float ga=G*(.40+.22*rim);
 			 /* the circle itself, wherever the slice is not */ float cR=rk*rg*band(abs(rr),Wr,e)*(1.-(sp>1e-3?(full>.5?1.:cutA)*ar:0.))*(1.-kS), hR=rk*rg*HALO(abs(rr),Wr,11.)*(1.-(sp>1e-3?isin*ar:0.)); vec3 B=mix(rc,vec3(1.,.97,.92),(.30+.15*w)*exp(-rr*rr/(.55*Wr*Wr)))*cR*.94*Q+rc*hR*(1.-.55*cR)*.26*Q;
 			 vec3 c=g*ga+L+B; float al=ga; gl_FragColor=vec4(c,al)*k; }` }));
 		this.m.renderOrder = o.order ?? 4; this.m.frustumCulled = false;

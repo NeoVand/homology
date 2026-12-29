@@ -28,7 +28,7 @@ export const shots: Record<string, Shot> = {
 				D.lay(straight(P(1, 2), P(...q))); D.at(t, 1, 1.1 * seg(t, ho + 0.35, ho + 0.5)); C.at(t, turn(t), 1.25 * seg(t, ho + 1.9, ho + 2.1));
 				/* there and back: a light walks along the long side when we start at the other end */ const x = key(t, [[ot, 1], [ot + 1.6, 0], [far - 0.2, 0], [far + 1.6, 1]]), vis = seg(t, ot - 0.4, ot) * (1 - seg(t, far + 1.7, far + 2.1)); go.position.copy(P(1 + 3 * x, 2 + 4 * x)); go.fade(vis); go.scale.setScalar(Math.max(1e-3, vis));
 				for (let i = 0; i < D2; i++) { const k = seg(t, ev - 0.1 + 0.05 * i, ev + 0.6 + 0.05 * i), g = A0 + (TAU * i) / D2; sp[i].at(t, k, 0.55 * k * (0.6 + 0.4 * Math.sin(1.6 * t - 0.45 * i))); eq.set(i, P(1 + 2 * Math.cos(g), 2 + 2 * Math.sin(g)), k, 0, 1 + 0.2 * Math.sin(1.6 * t - 0.45 * i)); }
-				B.g.updateMatrixWorld(true); const at = (x: number, y: number) => B.g.localToWorld(P(x, y)); by(s, n1, at(1, 2), -64, 42); by(s, n2, at(4, 6), 66, -46); by(s, l3, at(2.5, 2), 0, 42); by(s, l4, at(4, 4.5), 42, 0); by(s, l5, at(1.62, 3.5), 0, 0); const g = Math.atan2(q[1] - 2, q[0] - 1), m = [1 + (q[0] - 1) / 2, 2 + (q[1] - 2) / 2]; by(s, dl, at(m[0], m[1]), -44 * Math.sin(g), -44 * Math.cos(g));
+				B.g.updateMatrixWorld(true); const at = (x: number, y: number) => B.g.localToWorld(P(x, y)); by(s, n1, at(1, 2), -64, 42); by(s, n2, at(4, 6), 66, -46); by(s, l3, at(2.5, 2), 0, 42); by(s, l4, at(4, 4.5), 42, 0); by(s, l5, at(1.62, 3.5), 0, 0); const g = Math.atan2(q[1] - 2, q[0] - 1), m = [1 + (q[0] - 1) / 2, 2 + (q[1] - 2) / 2]; const dd = 24 + 34 * Math.abs(Math.sin(g)) + 18 * Math.abs(Math.cos(g)); by(s, dl, at(m[0], m[1]), -dd * Math.sin(g), -dd * Math.cos(g));
 			});
 		}
 	}

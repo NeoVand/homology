@@ -24,7 +24,7 @@ export const shots: Record<string, Shot> = {
 			// an open hand, drawn once round the tablet
 			const HAND = await openHand(); s.add(HAND.m);
 			// somebody has marked the homework
-			const tick = bent(s, [V(X(1742), Y(785)), V(X(1772), Y(822)), V(X(1836), Y(722))], 'gold', { width: 3.4, halo: 18, order: 7, depth: false });
+			const tick = bent(s, [V(X(1772), Y(784)), V(X(1798), Y(816)), V(X(1854), Y(728))], 'gold', { width: 3.4, halo: 18, order: 7, depth: false });
 			// the long way: one light for every hundred years
 			const x0 = -1.36, x1 = 1.98, yL = 0.2, way = line(s, straight(V(x0, yL), V(x1, yL)), null, { width: 1.6, halo: 13, waves: 1.2 }), cent = new Beads(12, 0.05, 'gold', 'gold').add(s.scene), tx = s.word('more than a thousand years', { x: 1016, y: 412, s: 54, it: true, in: th0 + 0.3 }), wh = s.word('around 1700 BC', { x: 0, y: 0, s: 46, c: '#c9a869', in: pe + 1.3 }); void tx;
 			await who(s, 'pythagoras', { x: 1590, y: 470, w: 430, size: 56, in: py - 0.5 });
