@@ -213,3 +213,25 @@ export const straight =
 	(a: THREE.Vector3, b: THREE.Vector3): Path =>
 	(x, out) =>
 		out.copy(a).lerp(b, x);
+
+/** The same path at an even pace: a light that walks it is never in a hurry, and never waits. */
+export function evenly(f: Path, n = 900): Path {
+	const L = [0];
+	const [p, q] = [new THREE.Vector3(), new THREE.Vector3()];
+	f(0, p);
+	for (let i = 1; i <= n; i++) {
+		f(i / n, q);
+		L.push(L[i - 1] + p.distanceTo(q));
+		p.copy(q);
+	}
+	return (x, out) => {
+		const d = clamp(x) * L[n];
+		let [lo, hi] = [0, n];
+		while (hi - lo > 1) {
+			const m = (lo + hi) >> 1;
+			if (L[m] <= d) lo = m;
+			else hi = m;
+		}
+		return f((lo + (d - L[lo]) / Math.max(1e-9, L[hi] - L[lo])) / n, out);
+	};
+}

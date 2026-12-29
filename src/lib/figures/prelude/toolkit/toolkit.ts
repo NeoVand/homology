@@ -193,12 +193,14 @@ export interface Test {
 	sum: (x: number, y: number) => string;
 	/** the right side with the numbers put in, worked out */
 	other: (x: number, y: number) => string;
-	/** the shape, as an SVG path with u units to the step */
-	path: (u: number) => string;
+	/** the shape, drawn from s = 0 to s = 1, on a sheet that reaches from −X to X and from −Y to Y */
+	curve: (s: number, X: number, Y: number) => [number, number];
+	/** it comes back to where it began */
+	closed?: boolean;
 }
 const inBrackets = (v: number) => (v < 0 ? `(${texNum(v)})` : texNum(v));
 const plus = (v: number) => (v < 0 ? ` - ${texNum(-v)}` : ` + ${texNum(v)}`);
-export type TestName = 'circle' | 'line' | 'bowl';
+export type TestName = 'circle' | 'line' | 'bowl' | 'leaf';
 export const tests: Record<TestName, Test> = {
 	circle: {
 		tex: 'x^2 + y^2 = 4',
@@ -206,7 +208,8 @@ export const tests: Record<TestName, Test> = {
 		right: () => 4,
 		sum: (x: number, y: number) => `${inBrackets(x)}^2 + ${inBrackets(y)}^2 = ${texNum(x * x + y * y)}`,
 		other: () => '4',
-		path: (u: number) => `M ${2 * u} 0 A ${2 * u} ${2 * u} 0 1 0 ${-2 * u} 0 A ${2 * u} ${2 * u} 0 1 0 ${2 * u} 0 Z`
+		curve: (s) => [2 * Math.cos(2 * Math.PI * s), 2 * Math.sin(2 * Math.PI * s)],
+		closed: true
 	},
 	line: {
 		tex: '2x + y = 3',
@@ -214,7 +217,10 @@ export const tests: Record<TestName, Test> = {
 		right: () => 3,
 		sum: (x: number, y: number) => `2\\cdot ${inBrackets(x)}${plus(y)} = ${texNum(2 * x + y)}`,
 		other: () => '3',
-		path: (u: number) => `M ${-0.45 * u} ${-3.9 * u} L ${3.45 * u} ${3.9 * u}`
+		curve: (s, _X, Y) => {
+			const y = Y * (1 - 2 * s);
+			return [(3 - y) / 2, y];
+		}
 	},
 	bowl: {
 		tex: 'y = x^2',
@@ -222,9 +228,39 @@ export const tests: Record<TestName, Test> = {
 		right: (x: number) => x * x,
 		sum: (_x: number, y: number) => texNum(y),
 		other: (x: number) => `${texNum(x * x)} = ${inBrackets(x)}^2`,
-		path: (u: number) => 'M ' + Array.from({ length: 41 }, (_, i) => -2 + i / 10).map((x) => `${x * u} ${-x * x * u}`).join(' L ')
+		curve: (s, _X, Y) => {
+			const x = Math.sqrt(Y) * (2 * s - 1);
+			return [x, x * x];
+		}
+	},
+	leaf: {
+		tex: 'x^3 + y^3 = 3xy',
+		left: (x: number, y: number) => x ** 3 + y ** 3,
+		right: (x: number, y: number) => 3 * x * y,
+		sum: (x: number, y: number) => `${inBrackets(x)}^3 + ${inBrackets(y)}^3 = ${texNum(x ** 3 + y ** 3, 3)}`,
+		other: (x: number, y: number) => `${texNum(3 * x * y)} = 3\\cdot ${inBrackets(x)}\\cdot ${inBrackets(y)}`,
+		curve: (s, X, Y) => {
+			const end = leafEnd(Math.min(X, Y));
+			return leaf(-end + s * (Math.PI / 2 + 2 * end));
+		}
 	}
 };
+/** The curve of Descartes, seen from the origin in the direction a: it runs from −45° through the first quarter to 135°, and at both ends for ever outwards. */
+function leaf(a: number): [number, number] {
+	const [c, q] = [Math.cos(a), Math.sin(a)];
+	const r = (3 * c * q) / (c ** 3 + q ** 3);
+	return [r * c, r * q];
+}
+/** the direction (below 0°) in which it leaves a sheet that reaches from −R to R */
+function leafEnd(R: number): number {
+	let [lo, hi] = [0, Math.PI / 4 - 1e-6];
+	for (let i = 0; i < 40; i++) {
+		const m = (lo + hi) / 2;
+		if (Math.max(...leaf(-m).map(Math.abs)) > R) hi = m;
+		else lo = m;
+	}
+	return lo;
+}
 
 /** The turns made at the corners A, B, C of a triangle walked round in that order, in whole degrees that add up to 360. */
 export function turns(pts: readonly (readonly [number, number])[]): number[] {

@@ -36,6 +36,7 @@
 	import PicturePoint from '$lib/figures/prelude/toolkit/PicturePoint.svelte';
 	import PlaneGame from '$lib/figures/prelude/toolkit/PlaneGame.svelte';
 	import PointTest from '$lib/figures/prelude/toolkit/PointTest.svelte';
+	import SliceLab from '$lib/figures/prelude/toolkit/SliceLab.svelte';
 	import GraphLab from '$lib/figures/prelude/toolkit/GraphLab.svelte';
 	import TriangleWalk from '$lib/figures/prelude/toolkit/TriangleWalk.svelte';
 	import PythagorasProof from '$lib/figures/prelude/toolkit/PythagorasProof.svelte';
@@ -879,11 +880,11 @@
 	\(1+1\) is only \(2\). Ask enough points, and those that said yes begin to draw something.
 </p>
 
-<Figure title="A question to every point" hint="Drag the point and try many places · then draw the shape" num="0.2.21">
+<Figure title="A question to every point" hint="Drag the point and try many places · then ask them all" num="0.2.21">
 	<PointTest />
 	{#snippet caption()}
-		Gold: the two sides agree. The other two colours: the left side is too small, or too large. The points that pass the test
-		make up the shape of the equation.
+		Gold: the two sides agree. Blue: the left side is too small. Rose: it is too large. The points that pass the test make up the shape of the
+		equation, and it runs where the two colours meet.
 	{/snippet}
 </Figure>
 
@@ -893,12 +894,56 @@
 	\(\le\) in place of \(=\) we get filled shapes: \(x^2+y^2\le4\) is the whole disk.
 </p>
 
+<p>
+	The last equation in the figure is much harder to picture. But a question is still easy to ask. Take the point \(\left(\frac32,\frac32\right)\). On the left
+	stands \(\frac{27}{8}+\frac{27}{8}\), on the right \(3\cdot\frac32\cdot\frac32\), and both are \(\frac{27}{4}\). It is the tip of a leaf.
+</p>
+
+<History title="The flower that was not there">
+	<p>
+		In 1638 a new way of finding tangents, the straight lines that touch a curve, reached René Descartes in a letter. It came from Pierre de Fermat, and
+		Descartes did not think much of it. He sent back a curve on which it was sure to fail: \(x^3+y^3 = 3axy\), for us with \(a = 1\).
+		Fermat found its tangents without any trouble.
+	</p>
+	<p>
+		And Descartes, who had just taught the world that an equation is a shape, had got this shape wrong. He knew the leaf, and he believed that it grew in all four quarters of the
+		sheet, like the petals of a flower. Ask the points of the quarter where both numbers are negative. There the left side is negative and the right side is
+		positive. Not one of them says yes.
+	</p>
+</History>
+
 <p id="slices">
-	In space we ask points with three coordinates. \(z = 0\) is the floor, and \(x^2+y^2+z^2 = 1\) is a sphere. When you meet an equation
+	In space we ask points with three coordinates. \(z = 0\) is the floor, and \(x^2+y^2+z^2 = 4\) is a sphere. When you meet an equation
 	that you cannot picture, cut it into slices. What is \(x^2+y^2 = z^2\)? At height \(z = 1\) it says \(x^2+y^2 = 1\), a circle of
 	radius \(1\). At height \(2\) it is a circle of radius \(2\), at height \(0\) a single point, and below the floor the circles grow
 	again. So these are two ice-cream cones, tip to tip.
 </p>
+
+<Figure title="One slice at a time" hint="Move the sheet up and down · then tilt it" num="0.2.22">
+	<SliceLab />
+	{#snippet caption()}
+		Each height gives one circle, and all the circles together are the surface. A sheet may also cut the cones at an angle. Next to it you see the curve of the cut
+		straight on.
+	{/snippet}
+</Figure>
+
+<p id="conics">
+	Nobody says that a slice has to be level. Tilt the sheet a little, and the circle becomes an <dfn>ellipse</dfn>. Tilt it exactly as much as
+	the side of the cone, and the curve never comes round again: a <dfn>parabola</dfn>, the shape of \(y = x^2\). Tilt it more, and the sheet
+	meets the other cone as well. That curve has two pieces, and it is called a <dfn>hyperbola</dfn>.
+</p>
+
+<History title="Eighteen hundred years early">
+	<p>
+		Apollonius of Perga wrote eight books about these curves, some two hundred years before our calendar begins. Their three names come from his books. In the sky
+		nobody looked for them. There everything was supposed to move in circles.
+	</p>
+	<p>
+		Then Johannes Kepler tried to find the path of Mars. He had the measurements of Tycho Brahe, the best ones made before there were telescopes, and in 1609 he published the answer. The planets go round on
+		ellipses, and the sun does not stand in the middle. At about the same time Galileo found out how a ball flies when it is thrown: along
+		a parabola. For the hyperbola you need no telescope, only a lamp with a round shade next to a wall.
+	</p>
+</History>
 
 <h3 id="graphs">Drawing a rule</h3>
 
@@ -917,7 +962,7 @@
 	the shape of the equation \(y = f(x)\).
 </p>
 
-<Figure title="Four rules and their graphs" hint="Choose a rule · drag x · tilt and lift the line" num="0.2.22">
+<Figure title="Four rules and their graphs" hint="Choose a rule · drag x · tilt and lift the line" num="0.2.23">
 	<GraphLab />
 	{#snippet caption()}
 		Start at \(x\) on the level axis, go up to the curve, then across: there stands \(f(x)\). For the straight line the little stair
@@ -948,7 +993,7 @@
 	way you did at first, how much have you turned altogether?
 </p>
 
-<Figure title="Once round a triangle" hint="Drag a corner · then send the walker round" num="0.2.23">
+<Figure title="Once round a triangle" hint="Drag a corner · then send the walker round" num="0.2.24">
 	<TriangleWalk />
 	{#snippet caption()}
 		Whatever the triangle, the three turns make one whole turn, \(360^\circ\). The turn at a corner and the angle inside it make
@@ -994,7 +1039,7 @@
 	</p>
 </Theorem>
 
-<Figure title="The same frame, the same triangles" hint="Push the triangles together · change their sides" num="0.2.24">
+<Figure title="The same frame, the same triangles" hint="Push the triangles together · change their sides" num="0.2.25">
 	<PythagorasProof />
 	{#snippet caption()}
 		Four copies of one triangle in a square frame of side \(a+b\). First they leave a tilted square free, with area \(c^2\). Slid
@@ -1053,7 +1098,7 @@
 	theorem twice.
 </p>
 
-<Figure title="Pythagoras twice" hint="Drag to look round · move the point with the sliders" num="0.2.25">
+<Figure title="Pythagoras twice" hint="Drag to look round · move the point with the sliders" num="0.2.26">
 	<BoxDiagonal />
 	{#snippet caption()}
 		First along the floor: \(\sqrt{x^2+y^2}\). This way and the height \(z\) meet at a right angle, so the theorem works
@@ -1114,7 +1159,7 @@
 	<dfn>unit circle</dfn>, it is \(2\pi\approx6.28\).
 </p>
 
-<Figure title="An angle is a length" hint="Roll the wheel" num="0.2.26">
+<Figure title="An angle is a length" hint="Roll the wheel" num="0.2.27">
 	<WheelUnroll />
 	{#snippet caption()}
 		A wheel of radius \(1\) lays its rim down on the ground. The length it has laid down measures how far it has turned. Once it has laid down
@@ -1152,7 +1197,7 @@
 
 \[ (\cos\theta,\ \sin\theta) . \]
 
-<Figure title="A walk round the circle" hint="Drag the point round · watch its shadows and the wave" num="0.2.27">
+<Figure title="A walk round the circle" hint="Drag the point round · watch its shadows and the wave" num="0.2.28">
 	<CircleWalk />
 	{#snippet caption()}
 		The cosine is the shadow on the level axis, the sine the shadow on the upright one. Unroll the walk to the right, and the height
@@ -1240,7 +1285,7 @@
 	</p>
 </KeyIdea>
 
-<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.2.28">
+<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.2.29">
 	<FourSigns />
 	{#snippet caption()}
 		The four kinds of arithmetic, in glass. Their eight strokes, bent and joined end to end, make a ring. Mathematicians call this

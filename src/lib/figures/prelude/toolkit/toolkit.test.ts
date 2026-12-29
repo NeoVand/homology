@@ -144,10 +144,20 @@ describe('small things', () => {
 describe('equations as tests', () => {
 	it('agree with the shapes that are drawn', () => {
 		for (const [key, test] of Object.entries(tests)) {
-			const pts = [...test.path(1).matchAll(/[ML] (-?[\d.]+) (-?[\d.e-]+)/g)].map((m) => [Number(m[1]), -Number(m[2])]);
-			expect(pts.length, key).toBeGreaterThan(0);
-			for (const [x, y] of pts) expect(test.left(x, y), key).toBeCloseTo(test.right(x, y), 9);
+			const pts = Array.from({ length: 81 }, (_, i) => test.curve(i / 80, 5.5, 3.5));
+			for (const [x, y] of pts) {
+				expect(test.left(x, y), key).toBeCloseTo(test.right(x, y), 9);
+				expect(Math.max(Math.abs(x) - 5.5, Math.abs(y) - 3.5), key).toBeLessThan(1e-6);
+			}
+			if (test.closed) expect(Math.hypot(pts[0][0] - pts[80][0], pts[0][1] - pts[80][1])).toBeLessThan(1e-9);
 		}
+	});
+});
+
+describe('the curve of Descartes', () => {
+	it('passes through its tip: 27/8 + 27/8 = 3 · 3/2 · 3/2', () => {
+		expect(tests.leaf.left(1.5, 1.5)).toBe(6.75);
+		expect(tests.leaf.right(1.5, 1.5)).toBe(6.75);
 	});
 });
 
