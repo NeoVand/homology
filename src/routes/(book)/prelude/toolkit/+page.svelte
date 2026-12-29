@@ -993,11 +993,11 @@
 	way you did at first, how much have you turned altogether?
 </p>
 
-<Figure title="Once round a triangle" hint="Drag a corner · then send the walker round" num="0.2.24">
+<Figure title="Turns" hint="Turn the hand · then walk round the triangle and drag its corners" num="0.2.24">
 	<TriangleWalk />
 	{#snippet caption()}
-		Whatever the triangle, the three turns make one whole turn, \(360^\circ\). The turn at a corner and the angle inside it make
-		half a turn. So the three angles inside make \(3\cdot180^\circ-360^\circ = 180^\circ\).
+		A turn opens an angle. Whatever the triangle, the three turns on the way round make one whole turn, \(360^\circ\). The turn at a corner and
+		the angle inside it make half a turn. So the three angles inside make \(3\cdot180^\circ-360^\circ = 180^\circ\), and side by side they fill a straight line.
 	{/snippet}
 </Figure>
 
@@ -1111,6 +1111,7 @@
 	distance \(1\). What about addresses with four numbers, or \(n\)? There nobody can go and measure. So we do what mathematicians
 	like to do. We take the formula that has worked so far and make it the <em>definition</em> of distance: the square root of the sum
 	of the squares of all the differences. Then we can speak of a sphere in four-dimensional space without having to see it.
+	Even two photographs have a distance now: go through them tile by tile and compare their numbers.
 </p>
 
 <h3 id="perpendicular">A test for right angles</h3>
