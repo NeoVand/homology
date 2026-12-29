@@ -3,7 +3,7 @@
 import { THREE, V, clamp, TAU, rnd, line } from './kit5';
 import { Rev } from './rev';
 import { haloTexture } from '$lib/three/materials';
-export const OUT = 1.2, LID = 0.17, OPEN = 0.97; // outer radius of the cylinder, thickness of floor and lid, half the angle over which the wall is cut away
+export const OUT = 1.2, LID = 0.17, OPEN = 1.36; // outer radius of the cylinder, thickness of floor and lid, half the angle over which the wall is cut away
 const sm = (x: number) => { x = clamp(x); return x * x * (3 - 2 * x); };
 const H3 = (i: number, j: number, k: number) => rnd(i * 57 + j * 131 + k * 1013, 11), vn = (x: number, y: number, z: number) => { const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), f = sm(x - i), g = sm(y - j), h = sm(z - k), L = (a: number, b: number, t: number) => a + (b - a) * t; return L(L(L(H3(i, j, k), H3(i + 1, j, k), f), L(H3(i, j + 1, k), H3(i + 1, j + 1, k), f), g), L(L(H3(i, j, k + 1), H3(i + 1, j, k + 1), f), L(H3(i, j + 1, k + 1), H3(i + 1, j + 1, k + 1), f), g), h) * 2 - 1; };
 /** wear: soft waves, small dents, and chips where an edge stands out */
