@@ -22,7 +22,9 @@ export class Mosaic {
 		public size = 0.15,
 		public n = 784,
 		tone: PaletteName = 'gold',
-		order = 2
+		order = 2,
+		/** by day: a photograph (dark tiles are ink), or how much of something there is (nothing is paper) */
+		look: 'photo' | 'amount' = 'photo'
 	) {
 		const g = new THREE.BoxGeometry(1, 1, 1);
 		this.a = new THREE.InstancedBufferAttribute(new Float32Array(2 * n), 2);
@@ -32,7 +34,7 @@ export class Mosaic {
 			new THREE.ShaderMaterial({
 				transparent: true,
 				defines: dayDefine(),
-				uniforms: { uFade: { value: 1 }, uTone: { value: shaderColor(tone) } },
+				uniforms: { uFade: { value: 1 }, uTone: { value: shaderColor(tone) }, uAmount: { value: look === 'amount' ? 1 : 0 } },
 				vertexShader: /* glsl */ `
 					attribute vec2 aLook;
 					varying vec2 B;
@@ -47,7 +49,7 @@ export class Mosaic {
 						gl_Position = projectionMatrix * viewMatrix * w;
 					}`,
 				fragmentShader: /* glsl */ `
-					uniform float uFade;
+					uniform float uFade, uAmount;
 					uniform vec3 uTone;
 					varying vec2 B;
 					varying vec3 N, P, O;
@@ -62,6 +64,7 @@ export class Mosaic {
 						vec3 dk = mix(vec3(0.16, 0.19, 0.36), vec3(0.24, 0.28, 0.48), d) + vec3(0.10, 0.12, 0.2) * (f + 0.5 * rim);
 						vec3 lt = mix(uTone, vec3(1.0, 0.93, 0.76), 0.35 + 0.65 * b) * (0.8 + 0.22 * d);
 						vec3 c = mix(dk, lt, smoothstep(0.0, 1.0, b * 1.06)) + 0.12 * sp;
+						c = mix(c, mix(vec3(0.89, 0.89, 0.94) * (0.93 + 0.1 * d) - 0.07 * rim, uTone * (0.86 + 0.26 * d), min(1.0, 1.15 * b)), uAmount);
 						#else
 						vec3 dk = vec3(0.055, 0.075, 0.17) * (0.6 + 0.8 * d) + vec3(0.20, 0.26, 0.55) * (0.35 * f + 0.16 * rim);
 						vec3 lt = uTone * (0.42 + 0.62 * d) + uTone * f * 0.3 + vec3(1.0, 0.95, 0.8) * sp * 0.35;

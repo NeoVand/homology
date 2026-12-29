@@ -1,4 +1,4 @@
-// The drawings of Figure 3.8.9, in a 200 × 124 box: schematic, but true to the
+// The drawings of Figure 3.8.10, in a 200 × 124 box: schematic, but true to the
 // mathematics they illustrate (see gallery.test.ts).
 import { mulberry32 } from '$lib/math/persistence';
 import type { Pt } from './ph';

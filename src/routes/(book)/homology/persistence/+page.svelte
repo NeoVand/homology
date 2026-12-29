@@ -22,6 +22,7 @@
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
 	import Cite from '$lib/components/prose/Cite.svelte';
 	import TorusCloud from '$lib/figures/homology/persistence/TorusCloud.svelte';
+	import FaceCloud from '$lib/figures/homology/persistence/FaceCloud.svelte';
 	import GrowingBalls from '$lib/figures/homology/persistence/GrowingBalls.svelte';
 	import CechVsRips from '$lib/figures/homology/persistence/CechVsRips.svelte';
 	import FlipBook from '$lib/figures/homology/persistence/FlipBook.svelte';
@@ -98,15 +99,16 @@
 
 <p>
 	Now look at <a href="#fig-torus">Figure 3.8.1</a>. It shows a few hundred points in space, slowly turning. Raise the number of points and,
-	somewhere along the way, you stop seeing dots and start seeing a <em>doughnut</em>: a torus, with a hole through the middle and a hollow
-	tube running round it. Nobody drew the surface. Your eyes made it up.
+	somewhere along the way, you stop seeing dots and start seeing a <em>torus</em>, a hollow tube that closes up into a ring. Nobody drew the
+	surface. Your eyes made it up.
 </p>
 
-<Figure id="fig-torus" num="3.8.1" title="Dots in space" hint="Drag to rotate · choose the number of points">
+<Figure id="fig-torus" num="3.8.1" title="Dots in space" hint="Drag to turn it · choose the number of points · switch its shadow on">
 	<TorusCloud />
 	{#snippet caption()}
 		Points sampled at random from the surface of a torus in \(\R^3\), with a little noise. With 50 points you see a scatter; with a few
-		hundred you see a doughnut. The surface itself is nowhere in the data. Switch it on to check your eye.
+		hundred you see a torus. The surface itself is nowhere in the data. Switch it on to check your eye. The shadow depends on how you turn the
+		cloud: stand the ring upright and it is a narrow bar, lay it flat and it is a wide ring.
 	{/snippet}
 </Figure>
 
@@ -121,8 +123,30 @@
 </blockquote>
 
 <p>
-	There is a catch. In three dimensions you can turn the cloud and look. In nine, or in twenty thousand, you cannot. We need an eye made of
-	arithmetic: a procedure that takes a list of points and reports the shape they suggest, in any dimension, without anybody looking.
+	There is a catch. In three dimensions you can turn the cloud and look. In nine, or in twenty thousand, you cannot.
+</p>
+
+<p id="faces">
+	Take the 72 people whose portraits are in this book. Cut every portrait into \(28 \times 28\) tiles and write down how bright each tile is, as we did
+	with Descartes in <Ref to="prelude/toolkit" />. Each portrait is then a list of 784 numbers, one point of \(\R^{784}\), and together
+	they are a cloud of 72 points. Nobody can look at this cloud. But the distance between two of its points is no harder to work out than in the plane,
+	and we can look at its shadows. Most of them are narrow and tell us next to nothing. So we look for the widest one. (This is called <dfn>principal
+	component analysis</dfn>.) In it, people who look alike often stand side by side.
+</p>
+
+<Figure id="fig-faces" num="3.8.2" title="Seventy-two people, seventy-two points" hint="Compare two of them · tap somebody · join what is close">
+	<FaceCloud />
+	{#snippet caption()}
+		<em>Two of them:</em> how far Descartes is from somebody else, worked out from all 784 tiles. <em>The cloud:</em> its widest shadow in the plane. A few people
+		were moved a little so that nobody hides anybody. Nobody told the computer about beards, glasses or bald heads; all it had were the
+		numbers. <em>Its shape:</em> two points are joined when they are at most \(r\) apart, and three that are joined to each other span a triangle. All
+		distances are the true ones, in 784 dimensions. The picture is only a shadow, so two points that are joined need not look close.
+	{/snippet}
+</Figure>
+
+<p>
+	Even the widest shadow in the plane shows only about a fifth of how much these pictures vary, and two people who stand side by side in it may be far apart. The distances know better. So we
+	need an eye made of arithmetic: a procedure that takes a list of points and reports the shape they suggest, in any dimension, without anybody looking.
 </p>
 
 <p>
@@ -142,7 +166,7 @@
 
 <Question>
 	<p>
-		The computer sees only a list of coordinates. How would <em>you</em> convince it that the points of Figure 3.8.1 lie on a doughnut? Or, to
+		The computer sees only a list of coordinates. How would <em>you</em> convince it that the points of Figure 3.8.1 lie on a torus? Or, to
 		begin more modestly, that eighteen points in the plane lie on a circle? Think for a moment before you read on.
 	</p>
 </Question>
@@ -170,7 +194,7 @@
 	Keep this “\(2r\)” in mind; it will come back many times.
 </p>
 
-<Figure id="fig-balls" num="3.8.2" title="Grow the balls" hint="Press play, or drag across the strip below the picture">
+<Figure id="fig-balls" num="3.8.3" title="Grow the balls" hint="Press play, or drag across the strip below the picture">
 	<GrowingBalls />
 	{#snippet caption()}
 		Eighteen points with a disk of radius \(r\) around each. The strip underneath records, for every \(r\), the number of pieces \(b_0\)
@@ -179,7 +203,7 @@
 	{/snippet}
 </Figure>
 
-<p>Let the radius grow in <a href="#fig-balls">Figure 3.8.2</a> and watch the cloud pass through three stages.</p>
+<p>Let the radius grow in <a href="#fig-balls">Figure 3.8.3</a> and watch the cloud pass through three stages.</p>
 <ul>
 	<li>
 		<strong>Dust.</strong> For tiny \(r\) every disk is alone: eighteen pieces, no holes, \(b_0 = 18\) and \(b_1 = 0\). This is just the
@@ -220,7 +244,7 @@
 </KeyIdea>
 
 <p>
-	The strip under Figure 3.8.2 is a first step: it records the Betti numbers at every scale. (Such a graph is called a <em>Betti curve</em>.)
+	The strip under Figure 3.8.3 is a first step: it records the Betti numbers at every scale. (Such a graph is called a <em>Betti curve</em>.)
 	But counts are not enough. Suppose the strip showed \(b_1 = 1\) from \(r = 0.2\) to \(r = 0.9\). That could be one hole that lives the
 	whole time. It could also be one hole on \([0.2, 0.5)\) handing over to a different hole on \([0.5, 0.9)\). (An interval written
 	\([a, b)\) contains its left end \(a\) but not its right end \(b\); we use such <Term t="interval"><em>half-open</em> intervals</Term> throughout.) The numbers are the
@@ -338,11 +362,11 @@
 		In this book \(r\) is always the <strong>radius</strong> of the balls, so a Rips edge appears when two points are at distance at most
 		\(2r\). Many books and programs instead use a “diameter” or “proximity” parameter \(\varepsilon = 2r\): an edge when the distance is
 		at most \(\varepsilon\). The surveys of Ghrist and of Chazal and Michel do so for Rips <Cite k="ghrist2008,chazal-michel2021" />, so our
-		numbers are half of theirs. (The playground of Figure 3.8.6 shows both \(r\) and \(2r\).) Bars are always half-open intervals \([b, d)\).
+		numbers are half of theirs. (The playground of Figure 3.8.7 shows both \(r\) and \(2r\).) Bars are always half-open intervals \([b, d)\).
 	</p>
 </Notation>
 
-<Figure id="fig-cech-rips" num="3.8.3" title="Čech versus Rips" hint="Drag the points · play or scrub r · try the other configurations">
+<Figure id="fig-cech-rips" num="3.8.4" title="Čech versus Rips" hint="Drag the points · play or scrub r · try the other configurations">
 	<CechVsRips />
 	{#snippet caption()}
 		The same points at the same radius, completed in two ways. Three points at mutual distance 2: for \(1 \le r \lt 2/\sqrt3 \approx
@@ -393,7 +417,7 @@
 
 <Question>
 	<p>
-		In Figure 3.8.3, choose <em>Hexagon</em> and set \(r = 0.93\). Six points in a flat plane, and the Rips complex reports \(b_2 = 1\): a
+		In Figure 3.8.4, choose <em>Hexagon</em> and set \(r = 0.93\). Six points in a flat plane, and the Rips complex reports \(b_2 = 1\): a
 		cavity, like the inside of a hollow ball. How can a flat picture enclose a cavity? Keep the question; we answer it among
 		<a href="#caveats">the caveats</a>.
 	</p>
@@ -481,7 +505,7 @@
 	every line of the ledger: <em>which</em> earlier creator does the killer undo?
 </p>
 
-<Figure id="fig-flipbook" num="3.8.4" title="A filtration, one simplex at a time" hint="Press play, or step with the arrows">
+<Figure id="fig-flipbook" num="3.8.5" title="A filtration, one simplex at a time" hint="Press play, or step with the arrows">
 	<FlipBook />
 	{#snippet caption()}
 		The Vietoris–Rips filtration of five points, one simplex per step. Teal steps destroy a class (two pieces merge, or a loop is
@@ -491,7 +515,7 @@
 </Figure>
 
 <p>
-	Step through <a href="#fig-flipbook">Figure 3.8.4</a>. First the five points appear: five pieces, five bars. Then the edges arrive in order
+	Step through <a href="#fig-flipbook">Figure 3.8.5</a>. First the five points appear: five pieces, five bars. Then the edges arrive in order
 	of length. The first four join pieces together; then the edge \(04\) closes a loop around the middle, and a gold bar starts. Next the
 	diagonal \(02\) closes a small loop, but the triangle \(012\) arrives in the very same instant and fills it. A class born and killed at
 	once would be a bar of length zero, and we do not draw those. The same happens with \(03\) and \(023\). Finally the triangle \(034\) fills
@@ -535,7 +559,7 @@
 	lakes. As \(t\) increases these sets grow, so they form a filtration, and their pieces, the lakes, have a barcode in \(H_0\).
 </p>
 
-<Figure id="fig-elder" num="3.8.5" title="The elder rule" hint="Drag the water level in the picture, or press play">
+<Figure id="fig-elder" num="3.8.6" title="The elder rule" hint="Drag the water level in the picture, or press play">
 	<WaterLevel />
 	{#snippet caption()}
 		Lakes in a landscape. A lake is born when the water reaches a valley floor. By the elder rule it dies when it spills over a pass into a
@@ -545,7 +569,7 @@
 </Figure>
 
 <p>
-	Raise the water in <a href="#fig-elder">Figure 3.8.5</a>. Valley \(B\) is the deepest, so its lake is born first; then \(D\), \(A\) and
+	Raise the water in <a href="#fig-elder">Figure 3.8.6</a>. Valley \(B\) is the deepest, so its lake is born first; then \(D\), \(A\) and
 	\(C\) follow, each born when the water reaches its floor. At the pass between \(B\) and \(C\) the two lakes merge. Lake \(C\) is the
 	younger, because its floor is higher and it was born later. By the elder rule its bar ends there, and the merged lake carries on as \(B\).
 </p>
@@ -559,7 +583,7 @@
 
 <p>
 	In a Rips filtration every point is born at the same moment, \(r = 0\), so all of them are equally old. We break the tie by the labels:
-	smaller label, older piece. You saw this in Figure 3.8.4. When the pieces \(\set{0,1,2}\) and \(\set{3,4}\) met, the piece whose oldest
+	smaller label, older piece. You saw this in Figure 3.8.5. When the pieces \(\set{0,1,2}\) and \(\set{3,4}\) met, the piece whose oldest
 	point is \(3\) was declared the younger, and its bar ended.
 </p>
 
@@ -609,7 +633,7 @@
 </p>
 
 <p>
-	But the lakes <em>did</em> run into each other! They did, and the way out is a good choice of basis. When lake \(C\) of Figure 3.8.5 is born next to \(B\), do not take “lake \(C\)” as the new basis class. Take the difference of the two, which mod 2 is their sum, a drop in \(C\) plus a drop in \(B\).
+	But the lakes <em>did</em> run into each other! They did, and the way out is a good choice of basis. When lake \(C\) of Figure 3.8.6 is born next to \(B\), do not take “lake \(C\)” as the new basis class. Take the difference of the two, which mod 2 is their sum, a drop in \(C\) plus a drop in \(B\).
 	It says: “\(C\) is not joined to \(B\) yet.” When the lakes meet, the two drops lie in one lake, their sum becomes a boundary, and the class
 	goes to zero. Nothing merges, one class ends, and it is the younger one. The elder rule has turned into linear algebra.
 </p>
@@ -639,14 +663,14 @@
 </ul>
 
 <p>
-	Now you can play. <a href="#fig-playground">Figure 3.8.6</a> computes the full Vietoris–Rips barcode of a point cloud. (Every triangle gets
+	Now you can play. <a href="#fig-playground">Figure 3.8.7</a> computes the full Vietoris–Rips barcode of a point cloud. (Every triangle gets
 	in sooner or later, so every loop dies in the end.) It links three views: the cloud with its disks and its complex at the current radius,
 	the barcode, and the diagram.
 </p>
 
 <Figure
 	id="fig-playground"
-	num="3.8.6"
+	num="3.8.7"
 	title="The persistence playground"
 	hint="Drag points · switch to Add or Erase to edit · drag across the barcode · hover or tap a bar"
 >
@@ -733,12 +757,12 @@
 	one restriction: you may only add a column to a column on its <em>right</em>, an older simplex to a younger one. Think of each finished column as the
 	owner of the row of its low. When a new column has its low in a row that already has an owner, the two <em>clash</em>: we add the owner to the
 	new column and look again. <a
-		href="#fig-reduction">Figure 3.8.7</a
+		href="#fig-reduction">Figure 3.8.8</a
 	> runs it on the smallest interesting filtration: three vertices at time \(0\), the edges \(01\), \(12\), \(02\) at times \(1\), \(2\),
 	\(3\), and the triangle \(012\) at time \(4\).
 </p>
 
-<Figure id="fig-reduction" num="3.8.7" title="The reduction algorithm, step by step" hint="Press play, or step with the arrows">
+<Figure id="fig-reduction" num="3.8.8" title="The reduction algorithm, step by step" hint="Press play, or step with the arrows">
 	<ReductionStepper />
 	{#snippet caption()}
 		The filtration boundary matrix of a triangle being built. Shaded cells mark each column’s low; rose cells have just changed. Column
@@ -800,7 +824,7 @@
 </p>
 <p>
 	Ulrich Bauer’s program <strong>Ripser</strong> combines these tricks with some others <Cite k="bauer2021" />. In a benchmark of 2017 it was
-	the fastest library for Vietoris–Rips complexes, ahead of <strong>GUDHI</strong> and DIPHA <Cite k="otter2017" />. Figure 3.8.6 follows the
+	the fastest library for Vietoris–Rips complexes, ahead of <strong>GUDHI</strong> and DIPHA <Cite k="otter2017" />. Figure 3.8.7 follows the
 	same strategy on a small scale: transposed matrix, clearing, and the whole barcode of 64 points, with their forty thousand or so triangles,
 	in a fraction of a second, in your browser.
 </p>
@@ -850,7 +874,7 @@
 	the theorem says that even so, no feature moves by more than \(\delta\).
 </p>
 
-<Figure id="fig-stability" num="3.8.8" title="Stability" hint="Set the noise δ · press New noise for a different jiggle">
+<Figure id="fig-stability" num="3.8.9" title="Stability" hint="Set the noise δ · press New noise for a different jiggle">
 	<StabilityDemo />
 	{#snippet caption()}
 		Every point is pushed a random distance of at most \(\delta\) (rose segments). Hollow markers show the original diagram, solid ones
@@ -888,11 +912,11 @@
 
 <p>
 	Since the early 2000s persistent homology has become a standard tool of <em>topological data analysis</em>, and the telescope from the top
-	of the chapter has been pointed at everything from photographs to galaxies. <a href="#fig-gallery">Figure 3.8.9</a> sketches six of the
+	of the chapter has been pointed at everything from photographs to galaxies. <a href="#fig-gallery">Figure 3.8.10</a> sketches six of the
 	things it has seen. Two of them deserve to be told in full.
 </p>
 
-<Figure id="fig-gallery" num="3.8.9" title="A gallery of applications" hint="Schematic pictures, not data">
+<Figure id="fig-gallery" num="3.8.10" title="A gallery of applications" hint="Schematic pictures, not data">
 	<AppGallery />
 	{#snippet caption()}
 		Six fields where persistence has found structure. The pictures are schematic sketches of the idea, not the data of the cited studies.
@@ -918,7 +942,7 @@
 	<strong>A torus in a brain.</strong> <em>Grid cells</em> are the neurons with which a rat’s brain keeps track of where the rat is. In 2022
 	Richard Gardner and colleagues <Cite k="gardner2022" /> recorded hundreds of them at once, and took the joint activity of one group of them
 	at each moment as a point in a space of many dimensions. The barcode of the cloud had one long bar in dimension \(0\), two in dimension
-	\(1\) and one in dimension \(2\). One, two, one: the Betti numbers of a torus. The doughnut of Figure 3.8.1, which your own eye made out of
+	\(1\) and one in dimension \(2\). One, two, one: the Betti numbers of a torus. The ring of Figure 3.8.1, which your own eye made out of
 	dots, turned up inside a brain.
 </p>
 
@@ -984,7 +1008,7 @@
 <h3>Rips can invent shapes</h3>
 
 <p>
-	We owe you the answer to the hexagon puzzle of Figure 3.8.3. Put six points evenly around a circle of radius \(1\). The hexagon is made of six equilateral triangles of side \(1\) that meet at the centre. So neighbours are at distance \(1\) and opposite points at distance \(2\). The line between two points that are two apart runs through two of the triangles, along a height of each, and a height is \(\frac12\sqrt3\). So their distance is \(\sqrt 3 \approx 1.73\). So for
+	We owe you the answer to the hexagon puzzle of Figure 3.8.4. Put six points evenly around a circle of radius \(1\). The hexagon is made of six equilateral triangles of side \(1\) that meet at the centre. So neighbours are at distance \(1\) and opposite points at distance \(2\). The line between two points that are two apart runs through two of the triangles, along a height of each, and a height is \(\frac12\sqrt3\). So their distance is \(\sqrt 3 \approx 1.73\). So for
 	\(\sqrt3/2 \le r \lt 1\) the Rips complex contains every edge except the three long diagonals: the opposite pairs
 	\(\set{0,3}\), \(\set{1,4}\), \(\set{2,5}\) are not joined, and every other pair is.
 </p>
@@ -993,11 +1017,11 @@
 	You have seen that pattern before. The six corners of an octahedron come in three opposite pairs, and each corner is joined to all the
 	others except its opposite. The flag complex fills in the eight triangles that use one point from each pair, and there it stops, since no
 	four points are all joined to one another. The result is a hollow octahedron, a 2-sphere, with \(b_2 = 1\). A complex knows only which
-	points are joined, not where they lie, so <a href="#fig-hexagon">Figure 3.8.10</a> may lift its points off the page. The flat picture
+	points are joined, not where they lie, so <a href="#fig-hexagon">Figure 3.8.11</a> may lift its points off the page. The flat picture
 	we started from is merely the shadow of the octahedron.
 </p>
 
-<Figure id="fig-hexagon" num="3.8.10" title="A cavity that is not there" hint="Press play to lift the complex off the page · drag to rotate">
+<Figure id="fig-hexagon" num="3.8.11" title="A cavity that is not there" hint="Press play to lift the complex off the page · drag to rotate">
 	<HexagonSphere />
 	{#snippet caption()}
 		Six evenly spaced points at radius \(r = 0.9\). Drawn on the page, the Rips complex looks like a filled hexagon. Lift it off, the
@@ -1036,12 +1060,12 @@
 
 <p>
 	That a turn changes nothing is worth a second look, for it answers the question with which this chapter began. A cloud in space you can
-	turn until you see what it is. The two clouds of <a href="#fig-far-clouds">Figure 3.8.11</a> you cannot: one lies in \(\R^4\) and the other
+	turn until you see what it is. The two clouds of <a href="#fig-far-clouds">Figure 3.8.12</a> you cannot: one lies in \(\R^4\) and the other
 	in \(\R^{10}\). All we can draw is their shadow in three dimensions. As they turn, the shadow keeps changing, and most of the time it is a
 	muddle. The bars never change, and they name the shape before your eye has found it.
 </p>
 
-<Figure id="fig-far-clouds" num="3.8.11" title="Shapes in spaces you cannot see" hint="Press play to grow r · choose a cloud · then let the shape show itself">
+<Figure id="fig-far-clouds" num="3.8.12" title="Shapes in spaces you cannot see" hint="Press play to grow r · choose a cloud · then let the shape show itself">
 	<FarClouds />
 	{#snippet caption()}
 		Two clouds that turn in four and in ten dimensions, with their eight longest bars in each dimension of homology. Points at distance at
@@ -1068,7 +1092,7 @@
 	people arguing about it. We gave them an answer, one hole, and then spent eight chapters earning the right to say it: cycles and
 	boundaries, chains, a quotient that fits on one line, matrices that a computer can reduce. The numbers told a torus from a Klein bottle. They
 	proved that however you stir your coffee, some point of it ends where it began. Faced with a knot they saw nothing, and we had to help them
-	see. And in this chapter they found a doughnut in a cloud of dots, though nobody had drawn one.
+	see. And in this chapter they found a torus in a cloud of dots, though nobody had drawn one.
 </p>
 
 <p>
@@ -1251,7 +1275,7 @@
 			Every pair is joined except the three opposite pairs: \(15 - 3 = 12\) edges. A triangle needs three pairwise-joined points, so it
 			uses one point from each opposite pair: \(2 \times 2 \times 2 = 8\) triangles. Four points would contain an opposite pair, so there
 			are no tetrahedra. Then \(\chi = 6 - 12 + 8 = 2\), the Euler characteristic of a sphere, and indeed
-			\(b_0 - b_1 + b_2 = 1 - 0 + 1 = 2\): the complex is the octahedron of Figure 3.8.10, one piece enclosing one hollow.
+			\(b_0 - b_1 + b_2 = 1 - 0 + 1 = 2\): the complex is the octahedron of Figure 3.8.11, one piece enclosing one hollow.
 		</p>
 		<p>
 			In the Čech complex a set of points enters when its smallest enclosing disk has radius at most \(r\). The six triangles on three

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { COVER, FENCE, HEAR, atoms, dist, failed, hexagonOfLinks, links, rings, sensors } from './gallery';
 import { RipsPH } from './ph';
 
-describe('Figure 3.8.9', () => {
+describe('Figure 3.8.10', () => {
 	it('sensors: the disks cover the fenced region except for one gap, at the failed sensor', () => {
 		const free: string[] = [];
 		for (let x = FENCE.x; x <= FENCE.x + FENCE.w; x += 0.5) for (let y = FENCE.y; y <= FENCE.y + FENCE.h; y += 0.5) if (sensors.every((s) => dist(s, [x, y]) > COVER)) free.push(`${x},${y}`);

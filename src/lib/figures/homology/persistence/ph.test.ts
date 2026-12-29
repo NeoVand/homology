@@ -417,7 +417,7 @@ function countOnGrid(pts: Pt[], r: number, step = 0.01) {
 	return [count[1], count[0] - 1];
 }
 
-describe('Figure 3.8.2', () => {
+describe('Figure 3.8.3', () => {
 	const pts = ringWithStraggler();
 	const all = barsOf(reduce(cechFiltration(pts, 2)), 1);
 	const bars = barsOf(reduce(cechFiltration(pts, 2)), 1, 0.001);
@@ -502,7 +502,7 @@ describe('the picture, the readout and the barcode of the playground', () => {
 	});
 });
 
-describe('Figure 3.8.10: the hexagon stands up as an octahedron', () => {
+describe('Figure 3.8.11: the hexagon stands up as an octahedron', () => {
 	it('has the simplices of the Rips complex at r = 0.9', () => {
 		const at = complexAt(ripsFiltration(hexagon, 3), 0.9).map((s) => s.verts.join(''));
 		expect(at.filter((s) => s.length === 2)).toEqual(expect.arrayContaining(oct.edges.map((e) => e.join(''))));

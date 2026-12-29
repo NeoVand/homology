@@ -825,7 +825,7 @@ export function jiggle(points: Pt[], delta: number, seed = 1): Pt[] {
 	});
 }
 
-/** The cloud of Figure 3.8.2: a noisy, slightly uneven circle of 17 points plus one straggler. */
+/** The cloud of Figure 3.8.3: a noisy, slightly uneven circle of 17 points plus one straggler. */
 export function ringWithStraggler(): Pt[] {
 	const rand = mulberry32(2024);
 	const n = 17;

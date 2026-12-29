@@ -92,8 +92,8 @@ export const readings = (): Reading[] => [
 		author: 'Matthew Wright (2016)',
 		url: 'https://www.youtube.com/watch?v=2PSqWBIrn90',
 		note: t(
-			'An animated introduction for viewers who know no algebraic topology. It draws the growing complex and the barcode side by side, like Figure 3.8.6 in motion. It accompanies a three-page paper in the SoCG 2016 proceedings.',
-			isolateMath('ویدئویی با انیمیشن، برای کسی که توپولوژی جبری نمی‌داند. همبافتی را که بزرگ می‌شود و بارکدش را کنار هم می‌کشد، مثل شکل ۳.۸.۶ که راه افتاده باشد. یک مقالهٔ سه‌صفحه‌ای هم همراهش هست، در مجموعه‌مقاله‌های همایش SoCG در سال ۲۰۱۶.')
+			'An animated introduction for viewers who know no algebraic topology. It draws the growing complex and the barcode side by side, like Figure 3.8.7 in motion. It accompanies a three-page paper in the SoCG 2016 proceedings.',
+			isolateMath('ویدئویی با انیمیشن، برای کسی که توپولوژی جبری نمی‌داند. همبافتی را که بزرگ می‌شود و بارکدش را کنار هم می‌کشد، مثل شکل ۳.۸.۷ که راه افتاده باشد. یک مقالهٔ سه‌صفحه‌ای هم همراهش هست، در مجموعه‌مقاله‌های همایش SoCG در سال ۲۰۱۶.')
 		),
 		kind: 'video',
 		free: true

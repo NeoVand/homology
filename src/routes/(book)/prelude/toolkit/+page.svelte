@@ -1112,7 +1112,8 @@
 	distance \(1\). What about addresses with four numbers, or \(n\)? There nobody can go and measure. So we do what mathematicians
 	like to do. We take the formula that has worked so far and make it the <em>definition</em> of distance: the square root of the sum
 	of the squares of all the differences. Then we can speak of a sphere in four-dimensional space without having to see it.
-	Even two photographs have a distance now: go through them tile by tile and compare their numbers.
+	Even two photographs have a distance now: go through them tile by tile and compare their numbers. In
+	<Ref to="homology/persistence" hash="faces" /> we do this with all the portraits of this book, and see who is close to whom.
 </p>
 
 <h3 id="perpendicular">A test for right angles</h3>
