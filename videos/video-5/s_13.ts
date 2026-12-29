@@ -23,13 +23,13 @@ export const shots: Record<string, Shot> = {
 			const F = field(s), Me = measure(s), v = V();
 			s.on((t) => {
 				const sp = t < tx, x = clamp((t - d0) / (tx - d0)), dive = x * x * (3 - 2 * x), g = seg(t, a, a + 1.2); E.tilt.visible = E.stars.visible = sp; if (sp) {
-					const h = 8.6 * (0.13 / 8.6) ** (x * x * (0.6 + 0.4 * x)); s.orbit(lerp(-5 + 0.35 * (t - a), 0, seg(x, 0, 0.6)), lerp(15, 0, seg(x, 0, 0.7)), h, [lerp(0.96, 0, seg(x, 0, 0.55)), 0, R * seg(x, 0, 0.7)]); E.at(t, 37 + 2.1 * (d0 + 1.2 - t), lerp(-0.2, 0, seg(x, 0, 0.75)), g, seg(x, 0.72, 1));
+					const h = 8.6 * (0.13 / 8.6) ** (x * x * (0.6 + 0.4 * x)); s.orbit(lerp(-5 + 0.35 * (t - a), 0, seg(x, 0, 0.6)), lerp(15, 0, seg(x, 0, 0.7)), h, [lerp(0.96, 0, seg(x, 0, 0.55)), 0, R * seg(x, 0, 0.7)]); E.at(t, 37 + 2.1 * (d0 + 1.2 - t), lerp(-0.2, 0, seg(x, 0, 0.75)), g, seg(x, 0.84, 1));
 					const q = seg(t, put - 0.1, km + 0.2); T.at(t, q, 1.05 * seg(t, put - 0.1, put + 0.2)); c(q, tip.position); const tk = seg(t, put - 0.1, put + 0.2) * (1 - seg(t, km, km + 0.4)); tip.scale.setScalar(Math.max(1e-3, tk)); tip.fade(tk);
 					// it is lifted everywhere at once, by the same small bit
 					const ph = clamp((t - lift - 0.3) / 1.15), ph2 = clamp((t - lift - 1.75) / 1.15), P = ph2 > 0 ? ph2 : ph, e = 1 - (1 - P) ** 2; for (let i = 0; i < n; i++) { c(i / n, A.P[2 * i], r * (1.012 + 0.075 * e)); c(i / n, A.P[2 * i + 1], r * (1.012 + 0.075 * e + 0.05 * Math.sin(Math.PI * P))); } A.set(); A.at(t, 0.95 * Math.sin(Math.PI * P));
 					const o = seg(t, how + 1.4, how + 2) * (1 - seg(x, 0, 0.3)); c(((t - how) * 0.16) % 1, runs.position, r); runs.scale.setScalar(Math.max(1e-3, o)); runs.fade(o); void dive;
 				} else eye(s, t);
-				F(t, sp ? 0 : seg(t, tx - 0.12, tx + 0.5)); if (sp) { /* nothing of the meadow yet */ } Me(t); void v;
+				F(t, sp ? 0 : seg(t, tx - 0.25, tx + 0.2)); if (sp) { /* nothing of the meadow yet */ } Me(t); void v;
 			});
 		}
 	},
@@ -46,7 +46,7 @@ export const shots: Record<string, Shot> = {
 				// the ball, a rope around it, and one meter more
 				const r = key(t, [[always - 0.2, 1.1], [always + 0.75, 0.6], [always + 1.95, 1.5], [cancel + 0.3, 1.1]]), g = seg(t, again - 1.5, again - 0.1), R = r + 0.055 + GAP * g, h = r; B.put(BP.x, r, BP.z, 1); B.m.rotation.set(0.35, 0.3 + 0.14 * (t - foot), 0.2); G.lay((x, o) => o.set(BP.x + R * Math.cos(TAU * x), h, BP.z + R * Math.sin(TAU * x)), true, V(0, 1, 0)); G.at(t, 1, 0.12);
 				const S = Md.u.sh.value as THREE.Vector4; S.set(BP.x + 0.35 * r, BP.z + 0.1 * r, 1.05 * r, 0.75 * on); if (on < 0.02) S.set(0, 0.1, 2.0, 0.55 * seg(t, cat0 + 1.1, cat0 + 2.7)); Md.u.lp.value.set(BP.x, h, BP.z); Md.u.lk.value = 0.55 * on;
-				const f = 0.42, mk = seg(t, again - 0.1, again + 0.6); u.set(Math.cos(f), 0, Math.sin(f)); const p0 = V(BP.x, h, BP.z).addScaledVector(u, r), p1 = p0.clone().addScaledVector(u, GAP * g * Math.max(mk, 1e-3)); M.set([p0, p1]); M.at(t, mk > 0 ? 1 : 0); const nn = V(0, 0.2, 0); K.P[0].copy(p0).add(nn); K.P[1].copy(p0).sub(nn); K.P[2].copy(p1).add(nn); K.P[3].copy(p1).sub(nn); K.k[1] = seg(mk, 0.85, 1); K.set(); K.at(t, seg(mk, 0, 0.2)); v.copy(p0).lerp(p1, 0.5); by(s, L, v, 34, -46);
+				const f = -((13 - 0.5 * (t - foot)) * Math.PI) / 180 + 0.05 /* to the side, where nothing of the ball stands in front of it */, mk = seg(t, again - 0.1, again + 0.6); u.set(Math.cos(f), 0, Math.sin(f)); const p0 = V(BP.x, h, BP.z).addScaledVector(u, r), p1 = p0.clone().addScaledVector(u, GAP * g * Math.max(mk, 1e-3)); M.set([p0, p1]); M.at(t, mk > 0 ? 1 : 0); const nn = V(0, 0.2, 0); K.P[0].copy(p0).add(nn); K.P[1].copy(p0).sub(nn); K.P[2].copy(p1).add(nn); K.P[3].copy(p1).sub(nn); K.k[1] = seg(mk, 0.85, 1); K.set(); K.at(t, seg(mk, 0, 0.2)); v.copy(p0).lerp(p1, 0.5); by(s, L, v, 0, -44);
 			});
 		}
 	}

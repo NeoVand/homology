@@ -1,6 +1,9 @@
 // the root of two, first in light, then in clay, and then the long way to Pythagoras
 import { THREE, type Shot, words, V, seg, lerp, key, clamp, TAU, chain, bent, Beads, line, straight, who, GO, TE, row } from './kit5';
-import { tablet, sign, palm, laurel, DIAG } from './clay';
+import { tablet, sign, laurel, DIAG } from './clay';
+import { picture } from './globe';
+/** an open hand, engraved like the portraits of this book; 1 = the radius of the tablet, which lies in the middle of its palm and throws its shadow there */
+async function openHand() { const H = 6.45, W = (H * 2) / 3, u: any = { T: { value: await picture('/v5/hand.webp') }, k: { value: 0 }, g: { value: 0 } }, m = new THREE.Mesh(new THREE.PlaneGeometry(W, H).translate((0.5 - 0.522) * W, (0.533 - 0.5) * H, 0), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, uniforms: u, vertexShader: 'varying vec2 q,P; void main(){ q=uv; P=position.xy; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'uniform sampler2D T; uniform float k,g; varying vec2 q,P; void main(){ vec4 c=texture2D(T,q); float up=smoothstep(q.y-.12,q.y+.12,g*1.3-.14), r=length((P-vec2(.09,-.13))/1.02), sh=smoothstep(.86,1.42,r); vec3 C=c.rgb*mix(vec3(.50,.47,.50),vec3(.80,.74,.70),smoothstep(3.4,.8,length(P-vec2(-1.4,1.2)))); C*=mix(.16,1.,sh); gl_FragColor=vec4(C,c.a*k*up); }' })); m.renderOrder = -0.5; return { m, at: (g: number, k: number) => { u.g.value = g; u.k.value = k; m.visible = k > 0.003 && g > 0.002; } }; }
 const w = words('tablet'), PX = 181.5, X = (px: number) => (px - 960) / PX, Y = (px: number) => (540 - px) / PX;
 export const shots: Record<string, Shot> = {
 	clay: {
@@ -19,7 +22,7 @@ export const shots: Record<string, Shot> = {
 			// sixty, as on every clock: one light after the other, once round
 			const ring = new Beads(60, 0.036, 'gold', 'gold').add(s.scene), cx = X(1437), cy = Y(672), HD = chain([V(cx, cy), V(cx, cy + 0.98)], false, { width: 2.2, halo: 14, tint: 'gold', order: 7, depth: false }), hub = V(cx, cy); s.add(HD.mesh); const HG = new THREE.Group(); HG.position.copy(hub); HD.mesh.position.copy(hub).negate(); HG.add(HD.mesh); s.add(HG);
 			// an open hand, drawn once round the tablet
-			const HAND = new THREE.Group(), hand = line(HAND, palm(), null, { width: 1.9, halo: 10, waves: 1.6 }, 1100); s.add(HAND);
+			const HAND = await openHand(); s.add(HAND.m);
 			// somebody has marked the homework
 			const tick = bent(s, [V(X(1742), Y(785)), V(X(1772), Y(822)), V(X(1836), Y(722))], 'gold', { width: 3.4, halo: 18, order: 7, depth: false });
 			// the long way: one light for every hundred years
@@ -27,13 +30,13 @@ export const shots: Record<string, Shot> = {
 			await who(s, 'pythagoras', { x: 1590, y: 470, w: 430, size: 56, in: py - 0.5 });
 			const LA = laurel(1.26), fi = w("he just wasn't first"); s.add(LA.g); const q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), rz = new THREE.Quaternion(), p0 = V(-1.76, 0.02), v = V(), sc = V(), wp = V(), wq = new THREE.Quaternion(), lit = T.lit;
 			s.on((t) => {
-				s.orbit(0, 0, 14); const m = seg(t, hi - 0.15, hi + 2.5), lf = seg(t, al - 0.5, al + 1.7), far = seg(t, pe - 0.1, pe + 1.9);
+				s.orbit(0, 0, 14); const m = seg(t, hi - 0.45, hi + 1.45), lf = seg(t, al - 0.5, al + 1.7), far = seg(t, pe - 0.1, pe + 1.9);
 				/* the tablet: first in the middle and close, then on the left, at last small and far away in time */ T.g.position.set(lerp(lerp(0, -1.98, lf), -3.12, far), lerp(lerp(-0.02, 0, lf), 0.2, far), 0); const pm = seg(t, fit - 0.75, fit + 0.75) * (1 - seg(t, ds - 1.45, ds + 0.15)), z = lerp(lerp(lerp(lerp(2.28, 2.36, seg(t, hi, al)), 0.98, pm), 2.3, lf), 0.95, far); T.g.position.y -= 0.78 * pm; T.g.scale.setScalar(z); T.g.rotation.set(-0.30 + 0.05 * Math.sin(0.31 * (t - hi)), 0.10 * Math.sin(0.27 * (t - hi)) + 0.1 * lf, 0.015 * Math.sin(0.2 * t));
-				const rise = seg(t, hi + 0.35, hi + 3); T.at(t, s.cam, { k: seg(t, hi + 0.2, hi + 1.7), light: rise * (1 - 0.42 * seg(t, al - 0.4, al + 0.6) * (1 - seg(t, get + 0.8, get + 2.2))), el: lerp(0.24, 0.42, rise), az: lerp(2.75, 2.4, rise) });
+				const rise = seg(t, hi + 0.35, hi + 3); T.at(t, s.cam, { k: seg(t, hi + 0.85, hi + 2.3), light: rise * (1 - 0.42 * seg(t, al - 0.4, al + 0.6) * (1 - seg(t, get + 0.8, get + 2.2))), el: lerp(0.24, 0.42, rise), az: lerp(2.75, 2.4, rise) });
 				/* the square of light on its way */ T.g.matrixWorld.decompose(wp, wq, sc); const side = DIAG * Math.SQRT2 * z; rz.setFromAxisAngle(v.set(0, 0, 1), -Math.PI / 4); q1.copy(wq).multiply(rz); q0.identity(); const lift = v.set(0, 0, 0.318 * z).applyQuaternion(wq).add(wp); L.position.copy(p0).lerp(lift, m); L.position.z += 0.7 * Math.sin(Math.PI * m); L.quaternion.copy(q0).slerp(q1, m); L.scale.setScalar(lerp(3.1, side, m)); L.updateMatrixWorld(true);
 				const on = 1 - seg(t, hi + 2.7, hi + 4.1); S.at(t, on * 1.05, seg(t, s.a + 0.35, ev + 0.6)); D.trace(t, seg(t, ho + 0.2, ho + 2.2), on * 1.1);
 				const a = s.px(L.localToWorld(v.set(0, -0.5, 0))), b = s.px(L.localToWorld(v.set(-0.5, 0, 0))), c = s.px(L.localToWorld(v.set(0, 0, 0))); one[0].q.x = a[0]; one[0].q.y = a[1] + 62; one[1].q.x = b[0] - 50; one[1].q.y = b[1]; rt.q.x = c[0] - 62; rt.q.y = c[1] - 58;
-				/* the hand lies under the tablet and comes and goes with it */ HAND.position.copy(T.g.position); HAND.quaternion.copy(T.g.quaternion); HAND.scale.setScalar(z); hand.at(t, seg(t, fit - 0.1, fit + 2.0), 1.15 * (1 - seg(t, ds - 1.0, ds - 0.1)));
+				/* the hand lies under the tablet and comes and goes with it */ HAND.m.position.copy(T.g.position); HAND.m.position.z = -0.25; HAND.m.scale.setScalar(z * 1.02); HAND.at(seg(t, fit - 0.35, fit + 1.5), 1 - seg(t, ds - 1.35, ds - 0.45));
 				/* the clock */ const kc = seg(t, six - 0.1, six + 0.9) * (1 - seg(t, th - 1.15, th - 0.45)), go = clamp((t - six - 0.9) / (th - 1.1 - six - 0.9)), q9 = go * go * (3 - 2 * go); HG.rotation.z = -TAU * q9; HD.at(t, kc * 0.95, 1); HD.mesh.visible = kc > 0.003; for (let i = 0; i < 60; i++) { const a = (i / 60) * TAU, big = i % 5 ? 0.62 : 1, on9 = i === 0 ? 1 : clamp((q9 * 60 - i) * 1.2 + 0.6); ring.set(i, wp.set(cx + 1.24 * Math.sin(a), cy + 1.24 * Math.cos(a), 0), kc * big * lerp(0.62, 1.12, on9), lerp(0.35, 1, on9)); }
 				/* what glows in the clay */ const glow = (a: number, b = 0.45) => seg(t, a - 0.12, a + b), off = 1 - seg(t, get + 1.2, get + 2.4), q = 1 - seg(t, al - 0.2, al + 0.8); lit[6] = 0.8 * Math.max(seg(t, hi + 2.2, hi + 3.2) * (1 - seg(t, hi + 3.6, hi + 5)), glow(ds + 0.2, 0.8) * q); lit[7] = 0.8 * glow(di, 0.8) * q; N.forEach((n, i) => { const k = [th, tw, so, so + 0.45][i]; lit[i] = glow(n) * (0.62 + 0.38 * Math.max(1 - seg(t, n + 0.9, n + 1.7), seg(t, k - 0.1, k + 0.3) * (1 - seg(t, k + 0.8, k + 1.6)))) * off; SG[i].k(seg(t, n, n + 0.6) * (1 - seg(t, pe - 0.1, pe + 0.6))); });
 				tick.at(t, seg(t, hw + 0.7, hw + 1.5), 1.2 * (1 - seg(t, pe - 0.1, pe + 0.6)));

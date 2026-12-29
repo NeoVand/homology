@@ -1,0 +1,5 @@
+// the very pixels of a small piece of a scene, as the film camera sees them: node ep05/px.mjs scene t x y [w h] (units of the 4K picture)
+import fs from 'node:fs'; import {execFileSync} from 'node:child_process'; import {launch} from '../../film2/eng.mjs'; import {lens,eye} from '../cam4k.mjs';
+const [,,sc,t,x,y,w=9,h=7]=process.argv; const b=await launch(), c=await lens(b,2), p=await c.newPage(); p.on('pageerror',e=>console.log(e.message.slice(0,200)));
+await p.goto('http://localhost:5300/v5?s='+sc); await p.waitForFunction(()=>window.at&&window.ready,null,{timeout:40000}); const e=await eye(c,p,2); await p.evaluate(t=>window.at({t}),+t); await p.evaluate(t=>window.at({t}),+t); fs.writeFileSync('ep05/look/px.jpg',await e.shot(100)); await b.close();
+console.log(execFileSync('convert',['ep05/look/px.jpg','-crop',`${w}x${h}+${x-(w>>1)}+${y-(h>>1)}`,'+repage','-depth','8','txt:-']).toString().split('\n').slice(1).map(l=>l.replace(/^(\d+,\d+): \(([^)]*)\).*/,'$1 $2')).reduce((R,l,i)=>{ if(i%w===0) R.push(''); R[R.length-1]+=(l.split(' ')[1]??'')+' | '; return R; },[]).join('\n'));

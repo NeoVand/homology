@@ -3,7 +3,7 @@
 133.9,
 137.96,
 [
-"Elisha Loomis collected about $370$ of them in one book."
+"Elisha Loomis collected about 370 of them in one book."
 ],
 null,
 0,
@@ -24,7 +24,8 @@ null
 [
 "Closer and closer, and still the lengths do not agree."
 ],
-null
+null,
+1180
 ],
 [
 203.91,
@@ -59,6 +60,14 @@ null
 ],
 "Chapter 2.1",
 1130
+],
+[
+384.0,
+389.17,
+[
+"The space of all lists of $n$ numbers is called $\\mathbb{R}^n$."
+],
+"Chapter 2.1"
 ],
 [
 439.52,
@@ -112,6 +121,14 @@ null
 "Chapter 4.8"
 ],
 [
+657.06,
+665.5,
+[
+"A circle is a stretch of line with its two ends glued together."
+],
+"Chapter 2.2"
+],
+[
 742.17,
 752.61,
 [
@@ -126,6 +143,14 @@ null
 "On the Sphere and Cylinder, around 225 BC."
 ],
 null
+],
+[
+858.93,
+867.96,
+[
+"A wall that can be unrolled has curvature zero. A ball never does."
+],
+"Chapter 4.8"
 ],
 [
 877.4,
