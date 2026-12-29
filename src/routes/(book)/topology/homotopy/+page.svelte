@@ -765,12 +765,12 @@
 <p>
 	Now for the loops that got stuck on the torus, and the rubber band on the flagpole. The simplest space with a hole is the circle
 	\(S^1\), or equivalently (by the deformation retraction above) the punctured plane \(\R^2 \setminus \set{0}\). A loop in the punctured
-	plane can wind around the hole some whole number of times. How often have you been round? In <Ref to="prelude/circle" hash="once-round" /> we could answer that for a
-	steady walk round the circle. Now we want to answer it for every loop.
+	plane can wind around the hole some whole number of times. How often have you been round? In <Ref to="prelude/circle" hash="once-round" /> somebody
+	in a boat counted that with a lamp, and we believed them. Now we want to know exactly what they do, for every loop, and why no pulling can fool them.
 </p>
 
 <p>
-	Imagine standing at the hole and watching a traveller go round the loop, always turning to face them. Count the total angle you turn
+	Take their place. You are standing at the hole and watching a traveller go round the loop, always turning to face them. Count the total angle you turn
 	through, with anticlockwise turns counting as positive and clockwise as negative, and divide by a full turn, \(2\pi\). When the traveller
 	gets home you are facing the same way as when you started, so the total must be a whole number of turns. That whole number is the
 	<dfn>winding number</dfn> of the loop.

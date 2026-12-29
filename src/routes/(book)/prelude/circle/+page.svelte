@@ -11,6 +11,7 @@
 	import WheelUnroll from '$lib/figures/prelude/circle/WheelUnroll.svelte';
 	import PizzaSlices from '$lib/figures/prelude/circle/PizzaSlices.svelte';
 	import CircleWalk from '$lib/figures/prelude/circle/CircleWalk.svelte';
+	import BoatLamp from '$lib/figures/prelude/circle/BoatLamp.svelte';
 	import WalkInTime from '$lib/figures/prelude/circle/WalkInTime.svelte';
 	import FourSigns from '$lib/figures/prelude/circle/FourSigns.svelte';
 
@@ -57,7 +58,8 @@
 
 <p>
 	The distance from the centre is called the <dfn>radius</dfn>. Roll a wheel along the ground until it has turned once. How far has it gone? A little more than three times as far as it is wide. This
-	number is the same for every wheel, because a large circle is only a small one seen through a magnifying glass. It is called \(\pi\), “pi”, and
+	number is the same for every wheel, because a large circle is only a small one seen through a magnifying glass. The glass makes the way across and the way round longer by the same factor, so the
+	one still fits into the other exactly as often as before. The number is called \(\pi\), “pi”, and
 </p>
 
 \[ \pi = 3.14159265\dots \]
@@ -67,11 +69,11 @@
 	<dfn>unit circle</dfn>, it is \(2\pi\approx6.28\).
 </p>
 
-<Figure title="An angle is a length" hint="Roll the wheel" num="0.6.1">
+<Figure title="An angle is a length" hint="Roll the wheel · then look through the glass" num="0.6.1">
 	<WheelUnroll />
 	{#snippet caption()}
 		A wheel of radius \(1\) lays its rim down on the ground. The length it has laid down measures how far it has turned. Once it has laid down
-		one radius, it has turned by one radian, about \(57^\circ\).
+		one radius, it has turned by one radian, about \(57^\circ\). Under the glass you see why \(\pi\) is the same for every wheel: the way across and the way round grow together.
 	{/snippet}
 </Figure>
 
@@ -179,8 +181,28 @@
 <p>
 	The number of turns has a property that lengths and angles do not have. If you want to be back at the start when the clock stops, you cannot have gone round one and a half times. It is a whole number: \(1\), \(2\),
 	\(0\) if you turned back half-way, \(-1\) if you went the other way. And a whole number cannot change a little. Walk slowly or fast, take a wider curve here and a dent there: as long as you do not walk
-	through the centre, the number of turns stays exactly what it was. Everything else about the walk can be stretched away, but not this. That is why topology begins with it, and in <Ref to="topology/homotopy" />
-	we shall go through this door.
+	through the centre, the number of turns stays exactly what it was.
+</p>
+
+<p>
+	You need not take my word for it, because somebody can count the turns for you, however crooked your path is. Picture a pond at night. In the middle of it sits somebody in a boat, with a lamp that is always pointed at you.
+	They have no idea how far you have walked, but they know how far they have turned. When you are back at the start, the lamp points where it pointed at first, and so it has made a whole number of turns.
+	Now take hold of the path and pull it out of shape, as much as you like. What happens to its length, and what happens to the turns of the lamp?
+</p>
+
+<Figure title="The one in the boat" hint="Take hold of the golden path anywhere and pull it · then pull it across the boat" num="0.6.5">
+	<BoatLamp />
+	{#snippet caption()}
+		The lamp follows the walker, and the violet line round the boat shows how far it has turned. (The pond is shallow, so one may walk wherever one likes.) The length is measured along the
+		golden path, and the turns are added up from all the small turns of the lamp. In <Ref to="topology/homotopy" hash="circle" /> we do the same with every loop there is.
+	{/snippet}
+</Figure>
+
+<p>
+	The length changes with every pull. The number of turns would have to jump if it wanted to change, and as long as the lamp knows where to point, it has no reason to. There is only one way to make it jump:
+	pull the path across the boat. For a moment the walker is exactly where the lamp is, there is no direction to point in, and right after that the number is a different one. So the number does not belong to
+	the path alone. It belongs to a path and a point that the path must not touch, and for a second boat further out it may be another number. Everything else about the walk can be stretched away, but not this.
+	That is why topology begins with it, and in <Ref to="topology/homotopy" /> we shall go through this door.
 </p>
 
 <Remark title="Turning any point" id="turning">
@@ -221,7 +243,7 @@
 	</p>
 </KeyIdea>
 
-<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.6.5">
+<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.6.6">
 	<FourSigns />
 	{#snippet caption()}
 		The four kinds of arithmetic, in glass. Their eight strokes, bent and joined end to end, make a ring. Mathematicians call this
