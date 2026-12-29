@@ -43,9 +43,9 @@ const source: Part[] = [
 				id: 'prelude/shape-of-a-question',
 				num: '0.1',
 				title: 'The Shape of a Question',
-				subtitle: 'Holes, invariants, and the journey ahead',
+				subtitle: 'What stays the same when a shape bends, and the journey ahead',
 				blurb:
-					'What does it mean for two shapes to be “the same”? Why would anyone count holes? A tour of the ideas this book will build, from Euler’s polyhedra to modern data science.',
+					'What does it mean for two shapes to be “the same”? And how can you prove that two shapes are different? A tour of the ideas this book will build, from Euler’s polyhedra to modern data science.',
 				prereqs: [],
 				minutes: 35
 			},
@@ -243,14 +243,14 @@ const source: Part[] = [
 		id: 'homology',
 		numeral: 'III',
 		title: 'Homology',
-		tagline: 'Counting holes with algebra.',
+		tagline: 'Shapes go in, algebra comes out.',
 		color: 'var(--gold)',
 		chapters: [
 			{
 				id: 'homology/cycles-and-boundaries',
 				num: '3.1',
 				title: 'Cycles and Boundaries',
-				subtitle: 'A hole is a cycle that bounds nothing',
+				subtitle: 'Which loops are the edge of something, and which are not',
 				blurb:
 					'The central intuition of homology, without any algebra yet: loops, the regions they enclose, and the loops that enclose nothing at all.',
 				prereqs: ['topology/euler-characteristic'],

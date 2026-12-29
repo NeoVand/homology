@@ -93,7 +93,7 @@
 
 <p class="lead">
 	In the arcade game <em>Asteroids</em>, a little spaceship flies off the right-hand edge of the screen and reappears on the left;
-	it leaves through the top and comes back through the bottom. The game never says so, but the ship lives on a doughnut. What put
+	it leaves through the top and comes back through the bottom. The game never says so, but the ship lives on the skin of a ring. What put
 	it there is <em>gluing</em>: declaring that certain points are to be regarded as the same. Take a single square, decide which
 	edges to glue and which way round, and out come a cylinder, a Möbius band, a torus, a sphere, a Klein bottle and a projective
 	plane. Two of them refuse to be built in our three-dimensional world without passing through themselves.

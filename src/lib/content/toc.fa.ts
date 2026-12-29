@@ -17,7 +17,7 @@ export const partsFa: Record<string, Pick<Part, 'title' | 'tagline'>> = {
 	},
 	homology: {
 		title: 'همولوژی',
-		tagline: 'شمردن حفره‌ها با کمک جبر.'
+		tagline: 'شکل می‌دهیم، جبر تحویل می‌گیریم.'
 	},
 	cohomology: {
 		title: 'کوهمولوژی',
@@ -32,9 +32,9 @@ export const partsFa: Record<string, Pick<Part, 'title' | 'tagline'>> = {
 export const chaptersFa: Record<string, Pick<Chapter, 'title' | 'subtitle' | 'blurb'>> = {
 	'prelude/shape-of-a-question': {
 		title: 'شکلِ یک سؤال',
-		subtitle: 'حفره‌ها، ناورداها، و سفری که در پیش داریم',
+		subtitle: 'چه چیزی با خم شدنِ شکل عوض نمی‌شود، و سفری که در پیش داریم',
 		blurb:
-			'دو شکل کِی «یکی» هستند؟ اصلاً چرا کسی باید حفره بشمارد؟ گشتی کوتاه در فکرهای اصلیِ کتاب، از چندوجهی‌های اویلر تا علم دادهٔ امروز.'
+			'دو شکل کِی «یکی» هستند؟ و چطور می‌شود ثابت کرد که دو شکل با هم فرق دارند؟ گشتی کوتاه در فکرهای اصلیِ کتاب، از چندوجهی‌های اویلر تا علم دادهٔ امروز.'
 	},
 	'prelude/toolkit': {
 		title: 'عددها و حرف‌ها',
@@ -140,7 +140,7 @@ export const chaptersFa: Record<string, Pick<Chapter, 'title' | 'subtitle' | 'bl
 	},
 	'homology/cycles-and-boundaries': {
 		title: 'دورها و مرزها',
-		subtitle: 'حفره یعنی دوری که مرزِ هیچ چیز نیست',
+		subtitle: 'کدام حلقه لبهٔ چیزی است و کدام نیست',
 		blurb:
 			'فکرِ اصلیِ همولوژی، هنوز بدون جبر: حلقه‌ها، حلقه‌هایی که داخلشان پُر است، و حلقه‌هایی که لبهٔ هیچ چیز نیستند.'
 	},

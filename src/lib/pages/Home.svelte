@@ -43,8 +43,8 @@
 	<meta
 		property="og:description"
 		content={t(
-			'Holes, obstructions and duality: an interactive textbook from zero to cohomology.',
-			'حفره‌ها، مانع‌ها و دوگانی: کتابی تعاملی، از صفر تا کوهمولوژی.'
+			'Shapes go in, algebra comes out: an interactive textbook that starts at zero and ends at cohomology.',
+			'شکل می‌دهیم، جبر تحویل می‌گیریم: کتابی تعاملی که از صفر شروع می‌شود و به کوهمولوژی می‌رسد.'
 		)}
 	/>
 </svelte:head>
@@ -73,8 +73,8 @@
 			</h1>
 			<p class="sub">
 				{t(
-					'How mathematics learned to count holes — and to measure what cannot be done. A complete course for the curious, with every prerequisite taught along the way.',
-					'داستانِ اینکه ریاضی‌دان‌ها چطور یاد گرفتند حفره‌ها را بشمارند و حتی «نشدن» را اندازه بگیرند. یک دورهٔ کامل برای آدم‌های کنجکاو؛ هر پیش‌نیازی را هم سرِ راه یاد می‌گیرید.'
+					'How mathematics learned to turn shapes into algebra, and to measure what cannot be done. A complete course for the curious, with every prerequisite taught along the way.',
+					'داستانِ اینکه ریاضی‌دان‌ها چطور یاد گرفتند شکل را به جبر تبدیل کنند و حتی «نشدن» را اندازه بگیرند. یک دورهٔ کامل برای آدم‌های کنجکاو؛ هر پیش‌نیازی را هم سرِ راه یاد می‌گیرید.'
 				)}
 			</p>
 			<div class="ctas ui">
