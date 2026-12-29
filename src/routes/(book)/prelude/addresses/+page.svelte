@@ -254,6 +254,7 @@
 	{#snippet caption()}
 		A turn opens an angle. Whatever the triangle, the three turns on the way round make one whole turn, \(360^\circ\). The turn at a corner and
 		the angle inside it make half a turn. So the three angles inside make \(3\cdot180^\circ-360^\circ = 180^\circ\), and side by side they fill a straight line.
+		And if a figure with any number of corners shrinks to a point, only its turns are left, and they go once round that point.
 	{/snippet}
 </Figure>
 
@@ -264,8 +265,10 @@
 </p>
 
 <p id="polygons">
-	A shape with straight sides is called a <dfn>polygon</dfn>. The same walk goes round any polygon with \(k\) corners, as long as it has no dents. The turns
-	add up to \(360^\circ\), so the angles inside add up to \(k\cdot180^\circ-360^\circ = (k-2)\cdot180^\circ\). For four corners that is \(360^\circ\), for five \(540^\circ\). A polygon is <dfn>regular</dfn> when all its sides are
+	A shape with straight sides is called a <dfn>polygon</dfn>. The same walk goes round any polygon with \(k\) corners, as long as it has no dents. How far
+	do you turn now? Let the polygon shrink (the last view in the figure shows it). It gets smaller and smaller, but every side keeps its direction, and so every turn stays as large as it was. In the end
+	the polygon is only a point, and all that is left are its turns, side by side around that point. Together they are one whole turn, however many corners there were. So the turns
+	add up to \(360^\circ\), and the angles inside add up to \(k\cdot180^\circ-360^\circ = (k-2)\cdot180^\circ\). For four corners that is \(360^\circ\), for five \(540^\circ\). A polygon is <dfn>regular</dfn> when all its sides are
 	equal and all its angles are equal, and then each angle is the \(k\)th part of this. In a regular pentagon each is \(108^\circ\).
 </p>
 

@@ -1,12 +1,14 @@
 <script lang="ts">
 	// Angles are turns (from the fourth film). A hand that opens an angle on a circle of 360 marks, or of 400; a walk once
 	// round a triangle, where a dial adds the turns up to one whole turn; and the three angles inside, which fit side by
-	// side on a straight line.
+	// side on a straight line. And the reason (from the video on how to use the course): a figure with any number of corners shrinks
+	// to a point while its corners keep their turns, and what is left are the turns, side by side round one point.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Slider from '$lib/components/ui/Slider.svelte';
+	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import { renderMathInText } from '$lib/katex/render';
 	import { Spark, V, aimDart, dart } from '$lib/three/glassware';
 	import { disposeTree, type PaletteName } from '$lib/three/materials';
@@ -15,11 +17,11 @@
 	import { Tag } from '$lib/three/tags';
 	import { Thread, straight } from '$lib/three/thread';
 	import { Touch, change, frame, onPlane } from '$lib/three/touch';
-	import { lattice } from '$lib/three/wire';
+	import { chain, lattice } from '$lib/three/wire';
 	import { num, t } from '$lib/i18n';
 	import { turns } from '$lib/figures/prelude/toolkit/toolkit';
 
-	type View = 'turn' | 'walk' | 'inside';
+	type View = 'turn' | 'walk' | 'inside' | 'shrink';
 	let view = $state<View>('turn');
 	let W = $state(800);
 	const narrow = $derived(W < 560);
@@ -57,6 +59,21 @@
 		going = false;
 		api?.wake();
 	}
+
+	// the figure that shrinks: so many corners, on an egg-shaped line, so that it never has a dent; and how small it has become, from 0 to 1
+	let many = $state(5);
+	let gone = $state(0);
+	const EGG = $derived(
+		Array.from({ length: many }, (_, i): P => {
+			const a = (TAU * (i + 0.42 + 0.16 * Math.sin(2.3 * i + many))) / many;
+			return [2.05 * Math.cos(a), 1.62 * Math.sin(a)];
+		})
+	);
+	const bends = $derived(turns(EGG));
+	$effect(() => {
+		void gone;
+		api?.wake();
+	});
 
 	/** the same turn, when a whole one is 400 */
 	const grads = $derived(open % 9 ? ((open * 10) / 9).toFixed(1) : `${(open * 10) / 9}`);
@@ -385,7 +402,60 @@
 			};
 		}
 
-		const make = { turn: circle, walk: around, inside: within };
+		function shrinking(): Picture {
+			const G = new THREE.Group();
+			scene.add(G);
+			const n = many;
+			const tones: PaletteName[] = ['gold', 'violet', 'teal', 'rose', 'blue', 'gold'];
+			const P = EGG.map((c) => V(c[0], c[1]));
+			const dir = P.map((p, i) => angle(p, P[(i + 1) % n]));
+			const by = P.map((_, i) => wrap(dir[i] - dir[(i + n - 1) % n]));
+			const R = 1.45;
+			// where it was, and the figure itself
+			const [was, sides] = [chain(P, true, { width: 1, halo: 6, tone: 'blue', order: 2 }), chain(P, true, { width: 2.2, halo: 14, order: 4 })];
+			const on = P.map((_, i) => new Thread(20, { width: 1.1, halo: 8, waves: 0.6, soft: 0.12, tone: tones[i], order: 2.5 }));
+			const wedges = P.map((_, i) => new Wedge(1, tones[i], 3, 50));
+			const dots = P.map((_, i) => new Spark(tones[i], 0.075, 7));
+			G.add(was.mesh, sides.mesh, ...on.map((l) => l.mesh), ...wedges, ...dots);
+			const names = P.map((_, i) => new Tag(ctx, `${bends[i]}^\\circ`, { size: narrow ? 0.88 : 1, color: `var(--${tones[i] === 'gold' ? 'gold-bright' : tones[i]})`, plate: true }));
+			const x = new Follow(gone, 14);
+			const c = V();
+			return {
+				step: (dt) => x.step(gone, dt, reducedMotion),
+				pose() {
+					frame(ctx, narrow ? { w: 6.4, h: 5.2 } : { w: 9.7, h: 5.1 });
+					const k = x.x;
+					const M = P.map((p) => p.clone().multiplyScalar(1 - k));
+					const thin = 1 - seg(k, 0.72, 0.96);
+					was.set(P).fade(0.34 * seg(k, 0, 0.25));
+					sides.set(M).fade(thin);
+					P.forEach((p, i) => {
+						const from = dir[(i + n - 1) % n];
+						const size = lerp(0.56, R, seg(k, 0.1, 1));
+						c.copy(M[i]);
+						dots[i].position.copy(c).setZ(0.02);
+						dots[i].fade(thin);
+						// the way straight on goes out; the turn from it to the next side stays as it is
+						on[i].lay(straight(c, c.clone().add(at(0.8, from)))).at(1, 0.8 * (1 - seg(k, 0, 0.4)));
+						wedges[i].position.copy(c).setZ(0.01 + 0.001 * i);
+						wedges[i].scale.setScalar(size);
+						wedges[i].set(from, by[i], 0.95);
+						// (the names wait until the turns have found their place)
+						const end = k > 0.5;
+						names[i].h.position.copy(G.localToWorld(c.clone().add(at(end ? 0.7 * R : room(0.56, by[i]), from + by[i] / 2))));
+						names[i].show(end ? seg(k, 0.93, 1) * seg(by[i], 0.42, 0.55) : 1 - seg(k, 0, 0.12));
+					});
+				},
+				touch() {},
+				dispose() {
+					for (const q of names) q.h.remove();
+					disposeTree(G);
+					scene.remove(G);
+				}
+			};
+		}
+
+		const make = { turn: circle, walk: around, inside: within, shrink: shrinking };
 		let now = make[view]();
 		now.pose();
 		onFrame((_, dt) => {
@@ -409,11 +479,18 @@
 	const eq = $derived.by(() => {
 		if (view === 'turn') return french ? `\\(${open % 9 ? '\\approx ' : ''}${grads}\\) ${t('of', 'از')} \\(400\\)` : `\\(${open}^\\circ\\)`;
 		if (view === 'walk') return `\\(${deg[1]}^\\circ + ${deg[2]}^\\circ + ${deg[0]}^\\circ = 360^\\circ\\)`;
+		if (view === 'shrink') return `\\(${bends.map((v) => `${v}^\\circ`).join(' + ')} = 360^\\circ\\)`;
 		return `\\(${180 - deg[1]}^\\circ + ${180 - deg[2]}^\\circ + ${180 - deg[0]}^\\circ = 180^\\circ\\)`;
 	});
 	const sub = $derived.by(() => {
 		if (view === 'walk') return way > 2.99 ? t('Home again, and you look the same way as before: one whole turn.', 'دوباره سرِ جای اول، و رو به همان طرف: یک دورِ کامل.') : t('The dial adds up how much you have turned.', 'عقربهٔ کنارِ مثلث پیچ‌هایتان را روی هم می‌گذارد.');
 		if (view === 'inside') return t('Three straight lines, \\(3\\cdot180^\\circ = 540^\\circ\\). The turns take \\(360^\\circ\\) of them, and \\(180^\\circ\\) are left for the inside.', 'سه خطِ راست: \\(3\\cdot180^\\circ = 540^\\circ\\). پیچ‌ها \\(360^\\circ\\) از آن را برمی‌دارند و برای زاویه‌های داخلی \\(180^\\circ\\) می‌ماند.');
+		if (view === 'shrink')
+			return gone > 0.99
+				? t('Only the turns are left, side by side round one point. That is one whole turn.', 'فقط پیچ‌ها مانده‌اند، کنارِ هم و دورِ یک نقطه: یک دورِ کامل، هر چند گوشه هم که بوده باشد.')
+				: gone > 0.01
+					? t('The figure gets smaller, but its directions stay the same, and so do its turns.', 'شکل کوچک می‌شود، ولی ضلع‌هایش رو به همان طرف‌ها می‌مانند، پس پیچ‌ها هم همان می‌مانند.')
+					: t('At every corner you turn a little, from straight on to the next side.', 'سرِ هر گوشه کمی می‌پیچید: از راهِ مستقیم به طرفِ ضلعِ بعدی.');
 		if (open === 0) return t('No turn at all.', 'هنوز نچرخیده‌اید.');
 		if (open < 90) return t('Less than a quarter turn: an acute angle.', 'کمتر از یک‌چهارمِ دور: زاویهٔ تند.');
 		if (open === 90) return t('A quarter turn: a right angle.', 'یک‌چهارمِ دور: زاویهٔ قائمه.');
@@ -426,11 +503,11 @@
 
 <div bind:clientWidth={W}>
 	{#key narrow}
-		<Scene3D {setup} height={narrow ? (view === 'turn' ? 340 : 500) : 400} camera={{ position: [0, 0, 14], fov: 24 }} controls={false} label={view === 'turn' ? t('An angle on a circle with fine marks', 'یک زاویه روی دایره‌ای با نشانه‌های ریز') : t('A triangle; the turns at its corners and the angles inside', 'یک مثلث، با چرخشِ گوشه‌ها و زاویه‌های درونش')} />
+		<Scene3D {setup} height={narrow ? (view === 'turn' || view === 'shrink' ? 340 : 500) : 400} camera={{ position: [0, 0, 14], fov: 24 }} controls={false} label={view === 'turn' ? t('An angle on a circle with fine marks', 'یک زاویه روی دایره‌ای با نشانه‌های ریز') : view === 'shrink' ? t('A figure with straight sides that shrinks to a point; the turns at its corners are left, side by side', 'شکلی با ضلع‌های راست که کوچک می‌شود تا یک نقطه بماند؛ پیچ‌های گوشه‌هایش کنارِ هم می‌مانند') : t('A triangle; the turns at its corners and the angles inside', 'یک مثلث، با چرخشِ گوشه‌ها و زاویه‌های درونش')} />
 	{/key}
 </div>
 <div class="readout" aria-live={going ? 'off' : 'polite'}>
-	<div class="eq">{@html renderMathInText(eq)}</div>
+	<div class="eq" class:five={view === 'shrink' && many === 5} class:six={view === 'shrink' && many === 6}>{@html renderMathInText(eq)}</div>
 	<div class="sub">{@html renderMathInText(sub)}</div>
 </div>
 <Controls>
@@ -440,7 +517,8 @@
 		options={[
 			{ value: 'turn', label: t('A turn', 'یک چرخش') },
 			{ value: 'walk', label: t('Round the outside', 'دورِ مثلث') },
-			{ value: 'inside', label: t('The angles inside', 'زاویه‌های داخلی') }
+			{ value: 'inside', label: t('The angles inside', 'زاویه‌های داخلی') },
+			{ value: 'shrink', label: t('Shrink it', 'کوچکش کنید') }
 		]}
 	/>
 	{#if view === 'turn'}
@@ -463,6 +541,21 @@
 				api?.wake();
 			}}>{t('Walk round', 'یک دور بزنید')}</Button
 		>
+	{:else if view === 'shrink'}
+		<Slider
+			bind:value={() => many,
+			(v) => {
+				many = v;
+				gone = 0;
+				api?.renew();
+			}}
+			min={3}
+			max={6}
+			step={1}
+			label={t('Corners', 'گوشه‌ها')}
+			format={(v) => num(v)}
+		/>
+		<Timeline bind:value={gone} duration={3.2} label={t('Shrink it', 'کوچکش کنید')} />
 	{:else}
 		<Button
 			variant={together ? 'ghost' : 'gold'}
@@ -491,6 +584,17 @@
 		text-wrap: balance;
 	}
 	@container (max-width: 480px) {
+		/* (on one line, and as high as the others) */
+		.eq {
+			line-height: 1.7rem;
+			white-space: nowrap;
+		}
+		.eq.five {
+			font-size: 0.96rem;
+		}
+		.eq.six {
+			font-size: 0.82rem;
+		}
 		.sub {
 			min-height: 3.2em;
 		}

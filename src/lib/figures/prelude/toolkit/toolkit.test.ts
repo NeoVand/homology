@@ -138,6 +138,18 @@ describe('the walk round a triangle', () => {
 	it('gives 120° at every corner of an equilateral triangle', () => {
 		expect(turns([[0, 0], [2, 0], [1, Math.sqrt(3)]])).toEqual([120, 120, 120]);
 	});
+	it('and however many corners there are, it is one whole turn', () => {
+		expect(turns([[0, 0], [2, 0], [2, 1], [0, 1]])).toEqual([90, 90, 90, 90]);
+		for (let n = 3; n <= 8; n++) {
+			const p = Array.from({ length: n }, (_, i): [number, number] => {
+				const a = (2 * Math.PI * (i + 0.42 + 0.16 * Math.sin(2.3 * i + n))) / n;
+				return [2.05 * Math.cos(a), 1.62 * Math.sin(a)];
+			});
+			const d = turns(p);
+			expect(d.reduce((a, b) => a + b, 0)).toBe(360);
+			for (const v of d) expect(v).toBeGreaterThan(0);
+		}
+	});
 });
 
 describe('the faster train', () => {

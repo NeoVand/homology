@@ -242,10 +242,11 @@ function leafEnd(R: number): number {
 	return lo;
 }
 
-/** The turns made at the corners A, B, C of a triangle walked round in that order, in whole degrees that add up to 360. */
+/** The turns made at the corners of a triangle, or of any figure with straight sides and no dent, walked round in that order, in whole degrees that add up to 360. */
 export function turns(pts: readonly (readonly [number, number])[]): number[] {
+	const n = pts.length;
 	const raw = pts.map((_, i) => {
-		const [p, q, r] = [pts[(i + 2) % 3], pts[i], pts[(i + 1) % 3]];
+		const [p, q, r] = [pts[(i + n - 1) % n], pts[i], pts[(i + 1) % n]];
 		const [ax, ay, bx, by] = [q[0] - p[0], q[1] - p[1], r[0] - q[0], r[1] - q[1]];
 		return (Math.abs(Math.atan2(ax * by - ay * bx, ax * bx + ay * by)) * 180) / Math.PI;
 	});
