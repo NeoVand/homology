@@ -4,26 +4,14 @@ A sketch for videos 7, 8 and 9, which go with chapter 0.7 of the book. Nothing i
 step needs the one before it, and the things that we have already built (the count of corners and edges, the diagonal of the square, the
 number of turns) are used again instead of new examples. After these three the bag is closed and the real building begins, with sets.
 
-## 7. Why does one page take an hour to read?
+## 7. Why does one page take an hour?
 
-**The question.** One short line lies on a page, the definition of homology. Ellie wants to read it aloud, and stops at the second sign.
+The whole script is written: `video-7/SCRIPT.md`. The line of thought: “or” means something else on a page than at home, so people have agreed on every word →
+a formula is a sentence that somebody has shortened → nothing is said twice, so it has to be unfolded → every sentence has a job, and at the pond of
+video 6 we have already seen all three (a name, a promise, a reason) → a promise without a reason stays a guess, even after four billion billion tries → with all that, the
+definition of homology is read aloud, sign by sign → one is still stuck, but in a smaller place.
 
-**The promise.** At the end she reads it aloud, from the first sign to the last.
-
-1. *A formula is a sentence that somebody has shortened.* We take one that we know, a² + b² = c² from video 5, and let it grow back into
-   words. So a formula is not looked at like a picture. It is read, and it can be read aloud.
-2. *Then why is a page so slow?* Because a page of a novel says a thing three times, and a page of mathematics says it once. We let the same thing
-   be told by both, side by side, and count the words.
-3. *And the sentences have different jobs.* Some give a name, and there is nothing to believe (definition). Some promise something, and there
-   are conditions (theorem). Some say why the promise is kept (proof). Nobody can read a page as long as they take a name for a claim.
-4. *What makes a promise a theorem?* Every even number from 4 on seems to be the sum of two primes. The comet grows dot by dot,
-   and it has been checked up to four billion billion. Still nobody calls it a theorem.
-5. *But wait, isn't that a little stubborn?* No, and here is why: n² + n + 41 gives a prime for n = 0, then for 1, for 2, and so on, forty times in a row. At n = 40
-   it is 41 · 41. “So far, always” and “always” are different words.
-6. *Now the line from the beginning.* Sign by sign, with the letters and where they come from, and Ellie reads it aloud. She doesn't know yet
-   what a kernel is, but she knows which word stops her, and in which chapter it lives. That is what reading means here.
-
-**The door.** Two small words have slipped through without anybody noticing: “every” and “some”. They decide everything.
+**The door.** The dangerous words are the short ones. When it rains, the street gets wet. The street is wet. Did it rain?
 
 ## 8. The street is wet. Did it rain?
 

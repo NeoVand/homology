@@ -64,7 +64,7 @@ The rest of the style (night, glass, thin threads of light, formulas set whole, 
 | 1.1 “How to use this course” | 4:56, delivered in 4K, thumbnail, captions and text are in `videos/youtube/`; the user has not commented yet |
 | 6 the circle, “How often did you go around?” | 11:28, all scenes checked in the draft, 4K film in the works |
 
-After 6 come: how to read mathematics (0.7), then sets (1.1). The user once spoke of five packing videos; with the circle there are six.
+After 6 come: how to read mathematics (0.7, three videos: `NEXT.md`, and the script of 7 in `video-7/SCRIPT.md`), then sets (1.1). The user once spoke of five packing videos; with the circle there are six.
 If that is one too many, the circle can wait until chapter 2.3, where the turns are needed for the first time.
 
 The plan of all videos (125 now) is a page for the user, made by `cloud/plan.py`, `cloud/looks.py` and `cloud/rules.py`. The same rules
