@@ -228,7 +228,7 @@
 			const B = new Board(ctx, { X, Y, u, size: narrow ? 0.82 : 0.92 });
 			scene.add(B.g);
 			const FR = B.front();
-			const mast = new Thread(60, { width: 1.6, halo: 11, waves: 0.8, order: 1.5, tone: 'ivory' }).lay(straight(V(), V(0, TOP + 0.6)));
+			const mast = new Thread(60, { width: 1.6, halo: 11, waves: 0.8, soft: 0.055, order: 1.5, tone: 'ivory' }).lay(straight(V(), V(0, TOP + 0.6)));
 			const knots = new Beads(TOP, 0.07, 'violet', 'violet');
 			B.g.add(mast.mesh, knots.g);
 			const heights = Array.from({ length: TOP }, (_, i) => new Tag(ctx, `${i + 1}`, { size: narrow ? 0.82 : 0.92, color: 'var(--violet)' }));

@@ -35,7 +35,7 @@ export class NumberLine {
 	) {
 		const { from, to, u } = o;
 		const past = o.past ?? 0.8;
-		const line = new Thread(200, { width: 1.1, halo: 9, waves: 1.4, order: 1.5 });
+		const line = new Thread(200, { width: 1.1, halo: 9, waves: 1.4, soft: 0.05, order: 1.5 });
 		line.lay((x, out) => out.set(lerp(from - past, to + past, x) * u, 0, 0));
 		line.at(1, 0.75);
 		this.g.add(line.mesh);

@@ -1,7 +1,9 @@
 // A thread of light, from the films: a hair-thin line of an even width with a soft halo, along which a slow
 // gradient of colour and brightness travels. By day it is a line of coloured ink with a breath of colour round it.
+// Its ends are round and solid, and it stops exactly where it should. Where lines meet, use Wire (wire.ts): there every
+// pixel belongs to exactly one line.
 import * as THREE from 'three';
-import { dayDefine, glowBlending, shaderColor, type PaletteName } from './materials';
+import { dayDefine, shaderColor, type PaletteName } from './materials';
 import { clamp, lerp } from './motion';
 
 export type Path = (x: number, out: THREE.Vector3) => unknown;
@@ -31,12 +33,48 @@ export const spectrumGLSL = /* glsl */ `
 	}
 `;
 
+/**
+ * How a line lies on the picture: it covers what is under it, so a crossing is never brighter than its lines and the
+ * two halves of a line are alike on the edge of a glass. `q` is the light, `k` how far the body of the line covers.
+ */
+export const coverGLSL = /* glsl */ `
+	vec4 cover(vec3 q, float k) {
+		float a = clamp(max(max(q.r, q.g), max(q.b, k)), 1e-4, 1.0);
+		return vec4(min(q / a, 1.0), a);
+	}
+`;
+
+/**
+ * The profile of every line: a clean core of one width, white-hot along the middle, and a halo that dies away.
+ * dc = distance from the line for its core, cut = how much of the core is there, d = distance for the halo (all in the
+ * pixels of a film picture), aa = one real pixel, w = how bright it is here, hd = the light at a tip on its way,
+ * I = strength, k = how far it is there at all.
+ */
+export const lineGLSL = /* glsl */ `
+	vec4 line(float dc, float cut, float d, float aa, float cw, float hw, vec3 c, float w, float hd, float I, float k) {
+		float r = 1.05 * cw + 0.25;
+		float core = (1.0 - smoothstep(r - 0.75 * aa - 0.2, r + 0.75 * aa + 0.2, dc)) * cut;
+		float hot = exp(-dc * dc / (0.55 * r * r));
+		float halo = exp(-max(d - 0.4 * r, 0.0) / (hw * 0.17)) * (1.0 - smoothstep(0.7 * hw, hw, d));
+		#ifdef DAY
+		// coloured ink, a little deeper along the middle, and a breath of the colour round it
+		float ink = core * min(1.0, 0.62 + 0.34 * I) + (1.0 - core) * halo * 0.16 * min(1.0, I);
+		return vec4(c * (1.0 - 0.14 * core * hot), clamp(ink * k, 0.0, 1.0));
+		#else
+		// (a faint line is not white-hot: it keeps its colour)
+		float z = min(1.0, k);
+		vec3 q = mix(c, vec3(1.0, 0.97, 0.92), clamp((0.56 + 0.30 * w + 0.4 * hd) * hot * mix(0.1, 1.0, z * z), 0.0, 0.94)) * core * 1.16;
+		q += c * halo * (1.0 - 0.55 * core) * (0.20 + 0.22 * w + 0.4 * hd);
+		return cover(q * I * k, core * z * z);
+		#endif
+	}
+`;
+
 const vertex = /* glsl */ `
-	attribute vec3 aDir;
-	attribute vec2 aS;
+	attribute vec3 aDir, aBend, aS;
 	uniform vec2 uSize;
-	uniform float uHalo, uScale;
-	varying float U, X;
+	uniform float uHalo, uWidth, uScale, uClosed;
+	varying float U, X, L, H;
 	void main() {
 		mat4 M = projectionMatrix * modelViewMatrix;
 		vec4 p = M * vec4(position, 1.0);
@@ -44,46 +82,79 @@ const vertex = /* glsl */ `
 		vec2 d = (q.xy / q.w - p.xy / p.w) * uSize;
 		float l = length(d);
 		d = l > 1e-6 ? d / l : vec2(1.0, 0.0);
-		p.xy += vec2(-d.y, d.x) * aS.y * uHalo * uScale / uSize * 2.0 * p.w;
+		// where the line bends more tightly than its halo is wide, the halo draws in: a ribbon that folds over itself throws sparks
+		vec4 a4 = M * vec4(aDir * 0.5, 0.0), b4 = M * vec4(aBend, 0.0);
+		vec2 s0 = p.xy / p.w, s1 = (a4.xy - s0 * a4.w) / p.w, s2 = (b4.xy - s0 * b4.w - 2.0 * s1 * a4.w) / p.w;
+		s1 *= uSize * 0.5 / uScale;
+		s2 *= uSize * 0.5 / uScale;
+		float v = length(s1), bend = abs(s1.x * s2.y - s1.y * s2.x) / max(v * v * v, 1e-12);
+		H = clamp(0.86 / max(bend, 1e-6), min(uHalo, 1.05 * max(uWidth, 0.55 / uScale) + 2.4), uHalo);
+		// a line that has ends goes on a little beyond them, so that they are round
+		L = abs(aS.z) * H * (1.0 - uClosed);
+		p.xy += (vec2(-d.y, d.x) * aS.y * H + d * sign(aS.z) * L) * uScale / uSize * 2.0 * p.w;
 		U = aS.x;
-		X = aS.y * uHalo;
+		X = aS.y * H;
 		gl_Position = p;
 	}
 `;
 
 const fragment = /* glsl */ `
-	uniform float uTime, uTo, uFrom, uStrength, uPhase, uSpeed, uWaves, uHue, uWidth, uHalo, uScale, uOwn, uClosed;
+	uniform float uTime, uTo, uFrom, uStrength, uPhase, uSpeed, uWaves, uHue, uWidth, uScale, uOwn, uClosed, uSoft;
+	uniform vec2 uCut;
 	uniform vec3 uTone;
-	varying float U, X;
-	${lightGLSL}
+	varying float U, X, L, H;
+	${coverGLSL}
 	${spectrumGLSL}
+	${lineGLSL}
 	void main() {
-		if (U > uTo + 0.03 || U < uFrom - 0.03) discard;
-		float k = 6.2831853;
+		// how much of the line lies under one pixel, and how far this one is from where it begins and ends
+		float across = max(length(vec2(dFdx(X), dFdy(X))), 1e-4);
+		float per = max(length(vec2(dFdx(U), dFdy(U))) / across, 1e-7);
+		float lo = 0.0, hi = 0.0, rest = (1.0 - uTo + (uClosed > 0.5 ? uFrom : 0.0)) / per;
+		if (uClosed > 0.5) {
+			// a circle on its way: what is not drawn yet lies between its two ends, and every pixel belongs to the nearer one, so they meet without a bump
+			float s = uTo - uFrom, u = fract(U - uFrom);
+			if (s < 0.9999 && u > s) {
+				hi = (u - s) / per;
+				lo = (1.0 - u) / per;
+				if (hi < lo) lo = 0.0;
+				else hi = 0.0;
+			}
+		} else {
+			lo = U < 0.5 ? L : 0.0;
+			hi = U < 0.5 ? 0.0 : L;
+			if (uTo < 0.9999) hi = max(hi, (U - uTo) / per);
+			if (uFrom > 0.0001) lo = max(lo, (uFrom - U) / per);
+		}
+		float d = length(vec2(X, max(lo, hi)));
+		if (d > H) discard;
+		// ends that are cut straight across, for lines that stop at another one
+		float dc = d, cut = 1.0, aa = across, soft = 0.75 * aa + 0.2;
+		if (uCut.x < 90.0 && uClosed < 0.5) {
+			float z = lo > 0.0 ? lo : (uFrom - U) / per;
+			if (lo > 0.0) dc = abs(X);
+			cut *= 1.0 - smoothstep(-soft, soft, z - uCut.x);
+		}
+		if (uCut.y < 90.0 && uClosed < 0.5) {
+			float z = hi > 0.0 ? hi : (U - uTo) / per;
+			if (hi > 0.0) dc = abs(X);
+			cut *= 1.0 - smoothstep(-soft, soft, z - uCut.y);
+		}
 		// where the light is strongest, wandering along the thread
-		float w = 0.5 + 0.5 * cos(k * (U * uWaves - uTime * uSpeed - uPhase));
-		w = w * w * w;
-		float w2 = 0.5 + 0.5 * cos(k * (U * uWaves * mix(1.7, 2.0, uClosed) - uTime * uSpeed * 1.37 - uPhase * 2.3));
-		float I = mix(0.34 + w, 0.60 + 0.42 * w, uOwn) + 0.18 * w2;
-		// the head of a thread that is still growing
-		float head = exp(-pow((U - uTo) / 0.02, 2.0)) * step(uTo, 0.9995);
-		I += 1.1 * head;
-		// its ends are soft; a closed one has none once it has come round
-		float ends = mix(smoothstep(0.0, 0.05, U) * smoothstep(1.0, 0.95, U), 1.0, uClosed * smoothstep(0.96, 1.0, uTo));
-		float e = ends * (1.0 - smoothstep(uTo, uTo + 0.02, U)) * smoothstep(uFrom - 0.02, uFrom + 0.02, U);
+		const float k = 6.2831853;
+		float waves = uClosed > 0.5 ? max(1.0, floor(uWaves + 0.5)) : uWaves;
+		float w = 0.5 + 0.5 * cos(k * (U * waves - uTime * uSpeed - uPhase));
+		w *= w;
+		float w2 = 0.5 + 0.5 * cos(k * (U * (uClosed > 0.5 ? waves + 1.0 : waves * 1.7) - uTime * uSpeed * 1.37 - uPhase * 2.3));
+		// the bright tip of a line that is still growing goes out before it has arrived
+		float tip = uTo < 0.9999 ? exp(-pow((uTo - U) / per / 26.0, 2.0)) * smoothstep(2.0, 90.0, rest) : 0.0;
+		float I = 0.66 + mix(0.42, 0.26, uOwn) * w + 0.10 * w2 + 0.55 * tip;
+		float ends = uSoft > 0.0 ? smoothstep(0.0, uSoft, U) * smoothstep(0.0, uSoft, 1.0 - U) : 1.0;
+		// the colours of a closed line go there and back, so that they have no seam either
+		float y = uClosed > 0.5 ? 1.0 - abs(2.0 * U - 1.0) : U;
+		vec3 c = mix(spectrum(uHue + 0.55 * y - uTime * 0.045 * step(1e-5, uSpeed) + uPhase * 0.35), uTone, uOwn);
 		// (never thinner than the finest line a screen can show)
-		float cw = max(uWidth, 0.55 / uScale);
-		float core = exp(-X * X / (2.0 * cw * cw));
-		float halo = exp(-abs(X) / (uHalo * 0.20)) * (1.0 - smoothstep(0.75 * uHalo, uHalo, abs(X)));
-		vec3 c = mix(spectrum(uHue + 0.55 * U - uTime * 0.045 * step(1e-5, uSpeed) + uPhase * 0.35), uTone, uOwn);
-		#ifdef DAY
-		float ink = core * min(1.0, 0.55 + 0.4 * I) + (1.0 - core) * halo * 0.13 * min(1.0, I);
-		gl_FragColor = vec4(c * (1.0 - 0.12 * core), clamp(ink * e * uStrength, 0.0, 1.0));
-		#else
-		vec3 col = mix(c, vec3(1.0, 0.97, 0.9), mix(0.45 * w + 0.4 * head, 0.08 * w + 0.3 * head, uOwn)) * core * 0.95;
-		col += c * halo * 0.42 * (0.4 + w + head);
-		gl_FragColor = light(col * I * e * uStrength);
-		#endif
+		gl_FragColor = line(dc, cut, d, aa, max(uWidth, 0.55 / uScale), H, c, w * mix(1.0, 0.45, uOwn), tip, I, ends * uStrength);
 	}
 `;
 
@@ -99,18 +170,25 @@ export interface ThreadOptions {
 	hue?: number;
 	/** one colour of its own instead: then only the brightness travels */
 	tone?: PaletteName;
-	/** it comes back to where it began (give it a whole number of waves) */
-	closed?: boolean;
+	/** the share of the line, at either end, over which it goes out softly: only for lines that run on for ever */
+	soft?: number;
+	/**
+	 * Its ends are round. For a line that stops at another one they are cut straight across instead: how many of those
+	 * pixels past its last point (minus: before it). One number, or one for the start and one for the end; null: round.
+	 */
+	cut?: number | [start: number | null, end: number | null];
 	order?: number;
 }
 
 const calm = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/** A line along any path. If the path comes back to where it began, the line is closed and has no seam. */
 export class Thread {
 	mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
 	u: Record<string, THREE.IUniform>;
 	private P: THREE.BufferAttribute;
 	private D: THREE.BufferAttribute;
+	private B: THREE.BufferAttribute;
 	private c = new THREE.Vector3();
 	private d = new THREE.Vector3();
 
@@ -121,16 +199,22 @@ export class Thread {
 		const g = new THREE.BufferGeometry();
 		const S: number[] = [];
 		const I: number[] = [];
-		for (let i = 0; i <= n; i++) {
-			S.push(i / n, -1, i / n, 1);
-			if (i < n) I.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 2, 2 * i + 1, 2 * i + 3);
+		// (one more piece at either end, for the round ends)
+		const m = n + 3;
+		for (let i = 0; i < m; i++) {
+			const [x, end] = [clamp((i - 1) / n), i === 0 ? -1 : i === m - 1 ? 1 : 0];
+			S.push(x, -1, end, x, 1, end);
+			if (i < m - 1) I.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 2, 2 * i + 1, 2 * i + 3);
 		}
-		this.P = new THREE.BufferAttribute(new Float32Array(6 * (n + 1)), 3);
-		this.D = new THREE.BufferAttribute(new Float32Array(6 * (n + 1)), 3);
-		g.setAttribute('position', this.P);
-		g.setAttribute('aDir', this.D);
-		g.setAttribute('aS', new THREE.Float32BufferAttribute(S, 2));
+		const make = (name: string) => {
+			const a = new THREE.BufferAttribute(new Float32Array(6 * m), 3);
+			g.setAttribute(name, a);
+			return a;
+		};
+		[this.P, this.D, this.B] = [make('position'), make('aDir'), make('aBend')];
+		g.setAttribute('aS', new THREE.Float32BufferAttribute(S, 3));
 		g.setIndex(I);
+		const cut = Array.isArray(o.cut) ? o.cut : [o.cut, o.cut];
 		this.u = {
 			uSize: { value: new THREE.Vector2(1, 1) },
 			uScale: { value: 1 },
@@ -138,7 +222,7 @@ export class Thread {
 			uWidth: { value: o.width ?? 1.3 },
 			uTime: { value: 0 }, // (Scene3D lets it run while the scene moves)
 			uTo: { value: 1 },
-			uFrom: { value: o.closed ? -1 : 0 },
+			uFrom: { value: 0 },
 			uStrength: { value: 1 },
 			uPhase: { value: o.phase ?? 0 },
 			uSpeed: { value: calm() ? 0 : (o.speed ?? 0.16) },
@@ -146,7 +230,9 @@ export class Thread {
 			uHue: { value: o.hue ?? 0 },
 			uTone: { value: shaderColor(o.tone ?? 'gold') },
 			uOwn: { value: o.tone ? 1 : 0 },
-			uClosed: { value: o.closed ? 1 : 0 }
+			uSoft: { value: o.soft ?? 0 },
+			uCut: { value: new THREE.Vector2(cut[0] ?? 99, cut[1] ?? 99) },
+			uClosed: { value: 0 }
 		};
 		this.mesh = new THREE.Mesh(
 			g,
@@ -157,8 +243,7 @@ export class Thread {
 				fragmentShader: fragment,
 				transparent: true,
 				depthWrite: false,
-				side: THREE.DoubleSide,
-				blending: glowBlending()
+				side: THREE.DoubleSide
 			})
 		);
 		this.mesh.frustumCulled = false;
@@ -175,28 +260,45 @@ export class Thread {
 
 	/** Lay the thread along a path: x from 0 to 1. */
 	lay(f: Path) {
-		const { n, P, D, c, d } = this;
+		const { n, P, D, B, c, d } = this;
 		const h = 0.5 / n;
-		for (let i = 0; i <= n; i++) {
-			const x = i / n;
+		const m = n + 3;
+		f(0, c);
+		f(1, d);
+		const [gap, x0, y0, z0] = [c.distanceTo(d), c.x, c.y, c.z];
+		let far = 0;
+		for (let i = 0; i < m; i++) {
+			const x = clamp((i - 1) / n);
 			f(Math.min(1, x + h), c);
 			f(Math.max(0, x - h), d);
 			const [dx, dy, dz] = [c.x - d.x, c.y - d.y, c.z - d.z];
+			const [ex, ey, ez] = [c.x + d.x, c.y + d.y, c.z + d.z];
 			f(x, c);
+			far = Math.max(far, Math.abs(c.x - x0) + Math.abs(c.y - y0) + Math.abs(c.z - z0));
+			const inside = x - h >= 0 && x + h <= 1;
 			for (const j of [2 * i, 2 * i + 1]) {
 				P.setXYZ(j, c.x, c.y, c.z);
 				D.setXYZ(j, dx, dy, dz);
+				if (inside) B.setXYZ(j, ex - 2 * c.x, ey - 2 * c.y, ez - 2 * c.z);
+				else B.setXYZ(j, 0, 0, 0);
 			}
 		}
-		P.needsUpdate = D.needsUpdate = true;
+		const closed = far > 1e-6 && gap < 1e-4 * far;
+		this.u.uClosed.value = closed ? 1 : 0;
+		if (closed) {
+			// on both sides of the seam it goes the same way
+			f(h, c);
+			f(1 - h, d);
+			for (const i of [0, 1, m - 2, m - 1]) for (const j of [2 * i, 2 * i + 1]) D.setXYZ(j, c.x - d.x, c.y - d.y, c.z - d.z);
+		}
+		P.needsUpdate = D.needsUpdate = B.needsUpdate = true;
 		return this;
 	}
 
 	/** How much of it is drawn (up to `to`, from `from` on), and how strong it is. */
 	at(to = 1, strength = 1, from = 0) {
 		this.u.uTo.value = to;
-		// (a thread that has come round has no beginning either)
-		this.u.uFrom.value = this.u.uClosed.value && to >= 1 && from <= 0 ? -1 : from;
+		this.u.uFrom.value = from;
 		this.u.uStrength.value = strength;
 		this.mesh.visible = strength > 0.002 && to > 0.0005 && from < 0.9995;
 	}

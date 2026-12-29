@@ -80,7 +80,7 @@
 			];
 			const tint = TINT.map((row) => row.map((x) => washColor(x).convertLinearToSRGB()));
 			const B = [0, 1, 2, 3].map((k) => new Block(2, 2, th, { tint: TINT[0][k], r: 0.035, edge: 0.16, cells: U, corner: [k % 2 ? 1 : -1, k > 1 ? -1 : 1] }));
-			const crack = [0, 1].map((i) => new Thread(60, { tone: 'gold', width: 1.5, halo: 10, waves: 0.8, phase: 0.4 * i, order: 1.8 }));
+			const crack = [0, 1].map((i) => new Thread(60, { tone: 'gold', width: 1.5, halo: 10, waves: 0.8, soft: 0.08, phase: 0.4 * i, order: 1.8 }));
 			const light = new Spark('gold', 0.085);
 			G.add(...B, ...crack.map((x) => x.mesh), light);
 			const at = { a: new Follow(a, 11), c: new Follow(c, 11), T: new Follow(T, 6), sq: new Follow(sq ? 1 : 0, 6), warm: new Follow(0, 12) };

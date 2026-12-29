@@ -48,7 +48,11 @@
 	const at = (s: number, r: number): [number, number] => [r * Math.cos(ang(s)), r * Math.sin(ang(s))];
 
 	function arc(s0: number, s1: number, r: number) {
-		if (s1 <= s0 + 1e-6) return '';
+		// (its round ends are part of its length: it stops at the hand, not beyond it)
+		const cap = (2.5 / r) * (n / (2 * Math.PI));
+		s0 += cap;
+		s1 -= cap;
+		if (s1 <= s0) return '';
 		const [x0, y0] = at(s0, r);
 		const [x1, y1] = at(s1, r);
 		const large = s1 - s0 > n / 2 ? 1 : 0;

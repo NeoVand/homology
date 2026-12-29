@@ -260,7 +260,7 @@ export function roundCity() {
 
 	// the plan in fire, the light on the roads, and the river
 	const plan = [R1, R2, R3].map((r, i) => {
-		const thread = new Thread(200, { width: 1.8, halo: 15, waves: 2, tone: 'gold' });
+		const thread = new Thread(200, { width: 1.8, halo: 15, soft: 0.05, waves: 2, tone: 'gold' });
 		G.add(thread.mesh);
 		const lift = (rise: number) => {
 			const y = 0.015 + [0.24, 0.38, 0.2][i] * ease((rise - [0.1, 0.2, 0.45][i] * 0.62) / 0.38);
@@ -269,7 +269,7 @@ export function roundCity() {
 		return { thread, late: 0.12 * i, lift };
 	});
 	const roads = gate.map((g, i) => {
-		const thread = new Thread(160, { width: 1.5, halo: 12, waves: 1.6, phase: 0.23 * i, hue: 0.05, speed: 0.3 });
+		const thread = new Thread(160, { width: 1.5, halo: 12, soft: 0.05, waves: 1.6, phase: 0.23 * i, hue: 0.05, speed: 0.3 });
 		G.add(thread.mesh);
 		return thread.lay((x, o) => {
 			const r = 0.78 + 12.2 * Math.pow(1 - x, 1.7);
@@ -277,7 +277,7 @@ export function roundCity() {
 		});
 	});
 	const river = [0, 1, 2, 3, 4].map((i) => {
-		const thread = new Thread(160, { width: 1.1, halo: 9, waves: 2.2, phase: 0.17 * i, speed: 0.22, tone: i % 2 ? 'teal' : 'blue' });
+		const thread = new Thread(160, { width: 1.1, halo: 9, soft: 0.05, waves: 2.2, phase: 0.17 * i, speed: 0.22, tone: i % 2 ? 'teal' : 'blue' });
 		G.add(thread.mesh);
 		return thread.lay((x, o) => {
 			const r = 4.3 + 0.075 * i + 0.2 * Math.sin(5 * x + 0.4) + 7 * Math.pow(Math.abs(x - 0.5) * 2, 3);

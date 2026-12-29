@@ -25,7 +25,7 @@ export class Helicoid {
 		public storeys = 2
 	) {
 		this.k = Math.max(64, 26 * storeys);
-		this.bars = Array.from({ length: storeys + 1 }, () => ({ y: 0, turn: 0, line: new Thread(60, { width: 1.5, halo: 11, waves: 0.8 }), dots: [] as Spark[] }));
+		this.bars = Array.from({ length: storeys + 1 }, () => ({ y: 0, turn: 0, line: new Thread(60, { width: 1.5, halo: 11, waves: 0.8, soft: 0.05 }), dots: [] as Spark[] }));
 		for (let i = -n; i <= n; i++) {
 			const thread = new Thread(Math.max(150, 60 * storeys), { width: 1.3, halo: 9, waves: 0.8, phase: 0.07 * (i + n), hue: i < 0 ? 0.42 : i ? 0 : 0.1 });
 			this.g.add(thread.mesh);

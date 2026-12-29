@@ -107,7 +107,7 @@
 				});
 			});
 			const corners = [up, left, down, right];
-			const rim = new Thread(480, { width: 2.2, halo: 15, waves: 2, tone: 'teal', closed: true }).lay(round(corners));
+			const rim = new Thread(480, { width: 2.2, halo: 15, waves: 2, tone: 'teal' }).lay(round(corners));
 			const darts = corners.map((p, i) => {
 				const q = corners[(i + 1) % 4];
 				return onGlass(dart(p.clone().lerp(q, 0.54), q.clone().sub(p), Z, 'teal', 0.26));
@@ -159,7 +159,7 @@
 			const tiles = new Tiles(all.flatMap((x) => x.P), { edge: 0.055, rings: all.map((x) => x.ring) });
 			const turns = [...all].sort((a, b) => a.c.length() - b.c.length()).map(({ c, ring }): Turn => ({ c, ring, x: V(1), y: V(0, 1), r: 0.169 * k }));
 			const curls = onGlass(new Curls(turns, 'gold', 0.1));
-			const rim = new Thread(720, { width: 2.4, halo: 16, waves: 2, tone: 'teal', closed: true });
+			const rim = new Thread(720, { width: 2.4, halo: 16, waves: 2, tone: 'teal' });
 			const darts = Array.from({ length: 6 }, () => onGlass(dart(V(), V(1), Z, 'teal', 0.26)));
 			G.add(tiles, curls, inked(rim), ...darts);
 			const [draw, meet, wide] = [new Clock(reducedMotion ? 3 : 0), new Clock(cancelled ? 3 : 0), new Follow(size, 5)];

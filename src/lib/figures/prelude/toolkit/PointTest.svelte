@@ -111,7 +111,7 @@
 			field.renderOrder = 1.2;
 			B.g.add(field);
 			const FR = B.front();
-			const shape = new Thread(400, { width: 2.7, halo: 17, waves: 1, tone: 'gold', closed: test.closed, order: 3.5 }).lay(
+			const shape = new Thread(400, { width: 2.7, halo: 17, waves: 1, soft: test.closed ? 0 : 0.04, tone: 'gold', order: 3.5 }).lay(
 				evenly((s, o) => {
 					const [p, q] = test.curve(s, X + 0.55, Y + 0.55);
 					return B.P(p, q, 0, o);

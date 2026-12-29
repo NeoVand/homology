@@ -64,7 +64,7 @@
 					return out;
 				};
 				const make = (behind: boolean) => {
-					const x = new Thread(240 * turns, { width: 2.1, halo: 14, waves: turns, tone: TONES[k], closed: true, phase: 0.13 * k, order: behind ? 4.8 : 5 });
+					const x = new Thread(240 * turns, { width: 2.1, halo: 14, waves: turns, tone: TONES[k], phase: 0.13 * k, order: behind ? 4.8 : 5 });
 					x.mesh.material.depthTest = !behind;
 					x.lay(path);
 					G.add(x.mesh);

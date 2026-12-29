@@ -66,9 +66,8 @@
 			G.add(D.g);
 			// the full rounds, those that go backwards, and the steps that are left over (the last round once it has been
 			// completed goes over into the others)
-			// (`closed`: they end in a bead and need no soft end of their own)
-			const rounds = new Thread(1200, { width: 1.25, halo: 9, waves: 9, closed: true });
-			const back = new Thread(500, { width: 1.25, halo: 9, waves: 3, tone: 'violet', closed: true });
+			const rounds = new Thread(1200, { width: 1.25, halo: 9, waves: 9 });
+			const back = new Thread(500, { width: 1.25, halo: 9, waves: 3, tone: 'violet' });
 			const rest = [0, 1].map(() => new Thread(90, { width: 2.4, halo: 16, waves: 0.6, tone: 'gold' }));
 			const plumb = new Thread(40, { width: 1.1, halo: 9, waves: 1, tone: 'gold' });
 			const beads = new Beads(most + 1, 0.062);

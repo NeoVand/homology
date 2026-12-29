@@ -14,20 +14,20 @@ const at = (w: Wire, name: string, i: number) => {
 };
 
 describe('lines that meet', () => {
-	it('give every corner to exactly one of the lines that end there', () => {
+	it('put the lines that end at a corner in an order, so that every pixel there belongs to one of them', () => {
 		const box = boxWire(V(), V(1, 1, 1));
 		expect(box.E).toHaveLength(12);
-		const owners = Array(8).fill(0);
+		const ranks: number[][] = Array.from({ length: 8 }, () => []);
 		box.E.forEach(([a, b], i) => {
-			owners[a] += own(box, i)[0];
-			owners[b] += own(box, i)[1];
+			ranks[a].push(own(box, i)[0]);
+			ranks[b].push(own(box, i)[1]);
 		});
-		expect(owners).toEqual(Array(8).fill(1));
+		for (const r of ranks) expect(r.sort()).toEqual([0, 1, 2]);
 	});
 	it('have open ends where nothing meets them', () => {
 		const path = chain([V(0), V(1), V(1, 1)]);
-		expect(own(path, 0)).toEqual([-1, 1, 1]);
-		expect(own(path, 1)).toEqual([0, -1, 1]);
+		expect(own(path, 0)).toEqual([-1, 0, 1]);
+		expect(own(path, 1)).toEqual([1, -1, 1]);
 		// the second line has not reached the corner of the first one's far end any more once it is gone
 		path.to[1] = 0;
 		path.set();

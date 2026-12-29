@@ -34,7 +34,7 @@ export class Dial {
 		ctx: SceneContext,
 		public q: DialOptions
 	) {
-		this.line = new Thread(240, { width: 1.1, halo: 9, waves: 2, order: 1.5, closed: true });
+		this.line = new Thread(240, { width: 1.1, halo: 9, waves: 2, order: 1.5 });
 		this.line.lay((x, o) => o.copy(this.pos(x * q.n)));
 		this.g.add(this.line.mesh);
 		for (let k = 0; k < q.n; k++) {

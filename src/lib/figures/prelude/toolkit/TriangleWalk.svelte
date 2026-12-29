@@ -87,7 +87,7 @@
 			const G = new THREE.Group();
 			scene.add(G);
 			const R = 1.75;
-			const rim = new Thread(200, { width: 1.3, halo: 10, waves: 2, closed: true }).lay((x, o) => o.copy(at(R, x * TAU)));
+			const rim = new Thread(200, { width: 1.3, halo: 10, waves: 2 }).lay((x, o) => o.copy(at(R, x * TAU)));
 			G.add(rim.mesh);
 			const marks = (n: number, tone: PaletteName, big: number) => {
 				const w = lattice(
@@ -185,7 +185,7 @@
 			const f = corners.map((c) => c.map((x) => new Follow(x, 16)));
 			const P = corners.map((c) => V(c[0], c[1]));
 			const E = [0, 1, 2].map(() => new Thread(60, { width: 2.2, halo: 14, waves: 0.8, order: 4 }));
-			const on = [0, 1, 2].map(() => new Thread(20, { width: 1.1, halo: 8, waves: 0.6, tone: 'blue', order: 2.5 }));
+			const on = [0, 1, 2].map(() => new Thread(20, { width: 1.1, halo: 8, waves: 0.6, soft: 0.12, tone: 'blue', order: 2.5 }));
 			const dots = TONES.map((c) => new Spark(c, 0.085, 7));
 			const outer = TONES.map((c) => new Wedge(1, c, 3, 40));
 			const warm = dots.map(() => new Follow(0, 14));
@@ -253,7 +253,7 @@
 			D.position.copy(narrow ? V(0, -2.35, 0) : V(2.95, 0.2, 0));
 			scene.add(D);
 			const full = TONES.map((c) => new Wedge(R, c, 3, 60));
-			const rim = new Thread(160, { width: 1.2, halo: 9, waves: 1, closed: true, tone: 'blue' }).lay((x, o) => o.copy(at(R, x * TAU)));
+			const rim = new Thread(160, { width: 1.2, halo: 9, waves: 1, tone: 'blue' }).lay((x, o) => o.copy(at(R, x * TAU)));
 			const hand = new Thread(12, { width: 2.2, halo: 14, waves: 0.3, tone: 'gold', order: 5 });
 			const tip = new Spark('gold', 0.075, 7);
 			D.add(...full, rim.mesh, hand.mesh, tip);

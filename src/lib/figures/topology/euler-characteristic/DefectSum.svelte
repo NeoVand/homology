@@ -72,7 +72,7 @@
 		const home = narrow ? V(0, 1.45, 0) : V(-2.75, 0.2, 0);
 		const D = narrow ? [V(-1.18, -1.45, 0), V(1.18, -1.45, 0)] : [V(1.05, 0.2, 0), V(3.62, 0.2, 0)];
 		const rims = D.map((d) => {
-			const l = new Thread(160, { width: 1.2, halo: 9, waves: 1, closed: true, tone: 'blue' }).lay((x, o) => o.set(d.x + R * Math.cos(x * TAU), d.y + R * Math.sin(x * TAU), 0));
+			const l = new Thread(160, { width: 1.2, halo: 9, waves: 1, tone: 'blue' }).lay((x, o) => o.set(d.x + R * Math.cos(x * TAU), d.y + R * Math.sin(x * TAU), 0));
 			scene.add(l.mesh);
 			return l;
 		});

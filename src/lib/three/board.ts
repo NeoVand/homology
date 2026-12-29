@@ -107,7 +107,7 @@ export class Board {
 		this.grid = lattice(L, { width: 0.72, halo: 6, tone: 'blue', soft: 0.055, order: 1.5 });
 		this.g.add(this.grid.mesh);
 		this.lines = [X, Y].map((R, i) => {
-			const line = new Thread(60, { width: 1.6, halo: 11, waves: 0.8, order: 1.5, tone: o.tone === undefined ? 'ivory' : (o.tone ?? undefined) }).lay(straight(V((R[0] - past) * u), V((R[1] + past) * u)));
+			const line = new Thread(60, { width: 1.6, halo: 11, waves: 0.8, soft: 0.055, order: 1.5, tone: o.tone === undefined ? 'ivory' : (o.tone ?? undefined) }).lay(straight(V((R[0] - past) * u), V((R[1] + past) * u)));
 			(i ? this.up : this.g).add(line.mesh);
 			return line;
 		});

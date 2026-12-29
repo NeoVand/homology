@@ -263,7 +263,7 @@
 			];
 			// where the two kinds meet the ring bends neither way: there they become one thread of light, above and below
 			const meet = [1, -1].map((z) => {
-				const l = new Thread(220, { width: 2.2, halo: 15, waves: 1, closed: true, order: 4 }).lay((x, o) => o.set(R * Math.cos(TAU * x), z * (r + 0.012), R * Math.sin(TAU * x)));
+				const l = new Thread(220, { width: 2.2, halo: 15, waves: 1, order: 4 }).lay((x, o) => o.set(R * Math.cos(TAU * x), z * (r + 0.012), R * Math.sin(TAU * x)));
 				G.add(l.mesh);
 				return l;
 			});

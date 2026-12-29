@@ -77,7 +77,7 @@
 		/** how the reader has turned each picture: it stays so when they come back to it */
 		const hands: Partial<Record<View, ReturnType<typeof turnable>>> = {};
 		const circle = (g: InstanceType<typeof THREE.Group>, r: number, h: number, tone: PaletteName, width: number, halo: number) => {
-			const T = new Thread(160, { width, halo, waves: 1, closed: true, tone }).lay((x, o) => o.set(r * Math.cos(TAU * x), h, -r * Math.sin(TAU * x)));
+			const T = new Thread(160, { width, halo, waves: 1, tone }).lay((x, o) => o.set(r * Math.cos(TAU * x), h, -r * Math.sin(TAU * x)));
 			g.add(T.mesh);
 			return T;
 		};
@@ -87,13 +87,13 @@
 			const G = new THREE.Group();
 			scene.add(G);
 			const radius = (h: number) => (what === 'ball' ? Math.sqrt(Math.max(0, 4 - h * h)) : Math.abs(h));
-			const axis = new Thread(40, { width: 1.5, halo: 10, waves: 0.8 }).lay(straight(V(0, -2.75 * u, 0), V(0, 2.75 * u, 0)));
+			const axis = new Thread(40, { width: 1.5, halo: 10, waves: 0.8, soft: 0.055 }).lay(straight(V(0, -2.75 * u, 0), V(0, 2.75 * u, 0)));
 			const sheet = new Sheet(4.7 * u, 4.7 * u);
 			G.add(axis.mesh, sheet.g);
 			const rings = Array.from({ length: 17 }, (_, i) => (i - 8) / 4)
 				.filter((h) => radius(h) > 0.01)
 				.map((h) => ({ h, T: circle(G, u * radius(h), u * h, 'gold', Number.isInteger(h) ? 1.9 : 1.5, 11), k: new Follow(0, 9) }));
-			const cut = new Thread(200, { width: 2.8, halo: 18, waves: 1, closed: true, tone: 'gold', order: 5.4 });
+			const cut = new Thread(200, { width: 2.8, halo: 18, waves: 1, tone: 'gold', order: 5.4 });
 			const point = new Spark('gold', 0.085, 8);
 			G.add(cut.mesh, point);
 			const halves = what === 'cones' ? ([1, -1] as const).map((d) => new HalfCone(u, d)) : [];
@@ -182,8 +182,8 @@
 			});
 			rays.forEach((r) => r.L.forEach((l) => G.add(l.T.mesh)));
 			// the edge of the cut: one line for a closed curve, two where the rim interrupts it
-			const line = (closed: boolean, width: number) => new Thread(400, { width, halo: 18, waves: 1, tone: 'gold', closed, order: 5.5 });
-			const E = [line(true, 3), line(false, 3), line(false, 3)];
+			const line = (width: number) => new Thread(400, { width, halo: 18, waves: 1, tone: 'gold', order: 5.5 });
+			const E = [line(3), line(3), line(3)];
 			E.forEach((l) => G.add(l.mesh));
 			const sheet = new Sheet(3.9, 4.1);
 			G.add(sheet.g);
@@ -193,7 +193,7 @@
 			const R = new THREE.Group();
 			R.position.copy(PLACE.flat);
 			scene.add(R);
-			const flat = [line(true, 2.7), line(false, 2.7), line(false, 2.7)];
+			const flat = [line(2.7), line(2.7), line(2.7)];
 			flat.forEach((l) => R.add(l.mesh));
 			const FLAT = 0.82;
 			const face = new Sheet(3.9, 4.1);
@@ -207,7 +207,7 @@
 			const [ecc, aa] = [Math.sqrt(0.4), 1.95];
 			const bb = aa * Math.sqrt(1 - ecc * ecc);
 			const [sun, comet] = [new Spark('gold', 0.17, 9), new Spark(theme.day ? 'blue' : 'ivory', 0.075, 7)];
-			const tail = Array.from({ length: 9 }, () => new Thread(20, { width: 1.6, halo: 12, tone: 'blue' }));
+			const tail = Array.from({ length: 9 }, () => new Thread(20, { width: 1.6, halo: 12, soft: 0.5, tone: 'blue' }));
 			const PS = 1.66;
 			const PC = 1 / (Math.SQRT2 * u * 0.62 * PS);
 			const fly = (x: number, o = V()) => {
@@ -216,7 +216,7 @@
 			};
 			const ghosts = new Beads(13, 0.075, 'gold', 'gold');
 			const ball = new Spark('gold', 0.13, 7);
-			const ground = new Thread(20, { width: 1.4, halo: 10, tone: 'blue' }).lay(straight(V(-2.4, -1.91, 0), V(2.4, -1.91, 0)));
+			const ground = new Thread(20, { width: 1.4, halo: 10, soft: 0.12, tone: 'blue' }).lay(straight(V(-2.4, -1.91, 0), V(2.4, -1.91, 0)));
 			R.add(sun, comet, ...tail.map((l) => l.mesh), ghosts.g, ball, ground.mesh);
 			const lamp = new Lamp();
 			lamp.g.position.set(0, -0.1, 0);

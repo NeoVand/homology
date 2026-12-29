@@ -2,9 +2,9 @@
 // exactly one of the lines, the one it is closest to, so a corner is neither open nor twice as bright: it is the joint
 // of the two strokes, exact at any size and from any side.
 import * as THREE from 'three';
-import { dayDefine, glowBlending, shaderColor, type PaletteName } from './materials';
+import { dayDefine, shaderColor, type PaletteName } from './materials';
 import { clamp } from './motion';
-import { lightGLSL, spectrumGLSL } from './thread';
+import { coverGLSL, lineGLSL, spectrumGLSL } from './thread';
 
 /** how many neighbours a line can have at each of its ends */
 const NEIGHBOURS = 4;
@@ -38,7 +38,6 @@ const vertex = /* glsl */ `
 	attribute vec2 iFlow;
 	uniform vec2 uSize;
 	uniform float uHalo, uScale, uLift;
-	varying vec2 S;
 	flat varying vec4 vAB, ${names('n').join(', ')}, vOwn, vTone;
 	flat varying vec2 vFlow, vDeep;
 	mat4 M;
@@ -70,66 +69,70 @@ const vertex = /* glsl */ `
 		float l = length(d);
 		d = l > 1e-5 ? d / l : vec2(1.0, 0.0);
 		vec2 c = mix(a, b, position.x) + d * (position.x * 2.0 - 1.0) * reach + vec2(-d.y, d.x) * position.y * reach;
-		S = c;
 		gl_Position = p.w < 0.01 || q.w < 0.01 || iOwn.z < 0.002 ? vec4(9.0, 9.0, 9.0, 1.0) : vec4(c / uSize * 2.0 - 1.0, mix(depthOf(iA, p), depthOf(iB, q), position.x), 1.0);
 	}
 `;
 
 const fragment = /* glsl */ `
 	uniform float uTime, uStrength, uHue, uSpeed, uFlow, uWaves, uWidth, uHalo, uScale, uSoft;
-	varying vec2 S;
+	uniform vec2 uSize, uPixels;
 	flat varying vec4 vAB, ${names('n').join(', ')}, vOwn, vTone;
 	flat varying vec2 vFlow, vDeep;
-	${lightGLSL}
+	${coverGLSL}
 	${spectrumGLSL}
+	${lineGLSL}
+	vec2 S;
+	// always worked out from the same end, whoever asks: two lines at a corner get the very same numbers, bit for bit
 	float along(vec2 p, vec2 a, vec2 b, out float h) {
+		bool swap = a.x > b.x || (a.x == b.x && a.y > b.y);
+		if (swap) {
+			vec2 c = a;
+			a = b;
+			b = c;
+		}
 		vec2 e = b - a;
 		float l = dot(e, e);
 		h = l > 1e-6 ? clamp(dot(p - a, e) / l, 0.0, 1.0) : 0.0;
-		return distance(p, a + h * e);
+		float d = h <= 0.0 ? distance(p, a) : h >= 1.0 ? distance(p, b) : distance(p, a + h * e);
+		if (swap) h = 1.0 - h;
+		return d;
 	}
-	// a neighbour lies closer: the pixel is his (own: 1 for the first line at a corner, 0 for the others, -1 for an open end)
-	bool his(vec2 at, vec2 there, float d) {
-		float z;
-		return distance(there, at) > 1e-3 && along(S, at, there, z) < d - 1e-4;
+	// Who draws this pixel? The nearest line, and at a corner of equals the one that comes first. Along the seam, a hundredth of
+	// a pixel wide, two lines share it, and their shares add up to one: no gap, no spark. (first: how many of the neighbours
+	// come before this line; -1 at an open end)
+	float others(vec2 at, vec2 to[${NEIGHBOURS}], float first, float d) {
+		if (first < -0.5) return 0.0;
+		float z, all = 0.0;
+		for (int i = 0; i < ${NEIGHBOURS}; i++) {
+			if (distance(to[i], at) < 1e-3) continue;
+			float rank = float(i) < first - 0.5 ? float(i) : float(i) + 1.0;
+			all += exp(min(60.0, (d - along(S, at, to[i], z) + 0.012 * (first - rank)) / 0.0015));
+		}
+		return all;
 	}
 	void main() {
+		S = gl_FragCoord.xy * uSize / uPixels;
 		float h;
 		float d = along(S, vAB.xy, vAB.zw, h);
 		if (d > uHalo * uScale) discard;
-		if (vOwn.x > -0.5) {
-			if (h <= 0.0 && vOwn.x < 0.5) discard;
-			if (${names('n')
-				.map((n) => `his(vAB.xy, ${n}.xy, d)`)
-				.join(' || ')}) discard;
-		}
-		if (vOwn.y > -0.5) {
-			if (h >= 1.0 && vOwn.y < 0.5) discard;
-			if (${names('n')
-				.map((n) => `his(vAB.zw, ${n}.zw, d)`)
-				.join(' || ')}) discard;
-		}
+		vec2 there[${NEIGHBOURS}];
+		${names('n').map((n, i) => `there[${i}] = ${n}.xy;`).join(' ')}
+		float share = 1.0 + others(vAB.xy, there, vOwn.x, d);
+		${names('n').map((n, i) => `there[${i}] = ${n}.zw;`).join(' ')}
+		share += others(vAB.zw, there, vOwn.y, d);
+		if (share > 400.0) discard;
 		// how far along the line in space, not on the screen
 		float v = (h / vDeep.y) / ((1.0 - h) / vDeep.x + h / vDeep.y);
 		float y = mix(vFlow.x, vFlow.y, v);
 		float w = 0.5 + 0.5 * cos(6.2831853 * (y * uWaves - uTime * uSpeed));
 		w *= w;
 		float own = vTone.a, X = d / uScale;
-		float I = mix(0.62 + 0.5 * w, 0.78 + 0.3 * w, own);
+		float I = 0.74 + mix(0.34, 0.20, own) * w;
 		float ends = uSoft > 0.0 ? smoothstep(0.0, uSoft, v) * smoothstep(0.0, uSoft, 1.0 - v) : 1.0;
-		// (never thinner than the finest line a screen can show)
-		float cw = max(uWidth, 0.55 / uScale);
-		float core = exp(-X * X / (2.0 * cw * cw));
-		float halo = exp(-X / (uHalo * 0.20)) * (1.0 - smoothstep(0.75 * uHalo, uHalo, X));
 		vec3 c = mix(spectrum(uHue + y * uFlow - uTime * 0.045 * step(1e-5, uSpeed)), vTone.rgb, own);
-		#ifdef DAY
-		float ink = core * min(1.0, 0.55 + 0.4 * I) + (1.0 - core) * halo * 0.13 * min(1.0, I);
-		gl_FragColor = vec4(c * (1.0 - 0.12 * core), clamp(ink * ends * vOwn.z * uStrength, 0.0, 1.0));
-		#else
-		vec3 col = mix(c, vec3(1.0, 0.97, 0.9), mix(0.45 * w, 0.08 * w, own)) * core * 0.95;
-		col += c * halo * 0.42 * (0.4 + w);
-		gl_FragColor = light(col * I * ends * vOwn.z * uStrength);
-		#endif
+		// (never thinner than the finest line a screen can show)
+		gl_FragColor = line(X, 1.0, X, uSize.x / uPixels.x / uScale, max(uWidth, 0.55 / uScale), uHalo, c, w * mix(1.0, 0.45, own), 0.0, I, ends * vOwn.z * uStrength);
+		gl_FragColor.a /= share;
 	}
 `;
 
@@ -177,6 +180,7 @@ export class Wire {
 		E.forEach((_, i) => this.paint(i, (Array.isArray(o.tone) ? o.tone[i] : o.tone) ?? null));
 		this.u = {
 			uSize: { value: new THREE.Vector2(1, 1) },
+			uPixels: { value: new THREE.Vector2(1, 1) },
 			uScale: { value: 1 },
 			uHalo: { value: o.halo ?? 11 },
 			uWidth: { value: o.width ?? 1.3 },
@@ -199,17 +203,18 @@ export class Wire {
 				transparent: true,
 				depthWrite: false,
 				depthTest: !o.onGlass,
-				side: THREE.DoubleSide,
-				blending: glowBlending()
+				side: THREE.DoubleSide
 			})
 		);
 		this.mesh.frustumCulled = false;
 		this.mesh.renderOrder = o.order ?? 5;
 		this.mesh.onBeforeRender = (renderer, _scene, _camera, _geometry, material) => {
 			const size = this.u.uSize.value as THREE.Vector2;
-			const [w, h] = [size.x, size.y];
+			const pixels = this.u.uPixels.value as THREE.Vector2;
+			const [w, h, p] = [size.x, size.y, pixels.x];
 			renderer.getSize(size);
-			if (w === size.x && h === size.y) return;
+			renderer.getDrawingBufferSize(pixels);
+			if (w === size.x && h === size.y && p === pixels.x) return;
 			this.u.uScale.value = clamp(size.x / 1250, 0.5, 0.75);
 			(material as THREE.ShaderMaterial).uniformsNeedUpdate = true;
 		};
@@ -249,7 +254,8 @@ export class Wire {
 					const z = j === undefined ? here : P[E[j][0] === corner ? E[j][1] : E[j][0]];
 					ends[first + n].setXYZ(i, z.x, z.y, z.z);
 				}
-				return others.length ? (others.every((j) => i < j) ? 1 : 0) : -1;
+				// (how many of them come before this line)
+				return others.length ? others.slice(0, NEIGHBOURS).filter((j) => j < i).length : -1;
 			};
 			own.setXYZW(i, side(a, from[i] <= 0, p, 2), side(b, to[i] >= 1, q, 2 + NEIGHBOURS), there[i] ? k[i] : 0, 0);
 		});

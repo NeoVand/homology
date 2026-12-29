@@ -95,7 +95,7 @@
 		const day = theme.day;
 		const thin = new Lines(5200, { color: day ? 'violet' : 'goldPale', width: 0.011, opacity: day ? 0.5 : 0.42, order: 3 });
 		const thick = new Lines(1600, { color: day ? 'violet' : 'goldPale', width: 0.019, opacity: 0.85, order: 3 });
-		const rim = new Thread(420, { width: 1.8, halo: 13, waves: 0.8, tone: 'gold', closed: true, order: 4 });
+		const rim = new Thread(420, { width: 1.8, halo: 13, waves: 0.8, tone: 'gold', order: 4 });
 		scene.add(glass, thin.obj, thick.obj, rim.mesh);
 
 		let height_: (p: Pt) => number = () => base;

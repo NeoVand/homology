@@ -146,7 +146,7 @@
 			const weight = new Lamp(0.21, 'gold');
 			const n = 36;
 			const all = new Beads(n, 0.06, 'gold', 'blue');
-			const ring = new Thread(220, { width: 1.7, halo: 12, waves: 2, closed: true });
+			const ring = new Thread(220, { width: 1.7, halo: 12, waves: 2 });
 			ring.lay(arc(Q, r));
 			const p = new Spark('gold', 0.095, 8);
 			root.add(pivot, rod.mesh, weight, all.g, ring.mesh, p);
@@ -213,10 +213,10 @@
 			G.position.copy(narrow ? V(0, -2.3) : V(2.55, 0));
 			root.add(G);
 			const glass = glassMesh(surfaceGeometry(torus(R, r), 200, 90), { grid: [28, 12], gridStrength: 0.12 });
-			const core = new Thread(200, { width: 2, halo: 13, tone: 'gold', closed: true });
-			const small = new Thread(120, { width: 2, halo: 13, tone: 'teal', closed: true });
+			const core = new Thread(200, { width: 2, halo: 13, tone: 'gold' });
+			const small = new Thread(120, { width: 2, halo: 13, tone: 'teal' });
 			const N = 26;
-			const copies = Array.from({ length: N }, () => new Thread(80, { width: 1.1, halo: 8, tone: 'teal', closed: true }));
+			const copies = Array.from({ length: N }, () => new Thread(80, { width: 1.1, halo: 8, tone: 'teal' }));
 			const path = new Thread(420, { width: 2, halo: 14, waves: 1.6, tone: 'gold' });
 			const dots = [new Spark('gold', 0.075, 7), new Spark('teal', 0.075, 7)];
 			const H = new Spark('gold', 0.095, 9);

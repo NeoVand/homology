@@ -102,7 +102,7 @@
 				return [Math.max(-r, Math.min(p, q)), Math.min(r, Math.max(p, q))];
 			};
 			const FR = B.front();
-			const curve = new Thread(rule === 'line' ? 60 : 400, { width: 2.7, halo: 17, waves: 1, tone: 'gold', order: 3.5 });
+			const curve = new Thread(rule === 'line' ? 60 : 400, { width: 2.7, halo: 17, waves: 1, soft: 0.07, tone: 'gold', order: 3.5 });
 			// (the graph of |x| has a true corner)
 			const [l, r] = span();
 			const bent = rule === 'abs' ? chain([l, 0, r].map((v) => B.P(v, Math.abs(v))), false, { width: 2.7, halo: 17, tone: 'gold', order: 3.5 }) : null;

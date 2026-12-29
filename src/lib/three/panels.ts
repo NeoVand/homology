@@ -191,9 +191,9 @@ export class Wedge extends THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial
 					uniform vec3 uTone;
 					varying vec2 Q;
 					void main() {
-						// how far it is to the nearest of its three sides; a whole turn has no sides, only its rim
+						// how far it is to the nearest of its three sides; a whole turn has no sides and no seam, only its rim
 						float r = Q.x * uR, s = Q.y * uBy, d = min(uR - r, min(r * s, r * (uBy - s)) + 1.2 * smoothstep(5.7, 6.283, uBy));
-						float rim = exp(-d / (0.10 * uR)), hair = exp(-pow(d / (0.022 * uR), 2.0)), sw = 0.5 + 0.5 * sin(3.0 * Q.y + 2.4 * Q.x - uTime * 0.5);
+						float rim = exp(-d / (0.10 * uR)), hair = exp(-pow(d / (0.022 * uR), 2.0)), sw = 0.5 + 0.5 * sin(mix(3.0, 6.28318, smoothstep(4.0, 6.283, uBy)) * Q.y + 2.4 * Q.x - uTime * 0.5);
 						#ifdef DAY
 						gl_FragColor = vec4(uTone, uFade * clamp(0.2 + 0.05 * sw + 0.2 * rim + 0.5 * hair, 0.0, 1.0));
 						#else

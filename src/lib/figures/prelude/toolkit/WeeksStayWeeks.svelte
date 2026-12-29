@@ -90,7 +90,7 @@
 				return x;
 			});
 			const R = G.map((g) => {
-				const x = new Thread(160, { width: 1.6, halo: 12, waves: 1, tone: 'teal', closed: true }).lay((s, o) => o.set(r * Math.sin(s * TAU), r * Math.cos(s * TAU), 0));
+				const x = new Thread(160, { width: 1.6, halo: 12, waves: 1, tone: 'teal' }).lay((s, o) => o.set(r * Math.sin(s * TAU), r * Math.cos(s * TAU), 0));
 				x.mesh.position.x = -0.95;
 				g.add(x.mesh);
 				return x;
@@ -170,7 +170,7 @@
 			);
 			D.g.add(ways.mesh);
 			const tail = new Thread(120, { width: 2, halo: 14, waves: 0.5, tone: 'gold' });
-			const whole = new Thread(200, { width: 2, halo: 14, waves: 2, tone: 'gold', closed: true }).lay((s, o) => K.pos(k * s, 0.1, inner, o));
+			const whole = new Thread(200, { width: 2, halo: 14, waves: 2, tone: 'gold' }).lay((s, o) => K.pos(k * s, 0.1, inner, o));
 			K.g.add(tail.mesh, whole.mesh);
 			const seen = [K, D].flatMap((d, j) => Array.from({ length: 16 }, (_, i) => d.pos((i / 16) * d.q.n, 0, (d.q.R + (j ? rd : rk)) / d.q.R).add(d.g.position)));
 
