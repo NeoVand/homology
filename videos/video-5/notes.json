@@ -1,0 +1,206 @@
+[
+[
+133.9,
+137.96,
+[
+"Elisha Loomis collected about $370$ of them in one book."
+],
+null,
+0,
+1
+],
+[
+140.68,
+147.72,
+[
+"Half the height, times the top plus the bottom.",
+"Here, both of those are $a+b$."
+],
+null
+],
+[
+196.2,
+203.86,
+[
+"Closer and closer, and still the lengths do not agree."
+],
+null
+],
+[
+203.91,
+209.92,
+[
+"Both are honest distances. This one is called the taxicab metric."
+],
+"Chapter 2.1"
+],
+[
+227.36,
+237.06,
+[
+"YBC 7289, in the Babylonian Collection at Yale."
+],
+null
+],
+[
+257.97,
+263.7,
+[
+"$\\sqrt2$ never ends, and it is not a fraction."
+],
+"Chapter 0.3"
+],
+[
+317.47,
+326.58,
+[
+"A set in which every two points have a distance",
+"is called a metric space."
+],
+"Chapter 2.1",
+1130
+],
+[
+439.52,
+449.26,
+[
+"To the middle of a corner ball, it is $\\sqrt n$.",
+"That ball takes $1$ of it, so $r=\\sqrt n-1$ is left."
+],
+null
+],
+[
+503.91,
+511.31,
+[
+"The shape of data."
+],
+"Chapter 3.8"
+],
+[
+511.36,
+518.17,
+[
+"R. J. Gardner and others, Toroidal topology of population activity",
+"in grid cells, Nature 602 (2022)."
+],
+null
+],
+[
+518.57,
+523.37,
+[
+"This cloud is computed from a model of such cells."
+],
+null
+],
+[
+601.07,
+610.74,
+[
+"Gauss found this in 1827 and called it a remarkable theorem."
+],
+"Chapter 4.8",
+760
+],
+[
+635.1,
+638.3,
+[
+"The theorem of Gauss and Bonnet."
+],
+"Chapter 4.8"
+],
+[
+742.17,
+752.61,
+[
+"Measured like this, an angle is in radians."
+],
+null
+],
+[
+832.0,
+837.02,
+[
+"On the Sphere and Cylinder, around 225 BC."
+],
+null
+],
+[
+877.4,
+883.36,
+[
+"He tells the story himself, in the Tusculan Disputations."
+],
+null,
+0,
+1
+],
+[
+904.14,
+911.77,
+[
+"With radius $r$, the curvature is $1/r^2$, and the surface is $4\\pi r^2$.",
+"Together, it is always $4\\pi$."
+],
+"Chapter 4.8"
+],
+[
+946.77,
+950.89,
+[
+"$\\cos^2T$ is short for $(\\cos T)^2$."
+],
+null
+],
+[
+967.23,
+972.64,
+[
+"$\\cos T=\\sin\\left(T+\\frac{\\pi}{2}\\right)$"
+],
+null
+],
+[
+985.72,
+992.16,
+[
+"Written down without vowels, jiba and jaib look the same."
+],
+null
+],
+[
+1023.64,
+1028.61,
+[
+"A sum like this is called a Fourier series."
+],
+null
+],
+[
+1030.82,
+1037.32,
+[
+"The Hodge decomposition."
+],
+"Chapter 4.4"
+],
+[
+1073.1,
+1083.59,
+[
+"The winding number."
+],
+"Chapter 2.3"
+],
+[
+1086.4,
+1092.91,
+[
+"$\\pi_1(S^1)\\cong\\mathbb{Z}$ : up to stretching, the loops around a circle",
+"are the whole numbers."
+],
+"Chapter 2.3"
+]
+]

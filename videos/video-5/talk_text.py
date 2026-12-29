@@ -1,0 +1,172 @@
+# video 5 (0.2, sections 9–11): "Pythagoras and the circle". Neo = M, Ellie = A. A number after a turn = extra seconds of silence, for the viewer to look and think.
+SECTION_PAUSE=3.0
+T=[
+('open',[
+('M',"You're on this corner, and you want to get to that one. It's four blocks across, and three blocks up. How far is it?",1.8),
+('A',"By taxi, seven. The taxi has to stay on the streets."),
+('M',"And for a bird?",2.4),
+('A',"Less than seven. But to say exactly how much less, you need the most famous theorem in the world."),
+('M',"It measures a city. It measures a box, and the distance between two portraits. And once we've got it, we'll find out why a ball can be too big for its own box, and what a rat's brain has to do with a torus."),
+]),
+('squares',[
+('A',"Four across, and three up. That's a triangle with a right angle. Now give each of its sides a square.",.8),
+('M',"The small one has nine tiles. The middle one has sixteen. Now pour them both into the big one.",2.8),
+('A',"Twenty-five tiles, and not one of them is left over. So the big square is five by five, and the long side is five. That's the way the bird goes."),
+('M',"The theorem of Pythagoras. A squared, plus B squared, equals C squared.",1.0),
+('A',"For this one triangle, we've counted it. But why should it be true for all of them?",1.4),
+]),
+('proof',[
+('M',"Take four copies of the same triangle, any one you like, and put them in a frame, one in every corner. In the middle, there's some empty space. It's a square, and each of its sides is C.",.8),
+('A',"So the empty space is C squared. Now slide the triangles. Nothing leaves the frame, and nothing overlaps.",3.4),
+('M',"And now there are two empty squares. This one is A squared, and that one is B squared.",.8),
+('A',"It's the same frame, and the same four triangles. So there has to be just as much empty space as before.",1.4),
+('M',"And nobody ever asked how long A and B are. Change the triangle, and it still works.",2.2),
+('A',"People have found more than three hundred and fifty proofs of this theorem. One of them is by James Garfield. He only needed half of our picture. Five years later, he was president of the United States."),
+('M',"As far as we know, nobody voted for him because of it.",.6),
+]),
+('stairs',[
+('A',"But wait. What if the taxi turns more often? Up a bit, across a bit, up a bit. Four across and three up, that's still seven."),
+('M',"Twice as many corners. Seven. And twice as many again. Still seven.",1.4),
+('A',"And now I can't even see the steps anymore. It looks exactly like the straight line. So why isn't the straight line seven, too?",3.4),
+('M',"Good question. Let's get closer.",2.0),
+('A',"They're still there. They're just tiny. And every one of them goes across, or up. Not a single one goes the way the bird goes."),
+('M',"The staircase gets as close to the line as you like. But it never points in the right direction, and length is all about direction. So the taxi goes seven, and the bird goes five."),
+('A',"And the driver knew that all along.",.6),
+]),
+('tablet',[
+('M',"Now take the simplest square there is. Every side is one. How long is the way across, from corner to corner? One squared plus one squared is two. So it's the root of two."),
+('A',"And here it is, in clay. This tablet comes from Babylonia, it's more than thirty-six hundred years old, and it fits in the palm of your hand.",1.6),
+('M',"There's a square, with both of its diagonals. And along one of them, there are four numbers. One, twenty-four, fifty-one, ten.",1.0),
+('A',"They counted in sixties, and we still do, with minutes and seconds. So that's one, plus twenty-four sixtieths, and so on. Add it all up, and you get one point four one four two one."),
+('M',"Every one of those digits is right. And it was probably somebody's homework."),
+('A',"So people knew this theorem more than a thousand years before Pythagoras was born. He was right, he just wasn't first.",.8),
+]),
+('dist',[
+('M',"Back to our question. One point is at one, two, and the other one is at four, six. All we have are the coordinates."),
+('A',"Then all we need is the triangle. Across, it's four minus one, that's three. Up, it's six minus two, that's four. Nine plus sixteen is twenty-five, and the root of it is five.",.8),
+('M',"That's the whole recipe. Subtract the coordinates, square both differences, add them up, and take the root.",1.4),
+('A',"And from the other end, you get minus three, and minus four. But a square swallows the minus, so it's just as far back as it was going there."),
+('M',"It had better be.",1.6),
+('A',"Now hold one end, and move the other, so that the distance is always two. That's a circle. A circle is simply everyone who's equally far from the middle.",1.6),
+]),
+('box',[
+('M',"Now for space. You want to mail a stick that's seven long. And the post office won't take any box with a side longer than six. Can you do it?",2.8),
+('A',"Put it in at a slant, from corner to corner. The box is two by three by six. First, go across the bottom. Two squared plus three squared makes thirteen."),
+('M',"And that diagonal is one side of a second triangle, standing up. Thirteen, plus six squared, is forty-nine. And the root of forty-nine is seven.",1.0),
+('A',"It fits, to the millimeter. And you haven't broken a single rule."),
+('M',"So in space, you use Pythagoras twice, and what you get is one more square under the root.",1.2),
+]),
+('corner',[
+('A',"And in four dimensions, or in ten? Just keep adding squares. Nobody can go there with a ruler, so that's simply what we mean by distance."),
+('M',"But what it says about those spaces is very strange. Here's a flat box, with a round disk in every corner. In the middle, there's just enough room for a small one.",.6),
+('A',"In space, it's a box with eight balls. And the one in the middle has a bit more room.",1.0),
+('M',"Cut the box, from edge to edge, through the middle of the balls. This slice is our window, because we can draw it for any number of dimensions.",1.8),
+('A',"Four dimensions. The one in the middle is now as big as all the others. In nine dimensions, it touches the walls. And in ten?",2.8),
+('M',"It sticks out. It has more than a thousand balls around it, keeping it in the middle, and it still sticks out of the box."),
+('A',"Because the way into a corner gets longer with every dimension. Root of two, root of three, and so on, up to the root of ten. And the walls stay exactly where they are."),
+('M',"We'll never see that place. But we know that, because of a theorem about triangles.",1.0),
+]),
+('cloud',[
+('A',"And we've already used it. Last time, Descartes and Leibniz were two points in a space with seven hundred and eighty-four dimensions. Subtract them, tile by tile. Square every difference, add them all up, and take the root.",1.4),
+('M',"Five point nine. That's the distance between two people."),
+('A',"And once there's a distance, a cloud of points has a shape. Let a little disk grow around every point. And whenever two of them touch, connect the points.",1.8),
+('M',"First, there are only pieces. Then they join, and now there's a ring. The disks keep growing, and the ring stays. It takes a long time until it closes.",1.6),
+('A',"What stays for a long time is real. What comes and goes is noise. That's called persistent homology."),
+('M',"In 2022, researchers did that with the brain of a rat. They listened to the cells that tell the rat where it is. Every moment is one point, and the points made a cloud."),
+('A',"And the cloud had a shape.",2.0),
+('M',"A torus. There's a torus in there, and the rat has no idea.",1.2),
+]),
+('rope',[
+('A',"The theorem works backwards, too. Take a rope with twelve equal parts, and make a triangle out of it, three, four, and five. Now pull it tight.",1.8),
+('M',"And there's a right angle. It can't come out any other way, because three sides fit together in only one way."),
+('A',"With four rods, everything wobbles. With three, nothing does. That's why cranes and bridges are full of triangles.",1.4),
+]),
+('ant',[
+('M',"But wait. Is it really always true? Here's an ant, and she lives on a very big ball. She starts at the top, and walks straight down to the equator."),
+('A',"There, she makes a right turn, and walks a quarter of the way around. Then she makes another right turn, and walks straight back to the top.",1.4),
+('M',"She has walked a triangle with three equal sides. And with three right angles.",2.0),
+('A',"So A squared plus B squared is twice as big as C squared. On a ball, Pythagoras is wrong."),
+('M',"And that's good news. The ant can't fly up and look at her world from the outside. But she can measure a triangle, and then she knows that it's curved.",1.0),
+('A',"Three right angles are two hundred and seventy degrees. In a flat triangle, it's a hundred and eighty. That's ninety too many. And how many of these triangles cover the whole ball?",2.6),
+('M',"Eight. And eight times ninety is seven hundred and twenty."),
+('A',"There it is again. Last time, we found it in the corners of every solid. It's the curvature of the ball, and the ant found it on foot.",1.4),
+]),
+('wheel',[
+('M',"Now for the circle. How long is it, once around? A ruler is no use here, because it's straight. So let the wheel do the work.",3.0),
+('A',"One full turn, and the whole rim lies on the road. Now measure it, with the wheel itself. One wheel, two, three, and a little bit more.",1.0),
+('M',"That's pi. Three point one four one five nine, and it never ends. And for a coin, or for a Ferris wheel, it's always the same number."),
+('A',"Pi times the width, or two pi times the radius. That's the way around every circle there is.",.8),
+]),
+('earth',[
+('M',"Here's one that nobody believes. Put a rope around the whole Earth, forty thousand kilometers of it. Now make it one meter longer, and lift it up evenly, everywhere. How high does it float?",3.6),
+('A',"One meter, on forty thousand kilometers? You wouldn't even notice."),
+('M',"Sixteen centimeters. All the way around the world.",1.2),
+('A',"So a cat could sneak under it, anywhere on Earth.",2.2),
+('M',"And if you do the same with a football, it's sixteen centimeters again. One meter more around always means the same bit more of radius. The Earth just cancels out."),
+]),
+('radian',[
+('A',"Now pick up the radius, and bend it along the rim. One, two, three, four, five, six, and a bit. The bit is what makes it two pi.",1.0),
+('M',"So an angle can be a length. It's how far you walk around a circle with radius one. Once around is two pi. Half of that is pi.",.8),
+('A',"Three hundred and sixty was somebody's choice. Two pi wasn't. It belongs to the circle."),
+]),
+('pizza',[
+('M',"And how much is inside? Let's order a pizza.",1.4),
+('A',"Cut it into slices, and put them side by side, one up, one down. Half of the crust is at the top, and half of it is at the bottom.",1.4),
+('M',"With more slices, it gets straighter. And with even more, it's a rectangle.",2.0),
+('A',"Only a mathematician would do this to a pizza. But now we can measure it. It's as high as the radius, and as long as half of the crust, that's pi times R. So the area is pi R squared.",1.0),
+('M',"And here's something for your next visit to a restaurant. One pizza is thirty centimeters wide, one is forty, and one is fifty. Do you take the big one, or the two smaller ones?",3.4),
+('A',"Put them around a triangle. Thirty, forty, fifty. That's a right angle, so it's exactly the same amount of pizza.",1.0),
+('M',"Pythagoras doesn't need squares. Any shape will do, even with cheese on it."),
+]),
+('ball',[
+('A',"And the surface of a ball? That's a lot harder, and it took Archimedes. He put the ball into a cylinder that fits exactly.",.8),
+('M',"Now take a thin ring of the ball, and push it straight out to the wall. It gets longer, because it goes further around. And it gets narrower, because it isn't leaning anymore.",1.0),
+('A',"And the two cancel out, exactly, for every ring. So the ball has just as much surface as the wall around it."),
+('M',"And a wall can be unrolled. It's two pi R long, and two R high. So the ball has four pi R squared. That's four of its own disks.",2.0),
+('A',"Archimedes was so proud of it that he wanted a ball and a cylinder on his grave. More than a hundred years later, Cicero went looking for it. The people of Syracuse told him there was no such grave.",.8),
+('M',"He found it in the bushes. He saw the ball and the cylinder, and he knew.",2.4),
+('A',"And one more thing. If the radius is one, the ball's surface is four pi. And two full turns, seven hundred and twenty degrees? Two pi, and two pi. Four pi.",1.4),
+('M',"That's no accident. On a ball like this, every piece of surface carries exactly its own share of the curvature."),
+]),
+('waves',[
+('A',"Back on the circle, with radius one. Walk along it, and stop somewhere. Where are you?",1.2),
+('M',"That takes two numbers. How far across, that's the cosine. And how far up, that's the sine.",.6),
+('A',"They're two shadows. With a light from above, the shadow on the floor runs from side to side. With a light from the left, the shadow on the wall goes up and down.",2.2),
+('M',"And between them, there's a right angle. So you know who's back. Cosine squared plus sine squared equals one.",1.0),
+('A',"Now let time run, too. The point keeps going around, and at the same time, it moves along. That makes a spiral.",1.8),
+('M',"Look at it from the front, and it's still the circle. From the side, it's a wave. That's the sine. And from above, it's another wave, a quarter turn ahead. That's the cosine.",2.0),
+('A',"The word sine is a mistake, by the way. In India, they called it the bowstring, and you can see why. The Arabs wrote it down by its sound, without the vowels."),
+('M',"Then somebody translated it into Latin, and read it as a different word, the fold of a robe. Sinus. So the most famous button on the calculator is a typo, and it's almost nine hundred years old.",.8),
+]),
+('sum',[
+('A',"Now put a small circle on the big one, and let it turn faster. And on that one, put another. What does the last point draw?",2.4),
+('M',"Anything you like. You only have to choose the right circles.",3.6),
+('A',"It's the cat.",1.0),
+('M',"Every sound, and every line you can draw, is a sum of simple circles. That's an idea by Joseph Fourier. Later on, we'll take whole flows apart like that, and the piece that's left over tells you about the shape."),
+]),
+('loop',[
+('A',"One last walk around the circle. T goes from zero to one, just like last time. And you end up where you started. That's a loop.",.8),
+('M',"Make it four pi, and you go around twice.",1.8),
+('M',"With minus two pi, it's once around, backwards.",1.4),
+('A',"Now put a post in the middle, and pull the loop tight.",2.4),
+('M',"It gets caught. And this one, right beside it, shrinks to a point.",1.6),
+('A',"You can stretch it, and dent it, and push it around. The length changes all the time. But how many times it goes around the post, that never changes.",1.4),
+('M',"We've been measuring all day. And here's a number that doesn't care about distances at all. That's where topology begins."),
+]),
+('close',[
+('A',"So how far apart are two points? Subtract the coordinates, square the differences, add them up, and take the root."),
+('M',"It works for a taxi, for a stick in a box, and for two portraits. And where it fails, the world is curved.",1.0),
+('A',"Everything from today is in the book, for you to slide, and roll, and slice. The link is below."),
+('M',"Next time. A page of a novel takes about two minutes. A page of mathematics can take an hour. Why?"),
+('A',"We'll read one together. Bring a pencil."),
+]),
+]
+if __name__=='__main__':
+    import re
+    w=sum(len(t[1].split()) for _,s in T for t in s); q=sum(t[2] if len(t)>2 else 0 for _,s in T for t in s)+SECTION_PAUSE*(len(T)-1); print(w,'words,',round(w/152+q/60,1),'minutes; Neo',round(sum(len(t[1].split()) for _,s in T for t in s if t[0]=='M')/w,2))
+    tt=0
+    for n,s in T:
+        d=sum(len(t[1].split())/152*60+(t[2] if len(t)>2 else 0)+.35 for t in s); print(f'{int(tt//60)}:{int(tt%60):02d} {n} {d:.0f}s',end=' | '); tt+=d+SECTION_PAUSE
+    X=' '.join(t[1] for _,s in T for t in s).lower()
+    print('\nforbidden:',[b for b in [" hole",'straw','mug','doughnut','obviously','wow','subscribe','this video','welcome','hello','—','easy to see','teacher','pupil','coffee'] if b in X])
+    print('turns by the same voice in a row:',[(n,i) for n,s in T for i in range(1,len(s)) if s[i][0]==s[i-1][0]],[T[k][0] for k in range(1,len(T)) if T[k][1][0][0]==T[k-1][1][-1][0]])

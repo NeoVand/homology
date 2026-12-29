@@ -1,0 +1,1 @@
+cd "$(dirname "$0")"; for k in archimedes cicero garfield fourier; do for n in 1 2; do python3 draw.py $k $n & done; done; for k in pizza cat catline rat clay grave; do python3 draw.py $k 1 & done; wait; echo done

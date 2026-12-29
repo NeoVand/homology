@@ -1,0 +1,18 @@
+// a real pizza that can be cut: 64 slices out of one picture, each slice a stiff piece
+import { THREE, V } from './kit5';
+export const N = 64; const TAU = Math.PI * 2;
+let T: Promise<THREE.Texture> | null = null;
+const load = () => (T ??= new THREE.TextureLoader().loadAsync('/v5/pizza.webp').then((t) => { t.premultiplyAlpha = false; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 16; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t; }));
+type Pose = { x: number; y: number; a: number };
+/** where slice j of 64 lies in the whole pizza */
+export const whole = (j: number): Pose => ({ x: 0, y: 0, a: ((j + 0.5) / N) * TAU });
+/** and in the row, when the pizza is cut into n slices: one up, one down. The tip is at x, y and the slice looks into the direction a */
+export const laid = (j: number, n: number, R: number): Pose => { const g = Math.floor((j * n) / N), h = Math.PI / n, own = ((j + 0.5) / N) * TAU - ((g + 0.5) / n) * TAU, up = g % 2 === 0, x = (g - (n - 1) / 2) * R * Math.sin(h), c = R * Math.cos(h); return { x, y: up ? -c / 2 : c / 2, a: (up ? Math.PI / 2 : -Math.PI / 2) + own }; };
+export const between = (p: Pose, q: Pose, x: number, lift = 0): Pose & { z: number } => { let d = q.a - p.a; d -= TAU * Math.round(d / TAU); return { x: p.x + (q.x - p.x) * x, y: p.y + (q.y - p.y) * x, a: p.a + d * x, z: lift * Math.sin(Math.PI * x) }; };
+export async function pizza(R: number, o: { order?: number } = {}) {
+	const t = await load(), u: any = { t: { value: t }, k: { value: 1 }, l: { value: 0 }, w: { value: 0 } }, g = new THREE.Group(), O = o.order ?? 2;
+	const mat = (whole: boolean) => new THREE.ShaderMaterial({ transparent: true, side: THREE.DoubleSide, uniforms: u, vertexShader: 'attribute float j; varying vec2 q; varying vec2 e; void main(){ vec3 p=position; float a=' + (whole ? '0.' : 'j') + '; q=mat2(cos(a),sin(a),-sin(a),cos(a))*p.xy; e=p.xy; vec4 w=vec4(p*' + R.toFixed(5) + ',1.);' + (whole ? '' : ' w=instanceMatrix*w;') + ' gl_Position=projectionMatrix*modelViewMatrix*w; }', fragmentShader: `uniform sampler2D t; uniform float k,l,w; varying vec2 q,e; void main(){ if(k<.004) discard; vec4 c=texture2D(t,q*.4961+.5); float r=length(q); ${whole ? '' : `float h=${(Math.PI / N).toFixed(6)}, s=r*sin(h-abs(atan(e.y,e.x))), cut=1.-.32*w*exp(-s/.006);`} if(c.a<.03) discard; vec3 C=c.rgb*(.97+.35*l)${whole ? '' : '*cut'}; gl_FragColor=vec4(C,c.a*k); }` });
+	const disk = new THREE.Mesh(new THREE.PlaneGeometry(2.05, 2.05), mat(true)); disk.renderOrder = O; g.add(disk);
+	/* one slice, tip in the origin, looking to the right; a little wider than the crust so that the crust keeps its own edge */ const S = 6, h = Math.PI / N, pos = [0, 0, 0], idx: number[] = []; for (let i = 0; i <= S; i++) { const a = -h + (2 * h * i) / S; pos.push(1.025 * Math.cos(a), 1.025 * Math.sin(a), 0); if (i) idx.push(0, i, i + 1); } const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.setAttribute('j', new THREE.InstancedBufferAttribute(new Float32Array(Array.from({ length: N }, (_, j) => ((j + 0.5) / N) * TAU)), 1)); const m = new THREE.InstancedMesh(geo, mat(false), N); m.renderOrder = O; m.frustumCulled = false; g.add(m); const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), one = V(1, 1, 1), p = V(), Z = V(0, 0, 1);
+	return { g, m, disk, u, R, /** the whole pizza, uncut */ uncut: (on: boolean) => { disk.visible = on && u.k.value > 0.003; m.visible = !on && u.k.value > 0.003; }, set: (j: number, q: { x: number; y: number; a: number; z?: number }) => { M.compose(p.set(q.x, q.y, q.z ?? 0), Q.setFromAxisAngle(Z, q.a), one); m.setMatrixAt(j, M); }, done: () => { m.instanceMatrix.needsUpdate = true; } };
+}
