@@ -1,7 +1,7 @@
 // the taxi turns more and more often: the same two corners, in a city whose blocks get smaller and smaller. Its way hugs the bird's line, and the counter says seven every time
 import { THREE, type Shot, words, seg, win, lerp, clamp, V, chain, line, pebble, by, ground, straight, Thread, toned, TAU, GO, TE, VI } from './kit5';
 import { City, Taxi } from './city';
-import { E5, corner, stairway } from './road';
+import { E5, corner, stairway, ov } from './road';
 import { Route } from './s_04';
 const w = words('stairs');
 export const shots: Record<string, Shot> = {
@@ -9,7 +9,7 @@ export const shots: Record<string, Shot> = {
 		a: w('but wait') - 0.4, b: w("let's add up what") - 0.35,
 		make(s) {
 			const so = w("there's something about"), lt = w('let it turn more often'), mo = w('the more often it turns'), cl = w("the closer it gets to the bird's"), en = w("in the end i can't"), sh = w("so shouldn't its seven"), fi = w('slowly turn into five', true), y = 0.028;
-			const C = new City(s, { x: [-26, 58], z: [-37, 13], height: (_i, _j, r) => 0.11 + 0.20 * r, cars: 420, span: [s.a - 0.5, s.b + 0.5], avoid: () => null }), T = new Taxi(s, 0.27, C.u);
+			const C = new City(s, { x: [-26, 58], z: [-37, 13], height: (_i, _j, r) => 0.11 + 0.20 * r, cars: 420, span: [s.a - 0.5, s.b + 0.5], avoid: () => null }), T = ov(new Taxi(s, 0.27, C.u));
 			/* every way: its corners, in blocks of its own city, and when it is driven */ const W = [{ K: 1, P: [V(0, y), V(4, y), V(4, y, -3)], a: so - 1.0, b: so + 2.7 }, { K: 1, P: stairway(1), a: lt - 0.1, b: mo + 0.1 }, { K: 2, P: stairway(2), a: mo + 0.75, b: cl + 0.85 }, { K: 4, P: stairway(4), a: cl + 1.75, b: en - 0.15 }, { K: 8, P: stairway(8), a: en + 0.60, b: en + 1.30 }].map((q) => { const L = chain(q.P, false, { width: 2.4, halo: 14, tint: q.P.slice(1).map((p, i) => (Math.abs(p.z - q.P[i].z) > 1e-6 ? 'teal' : 'gold')) as any, order: 4, depth: false }), G = new THREE.Group(), len = q.P.slice(1).map((p, i) => p.distanceTo(q.P[i])); G.add(L.mesh); s.add(G); return { ...q, L, G, len, n: len.reduce((x, z) => x + z, 0) }; });
 			/* one pull-back after the other: on the screen the two corners stay where they are, and the city under them gets finer */ const LV = (t: number) => E5(t, mo - 0.35, 1.15) + E5(t, cl + 0.80, 1.0) + E5(t, en - 0.25, 0.9);
 			const ends = [V(0, 0), V(4, 0, -3)].map((q, i) => { const R = new Thread(80, { width: 1.7, halo: 13, waves: 2, depth: false }); toned(R, (i ? 'teal' : 'gold') as any); s.add(R.mesh); const b = pebble(V(), (i ? 'teal' : 'gold') as any, 0.055, 9); s.add(b); return { q, R, b }; });

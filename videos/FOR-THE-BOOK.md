@@ -98,7 +98,7 @@ All of it is in the book. The files are in `video-4/`. This list belongs to the 
 | ☑ | Figure | A point that flies, with a live address | The third number is the height. The step from the sheet into space. | 0.4, figure 0.4.1, “In space” | `s_03.ts (fly)` |
 | ☑ | Figure | A photo with two tiles, then three, then four | A picture is a point: with two tiles one can still see the plane it lives in. | 0.4, new figure 0.4.2; carried on in 3.8, figure 3.8.2 | `s_04.ts (two, three)` |
 | ☑ | Figure | A portrait taken apart into 784 numbers | The same step with a real portrait. The tiles become one long column of numbers. | 0.4, new figure 0.4.2, “A portrait”; carried on in 3.8, figure 3.8.2 | `s_04.ts (tiles)` |
-| ☑ | Figure | How far apart are two pictures? | Tile by tile, the differences add up to one number. | 3.8, new figure 3.8.2, “Two of them”; taken further in 0.5, figure 0.5.6, at ten scales | `s_05.ts (compare)` |
+| ☑ | Figure | How far apart are two pictures? | Tile by tile, the differences add up to one number. | 3.8, new figure 3.8.2, “Two of them”; taken further in 0.5, figure 0.5.7, at ten scales | `s_05.ts (compare)` |
 | ☑ | Figure | A cloud and its shadows | Turn the cloud and its shadow changes. The widest shadow is the best map: that is principal component analysis, without the word. | 3.8, figure 3.8.1, “Its shadow”, and new figure 3.8.2, “The cloud” | `s_05.ts (shadow)` |
 | ☑ | Figure | The map of all 72 portraits | Everyone in the book as a point, laid out by principal component analysis. Neighbors look alike, and that is calculated. | 3.8, new figure 3.8.2, “The cloud”, with 76 portraits by now | `s_05.ts (map, near)` |
 | ☑ | Animation | The cloud of portraits gets its edges and triangles | From people to points to a shape, in one move. | 3.8, new figure 3.8.2, “Its shape” | `s_05.ts (shape)` |
@@ -141,14 +141,14 @@ This list belongs to the first version of the film. It has been made again since
 | ☑ | Figure | One frame, two ways to fill it | Four triangles move, and what they leave free is once two squares and once one. | 0.5, figure 0.5.1, “One frame”, and the proof under it | `s_03.ts (frame)` |
 | ☑ | History box | Loomis and his 370 proofs, and the president’s proof | Garfield’s trapezoid of 1876 is a real figure: half the height times top plus bottom. With his portrait. | 0.5, history box “A proof from the House of Representatives”, with figure 0.5.1, “Half of it” and “Ten proofs” | `s_03.ts (wall, garfield)`, `proofs.ts` |
 | ☑ | Figure | The staircase that never becomes the diagonal | Finer and finer steps come as close as you like, and the length stays 7. A first lesson about limits. | 0.5, figure 0.5.2, “More and more corners”, with the reason: every step is the same triangle | `s_04.ts (stairs)` |
-| ☑ | Figure | The taxicab distance is an honest distance | 7 and 5, both right. What a metric is allowed to be. With the real taxi. | 2.1 has it already (figure 2.1.2), and an exercise in 0.5 leads there. The taxi itself was not brought in: its model is too heavy for a page | `s_04.ts (seven)`, `taxi.ts`, `taxi.py` |
+| ☑ | Figure | The taxicab distance is an honest distance | 7 and 5, both right. What a metric is allowed to be. With the real taxi. | 0.5, new figure 0.5.3, “Three ways to measure”, with the bird and the king; the definition is in 2.1. The heavy model of the taxi was not brought in: the book has a light one | `s_04.ts (seven)`, `taxi.ts`, `taxi.py` |
 | ☐ | History box | The clay tablet with the square root of two | YBC 7289 in cuneiform, read digit by digit. | only in words, in 0.5 at the square root of two | `s_05.ts (clay)`, `clay.ts` |
-| ☑ | Figure | How far apart are two addresses? | The formula, taken apart, on the lines of a grid. | 0.5, figure 0.5.3 | `s_06.ts (apart)` |
-| ☑ | Figure | A stick in a box | The theorem twice, for three numbers, then for any number of them. | 0.5, figure 0.5.4: a needle in a box, and squares under the root for as many numbers as one likes | `s_07.ts (stick), s_08.ts (more)` |
+| ☑ | Figure | How far apart are two addresses? | The formula, taken apart, on the lines of a grid. | 0.5, figure 0.5.4 | `s_06.ts (apart)` |
+| ☑ | Figure | A stick in a box | The theorem twice, for three numbers, then for any number of them. | 0.5, figure 0.5.5: a needle in a box, and squares under the root for as many numbers as one likes | `s_07.ts (stick), s_08.ts (more)` |
 | ☐ | Figure | The ball between the corner balls | From dimension 10 on it sticks out of the box. High dimensions are strange, and it is one line of arithmetic. | an exercise in 0.5, without a picture | `s_08.ts (balls), s_09.ts (pair)` |
-| ☑ | Figure | Balls that grow and touch | The first step from distances to a shape. | 0.5, figure 0.5.7, “A ring that nobody has drawn”; carried on in 3.8 | `s_09.ts (grow)` |
+| ☑ | Figure | Balls that grow and touch | The first step from distances to a shape. | 0.5, figure 0.5.9, “A ring that nobody has drawn”; carried on in 3.8 | `s_09.ts (grow)` |
 | ☐ | Animation | The sense of place of a rat is a torus | A real result from 2022, with a cloud computed from a model of such cells. With the source. | in words in 0.5 and in 3.8, with the source; the animation is still open | `s_09b.ts (rat)`, `rat.ts`, `cloudpts.py` |
-| ☑ | Figure | The rope with twelve knots, and a crane | Right angles from numbers: 3, 4, 5. | 0.5, figure 0.5.5 | `s_10.ts (rope, crane)` |
+| ☑ | Figure | The rope with twelve knots, and a crane | Right angles from numbers: 3, 4, 5. | 0.5, figure 0.5.6 | `s_10.ts (rope, crane)` |
 | ☐ | Figure | The ant that measures the world it lives on | A triangle on a flat sheet, on a ball, on a saddle, with the sum of the angles. | open; belongs in 4.8 | `s_11.ts (ant)`, `ant.ts`, `tri.py` |
 | ☐ | Animation | The wheel that lays out its own rim | Three diameters and a bit. One continuous roll, and the rim stays behind as a line. | not needed: figure 0.6.1 shows it already | `s_12.ts (roll)`, `wheel.ts` |
 | ☑ | Figure | A coin and a Ferris wheel have the same number | The ratio, not the size. | 0.6, figure 0.6.1, “Under a magnifying glass”, with the reason; the coin and the Ferris wheel themselves are left out | `s_12.ts (same)` |
@@ -184,12 +184,26 @@ The new film and chapter 0.5 follow the same chain, and what is new in the film 
 | Done | Kind | What | Why | Where in the book | Made in |
 |---|---|---|---|---|---|
 | ☑ | Figure | Where the detour of the taxi hides | The pieces across drop to the ground and make four, the pieces up make three. In every step there is the same triangle, only smaller. | 0.5, figure 0.5.2, “More and more corners” | `s_04.ts` |
-| ☑ | Figure | A needle in a box | Seven long, no side longer than six, and it fits from corner to corner. | 0.5, figure 0.5.4, “A needle in a box” and “More numbers” | `s_07.ts` |
-| ☑ | Figure | How different are two pictures? | Tile by tile: all the small squares together are one large one, and its side is the distance. | 0.5, figure 0.5.6 | `s_08.ts`, `s_09.ts` |
-| ☑ | Figure | How closely should one look? | From a single tile to two hundred thousand, and who is closest each time. What stays over several scales is worth something. | 0.5, figure 0.5.6 (the number of tiles, and a row with the closest one at ten scales), and the section “How closely should one look?” | `scales.json`, `scales.py` |
-| ☑ | Figure | A ring that nobody has drawn | Disks grow, rings open and close, and one stays. | 0.5, figure 0.5.7; carried on in 3.8 | `ring.json` |
+| ☑ | Figure | A needle in a box | Seven long, no side longer than six, and it fits from corner to corner. | 0.5, figure 0.5.5, “A needle in a box” and “More numbers” | `s_07.ts` |
+| ☑ | Figure | How different are two pictures? | Tile by tile: all the small squares together are one large one, and its side is the distance. | 0.5, figure 0.5.7 | `s_08.ts`, `s_09.ts` |
+| ☑ | Figure | How closely should one look? | From a single tile to two hundred thousand, and who is closest each time. What stays over several scales is worth something. | 0.5, figure 0.5.7 (the number of tiles, and a row with the closest one at ten scales), and the section “How closely should one look?” | `scales.json`, `scales.py` |
+| ☑ | Figure | A ring that nobody has drawn | Disks grow, rings open and close, and one stays. | 0.5, figure 0.5.9; carried on in 3.8 | `ring.json` |
 | ☐ | History box | The clay tablet with the square root of two | Read digit by digit, in sixties. | only in words, with the source | `clay.ts` |
 | ☐ | Animation | The rat, the box and the torus | A real result from 2022. | in words in 0.5 and 3.8, with the source | `rat.ts`, `cloudpts.py` |
+
+## Video 5, third version: seven, five, four, and a shadow
+
+Three new parts, all in chapter 0.5. Its figures from the old 0.5.3 on have new numbers since then (the numbers in the lists above are the new ones).
+
+| Done | Kind | What | Why | Where in the book | Made in |
+|---|---|---|---|---|---|
+| ☑ | Animation | The pieces of the taxi's way drop side by side | Four across, three up, however short they are. That is why seven never turns into five: the taxi never goes the way the bird goes. | 0.5, figure 0.5.2, “More and more corners”, with a button, and in words after the figure | `s_04.ts (steps)`, `s_04b.ts (reason)` |
+| ☑ | Figure | Taxi, bird and king | Between the same two places it is 7, 5 and 4. They all set out in every direction, and end up on a square on its corner, a circle, and a square that lies flat. | 0.5, new figure 0.5.3, “Three ways to measure” | `s_04c.ts` to `s_04e.ts`, `chess.ts`, `road.ts` |
+| ☑ | Words | Three rules of a distance, and the one-way streets | What may call itself a distance. | 0.5, after figure 0.5.3, and an exercise; 2.1 begins with it and makes it a definition | `s_04f.ts` |
+| ☑ | Figure | A rod and its shadow | The height gets lost, and it was one of the squares under the root. | 0.5, new figure 0.5.8, “A rod” | `s_09b.ts (height)` |
+| ☑ | Figure | The cloud of 72 portraits, turned | The distance in the picture changes, the real one stays. The reader may take somebody else than Leibniz. | 0.5, new figure 0.5.8, “72 portraits”; linked from 3.8 | `s_09b.ts (turning)`, `shadow.json` |
+| ☐ | Animation | A cloud whose shadow is a blob, then a ring | Turned the right way, one sees the ring. | not needed: figure 3.8.1 has a cloud with a shadow that one can turn | `s_09b.ts (floor)` |
+| ☐ | Animation | The taxi in a city whose blocks get finer | The same as the stairs, on a map. | not needed: figure 0.5.2 has the stairs, down to 4096 steps | `s_04a.ts (turns)` |
 
 ## Video 6: How often did you go around?
 
@@ -205,3 +219,9 @@ The film and chapter 0.6 follow the same chain. The files are in `video-6/`.
 | ☑ | Animation | The crystal with its whole number | The number that no dirt can change. | 5.3, figure 5.3.8, from video 1; 4.8, figure 4.8.13 | `s_08.ts`, `crystal.ts` |
 | ☐ | Scenery | The pond of the film, with cobbles, people, bench and lantern | It is far too heavy for a page. | figure 0.6.5 has a light pond of its own, for night and day, with the boat of the film | `pond.ts`, `folk.ts` |
 | ☐ | Idea | Tea or coffee? | The first stone of the next video. | belongs in 0.7; look at it again when video 7 is finished | `s_09.ts`, `cups.ts` |
+
+## Video 5, third version
+
+- **Why seven stays seven** (`s_04a.ts`, `s_04.ts`, `s_04b.ts`): the taxi only knows across and up. Chapter 0.5.
+- **What a distance is** (`s_04c.ts` to `s_04f.ts`, `chess.ts`): bird, taxi and king between the same two places (5, 7, 4), everything that is five away (circle, square on its corner, flat square), the three rules, one-way streets. Short in 0.5, in full in 2.1.
+- **What a shadow leaves out** (`s_09b.ts`, `shadow.json`): the cloud of 72 portraits turns, the distance in the shadow changes, the real one stays 5.004. Chapter 0.5, after the portraits.

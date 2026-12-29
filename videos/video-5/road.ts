@@ -19,3 +19,6 @@ export class Painted {
 	}
 	at(t: number, l: number, k: number) { this.u.uTime.value = t; this.u.l.value = Math.max(1e-3, l); this.u.k.value = k * clamp(l / 0.08); this.g.visible = k > 0.003 && l > 0.004; }
 }
+/** the car is drawn after the lines of light on the street, so that they go in under it instead of running up its trunk */
+export const over = <T extends THREE.Object3D>(g: T, by = 7.5): T => { g.traverse((o: any) => { if (!o.isMesh) return; o.renderOrder += by; if (!o.material.transparent) { o.material.transparent = true; o.material.blending = THREE.NoBlending; } }); return g; };
+export const ov = <T extends { g: THREE.Object3D }>(t: T): T => { over(t.g); return t; };

@@ -377,846 +377,1127 @@ years before Pythagoras was born.
 He still got his name on it.
 
 83
-00:05:15,151 --> 00:05:19,370
+00:05:15,151 --> 00:05:19,390
 But wait. There's something
 about that taxi that bothers me.
 
 84
-00:05:19,670 --> 00:05:24,270
+00:05:19,690 --> 00:05:24,610
 Let it turn more often, a bit up,
 a bit across, a bit up again.
 
 85
-00:05:25,230 --> 00:05:29,290
+00:05:25,550 --> 00:05:29,670
 The more often it turns,
 the closer it gets to the bird's line.
 
 86
-00:05:29,490 --> 00:05:32,429
+00:05:29,891 --> 00:05:32,870
 In the end, I can't tell
 the two apart anymore.
 
 87
-00:05:32,651 --> 00:05:36,490
+00:05:33,110 --> 00:05:36,911
 So shouldn't its seven blocks
 slowly turn into five?
 
 88
-00:05:38,230 --> 00:05:40,090
+00:05:38,690 --> 00:05:40,630
 Let's add up what it drives.
 
 89
-00:05:40,290 --> 00:05:44,370
+00:05:40,930 --> 00:05:45,190
 Take all the pieces that go across,
 and let them drop to the ground.
 
 90
-00:05:46,290 --> 00:05:50,531
+00:05:47,110 --> 00:05:51,310
 Side by side, they make exactly four,
 because in the end,
 
 91
-00:05:50,571 --> 00:05:53,090
+00:05:51,350 --> 00:05:54,050
 the taxi has to get four blocks over.
 
 92
-00:05:53,411 --> 00:05:57,250
+00:05:54,471 --> 00:05:57,890
 And all the pieces that
 go up make exactly three.
 
 93
-00:05:58,310 --> 00:06:02,130
+00:05:59,031 --> 00:06:03,070
 You can cut them as small as you like,
 and their sum doesn't change.
 
 94
-00:06:04,711 --> 00:06:07,690
+00:06:05,850 --> 00:06:08,911
 So it really is seven, every time.
 
 95
-00:06:07,870 --> 00:06:12,570
+00:06:09,151 --> 00:06:13,690
 But then there's a detour of two whole
 blocks in there, and I can't see it.
 
 96
-00:06:12,610 --> 00:06:13,850
+00:06:13,831 --> 00:06:15,050
 Where does it hide?
 
 97
-00:06:14,571 --> 00:06:15,771
+00:06:15,831 --> 00:06:17,031
 In the steps.
 
 98
-00:06:15,951 --> 00:06:17,650
+00:06:17,310 --> 00:06:19,050
 Zoom in on a single one.
 
 99
-00:06:17,831 --> 00:06:21,090
+00:06:19,250 --> 00:06:22,590
 Across, up, and the short way in between.
 
 100
-00:06:21,891 --> 00:06:26,550
+00:06:23,430 --> 00:06:28,270
 That's our triangle again,
 four to three to five, only smaller.
 
 101
-00:06:26,750 --> 00:06:31,990
+00:06:28,610 --> 00:06:33,830
 So even the tiniest step costs the taxi
 seven, where the bird needs five.
 
 102
-00:06:33,850 --> 00:06:38,350
+00:06:35,771 --> 00:06:40,390
 And if you double the number of steps,
 every detour is only half as long,
 
 103
-00:06:38,391 --> 00:06:40,450
+00:06:40,430 --> 00:06:42,370
 but there are twice as many of them.
 
 104
-00:06:40,550 --> 00:06:43,890
+00:06:42,411 --> 00:06:45,630
 So together, it's always
 the same two blocks.
 
 105
-00:06:44,730 --> 00:06:48,130
-That's why close isn't
-the same as equally long.
+00:06:46,331 --> 00:06:47,930
+And that's the reason.
 
 106
-00:06:48,290 --> 00:06:50,550
-Close only asks where you are.
+00:06:48,011 --> 00:06:52,310
+The taxi only knows two directions,
+across, and up.
 
 107
-00:06:50,730 --> 00:06:52,930
-Length asks which way you're going,
+00:06:52,571 --> 00:06:55,330
+It can switch between them
+as often as it likes,
 
 108
-00:06:52,971 --> 00:06:56,250
-and the taxi never once goes
-in the bird's direction.
+00:06:55,370 --> 00:06:59,090
+but four blocks across still
+have to be driven across,
 
 109
-00:06:56,458 --> 00:06:58,717
-So the meter still says seven.
+00:06:59,170 --> 00:07:02,411
+and three blocks up still
+have to be driven up.
 
 110
-00:06:58,798 --> 00:07:00,817
-And somebody has to pay for it.
+00:07:02,730 --> 00:07:05,430
+Being close to the bird's line is no help.
 
 111
-00:07:03,697 --> 00:07:08,377
+00:07:05,591 --> 00:07:09,411
+To be as short as the bird,
+you have to go the way the bird goes,
+
+112
+00:07:09,451 --> 00:07:13,110
+and the taxi never does,
+not for a single moment.
+
+113
+00:07:15,971 --> 00:07:19,750
+So what's the right answer now,
+seven or five?
+
+114
+00:07:20,411 --> 00:07:23,590
+Both of them. They're two
+different ways to measure.
+
+115
+00:07:23,951 --> 00:07:28,471
+What the bird measures is called
+the Euclidean distance, after Euclid.
+
+116
+00:07:29,130 --> 00:07:32,590
+And what the taxi measures
+is called the Manhattan distance,
+
+117
+00:07:32,630 --> 00:07:36,050
+because in Manhattan,
+the streets cross at right angles,
+
+118
+00:07:36,091 --> 00:07:38,230
+and nobody drives through the houses.
+
+119
+00:07:38,690 --> 00:07:41,610
+You don't need any squares
+for that one, and no root.
+
+120
+00:07:41,651 --> 00:07:43,770
+It's simply four plus three.
+
+121
+00:07:44,951 --> 00:07:46,372
+And there are more of them.
+
+122
+00:07:46,630 --> 00:07:50,550
+Put a king on a chessboard,
+and send him four squares across,
+
+123
+00:07:50,591 --> 00:07:55,531
+and three squares up. He may step
+onto any square that touches his own,
+
+124
+00:07:55,571 --> 00:07:56,830
+even at a corner.
+
+125
+00:07:57,091 --> 00:08:00,630
+So he goes three steps at a slant,
+and one more across,
+
+126
+00:08:00,670 --> 00:08:02,370
+and he's there after four.
+
+127
+00:08:03,571 --> 00:08:09,031
+So between the same two places,
+it's seven for the taxi, five for the bird,
+
+128
+00:08:09,071 --> 00:08:10,610
+and four for the king.
+
+129
+00:08:11,571 --> 00:08:16,330
+Now let them all go five, in every
+direction, and see how far they get.
+
+130
+00:08:17,430 --> 00:08:19,471
+The birds end up on a circle.
+
+131
+00:08:21,151 --> 00:08:24,650
+The taxis end up on a square
+that stands on its corner.
+
+132
+00:08:26,110 --> 00:08:29,130
+And the kings end up on
+a square that lies flat.
+
+133
+00:08:29,370 --> 00:08:33,510
+So if a circle is simply everything
+that's five away from the middle,
+
+134
+00:08:33,591 --> 00:08:36,451
+then in Manhattan, circles have corners.
+
+135
+00:08:37,770 --> 00:08:40,631
+But not everything can
+call itself a distance.
+
+136
+00:08:40,671 --> 00:08:42,730
+It has to keep three rules.
+
+137
+00:08:43,431 --> 00:08:46,550
+Between two different points,
+it's never zero.
+
+138
+00:08:47,130 --> 00:08:49,110
+It's the same there and back.
+
+139
+00:08:49,951 --> 00:08:52,250
+And a detour is never shorter.
+
+140
+00:08:52,630 --> 00:08:55,531
+Whatever keeps all three
+is called a metric,
+
+141
+00:08:55,571 --> 00:08:58,623
+and we'll come back to that
+when we start to build spaces.
+
+142
+00:08:59,571 --> 00:09:02,370
+What about a city full of one-way streets?
+
+143
+00:09:02,831 --> 00:09:05,391
+Then there and back
+aren't the same anymore.
+
+144
+00:09:05,431 --> 00:09:06,711
+That's not a distance.
+
+145
+00:09:06,750 --> 00:09:07,971
+That's traffic.
+
+146
+00:09:08,791 --> 00:09:10,610
+Then let's stay with the bird.
+
+147
+00:09:13,471 --> 00:09:18,150
 Back to our addresses, because now we
 can answer the question from last time.
 
-112
-00:07:08,598 --> 00:07:12,177
+148
+00:09:18,370 --> 00:09:21,951
 Here are two points,
 and all we have are their numbers.
 
-113
-00:07:12,838 --> 00:07:17,298
+149
+00:09:22,610 --> 00:09:27,071
 One is at one, two,
 and the other one is at four, six.
 
-114
-00:07:17,478 --> 00:07:19,017
+150
+00:09:27,250 --> 00:09:28,790
 How far apart are they?
 
-115
-00:07:19,737 --> 00:07:23,897
+151
+00:09:29,510 --> 00:09:33,670
 Between any two points,
 there's a triangle waiting to be drawn.
 
-116
-00:07:24,257 --> 00:07:26,957
+152
+00:09:34,030 --> 00:09:36,730
 One side is how far you go across,
 
-117
-00:07:26,997 --> 00:07:30,997
+153
+00:09:36,770 --> 00:09:40,770
 and that's the difference
 of the first numbers, four minus one.
 
-118
-00:07:32,197 --> 00:07:34,937
+154
+00:09:41,971 --> 00:09:44,711
 The other side is how far you go up,
 
-119
-00:07:35,017 --> 00:07:38,977
+155
+00:09:44,791 --> 00:09:48,750
 and that's the difference
 of the second numbers, six minus two.
 
-120
-00:07:40,077 --> 00:07:44,317
+156
+00:09:49,850 --> 00:09:54,091
 So it's three and four again,
 and the distance is five.
 
-121
-00:07:45,197 --> 00:07:46,858
+157
+00:09:54,971 --> 00:09:56,630
 And look at what we've done.
 
-122
-00:07:47,017 --> 00:07:51,757
+158
+00:09:56,791 --> 00:10:01,531
 We've subtracted the addresses,
 squared both differences, added them up,
 
-123
-00:07:51,798 --> 00:07:56,577
+159
+00:10:01,571 --> 00:10:06,350
 and taken the root. That's the whole recipe,
 and it only needs the numbers.
 
-124
-00:07:56,617 --> 00:07:58,337
+160
+00:10:06,390 --> 00:10:08,110
 We could throw away the drawing.
 
-125
-00:07:59,517 --> 00:08:01,557
+161
+00:10:09,291 --> 00:10:11,331
 And if you start from the other point,
 
-126
-00:08:01,598 --> 00:08:04,817
+162
+00:10:11,370 --> 00:10:14,591
 the differences are minus
 three and minus four.
 
-127
-00:08:05,098 --> 00:08:09,457
+163
+00:10:14,870 --> 00:10:19,230
 But minus times minus is plus,
 we've packed that long ago.
 
-128
-00:08:09,757 --> 00:08:13,396
+164
+00:10:19,530 --> 00:10:23,170
 So the squares are the same,
 and the way back is just as long as
 
-129
-00:08:13,437 --> 00:08:14,626
+165
+00:10:23,210 --> 00:10:24,400
 the way there.
 
-130
-00:08:14,666 --> 00:08:16,947
+166
+00:10:24,440 --> 00:10:26,720
 Anything else would have been a surprise.
 
-131
-00:08:19,846 --> 00:08:22,426
+167
+00:10:29,620 --> 00:10:32,199
 Let's try it in space, with a riddle.
 
-132
-00:08:22,766 --> 00:08:26,066
+168
+00:10:32,539 --> 00:10:35,840
 You want to mail a knitting
 needle that's seven long.
 
-133
-00:08:26,146 --> 00:08:30,666
+169
+00:10:35,919 --> 00:10:40,439
 But the post office doesn't take any
 box with a side longer than six.
 
-134
-00:08:30,807 --> 00:08:32,106
+170
+00:10:40,580 --> 00:10:41,879
 Can you still send it?
 
-135
-00:08:34,226 --> 00:08:35,927
+171
+00:10:44,000 --> 00:10:45,699
 Maybe at a slant.
 
-136
-00:08:36,226 --> 00:08:40,326
+172
+00:10:46,000 --> 00:10:50,100
 Here's a box that's two wide,
 three long, and six high.
 
-137
-00:08:41,006 --> 00:08:44,247
+173
+00:10:50,779 --> 00:10:54,019
 Put one tip of the needle into
 this corner at the bottom,
 
-138
-00:08:44,287 --> 00:08:47,266
+174
+00:10:54,059 --> 00:10:57,039
 and let it point to the opposite
 corner at the top.
 
-139
-00:08:47,447 --> 00:08:49,906
+175
+00:10:57,220 --> 00:10:59,679
 How long is the way from one to the other?
 
-140
-00:08:50,547 --> 00:08:52,606
+176
+00:11:00,320 --> 00:11:02,379
 That takes two triangles.
 
-141
-00:08:52,767 --> 00:08:55,826
+177
+00:11:02,539 --> 00:11:05,600
 The first one lies flat
 on the bottom of the box.
 
-142
-00:08:55,886 --> 00:08:58,266
+178
+00:11:05,659 --> 00:11:08,039
 Its short sides are two and three,
 
-143
-00:08:58,346 --> 00:09:02,906
+179
+00:11:08,120 --> 00:11:12,679
 so the square on its long side
 is four plus nine, thirteen.
 
-144
-00:09:03,586 --> 00:09:07,687
+180
+00:11:13,360 --> 00:11:17,459
 And on that long side stands
 the second triangle, six high.
 
-145
-00:09:07,886 --> 00:09:12,106
+181
+00:11:17,659 --> 00:11:21,879
 So to the thirteen,
 we add six squared, thirty-six.
 
-146
-00:09:12,267 --> 00:09:15,947
+182
+00:11:22,039 --> 00:11:25,720
 That makes forty-nine,
 and the root of forty-nine is seven.
 
-147
-00:09:16,706 --> 00:09:19,626
+183
+00:11:26,480 --> 00:11:29,399
 So the needle fits, from tip to tip.
 
-148
-00:09:19,826 --> 00:09:21,616
+184
+00:11:29,600 --> 00:11:31,389
 And look at what's under the root.
 
-149
-00:09:21,726 --> 00:09:25,086
+185
+00:11:31,500 --> 00:11:34,860
 Two squared, plus three squared,
 plus six squared.
 
-150
-00:09:25,226 --> 00:09:27,447
+186
+00:11:35,000 --> 00:11:37,220
 One square for every direction.
 
-151
-00:09:30,326 --> 00:09:33,246
+187
+00:11:40,100 --> 00:11:43,019
 One square for every
 number in the address.
 
-152
-00:09:33,427 --> 00:09:36,086
+188
+00:11:43,200 --> 00:11:45,860
 So what about a point with four numbers,
 
-153
-00:09:36,126 --> 00:09:38,427
+189
+00:11:45,899 --> 00:11:48,199
 or with seven hundred and eighty-four?
 
-154
-00:09:38,706 --> 00:09:40,746
+190
+00:11:48,480 --> 00:11:50,519
 Nobody can go there with a ruler.
 
-155
-00:09:41,083 --> 00:09:44,224
+191
+00:11:50,855 --> 00:11:53,995
 So we turn it around. We keep the recipe,
 
-156
-00:09:44,264 --> 00:09:47,203
+192
+00:11:54,035 --> 00:11:56,975
 and we say that's what
 distance means there.
 
-157
-00:09:47,844 --> 00:09:50,463
+193
+00:11:57,615 --> 00:12:00,235
 And it still behaves
 the way a distance should.
 
-158
-00:09:50,504 --> 00:09:52,603
+194
+00:12:00,275 --> 00:12:02,375
 It's the same there and back.
 
-159
-00:09:52,744 --> 00:09:56,343
+195
+00:12:02,515 --> 00:12:06,115
 And if you go by way of a third point,
 it's never shorter.
 
-160
-00:09:56,443 --> 00:09:58,543
+196
+00:12:06,216 --> 00:12:08,316
 A detour stays a detour.
 
-161
-00:09:59,504 --> 00:10:01,823
+197
+00:12:09,275 --> 00:12:11,596
 And why would anyone want to go there?
 
-162
-00:10:01,884 --> 00:10:05,144
+198
+00:12:11,655 --> 00:12:14,915
 Because last time,
 a portrait turned into a point.
 
-163
-00:10:05,323 --> 00:10:08,524
+199
+00:12:15,096 --> 00:12:18,296
 Twenty-eight by twenty-eight tiles,
 and for each of them,
 
-164
-00:10:08,563 --> 00:10:10,884
+200
+00:12:18,336 --> 00:12:20,655
 one number that says how bright it is.
 
-165
-00:10:11,083 --> 00:10:14,583
+201
+00:12:20,855 --> 00:12:24,355
 So now, we can calculate how
 different two pictures are.
 
-166
-00:10:17,403 --> 00:10:22,103
+202
+00:12:27,176 --> 00:12:31,875
 Put Descartes next to Leibniz,
 and compare them, tile by tile.
 
-167
-00:10:22,323 --> 00:10:26,823
+203
+00:12:32,096 --> 00:12:36,596
 If a tile is equally bright in both
 pictures, the difference is zero.
 
-168
-00:10:27,663 --> 00:10:31,663
+204
+00:12:37,436 --> 00:12:41,435
 If it's bright here, and dark there,
 the difference is large.
 
-169
-00:10:32,323 --> 00:10:35,264
+205
+00:12:42,096 --> 00:12:45,035
 And every difference gets
 its own little square.
 
-170
-00:10:36,844 --> 00:10:40,103
+206
+00:12:46,615 --> 00:12:49,875
 Now add up all seven hundred
 and eighty-four of them.
 
-171
-00:10:40,203 --> 00:10:42,824
+207
+00:12:49,975 --> 00:12:52,596
 Together, they make one big square,
 
-172
-00:10:42,864 --> 00:10:46,223
+208
+00:12:52,635 --> 00:12:55,995
 and its side is the distance
 between the two pictures.
 
-173
-00:10:46,283 --> 00:10:47,484
+209
+00:12:56,056 --> 00:12:57,256
 It's five.
 
-174
-00:10:47,823 --> 00:10:49,783
+210
+00:12:57,596 --> 00:12:59,555
 Five? Like the bird?
 
-175
-00:10:50,090 --> 00:10:52,470
+211
+00:12:59,863 --> 00:13:02,242
 Five point zero zero four.
 
-176
-00:10:52,629 --> 00:10:54,889
+212
+00:13:02,403 --> 00:13:04,663
 It's an accident, but I like it.
 
-177
-00:10:55,409 --> 00:10:58,110
+213
+00:13:05,182 --> 00:13:07,883
 On its own, that number doesn't say much.
 
-178
-00:10:58,149 --> 00:11:00,129
+214
+00:13:07,923 --> 00:13:09,903
 But you can compare it with others.
 
-179
-00:11:00,250 --> 00:11:03,450
+215
+00:13:10,023 --> 00:13:13,223
 We have seventy-two portraits,
 and of all of them,
 
-180
-00:11:03,490 --> 00:11:06,549
+216
+00:13:13,263 --> 00:13:16,322
 the one that's closest
 to Descartes is Leibniz.
 
-181
-00:11:06,730 --> 00:11:08,850
+217
+00:13:16,501 --> 00:13:18,621
 We had that suspicion last time.
 
-182
-00:11:08,929 --> 00:11:10,129
+218
+00:13:18,701 --> 00:13:19,902
 It's the hair.
 
-183
-00:11:12,929 --> 00:11:14,750
+219
+00:13:22,682 --> 00:13:25,581
+So every portrait is a single point,
+
+220
+00:13:25,662 --> 00:13:29,322
+in a space with seven hundred
+and eighty-four directions.
+
+221
+00:13:29,581 --> 00:13:31,942
+Can't we just go there, and have a look?
+
+222
+00:13:32,542 --> 00:13:35,081
+All we ever get to see is a shadow.
+
+223
+00:13:35,341 --> 00:13:37,721
+Hold a cloud of points into the light,
+
+224
+00:13:37,761 --> 00:13:40,341
+and it throws a flat picture on the floor.
+
+225
+00:13:41,422 --> 00:13:43,961
+From this side, it's just a blob.
+
+226
+00:13:44,741 --> 00:13:46,682
+Now turn it, slowly.
+
+227
+00:13:48,481 --> 00:13:50,521
+And suddenly, there's a ring.
+
+228
+00:13:50,822 --> 00:13:53,461
+It's been the same cloud the whole time.
+
+229
+00:13:56,261 --> 00:13:58,641
+So what does a shadow get wrong?
+
+230
+00:13:59,261 --> 00:14:00,802
+Look at these two points.
+
+231
+00:14:00,981 --> 00:14:03,942
+On the floor, they lie
+right on top of each other.
+
+232
+00:14:04,822 --> 00:14:08,062
+But up here, one of them
+is far above the other.
+
+233
+00:14:08,861 --> 00:14:12,781
+The light came straight from above,
+so the height got lost.
+
+234
+00:14:13,881 --> 00:14:16,881
+And the height was one
+of the squares under the root.
+
+235
+00:14:17,101 --> 00:14:18,741
+That's what a shadow does.
+
+236
+00:14:18,881 --> 00:14:20,981
+It leaves some of the squares out.
+
+237
+00:14:21,302 --> 00:14:25,062
+So in a shadow, two points can
+look closer than they are,
+
+238
+00:14:25,101 --> 00:14:27,001
+but never further apart.
+
+239
+00:14:28,422 --> 00:14:31,761
+And that's why we calculate,
+instead of just looking.
+
+240
+00:14:32,121 --> 00:14:36,401
+Here are our seventy-two portraits,
+or rather, their shadow.
+
+241
+00:14:36,741 --> 00:14:40,042
+Turn the cloud,
+and they drift past each other,
+
+242
+00:14:40,081 --> 00:14:41,961
+and some of them seem to touch.
+
+243
+00:14:42,922 --> 00:14:46,341
+But the distance from Descartes
+to Leibniz stays five,
+
+244
+00:14:46,381 --> 00:14:48,101
+whichever way you turn it.
+
+245
+00:14:50,981 --> 00:14:52,802
 Now I'd like to try something.
 
-184
-00:11:15,090 --> 00:11:18,629
+246
+00:14:53,142 --> 00:14:56,682
 Nobody told us to take twenty-eight
 by twenty-eight tiles.
 
-185
-00:11:18,889 --> 00:11:23,490
+247
+00:14:56,942 --> 00:15:01,542
 What happens to the distance if we
 take fewer of them, or a lot more?
 
-186
-00:11:24,429 --> 00:11:27,309
+248
+00:15:02,481 --> 00:15:05,361
 First of all, the number itself changes.
 
-187
-00:11:27,549 --> 00:11:31,550
+249
+00:15:05,601 --> 00:15:09,602
 With four times as many tiles,
 there are four times as many squares
 
-188
-00:11:31,590 --> 00:11:36,409
+250
+00:15:09,642 --> 00:15:14,461
 under the root, so it grows,
 and that says nothing about the pictures.
 
-189
-00:11:36,590 --> 00:11:39,250
+251
+00:15:14,642 --> 00:15:17,302
 But we can still ask who's closest.
 
-190
-00:11:39,509 --> 00:11:41,750
+252
+00:15:17,562 --> 00:15:19,802
 So let's start with a single tile.
 
-191
-00:11:43,250 --> 00:11:46,289
+253
+00:15:21,302 --> 00:15:24,341
 Then every portrait
 is just one shade of gray.
 
-192
-00:11:47,570 --> 00:11:51,529
+254
+00:15:25,621 --> 00:15:29,581
 And now, the closest one
 to Descartes is Peter Tait.
 
-193
-00:11:53,250 --> 00:11:56,689
+255
+00:15:31,302 --> 00:15:34,741
 He's bald, and his beard
 goes down to his chest.
 
-194
-00:11:56,922 --> 00:12:00,121
+256
+00:15:34,975 --> 00:15:38,174
 They have nothing in common,
 except their average gray.
 
-195
-00:12:00,422 --> 00:12:03,422
+257
+00:15:38,475 --> 00:15:41,475
 Look too coarsely,
 and everybody looks alike.
 
-196
-00:12:03,682 --> 00:12:07,942
+258
+00:15:41,735 --> 00:15:45,995
 So let's go the other way,
 and take two hundred thousand tiles,
 
-197
-00:12:08,062 --> 00:12:11,682
+259
+00:15:46,115 --> 00:15:49,735
 so fine that every single
 line of the engraving counts.
 
-198
-00:12:12,682 --> 00:12:17,062
+260
+00:15:50,735 --> 00:15:55,115
 And now it's Leopold Vietoris,
 with short hair and a mustache.
 
-199
-00:12:17,282 --> 00:12:19,282
+261
+00:15:55,335 --> 00:15:57,335
 We aren't comparing faces anymore.
 
-200
-00:12:19,322 --> 00:12:21,121
+262
+00:15:57,375 --> 00:15:59,174
 We're comparing scratches.
 
-201
-00:12:22,361 --> 00:12:25,661
+263
+00:16:00,414 --> 00:16:03,715
 Look too closely,
 and nobody looks like anybody.
 
-202
-00:12:25,961 --> 00:12:28,942
+264
+00:16:04,014 --> 00:16:06,995
 Somewhere in between,
 the numbers see what we see.
 
-203
-00:12:29,162 --> 00:12:31,341
+265
+00:16:07,215 --> 00:16:09,394
 So how closely should you look?
 
-204
-00:12:32,282 --> 00:12:35,101
+266
+00:16:10,335 --> 00:16:13,154
 If you know what you're looking for,
 you can choose.
 
-205
-00:12:35,182 --> 00:12:36,961
+267
+00:16:13,235 --> 00:16:15,014
 But what if you don't know?
 
-206
-00:12:37,155 --> 00:12:41,196
+268
+00:16:15,208 --> 00:16:19,249
 Then don't choose. Go through all
 the scales, one after the other,
 
-207
-00:12:41,235 --> 00:12:43,275
+269
+00:16:19,288 --> 00:16:21,328
 and keep an eye on what stays.
 
-208
-00:12:44,716 --> 00:12:49,795
+270
+00:16:22,769 --> 00:16:27,848
 Look, the neighbors come and go,
 but Leibniz stays for four scales in a row.
 
-209
-00:12:50,956 --> 00:12:54,775
+271
+00:16:29,009 --> 00:16:32,828
 That's the best idea of the day,
 and we're going to need it right now.
 
-210
-00:12:57,755 --> 00:12:59,555
+272
+00:16:35,808 --> 00:16:37,608
 Here's a cloud of points.
 
-211
-00:12:59,635 --> 00:13:03,915
+273
+00:16:37,688 --> 00:16:41,968
 There are no lines, only points,
 and the distances between them.
 
-212
-00:13:04,155 --> 00:13:05,596
+274
+00:16:42,208 --> 00:16:43,649
 Is there a shape in it?
 
-213
-00:13:07,316 --> 00:13:12,456
+275
+00:16:45,369 --> 00:16:50,509
 In 1927, that same Leopold
 Vietoris had a simple idea.
 
-214
-00:13:12,895 --> 00:13:14,275
+276
+00:16:50,948 --> 00:16:52,328
 Choose a distance.
 
-215
-00:13:15,216 --> 00:13:19,515
+277
+00:16:53,269 --> 00:16:57,568
 Then connect any two points that
 are closer to each other than that.
 
-216
-00:13:20,895 --> 00:13:23,775
+278
+00:16:58,948 --> 00:17:01,828
 So the distance tells you
 who your neighbors are,
 
-217
-00:13:23,816 --> 00:13:25,816
+279
+00:17:01,869 --> 00:17:03,869
 and the neighbors make a net.
 
-218
-00:13:26,916 --> 00:13:31,696
+280
+00:17:04,969 --> 00:17:09,749
 But which distance? If it's too small,
 nobody has any neighbors.
 
-219
-00:13:32,436 --> 00:13:35,956
+281
+00:17:10,489 --> 00:17:14,009
 If it's too large, everybody
 is connected to everybody.
 
-220
-00:13:36,655 --> 00:13:39,035
+282
+00:17:14,709 --> 00:17:17,089
 It's the same trouble as with the tiles.
 
-221
-00:13:39,755 --> 00:13:41,716
+283
+00:17:17,808 --> 00:17:19,769
 So it's the same way out.
 
-222
-00:13:41,855 --> 00:13:46,015
+284
+00:17:19,909 --> 00:17:24,069
 We start at zero,
 and let the distance grow, slowly.
 
-223
-00:13:47,255 --> 00:13:51,756
+285
+00:17:25,308 --> 00:17:29,808
 Around every point, there's a little disk,
 and when two disks touch,
 
-224
-00:13:51,796 --> 00:13:53,316
+286
+00:17:29,848 --> 00:17:31,369
 we connect their points.
 
-225
-00:13:53,615 --> 00:13:57,875
+287
+00:17:31,669 --> 00:17:35,929
 And for every ring that appears,
 we write down how long it stays.
 
-226
-00:14:00,936 --> 00:14:05,395
+288
+00:17:38,989 --> 00:17:43,449
 First, there are only pieces,
 and one after the other, they join.
 
-227
-00:14:06,475 --> 00:14:10,535
+289
+00:17:44,528 --> 00:17:48,589
 Here, a tiny ring opens up,
 and it's gone again right away.
 
-228
-00:14:10,635 --> 00:14:11,875
+290
+00:17:48,689 --> 00:17:49,929
 That's an accident.
 
-229
-00:14:13,355 --> 00:14:14,995
+291
+00:17:51,409 --> 00:17:53,048
 But this one is different.
 
-230
-00:14:15,096 --> 00:14:19,896
+292
+00:17:53,148 --> 00:17:57,949
 It opens, and it stays,
 and the distance has to grow, and grow,
 
-231
-00:14:19,936 --> 00:14:21,316
+293
+00:17:57,989 --> 00:17:59,369
 before it closes.
 
-232
-00:14:21,735 --> 00:14:23,615
+294
+00:17:59,788 --> 00:18:01,669
 That's the shape of this cloud.
 
-233
-00:14:23,836 --> 00:14:25,676
+295
+00:18:01,888 --> 00:18:03,729
 Nobody has drawn a ring here.
 
-234
-00:14:25,716 --> 00:14:27,696
+296
+00:18:03,769 --> 00:18:05,749
 It's only in the distances.
 
-235
-00:14:29,495 --> 00:14:32,255
+297
+00:18:07,548 --> 00:18:10,308
 What stays for a long time, we trust.
 
-236
-00:14:32,296 --> 00:14:34,915
+298
+00:18:10,348 --> 00:18:12,969
 What comes and goes, we call noise.
 
-237
-00:14:35,176 --> 00:14:37,416
+299
+00:18:13,229 --> 00:18:15,469
 That's called persistent homology,
 
-238
-00:14:37,456 --> 00:14:39,877
+300
+00:18:15,509 --> 00:18:17,930
 and it's one of the places
 we're traveling to.
 
-239
-00:14:42,556 --> 00:14:47,255
+301
+00:18:20,608 --> 00:18:25,309
 In 2022, that's how a shape was
 found in the brain of a rat.
 
-240
-00:14:47,436 --> 00:14:51,396
+302
+00:18:25,489 --> 00:18:29,449
 The rat runs around in a box,
 and researchers listen to the cells
 
-241
-00:14:51,436 --> 00:14:53,055
+303
+00:18:29,489 --> 00:18:31,109
 that tell it where it is.
 
-242
-00:14:53,956 --> 00:14:58,175
+304
+00:18:32,009 --> 00:18:36,229
 At any moment, each of these
 cells is more or less active.
 
-243
-00:14:58,296 --> 00:15:01,615
+305
+00:18:36,348 --> 00:18:39,669
 So every moment is a long list of numbers.
 
-244
-00:15:02,096 --> 00:15:04,975
+306
+00:18:40,148 --> 00:18:43,028
 And a long list of numbers is an address.
 
-245
-00:15:05,155 --> 00:15:10,516
+307
+00:18:43,209 --> 00:18:48,568
 So every moment is a point,
 and a run through the box is a cloud,
 
-246
-00:15:10,556 --> 00:15:13,076
+308
+00:18:48,608 --> 00:18:51,129
 in a space that nobody can look into.
 
-247
-00:15:13,296 --> 00:15:18,255
+309
+00:18:51,348 --> 00:18:56,309
 But you can calculate the distances,
 and let them grow, and see what stays.
 
-248
-00:15:19,635 --> 00:15:22,015
+310
+00:18:57,689 --> 00:19:00,069
 And what stayed was a torus.
 
-249
-00:15:23,855 --> 00:15:28,235
+311
+00:19:01,909 --> 00:19:06,288
 The box is flat. But the map of it,
 the one in the rat's head,
 
-250
-00:15:28,275 --> 00:15:30,555
+312
+00:19:06,328 --> 00:19:08,609
 closes up in two directions.
 
-251
-00:15:30,850 --> 00:15:33,110
+313
+00:19:08,903 --> 00:19:11,163
 And the rat has no idea.
 
-252
-00:15:36,110 --> 00:15:39,110
+314
+00:19:14,163 --> 00:19:17,163
 So how far is it from
 one point to another?
 
-253
-00:15:39,330 --> 00:15:43,070
+315
+00:19:17,383 --> 00:19:21,123
 Subtract the addresses,
 square the differences, add them up,
 
-254
-00:15:43,110 --> 00:15:44,329
+316
+00:19:21,163 --> 00:19:22,383
 and take the root.
 
-255
-00:15:45,169 --> 00:15:49,669
+317
+00:19:23,222 --> 00:19:27,723
 It's the same for a bird, for a needle
 in a box, and for two portraits.
 
-256
-00:15:49,902 --> 00:15:54,281
+318
+00:19:27,953 --> 00:19:32,334
 And that's why a ruler belongs
 in the bag, even for topology.
 
-257
-00:15:54,621 --> 00:15:57,322
+319
+00:19:32,673 --> 00:19:35,374
 Distances tell you who's next to whom.
 
-258
-00:15:57,402 --> 00:15:59,481
+320
+00:19:35,453 --> 00:19:37,534
 And out of that comes a shape.
 
-259
-00:16:00,322 --> 00:16:02,501
+321
+00:19:38,374 --> 00:19:40,554
 The bag is almost full now.
 
-260
-00:16:02,662 --> 00:16:06,481
+322
+00:19:40,713 --> 00:19:44,534
 One more piece, then we'll learn
 how to read a page of mathematics,
 
-261
-00:16:06,522 --> 00:16:10,081
+323
+00:19:44,574 --> 00:19:48,134
 and after that, the review is over,
 and we start to build.
 
-262
-00:16:10,361 --> 00:16:14,242
+324
+00:19:48,413 --> 00:19:52,294
 Everything from today is in the book,
 for you to pour, and slide,
 
-263
-00:16:14,282 --> 00:16:16,802
+325
+00:19:52,334 --> 00:19:54,854
 and grow yourself. The link is below.
 
-264
-00:16:17,041 --> 00:16:19,620
+326
+00:19:55,094 --> 00:19:57,673
 And the last piece is about that ring.
 
-265
-00:16:19,961 --> 00:16:23,800
+327
+00:19:58,013 --> 00:20:01,854
 You walk around it once,
 and you're back exactly where you started.
 
-266
-00:16:23,941 --> 00:16:27,260
+328
+00:20:01,993 --> 00:20:05,314
 The distance is zero,
 as if you'd never left.
 
-267
-00:16:27,561 --> 00:16:30,980
+329
+00:20:05,614 --> 00:20:09,034
 So how could anyone tell
 how often you went around?
 
-268
-00:16:31,581 --> 00:16:33,260
+330
+00:20:09,634 --> 00:20:11,313
 I'd ask my feet.

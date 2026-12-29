@@ -72,6 +72,7 @@ if __name__=='__main__':
         def go(ks): r=call('POST','/run',json={'bundle':B,'run':st['run'],'size':'small','jobs':[J(k) for k in ks]}).json(); st['calls'].update({n:i for n,i in r['calls']}); save()
         go(P); wait([f'part-{k}' for k in P],lambda n:go([int(n[5:])])); print('PARTS READY')
     elif c=='mux':      # all parts and the sound into one film, on the shelf in the cloud
+        w,m=(f'{EP}/film.wav',f'{EP}/film.m4a'); assert os.path.getmtime(m)>=os.path.getmtime(w),'the sound (film.m4a) is older than the mix (film.wav): encode it first'
         f=f'jb{os.getpid()}.tgz'; subprocess.run(['tar','-czf',f,TR,'-C','/',(S0+f'/series/{EP}/film.m4a')[1:]],check=True); b=open(f,'rb').read(); os.remove(f); B=f"{st['bundle']}-m{int(time.time())}"; C=24<<20
         for i in range(0,len(b),C): call('PUT',f'/bundle/{B}/{i//C}',data=b[i:i+C])
         J=[{'name':f'mux-{m}','cmd':f"cd series; python3 -c \"open('l.txt','w').write(''.join(f'file $RUN/{m}-{{k}}.mp4\\\\nduration {{({NF}*k//{N}-{NF}*(k-1)//{N})/60:.9f}}\\\\n' for k in range(1,{N}+1)))\"; ffmpeg -v error -y -f concat -safe 0 -i l.txt -i {EP}/film.m4a -map 0:v -map 1:a -c copy -movflags +faststart -t {Q['end']} {o} && ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration:format=duration,size -of csv=p=0 {o}",'out':[f'series/{o}']} for m,o in (('full',OUT+'-4k.mp4'),('mid',OUT+'-1080p.mp4'))]

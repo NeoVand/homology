@@ -107,3 +107,8 @@ as here stand there, with every piece of feedback. A change here goes there too.
 - What was already beautiful has to be used again. The user remembers the city, the taxi and the shadow of the cloud, and asks where they went.
 - When a topic is named in the title (distance), do it justice: what else could be called a distance, who gave it its name, which rules it keeps, and where it comes back.
 - Letters in a formula are explained by the picture before (first d(a, b) as one line between two points, then the rules).
+- A line of light that follows a car goes in **under** it: the car is drawn after the line (`ov` in `video-5/road.ts`). At 4K one sees a line end on a tail light at once.
+- Many cars at once: the one in front first, and nobody rolls through a crossing where another one stands.
+- Large soft lights get a fine grain, or 4K shows rings.
+- After a new mix: encode `film.m4a` before joining. `cloud.py mux` now refuses an old one. Always compare the film's sound with the mix (`finalsnd.py`).
+- `video-5/key.sh` reads the key pictures of a film directly: 80 seconds of film on one sheet in 1.5 s. `video-5/same.py` compares the unchanged scenes with the film delivered before.

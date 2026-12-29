@@ -4,9 +4,9 @@ TITLE
 DESCRIPTION
 Four blocks across and three blocks up. A taxi drives seven. How far is it for a bird?
 
-One question, and we don't let go of it. First between two corners of a city, where the answer is the theorem of Pythagoras, and we see not only that it's true, but why. Then between two corners of a box, where a needle has to fit that is longer than every side. Then between two portraits, because a picture is a point too. And in the end, the distances alone show us a ring in a cloud of points that nobody has drawn, and a torus in the brain of a rat.
+One question, and we don't let go of it. First between two corners of a city, where the answer is the theorem of Pythagoras, and we see not only that it's true, but why. Then we ask what a distance is in the first place: the bird's is called Euclidean, the taxi's is called Manhattan, a king on a chessboard has one of his own, and in Manhattan, circles have corners. After that, we go between two corners of a box, where a needle has to fit that is longer than every side. Then between two portraits, because a picture is a point too, and all we ever see of such points is their shadow. And in the end, the distances alone show us a ring in a cloud of points that nobody has drawn, and a torus in the brain of a rat.
 
-On the way: a taxi whose detour hides where you can't see it, a piece of homework that is 3600 years old, and the question of how closely you should look at a face before nobody looks like anybody.
+On the way: a taxi that drives seven blocks however often it turns, a piece of homework that is 3600 years old, and the question of how closely you should look at a face before nobody looks like anybody.
 
 We're still packing for the trip. Homology and cohomology come later in this series, built from the ground up, and every piece in the bag comes back there.
 
@@ -23,13 +23,18 @@ CHAPTERS
 2:33 Why it's always true
 3:54 Homework from Babylonia
 5:15 The staircase that stays seven
-7:03 How far apart are two points?
-8:19 A needle in a box
-9:30 Distance where nobody can go
-10:17 The difference between two portraits
-11:12 How closely should you look?
-12:57 The shape of a cloud
-14:42 A torus in the brain of a rat
-15:36 What goes into the bag
+7:15 What is a distance?
+7:44 A king on a chessboard
+8:11 In Manhattan, circles have corners
+8:37 Three rules
+9:13 How far apart are two points?
+10:29 A needle in a box
+11:40 Distance where nobody can go
+12:27 The difference between two portraits
+13:22 What a shadow leaves out
+14:50 How closely should you look?
+16:35 The shape of a cloud
+18:20 A torus in the brain of a rat
+19:14 What goes into the bag
 
 Voices and music were made with ElevenLabs.

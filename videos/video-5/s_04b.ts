@@ -2,7 +2,7 @@
 import { THREE, type Shot, words, seg, win, lerp, key, clamp, V, chain, line, pebble, by, ground, straight, Wire, TAU, Thread, toned, GO, TE, VI } from './kit5';
 import { City, Bird } from './city';
 import { cab } from './taxi';
-import { E5, corner, stairway, skyline, Painted } from './road';
+import { E5, corner, stairway, skyline, Painted, ov } from './road';
 const w = words('stairs');
 export const shots: Record<string, Shot> = {
 	reason: {
@@ -12,7 +12,7 @@ export const shots: Record<string, Shot> = {
 			const P0 = stairway(1, y).reduce((o: THREE.Vector3[], p, i, A) => { if (i) { const q = A[i - 1], n = Math.round(q.distanceTo(p)); for (let j = 1; j <= n; j++) o.push(q.clone().lerp(p, j / n)); } else o.push(p.clone()); return o; }, []), len = Array(7).fill(1);
 			const v = V(), q0 = P0.map((p) => p.clone()), ease = (x: number, e = 0.12) => { x = clamp(x); return (x < e ? (x * x) / (2 * e) : x > 1 - e ? 1 - e - ((1 - x) * (1 - x)) / (2 * e) : x - e / 2) / (1 - e); };
 			const D = (t: number) => (t < sh - 0.6 ? 7 * ease((t - sw + 0.1) / (f4 - 0.15 - sw + 0.1)) : 2.25 + 0.75 * ease((t - sh + 0.3) / 2.2, 0.3) + 3.3 * ease((t - nv - 0.1) / (s.b - 0.4 - nv - 0.1), 0.2));
-			/* two open squares at the two crossings, so that both streets can be seen */ const pos = V(), C = new City(s, { height: (i, j, q) => ((i === 0 && j === 0) || (i === 2 && j === -1) ? 0 : skyline(i, j, q)), cars: 90, span: [s.a - 0.5, s.b + 0.5], avoid: (t) => { corner(P0, len, D(t), 0.2, pos); return [pos.x, pos.z]; } }), T = await cab(s, 0.27), B = new Bird(s, 0.34); T.u.F.value.set(9, 22); T.u.mid.value.set(2, 0, -1.5);
+			/* two open squares at the two crossings, so that both streets can be seen */ const pos = V(), C = new City(s, { height: (i, j, q) => ((i === 0 && j === 0) || (i === 2 && j === -1) ? 0 : skyline(i, j, q)), cars: 90, span: [s.a - 0.5, s.b + 0.5], avoid: (t) => { corner(P0, len, D(t), 0.2, pos); return [pos.x, pos.z]; } }), T = ov(await cab(s, 0.27)), B = new Bird(s, 0.34); T.u.F.value.set(9, 22); T.u.mid.value.set(2, 0, -1.5);
 			/* the way: seven blocks, each of them a piece of its own; across is gold, up is teal, however it lies */ const ix = Array.from({ length: 7 }, (_, i) => [i, i + 1] as [number, number]), WG = new Wire(P0, ix, { width: 2.7, halo: 15, tint: 'gold', order: 4, depth: false }), WT = new Wire(P0, ix, { width: 2.7, halo: 15, tint: 'teal', order: 4.1, depth: false }); s.add(WG.mesh, WT.mesh);
 			/* a corner is turned over like a page, from one side of a block to the other: nothing gets longer or shorter */ const FL = [3, 5, 4], flip = (Q: THREE.Vector3[], i: number, a: number) => { const A = Q[i - 1], Z = Q[i + 1], ax = V().copy(Z).sub(A).normalize(), c = V().copy(A).add(Z).multiplyScalar(0.5); Q[i].sub(c).applyAxisAngle(ax, a).add(c); };
 			const e0 = pebble(V(0, y), 'gold', 0.055, 9), e1 = pebble(V(4, y, -3), 'teal', 0.055, 9); s.add(e0, e1); const LN = line(s, () => {}, 'violet', { width: 2.3, halo: 15, depth: false, order: 5 }, 40), H = 0.36;

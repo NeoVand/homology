@@ -1,6 +1,7 @@
 // the question: a city, two corners, a taxi and a bird
 import { THREE, type Shot, words, seg, win, key, clamp, V, chain, line, pebble, by, cornerMark, Thread, toned, ground, TAU } from './kit5';
 import { City, Taxi, Bird, Beam, pane } from './city';
+import { ov } from './road';
 const w = words('open');
 export const shots: Record<string, Shot> = {
 	town: {
@@ -10,7 +11,7 @@ export const shots: Record<string, Shot> = {
 			const t0 = ac - 0.5, t1 = Math.max(sev + 0.25, t0 + 6), go = (t: number) => { /* it starts and stops gently, and drives evenly in between */ const x = clamp((t - t0) / (t1 - t0)), e = 0.09; return 7 * (x < e ? (x * x) / (2 * e) : x > 1 - e ? 1 - e - ((1 - x) * (1 - x)) / (2 * e) : x - e / 2) / (1 - e); };
 			const low = (i: number, j: number) => i >= -1 && i <= 5 && j >= -4 && j <= 0, height = (i: number, j: number, r: number) => { if (j >= 0) return 0.09 + 0.09 * r + 0.05 * Math.min(3, j) * r; if (low(i, j)) return 0.13 + 0.17 * r; const n = Math.exp(-(((i - 1) / 5) ** 2) - ((j + 11.5) / 4) ** 2), e = Math.exp(-(((i - 11) / 3) ** 2) - ((j + 7) / 4) ** 2), q = Math.exp(-(((i + 9) / 3.2) ** 2) - ((j + 9) / 5) ** 2); return 0.17 + 0.26 * r + (n * 2.5 + e * 1.5 + q * 1.3) * (0.25 + 0.75 * r ** 1.6); };
 			const C = new City(s, { height, cars: 110, avoid: (t) => { const d = go(t); return t < t0 - 0.5 || t > t1 + 3 ? (t < t0 ? [0, 0] : [4, -3]) : d < 4 ? [d, 0] : [4, -(d - 4)]; }, span: [0, s.b + 0.5] });
-			const T = new Taxi(s, 0.27, C.u), B = new Bird(s, 0.34), y = 0.028;
+			const T = ov(new Taxi(s, 0.27, C.u)), B = new Bird(s, 0.34), y = 0.028;
 			const P = chain([V(0, y), V(4, y), V(4, y, -3)], false, { width: 2.3, halo: 14, tint: ['gold', 'gold'], order: 4, depth: false }); s.add(P.mesh); const tri = pane(s, V(0, y), V(4, y), V(4, y, -3), [0.36, 0.72, 0.86]), sq = chain([V(4 - 0.26, y), V(4 - 0.26, y, -0.26), V(4, y, -0.26)], false, { width: 1.6, halo: 10, tint: 'gold', order: 4, depth: false }); s.add(sq.mesh);
 			// the two corners: a ring on the ground and a light that stands over it
 			const ends = [[V(0, y), 'gold', here], [V(4, y, -3), 'teal', there]].map(([p, c, at]) => { const q = p as THREE.Vector3, R = new Thread(80, { width: 1.7, halo: 13, waves: 2 }); toned(R, c as any); s.add(R.mesh); const S = new Beam(s, q, c === 'gold' ? [1, 0.74, 0.32] : [0.36, 0.9, 0.84]), b = pebble(q.clone(), c as any, 0.055, 9); s.add(b); return { q, R, S, b, at: at as number }; });
