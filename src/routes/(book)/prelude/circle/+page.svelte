@@ -81,7 +81,7 @@
 	else is a fraction of that:
 </p>
 
-\[ {360^\circ = 2\pi,}\quad {180^\circ = \pi,}\quad {90^\circ = \frac\pi2,}\quad {60^\circ = \frac\pi3,}\quad {45^\circ = \frac\pi4 .} \]
+\[ \begin{gathered} 360^\circ = 2\pi,\quad 180^\circ = \pi, \\[0.8ex] 90^\circ = \frac\pi2,\quad 60^\circ = \frac\pi3,\quad 45^\circ = \frac\pi4 . \end{gathered} \]
 
 <p>
 	Why take the trouble? Because an angle is then simply a length. On a circle of radius \(r\) an angle \(\theta\) (the Greek letter theta) cuts

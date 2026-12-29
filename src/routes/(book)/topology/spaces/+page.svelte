@@ -150,9 +150,8 @@
 <h2 id="distance">Measuring distance: metric spaces</h2>
 
 <p>
-	How far is it from \(A\) to \(B\)? On a map, you would lay a ruler between them. In a city laid out on a grid, a taxi driver
-	would give you a different answer, because a taxi cannot drive through buildings: it has to go along the streets, east–west and
-	north–south. Both answers are reasonable ways to measure distance. Let us write them down.
+	How far is it from \(A\) to \(B\)? In <Ref to="prelude/distance" hash="taxi" /> we had two answers for one and the same trip. The bird flies straight over the roofs, and the taxi has to go
+	along the streets, east–west and north–south. There we were on the side of the bird. But both answers are reasonable ways to measure distance, so let us write them both down.
 </p>
 <p>
 	A point of the plane is a pair of numbers \(x = (x_1, x_2)\), which say how far east it lies and how far north. The

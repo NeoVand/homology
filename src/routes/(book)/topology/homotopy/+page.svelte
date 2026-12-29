@@ -765,7 +765,8 @@
 <p>
 	Now for the loops that got stuck on the torus, and the rubber band on the flagpole. The simplest space with a hole is the circle
 	\(S^1\), or equivalently (by the deformation retraction above) the punctured plane \(\R^2 \setminus \set{0}\). A loop in the punctured
-	plane can wind around the hole some whole number of times. Let us measure it.
+	plane can wind around the hole some whole number of times. How often have you been round? In <Ref to="prelude/circle" hash="once-round" /> we could answer that for a
+	steady walk round the circle. Now we want to answer it for every loop.
 </p>
 
 <p>
