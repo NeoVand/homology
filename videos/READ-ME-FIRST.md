@@ -1,0 +1,60 @@
+# The course: what we are doing, and what must not be forgotten
+
+A film series (channel: Ergo) and an interactive book that grow together. This file is the memory of the project.
+Read it before any work on a film or on the book. Change it whenever a decision changes.
+
+## The aim
+
+The best course on homology and cohomology there is, built up from scratch. A video is there to bring one thing home,
+to make it click, and never to confuse. The first four videos reassure: we start from the very basics. From the fifth on
+the ideas get richer, so the explanations get fuller. Short clever lines are not enough any more.
+
+## What went wrong with the first version of video 5 (rejected)
+
+It strung 25 facts together, with two or three small sentences for each. The parts were good, the thread was missing.
+What follows from that, for every video and every chapter:
+
+1. **One question, one line of thought.** Every idea needs the one before it and is needed by the one after it. If a piece can
+   be taken out and nobody misses it, it is taken out, or moved to the video where it belongs.
+2. **Say where we are on the journey.** At the start: what is in the bag, what is missing, why the trip needs it. The packing is a
+   review. The viewer should feel that soon the foundations come, and then the real building.
+3. **A reason, not only a fact.** “The staircase stays seven” is a claim. “Every step is the same triangle again, only smaller” is a reason.
+4. **Whole sentences that explain.** The hosts talk things through. No ping-pong of three-word lines.
+5. **Every sign is defined before it is used.** (There was a t, and nobody had said what t was.)
+6. **Nothing is shown for a second and taken away.** A picture arrives, is looked at, changes slowly, and stays until it is understood.
+7. **What is said is literally true in the picture.** A stick that fits must fit, tip to tip. Squares are flat, not cubes. Plus signs stand
+   level with their neighbours. What lies behind a ball is hidden or dotted. The camera stands where the thing we talk about can be seen.
+8. **Say exactly what is meant.** A distance between two portraits is the difference between two pictures, not between two people.
+9. **The user sees and hears a draft before the 4K film is made.**
+
+The rest of the style (night, glass, thin threads of light, formulas set whole, quiet sound, no slogans, a little humour) is in
+`rules.py` of the workshop and in the notes to each video.
+
+## Decisions
+
+- **The packing is split into chains.** Films: 2 numbers and letters, 3 powers, primes and counting, 4 addresses, **5 distance**,
+  **6 the circle**. Then how to read mathematics, then sets.
+  - Video 5, “How far is it for a bird?”: Pythagoras and why it is true, the taxi that turns more and more, two addresses, a needle in a
+    box, two pictures, how closely one should look, and a ring that nobody has drawn.
+  - Video 6, “How often did you go around?”: the wheel, the angle as a way walked, cosine and sine as an address, the walk pulled apart
+    in time, and the count of turns, which no wobble can change.
+  - Taken out of the old video 5: Archimedes and the skin of a ball (needs a real, slow argument with a zoom, and goes where the
+    curvature of a sphere is added up), the ant on the ball, the rope around the Earth, the rope with twelve knots, the 370 proofs, the cat
+    made of circles, the history of the word sine (these may come back in video 6 or later, where they serve something).
+- **Video 1.1, “How to use this course”**: short, calm and beautiful, right after the big picture. What comes first, what comes next,
+  and why in that order. It ends where the packing begins.
+- **The book follows the same chains.** The old chapter 0.2 (14 400 words, 32 figures) becomes several short chapters, each with one question:
+  - 0.2 Numbers and Letters · 0.3 What Comes Back (powers, primes, counting) · 0.4 Addresses · 0.5 How Far? (Pythagoras and distance) ·
+    0.6 Once Around (the circle) · 0.7 How to Read Mathematics.
+  - Both languages. Old links go on working.
+- Every finished video feeds the book, and a video is embedded in its chapter once it is on YouTube.
+- Titles start with the number of the video. Thumbnails show one thing from the topic, never a knot unless it is about knots.
+
+## Where things stand
+
+| Video | State |
+| --- | --- |
+| 1–4 | finished and accepted |
+| 5 distance | being made again from scratch |
+| 1.1 how to use this course | planned |
+| 6 the circle | planned, first notes above |
