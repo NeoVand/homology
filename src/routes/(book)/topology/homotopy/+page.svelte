@@ -23,6 +23,7 @@
 	import Cite from '$lib/components/prose/Cite.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
 	import PathHomotopy from '$lib/figures/topology/homotopy/PathHomotopy.svelte';
+	import StraightOut from '$lib/figures/topology/homotopy/StraightOut.svelte';
 	import LetterMelter from '$lib/figures/topology/homotopy/LetterMelter.svelte';
 	import DeformationRetract from '$lib/figures/topology/homotopy/DeformationRetract.svelte';
 	import Timetable from '$lib/figures/topology/homotopy/Timetable.svelte';
@@ -107,7 +108,7 @@
 			title: 'Picture-Hanging Puzzles',
 			author: 'E. D. Demaine, M. L. Demaine, Y. N. Minsky, J. S. B. Mitchell, R. L. Rivest, M. Pătraşcu',
 			url: 'https://arxiv.org/abs/1203.3602',
-			note: 'Hang a picture on nails so that it falls when any one nail is pulled: the solutions are words in free groups, like the commutator of Figure 2.3.9.',
+			note: 'Hang a picture on nails so that it falls when any one nail is pulled: the solutions are words in free groups, like the commutator of Figure 2.3.10.',
 			kind: 'paper' as const,
 			free: true
 		},
@@ -292,6 +293,21 @@
 	</p>
 </Example>
 
+<p>
+	Here is the formula with something to look at. Two maps send the circle into the plane. The first, \(f\), leaves every point where it
+	is. The second, \(g\), pushes every point straight out until it meets a square. The film takes one map to the other.
+</p>
+
+<Figure num="2.3.2" title="Straight out" hint="Press play, or slide t · drag the gold point · then one dimension up">
+	<StraightOut />
+	{#snippet caption()}
+		The point \(p\) of the circle walks straight to \(q\), its place on the square. (To find \(q\), divide \(p\) by the larger of its two
+		coordinates, leaving out the sign, and multiply by half a side of the square.) Points near a corner have further to go, so they walk
+		faster, and all of them arrive together. The same formula takes a sphere to a cube. And look where nobody ever walks: through the
+		middle. So this film would also run in a plane from which the middle has been removed.
+	{/snippet}
+</Figure>
+
 <h3>Homotopy is an equivalence relation</h3>
 
 <p>
@@ -325,7 +341,7 @@
 	straight in towards the skeleton.
 </p>
 
-<Figure num="2.3.2" title="Thick letters, thin letters" hint="Tap a letter to take it one step on · change them all · sort them">
+<Figure num="2.3.3" title="Thick letters, thin letters" hint="Tap a letter to take it one step on · change them all · sort them">
 	<LetterMelter />
 	{#snippet caption()}
 		Each thick letter shrinks onto its gold skeleton without tearing. The thin letter can then be made smaller still: loose ends are
@@ -421,7 +437,7 @@
 	lines are painted on the space, so that you can see every point travel, and the small flat picture in the corner runs the same film.
 </p>
 
-<Figure num="2.3.3" title="Deformation retractions" hint="Choose a space · play or scrub time · drag to rotate">
+<Figure num="2.3.4" title="Deformation retractions" hint="Choose a space · play or scrub time · drag to rotate">
 	<DeformationRetract />
 	{#snippet caption()}
 		A disk shrinks to its centre; an annulus is squeezed onto its middle circle; a Möbius band is squeezed onto its gold core circle (watch
@@ -503,7 +519,7 @@
 <h2 id="contractible">Contractible spaces, and why homotopy is the right lens</h2>
 
 <p>
-	The disk in Figure 2.3.3 shrank all the way to its centre, and the letters C and T of Figure 2.3.2 went as far: reel in the
+	The disk in Figure 2.3.4 shrank all the way to its centre, and the letters C and T of Figure 2.3.3 went as far: reel in the
 	skeleton of a C along itself and it ends as a single point. Nothing is simpler than a point, and the spaces that can be shrunk to one
 	have a name.
 </p>
@@ -600,7 +616,7 @@
 	timetables differ. And a timetable can be changed continuously.
 </p>
 
-<Figure num="2.3.4" title="Timetables" hint="Drag the point in the square · run the trip">
+<Figure num="2.3.5" title="Timetables" hint="Drag the point in the square · run the trip">
 	<Timetable />
 	{#snippet caption()}
 		The square of a homotopy \(H\), with trip time \(s\) running across and film time \(t\) running up; and the space, with three
@@ -706,7 +722,7 @@
 	Now compare a sphere with a torus.
 </p>
 
-<Figure num="2.3.5" title="Loops on a sphere and on a torus" hint="Play or scrub to pull the loops tight · drag to rotate">
+<Figure num="2.3.6" title="Loops on a sphere and on a torus" hint="Play or scrub to pull the loops tight · drag to rotate">
 	<LoopShrink />
 	{#snippet caption()}
 		Every loop here is tied to its basepoint \(x_0\). On the sphere \(S^2\) the gold loop begins by reaching round the back; then it slides
@@ -759,7 +775,7 @@
 	<dfn>winding number</dfn> of the loop.
 </p>
 
-<Figure num="2.3.6" title="Winding number" hint="Reshape the loop · drag the puncture · drag the teal probe along the loop">
+<Figure num="2.3.7" title="Winding number" hint="Reshape the loop · drag the puncture · drag the teal probe along the loop">
 	<WindingNumber />
 	{#snippet caption()}
 		As the probe runs round the loop, the dashed ray from the puncture turns; the teal spiral records the total angle so far, and the
@@ -770,7 +786,7 @@
 </Figure>
 
 <p>
-	The graph in Figure 2.3.6 deserves a name. The angle of a point of the circle is only defined up to adding whole turns: “a quarter turn”
+	The graph in Figure 2.3.7 deserves a name. The angle of a point of the circle is only defined up to adding whole turns: “a quarter turn”
 	and “one and a quarter turns” are the same direction. But if we follow the traveller continuously, each moment gets one definite value,
 	and together these values make a function \(\tilde\alpha\colon I \to \R\) (read “alpha tilde”) with no jumps. It is called the
 	<dfn>lift</dfn> of the loop.
@@ -782,7 +798,7 @@
 	to climb and yet brings you back to where you began, and that is why nobody can build it.
 </p>
 
-<Figure num="2.3.7" title="The spiral staircase" hint="Play or scrub the trip · choose a loop and a starting storey · drag to rotate">
+<Figure num="2.3.8" title="The spiral staircase" hint="Play or scrub the trip · choose a loop and a starting storey · drag to rotate">
 	<Staircase />
 	{#snippet caption()}
 		The real line \(\R\), wound into a staircase above the circle \(S^1\), one storey per turn. The whole numbers are the steps straight above the
@@ -830,7 +846,7 @@
 			\(\beta\), so winding numbers add: the map is a homomorphism. It is onto, because \(\omega_n\) has winding number \(n\). And it is
 			one-to-one, because a loop with winding number \(n\) can be slid onto \(\omega_n\). To see this, straighten its lift into a straight
 			ramp from \(0\) to \(n\) (the staircase is a line, so the straight-line film works there) and project the film back down, as in
-			Figure 2.3.6.
+			Figure 2.3.7.
 		</li>
 	</ol>
 	<p>In particular, only the class of the constant loop \(\omega_0\) goes to \(0\).</p>
@@ -916,11 +932,11 @@
 <p>
 	You have glimpsed this group before: a warning in <Ref to="foundations/abelian-groups" /> told it apart from the free <em>abelian</em>
 	group on \(a\) and \(b\). The hard part of the theorem is that different reduced words give loops that are not homotopic. It is usually proved with van Kampen’s theorem or
-	with covering spaces <Cite k="hatcher2002" loc="Example 1.21, §1.3" />, and we shall take it on trust. Figure 2.3.8 shows the idea behind
+	with covering spaces <Cite k="hatcher2002" loc="Example 1.21, §1.3" />, and we shall take it on trust. Figure 2.3.9 shows the idea behind
 	the second of these proofs. Build your own loops from the four letters and watch three pictures at once.
 </p>
 
-<Figure num="2.3.8" title="Loops on the figure eight" hint="Build a word from the letter keys · tap a letter to remove it · pull it tight">
+<Figure num="2.3.9" title="Loops on the figure eight" hint="Build a word from the letter keys · tap a letter to remove it · pull it tight">
 	<LoopWords />
 	<SignNote to="homology/homology-groups">\(H_1\) is the first homology group of a shape.</SignNote>
 	{#snippet caption()}
@@ -940,7 +956,7 @@
 
 <p>
 	And here is the punctured torus again. It deformation retracts onto the figure eight, so its fundamental group is free on \(a\) and
-	\(b\) too. The rim of the puncture, which the film of Figure 2.3.3 carried onto \(aba^{-1}b^{-1}\), is therefore a loop that cannot be
+	\(b\) too. The rim of the puncture, which the film of Figure 2.3.4 carried onto \(aba^{-1}b^{-1}\), is therefore a loop that cannot be
 	shrunk. Fill the puncture in, and the square is whole again and there to shrink it. The one missing disk is all that stands between the
 	free group and \(ab = ba\).
 </p>
@@ -955,7 +971,7 @@
 	</p>
 </Remark>
 
-<Figure num="2.3.9" title="A picture on two nails" hint="Choose how the string is wound · pull out a nail">
+<Figure num="2.3.10" title="A picture on two nails" hint="Choose how the string is wound · pull out a nail">
 	<PictureHanging />
 	{#snippet caption()}
 		The string runs from one corner of the picture round the nails and back to the other corner. Its word lists the nails it goes round
@@ -992,7 +1008,7 @@
 	<Cite k="rolfsen1976" loc="Ch. 3" />, and like the group of the figure eight we take it on trust.
 </p>
 
-<Figure num="2.3.10" title="Lassos around a trefoil" hint="Slide the lasso under the crossing · choose another crossing · drag to turn">
+<Figure num="2.3.11" title="Lassos around a trefoil" hint="Slide the lasso under the crossing · choose another crossing · drag to turn">
 	<KnotLassos />
 	{#snippet caption()}
 		Three arcs, three lassos, and one relation at each crossing; from straight above you see the usual drawing of the knot. Slide the gold
@@ -1022,7 +1038,7 @@
 <h3>Forgetting the order: a preview of homology</h3>
 
 <p>
-	Back to the figure eight, and to the rim of the punctured torus, which could not be shrunk. The grid in Figure 2.3.8 shows what happens if
+	Back to the figure eight, and to the rim of the punctured torus, which could not be shrunk. The grid in Figure 2.3.9 shows what happens if
 	we <em>insist</em> that loops commute, and declare \(ab = ba\) for all elements. A word then remembers only its <dfn>exponent sums</dfn>:
 	the total number of \(a\)’s (counting \(a^{-1}\) as \(-1\)) and the total number of \(b\)’s. What is left is \(m\,a + n\,b\), a formal sum
 	of the kind you met in <Ref to="foundations/abelian-groups" />: an inventory of loops. The free group has collapsed onto the abelian
@@ -1049,11 +1065,11 @@
 		A film \(H\) that shrinks \(\alpha\) is a map of the square \(I \times I\). Its bottom edge shows \(\alpha\), and the other three
 		edges all sit at \(x_0\): the two sides because the basepoint never moves, the top because the last frame is the constant loop.
 		Collapse those three edges to a single point. Like the drawstring bag of <Ref to="topology/gluing" />, the square closes up, this time
-		into a disk whose rim is the bottom edge. And \(H\) passes to a continuous map of that disk, because it gives all the glued points the same value. Figure 2.3.11 draws the three edges together. Run backwards, the same construction turns a disk that spans \(\alpha\) into a film that shrinks it <Cite k="hatcher2002" loc="Ex. 1.1.5" />.
+		into a disk whose rim is the bottom edge. And \(H\) passes to a continuous map of that disk, because it gives all the glued points the same value. Figure 2.3.12 draws the three edges together. Run backwards, the same construction turns a disk that spans \(\alpha\) into a film that shrinks it <Cite k="hatcher2002" loc="Ex. 1.1.5" />.
 </p>
 </Proof>
 
-<Figure num="2.3.11" title="To shrink a loop is to fill it" hint="Draw the three edges together · run through the frames">
+<Figure num="2.3.12" title="To shrink a loop is to fill it" hint="Draw the three edges together · run through the frames">
 	<ShrinkFill />
 	{#snippet caption()}
 		The square is the whole film: position \(s\) across, time \(t\) up, one frame (teal) at each height. The gold edges stay at \(x_0\) all the time. Drawn together, they become one point, and the frames become smaller and smaller loops that fill a disk with rim \(\alpha\).
@@ -1065,7 +1081,7 @@
 	most popular accounts of holes have in mind. Homology will ask a more generous question: <em>is the loop the rim of some surface?</em> The
 	surface may be a disk or something more complicated, handles and all. It only has to have two sides, like a sheet of paper; the proper
 	word is <em>orientable</em>, and <Ref to="topology/manifolds" /> explains it. (A Möbius band will not do. Its rim runs twice round the
-	core, as you saw in Figure 2.3.3, and homology notices.)
+	core, as you saw in Figure 2.3.4, and homology notices.)
 </p>
 <p>
 	The Prelude announced that the two questions can have different answers. Now you can see it happen. The rim of the puncture, the

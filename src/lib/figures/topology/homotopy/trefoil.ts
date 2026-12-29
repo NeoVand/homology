@@ -1,4 +1,4 @@
-// The trefoil of Figure 2.3.10 with its lassos: where everything is in space.
+// The trefoil of Figure 2.3.11 with its lassos: where everything is in space.
 import { Vector3 } from 'three';
 import { draw } from '$lib/knots/draw';
 import { sampleClosed } from '$lib/knots/curves';
