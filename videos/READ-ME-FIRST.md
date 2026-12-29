@@ -61,9 +61,9 @@ The rest of the style (night, glass, thin threads of light, formulas set whole, 
 | Video | State |
 | --- | --- |
 | 1–4 | finished and accepted |
-| 5 distance, “How far is it for a bird?” | **third version, 20:16, handed over in 4K** (tag `video5-20min`), waits for the user's verdict; the user chose the thumbnail with Pythagoras in glass tiles. New against the second one: no taxi meter, a clear reason why seven stays seven, city and taxi used much more, what a distance is (Euclidean, Manhattan, the king's, three rules, metric), the shadow of the cloud. Its new ideas are in chapter 0.5, both languages |
+| 5 distance, “How far is it for a bird?” | third version, 20:16, **uploaded by the user**; its new ideas are in chapter 0.5, both languages; the link for the book is still missing |
 | 1.1 “How to use this course” | 4:56, the user is uploading it; new thumbnail in the common layout |
-| 6 the circle, “How often did you go around?” | 11:28, checked in 4K down to the enlargements, handed over; waits for the user's verdict |
+| 6 the circle, “How often did you go around?” | first version (11:28) watched: “tons of issues”. **Second version planned, about 20 minutes, waits for the user's yes** (`video-6/second-version/`, page “Video 6, second version”). Nothing is recorded or filmed before that |
 
 After 6 come: how to read mathematics (0.7, three videos: `NEXT.md`, and the script of 7 in `video-7/SCRIPT.md`), then sets (1.1). The user once spoke of five packing videos; with the circle there are six.
 If that is one too many, the circle can wait until chapter 2.3, where the turns are needed for the first time.
@@ -112,3 +112,16 @@ as here stand there, with every piece of feedback. A change here goes there too.
 - Large soft lights get a fine grain, or 4K shows rings.
 - After a new mix: encode `film.m4a` before joining. `cloud.py mux` now refuses an old one. Always compare the film's sound with the mix (`finalsnd.py`).
 - `video-5/key.sh` reads the key pictures of a film directly: 80 seconds of film on one sheet in 1.5 s. `video-5/same.py` compares the unchanged scenes with the film delivered before.
+
+## The user's feedback on the first version of 6
+
+- People need faces. Heads that are smooth balls look weird, however good the movement is.
+- The history of the sine (bowstring, robe, “typo”) had been left out, and it is in no other video. Such small stories are always fun: use what is already made.
+- Winding numbers only 0 and 1: a curve with a higher number was never shown.
+- The swirls on the crystal did not sit in the hexagons. Such a picture has to be precise and correct, not scattered.
+- Radians were used without the word, and without a way to convert.
+- What a circle is, how long it is and how much is inside (the pizza): this video is the place for it.
+- Up to 20 minutes of really good content. Think ahead: better links to what is coming in the book, more interesting history.
+- Say the words homology and cohomology: that is where we are going, and it keeps people with us.
+- The toothbrush joke is over.
+- Show the plan first.
