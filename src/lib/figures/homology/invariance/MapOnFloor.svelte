@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Figure 3.5.8 — a map of the room, dropped on the floor of that room. The map
+	// Figure 3.5.9 — a map of the room, dropped on the floor of that room. The map
 	// shows the map lying on it, which shows the map lying on that, and so on; the
 	// copies close in on the one spot that lies exactly on its own picture.
 	import Svg from '$lib/components/svg/Svg.svelte';

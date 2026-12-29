@@ -500,8 +500,8 @@
 	<p>
 		The clean proof, valid in every dimension and for every way of cutting up a space, comes from homology, in two steps:
 		<Ref to="homology/homology-groups" /> shows that \(\chi\) is an alternating sum of Betti numbers, the counts of holes, and <Ref to="homology/invariance" />
-		shows that Betti numbers belong to the space and not to the cutting <Cite k="hatcher2002" loc="Theorem 2.44" />. Until then, treat
-		the theorem as a well-tested promise.
+		shows that Betti numbers belong to the space and not to the cutting <Cite k="hatcher2002" loc="Theorem 2.44" />. (There you can
+		<Ref to="homology/invariance" hash="fig-two-cuts">cut one torus in many ways</Ref> and compare.) Until then, treat the theorem as a well-tested promise.
 	</p>
 </Remark>
 
