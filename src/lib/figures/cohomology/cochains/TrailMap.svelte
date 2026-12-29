@@ -1,9 +1,9 @@
 <script lang="ts">
 	// Figure: heights on the junctions of a trail map produce differences on the
 	// trails. The map has contour lines that follow the heights; drag a junction
-	// up or down and the mountain changes under it. The terrain view lifts every
-	// contour to its own height. Flip a trail's arrow to see orientation at work,
-	// and check that the climbs round every loop add up to 0.
+	// up or down and the mountain changes under it. In the terrain view the map
+	// rises into a landscape of glass. Flip a trail's arrow to see orientation at
+	// work, and check that the climbs round every loop add up to 0.
 	import { both } from '$lib/theme';
 	import { onMount, untrack } from 'svelte';
 	import { t as say } from '$lib/i18n';
@@ -16,6 +16,7 @@
 	import OGraphView from './OGraphView.svelte';
 	import { gradient, pathSum, signed, type Pt } from './graph';
 	import { trailMap, trailLoops } from './presets';
+	import LandGlass, { type Eye } from './LandGlass.svelte';
 	import { regionAbove, springSheet, toPath, weigh, type Sheet } from './terrain';
 	import { ArrowRightIcon } from '$lib/icons';
 
@@ -31,6 +32,14 @@
 	let loopIx = $state(0);
 	let terrain = $state(false);
 	let view = $state(0); // 0 = map, 1 = terrain (tweened)
+	let opened = $state(false); // the landscape is built when it is first asked for
+	let H = $state(300);
+	let W = $state(800);
+	/** too small for all the numbers in the landscape: there only the gold loop keeps its climbs */
+	const small = $derived(W < 520);
+	/** where the landscape shows a point of the map */
+	let eye = $state.raw<Eye | null>(null);
+	const turn = $state({ side: -16, up: 36 });
 
 	const names = $derived([
 		say('Trailhead', 'آغاز راه'),
@@ -48,6 +57,7 @@
 	});
 	$effect(() => {
 		const target = terrain ? 1 : 0;
+		if (terrain) opened = true;
 		const from = untrack(() => view);
 		if (reduced || from === target) {
 			view = target;
@@ -56,9 +66,8 @@
 		const start = performance.now();
 		let raf = 0;
 		const tick = (now: number) => {
-			const u = Math.min(1, Math.max(0, (now - start) / 900));
-			const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
-			view = from + (target - from) * e;
+			const u = Math.min(1, Math.max(0, (now - start) / (target ? 2600 : 1500)));
+			view = from + (target - from) * u;
 			if (u < 1) raf = requestAnimationFrame(tick);
 		};
 		raf = requestAnimationFrame(tick);
@@ -87,15 +96,16 @@
 	const ground = $derived(nodes.map((w) => Math.max(base, Math.min(2050, weigh(w, all)))));
 
 	const GAP = 50; // metres between contour lines
-	const LIFT = 0.125; // drawing units per metre in the terrain view
 	const levels = Array.from({ length: 21 }, (_, i) => base + GAP * i);
-	const layers = $derived(
-		levels.map((level) => ({ level, d: toPath(regionAbove(ground, sheet, level)) })).filter((x) => x.d)
-	);
+	const contours = $derived(levels.map((level) => ({ level, loops: regionAbove(ground, sheet, level) })).filter((x) => x.loops.length));
+	const layers = $derived(contours.map(({ level, loops }) => ({ level, d: toPath(loops) })));
 
-	// the view: y is squeezed and pushed down, then every point is lifted by its height
-	const squeeze = $derived(1 - 0.38 * view);
-	const place = (x: number, y: number, h: number): Pt => [x, 128 * view + squeeze * y - (h - base) * LIFT * view];
+	// the view: on the map a point is where it is, in the landscape where the camera sees it
+	const box: [number, number, number, number] = [234, 188, 472, 308];
+	const summit = L.pos[6];
+	const far = Math.hypot(summit[0] - 4, summit[1] - 336);
+	const flat = $derived(view === 0 || !eye);
+	const place = (x: number, y: number, h: number): Pt => (flat ? [x, y] : eye!(x, y, h));
 	const pos = $derived(L.pos.map(([x, y], v) => place(x, y, heights[v])));
 
 	// trails run over the ground: straight on the map, up and down in the terrain view
@@ -108,7 +118,7 @@
 		})
 	);
 	const curve = (e: number): Pt[] | null => {
-		if (view === 0) return null;
+		if (flat) return null;
 		const pts = along[e].map(({ p, w }) => place(p[0], p[1], weigh(w, all)));
 		return flip[e] ? pts.reverse() : pts;
 	};
@@ -145,12 +155,30 @@
 		return both(at(S, dim), at(S === soil ? soilByDay : stopsByDay, 0.6 + 0.4 * dim));
 	}
 
-	let dragStart: number | null = null;
+	let dragStart: { h: number; lift: number } | null = null;
 	function onDrag(v: number, dy: number) {
-		if (dragStart === null) dragStart = heights[v];
+		if (!dragStart) {
+			// how far on the drawing a metre is, so that the junction stays under the finger
+			const [x, y] = L.pos[v];
+			const lift = flat ? 0.07 : (place(x, y, heights[v])[1] - place(x, y, heights[v] + 100)[1]) / 100;
+			dragStart = { h: heights[v], lift: Math.max(0.05, lift) };
+		}
 		selected = v;
-		const h = dragStart - dy / (LIFT * Math.max(view, 0.55));
+		const h = dragStart.h - dy / dragStart.lift;
 		heights[v] = Math.max(lo, Math.min(hi, Math.round(h / notch) * notch));
+	}
+	// drag the land itself to turn it
+	let hold: [number, number] | null = null;
+	function grab(e: PointerEvent) {
+		hold = [e.clientX, e.clientY];
+		(e.currentTarget as Element).setPointerCapture(e.pointerId);
+	}
+	function pull(e: PointerEvent) {
+		if (!hold) return;
+		const clip = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
+		turn.side = clip(turn.side - 0.3 * (e.clientX - hold[0]), -26, 4);
+		turn.up = clip(turn.up + 0.25 * (e.clientY - hold[1]), 28, 58);
+		hold = [e.clientX, e.clientY];
 	}
 	// the stepper offers h ± 1; each press moves the junction a whole notch
 	function nudge(v: number) {
@@ -169,48 +197,52 @@
 </script>
 
 <div class="painter">
-	<Svg
-		viewBox="-2 34 472 308"
-		maxHeight={440}
-		label={say(
-			'A map with contour lines, seven junctions with their heights, and nine trails labelled with the climb along each',
-			'نقشه‌ای با خط‌های تراز، هفت دوراهی با ارتفاعشان، و نُه مسیر که روی هر کدام نوشته‌ایم چقدر بالا می‌رود'
-		)}
-	>
-		{#each layers as { level, d } (level)}
-			{@const rise = -(level - base) * LIFT * view}
-			<g transform="matrix(1 0 0 {squeeze} 0 {128 * view + rise})" class="layer">
-				{#if view > 0.02 && level > base}
-					<!-- the step up from the layer below, seen from the front -->
-					{#each [0.8, 0.55, 0.3] as k (k)}
-						<path {d} transform="translate(0 {(k * GAP * LIFT * view) / squeeze})" style="fill:{ramp(level, soil, 0.5)}" />
-					{/each}
-				{/if}
-				<path {d} style="fill:{ramp(level + GAP / 2, soil)}" class="contour" class:index={level % 250 === 0} />
+	<div class="stage" bind:clientHeight={H} bind:clientWidth={W}>
+		{#if opened}
+			<div class="land" style="opacity:{Math.min(1, view / 0.1)}" aria-hidden="true">
+				<LandGlass {sheet} weights={spline.at} heights={all} {contours} {base} top={summit} {far} {view} {turn} {box} height={H} label="" onlook={(e) => (eye = e)} />
+			</div>
+		{/if}
+		<Svg
+			viewBox="-2 34 472 308"
+			maxHeight={440}
+			label={say(
+				'A map with contour lines, seven junctions with their heights, and nine trails labelled with the climb along each',
+				'نقشه‌ای با خط‌های تراز، هفت دوراهی با ارتفاعشان، و نُه مسیر که روی هر کدام نوشته‌ایم چقدر بالا می‌رود'
+			)}
+		>
+			<g class="layer" style="opacity:{eye ? 1 - Math.min(1, view / 0.1) : 1}">
+				{#each layers as { level, d } (level)}
+					<path {d} style="fill:{ramp(level + GAP / 2, soil)}" class="contour" class:index={level % 250 === 0} />
+				{/each}
 			</g>
-		{/each}
-		<OGraphView
-			{pos}
-			edges={shownEdges}
-			edgeCurve={curve}
-			vertexRadius={10}
-			edgeColor={(e) => (loopEdges.has(e) ? 'var(--gold-bright)' : 'var(--teal)')}
-			edgeWidth={(e) => (loopEdges.has(e) ? 3.6 : 2.8)}
-			edgeLabel={(e) => signed(flip[e] ? -df[e] : df[e])}
-			edgeLabelColor={(e) => (loopEdges.has(e) ? 'var(--gold-bright)' : 'var(--teal)')}
-			vertexFill={(v) => ramp(heights[v], stops)}
-			vertexLabel={(v) => `${heights[v]} m`}
-			vertexName={(v) => (view < 0.5 ? names[v] : null)}
-			selectedVertex={selected}
-			dragVertex
-			autoPlace
-			clickEdge
-			onedge={(e) => (flip[e] = !flip[e])}
-			onvertex={(v) => (selected = v)}
-			ondrag={onDrag}
-			ondragend={() => (dragStart = null)}
-		/>
-	</Svg>
+			{#if view === 1}
+				<!-- svelte-ignore a11y_no_static_element_interactions -->
+				<rect x={box[0] - 700} y={34} width={1400} height={308} class="turn" onpointerdown={grab} onpointermove={pull} onpointerup={() => (hold = null)} onpointercancel={() => (hold = null)} />
+			{/if}
+			<OGraphView
+				{pos}
+				edges={shownEdges}
+				edgeCurve={curve}
+				vertexRadius={10}
+				edgeColor={(e) => (loopEdges.has(e) ? 'var(--gold-bright)' : 'var(--teal)')}
+				edgeWidth={(e) => (loopEdges.has(e) ? 3.6 : 2.8)}
+				edgeLabel={(e) => (small && terrain && !loopEdges.has(e) ? null : signed(flip[e] ? -df[e] : df[e]))}
+				edgeLabelColor={(e) => (loopEdges.has(e) ? 'var(--gold-bright)' : 'var(--teal)')}
+				vertexFill={(v) => ramp(heights[v], stops)}
+				vertexLabel={(v) => `${heights[v]} m`}
+				vertexName={(v) => (view < 0.5 ? names[v] : null)}
+				selectedVertex={selected}
+				dragVertex
+				autoPlace
+				clickEdge
+				onedge={(e) => (flip[e] = !flip[e])}
+				onvertex={(v) => (selected = v)}
+				ondrag={onDrag}
+				ondragend={() => (dragStart = null)}
+			/>
+		</Svg>
+	</div>
 </div>
 
 <Controls>
@@ -236,8 +268,27 @@
 			padding-top: 1.1rem; /* the highest label hangs over the edge of the map */
 		}
 	}
+	.stage {
+		position: relative;
+	}
+	.stage > :global(svg) {
+		position: relative;
+	}
+	.land {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+	.land :global(.scene3d) {
+		max-height: none;
+	}
 	.layer {
 		pointer-events: none;
+	}
+	.turn {
+		fill: transparent;
+		cursor: grab;
+		touch-action: pan-y;
 	}
 	.contour {
 		stroke: rgba(214, 205, 180, 0.26);

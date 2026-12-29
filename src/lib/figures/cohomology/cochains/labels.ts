@@ -80,12 +80,12 @@ export function boxHitsDisc(b: Box, d: Disc): boolean {
 	return Math.hypot(d.c[0] - qx, d.c[1] - qy) < d.r;
 }
 
-/** How badly a box would sit here: 100 per thing it touches, 150 for leaving the picture. */
+/** How badly a box would sit here: 100 per thing it touches, 150 for leaving the picture, 190 per label it covers. */
 export function clash(b: Box, o: Obstacles): number {
 	let n = 0;
 	for (const s of o.segs) if (boxHitsSeg(b, s)) n += 100;
 	for (const d of o.discs) if (boxHitsDisc(b, d)) n += 100;
-	for (const x of o.boxes) if (boxHitsBox(b, x)) n += 100;
+	for (const x of o.boxes) if (boxHitsBox(b, x)) n += 190;
 	const B = o.bounds;
 	if (B && (b.x - b.w / 2 < B[0] || b.x + b.w / 2 > B[2] || b.y - b.h / 2 < B[1] || b.y + b.h / 2 > B[3])) n += 150;
 	return n;

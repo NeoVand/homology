@@ -240,6 +240,7 @@
 				const [cx, cy] = centroid(t);
 				o.boxes.push({ x: cx, y: cy, w: guessW(lbl, 12 * ls), h: 20 * ls });
 			});
+		const again: { i: number; n: number; place: (slides: number[], among: Obstacles) => { box: Box }; others: Obstacles }[] = [];
 		edges.forEach(([a, b], i) => {
 			const label = edgeLabel?.(i) ?? edgeLabelTeX?.(i);
 			const label2 = edgeLabel2?.(i);
@@ -263,26 +264,33 @@
 				// clear of the chevron when the arrowhead sits by the label, else of the stroke
 				const clear = Math.abs((arrowAt?.(i) ?? 0.5) - la) * len < 9 + w / 2 ? 10 : 6;
 				const others = { ...o, segs: all.filter((s) => s.e !== i) };
-				let best: Box | null = null;
-				let bestCost = Infinity;
-				// either side of the edge, at its middle or slid a little along it
-				for (const s of given === 0 ? [side0] : [side0, -side0]) {
-					for (const slide of [0, -0.13, 0.13]) {
-						const n = normal(s);
-						const off = given === 0 ? 0 : Math.max(given ?? 0, clear + reach(n, w, h));
-						const cx = mid[0] + (B[0] - A[0]) * slide + n[0] * off;
-						const cy = mid[1] + (B[1] - A[1]) * slide + n[1] * off;
-						const box = { x: cx, y: cy, w, h };
-						const cost = clash(box, others) + (s === side0 ? 0 : 1) + (slide ? 2 : 0);
-						if (cost < bestCost) {
-							bestCost = cost;
-							best = box;
-							side = s;
+				// either side of the edge, at its middle or slid along it
+				const place = (slides: number[], among: Obstacles) => {
+					let best: Box | null = null;
+					let bestCost = Infinity;
+					let at = side0;
+					for (const s of given === 0 ? [side0] : [side0, -side0]) {
+						for (const slide of slides) {
+							const n = normal(s);
+							const off = given === 0 ? 0 : Math.max(given ?? 0, clear + reach(n, w, h));
+							const cx = mid[0] + (B[0] - A[0]) * slide + n[0] * off;
+							const cy = mid[1] + (B[1] - A[1]) * slide + n[1] * off;
+							const box = { x: cx, y: cy, w, h };
+							const cost = clash(box, among) + (s === side0 ? 0 : 1) + 15 * Math.abs(slide);
+							if (cost < bestCost) {
+								bestCost = cost;
+								best = box;
+								at = s;
+							}
 						}
 					}
-				}
-				o.boxes.push(best!);
-				edgeAt.push([best!.x, best!.y]);
+					return { box: best!, side: at };
+				};
+				const first = place([0, -0.13, 0.13], others);
+				side = first.side;
+				o.boxes.push(first.box);
+				edgeAt.push([first.box.x, first.box.y]);
+				again.push({ i, n: o.boxes.length - 1, place, others });
 			}
 			if (!label2) edge2At.push(null);
 			else {
@@ -293,6 +301,16 @@
 				edge2At.push(at);
 			}
 		});
+		// where an edge label lies on another label, it looks for a place once more, now that all of them are there
+		const settle = (boxes: Box[]) => {
+			for (const { i, n, place, others } of again) {
+				const among = { ...others, boxes: boxes.filter((_, k) => k !== n) };
+				if (clash(boxes[n], among) < 190) continue;
+				boxes[n] = place([0, -0.1, 0.1, -0.18, 0.18, -0.26, 0.26], among).box;
+				edgeAt[i] = [boxes[n].x, boxes[n].y];
+			}
+		};
+		settle(o.boxes);
 		if (!autoPlace) {
 			pos.forEach(([x, y], v) => {
 				pillAt.push(vertexLabel?.(v) ? [x, y - vertexRadius - 19 * ls] : null);
@@ -335,7 +353,7 @@
 				doPills();
 				doNames();
 			}
-			return { pills, names, kp, kn, total };
+			return { pills, names, kp, kn, total, boxes: q.boxes };
 		};
 		const a = pass(false);
 		const b = vertexName ? pass(true) : a;
@@ -344,6 +362,7 @@
 		best.kn.forEach((k, v) => (keepN[v] = k));
 		pillAt.push(...best.pills);
 		nameAt.push(...best.names);
+		settle(best.boxes);
 		return { edgeAt, edge2At, pillAt, nameAt };
 	});
 </script>

@@ -959,7 +959,8 @@
 <p>
 	Functions have a chapter to themselves, <Ref to="foundations/sets-and-functions" />. For now we want to look at them. Above each
 	number \(x\) of the level axis mark the point at height \(f(x)\). All these points together are the <dfn>graph</dfn> of the function,
-	the shape of the equation \(y = f(x)\).
+	the shape of the equation \(y = f(x)\). A rule for two numbers \(x\) and \(y\) gives a height above every point of a sheet, and its graph is a whole
+	landscape. You can make one rise out of its map in <Ref to="cohomology/cochains" hash="fig-trail-map" />.
 </p>
 
 <p id="slope">

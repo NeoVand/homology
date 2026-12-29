@@ -209,3 +209,10 @@ export function slab(points: Pt[], heights: number[]): (p: Pt) => number {
 		return heights[0] + s * (heights[1] - heights[0]) + w * (hc - heights[0]);
 	};
 }
+
+/** How far the ground at p has come up when the map rises into a landscape: first at its highest place, then further out. */
+export function risen(p: Pt, top: Pt, far: number, k: number): number {
+	const d = Math.min(1, Math.hypot(p[0] - top[0], p[1] - top[1]) / far);
+	const x = Math.min(1, Math.max(0, (k - 0.4 * d) / 0.6));
+	return x * x * (3 - 2 * x);
+}

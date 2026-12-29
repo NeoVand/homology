@@ -155,14 +155,14 @@
 	numbers on the trails next to it change.
 </p>
 
-<Figure num="4.1.1" title="Heights make climbs" hint="Drag a junction up or down · tap a trail to flip its arrow">
+<Figure id="fig-trail-map" num="4.1.1" title="Heights make climbs" hint="Drag a junction up or down · tap a trail to flip its arrow">
 	<TrailMap />
 	{#snippet caption()}
 		Heights on the junctions (gold) produce climbs on the trails (teal): each trail carries the height at its arrow’s head minus the
 		height at its tail. The faint curves are contour lines, one for every \(50\) metres of height: the more
 		a trail climbs, the more of them it crosses. Raising one junction changes only the trails that touch it. And however you set the
-		heights, the climbs around every closed loop add up to \(0\). Try the three loops with “Next loop”, and look at the same mountain in
-		the terrain view.
+		heights, the climbs around every closed loop add up to \(0\). Try the three loops with “Next loop”. In the terrain
+		view the map rises into the mountain itself; drag it to turn it.
 	{/snippet}
 </Figure>
 
