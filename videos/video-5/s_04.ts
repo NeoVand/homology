@@ -1,5 +1,5 @@
 // the staircase that becomes a line and never points the right way
-import { THREE, type Shot, words, seg, win, lerp, key, clamp, V, chain, by, pebble, rnd, GO, TE, VI } from './kit5';
+import { cab } from './taxi'; import { THREE, type Shot, words, seg, win, lerp, key, clamp, V, chain, by, pebble, rnd, GO, TE, VI } from './kit5';
 import { SKY, RS, Taxi, Bird, Bokeh } from './city';
 const w = words('stairs'), c3 = (h: string) => { const c = parseInt(h.slice(1), 16); return `vec3(${((c >> 16) / 255).toFixed(3)},${(((c >> 8) & 255) / 255).toFixed(3)},${((c & 255) / 255).toFixed(3)})`; };
 // The route runs from (0,0) to (4,3). With n steps, every step is 4/n wide and 3/n high; u folds the inner corner of every step in, up to half a step: then there are 2n of them.
@@ -69,19 +69,19 @@ export const shots: Record<string, Shot> = {
 	},
 	seven: {
 		a: w('and length is all') - 0.4, b: s4end,
-		make(s) {
+		async make(s) {
 			const all = w('and length is all'), ta = w('so the taxi goes'), tb = w('goes seven', true), ba = w('and the bird goes'), bb = w('goes five', true), dr = w('and the driver'), kn = w('knew that all'), n = 4, G = new THREE.Group(); s.add(G);
 			// the stairs once more: four across, three up. Every part turns until all of them point the same way; none of them gets longer or shorter
 			const Q = Array.from({ length: 2 * n + 1 }, () => V()), W = chain(Q, false, { width: 2.3, halo: 14, tint: Array.from({ length: 2 * n }, (_, i) => (i % 2 ? 'teal' : 'gold')) as any, order: 2, bias: 0.02 }); G.add(W.mesh); const D = chain([V(), V(1)], false, { width: 2.3, halo: 14, tint: ['violet'], order: 2 }); G.add(D.mesh);
 			const tk = [7, 5].map((m, j) => Array.from({ length: m + 1 }, () => { const b = pebble(V(), j ? 'violet' : 'gold', 0.034, 7); s.add(b); return b; })), y0 = -0.95, y1 = 0.62, X0 = -3.5;
-			const T = new Taxi(s, 0.98), B = new Bird(s, 1.0); T.u.F.value.set(1e3, 2e3);
+			const T = await cab(s, 0.98), B = new Bird(s, 1.0);
 			const road = street(s, y0), bk = new Bokeh(s, 170, (i) => { const z = 6 + 20 * rnd(i, 3); return [-1 - 1.15 * z + 1.75 * z * rnd(i, 1), y0 + 0.1 + (0.05 + 0.2 * rnd(i, 2) ** 2.2) * z, -z, 20 + 50 * rnd(i, 4) ** 1.5]; }), ease = (t: number, a: number, b: number) => { const x = clamp((t - a) / (b - a)), e = 0.18; return (x < e ? (x * x) / (2 * e) : x > 1 - e ? 1 - e - ((1 - x) * (1 - x)) / (2 * e) : x - e / 2) / (1 - e); };
 			const c0 = ta - 0.35, c1 = tb + 0.1, d0 = ba - 0.1, d1 = bb + 0.1, x7 = (t: number) => 7 * ease(t, c0, c1), x5 = (t: number) => ((t - d0) / (d1 - d0)) * 5, n7 = s.live((t) => `${Math.floor(x7(t) + 0.001)}`, { x: 0, y: 0, s: 104, c: 'var(--ink)', in: [ta - 0.1, 0.5] }), n5 = s.live((t) => `${Math.floor(clamp(x5(t), 0, 5) + 0.001)}`, { x: 0, y: 0, s: 104, c: VI, in: [ba - 0.1, 0.5] });
 			s.on((t) => {
 				const f = seg(t, all + 0.25, ta - 0.5), th = (Math.PI / 2) * (1 - f), ph = Math.atan2(3, 4) * (1 - f), c = seg(t, dr - 0.5, dr + 2.4), v = Q[0]; s.orbit(lerp(0, 40, c) + 1.5 * Math.sin(0.25 * (t - s.a)) * (1 - c) + 2 * seg(t, dr + 1.5, s.b + 2), lerp(5, 9, c), lerp(12.4, 3.5, c), [lerp(0, 3.4, c), lerp(0, y0 + 0.27, c), 0]);
 				v.set(lerp(-2, X0, f), lerp(-1.5, y0, f), 0); for (let i = 0; i < 2 * n; i++) { const l = i % 2 ? 3 / n : 4 / n, a = i % 2 ? th : 0; Q[i + 1].set(Q[i].x + l * Math.cos(a), Q[i].y + l * Math.sin(a), 0); } W.p1[2 * n - 1] = lerp(1, 0.4, seg(x7(t), 6.25, 6.7)); /* it goes in under the car */ W.set(Q); W.at(t, seg(t, s.a, s.a + 0.6) * 1.05); const p = V(lerp(-2, X0, f), lerp(-1.5, y1, f)), e = V(p.x + 5 * Math.cos(ph), p.y + 5 * Math.sin(ph)); D.set([p, e]); D.at(t, seg(t, s.a, s.a + 0.6) * 1.05 * (1 - seg(c, 0.02, 0.3)));
 				tk.forEach((R, j) => R.forEach((b, i) => { const k = seg(t, ta - 0.8 + 0.05 * i, ta - 0.3 + 0.05 * i) * (j ? 1 - seg(c, 0.02, 0.3) : 1) * (!j && i === 7 ? 1 - seg(x7(t), 6.2, 6.55) : 1); b.position.set(X0 + i, j ? y1 : y0 + 0.012, 0); b.scale.setScalar(Math.max(1e-3, k)); b.fade(k); })); const rk = seg(t, ta - 1.2, ta + 0.3); road.u.k.value = rk; road.u.x.value = X0 + x7(t); road.u.uTime.value = t; road.m.visible = rk > 0.003; bk.at(t, 0.24 * seg(c, 0.42, 0.95)); /* the lights of the town come up when the bird's line has gone */
-				const x = x7(t), nod = Math.max(0, Math.sin((t - kn - 0.1) * 5.2)) * (t > kn + 0.1 && t < kn + 0.1 + (2 * Math.PI) / 5.2 + 0.6 ? 1 : 0); T.g.position.set(X0 + x, y0, 0); T.u.k.value = 1; T.g.scale.setScalar(0.98 * Math.max(1e-3, seg(t, c0 - 0.5, c0))); T.g.visible = t > c0 - 0.5; T.u.lit.value = 1 + 0.5 * nod; T.u.nod.value = nod; T.u.who.value = 1; T.u.roll.value = x / 0.98; T.u.flash.value = win(t, kn + 0.5, kn + 0.75, 0.15, 0.25) + win(t, kn + 1.15, kn + 1.4, 0.15, 0.25);
+				const x = x7(t), nod = Math.max(0, Math.sin((t - kn - 0.1) * 5.2)) * (t > kn + 0.1 && t < kn + 0.1 + (2 * Math.PI) / 5.2 + 0.6 ? 1 : 0); T.g.position.set(X0 + x, y0, 0); T.u.k.value = 1; T.g.scale.setScalar(0.98 * Math.max(1e-3, seg(t, c0 - 0.5, c0))); T.g.visible = t > c0 - 0.5; T.u.lit.value = 1 + 0.35 * nod; T.pose(x / 0.98, nod, 0.1 + 0.5 * seg(t, dr + 0.2, dr + 1.1), (x - x7(t - 1 / 60)) / 0.98, win(t, kn + 1.75, kn + 1.86, 0.07, 0.07)); T.u.flash.value = win(t, kn + 0.5, kn + 0.75, 0.15, 0.25) + win(t, kn + 1.15, kn + 1.4, 0.15, 0.25);
 				const bx = x5(t); B.g.position.set(X0 + bx, y1 + 0.98 + 0.03 * Math.sin(3 * t), 0); B.g.rotation.set(0.62 + 0.1 * Math.sin(1.3 * t), 0, 0); B.at(1.6 * (t - d0), 0.45 - 0.4 * win(t, d0 + 1, d0 + 1.9, 0.3, 0.3), bx > -3.2 && bx < 12 ? 1 : 0); by(s, n7, V(X0, y0), -92, 0); by(s, n5, V(X0, y1), -92, 0); const lo = 1 - seg(t, dr - 0.6, dr - 0.05); n7.o = lo * seg(x, 0.95, 1.4); n5.o = lo * seg(bx, 0.98, 1.4);
 			});
 		}

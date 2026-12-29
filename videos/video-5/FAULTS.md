@@ -44,3 +44,13 @@ ENGINE, second round (done)
 [x] Lines on a ball: the ball steps back in depth (polygonOffset units), halo never bitten
 [x] Proof drawings: tidy(): every stretch of line exactly once
 [x] dusk(): the lowest strip of a busy picture sinks into the night for a footnote
+
+LAST LOOK, large (done)
+[x] arcs and circles: grow exactly to their end, never past it; a closed curve is one line; a full Sector has no seam
+[x] lines cover each other instead of adding, so a crossing is never brighter
+[x] huge zooms: measure from the middle, or the picture trembles
+[x] pale materials do not write depth
+[x] taxi close up: painted arches covered the wheels, no doors, no face -> a real model (taxi.py)
+[x] Earth: coarse coast and square lights during the dive -> a map eight times as sharp for that region (earth2.webp); rings on the 180 degree line drawn at all three places
+[x] same: ring of light evenly round the coin, then exactly on the rim of the wheel
+[x] post: loops without hooks

@@ -127,3 +127,40 @@ All of it is in the book. The files are in `video-4/`. This list belongs to the 
 | ☑ | Figure | One point with two addresses | Two people, two starts, two addresses, and one shape. | 0.2, figure 0.2.18, “Other lines” | `s_13.ts (start)` |
 | ☑ | Animation | One torus, cut in two ways | 28 − 84 + 56 and 112 − 336 + 224: both give 0, and the homology is the same. | 3.5, new figure 3.5.5; linked from 2.6 | `s_13.ts (cut)` |
 | ☑ | Helper | Glass that hides softly | While glass fades in, the threads behind it fade out just as slowly. For every figure in which a surface appears. | the drawing kit of the book (`veil.ts`) | `kit4.ts (veil)` |
+
+## Video 5: How far is it for a bird?
+
+New, to be brought in now that the film is finished. The files are in `video-5/`; the 3D models made for it (taxi, crane, rat, grave, wheel, cat) come from the small programs next to them.
+
+| Done | Kind | What | Why | Where in the book | Made in |
+|---|---|---|---|---|---|
+| ☐ | Figure | The taxi and the bird | A taxi drives 4 and 3, a bird flies straight. The question that needs the theorem, with a live city: drag the place to go and read both numbers. | 0.2, next to figure 0.2.21 (distance); linked from 2.1 | `s_01.ts (town), s_01b.ts (promise)`, `city.ts` |
+| ☐ | Animation | Pouring the two small squares into the big one | One sees that nothing is left over before any formula appears. | 0.2, “Pythagoras” | `s_02.ts (pour)` |
+| ☐ | Figure | One frame, two ways to fill it | Four triangles move, and what they leave free is once two squares and once one. | 0.2, “Pythagoras” | `s_03.ts (frame)` |
+| ☐ | History box | Loomis and his 370 proofs, and the president’s proof | Garfield’s trapezoid of 1876 is a real figure: half the height times top plus bottom. With his portrait. | 0.2, new history box | `s_03.ts (wall, garfield)`, `proofs.ts` |
+| ☐ | Figure | The staircase that never becomes the diagonal | Finer and finer steps come as close as you like, and the length stays 7. A first lesson about limits. | 0.2; linked from 2.1 and from 2.4 | `s_04.ts (stairs)` |
+| ☐ | Figure | The taxicab distance is an honest distance | 7 and 5, both right. What a metric is allowed to be. With the real taxi. | 2.1, metric spaces | `s_04.ts (seven)`, `taxi.ts`, `taxi.py` |
+| ☐ | History box | The clay tablet with the square root of two | YBC 7289 in cuneiform, read digit by digit. | 0.3, at the square root of two | `s_05.ts (clay)`, `clay.ts` |
+| ☐ | Figure | How far apart are two addresses? | The formula, taken apart, on the lines of a grid. | 0.2, figure 0.2.21 | `s_06.ts (apart)` |
+| ☐ | Figure | A stick in a box | The theorem twice, for three numbers, then for any number of them. | 0.2, figure on the diagonal of a box; linked from 2.1 | `s_07.ts (stick), s_08.ts (more)` |
+| ☐ | Figure | The ball between the corner balls | From dimension 10 on it sticks out of the box. High dimensions are strange, and it is one line of arithmetic. | 2.1 or 3.8 | `s_08.ts (balls), s_09.ts (pair)` |
+| ☐ | Figure | Balls that grow and touch | The first step from distances to a shape. | 3.8, first figure | `s_09.ts (grow)` |
+| ☐ | Animation | The sense of place of a rat is a torus | A real result from 2022, with a cloud computed from a model of such cells. With the source. | 3.8, new history or research box | `s_09b.ts (rat)`, `rat.ts`, `cloudpts.py` |
+| ☐ | Figure | The rope with twelve knots, and a crane | Right angles from numbers: 3, 4, 5. | 0.2, “Pythagoras” | `s_10.ts (rope, crane)` |
+| ☐ | Figure | The ant that measures the world it lives on | A triangle on a flat sheet, on a ball, on a saddle, with the sum of the angles. | 4.8, Gauss–Bonnet; linked from 2.6 | `s_11.ts (ant)`, `ant.ts`, `tri.py` |
+| ☐ | Animation | The wheel that lays out its own rim | Three diameters and a bit. One continuous roll, and the rim stays behind as a line. | 0.2, figure “the wheel” | `s_12.ts (roll)`, `wheel.ts` |
+| ☐ | Figure | A coin and a Ferris wheel have the same number | The ratio, not the size. | 0.2, next to the wheel | `s_12.ts (same)` |
+| ☐ | Figure | One meter more rope around the Earth | It rises 16 centimeters everywhere, enough for a cat. The same for a football. Drag the size, and the answer does not move. | 0.2, at the circumference, with a history box or a puzzle | `s_13.ts (earth, cat)`, `globe.ts`, `fa/earth.py` |
+| ☐ | Animation | One radius, bent around the circle | What a radian is, seen instead of defined. | 0.2, “Angles” | `s_14.ts (bend)` |
+| ☐ | Figure | A pizza in 8, 16, 64 slices becomes a rectangle | Why the surface is pi times r squared. | 0.2, at the area of the circle | `s_15.ts (slices, three)`, `pizza.ts`, `combs.py` |
+| ☐ | Figure | The ball and its hat box | A slice of the ball has as much surface as the same slice of the box, at every height. Then the box is unrolled. | 4.8, or 0.2 as a preview | `s_16.ts (hatbox, unroll)` |
+| ☐ | History box | Cicero finds the grave of Archimedes | The stone with ball and cylinder in the bushes, 75 BC. With both portraits. | next to the hat box | `s_16b.ts (grave)`, `grave.ts` |
+| ☐ | Figure | Four pi, and it has to be | Curvature times surface is always 4π, whatever the radius. | 4.8, figure 4.8.9 | `s_16.ts (fourpi)` |
+| ☐ | Figure | Two lamps, two shadows | Cosine and sine are shadows of one stick of length 1, so the theorem of Pythagoras is about them too. | 0.2, sine and cosine | `s_17.ts (shadows)` |
+| ☐ | Animation | The spring that is a circle from the front and a wave from the side | The step from the circle to the wave, in one turn of the camera. | 0.2, sine and cosine | `s_17.ts (spring)` |
+| ☐ | History box | How a bowstring became a bay | jya, jiba, jaib, sinus: a word that was misread on its way through three languages. | 0.2, sine and cosine | `s_17.ts (sinus)`, `paper.ts` |
+| ☐ | Figure | Circles on circles draw a cat | A sum of turning circles draws any line. With a portrait of Fourier. | 0.2 as a preview; 4.4, Hodge | `s_18.ts (circles, sound)`, `fourier.ts`, `cat.json` |
+| ☐ | Figure | A field of arrows comes apart into two | Hodge in one picture. | 4.4 | `s_18.ts (flows)` |
+| ☐ | Figure | How often around the post? | Loops around a post, stretched as you like: only the whole number stays. | 2.3, the winding number | `s_19.ts (turns, post, count)` |
+| ☐ | Portraits | Garfield, Archimedes, Cicero, Fourier | Same style as all the others, day and night version. | people page and the boxes above | `art/` |
+| ☐ | Drawing kit | Lines that cover instead of adding, closed curves as one line, arcs that end exactly, a full disk without a seam | Every line and circle in the book can use them. | the drawing kit of the book | `shared/thread.ts, wire.ts, kit4.ts`, `sector.ts` |

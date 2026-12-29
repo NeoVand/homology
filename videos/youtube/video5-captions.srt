@@ -1,0 +1,1401 @@
+1
+00:00:01,500 --> 00:00:04,720
+You're on this corner,
+and you want to get to that one.
+
+2
+00:00:04,820 --> 00:00:07,820
+It's four blocks across,
+and three blocks up.
+
+3
+00:00:07,879 --> 00:00:09,080
+How far is it?
+
+4
+00:00:10,800 --> 00:00:15,040
+By taxi, seven. The taxi
+has to stay on the streets.
+
+5
+00:00:15,478 --> 00:00:16,778
+And for a bird?
+
+6
+00:00:19,178 --> 00:00:22,958
+Less than seven.
+But to say exactly how much less,
+
+7
+00:00:22,998 --> 00:00:25,878
+you need the most famous
+theorem in the world.
+
+8
+00:00:26,027 --> 00:00:31,307
+It measures a city. It measures a box,
+and the distance between two portraits.
+
+9
+00:00:31,487 --> 00:00:35,408
+And once we've got it,
+we'll find out why a ball can be too big
+
+10
+00:00:35,448 --> 00:00:39,927
+for its own box, and what a rat's
+brain has to do with a torus.
+
+11
+00:00:42,828 --> 00:00:45,107
+Four across, and three up.
+
+12
+00:00:45,207 --> 00:00:47,408
+That's a triangle with a right angle.
+
+13
+00:00:47,607 --> 00:00:50,027
+Now give each of its sides a square.
+
+14
+00:00:50,968 --> 00:00:53,327
+The small one has nine tiles.
+
+15
+00:00:53,368 --> 00:00:55,368
+The middle one has sixteen.
+
+16
+00:00:55,588 --> 00:00:57,948
+Now pour them both into the big one.
+
+17
+00:01:00,728 --> 00:01:04,308
+Twenty-five tiles,
+and not one of them is left over.
+
+18
+00:01:04,528 --> 00:01:08,987
+So the big square is five by five,
+and the long side is five.
+
+19
+00:01:09,067 --> 00:01:10,688
+That's the way the bird goes.
+
+20
+00:01:10,903 --> 00:01:12,904
+The theorem of Pythagoras.
+
+21
+00:01:13,084 --> 00:01:16,603
+a squared, plus b squared,
+equals c squared.
+
+22
+00:01:17,504 --> 00:01:20,243
+For this one triangle, we've counted it.
+
+23
+00:01:20,343 --> 00:01:22,844
+But why should it be true for all of them?
+
+24
+00:01:25,703 --> 00:01:29,343
+Take four copies of the same
+triangle, any one you like,
+
+25
+00:01:29,384 --> 00:01:32,524
+and put them in a frame,
+one in every corner.
+
+26
+00:01:32,724 --> 00:01:35,124
+In the middle, there's some empty space.
+
+27
+00:01:35,203 --> 00:01:38,304
+It's a square, and each of its sides is C.
+
+28
+00:01:39,224 --> 00:01:42,044
+So the empty space is c squared.
+
+29
+00:01:42,224 --> 00:01:44,124
+Now slide the triangles.
+
+30
+00:01:44,243 --> 00:01:47,204
+Nothing leaves the frame,
+and nothing overlaps.
+
+31
+00:01:50,524 --> 00:01:53,103
+And now there are two empty squares.
+
+32
+00:01:53,203 --> 00:01:56,944
+This one is a squared,
+and that one is b squared.
+
+33
+00:01:57,664 --> 00:02:00,944
+It's the same frame,
+and the same four triangles.
+
+34
+00:02:01,004 --> 00:02:04,644
+So there has to be just as
+much empty space as before.
+
+35
+00:02:05,903 --> 00:02:09,004
+And nobody ever asked
+how long a and b are.
+
+36
+00:02:09,044 --> 00:02:11,504
+Change the triangle, and it still works.
+
+37
+00:02:13,563 --> 00:02:17,683
+People have found more than three hundred
+and fifty proofs of this theorem.
+
+38
+00:02:17,864 --> 00:02:20,164
+One of them is by James Garfield.
+
+39
+00:02:20,243 --> 00:02:22,403
+He only needed half of our picture.
+
+40
+00:02:22,623 --> 00:02:25,963
+Five years later,
+he was president of the United States.
+
+41
+00:02:26,120 --> 00:02:29,439
+As far as we know,
+nobody voted for him because of it.
+
+42
+00:02:32,240 --> 00:02:35,640
+But wait. What if the taxi
+turns more often?
+
+43
+00:02:35,860 --> 00:02:39,099
+Up a bit, across a bit, up a bit.
+
+44
+00:02:39,419 --> 00:02:42,860
+Four across and three up,
+that's still seven.
+
+45
+00:02:43,276 --> 00:02:45,057
+Twice as many corners.
+
+46
+00:02:45,157 --> 00:02:47,877
+Seven. And twice as many again.
+
+47
+00:02:47,997 --> 00:02:49,197
+Still seven.
+
+48
+00:02:50,276 --> 00:02:52,777
+And now I can't even
+see the steps anymore.
+
+49
+00:02:52,817 --> 00:02:55,217
+It looks exactly like the straight line.
+
+50
+00:02:55,356 --> 00:02:58,236
+So why isn't the straight line seven, too?
+
+51
+00:03:01,537 --> 00:03:03,956
+Good question. Let's get closer.
+
+52
+00:03:05,836 --> 00:03:08,497
+They're still there. They're just tiny.
+
+53
+00:03:08,597 --> 00:03:11,597
+And every one of them goes across, or up.
+
+54
+00:03:11,637 --> 00:03:14,516
+Not a single one goes
+the way the bird goes.
+
+55
+00:03:14,831 --> 00:03:17,992
+The staircase gets as close
+to the line as you like.
+
+56
+00:03:18,032 --> 00:03:23,012
+But it never points in the right direction,
+and length is all about direction.
+
+57
+00:03:23,151 --> 00:03:26,551
+So the taxi goes seven,
+and the bird goes five.
+
+58
+00:03:26,805 --> 00:03:29,245
+And the driver knew that all along.
+
+59
+00:03:32,145 --> 00:03:34,745
+Now take the simplest square there is.
+
+60
+00:03:34,865 --> 00:03:36,664
+Every side is one.
+
+61
+00:03:36,905 --> 00:03:40,004
+How long is the way across,
+from corner to corner?
+
+62
+00:03:40,305 --> 00:03:43,305
+One squared plus one squared is two.
+
+63
+00:03:43,485 --> 00:03:45,185
+So it's the root of two.
+
+64
+00:03:45,489 --> 00:03:47,588
+And here it is, in clay.
+
+65
+00:03:47,848 --> 00:03:52,868
+This tablet comes from Babylonia,
+it's more than thirty-six hundred years old,
+
+66
+00:03:52,929 --> 00:03:54,889
+and it fits in the palm of your hand.
+
+67
+00:03:56,588 --> 00:03:59,629
+There's a square,
+with both of its diagonals.
+
+68
+00:03:59,669 --> 00:04:02,549
+And along one of them,
+there are four numbers.
+
+69
+00:04:02,688 --> 00:04:06,088
+One, twenty-four, fifty-one, ten.
+
+70
+00:04:07,068 --> 00:04:11,528
+They counted in sixties, and we still do,
+with minutes and seconds.
+
+71
+00:04:11,669 --> 00:04:15,569
+So that's one,
+plus twenty-four sixtieths, and so on.
+
+72
+00:04:15,769 --> 00:04:19,928
+Add it all up, and you get one
+point four one four two one.
+
+73
+00:04:20,119 --> 00:04:22,459
+Every one of those digits is right.
+
+74
+00:04:22,499 --> 00:04:24,858
+And it was probably somebody's homework.
+
+75
+00:04:25,101 --> 00:04:28,942
+So people knew this theorem more than
+a thousand years before Pythagoras
+
+76
+00:04:28,982 --> 00:04:32,541
+was born. He was right,
+he just wasn't first.
+
+77
+00:04:35,362 --> 00:04:36,741
+Back to our question.
+
+78
+00:04:36,982 --> 00:04:42,161
+One point is at one, two,
+and the other one is at four, six.
+
+79
+00:04:42,442 --> 00:04:44,382
+All we have are the coordinates.
+
+80
+00:04:44,766 --> 00:04:47,105
+Then all we need is the triangle.
+
+81
+00:04:47,326 --> 00:04:50,925
+Across, it's four minus one, that's three.
+
+82
+00:04:51,346 --> 00:04:54,665
+Up, it's six minus two, that's four.
+
+83
+00:04:55,065 --> 00:04:59,665
+Nine plus sixteen is twenty-five,
+and the root of it is five.
+
+84
+00:05:00,406 --> 00:05:01,865
+That's the whole recipe.
+
+85
+00:05:02,026 --> 00:05:05,906
+Subtract the coordinates,
+square both differences, add them up,
+
+86
+00:05:05,946 --> 00:05:07,146
+and take the root.
+
+87
+00:05:08,425 --> 00:05:12,325
+And from the other end,
+you get minus three, and minus four.
+
+88
+00:05:12,466 --> 00:05:16,325
+But a square swallows the minus,
+so it's just as far back as it
+
+89
+00:05:16,365 --> 00:05:17,515
+was going there.
+
+90
+00:05:17,555 --> 00:05:18,755
+It had better be.
+
+91
+00:05:20,336 --> 00:05:24,975
+Now hold one end, and move the other,
+so that the distance is always two.
+
+92
+00:05:25,136 --> 00:05:26,336
+That's a circle.
+
+93
+00:05:26,475 --> 00:05:30,255
+A circle is simply everyone who's
+equally far from the middle.
+
+94
+00:05:33,115 --> 00:05:37,415
+Now for space. You want to mail
+a stick that's seven long.
+
+95
+00:05:37,516 --> 00:05:41,795
+And the post office won't take any
+box with a side longer than six.
+
+96
+00:05:41,875 --> 00:05:43,075
+Can you do it?
+
+97
+00:05:45,615 --> 00:05:48,815
+Put it in at a slant,
+from corner to corner.
+
+98
+00:05:49,036 --> 00:05:52,115
+The box is two by three by six.
+
+99
+00:05:52,475 --> 00:05:54,675
+First, go across the bottom.
+
+100
+00:05:54,975 --> 00:05:58,075
+Two squared plus three
+squared makes thirteen.
+
+101
+00:05:58,343 --> 00:06:02,702
+And that diagonal is one side
+of a second triangle, standing up.
+
+102
+00:06:02,903 --> 00:06:06,282
+Thirteen, plus six squared, is forty-nine.
+
+103
+00:06:06,322 --> 00:06:08,721
+And the root of forty-nine is seven.
+
+104
+00:06:09,622 --> 00:06:11,782
+It fits, to the millimeter.
+
+105
+00:06:11,923 --> 00:06:14,602
+And you haven't broken a single rule.
+
+106
+00:06:14,913 --> 00:06:17,853
+So in space, you use Pythagoras twice,
+
+107
+00:06:17,894 --> 00:06:21,133
+and what you get is one
+more square under the root.
+
+108
+00:06:24,014 --> 00:06:27,274
+And in four dimensions, or in ten?
+
+109
+00:06:27,514 --> 00:06:29,334
+Just keep adding squares.
+
+110
+00:06:29,553 --> 00:06:34,533
+Nobody can go there with a ruler,
+so that's simply what we mean by distance.
+
+111
+00:06:34,685 --> 00:06:38,425
+But what it says about those
+spaces is very strange.
+
+112
+00:06:38,706 --> 00:06:42,525
+Here's a flat box,
+with a round disk in every corner.
+
+113
+00:06:42,706 --> 00:06:46,125
+In the middle, there's just
+enough room for a small one.
+
+114
+00:06:46,786 --> 00:06:49,805
+In space, it's a box with eight balls.
+
+115
+00:06:49,846 --> 00:06:52,545
+And the one in the middle
+has a bit more room.
+
+116
+00:06:53,485 --> 00:06:57,545
+Cut the box, from edge to edge,
+through the middle of the balls.
+
+117
+00:06:57,766 --> 00:07:02,585
+This slice is our window, because we can
+draw it for any number of dimensions.
+
+118
+00:07:04,386 --> 00:07:05,685
+Four dimensions.
+
+119
+00:07:05,925 --> 00:07:09,425
+The one in the middle is now
+as big as all the others.
+
+120
+00:07:09,545 --> 00:07:12,325
+In nine dimensions, it touches the walls.
+
+121
+00:07:12,386 --> 00:07:13,586
+And in ten?
+
+122
+00:07:16,206 --> 00:07:20,105
+It sticks out. It has more than
+a thousand balls around it,
+
+123
+00:07:20,146 --> 00:07:23,645
+keeping it in the middle,
+and it still sticks out of the box.
+
+124
+00:07:23,867 --> 00:07:27,847
+Because the way into a corner
+gets longer with every dimension.
+
+125
+00:07:27,927 --> 00:07:32,267
+Root of two, root of three,
+and so on, up to the root of ten.
+
+126
+00:07:32,427 --> 00:07:35,167
+And the walls stay exactly where they are.
+
+127
+00:07:35,370 --> 00:07:37,250
+We'll never see that place.
+
+128
+00:07:37,331 --> 00:07:40,770
+But we know that,
+because of a theorem about triangles.
+
+129
+00:07:43,651 --> 00:07:45,530
+And we've already used it.
+
+130
+00:07:45,630 --> 00:07:49,670
+Last time, Descartes and Leibniz
+were two points in a space with
+
+131
+00:07:49,711 --> 00:07:52,230
+seven hundred and eighty-four dimensions.
+
+132
+00:07:52,370 --> 00:07:54,670
+Subtract them, tile by tile.
+
+133
+00:07:54,891 --> 00:07:58,750
+Square every difference,
+add them all up, and take the root.
+
+134
+00:08:00,230 --> 00:08:03,971
+Five point nine.
+That's the distance between two people.
+
+135
+00:08:04,096 --> 00:08:07,936
+And once there's a distance,
+a cloud of points has a shape.
+
+136
+00:08:08,216 --> 00:08:11,056
+Let a little disk grow around every point.
+
+137
+00:08:11,096 --> 00:08:14,216
+And whenever two of them touch,
+connect the points.
+
+138
+00:08:16,036 --> 00:08:18,296
+First, there are only pieces.
+
+139
+00:08:18,437 --> 00:08:21,476
+Then they join, and now there's a ring.
+
+140
+00:08:21,776 --> 00:08:24,916
+The disks keep growing,
+and the ring stays.
+
+141
+00:08:24,956 --> 00:08:27,656
+It takes a long time until it closes.
+
+142
+00:08:29,216 --> 00:08:31,976
+What stays for a long time is real.
+
+143
+00:08:32,076 --> 00:08:34,437
+What comes and goes is noise.
+
+144
+00:08:34,596 --> 00:08:37,057
+That's called persistent homology.
+
+145
+00:08:37,437 --> 00:08:41,577
+In 2022, researchers did that
+with the brain of a rat.
+
+146
+00:08:41,717 --> 00:08:44,937
+They listened to the cells
+that tell the rat where it is.
+
+147
+00:08:45,138 --> 00:08:49,018
+Every moment is one point,
+and the points made a cloud.
+
+148
+00:08:49,221 --> 00:08:51,120
+And the cloud had a shape.
+
+149
+00:08:52,980 --> 00:08:57,520
+A torus. There's a torus in there,
+and the rat has no idea.
+
+150
+00:09:00,360 --> 00:09:02,600
+The theorem works backwards, too.
+
+151
+00:09:02,841 --> 00:09:07,561
+Take a rope with twelve equal parts,
+and make a triangle out of it, three,
+
+152
+00:09:07,600 --> 00:09:09,040
+four, and five.
+
+153
+00:09:09,260 --> 00:09:10,740
+Now pull it tight.
+
+154
+00:09:12,600 --> 00:09:14,300
+And there's a right angle.
+
+155
+00:09:14,421 --> 00:09:18,301
+It can't come out any other way,
+because three sides fit together
+
+156
+00:09:18,341 --> 00:09:19,841
+in only one way.
+
+157
+00:09:19,971 --> 00:09:22,711
+With four rods, everything wobbles.
+
+158
+00:09:22,772 --> 00:09:24,891
+With three, nothing does.
+
+159
+00:09:25,072 --> 00:09:28,432
+That's why cranes and bridges
+are full of triangles.
+
+160
+00:09:31,251 --> 00:09:34,331
+But wait. Is it really always true?
+
+161
+00:09:34,711 --> 00:09:38,552
+Here's an ant,
+and she lives on a very big ball.
+
+162
+00:09:38,731 --> 00:09:42,711
+She starts at the top,
+and walks straight down to the equator.
+
+163
+00:09:43,116 --> 00:09:47,476
+There, she makes a right turn,
+and walks a quarter of the way around.
+
+164
+00:09:47,736 --> 00:09:52,057
+Then she makes another right turn,
+and walks straight back to the top.
+
+165
+00:09:53,336 --> 00:09:56,757
+She has walked a triangle
+with three equal sides.
+
+166
+00:09:56,797 --> 00:09:58,937
+And with three right angles.
+
+167
+00:10:00,876 --> 00:10:05,596
+So a squared plus b squared
+is twice as big as c squared.
+
+168
+00:10:05,756 --> 00:10:08,557
+On a ball, Pythagoras is wrong.
+
+169
+00:10:08,724 --> 00:10:10,203
+And that's good news.
+
+170
+00:10:10,344 --> 00:10:13,903
+The ant can't fly up and look
+at her world from the outside.
+
+171
+00:10:13,984 --> 00:10:18,603
+But she can measure a triangle,
+and then she knows that it's curved.
+
+172
+00:10:19,504 --> 00:10:22,783
+Three right angles are two
+hundred and seventy degrees.
+
+173
+00:10:22,923 --> 00:10:25,644
+In a flat triangle,
+it's a hundred and eighty.
+
+174
+00:10:25,783 --> 00:10:27,524
+That's ninety too many.
+
+175
+00:10:27,683 --> 00:10:30,563
+And how many of these triangles
+cover the whole ball?
+
+176
+00:10:33,124 --> 00:10:36,943
+Eight. And eight times ninety
+is seven hundred and twenty.
+
+177
+00:10:37,143 --> 00:10:41,842
+There it is again. Last time,
+we found it in the corners of every solid.
+
+178
+00:10:41,962 --> 00:10:45,822
+It's the curvature of the ball,
+and the ant found it on foot.
+
+179
+00:10:48,702 --> 00:10:52,382
+Now for the circle.
+How long is it, once around?
+
+180
+00:10:52,623 --> 00:10:55,543
+A ruler is no use here,
+because it's straight.
+
+181
+00:10:55,663 --> 00:10:57,643
+So let the wheel do the work.
+
+182
+00:11:00,643 --> 00:11:04,143
+One full turn,
+and the whole rim lies on the road.
+
+183
+00:11:04,342 --> 00:11:06,702
+Now measure it, with the wheel itself.
+
+184
+00:11:06,982 --> 00:11:11,283
+One wheel, two, three,
+and a little bit more.
+
+185
+00:11:12,243 --> 00:11:17,802
+That's pi. Three point one four
+one five nine, and it never ends.
+
+186
+00:11:17,942 --> 00:11:22,423
+And for a coin, or for a Ferris wheel,
+it's always the same number.
+
+187
+00:11:22,605 --> 00:11:26,425
+Pi times the width,
+or two pi times the radius.
+
+188
+00:11:26,625 --> 00:11:29,545
+That's the way around
+every circle there is.
+
+189
+00:11:32,426 --> 00:11:34,586
+Here's one that nobody believes.
+
+190
+00:11:34,846 --> 00:11:39,405
+Put a rope around the whole Earth,
+forty thousand kilometers of it.
+
+191
+00:11:39,645 --> 00:11:44,045
+Now make it one meter longer,
+and lift it up evenly, everywhere.
+
+192
+00:11:44,285 --> 00:11:45,765
+How high does it float?
+
+193
+00:11:49,426 --> 00:11:52,704
+One meter, on forty thousand kilometers?
+
+194
+00:11:52,785 --> 00:11:54,326
+You wouldn't even notice.
+
+195
+00:11:54,722 --> 00:11:58,342
+Sixteen centimeters.
+All the way around the world.
+
+196
+00:11:59,442 --> 00:12:02,722
+So a cat could sneak under it,
+anywhere on Earth.
+
+197
+00:12:04,822 --> 00:12:08,882
+And if you do the same with a football,
+it's sixteen centimeters again.
+
+198
+00:12:09,102 --> 00:12:13,302
+One meter more around always means
+the same bit more of radius.
+
+199
+00:12:13,363 --> 00:12:15,362
+The Earth just cancels out.
+
+200
+00:12:18,182 --> 00:12:21,543
+Now pick up the radius,
+and bend it along the rim.
+
+201
+00:12:21,743 --> 00:12:27,562
+One, two, three, four,
+five, six, and a bit.
+
+202
+00:12:27,883 --> 00:12:30,322
+The bit is what makes it two pi.
+
+203
+00:12:31,322 --> 00:12:33,802
+So an angle can be a length.
+
+204
+00:12:33,903 --> 00:12:37,442
+It's how far you walk around
+a circle with radius one.
+
+205
+00:12:37,682 --> 00:12:39,682
+Once around is two pi.
+
+206
+00:12:39,763 --> 00:12:41,482
+Half of that is pi.
+
+207
+00:12:42,202 --> 00:12:44,982
+Three hundred and sixty
+was somebody's choice.
+
+208
+00:12:45,023 --> 00:12:48,023
+Two pi wasn't. It belongs to the circle.
+
+209
+00:12:50,883 --> 00:12:52,523
+And how much is inside?
+
+210
+00:12:52,582 --> 00:12:53,923
+Let's order a pizza.
+
+211
+00:12:55,363 --> 00:13:00,482
+Cut it into slices, and put them
+side by side, one up, one down.
+
+212
+00:13:00,722 --> 00:13:04,602
+Half of the crust is at the top,
+and half of it is at the bottom.
+
+213
+00:13:05,903 --> 00:13:08,382
+With more slices, it gets straighter.
+
+214
+00:13:08,423 --> 00:13:10,842
+And with even more, it's a rectangle.
+
+215
+00:13:12,842 --> 00:13:15,763
+Only a mathematician
+would do this to a pizza.
+
+216
+00:13:15,942 --> 00:13:17,543
+But now we can measure it.
+
+217
+00:13:17,743 --> 00:13:21,643
+It's as high as the radius,
+and as long as half of the crust,
+
+218
+00:13:21,702 --> 00:13:26,423
+that's pi times r.
+So the area is pi r squared.
+
+219
+00:13:27,263 --> 00:13:30,263
+And here's something for your
+next visit to a restaurant.
+
+220
+00:13:30,482 --> 00:13:35,602
+One pizza is thirty centimeters wide,
+one is forty, and one is fifty.
+
+221
+00:13:35,783 --> 00:13:38,543
+Do you take the big one,
+or the two smaller ones?
+
+222
+00:13:41,822 --> 00:13:43,562
+Put them around a triangle.
+
+223
+00:13:43,682 --> 00:13:47,182
+Thirty, forty, fifty.
+That's a right angle,
+
+224
+00:13:47,222 --> 00:13:49,742
+so it's exactly the same amount of pizza.
+
+225
+00:13:50,602 --> 00:13:52,763
+Pythagoras doesn't need squares.
+
+226
+00:13:52,802 --> 00:13:55,543
+Any shape will do, even with cheese on it.
+
+227
+00:13:58,363 --> 00:14:00,062
+And the surface of a ball?
+
+228
+00:14:00,302 --> 00:14:03,722
+That's a lot harder,
+and it took Archimedes.
+
+229
+00:14:03,802 --> 00:14:07,462
+He put the ball into
+a cylinder that fits exactly.
+
+230
+00:14:08,342 --> 00:14:12,903
+Now take a thin ring of the ball,
+and push it straight out to the wall.
+
+231
+00:14:13,102 --> 00:14:16,222
+It gets longer,
+because it goes further around.
+
+232
+00:14:16,302 --> 00:14:19,702
+And it gets narrower,
+because it isn't leaning anymore.
+
+233
+00:14:20,722 --> 00:14:24,862
+And the two cancel out,
+exactly, for every ring.
+
+234
+00:14:25,043 --> 00:14:28,802
+So the ball has just as much
+surface as the wall around it.
+
+235
+00:14:28,956 --> 00:14:31,096
+And a wall can be unrolled.
+
+236
+00:14:31,236 --> 00:14:34,417
+It's two pi r long, and two r high.
+
+237
+00:14:34,616 --> 00:14:37,516
+So the ball has four pi r squared.
+
+238
+00:14:37,596 --> 00:14:39,956
+That's four of its own disks.
+
+239
+00:14:41,897 --> 00:14:45,937
+Archimedes was so proud of it that
+he wanted a ball and a cylinder
+
+240
+00:14:45,976 --> 00:14:47,177
+on his grave.
+
+241
+00:14:47,397 --> 00:14:51,136
+More than a hundred years later,
+Cicero went looking for it.
+
+242
+00:14:51,297 --> 00:14:54,776
+The people of Syracuse told
+him there was no such grave.
+
+243
+00:14:55,437 --> 00:14:57,276
+He found it in the bushes.
+
+244
+00:14:57,376 --> 00:15:00,716
+He saw the ball and the cylinder,
+and he knew.
+
+245
+00:15:03,017 --> 00:15:04,256
+And one more thing.
+
+246
+00:15:04,476 --> 00:15:08,317
+If the radius is one,
+the ball's surface is four pi.
+
+247
+00:15:08,557 --> 00:15:11,817
+And two full turns,
+seven hundred and twenty degrees?
+
+248
+00:15:11,976 --> 00:15:14,996
+Two pi, and two pi. Four pi.
+
+249
+00:15:16,216 --> 00:15:19,037
+That's no accident. On a ball like this,
+
+250
+00:15:19,076 --> 00:15:23,736
+every piece of surface carries exactly
+its own share of the curvature.
+
+251
+00:15:26,557 --> 00:15:29,376
+Back on the circle, with radius one.
+
+252
+00:15:29,616 --> 00:15:32,057
+Walk along it, and stop somewhere.
+
+253
+00:15:32,236 --> 00:15:33,437
+Where are you?
+
+254
+00:15:34,476 --> 00:15:36,236
+That takes two numbers.
+
+255
+00:15:36,397 --> 00:15:39,057
+How far across, that's the cosine.
+
+256
+00:15:39,116 --> 00:15:41,776
+And how far up, that's the sine.
+
+257
+00:15:42,397 --> 00:15:45,456
+They're two shadows.
+With a light from above,
+
+258
+00:15:45,496 --> 00:15:48,596
+the shadow on the floor
+runs from side to side.
+
+259
+00:15:48,836 --> 00:15:53,096
+With a light from the left,
+the shadow on the wall goes up and down.
+
+260
+00:15:55,157 --> 00:15:57,456
+And between them, there's a right angle.
+
+261
+00:15:57,496 --> 00:15:58,996
+So you know who's back.
+
+262
+00:15:59,116 --> 00:16:02,417
+Cosine squared plus sine
+squared equals one.
+
+263
+00:16:03,397 --> 00:16:05,236
+Now let time run, too.
+
+264
+00:16:05,336 --> 00:16:09,396
+The point keeps going around,
+and at the same time, it moves along.
+
+265
+00:16:09,537 --> 00:16:11,016
+That makes a spiral.
+
+266
+00:16:12,777 --> 00:16:15,896
+Look at it from the front,
+and it's still the circle.
+
+267
+00:16:16,057 --> 00:16:17,997
+From the side, it's a wave.
+
+268
+00:16:18,037 --> 00:16:22,857
+That's the sine. And from above,
+it's another wave, a quarter turn ahead.
+
+269
+00:16:22,897 --> 00:16:24,197
+That's the cosine.
+
+270
+00:16:26,057 --> 00:16:28,596
+The word sine is a mistake, by the way.
+
+271
+00:16:28,697 --> 00:16:32,456
+In India, they called it the bowstring,
+and you can see why.
+
+272
+00:16:32,616 --> 00:16:36,076
+The Arabs wrote it down by its sound,
+without the vowels.
+
+273
+00:16:36,447 --> 00:16:40,787
+Then somebody translated it into Latin,
+and read it as a different word,
+
+274
+00:16:40,826 --> 00:16:43,326
+the fold of a robe. Sinus.
+
+275
+00:16:44,586 --> 00:16:47,706
+So the most famous button on
+the calculator is a typo,
+
+276
+00:16:47,746 --> 00:16:50,146
+and it's almost nine hundred years old.
+
+277
+00:16:52,986 --> 00:16:57,285
+Now put a small circle on the big one,
+and let it turn faster.
+
+278
+00:16:57,447 --> 00:16:59,406
+And on that one, put another.
+
+279
+00:16:59,846 --> 00:17:01,746
+What does the last point draw?
+
+280
+00:17:04,326 --> 00:17:08,067
+Anything you like. You only have
+to choose the right circles.
+
+281
+00:17:11,747 --> 00:17:12,947
+It's the cat.
+
+282
+00:17:13,946 --> 00:17:19,367
+Every sound, and every line you can draw,
+is a sum of simple circles.
+
+283
+00:17:19,507 --> 00:17:21,807
+That's an idea by Joseph Fourier.
+
+284
+00:17:22,106 --> 00:17:25,207
+Later on, we'll take whole
+flows apart like that,
+
+285
+00:17:25,247 --> 00:17:28,586
+and the piece that's left over
+tells you about the shape.
+
+286
+00:17:31,467 --> 00:17:33,647
+One last walk around the circle.
+
+287
+00:17:33,866 --> 00:17:36,907
+t goes from zero to one,
+just like last time.
+
+288
+00:17:36,987 --> 00:17:38,826
+And you end up where you started.
+
+289
+00:17:38,906 --> 00:17:40,187
+That's a loop.
+
+290
+00:17:41,047 --> 00:17:44,127
+Make it four pi, and you go around twice.
+
+291
+00:17:46,067 --> 00:17:49,787
+With minus two pi,
+it's once around, backwards.
+
+292
+00:17:51,287 --> 00:17:54,667
+Now put a post in the middle,
+and pull the loop tight.
+
+293
+00:17:57,027 --> 00:18:01,687
+It gets caught. And this one,
+right beside it, shrinks to a point.
+
+294
+00:18:03,267 --> 00:18:06,887
+You can stretch it, and dent it,
+and push it around.
+
+295
+00:18:06,987 --> 00:18:09,207
+The length changes all the time.
+
+296
+00:18:09,287 --> 00:18:13,567
+But how many times it goes around
+the post, that never changes.
+
+297
+00:18:14,946 --> 00:18:17,007
+We've been measuring all day.
+
+298
+00:18:17,047 --> 00:18:20,487
+And here's a number that doesn't
+care about distances at all.
+
+299
+00:18:20,707 --> 00:18:22,947
+That's where topology begins.
+
+300
+00:18:25,767 --> 00:18:28,307
+So how far apart are two points?
+
+301
+00:18:28,426 --> 00:18:32,267
+Subtract the coordinates,
+square the differences, add them up,
+
+302
+00:18:32,307 --> 00:18:33,527
+and take the root.
+
+303
+00:18:33,785 --> 00:18:38,425
+It works for a taxi, for a stick
+in a box, and for two portraits.
+
+304
+00:18:38,585 --> 00:18:41,644
+And where it fails, the world is curved.
+
+305
+00:18:42,744 --> 00:18:47,785
+Everything from today is in the book,
+for you to slide, and roll, and slice.
+
+306
+00:18:47,825 --> 00:18:49,025
+The link is below.
+
+307
+00:18:49,250 --> 00:18:53,210
+Next time. A page of a novel
+takes about two minutes.
+
+308
+00:18:53,269 --> 00:18:55,970
+A page of mathematics can take an hour.
+
+309
+00:18:56,930 --> 00:18:58,130
+Why?
+
+310
+00:18:58,670 --> 00:19:00,110
+We'll read one together.
+
+311
+00:19:00,170 --> 00:19:01,669
+Bring a pencil.

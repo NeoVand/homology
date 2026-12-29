@@ -16,7 +16,7 @@ export const shots: Record<string, Shot> = {
 	earth: {
 		a: w("here's one that") - 0.4, b: cat0 - 0.35,
 		async make(s) {
-			const a = s.a, put = w('put a rope around'), km = w('forty thousand kilometers of it'), mt = w('now make it one'), lift = w('and lift it up'), how = w('how high does it'), E = new Earth(s, await picture('/v5/earth.webp')), R = 1.5, r = R * 1.006, c = (x: number, o: THREE.Vector3, q = r) => { const z = -2.0 + TAU * x; return o.set(q * Math.sin(z), 0, q * Math.cos(z)); };
+			const a = s.a, put = w('put a rope around'), km = w('forty thousand kilometers of it'), mt = w('now make it one'), lift = w('and lift it up'), how = w('how high does it'), E = new Earth(s, await picture('/v5/earth.webp'), 1.5, await picture('/v5/earth2.webp')), R = 1.5, r = R * 1.006, c = (x: number, o: THREE.Vector3, q = r) => { const z = -2.0 + TAU * x; return o.set(q * Math.sin(z), 0, q * Math.cos(z)); };
 			const T = new Thread(260, { width: 2.2, halo: 15, waves: 3 }); toned(T, 'gold'); T.lay((x, o) => c(x, o)); E.tilt.add(T.mesh); const tip = pebble(V(), 'gold', 0.026, 10); E.tilt.add(tip); const n = 36, A = new Wire(Array.from({ length: 2 * n }, () => V()), Array.from({ length: n }, (_, i) => [2 * i, 2 * i + 1] as [number, number]), { width: 1.8, halo: 10, tint: 'gold' }); E.tilt.add(A.mesh);
 			const runs = pebble(V(), 'gold', 0.02, 10); E.tilt.add(runs);
 			s.tex(`\\p{a}{40\\,000\\,\\mathrm{km}}\\p{b}{\\;+\\;\\textcolor{${GO}}{1\\,\\mathrm{m}}}`, { x: 1492, y: 440, s: 78, parts: { a: [km, 0.8], b: [mt + 0.8, 0.8] }, out: [d0 - 0.5, 0.5] }); s.tex(`h=\\textcolor{${GO}}{\\,?}`, { x: 1492, y: 600, s: 92, in: [how, 0.8], out: [d0 - 0.5, 0.5] });

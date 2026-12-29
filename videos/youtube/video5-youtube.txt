@@ -1,0 +1,46 @@
+TITLE
+5. How Far Is It for a Bird? Pythagoras, Pi, Sine and Cosine
+
+DESCRIPTION
+Four blocks across and three blocks up. A taxi drives seven. How far is it for a bird?
+
+The answer is the most famous theorem in the world, and it does much more than measure a city. It tells you if a stick fits into a box, and how far apart two portraits are. It gives a cloud of points a shape, and in recordings from the brain of a rat, that shape is a torus. In ten dimensions it says that a ball in the middle of a box can stick out of it.
+
+Then an ant walks a triangle on a big ball, and the theorem is wrong. That's good news, because now she knows that her world is curved.
+
+The second half belongs to the circle. A wheel rolls out pi, a cat slips under a rope around the whole Earth, a pizza becomes a rectangle, and Archimedes gets the surface of a ball, and later his gravestone. Two shadows turn out to be sine and cosine, and a stack of circles draws a cat.
+
+At the very end there is a loop around a post, and a number that doesn't care about distances at all. That's where topology begins.
+
+This is the fifth video of a series on homology and cohomology from scratch. The whole course is also a free interactive book:
+https://neovand.github.io/homology/
+
+This video goes with chapter 0.2:
+https://neovand.github.io/homology/prelude/toolkit/
+
+CHAPTERS
+0:00 A taxi and a bird
+0:42 Nine tiles and sixteen tiles
+1:25 Why it's always true
+2:13 A proof by a president
+2:32 The staircase that stays seven
+3:32 The root of two, in clay
+4:35 How far apart are two points?
+5:33 A stick in a box
+6:23 The ball that sticks out
+7:43 The distance between two portraits
+8:04 The shape of a cloud
+8:37 A torus in the brain of a rat
+9:00 Twelve equal parts and a right angle
+9:31 An ant on a ball
+10:48 A wheel rolls out pi
+11:32 A rope around the Earth
+12:18 An angle can be a length
+12:50 A pizza becomes a rectangle
+13:58 Archimedes and the surface of a ball
+15:26 Two shadows: sine and cosine
+16:52 A cat made of circles
+17:31 A loop and a post
+18:25 What remains
+
+Voices and music were made with ElevenLabs.
