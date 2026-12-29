@@ -1,0 +1,7 @@
+import {createRequire} from 'module'; const {chromium}=createRequire(import.meta.url)('playwright');
+const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']}); const p=await b.newPage({viewport:{width:1360,height:900}}); const E=[]; p.on('pageerror',e=>E.push(e.message));
+await p.goto('http://127.0.0.1:5533/index.html'); console.log('h264',await p.evaluate(()=>document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"')));
+const st=()=>p.evaluate(()=>({v:[...document.querySelectorAll('video')].map(v=>[v.currentSrc.split('/').pop(),+v.currentTime.toFixed(1),v.paused,v.readyState,v.error?.message]),r:document.querySelector('input[type=range]')?.value,b:[...document.querySelectorAll('button')].slice(0,4).map(x=>x.textContent.trim()||x.getAttribute('aria-label')),t:document.body.innerText.match(/\d+:\d\d of [^\n]*\n[^\n]*(\n[^\n]*)?/)?.[0]}));
+await p.click('button >> nth=0'); await p.waitForTimeout(3000); console.log(JSON.stringify(await st())); await p.screenshot({path:'look/w/pp1.png'});
+await p.evaluate(()=>{const r=document.querySelector('input[type=range]'); r.value=24.5; r.dispatchEvent(new Event('input',{bubbles:true})); r.dispatchEvent(new Event('change',{bubbles:true}))}); for(let i=0;i<4;i++){ await p.waitForTimeout(1500); console.log(JSON.stringify(await st())); } await p.screenshot({path:'look/w/pp2.png'});
+console.log(E); await b.close();
