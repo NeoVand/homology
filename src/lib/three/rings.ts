@@ -191,20 +191,22 @@ export class Beads {
 		public r = 0.05,
 		warm: PaletteName = 'gold',
 		cool: PaletteName = 'teal',
-		order = 4
+		order = 4,
+		/** for very many small ones: how many sides a ball has, and whether they ask if something hides them */
+		{ sides = 24, onTop = false } = {}
 	) {
 		const uniforms = { uA: { value: shaderColor(warm) }, uB: { value: shaderColor(cool) } };
 		this.a = new THREE.InstancedBufferAttribute(new Float32Array(2 * n), 2);
 		const make = (g: THREE.BufferGeometry, m: THREE.ShaderMaterialParameters, at: number) => {
 			g.setAttribute('aK', this.a);
-			const x = new THREE.InstancedMesh(g, new THREE.ShaderMaterial({ transparent: true, uniforms, defines: dayDefine(), ...m }), n);
+			const x = new THREE.InstancedMesh(g, new THREE.ShaderMaterial({ transparent: true, depthTest: !onTop, uniforms, defines: dayDefine(), ...m }), n);
 			x.renderOrder = at;
 			x.frustumCulled = false;
 			this.g.add(x);
 			return x;
 		};
 		this.halos = make(new THREE.PlaneGeometry(2, 2), { depthWrite: false, blending: glowBlending(), vertexShader: haloVertex, fragmentShader: haloFragment }, order - 0.1);
-		this.balls = make(new THREE.SphereGeometry(1, 24, 16), { vertexShader: beadVertex, fragmentShader: beadFragment }, order);
+		this.balls = make(new THREE.SphereGeometry(1, sides, Math.round(sides / 1.5)), { vertexShader: beadVertex, fragmentShader: beadFragment }, order);
 		for (let i = 0; i < n; i++) this.set(i, V(), 0);
 	}
 	set(i: number, p: THREE.Vector3, k = 1, warm = 0, size = 1) {

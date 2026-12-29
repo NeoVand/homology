@@ -978,7 +978,7 @@
 
 <p>
 	Why whole numbers? They count something that cannot change a little. For a crystal the number is a total curvature, over the torus of all the
-	momenta its electrons can have, and Figure 4.8.11 lets you add up one like it. The rim knows the number too. In the model crystal
+	momenta its electrons can have, and Figure 4.8.12 lets you add up one like it. The rim knows the number too. In the model crystal
 	of that figure, a sheet whose number is \(\nu\) has \(|\nu|\) one-way lanes along each edge <Cite k="qi-wu-zhang2006" />.
 </p>
 

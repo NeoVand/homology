@@ -30,6 +30,7 @@
 	import AngleExcess from '$lib/figures/cohomology/characteristic-classes/AngleExcess.svelte';
 	import SphereSlices from '$lib/figures/cohomology/characteristic-classes/SphereSlices.svelte';
 
+	import SpreadOut from '$lib/figures/cohomology/characteristic-classes/SpreadOut.svelte';
 	import GaussBonnetSculptor from '$lib/figures/cohomology/characteristic-classes/GaussBonnetSculptor.svelte';
 	import MonopolePatches from '$lib/figures/cohomology/characteristic-classes/MonopolePatches.svelte';
 	import MomentumTorus from '$lib/figures/cohomology/characteristic-classes/MomentumTorus.svelte';
@@ -861,10 +862,29 @@
 	Nothing in the proof used the shape, only that the triangles are flat and fit together into a closed surface. And the step back to smooth
 	surfaces is short. On a fine mesh of well-shaped triangles inscribed in a smooth surface, the angle defect at a vertex, divided
 	by the area around the vertex, estimates the Gaussian curvature there. The estimate is good on average: the sum of the defects over a
-	region approaches the integral \(\iint K\,dA\) over it <Cite k="crane-ddg" loc="§5.5" />. Now play.
+	region approaches the integral \(\iint K\,dA\) over it <Cite k="crane-ddg" loc="§5.5" />.
 </p>
 
-<Figure num="4.8.9" title="The Gauss–Bonnet sculptor" hint="Knead it · click the surface to pull or push · drag to rotate">
+<p>
+	You can watch it happen. Take a solid with twelve corners and give it more and more of them. The two full turns that are missing are still
+	missing, but each corner carries less and less, until there are no corners left and the two turns are spread evenly over a ball.
+</p>
+
+<Figure id="fig-spread-out" num="4.8.9" title="Two full turns, spread out" hint="Go step by step · squeeze the ball · drag to turn it">
+	<SpreadOut />
+	{#snippet caption()}
+		<em>Corners:</em> an icosahedron whose triangles are cut into four again and again. Every bead is as large as the angle that is missing at its corner.
+		<em>Squeeze:</em> 720 lights, one for every degree of curvature. Each light belongs to one direction and sits where the surface faces that
+		way. So the lights crowd together where the surface bends more, and none of them is ever lost. <em>Torus:</em> here every direction occurs twice, once on the outside,
+		where the torus bends like a ball, and once on the inner side, where it bends like a saddle and the lights count as minus.
+	{/snippet}
+</Figure>
+
+<p>
+	Now knead the surface yourself.
+</p>
+
+<Figure num="4.8.10" title="The Gauss–Bonnet sculptor" hint="Knead it · click the surface to pull or push · drag to rotate">
 	<GaussBonnetSculptor />
 	{#snippet caption()}
 		A sphere made of 20,480 flat triangles (or a torus of 28,800), coloured by curvature, that is, by angle defect per unit area:
@@ -1184,7 +1204,7 @@
 	wavefunction of the particle is not a function on the sphere but a section of a complex line bundle.
 </p>
 
-<Figure num="4.8.10" title="A monopole in two patches" hint="Change the charge · let it take any value · drag to rotate">
+<Figure num="4.8.11" title="A monopole in two patches" hint="Change the charge · let it take any value · drag to rotate">
 	<MonopolePatches />
 	{#snippet caption()}
 		Field lines stream out of the monopole. The northern patch (violet) and the southern patch (teal) overlap in a band where
@@ -1284,11 +1304,11 @@
 	\[ d(k_x, k_y) = (\sin k_x,\ \sin k_y,\ m - \cos k_x - \cos k_y), \]
 	where \(m\) is a number that describes the crystal. So Berry’s rule applies. The curvature \(F\) of a band over a small patch of
 	momenta is, up to sign, half the solid angle that the direction of \(d\) sweeps out there. Add it up over the whole torus and
-	divide by \(2\pi\). It is the sum of Figure 4.8.9 once more, with a complex line over every momentum in place of the tangent
+	divide by \(2\pi\). It is the sum of Figure 4.8.10 once more, with a complex line over every momentum in place of the tangent
 	planes.
 </p>
 
-<Figure num="4.8.11" title="A whole number in a crystal" hint="Slide m, or let it drift · drag to rotate">
+<Figure num="4.8.12" title="A whole number in a crystal" hint="Slide m, or let it drift · drag to rotate">
 	<MomentumTorus />
 	{#snippet caption()}
 		The torus of momenta of the model crystal. The colour is the curvature of the lower band: gold where it is positive, teal where it

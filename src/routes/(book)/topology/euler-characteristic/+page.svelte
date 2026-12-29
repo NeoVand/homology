@@ -912,7 +912,8 @@
 </Figure>
 
 <p>
-	On a smooth surface there are no corners, and the defects become <em>curvature</em>, spread out over the whole surface. The Gauss–Bonnet
+	On a smooth surface there are no corners, and the defects become <em>curvature</em>, spread out over the whole surface. (You can watch
+	twelve corners turn into a ball in <Ref to="cohomology/characteristic-classes" hash="fig-spread-out" />.) The Gauss–Bonnet
 	theorem says that the total curvature of a closed surface is \(2\pi\chi\), whatever its shape. (That is \(360° \times \chi\) again: in
 	radians, a full turn is \(2\pi\).)
 </p>
