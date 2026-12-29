@@ -54,14 +54,15 @@ The rest of the style (night, glass, thin threads of light, formulas set whole, 
     exercises and summaries of their own, and the new parts of 0.5 and 0.6, make up most of it. 0.3 is the longest and the first to cut.
 - Every finished video feeds the book, and a video is embedded in its chapter once it is on YouTube.
 - Titles start with the number of the video. Thumbnails show one thing from the topic, never a knot unless it is about knots.
+- Every thumbnail is built like those of videos 1–5: picture LEFT, words RIGHT, plain night behind, number, title and subtitle at the same heights. One single object like a small sculpture, no ground, no scenery. (`videos/cloud/thumb.mjs` sets it.) 1.1 and 6 once had it the other way round; the user noticed at once.
 
 ## Where things stand
 
 | Video | State |
 | --- | --- |
 | 1–4 | finished and accepted |
-| 5 distance, “How far is it for a bird?” | made again from scratch, 16:38, handed over in 4K; the user has downloaded it, no verdict yet |
-| 1.1 “How to use this course” | 4:56, delivered in 4K, thumbnail, captions and text are in `videos/youtube/`; the user has not commented yet |
+| 5 distance, “How far is it for a bird?” | second version (16:38) liked in its second half; **third version (20:16) in work**: the taxi meter is gone, a clear reason why seven stays seven, the detailed city and taxi used much more, a short part on what a distance is (Euclidean, Manhattan, the king's, three rules, metric), the shadow of the cloud of points |
+| 1.1 “How to use this course” | 4:56, the user is uploading it; new thumbnail in the common layout |
 | 6 the circle, “How often did you go around?” | 11:28, checked in 4K down to the enlargements, handed over; waits for the user's verdict |
 
 After 6 come: how to read mathematics (0.7, three videos: `NEXT.md`, and the script of 7 in `video-7/SCRIPT.md`), then sets (1.1). The user once spoke of five packing videos; with the circle there are six.
@@ -98,3 +99,11 @@ as here stand there, with every piece of feedback. A change here goes there too.
   - a line on the ground ends at the heels and runs under what lies on it.
 - A count reaches its number, and stands there for a second, before the scene goes out. (The last lamp of video 6 stopped at 0.98.)
 - The light that draws a line sits exactly at its tip: both use the same clock.
+
+## Lessons from the second version of 5
+
+- A thing that is only there to carry a number (the taxi meter) is worth nothing if it is not beautiful and exact. Leave it out, or model it as carefully as the taxi.
+- “It stays seven” is a fact. The reason is what people need: the taxi only ever goes across or up, and four across and three up have to be driven, however often it switches. Say it in whole sentences and show it at a real crossing.
+- What was already beautiful has to be used again. The user remembers the city, the taxi and the shadow of the cloud, and asks where they went.
+- When a topic is named in the title (distance), do it justice: what else could be called a distance, who gave it its name, which rules it keeps, and where it comes back.
+- Letters in a formula are explained by the picture before (first d(a, b) as one line between two points, then the rules).

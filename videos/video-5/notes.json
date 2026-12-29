@@ -24,56 +24,56 @@
 null
 ],
 [
-416.56,
-423.02,
+532.73,
+538.75,
 [
-"Both are honest distances. This one is called the taxicab metric."
+"Points with a distance that keeps these rules: a metric space."
 ],
 "Chapter 2.1"
 ],
 [
-571.13,
-580.31,
+700.9,
+710.08,
 [
 "The space of all lists of $n$ numbers is called $\\mathbb{R}^n$."
 ],
 "Chapter 2.1"
 ],
 [
-588.04,
-594.38,
-[
-"Points with a distance that behaves like this: a metric space."
-],
-"Chapter 2.1"
-],
-[
-618.24,
-631.26,
+748.02,
+761.04,
 [
 "The brightness of a tile goes from $0$ for black to $1$ for white."
 ],
 null
 ],
 [
-803.76,
-810.12,
+870.62,
+882.16,
+[
+"Choosing the shadow that shows the most is called principal component analysis."
+],
+null
+],
+[
+1021.81,
+1028.17,
 [
 "Such a net, filled in, is called a Vietoris–Rips complex."
 ],
 "Chapter 3.8"
 ],
 [
-869.3,
-880.38,
+1087.35,
+1098.43,
 [
 "The shape of data."
 ],
 "Chapter 3.8"
 ],
 [
-882.96,
-895.18,
+1101.01,
+1113.23,
 [
 "R. J. Gardner and others, Toroidal topology of population activity",
 "in grid cells, Nature 602 (2022)."
@@ -81,24 +81,24 @@ null
 null
 ],
 [
-908.24,
-918.26,
+1126.29,
+1136.31,
 [
 "This cloud is computed from a model of such cells."
 ],
 null
 ],
 [
-920.08,
-926.12,
+1138.13,
+1144.17,
 [
 "One way to build a torus: glue the opposite sides of a square."
 ],
 "Chapter 2.2"
 ],
 [
-988.16,
-994.86,
+1206.21,
+1212.91,
 [
 "The answer has a name: the winding number."
 ],

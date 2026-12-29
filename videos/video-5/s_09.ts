@@ -55,7 +55,7 @@ export const shots: Record<string, Shot> = {
 	},
 	// it's the hair
 	hair: {
-		a: p('we had that suspicion') - 0.4, b: c("now i'd like to try") - 0.35,
+		a: p('we had that suspicion') - 0.4, b: words('shadow')('so every portrait is a single') - 0.35,
 		async make(s) {
 			const ha = p("it's the hair"), A = await Pic.make(0, 3.7), B = await Pic.make(1, 3.7), xx = 2.35; s.add(A.m, B.m); A.scale(448); B.scale(448); [A, B].forEach((P, i) => P.m.position.set(i ? xx : -xx, 0.42, 0)); const nm = NM.map((n, i) => [s.word(n[0], { x: 0, y: 0, s: 48, in: s.a + 0.3 + 0.15 * i }), s.word(n[1], { x: 0, y: 0, s: 33, c: '#c9a869', in: s.a + 0.45 + 0.15 * i })]);
 			s.on((t) => { s.orbit(lerp(-5, 4, seg(t, s.a - 2, s.b + 2)), lerp(3, 1, seg(t, s.a, s.b)), lerp(14.4, 13.2, seg(t, s.a, s.b + 1)), [0, 0, 0], [0, 0]); [A, B].forEach((P, i) => { P.at(t, seg(t, s.a + 0.1 * i, s.a + 0.7 + 0.1 * i)); P.u.L.value = 0.9 * win(t, ha - 0.1, ha + 1.6, 0.4, 0.9); by(s, nm[i][0], V(i ? xx : -xx, 0.42 - 1.85, 0), 0, 52); by(s, nm[i][1], V(i ? xx : -xx, 0.42 - 1.85, 0), 0, 100); }); });

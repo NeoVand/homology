@@ -71,6 +71,10 @@ for c in CU:
     elif k=='slab': put(t,shape(nb(140,560,1.15),.4,.5)*pw(p),-48,.3,k); put(t,swell([P(-22)],1.1,p),-45,.3,k); put(t+1.1,tap(104,p),-41,.35,k)
     elif k=='press': put(t,tap(92,p),-38.5,.3,k); put(t+.01,shape(nb(120,480,.16),.2,.7)*pw(p),-47,.2,k); put(t+.05,felt(pent(-8+v),p,1.8),-43,.5,k)
     elif k=='feet': put(t,tap(pent(-3+v),p)[:int(.2*SR)]*np.linspace(1,0,int(.2*SR))[:,None],-47.5-min(2.5,.25*i),.25,k)
+    elif k=='horn':                         # a small old horn, two streets away: two low reeds a third apart, muffled by the houses
+        d=.17 if not v else .42; tt=np.arange(int((d+.25)*SR))/SR; en=sm(tt/.025)*(1-sm((tt-d)/.10)); y=0
+        for f0 in (P(-19),P(-15)): y=y+sum(np.sin(2*np.pi*f0*h*tt+.3*h)/h**1.7 for h in range(1,6))
+        y=sosfilt(butter(2,620,fs=SR,output='sos'),y*en); y/=np.abs(y).max(); put(t,pan(y,p),-39,.6,k)
     elif k=='thud': put(t,tap(78,p),-37.5,.35,k); put(t+.02,felt(P(-22 if not v else -20),p,2.2),-42.5,.45,k)
     elif k=='stone': L=d+1.0; g=np.interp(np.arange(int(L*SR)),np.arange(0,L*SR+4000,4000),rng.random(len(np.arange(0,L*SR+4000,4000)))*.6+.4); put(t,shape(nb(45,170,L),.25,.3)*g[:,None]*pw(p),-42.5,.35,k)
     elif k=='roll': L=d+.8; tt=np.arange(int(L*SR))/SR; put(t,shape(nb(75,280,L),.3,.35)*(.7+.3*np.sin(2*np.pi*tt/1.05))[:,None],-47,.3,k); put(t,swell([P(-22),P(-15)],d,p),-44,.35,k)

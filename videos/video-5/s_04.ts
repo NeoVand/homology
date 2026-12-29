@@ -6,7 +6,7 @@ const w = words('stairs'), c3 = (h: string) => { const c = parseInt(h.slice(1), 
 // Everything is counted from the middle of the line, (2, 1.5), which is a corner of every one of these stairs, and is made S times as big: so nothing ever trembles, however close we come.
 const STEP = `uniform float W,H,u,S; uniform vec2 O0; float cell(float X){ return floor((X-O0.x)/W); } float top(float X){ if(X<-2.*S) return -1.5*S; if(X>=2.*S) return 1.5*S; float i=cell(X), f=(X-O0.x)/W-i; return O0.y+H*(i+(f>=1.-.5*u?.5*u:0.)); }`;
 /** the route of the taxi as one drawing, exact at every size: its steps, the straight way under it, and the detours of all steps on that way */
-class Route {
+export class Route {
 	u: any; g = new THREE.Group();
 	constructor(s: { add: (o: any) => any }) {
 		s.add(this.g); const f = (x: any = 0) => ({ value: x }); this.u = { RS: RS(), uTime: f(), W: f(4), H: f(3), u: f(), S: f(1), k: f(1), g: f(7), run: f(-9), ar: f(), vk: f(), vg: f(), off: f(), va: f(), ro: f(), gd: f(), tk: f(1), O0: { value: new THREE.Vector2() } }; const pl = new THREE.PlaneGeometry(22, 14);
@@ -33,7 +33,7 @@ const S0 = 1.12, E5 = (t: number, x: number, d: number) => { const z = clamp((t 
 function along(n: number, d: number, r: number, o: THREE.Vector3) { const a = 4 / n, b = 3 / n, c = a + b; d = clamp(d, 0, 7); const P = (x: number, q: THREE.Vector3) => { x = clamp(x, 0, 7); const i = Math.min(n - 1, Math.floor(x / c + 1e-9)), f = x - i * c; return q.set(-2 + i * a + Math.min(f, a), -1.5 + i * b + Math.max(0, f - a), 0); }; const i = Math.round(d / c), k1 = Math.floor(d / c) * c + a, k2 = i * c; const k = Math.abs(d - k1) < Math.abs(d - k2) ? k1 : k2; if (Math.abs(d - k) < r && k > 1e-6 && k < 7 - 1e-6) { const A = P(k - r, V()), M = P(k, V()), B = P(k + r, V()), z = (d - k + r) / (2 * r); o.set(0, 0, 0).addScaledVector(A, (1 - z) ** 2).addScaledVector(M, 2 * z * (1 - z)).addScaledVector(B, z * z); const T = V().addScaledVector(M.clone().sub(A), 1 - z).addScaledVector(B.clone().sub(M), z); return Math.atan2(T.y, T.x); } P(d, o); const q = P(d + 1e-3, V()).sub(P(d - 1e-3, V())); return Math.atan2(q.y, q.x); }
 export const shots: Record<string, Shot> = {
 	steps: {
-		a: w('but wait') - 0.4, b: w("that's why close") - 0.35,
+		a: w("let's add up what") - 0.4, b: w("and that's the reason") - 0.35,
 		make(s) {
 			const th = w("there's something about that"), lt = w('let it turn more often'), up = w('a bit up a bit across'), mo = w('the more often it turns'), cl = w("the closer it gets to the bird's"), cant = w("i can't tell the two apart"), sh = w("so shouldn't its seven"), add = w("let's add up what"), ac = w('take all the pieces that go across'), dr = w('and let them drop'), ex4 = w('they make exactly four'), be = w('because in the end the taxi'), ups = w('and all the pieces that go up'), ex3 = w('make exactly three'), cut = w('you can cut them'), sum = w("and their sum doesn't"), so7 = w('so it really is seven'), two = w('a detour of two'), hide = w('where does it hide'), inn = w('in the steps'), zo = w('zoom in on a single'), a1 = w('across up and the short'), a2 = w('up and the short way'), a3 = w('and the short way in between'), tri = w("that's our triangle again"), r435 = w('four to three to five'), cost = w('costs the taxi seven'), five = w('where the bird needs five'), dbl = w('and if you double'), half = w('every detour is only half'), twc = w('but there are twice'), tog = w('so together');
 			const R = new Route(s), G = s.add(new THREE.Group()), X = 1450, v = V();
@@ -72,35 +72,5 @@ export const shots: Record<string, Shot> = {
 			});
 		}
 	},
-	// close asks where you are; length asks which way you go
-	close: {
-		a: w("that's why close") - 0.4, b: w('so the meter still says') - 0.35,
-		make(s) {
-			const wh = w('close only asks where'), le = w('length asks which way'), nv = w('and the taxi never once'), bi = w("in the bird's direction"), R = new Route(s), a = pebble(V(), 'gold', 0.075, 8), b = pebble(V(), 'violet', 0.075, 8); s.add(a, b); const H = line(s, () => {}, 'ivory', { width: 1.4, halo: 9, waves: 1, order: 5 }, 30), v = V(), q = V();
-			// the three directions, side by side, all from one point
-			const C = V(3.42, -0.55), LN = 1.25, N = chain([V(), V(1), V(0, 1), V(1, 1)], false, { width: 2.6, halo: 15, tint: ['gold', 'teal', 'violet'], depth: false, order: 6 }); N.E[0] = [0, 1]; N.E[1] = [0, 2]; N.E[2] = [0, 3]; s.add(N.mesh); const tips = [GO, TE, VI].map((c) => { const m = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.17, 32), new THREE.MeshBasicMaterial({ color: new THREE.Color(c), transparent: true, depthTest: false })); m.renderOrder = 7; s.add(m); return m; }), dirs = [V(1), V(0, 1), V(0.8, 0.6)];
-			s.on((t) => {
-				s.orbit(lerp(-3, 3, seg(t, s.a - 4, s.b + 4)), 2, lerp(14, 13.7, seg(t, s.a, s.b)), [0, 0, 0], [-285, -14]); const k = seg(t, s.a, s.a + 0.7), dir = seg(t, le + 0.1, le + 1.0); R.at(t, 3, S0, { k, g: 7, gd: 0.6, vk: 1, vg: 1, ar: dir, va: dir });
-				/* both of them on their way at the same time: at every moment they are close to each other */ const x = clamp((t - wh + 0.5) / (le + 0.9 - wh + 0.5)), e = x * x * (3 - 2 * x), on = seg(t, wh - 0.8, wh - 0.3) * (1 - seg(t, le + 0.7, le + 1.2)); along(8, 7 * e, 0.02, v); a.position.copy(v.multiplyScalar(S0)); a.position.z = 0.02; q.set((-2 + 4 * e) * S0, (-1.5 + 3 * e) * S0, 0.02); b.position.copy(q); a.fade(on); b.fade(on); a.scale.setScalar(Math.max(1e-3, on)); b.scale.setScalar(Math.max(1e-3, on)); H.lay(straight(a.position, b.position)); H.at(t, 1, on * 0.9); H.mesh.visible = on > 0.003;
-				const g = [seg(t, nv - 0.1, nv + 0.7), seg(t, nv + 0.45, nv + 1.25), seg(t, bi - 0.2, bi + 0.7)], pu = Math.floor(clamp((t - nv - 1.3) / 0.45, 0, 1e3)); N.P[0].copy(C); dirs.forEach((d, i) => { const l = LN * Math.max(g[i], 1e-3); N.P[i + 1].copy(C).addScaledVector(d, l); N.k[i] = g[i] > 0.01 ? 1 : 0; tips[i].position.copy(C).addScaledVector(d, l + 0.05); tips[i].quaternion.setFromUnitVectors(V(0, 1), d); tips[i].scale.setScalar(Math.max(1e-3, seg(g[i], 0, 0.35))); tips[i].visible = g[i] > 0.01; }); N.set(); N.at(t, 1); N.mesh.visible = g[0] > 0.003; void pu;
-			});
-		}
-	},
-	// the meter, and who pays for it
-	meter: {
-		a: w('so the meter still says') - 0.4, b: words('apart')('back to our addresses') - 0.35,
-		async make(s) {
-			const m7 = w('still says seven'), pay = w('and somebody has to pay'), bk = new Bokeh(s, 150, (i) => { const z = 5 + 18 * rnd(i, 3); return [(rnd(i, 1) - 0.5) * (6 + 0.62 * z), -0.35 + (0.02 + 0.30 * rnd(i, 2) ** 1.7) * z, -z, 22 + 60 * rnd(i, 4) ** 1.5]; });
-			// the dashboard, and on it the meter: a box of dark glass, a dark window with the number in it, and the little flag that every old meter has
-			const G = s.add(new THREE.Group()), DB = block(9.5, 0.24, 2.6, { r: 0.1, edge: 0.14, order: 1, glow: 0.55 }), B = block(1.62, 0.98, 0.62, { r: 0.09, edge: 0.13, order: 3, glow: 0.85 }), F = block(1.18, 0.62, 0.04, { r: 0.016, edge: 0.05, order: 3.5, glow: 0.35, op: 1 }); DB.position.y = -0.92; F.position.z = 0.322; const M = new THREE.Group(); M.add(B, F); G.add(DB, M); const Y0 = -0.80;
-			const FL = new THREE.Group(), fa = block(0.055, 0.62, 0.055, { tint: 'gold', mix: 0.85, r: 0.02, edge: 0.04, order: 3.2 }), fb = block(0.36, 0.24, 0.045, { tint: 'gold', mix: 0.85, r: 0.015, edge: 0.05, order: 3.3, glow: 1.2 }); fa.position.y = 0.31; fb.position.set(0, 0.62, 0); FL.add(fa, fb); FL.position.set(0.90, 0.24, 0); M.add(FL);
-			const n = s.live((t) => `${t < m7 + 0.55 ? 6 : 7}`, { x: 0, y: 0, s: 210, c: 'var(--gold)', in: [s.a + 0.5, 0.6] }), v = V(), CO = Array.from({ length: 7 }, () => { const c = coin(0.155); c.traverse((m: any) => (m.renderOrder += 4)); s.add(c); return c; });
-			s.on((t) => {
-				const c = seg(t, s.a - 1, s.b + 2), k = seg(t, s.a, s.a + 0.8); s.orbit(lerp(-17, -8, c), lerp(13, 15, c), lerp(8.6, 7.9, c), [-0.35, -0.30, 0]); bk.at(t, 0.26 * k); DB.fade(0.42 * k, true); DB.u.uTime.value = t; M.position.set(-1.05, Y0 + 0.495, -0.1); M.rotation.y = 0.12; for (const q of [B, F, fa, fb]) { q.fade(k); q.u.uTime.value = t; } B.u.lamp.value = 0.10 * seg(t, m7 + 0.45, m7 + 0.8);
-				/* the flag falls when the number has changed */ const z = clamp((t - m7 - 0.62) / 0.55), g = z * z * (3 - 2 * z); FL.rotation.z = -1.32 * g + 0.10 * Math.sin(Math.min(1, clamp((t - m7 - 1.17) / 0.5)) * Math.PI * 2) * (1 - clamp((t - m7 - 1.17) / 0.5)); M.updateMatrixWorld(true); by(s, n, M.localToWorld(v.set(0, 0, 0.35)), 0, 4);
-				CO.forEach((q, i) => { const t0 = pay - 0.05 + 0.25 * i, z = clamp((t - t0) / 0.55), f = seg(t, t0, t0 + 0.2), h = 1.5 * (1 - z * z) + 0.05 * Math.sin(Math.PI * clamp((t - t0 - 0.55) / 0.2)); q.position.set(-0.55 + 0.41 * i, Y0 + 0.016 + h, 0.72 + 0.02 * Math.sin(5 * i)); q.rotation.set(-Math.PI / 2 + 1.1 * (1 - z), 0, 0.4 * i); q.fade(f); q.visible = f > 0.003; });
-			});
-		}
-	}
 };
 void win; void key; void rnd; void Beads; void straight; void block; void SKY; void Bokeh; void coin;

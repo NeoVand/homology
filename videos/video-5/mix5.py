@@ -9,7 +9,7 @@ lufs=lambda y:float(re.findall(r'I:\s+(-?[\d.]+) LUFS',ff(y,'ebur128'))[-1])
 sm=lambda x:(lambda x:x*x*x*(x*(6*x-15)+10))(np.clip(x,0,1))
 v=rd('v5/talk.wav')[:N]; v=np.concatenate([v,np.zeros((N-len(v),2),'f4')]); T=json.load(open('v5/talk.json'))['turns']; stop=max(q['b'] for q in T if q['b']<END+.01); v[int((stop+.6)*SR):]=0; v*=db(-16-lufs(v)); t=np.arange(N,dtype='f4')/SR
 # music: each part brought to one steady level (slow, so that it still breathes), then joined in the pauses between sections
-import os; os.chdir('v5'); exec(open('music.py').read().split("IN='music")[0].replace("p,seed","_p,_s")); STARTS=[round(START[k],2) for k in START]; MEND=dict(END); END=round(json.load(open('../ep05/scenes.json'))[-1][2],2); os.chdir('..'); TAKES=os.environ.get('TAKES','A1 B1 C1 D1 E1 F1 G1 H1').split(); m=np.zeros((N,2),'f4')
+import os; os.chdir('v5'); exec(open('music.py').read().split("IN='music")[0].replace("p,seed","_p,_s")); STARTS=[round(START[k],2) for k in START]; MEND=dict(END); END=round(json.load(open('../ep05/scenes.json'))[-1][2],2); os.chdir('..'); TAKES=os.environ.get('TAKES','A1 B2 H2 C1 D1 I1 E1 F1 G1').split(); m=np.zeros((N,2),'f4')
 def lv(y): return 20*np.log10(np.sqrt((y[:len(y)//SR*SR].reshape(-1,SR,2)**2).mean((1,2)))+1e-6)
 for i,(n,o) in enumerate(zip(TAKES,STARTS)):          # every part sounds until the next one has begun: a hair slower where it would end too early (never more than 3 %)
     y=rd(f'v5/music/{n}.mp3'); L=lv(y); a0=max(0,int(np.argmax(L>-40))-.3) if L[0]<-45 else 0; e=max(j for j in range(len(L)) if L[j]>-40)+1; nxt=STARTS[i+1] if i+1<len(STARTS) else None
