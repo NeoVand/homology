@@ -74,6 +74,8 @@
 			dispose(): void;
 		}
 		type P3 = ReturnType<typeof V>;
+		/** how the reader has turned each picture: it stays so when they come back to it */
+		const hands: Partial<Record<View, ReturnType<typeof turnable>>> = {};
 		const circle = (g: InstanceType<typeof THREE.Group>, r: number, h: number, tone: PaletteName, width: number, halo: number) => {
 			const T = new Thread(160, { width, halo, waves: 1, closed: true, tone }).lay((x, o) => o.set(r * Math.cos(TAU * x), h, -r * Math.sin(TAU * x)));
 			g.add(T.mesh);
@@ -103,7 +105,7 @@
 			const tag = new Tag(ctx, 'z', { size: narrow ? 1 : 1.12, color: 'var(--violet)' });
 			const [h, gl] = [new Follow(z, 9), new Follow(0, 3.4)];
 			const warm = new Follow(0, 14);
-			const hand = turnable(ctx, { side: -0.6, up: 0.27, low: 0.05, high: 0.9 });
+			const hand = (hands[what] ??= turnable(ctx, { side: -0.6, up: 0.27, low: 0.05, high: 0.9, on: () => view === what }));
 			let clock = 0;
 			const upright = new THREE.Plane(V(0, 0, 1), 0);
 			const touch = new Touch(ctx, {
@@ -237,7 +239,7 @@
 			const angle = new Follow(tilt, 6);
 			const meets = { ellipse: new Follow(0, 3.6), parabola: new Follow(0, 3.6), hyperbola: new Follow(0, 3.6) };
 			const warm = new Follow(0, 14);
-			const hand = turnable(ctx, { side: 0.02, up: 0.26, low: 0.02, high: 0.75, on: () => true });
+			const hand = (hands.cut ??= turnable(ctx, { side: 0.02, up: 0.26, low: 0.02, high: 0.75, on: () => view === 'cut' }));
 			let [clock, done] = [0, ''];
 			let since = 0;
 			const touch = new Touch(ctx, {

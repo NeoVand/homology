@@ -169,7 +169,7 @@ export class Board {
 				const down = ctx.project(g.localToWorld(home.clone().add(V(0, 0, 0.4 * u))));
 				const side = ctx.project(g.localToWorld(home.add(V(this.r))));
 				const R = Math.hypot(side.x - c.x, side.y - c.y);
-				const wide = (n < 0 ? 0.64 : 0.25) * size;
+				const wide = this.o.label ? tag.h.el.offsetWidth / 2 : (n < 0 ? 0.64 : 0.25) * size;
 				let dy = 0.42 * R + 0.55 * size + 1;
 				let dx = ((down.x - c.x) * dy) / Math.max(1, down.y - c.y) - 0.62 * R - 0.13 * size - wide;
 				if (i && this.o.left) [dx, dy] = [-R - 0.42 * size - tag.h.el.offsetWidth / 2, 0];

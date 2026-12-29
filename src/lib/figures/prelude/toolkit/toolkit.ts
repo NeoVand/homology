@@ -287,3 +287,6 @@ export const curves: Record<CurveName, (x: number, a: number, b: number) => numb
 	root: (x) => (x < 0 ? NaN : Math.sqrt(x)),
 	abs: (x) => Math.abs(x)
 };
+
+/** The kilometres of the faster train after h hours: 120 an hour, with a stop from the second hour to the third. */
+export const express = (h: number) => (h < 2 ? 120 * h : h < 3 ? 240 : 240 + 120 * (h - 3));

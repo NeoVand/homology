@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { brick, cutSquares, divide, divisions, fourTriangles, gcd, isPrime, panTex, primesOf, rounds, rules, shadow, standing, shares, show, tests, total, turns } from './toolkit';
+import { brick, cutSquares, divide, divisions, express, fourTriangles, gcd, isPrime, panTex, primesOf, rounds, rules, shadow, standing, shares, show, tests, total, turns } from './toolkit';
 
 const area = (p: [number, number][]) =>
 	Math.abs(p.reduce((s, [x, y], i) => s + x * p[(i + 1) % p.length][1] - p[(i + 1) % p.length][0] * y, 0)) / 2;
@@ -174,5 +174,11 @@ describe('the walk round a triangle', () => {
 	});
 	it('gives 120° at every corner of an equilateral triangle', () => {
 		expect(turns([[0, 0], [2, 0], [1, Math.sqrt(3)]])).toEqual([120, 120, 120]);
+	});
+});
+
+describe('the faster train', () => {
+	it('stands still from the second hour to the third and never jumps', () => {
+		expect([0, 1, 2, 2.5, 3, 4].map(express)).toEqual([0, 120, 240, 240, 240, 360]);
 	});
 });

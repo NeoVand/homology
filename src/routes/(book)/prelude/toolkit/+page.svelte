@@ -962,20 +962,20 @@
 	the shape of the equation \(y = f(x)\).
 </p>
 
-<Figure title="Four rules and their graphs" hint="Choose a rule · drag x · tilt and lift the line" num="0.2.23">
-	<GraphLab />
-	{#snippet caption()}
-		Start at \(x\) on the level axis, go up to the curve, then across: there stands \(f(x)\). For the straight line the little stair
-		shows its slope, how much it climbs for one step to the right.
-	{/snippet}
-</Figure>
-
 <p id="slope">
 	The graph of \(f(x) = ax+b\) is a straight line. At \(x = 0\) it has the height \(b\), and with each step to the right it climbs by \(a\).
 	That number \(a\) is its <dfn>slope</dfn>. Positive means uphill, negative downhill, \(0\) level. If you know two points of a line, you
 	know its slope: divide how much it climbed by how far it went. If a train has gone \(80\) kilometres after one hour and \(240\) after three, the graph of
 	its journey has the slope \(\frac{240-80}{3-1} = 80\), and that is its speed.
 </p>
+
+<Figure title="Rules and their graphs" hint="Choose a rule · drag x · then take the train" num="0.2.23">
+	<GraphLab />
+	{#snippet caption()}
+		Start at \(x\) on the level axis, go up to the curve, then across: there stands \(f(x)\). For a straight line the little stair
+		shows the slope, how much it climbs for one step to the right. The train writes its graph while it runs: the hours to the right, the kilometres up.
+	{/snippet}
+</Figure>
 
 <!-- ─────────────────────────────────────────────────────────────────── -->
 <h2 id="angles">Angles</h2>
