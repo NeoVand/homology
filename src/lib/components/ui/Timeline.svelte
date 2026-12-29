@@ -20,7 +20,9 @@
 		label,
 		/** play forwards then backwards forever, instead of stopping at the end */
 		loop = false,
-		/** whether it runs; set it to false to stop it */
+		/** run at one pace, as a film does, instead of starting and ending softly */
+		even = false,
+		/** whether it runs; set it to true to start it and to false to stop it */
 		playing = $bindable(false),
 		readout
 	}: {
@@ -32,6 +34,7 @@
 		to?: string;
 		label: string;
 		loop?: boolean;
+		even?: boolean;
 		playing?: boolean;
 		/** show the current value after the bar, e.g. (v) => `r = ${v.toFixed(2)}` */
 		readout?: (v: number) => string;
@@ -39,7 +42,7 @@
 
 	let raf = 0;
 	let dir = 1;
-	const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+	const ease = (x: number) => (even ? x : x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
 	const atEnd = $derived(value >= max - 1e-6);
 	const pct = $derived(((value - min) / (max - min || 1)) * 100);
 
@@ -58,12 +61,13 @@
 		if (!loop && atEnd) a = 0;
 		dir = loop ? dir : 1;
 		// invert the easing so playback continues from the current position
-		let x = a < 0.5 ? Math.sqrt(a / 2) : 1 - Math.sqrt((1 - a) / 2);
+		let x = even ? a : a < 0.5 ? Math.sqrt(a / 2) : 1 - Math.sqrt((1 - a) / 2);
 		if (dir < 0) x = 1 - x;
 		playing = true;
 		let last = performance.now();
 		const tick = (now: number) => {
-			x += (now - last) / 1000 / duration;
+			// (a moment in which the page was busy is not skipped)
+			x += Math.min(0.1, (now - last) / 1000) / duration;
 			last = now;
 			if (x >= 1) {
 				if (loop) {
@@ -87,6 +91,7 @@
 	}
 	$effect(() => {
 		if (!playing) untrack(stop);
+		else if (!raf) untrack(run);
 	});
 	onDestroy(stop);
 </script>

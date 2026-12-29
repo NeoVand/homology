@@ -23,6 +23,7 @@
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
 	import PolyhedronGallery from '$lib/figures/topology/euler-characteristic/PolyhedronGallery.svelte';
 	import CornerStands from '$lib/figures/topology/euler-characteristic/CornerStands.svelte';
+	import LostNotebook from '$lib/figures/topology/euler-characteristic/LostNotebook.svelte';
 	import DefectSum from '$lib/figures/topology/euler-characteristic/DefectSum.svelte';
 	import AngleDefect from '$lib/figures/topology/euler-characteristic/AngleDefect.svelte';
 	import CauchyProof from '$lib/figures/topology/euler-characteristic/CauchyProof.svelte';
@@ -206,6 +207,7 @@
 		گم شد و هم رونوشتِ لایبنیتس، تا اینکه رونوشت حدود سال ۱۸۶۰ در هانوفر پیدا شد <Cite k="federico1982" />. کلِ ماجرا را
 		<Cite k="richeson2008" text /> تعریف کرده است.
 	</p>
+	<LostNotebook />
 </History>
 
 <p>

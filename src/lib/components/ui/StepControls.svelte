@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Previous / play / next for step-by-step figures, with one dot per step.
 	import { num, t } from '$lib/i18n';
-	import { onDestroy } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
 	import Icon from './Icon.svelte';
 	import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from '$lib/icons';
 
@@ -10,8 +10,10 @@
 		count,
 		labels = [],
 		interval = 1800,
-		loop = false
-	}: { step?: number; count: number; labels?: string[]; interval?: number; loop?: boolean } = $props();
+		loop = false,
+		/** start playing at once */
+		auto = false
+	}: { step?: number; count: number; labels?: string[]; interval?: number; loop?: boolean; auto?: boolean } = $props();
 
 	let playing = $state(false);
 	let timer: ReturnType<typeof setInterval> | undefined;
@@ -30,6 +32,9 @@
 		playing = false;
 		clearInterval(timer);
 	}
+	onMount(() => {
+		if (auto) play();
+	});
 	onDestroy(stop);
 </script>
 

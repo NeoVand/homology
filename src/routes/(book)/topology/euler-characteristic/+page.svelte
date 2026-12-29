@@ -23,6 +23,7 @@
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
 	import PolyhedronGallery from '$lib/figures/topology/euler-characteristic/PolyhedronGallery.svelte';
 	import CornerStands from '$lib/figures/topology/euler-characteristic/CornerStands.svelte';
+	import LostNotebook from '$lib/figures/topology/euler-characteristic/LostNotebook.svelte';
 	import DefectSum from '$lib/figures/topology/euler-characteristic/DefectSum.svelte';
 	import AngleDefect from '$lib/figures/topology/euler-characteristic/AngleDefect.svelte';
 	import CauchyProof from '$lib/figures/topology/euler-characteristic/CauchyProof.svelte';
@@ -211,6 +212,7 @@
 		original and the copy vanished, until the copy turned up in Hanover around 1860 <Cite k="federico1982" />. The whole story is told
 		in <Cite k="richeson2008" text />.
 	</p>
+	<LostNotebook />
 </History>
 
 <p>
