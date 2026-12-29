@@ -14,6 +14,23 @@ export const lightGLSL = /* glsl */ `
 	}
 `;
 
+/** The colours that travel along a line: x goes round once from 0 to 1. */
+export const spectrumGLSL = /* glsl */ `
+	vec3 spectrum(float x) {
+		#ifdef DAY
+		vec3 G = vec3(0.72, 0.47, 0.03), R = vec3(0.83, 0.20, 0.50), V = vec3(0.43, 0.33, 0.90), B = vec3(0.18, 0.44, 0.88), T = vec3(0.05, 0.58, 0.55);
+		#else
+		vec3 G = vec3(1.0, 0.80, 0.46), R = vec3(0.98, 0.50, 0.68), V = vec3(0.64, 0.54, 1.0), B = vec3(0.40, 0.66, 1.0), T = vec3(0.38, 0.86, 0.82);
+		#endif
+		x = fract(x) * 5.0;
+		vec3 c = mix(G, R, smoothstep(0.0, 1.0, x));
+		c = mix(c, V, smoothstep(1.0, 2.0, x));
+		c = mix(c, B, smoothstep(2.0, 3.0, x));
+		c = mix(c, T, smoothstep(3.0, 4.0, x));
+		return mix(c, G, smoothstep(4.0, 5.0, x));
+	}
+`;
+
 const vertex = /* glsl */ `
 	attribute vec3 aDir;
 	attribute vec2 aS;
@@ -39,19 +56,7 @@ const fragment = /* glsl */ `
 	uniform vec3 uTone;
 	varying float U, X;
 	${lightGLSL}
-	vec3 spectrum(float x) {
-		#ifdef DAY
-		vec3 G = vec3(0.72, 0.47, 0.03), R = vec3(0.83, 0.20, 0.50), V = vec3(0.43, 0.33, 0.90), B = vec3(0.18, 0.44, 0.88), T = vec3(0.05, 0.58, 0.55);
-		#else
-		vec3 G = vec3(1.0, 0.80, 0.46), R = vec3(0.98, 0.50, 0.68), V = vec3(0.64, 0.54, 1.0), B = vec3(0.40, 0.66, 1.0), T = vec3(0.38, 0.86, 0.82);
-		#endif
-		x = fract(x) * 5.0;
-		vec3 c = mix(G, R, smoothstep(0.0, 1.0, x));
-		c = mix(c, V, smoothstep(1.0, 2.0, x));
-		c = mix(c, B, smoothstep(2.0, 3.0, x));
-		c = mix(c, T, smoothstep(3.0, 4.0, x));
-		return mix(c, G, smoothstep(4.0, 5.0, x));
-	}
+	${spectrumGLSL}
 	void main() {
 		if (U > uTo + 0.03 || U < uFrom - 0.03) discard;
 		float k = 6.2831853;

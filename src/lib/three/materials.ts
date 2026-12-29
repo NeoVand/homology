@@ -1106,7 +1106,8 @@ export function glowPoint(
 	const p = Array.isArray(pos) ? new THREE.Vector3(...pos) : pos;
 	g.position.copy(p);
 	const size = o.size ?? 0.06;
-	const beadGeo = new THREE.SphereGeometry(size, 18, 12);
+	// (round enough for its outline to stay a circle on the sharpest screens)
+	const beadGeo = new THREE.SphereGeometry(size, 48, 32);
 	const bead = new THREE.Mesh(beadGeo, glowCore(o.color ?? 'ivory', 1.1));
 	bead.renderOrder = 7;
 	markBead(bead.material);

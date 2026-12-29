@@ -11,6 +11,7 @@
 	import { Follow, TAU, clamp, ease, lerp, seg } from '$lib/three/motion';
 	import { Beads, Dial } from '$lib/three/rings';
 	import { Thread, straight } from '$lib/three/thread';
+	import { chain } from '$lib/three/wire';
 	import { change, fit } from '$lib/three/touch';
 	import { renderMathInText } from '$lib/katex/render';
 	import { t } from '$lib/i18n';
@@ -162,11 +163,12 @@
 			G.add(K.g, D.g);
 			const inner = 0.93 * K.inner; // clear of the stones all the way round
 			// the way from each remainder to the next, and the light when it is too fast for the eye: a ring
-			const ways = C.map((a, i) => {
-				const x = new Thread(40, { width: 1.8, halo: 13, waves: 0.4, phase: 0.2 * i, tone: 'gold' }).lay(D.chord(a, C[(i + 1) % k], 0.1));
-				D.g.add(x.mesh);
-				return x;
-			});
+			const ways = chain(
+				C.map((a) => D.pos(a, 0.1, D.inner)),
+				true,
+				{ width: 1.8, halo: 13, waves: 0.12, tone: 'gold' }
+			);
+			D.g.add(ways.mesh);
 			const tail = new Thread(120, { width: 2, halo: 14, waves: 0.5, tone: 'gold' });
 			const whole = new Thread(200, { width: 2, halo: 14, waves: 2, tone: 'gold', closed: true }).lay((s, o) => K.pos(k * s, 0.1, inner, o));
 			K.g.add(tail.mesh, whole.mesh);
@@ -209,7 +211,8 @@
 					const long = Math.min(at, 0.75 * k, 2.4);
 					tail.lay((s, o) => K.pos(at - long * (1 - s), 0.1, inner, o));
 					tail.at(1, long > 0.02 ? 1.2 * slow : 0);
-					ways.forEach((x, j) => x.at(clamp(far.x - j), (j < far.x ? 1 : 0) * lerp(0.75, 1.1, blur.x)));
+					for (let j = 0; j < k; j++) ways.to[j] = clamp(far.x - j);
+					ways.set().fade(lerp(0.75, 1.1, blur.x));
 					const near = (d: Dial, p: typeof v) => (j: number) => {
 						d.pos(j, 0.12, d === K ? inner : d.inner, q);
 						return clamp(1.15 - q.distanceTo(p) / 0.95) * slow + 0.5 * blur.x * (d === K || C.includes(j) ? 1 : 0);

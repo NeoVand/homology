@@ -9,7 +9,7 @@
 	import { disposeTree } from '$lib/three/materials';
 	import { Follow, clamp, seg } from '$lib/three/motion';
 	import { Beads, Dial } from '$lib/three/rings';
-	import { Thread } from '$lib/three/thread';
+	import { Wire, type WireOptions } from '$lib/three/wire';
 	import { change, fit } from '$lib/three/touch';
 	import { renderMathInText } from '$lib/katex/render';
 	import { t } from '$lib/i18n';
@@ -56,16 +56,15 @@
 			const light = new Beads(1, 0.115);
 			G.add(light.g);
 			// the walk itself, and quietly behind it the walks that begin at the places it leaves out
-			const legs = Array.from({ length: m }, (_, i) => {
-				const x = new Thread(40, { width: 1.8, halo: 13, waves: 0.4, phase: 0.2 * i, tone: 'gold' });
-				G.add(x.mesh);
-				return x;
-			});
-			const others = Array.from({ length: m }, (_, i) => {
-				const x = new Thread(40, { width: 1.1, halo: 9, waves: 0.4, phase: 0.31 * i, tone: 'violet', order: 4.6 });
-				G.add(x.mesh);
-				return x;
-			});
+			const star = (y: number, o: WireOptions) =>
+				new Wire(
+					Array.from({ length: m }, (_, i) => D.pos(i, y, D.inner)),
+					Array.from({ length: m }, () => [0, 0]),
+					o
+				);
+			const legs = star(0.1, { width: 1.8, halo: 13, waves: 0.12, tone: 'gold' });
+			const others = star(0.07, { width: 1.1, halo: 9, waves: 0.12, tone: 'violet', order: 4.6 });
+			G.add(legs.mesh, others.mesh);
 			const seen = Array.from({ length: 24 }, (_, i) => D.pos((i / 24) * m, 0, (R + r) / R));
 			const lit = D.stones.map(() => new Follow(0, 8));
 			const out = new Follow(1, 5); // the walk before this one goes out
@@ -74,11 +73,15 @@
 			const v = V();
 			const lay = () => {
 				const [e, c] = [gcd(m, k), m / gcd(m, k)];
-				legs.forEach((x, i) => i < c && x.lay(D.chord((i * k) % m, ((i + 1) * k) % m, 0.1)));
-				let j = 0;
-				for (let a = 1; a < e; a++) for (let i = 0; i < c; i++) others[j++].lay(D.chord((a + i * k) % m, (a + (i + 1) * k) % m, 0.07));
-				for (const x of [...legs.slice(c), ...others.slice(j)]) x.at(1, 0);
-				return { c, more: j };
+				const from = (a: number, i: number): [number, number] => [(a + i * k) % m, (a + (i + 1) * k) % m];
+				for (let i = 0; i < m; i++) {
+					legs.E[i] = from(0, i);
+					legs.k[i] = i < c ? 1 : 0;
+					others.E[i] = from(1 + Math.floor(i / c), i % c);
+					others.k[i] = i < (e - 1) * c ? 1 : 0;
+				}
+				others.set();
+				return { c };
 			};
 			let now = lay();
 			const per = () => clamp(4.6 / now.c, 0.42, 0.75);
@@ -115,12 +118,13 @@
 					D.pos(0, 0.12, D.inner, v);
 					for (let i = 0; i < now.c; i++) {
 						const g = seg(done, i + 0.02, i + 0.95);
-						legs[i].at(g, 1.2 * out.x);
+						legs.to[i] = g;
 						if (g > 0 && old.k % m) D.chord((i * old.k) % m, ((i + 1) * old.k) % m, 0.12)(g, v);
 					}
+					legs.set().fade(1.2 * out.x);
 					light.set(0, v, out.x, 1);
 					const late = seg(time, 0.35 + per() * now.c + 0.1, 0.35 + per() * now.c + 1.1);
-					for (let i = 0; i < now.more; i++) others[i].at(1, 0.62 * late * out.x);
+					others.fade(0.62 * late * out.x);
 					D.place({ lit: (j) => lit[j].x, named: (j) => 0.55 + 0.45 * lit[j].x });
 				},
 				dispose() {

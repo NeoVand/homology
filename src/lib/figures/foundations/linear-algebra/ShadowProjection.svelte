@@ -8,8 +8,10 @@
 	// and each becomes one (teal) point of the image.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import type * as T3 from 'three';
+	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
 	import { glassMesh, glowTube, glowPoint, pointCloud, iridescent, color } from '$lib/three/materials';
 	import { surfaceGeometry, plane } from '$lib/three/surfaces';
+	import { boxWire, lattice } from '$lib/three/wire';
 	import { tex } from '$lib/katex/render';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -27,6 +29,7 @@
 
 	function setup(ctx: SceneContext) {
 		const { THREE, scene, invalidate, label } = ctx;
+		const unfit = fitCamera(ctx, 1.35, 0.8);
 		const k = new THREE.Vector3(...KDIR);
 		const kHat = k.clone().normalize();
 		const xAxis = new THREE.Vector3(1, 0, 0);
@@ -49,18 +52,12 @@
 		scene.add(floor);
 
 		// faint axes
-		const axisMat = new THREE.LineBasicMaterial({ color: color(0xebe5d5), transparent: true, opacity: 0.22 });
-		for (const d of [
-			[1, 0, 0],
-			[0, 1, 0],
-			[0, 0, 1]
-		] as [number, number, number][]) {
-			const g = new THREE.BufferGeometry().setFromPoints([
-				new THREE.Vector3(...d).multiplyScalar(-2.6),
-				new THREE.Vector3(...d).multiplyScalar(2.6)
-			]);
-			scene.add(new THREE.Line(g, axisMat));
-		}
+		const axes = lattice(
+			[0, 1, 2].map((i) => [new THREE.Vector3().setComponent(i, -2.6), new THREE.Vector3().setComponent(i, 2.6)]),
+			{ width: 0.7, halo: 5, tone: 0xebe5d5, soft: 0.06, lift: 0.02 }
+		);
+		axes.fade(0.35);
+		scene.add(axes.mesh);
 
 		// ── a glass cube and a lattice of points inside it ────────────────
 		const cubeGeo = new THREE.BoxGeometry(1.8, 1.8, 1.8, 1, 1, 1);
@@ -71,14 +68,11 @@
 		cube.renderOrder = 3;
 		scene.add(cube);
 
-		const edgesGeo = new THREE.EdgesGeometry(cubeGeo);
-		const edgeBase = (edgesGeo.attributes.position.array as Float32Array).slice();
-		const edges = new THREE.LineSegments(
-			edgesGeo,
-			new THREE.LineBasicMaterial({ color: color(0xb9adff), transparent: true, opacity: 0.85 })
-		);
-		edges.renderOrder = 4;
-		scene.add(edges);
+		const edges = boxWire(new THREE.Vector3(-0.65, -0.35, -1), new THREE.Vector3(1.15, 1.45, 0.8), { width: 1.1, halo: 8, tone: 0xb9adff, order: 4 });
+		const corners = edges.P.map((p) => p.clone());
+		const mapped = corners.map((p) => p.clone());
+		edges.fade(0.85);
+		scene.add(edges.mesh);
 
 		const pts: number[] = [];
 		const cols: number[] = [];
@@ -129,7 +123,6 @@
 		// ── fibres: other lines parallel to k (cosets of the kernel, pale gold),
 		//    each landing on one point of the image (teal) ──────────────────
 		const fibres = new THREE.Group();
-		const fibreParts: T3.Group[] = [];
 		const feet: [number, number, number][] = [
 			[1.6, 0, 1.3],
 			[-1.5, 0, 1.0],
@@ -137,17 +130,12 @@
 			[-1.3, 0, -1.4]
 		];
 		// a paler gold than the kernel, so the cosets read as the kernel's family
-		const fibreMat = new THREE.LineBasicMaterial({ color: color('goldBright'), transparent: true, opacity: 0.75 });
-		for (const f of feet) {
-			const g = new THREE.Group();
-			g.position.set(...f);
-			g.quaternion.setFromUnitVectors(xAxis, kHat);
-			const lg = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-1.6, 0, 0), new THREE.Vector3(1.6, 0, 0)]);
-			g.add(new THREE.Line(lg, fibreMat));
-			fibres.add(g);
-			fibreParts.push(g);
-			fibres.add(glowPoint(f, { color: 'teal', size: 0.045, halo: 7 }));
-		}
+		const along = feet.flatMap((f) => [-1.6, 1.6].map((s) => ({ foot: new THREE.Vector3(...f), s })));
+		const fibreLines = lattice(
+			feet.map(() => [new THREE.Vector3(), new THREE.Vector3()]),
+			{ width: 1, halo: 7, tone: 'goldBright' }
+		);
+		fibres.add(fibreLines.mesh, ...feet.map((f) => glowPoint(f, { color: 'teal', size: 0.045, halo: 7 })));
 		scene.add(fibres);
 
 		const kLabel = label([0, 0, 0], tr('kernel', 'هسته'), { className: 'gold tag sp-chip' });
@@ -168,15 +156,14 @@
 			};
 			write(cubeBase, cubeGeo.attributes.position as T3.BufferAttribute);
 			cubeGeo.computeVertexNormals();
-			write(edgeBase, edgesGeo.attributes.position as T3.BufferAttribute);
+			edges.set(corners.map((p, i) => mapT(p, tt, mapped[i])));
 			write(ptsBase, cloud.geometry.attributes.position as T3.BufferAttribute);
 			cubeGeo.computeBoundingSphere();
-			edgesGeo.computeBoundingSphere();
 			cloud.geometry.computeBoundingSphere();
 
 			const s = Math.max(1 - tt, 0.0005);
 			kernel.scale.set(s, 1, 1);
-			for (const g of fibreParts) g.scale.set(s, 1, 1);
+			fibreLines.set(along.map((a) => a.foot.clone().addScaledVector(kHat, a.s * s))).fade(0.8);
 			kLabel.position.copy(kHat).multiplyScalar(L * s + 0.32 + 0.35 * tt);
 			kLabel.set(tt > 0.97 ? tr('kernel → 0', 'هسته ← ۰') : tr('kernel', 'هسته'));
 			invalidate();
@@ -192,6 +179,7 @@
 		fibres.visible = showFibres;
 		return {
 			dispose: () => {
+				unfit();
 				api = null;
 			}
 		};
