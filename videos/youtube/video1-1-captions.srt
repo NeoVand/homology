@@ -1,0 +1,375 @@
+1
+00:00:01,520 --> 00:00:05,580
+Most people meet homology on page
+one hundred of a book that expects
+
+2
+00:00:05,620 --> 00:00:08,439
+them to know everything
+on the first ninety-nine.
+
+3
+00:00:08,779 --> 00:00:11,560
+So how do you get there
+from the very beginning?
+
+4
+00:00:12,500 --> 00:00:14,580
+By not leaving anything out.
+
+5
+00:00:14,820 --> 00:00:18,800
+That makes the road longer,
+but no step on it has to be higher
+
+6
+00:00:18,839 --> 00:00:20,160
+than the one before.
+
+7
+00:00:20,859 --> 00:00:24,800
+And because it's a long road,
+it helps to look at the map once,
+
+8
+00:00:24,839 --> 00:00:26,139
+before we set off.
+
+9
+00:00:29,239 --> 00:00:31,000
+It begins with packing.
+
+10
+00:00:31,140 --> 00:00:34,979
+The next few videos are about things
+you may well have seen at school.
+
+11
+00:00:35,179 --> 00:00:38,539
+Negative numbers, letters,
+points with an address,
+
+12
+00:00:38,579 --> 00:00:40,259
+and the distance between them.
+
+13
+00:00:40,759 --> 00:00:43,939
+We don't go through them because
+we think you can't do them.
+
+14
+00:00:44,079 --> 00:00:49,000
+We go through them because every single
+one comes back later, in disguise,
+
+15
+00:00:49,140 --> 00:00:52,039
+and by then you should
+be able to recognize it.
+
+16
+00:00:52,399 --> 00:00:55,939
+So if you know all that already,
+watch these the way you'd go through
+
+17
+00:00:55,979 --> 00:00:58,179
+your bag the evening before a trip.
+
+18
+00:00:58,280 --> 00:01:00,920
+You're only making sure
+that nothing is missing.
+
+19
+00:01:01,219 --> 00:01:05,260
+And the last thing that goes in is how
+to read a page of mathematics:
+
+20
+00:01:05,340 --> 00:01:08,640
+what a definition is for,
+and what a proof has to do.
+
+21
+00:01:11,799 --> 00:01:14,859
+Then we stop reviewing,
+and we start building.
+
+22
+00:01:15,060 --> 00:01:18,600
+And we start with the smallest
+thing there is, a set,
+
+23
+00:01:18,680 --> 00:01:21,311
+which is nothing more than
+a collection of things.
+
+24
+00:01:22,140 --> 00:01:25,519
+After that come arrows from
+one collection to another,
+
+25
+00:01:25,560 --> 00:01:28,500
+and the art of calling
+different things the same.
+
+26
+00:01:28,819 --> 00:01:32,299
+And groups, which are what's left
+of arithmetic when you forget
+
+27
+00:01:32,340 --> 00:01:34,340
+that it was ever about numbers.
+
+28
+00:01:34,680 --> 00:01:39,140
+In many books this part just arrives,
+and nobody tells you what it's for.
+
+29
+00:01:39,439 --> 00:01:43,019
+Here, each of these ideas
+is the answer to a question that has
+
+30
+00:01:43,060 --> 00:01:44,359
+already come up.
+
+31
+00:01:47,500 --> 00:01:49,859
+With that, we can go to the shapes.
+
+32
+00:01:49,939 --> 00:01:53,840
+We stretch them, we glue them
+together out of flat pieces,
+
+33
+00:01:54,120 --> 00:01:57,000
+and in the end we build
+them from triangles.
+
+34
+00:01:57,420 --> 00:02:02,120
+Because once a shape is made of triangles,
+you can write it down as a list.
+
+35
+00:02:02,260 --> 00:02:05,180
+And a list is something
+you can calculate with.
+
+36
+00:02:08,300 --> 00:02:11,099
+And that's where the two
+halves of the road meet.
+
+37
+00:02:11,259 --> 00:02:15,219
+On one side the shapes,
+on the other side the groups.
+
+38
+00:02:15,539 --> 00:02:19,020
+You ask the triangles which
+loops are the edge of something,
+
+39
+00:02:19,300 --> 00:02:22,700
+and which ones aren't,
+and the answer is a group.
+
+40
+00:02:22,939 --> 00:02:24,319
+That's homology.
+
+41
+00:02:25,099 --> 00:02:27,539
+After that comes cohomology.
+
+42
+00:02:27,919 --> 00:02:30,640
+You write a number on
+every piece of the shape,
+
+43
+00:02:30,680 --> 00:02:33,379
+the way a map writes
+a height on every place,
+
+44
+00:02:33,620 --> 00:02:37,900
+and then you ask if those numbers
+can all be right at the same time.
+
+45
+00:02:38,939 --> 00:02:41,860
+From up there you can
+see surprisingly far.
+
+46
+00:02:42,099 --> 00:02:46,420
+Curvature, electrons in a crystal,
+clouds of data,
+
+47
+00:02:46,460 --> 00:02:49,219
+and mathematics that people
+are working on today.
+
+48
+00:02:52,360 --> 00:02:55,719
+Every video takes one
+question and stays with it.
+
+49
+00:02:55,919 --> 00:02:59,659
+First there's something to look at,
+then we play with it,
+
+50
+00:02:59,699 --> 00:03:02,200
+and then we say in words what we've seen.
+
+51
+00:03:02,319 --> 00:03:06,360
+The formula comes last, when you
+already know what it has to say.
+
+52
+00:03:06,960 --> 00:03:12,340
+So if a formula turns up and you don't
+know what it wants, go back a minute.
+
+53
+00:03:12,620 --> 00:03:16,819
+Most of the time it's one small
+step that went by too quickly,
+
+54
+00:03:16,919 --> 00:03:20,360
+and once you have it, the rest
+of the stairs are easy again.
+
+55
+00:03:21,060 --> 00:03:24,520
+And now and then there's a small
+line down here on the left.
+
+56
+00:03:24,599 --> 00:03:26,540
+It tells you what something is called,
+
+57
+00:03:26,580 --> 00:03:29,560
+or in which chapter it
+gets explained properly.
+
+58
+00:03:29,780 --> 00:03:32,340
+You can ignore it and still
+follow everything.
+
+59
+00:03:32,419 --> 00:03:35,400
+It's a door, and you can
+open it whenever you like.
+
+60
+00:03:38,520 --> 00:03:41,480
+The chapters are in a book
+that goes with all of this.
+
+61
+00:03:41,539 --> 00:03:43,939
+It's free, it opens in your browser,
+
+62
+00:03:44,000 --> 00:03:47,960
+and its pictures don't just show
+you something, they let you try it.
+
+63
+00:03:48,159 --> 00:03:51,159
+You remember a shape much better
+when you've turned it over with
+
+64
+00:03:51,199 --> 00:03:52,420
+your own hands.
+
+65
+00:03:52,939 --> 00:03:58,300
+So don't only watch. After every video,
+go and play with one figure,
+
+66
+00:03:58,360 --> 00:04:01,240
+or try one of the questions
+at the end of the chapter.
+
+67
+00:04:01,500 --> 00:04:04,939
+And if something refuses
+to make sense, sleep on it.
+
+68
+00:04:06,500 --> 00:04:10,260
+It's strange how often a knot
+has come undone by the morning.
+
+69
+00:04:13,419 --> 00:04:15,780
+You don't have to take every step, either.
+
+70
+00:04:15,939 --> 00:04:19,000
+The map in the book shows
+what each chapter needs.
+
+71
+00:04:19,680 --> 00:04:22,299
+If you came for the knots,
+or for the data,
+
+72
+00:04:22,399 --> 00:04:24,242
+you can see the shortest way there.
+
+73
+00:04:24,779 --> 00:04:27,839
+But if you have the time,
+take the whole road.
+
+74
+00:04:28,060 --> 00:04:32,459
+The view from the top is only half as
+good when somebody carries you up.
+
+75
+00:04:33,439 --> 00:04:35,099
+And what do you have to bring?
+
+76
+00:04:35,279 --> 00:04:39,939
+If you can add, subtract,
+multiply and divide, that's all you need.
+
+77
+00:04:40,242 --> 00:04:41,702
+And a toothbrush.
+
+78
+00:04:42,682 --> 00:04:46,302
+Then let's pack. The first
+thing in the bag is a number,
+
+79
+00:04:46,343 --> 00:04:51,083
+and it makes trouble right away,
+because it's less than nothing.

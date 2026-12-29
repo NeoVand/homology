@@ -10,8 +10,9 @@ import talk2 from '../v2/talk.json';
 import talk3 from '../v3/talk.json';
 import talk4 from '../v4/talk.json';
 import talk5 from '../v5/talk.json';
+import talk11 from '../v11/talk.json';
 /** every video has its own clock */
-const at = typeof location !== 'undefined' ? location.pathname : '', talk: any = at.startsWith('/v5') ? talk5 : at.startsWith('/v4') ? talk4 : at.startsWith('/v3') ? talk3 : at.startsWith('/v2') ? talk2 : talk1;
+const at = typeof location !== 'undefined' ? location.pathname : '', talk: any = at.startsWith('/v11') ? talk11 : at.startsWith('/v5') ? talk5 : at.startsWith('/v4') ? talk4 : at.startsWith('/v3') ? talk3 : at.startsWith('/v2') ? talk2 : talk1;
 
 export { THREE };
 export const W = 1920, H = 1080, TAU = Math.PI * 2;
@@ -104,7 +105,7 @@ export class Stage {
 	/** where a point of the world is on the screen, in px */
 	px(v: THREE.Vector3): [number, number] { const q = v.clone().project(this.cam); return [((q.x + 1) / 2) * W, ((1 - q.y) / 2) * H]; }
 	/** the world's length of one px at the distance of `at` */
-	add<T extends THREE.Object3D>(o: T): T { this.scene.add(o); return o; }
+	add<T extends THREE.Object3D>(o: T, ...more: THREE.Object3D[]): T { this.scene.add(o, ...more); return o; }
 	tex(src: string, q: TexOpts): Item { const i = new Item(this.layer, katex.renderToString(src, { ...katexOptions, macros: { ...katexOptions.macros, '\\p': '\\htmlClass{p-#1}{#2}', '\\chi': '\\mathord{\\raisebox{0.19em}{$χ$}}\\mkern1.6mu' }, displayMode: true, throwOnError: true, trust: true, strict: false, output: 'html' } as any), q); this.items.push(i); return i; }
 	/** a formula whose numbers move: f(t) gives the LaTeX of this moment */
 	live(f: (t: number) => string, q: TexOpts): Item { const i = this.tex(f(this.a), q); let old = ''; this.hooks.push((t) => { const z = f(t); if (z !== old) { old = z; i.el.innerHTML = katex.renderToString(z, { ...katexOptions, macros: { ...katexOptions.macros, '\\p': '\\htmlClass{p-#1}{#2}' }, displayMode: true, throwOnError: true, trust: true, strict: false, output: 'html' } as any); } }); return i; }

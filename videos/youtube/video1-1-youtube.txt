@@ -1,0 +1,27 @@
+TITLE
+1.1. How to Use This Course: The Whole Road in Five Minutes
+
+DESCRIPTION
+Most people meet homology on page one hundred of a book that expects them to know everything on the first ninety-nine. This course starts on page one. Here's the map, before we set off: what comes first, what comes after it, and why.
+
+First we pack. Negative numbers, letters, points with an address, distances: things you may well know, and every one of them comes back later in disguise. Then we build: sets, arrows, groups, shapes made of triangles. And where the two halves of the road meet, there is homology, and after it cohomology, and a view that reaches surprisingly far.
+
+You'll also see how a video works, what the small line at the bottom left is for, and what to do when something refuses to make sense.
+
+This is a short extra to the first video of a series on homology and cohomology from scratch. The whole course is also a free interactive book:
+https://neovand.github.io/homology/
+
+The map of all chapters, and what each of them needs:
+https://neovand.github.io/homology/map/
+
+CHAPTERS
+0:00 Page one hundred
+0:29 First we pack
+1:12 Then we build
+1:48 Shapes made of triangles
+2:08 Where the two halves meet
+2:52 How a video works
+3:38 The book
+4:13 Your own way up
+
+Voices and music were made with ElevenLabs.

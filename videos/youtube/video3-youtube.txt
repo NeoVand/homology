@@ -9,8 +9,8 @@ On the way there, we walk around a clock and meet the primes, cut a sheet of pap
 This is the third video of a series on homology and cohomology from scratch. The whole course is also a free interactive book:
 https://neovand.github.io/homology/
 
-This video goes with chapter 0.2:
-https://neovand.github.io/homology/prelude/toolkit/
+This video goes with chapter 0.3:
+https://neovand.github.io/homology/prelude/remainders/
 
 CHAPTERS
 0:00 What day is it in a hundred days?

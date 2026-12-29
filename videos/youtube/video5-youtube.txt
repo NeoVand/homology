@@ -1,46 +1,35 @@
 TITLE
-5. How Far Is It for a Bird? Pythagoras, Pi, Sine and Cosine
+5. How Far Is It for a Bird? Distance, from Pythagoras to a Ring Nobody Drew
 
 DESCRIPTION
 Four blocks across and three blocks up. A taxi drives seven. How far is it for a bird?
 
-The answer is the most famous theorem in the world, and it does much more than measure a city. It tells you if a stick fits into a box, and how far apart two portraits are. It gives a cloud of points a shape, and in recordings from the brain of a rat, that shape is a torus. In ten dimensions it says that a ball in the middle of a box can stick out of it.
+One question, and we don't let go of it. First between two corners of a city, where the answer is the theorem of Pythagoras, and we see not only that it's true, but why. Then between two corners of a box, where a needle has to fit that is longer than every side. Then between two portraits, because a picture is a point too. And in the end, the distances alone show us a ring in a cloud of points that nobody has drawn, and a torus in the brain of a rat.
 
-Then an ant walks a triangle on a big ball, and the theorem is wrong. That's good news, because now she knows that her world is curved.
+On the way: a taxi whose detour hides where you can't see it, a piece of homework that is 3600 years old, and the question of how closely you should look at a face before nobody looks like anybody.
 
-The second half belongs to the circle. A wheel rolls out pi, a cat slips under a rope around the whole Earth, a pizza becomes a rectangle, and Archimedes gets the surface of a ball, and later his gravestone. Two shadows turn out to be sine and cosine, and a stack of circles draws a cat.
-
-At the very end there is a loop around a post, and a number that doesn't care about distances at all. That's where topology begins.
+We're still packing for the trip. Homology and cohomology come later in this series, built from the ground up, and every piece in the bag comes back there.
 
 This is the fifth video of a series on homology and cohomology from scratch. The whole course is also a free interactive book:
 https://neovand.github.io/homology/
 
-This video goes with chapter 0.2:
-https://neovand.github.io/homology/prelude/toolkit/
+This video goes with chapter 0.5:
+https://neovand.github.io/homology/prelude/distance/
 
 CHAPTERS
 0:00 A taxi and a bird
-0:42 Nine tiles and sixteen tiles
-1:25 Why it's always true
-2:13 A proof by a president
-2:32 The staircase that stays seven
-3:32 The root of two, in clay
-4:35 How far apart are two points?
-5:33 A stick in a box
-6:23 The ball that sticks out
-7:43 The distance between two portraits
-8:04 The shape of a cloud
-8:37 A torus in the brain of a rat
-9:00 Twelve equal parts and a right angle
-9:31 An ant on a ball
-10:48 A wheel rolls out pi
-11:32 A rope around the Earth
-12:18 An angle can be a length
-12:50 A pizza becomes a rectangle
-13:58 Archimedes and the surface of a ball
-15:26 Two shadows: sine and cosine
-16:52 A cat made of circles
-17:31 A loop and a post
-18:25 What remains
+0:25 Why topology needs a ruler
+1:27 Nine tiles and sixteen tiles
+2:33 Why it's always true
+3:54 Homework from Babylonia
+5:15 The staircase that stays seven
+7:03 How far apart are two points?
+8:19 A needle in a box
+9:30 Distance where nobody can go
+10:17 The difference between two portraits
+11:12 How closely should you look?
+12:57 The shape of a cloud
+14:42 A torus in the brain of a rat
+15:36 What goes into the bag
 
 Voices and music were made with ElevenLabs.

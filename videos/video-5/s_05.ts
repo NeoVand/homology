@@ -1,15 +1,30 @@
 // the root of two, first in light, then in clay, and then the long way to Pythagoras
-import { THREE, type Shot, words, V, seg, lerp, key, clamp, TAU, chain, bent, Beads, line, straight, who, GO, TE, row } from './kit5';
+import { THREE, type Shot, words, V, seg, lerp, key, clamp, TAU, chain, bent, Beads, line, straight, who, GO, TE, VI, row, Wire, Panels, by } from './kit5';
 import { tablet, sign, laurel, DIAG } from './clay';
 import { picture } from './globe';
 /** an open hand, engraved like the portraits of this book; 1 = the radius of the tablet, which lies in the middle of its palm and throws its shadow there */
 async function openHand() { const H = 6.45, W = (H * 2) / 3, u: any = { T: { value: await picture('/v5/hand.webp') }, k: { value: 0 }, g: { value: 0 } }, m = new THREE.Mesh(new THREE.PlaneGeometry(W, H).translate((0.5 - 0.522) * W, (0.533 - 0.5) * H, 0), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, uniforms: u, vertexShader: 'varying vec2 q,P; void main(){ q=uv; P=position.xy; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'uniform sampler2D T; uniform float k,g; varying vec2 q,P; void main(){ vec4 c=texture2D(T,q); float up=smoothstep(q.y-.12,q.y+.12,g*1.3-.14), r=length((P-vec2(.09,-.13))/1.02), sh=smoothstep(.86,1.42,r); vec3 C=c.rgb*mix(vec3(.50,.47,.50),vec3(.80,.74,.70),smoothstep(3.4,.8,length(P-vec2(-1.4,1.2)))); C*=mix(.16,1.,sh); gl_FragColor=vec4(C,c.a*k*up); }' })); m.renderOrder = -0.5; return { m, at: (g: number, k: number) => { u.g.value = g; u.k.value = k; m.visible = k > 0.003 && g > 0.002; } }; }
-const w = words('tablet'), PX = 181.5, X = (px: number) => (px - 960) / PX, Y = (px: number) => (540 - px) / PX;
+const w = words('clay'), PX = 181.5, X = (px: number) => (px - 960) / PX, Y = (px: number) => (540 - px) / PX;
 export const shots: Record<string, Shot> = {
+	// any triangle with a right angle has a long side now; but it is rarely a whole number
+	rare: {
+		a: w('so now we can find') - 0.4, b: w('take the simplest square') - 0.35,
+		make(s) {
+			const f0 = w('but it rarely comes'), G = s.add(new THREE.Group()), u = 0.62, D: [number, number, string][] = [[3, 4, '5'], [2, 3, '3.605\\ldots'], [1, 4, '4.123\\ldots']], T = [s.a, w('of any triangle like') + 0.25, f0 + 0.45];
+			const W = new Wire([V(), V(), V()], [[0, 1], [1, 2], [2, 0]], { width: 2.3, halo: 14, tint: ['teal', 'gold', 'violet'], order: 3 }), R = new Wire([V(), V(), V()], [[0, 1], [1, 2]], { width: 1.5, halo: 8, tint: 'ivory', order: 3 }), P = new Panels([[0, 1, 2]], { tint: 'blue', mix: 0.4, op: 0.45, ed: 0.3, order: 1, write: false }); G.add(W.mesh, R.mesh, P.m);
+			const at = (t: number, i: 0 | 1) => key(t, [[T[0], D[0][i]], [T[1], D[0][i]], [T[1] + 1.1, D[1][i]], [T[2], D[1][i]], [T[2] + 1.0, D[2][i]]]), v = V();
+			const L = [0, 1].map((i) => D.map((d, j) => s.tex(`${d[i]}`, { x: 0, y: 0, s: 60, c: i ? TE : GO, in: [j ? T[j] + 0.55 : s.a + 0.6, 0.35], ...(j < 2 ? { out: [T[j + 1] + 0.05, 0.3] as [number, number] } : {}) })));
+			s.tex(`\\begin{aligned}${D.map((d, j) => `\\p{r${j}}{\\sqrt{\\textcolor{${GO}}{${d[0]}}^2+\\textcolor{${TE}}{${d[1]}}^2}}&\\p{r${j}}{{}=\\textcolor{${VI}}{${d[2]}}}`).join('\\\\[.45em]')}\\end{aligned}`, { x: 1370, y: 540, s: 88, parts: Object.fromEntries(D.map((_, j) => [`r${j}`, { in: [j ? T[j] + 0.6 : s.a + 1.0, 0.7] }])) as any });
+			s.on((t) => {
+				s.orbit(lerp(-8, 6, seg(t, s.a - 2, s.b + 2)), lerp(7, 3, seg(t, s.a, s.b)), 13.4, [0, 0, 0], [-430, 6]); const a = at(t, 0), b = at(t, 1), k = seg(t, s.a, s.a + 0.8), Q = [V(-b / 2 * u, -a / 2 * u), V(b / 2 * u, -a / 2 * u), V(b / 2 * u, a / 2 * u)], r = 0.2; W.set(Q); W.at(t, 1.05 * k); R.set([V(Q[1].x - r, Q[1].y), V(Q[1].x - r, Q[1].y + r), V(Q[1].x, Q[1].y + r)]); R.at(t, 0.9 * k); P.put(Q).fade(0.75 * k); P.u.uTime.value = t; G.updateMatrixWorld(true);
+				L[1].forEach((q) => by(s, q, v.copy(Q[0]).lerp(Q[1], 0.5), 0, 48)); L[0].forEach((q) => by(s, q, v.copy(Q[1]).lerp(Q[2], 0.5), 44, 0));
+			});
+		}
+	},
 	clay: {
-		a: w('now take the simplest') - 0.4, b: words('dist')('back to our question') - 0.35,
+		a: w('take the simplest square') - 0.4, b: words('stairs')('but wait') - 0.35,
 		async make(s) {
-			const ev = w('every side is one'), ho = w('how long is the way'), sq = w('one squared plus one'), is2 = w('is two so'), ro = w("so it's the root"), hi = w('and here it is'), fit = w('it fits in the palm'), ds = w("there's a square with"), di = w('with both of its'), al = w('and along one of them'), N = [w('one twenty four fifty'), w('twenty four fifty'), w('fifty one ten'), w('ten')], six = w('they counted in sixties'), th = w("so that's one plus"), tw = w('plus twenty four sixtieths'), so = w('and so on'), get = w('you get one point'), ri = w('every one of those digits'), hw = w("and it was probably"), pe = w('so people knew'), th0 = w('more than a thousand years'), py = w('pythagoras was born');
+			const st = w('take the simplest square'), ev = w('one long and one wide'), ho = w('so from corner to corner'), sq = w('one squared plus one squared'), is2 = w('is two so'), ro = w('the root of two and its'), dg = w('and its digits go on'), hi = w('this clay tablet from'), fit = w('it fits in the palm'), ds = w('it shows a square'), di = w('with its two diagonals'), al = w('and along one of them'), N = [w('one twenty four fifty'), w('twenty four fifty'), w('fifty one ten'), w('ten')], six = w('they counted in sixties'), th = w("so that's one plus"), tw = w('plus twenty four sixtieths'), so = w('and so on'), get = w('and you get one point'), ri = w("it's off by less"), hw = w('it was probably a'), pe = w('so the theorem of pythagoras'), th0 = w('more than a thousand years'), py = w('pythagoras was born');
 			const T = await tablet(); s.add(T.g);
 			/* the square of light has a pose of its own; at the end of its way it is the square on the clay */
 			const L = new THREE.Group(), P4 = [V(-0.5, -0.5), V(0.5, -0.5), V(0.5, 0.5), V(-0.5, 0.5)], S = chain(P4, true, { width: 2.1, halo: 14, tint: ['gold', 'teal', 'gold', 'teal'], order: 7, depth: false }), D = chain([P4[0], P4[2]], false, { width: 2.3, halo: 16, tint: 'rose', order: 7.1, depth: false }); L.add(S.mesh, D.mesh); s.add(L);
@@ -26,9 +41,9 @@ export const shots: Record<string, Shot> = {
 			// somebody has marked the homework
 			const tick = bent(s, [V(X(1772), Y(784)), V(X(1798), Y(816)), V(X(1854), Y(728))], 'gold', { width: 3.4, halo: 18, order: 7, depth: false });
 			// the long way: one light for every hundred years
-			const x0 = -1.36, x1 = 1.98, yL = 0.2, way = line(s, straight(V(x0, yL), V(x1, yL)), null, { width: 1.6, halo: 13, waves: 1.2 }), cent = new Beads(12, 0.05, 'gold', 'gold').add(s.scene), tx = s.word('more than a thousand years', { x: 1016, y: 412, s: 54, it: true, in: th0 + 0.3 }), wh = s.word('around 1700 BC', { x: 0, y: 0, s: 46, c: '#c9a869', in: pe + 1.3 }); void tx;
-			await who(s, 'pythagoras', { x: 1590, y: 470, w: 430, size: 56, in: py - 0.5 });
-			const LA = laurel(1.26), fi = w("he just wasn't first"); s.add(LA.g); const q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), rz = new THREE.Quaternion(), p0 = V(-1.76, 0.02), v = V(), sc = V(), wp = V(), wq = new THREE.Quaternion(), lit = T.lit;
+			const x0 = -1.36, x1 = 1.80, yL = 0.2, way = line(s, straight(V(x0, yL), V(x1, yL)), null, { width: 1.6, halo: 13, waves: 1.2 }), cent = new Beads(12, 0.05, 'gold', 'gold').add(s.scene), tx = s.word('more than a thousand years', { x: 1000, y: 412, s: 54, it: true, in: th0 + 0.3 }), wh = s.word('around 1700 BC', { x: 0, y: 0, s: 46, c: '#c9a869', in: pe + 1.3 }); void tx;
+			const PY = await who(s, 'pythagoras', { x: 1634, y: 440, w: 380, size: 54, in: py - 0.5 }); PY[1].q.y += 78; PY[2].q.y += 78;
+			const LA = laurel(1.12), fi = w('he still got his name') + 0.3; s.add(LA.g); const q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), rz = new THREE.Quaternion(), p0 = V(-1.76, 0.02), v = V(), sc = V(), wp = V(), wq = new THREE.Quaternion(), lit = T.lit;
 			s.on((t) => {
 				s.orbit(0, 0, 14); const m = seg(t, hi - 0.45, hi + 1.45), lf = seg(t, al - 0.5, al + 1.7), far = seg(t, pe - 0.1, pe + 1.9);
 				/* the tablet: first in the middle and close, then on the left, at last small and far away in time */ T.g.position.set(lerp(lerp(0, -1.98, lf), -3.12, far), lerp(lerp(-0.02, 0, lf), 0.2, far), 0); const pm = seg(t, fit - 0.75, fit + 0.75) * (1 - seg(t, ds - 1.45, ds + 0.15)), z = lerp(lerp(lerp(lerp(2.28, 2.36, seg(t, hi, al)), 0.98, pm), 2.3, lf), 0.95, far); T.g.position.y -= 0.78 * pm; T.g.scale.setScalar(z); T.g.rotation.set(-0.30 + 0.05 * Math.sin(0.31 * (t - hi)), 0.10 * Math.sin(0.27 * (t - hi)) + 0.1 * lf, 0.015 * Math.sin(0.2 * t));
@@ -40,7 +55,7 @@ export const shots: Record<string, Shot> = {
 				/* the clock */ const kc = seg(t, six - 0.1, six + 0.9) * (1 - seg(t, th - 1.15, th - 0.45)), go = clamp((t - six - 0.9) / (th - 1.1 - six - 0.9)), q9 = go * go * (3 - 2 * go); HG.rotation.z = -TAU * q9; HD.at(t, kc * 0.95, 1); HD.mesh.visible = kc > 0.003; for (let i = 0; i < 60; i++) { const a = (i / 60) * TAU, big = i % 5 ? 0.62 : 1, on9 = i === 0 ? 1 : clamp((q9 * 60 - i) * 1.2 + 0.6); ring.set(i, wp.set(cx + 1.24 * Math.sin(a), cy + 1.24 * Math.cos(a), 0), kc * big * lerp(0.62, 1.12, on9), lerp(0.35, 1, on9)); }
 				/* what glows in the clay */ const glow = (a: number, b = 0.45) => seg(t, a - 0.12, a + b), off = 1 - seg(t, get + 1.2, get + 2.4), q = 1 - seg(t, al - 0.2, al + 0.8); lit[6] = 0.8 * Math.max(seg(t, hi + 2.2, hi + 3.2) * (1 - seg(t, hi + 3.6, hi + 5)), glow(ds + 0.2, 0.8) * q); lit[7] = 0.8 * glow(di, 0.8) * q; N.forEach((n, i) => { const k = [th, tw, so, so + 0.45][i]; lit[i] = glow(n) * (0.62 + 0.38 * Math.max(1 - seg(t, n + 0.9, n + 1.7), seg(t, k - 0.1, k + 0.3) * (1 - seg(t, k + 0.8, k + 1.6)))) * off; SG[i].k(seg(t, n, n + 0.6) * (1 - seg(t, pe - 0.1, pe + 0.6))); });
 				tick.at(t, seg(t, hw + 0.7, hw + 1.5), 1.2 * (1 - seg(t, pe - 0.1, pe + 0.6)));
-				const e = s.px(V(T.g.position.x, T.g.position.y - 1.27)); wh.q.x = e[0]; wh.q.y = e[1] + 74; LA.g.position.copy(T.g.position); LA.at(t, seg(t, fi - 0.5, fi + 1.7)); const g = seg(t, th0 - 0.7, py + 0.1); way.at(t, g, g > 0.002 ? 1 : 0); way.mesh.visible = g > 0.002; for (let i = 0; i < 12; i++) { const x = (i + 0.0) / 11, k = seg(g, x * 0.98 + 0.004, x * 0.94 + 0.06); cent.set(i, wp.set(lerp(x0, x1, x), yL, 0.01), k * (0.94 + 0.06 * Math.sin(1.7 * t + i)), 1); }
+				const e = s.px(V(T.g.position.x, T.g.position.y - 1.27)); wh.q.x = e[0]; wh.q.y = e[1] + 74; LA.g.position.set(X(1634), Y(450), 0); LA.at(t, seg(t, fi - 0.5, fi + 1.7)); const g = seg(t, th0 - 0.7, py + 0.1); way.at(t, g, g > 0.002 ? 1 : 0); way.mesh.visible = g > 0.002; for (let i = 0; i < 12; i++) { const x = (i + 0.0) / 11, k = seg(g, x * 0.98 + 0.004, x * 0.94 + 0.06); cent.set(i, wp.set(lerp(x0, x1, x), yL, 0.01), k * (0.94 + 0.06 * Math.sin(1.7 * t + i)), 1); }
 			});
 		}
 	}

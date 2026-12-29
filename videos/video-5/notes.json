@@ -1,94 +1,79 @@
 [
 [
-134.16,
-138.06,
+147.11,
+152.11,
 [
-"Elisha Loomis collected about 370 of them in one book."
+"There are hundreds of proofs. The next one needs no counting."
 ],
-null,
-0,
-1
+"Chapter 0.5"
 ],
 [
-140.84,
-147.52,
+254.5,
+259.48,
 [
-"Half the height, times the top plus the bottom.",
-"Here, both of those are $a+b$."
+"$\\sqrt2$ is not a fraction. That can be proved in a few lines."
 ],
-null
-],
-[
-195.43,
-203.2,
-[
-"Closer and closer, and still the lengths do not agree."
-],
-null,
-1180
+"Chapter 0.7"
 ],
 [
-203.25,
-209.41,
-[
-"Both are honest distances. This one is called the taxicab metric."
-],
-"Chapter 2.1"
-],
-[
-227.75,
-237.39,
+263.7,
+271.1,
 [
 "YBC 7289, in the Babylonian Collection at Yale."
 ],
 null
 ],
 [
-260.02,
-265.66,
+416.56,
+423.02,
 [
-"$\\sqrt2$ never ends, and it is not a fraction."
+"Both are honest distances. This one is called the taxicab metric."
 ],
-"Chapter 0.3"
-],
-[
-320.94,
-330.08,
-[
-"A set in which every two points have a distance",
-"is called a metric space."
-],
-"Chapter 2.1",
-1130
+"Chapter 2.1"
 ],
 [
-388.71,
-394.29,
+571.13,
+580.31,
 [
 "The space of all lists of $n$ numbers is called $\\mathbb{R}^n$."
 ],
 "Chapter 2.1"
 ],
 [
-444.07,
-454.03,
+588.04,
+594.38,
 [
-"To the middle of a corner ball, it is $\\sqrt n$.",
-"That ball takes $1$ of it, so $r=\\sqrt n-1$ is left."
+"Points with a distance that behaves like this: a metric space."
+],
+"Chapter 2.1"
+],
+[
+618.24,
+631.26,
+[
+"The brightness of a tile goes from $0$ for black to $1$ for white."
 ],
 null
 ],
 [
-509.02,
-517.79,
+803.76,
+810.12,
+[
+"Such a net, filled in, is called a Vietoris–Rips complex."
+],
+"Chapter 3.8"
+],
+[
+869.3,
+880.38,
 [
 "The shape of data."
 ],
 "Chapter 3.8"
 ],
 [
-517.84,
-525.04,
+882.96,
+895.18,
 [
 "R. J. Gardner and others, Toroidal topology of population activity",
 "in grid cells, Nature 602 (2022)."
@@ -96,136 +81,26 @@ null
 null
 ],
 [
-525.44,
-530.42,
+908.24,
+918.26,
 [
 "This cloud is computed from a model of such cells."
 ],
 null
 ],
 [
-616.29,
-620.8,
+920.08,
+926.12,
 [
-"Gauss found this in 1827 and called it a remarkable theorem."
-],
-"Chapter 4.8",
-960
-],
-[
-636.94,
-642.66,
-[
-"The theorem of Gauss and Bonnet."
-],
-"Chapter 4.8",
-1140
-],
-[
-661.54,
-671.18,
-[
-"A circle is a stretch of line with its two ends glued together."
+"One way to build a torus: glue the opposite sides of a square."
 ],
 "Chapter 2.2"
 ],
 [
-751.62,
-763.0,
+988.16,
+994.86,
 [
-"Measured like this, an angle is in radians."
-],
-null
-],
-[
-840.8,
-846.4,
-[
-"On the Sphere and Cylinder, around 225 BC."
-],
-null
-],
-[
-868.86,
-873.76,
-[
-"A wall that can be unrolled has curvature zero. A ball never does."
-],
-"Chapter 4.8"
-],
-[
-889.78,
-895.29,
-[
-"He tells the story himself, in the Tusculan Disputations."
-],
-null,
-0,
-1
-],
-[
-916.32,
-924.54,
-[
-"With radius $r$, the curvature is $1/r^2$, and the surface is $4\\pi r^2$.",
-"Together, it is always $4\\pi$."
-],
-"Chapter 4.8"
-],
-[
-959.32,
-964.02,
-[
-"$\\cos^2T$ is short for $(\\cos T)^2$."
-],
-null
-],
-[
-979.18,
-984.56,
-[
-"$\\cos T=\\sin\\left(T+\\frac{\\pi}{2}\\right)$"
-],
-null
-],
-[
-996.65,
-1003.23,
-[
-"Written down without vowels, jiba and jaib look the same."
-],
-null
-],
-[
-1034.15,
-1039.97,
-[
-"A sum like this is called a Fourier series."
-],
-null
-],
-[
-1042.71,
-1049.19,
-[
-"The Hodge decomposition."
-],
-"Chapter 4.4"
-],
-[
-1083.67,
-1094.57,
-[
-"The winding number."
-],
-"Chapter 2.3"
-],
-[
-1097.25,
-1104.15,
-[
-"$\\pi_1(S^1)\\cong\\mathbb{Z}$ : up to stretching, the loops around a circle",
-"are the whole numbers."
+"The answer has a name: the winding number."
 ],
 "Chapter 2.3"
 ]

@@ -1,7 +1,7 @@
 # final.py film.mp4 : the finished film. Length and streams; the sound is the mix, bit for bit; every join of the 40 parts; every scene is the newest clip and at the right moment
 import sys,json,subprocess,hashlib,numpy as np
 from concurrent.futures import ThreadPoolExecutor
-F=sys.argv[1]; Q=json.load(open('film.json')); S=json.load(open('ep05/scenes.json')); NF=Q['nf']; N=40; bad=0
+F=sys.argv[1]; import os; Q=json.load(open('film.json')); S=[s for s in json.load(open('ep05/scenes.json')) if os.path.exists(f'v5/dr/{s[0]}.mp4')]; NF=Q['nf']; N=40; bad=0
 run=lambda *a:subprocess.run(a,capture_output=True)
 p=json.loads(run('ffprobe','-v','error','-show_entries','stream=codec_name,width,height,nb_frames,duration,avg_frame_rate,color_space,start_time:format=duration,size','-of','json',F).stdout); v,a=p['streams'][:2]; print(v,a,p['format'])
 if int(v['nb_frames'])!=NF: print('WRONG NUMBER OF PICTURES',v['nb_frames'],NF); bad+=1

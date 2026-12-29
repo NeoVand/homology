@@ -60,6 +60,18 @@ The rest of the style (night, glass, thin threads of light, formulas set whole, 
 | Video | State |
 | --- | --- |
 | 1–4 | finished and accepted |
-| 5 distance | being made again from scratch |
-| 1.1 how to use this course | planned |
-| 6 the circle | planned, first notes above |
+| 5 distance, “How far is it for a bird?” | made again from scratch, 16:38, checked and handed over in 4K; waits for the user's verdict |
+| 1.1 “How to use this course” | 4:56, all scenes, voices, music and sounds done; being filmed in 4K |
+| 6 the circle, “How often did you go around?” | script and voices done (11:28); scenes next |
+
+After 6 come: how to read mathematics (0.7), then sets (1.1). The user once spoke of five packing videos; with the circle there are six.
+If that is one too many, the circle can wait until chapter 2.3, where the turns are needed for the first time.
+
+## Lessons from making 5 and 1.1
+
+- A proof can often be the movement itself: a pentagon that shrinks to a point leaves its five turns side by side, one full circle. Look for that
+  before flying labels around.
+- Pieces that fly must not cross a neighbour, and a lid must not swing through what floats above it. Look at every move in steps of 0.1 s.
+- A label on a line that swings is pushed off along the line's normal, as far as the sign is wide.
+- A scene does not begin with one thing at the left edge and two empty thirds: it begins in the middle, and makes room when the next thing comes.
+- In the cloud, never start silent jobs again after a second or so (`QUIET=1` started hundreds of copies). 600 to 1500 seconds.

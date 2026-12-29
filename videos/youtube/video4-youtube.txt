@@ -11,8 +11,8 @@ But the start was our choice. So which numbers belong to the shape, and not to u
 This is the fourth video of a series on homology and cohomology from scratch. The whole course is also a free interactive book:
 https://neovand.github.io/homology/
 
-This video goes with chapter 0.2:
-https://neovand.github.io/homology/prelude/toolkit/
+This video goes with chapter 0.4:
+https://neovand.github.io/homology/prelude/addresses/
 
 CHAPTERS
 0:00 Which point do you mean?
