@@ -10,9 +10,10 @@ import talk2 from '../v2/talk.json';
 import talk3 from '../v3/talk.json';
 import talk4 from '../v4/talk.json';
 import talk5 from '../v5/talk.json';
+import talk6 from '../v6/talk.json';
 import talk11 from '../v11/talk.json';
 /** every video has its own clock */
-const at = typeof location !== 'undefined' ? location.pathname : '', talk: any = at.startsWith('/v11') ? talk11 : at.startsWith('/v5') ? talk5 : at.startsWith('/v4') ? talk4 : at.startsWith('/v3') ? talk3 : at.startsWith('/v2') ? talk2 : talk1;
+const at = typeof location !== 'undefined' ? location.pathname : '', talk: any = at.startsWith('/v11') ? talk11 : at.startsWith('/v6') ? talk6 : at.startsWith('/v5') ? talk5 : at.startsWith('/v4') ? talk4 : at.startsWith('/v3') ? talk3 : at.startsWith('/v2') ? talk2 : talk1;
 
 export { THREE };
 export const W = 1920, H = 1080, TAU = Math.PI * 2;

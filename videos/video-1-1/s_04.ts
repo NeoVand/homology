@@ -1,0 +1,42 @@
+// shapes: three things one can do with them; and a shape of triangles written down as a list
+import { THREE, type Shot, words, seg, lerp, V, chain, line, by, pebble, Panels, Wire, TAU, GO, TE, VI, RO, clamp } from './kit';
+import { Morph, glued } from './morph';
+const w = words('shapes'), su = words('summit');
+const R = 1.12, r = 0.46;
+/** a torus out of triangles, set on its side like the glued one */
+function net(n: number, m: number, R0: number, r0: number) { const P: THREE.Vector3[] = [], F: number[][] = [], E: [number, number][] = [], id = (i: number, j: number) => ((i + n) % n) * m + ((j + m) % m); for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const a = (TAU * (i + 0.5 * (j % 2 ? 0 : 0))) / n, b = (TAU * j) / m, q = R0 + r0 * Math.cos(b); P.push(V(q * Math.cos(a), q * Math.sin(a), r0 * Math.sin(b))); } for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const a = id(i, j), b = id(i + 1, j), c = id(i, j + 1), d = id(i + 1, j + 1); F.push([a, b, d], [a, d, c]); E.push([a, b], [a, c], [a, d]); } return { P, F, E }; }
+export const shots: Record<string, Shot> = {
+	// left: glass that is pulled and squeezed. Middle: a flat square, rolled and closed. Right: triangles that come together
+	three: {
+		a: w('with that we can go') - 0.35, b: w('because once a shape') - 0.35,
+		make(s) {
+			const st = w('we stretch them'), gl = w('we glue them together') - 0.1, bu = w('and in the end we') - 0.1, X = [-3.55, 0, 3.55], G = X.map((x) => { const g = new THREE.Group(); g.position.set(x, 0, 0); s.add(g); return g; });
+			const A = new Morph(G[0], 128, 72, { hue: 0.02 }, true), B = new Morph(G[1], 128, 64, { hue: 0.12, grid: [16, 16] }, true), ln = { width: 2.1, halo: 12, order: 5 }, ed = [line(G[1], () => {}, 'gold', ln, 160), line(G[1], () => {}, 'gold', ln, 160), line(G[1], () => {}, 'teal', ln, 160), line(G[1], () => {}, 'teal', ln, 160)];
+			const N = net(12, 7, R, r), FP = N.F.flatMap((f) => f.map((i) => N.P[i].clone())), FF = N.F.map((_, i) => [3 * i, 3 * i + 1, 3 * i + 2]), C = new Panels(FF, { op: 0.9, tint: 'blue', mix: 0.42, write: true, order: 2 }), W = new Wire(FP, FF.flatMap((f) => [[f[0], f[1]], [f[1], f[2]], [f[2], f[0]]] as [number, number][]), { width: 1.2, halo: 6, tint: 'blue', order: 3 }); G[2].add(C.m, W.mesh);
+			const cen = N.F.map((f) => V().add(N.P[f[0]]).add(N.P[f[1]]).add(N.P[f[2]]).multiplyScalar(1 / 3)), rand = (i: number, k: number) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5; return x - Math.floor(x); }, from = cen.map(() => V()), far = cen.map((_, i) => V(-1.35 + 2.95 * rand(i, 1), 4.6 * (rand(i, 2) - 0.5), 2.0 * (rand(i, 3) - 0.35))), back = new THREE.Quaternion(), ax = cen.map((_, i) => V(rand(i, 4) - 0.5, rand(i, 5) - 0.5, rand(i, 6) - 0.5).normalize()), Q = FP.map((p) => p.clone()), when = cen.map((c) => (Math.atan2(c.y, c.x) / TAU + 0.5) * 0.55);
+			s.on((t) => {
+				const end = 1 - seg(t, s.b - 0.7, s.b - 0.05); s.orbit(0, 0, 14, [0, 0, 0], [0, 0]);
+				/* pulled long, a waist, then round again and a little square */ const u = seg(t, st - 0.1, st + 1.5) - seg(t, st + 3.4, st + 5.4), z = seg(t, st + 3.6, st + 5.8), k = seg(t, s.a, s.a + 0.9) * end, p = lerp(2, 5, z);
+				A.put((a, b, o) => { const la = TAU * a, th = Math.PI * b, y = Math.sin(th) * Math.cos(la), q = Math.sin(th) * Math.sin(la), x = Math.cos(th), l = 1.1 / (Math.abs(x) ** p + Math.abs(y) ** p + Math.abs(q) ** p) ** (1 / p), ww = 1 - u * (0.24 + 0.34 * Math.exp(-((x / 0.42) ** 2))); return o.set(x * l * (1 + 0.38 * u), y * l * ww, q * l * ww); }, -1); A.fade(k); G[0].rotation.set(0.35 + 0.15 * Math.sin(0.5 * t), 0.30 * Math.sin(0.45 * t) + 0.25 * z, 0.5 * Math.sin(0.35 * t + 1)); /* it opens the scene in the middle, large, and makes room as it is stretched */ const rm = seg(t, st - 0.95, st + 0.75); G[0].position.x = lerp(0, X[0], rm); G[0].scale.setScalar(lerp(1.42, 1, rm)); G[0].rotation.y += 0.55 * (1 - rm) * Math.sin(1.1 * (t - s.a) - 0.6);
+				/* the square: rolled up, closed; bent round, closed */ const a = seg(t, gl + 0.1, gl + 1.6), b = seg(t, gl + 1.45, gl + 3.5), kb = seg(t, gl - 0.75, gl + 0.05) * end; B.put(glued(R, r, a, b), -1); B.fade(kb); G[1].rotation.set(lerp(-0.25, -0.62, b) + 0.07 * Math.sin(0.7 * t), lerp(-0.42, 0.16, b) + 0.10 * Math.sin(0.5 * t), 0); G[1].position.x = 0.42 * (1 - seg(t, gl + 2.5, gl + 4.1)); G[1].position.y = lerp(0, 0.75, b) + 0.05 * Math.sin(1.1 * t); const f = glued(R, r, a, b, 0.012); ed[0].lay((x, o) => f(x, 0, o)); ed[1].lay((x, o) => f(x, 1, o)); ed[2].lay((x, o) => f(0, x, o)); ed[3].lay((x, o) => f(1, x, o)); ed.forEach((e, i) => e.at(t, seg(t, gl - 0.6, gl + 0.3), (i < 2 ? 1 - 0.0 * a : 1) * end)); const dr = seg(t, gl - 0.6, gl + 0.3) > 0.003 && end > 0.003; ed.forEach((e, i) => (e.mesh.visible = dr && (i === 1 ? a < 0.999 : i === 3 ? b < 0.999 : true)));
+				/* the triangles, from a cloud that keeps to its own third of the picture */ G[2].rotation.set(-0.62 + 0.07 * Math.sin(0.7 * t + 1), 0.16 + 0.12 * Math.sin(0.5 * t + 2), 0.12 * t); back.setFromEuler(G[2].rotation).invert(); from.forEach((p, i) => p.copy(far[i]).applyQuaternion(back)); N.F.forEach((_, i) => { const m = seg(t, bu + when[i], bu + 1.45 + when[i]), q = 1 - m, an = 3.4 * q, sc = 0.35 + 0.65 * m; for (let j = 0; j < 3; j++) { const v = Q[3 * i + j].copy(FP[3 * i + j]).sub(cen[i]).multiplyScalar(sc).applyAxisAngle(ax[i], an); v.add(cen[i]).lerp(v.clone().sub(cen[i]).add(from[i]), q); } }); const kc = seg(t, bu - 0.1, bu + 1.1) * end; C.put(Q); C.u.uTime.value = t; C.fade(kc); W.set(Q); W.at(t, kc); G[2].position.y = 0.05 * Math.sin(1.1 * t + 2);
+				void chain; void pebble; void by; void clamp;
+			});
+		}
+	},
+	// four corners, six edges, four triangles: written down, and something one can calculate with
+	list: {
+		a: w('because once a shape') - 0.4, b: su("and that's where the two") - 0.35,
+		make(s) {
+			const yo = w('you can write it down') - 0.1, li = w('and a list is something'), ca = w('you can calculate with'), Z = 1.95, P = [V(0, Z * 1.02, 0), V(Z * 0.98, -Z * 0.5, Z * 0.42), V(-Z * 0.98, -Z * 0.5, Z * 0.42), V(0, -Z * 0.5, -Z * 1.0)], N = ['a', 'b', 'c', 'd'], F = [[0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 3]], E: [number, number][] = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]], G = s.add(new THREE.Group()); G.position.set(-2.55, 0.12, 0);
+			const C = ['gold', 'teal', 'violet', 'rose'] as const, CO = [GO, TE, VI, RO], tp = F.map((_, i) => new Panels([[0, 1, 2]], { op: 0.75, write: false, order: 2 + 0.1 * i, tint: C[i], mix: 0.55 })), te = new Wire(P, E, { width: 1.9, halo: 11, tint: 'ivory' as any, order: 4 }), b = P.map((p) => { const q = pebble(p, 'ivory' as any, 0.075, 6); G.add(q); return q; }); tp.forEach((q) => G.add(q.m)); G.add(te.mesh);
+			const lab = N.map((n) => s.tex(n, { x: 0, y: 0, s: 66 })), T = F.map((_, i) => yo + 0.15 + 0.5 * i), L = F.map((f, i) => s.tex(`\\textcolor{${CO[i]}}{${f.map((j) => N[j]).join('')}}`, { x: 1190 + 170 * i, y: 340, s: 92, in: [T[i], 0.5] }));
+			const e = s.tex('ab\\quad ac\\quad ad\\quad bc\\quad bd\\quad cd', { x: 1445, y: 480, s: 64, in: [li - 0.1, 0.7] }), c = s.tex('a\\quad b\\quad c\\quad d', { x: 1445, y: 590, s: 64, in: [li + 0.55, 0.7] }), sum = s.tex(`\\p{a}{4}\\p{b}{{}-6}\\p{c}{{}+4}\\p{d}{{}=\\textcolor{${GO}}{2}}`, { x: 1445, y: 790, s: 110, parts: { a: [ca - 0.35, 0.5], b: [ca + 0.2, 0.5], c: [ca + 0.75, 0.5], d: [ca + 1.5, 0.6] } }), v = V(), O = V();
+			s.on((t) => {
+				const end = 1 - seg(t, s.b - 0.7, s.b - 0.05), k = seg(t, s.a, s.a + 0.9) * end; s.orbit(0, 0, 14, [0, 0, 0], [0, 0]); G.rotation.set(0.24 + 0.05 * Math.sin(0.6 * t), 1.28 + 0.24 * Math.sin(0.55 * (t - s.a) - 0.6), 0); G.updateMatrixWorld(true);
+				F.forEach((f, i) => { const hit = seg(t, T[i] - 0.25, T[i] + 0.2) * (1 - seg(t, T[i] + 0.55, T[i] + 1.2)), n = V().add(P[f[0]]).add(P[f[1]]).add(P[f[2]]).multiplyScalar(1 / 3); tp[i].put(f.map((j) => P[j].clone().addScaledVector(n, 0.16 * hit))); tp[i].u.uTime.value = t; tp[i].u.op.value = 0.55 + 0.45 * hit; tp[i].fade(k); });
+				te.at(t, k); b.forEach((q) => q.fade(k)); G.localToWorld(O.set(0, 0, 0)); const o = s.px(O).slice(); lab.forEach((l, i) => { const q = s.px(G.localToWorld(v.copy(P[i]))), dx = q[0] - o[0], dy = q[1] - o[1], d = Math.hypot(dx, dy) || 1; l.q.x = q[0] + (dx / d) * 44 * Math.min(1, d / 60); l.q.y = q[1] + (dy / d) * 44; l.o = k; }); [...L, e, c, sum].forEach((q) => (q.o = end)); void lerp;
+			});
+		}
+	}
+};

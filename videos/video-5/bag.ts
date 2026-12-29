@@ -35,7 +35,7 @@ export class Bag {
 		this.socket = line(this.g, (x, o) => o.set(P.rin.x + 0.30 * Math.cos(x * TAU), P.rin.y - 0.08, P.rin.z + 0.30 * Math.sin(x * TAU)), 'teal', { width: 1.5, halo: 12, waves: 2, order: 2 }, 160);
 	}
 	/** k: there; open: how far the lid is open, 0 to 1; groove and socket: how much the empty places glow */
-	at(t: number, k: number, open = 1, groove = 0, socket = 0) { this.u.k.value = k; this.u.uTime.value = t; this.g.visible = k > 0.003; /* closed, the lid lies face down on the case; open, it leans back behind it */ this.lid.rotation.x = -THREE.MathUtils.degToRad(106 * open); for (const e of this.edge) e.at(t, 1, 0.85 * k); this.groove.at(t, 1, groove * k); this.socket.at(t, 1, socket * k); }
+	at(t: number, k: number, open = 1, groove = 0, socket = 0) { this.u.k.value = k; this.u.uTime.value = t; this.g.visible = k > 0.003; /* closed, the lid lies face down on the case; open, it leans back behind it */ this.lid.rotation.x = -THREE.MathUtils.degToRad(106 * open); for (const e of this.edge) { e.u.ah.value = 0.11 * clamp(open * 3); e.at(t, 1, 0.85 * k); } this.groove.at(t, 1, groove * k); this.socket.at(t, 1, socket * k); }
 	/** a light that an item throws on the lining */
 	light(i: number, p: THREE.Vector3, c: string, k: number) { const q = this.g.localToWorld(p.clone()); this.L[i].set(q.x, q.y, q.z, k); const z = color(c as any).convertLinearToSRGB(); this.C[i].set(z.r, z.g, z.b); }
 }

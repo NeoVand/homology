@@ -1,0 +1,3 @@
+import { block, V, THREE } from '../v5/kit5'; import { Bag } from '../v5/bag';
+export const packed = (B: Bag, s: any, o: { ins: number[]; out?: number; size?: number }) => { const P = Bag.P, D = [['num', 'gold', '-2', 'var(--ink)'], ['let', 'teal', 'x', 'var(--ink)'], ['pri', 'rose', '7', 'var(--ink)'], ['adr', 'violet', '(3,\\,2)', 'var(--ink)']] as const; return D.map(([k, c, x, col], i) => { const g = block(0.60, 0.60, 0.18, { tint: c, mix: 0.62, r: 0.06, edge: 0.11, order: 3, glow: 1.15 }); B.g.add(g); return { g, c, home: (P as any)[k] as THREE.Vector3, t: o.ins[i], lab: s.tex(x, { x: 0, y: 0, s: (i === 3 ? 44 : 60) * (o.size ?? 1), c: col, in: [o.ins[i] + 0.15, 0.6], ...(o.out ? { out: [o.out, 0.5] } : {}) }) }; }); };
+void V;
