@@ -10,15 +10,18 @@
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
+	import Term from '$lib/components/prose/Term.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
 	import Cite from '$lib/components/prose/Cite.svelte';
 	import History from '$lib/components/prose/History.svelte';
 	import PythagorasProof from '$lib/figures/prelude/distance/PythagorasProof.svelte';
 	import TaxiBird from '$lib/figures/prelude/distance/TaxiBird.svelte';
+	import ThreeRulers from '$lib/figures/prelude/distance/ThreeRulers.svelte';
 	import TwoAddresses from '$lib/figures/prelude/distance/TwoAddresses.svelte';
 	import BoxDiagonal from '$lib/figures/prelude/distance/BoxDiagonal.svelte';
 	import TwelveKnots from '$lib/figures/prelude/distance/TwelveKnots.svelte';
 	import TwoPictures from '$lib/figures/prelude/distance/TwoPictures.svelte';
+	import ShadowOfACloud from '$lib/figures/prelude/distance/ShadowOfACloud.svelte';
 	import HiddenRing from '$lib/figures/prelude/distance/HiddenRing.svelte';
 
 	const reading = [
@@ -61,7 +64,7 @@
 
 <Ahead>
 	<p>
-		In <Ref to="topology/spaces" /> we shall ask what a rule has to do to deserve the name “<strong>distance</strong>”, and how much of it one can throw away and still speak of a shape. And
+		In <Ref to="topology/spaces" /> we take up the three rules that every <strong>distance</strong> has to keep, and ask how much of a distance one can throw away and still speak of a shape. And
 		in <Ref to="homology/persistence" /> clouds of points are the whole subject; the last section of this chapter is a first look at it.
 	</p>
 </Ahead>
@@ -169,17 +172,17 @@
 	and in the end nobody can tell the two apart. So should its seven blocks not slowly turn into five?
 </p>
 
-<Figure title="How far is it for a bird?" hint="Drag the corner · let them go · then make more and more steps" num="0.5.2">
+<Figure title="How far is it for a bird?" hint="Drag the corner · let them go · then lay out the stairs" num="0.5.2">
 	<TaxiBird />
 	{#snippet caption()}
-		Both are equally fast, and the bird is there first. Below the second button the taxi takes a flight of stairs, and with every push of the slider there are twice as many steps. Come closer and
-		look at one of them.
+		Both are equally fast, and the bird is there first. Below the second button the taxi takes a flight of stairs, and with every push of the slider there are twice as many steps. Lay their pieces side by
+		side, and then come closer and look at a single step.
 	{/snippet}
 </Figure>
 
 <p>
-	Add up what the taxi drives. All the pieces that go across are four blocks together, however short they are, because in the end the taxi has to get four blocks over. All the pieces that go up are
-	three. You can cut them as small as you like, and their sum does not change: it is seven, every time.
+	Add up what the taxi drives. Take all the pieces that go across and let them drop to the ground (the figure has a button for it). Side by side they are four blocks long, however short each of them is, because in
+	the end the taxi has to get four blocks over. And all the pieces that go up make three. You can cut them as small as you like, and their sum does not change. It is seven, every time.
 </p>
 
 <p>
@@ -189,8 +192,45 @@
 </p>
 
 <p>
-	So <em>close</em> is not the same as <em>equally long</em>. “Close” asks where you are. “Length” asks which way you are going, and the taxi never once goes the way of the bird. This is worth
+	And that is why seven never turns into five. The taxi knows only two directions, across and up. It may switch between them as often as it likes, but four blocks across still have to be driven across, and three blocks up
+	still have to be driven up. Being close to the line of the bird is no help. To be as short as the bird’s way, the taxi would have to go the way the bird goes, and it never does, not for a single moment.
+</p>
+
+<p>
+	So <em>close</em> is not the same as <em>equally long</em>. “Close” asks where you are, “long” asks which way you are going. This is worth
 	remembering in a subject where things are bent and stretched all the time: a curve can stay as close to another as you please and still be much longer.
+</p>
+
+<h3 id="rulers">Seven, five or four?</h3>
+
+<p>
+	So what is the right answer now, seven or five? Both of them. They are two ways to measure. What the bird measures is called the <strong>Euclidean distance</strong>, after Euclid. What the taxi measures
+	is called the <strong>Manhattan distance</strong>, because in Manhattan the streets cross at right angles and nobody drives through the houses. For this one you need no squares and no root. It is simply
+	\(4+3\).
+</p>
+
+<p>
+	And there are more. Put a king on a chessboard, and send him four squares across and three squares up. He may step onto any square that touches his own, even at a corner. So he takes three steps at a slant
+	and one more straight on, and after four steps he is there. Between the same two places it is seven for the taxi, five for the bird, and four for the king.
+</p>
+
+<Figure title="Three ways to measure" hint="Choose who goes · drag the goal · then let them all go" num="0.5.3">
+	<ThreeRulers />
+	{#snippet caption()}
+		The coloured line runs through everything that is just as far from the middle as the goal. Choose somebody else, and the two places stay the same, but the number and the line do not. Press play, and
+		they all set out together in every direction, and you see how the line comes about.
+	{/snippet}
+</Figure>
+
+<p>
+	Let them all go equally far, in every direction. The birds end up on a circle, the taxis on a square that stands on its corner, and the kings on a square that lies flat. So if a circle is simply everything that
+	is equally far away from one point, then in Manhattan circles have corners.
+</p>
+
+<p id="three-rules">
+	But not everything can call itself a distance. It has to keep three rules. Between two different points it is never zero. It is the same there and back. And a detour by way of a third point is never shorter. The
+	taxi, the bird and the king keep all three. A town full of one-way streets does not: there it may be one block to the baker and three blocks back, and that is not a distance, that is traffic. Whatever
+	keeps the three rules is called a <Term t="metric">metric</Term>. We come back to this in <Ref to="topology/spaces" hash="distance" />, when we start to build spaces. Until then we stay with the bird.
 </p>
 
 <!-- ─────────────────────────────────────────────────────────────────── -->
@@ -209,7 +249,7 @@
 	are the same, and the way back is as long as the way there.
 </p>
 
-<Figure title="Two addresses" hint="Drag the points · then hold one end and go round" num="0.5.3">
+<Figure title="Two addresses" hint="Drag the points · then hold one end and go round" num="0.5.4">
 	<TwoAddresses />
 	{#snippet caption()}
 		All we know of the two points are their addresses. Subtract, square both differences, add them up, and take the root. And everybody who is two away
@@ -218,9 +258,9 @@
 </Figure>
 
 <p>
-	Turn the question round. Who is two away from the origin? The distance of \((x,y)\) from the origin is \(\sqrt{x^2+y^2}\), so \(x^2+y^2 = 4\) says “I am at distance \(2\) from the
-	origin”. This was a riddle in <Ref to="prelude/addresses" hash="equations-as-shapes" />, and now it is solved. The equation draws a circle, because a circle is nothing but everybody at the same distance from
-	one point.
+	Turn the question round, as we did for the birds. Who is two away from the origin? The distance of \((x,y)\) from the origin is \(\sqrt{x^2+y^2}\), so \(x^2+y^2 = 4\) says “I am at distance \(2\) from the
+	origin”. This was a riddle in <Ref to="prelude/addresses" hash="equations-as-shapes" />, and now it is solved. The equation draws a circle, because it only
+	says how far everybody is from one point, in the way the bird measures.
 </p>
 
 <h3 id="space">A needle in the post</h3>
@@ -232,7 +272,7 @@
 	tip.
 </p>
 
-<Figure title="Pythagoras twice" hint="Drag to look round · move the point · put the needle into the box" num="0.5.4">
+<Figure title="Pythagoras twice" hint="Drag to look round · move the point · put the needle into the box" num="0.5.5">
 	<BoxDiagonal />
 	{#snippet caption()}
 		First along the floor: \(\sqrt{x^2+y^2}\). This way and the height \(z\) meet at a right angle, so the theorem works once more: \(\sqrt{x^2+y^2+z^2}\). And nothing stops us from putting more
@@ -253,7 +293,7 @@
 	a rope with \(3+4+5\) equal parts gives a right angle.
 </p>
 
-<Figure title="A rope with twelve knots" hint="Pull the rope tight · lean on the rods" num="0.5.5">
+<Figure title="A rope with twelve knots" hint="Pull the rope tight · lean on the rods" num="0.5.6">
 	<TwelveKnots />
 	{#snippet caption()}
 		Three pegs hold a rope of twelve equal parts, with \(3\), \(4\) and \(5\) of them on the sides. Pulled tight, it has a right angle. Four rods with
@@ -294,8 +334,8 @@
 
 <p>
 	What about addresses with four numbers, or with \(n\)? There nobody can go and measure. So we turn it round. We keep the recipe and say that this is what distance <em>means</em> there: the square
-	root of the sum of the squares of all the differences. It still behaves the way a distance should. It is the same there and back, it is zero only from a point to itself, and a detour by way of a
-	third point is never shorter. We can speak of a sphere in four-dimensional space without having to see it.
+	root of the sum of the squares of all the differences. And it still keeps our three rules. Between two different points it is never zero, it is the same there and back, and a detour by way of a
+	third point is never shorter. So we can speak of a sphere in four-dimensional space without having to see it.
 </p>
 
 <p id="pictures">
@@ -304,7 +344,7 @@
 	large. Square all \(784\) differences, add them up, take the root.
 </p>
 
-<Figure title="How different are two pictures?" hint="Press play · change the number of tiles · choose somebody else" num="0.5.6">
+<Figure title="How different are two pictures?" hint="Press play · change the number of tiles · choose somebody else" num="0.5.7">
 	<TwoPictures />
 	{#snippet caption()}
 		In the third picture every difference is the side of a small square. All the small squares together are as large as the single large one, and its side, measured in tiles, is the difference between the
@@ -315,6 +355,33 @@
 <p>
 	The difference between Descartes and Leibniz is \(5.00\). On its own this number does not say much, but it can be compared with others. Of 72 portraits, the one closest to Descartes is that of
 	Leibniz. (It is the hair.)
+</p>
+
+<h3 id="shadow">What a shadow leaves out</h3>
+
+<p>
+	So every portrait is a single point, in a space with \(784\) directions. Can we not simply go there and have a look? All that we ever get to see is a shadow. Hold a cloud of points into the light, and it
+	throws a flat picture on the floor, and every flat picture of such a cloud is made like that. What does it get wrong?
+</p>
+
+<p>
+	Take a rod that is five long and hold it upright, with the light coming from straight above. Its shadow is only a dot. The two ends seem to lie on the same spot, although one of them is five higher than the
+	other. The height has got lost, and the height was one of the squares under the root: of \(\sqrt{0^2+5^2} = 5\) the shadow keeps only the \(0\). That is what every shadow does. It leaves some of the squares out. So in
+	a shadow two points can look closer than they are, but never further apart.
+</p>
+
+<Figure title="What a shadow leaves out" hint="Tip the rod · then turn the cloud, or tap another face" num="0.5.8">
+	<ShadowOfACloud />
+	{#snippet caption()}
+		Under the root stand two squares: one for what the shadow shows, and one for what it leaves out. Together they always make the real distance. In the second picture every face is one of \(72\) points, and
+		the line joins Descartes with somebody of your choice.
+	{/snippet}
+</Figure>
+
+<p>
+	With the portraits it is the same, only that a flat picture has room for two directions, and the other \(782\) are left out. Turn the cloud, and the faces drift past each other, and some of them seem to touch. But the
+	distance between Descartes and Leibniz stays \(5.00\), whichever way you turn it. (The directions of a turned cloud are no longer the single tiles. But they are still at right angles to each other, and that is all
+	Pythagoras asks for.) This is why we calculate, and do not only look.
 </p>
 
 <h3 id="scales">How closely should one look?</h3>
@@ -345,7 +412,7 @@
 	out: do not choose. Let \(d\) grow from zero, and write down for every ring when it opens and when it closes.
 </p>
 
-<Figure title="A ring that nobody has drawn" hint="Press play, or drag across the strip below the picture" num="0.5.7">
+<Figure title="A ring that nobody has drawn" hint="Press play, or drag across the strip below the picture" num="0.5.9">
 	<HiddenRing />
 	{#snippet caption()}
 		Two points are joined as soon as the disks around them touch, that is, when they are \(d\) apart. A ring is a closed way through the net that is not filled with triangles. The strip has a bar for each
@@ -402,18 +469,31 @@
 	{/snippet}
 </Exercise>
 
-<Exercise level={2} title="If everybody took a taxi">
+<Exercise level={2} title="Five away">
 	<p>
-		In a town where nobody can fly, the distance between two points is the number of blocks by taxi: \(|x_2-x_1|+|y_2-y_1|\). (a) Which points are two away from the origin? Draw them all, not only the corners of the streets. (b) Is
-		a detour by way of a third point ever shorter?
+		Stand in the middle of the town of Figure 0.5.3, at \((0,0)\). The corners of the streets are the points \((x,y)\) where both numbers are whole. How many of these corners are exactly five away (a) for a taxi, (b) for
+		a bird, (c) for a king, who steps from corner to corner as he does from square to square?
 	</p>
 	{#snippet hint()}
-		<p>For (a), begin with the points where \(x\) and \(y\) are not negative. There the rule is \(x+y = 2\).</p>
+		<p>For the bird you are looking for whole numbers with \(x^2+y^2 = 25\). You know one such pair.</p>
 	{/snippet}
 	{#snippet solution()}
 		<p>
-			(a) \(x+y = 2\) is a straight line, from \((2,0)\) to \((0,2)\). In the other three quarters it is the same with other signs. Together they are a square that stands on one corner: the “circle” of a taxi. (b) No. Across, a detour has to
-			make up the whole difference at least, and up as well. We meet this distance again in <Ref to="topology/spaces" />.
+			(a) \(|x|+|y| = 5\). In every quarter these corners stand in a slanted row, from one axis to the next, and altogether there are \(20\). (b) The points \((\pm5,0)\) and \((0,\pm5)\), and then \((\pm4,\pm3)\) and
+			\((\pm3,\pm4)\): \(4+8 = 12\). (c) The larger of \(|x|\) and \(|y|\) is \(5\). That is the rim of a square with \(11\) corners on each side, \(11^2-9^2 = 40\).
+		</p>
+	{/snippet}
+</Exercise>
+
+<Exercise level={2} title="Is that a distance?">
+	<p>
+		Each of these breaks one of <Ref to="prelude/distance" hash="three-rules">the three rules</Ref>. Which one? (a) Between two points of the plane, count only how far it is across, and forget the way up. (b) How long it takes to cycle from a
+		village in the valley to a village on the mountain. (c) On the number line, the square of the difference, so that it is \(9\) from \(1\) to \(4\).
+	</p>
+	{#snippet solution()}
+		<p>
+			(a) The first. From \((2,0)\) to \((2,5)\) it would be zero, and yet these are two different points. (This is a shadow of the plane on the level axis.) (b) The second: going down is faster. (c) The third. From \(0\) to
+			\(2\) it is \(4\), but by way of \(1\) it is only \(1+1 = 2\), so the detour would be shorter.
 		</p>
 	{/snippet}
 </Exercise>
@@ -454,7 +534,10 @@
 			Pythagoras: at a right angle, \(a^2+b^2 = c^2\). Four triangles in a frame prove it for every triangle at once. The square root leads from a square back to its side.
 		</li>
 		<li>
-			A line that turns more and more often can come as close to a straight one as you like and stay longer. “Close” asks where you are, “length” which way you are going.
+			A line that turns more and more often can come as close to a straight one as you like and stay longer. “Close” asks where you are, “long” which way you are going.
+		</li>
+		<li>
+			Taxi, bird and king measure in different ways, and each is right. A distance has to keep three rules: between different points it is never zero, it is the same there and back, and a detour is never shorter.
 		</li>
 		<li>
 			Distance: subtract the addresses, square, add up, take the root. A circle is everybody at the same distance from one point, and a sphere is the same in space.
@@ -464,6 +547,9 @@
 		</li>
 		<li>
 			The recipe works for as many numbers as you like, even for two pictures. If you do not know how closely to look, go through all scales and watch what stays. That is how distances alone show the shape of a cloud.
+		</li>
+		<li>
+			A flat picture of a cloud is a shadow, and a shadow leaves squares out. Two points can look closer in it than they are, but never further apart.
 		</li>
 	</ul>
 </Recap>

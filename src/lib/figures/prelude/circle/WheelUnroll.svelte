@@ -230,7 +230,7 @@
 			]}
 		/>
 	{:else}
-		<Slider bind:value={() => glass.current, (v) => glass.set(v, { duration: 0 })} min={1} max={3} step={0.01} label={t('How strong the glass is', 'ذره‌بین چند برابر می‌کند')} format={(v) => t(`${v.toFixed(1)} times`, `${num(v.toFixed(1))} برابر`)} />
+		<Slider bind:value={() => glass.current, (v) => glass.set(v, { duration: 0 })} min={1} max={3} step={0.01} label={t('How strong the glass is', 'ذره‌بین چند برابر می‌کند')} format={(v) => t(`${v.toFixed(1)} times`, `${num(v.toFixed(1)).replace('.', t('.', '٫'))} برابر`)} />
 	{/if}
 </Controls>
 

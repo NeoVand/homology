@@ -1,6 +1,7 @@
 <script lang="ts">
 	// How far is it for a bird? (from the fifth film) A town of straight streets: the taxi has to follow them, the bird flies straight over the
 	// roofs. Then the taxi's way with twice as many corners, again and again: it comes to look exactly like the straight line and is as long as ever.
+	// The reason can be seen: all the pieces that go across drop to the ground and make four, and all the pieces that go up make three.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -12,12 +13,12 @@
 	import { Beam, Bird, City, Taxi, pane } from '$lib/three/city';
 	import { V } from '$lib/three/glassware';
 	import { disposeTree } from '$lib/three/materials';
-	import { Follow, TAU, clamp, lerp, seg } from '$lib/three/motion';
+	import { Clock, Follow, TAU, clamp, ease, lerp, seg } from '$lib/three/motion';
 	import { Stair } from '$lib/three/stairs';
 	import { Tag } from '$lib/three/tags';
 	import { Thread, straight } from '$lib/three/thread';
 	import { Touch, change, fit, onPlane, turnable } from '$lib/three/touch';
-	import { chain } from '$lib/three/wire';
+	import { Wire, chain } from '$lib/three/wire';
 	import { num, t } from '$lib/i18n';
 	import { texNum } from '$lib/figures/prelude/toolkit/toolkit';
 
@@ -46,12 +47,15 @@
 	let doubled = $state(0);
 	let close = $state(0);
 	const steps = $derived(2 ** doubled);
+	/** the pieces of the way have been laid side by side */
+	let laid = $state(false);
 
 	let api = $state.raw<{ wake(): void; renew(): void } | null>(null);
 	$effect(() => {
 		void gone;
 		void doubled;
 		void close;
+		void laid;
 		api?.wake();
 	});
 	function look(v: View) {
@@ -258,11 +262,48 @@
 				new Tag(ctx, num(5), { size, color: 'var(--violet)', plate: true })
 			];
 			const [level, zoom] = [new Follow(doubled, 4.5), new Follow(close, 4.5)];
+			// the pieces of the way, up to 64 across and 64 up, that drop to the ground or move to the side and lie there one next to the other
+			const MOST = 64;
+			const FALL = 2.6;
+			const drop = new Clock(laid ? FALL : 0);
+			const ends = Array.from({ length: 4 * MOST }, () => V());
+			const pieces = new Wire(ends, Array.from({ length: 2 * MOST }, (_, i): [number, number] => [2 * i, 2 * i + 1]), {
+				width: 1.7,
+				halo: 11,
+				tone: Array.from({ length: 2 * MOST }, (_, i) => (i < MOST ? 'gold' : 'teal')),
+				order: 5,
+				onGlass: true
+			});
+			G.add(pieces.mesh);
+			const lay = (z: number) => {
+				const n = Math.min(steps, MOST);
+				for (let i = 0; i < 2 * MOST; i++) {
+					const [flat, j] = [i < MOST, i % MOST];
+					const on = j < n;
+					pieces.k[i] = on ? 1 : 0;
+					if (!on) continue;
+					// the ones across set out first
+					const t0 = (flat ? 0 : 0.75) + (0.75 * j) / Math.max(1, n);
+					const e = ease((drop.t - t0) / 1.05);
+					const [x, y] = [-2 + (4 * j) / n, -1.5 + (3 * j) / n];
+					const [a, b] = [ends[2 * i], ends[2 * i + 1]];
+					if (flat) {
+						const h = lerp(y * z, -1.5 * z - 0.34, e);
+						a.set(x * z, h, 0);
+						b.set((x + 4 / n) * z, h, 0);
+					} else {
+						const w = lerp((x + 4 / n) * z, 2 * z + 0.34, e);
+						a.set(w, y * z, 0);
+						b.set(w, (y + 3 / n) * z, 0);
+					}
+				}
+				pieces.set(ends);
+			};
 			let time = 0;
 			return {
 				step(dt) {
 					if (!reducedMotion) time += dt;
-					return [level.step(doubled, dt, reducedMotion), zoom.step(close, dt, reducedMotion)].some(Boolean);
+					return [level.step(doubled, dt, reducedMotion), zoom.step(close, dt, reducedMotion), drop.step(laid ? FALL : 0, laid ? dt : 2 * dt, reducedMotion)].some(Boolean);
 				},
 				pose() {
 					const z = 2 ** zoom.x;
@@ -277,10 +318,15 @@
 					});
 					// arrows on the pieces, once they are long enough to carry them
 					const piece = (3 * z) / 2 ** level.x;
-					S.at(time, level.x, z, { ar: seg(piece, 0.42, 0.6), vk: 1, vg: 1, va: 1, pr: 1 });
+					// (once they lie there, the picture of the stairs draws them, with a mark wherever two of them meet)
+					const there = drop.t >= FALL;
+					S.at(time, level.x, z, { ar: seg(piece, 0.42, 0.6), vk: 1, vg: 1, va: 1, pr: there ? 1 : 0 });
+					const falling = drop.t > 0 && !there;
+					if (falling) lay(z);
+					pieces.fade(falling ? 1 : 0);
 					const k = 1 - seg(z, 1, 1.3);
-					n4.pin(V(0, -1.5 * z - 0.34)).show(k, 0, narrow ? 20 : 26);
-					n3.pin(V(2 * z + 0.34, 0)).show(k, narrow ? 18 : 24, 0);
+					n4.pin(V(0, -1.5 * z - 0.34)).show(k * seg(drop.t, 1.5, 1.9), 0, narrow ? 20 : 26);
+					n3.pin(V(2 * z + 0.34, 0)).show(k * seg(drop.t, 2.2, FALL), narrow ? 18 : 24, 0);
 					n5.pin(V()).show(k, -20, -24);
 				},
 				dispose() {
@@ -322,6 +368,10 @@
 	});
 	const sub = $derived.by(() => {
 		if (view === 'stairs') {
+			if (laid && !close)
+				return doubled
+					? t('However short the pieces are, side by side those across make 4 and those up make 3.', 'تکه‌ها هر قدر هم کوتاه باشند، آن‌هایی که به راست می‌روند روی هم ۴ تا می‌شوند و آن‌هایی که بالا می‌روند ۳ تا.')
+					: t('Four across and three up. Now cut them into more and more steps.', 'چهار تا به راست و سه تا به بالا. حالا پله‌ها را بیشتر و بیشتر کنید.');
 			if (doubled - close >= 6)
 				return t('Now it looks exactly like the straight way. It is still 7 long, and the straight way is 5.', 'حالا درست مثلِ راهِ راست به نظر می‌رسد. اما هنوز ۷ است و راهِ راست ۵ است.');
 			if (close && doubled) return t('However close you come, every step is the same triangle: 4 to 3 to 5.', 'هر قدر هم نزدیک شوید، هر پله همان مثلث است: نسبتِ ۴ به ۳ به ۵.');
@@ -381,6 +431,9 @@
 		<Button onclick={another} icon={ShuffleIcon}>{t('Another way', 'یک راهِ دیگر')}</Button>
 	{:else}
 		<Slider bind:value={doubled} min={0} max={12} step={1} label={t('Steps', 'پله‌ها')} format={() => num(steps)} />
+		<Button onclick={() => (laid = !laid)} variant={laid ? 'ghost' : 'gold'}>
+			{laid ? t('Back into the stairs', 'برگردند سرِ جایشان') : t('Lay the pieces side by side', 'تکه‌ها را کنارِ هم بگذارید')}
+		</Button>
 		<Slider bind:value={close} min={0} max={12} step={1} label={t('Come closer', 'نزدیک‌تر')} format={(v) => `×${num(2 ** v)}`} />
 	{/if}
 </Controls>
@@ -403,7 +456,7 @@
 	}
 	@container (max-width: 480px) {
 		.sub {
-			min-height: 3.2em;
+			min-height: 4.9em;
 		}
 	}
 </style>

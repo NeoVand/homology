@@ -1,4 +1,4 @@
-"""Who looks like whom, at ten scales (figure 0.5.5, in the chapter on distance), from the fifth film.
+"""Who looks like whom, at ten scales (figure 0.5.7, in the chapter on distance), from the fifth film.
 
 Each of the 72 portraits that the film had is cut into 1 x 1, 2 x 2, 4 x 4 … 448 x 448 tiles. At each of these scales, everybody has somebody
 who is closest: the one with the smallest distance, which is the root of the sum of the squares of all differences.

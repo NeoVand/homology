@@ -150,30 +150,30 @@
 <h2 id="distance">Measuring distance: metric spaces</h2>
 
 <p>
-	How far is it from \(A\) to \(B\)? In <Ref to="prelude/distance" hash="taxi" /> we had two answers for one and the same trip. The bird flies straight over the roofs, and the taxi has to go
-	along the streets, east–west and north–south. There we were on the side of the bird. But both answers are reasonable ways to measure distance, so let us write them both down.
+	How far is it from \(A\) to \(B\)? In <Ref to="prelude/distance" hash="rulers" /> we had three answers for one and the same trip: seven by taxi, five for a bird, and four for the king on a chessboard. All three
+	were right, and then we stayed with the bird. Now we take the others along as well, and to begin with we write down what each of them does with two addresses.
 </p>
 <p>
 	A point of the plane is a pair of numbers \(x = (x_1, x_2)\), which say how far east it lies and how far north. The
-	<strong>straight-line distance</strong> between \(x\) and \(y = (y_1, y_2)\) comes from <Ref to="prelude/distance" hash="distance">Pythagoras’ theorem</Ref>. The step
+	<strong>straight-line distance</strong> of the bird, or Euclidean distance, between \(x\) and \(y = (y_1, y_2)\) comes from <Ref to="prelude/distance" hash="distance">Pythagoras’ theorem</Ref>. The step
 	east–west and the step north–south are the two short sides of a right triangle, and the straight line is the long side:
 </p>
 \[ d_2(x, y) = \sqrt{(x_1 - y_1)^2 + (x_2 - y_2)^2}. \]
 <p>
 	If \(y\) lies four blocks east and three blocks north of \(x\), this is \(\sqrt{16 + 9} = 5\) blocks. The <strong>taxicab
-	distance</strong> adds up how far you must go east–west and how far north–south, \(4 + 3 = 7\) blocks for the same trip:
+	distance</strong> (or Manhattan distance) adds up how far you must go east–west and how far north–south, \(4 + 3 = 7\) blocks for the same trip:
 </p>
 \[ d_1(x, y) = \abs{x_1 - y_1} + \abs{x_2 - y_2}. \]
 <p>
 	(Here \(\abs{t}\), read “the absolute value of \(t\)”, means \(t\) with its minus sign removed, if it has one: \(\abs{-3} = 3\)
-	and \(\abs{3} = 3\).) There is even a third, the <strong>max distance</strong> \(d_\infty(x, y) = \max(\abs{x_1 - y_1},
-	\abs{x_2 - y_2})\), which keeps only the larger of the two numbers. This is how many moves a king needs on a chessboard, since he
-	can go one square across and one square up in a single move: for our trip, \(4\). The little subscripts \(1, 2, \infty\) (“one”,
+	and \(\abs{3} = 3\).) The king’s is called the <strong>max distance</strong>, \(d_\infty(x, y) = \max(\abs{x_1 - y_1},
+	\abs{x_2 - y_2})\), and it keeps only the larger of the two numbers. He can go one square across and one square up in a single
+	move, and so the smaller number costs him nothing extra: for our trip he needs \(4\). The little subscripts \(1, 2, \infty\) (“one”,
 	“two”, “infinity”) are just names.
 </p>
 <p>
-	What do these three have in common? Mathematicians answer such a question by listing the properties that every sensible
-	distance should have, and then calling anything with those properties a distance. The list is short.
+	What do these three have in common? They keep <Ref to="prelude/distance" hash="three-rules">three rules</Ref>, which we have already put into words. Mathematicians turn this round: whatever keeps
+	the three rules is a distance, wherever it comes from. So here they are once more, as a definition.
 </p>
 
 <Definition title="Metric space" id="def-metric">

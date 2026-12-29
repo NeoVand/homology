@@ -19,9 +19,11 @@ export class Heads {
 	constructor(
 		public n: number,
 		loaded: () => void,
-		order = 5
+		order = 5,
+		/** another one whose sheet they are taken from: for a few that stand in front of something else */
+		private share?: Heads
 	) {
-		this.sheet = new THREE.TextureLoader().load(asset(`/cloud/${theme.day ? 'day' : 'night'}.webp`), () => {
+		this.sheet = share?.sheet ?? new THREE.TextureLoader().load(asset(`/cloud/${theme.day ? 'day' : 'night'}.webp`), () => {
 			this.ready = true;
 			loaded();
 		});
@@ -94,6 +96,6 @@ export class Heads {
 		this.at.needsUpdate = this.which.needsUpdate = true;
 	}
 	dispose() {
-		this.sheet.dispose();
+		if (!this.share) this.sheet.dispose();
 	}
 }
