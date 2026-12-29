@@ -43,13 +43,15 @@ The rest of the style (night, glass, thin threads of light, formulas set whole, 
     made of circles, the history of the word sine (these may come back in video 6 or later, where they serve something).
 - **Video 1.1, “How to use this course”**: short, calm and beautiful, right after the big picture. What comes first, what comes next,
   and why in that order. It ends where the packing begins.
-- **The book follows the same chains.** The old chapter 0.2 (14 400 words, 32 figures) is five short chapters now, each with one question:
+- **The book follows the same chains.** The old chapter 0.2 (about 11 900 words, 29 figures) is five chapters now, each with one question:
   - 0.2 Numbers and Letters (what does it take to make subtraction always possible, and what can one letter do?) · 0.3 What Comes Back (what day
     is it in 2^100 days?) · 0.4 An Address for Every Point (how do you say exactly where a point is?) · 0.5 How Far? (how far apart are two points if
     all you know is their addresses?) · 0.6 Once Around (where are you now, and how often have you been round?) · 0.7 How to Read Mathematics.
   - Every chapter begins where the last one stopped, and ends with the question that it cannot answer. 2.1 takes up the taxi, 2.3 the turns.
   - Old links go on working, in both languages: `src/lib/content/moved.ts` knows where every section of the old chapter is now.
   - The skin of a ball has its reason in 4.8, figure 4.8.8, “The peel of an orange”.
+  - Not reached: the five together are longer than the old one, about 17 900 words and 36 figures (2 300 to 4 300 words each). Openings,
+    exercises and summaries of their own, and the new parts of 0.5 and 0.6, make up most of it. 0.3 is the longest and the first to cut.
 - Every finished video feeds the book, and a video is embedded in its chapter once it is on YouTube.
 - Titles start with the number of the video. Thumbnails show one thing from the topic, never a knot unless it is about knots.
 
