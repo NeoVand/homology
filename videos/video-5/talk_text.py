@@ -157,7 +157,7 @@ T=[
 ('A',"So how far apart are two points? Subtract the coordinates, square the differences, add them up, and take the root."),
 ('M',"It works for a taxi, for a stick in a box, and for two portraits. And where it fails, the world is curved.",1.0),
 ('A',"Everything from today is in the book, for you to slide, and roll, and slice. The link is below."),
-('M',"Next time. A page of a novel takes about two minutes. A page of mathematics can take an hour. Why?"),
+('M',"Next time. A page of a novel takes about two minutes. A page of mathematics can take an hour. Why?",1.0),
 ('A',"We'll read one together. Bring a pencil."),
 ]),
 ]

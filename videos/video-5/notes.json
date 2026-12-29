@@ -1,7 +1,7 @@
 [
 [
-133.9,
-137.96,
+134.16,
+138.06,
 [
 "Elisha Loomis collected about 370 of them in one book."
 ],
@@ -10,8 +10,8 @@ null,
 1
 ],
 [
-140.68,
-147.72,
+140.84,
+147.52,
 [
 "Half the height, times the top plus the bottom.",
 "Here, both of those are $a+b$."
@@ -19,8 +19,8 @@ null,
 null
 ],
 [
-196.2,
-203.86,
+195.43,
+203.2,
 [
 "Closer and closer, and still the lengths do not agree."
 ],
@@ -28,32 +28,32 @@ null,
 1180
 ],
 [
-203.91,
-209.92,
+203.25,
+209.41,
 [
 "Both are honest distances. This one is called the taxicab metric."
 ],
 "Chapter 2.1"
 ],
 [
-227.36,
-237.06,
+227.75,
+237.39,
 [
 "YBC 7289, in the Babylonian Collection at Yale."
 ],
 null
 ],
 [
-257.97,
-263.7,
+260.02,
+265.66,
 [
 "$\\sqrt2$ never ends, and it is not a fraction."
 ],
 "Chapter 0.3"
 ],
 [
-317.47,
-326.58,
+320.94,
+330.08,
 [
 "A set in which every two points have a distance",
 "is called a metric space."
@@ -62,16 +62,16 @@ null
 1130
 ],
 [
-384.0,
-389.17,
+388.71,
+394.29,
 [
 "The space of all lists of $n$ numbers is called $\\mathbb{R}^n$."
 ],
 "Chapter 2.1"
 ],
 [
-439.52,
-449.26,
+444.07,
+454.03,
 [
 "To the middle of a corner ball, it is $\\sqrt n$.",
 "That ball takes $1$ of it, so $r=\\sqrt n-1$ is left."
@@ -79,16 +79,16 @@ null
 null
 ],
 [
-503.91,
-511.31,
+509.02,
+517.79,
 [
 "The shape of data."
 ],
 "Chapter 3.8"
 ],
 [
-511.36,
-518.17,
+517.84,
+525.04,
 [
 "R. J. Gardner and others, Toroidal topology of population activity",
 "in grid cells, Nature 602 (2022)."
@@ -96,16 +96,16 @@ null
 null
 ],
 [
-518.57,
-523.37,
+525.44,
+530.42,
 [
 "This cloud is computed from a model of such cells."
 ],
 null
 ],
 [
-608.22,
-613.12,
+616.29,
+620.8,
 [
 "Gauss found this in 1827 and called it a remarkable theorem."
 ],
@@ -113,8 +113,8 @@ null
 960
 ],
 [
-630.05,
-636.0,
+636.94,
+642.66,
 [
 "The theorem of Gauss and Bonnet."
 ],
@@ -122,40 +122,40 @@ null
 1140
 ],
 [
-657.06,
-665.5,
+661.54,
+671.18,
 [
 "A circle is a stretch of line with its two ends glued together."
 ],
 "Chapter 2.2"
 ],
 [
-742.17,
-752.61,
+751.62,
+763.0,
 [
 "Measured like this, an angle is in radians."
 ],
 null
 ],
 [
-832.0,
-837.02,
+840.8,
+846.4,
 [
 "On the Sphere and Cylinder, around 225 BC."
 ],
 null
 ],
 [
-858.53,
-862.84,
+868.86,
+873.76,
 [
 "A wall that can be unrolled has curvature zero. A ball never does."
 ],
 "Chapter 4.8"
 ],
 [
-877.4,
-883.36,
+889.78,
+895.29,
 [
 "He tells the story himself, in the Tusculan Disputations."
 ],
@@ -164,8 +164,8 @@ null,
 1
 ],
 [
-904.14,
-911.77,
+916.32,
+924.54,
 [
 "With radius $r$, the curvature is $1/r^2$, and the surface is $4\\pi r^2$.",
 "Together, it is always $4\\pi$."
@@ -173,56 +173,56 @@ null,
 "Chapter 4.8"
 ],
 [
-946.77,
-950.89,
+959.32,
+964.02,
 [
 "$\\cos^2T$ is short for $(\\cos T)^2$."
 ],
 null
 ],
 [
-967.23,
-972.64,
+979.18,
+984.56,
 [
 "$\\cos T=\\sin\\left(T+\\frac{\\pi}{2}\\right)$"
 ],
 null
 ],
 [
-985.72,
-992.16,
+996.65,
+1003.23,
 [
 "Written down without vowels, jiba and jaib look the same."
 ],
 null
 ],
 [
-1023.64,
-1028.61,
+1034.15,
+1039.97,
 [
 "A sum like this is called a Fourier series."
 ],
 null
 ],
 [
-1030.82,
-1037.32,
+1042.71,
+1049.19,
 [
 "The Hodge decomposition."
 ],
 "Chapter 4.4"
 ],
 [
-1073.1,
-1083.59,
+1083.67,
+1094.57,
 [
 "The winding number."
 ],
 "Chapter 2.3"
 ],
 [
-1086.4,
-1092.91,
+1097.25,
+1104.15,
 [
 "$\\pi_1(S^1)\\cong\\mathbb{Z}$ : up to stretching, the loops around a circle",
 "are the whole numbers."

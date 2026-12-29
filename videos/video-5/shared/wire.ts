@@ -1,7 +1,7 @@
 // lines that meet: polygons, boxes, solids, stairs, paths. Every pixel belongs to exactly one line, the one it is closest to, so a corner is
 // neither open nor twice as bright: it is the joint of the two strokes, exact at any size and from any side.
 import * as THREE from 'three';
-import { SPEC, LINE } from './thread';
+import { SPEC, LINE, OVER } from './thread';
 import { color, type PaletteName } from '$lib/three/materials';
 const NB = 4;
 export interface WireOpts { width?: number; halo?: number; /** one colour, or one for every line; without it the slow gradient of the film travels over the whole figure */ tint?: PaletteName | (PaletteName | null)[] | null; hue?: number; speed?: number; /** how fast the gradient changes from place to place */ flow?: number; waves?: number; order?: number; depth?: boolean; /** lifts the lines towards us, for lines that lie on a surface */ bias?: number; /** 0: the same width everywhere, 1: thinner the further away */ far?: number }
@@ -13,7 +13,7 @@ export class Wire {
 		this.k = new Float32Array(n).fill(1); this.p0 = new Float32Array(n); this.p1 = new Float32Array(n).fill(1); this.col = new Float32Array(4 * n); E.forEach((_, i) => { const c = Array.isArray(o.tint) ? o.tint[i] : o.tint; if (c) this.paint(i, c); });
 		this.u = { res: { value: new THREE.Vector2(1920, 1080) }, hw: { value: o.halo ?? 11 }, cw: { value: o.width ?? 1.4 }, t: { value: 0 }, a: { value: 1 }, hu: { value: o.hue ?? 0 }, sp: { value: o.speed ?? 0.16 }, fl: { value: o.flow ?? 0.13 }, wv: { value: o.waves ?? 0.22 }, bz: { value: o.bias ?? 0 }, fr: { value: o.far ?? 0 }, sk: { value: 0 }, px: { value: 1 } };
 		const nb = (q: string) => ['1', '2', '3', '4'].map((i) => q + i);
-		this.mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: this.u, transparent: true, depthWrite: false, depthTest: o.depth ?? true, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+		this.mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: this.u, transparent: true, depthWrite: false, depthTest: o.depth ?? true, side: THREE.DoubleSide, ...OVER,
 			vertexShader: `attribute vec3 iA,iB,${nb('a').join(',')},${nb('b').join(',')}; attribute vec4 iO,iC; attribute vec2 iS; uniform vec2 res; uniform float hw,bz,fr; flat varying vec4 sAB,n1,n2,n3,n4; flat varying vec4 O,C; flat varying vec2 Q; flat varying vec2 WW; flat varying float Z;
 			mat4 M; vec2 s(vec3 p){ vec4 q=M*vec4(p,1.); return (q.xy/max(q.w,1e-4)*.5+.5)*res; }
 			void main(){ M=projectionMatrix*modelViewMatrix; vec4 p=M*vec4(iA,1.),q=M*vec4(iB,1.); vec4 mid=modelMatrix*vec4(0.,0.,0.,1.); vec2 a=s(iA),b=s(iB); sAB=vec4(a,b); n1=vec4(s(a1),s(b1)); n2=vec4(s(a2),s(b2)); n3=vec4(s(a3),s(b3)); n4=vec4(s(a4),s(b4)); O=iO; C=iC; Q=iS; WW=vec2(p.w,q.w); float d0=distance(cameraPosition,mid.xyz); Z=1.;
@@ -26,7 +26,7 @@ export class Wire {
 			 /* who draws this pixel? the nearest line, and at a joint of equals the one that comes first. Along the seam, a hundredth of a pixel wide, the two share it, and their shares add up to one: no gap, no spark */
 			 float m=1.; if(O.x>-.5){ vec2 N[4]; N[0]=n1.xy;N[1]=n2.xy;N[2]=n3.xy;N[3]=n4.xy; for(int i=0;i<4;i++) if(distance(N[i],A)>1e-3){ float r=float(i)<O.x-.5?float(i):float(i)+1.; m+=exp(min(60.,(d-sd(S,A,N[i],z)+.012*(O.x-r))/.0015)); } }
 			 if(O.y>-.5){ vec2 N[4]; N[0]=n1.zw;N[1]=n2.zw;N[2]=n3.zw;N[3]=n4.zw; for(int i=0;i<4;i++) if(distance(N[i],B)>1e-3){ float r=float(i)<O.y-.5?float(i):float(i)+1.; m+=exp(min(60.,(d-sd(S,B,N[i],z)+.012*(O.y-r))/.0015)); } } if(m>400.) discard;
-			 float v=(h/WW.y)/((1.-h)/WW.x+h/WW.y), y=mix(Q.x,Q.y,v), aa=1./px, k=6.2831853, w=.5+.5*cos(k*(y*wv-t*sp)); w=w*w; vec3 c=mix(spec(hu+y*fl-t*.045),C.rgb,C.a); float I=.74+mix(.34,.2,C.a)*w; gl_FragColor=vec4(line(d,aa,cw,hw,c,w*mix(1.,.45,C.a),0.)*I*O.z*a/m,1.); }` }));
+			 float v=(h/WW.y)/((1.-h)/WW.x+h/WW.y), y=mix(Q.x,Q.y,v), aa=1./px, k=6.2831853, w=.5+.5*cos(k*(y*wv-t*sp)); w=w*w; vec3 c=mix(spec(hu+y*fl-t*.045),C.rgb,C.a); float I=.74+mix(.34,.2,C.a)*w; vec3 q=line(d,aa,cw,hw,c,w*mix(1.,.45,C.a),0.)*I*O.z*a/m; float s1=min(1.,O.z*a); gl_FragColor=vec4(q,Kc*s1*s1/m); }` }));
 		this.mesh.onBeforeRender = (r) => { this.u.px.value = r.getPixelRatio(); }; this.mesh.frustumCulled = false; this.mesh.renderOrder = o.order ?? 5; this.set();
 	}
 	paint(i: number, c: PaletteName | null) { const q = c ? color(c).convertLinearToSRGB() : { r: 0, g: 0, b: 0 }; this.col.set([q.r, q.g, q.b, c ? 1 : 0], 4 * i); return this; }
