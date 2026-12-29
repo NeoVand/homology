@@ -19,19 +19,19 @@ All of it is in the book. The files are in `video-1/`: the drawing code of the v
 | ☑ | Portrait | David Thouless | With the whole number hidden in a crystal, and the Nobel Prize of 2016. | 5.3, before figure 5.3.7 | `portraits/thouless.webp` |
 | ☑ | Figure | A true Penrose triangle that opens | Solid glass with three identical corners. As it turns, the gap your eye never saw comes into view. | 4.7, figure 4.7.10 | `tribar.ts, s_cohomology.ts` |
 | ☑ | Figure | The cube, counted | Corners, edges and faces of a clear glass cube light up one by one, and the sum writes itself. Then the same for the icosahedron. | 2.6, figure 2.6.1 | `s_euler.ts (count)` |
-| ☑ | Animation | The cube that becomes a sphere | Its faces are cut finer and finer, the sum keeps giving 2, and the cube swells into a sphere. | 2.6, after figure 2.6.5 | `s_euler.ts (cut)` |
-| ☑ | Animation | The torus, counted | The same cuts on a torus. Every line is finished and lies on the surface, and the sum gives 0. | 2.6, figure 2.6.6 | `s_euler.ts (toruscut)` |
-| ☑ | Animation | The stirred square of a game | Hundreds of points move, and the one that stays put is the balance Nash was after. | 3.5, new figure 3.5.9 | `s_maps.ts (brouwer, nash)` |
-| ☑ | Figure | The crystal with a current round its edge | The sheet, the whole number, and the bent surface that carries the same number. | 5.3, new figure 5.3.8, and 4.8, new figure 4.8.11 | `s_why.ts (hall, chern)` |
-| ☑ | Animation | Curvature that moves but never changes its total | The surface is dented and stretched, and its color shows where it curves which way. | 4.8, figure 4.8.9 | `s_cohomology.ts, kglass.ts` |
+| ☑ | Animation | The cube that becomes a sphere | Its faces are cut finer and finer, the sum keeps giving 2, and the cube swells into a sphere. | 2.6, figure 2.6.7 | `s_euler.ts (cut)` |
+| ☑ | Animation | The torus, counted | The same cuts on a torus. Every line is finished and lies on the surface, and the sum gives 0. | 2.6, figure 2.6.8 | `s_euler.ts (toruscut)` |
+| ☑ | Animation | The stirred square of a game | Hundreds of points move, and the one that stays put is the balance Nash was after. | 3.5, new figure 3.5.10 | `s_maps.ts (brouwer, nash)` |
+| ☑ | Figure | The crystal with a current round its edge | The sheet, the whole number, and the bent surface that carries the same number. | 5.3, new figure 5.3.8, and 4.8, new figure 4.8.12 | `s_why.ts (hall, chern)` |
+| ☑ | Animation | Curvature that moves but never changes its total | The surface is dented and stretched, and its color shows where it curves which way. | 4.8, figure 4.8.10 | `s_cohomology.ts, kglass.ts` |
 | ☑ | Animation | A machine for shapes | A shape goes in, and its homology comes out while the shape is still halfway through the line. | 3.3, new figure 3.3.13 | `s_idea.ts (machine)` |
 | ☑ | Figure | Ten tables for a ten-dimensional sphere | All ten boundary matrices of a sphere built from 12 corners, every entry in its true place. They draw a pattern nobody planned. | 3.4, new figure 3.4.12 | `s_homology.ts (matrix)` |
 | ☑ | Animation | A loop cut open | The gold line splits in two and stays on both ends of the tube. | 3.1, figure 3.1.6 | `s_homology.ts (loops)` |
-| ☑ | Animation | The torus that appears in a cloud of points | The points find each other, and the shape and its bars grow together. | 3.8, new figure 3.8.11 | `s_why.ts (data)` |
+| ☑ | Animation | The torus that appears in a cloud of points | The points find each other, and the shape and its bars grow together. | 3.8, new figure 3.8.12 | `s_why.ts (data)` |
 | ☑ | Animation | A single line that finds its way round | It stops, goes back, and tries again until it closes up. | 3.1, figure 3.1.6 | `s_road.ts (slowly)` |
 | ☑ | Idea | Footnotes that name a sign | One quiet line at the foot of a figure: what the sign is called and which chapter teaches it. For figures that use a notation before its chapter. | 0.1, 0.3, 1.4 and 2.3; six figures that look ahead | `notes.ts, notes.json` |
-| ☑ | Animation | Four signs, one after the other | Plus, minus, times and divided by in dark glass. Each one turns and lights up as it is named. | 0.2, figure 0.2.18 | `s_open.ts (signs)` |
-| ☑ | Detail | Cleaner lines on every solid | Lines that lie on the surface, points of light that are never cut, and glass that never turns inside out as it fades. | every 3D figure; 2.4.10 is now one motion | `kit.ts, eng.ts` |
+| ☑ | Animation | Four signs, one after the other | Plus, minus, times and divided by in dark glass. Each one turns and lights up as it is named. | 0.2, figure 0.2.29 | `s_open.ts (signs)` |
+| ☑ | Detail | Cleaner lines on every solid | Lines that lie on the surface, points of light that are never cut, and glass that never turns inside out as it fades. | every 3D figure; 2.4.11 is now one motion | `kit.ts, eng.ts` |
 
 ## Video 2: Numbers and letters
 
@@ -86,44 +86,44 @@ All of it is in the book. The files are in `video-3/`.
 
 ## Video 4: An address for every point
 
-Waits for the user to sign off the film. The files are in `video-4/`. This list belongs to the second version of the film.
+All of it is in the book. The files are in `video-4/`. This list belongs to the second version of the film.
 
 | Done | Kind | What | Why | Where in the book | Made in |
 |---|---|---|---|---|---|
-| ☐ | Figure | Whole grid lines with exact corners | The lines of a grid are never interrupted for a number, and squares close exactly. For every figure with a grid. | the drawing kit of the book | `wire.ts, kit4.ts (Board)` |
-| ☐ | Figure | The walks to (3, 2) and (2, 3), side by side | One sees at once why the order of the two numbers matters, and what a minus sign does. | 0.2, “An address for every point” | `s_02.ts (cross)` |
-| ☐ | Animation | The curve of Descartes, drawn slowly | It’s the curve from his letter of 1638. A point runs along it with its two numbers, and one point is checked: 27/8 + 27/8 is the same as 3 · 3/2 · 3/2. | 0.2, “An address for every point”, history box | `s_02.ts (folium)` |
-| ☐ | Figure | A point that flies, with a live address | The third number is the height. The step from the sheet into space. | 0.2, “An address for every point” | `s_03.ts (fly)` |
-| ☐ | Figure | A photo with two tiles, then three, then four | A picture is a point: with two tiles one can still see the plane it lives in. | 0.2, “An address for every point”; again in 3.8 (the shape of data) | `s_04.ts (two, three)` |
-| ☐ | Figure | A portrait taken apart into 784 numbers | The same step with a real portrait. The tiles become one long column of numbers. | 0.2, “An address for every point”; again in 3.8 | `s_04.ts (tiles)` |
-| ☐ | Figure | How far apart are two pictures? | Tile by tile, the differences add up to one number. | 0.2, distance; again in 3.8 | `s_05.ts (compare)` |
-| ☐ | Figure | A cloud and its shadows | Turn the cloud and its shadow changes. The widest shadow is the best map: that is principal component analysis, without the word. | 3.8 | `s_05.ts (shadow)` |
-| ☐ | Figure | The map of all 72 portraits | Everyone in the book as a point, laid out by principal component analysis. Neighbors look alike, and that is calculated. | 0.2, “An address for every point”; again in 3.8 | `s_05.ts (map, near)` |
-| ☐ | Animation | The cloud of portraits gets its edges and triangles | From people to points to a shape, in one move. | 3.8, first figure | `s_05.ts (shape)` |
-| ☐ | Animation | Two walks that add up | Adding addresses, seen as walking on. | 0.2, “An address for every point” | `s_06.ts (add)` |
-| ☐ | Figure | The number t | A walk from A to B with a number line for t below it, and an example with numbers. | 0.2, “An address for every point”; linked from 2.3 | `s_06.ts (mix, try)` |
-| ☐ | Figure | From Descartes to Leibniz | The straight line between two portraits. Halfway there, it’s half of each. | 0.2, “An address for every point” | `s_06.ts (faces)` |
-| ☐ | Figure | A circle becomes a square | Every point walks along its own ray. With the formula and a slider for t. | 2.3, straight-line homotopies | `s_06.ts (flat)` |
-| ☐ | Figure | A ball becomes a cube | The same idea, one dimension up. | 2.3, straight-line homotopies | `s_06.ts (solid)` |
-| ☐ | Figure | Ask every point | The question runs through the plane as a field of color, and the points that say yes are a circle. | 0.2, “An address for every point”, with the figure that tests points | `s_07.ts (circle, sphere)` |
-| ☐ | Figure | Two cones, slice by slice | One equation, one height at a time, and at zero a single point. | 0.2, “An address for every point”; again in 2.4, as a surface with one bad point | `s_07.ts (cones)` |
-| ☐ | Figure | A sheet of glass that cuts the cones | Circle, ellipse, parabola, hyperbola. Each cut is shown straight on too, and becomes the path of a comet, a thrown ball, or the light of a lamp. | 0.2, a new history box on the conic sections (Apollonius, Kepler) | `s_07.ts (tilt)` |
-| ☐ | Animation | A number line that grows a parabola | One, four, nine, then the halves, the quarters, and so on, until it’s a curve. | 0.2, “An address for every point”, with the graph figure | `s_08.ts (square)` |
-| ☐ | Figure | The steam train and its graph | Where slope comes from: the same step up for every hour. Then a faster train with a stop. | 0.2, “An address for every point”, with the graph figure | `s_08.ts (train)` |
-| ☐ | Animation | A map that rises into a landscape | A rule with two numbers has a landscape for a graph. Mountains, valleys and passes come back with Morse theory. | 0.2, “An address for every point”; again in 3.4 and 4.1 | `s_08.ts (land)` |
-| ☐ | Animation | 360, and for a moment 400 | Why a full turn has 360 parts, and that it could have been otherwise. | 0.2, “Angles” | `s_09.ts (babylon)` |
-| ☐ | Figure | A pendulum and its circle | All of its positions together make a circle. | 0.2, “Angles”; again in 2.4 | `s_09.ts (pendulum)` |
-| ☐ | Figure | The double pendulum and its torus | Two angles are one point on the torus. The torus is made of circles that ride on a circle. | 2.4 and 0.2, “Angles” | `s_09.ts (torus)` |
-| ☐ | Figure | Which numbers belong to the shape? | Move the grid and every address changes, but the triangle stays. The question behind the whole book. | 0.2, “Angles” | `s_10.ts (move)` |
-| ☐ | Figure | The walk around a triangle, with a dial | The dial turns along, and it is always one full turn. | 0.2, “Angles”, with the walk around the triangle | `s_10.ts (around)` |
-| ☐ | Figure | Three angles make half a turn | 540 − 360 = 180, and the three corners always fill the same half disk. | 0.2, “Angles”, with the walk around the triangle | `s_10.ts (inside)` |
-| ☐ | Figure | Take one square away | Four squares lie flat. Take one away, close the gap, and the corner of a cube stands up. | 2.6, figure on angle defect | `s_11.ts (fold)` |
-| ☐ | Figure | A little missing, a lot missing | A slider for the missing angle, and next to it how sharp the corner gets. | 2.6, figure on angle defect | `s_11.ts (sharp)` |
-| ☐ | Figure | Four solids, one sum | 8 · 90, 4 · 180, 6 · 120 and 20 · 36 always fill the same two dials. | 2.6, Descartes’ theorem | `s_11.ts (count)` |
-| ☐ | Animation | The notebook of Descartes | It opens, sinks in the Seine, dries page by page, and Leibniz copies it. | 2.6, history box on Descartes | `s_14.ts (notebook, seine, drying, copy)` |
-| ☐ | Animation | From twelve corners to the ball | The corners get finer and the missing angle spreads out, until it is curvature. | 2.6 and 4.8 | `s_12.ts (round)` |
-| ☐ | Figure | 720 points of light | One light for every degree. Squeeze the ball and they move, but there are always 720. | 4.8, Gauss–Bonnet | `s_12.ts (squeeze)` |
-| ☐ | Figure | Outside a ball, inside a saddle | Gold lights and violet lights on the torus, as many of one as of the other. They cancel out. | 4.8, Gauss–Bonnet; 2.6 at the torus | `s_12.ts (saddle)` |
-| ☐ | Figure | One point with two addresses | Two people, two starts, two addresses, and one shape. | 0.2, “An address for every point” | `s_13.ts (start)` |
-| ☐ | Animation | One torus, cut in two ways | 28 − 84 + 56 and 112 − 336 + 224: both give 0, and the homology is the same. | 2.6 and 3.5 (the cutting does not matter) | `s_13.ts (cut)` |
-| ☐ | Helper | Glass that hides softly | While glass fades in, the threads behind it fade out just as slowly. For every figure in which a surface appears. | the drawing kit of the book | `kit4.ts (veil)` |
+| ☑ | Figure | Whole grid lines with exact corners | The lines of a grid are never interrupted for a number, and squares close exactly. For every figure with a grid. | the drawing kit of the book; used in 0.2 (0.2.18, 0.2.20, 0.2.21, 0.2.23), 1.5.6 and 4.3.10 | `wire.ts, kit4.ts (Board)` |
+| ☑ | Figure | The walks to (3, 2) and (2, 3), side by side | One sees at once why the order of the two numbers matters, and what a minus sign does. | 0.2, figure 0.2.18, “Read an address”: one point, with a button that swaps its two numbers | `s_02.ts (cross)` |
+| ☑ | Animation | The curve of Descartes, drawn slowly | It’s the curve from his letter of 1638. A point runs along it with its two numbers, and one point is checked: 27/8 + 27/8 is the same as 3 · 3/2 · 3/2. | 0.2, new history box “The flower that was not there” | `s_02.ts (folium)` |
+| ☑ | Figure | A point that flies, with a live address | The third number is the height. The step from the sheet into space. | 0.2, figure 0.2.18, “In space” | `s_03.ts (fly)` |
+| ☑ | Figure | A photo with two tiles, then three, then four | A picture is a point: with two tiles one can still see the plane it lives in. | 0.2, new figure 0.2.19; carried on in 3.8, figure 3.8.2 | `s_04.ts (two, three)` |
+| ☑ | Figure | A portrait taken apart into 784 numbers | The same step with a real portrait. The tiles become one long column of numbers. | 0.2, new figure 0.2.19, “A portrait”; carried on in 3.8, figure 3.8.2 | `s_04.ts (tiles)` |
+| ☑ | Figure | How far apart are two pictures? | Tile by tile, the differences add up to one number. | 3.8, new figure 3.8.2, “Two of them”; linked from the distance in 0.2 | `s_05.ts (compare)` |
+| ☑ | Figure | A cloud and its shadows | Turn the cloud and its shadow changes. The widest shadow is the best map: that is principal component analysis, without the word. | 3.8, figure 3.8.1, “Its shadow”, and new figure 3.8.2, “The cloud” | `s_05.ts (shadow)` |
+| ☑ | Figure | The map of all 72 portraits | Everyone in the book as a point, laid out by principal component analysis. Neighbors look alike, and that is calculated. | 3.8, new figure 3.8.2, “The cloud”; linked from 0.2 | `s_05.ts (map, near)` |
+| ☑ | Animation | The cloud of portraits gets its edges and triangles | From people to points to a shape, in one move. | 3.8, new figure 3.8.2, “Its shape” | `s_05.ts (shape)` |
+| ☑ | Animation | Two walks that add up | Adding addresses, seen as walking on. | 0.2, new figure 0.2.20, “Two walks” | `s_06.ts (add)` |
+| ☑ | Figure | The number t | A walk from A to B with a number line for t below it, and an example with numbers. | 0.2, new figure 0.2.20, “From a to b”; linked from 2.3 | `s_06.ts (mix, try)` |
+| ☑ | Figure | From Descartes to Leibniz | The straight line between two portraits. Halfway there, it’s half of each. | 0.2, new figure 0.2.20, “Two portraits” | `s_06.ts (faces)` |
+| ☑ | Figure | A circle becomes a square | Every point walks along its own ray. With the formula and a slider for t. | 2.3, new figure 2.3.2 | `s_06.ts (flat)` |
+| ☑ | Figure | A ball becomes a cube | The same idea, one dimension up. | 2.3, new figure 2.3.2, “Sphere and cube” | `s_06.ts (solid)` |
+| ☑ | Figure | Ask every point | The question runs through the plane as a field of color, and the points that say yes are a circle. | 0.2, figure 0.2.21 | `s_07.ts (circle, sphere)` |
+| ☑ | Figure | Two cones, slice by slice | One equation, one height at a time, and at zero a single point. | 0.2, figure 0.2.22, “Two cones”; linked from 2.4 | `s_07.ts (cones)` |
+| ☑ | Figure | A sheet of glass that cuts the cones | Circle, ellipse, parabola, hyperbola. Each cut is shown straight on too, and becomes the path of a comet, a thrown ball, or the light of a lamp. | 0.2, figure 0.2.22, “A tilted cut”, with the new history box “Eighteen hundred years early” | `s_07.ts (tilt)` |
+| ☑ | Animation | A number line that grows a parabola | One, four, nine, then the halves, the quarters, and so on, until it’s a curve. | 0.2, figure 0.2.23 | `s_08.ts (square)` |
+| ☑ | Figure | The steam train and its graph | Where slope comes from: the same step up for every hour. Then a faster train with a stop. | 0.2, figure 0.2.23, “a train” | `s_08.ts (train)` |
+| ☑ | Animation | A map that rises into a landscape | A rule with two numbers has a landscape for a graph. Mountains, valleys and passes come back with Morse theory. | 4.1, figure 4.1.1, “Terrain view”, with the mountain of that chapter; linked from 0.2 | `s_08.ts (land)` |
+| ☑ | Animation | 360, and for a moment 400 | Why a full turn has 360 parts, and that it could have been otherwise. | 0.2, figure 0.2.24, “A turn” | `s_09.ts (babylon)` |
+| ☑ | Figure | A pendulum and its circle | All of its positions together make a circle. | 2.4, new figure 2.4.3, first view | `s_09.ts (pendulum)` |
+| ☑ | Figure | The double pendulum and its torus | Two angles are one point on the torus. The torus is made of circles that ride on a circle. | 2.4, new figure 2.4.3; linked from 0.2, “Angles” | `s_09.ts (torus)` |
+| ☑ | Figure | Which numbers belong to the shape? | Move the grid and every address changes, but the triangle stays. The question behind the whole book. | 0.2, figure 0.2.18, “Other lines” | `s_10.ts (move)` |
+| ☑ | Figure | The walk around a triangle, with a dial | The dial turns along, and it is always one full turn. | 0.2, figure 0.2.24, “Round the outside” | `s_10.ts (around)` |
+| ☑ | Figure | Three angles make half a turn | 540 − 360 = 180, and the three corners always fill the same half disk. | 0.2, figure 0.2.24, “The angles inside” | `s_10.ts (inside)` |
+| ☑ | Figure | Take one square away | Four squares lie flat. Take one away, close the gap, and the corner of a cube stands up. | 2.6, new figure 2.6.2 | `s_11.ts (fold)` |
+| ☑ | Figure | A little missing, a lot missing | A slider for the missing angle, and next to it how sharp the corner gets. | 2.6, new figure 2.6.2, “A little or a lot” | `s_11.ts (sharp)` |
+| ☑ | Figure | Four solids, one sum | 8 · 90, 4 · 180, 6 · 120 and 20 · 36 always fill the same two dials. | 2.6, new figure 2.6.4 | `s_11.ts (count)` |
+| ☑ | Animation | The notebook of Descartes | It opens, sinks in the Seine, dries page by page, and Leibniz copies it. | 2.6, history box on Descartes | `s_14.ts (notebook, seine, drying, copy)` |
+| ☑ | Animation | From twelve corners to the ball | The corners get finer and the missing angle spreads out, until it is curvature. | 4.8, new figure 4.8.9, “Corners”; linked from 2.6 | `s_12.ts (round)` |
+| ☑ | Figure | 720 points of light | One light for every degree. Squeeze the ball and they move, but there are always 720. | 4.8, new figure 4.8.9, “Squeeze” | `s_12.ts (squeeze)` |
+| ☑ | Figure | Outside a ball, inside a saddle | Gold lights and violet lights on the torus, as many of one as of the other. They cancel out. | 4.8, new figure 4.8.9, “Torus”; linked from 2.6 | `s_12.ts (saddle)` |
+| ☑ | Figure | One point with two addresses | Two people, two starts, two addresses, and one shape. | 0.2, figure 0.2.18, “Other lines” | `s_13.ts (start)` |
+| ☑ | Animation | One torus, cut in two ways | 28 − 84 + 56 and 112 − 336 + 224: both give 0, and the homology is the same. | 3.5, new figure 3.5.5; linked from 2.6 | `s_13.ts (cut)` |
+| ☑ | Helper | Glass that hides softly | While glass fades in, the threads behind it fade out just as slowly. For every figure in which a surface appears. | the drawing kit of the book (`veil.ts`) | `kit4.ts (veil)` |
