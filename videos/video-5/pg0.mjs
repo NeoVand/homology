@@ -1,0 +1,4 @@
+import {createRequire} from 'module'; const {chromium}=createRequire(import.meta.url)('playwright');
+const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
+for (const [name,wait,sel] of [['scene at once',0,'article.sc button'],['scene later',2500,'article.sc button'],['big at once',0,'#big'],['big later',2500,'#big'],['piece later',2500,'#fb button']]) { const p=await b.newPage({viewport:{width:1000,height:700}}); await p.goto('http://127.0.0.1:5533/index.html'); await p.waitForTimeout(wait); await p.evaluate(s=>document.querySelector(s).click(),sel); const o=[]; for(let i=0;i<4;i++){ await p.waitForTimeout(700); o.push(await p.evaluate(()=>[...document.querySelectorAll('#box video')].map(v=>[v.className,v.currentSrc.split('/').pop(),+v.currentTime.toFixed(2),v.paused,v.readyState].join(' ')).join(' | '))); } console.log(name,'\n  '+o.join('\n  ')); await p.close(); }
+await b.close();
