@@ -135,7 +135,7 @@
 <p>
 	Start with the flat spaces themselves. The line \(\R\) is the set of real numbers. The plane \(\R^2\) is the set of pairs \((x, y)\) of
 	real numbers, and ordinary space \(\R^3\) is the set of triples \((x, y, z)\). In general, \(\R^n\) (read “R n”) is the set of lists
-	\((x_1, x_2, \dots, x_n)\) of \(n\) real numbers, with the usual <Ref to="prelude/toolkit" hash="distance-in-n">distance</Ref> between two lists, \(\sqrt{(x_1 - y_1)^2 + \dots + (x_n - y_n)^2}\). We call it <dfn>\(n\)-dimensional Euclidean space</dfn>, after Euclid, whose
+	\((x_1, x_2, \dots, x_n)\) of \(n\) real numbers, with the usual <Ref to="prelude/distance" hash="distance-in-n">distance</Ref> between two lists, \(\sqrt{(x_1 - y_1)^2 + \dots + (x_n - y_n)^2}\). We call it <dfn>\(n\)-dimensional Euclidean space</dfn>, after Euclid, whose
 	geometry it is. Nobody can picture \(\R^4\), but every question about it is a question about lists of four numbers, and that is enough
 	to do mathematics there.
 </p>
@@ -198,7 +198,7 @@
 <Proposition title="Two spaces that are not manifolds">
 	<p>
 		The figure eight is not a 1-manifold, and the double cone \(\setb{(x, y, z)}{z^2 = x^2 + y^2}\) is not a 2-manifold.
-		(That equation is a <Ref to="prelude/toolkit" hash="slices">shape we have sliced before</Ref>: at height \(z\) it is a circle of radius \(\abs z\), so two ice-cream cones, tip to tip.)
+		(That equation is a <Ref to="prelude/addresses" hash="slices">shape we have sliced before</Ref>: at height \(z\) it is a circle of radius \(\abs z\), so two ice-cream cones, tip to tip.)
 	</p>
 </Proposition>
 
@@ -486,7 +486,7 @@
 
 <Example title="The formulas">
 	<p>
-		The points on the line through \(N = (0, 1)\) and \(P = (x, y)\) are \(N + s(P - N) = \bigl(sx,\ 1 + s(y - 1)\bigr)\) for real numbers \(s\): start at \(N\) and go \(s\) times the <Ref to="prelude/toolkit" hash="from-a-to-b">way from \(N\) to \(P\)</Ref>. The second coordinate is zero when \(s(1 - y) = 1\), that is \(s = 1/(1 - y)\), and then the first coordinate is
+		The points on the line through \(N = (0, 1)\) and \(P = (x, y)\) are \(N + s(P - N) = \bigl(sx,\ 1 + s(y - 1)\bigr)\) for real numbers \(s\): start at \(N\) and go \(s\) times the <Ref to="prelude/addresses" hash="from-a-to-b">way from \(N\) to \(P\)</Ref>. The second coordinate is zero when \(s(1 - y) = 1\), that is \(s = 1/(1 - y)\), and then the first coordinate is
 	</p>
 	\[ \varphi_N(x, y) = \frac{x}{1 - y} \qquad (P \neq N). \]
 	<p>

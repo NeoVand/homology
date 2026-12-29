@@ -258,7 +258,7 @@
 	How many \(k\)-faces does an \(n\)-simplex have? Try the edges of a tetrahedron with corners 0, 1, 2, 3. An edge is a choice of two
 	corners: 01, 02, 03, 12, 13 or 23, which makes six. In general a \(k\)-face is determined by choosing which \(k+1\) of the \(n+1\)
 	vertices it uses, and every choice works, because any vertices of a simplex are in general position. So the number of \(k\)-faces of
-	an \(n\)-simplex is the number of ways to <Ref to="prelude/toolkit" hash="choose">choose \(k+1\) things from \(n+1\)</Ref>:
+	an \(n\)-simplex is the number of ways to <Ref to="prelude/remainders" hash="choose">choose \(k+1\) things from \(n+1\)</Ref>:
 </p>
 \[ \binom{n+1}{k+1}, \]
 <p>
@@ -308,7 +308,7 @@
 <h2 id="barycentric-coordinates">Barycentric coordinates: an address for every point</h2>
 
 <p>
-	Now the formula from the definition. For an edge you know it already. If \(t_0 + t_1 = 1\), then \(t_0 v_0 + t_1 v_1\) is the <Ref to="prelude/toolkit" hash="from-a-to-b">point on the way</Ref> from \(v_0\) to \(v_1\) where the fraction \(t_1\) of the way is done. A triangle has three corners, so it needs a mixture of three:
+	Now the formula from the definition. For an edge you know it already. If \(t_0 + t_1 = 1\), then \(t_0 v_0 + t_1 v_1\) is the <Ref to="prelude/addresses" hash="from-a-to-b">point on the way</Ref> from \(v_0\) to \(v_1\) where the fraction \(t_1\) of the way is done. A triangle has three corners, so it needs a mixture of three:
 	\[ p \;=\; t_0 v_0 + t_1 v_1 + t_2 v_2 \qquad\text{with } t_0 + t_1 + t_2 = 1. \]
 	The arithmetic is done coordinate by coordinate. Take the corners \((0,0)\), \((6,0)\) and \((0,6)\), with shares \(\tfrac12\), \(\tfrac13\) and \(\tfrac16\). The first coordinate is \(\tfrac12\cdot 0 + \tfrac13\cdot 6 + \tfrac16\cdot 0 = 2\), the second is \(\tfrac12\cdot 0 + \tfrac13\cdot 0 + \tfrac16\cdot 6 = 1\), and \(p = (2, 1)\).
 </p>
@@ -325,7 +325,7 @@
 <p>
 	The three numbers \((t_0, t_1, t_2)\) are called the <dfn>barycentric coordinates</dfn> of \(p\) (from the Greek <em>barys</em>,
 	heavy: they describe a centre of weight). You can also see them without any weights. Join \(p\) to the three corners, and the triangle
-	is cut into three smaller ones. The small triangle <em>opposite</em> \(v_0\) takes up the fraction \(t_0\) of the whole area, and likewise for the others. (Measure heights above the side \(v_1v_2\). The corners have heights \(h\), \(0\) and \(0\), so \(p\) has height \(t_0h\), and <Ref to="prelude/toolkit" hash="areas">two triangles on the same base</Ref> have areas in the ratio of their heights.)
+	is cut into three smaller ones. The small triangle <em>opposite</em> \(v_0\) takes up the fraction \(t_0\) of the whole area, and likewise for the others. (Measure heights above the side \(v_1v_2\). The corners have heights \(h\), \(0\) and \(0\), so \(p\) has height \(t_0h\), and <Ref to="prelude/distance" hash="areas">two triangles on the same base</Ref> have areas in the ratio of their heights.)
 </p>
 
 <Figure num="2.5.2" title="Barycentric coordinates" hint="Drag the point · use arrow keys">
@@ -944,7 +944,7 @@
 	The result is the <dfn>barycentric subdivision</dfn> \(\operatorname{sd} K\) (“sd” for <em>subdivision</em>). It is a new simplicial
 	complex with the same underlying space, so it triangulates the same shape. To count its simplices, count flags. In a triangle a flag is
 	a choice of a vertex (3 ways), then of an edge containing it (2 ways), so a triangle splits into \(3 \times 2 = 6\) small triangles; a
-	tetrahedron splits into \(4 \times 3 \times 2 = 24\) small tetrahedra, and an \(n\)-simplex into \((n+1)!\) small \(n\)-simplices (the <Ref to="prelude/toolkit" hash="factorial">factorial</Ref>: \(4! = 4\cdot3\cdot2\cdot1 = 24\)). The
+	tetrahedron splits into \(4 \times 3 \times 2 = 24\) small tetrahedra, and an \(n\)-simplex into \((n+1)!\) small \(n\)-simplices (the <Ref to="prelude/remainders" hash="factorial">factorial</Ref>: \(4! = 4\cdot3\cdot2\cdot1 = 24\)). The
 	subdivided triangle has \(7\) vertices, \(12\) edges and \(6\) triangles.
 </p>
 

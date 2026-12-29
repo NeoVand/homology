@@ -12,11 +12,11 @@ category theory) — with live 3D figures, explorable diagrams, and a built-in h
 
 ## What is inside
 
-A prelude and five parts, 33 chapters, more than 250,000 words and more than 330 figures:
+A prelude and five parts, 37 chapters, more than 250,000 words and more than 330 figures:
 
 | Part | Chapters |
 |---|---|
-| Prelude | The shape of a question · Packing for the journey · How to read mathematics |
+| Prelude | The shape of a question · Numbers and letters · What comes back · An address for every point · How far? · Once around · How to read mathematics |
 | I. Foundations | Sets and functions · Equivalence and quotients · Groups · Abelian groups and formal sums · Linear algebra |
 | II. Topology | Spaces and continuity · Gluing · Homotopy · Manifolds and surfaces · Simplicial complexes · The Euler characteristic |
 | III. Homology | Cycles and boundaries · Chains · Homology groups · Computing homology · Invariance and first triumphs · Exact sequences and Mayer–Vietoris · Knots and links · Persistent homology |

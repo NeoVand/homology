@@ -20,7 +20,7 @@
 	import { chain, lattice } from '$lib/three/wire';
 	import { num, t } from '$lib/i18n';
 	import { theme } from '$lib/theme';
-	import { curves, express, show, texNum, type CurveName } from './toolkit';
+	import { curves, express, show, texNum, type CurveName } from '$lib/figures/prelude/toolkit/toolkit';
 
 	let W = $state(800);
 	const narrow = $derived(W < 560);

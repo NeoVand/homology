@@ -280,7 +280,7 @@
 		<li>\(\setb{x\in\R}{x^2 = -1} = \varnothing\): no real number qualifies.</li>
 		<li>
 			\(S^1 = \setb{(x,y)\in\R^2}{x^2+y^2=1}\) is the unit circle: all points of the plane at distance \(1\) from the origin.
-			(\(\R^2\) is the plane, the set of all pairs \((x,y)\) of real numbers. By <Ref to="prelude/toolkit" hash="distance">Pythagoras’s theorem</Ref> the distance from \((0,0)\) to \((x,y)\) is \(1\) when \(x^2+y^2=1\), and only then. So the equation is a test: \((0.6, 0.8)\) passes it, since \(0.36+0.64=1\), and \((0.6, 0.6)\) does not.) Read \(S^1\) as “S-one”. The \(S\) is for “sphere”: to a mathematician a circle is a sphere too, the one-dimensional one. The raised \(1\) is a label and not a power, and it gives that dimension. One line of symbols holds a whole circle, and you can
+			(\(\R^2\) is the plane, the set of all pairs \((x,y)\) of real numbers. By <Ref to="prelude/distance" hash="distance">Pythagoras’s theorem</Ref> the distance from \((0,0)\) to \((x,y)\) is \(1\) when \(x^2+y^2=1\), and only then. So the equation is a test: \((0.6, 0.8)\) passes it, since \(0.36+0.64=1\), and \((0.6, 0.6)\) does not.) Read \(S^1\) as “S-one”. The \(S\) is for “sphere”: to a mathematician a circle is a sphere too, the one-dimensional one. The raised \(1\) is a label and not a power, and it gives that dimension. One line of symbols holds a whole circle, and you can
 			dictate it over the phone.
 		</li>
 		<li>
@@ -539,7 +539,7 @@
 
 <p>
 	Sets on their own are bags of elements. Things begin to happen when we <em>compare</em> them, and the tool for comparing is the
-	function. In <Ref to="prelude/toolkit" hash="graphs">the bag</Ref> functions were formulas like \(f(x) = x^2\). That is one way to describe a function, but the idea is
+	function. In <Ref to="prelude/addresses" hash="graphs">the bag</Ref> functions were formulas like \(f(x) = x^2\). That is one way to describe a function, but the idea is
 	both simpler and more general.
 </p>
 
@@ -605,7 +605,7 @@
 
 <Example title="A non-example, and how to repair it">
 	<p>
-		Is “the square root” a function \(\R\to\R\)? No, for two reasons. The input \(-4\) has no square root at all (an input with no arrow, since <Ref to="prelude/toolkit" hash="squares-are-not-negative">no square is negative</Ref>), and the input \(4\) has two, \(2\) and \(-2\) (an input with two arrows). Both defects can be repaired by changing
+		Is “the square root” a function \(\R\to\R\)? No, for two reasons. The input \(-4\) has no square root at all (an input with no arrow, since <Ref to="prelude/remainders" hash="squares-are-not-negative">no square is negative</Ref>), and the input \(4\) has two, \(2\) and \(-2\) (an input with two arrows). Both defects can be repaired by changing
 		the domain and making a choice: \(\sqrt{\phantom{x}}\colon[0,\infty)\to\R\), sending \(x\) to its <em>non-negative</em> square
 		root, is a function.
 	</p>
@@ -1027,7 +1027,7 @@
 	<li>\(\abs{A\cup B} = \abs{A}+\abs{B}-\abs{A\cap B}\): add the sizes, then subtract what was counted twice.</li>
 	<li>\(\abs{A\times B} = \abs A\cdot\abs B\), the grid.</li>
 	<li>
-		There are \(\abs{Y}^{\abs{X}}\) functions \(X\to Y\): each of the \(\abs X\) elements of \(X\) independently chooses one of the \(\abs Y\) possible destinations, and <Ref to="prelude/toolkit" hash="counting">independent choices multiply</Ref>. With three elements and two destinations that is \(2\cdot2\cdot2 = 2^3 = 8\).
+		There are \(\abs{Y}^{\abs{X}}\) functions \(X\to Y\): each of the \(\abs X\) elements of \(X\) independently chooses one of the \(\abs Y\) possible destinations, and <Ref to="prelude/remainders" hash="counting">independent choices multiply</Ref>. With three elements and two destinations that is \(2\cdot2\cdot2 = 2^3 = 8\).
 	</li>
 	<li>
 		A set with \(n\) elements has \(2^n\) subsets. Each subset is decided by \(n\) independent yes/no switches, one per element

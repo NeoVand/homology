@@ -164,7 +164,7 @@
 		It suffices to check one oriented simplex \(\sigma = [v_0,\dots,v_k]\). If the images \(f(v_i)\) are all different, \(f\) just renames the vertices, and the boundary formula \(\partial\sigma = \sum_i (-1)^i [v_0,\dots,\widehat{v_i},\dots,v_k]\) is renamed with it. The new vertices may no longer be in increasing order, but the formula does not need them to be: swapping two vertices changes the sign of \([v_0,\dots,v_k]\) and of the whole sum on the right alike (the second half of this was <Ref to="homology/chains" hash="exercises">an exercise</Ref>, “The boundary formula respects orientation”), so it holds for the vertices listed in any order.
 	</p>
 	<p>
-		Now suppose two images coincide, \(f(v_i) = f(v_j)\) with \(i \lt j\). Then \(f_\#\sigma = 0\), so we must show \(f_\#(\partial\sigma) = 0\). Every face that keeps both \(v_i\) and \(v_j\) is squashed too, so it goes to \(0\). Only the two faces that drop \(v_i\) or drop \(v_j\) survive. They have the same image vertices, listed in two orders that differ by moving one vertex across \(j-1-i\) others. That move costs \(j-1-i\) swaps, so the images are equal up to the sign \((-1)^{j-1-i}\). Call the image of the face that drops \(v_j\) by the name \(\tau\); the other image is \((-1)^{j-1-i}\tau\). Signs multiply by <Ref to="prelude/toolkit" hash="powers-of-minus-one">adding the exponents</Ref>. Together with their boundary signs \((-1)^i\) and \((-1)^j\), the two terms are \((-1)^i(-1)^{j-1-i}\tau + (-1)^j\tau = \bigl((-1)^{j-1} + (-1)^j\bigr)\tau = 0\). (If even more vertices coincide, both of those faces are squashed as well, and everything is \(0\).)
+		Now suppose two images coincide, \(f(v_i) = f(v_j)\) with \(i \lt j\). Then \(f_\#\sigma = 0\), so we must show \(f_\#(\partial\sigma) = 0\). Every face that keeps both \(v_i\) and \(v_j\) is squashed too, so it goes to \(0\). Only the two faces that drop \(v_i\) or drop \(v_j\) survive. They have the same image vertices, listed in two orders that differ by moving one vertex across \(j-1-i\) others. That move costs \(j-1-i\) swaps, so the images are equal up to the sign \((-1)^{j-1-i}\). Call the image of the face that drops \(v_j\) by the name \(\tau\); the other image is \((-1)^{j-1-i}\tau\). Signs multiply by <Ref to="prelude/remainders" hash="powers-of-minus-one">adding the exponents</Ref>. Together with their boundary signs \((-1)^i\) and \((-1)^j\), the two terms are \((-1)^i(-1)^{j-1-i}\tau + (-1)^j\tau = \bigl((-1)^{j-1} + (-1)^j\bigr)\tau = 0\). (If even more vertices coincide, both of those faces are squashed as well, and everything is \(0\).)
 	</p>
 </Proof>
 
@@ -735,7 +735,7 @@
 <Conjecture k="inscribed-square">
 	<p>
 		The square must have its four corners on the curve, in any position and of any size. For a circle there are infinitely many such
-		squares; for a triangle whose angles are all acute, that is, <Ref to="prelude/toolkit" hash="angles">smaller than a right angle</Ref>, there are three, one standing on each side. The difficulty is entirely in curves with no smoothness at all.
+		squares; for a triangle whose angles are all acute, that is, <Ref to="prelude/addresses" hash="angles">smaller than a right angle</Ref>, there are three, one standing on each side. The difficulty is entirely in curves with no smoothness at all.
 	</p>
 </Conjecture>
 
@@ -809,7 +809,7 @@
 		(6): the antipodal map flips all \(n+1\) coordinates, so it is a composite of \(n+1\) reflections. By (2) its degree is \((-1)^{n+1}\).
 	</p>
 	<p>
-		(7): suppose \(f(x)\neq x\) for all \(x\). Walk <Ref to="prelude/toolkit" hash="from-a-to-b">in a straight line</Ref> from \(f(x)\) to \(-x\). At time \(t\) you are at \((1-t)f(x) - t\,x\). The walk cuts through the inside of the ball, so push each of its points out to the sphere, by dividing by its length. This fails only if the line runs through the centre. The result, \(H(x,t) = \dfrac{(1-t)f(x) - t\,x}{\abs{(1-t)f(x) - t\,x}}\), is a homotopy from \(f\) to the antipodal map. The denominator could only vanish if \((1-t)f(x) = t\,x\); comparing lengths forces \(t = \tfrac12\), and then \(f(x) = x\), which we excluded. Now apply (3) and (6).
+		(7): suppose \(f(x)\neq x\) for all \(x\). Walk <Ref to="prelude/addresses" hash="from-a-to-b">in a straight line</Ref> from \(f(x)\) to \(-x\). At time \(t\) you are at \((1-t)f(x) - t\,x\). The walk cuts through the inside of the ball, so push each of its points out to the sphere, by dividing by its length. This fails only if the line runs through the centre. The result, \(H(x,t) = \dfrac{(1-t)f(x) - t\,x}{\abs{(1-t)f(x) - t\,x}}\), is a homotopy from \(f\) to the antipodal map. The denominator could only vanish if \((1-t)f(x) = t\,x\); comparing lengths forces \(t = \tfrac12\), and then \(f(x) = x\), which we excluded. Now apply (3) and (6).
 	</p>
 </Proof>
 
@@ -826,7 +826,7 @@
 <h2 id="hairy-ball">You can’t comb a hairy ball</h2>
 
 <p>
-	Now for the tennis ball. To comb it is to choose, at every point \(x\), a direction \(v(x)\) for the hair there. The hair must lie flat, and neighbouring hairs must point in nearly the same direction. In general, a <dfn>tangent vector field</dfn> on the sphere \(S^n\subset\R^{n+1}\) assigns to each point \(x\) a vector \(v(x)\) that is tangent to the sphere there (perpendicular to \(x\), so that the <Ref to="prelude/toolkit" hash="dot-product">dot product</Ref> \(x\cdot v(x)\) is \(0\)) and varies continuously with \(x\). A <em>zero</em> of the field, a point where \(v(x) = 0\), is a cowlick or a bald spot.
+	Now for the tennis ball. To comb it is to choose, at every point \(x\), a direction \(v(x)\) for the hair there. The hair must lie flat, and neighbouring hairs must point in nearly the same direction. In general, a <dfn>tangent vector field</dfn> on the sphere \(S^n\subset\R^{n+1}\) assigns to each point \(x\) a vector \(v(x)\) that is tangent to the sphere there (perpendicular to \(x\), so that the <Ref to="prelude/distance" hash="dot-product">dot product</Ref> \(x\cdot v(x)\) is \(0\)) and varies continuously with \(x\). A <em>zero</em> of the field, a point where \(v(x) = 0\), is a cowlick or a bald spot.
 </p>
 
 <Theorem id="thm-hairy-ball" label="Theorem (the hairy ball theorem)">
@@ -841,10 +841,10 @@
 	</p>
 	\[ H(x,t) = \cos(\pi t)\,x + \sin(\pi t)\,v(x). \]
 	<p>
-		The arrows \(x\) and \(v(x)\) have length \(1\) and are perpendicular. So \(\cos(\pi t)\,x\) and \(\sin(\pi t)\,v(x)\) are the two legs of a right-angled triangle, and <Ref to="prelude/toolkit" hash="pythagoras">Pythagoras</Ref> gives \(\abs{H(x,t)}^2 = \cos^2(\pi t) + \sin^2(\pi t)\). That is \(1\), because \((\cos, \sin)\) is <Ref to="prelude/toolkit" hash="cos-and-sin">a point of the unit circle</Ref>. So \(H(x,t)\) stays on the sphere. At \(t = 0\) it is \(x\), and at \(t = 1\) it is \(-x\). Each point walks half way around a great circle, in the direction its hair points, to its antipode. So the identity is homotopic to the antipodal map, and their degrees agree: \(1 = (-1)^{n+1}\). That forces \(n+1\) to be even, so \(n\) is odd.
+		The arrows \(x\) and \(v(x)\) have length \(1\) and are perpendicular. So \(\cos(\pi t)\,x\) and \(\sin(\pi t)\,v(x)\) are the two legs of a right-angled triangle, and <Ref to="prelude/distance" hash="pythagoras">Pythagoras</Ref> gives \(\abs{H(x,t)}^2 = \cos^2(\pi t) + \sin^2(\pi t)\). That is \(1\), because \((\cos, \sin)\) is <Ref to="prelude/circle" hash="cos-and-sin">a point of the unit circle</Ref>. So \(H(x,t)\) stays on the sphere. At \(t = 0\) it is \(x\), and at \(t = 1\) it is \(-x\). Each point walks half way around a great circle, in the direction its hair points, to its antipode. So the identity is homotopic to the antipodal map, and their degrees agree: \(1 = (-1)^{n+1}\). That forces \(n+1\) to be even, so \(n\) is odd.
 	</p>
 	<p>
-		<strong>Odd \(n\): here is one.</strong> In the plane, <Ref to="prelude/toolkit" hash="dot-product">a quarter turn anticlockwise</Ref> takes \((x, y)\) to \((-y, x)\). Do this in each pair of coordinates. In a formula: write \(n + 1 = 2m\) and set \(v(x_1,x_2,\dots,x_{2m-1},x_{2m}) = (-x_2,\,x_1,\,\dots,\,-x_{2m},\,x_{2m-1})\). Then \(x\cdot v(x) = -x_1x_2 + x_2x_1 + \dots = 0\) and \(\abs{v(x)} = \abs{x} = 1\). On \(S^1\) this is the field that pushes every point anticlockwise.
+		<strong>Odd \(n\): here is one.</strong> In the plane, <Ref to="prelude/distance" hash="dot-product">a quarter turn anticlockwise</Ref> takes \((x, y)\) to \((-y, x)\). Do this in each pair of coordinates. In a formula: write \(n + 1 = 2m\) and set \(v(x_1,x_2,\dots,x_{2m-1},x_{2m}) = (-x_2,\,x_1,\,\dots,\,-x_{2m},\,x_{2m-1})\). Then \(x\cdot v(x) = -x_1x_2 + x_2x_1 + \dots = 0\) and \(\abs{v(x)} = \abs{x} = 1\). On \(S^1\) this is the field that pushes every point anticlockwise.
 	</p>
 </Proof>
 

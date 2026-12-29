@@ -84,7 +84,7 @@
 	\[ P = \set{p_1, p_2, \dots, p_n} \]
 	in some space \(\R^d\), together with the distances between them. Here \(\R^d\) (read “R d”) is the space of lists of \(d\) real
 	numbers: a point of \(\R^2\) is a pair \((x, y)\), a point of \(\R^3\) a triple, and a point of \(\R^{9}\) a list of nine numbers. The
-	distance between two points \(p = (x_1, \dots, x_d)\) and \(q = (y_1, \dots, y_d)\) comes from Pythagoras’ theorem, applied to the differences of their coordinates (for more than three coordinates the same rule is <Ref to="prelude/toolkit" hash="distance-in-n">the definition of distance</Ref>):
+	distance between two points \(p = (x_1, \dots, x_d)\) and \(q = (y_1, \dots, y_d)\) comes from Pythagoras’ theorem, applied to the differences of their coordinates (for more than three coordinates the same rule is <Ref to="prelude/distance" hash="distance-in-n">the definition of distance</Ref>):
 	\[ \abs{p - q} = \sqrt{(x_1 - y_1)^2 + (x_2 - y_2)^2 + \dots + (x_d - y_d)^2}. \]
 	The left-hand side is read “the distance from \(p\) to \(q\)”. (Distances, balls and metric spaces were introduced in
 	<Ref to="topology/spaces" />.)
@@ -128,7 +128,7 @@
 
 <p id="faces">
 	Take the 76 people whose portraits are in this book. Cut every portrait into \(28 \times 28\) tiles and write down how bright each tile is, as we did
-	with Descartes in <Ref to="prelude/toolkit" />. Each portrait is then a list of 784 numbers, one point of \(\R^{784}\), and together
+	in <Ref to="prelude/distance" hash="pictures" />. (Here the brightest tile of each portrait counts as \(1\), so that nobody is far from everybody else only because the photograph is dark.) Each portrait is then a list of 784 numbers, one point of \(\R^{784}\), and together
 	they are a cloud of 76 points. Nobody can look at this cloud. But the distance between two of its points is no harder to work out than in the plane,
 	and we can look at its shadows. Most of them are narrow and tell us next to nothing. So we look for the widest one. (This is called <dfn>principal
 	component analysis</dfn>.) In it, people who look alike often stand side by side.
@@ -376,7 +376,7 @@
 </Figure>
 
 <p>
-	Let us check the three-point picture by hand. Put three points at the corners of an equilateral triangle with side \(2\). The triangle has height \(\sqrt3\), <Ref to="prelude/toolkit" hash="ex-equilateral">by Pythagoras</Ref>, and the centre lies two thirds of the way down from each corner. So the distance from each corner to the centre is \(\frac23\sqrt3 = 2/\sqrt3 \approx 1.155\). All three edges appear at \(r = 1\), in both complexes. The Rips complex
+	Let us check the three-point picture by hand. Put three points at the corners of an equilateral triangle with side \(2\). The triangle has height \(\sqrt3\), <Ref to="prelude/distance" hash="ex-equilateral">by Pythagoras</Ref>, and the centre lies two thirds of the way down from each corner. So the distance from each corner to the centre is \(\frac23\sqrt3 = 2/\sqrt3 \approx 1.155\). All three edges appear at \(r = 1\), in both complexes. The Rips complex
 	fills the triangle at the same moment, since all three edges are present. The Čech complex waits until the three disks share a point, and
 	the first point they share is the centre, at \(r = 2/\sqrt 3\). So for \(1 \le r \lt 1.155\) the Čech complex is a hollow triangle with
 	\(b_1 = 1\), and the union of disks really does have a tiny hole in the middle. Čech is right about the union, as the nerve theorem

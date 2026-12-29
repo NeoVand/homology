@@ -10,7 +10,7 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import { renderMathInText } from '$lib/katex/render';
 	import { t } from '$lib/i18n';
-	import { show } from './toolkit';
+	import { show } from '$lib/figures/prelude/toolkit/toolkit';
 
 	const TAU = 2 * Math.PI;
 	let deg = $state(37);
@@ -36,7 +36,12 @@
 	const wavex = (a: number) => wx + (a / TAU) * ww;
 	const wave = (f: (a: number) => number, to: number) => {
 		const n = Math.max(2, Math.ceil(to / 0.05));
-		return 'M ' + Array.from({ length: n + 1 }, (_, i) => (to * i) / n).map((a) => `${wavex(a)} ${wy - wr * f(a)}`).join(' L ');
+		return (
+			'M ' +
+			Array.from({ length: n + 1 }, (_, i) => (to * i) / n)
+				.map((a) => `${wavex(a)} ${wy - wr * f(a)}`)
+				.join(' L ')
+		);
 	};
 
 	let svgEl = $state<SVGSVGElement>();
@@ -58,14 +63,22 @@
 		set(deg + 5 * d);
 	}
 	const now = $derived((th.current * 180) / Math.PI);
-	const f2 = (v: number) => (Math.abs(v) < 0.005 ? '0' : v.toFixed(2));
+	// 0, 1 and one half come out exactly, everything else is rounded
+	const exact = (v: number) => Math.abs(2 * v - Math.round(2 * v)) < 1e-6;
+	const f2 = (v: number) => (exact(v) ? String(Math.round(2 * v) / 2 + 0) : v.toFixed(2));
+	const is = (v: number) => `${exact(v) ? '=' : '\\approx'} ${f2(v)}`;
 	const wrap = (v: number) => (v < -0.005 ? `(${f2(v)})` : f2(v));
-	const eq = $derived(`\\(\\textcolor{#f4d79c}{\\cos ${Math.round(now)}^\\circ \\approx ${f2(c)}}\\)\u2003\\(\\textcolor{#5fd6cf}{\\sin ${Math.round(now)}^\\circ \\approx ${f2(s)}}\\)`);
-	const pyth = $derived(t('Pythagoras, in the shaded triangle:', 'فیثاغورس در مثلثِ رنگی:') + ` \\(${wrap(c)}^2 + ${wrap(s)}^2 \\approx 1\\)`);
+	const eq = $derived(`\\(\\textcolor{#f4d79c}{\\cos ${Math.round(now)}^\\circ ${is(c)}}\\)\u2003\\(\\textcolor{#5fd6cf}{\\sin ${Math.round(now)}^\\circ ${is(s)}}\\)`);
+	const pyth = $derived(t('Pythagoras, in the shaded triangle:', 'فیثاغورس در مثلثِ رنگی:') + ` \\(${wrap(c)}^2 + ${wrap(s)}^2 ${exact(c) && exact(s) ? '=' : '\\approx'} 1\\)`);
 </script>
 
 <div class="pic" bind:clientWidth={W} style="height:{H}px">
-	<Svg bind:svg={svgEl} viewBox="0 0 {W} {H}" maxHeight={H} label={t('A point walking round a circle, its two shadows, and the wave its height draws', 'نقطه‌ای که دورِ دایره می‌گردد، دو سایه‌اش، و موجی که ارتفاعش می‌کشد')}>
+	<Svg
+		bind:svg={svgEl}
+		viewBox="0 0 {W} {H}"
+		maxHeight={H}
+		label={t('A point walking round a circle, its two shadows, and the wave its height draws', 'نقطه‌ای که دورِ دایره می‌گردد، دو سایه‌اش، و موجی که ارتفاعش می‌کشد')}
+	>
 		<line x1={cx - R - 24} x2={cx + R + 24} y1={cy} y2={cy} class="axis" />
 		<line x1={cx} x2={cx} y1={cy - R - 22} y2={cy + R + 22} class="axis" />
 		<circle {cx} {cy} r={R} class="ring" />

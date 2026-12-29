@@ -21,7 +21,7 @@
 	import { Touch, change, fit, frame } from '$lib/three/touch';
 	import { chain } from '$lib/three/wire';
 	import { t } from '$lib/i18n';
-	import { texNum } from './toolkit';
+	import { texNum } from '$lib/figures/prelude/toolkit/toolkit';
 
 	type View = 'add' | 'mix' | 'faces';
 	type Pair = [number, number];

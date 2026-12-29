@@ -15,7 +15,7 @@
 	import { change, fit } from '$lib/three/touch';
 	import { renderMathInText } from '$lib/katex/render';
 	import { t } from '$lib/i18n';
-	import { divide, rounds } from './toolkit';
+	import { divide, rounds } from '$lib/figures/prelude/toolkit/toolkit';
 
 	let view = $state<'beads' | 'powers'>('beads');
 	// the beads: how many days, and how far one has come (a row, wound up, doubled)

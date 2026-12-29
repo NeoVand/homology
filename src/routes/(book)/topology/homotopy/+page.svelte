@@ -204,7 +204,7 @@
 <Example title="Paths in the plane">
 	<p>
 		The straight segment from \(p\) to \(q\) in \(\R^2\) is the path \(\gamma(s) = (1-s)\,p + s\,q\). At \(s = 0\) it is at \(p\), at
-		\(s = 1\) at \(q\), and at \(s = \tfrac12\) at the midpoint. The formula \((1-s)p + sq\) is a weighted average of \(p\) and \(q\) whose weight slides from \(p\) to \(q\), the <Ref to="prelude/toolkit" hash="from-a-to-b">walk from \(a\) to \(b\)</Ref> we packed for the journey. Points are added and multiplied by numbers coordinate by coordinate: a quarter of the way from \((0,0)\) to \((4,2)\) is \(\tfrac34(0,0) + \tfrac14(4,2) = (1, \tfrac12)\). It will be our main tool for making films.
+		\(s = 1\) at \(q\), and at \(s = \tfrac12\) at the midpoint. The formula \((1-s)p + sq\) is a weighted average of \(p\) and \(q\) whose weight slides from \(p\) to \(q\), the <Ref to="prelude/addresses" hash="from-a-to-b">walk from \(a\) to \(b\)</Ref> we packed for the journey. Points are added and multiplied by numbers coordinate by coordinate: a quarter of the way from \((0,0)\) to \((4,2)\) is \(\tfrac34(0,0) + \tfrac14(4,2) = (1, \tfrac12)\). It will be our main tool for making films.
 	</p>
 </Example>
 
@@ -817,7 +817,7 @@
 
 <p>
 	The next theorem says that the winding number is all there is to know about a loop in the circle. Its formula uses the walk round the
-	unit circle from <Ref to="prelude/toolkit" hash="cos-and-sin" />: after a fraction \(t\) of a full turn, you are at
+	unit circle from <Ref to="prelude/circle" hash="cos-and-sin" />: after a fraction \(t\) of a full turn, you are at
 	\((\cos 2\pi t, \sin 2\pi t)\).
 </p>
 

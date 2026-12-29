@@ -854,14 +854,14 @@
 
 <h3 id="complex-numbers">Points you can multiply: the complex numbers</h3>
 <p>
-	One more family of spaces is waiting, and it is built from numbers you may not have met. Two points of the plane can be <Ref to="prelude/toolkit" hash="adding-points">added</Ref>: \((2,1) + (1,3) = (3,4)\), one walk after the other. Can they also be multiplied, and give a point again? They can, and in a way that keeps all the usual rules of arithmetic.
+	One more family of spaces is waiting, and it is built from numbers you may not have met. Two points of the plane can be <Ref to="prelude/addresses" hash="adding-points">added</Ref>: \((2,1) + (1,3) = (3,4)\), one walk after the other. Can they also be multiplied, and give a point again? They can, and in a way that keeps all the usual rules of arithmetic.
 </p>
 <p>
 	Write the point \((x,y)\) as \(x + iy\). So \(1\) is the point \((1,0)\), \(i\) is the point \((0,1)\), and the ordinary numbers lie along the level axis. A point written like this is called a <dfn>complex number</dfn>, and the plane, with its points used in this way, is written \(\C\). To multiply, <Ref to="prelude/toolkit" hash="brackets">open the brackets</Ref> as you always do, with one extra rule: \(i\cdot i = -1\). For example,
 </p>
 \[ (1+i)(2+i) = 2 + i + 2i + i\cdot i = 1 + 3i. \]
 <p>
-	A number whose square is negative? On the number line <Ref to="prelude/toolkit" hash="squares-are-not-negative">there is none</Ref>. But now we are in the plane, where multiplying is a movement. Multiply every point by \(i\): \(x + iy\) goes to \(ix - y\), that is, the point \((x,y)\) goes to \((-y,x)\). This is a <Ref to="prelude/toolkit" hash="dot-product">quarter turn</Ref> anticlockwise about \(0\). Do it twice and you have made half a turn, which carries every point to the opposite one, and \(1\) to \(-1\). That is all the rule \(i\cdot i = -1\) says.
+	A number whose square is negative? On the number line <Ref to="prelude/remainders" hash="squares-are-not-negative">there is none</Ref>. But now we are in the plane, where multiplying is a movement. Multiply every point by \(i\): \(x + iy\) goes to \(ix - y\), that is, the point \((x,y)\) goes to \((-y,x)\). This is a <Ref to="prelude/distance" hash="dot-product">quarter turn</Ref> anticlockwise about \(0\). Do it twice and you have made half a turn, which carries every point to the opposite one, and \(1\) to \(-1\). That is all the rule \(i\cdot i = -1\) says.
 </p>
 <p>
 	And multiplying by some other number \(z\)? It takes \(1\) to \(z\), and it takes \(i\) to \(iz\), a quarter turn further on and just as far from \(0\). Since products open like brackets, all the squares of the grid go along with these two. So the whole plane turns, and it is stretched alike in every direction.
@@ -875,7 +875,7 @@
 </Figure>
 
 <p>
-	There is one rule to remember. To multiply two complex numbers, <strong>multiply their distances from \(0\) and add their angles</strong>. The distance of \(z = x + iy\) from \(0\) is written \(\abs z\), and by <Ref to="prelude/toolkit" hash="distance">Pythagoras</Ref> \(\abs z^2 = x^2 + y^2\). Take \((1+i)^2 = 1 + 2i - 1 = 2i\): the angle has gone from \(45^\circ\) to \(90^\circ\), and the distance from \(\sqrt2\) to \(2\).
+	There is one rule to remember. To multiply two complex numbers, <strong>multiply their distances from \(0\) and add their angles</strong>. The distance of \(z = x + iy\) from \(0\) is written \(\abs z\), and by <Ref to="prelude/distance" hash="distance">Pythagoras</Ref> \(\abs z^2 = x^2 + y^2\). Take \((1+i)^2 = 1 + 2i - 1 = 2i\): the angle has gone from \(45^\circ\) to \(90^\circ\), and the distance from \(\sqrt2\) to \(2\).
 </p>
 <p>
 	We can divide, too. To undo a multiplication by \(z\), turn back by the same angle and shrink where \(z\) stretched. The mirror image \(\bar z = x - iy\) of \(z\) in the level axis (read “\(z\) bar”) has the opposite angle, and \(z\bar z = (x+iy)(x-iy) = x^2 + y^2 = \abs z^2\). So

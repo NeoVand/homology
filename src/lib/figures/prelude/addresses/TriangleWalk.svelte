@@ -17,7 +17,7 @@
 	import { Touch, change, frame, onPlane } from '$lib/three/touch';
 	import { lattice } from '$lib/three/wire';
 	import { num, t } from '$lib/i18n';
-	import { turns } from './toolkit';
+	import { turns } from '$lib/figures/prelude/toolkit/toolkit';
 
 	type View = 'turn' | 'walk' | 'inside';
 	let view = $state<View>('turn');

@@ -14,7 +14,7 @@
 	import { change, fit, pixels } from '$lib/three/touch';
 	import { renderMathInText } from '$lib/katex/render';
 	import { t } from '$lib/i18n';
-	import { cutSquares, divisions, gcd } from './toolkit';
+	import { cutSquares, divisions, gcd } from '$lib/figures/prelude/toolkit/toolkit';
 
 	const MOST = 48;
 	let view = $state<'sheet' | 'rods'>('sheet');

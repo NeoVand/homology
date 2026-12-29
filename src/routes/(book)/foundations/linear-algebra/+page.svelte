@@ -223,7 +223,7 @@
 <h3>The rules of the game</h3>
 
 <p>
-	Arrows are not the only things that can be added and scaled. <Ref to="prelude/toolkit" hash="polynomials">Polynomials</Ref>, expressions like \(x^2 + 1\) made of powers of a letter, can: \((x^2 + 1) + (3x - 1) = x^2 + 3x\). So can sound
+	Arrows are not the only things that can be added and scaled. <Ref to="prelude/remainders" hash="polynomials">Polynomials</Ref>, expressions like \(x^2 + 1\) made of powers of a letter, can: \((x^2 + 1) + (3x - 1) = x^2 + 3x\). So can sound
 	waves, temperature maps and, as we will see, sets of edges in a network. Rather than develop a separate theory for each,
 	mathematicians list the rules that adding and scaling always obey, and call anything that obeys them a <em>vector space</em>. Every
 	theorem proved from the rules then applies to all of these examples at once.
@@ -515,7 +515,7 @@
 	\[ A\mathbf x = x_1\,\mathbf a_1 + x_2\,\mathbf a_2 + \dots + x_n\,\mathbf a_n. \]
 	For example,
 	\[ \begin{aligned} \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}\begin{pmatrix} 3 \\ -1 \end{pmatrix} &= 3\begin{pmatrix} 1 \\ 2 \end{pmatrix} - 1\begin{pmatrix} 2 \\ 4 \end{pmatrix} \\ &= \begin{pmatrix} 1 \\ 2 \end{pmatrix}. \end{aligned} \]
-	The same answer comes out row by row: entry \(i\) of \(A\mathbf x\) is \(a_{i1}x_1 + \dots + a_{in}x_n\), the <em>dot product</em> of row \(i\) with \(\mathbf x\) (<Ref to="prelude/toolkit" hash="dot-product">the bag</Ref> has it too: it is \(0\) when two arrows are perpendicular). Here \(1\cdot 3 + 2\cdot(-1) = 1\) and \(2 \cdot 3 + 4\cdot(-1) = 2\). The
+	The same answer comes out row by row: entry \(i\) of \(A\mathbf x\) is \(a_{i1}x_1 + \dots + a_{in}x_n\), the <em>dot product</em> of row \(i\) with \(\mathbf x\) (<Ref to="prelude/distance" hash="dot-product">the bag</Ref> has it too: it is \(0\) when two arrows are perpendicular). Here \(1\cdot 3 + 2\cdot(-1) = 1\) and \(2 \cdot 3 + 4\cdot(-1) = 2\). The
 	row way is how most people compute by hand; the column way is the one that explains things.
 </p>
 
@@ -553,7 +553,7 @@
 <p>
 	Next comes a side trip, which you may skip. Volumes lead to one of the oldest open questions about matrices. Fill a square table with
 	\(+1\)s and \(-1\)s: how far from \(0\) can its determinant be? Think of the rows as the edges of a box. A box with edges of given
-	lengths has the largest volume when its edges are perpendicular, and two rows are <Ref to="prelude/toolkit" hash="perpendicular">perpendicular</Ref> when their dot product is \(0\). For
+	lengths has the largest volume when its edges are perpendicular, and two rows are <Ref to="prelude/distance" hash="perpendicular">perpendicular</Ref> when their dot product is \(0\). For
 	\(2\times2\) tables the best is \(\begin{pmatrix} 1 & 1 \\ 1 & -1\end{pmatrix}\), whose rows have dot product \(1 - 1 = 0\) and whose
 	determinant is \(-2\): an area of \(2\). Jacques Hadamard proved in 1893 that an \(n\times n\) table of \(\pm1\)s has
 	\(\abs{\det}\le n^{n/2}\), with equality if and only if every two rows are perpendicular <Cite k="hadamard1893" />. Tables like that

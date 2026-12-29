@@ -476,7 +476,7 @@
 	<p>The boundary of an oriented \(k\)-simplex is</p>
 	\[ \partial[v_0, \dots, v_k] = \sum_{i=0}^{k} (-1)^i\, [v_0, \dots, \hat v_i, \dots, v_k], \]
 	<p>
-		where the hat over \(v_i\) means “leave \(v_i\) out”. The factor \((-1)^i\) is only a way to write the alternating signs: <Ref to="prelude/toolkit" hash="powers-of-minus-one">it is</Ref> \(+1\) for \(i = 0, 2, 4, \dots\) and \(-1\) for \(i = 1, 3, 5, \dots\) The boundary of a chain is defined by \(\partial\big(\sum a_\sigma \sigma\big) = \sum a_\sigma \,
+		where the hat over \(v_i\) means “leave \(v_i\) out”. The factor \((-1)^i\) is only a way to write the alternating signs: <Ref to="prelude/remainders" hash="powers-of-minus-one">it is</Ref> \(+1\) for \(i = 0, 2, 4, \dots\) and \(-1\) for \(i = 1, 3, 5, \dots\) The boundary of a chain is defined by \(\partial\big(\sum a_\sigma \sigma\big) = \sum a_\sigma \,
 		\partial\sigma\). This gives homomorphisms \(\partial_k\colon C_k(K) \to C_{k-1}(K)\), with \(\partial_0 = 0\).
 	</p>
 </Definition>

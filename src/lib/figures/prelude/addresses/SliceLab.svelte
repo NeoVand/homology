@@ -20,7 +20,7 @@
 	import { veil } from '$lib/three/veil';
 	import { num, t } from '$lib/i18n';
 	import { theme } from '$lib/theme';
-	import { texNum } from './toolkit';
+	import { texNum } from '$lib/figures/prelude/toolkit/toolkit';
 
 	type View = 'ball' | 'cones' | 'cut';
 	let view = $state<View>('ball');
@@ -121,10 +121,16 @@
 				step(dt) {
 					clock += reducedMotion || hand.held ? 0 : dt;
 					const goal = whole ? 1 : 0;
-					return [h.step(z, dt, reducedMotion), gl.step(goal, dt, reducedMotion), warm.step(touch.hot || touch.held ? 1 : 0, dt, reducedMotion), hand.held, ...rings.map((r) => r.k.step(r.h >= low - 1e-6 && r.h <= high + 1e-6 ? 1 : 0, dt, reducedMotion))].some(Boolean);
+					return [
+						h.step(z, dt, reducedMotion),
+						gl.step(goal, dt, reducedMotion),
+						warm.step(touch.hot || touch.held ? 1 : 0, dt, reducedMotion),
+						hand.held,
+						...rings.map((r) => r.k.step(r.h >= low - 1e-6 && r.h <= high + 1e-6 ? 1 : 0, dt, reducedMotion))
+					].some(Boolean);
 				},
 				pose() {
-					frame(ctx, narrow ? { w: 5, h: 5.2 } : { w: 7, h: 4.75 });
+					frame(ctx, narrow ? { w: 5.4, h: 5.2 } : { w: 7, h: 4.75 });
 					G.rotation.set(hand.up, hand.side + 0.1 * clock, 0);
 					// the sheet has left before the glass comes
 					const [out, glass] = [1 - seg(gl.x, 0, 0.45), seg(gl.x, 0.4, 1)];
@@ -258,7 +264,12 @@
 					since += reducedMotion ? 0 : dt;
 					const goal = (k: keyof typeof meets) => (world && kind === k && Math.abs(angle.x - tilt) < 0.4 ? 1 : 0);
 					const was = Object.values(meets).some((f) => f.x > 0.01);
-					const moving = [angle.step(tilt, dt, reducedMotion), warm.step(touch.hot || touch.held ? 1 : 0, dt, reducedMotion), hand.held, ...(['ellipse', 'parabola', 'hyperbola'] as const).map((k) => meets[k].step(goal(k), dt, reducedMotion))].some(Boolean);
+					const moving = [
+						angle.step(tilt, dt, reducedMotion),
+						warm.step(touch.hot || touch.held ? 1 : 0, dt, reducedMotion),
+						hand.held,
+						...(['ellipse', 'parabola', 'hyperbola'] as const).map((k) => meets[k].step(goal(k), dt, reducedMotion))
+					].some(Boolean);
 					if (!was && world) since = 0;
 					return moving;
 				},
@@ -384,11 +395,27 @@
 		if (view === 'cut') {
 			const deg = num(Math.round(tilt));
 			if (kind === 'circle') return t('The sheet is level. Tilt it.', 'صفحه افقی است. کجش کنید.');
-			if (kind === 'ellipse') return world ? t('The path of a comet, with the sun off to one side.', 'مسیرِ یک دنباله‌دار، با خورشیدی که وسط نیست.') : t(`Tilted by ${deg}°, less than the side of the cone: the curve comes round.`, `${deg} درجه کج، کمتر از یالِ مخروط: منحنی بسته می‌شود.`);
-			if (kind === 'parabola') return world ? t('The path of a ball that you throw.', 'مسیرِ توپی که پرتاب می‌کنید.') : t('Tilted by 45°, exactly like the side of the cone: the curve never closes.', '۴۵ درجه کج، درست مثلِ یالِ مخروط: منحنی هیچ‌وقت بسته نمی‌شود.');
-			return world ? t('The light of a lamp leaves its shade in two cones, and the wall is the sheet of glass.', 'نورِ چراغ از دو سرِ حباب به شکلِ دو مخروط بیرون می‌آید، و دیوار همان صفحهٔ شیشه‌ای است.') : tilt < 57 ? t(`Tilted by ${deg}°, steeper than the side of the cone. The other cone is cut as well, further out.`, `${deg} درجه کج، تندتر از یالِ مخروط. مخروطِ دیگر هم بریده می‌شود، کمی دورتر.`) : t(`Tilted by ${deg}°, steeper than the side of the cone: the curve comes in two pieces.`, `${deg} درجه کج، تندتر از یالِ مخروط: منحنی دو تکه است.`);
+			if (kind === 'ellipse')
+				return world
+					? t('The path of a comet, with the sun off to one side.', 'مسیرِ یک دنباله‌دار، با خورشیدی که وسط نیست.')
+					: t(`Tilted by ${deg}°, less than the side of the cone: the curve comes round.`, `${deg} درجه کج، کمتر از یالِ مخروط: منحنی بسته می‌شود.`);
+			if (kind === 'parabola')
+				return world
+					? t('The path of a ball that you throw.', 'مسیرِ توپی که پرتاب می‌کنید.')
+					: t('Tilted by 45°, exactly like the side of the cone: the curve never closes.', '۴۵ درجه کج، درست مثلِ یالِ مخروط: منحنی هیچ‌وقت بسته نمی‌شود.');
+			return world
+				? t('The light of a lamp leaves its shade in two cones, and the wall is the sheet of glass.', 'نورِ چراغ از دو سرِ حباب به شکلِ دو مخروط بیرون می‌آید، و دیوار همان صفحهٔ شیشه‌ای است.')
+				: tilt < 57
+					? t(
+							`Tilted by ${deg}°, steeper than the side of the cone. The other cone is cut as well, further out.`,
+							`${deg} درجه کج، تندتر از یالِ مخروط. مخروطِ دیگر هم بریده می‌شود، کمی دورتر.`
+						)
+					: t(`Tilted by ${deg}°, steeper than the side of the cone: the curve comes in two pieces.`, `${deg} درجه کج، تندتر از یالِ مخروط: منحنی دو تکه است.`);
 		}
-		if (whole) return view === 'ball' ? t('All its circles together are a sphere of radius \\(2\\).', 'همهٔ دایره‌ها با هم کره‌ای به شعاعِ \\(2\\) می‌سازند.') : t('All its circles together are two cones, tip to tip.', 'همهٔ دایره‌ها با هم دو مخروط می‌سازند که نوکشان به هم چسبیده.');
+		if (whole)
+			return view === 'ball'
+				? t('All its circles together are a sphere of radius \\(2\\).', 'همهٔ دایره‌ها با هم کره‌ای به شعاعِ \\(2\\) می‌سازند.')
+				: t('All its circles together are two cones, tip to tip.', 'همهٔ دایره‌ها با هم دو مخروط می‌سازند که نوکشان به هم چسبیده.');
 		const r2 = Math.round((view === 'ball' ? 4 - z * z : z * z) * 100) / 100;
 		const r = Math.sqrt(r2);
 		const exact = Math.abs(r * 100 - Math.round(r * 100)) < 1e-6;
@@ -400,7 +427,13 @@
 
 <div bind:clientWidth={W}>
 	{#key narrow}
-		<Scene3D {setup} height={narrow ? (view === 'cut' ? 560 : 330) : 400} camera={{ position: [0, 0, 14], fov: 24 }} controls={false} label={t('Shapes in space and their slices', 'شکل‌هایی در فضا و برش‌هایشان')} />
+		<Scene3D
+			{setup}
+			height={narrow ? (view === 'cut' ? 560 : 330) : 400}
+			camera={{ position: [0, 0, 14], fov: 24 }}
+			controls={false}
+			label={t('Shapes in space and their slices', 'شکل‌هایی در فضا و برش‌هایشان')}
+		/>
 	{/key}
 </div>
 <div class="readout" aria-live="polite">
@@ -427,8 +460,10 @@
 			onclick={() => {
 				whole = !whole;
 				api?.wake();
-			}}>{t('The whole surface', 'تمامِ سطح')}</Button
+			}}
 		>
+			{t('The whole surface', 'تمامِ سطح')}
+		</Button>
 	{/if}
 </Controls>
 

@@ -448,7 +448,7 @@
 	<p>مرزِ یک \(k\)-سادک جهت‌دار برابر است با</p>
 	\[ \partial[v_0, \dots, v_k] = \sum_{i=0}^{k} (-1)^i\, [v_0, \dots, \hat v_i, \dots, v_k], \]
 	<p>
-		که در آن کلاهِ روی \(v_i\) یعنی «\(v_i\) را کنار بگذار». \((-1)^i\) هم فقط راهی است برای نوشتنِ علامت‌های یک‌درمیان: به ازای \(i = 0, 2, 4, \dots\) <Ref to="prelude/toolkit" hash="powers-of-minus-one">می‌شود</Ref> \(+1\) و به ازای \(i = 1, 3, 5, \dots\) می‌شود \(-1\). مرزِ زنجیر را با \(\partial\big(\sum a_\sigma \sigma\big) = \sum a_\sigma \, \partial\sigma\) تعریف می‌کنیم. به این ترتیب
+		که در آن کلاهِ روی \(v_i\) یعنی «\(v_i\) را کنار بگذار». \((-1)^i\) هم فقط راهی است برای نوشتنِ علامت‌های یک‌درمیان: به ازای \(i = 0, 2, 4, \dots\) <Ref to="prelude/remainders" hash="powers-of-minus-one">می‌شود</Ref> \(+1\) و به ازای \(i = 1, 3, 5, \dots\) می‌شود \(-1\). مرزِ زنجیر را با \(\partial\big(\sum a_\sigma \sigma\big) = \sum a_\sigma \, \partial\sigma\) تعریف می‌کنیم. به این ترتیب
 		هم‌ریختی‌های \(\partial_k\colon C_k(K) \to C_{k-1}(K)\) به دست می‌آیند، با \(\partial_0 = 0\).
 	</p>
 </Definition>

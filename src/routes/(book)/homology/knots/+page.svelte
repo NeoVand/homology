@@ -114,7 +114,7 @@
 <h3 id="torus-knots">Threads on a torus</h3>
 
 <p>
-	Wind a thread evenly around a torus, \(p\) times the long way round and \(q\) times around the tube, and join its two ends. For \(p = 2\) and \(q = 3\) this works well: the thread comes back to where it began after its last round, and not before. Now try \(6\) and \(4\). After \(3\) rounds one way and \(2\) the other the thread is home already. Half of the rounds are still missing, and we need a second thread beside it. The number of threads is the <Ref to="prelude/toolkit" hash="common-divisors">greatest common divisor</Ref> of \(p\) and \(q\).
+	Wind a thread evenly around a torus, \(p\) times the long way round and \(q\) times around the tube, and join its two ends. For \(p = 2\) and \(q = 3\) this works well: the thread comes back to where it began after its last round, and not before. Now try \(6\) and \(4\). After \(3\) rounds one way and \(2\) the other the thread is home already. Half of the rounds are still missing, and we need a second thread beside it. The number of threads is the <Ref to="prelude/remainders" hash="common-divisors">greatest common divisor</Ref> of \(p\) and \(q\).
 </p>
 
 <Figure num="3.7.2" title="Threads on a torus" hint="Choose two numbers · switch to ropes · drag">
@@ -509,7 +509,7 @@
 <h2 id="polynomials">Knot polynomials</h2>
 
 <p>
-	So far our invariants have been numbers, which say little, and groups, which are hard to compare. A polynomial lies nicely in between: it says more than one number, and anyone can see whether <Ref to="prelude/toolkit" hash="polynomials">two polynomials</Ref> are the same: they must have the same number in front of every power. Those of this section may also contain <Ref to="prelude/toolkit" hash="powers">negative powers</Ref> of the variable, as in \(t - 1 + t^{-1}\), where \(t^{-1}\) is \(1/t\). One multiplies them term by term, as ever: \((t - 1)(1 + t^{-1}) = t + 1 - 1 - t^{-1} = t - t^{-1}\). Such an expression is called a <dfn>Laurent polynomial</dfn>.
+	So far our invariants have been numbers, which say little, and groups, which are hard to compare. A polynomial lies nicely in between: it says more than one number, and anyone can see whether <Ref to="prelude/remainders" hash="polynomials">two polynomials</Ref> are the same: they must have the same number in front of every power. Those of this section may also contain <Ref to="prelude/remainders" hash="powers">negative powers</Ref> of the variable, as in \(t - 1 + t^{-1}\), where \(t^{-1}\) is \(1/t\). One multiplies them term by term, as ever: \((t - 1)(1 + t^{-1}) = t + 1 - 1 - t^{-1} = t - t^{-1}\). Such an expression is called a <dfn>Laurent polynomial</dfn>.
 </p>
 
 <h3 id="alexander-polynomial">The Alexander polynomial: homology of a cover</h3>

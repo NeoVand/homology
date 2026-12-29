@@ -7,7 +7,7 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import { renderMathInText } from '$lib/katex/render';
 	import { t } from '$lib/i18n';
-	import { rules, show, total } from './toolkit';
+	import { rules, show, total } from '$lib/figures/prelude/toolkit/toolkit';
 
 	let which = $state('odd');
 	let n = $state(4);

@@ -1,4 +1,4 @@
-// Works cited in 0.2 “Packing for the Journey”.
+// Works cited in the chapters that pack the bag (0.2 to 0.6).
 import type { Work } from '../index';
 
 export const works: Work[] = [
@@ -64,14 +64,23 @@ export const works: Work[] = [
 		kind: 'paper'
 	},
 	{
-		key: 'mactutor-trigonometric',
-		authors: ['J. J. O’Connor', 'E. F. Robertson'],
-		label: 'O’Connor & Robertson',
-		year: 1996,
-		title: 'The trigonometric functions',
-		venue: 'MacTutor History of Mathematics Archive, University of St Andrews',
-		url: 'https://mathshistory.st-andrews.ac.uk/HistTopics/Trigonometric_functions/',
+		key: 'kolpas2016',
+		authors: ['Sid J. Kolpas'],
+		year: 2016,
+		title: 'Mathematical Treasure: James A. Garfield’s Proof of the Pythagorean Theorem',
+		venue: 'Convergence, Mathematical Association of America (on the New-England Journal of Education 3 (14), 1 April 1876, p. 161)',
+		url: 'https://old.maa.org/node/735894',
 		free: true,
 		kind: 'web'
+	},
+	{
+		key: 'loomis1940',
+		authors: ['Elisha Scott Loomis'],
+		year: 1940,
+		title: 'The Pythagorean Proposition',
+		venue: 'second edition, Ann Arbor; reprinted by the National Council of Teachers of Mathematics, Washington, 1968',
+		url: 'https://files.eric.ed.gov/fulltext/ED037335.pdf',
+		free: true,
+		kind: 'book'
 	}
 ];

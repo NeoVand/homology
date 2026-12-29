@@ -375,8 +375,8 @@
 </Definition>
 
 <p>
-	Why does one equation hold two conditions? Here \(x^{\mathsf T}y\) is short for the sum of the products \(x(e)\,y(e)\) over all the edges, the dot product of two long lists. It is \(0\) when the lists are <Ref to="prelude/toolkit" hash="perpendicular">perpendicular</Ref>, and \(\|x\|^2 = x^{\mathsf T}x\) is the sum of the squares, the <em>energy</em> of <Ref to="cohomology/cochains" hash="hodge-decomposition" />. A matrix may cross from one factor to the other if it is transposed on the way, so \(h^{\mathsf T}\delta_0\delta_0^{\mathsf T}h = (\delta_0^{\mathsf T}h)^{\mathsf T}(\delta_0^{\mathsf T}h) = \|\delta_0^{\mathsf T}h\|^2\). The other half works the same way. Together
-	\(h^{\mathsf T}L_1h = \|\delta_0^{\mathsf T}h\|^2 + \|\delta_1h\|^2\), and <Ref to="prelude/toolkit" hash="squares-are-not-negative">a sum of squares</Ref> is zero only if every one of them is.
+	Why does one equation hold two conditions? Here \(x^{\mathsf T}y\) is short for the sum of the products \(x(e)\,y(e)\) over all the edges, the dot product of two long lists. It is \(0\) when the lists are <Ref to="prelude/distance" hash="perpendicular">perpendicular</Ref>, and \(\|x\|^2 = x^{\mathsf T}x\) is the sum of the squares, the <em>energy</em> of <Ref to="cohomology/cochains" hash="hodge-decomposition" />. A matrix may cross from one factor to the other if it is transposed on the way, so \(h^{\mathsf T}\delta_0\delta_0^{\mathsf T}h = (\delta_0^{\mathsf T}h)^{\mathsf T}(\delta_0^{\mathsf T}h) = \|\delta_0^{\mathsf T}h\|^2\). The other half works the same way. Together
+	\(h^{\mathsf T}L_1h = \|\delta_0^{\mathsf T}h\|^2 + \|\delta_1h\|^2\), and <Ref to="prelude/remainders" hash="squares-are-not-negative">a sum of squares</Ref> is zero only if every one of them is.
 	So a harmonic flow passes every triangle test and is balanced at every vertex, like the third part of the flow in
 	<Ref to="cohomology/cochains" />.
 </p>
@@ -978,7 +978,7 @@
 
 <p>
 	Why whole numbers? They count something that cannot change a little. For a crystal the number is a total curvature, over the torus of all the
-	momenta its electrons can have, and Figure 4.8.12 lets you add up one like it. The rim knows the number too. In the model crystal
+	momenta its electrons can have, and Figure 4.8.13 lets you add up one like it. The rim knows the number too. In the model crystal
 	of that figure, a sheet whose number is \(\nu\) has \(|\nu|\) one-way lanes along each edge <Cite k="qi-wu-zhang2006" />.
 </p>
 

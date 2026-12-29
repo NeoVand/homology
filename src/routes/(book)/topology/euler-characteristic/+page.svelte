@@ -140,7 +140,7 @@
 </Figure>
 
 <p>
-	The five <dfn>Platonic solids</dfn> make a good first test. They have no dents (the word for that is <em>convex</em>), all their faces are copies of one <Ref to="prelude/toolkit" hash="polygons">regular polygon</Ref>, and the same number of faces meets at every corner.
+	The five <dfn>Platonic solids</dfn> make a good first test. They have no dents (the word for that is <em>convex</em>), all their faces are copies of one <Ref to="prelude/addresses" hash="polygons">regular polygon</Ref>, and the same number of faces meets at every corner.
 </p>
 
 <div class="table-wrap">
@@ -801,7 +801,7 @@
 </KeyIdea>
 
 <p>
-	Now we can keep a promise from the last chapter: why can no torus be triangulated with fewer than seven vertices? In a triangulated closed surface every triangle has \(3\) edges and every edge lies in \(2\) triangles, so \(3F = 2E\) and \(F = \tfrac23E\). On a torus \(V - E + F = 0\), so \(V = E - \tfrac23E = \tfrac13E\) and \(E = 3V\). But there can be at most one edge for every <Ref to="prelude/toolkit" hash="choose">pair of vertices</Ref>, \(\binom{V}{2} = V(V-1)/2\) in all. So \(3V \le V(V-1)/2\). Double both sides and divide by \(V\): \(6 \le V - 1\), and \(V \ge 7\). With seven vertices we need \(21\) edges, and there are \(21\) pairs. The seven-vertex
+	Now we can keep a promise from the last chapter: why can no torus be triangulated with fewer than seven vertices? In a triangulated closed surface every triangle has \(3\) edges and every edge lies in \(2\) triangles, so \(3F = 2E\) and \(F = \tfrac23E\). On a torus \(V - E + F = 0\), so \(V = E - \tfrac23E = \tfrac13E\) and \(E = 3V\). But there can be at most one edge for every <Ref to="prelude/remainders" hash="choose">pair of vertices</Ref>, \(\binom{V}{2} = V(V-1)/2\) in all. So \(3V \le V(V-1)/2\). Double both sides and divide by \(V\): \(6 \le V - 1\), and \(V \ge 7\). With seven vertices we need \(21\) edges, and there are \(21\) pairs. The seven-vertex
 	torus had no choice: every pair of its vertices had to be joined.
 </p>
 
@@ -892,7 +892,7 @@
 
 <p>
 	The Euler characteristic turns up far beyond counting. Here is the promised answer to Descartes’s puzzle. A face with \(k\) corners
-	has angles adding up to \((k - 2) \times 180°\), as you know from <Ref to="prelude/toolkit" hash="polygons">the walk round a polygon</Ref>. Add this up over all the faces. A face
+	has angles adding up to \((k - 2) \times 180°\), as you know from <Ref to="prelude/addresses" hash="polygons">the walk round a polygon</Ref>. Add this up over all the faces. A face
 	with \(k\) corners also has \(k\) edges, and every edge borders two faces, so the \(k\)’s add up to \(2E\), and the angles of all the faces
 	together come to
 	\[ 2E \times 180° - F \times 360° \;=\; 360° \times (E - F). \]

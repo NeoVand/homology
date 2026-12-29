@@ -16,7 +16,7 @@
 	import { Thread, evenly, lightGLSL } from '$lib/three/thread';
 	import { Touch, change, fit } from '$lib/three/touch';
 	import { t } from '$lib/i18n';
-	import { tests, texNum, type TestName } from './toolkit';
+	import { tests, texNum, type TestName } from '$lib/figures/prelude/toolkit/toolkit';
 
 	let W = $state(800);
 	const narrow = $derived(W < 560);

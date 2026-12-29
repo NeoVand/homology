@@ -13,7 +13,7 @@
 	import { change, fit } from '$lib/three/touch';
 	import { renderMathInText } from '$lib/katex/render';
 	import { t } from '$lib/i18n';
-	import { gcd } from './toolkit';
+	import { gcd } from '$lib/figures/prelude/toolkit/toolkit';
 
 	let n = $state(12);
 	let k = $state(4);

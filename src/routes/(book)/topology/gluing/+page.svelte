@@ -687,7 +687,7 @@
 </p>
 \[ D^2/\partial D^2 \cong S^2. \]
 <p>
-	The same is true in every dimension, and here are the names. \(D^n\) is the set of points of \(\R^n\) at <Ref to="prelude/toolkit" hash="distance-in-n">distance</Ref> at most \(1\) from the origin, a solid ball. \(S^{n-1}\), its rim, is the set of those at distance exactly \(1\). For \(n = 4\) nobody can picture them, but distance is still the root of a sum of squares. Then \(D^n/\partial D^n \cong S^n\). The case \(n = 1\) is our very first gluing: the “rim” of a segment \([0, 1]\) is its two end
+	The same is true in every dimension, and here are the names. \(D^n\) is the set of points of \(\R^n\) at <Ref to="prelude/distance" hash="distance-in-n">distance</Ref> at most \(1\) from the origin, a solid ball. \(S^{n-1}\), its rim, is the set of those at distance exactly \(1\). For \(n = 4\) nobody can picture them, but distance is still the root of a sum of squares. Then \(D^n/\partial D^n \cong S^n\). The case \(n = 1\) is our very first gluing: the “rim” of a segment \([0, 1]\) is its two end
 	points, and collapsing them to one gives a circle. Figure 2.2.7 shows the disk and four more collapses.
 </p>
 

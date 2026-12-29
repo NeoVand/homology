@@ -156,7 +156,7 @@
 </p>
 <p>
 	A point of the plane is a pair of numbers \(x = (x_1, x_2)\), which say how far east it lies and how far north. The
-	<strong>straight-line distance</strong> between \(x\) and \(y = (y_1, y_2)\) comes from <Ref to="prelude/toolkit" hash="distance">Pythagoras’ theorem</Ref>. The step
+	<strong>straight-line distance</strong> between \(x\) and \(y = (y_1, y_2)\) comes from <Ref to="prelude/distance" hash="distance">Pythagoras’ theorem</Ref>. The step
 	east–west and the step north–south are the two short sides of a right triangle, and the straight line is the long side:
 </p>
 \[ d_2(x, y) = \sqrt{(x_1 - y_1)^2 + (x_2 - y_2)^2}. \]
@@ -193,7 +193,7 @@
 <p>
 	Each rule is common sense. Distances are never negative, and the only point at distance zero from you is yourself. The way
 	there is as long as the way back. And the triangle inequality says that a detour through \(y\) can never be a shortcut: going
-	from \(x\) to \(z\) directly is at most as long as going via \(y\). All three of our distances obey all three rules. For the straight-line distance, the third rule says that one side of a triangle is never longer than the other two together, an old theorem of Euclid’s, and we take it from him. The distance along a line, \(d(x, y) = \abs{x - y}\) for real numbers, obeys the rules too. So does the straight-line distance in any dimension \(n\), where \(\R^n\) (read “R n”) is the set of lists of \(n\) real numbers: <Ref to="prelude/toolkit" hash="distance-in-n">square the \(n\) differences, add them up and take the root</Ref>.
+	from \(x\) to \(z\) directly is at most as long as going via \(y\). All three of our distances obey all three rules. For the straight-line distance, the third rule says that one side of a triangle is never longer than the other two together, an old theorem of Euclid’s, and we take it from him. The distance along a line, \(d(x, y) = \abs{x - y}\) for real numbers, obeys the rules too. So does the straight-line distance in any dimension \(n\), where \(\R^n\) (read “R n”) is the set of lists of \(n\) real numbers: <Ref to="prelude/distance" hash="distance-in-n">square the \(n\) differences, add them up and take the root</Ref>.
 </p>
 <p>
 	A slightly mischievous example shows how loose the definition is. On <em>any</em> set, declare that the distance between two
@@ -530,7 +530,7 @@
 	continuity. Let us discover the property on the real line first, where we can draw graphs.
 </p>
 <p>
-	Draw the <Ref to="prelude/toolkit" hash="graphs">graph</Ref> of a function \(f\). Informally, \(f\) is continuous if you can draw its graph without lifting your pen. Look at
+	Draw the <Ref to="prelude/addresses" hash="graphs">graph</Ref> of a function \(f\). Informally, \(f\) is continuous if you can draw its graph without lifting your pen. Look at
 	the function with a jump in Figure 2.1.5. Near \(a = 2\), the inputs are very close to each other, but the outputs leap from
 	about \(0.6\) to about \(1.6\). Points that were neighbours have been torn apart. Continuity is the promise that this never
 	happens: <em>inputs that are close enough produce outputs that are close</em>.
@@ -641,7 +641,7 @@
 </Intuition>
 
 <p id="cos-and-sin">
-	One of the examples below is the <Ref to="prelude/toolkit" hash="cos-and-sin">walk round the circle</Ref> that we packed for the journey, with its two functions, cosine and sine. Stand on the unit circle at \((1, 0)\), the point farthest to the
+	One of the examples below is the <Ref to="prelude/circle" hash="cos-and-sin">walk round the circle</Ref> that we packed for the journey, with its two functions, cosine and sine. Stand on the unit circle at \((1, 0)\), the point farthest to the
 	right, and walk anticlockwise. After a fraction \(t\) of a full turn you have reached some point of the plane, and its two
 	coordinates are written \((\cos 2\pi t, \sin 2\pi t)\): the cosine says how far to the right of the centre you are, the sine how
 	far above it. At \(t = \tfrac14\) you are at the top, \((0, 1)\). At \(t = \tfrac12\) you are at the far left, \((-1, 0)\). And
@@ -739,7 +739,7 @@
 			\(y \mapsto (y - c)/(d - c)\).
 		</li>
 		<li>
-			More surprisingly, \((0, 1) \cong \R\). Here the <dfn>tangent</dfn> helps, the sine divided by the cosine: \(\tan\theta = \sin\theta/\cos\theta\), the <Ref to="prelude/toolkit" hash="cos-and-sin-rules">slope of the radius</Ref>. At the angle \(\theta = 0\) it is \(0\). Climb towards a quarter turn, and the sine
+			More surprisingly, \((0, 1) \cong \R\). Here the <dfn>tangent</dfn> helps, the sine divided by the cosine: \(\tan\theta = \sin\theta/\cos\theta\), the <Ref to="prelude/circle" hash="cos-and-sin-rules">slope of the radius</Ref>. At the angle \(\theta = 0\) it is \(0\). Climb towards a quarter turn, and the sine
 			approaches \(1\) while the cosine shrinks to \(0\), so the tangent grows beyond all bounds; turn the other way, and it falls
 			below all bounds. While \(x\) goes from \(0\) to \(1\), the angle \(\pi(x - \tfrac12)\) goes from a quarter turn clockwise to a quarter turn anticlockwise. So \(x \mapsto \tan\!\big(\pi(x - \tfrac12)\big)\) stretches the short interval along the entire line, faster
 			and faster near the ends, and Figure 2.1.10 below draws it as a shadow. Topology cannot see length, not even the difference

@@ -848,7 +848,7 @@
 </p>
 
 <p>
-	Other points of the unit circle turn the plane too, each by its own angle. You know from <Ref to="prelude/toolkit" hash="cos-and-sin">the walk round the circle</Ref> that the point at angle \(\theta\) on the unit circle is \((\cos\theta, \sin\theta)\). As a complex number it is written
+	Other points of the unit circle turn the plane too, each by its own angle. You know from <Ref to="prelude/circle" hash="cos-and-sin">the walk round the circle</Ref> that the point at angle \(\theta\) on the unit circle is \((\cos\theta, \sin\theta)\). As a complex number it is written
 	\[ e^{i\theta} = \cos\theta + i\sin\theta. \]
 	For us, \(e^{i\theta}\) is only a name for this point: \(e^{i\pi/2} = i\), \(e^{i\pi} = -1\), and \(e^{2\pi i} = 1\), since a full
 	turn brings you home. Multiplying by \(e^{i\theta}\) carries \(1\) to \(e^{i\theta}\), and \(i\) to the point a quarter turn

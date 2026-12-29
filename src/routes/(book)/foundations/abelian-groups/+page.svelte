@@ -215,7 +215,7 @@
 </Warning>
 
 <p>
-	A picture worth keeping: in the plane \(\R^2\), where points are added coordinate by coordinate, take \(H\) to be a straight line through the origin, for example all multiples of \((2, 1)\): the line through \((0,0)\) and \((2,1)\). <Ref to="prelude/toolkit" hash="adding-points">Add</Ref> \((0, 3)\) to each of its points, and every point moves three steps up. You get the same line, higher. So the cosets of \(H\) are the lines <em>parallel</em> to \(H\), and every point of the plane lies on exactly one of them.
+	A picture worth keeping: in the plane \(\R^2\), where points are added coordinate by coordinate, take \(H\) to be a straight line through the origin, for example all multiples of \((2, 1)\): the line through \((0,0)\) and \((2,1)\). <Ref to="prelude/addresses" hash="adding-points">Add</Ref> \((0, 3)\) to each of its points, and every point moves three steps up. You get the same line, higher. So the cosets of \(H\) are the lines <em>parallel</em> to \(H\), and every point of the plane lies on exactly one of them.
 </p>
 
 <p>
@@ -262,7 +262,7 @@
 	<p>
 		In Berlin, in 1770–71, he met this theorem. He was studying why the known formulas for equations of
 		degree three and four work, and whether anything like them could work in degree five. In his version it says: take an
-		expression built from the \(n\) roots of an equation, and shuffle the roots in all possible ways (there are <Ref to="prelude/toolkit" hash="factorial">\(n! = 1 \cdot 2 \cdots n\)</Ref> of them); then the number of
+		expression built from the \(n\) roots of an equation, and shuffle the roots in all possible ways (there are <Ref to="prelude/remainders" hash="factorial">\(n! = 1 \cdot 2 \cdots n\)</Ref> of them); then the number of
 		different values it takes divides \(n!\) <Cite k="roth2001" />. Nobody spoke of groups yet.
 	</p>
 </History>
@@ -439,7 +439,7 @@
 
 <p>
 	Conrad’s sentence at the top of this chapter uses the same circle with a different circumference, \(\R/2\pi\Z\): the real
-	numbers with multiples of \(2\pi\) declared zero. That is how angles behave when they are measured in <Ref to="prelude/toolkit" hash="radians">radians</Ref>, where a full turn
+	numbers with multiples of \(2\pi\) declared zero. That is how angles behave when they are measured in <Ref to="prelude/circle" hash="radians">radians</Ref>, where a full turn
 	is \(2\pi\), the length of a circle of radius \(1\).
 </p>
 

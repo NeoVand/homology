@@ -14,7 +14,7 @@
 	import { change, fit, turnable } from '$lib/three/touch';
 	import { renderMathInText } from '$lib/katex/render';
 	import { t } from '$lib/i18n';
-	import { divide } from './toolkit';
+	import { divide } from '$lib/figures/prelude/toolkit/toolkit';
 
 	const DAYS = [
 		['Tue', 'سه‌شنبه', 'Tuesday'],

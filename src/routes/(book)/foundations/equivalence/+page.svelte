@@ -310,7 +310,7 @@
 	<p>
 		We write \(x\equiv y \pmod n\), read “\(x\) is congruent to \(y\) modulo \(n\)”, to mean \(n\mid (x-y)\). For example
 		\(-1\equiv 2\pmod 3\), and \(15\equiv 3 \pmod{12}\): fifteen o’clock is three o’clock. You have
-		seen this sign before, <Ref to="prelude/toolkit" hash="congruence">with the days of the week</Ref>.
+		seen this sign before, <Ref to="prelude/remainders" hash="congruence">with the days of the week</Ref>.
 	</p>
 </Notation>
 
@@ -378,7 +378,7 @@
 	</li>
 	<li>
 		<strong>Same distance from the origin</strong>, for points of the plane: \((x,y)\sim(x',y')\) when \(x^2+y^2 = x'^2+y'^2\).
-		(By <Ref to="prelude/toolkit" hash="distance">Pythagoras</Ref>, \(x^2+y^2\) is the square of the distance from \((x,y)\) to the origin \((0,0)\).) This is again “same answer
+		(By <Ref to="prelude/distance" hash="distance">Pythagoras</Ref>, \(x^2+y^2\) is the square of the distance from \((x,y)\) to the origin \((0,0)\).) This is again “same answer
 		to a question”. The question is “how far are you from the origin?”
 	</li>
 </ul>

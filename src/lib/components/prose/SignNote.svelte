@@ -3,7 +3,7 @@
 	// the chapter that teaches it. Put it inside <Figure>, after the figure itself, and only where the reader would otherwise
 	// meet a sign without a name.
 	//   <SignNote to="topology/euler-characteristic">\(V - E + F\) is called the Euler characteristic.</SignNote>
-	// `to` may name two chapters, separated by a space, and a place in a chapter, as in "prelude/toolkit#sigma".
+	// `to` may name two chapters, separated by a space, and a place in a chapter, as in "prelude/remainders#sigma".
 	import type { Snippet } from 'svelte';
 	import { num, t } from '$lib/i18n';
 	import { chapterById } from '$lib/content/toc';

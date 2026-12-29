@@ -952,7 +952,7 @@
 </ul>
 <p>
 	Add the three lists and you get \(X\) back. Something else is worth checking, too. Call the sum of the squares of a flow its <em>energy</em>.
-	Then \(X\) has energy \(3^2+3^2+3^2+2^2+2^2 = 35\), the parts have \(8\), \(3\) and \(24\), and \(8 + 3 + 24 = 35\). That is Pythagoras at work. On each edge \((a+b)^2 = a^2 + 2ab + b^2\), so the energies of two flows simply add when the products \(ab\), summed over all edges, give \(0\). Here they do: the gradient part times the curl part gives \(1 + 1 - 2 + 0 + 0 = 0\), and you can try the other two pairs. Lists of numbers with this property are called perpendicular, because for arrows in the plane it means <Ref to="prelude/toolkit" hash="perpendicular">a right angle</Ref>.
+	Then \(X\) has energy \(3^2+3^2+3^2+2^2+2^2 = 35\), the parts have \(8\), \(3\) and \(24\), and \(8 + 3 + 24 = 35\). That is Pythagoras at work. On each edge \((a+b)^2 = a^2 + 2ab + b^2\), so the energies of two flows simply add when the products \(ab\), summed over all edges, give \(0\). Here they do: the gradient part times the curl part gives \(1 + 1 - 2 + 0 + 0 = 0\), and you can try the other two pairs. Lists of numbers with this property are called perpendicular, because for arrows in the plane it means <Ref to="prelude/distance" hash="perpendicular">a right angle</Ref>.
 </p>
 <p>
 	How are the heights found? At every vertex, subtract what flows out from what flows in. The swirl and the harmonic part are balanced

@@ -28,6 +28,7 @@
 	import TurningCurve from '$lib/figures/cohomology/characteristic-classes/TurningCurve.svelte';
 	import SliceSurface from '$lib/figures/cohomology/characteristic-classes/SliceSurface.svelte';
 	import AngleExcess from '$lib/figures/cohomology/characteristic-classes/AngleExcess.svelte';
+	import BallSkin from '$lib/figures/cohomology/characteristic-classes/BallSkin.svelte';
 	import SphereSlices from '$lib/figures/cohomology/characteristic-classes/SphereSlices.svelte';
 
 	import SpreadOut from '$lib/figures/cohomology/characteristic-classes/SpreadOut.svelte';
@@ -226,7 +227,7 @@
 <p>
 	Local triviality is where the last chapter comes in. Cover the base by open sets \(U_i\) over which the bundle is a
 	product, with coordinates chosen on each. Over a point \(b\) of an overlap \(U_i \cap U_j\) every vector of the fibre is
-	described twice, by a column of coordinates \(x_i\) and by a column \(x_j\), and the two are related by an <em>invertible</em> matrix (one that another matrix can undo), \(x_i = g_{ij}(b)\,x_j\), which depends continuously on \(b\). If your axes are your neighbour’s, turned by some angle, then \(g_{ij}(b)\) is a <Ref to="prelude/toolkit" hash="turning">turning matrix</Ref>, and the angle may change as \(b\) moves along the overlap. These matrices are the <dfn>transition functions</dfn>
+	described twice, by a column of coordinates \(x_i\) and by a column \(x_j\), and the two are related by an <em>invertible</em> matrix (one that another matrix can undo), \(x_i = g_{ij}(b)\,x_j\), which depends continuously on \(b\). If your axes are your neighbour’s, turned by some angle, then \(g_{ij}(b)\) is a <Ref to="prelude/circle" hash="turning">turning matrix</Ref>, and the angle may change as \(b\) moves along the overlap. These matrices are the <dfn>transition functions</dfn>
 	of the bundle. On triple overlaps they satisfy \(g_{ik} = g_{ij}\,g_{jk}\): going from \(k\) to \(i\) directly is the same as
 	going by way of \(j\). That is a Čech cocycle condition, written multiplicatively. (Mind the order of the indices. Here
 	\(g_{ij}\) leads from piece \(j\) to piece \(i\); the signs of <Ref to="cohomology/sheaves" /> led the other way, which for a
@@ -625,7 +626,7 @@
 
 <p>
 	This is a one-dimensional preview of Gauss–Bonnet: a local quantity, \(\kappa\), adds up to a topological one. For a
-	polygon, all the turning happens at the corners, and the theorem becomes <Ref to="prelude/toolkit" hash="polygons">a fact we packed at the start</Ref>: walk round a convex polygon, and the angles you turn through at the corners, its <em>exterior angles</em>, add up to \(360^\circ\).
+	polygon, all the turning happens at the corners, and the theorem becomes <Ref to="prelude/addresses" hash="polygons">a fact we packed at the start</Ref>: walk round a convex polygon, and the angles you turn through at the corners, its <em>exterior angles</em>, add up to \(360^\circ\).
 </p>
 
 <h3>Surfaces: two curvatures and their product</h3>
@@ -711,7 +712,7 @@
 	How could the ant measure \(K\)? With triangles. On a surface, the straightest possible paths are called <dfn
 		>geodesics</dfn
 	>; on a sphere they are arcs of great circles, like the routes of long-distance flights. A triangle whose sides are
-	geodesics is a <dfn>geodesic triangle</dfn>. In the plane its angles <Ref to="prelude/toolkit" hash="polygons">add up to</Ref> \(\pi\) (180°). On a sphere they add up to
+	geodesics is a <dfn>geodesic triangle</dfn>. In the plane its angles <Ref to="prelude/addresses" hash="polygons">add up to</Ref> \(\pi\) (180°). On a sphere they add up to
 	more.
 </p>
 
@@ -745,15 +746,34 @@
 	of it. For a general surface we quote it without proof. On a sphere you can see it with your own eyes, and all you need is an orange.
 </p>
 
+<p id="skin-of-a-ball">
+	First the peel: how large is the skin of a ball of radius \(R\)? Put the ball into a cylinder that just fits and cut both into thin rings by level cuts. Look at two rings of the same height \(h\), one on the ball and one on the cylinder. Near the
+	top the ring on the ball is much shorter around, because it is closer to the axis: \(2\pi\rho\) in place of \(2\pi R\). But it also leans, and so it is wider than \(h\). How much wider? The section on the right in the picture tells it. The skin of a ball
+	stands at a right angle to the radius, so the small triangle with the sides \(h\) and \(s\) has the same angles as the large one with the sides \(\rho\) and \(R\). Triangles with the same angles differ only in size, therefore \(\frac sh = \frac R\rho\).
+	What the ring loses in length it gains in width, by exactly the same factor, and its area is \(2\pi\rho\cdot s = 2\pi R\cdot h\), the same as that of the ring on the cylinder.
+</p>
+
+<Figure num="4.8.8" title="The peel of an orange" hint="Move the ring up and down · then take all of them">
+	<BallSkin />
+	{#snippet caption()}
+		The gold ring lies on the ball, the teal one on the cylinder at the same height. What lies behind the ball is dotted. For a thin ring the two areas are equal, and since this holds for every ring, the ball has as much skin as the cylinder.
+	{/snippet}
+</Figure>
+
 <p>
-	Take a corner of the triangle, with angle \(\alpha\). The two great circles that cross there meet again at the opposite point of the
+	So the ball as a whole has as much skin as the cylinder, and the cylinder can be rolled out: a rectangle \(2\pi R\) wide and \(2R\) high. The area of a sphere is \(4\pi R^2\). Archimedes found this, and it is said that he was so proud of it that he wanted a ball and a cylinder on
+	his grave.
+</p>
+
+<p>
+	Now the slices. Take a corner of the triangle, with angle \(\alpha\). The two great circles that cross there meet again at the opposite point of the
 	sphere, and between them they cut out two slices, facing each other like two segments of an orange. How much of the sphere is that? If
 	\(\alpha\) were a half turn, \(\pi\), the two slices together would be the whole sphere. So for the angle \(\alpha\) they are the share
-	\(\alpha/\pi\) of it. The area of the sphere is <Ref to="prelude/toolkit" hash="disk-area">\(4\pi R^2\)</Ref>, so the pair of slices has the area \(4\alpha R^2\). Now cut such a
+	\(\alpha/\pi\) of it. The whole sphere has the area \(4\pi R^2\), so the pair of slices has the area \(4\alpha R^2\). Now cut such a
 	pair at each of the three corners.
 </p>
 
-<Figure num="4.8.8" title="Six slices of an orange" hint="Go step by step · drag to turn the sphere">
+<Figure num="4.8.9" title="Six slices of an orange" hint="Go step by step · drag to turn the sphere">
 	<SphereSlices />
 	{#snippet caption()}
 		The three great circles cut the sphere into eight triangles. Each step adds the pair of slices at one corner, and the numbers count
@@ -870,7 +890,7 @@
 	missing, but each corner carries less and less, until there are no corners left and the two turns are spread evenly over a ball.
 </p>
 
-<Figure id="fig-spread-out" num="4.8.9" title="Two full turns, spread out" hint="Go step by step · squeeze the ball · drag to turn it">
+<Figure id="fig-spread-out" num="4.8.10" title="Two full turns, spread out" hint="Go step by step · squeeze the ball · drag to turn it">
 	<SpreadOut />
 	{#snippet caption()}
 		<em>Corners:</em> an icosahedron whose triangles are cut into four again and again. Every bead is as large as the angle that is missing at its corner.
@@ -884,7 +904,7 @@
 	Now knead the surface yourself.
 </p>
 
-<Figure num="4.8.10" title="The Gauss–Bonnet sculptor" hint="Knead it · click the surface to pull or push · drag to rotate">
+<Figure num="4.8.11" title="The Gauss–Bonnet sculptor" hint="Knead it · click the surface to pull or push · drag to rotate">
 	<GaussBonnetSculptor />
 	{#snippet caption()}
 		A sphere made of 20,480 flat triangles (or a torus of 28,800), coloured by curvature, that is, by angle defect per unit area:
@@ -1204,7 +1224,7 @@
 	wavefunction of the particle is not a function on the sphere but a section of a complex line bundle.
 </p>
 
-<Figure num="4.8.11" title="A monopole in two patches" hint="Change the charge · let it take any value · drag to rotate">
+<Figure num="4.8.12" title="A monopole in two patches" hint="Change the charge · let it take any value · drag to rotate">
 	<MonopolePatches />
 	{#snippet caption()}
 		Field lines stream out of the monopole. The northern patch (violet) and the southern patch (teal) overlap in a band where
@@ -1304,11 +1324,11 @@
 	\[ d(k_x, k_y) = (\sin k_x,\ \sin k_y,\ m - \cos k_x - \cos k_y), \]
 	where \(m\) is a number that describes the crystal. So Berry’s rule applies. The curvature \(F\) of a band over a small patch of
 	momenta is, up to sign, half the solid angle that the direction of \(d\) sweeps out there. Add it up over the whole torus and
-	divide by \(2\pi\). It is the sum of Figure 4.8.10 once more, with a complex line over every momentum in place of the tangent
+	divide by \(2\pi\). It is the sum of Figure 4.8.11 once more, with a complex line over every momentum in place of the tangent
 	planes.
 </p>
 
-<Figure num="4.8.12" title="A whole number in a crystal" hint="Slide m, or let it drift · drag to rotate">
+<Figure num="4.8.13" title="A whole number in a crystal" hint="Slide m, or let it drift · drag to rotate">
 	<MomentumTorus />
 	{#snippet caption()}
 		The torus of momenta of the model crystal. The colour is the curvature of the lower band: gold where it is positive, teal where it

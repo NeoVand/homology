@@ -15,7 +15,7 @@
 	import { between, fit } from '$lib/three/touch';
 	import { renderMathInText } from '$lib/katex/render';
 	import { t } from '$lib/i18n';
-	import { shadow, standing } from './toolkit';
+	import { shadow, standing } from '$lib/figures/prelude/toolkit/toolkit';
 
 	const HUES: PaletteName[] = ['gold', 'teal', 'violet', 'rose'];
 	const NAMES = [t('first light', 'چراغِ اول'), t('second light', 'چراغِ دوم'), t('third light', 'چراغِ سوم'), t('fourth light', 'چراغِ چهارم')];

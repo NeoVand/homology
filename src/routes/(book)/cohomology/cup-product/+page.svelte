@@ -528,7 +528,7 @@
 
 <p>
 	You have used rings all your life: the integers \(\Z\), the clock numbers \(\Z/n\) (which you can
-	multiply as well as add), the real numbers, <Ref to="prelude/toolkit" hash="polynomials">polynomials</Ref> \(\R[x]\), real-valued functions on a set
+	multiply as well as add), the real numbers, <Ref to="prelude/remainders" hash="polynomials">polynomials</Ref> \(\R[x]\), real-valued functions on a set
 	(multiplied point by point). Square matrices form a ring that is not commutative. The cohomology ring has one
 	extra feature: its elements come with degrees.
 </p>

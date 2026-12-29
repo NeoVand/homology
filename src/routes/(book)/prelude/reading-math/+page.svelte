@@ -92,6 +92,11 @@
 	come back whenever a symbol or a sentence stops you. When we reach the end, you will read that line aloud yourself.
 </p>
 
+<p>
+	The bag is packed now: numbers and letters, an address for every point, a ruler, and a way round the circle. One thing is still missing before we can start to build, and it
+	weighs nothing. So far we have talked the way people talk. From the next chapter on we make new things, and words are all they are made of. Then it matters exactly what a small word like “or”, “if” or “every” promises.
+</p>
+
 <Ahead>
 	<p>
 		Every chapter is written in this language, and three phrases will be used again and again. The
@@ -206,7 +211,7 @@
 <p>
 	Bernhard Riemann gave mathematics both: a new definition and a great conjecture. In 1854 he gave a lecture that introduced what we
 	now call manifolds, spaces that look like flat space near each of their points <Cite k="riemann1854" />; you will meet them, with a
-	modern definition, in <Ref to="topology/manifolds" />. In 1859, in a paper of barely ten pages on counting <Ref to="prelude/toolkit" hash="prime-numbers">primes</Ref>, he guessed that
+	modern definition, in <Ref to="topology/manifolds" />. In 1859, in a paper of barely ten pages on counting <Ref to="prelude/remainders" hash="prime-numbers">primes</Ref>, he guessed that
 	the zeros of a certain function, apart from some that are easy to find, all lie on one line in the plane <Cite k="riemann1859" />.
 	That guess, the Riemann hypothesis, kept mathematicians busy for more than a century and a half. In November 2026 a proof was
 	announced that had been found with the help of an AI model and checked, line by line, by a computer <Cite k="lean-rh2026" />.
@@ -255,7 +260,7 @@
 	number of your own, count its ways by hand, and let the figure check you.
 </p>
 
-<Figure num="0.3.1" title="Goldbach’s comet" hint="Hover or tap the cloud · type your own even number · change the range">
+<Figure num="0.7.1" title="Goldbach’s comet" hint="Hover or tap the cloud · type your own even number · change the range">
 	<GoldbachComet />
 	{#snippet caption()}
 		The even numbers run along the bottom. Above each of them there is a dot, and its height counts the ways to write that number as a sum of two primes \(p + q\) with \(p\le q\). The cloud
@@ -325,7 +330,7 @@
 	broken in exactly one situation, when \(P\) happens and \(Q\) does not. In every other situation the promise is kept.
 </p>
 
-<Figure title="Promises kept and broken" hint="Judge each situation · then compare the columns" num="0.3.2">
+<Figure title="Promises kept and broken" hint="Judge each situation · then compare the columns" num="0.7.2">
 	<PromiseCards />
 	{#snippet caption()}
 		The promise \(P\Rightarrow Q\) in four situations. Only the second card breaks it. The last two, with no rain at all, keep it
@@ -412,7 +417,7 @@
 	the next puzzle before you read its explanation. Most people get it wrong the first time.
 </p>
 
-<Figure title="Which cards must you turn over?" hint="Tap the cards you would turn · then check" num="0.3.3">
+<Figure title="Which cards must you turn over?" hint="Tap the cards you would turn · then check" num="0.7.3">
 	<WasonCards />
 	{#snippet caption()}
 		A version of the psychologist Peter Wason’s selection task (1966). The rule is a promise \(P\Rightarrow Q\) with \(P\) =
@@ -450,7 +455,7 @@
 <ul>
 	<li>
 		\(\forall\), read “<strong>for all</strong>” or “for every” (an upside-down A, for <em>all</em>). “\(\forall x\in\R,\ x^2\ge 0\)”
-		is read “for every \(x\) in \(\R\), \(x\) squared is at least zero”: no real number has a negative square. True, because <Ref to="prelude/toolkit" hash="squares-are-not-negative">minus times minus is plus</Ref>.
+		is read “for every \(x\) in \(\R\), \(x\) squared is at least zero”: no real number has a negative square. True, because <Ref to="prelude/remainders" hash="squares-are-not-negative">minus times minus is plus</Ref>.
 	</li>
 	<li>
 		\(\exists\), read “<strong>there exists</strong>” or “for some” (a backwards E, for <em>exists</em>). “\(\exists x\in\Z,\ x^2 =
@@ -513,7 +518,7 @@
 	who moves when. The statement is true exactly when you have a strategy that always wins.
 </p>
 
-<Figure title="The quantifier duel" hint="Play several rounds · then swap the order of the quantifiers" num="0.3.4">
+<Figure title="The quantifier duel" hint="Play several rounds · then swap the order of the quantifiers" num="0.7.4">
 	<QuantifierDuel />
 	{#snippet caption()}
 		The claim in play is \(x+y=0\), for integers. With \(\forall x\ \exists y\), the Sceptic chooses \(x\) first and you reply, and
@@ -541,12 +546,12 @@
 \[ \neg\,\forall x\,P(x)\ \equiv\ \exists x\,\neg P(x), \qquad \neg\,\exists x\,P(x)\ \equiv\ \forall x\,\neg P(x). \]
 <p>
 	(The symbol \(\equiv\) here means “says the same thing as”. Between numbers the same sign does another job, as in \(8\equiv1\pmod 7\)
-	in <Ref to="prelude/toolkit" hash="congruence" />.) “Not everyone passed” means “someone did not pass”. “There is no one who passed” means “everyone failed”. When “not”
+	in <Ref to="prelude/remainders" hash="congruence" />.) “Not everyone passed” means “someone did not pass”. “There is no one who passed” means “everyone failed”. When “not”
 	passes “and”, “or” or “if … then”, it uses De Morgan’s laws and the rule of the broken promise,
 	\(\neg(P\Rightarrow Q)\equiv P\wedge\neg Q\).
 </p>
 
-<Figure title="The negation machine" hint="Step through · choose another statement" num="0.3.5">
+<Figure title="The negation machine" hint="Step through · choose another statement" num="0.7.5">
 	<NegationMachine />
 	{#snippet caption()}
 		The \(\hole{\neg}\) moves inward one step at a time; each step uses one rule (lit up below), and what just changed is shown in
@@ -633,7 +638,7 @@
 </p>
 
 <p>
-	Here is a famous example. Draw a square with sides of length \(1\). By <Ref to="prelude/toolkit" hash="pythagoras">Pythagoras’s theorem</Ref> the square of its diagonal is
+	Here is a famous example. Draw a square with sides of length \(1\). By <Ref to="prelude/distance" hash="pythagoras">Pythagoras’s theorem</Ref> the square of its diagonal is
 	\(1^2+1^2=2\), so the diagonal has length \(\sqrt2\). Is that a fraction? Some fractions come wonderfully close:
 	\(\left(\frac{99}{70}\right)^2 = \frac{9801}{4900}\), and with one less on top it would have been exactly \(2\). Perhaps a larger
 	top and bottom would do it? You could search all your life. The next theorem saves you the trouble.
@@ -693,7 +698,7 @@
 	falls, it takes the next one with it. It is the base case that gives the first push.
 </p>
 
-<Figure title="Odd numbers make squares" hint="Change n with − and +" num="0.3.6">
+<Figure title="Odd numbers make squares" hint="Change n with − and +" num="0.7.6">
 	<InductionSquares />
 	{#snippet caption()}
 		Each odd number is an L-shaped layer; the number written in its corner counts its squares. The \(n\)-th layer has \(2n-1\) of
@@ -741,7 +746,7 @@
 	book, with how to say them and where they are explained (the small § numbers).
 </p>
 
-<Figure title="The symbol dictionary" hint="Filter by kind · the § number links to where each symbol is explained" num="0.3.7">
+<Figure title="The symbol dictionary" hint="Filter by kind · the § number links to where each symbol is explained" num="0.7.7">
 	<SymbolAtlas />
 	{#snippet caption()}
 		Read each symbol aloud as you meet it. Those under “Coming later” will mean little now; by the end of Part III they will be old
@@ -766,7 +771,7 @@
 	few letters this book never needs are there too, with the work they do elsewhere.
 </p>
 
-<Figure title="Greek letters by role" num="0.3.8">
+<Figure title="Greek letters by role" num="0.7.8">
 	<SymbolAtlas mode="greek" />
 	{#snippet caption()}
 		All twenty-four letters, small and capital, with the second shapes some of them have in print (\(\epsilon\) and
@@ -809,7 +814,7 @@
 	art of choosing a very generous one.
 </p>
 
-<Figure title="Levels of sameness" hint="Choose a pair · drag to turn the shapes · see which signs may stand between them" num="0.3.9">
+<Figure title="Levels of sameness" hint="Choose a pair · drag to turn the shapes · see which signs may stand between them" num="0.7.9">
 	<SamenessLadder />
 	{#snippet caption()}
 		From strict to loose: equal, isomorphic (for spaces, homeomorphic), homotopy equivalent. A pair that passes one test passes
@@ -849,7 +854,7 @@
 	Does it still feel odd that something can travel against the arrow? Watch it happen.
 </p>
 
-<Figure title="Points forward, measurements back" hint="Switch direction · replay" num="0.3.10">
+<Figure title="Points forward, measurements back" hint="Switch direction · replay" num="0.7.10">
 	<PushPull />
 	<SignNote to="homology/homology-groups cohomology/cohomology-groups">\(H_n(X)\) is the homology of \(X\), and \(H^n(X)\) its cohomology.</SignNote>
 	{#snippet caption()}
@@ -933,7 +938,7 @@
 	The figure opens on a shorter formula, to warm up your voice. When you are ready, choose “The destination”.
 </p>
 
-<Figure title="The formula decoder" hint="Hover or tap a symbol · step through · then choose another formula" num="0.3.11">
+<Figure title="The formula decoder" hint="Hover or tap a symbol · step through · then choose another formula" num="0.7.11">
 	<FormulaDecoder preset="set" />
 	{#snippet caption()}
 		The destination, read aloud: “\(H\) sub \(n\) of \(X\) is the kernel of boundary \(n\), modulo the image of boundary \(n\) plus one.”

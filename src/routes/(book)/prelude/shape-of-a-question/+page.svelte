@@ -411,7 +411,7 @@
 
 <Figure title="An impossible staircase" hint="Walk around the loop · then make the staircase possible" num="0.1.6">
 	<StaircaseWalk />
-	<SignNote to="prelude/toolkit#sigma">\(\textstyle\sum\), a Greek S, says: add them all up.</SignNote>
+	<SignNote to="prelude/remainders#sigma">\(\textstyle\sum\), a Greek S, says: add them all up.</SignNote>
 	{#snippet caption()}
 		Every step says “up by one”, and each step on its own is perfectly reasonable. But after twelve steps up you are
 		back at the start. No assignment of heights to the landings can agree with every step, because the steps add up to
@@ -500,13 +500,13 @@
 <p>
 	This book assumes no mathematics beyond arithmetic and a willingness to think carefully. By arithmetic we mean adding,
 	subtracting, multiplying and dividing whole numbers and fractions. Negative numbers, letters that stand for numbers, powers and roots,
-	coordinates, angles: if you have met them, good. If you have not, or have forgotten, the next chapter makes them out of arithmetic, and
+	coordinates, angles: if you have met them, good. If you have not, or have forgotten, the next five chapters make them out of arithmetic, and
 	nothing else from school is used without being explained. Everything is built along the way:
 </p>
 
 <ul>
 	<li>
-		<strong>Prelude.</strong> This chapter; then <Ref to="prelude/toolkit" />, with the few things from school that the book uses (it begins with a self-test, so you can see what you may skip); then <Ref to="prelude/reading-math" />, a gentle guide to mathematical notation and logic, for everyone to whom symbols like \(\forall\), \(\in\) or \(\Rightarrow\) are new.
+		<strong>Prelude.</strong> This chapter; then five short ones that pack the bag with the few things from school that the book uses, each with one question: <Ref to="prelude/toolkit" /> (it begins with a self-test, so you can see what you may skip), <Ref to="prelude/remainders" />, <Ref to="prelude/addresses" />, <Ref to="prelude/distance" /> and <Ref to="prelude/circle" />; then <Ref to="prelude/reading-math" />, a gentle guide to mathematical notation and logic, for everyone to whom symbols like \(\forall\), \(\in\) or \(\Rightarrow\) are new.
 	</li>
 	<li>
 		<strong>Part I, Foundations.</strong> Sets and functions, equivalence and quotients, groups, abelian groups and
@@ -575,7 +575,7 @@
 	Finally, a word of encouragement. Mathematics is read slowly, with a pencil, by people who stop to try examples and
 	who are not ashamed to read a paragraph three times. If something does not make sense, play with the figure, try the
 	exercise, look the word up, and come back. Everything in this book was confusing to someone once, including the
-	people who discovered it. Next we pack what we need, in <Ref to="prelude/toolkit" />, and learn the language, in <Ref to="prelude/reading-math" />. After that, we start building.
+	people who discovered it. Next we pack what we need, beginning with <Ref to="prelude/toolkit" />, and then we learn the language, in <Ref to="prelude/reading-math" />. After that, we start building.
 </p>
 
 <h2 id="exercises">Exercises</h2>

@@ -5,6 +5,7 @@
 	import type { Snippet } from 'svelte';
 	import { page } from '$app/state';
 	import { tick } from 'svelte';
+	import { sendOn } from '$lib/content/moved';
 	import { chapterById, chapterIdFromRoute } from '$lib/content/toc';
 	import { ui } from '$lib/stores/ui.svelte';
 	import { markVisited } from '$lib/stores/progress.svelte';
@@ -82,6 +83,7 @@
 </script>
 
 <svelte:head>
+	{#if id === 'prelude/toolkit'}{@html sendOn()}{/if}
 	{#if chapter}
 		<title>{num(chapter.num)} {chapter.title} · {t('Homology & Cohomology', 'همولوژی و کوهمولوژی')}</title>
 		<meta name="description" content={chapter.blurb} />

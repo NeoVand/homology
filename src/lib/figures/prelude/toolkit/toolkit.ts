@@ -131,26 +131,6 @@ export function divisions(a: number, b: number): [number, number, number, number
 	return out;
 }
 
-type P = [number, number];
-
-/**
- * Four copies of a right triangle with short sides a (across) and b (up) in a square of side a + b.
- * At t = 0 they leave a tilted square on the long side c; at t = 1 the same four, only pushed
- * along and never turned, leave a square a × a and a square b × b.
- * First one triangle moves, then another, then a third, so that they never overlap.
- */
-export function fourTriangles(a: number, b: number, t: number): P[][] {
-	const s = a + b;
-	const part = (k: number) => Math.min(1, Math.max(0, 3 * t - k));
-	const shift = (tri: P[], dx: number, dy: number, u: number): P[] => tri.map(([x, y]) => [x + dx * u, y + dy * u]);
-	return [
-		[[0, 0], [a, 0], [0, b]],
-		shift([[s, s], [b, s], [s, a]], -b, -a, part(0)),
-		shift([[s, 0], [s, a], [a, 0]], 0, b, part(1)),
-		shift([[0, s], [0, b], [b, s]], a, 0, part(2))
-	];
-}
-
 /** One side of a balance: boxes of unknown weight x, and pebbles of weight 1. */
 export interface Pan {
 	x: number;

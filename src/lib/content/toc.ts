@@ -36,7 +36,7 @@ const source: Part[] = [
 		id: 'prelude',
 		numeral: '0',
 		title: 'Prelude',
-		tagline: 'Why holes? And how to read the language they are written in.',
+		tagline: 'What is this about? And everything you need before we build.',
 		color: 'var(--gold)',
 		chapters: [
 			{
@@ -52,21 +52,61 @@ const source: Part[] = [
 			{
 				id: 'prelude/toolkit',
 				num: '0.2',
-				title: 'Packing for the Journey',
-				subtitle: 'The few things from school this book uses, built from arithmetic',
+				title: 'Numbers and Letters',
+				subtitle: 'What it takes to undo everything',
 				blurb:
-					'Signs, letters, equations, powers, counting, points with an address, angles, Pythagoras and the walk round the circle: everything from school that the book will use, made from adding, subtracting, multiplying and dividing. Take what you need.',
+					'What does it take to make subtraction always possible, and what can one letter do? Signs, brackets and equations, made from adding, subtracting, multiplying and dividing. With a list of everything that has to go into the bag.',
 				prereqs: [],
-				minutes: 60
+				minutes: 35
+			},
+			{
+				id: 'prelude/remainders',
+				num: '0.3',
+				title: 'What Comes Back',
+				subtitle: 'Powers, remainders and counting without counting',
+				blurb:
+					'What day of the week is it in 2¹⁰⁰ days? Nobody has to calculate the number. Powers, primes, remainders, choices and long sums: how to find an answer by seeing what comes back.',
+				prereqs: ['prelude/toolkit'],
+				minutes: 35
+			},
+			{
+				id: 'prelude/addresses',
+				num: '0.4',
+				title: 'An Address for Every Point',
+				subtitle: 'Two numbers for a place, one equation for a shape',
+				blurb:
+					'How do you say exactly where a point is? With coordinates. Then an equation becomes a shape, a rule becomes a curve, and angles say which way you are looking.',
+				prereqs: ['prelude/toolkit'],
+				minutes: 30
+			},
+			{
+				id: 'prelude/distance',
+				num: '0.5',
+				title: 'How Far?',
+				subtitle: 'Pythagoras, from the taxi to the difference between two pictures',
+				blurb:
+					'How far apart are two points, if all you know is their addresses? One rule about right angles answers it in the plane, in space, and for lists of 784 numbers, where it finds a ring that nobody has drawn.',
+				prereqs: ['prelude/addresses'],
+				minutes: 35
+			},
+			{
+				id: 'prelude/circle',
+				num: '0.6',
+				title: 'Once Around',
+				subtitle: 'The circle, the angle as a way, cosine and sine',
+				blurb:
+					'You walk round a circle. Where are you now, and how often have you been round? The number π, radians, cosine and sine, and a whole number that no bending can change.',
+				prereqs: ['prelude/distance'],
+				minutes: 25
 			},
 			{
 				id: 'prelude/reading-math',
-				num: '0.3',
+				num: '0.7',
 				title: 'How to Read Mathematics',
 				subtitle: 'Symbols, definitions, theorems and proofs',
 				blurb:
 					'A gentle guide to mathematical notation and logic: sets of symbols, Greek letters, quantifiers, “if and only if”, and how definitions, theorems and proofs fit together.',
-				prereqs: ['prelude/toolkit'],
+				prereqs: ['prelude/remainders', 'prelude/distance'],
 				minutes: 50
 			}
 		]

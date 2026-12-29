@@ -14,7 +14,7 @@
 	import { Touch, change, fit } from '$lib/three/touch';
 	import { renderMathInText } from '$lib/katex/render';
 	import { t } from '$lib/i18n';
-	import { brick, divide, isPrime, primesOf } from './toolkit';
+	import { brick, divide, isPrime, primesOf } from '$lib/figures/prelude/toolkit/toolkit';
 
 	const MOST = 60;
 	let view = $state<'tiles' | 'blocks'>('tiles');
