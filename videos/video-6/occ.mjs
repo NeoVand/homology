@@ -1,0 +1,4 @@
+// occ.mjs step scene… : when does the one who walks stand before their own lantern?
+import {launch} from '../../film2/eng.mjs'; import {lens} from '../cam4k.mjs';
+const [,,st,...L]=process.argv, b=await launch();
+await Promise.all(Array.from({length:3},async()=>{ while(L.length){ const n=L.shift(), c=await lens(b,1), p=await c.newPage(); try{ await p.goto('http://localhost:5300/v6?s='+n); await p.setViewportSize({width:480,height:270}); await p.waitForFunction(()=>window.at&&window.ready,null,{timeout:40000}); const r=await p.evaluate(async st=>{ const o=[]; for(let t=stage.a;t<stage.b;t+=st){ globalThis.__occ=0; await window.at({t}); if(globalThis.__occ>.01) o.push(t.toFixed(1)+':'+globalThis.__occ.toFixed(2)); } return o; },+st); console.log(n,r.join(' ').slice(0,900)); }catch(e){ console.log(n,e.message.slice(0,200)); } await c.close(); } })); await b.close();

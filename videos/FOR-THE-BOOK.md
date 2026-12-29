@@ -32,7 +32,7 @@ All of it is in the book. The files are in `video-1/`: the drawing code of the v
 | ☑ | Animation | The torus that appears in a cloud of points | The points find each other, and the shape and its bars grow together. | 3.8, new figure 3.8.12 | `s_why.ts (data)` |
 | ☑ | Animation | A single line that finds its way round | It stops, goes back, and tries again until it closes up. | 3.1, figure 3.1.6 | `s_road.ts (slowly)` |
 | ☑ | Idea | Footnotes that name a sign | One quiet line at the foot of a figure: what the sign is called and which chapter teaches it. For figures that use a notation before its chapter. | 0.1, 0.7, 1.4 and 2.3; six figures that look ahead | `notes.ts, notes.json` |
-| ☑ | Animation | Four signs, one after the other | Plus, minus, times and divided by in dark glass. Each one turns and lights up as it is named. | 0.6, figure 0.6.5 | `s_open.ts (signs)` |
+| ☑ | Animation | Four signs, one after the other | Plus, minus, times and divided by in dark glass. Each one turns and lights up as it is named. | 0.6, figure 0.6.6 | `s_open.ts (signs)` |
 | ☑ | Detail | Cleaner lines on every solid | Lines that lie on the surface, points of light that are never cut, and glass that never turns inside out as it fades. | every 3D figure; 2.4.11 is now one motion | `kit.ts, eng.ts` |
 
 ## Video 2: Numbers and letters
@@ -132,7 +132,7 @@ All of it is in the book. The files are in `video-4/`. This list belongs to the 
 
 ## Video 5: How far is it for a bird?
 
-This list belongs to the first version of the film, which is being made again. What serves the chain of a chapter is in the book, in 0.5 “How Far?” and 0.6 “Once Around”. ☐ means that it is not in the book as a picture, and the row says why. The files are in `video-5/`; the 3D models made for it (taxi, crane, rat, grave, wheel, cat) come from the small programs next to them.
+This list belongs to the first version of the film. It has been made again since then, and the new version has its own list below. What serves the chain of a chapter is in the book, in 0.5 “How Far?” and 0.6 “Once Around”. ☐ means that it is not in the book as a picture, and the row says why. The files are in `video-5/`; the 3D models made for it (taxi, crane, rat, grave, wheel, cat) come from the small programs next to them.
 
 | Done | Kind | What | Why | Where in the book | Made in |
 |---|---|---|---|---|---|
@@ -151,7 +151,7 @@ This list belongs to the first version of the film, which is being made again. W
 | ☑ | Figure | The rope with twelve knots, and a crane | Right angles from numbers: 3, 4, 5. | 0.5, figure 0.5.5 | `s_10.ts (rope, crane)` |
 | ☐ | Figure | The ant that measures the world it lives on | A triangle on a flat sheet, on a ball, on a saddle, with the sum of the angles. | open; belongs in 4.8 | `s_11.ts (ant)`, `ant.ts`, `tri.py` |
 | ☐ | Animation | The wheel that lays out its own rim | Three diameters and a bit. One continuous roll, and the rim stays behind as a line. | not needed: figure 0.6.1 shows it already | `s_12.ts (roll)`, `wheel.ts` |
-| ☐ | Figure | A coin and a Ferris wheel have the same number | The ratio, not the size. | left out, serves no question | `s_12.ts (same)` |
+| ☑ | Figure | A coin and a Ferris wheel have the same number | The ratio, not the size. | 0.6, figure 0.6.1, “Under a magnifying glass”, with the reason; the coin and the Ferris wheel themselves are left out | `s_12.ts (same)` |
 | ☐ | Figure | One meter more rope around the Earth | It rises 16 centimeters everywhere, enough for a cat. The same for a football. Drag the size, and the answer does not move. | an exercise in 0.6, without a picture | `s_13.ts (earth, cat)`, `globe.ts`, `fa/earth.py` |
 | ☐ | Animation | One radius, bent around the circle | What a radian is, seen instead of defined. | not needed: figure 0.6.1 shows it already | `s_14.ts (bend)` |
 | ☑ | Figure | A pizza in 8, 16, 64 slices becomes a rectangle | Why the surface is pi times r squared. | 0.6, figure 0.6.2 | `s_15.ts (slices, three)`, `pizza.ts`, `combs.py` |
@@ -163,6 +163,45 @@ This list belongs to the first version of the film, which is being made again. W
 | ☐ | History box | How a bowstring became a bay | jya, jiba, jaib, sinus: a word that was misread on its way through three languages. | left out, serves no question | `s_17.ts (sinus)`, `paper.ts` |
 | ☐ | Figure | Circles on circles draw a cat | A sum of turning circles draws any line. With a portrait of Fourier. | open; may serve in 4.4 | `s_18.ts (circles, sound)`, `fourier.ts`, `cat.json` |
 | ☐ | Figure | A field of arrows comes apart into two | Hodge in one picture. | open; belongs in 4.4 | `s_18.ts (flows)` |
-| ☐ | Figure | How often around the post? | Loops around a post, stretched as you like: only the whole number stays. | 2.3 has a figure of its own for it (2.3.7); 0.6 ends with the question and 2.3 takes it up | `s_19.ts (turns, post, count)` |
+| ☑ | Figure | How often around the post? | Loops around a post, stretched as you like: only the whole number stays. | 0.6, new figure 0.6.5, with the boat of video 6 in place of the post; 2.3 takes it up (figure 2.3.7) | `s_19.ts (turns, post, count)` |
 | ☑ | Portraits | Garfield, Archimedes, Cicero, Fourier | Same style as all the others, day and night version. | among the portraits and in the cloud of 3.8; Garfield also in 0.5 | `art/` |
 | ☑ | Drawing kit | Lines that cover instead of adding, closed curves as one line, arcs that end exactly, a full disk without a seam | Every line and circle in the book can use them. | the drawing kit of the book: `thread.ts`, `wire.ts`, `tiles.ts`, `sector.ts` | `shared/thread.ts, wire.ts, kit4.ts`, `sector.ts` |
+
+## Video 1.1: How to use this course
+
+The film shows the road and quotes the book: most of its pictures come from the book or from the videos before it. The files are in `video-1-1/`.
+
+| Done | Kind | What | Why | Where in the book | Made in |
+|---|---|---|---|---|---|
+| ☑ | Animation | A polygon that shrinks to a point | Its corners keep their turns, and in the end the turns lie side by side round one point: one whole turn. The proof is the movement itself. | 0.4, figure 0.4.7, new view “Shrink it”, for 3 to 6 corners, and the paragraph after the figure | `s_06.ts (look)` |
+| ☐ | Animation | Ninety-nine pages as a staircase, the map, the ways up the mountain, the open bag | They tell somebody who has not begun yet what is coming. | not needed: whoever is in the book has the real map (`/map`) and the contents | `s_01.ts`, `s_02.ts`, `s_08.ts`, `map.ts` |
+| ☐ | Animation | A set, arrows, groups, triangles as a list, loops, heights | One glance at each part of the course. | not needed: every one of them has its own figure in its own chapter | `s_03.ts`, `s_04.ts`, `s_05.ts` |
+
+## Video 5, new version: How far is it for a bird?
+
+The new film and chapter 0.5 follow the same chain, and what is new in the film is in the book. The files are in `video-5/`.
+
+| Done | Kind | What | Why | Where in the book | Made in |
+|---|---|---|---|---|---|
+| ☑ | Figure | Where the detour of the taxi hides | The pieces across drop to the ground and make four, the pieces up make three. In every step there is the same triangle, only smaller. | 0.5, figure 0.5.2, “More and more corners” | `s_04.ts` |
+| ☑ | Figure | A needle in a box | Seven long, no side longer than six, and it fits from corner to corner. | 0.5, figure 0.5.4, “A needle in a box” and “More numbers” | `s_07.ts` |
+| ☑ | Figure | How different are two pictures? | Tile by tile: all the small squares together are one large one, and its side is the distance. | 0.5, figure 0.5.6 | `s_08.ts`, `s_09.ts` |
+| ☑ | Figure | How closely should one look? | From a single tile to two hundred thousand, and who is closest each time. What stays over several scales is worth something. | 0.5, figure 0.5.6 (the number of tiles, and a row with the closest one at ten scales), and the section “How closely should one look?” | `scales.json`, `scales.py` |
+| ☑ | Figure | A ring that nobody has drawn | Disks grow, rings open and close, and one stays. | 0.5, figure 0.5.7; carried on in 3.8 | `ring.json` |
+| ☐ | History box | The clay tablet with the square root of two | Read digit by digit, in sixties. | only in words, with the source | `clay.ts` |
+| ☐ | Animation | The rat, the box and the torus | A real result from 2022. | in words in 0.5 and 3.8, with the source | `rat.ts`, `cloudpts.py` |
+
+## Video 6: How often did you go around?
+
+The film and chapter 0.6 follow the same chain. The files are in `video-6/`.
+
+| Done | Kind | What | Why | Where in the book | Made in |
+|---|---|---|---|---|---|
+| ☑ | Figure | The one in the boat | The reader pulls the path. Its length changes all the time, the turns of the lamp stay a whole number, and only a pull across the boat makes that number jump. With the glove that cancels, and with a second boat. The number is added up from the path. | 0.6, new figure 0.6.5; the section on winding numbers in 2.3 begins with it | `s_06.ts (lamp, push)`, `s_07.ts (cross, second)`; for the page: `way.ts`, `pond.ts` |
+| ☑ | Figure | A large circle is a small one under a magnifying glass | The way across and the way round grow by the same factor. That is the reason why π is one number for all circles. | 0.6, figure 0.6.1, new view “Under a magnifying glass” | `s_02.ts (lens)` |
+| ☑ | Animation | The wheel that lays down its rim | Three times as long as the wheel is wide, and a bit. | 0.6, figure 0.6.1, “Roll it out” | `s_02.ts (roll)` |
+| ☑ | Figure | The two marks of the walker | Cosine and sine as an address, and Pythagoras taking a walk. | 0.6, figure 0.6.3 | `s_04.ts` |
+| ☑ | Figure | The walk pulled apart in time | One spring, and three views of it: a circle, the wave of the sine, the wave of the cosine. | 0.6, figure 0.6.4 | `s_05.ts`, `coil.ts` |
+| ☑ | Animation | The crystal with its whole number | The number that no dirt can change. | 5.3, figure 5.3.8, from video 1; 4.8, figure 4.8.13 | `s_08.ts`, `crystal.ts` |
+| ☐ | Scenery | The pond of the film, with cobbles, people, bench and lantern | It is far too heavy for a page. | figure 0.6.5 has a light pond of its own, for night and day, with the boat of the film | `pond.ts`, `folk.ts` |
+| ☐ | Idea | Tea or coffee? | The first stone of the next video. | belongs in 0.7; look at it again when video 7 is finished | `s_09.ts`, `cups.ts` |

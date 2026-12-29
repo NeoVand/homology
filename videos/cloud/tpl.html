@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homology video series: the plan</title>
+<meta name="claude:search" content="Plan for a YouTube video series that walks through a whole interactive book on homology and cohomology: 123 videos in six parts, each with a title, opening question, the idea for its pictures, the book’s figures and portraits that appear in it, and book sections, a shorter road through the essentials, the rules every video follows, and the full script of the first video. Night and day looks, like the book.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdfaf3,#070b15);--deep:light-dark(#f0e8d7,#0c1222);--ink:light-dark(#272d45,#ebe5d5);--dim:light-dark(#555b73,#bdb6a4);--line:light-dark(#dccfb2,#2b2f3c);
+--gold:light-dark(#8e6317,#f4d79c);--blue:light-dark(#2563cf,#74a9ff);--teal:light-dark(#0a7974,#5fd6cf);--rose:light-dark(#c42d73,#f28db6);--violet:light-dark(#6046d8,#a493ff);--green:light-dark(#237947,#84d9a2);--sheet:url(day.jpg)}
+@media(prefers-color-scheme:dark){:root{--sheet:url(night.jpg)}}
+:root[data-theme=light]{color-scheme:light;--sheet:url(day.jpg)}:root[data-theme=dark]{color-scheme:dark;--sheet:url(night.jpg)}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"EB Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(30px,4vw,40px)}h3{font-size:22px;line-height:1.2}
+.w{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}
+header .w{padding-top:clamp(28px,5vw,56px)}header p{max-width:62ch;margin:14px 0 26px;font-size:17px;color:var(--dim)}
+.pic{background:var(--sheet) 0 0/1200% 1100%;aspect-ratio:16/9;display:block}
+#wall{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}#wall a{border-radius:3px;transition:opacity .2s}#wall.s a:not(.k){opacity:.16}#wall a:hover,#wall a:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);margin-top:28px}nav .w{display:flex;gap:6px 22px;align-items:center;padding-block:8px;overflow-x:auto}
+nav a{color:var(--ink);text-decoration:none;flex:none;line-height:44px}nav a:hover{color:var(--gold)}
+button{font:500 16px Inter,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:22px;cursor:pointer;flex:none}button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.part{padding:54px 0 10px;scroll-margin-top:50px}.part>div:first-child{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin-bottom:20px}.part h2{color:var(--c)}.part>div p{margin:0;color:var(--dim)}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:26px 20px}
+ol .pic{border-radius:6px}ol h3{margin:11px 0 3px}ol h3 b{font-weight:500;color:var(--c);margin-right:.35em}ol p{margin:0;color:var(--ink)}ol .see{margin-top:8px;color:var(--dim);font-size:15px;line-height:1.5}ol small{display:block;font-size:14px;color:var(--dim);margin-top:4px}ol small b{color:var(--gold);font-weight:500}
+.band{background:var(--deep);padding:60px 0;margin-top:60px}.band h2+p{max-width:64ch;color:var(--dim);margin:12px 0 34px}
+#rules .g{columns:3 320px;column-gap:44px}#rules section{break-inside:avoid;margin-bottom:34px}ul{margin:10px 0 0;padding:0;list-style:none}li{margin:0 0 10px}
+.gate{counter-reset:g;gap:0 44px!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))!important}.gate li{border-top:1px solid var(--line);padding:14px 0;margin:0;display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:4px 20px}.gate b{font:600 19px/1.3 "EB Garamond",serif;color:var(--gold)}.gate span{color:var(--dim)}.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:26px 34px;padding:60px 0 0}.go b{display:block;font:600 40px/1 "EB Garamond",serif;color:var(--gold);margin-bottom:6px}.go p{margin:0}
+#script article{display:grid;grid-template-columns:minmax(0,300px) minmax(0,64ch);gap:10px 56px;padding:30px 0;border-top:1px solid var(--line)}#script article>div:first-child p{color:var(--dim);margin:8px 0 0}#script .say b{font-weight:600;color:var(--gold);margin-right:.35em}#script .say .rest{color:var(--dim);font-style:italic;font-size:.88em}
+.fb h3{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;margin-bottom:14px}.fb h3 span{font:500 14px Inter,sans-serif;color:var(--gold)}.fb li{border-top:1px solid var(--line);padding:13px 0;margin:0;display:grid;grid-template-columns:minmax(0,96px) minmax(0,300px) minmax(0,1fr) minmax(0,190px);gap:4px 24px;align-items:baseline}.fb small{font-size:14px;color:var(--dim)}.fb b{font:600 19px/1.3 "EB Garamond",serif}.fb .at{font-size:15px;color:var(--dim)}.fb+.fb{margin-top:40px}
+.say{font:19px/1.55 "EB Garamond",Georgia,serif}.say p{margin:0 0 .8em}.say i{font:500 13px Inter,sans-serif;color:var(--violet);margin-right:2px}
+[hidden]{display:none!important}
+@media(max-width:760px){#wall{grid-template-columns:repeat(11,minmax(0,1fr));gap:2px}#script article{grid-template-columns:minmax(0,1fr)}ol{gap:30px 12px}.gate li,.fb li{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="w"><h1>Algebraic topology, from scratch</h1><p>The whole book as a series of {{N}} videos: every section, in order, each as long as its idea needs, up to about twenty minutes. {{SH}} of the videos also make a shorter road that stands on its own, for people who want the story without every side street.</p><div id="wall" aria-label="Every video, as one picture"></div></div></header>
+<nav><div class="w"><button id="short" aria-pressed="false">Show the short road</button><a href="#videos">Videos</a><a href="#pace">Pace</a><a href="#rules">Rules</a><a href="#checks">Checks</a><a href="#book">For the book</a><a href="#script">Script of video 1</a></div></nav>
+<main><div class="w" id="videos"></div>
+<div class="w go" id="pace"><div><b>25 hours</b><p>The whole series, at about twelve minutes a video. The short road is a little under nine hours.</p></div><div><b>3 a week</b><p>The whole series then takes about ten months. The short road alone takes fourteen weeks.</p></div><div><b>2 takes each</b><p>What the ElevenLabs plan allows at that pace: about 13 videos a month, each read twice, with room to spare.</p></div><div><b>Part by part</b><p>Each part gets its own playlist, so nobody has to start from a list of {{N}} videos.</p></div></div>
+<div class="band" id="rules"><div class="w"><h2>The rules</h2><p>What makes video 90 feel like video 1. If one of these gets in the way of an explanation, we change it here first, and then everywhere.</p><div class="g">{{RULES}}</div></div></div>
+<div class="w" id="checks" style="padding-top:60px"><h2>Before you see it</h2><p style="max-width:64ch;color:var(--dim);margin:12px 0 26px">Every video has to pass all of these first. Most are measured by a program, the last one by eye. If one fails, the video goes back.</p><ol class="gate">{{GATE}}</ol></div>
+<div class="band" id="book"><div class="w"><h2>For the book</h2><p>New things made for the videos that could make the book better. As soon as a video is finished, its list goes into the book, in both languages, for day and night. Once the video is on YouTube, it gets its place in the book too.</p>{{BOOK}}</div></div>
+<div class="w" id="script" style="padding-top:60px;padding-bottom:70px"><h2>The script of video 1</h2><p style="max-width:64ch;color:var(--dim);margin:12px 0 30px">{{WORDS}} words, about twelve and a half minutes with its pauses. For every scene: what we see, then what Neo and Ellie say.</p>{{SCRIPT}}</div></main>
+<script>{
+const D={{DATA}},P={{PARTS}},C={{CH}},$=i=>document.getElementById(i);
+const at=Object.fromEntries(D.map((v,i)=>[v[0],i])),pic=n=>`background-position:${at[n]%12/11*100}% ${Math.floor(at[n]/12)/10*100}%`;
+const span=a=>a.length<2?a[0]:a.length-1===a[a.length-1]-a[0]?a[0]+'–'+a[a.length-1]:a.join(', ');
+$('wall').innerHTML=D.map(v=>`<a class="pic${v[3]?' k':''}" href="#v${v[0].replace(".","-")}" style="${pic(v[0])}" title="${v[0]}. ${v[4]}" aria-label="${v[0]}. ${v[4]}"></a>`).join('');
+$('videos').innerHTML=P.map((p,i)=>{const L=D.filter(v=>+v[1][0]===i);return `<section class="part" style="--c:var(--${p[2]})"><div><h2>${p[0]}</h2><p>${p[1]} ${L.length} videos, ${L.filter(v=>v[3]).length} on the short road.</p></div><ol>${L.map(v=>`<li id="v${v[0].replace(".","-")}" class="${v[3]?'k':''}"><span class="pic" style="${pic(v[0])}"></span><h3><b>${v[0]}</b>${v[4]}</h3><p>${v[5]}</p><p class="see">${v[6]}</p><small>${C[v[1]]}, ${v[1]}${v[2].length>1?', sections ':', section '}${v[2]}${v[3]?' · <b>short road</b>':''}${v[8].length?'<br>'+(v[8].length>1?'Figures ':'Figure ')+v[1]+'.'+span(v[8]):''}${v[7].length?(v[7].length>1?'<br>Portraits: ':'<br>Portrait: ')+v[7].join(', '):''}</small></li>`).join('')}</ol></section>`}).join('');
+$('short').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);$('wall').classList.toggle('s',on);document.querySelectorAll('#videos li:not(.k)').forEach(l=>l.hidden=on)});
+}</script></body></html>

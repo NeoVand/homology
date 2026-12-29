@@ -60,9 +60,9 @@ The rest of the style (night, glass, thin threads of light, formulas set whole, 
 | Video | State |
 | --- | --- |
 | 1–4 | finished and accepted |
-| 5 distance, “How far is it for a bird?” | made again from scratch, 16:38, checked and handed over in 4K; waits for the user's verdict |
+| 5 distance, “How far is it for a bird?” | made again from scratch, 16:38, handed over in 4K; the user has downloaded it, no verdict yet |
 | 1.1 “How to use this course” | 4:56, delivered in 4K, thumbnail, captions and text are in `videos/youtube/`; the user has not commented yet |
-| 6 the circle, “How often did you go around?” | 11:28, all scenes checked in the draft, 4K film in the works |
+| 6 the circle, “How often did you go around?” | 11:28, checked in 4K down to the enlargements, handed over; waits for the user's verdict |
 
 After 6 come: how to read mathematics (0.7, three videos: `NEXT.md`, and the script of 7 in `video-7/SCRIPT.md`), then sets (1.1). The user once spoke of five packing videos; with the circle there are six.
 If that is one too many, the circle can wait until chapter 2.3, where the turns are needed for the first time.
@@ -89,3 +89,12 @@ as here stand there, with every piece of feedback. A change here goes there too.
 - Words on paper are marked with a marker pen (it multiplies the paper), not with a line of light.
 - A thin glass tube needs a darkened rim, or its edge looks torn. Pearls on glass are drawn over it (`over`), so that they are always whole.
 - When two sentences change places in the script, write the recording back into text by machine and read it: the cut has to be right to the word.
+- What only the 4K enlargements of video 6 showed (so: look at every scene in pieces of 860 × 600 dots before delivery, `uhd.py`):
+  - two points on nearly the same spot put a splinter on a line (`Way` drops them now);
+  - a clear glass needs its far wall drawn first and its near wall after it, or half of the rim is painted over by the light behind it;
+  - a round glow that stands among things is cut in a straight line where it meets them: it belongs behind them, without a depth test;
+  - a lantern doesn't shine through the coat of the one who carries it;
+  - the tail of a moving light goes out, it doesn't turn black over the lines below it (blending with the maximum);
+  - a line on the ground ends at the heels and runs under what lies on it.
+- A count reaches its number, and stands there for a second, before the scene goes out. (The last lamp of video 6 stopped at 0.98.)
+- The light that draws a line sits exactly at its tip: both use the same clock.
