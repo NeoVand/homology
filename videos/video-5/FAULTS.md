@@ -2,7 +2,7 @@
 ENGINE
 [x] Thread: arcs stop exactly at lines (cut end), closing circle without bump, head glow soft before closing
 [x] Wedge: one shape with outline (fill + radii + emphasised arc)
-[ ] horizontal line texture in dark backgrounds: real or compression?
+[x] horizontal line texture in dark backgrounds: not in the 4K film (contrast raised 18 times: only the fine dither, one level)
 SCENES
 [x] town: numbers/? on busy buildings; bird too big
 [x] promise: thick stick vs corners
