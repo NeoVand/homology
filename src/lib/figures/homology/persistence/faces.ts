@@ -1,4 +1,4 @@
-// The 72 portraits of the book as 72 points with 784 coordinates (faces.json is made by scripts/portrait-cloud.py).
+// The portraits of the book as points with 784 coordinates (faces.json is made by scripts/portrait-cloud.py).
 import DATA from './faces.json';
 import TILES from './tiles.json';
 import GRAYS from '$lib/three/grays.json';

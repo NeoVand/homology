@@ -1,5 +1,5 @@
-"""The portraits of the book as one cloud of points (figure "Seventy-two people, seventy-two points" in the chapter on
-persistent homology), from the fourth film.
+"""The portraits of the book as one cloud of points (figure 3.8.2, in the chapter on
+persistent homology; how many there are stands in its title and text), from the fourth film.
 
 Every portrait is cut into 28 x 28 tiles, so it is a list of 784 numbers. From these lists come the distances between any
 two portraits, and the shadows of the cloud (principal components). The places on the map are the widest shadow, stretched
@@ -48,9 +48,9 @@ def rank(v):
     return np.argsort(np.argsort(v)) / (n - 1) * 2 - 1
 
 
-def spread(wide, high, w=0.80, h=0.86):
+def spread(wide, high, w=0.80, h=0.86, even=0.38):
     P = X[:, :2] / np.abs(X[:, :2]).max(0)
-    P = 0.62 * P + 0.38 * np.c_[rank(P[:, 0]), rank(P[:, 1])]
+    P = (1 - even) * P + even * np.c_[rank(P[:, 0]), rank(P[:, 1])]
     Q = P * [wide * 0.967, high * 0.965]
     T = Q.copy()
     for it in range(8000):
@@ -105,8 +105,8 @@ json.dump(
         # the widest shadows, and a poor one: two directions in which the pictures hardly differ
         shadow=r3(X[:, :3]),
         poor=r3((A - A.mean(0)) @ V[[52, 57]].T),
-        map=r3(spread(6.1, 2.85), 2),
-        tall=r3(spread(3.6, 4.9, 0.83, 0.92), 2),
+        map=r3(spread(6.1, 2.85, 0.82, 0.88), 2),
+        tall=r3(spread(3.6, 4.9, 0.8, 0.88, 0.6), 2),
         # a hundred times the distance, for the pairs (1,0), (2,0), (2,1), (3,0), ...
         distances=[round(100 * D[i, j]) for i, j in pairs],
     ),

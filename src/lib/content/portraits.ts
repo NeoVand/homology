@@ -6,7 +6,7 @@
 // (scripts/portrait-plates.py), people who share a box together. On a plate every head is at
 // .100, .630, .500; six were drawn a little smaller, to leave room for long hair or a hand. Nash,
 // Roger Penrose and Thouless were drawn one by one, in the same hand, for the first film of the book, and
-// Euclid for the third.
+// Euclid for the third; Archimedes, Cicero, Fourier and Garfield for the fifth.
 export type Head = [crown: number, chin: number, middle: number];
 
 export const heads: Record<string, Head> = {
@@ -14,6 +14,7 @@ export const heads: Record<string, Head> = {
 	'al-khwarizmi': [.052, .540, .475],
 	alexander: [.100, .630, .500],
 	alexandrov: [.100, .630, .500],
+	archimedes: [.072, .545, .500],
 	aristotle: [.100, .630, .500],
 	artin: [.100, .630, .500],
 	atiyah: [.100, .630, .500],
@@ -26,6 +27,7 @@ export const heads: Record<string, Head> = {
 	cayley: [.100, .630, .500],
 	cech: [.100, .630, .500],
 	chern: [.100, .630, .500],
+	cicero: [.068, .555, .475],
 	conway: [.100, .630, .500],
 	'de-rham': [.100, .630, .500],
 	dedekind: [.100, .630, .500],
@@ -37,8 +39,10 @@ export const heads: Record<string, Head> = {
 	escher: [.100, .630, .500],
 	euclid: [.069, .503, .459],
 	euler: [.100, .630, .500],
+	fourier: [.080, .560, .497],
 	frechet: [.100, .630, .500],
 	galois: [.100, .630, .500],
+	garfield: [.070, .555, .490],
 	gauss: [.100, .630, .500],
 	grothendieck: [.096, .573, .503],
 	hausdorff: [.100, .630, .500],

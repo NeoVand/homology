@@ -4,8 +4,8 @@ import * as THREE from 'three';
 import { asset } from '$app/paths';
 import { theme } from '$lib/theme';
 
-/** cards beside and above each other on the sheet */
-const [ACROSS, DOWN] = [9, 8];
+/** cards beside each other on the sheet; how many rows there are follows from their number */
+const ACROSS = 9;
 
 export class Heads {
 	mesh: THREE.Mesh<THREE.InstancedBufferGeometry, THREE.ShaderMaterial>;
@@ -61,7 +61,7 @@ export class Heads {
 					varying vec2 q;
 					flat varying vec4 F;
 					void main() {
-						vec2 z = (F.xy + vec2(q.x, 1.0 - q.y) * 0.985 + 0.0075) / vec2(${ACROSS.toFixed(1)}, ${DOWN.toFixed(1)});
+						vec2 z = (F.xy + vec2(q.x, 1.0 - q.y) * 0.985 + 0.0075) / vec2(${ACROSS.toFixed(1)}, ${Math.ceil(n / ACROSS).toFixed(1)});
 						vec4 c = texture2D(uSheet, vec2(z.x, 1.0 - z.y));
 						float a = c.a * F.z;
 						if (a < 0.003) discard;
