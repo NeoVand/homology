@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { SimplicialComplex, isClosedSurface, isOrientable } from '$lib/math/complex';
 import * as ex from '$lib/math/examples';
-import { solids, counts, angleDefects, edgesOf, normalized, type Polyhedron } from './polyhedra';
-import { cornerOf, seat, unfold } from './corner';
+import { solids, counts, angleDefects, crooked, degrees, edgesOf, normalized, type Polyhedron } from './polyhedra';
+import { cornerOf, seat, unfold, wholes } from './corner';
 import { cubeAt, HALF } from './cube';
 import { network, take } from './removal';
 import { addCrossCap, addHandle, chiOf } from './surfaces';
@@ -612,5 +612,24 @@ describe('what is new after a move', () => {
 		expect(star.corners).toEqual([8]);
 		expect(star.edges).toHaveLength(4);
 		expect(newParts(start, start)).toEqual({ corners: [], edges: [] });
+	});
+});
+
+describe('the solid with no two corners alike', () => {
+	it('is found quickly, is convex, and is missing two full turns', () => {
+		const next = rng(4);
+		let calls = 0;
+		const random = () => (calls++, next());
+		for (let k = 0; k < 20; k++) {
+			const P = crooked(random);
+			expect(counts(P)).toMatchObject({ V: 7, chi: 2 });
+			expect(Math.max(...degrees(P))).toBeLessThan(6);
+			const missing = angleDefects(P);
+			expect(missing.reduce((a, b) => a + b, 0)).toBeCloseTo(4 * Math.PI, 9);
+			const whole = wholes(missing.map((x) => (x * 180) / Math.PI), 720);
+			expect(whole.reduce((a, b) => a + b, 0)).toBe(720);
+			whole.forEach((x, i) => expect(Math.abs(x - (missing[i] * 180) / Math.PI)).toBeLessThan(1));
+		}
+		expect(calls).toBeLessThan(30000);
 	});
 });

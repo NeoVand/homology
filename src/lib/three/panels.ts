@@ -2,8 +2,41 @@
 // anywhere from one frame to the next: the light gathers along its edges and never along the lines inside it.
 import * as THREE from 'three';
 import { dayDefine, shaderColor, washColor, type PaletteName } from './materials';
+import { seg } from './motion';
 
 const V = () => new THREE.Vector3();
+
+const basis = new THREE.Matrix4();
+/**
+ * Lay a group into the plane through o that holds the directions u and v: its x axis runs along the first of the two,
+ * its z axis to the side of `out`, and `lift` keeps it that far off the plane.
+ */
+export function stand(g: THREE.Object3D, o: THREE.Vector3, u: THREE.Vector3, v: THREE.Vector3, out: THREE.Vector3, lift = 0.012) {
+	const n = u.clone().cross(v).normalize();
+	let x = u;
+	if (n.dot(out) < 0) {
+		x = v;
+		n.negate();
+	}
+	x = x.clone().normalize();
+	basis.makeBasis(x, n.clone().cross(x), n);
+	g.quaternion.setFromRotationMatrix(basis);
+	g.position.copy(o).addScaledVector(n, lift);
+	return n;
+}
+
+const eye = V();
+const way = V();
+/**
+ * How far the z axis of a group looks towards the eye, from 0 to 1: light that lies on a side of a solid goes out just
+ * before the side turns away.
+ */
+export function facing(camera: THREE.Camera, g: THREE.Object3D) {
+	g.updateWorldMatrix(true, false);
+	way.set(0, 0, 1).transformDirection(g.matrixWorld);
+	g.getWorldPosition(eye).sub(camera.position).normalize();
+	return seg(-way.dot(eye), 0.02, 0.2);
+}
 
 export interface PanelOptions {
 	tint?: PaletteName;

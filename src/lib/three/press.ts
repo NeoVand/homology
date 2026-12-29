@@ -1,5 +1,5 @@
 // Something that stands in space, turns with the reader's drag, and can be pressed flat: the faces round a
-// corner of a solid (2.6.2), the cube of Cauchy's proof (2.6.3). While it is whole it turns like everything
+// corner of a solid (2.6.3), the cube of Cauchy's proof (2.6.5). While it is whole it turns like everything
 // else in the scene. The flatter it lies, the more it is turned to face the reader, wherever they have gone;
 // flat, it only leans a little as they drag, enough to see that it is flat, never so much that it is seen
 // edge on. In between it goes from one to the other without a jump.

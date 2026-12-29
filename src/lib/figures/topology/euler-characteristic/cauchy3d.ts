@@ -1,4 +1,4 @@
-// The picture of figure 2.6.3 in space: the cube of Cauchy's proof, which opens out into a flat network, its
+// The picture of figure 2.6.5 in space: the cube of Cauchy's proof, which opens out into a flat network, its
 // triangles, and the traces of what has just been taken away. The figure says what is to be seen; the scene
 // fades it in and out and moves the corners (cube.ts).
 import * as THREE from 'three';

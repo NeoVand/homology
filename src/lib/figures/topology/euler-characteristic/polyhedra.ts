@@ -189,3 +189,40 @@ export function normalized(P: Polyhedron, r = 1.5): Polyhedron {
 	const R = Math.max(...P.verts.map((p) => norm(sub(p, c))));
 	return { verts: P.verts.map((p) => scale(sub(p, c), r / R)), faces: P.faces };
 }
+
+/** How many edges meet at each corner. */
+export function degrees(P: Polyhedron): number[] {
+	const out = P.verts.map(() => 0);
+	for (const e of edgesOf(P)) for (const v of e) out[v]++;
+	return out;
+}
+
+/**
+ * A crooked convex solid, no two of whose corners are alike: the hull of n points near a sphere. `random` gives numbers
+ * between 0 and 1. No corner is nearly flat, no two are close together, no more than five edges meet at one, and the
+ * middle lies well inside.
+ */
+export function crooked(random: () => number, n = 7): Polyhedron {
+	for (;;) {
+		const points: V3[] = [];
+		for (let k = 0; points.length < n && k < 400; k++) {
+			const [z, a, r] = [2 * random() - 1, 2 * Math.PI * random(), 0.82 + 0.18 * random()];
+			const p: V3 = [r * Math.sqrt(1 - z * z) * Math.cos(a), r * Math.sqrt(1 - z * z) * Math.sin(a), r * z];
+			if (points.every((q) => norm(sub(p, q)) > 0.72)) points.push(p);
+		}
+		if (points.length < n) continue;
+		const P = convexPolyhedron(points);
+		const met = new Set(P.faces.flat());
+		if (met.size < n || Math.max(...degrees(P)) > 5) continue;
+		const m = scale(P.verts.reduce((a, p) => [a[0] + p[0], a[1] + p[1], a[2] + p[2]] as V3, [0, 0, 0] as V3), 1 / n);
+		const deep = P.faces.every((f) => {
+			const [a, b, c] = f.map((i) => P.verts[i]);
+			const out = cross(sub(b, a), sub(c, a));
+			return dot(sub(a, m), out) > 0.4 * norm(out);
+		});
+		if (!deep) continue;
+		const missing = angleDefects(P);
+		const near = [...missing].sort((a, b) => a - b).some((x, i, all) => i > 0 && x - all[i - 1] < 0.035);
+		if (!near && Math.min(...missing) > 0.6 && Math.max(...missing) < 3) return P;
+	}
+}

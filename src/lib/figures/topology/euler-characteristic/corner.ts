@@ -133,3 +133,11 @@ export function arc(a: V3, b: V3, u: number): V3 {
 	if (w < 1e-6) return a;
 	return unit(add(mul(a, Math.sin((1 - u) * w)), mul(b, Math.sin(u * w))));
 }
+
+/** Whole numbers for the parts of a whole: each is rounded, and what the rounding gets wrong goes where it does the least harm. */
+export function wholes(parts: number[], total: number): number[] {
+	const out = parts.map(Math.floor);
+	const rest = parts.map((x, i) => [x - out[i], i]).sort((a, b) => b[0] - a[0]);
+	for (let k = total - out.reduce((a, b) => a + b, 0), i = 0; k > 0; k--, i++) out[rest[i % rest.length][1]]++;
+	return out;
+}

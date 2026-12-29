@@ -1,4 +1,4 @@
-// The pictures of figures 2.6.2 and 2.6.9 in space: a solid with one corner marked, and the faces of that
+// The pictures of figures 2.6.3 and 2.6.11 in space: a solid with one corner marked, and the faces of that
 // corner as separate pieces, hinged along their common edges (the geometry is in corner.ts).
 import * as THREE from 'three';
 import { color, faceMaterial, glowTube, iridescent, type PaletteName } from '$lib/three/materials';

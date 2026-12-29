@@ -22,6 +22,8 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
 	import PolyhedronGallery from '$lib/figures/topology/euler-characteristic/PolyhedronGallery.svelte';
+	import CornerStands from '$lib/figures/topology/euler-characteristic/CornerStands.svelte';
+	import DefectSum from '$lib/figures/topology/euler-characteristic/DefectSum.svelte';
 	import AngleDefect from '$lib/figures/topology/euler-characteristic/AngleDefect.svelte';
 	import CauchyProof from '$lib/figures/topology/euler-characteristic/CauchyProof.svelte';
 	import TwoTrees from '$lib/figures/topology/euler-characteristic/TwoTrees.svelte';
@@ -212,14 +214,27 @@
 </History>
 
 <p>
-	Descartes’s notebook contained a related theorem. At each corner of a convex polyhedron, the angles of the faces meeting there add
+	Put four square tiles round a point, and they lie flat: four right angles make a full turn. Now take one of them away and close the
+	gap. The other three can only do that by standing up, and what stands there is the corner of a cube.
+</p>
+
+<Figure num="2.6.2" title="Take one away" hint="Press play, or slide · then choose how much is missing · drag to turn">
+	<CornerStands />
+	{#snippet caption()}
+		A corner is a place where a piece of the full turn is missing. If only a little is missing, it is almost flat; if a lot is missing,
+		it is sharp.
+	{/snippet}
+</Figure>
+
+<p>
+	Descartes’s notebook contained a theorem about this. At each corner of a convex polyhedron, the angles of the faces meeting there add
 	up to less than a full turn of \(360°\); otherwise the corner would be flat. The shortfall is the <dfn>angle defect</dfn> at that
 	corner. You can see it with paper and scissors: cut the corner open along one edge, press its faces flat on the table, and the
-	defect is the gap that is left (Figure 2.6.2). A cube has three right angles at each corner, so each defect is \(360° - 270° =
+	defect is the gap that is left (Figure 2.6.3). A cube has three right angles at each corner, so each defect is \(360° - 270° =
 	90°\), and the eight corners together fall short by \(8 \times 90° = 720°\).
 </p>
 
-<Figure num="2.6.2" title="A corner laid flat" hint="Drag to turn · tap another corner · slide to fold and unfold">
+<Figure num="2.6.3" title="A corner laid flat" hint="Drag to turn · tap another corner · slide to fold and unfold">
 	<AngleDefect />
 	{#snippet caption()}
 		The faces at one corner, cut along one edge (gold), taken off the solid and pressed flat. They leave a gap: the angle defect. The sharper the corners
@@ -228,8 +243,21 @@
 </Figure>
 
 <p>
-	Descartes found that the total defect of every convex polyhedron is \(720°\), two full turns <Cite k="federico1982" />, and
-	that two is the same 2 as in Euler’s formula. This should seem odd. Adding up angles is measuring; counting corners, edges and faces
+	Descartes found that the total defect of every convex polyhedron is \(720°\), two full turns <Cite k="federico1982" />. A
+	tetrahedron has only four corners, but at each of them \(180°\) are missing. A dodecahedron has twenty, and at each of them only
+	\(36°\). Few sharp corners or many blunt ones, all alike or no two the same: the missing pieces always make two full turns.
+</p>
+
+<Figure num="2.6.4" title="Two full turns" hint="Choose a solid · press play, or slide · drag the solid to turn it">
+	<DefectSum />
+	{#snippet caption()}
+		First the faces at one corner are laid flat, and the piece that is missing is marked in rose. Then every corner gives its missing
+		piece, and together they fill two dials. It works just as well for a solid with no two corners alike.
+	{/snippet}
+</Figure>
+
+<p>
+	And that two is the same 2 as in Euler’s formula. This should seem odd. Adding up angles is measuring; counting corners, edges and faces
 	is not. Why should one know about the other? Keep the question in mind: the last section of the chapter answers it in a few lines.
 </p>
 
@@ -289,7 +317,7 @@
 	</li>
 </ol>
 
-<Figure num="2.6.3" title="Cauchy’s proof, on a cube" hint="Drag to turn · tap the front face, or press play · then remove the triangles yourself">
+<Figure num="2.6.5" title="Cauchy’s proof, on a cube" hint="Drag to turn · tap the front face, or press play · then remove the triangles yourself">
 	<CauchyProof />
 	{#snippet caption()}
 		After the first face is gone, each step changes at least two of \(V\), \(E\) and \(F\), but never \(V - E + F\). The dashed rose outline shows what
@@ -353,7 +381,7 @@
 <p>
 	That leaves 5 of the cube’s 12 edges. Put a dot in the middle of each of the 6 faces (the outside face gets one too), and for every
 	edge that is left, draw a short path across it, joining the dots on its two sides. That makes five paths and six dots, and
-	Figure 2.6.4 shows them in violet: they form a tree as well.
+	Figure 2.6.6 shows them in violet: they form a tree as well.
 </p>
 
 <p>
@@ -372,7 +400,7 @@
 	twenty-one different proofs of the formula (see the reading list).
 </p>
 
-<Figure num="2.6.4" title="Two trees" hint="Tap a grey edge, then an edge of the gold loop">
+<Figure num="2.6.6" title="Two trees" hint="Tap a grey edge, then an edge of the gold loop">
 	<TwoTrees />
 	{#snippet caption()}
 		The flattened cube. Teal: a spanning tree of the 8 corners (7 edges). Violet: paths across the other 5 edges, joining the 6 faces
@@ -415,7 +443,7 @@
 
 <p>Try to break it.</p>
 
-<Figure num="2.6.5" title="Subdivide it yourself" hint="Pick a move and tap the cube · or watch it become a sphere">
+<Figure num="2.6.7" title="Subdivide it yourself" hint="Pick a move and tap the cube · or watch it become a sphere">
 	<SubdivisionPlayground />
 	{#snippet caption()}
 		One move at a time, the readout shows how much \(V\), \(E\) and \(F\) change; “Ten random moves” lets the computer try. Or go from
@@ -511,7 +539,7 @@
 	It is a <Term t="torus">torus</Term>.
 </p>
 
-<Figure num="2.6.6" title="Lhuilier’s exceptions" hint="Switch shapes · change the number of tunnels · drag to rotate">
+<Figure num="2.6.8" title="Lhuilier’s exceptions" hint="Switch shapes · change the number of tunnels · drag to rotate">
 	<Tunnels />
 	{#snippet caption()}
 		Lhuilier’s picture frame has \(V - E + F = 0\), and so has a round torus, however you cut it into disks. Switch to the slab of cubes
@@ -554,7 +582,7 @@
 <Warning title="Faces must be disks">
 	<p>
 		Lhuilier’s list has a third kind of exception, subtler than the other two: put a small cube on top of a big one, in the middle of
-		its top face (Figure 2.6.6, “Cube on a cube”). The big cube’s top face is now a square with a square hole in it: a ring. Counting
+		its top face (Figure 2.6.8, “Cube on a cube”). The big cube’s top face is now a square with a square hole in it: a ring. Counting
 		naively, \(V = 16\), \(E = 24\), \(F = 11\), and \(V - E + F = 3\).
 	</p>
 	<p>
@@ -754,7 +782,7 @@
 	\(\chi = 0\).
 </p>
 
-<Figure num="2.6.7" title="Every closed surface has its own place" hint="Tap a surface · or build one from the sphere">
+<Figure num="2.6.9" title="Every closed surface has its own place" hint="Tap a surface · or build one from the sphere">
 	<SurfaceChart />
 	{#snippet caption()}
 		One direction: the Euler characteristic. The other: orientable or not. Every closed connected surface has a box of its own in the
@@ -803,7 +831,7 @@
 	</p>
 </Example>
 
-<Figure num="2.6.8" title="Pieces and loops" hint="Tap to add vertices and edges · tap a gold edge to see its loop">
+<Figure num="2.6.10" title="Pieces and loops" hint="Tap to add vertices and edges · tap a gold edge to see its loop">
 	<GraphChi />
 	{#snippet caption()}
 		Each colour is one piece. Gold dashed edges are the “extra” edges: each closes one loop (tap it to see which). However you edit the
@@ -873,7 +901,7 @@
 	overshoots by \(90°\).
 </p>
 
-<Figure num="2.6.9" title="Too little and too much" hint="Drag to turn · tap a corner · slide to fold and unfold">
+<Figure num="2.6.11" title="Too little and too much" hint="Drag to turn · tap a corner · slide to fold and unfold">
 	<AngleDefect frame />
 	{#snippet caption()}
 		The two kinds of corner of the picture frame, laid flat. At an outer corner \(90°\) are missing. At a corner of the tunnel the
