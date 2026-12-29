@@ -3,6 +3,7 @@
 // reader, and a third number goes up.
 import * as THREE from 'three';
 import type { SceneContext } from '$lib/components/three/Scene3D.svelte';
+import type { Box2 } from './free';
 import { Spark, Stone, V, hueOf } from './glassware';
 import type { PaletteName } from './materials';
 import { clamp, ease, lin } from './motion';
@@ -16,6 +17,20 @@ export const AXES: PaletteName[] = ['gold', 'teal', 'violet', 'rose'];
 const MACROS = ['cyc', 'bdy', 'chn', 'hole'];
 /** An address as a formula, each number in the colour of its direction. */
 export const address = (...n: (number | string)[]) => `(${n.map((x, i) => `\\${MACROS[i]}{${x}}`).join(',\\,')})`;
+
+/**
+ * A number that changes while one looks at it, with d decimals. Its minus sign folds in and out, so that nothing jumps
+ * when it goes through zero, and a number that rests at zero has no sign at all.
+ */
+export function live(x: number, d = 1, hue?: string) {
+	const q = clamp((-x / 0.75) * 10 ** d);
+	const k = Math.round(q * q * (3 - 2 * q) * 20) / 20;
+	const n = Math.abs(x).toFixed(d);
+	const sign = !k ? '' : k === 1 ? '{-}' : `\\mathrlap{\\htmlStyle{display:inline-block;transform-origin:left;transform:scaleX(${k});opacity:${Math.min(1, 1.6 * k)}}{{-}}}\\hspace{${(0.778 * k).toFixed(3)}em}`;
+	return hue ? `\\${hue}{${sign}${n}}` : sign + n;
+}
+/** An address that changes while one looks at it. */
+export const liveAddress = (n: number[], d = 1) => `(${n.map((x, i) => live(x, d, MACROS[i])).join(',\\,')})`;
 
 /**
  * Moves a layer d units towards the eye and makes it smaller by just as much: nothing in the picture changes its
@@ -45,6 +60,8 @@ export interface BoardOptions {
 	stones?: boolean;
 	/** other words for the numbers of a line (0: across, 1: up) */
 	label?: (n: number, axis: number) => string;
+	/** the colour of the two lines; null: a slow gradient of colours */
+	tone?: PaletteName | null;
 	/** the names of the second line stand to the left of it, not below left */
 	left?: boolean;
 }
@@ -69,6 +86,8 @@ export class Board {
 	stones: Map<number, Stone>[] = [new Map(), new Map()];
 	names: Map<number, Tag>[] = [new Map(), new Map()];
 	lines: Thread[];
+	/** where the names of the two lines stand in the picture, in pixels: for another name that looks for a free place */
+	boxes: Box2[] = [];
 	private grid: Wire;
 	private far: number[] = [];
 	private layers: { g: THREE.Group; d: number }[] = [];
@@ -88,7 +107,7 @@ export class Board {
 		this.grid = lattice(L, { width: 0.72, halo: 6, tone: 'blue', soft: 0.055, order: 1.5 });
 		this.g.add(this.grid.mesh);
 		this.lines = [X, Y].map((R, i) => {
-			const line = new Thread(60, { width: 1.7, halo: 11, waves: 0.8, order: 1.5 }).lay(straight(V((R[0] - past) * u), V((R[1] + past) * u)));
+			const line = new Thread(60, { width: 1.6, halo: 11, waves: 0.8, order: 1.5, tone: o.tone === undefined ? 'ivory' : (o.tone ?? undefined) }).lay(straight(V((R[0] - past) * u), V((R[1] + past) * u)));
 			(i ? this.up : this.g).add(line.mesh);
 			return line;
 		});
@@ -140,6 +159,7 @@ export class Board {
 		this.stones.forEach((M, i) => M.forEach((s, n) => s.set(k * (o.shown?.(n, i) ?? 1), o.lit?.(n, i) ?? 0)));
 		const [W, H] = [ctx.container.clientWidth, ctx.container.clientHeight];
 		const size = 16 * (this.o.size ?? 0.95);
+		this.boxes = [];
 		this.names.forEach((M, i) =>
 			M.forEach((tag, n) => {
 				// each name stands beside its crossing, in the corner of a square: below it and to the left
@@ -156,7 +176,9 @@ export class Board {
 				tag.h.position.copy(at);
 				const [x, y] = [c.x + dx, c.y + dy];
 				const inside = ease((Math.min(x - wide, W - x - wide, y - size / 2, H - y - size / 2) - 2) / 10);
-				tag.show(k * inside * (o.named?.(n, i) ?? 1) * (o.shown?.(n, i) ?? 1), dx, dy);
+				const seen = k * inside * (o.named?.(n, i) ?? 1) * (o.shown?.(n, i) ?? 1);
+				tag.show(seen, dx, dy);
+				if (seen > 0.4) this.boxes.push({ x, y, w: 2.2 * wide, h: size });
 			})
 		);
 	}

@@ -11,6 +11,8 @@ export interface TagOptions {
 	color?: string;
 	/** plain words instead of a formula */
 	words?: boolean;
+	/** a soft patch of night (or paper) behind it, where it stands among lines */
+	plate?: boolean;
 }
 
 export class Tag {
@@ -23,6 +25,8 @@ export class Tag {
 		this.h = ctx.label(new THREE.Vector3(), '');
 		this.inner = document.createElement('span');
 		this.inner.style.cssText = `display:inline-block;font-size:${o.size ?? 1}rem;color:${o.color ?? 'var(--ink-bright)'}`;
+		// (as wide as before: what stands beside it need not know)
+		if (o.plate) this.inner.style.cssText += ';padding:0.35em 0.6em;margin:-0.35em -0.6em;background:radial-gradient(closest-side, color-mix(in srgb, var(--day, #fffdf7) var(--night, #0a1122) 86%, transparent) 35%, transparent)';
 		this.h.el.append(this.inner);
 		this.write(src);
 	}

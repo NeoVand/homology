@@ -33,6 +33,7 @@
 	import HundredColumns from '$lib/figures/prelude/toolkit/HundredColumns.svelte';
 	import Handshakes from '$lib/figures/prelude/toolkit/Handshakes.svelte';
 	import SigmaReader from '$lib/figures/prelude/toolkit/SigmaReader.svelte';
+	import PicturePoint from '$lib/figures/prelude/toolkit/PicturePoint.svelte';
 	import PlaneGame from '$lib/figures/prelude/toolkit/PlaneGame.svelte';
 	import PointTest from '$lib/figures/prelude/toolkit/PointTest.svelte';
 	import GraphLab from '$lib/figures/prelude/toolkit/GraphLab.svelte';
@@ -42,6 +43,7 @@
 	import WheelUnroll from '$lib/figures/prelude/toolkit/WheelUnroll.svelte';
 	import CircleWalk from '$lib/figures/prelude/toolkit/CircleWalk.svelte';
 	import FourSigns from '$lib/figures/prelude/toolkit/FourSigns.svelte';
+	import WalkSum from '$lib/figures/prelude/toolkit/WalkSum.svelte';
 
 	const reading = [
 		{
@@ -812,13 +814,19 @@
 	crossing \((0,0)\) is the <dfn>origin</dfn>. Negative numbers mean left and down.
 </p>
 
-<Figure title="Across, then up" hint="Drag the point · then switch and find an address yourself" num="0.2.18">
+<Figure title="Across, then up" hint="Drag the point · swap its two numbers · let it fly · move the lines" num="0.2.18">
 	<PlaneGame />
 	{#snippet caption()}
 		Every point has one address, and every address belongs to one point. The order matters: \((3,2)\) and \((2,3)\) are two
-		different places.
+		different places. The third number of a point in space is its height above the sheet.
 	{/snippet}
 </Figure>
+
+<p id="other-lines">
+	The points were there before the lines. Where we put the origin and which way the axes run was our own choice, and somebody who chooses
+	otherwise gives the same points other addresses. In the last picture of the figure you can be that somebody. Keep it in mind: an address
+	says as much about the lines as about the point, and what is true of a shape itself must not depend on them.
+</p>
 
 <p id="dimension">
 	For a point in the room we need a third number, its height above the floor: \((3,2,5)\). One number for a line, two for a sheet, three
@@ -826,6 +834,14 @@
 	from writing down four numbers, or a hundred. Nobody can picture the space they live in, but the addresses work exactly as before, and
 	we can calculate with them.
 </p>
+
+<Figure title="A picture is one point" hint="Drag a tile brighter or darker · then try more tiles" num="0.2.19">
+	<PicturePoint />
+	{#snippet caption()}
+		As many numbers as tiles, in a fixed order: that is an address, and the picture is the point that lives there. The portrait is that of
+		Descartes, \(28\) tiles across and \(28\) down.
+	{/snippet}
+</Figure>
 
 <p id="adding-points">
 	We calculate with them place by place. \((3,1)+(-1,2) = (2,3)\): add the first numbers, add the second numbers. This is walking again.
@@ -847,6 +863,14 @@
 	\(t\) as a clock. Put \(1-t\) in its place, and the walk runs backwards. Put \(2t\), and it runs at double speed.
 </p>
 
+<Figure title="Walks that add up and mix" hint="Drag the tips · then move t from a to b" num="0.2.20">
+	<WalkSum />
+	{#snippet caption()}
+		First two walks and their sum, in either order. Then the way from \(a\) to \(b\), where the row of beads shows how much of each is in the
+		mixture. Last the same recipe for two portraits, Descartes and Leibniz, each of them a single point.
+	{/snippet}
+</Figure>
+
 <h3 id="equations-as-shapes">An equation can be a shape</h3>
 
 <p>
@@ -855,7 +879,7 @@
 	\(1+1\) is only \(2\). Ask enough points, and those that said yes begin to draw something.
 </p>
 
-<Figure title="A question to every point" hint="Drag the point and try many places · then draw the shape" num="0.2.19">
+<Figure title="A question to every point" hint="Drag the point and try many places · then draw the shape" num="0.2.21">
 	<PointTest />
 	{#snippet caption()}
 		Gold: the two sides agree. The other two colours: the left side is too small, or too large. The points that pass the test
@@ -893,7 +917,7 @@
 	the shape of the equation \(y = f(x)\).
 </p>
 
-<Figure title="Four rules and their graphs" hint="Choose a rule · drag x · tilt and lift the line" num="0.2.20">
+<Figure title="Four rules and their graphs" hint="Choose a rule · drag x · tilt and lift the line" num="0.2.22">
 	<GraphLab />
 	{#snippet caption()}
 		Start at \(x\) on the level axis, go up to the curve, then across: there stands \(f(x)\). For the straight line the little stair
@@ -924,7 +948,7 @@
 	way you did at first, how much have you turned altogether?
 </p>
 
-<Figure title="Once round a triangle" hint="Drag a corner · then send the walker round" num="0.2.21">
+<Figure title="Once round a triangle" hint="Drag a corner · then send the walker round" num="0.2.23">
 	<TriangleWalk />
 	{#snippet caption()}
 		Whatever the triangle, the three turns make one whole turn, \(360^\circ\). The turn at a corner and the angle inside it make
@@ -970,7 +994,7 @@
 	</p>
 </Theorem>
 
-<Figure title="The same frame, the same triangles" hint="Push the triangles together · change their sides" num="0.2.22">
+<Figure title="The same frame, the same triangles" hint="Push the triangles together · change their sides" num="0.2.24">
 	<PythagorasProof />
 	{#snippet caption()}
 		Four copies of one triangle in a square frame of side \(a+b\). First they leave a tilted square free, with area \(c^2\). Slid
@@ -1029,7 +1053,7 @@
 	theorem twice.
 </p>
 
-<Figure title="Pythagoras twice" hint="Drag to look round · move the point with the sliders" num="0.2.23">
+<Figure title="Pythagoras twice" hint="Drag to look round · move the point with the sliders" num="0.2.25">
 	<BoxDiagonal />
 	{#snippet caption()}
 		First along the floor: \(\sqrt{x^2+y^2}\). This way and the height \(z\) meet at a right angle, so the theorem works
@@ -1090,7 +1114,7 @@
 	<dfn>unit circle</dfn>, it is \(2\pi\approx6.28\).
 </p>
 
-<Figure title="An angle is a length" hint="Roll the wheel" num="0.2.24">
+<Figure title="An angle is a length" hint="Roll the wheel" num="0.2.26">
 	<WheelUnroll />
 	{#snippet caption()}
 		A wheel of radius \(1\) lays its rim down on the ground. The length it has laid down measures how far it has turned. Once it has laid down
@@ -1128,7 +1152,7 @@
 
 \[ (\cos\theta,\ \sin\theta) . \]
 
-<Figure title="A walk round the circle" hint="Drag the point round · watch its shadows and the wave" num="0.2.25">
+<Figure title="A walk round the circle" hint="Drag the point round · watch its shadows and the wave" num="0.2.27">
 	<CircleWalk />
 	{#snippet caption()}
 		The cosine is the shadow on the level axis, the sine the shadow on the upright one. Unroll the walk to the right, and the height
@@ -1216,7 +1240,7 @@
 	</p>
 </KeyIdea>
 
-<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.2.26">
+<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.2.28">
 	<FourSigns />
 	{#snippet caption()}
 		The four kinds of arithmetic, in glass. Their eight strokes, bent and joined end to end, make a ring. Mathematicians call this
