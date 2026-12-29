@@ -1,0 +1,35 @@
+TITLE
+6. How Often Did You Go Around? π, Sine, Cosine and the Winding Number
+
+DESCRIPTION
+You're walking around a pond at night. When you get back to the bench, somebody is sitting there who'd like to know how often you've been around. But all they can see is that you're here now.
+
+That's the question of this video, and we don't let go of it. How long is once around, and why is it the same number for a coin and for a Ferris wheel? Where are you, when you've walked a part of the way? That's what cosine and sine are for. And how often did you go around, if you took a curve around a tree, dropped a glove, and went back for it?
+
+The answer comes from somebody in a boat, and it's a number that behaves differently from everything we've packed so far. You can push the path and pull it, and it doesn't move. That's the winding number, and with it, topology begins.
+
+This is the last video in which we pack. From the next one on, we build: first how to read a page of mathematics, and then the foundations, starting with sets.
+
+This is the sixth video of a series on homology and cohomology from scratch. The whole course is also a free interactive book:
+https://neovand.github.io/homology/
+
+This video goes with chapter 0.6:
+https://neovand.github.io/homology/prelude/circle/
+
+CHAPTERS
+0:00 Back at the bench
+0:30 What a ruler doesn't know
+1:10 How long is once around?
+2:21 An angle is a length
+3:30 Where are you? Cosine and sine
+4:47 An eighth of the way
+5:28 A clock next to the pond
+6:23 The circle becomes a spring
+7:25 Nobody walks like that
+7:47 Ask the one in the boat
+8:30 A number that can't change a little
+9:05 The one thing that changes it
+10:03 The crystal from the first video
+10:28 So how often did you go around?
+
+Voices and music were made with ElevenLabs.

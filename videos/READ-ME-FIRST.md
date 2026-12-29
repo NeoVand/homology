@@ -62,12 +62,15 @@ The rest of the style (night, glass, thin threads of light, formulas set whole, 
 | 1–4 | finished and accepted |
 | 5 distance, “How far is it for a bird?” | made again from scratch, 16:38, checked and handed over in 4K; waits for the user's verdict |
 | 1.1 “How to use this course” | 4:56, delivered in 4K, thumbnail, captions and text are in `videos/youtube/`; the user has not commented yet |
-| 6 the circle, “How often did you go around?” | script and voices done (11:28); scenes next |
+| 6 the circle, “How often did you go around?” | 11:28, all scenes checked in the draft, 4K film in the works |
 
 After 6 come: how to read mathematics (0.7), then sets (1.1). The user once spoke of five packing videos; with the circle there are six.
 If that is one too many, the circle can wait until chapter 2.3, where the turns are needed for the first time.
 
-## Lessons from making 5 and 1.1
+The plan of all videos (125 now) is a page for the user, made by `cloud/plan.py`, `cloud/looks.py` and `cloud/rules.py`. The same rules
+as here stand there, with every piece of feedback. A change here goes there too.
+
+## Lessons from making 5, 1.1 and 6
 
 - A proof can often be the movement itself: a pentagon that shrinks to a point leaves its five turns side by side, one full circle. Look for that
   before flying labels around.
@@ -78,3 +81,11 @@ If that is one too many, the circle can wait until chapter 2.3, where the turns 
 - A line that lies on a surface (the rim of the bag) needs `ahead` (depth only, towards the camera): without it the surface eats its nearer half and it frays at the corners.
 - Every size in dots must be multiplied by `devicePixelRatio`: the lights on the mountain were half as big in 4K as in the draft. Compare the 4K film with the draft, scene by scene (`final.py`).
 - Look at the 4K film in pieces of 500 dots at full size, corners first. That is where the two faults above were found.
+- Words inside a picture: at least 39 dots high at 1080p (44 is better). A footnote never lies on gravel, water or a pattern, only on quiet night.
+- Whoever reaches the end of a path shrinks into the marker there and sets out again a little later. Jumping back to the start is a fault.
+- A full dial sinks away before the next round begins, and digits that come one after the other fade in softly, inside one formula with parts.
+- Glass that has faded out still writes depth and swallows the lines inside it: `depth:false` on the line, or take the glass out.
+- A mark without length is a speck. Keep it out of the picture until it has some.
+- Words on paper are marked with a marker pen (it multiplies the paper), not with a line of light.
+- A thin glass tube needs a darkened rim, or its edge looks torn. Pearls on glass are drawn over it (`over`), so that they are always whole.
+- When two sentences change places in the script, write the recording back into text by machine and read it: the cut has to be right to the word.
