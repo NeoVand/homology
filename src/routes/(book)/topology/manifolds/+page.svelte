@@ -20,6 +20,7 @@
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import Cite from '$lib/components/prose/Cite.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
+	import Pendulums from '$lib/figures/topology/manifolds/Pendulums.svelte';
 	import GenusSurfaces from '$lib/figures/topology/manifolds/GenusSurfaces.svelte';
 	import SphereCharts from '$lib/figures/topology/manifolds/SphereCharts.svelte';
 	import LinkProbe from '$lib/figures/topology/manifolds/LinkProbe.svelte';
@@ -358,6 +359,15 @@
 	pendulum form a torus.
 </p>
 
+<Figure num="2.4.3" title="Two pendulums, one point" hint="Drag the weights round · let go · then put the circles together">
+	<Pendulums />
+	{#snippet caption()}
+		All positions of a pendulum make a circle, and all positions of a double pendulum make a torus. The first angle, \(\alpha\), says
+		how far round the ring we are; the second, \(\beta\), says where we are on the small circle there. (Only positions live on this
+		torus. How fast the weights are moving is another matter, with two more numbers.)
+	{/snippet}
+</Figure>
+
 <Question>
 	<p>
 		Which capital letters, drawn as thin curves in a plain font, are 1-manifolds? Which fail, and at which points? (The exercise
@@ -402,7 +412,7 @@
 	</p>
 </Example>
 
-<Figure num="2.4.3" title="An atlas of the sphere" hint="Hover or tap the globe · click a map">
+<Figure num="2.4.4" title="An atlas of the sphere" hint="Hover or tap the globe · click a map">
 	<SphereCharts />
 	{#snippet caption()}
 		The six hemisphere charts of the sphere. The gold point lies in up to three of them (the coloured caps), and each of those flat maps
@@ -428,7 +438,7 @@
 \[ (u, v) \longmapsto \bigl(v,\ \sqrt{1 - u^2 - v^2}\,\bigr), \]
 
 <p>
-	defined on the half-disk where \(u > 0\) (the points that are in both hemispheres). Check it against Figure 2.4.3. Press <em>A typical
+	defined on the half-disk where \(u > 0\) (the points that are in both hemispheres). Check it against Figure 2.4.4. Press <em>A typical
 	point</em>: its northern coordinates are \((0.50, -0.45)\). Since \(\sqrt{1 - 0.25 - 0.2025} \approx 0.74\), its eastern coordinates
 	should be \((-0.45, 0.74)\), and that is what the eastern map shows. Being a composite of homeomorphisms, every transition map is a
 	homeomorphism between open subsets of \(\R^n\).
@@ -465,7 +475,7 @@
 	that point is a number \(\varphi_N(P)\): the coordinate of \(P\) as seen from the north pole.
 </p>
 
-<Figure num="2.4.4" title="Stereographic projection" hint="Drag P around the circle">
+<Figure num="2.4.5" title="Stereographic projection" hint="Drag P around the circle">
 	<StereoCircle />
 	{#snippet caption()}
 		Projection from the north pole (gold) and from the south pole (teal). Each is a chart that covers all of the circle except its own
@@ -518,7 +528,7 @@
 	<Ref to="cohomology/characteristic-classes" />.
 </p>
 
-<Figure num="2.4.5" title="Opening the sphere onto the plane" hint="Press play · drag P over the glass">
+<Figure num="2.4.6" title="Opening the sphere onto the plane" hint="Press play · drag P over the glass">
 	<StereoSphere />
 	{#snippet caption()}
 		Every point of the sphere except \(N\) slides along its ray from \(N\) until it lies in the plane of the equator. The lower half fills
@@ -562,7 +572,7 @@
 	</p>
 </Definition>
 
-<Figure num="2.4.6" title="Interior and boundary points" hint="Drag p or q, in either picture">
+<Figure num="2.4.7" title="Interior and boundary points" hint="Drag p or q, in either picture">
 	<BoundaryChart />
 	{#snippet caption()}
 		One chart \(\varphi\) flattens the whole closed disk, except its top point, onto the half-plane. It carries the rim to the edge, and small
@@ -777,7 +787,7 @@
 	</p>
 </Example>
 
-<Figure num="2.4.7" title="Tangent planes" hint="Drag the arrow round · click the surface to move p · play the microscope">
+<Figure num="2.4.8" title="Tangent planes" hint="Drag the arrow round · click the surface to move p · play the microscope">
 	<TangentPlane />
 	{#snippet caption()}
 		A curve \(\gamma\) (teal) through a point \(p\) of a sphere or a torus, and its velocity arrow, which always lies in the tangent plane: the
@@ -835,7 +845,7 @@
 	and \(v\).
 </p>
 
-<Figure num="2.4.8" title="Orienting the plane" hint="Drag the tips of u and v">
+<Figure num="2.4.9" title="Orienting the plane" hint="Drag the tips of u and v">
 	<PlaneOrientation />
 	{#snippet caption()}
 		The parallelogram is green when the pair \((u, v)\) is positive (turning from \(u\) to \(v\) is anticlockwise) and rose when it is
@@ -889,7 +899,7 @@
 	anticlockwise to someone standing outside the sphere. But not every surface can be oriented, and you can find out by taking a walk.
 </p>
 
-<Figure num="2.4.9" title="A walk round a band" hint="Choose a band · play the walk, or drag the F along the band · drag elsewhere to turn">
+<Figure num="2.4.10" title="A walk round a band" hint="Choose a band · play the walk, or drag the F along the band · drag elsewhere to turn">
 	<OrientationWalk />
 	{#snippet caption()}
 		A flat creature, the letter F with a turning arrow, walks once around the middle of a band, while a faint ghost stays at the start.
@@ -916,7 +926,7 @@
 
 <p>
 	A loop along which a traveller comes home mirror-reversed is called an <dfn>orientation-reversing loop</dfn>. If the loop does not cross
-	itself, take a thin strip of the surface along it. The strip closes up into one of the two bands of Figure 2.4.9, and it cannot be the
+	itself, take a thin strip of the surface along it. The strip closes up into one of the two bands of Figure 2.4.10, and it cannot be the
 	cylinder, for on a cylinder the creature comes home unchanged. So it is a Möbius band.
 </p>
 
@@ -993,7 +1003,7 @@
 <p>
 	In <Ref to="topology/gluing" /> the Möbius band was called <em>one-sided</em>: an ant walking along it reaches the back of its starting
 	point without crossing the edge. Sidedness is a property of a surface sitting in a surrounding space, which supplies the “back”.
-	Orientability belongs to the surface alone: the creature in Figure 2.4.9 never leaves the band. For surfaces in ordinary space the two
+	Orientability belongs to the surface alone: the creature in Figure 2.4.10 never leaves the band. For surfaces in ordinary space the two
 	notions agree: a surface in \(\R^3\) is two-sided if and only if it is orientable. For if you stand on a chosen side, you can call a turn positive when it looks anticlockwise from there. So to choose a side everywhere is to choose an orientation, and the other way round. And closed surfaces in space have no choice.
 </p>
 
@@ -1038,7 +1048,7 @@
 	</p>
 </Definition>
 
-<Figure num="2.4.10" title="Connected sum" hint="Step through · drag to rotate">
+<Figure num="2.4.11" title="Connected sum" hint="Step through · drag to rotate">
 	<ConnectedSum />
 	{#snippet caption()}
 		The connected sum of two tori in four steps: cut a small disk out of each (the gold circles; the tori turn a little to show
@@ -1113,7 +1123,7 @@
 </p>
 
 <p>
-	Follow the first story of Figure 2.4.11 as you read. In the word \(abab^{-1}\) of the Klein bottle, the letter \(a\) appears twice the same
+	Follow the first story of Figure 2.4.12 as you read. In the word \(abab^{-1}\) of the Klein bottle, the letter \(a\) appears twice the same
 	way round. Cut from the tip of the first arrow \(a\) to the tip of the second, and call the cut \(c\). The two pieces read \(c\,b^{-1}a\) and \(b\,a\,c^{-1}\). Turn the second one over: it reads \(c\,a^{-1}b^{-1}\), or \(a^{-1}b^{-1}c\) if you start at \(a^{-1}\). Now glue the two along \(a\). Both copies of \(a\) have disappeared inside the polygon, and round its rim you read \(c\,b^{-1}b^{-1}c\), which is \(b^{-1}b^{-1}cc\) from another corner: two cross-caps.
 </p>
 
@@ -1124,7 +1134,7 @@
 	corner.)
 </p>
 
-<Figure num="2.4.11" title="Cut, turn over, glue" hint="Step through, or press play · choose a surface">
+<Figure num="2.4.12" title="Cut, turn over, glue" hint="Step through, or press play · choose a surface">
 	<CutPaste />
 	{#snippet caption()}
 		Two stories told with scissors. One move turns the word \(abab^{-1}\) of the Klein bottle into two cross-caps. For a handle beside a
@@ -1177,7 +1187,7 @@
 	\(k\) of cross-caps is sometimes called its non-orientable genus.
 </p>
 
-<Figure num="2.4.12" title="Closed surfaces" hint="Choose a surface · drag to rotate">
+<Figure num="2.4.13" title="Closed surfaces" hint="Choose a surface · drag to rotate">
 	<GenusSurfaces />
 	{#snippet caption()}
 		The classification as a gallery. The orientable surfaces are spheres with \(g\) handles; each handle carries a gold loop around its

@@ -1015,7 +1015,8 @@
 
 <p>
 	Keep this walk in mind. On a flat sheet it always comes to one whole turn. On the skin of an orange it does not, and what is missing
-	tells you how curved the orange is. That is where <Ref to="cohomology/characteristic-classes" /> will take it.
+	tells you how curved the orange is. That is where <Ref to="cohomology/characteristic-classes" /> will take it. And an angle can be an
+	address too: one of them says where a pendulum is, and two of them, for two pendulums, will make a whole surface in <Ref to="topology/manifolds" />.
 </p>
 
 <p id="areas">
