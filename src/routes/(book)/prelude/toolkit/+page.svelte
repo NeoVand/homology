@@ -395,7 +395,8 @@
 		Al-Khwarizmi’s name points to Khwarazm, south of the Aral Sea. He wrote a book on solving equations, and one of the two moves in its
 		title is <em>al-jabr</em>, “completion”: when something is subtracted on one side, restore it on both. That is a move on our balance,
 		and it is where the word <em>algebra</em> comes from. The word <em>algorithm</em> comes from his own name. There is not one symbol in
-		the book. Our riddle \(x^2+10x = 39\) is his, and in his book it is a sentence <Cite k="rosen1831" />.
+		the book. Our riddle \(x^2+10x = 39\) is his, and in his book it is a sentence <Cite k="rosen1831" />. How that sentence shrank, for eight hundred years, until it
+		was a formula is told in <Ref to="prelude/reading-math" hash="sentence" />.
 	</p>
 	<OneSentence />
 	<p>
