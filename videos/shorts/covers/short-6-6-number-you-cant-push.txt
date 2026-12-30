@@ -1,0 +1,26 @@
+TITLE
+A Number That You Can’t Push
+
+DESCRIPTION
+Pull a path around as much as you like. Its length changes all the time, but the number of times it goes around doesn’t move. There’s only one way to change it.
+
+From the full film: 6. How Often Did You Go Around? π, Radians, Sine, Cosine and the Winding Number
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #topology #geometry
+
+RELATED VIDEO
+6. How Often Did You Go Around? π, Radians, Sine, Cosine and the Winding Number
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+winding number, topology, homotopy invariant, whole numbers, topological invariant, math explained
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

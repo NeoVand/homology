@@ -1,0 +1,26 @@
+TITLE
+The Exam Question Where Every Answer Was Wrong
+
+DESCRIPTION
+One coin rolls around another one of the same size. How often does it turn? In 1982 a question like that was in the SAT, and all five answers were wrong.
+
+From the full film: 6. How Often Did You Go Around? π, Radians, Sine, Cosine and the Winding Number
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #sat #riddle
+
+RELATED VIDEO
+6. How Often Did You Go Around? π, Radians, Sine, Cosine and the Winding Number
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+coin rotation paradox, 1982 SAT question, rolling coins, circle rolling around a circle, math riddle
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

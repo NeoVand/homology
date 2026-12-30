@@ -1,0 +1,26 @@
+TITLE
+A Circle, a Spring and a Wave Are the Same Walk
+
+DESCRIPTION
+Pull a circle apart along the time, and it’s a spring. Look at it from the front, and it’s the circle again. Look at it from the side, and there’s the famous wave.
+
+From the full film: 6. How Often Did You Go Around? π, Radians, Sine, Cosine and the Winding Number
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #trigonometry #sine
+
+RELATED VIDEO
+6. How Often Did You Go Around? π, Radians, Sine, Cosine and the Winding Number
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+sine wave, cosine, helix, unit circle, trigonometry, where the sine wave comes from, visual explanation
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

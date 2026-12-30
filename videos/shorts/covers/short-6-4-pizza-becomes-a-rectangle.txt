@@ -1,0 +1,26 @@
+TITLE
+Turn a Pizza into a Rectangle
+
+DESCRIPTION
+Cut it into slices, put them side by side, one up and one down, and then take more and more of them. That’s where π times the radius squared comes from.
+
+From the full film: 6. How Often Did You Go Around? π, Radians, Sine, Cosine and the Winding Number
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #pizza #geometry
+
+RELATED VIDEO
+6. How Often Did You Go Around? π, Radians, Sine, Cosine and the Winding Number
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+area of a circle, pi r squared, visual proof, pizza, geometry, circle area proof
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

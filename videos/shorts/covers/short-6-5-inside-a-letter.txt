@@ -1,0 +1,26 @@
+TITLE
+How Does a Computer Know What’s Inside a Letter?
+
+DESCRIPTION
+All it knows is the outline. So it asks every single point: how often does the outline go around you? If the answer is zero, it stays paper.
+
+From the full film: 6. How Often Did You Go Around? π, Radians, Sine, Cosine and the Winding Number
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #computergraphics #fonts
+
+RELATED VIDEO
+6. How Often Did You Go Around? π, Radians, Sine, Cosine and the Winding Number
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+winding number, fonts, computer graphics, nonzero rule, topology, point in polygon, typography
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no
