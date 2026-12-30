@@ -70,7 +70,7 @@ handoff, and sends the shorts thread a message.
 | 1–4 | finished and accepted |
 | 5 distance, “How far is it for a bird?” | third version, 20:16, **uploaded by the user**; its new ideas are in chapter 0.5, both languages; the link for the book is still missing |
 | 1.1 “How to use this course” | 4:56, the user is uploading it; new thumbnail in the common layout |
-| 6 the circle, “How often did you go around?” | first version (11:28) watched: “tons of issues”. **Second version (21:18)**, plan approved with “Go with this plan”, the joke with tea and coffee stays (“It's okay. Let's keep it.”). Filmed in 4K, checked in half-second steps, delivered on 30 December (`video6-21min`); waits for the sign-off. Its new pieces are in the book (0.6, 2.3). Files in `video-6/` |
+| 6 the circle, “How often did you go around?” | first version (11:28) watched: “tons of issues”. **Second version (21:18)**, plan approved with “Go with this plan”, the joke with tea and coffee stays (“It's okay. Let's keep it.”). Filmed in 4K, checked in half-second steps, delivered (`video6-21min`) and **signed off on 30 December 2026** (“honestly impressed … 99% great”), posted as it is. Its new pieces are in the book (0.6, 2.3). Files in `video-6/` |
 
 After 6 come: how to read mathematics (0.7, three videos: `NEXT.md`, and the script of 7 in `video-7/SCRIPT.md`), then sets (1.1). The user once spoke of five packing videos; with the circle there are six.
 If that is one too many, the circle can wait until chapter 2.3, where the turns are needed for the first time.
@@ -162,3 +162,18 @@ The user: “No ridiculous overlaps. If a point should be on top of a line, it s
 - **Before the 4K film, one picture every half second of the whole draft** (`dense.sh`). Steps of three seconds still missed: a reed that slid across both faces at 0:09, the haze that stayed behind when the Earth shrank, a circle that flew across a card, a label that came in while the bench was still passing under it, and a boat that cut the tip of the path in the very scene that says what such a crossing means.
 - Whatever moves past a path, a card or a face on its way needs its way checked, not only its beginning and its end. Where a crossing means something (winding numbers), check it by calculation.
 - What is close to the camera on a flight comes across the picture very large. Take it out for that scene.
+
+## Sign-off of 6: two things that must not happen again (30 December 2026)
+
+The user: “I'm honestly impressed by the sixth video, and it is, I would say, 99% great.” Posted as it is. From video 7 on:
+
+1. **Noise in the music.** During the steps of the crystal (19:53 to 19:58) there was “this weird noise in the sound”. Cause: the music take K1 from ElevenLabs ends after 65 seconds, and then comes a
+   block of plain room noise, five seconds long. The old check looked only at averages of a whole take. Now `cloud/noisechk.py` looks at every eighth of a second for hiss and for dead stretches.
+   **Every music take goes through it before it is used, and the finished music track once more before the film is joined. A take that fails is made again, never repaired by hand.** The music of
+   videos 1 to 5 was tested with it afterwards and is clean.
+2. **The hands of the people** “looked badly pieced together”. They are made of single rounded pieces. Before any person (the lady with the lantern, the old lady, the one in the boat, or anybody new) is seen
+   again, the hands are built as one connected surface: palm, four fingers and thumb that grow out of it, wrist into sleeve without a gap; from generated pictures of the same hand from several
+   sides, as was done for the faces. They are looked at enlarged, holding what they hold: lantern, cup, lamp, oar. Until then no person is used.
+
+And from the user's feedback on the shorts, which holds for the films too, the **“so what” test**: a fact is not enough. It has to go on until the viewer sees what it is good for or why it is surprising.
+

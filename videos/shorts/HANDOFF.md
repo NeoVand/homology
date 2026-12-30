@@ -19,9 +19,15 @@ Signed off and on YouTube, so you can begin with all of them:
 | 3 | powers, primes and counting | `v3-739a90090e-full` / `video3-4k.mp4` | `stems/video-3` |
 | 4 | an address for every point | `v4-a5e163f825-full` / `video4-4k.mp4` | `stems/video-4` |
 | 5 | how far is it for a bird? | `v5-318239a50d-full` / `video5-4k.mp4` | `stems/video-5` |
+| 6 | how often did you go around? | `v6-dc2e9726e5-full` / `video6-4k.mp4` | `stems-6.tar`: `stems/video-6` |
 
-**Film 6 is not finished. Don't touch it, and don't take pictures or text from `../video-6`,** until the film thread or the user tells you that it is
-signed off. You will then get its shelf, its stems and a new studio. The same goes for every later film.
+**Film 6** was signed off on 30 December 2026. Its stems and a new studio with all scenes of films 1 to 6 are on `shorts-shelf`: `stems-6.tar` and `studio-6.tgz`
+(unpack it into a folder of its own, so that your changes to older scenes stay). Two things about it:
+
+- The music **in the finished film** has five seconds of room noise from 19:53 to 19:58. In `stems-6.tar` it has been taken out. So take the sound from the stems, not from the master.
+- The hands of the three people look pieced together. No short may show them large. The film thread repairs the model before it is used again.
+
+Film 7 and every later film: don't touch them until the film thread or the user tells you that they are signed off.
 
 Exact titles, chapter times and descriptions: `../youtube/videoN-youtube.txt`. Subtitles with times: `../youtube/videoN-captions.srt`. Thumbnails: the same folder.
 
@@ -103,6 +109,7 @@ Strong candidates (times in the film; the exact words are in `words.json`). You 
 - **3**: what day is it in 2^100 days? (0:00, 9:06) · Euclid and a pair of scissors (3:23) · from one to a hundred (8:09) · twenty-one handshakes (7:11)
 - **4**: a photo is one point (2:58) · how a circle becomes a square (7:14) · two pendulums make a torus (12:28) · always 720 degrees (15:15) · a theorem in the Seine (16:23)
 - **5**: the staircase that stays seven (5:15) · in Manhattan, circles have corners (8:11) · what a shadow leaves out (13:22) · a torus in the brain of a rat (18:20)
+- **6**: the rope around the Earth and the cat (4:17) · the coin that turns twice, and an exam where every answer was wrong (17:19) · the most famous button is a typo (10:40) · a pizza becomes a rectangle (5:52) · how a computer fills a letter (16:59) · a number that you can't push (14:56) · sixteen digits, and the hair of a horse (3:44)
 
 **First make one single short, as good as you can, and show it to the user.** Then the others of that film, then film after film. Three good ones are better than four.
 

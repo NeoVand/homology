@@ -59,5 +59,7 @@ GATE=[
 ('Every circle, enlarged','Each circle and arc is enlarged where it begins, where it ends and where it closes.'),
 ('One look through it all','A sheet with a picture for every three seconds, read from start to end by eye, beside the sheet of video 1.'),
 ('The 4K film beside the draft','Every size that is given in dots grows with the picture. The 4K film is laid beside the draft, scene by scene, and then looked at in pieces of 500 dots at full size, corners first.'),
+('Music without noise','Every piece of music is searched for hiss and for dead stretches, eighth of a second by eighth of a second, before it is used, and the finished music once more. (In video 6, five seconds of room noise from the music service went through.)'),
+('Hands like hands','Whoever is seen has hands made of one surface, with fingers that grow out of the palm, and they are looked at enlarged while they hold something.'),
 ('What is new, for the last time','Every scene that was repaired is looked at again in the finished film, and not only in a single picture.'),
 ]
