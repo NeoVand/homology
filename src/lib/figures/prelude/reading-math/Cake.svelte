@@ -1,6 +1,8 @@
 <script lang="ts">
 	// One page, read with a knife (from the seventh film). A cake with n candles, a straight cut from every candle to every other one: count the
 	// pieces; watch the knife make them; take four candles and find their one crossing. Everything is cut and counted in cake.ts.
+	// The cake itself is the one of the film, photographed from straight above, and so are the candles: from there they lean outwards.
+	import { asset } from '$app/paths';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -8,11 +10,11 @@
 	import Slider from '$lib/components/ui/Slider.svelte';
 	import Stepper from '$lib/components/ui/Stepper.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
-	import { num, t } from '$lib/i18n';
+	import { isFa, num, t } from '$lib/i18n';
 	import { renderMathInText } from '$lib/katex/render';
 	import { linear } from 'svelte/easing';
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
-	import { candles, choose, crossings, cuts, on, pieces, type Pt } from './cake';
+	import { candles, choose, crossings, cuts, on, pieces, seat, type Pt } from './cake';
 
 	type View = 'count' | 'knife' | 'four';
 	let view = $state<View>('count');
@@ -33,10 +35,12 @@
 	const total = $derived(1 + choose(n, 2) + choose(n, 4));
 
 	// the drawing
-	const R = 150;
-	const place = ([x, y]: Pt, k = 1): Pt => [190 + R * k * x, 196 - R * k * y];
+	const R = 149;
+	const place = ([x, y]: Pt, k = 1): Pt => [200 + R * k * x, 199.6 - R * k * y];
 	const P = $derived(angles.map(on));
 	const outline = (p: Pt[]) => 'M' + p.map((q) => place(q).map((v) => v.toFixed(1)).join(' ')).join('L') + 'Z';
+	/** a digit of size 1; the Persian ones are lower, and can be written larger */
+	const digits = $derived(isFa() ? { wide: 0.64, high: 0.69, size: 19 } : { wide: 0.63, high: 0.74, size: 17 });
 	/** the pieces in the order in which one would count them, row by row, each with its colour (neighbours never have the same) */
 	const plates = $derived(
 		cake
@@ -46,12 +50,11 @@
 					const [a, b] = [P[i], P[j]];
 					if ((b[0] - a[0]) * (p.at[1] - a[1]) - (b[1] - a[1]) * (p.at[0] - a[0]) > 0) odd ^= 1;
 				}
-				let round = 0;
-				p.shape.forEach((q, i) => (round += Math.hypot(q[0] - p.shape[(i + 1) % p.shape.length][0], q[1] - p.shape[(i + 1) % p.shape.length][1])));
-				/** the largest circle that goes in is about this wide, so that a number stands clear of the cuts */
-				return { ...p, d: outline(p.shape), odd, room: (2 * p.area) / round };
+				return { ...p, d: outline(p.shape), odd };
 			})
 			.sort((a, b) => Math.round(6 * (b.at[1] - a.at[1])) || a.at[0] - b.at[0])
+			// every number finds its own place on its piece, so that it stands clear of the cuts
+			.map((p, i) => ({ ...p, seat: view === 'count' ? seat(p, digits.wide * (i > 8 ? 2 : 1.05), digits.high, 2.5 / R, digits.size / R) : null }))
 	);
 	const least = $derived(plates.length > 1 ? plates.reduce((m, p, i) => (p.area < plates[m].area ? i : m), 0) : -1);
 
@@ -136,9 +139,13 @@
 <div class="cake">
 	<div class="stage">
 		<div class="pic">
-			<Svg viewBox="0 0 380 392" maxHeight={400} label={t(`A round cake from above with ${n} candles on its rim and cuts between all of them`, `کیکِ گردی از بالا با ${n} شمع روی لبه و برش‌هایی بینِ همهٔ آن‌ها`)}>
-				<circle cx="190" cy="199" r={R + 11} class="shade" />
-				<circle cx="190" cy="196" r={R + 9} class="cream" />
+			<img src={asset('/pictures/cake/top.webp')} alt="" width="1200" height="1200" loading="lazy" decoding="async" />
+			<Svg viewBox="14 14 372 372" maxHeight={440} label={t(`A round cake from above with ${n} candles on its rim and cuts between all of them`, `کیکِ گردی از بالا با ${n} شمع روی لبه و برش‌هایی بینِ همهٔ آن‌ها`)}>
+				<defs>
+					<radialGradient id="ck-glow"><stop offset="0" class="g0" /><stop offset="0.35" class="g1" /><stop offset="1" class="g2" /></radialGradient>
+					<linearGradient id="ck-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="b0" /><stop offset="0.45" class="b1" /><stop offset="0.55" class="b2" /><stop offset="1" class="b3" /></linearGradient>
+					<linearGradient id="ck-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="h0" /><stop offset="1" class="h1" /></linearGradient>
+				</defs>
 				{#each plates as p, i (i)}
 					<path
 						d={p.d}
@@ -152,23 +159,21 @@
 				{#each list as [i, j], k (`${i} ${j}`)}
 					{#if view !== 'knife' || k < whole}
 						{@const [a, b] = [place(P[i]), place(P[j])]}
-						<line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} class="cut" class:off={view === 'four' && !inGroup(i, j)} class:diagonal={view === 'four' && diagonal(k)} />
+						<g class="cut" class:off={view === 'four' && !inGroup(i, j)} class:diagonal={view === 'four' && diagonal(k)}>
+							{#each ['groove', 'warm', 'gold'] as c (c)}<line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} class={c} />{/each}
+						</g>
 					{/if}
 				{/each}
 				{#if view === 'knife'}
-					{#if blade}<line x1={blade.from[0]} y1={blade.from[1]} x2={blade.to[0]} y2={blade.to[1]} class="cut fresh" />{/if}
+					{#if blade}
+						<g class="cut fresh">
+							{#each ['groove', 'warm', 'gold'] as c (c)}<line x1={blade.from[0]} y1={blade.from[1]} x2={blade.to[0]} y2={blade.to[1]} class={c} />{/each}
+						</g>
+					{/if}
 					{#each passed as c (c.four.join())}
 						{@const [x, y] = place(c.at)}
 						<circle cx={x} cy={y} r="4.6" class="cross" />
 					{/each}
-					{#if blade}
-						<g transform="translate({blade.to[0]} {blade.to[1]}) rotate({blade.turn})">
-							<g transform={Math.abs(blade.turn) > 90 ? 'scale(1 -1)' : ''}>
-								<path d="M2 2 C -12 -13 -32 -17 -58 -17 L -58 2 Z" class="blade" />
-								<path d="M -58 -15 H -92 a 7 7 0 0 0 0 14 H -58 Z" class="handle" />
-							</g>
-						</g>
-					{/if}
 				{/if}
 				{#if view === 'four' && group}
 					{@const [x, y] = place(group.c.at)}
@@ -176,10 +181,11 @@
 				{/if}
 				{#if view === 'count'}
 					{#each plates as p, i (i)}
-						{@const [x, y] = place(p.at)}
-						{#if i < seen}
-							{#if p.room * R > (i > 8 ? 7.6 : 6.4)}
-								<text {x} {y} dy="0.35em" style="font-size:{Math.min(17, p.room * R * (i > 8 ? 1.08 : 1.35))}px">{num(i + 1)}</text>
+						{#if i < seen && p.seat}
+							{@const [x, y] = place(p.seat.at)}
+							{@const size = p.seat.size * R}
+							{#if size >= 7}
+								<text {x} {y} dy="{digits.high / 2 - 0.01}em" style="font-size:{size.toFixed(2)}px">{num(i + 1)}</text>
 							{:else}
 								<circle cx={x} cy={y} r="1.7" class="tick" />
 							{/if}
@@ -187,14 +193,13 @@
 					{/each}
 				{/if}
 				{#each P as p, i (i)}
-					{@const [x, y] = place(p, 1.03)}
+					{@const [x, y] = place(p, 1.12)}
+					{@const burns = view !== 'four' || picked.includes(i)}
 					<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 					<g
-						transform="translate({x} {y})"
+						transform="translate({x} {y}) rotate({(90 - (Math.atan2(p[1], p[0]) * 180) / Math.PI).toFixed(2)})"
 						class="candle"
 						class:choice={view === 'four'}
-						class:chosen={view === 'four' && picked.includes(i)}
-						class:dim={view === 'four' && !picked.includes(i)}
 						role={view === 'four' ? 'button' : undefined}
 						tabindex={view === 'four' ? 0 : undefined}
 						aria-pressed={view === 'four' ? picked.includes(i) : undefined}
@@ -206,12 +211,31 @@
 							tap(i);
 						}}
 					>
-						<circle r="12.5" class="halo" />
-						<circle r="8" class="wax" />
-						<path d="M0 4 C -4.8 2.2 -4.4 -3.4 0 -10.4 C 4.4 -3.4 4.8 2.2 0 4 Z" class="flame" />
-						{#if view === 'four'}<circle r="18" fill="transparent" />{/if}
+						<!-- its light on the table, and a little of it in the glaze -->
+						<g class="glow" class:out={!burns}>
+							<circle cy="-14" r="44" fill="url(#ck-glow)" />
+							<ellipse cy="33" rx="13" ry="20" fill="url(#ck-glow)" opacity="0.55" />
+						</g>
+						<image href={asset(`/pictures/cake/candle-${burns ? 'on' : 'off'}.webp`)} x="-5.5" y="-19.6" width="11" height="46.5" />
+						{#if view === 'four'}
+							<rect x="-10" y="-25" width="20" height="55" rx="10" class="ring" />
+							<circle r="21" fill="transparent" />
+						{/if}
 					</g>
 				{/each}
+				{#if view === 'knife' && blade}
+					<g transform="translate({blade.to[0]} {blade.to[1]}) rotate({blade.turn})">
+						<circle r="17" fill="url(#ck-glow)" />
+						<g transform={Math.abs(blade.turn) > 90 ? 'scale(1 -1)' : ''}>
+							<path d="M4 7 C -10 -7 -30 -12 -56 -12 L -56 7 L -96 9 L -96 -8 L -56 -10 Z" class="under" />
+							<path d="M2 1.6 C -11 -12 -32 -16.5 -58 -16.5 L -58 1.6 Z" class="blade" />
+							<path d="M2 1.6 C -5 -0.6 -20 -2.4 -58 -2.4 L -58 1.6 Z" class="edge" />
+							<path d="M -62 -16 H -92 C -99 -16 -102 -12 -102 -7.5 C -102 -2 -98 0.4 -93 -0.6 C -84 -2.6 -76 -1 -62 -1 Z" class="handle" />
+							<rect x="-63" y="-17" width="5.4" height="18" rx="1" class="brass" />
+							{#each [-71, -81, -91] as x (x)}<circle cx={x} cy="-8.6" r="1.35" class="brass" />{/each}
+						</g>
+					</g>
+				{/if}
 			</Svg>
 		</div>
 		<div class="side">
@@ -278,105 +302,173 @@
 		justify-content: center;
 		align-items: center;
 		gap: 1.4rem;
-		padding: 0.6rem 1.2rem 0.6rem;
+		padding: 0.9rem 1.2rem 0.6rem;
 	}
+	/* the cake stands on its table in the evening, by day too: it is a picture in a frame */
+	/* same by day */
 	.pic {
+		position: relative;
 		direction: ltr;
+		overflow: hidden;
+		border-radius: 10px;
+		box-shadow: 0 0 0 1px rgba(216, 178, 110, 0.35), 0 14px 34px -18px rgba(0, 0, 0, 0.6);
+		background: #0b0710;
 	}
-	.shade {
-		fill: var(--day, rgba(120, 90, 50, 0.16)) var(--night, rgba(0, 0, 0, 0.5));
+	/* the picture is 400 wide in the units of the drawing, and the drawing shows 372 of them */
+	.pic img {
+		position: absolute;
+		left: -3.7634%;
+		top: -3.7634%;
+		width: 107.5269%;
+		height: 107.5269%;
+		max-width: none;
+		margin: 0;
+		border-radius: 0;
 	}
-	.cream {
-		fill: var(--day, #fffaf0) var(--night, #d9cdb4);
-		stroke: var(--day, #dcc9a2) var(--night, #efe4cc);
-		stroke-width: 1.5;
+	.pic :global(svg) {
+		position: relative;
 	}
 	.piece {
-		fill: var(--day, #f3dcc0) var(--night, #4b2f3f);
+		fill: rgba(7, 5, 26, 0.12);
 		transition: fill 0.25s var(--ease);
 	}
 	.piece.odd {
-		fill: var(--day, #f0c9b6) var(--night, #5f3a45);
+		fill: rgba(7, 5, 26, 0.5);
 	}
 	.piece.told {
-		fill: var(--day, #f7e6c4) var(--night, #6b4a3e);
+		fill: rgba(255, 178, 92, 0.15);
 	}
 	.piece.odd.told {
-		fill: var(--day, #f1d5a4) var(--night, #7d583f);
+		fill: rgba(20, 9, 34, 0.5);
 	}
 	.piece.plain {
-		fill: var(--day, #f4dfc2) var(--night, #553643);
+		fill: rgba(7, 5, 26, 0.26);
 	}
 	.piece.small,
 	.piece.small.told {
-		fill: var(--rose);
+		fill: #f28db6;
 	}
 	.cut {
-		stroke: var(--day, #a9701a) var(--night, #f2d08f);
-		stroke-width: 1.7;
 		transition: opacity 0.25s var(--ease);
 	}
-	.cut.off {
-		opacity: 0.18;
-	}
-	.cut.diagonal {
+	.groove {
+		stroke: #0a0618;
 		stroke-width: 3.4;
+		opacity: 0.5;
 	}
-	.cut.fresh {
-		stroke-width: 2.6;
+	.warm {
+		stroke: #ffae4d;
+		stroke-width: 6;
+		opacity: 0.14;
+	}
+	.gold {
+		stroke: #ffdc94;
+		stroke-width: 1.5;
+	}
+	.cut.off {
+		opacity: 0.2;
+	}
+	.cut.diagonal .gold {
+		stroke-width: 3;
+	}
+	.cut.diagonal .warm {
+		stroke-width: 10;
+	}
+	.cut.fresh .gold {
+		stroke: #fff0cc;
+		stroke-width: 2.2;
 	}
 	.cross {
-		fill: var(--teal);
-		stroke: var(--panel-solid);
-		stroke-width: 1.4;
+		fill: #5fd6cf;
+		stroke: #0a0618;
+		stroke-width: 1.6;
+	}
+	.g0 {
+		stop-color: #ffb45e;
+		stop-opacity: 0.5;
+	}
+	.g1 {
+		stop-color: #ff9a3c;
+		stop-opacity: 0.2;
+	}
+	.g2 {
+		stop-color: #ff8a2a;
+		stop-opacity: 0;
+	}
+	.b0 {
+		stop-color: #8d99ab;
+	}
+	.b1 {
+		stop-color: #dfe6ef;
+	}
+	.b2 {
+		stop-color: #b9c4d2;
+	}
+	.b3 {
+		stop-color: #8894a6;
+	}
+	.h0 {
+		stop-color: #6b4027;
+	}
+	.h1 {
+		stop-color: #331a10;
+	}
+	.under {
+		fill: #05030c;
+		opacity: 0.35;
 	}
 	.blade {
-		fill: var(--day, #aeb9c6) var(--night, #cdd8e6);
-		stroke: var(--day, #6b7685) var(--night, #7f8da0);
-		stroke-width: 1;
+		fill: url(#ck-steel);
+	}
+	.edge {
+		fill: #f4f7fb;
+		opacity: 0.75;
 	}
 	.handle {
-		fill: var(--day, #5b3a22) var(--night, #8a5a34);
+		fill: url(#ck-wood);
 	}
-	.halo {
-		fill: var(--day, rgba(250, 190, 70, 0.2)) var(--night, rgba(255, 200, 110, 0.28));
+	.brass {
+		fill: #d2a14e;
 	}
-	.wax {
-		fill: var(--day, #7b62dc) var(--night, #8f7cf0);
-		stroke: var(--day, #fff) var(--night, #2a2140);
-		stroke-width: 1.2;
+	.glow {
+		transition: opacity 0.3s var(--ease);
+		pointer-events: none;
 	}
-	.flame {
-		fill: var(--day, #f39a1f) var(--night, #ffd98a);
+	.glow.out {
+		opacity: 0;
 	}
 	.candle.choice {
 		cursor: pointer;
 	}
-	.candle.dim .wax {
-		fill: var(--day, #cfc8dd) var(--night, #57506e);
-	}
-	.candle.dim :is(.flame, .halo) {
-		opacity: 0;
-	}
 	.candle:focus-visible {
 		outline: none;
 	}
-	.candle:focus-visible .halo {
+	.ring {
+		fill: none;
+		stroke: #ffd88e;
+		stroke-width: 1.6;
+		opacity: 0;
+	}
+	.candle:focus-visible .ring {
 		opacity: 1;
-		stroke: var(--gold-bright);
-		stroke-width: 2;
 	}
 	.pic text {
 		text-anchor: middle;
 		font-family: var(--font-ui);
-		font-weight: 600;
-		fill: var(--day, #4a2f14) var(--night, #fdeecb);
+		font-weight: 650;
+		fill: #fff3d8;
+		stroke: rgba(12, 6, 26, 0.72);
+		stroke-width: 2px;
+		stroke-linejoin: round;
+		paint-order: stroke;
 		pointer-events: none;
 	}
-
 	.tick {
-		fill: var(--day, #4a2f14) var(--night, #fdeecb);
+		fill: #fff3d8;
+		stroke: rgba(12, 6, 26, 0.72);
+		stroke-width: 1;
 	}
+	/* /same by day */
 
 	.side {
 		min-width: 0;
@@ -506,10 +598,10 @@
 		.stage {
 			grid-template-columns: minmax(0, 1fr);
 			gap: 0.4rem;
-			padding: 0.4rem 0.8rem 0.4rem;
+			padding: 0.7rem 0.7rem 0.4rem;
 		}
 		.pic {
-			width: min(100%, 21rem);
+			width: min(100%, 24rem);
 			margin-inline: auto;
 		}
 		.tally th {

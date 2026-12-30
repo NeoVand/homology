@@ -87,6 +87,40 @@ export function pieces(angles: number[], many = Infinity): Piece[] {
 	return all.map((shape) => ({ shape, at: middle(shape), area: Math.abs(area(shape)) }));
 }
 
+/**
+ * Where a number can stand on a piece, and how large: a box of `wide` × `high` (for size 1) that keeps the distance `gap` from every cut (at the rim a sixth of
+ * it is enough, there is no line). It stays in the middle if it can have the size `want` there; otherwise it moves to where it can be larger. All lengths in radii of the cake.
+ */
+export function seat(p: Piece, wide: number, high: number, gap: number, want: number): { at: Pt; size: number } {
+	const n = p.shape.length;
+	const rim = (a: Pt, b: Pt, l: number) => l < TAU / 179 && Math.hypot(...a) > 1 - 1e-9 && Math.hypot(...b) > 1 - 1e-9;
+	const edges = p.shape.flatMap((a, i) => {
+		const b = p.shape[(i + 1) % n];
+		const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+		if (l < 1e-9) return [];
+		// the normal that points into the piece (its corners run against the clock), and how much of the box lies in this direction
+		const [x, y] = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l];
+		return [[x, y, x * a[0] + y * a[1] + (rim(a, b, l) ? gap / 6 : gap), (Math.abs(x) * wide + Math.abs(y) * high) / 2]];
+	});
+	const size = (q: Pt) => {
+		let s = want;
+		for (const [x, y, c, r] of edges) s = Math.min(s, (x * q[0] + y * q[1] - c) / r);
+		return s;
+	};
+	let [at, best] = [p.at, size(p.at)];
+	for (let step = 0.12; step > 0.001 && best < want; ) {
+		let to = at;
+		for (let k = 0; k < 16; k++) {
+			const q: Pt = [at[0] + step * Math.cos((TAU * k) / 16), at[1] + step * Math.sin((TAU * k) / 16)];
+			const s = size(q);
+			if (s > best) [to, best] = [q, s];
+		}
+		if (to === at) step /= 2;
+		at = to;
+	}
+	return { at, size: Math.max(0, best) };
+}
+
 export interface Crossing {
 	at: Pt;
 	/** the two cuts that meet here, and how far along the later one it is */

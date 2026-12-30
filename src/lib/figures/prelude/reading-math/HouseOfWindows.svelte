@@ -1,8 +1,7 @@
 <script lang="ts">
 	// The definition of homology as a house with nine windows (from the seventh film). Tap a window, and the light goes on: how to say it, what
 	// kind of thing it is, who put it there. When all nine are lit, the reader can read the line aloud.
-	import Svg from '$lib/components/svg/Svg.svelte';
-	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
+	import { asset } from '$app/paths';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
@@ -34,101 +33,80 @@
 		lit = Array(9).fill(false);
 		at = -1;
 	}
-	let row: SVGGElement;
+	let row: HTMLElement;
 	function key(e: KeyboardEvent, i: number) {
-		if (e.key === 'Enter' || e.key === ' ') {
-			e.preventDefault();
-			enter(i);
-		}
 		const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
 		if (!d) return;
 		e.preventDefault();
-		row.querySelectorAll<SVGGElement>('.window')[(i + d + 9) % 9].focus();
+		row.querySelectorAll<HTMLElement>('.window')[(i + d + 9) % 9].focus({ preventScroll: true });
 	}
+
+	// ── the picture: two stills of the film's house, taken by the same camera, one dark and one with all its lights. A window that is switched on
+	// shows its own stripe of the second one. Lengths are those of the house, 1 is about one step: the street is at height 0, the wall 9.5 long.
+	const [WIDE, HIGH] = [2000 / 169, 1100 / 169];
+	const [BAY, HALF, SILL, SPRING, LEVEL] = [1.02, 0.325, 0.46, 1.27, 1.9];
+	/** from the left and from the top of the picture */
+	const X = (x: number) => WIDE / 2 + x;
+	const Y = (y: number) => HIGH / 2 + LEVEL - y;
+	const mid = (i: number) => X((i - 4) * BAY);
 
 	let W = $state(760);
 	const narrow = $derived(W < 560);
-	/** the drawing: as wide as the plate; the storey keeps a height at which the signs can be read */
-	const H = $derived(narrow ? 196 : 300);
-	const wide = $derived(Math.min(W - (narrow ? 24 : 40), 800));
-	const k = $derived(wide / 760);
-	const x0 = $derived((W - wide) / 2);
-	const [top, sill, ground] = $derived(narrow ? [62, 146, 172] : [84, 206, 262]);
-	const size = $derived(narrow ? 14.5 + 6 * Math.max(0, k - 0.42) : 30 * Math.min(1, k + 0.02));
-	const cells = $derived.by(() => {
-		let x = x0 + 8 * k;
-		return rooms.map((r, i) => {
-			const w = r.w * k;
-			const gap = narrow ? 4 : 12 * k;
-			const door = i === 3;
-			const small = i === 1;
-			const y = door ? top + 4 : small ? top + 0.42 * (sill - top) : top;
-			const out = { x: x + gap / 2, y, w: w - gap, h: (door ? ground : small ? sill + 0.1 * (sill - top) : sill) - y, cx: x + w / 2, door, small };
-			x += w;
-			return out;
-		});
-	});
-	/** a window with a round arch */
-	const arch = (c: { x: number; y: number; w: number; h: number }, m = 0) => {
-		const [x, y, w, h] = [c.x - m, c.y - m, c.w + 2 * m, c.h + 2 * m];
-		const r = Math.min(w / 2, 0.3 * h);
-		return `M${x} ${y + h}V${y + r}A${w / 2} ${r} 0 0 1 ${x + w} ${y + r}V${y + h}Z`;
-	};
+	const H = $derived(narrow ? 0.64 * W : Math.min(0.5 * W, 440));
 	const end = $derived(many === 9);
+	/** on a phone we walk along the house, from window to window, and step back again when all the lights are on */
+	const near = $derived(narrow && at >= 0 && !end);
+	/** how long one step is on the screen: when we see the whole house, and now */
+	const far = $derived(narrow ? W / 10.15 : W / 11.1);
+	const step = $derived(near ? 0.215 * W : far);
+	const eye = $derived.by(() => {
+		const half = W / step / 2;
+		const x = near ? Math.min(WIDE - half, Math.max(half, mid(at))) : WIDE / 2;
+		const y = near ? Y(1.1) : narrow ? HIGH / 2 : Y(1.88);
+		return [W / 2 - x * step, H / 2 - y * step];
+	});
+	/** the outline of an opening with its round arch, a little outside its frame */
+	const arch = (door: boolean) => {
+		const [w, foot] = door ? [HALF + 0.06, 0.07] : [HALF + 0.03, SILL];
+		return `M${-w} ${-foot}V${-SPRING}A${w} ${w} 0 0 1 ${w} ${-SPRING}V${-foot}Z`;
+	};
 </script>
 
-<div class="house" bind:clientWidth={W}>
-	<Svg viewBox="0 0 {W} {H}" maxHeight={H} label={t('A long house with nine windows; in each of them stands one sign of the definition of homology', 'خانه‌ای دراز با نُه پنجره؛ در هر پنجره یکی از نشانه‌های تعریفِ همولوژی')}>
-		<defs>
-			<linearGradient id="hw-lit" x1="0" y1="0" x2="0" y2="1">
-				<stop offset="0" class="l0" /><stop offset="1" class="l1" />
-			</linearGradient>
-			<linearGradient id="hw-weak" x1="0" y1="0" x2="0" y2="1">
-				<stop offset="0" class="w0" /><stop offset="1" class="w1" />
-			</linearGradient>
-			<radialGradient id="hw-street"><stop offset="0" class="s0" /><stop offset="1" class="s1" /></radialGradient>
-		</defs>
-		<!-- the light on the street -->
-		{#each cells as c, i (i)}<ellipse cx={c.cx} cy={ground + (narrow ? 6 : 10)} rx={c.w * 0.85} ry={narrow ? 9 : 17} fill="url(#hw-street)" class="pool" class:on={lit[i]} class:weak={rooms[i].weak} />{/each}
-		<g class="stone">
-			{#each [0.17, 0.79] as u (u)}<rect x={x0 + u * wide} y={narrow ? 8 : 6} width={narrow ? 14 : 30} height="40" class="chimney" />{/each}
-			<path d="M{x0 - 5} {top - (narrow ? 17 : 27)}L{x0 + 0.06 * wide} {narrow ? 18 : 22}H{x0 + 0.94 * wide}L{x0 + wide + 5} {top - (narrow ? 17 : 27)}Z" class="roof" />
-			<rect x={x0} y={top - (narrow ? 17 : 27)} width={wide} height={ground - top + (narrow ? 17 : 27)} class="wall" />
-			<rect x={x0 - 5} y={top - (narrow ? 19 : 30)} width={wide + 10} height={narrow ? 4 : 6} rx="1.5" class="ledge" />
-			<rect x={x0} y={sill + (narrow ? 16 : 27)} width={wide} height={ground - sill - (narrow ? 16 : 27)} class="plinth" />
-		</g>
-		<g bind:this={row}>
-			{#each cells as c, i (i)}
-				{@const r = rooms[i]}
-				<g
+<div class="house">
+	<div
+		class="view"
+		bind:clientWidth={W}
+		class:far={narrow && !near}
+		style="height:{H}px"
+		role="group"
+		aria-label={t('A long stone house at night, with eight windows and a door; above each of them stands one sign of the definition of homology', 'خانهٔ سنگیِ درازی در شب، با هشت پنجره و یک در؛ بالای هر کدام یکی از نشانه‌های تعریفِ همولوژی')}
+	>
+		<div class="scene" bind:this={row} style="font-size:{far}px;width:{WIDE}em;height:{HIGH}em;transform:translate({eye[0]}px,{eye[1]}px) scale({step / far})">
+			<img src={asset('/pictures/house/dark.webp')} alt="" width="2000" height="1100" loading="lazy" decoding="async" />
+			{#each rooms as _, i (i)}
+				<img src={asset('/pictures/house/lit.webp')} alt="" width="2000" height="1100" loading="lazy" decoding="async" class="light" class:on={lit[i]} style="--a:{i ? mid(i) - BAY / 2 : 0.2}em;--b:{i < 8 ? mid(i) + BAY / 2 : WIDE - 0.2}em" />
+			{/each}
+			{#each rooms as r, i (i)}
+				<button
+					type="button"
 					class="window"
 					class:lit={lit[i]}
 					class:weak={r.weak}
 					class:here={at === i}
-					role="button"
+					style="left:{mid(i) - BAY / 2}em;top:{Y(2.36)}em;width:{BAY}em;height:2.4em"
 					tabindex={at === i || (at < 0 && i === 0) ? 0 : -1}
 					aria-pressed={lit[i]}
 					aria-label={t(`window ${i + 1}: ${lit[i] ? r.say : 'dark'}`, `پنجرهٔ ${num(i + 1)}: ${lit[i] ? r.say : 'تاریک'}`)}
 					onclick={() => enter(i)}
 					onkeydown={(e) => key(e, i)}
 				>
-					<path d={arch(c, narrow ? 1.4 : 4)} class="frame" />
-					<path d={arch(c)} class="glass" />
-					<path d={arch(c)} class="shine" fill={r.weak ? 'url(#hw-weak)' : 'url(#hw-lit)'} />
-					{#if c.door}
-						<circle cx={c.x + c.w - (narrow ? 5 : 11)} cy={c.y + 0.62 * c.h} r={narrow ? 1.6 : 3} class="knob" />
-						<rect x={c.x - (narrow ? 1 : 4)} y={ground - 2} width={c.w + (narrow ? 2 : 8)} height={narrow ? 4 : 7} rx="1" class="step" />
-					{:else}
-						<rect x={c.x - (narrow ? 1 : 4)} y={c.y + c.h} width={c.w + (narrow ? 2 : 8)} height={narrow ? 3 : 6} rx="1" class="step" />
-					{/if}
-					<SvgTeX x={c.cx} y={c.y + (c.door ? 0.42 : c.small ? 0.56 : 0.58) * c.h} tex={r.tex} size={c.small ? 0.82 * size : size} w={c.w} h={40} color={lit[i] ? 'var(--on)' : 'var(--off-sign)'} />
-					{#if !narrow}<text x={c.cx} y={sill + 46} class="year">{num(r.year)}</text>{/if}
-					<rect x={c.x - (narrow ? 2 : 6)} y={top - 8} width={c.w + (narrow ? 4 : 12)} height={ground - top + 8} fill="transparent" />
-				</g>
+					<svg viewBox="{-BAY / 2} -2.36 {BAY} 2.4" aria-hidden="true"><path d={arch(i === 3)} /></svg>
+					<span class="sign"><span class:small={i === 1}>{@html tex(r.tex)}</span></span>
+					<span class="year" class:door={i === 3}>{num(r.year)}</span>
+				</button>
 			{/each}
-		</g>
-		<path d="M{narrow ? 0 : 8} {ground}H{W - (narrow ? 0 : 8)}" class="street" />
-	</Svg>
+		</div>
+	</div>
 
 	<div class="card" aria-live="polite">
 		{#if room}
@@ -159,115 +137,125 @@
 </div>
 
 <style>
-	.house {
-		--on: var(--day, #3a2205) var(--night, #2a1804);
-		--off-sign: var(--day, #5c6783) var(--night, #7684a8);
-		padding-top: 0.9rem;
-	}
-	.house :global(svg) {
+	/* the house stands in the night, by day too: it is a picture in a frame */
+	/* same by day */
+	.view {
+		position: relative;
+		overflow: hidden;
 		direction: ltr;
+		margin: 0.9rem 1.2rem 0;
+		border-radius: 10px;
+		box-shadow: 0 0 0 1px rgba(216, 178, 110, 0.35), 0 14px 34px -18px rgba(0, 0, 0, 0.6);
+		background: #080c18;
 	}
-	.house :global(.svgtex) {
-		text-shadow: none;
+	.scene {
+		position: absolute;
+		left: 0;
+		top: 0;
+		transform-origin: 0 0;
+		transition: transform 0.9s cubic-bezier(0.45, 0.05, 0.2, 1);
 	}
-	.wall {
-		fill: var(--day, #efe2c8) var(--night, #1d2642);
+	.scene img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		margin: 0;
+		border-radius: 0;
+		user-select: none;
+		pointer-events: none;
 	}
-	.plinth {
-		fill: var(--day, #e2d1b0) var(--night, #171f38);
-	}
-	.roof {
-		fill: var(--day, #b7a180) var(--night, #252f50);
-	}
-	.chimney {
-		fill: var(--day, #cdb893) var(--night, #2c3759);
-	}
-	.ledge {
-		fill: var(--day, #d8c39b) var(--night, #2c3759);
-	}
-	.street {
-		stroke: var(--day, #b9a27a) var(--night, #35415f);
-		stroke-width: 1.5;
-	}
-	.pool {
+	/* the stripe between the two pillars; its edges are soft, and where two of them meet, both are whole */
+	.light {
 		opacity: 0;
-		transition: opacity 0.9s var(--ease);
+		transition: opacity 1s var(--ease);
+		-webkit-mask-image: linear-gradient(90deg, transparent calc(var(--a) - 0.2em), #000 var(--a), #000 var(--b), transparent calc(var(--b) + 0.2em));
+		mask-image: linear-gradient(90deg, transparent calc(var(--a) - 0.2em), #000 var(--a), #000 var(--b), transparent calc(var(--b) + 0.2em));
 	}
-	.pool.on {
+	.light.on {
 		opacity: 1;
-	}
-	.pool.on.weak {
-		opacity: 0.45;
-	}
-	.s0 {
-		stop-color: var(--day, #f3b44a) var(--night, #ffc76a);
-		stop-opacity: var(--day, 0.42) var(--night, 0.4);
-	}
-	.s1 {
-		stop-color: var(--day, #f3b44a) var(--night, #ffc76a);
-		stop-opacity: 0;
-	}
-	.l0 {
-		stop-color: var(--day, #ffd373) var(--night, #ffe6ab);
-	}
-	.l1 {
-		stop-color: var(--day, #f6b340) var(--night, #f3b04c);
-	}
-	.w0 {
-		stop-color: var(--day, #f3dcae) var(--night, #b08a55);
-	}
-	.w1 {
-		stop-color: var(--day, #dfb777) var(--night, #86602f);
 	}
 	.window {
+		position: absolute;
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		line-height: 1;
+		color: #a3aed4;
 		cursor: pointer;
 		outline: none;
+		-webkit-tap-highlight-color: transparent;
 	}
-	.frame {
-		fill: var(--day, #fffaf0) var(--night, #35416a);
-		transition: fill 0.25s var(--ease);
+	.window svg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
 	}
-	.glass {
-		fill: var(--day, #bcc6d6) var(--night, #0c1428);
-	}
-	.shine {
+	.window path {
+		fill: none;
+		stroke: #f3c46c;
+		stroke-width: 0.022;
 		opacity: 0;
-		transition: opacity 0.9s var(--ease);
+		transition: opacity 0.25s var(--ease);
 	}
-	.lit .shine {
+	.window:hover path {
+		opacity: 0.5;
+	}
+	.window:is(.here, :focus-visible) path {
 		opacity: 1;
 	}
-	.window:hover .frame {
-		fill: var(--day, #fff) var(--night, #57659a);
-	}
-	.window.here .frame,
-	.window:focus-visible .frame {
-		fill: var(--gold-bright);
-	}
-	.knob {
-		fill: var(--day, #6b7690) var(--night, #7684a8);
-	}
-	.lit .knob {
-		fill: var(--on);
-	}
-	.step {
-		fill: var(--day, #cfb98d) var(--night, #3a4672);
-	}
+	.sign,
 	.year {
-		text-anchor: middle;
-		font-family: var(--font-ui);
-		font-size: 12px;
-		font-variant-numeric: tabular-nums;
-		letter-spacing: 0.04em;
-		fill: var(--day, #7b6b4c) var(--night, #8f9bbd);
+		position: absolute;
+		inset-inline: 0;
+		display: grid;
+		place-items: center;
+		white-space: nowrap;
+	}
+	/* the middle of the sign is 2.05 above the street */
+	.sign {
+		top: 0.03em;
+		height: 0.56em;
+		transition: color 0.6s var(--ease);
+		text-shadow: 0 0 0.09em rgba(9, 15, 36, 0.95), 0 0 0.16em rgba(9, 15, 36, 0.9);
+	}
+	.sign > span {
+		font-size: 0.42em;
+	}
+	.sign > .small {
+		font-size: 0.5em;
+	}
+	.lit .sign {
+		color: #f6cd80;
+	}
+	.lit.weak .sign {
+		color: #d3b27c;
+	}
+	/* on the brass plate below the window; the year of the door stands on the brass above it */
+	.year {
+		font-family: var(--font-elegant);
+		font-size: 0.175em;
+		font-weight: 500;
+		font-variant-numeric: lining-nums;
+		top: 11.27em;
+		height: 1em;
+		color: #c79a4c;
+		transition: color 0.6s var(--ease);
+	}
+	.year.door {
+		top: 5.66em;
 	}
 	.lit .year {
-		fill: var(--gold-bright);
+		color: #ffd88e;
 	}
-	/* (the year of the door stands on the door) */
-	.lit:nth-of-type(4) .year {
-		fill: var(--on);
+	.far .year {
+		opacity: 0;
 	}
+	/* /same by day */
 
 	.card {
 		display: flex;
@@ -391,6 +379,10 @@
 		opacity: 1;
 	}
 	@container figure (max-width: 38rem) {
+		.view {
+			margin: 0.7rem 0.7rem 0;
+			border-radius: 8px;
+		}
 		.card {
 			margin: 0.8rem 0.8rem 0.3rem;
 			padding: 0.8rem 0.85rem;
@@ -408,7 +400,7 @@
 		}
 		.sentence {
 			margin-inline: 0.8rem !important;
-			min-height: 3em;
+			min-height: 4.5em;
 			font-size: 1.2rem;
 		}
 		.plain {
