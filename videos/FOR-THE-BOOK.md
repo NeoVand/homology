@@ -219,3 +219,21 @@ The film and chapter 0.6 follow the same chain. The files are in `video-6/`.
 | ☑ | Animation | The crystal with its whole number | The number that no dirt can change. | 5.3, figure 5.3.8, from video 1; 4.8, figure 4.8.13 | `s_08.ts`, `crystal.ts` |
 | ☐ | Scenery | The pond of the film, with cobbles, people, bench and lantern | It is far too heavy for a page. | figure 0.6.5 has a light pond of its own, for night and day, with the boat of the film | `pond.ts`, `folk.ts` |
 | ☐ | Idea | Tea or coffee? | The first stone of the next video. | belongs in 0.7; look at it again when video 7 is finished | `s_09.ts`, `cups.ts` |
+
+## Video 6, second version: how often did you go around?
+
+Twice as long as the first version. Chapter 0.6 is its home; some pieces belong to 2.3, 3.1/3.2 and 4.1. The files are in `video-6/`, portraits in `video-6/people/`.
+
+| Done | Kind | What | Why | Where in the book | Made in |
+|---|---|---|---|---|---|
+| ☐ | Figure | A radius bends along the rim | It reaches this far: one radian. Six of them and a bit are once around. | 0.6 | `s_03.ts (bend)` |
+| ☐ | Figure | One dial, two scales | Degrees and radians, with the way over “what part of a whole turn is it?” The reader turns it. | 0.6 | `s_03.ts (dial)` |
+| ☐ | Figure | Archimedes' trap | Polygons inside and outside, from 6 to 96 corners, and pi between two numbers. | 0.6 | `s_11.ts (trap)` |
+| ☐ | History box | Jamshid al-Kashi, 1424 | Sixteen digits by hand, so that a circle as large as the universe comes out right to the width of a horse's hair. New portrait. | 0.6 | `s_11.ts (kashi)`, `people/` |
+| ☐ | Figure | A rope around the Earth, and a pond with dents | One metre more is sixteen centimetres everywhere, whatever the size; one step beside the edge is two pi steps more, whatever the shape. Going around once always costs one whole turn. | 0.6; taken up in 4.8 (curvature) | `s_12.ts` |
+| ☐ | Figure | The pizza becomes a rectangle | pi r wide, r high. | 0.6, section “And how much is inside?” | `s_13.ts`, `shared/pizza.ts` |
+| ☐ | History box | The word sine is a typo | jyā, j·y·b, sinus. New portrait of Aryabhata. | 0.6 (check what is there already) | `s_14.ts`, `people/aryabhata.webp` |
+| ☐ | Figure | The coin that turns twice | Around an equal coin: one turn for the way, one for going around. The exam of 1982 with five wrong answers. | 0.6, exercise with a figure | `s_16.ts` |
+| ☐ | Figure | Every field has a number | One path that crosses itself; move the boat, and see the number change by one at every crossing. Then the letter “g”: how a computer fills an outline. | 2.3 (winding number), a first look in 0.6 | `s_15.ts`, `more.json` |
+| ☐ | Figure | Nineteen loops are one loop | A loop in every hexagon; on shared sides they cancel, the rim is left. | 3.2 (boundary of a chain), linked from 0.6 | `s_17.ts (crystal)` |
+| ☐ | Words | Who is who | The path that comes back is a cycle, the lamp that counts is a cocycle, and the number is what you get when they meet. | end of 0.6; 3.1 and 4.1 point back to it | `talk.json (whither)` |
