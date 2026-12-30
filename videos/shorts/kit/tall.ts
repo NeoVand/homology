@@ -1,0 +1,29 @@
+// a scene of a film, played on the tall page of a short: the same scene, the same clock, another window
+import { THREE, Stage, type Shot, seg, type TexOpts } from './eng';
+import { SKY, RS } from '../v5/city';
+export type Plan = { end: number; parts: { film?: [number, number]; at: [number, number] }[] };
+const num = (v: number | ((t: number) => number) | undefined, t: number, d: number) => (v === undefined ? d : typeof v === 'number' ? v : v(t));
+/** short time → film time: exact while somebody speaks, and a little quicker (or slower) in the breaths between */
+export const clock = (P: Plan, A: number, B: number, more: [number, number][] = []) => { const K: [number, number][] = [...more]; for (const p of P.parts) if (p.film && p.film[1] > A + 0.05 && p.film[0] < B - 0.05) K.push([p.at[0], p.film[0]], [p.at[1], p.film[1]]); K.sort((x, y) => x[0] - y[0]); const n = K.length; const G = (T: number) => { if (T <= K[0][0]) return Math.max(A, K[0][1] - (K[0][0] - T)); if (T >= K[n - 1][0]) return Math.min(B, K[n - 1][1] + T - K[n - 1][0]); let i = 0; while (T > K[i + 1][0]) i++; return K[i][1] + ((K[i + 1][1] - K[i][1]) * (T - K[i][0])) / Math.max(1e-6, K[i + 1][0] - K[i][0]); }; return (T: number) => Math.max(A, Math.min(B, G(T))); };
+/** the picture sinks into the night, or rises out of it */
+export function night(s: Stage) { const u = { RS: RS(), k: { value: 0 } }, m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, uniforms: u, vertexShader: 'void main(){ gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: `uniform float k; ${SKY} void main(){ gl_FragColor=vec4(skyAt()+(h2(gl_FragCoord.xy)-.5)/255.,k); }` })); m.frustumCulled = false; m.renderOrder = 1e4; s.scene.add(m); return (k: number) => { u.k.value = 1 - k; m.visible = k < 0.999; s.layer.style.opacity = s.svg.style.opacity = k.toFixed(3); }; }
+/** fades a plain scene of a short in and out */
+export const rise = (s: Stage, i = 0.5, o = 0.5) => { const N = night(s), at = s.at.bind(s), a = s.a, b = s.b; s.at = (t: number) => { N((i ? seg(t, a, a + i) : 1) * (o ? 1 - seg(t, b - o, b - 0.03) : 1)); at(t); }; };
+export interface FilmOpts {
+	a: number; b: number; plan: Plan; keys?: [number, number][];
+	/** how large (1 = as many dots as in the 1080p film), and where the middle of the film's picture lies on the tall page. Numbers, or functions of film time */
+	z?: number | ((t: number) => number); x?: number | ((t: number) => number); y?: number | ((t: number) => number);
+	/** the size of what is written, and a last word on each sign: change its place (q.x, q.y are on the tall page), or return false to leave it out */
+	ts?: number; text?: (src: string, q: TexOpts) => void | false; fin?: number; fout?: number; extra?: (s: Stage, F: (T: number) => number, now: () => number) => void; from?: number; to?: number; cam?: (t: number, az: number, el: number, d: number, at: [number, number, number]) => [number, number, number, [number, number, number]];
+}
+export function film(shot: Shot, o: FilmOpts): Shot {
+	return { a: o.a, b: o.b, make: async (s: Stage) => {
+		const A = o.from ?? shot.a, B = o.to ?? shot.b, F = clock(o.plan, A, B, o.keys), a = s.a, b = s.b, orbit = s.orbit.bind(s), tex = s.tex.bind(s), at = s.at.bind(s), T0 = Math.tan((12 * Math.PI) / 180) * (1920 / 1080); s.a = shot.a; s.b = shot.b; let T = a;
+		const X = (t: number) => num(o.x, t, 480), Y = (t: number) => num(o.y, t, 770);
+		s.orbit = (az, el, d, c = [0, 0, 0], off = [0, 0]) => { const t = F(T), z = num(o.z, t, 1); s.cam.fov = (2 * Math.atan(T0 / z) * 180) / Math.PI; if (o.cam) [az, el, d, c] = o.cam(t, az, el, d, c); s.cam.updateProjectionMatrix(); orbit(az, el, d, c, [off[0] * z + X(t) - 540, off[1] * z + Y(t) - 960]); };
+		s.tex = (src, q) => { const z = num(o.z, A, 1); const p = { ...q, x: X(A) + (q.x - 960) * z, y: Y(A) + (q.y - 540) * z, s: (q.s ?? 64) * (o.ts ?? 1.25) }; if (o.text?.(src, p) === false) { p.in = 1e9; } return tex(src, p); };
+		const word = s.word.bind(s); s.word = (src, q) => { const z = num(o.z, A, 1), p = { ...q, x: X(A) + (q.x - 960) * z, y: Y(A) + (q.y - 540) * z }; if (o.text?.(src, p) === false) p.in = 1e9; return word(src, p); };
+		await shot.make(s); const N = night(s); o.extra?.(s, F, () => T); const i = o.fin ?? 0.45, e = o.fout ?? 0.45;
+		s.at = (x: number) => { T = x; N((i ? seg(x, a, a + i) : 1) * (e ? 1 - seg(x, b - e, b - 0.03) : 1)); at(F(x)); };
+	} };
+}

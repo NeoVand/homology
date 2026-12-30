@@ -1,0 +1,52 @@
+// the same frame twice: once with one empty square in it, once with two. And half of it, as James Garfield drew it
+import { THREE, type Shot, words, seg, lerp, key, clamp, V, Wire, Panels, who, by, GO, TE, VI } from '../v5/kit5';
+import { Slab, type P2 } from '../v5/slab';
+const w = words('proof');
+const ease2 = (x: number) => { x = clamp(x); return x * x * (3 - 2 * x); };
+/** the four triangles in a frame of side a + b; how far each of the two that move has come: `f` the fourth along its channel, `l` and `d` the third, left and down */
+export const four = (a: number, b: number, f = 0, l = 0, d = 0): P2[][] => { const S = a + b, T: P2[][] = [[[0, 0], [a, 0], [0, b]], [[S, 0], [S, a], [a, 0]], [[S, S], [b, S], [S, a]], [[0, S], [0, b], [b, S]]]; T[2] = T[2].map(([x, y]) => [x - b * l, y - a * d]); T[3] = T[3].map(([x, y]) => [x + a * f, y - b * f]); return T; };
+/** the glass is thin: from the front no second edge shows beside the first one */
+const TH = 0.02;
+const TINT = ['blue', 'blue', 'blue', 'blue'] as const;
+/** one frame with its four triangles and the lines around its empty squares */
+class Frame {
+	g = new THREE.Group(); T: Slab[]; O: Wire[]; W: Wire; c: Wire; q: Wire; pc: Panels; pa: Panels; pb: Panels; pl: Panels;
+	constructor(p: { add: (o: any) => any }, public u: number) {
+		p.add(this.g); this.T = TINT.map((t) => (void t, new Slab(this.g, 3, { op: 0.94, ed: 0.05, order: 2 }))); /* every triangle carries its own three sides: a, c, b */ this.O = TINT.map(() => { const W = new Wire([V(), V(), V()], [[0, 1], [1, 2], [2, 0]], { width: 1.9, halo: 11, tint: ['gold', 'violet', 'teal'], order: 4, depth: false }); this.g.add(W.mesh); return W; }); const sq = (c: any, o: any = {}) => { const W = new Wire([V(), V(), V(), V()], [[0, 1], [1, 2], [2, 3], [3, 0]], { width: 2, halo: 13, tint: c, order: 5, depth: false, ...o }); this.g.add(W.mesh); return W; };
+		this.W = sq('ivory', { width: 2.4, order: 6 }); this.c = sq('violet'); this.q = new Wire(Array.from({ length: 7 }, () => V()), [[0, 1], [1, 2], [2, 3], [3, 0], [1, 4], [4, 5], [5, 6], [6, 2]], { width: 2, halo: 13, tint: ['gold', 'gold', 'gold', 'gold', 'teal', 'teal', 'teal', 'teal'], order: 5, depth: false }); this.g.add(this.q.mesh);
+		const pn = (t: any) => { const P = new Panels([[0, 1, 2, 3]], { tint: t, mix: t === 'gold' ? 0.8 : 0.4, op: 0.42, ed: 0.3, order: 1, write: false }); this.g.add(P.m); return P; }; this.pc = pn('violet'); this.pa = pn('gold'); this.pb = pn('teal'); /* what is empty after the slide, as one piece */ this.pl = new Panels([[0, 1, 2, 3, 4, 5]], { tint: 'violet', mix: 0.4, op: 0.42, ed: 0.3, order: 1, write: false }); { /* its light follows the distance to its true outline, also around the inner corner */ const M = this.pl.m.material as THREE.ShaderMaterial; M.uniforms.Q = { value: Array.from({ length: 6 }, () => new THREE.Vector2()) }; M.fragmentShader = M.fragmentShader.replace('varying float D;', 'uniform vec2 Q[6];').replace('void main(){', 'float sg(vec2 p,vec2 a,vec2 b){ p-=a; b-=a; return length(p-b*clamp(dot(p,b)/dot(b,b),0.,1.)); } void main(){ float D=min(min(min(sg(P.xy,Q[0],Q[1]),sg(P.xy,Q[1],Q[2])),sg(P.xy,Q[2],Q[3])),min(min(sg(P.xy,Q[3],Q[4]),sg(P.xy,Q[4],Q[5])),sg(P.xy,Q[5],Q[0])));'); } this.g.add(this.pl.m);
+	}
+	/** triangle i in the plane, with its outline */
+	lay(t: number, i: number, Q: P2[], z: number, k: number) { this.T[i].put(Q, z, TH).fade(k); this.T[i].p.u.uTime.value = t; this.O[i].set(Q.map(([x, y]) => V(x, y, z + TH + 0.004))); this.O[i].at(t, 0.95 * k); }
+	p(x: number, y: number, S: number, z = 0) { return V((x - S / 2) * this.u, (y - S / 2) * this.u, z); }
+	/** legs, moves of the triangles, strengths: glass k, frame fr, light of the square c and of the squares a and b */
+	set(t: number, a: number, b: number, m: { f?: number; l?: number; d?: number; k?: number; fr?: number; c?: number; ab?: number; pc?: number; pab?: number; pl?: number; each?: (i: number) => number; lift?: (i: number) => number }) {
+		const S = a + b, u = this.u, D = four(a, b, m.f, m.l, m.d), h = TH; D.forEach((q, i) => { const k = (m.each?.(i) ?? 1) * (m.k ?? 1), z = m.lift?.(i) ?? 0, Q = q.map(([x, y]) => [(x - S / 2) * u, (y - S / 2) * u]) as P2[]; this.lay(t, i, Q, z, k); });
+		/* where two outlines share a line, only one of them draws it: the frame first, then the empty squares, then the triangles */ const fr = m.fr ?? 1, mo = [0, 0, Math.max(m.l ?? 0, m.d ?? 0), m.f ?? 0], ab = m.ab ?? 0; this.O.forEach((o, i) => { const e = 1 - fr * (1 - clamp(mo[i] * 12)); o.k[0] = e * (i === 2 ? 1 - ab : 1); o.k[2] = e * (i > 1 ? 1 - ab : 1); o.k[1] = (1 - (m.c ?? 0)) * (i === 0 ? 1 - ab * 0 : 1); if (i === 2 || i === 3) o.k[1] *= 1 - clamp((mo[i === 2 ? 2 : 3] - 0.97) / 0.03); }); [0, 1, 2, 3].forEach((i) => (this.q.k[i] = i === 2 || i === 3 ? 0 : 1)); this.q.k[6] = this.q.k[7] = 0;
+		const P = (x: number, y: number, z = TH + 0.006) => this.p(x, y, S, z); this.W.set([P(0, 0), P(S, 0), P(S, S), P(0, S)]); this.W.at(t, 0.95 * (m.fr ?? 1)); const C = [P(a, 0), P(S, a), P(b, S), P(0, b)]; this.c.set(C); this.c.at(t, 1.1 * (m.c ?? 0)); this.pc.put([P(a, 0, 0.02), P(S, a, 0.02), P(b, S, 0.02), P(0, b, 0.02)]).fade(m.pc ?? 0);
+		const A = [P(0, b), P(a, b), P(a, S), P(0, S)], B = [P(a, a), P(S, a), P(S, S), P(a, S)]; this.q.set([A[0], A[1], A[2], A[3], ...[B[0], B[1], B[2]]].slice(0, 7)); this.pa.put(A).fade(m.pab ?? 0); this.pb.put(B).fade(m.pab ?? 0); const LP = [P(0, b, 0.02), P(a, b, 0.02), P(a, a, 0.02), P(S, a, 0.02), P(S, S, 0.02), P(0, S, 0.02)]; this.pl.put(LP).fade(m.pl ?? 0); LP.forEach((q, i) => ((this.pl.m.material as THREE.ShaderMaterial).uniforms.Q.value[i] as THREE.Vector2).set(q.x + this.g.position.x, q.y + this.g.position.y)); this.q.at(t, 1.1 * (m.ab ?? 0)); for (const x of [this.pc, this.pa, this.pb, this.pl]) x.u.uTime.value = t;
+	}
+}
+export const shots: Record<string, Shot> = {
+	frame: {
+		a: w('take any triangle') - 0.4, b: words('clay')('so now we can find') - 0.35,
+		make(s) {
+			const put = w('put them into a square'), em = w('in the middle some space'), sq = w("it's a square"), cs = w('is the long side of the'), c2 = w('so the empty space is c'), sl = w('now we slide the triangles'), two = w('has turned into two squares'), a2 = w('the side of this one is'), b2 = w('the side of that one is'), same = w('so a squared and b squared'), just = w('that was c squared'), ask = w('and we never asked'), ch = w('make the triangle flatter'), fc = w('four copies'), sz = w('can change its shape'), x0 = (t: number) => lerp(0, -4.05, seg(t, fc - 0.6, fc + 0.7));
+			const G = new THREE.Group(), u = 0.86; s.add(G); const L = new Frame(G, u), R = new Frame(G, u), v = V(), ROW = [-4.05, 4.05, 1.35, -1.35];
+			const lab = (src: string, c: string, z: number, i: number, o?: number) => s.tex(src, { x: 0, y: 0, s: z, c, in: [i, 0.6], ...(o ? { out: [o, 0.5] as [number, number] } : {}) });
+			const la = lab('a', GO, 52, s.a + 1.2, put - 0.6), lb = lab('b', TE, 52, s.a + 1.2, put - 0.6), lc = lab('c', VI, 52, s.a + 1.5, put - 0.6), C1 = lab('c', VI, 58, cs + 0.2, c2 + 0.35), CC = lab('c^2', VI, 96, c2 + 0.5), CC2 = lab('c^2', VI, 96, same + 1.3), AA = lab('a^2', GO, 74, a2 + 0.2), BB = lab('b^2', TE, 96, b2 + 0.2);
+			const eq = s.tex(`\\p{l}{\\textcolor{${GO}}{a^2}+\\textcolor{${TE}}{b^2}}\\p{r}{{}=\\textcolor{${VI}}{c^2}}`, { x: 960, y: 1090, s: 116, parts: { l: { in: [same + 0.2, 0.8] }, r: { in: [just + 0.3, 0.9] } } });
+			s.on((t) => {
+				const spl = seg(t, same - 0.3, same + 1.5), a = key(t, [[ch, 1.4], [ch + 2.0, 0.75], [ch + 3.0, 0.75], [ch + 5.6, 2.05], [ch + 6.6, 2.05], [ch + 9.6, 1.4]]), S = 3.4, b = S - a, f = ease2((t - sl - 0.7) / 2.9), l = ease2((t - sl - 3.9) / 2.3), d = ease2((t - sl - 6.4) / 2.1), on = seg(t, just, just + 0.8);
+				s.orbit(lerp(-11, 7, seg(t, s.a - 5, same)) * (1 - spl) + 1.5 * Math.sin(0.35 * (t - same)) * spl, lerp(12, 7, seg(t, put, sl)) * (1 - spl), lerp(14, 10.9, seg(t, put, em)) + 3.1 * spl, [0, 0, 0], [0, lerp(0, -62, spl)]);
+				R.g.position.y = lerp(0, -1.72, spl); L.g.position.y = 1.72;
+				const born = (i: number) => (i ? seg(t, fc + 0.15 + 0.22 * [0, 3, 2, 1][i], fc + 0.7 + 0.22 * [0, 3, 2, 1][i]) : seg(t, s.a + 0.1, s.a + 0.9)); R.set(t, a, b, { f, l, d, each: born, fr: seg(t, put + 1.9, put + 2.6), c: Math.max(0, seg(t, em + 0.2, sq + 0.6) - seg(t, sl - 0.2, sl + 0.5)), pc: 0.9 * seg(t, em, em + 0.8) * (1 - seg(t, sl - 0.2, sl + 0.5)), ab: seg(t, two - 0.1, two + 0.7), pab: 0.9 * seg(t, two - 0.1, two + 0.8), pl: 0.9 * seg(t, sz - 0.4, sz + 0.7) * (1 - seg(t, two - 0.1, two + 0.8)) });
+				/* before the frame is there the four stand in a row; each one turns in its place, then the row closes to the frame, and no triangle comes near another one */ const tu = seg(t, put - 0.45, put + 0.75), go = seg(t, put + 0.9, put + 2.1), up = seg(t, put + 0.4, put + 1.3), D = four(a, b); if (go < 1) D.forEach((q, i) => { const cx = (q[0][0] + q[1][0] + q[2][0]) / 3 - S / 2, cy = (q[0][1] + q[1][1] + q[2][1]) / 3 - S / 2, turn = (1 - tu) * [0, -1, -2, 1][i] * (Math.PI / 2), X = lerp(i ? ROW[i] : x0(t), cx, go), Y = lerp(0, cy, up); R.lay(t, i, q.map(([x, y]) => { const dx = x - S / 2 - cx, dy = y - S / 2 - cy; return [(X + dx * Math.cos(turn) - dy * Math.sin(turn)) * u, (Y + dx * Math.sin(turn) + dy * Math.cos(turn)) * u] as P2; }), 0, born(i)); });
+				/* the first picture comes back on the left, as soon as the second one has made room */ const back = seg(t, same + 0.75, same + 1.7); L.g.visible = back > 0; if (L.g.visible) L.set(t, a, b, { k: back, fr: back, c: seg(t, same + 1.1, same + 1.8), pc: 0.9 * seg(t, same + 1.0, same + 1.8) });
+				G.updateMatrixWorld(true); const at = (F: Frame, x: number, y: number) => F.g.localToWorld(v.copy(F.p(x, y, S, 0.02))).clone();
+				/* names of the sides of the first triangle, while it still stands alone */ const q0 = (x: number, y: number) => at(R, x, y); const cx = a / 3, cy = b / 3, W0 = (x: number, y: number) => q0(S / 2 + x0(t) + x - cx, S / 2 + y - cy); by(s, la, W0(a / 2, 0), 0, 44); by(s, lb, W0(0, b / 2), -40, 0); by(s, lc, W0(a / 2, b / 2), 30, -30); void on;
+				by(s, C1, at(R, (a + S) / 2, a / 2), -46, -40); by(s, CC, at(R, S / 2, S / 2)); CC.o = 1 - seg(t, sl - 0.3, sl + 0.4); by(s, CC2, at(L, S / 2, S / 2)); by(s, AA, at(R, a / 2, b + a / 2)); by(s, BB, at(R, a + b / 2, a + b / 2)); AA.k = clamp(0.5 + 0.36 * a, 0.62, 1.12); BB.k = clamp(0.4 + 0.3 * b, 0.62, 1.12); void eq;
+			});
+		}
+	}
+};
