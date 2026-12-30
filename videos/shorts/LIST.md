@@ -39,10 +39,10 @@
 | 6 | `short-6-6-number-you-cant-push` | `scenes/*/spec.py` | A Number That You Can’t Push | with the user |
 | 6 | `short-6-7-trapping-the-circle` | `scenes/*/spec.py` | How Archimedes Trapped the Circle | with the user |
 | 6 | `short-6-8-spring-circle-wave` | `scenes/*/spec.py` | A Circle, a Spring and a Wave Are the Same Walk | with the user |
-| 1 | `short-1-6-ring-you-can-cut-twice` | `scenes/*/spec.py` | Cut This Ring Twice. It Won’t Fall Apart. | being filmed |
-| 2 | `short-2-8-theft-that-makes-you-rich` | `scenes/*/spec.py` | They Took Something Away. Now You Have More. | being filmed |
-| 3 | `short-3-7-two-to-the-zero` | `scenes/*/spec.py` | Why Is 2⁰ One, and Not Zero? | being filmed |
-| 4 | `short-4-7-portrait-is-a-point` | `scenes/*/spec.py` | This Whole Portrait Is a Single Point | being filmed |
+| 1 | `short-1-6-ring-you-can-cut-twice` | `scenes/*/spec.py` | Cut This Ring Twice. It Won’t Fall Apart. | with the user |
+| 2 | `short-2-8-theft-that-makes-you-rich` | `scenes/*/spec.py` | They Took Something Away. Now You Have More. | with the user |
+| 3 | `short-3-7-two-to-the-zero` | `scenes/*/spec.py` | Why Is 2⁰ One, and Not Zero? | with the user |
+| 4 | `short-4-7-portrait-is-a-point` | `scenes/*/spec.py` | This Whole Portrait Is a Single Point | with the user |
 | 4 | `short-4-8-sorted-by-numbers` | `scenes/*/spec.py` | Nobody Told This Computer What Hair Is | with the user |
 | 4 | `short-4-9-four-curves-one-cut` | `scenes/*/spec.py` | One Sheet of Glass Makes All Four Curves | with the user |
 | 4 | `short-4-10-circle-becomes-a-square` | `scenes/*/spec.py` | Turn a Circle into a Square Without Tearing It | with the user |
@@ -59,3 +59,5 @@ What comes next, and from every film: `PLAN.md`. The user thinks that a film can
 **Names stay** (30 December 2026): the name of a file that the user already has is never changed. They came back for a text and it was gone.
 
 **Keep making them** (the user, same day): don’t wait for a reaction between two sets. Hunt for more, above all in films 1, 2 and 3.
+
+**After 47** (30 December 2026): films 1 to 6 have 6, 8, 7, 9, 9 and 8 shorts. Still untouched: solids that all give 2 (close to 1-1), a radian, what multiplication does to a wave, a hundred pages too late. Film 7 waits until it is signed off.

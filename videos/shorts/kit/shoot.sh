@@ -3,7 +3,7 @@ cd $W; ID=$1; export FILM_HOST=…; S=/home/user/homology/videos/shorts/shelf.py
 tar -cf $D/up/studio.tar --exclude=.vite --exclude=.svelte-kit --exclude=film/v1/node_modules film/v1 && tar -rf $D/up/studio.tar --transform='s#^node_modules#film/v1/node_modules#;' --exclude=node_modules/.cache --exclude=node_modules/typescript -C /home/user/homology node_modules; gzip -1 -f $D/up/studio.tar; mv $D/up/studio.tar.gz $D/up/studio.tgz
 python3 - $ID $2 $3 <<'P'
 import json,sys,time
-PT=5400+int(time.time())%4000
+PT=7000+int(time.time())%3000
 D='k/'+sys.argv[1]; M=json.load(open(D+'/meta.json')); N=round(M['end']*60); a0,b0=(int(x) for x in sys.argv[2:4]) if len(sys.argv)>3 else (0,N); part=len(sys.argv)>3; n=min(30,max(2,(b0-a0)//25)); n-=n%2; R=[(a0+(b0-a0)*i//n,a0+(b0-a0)*(i+1)//n) for i in range(n)]; J=[]
 name=lambda r:f'{r[0]:05d}-{r[1]:05d}.mkv'
 for k in range(n//2):
