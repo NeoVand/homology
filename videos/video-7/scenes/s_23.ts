@@ -1,0 +1,26 @@
+// a proof: whole numbers are like stones in the water. One can stand on one or on the next, but not in between
+import { THREE, type Shot, words, seg, win, key, lerp, clamp, V, TAU, line, pebble, ball, setGlassFade } from './kit';
+import { place, stones, lampAt, gr, VIOL } from './jobs';
+import { halo } from '../v4/river';
+const w = words('jobs'), PI = Math.PI, VI = '#b0a2ff', X = [-2.0, -0.68, 0.68, 2.0], ZS = 1.43, TOP = 0.085, RB = 0.155, BP: [number, number] = [0, 1.18];
+export const shots: Record<string, Shot> = {
+	reason: {
+		a: w('and the third kind says') - 0.35, b: w('so with a definition') - 0.35,
+		async make(s) {
+			const wy = w('why the promise') - 0.1, af = w('after a closed path') - 0.1, wh = w('whole number of turns if') - 0.1, mv = w('if the path moves only') - 0.05, lt = w('that number could only') - 0.05, bu = w("but a whole number can't") - 0.05, so = w("so it doesn't change") - 0.05, pf = w("that's a proof") - 0.05, PL = await place({ bench: false, tree: false, bare: [0, 1, 4], turn: 112 }), { P, R } = PL; s.add(P.g); const S = await stones(P, ['0', '1', '2', '3'], 14); S.forEach(({ o }, i) => o.position.set(X[i], 0, ZS + 0.10 * Math.sin(2.1 * i + 0.4)));
+			const B = ball(RB, { gridStrength: 0, film: 1.25, hue: 0.62 }, 96, 64) as any, H = halo(R, 1.9, VIOL, 43, 0, true), H2 = halo(R, 0.52, [0.86, 0.78, 1], 43.2, 0, true); P.g.add(H.m); s.add(H2.m); H2.m.renderOrder = 60; s.add(B); B.traverse((m: any) => { if (m.isMesh) m.renderOrder += 47; });
+			const lp = line(s, () => {}, 'teal', { width: 2.5, halo: 15, waves: 3, order: 45, ahead: 0.05 }, 700), dot = pebble(V(), 'ivory' as any, 0.070, 9); s.add(dot); dot.traverse((m: any) => { if (m.material) { m.material.depthTest = false; m.renderOrder = 46; } });
+			/* how far the light leans towards the next stone: up to its rim, and back */ const lean = (t: number) => key(t, [[lt + 0.1, 0], [lt + 1.6, 1], [bu + 0.8, 0.97], [bu + 1.9, 0]]);
+			const hd = s.word('Proof', { x: 960, y: 118, s: 72, c: VI, w: 640, in: [pf, 0.6] }), num = s.live((t) => { const l = lean(t); return `${(1 + 0.12 * l).toFixed(2)}`; }, { x: 0, y: 0, s: 84, c: '#ff8fa6', in: [lt + 0.35, 0.4], out: [bu + 0.75, 0.5] }), J0 = af + 0.1, J1 = wh + 1.05;
+			const F = (t: number) => { const sm = seg(t, mv - 0.1, mv + 0.7) * (1 - 0.0); return (u: number): [number, number] => { const x = TAU * u, q = 1.27 * (1 + 0.05 * Math.sin(2 * x + 0.4) + 0.045 * Math.sin(3 * x + 1)) + sm * (0.075 * Math.sin(2 * x + 1.5 * t) + 0.06 * Math.sin(3 * x - 1.1 * t)); return [BP[0] + 1.22 * q * Math.cos(x), BP[1] + 0.86 * q * Math.sin(x)]; }; }, U = (t: number) => -0.25 + (t < J1 ? ez((t - J0) / (J1 - 0.1 - J0)) : 1) + 0.055 * Math.max(0, t - J1 - 0.8) * seg(t, J1 + 0.8, J1 + 2);
+			s.on((t) => {
+				const k = seg(t, s.a, s.a + 0.6) * (1 - seg(t, s.b - 0.6, s.b - 0.05)), z = seg(t, s.a - 1, s.b + 1), f = F(t), u = ((U(t) % 1) + 1) % 1, [x, y] = f(u); s.orbit(lerp(-8, 7, z), key(t, [[s.a - 1, 15], [wh, 17.5], [lt, 16], [s.b + 1, 17]]), key(t, [[s.a - 1, 11.4], [af, 10.2], [mv, 10.0], [lt + 1.2, 8.7], [so + 1, 8.9], [s.b + 1, 9.4]]), [key(t, [[mv, 0], [lt + 1.2, -0.22], [so + 1, -0.20], [s.b + 1, 0]]), 0.30, key(t, [[mv, -0.15], [lt + 1.2, 0.42], [s.b + 1, 0.30]])], [0, 0]);
+				const a = Math.atan2(y - BP[1], x - BP[0]); PL.at(t, { k, boat: { a, lamp: seg(t, s.a + 0.6, s.a + 1.6), len: Math.hypot(x - BP[0], y - BP[1]) - 0.25, p: BP }, dim: 0.08, back: 0.08, moon: [-0.35, 0.83, -0.43] }); const g = seg(t, s.a + 1.0, af + 0.3); lp.lay((q: number, o: THREE.Vector3) => { const [b, c] = f((q + 0.75) % 1); return o.set(b, 0.006, -c); }); lp.at(t, g, 1.05 * k); dot.position.copy(gr(x, y, 0.02)); const dk = seg(t, af - 0.3, af + 0.2) * k; dot.fade(dk); dot.scale.setScalar(Math.max(1e-3, dk));
+				/* the light waits on zero; when the round is complete, it is on one */ const j = clamp((t - J1 + 0.15) / 0.62), l = lean(t), xs = lerp(X[0], X[1], j) + 0.26 * l, zs = S[0].o.position.z + (S[1].o.position.z - S[0].o.position.z) * j - 0.15, hop = 0.72 * 4 * j * (1 - j) * 0.55, land = Math.exp(-Math.max(0, t - J1 - 0.47) * 5) * (t > J1 + 0.47 ? 1 : 0), come = seg(t, wy, wy + 1.1), by = TOP + RB + hop + lerp(1.5, 0, come) - 0.035 * l * l + 0.03 * land * Math.abs(Math.sin(14 * (t - J1 - 0.47))), kb = come * k; B.position.set(xs, by, zs); B.rotation.set(0.2, 0, -(xs - X[0]) / RB); B.scale.setScalar(Math.max(1e-3, seg(come, 0, 0.4))); setGlassFade(B, kb); B.visible = kb > 0.003; const fl = 0.95 + 0.05 * Math.sin(3.1 * t); H.m.position.set(xs, by, zs + 0.02); H.u.uG.value = 0.62 * kb * fl; H2.m.position.set(xs, by, zs + 0.03); H2.u.uG.value = 0.95 * kb * fl; H2.m.visible = kb > 0.003; lampAt(R, 0, [xs, by + 0.05, zs + 0.10], VIOL, 0.55 * kb, 0.62);
+				/* whole numbers: every stone shows its number; the one that carries the light glows */ S.forEach(({ uG }, i) => { const wave = win(t, wh - 0.2 + 0.28 * i, wh + 0.15 + 0.28 * i, 0.25, 0.7), on = i === 0 ? come * (1 - seg(j, 0.0, 0.4)) : i === 1 ? seg(j, 0.7, 1) : 0; uG.value = clamp(Math.max(0.62 * wave, on) * (1 + 0.15 * win(t, so, so + 1.2, 0.4))); });
+				s.cam.updateMatrixWorld(); const q = s.px(V(X[1] + 0.72, 0, ZS + 0.62)); num.q.x = q[0]; num.q.y = q[1]; num.o = k * (1 - 0.0 * l); hd.o = k; void pf; void PI;
+			});
+		}
+	}
+};
+const ez = (x: number) => { x = clamp(x); return x * x * (3 - 2 * x); };
