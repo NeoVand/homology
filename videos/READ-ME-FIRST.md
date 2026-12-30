@@ -199,6 +199,9 @@ The user: “I want the quality to be increased from this video onward.” What 
 - **A page never touches the edge of the picture**: either 40 px of air on all sides, or clearly cut because the camera is close.
 - **Where something is shown, nothing lies behind it**, not even as a faint ghost (`hush` in `s_40.ts`: the other signs of the line go out completely).
 - **A painted room moves with the camera** (`oy` of `backdrop`): otherwise the edge of the table slides over the fire.
+- **A point always lies on top of its lines** (`bead` in `kit.ts` of video 7 sets its place in the drawing order; the plain `pebble` doesn't). `tools/crop.py` shows such places enlarged.
+- **One thing leaves before the next one comes to the same place**: a portrait never fades through cubes.
+- **What stands in front is drawn in front**: transparent light (flames, halos) of near things needs a place in the drawing order after the things behind it.
 - **Every side of a drawn shape is a line of its own**; one line around a triangle rounds or thickens the corners.
 - **Show at the start what the end will bring**: the sphere and the torus hang below the line in the first minute and come back in the same places in the last act.
 - **Two texts never lie on top of each other while they change**: the old one goes completely, then the new one comes.
