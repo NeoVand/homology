@@ -1,0 +1,2 @@
+# bash kit/again.sh LINES ID NAME F0 F1 : waits until the queue has finished LINES shorts, then films a part of one again and finishes it
+cd $W; while [ $(grep -c "^DONE\|FAILED" ${QLOG}) -lt $1 ] || pgrep -f "kit/shoot.sh" > /dev/null; do sleep 7; done; bash kit/shoot.sh $2 $4 $5 > k/$2/shoot.log 2>&1 && python3 kit/tidy.py $2 && bash kit/finish.sh $2 $3 > k/$2/fin.log 2>&1; ffmpeg -v error -y -i upload/$3.mp4 -vf "fps=1,scale=180:-1,tile=17x6:padding=3" -frames:v 1 -q:v 3 k/$2/z.jpg; echo AGAIN DONE $2

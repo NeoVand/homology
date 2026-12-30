@@ -1,0 +1,26 @@
+TITLE
+There’s a Torus in the Brain of a Rat
+
+DESCRIPTION
+The rat runs around in a flat box. But the map in its head closes up in two directions, and in 2022 the shape of it was found in the data: a torus.
+
+From the full film: 5. How Far Is It for a Bird? Distance, from Pythagoras to a Ring Nobody Drew
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #neuroscience #topology
+
+RELATED VIDEO
+5. How Far Is It for a Bird? Distance, from Pythagoras to a Ring Nobody Drew
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+grid cells, torus, persistent homology, neuroscience, topology, brain, topological data analysis
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

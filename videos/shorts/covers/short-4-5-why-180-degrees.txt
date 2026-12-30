@@ -1,0 +1,26 @@
+TITLE
+Why Is It Always 180 Degrees?
+
+DESCRIPTION
+Walk once around a triangle. At every corner you turn a little, and in the end you have turned exactly once. The 180 degrees are simply what that leaves for the inside.
+
+From the full film: 4. How Do You Tell Someone Where a Point Is? Coordinates, Graphs and Angles
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #geometry #proof
+
+RELATED VIDEO
+4. How Do You Tell Someone Where a Point Is? Coordinates, Graphs and Angles
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+triangle angles, 180 degrees, sum of angles in a triangle, proof, geometry, exterior angles
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

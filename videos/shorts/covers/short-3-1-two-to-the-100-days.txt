@@ -1,0 +1,26 @@
+TITLE
+What Day Is It in 2¹⁰⁰ Days?
+
+DESCRIPTION
+A number with 31 digits, and no calendar goes that far. But a week is a ring, and only what’s left over counts: one, two, four, and one again.
+
+From the full film: 3. What Day Is It in 2¹⁰⁰ Days? Powers, Primes and Counting
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #riddle #numbers
+
+RELATED VIDEO
+3. What Day Is It in 2¹⁰⁰ Days? Powers, Primes and Counting
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+modular arithmetic, remainders, day of the week, powers of 2, number theory, math riddle
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

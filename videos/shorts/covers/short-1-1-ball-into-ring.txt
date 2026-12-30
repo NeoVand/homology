@@ -1,0 +1,26 @@
+TITLE
+You Can’t Bend a Ball into a Ring. Here’s the Proof.
+
+DESCRIPTION
+There are infinitely many ways to bend a ball, and nobody can try them all. Count corners, edges and faces instead: a ball always gives 2, a ring always gives 0, and no bending can change that.
+
+From the full film: 1. Homology and Cohomology from Scratch: The Big Picture
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #topology #proof
+
+RELATED VIDEO
+1. Homology and Cohomology from Scratch: The Big Picture
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+Euler characteristic, topology, sphere, torus, V-E+F, proof, homology
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

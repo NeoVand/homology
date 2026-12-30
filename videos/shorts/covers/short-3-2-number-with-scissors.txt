@@ -1,0 +1,26 @@
+TITLE
+Find This Number with a Pair of Scissors
+
+DESCRIPTION
+What’s the largest number that goes into 48 and 18? Cut off the largest square you can, and then do it again. It’s in the work of Euclid, more than two thousand years old.
+
+From the full film: 3. What Day Is It in 2¹⁰⁰ Days? Powers, Primes and Counting
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #euclid #numbers
+
+RELATED VIDEO
+3. What Day Is It in 2¹⁰⁰ Days? Powers, Primes and Counting
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+Euclidean algorithm, greatest common divisor, gcd, Euclid, number theory, visual proof
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

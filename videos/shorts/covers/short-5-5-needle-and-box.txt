@@ -1,0 +1,26 @@
+TITLE
+The Needle Is 7 Long. The Box Is Only 6.
+
+DESCRIPTION
+A box that’s two wide, three long and six high. From corner to corner there are two triangles, and under the root stands one square for every direction.
+
+From the full film: 5. How Far Is It for a Bird? Distance, from Pythagoras to a Ring Nobody Drew
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #geometry #riddle
+
+RELATED VIDEO
+5. How Far Is It for a Bird? Distance, from Pythagoras to a Ring Nobody Drew
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+Pythagorean theorem in 3D, space diagonal, box, distance formula, geometry, math riddle
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no
