@@ -20,7 +20,7 @@ export const shots: Record<string, Shot> = {
 			s.on((t) => {
 				const z = E5(t, zo, zd), S = S0 * 2 ** (8 * z), c = (1 - 2 ** (-8 * z)) / (1 - 2 ** -8), of = GAP * 2 ** (8 * z), col = seg(t, five - 0.1, five + 0.5);
 				/* the pair is centred at first; then we go to the middle of the lower line */ const m = 0.5 * GAP * (1 - E5(t, zo - 0.2, 1.5)); s.orbit(0, 0, D0, [-0.6 * m, 0.8 * m, 0], OFF); R.g.position.set(-c * 2 * S0, -c * 1.5 * S0, 0);
-				const lk = seg(t, T1 - 0.75, T1 - 0.1); const run = 8.4 * clamp((t - 0.15) / 2.6) - 0.6; pair(R, t, S, { off: of, iv: 1 - col, tk: 1 - lk, vk: 1 - seg(z, 0.03, 0.4) , run: t > sev - 0.2 ? 9.5 * clamp((t - sev + 0.1) / 1.5) - 0.5 : run, rv: t > five - 0.2 ? 9 * clamp((t - five + 0.1) / 1.7) - 0.5 : run }); L.at(t, lk); L.mesh.visible = lk > 0.003;
+				const lk = seg(t, T1 - 0.45, T1 - 0.05); const run = 8.4 * clamp((t - 0.15) / 2.6) - 0.6; pair(R, t, S, { off: of, iv: 1 - col, tk: 1 - lk, vk: 1 - seg(z, 0.03, 0.4) , run: t > sev - 0.2 ? 9.5 * clamp((t - sev + 0.1) / 1.5) - 0.5 : run, rv: t > five - 0.2 ? 9 * clamp((t - five + 0.1) / 1.7) - 0.5 : run }); L.at(t, lk); L.mesh.visible = lk > 0.003;
 				by(s, n5, v.set(-0.6 * of, 0.8 * of, 0), -62, -84); by(s, n7, v.set(0, 0, 0), 62, 92);
 			});
 		}
