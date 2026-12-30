@@ -161,8 +161,8 @@
 
 <p>
 	Notice what this definition does <em>not</em> say. It does not ask for a walk, a starting point or a direction. It is a <strong>local</strong> test: you
-	can check it one vertex at a time, without ever looking at the whole loop. And yet it captures a <strong>global</strong> property, that the loop closes.
-	Try it.
+	can check it one vertex at a time, without ever looking at the whole loop. And yet it captures a <strong>global</strong> property, that the loop closes. (You were promised this word on <Ref to="prelude/circle" hash="once-round">the pond</Ref>: the path
+	that comes back to its beginning is a cycle.) Try it.
 </p>
 
 <Figure num="3.1.1" title="The parity test" hint="Tap edges to select · add face rims">

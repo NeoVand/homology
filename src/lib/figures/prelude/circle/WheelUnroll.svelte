@@ -1,10 +1,11 @@
 <script lang="ts">
-	// A wheel of radius 1 rolls along a ruler and lays its painted rim down on it. The length laid down is
-	// the angle turned, in radians; a whole turn lays down 2π, a little more than six radii.
+	// A wheel of radius 1 rolls along a ruler and lays its painted rim down on it. A whole turn lays down 2π, a little more than six radii.
+	// (Only lengths here: that such a length is also an angle, the radian, comes three figures later.)
 	// And why that is so for every wheel (from the sixth film): under a magnifying glass the way across and the way round grow
 	// together, so the one still fits into the other three times, and a bit is left over.
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import { cubicInOut } from 'svelte/easing';
+	import Glass from './Glass.svelte';
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -13,7 +14,6 @@
 	import { renderMathInText } from '$lib/katex/render';
 	import { num, t } from '$lib/i18n';
 
-	const id = $props.id();
 	const TAU = 2 * Math.PI;
 	let view = $state<'roll' | 'lens'>('roll');
 	let goal = $state(Math.PI / 2);
@@ -52,15 +52,15 @@
 		set(goal + (d * 5 * Math.PI) / 180);
 	}
 	const deg = $derived((th.current * 180) / Math.PI);
+	/** the parts of a turn that have a short name */
 	const NICE: [number, string][] = [
 		[0, '0'],
-		[30, '\\tfrac{\\pi}{6}'],
-		[45, '\\tfrac{\\pi}{4}'],
-		[60, '\\tfrac{\\pi}{3}'],
-		[90, '\\tfrac{\\pi}{2}'],
-		[120, '\\tfrac{2\\pi}{3}'],
-		[180, '\\pi'],
-		[270, '\\tfrac{3\\pi}{2}'],
+		[45, '\\tfrac18\\cdot 2\\pi'],
+		[60, '\\tfrac16\\cdot 2\\pi'],
+		[90, '\\tfrac14\\cdot 2\\pi'],
+		[120, '\\tfrac13\\cdot 2\\pi'],
+		[180, '\\tfrac12\\cdot 2\\pi = \\pi'],
+		[270, '\\tfrac34\\cdot 2\\pi'],
 		[360, '2\\pi']
 	];
 	const nice = $derived(NICE.find(([d]) => Math.abs(d - deg) < 0.01));
@@ -78,9 +78,9 @@
 	const big = $derived(small * glass.current);
 	const [sx, gx] = $derived([0.5 * W - 0.86 * G - 1.1 * small - 0.1 * W, 0.5 * W + 0.12 * G + 0.05 * W]);
 	/** the way round, in pieces as long as the way across: three of them, and what is left */
-	const piece = (x: number, r: number, i: number) => {
+	const piece = (r: number, i: number) => {
 		const [a, b] = [Math.PI - 2 * i, i === 3 ? -Math.PI : Math.PI - 2 * (i + 1)];
-		const p = (g: number) => `${x + r * Math.cos(g)} ${H / 2 - r * Math.sin(g)}`;
+		const p = (g: number) => `${r * Math.cos(g)} ${-r * Math.sin(g)}`;
 		return `M ${p(a)} A ${r} ${r} 0 0 1 ${p(b)}`;
 	};
 	/** the two lines from the small circle to the edge of the glass that touch both */
@@ -92,7 +92,7 @@
 	// (cut off and not rounded, because the digits go on)
 	const round = $derived((Math.floor(100 * Math.PI * +across) / 100).toFixed(2));
 
-	const eq = $derived(view === 'lens' ? `\\(\\dfrac{${round}\\ldots}{\\bdy{${across}}} = 3.14\\ldots = \\pi\\)` : nice ? `\\(${nice[0]}^\\circ = ${nice[1]}${nice[0] ? ` \\approx ${th.current.toFixed(2)}` : ''}\\)` : `\\(${deg.toFixed(1).replace(/\.0$/, '')}^\\circ \\approx ${th.current.toFixed(2)}\\)`);
+	const eq = $derived(view === 'lens' ? `\\(\\dfrac{${round}\\ldots}{\\bdy{${across}}} = 3.14\\ldots = \\pi\\)` : nice ? `\\(\\cyc{${nice[1]}}${nice[0] ? ` \\approx ${th.current.toFixed(2)}` : ''}\\)` : `\\(${th.current.toFixed(2)}\\)`);
 	const says = $derived.by(() => {
 		if (view === 'lens')
 			return t(
@@ -100,58 +100,36 @@
 				'ذره‌بین پهنا و دورِ دایره را به یک نسبت بزرگ می‌کند. پس پهنا باز هم سه بار دورِ لبه جا می‌شود و یک ذره می‌ماند.'
 			);
 		const d = Math.round(deg);
-		if (Math.abs(th.current - 1) < 0.01) return t('One radian: the rim has laid down exactly one radius.', 'یک رادیان: لبهٔ چرخ درست به اندازهٔ یک شعاع روی خط‌کش پهن شده است.');
-		if (d === 90) return t('A quarter turn.', 'یک‌چهارمِ دور.');
+		if (d === 90) return t('A quarter turn lays down a quarter of the rim.', 'یک‌چهارمِ دور، یک‌چهارمِ لبه را پهن می‌کند.');
 		if (d === 180) return t('Half a turn lays down a little more than three radii: \\(\\pi\\) of them.', 'نیم دور کمی بیشتر از سه شعاع پهن می‌کند: درست \\(\\pi\\) تا.');
 		if (d === 360) return t('A whole turn: the rim is \\(2\\pi\\) radii long.', 'یک دورِ کامل: درازای لبه \\(2\\pi\\) برابرِ شعاع است.');
-		return t('The length laid down is the angle, in radians.', 'درازای تکه‌ای که پهن شده همان زاویه است، به رادیان.');
+		return t('So much of the rim is lying on the ruler, measured in radii.', 'این‌قدر از لبه روی خط‌کش پهن شده است، با شعاع که بسنجیم.');
 	});
 </script>
+
+{#snippet wheel(r: number, k: number)}
+	<line x1={-r} x2={r} class="across" style="stroke-width:{2.4 + 1.4 * k}" />
+	{#each [0, 1, 2, 3] as i (i)}<path d={piece(r, i)} class="piece p{i}" style="stroke-width:{2.4 + 2.2 * k}" />{/each}
+	{#each [0, 1, 2, 3] as i (i)}
+		{@const a = Math.PI - 2 * i}
+		{@const d = 3.5 + 4 * k}
+		<line x1={(r - d) * Math.cos(a)} y1={(d - r) * Math.sin(a)} x2={(r + d) * Math.cos(a)} y2={-(r + d) * Math.sin(a)} class="cut" />
+	{/each}
+{/snippet}
 
 <div class="pic" bind:clientWidth={W} style="height:{H}px">
 	{#if view === 'lens'}
 		<Svg viewBox="0 0 {W} {H}" maxHeight={H} label={t('A small circle, and the same circle under a magnifying glass: on both, the way across fits round the rim three times, and a bit is left over', 'دایره‌ای کوچک و همان دایره زیرِ ذره‌بین: روی هر دو، پهنای دایره سه بار دورِ لبه جا می‌شود و یک ذره می‌ماند')}>
-			<defs>
-				<linearGradient id="{id}-brass" x1="0" y1="0" x2="1" y2="1">
-					<stop offset="0" class="b1" />
-					<stop offset="0.45" class="b2" />
-					<stop offset="0.62" class="b3" />
-					<stop offset="1" class="b2" />
-				</linearGradient>
-				<linearGradient id="{id}-grip" x1="0" y1="0" x2="0" y2="1">
-					<stop offset="0" class="g2" />
-					<stop offset="0.35" class="g1" />
-					<stop offset="1" class="g2" />
-				</linearGradient>
-				<radialGradient id="{id}-glass">
-					<stop offset="0.55" class="l1" />
-					<stop offset="1" class="l2" />
-				</radialGradient>
-			</defs>
 			{#each sight as d, i (i)}<path {d} class="sight" />{/each}
-			<g transform="translate({gx} {H / 2}) rotate(36)">
-				<rect x={G - 1} y={-0.05 * G} width={0.16 * G} height={0.1 * G} fill="url(#{id}-brass)" />
-				<rect x={G + 0.12 * G} y={-0.085 * G} width={0.52 * G} height={0.17 * G} rx={0.05 * G} fill="url(#{id}-grip)" />
-				<rect x={G + 0.1 * G} y={-0.1 * G} width={0.07 * G} height={0.2 * G} rx={0.02 * G} fill="url(#{id}-brass)" />
-				<rect x={G + 0.6 * G} y={-0.1 * G} width={0.07 * G} height={0.2 * G} rx={0.03 * G} fill="url(#{id}-brass)" />
-			</g>
-			<circle cx={gx} cy={H / 2} r={G} class="pane" fill="url(#{id}-glass)" />
-			{#each [[sx, small, 0.6], [gx, big, 1]] as [x, r, k], j (j)}
-				<line x1={x - r} x2={x + r} y1={H / 2} y2={H / 2} class="across" style="stroke-width:{2.4 + 1.4 * k}" />
-				{#each [0, 1, 2, 3] as i (i)}<path d={piece(x, r, i)} class="piece p{i}" style="stroke-width:{2.4 + 2.2 * k}" />{/each}
-				{#each [0, 1, 2, 3] as i (i)}
-					{@const a = Math.PI - 2 * i}
-					{@const d = 3.5 + 4 * k}
-					<line x1={x + (r - d) * Math.cos(a)} y1={H / 2 - (r - d) * Math.sin(a)} x2={x + (r + d) * Math.cos(a)} y2={H / 2 - (r + d) * Math.sin(a)} class="cut" />
+			<g transform="translate({sx} {H / 2})">{@render wheel(small, 0.6)}</g>
+			<Glass x={gx} y={H / 2} r={G}>
+				{@render wheel(big, 1)}
+				{#each [1, 2, 3] as i (i)}
+					<!-- (the second one keeps clear of the line across) -->
+					{@const a = i === 2 ? 0.42 : Math.PI - 2 * i + 1}
+					<text x={(big - 17) * Math.cos(a)} y={5.5 - (big - 17) * Math.sin(a)} class="count" style="opacity:{Math.min(1, Math.max(0, (big - 40) / 14))}">{i}</text>
 				{/each}
-			{/each}
-			{#each [1, 2, 3] as i (i)}
-				<!-- (the second one keeps clear of the line across) -->
-				{@const a = i === 2 ? 0.42 : Math.PI - 2 * i + 1}
-				<text x={gx + (big - 17) * Math.cos(a)} y={H / 2 - (big - 17) * Math.sin(a) + 5.5} class="count p{i - 1}" style="opacity:{Math.min(1, Math.max(0, (big - 40) / 14))}">{i}</text>
-			{/each}
-			<circle cx={gx} cy={H / 2} r={G} class="frame" stroke="url(#{id}-brass)" stroke-width={0.075 * G} />
-			<path d="M {gx - 0.86 * G * Math.cos(0.9)} {H / 2 - 0.86 * G * Math.sin(0.9)} A {0.86 * G} {0.86 * G} 0 0 1 {gx - 0.86 * G * Math.cos(1.45)} {H / 2 - 0.86 * G * Math.sin(1.45)}" class="gleam" />
+			</Glass>
 		</Svg>
 	{:else}
 		<Svg bind:svg={svgEl} viewBox="0 0 {W} {H}" maxHeight={H} label={t('A wheel rolling along a ruler and laying its rim down on it', 'چرخی که روی یک خط‌کش می‌غلتد و لبه‌اش را روی آن پهن می‌کند')}>
@@ -223,7 +201,6 @@
 			bind:value={() => goal, roll}
 			label={t('Roll', 'چقدر بغلتد')}
 			options={[
-				{ value: 1, label: t('1 radian', '۱ رادیان') },
 				{ value: Math.PI / 2, label: t('¼ turn', 'ربعِ دور') },
 				{ value: Math.PI, label: t('½ turn', 'نیم دور') },
 				{ value: TAU, label: t('1 turn', 'یک دور') }
@@ -313,37 +290,6 @@
 		stroke: var(--ink-faint);
 		stroke-width: 1.2;
 		stroke-dasharray: 3 5;
-	}
-	.b1 {
-		stop-color: var(--day, #dcb566) var(--night, #f6dfb0);
-	}
-	.b2 {
-		stop-color: var(--day, #96691a) var(--night, #ab8450);
-	}
-	.b3 {
-		stop-color: var(--day, #d0a14a) var(--night, #f4d79c);
-	}
-	.g1 {
-		stop-color: var(--day, #6a55b8) var(--night, #6b5bb4);
-	}
-	.g2 {
-		stop-color: var(--day, #3a2c78) var(--night, #2f2757);
-	}
-	.l1 {
-		stop-color: var(--panel-solid);
-		stop-opacity: 0.92;
-	}
-	.l2 {
-		stop-color: color-mix(in srgb, var(--blue, #6f9cff) 26%, var(--panel-solid));
-	}
-	.frame,
-	.gleam {
-		fill: none;
-	}
-	.gleam {
-		stroke: var(--day, rgba(255, 255, 255, 0.95)) var(--night, rgba(255, 255, 255, 0.3));
-		stroke-width: 3;
-		stroke-linecap: round;
 	}
 	.across {
 		stroke: var(--teal);

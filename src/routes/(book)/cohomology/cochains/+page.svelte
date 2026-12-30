@@ -872,6 +872,11 @@
 	</p>
 </Definition>
 
+<p>
+	You have met a cocycle before, and it carried a lamp. Whoever sat in the boat on <Ref to="prelude/circle" hash="once-round">the pond</Ref> gave every little piece of a path a number, how far the lamp turns there. This passes every local test: walk round a small
+	triangle that does not contain the boat, and the lamp swings out and back again, so the three numbers add up to zero. But once round the boat they add up to one whole turn, so no heights can be behind them, and the lamp is not a coboundary.
+</p>
+
 <div class="table-wrap">
 	<table>
 		<thead>

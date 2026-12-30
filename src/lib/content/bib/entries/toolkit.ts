@@ -82,5 +82,35 @@ export const works: Work[] = [
 		url: 'https://files.eric.ed.gov/fulltext/ED037335.pdf',
 		free: true,
 		kind: 'book'
+	},
+	{
+		key: 'youschkevitch-rosenfeld1973',
+		authors: ['Adolf P. Youschkevitch', 'Boris A. Rosenfeld'],
+		year: 1973,
+		title: 'Al-Kāshī (or al-Kāshānī), Ghiyāth al-Dīn Jamshīd Masʿūd',
+		venue: 'Dictionary of Scientific Biography, volume 7, Scribner, New York (here in the MacTutor archive)',
+		url: 'https://mathshistory.st-andrews.ac.uk/DSB/Al-Kashi.pdf',
+		free: true,
+		kind: 'web'
+	},
+	{
+		key: 'oconnor-robertson-trig',
+		authors: ['John J. O’Connor', 'Edmund F. Robertson'],
+		label: 'O’Connor & Robertson',
+		year: 1996,
+		title: 'The trigonometric functions',
+		venue: 'MacTutor History of Mathematics Archive, University of St Andrews',
+		url: 'https://mathshistory.st-andrews.ac.uk/HistTopics/Trigonometric_functions/',
+		free: true,
+		kind: 'web'
+	},
+	{
+		key: 'murtagh2023',
+		authors: ['Jack Murtagh'],
+		year: 2023,
+		title: 'The SAT Problem That Everybody Got Wrong',
+		venue: 'Scientific American, 20 June 2023',
+		url: 'https://www.scientificamerican.com/article/the-sat-problem-that-everybody-got-wrong/',
+		kind: 'web'
 	}
 ];

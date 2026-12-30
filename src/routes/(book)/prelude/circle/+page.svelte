@@ -4,11 +4,18 @@
 	import KeyIdea from '$lib/components/prose/KeyIdea.svelte';
 	import Remark from '$lib/components/prose/Remark.svelte';
 	import Recap from '$lib/components/prose/Recap.svelte';
+	import History from '$lib/components/prose/History.svelte';
+	import Cite from '$lib/components/prose/Cite.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
 	import WheelUnroll from '$lib/figures/prelude/circle/WheelUnroll.svelte';
+	import TrapPi from '$lib/figures/prelude/circle/TrapPi.svelte';
+	import StepOutside from '$lib/figures/prelude/circle/StepOutside.svelte';
+	import OneRadian from '$lib/figures/prelude/circle/OneRadian.svelte';
+	import TwoScales from '$lib/figures/prelude/circle/TwoScales.svelte';
+	import CoinTwice from '$lib/figures/prelude/circle/CoinTwice.svelte';
 	import PizzaSlices from '$lib/figures/prelude/circle/PizzaSlices.svelte';
 	import CircleWalk from '$lib/figures/prelude/circle/CircleWalk.svelte';
 	import BoatLamp from '$lib/figures/prelude/circle/BoatLamp.svelte';
@@ -30,6 +37,21 @@
 			note: 'Short lessons and as many practice problems as you like, checked at once. Start with the unit circle; the rest is this chapter again, in smaller steps.',
 			kind: 'interactive' as const,
 			free: true
+		},
+		{
+			title: 'Ghiyath al-Din Jamshid Mas’ud al-Kashi',
+			author: 'John J. O’Connor and Edmund F. Robertson',
+			url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Al-Kashi/',
+			note: 'The life of the man with the horse’s hair, with what he wrote home to his father from the observatory in Samarkand.',
+			kind: 'web' as const,
+			free: true
+		},
+		{
+			title: 'The SAT Problem That Everybody Got Wrong',
+			author: 'Jack Murtagh',
+			url: 'https://www.scientificamerican.com/article/the-sat-problem-that-everybody-got-wrong/',
+			note: 'The story of the exam question about two circles, and why the Earth turns 366 times in a year of 365 days.',
+			kind: 'web' as const
 		}
 	];
 </script>
@@ -69,25 +91,83 @@
 	<dfn>unit circle</dfn>, it is \(2\pi\approx6.28\).
 </p>
 
-<Figure title="An angle is a length" hint="Roll the wheel · then look through the glass" num="0.6.1">
+<Figure title="Once around, laid out straight" hint="Roll the wheel · then look through the glass" num="0.6.1">
 	<WheelUnroll />
 	{#snippet caption()}
-		A wheel of radius \(1\) lays its rim down on the ground. The length it has laid down measures how far it has turned. Once it has laid down
-		one radius, it has turned by one radian, about \(57^\circ\). Under the glass you see why \(\pi\) is the same for every wheel: the way across and the way round grow together.
+		A wheel of radius \(1\) lays its rim down on the ground. After a whole turn all of it is lying there, and it is \(2\pi\) long, a little more than six radii. Under the glass you see why \(\pi\) is the same for every wheel: the way across and the way round grow together.
 	{/snippet}
 </Figure>
 
-<p id="radians">
-	This gives us a second way to measure angles. In <Ref to="prelude/addresses" hash="angles" /> a whole turn had 360 degrees, because somebody liked the number. Now we say instead how far the rim of a wheel of radius \(1\)
-	has rolled, or how far you have walked on the unit circle, which is the same. The unit is called the <dfn>radian</dfn>, and most people do not even write it down. A whole turn is \(2\pi\), and everything
-	else is a fraction of that:
-</p>
-
-\[ \begin{gathered} 360^\circ = 2\pi,\quad 180^\circ = \pi, \\[0.8ex] 90^\circ = \frac\pi2,\quad 60^\circ = \frac\pi3,\quad 45^\circ = \frac\pi4 . \end{gathered} \]
+<h3 id="trap">Where do the digits come from?</h3>
 
 <p>
-	Why take the trouble? Because an angle is then simply a length. On a circle of radius \(r\) an angle \(\theta\) (the Greek letter theta) cuts
-	out an arc of length \(r\theta\), with nothing to convert. If a turn goes the other way, clockwise, we count it as negative.
+	A ruler is straight and a circle is not. So how can anybody know that the digit after \(3.1\) is a \(4\)? Archimedes had the idea, more than two thousand years ago: what you cannot measure, you can trap. Draw a
+	<Ref to="prelude/addresses" hash="polygons">polygon</Ref> inside the circle, with all its corners on the rim, and a second one around it, whose sides just touch the rim. The inner one is shorter than the circle, because each of its sides is the straight way between two
+	points of the rim. The outer one is longer, because the circle cuts all its corners. And both have straight sides, so their lengths can be worked out.
+</p>
+
+<p>
+	Six corners will do for a start. The inner polygon then consists of six triangles with three equal sides, so it is six radii long, and that is three times as long as the circle is wide. This is where the \(3\) comes from. Now double
+	the corners, again and again. The two polygons close in on the circle from both sides, and as soon as their lengths agree in a digit, it must be a digit of \(\pi\), because \(\pi\) is caught between them.
+</p>
+
+<Figure title="Trap the circle" hint="Double the corners · watch the digits turn gold" num="0.6.2">
+	<TrapPi />
+	{#snippet caption()}
+		Below the picture are the lengths of the two polygons, divided by the width of the circle. The digits in which they agree are gold, and those are certain. When the
+		eye can no longer tell a polygon from the circle, the glass still can, because it gets stronger with every step.
+	{/snippet}
+</Figure>
+
+<History title="The width of a horse’s hair" people="al-kashi">
+	<p>
+		Archimedes went as far as \(96\) corners and found that \(\pi\) lies between \(3\frac{10}{71}\) and \(3\frac17\). After him others went on doubling, for more than a thousand years. The most careful of them was Jamshid al-Kashi. He was
+		born in Kashan and worked among the astronomers of Samarkand, and in his <em>Treatise on the Circumference</em> of 1424 he first asked how exact is exact enough. His answer: take a circle \(600{,}000\) times as wide as the
+		Earth, wider than the whole sky was in his reckoning, and work out its circumference so well that the error is smaller than the width of a horse’s hair.
+	</p>
+	<p>
+		From this he calculated beforehand how many corners that takes, \(805{,}306{,}368\), and with how many digits he would have to calculate. Then he did it, by hand. He had sixteen decimals of \(2\pi\) right, and for almost two hundred years nobody had more <Cite
+			k="youschkevitch-rosenfeld1973"
+		/>. We do not know what he looked like. The face here is imagined.
+	</p>
+</History>
+
+<h3 id="one-step-outside">One metre more</h3>
+
+<p>
+	Now that we have \(2\pi r\), here is something to guess before you calculate. A rope lies tight round the Earth, all along the equator. Somebody makes it one metre longer and lifts it, so that it floats at the same height above the ground
+	everywhere. How high is that? One metre has to be enough for forty million metres of rope, so you would think that not even a sheet of paper fits under it.
+</p>
+
+<p>
+	In fact a cat can walk under it, everywhere. If the rope floats at the height \(h\), it is a circle of radius \(r+h\), and that one is
+</p>
+
+\[ 2\pi(r+h) = 2\pi r+2\pi h \]
+
+<p>
+	long. The first part is what the rope was before, so the extra metre is \(2\pi h\), and \(h\) is one metre divided by \(2\pi\), about sixteen centimetres. The radius has dropped out. It is the same sixteen centimetres
+	for the Earth and for a football.
+</p>
+
+<p>
+	This is not only true of circles. Walk round a pond with bumps and dents, always one step away from its edge. However the pond looks, your way is \(2\pi\) steps longer than the edge. Why should that be? Where the edge runs
+	straight, you walk along beside it, and the two ways are equally long. They differ only where you turn. At a bump you are on the outside of the bend, like the outer wheel of a cart, and you have to walk further than the edge does. In a dent you are on the inside, and you
+	save as much as you turn back. So all that counts is how far you have turned in the end. And whoever walks once round and comes home has turned <Ref to="prelude/addresses" hash="polygons">exactly once</Ref>, whatever the way looked like. That is one whole
+	turn at the distance of one step, and it is \(2\pi\) steps long.
+</p>
+
+<Figure title="One step outside" hint="Go from the football to the Earth · then pull the edge of the pond and walk round it" num="0.6.3">
+	<StepOutside />
+	{#snippet caption()}
+		The rope is always drawn to the same scale: from the football to the Earth only the ground gets flatter. You may pull the pond into any shape, as long as its dents are wide enough for
+		somebody who keeps one step away from the edge. The dial shows how far the walker has turned. In a dent it goes back a little.
+	{/snippet}
+</Figure>
+
+<p>
+	Going round once costs one whole turn. That sounds harmless, but it is a rule about the ground you walk on: it holds on a flat sheet, and on a ball it does not. In <Ref to="cohomology/characteristic-classes" /> the part of the turn that is missing will tell us how the ground is
+	curved.
 </p>
 
 <h3 id="disk-area">And how much is inside?</h3>
@@ -98,7 +178,7 @@
 	\(\pi r\cdot r = \pi r^2\).
 </p>
 
-<Figure title="A disk becomes a rectangle" hint="Press play · then take more slices" num="0.6.2">
+<Figure title="A disk becomes a rectangle" hint="Press play · then take more slices" num="0.6.4">
 	<PizzaSlices />
 	{#snippet caption()}
 		No slice is bent, and none lies on another, so the area stays what it was. The dashed rectangle is \(r\) high and exactly \(\pi r\) wide.
@@ -112,6 +192,49 @@
 </p>
 
 <!-- ─────────────────────────────────────────────────────────────────── -->
+<h2 id="radians">An angle is a length</h2>
+
+<p>
+	Before we can say where you are, we have to say how far you have turned. In <Ref to="prelude/addresses" hash="angles" /> a whole turn had 360 degrees, because somebody liked the number. The circle has a measure of its own, and it is the radius. Take
+	the radius, lay it against the rim and bend it until it fits. It does not go all the way round. It reaches a certain way, and the angle that belongs to this way is called one <dfn>radian</dfn>. It is about \(57^\circ\), on a small circle as well as on a
+	large one, because where the rim is longer, the radius is longer too.
+</p>
+
+<p>
+	And how many radians make a whole turn? The rim is \(2\pi\) radii long. So a whole turn is \(2\pi\) radians, six and a bit.
+</p>
+
+<Figure title="One radian" hint="Bend the radius · lay the others behind it · then make the circle smaller" num="0.6.5">
+	<OneRadian />
+	{#snippet caption()}
+		Every coloured piece is exactly as long as the radius. Six of them fit on the rim, and what is left over in the end is the \(0.28\ldots\) in \(2\pi = 6.28\ldots\)
+	{/snippet}
+</Figure>
+
+<p>
+	To measure an angle in radians, then, is to ask how far you have walked along the rim, counted in radii. On the unit circle the radius is \(1\), and the angle is simply the length of your way. That is why most people do not even write the unit down.
+</p>
+
+<p>
+	You need no formula to get from degrees to radians. Ask what part of a whole turn it is. Sixty degrees are a sixth of a turn, because \(6\cdot60 = 360\). A whole turn is \(2\pi\), so a sixth of it is \(\frac{2\pi}{6} = \frac\pi3\). The way back is the same:
+	\(\frac\pi4\) is an eighth of \(2\pi\), so it is an eighth of a turn, and an eighth of \(360^\circ\) is \(45^\circ\). These come up all the time:
+</p>
+
+\[ \begin{gathered} 360^\circ = 2\pi,\quad 180^\circ = \pi, \\[0.8ex] 90^\circ = \frac\pi2,\quad 60^\circ = \frac\pi3,\quad 45^\circ = \frac\pi4 . \end{gathered} \]
+
+<Figure title="One dial, two scales" hint="Turn the hand · or choose an angle" num="0.6.6">
+	<TwoScales />
+	{#snippet caption()}
+		Degrees inside, radians outside. Where the angle fits into a whole turn an exact number of times, the teal lines show how often.
+	{/snippet}
+</Figure>
+
+<p>
+	Why take the trouble? Because with radians every arc is easy. On a circle of radius \(r\) an angle \(\theta\) (the Greek letter theta) cuts out an arc of length \(r\theta\), with nothing to convert. If a turn goes the other way, clockwise, we count it as
+	negative.
+</p>
+
+<!-- ─────────────────────────────────────────────────────────────────── -->
 <h2 id="cos-and-sin">Where are you now?</h2>
 
 <p>
@@ -122,7 +245,7 @@
 
 \[ (\cos\theta,\ \sin\theta) . \]
 
-<Figure title="A walk round the circle" hint="Drag the point round · watch its shadows and the wave" num="0.6.3">
+<Figure title="A walk round the circle" hint="Drag the point round · watch its shadows and the wave · then string the bow" num="0.6.7">
 	<CircleWalk />
 	{#snippet caption()}
 		The cosine is the shadow on the level axis, the sine the shadow on the upright one. Unroll the walk to the right, and the height
@@ -137,6 +260,17 @@
 	\(\frac{\sqrt2}{2}\). After a sixth of a turn you, the starting point and the centre are the corners of a triangle with three equal sides, so you
 	are at \(\bigl(\frac12, \frac{\sqrt3}{2}\bigr)\).
 </p>
+
+<History title="The word sine is a misreading" people="aryabhata">
+	<p>
+		Switch on the bow in the figure. A piece of the circle and the straight line between its ends look like a bow and its string, and half of the string is the sine. That is exactly what it was called at first. Around the year 500 Aryabhata, in India,
+		worked out a table of half strings, and his word for them was <em>jyā</em>, bowstring. Scholars writing in Arabic took the word over by its sound, as <em>jība</em>, and wrote it as Arabic is written, without the short vowels. The same letters can also be read as <em>jaib</em>, and that is a
+		real word: a fold in a garment, or the bosom under it. So the translators of the twelfth century, who put the Arabic books into Latin, wrote <em>sinus</em>, a fold, and nobody has corrected it since <Cite k="oconnor-robertson-trig" />.
+	</p>
+	<p>
+		The cosine is younger, and its name is a shortening. It is the sine of the complement, that is, of the angle that is missing to a quarter turn: \(\cos\theta = \sin\bigl(\frac\pi2-\theta\bigr)\). No likeness of Aryabhata has come down to us either, and this face, too, is imagined.
+	</p>
+</History>
 
 <p id="cos-and-sin-rules">
 	Whatever is true of the walk is true of the two functions. You are always at distance \(1\) from the centre:
@@ -170,7 +304,7 @@
 	So let us not forget the time. Pull the circle apart along the clock, the way one pulls a spring, so that every moment gets a place of its own. Now the walk is a spiral, and one can simply count.
 </p>
 
-<Figure title="The walk, pulled apart in time" hint="Let the clock run · look from the side and from above · go round more often" num="0.6.4">
+<Figure title="The walk, pulled apart in time" hint="Let the clock run · look from the side and from above · go round more often" num="0.6.8">
 	<WalkInTime />
 	{#snippet caption()}
 		Time runs to the right. From the front the spiral is only a circle. From the side you see how high the walker is at every moment, and that is the wave of the sine; from above, how far to the
@@ -190,7 +324,7 @@
 	Now take hold of the path and pull it out of shape, as much as you like. What happens to its length, and what happens to the turns of the lamp?
 </p>
 
-<Figure title="The one in the boat" hint="Take hold of the golden path anywhere and pull it · then pull it across the boat" num="0.6.5">
+<Figure title="The one in the boat" hint="Take hold of the golden path anywhere and pull it · then pull it across the boat" num="0.6.9">
 	<BoatLamp />
 	{#snippet caption()}
 		The lamp follows the walker, and the violet line round the boat shows how far it has turned. (The pond is shallow, so one may walk wherever one likes.) The length is measured along the
@@ -201,9 +335,21 @@
 <p>
 	The length changes with every pull. The number of turns would have to jump if it wanted to change, and as long as the lamp knows where to point, it has no reason to. There is only one way to make it jump:
 	pull the path across the boat. For a moment the walker is exactly where the lamp is, there is no direction to point in, and right after that the number is a different one. So the number does not belong to
-	the path alone. It belongs to a path and a point that the path must not touch, and for a second boat further out it may be another number. Everything else about the walk can be stretched away, but not this.
+	the path alone. It belongs to a path and a point that the path must not touch. A second boat further out may count another number, and in <Ref to="topology/homotopy" hash="every-field" /> we send the boat through all the fields between the lines, and see how a computer
+	uses their numbers to fill a letter with ink. Everything else about the walk can be stretched away, but not this.
 	That is why topology begins with it, and in <Ref to="topology/homotopy" /> we shall go through this door.
 </p>
+
+<Ahead title="Who is who on this pond">
+	<p>
+		Three of the things on this pond will come back under other names, and you may like to know now who they are. The path that comes back to its beginning will be called a <em>cycle</em>, in <Ref to="homology/cycles-and-boundaries" />. The lamp is a
+		rule that gives every little piece of a path a number, namely how far it turns there. Such a rule will be called a <em>cocycle</em>, in <Ref to="cohomology/cochains" />. And the number of turns is what you get when the two meet. Homology is about the paths, cohomology is about the lamps.
+	</p>
+	<p>
+		One thing makes both of them work. Lay many small loops side by side, all walked the same way round. Wherever two of them share a piece of the way, they walk it in opposite directions, and it cancels. What is left is the one large loop round
+		them all, and in <Ref to="homology/chains" hash="integer-chains" /> you can watch this happen.
+	</p>
+</Ahead>
 
 <Remark title="Turning any point" id="turning">
 	<p>
@@ -243,7 +389,7 @@
 	</p>
 </KeyIdea>
 
-<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.6.6">
+<Figure title="Four signs, one ring" hint="Choose a sign · then put them together" num="0.6.10">
 	<FourSigns />
 	{#snippet caption()}
 		The four kinds of arithmetic, in glass. Their eight strokes, bent and joined end to end, make a ring. Mathematicians call this
@@ -261,30 +407,38 @@
 
 <Exercise level={1} title="Degrees and radians">
 	<p>
-		(a) How many radians are \(30^\circ\), \(120^\circ\) and \(270^\circ\)? (b) A wheel of radius \(2\) has turned by \(\frac{3\pi}{2}\). How far has it rolled? (c) You are on the unit circle and have turned by \(\frac{7\pi}{2}\). Where are you?
+		(a) How many radians are \(30^\circ\), \(120^\circ\) and \(270^\circ\)? And how many degrees are \(\frac\pi5\) and \(\frac{5\pi}{6}\)? (b) A wheel of radius \(2\) has turned by \(\frac{3\pi}{2}\). How far has it rolled? (c) You are on the unit circle and have turned by \(\frac{7\pi}{2}\). Where are you?
 	</p>
 	{#snippet solution()}
 		<p>
-			(a) \(\frac\pi6\), \(\frac{2\pi}{3}\) and \(\frac{3\pi}{2}\). (b) \(r\theta = 3\pi\approx9.42\). (c) \(\frac{7\pi}{2}\) is one whole turn, \(2\pi\), and another \(\frac{3\pi}{2}\), three quarters. So you are at the bottom, at \((0,-1)\).
+			(a) A twelfth, a third and three quarters of a turn: \(\frac\pi6\), \(\frac{2\pi}{3}\) and \(\frac{3\pi}{2}\). The other way, \(\frac\pi5\) is a tenth of \(2\pi\), so it is \(36^\circ\), and \(\frac{5\pi}{6}\) is five times \(\frac\pi6\), so it is \(5\cdot30^\circ = 150^\circ\). (b) \(r\theta = 3\pi\approx9.42\). (c) \(\frac{7\pi}{2}\) is one whole turn, \(2\pi\), and another \(\frac{3\pi}{2}\), three quarters. So you are at the bottom, at \((0,-1)\).
 		</p>
 	{/snippet}
 </Exercise>
 
-<Exercise level={2} title="A rope round the Earth">
+<Exercise level={2} title="The coin that turns twice">
 	<p>
-		A rope lies tight round the equator. Somebody lengthens it by one metre and lifts it, so that it floats at the same height above the ground everywhere. (a) How high? You may take the Earth for a ball with a radius of about
-		6,370 kilometres. (b) And if you do the same with a football?
+		(a) Put two equal coins on the table, side by side. Hold one of them and roll the other one round it, without slipping, until it is back in its place. How often has it turned? Guess first, then try. (b) On 1 May 1982 about 300,000 pupils in the United States found
+		this question in an exam. Two circles touch, and the smaller one has a third of the radius of the larger one. It rolls round the larger one until it is back where it began. How often does it turn? They could choose between \(\frac32\), \(3\), \(6\), \(\frac92\) and \(9\). What would you have ticked?
 	</p>
 	{#snippet hint()}
-		<p>If the rope has the radius \(r+h\), how long is it?</p>
+		<p>The middle of the rolling coin walks round, too, and it stays one radius outside the rim. How long is its way?</p>
 	{/snippet}
 	{#snippet solution()}
 		<p>
-			(a) The rope is \(2\pi(r+h) = 2\pi r+2\pi h\) long. The first part is what it was, so \(2\pi h = 1\) metre and \(h = \frac{1}{2\pi}\) metres, about \(16\) centimetres. A cat could walk under it, everywhere. (b) Also \(16\) centimetres. The radius has dropped
-			out of the calculation. Once around is \(2\pi\) times the radius, and one metre more around is always the same bit more of radius.
+			(a) Twice. A coin of radius \(r\) turns once for every \(2\pi r\) that its middle moves on. The middle walks round a circle of radius \(2r\), and that is \(2\cdot2\pi r\). One of the two turns is for the length of the rim, and the other one is there because the way goes round once. It is the pond again: one step outside costs one whole turn
+			more. (b) The middle walks round a circle of radius \(3r+r = 4r\), so the coin turns four times: three times for the rim and once for going round. The right answer was not among the five. Three pupils wrote to the examiners and showed them, and
+			about 300,000 papers had to be marked again <Cite k="murtagh2023" />.
 		</p>
 	{/snippet}
 </Exercise>
+
+<Figure title="The coin that turns twice" hint="Guess first · then roll the coin · choose a larger one in the middle" num="0.6.11">
+	<CoinTwice />
+	{#snippet caption()}
+		Every time the arrow points up again, the coin leaves a pale picture of itself. On a straight road as long as the rim there is one turn less, because a straight road does not go round.
+	{/snippet}
+</Figure>
 
 <Exercise level={3} title="Round and round">
 	<p>
@@ -325,7 +479,10 @@
 <Recap>
 	<ul>
 		<li>
-			Once around a circle of radius \(r\) is \(2\pi r\), and inside there is \(\pi r^2\). In radians an angle is the way walked on the unit circle: a whole turn is \(2\pi\).
+			Once around a circle of radius \(r\) is \(2\pi r\), and inside there is \(\pi r^2\). Whoever goes round one step further out walks \(2\pi\) steps more, whatever the shape, because they turn once.
+		</li>
+		<li>
+			One radian is the angle at which the rim is as long as the radius. In radians an angle is the way walked on the unit circle, and a whole turn is \(2\pi\).
 		</li>
 		<li>
 			Whoever has turned by the angle \(\theta\) stands at \((\cos\theta, \sin\theta)\), at the distance \(1\) from the centre: \(\cos^2\theta+\sin^2\theta = 1\).

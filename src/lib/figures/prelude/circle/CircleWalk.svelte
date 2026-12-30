@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Walk round the circle of radius 1. How far you are to the right is the cosine of your angle, how
-	// high you are is its sine; written down along the way, the height draws a wave.
+	// high you are is its sine; written down along the way, the height draws a wave. And where the word comes from (from the sixth film): together
+	// with its mirror image the piece of the rim is a bow, and half the string is the sine.
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import { cubicInOut } from 'svelte/easing';
 	import Svg from '$lib/components/svg/Svg.svelte';
@@ -8,6 +9,7 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
+	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import { renderMathInText } from '$lib/katex/render';
 	import { t } from '$lib/i18n';
 	import { show } from '$lib/figures/prelude/toolkit/toolkit';
@@ -19,6 +21,9 @@
 		deg = d;
 		th.set((d * Math.PI) / 180, { duration: prefersReducedMotion.current ? 0 : 250 + 6 * Math.abs(d - (th.current * 180) / Math.PI) });
 	}
+	let bow = $state(false);
+	/** (the string of a bow that goes more than all the way round means nothing) */
+	const bent = $derived(bow && th.current > 0.06 && th.current < Math.PI - 0.06);
 	const c = $derived(Math.cos(th.current));
 	const s = $derived(Math.sin(th.current));
 
@@ -69,7 +74,11 @@
 	const is = (v: number) => `${exact(v) ? '=' : '\\approx'} ${f2(v)}`;
 	const wrap = (v: number) => (v < -0.005 ? `(${f2(v)})` : f2(v));
 	const eq = $derived(`\\(\\textcolor{#f4d79c}{\\cos ${Math.round(now)}^\\circ ${is(c)}}\\)\u2003\\(\\textcolor{#5fd6cf}{\\sin ${Math.round(now)}^\\circ ${is(s)}}\\)`);
-	const pyth = $derived(t('Pythagoras, in the shaded triangle:', 'فیثاغورس در مثلثِ رنگی:') + ` \\(${wrap(c)}^2 + ${wrap(s)}^2 ${exact(c) && exact(s) ? '=' : '\\approx'} 1\\)`);
+	const pyth = $derived.by(() => {
+		if (bent) return t('The bow is a piece of the circle, and half of its string is the sine.', 'کمان تکه‌ای از دایره است و نصفِ زهِ آن سینوس.');
+		if (bow) return t('There is a bow only for less than half a turn.', 'کمان فقط وقتی هست که کمتر از نیم‌دور رفته باشید.');
+		return t('Pythagoras, in the shaded triangle:', 'فیثاغورس در مثلثِ رنگی:') + ` \\(${wrap(c)}^2 + ${wrap(s)}^2 ${exact(c) && exact(s) ? '=' : '\\approx'} 1\\)`;
+	});
 </script>
 
 <div class="pic" bind:clientWidth={W} style="height:{H}px">
@@ -83,6 +92,12 @@
 		<line x1={cx} x2={cx} y1={cy - R - 22} y2={cy + R + 22} class="axis" />
 		<circle {cx} {cy} r={R} class="ring" />
 		<path d="M {cx} {cy} H {cx + R * c} V {cy - R * s} Z" class="tri" />
+		{#if bent}
+			{#each ['wood', 'shine'] as w (w)}
+				<path d="M {cx + R * c} {cy + R * s} A {R} {R} 0 {th.current > Math.PI / 2 ? 1 : 0} 0 {cx + R * c} {cy - R * s}" class={w} />
+			{/each}
+			<line x1={cx + R * c} y1={cy} x2={cx + R * c} y2={cy + R * s} class="string" />
+		{/if}
 		{#if now > 0.5}
 			<path d="M {cx + 26} {cy} A 26 26 0 {now > 180 ? 1 : 0} 0 {cx + 26 * Math.cos(Math.min(th.current, 6.28))} {cy - 26 * Math.sin(Math.min(th.current, 6.28))}" class="arc" />
 			<SvgTeX x={cx + 42 * Math.cos(th.current / 2)} y={cy - 42 * Math.sin(th.current / 2)} tex="\theta" size={17} color="var(--violet)" />
@@ -138,6 +153,7 @@
 <Controls>
 	<Segmented bind:value={() => deg, go} label={t('Angle', 'زاویه')} options={[0, 30, 45, 60, 90, 180].map((d) => ({ value: d, label: `\u2066${d}°\u2069` }))} />
 	<Button onclick={() => go(deg >= 359 ? 0 : 360)}>{deg >= 359 ? t('Walk back', 'برگردید') : t('Walk on round', 'دور را کامل کنید')}</Button>
+	<Toggle bind:checked={bow} label={t('Bow and string', 'کمان و زه')} />
 </Controls>
 
 <style>
@@ -163,6 +179,22 @@
 		fill: none;
 		stroke: var(--violet);
 		stroke-width: 2;
+	}
+	.wood,
+	.shine {
+		fill: none;
+		stroke: var(--day, #8a5426) var(--night, #a5703c);
+		stroke-width: 9;
+		stroke-linecap: round;
+	}
+	.shine {
+		stroke: var(--day, #c4935a) var(--night, #d9a86c);
+		stroke-width: 2.4;
+	}
+	.string {
+		stroke: var(--ink-bright);
+		stroke-width: 2;
+		stroke-linecap: round;
 	}
 	.cos {
 		stroke: var(--gold);

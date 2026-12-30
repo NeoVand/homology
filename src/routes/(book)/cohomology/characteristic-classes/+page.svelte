@@ -626,7 +626,7 @@
 
 <p>
 	This is a one-dimensional preview of Gauss–Bonnet: a local quantity, \(\kappa\), adds up to a topological one. For a
-	polygon, all the turning happens at the corners, and the theorem becomes <Ref to="prelude/addresses" hash="polygons">a fact we packed at the start</Ref>: walk round a convex polygon, and the angles you turn through at the corners, its <em>exterior angles</em>, add up to \(360^\circ\).
+	polygon, all the turning happens at the corners, and the theorem becomes <Ref to="prelude/addresses" hash="polygons">a fact we packed at the start</Ref>: walk round a convex polygon, and the angles you turn through at the corners, its <em>exterior angles</em>, add up to \(360^\circ\). It is also what stood behind the pond in <Ref to="prelude/circle" hash="one-step-outside" />: whoever goes round it one step outside walks \(2\pi\) steps more than the edge, however dented it is, because they turn once in all.
 </p>
 
 <h3>Surfaces: two curvatures and their product</h3>
