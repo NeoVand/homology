@@ -16,5 +16,5 @@ export const shots: Record<string, Shot> = {
 	notebook: film(N.notebook, { a: t2, b: t3, plan: pl([t2, N.notebook.a + 0.9], [t3, N.notebook.b - 0.2]), z: 1.5, x: 560, y: 1140, text: face(770, 285, 0.4) }),
 	boat: film(N.seine, { a: t3, b: t4, plan: P, ...full }),
 	drying: film(N.drying, { a: t4, b: t5, plan: P, ...full }),
-	copy: film(N.copy, { a: t5, b: P.end, plan: P, z: 1.35, x: 545, y: 1080, text: face(660, 318), extra: (s, F) => cornerMark(s, F(P.end - 2.7), 150, 790, 1400, 2) })
+	copy: film(N.copy, { a: t5, b: P.end, plan: P, z: 1.35, x: 545, y: 1135, to: N.copy.b + 3.2, text: ((g) => (s: string, q: any) => { g(s, q); q.out = undefined; })(face(660, 312)), extra: (s, F) => cornerMark(s, F(P.end - 2.7), 140, 800, 1545, 2) })
 }; void lerp; void seg;
