@@ -1,0 +1,65 @@
+TITLE
+7. How to Read a Page of Mathematics (and Why It Takes an Hour)
+
+DESCRIPTION
+A page of a novel takes you two minutes. A page of mathematics can take you an hour, and nobody ever tells you whether that's normal, or what you're supposed to do in that hour. This video does.
+
+We start with a line that looks hopeless, the definition of homology, and less than twenty minutes later you read it aloud, from the first sign to the last.
+
+On the way there we go back twelve hundred years to Baghdad, to a book about algebra that doesn't contain a single formula, and we watch one sentence shrink: “and” turns into a cross, “is equal to” turns into two parallel lines, and what we don't know yet is called x. We meet a philosopher who thought that all these signs looked as if a hen had been scraping there, a sea captain who needed hours for the words “thus it plainly appears”, and a book in which one plus one equals two is proved in the second volume.
+
+Then we read one whole page together: one theorem, one proof, and a cake with candles. It shows why you should always make n small, why “always, so far” isn't the same as “always”, and what goes wrong if you skip the little word “if”.
+
+What stays with you are four questions that work for every page: Who's on the stage? What happens when n is small? What's the reason? And what goes wrong without the if?
+
+This is the seventh video of a series on homology and cohomology from scratch. The whole course is also a free interactive book:
+https://neovand.github.io/homology/
+
+This video goes with chapter 0.7:
+https://neovand.github.io/homology/prelude/reading-math/
+
+CHAPTERS
+0:00 Tea or coffee?
+0:39 Two minutes, or an hour
+0:55 The hardest line of the whole course
+1:24 A house at night
+1:46 Baghdad, 820: a page without a single formula
+2:14 How “and” became a plus sign
+2:35 Two parallel lines
+2:58 x, y and z
+3:15 A formula is a sentence that somebody has shortened
+3:51 He didn’t have to guess: he drew it
+4:14 The philosopher and the hen
+4:53 Why it takes an hour
+5:12 “Thus it plainly appears”
+5:50 One plus one equals two, in volume two
+6:23 Where mathematicians really look
+6:57 Three kinds of sentences
+7:13 A definition: do I know an example?
+7:49 Is zero even?
+8:16 A theorem has two halves
+8:48 What a proof is for
+9:26 One whole page, together
+9:48 A cake with n candles
+10:41 Count them
+11:24 The knife explains the proof
+12:16 And without the “if”?
+12:55 Four questions for every page
+13:13 When the reason is missing
+13:32 Goldbach’s comet
+14:14 The lights go on
+15:13 The six that has fallen over
+15:34 Kernel, image and modulo
+16:18 The whole line, aloud
+16:43 A sphere and a torus
+17:16 Everybody gets stuck
+17:46 Fermat’s margin
+18:08 A dark mansion
+18:39 That’s reading
+19:01 The dangerous words are short
+
+SOURCES
+The pages of Robert Recorde (The Whetstone of Witte, 1557), Johannes Widmann (1489, in the edition of 1526), al-Khwarizmi (F. Rosen's edition, London 1831, and a manuscript of the Bodleian Library), John Wallis (Arithmetica Infinitorum, 1656), Christian Goldbach (letter to Euler, 7 June 1742) and Diophantus with Fermat's note (1670) are real. Descartes' lines of 1637 and Laplace's page are set anew. No portraits of Recorde, Goldbach and al-Khwarizmi are known; theirs are imagined.
+Florian Cajori, A History of Mathematical Notations; MacTutor History of Mathematics; Thomas Hobbes, Six Lessons, 1656; Matthew Inglis and Lara Alcock, Expert and Novice Approaches to Reading Mathematical Proofs, 2012; Betty Lichtenberg, Zero Is an Even Number, 1972.
+
+Voices and music were made with ElevenLabs. Portraits, places and some objects were made with an image model.

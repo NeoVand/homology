@@ -54,6 +54,7 @@ The rest of the style (night, glass, thin threads of light, formulas set whole, 
     exercises and summaries of their own, and the new parts of 0.5 and 0.6, make up most of it. 0.3 is the longest and the first to cut.
 - Every finished video feeds the book, and a video is embedded in its chapter once it is on YouTube.
 - Titles start with the number of the video. Thumbnails show one thing from the topic, never a knot unless it is about knots.
+- **Thumbnails are classy and clever, not shiny** (the user on 30 December 2026, about a glass door with a golden key: “I want something more classy. The thumbnails have started getting very glisten-y and less clever.”). First comes one thought that one understands at a glance and smiles about, then the picture. Matte, quiet materials (paper, linen, wood, chalk, plaster), soft daylight, a thin plain line instead of the glowing thread. No iridescent glass, no gold frames, no glow. Model: video 7, an equals sign whose two bars are the sentence “because no two things / can be more equal” (`video-7/tools/eq.mjs`).
 - Every thumbnail is built like those of videos 1–5: picture LEFT, words RIGHT, plain night behind, number, title and subtitle at the same heights. One single object like a small sculpture, no ground, no scenery. (`videos/cloud/thumb.mjs` sets it.) 1.1 and 6 once had it the other way round; the user noticed at once.
 
 ## Shorts
@@ -71,6 +72,7 @@ handoff, and sends the shorts thread a message.
 | 5 distance, “How far is it for a bird?” | third version, 20:16, **uploaded by the user**; its new ideas are in chapter 0.5, both languages; the link for the book is still missing |
 | 1.1 “How to use this course” | 4:56, the user is uploading it; new thumbnail in the common layout |
 | 6 the circle, “How often did you go around?” | first version (11:28) watched: “tons of issues”. **Second version (21:18)**, plan approved with “Go with this plan”, the joke with tea and coffee stays (“It's okay. Let's keep it.”). Filmed in 4K, checked in half-second steps, delivered (`video6-21min`) and **signed off on 30 December 2026** (“honestly impressed … 99% great”), posted as it is. Its new pieces are in the book (0.6, 2.3). Files in `video-6/` |
+| 7 “How to read a page of mathematics” | 19:34. Script checked in the sources, voices, 63 scenes, music and sounds done; being filmed in 4K |
 
 After 6 come: how to read mathematics (0.7, three videos: `NEXT.md`, and the script of 7 in `video-7/SCRIPT.md`), then sets (1.1). The user once spoke of five packing videos; with the circle there are six.
 If that is one too many, the circle can wait until chapter 2.3, where the turns are needed for the first time.
@@ -177,3 +179,23 @@ The user: “I'm honestly impressed by the sixth video, and it is, I would say, 
 
 And from the user's feedback on the shorts, which holds for the films too, the **“so what” test**: a fact is not enough. It has to go on until the viewer sees what it is good for or why it is surprising.
 
+## Lessons from making 7 (30 December 2026): the new quality bar
+
+The user: “I want the quality to be increased from this video onward.” What made the difference, and stays:
+
+- **Places are painted, things in them are ours.** A large picture from the image model (den, ship's cabin, theater, festive table, hall, lake, library) stands behind or below, and our own exact
+  geometry moves in front of it. Small things that only have to look rich (tea glass, chest, lamp, quill, hen, padlock) are painted alone with a transparent background and get a shadow
+  and a mirror image of their own. Everything that is mathematics stays computed.
+- **Real old pages** (public domain) are cleaned and laid on a table as paper. A footnote says which edition it is, and which page is set anew. Check the edition: Widmann's page of 1489 is from the print of 1526.
+- **One long table instead of many slides.** The camera travels past everything that lies there. Neighbours are drawn in both scenes (`REST` in `long.ts`), the pair is listed under `same` in the film file,
+  and `tools/joint.sh` compares both sides of every joint pixel by pixel. A joint counts as good below 5 of 1000 points.
+- **A painted texture is never tiled with mirror images**: the mirror axis draws faces and letters into the wood. Two shifted copies melt into each other instead (`tile` in `long.ts`).
+- **Light on a page lies on the paper, never on the letters** (`overprint` in `sheet.ts`): the print is drawn once more above everything that shines.
+- **Threads go around letters, never through them.** An arc from H to the torus runs above the n and the X.
+- **The first half minute decides.** The very first picture has to be beautiful, and something has to happen in it at every sentence: the yes at home empties the table.
+- **Show at the start what the end will bring**: the sphere and the torus hang below the line in the first minute and come back in the same places in the last act.
+- **Two texts never lie on top of each other while they change**: the old one goes completely, then the new one comes.
+- Letters without paper must not write into the depth buffer, or they cut invisible holes into what lies below them.
+- `tools/dn.sh` (sheet of a filmed draft with the time of the film), `tools/dips.py` (seconds in which almost nothing can be seen) and `noisechk.py` on every music take. This time it found five seconds of
+  plain hiss in one of twelve takes, the fault the user had heard in video 6.
+- Clear the disk before filming: a full disk cuts files that are just being written.
