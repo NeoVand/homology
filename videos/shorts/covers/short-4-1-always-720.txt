@@ -2,7 +2,7 @@ TITLE
 These Solids All Hide the Same Number: 720
 
 DESCRIPTION
-Add up what’s missing at every corner of a cube, a tetrahedron, an octahedron and a dodecahedron. The corners change, and the sum doesn’t. It’s always two full turns, for every solid without dents.
+Take one of four squares away, close the gap, and the paper stands up: a corner is a place where a piece of the full turn is missing. Now add up what’s missing at every corner of a cube. Then try a completely different solid. It’s always two full turns, for every solid without dents.
 
 From the full film: 4. How Do You Tell Someone Where a Point Is? Coordinates, Graphs and Angles
 The free interactive book: https://neovand.github.io/homology/
@@ -18,7 +18,7 @@ PLAYLIST
 Homology in a Minute
 
 TAGS
-Descartes theorem, angle defect, polyhedra, Platonic solids, 720 degrees, geometry, topology
+Descartes theorem, angle defect, polyhedra, Platonic solids, 720 degrees, corner of a cube, geometry, topology
 
 OTHER FIELDS
 Category: Education

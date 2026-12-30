@@ -1,6 +1,6 @@
-# The plan: 42 shorts from films 1 to 5
+# The plan: 41 shorts from films 1 to 5
 
-First ten: Two Lines Look the Same. One Is 5 Long, One Is 7. · A Corner Is a Place Where Something Is Missing · Homework, 3600 Years Old · Why Minus Times Minus Is Plus · It’s Always 720 · Think of a Number · A Theorem at the Bottom of the Seine · In Manhattan, Circles Have Corners · Squeeze the Ball, the Total Stays · Pythagoras Without Counting
+First ten: Two Lines Look the Same. One Is 5 Long, One Is 7. · Homework, 3600 Years Old · Why Minus Times Minus Is Plus · It’s Always 720 · Think of a Number · A Theorem at the Bottom of the Seine · In Manhattan, Circles Have Corners · Squeeze the Ball, the Total Stays · Pythagoras Without Counting
 
 ## 1. The Big Picture
 
@@ -55,8 +55,7 @@ First ten: Two Lines Look the Same. One Is 5 Long, One Is 7. · A Corner Is a Pl
 | Proof you can see | One Cut, Four Curves | 9:26 to 10:21 | Tilt a sheet of glass, and the circle becomes the path of a comet. | Circle, ellipse, parabola, hyperbola: all from two cones. The Greeks had the answer 1800 years before the question. |
 | Surprise | Two Pendulums Make a Torus | 12:15 to 12:57 | On the left: chaos. On the right: somebody going for a walk. | Two angles, two ways around. Every position is one point on the torus. |
 | Proof you can see | Why a Triangle Has 180 Degrees | 13:31 to 14:23 | Walk around it once. How far have you turned? | Always exactly once around. The 180 degrees are simply what that leaves for the inside. |
-| Deep idea | A Corner Is a Place Where Something Is Missing | 14:26 to 15:12 | Take one square away and close the gap. The paper stands up by itself. | Curvature begins here: how sharp a corner is, is how much of the full turn is missing. |
-| Surprise | It’s Always 720 | 15:15 to 16:20 | Add up what’s missing at every corner of a cube. Now try a pyramid. | Always two full turns, whatever the solid without dents. The corners change, the sum doesn’t. |
+| Surprise | It’s Always 720 | 15:15 to 16:20 | The paper stands up because a piece is missing. Add up what’s missing at all corners of a cube, then of other solids. | Always two full turns, whatever the solid without dents. The corners change, the sum doesn’t. |
 | Story | A Theorem at the Bottom of the Seine | 16:23 to 17:16 | The notebook spent three days under water. | Descartes wrote it down, the boat sank, Leibniz copied it. The paper suffered, the theorem didn’t. |
 | Deep idea | Squeeze the Ball, the Total Stays | 17:19 to 18:04 | More curvature here, less over there. Add it all up. | Corners melt into curvature, still two full turns. And on a torus, inside and outside cancel to exactly zero. |
 
