@@ -1,0 +1,4 @@
+cd $W; while pgrep -f "queue.sh k/q9" >/dev/null; do sleep 4; done; export FILM_HOST=…; S=/home/user/homology/videos/shorts/shelf.py; D=k/push
+for i in 1 2 3; do timeout 1100 python3 -u $S run shorts-push $D/left.json $D/up/studio.tgz kit/film.mjs kit/cam4k.mjs 2>&1 | tee $D/try.log; python3 -c "
+import json,re; ok=set(re.findall(r's (j\d+) ok',open('$D/try.log').read())); L=[j for j in json.load(open('$D/left.json')) if j['name'] not in ok]; json.dump(L,open('$D/left.json','w')); raise SystemExit(bool(L))" && break; done
+python3 -c "import json;print('\n'.join(json.load(open('$D/now.json'))))" | xargs -P 5 -I{} python3 $S fetch shorts-push {} $D/seg/{} > /dev/null; ls $D/seg | wc -l; bash kit/finish.sh push short-6-6-number-you-cant-push > $D/fin.log 2>&1; cut -c1-300 $D/fin.log; ffmpeg -nostdin -v error -y -i upload/short-6-6-number-you-cant-push.mp4 -vf "fps=1,scale=180:-1,tile=17x5:padding=3" -frames:v 1 -q:v 3 $D/z.jpg; bash kit/queue.sh k/q10
