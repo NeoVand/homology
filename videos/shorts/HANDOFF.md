@@ -1,0 +1,134 @@
+# Shorts: the handoff
+
+You make YouTube Shorts for the channel **Ergo** out of the finished films of the course *Homology & Cohomology from scratch*. Another thread makes
+the films and the book (“the film thread”). You start where it stops: **every film that the user has signed off gives three or four shorts.**
+The user uploads them; you hand over finished files with title, description and the film they belong to.
+
+Read first, in this order: this file, `../READ-ME-FIRST.md` (the aim of the course and every lesson from the user's feedback; all of it holds for
+shorts too), `../cloud/rules.py` (the same as firm rules). Then look at one film from beginning to end in small pictures before you cut anything.
+
+## Which films
+
+Signed off and on YouTube, so you can begin with all of them:
+
+| film | title in the series | master in 4K: shelf / file | where the pieces are |
+|---|---|---|---|
+| 1 | the big picture | `shorts-shelf` / `video1-full.mp4` | `stems/video-1` |
+| 1.1 | how to use this course | `v11-f3423f8615-full` / `video1-1-4k.mp4` | `stems/video-1-1` |
+| 2 | numbers and letters | `v2-5e89fdc268-full` / `video2-4k.mp4` | `stems/video-2` |
+| 3 | powers, primes and counting | `v3-739a90090e-full` / `video3-4k.mp4` | `stems/video-3` |
+| 4 | an address for every point | `v4-a5e163f825-full` / `video4-4k.mp4` | `stems/video-4` |
+| 5 | how far is it for a bird? | `v5-318239a50d-full` / `video5-4k.mp4` | `stems/video-5` |
+
+**Film 6 is not finished. Don't touch it, and don't take pictures or text from `../video-6`,** until the film thread or the user tells you that it is
+signed off. You will then get its shelf, its stems and a new studio. The same goes for every later film.
+
+Exact titles, chapter times and descriptions: `../youtube/videoN-youtube.txt`. Subtitles with times: `../youtube/videoN-captions.srt`. Thumbnails: the same folder.
+
+## What you have
+
+1. **The masters** (table above), 3840 × 2160, 60 pictures a second, footnotes included. They lie on the film shelf in the cloud. Don't download them
+   to cut: a machine there reads them directly, and a cut takes seconds.
+2. **`stems.tar`** on `shorts-shelf`: for every film `voice.m4a`, `music.m4a`, `fx.m4a` (the three layers of the sound, each as long as the film, exactly in step
+   with it; add them up and you have the mix), `words.json` (every spoken word with its start and end in film time, in `turns`), `scenes.json`
+   (name, start and end of every scene), `footnotes.json` (when a footnote stands at the bottom, so that you can cut it away or keep it).
+3. **`studio.tgz`** on `shorts-shelf`: the studio in which every scene of films 1 to 5 is drawn. A scene is a pure function of time. Page `/v5?s=town`, then
+   `window.at({t: 12.5})` in the page. 1920 × 1080 stage, a real 3D camera (`s.orbit(az, el, dist, target, offset)`), formulas from LaTeX. This is how you
+   film a scene again in another shape, larger, or without its footnote. The code of each film is in `src/routes/vN`, `s_*.ts`.
+4. **`shelf.py`** in this folder: list, fetch, put, and run commands on machines in the cloud. Its first lines explain it. The address of the service is given to
+   you in your first message; it goes into the environment variable `FILM_HOST` and never into this public repository. The keys for the film service, for
+   ElevenLabs (the two voices, music) and for OpenAI (pictures) are added by the network settings; you never see them.
+
+### Setting up (about two minutes)
+
+```bash
+npm ci                                                   # in the repository: the studio uses its packages
+export FILM_HOST=…                                       # from your first message
+python3 videos/shorts/shelf.py list shorts-shelf
+W=<your scratchpad>/shorts; mkdir -p $W && cd $W
+python3 <repo>/videos/shorts/shelf.py fetch shorts-shelf studio.tgz studio.tgz && tar -xzf studio.tgz
+python3 <repo>/videos/shorts/shelf.py fetch shorts-shelf stems.tar stems.tar && tar -xf stems.tar
+ln -s <repo>/node_modules film/v1/node_modules
+cd film/v1 && (nohup npm exec vite dev -- --port 5300 --strictPort > ../../v.log 2>&1 &)
+```
+
+`ffmpeg` may have to be installed (`apt-get install -y ffmpeg`), and `numpy`, `scipy`, `opencv-python-headless` for checks. Chromium and Playwright are there already
+(`series/cam4k.mjs` opens the page in 1080p or true 4K, `series/ep06/zoom.mjs` and `big.mjs` make contact sheets; their addresses and paths need a glance).
+`window.list` on any page of a film gives all its scenes. Some tools carry a fixed old path; correct it in your copy.
+
+A cut in the cloud, tested: a file `jobs.json` with
+`[{"name":"try","cmd":"ffmpeg -v error -y -ss 494 -t 4 -i $VOL/v5-318239a50d-full/video5-4k.mp4 -filter_complex \"…\" try.mp4","out":["try.mp4"]}]`
+and then `shelf.py run shorts-try jobs.json`, `shelf.py fetch shorts-try try.mp4 try.mp4`.
+
+## How to make one
+
+Three ways, from cheap to good. Mix them, scene by scene.
+
+- **Crop with care.** When there is one thing in the picture, a window of the 4K master (at least 1080 wide) follows it, slowly.
+- **Stack.** The films often have the picture on the left and the formula on the right. Take both as windows and set them one above the other on the same
+  night blue. Edges of a window must fade into the night; nobody may see a box. In one piece the picture is large, and the formula is readable on a phone.
+- **Film it again.** Where neither works, open the scene in the studio, give it a tall page (1080 × 1920), another camera and other places for the signs. That takes
+  longer and looks best. For the hook of a short it is nearly always worth it.
+
+**Never squeeze a wide picture into the middle with empty bands or a blurred copy behind it.**
+
+Rules for the shape and the story:
+
+- 1080 × 1920, 60 pictures a second, H.264, AAC 320k, about −14 LUFS, peaks below −1 dB. 25 to 55 seconds.
+- **One question, one idea, one answer.** It must work for somebody who has seen nothing else. Whatever needs an earlier film is left out.
+- **The question or the surprise comes in the first two seconds**, with a picture that already moves. No logo, no greeting, no “in this video”.
+- The answer comes with its reason. A short that only claims something is not one of ours. If the reason needs 70 seconds, it gets 70.
+- The end flows back into the beginning, or opens the door to the full film. The small Ergo knot may stand in the last second, bottom right of the free area.
+- Keep signs and important things out of the top 220, the bottom 420 and the right 140 pixels: YouTube lays its own things there.
+- Every sign at least 60 pixels high, formulas larger. At most one formula at a time.
+- The spoken text comes from the film, cut **only between sentences, never inside a word**, with the breath left in (`words.json`). Pauses can be shortened, not removed.
+  Lay the voice on one unbroken piece of music from the same film (`music.m4a`), and keep the effects that belong to the pictures you show.
+- If a film has no good opening sentence for a short, one or two new sentences may be spoken by the same two voices: Neo (`M`) and Ellie (`A`). How it is done is in
+  `series/v5/talk.py`, `align.py`, `join.py` in the studio. Whole paragraphs, no emotion tags, no whispering. Write like the films: plain, warm, dry humour.
+- Words on the screen: the user doesn't want subtitles in the films. Many people watch shorts without sound, so make the **first** short in both versions, with and without
+  words, show both, and keep to the answer.
+
+What the user is strict about, and rightly: nothing overlaps, nothing is cut off, points lie exactly on their lines, arcs don't overshoot, arrowheads have the right
+size, no flicker, no jumps, no empty picture while somebody speaks, footnotes and labels never touch a shape, sounds are low and rare. Always the dark look. No “holes”,
+straws, doughnuts, coffee cups. No “wow”, no “subscribe”, no dashes in spoken or written text. **Look at every short enlarged, in steps of half a second, before you
+hand it over**, and hear the joins.
+
+## Where to begin
+
+Strong candidates (times in the film; the exact words are in `words.json`). You know best after looking; replace them if you find better ones.
+
+- **1**: a crystal and a curved surface with the same number (0:00) · can a sphere become a torus? (1:17) · a point that can't move (6:23) · the Penrose triangle (7:53)
+- **1.1**: at most one, as an invitation to the course (0:00 or 4:13)
+- **2**: why minus times minus is plus (4:53) · think of a number (5:27) · Al-Khwarizmi's riddle and its square (9:11)
+- **3**: what day is it in 2^100 days? (0:00, 9:06) · Euclid and a pair of scissors (3:23) · from one to a hundred (8:09) · twenty-one handshakes (7:11)
+- **4**: a photo is one point (2:58) · how a circle becomes a square (7:14) · two pendulums make a torus (12:28) · always 720 degrees (15:15) · a theorem in the Seine (16:23)
+- **5**: the staircase that stays seven (5:15) · in Manhattan, circles have corners (8:11) · what a shadow leaves out (13:22) · a torus in the brain of a rat (18:20)
+
+**First make one single short, as good as you can, and show it to the user.** Then the others of that film, then film after film. Three good ones are better than four.
+
+## Handing over
+
+- Send the file into the chat (`SendUserFile`), name `short-<film>-<number>-<two or three words>.mp4`. Below 100 MB is easy at this length.
+- With it, ready to copy: a title (below 60 characters, says what one gets to see, no clickbait), two lines of description with the title of the full film, three hashtags at most,
+  and **which film to choose as “Related video”** in YouTube Studio, because links in shorts can't be clicked.
+- Keep a list in `videos/shorts/LIST.md`: film, short, times used, title, state (draft, shown, signed off, uploaded).
+
+## So that we don't get in each other's way
+
+| yours | not yours: read, but never change |
+|---|---|
+| the branch `claude/shorts` | `main` and every other branch |
+| the folder `videos/shorts/` | everything else in the repository, the book and the other video folders included |
+| shelves whose name starts with `shorts-` | all other shelves, and the files on `shorts-shelf` |
+| your own machine and your own copy of the studio | |
+
+- In the cloud use only `shelf.py`. It gives every job a folder of its own. The `cloud.py` in the studio unpacks to a fixed place and would overwrite the files of a film that is
+  being shot at that moment. Never use its `pack`, `film`, `redo`, `clean`, and never delete anything on a shelf that isn't yours.
+- At most 15 cloud machines at a time. ElevenLabs makes only two pieces of music at once for the whole account: use the music that exists, and ask for one thing at a time.
+- Improvements to a scene stay in your copy. If you find a mistake in a finished film, or the user tells you something that holds for the films too, write it down in
+  `videos/shorts/FOR-THE-FILMS.md` and send the film thread a short message.
+- When a film is signed off, the film thread lays its stems and the new studio on `shorts-shelf`, adds the film to the table above and sends you a message.
+- Commit on the user's behalf (author as in the last commits of `main`), often, to your branch. No pull request unless asked. The repository is public: no addresses, no
+  keys, nothing private. No name of an AI model anywhere in it.
+
+How the user likes to work: short messages, results instead of questions, no waiting for permission for ordinary steps, quality before speed, and the pictures to prove it.

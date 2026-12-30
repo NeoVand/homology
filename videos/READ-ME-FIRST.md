@@ -56,6 +56,13 @@ The rest of the style (night, glass, thin threads of light, formulas set whole, 
 - Titles start with the number of the video. Thumbnails show one thing from the topic, never a knot unless it is about knots.
 - Every thumbnail is built like those of videos 1–5: picture LEFT, words RIGHT, plain night behind, number, title and subtitle at the same heights. One single object like a small sculpture, no ground, no scenery. (`videos/cloud/thumb.mjs` sets it.) 1.1 and 6 once had it the other way round; the user noticed at once.
 
+## Shorts
+
+A thread of its own makes three or four YouTube Shorts from every film that the user has signed off: `videos/shorts/HANDOFF.md`, branch `claude/shorts`.
+It works only in `videos/shorts/` and on cloud shelves that begin with `shorts-`. When a film is signed off, the film thread does three things:
+puts the three sound layers, `words.json`, `scenes.json`, `footnotes.json` and the new studio on the shelf `shorts-shelf`, adds the film to the table in the
+handoff, and sends the shorts thread a message.
+
 ## Where things stand
 
 | Video | State |
