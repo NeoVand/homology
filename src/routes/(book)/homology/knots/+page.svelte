@@ -358,7 +358,7 @@
 </p>
 \[ x_c = x_a^{\varepsilon}\,x_b\,x_a^{-\varepsilon}, \]
 <p>
-	where \(\varepsilon = \pm1\) is the sign of the crossing. This is the <Term t="wirtinger-presentation">Wirtinger presentation</Term>. (The trefoil of Figure 2.3.11 has left-handed crossings, which is why its relation read \(z = x^{-1}\,y\,x\).)
+	where \(\varepsilon = \pm1\) is the sign of the crossing. This is the <Term t="wirtinger-presentation">Wirtinger presentation</Term>. (The trefoil of Figure 2.3.12 has left-handed crossings, which is why its relation read \(z = x^{-1}\,y\,x\).)
 </p>
 
 <p>
@@ -366,7 +366,7 @@
 </p>
 
 <p>
-	Colourings are a way of looking at the knot group. For three colours you have done this already: Figure 2.3.11 sent each lasso of the trefoil to one of the three flips of a triangle, and three flips are as good as three colours. For any odd prime \(p\), take a regular polygon with \(p\) corners and label the corners by \(\Z/p\). Its reflections are the maps \(r_a(x) = 2a - x\), one for each \(a\) in \(\Z/p\): the corner \(a\) stays where it is, and its two neighbours \(a+1\) and \(a-1\) change places. Each reflection is its own inverse. Do \(r_a\), then \(r_b\), then \(r_a\) again, and the corner \(x\) goes to \(2a - x\), then to \(2b - 2a + x\), and finally to \(4a - 2b - x\), which is \(2(2a - b) - x\). So
+	Colourings are a way of looking at the knot group. For three colours you have done this already: Figure 2.3.12 sent each lasso of the trefoil to one of the three flips of a triangle, and three flips are as good as three colours. For any odd prime \(p\), take a regular polygon with \(p\) corners and label the corners by \(\Z/p\). Its reflections are the maps \(r_a(x) = 2a - x\), one for each \(a\) in \(\Z/p\): the corner \(a\) stays where it is, and its two neighbours \(a+1\) and \(a-1\) change places. Each reflection is its own inverse. Do \(r_a\), then \(r_b\), then \(r_a\) again, and the corner \(x\) goes to \(2a - x\), then to \(2b - 2a + x\), and finally to \(4a - 2b - x\), which is \(2(2a - b) - x\). So
 </p>
 \[ r_a\,r_b\,r_a^{-1} = r_{2a-b}. \]
 <p>

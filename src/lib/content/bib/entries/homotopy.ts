@@ -44,5 +44,16 @@ export const works: Work[] = [
 		url: 'https://arxiv.org/abs/1506.00952',
 		free: true,
 		kind: 'paper'
+	},
+	{
+		key: 'w3c-svg2',
+		authors: ['World Wide Web Consortium'],
+		label: 'W3C',
+		year: 2018,
+		title: 'Scalable Vector Graphics (SVG) 2, chapter 13: Painting',
+		venue: 'W3C Candidate Recommendation',
+		url: 'https://www.w3.org/TR/SVG/painting.html',
+		free: true,
+		kind: 'web'
 	}
 ];

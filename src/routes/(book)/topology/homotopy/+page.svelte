@@ -28,6 +28,7 @@
 	import DeformationRetract from '$lib/figures/topology/homotopy/DeformationRetract.svelte';
 	import Timetable from '$lib/figures/topology/homotopy/Timetable.svelte';
 	import LoopShrink from '$lib/figures/topology/homotopy/LoopShrink.svelte';
+	import EveryField from '$lib/figures/topology/homotopy/EveryField.svelte';
 	import WindingNumber from '$lib/figures/topology/homotopy/WindingNumber.svelte';
 	import ShrinkFill from '$lib/figures/topology/homotopy/ShrinkFill.svelte';
 	import Staircase from '$lib/figures/topology/homotopy/Staircase.svelte';
@@ -108,7 +109,7 @@
 			title: 'Picture-Hanging Puzzles',
 			author: 'E. D. Demaine, M. L. Demaine, Y. N. Minsky, J. S. B. Mitchell, R. L. Rivest, M. Pătraşcu',
 			url: 'https://arxiv.org/abs/1203.3602',
-			note: 'Hang a picture on nails so that it falls when any one nail is pulled: the solutions are words in free groups, like the commutator of Figure 2.3.10.',
+			note: 'Hang a picture on nails so that it falls when any one nail is pulled: the solutions are words in free groups, like the commutator of Figure 2.3.11.',
 			kind: 'paper' as const,
 			free: true
 		},
@@ -903,6 +904,37 @@
 	</p>
 </Example>
 
+<h3 id="every-field">Every field has a number</h3>
+
+<p>
+	So far the puncture stayed where it was, and the loop moved. Let us do it the other way round, leave the loop alone and move the puncture. A loop that crosses itself cuts the plane into fields. As long as the puncture
+	stays inside one of them, the winding number cannot change, for the same reason as always: it is a whole number, and it varies continuously. So the number belongs to the whole field.
+</p>
+
+<p>
+	It changes when the puncture crosses the loop, and then by exactly one. To see why, take your place at the puncture again, and stand very close to the loop. While the traveller walks past you on that piece, you turn by almost half a turn. Now
+	step across to the other side. The traveller walks past just as before, but this time you have to turn by almost half a turn the other way. Half a turn to the left instead of half a turn to the right makes a difference of one whole
+	turn, and the rest of the loop looks almost the same as before. Going across from the traveller’s right to the traveller’s left, you gain one; going back, you lose one.
+</p>
+
+<Figure num="2.3.9" title="Every field has a number" hint="Move the boat from field to field · pull the path · then choose a letter">
+	<EveryField />
+	{#snippet caption()}
+		The boat is the puncture, and beside it stands how often the path goes round it. Switch on every field: blue is \(1\), violet \(2\), rose \(3\), and teal is \(-1\), once round clockwise. In the second view the path is the outline of a letter, and every point whose number is not zero turns into ink.
+	{/snippet}
+</Figure>
+
+<p>
+	This gives us the number without following anybody. Far away from the loop it is \(0\), because from there the whole loop lies in one direction and you hardly turn your head. So begin at your puncture, draw a straight line to somewhere far away, and look at every place where the line meets the
+	loop. Each of them counts \(+1\) or \(-1\), depending on which side the traveller comes from, and the sum is the winding number.
+</p>
+
+<p>
+	A computer does this whenever it writes a letter. In a font a letter is no picture but a few closed curves, its outlines, and for every point of the page somebody has to decide whether it becomes ink or stays paper. The usual rule is to draw a line from the point to the edge of the page and to count the crossings with their signs <Cite k="w3c-svg2" />.
+	If the sum is zero, the point stays paper, and otherwise it turns into ink. The eye of the <em>a</em> stays white because the inner outline runs the other way round, so that \(1-1 = 0\). And where two strokes of the <em>g</em> overlap a little, the number is \(2\). That is
+	why the rule says “not zero” and not “one”.
+</p>
+
 <h2 id="figure-eight">When order matters: the figure eight</h2>
 
 <p>
@@ -933,11 +965,11 @@
 <p>
 	You have glimpsed this group before: a warning in <Ref to="foundations/abelian-groups" /> told it apart from the free <em>abelian</em>
 	group on \(a\) and \(b\). The hard part of the theorem is that different reduced words give loops that are not homotopic. It is usually proved with van Kampen’s theorem or
-	with covering spaces <Cite k="hatcher2002" loc="Example 1.21, §1.3" />, and we shall take it on trust. Figure 2.3.9 shows the idea behind
+	with covering spaces <Cite k="hatcher2002" loc="Example 1.21, §1.3" />, and we shall take it on trust. Figure 2.3.10 shows the idea behind
 	the second of these proofs. Build your own loops from the four letters and watch three pictures at once.
 </p>
 
-<Figure num="2.3.9" title="Loops on the figure eight" hint="Build a word from the letter keys · tap a letter to remove it · pull it tight">
+<Figure num="2.3.10" title="Loops on the figure eight" hint="Build a word from the letter keys · tap a letter to remove it · pull it tight">
 	<LoopWords />
 	<SignNote to="homology/homology-groups">\(H_1\) is the first homology group of a shape.</SignNote>
 	{#snippet caption()}
@@ -972,7 +1004,7 @@
 	</p>
 </Remark>
 
-<Figure num="2.3.10" title="A picture on two nails" hint="Choose how the string is wound · pull out a nail">
+<Figure num="2.3.11" title="A picture on two nails" hint="Choose how the string is wound · pull out a nail">
 	<PictureHanging />
 	{#snippet caption()}
 		The string runs from one corner of the picture round the nails and back to the other corner. Its word lists the nails it goes round
@@ -1009,7 +1041,7 @@
 	<Cite k="rolfsen1976" loc="Ch. 3" />, and like the group of the figure eight we take it on trust.
 </p>
 
-<Figure num="2.3.11" title="Lassos around a trefoil" hint="Slide the lasso under the crossing · choose another crossing · drag to turn">
+<Figure num="2.3.12" title="Lassos around a trefoil" hint="Slide the lasso under the crossing · choose another crossing · drag to turn">
 	<KnotLassos />
 	{#snippet caption()}
 		Three arcs, three lassos, and one relation at each crossing; from straight above you see the usual drawing of the knot. Slide the gold
@@ -1039,7 +1071,7 @@
 <h3>Forgetting the order: a preview of homology</h3>
 
 <p>
-	Back to the figure eight, and to the rim of the punctured torus, which could not be shrunk. The grid in Figure 2.3.9 shows what happens if
+	Back to the figure eight, and to the rim of the punctured torus, which could not be shrunk. The grid in Figure 2.3.10 shows what happens if
 	we <em>insist</em> that loops commute, and declare \(ab = ba\) for all elements. A word then remembers only its <dfn>exponent sums</dfn>:
 	the total number of \(a\)’s (counting \(a^{-1}\) as \(-1\)) and the total number of \(b\)’s. What is left is \(m\,a + n\,b\), a formal sum
 	of the kind you met in <Ref to="foundations/abelian-groups" />: an inventory of loops. The free group has collapsed onto the abelian
@@ -1066,11 +1098,11 @@
 		A film \(H\) that shrinks \(\alpha\) is a map of the square \(I \times I\). Its bottom edge shows \(\alpha\), and the other three
 		edges all sit at \(x_0\): the two sides because the basepoint never moves, the top because the last frame is the constant loop.
 		Collapse those three edges to a single point. Like the drawstring bag of <Ref to="topology/gluing" />, the square closes up, this time
-		into a disk whose rim is the bottom edge. And \(H\) passes to a continuous map of that disk, because it gives all the glued points the same value. Figure 2.3.12 draws the three edges together. Run backwards, the same construction turns a disk that spans \(\alpha\) into a film that shrinks it <Cite k="hatcher2002" loc="Ex. 1.1.5" />.
+		into a disk whose rim is the bottom edge. And \(H\) passes to a continuous map of that disk, because it gives all the glued points the same value. Figure 2.3.13 draws the three edges together. Run backwards, the same construction turns a disk that spans \(\alpha\) into a film that shrinks it <Cite k="hatcher2002" loc="Ex. 1.1.5" />.
 </p>
 </Proof>
 
-<Figure num="2.3.12" title="To shrink a loop is to fill it" hint="Draw the three edges together · run through the frames">
+<Figure num="2.3.13" title="To shrink a loop is to fill it" hint="Draw the three edges together · run through the frames">
 	<ShrinkFill />
 	{#snippet caption()}
 		The square is the whole film: position \(s\) across, time \(t\) up, one frame (teal) at each height. The gold edges stay at \(x_0\) all the time. Drawn together, they become one point, and the frames become smaller and smaller loops that fill a disk with rim \(\alpha\).
