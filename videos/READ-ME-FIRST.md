@@ -72,7 +72,7 @@ handoff, and sends the shorts thread a message.
 | 5 distance, “How far is it for a bird?” | third version, 20:16, **uploaded by the user**; its new ideas are in chapter 0.5, both languages; the link for the book is still missing |
 | 1.1 “How to use this course” | 4:56, the user is uploading it; new thumbnail in the common layout |
 | 6 the circle, “How often did you go around?” | first version (11:28) watched: “tons of issues”. **Second version (21:18)**, plan approved with “Go with this plan”, the joke with tea and coffee stays (“It's okay. Let's keep it.”). Filmed in 4K, checked in half-second steps, delivered (`video6-21min`) and **signed off on 30 December 2026** (“honestly impressed … 99% great”), posted as it is. Its new pieces are in the book (0.6, 2.3). Files in `video-6/` |
-| 7 “How to read mathematics” | 19:34. Filmed in 4K; scenes with tables, pages and signs filmed once more after the check picture by picture; then join, sound, last checks, delivery. Two thumbnails (lamp, curtain) for an A/B test. Its pieces are in chapter 0.7 of the book |
+| 7 “How to read mathematics” | 19:34. Filmed in 4K, checked picture by picture, delivered on 30 December (`video7-20min`), waiting for the user's word. Two thumbnails (lamp, curtain) for an A/B test. Its pieces are in chapter 0.7 of the book |
 
 After 6 come: how to read mathematics (0.7, three videos: `NEXT.md`, and the script of 7 in `video-7/SCRIPT.md`), then sets (1.1). The user once spoke of five packing videos; with the circle there are six.
 If that is one too many, the circle can wait until chapter 2.3, where the turns are needed for the first time.
