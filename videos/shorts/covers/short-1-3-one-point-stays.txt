@@ -1,0 +1,26 @@
+TITLE
+Stir It. One Point Always Stays Where It Was.
+
+DESCRIPTION
+Move all the points of a disk around, any way you like, without tearing it and without leaving it. At least one of them ends up exactly where it started. John Nash used that to prove that every finite game has an equilibrium.
+
+From the full film: 1. Homology and Cohomology from Scratch: The Big Picture
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #topology #nash
+
+RELATED VIDEO
+1. Homology and Cohomology from Scratch: The Big Picture
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+Brouwer fixed point theorem, John Nash, Nash equilibrium, topology, fixed point, game theory
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

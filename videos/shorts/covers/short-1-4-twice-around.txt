@@ -1,0 +1,26 @@
+TITLE
+Go Around Twice, and It’s Nothing
+
+DESCRIPTION
+There’s a loop on the Klein bottle that isn’t the boundary of anything. Go around it twice, and now it is. With numbers that can’t happen. With loops it can.
+
+From the full film: 1. Homology and Cohomology from Scratch: The Big Picture
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #topology #kleinbottle
+
+RELATED VIDEO
+1. Homology and Cohomology from Scratch: The Big Picture
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+Klein bottle, torsion, homology, topology, orientation, algebraic topology
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

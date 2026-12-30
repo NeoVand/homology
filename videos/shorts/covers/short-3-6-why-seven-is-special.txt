@@ -1,0 +1,26 @@
+TITLE
+Seven Never Leaves Anyone Out
+
+DESCRIPTION
+Walk around a week in steps of three, and you get to see every day. Try a clock in steps of four, and nine hours never get a visit. That’s what a prime number can do.
+
+From the full film: 3. What Day Is It in 2¹⁰⁰ Days? Powers, Primes and Counting
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #primes #numbers
+
+RELATED VIDEO
+3. What Day Is It in 2¹⁰⁰ Days? Powers, Primes and Counting
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+prime numbers, 7, modular arithmetic, clock arithmetic, number theory, days of the week
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

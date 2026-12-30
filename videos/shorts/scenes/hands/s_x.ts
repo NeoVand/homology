@@ -12,5 +12,5 @@ export const shots: Record<string, Shot> = {
 	hook: film(G.pairs, { a: 0, b: t0, plan: pl([0, 511], [t0, 519]), z: 0.9, y: 590, ts: 1, fin: 0 }),
 	hands: film(S.hands, { a: t0, b: t1, plan: P, z: 0.9, y: 640, text: (_s, q) => { q.x = 480; q.y = 1190; } }),
 	arrive: film(S.arrive, { a: t1, b: t2, plan: P, z: 0.84, y: 760, ts: 0.6, text: (_s, q) => { q.y = 1260; } }),
-	pairs: film(G.pairs, { a: t2, b: P.end, plan: P, to: G.pairs.b + 4, z: 0.9, y: 590, ts: 1, fout: 0.5, extra: mark(1290, 890) })
+	pairs: film(G.pairs, { a: t2, b: P.end, plan: P, from: G.pairs.a - 4, to: G.pairs.b + 4, z: 0.9, y: 590, ts: 1, fout: 0.5, extra: mark(1290, 890) })
 }; void seg; void lerp; void pl; void mark;

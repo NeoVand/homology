@@ -27,7 +27,7 @@ export const shots: Record<string, Shot> = {
 				A.scale.set(1 + 0.1 * amp * Math.sin(0.9 * t), 1 - 0.12 * amp * Math.sin(0.9 * t), 1);
 				s.orbit(0, 6 * go * (1 - 0.5 * far), key(t, [[fan - 0.6, 12.6], [fan + 2.4, 21], [miss + 5, 50]]), [0, 0, 0]);
 				s.cam.updateMatrixWorld();
-				for (const g of crowd) { /* the neighbours come up softly; all the others are already there, and the camera finds them as it moves back */ const near = Math.abs(g.position.x) < 6 && Math.abs(g.position.y) < 4, a = seg(t, fan - 0.3 + 0.17 * g.userData.d, fan + 0.9 + 0.17 * g.userData.d); void near; setGlassFade(g, a); if (a > 0) { g.rotation.set(0.35, 0.14 * (t - t0) + g.userData.ph, 0); knead(g, 0.55, 0.42 * (t - t0) + g.userData.ph * 3.1); } }
+				for (const g of crowd) { /* the neighbours come up softly; all the others are already there, and the camera finds them as it moves back */ const near = Math.abs(g.position.x) < 6 && Math.abs(g.position.y) < 4, a = seg(t, fan - 0.3 + 0.17 * g.userData.d, fan + 0.9 + 0.17 * g.userData.d); void near; { const y = s.px(g.position)[1]; setGlassFade(g, a * (1 - seg(y, 1130, 1290)) * seg(y, -140, 60)); } if (a > 0) { g.rotation.set(0.35, 0.14 * (t - t0) + g.userData.ph, 0); knead(g, 0.55, 0.42 * (t - t0) + g.userData.ph * 3.1); } }
 				void mark;
 			});
 		}

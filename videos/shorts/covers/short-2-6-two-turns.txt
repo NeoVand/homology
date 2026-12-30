@@ -1,0 +1,26 @@
+TITLE
+Same Two Turns, Two Different Endings
+
+DESCRIPTION
+Turn a block to the right and tip it forward. Now do the same two things in the other order. Numbers don’t care about the order. Turns do.
+
+From the full film: 2. Why Is Minus Times Minus Plus? Numbers and Letters
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #geometry #symmetry
+
+RELATED VIDEO
+2. Why Is Minus Times Minus Plus? Numbers and Letters
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+rotations, non-commutative, order matters, group theory, symmetry, geometry
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

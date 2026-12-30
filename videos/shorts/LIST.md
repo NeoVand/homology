@@ -11,16 +11,26 @@
 | 5 | `short-5-2-homework-in-clay` | `scenes/*/spec.py` | This Homework Is 3600 Years Old | with the user |
 | 5 | `short-5-3-circles-with-corners` | `scenes/*/spec.py` | In Manhattan, Circles Have Corners | with the user |
 | 5 | `short-5-4-pythagoras-empty-space` | `scenes/*/spec.py` | Pythagoras, Without a Single Calculation | with the user |
-| 1 | `short-1-1-ball-into-ring` | `scenes/*/spec.py` | You Can’t Bend a Ball into a Ring. Here’s the Proof. | being filmed |
-| 1 | `short-1-2-impossible-staircase` | `scenes/*/spec.py` | Every Step Is Fine. The Whole Can’t Exist. | being filmed |
-| 3 | `short-3-1-two-to-the-100-days` | `scenes/*/spec.py` | What Day Is It in 2¹⁰⁰ Days? | being filmed |
-| 3 | `short-3-2-number-with-scissors` | `scenes/*/spec.py` | Find This Number with a Pair of Scissors | being filmed |
-| 3 | `short-3-3-cube-nobody-can-build` | `scenes/*/spec.py` | The Shadow of a Cube That Nobody Can Build | being filmed |
-| 3 | `short-3-4-one-to-a-hundred` | `scenes/*/spec.py` | Add 1 to 100 in a Few Seconds | being filmed |
-| 4 | `short-4-5-why-180-degrees` | `scenes/*/spec.py` | Why Is It Always 180 Degrees? | being filmed |
-| 4 | `short-4-6-two-pendulums` | `scenes/*/spec.py` | This Chaos Is Just a Walk on a Ring | being filmed |
-| 5 | `short-5-5-needle-and-box` | `scenes/*/spec.py` | The Needle Is 7 Long. The Box Is Only 6. | being filmed |
-| 5 | `short-5-6-torus-in-a-rat` | `scenes/*/spec.py` | There’s a Torus in the Brain of a Rat | being filmed |
+| 1 | `short-1-1-ball-into-ring` | `scenes/*/spec.py` | You Can’t Bend a Ball into a Ring. Here’s the Proof. | with the user |
+| 1 | `short-1-2-impossible-staircase` | `scenes/*/spec.py` | Every Step Is Fine. The Whole Can’t Exist. | with the user |
+| 3 | `short-3-1-two-to-the-100-days` | `scenes/*/spec.py` | What Day Is It in 2¹⁰⁰ Days? | with the user |
+| 3 | `short-3-2-number-with-scissors` | `scenes/*/spec.py` | Find This Number with a Pair of Scissors | with the user |
+| 3 | `short-3-3-cube-nobody-can-build` | `scenes/*/spec.py` | The Shadow of a Cube That Nobody Can Build | with the user |
+| 3 | `short-3-4-one-to-a-hundred` | `scenes/*/spec.py` | Add 1 to 100 in a Few Seconds | with the user |
+| 4 | `short-4-5-why-180-degrees` | `scenes/*/spec.py` | Why Is It Always 180 Degrees? | with the user |
+| 4 | `short-4-6-two-pendulums` | `scenes/*/spec.py` | This Chaos Is Just a Walk on a Ring | with the user |
+| 5 | `short-5-5-needle-and-box` | `scenes/*/spec.py` | The Needle Is 7 Long. The Box Is Only 6. | with the user |
+| 5 | `short-5-6-torus-in-a-rat` | `scenes/*/spec.py` | There’s a Torus in the Brain of a Rat | with the user |
+| 1 | `short-1-3-one-point-stays` | `scenes/*/spec.py` | Stir It. One Point Always Stays Where It Was. | being filmed |
+| 1 | `short-1-4-twice-around` | `scenes/*/spec.py` | Go Around Twice, and It’s Nothing | being filmed |
+| 1 | `short-1-5-crystal-that-counts` | `scenes/*/spec.py` | This Crystal Can Count | being filmed |
+| 2 | `short-2-3-divide-by-zero` | `scenes/*/spec.py` | Why Can Nobody Divide by Zero? | being filmed |
+| 2 | `short-2-4-thirteen-times-thirteen` | `scenes/*/spec.py` | 13 × 13 Without a Pencil | being filmed |
+| 2 | `short-2-5-the-man-who-named-algebra` | `scenes/*/spec.py` | He Solved This Equation with Tiles | being filmed |
+| 2 | `short-2-6-two-turns` | `scenes/*/spec.py` | Same Two Turns, Two Different Endings | being filmed |
+| 2 | `short-2-7-everything-cancels` | `scenes/*/spec.py` | Walk Around Every Triangle at Once | being filmed |
+| 3 | `short-3-5-knot-of-two-numbers` | `scenes/*/spec.py` | This Knot Is Made of Two Numbers | being filmed |
+| 3 | `short-3-6-why-seven-is-special` | `scenes/*/spec.py` | Seven Never Leaves Anyone Out | being filmed |
 
 **The “so what” test** (the user, on a short about the corner of a cube, 30 December 2026): a fact is not enough. “A piece of the full turn is missing. So what?” The short has to go on until the viewer sees what it is good for: here, that the missing pieces add up to the same 720 for every solid. The two shorts are one now.
 

@@ -1,0 +1,26 @@
+TITLE
+Walk Around Every Triangle at Once
+
+DESCRIPTION
+Every edge inside gets walked twice, once in each direction, so it cancels, and only the rim remains. Now close the triangles up into a torus.
+
+From the full film: 2. Why Is Minus Times Minus Plus? Numbers and Letters
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #topology #homology
+
+RELATED VIDEO
+2. Why Is Minus Times Minus Plus? Numbers and Letters
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+boundary, homology, Stokes theorem, triangulation, torus, topology
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

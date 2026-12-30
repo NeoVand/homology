@@ -7,7 +7,7 @@ import { ring, onTorus, wire, Net, Patch, bead } from '../v1/kit';
 import { penroseStairs } from '$lib/figures/cohomology/cochains/impossible';
 import { N, eyeModel } from '$lib/figures/cohomology/sheaves/tribar';
 import { kglass } from '../v1/kglass';
-import { tribar } from '../v1/tribar';
+import { tribar } from './_tribar';
 const w = words('cohomology'), V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 
 export const shots: Record<string, Shot> = {
