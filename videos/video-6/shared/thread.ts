@@ -26,14 +26,15 @@ export class Thread {
 			 float e=sf>0.?smoothstep(0.,sf,U)*smoothstep(0.,sf,1.-U):1.; vec3 c=mix(spec(hu+.55*y-t*.045+ph*.35),tone,tn); vec3 q=line2(dc,cut,d,aa,cw,hw,c,w*mix(1.,.45,tn),hd)*I*e*a*F; float z=min(1.,e*a*F); gl_FragColor=vec4(q,Kd*z*z); }` }));
 		this.mesh.frustumCulled = false; this.mesh.renderOrder = o.order ?? 5;
 	}
+	/** it has been laid on a single point: nothing to draw */ none = false;
 	/** lays the thread along f: [0,1] → space. A line that comes back to where it began is closed, without a seam */
 	lay(f: (x: number, o: THREE.Vector3) => void) {
-		const { n, P, D, E, c, d } = this, h = 0.5 / n, m = n + 3; f(0, c); f(1, d); const L = c.distanceTo(d); let far = 0, bx = c.x, by = c.y, bz = c.z; for (let i = 0; i < m; i++) { const x = Math.min(1, Math.max(0, (i - 1) / n)); f(Math.min(1, x + h), c); f(Math.max(0, x - h), d); const dx = c.x - d.x, dy = c.y - d.y, dz = c.z - d.z; const ex = c.x + d.x, ey = c.y + d.y, ez = c.z + d.z; f(x, c); const one = x - h < 0 || x + h > 1; far = Math.max(far, Math.abs(c.x - bx) + Math.abs(c.y - by) + Math.abs(c.z - bz)); for (const j of [2 * i, 2 * i + 1]) { P.setXYZ(j, c.x, c.y, c.z); D.setXYZ(j, dx, dy, dz); if (one) E.setXYZ(j, 0, 0, 0); else E.setXYZ(j, ex - 2 * c.x, ey - 2 * c.y, ez - 2 * c.z); } } const cl = far > 1e-6 && L < 1e-4 * far; this.u.cl.value = cl ? 1 : 0;
+		const { n, P, D, E, c, d } = this, h = 0.5 / n, m = n + 3; f(0, c); f(1, d); const L = c.distanceTo(d); let far = 0, bx = c.x, by = c.y, bz = c.z; for (let i = 0; i < m; i++) { const x = Math.min(1, Math.max(0, (i - 1) / n)); f(Math.min(1, x + h), c); f(Math.max(0, x - h), d); const dx = c.x - d.x, dy = c.y - d.y, dz = c.z - d.z; const ex = c.x + d.x, ey = c.y + d.y, ez = c.z + d.z; f(x, c); const one = x - h < 0 || x + h > 1; far = Math.max(far, Math.abs(c.x - bx) + Math.abs(c.y - by) + Math.abs(c.z - bz)); for (const j of [2 * i, 2 * i + 1]) { P.setXYZ(j, c.x, c.y, c.z); D.setXYZ(j, dx, dy, dz); if (one) E.setXYZ(j, 0, 0, 0); else E.setXYZ(j, ex - 2 * c.x, ey - 2 * c.y, ez - 2 * c.z); } } this.none = far < 4e-3; const cl = far > 1e-6 && L < 1e-4 * far; this.u.cl.value = cl ? 1 : 0;
 		if (cl) { /* the direction at the seam is the same on both sides */ f(h, c); f(1 - h, d); for (const i of [0, 1, m - 2, m - 1]) for (const j of [2 * i, 2 * i + 1]) D.setXYZ(j, c.x - d.x, c.y - d.y, c.z - d.z); }
 		P.needsUpdate = D.needsUpdate = E.needsUpdate = true; return this;
 	}
 	/** one colour instead of the travelling gradient */
 	tone(c: { r: number; g: number; b: number }) { this.u.tone.value.set(c.r, c.g, c.b); this.u.tn.value = 1; return this; }
 	/** time, how much of it is drawn, strength */
-	at(t: number, g = 1, a = 1, g0 = 0) { this.u.t.value = t; this.u.g.value = g; this.u.g0.value = g0; this.u.a.value = a; this.mesh.visible = a > 0.002 && g > 0.0005 && g0 < 0.9995; }
+	at(t: number, g = 1, a = 1, g0 = 0) { this.u.t.value = t; this.u.g.value = g; this.u.g0.value = g0; this.u.a.value = a; this.mesh.visible = a > 0.002 && g > 0.0005 && g0 < 0.9995 && !this.none; }
 }

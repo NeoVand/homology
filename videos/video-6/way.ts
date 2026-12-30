@@ -5,7 +5,7 @@ import { limb } from './folk';
 /** a line on the ground, given by its length: where it is, which way it goes, and how far it has turned around the middle (never cut at a full turn) */
 export class Way {
 	L = 0; private p: [number, number][] = []; private l: number[] = [0]; private th: number[] = [];
-	constructor(P: [number, number][]) { /* two points on (almost) the same spot would put a splinter on the line */ P = P.filter((p, i) => !i || Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) > 0.02); const c = new THREE.CatmullRomCurve3(P.map(([x, y]) => V(x, y, 0)), false, 'centripetal'), n = P.length * 8, q = V(); for (let i = 0; i <= n; i++) { c.getPoint(i / n, q); this.p.push([q.x, q.y]); if (i) { const [a, b] = this.p[i - 1]; this.L += Math.hypot(q.x - a, q.y - b); this.l.push(this.L); } const w = Math.atan2(q.y, q.x), o = this.th[i - 1] ?? 0; this.th.push(o + Math.atan2(Math.sin(w - o), Math.cos(w - o))); } }
+	constructor(P: [number, number][]) { /* two points on (almost) the same spot would put a splinter on the line */ P = P.filter((p, i) => !i || Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) > 0.012); const c = new THREE.CatmullRomCurve3(P.map(([x, y]) => V(x, y, 0)), false, 'centripetal'), n = P.length * 8, q = V(); for (let i = 0; i <= n; i++) { c.getPoint(i / n, q); this.p.push([q.x, q.y]); if (i) { const [a, b] = this.p[i - 1]; this.L += Math.hypot(q.x - a, q.y - b); this.l.push(this.L); } const w = Math.atan2(q.y, q.x), o = this.th[i - 1] ?? 0; this.th.push(o + Math.atan2(Math.sin(w - o), Math.cos(w - o))); } }
 	private ix(l: number) { let a = 0, b = this.l.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (this.l[m] <= l) a = m; else b = m; } return [a, clamp((l - this.l[a]) / (this.l[b] - this.l[a] || 1))] as const; }
 	at(l: number): [number, number] { const [i, k] = this.ix(l), a = this.p[i], b = this.p[i + 1] ?? a; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; }
 	turned(l: number) { const [i, k] = this.ix(l); return this.th[i] + ((this.th[i + 1] ?? this.th[i]) - this.th[i]) * k; }
@@ -14,11 +14,13 @@ export class Way {
 }
 const pol = (a: number, r: number): [number, number] => [r * Math.cos(a), r * Math.sin(a)], sm = (x: number) => { x = clamp(x); return x * x * (3 - 2 * x); };
 /** where the glove lies, how far one goes on before one notices, and where the tree's curve begins and ends */
-export const GLOVE = 3.5, FAR = 3.80, T1 = 1.75, T2 = 3.05;
+export const GLOVE = 3.52, FAR = 3.82, TR = 1.0; /* like a belt around two wheels: around the pond, straight on, around the tree, straight back. So nowhere a corner, and nowhere a bend to the other side */
+const TREE = 2.42, RT = 4.28, q = 0.075, r0 = W - 2 * q; export const T1 = TREE - Math.acos((W - TR) / RT), T2 = TREE + Math.acos((r0 - TR) / RT);
 export const walk = () => {
-	const P: [number, number][] = [], q = 0.075, r0 = W - 2 * q; for (let a = 0; a < FAR; a += 0.05) { const x = clamp((a - T1) / (T2 - T1)); P.push(pol(a, W + 1.92 * Math.sin(Math.PI * x) ** 2 - 2 * q * sm((a - T2) / 0.4))); }
-	const u = (a: number, r: number, s: number) => { for (let i = 0; i <= 6; i++) { const b = (Math.PI * i) / 6, rr = r + q - q * Math.cos(b), aa = a + (s * q * Math.sin(b)) / r; P.push(pol(aa, rr)); } };
-	u(FAR, r0, 1); for (let a = FAR - 0.05; a > GLOVE + 0.03; a -= 0.05) P.push(pol(a, r0 + 2 * q)); u(GLOVE, r0 + 2 * q, -1); for (let a = GLOVE + 0.05; a < TAU - 0.02; a += 0.05) P.push(pol(a, W + 2 * q * (1 - sm((a - FAR) / 0.5)))); P.push(pol(TAU, W)); return new Way(P);
+	const P: [number, number][] = [], c: [number, number] = [RT * Math.cos(TREE), RT * Math.sin(TREE)], arc = (o: [number, number], r: number, a: number, b: number, h: number) => { const n = Math.max(2, Math.ceil((b - a) / h)); for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; P.push([o[0] + r * Math.cos(x), o[1] + r * Math.sin(x)]); } }, go = (a: [number, number], b: [number, number]) => { const n = Math.max(2, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.12)); for (let i = 1; i < n; i++) P.push([a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n]); }, on = (o: [number, number], r: number, a: number): [number, number] => [o[0] + r * Math.cos(a), o[1] + r * Math.sin(a)], z: [number, number] = [0, 0];
+	arc(z, W, 0, T1, 0.04); go(on(z, W, T1), on(c, TR, T1)); arc(c, TR, T1, T2, 0.08); go(on(c, TR, T2), on(z, r0, T2)); arc(z, r0, T2, FAR, 0.04);
+	const u = (a: number, r: number, s: number) => { for (let i = 0; i <= 10; i++) { const b = (Math.PI * i) / 10, rr = r + q - q * Math.cos(b), aa = a + (s * q * Math.sin(b)) / r; P.push(pol(aa, rr)); } };
+	u(FAR, r0, 1); for (let a = FAR - 0.03; a > GLOVE + 0.02; a -= 0.03) P.push(pol(a, r0 + 2 * q)); u(GLOVE, r0 + 2 * q, -1); for (let a = GLOVE + 0.03; a < TAU - 0.02; a += 0.03) P.push(pol(a, W + 2 * q * (1 - sm((a - FAR) / 1.1)))); P.push(pol(TAU, W)); return new Way(P);
 };
 /** a woollen glove; it lies on its back, the fingers a little bent */
 export function glove(R: ReturnType<typeof rig>, ro = 12) {

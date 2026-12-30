@@ -1,71 +1,169 @@
 [
 [
-100.7,
-105.3,
+66.28,
+71.48,
+[
+"Both of them get chapters of their own."
+],
+"Chapters 3.3 and 4.2"
+],
+[
+137.3,
+141.16,
 [
 "$\\pi$ is the Greek letter p, as in periphery."
 ],
 "Chapter 0.6"
 ],
 [
-181.68,
-186.94,
+233.78,
+240.26,
 [
-"Measured like this, an angle is given in radians: $180^\\circ=\\pi$."
+"He counted in sixties, like the people of Babylon."
 ],
 "Chapter 0.6"
 ],
 [
-252.64,
-256.14,
+329.06,
+338.12,
+[
+"The bends of a curve like this always add up to one whole turn."
+],
+"Chapter 4.8"
+],
+[
+380.08,
+387.3,
+[
+"Ever thinner pieces, added up: that's what an integral does."
+],
+"Chapter 4.3"
+],
+[
+446.2,
+451.72,
+[
+"The word was first printed in 1873, in an exam in Belfast."
+],
+"Chapter 0.6"
+],
+[
+507.29,
+513.99,
+[
+"An angle that keeps on counting: a first look at cohomology."
+],
+"Chapter 4.4"
+],
+[
+564.53,
+568.03,
 [
 "$\\cos$ and $\\sin$ are short for cosine and sine."
 ],
-"Chapter 0.6"
+"Chapter 0.6",
+1010
 ],
 [
-319.22,
-325.96,
+631.11,
+637.75,
 [
 "$\\cos^2\\alpha$ is short for $(\\cos\\alpha)^2$."
 ],
 "Chapter 0.6"
 ],
 [
-398.82,
-406.48,
+700.61,
+708.07,
+[
+"In Latin it was the sinus of the complement: co-sinus."
+],
+"Chapter 0.6"
+],
+[
+762.87,
+768.53,
+[
+"With a clock, a walk that comes back is called a loop."
+],
+"Chapter 2.3",
+1010
+],
+[
+785.31,
+792.97,
 [
 "Later, this spring comes back as the lift of a loop."
 ],
 "Chapter 2.3"
 ],
 [
-532.3,
-537.98,
+918.39,
+923.87,
 [
 "A number that survives every bending: a homotopy invariant."
 ],
 "Chapter 2.3"
 ],
 [
-587.5,
-594.96,
+979.87,
+987.31,
 [
 "In homology, this number comes back as $H_1(\\mathbb R^2\\setminus\\{0\\})=\\mathbb Z$."
 ],
 "Chapter 3.3"
 ],
 [
-610.26,
-618.08,
+1008.81,
+1018.07,
+[
+"Two loops in space have a number like this, too."
+],
+"Chapter 3.7"
+],
+[
+1031.31,
+1036.77,
+[
+"Fonts and drawing programs really do it like this."
+],
+"Chapter 0.6"
+],
+[
+1143.93,
+1148.47,
+[
+"A way that comes back is a cycle, and a lamp is a cocycle."
+],
+"Chapters 3.1 and 4.1"
+],
+[
+1154.49,
+1160.65,
+[
+"For the torus, this will read $H^1(T^2)=\\mathbb Z^2$."
+],
+"Chapter 4.2"
+],
+[
+1183.07,
+1189.79,
+[
+"Adding loops until the inside cancels: a chain and its boundary."
+],
+"Chapter 3.2"
+],
+[
+1201.23,
+1207.07,
 [
 "The quantum Hall effect: its steps are counted by cohomology."
 ],
 "Chapters 4.8 and 5.3"
 ],
 [
-682.56,
-686.66,
+1272.21,
+1276.31,
 [
 "In mathematics, “or” can also mean both."
 ],
