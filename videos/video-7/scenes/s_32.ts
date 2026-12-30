@@ -12,7 +12,7 @@ export const hold = (s: any, P: any, off: [number, number]) => { (P.m.material a
 const IF = 'if no three lines meet in one point inside the circle';
 export const shots: Record<string, Shot> = {
 	knife: {
-		a: w('good but why') - 0.5, b: w('and how many are there') - 0.5,
+		a: w('good but why') - 0.5, b: w('and how many are there') - 0.4,
 		async make(s) {
 			const BG = await vista(s, 'cake_party'), PL = pool(s, -10), S0 = pairs(5), C = await cake({ order: 10, paint: true, sets: [{ D: SIX, S: S0 }, { D: SIX, S: [...S0, [4, 5]] }] }), P = await theorem({ order: 70 }), off: [number, number] = [0, 0], place = hold(s, P, off); s.add(C.g); s.add(P.g);
 			const a = onRim(SIX[5]), b = onRim(SIX[4]), xs = S0.filter(([i, j]) => i !== 4 && j !== 4).map(([i, j]) => { const p = meet(a, b, onRim(SIX[i]), onRim(SIX[j])); return { p, x: Math.hypot(p[0] - a[0], p[1] - a[1]) / Math.hypot(b[0] - a[0], b[1] - a[1]), ok: Math.hypot(...p) < 0.999 }; }).filter((q) => q.ok).sort((p, q) => p.x - q.x), X = xs.map((q) => q.x), H = along(C.sets[1].P, a, b, X);
@@ -34,7 +34,7 @@ export const shots: Record<string, Shot> = {
 		}
 	},
 	pairs: {
-		a: w('and how many are there') - 0.5, b: w("but we've read right over") - 0.5,
+		a: w('and how many are there') - 0.5, b: w("but we've read right over") - 0.4,
 		async make(s) {
 			const BG = await vista(s, 'cake_party'), PL = pool(s, -10), C = await cake({ order: 10, paint: true, sets: [SIX.slice(0, 1)] }), X = crossings(SIX), PR = pairs(6); s.add(C.g);
 			const two = w('every cut belongs to two'), sh = w("that's like everybody shaking"), fo = w('and every crossing belongs to four'), any = w('take any four candles'), exa = w("there's exactly one crossing"), cp = w('so we count the pairs'), cg = w('and we count the groups'), whole = w("and that's the whole proof"), sq = w("and there's the little square");

@@ -1,0 +1,17 @@
+// the thumbnail of video 7: from afar an equals sign, from close up a sentence. Matte paper, real type, almost no light.
+import fs from 'node:fs'; import {launch} from '../../../film2/eng.mjs';
+const [,,out,J]=process.argv, T={paper:'p1t',rot:-2.2,W:800,x:474,y:544,bar:122,gap:92,len:590,l1:'BECAUSE NO TWO THINGS',l2:'CAN BE MORE EQUAL',mode:'bars',...JSON.parse(J||'{}')};
+const d=f=>fs.readFileSync(f).toString('base64'), dir='../film/v1/static/ebg', b=await launch(), p=await (await b.newContext({viewport:{width:1920,height:1080}})).newPage();
+await p.setContent(`<style>@font-face{font-family:G;font-weight:400 800;font-style:normal;src:url(data:font/woff2;base64,${d(dir+'/eb-garamond-latin-wght-normal.woff2')})}@font-face{font-family:G;font-weight:400 800;font-style:italic;src:url(data:font/woff2;base64,${d(dir+'/eb-garamond-latin-wght-italic.woff2')})}
+body{margin:0;background:#0d1220;font-family:G;font-variant-numeric:lining-nums;overflow:hidden}
+#s{position:absolute;left:${T.x-T.W/2}px;width:${T.W}px;transform:rotate(${T.rot}deg)} #s img{width:100%;display:block;filter:${T.pf??'saturate(.75) brightness(.93)'} drop-shadow(0 26px 34px rgba(0,0,0,.55)) drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+#q{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);mix-blend-mode:multiply}
+.b{height:${T.bar}px;width:${T.len}px;display:flex;align-items:center;justify-content:center;overflow:hidden} .bars .b{background:#23222a;color:#fff} .b span{white-space:nowrap;font-weight:600;line-height:1;transform-origin:50% 50%}
+.text .b{color:#23222a} .text .b span{font-weight:800}</style>
+<div style="position:absolute;inset:0;background:radial-gradient(ellipse 1500px 1000px at 34% 44%,#161d31,#0d1220 60%,#090d18)"></div>
+<div id="s"><img src="data:image/png;base64,${d('ep07/thumb/'+T.paper+'.png')}"><div id="q" class="${T.mode}"><div class="b" style="margin-bottom:${T.gap}px"><span>${T.l1}</span></div><div class="b"><span>${T.l2}</span></div></div></div>
+<div style="position:absolute;left:1000px;top:112px;font-size:176px;font-weight:500;color:#e9dfc8;line-height:1" id="n">7</div><div id="r" style="position:absolute;height:2px;background:#e9dfc8;opacity:.38"></div>
+<div style="position:absolute;left:1000px;top:352px;color:#f3eee1;line-height:1"><div style="font-size:158px;font-weight:600;letter-spacing:-.014em;white-space:nowrap">How to read</div><div style="font-size:91px;font-weight:400;font-style:italic;color:#d9c9a3;margin:36px 0 0 3px;white-space:nowrap">a page of mathematics</div><div style="margin:112px 0 0 4px;font-size:58px;font-weight:500;color:#a9b2c8;white-space:nowrap">Homology from scratch</div></div>`);
+await p.evaluate(()=>document.fonts.ready);
+await p.evaluate(T=>{ const s=document.getElementById('s'); s.style.top=(T.y-s.offsetHeight/2)+'px'; for(const e of document.querySelectorAll('.b span')){ /* both lines exactly as long: letters as high as they can be, the rest of the way in the spaces between them */ const H=T.mode==='bars'?T.bar*.62:T.bar*1.0; e.style.fontSize=(H/.65)+'px'; const L=T.len*(T.mode==='bars'?.93:1); let w=e.offsetWidth; const n=e.textContent.length-1; if(w>L){ e.style.fontSize=(H/.65*L/w)+'px'; w=e.offsetWidth; } e.style.letterSpacing=((L-w)/n)+'px'; e.style.marginRight=(-(L-w)/n)+'px'; } const n=document.getElementById('n').getBoundingClientRect(), r=document.getElementById('r'); r.style.left=(n.right+34)+'px'; r.style.top=(n.top+n.height*.52)+'px'; r.style.width=(1804-n.right-34)+'px'; },T);
+await p.waitForTimeout(300); await p.screenshot({path:out}); await b.close();

@@ -22,7 +22,7 @@ export const shots: Record<string, Shot> = {
 			s.on((t) => {
 				G.at(t); const o = seg(t, s.a + 0.4, s.a + 1.4) * (1 - seg(t, s.b - 0.7, s.b - 0.05)); G.P.at(CX, 540, 780, 680, 0.90 * o); kn.o = o; const w = s.px(V(X(4), 1.0, -0.2)), W = G.D.P(w[0], w[1]);
 				/* put in: a closed walk goes in at the window, and nothing comes out */ const inn = seg(t, T.none - 1.9, T.none - 0.6), k1 = seg(t, T.put, T.put + 0.6) * (1 - seg(t, T.none - 0.95, T.none - 0.6)) * o, r1 = lerp(1, 0.13, inn), ce = c0.clone().lerp(W, inn).add(V(0, 0.5 * Math.sin(PI * inn), 0)); in1.lay((x: number, q: THREE.Vector3) => q.copy(sh(TAU * x + 0.4 * t)).sub(c0).multiplyScalar(r1).add(ce)); in1.at(t, 1, 1.2 * k1);
-				zero.o = 0;
+				zero.o = win(t, T.none - 0.35, T.pond - 0.75, 0.4, 0.4) * o; zero.k = 0.96 + 0.04 * Math.sin(1.6 * t);
 				/* a walk: as long as it is open it has two ends */ const T0 = T.pond - 0.3, ks = seg(t, T0, T0 + 0.8) * o, cl = seg(t, T.pond + 0.7, T.back + 1.15), gap = lerp(1.5, 0, cl), a0 = -0.6 + gap / 2, a1 = -0.6 + TAU - gap / 2; walk.lay((x: number, q: THREE.Vector3) => q.copy(sh(lerp(a0, a1, x)))); walk.at(t, seg(t, T0, T0 + 1.3), 1.2 * ks); const ek = ks * (1 - seg(t, T.ends - 0.35, T.ends + 0.5)); A.position.copy(sh(a0)); B.position.copy(sh(a1)); for (const e of [A, B]) { e.fade(ek * seg(t, T0 + 0.9, T0 + 1.4)); e.scale.setScalar(Math.max(1e-3, seg(t, T0 + 0.9, T0 + 1.4) * (1 - seg(t, T.ends - 0.35, T.ends + 0.5)))); } const mk = ks * seg(t, T.ends + 0.1, T.ends + 0.7); me.position.copy(sh(-0.6 + 1.1 * (t - T.ends))); me.fade(mk); me.scale.setScalar(Math.max(1e-3, mk));
 			});
 			void [straight, zero, IV];
