@@ -238,7 +238,7 @@ Twice as long as the first version. Chapter 0.6 is its home; some pieces belong 
 | ☐ | Figure | Nineteen loops are one loop | A loop in every hexagon; on shared sides they cancel, the rim is left. | no new figure: 3.2.1 and 3.2.6 show already that inner steps cancel; 0.6 says it in words and links to 3.2 | `s_17.ts (crystal)` |
 | ☑ | Words | Who is who | The path that comes back is a cycle, the lamp that counts is a cocycle, and the number is what you get when they meet. | 0.6, box at the end of “How often have you been round?”; 3.1 and 4.1 take it up | `talk.json (whither)` |
 
-## Video 7: How to read a page of mathematics
+## Video 7: How to read mathematics
 
 Chapter 0.7 is its home (“How to Read Mathematics”); the house of windows also belongs to 3.3. The scenes are in `video-7/scenes/`, pictures in `video-7/pictures/`, the script in `video-7/SCRIPT.md`.
 

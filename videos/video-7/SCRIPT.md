@@ -1,4 +1,4 @@
-# 7. How to read a page of mathematics
+# 7. How to read mathematics
 
 The final script, 19:34. It is recorded word for word from `talk_text.py`; the time of every word is in `talk.json`.
 
