@@ -20,6 +20,13 @@
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
 	import Cite from '$lib/components/prose/Cite.svelte';
 	import History from '$lib/components/prose/History.svelte';
+	import ShrinkingSentence from '$lib/figures/prelude/reading-math/ShrinkingSentence.svelte';
+	import HenOnPage from '$lib/figures/prelude/reading-math/HenOnPage.svelte';
+	import EyesOnPage from '$lib/figures/prelude/reading-math/EyesOnPage.svelte';
+	import ThreeKinds from '$lib/figures/prelude/reading-math/ThreeKinds.svelte';
+	import Cake from '$lib/figures/prelude/reading-math/Cake.svelte';
+	import HouseOfWindows from '$lib/figures/prelude/reading-math/HouseOfWindows.svelte';
+	import Paper from '$lib/figures/prelude/reading-math/Paper.svelte';
 	import FormulaDecoder from '$lib/figures/prelude/reading-math/FormulaDecoder.svelte';
 	import QuantifierDuel from '$lib/figures/prelude/reading-math/QuantifierDuel.svelte';
 	import NegationMachine from '$lib/figures/prelude/reading-math/NegationMachine.svelte';
@@ -58,6 +65,14 @@
 			free: true
 		},
 		{
+			title: 'Earliest Uses of Various Mathematical Symbols',
+			author: 'Jeff Miller',
+			url: 'https://mathshistory.st-andrews.ac.uk/Miller/mathsym/',
+			note: 'Who used which sign first, and where, with pictures of many of the old pages. Look up any symbol of this book.',
+			kind: 'web' as const,
+			free: true
+		},
+		{
 			title: 'Proofs: A Long-Form Mathematics Textbook',
 			author: 'Jay Cummings',
 			url: 'https://longformmath.com/proofs-book/',
@@ -86,15 +101,27 @@
 <Epigraph author="Paul Halmos" source="I Want to Be a Mathematician (1985)">Don’t just read it; fight it! Ask your own questions, look for your own examples, discover your own proofs.</Epigraph>
 
 <p class="lead">
-	Try to read this aloud: \(H_n(X) = \ker\partial_n/\im\partial_{n+1}\). It is the formula you were allowed not to understand in the first chapter, and it looks less like a sentence than like something a cat typed. But it is a sentence. It has a subject and a
-	verb, and mathematicians say it to each other over lunch. Mathematics is written in a language of its own, with a few
-	hundred symbols, a few dozen stock phrases and a logic stricter than any lawyer’s. It is not so much difficult as dense: a single line can hold a paragraph of meaning. This chapter is your phrasebook. Nobody learns a phrasebook by heart, so read it once, and
-	come back whenever a symbol or a sentence stops you. When we reach the end, you will read that line aloud yourself.
+	Would you like tea or coffee? If you say “yes” at home, nobody brings you anything. On a page of mathematics “yes” is a perfectly good answer. There, <em>or</em> means at least one of the two, and if you would
+	like both, that is fine as well. It is not because mathematicians are difficult, or at least it is not only that. When we talk, we guess what the other one means, and if we guess wrong, we ask. On a page there is nobody to ask. So
+	people have agreed on what every word and every sign means, down to the smallest ones.
 </p>
 
 <p>
-	The bag is packed now: numbers and letters, an address for every point, a ruler, and a way round the circle. One thing is still missing before we can start to build, and it
-	weighs nothing. So far we have talked the way people talk. From the next chapter on we make new things, and words are all they are made of. Then it matters exactly what a small word like “or”, “if” or “every” promises.
+	That has a price, and if you have ever opened a mathematics book, you know it. A page of a novel takes you two minutes. A page of this can take you an hour, and nobody ever tells you whether that is normal, or what you are supposed to do in
+	that hour. So let us find out, and let us do it with the hardest line we can get. It is the one that this whole book is heading for, and in the first chapter you were allowed not to understand it:
+</p>
+
+\[ H_n(X) = \ker\partial_n/\im\partial_{n+1} . \]
+
+<p>
+	It is not longer than a phone number. Try to say it aloud. \(H\), and something small, of \(X\), equals, and there most people are stuck. After that comes something that begins like the word <em>kernel</em>, and a six that has fallen over. Think of it
+	as a house at night. Behind every window there is a meaning, and nearly all of them are dark. People have been building on this house for more than four hundred years, and most of them never met. At the end of the chapter you will switch on the lights, one
+	after the other, and read the line from the first sign to the last.
+</p>
+
+<p>
+	The bag is packed, and what is still missing weighs nothing. So far we have talked the way people talk. From the next chapter on we make new things, and words are all they are made of. Then it matters exactly what a small word like “or”, “if” or
+	“every” promises. (Nobody learns a phrasebook by heart. Read this one once, and come back whenever a sign or a sentence stops you.)
 </p>
 
 <Ahead>
@@ -109,37 +136,138 @@
 	</p>
 </Ahead>
 
-<h2 id="building-blocks">What a page of mathematics is made of</h2>
+<h2 id="sentence">A formula is a sentence that somebody has shortened</h2>
 
 <p>
-	A page of a novel is a stream of sentences. A page of mathematics is built from a handful of standard blocks, each with a
-	label, and each with a different job. Knowing the job tells you how to read the block.
+	We begin in Baghdad, twelve hundred years ago. You have met al-Khwarizmi and <Ref to="prelude/toolkit" hash="completing-the-square">his riddle</Ref>. In the book that gave algebra its name there is not a single formula. There is a sentence instead: a square and ten of
+	its roots are equal to thirty-nine. And then, for eight hundred years, that sentence shrinks. Walk along with it.
 </p>
 
-<div class="table-wrap">
-	<table>
-		<thead><tr><th>Block</th><th>Its job</th><th>How to read it</th></tr></thead>
-		<tbody>
-			<tr><td><strong>Definition</strong></td><td>Introduces a new word and says exactly which things deserve it.</td><td>Slowly. Find an example and a non-example before moving on.</td></tr>
-			<tr><td><strong>Theorem</strong></td><td>An important true statement, with a proof.</td><td>Separate the hypotheses (what is assumed) from the conclusion (what follows).</td></tr>
-			<tr><td><strong>Proposition</strong></td><td>A true statement of medium importance.</td><td>Like a theorem, but less famous.</td></tr>
-			<tr><td><strong>Lemma</strong></td><td>A stepping stone: a result proved mainly to help prove something else.</td><td>Ask what it is for; look ahead to where it is used.</td></tr>
-			<tr><td><strong>Corollary</strong></td><td>A quick consequence of a theorem just proved.</td><td>Check that you can see why it follows.</td></tr>
-			<tr><td><strong>Conjecture</strong></td><td>A statement believed to be true, but not yet proved.</td><td>As an invitation. Test it on examples, find where it gets hard, and remember that evidence is not proof.</td></tr>
-			<tr><td><strong>Proof</strong></td><td>The argument that shows why a statement is true. It ends with ∎.</td><td>Line by line, with a pencil. Every step should be justified.</td></tr>
-			<tr><td><strong>Example / Non-example</strong></td><td>A specific object that does (or does not) satisfy a definition.</td><td>Check it yourself against the definition.</td></tr>
-			<tr><td><strong>Remark</strong></td><td>A comment: context, warnings, connections.</td><td>Optional on a first reading, often illuminating on a second.</td></tr>
-		</tbody>
-	</table>
-</div>
+<Figure title="One sentence, eight hundred years" hint="Step from page to page · then put the words back" num="0.7.1">
+	<ShrinkingSentence />
+	{#snippet caption()}
+		At every station you see the page on which a sign was born, and what is left of the sentence. The pages are real; only the lines of Descartes are set anew. Then comes the way back. The last picture is al-Khwarizmi’s own drawing, the one that you
+		laid out with tiles in <Ref to="prelude/toolkit" hash="completing-the-square">Figure 0.2.7</Ref>.
+	{/snippet}
+</Figure>
 
 <p>
-	The words “theorem”, “proposition” and “lemma” describe the <em>importance</em> of a result, not its kind: all three are true
-	statements with proofs. A conjecture is another kind of sentence altogether: nobody knows yet whether it is true. In this book
-	each block lives in its own coloured box, so you can always see what kind of sentence you are reading. Some boxes are the book’s
-	own: key ideas, intuition, warnings, history notes, and questions to pause and ponder. The conjecture boxes describe open
-	problems from every part of the subject, together with what is known about them, and the <a href={href('/problems/')}>Open Problems</a>
-	page collects them all.
+	That took eight hundred years, and it is still the same sentence <Cite k="cajori1928,miller-earliest" />. This is the first thing to know about reading a formula. It is not a picture, and it is not a secret code. It is a sentence that somebody has shortened. It even has a verb, the equals
+	sign. So you do the opposite of what they did: you put the words back, one after the other, and you say them aloud. “Something times itself, plus ten times the same thing, makes thirty-nine.” As soon as you say it like that, it is a riddle, and you can solve it on a walk.
+</p>
+
+<History title="No two things can be more equal" people="recorde">
+	<p>
+		Robert Recorde was a doctor from Wales, and in 1557 he had had enough of writing “is equal to”. “To avoid the tedious repetition of these words”, says the page in the figure (in his spelling: “to auoide the tediouse repetition of these woordes”), he sets a pair of
+		parallel lines of one length, “because no two things can be more equal” <Cite k="recorde1557" />. It is such a good idea that for the next sixty years nobody else printed it <Cite k="cajori1928" />. Others wrote two upright lines, or the letters <em>ae</em>, for
+		<em>aequalis</em>, and that went on into the eighteenth century <Cite k="oconnor-robertson-recorde" />. No portrait of him is known; this one is imagined.
+	</p>
+</History>
+
+<p>Not everybody was happy about the signs.</p>
+
+<History title="The scab and the hen" people="hobbes,wallis">
+	<p>
+		In 1656 the philosopher Thomas Hobbes went through the books of John Wallis, professor of geometry at Oxford, who had filled them with the new signs. The one on conic sections was “so covered over with the scab of symbols”, Hobbes wrote, “that I had not the patience to examine
+		whether it be well or ill demonstrated”. And when he was through with all of them, he had found in them no knowledge of anything, “but only of certain characters, as if a hen had been scraping there” <Cite k="hobbes1656" />.
+	</p>
+	<HenOnPage>Half a page from Wallis’s <em>Arithmetica Infinitorum</em>, 1656. The page is real, the hen is ours.</HenOnPage>
+</History>
+
+<p>
+	So if you have ever felt like that in front of a page, you are in very good company. But the hen has won, and there is a good reason for it. A long sentence you have to keep in your head. A formula lies there on the paper, and you can take it apart and
+	calculate with it. Try to add twenty-five to both sides of a sentence.
+</p>
+
+<h2 id="left-out">What is left out on purpose</h2>
+
+<p>
+	That is one reason for the hour. A single line can hold as much as half a page of ordinary writing, and nothing is said twice. In a novel the rain, the coat and the bad mood all come back. Here nothing comes back. If you have missed a line, you have
+	missed it.
+</p>
+
+<p>
+	And there is a second reason. A page leaves things out, and it does so on purpose. Here is a very short one about the riddle that you know. First let your eye run down the four lines, as it would in a novel. Then read them the other way.
+</p>
+
+<Figure title="Where mathematicians look" hint="Choose a way of reading · step from line to line" num="0.7.2">
+	<EyesOnPage />
+	{#snippet caption()}
+		The page is the same both times. On the way that was recorded, every jump back is a question, and the answer goes into the margin with a pencil. (The way of the eye is an example, drawn after the researchers’ description; it is not one of their measurements.)
+	{/snippet}
+</Figure>
+
+<p>
+	Matthew Inglis and Lara Alcock, two researchers in England, have recorded where people look when they read a proof. You might expect that mathematicians go straight down the page, only faster. But compared with beginners they are the ones whose eyes keep
+	jumping, back to the line before and forward again <Cite k="inglis-alcock2012" />. They are asking all the time: how did we get from there to here? So the people who are good at this do not race through it. They go back more often. If a page takes you an hour,
+	you are not slow. That is how much there is on the page.
+</p>
+
+<History title="Thus it plainly appears" people="bowditch,laplace">
+	<p>
+		Nathaniel Bowditch from Salem in Massachusetts knew all about it. He had taught himself mathematics, and on his last voyage, in 1802, when he was in command of a merchant ship, he read one of the heaviest books of his time: the <em>Mécanique céleste</em>, in which Pierre-Simon
+		Laplace explains how the planets and the moon move. “I never came across one of Laplace’s ‘Thus it plainly appears’,” he said, “without feeling sure that I have hours of hard work before me to fill up the chasm and find out and show how it plainly
+		appears” <Cite k="cajori1890" />. He translated four volumes of it and filled in everything that was missing, and the book came out twice as long <Cite k="oconnor-robertson-bowditch" />.
+	</p>
+</History>
+
+<p>So why does not everybody simply write down everything? Well, two people have tried.</p>
+
+<History title="One plus one, in volume two" people="whitehead,russell">
+	<p>
+		Alfred North Whitehead and Bertrand Russell wanted to leave out nothing at all. In their <em>Principia Mathematica</em>, one plus one equals two is proved in the second volume. And right below it, it says: “The above proposition is occasionally
+		useful” <Cite k="whitehead-russell1912" loc="✱110·643" />.
+	</p>
+</History>
+
+<p>
+	So the gaps are not there to annoy you. They are there so that you can still see the thought. But somebody has to fill them, and that is you. That is what the pencil is for. (“Clearly” and “it is easy to see” mean: check this yourself.)
+</p>
+
+<p>
+	This book will do its share. A word with dots under it tells you its meaning when you hover over it or tap it, the figures are there to be played with, and every exercise keeps its solution
+	folded away until you have made an honest attempt of your own.
+</p>
+
+<h2 id="building-blocks">Three kinds of sentences</h2>
+
+<p>
+	But what are they looking for when they go back? That depends on what the sentence is for. There are three kinds that you will meet on every page, and each of them wants something else from you. You have seen all three of them already, at night, beside <Ref
+		to="prelude/circle"
+		hash="once-round">a pond</Ref
+	>.
+</p>
+
+<Figure title="A name, a promise, a reason" hint="Choose a kind of sentence · try the examples · pull the path" num="0.7.3">
+	<ThreeKinds />
+	{#snippet caption()}
+		A definition gives something a name: look for an example. A theorem makes a promise, and it has two halves: ask what is needed, and what you get. A proof says why the promise is kept: look for the reason. (The winding number gets a definition with all the details in <Ref
+			to="topology/homotopy"
+			hash="def-winding-number"
+		/>.)
+	{/snippet}
+</Figure>
+
+<p>
+	In a book each of them has a word at the top that tells you which one it is, and in this book also a colour of its own. The other words that you will find there are relatives of these three.
+</p>
+
+<ul>
+	<li>
+		A <strong>proposition</strong> is a theorem of medium importance. A <strong>lemma</strong> is a stepping stone, proved mainly because it helps to prove something else, so look ahead to where it is used. A <strong>corollary</strong> is a quick consequence of a theorem just
+		proved. The words describe how important a result is, not what kind it is: all of them are true statements with proofs.
+	</li>
+	<li>
+		An <strong>example</strong> is a thing that satisfies a definition, and a <strong>non-example</strong> is one that does not. A <strong>remark</strong> is a comment, and on a first reading you may skip it.
+	</li>
+	<li>
+		A <strong>conjecture</strong> is something else altogether: a promise for which nobody has found the reason yet. Conjectures get <a href="#conjectures">a section of their own</a> below, and those of the whole book are together on the page of
+		<a href={href('/problems/')}>open problems</a>.
+	</li>
+</ul>
+
+<p>
+	And at the end of a proof there is a small square, ∎. It means that you can breathe again. (Paul Halmos brought it into mathematics. It came from popular magazines <Cite k="miller-earliest" />.)
 </p>
 
 <h3>Definitions are membership tests</h3>
@@ -158,8 +286,12 @@
 
 <p>
 	Run some objects through the test. Is \(6\) even? Yes: \(6 = 2\cdot 3\), and \(3\) is an integer. Is \(-4\) even? Yes,
-	\(-4 = 2\cdot(-2)\). Is \(0\) even? People often hesitate here, but the definition does not: \(0 = 2\cdot0\), so yes. Is
-	\(7\)? Here the test gets interesting. The equation \(7 = 2k\) does have a solution, \(k = 3.5\), but \(3.5\) is not an
+	\(-4 = 2\cdot(-2)\). And \(0\)? In 1972 Betty Lichtenberg reported what happened when future teachers were asked whether zero is an even number. About two out of three said no <Cite k="lichtenberg1972" />. Now you could discuss that for a whole evening. Or you read the definition:
+	\(0 = 2\cdot0\), and \(0\) is an integer. So zero is even, and everybody can go home. A definition cannot be right or wrong, and you do not have to believe it. But it can end an argument.
+</p>
+
+<p>
+	With \(7\) the test gets interesting. The equation \(7 = 2k\) does have a solution, \(k = 3.5\), but \(3.5\) is not an
 	integer, so \(7\) fails. It fails on a single clause, “for some <em>integer</em>”, and that shows you what the clause is for:
 	without it, every number would be even. <em>Non-examples</em> that almost qualify are the quickest way to see what each part
 	of a definition is doing.
@@ -175,8 +307,7 @@
 <h3>Theorems have hypotheses and a conclusion</h3>
 
 <p>
-	Most theorems have the shape “<em>if</em> [hypotheses], <em>then</em> [conclusion]”. The hypotheses are what you are allowed to
-	assume; the conclusion is what you get. You can take a theorem apart this way even when you do not understand its words. Here is one
+	Most theorems have the shape “<em>if</em> [hypotheses], <em>then</em> [conclusion]”. The hypotheses are what is needed; the conclusion is what you get. You can take a theorem apart this way even when you do not understand its words. Here is one
 	from topology. (\(f\colon X\to Y\) is read “\(f\) from \(X\) to \(Y\)”, and \(f(X)\) is read “\(f\) of \(X\)”.)
 </p>
 
@@ -187,48 +318,123 @@
 <p>
 	You do not yet know what “continuous” or “compact” mean (that is <Ref to="topology/spaces" />), yet you can already say: there
 	are two hypotheses, “\(f\) is continuous” and “\(X\) is compact”, and one conclusion, “\(f(X)\) is compact”. Before you can use a
-	theorem, you must check <em>all</em> of its hypotheses. And two questions are worth asking every time: is each hypothesis
-	really necessary, and where does the proof use it?
+	theorem, you must check <em>all</em> of its hypotheses. They are not small print. The whole promise hangs on them, as the next page will show.
 </p>
 
-<h3 id="conjectures">Conjectures: mathematics in the making</h3>
+<h2 id="one-page">One whole page, read together</h2>
+
+<p>So let us do it once, with a whole page. One theorem, one proof, and that is all.</p>
+
+<Theorem id="thm-cake">
+	<p>
+		Let \(n\) points be given on a circle, and let each of them be joined to every other one by a straight line. If no three of these lines meet in one point inside the circle, then they divide the disk into \(1+\binom n2+\binom n4\) pieces.
+	</p>
+</Theorem>
+
+<Proof>
+	<p>
+		Draw the lines one after the other. Every line adds one piece, and every crossing adds one more. There are \(\binom n2\) lines, since every line belongs to two of the points, and there are \(\binom n4\) crossings, since every crossing belongs to four of them.
+	</p>
+</Proof>
 
 <p>
-	Most theorems began as guesses. A guess that has been stated precisely, tested and shared, but not yet proved, is a
-	<Term t="conjecture">conjecture</Term>, and conjectures are where much of mathematics happens: they tell a field what to try to
-	prove next. George Pólya put it this way: “mathematics in the making resembles any other human knowledge in the making. You have
+	It begins with the word <em>let</em>, and that is like the programme at the theatre: it tells you who is going to be on the stage. Here it is \(n\) points on a circle, and a straight line from each of them to every other one. That sounds rather dry, so the first thing we do
+	is turn it into something that we can hold. Take a cake. The points are candles on its rim, the lines are cuts, and the theorem tells us how many pieces there are in the end.
+</p>
+
+<p>
+	And what is \(n\)? Whatever you like, and that is the best thing about a letter. Whenever there is an \(n\) on a page, make it small. With one candle there is nothing to cut, so it is one piece. With two candles it is two. With three it is four, with four it is eight, and with five,
+	you can count them, it is sixteen. One, two, four, eight, sixteen: it doubles every time! So why do they write something so complicated there? Put a sixth candle on the cake, and count.
+</p>
+
+<Figure title="A cake with n candles" hint="Add a candle and count the pieces · take the knife · choose four candles" num="0.7.4">
+	<Cake />
+	{#snippet caption()}
+		A straight cut goes from every candle to every other one. <em>Count</em> the pieces first. Then <em>take the knife</em> and watch them being made, one for every cut and one for every crossing. <em>Four candles</em> always have exactly one crossing between them. And at the end go back to
+		six candles, move them to exactly equal distances, and watch the small triangle in the middle.
+	{/snippet}
+</Figure>
+
+<p>
+	Thirty-one, and you have not missed one. It never was a doubling. It only looked like one, five times in a row. <em>Always, so far</em> is not the same as <em>always</em>. The page knew it better than we did. Let us read what it really says. One, plus \(\binom n2\), read “\(n\) choose two”, <Ref
+		to="prelude/remainders"
+		hash="choose">the number of ways to pick two things out of \(n\)</Ref
+	>, plus \(\binom n4\). With six candles that is \(1+15+15 = 31\).
+</p>
+
+<p>
+	But why? That is what the proof is for. It says that every line adds one piece and every crossing adds one more, and this is just such a place where it plainly appears. So take the knife. It starts at a candle. Whenever it runs into an earlier cut, it has just divided one piece
+	into two. And when it arrives at the rim, it has divided one more. So it is true: one new piece for the cut, and one for every crossing on its way.
+</p>
+
+<p>
+	And how many are there? Every cut belongs to two candles, like everybody shaking hands with everybody else. And every crossing belongs to four: take any four candles you like, and of the six cuts between them exactly two cross. So we count the pairs, we count the groups of four, and
+	that is the whole proof.
+</p>
+
+<p>
+	But we have read right over something. It says: <em>if no three of these lines meet in one point</em>. So what happens if they do? Put the six candles at exactly the same distance from each other. The small triangle in the middle shrinks, and it is gone. Thirty pieces. That was
+	not small print, that was a piece of cake.
+</p>
+
+<p>
+	And with that we know it for every cake. With a hundred candles it is \(3\,926\,176\) pieces, and nobody has to pick up a knife. A thousand tries tell you something about a thousand cakes. A reason tells you something about all of them. What we have done with this page works for every other one:
+</p>
+
+<KeyIdea title="Four questions for every page" id="four-questions">
+	<ol>
+		<li><strong>Who is on the stage?</strong> Say what every letter stands for, and turn it into something that you can hold.</li>
+		<li><strong>What happens when \(n\) is small?</strong> Try the simplest case that you can think of, and then a silly one.</li>
+		<li><strong>What is the reason?</strong> Fill the gaps with a pencil, until you could tell somebody why it is true.</li>
+		<li><strong>What goes wrong without the “if”?</strong> Take a condition away, and see what breaks.</li>
+	</ol>
+</KeyIdea>
+
+<p>
+	Paul Halmos, whose advice stands at the top of this chapter, asks the same in the language of the trade: “Is the hypothesis necessary? Is the converse true? What happens in the classical special case? What about the degenerate cases? Where does the proof use the hypothesis?” (A <em>degenerate</em>
+	case is an extreme one: a triangle squashed flat, the number \(0\), a cake with a single candle. What a converse is we shall see in a moment.) One short page, and we have needed a cake and quite some time. That is where the hour goes.
+</p>
+
+<h2 id="conjectures">A promise without a reason</h2>
+
+<p>
+	And sometimes the reason is missing. Take any even number from \(4\) on, and try to write it as a sum of two primes, numbers above \(1\) that only \(1\) and themselves divide. \(4 = 2+2\), \(6 = 3+3\), \(8 = 3+5\), and \(10\) even works in two ways, \(3+7\) and \(5+5\). For
+	\(100\) there are six. Is there always at least one? Choose a number of your own, count its ways by hand, and let the figure check you.
+</p>
+
+<Figure num="0.7.5" title="Goldbach’s comet" hint="Hover or tap the cloud · type your own even number · change the range">
+	<GoldbachComet />
+	{#snippet caption()}
+		The even numbers run along the bottom. Above each of them there is a dot, and its height counts the ways to write that number as a sum of two primes \(p + q\) with \(p\le q\). The cloud looks like a comet, and it climbs and climbs. Once past its start it never comes near zero, which is why hardly anyone doubts
+		Goldbach’s conjecture; but no picture, however large, is a proof. The bands are real: an even number divisible by \(3\) has noticeably more ways than its neighbours, and one divisible by \(5\) somewhat more. (The figure opens on \(1742\), the year of Goldbach’s letter.)
+	{/snippet}
+</Figure>
+
+<History title="In the margin of a letter" people="goldbach">
+	<p>
+		On 7 June 1742 Christian Goldbach wrote to Leonhard Euler from Moscow, and up the margin of the letter he added a guess: every number greater than \(2\) seems to be a sum of three primes. (He counted \(1\) as a prime, as some mathematicians of his time did.) Euler answered on 30 June. It would follow, he
+		said, if every even number were a sum of two primes, and that he took for a completely certain theorem, although he could not prove it <Cite k="goldbach1742" />.
+	</p>
+	<Paper src="goldbach" size={[1240, 669]} alt="The upper half of Goldbach’s letter to Euler, with a note written up the margin" marks={[{ at: [2, 17.5, 15.4, 99] }]}>
+		{#snippet caption()}The real letter, and the margin with the guess. The portrait is imagined: nobody knows what Goldbach looked like.{/snippet}
+	</Paper>
+</History>
+
+<Conjecture k="goldbach">
+	<p>So it has worked every single time, for two billion billion numbers. Would you call that a theorem? After that cake, no. And nobody else does, either.</p>
+</Conjecture>
+
+<p>
+	A guess that has been stated precisely, tested and shared, but not yet proved, is a
+	<Term t="conjecture">conjecture</Term>: a guess with very good manners. Most theorems began like this, and conjectures tell a field what to try to prove next. George Pólya put it this way: “mathematics in the making resembles any other human knowledge in the making. You have
 	to guess a mathematical theorem before you prove it; you have to guess the idea of the proof before you carry through the
-	details” <Cite k="polya1954" loc="vol. I, p. vi" />.
+	details” <Cite k="polya1954" loc="vol. I, p. vi" />. Here is what can become of a conjecture.
 </p>
 
-<p>
-	A saying that mathematicians like to repeat, though hardly anyone can tell you where it comes from, ranks the work: a mathematician
-	proves theorems, a good mathematician makes conjectures, and a great one creates definitions. It is unfair to proofs, which are the
-	only way a guess becomes knowledge. But it is right that knowing <em>what</em> to prove is much of the art, and that the deepest
-	contributions are often new ways of seeing, written down as definitions.
-</p>
-
-<p>
-	Bernhard Riemann gave mathematics both: a new definition and a great conjecture. In 1854 he gave a lecture that introduced what we
-	now call manifolds, spaces that look like flat space near each of their points <Cite k="riemann1854" />; you will meet them, with a
-	modern definition, in <Ref to="topology/manifolds" />. In 1859, in a paper of barely ten pages on counting <Ref to="prelude/remainders" hash="prime-numbers">primes</Ref>, he guessed that
-	the zeros of a certain function, apart from some that are easy to find, all lie on one line in the plane <Cite k="riemann1859" />.
-	That guess, the Riemann hypothesis, kept mathematicians busy for more than a century and a half. In November 2026 a proof was
-	announced that had been found with the help of an AI model and checked, line by line, by a computer <Cite k="lean-rh2026" />.
-</p>
-
-<p>
-	What should you think when you hear such news? A claimed proof is not yet a theorem, whether it comes from a student, a famous
-	professor or a machine. It becomes one when experts have followed every step, or when a <em>proof assistant</em>, a program that
-	accepts a line only if the rules of logic allow it, has checked them all; and even then people keep working until they see
-	<em>why</em> it is true. The conjecture boxes in this book tell you, for each problem, how far that has got.
-</p>
-
-<p>Here is what can become of a conjecture.</p>
 <ul>
 	<li>
-		<strong>Proved.</strong> Pierre de Fermat wrote, around 1637, that \(x^n + y^n = z^n\) has no solutions in positive whole numbers when \(n\ge3\). (For \(n = 2\) there are plenty: \(3^2+4^2 = 5^2\).) Andrew Wiles announced a proof in 1993; a gap was found, and in 1994 he closed it, with a final step done
-		together with Richard Taylor <Cite k="wiles1995,taylor-wiles1995" />.
+		<strong>Proved.</strong> Pierre de Fermat claimed that \(x^n + y^n = z^n\) has no solutions in positive whole numbers when \(n\ge3\). (For \(n = 2\) there are plenty: \(3^2+4^2 = 5^2\).) Andrew Wiles announced a proof in 1993; a gap was found, and in 1994 he closed it, with a final step done
+		together with Richard Taylor <Cite k="wiles1995,taylor-wiles1995" />. You will meet both of them at the end of this chapter.
 	</li>
 	<li>
 		<strong>Disproved.</strong> In 1769 Leonhard Euler conjectured that a fifth power cannot be a sum of fewer than five fifth powers,
@@ -241,7 +447,7 @@
 			to="foundations/sets-and-functions"
 		/>.
 	</li>
-	<li><strong>Still open.</strong> Like Goldbach’s conjecture, in the box below, which has been waiting since 1742.</li>
+	<li><strong>Still open.</strong> Like Goldbach’s conjecture, which has been waiting since 1742.</li>
 </ul>
 
 <Warning title="Evidence is not proof">
@@ -249,40 +455,24 @@
 		In 1919 George Pólya conjectured that, for every \(n\ge2\), at least half of the numbers from \(1\) to \(n\) have an odd number
 		of prime factors, counted with repetition (so \(12 = 2\cdot2\cdot3\) counts three). It holds for every \(n\) you are likely to
 		try, and it held for every \(n\) anyone tried for decades. It is false: the smallest counterexample is \(n = 906{,}150{,}257\)
-		<Cite k="haselgrove1958,tanaka1980" />. A conjecture checked in almost a billion cases is still a conjecture.
+		<Cite k="haselgrove1958,tanaka1980" />. With the cake it was the sixth try. Here it is one after nine hundred million.
 	</p>
 </Warning>
 
 <p>
-	One of the oldest open conjectures is simple enough to explain to a child. Take an even number, say \(10\), and try to write it as a
-	sum of two primes, numbers above \(1\) that only \(1\) and themselves divide. There are two ways: \(3+7\) and \(5+5\). For
-	\(100\) there are six. Is there always at least one? Goldbach’s conjecture says yes, for every even number from \(4\) on. Choose a
-	number of your own, count its ways by hand, and let the figure check you.
+	And who decides that something is proved? In 1859 Bernhard Riemann guessed, in a paper of barely ten pages on counting <Ref to="prelude/remainders" hash="prime-numbers">primes</Ref>, that
+	the zeros of a certain function, apart from some that are easy to find, all lie on one line in the plane <Cite k="riemann1859" />.
+	In November 2026 a proof of this <em>Riemann hypothesis</em> was announced, found with the help of an AI model and checked, line by line, by a computer <Cite k="lean-rh2026" />. A claimed proof is not yet a theorem, whether it comes from a student, a famous
+	professor or a machine. It becomes one when experts have followed every step, or when a <em>proof assistant</em>, a program that
+	accepts a line only if the rules of logic allow it, has checked them all; and even then people keep working until they see
+	<em>why</em> it is true. The conjecture boxes in this book tell you, for each problem, how far that has got.
 </p>
-
-<Figure num="0.7.1" title="Goldbach’s comet" hint="Hover or tap the cloud · type your own even number · change the range">
-	<GoldbachComet />
-	{#snippet caption()}
-		The even numbers run along the bottom. Above each of them there is a dot, and its height counts the ways to write that number as a sum of two primes \(p + q\) with \(p\le q\). The cloud
-		rises and, once past its start, never comes near zero, which is why hardly anyone doubts Goldbach’s conjecture; but no picture,
-		however large, is a proof. The bands are real: an even number divisible by \(3\) has noticeably more ways than its neighbours, and
-		one divisible by \(5\) somewhat more. (The figure opens on \(1742\), the year of Goldbach’s letter.)
-	{/snippet}
-</Figure>
-
-<Conjecture k="goldbach">
-	<p>
-		Goldbach’s own letter counted \(1\) as a prime, as some mathematicians of his time did; the form above is the one Euler gave in
-		his reply.
-	</p>
-</Conjecture>
 
 <h2 id="logic">The logic of mathematical sentences</h2>
 
 <p>
-	Everyday language lets its small words wobble. A parent who says “if you don’t finish your vegetables, there is no
-	pudding” is heard by every child as promising pudding if they do, although, strictly speaking, nothing of the kind was said. A
-	proof cannot afford that wobble, so mathematics gives each small word one fixed meaning.
+	The long words on a page are not the dangerous ones. If you do not know what a kernel is, you notice it, and you look it up. The dangerous ones are so short that you read right over them. We have had one of them already, <em>or</em>. The next one is <em>if</em>, and after it comes <em>every</em>. In everyday language these small words wobble a little, and nobody minds. A
+	proof cannot afford that, so mathematics gives each of them one fixed meaning.
 </p>
 
 <p>
@@ -309,8 +499,7 @@
 	</li>
 	<li>
 		“\(P\) <strong>or</strong> \(Q\)”, written \(P\vee Q\), is true when at least one of them is true, and also when both are. This
-		is the <em>inclusive</em> or. In everyday speech, “tea or coffee?” usually means one or the other, not both; a mathematician may
-		have both.
+		is the <em>inclusive</em> or, the one that lets you have both the tea and the coffee.
 	</li>
 	<li>“<strong>not</strong> \(P\)”, written \(\neg P\), is true when \(P\) is false, and false when \(P\) is true.</li>
 </ul>
@@ -330,7 +519,7 @@
 	broken in exactly one situation, when \(P\) happens and \(Q\) does not. In every other situation the promise is kept.
 </p>
 
-<Figure title="Promises kept and broken" hint="Judge each situation · then compare the columns" num="0.7.2">
+<Figure title="Promises kept and broken" hint="Judge each situation · then compare the columns" num="0.7.6">
 	<PromiseCards />
 	{#snippet caption()}
 		The promise \(P\Rightarrow Q\) in four situations. Only the second card breaks it. The last two, with no rain at all, keep it
@@ -372,7 +561,13 @@
 
 <h3>Converse and contrapositive</h3>
 
-<p>Every implication \(P\Rightarrow Q\) has two famous relatives:</p>
+<p>
+	When it rains, the street gets wet. Now look out of the window. The street is wet. So did it rain?
+</p>
+
+<p>
+	The neighbour is washing the car. The first sentence made a promise about rainy days, and none about wet streets. Turn it round, and it is another sentence. Every implication \(P\Rightarrow Q\) has two famous relatives:
+</p>
 
 <ul>
 	<li>its <dfn>converse</dfn>, \(Q\Rightarrow P\), which swaps the two sides;</li>
@@ -406,18 +601,13 @@
 
 <p>
 	An implication and its contrapositive are always both true or both false: “every \(P\) is a \(Q\)” and “anything that is not a
-	\(Q\) is not a \(P\)” are the same promise, seen from opposite ends. The converse is a different promise altogether, and it can
+	\(Q\) is not a \(P\)” are the same promise, seen from opposite ends. If the street is dry, it has not rained. The converse is a different promise altogether, and it can
 	fail even when the original holds. Confusing the two is one of the commonest errors in reasoning, in and out of mathematics.
 </p>
 
-<p>
-	The child with the vegetables made it. The parent said: “if you don’t finish, no pudding.” The child heard: “if you finish, pudding.”
-	Take the contrapositive of what the child heard: “if there is no pudding, you didn’t finish.” Now lay it beside the parent’s sentence.
-	The two halves have changed places: it is the <em>converse</em>, and nobody promised that. Can you do better than the child? Try
-	the next puzzle before you read its explanation. Most people get it wrong the first time.
-</p>
+<p>Can you do better than somebody who looks out of the window? Try the next puzzle before you read its explanation. Most people get it wrong the first time.</p>
 
-<Figure title="Which cards must you turn over?" hint="Tap the cards you would turn · then check" num="0.7.3">
+<Figure title="Which cards must you turn over?" hint="Tap the cards you would turn · then check" num="0.7.7">
 	<WasonCards />
 	{#snippet caption()}
 		A version of the psychologist Peter Wason’s selection task (1966). The rule is a promise \(P\Rightarrow Q\) with \(P\) =
@@ -520,7 +710,7 @@
 	who moves when. The statement is true exactly when you have a strategy that always wins.
 </p>
 
-<Figure title="The quantifier duel" hint="Play several rounds · then swap the order of the quantifiers" num="0.7.4">
+<Figure title="The quantifier duel" hint="Play several rounds · then swap the order of the quantifiers" num="0.7.8">
 	<QuantifierDuel />
 	{#snippet caption()}
 		The claim in play is \(x+y=0\), for integers. With \(\forall x\ \exists y\), the Sceptic chooses \(x\) first and you reply, and
@@ -553,7 +743,7 @@
 	\(\neg(P\Rightarrow Q)\equiv P\wedge\neg Q\).
 </p>
 
-<Figure title="The negation machine" hint="Step through · choose another statement" num="0.7.5">
+<Figure title="The negation machine" hint="Step through · choose another statement" num="0.7.9">
 	<NegationMachine />
 	{#snippet caption()}
 		The \(\hole{\neg}\) moves inward one step at a time; each step uses one rule (lit up below), and what just changed is shown in
@@ -700,7 +890,7 @@
 	falls, it takes the next one with it. It is the base case that gives the first push.
 </p>
 
-<Figure title="Odd numbers make squares" hint="Change n with − and +" num="0.7.6">
+<Figure title="Odd numbers make squares" hint="Change n with − and +" num="0.7.10">
 	<InductionSquares />
 	{#snippet caption()}
 		Each odd number is an L-shaped layer; the number written in its corner counts its squares. The \(n\)-th layer has \(2n-1\) of
@@ -743,16 +933,24 @@
 <h2 id="symbols">A dictionary of symbols</h2>
 
 <p>
-	Every symbol is an abbreviation for words, and every formula can be read aloud as a sentence. When you meet a formula, try reading
-	it out loud, slowly; if you cannot, find the symbol that stops you. The dictionary below lists the most common symbols in this
+	To put the words back, you have to know them. When a formula stops you, read it out loud, slowly, and find the one symbol at which you get stuck. The dictionary below lists the most common symbols in this
 	book, with how to say them and where they are explained (the small § numbers).
 </p>
 
-<Figure title="The symbol dictionary" hint="Filter by kind · the § number links to where each symbol is explained" num="0.7.7">
+<Figure title="The symbol dictionary" hint="Filter by kind · the § number links to where each symbol is explained" num="0.7.11">
 	<SymbolAtlas />
 	{#snippet caption()}
 		Read each symbol aloud as you meet it. Those under “Coming later” will mean little now; by the end of Part III they will be old
 		friends.
+	{/snippet}
+</Figure>
+
+<p>And now whole lines. Read each one aloud, sign by sign, and let the figure prompt you.</p>
+
+<Figure title="The formula decoder" hint="Hover or tap a symbol · step through · then choose another formula" num="0.7.12">
+	<FormulaDecoder preset="set" />
+	{#snippet caption()}
+		Four short formulas to warm up your voice. The long one is waiting at the end of the chapter.
 	{/snippet}
 </Figure>
 
@@ -773,7 +971,7 @@
 	few letters this book never needs are there too, with the work they do elsewhere.
 </p>
 
-<Figure title="Greek letters by role" num="0.7.8">
+<Figure title="Greek letters by role" num="0.7.13">
 	<SymbolAtlas mode="greek" />
 	{#snippet caption()}
 		All twenty-four letters, small and capital, with the second shapes some of them have in print (\(\epsilon\) and
@@ -816,7 +1014,7 @@
 	art of choosing a very generous one.
 </p>
 
-<Figure title="Levels of sameness" hint="Choose a pair · drag to turn the shapes · see which signs may stand between them" num="0.7.9">
+<Figure title="Levels of sameness" hint="Choose a pair · drag to turn the shapes · see which signs may stand between them" num="0.7.14">
 	<SamenessLadder />
 	{#snippet caption()}
 		From strict to loose: equal, isomorphic (for spaces, homeomorphic), homotopy equivalent. A pair that passes one test passes
@@ -856,7 +1054,7 @@
 	Does it still feel odd that something can travel against the arrow? Watch it happen.
 </p>
 
-<Figure title="Points forward, measurements back" hint="Switch direction · replay" num="0.7.10">
+<Figure title="Points forward, measurements back" hint="Switch direction · replay" num="0.7.15">
 	<PushPull />
 	<SignNote to="homology/homology-groups cohomology/cohomology-groups">\(H_n(X)\) is the homology of \(X\), and \(H^n(X)\) its cohomology.</SignNote>
 	{#snippet caption()}
@@ -876,41 +1074,70 @@
 	</p>
 </Intuition>
 
-<h2 id="reading">How to read a mathematics book</h2>
+<h2 id="destination">The lights go on</h2>
 
 <p>
-	Mathematics is not read like a novel. A page can take as long as a chapter of fiction, and that does not mean that something is
-	wrong. Here is some advice that generations of mathematicians have found useful.
+	Now we have everything we need for the dark house: the definition of <Term t="homology">homology</Term>. In <Ref
+		to="prelude/shape-of-a-question"
+	/> we read this line to you, and you only had to recognise it. This time you read it. Go from window to window, and ask each of them only two things. What is your name, and what kind of thing are you? Below every window there is a year.
 </p>
 
+<Figure title="The house of nine windows" hint="Switch on the lights, one after the other · tap a window" num="0.7.16">
+	<HouseOfWindows />
+	{#snippet caption()}
+		“\(H\) \(n\) of \(X\) is the kernel of boundary \(n\), modulo the image of boundary \(n\) plus one.” Each year belongs to the sign, or to the word behind it. The light behind \(\ker\) and \(\im\) is still weak. You know their names, and you know where to find the switch: in <Ref
+			to="foundations/groups"
+		/>. The slash gets its chapter in <Ref to="foundations/equivalence" />, and the boundary in <Ref to="homology/chains" />.
+	{/snippet}
+</Figure>
+
+<p>
+	The two short words are the youngest windows, and they are not even a hundred years old <Cite k="miller-earliest,gauss1801,poincare1895,pontrjagin1931,cartan-eilenberg1956" />. And if you put the words back, the line says: <em>the homology of a shape is made of its cycles (pieces with no loose ends), where two cycles count as
+	the same if they differ by a boundary, and a cycle that is itself a boundary counts as nothing at all.</em> Try it with walks. On a sphere, every walk that comes back to where it started is the edge of something, so there is nothing left. On a torus there are two that nobody can get rid of, once around the long way and once around the
+	short way, and everything else is put together from these two.
+</p>
+
+<p>
+	For a long time people only wrote down <em>how many</em> are left. It was Emmy Noether who told them not just to count the walks but to keep them, because one can calculate with them; in Vienna, Leopold Vietoris and Walther Mayer saw it at about the same time (<Ref to="homology/homology-groups" />). That is why there is a whole line here, and
+	not just a number. And that is how one line of signs can tell a sphere from a torus.
+</p>
+
+<h2 id="reading">Stuck again, but in a smaller place</h2>
+
+<p>
+	But wait. Now you have read it, and you still could not work anything out with it. No, and that is all right. That takes us another fourteen chapters. But look at the house. When we came, nearly everything was dark. Now there are two windows left where the light is weak. That is what reading is like here. You still get stuck, but each time it is in a
+	smaller place. And that happens to everybody.
+</p>
+
+<History title="The margin and the mansion" people="fermat,wiles">
+	<p>
+		Pierre de Fermat once wrote into the margin of a book that two cubes never add up to another cube, and that it is the same for all the higher powers. He had found a wonderful proof, he wrote, but the margin was too narrow for it. His son printed the note in 1670 <Cite k="fermat1670" />, and people looked for a proof for more than three hundred and fifty
+		years.
+	</p>
+	<Paper src="fermat" size={[1240, 234]} alt="Fermat’s note as it was printed in 1670: Observatio Domini Petri de Fermat">
+		{#snippet caption()}The note in the edition of 1670. The last line says it: <em>Hanc marginis exiguitas non caperet</em>, this margin is too small to hold it.{/snippet}
+	</Paper>
+	<p>
+		The one who finally found a proof had read about it in a library when he was ten years old <Cite k="oconnor-robertson-wiles" />. Andrew Wiles said that his work was like walking through a dark mansion. You stumble around in the first room, for months, until you find the light switch. And then you go on to the next room, and it is dark
+		again <Cite k="horizon1996" />. When he was through with all the rooms, his proof was 109 pages long <Cite k="wiles1995" />. So about the margin, Fermat was right.
+	</p>
+</History>
+
+<p>Three pieces of advice for a dark room, which generations of mathematicians have found useful:</p>
+
 <ul>
-	<li>
-		<strong>Fight it.</strong> Paul Halmos’s advice, from the epigraph, continues with a list of questions to ask of every result:
-		“Is the hypothesis necessary? Is the converse true? What happens in the classical special case? What about the degenerate cases?
-		Where does the proof use the hypothesis?” You now know what a hypothesis and a converse are. A <em>special case</em> is the
-		statement for one particular thing you know well, and a <em>degenerate</em> case is an extreme one: a triangle squashed flat, the
-		number \(0\), the empty set.
-	</li>
-	<li>
-		<strong>Examples first.</strong> When you meet a definition, stop and build an example, and a non-example. When you meet a theorem,
-		test it on the simplest case you can think of, and then on a silly one.
-	</li>
-	<li>
-		<strong>Keep a pencil.</strong> Redo each computation. Draw the pictures. Fill in the steps the author skipped (“clearly” and
-		“it is easy to see” mean “check this yourself”).
-	</li>
 	<li>
 		<strong>Statement before proof.</strong> Make sure you understand <em>what</em> a theorem says, and why anyone would want it,
 		before worrying about <em>why</em> it is true. On a first reading it is fine to skip a proof and come back.
 	</li>
 	<li>
-		<strong>Don’t miss the big picture; make the idea your own.</strong> These two pieces of advice come from Shai Simonson and
+		<strong>Don’t miss the big picture; make the idea your own.</strong> This comes from Shai Simonson and
 		Fernando Gouvêa’s essay <em>How to Read Mathematics</em>. Ask where a section is going, and try to say each idea in your own
 		words.
 	</li>
 	<li>
-		<strong>Being stuck is normal.</strong> Every mathematician spends most of their time not understanding something. Being stuck
-		is not a sign of failure; it is what thinking feels like. Move on, and come back.
+		<strong>Go on, and come back.</strong> Every mathematician spends most of their time not understanding something. Being stuck
+		is not a sign of failure; it is what thinking feels like.
 	</li>
 </ul>
 
@@ -925,41 +1152,11 @@
 </Remark>
 
 <p>
-	The book will do its share. Any word with dots under it tells you its meaning when you hover over it or tap it; a link like <Ref
-		to="foundations/equivalence"
-	/> takes you to the place where an idea is explained; the figures are there to be played with; and every exercise keeps its solution
-	folded away until you have made an honest attempt of your own.
-</p>
-
-<h2 id="destination">A first look at the destination</h2>
-
-<p>
-	Here, finally, is the line this chapter began with: the definition of <Term t="homology">homology</Term>. In <Ref
-		to="prelude/shape-of-a-question"
-	/> we read it to you, and you only had to recognise it. This time you read it, the way a mathematician does: symbol by symbol, aloud.
-	The figure opens on a shorter formula, to warm up your voice. When you are ready, choose “The destination”.
-</p>
-
-<Figure title="The formula decoder" hint="Hover or tap a symbol · step through · then choose another formula" num="0.7.11">
-	<FormulaDecoder preset="set" />
-	{#snippet caption()}
-		The destination, read aloud: “\(H\) sub \(n\) of \(X\) is the kernel of boundary \(n\), modulo the image of boundary \(n\) plus one.”
-		Each piece names an idea with its own chapter: kernel and image (<Ref to="foundations/groups" />), quotients (<Ref
-			to="foundations/equivalence"
-		/>), the boundary map (<Ref to="homology/chains" />). The other formulas are warm-ups.
-	{/snippet}
-</Figure>
-
-<p>
-	Read in words, the formula says: <em>the homology of a shape is made of its cycles (pieces with no loose ends), where two cycles count as
-	the same if they differ by a boundary, and a cycle that is itself a boundary counts as nothing at all.</em> If you can say that
-	sentence but could not yet explain it to a friend, you are where you should be. Every word in it will be given an exact meaning, a
-	picture, and a set of examples you can play with. By the end of Part III, \(H_n(X) = \ker\partial_n/\im\partial_{n+1}\) will read as
-	naturally as \(2+2=4\).
+	So why does one page take an hour? Because every sign on it stands for a word, and because half of it is not there at all. You put the words back. You fill the gaps with a pencil. You make \(n\) small. And whenever somebody says <em>always</em>, you ask for the reason. That is not slow reading. That is reading.
 </p>
 
 <p>
-	Two words lie underneath all the others in that formula. A shape is a <em>set</em> of points, and \(\partial\) is a <em>function</em>.
+	Two words lie underneath all the others in our line. A shape is a <em>set</em> of points, and \(\partial\) is a <em>function</em>.
 	We borrowed both of them in this chapter, a little hastily. The next one gives them back properly, and that is where Part I starts.
 </p>
 
@@ -997,6 +1194,21 @@
 			“\(f\) is continuous” in force throughout and turn round the rest: if \(f\colon X\to Y\) is continuous and \(f(X)\) is not connected,
 			then \(X\) is not connected. (Turning round everything is right too, only longer: if \(f(X)\) is not connected, then \(f\) is not
 			continuous or \(X\) is not connected. De Morgan again.)
+		</p>
+	{/snippet}
+</Exercise>
+
+<Exercise level={2} title="More candles">
+	<p>
+		(a) What does the theorem about the cake say for \(n = 7\) and for \(n = 8\)? (b) With eight candles at exactly equal distances you get only \(88\) pieces. Does that disprove the theorem? (c) With three candles or fewer, \(\binom n4 = 0\). What does that say about the cake?
+	</p>
+	{#snippet hint()}
+		<p>For (b), ask the fourth of the four questions, and look at Figure 0.7.4.</p>
+	{/snippet}
+	{#snippet solution()}
+		<p>
+			(a) \(1+\binom72+\binom74 = 1+21+35 = 57\) and \(1+\binom82+\binom84 = 1+28+70 = 99\). (b) No. The theorem only speaks about cakes on which no three cuts meet in one point, and with eight candles at equal distances many of them do. A promise is not broken when its
+			condition is not met. (c) There are no four candles to choose, so there is no crossing: with three candles the cuts meet only at the rim, and each of them adds just one piece.
 		</p>
 	{/snippet}
 </Exercise>
@@ -1095,7 +1307,7 @@
 		<p>
 			The values are \(41, 43, 47, 53, 61\), all prime. At \(n = 41\) every term is a multiple of \(41\):
 			\(41^2 + 41 + 41 = 41\cdot43\). (And \(n = 40\) already fails: \(40^2 + 40 + 41 = 40\cdot41 + 41 = 41^2\).) Forty successes
-			in a row proved nothing; only the reason behind a pattern, a proof, makes it certain.
+			in a row proved nothing, no more than five cakes did; only the reason behind a pattern, a proof, makes it certain.
 		</p>
 	{/snippet}
 </Exercise>
@@ -1104,10 +1316,16 @@
 
 <Recap>
 	<ul>
+		<li>A formula is a sentence that somebody has shortened. Put the words back and say them aloud. A page leaves things out on purpose, so read it back and forth, with a pencil.</li>
 		<li>
-			Mathematical text is built from labelled blocks: definitions (membership tests, where “if” means “if and only if”), theorems,
-			lemmas, corollaries, proofs, examples and non-examples. A conjecture is a statement nobody has proved or disproved yet, and no
-			amount of evidence settles it.
+			A definition gives a name (look for an example; its “if” means “if and only if”). A theorem makes a promise (what is needed, and what do I get?). A proof gives the reason.
+		</li>
+		<li>
+			Four questions for every page: Who is on the stage? What happens when \(n\) is small? What is the reason? What goes wrong without the “if”?
+		</li>
+		<li>
+			A conjecture is a statement nobody has proved or disproved yet, and no
+			amount of evidence settles it: \(1, 2, 4, 8, 16, 31\).
 		</li>
 		<li>
 			\(\wedge\), \(\vee\), \(\neg\) are and, (inclusive) or, not. An implication \(P\Rightarrow Q\) is a promise, broken only when
@@ -1126,7 +1344,7 @@
 			Sameness comes in levels: \(=\), \(\cong\), \(\simeq\), plus \(:=\) (naming) and \(\sim\) (a chosen equivalence). Subscripts
 			push forward; superscripts pull back.
 		</li>
-		<li>Read actively: examples first, pencil in hand, statement before proof. And fight it.</li>
+		<li>\(H_n(X) = \ker\partial_n/\im\partial_{n+1}\) reads: \(H\) \(n\) of \(X\) is the kernel of boundary \(n\), modulo the image of boundary \(n\) plus one.</li>
 	</ul>
 </Recap>
 

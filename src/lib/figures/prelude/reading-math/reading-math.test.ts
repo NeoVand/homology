@@ -7,6 +7,8 @@ import { withParts } from '$lib/katex/ink';
 import { machines as machinesNow, rules as rulesNow } from './negations';
 import { categories, greek as greekNow, symbols as symbolsNow } from './symbols';
 import { pairs as pairsNow } from './sameness';
+import { rooms as roomsNow } from './house';
+import { chapterById } from '$lib/content/toc';
 
 const render = (s: string) => katex.renderToString(s, { ...katexOptions, throwOnError: true });
 
@@ -40,6 +42,25 @@ describe.each(langs)('formula decoder data (%s)', (lang) => {
 			for (const x of f.tokens) for (const m of inlineMath(x.mean)) expect(() => render(m)).not.toThrow();
 			for (const m of inlineMath(f.gloss)) expect(() => render(m)).not.toThrow();
 		}
+	});
+});
+
+describe.each(langs)('the house of nine windows (%s)', (lang) => {
+	const rooms = inLang(lang, roomsNow);
+	it('spells out the definition of homology', () => {
+		expect(rooms.map((r) => r.tex).join('').replace(/\\\\/g, '\\')).toBe('Hn(X)=\\ker\\partial_n/\\im\\partial_{n+1}');
+		if (lang === 'en') expect(rooms.map((r) => r.say).join(' ')).toBe('H n of X is the kernel of boundary n, modulo the image of boundary n plus one.');
+	});
+	it('every window has a name, a kind, a year and a sign that renders', () => {
+		for (const r of rooms) {
+			expect(r.say && r.kind && r.who && r.mean).toBeTruthy();
+			expect(Number(r.year)).toBeGreaterThan(1500);
+			expect(() => render(r.tex)).not.toThrow();
+			for (const m of inlineMath(r.mean)) expect(() => render(m)).not.toThrow();
+			if (r.where) expect(chapterById.has(r.where), r.where).toBe(true);
+		}
+		// all the places together fill the row
+		expect(rooms.reduce((s, r) => s + r.w, 0)).toBeLessThanOrEqual(744);
 	});
 });
 
@@ -116,6 +137,7 @@ describe('the two editions', () => {
 	const both = (get: () => unknown) => langs.map((l) => strings(inLang(l, get)));
 	it.each([
 		['formulas', formulasNow],
+		['house', roomsNow],
 		['negations', () => [machinesNow(), rulesNow()]],
 		['symbols', () => [symbolsNow(), greekNow(), categories()]],
 		['sameness', pairsNow]

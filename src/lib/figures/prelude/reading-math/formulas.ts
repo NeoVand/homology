@@ -1,4 +1,4 @@
-// Data for the formula decoder: each formula is a TeX template whose @i
+// Data for the formula decoder (the definition of homology is not among them: it has a figure of its own, house.ts). Each formula is a TeX template whose @i
 // placeholders are filled with token i (see FormulaPicker), plus a spoken reading and a meaning for every token.
 
 import { t } from '$lib/i18n';
@@ -24,65 +24,6 @@ export interface Formula {
 }
 
 export const formulas = (): Formula[] => [
-	{
-		id: 'destination',
-		label: t('The destination', 'مقصد'),
-		template: '@0_{@1}@2 @3 @4@5 @6 @7@8',
-		tokens: [
-			{
-				tex: 'H',
-				say: t('H', 'اچ'),
-				mean: t('**Homology**: it takes a shape and gives back an algebraic object, a group, that keeps a record of the holes.', '**همولوژی** (Homology): شکل را می‌گیرد و یک چیزِ جبری، یک گروه، پس می‌دهد که حسابِ حفره‌های آن شکل را نگه داشته است.'),
-				where: 'homology/homology-groups'
-			},
-			{
-				tex: 'n',
-				say: t('sub n', 'اِنِ'),
-				mean: t('A subscript naming the **dimension** we ask about: \\(n=0\\) counts pieces, \\(n=1\\) counts loops around holes, \\(n=2\\) counts hollow cavities.', 'اندیس پایین می‌گوید داریم دربارهٔ کدام **بُعد** سؤال می‌کنیم: با \\(n=0\\) تکه‌ها را می‌شماریم، با \\(n=1\\) حلقه‌هایی را که دورِ حفره‌ها می‌گردند، و با \\(n=2\\) محفظه‌های توخالی را.')
-			},
-			{
-				tex: '(X)',
-				say: t('of X', 'ایکس'),
-				mean: t('The **space** being studied: a circle, a sphere, a doughnut, a cloud of data points. The parentheses say “applied to \\(X\\)”. Together, \\(H_n(X)\\) is usually read “the \\(n\\)-th homology of \\(X\\)”.', '**فضایی** که به آن نگاه می‌کنیم: یک دایره، یک کره، یک دونات، یا ابری از نقطه‌های داده. پرانتز یعنی داریم دربارهٔ \\(X\\) حرف می‌زنیم. به کلِ \\(H_n(X)\\) معمولاً می‌گویند «همولوژیِ اِن‌اُمِ ایکس».')
-			},
-			{
-				tex: '=',
-				say: t('is', 'می‌شود'),
-				mean: t('Here “is defined to be”: this equation is the **definition** of homology. (Some authors would write \\(:=\\).)', 'اینجا یعنی «طبق تعریف برابر است با»: این تساوی **تعریفِ** همولوژی است. (بعضی‌ها \\(:=\\) می‌نویسند.)')
-			},
-			{
-				tex: '\\ker',
-				say: t('the kernel of', 'هستهٔ'),
-				mean: t('The **kernel** of a map: everything the map crushes to zero. Here: the loops (and the “cycles” of higher dimensions), which are the things that have no boundary.', '**هستهٔ** (kernel) یک نگاشت: همهٔ چیزهایی که نگاشت صفرشان می‌کند. اینجا: حلقه‌ها (و «دور»های بُعدهای بالاتر)، یعنی چیزهایی که مرز ندارند.'),
-				where: 'foundations/groups'
-			},
-			{
-				tex: '\\partial_n',
-				say: t('boundary n', 'مرزِ اِن'),
-				mean: t('The **boundary map** in dimension \\(n\\) (\\(\\partial\\) is a curly d, read “boundary” or “partial”). It sends each \\(n\\)-dimensional piece to its edge.', '**نگاشت مرزی** در بُعد \\(n\\)، که هر تکهٔ \\(n\\)-بعدی را به لبه‌اش می‌فرستد. (\\(\\partial\\) یک d است که خم شده؛ اینجا «مرز» می‌خوانیمش و در مشتق‌ها «رُند».)'),
-				where: 'homology/chains'
-			},
-			{
-				tex: '/',
-				say: t('modulo', 'به پیمانهٔ'),
-				mean: t('A **quotient**: declare certain things to be the same (the idea of §1.2). Two cycles count as the same hole if they differ by a boundary.', 'یک **خارج‌قسمت**: چیزهایی را یکی می‌گیریم (فکرِ §۱.۲). اگر فرقِ دو دور یک مرز باشد، هر دو را یک حفره حساب می‌کنیم.'),
-				where: 'foundations/equivalence'
-			},
-			{
-				tex: '\\im',
-				say: t('the image of', 'نگارهٔ'),
-				mean: t('The **image** of a map: everything it actually reaches. Here: the cycles that are the rim of a piece of the shape itself, one dimension up, and so go round no hole.', '**نگارهٔ** (image) یک نگاشت: همهٔ چیزهایی که نگاشت واقعاً به آن‌ها می‌رسد. اینجا: دورهایی که لبهٔ یک تکه از خودِ شکل‌اند، تکه‌ای که یک بُعد بیشتر دارد، و برای همین دورِ هیچ حفره‌ای نمی‌گردند.'),
-				where: 'foundations/groups'
-			},
-			{
-				tex: '\\partial_{n+1}',
-				say: t('boundary n plus one', 'مرزِ اِن به‌علاوهٔ یک'),
-				mean: t('The boundary map one dimension higher: it takes \\((n+1)\\)-dimensional pieces to their \\(n\\)-dimensional edges.', 'همان نگاشت مرزی، یک بُعد بالاتر: تکه‌های \\((n+1)\\)-بعدی را به لبه‌های \\(n\\)-بعدی‌شان می‌فرستد.'),
-				where: 'homology/chains'
-			}
-		],
-		gloss: t('The \\(n\\)-dimensional holes of \\(X\\) are the \\(n\\)-dimensional cycles (things with no boundary), where two cycles count as the same when they differ by a boundary.', 'حفره‌های \\(n\\)-بعدیِ \\(X\\) همان دورهای \\(n\\)-بعدی‌اند (چیزهایی که مرز ندارند)، با این قرار که دو دور را یکی بگیریم اگر فرقشان یک مرز باشد.')
-	},
 	{
 		id: 'function',
 		label: t('A function', 'یک تابع'),

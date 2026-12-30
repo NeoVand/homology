@@ -105,9 +105,9 @@ const source: Part[] = [
 				title: 'How to Read Mathematics',
 				subtitle: 'Symbols, definitions, theorems and proofs',
 				blurb:
-					'A gentle guide to mathematical notation and logic: sets of symbols, Greek letters, quantifiers, “if and only if”, and how definitions, theorems and proofs fit together.',
-				prereqs: ['prelude/remainders', 'prelude/distance'],
-				minutes: 50
+					'Why does one page of mathematics take an hour? A formula is a shortened sentence, a page leaves things out on purpose, and small words make large promises. Then one page read together, with a cake, and the line that the whole book is heading for.',
+				prereqs: ['prelude/remainders', 'prelude/circle'],
+				minutes: 60
 			}
 		]
 	},

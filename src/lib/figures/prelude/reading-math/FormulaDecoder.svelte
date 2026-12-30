@@ -14,7 +14,7 @@
 	import { formulas } from './formulas';
 	import { untrack } from 'svelte';
 
-	let { preset = 'destination', choices = true }: { preset?: string; choices?: boolean } = $props();
+	let { preset = 'set', choices = true }: { preset?: string; choices?: boolean } = $props();
 
 	// start from the preset (read once, also during server rendering)
 	let fid = $state(untrack(() => preset));

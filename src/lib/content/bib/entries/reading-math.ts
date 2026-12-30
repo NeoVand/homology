@@ -22,5 +22,164 @@ export const works: Work[] = [
 		url: 'https://leanprover-community.github.io/blog/posts/riemann-hypothesis/',
 		free: true,
 		kind: 'web'
+	},
+	{
+		key: 'recorde1557',
+		authors: ['Robert Recorde'],
+		year: 1557,
+		title: 'The Whetstone of Witte',
+		venue: 'John Kyngstone, London',
+		url: 'https://archive.org/details/TheWhetstoneOfWitte',
+		free: true,
+		kind: 'book'
+	},
+	{
+		key: 'descartes1637',
+		authors: ['René Descartes'],
+		year: 1637,
+		title: 'La Géométrie',
+		venue: 'appendix to the Discours de la méthode, Jan Maire, Leiden',
+		url: 'https://www.gutenberg.org/ebooks/26400',
+		free: true,
+		kind: 'book'
+	},
+	{
+		key: 'cajori1928',
+		authors: ['Florian Cajori'],
+		year: 1928,
+		title: 'A History of Mathematical Notations, volume I',
+		venue: 'Open Court, Chicago',
+		url: 'https://archive.org/details/historyofmathema031756mbp',
+		free: true,
+		kind: 'book'
+	},
+	{
+		key: 'miller-earliest',
+		authors: ['Jeff Miller'],
+		year: 2026,
+		title: 'Earliest Uses of Various Mathematical Symbols, and Earliest Known Uses of Some of the Words of Mathematics',
+		venue: 'MacTutor History of Mathematics Archive, University of St Andrews (accessed December 2026)',
+		url: 'https://mathshistory.st-andrews.ac.uk/Miller/mathsym/',
+		free: true,
+		kind: 'web'
+	},
+	{
+		key: 'oconnor-robertson-recorde',
+		authors: ['John J. O’Connor', 'Edmund F. Robertson'],
+		label: 'O’Connor & Robertson',
+		year: 2002,
+		title: 'Robert Recorde',
+		venue: 'MacTutor History of Mathematics Archive, University of St Andrews',
+		url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Recorde/',
+		free: true,
+		kind: 'web'
+	},
+	{
+		key: 'hobbes1656',
+		authors: ['Thomas Hobbes'],
+		year: 1656,
+		title: 'Six Lessons to the Professors of the Mathematics',
+		venue: 'in The English Works of Thomas Hobbes, volume VII, edited by William Molesworth (Longman, 1845)',
+		url: 'https://www.gutenberg.org/ebooks/78674',
+		free: true,
+		kind: 'book'
+	},
+	{
+		key: 'cajori1890',
+		authors: ['Florian Cajori'],
+		year: 1890,
+		title: 'The Teaching and History of Mathematics in the United States',
+		venue: 'Bureau of Education, Washington',
+		url: 'https://archive.org/details/teachinghistoryo00cajorich',
+		free: true,
+		kind: 'book'
+	},
+	{
+		key: 'oconnor-robertson-bowditch',
+		authors: ['John J. O’Connor', 'Edmund F. Robertson'],
+		label: 'O’Connor & Robertson',
+		year: 2000,
+		title: 'Nathaniel Bowditch',
+		venue: 'MacTutor History of Mathematics Archive, University of St Andrews',
+		url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Bowditch/',
+		free: true,
+		kind: 'web'
+	},
+	{
+		key: 'whitehead-russell1912',
+		authors: ['Alfred North Whitehead', 'Bertrand Russell'],
+		year: 1912,
+		title: 'Principia Mathematica, volume II',
+		venue: 'Cambridge University Press',
+		kind: 'book'
+	},
+	{
+		key: 'inglis-alcock2012',
+		authors: ['Matthew Inglis', 'Lara Alcock'],
+		year: 2012,
+		title: 'Expert and novice approaches to reading mathematical proofs',
+		venue: 'Journal for Research in Mathematics Education 43(4), 358–390',
+		doi: '10.5951/jresematheduc.43.4.0358',
+		kind: 'paper'
+	},
+	{
+		key: 'lichtenberg1972',
+		authors: ['Betty Plunkett Lichtenberg'],
+		year: 1972,
+		title: 'Zero is an even number',
+		venue: 'The Arithmetic Teacher 19(7), 535–538',
+		doi: '10.5951/AT.19.7.0535',
+		kind: 'paper'
+	},
+	{
+		key: 'goldbach1742',
+		authors: ['Christian Goldbach', 'Leonhard Euler'],
+		year: 1742,
+		title: 'Letters of 7 and 30 June 1742',
+		venue: 'nos. XLIII and XLIV in P.-H. Fuss (ed.), Correspondance mathématique et physique de quelques célèbres géomètres du XVIIIème siècle, volume I (St Petersburg, 1843)',
+		url: 'http://eulerarchive.maa.org/correspondence/letters/OO0765.pdf',
+		free: true,
+		kind: 'letter'
+	},
+	{
+		key: 'pontrjagin1931',
+		authors: ['Lev Pontryagin'],
+		year: 1931,
+		title: 'Über den algebraischen Inhalt topologischer Dualitätssätze',
+		venue: 'Mathematische Annalen 105, 165–205',
+		doi: '10.1007/BF01455814',
+		kind: 'paper'
+	},
+	{
+		key: 'fermat1670',
+		authors: ['Diophantus of Alexandria', 'Pierre de Fermat'],
+		label: 'Diophantus, with Fermat’s notes',
+		year: 1670,
+		title: 'Arithmeticorum libri sex, et de numeris multangulis liber unus, cum observationibus D. P. de Fermat',
+		venue: 'edited by Samuel de Fermat, Toulouse',
+		url: 'https://archive.org/details/bub_gb_yx9VIgeaCEYC',
+		free: true,
+		kind: 'book'
+	},
+	{
+		key: 'horizon1996',
+		authors: ['Simon Singh', 'John Lynch'],
+		year: 1996,
+		title: 'Fermat’s Last Theorem',
+		venue: 'a film in the BBC series Horizon; shown in the United States as The Proof (Nova, 1997), whose transcript is online',
+		url: 'https://www.pbs.org/wgbh/nova/transcripts/2414proof.html',
+		free: true,
+		kind: 'video'
+	},
+	{
+		key: 'oconnor-robertson-wiles',
+		authors: ['John J. O’Connor', 'Edmund F. Robertson'],
+		label: 'O’Connor & Robertson',
+		year: 2023,
+		title: 'Andrew John Wiles',
+		venue: 'MacTutor History of Mathematics Archive, University of St Andrews',
+		url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Wiles/',
+		free: true,
+		kind: 'web'
 	}
 ];
