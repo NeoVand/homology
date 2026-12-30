@@ -54,7 +54,7 @@ export const shots: Record<string, Shot> = {
 		}
 	},
 	push: {
-		a: w('and now you can see') - 0.4, b: words('jump')('is there nothing') - 0.35,
+		a: w('and now you can see') - 0.4, b: words('more')('and how large can it get') - 0.35,
 		make(s) {
 			const le = w('a length can get') - 0.1, an2 = w('and an angle can get') - 0.1, wn = w('but a whole number') - 0.1, tk = w('so take the path') - 0.1, ps = w('and push it') - 0.1, lc = w('the length changes all') - 0.1, nt = w("the number of turns doesn't") - 0.1, ca = w("it's called the winding") + 0.2, P = pond({ bench: false, tree: false }), D = new Dial(s, 0.95), th = line(s, () => {}, 'gold', { width: 2.5, halo: 15, waves: 3, order: 45, depth: false }, 900), dot = pebble(V(), 'ivory' as any, 0.10, 4); s.add(P.g, dot); over(dot, 46); const X = 1330;
 			const m = (t: number) => seg(t, ps - 0.3, ps + 2.5), f = (t: number) => (u: number) => loop(u, t, m(t), 2.55 + 0.22 * win(t, le + 0.2, an2 - 0.2, 0.7)), a0 = 0.55, U0 = (t: number) => 0.1 + (t - s.a) * 0.105, dir = (t: number) => { const [x, y] = f(t)(U0(t) % 1); return Math.atan2(y, x); };

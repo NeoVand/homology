@@ -26,7 +26,7 @@ export const shots: Record<string, Shot> = {
 		}
 	},
 	half: {
-		a: w('for that we do need the ruler') - 0.4, b: words('time')('now back to the one') - 0.35,
+		a: w('for that we do need the ruler') - 0.4, b: words('sine')('but why is it called') - 0.35,
 		async make(s) {
 			const wx = w('the way across') - 0.1, wu = w('the way up') - 0.1, wb = w('and the line back') - 0.1, ri = w('with a right angle') - 0.1, lo = w('and its long side') - 0.1, ev = w('because everybody') - 0.1, sq = w('so the two squares') - 0.1, eq = w('if both are equal') - 0.1, hf = w('each of them is a half') - 0.1, rt = w('is the root of a half') - 0.1, bi = w('a bit more than zero') - 0.1, fo = w('so cosine squared') - 0.1, py = w("it's just the theorem") - 0.1, wk = w('taking a walk') - 0.4;
 			const H = sheet(s), K = new Round(H.g, H.P(CX, CY), R), ang = new Wire([V(), V(), V()], [[0, 1], [1, 2]], { width: 1.5, halo: 8, tint: 'ivory', order: 56, depth: false }); H.g.add(ang.mesh);

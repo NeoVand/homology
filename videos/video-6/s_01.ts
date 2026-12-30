@@ -17,7 +17,7 @@ export const shots: Record<string, Shot> = {
 				const [rest, go] = arrive(t, arr, SP), a = -rest / W, turn = seg(t, arr + 0.1, arr + 1.2), p = on(a), dir = lerp(a + Math.PI / 2, 0, turn), way = 40 - rest;
 				/* the camera: over the water, low; towards the bench; and up, until the whole pond lies there like a drawing */
 				const K = [0, arr - 2.2, arr + 1.6, la - 0.4, la + 2.6, s.b], kf = (z: number[]) => key(t, K.map((x, i) => [x, z[i]] as [number, number])); const up = seg(t, la - 0.4, la + 2.6), off: [number, number] = [lerp(0, 122, up), lerp(0, 6, up)];
-				s.orbit(kf([-93, -84, -44, -38, 0, 3]), kf([4.2, 5.6, 11.5, 12.5, 33, 32]), kf([10.4, 9.6, 5.3, 5.0, 15.9, 15.5]), [kf([0.4, 1.6, 3.72, 3.72, 0, 0]), kf([0.72, 0.72, 0.48, 0.46, 0.1, 0.1]), kf([0.0, 0.1, 0.02, 0, 0.12, 0.12])], off);
+				s.orbit(kf([-93, -78, -30, -21, 0, 3]), kf([4.2, 5.2, 7.5, 8.0, 33, 32]), kf([10.4, 8.4, 2.95, 2.65, 15.9, 15.5]), [kf([0.4, 1.9, 3.82, 3.84, 0, 0]), kf([0.72, 0.66, 0.475, 0.475, 0.1, 0.1]), kf([0.0, 0.1, 0.02, 0, 0.12, 0.12])], off); s.cam.near = 0.08; s.cam.updateProjectionMatrix();
 				const m = up; P.at(t, { k: seg(t, 0.05, 1.3) * (1 - seg(t, s.b - 0.75, s.b - 0.05)), who: { p: [p.x, -p.z], dir, ph: way / 0.66, go, up: 0.12 * turn }, sit: lerp(-0.55, 0.05, seg(t, arr - 1.8, arr)) * (1 - up), moon: [lerp(LOW[0], MOON[0], m), lerp(LOW[1], MOON[1], m), lerp(LOW[2], MOON[2], m)], dim: 0.35 * up }); void no;
 				/* once around: the light leaves the bench, and the line of the ruler follows it, longer and shorter, until it is nothing again */
 				const L = lap(t), G = gone(t), end = 1 - seg(t, s.b - 0.75, s.b - 0.2), A = TAU * L; tr.forEach((l, i) => { const e = each(t, i), k = (1 - G) * end; l.mesh.visible = e > 0.003 && k > 0.003; l.at(t, e, k); }); nl.el.textContent = (G > 0.45 ? 0 : cnt(t)) === 1 ? 'round' : 'rounds';
@@ -27,9 +27,9 @@ export const shots: Record<string, Shot> = {
 		}
 	},
 	bag: {
-		a: w('so a ruler knows') - 0.4, b: w("so let's take it step by step") - 0.35,
+		a: w('so a ruler knows') - 0.4, b: w('and it opens the door') - 0.35,
 		make(s) {
-			const la = w('the last piece in our bag') - 0.2, ci = w('a circle an angle') - 0.1, an = w('an angle a sine') - 0.1, si = w('a sine and a cosine') - 0.1, co = w('and a cosine') - 0.05, nu = w("there's a number that behaves") - 0.2, to = w('topology begins') - 0.3, B = new Bag(s), I = packed(B, s, { ins: [0, 1, 2, 3].map(() => s.a - 1.2), out: s.b - 0.75, size: 0.86 }), R = ruler(), v = V(), H = sheet(s); B.g.add(R);
+			const la = w('we need something that looks') - 0.2, ci = w('a circle an angle') - 0.1, an = w('an angle a sine') - 0.1, si = w('a sine and a cosine') - 0.1, co = w('and a cosine') - 0.05, nu = w("there's a number that behaves") - 0.2, to = w('topology begins') - 0.3, B = new Bag(s), I = packed(B, s, { ins: [0, 1, 2, 3].map(() => s.a - 1.2), out: s.b - 0.75, size: 0.86 }), R = ruler(), v = V(), H = sheet(s); B.g.add(R);
 			const Q = [[1215, 455], [1400, 440]], ring = line(H.g, () => {}, 'gold', { width: 2.6, halo: 18, waves: 2, depth: false, order: 12 }, 260), rad = line(H.g, () => {}, 'ivory' as any, { width: 1.8, halo: 12, depth: false, order: 11 }, 8), arc = line(H.g, () => {}, 'rose', { width: 2.2, halo: 14, depth: false, order: 11.5 }, 80), sn = line(H.g, () => {}, 'teal', { width: 2.0, halo: 14, depth: false, order: 11, cut: 0 }, 200), cs = line(H.g, () => {}, 'violet', { width: 2.0, halo: 14, depth: false, order: 10.9, cut: 0 }, 200), dot = pebble(V(), 'ivory' as any, 0.075, 13); H.g.add(dot); const one = s.tex('1', { x: 0, y: 0, s: 120, c: 'var(--gold)', in: [nu + 1.0, 0.8] });
 			s.on((t) => {
 				const k = seg(t, s.a, s.a + 0.9), end = 1 - seg(t, s.b - 0.75, s.b - 0.05), ma = seg(t, la + 0.2, ci + 0.1), off: [number, number] = [lerp(0, -370, ma), lerp(60, 96, ma)]; s.orbit(lerp(-14, 6, seg(t, s.a - 1, s.b + 1)), 35, lerp(12.0, 13.6, ma), [0, 0.95, -0.5], off); H.at(off); const pl = seg(t, la, la + 1.2); B.at(t, k * end, 1, 0, pl * (0.75 + 0.25 * Math.sin(2.2 * t))); B.g.updateMatrixWorld(true);

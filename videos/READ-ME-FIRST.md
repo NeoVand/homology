@@ -125,3 +125,16 @@ as here stand there, with every piece of feedback. A change here goes there too.
 - Say the words homology and cohomology: that is where we are going, and it keeps people with us.
 - The toothbrush joke is over.
 - Show the plan first.
+
+## The user's feedback on the people of 6 (30 December 2026), and what came of it
+
+- The first new heads were rejected: the hat hovered above the hair, the face of the woman with the lantern looked like a stiff doll,
+  the braid was a separate part in another colour. "If they look scary or weird, I can't put that in the video." "Be pedantic … compare."
+- **How a face is made from now on** (`videos/video-6/people/`): first a drawing the user likes; then a turnaround sheet by the image model
+  (front, 45°, profile of the same person in one picture, `turn.py`); then every direction at full size, the views from behind drawn after
+  the profile (`views.py`); then `head5.py` reads the shape from the outlines and pulls every drawing onto the shape. Eyes, nose and mouth come
+  from one single drawing. The film's light falls on a soft form, or noses throw hard shadows.
+- **Before anything with a person is shown:** put the model next to the drawing, from the same angle, and look at every place where two things
+  meet: hat on hair, scarf at the neck, sleeve and hand, hand and what it holds, braid and hair, sole and ground.
+- Hats sit on the hair with the hairline under the brim. A hand closes around the handle. Hair that belongs together has one colour.
+

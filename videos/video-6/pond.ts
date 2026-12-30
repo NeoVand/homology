@@ -90,5 +90,5 @@ function reed(R: Rig, ro: number, sd: number) {
 	const hd = lath(R); for (let i = 0; i < 4; i++) { const a = TAU * rnd(i, sd + 100), l = 0.10 + 0.20 * rnd(i, sd + 101), h = 1.05 + 0.40 * rnd(i, sd + 102), x = 0.10 * (rnd(i, sd + 103) - 0.5), P: V3[] = [[x, 0, 0], [x + 0.35 * l * Math.cos(a), h * 0.55, 0.35 * l * Math.sin(a)], [x + l * Math.cos(a), h, l * Math.sin(a)]]; put(g, limb(P, [0.0065, 0.005, 0.0035], { n: 22, m: 8 }), hd.st, ro); put(g, limb([[x + 0.72 * l * Math.cos(a), h * 0.83, 0.72 * l * Math.sin(a)], [x + 0.86 * l * Math.cos(a), h * 0.92, 0.86 * l * Math.sin(a)], [x + l * Math.cos(a), h, l * Math.sin(a)]], [0.012, 0.021, 0.007], { n: 16, m: 12 }), hd.top, ro); }
 	return g;
 }
-const lath = (R: Rig) => ({ st: stuff(R, `c=tone(lit(vec3(.12,.11,.06),n,24.,.4,vec3(1.),1.,.4));`), top: stuff(R, `n=bump(n,vn(vec2(vU.x*60.,vU.y*22.)),.012); c=tone(lit(vec3(.26,.17,.085),n,14.,.25,vec3(1.),1.,.4));`) });
+const lath = (R: Rig) => ({ st: stuff(R, `c=tone(lit(vec3(.12,.11,.06),n,24.,.4,vec3(1.),1.,.4));`), top: stuff(R, `n=bump(n,vn(vec2(vU.x*34.,vU.y*14.)),.0022); c=tone(lit(vec3(.26,.17,.085),n,14.,.25,vec3(1.),1.,.4));`) });
 void timber; void iron; void metal; void box; void halo; void Net; void sm;
