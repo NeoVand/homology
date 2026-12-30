@@ -29,7 +29,7 @@ float swell(vec2 p){ float s=0.; s+=.030*sin(dot(p,vec2(.92,.38))*1.15+uS*1.05);
 float sea(vec2 p){ return swell(p)+rings(p); }
 `;
 export const VERT = /* glsl */ `
-uniform float uMir; attribute vec4 aB; varying vec3 vW,vN,vO; varying vec2 vU; varying vec4 vB;
+invariant gl_Position; uniform float uMir; attribute vec4 aB; varying vec3 vW,vN,vO; varying vec2 vU; varying vec4 vB;
 void main(){ vU=uv; vB=aB; vO=position; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vN=normalize(mat3(modelMatrix)*normal); w.y*=uMir; gl_Position=projectionMatrix*viewMatrix*w; }`;
 export const LIT = /* glsl */ `
 uniform vec4 uL[3]; uniform vec3 uC[3],uMoon,uMoonC,uAmb; uniform float uK,uMir,uSea,uFilm; varying vec3 vW,vN,vO; varying vec2 vU; varying vec4 vB;
@@ -56,10 +56,12 @@ export function veil(R: Rig, g: THREE.Object3D) {
 export type Mat = { R: Rig; m: THREE.ShaderMaterial; pre: THREE.ShaderMaterial; u: Record<string, { value: any }> };
 const V0 = new THREE.Vector4();
 /** a surface: `body` sets `vec3 c` (the colour) from vU, vW, vO, vB and the normal n; drawn twice, first only into the depth, so that a fade never shows the inside */
+/** where something can be under water; everywhere else nothing is ever cut off, and only what is in front gets its light worked out (a shader with `discard` works out everything behind it, too) */
+const SEAS = new WeakSet<object>();
 export function stuff(R: Rig, body: string, own: Record<string, { value: any }> = {}, side: THREE.Side = THREE.DoubleSide): Mat {
 	const u = { ...R, uK: R.uA, ...own }, decl = Object.entries(own).map(([k, { value: v }]) => `uniform ${v?.isTexture || v === null ? 'sampler2D' : typeof v === 'number' ? 'float' : v.isVector2 ? 'vec2' : v.isVector3 || v.isColor ? 'vec3' : v.isVector4 ? 'vec4' : Array.isArray(v) ? (v[0].isVector4 ? 'vec4' : v[0].isVector3 ? 'vec3' : 'vec2') : 'float'} ${k}${Array.isArray(v) ? `[${v.length}]` : ''};`).join('\n');
-	const p = { uniforms: u, side, transparent: true, vertexShader: VERT, fragmentShader: LIB + SEA + LIT + WOOD + PAPER + decl + `\nvoid main(){ if(uSea>.5&&vW.y<sea(vW.xz)-.03) discard; vec3 n=normalize(vN); bool front=gl_FrontFacing; if(dot(n,eye())<0.) n=-n; float al=1.; vec3 c=vec3(0.);\n${body}\n gl_FragColor=vec4(c,al*uK); }` };
-	return { R, u, m: new THREE.ShaderMaterial(p), pre: Object.assign(new THREE.ShaderMaterial({ ...p, colorWrite: false })) };
+	const p = { uniforms: u, side, transparent: true, vertexShader: VERT, fragmentShader: LIB + SEA + LIT + WOOD + PAPER + decl + `\nvoid main(){ ${SEAS.has(R) ? 'if(uSea>.5&&vW.y<sea(vW.xz)-.03) discard; ' : ''}vec3 n=normalize(vN); bool front=gl_FrontFacing; if(dot(n,eye())<0.) n=-n; float al=1.; vec3 c=vec3(0.);\n${body}\n gl_FragColor=vec4(c,al*uK); }` };
+	return { R, u, m: new THREE.ShaderMaterial(p), pre: new THREE.ShaderMaterial({ ...p, ...(body.includes('discard') ? {} : { /* only the depth: no need to work out a colour */ fragmentShader: LIB + SEA + `void main(){ ${SEAS.has(R) ? 'if(uSea>.5&&vW.y<sea(vW.xz)-.03) discard; ' : ''}gl_FragColor=vec4(0.); }` }), colorWrite: false }) };
 }
 /** the thing itself: depth first, then the light */
 export function put(g: THREE.Object3D, geo: THREE.BufferGeometry, m: Mat, order: number, solid = true) {
@@ -378,7 +380,7 @@ const MOON = { x: 15.2, y: 9.6, r: 1.25, z: -70 };
 const NIGHT = /* glsl */ `vec3 nightAt(float e){ return mix(vec3(.085,.118,.215),vec3(.030,.044,.098),smoothstep(0.,.55,e)); }`;
 export interface RiverAt { k?: number; /** the boat's place on the water */ x?: number; z?: number; /** its heading in degrees (−24: the bow comes a little towards us) */ turn?: number; wind?: number; lantern?: number; /** how fast it sails (wake), 0…1 */ speed?: number; /** seconds since it began to sink; it is gone after about 9, the water calm again after about 15; below 0: it floats */ sunk?: number; /** the direction the camera looks from, so that sky and city stand behind the boat (degrees, as in orbit) */ az?: number; boat?: boolean; /** where the moon stands behind the town, in its own plane: x −30…30, y about 9.6; below 0 it has set */ moon?: P2; /** 0…1 a first light over the roofs */ dawn?: number }
 export function river(o: { order?: number } = {}) {
-	const R = rig(), g = new THREE.Group(), ro = o.order ?? 0, back = new THREE.Group(), mir = new THREE.Group(); R.uFilm.value = 0.25; g.add(mir); mir.add(back);
+	const R = rig(), sea = SEAS.add(R), g = new THREE.Group(), ro = o.order ?? 0, back = new THREE.Group(), mir = new THREE.Group(); R.uFilm.value = 0.25; g.add(mir); mir.add(back);
 	const uMo = { value: new THREE.Vector2(MOON.x, MOON.y) }, uDawn = { value: 0 }, /** its glow over the sky: gone before the moon is as deep under the edge as it ever gets */ uMl = { value: 1 };
 	// the sky: mist over the town, stars, the moon behind thin clouds
 	const sky = new THREE.Mesh(new THREE.PlaneGeometry(240, 70), new THREE.ShaderMaterial({ uniforms: { uK: R.uA, uMir: R.uMir, uS: R.uS, uMo, uMl, uDawn }, transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, vertexShader: `uniform float uMir; varying vec2 vP; void main(){ vP=position.xy; vec4 w=modelMatrix*vec4(position,1.); w.y*=uMir; gl_Position=projectionMatrix*viewMatrix*w; }`, fragmentShader: LIB + /* glsl */ `uniform float uK,uS,uDawn,uMl; uniform vec2 uMo; varying vec2 vP;

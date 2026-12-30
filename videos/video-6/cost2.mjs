@@ -1,0 +1,9 @@
+// node ep06/cost2.mjs scene@t : what every mesh of a picture costs (it is hidden, and the time that this saves is measured)
+import { launch } from '../../film2/eng.mjs'; import { lens, eye } from '../cam4k.mjs';
+const b = await launch(); const [n, t] = process.argv[2].split('@'), c = await lens(b, 1), p = await c.newPage(); await p.goto('http://localhost:5300/v6?s=' + n); await p.waitForFunction(() => window.at && window.ready !== false, null, { timeout: 60000 }); const e = await eye(c, p, 1);
+await p.evaluate((t) => window.at({ t }), +t); await e.shot(50);
+const L = await p.evaluate(() => { const o = []; window.MM = []; window.stage.scene.traverseVisible((m) => { if (m.isMesh || m.isPoints || m.isLineSegments) { window.MM.push(m); const g = m.geometry; o.push([Math.round((g.index ? g.index.count : g.attributes.position.count) / 3 * (m.count ?? 1)), (m.material.fragmentShader ?? '').length, m.layers.mask]); } }); return o; }); console.log(L.length, 'meshes', L.reduce((a, x) => a + x[0], 0), 'triangles');
+const time = async (k = 3) => { let S = 0; for (let i = 0; i < k; i++) { await p.evaluate((t) => window.at({ t }), +t + (i + 1) / 60); const T = Date.now(); await e.shot(90); S += Date.now() - T; } return S / k; };
+const all = await time(4); console.log('all', all | 0); const G = {}; L.forEach((x, i) => (G[Math.floor(i / Math.ceil(L.length / 14))] ??= []).push(i));
+for (const k in G) { await p.evaluate((I) => I.forEach((i) => { window.MM[i].om = window.MM[i].layers.mask; window.MM[i].layers.mask = 0; }), G[k]); const x = await time(2); await p.evaluate((I) => I.forEach((i) => { window.MM[i].layers.mask = window.MM[i].om; }), G[k]); console.log(G[k][0] + '–' + G[k].at(-1), 'saves', (all - x) | 0, ' tri', G[k].map((i) => L[i][0]).join(','), ' len', G[k].map((i) => L[i][1]).join(',')); }
+await b.close();
