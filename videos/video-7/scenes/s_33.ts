@@ -9,7 +9,7 @@ const w = words('page');
 const group = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, '{,}');
 export const shots: Record<string, Shot> = {
 	hundred: {
-		a: w('and with that we know it') - 0.12, b: w("so who's on the stage") - 0.12,
+		a: w('and with that we know it') - 0.5, b: w("so who's on the stage") - 0.5,
 		async make(s) {
 			const C = await cake({ order: 10, sets: [[HUND[0]]], hundred: HUND, floor: 120 }), tx = (C.sets[0].own as any), F = field({ order: 8, tex: tx.uT.value, web: tx.uW.value }); s.add(F.g); s.add(C.g);
 			const hun = w('with a hundred candles'), mil = w("it's almost four million"), nob = w('and nobody has to pick up'), tho = w('a thousand tries tell you'), tc = w('something about a thousand cakes'), rea = w('a reason tells you'), all = w('about all of them');
@@ -17,15 +17,15 @@ export const shots: Record<string, Shot> = {
 			const A = s.live((t) => `n=${n(t)}`, { x: X, y: 330, s: 96, in: [hun - 0.1, 0.6], out: [tho - 0.2, 0.6] }), B = s.live((t) => group(ch(n(t))), { x: X, y: 512, s: 132, c: 'var(--gold)', in: [hun + 0.25, 0.6], out: [tho - 0.2, 0.6] }), P = s.word('pieces', { x: X, y: 632, s: 56, it: true, c: '#c9a869', in: [mil, 0.7], out: [tho - 0.2, 0.6] }), D = s.tex('=\\;1+4{,}950+3{,}921{,}225', { x: X, y: 770, s: 56, c: '#c3cbe6', in: [nob - 0.2, 0.7], out: [tho - 0.2, 0.6] }); void A; void P; void D; void mil;
 			/* the thousand: which of the far cakes are tried, and when */ const T0 = tho + 0.5, T1 = rea - 0.4;
 			s.on((t) => {
-				const on = seg(t, s.a, s.a + 0.9), end = 1 - seg(t, s.b - 0.75, s.b - 0.05), far = seg(t, tho - 0.3, tho + 2.9), z = seg(t, s.a, tho); s.orbit(lerp(lerp(-14, 4, z), 9, far) - 2 * seg(t, rea, s.b), lerp(lerp(48, 56, z), 21, far), lerp(10.6, 31, far), [0, 0.95, lerp(0, -7, far)], [lerp(-290, 0, far), lerp(2, -40, far)]);
+				const on = seg(t, s.a, s.a + 0.6), end = 1 - seg(t, s.b - 0.5, s.b - 0.02), far = seg(t, tho - 0.3, tho + 2.9), z = seg(t, s.a, tho); s.orbit(lerp(lerp(-14, 4, z), 9, far) - 2 * seg(t, rea, s.b), lerp(lerp(48, 56, z), 11.5, far), lerp(10.6, 27, far), [0, 0.95, lerp(0, -7, far)], [lerp(-290, 0, far), lerp(2, 36, far)]);
 				const h = seg(t, s.a + 0.7, hun + 1.9), web = seg(t, hun + 0.2, hun + 2.3); C.at(t, { k: on * end, cuts: [], can: [0, 0, 0, 0, 0, 0], hundred: h, web, room: lerp(1, 0.8, far) });
 				B.k = 1 + 0.06 * win(t, hun + 2.0, hun + 2.15, 0.12, 0.5);
-				const wave = lerp(-6, 340, Math.pow(lin(t, rea + 0.15, all + 0.9), 1.7)); F.at(t, seg(t, tho - 0.5, tho + 0.6) * end, (x, zz, r) => { const d = Math.hypot(x, zz), a = T0 + (T1 - T0) * r * 3.2, tried = r < 0.31 ? seg(t, a, a + 0.35) : 0; return Math.max(0.85 * tried, seg(wave - d, 0, 14)); });
+				const wave = lerp(-6, 340, Math.pow(lin(t, rea - 0.1, all + 1.2), 2.5)); F.at(t, seg(t, tho - 0.5, tho + 0.6) * end, (x, zz, r) => { const d = Math.hypot(x, zz), a = T0 + (T1 - T0) * r * 3.2, tried = r < 0.31 ? seg(t, a, a + 0.35) : 0; return Math.max(0.85 * tried, seg(wave - d, 0, 14)); });
 			}); void SIX; void pairs; void clamp; void key;
 		}
 	},
 	four: {
-		a: w("so who's on the stage") - 0.12, b: w("that's where the hour goes", true) + 1.35,
+		a: w("so who's on the stage") - 0.5, b: words('sofar')('and sometimes the reason') - 0.8,
 		async make(s) {
 			const C = await cake({ order: 10, sets: [SIX.slice(0, 1)] }), P = await theorem({ order: 70 }), off: [number, number] = [566, 292], place = hold(s, P, off); s.add(C.g); s.add(P.g);
 			const q = [w("so who's on the stage"), w('what happens when n is small'), w("what's the reason"), w('and what goes wrong')], sum = w('four questions'), min = w("and we've needed four minutes"), ck = w('and a cake'), hr = w("that's where the hour goes");
@@ -34,11 +34,11 @@ export const shots: Record<string, Shot> = {
 			const U = 540 / (14 * Math.tan((12 * Math.PI) / 180)), G = new THREE.Group(); s.add(G); const f = new THREE.Vector3(), at = (x: number, y: number) => V((x - 960) / U, (540 - y) / U, 0), th = T.map((_, i) => line({ add: (o: any) => G.add(o) }, straight0, (['gold', 'teal', 'violet', 'rose'] as const)[i], { width: 1.5, halo: 11, order: 80, depth: false }, 90));
 			const clock = 0; void clock; const mt = s.word('4 minutes', { x: X, y: 668, s: 52, a: 'l', it: true, c: '#e9dcc0', in: [min + 0.9, 0.7] }); void mt; void sum; void hr;
 			s.on((t) => {
-				const on = seg(t, s.a, s.a + 0.9), end = 1 - seg(t, s.b - 0.9, s.b - 0.05); s.orbit(lerp(-9, 5, seg(t, s.a, s.b)), 34, 19.4, [0, 0.9, 0], off); P.fade(on * end); place(500 - 6 * (1 - on), 540, 1.40, 0.13, 0.010 * Math.sin(0.5 * t)); P.room(0.70);
+				const on = seg(t, s.a, s.a + 0.6), end = 1 - seg(t, s.b - 0.9, s.b - 0.05); s.orbit(lerp(-9, 5, seg(t, s.a, s.b)), 34, 19.4, [0, 0.9, 0], off); P.fade(on * end); place(500 - 6 * (1 - on), 540, 1.40, 0.13, 0.010 * Math.sin(0.5 * t)); P.room(0.70);
 				P.lamps(R.flatMap((r, i) => r.map((x) => ({ r: x, k: seg(t, q[i] - 0.15, q[i] + 0.35) * (0.85 + 0.15 * Math.sin(1.3 * t + i)), c: CL[i], pad: 14 }))));
 				C.at(t, { k: on * end, cuts: pairs(6).map(([i, j]) => [i, j, 1, 0.9]), room: lerp(0.42, 1, seg(t, ck - 0.3, ck + 0.5)), gl: [0.35 * win(t, ck - 0.1, ck + 0.4, 0.4, 0.9)] });
 				s.cam.getWorldDirection(f); G.quaternion.copy(s.cam.quaternion); G.position.copy(s.cam.position).addScaledVector(f, 14); G.translateX(-off[0] / U); G.translateY(off[1] / U); G.updateMatrixWorld(true); const inv = G.matrixWorld.clone().invert();
-				th.forEach((h, i) => { const a = P.world(pt[i][0], pt[i][1], 0.01), pa = s.px(a), A = at(pa[0], pa[1]), B = at(X - 26, Y[i] + 4), dx = (B.x - A.x) * 0.5; h.lay((x: number, o: THREE.Vector3) => { const y = 1 - x; o.set(y * y * y * A.x + 3 * y * y * x * (A.x + dx) + 3 * y * x * x * (B.x - dx) + x * x * x * B.x, y * y * (y + 3 * x) * A.y + x * x * (x + 3 * y) * B.y, 0); }); h.at(t, seg(t, q[i] - 0.2, q[i] + 0.55), end); }); void inv; it.forEach((x) => (x.o = end)); mt.o = end;
+				th.forEach((h, i) => { const a = P.world(pt[i][0], pt[i][1], 0.01), pa = s.px(a), A = at(pa[0], pa[1]), B = at(X - 26, Y[i] + 4), dx = (B.x - A.x) * 0.5; h.lay((x: number, o: THREE.Vector3) => { const y = 1 - x; o.set(y * y * y * A.x + 3 * y * y * x * (A.x + dx) + 3 * y * x * x * (B.x - dx) + x * x * x * B.x, y * y * (y + 3 * x) * A.y + x * x * (x + 3 * y) * B.y, 0); }); h.at(t, seg(t, q[i] - 0.2, q[i] + 0.55), end); }); void inv; it.forEach((x, i) => { x.o = end; const T = sum + 0.05 + 0.42 * [0, 2, 3, 1][i]; x.k = 1 + 0.07 * win(t, T, T + 0.15, 0.15, 0.4); }); mt.o = end;
 			}); void lerp;
 		}
 	}

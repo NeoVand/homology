@@ -10,7 +10,7 @@ export const hold = (s: any, P: any, off: [number, number]) => { (P.m.material a
 const IF = 'if no three lines meet in one point inside the circle';
 export const shots: Record<string, Shot> = {
 	knife: {
-		a: w('good but why') - 0.12, b: w('and how many are there') - 0.12,
+		a: w('good but why') - 0.5, b: w('and how many are there') - 0.5,
 		async make(s) {
 			const S0 = pairs(5), C = await cake({ order: 10, sets: [{ D: SIX, S: S0 }, { D: SIX, S: [...S0, [4, 5]] }] }), P = await theorem({ order: 70 }), off: [number, number] = [0, 0], place = hold(s, P, off); s.add(C.g); s.add(P.g);
 			const a = onRim(SIX[5]), b = onRim(SIX[4]), xs = S0.filter(([i, j]) => i !== 4 && j !== 4).map(([i, j]) => { const p = meet(a, b, onRim(SIX[i]), onRim(SIX[j])); return { p, x: Math.hypot(p[0] - a[0], p[1] - a[1]) / Math.hypot(b[0] - a[0], b[1] - a[1]), ok: Math.hypot(...p) < 0.999 }; }).filter((q) => q.ok).sort((p, q) => p.x - q.x), X = xs.map((q) => q.x), H = along(C.sets[1].P, a, b, X);
@@ -19,7 +19,7 @@ export const shots: Record<string, Shot> = {
 			const ps: [number, number][] = [...xs.map((q) => q.p as [number, number]), [b[0] * 0.985, b[1] * 0.985]], lab = ps.map((_, i) => s.tex('+1', { x: 0, y: 0, s: 60, c: i === 4 ? 'var(--gold)' : 'var(--teal)', in: [T[i] + (i === 0 ? 0.35 : 0.05), 0.35] })), D = new Lights(5, { order: 58, size: 9, halo: 7, depth: false }); s.add(D.mesh);
 			const r1 = find('every line adds one piece'), r2 = find('and every crossing adds one more'), all: Rect = [r1[0][0], r1[0][1], r2[0][2], r2[1][3]];
 			s.on((t) => {
-				const on = seg(t, s.a, s.a + 0.9), end = 1 - seg(t, s.b - 0.7, s.b - 0.05), mv = seg(t, go - 0.5, go + 1.5); off[0] = lerp(452, 268, mv); off[1] = lerp(20, -34, mv);
+				const on = seg(t, s.a, s.a + 0.6), end = 1 - seg(t, s.b - 0.5, s.b - 0.02), mv = seg(t, go - 0.5, go + 1.5); off[0] = lerp(452, 268, mv); off[1] = lerp(20, -34, mv);
 				s.orbit(lerp(-6, 9, seg(t, s.a, s.b)), lerp(40, 53, mv), lerp(11.7, 8.95, mv), [0, lerp(0.95, 1.0, mv), 0], off);
 				P.fade(on * end); place(lerp(530, 312, mv), lerp(540, 540, mv), lerp(1.32, 0.86, mv), lerp(0.16, 0.22, mv), 0.012 * Math.sin(0.5 * t)); P.room(lerp(0.74, 0.58, mv));
 				const k1 = seg(t, l1 - 0.1, l1 + 0.35) * (1 - seg(t, l2 - 0.3, l2 + 0.1)) + seg(t, one - 0.1, one + 0.3) * (1 - seg(t, eve - 0.2, eve + 0.2)), k2 = seg(t, l2 - 0.1, l2 + 0.35) * (1 - seg(t, pla - 0.3, pla + 0.1)) + seg(t, eve - 0.1, eve + 0.3), k0 = 0.55 * seg(t, pla - 0.1, pla + 0.4) * (1 - seg(t, one - 0.5, one));
@@ -27,12 +27,12 @@ export const shots: Record<string, Shot> = {
 				const x = key(t, K), kn = seg(t, st - 0.35, st + 0.35) * (1 - seg(t, T[4] + 0.05, T[4] + 0.6)), M = C.sets[1].P.length, gl = new Array(M).fill(0), up = new Array(M).fill(0);
 				H.forEach(([p, q], i) => { const z = T[i], h = i === 0 ? 2.3 : i === 4 ? 1.1 : 0.45, v = win(t, z, z + h, 0.3, 0.6), tr = win(t, tru + 0.25 + 0.09 * i, tru + 0.6 + 0.09 * i, 0.25, 0.5); gl[p] += 1.0 * v + 0.6 * tr; gl[q] -= 0.95 * v + 0.6 * tr; up[p] += 0.085 * v; up[q] += 0.03 * v; });
 				C.at(t, { k: on * end, set: t < st + 0.2 ? 0 : 1, cuts: [...S0.map(([i, j]) => [i, j, 1, 0.75] as [number, number, number, number]), [5, 4, x, 1.15]], gl: t < st + 0.2 ? [] : gl, up: t < st + 0.2 ? [] : up, knife: { a, b, x, k: kn }, room: lerp(0.45, 1, mv) });
-				lab.forEach((l, i) => { const v = spot(ps[i][0], ps[i][1], 0.02), z = T[i] + (i === 0 ? 0.35 : 0.05); by(s, l, v, i === 4 ? -78 : 0, lerp(-24, i === 4 ? -44 : -56, seg(t, z, z + 0.6))); l.o = end; l.k = 1 + (i === 4 ? 0.35 * win(t, one + 0.3, one + 0.7, 0.2, 0.5) : 0.35 * win(t, eve + 0.35 + 0.13 * i, eve + 0.55 + 0.13 * i, 0.18, 0.4)); D.put(i, v.x, v.y, v.z, i === 4 ? 0 : seg(t, T[i], T[i] + 0.25), 9, TEAL); }); D.draw(end);
+				lab.forEach((l, i) => { const v = spot(ps[i][0], ps[i][1], 0.02), z = T[i] + (i === 0 ? 0.35 : 0.05); by(s, l, v, i === 4 ? -78 : 50, lerp(-24, i === 4 ? -44 : -56, seg(t, z, z + 0.6))); l.o = end; l.k = 1 + (i === 4 ? 0.35 * win(t, one + 0.3, one + 0.7, 0.2, 0.5) : 0.35 * win(t, eve + 0.35 + 0.13 * i, eve + 0.55 + 0.13 * i, 0.18, 0.4)); D.put(i, v.x, v.y, v.z, i === 4 ? 0 : seg(t, T[i], T[i] + 0.25), 9, TEAL); }); D.draw(end);
 			});
 		}
 	},
 	pairs: {
-		a: w('and how many are there') - 0.12, b: w("but we've read right over") - 0.12,
+		a: w('and how many are there') - 0.5, b: w("but we've read right over") - 0.5,
 		async make(s) {
 			const C = await cake({ order: 10, sets: [SIX.slice(0, 1)] }), X = crossings(SIX), PR = pairs(6); s.add(C.g);
 			const two = w('every cut belongs to two'), sh = w("that's like everybody shaking"), fo = w('and every crossing belongs to four'), any = w('take any four candles'), exa = w("there's exactly one crossing"), cp = w('so we count the pairs'), cg = w('and we count the groups'), whole = w("and that's the whole proof"), sq = w("and there's the little square");
@@ -41,7 +41,7 @@ export const shots: Record<string, Shot> = {
 			const XR = 1470, f1 = s.live((t) => `\\textcolor{#f3c46c}{\\binom{6}{2}}\\;=\\;${n2(t)}`, { x: XR, y: 276, s: 92, in: [sh - 0.1, 0.6] }), f2 = s.live((t) => `\\textcolor{#5fd6cf}{\\binom{6}{4}}\\;=\\;${n4(t)}`, { x: XR, y: 560, s: 92, in: [cg - 0.1, 0.6] }), D = new Lights(15, { order: 58, size: 7.5, halo: 6, depth: false, col: TEAL }), E = new Lights(6, { order: 59, size: 11, halo: 8, depth: false }); s.add(D.mesh, E.mesh); void f1; void f2;
 			const u = 54, G = new THREE.Group(), Q = chain([V(-u / U, -u / U), V(u / U, -u / U), V(u / U, u / U), V(-u / U, u / U)], true, { width: 2.6, halo: 16, order: 80, depth: false, tint: 'gold' }); G.add(Q.mesh); s.add(G); const f = new THREE.Vector3();
 			s.on((t) => {
-				const on = seg(t, s.a, s.a + 0.7), end = 1 - seg(t, s.b - 0.7, s.b - 0.05), off: [number, number] = [-300, -8], z = seg(t, s.a, s.b); s.orbit(lerp(4, -9, z), lerp(60, 66, seg(t, s.a, sh)), 10.45, [0, 0.98, 0], off);
+				const on = seg(t, s.a, s.a + 0.6), end = 1 - seg(t, s.b - 0.5, s.b - 0.02), off: [number, number] = [-300, -8], z = seg(t, s.a, s.b); s.orbit(lerp(4, -9, z), lerp(60, 66, seg(t, s.a, sh)), 10.45, [0, 0.98, 0], off);
 				const ip = clamp((t - sh) / dt, 0, 14.999), cur = Math.floor(ip), run = t > sh && t < fo - 0.1, g4 = TG.findIndex((T, i) => t >= T - 0.1 && t < TE[i] + 0.3), gk = g4 >= 0 ? win(t, TG[g4], TE[g4] - 0.3, 0.3, 0.3) : 0, gq = g4 >= 0 ? X[G4[g4]] : null, ig = clamp((t - cg) / dg, 0, 14.999), all4 = t > cg && t < whole;
 				const cuts = PR.map(([i, j], n) => { let v = 0.30; if (t < sh) v = lerp(0.30, 1, n === 9 ? seg(t, two - 0.1, two + 0.5) : 0); else if (run) { const T = sh + n * dt; v = 0.12 + 1.0 * win(t, T, T + dt * 0.7, 0.07, 0.5) + 0.42 * seg(t, T, T + 0.2); } else if (gq || t < cp - 0.1) { v = 0.20; if (gq) { if (gq.c.some((q) => q[0] === i && q[1] === j)) v = lerp(0.20, 1.1, gk); else if (gq.q.includes(i) && gq.q.includes(j)) v = lerp(0.20, 0.50, gk); } } else { v = lerp(0.25, 0.95, seg(t, cp - 0.1, cp + 0.4)); if (t > cg - 0.2) { v = lerp(0.95, 0.35, seg(t, cg - 0.2, cg + 0.1)); const x = X[Math.floor(ig)]; if (all4 && x.c.some((q) => q[0] === i && q[1] === j)) v = 1.05; v = lerp(v, 0.95, seg(t, whole - 0.1, whole + 0.5)); } } return [i, j, 1, v] as [number, number, number, number]; });
 				C.at(t, { k: on * end, cuts, room: 0.9 });
@@ -52,7 +52,7 @@ export const shots: Record<string, Shot> = {
 		}
 	},
 	thirty: {
-		a: w("but we've read right over") - 0.12, b: w('and with that we know it') - 0.12,
+		a: w("but we've read right over") - 0.5, b: w('and with that we know it') - 0.5,
 		async make(s) {
 			const C = await cake({ order: 10, sets: [SIX.slice(0, 1)] }), P = await theorem({ order: 70 }), off: [number, number] = [0, 0], place = hold(s, P, off), L = C.lone(), L2 = C.lone(), R = C.R; s.add(C.g); s.add(P.g);
 			const says = w('it says if no three'), what = w('so what happens if they do'), puts = w('put the six candles'), dist = w('same distance'), wat = w('and watch the small'), shr = w('it shrinks'), gone = w("and it's gone"), th = w('thirty pieces that'), sm = w("that wasn't small print"), pc = w('that was a piece of cake');
@@ -60,7 +60,7 @@ export const shots: Record<string, Shot> = {
 			/* a small empty plate on the table */ const PX = 3.22, PZ = 1.0, gl = stuff(R, `float nv=abs(dot(n,eye())),f=pow(1.-nv,2.4); vec3 s=lit(vec3(.010,.016,.040),n,120.,1.5,vec3(1.,.90,.75),1.,0.); c=tone((film(.55+.35*n.y+.22*n.x)*vec3(.40,.55,1.)*f*.75+s)*1.1); al=mix(.80,.97,f);`), pl = put(C.g, lathe(soft([[0, 0.012], [0.46, 0.012], [0.66, 0.050], [0.72, 0.082], [0.712, 0.090], [0.64, 0.066], [0.46, 0.034], [0, 0.034]], 0.012, 6), 140), gl, 15), rim = put(C.g, new THREE.TorusGeometry(0.716, 0.0075, 12, 160).rotateX(Math.PI / 2), metal(R, [0.46, 0.30, 0.115], 44, 1.35), 16); pl.position.set(PX, 0, PZ); rim.position.set(PX, 0.086, PZ); C.table.box[2].set(PX - 0.7, PX + 0.7, 0.7, 0.06); (C.table.bz as THREE.Vector4).set(0, 0, PZ, 0);
 			const N = s.live((t) => (t < gone + 0.25 ? '31' : '30'), { x: 1610, y: 300, s: 210, c: 'var(--gold)', in: [puts - 0.4, 0.7] }), lb = s.word('pieces', { x: 1610, y: 430, s: 56, it: true, c: '#c9a869', in: [puts - 0.2, 0.7] }), SP = new Lights(1, { order: 60, size: 10, halo: 9, depth: false }); s.add(SP.mesh); void lb; void what; void sm; void th;
 			s.on((t) => {
-				const on = seg(t, s.a, s.a + 0.8), end = 1 - seg(t, s.b - 0.7, s.b - 0.05), mv = seg(t, what - 0.2, what + 1.6), zo = seg(t, dist - 0.8, wat + 0.9) * (1 - seg(t, gone + 0.4, pc - 0.1)); off[0] = lerp(452, -290, mv); off[1] = lerp(20, 8, mv);
+				const on = seg(t, s.a, s.a + 0.6), end = 1 - seg(t, s.b - 0.5, s.b - 0.02), mv = seg(t, what - 0.2, what + 1.6), zo = seg(t, dist - 0.8, wat + 0.9) * (1 - seg(t, gone + 0.4, pc - 0.1)); off[0] = lerp(452, -290, mv); off[1] = lerp(20, 8, mv);
 				s.orbit(lerp(6, -5, seg(t, s.a, s.b)), lerp(42, 60, mv), lerp(11.7, 10.3, mv) - 1.9 * zo, [0, lerp(0.95, 0.90, mv) + 0.22 * zo, lerp(0, 0.12, mv) - 0.1 * zo], off);
 				P.fade(on * (1 - seg(t, what - 0.1, what + 1.3))); place(lerp(530, -330, seg(t, what - 0.1, what + 1.6)), 540, 1.32, 0.16, 0.012 * Math.sin(0.5 * t)); P.room(0.72); P.lamps(find(IF).map((r) => ({ r, k: seg(t, says - 0.1, says + 0.4) })));
 				const m = key(t, [[puts + 0.2, 0], [dist, 0.20], [wat + 1.3, 0.30], [shr - 0.1, 0.42], [gone + 0.05, 1]]), D = SIX.map((d, i) => lerp(d, EV[i], m)), Z = tri(D), up = 0.44 * seg(t, wat - 0.1, wat + 1.0) * (1 - seg(t, gone - 0.6, gone + 0.1)), cut = seg(t, wat - 0.2, wat), glo = seg(t, puts - 0.1, puts + 0.7) * (1 - cut);
