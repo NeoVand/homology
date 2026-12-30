@@ -6,7 +6,8 @@
 // (scripts/portrait-plates.py), people who share a box together. On a plate every head is at
 // .100, .630, .500; six were drawn a little smaller, to leave room for long hair or a hand. Nash,
 // Roger Penrose and Thouless were drawn one by one, in the same hand, for the first film of the book, and
-// Euclid for the third; Archimedes, Cicero, Fourier and Garfield for the fifth; Aryabhata and al-Kashi for the sixth.
+// Euclid for the third; Archimedes, Cicero, Fourier and Garfield for the fifth; Aryabhata and al-Kashi for the sixth;
+// Recorde, Hobbes, Fermat, Wallis, Goldbach, Laplace, Bowditch, Whitehead, Russell and Wiles for the seventh.
 export type Head = [crown: number, chin: number, middle: number];
 
 export const heads: Record<string, Head> = {
@@ -22,6 +23,7 @@ export const heads: Record<string, Head> = {
 	atiyah: [.100, .630, .500],
 	betti: [.100, .630, .500],
 	bott: [.100, .630, .500],
+	bowditch: [.068, .565, .500],
 	brouwer: [.100, .630, .500],
 	cantor: [.100, .630, .500],
 	cartan: [.100, .630, .500],
@@ -41,16 +43,19 @@ export const heads: Record<string, Head> = {
 	escher: [.100, .630, .500],
 	euclid: [.069, .503, .459],
 	euler: [.100, .630, .500],
+	fermat: [.072, .565, .500],
 	fourier: [.080, .560, .497],
 	frechet: [.100, .630, .500],
 	galois: [.100, .630, .500],
 	garfield: [.070, .555, .490],
 	gauss: [.100, .630, .500],
+	goldbach: [.070, .555, .490],
 	grothendieck: [.096, .573, .503],
 	hausdorff: [.100, .630, .500],
 	heegaard: [.100, .630, .500],
 	hilbert: [.100, .630, .500],
 	hirzebruch: [.100, .630, .500],
+	hobbes: [.080, .600, .495],
 	hopf: [.100, .630, .500],
 	hurewicz: [.100, .630, .500],
 	jordan: [.100, .630, .500],
@@ -61,6 +66,7 @@ export const heads: Record<string, Head> = {
 	klein: [.100, .630, .500],
 	kolmogorov: [.100, .630, .500],
 	lagrange: [.100, .630, .500],
+	laplace: [.060, .535, .485],
 	lefschetz: [.100, .630, .500],
 	leibniz: [.104, .554, .500],
 	leray: [.100, .630, .500],
@@ -74,9 +80,11 @@ export const heads: Record<string, Head> = {
 	noether: [.100, .630, .500],
 	poincare: [.100, .630, .500],
 	pythagoras: [.100, .630, .500],
+	recorde: [.072, .580, .495],
 	reidemeister: [.100, .630, .500],
 	riemann: [.100, .630, .500],
 	'roger-penrose': [.083, .640, .528],
+	russell: [.065, .585, .470],
 	seifert: [.100, .630, .500],
 	smith: [.100, .630, .500],
 	steenrod: [.100, .630, .500],
@@ -86,8 +94,11 @@ export const heads: Record<string, Head> = {
 	thouless: [.060, .578, .488],
 	'vaughan-jones': [.100, .630, .500],
 	vietoris: [.100, .630, .500],
+	wallis: [.085, .585, .500],
 	weyl: [.100, .630, .500],
-	whitney: [.100, .630, .500]
+	whitehead: [.080, .595, .475],
+	whitney: [.100, .630, .500],
+	wiles: [.060, .580, .500]
 };
 
 /** the frame a portrait is shown in, in units of its width */

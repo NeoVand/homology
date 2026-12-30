@@ -21,7 +21,7 @@ from scipy import ndimage as nd
 HERE = Path(__file__).resolve().parent.parent / 'static' / 'portraits'
 INK = np.array([52, 30, 10]) / 255
 PAPER = np.array([1.0, 1.0, 1.0])
-FLYAWAY = {'nash', 'thouless'}  # light hair with loose strands
+FLYAWAY = {'nash', 'thouless', 'bowditch', 'hobbes', 'laplace', 'whitehead', 'wiles'}  # light hair with loose strands
 
 
 def smooth(x, a, b):

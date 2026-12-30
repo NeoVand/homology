@@ -1,7 +1,8 @@
 // The people whose portraits appear in the book's history boxes. Each portrait
 // is a drawing made with an image model from a historical portrait (references
 // from the MacTutor History of Mathematics archive), in the book's gold-line style.
-// Nash, Roger Penrose and Thouless were drawn for the first film of the book, Euclid for the third.
+// Nash, Roger Penrose and Thouless were drawn for the first film of the book, Euclid for the third,
+// Recorde, Hobbes, Fermat, Wallis, Goldbach, Laplace, Bowditch, Whitehead, Russell and Wiles for the seventh.
 
 import { faDigits, localized } from '$lib/i18n';
 import { peopleFa } from './people.fa';
@@ -36,13 +37,20 @@ export const people: Record<string, Person> = Object.fromEntries(
 		P('al-khwarizmi', 'Al-Khwarizmi', 'c. 780 – c. 850', 'Al-Khwarizmi', { imagined: true }),
 		P('khayyam', 'Omar Khayyam', '1048 – 1131', 'Khayyam', { imagined: true }),
 		P('al-kashi', 'Jamshid al-Kashi', 'c. 1380 – 1429', 'Al-Kashi', { imagined: true }),
+		P('recorde', 'Robert Recorde', 'c. 1510 – 1558', 'Recorde', { imagined: true }),
 		P('kepler', 'Johannes Kepler', '1571 – 1630', 'Kepler'),
+		P('hobbes', 'Thomas Hobbes', '1588 – 1679', 'Hobbes'),
 		P('descartes', 'René Descartes', '1596 – 1650', 'Descartes'),
+		P('fermat', 'Pierre de Fermat', 'c. 1607 – 1665', 'Fermat'),
+		P('wallis', 'John Wallis', '1616 – 1703', 'Wallis'),
 		P('leibniz', 'Gottfried Wilhelm Leibniz', '1646 – 1716', 'Leibniz'),
+		P('goldbach', 'Christian Goldbach', '1690 – 1764', 'Goldbach', { imagined: true }),
 		P('euler', 'Leonhard Euler', '1707 – 1783', 'Euler'),
 		P('lagrange', 'Joseph-Louis Lagrange', '1736 – 1813', 'Lagrange'),
+		P('laplace', 'Pierre-Simon Laplace', '1749 – 1827', 'Laplace'),
 		// Simon Lhuilier (1750–1840) has a history box in 2.6 but no portrait: no likeness of him is known.
 		P('fourier', 'Joseph Fourier', '1768 – 1830', 'Fourier'),
+		P('bowditch', 'Nathaniel Bowditch', '1773 – 1838', 'Bowditch'),
 		P('gauss', 'Carl Friedrich Gauss', '1777 – 1855', 'Gauss'),
 		P('cauchy', 'Augustin-Louis Cauchy', '1789 – 1857', 'Cauchy'),
 		P('mobius', 'August Ferdinand Möbius', '1790 – 1868', 'Mobius'),
@@ -64,9 +72,11 @@ export const people: Record<string, Person> = Object.fromEntries(
 		P('klein', 'Felix Klein', '1849 – 1925', 'Klein'),
 		P('poincare', 'Henri Poincaré', '1854 – 1912', 'Poincare'),
 		P('dyck', 'Walther von Dyck', '1856 – 1934', 'Von_Dyck'),
+		P('whitehead', 'Alfred North Whitehead', '1861 – 1947', 'Whitehead'),
 		P('hilbert', 'David Hilbert', '1862 – 1943', 'Hilbert'),
 		P('hausdorff', 'Felix Hausdorff', '1868 – 1942', 'Hausdorff'),
 		P('elie-cartan', 'Élie Cartan', '1869 – 1951', 'Cartan'),
+		P('russell', 'Bertrand Russell', '1872 – 1970', 'Russell'),
 		P('heegaard', 'Poul Heegaard', '1871 – 1948', 'Heegaard'),
 		P('frechet', 'Maurice Fréchet', '1878 – 1973', 'Frechet'),
 		P('brouwer', 'L. E. J. Brouwer', '1881 – 1966', 'Brouwer'),
@@ -104,6 +114,7 @@ export const people: Record<string, Person> = Object.fromEntries(
 		P('thouless', 'David Thouless', '1934 – 2019', undefined, { url: 'https://en.wikipedia.org/wiki/David_J._Thouless' }),
 		P('conway', 'John Horton Conway', '1937 – 2020', 'Conway'),
 		P('vaughan-jones', 'Vaughan Jones', '1952 – 2020', 'Jones_Vaughan'),
+		P('wiles', 'Andrew Wiles', 'born 1953', 'Wiles'),
 		P('atiyah', 'Michael Atiyah', '1929 – 2019', 'Atiyah')
 	].map((p) => [p.key, p])
 );

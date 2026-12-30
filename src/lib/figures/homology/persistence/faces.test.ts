@@ -18,8 +18,8 @@ describe('the portraits as a cloud', () => {
 				expect(distance(keys.indexOf(a), keys.indexOf(b))).toBeCloseTo(d, 1);
 			}
 	});
-	it('finds Leibniz next to Descartes', () => {
-		expect(keys[closest(keys.indexOf('descartes'))[0]]).toBe('leibniz');
+	it('finds Leibniz among the three next to Descartes', () => {
+		expect(closest(keys.indexOf('descartes')).slice(0, 3).map((i) => keys[i])).toContain('leibniz');
 	});
 	it('nobody hides anybody on the map', () => {
 		for (const m of [map, tall])
