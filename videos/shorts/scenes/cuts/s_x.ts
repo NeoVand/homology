@@ -16,7 +16,7 @@ function maker(s: any) {
 }
 const RB = 1.5, col = (a: number, t: number) => 1.12 + 0.16 * Math.sin(2 * a + 0.4 + 0.3 * t) + 0.12 * Math.sin(3 * a - 0.2 * t);
 function globe(s: any) {
-	const G = new THREE.Group(); s.add(G); const H = [0, 1].map(() => { const g = new THREE.Group(); G.add(g); return g; }), M = H.map((g, i) => new Morph(g, 144, 48, { hue: i ? 0.02 : 0.3, grid: [24, i ? 9 : 5] })), C = H.map((g) => line(g, () => {}, 'gold', { width: 3, halo: 17, order: 5 }, 220)), P = (u: number, c: number, e: number, o: THREE.Vector3) => o.set((RB + e) * Math.sin(c) * Math.sin(TAU * u), (RB + e) * Math.cos(c), (RB + e) * Math.sin(c) * Math.cos(TAU * u));
+	const G = new THREE.Group(); s.add(G); const H = [0, 1].map(() => { const g = new THREE.Group(); G.add(g); return g; }), M = H.map((g, i) => new Morph(g, 144, 48, { hue: 0.02, grid: [24, i ? 9 : 5] })), C = H.map((g) => line(g, () => {}, 'gold', { width: 3, halo: 17, order: 5 }, 220)), P = (u: number, c: number, e: number, o: THREE.Vector3) => o.set((RB + e) * Math.sin(c) * Math.sin(TAU * u), (RB + e) * Math.cos(c), (RB + e) * Math.sin(c) * Math.cos(TAU * u));
 	return { G, at(t: number, tc: number, draw: number, cut: number, f = 1) { M[0].put((u, v, o) => P(u, v * col(TAU * u, tc), 0, o)); M[1].put((u, v, o) => { const c = col(TAU * u, tc); return P(u, c + v * (Math.PI - c), 0, o); }); M.forEach((m) => m.fade(f)); C.forEach((l) => { l.lay((x: number, o: THREE.Vector3) => P(x, col(TAU * x, tc), 0.014, o)); l.at(t, draw, 1.15 * f); l.mesh.visible = draw > 0.003 && f > 0.003; }); H[0].position.set(0.25 * cut, 0.95 * cut, 0); H[0].rotation.z = -0.3 * cut; H[1].position.set(-0.1 * cut, -0.35 * cut, 0); } };
 }
 const cam = (s: any) => s.orbit(0, 0, 25, [0, 0, 0], [-60, -200]);

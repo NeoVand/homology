@@ -43,12 +43,12 @@
 | 2 | `short-2-8-theft-that-makes-you-rich` | `scenes/*/spec.py` | They Took Something Away. Now You Have More. | being filmed |
 | 3 | `short-3-7-two-to-the-zero` | `scenes/*/spec.py` | Why Is 2⁰ One, and Not Zero? | being filmed |
 | 4 | `short-4-7-portrait-is-a-point` | `scenes/*/spec.py` | This Whole Portrait Is a Single Point | being filmed |
-| 4 | `short-4-8-sorted-by-numbers` | `scenes/*/spec.py` | Nobody Told This Computer What Hair Is | being filmed |
-| 4 | `short-4-9-four-curves-one-cut` | `scenes/*/spec.py` | One Sheet of Glass Makes All Four Curves | being filmed |
-| 4 | `short-4-10-circle-becomes-a-square` | `scenes/*/spec.py` | Turn a Circle into a Square Without Tearing It | being filmed |
-| 5 | `short-5-7-ring-nobody-drew` | `scenes/*/spec.py` | There’s a Ring in Here, and Nobody Drew It | being filmed |
-| 5 | `short-5-8-who-looks-like-descartes` | `scenes/*/spec.py` | Who Looks Most Like Descartes? | being filmed |
-| 5 | `short-5-9-what-a-shadow-hides` | `scenes/*/spec.py` | A Shadow Can Lie to You, but Only One Way | being filmed |
+| 4 | `short-4-8-sorted-by-numbers` | `scenes/*/spec.py` | Nobody Told This Computer What Hair Is | with the user |
+| 4 | `short-4-9-four-curves-one-cut` | `scenes/*/spec.py` | One Sheet of Glass Makes All Four Curves | with the user |
+| 4 | `short-4-10-circle-becomes-a-square` | `scenes/*/spec.py` | Turn a Circle into a Square Without Tearing It | with the user |
+| 5 | `short-5-7-ring-nobody-drew` | `scenes/*/spec.py` | There’s a Ring in Here, and Nobody Drew It | with the user |
+| 5 | `short-5-8-who-looks-like-descartes` | `scenes/*/spec.py` | Who Looks Most Like Descartes? | with the user |
+| 5 | `short-5-9-what-a-shadow-hides` | `scenes/*/spec.py` | A Shadow Can Lie to You, but Only One Way | with the user |
 
 **The “so what” test** (the user, on a short about the corner of a cube, 30 December 2026): a fact is not enough. “A piece of the full turn is missing. So what?” The short has to go on until the viewer sees what it is good for: here, that the missing pieces add up to the same 720 for every solid. The two shorts are one now.
 
