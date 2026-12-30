@@ -1,0 +1,1 @@
+cd $W && rm -f s1/studio.tar && tar -cf s1/studio.tar --exclude=.vite --exclude=.svelte-kit --exclude=film/v1/node_modules film/v1 && tar -rf s1/studio.tar --transform='s#^node_modules#film/v1/node_modules#;' --exclude=node_modules/.cache --exclude=node_modules/typescript -C /home/user/homology node_modules
