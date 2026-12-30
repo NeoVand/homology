@@ -237,3 +237,21 @@ Twice as long as the first version. Chapter 0.6 is its home; some pieces belong 
 | ☑ | Figure | Every field has a number | One path that crosses itself; move the boat, and see the number change by one at every crossing. Then the letter “g”: how a computer fills an outline. | 2.3, new section and figure 2.3.9; 0.6 announces it | `s_15.ts`, `more.json` |
 | ☐ | Figure | Nineteen loops are one loop | A loop in every hexagon; on shared sides they cancel, the rim is left. | no new figure: 3.2.1 and 3.2.6 show already that inner steps cancel; 0.6 says it in words and links to 3.2 | `s_17.ts (crystal)` |
 | ☑ | Words | Who is who | The path that comes back is a cycle, the lamp that counts is a cocycle, and the number is what you get when they meet. | 0.6, box at the end of “How often have you been round?”; 3.1 and 4.1 take it up | `talk.json (whither)` |
+
+## Video 7: How to read a page of mathematics
+
+Chapter 0.7 is its home (“How to Read Mathematics”); the house of windows also belongs to 3.3. The scenes are in `video-7/scenes/`, pictures in `video-7/pictures/`, the script in `video-7/SCRIPT.md`.
+
+| Done | Kind | What | Why | Where in the book | Made in |
+|---|---|---|---|---|---|
+| ☐ | Opening | Tea or coffee, and two minutes or an hour | The best way into the chapter: a table where one can ask, and a page where nobody can be asked. Why a page takes an hour, and that this is normal. | 0.7, opening | `s_01.ts`, `den.ts`, `o_tea.webp`, `o_coffee.webp` |
+| ☐ | Figure | A sentence shrinks for eight hundred years | “A square and ten of its roots are equal to thirty-nine” → x² + 10x = 39. The reader walks from 820 to 1637; at every station the real old page, the sign that is born there, and the sentence below. Then the way back: put the words back. | 0.7, first new figure, new section “A formula is a sentence” | `long.ts`, `s_05.ts`, `s_06.ts`, `t_*.webp`, `p_*.webp` |
+| ☐ | Figure | He drew it | al-Khwarizmi's square in tiles: 3·3, five and five, the missing corner, 64 = 8·8. With a slider for other riddles of this kind. | 0.7, beside the shrinking sentence; 0.2 may link to it | `s_06.ts (drawing)` |
+| ☐ | History boxes | Robert Recorde; Hobbes and the hen; Bowditch and “thus it plainly appears”; one plus one in volume two; Fermat's margin and the dark mansion of Andrew Wiles | Everybody gets stuck, for four hundred years. New portraits: recorde, hobbes, wallis, bowditch, laplace, whitehead, russell, goldbach, fermat, wiles. | 0.7, each where its thought is | `who-v1.ts`, `static/portraits/*.webp` of the film studio |
+| ☐ | Figure | Where mathematicians look | The way one expects, straight down, and the way that was recorded: short jumps, back and forward again. | 0.7, section on reading | `s_11.ts (eyes)` |
+| ☐ | Figure | Three kinds of sentences | Definition (an example?), theorem (what's needed, what do I get?), proof (the reason?). Winding number as the example, which 0.6 has just taught. | 0.7, “What a page of mathematics is made of” | `s_20.ts`–`s_24.ts` |
+| ☐ | Figure | Is zero even? | A definition can end an argument. Two out of three future teachers said no (Lichtenberg 1972). | 0.7, at the definition of even numbers | `s_21.ts (zero)` |
+| ☐ | Figure | Cake with n candles | 1, 2, 4, 8, 16, and then 31. The reader sets the candles, cuts, counts. Then the proof: one piece for every cut, one for every crossing. And the switch “exactly the same distance”: 30, because three cuts meet in one point. | 0.7, new section “One page, read together” with theorem, proof and the four questions | `cake.ts`, `s_31.ts`, `s_32.ts`, `s_33.ts` |
+| ☐ | Words | Four questions for every page | Who's on the stage? What happens when n is small? What's the reason? And what goes wrong without the if? | 0.7, box that returns in the summary | `talk.json (page)` |
+| ☐ | Figure | The house of nine windows | Hₙ(X) = ker ∂ₙ / im ∂ₙ₊₁: every sign a window with a name, a kind and a year (1895, 1591, 1637, 1557, 1931, 1770, 1801, 1956). The reader switches the lights on. | 0.7, “A first look at the destination”; 3.3 greets it again | `house.ts`, `s_40.ts`–`s_43.ts` |
+| ☐ | Example | The wet street | If it rains, the street gets wet. The street is wet. The neighbor is washing the car. | 0.7, at the converse | `s_60.ts` |
