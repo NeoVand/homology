@@ -6,6 +6,8 @@ export const peopleFa: Record<string, string> = {
 	'liu-hui': 'لیو هویی',
 	euclid: 'اقلیدس',
 	archimedes: 'ارشمیدس',
+	aryabhata: 'آریابهاتا',
+	'al-kashi': 'غیاث‌الدین جمشید کاشانی',
 	cicero: 'مارکوس تولیوس سیسرون',
 	'al-khwarizmi': 'محمد بن موسی خوارزمی',
 	khayyam: 'عمر خیام نیشابوری',
