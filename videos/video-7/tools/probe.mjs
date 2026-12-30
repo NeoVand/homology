@@ -1,0 +1,4 @@
+import { launch } from '../../film2/eng.mjs'; import { lens, eye } from '../cam4k.mjs'; import fs from 'node:fs';
+const [n, ...T] = process.argv.slice(2); const b = await launch(), c = await lens(b, 1), p = await c.newPage(); p.on('console', (m) => { if (/warn|error/i.test(m.type())) console.log(m.type(), m.text().slice(0, 200)); }); await p.goto(`http://localhost:5300/v7?s=${n}`, { waitUntil: 'load' }); await p.waitForFunction(() => window.at && window.ready !== false, null, { timeout: 90000 }); const cdp = await eye(c, p, 1); await p.evaluate((t) => window.at({ t }), 12); await p.waitForTimeout(300); await cdp.shot(50);
+for (const q of T) { const t = eval(q); await p.evaluate((t) => window.at({ t }), t); const x = await cdp.shot(90); const nm = `ep07/look/w/p-${q.replace(/[^0-9.]/g, '_')}.jpg`; fs.writeFileSync(nm, x); console.log(q, t, x.length); }
+await b.close();
