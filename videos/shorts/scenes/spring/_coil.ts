@@ -4,7 +4,7 @@ import { lit } from '../v5/stage';
 import { veil } from '../v4/kit4';
 import { Round } from '../v6/round';
 import { over } from '../v6/s_01';
-import { Coil, spr, LEN } from '../v6/coil';
+import { Coil, spr, LEN } from './_glass';
 const w = words('time'), PI = Math.PI, CX = 640, CY = 540, R = 392 / U;
 const an = (x: string) => `\\textcolor{${GO}}{${x}}`, co = (x: string) => `\\textcolor{${VI}}{${x}}`, si = (x: string) => `\\textcolor{${TE}}{${x}}`;
 const sg = (x: number, c: string) => { const n = Math.abs(x).toFixed(1); return `\\textcolor{${c}}{${x < 0 && n !== '0.0' ? '-' : '\\phantom{-}'}${n}}`; }, live = (a: number) => `(${sg(Math.cos(a), VI)},\\,${sg(Math.sin(a), TE)})`;

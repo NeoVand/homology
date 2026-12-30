@@ -11,5 +11,5 @@ for k in range(n//2):
 json.dump(J,open(D+'/jobs.json','w')); json.dump([name(r) for r in R],open(D+'/now.json','w')); print(N,'pictures',n,'pieces')
 P
 # a machine hangs now and then: after eight minutes everything is started again, three times at most
-ok=; for i in 1 2 3; do timeout 480 python3 -u $S run shorts-$ID $D/jobs.json $D/up/studio.tgz kit/film.mjs kit/cam4k.mjs && { ok=1; break; }; echo "AGAIN $i"; done; [ -n "$ok" ] || exit 1; rm -r $D/up
+ok=; for i in 1 2 3; do timeout ${LONG:-480} python3 -u $S run shorts-$ID $D/jobs.json $D/up/studio.tgz kit/film.mjs kit/cam4k.mjs && { ok=1; break; }; echo "AGAIN $i"; done; [ -n "$ok" ] || exit 1; rm -r $D/up
 python3 -c "import json;print('\n'.join(json.load(open('$D/now.json'))))" | xargs -P 5 -I{} python3 $S fetch shorts-$ID {} $D/seg/{} > /dev/null; ls $D/seg | wc -l; echo SHOT $ID

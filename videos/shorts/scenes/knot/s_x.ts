@@ -8,6 +8,6 @@ const P = plan as unknown as Plan, w = words('x'), t0 = w('wind a thread') - 0.4
 const pl = (...k: [number, number][]): Plan => ({ end: 0, parts: k.slice(1).map((q, i) => ({ at: [k[i][0], q[0]], film: [k[i][1], q[1]] })) }) as Plan;
 const mark = (y = 1290, x = 850) => (s: any, F: any) => cornerMark(s, F(P.end - 2.7), 190, x, y, 2);
 export const shots: Record<string, Shot> = {
-	hook: film(S.knots, { a: 0, b: t0, plan: pl([0, 279], [t0, 280.7]), z: 0.95, y: 760, fin: 0, text: () => false }),
+	hook: film(S.knots, { a: 0, b: t0, plan: pl([0, 279], [t0, 279.85]), z: 0.95, y: 760, fin: 0, text: () => false }),
 	knots: film(S.knots, { a: t0, b: P.end, plan: P, to: S.knots.b + 5, z: 0.95, y: 760, fout: 0.5, text: () => false, extra: mark() })
 }; void seg; void lerp; void pl; void mark; void THREE; void rise;

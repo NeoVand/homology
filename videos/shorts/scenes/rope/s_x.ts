@@ -11,5 +11,5 @@ export const shots: Record<string, Shot> = {
 	hook: film(S.cat, { a: 0, b: t0, plan: pl([0, 288.4], [t0, 291.6]), z: 0.8, y: 800, fin: 0, ts: 1 }),
 	earth: film(S.earth, { a: t0, b: tc, plan: P, z: 0.92, y: 640, ts: 0.9 }),
 	cat: film(S.cat, { a: tc, b: t1, plan: P, z: 0.8, y: 800, ts: 1, fin: 0 }),
-	why: film(S.why, { a: t1, b: P.end, plan: P, keys: [[w('and what about') - 0.2, 309.2], [w('how far does') + 0.6, 310.5], [w("it's sixteen centimeters again") + 0.1, 311.4]], to: S.why.b - 0.9, z: 0.95, y: 640, ts: 0.92, fout: 0.5, extra: mark() })
+	why: film(S.why, { a: t1, b: P.end, plan: P, keys: [[w('and what about') - 0.2, 309.2], [w('how far does') + 0.6, 310.5], [w("it's sixteen centimeters again") + 0.1, 311.4]], to: S.why.b + 12, z: 0.95, y: 640, ts: 0.92, fout: 0.5, extra: mark() })
 }; void seg; void lerp; void pl; void mark; void THREE; void rise;

@@ -11,5 +11,5 @@ export const shots: Record<string, Shot> = {
 	hook: film(S.sat, { a: 0, b: t0, plan: pl([0, 1090.6], [w('all five were'), 1094.2], [t0, 1097.8]), z: 0.74, y: 600, fin: 0, ts: 1, text: (src) => (src === '1982' ? false : undefined) }),
 	coin: film(S.coin, { a: t0, b: t1, plan: P, z: 0.86, y: 640, ts: 0.85 }),
 	road: film(S.road, { a: t1, b: t2, plan: P, z: 0.8, y: 720, ts: 1 }),
-	sat: film(S.sat, { a: t2, b: P.end, plan: P, to: S.sat.b - 0.8, z: 0.74, y: 600, ts: 1, fout: 0.5, extra: mark() })
+	sat: film(S.sat, { a: t2, b: P.end, plan: P, to: S.sat.b + 12, z: 0.74, y: 600, ts: 1, fout: 0.5, extra: mark() })
 }; void seg; void lerp; void pl; void mark; void THREE; void rise;

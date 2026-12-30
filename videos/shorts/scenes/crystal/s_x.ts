@@ -11,5 +11,5 @@ export const shots: Record<string, Shot> = {
 	hook: film(S.hall, { a: 0, b: t0, plan: pl([0, 575.2], [t0, 581.6]), z: 1, x: 960, y: 540, ts: 1, fin: 0, text: (src) => (/sigma|frac/.test(src) ? false : undefined) }),
 	thin: film(S.crystal2, { a: t0, b: t1, plan: P, z: 0.8, y: 700 }),
 	hall: film(S.hall, { a: t1, b: t2, plan: P, z: 1, x: 960, y: 540, ts: 1, text: (src) => (/sigma|frac/.test(src) ? false : undefined) }),
-	chern: film(S.chern, { a: t2, b: P.end, plan: P, z: 1, x: 960, y: 540, ts: 1, fout: 0.5, text: (src) => (!src.includes('<img') && /int|2016/.test(src) ? false : undefined), extra: mark() })
+	chern: film(S.chern, { a: t2, b: P.end, plan: P, to: S.chern.b + 5, z: 1, x: 960, y: 540, ts: 1, fout: 0.5, text: (src) => (!src.includes('<img') && /int|2016/.test(src) ? false : undefined), extra: mark() })
 }; void seg; void lerp; void pl; void mark; void THREE; void rise;

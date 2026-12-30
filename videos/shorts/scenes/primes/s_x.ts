@@ -10,5 +10,5 @@ const mark = (y = 1290, x = 850) => (s: any, F: any) => cornerMark(s, F(P.end - 
 export const shots: Record<string, Shot> = {
 	hook: film(S.star, { a: 0, b: t0, plan: pl([0, 111.6], [t0, 120.4]), z: 0.95, y: 740, fin: 0, ts: 1 }),
 	star: film(S.star, { a: t0, b: t1, plan: P, z: 0.95, y: 740, ts: 1 }),
-	clock: film(S.clock, { a: t1, b: P.end, plan: P, z: (t) => lerp(0.9, 0.7, seg(t, tse - 1.1, tse + 0.2)), y: (t) => lerp(740, 720, seg(t, tse - 1.1, tse + 0.2)), ts: 0.92, fout: 0.5, extra: mark() })
+	clock: film(S.clock, { a: t1, b: P.end, plan: P, to: S.clock.b + 14, z: (t) => lerp(0.9, 0.7, seg(t, tse - 1.1, tse + 0.2)), y: (t) => lerp(740, 720, seg(t, tse - 1.1, tse + 0.2)), ts: 0.92, fout: 0.5, extra: mark() })
 }; void seg; void lerp; void pl; void mark; void THREE; void rise;
