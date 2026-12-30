@@ -1,0 +1,23 @@
+// painted rooms one behind the other, each with an open door in the middle of its back wall. The painting is thrown onto the walls of a real room from the place where it was painted, so one can walk through it.
+import { THREE } from './kit';
+import { LIB } from '../v4/river';
+export interface RoomDef { file: string; /** the doorway in the picture: x, y, w, h as parts of its width and height */ door: [number, number, number, number]; /** left, right, top and bottom of the back wall in the picture */ wall: [number, number, number, number]; sw: [number, number] }
+export const ROOMS: RoomDef[] = [
+	{ file: 'enf1', door: [0.4362, 0.4131, 0.1270, 0.3501], wall: [0.235, 0.775, 0.195, 0.7745], sw: [0.638, 0.580] },
+	{ file: 'enf2', door: [0.4355, 0.3936, 0.1296, 0.3574], wall: [0.0, 1.0, 0.150, 0.7625], sw: [0.645, 0.576] },
+	{ file: 'enf3', door: [0.4388, 0.4316, 0.1227, 0.3232], wall: [0.125, 0.875, 0.115, 0.7560], sw: [0.619, 0.594] }
+];
+export const RL = 10, WP = 2 * RL * Math.tan((12 * Math.PI) / 180) * (16 / 9) * 1.03, HP = WP / 1.5;
+/** a place of the picture on the back wall of room i, in the world */
+export const spot = (i: number, x: number, y: number, z = 0.02) => new THREE.Vector3((x - 0.5) * WP, (0.5 - y) * HP, -RL * (i + 1) + z);
+export async function enfilade(R: RoomDef[] = ROOMS, order = -40) {
+	const g = new THREE.Group(), rooms = await Promise.all(R.map(async (d, i) => {
+		const T = await new THREE.TextureLoader().loadAsync(`/v7/${d.file}.webp`); T.colorSpace = THREE.NoColorSpace; T.anisotropy = 16; T.generateMipmaps = true; T.minFilter = THREE.LinearMipmapLinearFilter; const u = { T: { value: T }, on: { value: 1 }, amb: { value: 0.05 }, to: { value: new THREE.Vector4(0.5, 0.5, 0.12, 0) }, k: { value: 1 }, dr: { value: new THREE.Vector4(...d.door) }, z0: { value: -RL * i }, gl: { value: new THREE.Vector4(0, 0, 0, 0) } };
+		const m = new THREE.ShaderMaterial({ uniforms: u, side: THREE.DoubleSide, transparent: true, vertexShader: 'varying vec3 p; void main(){ p=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: LIB + `uniform sampler2D T; uniform float on,amb,k,z0; uniform vec4 to,dr,gl; varying vec3 p; void main(){ float d=z0-p.z; vec2 q=vec2(.5+p.x/d*${(RL / WP).toFixed(5)},.5-p.y/d*${(RL / HP).toFixed(5)}); vec2 e=clamp(q,vec2(.001),vec2(.999)); vec2 a=(q-dr.xy)/dr.zw; bool bk=p.z<z0-${(RL - 0.001).toFixed(3)}; if(bk&&a.x>0.&&a.x<1.&&a.y>0.&&a.y<1.) discard; vec3 t=texture2D(T,vec2(e.x,1.-e.y)).rgb; vec3 b=pow(t,vec3(1.25)); float mu=dot(b,vec3(.35,.5,.15)); vec3 dark=mix(vec3(mu),b,.55)*vec3(.34,.44,.80)*amb*5.; vec2 w=(q-to.xy)*vec2(1.5,1.); float r=length(w)/to.z; float tr=(1.-smoothstep(.62,1.0,r))*(.80+.30*exp(-r*r*3.)); vec3 lt=mix(b,vec3(mu),.22); vec3 c=mix(dark,b*1.12,on)+lt*vec3(1.30,1.16,.92)*tr*to.w*(1.-.8*on); vec2 gd=(q-gl.xy)*vec2(1.5,1.); c+=b*vec3(1.,.75,.35)*gl.w*3.*exp(-dot(gd,gd)/(gl.z*gl.z)); c+=(h1(gl_FragCoord.xy)-.5)/255.; gl_FragColor=vec4(c,k); }` });
+		/* the box: the back wall as it stands in the picture, and floor, ceiling and side walls from there to where one looks from */ const [x0, x1, y0, y1] = d.wall, X0 = Math.min(x0, 0) === x0 && x0 > 0 ? (x0 - 0.5) * WP : -0.62 * WP, X1 = x1 < 1 ? (x1 - 0.5) * WP : 0.62 * WP, YT = (0.5 - y0) * HP, YB = (0.5 - y1) * HP, zb = -RL * (i + 1), zf = -RL * i - 0.35, P: number[] = [], I: number[] = [], quad = (...c: number[][]) => { const b = P.length / 3; c.forEach((v) => P.push(...v)); I.push(b, b + 1, b + 2, b, b + 2, b + 3); };
+		quad([X0, YB, zb], [X1, YB, zb], [X1, YT, zb], [X0, YT, zb]); quad([X0, YB, zf], [X1, YB, zf], [X1, YB, zb], [X0, YB, zb]); quad([X0, YT, zb], [X1, YT, zb], [X1, YT, zf], [X0, YT, zf]); quad([X0, YB, zf], [X0, YB, zb], [X0, YT, zb], [X0, YT, zf]); quad([X1, YB, zb], [X1, YB, zf], [X1, YT, zf], [X1, YT, zb]);
+		const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setIndex(I); const o = new THREE.Mesh(geo, m); o.frustumCulled = false; o.renderOrder = order; g.add(o); return { u, o, d };
+	}));
+	const bl = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), new THREE.ShaderMaterial({ transparent: true, uniforms: { k: { value: 1 } }, vertexShader: 'void main(){ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'uniform float k; void main(){ gl_FragColor=vec4(0.,0.,0.,k); }' })); bl.position.z = -RL * R.length - 0.6; bl.renderOrder = order - 1; bl.frustumCulled = false; g.add(bl);
+	return { g, rooms, fade(k: number) { rooms.forEach((r) => (r.u.k.value = k)); (bl.material as THREE.ShaderMaterial).uniforms.k.value = k; g.visible = k > 0.003; } };
+}

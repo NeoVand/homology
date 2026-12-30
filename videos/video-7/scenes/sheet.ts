@@ -1,0 +1,32 @@
+// the printed page of video 7: one theorem, one proof. A slightly curved sheet of warm paper in a dark room, read by a light.
+// Every word and every sign can be found by its name, so that a light, a thread or a pencil can stand on it (typeset by series/ep07/cake/sheet.mjs)
+import { THREE, clamp } from './kit';
+import PL from './sheet_places.json';
+type P = { n: string; t: string; x0: number; y0: number; x1: number; y1: number };
+/** a place on the page, in the px of the typesetting: the page is 1000 wide and 1280 high */
+export type Rect = [number, number, number, number];
+export const SW = 2.6, SH = SW * 1.28, L = PL as P[];
+const box = (q: P[]): Rect => [Math.min(...q.map((p) => p.x0)), Math.min(...q.map((p) => p.y0)), Math.max(...q.map((p) => p.x1)), Math.max(...q.map((p) => p.y1))];
+/** the signs of the formula and the headings: theorem, proof, one, plus1, c2, plus2, c4, qed; sum = the whole formula; n = the letter in the first line */
+export const sign = (name: string): Rect => { if (name === 'sum') return box(L.filter((p) => ['one', 'plus1', 'c2', 'plus2', 'c4'].includes(p.n))); const q = L.find((p) => p.n === name); if (!q) throw new Error('no sign ' + name + ' on the page'); return [q.x0, q.y0, q.x1, q.y1]; };
+/** a phrase, as one rectangle for every line of the page it runs over (letters only: 'if no three lines meet in one point'); nth = which one, if it occurs several times. The height is the height of the letters */
+export function find(phrase: string, nth = 0): Rect[] {
+	const W = phrase.toLowerCase().split(/\s+/), T = L.filter((p) => p.t && !['one', 'plus1', 'c2', 'plus2', 'c4', 'qed'].includes(p.n)); let hit = -1; for (let i = 0; i + W.length <= T.length; i++) if (W.every((w, k) => T[i + k].t === w) && nth-- === 0) { hit = i; break; } if (hit < 0) throw new Error('not on the page: ' + phrase);
+	const q = T.slice(hit, hit + W.length), out: P[][] = []; for (const p of q) { const l = out[out.length - 1]; if (l && Math.abs(l[0].y0 - p.y0) < 12) l.push(p); else out.push([p]); } return out.map((l) => { const [x0, y0, x1, y1] = box(l); const m = (y0 + y1) / 2; return [x0, m - 21, x1, m + 19]; });
+}
+export interface Lamp { r: Rect; /** 0…1 */ k: number; c?: [number, number, number]; /** how far the light reaches over the edges, px */ pad?: number }
+export async function theorem(o: { order?: number; bend?: number } = {}) {
+	const T = await new THREE.TextureLoader().loadAsync('/v7/sheet_theorem.webp'); T.colorSpace = THREE.NoColorSpace; T.anisotropy = 16; T.generateMipmaps = true; T.minFilter = THREE.LinearMipmapLinearFilter;
+	const u = { T: { value: T }, k: { value: 1 }, cu: { value: o.bend ?? 0.10 }, all: { value: 0.75 }, B: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, 0, 0)) }, C: { value: Array.from({ length: 8 }, () => new THREE.Vector4(1, 0.8, 0.45, 0)) }, Pd: { value: new Array(8).fill(16) as number[] } };
+	/* the sheet lifts a little at its right side and at the lower corner, like paper that has been turned over */ const z = (x: number, y: number, c = u.cu.value) => c * (1.35 * Math.pow(Math.max(0, x), 2) + 0.45 * Math.pow(Math.max(0, -x), 2) + 0.55 * Math.max(0, x) * Math.max(0, 0.64 - y)), BEND = `float zz(vec2 p){ float r=max(0.,p.x),l=max(0.,-p.x); return cu*(1.35*r*r+.45*l*l+.55*r*max(0.,.64-p.y)); }`;
+	const geo = new THREE.PlaneGeometry(1, 1.28, 60, 60), g = new THREE.Group(), m = new THREE.Mesh(geo, new THREE.ShaderMaterial({ transparent: true, depthWrite: true, side: THREE.DoubleSide, uniforms: u, vertexShader: `uniform float cu; varying vec2 q; varying vec3 N,W; ${BEND} void main(){ vec2 p=position.xy; q=p+vec2(.5,.64); vec3 w=vec3(p,zz(p)); float e=.002; N=normalize(mat3(modelMatrix)*vec3(-(zz(p+vec2(e,0.))-zz(p-vec2(e,0.)))/(2.*e),-(zz(p+vec2(0.,e))-zz(p-vec2(0.,e)))/(2.*e),1.)); vec4 v=modelMatrix*vec4(w,1.); W=v.xyz; gl_Position=projectionMatrix*viewMatrix*v; }`, fragmentShader: `uniform sampler2D T; uniform float k,all; uniform vec4 B[8],C[8]; uniform float Pd[8]; varying vec2 q; varying vec3 N,W; float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); } float nz(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y); }
+	void main(){ if(k<.004) discard; vec2 e=vec2(.5,.64)-abs(q-vec2(.5,.64)); float d=min(e.x,e.y); float ink=1.-texture2D(T,vec2(q.x,q.y/1.28)).r; vec2 y=vec2(q.x,1.28-q.y)*1000.; vec3 n=normalize(N); if(dot(n,cameraPosition-W)<0.) n=-n;
+	 float grain=.965+.035*nz(q*430.)+.018*(nz(q*vec2(9.,64.))-.5)+.05*(nz(q*4.)-.5); vec3 P=vec3(1.,.930,.800)*grain; vec2 lp=(q-vec2(.36,.92))*vec2(.90,.72); float pool=exp(-dot(lp,lp)*2.5); float L=all*(.40+.90*pool)*(.60+.50*max(0.,dot(n,normalize(vec3(-.45,.55,.85)))));
+	 vec3 add=vec3(0.); for(int i=0;i<8;i++){ if(C[i].w<.002) continue; vec2 a=vec2(max(max(B[i].x-y.x,y.x-B[i].z),0.),max(max(B[i].y-y.y,y.y-B[i].w),0.)); float D=length(a)/Pd[i]; add+=C[i].rgb*C[i].w*exp(-D*D*.9)*(.88+.12*nz(y*.02+3.)); }
+	 vec3 warm=mix(vec3(.86,.84,.92),vec3(1.05,.985,.90),pool); vec3 c=P*L*warm+P*add*max(.12,.56-.36*L); c=mix(c,vec3(.050,.045,.070)+add*.05,ink*.96); c*=1.-.40*exp(-max(d,0.)/.0045); c+=vec3(1.,.86,.62)*.20*L*exp(-pow((d-.0016)/.0014,2.)); gl_FragColor=vec4(c,k); }` }));
+	m.scale.setScalar(SW); m.renderOrder = o.order ?? 2; m.frustumCulled = false; g.add(m);
+	const local = (x: number, y: number, h = 0.004) => new THREE.Vector3((x / 1000 - 0.5) * SW, (0.64 - y / 1000) * SW, z(x / 1000 - 0.5, 0.64 - y / 1000) * SW + h);
+	return { g, m, u, /** how much of the page is there */ fade: (k: number) => { u.k.value = k; g.visible = k > 0.003; }, /** the light of the room on the paper: 0.75 is a page one can read at ease, 0.35 a page that has stepped back */ room: (v: number) => { u.all.value = v; }, bend: (c: number) => { u.cu.value = c; },
+		/** the lights of this moment (up to 8), each on a rectangle; the others go out */ lamps: (A: Lamp[]) => { for (let i = 0; i < 8; i++) { const l = A[i]; if (!l || l.k < 0.002) { u.C.value[i].w = 0; continue; } u.B.value[i].set(l.r[0], l.r[1], l.r[2], l.r[3]); const c = l.c ?? [1, 0.80, 0.42]; u.C.value[i].set(c[0], c[1], c[2], clamp(l.k)); u.Pd.value[i] = l.pad ?? 16; } },
+		/** a place on the paper in the page's own space: px of the typesetting; h = height over the paper */ local, /** the same in the world (after g has been placed) */ world: (x: number, y: number, h = 0.004) => { g.updateWorldMatrix(true, false); return g.localToWorld(local(x, y, h)); } };
+}
