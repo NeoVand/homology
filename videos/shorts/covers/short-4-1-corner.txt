@@ -1,0 +1,26 @@
+TITLE
+A Corner Is a Place Where Something Is Missing
+
+DESCRIPTION
+Four squares lie flat on the table. Take one away, close the gap, and the paper stands up by itself. It has to: there isn’t enough left to lie flat.
+
+From the full film: 4. How Do You Tell Someone Where a Point Is? Coordinates, Graphs and Angles
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #geometry #curvature
+
+RELATED VIDEO
+4. How Do You Tell Someone Where a Point Is? Coordinates, Graphs and Angles
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+geometry, corner of a cube, angle defect, curvature, polyhedra, math, topology
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

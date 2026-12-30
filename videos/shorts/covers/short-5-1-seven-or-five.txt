@@ -1,0 +1,23 @@
+TITLE
+Two Lines Look the Same. One Is 5 Long, One Is 7.
+
+DESCRIPTION
+A taxi drives seven blocks, a bird flies five. Let the taxi turn more and more often, and its way looks just like the bird's. So why does it stay seven?
+
+From the full film: 5. How Far Is It for a Bird? Distance, from Pythagoras to a Ring Nobody Drew
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #geometry #topology
+
+RELATED VIDEO
+5. How Far Is It for a Bird? Distance, from Pythagoras to a Ring Nobody Drew
+
+TAGS
+taxicab geometry, Manhattan distance, staircase paradox, Pythagorean theorem, Euclidean distance, geometry, math, topology
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

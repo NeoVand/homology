@@ -23,7 +23,7 @@ export function film(shot: Shot, o: FilmOpts): Shot {
 		s.orbit = (az, el, d, c = [0, 0, 0], off = [0, 0]) => { const t = F(T), z = num(o.z, t, 1); s.cam.fov = (2 * Math.atan(T0 / z) * 180) / Math.PI; if (o.cam) [az, el, d, c] = o.cam(t, az, el, d, c); s.cam.updateProjectionMatrix(); orbit(az, el, d, c, [off[0] * z + X(t) - 540, off[1] * z + Y(t) - 960]); };
 		s.tex = (src, q) => { const z = num(o.z, A, 1); const p = { ...q, x: X(A) + (q.x - 960) * z, y: Y(A) + (q.y - 540) * z, s: (q.s ?? 64) * (o.ts ?? 1.25) }; if (o.text?.(src, p) === false) { p.in = 1e9; } return tex(src, p); };
 		const word = s.word.bind(s); s.word = (src, q) => { const z = num(o.z, A, 1), p = { ...q, x: X(A) + (q.x - 960) * z, y: Y(A) + (q.y - 540) * z }; if (o.text?.(src, p) === false) p.in = 1e9; return word(src, p); };
-		await shot.make(s); const N = night(s); o.extra?.(s, F, () => T); const i = o.fin ?? 0.45, e = o.fout ?? 0.45;
+		await shot.make(s); const N = night(s); o.extra?.(s, F, () => T); const i = o.fin ?? 0.3, e = o.fout ?? 0.3;
 		s.at = (x: number) => { T = x; N((i ? seg(x, a, a + i) : 1) * (e ? 1 - seg(x, b - e, b - 0.03) : 1)); at(F(x)); };
 	} };
 }

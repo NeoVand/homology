@@ -1,0 +1,26 @@
+TITLE
+In Manhattan, Circles Have Corners
+
+DESCRIPTION
+A bird, a taxi and a king on a chessboard all go five, in every direction. A circle is everything that’s five away from the middle, so what it looks like depends on how you measure.
+
+From the full film: 5. How Far Is It for a Bird? Distance, from Pythagoras to a Ring Nobody Drew
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #geometry #manhattan
+
+RELATED VIDEO
+5. How Far Is It for a Bird? Distance, from Pythagoras to a Ring Nobody Drew
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+taxicab geometry, Manhattan distance, metric, Chebyshev distance, unit circle, geometry
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

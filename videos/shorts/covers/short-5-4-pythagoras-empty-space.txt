@@ -1,0 +1,26 @@
+TITLE
+Pythagoras, Without a Single Calculation
+
+DESCRIPTION
+Four copies of one triangle in a square frame. Slide them, and watch the empty space: it can change its shape, but it can’t change its size.
+
+From the full film: 5. How Far Is It for a Bird? Distance, from Pythagoras to a Ring Nobody Drew
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #geometry #pythagoras
+
+RELATED VIDEO
+5. How Far Is It for a Bird? Distance, from Pythagoras to a Ring Nobody Drew
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+Pythagorean theorem, visual proof, proof without words, geometry, a squared plus b squared, math
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no
