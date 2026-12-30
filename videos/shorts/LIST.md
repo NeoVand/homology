@@ -36,7 +36,7 @@
 | 6 | `short-6-3-the-button-is-a-typo` | `scenes/*/spec.py` | The Most Famous Button on a Calculator Is a Typo | with the user |
 | 6 | `short-6-4-pizza-becomes-a-rectangle` | `scenes/*/spec.py` | Turn a Pizza into a Rectangle | with the user |
 | 6 | `short-6-5-inside-a-letter` | `scenes/*/spec.py` | How Does a Computer Know What’s Inside a Letter? | with the user |
-| 6 | `short-6-6-number-you-cant-push` | `scenes/*/spec.py` | A Number That You Can’t Push | being filmed |
+| 6 | `short-6-6-number-you-cant-push` | `scenes/*/spec.py` | A Number That You Can’t Push | with the user |
 | 6 | `short-6-7-trapping-the-circle` | `scenes/*/spec.py` | How Archimedes Trapped the Circle | with the user |
 | 6 | `short-6-8-spring-circle-wave` | `scenes/*/spec.py` | A Circle, a Spring and a Wave Are the Same Walk | with the user |
 | 1 | `short-1-6-ring-you-can-cut-twice` | `scenes/*/spec.py` | Cut This Ring Twice. It Won’t Fall Apart. | being filmed |
