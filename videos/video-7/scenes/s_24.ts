@@ -20,7 +20,7 @@ export const shots: Record<string, Shot> = {
 		}
 	},
 	square: {
-		a: w('in a book each') + 0.25, b: words('page')("so let's do it once") - 0.4,
+		a: w('in a book each') + 0.25, b: 566.12,
 		async make(s) {
 			const tp = w('has a word at the') + 0.35, en = w('and at the end of a proof') - 0.1, sq = w('a small square') - 0.1, br = w('that you can breathe') - 0.1, P = await theorem({ order: 4, text: 'jobs' }), DK = await deskTop(s); s.add(P.g); const H = ['definition', 'theorem', 'proof'].map(at), q = at('qed'), cx = (q[0] + q[2]) / 2, cy = (q[1] + q[3]) / 2, h = (q[2] - q[0]) / 2, body: R4[] = [[104, 200, 800, 445], [104, 595, 800, 770], [104, 930, 850, 1158]], cl: [number, number, number][] = [[1, 0.78, 0.40], [0.40, 0.94, 0.90], [0.66, 0.62, 1]], sqr = chain([V(), V(1), V(1, 1), V(0, 1)], true, { width: 3.2, halo: 20, tint: 'violet' as any, order: 9, depth: false }); s.add(sqr.mesh);
 			s.on((t) => {
