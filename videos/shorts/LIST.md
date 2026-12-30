@@ -2,7 +2,7 @@
 
 | film | short | times in the film | title | state |
 |---|---|---|---|---|
-| 5 | `short-5-1-seven-or-five` | new opening; 2:11.9–2:15.4, 5:15.2–5:36.5, 5:38.7–6:02.7, 7:02.7–7:12.7 | Two Lines Look the Same. One Is 5 Long, One Is 7. | draft |
+| 5 | `short-5-1-seven-or-five` | new opening; 2:11.9–2:15.4, 5:15.2–5:36.5, 5:38.7–6:02.7, 7:02.7–7:12.7 | Two Lines Look the Same. One Is 5 Long, One Is 7. | shown, with and without words |
 
 ## The next ones, in the order in which I would make them
 
