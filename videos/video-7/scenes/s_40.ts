@@ -1,5 +1,5 @@
 // the lights go on, one after the other: H and its inventor of the word, any shape X, a number n
-import { THREE, type Shot, seg, win, lerp, clamp, V, TAU, line, pebble, who, ring, ball, genusMesh, setGlassFade } from './kit';
+import { THREE, type Shot, seg, win, lerp, clamp, V, TAU, line, bead, who, ring, ball, genusMesh, setGlassFade } from './kit';
 import { X } from './house';
 import { mixc } from './apart';
 import { fronted, pool, stand, GO, IV, N, sign } from './hs';
@@ -37,7 +37,7 @@ export const shots: Record<string, Shot> = {
 		a: T.n - 0.35, b: T.door - 0.25,
 		async make(s) {
 			const G = await onTour(s), g = G.D.g, XX = [905, 1262, 1619], C = XX.map(() => ring(0.92, 0.38)) as any[], H = C.map((m, i) => { const q = new THREE.Group(); q.add(m); g.add(q); q.position.copy(G.D.P(XX[i], 470)); return q; }), tor = (u: number, v: number, o: THREE.Vector3, e = 1.02) => o.set((0.92 + 0.38 * e * Math.cos(v)) * Math.cos(u), 0.38 * e * Math.sin(v), (0.92 + 0.38 * e * Math.cos(v)) * Math.sin(u));
-			const pt = pebble(V(), 'gold', 0.10, 9), la = line(H[1], (x, o) => tor(TAU * x + 1.9, 1.0, o), 'gold', { width: 2.8, halo: 16, waves: 2, order: 9 }, 300), lb = line(H[1], (x, o) => tor(1.15, TAU * x + 1.0, o), 'rose', { width: 2.8, halo: 16, waves: 2, order: 9 }, 220); const coil = line(H[2], (x, o) => tor(TAU * x * 0.9999 + 1.2, TAU * 26 * x, o), 'teal', { width: 1.7, halo: 9, waves: 3, order: 9 }, 2600); H[0].add(pt); tor(1.35, 1.05, pt.position);
+			const pt = bead(V(), 'gold', 0.10, 9), la = line(H[1], (x, o) => tor(TAU * x + 1.9, 1.0, o), 'gold', { width: 2.8, halo: 16, waves: 2, order: 9 }, 300), lb = line(H[1], (x, o) => tor(1.15, TAU * x + 1.0, o), 'rose', { width: 2.8, halo: 16, waves: 2, order: 9 }, 220); const coil = line(H[2], (x, o) => tor(TAU * x * 0.9999 + 1.2, TAU * 26 * x, o), 'teal', { width: 1.7, halo: 9, waves: 3, order: 9 }, 2600); H[0].add(pt); tor(1.35, 1.05, pt.position);
 			const lab = XX.map((x, i) => s.tex(`n=${i}`, { x, y: 720, s: 78, in: [T.dim + 0.45 * i, 0.5] })), oneS = s.tex('1', { x: 0, y: 0, s: 170, c: GO });
 			s.on((t) => {
 				const o = seg(t, s.a + 0.3, s.a + 1.3) * (1 - seg(t, s.b - 0.7, s.b - 0.05)), pick = seg(t, T.one - 0.1, T.one + 0.7), ch = seg(t, T.one, T.one + 0.6) * 0; G.at(t, { hide: [0, ch], hush: o }); G.P.at(1330, 540, 760, 640, 0.88 * o);

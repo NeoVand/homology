@@ -1,5 +1,5 @@
 // the door, the boundary and the two short words
-import { THREE, type Shot, seg, win, lerp, clamp, V, TAU, line, straight, pebble, who, chain, setGlassFade } from './kit';
+import { THREE, type Shot, seg, win, lerp, clamp, V, TAU, line, straight, bead, who, chain, setGlassFade } from './kit';
 import { X } from './house';
 import { mixc } from './apart';
 import { GO, IV, sign } from './hs';
@@ -22,7 +22,7 @@ export const shots: Record<string, Shot> = {
 		async make(s) {
 			const G = await onTour(s), g = G.D.g, CX = 1370, S = 1.24, fr = s.tex('\\dfrac{\\p{d}{\\partial}\\p{z}{z}}{\\p{y}{\\partial x}}', { x: CX, y: 500, s: 170, parts: { z: { in: T.paris + 0.1, out: [T.borrow - 0.2, 0.6] }, y: { in: T.paris + 0.1, out: [T.borrow - 0.2, 0.6] } } }), six = s.tex('\\partial', { x: CX, y: 500, s: 330, c: GO, in: [T.six + 1.0, 0.7], out: [T.paris - 0.4, 0.5] }), bd = s.word('boundary', { x: CX, y: 812, s: 104, c: GO, in: [T.bound + 0.45, 0.6] });
 			(fr.el.querySelector('.p-d') as HTMLElement).style.color = GO; fr.el.querySelectorAll<HTMLElement>('.frac-line').forEach((e) => { e.style.transition = 'none'; }); const bar = fr.el.querySelector<HTMLElement>('.frac-line')!;
-			const tri = pillow(TRI, 0.20, 4), tg = new THREE.Group(); tg.add(tri.g); g.add(tg); const ed = [0, 1, 2].map((i) => line(g, () => {}, 'gold', { width: 3.4, halo: 20, waves: 1, order: 9, depth: false }, 30)), ar = [0, 1, 2].map(() => { const c = chain([V(), V(0, 1), V(1)], false, { width: 3.2, halo: 15, tint: 'gold' as any, order: 9, depth: false }); g.add(c.mesh); return c; }), dot = pebble(V(), 'gold', 0.09, 9); g.add(dot);
+			const tri = pillow(TRI, 0.20, 4), tg = new THREE.Group(); tg.add(tri.g); g.add(tg); const ed = [0, 1, 2].map((i) => line(g, () => {}, 'gold', { width: 3.4, halo: 20, waves: 1, order: 9, depth: false }, 30)), ar = [0, 1, 2].map(() => { const c = chain([V(), V(0, 1), V(1)], false, { width: 3.2, halo: 15, tint: 'gold' as any, order: 9, depth: false }); g.add(c.mesh); return c; }), dot = bead(V(), 'gold', 0.09, 9); g.add(dot);
 			const home = G.D.P(CX, 452);
 			s.on((t) => {
 				const o = seg(t, s.a + 0.8, s.a + 1.8) * (1 - seg(t, s.b - 0.7, s.b - 0.05)); G.at(t, { yl: [0, 0, 0, 0, 0, win(t, T.paris, s.b, 0.5)], hush: o }); G.P.at(CX, 540, 780, 680, 0.90 * o); for (const i of [fr, six, bd]) i.o = o; bar.style.opacity = (seg(t, T.paris + 0.1, T.paris + 0.8) * (1 - seg(t, T.borrow - 0.2, T.borrow + 0.4))).toFixed(3);

@@ -1,5 +1,5 @@
 // the whole line, aloud; the words put back; what is left on a sphere and on a torus; and Emmy Noether
-import { THREE, type Shot, words, seg, win, key, lerp, clamp, V, TAU, line, pebble, who, ring, ball, setGlassFade } from './kit';
+import { THREE, type Shot, words, seg, win, key, lerp, clamp, V, TAU, line, bead, who, ring, ball, setGlassFade } from './kit';
 import { SRC, NAMES, sign, N } from './house';
 import { apart, mixc, perUnit } from './apart';
 import { fronted, pool, stand, GO, IV } from './hs';
@@ -29,7 +29,7 @@ export const shots: Record<string, Shot> = {
 		a: W.sph - 0.35, b: W.num - 0.35,
 		async make(s) {
 			const F = await fronted(s), P = pool(s), D = stand(s), g = D.g, RS = 1.16, SM = ball(RS) as any, TM = ring(R1, R2) as any, SG = new THREE.Group(), TG = new THREE.Group(); SG.add(SM); TG.add(TM); g.add(SG, TG); const X1 = 575, X2 = 1345, CY = 400;
-			const lp = line(SG, () => {}, 'gold', { width: 2.8, halo: 17, waves: 2, order: 8 }, 300), la = line(TG, (x, o) => tor(TAU * x + 1.9, 1.0, o), 'gold', { width: 2.8, halo: 17, waves: 2, order: 8 }, 340), lb = line(TG, (x, o) => tor(1.12, TAU * x + 1.0, o), 'rose', { width: 2.8, halo: 17, waves: 2, order: 8 }, 240), da = pebble(V(), 'gold', 0.075, 9), db = pebble(V(), 'rose', 0.075, 9); TG.add(da, db); const n0 = s.tex('0', { x: X1, y: 760, s: 140, c: TE, in: [W.none + 0.2, 0.6] }), n2 = s.tex('2', { x: X2, y: 760, s: 140, c: TE, in: [W.short + 0.9, 0.6] });
+			const lp = line(SG, () => {}, 'gold', { width: 2.8, halo: 17, waves: 2, order: 8 }, 300), la = line(TG, (x, o) => tor(TAU * x + 1.9, 1.0, o), 'gold', { width: 2.8, halo: 17, waves: 2, order: 8 }, 340), lb = line(TG, (x, o) => tor(1.12, TAU * x + 1.0, o), 'rose', { width: 2.8, halo: 17, waves: 2, order: 8 }, 240), da = bead(V(), 'gold', 0.075, 9), db = bead(V(), 'rose', 0.075, 9); TG.add(da, db); const n0 = s.tex('0', { x: X1, y: 760, s: 140, c: TE, in: [W.none + 0.2, 0.6] }), n2 = s.tex('2', { x: X2, y: 760, s: 140, c: TE, in: [W.short + 0.9, 0.6] });
 			const ax = new THREE.Vector3(0.36, 0.34, 0.87).normalize(), e1 = new THREE.Vector3(0, 1, 0).addScaledVector(ax, -ax.y).normalize(), e2 = new THREE.Vector3().crossVectors(ax, e1), RR = RS * 1.012;
 			s.on((t) => {
 				const end = 1 - seg(t, s.b - 0.75, s.b - 0.05), k = seg(t, s.a, s.a + 1.0) * end, kt = seg(t, W.tor - 0.5, W.tor + 0.6) * end; s.orbit(lerp(1.4, -4, seg(t, T0 - 0.35, W.sph + 7.65)), -14.2, 14.5, [0, 6.15, 0]); const L = lights(s.a); F.at(t, { ...L, signs: 0, years: 0, dim: 0.45 }); D.at(); P.at(960, 470, 1150, 520, 0.55 * end + 0.0 * k);
