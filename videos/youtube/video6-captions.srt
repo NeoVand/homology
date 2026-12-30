@@ -1,880 +1,1605 @@
 1
-00:00:01,480 --> 00:00:05,459
+00:00:01,500 --> 00:00:05,419
 You're walking around a pond at night,
 with a lantern in your hand.
 
 2
-00:00:05,740 --> 00:00:09,660
-When you get back to the bench where
-you started, somebody is sitting there,
+00:00:05,740 --> 00:00:08,180
+When you get back to the bench
+where you started,
 
 3
-00:00:09,699 --> 00:00:12,489
+00:00:08,220 --> 00:00:11,140
+somebody is sitting there
+with a cup of something hot,
+
+4
+00:00:11,220 --> 00:00:14,009
 and they'd like to know how
 often you've been around.
 
-4
-00:00:12,679 --> 00:00:15,519
+5
+00:00:14,160 --> 00:00:17,099
 But all they can see
 is that you're here now.
 
-5
-00:00:16,859 --> 00:00:20,779
+6
+00:00:18,460 --> 00:00:22,459
 Last time, we packed a ruler,
 and it's no help at all.
 
-6
-00:00:20,980 --> 00:00:24,379
+7
+00:00:22,820 --> 00:00:26,479
 From the bench to the bench,
 the distance is zero.
 
-7
-00:00:24,640 --> 00:00:28,019
+8
+00:00:26,820 --> 00:00:30,439
 It's zero after one round,
 it's zero after ten,
 
-8
-00:00:28,079 --> 00:00:30,359
+9
+00:00:30,579 --> 00:00:33,039
 and it's zero if you've never left.
 
-9
-00:00:30,839 --> 00:00:35,159
+10
+00:00:33,679 --> 00:00:38,079
 So a ruler knows where you are,
 but it doesn't know how you got there.
 
-10
-00:00:35,380 --> 00:00:37,839
-That's what the last
-piece in our bag is for.
-
 11
-00:00:38,100 --> 00:00:43,519
-It looks like something from school,
-a circle, an angle, a sine and a cosine.
+00:00:38,320 --> 00:00:42,800
+For that, we need something that
+looks like school at first, a circle,
 
 12
-00:00:43,659 --> 00:00:46,600
+00:00:42,840 --> 00:00:45,579
+an angle, a sine and a cosine.
+
+13
+00:00:45,799 --> 00:00:48,800
 But at the end of it,
 there's a number that behaves differently
 
-13
-00:00:46,640 --> 00:00:49,199
+14
+00:00:48,840 --> 00:00:51,399
 from every number we've packed so far.
 
-14
-00:00:49,380 --> 00:00:52,299
+15
+00:00:51,600 --> 00:00:54,519
 And with that number, topology begins.
 
-15
-00:00:53,119 --> 00:00:55,299
-So let's take it step by step.
-
 16
-00:00:55,539 --> 00:00:58,219
-First, how long is once around?
+00:00:55,259 --> 00:00:59,559
+And it opens the door to the two big
+words in the title of this course.
 
 17
-00:00:58,539 --> 00:01:01,759
+00:00:59,920 --> 00:01:03,679
+Homology is about ways that come
+back to where they started,
+
+18
+00:01:03,719 --> 00:01:05,440
+like your walk around the pond.
+
+19
+00:01:05,700 --> 00:01:09,380
+And cohomology is about
+whoever keeps count of them.
+
+20
+00:01:09,780 --> 00:01:12,619
+By the end of this walk,
+you'll have met both of them,
+
+21
+00:01:12,659 --> 00:01:14,480
+right here at the water.
+
+22
+00:01:15,359 --> 00:01:17,359
+So let's take it step by step.
+
+23
+00:01:17,540 --> 00:01:20,340
+First, how long is once around?
+
+24
+00:01:20,620 --> 00:01:24,000
 Then, where are you,
 when you've walked a part of the way?
 
-18
-00:01:01,979 --> 00:01:04,659
+25
+00:01:24,200 --> 00:01:26,919
 And then, how often did you go around,
 
-19
-00:01:04,700 --> 00:01:07,359
+26
+00:01:26,959 --> 00:01:29,680
 even if you didn't walk
 in a nice circle at all?
 
-20
-00:01:10,359 --> 00:01:14,400
-The easiest way to measure something
-round is to make it straight.
+27
+00:01:32,120 --> 00:01:36,719
+A circle is simply everyone who's
+equally far from the same point.
 
-21
-00:01:14,680 --> 00:01:18,040
+28
+00:01:36,959 --> 00:01:42,080
+Last time, the birds drew one for us,
+when they all flew off and went five.
+
+29
+00:01:42,260 --> 00:01:46,939
+That's easy to say, but it's hard
+to measure, because a ruler is straight,
+
+30
+00:01:46,980 --> 00:01:49,060
+and a circle never is.
+
+31
+00:01:49,780 --> 00:01:51,320
+So let's make it straight.
+
+32
+00:01:51,519 --> 00:01:54,940
 Take a wheel,
 and put a drop of paint on its rim.
 
-22
-00:01:18,299 --> 00:01:22,520
+33
+00:01:55,140 --> 00:01:59,540
 Then roll it along the ground,
 until the drop touches the ground again.
 
-23
-00:01:23,700 --> 00:01:27,259
+34
+00:02:00,739 --> 00:02:04,539
 Now the whole rim has been
 laid down as a straight line,
 
-24
-00:01:27,299 --> 00:01:29,120
+35
+00:02:04,579 --> 00:02:06,580
 and you can hold a ruler to it.
 
-25
-00:01:30,840 --> 00:01:34,620
+36
+00:02:08,039 --> 00:02:11,900
 It's a bit more than three times
 as long as the wheel is wide.
 
-26
-00:01:34,799 --> 00:01:40,940
+37
+00:02:12,020 --> 00:02:17,900
 Three point one four one five nine,
 and so on, and that number is called pi.
 
-27
-00:01:41,379 --> 00:01:45,260
+38
+00:02:18,240 --> 00:02:22,060
 And it's the same number for a coin,
 and for a Ferris wheel.
 
-28
-00:01:45,359 --> 00:01:46,560
+39
+00:02:22,159 --> 00:02:23,359
 Why should it be?
 
-29
-00:01:47,200 --> 00:01:51,660
+40
+00:02:23,900 --> 00:02:28,379
 Because a large circle is only
 a small one under a magnifying glass.
 
-30
-00:01:52,500 --> 00:01:56,879
+41
+00:02:29,120 --> 00:02:33,540
 The glass makes everything longer
 by the same factor, the way across,
 
-31
-00:01:56,920 --> 00:01:58,200
+42
+00:02:33,580 --> 00:02:34,920
 and the way around.
 
-32
-00:01:58,420 --> 00:02:02,760
+43
+00:02:35,020 --> 00:02:39,480
 So the one still fits into the other
 exactly as often as before.
 
-33
-00:02:03,760 --> 00:02:07,119
+44
+00:02:40,400 --> 00:02:43,800
 The way from the middle
 to the rim is called the radius,
 
-34
-00:02:07,159 --> 00:02:09,659
+45
+00:02:43,840 --> 00:02:46,480
 and the way across is twice as long.
 
-35
-00:02:09,900 --> 00:02:13,340
+46
+00:02:46,620 --> 00:02:50,360
 So the way around is two
 pi times the radius.
 
-36
-00:02:13,500 --> 00:02:18,719
+47
+00:02:50,500 --> 00:02:55,879
 And for a circle with radius one,
 it's simply two pi, a little more than six.
 
-37
-00:02:21,560 --> 00:02:24,300
-Let's say our pond has the radius one.
+48
+00:02:58,379 --> 00:03:01,319
+Rolling a wheel only
+gets you so far, though.
 
-38
-00:02:24,479 --> 00:02:27,840
-One what doesn't matter,
-it could be a hundred steps.
+49
+00:03:01,520 --> 00:03:04,960
+The wheel slips a little,
+and the ruler isn't perfect.
 
-39
-00:02:28,060 --> 00:02:31,800
-Then there's a very simple way
-to say how far you've turned.
+50
+00:03:05,199 --> 00:03:09,340
+More than two thousand years ago,
+Archimedes had a better idea.
 
-40
-00:02:31,919 --> 00:02:34,240
-You just say how far you've walked.
+51
+00:03:09,560 --> 00:03:13,140
+If you can't measure the circle,
+you can still trap it.
 
-41
-00:02:34,979 --> 00:02:37,140
-Half the way around is pi.
+52
+00:03:13,919 --> 00:03:18,439
+He put one polygon inside of it,
+and another one around it.
 
-42
-00:02:37,319 --> 00:02:39,860
-A quarter of the way is half of pi.
+53
+00:03:18,680 --> 00:03:22,340
+They're made of straight sides,
+so he could work out exactly how
 
-43
-00:02:40,340 --> 00:02:42,719
-And once around is two pi.
+54
+00:03:22,379 --> 00:03:23,579
+long they are.
 
-44
-00:02:43,580 --> 00:02:47,640
+55
+00:03:23,719 --> 00:03:28,080
+And the circle has to be longer than
+the one, and shorter than the other.
+
+56
+00:03:28,860 --> 00:03:32,280
+With six corners, there's still
+a lot of room between them.
+
+57
+00:03:32,800 --> 00:03:34,980
+With twelve, it gets tight.
+
+58
+00:03:35,680 --> 00:03:41,140
+He went on until he had ninety-six corners,
+and then he knew the first digits,
+
+59
+00:03:41,199 --> 00:03:43,039
+three point one four.
+
+60
+00:03:44,439 --> 00:03:47,819
+And after him, people wanted
+more and more of them.
+
+61
+00:03:47,900 --> 00:03:54,060
+In 1424, in Samarkand,
+Jamshid al-Kashi wanted pi so exactly that
+
+62
+00:03:54,099 --> 00:03:58,120
+a circle as large as the whole
+universe would come out right to
+
+63
+00:03:58,159 --> 00:04:00,219
+the width of a horse's hair.
+
+64
+00:04:00,460 --> 00:04:05,780
+He worked out sixteen decimal places by
+hand, and every one of them is right.
+
+65
+00:04:06,500 --> 00:04:09,460
+It never ends, and it never repeats.
+
+66
+00:04:09,620 --> 00:04:15,140
+But as soon as anything goes around,
+it's there, even where nobody expects it.
+
+67
+00:04:17,540 --> 00:04:20,259
+Here's one that hardly anybody believes.
+
+68
+00:04:20,560 --> 00:04:25,019
+Put a rope around the whole Earth,
+forty thousand kilometers of it.
+
+69
+00:04:25,639 --> 00:04:30,839
+Now make it just one meter longer,
+and lift it up evenly, everywhere.
+
+70
+00:04:31,100 --> 00:04:32,579
+How high does it float?
+
+71
+00:04:32,779 --> 00:04:34,359
+Could a cat get under it?
+
+72
+00:04:36,660 --> 00:04:40,239
+One meter, on forty thousand kilometers.
+
+73
+00:04:40,399 --> 00:04:42,819
+You'd think that nobody would even notice.
+
+74
+00:04:43,040 --> 00:04:47,359
+But it's sixteen centimeters,
+all the way around the world.
+
+75
+00:04:47,459 --> 00:04:51,019
+So yes, the cat gets through,
+wherever it likes.
+
+76
+00:04:52,300 --> 00:04:54,899
+And the reason is what
+we've just found out.
+
+77
+00:04:54,959 --> 00:04:58,359
+The way around is two pi times the radius.
+
+78
+00:04:58,540 --> 00:05:01,079
+So if the rope gets one meter longer,
+
+79
+00:05:01,120 --> 00:05:04,620
+the radius grows by one
+meter divided by two pi,
+
+80
+00:05:04,660 --> 00:05:06,859
+and that's sixteen centimeters.
+
+81
+00:05:07,060 --> 00:05:09,699
+How large it was before
+doesn't matter at all.
+
+82
+00:05:10,199 --> 00:05:13,159
+With a football,
+it's sixteen centimeters again.
+
+83
+00:05:14,439 --> 00:05:16,299
+And it goes even further.
+
+84
+00:05:16,579 --> 00:05:20,159
+Take a pond with bumps and dents,
+and walk around it,
+
+85
+00:05:20,259 --> 00:05:22,579
+always one step away from the water.
+
+86
+00:05:23,699 --> 00:05:28,819
+Your way is longer than the edge of the
+pond, and it's longer by two pi steps,
+
+87
+00:05:28,860 --> 00:05:30,560
+whatever the pond looks like.
+
+88
+00:05:31,360 --> 00:05:35,060
+You turn a little too far here,
+and you turn back a little there,
+
+89
+00:05:35,139 --> 00:05:38,120
+but all in all, you've turned around once.
+
+90
+00:05:39,300 --> 00:05:42,419
+So the size drops out,
+and the shape drops out.
+
+91
+00:05:42,579 --> 00:05:47,319
+All that counts is that you've gone
+around once, and that costs two pi.
+
+92
+00:05:47,500 --> 00:05:50,289
+Let's keep that in mind,
+because we'll need it again.
+
+93
+00:05:52,560 --> 00:05:57,219
+And if we know how long the rim is,
+do we also know how much is inside?
+
+94
+00:05:57,540 --> 00:06:00,579
+We've made a rim straight,
+and then we could measure it.
+
+95
+00:06:00,660 --> 00:06:04,139
+So let's do that again,
+with something that has an inside.
+
+96
+00:06:04,240 --> 00:06:05,819
+Let's order a pizza.
+
+97
+00:06:06,839 --> 00:06:12,179
+Cut it into slices, and put them
+side by side, one up, and one down.
+
+98
+00:06:13,439 --> 00:06:17,839
+Half of the crust is at the top now,
+and the other half is at the bottom.
+
+99
+00:06:18,060 --> 00:06:19,759
+It's still quite bumpy.
+
+100
+00:06:20,279 --> 00:06:26,120
+But if you take more slices, the bumps
+get flatter, and if you take even more,
+
+101
+00:06:26,160 --> 00:06:27,399
+it's a rectangle.
+
+102
+00:06:29,500 --> 00:06:32,399
+Only a mathematician
+would do that to a pizza.
+
+103
+00:06:32,639 --> 00:06:34,399
+But now we can measure it.
+
+104
+00:06:34,519 --> 00:06:38,859
+It's as high as the radius,
+and it's as long as half of the crust,
+
+105
+00:06:38,920 --> 00:06:41,259
+and that's pi times the radius.
+
+106
+00:06:41,439 --> 00:06:45,120
+So what's inside is pi
+times the radius squared.
+
+107
+00:06:45,319 --> 00:06:50,299
+And nothing was stretched, and nothing
+was lost, except maybe the appetite.
+
+108
+00:06:52,759 --> 00:06:56,759
+Now let's go back to the pond,
+and walk only a part of the way.
+
+109
+00:06:57,079 --> 00:06:59,479
+How do you say how far you've turned?
+
+110
+00:06:59,759 --> 00:07:03,859
 At school, once around was three
 hundred and sixty degrees.
 
-45
-00:02:47,840 --> 00:02:51,760
-That's a number that people agreed on,
-a long time ago, and it's handy,
+111
+00:07:04,040 --> 00:07:07,199
+That comes from Babylon,
+from the people who wrote the root of
 
-46
-00:02:51,800 --> 00:02:54,200
+112
+00:07:07,240 --> 00:07:09,839
+two on a piece of clay, and it's handy,
+
+113
+00:07:09,879 --> 00:07:12,439
 because you can divide
 it by almost anything.
 
-47
-00:02:54,520 --> 00:02:57,560
-But nobody had to agree on two pi.
+114
+00:07:12,579 --> 00:07:14,679
+But somebody had to choose it.
 
-48
-00:02:57,680 --> 00:02:59,719
-It's just how long the way is.
+115
+00:07:15,480 --> 00:07:18,419
+There's another way that
+nobody had to choose.
 
-49
-00:03:00,020 --> 00:03:03,379
-So from now on, an angle is a length,
+116
+00:07:18,639 --> 00:07:21,659
+Take the radius,
+and bend it along the rim.
 
-50
-00:03:03,460 --> 00:03:06,640
-the length you walk on
-a circle with radius one.
+117
+00:07:22,680 --> 00:07:27,739
+It reaches this far, and the angle that
+belongs to it is called one radian.
 
-51
-00:03:07,419 --> 00:03:09,860
+118
+00:07:28,339 --> 00:07:30,939
+It's a bit more than fifty-seven degrees.
+
+119
+00:07:31,120 --> 00:07:33,159
+Now do it again, and again.
+
+120
+00:07:33,360 --> 00:07:37,879
+Two, three, four, five, six, and a bit.
+
+121
+00:07:38,060 --> 00:07:40,719
+And the bit is what makes it two pi.
+
+122
+00:07:42,120 --> 00:07:44,939
+So if our pond has the radius one,
+
+123
+00:07:44,980 --> 00:07:47,939
+then an angle is simply
+how far you've walked.
+
+124
+00:07:48,540 --> 00:07:50,579
+Once around is two pi.
+
+125
+00:07:50,740 --> 00:07:52,699
+Half the way around is pi.
+
+126
+00:07:52,740 --> 00:07:55,419
+And a quarter of the way is half of pi.
+
+127
+00:07:56,300 --> 00:07:59,060
+And that's how you get
+from the one to the other.
+
+128
+00:07:59,160 --> 00:08:02,560
+You only have to ask what
+part of a whole turn it is.
+
+129
+00:08:02,838 --> 00:08:07,879
+Sixty degrees is a sixth of a whole turn,
+so it's a sixth of two pi,
+
+130
+00:08:07,920 --> 00:08:09,759
+and that's a third of pi.
+
+131
+00:08:10,740 --> 00:08:14,579
+And back again, a quarter of pi
+is an eighth of a whole turn,
+
+132
+00:08:14,620 --> 00:08:19,299
+so it's an eighth of three hundred
+and sixty, and that's forty-five degrees.
+
+133
+00:08:20,947 --> 00:08:23,286
 And there's something else
 that's nice about it.
 
-52
-00:03:09,900 --> 00:03:13,159
+134
+00:08:23,326 --> 00:08:26,466
 This number doesn't have
 to stop after one round.
 
-53
-00:03:13,340 --> 00:03:17,400
+135
+00:08:26,547 --> 00:08:30,466
 Keep walking, and it goes on
 to four pi, and to six pi.
 
-54
-00:03:18,139 --> 00:03:20,860
+136
+00:08:31,026 --> 00:08:33,626
 And if you turn back,
 it gets smaller again.
 
-55
-00:03:21,199 --> 00:03:24,080
+137
+00:08:33,787 --> 00:08:36,606
 So the answer to our
 question is hiding in there.
 
-56
-00:03:24,259 --> 00:03:27,539
+138
+00:08:36,687 --> 00:08:39,906
 But only for someone who has
 been counting the whole time.
 
-57
-00:03:30,439 --> 00:03:32,300
+139
+00:08:42,326 --> 00:08:44,187
 The one on the bench hasn't.
 
-58
-00:03:32,340 --> 00:03:34,280
+140
+00:08:44,226 --> 00:08:46,167
 They only see where you are.
 
-59
-00:03:34,439 --> 00:03:36,819
+141
+00:08:46,326 --> 00:08:48,706
 So let's find out how
 much that tells them.
 
-60
-00:03:37,099 --> 00:03:40,678
+142
+00:08:48,986 --> 00:08:52,565
 You've walked a part of the way,
 and we'd like to have your address.
 
-61
-00:03:41,219 --> 00:03:43,920
+143
+00:08:53,106 --> 00:08:55,807
 We put the zero in the middle of the pond.
 
-62
-00:03:44,460 --> 00:03:50,439
+144
+00:08:56,346 --> 00:09:02,326
 Then the bench is at one, zero,
 one to the right, and not up or down at all.
 
-63
-00:03:51,099 --> 00:03:52,599
+145
+00:09:02,986 --> 00:09:04,486
 And now you walk.
 
-64
-00:03:52,939 --> 00:03:56,879
+146
+00:09:04,826 --> 00:09:08,766
 On the line that goes across,
 we mark how far to the right you are.
 
-65
-00:03:57,020 --> 00:04:00,539
+147
+00:09:08,907 --> 00:09:12,427
 And on the line that goes up,
 we mark how far up you are.
 
-66
-00:04:00,879 --> 00:04:04,799
+148
+00:09:12,767 --> 00:09:16,685
 Those two marks are your address,
 and they move while you're walking.
 
-67
-00:04:06,439 --> 00:04:11,280
+149
+00:09:18,326 --> 00:09:23,167
 They have names. The first one is called
 the cosine of the way you've walked,
 
-68
-00:04:11,340 --> 00:04:13,680
+150
+00:09:23,226 --> 00:09:25,567
 and the second one is called the sine.
 
-69
-00:04:13,800 --> 00:04:15,063
+151
+00:09:25,687 --> 00:09:26,950
 And that's all they are.
 
-70
-00:04:15,180 --> 00:04:18,139
+152
+00:09:27,067 --> 00:09:30,027
 They look like formulas that
 somebody has to work out,
 
-71
-00:04:18,180 --> 00:04:20,759
+153
+00:09:30,067 --> 00:09:32,646
 but they're really
 the answer to a question.
 
-72
-00:04:21,040 --> 00:04:24,439
+154
+00:09:32,927 --> 00:09:36,326
 I've walked this far around,
 so where am I?
 
-73
-00:04:25,500 --> 00:04:28,659
+155
+00:09:37,386 --> 00:09:40,547
 After a quarter of the way,
 you're at the very top.
 
-74
-00:04:28,720 --> 00:04:31,859
+156
+00:09:40,606 --> 00:09:43,746
 The cosine is zero, and the sine is one.
 
-75
-00:04:33,120 --> 00:04:37,839
+157
+00:09:45,006 --> 00:09:49,726
 After half the way, you're on the far left,
 at minus one, and zero.
 
-76
-00:04:39,000 --> 00:04:42,079
+158
+00:09:50,886 --> 00:09:53,966
 And after an eighth of the way,
 right in the middle between the
 
-77
-00:04:42,120 --> 00:04:45,139
+159
+00:09:54,006 --> 00:09:57,026
 bench and the top, both numbers are equal.
 
-78
-00:04:45,379 --> 00:04:46,819
+160
+00:09:57,267 --> 00:09:58,706
 But how large are they?
 
-79
-00:04:47,939 --> 00:04:50,239
+161
+00:09:59,826 --> 00:10:02,126
 For that, we do need the ruler.
 
-80
-00:04:50,500 --> 00:04:54,159
+162
+00:10:02,386 --> 00:10:06,047
 The way across, the way up,
 and the line back to the middle make
 
-81
-00:04:54,199 --> 00:04:58,899
+163
+00:10:06,086 --> 00:10:10,787
 a triangle with a right angle,
 and its long side is one,
 
-82
-00:04:58,939 --> 00:05:02,779
+164
+00:10:10,826 --> 00:10:14,667
 because everybody at the edge
 of the pond is one away from the middle.
 
-83
-00:05:02,920 --> 00:05:05,919
+165
+00:10:14,807 --> 00:10:17,807
 So the two squares
 together are always one.
 
-84
-00:05:07,060 --> 00:05:09,919
+166
+00:10:18,947 --> 00:10:21,807
 If both are equal, each of them is a half,
 
-85
-00:05:09,959 --> 00:05:14,699
+167
+00:10:21,846 --> 00:10:26,586
 and the number itself is the root of a half,
 a bit more than zero point seven.
 
-86
-00:05:15,480 --> 00:05:19,019
+168
+00:10:27,366 --> 00:10:30,906
 So cosine squared plus
 sine squared is one.
 
-87
-00:05:19,220 --> 00:05:21,439
+169
+00:10:31,106 --> 00:10:33,326
 Many people had to learn that by heart.
 
-88
-00:05:21,540 --> 00:05:25,759
+170
+00:10:33,427 --> 00:10:37,646
 But it's just the theorem of Pythagoras,
 taking a walk around a pond.
 
-89
-00:05:28,620 --> 00:05:30,479
+171
+00:10:40,086 --> 00:10:42,307
+But why is it called sine?
+
+172
+00:10:42,447 --> 00:10:45,606
+That word has nothing to do
+with walking around a pond,
+
+173
+00:10:45,667 --> 00:10:48,586
+and it got onto every
+calculator by mistake.
+
+174
+00:10:49,427 --> 00:10:54,067
+In India, about fifteen hundred years ago,
+they looked at a circle,
+
+175
+00:10:54,106 --> 00:10:55,586
+and they saw a bow.
+
+176
+00:10:56,567 --> 00:11:01,167
+This piece of the rim is the wood,
+and this straight line is the string.
+
+177
+00:11:01,947 --> 00:11:06,947
+And half of the string is exactly how
+far up you are, so that's our number.
+
+178
+00:11:07,106 --> 00:11:09,346
+They simply called it the bowstring.
+
+179
+00:11:10,886 --> 00:11:13,206
+When the scholars in Baghdad took it over,
+
+180
+00:11:13,246 --> 00:11:16,867
+they wrote the word down by its sound,
+and without the vowels,
+
+181
+00:11:16,907 --> 00:11:19,126
+because that's how you write in Arabic.
+
+182
+00:11:19,326 --> 00:11:23,606
+And hundreds of years later,
+somebody translated their books into Latin,
+
+183
+00:11:23,706 --> 00:11:26,746
+saw the same letters,
+and read a different word.
+
+184
+00:11:26,907 --> 00:11:31,067
+The fold of a robe.
+In Latin, that's sinus.
+
+185
+00:11:32,787 --> 00:11:36,466
+So the most famous button on
+the calculator is a typo,
+
+186
+00:11:36,506 --> 00:11:39,067
+and it's almost nine hundred years old.
+
+187
+00:11:40,206 --> 00:11:43,846
+And the cosine is only short
+for the sine of the rest.
+
+188
+00:11:44,067 --> 00:11:48,187
+If you've walked a third of pi,
+then a sixth of pi is still missing
+
+189
+00:11:48,226 --> 00:11:49,427
+to the top.
+
+190
+00:11:49,787 --> 00:11:52,687
+And the sine of what's
+missing is your cosine.
+
+191
+00:11:55,106 --> 00:11:56,966
 Now back to the one on the bench.
 
-90
-00:05:30,740 --> 00:05:35,079
+192
+00:11:57,226 --> 00:12:01,567
 After one round, the two marks are
 exactly where they were at the start.
 
-91
-00:05:35,120 --> 00:05:37,459
+193
+00:12:01,606 --> 00:12:03,947
 And after two rounds, they are again.
 
-92
-00:05:37,860 --> 00:05:41,299
+194
+00:12:04,346 --> 00:12:07,786
 The address repeats itself, over and over.
 
-93
-00:05:41,500 --> 00:05:45,579
+195
+00:12:07,986 --> 00:12:12,067
 So if all you know is the place,
 then there's no way to tell how often.
 
-94
-00:05:46,240 --> 00:05:49,519
+196
+00:12:12,726 --> 00:12:16,006
 Then we've thrown something
 away that we should have kept.
 
-95
-00:05:49,660 --> 00:05:52,819
+197
+00:12:16,147 --> 00:12:19,307
 We've only looked at where
 you were, and not at when.
 
-96
-00:05:53,519 --> 00:05:56,139
+198
+00:12:20,006 --> 00:12:22,626
 So let's put a clock next to the pond.
 
-97
-00:05:56,620 --> 00:06:00,939
+199
+00:12:23,106 --> 00:12:27,427
 When you set off, it shows zero,
 and when you're done, it shows one.
 
-98
-00:06:01,100 --> 00:06:04,599
+200
+00:12:27,586 --> 00:12:31,086
 And whatever it shows in between,
 we call that t.
 
-99
-00:06:05,519 --> 00:06:08,359
+201
+00:12:32,006 --> 00:12:34,846
 If you walk around once, at an even pace,
 
-100
-00:06:08,399 --> 00:06:12,560
+202
+00:12:34,886 --> 00:12:39,047
 then at a half you've walked half
 of two pi, and at a quarter,
 
-101
-00:06:12,600 --> 00:06:13,800
+203
+00:12:39,086 --> 00:12:40,287
 a quarter of it.
 
-102
-00:06:14,660 --> 00:06:18,479
+204
+00:12:41,147 --> 00:12:44,966
 So at the time t,
 you've walked two pi times t,
 
-103
-00:06:18,519 --> 00:06:22,239
+205
+00:12:45,006 --> 00:12:48,726
 and your address is the cosine
 of that, and the sine of that.
 
-104
-00:06:23,600 --> 00:06:26,899
+206
+00:12:50,086 --> 00:12:53,386
 And now we give every
 moment a place of its own.
 
-105
-00:06:27,040 --> 00:06:30,379
+207
+00:12:53,527 --> 00:12:56,866
 We take the circle,
 and pull it apart along the time.
 
-106
-00:06:30,639 --> 00:06:33,659
+208
+00:12:57,126 --> 00:13:00,147
 The start stays where it is,
 and the later it is,
 
-107
-00:06:33,699 --> 00:06:35,659
+209
+00:13:00,187 --> 00:13:02,146
 the further it moves to the right.
 
-108
-00:06:38,620 --> 00:06:42,099
+210
+00:13:05,106 --> 00:13:08,586
 It's a spring. And on a spring,
 you can count.
 
-109
-00:06:42,720 --> 00:06:44,699
+211
+00:13:09,206 --> 00:13:11,187
 One round has one turn.
 
-110
-00:06:45,259 --> 00:06:49,459
+212
+00:13:11,746 --> 00:13:15,947
 If you go around twice before
 the clock shows one, it has two turns.
 
-111
-00:06:50,060 --> 00:06:52,120
+213
+00:13:16,547 --> 00:13:18,606
 With three rounds, it has three.
 
-112
-00:06:52,759 --> 00:06:56,181
+214
+00:13:19,246 --> 00:13:22,668
 And if you walk in the other direction,
 it's wound the other way.
 
-113
-00:06:57,399 --> 00:07:01,620
+215
+00:13:23,886 --> 00:13:28,106
 If you look at it from the front,
 all the moments lie on top of each other.
 
-114
-00:07:02,459 --> 00:07:06,219
+216
+00:13:28,947 --> 00:13:32,706
 That's the circle again,
 and that's what the one on the bench sees.
 
-115
-00:07:06,519 --> 00:07:09,699
+217
+00:13:33,006 --> 00:13:36,187
 But look at it from the side,
 and you see how high up you were
 
-116
-00:07:09,740 --> 00:07:11,060
+218
+00:13:36,226 --> 00:13:37,547
 at every moment.
 
-117
-00:07:12,680 --> 00:07:15,000
+219
+00:13:39,167 --> 00:13:41,486
 That's where the famous wave comes from.
 
-118
-00:07:15,060 --> 00:07:19,000
+220
+00:13:41,547 --> 00:13:45,486
 It's the sine, and from above,
 it's the cosine.
 
-119
-00:07:19,199 --> 00:07:22,439
+221
+00:13:45,687 --> 00:13:48,927
 It's one and the same walk,
 seen from two sides.
 
-120
-00:07:25,279 --> 00:07:28,199
+222
+00:13:51,366 --> 00:13:54,286
 But wait. Nobody walks like that.
 
-121
-00:07:28,300 --> 00:07:30,839
+223
+00:13:54,386 --> 00:13:56,927
 You take a wide curve around a tree.
 
-122
-00:07:31,620 --> 00:07:34,179
+224
+00:13:57,706 --> 00:14:00,266
 You drop a glove, and you go back for it.
 
-123
-00:07:35,019 --> 00:07:37,259
+225
+00:14:01,106 --> 00:14:03,346
 You stop, and you look at the moon.
 
-124
-00:07:38,259 --> 00:07:41,899
+226
+00:14:04,346 --> 00:14:07,987
 That's not a circle anymore,
 and it's longer than two pi,
 
-125
-00:07:41,939 --> 00:07:44,079
+227
+00:14:08,027 --> 00:14:10,167
 so the length doesn't tell us anything.
 
-126
-00:07:44,379 --> 00:07:46,239
+228
+00:14:10,466 --> 00:14:12,326
 How often did you go around now?
 
-127
-00:07:47,360 --> 00:07:49,079
+229
+00:14:13,447 --> 00:14:15,167
 Let's ask somebody else.
 
-128
-00:07:49,279 --> 00:07:53,060
+230
+00:14:15,366 --> 00:14:19,147
 Not the one on the bench,
 but someone who's sitting in a boat,
 
-129
-00:07:53,100 --> 00:07:57,019
+231
+00:14:19,187 --> 00:14:23,106
 in the middle of the pond,
 and who always points a lamp at you.
 
-130
-00:07:58,579 --> 00:08:00,579
+232
+00:14:24,667 --> 00:14:26,667
 They don't know how far you've walked.
 
-131
-00:08:00,779 --> 00:08:03,419
+233
+00:14:26,866 --> 00:14:29,506
 But they do know how far they've turned.
 
-132
-00:08:05,740 --> 00:08:09,060
-When you walk around the tree,
-the lamp hardly notices.
-
-133
-00:08:09,620 --> 00:08:13,000
+234
+00:14:31,706 --> 00:14:35,086
 When you go back for your glove,
 the lamp turns back, too,
 
-134
-00:08:13,040 --> 00:08:14,899
+235
+00:14:35,126 --> 00:14:36,986
 and that part cancels out.
 
-135
-00:08:15,980 --> 00:08:17,379
+236
+00:14:38,027 --> 00:14:41,346
+When you walk around the tree,
+the lamp hardly notices.
+
+237
+00:14:42,067 --> 00:14:43,466
 And when you're back at the bench,
 
-136
-00:08:17,420 --> 00:08:20,199
+238
+00:14:43,506 --> 00:14:46,286
 it points in the same
 direction as in the beginning.
 
-137
-00:08:20,399 --> 00:08:23,919
+239
+00:14:46,486 --> 00:14:50,006
 So all in all, it has made
 a whole number of turns.
 
-138
-00:08:24,540 --> 00:08:27,079
+240
+00:14:50,626 --> 00:14:53,167
 One, or two, or none at all.
 
-139
-00:08:27,120 --> 00:08:29,060
+241
+00:14:53,206 --> 00:14:55,146
 But never one and a half.
 
-140
-00:08:30,199 --> 00:08:33,360
+242
+00:14:56,287 --> 00:14:59,447
 And now you can see what's so
 different about that number.
 
-141
-00:08:33,720 --> 00:08:38,120
+243
+00:14:59,807 --> 00:15:04,206
 A length can get a little longer,
 and an angle can get a little wider.
 
-142
-00:08:38,340 --> 00:08:40,939
+244
+00:15:04,427 --> 00:15:07,026
 But a whole number can't change a little.
 
-143
-00:08:41,899 --> 00:08:46,420
+245
+00:15:07,986 --> 00:15:12,507
 So take the path, and push it,
 and pull it, as much as you like,
 
-144
-00:08:46,460 --> 00:08:48,279
+246
+00:15:12,547 --> 00:15:14,366
 as long as nothing tears.
 
-145
-00:08:49,759 --> 00:08:52,100
+247
+00:15:15,846 --> 00:15:18,187
 The length changes all the time.
 
-146
-00:08:52,200 --> 00:08:54,500
+248
+00:15:18,287 --> 00:15:20,586
 The number of turns doesn't move.
 
-147
-00:08:54,720 --> 00:08:57,679
+249
+00:15:20,807 --> 00:15:23,766
 It would have to jump,
 and it has no reason to.
 
-148
-00:09:00,080 --> 00:09:02,179
+250
+00:15:26,167 --> 00:15:28,266
 It's called the winding number.
 
-149
-00:09:05,059 --> 00:09:07,699
-Is there nothing at all
-that can change it?
+251
+00:15:30,726 --> 00:15:32,606
+And how large can it get?
 
-150
-00:09:08,419 --> 00:09:11,819
+252
+00:15:32,846 --> 00:15:35,786
+Walk around the pond twice
+before you sit down,
+
+253
+00:15:35,826 --> 00:15:40,026
+with as many curves as you like,
+and the lamp has made two turns.
+
+254
+00:15:41,106 --> 00:15:43,726
+Walk around three times, and it's three.
+
+255
+00:15:44,866 --> 00:15:48,767
+And if you walk the other way around,
+the lamp turns the other way, too,
+
+256
+00:15:48,807 --> 00:15:50,567
+and we count minus one.
+
+257
+00:15:52,106 --> 00:15:55,947
+By now, your path crosses
+itself all over the place,
+
+258
+00:15:56,067 --> 00:15:58,786
+but the one in the boat never loses count.
+
+259
+00:15:58,947 --> 00:16:01,606
+Is there nothing at all
+that could confuse them?
+
+260
+00:16:02,307 --> 00:16:05,866
 One thing. You can pull
 the path across the boat.
 
-151
-00:09:13,419 --> 00:09:16,980
+261
+00:16:06,447 --> 00:16:10,167
 Then, for a moment,
 you're exactly where the lamp is,
 
-152
-00:09:17,039 --> 00:09:20,039
+262
+00:16:10,206 --> 00:16:13,206
 and the one who's holding it
 doesn't know where to point.
 
-153
-00:09:20,759 --> 00:09:23,919
+263
+00:16:13,287 --> 00:16:16,266
 And right after that,
 the number is a different one.
 
-154
-00:09:24,000 --> 00:09:26,559
+264
+00:16:16,366 --> 00:16:18,687
 It was one, and now it's zero.
 
-155
-00:09:28,100 --> 00:09:30,620
-So it isn't only about the path.
+265
+00:16:19,866 --> 00:16:22,786
+So the number doesn't
+belong to the path alone.
 
-156
-00:09:30,700 --> 00:09:34,740
-It's about the path, and a point
-that it isn't allowed to touch.
+266
+00:16:22,907 --> 00:16:27,406
+It belongs to the path, and a point
+that the path isn't allowed to touch.
 
-157
-00:09:34,960 --> 00:09:39,079
-And for a second boat, out here,
-it's zero from the start.
+267
+00:16:27,647 --> 00:16:30,907
+And that means that we can also
+leave the path where it is,
 
-158
-00:09:39,960 --> 00:09:43,680
-That lamp swings a little to one side,
+268
+00:16:30,947 --> 00:16:32,386
+and let the boat move.
+
+269
+00:16:33,106 --> 00:16:34,927
+Out here, it's zero.
+
+270
+00:16:35,466 --> 00:16:39,187
+The lamp swings a little to one side,
 and a little to the other,
 
-159
-00:09:43,720 --> 00:09:46,100
+271
+00:16:39,226 --> 00:16:41,606
 but it never goes all the way around.
 
-160
-00:09:47,220 --> 00:09:51,019
-That's the first number we've found
-that you can't get rid of by bending,
+272
+00:16:41,866 --> 00:16:44,626
+Now the boat crosses the path,
+and it's one.
 
-161
-00:09:51,059 --> 00:09:55,419
-or by stretching. And in a way,
-that's what this whole course is about.
+273
+00:16:45,366 --> 00:16:47,786
+It crosses it again, and it's two.
 
-162
-00:09:55,519 --> 00:09:59,800
-We're looking for more numbers like
-that one, for spheres, and for a torus,
+274
+00:16:48,606 --> 00:16:50,526
+And in here, it's three.
 
-163
-00:09:59,840 --> 00:10:02,199
-and for shapes that nobody can see.
+275
+00:16:51,527 --> 00:16:55,647
+Every field has a number of its own,
+and whenever you cross the path,
 
-164
-00:10:02,940 --> 00:10:04,159
-And they're real.
+276
+00:16:55,687 --> 00:16:58,266
+the number changes by exactly one.
 
-165
-00:10:04,399 --> 00:10:06,639
-Remember the crystal from the first video,
+277
+00:17:00,206 --> 00:17:02,547
+You're using that all
+the time, by the way.
 
-166
-00:10:06,679 --> 00:10:09,779
-where the electricity only
-comes in whole steps.
+278
+00:17:02,726 --> 00:17:06,387
+When a computer draws a letter,
+all it knows is the outline.
 
-167
-00:10:10,059 --> 00:10:14,100
-Every sample is a little dirty,
-and every one is a little different,
+279
+00:17:06,507 --> 00:17:11,287
+So it asks every single point,
+how often does the outline go around you?
 
-168
-00:10:14,139 --> 00:10:18,279
-and still, those steps are
-right to one part in a billion.
+280
+00:17:11,507 --> 00:17:14,187
+If the answer is zero, it stays paper.
 
-169
-00:10:18,519 --> 00:10:19,879
-Now you can guess why.
+281
+00:17:14,307 --> 00:17:16,967
+If it's anything else, it turns into ink.
 
-170
-00:10:20,179 --> 00:10:22,740
+282
+00:17:19,426 --> 00:17:20,887
+Here's a little puzzle.
+
+283
+00:17:21,067 --> 00:17:24,147
+These two coins are exactly the same size.
+
+284
+00:17:24,346 --> 00:17:28,007
+One of them stays where it is,
+and the other one rolls around it,
+
+285
+00:17:28,047 --> 00:17:29,947
+until it's back where it started.
+
+286
+00:17:30,207 --> 00:17:32,346
+How often does it turn on the way?
+
+287
+00:17:35,406 --> 00:17:39,427
+Both rims are equally long,
+so I'd say once.
+
+288
+00:17:39,987 --> 00:17:41,787
+Then keep an eye on the arrow.
+
+289
+00:17:41,926 --> 00:17:44,907
+Halfway around,
+it's already pointing up again.
+
+290
+00:17:45,606 --> 00:17:48,326
+So by the end, it has turned twice.
+
+291
+00:17:49,866 --> 00:17:54,107
+One turn, because it rolls along
+a rim that's as long as its own.
+
+292
+00:17:54,287 --> 00:17:57,907
+And one more, because that
+rim goes around once.
+
+293
+00:17:58,106 --> 00:18:01,086
+On a straight road,
+the second one would be missing.
+
+294
+00:18:02,346 --> 00:18:08,167
+In 1982, a question like that was
+in the SAT, the exam for American colleges,
+
+295
+00:18:08,267 --> 00:18:11,607
+with one coin that's three
+times as wide as the other.
+
+296
+00:18:11,866 --> 00:18:16,427
+There were five answers to choose from,
+and all five of them were wrong.
+
+297
+00:18:17,126 --> 00:18:20,906
+Three students wrote in,
+and three hundred thousand exams had to
+
+298
+00:18:20,946 --> 00:18:22,146
+be scored again.
+
+299
+00:18:22,346 --> 00:18:24,227
+The right answer is four.
+
+300
+00:18:24,406 --> 00:18:27,687
+Three turns for the way,
+and one for going around.
+
+301
+00:18:28,967 --> 00:18:31,846
+And that's our rope around
+the Earth once more.
+
+302
+00:18:32,007 --> 00:18:35,527
+It doesn't matter what you walk
+around, or how large it is.
+
+303
+00:18:35,747 --> 00:18:39,967
+Going around once always gives
+you one whole turn on top,
+
+304
+00:18:40,027 --> 00:18:42,487
+and one whole turn is two pi.
+
+305
+00:18:44,886 --> 00:18:46,967
+So now we can say who's who.
+
+306
+00:18:47,267 --> 00:18:50,147
+Your path, the one that
+comes back to the bench,
+
+307
+00:18:50,287 --> 00:18:52,207
+that's what homology is about.
+
+308
+00:18:52,366 --> 00:18:55,707
+And the one in the boat,
+who holds the lamp and keeps count,
+
+309
+00:18:55,886 --> 00:18:58,147
+that's what cohomology is about.
+
+310
+00:18:58,366 --> 00:19:01,826
+And the winding number is what you
+get when the two of them meet.
+
+311
+00:19:03,626 --> 00:19:05,567
+And both of them can travel.
+
+312
+00:19:05,846 --> 00:19:10,807
+On a sphere, nobody needs a lamp,
+because every path can be pulled together,
+
+313
+00:19:10,846 --> 00:19:12,747
+until there's nothing left of it.
+
+314
+00:19:13,487 --> 00:19:18,247
+On a torus, you need two lamps,
+because there are two different ways around,
+
+315
+00:19:18,287 --> 00:19:20,947
+and neither of them can
+stand in for the other.
+
+316
+00:19:22,826 --> 00:19:27,867
+And sometimes, a whole crowd of little
+loops is really just one large one.
+
+317
+00:19:28,146 --> 00:19:31,547
+In this crystal, there's a loop
+in every single hexagon,
+
+318
+00:19:31,586 --> 00:19:33,867
+and they all go around the same way.
+
+319
+00:19:34,186 --> 00:19:39,227
+Wherever two hexagons touch, one loop
+runs up where the other one runs down,
+
+320
+00:19:39,267 --> 00:19:40,467
+and they cancel.
+
+321
+00:19:41,106 --> 00:19:44,747
+So if you add them all together,
+everything inside is gone,
+
+322
+00:19:45,027 --> 00:19:46,867
+and only the rim is left.
+
+323
+00:19:47,047 --> 00:19:50,204
+That's the first thing we're
+going to calculate in homology.
+
+324
+00:19:52,067 --> 00:19:53,967
+You've seen this crystal before.
+
+325
+00:19:54,227 --> 00:19:58,247
+In a strong magnetic field,
+the current runs along its rim,
+
+326
+00:19:58,287 --> 00:20:00,607
+and it only comes in whole steps.
+
+327
+00:20:01,027 --> 00:20:03,967
+Every sample is a little dirty, and still,
+
+328
+00:20:04,007 --> 00:20:07,267
+those steps are right
+to one part in a billion.
+
+329
+00:20:07,666 --> 00:20:10,586
+David Thouless and his
+colleagues found out why.
+
+330
+00:20:11,007 --> 00:20:13,727
 Deep down, something
 is going around there,
 
-171
-00:10:22,779 --> 00:10:25,459
+331
+00:20:13,767 --> 00:20:16,667
 and it can't go around
 one and a half times.
 
-172
-00:10:28,320 --> 00:10:30,639
+332
+00:20:19,126 --> 00:20:21,367
 So how often did you go around?
 
-173
-00:10:30,720 --> 00:10:33,840
+333
+00:20:21,446 --> 00:20:24,527
 The place can't tell you,
 and the length can't either.
 
-174
-00:10:34,039 --> 00:10:37,620
+334
+00:20:24,727 --> 00:20:28,146
 But whoever keeps looking at you
 from the middle only has to count
 
-175
-00:10:37,659 --> 00:10:39,039
+335
+00:20:28,186 --> 00:20:29,507
 their own turns.
 
-176
-00:10:39,342 --> 00:10:40,923
-And that's the last piece.
+336
+00:20:30,467 --> 00:20:32,207
+And that was the last piece.
 
-177
-00:10:41,222 --> 00:10:43,023
+337
+00:20:32,586 --> 00:20:34,367
 Numbers, and letters.
 
-178
-00:10:43,322 --> 00:10:44,523
+338
+00:20:34,646 --> 00:20:35,846
 Primes.
 
-179
-00:10:44,601 --> 00:10:46,702
+339
+00:20:35,885 --> 00:20:38,027
 An address for every point.
 
-180
-00:10:46,942 --> 00:10:48,062
-A ruler.
+340
+00:20:38,287 --> 00:20:40,707
+A ruler. And a way around.
 
-181
-00:10:48,102 --> 00:10:49,362
-And a way around.
+341
+00:20:40,987 --> 00:20:43,947
+The bag is full, and it even closes.
 
-182
-00:10:49,582 --> 00:10:50,903
-The bag is full.
-
-183
-00:10:51,543 --> 00:10:54,102
-I'm sitting on it. It won't close.
-
-184
-00:10:54,783 --> 00:10:56,202
-That's the toothbrush.
-
-185
-00:10:56,643 --> 00:11:00,442
+342
+00:20:45,047 --> 00:20:48,547
 So the review is over,
 and from here on, we build.
 
-186
-00:11:00,702 --> 00:11:04,182
+343
+00:20:48,846 --> 00:20:52,387
 Everything from today is in the book,
 and the link is below.
 
-187
-00:11:04,543 --> 00:11:08,122
+344
+00:20:52,666 --> 00:20:56,227
 There's just one thing we should
 talk about before the first stone.
 
-188
-00:11:08,423 --> 00:11:11,962
+345
+00:20:56,507 --> 00:21:00,127
 A page of mathematics isn't
 written like a page of a novel,
 
-189
-00:11:12,102 --> 00:11:14,743
+346
+00:21:00,186 --> 00:21:02,807
 and there are words on it
 that look quite harmless,
 
-190
-00:11:14,783 --> 00:11:17,562
+347
+00:21:02,846 --> 00:21:05,547
 but they mean something
 else than they do at home.
 
-191
-00:11:18,003 --> 00:11:21,062
-Which ones? Would you like tea or coffee?
+348
+00:21:06,067 --> 00:21:10,467
+Which ones? And what's in that cup,
+is it tea or coffee?
 
-192
-00:11:21,663 --> 00:11:22,822
+349
+00:21:11,307 --> 00:21:12,446
 Yes.

@@ -1,14 +1,16 @@
 TITLE
-6. How Often Did You Go Around? π, Sine, Cosine and the Winding Number
+6. How Often Did You Go Around? π, Radians, Sine, Cosine and the Winding Number
 
 DESCRIPTION
 You're walking around a pond at night. When you get back to the bench, somebody is sitting there who'd like to know how often you've been around. But all they can see is that you're here now.
 
-That's the question of this video, and we don't let go of it. How long is once around, and why is it the same number for a coin and for a Ferris wheel? Where are you, when you've walked a part of the way? That's what cosine and sine are for. And how often did you go around, if you took a curve around a tree, dropped a glove, and went back for it?
+That's the question of this video, and it opens the door to the two big words of this course: homology is about ways that come back, and cohomology is about whoever keeps count of them.
 
-The answer comes from somebody in a boat, and it's a number that behaves differently from everything we've packed so far. You can push the path and pull it, and it doesn't move. That's the winding number, and with it, topology begins.
+On the way there we find out why pi is the same number for a coin and for a Ferris wheel, how Archimedes trapped the circle, how al-Kashi measured the universe to the width of a horse's hair, and whether a cat can get under a rope around the whole Earth. We turn a pizza into a rectangle, bend a radius into a radian, and learn why the most famous button on the calculator is a typo.
 
-This is the last video in which we pack. From the next one on, we build: first how to read a page of mathematics, and then the foundations, starting with sets.
+And then nobody walks in a nice circle any more. There's a tree in the way, a glove gets lost, and the only one who knows the answer is sitting in a boat with a lamp. They're counting a number that you can't push and can't pull: the winding number. Your computer uses it for every letter it draws.
+
+This is the last video in which we pack. From the next one on, we build.
 
 This is the sixth video of a series on homology and cohomology from scratch. The whole course is also a free interactive book:
 https://neovand.github.io/homology/
@@ -18,18 +20,31 @@ https://neovand.github.io/homology/prelude/circle/
 
 CHAPTERS
 0:00 Back at the bench
-0:30 What a ruler doesn't know
-1:10 How long is once around?
-2:21 An angle is a length
-3:30 Where are you? Cosine and sine
-4:47 An eighth of the way
-5:28 A clock next to the pond
-6:23 The circle becomes a spring
-7:25 Nobody walks like that
-7:47 Ask the one in the boat
-8:30 A number that can't change a little
-9:05 The one thing that changes it
-10:03 The crystal from the first video
-10:28 So how often did you go around?
+0:33 What a ruler doesn't know
+0:55 Two big words
+1:32 Everyone who is equally far
+1:49 A wheel rolls once
+2:24 Why pi is the same for every circle
+2:58 Archimedes sets a trap
+3:44 As exact as a horse's hair
+4:17 A rope around the Earth, and a cat
+5:14 A pond with dents
+5:52 What's inside? A pizza becomes a rectangle
+6:52 Degrees and radians
+8:42 Where are you? Cosine and sine
+10:40 The word sine is a typo
+11:55 A clock next to the pond
+12:50 The circle becomes a spring
+13:51 Nobody walks like that
+14:13 Ask the one in the boat
+14:56 A number that can't change a little
+15:31 Twice around, three times, and the other way
+16:02 The one thing that changes it
+16:59 How a computer draws a letter
+17:19 The coin that turns twice
+18:44 Homology and cohomology: who is who?
+19:22 Many small loops are one large one
+19:52 A crystal that can only count
+20:19 So how often did you go around?
 
 Voices and music were made with ElevenLabs.

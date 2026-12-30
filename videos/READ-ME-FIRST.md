@@ -70,7 +70,7 @@ handoff, and sends the shorts thread a message.
 | 1–4 | finished and accepted |
 | 5 distance, “How far is it for a bird?” | third version, 20:16, **uploaded by the user**; its new ideas are in chapter 0.5, both languages; the link for the book is still missing |
 | 1.1 “How to use this course” | 4:56, the user is uploading it; new thumbnail in the common layout |
-| 6 the circle, “How often did you go around?” | first version (11:28) watched: “tons of issues”. **Second version planned, about 20 minutes, waits for the user's yes** (`video-6/second-version/`, page “Video 6, second version”). Nothing is recorded or filmed before that |
+| 6 the circle, “How often did you go around?” | first version (11:28) watched: “tons of issues”. **Second version (21:18)**, plan approved with “Go with this plan”, the joke with tea and coffee stays (“It's okay. Let's keep it.”). All 55 scenes built and looked at enlarged; draft, then 4K. Files in `video-6/` |
 
 After 6 come: how to read mathematics (0.7, three videos: `NEXT.md`, and the script of 7 in `video-7/SCRIPT.md`), then sets (1.1). The user once spoke of five packing videos; with the circle there are six.
 If that is one too many, the circle can wait until chapter 2.3, where the turns are needed for the first time.
@@ -145,3 +145,17 @@ as here stand there, with every piece of feedback. A change here goes there too.
   meet: hat on hair, scarf at the neck, sleeve and hand, hand and what it holds, braid and hair, sole and ground.
 - Hats sit on the hair with the hairline under the brim. A hand closes around the handle. Hair that belongs together has one colour.
 
+## Lessons from the second version of 6 (30 December 2026)
+
+The user: “No ridiculous overlaps. If a point should be on top of a line, it should be. The arrowheads should be the correct sizes. The lines should be clean and beautifully drawn. No weird corners. Be super pedantic about things.” So before anything is filmed:
+
+- **Look at every scene enlarged, 1260 dots for each picture, in steps of about three seconds** (`steps.mjs`, `big.mjs` and `pass.sh` in `video-6/`). Small overviews hide exactly what the user sees at once. This pass found more than thirty faults in scenes that had already passed.
+- **Then film the moving draft and let the jump check run over every clip.** It finds what no still shows: the football that was suddenly there, one frame after the empty ring.
+- When one thing turns into another, the second comes up over the first at the same size and place, and the first goes only then. Never an empty frame in between.
+- Lines on the ground lie at a height of 0.006, not 0.045: seen from the side, a line that floats is beside its place.
+- No line of length zero (it leaves a dot), and dents are made by moving points, never by scaling (scaling makes cusps).
+- Whatever stands on the ground gets a dark spot under it and a foot; otherwise it floats.
+- Arrowheads sit in the middle of a side, all of one size, never at a corner. A travelling light is smaller than an arrowhead and runs under it.
+- Labels inside a shape sit well inside it, and numbers next to a line keep the width of a letter away from it.
+- Shadows and highlights on a table have no hard end. A highlight that ends in a point looks like a mistake.
+- After a change of a shader, make sure that the picture is new (`touch` the file and the page, load once), before drawing conclusions. And give a new uniform a name that is not used inside `main()`.
