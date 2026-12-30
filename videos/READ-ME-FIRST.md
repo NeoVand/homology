@@ -159,3 +159,6 @@ The user: “No ridiculous overlaps. If a point should be on top of a line, it s
 - Labels inside a shape sit well inside it, and numbers next to a line keep the width of a letter away from it.
 - Shadows and highlights on a table have no hard end. A highlight that ends in a point looks like a mistake.
 - After a change of a shader, make sure that the picture is new (`touch` the file and the page, load once), before drawing conclusions. And give a new uniform a name that is not used inside `main()`.
+- **Before the 4K film, one picture every half second of the whole draft** (`dense.sh`). Steps of three seconds still missed: a reed that slid across both faces at 0:09, the haze that stayed behind when the Earth shrank, a circle that flew across a card, a label that came in while the bench was still passing under it, and a boat that cut the tip of the path in the very scene that says what such a crossing means.
+- Whatever moves past a path, a card or a face on its way needs its way checked, not only its beginning and its end. Where a crossing means something (winding numbers), check it by calculation.
+- What is close to the camera on a flight comes across the picture very large. Take it out for that scene.
