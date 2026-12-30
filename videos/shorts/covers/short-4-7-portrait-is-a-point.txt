@@ -1,0 +1,26 @@
+TITLE
+This Whole Portrait Is a Single Point
+
+DESCRIPTION
+A photo with two tiles is a point in a square. With three tiles it’s a point in a cube. And this portrait has 784 of them.
+
+From the full film: 4. How Do You Tell Someone Where a Point Is? Coordinates, Graphs and Angles
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #data #dimensions
+
+RELATED VIDEO
+4. How Do You Tell Someone Where a Point Is? Coordinates, Graphs and Angles
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+784 dimensions, high dimensional space, pixels, vectors, data science, linear algebra, Descartes
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

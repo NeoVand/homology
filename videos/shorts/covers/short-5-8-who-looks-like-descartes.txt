@@ -1,0 +1,26 @@
+TITLE
+Who Looks Most Like Descartes?
+
+DESCRIPTION
+With a single tile it’s Peter Tait. With two hundred thousand tiles it’s Leopold Vietoris. Look too closely, and nobody looks like anybody. So how closely should you look?
+
+From the full film: 5. How Far Is It for a Bird? Distance, from Pythagoras to a Ring Nobody Drew
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #data #descartes
+
+RELATED VIDEO
+5. How Far Is It for a Bird? Distance, from Pythagoras to a Ring Nobody Drew
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+persistent homology, scale, nearest neighbor, pixels, image comparison, data science, Descartes, Leibniz
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

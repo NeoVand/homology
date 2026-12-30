@@ -1,0 +1,26 @@
+TITLE
+Why Is 2⁰ One, and Not Zero?
+
+DESCRIPTION
+Three lights can be set in eight ways. Take them away one at a time, and every step is half of the one before. And with no light at all, there’s exactly one way to do nothing.
+
+From the full film: 3. What Day Is It in 2¹⁰⁰ Days? Powers, Primes and Counting
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #algebra #powers
+
+RELATED VIDEO
+3. What Day Is It in 2¹⁰⁰ Days? Powers, Primes and Counting
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+two to the power of zero, exponents, zero exponent, negative exponents, powers of 2, math explained
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

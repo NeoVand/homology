@@ -1,0 +1,26 @@
+TITLE
+There’s a Ring in Here, and Nobody Drew It
+
+DESCRIPTION
+Only points, and the distances between them. Let the distance grow, and write down how long every ring stays. What stays for a long time, we trust.
+
+From the full film: 5. How Far Is It for a Bird? Distance, from Pythagoras to a Ring Nobody Drew
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #topology #data
+
+RELATED VIDEO
+5. How Far Is It for a Bird? Distance, from Pythagoras to a Ring Nobody Drew
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+persistent homology, topological data analysis, point cloud, Vietoris-Rips complex, topology, data science
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

@@ -1,0 +1,26 @@
+TITLE
+A Shadow Can Lie to You, but Only One Way
+
+DESCRIPTION
+In a shadow, two points can look closer than they are, but never further apart. So don’t trust a single one. Turn it, and look again.
+
+From the full film: 5. How Far Is It for a Bird? Distance, from Pythagoras to a Ring Nobody Drew
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #geometry #data
+
+RELATED VIDEO
+5. How Far Is It for a Bird? Distance, from Pythagoras to a Ring Nobody Drew
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+projection, shadow, distance, dimension reduction, point cloud, geometry, Pythagoras
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

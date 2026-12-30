@@ -1,0 +1,26 @@
+TITLE
+Cut This Ring Twice. It Won’t Fall Apart.
+
+DESCRIPTION
+Any loop you cut on a ball splits it into two pieces. On a torus you can cut along one loop, and then along another, and you still have one piece. That’s how you tell them apart, however much they get bent.
+
+From the full film: 1. Homology and Cohomology from Scratch: The Big Picture
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #topology #geometry
+
+RELATED VIDEO
+1. Homology and Cohomology from Scratch: The Big Picture
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+torus, homology, topology, cutting a torus, sphere, loops, fundamental polygon
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

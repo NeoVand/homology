@@ -1,0 +1,26 @@
+TITLE
+Nobody Told This Computer What Hair Is
+
+DESCRIPTION
+Seventy-two portraits, and every one of them is only a list of 784 numbers. Turn the cloud until its shadow is as wide as it can be, and look who ended up where.
+
+From the full film: 4. How Do You Tell Someone Where a Point Is? Coordinates, Graphs and Angles
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #data #statistics
+
+RELATED VIDEO
+4. How Do You Tell Someone Where a Point Is? Coordinates, Graphs and Angles
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+principal component analysis, PCA, dimension reduction, data science, portraits, machine learning, linear algebra
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no
