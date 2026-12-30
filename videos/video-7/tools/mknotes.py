@@ -23,7 +23,7 @@ N=[
  [w('page','is read as n choose')-.2, w('page','and then n choose four')-.1, ['$\\binom n2=\\frac{n\\,(n-1)}2$'],'Chapter 0.7'],
  [w('page',"with a hundred candles it's")+.3, w('page','a thousand tries tell')-.1, ['$1+\\binom{100}2+\\binom{100}4=3\\,926\\,176$'],None],
  [w('sofar','christian goldbach wrote')+.2, w('sofar',"that he couldn't prove it",True)+.3, ['The letter is the real one. Goldbach\'s portrait is imagined.'],None],
- [w('sofar','up to four billion billion')-.3, w('sofar','would you call that')-.1, ['Up to $4\\cdot10^{18}$, by Tomás Oliveira e Silva and his computers.'],None],
+ [w('sofar','up to four billion billion')-.3, w('sofar','would you call that')-.1, ['Up to $4\\cdot10^{18}$: Tomás Oliveira e Silva, 2013.'],None],
  [w('read','the small n is a number')+.2, w('read','we make it small so')-.1, ['Letters for numbers: François Viète, 1591.'],None],
  [w('read','it was made in paris')-.2, w('read','you read it as boundary')+.4, ['By the Marquis de Condorcet, for a derivative.'],'Chapter 3.2'],
  [w('read','ker stands for kernel')+.2, w('read','a walk around the pond')+.6, ['A word that Lev Pontryagin used in 1931.'],'Chapter 1.5'],
@@ -35,6 +35,9 @@ N=[
  [w('stuck','andrew wiles')+.2, w('stuck','you stumble around in')+.4, ['He said it in a film of the BBC, in 1996.'],None],
  [w('stuck','his proof was more')+.2, w('stuck','fermat was right',True)+.2, ['*Annals of Mathematics* 141, 1995: 109 pages.'],None],
  [w('end','our neighbor is washing')+.2, w('end','is washing the car',True)+2.6, ['The other way round, it\'s another sentence: the converse.'],'Chapter 0.7']]
+# where the lower left corner is not quiet: left edge (px), and 1 for a dark ground of its own
+AT={'It gets a chapter':(330,),'$\\binom n2':(330,),'$1+':(330,),'The letter is':(300,),'Up to':(92,1),'Letters for':(1080,1),'By the Marquis':(1050,1),'A word that':(1050,1),'Both short':(92,1),'The third video':(960,1),'$H_1':(330,),'In 1925':(330,)}
+for k,v in AT.items(): L=[n for n in N if n[2][0].startswith(k)]; assert len(L)==1,(k,len(L)); L[0]+=list(v)
 N.sort(key=lambda x:x[0]); N=[[round(a,2),round(b,2),[re.sub(r'\*([^*]+)\*',r'<em>\1</em>',l) for l in L],*r] for a,b,L,*r in N]; json.dump(N,open(R+'notes.json','w'),ensure_ascii=False,indent=0)
 for a,b in zip(N,N[1:]): assert a[1]<=b[0]+.01,(a,b)
 for n in N: print(n[0],n[1],round(n[1]-n[0],1),n[2],n[3])

@@ -13,7 +13,8 @@
 [
 "It gets a chapter of its own."
 ],
-"Chapter 3.3"
+"Chapter 3.3",
+330
 ],
 [
 111.16,
@@ -133,7 +134,8 @@ null
 [
 "$\\binom n2=\\frac{n\\,(n-1)}2$"
 ],
-"Chapter 0.7"
+"Chapter 0.7",
+330
 ],
 [
 762.01,
@@ -141,7 +143,8 @@ null
 [
 "$1+\\binom{100}2+\\binom{100}4=3\\,926\\,176$"
 ],
-null
+null,
+330
 ],
 [
 824.71,
@@ -149,15 +152,18 @@ null
 [
 "The letter is the real one. Goldbach's portrait is imagined."
 ],
-null
+null,
+300
 ],
 [
 836.07,
 841.33,
 [
-"Up to $4\\cdot10^{18}$, by Tomás Oliveira e Silva and his computers."
+"Up to $4\\cdot10^{18}$: Tomás Oliveira e Silva, 2013."
 ],
-null
+null,
+92,
+1
 ],
 [
 885.31,
@@ -165,7 +171,9 @@ null
 [
 "Letters for numbers: François Viète, 1591."
 ],
-null
+null,
+1080,
+1
 ],
 [
 917.11,
@@ -173,7 +181,9 @@ null
 [
 "By the Marquis de Condorcet, for a derivative."
 ],
-"Chapter 3.2"
+"Chapter 3.2",
+1050,
+1
 ],
 [
 942.29,
@@ -181,7 +191,9 @@ null
 [
 "A word that Lev Pontryagin used in 1931."
 ],
-"Chapter 1.5"
+"Chapter 1.5",
+1050,
+1
 ],
 [
 955.38,
@@ -189,7 +201,9 @@ null
 [
 "Both short words are waiting for us with the matrices."
 ],
-"Chapter 1.5"
+"Chapter 1.5",
+92,
+1
 ],
 [
 964.78,
@@ -197,7 +211,9 @@ null
 [
 "The third video of this course was all about it."
 ],
-"Chapters 0.3 and 1.2"
+"Chapters 0.3 and 1.2",
+960,
+1
 ],
 [
 1003.36,
@@ -205,7 +221,8 @@ null
 [
 "$H_1(S^2)=0\\quad\\text{and}\\quad H_1(T^2)=\\mathbb Z^2$"
 ],
-"Chapter 3.4"
+"Chapter 3.4",
+330
 ],
 [
 1019.76,
@@ -213,7 +230,8 @@ null
 [
 "In 1925. In Vienna, Leopold Vietoris and Walther Mayer saw it, too."
 ],
-"Chapter 3.3"
+"Chapter 3.3",
+330
 ],
 [
 1069.5,
