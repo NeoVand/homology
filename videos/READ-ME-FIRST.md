@@ -193,6 +193,13 @@ The user: “I want the quality to be increased from this video onward.” What 
 - **Light on a page lies on the paper, never on the letters** (`overprint` in `sheet.ts`): the print is drawn once more above everything that shines.
 - **Threads go around letters, never through them.** An arc from H to the torus runs above the n and the X.
 - **The first half minute decides.** The very first picture has to be beautiful, and something has to happen in it at every sentence: the yes at home empties the table.
+- **Single wrong pictures** (30 December 2026): a table as one huge rectangle that reaches behind the camera got a wrong light, or went black, for a single picture at certain camera positions. Half-second stills never show it.
+  So every large flat face is divided into many small tiles, and **every finished film goes through `tools/blink.py`** (pictures that differ from both neighbours although these two are alike). What it finds is looked at with
+  `look3.sh`, filmed again one by one with `refilm.mjs` (after the cause is repaired), checked with `patchchk.py`; `full2.py` puts the pictures from `v7/patch` in when the parts are joined.
+- **A page never touches the edge of the picture**: either 40 px of air on all sides, or clearly cut because the camera is close.
+- **Where something is shown, nothing lies behind it**, not even as a faint ghost (`hush` in `s_40.ts`: the other signs of the line go out completely).
+- **A painted room moves with the camera** (`oy` of `backdrop`): otherwise the edge of the table slides over the fire.
+- **Every side of a drawn shape is a line of its own**; one line around a triangle rounds or thickens the corners.
 - **Show at the start what the end will bring**: the sphere and the torus hang below the line in the first minute and come back in the same places in the last act.
 - **Two texts never lie on top of each other while they change**: the old one goes completely, then the new one comes.
 - Letters without paper must not write into the depth buffer, or they cut invisible holes into what lies below them.

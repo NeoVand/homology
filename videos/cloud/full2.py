@@ -2,9 +2,12 @@
 import subprocess,json,glob,sys,os,numpy as np
 mode=sys.argv[1]; Q=json.load(open('film.json')); V=Q['v']; W,H=(1920,1080) if mode=='mid' else (3840,2160); FPS=60; END=Q['end']; NF=Q['nf']; FB=W*H*3//2; os.makedirs(V+'/parts',exist_ok=True)
 S=[(n,round(a*FPS),round(b*FPS)) for n,a,b in json.load(open(Q['sc']))]
+MISS=set()
 if sys.argv[2]!='join':        # the exact first and last picture of every scene, as it was filmed
     for i,(n,a,b) in enumerate(S):
-        P=[json.load(open(f)) for f in sorted(glob.glob(f'{V}/vseg/{mode}-{n}-[0-9][0-9].done'))]; assert P and all(x['e']==y['f'] for x,y in zip(P,P[1:])) and abs(P[0]['f']-a)<2 and abs(P[-1]['e']-b)<2,n; S[i]=(n,P[0]['f'],P[-1]['e'])
+        P=[json.load(open(f)) for f in sorted(glob.glob(f'{V}/vseg/{mode}-{n}-[0-9][0-9].done'))]; ok=P and all(x['e']==y['f'] for x,y in zip(P,P[1:])) and abs(P[0]['f']-a)<2 and abs(P[-1]['e']-b)<2
+        if ok: S[i]=(n,P[0]['f'],P[-1]['e'])
+        else: MISS.add(n)   # not all filmed yet: matters only for the parts in which this scene is
 VF='scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=tv:out_range=tv,format=yuv420p'
 def files(n): return sorted(glob.glob(f'{V}/vseg/{mode}-{n}-[0-9][0-9].mkv'))
 if sys.argv[2]=='join':
@@ -12,30 +15,35 @@ if sys.argv[2]=='join':
     out=f"{Q['out']}-{mode}.mp4"; subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-i',V+'/parts/l.txt','-i',V+'/film.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','320k','-movflags','+faststart','-t',str(END),out],check=True); print(subprocess.run(['ffprobe','-v','error','-show_entries','stream=codec_name,nb_frames,duration:format=duration,size','-of','csv=p=0',out],capture_output=True,text=True).stdout); sys.exit()
 k,n=map(int,sys.argv[2].split('/')); F0,F1=NF*(k-1)//n,NF*k//n
 for a,b in zip(S,S[1:]): assert b[1]>=a[1],(a,b)
-bad=[s[0] for s in S if s[1]<F1 and s[2]>F0 and not files(s[0])]; assert not bad,bad
+bad=[s[0] for s in S if s[1]<F1 and s[2]>F0 and (s[0] in MISS or not files(s[0]))]; assert not bad,bad
 bg=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'bg-{mode}.png','-vf',f'scale={W}:{H}:out_color_matrix=bt709:out_range=tv,format=yuv420p','-f','rawvideo','-'],capture_output=True).stdout,np.uint8).astype(np.float32); assert len(bg)==FB
 class Src:
     def __init__(s,n,a,f):      # reads scene n (first film frame a) from film frame f on
         L=files(n); off=f-a
         j=off//300; L=L[j:]; off-=300*j
-        t=f'{V}/parts/{mode}-{k}-{n}.txt'; open(t,'w').write(''.join(f"file '{os.path.abspath(x)}'\n" for x in L)); s.p=subprocess.Popen(['ffmpeg','-v','error','-f','concat','-safe','0','-i',t,'-vf',(f'trim=start_frame={off},setpts=PTS-STARTPTS,' if off else '')+VF,'-fps_mode','passthrough','-f','rawvideo','-'],stdout=subprocess.PIPE,bufsize=FB); s.n=n
-    def get(s): d=s.p.stdout.read(FB); assert len(d)==FB,s.n; return d
+        t=f'{V}/parts/{mode}-{k}-{n}.txt'; open(t,'w').write(''.join(f"file '{os.path.abspath(x)}'\n" for x in L)); s.p=subprocess.Popen(['ffmpeg','-v','error','-f','concat','-safe','0','-i',t,'-vf',(f'trim=start_frame={off},setpts=PTS-STARTPTS,' if off else '')+VF,'-fps_mode','passthrough','-f','rawvideo','-'],stdout=subprocess.PIPE,bufsize=FB); s.n=n; s.f=f
+    def get(s):
+        d=s.p.stdout.read(FB); assert len(d)==FB,s.n; f=s.f; s.f+=1; q=f'{V}/patch/{s.n}-{f}.jpg'      # a single picture that was filmed again replaces the one in the piece; it goes the same way through the colours
+        if mode=='full' and os.path.exists(q):
+            r=subprocess.run(f'ffmpeg -v error -f image2pipe -c:v mjpeg -i {q} -c:v libx264 -preset superfast -crf 9 -pix_fmt yuv420p -f matroska - | ffmpeg -v error -i - -vf {VF} -f rawvideo -',shell=True,capture_output=True).stdout; assert len(r)==FB,(q,len(r)); print('patched',s.n,f,flush=True); return r
+        return d
     def end(s): s.p.stdout.close(); s.p.kill(); s.p.wait()
 x=np.linspace(0,1,4001); 
 def ease(u): u=min(1,max(0,u)); return u*u*(3-2*u)
 enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','yuv420p','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','medium' if mode=='mid' else 'fast','-crf','17','-x264-params','aq-mode=3','-g','120','-threads','2' if mode=='mid' else '4','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv',f'{V}/parts/{mode}-{k}.mp4'],stdin=subprocess.PIPE)
 # two scenes never lie on top of each other: the old one sinks into the night, then the new one rises. Only where the same shape stays in its place do they blend.
-SAME={tuple(x) for x in Q.get('same',[])}      # film.json: ["scene before","scene after"] ; the two overlap by at least 40 frames
+SAME={tuple(x) for x in Q.get('same',[])}      # film.json: ["scene before","scene after"] ; the two show the same picture where they overlap
 def through(i): return i>0 and S[i-1][2]>S[i][1] and (S[i-1][0],S[i][0]) not in SAME
 def lap(i): return max(1,S[i-1][2]-S[i][1])
 def alpha(i,f):                 # how much of scene i is over what lies below it at frame f: it comes when the scene before has gone, or out of the empty night
     n,a,b=S[i]
     if i==0: return ease((f+1)/45)
+    if S[i-1][2]>a and (S[i-1][0],n) in SAME: return ease((f-a+1)/min(40,lap(i)))      # the same picture in both: they blend as long as they overlap
     return ease((f-a-lap(i)+1)/20) if through(i) else ease((f-a+1)/40)
 def beta(i,f):                  # and how it goes: into the night, the last 0.6 s before the next one (or 0.8 s before a pause)
     n,a,b=S[i]
     if i+1==len(S): return ease((NF-f)/50)
-    if (n,S[i+1][0]) in SAME: assert lap(i+1)>=41; return 1
+    if (n,S[i+1][0]) in SAME: assert lap(i+1)>=3; return 1
     return 1-ease((f-(S[i+1][1]-24)+1)/(24+lap(i+1))) if through(i+1) else ease((b-f)/48)
 # the footnotes, laid over the finished picture (notes-<mode>/K.png, transparent, from notepng.mjs); 0.7 s to come, 0.6 s to go
 import cv2
