@@ -137,8 +137,8 @@
 <Figure id="fig-faces" num="3.8.2" title="Ninety-three people, ninety-three points" hint="Compare two of them · tap somebody · join what is close">
 	<FaceCloud />
 	{#snippet caption()}
-		<em>Two of them:</em> how far Descartes is from somebody else, worked out from all 784 tiles. <em>The cloud:</em> its widest shadow in the plane. A few people
-		were moved a little so that nobody hides anybody. Nobody told the computer about beards, glasses or bald heads; all it had were the
+		<em>Two of them:</em> how far Descartes is from somebody else, worked out from all 784 tiles. <em>The cloud:</em> its widest shadow in the plane. The people
+		were moved apart a little so that nobody hides anybody. Nobody told the computer about beards, glasses or bald heads; all it had were the
 		numbers. <em>Its shape:</em> two points are joined when they are at most \(r\) apart, and three that are joined to each other span a triangle. All
 		distances are the true ones, in 784 dimensions. The picture is only a shadow, so two points that are joined need not look close.
 	{/snippet}
