@@ -8,7 +8,8 @@ cc,M=fit(ref,Q[0],(60,340,820,1020)); print('two drawings: like',round(float(cc)
 def put(f): p=np.clip(cv2.warpAffine(pre(f),M,(960,1080+PAD),flags=cv2.INTER_LANCZOS4|cv2.WARP_INVERSE_MAP),0,1); a=np.maximum(p[...,3:],1e-4); p[...,:3]=np.clip(p[...,:3]/a,0,1); return p
 Q=[put(q) for q in Q]; w=(Q[0][460:680,200:640,3:]>.9); g0=(ref[460:680,200:640,:3]*w).sum((0,1))/(Q[0][460:680,200:640,:3]*w).sum((0,1)); print('colour',g0)
 for q in Q: q[...,:3]=np.clip(q[...,:3]*g0,0,1)
-yy,xx=np.mgrid[0:1080+PAD,0:960]; mix=np.clip((yy-440)/56,0,1).astype('f4')[...,None]  # below, always the one body
+yy,xx=np.mgrid[0:1080+PAD,0:960]; mix=np.clip((yy-440)/56,0,1).astype('f4')[...,None]  # below, and along the back, always the one body
+mix=np.maximum(mix,1-np.clip((xx-486)/86,0,1).astype('f4')[...,None])
 out=[]; names={}
 def add(f): r=pre(f)*(1-mix)+pre(ref)*mix; a=np.maximum(r[...,3:],1e-4); r[...,:3]/=a; out.append((np.clip(r,0,1)[Y:Y+HH,X:X+WW]*255+.5).astype('u1'))
 def run(n,S,k):
