@@ -7,9 +7,9 @@ RAW='''
 0.4|1-2||An address for every point|How do you tell someone exactly where a point is?|video4
 0.5|1-5||How far is it for a bird?|Four blocks across, three blocks up. A taxi drives seven. And a bird?|video5
 0.6|1-4||How often did you go around?|You are back at the bench. How could anybody know how often you walked around the pond?|video6
-0.7|1,5||How to read a page of mathematics|Why does one page take an hour to read?|0.3.10
-0.7|2-3||Logic, and two small words|When it rains, the street gets wet. The street is wet. Did it rain?|0.3.4
-0.7|4,6-8||What a proof is|How can you be certain about infinitely many things?|0.3.6
+0.7|1-7||How to read mathematics, part 1: a page|Why does one page take an hour?|0.7.4
+0.8|1-4||How to read mathematics, part 2: the words|Where does it all begin?|0.8.2
+0.9|1-6||How to read mathematics, part 3: the proofs|How does a proof work?|0.9.7
 1.1|1-3||Sets|What can you build if all you have are collections?|1.1.3
 1.1|4-6||Functions|What does it mean for one thing to depend on another?|1.1.6
 1.1|7-9||Counting the infinite|Are there more fractions than whole numbers?|1.1.12
