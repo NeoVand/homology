@@ -72,3 +72,21 @@ First ten: Two Lines Look the Same. One Is 5 Long, One Is 7. · Homework, 3600 Y
 | Deep idea | Look Too Closely, and Nobody Looks Like Anybody | 14:50 to 16:32 | Who looks most like Descartes? It depends on how closely you look. | One tile says Tait, two hundred thousand say Vietoris. So don’t choose: go through all the scales and trust what stays. |
 | Deep idea | A Ring That Nobody Drew | 16:35 to 18:17 | Only points. Is there a shape in them? | Let the distance grow, and keep an eye on what stays. That’s persistent homology. |
 | Story | There’s a Torus in the Brain of a Rat | 18:20 to 19:10 | The rat runs around in a flat box. The map in its head isn’t flat. | Every moment is a point, a run is a cloud, and what stayed was a torus. And the rat has no idea. |
+
+## 7. How to Read Mathematics, Part 1
+
+Signed off by the user on 31 December 2026. Eleven shorts, in this order:
+
+| id | short | in the film | what one understands |
+|---|---|---|---|
+| cake | 1, 2, 4, 8, 16, and then? | 11:49 to 14:35 | Always, so far, isn't the same as always. And why it's 31. |
+| crumb | This cake is missing a piece | 14:36 to 15:01 | The word if isn't small print. |
+| comet | Nobody knows whether this is true | 15:51 to 17:33 | A conjecture is a promise without a reason. |
+| plus | The plus sign is a tired word | 2:24 to 3:14 | Symbols are words that somebody got tired of writing. |
+| xyz | Why is it always x? | 3:15 to 3:46 | Letters for numbers are an invention, and somebody put them in order. |
+| onep | 360 pages to one plus one | 6:36 to 7:35 | Without any gaps, nobody can see where it's going. |
+| eyes | How mathematicians read | 7:40 to 8:13 | Whoever is good at it goes back more often. |
+| street | The street is wet. Did it rain? | 24:34 to the end | If works in one direction. |
+| tea | Tea or coffee? Yes. | 0:01 to 0:38 | Or means at least one of the two. |
+| margin | No room for the proof | 22:39 to 23:32 | 350 years, a dark mansion, and more than a hundred pages. |
+| hobbes | The philosopher who hated formulas | 4:59 to 5:39 | A formula is something you can take apart. |
