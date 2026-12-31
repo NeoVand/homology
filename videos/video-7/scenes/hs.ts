@@ -18,3 +18,6 @@ export function pool(s: Stage, order = -10) { const u = { c: { value: new THREE.
 export { sign, plate, N, DOOR, YEAR, seg };
 /** a stage that always stands in front of the camera at the distance D, whatever the camera does; on it, everything looks as if it stood at 14 units: P(x, y) is a point of the picture (px), 181.5 px are one unit */
 export function stand(s: Stage, D = 3.1) { const g = new THREE.Group(), f = new THREE.Vector3(), U = 540 / (14 * Math.tan((12 * Math.PI) / 180)); s.add(g); return { g, U, P: (x: number, y: number, z = 0) => new THREE.Vector3((x - 960) / U, (540 - y) / U, z), at() { s.cam.updateMatrixWorld(true); s.cam.getWorldDirection(f); g.quaternion.copy(s.cam.quaternion); g.scale.setScalar(D / 14); g.position.copy(s.cam.position).addScaledVector(f, D); g.updateMatrixWorld(true); } }; }
+
+/** glass in front of the house: its depth is drawn after the house, so that the wall can be seen through it while it comes and goes */
+export const before = <T,>(m: T): T => { const p = (m as any).userData?.prepass; if (p) p.material.transparent = true; return m; };

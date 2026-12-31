@@ -2,7 +2,7 @@
 import { THREE, type Shot, seg, win, lerp, clamp, V, TAU, line, bead, who, ring, ball, genusMesh, setGlassFade } from './kit';
 import { X } from './house';
 import { mixc } from './apart';
-import { fronted, pool, stand, GO, IV, N, sign } from './hs';
+import { fronted, pool, stand, GO, IV, N, sign, before } from './hs';
 import { T, cam, speed, lights, nearness } from './tour';
 type S = Parameters<Shot['make']>[0];
 /** the house as it stands at this moment of the tour, with what the scene adds to it */
@@ -24,7 +24,7 @@ export const shots: Record<string, Shot> = {
 	shape: {
 		a: T.X - 0.05, b: T.n - 0.35,
 		async make(s) {
-			const G = await onTour(s), g = G.D.g, C = [ball(1.0), ring(0.92, 0.38), genusMesh(2, 0.62)] as any[]; const H = C.map((m) => { const q = new THREE.Group(); q.add(m); g.add(q); return q; }), sh = [X(2), X(0)].map(() => line(g, () => {}, 'gold', { width: 2, halo: 13, waves: 2, order: 6, depth: false }, 160));
+			const G = await onTour(s), g = G.D.g, C = [ball(1.0), ring(0.92, 0.38), genusMesh(2, 0.62)].map(before) as any[]; const H = C.map((m) => { const q = new THREE.Group(); q.add(m); g.add(q); return q; }), sh = [X(2), X(0)].map(() => line(g, () => {}, 'gold', { width: 2, halo: 13, waves: 2, order: 6, depth: false }, 160));
 			s.on((t) => {
 				const L = G.at(t, { own: [seg(t, T.HX - 0.6, T.HX + 0.6), 0, 1], hush: seg(t, s.a + 0.2, s.a + 1.2) * (1 - seg(t, s.b - 0.6, s.b)) }), o = 1 - seg(t, s.b - 0.6, s.b), three = (i: number) => seg(t, T.any - 0.9 + 0.35 * i, T.any - 0.1 + 0.35 * i), one = seg(t, T.tor - 0.1, T.tor + 1.05), nx = nearness(t); void L; void nx;
 				G.P.at(1390, 530, 760, 640, 0.86 * seg(t, s.a + 0.2, s.a + 1.2) * o);
@@ -36,7 +36,7 @@ export const shots: Record<string, Shot> = {
 	number: {
 		a: T.n - 0.35, b: T.door - 0.25,
 		async make(s) {
-			const G = await onTour(s), g = G.D.g, XX = [905, 1262, 1619], C = XX.map(() => ring(0.92, 0.38)) as any[], H = C.map((m, i) => { const q = new THREE.Group(); q.add(m); g.add(q); q.position.copy(G.D.P(XX[i], 470)); return q; }), tor = (u: number, v: number, o: THREE.Vector3, e = 1.02) => o.set((0.92 + 0.38 * e * Math.cos(v)) * Math.cos(u), 0.38 * e * Math.sin(v), (0.92 + 0.38 * e * Math.cos(v)) * Math.sin(u));
+			const G = await onTour(s), g = G.D.g, XX = [905, 1262, 1619], C = XX.map(() => before(ring(0.92, 0.38))) as any[], H = C.map((m, i) => { const q = new THREE.Group(); q.add(m); g.add(q); q.position.copy(G.D.P(XX[i], 470)); return q; }), tor = (u: number, v: number, o: THREE.Vector3, e = 1.02) => o.set((0.92 + 0.38 * e * Math.cos(v)) * Math.cos(u), 0.38 * e * Math.sin(v), (0.92 + 0.38 * e * Math.cos(v)) * Math.sin(u));
 			const pt = bead(V(), 'gold', 0.10, 9), la = line(H[1], (x, o) => tor(TAU * x + 1.9, 1.0, o), 'gold', { width: 2.8, halo: 16, waves: 2, order: 9 }, 300), lb = line(H[1], (x, o) => tor(1.15, TAU * x + 1.0, o), 'rose', { width: 2.8, halo: 16, waves: 2, order: 9 }, 220); const coil = line(H[2], (x, o) => tor(TAU * x * 0.9999 + 1.2, TAU * 26 * x, o), 'teal', { width: 1.7, halo: 9, waves: 3, order: 9 }, 2600); H[0].add(pt); tor(1.35, 1.05, pt.position);
 			const lab = XX.map((x, i) => s.tex(`n=${i}`, { x, y: 720, s: 78, in: [T.dim + 0.45 * i, 0.5] })), oneS = s.tex('1', { x: 0, y: 0, s: 170, c: GO });
 			s.on((t) => {
