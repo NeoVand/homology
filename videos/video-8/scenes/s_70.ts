@@ -1,5 +1,5 @@
 // who is talking; the lines between the lights; and three people on a train
-import { THREE, type Shot, words, seg, win, key, lerp, clamp, V, line, straight, ground } from './kit';
+import { THREE, type Shot, words, seg, win, key, lerp, clamp, V, line, straight, ground, cornerMark } from './kit';
 import { stand } from '../v7/hs';
 import { card } from './geo';
 import { pic } from './pic';
@@ -39,9 +39,9 @@ export const shots: Record<string, Shot> = {
 		}
 	},
 	other: {
-		a: Z.s3b + 2.55, b: Z.right + 3.6,
+		a: Z.s3b + 2.55, b: Z.right + 6.2,
 		async make(s) {
-			const M = await pic(s, 'meadow', 1, { rim: 0.6 }), T = [await pic(s, 'train_far', 2), await pic(s, 'train_far', 2)], L = await pic(s, 'llama_white', 5);
+			const M = await pic(s, 'meadow', 1, { rim: 0.6 }), T = [await pic(s, 'train_far', 2), await pic(s, 'train_far', 2)], L = await pic(s, 'llama_white', 5); cornerMark(s, Z.right + 0.9);
 			s.on((t) => { s.orbit(0, 0, 14); const up = seg(t, s.a, s.a + 0.9), end = 1 - seg(t, s.b - 1.3, s.b - 0.05), k = up * end, z = lerp(1, 1.05, (t - s.a) / (s.b - s.a)); M.at({ x: 960, y: 540, w: 2060 * z, k, flip: true, l: 0.95 }); const v = (t - s.a) * 95; T.forEach((q, i) => q.at({ x: 960 + (i ? 1140 : 0) + 240 - v, y: 520, w: 1142, k, l: 0.9 })); L.at({ x: 900, y: 720, w: 560 * z, k, l: 1.02 }); });
 			void IV;
 		}

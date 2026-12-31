@@ -150,7 +150,7 @@ No authentic portrait of János Bolyai is known: his is imagined, and a footnote
 
 **Neo:** That's so important that both words have a symbol of their own. For every, it's an A that stands on its head. And for there is, it's an E that looks the other way. Giuseppe Peano turned it around, in 1897. The A had to wait until 1935.
 
-**Ellie:** So let's read one, about the sphere. For every loop, there is a cap, and the loop is the edge of that cap. You draw the loop, and then I look for the cap. And I always find one. The other way round, it would be nonsense. One cap, and it would have to fit every loop.
+**Ellie:** So let's read one, about the sphere. For every loop, there is a cap, and the loop is the edge of that cap. You draw the loop, and then I look for the cap. And I always find one. The other way around, it would be nonsense. One cap, and it would have to fit every loop.
 
 **Neo:** And on the torus, that sentence is wrong. But what's the opposite of, every loop has a cap?
 

@@ -79,7 +79,7 @@ T=[
 ('M',"The first town is a nice place to live. In the second one, I'd move.",0.9),
 ('A',"And what has changed is only who goes first. In the first sentence, you show me a lock, and then I look for the key. In the second one, I have to choose my key first, and then you can come with any lock you like.",0.8),
 ('M',"That's so important that both words have a symbol of their own. For every, it's an A that stands on its head. And for there is, it's an E that looks the other way. Giuseppe Peano turned it around, in 1897. The A had to wait until 1935.",1.0),
-('A',"So let's read one, about the sphere. For every loop, there is a cap, and the loop is the edge of that cap. You draw the loop, and then I look for the cap. And I always find one. The other way round, it would be nonsense. One cap, and it would have to fit every loop.",1.0),
+('A',"So let's read one, about the sphere. For every loop, there is a cap, and the loop is the edge of that cap. You draw the loop, and then I look for the cap. And I always find one. The other way around, it would be nonsense. One cap, and it would have to fit every loop.",1.0),
 ('M',"And on the torus, that sentence is wrong. But what's the opposite of, every loop has a cap?",0.9),
 ('A',"No loop has a cap?",0.6),
 ('M',"That's much too strong. There are plenty of small loops on a torus that do have one. The opposite is, there is a loop that has no cap. A single one is enough.",1.0),

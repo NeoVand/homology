@@ -12,7 +12,7 @@ export const shots: Record<string, Shot> = {
 	made: {
 		a: R.a - 0.4, b: R.what - 0.35,
 		async make(s) {
-			const D = stand(s), g = D.g, W = ['group', 'field', 'space', 'ring', 'category'], N = [4, 6, 3, 5, 3], X = W.map((_, i) => 960 + (i - 2) * 344), C = W.map((_, i) => card(g, 2, 40 + i)), T = W.map((x, i) => s.word(x, { x: X[i], y: 330, s: 74, it: true, c: IV, in: [R.a + 0.3 + 0.22 * i, 0.7] }));
+			const D = stand(s), g = D.g, W = ['group', 'field', 'space', 'ring', 'category'], N = [4, 6, 3, 5, 3], X = W.map((_, i) => 960 + (i - 2) * 344), C = W.map((_, i) => card(g, 2, 40 + i)), T = W.map((x, i) => s.word(x, { x: X[i], y: 330, s: 74, it: true, c: IV, in: [R.a - 0.2 + 0.18 * i, 0.6] }));
 			s.on((t) => { s.orbit(0, 0, 14); D.at(); const end = 1 - seg(t, s.b - 0.6, s.b - 0.05), dm = seg(t, R.dont, R.dont + 0.7), ru = R.rules; T.forEach((x, i) => { x.q.y = 330 + 7 * Math.sin(0.8 * t + 1.3 * i); x.o = end * (1 - 0.55 * dm * (1 - seg(t, ru + 0.4, ru + 1.4))); }); C.forEach((c, i) => c.at(t, D.P(X[i], 590 + 7 * Math.sin(0.8 * t + 1.3 * i)), 292 / D.U, 380 / D.U, seg(t, R.makes + 0.2 + 0.16 * i, R.makes + 1.0 + 0.16 * i) * end, 0.75 * win(t, ru + 0.1 + 0.18 * i, ru + 1.2 + 0.18 * i, 0.3, 1.2), N[i], seg(t, R.makes + 0.8 + 0.2 * i, R.makes + 2.2 + 0.2 * i), 1.72)); });
 		}
 	},
@@ -100,7 +100,7 @@ export const shots: Record<string, Shot> = {
 	gate: {
 		a: R.ask - 0.35, b: words('tree')('so now we have') - 0.4,
 		async make(s) {
-			const D = stand(s), g = D.g, T = s.tex('\\textit{A space is a set with }\\ldots', { x: 960, y: 170, s: 76, c: IV, in: [R.set - 0.2, 0.8] }), on = [R.t1, R.t2, R.t3], C = on.map((_, i) => card(g, 2, 300 + i)), Q = on.map((a, i) => s.word(String(i + 1), { x: 0, y: 0, s: 110, c: GO, in: [a - 0.1, 0.4] })), N = 22, B = Array.from({ length: N }, (_, i) => { const b = bead(V(), (['teal', 'violet', 'gold', 'rose', 'blue'] as any)[i % 5], 0.12, 12); g.add(b); return b; });
+			const D = stand(s), g = D.g, T = s.tex('\\textit{A space is a set with }\\ldots', { x: 960, y: 170, s: 76, c: IV, in: [s.a + 0.25, 0.8] }), on = [R.t1, R.t2, R.t3], C = on.map((_, i) => card(g, 2, 300 + i)), Q = on.map((a, i) => s.word(String(i + 1), { x: 0, y: 0, s: 110, c: GO, in: [a - 0.1, 0.4] })), N = 22, B = Array.from({ length: N }, (_, i) => { const b = bead(V(), (['teal', 'violet', 'gold', 'rose', 'blue'] as any)[i % 5], 0.12, 12); g.add(b); return b; });
 			s.on((t) => {
 				s.orbit(0, 0, 14); D.at(); const end = 1 - seg(t, s.b - 0.6, s.b - 0.05), go2 = R.dq + 0.2; T.o = end; on.forEach((a, i) => { const x = 740 + 220 * i; C[i].at(t, D.P(x, 580), 170 / D.U, 520 / D.U, seg(t, a - 0.2, a + 0.4) * end, 0.35 + 0.5 * win(t, a, a + 0.6, 0.2, 0.5), 0); Q[i].q.x = x; Q[i].q.y = 392; Q[i].o = end; });
 				/* everything that comes along has to pass the three rules; most of it does, some of it does not */ B.forEach((b, i) => { const bad = i % 4 === 2, wh = 1 + (i % 3), a = go2 + 0.33 * i, x = (t - a) / 2.6, lane = 540 + 60 * ((i * 2) % 4) - 30, stop = 740 + 220 * (wh - 1) - 84, sx = lerp(300, 1700, x); let px = sx, py = lane, k = win(x, -0.02, 1.0, 0.08, 0.1); if (bad) { const xs = (stop - 300) / 1400; if (x > xs) { const d = x - xs; px = stop - 420 * d; py = lane + 900 * d * d; k = 1 - seg(d, 0.18, 0.42); } } pop(b, D.P(px, py), (x > -0.02 ? k : 0) * end); });

@@ -100,7 +100,7 @@ export const shots: Record<string, Shot> = {
 		}
 	},
 	anyrule: {
-		a: W.few - 0.35, b: W.out - 0.35,
+		a: W.few - 0.35, b: W.out + 1.7,
 		async make(s) {
 			const D = stand(s), g = D.g, c = card(g, 5, 3), th = (o = {}) => line(g, () => {}, 'gold', { width: 1.9, halo: 12, waves: 1.1, order: 3, depth: false, ...o }, 60), NA = 9, NB = 12, IN = Array.from({ length: NA }, () => th()), OUT = Array.from({ length: NB }, () => th()), rnd = (i: number, j: number) => { const x = Math.sin(i * 91.7 + j * 47.3) * 43758.5453; return x - Math.floor(x); }, S = [ball(1), ball(1), ball(1)].slice(0, 1) as any[], bA = IN.map(() => { const b = bead(V(), 'teal', 0.085, 4); g.add(b); return b; }), pl = OUT.map((_, i) => card(g, 2, 30 + i)); void S;
 			s.on((t) => {
@@ -111,7 +111,7 @@ export const shots: Record<string, Shot> = {
 		}
 	},
 	einstein: {
-		a: W.out - 0.35, b: words('rules')('and ever since') - 0.4,
+		a: W.out + 1.7, b: words('rules')('and ever since') - 0.4,
 		async make(s) {
 			const B = await pic(s, 'sun', 1), D = stand(s), g = D.g, im = await who(s, 'einstein', { x: 470, y: 400, w: 600, in: [W.ein - 0.15, 1.0], size: 60 }), th = (o = {}) => line(g, () => {}, 'blue', { width: 2.6, halo: 16, waves: 1.0, order: 8, depth: false, ...o }, 200), E = [th(), th(), th()], st = [0, 1, 2].map(() => { const b = bead(V(), 'gold', 0.075, 12); g.add(b); return b; });
 			s.on((t) => {
