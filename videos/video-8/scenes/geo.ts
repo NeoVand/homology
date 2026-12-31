@@ -7,6 +7,8 @@ export function wedge(g: { add: (o: any) => any }, c: 'gold' | 'teal' | 'rose' |
 }
 /** a point on a line through P with direction a, x away */
 export const go = (P: THREE.Vector3, a: number, x: number) => new THREE.Vector3(P.x + x * Math.cos(a), P.y + x * Math.sin(a), P.z);
+/** the head of an arrow: 1 at its two ends (x = 0 and 1), 0 at the tip, which is a little round so that no stub stands out of it */
+export const tip = (x: number) => { const u = 2 * x - 1, e = 0.09; return (Math.sqrt(u * u + e * e) - e) / (Math.sqrt(1 + e * e) - e); };
 /** a mapping of the plane that takes the unit square (0,0),(1,0),(1,1),(0,1) to four points; gives back the inverse, for a shader */
 function homography(P: [number, number][]) { const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = P, dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3, D = dx1 * dy2 - dx2 * dy1, g = (dx3 * dy2 - dx2 * dy3) / D, h = (dx1 * dy3 - dx3 * dy1) / D; return new THREE.Matrix3().set(x1 - x0 + g * x1, x3 - x0 + h * x3, x0, y1 - y0 + g * y1, y3 - y0 + h * y3, y0, g, h, 1).invert(); }
 export interface InkLine { text: string; y: number; size?: number; x?: number; align?: 'left' | 'center' | 'right'; /** when each word is written: [word, start, end]; without it the line is there at once */ t?: [number, number] }

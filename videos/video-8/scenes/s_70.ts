@@ -2,7 +2,7 @@
 import { llama, sheet, arrive } from './anim';
 import { THREE, type Shot, words, seg, win, key, lerp, clamp, V, line, straight, ground, cornerMark } from './kit';
 import { stand } from '../v7/hs';
-import { card } from './geo';
+import { card, tip } from './geo';
 import { pic } from './pic';
 import { figPar, figLemma, figTri, figQuad } from './fig';
 import { family } from './family';
@@ -16,7 +16,7 @@ export const shots: Record<string, Shot> = {
 			const D = stand(s), g = D.g, N = ['axiom', 'definition', 'lemma', 'theorem', 'corollary'], X = N.map((_, i) => 960 + (i - 2) * 362), T0 = [Z.ax, Z.de, Z.le, Z.th, Z.co], c = N.map((_, i) => card(g, 2, 90 + i)), h = N.map((x, i) => s.word(x, { x: X[i], y: 262, s: 66, it: true, c: GO, in: [s.a + 0.3 + 0.12 * i, 0.6] })), f = [null, figPar(g), figLemma(g), figTri(g), figQuad(g)] as any[], n5 = [1, 2, 3, 4, 5].map((i) => s.word(String(i), { x: 0, y: 0, s: 66, c: IV, in: [s.a + 0.5, 0.6] })), sm = n5.map((_, i) => card(g, 3, 100 + i)), if_ = s.word('if', { x: 700, y: 905, s: 110, it: true, c: IV, in: [Z.if_ + 0.2, 0.6] }), tn = s.word('then', { x: 1240, y: 905, s: 110, it: true, c: IV, in: [Z.if_ + 0.5, 0.6] }), ar = line(g, () => {}, 'gold', { width: 3, halo: 17, waves: 1.6, order: 6, depth: false }, 60), hd = line(g, () => {}, 'gold', { width: 3, halo: 13, waves: 0.4, order: 6, depth: false }, 40);
 			s.on((t) => {
 				s.orbit(0, 0, 14); D.at(); const end = 1 - seg(t, s.b - 0.6, s.b - 0.05); X.forEach((x, i) => { const hi = win(t, T0[i] - 0.1, (T0[i + 1] ?? Z.if_) - 0.2, 0.3, 0.5), k = seg(t, s.a + 0.1 + 0.12 * i, s.a + 0.8 + 0.12 * i) * end, l = lerp(0.62, 1, Math.max(hi, seg(t, s.a, s.a + 0.1) * (1 - seg(t, Z.ax - 0.3, Z.ax + 0.2)))), y = 540 - 14 * hi; c[i].at(t, D.P(x, y), 326 / D.U, 400 / D.U, k, 0.15 + 0.75 * hi, 0); h[i].k = 1 + 0.08 * hi; h[i].o = end * l; if (i) f[i].at(t, D.P(x - (i === 3 ? 4 : 0), y), 0.62, k * l); else n5.forEach((q, j) => { const a = j < 3 ? [x - 92 + 92 * j, y - 60] : [x - 46 + 92 * (j - 3), y + 50]; q.q.x = a[0]; q.q.y = a[1] - 3; q.o = end * l; sm[j].at(t, D.P(a[0], a[1]), 78 / D.U, 92 / D.U, k * l, 0.4, 0); }); });
-				const A = D.P(790, 905), B = D.P(1110, 905), p = seg(t, Z.way - 0.1, Z.way + 0.9); ar.lay(straight(A, B)); ar.at(t, p, 1.2 * end); hd.lay((x: number, o: THREE.Vector3) => { const y = Math.abs(2 * x - 1), sg = x < 0.5 ? 1 : -1; return o.set(B.x - 0.2 * y, B.y + sg * 0.13 * y, 0); }); hd.at(t, 1, 1.2 * end * seg(p, 0.94, 1)); if_.o = tn.o = end;
+				const A = D.P(790, 905), B = D.P(1110, 905), p = seg(t, Z.way - 0.1, Z.way + 0.9); ar.lay(straight(A, B)); ar.at(t, p, 1.2 * end); hd.lay((x: number, o: THREE.Vector3) => { return o.set(B.x - 0.2 * tip(x), B.y + 0.13 * (1 - 2 * x), 0); }); hd.at(t, 1, 1.2 * end * seg(p, 0.94, 1)); if_.o = tn.o = end;
 			});
 		}
 	},
