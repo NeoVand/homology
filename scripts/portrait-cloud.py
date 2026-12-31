@@ -48,6 +48,30 @@ def rank(v):
     return np.argsort(np.argsort(v)) / (n - 1) * 2 - 1
 
 
+def relax(Q, wide, high, w, h, rounds=30000):
+    """Whoever is still too close is moved apart, now and then along the longer way, until nobody hides anybody."""
+    rng = np.random.default_rng(1)
+    best = (0, Q)
+    for it in range(rounds):
+        d = Q[:, None] - Q[None]
+        ox, oy = w - np.abs(d[..., 0]), h - np.abs(d[..., 1])
+        hit = (ox > 0) & (oy > 0)
+        np.fill_diagonal(hit, False)
+        if it % 25 == 0:
+            m = (np.maximum(np.abs(d[..., 0]) / w, np.abs(d[..., 1]) / h) + 9 * np.eye(n)).min()
+            if m > best[0]:
+                best = (m, Q.copy())
+            if m > 0.9:
+                break
+        flip = np.triu(rng.random(ox.shape) < 0.12, 1)
+        ax = (ox / w < oy / h) ^ (flip | flip.T)
+        F = np.zeros_like(Q)
+        F[:, 0] += np.where(hit & ax, ox * np.sign(d[..., 0] + 1e-9), 0).sum(1) * 0.12
+        F[:, 1] += np.where(hit & ~ax, oy * np.sign(d[..., 1] + 1e-9), 0).sum(1) * 0.12
+        Q = np.clip(Q + F, [-wide, -high], [wide, high])
+    return best[1]
+
+
 def spread(wide, high, w=0.80, h=0.86, even=0.38):
     P = X[:, :2] / np.abs(X[:, :2]).max(0)
     P = (1 - even) * P + even * np.c_[rank(P[:, 0]), rank(P[:, 1])]
@@ -64,6 +88,7 @@ def spread(wide, high, w=0.80, h=0.86, even=0.38):
         F[:, 1] += np.where(hit & ~ax, oy * np.sign(d[..., 1] + 1e-9), 0).sum(1) * 0.12
         Q += F
         Q = np.clip(Q, [-wide, -high], [wide, high])
+    Q = relax(Q, wide, high, w, h)
     print('true to the shadow:', [round(np.corrcoef(Q[:, i], X[:, i])[0, 1], 3) for i in (0, 1)])
     return Q
 
@@ -105,7 +130,7 @@ json.dump(
         # the widest shadows, and a poor one: two directions in which the pictures hardly differ
         shadow=r3(X[:, :3]),
         poor=r3((A - A.mean(0)) @ V[[52, 57]].T),
-        map=r3(spread(6.2, 3.02, 0.80, 0.86, 0.5), 2),
+        map=r3(spread(6.2, 3.02, 0.80, 0.86, 0.55), 2),
         tall=r3(spread(3.6, 4.9, 0.8, 0.88, 0.55), 2),
         # a hundred times the distance, for the pairs (1,0), (2,0), (2,1), (3,0), ...
         distances=[round(100 * D[i, j]) for i, j in pairs],
