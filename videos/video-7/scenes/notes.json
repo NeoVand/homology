@@ -1,15 +1,23 @@
 [
 [
-11.54,
-17.7,
+11.86,
+18.02,
 [
 "The mathematical “or”: one of the two, or both."
 ],
-"Chapter 0.7"
+"Chapter 0.8"
 ],
 [
-62.66,
-69.12,
+61.0,
+71.66,
+[
+"One chapter for each part."
+],
+"Chapters 0.7, 0.8 and 0.9"
+],
+[
+77.34,
+83.76,
 [
 "It gets a chapter of its own."
 ],
@@ -17,56 +25,64 @@
 330
 ],
 [
-111.16,
-115.18,
+126.68,
+130.52,
 [
 "Nobody knows what he looked like: the portrait is imagined."
 ],
 null
 ],
 [
-115.48,
-119.7,
+130.82,
+135.4,
 [
 "His Arabic text, as it was printed in London in 1831."
 ],
 null
 ],
 [
-149.42,
-154.64,
+164.72,
+170.22,
 [
 "Johannes Widmann, Leipzig 1489. This copy was printed in 1526."
 ],
 null
 ],
 [
-157.98,
-163.2,
+173.6,
+179.1,
 [
 "His portrait is imagined, too. The page is the real one."
 ],
 null
 ],
 [
-179.72,
-185.46,
+204.44,
+210.44,
 [
-"His lines, set anew. For “equal”, he still had a sign of his own."
+"His lines, set anew. Vowels are wanted, consonants are given."
+],
+null
+],
+[
+212.58,
+223.08,
+[
+"His lines, set anew. For “equal”, he had a symbol of his own."
 ],
 "Chapter 0.2"
 ],
 [
-234.4,
-242.06,
+279.7,
+287.2,
 [
 "This is called completing the square."
 ],
 null
 ],
 [
-263.58,
-269.38,
+311.4,
+317.56,
 [
 "Thomas Hobbes, <em>Six Lessons</em>, 1656.",
 "The page is from Wallis's <em>Arithmetica</em>."
@@ -74,73 +90,90 @@ null
 null
 ],
 [
-322.36,
-330.26,
+371.74,
+379.74,
 [
 "<em>Mécanique céleste</em>, the mechanics of the sky."
 ],
 null
 ],
 [
-364.12,
-371.64,
+406.5,
+411.33,
 [
-"<em>Principia Mathematica</em>, volume II, 1912, ✱110·643."
+"<em>Principia Mathematica</em>, 1910 to 1913. Some of its pages, set anew."
 ],
 null
 ],
 [
-386.34,
-395.36,
+433.26,
+442.68,
+[
+"Volume II, 1912, ✱110·643."
+],
+null
+],
+[
+463.9,
+472.42,
 [
 "Inglis and Alcock, 2012."
 ],
 null
 ],
 [
-445.86,
-451.66,
+544.96,
+557.86,
 [
-"We met it in the last video."
+"It has a video of its own, the sixth one."
 ],
 "Chapter 0.6"
 ],
 [
-476.8,
-482.48,
-[
-"Betty Lichtenberg, <em>The Arithmetic Teacher</em>, 1972."
-],
-null
-],
-[
-503.16,
-507.38,
+571.18,
+575.4,
 [
 "Pushing and pulling without letting go: a homotopy."
 ],
 "Chapter 2.3"
 ],
 [
-561.9,
-565.7,
+625.68,
+629.9,
+[
+"How a proof works."
+],
+"Chapter 0.9"
+],
+[
+644.94,
+648.68,
 [
 "Paul Halmos brought it into mathematics. It came from magazines."
 ],
 null
 ],
 [
-669.68,
-675.44,
+688.55,
+700.01,
 [
-"$\\binom n2=\\frac{n\\,(n-1)}2$"
+"1, 2, 3, … are called natural numbers. More about them later."
 ],
-"Chapter 0.7",
+"Chapter 1.1",
 330
 ],
 [
-762.01,
-768.05,
+788.69,
+793.23,
+[
+"Counting without listing."
+],
+"Chapters 0.3 and 0.7",
+330
+],
+[
+902.98,
+908.16,
 [
 "$1+\\binom{100}2+\\binom{100}4=3\\,926\\,176$"
 ],
@@ -148,17 +181,24 @@ null,
 330
 ],
 [
-824.71,
-832.27,
+938.04,
+947.18,
+[
+"Bigger than one. The third video is about them."
+],
+"Chapter 0.3"
+],
+[
+989.02,
+998.02,
 [
 "The letter is the real one. Goldbach's portrait is imagined."
 ],
-null,
-300
+null
 ],
 [
-836.07,
-841.33,
+1036.36,
+1041.3,
 [
 "Up to $4\\cdot10^{18}$: Tomás Oliveira e Silva, 2013."
 ],
@@ -167,38 +207,38 @@ null,
 1
 ],
 [
-872.45,
-876.46,
+1072.4,
+1077.83,
 [
-"The word is older. Poincaré brought it into topology."
+"The word is older than that."
 ],
 null,
 1030,
 1
 ],
 [
-885.31,
-892.47,
-[
-"Letters for numbers: François Viète, 1591."
-],
-null,
-1080,
-1
-],
-[
-917.11,
-924.19,
+1128.62,
+1133.86,
 [
 "By the Marquis de Condorcet, for a derivative."
 ],
-"Chapter 3.2",
+null,
 1050,
 1
 ],
 [
-942.29,
-948.14,
+1134.16,
+1139.48,
+[
+"The reason is a theorem, named after George Stokes."
+],
+"Chapter 4.3",
+1050,
+1
+],
+[
+1153.18,
+1160.94,
 [
 "A word that Lev Pontryagin used in 1931."
 ],
@@ -207,8 +247,8 @@ null,
 1
 ],
 [
-955.38,
-960.02,
+1173.84,
+1180.08,
 [
 "Both short words are waiting for us with the matrices."
 ],
@@ -217,27 +257,44 @@ null,
 1
 ],
 [
-964.78,
-973.3,
+1197.42,
+1208.96,
 [
-"The third video of this course was all about it."
+"The third video was all about it."
 ],
 "Chapters 0.3 and 1.2",
 960,
 1
 ],
 [
-1003.36,
-1009.44,
+1217.82,
+1233.16,
 [
-"$H_1(S^2)=0\\quad\\text{and}\\quad H_1(T^2)=\\mathbb Z^2$"
+"Much more about walks and patches."
+],
+"Chapter 3.1"
+],
+[
+1290.06,
+1292.46,
+[
+"$H_1(S^2)=0$"
 ],
 "Chapter 3.4",
 330
 ],
 [
-1019.76,
-1024.86,
+1306.66,
+1310.92,
+[
+"$H_1(T^2)=\\mathbb Z^2$"
+],
+"Chapter 3.4",
+330
+],
+[
+1315.54,
+1320.48,
 [
 "In 1925. In Vienna, Leopold Vietoris and Walther Mayer saw it, too."
 ],
@@ -245,8 +302,8 @@ null,
 330
 ],
 [
-1069.5,
-1072.18,
+1364.92,
+1367.62,
 [
 "Printed by his son in 1670."
 ],
@@ -254,27 +311,43 @@ null,
 1290
 ],
 [
-1094.74,
-1100.32,
+1390.4,
+1395.92,
 [
 "He said it in a film of the BBC, in 1996."
 ],
 null
 ],
 [
-1111.34,
-1117.02,
+1406.76,
+1412.64,
 [
 "<em>Annals of Mathematics</em> 141, 1995: 109 pages."
 ],
 null
 ],
 [
-1167.32,
-1171.32,
+1442.9,
+1453.76,
+[
+"The next part."
+],
+"Chapter 0.8"
+],
+[
+1456.16,
+1461.82,
+[
+"The one after that."
+],
+"Chapter 0.9"
+],
+[
+1486.84,
+1490.84,
 [
 "The other way round, it's another sentence: the converse."
 ],
-"Chapter 0.7"
+"Chapter 0.8"
 ]
 ]

@@ -3,10 +3,10 @@ import { THREE, type Shot, seg, win, lerp, clamp, V, TAU, line, bead, who, ring,
 import { X } from './house';
 import { mixc } from './apart';
 import { fronted, pool, stand, GO, IV, N, sign } from './hs';
-import { T, cam, lights, nearness } from './tour';
+import { T, cam, speed, lights, nearness } from './tour';
 type S = Parameters<Shot['make']>[0];
 /** the house as it stands at this moment of the tour, with what the scene adds to it */
-export async function onTour(s: S) { const F = await fronted(s), P = pool(s), D = stand(s); return { F, P, D, at(t: number, x: { on?: number[]; lit?: number[]; yl?: number[]; hide?: number[]; own?: number[]; k?: number; dim?: number; /** 0…1: something is shown beside the window; the other signs go out completely, so that nothing lies behind it */ hush?: number } = {}) { cam(s, t); const L = lights(t), own = x.own ?? L.own; F.at(t, { ...L, ...x, hide: Array.from({ length: N }, (_, i) => Math.max(x.hide?.[i] ?? 0, (x.hush ?? 0) * (1 - (own[i] ?? 0)))), dim: x.dim ?? L.dim, on: L.on.map((v, i) => clamp(v + (x.on?.[i] ?? 0))), lit: L.lit.map((v, i) => clamp(v * (1 - 0.72 * L.dim * (1 - L.own[i])) + (x.lit?.[i] ?? 0))), sign: L.sign.map((v, i) => clamp(v + 0.6 * (x.lit?.[i] ?? 0))) }); D.at(); return L; } }; }
+export async function onTour(s: S) { const F = await fronted(s), P = pool(s), D = stand(s); return { F, P, D, at(t: number, x: { on?: number[]; lit?: number[]; yl?: number[]; hide?: number[]; own?: number[]; k?: number; dim?: number; /** 0…1: something is shown beside the window; the other signs go out completely, so that nothing lies behind it */ hush?: number } = {}) { cam(s, t); const L = lights(t), own = x.own ?? L.own; F.at(t, { mo: speed(t), ...L, ...x, hide: Array.from({ length: N }, (_, i) => Math.max(x.hide?.[i] ?? 0, (x.hush ?? 0) * (1 - (own[i] ?? 0)))), dim: x.dim ?? L.dim, on: L.on.map((v, i) => clamp(v + (x.on?.[i] ?? 0))), lit: L.lit.map((v, i) => clamp(v * (1 - 0.72 * L.dim * (1 - L.own[i])) + (x.lit?.[i] ?? 0))), sign: L.sign.map((v, i) => clamp(v + 0.6 * (x.lit?.[i] ?? 0))) }); D.at(); return L; } }; }
 /** a wave that runs from window to window */
 export const wave = (t: number, a: number, step: number, d: number, i: number) => win(t, a + step * i, a + step * i + d, 0.35, 0.8);
 export const shots: Record<string, Shot> = {
