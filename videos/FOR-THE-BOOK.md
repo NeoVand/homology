@@ -257,3 +257,15 @@ Done on 30 December 2026 (commits bb70ebc, 41f92f2, 71e49cf on `main`). “He dr
 | ☑ | Words | Four questions for every page | Who's on the stage? What happens when n is small? What's the reason? And what goes wrong without the if? | 0.7, box that returns in the summary | `talk.json (page)` |
 | ☑ | Figure | The house of nine windows | Hₙ(X) = ker ∂ₙ / im ∂ₙ₊₁: every sign a window with a name, a kind and a year (1895, 1591, 1637, 1557, 1931, 1770, 1801, 1956). The reader switches the lights on. | 0.7, “A first look at the destination”; 3.3 greets it again | `house.ts`, `s_40.ts`–`s_43.ts` |
 | ☑ | Example | The wet street | If it rains, the street gets wet. The street is wet. The neighbor is washing the car. | 0.7, at the converse | `s_60.ts` |
+
+### New in the second version (part 1 of three)
+
+Not yet in the book. To be brought in once the film is signed off; compare with chapters 0.7, 0.8 and 0.9 first, because the book was rewritten before the film.
+
+| Done | Kind | What | Why | Where in the book | Made in |
+|---|---|---|---|---|---|
+| ☐ | Portrait, history | François Viète, 1591 | Letters for what is given and what is wanted, a generation before Descartes. | 0.7, where the letters arrive | `people/viete.webp`, `viete` |
+| ☐ | Figure | *n* choose 2, *n* choose 4, slowly | 5 + 4 + 3 + 2 + 1 = 15 pairs of candles, then fifteen groups of four, and only then the formula. | 0.7, at the cake; 0.3 may link to it | `s_35.ts` |
+| ☐ | Figure | A wall of pages for 1 + 1 = 2 | How much one line can leave out: the pages of Principia Mathematica before the famous line. The pages are set anew, not scanned. | 0.7, history box “One plus one, in volume two” | `principia`, `t_pm*.webp` |
+| ☐ | Figure | First walk − second walk = edge of the patch | “They only differ by the edge of a patch”, with one colour for each word. | 0.7, figure 0.7.7 is the same idea; perhaps only the colours | `s_44.ts` |
+| ☐ | Figure | Real lanterns for the three kinds of sentences | Definition, theorem and proof as three lights beside the pond. | 0.7, figure 0.7.3 | `jobs.ts` |
