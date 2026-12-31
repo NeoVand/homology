@@ -68,6 +68,9 @@ handoff, and sends the shorts thread a message.
 
 ## Where things stand
 
+- **31 December 2026: video 8, part 2 of 3 (“what the words mean”) is built, but silent.** Script, all 66 scenes, footnotes, two thumbnails (llama, tower) and the YouTube text are done; the scenes run on an
+  estimated clock (19:28). The voices wait for ElevenLabs credits (9 characters left; new ones on 27 January 2027, or earlier if the user adds some). After that: `talk.py` with `ep08/talk_text.py`, the real clock into
+  `routes/v8/talk.json`, look at every scene again, sounds, music, noise check, 4K. Chapter 0.8 of the book has its new pieces already.
 - **31 December 2026: video 7, part 1 of 3 (24:54) is signed off and posted by the user (“Okay, this is accepted, and I posted it.”)** (`video7-part1`, 4K in eight pieces and 1080p). All 37 points of `video-7/FEEDBACK-1.md` are ticked off. Both thumbnails say “Part 1”; parts 2 and 3 use the same layout. Next: its new pieces into the book (`FOR-THE-BOOK.md`), then part 2 (`NEXT.md`). ElevenLabs quota is nearly used up.
 
 | Video | State |
@@ -182,6 +185,16 @@ The user: “I'm honestly impressed by the sixth video, and it is, I would say, 
    sides, as was done for the faces. They are looked at enlarged, holding what they hold: lantern, cup, lamp, oar. Until then no person is used.
 
 And from the user's feedback on the shorts, which holds for the films too, the **“so what” test**: a fact is not enough. It has to go on until the viewer sees what it is good for or why it is surprising.
+
+## Lessons from making 8 (31 December 2026)
+
+- **The silent draft shows what stills hide.** The first cloud draft had a picture every half second for the whole film. It showed seventeen stretches in which nothing, or one and the same thing, was to be seen for
+  four seconds and more. Every one of them got a picture of its own (Alexandria, the Earth as the third world, a film leader, any rules one likes).
+- **The first picture of a scene is there before the voice**: whatever a section begins with starts at `s.a + 0.1`, not at the first word that names it.
+- **A group with an order of its own** (`Group.renderOrder`) is drawn after everything else in three.js, whatever its meshes say. Only meshes get a number.
+- **Check the axis of a model before drawing lines on it**: `ring` lies around y, not around z.
+- **A phrase that belongs to two speakers does not exist** for `words`. `tools/phr.py` finds that in a second.
+- **Painted cards, places and animals carry the jokes; formulas stay ours.** One llama is enough for a whole film, if it comes back at the right moments.
 
 ## Lessons from making 7 (30 December 2026): the new quality bar
 

@@ -1,0 +1,36 @@
+TITLE
+8. How to Read Mathematics, Part 2: What Does It All Stand On?
+
+DESCRIPTION
+A child asks why, and after five answers every grown-up says the same thing: because. Mathematicians say it, too. But they say it at the beginning, out loud, and in writing. This is the second of three parts about reading mathematics, and you don't need to have seen the first one.
+
+It's about the words that stand on top of all those sentences: axiom, definition, lemma, theorem, corollary. We start with the most famous ground of all, Euclid's five sentences, and with the fifth one, which nobody liked. For two thousand years people tried to prove it from the other four. Then a son didn't listen to his father, crossed it out, wrote down another one, and created a new world out of nothing.
+
+After that we build something. We take the angles of a triangle, meet a helper (a lemma, not a llama), a goal and a present, and then we pull out one single sentence and watch which lights go out.
+
+And then it's about the smallest words of all. If: four cards that nearly everybody gets wrong. Every and there is: a town with a key for every lock, and a town with one key for all of them. That little difference is the reason why homology exists.
+
+At the end we ask like the child: why isn't a sphere a torus? And we go all the way down.
+
+THE THREE PARTS
+Part 1: how to read a page.
+Part 2 (this one): what the words mean.
+Part 3: how a proof works.
+
+This is the eighth video of a series on homology and cohomology from scratch. The whole course is also a free interactive book:
+https://neovand.github.io/homology/
+
+This part goes with chapter 0.8, where you can turn over the cards yourself, measure how far it is from a lemma to a llama, and ask why until there's no answer left:
+https://neovand.github.io/homology/prelude/logic/
+
+CHAPTERS
+(the times follow when the voices are recorded)
+
+SOURCES
+The letters of Farkas and János Bolyai: Evelyn Lamb, Hyperbolic Quotes about Hyperbolic Geometry, Scientific American, 2014; MacTutor History of Mathematics Archive, University of St Andrews.
+Omar Khayyam's book on Euclid's postulates: 1077.
+Richard Hamming, Error detecting and error correcting codes, 1950.
+Samuel Eilenberg and Norman Steenrod, Axiomatic approach to homology theory, 1945.
+The four cards: Peter Wason, 1966.
+The symbols for “there is” and “for every”: Giuseppe Peano, 1897, and Gerhard Gentzen, 1935 (Jeff Miller, Earliest Uses of Symbols of Set Theory and Logic).
+The film with the snake lemma: It's My Turn, 1980.

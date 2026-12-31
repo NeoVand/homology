@@ -269,3 +269,20 @@ In the book since 31 December 2026 (commits 7886795, 4aa61e6, a14294e, 3405fdb o
 | – | Figure | A wall of pages for 1 + 1 = 2 (not taken over: the pages are set from memory; the text now tells why it takes so long) | How much one line can leave out: the pages of Principia Mathematica before the famous line. The pages are set anew, not scanned. | 0.7, history box “One plus one, in volume two” | `principia`, `t_pm*.webp` |
 | ☑ | Figure | First walk − second walk = edge of the patch | “They only differ by the edge of a patch”, with one colour for each word. | 0.7, figure 0.7.7 is the same idea; perhaps only the colours | `s_44.ts` |
 | – | Figure | Real lanterns for the three kinds of sentences (not taken over: figure 0.7.3 already does more, and stays light on a phone) | Definition, theorem and proof as three lights beside the pond. | 0.7, figure 0.7.3 | `jobs.ts` |
+
+## From video 8 (part 2 of three: what the words mean)
+
+In the book since 31 December 2026 (commits 7173b48, ae90b35, a70a5af, ed4aa40, bcc05a2 on `main`), before the film is recorded.
+
+| Done | Kind | What | Why | Where in the book | Made in |
+|---|---|---|---|---|---|
+| ☑ | Portraits, history | Farkas and János Bolyai, Lobachevsky, with the letter | The bottomless night, and a son who goes on. | 0.8, “Two thousand years of trying” | `s_10.ts` |
+| ☑ | Portrait, history | Giuseppe Peano | Who turned the E round, and when the A was stood on its head. | 0.8, at the quantifiers | `s_50.ts (symbols)` |
+| ☑ | Figure | From a lemma to a llama | A distance nobody expects; the reader types own words and takes a detour. In Persian: from book to kebab. | 0.8, figure 0.8.2 | `s_20.ts (lemma)` |
+| ☑ | Example | 3 + 3 ≤ 6, for bird, taxi and llama at once | What it brings to prove something from the rules alone. | 0.8, after figure 0.8.2 | `s_20.ts (six)` |
+| ☑ | Figure | The four cards in the clothes of the rain | The same puzzle as before, with the promise from the text and painted cards. | 0.8, figure 0.8.5 | `s_40.ts (cards)` |
+| ☑ | Figure, section | Asking like a child, all the way down | Corollary, theorem, lemma, definition, lemma, axioms, because. | 0.8, figure 0.8.8 | `s_60.ts` |
+| ☑ | Exercise | Three people on a train | For every, there is, and the other side of the llama. | 0.8, exercises | `s_70.ts` |
+| ☐ | Pictures | The bridge, the pocket, the doors with their keys | Parallel lines that are not in a plane; what a lemma is for; the order of “every” and “there is”. | 0.8, if the pictures still help after the film | `s_30.ts`, `s_50.ts` |
+| ☐ | Figure | Llamas in the disk | All equally tall, though they look smaller and smaller to us. | 0.8, figure 0.8.1 | `s_12.ts (map)` |
+
