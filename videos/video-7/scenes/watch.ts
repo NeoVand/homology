@@ -1,0 +1,11 @@
+// the pocket watch with numerals and two hands: the long one goes round once in an hour, the short one from one numeral to the next
+import { THREE, TAU, line, seg } from './kit';
+const DIAL = { x: 0.4973, y: 0.4780, r: 0.2165 };
+function hand(g: THREE.Group, len: number, wd: number, order: number) { const S = new THREE.Shape(); S.moveTo(-wd * 0.32, -0.17 * len); S.lineTo(wd * 0.32, -0.17 * len); S.lineTo(wd * 0.5, 0.62 * len); S.lineTo(0, len); S.lineTo(-wd * 0.5, 0.62 * len); S.closePath(); const mt = new THREE.MeshBasicMaterial({ color: 0xffdf9a, transparent: true, depthTest: false, depthWrite: false }), m = new THREE.Mesh(new THREE.ShapeGeometry(S), mt), c = new THREE.Mesh(new THREE.CircleGeometry(wd * 0.95, 40), mt); m.renderOrder = c.renderOrder = order; g.add(m, c); return (a: number, k: number) => { m.rotation.z = -a; mt.opacity = k; }; }
+/** R = radius of the dial in the world; at(t, hours after twelve, how much of it is there) */
+export async function watch(s: any, R: number, x: number, y: number, tint: any = 'gold') {
+	const T = await new THREE.TextureLoader().loadAsync('/v7/watch.webp'); T.colorSpace = THREE.NoColorSpace; T.anisotropy = 16; T.generateMipmaps = true; T.minFilter = THREE.LinearMipmapLinearFilter;
+	const g = new THREE.Group(); g.position.set(x, y, 0.02); s.add(g); const u = { T: { value: T }, k: { value: 1 } }, m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: u, vertexShader: 'varying vec2 q; void main(){ q=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'uniform sampler2D T; uniform float k; varying vec2 q; void main(){ vec4 c=texture2D(T,q); gl_FragColor=vec4(c.rgb*.92,c.a*k); }' })); m.scale.setScalar(R / DIAL.r); m.position.set((0.5 - DIAL.x) * (R / DIAL.r), (DIAL.y - 0.5) * (R / DIAL.r), 0); m.renderOrder = 6; g.add(m);
+	const ar = line(g, (q, o) => o.set(R * 1.025 * Math.sin(TAU * q * 0.99999), R * 1.025 * Math.cos(TAU * q * 0.99999), 0.01), tint, { width: 4.2, halo: 22, waves: 1.6, order: 9, depth: false }, 400), hd = hand(g, 0.80 * R, 0.054 * R, 11), hh = hand(g, 0.50 * R, 0.082 * R, 10);
+	return { g, at(t: number, m1: number, k: number) { u.k.value = k; g.visible = k > 0.003; ar.at(t, m1, 1.2 * k * seg(m1, 0.002, 0.02)); hd(TAU * m1, k); hh((TAU * m1) / 12, k); } };
+}

@@ -12,9 +12,9 @@ const w = words('page');
 export const RING = { x: 1250, y: 538, r: 250 };
 export const shots: Record<string, Shot> = {
 	sheet: {
-		a: 566.1, b: w('that sounds rather dry') - 0.05,
+		a: w("so let's do it once") - 0.4, b: w('that sounds rather dry') - 0.05,
 		async make(s) {
-			const U = 540 / (14 * Math.tan((12 * Math.PI) / 180)), P = await theorem({ order: 30 }), S = theater({ w: 6.24, h: 4.76, order: 2 }), DK = await deskTop(s), TH0 = await vista(s, 'cake_theater', 18), PL = pool(s, 19); s.add(P.g); s.add(S.g);
+			const U = 540 / (14 * Math.tan((12 * Math.PI) / 180)), P = await theorem({ order: 30 }), S = theater({ w: 6.24, h: 4.76, order: 2 }), DK = await deskTop(s, -80, false), TH0 = await vista(s, 'cake_theater', 18), PL = pool(s, 19); s.add(P.g); s.add(S.g);
 			/* the opening of the painted stage, as parts of the painting; its middle stands where our circle will be */ const OPN = { x0: 0.2435, x1: 0.7559, y0: 0.2026, y1: 0.7832 }, TW = 2100, OY = 492;
 			const t1 = w('one theorem'), t2 = w('one proof'), t3 = w('it begins with the word'), t4 = w('let'), t5 = w("and that's like the program"), t6 = w("it tells you who's going"), t7 = w("here it's n points on a circle"), t8 = w('and a straight line from each'), t9 = w('every other one'), OP = t5 + 1.05, ST = (t: number) => seg(t, t5 + 0.0, t5 + 0.95);
 			const cx = (RING.x - 960) / U, cy = (540 - RING.y) / U, r = RING.r / U, L = new Lights(6, { order: 24, size: 9, halo: 7, depth: false }), Q = SIX.map((d) => { const [x, y] = onRim(d); return V(cx + r * x, cy + r * y, 0); });

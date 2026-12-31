@@ -6,9 +6,9 @@ import { stand } from './hs';
 const w = words('open'), DIM = '#7f8cb8', IV = '#f6efdd', GO = '#f3c46c';
 export const shots: Record<string, Shot> = {
 	line: {
-		a: w('so let\'s find out') - 0.4, b: words('words')('we begin in baghdad') - 0.45,
+		a: w("and we'll start with") - 0.4, b: words('words')('we begin in baghdad') - 0.45,
 		async make(s) {
-			const H = await house({ order: -60 }); s.add(H.g); const T0 = w("and let's do it with") + 0.25, one = w('this is the one that') - 0.1, ph = w("it isn't longer") - 0.1, al = w('try to say it') - 0.1, hs = w('think of it as a house') - 0.2, wn = w('behind every window') - 0.2, dk = w('and nearly all of them') - 0.1, yr = w('people have been building') - 0.1, rd = w('from the first sign') - 0.1, who = w('and you\'ll know who') - 0.1, six = w('and a six that has') + 0.05, fall = w('fallen over') - 0.25;
+			const H = await house({ order: -60 }); s.add(H.g); const T0 = w("and we'll start with the") + 0.25, one = w('the one that the whole') - 0.1, ph = w("it isn't longer") - 0.1, al = w('try to say it') - 0.1, hs = w('think of it as a house') - 0.2, wn = w('behind every window') - 0.2, dk = w('and nearly all of them') - 0.1, yr = w('people have been building') - 0.1, rd = w('from the first symbol') - 0.1, who = w('and you\'ll know who') - 0.1, six = w('and a six that has') + 0.05, fall = w('fallen over') - 0.25;
 			const FX = 960, FY = 372, S0 = 112, A = await apart(s, SRC, NAMES, { x: FX, y: FY, s: S0 }), tel = s.tex('{+}1\\qquad 617\\qquad 555\\qquad 0142', { x: FX, y: 560, s: 112, c: '#93a0cc', in: [ph + 0.6, 0.8], out: [al + 0.3, 0.7] }), yrs = YEAR.map((y) => s.word(y, { x: 0, y: 0, s: 56, c: GO })), sx = s.tex('6', { x: 0, y: 0, s: S0, c: IV });
 			/* when each sign is said by the one who tries */ const say = [w('h and something small') - 0.05, w('something small') - 0.05, w('of x equals') - 0.05, w('equals and there') - 0.05, w('after that') + 0.9, six], end6 = hs + 0.2, on = new Array(N).fill(0), sg = new Array(N).fill(0), pt = plate(0), d6 = A.P[5];
 			/* what the line is good for one day: telling these two apart. They come back at the end in the same places */ const D = stand(s), SM = ball(1.0) as any, TM = ring(0.80, 0.33) as any, SG = new THREE.Group(), TG = new THREE.Group(); SG.add(SM); TG.add(TM); D.g.add(SG, TG);

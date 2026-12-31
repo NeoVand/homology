@@ -3,7 +3,7 @@ import { type Shot, words, seg, win, key, lerp, clamp, V, TAU, line, pebble } fr
 import { place, board, gr, loop } from './jobs';
 const w = words('jobs'), TE = '#5fd6cf', Y = 0.006, BX = 1506, BW = 640, YA = 344, YB = 612, NX = 600, NY = 250;
 type P2 = [number, number];
-const t1 = `<span style="display:inline-block;text-align:center;line-height:1.14"><span style="color:${TE};font-weight:640">If</span> the path never<br>touches the boat,</span>`, t2 = `<span style="display:inline-block;text-align:center;line-height:1.14"><span style="color:${TE};font-weight:640">then</span> its winding number<br>stays the same.</span>`;
+const t1 = `<span style="display:inline-block;text-align:center;line-height:1.14"><span style="color:#ffd98a;font-weight:640">If</span> the path never<br>touches the boat,</span>`, t2 = `<span style="display:inline-block;text-align:center;line-height:1.14"><span style="color:#ffd98a;font-weight:640">then</span> its winding number<br>stays the same.</span>`;
 /** closed line around c with radius r; it breathes a little */
 const ring = (c: P2, r: number, t: number) => (u: number): P2 => { const x = TAU * u, q = r * (1 + 0.075 * Math.sin(2 * x + 0.6 * t) + 0.055 * Math.sin(3 * x - 0.5 * t + 1)); return [c[0] + q * Math.cos(x), c[1] + q * Math.sin(x)]; };
 const cam = (s: any, t: number, a: number) => s.orbit(key(t, [[a, -13], [a + 34, 9]]), key(t, [[a, 26], [a + 9, 32], [a + 34, 34]]), 17.8, [0, 0.1, 0], [-350, 62]);
@@ -13,7 +13,7 @@ export const shots: Record<string, Shot> = {
 	promise: {
 		a: w('the second kind makes') - 0.35, b: w("and it's always worth") - 0.3,
 		async make(s) {
-			const pr = w('makes a promise') - 0.1, iff = w('if you push and') - 0.05, nt = w('and it never touches') - 0.1, th = w('then its winding number') - 0.05, thm = w("that's a theorem") - 0.05, hf = w('and a theorem has two') - 0.05, nd = w('after the if') - 0.05, gt = w('after the then') - 0.05, PL = await place({ bench: false, tree: false, bare: [0, 1, 4], turn: 118 }), { P } = PL; s.add(P.g); const A = await board(s), B = await board(s, 79);
+			const pr = w('makes a promise') - 0.1, iff = w('if you push and') - 0.05, nt = w('and it never touches') - 0.1, th = w('then its winding number') - 0.05, thm = w("that's a theorem") - 0.05, hf = w('and this one has two halves') - 0.05, nd = w('after the if') - 0.05, gt = w('after the then') - 0.05, PL = await place({ bench: false, tree: false, bare: [0, 1, 4], turn: 118 }), { P } = PL; s.add(P.g); const A = await board(s), B = await board(s, 79);
 			const T1 = s.word(t1, { x: 0, y: 0, s: 50, in: [iff + 0.3, 0.8] }), T2 = s.word(t2, { x: 0, y: 0, s: 50, in: [th, 0.8] }), hd = s.word('Theorem', { x: BX, y: 128, s: 60, c: TE, w: 640, in: [thm, 0.6] }), one = s.tex('1', { x: NX + 262, y: NY, s: 132, c: TE, in: [s.a + 2.0, 0.6] }), cap = s.word('winding number', { x: NX, y: NY + 4, s: 60, in: [s.a + 1.8, 0.6] });
 			const lp = line(s, () => {}, 'teal', { width: 2.8, halo: 17, waves: 3, order: 45, depth: false }, 900), dot = pebble(V(), 'ivory' as any, 0.085, 9); s.add(dot); front(dot, 46); const m = (t: number) => 1.05 * seg(t, iff - 0.1, iff + 2.4), F = (t: number) => (u: number) => loop(u, t, m(t), 2.28), U0 = (t: number) => 0.62 + (t - s.a) * 0.098;
 			s.on((t) => {
@@ -24,9 +24,9 @@ export const shots: Record<string, Shot> = {
 		}
 	},
 	cross: {
-		a: w("and it's always worth") - 0.3, b: w('and the third kind says') - 0.35,
+		a: w("and it's always worth") - 0.3, b: w('and the third kind tells') - 0.35,
 		async make(s) {
-			const wo = w('without the first half') - 0.1, pu = w('if you pull the path') - 0.05, ju = w('the number jumps') - 0.05, so = w("so the condition isn't") - 0.1, ha = w('the whole promise hangs') - 0.1, PL = await place({ bench: false, tree: false, bare: [0, 1, 4], turn: 118 }), { P } = PL; s.add(P.g); const A = await board(s), B = await board(s, 79), a0 = w('the second kind makes') - 0.35;
+			const wo = w('without the first half') - 0.1, pu = w('pull the path right across') - 0.05, ju = w('now the boat is outside') - 0.25, so = w("so the condition isn't") - 0.1, ha = w('the whole promise hangs') - 0.1, PL = await place({ bench: false, tree: false, bare: [0, 1, 4], turn: 118 }), { P } = PL; s.add(P.g); const A = await board(s), B = await board(s, 79), a0 = w('the second kind makes') - 0.35;
 			const T1 = s.word(t1, { x: 0, y: 0, s: 50 }), T2 = s.word(t2, { x: 0, y: 0, s: 50 }), hd = s.word('Theorem', { x: BX, y: 128, s: 60, c: TE, w: 640 }), n1 = s.tex('1', { x: NX + 262, y: NY, s: 132, c: TE, out: [ju + 0.1, 0.3] }), n0 = s.tex('0', { x: NX + 262, y: NY, s: 132, c: '#ff8fa6', in: [ju + 0.35, 0.4] }), cap = s.word('winding number', { x: NX, y: NY + 4, s: 60 });
 			const EX = ju - 0.15, GO2 = ju + 0.25, HOME = GO2 + 2.2, lp = line(s, () => {}, 'teal', { width: 2.8, halo: 17, waves: 3, order: 45, depth: false }, 900), dot = pebble(V(), 'ivory' as any, 0.085, 9); s.add(dot); front(dot, 46);
 			/* the left side of the line is drawn over the boat, to the right (from video 6); at EX it lies exactly over the lamp */ const z = (t: number) => (t < EX ? 0.5 * seg(t, pu, EX) : t < GO2 ? 0.5 : 0.5 + 0.5 * seg(t, GO2, HOME)), c1: P2 = [1.82, 0.20], cross = (t: number) => { const q = z(t); return (u: number): P2 => { const A = ring([0, 0], 2.05, t)(u), B = ring(c1, 0.87, t)(u), O = ring([0, 0], 2.05, t)(0.5), g = Math.exp(-(((u - 0.5) / 0.135) ** 2)); if (q <= 0.5) { const e = clamp(q * 2) * g; return [A[0] - O[0] * e, A[1] - O[1] * e]; } const M: P2 = [A[0] - O[0] * g, A[1] - O[1] * g], h = q * 2 - 1; return [M[0] + (B[0] - M[0]) * h, M[1] + (B[1] - M[1]) * h]; }; };

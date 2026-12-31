@@ -32,12 +32,12 @@ export const shots: Record<string, Shot> = {
 	four: {
 		a: w("so who's on the stage") - 0.5, b: words('sofar')('and sometimes the reason') - 0.8,
 		async make(s) {
-			const DK = await deskTop(s), PL = pool(s, -20), C = await cake({ order: 10, paint: true, sets: [SIX.slice(0, 1)] }), P = await theorem({ order: 6, bend: 0.05 }), off: [number, number] = [566, 226]; s.add(C.g); s.add(P.g);
-			const q = [w("so who's on the stage"), w('what happens when n is small'), w("what's the reason"), w('and what goes wrong')], sum = w('four questions'), min = w("and we've needed four minutes"), ck = w('and a cake');
+			const DK = await deskTop(s, -80, false), PL = pool(s, -20), C = await cake({ order: 10, paint: true, sets: [SIX.slice(0, 1)] }), P = await theorem({ order: 6, bend: 0.05 }), off: [number, number] = [566, 226]; s.add(C.g); s.add(P.g);
+			const q = [w("so who's on the stage"), w('what happens when n is small'), w("what's the reason"), w('and what goes wrong')], sum = w('four questions'), min = w("and we've needed several minutes"), ck = w('and a cake');
 			const T = ['Who is on the stage?', 'What if <i>n</i> is small?', 'What is the reason?', 'What if the “if” is missing?'], col = ['var(--gold)', 'var(--teal)', '#c2b6ff', 'var(--rose)'], X = 1040, Y = [150, 366, 474, 258], it = T.map((x, i) => s.word(x, { x: X, y: Y[i], s: 60, a: 'l', c: col[i], in: [q[i] - 0.05, 0.6] }));
 			/* where on the page each question belongs, and in which colour the light stands there */ const R: Rect[][] = [[find('let')[0]], [sign('n'), sign('c2'), sign('c4')], [sign('proof')], [find('if no three')[0]]], CL: [number, number, number][] = [[1, 0.74, 0.34], [0.30, 0.95, 0.88], [0.66, 0.58, 1.1], [1.05, 0.46, 0.66]], pt: [number, number][] = [[find('join each')[0][2] + 22, (R[0][0][1] + R[0][0][3]) / 2], [sign('c4')[2] + 26, 575], [sign('proof')[2] + 22, 893], [find('one point inside')[0][2] + 22, (R[3][0][1] + R[3][0][3]) / 2]];
 			const U = 540 / (14 * Math.tan((12 * Math.PI) / 180)), G = new THREE.Group(); s.add(G); const f = new THREE.Vector3(), at = (x: number, y: number) => V((x - 960) / U, (540 - y) / U, 0), th = T.map((_, i) => line({ add: (o: any) => G.add(o) }, straight0, (['gold', 'teal', 'violet', 'rose'] as const)[i], { width: 2.0, halo: 13, order: 80, depth: false }, 90));
-			const mt = s.word('4 minutes', { x: X, y: 600, s: 50, a: 'l', it: true, c: '#e9dcc0', in: [min + 0.9, 0.7] });
+			const mt = s.word('several minutes', { x: X, y: 600, s: 50, a: 'l', it: true, c: '#e9dcc0', in: [min + 0.9, 0.7] });
 			/* the desk lies flat under the cake */ const FL = new THREE.Group(); FL.rotation.x = -Math.PI / 2; s.add(FL); const SC = 2.02, ray = new THREE.Raycaster(), pl = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3(), under = (x: number, y: number) => { ray.setFromCamera(new THREE.Vector2(x / 960 - 1, 1 - y / 540), s.cam); ray.ray.intersectPlane(pl, hit); return hit.clone(); }; let pc: THREE.Vector3 | null = null, dc: THREE.Vector3 | null = null;
 			FL.add(DK.m); DK.m.scale.setScalar(SC);
 			s.on((t) => {
