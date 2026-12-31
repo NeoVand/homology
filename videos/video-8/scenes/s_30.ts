@@ -39,7 +39,7 @@ export const shots: Record<string, Shot> = {
 			s.on((t) => {
 				s.orbit(0, 0, 14); D.at(); const up = seg(t, s.a, s.a + 1.0), end = 1 - seg(t, s.b - 0.7, s.b - 0.05), z = key(t, [[s.a - 1, 1.36], [s.b + 1, 1.26]]), cy = 540 + 4 * z, X = (x: number) => 960 + (x - 768) * z, Y = (y: number) => cy + (y - 512) * z; B.at({ x: 960, y: cy, w: 1536 * z, k: up * end, l: 0.92 }); const y0 = Y(352), x1 = X(764);
 				A.lay(straight(D.P(-20, y0), D.P(1940, y0))); A.at(t, seg(t, N.one + 0.1, N.one + 1.5), 1.2 * end); C.lay(straight(D.P(x1, Y(724)), D.P(x1, 1100))); C.at(t, seg(t, N.other + 0.1, N.other + 1.3), 1.2 * end);
-				dots.forEach((d, i) => { const over = i < 2, x = ((t - (over ? N.one + 1.0 : N.other + 1.0)) / 3.2 + 0.5 * (i % 2)) , u = x - Math.floor(x), on = x > 0 ? 1 : 0; if (over) pop(d, D.P(lerp(-40, 1960, u), y0), on * end); else { const p = u ** 2.4; pop(d, D.P(x1, lerp(Y(724), 1120, p)), on * end * lerp(0.2, 1.4, p)); } });
+				dots.forEach((d, i) => { const over = i < 2, x = ((t - (over ? N.one + 1.0 : N.other + 1.0)) / 3.2 + 0.5 * (i % 2)) , u = x - Math.floor(x), on = x > 0 ? up : 0; if (over) pop(d, D.P(lerp(-40, 1960, u), y0), on * end); else { const p = u ** 2.4; pop(d, D.P(x1, lerp(Y(724), 1120, p)), on * end * lerp(0.2, 1.4, p)); } });
 				q.o = end; part(q, seg(t, N.those - 0.1, N.those + 0.6), GO);
 			});
 		}
