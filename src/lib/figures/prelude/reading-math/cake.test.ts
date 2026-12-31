@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { candles, choose, crossings, cuts, pieces, seat } from './cake';
+import { candles, choose, crossings, cuts, pieces, seat, without } from './cake';
 
 describe('the cake with n candles', () => {
 	it('is not a doubling: 1, 2, 4, 8, 16, 31, 57, 99', () => {
@@ -47,6 +47,13 @@ describe('the cake with n candles', () => {
 			}
 			expect(without).toBeLessThanOrEqual(small);
 		}
+	});
+	it('has 5 + 4 + 3 + 2 + 1 pairs of six candles, and one group of four for every pair that stays behind', () => {
+		const pairs = cuts(6);
+		expect([0, 1, 2, 3, 4].map((i) => pairs.filter(([a]) => a === i).length)).toEqual([5, 4, 3, 2, 1]);
+		const groups = pairs.map((p) => without(6, p).join());
+		expect(new Set(groups).size).toBe(15);
+		expect([...groups].sort()).toEqual(crossings(candles(6)).map((c) => c.four.join()).sort());
 	});
 	it('shares the whole cake out', () => {
 		for (const n of [3, 6, 8]) expect(pieces(candles(n)).reduce((s, p) => s + p.area, 0)).toBeCloseTo(Math.PI, 2);

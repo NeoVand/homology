@@ -21,6 +21,9 @@ export function candles(n: number, even = 0): number[] {
 	return Array.from({ length: n }, (_, i) => TAU * (0.25 + (i + (1 - even) * (a[i] ?? 0)) / n));
 }
 export const on = (a: number): Pt => [Math.cos(a), Math.sin(a)];
+/** how large the cake is in the drawing, which is 400 by 400, and where a point of it lies there; k > 1 is outside the rim */
+export const R = 149;
+export const place = ([x, y]: Pt, k = 1): Pt => [200 + R * k * x, 199.6 - R * k * y];
 
 /** every cut goes from candle i to candle j; all the cuts that start at the first candle come first */
 export function cuts(n: number): [number, number][] {
@@ -152,6 +155,9 @@ export function crossings(angles: number[]): Crossing[] {
 				}
 	return out;
 }
+
+/** who is left when these stay behind */
+export const without = (n: number, gone: readonly number[]): number[] => Array.from({ length: n }, (_, i) => i).filter((i) => !gone.includes(i));
 
 /** how many ways there are to choose k things out of n */
 export function choose(n: number, k: number): number {
