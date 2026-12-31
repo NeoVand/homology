@@ -1,0 +1,7 @@
+// node ep07/seamstate.mjs : the state in which each house scene ends, in the order of the film, so that the next one can start from it → routes/v7/seams.json
+import { createRequire } from 'module'; import fs from 'fs'; const { chromium } = createRequire('/opt/')('playwright');
+const S = JSON.parse(fs.readFileSync('ep07/scenes.json')), W = ['names','first','shape','number','door','boundary','short','kernel','image','modulo','aloud','wordsback','onsphere','ontorus'];
+const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), out = [];
+const one = async (n) => { const e = S.find((x) => x[0] === n), p = await b.newPage({ viewport: { width: 480, height: 270 } }); await p.goto('http://localhost:5300/v7?s=' + n); await p.waitForFunction(() => window.ready, null, { timeout: 45000 }); await p.evaluate((t) => window.at({ t }), e[2] - 0.0005); out.push(await p.evaluate(() => window.__hs)); await p.close(); };
+const Q = [...W]; await Promise.all([0, 1, 2].map(async () => { while (Q.length) { const n = Q.shift(); await one(n); } })); await b.close(); out.sort((a, b) => a.t - b.t);
+fs.writeFileSync('../film/v1/src/routes/v7/seams.json', JSON.stringify(out.map((x) => ({ t: +x.t.toFixed(3), q: Object.fromEntries(Object.entries(x.q).map(([k, v]) => [k, Array.isArray(v) ? v.map((y) => +y.toFixed(4)) : v])) })), null, 0)); console.log(out.length, 'states');

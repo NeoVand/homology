@@ -2,7 +2,7 @@
 import subprocess,glob,re,numpy as np
 VF='scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=tv:out_range=tv,format=yuv420p,scale=960:540:flags=area'
 def fr(f):
-    k=next(k for k in range(1,41) if 70470*(k-1)//40<=f<70470*k//40); o=70470*(k-1)//40
+    k=next(k for k in range(1,41) if 89646*(k-1)//40<=f<89646*k//40); o=89646*(k-1)//40
     r=subprocess.run(['ffmpeg','-v','error','-ss',f'{max(0,(f-o-.5)/60):.5f}','-i',f'v7/cl/mid-{k}.mp4','-frames:v','1','-vf','scale=960:540:flags=area,format=yuv420p','-f','rawvideo','-'],capture_output=True).stdout; return np.frombuffer(r,np.uint8).astype(int)
 for q in sorted(glob.glob('v7/patch/*.jpg')):
     f=int(re.search(r'-(\d+)\.jpg',q)[1]); x=np.frombuffer(subprocess.run(f'ffmpeg -v error -f image2pipe -c:v mjpeg -i {q} -c:v libx264 -preset superfast -crf 9 -pix_fmt yuv420p -f matroska - | ffmpeg -v error -i - -vf {VF} -f rawvideo -',shell=True,capture_output=True).stdout,np.uint8).astype(int)

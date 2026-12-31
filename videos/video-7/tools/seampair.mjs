@@ -1,0 +1,5 @@
+// node ep07/seampair.mjs A:B … : the last picture of A and the first of B at the same moment → ep07/look/sp/A-B-0/1.png
+import { createRequire } from 'module'; import fs from 'fs'; const { chromium } = createRequire('/opt/')('playwright');
+const S = JSON.parse(fs.readFileSync('ep07/scenes.json')), b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const J = process.argv.slice(2).flatMap((x) => { const [A, B] = x.split(':'), t = S.find((e) => e[0] === B)[1]; return [[A, t - 0.0005, `${A}-${B}-0`], [B, t, `${A}-${B}-1`]]; });
+await Promise.all([0, 1].map(async () => { while (J.length) { const [n, t, f] = J.shift(), p = await b.newPage({ viewport: { width: 960, height: 540 } }); try { await p.goto('http://localhost:5300/v7?s=' + n); await p.waitForFunction(() => window.ready, null, { timeout: 45000 }); await p.evaluate((t) => window.at({ t }), t); await p.screenshot({ path: `ep07/look/sp/${f}.png` }); } catch (e) { console.log(f, e.message.slice(0, 100)); } await p.close(); } })); await b.close();

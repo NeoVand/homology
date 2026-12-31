@@ -60,7 +60,7 @@ export const shots: Record<string, Shot> = {
 		a: T.miss + 0.25, b: T.then2 + 0.65,
 		async make(s) {
 			const D = await table(s), P = await leaf('thing', { w: 1500, h: 400, width: 5.4, order: 4, tint: OLD }), ST = await strip(s), N = [await REST.london(s, D), await REST.tours(s, D)]; s.add(P.m); const C4 = [[168, 124, 317, 293], [528, 124, 637, 293], [839, 124, 993, 293], [1202, 124, 1340, 293]];
-			s.on((t) => { cam(s, t); D.at(1); N.forEach((n) => n(t, 1)); P.m.position.set(XT, 0.55, 0.01); P.m.rotation.z = -0.012; P.fade(1); P.room(0.78); D.shadow(XT, 0.55, 2.7, 0.74, -0.012, 1); P.lamps(C4.map((r, i) => ({ r: r as any, k: 0.75 * win(t, T.thing - 0.6 + 0.5 * i, T.thing + 0.3 + 0.5 * i, 0.3, 0.8), pad: 26 }))); ST.at(t, 1, { hot: [0.9, 0, 0.9, 0, 0].map((h) => h * win(t, T.thing - 0.2, T.then2, 0.4, 0.5)) }); });
+			s.on((t) => { cam(s, t); D.at(1); N[0](t, 1, 1 - seg(t, T.miss + 0.7, T.miss + 1.6)); N[1](t, 1); P.m.position.set(XT, 0.55, 0.01); P.m.rotation.z = -0.012; P.fade(1); P.room(0.78); D.shadow(XT, 0.55, 2.7, 0.74, -0.012, 1); P.lamps(C4.map((r, i) => ({ r: r as any, k: 0.75 * win(t, T.thing - 0.6 + 0.5 * i, T.thing + 0.3 + 0.5 * i, 0.3, 0.8), pad: 26 }))); ST.at(t, 1, { hot: [0.9, 0, 0.9, 0, 0].map((h) => h * win(t, T.thing - 0.2, T.then2, 0.4, 0.5)) }); });
 		}
 	},
 	/* letters for numbers: Viète */
@@ -68,7 +68,7 @@ export const shots: Record<string, Shot> = {
 		a: T.then2 + 0.55, b: T.y1637 + 0.55,
 		async make(s) {
 			const D = await table(s), P = await leaf('viete', { w: 1000, h: 900, width: 3.5, order: 4, tint: OLD }), O = await thing(s, 'o_lock', 6), Y = await brassYear(s, '1591', X[3] - 3.4, 1.98, 2.3), im = await who(s, 'viete', { x: 0, y: 0, w: 470, in: [-9, 0.1], size: 52 }), ST = await strip(s), N = [await REST.thing(s, D), await REST.leiden(s, D)]; s.add(P.m); const LT: [number, number, number, number][] = [[127, 375, 165, 413], [355, 376, 388, 413], [488, 375, 527, 413], [740, 376, 778, 413]];
-			s.on((t) => { cam(s, t); D.at(1); N.forEach((n) => n(t, 1)); P.m.position.set(X[3] - 0.05, 0.42, 0.01); P.m.rotation.z = 0.012; P.fade(1); P.room(0.68); D.shadow(X[3] - 0.05, 0.42, 1.77, 1.6, 0.012, 1); O.put(X[3] - 3.4, -0.35, 1.5, 0.12, 1); D.shadow(X[3] - 3.4, -0.4, 0.45, 0.55, 0.12, 0.7); Y.fade(0.95); const p = s.px(V(X[3] + 3.45, 0.95, 0)); im.forEach((i, j) => { i.q.x = p[0]; i.q.y = p[1] + [0, 253, 308][j]; }); P.lamps(LT.map((r, i) => ({ r, k: 0.9 * seg(t, T.let + 0.3 * i, T.let + 0.45 + 0.3 * i) * (0.75 + 0.25 * Math.sin(2.2 * t + i)), pad: 11 }))); ST.at(t, 1); });
+			s.on((t) => { cam(s, t); D.at(1); N[0](t, 1 - seg(t, T.then2 + 1.1, T.then2 + 1.9)); N[1](t, 1); P.m.position.set(X[3] - 0.05, 0.42, 0.01); P.m.rotation.z = 0.012; P.fade(1); P.room(0.68); D.shadow(X[3] - 0.05, 0.42, 1.77, 1.6, 0.012, 1); O.put(X[3] - 3.4, -0.35, 1.5, 0.12, 1); D.shadow(X[3] - 3.4, -0.4, 0.45, 0.55, 0.12, 0.7); Y.fade(0.95); const p = s.px(V(X[3] + 3.45, 0.95, 0)); im.forEach((i, j) => { i.q.x = p[0]; i.q.y = p[1] + [0, 253, 308][j]; }); P.lamps(LT.map((r, i) => ({ r, k: 0.9 * seg(t, T.let + 0.3 * i, T.let + 0.45 + 0.3 * i) * (0.75 + 0.25 * Math.sin(2.2 * t + i)), pad: 11 }))); ST.at(t, 1); });
 		}
 	},
 	letters: {
