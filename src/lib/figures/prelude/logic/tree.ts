@@ -1,4 +1,4 @@
-// Two family trees of statements (Figure 0.8.2): what stands on what. The first one is the angle sum of a triangle, proved as in Euclid but with
+// Two family trees of statements (Figure 0.8.3): what stands on what. The first one is the angle sum of a triangle, proved as in Euclid but with
 // half-turns; the second is how this book tells a sphere from a torus. Every arrow is a real use in a real proof.
 import { t } from '$lib/i18n';
 

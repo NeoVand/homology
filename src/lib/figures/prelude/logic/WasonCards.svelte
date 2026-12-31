@@ -1,21 +1,26 @@
 <script lang="ts">
 	// A version of Wason’s selection task. Rule: “If a card has an even number on
-	// one side, then its other side is gold.” Which cards must be turned over?
+	// one side, then its other side is gold.” Which cards must be turned over? The same promise also comes in the clothes of the rain
+	// and the wet street, with the painted cards of the eighth film.
+	import { asset } from '$app/paths';
+	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import { isFa, num, t } from '$lib/i18n';
 	import { renderMathInText } from '$lib/katex/render';
 
+	type Face = { kind: 'num'; n: number } | { kind: 'col'; c: 'gold' | 'violet' } | { kind: 'pic'; p: 'rain' | 'clear' | 'wet' | 'dry' };
 	interface Card {
 		id: string;
-		front: { kind: 'num'; n: number } | { kind: 'col'; c: 'gold' | 'violet' };
-		back: { kind: 'num'; n: number } | { kind: 'col'; c: 'gold' | 'violet' };
+		front: Face;
+		back: Face;
 		must: boolean;
 		/** what a screen reader calls the card */
 		name: string;
 		why: string;
 	}
-	const cards: Card[] = $derived([
+	let dress = $state<'weather' | 'numbers'>('weather');
+	const numbers: Card[] = [
 		{
 			id: '8',
 			name: t('card 8', 'کارت ۸'),
@@ -60,7 +65,54 @@
 				'باید برگردد: اگر عددش زوج باشد، قول شکسته است. این همان عکس نقیض، \\(\\neg Q\\Rightarrow\\neg P\\)، است: اگر طلایی نباشد، زوج نیست. (اینجا هم واقعاً شکسته: پشتش ۶ است!)'
 			)
 		}
-	]);
+	];
+	const weather: Card[] = [
+		{
+			id: 'rain',
+			name: t('the card with the rain', 'کارتِ باران'),
+			front: { kind: 'pic', p: 'rain' },
+			back: { kind: 'pic', p: 'wet' },
+			must: true,
+			why: t(
+				'Must turn: it rained that day. If the street behind it were dry, the promise would be broken. (This checks \\(P\\Rightarrow Q\\) directly.)',
+				'باید برگردد: آن روز باران آمده. اگر پشتش خیابانِ خشک بود، قول شکسته بود. (با این کارت خودِ \\(P\\Rightarrow Q\\) را امتحان می‌کنیم.)'
+			)
+		},
+		{
+			id: 'clear',
+			name: t('the card with the clear sky', 'کارتِ آسمانِ صاف'),
+			front: { kind: 'pic', p: 'clear' },
+			back: { kind: 'pic', p: 'wet' },
+			must: false,
+			why: t(
+				'No need: the promise is about rainy days. On a clear day the street may be as it likes (vacuous truth). That day the neighbour was washing the car.',
+				'لازم نیست: قول دربارهٔ روزهای بارانی است. وقتی هوا صاف است خیابان هر جور باشد قولی شکسته نمی‌شود (به انتفای مقدم). آن روز همسایه ماشینش را می‌شست.'
+			)
+		},
+		{
+			id: 'wet',
+			name: t('the card with the wet street', 'کارتِ خیابانِ خیس'),
+			front: { kind: 'pic', p: 'wet' },
+			back: { kind: 'pic', p: 'rain' },
+			must: false,
+			why: t(
+				'No need: rain or no rain, both are fine. Turning it over would test the converse, “wet ⇒ rain”, which nobody promised.',
+				'لازم نیست: چه باران آمده باشد چه نه، اشکالی ندارد. با برگرداندنش عکسِ قاعده را امتحان می‌کنید، یعنی «اگر خیس باشد، باران آمده»، و چنین قولی را کسی نداده است.'
+			)
+		},
+		{
+			id: 'dry',
+			name: t('the card with the dry street', 'کارتِ خیابانِ خشک'),
+			front: { kind: 'pic', p: 'dry' },
+			back: { kind: 'pic', p: 'clear' },
+			must: true,
+			why: t(
+				'Must turn: if it says rain on the back, the promise is broken. This is the contrapositive, \\(\\neg Q\\Rightarrow\\neg P\\): dry street ⇒ no rain. (Here it was kept.)',
+				'باید برگردد: اگر پشتش باران باشد، قول شکسته است. این همان عکس نقیض، \\(\\neg Q\\Rightarrow\\neg P\\)، است: خیابان خشک است، پس باران نیامده. (این بار سرِ قول مانده‌اند.)'
+			)
+		}
+	];
+	const cards = $derived(dress === 'weather' ? weather : numbers);
 
 	let chosen = $state<string[]>([]);
 	let flipped = $state<string[]>([]);
@@ -88,9 +140,11 @@
 	}
 </script>
 
-{#snippet face(f: Card['front'])}
+{#snippet face(f: Face)}
 	{#if f.kind === 'num'}
 		<span class="num">{num(f.n)}</span>
+	{:else if f.kind === 'pic'}
+		<img src={asset(`/pictures/logic/${f.p}.webp`)} alt="" width="480" height="720" loading="lazy" decoding="async" />
 	{:else}
 		<span class="swatch {f.c}"></span>
 	{/if}
@@ -99,12 +153,18 @@
 <div class="ws">
 	<p class="rule">
 		<span class="k ui">{t('The rule', 'قاعده')}</span>
-		{t('“If a card shows an ', '«اگر یک طرفِ کارت ')}<span class="p">{t('even number', 'عدد زوج')}</span>{t(' on one side, then its other side is ', ' باشد، طرفِ دیگرش ')}<span
-			class="q">{t('gold', 'طلایی')}</span
-		>{t('.”', ' است.»')}
+		{#if dress === 'weather'}
+			{t('“When ', '«اگر ')}<span class="p">{t('it rains', 'باران بیاید')}</span>{t(', ', '، ')}<span class="q">{t('the street gets wet', 'خیابان خیس می‌شود')}</span>{t('.”', '.»')}
+		{:else}
+			{t('“If a card shows an ', '«اگر یک طرفِ کارت ')}<span class="p">{t('even number', 'عدد زوج')}</span>{t(' on one side, then its other side is ', ' باشد، طرفِ دیگرش ')}<span
+				class="q">{t('gold', 'طلایی')}</span
+			>{t('.”', ' است.»')}
+		{/if}
 	</p>
 	<p class="task ui">
-		{#if isFa()}
+		{#if dress === 'weather'}
+			{t('Four days. Each card has the weather on one side and the street on the other. Tap the cards you must turn over to find out whether the promise was kept: no more, no fewer.', 'چهار روز. هر کارت یک طرفش هواست و طرفِ دیگرش خیابان. روی کارت‌هایی بزنید که باید برگردانید تا بفهمید سرِ قول مانده‌اند یا نه؛ نه یکی بیشتر، نه یکی کمتر.')}
+		{:else if isFa()}
 			هر کارت یک طرفش عدد است و طرفِ دیگرش رنگ. روی کارت‌هایی بزنید که <em>باید</em> برگردانید تا بفهمید قاعده شکسته شده یا نه؛ نه یکی
 			بیشتر، نه یکی کمتر.
 		{:else}
@@ -119,6 +179,7 @@
 			<div class="slot">
 				<button
 					class="card"
+					class:tall={dress === 'weather'}
 					class:chosen={isChosen}
 					class:flipped={isFlipped}
 					class:good={checked && (given ? c.must : c.must === isChosen)}
@@ -140,19 +201,25 @@
 	</div>
 	{#if checked}
 		<p class="verdict" class:ok={correct || given} aria-live="polite">
-			{correct
-				? t(
-						'Well done: the 8 and the violet card. Most people pick the 8 and the gold card, and so test the converse instead of the contrapositive.',
-						'آفرین: کارت ۸ و کارت بنفش. بیشترِ آدم‌ها کارت ۸ و کارت طلایی را برمی‌دارند، یعنی به‌جای عکس نقیض، عکس را امتحان می‌کنند.'
-					)
-				: (given ? '' : t('Not quite. ', 'نه، این نشد. ')) +
-					t(
-						'The cards that can break the rule are the 8 (if its back is violet) and the violet card (if its number is even). The note under each card says why.',
-						'فقط دو کارت می‌توانند قاعده را بشکنند: کارت ۸ (اگر پشتش بنفش باشد) و کارت بنفش (اگر عددش زوج باشد). زیرِ هر کارت نوشته‌ایم چرا.'
-					)}
+			{#if correct}
+				{dress === 'weather'
+					? t('Well done: the rain and the dry street. Most people take the wet street, and so test the converse instead of the contrapositive.', 'آفرین: باران و خیابانِ خشک. بیشترِ آدم‌ها خیابانِ خیس را برمی‌دارند، یعنی به‌جای عکس نقیض، عکس را امتحان می‌کنند.')
+					: t(
+							'Well done: the 8 and the violet card. Most people pick the 8 and the gold card, and so test the converse instead of the contrapositive.',
+							'آفرین: کارت ۸ و کارت بنفش. بیشترِ آدم‌ها کارت ۸ و کارت طلایی را برمی‌دارند، یعنی به‌جای عکس نقیض، عکس را امتحان می‌کنند.'
+						)}
+			{:else}
+				{given ? '' : t('Not quite. ', 'نه، این نشد. ')}{dress === 'weather'
+					? t('Only two cards can break the promise: the rain (if the street behind it is dry) and the dry street (if it rained). The note under each card says why.', 'فقط دو کارت می‌توانند قول را بشکنند: باران (اگر پشتش خیابانِ خشک باشد) و خیابانِ خشک (اگر آن روز باران آمده باشد). زیرِ هر کارت نوشته‌ایم چرا.')
+					: t(
+							'The cards that can break the rule are the 8 (if its back is violet) and the violet card (if its number is even). The note under each card says why.',
+							'فقط دو کارت می‌توانند قاعده را بشکنند: کارت ۸ (اگر پشتش بنفش باشد) و کارت بنفش (اگر عددش زوج باشد). زیرِ هر کارت نوشته‌ایم چرا.'
+						)}
+			{/if}
 		</p>
 	{/if}
 	<Controls>
+		<Segmented bind:value={dress} label={t('The clothes of the promise', 'لباسِ قول')} options={[{ value: 'weather', label: t('Rain and street', 'باران و خیابان') }, { value: 'numbers', label: t('Numbers and colours', 'عدد و رنگ') }]} onchange={reset} />
 		{#if !checked}
 			<Button variant="gold" onclick={check} disabled={chosen.length === 0}>{t('Turn over my cards', 'کارت‌هایم را برگردان')}</Button>
 			<Button variant="subtle" onclick={reveal}>{t('Just show me', 'جواب را نشان بده')}</Button>
@@ -244,6 +311,16 @@
 	}
 	.back {
 		transform: rotateY(180deg);
+	}
+	.card.tall {
+		aspect-ratio: 2 / 3;
+	}
+	.side img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 10px;
+		margin: 0;
 	}
 	.card.chosen .side {
 		border-color: var(--gold-bright);
