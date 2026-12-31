@@ -2,6 +2,8 @@
 
 A film series (channel: Ergo) and an interactive book that grow together. This file is the memory of the project.
 Read it before any work on a film or on the book. Change it whenever a decision changes.
+- **No dip into the dark where the camera runs on.** Between two scenes at the same place (house, pond, table) the pair goes into `glide` in `film-vN.json`: the second scene begins with exactly the last picture of the first. Lights, signs and years are carried over by `seams.json` (`seamstate.mjs` measures them, `seampair.mjs` and `seamdiff.py` compare both sides).
+- **Nothing may stay cut by the edge of the picture while the camera rests**: no year, no portrait, no symbol. Look for it in the half-second sheets.
 
 ## The aim
 

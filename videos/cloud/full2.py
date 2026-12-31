@@ -30,19 +30,23 @@ class Src:
     def end(s): s.p.stdout.close(); s.p.kill(); s.p.wait()
 x=np.linspace(0,1,4001); 
 def ease(u): u=min(1,max(0,u)); return u*u*(3-2*u)
-enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','yuv420p','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','medium' if mode=='mid' else 'fast','-crf','17','-x264-params','aq-mode=3','-g','120','-threads','2' if mode=='mid' else '4','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv',f'{V}/parts/{mode}-{k}.mp4'],stdin=subprocess.PIPE)
+enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','yuv420p','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','medium' if mode=='mid' else 'fast','-crf','17' if mode=='mid' else '19','-x264-params','aq-mode=3','-g','120','-threads','2' if mode=='mid' else '4','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv',f'{V}/parts/{mode}-{k}.mp4'],stdin=subprocess.PIPE)
 # two scenes never lie on top of each other: the old one sinks into the night, then the new one rises. Only where the same shape stays in its place do they blend.
 SAME={tuple(x) for x in Q.get('same',[])}      # film.json: ["scene before","scene after"] ; the two show the same picture where they overlap
+GLIDE={tuple(x) for x in Q.get('glide',[])}     # film.json: the second scene begins with exactly the picture with which the first one ends, and the camera runs on: no way through the night between them
+def glide(i): return 0<i<len(S) and (S[i-1][0],S[i][0]) in GLIDE
 def through(i): return i>0 and S[i-1][2]>S[i][1] and (S[i-1][0],S[i][0]) not in SAME
 def lap(i): return max(1,S[i-1][2]-S[i][1])
 def alpha(i,f):                 # how much of scene i is over what lies below it at frame f: it comes when the scene before has gone, or out of the empty night
     n,a,b=S[i]
     if i==0: return ease((f+1)/45)
+    if glide(i): assert S[i-1][2]==a,(n,S[i-1][2],a); return 1
     if S[i-1][2]>a and (S[i-1][0],n) in SAME: return ease((f-a+1)/min(40,lap(i)))      # the same picture in both: they blend as long as they overlap
     return ease((f-a-lap(i)+1)/20) if through(i) else ease((f-a+1)/40)
 def beta(i,f):                  # and how it goes: into the night, the last 0.6 s before the next one (or 0.8 s before a pause)
     n,a,b=S[i]
     if i+1==len(S): return ease((NF-f)/50)
+    if glide(i+1): return 1
     if (n,S[i+1][0]) in SAME: assert lap(i+1)>=3; return 1
     return 1-ease((f-(S[i+1][1]-24)+1)/(24+lap(i+1))) if through(i+1) else ease((b-f)/48)
 # the footnotes, laid over the finished picture (notes-<mode>/K.png, transparent, from notepng.mjs); 0.7 s to come, 0.6 s to go
