@@ -3,7 +3,7 @@ T=json.load(open('v7/talk.json'))['turns']; R=[(r'(?<=we call that )T\b','t'),(r
 for q in T:
     for a,b in R: q['text']=re.sub(a,b,q['text'])
     q['text']=re.sub(r'(^|[.?!] )([a-z])(?=[a-z])',lambda m:m[1]+m[2].upper(),q['text'])
-import unicodedata; N=lambda s:re.sub(r"[^a-z0-9']",'',''.join(c for c in unicodedata.normalize('NFD',s.lower()) if not unicodedata.combining(c)).replace('’',"'")); cues=[]
+import unicodedata; N=lambda s:re.sub(r"[^a-z0-9']",'',''.join(c for c in unicodedata.normalize('NFD',s.lower().replace('ç','').replace('è','')) if not unicodedata.combining(c)).replace('’',"'")); cues=[]
 for q in T:
     tok=q['text'].split(); ws=q['words']; W=[]; C=[]; M=lambda x:N(x).replace("'",'')
     for x,p,r in ws:
