@@ -68,6 +68,12 @@ handoff, and sends the shorts thread a message.
 
 ## Where things stand
 
+- **31 December 2026, the user: “just moving clip art is really tasteless.” Rule for every film from now on: an animal (or a person) that moves gets real drawn movement, never a sliding cut-out.** How it is done (`video-8/anim/`, engine `routes/v8/anim.ts`):
+  1. The image model draws a *sheet* of 8 poses (4 × 2 cells of 960 × 1080, 3840 × 2160 in one picture) from our own picture of the animal, transparent (`sheet.py`), so coat, face and size stay the same. The real GIF output works too (at most 16 frames, all of them together at most one 4K picture), but it cannot start from our picture and has 256 colours.
+  2. A walk drawn freely paws with one leg. So the walk is *computed* (`guide.py`: four legs with bones, true order of the footfalls, every standing hoof fixed on the ground) and the model paints real legs over that guide (`two.py`). That it follows to the pixel.
+  3. The body always comes from one single picture, only legs or head change (`walkmake.py`, `headmake.py`), so the wool never flickers. Between two drawings the computer makes further pictures (`tween.py`); where legs cross, the model draws them.
+  4. The speed on the screen comes from the hooves (`CYC` = way of the body in one cycle), and a walk ends with a drawn last step (`arrive`). Check: some pictures in a row with fixed lines over them.
+  Ready for use: the white llama (walks, stops, chews, turns its head to us, blinks), a black one, a black one that grazes, the gull that beats its wings.
 - **31 December 2026: video 8, part 2 of 3 (“what the words mean”), 19:33: voices, sounds, music and mix are done, the 4K film is being made.** The user added ElevenLabs credits. The scenes run on the
   clock of the real voices (`routes/v8/talk.json`), all 66 were looked at in half-second sheets and the resting places repaired. Music: ten takes, `TAKES="A1 B2 C2 D2 E1 F2 G1 H1 I4 J1"` (`ep08/sound.sh`), clean in `noisechk.py`.
   A take may begin with up to ten seconds of silence, which then is missing at its end: always run the noise check on the finished music, too. Captions, chapter times and both thumbnails are ready. Chapter 0.8 of the book has its new pieces already.

@@ -1,4 +1,5 @@
 // who is talking; the lines between the lights; and three people on a train
+import { llama, sheet, arrive } from './anim';
 import { THREE, type Shot, words, seg, win, key, lerp, clamp, V, line, straight, ground, cornerMark } from './kit';
 import { stand } from '../v7/hs';
 import { card } from './geo';
@@ -30,10 +31,10 @@ export const shots: Record<string, Shot> = {
 	train: {
 		a: Z.more - 0.35, b: Z.s3b + 2.55,
 		async make(s) {
-			const M = await pic(s, 'meadow', 1), L = await pic(s, 'llama_black', 2), T = await pic(s, 'train', 4, { rim: 0.5 }), D = stand(s), q = [s.tex('\\forall', { x: 960, y: 330, s: 200, c: GO, in: [Z.s1 - 0.1, 0.6], out: [Z.s2 - 0.1, 0.4] }), s.tex('\\exists', { x: 960, y: 330, s: 200, c: TE, in: [Z.s2b - 0.1, 0.6], out: [Z.th3 + 0.4, 0.5] }), s.tex('\\exists', { x: 890, y: 330, s: 200, c: TE, in: [Z.s3 - 0.1, 0.6] }), s.tex('\\exists', { x: 1030, y: 330, s: 200, c: GO, in: [Z.s3b - 0.1, 0.6] })]; q.forEach((x) => (x.keep = true));
+			const M = await pic(s, 'meadow', 1), L = await sheet(s, 'graze', 2), T = await pic(s, 'train', 4, { rim: 0.5 }), D = stand(s), q = [s.tex('\\forall', { x: 960, y: 330, s: 200, c: GO, in: [Z.s1 - 0.1, 0.6], out: [Z.s2 - 0.1, 0.4] }), s.tex('\\exists', { x: 960, y: 330, s: 200, c: TE, in: [Z.s2b - 0.1, 0.6], out: [Z.th3 + 0.4, 0.5] }), s.tex('\\exists', { x: 890, y: 330, s: 200, c: TE, in: [Z.s3 - 0.1, 0.6] }), s.tex('\\exists', { x: 1030, y: 330, s: 200, c: GO, in: [Z.s3b - 0.1, 0.6] })]; q.forEach((x) => (x.keep = true));
 			s.on((t) => {
 				s.orbit(0, 0, 14); D.at(); const up = seg(t, s.a, s.a + 1.2), end = 1 - seg(t, s.b - 0.55, s.b - 0.05), z = key(t, [[s.a - 1, 1.27], [Z.see, 1.36], [s.b + 1, 1.62]]), jog = 0.9 * Math.sin(5.1 * t) * Math.sin(1.7 * t), cx = 960, cy = 540 + (512 - 455) * z * seg(z, 1.27, 1.62) * 0.9 + 10 + jog, wx = (x: number) => cx + (x - 768) * z, wy = (y: number) => cy + (y - 512) * z, clip: [number, number, number, number] = [wx(322), wy(140), wx(1212), wy(655)]; T.at({ x: cx, y: cy, w: 1536 * z, k: up * end, l: 0.96 });
-				/* outside: the mountains move slowly, the llama faster */ const go = t - Z.see, zz = z / 1.36; M.at({ x: 960 + 170 - 11 * (t - s.a) * zz, y: wy(330), w: 1750 * zz, k: up * end, clip, soft: 1 }); const lw = 300 * zz, lx = 960 + (330 - 33 * go) * zz; L.at({ x: lx, y: wy(452), w: lw, k: up * end * seg(t, Z.out - 2.2, Z.out - 1.9), clip, soft: 1, l: 1.12 }); q.forEach((x) => { x.q.y = wy(258); x.o = end; });
+				/* outside: the mountains move slowly, the llama faster */ const go = t - Z.see, zz = z / 1.36; M.at({ x: 960 + 170 - 11 * (t - s.a) * zz, y: wy(330), w: 1750 * zz, k: up * end, clip, soft: 1 }); /* it grazes; when somebody sees it, it looks up at the train, eats on, and looks up once more */ const lw = 410 * zz, lx = 960 + (330 - 33 * go) * zz, hs = 0.99 * lw, dn = clamp(1 - seg(t, Z.see - 0.1, Z.see + 1.7) + seg(t, Z.s2 + 0.6, Z.s2 + 2.4) - seg(t, Z.s3 - 1.0, Z.s3 + 0.8)), fr = dn * (42 + 2 * Math.sin(5.5 * t)) + (1 - dn) * (1 + Math.sin(0.9 * t)); L.at({ x: lx - 0.047 * lw, y: wy(452) + 161 * zz - 0.4167 * hs, w: lw, k: up * end * seg(t, Z.out - 2.2, Z.out - 1.9), clip, l: 0.70 }, Math.min(44, Math.max(0, fr))); q.forEach((x) => { x.q.y = wy(258); x.o = end; });
 			});
 			void [clamp, line, ground];
 		}
@@ -41,8 +42,8 @@ export const shots: Record<string, Shot> = {
 	other: {
 		a: Z.s3b + 2.55, b: Z.right + 6.2,
 		async make(s) {
-			const M = await pic(s, 'meadow', 1, { rim: 0.6 }), T = [await pic(s, 'train_far', 2), await pic(s, 'train_far', 2)], L = await pic(s, 'llama_white', 5); cornerMark(s, Z.right + 0.9);
-			s.on((t) => { s.orbit(0, 0, 14); const up = seg(t, s.a, s.a + 0.9), end = 1 - seg(t, s.b - 1.3, s.b - 0.05), k = up * end, z = lerp(1, 1.05, (t - s.a) / (s.b - s.a)); M.at({ x: 960, y: 540, w: 2060 * z, k, flip: true, l: 0.95 }); const v = (t - s.a) * 95; T.forEach((q, i) => q.at({ x: 960 + (i ? 1140 : 0) + 240 - v, y: 520, w: 1142, k, l: 0.9 })); L.at({ x: 900, y: 720, w: 560 * z, k, l: 1.02 }); });
+			const M = await pic(s, 'meadow', 1, { rim: 0.6 }), T = [await pic(s, 'train_far', 2), await pic(s, 'train_far', 2)], L = await llama(s, 5); cornerMark(s, Z.right + 0.9);
+			s.on((t) => { s.orbit(0, 0, 14); const up = seg(t, s.a, s.a + 0.9), end = 1 - seg(t, s.b - 1.3, s.b - 0.05), k = up * end, z = lerp(1, 1.05, (t - s.a) / (s.b - s.a)); M.at({ x: 960, y: 540, w: 2060 * z, k, flip: true, l: 0.95 }); const v = (t - s.a) * 95; T.forEach((q, i) => q.at({ x: 960 + (i ? 1140 : 0) + 240 - v, y: 520, w: 1142, k, l: 0.9 })); L.at({ x: 905, y: 720 + 302 * z, w: 672 * z, k, l: 1.02 }, { turn: seg(t, Z.right - 0.35, Z.right + 0.85), blink: win(t, Z.right + 1.7, Z.right + 1.95, 0.1, 0.14) + win(t, Z.right + 4.0, Z.right + 4.25, 0.1, 0.14), chew: 0.5 - 0.5 * Math.cos(7.5 * t) }); });
 			void IV;
 		}
 	}

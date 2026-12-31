@@ -285,4 +285,4 @@ In the book since 31 December 2026 (commits 7173b48, ae90b35, a70a5af, ed4aa40, 
 | ☑ | Exercise | Three people on a train | For every, there is, and the other side of the llama. | 0.8, exercises | `s_70.ts` |
 | ☐ | Pictures | The bridge, the pocket, the doors with their keys | Parallel lines that are not in a plane; what a lemma is for; the order of “every” and “there is”. | 0.8, if the pictures still help after the film | `s_30.ts`, `s_50.ts` |
 | ☐ | Figure | Llamas in the disk | All equally tall, though they look smaller and smaller to us. | 0.8, figure 0.8.1 | `s_12.ts (map)` |
-
+- **Animals that move (video 8, `routes/v8/anim.ts`, sheets in `static/v8`)**: llamas that walk out to the edge of the hyperbolic world and never arrive (chapter 0.8, the map of the other geometry); the llama that walks up to the word “lemma” and turns its head (WordDistance, 0.8.2); the llama that looks at the reader on the other side (exercise “Three people on a train”).
