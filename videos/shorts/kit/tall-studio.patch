@@ -1,14 +1,16 @@
 diff -u film/v1/src/routes/v1/eng.ts ../shorts/film/v1/src/routes/v1/eng.ts
 --- film/v1/src/routes/v1/eng.ts	2026-12-29 07:33:03.000000000 +0000
-+++ ../shorts/film/v1/src/routes/v1/eng.ts	2026-12-30 01:51:17.888236354 +0000
-@@ -12,11 +12,12 @@
++++ ../shorts/film/v1/src/routes/v1/eng.ts	2026-12-31 09:24:28.597932347 +0000
+@@ -11,12 +11,14 @@
+ import talk4 from '../v4/talk.json';
  import talk5 from '../v5/talk.json';
  import talk6 from '../v6/talk.json';
++import talk7 from '../v7/talk.json';
  import talk11 from '../v11/talk.json';
 +const TK = import.meta.glob('../v*s*/talk.json', { eager: true, import: 'default' }) as Record<string, any>;
  /** every video has its own clock */
 -const at = typeof location !== 'undefined' ? location.pathname : '', talk: any = at.startsWith('/v11') ? talk11 : at.startsWith('/v6') ? talk6 : at.startsWith('/v5') ? talk5 : at.startsWith('/v4') ? talk4 : at.startsWith('/v3') ? talk3 : at.startsWith('/v2') ? talk2 : talk1;
-+const at = typeof location !== 'undefined' ? location.pathname : '', /** shorts: a tall page */ TALL = /^\/v\ds/.test(at), talk: any = TALL ? TK[`../${at.split('/')[1]}/talk.json`] : at.startsWith('/v11') ? talk11 : at.startsWith('/v6') ? talk6 : at.startsWith('/v5') ? talk5 : at.startsWith('/v4') ? talk4 : at.startsWith('/v3') ? talk3 : at.startsWith('/v2') ? talk2 : talk1;
++const at = typeof location !== 'undefined' ? location.pathname : '', /** shorts: a tall page */ TALL = /^\/v\ds/.test(at), talk: any = TALL ? TK[`../${at.split('/')[1]}/talk.json`] : at.startsWith('/v11') ? talk11 : at.startsWith('/v7') ? talk7 : at.startsWith('/v6') ? talk6 : at.startsWith('/v5') ? talk5 : at.startsWith('/v4') ? talk4 : at.startsWith('/v3') ? talk3 : at.startsWith('/v2') ? talk2 : talk1;
  
  export { THREE };
 -export const W = 1920, H = 1080, TAU = Math.PI * 2;
@@ -18,7 +20,7 @@ diff -u film/v1/src/routes/v1/eng.ts ../shorts/film/v1/src/routes/v1/eng.ts
  export const lerp = (a: number, b: number, x: number) => a + (b - a) * x;
 diff -u film/v1/src/routes/v1/ergo.ts ../shorts/film/v1/src/routes/v1/ergo.ts
 --- film/v1/src/routes/v1/ergo.ts	2026-12-27 18:07:23.000000000 +0000
-+++ ../shorts/film/v1/src/routes/v1/ergo.ts	2026-12-30 00:53:47.541387672 +0000
++++ ../shorts/film/v1/src/routes/v1/ergo.ts	2026-12-31 09:23:33.465172384 +0000
 @@ -33,9 +33,9 @@
  	}
  }
@@ -34,7 +36,7 @@ diff -u film/v1/src/routes/v1/ergo.ts ../shorts/film/v1/src/routes/v1/ergo.ts
 Only in ../shorts/film/v1/src/routes/v1: tall.ts
 diff -u film/v1/src/routes/v1/thread.ts ../shorts/film/v1/src/routes/v1/thread.ts
 --- film/v1/src/routes/v1/thread.ts	2026-12-29 07:59:23.000000000 +0000
-+++ ../shorts/film/v1/src/routes/v1/thread.ts	2026-12-30 04:39:39.772368647 +0000
++++ ../shorts/film/v1/src/routes/v1/thread.ts	2026-12-31 09:23:33.473342182 +0000
 @@ -1,5 +1,6 @@
  // a thread of light: a thin, clean line with a soft halo, along which a slow gradient of colour and brightness travels.
  // Its ends are round and solid. Where lines meet, use Wire (wire.ts): there every pixel belongs to exactly one line.
@@ -69,9 +71,32 @@ diff -u film/v1/src/routes/v1/thread.ts ../shorts/film/v1/src/routes/v1/thread.t
 -	at(t: number, g = 1, a = 1, g0 = 0) { this.u.t.value = t; this.u.g.value = g; this.u.g0.value = g0; this.u.a.value = a; this.mesh.visible = a > 0.002 && g > 0.0005 && g0 < 0.9995; }
 +	at(t: number, g = 1, a = 1, g0 = 0) { this.u.t.value = t; this.u.g.value = g; this.u.g0.value = g0; this.u.a.value = a; this.mesh.visible = a > 0.002 && g > 0.0005 && g0 < 0.9995 && !this.none; }
  }
+diff -u film/v1/src/routes/v1/who.ts ../shorts/film/v1/src/routes/v1/who.ts
+--- film/v1/src/routes/v1/who.ts	2026-12-30 00:23:58.000000000 +0000
++++ ../shorts/film/v1/src/routes/v1/who.ts	2026-12-31 09:33:29.368216680 +0000
+@@ -1,8 +1,9 @@
++import { WIN } from './tall';
+ // a person who is named is seen: the portrait from the book's history boxes, the name and the dates under it, exactly as in the opening
+ import type { Stage } from './eng';
+ import { people } from '$lib/content/people';
+ /** drawn for the films, in the hand of the book's portraits */
+-const drawn: Record<string, { name: string; dates: string }> = { aryabhata: { name: 'Aryabhata', dates: '476 – around 550' }, 'al-kashi': { name: 'Jamshid al-Kashi', dates: 'around 1380 – 1429' }, euclid: { name: 'Euclid', dates: 'around 300 BC' }, 'roger-penrose': { name: 'Roger Penrose', dates: 'born 1931' }, nash: { name: 'John Nash', dates: '1928 – 2015' }, thouless: { name: 'David Thouless', dates: '1934 – 2019' }, garfield: { name: 'James A. Garfield', dates: '1831 – 1881' }, archimedes: { name: 'Archimedes', dates: 'around 287 – 212 BC' }, cicero: { name: 'Cicero', dates: '106 – 43 BC' }, fourier: { name: 'Joseph Fourier', dates: '1768 – 1830' } };
++const drawn: Record<string, { name: string; dates: string }> = { aryabhata: { name: 'Aryabhata', dates: '476 – around 550' }, 'al-kashi': { name: 'Jamshid al-Kashi', dates: 'around 1380 – 1429' }, euclid: { name: 'Euclid', dates: 'around 300 BC' }, 'roger-penrose': { name: 'Roger Penrose', dates: 'born 1931' }, nash: { name: 'John Nash', dates: '1928 – 2015' }, thouless: { name: 'David Thouless', dates: '1934 – 2019' }, garfield: { name: 'James A. Garfield', dates: '1831 – 1881' }, archimedes: { name: 'Archimedes', dates: 'around 287 – 212 BC' }, cicero: { name: 'Cicero', dates: '106 – 43 BC' }, fourier: { name: 'Joseph Fourier', dates: '1768 – 1830' }, viete: { name: 'François Viète', dates: '1540 – 1603' }, recorde: { name: 'Robert Recorde', dates: 'around 1510 – 1558' }, hobbes: { name: 'Thomas Hobbes', dates: '1588 – 1679' }, wallis: { name: 'John Wallis', dates: '1616 – 1703' }, bowditch: { name: 'Nathaniel Bowditch', dates: '1773 – 1838' }, laplace: { name: 'Pierre-Simon Laplace', dates: '1749 – 1827' }, whitehead: { name: 'Alfred North Whitehead', dates: '1861 – 1947' }, russell: { name: 'Bertrand Russell', dates: '1872 – 1970' }, goldbach: { name: 'Christian Goldbach', dates: '1690 – 1764' }, fermat: { name: 'Pierre de Fermat', dates: '1607 – 1665' }, wiles: { name: 'Andrew Wiles', dates: 'born 1953' } };
+ /** the drawing is gold on black: the black becomes transparent, the edge melts into the night */
+ async function drawing(key: string) {
+ 	const im = new Image(); im.src = `/portraits/${key}.webp`; await im.decode(); const N = Math.max(640, im.naturalWidth), cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d', { willReadFrequently: true })!; g.drawImage(im, 0, 0, N, N); const D = g.getImageData(0, 0, N, N), d = D.data;
+@@ -12,6 +13,6 @@
+ export async function who(s: Stage, key: string, q: { x: number; y: number; w: number; in: number | [number, number]; out?: number; size?: number }) {
+ 	const [t0, d0] = Array.isArray(q.in) ? q.in : [q.in, 1.2];
+ 	const p = drawn[key] ?? Object.values(people).find((p) => p.key === key); if (!p) throw new Error('no portrait of ' + key); const u = await drawing(key), z = q.size ?? 54, o = q.out, b = q.y + 0.47 * q.w;
+-	const it = s.word(`<img src="${u}" style="display:block;width:${q.w}px;height:${q.w}px">`, { x: q.x, y: q.y, s: 10, in: [t0, d0], out: o === undefined ? undefined : [o, 0.8] }); it.el.style.lineHeight = '0'; await (it.el.querySelector('img') as HTMLImageElement).decode();
+-	return [it, s.word(p.name, { x: q.x, y: b + 0.62 * z, s: z, in: [t0 + 0.2 * d0, 0.9 * d0], out: o === undefined ? undefined : [o, 0.8] }), s.word(p.dates, { x: q.x, y: b + 1.68 * z, s: 0.68 * z, c: '#c9a869', in: [t0 + 0.35 * d0, 0.9 * d0], out: o === undefined ? undefined : [o, 0.8] })];
++	const f = WIN.f, it = s.word(`<img src="${u}" style="display:block;width:${q.w * f}px;height:${q.w * f}px">`, { x: q.x, y: q.y, s: 10, in: [t0, d0], out: o === undefined ? undefined : [o, 0.8] }); it.el.style.lineHeight = '0'; await (it.el.querySelector('img') as HTMLImageElement).decode();
++	return [it, s.word(p.name, { x: q.x, y: b + 0.62 * z, s: z * Math.min(1, f * 1.1), in: [t0 + 0.2 * d0, 0.9 * d0], out: o === undefined ? undefined : [o, 0.8] }), s.word(p.dates, { x: q.x, y: b + 1.68 * z, s: 0.68 * z * Math.min(1, f * 1.1), c: '#c9a869', in: [t0 + 0.35 * d0, 0.9 * d0], out: o === undefined ? undefined : [o, 0.8] })];
+ }
 diff -u film/v1/src/routes/v1/wire.ts ../shorts/film/v1/src/routes/v1/wire.ts
 --- film/v1/src/routes/v1/wire.ts	2026-12-29 03:27:02.000000000 +0000
-+++ ../shorts/film/v1/src/routes/v1/wire.ts	2026-12-30 00:50:01.281075099 +0000
++++ ../shorts/film/v1/src/routes/v1/wire.ts	2026-12-31 09:23:33.490028358 +0000
 @@ -1,5 +1,6 @@
  // lines that meet: polygons, boxes, solids, stairs, paths. Every pixel belongs to exactly one line, the one it is closest to, so a corner is
  // neither open nor twice as bright: it is the joint of the two strokes, exact at any size and from any side.
@@ -99,7 +124,7 @@ diff -u film/v1/src/routes/v1/wire.ts ../shorts/film/v1/src/routes/v1/wire.ts
  	/** places of the corners (all at once), after k, p0, p1 have been set: strength of every line, and the part of it that is drawn */
 diff -u film/v1/src/routes/v2/parts.ts ../shorts/film/v1/src/routes/v2/parts.ts
 --- film/v1/src/routes/v2/parts.ts	2026-12-28 19:09:15.000000000 +0000
-+++ ../shorts/film/v1/src/routes/v2/parts.ts	2026-12-30 02:00:54.886048117 +0000
++++ ../shorts/film/v1/src/routes/v2/parts.ts	2026-12-31 09:23:33.498252464 +0000
 @@ -67,7 +67,7 @@
  	place(t: number, f: { shown?: (n: number) => number; lit?: (n: number) => number; named?: (n: number) => number; line?: number; from?: number } = {}) {
  		this.g.updateMatrixWorld(); const E = this.q.ends ?? [0.8, 0.8], a = this.q.from - E[0], b = this.q.to + E[1]; this.line.at(t, 1, 0.75 * (f.line ?? 1), f.from === undefined ? 0 : clamp((f.from - a) / (b - a)));
@@ -111,7 +136,7 @@ diff -u film/v1/src/routes/v2/parts.ts ../shorts/film/v1/src/routes/v2/parts.ts
  }
 diff -u film/v1/src/routes/v5/city.ts ../shorts/film/v1/src/routes/v5/city.ts
 --- film/v1/src/routes/v5/city.ts	2026-12-29 19:47:17.000000000 +0000
-+++ ../shorts/film/v1/src/routes/v5/city.ts	2026-12-30 00:50:01.282203257 +0000
++++ ../shorts/film/v1/src/routes/v5/city.ts	2026-12-31 09:23:33.514332447 +0000
 @@ -3,7 +3,7 @@
  import { THREE, type Stage, V, rnd, clamp, seg, lerp, TAU } from './kit5';
  /** the night of the film at a place on the screen: whatever fades, fades into exactly this */
@@ -149,7 +174,7 @@ diff -u film/v1/src/routes/v5/globe.ts ../shorts/film/v1/src/routes/v5/globe.ts
  void [clamp];
 diff -u film/v1/src/routes/v5/s_04.ts ../shorts/film/v1/src/routes/v5/s_04.ts
 --- film/v1/src/routes/v5/s_04.ts	2026-12-29 19:17:38.000000000 +0000
-+++ ../shorts/film/v1/src/routes/v5/s_04.ts	2026-12-30 00:50:01.282532913 +0000
++++ ../shorts/film/v1/src/routes/v5/s_04.ts	2026-12-31 09:23:33.522519480 +0000
 @@ -6,27 +6,28 @@
  // Everything is counted from the middle of the line, (2, 1.5), which is a corner of every one of these stairs, and is made S times as big: so nothing ever trembles, however close we come.
  const STEP = `uniform float W,H,u,S; uniform vec2 O0; float cell(float X){ return floor((X-O0.x)/W); } float top(float X){ if(X<-2.*S) return -1.5*S; if(X>=2.*S) return 1.5*S; float i=cell(X), f=(X-O0.x)/W-i; return O0.y+H*(i+(f>=1.-.5*u?.5*u:0.)); }`;

@@ -1,0 +1,26 @@
+TITLE
+1, 2, 4, 8, 16, and Then? It’s Not 32.
+
+DESCRIPTION
+Put candles on a cake, cut from every one to every other one, and count the pieces. It doubles five times in a row, and then it stops. “Always, so far” isn’t the same as “always”.
+
+From the full film: 7. How to Read Mathematics, Part 1: Why One Page Takes an Hour
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #riddle #cake
+
+RELATED VIDEO
+7. How to Read Mathematics, Part 1: Why One Page Takes an Hour
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+1 2 4 8 16 31, Moser circle problem, dividing a circle, pattern breaks, combinatorics, proof, math riddle
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

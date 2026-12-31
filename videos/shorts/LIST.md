@@ -49,6 +49,17 @@
 | 5 | `short-5-7-ring-nobody-drew` | `scenes/*/spec.py` | There’s a Ring in Here, and Nobody Drew It | with the user |
 | 5 | `short-5-8-who-looks-like-descartes` | `scenes/*/spec.py` | Who Looks Most Like Descartes? | with the user |
 | 5 | `short-5-9-what-a-shadow-hides` | `scenes/*/spec.py` | A Shadow Can Lie to You, but Only One Way | with the user |
+| 7 | `short-7-1-cake-with-31-pieces` | `scenes/*/spec.py` | 1, 2, 4, 8, 16, and Then? It’s Not 32. | being filmed |
+| 7 | `short-7-2-cake-missing-a-piece` | `scenes/*/spec.py` | This Cake Is Missing a Piece, and Nobody Ate It | being filmed |
+| 7 | `short-7-3-nobody-knows-if-its-true` | `scenes/*/spec.py` | Nobody Knows Whether This Sentence Is True | being filmed |
+| 7 | `short-7-4-plus-is-a-tired-word` | `scenes/*/spec.py` | The Plus Sign Is a Word That Got Tired | being filmed |
+| 7 | `short-7-5-why-its-always-x` | `scenes/*/spec.py` | Why Is It Always x? | being filmed |
+| 7 | `short-7-6-one-plus-one` | `scenes/*/spec.py` | They Needed 360 Pages to Get to 1 + 1 = 2 | being filmed |
+| 7 | `short-7-7-how-mathematicians-read` | `scenes/*/spec.py` | How Mathematicians Really Read a Page | being filmed |
+| 7 | `short-7-8-wet-street` | `scenes/*/spec.py` | The Street Is Wet. So Did It Rain? | being filmed |
+| 7 | `short-7-9-tea-or-coffee` | `scenes/*/spec.py` | “Tea or Coffee?” “Yes.” | being filmed |
+| 7 | `short-7-10-no-room-for-the-proof` | `scenes/*/spec.py` | He Had a Proof. The Margin Was Too Narrow. | being filmed |
+| 7 | `short-7-11-hated-formulas` | `scenes/*/spec.py` | This Philosopher Couldn’t Stand Formulas | being filmed |
 
 **The “so what” test** (the user, on a short about the corner of a cube, 30 December 2026): a fact is not enough. “A piece of the full turn is missing. So what?” The short has to go on until the viewer sees what it is good for: here, that the missing pieces add up to the same 720 for every solid. The two shorts are one now.
 

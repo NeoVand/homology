@@ -1,0 +1,26 @@
+TITLE
+They Needed 360 Pages to Get to 1 + 1 = 2
+
+DESCRIPTION
+Whitehead and Russell wanted to take nothing for granted, not even what a number is. The proof only comes in the second volume, and right below it stands the driest joke in mathematics. The pages in this short are set anew.
+
+From the full film: 7. How to Read Mathematics, Part 1: Why One Page Takes an Hour
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #logic #history
+
+RELATED VIDEO
+7. How to Read Mathematics, Part 1: Why One Page Takes an Hour
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+Principia Mathematica, 1+1=2 proof, Bertrand Russell, Alfred North Whitehead, logic, foundations of mathematics
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no
