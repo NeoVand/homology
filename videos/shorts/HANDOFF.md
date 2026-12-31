@@ -20,6 +20,7 @@ Signed off and on YouTube, so you can begin with all of them:
 | 4 | an address for every point | `v4-a5e163f825-full` / `video4-4k.mp4` | `stems/video-4` |
 | 5 | how far is it for a bird? | `v5-318239a50d-full` / `video5-4k.mp4` | `stems/video-5` |
 | 6 | how often did you go around? | `v6-dc2e9726e5-full` / `video6-4k.mp4` | `stems-6.tar`: `stems/video-6` |
+| 7 | how to read mathematics, part 1: why one page takes an hour | `v7-bcc03de7e9-full` / `video7-4k.mp4` | `stems-7.tar`: `stems/video-7` |
 
 **Film 6** was signed off on 30 December 2026. Its stems and a new studio with all scenes of films 1 to 6 are on `shorts-shelf`: `stems-6.tar` and `studio-6.tgz`
 (unpack it into a folder of its own, so that your changes to older scenes stay). Two things about it:
@@ -27,7 +28,14 @@ Signed off and on YouTube, so you can begin with all of them:
 - The music **in the finished film** has five seconds of room noise from 19:53 to 19:58. In `stems-6.tar` it has been taken out. So take the sound from the stems, not from the master.
 - The hands of the three people look pieced together. No short may show them large. The film thread repairs the model before it is used again.
 
-Film 7 and every later film: don't touch them until the film thread or the user tells you that they are signed off.
+**Film 7** (part 1 of a series of three) was signed off and posted on 31 December 2026. `stems-7.tar` and `studio-7.tgz` (all scenes of films 1 to 7) are on `shorts-shelf`. About it:
+
+- It is part 1. A short may say so; it must not promise what parts 2 and 3 will show.
+- What the user did not like in its first version, so not in a short either: the hen of Hobbes, cyan letters on wood, highlights that don't fit the letters, the watch on a chain.
+- The page of Viète, the page of Descartes, Laplace's page and the pages of Principia Mathematica are set anew, not scans. Never call them the original pages. Recorde, Widmann, Wallis, Goldbach's letter and Fermat's margin are real.
+- The portraits of Recorde, Goldbach and al-Khwarizmi are imagined.
+
+Film 8 and every later film: don't touch them until the film thread or the user tells you that they are signed off.
 
 Exact titles, chapter times and descriptions: `../youtube/videoN-youtube.txt`. Subtitles with times: `../youtube/videoN-captions.srt`. Thumbnails: the same folder.
 
@@ -110,6 +118,7 @@ Strong candidates (times in the film; the exact words are in `words.json`). You 
 - **4**: a photo is one point (2:58) · how a circle becomes a square (7:14) · two pendulums make a torus (12:28) · always 720 degrees (15:15) · a theorem in the Seine (16:23)
 - **5**: the staircase that stays seven (5:15) · in Manhattan, circles have corners (8:11) · what a shadow leaves out (13:22) · a torus in the brain of a rat (18:20)
 - **6**: the rope around the Earth and the cat (4:17) · the coin that turns twice, and an exam where every answer was wrong (17:19) · the most famous button is a typo (10:40) · a pizza becomes a rectangle (5:52) · how a computer fills a letter (16:59) · a number that you can't push (14:56) · sixteen digits, and the hair of a horse (3:44)
+- **7**: tea or coffee? “Yes” (0:00) · how “and” became a plus sign (2:30) · two very long parallel lines (2:50) · one plus one, in volume two (6:39) · the cake that goes 1, 2, 4, 8, 16, 31 (12:15) · Goldbach's comet (16:38) · the six that has fallen over (18:41) · the margin that was too narrow (22:42) · the wet street and the neighbor's car (24:22)
 
 **First make one single short, as good as you can, and show it to the user.** Then the others of that film, then film after film. Three good ones are better than four.
 
