@@ -399,8 +399,8 @@
 			label={view === 'two'
 				? t('Two portraits made of 28 by 28 tiles, and beside them how much each tile differs', 'دو چهره از ۲۸ در ۲۸ کاشی، و کنارشان اختلافِ هر کاشی')
 				: view === 'map'
-					? t('The 89 portraits of this book as a cloud, seen as its shadow in the plane', '۸۹ چهرهٔ این کتاب مثل یک ابر، از روی سایه‌اش در صفحه')
-					: t('89 points in space, joined by edges and triangles where they are close', '۸۹ نقطه در فضا که نزدیک‌هایشان با یال و مثلث به هم وصل شده‌اند')}
+					? t('The 93 portraits of this book as a cloud, seen as its shadow in the plane', '۹۳ چهرهٔ این کتاب مثل یک ابر، از روی سایه‌اش در صفحه')
+					: t('93 points in space, joined by edges and triangles where they are close', '۹۳ نقطه در فضا که نزدیک‌هایشان با یال و مثلث به هم وصل شده‌اند')}
 		/>
 	{/key}
 </div>

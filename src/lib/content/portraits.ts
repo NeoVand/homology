@@ -7,7 +7,8 @@
 // .100, .630, .500; six were drawn a little smaller, to leave room for long hair or a hand. Nash,
 // Roger Penrose and Thouless were drawn one by one, in the same hand, for the first film of the book, and
 // Euclid for the third; Archimedes, Cicero, Fourier and Garfield for the fifth; Aryabhata and al-Kashi for the sixth;
-// Recorde, Hobbes, Fermat, Wallis, Goldbach, Laplace, Bowditch, Whitehead, Russell, Wiles and Viète for the seventh.
+// Recorde, Hobbes, Fermat, Wallis, Goldbach, Laplace, Bowditch, Whitehead, Russell, Wiles and Viète for the seventh;
+// Farkas and János Bolyai, Lobachevsky and Peano for the eighth.
 export type Head = [crown: number, chin: number, middle: number];
 
 export const heads: Record<string, Head> = {
@@ -43,6 +44,7 @@ export const heads: Record<string, Head> = {
 	escher: [.100, .630, .500],
 	euclid: [.069, .503, .459],
 	euler: [.100, .630, .500],
+	'farkas-bolyai': [.065, .540, .510],
 	fermat: [.072, .565, .500],
 	fourier: [.080, .560, .497],
 	frechet: [.100, .630, .500],
@@ -58,6 +60,7 @@ export const heads: Record<string, Head> = {
 	hobbes: [.080, .600, .495],
 	hopf: [.100, .630, .500],
 	hurewicz: [.100, .630, .500],
+	'janos-bolyai': [.055, .545, .470],
 	jordan: [.100, .630, .500],
 	kelvin: [.100, .630, .500],
 	kepler: [.100, .630, .500],
@@ -73,11 +76,13 @@ export const heads: Record<string, Head> = {
 	'lionel-penrose': [.100, .630, .500],
 	listing: [.100, .630, .500],
 	'liu-hui': [.099, .571, .490],
+	lobachevsky: [.055, .535, .500],
 	'mac-lane': [.100, .630, .500],
 	mayer: [.100, .630, .500],
 	mobius: [.100, .630, .500],
 	nash: [.078, .643, .478],
 	noether: [.100, .630, .500],
+	peano: [.065, .545, .490],
 	poincare: [.100, .630, .500],
 	pythagoras: [.100, .630, .500],
 	recorde: [.072, .580, .495],

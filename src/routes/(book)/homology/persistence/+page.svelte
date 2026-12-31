@@ -127,14 +127,14 @@
 </p>
 
 <p id="faces">
-	Take the 89 people whose portraits are in this book. Cut every portrait into \(28 \times 28\) tiles and write down how bright each tile is, as we did
+	Take the 93 people whose portraits are in this book. Cut every portrait into \(28 \times 28\) tiles and write down how bright each tile is, as we did
 	in <Ref to="prelude/distance" hash="pictures" />. (Here the brightest tile of each portrait counts as \(1\), so that nobody is far from everybody else only because the photograph is dark.) Each portrait is then a list of 784 numbers, one point of \(\R^{784}\), and together
-	they are a cloud of 89 points. Nobody can look at this cloud. But the distance between two of its points is no harder to work out than in the plane,
+	they are a cloud of 93 points. Nobody can look at this cloud. But the distance between two of its points is no harder to work out than in the plane,
 	and we can look at its <Ref to="prelude/distance" hash="shadow">shadows</Ref>. Most of them are narrow and tell us next to nothing. So we look for the widest one. (This is called <dfn>principal
 	component analysis</dfn>.) In it, people who look alike often stand side by side.
 </p>
 
-<Figure id="fig-faces" num="3.8.2" title="Eighty-nine people, eighty-nine points" hint="Compare two of them · tap somebody · join what is close">
+<Figure id="fig-faces" num="3.8.2" title="Ninety-three people, ninety-three points" hint="Compare two of them · tap somebody · join what is close">
 	<FaceCloud />
 	{#snippet caption()}
 		<em>Two of them:</em> how far Descartes is from somebody else, worked out from all 784 tiles. <em>The cloud:</em> its widest shadow in the plane. A few people

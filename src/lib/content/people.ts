@@ -2,7 +2,8 @@
 // is a drawing made with an image model from a historical portrait (references
 // from the MacTutor History of Mathematics archive), in the book's gold-line style.
 // Nash, Roger Penrose and Thouless were drawn for the first film of the book, Euclid for the third,
-// Recorde, Hobbes, Fermat, Wallis, Goldbach, Laplace, Bowditch, Whitehead, Russell, Wiles and Viète for the seventh.
+// Recorde, Hobbes, Fermat, Wallis, Goldbach, Laplace, Bowditch, Whitehead, Russell, Wiles and Viète for the seventh;
+// Farkas and János Bolyai, Lobachevsky and Peano for the eighth.
 
 import { faDigits, localized } from '$lib/i18n';
 import { peopleFa } from './people.fa';
@@ -52,10 +53,13 @@ export const people: Record<string, Person> = Object.fromEntries(
 		// Simon Lhuilier (1750–1840) has a history box in 2.6 but no portrait: no likeness of him is known.
 		P('fourier', 'Joseph Fourier', '1768 – 1830', 'Fourier'),
 		P('bowditch', 'Nathaniel Bowditch', '1773 – 1838', 'Bowditch'),
+		P('farkas-bolyai', 'Farkas Bolyai', '1775 – 1856', 'Bolyai_Farkas'),
 		P('gauss', 'Carl Friedrich Gauss', '1777 – 1855', 'Gauss'),
 		P('cauchy', 'Augustin-Louis Cauchy', '1789 – 1857', 'Cauchy'),
 		P('mobius', 'August Ferdinand Möbius', '1790 – 1868', 'Mobius'),
+		P('lobachevsky', 'Nikolai Lobachevsky', '1792 – 1856', 'Lobachevsky'),
 		P('abel', 'Niels Henrik Abel', '1802 – 1829', 'Abel'),
+		P('janos-bolyai', 'János Bolyai', '1802 – 1860', 'Bolyai', { imagined: true }),
 		P('galois', 'Évariste Galois', '1811 – 1832', 'Galois'),
 		P('listing', 'Johann Benedict Listing', '1808 – 1882', 'Listing'),
 		P('stokes', 'George Gabriel Stokes', '1819 – 1903', 'Stokes'),
@@ -73,6 +77,7 @@ export const people: Record<string, Person> = Object.fromEntries(
 		P('klein', 'Felix Klein', '1849 – 1925', 'Klein'),
 		P('poincare', 'Henri Poincaré', '1854 – 1912', 'Poincare'),
 		P('dyck', 'Walther von Dyck', '1856 – 1934', 'Von_Dyck'),
+		P('peano', 'Giuseppe Peano', '1858 – 1932', 'Peano'),
 		P('whitehead', 'Alfred North Whitehead', '1861 – 1947', 'Whitehead'),
 		P('hilbert', 'David Hilbert', '1862 – 1943', 'Hilbert'),
 		P('hausdorff', 'Felix Hausdorff', '1868 – 1942', 'Hausdorff'),
