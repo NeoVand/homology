@@ -260,12 +260,12 @@ Done on 30 December 2026 (commits bb70ebc, 41f92f2, 71e49cf on `main`). “He dr
 
 ### New in the second version (part 1 of three)
 
-Not yet in the book. To be brought in once the film is signed off; compare with chapters 0.7, 0.8 and 0.9 first, because the book was rewritten before the film.
+In the book since 31 December 2026 (commits 7886795, 4aa61e6, a14294e, 3405fdb on `main`).
 
 | Done | Kind | What | Why | Where in the book | Made in |
 |---|---|---|---|---|---|
-| ☐ | Portrait, history | François Viète, 1591 | Letters for what is given and what is wanted, a generation before Descartes. | 0.7, where the letters arrive | `people/viete.webp`, `viete` |
-| ☐ | Figure | *n* choose 2, *n* choose 4, slowly | 5 + 4 + 3 + 2 + 1 = 15 pairs of candles, then fifteen groups of four, and only then the formula. | 0.7, at the cake; 0.3 may link to it | `s_35.ts` |
-| ☐ | Figure | A wall of pages for 1 + 1 = 2 | How much one line can leave out: the pages of Principia Mathematica before the famous line. The pages are set anew, not scanned. | 0.7, history box “One plus one, in volume two” | `principia`, `t_pm*.webp` |
-| ☐ | Figure | First walk − second walk = edge of the patch | “They only differ by the edge of a patch”, with one colour for each word. | 0.7, figure 0.7.7 is the same idea; perhaps only the colours | `s_44.ts` |
-| ☐ | Figure | Real lanterns for the three kinds of sentences | Definition, theorem and proof as three lights beside the pond. | 0.7, figure 0.7.3 | `jobs.ts` |
+| ☑ | Portrait, history | François Viète, 1591 | Letters for what is given and what is wanted, a generation before Descartes. | 0.7, where the letters arrive | `people/viete.webp`, `viete` |
+| ☑ | Figure | *n* choose 2, *n* choose 4, slowly | 5 + 4 + 3 + 2 + 1 = 15 pairs of candles, then fifteen groups of four, and only then the formula. | 0.7, at the cake; 0.3 may link to it | `s_35.ts` |
+| – | Figure | A wall of pages for 1 + 1 = 2 (not taken over: the pages are set from memory; the text now tells why it takes so long) | How much one line can leave out: the pages of Principia Mathematica before the famous line. The pages are set anew, not scanned. | 0.7, history box “One plus one, in volume two” | `principia`, `t_pm*.webp` |
+| ☑ | Figure | First walk − second walk = edge of the patch | “They only differ by the edge of a patch”, with one colour for each word. | 0.7, figure 0.7.7 is the same idea; perhaps only the colours | `s_44.ts` |
+| – | Figure | Real lanterns for the three kinds of sentences (not taken over: figure 0.7.3 already does more, and stays light on a phone) | Definition, theorem and proof as three lights beside the pond. | 0.7, figure 0.7.3 | `jobs.ts` |
