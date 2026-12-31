@@ -36,7 +36,7 @@
 			year: t('c. 820', 'حدود ۸۲۰'),
 			short: '820',
 			size: [300, 463] as const,
-			alt: t('A page of al-Khwarizmi’s algebra in Arabic, without a single sign', 'صفحه‌ای از کتابِ جبرِ خوارزمی به عربی، بدون هیچ نمادی'),
+			alt: t('A page of al-Khwarizmi’s algebra in Arabic, without a single symbol', 'صفحه‌ای از کتابِ جبرِ خوارزمی به عربی، بدون هیچ نمادی'),
 			marks: [{ at: [68.2, 7.8, 86.4, 19.7] as const }]
 		},
 		{

@@ -506,7 +506,7 @@
 
 <ul>
 	<li>
-		<strong>Prelude.</strong> This chapter; then five short ones that pack the bag with the few things from school that the book uses, each with one question: <Ref to="prelude/toolkit" /> (it begins with a self-test, so you can see what you may skip), <Ref to="prelude/remainders" />, <Ref to="prelude/addresses" />, <Ref to="prelude/distance" /> and <Ref to="prelude/circle" />; then <Ref to="prelude/reading-math" />, a gentle guide to mathematical notation and logic, for everyone to whom symbols like \(\forall\), \(\in\) or \(\Rightarrow\) are new.
+		<strong>Prelude.</strong> This chapter; then five short ones that pack the bag with the few things from school that the book uses, each with one question: <Ref to="prelude/toolkit" /> (it begins with a self-test, so you can see what you may skip), <Ref to="prelude/remainders" />, <Ref to="prelude/addresses" />, <Ref to="prelude/distance" /> and <Ref to="prelude/circle" />; then three about the language: <Ref to="prelude/reading-math" /> on why one page takes an hour, <Ref to="prelude/logic" /> on axioms, theorems and small words like “or” and “if”, and <Ref to="prelude/proofs" />, for everyone to whom symbols like \(\forall\), \(\in\) or \(\Rightarrow\) are new.
 	</li>
 	<li>
 		<strong>Part I, Foundations.</strong> Sets and functions, equivalence and quotients, groups, abelian groups and
@@ -575,7 +575,7 @@
 	Finally, a word of encouragement. Mathematics is read slowly, with a pencil, by people who stop to try examples and
 	who are not ashamed to read a paragraph three times. If something does not make sense, play with the figure, try the
 	exercise, look the word up, and come back. Everything in this book was confusing to someone once, including the
-	people who discovered it. Next we pack what we need, beginning with <Ref to="prelude/toolkit" />, and then we learn the language, in <Ref to="prelude/reading-math" />. After that, we start building.
+	people who discovered it. Next we pack what we need, beginning with <Ref to="prelude/toolkit" />, and then we learn the language, beginning with <Ref to="prelude/reading-math" />. After that, we start building.
 </p>
 
 <h2 id="exercises">Exercises</h2>

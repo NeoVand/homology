@@ -808,7 +808,7 @@
 		A smooth map \(f\colon M \to N\) carries curves through \(p\) to curves through \(f(p)\), and so it carries velocities to velocities. The
 		result is a linear map \(df_p\colon T_pM \to T_{f(p)}N\), the <dfn>differential</dfn> of \(f\) at \(p\): the best linear approximation to
 		\(f\) near \(p\). It pushes vectors forward, and so it is also written \(f_*\), with a lower star, as the rule of
-		<Ref to="prelude/reading-math" /> asks: subscripts push forward, superscripts pull back.
+		<Ref to="prelude/proofs" hash="push-pull" /> asks: subscripts push forward, superscripts pull back.
 	</p>
 	<p>
 		Together, all the tangent spaces form the <em>tangent bundle</em> \(TM\), which returns in

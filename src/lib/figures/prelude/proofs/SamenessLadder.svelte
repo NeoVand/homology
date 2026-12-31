@@ -66,8 +66,8 @@
 	]);
 	const verdict = $derived(
 		first === 3
-			? t('None of the three signs may stand here.', 'هیچ‌کدام از این سه علامت نمی‌تواند اینجا بنشیند.')
-			: t(`The strictest sign that may stand here: “${rungs[first].say}”.`, `سخت‌گیرترین علامتی که می‌تواند اینجا بنشیند: «${rungs[first].say}».`)
+			? t('None of the three symbols may stand here.', 'هیچ‌کدام از این سه علامت نمی‌تواند اینجا بنشیند.')
+			: t(`The strictest symbol that may stand here: “${rungs[first].say}”.`, `سخت‌گیرترین علامتی که می‌تواند اینجا بنشیند: «${rungs[first].say}».`)
 	);
 
 	// ── the shapes ──

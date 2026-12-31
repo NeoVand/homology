@@ -327,7 +327,7 @@
 		The empty set is a subset of every set: \(\varnothing\subseteq A\). Why? The definition demands that every element of
 		\(\varnothing\) is in \(A\). Since \(\varnothing\) has no elements, there is nothing to check and nothing that could go
 		wrong. The statement is true, a <Term t="vacuous-truth">vacuous truth</Term> like the unbroken promises of <Ref
-			to="prelude/reading-math"
+			to="prelude/logic" hash="if-then"
 		/>.
 	</li>
 </ul>
@@ -382,7 +382,7 @@
 
 <p>
 	The “or” in the definition of union is <em>inclusive</em>: an element that is in both \(A\) and \(B\) is certainly in \(A\cup
-	B\). This is what “or” always means in mathematics (see <Ref to="prelude/reading-math" />). To see the four operations, draw a
+	B\). This is what “or” always means in mathematics (see <Ref to="prelude/logic" hash="and-or-not" />). To see the four operations, draw a
 	<em>Venn diagram</em>: the universe is a rectangle, each set is a disk in it, and each operation shades a region.
 </p>
 
@@ -403,7 +403,7 @@
 \[ (A\cup B)^c = A^c\cap B^c, \qquad (A\cap B)^c = A^c\cup B^c. \]
 <p>
 	In words: to be in neither set is to be outside the first and outside the second; not to be in both is to be outside at least
-	one of them. You met the same two laws in <Ref to="prelude/reading-math" />, as the rules for negating “or” and “and”, and
+	one of them. You met the same two laws in <Ref to="prelude/logic" hash="and-or-not" />, as the rules for negating “or” and “and”, and
 	they had to come back here, because \(x\in A\cup B\) <em>is</em> the statement “\(x\in A\) or \(x\in B\)”. Every law about
 	the words “and”, “or” and “not” is also a law about sets.
 </p>
@@ -658,7 +658,7 @@
 	Read the definition of injective in its other form, the <Term t="contrapositive">contrapositive</Term>: if \(x\neq x'\) then
 	\(f(x)\neq f(x')\). That is the “no collisions” picture. In “surjective”, watch the order of the quantifiers: <em>for every</em>
 	\(y\) <em>there is</em> an \(x\), and each \(y\) may have an \(x\) of its own. The other order would ask for one single
-	\(x\) that is sent to every \(y\) at once (see <Ref to="prelude/reading-math" hash="quantifiers" />).
+	\(x\) that is sent to every \(y\) at once (see <Ref to="prelude/logic" hash="quantifiers" />).
 </p>
 
 <p>
@@ -829,7 +829,7 @@
 	<p>
 		In <Ref to="topology/spaces" /> we will call a function between shapes <em>continuous</em> when the preimage of every “open”
 		set is open, and there it will pay that preimages, unlike images, behave so well. Cohomology works backwards too. Remember the
-		temperatures of <Ref to="prelude/reading-math" />: if \(g\colon Y\to\R\) gives the temperature at every point of \(Y\), then
+		temperatures of <Ref to="prelude/proofs" hash="push-pull" />: if \(g\colon Y\to\R\) gives the temperature at every point of \(Y\), then
 		every point \(x\) of \(X\) gets a temperature as well, namely \(g(f(x))\). The map \(f\) goes from \(X\) to \(Y\); the
 		measurement comes back from \(Y\) to \(X\).
 	</p>

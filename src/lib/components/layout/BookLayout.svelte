@@ -83,7 +83,7 @@
 </script>
 
 <svelte:head>
-	{#if id === 'prelude/toolkit'}{@html sendOn()}{/if}
+	{@html sendOn(id ?? '')}
 	{#if chapter}
 		<title>{num(chapter.num)} {chapter.title} · {t('Homology & Cohomology', 'همولوژی و کوهمولوژی')}</title>
 		<meta name="description" content={chapter.blurb} />

@@ -371,7 +371,7 @@
 	<p>
 		Is the empty set open? The definition says: every point of \(\varnothing\) has a ball around it inside \(\varnothing\). Since
 		\(\varnothing\) has no points, there is nothing to check, and the statement is true. It is <em>vacuously</em> true, as we said
-		in <Ref to="prelude/reading-math" />. Make sure this feels right before you go on: it is the reason why \(\R\) is closed.
+		in <Ref to="prelude/logic" hash="if-then" />. Make sure this feels right before you go on: it is the reason why \(\R\) is closed.
 	</p>
 </Question>
 
@@ -536,7 +536,7 @@
 </p>
 <p>
 	How close is “close enough”? To settle it, we play a game against an old acquaintance, the Sceptic of
-	<Ref to="prelude/reading-math" />. The Sceptic names a tolerance \(\varepsilon\) (the Greek letter epsilon, by tradition a small
+	<Ref to="prelude/logic" hash="order" />. The Sceptic names a tolerance \(\varepsilon\) (the Greek letter epsilon, by tradition a small
 	positive number). You reply with a window \(\delta\) (delta), chosen so that every input within \(\delta\) of \(a\) produces an
 	output within \(\varepsilon\) of \(f(a)\). If you can always reply, however small the Sceptic makes \(\varepsilon\), the function
 	is continuous at \(a\).
@@ -835,7 +835,7 @@
 	different groups, because one is abelian and the other is not. Nobody had to go through all the matchings; one property settled the
 	matter. For spaces, such a property is called a <dfn>topological invariant</dfn>: a property (or a number computed from the space)
 	that homeomorphic spaces always share. If \(X\) has the property and \(Y\) does not, then \(X\) and \(Y\) cannot be homeomorphic.
-	This is the <Term t="contrapositive">contrapositive</Term> at work, as in <Ref to="prelude/reading-math" />: “homeomorphic ⇒ same
+	This is the <Term t="contrapositive">contrapositive</Term> at work, as in <Ref to="prelude/logic" hash="converse" />: “homeomorphic ⇒ same
 	invariant” is equivalent to “different invariant ⇒ not homeomorphic”.
 </p>
 <p>

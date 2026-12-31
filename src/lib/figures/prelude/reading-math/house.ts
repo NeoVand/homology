@@ -1,4 +1,4 @@
-// The house of nine windows (from the seventh film): the definition of homology, sign by sign. Behind every window there is a meaning, and people
+// The house of nine windows (from the seventh film): the definition of homology, symbol by symbol. Behind every window there is a meaning, and people
 // have been building on it for four hundred years. Each window answers two questions: what is your name, and what kind of thing are you?
 import { t } from '$lib/i18n';
 
@@ -37,7 +37,7 @@ export const rooms = (): Room[] => [
 		kind: t('a number', 'یک عدد'),
 		year: '1591',
 		who: t('François Viète: letters for numbers', 'فرانسوا ویِت: حرف به‌جای عدد'),
-		mean: t('You may choose it, and it says which dimension we are asking about. You know what to do with an \\(n\\). Make it small: take \\(1\\).', 'انتخابش با شماست، و می‌گوید دربارهٔ کدام بُعد سؤال می‌کنیم. با \\(n\\) هم که می‌دانید چه باید کرد. کوچکش کنید: بگیرید \\(1\\).'),
+		mean: t('It counts something: \\(1, 2, 3, \\dots\\) (what a natural number is, we shall say in 1.1). Here it says which dimension we are asking about, and you may choose it. Make it small: take \\(1\\).', 'چیزی را می‌شمارد: \\(1, 2, 3, \\dots\\) (اینکه عدد طبیعی دقیقاً چیست می‌ماند برای فصلِ ۱.۱). اینجا می‌گوید دربارهٔ کدام بُعد سؤال می‌کنیم، و انتخابش با شماست. کوچکش کنید: بگیرید \\(1\\).'),
 		w: 54
 	},
 	{
@@ -56,7 +56,7 @@ export const rooms = (): Room[] => [
 		kind: t('the verb', 'فعلِ جمله'),
 		year: '1557',
 		who: t('Robert Recorde', 'رابرت رکورد'),
-		mean: t('This is the door. Before it stands a new name, behind it what the name stands for. So the whole line is a definition, and there is nothing here that you have to believe.', 'این درِ خانه است. قبلش یک اسمِ تازه نوشته‌اند و بعدش چیزی را که آن اسم رویش است. پس کلِ این خط یک تعریف است، و اینجا چیزی نیست که لازم باشد باورش کنید.'),
+		mean: t('This is the door. Before it stands a new name, behind it what the name stands for. So the whole line is a definition. It claims nothing, it only says what we are going to call something, and so there is nothing here that you have to believe.', 'این درِ خانه است. قبلش یک اسمِ تازه نوشته‌اند و بعدش چیزی را که آن اسم رویش است. پس کلِ این خط یک تعریف است. ادعایی نمی‌کند، فقط می‌گوید از این به بعد به چه چیزی چه می‌گوییم؛ پس اینجا چیزی نیست که لازم باشد باورش کنید.'),
 		w: 98
 	},
 	{
@@ -65,7 +65,7 @@ export const rooms = (): Room[] => [
 		kind: t('a collection', 'یک مجموعه'),
 		year: '1931',
 		who: t('Lev Pontryagin used the word', 'لِو پونتریاگین این کلمه را به کار برد'),
-		mean: t('Short for **kernel**: everything that you can put into a rule and get nothing. A walk round the pond, for example. It comes back to where it started, so it has no ends, and its boundary is nothing.', 'کوتاه‌شدهٔ kernel، یعنی **هسته**: همهٔ چیزهایی که به یک قاعده می‌دهید و هیچ چیز پس نمی‌گیرید. مثلاً یک دور دورِ برکه. به همان‌جایی برمی‌گردد که شروع شده بود، پس سرِ آزاد ندارد و مرزش هیچ است.'),
+		mean: t('Short for **kernel**: everything that you can put into the rule “take the boundary” and get nothing. A walk round the pond, for example. It comes back to where it started, so it has no ends, and its boundary is nothing.', 'کوتاه‌شدهٔ kernel، یعنی **هسته**: همهٔ چیزهایی که به قاعدهٔ «مرزش را بگیر» می‌دهید و هیچ چیز پس نمی‌گیرید. مثلاً یک دور دورِ برکه. به همان‌جایی برمی‌گردد که شروع شده بود، پس سرِ آزاد ندارد و مرزش هیچ است.'),
 		where: 'foundations/groups',
 		w: 92,
 		weak: true
@@ -96,7 +96,7 @@ export const rooms = (): Room[] => [
 		kind: t('a collection', 'یک مجموعه'),
 		year: '1956',
 		who: t('beside the kernel in the book of Henri Cartan and Samuel Eilenberg', 'کنارِ هسته در کتابِ آنری کارتان و ساموئل آیلنبرگ'),
-		mean: t('Short for **image**: everything that can come out of a rule. Here: every walk that is the edge of something.', 'کوتاه‌شدهٔ image، یعنی **نگاره**: همهٔ چیزهایی که ممکن است از یک قاعده بیرون بیاید. اینجا یعنی همهٔ راه‌هایی که لبهٔ چیزی هستند.'),
+		mean: t('Short for **image**: everything that can come out of the rule “take the boundary”. Here: every walk that is the edge of something.', 'کوتاه‌شدهٔ image، یعنی **نگاره**: همهٔ چیزهایی که ممکن است از قاعدهٔ «مرزش را بگیر» بیرون بیاید. اینجا یعنی همهٔ راه‌هایی که لبهٔ چیزی هستند.'),
 		where: 'foundations/groups',
 		w: 86,
 		weak: true
@@ -106,7 +106,7 @@ export const rooms = (): Room[] => [
 		say: t('boundary n plus one.', 'مرزِ اِن به‌علاوهٔ یک.'),
 		kind: t('a rule', 'یک قاعده'),
 		year: '1770',
-		who: t('the same sign once more', 'باز همان علامت'),
+		who: t('the same symbol once more', 'باز همان نماد'),
 		mean: t('The same rule, one dimension up. It takes pieces with one dimension more, patches of a surface when \\(n = 1\\), and gives you their edges.', 'همان قاعده، یک بُعد بالاتر. تکه‌هایی را می‌گیرد که یک بُعد بیشتر دارند (وقتی \\(n = 1\\) باشد، وصله‌هایی از یک سطح) و لبه‌شان را پس می‌دهد.'),
 		where: 'homology/chains',
 		w: 106

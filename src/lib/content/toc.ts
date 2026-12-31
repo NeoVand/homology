@@ -103,11 +103,31 @@ const source: Part[] = [
 				id: 'prelude/reading-math',
 				num: '0.7',
 				title: 'How to Read Mathematics',
-				subtitle: 'Symbols, definitions, theorems and proofs',
+				subtitle: 'Why one page takes an hour',
 				blurb:
-					'Why does one page of mathematics take an hour? A formula is a shortened sentence, a page leaves things out on purpose, and small words make large promises. Then one page read together, with a cake, and the line that the whole book is heading for.',
+					'Why does one page of mathematics take an hour? A formula is a shortened sentence, and a page leaves things out on purpose. Then one whole page read together, with a cake, a guess that nobody can prove, and the line that the whole book is heading for.',
 				prereqs: ['prelude/remainders', 'prelude/circle'],
-				minutes: 60
+				minutes: 30
+			},
+			{
+				id: 'prelude/logic',
+				num: '0.8',
+				title: 'What the Text Says',
+				subtitle: 'Axioms, definitions, theorems, and the small words between them',
+				blurb:
+					'What is an axiom, and does one have to believe it? What are definitions, lemmas, theorems and corollaries for, and which of them falls if you take another away? And what exactly do “or”, “if” and “every” promise?',
+				prereqs: ['prelude/reading-math'],
+				minutes: 40
+			},
+			{
+				id: 'prelude/proofs',
+				num: '0.9',
+				title: 'How a Proof Works',
+				subtitle: 'The shapes of proofs, their phrases and their symbols',
+				blurb:
+					'How does a proof make sure of infinitely many cases at once? Six shapes, the phrases one meets, a dictionary of symbols and Greek letters, and at the end a first real lemma of homology, read line by line: the boundary of a boundary is nothing.',
+				prereqs: ['prelude/logic'],
+				minutes: 45
 			}
 		]
 	},
@@ -125,7 +145,7 @@ const source: Part[] = [
 				subtitle: 'Collections and the arrows between them',
 				blurb:
 					'Sets, intervals, subsets, products and functions (injective, surjective, bijective), plus composition, images and preimages. The vocabulary everything else is written in.',
-				prereqs: ['prelude/reading-math'],
+				prereqs: ['prelude/proofs'],
 				minutes: 50
 			},
 			{

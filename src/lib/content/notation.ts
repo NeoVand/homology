@@ -45,15 +45,15 @@ const source: NotationGroup[] = [
 	{
 		title: 'Logic',
 		rows: [
-			{ tex: 'P \\land Q', read: '\\(P\\) and \\(Q\\)', meaning: 'both statements are true', chapter: 'prelude/reading-math' },
-			{ tex: 'P \\lor Q', read: '\\(P\\) or \\(Q\\)', meaning: 'at least one is true, perhaps both', chapter: 'prelude/reading-math' },
-			{ tex: '\\lnot P', read: 'not \\(P\\)', meaning: 'the negation of \\(P\\)', chapter: 'prelude/reading-math' },
-			{ tex: 'P \\Rightarrow Q', read: '\\(P\\) implies \\(Q\\); if \\(P\\) then \\(Q\\)', meaning: 'whenever \\(P\\) holds, \\(Q\\) holds', chapter: 'prelude/reading-math' },
-			{ tex: 'P \\Leftrightarrow Q', read: '\\(P\\) if and only if \\(Q\\)', meaning: '\\(P\\) and \\(Q\\) are equivalent', chapter: 'prelude/reading-math' },
-			{ tex: '\\forall x', read: 'for all \\(x\\)', meaning: 'universal quantifier', chapter: 'prelude/reading-math' },
-			{ tex: '\\exists x', read: 'there exists an \\(x\\)', meaning: 'existential quantifier: there is at least one', chapter: 'prelude/reading-math' },
-			{ tex: ':=', read: 'is defined to be', meaning: 'introduces a new name', chapter: 'prelude/reading-math' },
-			{ tex: '\\blacksquare,\\ \\square', read: 'end of proof', meaning: 'the argument is complete', chapter: 'prelude/reading-math' }
+			{ tex: 'P \\land Q', read: '\\(P\\) and \\(Q\\)', meaning: 'both statements are true', chapter: 'prelude/logic' },
+			{ tex: 'P \\lor Q', read: '\\(P\\) or \\(Q\\)', meaning: 'at least one is true, perhaps both', chapter: 'prelude/logic' },
+			{ tex: '\\lnot P', read: 'not \\(P\\)', meaning: 'the negation of \\(P\\)', chapter: 'prelude/logic' },
+			{ tex: 'P \\Rightarrow Q', read: '\\(P\\) implies \\(Q\\); if \\(P\\) then \\(Q\\)', meaning: 'whenever \\(P\\) holds, \\(Q\\) holds', chapter: 'prelude/logic' },
+			{ tex: 'P \\Leftrightarrow Q', read: '\\(P\\) if and only if \\(Q\\)', meaning: '\\(P\\) and \\(Q\\) are equivalent', chapter: 'prelude/logic' },
+			{ tex: '\\forall x', read: 'for all \\(x\\)', meaning: 'universal quantifier', chapter: 'prelude/logic' },
+			{ tex: '\\exists x', read: 'there exists an \\(x\\)', meaning: 'existential quantifier: there is at least one', chapter: 'prelude/logic' },
+			{ tex: ':=', read: 'is defined to be', meaning: 'introduces a new name', chapter: 'prelude/proofs' },
+			{ tex: '\\blacksquare,\\ \\square', read: 'end of proof', meaning: 'the argument is complete', chapter: 'prelude/proofs' }
 		]
 	},
 	{

@@ -679,7 +679,7 @@
 <p>
 	One point needs checking before this is a definition at all. What we have made is a <em>quotient</em> once more, the set of loops with
 	homotopic loops declared the same, and its product is defined by choosing one loop from each class. What if we had chosen others? This is
-	the “is it well-defined?” question from <Ref to="prelude/reading-math" />. Suppose \(\alpha \simeq \alpha'\) by a film \(F\) and
+	the “is it well-defined?” question from <Ref to="prelude/proofs" hash="well-defined" />. Suppose \(\alpha \simeq \alpha'\) by a film \(F\) and
 	\(\beta \simeq \beta'\) by a film \(G\). Run \(F\) and \(G\) side by side, with \(F\) in the first half of each frame and \(G\) in the
 	second, and you have a film from \(\alpha\cdot\beta\) to \(\alpha'\cdot\beta'\). So the class of the product depends only on the classes
 	we started with, and the three facts of the previous section become the group axioms.

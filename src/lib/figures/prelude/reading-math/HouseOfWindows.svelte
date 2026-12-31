@@ -79,7 +79,7 @@
 		class:far={narrow && !near}
 		style="height:{H}px"
 		role="group"
-		aria-label={t('A long stone house at night, with eight windows and a door; above each of them stands one sign of the definition of homology', 'خانهٔ سنگیِ درازی در شب، با هشت پنجره و یک در؛ بالای هر کدام یکی از نشانه‌های تعریفِ همولوژی')}
+		aria-label={t('A long stone house at night, with eight windows and a door; above each of them stands one symbol of the definition of homology', 'خانهٔ سنگیِ درازی در شب، با هشت پنجره و یک در؛ بالای هر کدام یکی از نشانه‌های تعریفِ همولوژی')}
 	>
 		<div class="scene" bind:this={row} style="font-size:{far}px;width:{WIDE}em;height:{HIGH}em;transform:translate({eye[0]}px,{eye[1]}px) scale({step / far})">
 			<img src={asset('/pictures/house/dark.webp')} alt="" width="2000" height="1100" loading="lazy" decoding="async" />

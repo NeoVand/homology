@@ -81,7 +81,7 @@ function buildStations(mirror: boolean): Station[] {
 			const x0 = n === 1 ? W / 2 : PAD + span * (n <= 3 ? 0.2 + 0.6 * along : along);
 			const x = mirror ? W - x0 : x0;
 			// a title that would need four lines may be a little wider instead
-			const max = n >= 8 ? 14 : n === 7 ? 16 : 15;
+			const max = n >= 9 ? 13 : n === 8 ? 14 : n === 7 ? 16 : 15;
 			const short = wrap(c.title, max);
 			stations.push({
 				id: c.id,

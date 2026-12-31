@@ -558,7 +558,7 @@
 <p>
 	called the <dfn>pullback</dfn> of \(\varphi\). Note the direction: \(f\) goes from \(X\) to \(Y\), but \(f^*\) goes from cochains on \(Y\) to
 	cochains on \(X\). The star has moved upstairs to say so. Subscripts push forward, superscripts pull back
-	(<Ref to="prelude/reading-math" />).
+	(<Ref to="prelude/proofs" hash="push-pull" />).
 </p>
 <p>
 	You have seen this reversal twice before. The <Term t="preimage">preimage</Term> takes subsets of \(Y\) back to subsets of \(X\), and the

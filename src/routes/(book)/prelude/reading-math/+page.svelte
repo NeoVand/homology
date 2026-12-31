@@ -1,61 +1,30 @@
 <script lang="ts">
 	import Epigraph from '$lib/components/prose/Epigraph.svelte';
 	import Ahead from '$lib/components/prose/Ahead.svelte';
-	import Definition from '$lib/components/prose/Definition.svelte';
 	import Theorem from '$lib/components/prose/Theorem.svelte';
-	import Proposition from '$lib/components/prose/Proposition.svelte';
 	import Proof from '$lib/components/prose/Proof.svelte';
-	import Example from '$lib/components/prose/Example.svelte';
-	import Intuition from '$lib/components/prose/Intuition.svelte';
 	import KeyIdea from '$lib/components/prose/KeyIdea.svelte';
 	import Warning from '$lib/components/prose/Warning.svelte';
 	import Remark from '$lib/components/prose/Remark.svelte';
-	import Question from '$lib/components/prose/Question.svelte';
 	import Recap from '$lib/components/prose/Recap.svelte';
 	import Exercise from '$lib/components/prose/Exercise.svelte';
 	import Figure from '$lib/components/prose/Figure.svelte';
-	import SignNote from '$lib/components/prose/SignNote.svelte';
 	import Term from '$lib/components/prose/Term.svelte';
 	import Ref from '$lib/components/prose/Ref.svelte';
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
 	import Cite from '$lib/components/prose/Cite.svelte';
 	import History from '$lib/components/prose/History.svelte';
 	import ShrinkingSentence from '$lib/figures/prelude/reading-math/ShrinkingSentence.svelte';
-	import HenOnPage from '$lib/figures/prelude/reading-math/HenOnPage.svelte';
 	import EyesOnPage from '$lib/figures/prelude/reading-math/EyesOnPage.svelte';
 	import ThreeKinds from '$lib/figures/prelude/reading-math/ThreeKinds.svelte';
 	import Cake from '$lib/figures/prelude/reading-math/Cake.svelte';
 	import HouseOfWindows from '$lib/figures/prelude/reading-math/HouseOfWindows.svelte';
+	import WalksDiffer from '$lib/figures/prelude/reading-math/WalksDiffer.svelte';
 	import Paper from '$lib/figures/prelude/reading-math/Paper.svelte';
-	import FormulaDecoder from '$lib/figures/prelude/reading-math/FormulaDecoder.svelte';
-	import QuantifierDuel from '$lib/figures/prelude/reading-math/QuantifierDuel.svelte';
-	import NegationMachine from '$lib/figures/prelude/reading-math/NegationMachine.svelte';
-	import PromiseCards from '$lib/figures/prelude/reading-math/PromiseCards.svelte';
-	import WasonCards from '$lib/figures/prelude/reading-math/WasonCards.svelte';
-	import SymbolAtlas from '$lib/figures/prelude/reading-math/SymbolAtlas.svelte';
-	import SamenessLadder from '$lib/figures/prelude/reading-math/SamenessLadder.svelte';
-	import PushPull from '$lib/figures/prelude/reading-math/PushPull.svelte';
-	import InductionSquares from '$lib/figures/prelude/reading-math/InductionSquares.svelte';
 	import GoldbachComet from '$lib/figures/prelude/reading-math/GoldbachComet.svelte';
 	import Conjecture from '$lib/components/prose/Conjecture.svelte';
-	import { href } from '$lib/util/paths';
-
+	
 	const reading = [
-		{
-			title: 'Book of Proof, Chapters 2 and 4–10',
-			author: 'Richard Hammack',
-			url: 'https://richardhammack.github.io/BookOfProof/',
-			note: 'Logic, quantifiers and every proof shape in this chapter (direct, contrapositive, contradiction, induction), explained slowly, with many exercises. The best free companion to this chapter.',
-			kind: 'book' as const,
-			free: true
-		},
-		{
-			title: 'How to Prove It: A Structured Approach',
-			author: 'Daniel J. Velleman',
-			url: 'https://www.cambridge.org/core/books/how-to-prove-it/6D2965D625C6836CD4A785A2C843B3DA',
-			note: 'Teaches you to find a proof by looking at the logical form of what you want to prove. If you enjoyed the quantifiers and the negation machine, this is where they lead.',
-			kind: 'book' as const
-		},
 		{
 			title: 'Reading Mathematics (Mathematical Communication)',
 			author: 'MAA Mathematical Communication project',
@@ -68,22 +37,7 @@
 			title: 'Earliest Uses of Various Mathematical Symbols',
 			author: 'Jeff Miller',
 			url: 'https://mathshistory.st-andrews.ac.uk/Miller/mathsym/',
-			note: 'Who used which sign first, and where, with pictures of many of the old pages. Look up any symbol of this book.',
-			kind: 'web' as const,
-			free: true
-		},
-		{
-			title: 'Proofs: A Long-Form Mathematics Textbook',
-			author: 'Jay Cummings',
-			url: 'https://longformmath.com/proofs-book/',
-			note: 'A friendly, chatty introduction that shows the “scratch work” behind each proof: how it was found, and not only how it is written down.',
-			kind: 'book' as const
-		},
-		{
-			title: 'There’s more to mathematics than rigour and proofs',
-			author: 'Terence Tao',
-			url: 'https://terrytao.wordpress.com/career-advice/theres-more-to-mathematics-than-rigour-and-proofs/',
-			note: 'The three stages of mathematical education (pre-rigorous, rigorous, post-rigorous), and why rigour should sharpen intuition and not replace it.',
+			note: 'Who used which symbol first, and where, with pictures of many of the old pages. Look up any symbol of this book.',
 			kind: 'web' as const,
 			free: true
 		},
@@ -103,7 +57,7 @@
 <p class="lead">
 	Would you like tea or coffee? If you say “yes” at home, nobody brings you anything. On a page of mathematics “yes” is a perfectly good answer. There, <em>or</em> means at least one of the two, and if you would
 	like both, that is fine as well. It is not because mathematicians are difficult, or at least it is not only that. When we talk, we guess what the other one means, and if we guess wrong, we ask. On a page there is nobody to ask. So
-	people have agreed on what every word and every sign means, down to the smallest ones.
+	people have agreed on what every word and every symbol means, down to the smallest ones.
 </p>
 
 <p>
@@ -116,23 +70,17 @@
 <p>
 	It is not longer than a phone number. Try to say it aloud. \(H\), and something small, of \(X\), equals, and there most people are stuck. After that comes something that begins like the word <em>kernel</em>, and a six that has fallen over. Think of it
 	as a house at night. Behind every window there is a meaning, and nearly all of them are dark. People have been building on this house for more than four hundred years, and most of them never met. At the end of the chapter you will switch on the lights, one
-	after the other, and read the line from the first sign to the last.
+	after the other, and read the line from the first symbol to the last.
 </p>
 
 <p>
-	The bag is packed, and what is still missing weighs nothing. So far we have talked the way people talk. From the next chapter on we make new things, and words are all they are made of. Then it matters exactly what a small word like “or”, “if” or
-	“every” promises. (Nobody learns a phrasebook by heart. Read this one once, and come back whenever a sign or a sentence stops you.)
+	The bag is packed, and what is still missing weighs nothing. From Part I on we make new things, and words are all they are made of. So three short chapters are about the words. This one is about reading: why it is slow, and what one does in all that time. <Ref to="prelude/logic" /> asks what the
+	sentences on a page are for, and what small words like “or”, “if” and “every” promise. <Ref to="prelude/proofs" /> shows how one can be sure of infinitely many cases at once.
 </p>
 
 <Ahead>
 	<p>
-		Every chapter is written in this language, and three phrases will be used again and again. The
-		<strong>contrapositive</strong> is how all of algebraic topology tells shapes apart: “if two shapes were the same, their numbers
-		would match; the numbers do not match; so the shapes are different” (<Ref to="homology/invariance" />). The
-		<strong>well-defined</strong> check is the safety test we run whenever we declare different things to be the same (<Ref
-			to="foundations/equivalence"
-		/>). And the reflex <strong>subscripts push forward, superscripts pull back</strong> is the difference between homology
-		(Part III) and cohomology (Part IV).
+		What we practise here on a cake comes back on every later page. Say it aloud, make it small, ask for the reason, take the “if” away: this is how we shall read the boundary of a triangle in <Ref to="homology/chains" />, and the line above in <Ref to="homology/homology-groups" />.
 	</p>
 </Ahead>
 
@@ -146,7 +94,7 @@
 <Figure title="One sentence, eight hundred years" hint="Step from page to page · then put the words back" num="0.7.1">
 	<ShrinkingSentence />
 	{#snippet caption()}
-		At every station you see the page on which a sign was born, and what is left of the sentence. The pages are real; only the lines of Descartes are set anew. Then comes the way back. The last picture is al-Khwarizmi’s own drawing, the one that you
+		At every station you see the page on which a symbol was born, and what is left of the sentence. The pages are real; only the lines of Descartes are set anew. Then comes the way back. The last picture is al-Khwarizmi’s own drawing, the one that you
 		laid out with tiles in <Ref to="prelude/toolkit" hash="completing-the-square">Figure 0.2.7</Ref>.
 	{/snippet}
 </Figure>
@@ -156,22 +104,29 @@
 	sign. So you do the opposite of what they did: you put the words back, one after the other, and you say them aloud. “Something times itself, plus ten times the same thing, makes thirty-nine.” As soon as you say it like that, it is a riddle, and you can solve it on a walk.
 </p>
 
+<p id="letters-for-numbers">
+	The youngest guests in it are the letters. Writing letters for numbers as a matter of course began with François Viète in 1591, and it was René Descartes who gave the letters the jobs that they still have <Cite k="cajori1928,miller-earliest" />. The first ones, \(a, b, c\), stand for what is given, and the last ones, \(x, y, z\), for what is
+	wanted. So even in \(ax^2+bx=c\) you know at once whom to look for.
+</p>
+
 <History title="No two things can be more equal" people="recorde">
 	<p>
 		Robert Recorde was a doctor from Wales, and in 1557 he had had enough of writing “is equal to”. “To avoid the tedious repetition of these words”, says the page in the figure (in his spelling: “to auoide the tediouse repetition of these woordes”), he sets a pair of
-		parallel lines of one length, “because no two things can be more equal” <Cite k="recorde1557" />. It is such a good idea that for the next sixty years nobody else printed it <Cite k="cajori1928" />. Others wrote two upright lines, or the letters <em>ae</em>, for
+		parallel lines of one length, “because no two things can be more equal” <Cite k="recorde1557" />. His were much longer than ours, as you can see in the figure; the twins have shrunk with the sentence. It is such a good idea that for the next sixty years nobody else printed it <Cite k="cajori1928" />. Others wrote two upright lines, or the letters <em>ae</em>, for
 		<em>aequalis</em>, and that went on into the eighteenth century <Cite k="oconnor-robertson-recorde" />. No portrait of him is known; this one is imagined.
 	</p>
 </History>
 
-<p>Not everybody was happy about the signs.</p>
+<p>Not everybody was happy about the symbols.</p>
 
 <History title="The scab and the hen" people="hobbes,wallis">
 	<p>
-		In 1656 the philosopher Thomas Hobbes went through the books of John Wallis, professor of geometry at Oxford, who had filled them with the new signs. The one on conic sections was “so covered over with the scab of symbols”, Hobbes wrote, “that I had not the patience to examine
+		In 1656 the philosopher Thomas Hobbes went through the books of John Wallis, professor of geometry at Oxford, who had filled them with the new symbols. The one on conic sections was “so covered over with the scab of symbols”, Hobbes wrote, “that I had not the patience to examine
 		whether it be well or ill demonstrated”. And when he was through with all of them, he had found in them no knowledge of anything, “but only of certain characters, as if a hen had been scraping there” <Cite k="hobbes1656" />.
 	</p>
-	<HenOnPage>Half a page from Wallis’s <em>Arithmetica Infinitorum</em>, 1656. The page is real, the hen is ours.</HenOnPage>
+	<Paper src="wallis" size={[1100, 665]} alt="Half a page by John Wallis, full of plus and equals signs">
+		{#snippet caption()}Half a page from Wallis’s <em>Arithmetica Infinitorum</em>, 1656.{/snippet}
+	</Paper>
 </History>
 
 <p>
@@ -182,8 +137,8 @@
 <h2 id="left-out">What is left out on purpose</h2>
 
 <p>
-	That is one reason for the hour. A single line can hold as much as half a page of ordinary writing, and nothing is said twice. In a novel the rain, the coat and the bad mood all come back. Here nothing comes back. If you have missed a line, you have
-	missed it.
+	That is one reason for the hour. A single line can hold as much as half a page of ordinary writing, and usually it is said only once. In a novel the rain, the coat and the bad mood all come back. Here usually nothing comes back. If you have missed a line, you have missed it. (A good textbook is kinder. There, important things are often explained
+	again, and this one does it too.)
 </p>
 
 <p>
@@ -249,76 +204,12 @@
 </Figure>
 
 <p>
-	In a book each of them has a word at the top that tells you which one it is, and in this book also a colour of its own. The other words that you will find there are relatives of these three.
-</p>
-
-<ul>
-	<li>
-		A <strong>proposition</strong> is a theorem of medium importance. A <strong>lemma</strong> is a stepping stone, proved mainly because it helps to prove something else, so look ahead to where it is used. A <strong>corollary</strong> is a quick consequence of a theorem just
-		proved. The words describe how important a result is, not what kind it is: all of them are true statements with proofs.
-	</li>
-	<li>
-		An <strong>example</strong> is a thing that satisfies a definition, and a <strong>non-example</strong> is one that does not. A <strong>remark</strong> is a comment, and on a first reading you may skip it.
-	</li>
-	<li>
-		A <strong>conjecture</strong> is something else altogether: a promise for which nobody has found the reason yet. Conjectures get <a href="#conjectures">a section of their own</a> below, and those of the whole book are together on the page of
-		<a href={href('/problems/')}>open problems</a>.
-	</li>
-</ul>
-
-<p>
-	And at the end of a proof there is a small square, ∎. It means that you can breathe again. (Paul Halmos brought it into mathematics. It came from popular magazines <Cite k="miller-earliest" />.)
-</p>
-
-<h3>Definitions are membership tests</h3>
-
-<p>
-	A mathematical definition is a <em>test</em>. Each clause is a box to tick, and an object qualifies when every box is ticked, and
-	only then. Here is a definition you have known since childhood, written the way a mathematician would write it. (An
-	<em>integer</em> is a whole number, which may be positive, negative or zero.)
-</p>
-
-<Definition title="Even number" id="def-even">
-	<p>
-		An integer \(n\) is <dfn>even</dfn> if \(n = 2k\) for some integer \(k\), and <dfn>odd</dfn> if \(n = 2k+1\) for some integer \(k\).
-	</p>
-</Definition>
-
-<p>
-	Run some objects through the test. Is \(6\) even? Yes: \(6 = 2\cdot 3\), and \(3\) is an integer. Is \(-4\) even? Yes,
-	\(-4 = 2\cdot(-2)\). And \(0\)? In 1972 Betty Lichtenberg reported what happened when future teachers were asked whether zero is an even number. About two out of three said no <Cite k="lichtenberg1972" />. Now you could discuss that for a whole evening. Or you read the definition:
-	\(0 = 2\cdot0\), and \(0\) is an integer. So zero is even, and everybody can go home. A definition cannot be right or wrong, and you do not have to believe it. But it can end an argument.
+	In a book each of them has a word at the top that tells you which one it is, and in this book also a colour of its own. At the end of a proof there is a small square, ∎. It means that you can breathe again. (Paul Halmos brought it into mathematics. It came from popular magazines <Cite k="miller-earliest" />.)
 </p>
 
 <p>
-	With \(7\) the test gets interesting. The equation \(7 = 2k\) does have a solution, \(k = 3.5\), but \(3.5\) is not an
-	integer, so \(7\) fails. It fails on a single clause, “for some <em>integer</em>”, and that shows you what the clause is for:
-	without it, every number would be even. <em>Non-examples</em> that almost qualify are the quickest way to see what each part
-	of a definition is doing.
-</p>
-
-<p>
-	There is one convention you must know. Read literally, “\(n\) is even <em>if</em> \(n = 2k\)” only says that numbers of the
-	form \(2k\) are even; it does not seem to say that <em>every</em> even number has this form. But a definition is always meant both
-	ways. It gives a name to these things and to nothing else, so inside a definition the little word “if” really means “if, and only
-	if”. Everywhere else in mathematics, as you will soon see, the two are worlds apart.
-</p>
-
-<h3>Theorems have hypotheses and a conclusion</h3>
-
-<p>
-	Most theorems have the shape “<em>if</em> [hypotheses], <em>then</em> [conclusion]”. The hypotheses are what is needed; the conclusion is what you get. You can take a theorem apart this way even when you do not understand its words. Here is one
-	from topology. (\(f\colon X\to Y\) is read “\(f\) from \(X\) to \(Y\)”, and \(f(X)\) is read “\(f\) of \(X\)”.)
-</p>
-
-<Theorem>
-	<p>If \(f\colon X\to Y\) is continuous and \(X\) is compact, then \(f(X)\) is compact.</p>
-</Theorem>
-
-<p>
-	You do not yet know what “continuous” or “compact” mean (that is <Ref to="topology/spaces" />), yet you can already say: there
-	are two hypotheses, “\(f\) is continuous” and “\(X\) is compact”, and one conclusion, “\(f(X)\) is compact”. Before you can use a
-	theorem, you must check <em>all</em> of its hypotheses. They are not small print. The whole promise hangs on them, as the next page will show.
+	Only one of the three asks you to believe anything. If somebody says “let us call this path a detour”, you cannot answer “that is not true”. They have only told you how they are going to use a word. That is why a definition needs no belief. It can be handy or clumsy, but not wrong. A theorem can be wrong, and that is why it needs a proof. These three have
+	relatives, the axiom, the lemma, the corollary and some more, and you will meet the whole family in <Ref to="prelude/logic" />.
 </p>
 
 <h2 id="one-page">One whole page, read together</h2>
@@ -356,10 +247,17 @@
 </Figure>
 
 <p>
-	Thirty-one, and you have not missed one. It never was a doubling. It only looked like one, five times in a row. <em>Always, so far</em> is not the same as <em>always</em>. The page knew it better than we did. Let us read what it really says. One, plus \(\binom n2\), read “\(n\) choose two”, <Ref
-		to="prelude/remainders"
-		hash="choose">the number of ways to pick two things out of \(n\)</Ref
-	>, plus \(\binom n4\). With six candles that is \(1+15+15 = 31\).
+	Thirty-one, and you have not missed one. It never was a doubling. It only looked like one, five times in a row. <em>Always, so far</em> is not the same as <em>always</em>. The page knew it better than we did. Let us read what it really says.
+</p>
+
+<p>
+	One, plus \(\binom n2\), plus \(\binom n4\). The tall brackets are not fractions. The first one is read “\(n\) choose two”, and it counts <Ref to="prelude/remainders" hash="choose">the ways to pick two things out of \(n\)</Ref>. Take six candles, and let them shake hands. Each of the six shakes hands with the five others, which makes \(6\cdot5 = 30\). But
+	then we have counted every handshake twice, once from each side. So \(\binom62 = 15\) pairs.
+</p>
+
+<p>
+	The second one, “\(n\) choose four”, counts the groups of four. For the first candle of the group you have six to choose from, then five, then four, then three: \(6\cdot5\cdot4\cdot3 = 360\) ways. But the same four candles can be picked in \(4\cdot3\cdot2\cdot1 = 24\) orders, and it is always the same group. So \(\binom64 = 360/24 = 15\). (That it is fifteen again is easy to see
+	from the other end: whoever picks four of six leaves out two.) And now the line says \(1+15+15 = 31\).
 </p>
 
 <p>
@@ -392,21 +290,25 @@
 
 <p>
 	Paul Halmos, whose advice stands at the top of this chapter, asks the same in the language of the trade: “Is the hypothesis necessary? Is the converse true? What happens in the classical special case? What about the degenerate cases? Where does the proof use the hypothesis?” (A <em>degenerate</em>
-	case is an extreme one: a triangle squashed flat, the number \(0\), a cake with a single candle. What a converse is we shall see in a moment.) One short page, and we have needed a cake and quite some time. That is where the hour goes.
+	case is an extreme one: a triangle squashed flat, the number \(0\), a cake with a single candle. What a converse is we shall see in the next chapter.) One short page, and we have needed a cake and quite some time. That is where the hour goes.
 </p>
 
 <h2 id="conjectures">A promise without a reason</h2>
 
 <p>
-	And sometimes the reason is missing. Take any even number from \(4\) on, and try to write it as a sum of two primes, numbers above \(1\) that only \(1\) and themselves divide. \(4 = 2+2\), \(6 = 3+3\), \(8 = 3+5\), and \(10\) even works in two ways, \(3+7\) and \(5+5\). For
-	\(100\) there are six. Is there always at least one? Choose a number of your own, count its ways by hand, and let the figure check you.
+	And sometimes the reason is missing. A prime is a whole number above \(1\) that only \(1\) and the number itself divide: \(2, 3, 5, 7, 11, 13\) and so on. They are <Ref to="prelude/remainders" hash="prime-numbers">what all the other numbers are multiplied together from</Ref>, as \(12 = 2\cdot2\cdot3\).
+</p>
+
+<p>
+	But here we do not multiply them, we add them. Take any even number from \(4\) on, and try to write it as a sum of two primes. \(4 = 2+2\), \(6 = 3+3\), \(8 = 3+5\), and \(10\) even works in two ways, \(3+7\) and \(5+5\). For
+	\(100\) there are six. So here is the guess, as a whole sentence: <strong>every even number greater than \(2\) is the sum of two primes.</strong> Choose a number of your own, count its ways by hand, and let the figure check you.
 </p>
 
 <Figure num="0.7.5" title="Goldbach’s comet" hint="Hover or tap the cloud · type your own even number · change the range">
 	<GoldbachComet />
 	{#snippet caption()}
-		The even numbers run along the bottom. Above each of them there is a dot, and its height counts the ways to write that number as a sum of two primes \(p + q\) with \(p\le q\). The cloud looks like a comet, and it climbs and climbs. Once past its start it never comes near zero, which is why hardly anyone doubts
-		Goldbach’s conjecture; but no picture, however large, is a proof. The bands are real: an even number divisible by \(3\) has noticeably more ways than its neighbours, and one divisible by \(5\) somewhat more. (The figure opens on \(1742\), the year of Goldbach’s letter.)
+		Every dot is an even number: how far to the right, says how large it is, and how high, says in how many ways it is a sum of two primes \(p + q\) with \(p\le q\). A dot on the ground would be a number without any way, and it would finish the conjecture. The colours show why the cloud has bands. The gold dots are the numbers divisible by \(3\), and they have
+		clearly more ways than their neighbours; the violet ones are divisible by \(5\) but not by \(3\), and have somewhat more. The cloud climbs and climbs, and that is why hardly anyone doubts Goldbach’s conjecture; but no picture, however large, is a proof. (The figure opens on \(1742\), the year of his letter.)
 	{/snippet}
 </Figure>
 
@@ -443,7 +345,7 @@
 	</li>
 	<li>
 		<strong>Undecidable.</strong> Some questions cannot be settled at all by the usual axioms of mathematics, the ground rules from
-		which everything else is proved. The first famous example is about sizes of infinity, and it appears in <Ref
+		which everything else is proved (<Ref to="prelude/logic" hash="axioms" />). The first famous example is about sizes of infinity, and it appears in <Ref
 			to="foundations/sets-and-functions"
 		/>.
 	</li>
@@ -468,612 +370,6 @@
 	<em>why</em> it is true. The conjecture boxes in this book tell you, for each problem, how far that has got.
 </p>
 
-<h2 id="logic">The logic of mathematical sentences</h2>
-
-<p>
-	The long words on a page are not the dangerous ones. If you do not know what a kernel is, you notice it, and you look it up. The dangerous ones are so short that you read right over them. We have had one of them already, <em>or</em>. The next one is <em>if</em>, and after it comes <em>every</em>. In everyday language these small words wobble a little, and nobody minds. A
-	proof cannot afford that, so mathematics gives each of them one fixed meaning.
-</p>
-
-<p>
-	Sentences need something to be about, so let us first borrow a few words from the next chapter. A <em>set</em> is a collection of
-	things, and the things in it are its <em>elements</em>. A set may also have nothing in it, like an empty box; then it is the
-	<em>empty set</em>. Two sets will turn up all the time: \(\Z\), the integers \(\dots,-2,-1,0,1,2,\dots\), and \(\R\), the real
-	numbers, which are all the points of the number line, whole numbers, fractions, \(\sqrt2\), \(\pi\) and all. (\(\R\) is for “real”; \(\Z\) is for <em>Zahlen</em>, the German word for numbers.) The sign \(\in\) is
-	read “in”: \(3\in\Z\) says that \(3\) is an element of \(\Z\).
-</p>
-
-<p>
-	Now the sentences. A <dfn>statement</dfn> is a sentence that is either true or false, with no middle way. “\(7\) is a prime number”
-	is a true statement; “\(2+2=5\)” is a false one. We need not know which of the two it is: Goldbach’s conjecture is a statement too.
-	But “\(x>3\)” is not yet a statement, because its truth depends on \(x\). It becomes one as soon as we know what \(x\) is, or as soon
-	as we put “for every \(x\)” or “for some \(x\)” in front of it, which is the subject of the next section. Statements are combined
-	with a handful of small words, and those are what we pin down now.
-</p>
-
-<h3>And, or, not</h3>
-
-<ul>
-	<li>
-		“\(P\) <strong>and</strong> \(Q\)”, written \(P\wedge Q\), is true when both \(P\) and \(Q\) are true. (The symbol \(\wedge\) looks like an A, for “and”. The \(P\) is for “proposition”, another word for a statement, and \(Q\) is simply the next letter.)
-	</li>
-	<li>
-		“\(P\) <strong>or</strong> \(Q\)”, written \(P\vee Q\), is true when at least one of them is true, and also when both are. This
-		is the <em>inclusive</em> or, the one that lets you have both the tea and the coffee.
-	</li>
-	<li>“<strong>not</strong> \(P\)”, written \(\neg P\), is true when \(P\) is false, and false when \(P\) is true.</li>
-</ul>
-
-<p>
-	Now put “not” in front of the other two. If someone tells you “it is not true that I speak French and German”, what do you know about
-	them? They may speak neither, or just one of the two; all you know is that at least one is missing. If they say “it is not true that I
-	speak French or German”, both are missing. These are De Morgan’s laws: “not (\(P\) and \(Q\))” means “not \(P\), or not \(Q\)”, and
-	“not (\(P\) or \(Q\))” means “not \(P\), and not \(Q\)”.
-</p>
-
-<h3>If … then: an implication is a promise</h3>
-
-<p>
-	The little word that does the most work in mathematics is “if”. The statement “if \(P\) then \(Q\)”, written \(P\Rightarrow Q\) and
-	read “\(P\) implies \(Q\)”, is best understood as a <em>promise</em>: whenever \(P\) happens, \(Q\) will happen too. A promise is
-	broken in exactly one situation, when \(P\) happens and \(Q\) does not. In every other situation the promise is kept.
-</p>
-
-<Figure title="Promises kept and broken" hint="Judge each situation · then compare the columns" num="0.7.6">
-	<PromiseCards />
-	{#snippet caption()}
-		The promise \(P\Rightarrow Q\) in four situations. Only the second card breaks it. The last two, with no rain at all, keep it
-		automatically: the promise said nothing about dry days. Add the columns for the converse \(Q\Rightarrow P\) and the
-		contrapositive \(\neg Q\Rightarrow\neg P\), which we meet in a moment: the contrapositive agrees with the promise in every row, the
-		converse does not.
-	{/snippet}
-</Figure>
-
-<p>
-	The last two cards are the ones people find strange. If it does not rain, the promise “if it rains, I bring an umbrella” cannot
-	have been broken, whatever I did. In logic, “not broken” counts as true. A statement \(P\Rightarrow Q\) whose hypothesis \(P\) is
-	false is called <dfn>vacuously true</dfn>. So “if \(2+2 = 5\), then the Moon is made of cheese” is a true statement: a
-	silly one, but true.
-</p>
-
-<p>
-	Why does mathematics want such a convention? Imagine an empty box, and suppose I tell you: “every apple in this box is purple.”
-	To catch me lying you would have to take out an apple that is not purple, and you cannot, because there is no apple. So the claim
-	stands. In the language of sets it reads “every element of the empty set is purple”, that is: for every \(x\), <em>if</em> \(x\) is in
-	the empty set, <em>then</em> \(x\) is purple. The “if” never happens, so the promise is never broken, and the statement is vacuously
-	true. The same goes for any other property you put in place of “purple”. This will matter: sooner or later we meet the empty set and
-	the empty shape, and they pass every test of this kind.
-</p>
-
-<p>There are many ways to say \(P\Rightarrow Q\) in words, and you will meet all of them:</p>
-
-<ul>
-	<li>if \(P\), then \(Q\); \(\quad Q\) if \(P\); \(\quad Q\) whenever \(P\);</li>
-	<li>\(P\) implies \(Q\); \(\quad P\) only if \(Q\);</li>
-	<li>\(P\) is <em>sufficient</em> for \(Q\); \(\quad Q\) is <em>necessary</em> for \(P\).</li>
-</ul>
-
-<p>
-	“\(P\) only if \(Q\)” trips everyone up at first: it means that \(P\) cannot happen without \(Q\), which is the same promise as
-	\(P\Rightarrow Q\). “You may board only if you have a ticket” rules out boarding without a ticket; it does not promise that a
-	ticket gets you on board.
-</p>
-
-<h3>Converse and contrapositive</h3>
-
-<p>
-	When it rains, the street gets wet. Now look out of the window. The street is wet. So did it rain?
-</p>
-
-<p>
-	The neighbour is washing the car. The first sentence made a promise about rainy days, and none about wet streets. Turn it round, and it is another sentence. Every implication \(P\Rightarrow Q\) has two famous relatives:
-</p>
-
-<ul>
-	<li>its <dfn>converse</dfn>, \(Q\Rightarrow P\), which swaps the two sides;</li>
-	<li>its <dfn>contrapositive</dfn>, \(\neg Q\Rightarrow\neg P\), which swaps them <em>and</em> negates both.</li>
-</ul>
-
-<Example title="One true statement, two relatives">
-	<p>
-		<strong>Statement:</strong> if \(n\) is divisible by \(4\), then \(n\) is even. True: \(n = 4k = 2(2k)\).
-	</p>
-	<p>
-		<strong>Converse:</strong> if \(n\) is even, then \(n\) is divisible by \(4\). False: \(6\) is even but not divisible by \(4\).
-	</p>
-	<p>
-		<strong>Contrapositive:</strong> if \(n\) is not even (odd), then \(n\) is not divisible by \(4\). True, and it has to be,
-		because it says the same thing as the statement.
-	</p>
-</Example>
-
-<Question title="Check yourself: which says the same thing?">
-	<p>
-		Take the statement “every square is a rectangle”, that is, “if a shape is a square, then it is a rectangle”. Which of these
-		says the same thing? (a) Every rectangle is a square. (b) Anything that is not a rectangle is not a square. (c) Anything that is
-		not a square is not a rectangle.
-	</p>
-	<p>
-		<em>Answer:</em> only (b), the contrapositive. Statement (a) is the converse, and (c) is the contrapositive of the converse. Both
-		are false: think of a long thin rectangle.
-	</p>
-</Question>
-
-<p>
-	An implication and its contrapositive are always both true or both false: “every \(P\) is a \(Q\)” and “anything that is not a
-	\(Q\) is not a \(P\)” are the same promise, seen from opposite ends. If the street is dry, it has not rained. The converse is a different promise altogether, and it can
-	fail even when the original holds. Confusing the two is one of the commonest errors in reasoning, in and out of mathematics.
-</p>
-
-<p>Can you do better than somebody who looks out of the window? Try the next puzzle before you read its explanation. Most people get it wrong the first time.</p>
-
-<Figure title="Which cards must you turn over?" hint="Tap the cards you would turn · then check" num="0.7.7">
-	<WasonCards />
-	{#snippet caption()}
-		A version of the psychologist Peter Wason’s selection task (1966). The rule is a promise \(P\Rightarrow Q\) with \(P\) =
-		“even” and \(Q\) = “gold”. Only two cards can break it: the even card (check \(P\Rightarrow Q\)) and the violet card (check the
-		contrapositive, “not gold ⇒ not even”). Turning the gold card tests the converse, which nobody promised.
-	{/snippet}
-</Figure>
-
-<KeyIdea>
-	<p>
-		<strong>The contrapositive is how <Term t="invariant">invariants</Term> work.</strong> Much of this book proves theorems of the shape “if two spaces are the
-		same shape, then a certain number comes out the same for both”. One such number you know already, <Ref
-			to="prelude/shape-of-a-question"
-			hash="eulers-clue">Euler’s count</Ref
-		> \(V-E+F\). The contrapositive is the useful part: “if the number comes out differently, then the two spaces are not the same
-		shape”. For the sphere it is \(2\) and for the torus \(0\), so no stretching will ever turn a sphere into a torus. But beware the converse, “same
-		number ⇒ same shape”, which is false: a single point and a solid disk both give \(1\), yet a point is not a disk.
-	</p>
-</KeyIdea>
-
-<h3>If and only if</h3>
-
-<p>
-	When a promise holds in both directions, \(P\Rightarrow Q\) and \(Q\Rightarrow P\), we write \(P\iff Q\) and say “\(P\) if and
-	only if \(Q\)”, often shortened to “\(P\) iff \(Q\)”. It means that \(P\) and \(Q\) are true in exactly the same situations: they are
-	<em>equivalent</em>, and each is both necessary and sufficient for the other. To prove an “iff”, you prove two implications, one
-	in each direction; proofs often label them (\(\Rightarrow\)) and (\(\Leftarrow\)).
-</p>
-
-<h2 id="quantifiers">Quantifiers: for all, there exists</h2>
-
-<p>
-	We saw that a sentence like “\(x^2\ge0\)” becomes a statement once we say <em>which</em> \(x\) we mean. Two symbols do almost all of
-	this work.
-</p>
-
-<ul>
-	<li>
-		\(\forall\), read “<strong>for all</strong>” or “for every” (an upside-down A, for <em>all</em>). “\(\forall x\in\R,\ x^2\ge 0\)”
-		is read “for every \(x\) in \(\R\), \(x\) squared is at least zero”: no real number has a negative square. True, because <Ref to="prelude/remainders" hash="squares-are-not-negative">minus times minus is plus</Ref>.
-	</li>
-	<li>
-		\(\exists\), read “<strong>there exists</strong>” or “for some” (a backwards E, for <em>exists</em>). “\(\exists x\in\Z,\ x^2 =
-		4\)” is read “there exists an \(x\) in \(\Z\) with \(x\) squared equal to four”. True: \(x=2\) works, and so does \(-2\). “There
-		exists” means <em>at least one</em>.
-	</li>
-	<li>
-		\(\exists!\), read “there exists exactly one”. “\(\exists! x\in\R,\ x^3 = 8\)” is true (only \(x=2\)), but “\(\exists!
-		x\in\R,\ x^2=4\)” is false: there are two.
-	</li>
-</ul>
-
-<p>
-	The phrase “\(\in\R\)” names the <em>domain</em>, the collection from which the variable takes its values, and it matters:
-	“\(\exists x,\ x^2 = 2\)” is true over the real numbers (\(x=\sqrt2\)) but false over the fractions, as we prove below.
-</p>
-
-<h3>Proving and disproving</h3>
-
-<p>Each quantifier tells you what a proof, or a disproof, has to do:</p>
-
-<ul>
-	<li>
-		To <strong>prove</strong> “for all \(x\), …”: take an <em>arbitrary</em> \(x\) (“let \(x\) be any real number”) and argue for it
-		without using anything special about it. Checking examples, however many, is not a proof.
-	</li>
-	<li>To <strong>disprove</strong> “for all \(x\), …”: find a single <dfn>counterexample</dfn>, one \(x\) for which it fails.</li>
-	<li>To <strong>prove</strong> “there exists \(x\), …”: exhibit one \(x\) that works.</li>
-	<li>To <strong>disprove</strong> “there exists \(x\), …”: show that every \(x\) fails. That is a “for all” statement again.</li>
-</ul>
-
-<Question title="Check yourself: quantifiers over nothing">
-	<p>
-		Is “for every \(x\) in the empty set, \(x\neq x\)” true? And what about “there exists \(x\) in the empty set with \(x=x\)”?
-	</p>
-	<p>
-		<em>Answer:</em> the first is true, absurd as it looks. It is the promise “if \(x\) is in the empty set, then \(x\neq x\)”, and
-		nothing is ever in the empty set, so the promise is never broken: true, vacuously. The second is false, because there is nothing to
-		exhibit. Over the empty set every “for all” statement is true and every “there exists” statement is false.
-	</p>
-</Question>
-
-<h3>Order matters</h3>
-
-<p>
-	When a sentence has several quantifiers, changing their order can change its meaning completely. Compare: “everyone has a mother” and
-	“there is someone who is everyone’s mother”. In symbols, with \(x\) and \(y\) ranging over people:
-</p>
-\[ \forall x\ \exists y:\ y \text{ is the mother of } x \qquad\text{versus}\qquad \exists y\ \forall x:\ y\text{ is the mother of } x. \]
-<p>
-	Read them aloud: “for every \(x\) there is a \(y\) such that \(y\) is the mother of \(x\)”, and “there is a \(y\) such that, for
-	every \(x\), \(y\) is the mother of \(x\)”. The first is true; the second is absurd. The difference is <em>who chooses first</em>. In
-	the first, \(y\) is chosen after \(x\), so it may depend on \(x\): each person has their own mother. In the second, one \(y\) must be
-	chosen before seeing any \(x\), and it must work for all of them.
-</p>
-
-<p>
-	The best way to feel the difference is to play it as a game. You play \(\exists\): your job is to find the values that make the
-	statement true. A Sceptic plays \(\forall\): their job is to choose values that make it false. The quantifiers, read left to right, say
-	who moves when. The statement is true exactly when you have a strategy that always wins.
-</p>
-
-<Figure title="The quantifier duel" hint="Play several rounds · then swap the order of the quantifiers" num="0.7.8">
-	<QuantifierDuel />
-	{#snippet caption()}
-		The claim in play is \(x+y=0\), for integers. With \(\forall x\ \exists y\), the Sceptic chooses \(x\) first and you reply, and
-		you can always win, with \(y=-x\). With \(\exists y\ \forall x\), you must commit to \(y\) first, and the Sceptic always finds an
-		\(x\) that defeats it. Same symbols, different order, opposite truth values. (Try the property \(y>x\) too: there is no largest
-		integer.)
-	{/snippet}
-</Figure>
-
-<Remark title="Why this matters later">
-	<p>
-		Some famous definitions in mathematics are long chains of alternating quantifiers. The definition of
-		continuity, “\(\forall\varepsilon>0\ \exists\delta>0\ \forall x\ \dots\)”, has frightened generations of students, and it is only a
-		three-move game between you and a Sceptic. Once you see quantifiers as moves in a game, such definitions lose their teeth.
-	</p>
-</Remark>
-
-<h3 id="negation">Negating a statement, mechanically</h3>
-
-<p>
-	To disprove a statement, you prove its negation. So you need to be able to write the negation of a complicated statement, and do
-	it reliably. The good news is that it takes no cleverness at all: write “not” in front, then push it inward one step at a time
-	using a handful of rules. Each time “not” passes a quantifier, the quantifier flips. Write \(P(x)\) for any statement about \(x\), such as “\(x\) passed the exam”:
-</p>
-\[ \neg\,\forall x\,P(x)\ \equiv\ \exists x\,\neg P(x), \qquad \neg\,\exists x\,P(x)\ \equiv\ \forall x\,\neg P(x). \]
-<p>
-	(The symbol \(\equiv\) here means “says the same thing as”. Between numbers the same sign does another job, as in \(8\equiv1\pmod 7\)
-	in <Ref to="prelude/remainders" hash="congruence" />.) “Not everyone passed” means “someone did not pass”. “There is no one who passed” means “everyone failed”. When “not”
-	passes “and”, “or” or “if … then”, it uses De Morgan’s laws and the rule of the broken promise,
-	\(\neg(P\Rightarrow Q)\equiv P\wedge\neg Q\).
-</p>
-
-<Figure title="The negation machine" hint="Step through · choose another statement" num="0.7.9">
-	<NegationMachine />
-	{#snippet caption()}
-		The \(\hole{\neg}\) moves inward one step at a time; each step uses one rule (lit up below), and what just changed is shown in
-		gold. In the “boss level”, watch what happens to the condition \(\varepsilon>0\): negating “\(\forall\varepsilon>0\)” gives
-		“\(\exists\varepsilon>0\)”, so the quantifier flips and the condition stays as it was.
-	{/snippet}
-</Figure>
-
-<Warning title="Three classic mistakes">
-	<ul>
-		<li>
-			The negation of “every loop can be shrunk” is “<em>some</em> loop cannot be shrunk”. It is not “no loop can be shrunk”, which
-			claims much more.
-		</li>
-		<li>
-			The negation of “if \(P\) then \(Q\)” is “\(P\) and not \(Q\)”: the promise was made and broken. It is not “if \(P\) then not
-			\(Q\)”.
-		</li>
-		<li>
-			The negation of “\(x\) and \(y\) are both positive” is “at least one of them is not positive”. It is not “both are negative”.
-		</li>
-	</ul>
-</Warning>
-
-<h2 id="proofs">The shapes of proofs</h2>
-
-<p>
-	A proof is an argument that would convince a careful, sceptical reader, in which every step follows from definitions, from results
-	already proved, or from logic. Henri Poincaré put the division of labour in a single line: “it is by logic one demonstrates, by
-	intuition one invents” <Cite k="poincare1908" loc="Book II, ch. 2" />. Finding a proof is an act of imagination; writing it down is an
-	act of logic. Most proofs you will meet in this book have one of six shapes, and recognising the shape is half of understanding the
-	proof.
-</p>
-
-<h3>Direct proof</h3>
-
-<p>To prove \(P\Rightarrow Q\): assume \(P\), and reason forward until you reach \(Q\).</p>
-
-<Proposition id="prop-even-square">
-	{#snippet head()}If \(n\) is even, then \(n^2\) is even{/snippet}
-	<p>For every integer \(n\): if \(n\) is even, then \(n^2\) is even.</p>
-</Proposition>
-
-<Proof>
-	<p>
-		Assume \(n\) is even. By definition, \(n = 2k\) for some integer \(k\). Then \(n^2 = 2k\cdot2k = 4k^2 = 2\,(2k^2)\), and \(2k^2\) is an integer, so \(n^2\) is even.
-	</p>
-</Proof>
-
-<p>
-	Look at the first move: we replaced the word “even” by its definition. Unpacking definitions is the first step of
-	almost every proof, and when you are stuck it is the first thing to try.
-</p>
-
-<h3>Proof by contrapositive</h3>
-
-<p>
-	To prove \(P\Rightarrow Q\), it is enough to prove the contrapositive \(\neg Q\Rightarrow\neg P\), since the two say the same
-	thing. This is useful when “not \(Q\)” gives you something concrete to work with.
-</p>
-
-<Proposition id="prop-square-even">
-	{#snippet head()}If \(n^2\) is even, then \(n\) is even{/snippet}
-	<p>For every integer \(n\): if \(n^2\) is even, then \(n\) is even.</p>
-</Proposition>
-
-<Proof>
-	<p>
-		We prove the contrapositive: if \(n\) is odd, then \(n^2\) is odd. Assume \(n\) is odd, so \(n = 2k+1\) for some integer \(k\).
-		Then \(n^2 = (2k+1)^2 = 4k^2+4k+1 = 2(2k^2+2k)+1\), which is odd. (The middle step is the <Ref to="prelude/toolkit" hash="squares-of-sums">square of a sum</Ref>, with \(a = 2k\) and \(b = 1\).)
-	</p>
-</Proof>
-
-<p>
-	Try to prove this directly and you will feel the difference: knowing that \(n^2\) is even tells you little about \(n\) itself. The
-	contrapositive starts from the other end, with “\(n\) is odd”, and that hands you \(n = 2k+1\), something you can calculate with.
-</p>
-
-<h3>Proof by contradiction</h3>
-
-<p>
-	To prove a statement, assume it is <em>false</em> and derive something impossible. Since logic never leads from truths to
-	impossibilities, the assumption must have been wrong.
-</p>
-
-<p>
-	Here is a famous example. Draw a square with sides of length \(1\). By <Ref to="prelude/distance" hash="pythagoras">Pythagoras’s theorem</Ref> the square of its diagonal is
-	\(1^2+1^2=2\), so the diagonal has length \(\sqrt2\). Is that a fraction? Some fractions come wonderfully close:
-	\(\left(\frac{99}{70}\right)^2 = \frac{9801}{4900}\), and with one less on top it would have been exactly \(2\). Perhaps a larger
-	top and bottom would do it? You could search all your life. The next theorem saves you the trouble.
-</p>
-
-<Theorem title="√2 is irrational" id="thm-sqrt2">
-	<p>There is no fraction \(\frac ab\) of integers with \(\left(\frac ab\right)^2 = 2\).</p>
-</Theorem>
-
-<Proof>
-	<p>
-		Suppose, for a contradiction, that \(\sqrt2 = \frac ab\) for integers \(a, b\) with \(b\neq0\). Cancelling common factors, we may
-		assume the fraction is in lowest terms; in particular, \(a\) and \(b\) are not both even. Squaring gives \(\frac{a^2}{b^2} = 2\), and multiplying both sides by \(b^2\) gives \(a^2 = 2b^2\). So \(a^2\) is even. By the proposition we have just proved, \(a\) is even: \(a = 2c\). Then \(a^2 = 4c^2\), so \(4c^2 = 2b^2\). Halve both sides: \(b^2 = 2c^2\) is even, and by the
-		same proposition \(b\) is even. Now both \(a\) and \(b\) are even, and we had agreed that they are not. So no such fraction exists.
-	</p>
-</Proof>
-
-<History title="Odd, even and the diagonal" people="pythagoras,aristotle">
-	<p>
-		Pythagoras left us no writings and no likeness; the drawing follows a later, imagined one. The society he led at Croton, in
-		southern Italy, was half religious and half scientific, kept a code of secrecy, and held that all things are numbers, by which it
-		meant whole numbers and their ratios. The proof above breaks that creed, since the diagonal of a square is no such ratio of its side.
-		The discovery is credited to the Pythagoreans, though probably not to Pythagoras himself. Aristotle, who came to Plato’s Academy
-		at seventeen and stayed twenty years, called logic “analytics”, and in his <em>Prior Analytics</em> this argument
-		is already the example of a proof “through the impossible”: if the side and the diagonal of a square could both be measured in
-		whole numbers of some common unit, he says, odd numbers would equal even ones <Cite k="aristotle-prior-analytics" loc="I.23, 41a" />.
-	</p>
-</History>
-
-<p>
-	So the argument is more than two thousand years old, and nobody has needed to repair it. Look back at the last lines of the proof and you
-	will find Aristotle’s quarrel between odd and even still going on there.
-</p>
-
-<h3>Double inclusion</h3>
-
-<p>
-	To show that two sets are the same, show that everything in the first belongs to the second, and everything in
-	the second belongs to the first. For instance: <em>the numbers that are sums of two consecutive integers are exactly the odd
-	numbers.</em> First direction: \(m + (m+1) = 2m+1\) is odd. Second direction: an odd number \(2k+1\) equals \(k + (k+1)\). Both
-	inclusions hold, so the two sets coincide. In <Ref to="foundations/sets-and-functions" /> this becomes the standard way
-	to prove two sets equal.
-</p>
-
-<h3>Induction</h3>
-
-<p>
-	How do you prove infinitely many statements at once, one for each positive whole number \(n = 1, 2, 3,\dots\)? Think of an infinite
-	row of dominoes. If the first one falls, and if each falling domino knocks over the next, then all of them fall. So it is enough to
-	prove two things: the <em>base case</em>, that the statement holds for \(n = 1\); and the <em>inductive step</em>, that whenever it
-	holds for some \(n\), it also holds for \(n+1\).
-</p>
-
-<p>
-	Almost everyone objects at first: “but in the inductive step you <em>assume</em> the statement for \(n\), and that is what we want to
-	prove!” Look again at the dominoes. The inductive step does not claim that domino \(n\) falls. It only claims that <em>if</em> it
-	falls, it takes the next one with it. It is the base case that gives the first push.
-</p>
-
-<Figure title="Odd numbers make squares" hint="Change n with − and +" num="0.7.10">
-	<InductionSquares />
-	{#snippet caption()}
-		Each odd number is an L-shaped layer; the number written in its corner counts its squares. The \(n\)-th layer has \(2n-1\) of
-		them and turns an \((n-1)\times(n-1)\) square into an \(n\times n\) square. That picture <em>is</em> the inductive step of the
-		proof below.
-	{/snippet}
-</Figure>
-
-<Proposition id="prop-odd-sum">
-	{#snippet head()}The sum of the first \(n\) odd numbers is \(n^2\){/snippet}
-	<p>
-		For every \(n\ge1\): \(1+3+5+\dots+(2n-1) = n^2\). (The sum has \(n\) terms. The first odd number is \(1\) and each is \(2\) more than the one before, so the \(n\)th is \(2n-1\).)
-	</p>
-</Proposition>
-
-<Proof>
-	<p>
-		<em>Base case</em>, \(n=1\): the sum is \(1 = 1^2\). <em>Inductive step</em>: suppose the formula holds for some \(n\), so that
-		\(1+3+\dots+(2n-1) = n^2\). Add the next odd number, \(2(n+1)-1 = 2n+1\), to both sides. The right side becomes \(n^2+2n+1 = (n+1)^2\) (in the figure: a square, two strips and one corner make the next larger square), and this is the formula for \(n+1\). By induction, the formula holds for every \(n\).
-	</p>
-</Proof>
-
-<h3>“Well-defined”</h3>
-
-<p>
-	The last shape is not a proof of a theorem but a check on a definition. Sometimes we try to define something by a rule that seems
-	to depend on a choice. The rule is <dfn>well-defined</dfn> if it gives one and the same answer whatever choice is made. For
-	example, “the numerator of a fraction” is <em>not</em> well-defined: \(\tfrac12\) and \(\tfrac24\) are the same number, but
-	their numerators are \(1\) and \(2\).
-</p>
-
-<p>
-	Now try another rule: “double the top and keep the bottom”. It looks at the numerator too, so should we worry? From \(\tfrac12\) we get
-	\(\tfrac22\), and from \(\tfrac24\) we get \(\tfrac44\), and both answers are \(1\). This rule <em>is</em> well-defined: it is simply
-	“take twice the number”. Using a choice is allowed; the answer must not depend on it. Such checks are everywhere once we start
-	“declaring things the same” in <Ref to="foundations/equivalence" />, and every rule that defines a map on homology classes has to
-	pass one.
-</p>
-
-<h2 id="symbols">A dictionary of symbols</h2>
-
-<p>
-	To put the words back, you have to know them. When a formula stops you, read it out loud, slowly, and find the one symbol at which you get stuck. The dictionary below lists the most common symbols in this
-	book, with how to say them and where they are explained (the small § numbers).
-</p>
-
-<Figure title="The symbol dictionary" hint="Filter by kind · the § number links to where each symbol is explained" num="0.7.11">
-	<SymbolAtlas />
-	{#snippet caption()}
-		Read each symbol aloud as you meet it. Those under “Coming later” will mean little now; by the end of Part III they will be old
-		friends.
-	{/snippet}
-</Figure>
-
-<p>And now whole lines. Read each one aloud, sign by sign, and let the figure prompt you.</p>
-
-<Figure title="The formula decoder" hint="Hover or tap a symbol · step through · then choose another formula" num="0.7.12">
-	<FormulaDecoder preset="set" />
-	{#snippet caption()}
-		Four short formulas to warm up your voice. The long one is waiting at the end of the chapter.
-	{/snippet}
-</Figure>
-
-<h3>Where the letters come from</h3>
-
-<p>
-	Many symbols are the first letter of a word: \(\R\) for “real”, \(H\) for “homology”. The word is often English, sometimes German or French, and once you
-	know it the letter is hard to forget. So the first time a letter appears, we say which word is behind it, and the
-	<a href="{href('/notation/')}#letters">notation page</a> has them all in one place.
-</p>
-
-<h3>Greek letters and their jobs</h3>
-
-<p>
-	Mathematicians run out of Latin letters quickly, so Greek ones are everywhere. Each tends to have a typical job, which gives you a
-	head start: a \(\gamma\) is probably a path, a \(\sigma\) probably a simplex (a triangle or one of its cousins), an \(\varepsilon\)
-	probably small. Here is the whole alphabet in order, with a common English pronunciation and the job each letter does in this book. The
-	few letters this book never needs are there too, with the work they do elsewhere.
-</p>
-
-<Figure title="Greek letters by role" num="0.7.13">
-	<SymbolAtlas mode="greek" />
-	{#snippet caption()}
-		All twenty-four letters, small and capital, with the second shapes some of them have in print (\(\epsilon\) and
-		\(\varepsilon\) are the same letter). Thirteen of the capitals are faded: they are drawn exactly like Latin letters
-		(\(\Alpha\) is A, \(\Chi\) is X), so hardly anyone uses them as symbols. These are habits, not laws: a letter can be used for anything, but a writer
-		who uses \(\varepsilon\) for a large number is being unkind.
-	{/snippet}
-</Figure>
-
-<h3>One symbol, several meanings</h3>
-
-<p>
-	There are fewer symbols than ideas, so some of them do several jobs. The context always decides, but it helps to be warned:
-</p>
-
-<div class="table-wrap">
-	<table>
-		<thead><tr><th>Symbol</th><th>Meanings</th></tr></thead>
-		<tbody>
-			<tr><td>\(f^{-1}\)</td><td>the inverse of a function (only when it has one); the preimage \(f^{-1}(B)\) of a set (always); but for a number, \(x^{-1}\) means \(1/x\)</td></tr>
-			<tr><td>\(\partial\)</td><td>the boundary map of homology; the boundary of a shape; a partial derivative</td></tr>
-			<tr><td>\(\equiv\)</td><td>“says the same thing as”, between statements; “is congruent to”, between numbers, as in \(7\equiv1 \pmod 3\)</td></tr>
-			<tr><td>\(\wedge\)</td><td>“and” in logic; the wedge product of differential forms</td></tr>
-			<tr><td>\(\vee\)</td><td>“or” in logic; the wedge sum \(X\vee Y\) of two spaces joined at a point</td></tr>
-			<tr><td>\([\;\,]\)</td><td>a closed interval \([0,1]\); the class \([x]\) of an element; a homotopy class \([f]\); an oriented simplex \([v_0,v_1]\); the commutator \([g,h]\)</td></tr>
-			<tr><td>\(\lvert\;\,\rvert\)</td><td>absolute value; the number of elements of a set, \(\lvert G\rvert\); the space \(\lvert K\rvert\) underlying a simplicial complex</td></tr>
-			<tr><td>\(/\)</td><td>division; a quotient (“modulo”), as in \(\Z/n\) or \(X/{\sim}\)</td></tr>
-			<tr><td>\(\mid\)</td><td>“such that” inside braces; “divides”, as in \(3\mid 12\)</td></tr>
-			<tr><td>\((a,b)\)</td><td>an ordered pair; an open interval of real numbers</td></tr>
-			<tr><td>\(x_1,\ x^2\)</td><td>subscripts are labels (“\(x\) one”); superscripts are often powers (“\(x\) squared”), but in \(H^n\) a superscript is a label too</td></tr>
-		</tbody>
-	</table>
-</div>
-
-<h2 id="sameness">Sameness, and which way the arrows go</h2>
-
-<p>
-	When are two things the same? It depends on what you are willing to overlook. The equals sign overlooks nothing. But it is only
-	the strictest of several sameness symbols, and choosing the right notion of sameness is often the whole art of a subject. Topology is the
-	art of choosing a very generous one.
-</p>
-
-<Figure title="Levels of sameness" hint="Choose a pair · drag to turn the shapes · see which signs may stand between them" num="0.7.14">
-	<SamenessLadder />
-	{#snippet caption()}
-		From strict to loose: equal, isomorphic (for spaces, homeomorphic), homotopy equivalent. A pair that passes one test passes
-		every looser one too, and each looser test forgets more, so more things count as the same. The definition sign \(:=\) and the
-		equivalence sign \(\sim\) do different jobs: one names, the other declares a chosen kind of sameness.
-	{/snippet}
-</Figure>
-
-<p>
-	The equivalence sign \(\sim\) will be the hero of <Ref to="foundations/equivalence" />, where we learn how to declare things the
-	same and what happens when we do. The symbol \(\cong\) is introduced properly in <Ref to="foundations/groups" /> (isomorphic groups) and again in
-	<Ref to="topology/spaces" /> (homeomorphic spaces), and \(\simeq\) in <Ref to="topology/homotopy" />.
-</p>
-
-<h3>Subscripts push forward, superscripts pull back</h3>
-
-<p>
-	Here is a reflex worth building now, long before it is needed. Suppose \(f\colon X\to Y\) is a <em>function</em>: a rule that takes
-	each point \(x\) of \(X\) to a point of \(Y\), which we call \(f(x)\). Two kinds of things can be carried along it, and they go in
-	<em>opposite</em> directions.
-</p>
-
-<ul>
-	<li>
-		<strong>Points go forward.</strong> A point \(x\) of \(X\) is carried to the point \(f(x)\) of \(Y\). So is anything built from
-		points: a set, a path, a loop.
-	</li>
-	<li>
-		<strong>Measurements come back.</strong> Suppose \(g\) assigns a number, say a temperature, to every point of \(Y\). Then every
-		point of \(X\) gets a temperature too: to measure at \(x\), go to \(f(x)\) and read \(g\) there. The result is written \(g\circ f\)
-		and read “\(g\) after \(f\)”, since \(f\) is done first. The function \(f\) went from \(X\) to \(Y\), but the measurement travelled from
-		\(Y\) to \(X\).
-	</li>
-</ul>
-
-<p>
-	Does it still feel odd that something can travel against the arrow? Watch it happen.
-</p>
-
-<Figure title="Points forward, measurements back" hint="Switch direction · replay" num="0.7.15">
-	<PushPull />
-	<SignNote to="homology/homology-groups cohomology/cohomology-groups">\(H_n(X)\) is the homology of \(X\), and \(H^n(X)\) its cohomology.</SignNote>
-	{#snippet caption()}
-		The same map \(f\colon X\to Y\) carries points forward and measurements backward. The numbers in the second view
-		are temperatures. Homology is built from things made of points and uses subscripts, \(H_n\) and \(f_*\); cohomology is built from
-		measurements and uses superscripts, \(H^n\) and \(f^*\).
-	{/snippet}
-</Figure>
-
-<Intuition title="A reflex for Parts III and IV">
-	<p>
-		Throughout the book, a <em>lower</em> index marks things that are pushed <em>along</em> a map, in its direction (\(C_n,\ H_n,\
-		f_*\)), and an <em>upper</em> index marks measurements that are pulled <em>back</em> against it (\(C^n,\ H^n,\ f^*\)). When you see
-		a superscript, expect the arrows to turn around. This turning around is the last of the four ideas that <Ref
-			to="prelude/shape-of-a-question"
-		/> told you to greet like old friends, so say hello: you will not see it at full strength until Part IV.
-	</p>
-</Intuition>
-
 <h2 id="destination">The lights go on</h2>
 
 <p>
@@ -1082,30 +378,49 @@
 	/> we read this line to you, and you only had to recognise it. This time you read it. Go from window to window, and ask each of them only two things. What is your name, and what kind of thing are you? Below every window there is a year.
 </p>
 
-<Figure title="The house of nine windows" hint="Switch on the lights, one after the other · tap a window" num="0.7.16">
+<Figure title="The house of nine windows" hint="Switch on the lights, one after the other · tap a window" num="0.7.6">
 	<HouseOfWindows />
 	{#snippet caption()}
-		“\(H\) \(n\) of \(X\) is the kernel of boundary \(n\), modulo the image of boundary \(n\) plus one.” Each year belongs to the sign, or to the word behind it. The light behind \(\ker\) and \(\im\) is still weak. You know their names, and you know where to find the switch: in <Ref
+		“\(H\) \(n\) of \(X\) is the kernel of boundary \(n\), modulo the image of boundary \(n\) plus one.” Each year belongs to the symbol, or to the word behind it. The light behind \(\ker\) and \(\im\) is still weak. You know their names, and you know where to find the switch: in <Ref
 			to="foundations/groups"
 		/>. The slash gets its chapter in <Ref to="foundations/equivalence" />, and the boundary in <Ref to="homology/chains" />.
 	{/snippet}
 </Figure>
 
 <p>
-	The two short words are the youngest windows, and they are not even a hundred years old <Cite k="miller-earliest,gauss1801,poincare1895,pontrjagin1931,cartan-eilenberg1956" />. And if you put the words back, the line says: <em>the homology of a shape is made of its cycles (pieces with no loose ends), where two cycles count as
-	the same if they differ by a boundary, and a cycle that is itself a boundary counts as nothing at all.</em> Try it with walks. On a sphere, every walk that comes back to where it started is the edge of something, so there is nothing left. On a torus there are two that nobody can get rid of, once around the long way and once around the
-	short way, and everything else is put together from these two.
+	The two short words are the youngest windows. The first is not a hundred years old, and the second is younger still <Cite k="miller-earliest,gauss1801,poincare1895,pontrjagin1931,cartan-eilenberg1956" />. And if you put the words back, the line says: <em>the homology of a shape is made of its cycles (pieces with no loose ends), where two cycles count as
+	the same if they differ by a boundary.</em>
+</p>
+
+<p>
+	The round d had been made for something else, for derivatives. Topology borrowed it for a very good reason. There is a theorem, named after George Stokes, in which the derivative of a thing and the boundary of a piece stand face to face, and each can take over the work of the other. You will find it in <Ref to="cohomology/differential-forms" hash="stokes" />.
+</p>
+
+<p id="differ-by-an-edge">
+	What does it mean that two walks <em>differ by the edge of something</em>? Go along the first one, and come home along the second, the other way round. If on this trip you have walked along the whole edge of a piece of the shape, then the two count as one. And a walk that is itself the edge of a piece counts as nothing at all, because it differs only by an edge from
+	staying at home.
+</p>
+
+<Figure title="Differing by an edge" hint="Choose a place · move the walk · drag to turn" num="0.7.7">
+	<WalksDiffer />
+	{#snippet caption()}
+		Round the pond there are endless ways to walk, and all of them that go round once count as one. On a sphere every closed walk is the edge of the cap that it cuts off. On a torus this walk is not the edge of anything.
+	{/snippet}
+</Figure>
+
+<p>
+	So on a sphere there is nothing left. On a torus there are two walks that nobody can get rid of, once around the long way and once around the short way, and everything else is put together from these two.
 </p>
 
 <p>
 	For a long time people only wrote down <em>how many</em> are left. It was Emmy Noether who told them not just to count the walks but to keep them, because one can calculate with them; in Vienna, Leopold Vietoris and Walther Mayer saw it at about the same time (<Ref to="homology/homology-groups" />). That is why there is a whole line here, and
-	not just a number. And that is how one line of signs can tell a sphere from a torus.
+	not just a number. And that is how one line of symbols can tell a sphere from a torus.
 </p>
 
 <h2 id="reading">Stuck again, but in a smaller place</h2>
 
 <p>
-	But wait. Now you have read it, and you still could not work anything out with it. No, and that is all right. That takes us another fourteen chapters. But look at the house. When we came, nearly everything was dark. Now there are two windows left where the light is weak. That is what reading is like here. You still get stuck, but each time it is in a
+	But wait. Now you have read it, and you still could not work anything out with it. No, and that is all right. That takes us another sixteen chapters. But look at the house. When we came, nearly everything was dark. Now there are two windows left where the light is weak. That is what reading is like here. You still get stuck, but each time it is in a
 	smaller place. And that happens to everybody.
 </p>
 
@@ -1152,48 +467,43 @@
 </Remark>
 
 <p>
-	So why does one page take an hour? Because every sign on it stands for a word, and because half of it is not there at all. You put the words back. You fill the gaps with a pencil. You make \(n\) small. And whenever somebody says <em>always</em>, you ask for the reason. That is not slow reading. That is reading.
+	So why does one page take an hour? Because every symbol on it stands for a word, and because half of it is not there at all. You put the words back. You fill the gaps with a pencil. You make \(n\) small. And whenever somebody says <em>always</em>, you ask for the reason. That is not slow reading. That is reading.
 </p>
 
 <p>
-	Two words lie underneath all the others in our line. A shape is a <em>set</em> of points, and \(\partial\) is a <em>function</em>.
-	We borrowed both of them in this chapter, a little hastily. The next one gives them back properly, and that is where Part I starts.
+	But when you ask for the reason, and then for the reason of the reason, where does that end? That is the first question of the next chapter, <Ref to="prelude/logic" />.
 </p>
 
 <h2 id="exercises">Exercises</h2>
 
-<Exercise level={1} title="Read it aloud">
-	<p>
-		Read each line aloud as an English sentence, then say what it means. (\(\N\) is the set of natural numbers \(0, 1, 2, \dots\); in this book it starts at \(0\). The arrow \(\mapsto\) is read “maps to”, and the bar between the braces “such that”.)
-	</p>
+<Exercise level={1} title="Put the words back">
+	<p>Read each line aloud as a sentence, without using the name of any letter, as in “something times itself, plus ten times the same thing, makes thirty-nine”.</p>
 	<ol type="a">
-		<li>\(f\colon\R\to\R,\ x\mapsto x^2+1\)</li>
-		<li>\(\setb{n\in\Z}{n = 3k+1 \text{ for some } k\in\Z}\)</li>
-		<li>\(\forall x\in\R\ \ \exists n\in\N:\ n>x\)</li>
+		<li>\(3x + 4 = 19\)</li>
+		<li>\(x^2 = x\)</li>
+		<li>\((x+1)^2 = x^2 + 2x + 1\)</li>
 	</ol>
+	<p>Two of them are riddles, and one is not. Which one?</p>
 	{#snippet solution()}
 		<ol type="a">
-			<li>“\(f\) from \(\R\) to \(\R\), \(x\) maps to \(x\) squared plus one”: the function that adds one to the square of a real number.</li>
-			<li>
-				“The set of all integers \(n\) such that \(n\) equals \(3k\) plus \(1\) for some integer \(k\)”: the integers leaving
-				remainder \(1\) on division by \(3\), that is \(\set{\dots,-5,-2,1,4,7,\dots}\). (\(-5\) is among them, because \(-5 = 3\cdot(-2)+1\).)
-			</li>
-			<li>“For every real number \(x\) there is a natural number \(n\) bigger than \(x\)”: there is no real number beyond all the natural numbers. (True.)</li>
+			<li>“Three times something, plus four, makes nineteen.” The something is \(5\).</li>
+			<li>“Something times itself is the same thing again.” That is true for \(0\) and for \(1\), and for no other number.</li>
+			<li>“Take one more than something, times itself: that is the something times itself, plus twice the something, plus one.” This one is no riddle. It is true whatever the something is, so it makes a promise about all numbers.</li>
 		</ol>
 	{/snippet}
 </Exercise>
 
-<Exercise level={1} title="Hypotheses and conclusion">
-	<p>
-		“If \(f\colon X\to Y\) is continuous and \(X\) is connected, then \(f(X)\) is connected.” Without knowing what the words mean,
-		list the hypotheses and the conclusion. Then write the contrapositive.
-	</p>
+<Exercise level={1} title="A name, a promise, or a reason?">
+	<p>What does each sentence want to be, and what do you ask it?</p>
+	<ol type="a">
+		<li>A walk is called <em>closed</em> if it ends where it began.</li>
+		<li>If a closed walk is drawn on a sphere, then it cuts off a piece of the sphere whose edge it is.</li>
+		<li>Every candle is joined to every other one, so each of the six cuts between four candles belongs to one of the pairs.</li>
+		<li>Every even number greater than \(2\) is the sum of two primes.</li>
+	</ol>
 	{#snippet solution()}
 		<p>
-			Hypotheses: \(f\colon X\to Y\) is continuous; \(X\) is connected. Conclusion: \(f(X)\) is connected. For the contrapositive we keep
-			“\(f\) is continuous” in force throughout and turn round the rest: if \(f\colon X\to Y\) is continuous and \(f(X)\) is not connected,
-			then \(X\) is not connected. (Turning round everything is right too, only longer: if \(f(X)\) is not connected, then \(f\) is not
-			continuous or \(X\) is not connected. De Morgan again.)
+			(a) A name. Ask for an example: once round the pond is closed, the way to school is not. There is nothing to believe. (b) A promise. What is needed: a closed walk, and a sphere. What you get: a piece with this edge. (On a torus the first half is not met, and nothing is promised.) (c) A reason. (d) A promise that is still waiting for its reason: a conjecture.
 		</p>
 	{/snippet}
 </Exercise>
@@ -1213,83 +523,16 @@
 	{/snippet}
 </Exercise>
 
-<Exercise level={2} title="Converse and contrapositive">
+<Exercise level={2} title="Which walks count as one?">
 	<p>
-		Consider: “If a shape is contractible, then every loop in it can be shrunk to a point.” (You do not need to know what
-		“contractible” means.) Write the converse and the contrapositive. Which of the two is guaranteed to be true if the original is?
+		In a park there are two ponds. (a) You walk once round both of them, and a friend walks once round the left one only. Do these two walks differ by the edge of a piece of the park? (b) Another friend walks once round the left pond and then once round the right one, both times anticlockwise like you. What about her? (The ponds do not belong to the park.)
 	</p>
-	{#snippet solution()}
-		<p>
-			Converse: “If every loop in a shape can be shrunk to a point, then the shape is contractible.” Contrapositive: “If some loop in a
-			shape cannot be shrunk to a point, then the shape is not contractible.” The contrapositive is guaranteed to be true, since it is
-			equivalent to the original. The converse is not, and in fact it is false: on a sphere every loop can be shrunk to a point, yet
-			the sphere is not contractible (<Ref to="topology/homotopy" />).
-		</p>
-	{/snippet}
-</Exercise>
-
-<Exercise level={2} title="Negate">
-	<p>Write the negation of each statement, with the “not” pushed all the way in.</p>
-	<ol type="a">
-		<li>Every loop on the sphere can be shrunk to a point.</li>
-		<li>There is a number larger than every integer.</li>
-		<li>If it rains, the match is cancelled.</li>
-		<li>\(\forall x\in\R\ \exists y\in\R:\ y^2 = x\).</li>
-	</ol>
-	{#snippet solution()}
-		<ol type="a">
-			<li>There is a loop on the sphere that cannot be shrunk to a point.</li>
-			<li>For every number, there is an integer at least as large as it. (“There is no number larger than every integer” says the same thing, but there the “not” has not moved in at all.)</li>
-			<li>It rains and the match is not cancelled.</li>
-			<li>
-				\(\exists x\in\R\ \forall y\in\R:\ y^2\neq x\). This negation is true (take \(x=-1\)), so the original statement was false.
-			</li>
-		</ol>
-	{/snippet}
-</Exercise>
-
-<Exercise level={1} title="Vacuous truth">
-	<p>True or false? (a) Every element of the empty set is purple. (b) If \(2+2=5\), then \(1=1\). (c) If \(1=1\), then \(2+2=5\).</p>
-	{#snippet solution()}
-		<p>
-			(a) True, vacuously: there is no element to check. (b) True: the hypothesis is false, so the promise cannot be broken (and the
-			conclusion happens to be true anyway). (c) False: the hypothesis is true and the conclusion false, which is the one way to break a
-			promise.
-		</p>
-	{/snippet}
-</Exercise>
-
-<Exercise level={2} title="Who moves first?">
-	<p>Decide whether each statement is true. (Remember that \(\N\) starts at \(0\).)</p>
-	<ol type="a">
-		<li>\(\forall x\in\Z\ \exists y\in\Z:\ y>x\)</li>
-		<li>\(\exists y\in\Z\ \forall x\in\Z:\ y>x\)</li>
-		<li>\(\exists x\in\N\ \forall y\in\N:\ x\le y\)</li>
-		<li>\(\exists x\in\Z\ \forall y\in\Z:\ x\le y\)</li>
-	</ol>
-	{#snippet solution()}
-		<ol type="a">
-			<li>True: reply to \(x\) with \(y = x+1\).</li>
-			<li>False: whatever \(y\) you commit to, the Sceptic plays \(x = y\), and \(y\) is not greater than itself.</li>
-			<li>True: play \(x = 0\). No natural number is smaller.</li>
-			<li>False: whatever \(x\) you choose, the Sceptic plays \(y = x-1\). The integers have no smallest element.</li>
-		</ol>
-	{/snippet}
-</Exercise>
-
-<Exercise level={2} title="Your first induction">
-	<p>Prove by induction that \(1+2+3+\dots+n = \dfrac{n(n+1)}{2}\) for every \(n\ge1\).</p>
 	{#snippet hint()}
-		<p>For the inductive step, add \(n+1\) to both sides of the formula for \(n\) and simplify.</p>
+		<p>Colour the ground between the walks. What is its whole edge?</p>
 	{/snippet}
 	{#snippet solution()}
 		<p>
-			Base case: for \(n=1\) both sides equal \(1\). Inductive step: assume \(1+\dots+n = \frac{n(n+1)}2\). Then
-		</p>
-		\[ \begin{aligned} &1+\dots+n+(n+1) \\[0.6ex] &\quad= \frac{n(n+1)}{2} + (n+1) \\[2ex] &\quad= \frac{n(n+1) + 2(n+1)}{2} \\[2ex] &\quad= \frac{(n+1)(n+2)}{2}, \end{aligned} \]
-		<p>
-			which is the formula for \(n+1\). (In the last step, \(n\) lots of \(n+1\) and two more lots of \(n+1\) are \(n+2\) lots of \(n+1\).) By induction it
-			holds for all \(n\ge1\).
+			(a) No. The ground between the two walks has a third edge, the shore of the right pond. (b) Yes. Between your walk and her two rounds there is a piece of ground like a pair of trousers. Its edge is your walk, and her two rounds the other way. So yours counts as the sum of her two, and this is how homology calculates with walks.
 		</p>
 	{/snippet}
 </Exercise>
@@ -1317,9 +560,7 @@
 <Recap>
 	<ul>
 		<li>A formula is a sentence that somebody has shortened. Put the words back and say them aloud. A page leaves things out on purpose, so read it back and forth, with a pencil.</li>
-		<li>
-			A definition gives a name (look for an example; its “if” means “if and only if”). A theorem makes a promise (what is needed, and what do I get?). A proof gives the reason.
-		</li>
+		<li>A definition gives a name, and needs no belief, only an example. A theorem makes a promise (what is needed, and what do I get?). A proof gives the reason.</li>
 		<li>
 			Four questions for every page: Who is on the stage? What happens when \(n\) is small? What is the reason? What goes wrong without the “if”?
 		</li>
@@ -1327,23 +568,8 @@
 			A conjecture is a statement nobody has proved or disproved yet, and no
 			amount of evidence settles it: \(1, 2, 4, 8, 16, 31\).
 		</li>
-		<li>
-			\(\wedge\), \(\vee\), \(\neg\) are and, (inclusive) or, not. An implication \(P\Rightarrow Q\) is a promise, broken only when
-			\(P\) holds and \(Q\) fails; with \(P\) false it is vacuously true.
-		</li>
-		<li>
-			The contrapositive \(\neg Q\Rightarrow\neg P\) says the same as \(P\Rightarrow Q\); the converse \(Q\Rightarrow P\) does not.
-			Invariants separate shapes through the contrapositive.
-		</li>
-		<li>
-			\(\forall\) and \(\exists\) are moves in a game; their order decides who moves first. Negation flips each quantifier as it
-			passes, and turns \(P\Rightarrow Q\) into \(P\wedge\neg Q\).
-		</li>
-		<li>Proof shapes: direct, contrapositive, contradiction, double inclusion, induction, and the check that something is well-defined.</li>
-		<li>
-			Sameness comes in levels: \(=\), \(\cong\), \(\simeq\), plus \(:=\) (naming) and \(\sim\) (a chosen equivalence). Subscripts
-			push forward; superscripts pull back.
-		</li>
+		<li>Letters for numbers came with Viète and Descartes: the first ones for what is given, the last ones for what is wanted.</li>
+		<li>Two walks differ by the edge of something if one there and the other one back make the whole edge of a piece. Then they count as one.</li>
 		<li>\(H_n(X) = \ker\partial_n/\im\partial_{n+1}\) reads: \(H\) \(n\) of \(X\) is the kernel of boundary \(n\), modulo the image of boundary \(n\) plus one.</li>
 	</ul>
 </Recap>

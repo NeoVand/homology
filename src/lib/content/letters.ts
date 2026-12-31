@@ -48,7 +48,7 @@ export const letters: LetterGroup[] = [
 		['\\C', 'complex', 1, 'en', 'the complex numbers', '«مختلط»: عددهای مختلط', 'homology/exact-sequences']
 	]),
 	group('Sets and functions', 'مجموعه‌ها و تابع‌ها', [
-		['P', 'proposition', 1, 'en', 'a statement; \\(Q\\) is the next letter', '«گزاره»؛ \\(Q\\) هم حرفِ بعدی است', 'prelude/reading-math'],
+		['P', 'proposition', 1, 'en', 'a statement; \\(Q\\) is the next letter', '«گزاره»؛ \\(Q\\) هم حرفِ بعدی است', 'prelude/logic'],
 		['I', 'interval', 1, 'en', 'the unit interval \\([0,1]\\)', '«بازه»: بازهٔ واحد، \\([0,1]\\)', 'foundations/sets-and-functions'],
 		['A^c', 'complement', 1, 'en', 'everything outside \\(A\\)', '«متمم»: هرچه بیرونِ \\(A\\) است', 'foundations/sets-and-functions'],
 		['f', 'function', 1, 'en', 'a function; \\(g\\) and \\(h\\) are the next letters', '«تابع»؛ \\(g\\) و \\(h\\) هم حرف‌های بعدی‌اند', 'foundations/sets-and-functions'],

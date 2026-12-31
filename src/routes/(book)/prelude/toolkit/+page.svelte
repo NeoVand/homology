@@ -62,7 +62,7 @@
 </ul>
 
 <p>
-	All this is a review, and it is meant to be one. After it comes one chapter about the language, <Ref to="prelude/reading-math" />, and
+	All this is a review, and it is meant to be one. After it come three chapters about the language, beginning with <Ref to="prelude/reading-math" />, and
 	then the foundations begin. There we stop looking back and start to build.
 </p>
 

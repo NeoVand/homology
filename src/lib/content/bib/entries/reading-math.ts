@@ -1,4 +1,4 @@
-// Works cited in 0.7 “How to read mathematics”.
+// Works cited in 0.7 “How to Read Mathematics”, 0.8 “What the Text Says” and 0.9 “How a Proof Works”.
 import type { Work } from '../index';
 
 export const works: Work[] = [
@@ -179,6 +179,68 @@ export const works: Work[] = [
 		title: 'Andrew John Wiles',
 		venue: 'MacTutor History of Mathematics Archive, University of St Andrews',
 		url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Wiles/',
+		free: true,
+		kind: 'web'
+	},
+	{
+		key: 'euclid-elements-1',
+		authors: ['Euclid'],
+		year: 'c. 300 BC',
+		title: 'Elements, Book I',
+		venue: 'edited with commentary by David E. Joyce, Clark University',
+		url: 'https://mathcs.clarku.edu/~djoyce/elements/bookI/bookI.html',
+		free: true,
+		kind: 'web'
+	},
+	{
+		key: 'oconnor-robertson-noneuclidean',
+		authors: ['John J. O’Connor', 'Edmund F. Robertson'],
+		label: 'O’Connor & Robertson',
+		year: 1996,
+		title: 'Non-Euclidean geometry',
+		venue: 'MacTutor History of Mathematics Archive, University of St Andrews',
+		url: 'https://mathshistory.st-andrews.ac.uk/HistTopics/Non-Euclidean_geometry/',
+		free: true,
+		kind: 'web'
+	},
+	{
+		key: 'khayyam1077',
+		authors: ['Omar Khayyam'],
+		year: 1077,
+		title: 'Commentary on the difficulties in the postulates of Euclid',
+		venue: 'described in the article on Khayyam in the Encyclopaedia Iranica',
+		url: 'https://www.iranicaonline.org/?p=10914',
+		free: true,
+		kind: 'web'
+	},
+	{
+		key: 'blumenthal1935',
+		authors: ['Otto Blumenthal'],
+		year: 1935,
+		title: 'Lebensgeschichte',
+		venue: 'in David Hilbert, Gesammelte Abhandlungen, volume 3, p. 403; quoted in the Internet Encyclopedia of Philosophy',
+		url: 'https://iep.utm.edu/m-struct/',
+		free: true,
+		kind: 'web'
+	},
+	{
+		key: 'russell1901',
+		authors: ['Bertrand Russell'],
+		year: 1901,
+		title: 'Recent Work on the Principles of Mathematics',
+		venue: 'International Monthly 4, pp. 83–101; reprinted in Mysticism and Logic',
+		url: 'https://old.maa.org/press/periodicals/convergence/quotations-in-context-russell',
+		free: true,
+		kind: 'web'
+	},
+	{
+		key: 'oconnor-robertson-khayyam',
+		authors: ['John J. O’Connor', 'Edmund F. Robertson'],
+		label: 'O’Connor & Robertson',
+		year: 1999,
+		title: 'Omar Khayyam',
+		venue: 'MacTutor History of Mathematics Archive, University of St Andrews',
+		url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Khayyam/',
 		free: true,
 		kind: 'web'
 	}

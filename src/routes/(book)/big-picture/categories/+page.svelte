@@ -563,7 +563,7 @@
 <h2 id="contravariance">When arrows turn around</h2>
 
 <p>
-	The <em>reversal of arrows</em> is one of this book’s four recurring ideas. You first met it in <Ref to="prelude/reading-math" />,
+	The <em>reversal of arrows</em> is one of this book’s four recurring ideas. You first met it in <Ref to="prelude/proofs" hash="push-pull" />,
 	where points went forward along a map and measurements came back. Preimages ran backwards along functions (<Ref
 		to="foundations/sets-and-functions"
 	/>); the transpose of a matrix ran backwards along a linear map (<Ref to="foundations/linear-algebra" />); differential forms were
@@ -624,7 +624,7 @@
 		can be carried backwards along a map \(f\colon X\to Y\): to measure a point \(x\) of \(X\), send it forward to \(f(x)\) and measure
 		there. Things that are <em>made of</em> a space’s pieces, such as points, paths and chains, are carried forwards. So homology, built
 		from chains, is covariant; cohomology, built from measurements of chains, is contravariant. (Subscripts push forward, superscripts
-		pull back, as <Ref to="prelude/reading-math" /> promised.)
+		pull back, as <Ref to="prelude/proofs" hash="push-pull" /> promised.)
 	</p>
 </Intuition>
 
@@ -670,7 +670,7 @@
 </Proof>
 
 <p>
-	Read the contrapositive (<Ref to="prelude/reading-math" />): <em>if \(F(A)\not\cong F(B)\), then \(A\not\cong B\)</em>. That is the
+	Read the contrapositive (<Ref to="prelude/logic" hash="converse" />): <em>if \(F(A)\not\cong F(B)\), then \(A\not\cong B\)</em>. That is the
 	logic of every invariant in this book. The circle and the point are not homotopy equivalent, because \(H_1\colon\mathsf{hTop}\to\Ab\)
 	sends them to \(\Z\) and \(0\). The torus and the sphere are not homeomorphic, because \(H_1\) gives \(\Z^2\) and \(0\). One line of
 	proof, and we have leaned on it ever since Part II.

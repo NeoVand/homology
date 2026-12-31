@@ -2,12 +2,15 @@ import { describe, expect, it } from 'vitest';
 import katex from 'katex';
 import { katexOptions } from '$lib/katex/macros.js';
 import { faDigits, setServerLang } from '$lib/i18n';
-import { formulas as formulasNow } from './formulas';
+import { formulas as formulasNow } from '../proofs/formulas';
 import { withParts } from '$lib/katex/ink';
-import { machines as machinesNow, rules as rulesNow } from './negations';
-import { categories, greek as greekNow, symbols as symbolsNow } from './symbols';
-import { pairs as pairsNow } from './sameness';
+import { machines as machinesNow, rules as rulesNow } from '../logic/negations';
+import { categories, greek as greekNow, symbols as symbolsNow } from '../proofs/symbols';
+import { pairs as pairsNow } from '../proofs/sameness';
 import { rooms as roomsNow } from './house';
+import { above, below, trees } from '../logic/tree';
+import { DROP, circle, depth, look, meets } from '../logic/lines';
+import { lines, twice } from '../proofs/boundary';
 import { chapterById } from '$lib/content/toc';
 
 const render = (s: string) => katex.renderToString(s, { ...katexOptions, throwOnError: true });
@@ -187,5 +190,69 @@ describe('the logic in the chapter', () => {
 		const Z = Array.from({ length: 21 }, (_, i) => i - 10);
 		expect(Z.every((x) => Z.some((y) => x + y === 0))).toBe(true);
 		expect(Z.some((y) => Z.every((x) => x + y === 0))).toBe(false);
+	});
+});
+
+describe.each(langs)('the family trees (%s)', (lang) => {
+	const all = inLang(lang, trees);
+	it('stand on the ground: everything leans on rows below, and only axioms and names lean on nothing', () => {
+		for (const { rows } of all)
+			rows.forEach((row, r) => {
+				const under = new Set(rows.slice(0, r).flat().map((n) => n.id));
+				for (const n of row) {
+					for (const m of n.on) expect(under.has(m), `${n.id} on ${m}`).toBe(true);
+					if (!n.on.length) expect(['axiom', 'definition']).toContain(n.kind);
+					else expect(n.why).toBeTruthy();
+					if (n.where) expect(chapterById.has(n.where)).toBe(true);
+					for (const x of [...inlineMath(n.says), ...inlineMath(n.why)]) expect(() => render(x)).not.toThrow();
+				}
+			});
+	});
+	it('fall as the chapter says', () => {
+		const [angles, torus] = all.map((x) => x.rows.flat());
+		expect([...above(angles, 'fifth')].sort()).toEqual(['four', 'lemB', 'sixty', 'sum']);
+		expect(angles.filter((n) => n.id !== 'motion' && !above(angles, 'motion').has(n.id)).map((n) => n.id)).toEqual(['line', 'fifth', 'parallel', 'straight']);
+		expect(torus.filter((n) => n.id !== 'dd' && !above(torus, 'dd').has(n.id)).map((n) => n.id)).toEqual(['sets', 'boundary', 'same']);
+		expect(below(torus, 'differ').size).toBe(torus.length - 1);
+	});
+});
+
+describe('three worlds and a line', () => {
+	const degrees = Array.from({ length: 89 }, (_, i) => -88 + 2 * i);
+	const missing = (w: 'plane' | 'sphere' | 'disk') => degrees.filter((d) => !meets(w, (d * Math.PI) / 180));
+	it('has one parallel in the plane, none on the sphere, many in the disk', () => {
+		expect(missing('plane')).toEqual([0]);
+		expect(missing('sphere')).toEqual([]);
+		expect(missing('disk').length).toBeGreaterThan(20);
+		for (const d of [-36, 36]) expect(meets('disk', (d * Math.PI) / 180)).toBe(null);
+	});
+	it('finds the meeting points on both lines', () => {
+		for (const d of [-70, -20, 14, 60]) {
+			const a = (d * Math.PI) / 180;
+			const p = meets('plane', a)!;
+			expect(p[1]).toBeCloseTo(-DROP);
+			expect(p[0] * Math.sin(a) - p[1] * Math.cos(a)).toBeCloseTo(0);
+			// on the sphere: some point of the great circle on our side lies there, at height 0
+			const q = meets('sphere', a)!;
+			let near = 9;
+			for (let i = 0; i < 3600; i++) {
+				const v = circle(a, (i * Math.PI) / 1800);
+				if (Math.abs(v[2]) < 0.002 && depth(v) > -0.01) near = Math.min(near, Math.hypot(look(v)[0] - q[0], look(v)[1] - q[1]));
+			}
+			expect(near).toBeLessThan(0.02);
+		}
+		const e = meets('disk', (60 * Math.PI) / 180)!;
+		expect(Math.hypot(...e)).toBeLessThan(1);
+		expect(Math.hypot(e[0], e[1] + 1.5) ** 2).toBeCloseTo(1.5 ** 2 - 1);
+	});
+});
+
+describe('the boundary of a boundary', () => {
+	it('is zero with the minus, and not without it', () => {
+		expect(twice().map(Math.abs)).toEqual([0, 0, 0]);
+		expect(twice(false)).toEqual([-2, 0, 2]);
+	});
+	it.each(langs)('is written in lines that render (%s)', (lang) => {
+		for (const signs of [true, false]) for (const l of inLang(lang, () => lines(signs))) for (const x of [...inlineMath(l.page), ...inlineMath(l.pencil)]) expect(() => render(x)).not.toThrow();
 	});
 });

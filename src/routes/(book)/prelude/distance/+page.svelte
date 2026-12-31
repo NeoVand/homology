@@ -146,7 +146,7 @@
 	Five was a stroke of luck. Take the simplest square there is, one wide and one high, and go from corner to corner: \(c^2 = 1+1 = 2\). What is \(\sqrt2\)? \(1.4^2 = 1.96\) is too small and
 	\(1.5^2 = 2.25\) too big. \(1.41^2 = 1.9881\), \(1.42^2 = 2.0164\). We can go on like this as long as we like, and get \(\sqrt2 = 1.41421356\dots\), a decimal that never ends. That is nothing to
 	be afraid of: \(\frac13 = 0.333\dots\) never ends either. Every point of the number line has such an address, and every such address is a point of the line. But the digits of \(\sqrt2\) never
-	settle into a repeating pattern, for \(\sqrt2\) is not a fraction at all. In <Ref to="prelude/reading-math" /> we prove it.
+	settle into a repeating pattern, for \(\sqrt2\) is not a fraction at all. In <Ref to="prelude/proofs" hash="thm-sqrt2" /> we prove it.
 </p>
 
 <p>

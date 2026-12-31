@@ -1357,7 +1357,7 @@
 		tell, \(G\) and \(H\) are the same thing with different labels. Most of the time we will happily treat
 		isomorphic groups as equal, and say “the first homology of the circle is \(\Z\)” when we mean that it is
 		isomorphic to \(\Z\). The symbol \(\cong\) is there to remind us that a renaming has taken place. (The levels
-		of sameness were introduced in <Ref to="prelude/reading-math" />.)
+		of sameness were introduced in <Ref to="prelude/proofs" hash="sameness" />.)
 	</p>
 </Remark>
 

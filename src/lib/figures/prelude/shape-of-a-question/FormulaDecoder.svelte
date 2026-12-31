@@ -24,7 +24,7 @@
 				'The left side is a new name; the right side says how to build it.',
 				'سمت چپ یک اسمِ تازه است؛ سمت راست می‌گوید چطور باید آن را ساخت.'
 			),
-			chapters: ['prelude/reading-math']
+			chapters: ['prelude/proofs']
 		},
 		ker: {
 			title: t('the cycles: pieces with no boundary', 'دورها: چیزهایی که مرز ندارند'),

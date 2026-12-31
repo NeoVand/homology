@@ -531,7 +531,7 @@
 		(\(\Leftarrow\)) Suppose \(x\sim y\). We show \([x]\subseteq[y]\): if \(z\in[x]\) then \(z\sim x\); together with \(x\sim y\),
 		transitivity gives \(z\sim y\), so \(z\in[y]\). By symmetry we also have \(y\sim x\), and the same argument with the roles
 		swapped gives \([y]\subseteq[x]\). Two sets each contained in the other are equal: \([x]=[y]\). (This is the “double inclusion”
-		proof shape from <Ref to="prelude/reading-math" />.)
+		proof shape from <Ref to="prelude/proofs" hash="double-inclusion" />.)
 	</p>
 </Proof>
 
@@ -843,7 +843,7 @@
 	to pick a representative, and the answer turns out not to depend on your pick. Whenever a mathematician defines
 	something on classes by using representatives, the very next sentence is the <Term t="well-defined"
 		>well-definedness</Term
-	> check. (You met it among the proof shapes of <Ref to="prelude/reading-math" />.)
+	> check. (You met it among the proof shapes of <Ref to="prelude/proofs" hash="well-defined" />.)
 </p>
 
 <Figure title="Ask every representative" hint="Pick a rule · change n · look for rose clashes" num="1.2.4">
