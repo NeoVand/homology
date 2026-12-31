@@ -9,6 +9,7 @@ export const peopleFa: Record<string, string> = {
 	aryabhata: 'آریابهاتا',
 	'al-kashi': 'غیاث‌الدین جمشید کاشانی',
 	recorde: 'رابرت رکورد',
+	viete: 'فرانسوا ویِت',
 	cicero: 'مارکوس تولیوس سیسرون',
 	'al-khwarizmi': 'محمد بن موسی خوارزمی',
 	khayyam: 'عمر خیام نیشابوری',

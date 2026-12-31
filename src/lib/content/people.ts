@@ -2,7 +2,7 @@
 // is a drawing made with an image model from a historical portrait (references
 // from the MacTutor History of Mathematics archive), in the book's gold-line style.
 // Nash, Roger Penrose and Thouless were drawn for the first film of the book, Euclid for the third,
-// Recorde, Hobbes, Fermat, Wallis, Goldbach, Laplace, Bowditch, Whitehead, Russell and Wiles for the seventh.
+// Recorde, Hobbes, Fermat, Wallis, Goldbach, Laplace, Bowditch, Whitehead, Russell, Wiles and Viète for the seventh.
 
 import { faDigits, localized } from '$lib/i18n';
 import { peopleFa } from './people.fa';
@@ -38,6 +38,7 @@ export const people: Record<string, Person> = Object.fromEntries(
 		P('khayyam', 'Omar Khayyam', '1048 – 1131', 'Khayyam', { imagined: true }),
 		P('al-kashi', 'Jamshid al-Kashi', 'c. 1380 – 1429', 'Al-Kashi', { imagined: true }),
 		P('recorde', 'Robert Recorde', 'c. 1510 – 1558', 'Recorde', { imagined: true }),
+		P('viete', 'François Viète', '1540 – 1603', 'Viete'),
 		P('kepler', 'Johannes Kepler', '1571 – 1630', 'Kepler'),
 		P('hobbes', 'Thomas Hobbes', '1588 – 1679', 'Hobbes'),
 		P('descartes', 'René Descartes', '1596 – 1650', 'Descartes'),

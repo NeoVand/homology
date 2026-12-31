@@ -7,7 +7,7 @@
 // .100, .630, .500; six were drawn a little smaller, to leave room for long hair or a hand. Nash,
 // Roger Penrose and Thouless were drawn one by one, in the same hand, for the first film of the book, and
 // Euclid for the third; Archimedes, Cicero, Fourier and Garfield for the fifth; Aryabhata and al-Kashi for the sixth;
-// Recorde, Hobbes, Fermat, Wallis, Goldbach, Laplace, Bowditch, Whitehead, Russell and Wiles for the seventh.
+// Recorde, Hobbes, Fermat, Wallis, Goldbach, Laplace, Bowditch, Whitehead, Russell, Wiles and Viète for the seventh.
 export type Head = [crown: number, chin: number, middle: number];
 
 export const heads: Record<string, Head> = {
@@ -93,6 +93,7 @@ export const heads: Record<string, Head> = {
 	tait: [.100, .630, .500],
 	thouless: [.060, .578, .488],
 	'vaughan-jones': [.100, .630, .500],
+	viete: [.042, .620, .470],
 	vietoris: [.100, .630, .500],
 	wallis: [.085, .585, .500],
 	weyl: [.100, .630, .500],

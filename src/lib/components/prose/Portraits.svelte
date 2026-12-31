@@ -109,6 +109,10 @@
 		text-wrap: balance;
 		transition: color 0.2s var(--ease);
 	}
+	/* (Persian vowel marks stand below the letters) */
+	:global(html[lang='fa']) .nm {
+		padding-bottom: 0.2em;
+	}
 	.many .nm {
 		font-size: 1.45rem;
 	}

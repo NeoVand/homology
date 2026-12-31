@@ -105,8 +105,8 @@ json.dump(
         # the widest shadows, and a poor one: two directions in which the pictures hardly differ
         shadow=r3(X[:, :3]),
         poor=r3((A - A.mean(0)) @ V[[52, 57]].T),
-        map=r3(spread(6.2, 3.02, 0.80, 0.86, 0.45), 2),
-        tall=r3(spread(3.6, 4.9, 0.8, 0.88, 0.6), 2),
+        map=r3(spread(6.2, 3.02, 0.80, 0.86, 0.5), 2),
+        tall=r3(spread(3.6, 4.9, 0.8, 0.88, 0.55), 2),
         # a hundred times the distance, for the pairs (1,0), (2,0), (2,1), (3,0), ...
         distances=[round(100 * D[i, j]) for i, j in pairs],
     ),
