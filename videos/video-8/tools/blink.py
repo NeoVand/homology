@@ -3,7 +3,7 @@ import sys,subprocess,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 W,H=480,270; bx=lambda d:d.reshape(27,10,48,10).mean((1,3)).max()
 def one(k):
-    F0=89646*(k-1)//40; p=subprocess.Popen(['ffmpeg','-v','error','-threads','2','-i',f'v8/cl/mid-{k}.mp4','-vf',f'scale={W}:{H}:flags=area,format=gray','-f','rawvideo','-'],stdout=subprocess.PIPE); Q=[]; f=0; o=[]
+    F0=70385*(k-1)//40; p=subprocess.Popen(['ffmpeg','-v','error','-threads','2','-i',f'v8/cl/mid-{k}.mp4','-vf',f'scale={W}:{H}:flags=area,format=gray','-f','rawvideo','-'],stdout=subprocess.PIPE); Q=[]; f=0; o=[]
     while True:
         b=p.stdout.read(W*H)
         if len(b)<W*H: break

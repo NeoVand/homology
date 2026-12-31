@@ -28,5 +28,5 @@ def two(s):
     if len(s)<=42: return s
     sp=[i for i,c in enumerate(s) if c==' ' and max(i,len(s)-i-1)<=44]; i=min(sp,key=lambda i:abs(i-len(s)/2)+(-8 if s[i-1] in ',.;:?!' else 0)+(6 if s[:i].split()[-1].lower() in('a','the','of','to','and','in','is') else 0)); return s[:i]+'\n'+s[i+1:]
 f=lambda t:'%02d:%02d:%02d,%03d'%(t//3600,t//60%60,t%60,int(t%1*1000))
-open('video7-captions.srt','w').write('\n'.join(f"{i+1}\n{f(a)} --> {f(b)}\n{two(s)}\n" for i,(a,b,s) in enumerate(cues)))
+open('video8-captions.srt','w').write('\n'.join(f"{i+1}\n{f(a)} --> {f(b)}\n{two(s)}\n" for i,(a,b,s) in enumerate(cues)))
 print(len(cues),'captions; longest line',max(len(l) for c in cues for l in two(c[2]).split('\n')),'fastest',sorted([(round(len(c[2])/(c[1]-c[0]),1),c[2]) for c in cues])[-3:]); assert all(a[1]<=b[0] and a[1]>a[0] for a,b in zip(cues,cues[1:]))

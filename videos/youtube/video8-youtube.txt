@@ -24,7 +24,41 @@ This part goes with chapter 0.8, where you can turn over the cards yourself, mea
 https://neovand.github.io/homology/prelude/logic/
 
 CHAPTERS
-(the times follow when the voices are recorded)
+0:00 A child asks why
+0:46 Three ways it can go
+1:22 Three parts: the page, the words, the proofs
+1:51 Euclid’s five sentences
+2:22 The one that nobody liked
+3:06 Two thousand years of trying
+3:25 “I have traversed this bottomless night”
+3:43 What if you cross it out?
+4:20 A map of the new world
+5:13 A third world, and you know it
+5:39 It’s like chess
+6:01 Can I make up any rules I like?
+6:29 What’s a distance?
+7:04 From a lemma to a llama
+7:38 Proved for everybody at once
+8:13 Group, space, homology: words made of rules
+8:43 Let’s build something
+9:25 A lemma, not a llama
+9:59 A theorem: the angles of a triangle
+10:32 A corollary: money for a garland
+11:06 The lemma that was in the movies
+11:25 Take one sentence away
+11:49 Three right angles
+12:16 If this, then that
+12:33 Four cards that nearly everybody gets wrong
+13:24 Converse, contrapositive, iff
+13:53 What homology promises
+14:21 The band with a twist
+14:51 A key for every lock
+15:23 The A on its head
+15:42 For every loop there is a cap
+16:22 Why homology exists
+16:44 Why isn’t a sphere a torus? All the way down
+18:20 Who’s talking
+19:00 Three people on a train
 
 SOURCES
 The letters of Farkas and János Bolyai: Evelyn Lamb, Hyperbolic Quotes about Hyperbolic Geometry, Scientific American, 2014; MacTutor History of Mathematics Archive, University of St Andrews.

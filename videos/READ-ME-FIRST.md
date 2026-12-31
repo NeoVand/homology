@@ -68,9 +68,9 @@ handoff, and sends the shorts thread a message.
 
 ## Where things stand
 
-- **31 December 2026: video 8, part 2 of 3 (“what the words mean”) is built, but silent.** Script, all 66 scenes, footnotes, two thumbnails (llama, tower) and the YouTube text are done; the scenes run on an
-  estimated clock (19:28). The voices wait for ElevenLabs credits (9 characters left; new ones on 27 January 2027, or earlier if the user adds some). After that: `talk.py` with `ep08/talk_text.py`, the real clock into
-  `routes/v8/talk.json`, look at every scene again, sounds, music, noise check, 4K. Chapter 0.8 of the book has its new pieces already.
+- **31 December 2026: video 8, part 2 of 3 (“what the words mean”), 19:33: voices, sounds, music and mix are done, the 4K film is being made.** The user added ElevenLabs credits. The scenes run on the
+  clock of the real voices (`routes/v8/talk.json`), all 66 were looked at in half-second sheets and the resting places repaired. Music: ten takes, `TAKES="A1 B2 C2 D2 E1 F2 G1 H1 I4 J1"` (`ep08/sound.sh`), clean in `noisechk.py`.
+  A take may begin with up to ten seconds of silence, which then is missing at its end: always run the noise check on the finished music, too. Captions, chapter times and both thumbnails are ready. Chapter 0.8 of the book has its new pieces already.
 - **31 December 2026: video 7, part 1 of 3 (24:54) is signed off and posted by the user (“Okay, this is accepted, and I posted it.”)** (`video7-part1`, 4K in eight pieces and 1080p). All 37 points of `video-7/FEEDBACK-1.md` are ticked off. Both thumbnails say “Part 1”; parts 2 and 3 use the same layout. Next: its new pieces into the book (`FOR-THE-BOOK.md`), then part 2 (`NEXT.md`). ElevenLabs quota is nearly used up.
 
 | Video | State |
