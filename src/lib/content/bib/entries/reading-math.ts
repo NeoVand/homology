@@ -34,6 +34,37 @@ export const works: Work[] = [
 		kind: 'book'
 	},
 	{
+		key: 'viete1591',
+		authors: ['François Viète'],
+		year: 1591,
+		title: 'In artem analyticem isagoge',
+		venue: 'Jamet Mettayer, Tours',
+		url: 'https://archive.org/details/bub_gb_BWTyywN39KEC',
+		free: true,
+		kind: 'book'
+	},
+	{
+		key: 'viete1646',
+		authors: ['François Viète'],
+		year: 1646,
+		title: 'Opera mathematica',
+		venue: 'edited by Frans van Schooten, Elzevir, Leiden',
+		url: 'https://archive.org/details/bub_gb_25iHrtJpy9oC',
+		free: true,
+		kind: 'book'
+	},
+	{
+		key: 'oconnor-robertson-viete',
+		authors: ['John J. O’Connor', 'Edmund F. Robertson'],
+		label: 'O’Connor & Robertson',
+		year: 2000,
+		title: 'François Viète',
+		venue: 'MacTutor History of Mathematics Archive, University of St Andrews',
+		url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Viete/',
+		free: true,
+		kind: 'web'
+	},
+	{
 		key: 'descartes1637',
 		authors: ['René Descartes'],
 		year: 1637,
@@ -104,6 +135,14 @@ export const works: Work[] = [
 		url: 'https://mathshistory.st-andrews.ac.uk/Biographies/Bowditch/',
 		free: true,
 		kind: 'web'
+	},
+	{
+		key: 'whitehead-russell1910',
+		authors: ['Alfred North Whitehead', 'Bertrand Russell'],
+		year: 1910,
+		title: 'Principia Mathematica, volume I',
+		venue: 'Cambridge University Press',
+		kind: 'book'
 	},
 	{
 		key: 'whitehead-russell1912',

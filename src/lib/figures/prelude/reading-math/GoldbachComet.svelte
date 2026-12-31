@@ -16,8 +16,8 @@
 	const MAXINPUT = 2_000_000;
 	const colour = { three: '#f2d08f', five: '#a493ff', other: '#5fd6cf' };
 
-	let limit = $state(10000);
-	let input = $state(num('1742')); // the year of Goldbach's letter
+	let limit = $state(50); // so few that one can count along
+	let input = $state(num('10'));
 	let hover = $state<number | null>(null);
 	let canvas: HTMLCanvasElement | undefined = $state();
 	let svgEl: SVGSVGElement | undefined = $state();
@@ -60,8 +60,9 @@
 	const sy = (r: number) => MT + PH - (r / yTop) * PH;
 	const kind = (m: number) => (m % 3 === 0 ? 'three' : m % 5 === 0 ? 'five' : 'other');
 
-	const xTicks = $derived([0, 0.25, 0.5, 0.75, 1].map((f) => f * limit));
-	const yTicks = $derived([0, 0.25, 0.5, 0.75, 1].map((f) => f * yTop));
+	const few = $derived(limit < 100);
+	const xTicks = $derived((few ? [0, 0.2, 0.4, 0.6, 0.8, 1] : [0, 0.25, 0.5, 0.75, 1]).map((f) => f * limit));
+	const yTicks = $derived(few ? Array.from({ length: yTop + 1 }, (_, i) => i) : [0, 0.25, 0.5, 0.75, 1].map((f) => f * yTop));
 	const fmt = (v: number) => Math.round(v).toLocaleString('en-US');
 	/** the same in running text: "1,742", or "۱٬۷۴۲" in the Persian edition */
 	const words = (v: number) => (isFa() ? faDigits(fmt(v).replace(/,/g, '٬')) : fmt(v));
@@ -69,7 +70,7 @@
 	const fs = $derived(width ? Math.max(11, (10.5 * W) / width) : 11);
 	const ML = $derived(fs * 3.1 + 8);
 	const MT = $derived(fs * 1.9);
-	const MB = $derived(fs * 3.3);
+	const MB = $derived(fs * 3.7);
 	const PW = $derived(W - ML - MR);
 	const PH = $derived(H - MT - MB);
 
@@ -85,7 +86,7 @@
 		if (!g) return;
 		g.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
 		g.clearRect(0, 0, W, H);
-		const rad = limit > 20000 ? 0.75 : limit > 5000 ? 1 : 1.5;
+		const rad = few ? 4 : limit > 20000 ? 0.75 : limit > 5000 ? 1 : 1.5;
 		for (const k of ['other', 'five', 'three'] as const) {
 			g.fillStyle = now(colour[k]);
 			g.globalAlpha = 0.85;
@@ -178,15 +179,15 @@
 				<text class="tick" x={ML - 7} y={sy(v) + fs * 0.35} text-anchor="end" font-size={fs}>{fmt(v)}</text>
 			{/each}
 			{#each xTicks as v, i (v)}
-				<text class="tick" x={sx(v)} y={MT + PH + fs * 1.45} text-anchor={i === xTicks.length - 1 ? 'end' : 'middle'} font-size={fs}>{fmt(v)}</text>
+				<text class="tick" x={sx(v)} y={MT + PH + fs * 1.45} text-anchor={i === xTicks.length - 1 && !few ? 'end' : 'middle'} font-size={fs}>{fmt(v)}</text>
 			{/each}
 			<line class="axis" x1={ML} x2={ML + PW} y1={MT + PH} y2={MT + PH} />
 			<line class="axis" x1={ML} x2={ML} y1={MT} y2={MT + PH} />
-			<text class="lab" x={ML + PW / 2} y={H - 3} text-anchor="middle" font-size={fs * 1.05}>{t('even number', 'عدد زوج')}</text>
+			<text class="lab" x={ML + PW / 2} y={H - fs * 0.62} text-anchor="middle" font-size={fs * 1.05}>{t('even number', 'عدد زوج')}</text>
 			<text class="lab" x={ML - 7} y={fs * 1.05} text-anchor="start" font-size={fs * 1.05}>{t('number of ways', 'تعداد راه‌ها')}</text>
 			{#if focus !== null && focus <= limit && focusWays}
 				<line class="cursor" x1={sx(focus)} x2={sx(focus)} y1={MT} y2={MT + PH} />
-				<circle class="ring" cx={sx(focus)} cy={sy(focusWays.count)} r="5" />
+				<circle class="ring" cx={sx(focus)} cy={sy(focusWays.count)} r={few ? 7.5 : 5} />
 			{/if}
 		</svg>
 	</div>
@@ -201,6 +202,7 @@
 			bind:value={limit}
 			label={t('Up to', 'تا')}
 			options={[
+				{ value: 50, label: words(50) },
 				{ value: 1000, label: words(1000) },
 				{ value: 10000, label: words(10000) },
 				{ value: 50000, label: words(50000) }

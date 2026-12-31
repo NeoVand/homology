@@ -172,7 +172,7 @@
 
 <h3>The number systems</h3>
 
-<Notation title="The number systems">
+<Notation title="The number systems" id="number-systems">
 	<p>Four sets of numbers have permanent names, written in “blackboard bold” letters:</p>
 	<ul>
 		<li>\(\N = \set{0,1,2,3,\dots}\), the <em>natural numbers</em> (\(\N\) for “natural”). Some books start at \(1\); in this book \(\N\) includes \(0\).</li>

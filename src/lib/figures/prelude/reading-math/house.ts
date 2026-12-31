@@ -37,7 +37,7 @@ export const rooms = (): Room[] => [
 		kind: t('a number', 'یک عدد'),
 		year: '1591',
 		who: t('François Viète: letters for numbers', 'فرانسوا ویِت: حرف به‌جای عدد'),
-		mean: t('It counts something: \\(1, 2, 3, \\dots\\) (what a natural number is, we shall say in 1.1). Here it says which dimension we are asking about, and you may choose it. Make it small: take \\(1\\).', 'چیزی را می‌شمارد: \\(1, 2, 3, \\dots\\) (اینکه عدد طبیعی دقیقاً چیست می‌ماند برای فصلِ ۱.۱). اینجا می‌گوید دربارهٔ کدام بُعد سؤال می‌کنیم، و انتخابش با شماست. کوچکش کنید: بگیرید \\(1\\).'),
+		mean: t('It says which dimension we are asking about, and you may choose it. You know what to do with an \\(n\\): make it small. Take \\(1\\), and it is about walks.', 'می‌گوید دربارهٔ کدام بُعد سؤال می‌کنیم، و انتخابش با شماست. می‌دانید با \\(n\\) چه‌کار کنید: کوچکش کنید. بگیرید \\(1\\)، و حرف می‌شود حرفِ راه‌ها.'),
 		w: 54
 	},
 	{
@@ -56,7 +56,7 @@ export const rooms = (): Room[] => [
 		kind: t('the verb', 'فعلِ جمله'),
 		year: '1557',
 		who: t('Robert Recorde', 'رابرت رکورد'),
-		mean: t('This is the door. Before it stands a new name, behind it what the name stands for. So the whole line is a definition. It claims nothing, it only says what we are going to call something, and so there is nothing here that you have to believe.', 'این درِ خانه است. قبلش یک اسمِ تازه نوشته‌اند و بعدش چیزی را که آن اسم رویش است. پس کلِ این خط یک تعریف است. ادعایی نمی‌کند، فقط می‌گوید از این به بعد به چه چیزی چه می‌گوییم؛ پس اینجا چیزی نیست که لازم باشد باورش کنید.'),
+		mean: t('This is the door. Before it stands a new name, behind it what the name stands for. So the whole line is a definition: somebody gives a name to something. You do not have to ask whether it is true, only what it means.', 'این درِ خانه است. قبلش یک اسمِ تازه نوشته‌اند و بعدش چیزی را که آن اسم رویش است. پس کلِ این خط یک تعریف است: کسی روی چیزی اسم می‌گذارد. لازم نیست بپرسید درست است یا نه، فقط بپرسید یعنی چه.'),
 		w: 98
 	},
 	{
@@ -65,7 +65,7 @@ export const rooms = (): Room[] => [
 		kind: t('a collection', 'یک مجموعه'),
 		year: '1931',
 		who: t('Lev Pontryagin used the word', 'لِو پونتریاگین این کلمه را به کار برد'),
-		mean: t('Short for **kernel**: everything that you can put into the rule “take the boundary” and get nothing. A walk round the pond, for example. It comes back to where it started, so it has no ends, and its boundary is nothing.', 'کوتاه‌شدهٔ kernel، یعنی **هسته**: همهٔ چیزهایی که به قاعدهٔ «مرزش را بگیر» می‌دهید و هیچ چیز پس نمی‌گیرید. مثلاً یک دور دورِ برکه. به همان‌جایی برمی‌گردد که شروع شده بود، پس سرِ آزاد ندارد و مرزش هیچ است.'),
+		mean: t('Short for **kernel**: everything that you can put into the rule and get nothing. The rule is the boundary. Put in a walk, and out come its two ends. But a walk that comes back to where it started has no ends, so it gives nothing. The walks that come back, they are the kernel.', 'کوتاه‌شدهٔ kernel، یعنی **هسته**: همهٔ چیزهایی که به قاعده می‌دهید و هیچ چیز پس نمی‌گیرید. قاعده همان مرز است. راهی به آن بدهید، دو سرش را پس می‌دهد. ولی راهی که به نقطهٔ شروعش برمی‌گردد سر ندارد، پس هیچ چیز پس نمی‌دهد. راه‌هایی که برمی‌گردند، همان هسته‌اند.'),
 		where: 'foundations/groups',
 		w: 92,
 		weak: true
@@ -76,7 +76,7 @@ export const rooms = (): Room[] => [
 		kind: t('a rule', 'یک قاعده'),
 		year: '1770',
 		who: t('the Marquis de Condorcet, for a derivative', 'مارکی دو کُندورسه، برای مشتق'),
-		mean: t('The six that has fallen over is really a round d. Read it as **boundary**. Give this rule a piece of a shape, and it gives you the edge of that piece: a triangle goes in, and its three sides come out.', 'این شِشِ واژگون در واقع یک d گِرد است. اینجا می‌خوانیمش **مرز**. به این قاعده تکه‌ای از یک شکل بدهید تا لبهٔ آن تکه را پس بدهد: مثلث می‌رود تو، سه ضلعش می‌آید بیرون.'),
+		mean: t('The six that has fallen over is really a d, written quickly and with a round back. Read it as **boundary**. It is a rule: put in a piece of a shape, and out comes its edge. A triangle goes in, and its three sides come out.', 'این شِشِ واژگون در واقع یک d است که تند و با پشتِ گرد نوشته‌اند. بخوانیدش **مرز**. یک قاعده است: تکه‌ای از یک شکل به آن بدهید تا لبه‌اش را پس بدهد. مثلث می‌رود تو، سه ضلعش می‌آید بیرون.'),
 		where: 'homology/chains',
 		w: 84
 	},
@@ -86,7 +86,7 @@ export const rooms = (): Room[] => [
 		kind: t('an agreement', 'یک قرار'),
 		year: '1801',
 		who: t('Carl Friedrich Gauss: modulo', 'کارل فریدریش گاوس: به پیمانهٔ'),
-		mean: t('An old friend. Two days of the week counted as the same if they were whole weeks apart. Here, two walks count as the same if they differ only by the edge of something.', 'یک آشنای قدیمی. دو روز را یکی حساب می‌کردیم اگر فاصله‌شان چند هفتهٔ کامل بود. اینجا دو راه را یکی حساب می‌کنیم اگر فرقشان فقط لبهٔ یک چیزی باشد.'),
+		mean: t('An old friend. Two days of the week count as the same if they are whole weeks apart: the weeks simply do not matter. Here it is the edges of patches that do not matter. Two walks count as the same if they only differ by the edge of a patch.', 'یک آشنای قدیمی. دو روز را یکی حساب می‌کنیم اگر فاصله‌شان چند هفتهٔ کامل باشد: هفته‌ها مهم نیستند. اینجا لبهٔ وصله‌هاست که مهم نیست. دو راه را یکی حساب می‌کنیم اگر فرقشان فقط لبهٔ یک وصله باشد.'),
 		where: 'foundations/equivalence',
 		w: 52
 	},
@@ -96,7 +96,7 @@ export const rooms = (): Room[] => [
 		kind: t('a collection', 'یک مجموعه'),
 		year: '1956',
 		who: t('beside the kernel in the book of Henri Cartan and Samuel Eilenberg', 'کنارِ هسته در کتابِ آنری کارتان و ساموئل آیلنبرگ'),
-		mean: t('Short for **image**: everything that can come out of the rule “take the boundary”. Here: every walk that is the edge of something.', 'کوتاه‌شدهٔ image، یعنی **نگاره**: همهٔ چیزهایی که ممکن است از قاعدهٔ «مرزش را بگیر» بیرون بیاید. اینجا یعنی همهٔ راه‌هایی که لبهٔ چیزی هستند.'),
+		mean: t('Short for **image**: everything that ever comes out of the rule. Put in a patch, any patch you like, and out comes the walk around it. These walks, the edges of patches, are the image.', 'کوتاه‌شدهٔ image، یعنی **نگاره**: همهٔ چیزهایی که اصلاً ممکن است از قاعده بیرون بیایند. وصله‌ای به آن بدهید، هر وصله‌ای که خواستید، و راهِ دورش را پس می‌گیرید. این راه‌ها، یعنی لبهٔ وصله‌ها، همان نگاره‌اند.'),
 		where: 'foundations/groups',
 		w: 86,
 		weak: true
@@ -107,7 +107,7 @@ export const rooms = (): Room[] => [
 		kind: t('a rule', 'یک قاعده'),
 		year: '1770',
 		who: t('the same symbol once more', 'باز همان نماد'),
-		mean: t('The same rule, one dimension up. It takes pieces with one dimension more, patches of a surface when \\(n = 1\\), and gives you their edges.', 'همان قاعده، یک بُعد بالاتر. تکه‌هایی را می‌گیرد که یک بُعد بیشتر دارند (وقتی \\(n = 1\\) باشد، وصله‌هایی از یک سطح) و لبه‌شان را پس می‌دهد.'),
+		mean: t('The same rule, one dimension up. A patch has one dimension more than a walk, and that is why it says \\(n+1\\) here.', 'همان قاعده، یک بُعد بالاتر. وصله یک بُعد از راه بیشتر دارد، و برای همین اینجا نوشته \\(n+1\\).'),
 		where: 'homology/chains',
 		w: 106
 	}

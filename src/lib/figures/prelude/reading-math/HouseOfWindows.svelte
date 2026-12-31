@@ -127,7 +127,7 @@
 	<p class="sentence" aria-label={t('The line read aloud, as far as it is lit', 'خواندنِ این خط، تا جایی که روشن شده')}>
 		{#each rooms as r, i (i)}<button type="button" class="ph" class:on={lit[i]} class:here={at === i} onclick={() => enter(i)} tabindex="-1">{lit[i] ? r.say : '…'}</button>{' '}{/each}
 	</p>
-	<p class="plain" class:on={end} aria-hidden={!end}>{t('Take all the walks that come back to where they started. And whenever two of them differ only by the edge of something, count them as one.', 'همهٔ راه‌هایی را بردارید که به نقطهٔ شروعشان برمی‌گردند. و هر وقت دو تا از آن‌ها فقط به اندازهٔ لبهٔ یک چیزی با هم فرق داشتند، یکی حسابشان کنید.')}</p>
+	<p class="plain" class:on={end} aria-hidden={!end}>{t('Take all the walks that come back to where they started, and count two of them as one whenever they only differ by the edge of a patch.', 'همهٔ راه‌هایی را بردارید که به نقطهٔ شروعشان برمی‌گردند، و هر وقت فرقِ دو تا از آن‌ها فقط لبهٔ یک وصله بود، یکی حسابشان کنید.')}</p>
 
 	<Controls>
 		<Button variant="gold" onclick={next} disabled={end}>{many ? t('The next window', 'پنجرهٔ بعدی') : t('Switch on a light', 'یک چراغ روشن کنید')}</Button>
@@ -263,7 +263,7 @@
 		align-items: flex-start;
 		margin: 1rem 1.2rem 0.4rem;
 		padding: 0.9rem 1rem;
-		min-height: 8.4rem;
+		min-height: 9.6rem;
 		border-radius: 12px;
 		border: 1px solid var(--line);
 		background: linear-gradient(180deg, rgba(216, 178, 110, 0.07), rgba(216, 178, 110, 0.02));
@@ -386,7 +386,7 @@
 		.card {
 			margin: 0.8rem 0.8rem 0.3rem;
 			padding: 0.8rem 0.85rem;
-			min-height: 15rem;
+			min-height: 18.6rem;
 			gap: 0.8rem;
 		}
 		.sym {

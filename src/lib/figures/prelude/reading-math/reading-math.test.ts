@@ -217,6 +217,30 @@ describe.each(langs)('the family trees (%s)', (lang) => {
 	});
 });
 
+describe('Goldbach’s comet', () => {
+	const N = 10000;
+	const prime = Array.from({ length: N + 1 }, (_, n) => n > 1);
+	for (let i = 2; i * i <= N; i++) if (prime[i]) for (let j = i * i; j <= N; j += i) prime[j] = false;
+	const ways = (m: number) => {
+		let k = 0;
+		for (let p = 2; 2 * p <= m; p++) if (prime[p] && prime[m - p]) k++;
+		return k;
+	};
+	it('has the numbers that the chapter counts', () => {
+		expect([4, 6, 8, 10, 100, 1742].map(ways)).toEqual([1, 1, 1, 2, 6, 25]);
+		for (let m = 4; m <= N; m += 2) expect(ways(m)).toBeGreaterThan(0);
+	});
+	it('gives the multiples of three about twice as many ways, and those of five about a third more', () => {
+		const mean = (of: (m: number) => boolean) => {
+			const l = Array.from({ length: 1000 }, (_, i) => 8002 + 2 * i).filter(of).map(ways);
+			return l.reduce((s, x) => s + x, 0) / l.length;
+		};
+		const rest = mean((m) => m % 3 > 0 && m % 5 > 0);
+		expect(mean((m) => m % 3 === 0) / rest).toBeCloseTo(2.1, 1);
+		expect(mean((m) => m % 3 > 0 && m % 5 === 0) / rest).toBeCloseTo(1.33, 1);
+	});
+});
+
 describe('three worlds and a line', () => {
 	const degrees = Array.from({ length: 89 }, (_, i) => -88 + 2 * i);
 	const missing = (w: 'plane' | 'sphere' | 'disk') => degrees.filter((d) => !meets(w, (d * Math.PI) / 180));

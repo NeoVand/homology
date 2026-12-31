@@ -105,9 +105,9 @@ const source: Part[] = [
 				title: 'How to Read Mathematics',
 				subtitle: 'Why one page takes an hour',
 				blurb:
-					'Why does one page of mathematics take an hour? A formula is a shortened sentence, and a page leaves things out on purpose. Then one whole page read together, with a cake, a guess that nobody can prove, and the line that the whole book is heading for.',
+					'Why does one page of mathematics take an hour? A formula is a shortened sentence, and a page leaves out some of its own steps on purpose. Then one whole page read together, with a cake, a guess that nobody can prove, and the line that the whole book is heading for.',
 				prereqs: ['prelude/remainders', 'prelude/circle'],
-				minutes: 30
+				minutes: 35
 			},
 			{
 				id: 'prelude/logic',

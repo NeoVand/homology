@@ -1,5 +1,5 @@
 <script lang="ts">
-	// One sentence shrinks for eight hundred years (from the seventh film): al-Khwarizmi's riddle in words, the page of every sign that is born
+	// One sentence shrinks for eight hundred years (from the seventh film): al-Khwarizmi's riddle in words, the page of every symbol that is born
 	// on the way, the formula of today; then the words are put back, and last comes his own drawing, beside the same in tiles.
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
@@ -10,23 +10,23 @@
 	import Paper from './Paper.svelte';
 	import { hand, ET } from './et';
 
-	const BACK = 5;
-	const DRAWN = 6;
+	const BACK = 6;
+	const DRAWN = 7;
 	let step = $state(0);
 	const soft = $derived({ duration: prefersReducedMotion.current ? 0 : 420 });
 
 	/** the five parts of the sentence: the words, the sign, and the step at which the one becomes the other */
 	const parts = $derived([
-		{ word: t('A square', 'یک مربع'), sign: 'x^2', at: 4, back: t('something times itself', 'چیزی ضرب در خودش') },
+		{ word: t('A square', 'یک مربع'), sign: 'x^2', at: 5, back: t('something times itself', 'چیزی ضرب در خودش') },
 		{ word: t('and', 'و'), sign: '+', at: 1, back: t('plus', 'به‌علاوهٔ') },
-		{ word: t('ten of its roots', 'ده ریشهٔ آن'), sign: '10x', at: 4, back: t('ten times the same', 'ده برابرِ همان') },
+		{ word: t('ten of its roots', 'ده ریشهٔ آن'), sign: '10x', at: 5, back: t('ten times the same', 'ده برابرِ همان') },
 		{ word: t('are equal to', 'برابر است با'), sign: '=', at: 3, back: t('makes', 'می‌شود') },
-		{ word: t('thirty-nine', 'سی‌ونه'), sign: '39', at: 4, back: t('thirty-nine', 'سی‌ونه') }
+		{ word: t('thirty-nine', 'سی‌ونه'), sign: '39', at: 5, back: t('thirty-nine', 'سی‌ونه') }
 	]);
 	let ww = $state<number[]>([]);
 	let sw = $state<number[]>([]);
 	/** in Persian the sentence runs from right to left until it has become a formula, as it did in Baghdad */
-	const turned = $derived(isFa() && step < 4);
+	const turned = $derived(isFa() && step < 5);
 
 	const PAGE = [1240, 540] as const;
 	const pages = $derived([
@@ -59,6 +59,15 @@
 		},
 		{
 			step: 4,
+			src: 'viete',
+			year: num(1591),
+			short: '1591',
+			size: [300, 429] as const,
+			alt: t('Lines by François Viète: Si A quad. + B 2 in A, æquetur Z plano. A + B esto E. Igitur E quad., æquabitur Z plano + B quad.', 'چند خط از فرانسوا ویِت به لاتین، با حرف‌های A و B و Z و E به‌جای عددها'),
+			marks: [{ at: [12.6, 34, 17, 46] as const }, { at: [35.2, 34, 39.3, 46] as const }, { at: [48.4, 34, 52.7, 46] as const }, { at: [73.4, 34, 78, 46] as const }]
+		},
+		{
+			step: 5,
 			src: 'descartes',
 			year: num(1637),
 			short: '1637',
@@ -74,7 +83,8 @@
 		{ year: '', who: t('Anywhere people write Latin', 'هر جا که به لاتین می‌نویسند') },
 		{ year: pages[1].year, who: t('Leipzig · Johannes Widmann', 'لایپزیگ · یوهانس ویدمان') },
 		{ year: pages[2].year, who: t('London · Robert Recorde', 'لندن · رابرت رکورد') },
-		{ year: pages[3].year, who: t('Leiden · René Descartes', 'لیدن · رنه دکارت') },
+		{ year: pages[3].year, who: t('Tours · François Viète', 'تور · فرانسوا ویِت') },
+		{ year: pages[4].year, who: t('Leiden · René Descartes', 'لیدن · رنه دکارت') },
 		{ year: t('Today', 'امروز'), who: t('The way back', 'راهِ برگشت') },
 		{ year: pages[0].year, who: t('Baghdad · his own drawing', 'بغداد · طرحِ خودِ خوارزمی') }
 	]);
@@ -83,7 +93,8 @@
 		t('In Latin, “and” is *et*. Write it all day long, and you get faster and faster, until only a cross is left. That is most likely where our plus sign comes from.', '«و» به لاتین می‌شود \u2066et\u2069. اگر مجبور باشید از صبح تا شب بنویسیدش، دستتان تندتر و تندتر می‌شود تا آخرش فقط یک ضربدرِ ایستاده می‌ماند. علامتِ جمع به احتمالِ زیاد از همین‌جا آمده است.'),
 		t('The first printed plus, in a book for merchants. \\(4+5\\) is a chest that weighs five pounds more than four hundredweight, and the long stroke below it stands for one that weighs too little. (This copy was printed in 1526.)', 'اولین علامتِ جمعی که چاپ شد، در کتابی برای بازرگان‌ها. \\(4+5\\) یعنی صندوقی که از چهار بارِ صدپوندی پنج پوند سنگین‌تر است، و خطِ درازِ زیرش مالِ صندوقی است که کم دارد. (این نسخه چاپِ ۱۵۲۶ است.)'),
 		t('He has had enough of writing “is equal to”, and sets a pair of parallel lines instead, “because no two things can be more equal”.', 'از نوشتنِ «برابر است با» خسته شده و به‌جایش دو خطِ موازی می‌گذارد، «چون هیچ دو چیزی نمی‌توانند از این برابرتر باشند».'),
-		t('The last letters of the alphabet are for what he is looking for, and a small number at the top says how often it is multiplied by itself. (His lines, set anew. For “equal” he still had a sign of his own.)', 'آخرین حرف‌های الفبا برای چیزی است که دنبالش می‌گردد، و عددِ کوچکِ بالا می‌گوید آن را چند بار در خودش ضرب کرده‌اند. (خط‌های اوست که دوباره حروف‌چینی کرده‌ایم. برای «مساوی» هنوز علامتِ خودش را داشت.)'),
+		t('Now there are letters for numbers. What is wanted gets a vowel, \\(A\\), and what is given gets a consonant, \\(B\\) and \\(Z\\). Put \\(5\\) for \\(B\\) and \\(39\\) for \\(Z\\), and the first line is our sentence again. (His lines, set anew from the edition of 1646.)', 'حالا به‌جای عدد حرف داریم. آنچه دنبالش می‌گردیم حرفِ صدادار می‌گیرد، \\(A\\)، و آنچه داریم حرفِ بی‌صدا، \\(B\\) و \\(Z\\). به‌جای \\(B\\) بگذارید \\(5\\) و به‌جای \\(Z\\) بگذارید \\(39\\)، و خطِ اول باز همان جملهٔ ماست. (خط‌های خودِ اوست از چاپِ ۱۶۴۶، با حروفِ تازه.)'),
+		t('The last letters of the alphabet, \\(x, y, z\\), are for what is wanted, the first ones, \\(a, b, c\\), for what is given, and a small number at the top says how often something is multiplied by itself. (His lines, set anew. For “equal” he still had a symbol of his own.)', 'آخرین حرف‌های الفبا، \\(x, y, z\\)، برای چیزی است که دنبالش می‌گردیم، اولین حرف‌ها، \\(a, b, c\\)، برای چیزی که داریم، و عددِ کوچکِ بالا می‌گوید چیزی را چند بار در خودش ضرب کرده‌اند. (خط‌های خودِ اوست، با حروفِ تازه. برای «مساوی» هنوز نمادِ خودش را داشت.)'),
 		t('Put the words back, one after the other, and the formula is a riddle that you can solve on a walk. What is it? Three: nine, and thirty.', 'کلمه‌ها را یکی‌یکی سرِ جایشان برگردانید، و فرمول می‌شود معمایی که سرِ پیاده‌روی هم می‌شود حلش کرد. آن چیز چند است؟ سه: نُه، و سی.'),
 		t('And he did not have to guess. The gold square is \\(3\\cdot3\\), the ten roots are twice \\(5\\cdot3\\), together \\(39\\). The corner that is missing is \\(5\\cdot5\\), and \\(39+25=64=8\\cdot8\\). Take the \\(5\\) away from the \\(8\\), and it is \\(3\\).', 'تازه او مجبور هم نبود حدس بزند. مربعِ طلایی \\(3\\cdot3\\) است، ده ریشه هم دو تا \\(5\\cdot3\\)، و روی هم می‌شود \\(39\\). گوشه‌ای که کم است \\(5\\cdot5\\) است و \\(39+25=64=8\\cdot8\\). از \\(8\\) که \\(5\\) تا کم کنید، \\(3\\) می‌ماند.')
 	]);
@@ -170,9 +181,9 @@
 	<Controls>
 		<StepControls
 			bind:step
-			count={7}
+			count={8}
 			interval={6500}
-			labels={['820', 'et', '1489', '1557', '1637'].map((s) => num(s)).concat([t('back into words', 'برگشت به کلمه‌ها'), t('his drawing', 'طرحِ خودش')])}
+			labels={['820', 'et', '1489', '1557', '1591', '1637'].map((s) => num(s)).concat([t('back into words', 'برگشت به کلمه‌ها'), t('his drawing', 'طرحِ خودش')])}
 		/>
 	</Controls>
 </div>
@@ -260,11 +271,14 @@
 			opacity: 1;
 		}
 	}
+	/* five pages, as high as the row has room for */
 	.row {
+		--gap: clamp(0.6rem, 3cqi, 1.7rem);
+		--high: min(12.4rem, calc((100cqi - 2.9rem - 4 * var(--gap)) / 3.34));
 		display: flex;
 		align-items: flex-start;
 		justify-content: center;
-		gap: clamp(0.6rem, 3cqi, 1.8rem);
+		gap: var(--gap);
 	}
 	.row button {
 		display: flex;
@@ -283,7 +297,7 @@
 	}
 	.leaf {
 		display: block;
-		width: calc(min(13.4rem, 31cqi) * var(--r));
+		width: calc(var(--high) * var(--r));
 		transition: transform 0.25s var(--ease);
 	}
 	.row button:hover .leaf {

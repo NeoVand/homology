@@ -18,12 +18,13 @@
 	import EyesOnPage from '$lib/figures/prelude/reading-math/EyesOnPage.svelte';
 	import ThreeKinds from '$lib/figures/prelude/reading-math/ThreeKinds.svelte';
 	import Cake from '$lib/figures/prelude/reading-math/Cake.svelte';
+	import Choose from '$lib/figures/prelude/reading-math/Choose.svelte';
 	import HouseOfWindows from '$lib/figures/prelude/reading-math/HouseOfWindows.svelte';
 	import WalksDiffer from '$lib/figures/prelude/reading-math/WalksDiffer.svelte';
 	import Paper from '$lib/figures/prelude/reading-math/Paper.svelte';
 	import GoldbachComet from '$lib/figures/prelude/reading-math/GoldbachComet.svelte';
 	import Conjecture from '$lib/components/prose/Conjecture.svelte';
-	
+
 	const reading = [
 		{
 			title: 'Reading Mathematics (Mathematical Communication)',
@@ -94,7 +95,7 @@
 <Figure title="One sentence, eight hundred years" hint="Step from page to page · then put the words back" num="0.7.1">
 	<ShrinkingSentence />
 	{#snippet caption()}
-		At every station you see the page on which a symbol was born, and what is left of the sentence. The pages are real; only the lines of Descartes are set anew. Then comes the way back. The last picture is al-Khwarizmi’s own drawing, the one that you
+		At every station you see the page on which a symbol was born, and what is left of the sentence. The pages are real; only the lines of Viète and Descartes are set anew. Then comes the way back. The last picture is al-Khwarizmi’s own drawing, the one that you
 		laid out with tiles in <Ref to="prelude/toolkit" hash="completing-the-square">Figure 0.2.7</Ref>.
 	{/snippet}
 </Figure>
@@ -102,11 +103,6 @@
 <p>
 	That took eight hundred years, and it is still the same sentence <Cite k="cajori1928,miller-earliest" />. This is the first thing to know about reading a formula. It is not a picture, and it is not a secret code. It is a sentence that somebody has shortened. It even has a verb, the equals
 	sign. So you do the opposite of what they did: you put the words back, one after the other, and you say them aloud. “Something times itself, plus ten times the same thing, makes thirty-nine.” As soon as you say it like that, it is a riddle, and you can solve it on a walk.
-</p>
-
-<p id="letters-for-numbers">
-	The youngest guests in it are the letters. Writing letters for numbers as a matter of course began with François Viète in 1591, and it was René Descartes who gave the letters the jobs that they still have <Cite k="cajori1928,miller-earliest" />. The first ones, \(a, b, c\), stand for what is given, and the last ones, \(x, y, z\), for what is
-	wanted. So even in \(ax^2+bx=c\) you know at once whom to look for.
 </p>
 
 <History title="No two things can be more equal" people="recorde">
@@ -117,7 +113,27 @@
 	</p>
 </History>
 
-<p>Not everybody was happy about the symbols.</p>
+<p id="letters-for-numbers">
+	What was missing for the longest time were the letters. A number that one did not know was simply called <em>the thing</em>: <span lang="ar" dir="rtl">شيء</span> for al-Khwarizmi, <em>res</em> in Latin, <em>cosa</em> in Italian <Cite k="cajori1928" />. And where any number might have been given, one took an example, ten roots and thirty-nine, and hoped that the reader
+	would see how it goes with other numbers. Here and there somebody had tried a letter. Then, at the end of the sixteenth century, François Viète began to write letters for numbers as a matter of course, for those that are wanted and for those that are given <Cite k="miller-earliest" />. That was really new.
+</p>
+
+<History title="A vowel for what is wanted" people="viete">
+	<p>
+		François Viète was a lawyer and served the kings of France. When a letter to Philip II of Spain was intercepted, written in code, it was Viète who deciphered it <Cite k="oconnor-robertson-viete" />. Mathematics was never his profession. In 1591 he published a thin book, <em>In artem analyticem isagoge</em>, an introduction to the art of analysis, and in it he sets up a rule. What
+		is wanted gets the letter \(A\) or another vowel, and what is given gets \(B\), \(G\), \(D\) or another consonant <Cite k="viete1591" />.
+	</p>
+	<p>
+		In his hand a line of algebra looks like this: <em lang="la">Si A quad. + B 2 in A, æquetur Z plano</em> <Cite k="viete1646" loc="p. 129" />. Read it aloud: if \(A\) times itself, plus twice \(B\) times \(A\), is equal to \(Z\). Half of it is still in words. (<em lang="la">Plano</em> says that \(Z\) is an area, as the two pieces on the other side are.) But now put \(5\) for \(B\) and \(39\) for \(Z\), and it is
+		al-Khwarizmi’s riddle. Put other numbers, and it is another one. A single line speaks about all of them at once.
+	</p>
+</History>
+
+<p>
+	In 1637 René Descartes put the letters in order <Cite k="descartes1637,miller-earliest" />. The first ones of the alphabet, \(a, b, c\), stand for numbers that are given, and the last ones, \(x, y, z\), for numbers that are wanted. That is how we still do it today. So even in \(ax^2+bx=c\) you know at once whom to look for.
+</p>
+
+<p>But not everybody liked this new way of writing.</p>
 
 <History title="The scab and the hen" people="hobbes,wallis">
 	<p>
@@ -130,7 +146,7 @@
 </History>
 
 <p>
-	So if you have ever felt like that in front of a page, you are in very good company. But the hen has won, and there is a good reason for it. A long sentence you have to keep in your head. A formula lies there on the paper, and you can take it apart and
+	So if you have ever felt like that in front of a page, you are in very good company. But the symbols have won, and there is a good reason for it. A long sentence you have to keep in your head. A formula lies there on the paper, and you can take it apart and
 	calculate with it. Try to add twenty-five to both sides of a sentence.
 </p>
 
@@ -142,7 +158,7 @@
 </p>
 
 <p>
-	And there is a second reason. A page leaves things out, and it does so on purpose. Here is a very short one about the riddle that you know. First let your eye run down the four lines, as it would in a novel. Then read them the other way.
+	And there is a second reason. A page of mathematics leaves out some of its own steps, and it does so on purpose. Here is a very short page about the riddle that you know. First let your eye run down the four lines, as it would in a novel. Then read them the other way.
 </p>
 
 <Figure title="Where mathematicians look" hint="Choose a way of reading · step from line to line" num="0.7.2">
@@ -166,17 +182,20 @@
 	</p>
 </History>
 
-<p>So why does not everybody simply write down everything? Well, two people have tried.</p>
+<p>So why does not everybody simply write down every step? Well, two people have tried.</p>
 
 <History title="One plus one, in volume two" people="whitehead,russell">
 	<p>
-		Alfred North Whitehead and Bertrand Russell wanted to leave out nothing at all. In their <em>Principia Mathematica</em>, one plus one equals two is proved in the second volume. And right below it, it says: “The above proposition is occasionally
-		useful” <Cite k="whitehead-russell1912" loc="✱110·643" />.
+		Alfred North Whitehead and Bertrand Russell wanted to take nothing for granted, not even what a number is. Their <em>Principia Mathematica</em> begins with a handful of first sentences about logic, and everything else is built from there, one step after the other. That is why it takes so long. After more than three hundred and sixty pages, in the first volume, there is a small
+		remark: “From this proposition it will follow, when arithmetical addition has been defined, that \(1+1=2\)” <Cite k="whitehead-russell1910" loc="✱54·43" />.
+	</p>
+	<p>
+		And addition only comes in the second volume, two years later. There, one plus one equals two is finally proved. And right below it, it says: “The above proposition is occasionally useful” <Cite k="whitehead-russell1912" loc="✱110·643" />.
 	</p>
 </History>
 
 <p>
-	So the gaps are not there to annoy you. They are there so that you can still see the thought. But somebody has to fill them, and that is you. That is what the pencil is for. (“Clearly” and “it is easy to see” mean: check this yourself.)
+	So that is what it looks like without any gaps. You are never lost at a single step, and you cannot see where it is going. The gaps are not there to annoy you. They are there so that you can see the thought. But somebody has to fill them, and that is you. That is what the pencil is for. (“Clearly” and “it is easy to see” mean: check this yourself.)
 </p>
 
 <p>
@@ -187,16 +206,18 @@
 <h2 id="building-blocks">Three kinds of sentences</h2>
 
 <p>
-	But what are they looking for when they go back? That depends on what the sentence is for. There are three kinds that you will meet on every page, and each of them wants something else from you. You have seen all three of them already, at night, beside <Ref
-		to="prelude/circle"
-		hash="once-round">a pond</Ref
-	>.
+	But what are they looking for when they go back? That depends on what the sentence is for. There are three kinds that you will meet on almost every page, and each of them wants something else from you. We take one small example for all three. You know it from <Ref to="prelude/circle" hash="once-round" />, and if you do not, here is all that you need.
+</p>
+
+<p>
+	It is night, and there is a pond. Somebody sits in a boat in the middle, with a lamp. Somebody else walks round, on any path they like, and at the end they are back where they started. The lamp follows them all the way. And then one counts how often the lamp has turned round. Once round the pond, and it is one. Twice round, and it is two. And if you only go to the tree and back
+	again, the lamp turns there and back, and it is zero.
 </p>
 
 <Figure title="A name, a promise, a reason" hint="Choose a kind of sentence · try the examples · pull the path" num="0.7.3">
 	<ThreeKinds />
 	{#snippet caption()}
-		A definition gives something a name: look for an example. A theorem makes a promise, and it has two halves: ask what is needed, and what you get. A proof says why the promise is kept: look for the reason. (The winding number gets a definition with all the details in <Ref
+		A definition gives something a name: look for an example. A theorem makes a promise, and it has two halves: ask what is needed, and what you get. A proof tells you why you can believe the promise: look for the reason. (The winding number gets a definition with all the details in <Ref
 			to="topology/homotopy"
 			hash="def-winding-number"
 		/>.)
@@ -204,12 +225,12 @@
 </Figure>
 
 <p>
-	In a book each of them has a word at the top that tells you which one it is, and in this book also a colour of its own. At the end of a proof there is a small square, ∎. It means that you can breathe again. (Paul Halmos brought it into mathematics. It came from popular magazines <Cite k="miller-earliest" />.)
+	In a book there is usually a word at the top that tells you which one it is, and in this book each of them has a colour of its own, too. At the end of a proof there is often a small square, ∎. It means that you can breathe again. (Paul Halmos brought it into mathematics. It came from popular magazines <Cite k="miller-earliest" />.)
 </p>
 
 <p>
 	Only one of the three asks you to believe anything. If somebody says “let us call this path a detour”, you cannot answer “that is not true”. They have only told you how they are going to use a word. That is why a definition needs no belief. It can be handy or clumsy, but not wrong. A theorem can be wrong, and that is why it needs a proof. These three have
-	relatives, the axiom, the lemma, the corollary and some more, and you will meet the whole family in <Ref to="prelude/logic" />.
+	relatives, the axiom, the lemma, the corollary and some more, and you will meet the whole family in <Ref to="prelude/logic" />. There is also much more to say about proofs, and <Ref to="prelude/proofs" /> is only about them. For now the big picture is enough.
 </p>
 
 <h2 id="one-page">One whole page, read together</h2>
@@ -234,8 +255,12 @@
 </p>
 
 <p>
-	And what is \(n\)? Whatever you like, and that is the best thing about a letter. Whenever there is an \(n\) on a page, make it small. With one candle there is nothing to cut, so it is one piece. With two candles it is two. With three it is four, with four it is eight, and with five,
-	you can count them, it is sixteen. One, two, four, eight, sixteen: it doubles every time! So why do they write something so complicated there? Put a sixth candle on the cake, and count.
+	And what is \(n\)? A letter like \(n\) usually counts something, so it is \(1\), or \(2\), or \(3\), and so on. (Such numbers are called <em>natural numbers</em>, and they are introduced properly in <Ref to="foundations/sets-and-functions" hash="number-systems" />.) Here it is the number of candles. The page does not say how many there are, because it is meant to be true for all of them.
+</p>
+
+<p>
+	And that is hard to imagine. So whenever there is an \(n\) on a page, make it small. With one candle there is nothing to cut, so it is one piece. With two candles it is two. With three it is four, with four it is eight, and with five, you can count them, it is sixteen. One, two, four, eight, sixteen: it doubles every time! So why do they write something so complicated there? Put a
+	sixth candle on the cake, and count.
 </p>
 
 <Figure title="A cake with n candles" hint="Add a candle and count the pieces · take the knife · choose four candles" num="0.7.4">
@@ -247,27 +272,46 @@
 </Figure>
 
 <p>
-	Thirty-one, and you have not missed one. It never was a doubling. It only looked like one, five times in a row. <em>Always, so far</em> is not the same as <em>always</em>. The page knew it better than we did. Let us read what it really says.
+	Thirty-one, and you have not missed one. It never was a doubling. It only looked like one, five times in a row. <em>Always, so far</em> is not the same as <em>always</em>. The page knew it better than we did. So what does it really say?
 </p>
 
 <p>
-	One, plus \(\binom n2\), plus \(\binom n4\). The tall brackets are not fractions. The first one is read “\(n\) choose two”, and it counts <Ref to="prelude/remainders" hash="choose">the ways to pick two things out of \(n\)</Ref>. Take six candles, and let them shake hands. Each of the six shakes hands with the five others, which makes \(6\cdot5 = 30\). But
-	then we have counted every handshake twice, once from each side. So \(\binom62 = 15\) pairs.
+	One, plus, and then there are these two tall brackets. They are not fractions. The first one, \(\binom n2\), is read “\(n\) choose two”, and it asks a very simple question: in how many ways can you choose two of the candles?
 </p>
 
 <p>
-	The second one, “\(n\) choose four”, counts the groups of four. For the first candle of the group you have six to choose from, then five, then four, then three: \(6\cdot5\cdot4\cdot3 = 360\) ways. But the same four candles can be picked in \(4\cdot3\cdot2\cdot1 = 24\) orders, and it is always the same group. So \(\binom64 = 360/24 = 15\). (That it is fifteen again is easy to see
-	from the other end: whoever picks four of six leaves out two.) And now the line says \(1+15+15 = 31\).
+	Take six candles, and go slowly. The first one can go with each of the five others. The second one has four left that are new, because its pair with the first one we have already. Then three, then two, then one.
+</p>
+
+\[ \binom62 = 5+4+3+2+1 = 15 \]
+
+<p>
+	That is fifteen pairs. It is the same as when six people all shake hands, one guest after the other, as in <Ref to="prelude/remainders" hash="staircase" />.
+</p>
+
+<Figure title="Choose two, choose four" hint="Go from candle to candle · then choose four · tap one of the small cakes" num="0.7.5">
+	<Choose />
+	{#snippet caption()}
+		<em>Choose two:</em> each candle brings the pairs that are new, and every pair gets a small cake of its own. <em>Choose four:</em> the same fifteen small cakes, but now each of them shows who is chosen when its pair stays behind.
+	{/snippet}
+</Figure>
+
+<p id="choose-four">
+	The second one, \(\binom n4\), is read “\(n\) choose four” and works in the same way: in how many ways can you choose four of the candles? With six candles, choosing four means leaving out two. So for every pair that stays behind there is one group of four, and that is fifteen again. And now the line says \(1+15+15 = 31\). So it is right, at least for six.
 </p>
 
 <p>
-	But why? That is what the proof is for. It says that every line adds one piece and every crossing adds one more, and this is just such a place where it plainly appears. So take the knife. It starts at a candle. Whenever it runs into an earlier cut, it has just divided one piece
-	into two. And when it arrives at the rim, it has divided one more. So it is true: one new piece for the cut, and one for every crossing on its way.
+	(There is a formula, too: \(\binom n2 = \frac{n(n-1)}2\). Do not worry about it. All you need is what it counts: the ways to choose two things out of \(n\). Where such formulas come from is told in <Ref to="prelude/remainders" hash="choose" />.)
 </p>
 
 <p>
-	And how many are there? Every cut belongs to two candles, like everybody shaking hands with everybody else. And every crossing belongs to four: take any four candles you like, and of the six cuts between them exactly two cross. So we count the pairs, we count the groups of four, and
-	that is the whole proof.
+	But why is it right for every \(n\)? That is what the proof is for. It says that every line adds one piece and every crossing adds one more, and this is just such a place where it plainly appears. So take the knife in Figure 0.7.4, and watch. At the beginning the cake is one piece. That is the \(1\) in the formula. Now the knife starts at a candle. Whenever it runs into an earlier
+	cut, it has just divided one piece into two. And when it arrives at the rim, it has divided one more. So it is true: one new piece for the cut, and one for every crossing on its way.
+</p>
+
+<p>
+	And how many cuts are there? Every cut belongs to two candles, so there are as many cuts as there are pairs, and that is \(\binom n2\). And every crossing belongs to four. Take any four candles you like and join them all up: of the six cuts between them exactly two cross. So there are as many crossings as there are groups of four, and that is \(\binom n4\). And that is the whole
+	proof.
 </p>
 
 <p>
@@ -296,21 +340,37 @@
 <h2 id="conjectures">A promise without a reason</h2>
 
 <p>
-	And sometimes the reason is missing. A prime is a whole number above \(1\) that only \(1\) and the number itself divide: \(2, 3, 5, 7, 11, 13\) and so on. They are <Ref to="prelude/remainders" hash="prime-numbers">what all the other numbers are multiplied together from</Ref>, as \(12 = 2\cdot2\cdot3\).
+	And sometimes the reason is missing. For that we need the <Ref to="prelude/remainders" hash="prime-numbers">primes</Ref> once more. A prime is a number that you cannot split into equal rows. Seven dots only make one long line, so \(7\) is a prime. Six dots make two rows of three, so \(6\) is not. (In other words, a prime is a whole number above \(1\) that only \(1\) and the number itself divide.) The first
+	ones are \(2, 3, 5, 7, 11\) and \(13\).
 </p>
 
 <p>
-	But here we do not multiply them, we add them. Take any even number from \(4\) on, and try to write it as a sum of two primes. \(4 = 2+2\), \(6 = 3+3\), \(8 = 3+5\), and \(10\) even works in two ways, \(3+7\) and \(5+5\). For
-	\(100\) there are six. So here is the guess, as a whole sentence: <strong>every even number greater than \(2\) is the sum of two primes.</strong> Choose a number of your own, count its ways by hand, and let the figure check you.
+	Every other whole number above \(1\) is made by multiplying primes, as \(12 = 2\cdot2\cdot3\). But here we do not multiply them, we add them. Take an even number, and try to put it together from two primes. Four is \(2+2\), six is \(3+3\), and eight is \(3+5\). For ten there are even two ways, \(3+7\) and \(5+5\). Does that work for every even number? That is the question, and here it is, written down
+	properly:
 </p>
 
-<Figure num="0.7.5" title="Goldbach’s comet" hint="Hover or tap the cloud · type your own even number · change the range">
+<p style="text-align:center"><strong>Every even number greater than \(2\) is the sum of two primes.</strong></p>
+
+<p>
+	In 1742 Christian Goldbach wrote to Leonhard Euler about it. And Euler wrote back that he was completely certain that this sentence is true, and that he could not prove it.
+</p>
+
+<p>
+	We can draw it. The even numbers stand along the bottom, and above each of them we count in how many ways it can be done. Four: one way, so its dot is at height one. Ten: two ways, so its dot is one step higher. The more ways there are, the higher the dot. If the sentence were wrong, there would be a dot on the ground. Begin with the numbers up to \(50\), choose one of them, and
+	count its ways yourself. Then go further out.
+</p>
+
+<Figure num="0.7.6" title="Goldbach’s comet" hint="Hover or tap the dots · type your own even number · go further out">
 	<GoldbachComet />
 	{#snippet caption()}
-		Every dot is an even number: how far to the right, says how large it is, and how high, says in how many ways it is a sum of two primes \(p + q\) with \(p\le q\). A dot on the ground would be a number without any way, and it would finish the conjecture. The colours show why the cloud has bands. The gold dots are the numbers divisible by \(3\), and they have
-		clearly more ways than their neighbours; the violet ones are divisible by \(5\) but not by \(3\), and have somewhat more. The cloud climbs and climbs, and that is why hardly anyone doubts Goldbach’s conjecture; but no picture, however large, is a proof. (The figure opens on \(1742\), the year of his letter.)
+		Every dot is an even number. How far it is to the right says how large the number is, and how high it is says in how many ways the number is a sum of two primes \(p + q\) with \(p\le q\). A dot on the ground would be a number without any way, and it would finish the conjecture. (Try \(1742\), the year of the letter.)
 	{/snippet}
 </Figure>
+
+<p>
+	Further out it looks like a comet, and it climbs and climbs. The colours show what it is made of. The gold dots are the numbers that you can divide by three. They have about twice as many ways as their neighbours, so they fly higher. The violet ones can be divided by five but not by three, and have about a third more. And not one dot is on the ground. That is why hardly anyone doubts
+	the sentence. But no picture, however large, is a proof.
+</p>
 
 <History title="In the margin of a letter" people="goldbach">
 	<p>
@@ -378,7 +438,7 @@
 	/> we read this line to you, and you only had to recognise it. This time you read it. Go from window to window, and ask each of them only two things. What is your name, and what kind of thing are you? Below every window there is a year.
 </p>
 
-<Figure title="The house of nine windows" hint="Switch on the lights, one after the other · tap a window" num="0.7.6">
+<Figure title="The house of nine windows" hint="Switch on the lights, one after the other · tap a window" num="0.7.7">
 	<HouseOfWindows />
 	{#snippet caption()}
 		“\(H\) \(n\) of \(X\) is the kernel of boundary \(n\), modulo the image of boundary \(n\) plus one.” Each year belongs to the symbol, or to the word behind it. The light behind \(\ker\) and \(\im\) is still weak. You know their names, and you know where to find the switch: in <Ref
@@ -388,28 +448,52 @@
 </Figure>
 
 <p>
-	The two short words are the youngest windows. The first is not a hundred years old, and the second is younger still <Cite k="miller-earliest,gauss1801,poincare1895,pontrjagin1931,cartan-eilenberg1956" />. And if you put the words back, the line says: <em>the homology of a shape is made of its cycles (pieces with no loose ends), where two cycles count as
-	the same if they differ by a boundary.</em>
+	The six that has fallen over is really a d. If you write it quickly, with a round back, this is what comes out. It was made in Paris in 1770, by the Marquis de Condorcet, for derivatives, and those look quite different <Cite k="miller-earliest" />. Topology has borrowed it for a very good reason, and it comes much later: there is a theorem, named after George Stokes, in which the derivative of a thing and the
+	boundary of a piece stand face to face, and each can take over the work of the other. You will find it in <Ref to="cohomology/differential-forms" hash="stokes" />.
 </p>
 
 <p>
-	The round d had been made for something else, for derivatives. Topology borrowed it for a very good reason. There is a theorem, named after George Stokes, in which the derivative of a thing and the boundary of a piece stand face to face, and each can take over the work of the other. You will find it in <Ref to="cohomology/differential-forms" hash="stokes" />.
+	Here the round d is a rule. You put in a piece of a shape, and out comes its edge. A triangle goes in, and its three sides come out. And the two short words, the youngest windows of the house <Cite k="miller-earliest,gauss1801,poincare1895,pontrjagin1931,cartan-eilenberg1956" />, both belong to this rule. Make \(n\) small, take \(1\), and they are about walks:
 </p>
+
+<ul id="kernel-and-image">
+	<li>
+		<strong>The kernel.</strong> Try out everything that you can put into the rule, and keep whatever gives you nothing. Put in a walk, and what comes out are its two ends. But if the walk comes back to where it started, it has no ends, and the rule gives you nothing. So the walks that come back, they are the kernel.
+	</li>
+	<li>
+		<strong>The image.</strong> That is everything that ever comes out of the rule. Put in a patch, any patch you like, and out comes the walk around it. These walks, the edges of patches, are the image. A patch has one dimension more than a walk, and that is why it says \(n+1\) there.
+	</li>
+</ul>
 
 <p id="differ-by-an-edge">
-	What does it mean that two walks <em>differ by the edge of something</em>? Go along the first one, and come home along the second, the other way round. If on this trip you have walked along the whole edge of a piece of the shape, then the two count as one. And a walk that is itself the edge of a piece counts as nothing at all, because it differs only by an edge from
-	staying at home.
+	The slash between them is read “modulo”. With the <Ref to="prelude/remainders" hash="congruence">days of the week</Ref>, two days count as the same if they are a number of whole weeks apart: the weeks simply do not matter. Here it is the edges of patches that do not matter. Two walks count as the same if they <em>only differ by the edge of a patch</em>. Let us go slowly there, because that is the heart of it.
 </p>
 
-<Figure title="Differing by an edge" hint="Choose a place · move the walk · drag to turn" num="0.7.7">
+<p>
+	Take two walks, from the same start to the same end, and between them there is a patch. Go along the first one, and come back along the second one, and you have gone exactly once around the patch. So the difference between the two walks is the edge of that patch. And then we say: that difference does not count. You could slide one walk across the patch, and it becomes the other one. For
+	homology they are the same.
+</p>
+
+<Figure title="They only differ by the edge of a patch" hint="Walk around the patch · slide the first walk · drag to turn" num="0.7.8">
 	<WalksDiffer />
 	{#snippet caption()}
-		Round the pond there are endless ways to walk, and all of them that go round once count as one. On a sphere every closed walk is the edge of the cap that it cuts off. On a torus this walk is not the edge of anything.
+		Every word has one colour: the <span style="color:var(--gold-bright)">first walk</span>, the <span style="color:var(--blue)">second walk</span>, and the <span style="color:var(--rose)">edge of the patch</span>, which is the first one there and the second one back. A loop has nothing to be compared with, so it is compared with staying at home: on a sphere every loop is the edge of the cap that it cuts off, and on a torus this one is
+		not the edge of anything.
 	{/snippet}
 </Figure>
 
 <p>
-	So on a sphere there is nothing left. On a torus there are two walks that nobody can get rid of, once around the long way and once around the short way, and everything else is put together from these two.
+	And now you can put all the words back. \(H_1(X)\) says: <em>take all the walks that come back to where they started, and count two of them as one whenever they only differ by the edge of a patch.</em> That was \(n = 1\). For every \(n\) it is the same sentence, with larger pieces: the homology of a shape is made of its cycles (pieces with no loose ends), and two cycles count as the
+	same if they differ by a boundary.
+</p>
+
+<p>
+	Let us try it on a sphere. Draw any loop you like. It cuts the skin of the sphere into two parts, and you colour one of them. It is like a cap, and the loop is the rim of the cap. So the loop is the edge of something, and it does not count. And that works for every loop. (If it crosses itself on the way, it is made of several loops that do not, and each of them has its cap.) On a
+	sphere there is nothing left.
+</p>
+
+<p>
+	On a torus it is different. Go once around the long way. Whichever side you look at, there is no patch that ends just there. Cut along the loop, and the torus does not even fall apart. And the same is true once around the short way. So those two are left, and nobody can get rid of them. Everything else is put together from these two.
 </p>
 
 <p>
@@ -420,7 +504,7 @@
 <h2 id="reading">Stuck again, but in a smaller place</h2>
 
 <p>
-	But wait. Now you have read it, and you still could not work anything out with it. No, and that is all right. That takes us another sixteen chapters. But look at the house. When we came, nearly everything was dark. Now there are two windows left where the light is weak. That is what reading is like here. You still get stuck, but each time it is in a
+	But wait. Now you have read it, and you still could not work anything out with it. No, and that is all right. That takes us another sixteen chapters. But look at the house. When we came, nearly everything was dark. Now there are two windows left where the light is still weak, kernel and image. And you know their names, and you know where to find the switch. That is what reading is like here. You still get stuck, but each time it is in a
 	smaller place. And that happens to everybody.
 </p>
 
@@ -467,7 +551,7 @@
 </Remark>
 
 <p>
-	So why does one page take an hour? Because every symbol on it stands for a word, and because half of it is not there at all. You put the words back. You fill the gaps with a pencil. You make \(n\) small. And whenever somebody says <em>always</em>, you ask for the reason. That is not slow reading. That is reading.
+	So why does one page take an hour? Because every symbol on it stands for a word, and because half of the steps are not there at all. You put the words back. You fill the gaps with a pencil. You make \(n\) small. And whenever somebody says <em>always</em>, you ask for the reason. That is not slow reading. That is reading.
 </p>
 
 <p>
@@ -497,13 +581,13 @@
 	<p>What does each sentence want to be, and what do you ask it?</p>
 	<ol type="a">
 		<li>A walk is called <em>closed</em> if it ends where it began.</li>
-		<li>If a closed walk is drawn on a sphere, then it cuts off a piece of the sphere whose edge it is.</li>
+		<li>If a closed walk is drawn on a sphere, then it cuts off a patch of the sphere whose edge it is.</li>
 		<li>Every candle is joined to every other one, so each of the six cuts between four candles belongs to one of the pairs.</li>
 		<li>Every even number greater than \(2\) is the sum of two primes.</li>
 	</ol>
 	{#snippet solution()}
 		<p>
-			(a) A name. Ask for an example: once round the pond is closed, the way to school is not. There is nothing to believe. (b) A promise. What is needed: a closed walk, and a sphere. What you get: a piece with this edge. (On a torus the first half is not met, and nothing is promised.) (c) A reason. (d) A promise that is still waiting for its reason: a conjecture.
+			(a) A name. Ask for an example: once round the pond is closed, the way to school is not. There is nothing to believe. (b) A promise. What is needed: a closed walk, and a sphere. What you get: a patch with this edge. (On a torus the first half is not met, and nothing is promised.) (c) A reason. (d) A promise that is still waiting for its reason: a conjecture.
 		</p>
 	{/snippet}
 </Exercise>
@@ -525,7 +609,7 @@
 
 <Exercise level={2} title="Which walks count as one?">
 	<p>
-		In a park there are two ponds. (a) You walk once round both of them, and a friend walks once round the left one only. Do these two walks differ by the edge of a piece of the park? (b) Another friend walks once round the left pond and then once round the right one, both times anticlockwise like you. What about her? (The ponds do not belong to the park.)
+		In a park there are two ponds. (a) You walk once round both of them, and a friend walks once round the left one only. Do these two walks only differ by the edge of a patch of the park? (b) Another friend walks once round the left pond and then once round the right one, both times anticlockwise like you. What about her? (The ponds do not belong to the park.)
 	</p>
 	{#snippet hint()}
 		<p>Colour the ground between the walks. What is its whole edge?</p>
@@ -559,7 +643,7 @@
 
 <Recap>
 	<ul>
-		<li>A formula is a sentence that somebody has shortened. Put the words back and say them aloud. A page leaves things out on purpose, so read it back and forth, with a pencil.</li>
+		<li>A formula is a sentence that somebody has shortened. Put the words back and say them aloud. A page of mathematics leaves out some of its steps on purpose, so read it back and forth, with a pencil.</li>
 		<li>A definition gives a name, and needs no belief, only an example. A theorem makes a promise (what is needed, and what do I get?). A proof gives the reason.</li>
 		<li>
 			Four questions for every page: Who is on the stage? What happens when \(n\) is small? What is the reason? What goes wrong without the “if”?
@@ -568,8 +652,10 @@
 			A conjecture is a statement nobody has proved or disproved yet, and no
 			amount of evidence settles it: \(1, 2, 4, 8, 16, 31\).
 		</li>
-		<li>Letters for numbers came with Viète and Descartes: the first ones for what is given, the last ones for what is wanted.</li>
-		<li>Two walks differ by the edge of something if one there and the other one back make the whole edge of a piece. Then they count as one.</li>
+		<li>Letters for numbers came with Viète, and the order with Descartes: the first ones for what is given, the last ones for what is wanted. A letter like \(n\) usually counts something.</li>
+		<li>\(\binom n2\), “\(n\) choose two”, counts the ways to choose two things out of \(n\).</li>
+		<li>\(\partial\) is a rule: put in a piece, and out comes its edge. The kernel is everything that gives nothing, the image is everything that ever comes out.</li>
+		<li>Two walks only differ by the edge of a patch if the first one there and the second one back go once around it. Then they count as one.</li>
 		<li>\(H_n(X) = \ker\partial_n/\im\partial_{n+1}\) reads: \(H\) \(n\) of \(X\) is the kernel of boundary \(n\), modulo the image of boundary \(n\) plus one.</li>
 	</ul>
 </Recap>
