@@ -376,7 +376,7 @@
 
 <p>
 	There are \(k\) factors above the bar and \(k\) below. Whoever chooses three to come also chooses four to stay at home, so
-	\(\binom73 = \binom74\). We shall need these numbers when we count the corners, edges and triangles of a shape made of simplices: any
+	\(\binom73 = \binom74\). (The same happens with six candles on a cake in <Ref to="prelude/reading-math" hash="choose-four" />, and there you can watch it.) We shall need these numbers when we count the corners, edges and triangles of a shape made of simplices: any
 	two corners of a pyramid with a triangular base are joined by an edge, just as any two guests shake hands.
 </p>
 

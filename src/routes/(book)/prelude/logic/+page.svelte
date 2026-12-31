@@ -527,10 +527,10 @@
 
 <Example title="A sentence about walks" id="walks-negated">
 	<p>
-		On a sphere the following is true. <em>For every closed walk there is a piece of the sphere of which it is the whole edge.</em> Two quantifiers, “for every” and “there is”. Now push a “not” through them. <em>There is a closed walk such that no piece has it as its whole edge.</em> On a torus, that is the true one: take the walk once around the tube.
+		On a sphere the following is true. <em>For every closed walk there is a patch of the sphere whose whole edge it is.</em> Two quantifiers, “for every” and “there is”. Now push a “not” through them. <em>There is a closed walk that is not the whole edge of any patch.</em> On a torus, that is the true one: take the walk once around the tube.
 	</p>
 	<p>
-		So to show that the torus is different, one walk is enough. But you have to show that <em>every</em> piece fails for it, and there are endlessly many. That is why it takes a whole theory, and this theory is homology.
+		So to show that the torus is different, one walk is enough. But you have to show that <em>every</em> patch fails for it, and there are endlessly many. That is why it takes a whole theory, and this theory is homology.
 	</p>
 </Example>
 
