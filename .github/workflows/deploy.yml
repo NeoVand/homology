@@ -38,6 +38,8 @@ jobs:
       - name: Build static site
         env:
           BASE_PATH: '/${{ github.event.repository.name }}'
+          # 39 chapters in two languages need more than Node's default of about 4 GB
+          NODE_OPTIONS: '--max-old-space-size=8192'
         run: npm run build
 
       - name: Upload Pages artifact
