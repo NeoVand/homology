@@ -243,6 +243,35 @@ export const works: Work[] = [
 		kind: 'web'
 	},
 	{
+		key: 'lamb2014',
+		authors: ['Evelyn Lamb'],
+		year: 2014,
+		title: 'Hyperbolic Quotes about Hyperbolic Geometry',
+		venue: 'Scientific American, Roots of Unity, 12 February 2014',
+		url: 'https://www.scientificamerican.com/blog/roots-of-unity/hyperbolic-quotes-about-hyperbolic-geometry/',
+		free: true,
+		kind: 'web'
+	},
+	{
+		key: 'hamming1950',
+		authors: ['Richard W. Hamming'],
+		year: 1950,
+		title: 'Error detecting and error correcting codes',
+		venue: 'Bell System Technical Journal 29(2), 147–160',
+		doi: '10.1002/j.1538-7305.1950.tb00463.x',
+		kind: 'paper'
+	},
+	{
+		key: 'miller-logic',
+		authors: ['Jeff Miller'],
+		year: 2026,
+		title: 'Earliest Uses of Symbols of Set Theory and Logic',
+		venue: 'MacTutor History of Mathematics Archive, University of St Andrews (accessed December 2026)',
+		url: 'https://mathshistory.st-andrews.ac.uk/Miller/mathsym/set/',
+		free: true,
+		kind: 'web'
+	},
+	{
 		key: 'khayyam1077',
 		authors: ['Omar Khayyam'],
 		year: 1077,

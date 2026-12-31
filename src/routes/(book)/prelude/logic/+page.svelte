@@ -22,6 +22,9 @@
 	import WasonCards from '$lib/figures/prelude/logic/WasonCards.svelte';
 	import QuantifierDuel from '$lib/figures/prelude/logic/QuantifierDuel.svelte';
 	import NegationMachine from '$lib/figures/prelude/logic/NegationMachine.svelte';
+	import WordDistance from '$lib/figures/prelude/logic/WordDistance.svelte';
+	import WhyLadder from '$lib/figures/prelude/logic/WhyLadder.svelte';
+	import OtherSide from '$lib/figures/prelude/logic/OtherSide.svelte';
 
 	const reading = [
 		{
@@ -95,13 +98,16 @@
 	happens infinitely far away, where nobody has ever looked.
 </p>
 
-<History title="Two thousand years of trying">
+<History title="Two thousand years of trying" people="farkas-bolyai,janos-bolyai,lobachevsky">
 	<p>
 		Euclid himself seems to have used it as late as he could: his first twenty-eight propositions do without it. After him, people tried for two thousand years to prove it from the others. Omar Khayyam, who is better known for his verses, finished a commentary on Euclid’s postulates in 1077. He looked at a four-sided figure with two right angles at the bottom and two equal sides, and asked about the angles at the
 		top: are they right, too, or larger, or smaller <Cite k="khayyam1077" />? He ruled out the last two, with the help of an assumption of his own, and on the way he found out things about geometries that nobody knew yet <Cite k="oconnor-robertson-khayyam" />.
 	</p>
 	<p>
 		Carl Friedrich Gauss had come to the conclusion by 1817 that it cannot be done, and told hardly anybody. Nikolai Lobachevsky in Kazan published it in 1829, and János Bolyai in 1832, each without knowing of the other. Bolyai had written to his father that he had created a strange new world out of nothing <Cite k="oconnor-robertson-noneuclidean" />.
+	</p>
+	<p>
+		His father, Farkas, had given the parallels years of his own life, and had begged him to keep away from them: “I have traversed this bottomless night, which extinguished all light and joy of my life. I entreat you, leave the science of parallels alone” <Cite k="lamb2014" />. The son did what sons do. He went on.
 	</p>
 </History>
 
@@ -131,6 +137,21 @@
 <p>
 	You have already played such a game. In <Ref to="prelude/distance" hash="three-rules" /> we said that whatever keeps three rules may call itself a distance. It is never zero between different points, it is the same there and back, and a detour is never shorter. These three rules are axioms, and together they are a definition. The bird, the taxi and the king keep them all. And now comes the reward: whatever we prove from the three
 	rules alone is true for the bird, the taxi and the king at once, and for every distance that somebody will invent next year.
+</p>
+
+<p>
+	There is one that you might not expect. Take two words of the same length and count the places where they differ. From <em>lemma</em> to <em>llama</em> it is two: the second letter and the third. This, too, is a distance, and it keeps all three rules. Richard Hamming used it in 1950 to find out how badly a message has been damaged on its way, and computers have done so ever since <Cite k="hamming1950" />.
+</p>
+
+<Figure title="From a lemma to a llama" hint="Type your own words · go by way of a third one" num="0.8.2">
+	<WordDistance />
+	{#snippet caption()}
+		The distance between two words is the number of places where they differ. It is zero only when both words are the same, it is the same there and back, and whoever goes by way of a third word never has to change fewer letters. (Why not? Every place where the two words differ must have been changed on at least one of the two parts of the way.)
+	{/snippet}
+</Figure>
+
+<p>
+	Let us try out the reward. Say two places are both at most \(3\) away from you. How far can they be from each other? At most \(6\), because one could always go from one to the other by way of you, and a detour is never shorter. Look at what we have used: not a single street, and not a single letter. Only the rules. So we have proved it for the bird, for the taxi, and for the llama.
 </p>
 
 <p>
@@ -174,7 +195,7 @@
 	Lemma, proposition, theorem and corollary all have proofs, and logic makes no difference between them. The tag only tells you what the author thinks of it. What really counts is what stands on what. Here are two families. The first is about triangles, and the second is the one that this book is going to build.
 </p>
 
-<Figure title="A family of statements" hint="Click a statement and see what it stands on · then take one away" num="0.8.2">
+<Figure title="A family of statements" hint="Click a statement and see what it stands on · then take one away" num="0.8.3">
 	<FamilyTree />
 	{#snippet caption()}
 		The ground is at the bottom, and every line is a real use in a real proof. Choose a corollary, and everything that it stands on lights up, down to the axioms. Then take away the axiom of the one parallel: the angle sum falls and everything above it, but the lemma beside it stays, because it never needed it.
@@ -292,7 +313,7 @@
 	broken in exactly one situation, when \(P\) happens and \(Q\) does not. In every other situation the promise is kept.
 </p>
 
-<Figure title="Promises kept and broken" hint="Judge each situation · then compare the columns" num="0.8.3">
+<Figure title="Promises kept and broken" hint="Judge each situation · then compare the columns" num="0.8.4">
 	<PromiseCards />
 	{#snippet caption()}
 		The promise \(P\Rightarrow Q\) in four situations. Only the second card breaks it. The last two, with no rain at all, keep it
@@ -380,12 +401,11 @@
 
 <p>Can you do better than somebody who looks out of the window? Try the next puzzle before you read its explanation. Most people get it wrong the first time.</p>
 
-<Figure title="Which cards must you turn over?" hint="Tap the cards you would turn · then check" num="0.8.4">
+<Figure title="Which cards must you turn over?" hint="Tap the cards you would turn · then check" num="0.8.5">
 	<WasonCards />
 	{#snippet caption()}
-		A version of the psychologist Peter Wason’s selection task (1966). The rule is a promise \(P\Rightarrow Q\) with \(P\) =
-		“even” and \(Q\) = “gold”. Only two cards can break it: the even card (check \(P\Rightarrow Q\)) and the violet card (check the
-		contrapositive, “not gold ⇒ not even”). Turning the gold card tests the converse, which nobody promised.
+		The psychologist Peter Wason tried out such cards in 1966, with letters and numbers, and hardly anybody got them right. The promise is \(P\Rightarrow Q\), with \(P\) = “it rains” and \(Q\) = “the street gets wet”. Only two cards can break it: the rain (check \(P\Rightarrow Q\)) and the dry street (check the
+		contrapositive, “dry ⇒ no rain”). Turning over the wet street tests the converse, which nobody promised. With numbers and colours it is the same puzzle in other clothes: \(P\) = “even”, \(Q\) = “gold”.
 	{/snippet}
 </Figure>
 
@@ -432,6 +452,12 @@
 		x\in\R,\ x^2=4\)” is false: there are two.
 	</li>
 </ul>
+
+<History title="The E that looks the other way" people="peano">
+	<p>
+		Giuseppe Peano turned the E round in 1897. For “every” there was no such symbol yet; one put the letter in brackets, like \((x)\), and that had to do. The A was only stood on its head in 1935, by Gerhard Gentzen, so that Peano’s \(\exists\) should have company <Cite k="miller-logic" />.
+	</p>
+</History>
 
 <p>
 	The phrase “\(\in\R\)” names the <em>domain</em>, the collection from which the variable takes its values, and it matters:
@@ -483,7 +509,7 @@
 	who moves when. The statement is true exactly when you have a strategy that always wins.
 </p>
 
-<Figure title="The quantifier duel" hint="Play several rounds · then swap the order of the quantifiers" num="0.8.5">
+<Figure title="The quantifier duel" hint="Play several rounds · then swap the order of the quantifiers" num="0.8.6">
 	<QuantifierDuel />
 	{#snippet caption()}
 		The claim in play is \(x+y=0\), for integers. With \(\forall x\ \exists y\), the Sceptic chooses \(x\) first and you reply, and
@@ -516,7 +542,7 @@
 	\(\neg(P\Rightarrow Q)\equiv P\wedge\neg Q\).
 </p>
 
-<Figure title="The negation machine" hint="Step through · choose another statement" num="0.8.6">
+<Figure title="The negation machine" hint="Step through · choose another statement" num="0.8.7">
 	<NegationMachine />
 	{#snippet caption()}
 		The \(\hole{\neg}\) moves inward one step at a time; each step uses one rule (lit up below), and what just changed is shown in
@@ -549,6 +575,23 @@
 		</li>
 	</ul>
 </Warning>
+
+<h2 id="all-the-way-down">All the way down</h2>
+
+<p>
+	Now we have all the words. So let us ask once more like the child at the beginning, and this time about the question of this whole course. You need not understand every answer yet. Only look at which kind of sentence it is, and what it leans on.
+</p>
+
+<Figure title="Asking like a child" hint="Ask “why?” until there is no more answer" num="0.8.8">
+	<WhyLadder />
+	{#snippet caption()}
+		A corollary leans on a theorem, the theorem on a lemma, the lemma on a definition, and the definition on another lemma. Under every answer stands the chapter in which it is explained properly.
+	{/snippet}
+</Figure>
+
+<p>
+	The last answer is the same as that of the tired grown-up. But now everybody knows what it means: this is where we start, and everything above stands on it. A mathematics book is not a pile of true sentences. It is a building, and every sentence in it can tell you what it is standing on.
+</p>
 
 <p>
 	So now we know what the sentences say. But how does one get from the first sentence to the last? How can a few lines be certain about infinitely many numbers, or about every walk on a torus? That is what <Ref to="prelude/proofs" /> is about.
@@ -638,6 +681,22 @@
 			(a) True, vacuously: there is no element to check. (b) True: the hypothesis is false, so the promise cannot be broken (and the
 			conclusion happens to be true anyway). (c) False: the hypothesis is true and the conclusion false, which is the one way to break a
 			promise.
+		</p>
+	{/snippet}
+</Exercise>
+
+<Exercise level={1} title="Three people on a train">
+	<p>
+		Three people look out of the window of a train and see a llama. “The llamas here are black”, says the first. “No”, says the second, “some of the llamas here are black.” The third is a mathematician: “There is at least one llama here, and at least one side of it is black.”
+	</p>
+	<OtherSide />
+	<p>Write down what each of them claims, with \(\forall\) and \(\exists\). Which of these claims go further than what they saw? Then look at the llama from the other side: who was right?</p>
+	{#snippet solution()}
+		<p>
+			The first claims: \(\forall\) llama \(x\) here, \(x\) is black. That goes much further than one llama. The second claims: \(\exists\) llama \(x\) here, \(x\) is black. (Strictly speaking even more than one, because of the plural.) That goes further, too, for they saw only one side of it. The third claims: \(\exists\) llama \(x\) here, \(\exists\) side \(s\) of \(x\), \(s\) is black. That is exactly what they saw.
+		</p>
+		<p>
+			Seen from the other side, the llama is white. So it is not a black llama, and the first claim is false: a single counterexample is enough. The second claim has lost its witness. It may still be true, but only if somebody finds another llama that is black all over. The mathematician was right.
 		</p>
 	{/snippet}
 </Exercise>
