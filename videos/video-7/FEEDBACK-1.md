@@ -14,7 +14,7 @@ Times are those of the first version. Tick a line only when it was seen in the f
 | ☑ | 0:45 | Watch without the chain |
 | ☑ | all | Cyan for numbers and words works on dark blue, not on wood. Other colours there |
 | ☑ | all | The wooden table is not needed everywhere: drop it where it adds nothing, back to the simple night of the earlier videos |
-| ☐ | 1:27 | Camera moves to the house: the paving flickers for a moment |
+| ☑ | 1:27 | Camera moves to the house: the paving flickers for a moment |
 | ☑ | 2:00 | The strip with the sentence covers the bottom of al-Khwarizmi's page. Smaller, nothing covered (same for all pages on the table) |
 | ☑ | 2:20 | Quill: the ink does not appear exactly at its tip |
 | ☑ | 2:50 | Recorde's equals sign: the highlight eats the two lines. Draw a line around it, or a very light marker; mark the long equals signs in the lines below too, and say that his were much longer than ours |

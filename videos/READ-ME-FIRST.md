@@ -68,6 +68,8 @@ handoff, and sends the shorts thread a message.
 
 ## Where things stand
 
+- **31 December 2026: video 7, part 1 of 3 (24:54) is delivered, waiting for the user's sign-off** (`video7-part1`, 4K in eight pieces and 1080p). All 37 points of `video-7/FEEDBACK-1.md` are ticked off. Both thumbnails say “Part 1”; parts 2 and 3 use the same layout. After the sign-off: the new pieces in `FOR-THE-BOOK.md`, the hand-over to the Shorts thread, then part 2 (`NEXT.md`). ElevenLabs quota is nearly used up.
+
 | Video | State |
 | --- | --- |
 | 1–4 | finished and accepted |
