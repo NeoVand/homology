@@ -1,5 +1,8 @@
 // three ways for a why: down for ever, round in a circle, or somebody says: here
-import { THREE, type Shot, words, seg, win, key, lerp, V, bead } from './kit';
+import { THREE, type Shot, words, seg, win, key, lerp, V, bead, ball, ring, setGlassFade } from './kit';
+import { stand } from '../v7/hs';
+import { card } from './geo';
+import { pic } from './pic';
 import { Flight, ground } from './stairs';
 import { Endless } from '../v1/endless';
 import { parts } from '../v7/parts';
@@ -32,11 +35,28 @@ export const shots: Record<string, Shot> = {
 		}
 	},
 	parts2: {
-		a: T.sec - 0.35, b: w('all the way down', true) + 1.5,
+		a: T.sec - 0.35, b: w('and then about the') - 0.35,
 		async make(s) {
 			const P = await parts(s), sm = w('and then about the'), small = w('if and every'), ne = w("you don't need to"), en = w('and at the end') , wi = [w('axiom definition'), w('axiom definition') + 0.25, w('lemma theorem corollary'), w('lemma theorem corollary') + 0.55];
 			s.on((t) => { s.orbit(0, 0, 14); const up = seg(t, s.a, s.a + 1.0), end = 1 - seg(t, s.b - 0.7, s.b - 0.05), k = up * end; P.at(t, [k, k, k], wi.map((a) => seg(t, a - 0.1, a + 0.6)), [0, 1, 0], -1); void [sm, small, ne, en]; });
 			void bead;
+		}
+	},
+	/* the small words, and what waits at the end */
+	small: {
+		a: w('and then about the') - 0.35, b: w('and at the end') - 0.35,
+		async make(s) {
+			const D = stand(s), i0 = w('and every'), i1 = w('and there is'), a0 = w('if and every'), X = [430, 960, 1490], c = X.map((_, i) => card(D.g, 2, 70 + i)), q = [s.word('if', { x: X[0], y: 520, s: 210, it: true, c: '#f6efdd', in: [a0 - 0.1, 0.6] }), s.tex('\\forall', { x: X[1], y: 525, s: 230, c: '#f3c46c', in: [i0 - 0.05, 0.6] }), s.tex('\\exists', { x: X[2], y: 525, s: 230, c: '#5fd6cf', in: [i1 - 0.05, 0.6] })];
+			s.on((t) => { s.orbit(0, 0, 14); D.at(); const end = 1 - seg(t, s.b - 0.6, s.b - 0.05); c.forEach((k, i) => { const a = [a0, i0, i1][i], y = 540 + 8 * Math.sin(0.9 * t + i); k.at(t, D.P(X[i], y), 400 / D.U, 460 / D.U, seg(t, s.a + 0.1 + 0.15 * i, s.a + 0.8 + 0.15 * i) * end, 0.2 + 0.7 * win(t, a - 0.1, a + 1.0, 0.25, 0.7), 0); q[i].q.y = y - 10; q[i].o = end; }); });
+		}
+	},
+	again: {
+		a: w('and at the end') - 0.35, b: words('ground')('the most famous ground') - 0.4,
+		async make(s) {
+			const R = await pic(s, 'child', 20, { rim: 0.92 }), N = await pic(s, 'meadow', 1), D = stand(s), S = ball(1.0) as any, T0 = ring(0.86, 0.36) as any, SG = new THREE.Group(), TG = new THREE.Group(), q = w("why isn't a sphere"), to = w('sphere a torus') + 0.55, dn = w('and we\'ll go all'); SG.add(S); TG.add(T0); D.g.add(SG, TG);
+			s.on((t) => { s.orbit(0, 0, 14); D.at(); const up = seg(t, s.a, s.a + 1.1), end = 1 - seg(t, s.b - 0.7, s.b - 0.05), z = key(t, [[s.a - 1, 1.42], [dn, 1.62], [s.b + 1, 1.72]]), sc = z * 1.309, cx = 960 + (768 - 779) * sc, cy = 540 + (512 - 372) * sc, Q = (x: number, y: number): [number, number] => [cx + (x - 768) * sc, cy + (y - 512) * sc], a = Q(444, 67), b = Q(1113, 624), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; R.at({ x: cx, y: cy, w: 1536 * sc, k: up * end, l: 0.9 }); N.at({ x: mx - 300 * sc, y: my + 210 * sc, w: 1900 * sc, k: up * end, l: 0.75, clip: [a[0], a[1], b[0], b[1]] });
+				const u = sc / 1.95, fl = 10 * Math.sin(0.9 * t); [SG, TG].forEach((o, i) => { o.position.copy(D.P(mx + (i ? 165 : -165) * sc + 14, my - 40 + (i ? -fl : fl))); o.scale.setScalar(1.05 * u); }); SG.rotation.set(0.3, 0.3 * t, 0); TG.rotation.set(0.85, 0.2 * t, 0.05); setGlassFade(S, seg(t, q - 0.2, q + 0.7) * end); setGlassFade(T0, seg(t, to - 0.2, to + 0.7) * end); });
+			void win;
 		}
 	}
 };
