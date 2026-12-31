@@ -9,6 +9,6 @@ const P = plan as unknown as Plan, w = words('x'), t0 = w('the people who') - 0.
 const pl = (...k: [number, number][]): Plan => ({ end: 0, parts: k.slice(1).map((q, i) => ({ at: [k[i][0], q[0]], film: [k[i][1], q[1]] })) }) as Plan;
 /* the mark keeps the time of the short, whatever the film's clock does */ const mark = (y = 1290, x = 850) => (s: any, _F: any, now: any) => cornerMark({ layer: s.layer, on: (f: any) => s.on(() => f(now())) } as any, P.end - 2.7, 190, x, y, 2);
 export const shots: Record<string, Shot> = {
-	eyes: film(S.eyes, { a: 0, b: t0, plan: P, keys: [[0, S.eyes.a + 0.9]], z: 1.2, y: 740, fin: 0 }),
+	eyes: film(S.eyes, { a: 0, b: t0, plan: { end: 0, parts: [{ at: [0, 2.7], film: [461.45, 463.3] }, { at: [3.7, 17.3], film: [467.14, 480.74] }] } as any, z: 1.2, y: 740, fin: 0 }),
 	slow: film(S.notslow, { a: t0, b: P.end, plan: P, hold: 6, z: 0.72, y: 740, fout: 0.5, extra: mark() })
 }; void seg; void lerp; void pl; void mark; void THREE; void rise;
