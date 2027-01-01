@@ -44,7 +44,7 @@ def wait(names,redo=None):
             for n in left: redo(n)
         if left: time.sleep(12)
 def pieces():
-    s=json.load(open(Q['sc'])); F=60; return [(n,k) for n,a,b in s if (n!='city' or EP!='v1') for k in range(-(-(round(b*F)-round(a*F))//300))]
+    s=json.load(open(Q['sc'])); F=60; return [(n,k) for n,a,b in s if (n!='city' or EP!='v1') for k in range(-(-(round(b*F)-round(a*F))//Q.get('pc',{}).get(n,300)))]
 def get(name,to):
     size=call('GET',f"/list/{st['run']}").json()[name]; C=24<<20
     with open(to+'.part','wb') as fh:
@@ -66,9 +66,9 @@ if __name__=='__main__':
         start('small',[job(*p) for p in J]); wait([f'{n}-{k}' for n,k in J],lambda m:start('small',[job(m.rsplit('-',1)[0],int(m.rsplit('-',1)[1]))]))
         R={k for n,a,b in json.load(open(Q['sc'])) if n in W for k in range(1,N+1) if NF*k//N>round(a*60)-60 and NF*(k-1)//N<round(b*60)+60}; print('FILMED; parts',*sorted(R)); open(EP+'/redo.txt','w').write(' '.join(map(str,sorted(R))))
     elif c=='join':     # every part on a machine of its own: the 4K part and, from it, the same part in 1080p. A small bundle with a new name makes warm machines look at the shelf again.
-        f=f'jb{os.getpid()}.tgz'; subprocess.run(['tar','-czf',f,TR,'-C','/',*[(S0+'/'+p)[1:] for p in ('series/full2.py','series/bg-full.png','series/'+FJ,'series/'+Q['sc'],f'series/{EP}/notes-full',f'film/v1/src/routes/{EP}/notes.json')]],check=True); b=open(f,'rb').read(); os.remove(f); B=f"{st['bundle']}-j{int(time.time())}"; call('PUT',f'/bundle/{B}/0',data=b)
+        f=f'jb{os.getpid()}.tgz'; subprocess.run(['tar','-czf',f,TR,'-C','/',*[(S0+'/'+p)[1:] for p in ('series/full2.py','series/bg-full.png','series/'+FJ,'series/'+Q['sc'],f'series/{EP}/notes-full',*([f'series/{EP}/patch'] if os.path.isdir(f'{EP}/patch') else []),f'film/v1/src/routes/{EP}/notes.json')]],check=True); b=open(f,'rb').read(); os.remove(f); B=f"{st['bundle']}-j{int(time.time())}"; call('PUT',f'/bundle/{B}/0',data=b)
         P=[k for k in range(1,N+1) if len(sys.argv)<3 or str(k) in sys.argv[2:]]
-        def J(k): return {'name':f'part-{k}','cmd':f'mkdir -p series/{EP}/vseg series/{EP}/parts; ln -sf $RUN/full-*-[0-9][0-9].* series/{EP}/vseg/; cd series; python3 full2.py full {k}/{N} && ffmpeg -v error -y -i {EP}/parts/full-{k}.mp4 -vf scale=1920:1080:flags=lanczos -c:v libx264 -preset medium -crf 17 -x264-params aq-mode=3 -g 120 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv {EP}/parts/mid-{k}.mp4','out':[f'series/{EP}/parts/full-{k}.mp4',f'series/{EP}/parts/mid-{k}.mp4']}
+        def J(k): return {'name':f'part-{k}','cmd':f'mkdir -p series/{EP}/vseg series/{EP}/parts; find $RUN -maxdepth 1 -name "full-*-[0-9]*.*" -exec ln -sf -t series/{EP}/vseg {{}} +; cd series; python3 full2.py full {k}/{N} && ffmpeg -v error -y -i {EP}/parts/full-{k}.mp4 -vf scale=1920:1080:flags=lanczos -c:v libx264 -preset medium -crf 17 -x264-params aq-mode=3 -g 120 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv {EP}/parts/mid-{k}.mp4','out':[f'series/{EP}/parts/full-{k}.mp4',f'series/{EP}/parts/mid-{k}.mp4']}
         def go(ks): r=call('POST','/run',json={'bundle':B,'run':st['run'],'size':'small','jobs':[J(k) for k in ks]}).json(); st['calls'].update({n:i for n,i in r['calls']}); save()
         go(P); wait([f'part-{k}' for k in P],lambda n:go([int(n[5:])])); print('PARTS READY')
     elif c=='mux':      # all parts and the sound into one film, on the shelf in the cloud

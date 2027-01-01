@@ -2,14 +2,16 @@
 import subprocess,json,glob,sys,os,numpy as np
 mode=sys.argv[1]; Q=json.load(open('film.json')); V=Q['v']; W,H=(1920,1080) if mode=='mid' else (3840,2160); FPS=60; END=Q['end']; NF=Q['nf']; FB=W*H*3//2; os.makedirs(V+'/parts',exist_ok=True)
 S=[(n,round(a*FPS),round(b*FPS)) for n,a,b in json.load(open(Q['sc']))]
+import re
+def pcs(n,x): return sorted((f for f in glob.glob(f'{V}/vseg/{mode}-{n}-*.{x}') if re.fullmatch(r'\d\d+',os.path.basename(f)[len(f'{mode}-{n}-'):-len(x)-1])),key=lambda f:int(f.rsplit('-',1)[1].split('.')[0]))      # a scene may have more than a hundred pieces
 MISS=set()
 if sys.argv[2]!='join':        # the exact first and last picture of every scene, as it was filmed
     for i,(n,a,b) in enumerate(S):
-        P=[json.load(open(f)) for f in sorted(glob.glob(f'{V}/vseg/{mode}-{n}-[0-9][0-9].done'))]; ok=P and all(x['e']==y['f'] for x,y in zip(P,P[1:])) and abs(P[0]['f']-a)<2 and abs(P[-1]['e']-b)<2
+        P=[json.load(open(f)) for f in pcs(n,'done')]; ok=P and all(x['e']==y['f'] for x,y in zip(P,P[1:])) and abs(P[0]['f']-a)<2 and abs(P[-1]['e']-b)<2
         if ok: S[i]=(n,P[0]['f'],P[-1]['e'])
         else: MISS.add(n)   # not all filmed yet: matters only for the parts in which this scene is
 VF='scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=tv:out_range=tv,format=yuv420p'
-def files(n): return sorted(glob.glob(f'{V}/vseg/{mode}-{n}-[0-9][0-9].mkv'))
+def files(n): return pcs(n,'mkv')
 if sys.argv[2]=='join':
     n=len(glob.glob(f'{V}/parts/{mode}-[0-9]*.mp4')); open(V+'/parts/l.txt','w').write(''.join(f"file '{mode}-{k+1}.mp4'\n" for k in range(n)))
     out=f"{Q['out']}-{mode}.mp4"; subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-i',V+'/parts/l.txt','-i',V+'/film.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','320k','-movflags','+faststart','-t',str(END),out],check=True); print(subprocess.run(['ffprobe','-v','error','-show_entries','stream=codec_name,nb_frames,duration:format=duration,size','-of','csv=p=0',out],capture_output=True,text=True).stdout); sys.exit()
@@ -20,7 +22,7 @@ bg=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'bg-{mode}.png','-v
 class Src:
     def __init__(s,n,a,f):      # reads scene n (first film frame a) from film frame f on
         L=files(n); off=f-a
-        j=off//300; L=L[j:]; off-=300*j
+        pc=Q.get('pc',{}).get(n,300) if mode=='full' else 300; j=off//pc; L=L[j:]; off-=pc*j
         t=f'{V}/parts/{mode}-{k}-{n}.txt'; open(t,'w').write(''.join(f"file '{os.path.abspath(x)}'\n" for x in L)); s.p=subprocess.Popen(['ffmpeg','-v','error','-f','concat','-safe','0','-i',t,'-vf',(f'trim=start_frame={off},setpts=PTS-STARTPTS,' if off else '')+VF,'-fps_mode','passthrough','-f','rawvideo','-'],stdout=subprocess.PIPE,bufsize=FB); s.n=n; s.f=f
     def get(s):
         d=s.p.stdout.read(FB); assert len(d)==FB,s.n; f=s.f; s.f+=1; q=f'{V}/patch/{s.n}-{f}.jpg'      # a single picture that was filmed again replaces the one in the piece; it goes the same way through the colours
