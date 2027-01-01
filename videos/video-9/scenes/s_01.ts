@@ -5,6 +5,11 @@ import { H, TH, at, isDark, ix, match, over, rng, squares, tiles, type Dom, type
 import { pic } from '../v8/pic';
 import { building } from '../v8/building';
 import { dominoes } from '../v8/dominoes';
+import { stones, type Hop } from './stones';
+import { llama3 } from '../v8/llama3';
+import { poinc, ahead, spin } from './poinc';
+import { F } from './room';
+import { inRoom, DOM } from './s_11';
 const w = words('board');
 const B = { box: w("and here's a box"), every: w('every domino covers'), sixty: w('there are sixty four'), should: w('so thirty two dominoes'), do_: w('and they do'), ways: w('there are almost'), saw: w("and now i'll saw"), c1: w('this one and the one'), c2: w('the one on the opposite'), left: w('that leaves sixty two'), n31: w('and thirty one dominoes do'), still: w('do they still fit'), try_: w("let's try"), h1: w('here and here and here'), no: w('no two squares'), two: w('two squares are left over'), next: w('next to each other'), more: w('once more'), again: w('again two'), eve: w('you could try all'), what: w('what do you know'), very: w('maybe the very next'), col: w('so look at the colors'), wher: w('wherever you put a domino'), light: w('one light square and one dark'), dark: w("one dark one it can't"), cant: w("it can't do anything"), so31: w('so thirty one dominoes'), l31: w('thirty one light squares and'), d31: w('thirty one dark ones'), which: w('and which two did'), td: w('two dark ones'), l32: w('so there are thirty two light'), d30: w('and only thirty dark'), fit: w("it doesn't fit"), year: w('not today and not'), proof: w('and that was a proof'), few: w('a few sentences and nobody'), ever: w('ever has to try'), mill: w("and it's just as true"), how: w('how can that be'), lines: w('how can a few lines'), endl: w('about endlessly many'), q: w("that's the question for"), third: w('this is the third'), first: w('the first one was'), second: w('and the second one'), begin: w('but you can begin'), shapes: w("we'll look at the shapes"), llama: w("we'll prove that all"), wrong: w('and then find out'), end: w('and at the end'), fly: w("we'll fly into a space"), man: w('the man who invented') };
 const ALL: Sq[] = Array.from({ length: 64 }, (_, n) => [n % 8, Math.floor(n / 8)] as Sq), cut = ([i, j]: Sq) => (i === 0 && j === 0) || (i === 7 && j === 7), LEFT = ALL.filter((q) => !cut(q));
@@ -70,6 +75,36 @@ export const shots: Record<string, Shot> = {
 			});
 			void [B.ever, B.endl, B.q, lerp];
 		}
+	},
+	/* three parts behind three arches: this is the third; but one can begin here */
+	arches: {
+		a: B.third - 0.3, b: B.shapes - 0.2,
+		async make(s) {
+			const ARCH = [[207, 620], [749, 1167], [1297, 1710]], AY = [134, 940], F = await pic(s, 'trip', 20, { rim: 0.75 }), P1 = await pic(s, 'p_recorde', 3), g3 = new THREE.Group(); s.add(g3); const HB = building(s, 3), DM = dominoes(g3, 15, 5, 0.11), lb = ['Part 1', 'Part 2', 'Part 3'].map((x, i) => s.word(x, { x: 0, y: 0, s: 84, c: i === 2 ? '#f3c46c' : '#e6d3ad', it: true })), FV = 540 / Math.tan((12 * Math.PI) / 180);
+			s.on((t) => {
+				const z = key(t, [[s.a - 1, 1.02], [B.first - 0.5, 1.05], [B.first + 1.3, 1.46], [B.second + 1.3, 1.46], [B.begin + 1.1, 1.62], [s.b + 1, 1.68]]), fx = key(t, [[s.a - 1, 960], [B.first - 0.5, 960], [B.first + 1.3, 660], [B.second - 0.3, 660], [B.second + 1.2, 958], [B.begin - 0.2, 958], [B.begin + 1.3, 1330], [s.b + 1, 1332]]), fy = 545, up = seg(t, s.a, s.a + 0.9), end = 1 - seg(t, s.b - 0.55, s.b - 0.05), k = up * end, q = (x: number, y: number): [number, number] => [960 + (x - fx) * z, 540 + (y - fy) * z];
+				F.at({ x: q(960, 540)[0], y: q(960, 540)[1], w: 1920 * z, k }); const box = ARCH.map(([a, b]) => { const A = q(a - 4, AY[0] - 4), C = q(b + 4, AY[1] + 4); return [A[0], A[1], C[0], C[1]] as [number, number, number, number]; }), mid = box.map((b) => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]);
+				const pw = (box[0][2] - box[0][0]) * 1.06, go = seg(t, B.first + 0.2, B.second); P1.at({ x: mid[0][0], y: lerp(box[0][1] + (0.5 * pw * 1.28) / P1.asp - 2 * z, box[0][3] - (0.5 * pw * 1.28) / P1.asp + 2 * z, go), w: pw * 1.28, k, l: 0.80, clip: box[0] });
+				s.orbit(0, 7, 40, [0, 0, 0]); const put = (px: number, py: number) => { const e = s.cam.matrixWorld.elements, ux = new THREE.Vector3(e[0], e[1], e[2]), uy = new THREE.Vector3(e[4], e[5], e[6]), m = 40 / FV; return new THREE.Vector3().addScaledVector(ux, (px - 960) * m).addScaledVector(uy, (540 - py) * m); }, unit = (z * 40) / FV, dark = (i: number, b: number) => lerp(1, 0.0, 0) * (i === b ? 1 : 1);
+				void dark; HB.at(t, put(mid[1][0], box[1][3] - 96 * z), -0.30 + 0.05 * Math.sin(0.2 * t), 58 * unit, { k: k * (mid[1][0] > 2150 || mid[1][0] < -230 ? 0 : 1), lit: [0.9, 0.9, 0.9], on: [0.8, 0.8, 0.8, 0.8, 0.8], mir: 0 }); HB.light(s.cam);
+				g3.position.copy(put(mid[2][0], mid[2][1] + 190 * z)); g3.rotation.set(0.42, -0.62 + 0.03 * Math.sin(0.3 * t), 0); g3.scale.setScalar(39 * unit); DM.at(t - B.begin - 0.5, k * (mid[2][0] > 2200 ? 0 : 1)); lb.forEach((o, i) => { const c = q((ARCH[i][0] + ARCH[i][1]) / 2, 966); o.q.x = c[0]; o.q.y = c[1]; o.k = (44 * z) / 84; o.o = k * (1 - seg(c[1], 1046, 1066)); });
+			});
+		}
+	},
+	/* the shapes of proofs; the llamas; and a look into the space at the end */
+	shapes1: {
+		a: B.shapes - 0.2, b: B.llama - 0.1,
+		make(s) { const P = Array.from({ length: 8 }, (_, i): [number, number] => [-4.9 + 1.4 * i, 0.16 * Math.sin(1.9 * i)]), G = stones(s, P), T0 = B.shapes + 0.1, Q: Hop[] = P.map((_, i) => ({ i, t: T0 + 0.29 * i })); s.on((t) => { const k = seg(t, s.a, s.a + 0.5) * (1 - seg(t, s.b - 0.5, s.b - 0.03)); s.orbit(lerp(-10, 4, seg(t, s.a, s.b)), 18, 15.2, [0, 0.2, 0]); G.at(t, k, Q, { d: 0.27, arch: 0.5 }); }); }
+	},
+	llamas1: {
+		a: B.llama - 0.12, b: B.end - 0.15,
+		async make(s) {
+			const A = await llama3(s, { shells: 26, order: 14 }), C = await llama3(s, { shells: 26, order: 14 }), SH = [0, 1].map(() => { const u: any = { k: { value: 0 } }, m = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.7), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: u, vertexShader: 'varying vec2 q; void main(){ q=uv*2.-1.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'uniform float k; varying vec2 q; void main(){ float r=length(q); gl_FragColor=vec4(.004,.016,.035,.7*pow(max(0.,1.-r),1.5)*k); }' })); m.rotation.x = -Math.PI / 2; m.renderOrder = 5; s.add(m); return { m, u }; });
+			s.on((t) => { const k = seg(t, s.a, s.a + 0.6), end = 1 - seg(t, s.b - 0.6, s.b - 0.05); s.orbit(-4 + 1.0 * (t - s.a), 8, 8.0, [0, 0.95, 0], [0, 10]); const e = seg(t, B.llama + 0.1, B.wrong + 0.3), x = lerp(5.2, 1.0, e), v = Math.abs(lerp(5.2, 1.0, seg(t - 0.03, B.llama + 0.1, B.wrong + 0.3)) - x) / 0.03, mv = Math.min(1, v / 0.5), m2 = mv * mv * (3 - 2 * mv), lk = seg(t, B.llama + 1.0, B.llama + 1.9) - 0.4 * seg(t, B.wrong + 0.4, B.wrong + 1.2); A.at(t, V(-1.0, 0, 0), 0.18, 1, { stand: 1, yaw: 0.75 * lk, nod: 0.05 * Math.sin(0.6 * t), blink: Math.max(0, 1 - Math.abs((t % 2.9) - 0.2) * 9), ear: 0.5 * Math.sin(1.1 * t), breathe: 1 }, { k: k * end, coat: 0 }); C.at(t, V(x, 0, 0.1), lerp(-0.18, -Math.PI / 2, m2), 1, { way: 5.2 - x, stand: 1 - mv, yaw: (1 - mv) * -0.5 * seg(t, B.wrong + 0.3, B.wrong + 1.1), nod: 0.05 * Math.sin(0.5 * t + 1), ear: 0.5 * Math.sin(0.8 * t + 2), breathe: 1 }, { k: k * end, coat: 1 }); SH[0].m.position.set(-1.0, 0.004, 0); SH[1].m.position.set(x, 0.005, 0.1); SH.forEach((o) => (o.u.k.value = k * end)); });
+		}
+	},
+	space1: {
+		a: B.end - 0.17, b: w('who invented homology', true) + 1.25,
+		make(s) { const I = poinc(s, 1), at0 = inRoom(DOM); s.on((t) => { const k = seg(t, s.a, s.a + 0.8) * (1 - seg(t, s.b - 0.8, s.b - 0.05)), C = spin(ahead(F, 2, -(0.10 + 0.20 * (t - s.a))), 0.07 * Math.sin(0.5 * (t - s.a)), 0.12 * Math.sin(0.4 * (t - s.a)), 0); I.at(k, C, { dom: at0.clone().multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(0.5, 0.35 + 0.2 * (t - s.a), 0.3, 'YXZ'))), fov: 74, t }); }); void [B.fly, B.man]; }
 	}
 };
-void [pic, building, dominoes, B.few, B.ever, B.mill, B.how, B.lines, B.endl, B.q, B.third, B.first, B.second, B.begin, B.shapes, B.llama, B.wrong, B.end, B.fly, B.man];
