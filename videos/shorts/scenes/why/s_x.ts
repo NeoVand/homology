@@ -15,5 +15,5 @@ export const shots: Record<string, Shot> = {
 	endless: film(S.endless, { a: t2, b: t3, plan: P, z: 1, x: 540, y: 780 }),
 	round: film(S.round, { a: t3, b: t4, plan: P, z: 0.9, x: 540, y: 740 }),
 	floor: film(S.floor, { a: t4, b: t5, plan: P, z: 0.9, x: 540, y: 740 }),
-	axiom: film(S.axiom, { a: t5, b: P.end, plan: P, z: 1, x: 480, y: 770, hold: 6, fout: 0.5, extra: mark(1290, 870) })
+	axiom: film(S.axiom, { a: t5, b: P.end, plan: pl([t5, f("and that's how mathematics") + 0.7], [w('it picks a few'), f('it picks a few')], [P.end, f('it picks a few') + P.end - w('it picks a few')]), z: 1, x: 480, y: 770, hold: 6, fout: 0.5, extra: mark(1290, 870) })
 }; void seg; void lerp; void pl; void mark; void THREE; void rise;

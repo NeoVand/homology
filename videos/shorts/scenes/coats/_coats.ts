@@ -67,7 +67,7 @@ export const shots: Record<string, Shot> = {
 		a: I.trap - 0.35, b: I.course - 0.25,
 		async make(s) {
 			const B = await pic(s, 'cabby', 1, { rim: 0.6 }), D = stand(s), A = arrow(D.g, 'rose', { w: 0.055, order: 20 }), t1 = s.word('coats', { x: 560, y: 930, s: 84, c: IV, in: [I.coats - 0.1, 0.5] }), t2 = s.word('accidents', { x: 1300, y: 930, s: 84, c: IV, in: [I.acc + 0.5, 0.5] });
-			s.on((t) => { s.orbit(0, 0, 14); D.at(); const up = seg(t, s.a, s.a + 1.0), end = 1 - seg(t, s.b - 0.6, s.b - 0.05), z = key(t, [[s.a - 1, 1.16], [I.cnt, 1.08], [s.b + 1, 1.02]]), fx = key(t, [[s.a - 1, 850], [I.cnt, 900], [s.b + 1, 952]]), ft = seg(t, I.coats - 0.5, I.coats + 0.4); B.at({ x: 960 + (960 - fx) * z, y: 540 - 8 * z, w: 1920 * z, k: up * end, l: lerp(1.0, 0.74, ft), foot: 0 }); A.at(t, way(D.P(ux(365), uy(1284)), D.P(ux(500), uy(1284))), seg(t, I.acc + 0.1, I.acc + 0.9), end, 1); t1.o = t2.o = end; t1.k = 1 + 0.06 * win(t, I.away, I.away + 1.0, 0.2, 0.4); });
+			s.on((t) => { s.orbit(0, 0, 14); D.at(); const up = seg(t, s.a, s.a + 1.0), end = 1 - seg(t, s.b - 0.6, s.b - 0.05), z = key(t, [[s.a - 1, 1.16], [I.cnt, 1.08], [s.b + 1, 1.02]]), fx = key(t, [[s.a - 1, 850], [I.cnt, 900], [s.b + 1, 952]]), ft = seg(t, I.coats - 0.5, I.coats + 0.4); B.at({ x: 960 + (960 - fx) * z, y: 540 - 8 * z, w: 1920 * z, k: up * end, l: lerp(1.0, 0.74, ft), foot: 0 }); A.at(t, way(D.P(ux(365), uy(1284)), D.P(ux(500), uy(1284))), 0, 0, 1); t1.o = t2.o = end; t1.k = 1 + 0.06 * win(t, I.away, I.away + 1.0, 0.2, 0.4); });
 		}
 	},
 	/* of course it was the rain: people put on coats, and the road gets slippery */

@@ -72,18 +72,18 @@ What comes next, and from every film: `PLAN.md`. The user thinks that a film can
 **Keep making them** (the user, same day): don’t wait for a reaction between two sets. Hunt for more, above all in films 1, 2 and 3.
 
 **After 47** (30 December 2026): films 1 to 6 have 6, 8, 7, 9, 9 and 8 shorts. Still untouched: solids that all give 2 (close to 1-1), a radian, what multiplication does to a wave, a hundred pages too late. Film 7 waits until it is signed off.
-| 8 | `short-8-1-black-llama-in-scotland` | `scenes/*/spec.py` | Are All Llamas in Scotland Black? | being filmed |
-| 8 | `short-8-2-four-cards` | `scenes/*/spec.py` | Four Cards. Nearly Everybody Gets This Wrong. | being filmed |
-| 8 | `short-8-3-back-of-your-own-head` | `scenes/*/spec.py` | Look Straight Ahead and See the Back of Your Own Head | being filmed |
-| 8 | `short-8-4-his-father-begged-him` | `scenes/*/spec.py` | His Father Begged Him to Stop. He Didn’t. | being filmed |
-| 8 | `short-8-5-dangerous-coats` | `scenes/*/spec.py` | Were Coats Dangerous in London? | being filmed |
-| 8 | `short-8-6-from-lemma-to-llama` | `scenes/*/spec.py` | How Far Is It from a Lemma to a Llama? | being filmed |
-| 8 | `short-8-7-a-hat-and-a-saddle` | `scenes/*/spec.py` | You Can Make Another World out of Paper | being filmed |
-| 8 | `short-8-8-take-one-stone-away` | `scenes/*/spec.py` | Take One Stone Away, and the Lights Go Out | being filmed |
-| 8 | `short-8-9-past-alaska` | `scenes/*/spec.py` | Why Does the Flight to Tokyo Go Past Alaska? | being filmed |
-| 8 | `short-8-10-the-map-that-cheats` | `scenes/*/spec.py` | This Map Is Cheating, and It Has To | being filmed |
-| 8 | `short-8-11-keep-asking-why` | `scenes/*/spec.py` | There Are Only Three Ways “Why?” Can End | being filmed |
-| 8 | `short-8-12-two-towns` | `scenes/*/spec.py` | Same Words, Another Order, and You’d Move Away | being filmed |
-| 8 | `short-8-13-only-curious` | `scenes/*/spec.py` | Einstein Needed It. Riemann Was Only Curious. | being filmed |
-| 8 | `short-8-14-is-the-bishop-right` | `scenes/*/spec.py` | Is It True That a Bishop Moves Diagonally? | being filmed |
-| 8 | `short-8-15-two-fs` | `scenes/*/spec.py` | “Iff” Isn’t a Typo | being filmed |
+| 8 | `short-8-1-black-llama-in-scotland` | `scenes/*/spec.py` | Are All Llamas in Scotland Black? | with the user |
+| 8 | `short-8-2-four-cards` | `scenes/*/spec.py` | Four Cards. Nearly Everybody Gets This Wrong. | with the user |
+| 8 | `short-8-3-back-of-your-own-head` | `scenes/*/spec.py` | Look Straight Ahead and See the Back of Your Own Head | with the user |
+| 8 | `short-8-4-his-father-begged-him` | `scenes/*/spec.py` | His Father Begged Him to Stop. He Didn’t. | with the user |
+| 8 | `short-8-5-dangerous-coats` | `scenes/*/spec.py` | Were Coats Dangerous in London? | with the user |
+| 8 | `short-8-6-from-lemma-to-llama` | `scenes/*/spec.py` | How Far Is It from a Lemma to a Llama? | with the user |
+| 8 | `short-8-7-a-hat-and-a-saddle` | `scenes/*/spec.py` | You Can Make Another World out of Paper | with the user |
+| 8 | `short-8-8-take-one-stone-away` | `scenes/*/spec.py` | Take One Stone Away, and the Lights Go Out | with the user |
+| 8 | `short-8-9-past-alaska` | `scenes/*/spec.py` | Why Does the Flight to Tokyo Go Past Alaska? | with the user |
+| 8 | `short-8-10-the-map-that-cheats` | `scenes/*/spec.py` | This Map Is Cheating, and It Has To | with the user |
+| 8 | `short-8-11-keep-asking-why` | `scenes/*/spec.py` | There Are Only Three Ways “Why?” Can End | with the user |
+| 8 | `short-8-12-two-towns` | `scenes/*/spec.py` | Same Words, Another Order, and You’d Move Away | with the user |
+| 8 | `short-8-13-only-curious` | `scenes/*/spec.py` | Einstein Needed It. Riemann Was Only Curious. | with the user |
+| 8 | `short-8-14-is-the-bishop-right` | `scenes/*/spec.py` | Is It True That a Bishop Moves Diagonally? | with the user |
+| 8 | `short-8-15-two-fs` | `scenes/*/spec.py` | “Iff” Isn’t a Typo | with the user |

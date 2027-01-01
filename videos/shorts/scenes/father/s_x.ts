@@ -15,7 +15,7 @@ export const shots: Record<string, Shot> = {
 	farkas: film(G.khayyam, { a: t1, b: t2, plan: P, z: 1, x: 480, y: 770 }),
 	letter: film(G.letter, { a: t2, b: t3, plan: P, hold: 1, z: (t) => lerp(0.9, 1, seg(t, g('and the son did') - 0.5, g('and the son did') + 0.3)), x: (t) => lerp(540, 480, seg(t, g('and the son did') - 0.5, g('and the son did') + 0.3)), y: 740 }),
 	another: film(S.another, { a: t3, b: t4, plan: pl([t3, f('and then he crossed out') + 0.3], [w("through a point beside a line there's more"), f('through a point beside')], [t4, f('through a point beside') + t4 - w("through a point beside a line there's more")]), z: 1, x: 480, y: 770 }),
-	drawn: film(S.drawn, { a: t4, b: t5, plan: P, z: 1.15, x: 480, y: 700 }),
+	drawn: film(S.drawn, { a: t4, b: t5, plan: pl([t4, f('and he drew one') - 0.1], [w('conclusion after the'), f('conclusion after the')], [w('the angles of a triangle always'), f('the angles of a triangle always')], [t5, f('the angles of a triangle always') + t5 - w('the angles of a triangle always')]), z: 1.15, x: 480, y: 700 }),
 	road: film(S.journey, { a: t5, b: t6, plan: P, z: 1.3, x: 540, y: 800, text: () => false }),
 	world: film(S.journey, { a: t6, b: P.end, plan: P, z: 1, x: 500, y: 770, hold: 6, to: f('and far away in russia') - 0.8, fout: 0.5, extra: mark() })
 }; void seg; void lerp; void pl; void mark; void THREE; void rise;
