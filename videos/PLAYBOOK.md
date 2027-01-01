@@ -114,8 +114,9 @@ Before filming (each takes about a minute; `workshop/`):
 
 After filming:
 
-7. `blink`: single wrong pictures. `flick`: lines or surfaces that fight for the same place.
+7. `blink`: single wrong pictures. A cloud machine can paint a mark in the wrong place for one picture: film that piece again (`pieces.py`). `flick`: lines or surfaces that fight for the same place.
 8. **Two sheets of the whole film: every full second, and the half seconds between them.**  Do it here in the studio *before* the 4K film (`sweep.mjs`, 48 seconds per sheet, a few seconds each if nothing else runs). In film 9 it found twenty-five things. This last look at film 8 found eleven faults that everything else had let through: two words crossing, a label over two cards, a stone falling through a surface, a building shining through a bridge, a ball gone before its loop, a number on a beam, and dark bites out of a wall.
+   `two.sh`: two parts on one sheet, and the whole film fits on twenty. `empty.py`: is anything said while the picture is empty? (In film 9: never a sentence.) After that, look at every pair of scenes that touch: if the same formula stands in both, they belong into `glide`.
 9. All footnotes, twice each. Ten places in true 4K.
 10. The finished file: decoded once from start to end, sound compared, parts joined in a test.
 
