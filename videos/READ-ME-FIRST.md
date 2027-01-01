@@ -68,6 +68,19 @@ handoff, and sends the shorts thread a message.
 
 ## Where things stand
 
+- **1 January 2027: video 8, part 2 of 3, SECOND VERSION (26:27).** The first version (19:33) was rejected in detail: 28 points, word for word in `video-8/FEEDBACK-1.md` (“I see a lot of laziness in this video”, “ugly cards”, “miserably terse and shallow”).
+  Everything was made again: script, voices, 88 scenes, sounds, music. What is new and stays for the series:
+  - **Axioms have a picture of their own**: an upright slab of dark stone with its real text engraved in gold (`slab.ts`, texts set by `tools/face/faces.mjs`). Never again a box with a number in it. Never an empty box: if something is shown, its real content is shown.
+  - **The staircase of reasons** (`steps.ts`): every step carries its real formula, from “a sphere is not a torus” down to the rules of adding and to sets. The pearl jumps, the camera does not.
+  - **The house** (`house.ts`): stones = axioms, brass plate = definition, arch = lemma, hall = theorem, garland and lantern = corollary. One stone pulled out, and the lights go out one after the other. Cut out of its night by a mask (`house_mask.webp`) where it stands beside something.
+  - **Arrows** (`arrow.ts`), **question mark** (`qm.ts`, blue glass with a golden pearl that hops), **key, locks with keyholes, playing cards, railway compartment**: pictures from the image model, every one cleaned at 4K (`art/assets.py`; look for leftover key colour between hairs, behind glasses, under arms).
+  - **Curved things are explained with the hands first**: paper, scissors, a slice out (a hat), a slice in (a leaf of kale). Only then the map.
+  - **Lines on a ball or on a torus end exactly at its outline** (`limb.ts`: the visible arc is calculated). Before, they stood off the edge by a few dots: that is what the user calls bleeding. The same for angle marks between curved sides (`corner.ts`).
+  - **A band with a twist is one exact body** (`band.ts`), its loop and its edge are drawn by its own surface. No glued seam, no trace.
+  - **A thing that is slow to grasp gets a place** (the meadow with the llamas inside the animals), then the sentences side by side, then a game (the cards), then the trap (coats in London). One example is not enough.
+  - **Glass that fades in over something must let its depth be drawn later** (`onStairs`), or a black disc appears for some pictures.
+  - Two pictures that cross-fade must not show a third one below them.
+  - **No empty picture while a sentence is spoken**: the next thing comes in with the first word, unlit, and lights up when it is named.
 - **31 December 2026, the user: “just moving clip art is really tasteless.” Rule for every film from now on: an animal (or a person) that moves gets real drawn movement, never a sliding cut-out.** How it is done (`video-8/anim/`, engine `routes/v8/anim.ts`):
   1. The image model draws a *sheet* of 8 poses (4 × 2 cells of 960 × 1080, 3840 × 2160 in one picture) from our own picture of the animal, transparent (`sheet.py`), so coat, face and size stay the same. The real GIF output works too (at most 16 frames, all of them together at most one 4K picture), but it cannot start from our picture and has 256 colours.
   2. A walk drawn freely paws with one leg. So the walk is *computed* (`guide.py`: four legs with bones, true order of the footfalls, every standing hoof fixed on the ground) and the model paints real legs over that guide (`two.py`). That it follows to the pixel.

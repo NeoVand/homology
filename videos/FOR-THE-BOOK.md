@@ -285,4 +285,21 @@ In the book since 31 December 2026 (commits 7173b48, ae90b35, a70a5af, ed4aa40, 
 | ☑ | Exercise | Three people on a train | For every, there is, and the other side of the llama. | 0.8, exercises | `s_70.ts` |
 | ☐ | Pictures | The bridge, the pocket, the doors with their keys | Parallel lines that are not in a plane; what a lemma is for; the order of “every” and “there is”. | 0.8, if the pictures still help after the film | `s_30.ts`, `s_50.ts` |
 | ☐ | Figure | Llamas in the disk | All equally tall, though they look smaller and smaller to us. | 0.8, figure 0.8.1 | `s_12.ts (map)` |
+### New in the second version (1 January 2027), for chapter 0.8 after the sign-off
+
+| Done | Kind | What | Why | Where in the book | Made in |
+|---|---|---|---|---|---|
+| ☐ | Text | Where axioms come from, and why one trusts them: experience, and what follows from them. Sets as one foundation, homotopy type theory as another | The book still says “just because”. The user: that makes axioms look arbitrary. | 0.8, at the axioms and at the end | script, `choose` and `down` |
+| ☐ | Figure | A slab of stone for every axiom, with its real text | The picture language of axioms for the whole course | 0.8, Euclid; 1.3, 2.1, 3.6 | `slab.ts`, `faces.mjs` |
+| ☐ | Figure, to do by hand | Paper: take a slice out, sew a slice in | What “not flat” means, before any map | 0.8, before figure 0.8.1; 4.8 | `s_12.ts (paper)`, `surf.ts` |
+| ☐ | Figure | The same world in three colours, all lines through a point that never meet another | Nicer and clearer than the old disk | 0.8, figure 0.8.1 | `disk3.ts` |
+| ☐ | Figure | Three worlds side by side: one, many, none | The answer after two thousand years | 0.8 | `s_12.ts (three3)` |
+| ☐ | Figure | The staircase with the real formulas | “Why isn't a sphere a torus?”, each step with its name | 0.8, figure 0.8.8; 3.5 | `steps.ts` |
+| ☐ | Figure | The house whose lights go out when one stone is pulled | What stands on what | 0.8 | `house.ts` |
+| ☐ | Figure | The meadow: llamas inside the animals, a teapot outside | Converse and contrapositive at a glance | 0.8, at the converse | `s_40.ts (meadow)` |
+| ☐ | Example | Coats and accidents | “If” does not say why | 0.8, after the cards | `s_40.ts (london, causes)` |
+| ☐ | Figure | The exact Möbius band, edge followed once around | One edge, two edges | 2.2, 3.5 | `band.ts` |
+| ☐ | Figure | The street of doors: a key for every lock, one key for all | The order of “every” and “there is” | 0.8 | `s_50.ts (town, order)` |
+| ☐ | Figure | The llama, half black and half white, seen all around | The answer to the exercise with the train | 0.8, exercises | `half_turn.webp` |
+
 - **Animals that move (video 8, `routes/v8/anim.ts`, sheets in `static/v8`)**: llamas that walk out to the edge of the hyperbolic world and never arrive (chapter 0.8, the map of the other geometry); the llama that walks up to the word “lemma” and turns its head (WordDistance, 0.8.2); the llama that looks at the reader on the other side (exercise “Three people on a train”).

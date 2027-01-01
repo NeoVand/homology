@@ -2,15 +2,15 @@ TITLE
 8. How to Read Mathematics, Part 2: What Does It All Stand On?
 
 DESCRIPTION
-A child asks why, and after five answers every grown-up says the same thing: because. Mathematicians say it, too. But they say it at the beginning, out loud, and in writing. This is the second of three parts about reading mathematics, and you don't need to have seen the first one.
+A child asks why, and then why again, until one of the grown-ups says: I don't know. Mathematicians play the same game, only that they don't get away with that. So how far down does it go, and what's at the bottom? This is the second of three parts about reading mathematics. You don't need the first one for it, but it's full of good stories.
 
-It's about the words that stand on top of all those sentences: axiom, definition, lemma, theorem, corollary. We start with the most famous ground of all, Euclid's five sentences, and with the fifth one, which nobody liked. For two thousand years people tried to prove it from the other four. Then a son didn't listen to his father, crossed it out, wrote down another one, and created a new world out of nothing.
+It's about the words that hold a page together: axiom, definition, lemma, theorem, corollary. We start with the most famous ground of all, Euclid's five sentences, and with the fifth one, which nobody liked. For two thousand years people tried to prove it from the other four. Then a son didn't listen to his father. He set a trap for that sentence, the trap never snapped shut, and he had walked into a new world: one that isn't flat. You can make a piece of it yourself, with paper and scissors.
 
-After that we build something. We take the angles of a triangle, meet a helper (a lemma, not a llama), a goal and a present, and then we pull out one single sentence and watch which lights go out.
+Where do axioms come from, and why do we trust them? After that we build a house: a definition, a helper (a lemma, not a llama), a goal and a present. And then we pull out one single stone and watch which lights go out.
 
-And then it's about the smallest words of all. If: four cards that nearly everybody gets wrong. Every and there is: a town with a key for every lock, and a town with one key for all of them. That little difference is the reason why homology exists.
+Then we take our time with the smallest words of all. If: llamas and animals, four cards that nearly everybody gets wrong, and an old story about coats and accidents in London. Every and there is: a street where every lock has a key, and a street with one key for all of them. That little difference is the reason why homology exists.
 
-At the end we ask like the child: why isn't a sphere a torus? And we go all the way down.
+At the end we ask like the child: why isn't a sphere a torus? And we go all the way down, step by step.
 
 THE THREE PARTS
 Part 1: how to read a page.
@@ -20,51 +20,65 @@ Part 3: how a proof works.
 This is the eighth video of a series on homology and cohomology from scratch. The whole course is also a free interactive book:
 https://neovand.github.io/homology/
 
-This part goes with chapter 0.8, where you can turn over the cards yourself, measure how far it is from a lemma to a llama, and ask why until there's no answer left:
+This part goes with chapter 0.8, where you can turn over the cards yourself, measure how far it is from a lemma to a llama, and ask why until you stand on the ground:
 https://neovand.github.io/homology/prelude/logic/
 
 CHAPTERS
 0:00 A child asks why
-0:46 Three ways it can go
-1:22 Three parts: the page, the words, the proofs
-1:51 Euclid’s five sentences
-2:22 The one that nobody liked
-3:06 Two thousand years of trying
-3:25 “I have traversed this bottomless night”
-3:43 What if you cross it out?
-4:20 A map of the new world
-5:13 A third world, and you know it
-5:39 It’s like chess
-6:01 Can I make up any rules I like?
-6:29 What’s a distance?
-7:04 From a lemma to a llama
-7:38 Proved for everybody at once
-8:13 Group, space, homology: words made of rules
-8:43 Let’s build something
-9:25 A lemma, not a llama
-9:59 A theorem: the angles of a triangle
-10:32 A corollary: money for a garland
-11:06 The lemma that was in the movies
-11:25 Take one sentence away
-11:49 Three right angles
-12:16 If this, then that
-12:33 Four cards that nearly everybody gets wrong
-13:24 Converse, contrapositive, iff
-13:53 What homology promises
-14:21 The band with a twist
-14:51 A key for every lock
-15:23 The A on its head
-15:42 For every loop there is a cap
-16:22 Why homology exists
-16:44 Why isn’t a sphere a torus? All the way down
-18:20 Who’s talking
-19:00 Three people on a train
+0:50 Three ways it can go
+1:31 Three parts: the page, the words, the proofs
+2:14 Euclid’s five sentences
+3:25 The fifth one, said more simply
+3:46 Two thousand years of trying
+4:07 “I have traversed this bottomless night”
+4:26 The son crosses it out
+4:42 A trap for a sentence
+5:26 A new world out of nothing
+5:50 Make a piece of it yourself: a hat and a leaf of kale
+6:39 A map of the curved world
+7:13 The answer after two thousand years
+7:41 The third world is the one we live on
+8:23 Riemann, Einstein, and light that takes the curved way
+8:49 Axioms are like the rules of a game
+9:05 Can I make up any rules I like?
+9:56 What’s under the floor: the foundations of mathematics
+10:29 What’s a distance?
+11:04 From a lemma to a llama
+11:37 Proved for everybody at once
+12:12 A group and a space, in stone
+12:54 Let’s build a house
+13:35 A lemma, not a llama
+14:07 A theorem: the angles of a triangle
+14:37 A corollary: money for a garland
+15:13 The lemma that was in the movies
+15:27 Pull out one stone
+16:16 If this, then that
+16:30 Converse and contrapositive, slowly
+17:51 Four cards that nearly everybody gets wrong
+18:57 Coats and accidents in London
+19:34 If and only if, and the two f’s
+20:03 What homology promises
+20:36 The band with a twist
+21:14 A key for every lock
+21:46 The A on its head
+22:05 For every loop there is a cap
+22:45 Why this whole course exists
+23:07 Why isn’t a sphere a torus? All the way down
+24:30 Under the ground, and up again
+24:56 Who’s talking
+25:36 Three people on a train
 
 SOURCES
 The letters of Farkas and János Bolyai: Evelyn Lamb, Hyperbolic Quotes about Hyperbolic Geometry, Scientific American, 2014; MacTutor History of Mathematics Archive, University of St Andrews.
-Omar Khayyam's book on Euclid's postulates: 1077.
+Omar Khayyam's book on Euclid's postulates: 1077. Bernhard Riemann's lecture: 10 June 1854.
+Why one believes an axiom: A. N. Whitehead and B. Russell, Principia Mathematica, introduction.
+Homotopy Type Theory: Univalent Foundations of Mathematics, 2013.
 Richard Hamming, Error detecting and error correcting codes, 1950.
 Samuel Eilenberg and Norman Steenrod, Axiomatic approach to homology theory, 1945.
 The four cards: Peter Wason, 1966.
 The symbols for “there is” and “for every”: Giuseppe Peano, 1897, and Gerhard Gentzen, 1935 (Jeff Miller, Earliest Uses of Symbols of Set Theory and Logic).
 The film with the snake lemma: It's My Turn, 1980.
+The three people on the train: after a joke told by Ian Stewart in Concepts of Modern Mathematics.
+The coats in London are an old classroom story; we found no source for it.
+
+Voices and music were made with ElevenLabs. Portraits, places, animals and some objects were made with an image model.
