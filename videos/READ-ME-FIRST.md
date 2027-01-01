@@ -71,6 +71,9 @@ handoff, and sends the shorts thread a message.
 
 ## Where things stand
 
+- **1 January 2027: video 9, part 3 of 3 (proofs), 25:19, delivered for feedback.** 66 scenes, 923 pieces in 4K (`film-v9.json`). Looked at twice in half-second steps: in the studio and in the finished film. `blink` found one wrong picture (a cloud machine's paint fault) and a bounce of the lid;
+  the sheets of the finished film found a list that crossed with the city, and one formula that went to black and came back. Nothing is ever said over an empty picture. Open, and told to the user: Gomory and Halmos stand with name and year only (no free portrait), Perelman is seen from behind, the drowned man is a legend and is called one.
+  The building's columns had black lids (fixed in `building.ts`; in film 8, which is out, they're still there, very small). After the sign-off: pieces into chapter 0.9 (`FOR-THE-BOOK.md`), the film into the chapter, links in the descriptions of parts 1 and 2, hand-over to the Shorts thread.
 - **1 January 2027: video 8, part 2 of 3, THIRD VERSION (31:57).** **Signed off on 1 January 2027: “Great job! This is remarkable.”** (tag `video8-part2-d`). Every second and every half second of the finished film had been looked at. Now: Shorts hand-over, its new pieces into the book (`FOR-THE-BOOK.md`), then video 9 (proofs). Before that, the way there: The second version was rejected once more, word for word in `video-8/FEEDBACK-2.md` (“this is far from perfect”). Everything was rebuilt; the table at the end of that file says where each point is answered. The user's words that count from now on, for every film:
   - **“Quick jumps: I absolutely hate them. … We should let the user read what's on the screen.”** Up to 30 minutes is fine. `readchk.mjs` measures every text.
   - **No picture sequences.** Whoever moves is a 3D model with bones; a person who turns is two pictures, and only the head dissolves.
@@ -112,7 +115,7 @@ handoff, and sends the shorts thread a message.
 | 6 the circle, “How often did you go around?” | first version (11:28) watched: “tons of issues”. **Second version (21:18)**, plan approved with “Go with this plan”, the joke with tea and coffee stays (“It's okay. Let's keep it.”). Filmed in 4K, checked in half-second steps, delivered (`video6-21min`) and **signed off on 30 December 2026** (“honestly impressed … 99% great”), posted as it is. Its new pieces are in the book (0.6, 2.3). Files in `video-6/` |
 | 7 “How to read mathematics, part 1” | 24:54, signed off and posted on 31 December 2026 (“Okay, this is accepted, and I posted it”) |
 | 8 “How to read mathematics, part 2” | third version, 31:57, signed off on 1 January 2027 (“remarkable”), on YouTube, in chapter 0.8 of the book |
-| 9 “How to read mathematics, part 3” (proofs) | 25:19; script, voices, 66 scenes, sounds and music done on 1 January 2027; being filmed in 4K |
+| 9 “How to read mathematics, part 3” (proofs) | 25:19; delivered for feedback on 1 January 2027 (tag `video9-part3`, state file `cloud-v9-4k.json`) |
 
 After the three parts about reading come sets (1.1). The user once spoke of five packing videos; with the circle there are six.
 If that is one too many, the circle can wait until chapter 2.3, where the turns are needed for the first time.
