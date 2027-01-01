@@ -361,6 +361,12 @@ All live in `src/lib/components/`. Import them explicitly.
 | `FurtherReading items` | annotated reading list (`{title, author, url, note, kind, free}`) |
 | `Aside` | small marginal remark |
 
+### The film of a chapter
+
+The films of the course are listed in `$lib/content/films.ts` (number, YouTube id, chapter, title in both languages, length); their
+pictures lie in `static/pictures/films`. A film that stands in the list appears below the title of its chapter by itself, in both
+languages. YouTube is only loaded when the reader presses play.
+
 ### UI controls (`ui/`)
 
 `Slider bind:value min max step label format`, `Toggle bind:checked label`,

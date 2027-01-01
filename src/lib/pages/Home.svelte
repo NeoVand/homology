@@ -14,7 +14,8 @@
 	import { mapItem } from '$lib/content/shelf';
 	import '@fontsource/gulzar/arabic-400.css';
 	import { smoothNextJump } from '$lib/stores/ui.svelte';
-	import { ArrowRightIcon, ChevronDownIcon } from '$lib/icons';
+	import { ArrowRightIcon, ChevronDownIcon, VideoIcon } from '$lib/icons';
+	import { PLAYLIST } from '$lib/content/films';
 
 	const totalMinutes = parts.flatMap((p) => p.chapters).reduce((a, c) => a + c.minutes, 0);
 	const chapterCount = parts.flatMap((p) => p.chapters).length;
@@ -83,6 +84,7 @@
 					<Icon icon={ArrowRightIcon} size={18} stroke={1.8} />
 				</a>
 				<a class="btn ghost" href={href(mapItem.path)}><DuoIcon duo={mapItem.duo} size={19} />{t('See the map', 'نقشهٔ سفر')}</a>
+				<a class="btn ghost" href={PLAYLIST} target="_blank" rel="noopener"><Icon icon={VideoIcon} size={19} stroke={1.5} />{t('Films', 'فیلم‌ها')}</a>
 			</div>
 			<!-- two groups, so that on a phone the line breaks between them and
 			     never leaves a separator dangling at the start or end of a line -->
@@ -352,7 +354,7 @@
 	.ctas {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.8rem;
+		gap: 0.7rem;
 	}
 	@media (max-width: 979px) {
 		.ctas {
@@ -363,7 +365,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
-		padding: 0.85rem 1.4rem;
+		padding: 0.85rem 1.25rem;
 		border-radius: 12px;
 		font-size: 0.92rem;
 		font-weight: 600;

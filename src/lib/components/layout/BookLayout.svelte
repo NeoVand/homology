@@ -10,7 +10,9 @@
 	import { ui } from '$lib/stores/ui.svelte';
 	import { markVisited } from '$lib/stores/progress.svelte';
 	import ChapterHeader from '$lib/components/layout/ChapterHeader.svelte';
+	import ChapterFilm from '$lib/components/layout/ChapterFilm.svelte';
 	import ChapterFooter from '$lib/components/layout/ChapterFooter.svelte';
+	import { filmsOf } from '$lib/content/films';
 	import TocList from '$lib/components/layout/TocList.svelte';
 	import References from '$lib/components/prose/References.svelte';
 
@@ -101,6 +103,7 @@
 	<main class="main">
 		{#if chapter}
 			<ChapterHeader {chapter} />
+			{#key id}<ChapterFilm films={filmsOf(chapter.id)} />{/key}
 		{/if}
 		<article class="prose chapter" bind:this={article}>
 			{@render children()}
