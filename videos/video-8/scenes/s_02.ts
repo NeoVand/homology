@@ -49,7 +49,7 @@ export const shots: Record<string, Shot> = {
 	},
 	falling: {
 		a: T.third - 0.35, b: T.ask - 0.1,
-		async make(s) { const g = new THREE.Group(); s.add(g); const M = dominoes(g, 20, 5, 0.085), G = ground(s, -0.002, 22); s.on((t) => { const up = seg(t, s.a, s.a + 0.7), end = 1 - seg(t, s.b - 0.55, s.b - 0.05), x = t - T.pr + 0.95; s.orbit(key(t, [[s.a - 1, -30], [s.b + 1, -4]]), key(t, [[s.a - 1, 19], [s.b + 1, 24]]), key(t, [[s.a - 1, 23.5], [s.b + 1, 25]]), [0, 0.9, 0]); G.at(0.8 * up * end, 30, 0, 0.35); M.at(x, up * end, 0.125); }); }
+		async make(s) { const g = new THREE.Group(); s.add(g); const M = dominoes(g, 20, 5, 0.085), G = ground(s, -0.002, 22); s.on((t) => { const up = seg(t, s.a, s.a + 0.7), end = 1 - seg(t, s.b - 0.55, s.b - 0.05), x = t - T.pr + 0.95; s.orbit(key(t, [[s.a - 1, -30], [s.b + 1, -4]]), key(t, [[s.a - 1, 19], [s.b + 1, 24]]), key(t, [[s.a - 1, 25], [s.b + 1, 27.5]]), [0.55, 0.9, 0]); G.at(0.8 * up * end, 30, 0, 0.35); M.at(x, up * end, 0.125); }); }
 	},
 	/* and at the end we will come down all of these steps */
 	whole: {

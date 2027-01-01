@@ -15,7 +15,7 @@ N=[
  [w('son','nikolai lobachevsky was walking')+.4, w('son','about the other',True)+.8, ['He published first, in 1829. Bolyai followed in 1832.'],None],
  [w('worlds','but on the globe')+.8, w('worlds','and this is a map of')-.2, ['Gerardus Mercator’s map of 1569 keeps every direction, but no size.'],None],
  [w('worlds','henri poincare liked')-.1, w('worlds','every single one they')+.2, ['Eugenio Beltrami drew it first, in 1868.'],None],
- [w('worlds','no such proof can exist')+.2, w('worlds','and there\'s a third kind')-.9, ['That is, if Euclid’s own geometry never contradicts itself.'],None,1160],
+ [w('worlds','no such proof can exist')+.2, w('worlds','that\'s what the fifth one')-.3, ['That is, if Euclid’s own geometry never contradicts itself.'],None,1160],
  [w('worlds','but now there\'s too little')+.2, w('worlds','so one line or many')-.4, ['Here a line comes back to its start: the second sentence','has to be read in a new way as well.'],None],
  [w('inside','three geometries and not')+.4, w('inside','on a sheet of paper')-.6, ['The space of eight cubes is the surface of a cube in four dimensions.'],None],
  [w('inside','in 1854 bernhard')+.6, w('inside','back then that was')+.9, ['On 10 June 1854, in Göttingen.'],None],
