@@ -9,7 +9,6 @@ import { categories, greek as greekNow, symbols as symbolsNow } from '../proofs/
 import { pairs as pairsNow } from '../proofs/sameness';
 import { rooms as roomsNow } from './house';
 import { above, below, trees } from '../logic/tree';
-import { DROP, circle, depth, look, meets } from '../logic/lines';
 import { lines, twice } from '../proofs/boundary';
 import { chapterById } from '$lib/content/toc';
 
@@ -238,36 +237,6 @@ describe('Goldbach’s comet', () => {
 		const rest = mean((m) => m % 3 > 0 && m % 5 > 0);
 		expect(mean((m) => m % 3 === 0) / rest).toBeCloseTo(2.1, 1);
 		expect(mean((m) => m % 3 > 0 && m % 5 === 0) / rest).toBeCloseTo(1.33, 1);
-	});
-});
-
-describe('three worlds and a line', () => {
-	const degrees = Array.from({ length: 89 }, (_, i) => -88 + 2 * i);
-	const missing = (w: 'plane' | 'sphere' | 'disk') => degrees.filter((d) => !meets(w, (d * Math.PI) / 180));
-	it('has one parallel in the plane, none on the sphere, many in the disk', () => {
-		expect(missing('plane')).toEqual([0]);
-		expect(missing('sphere')).toEqual([]);
-		expect(missing('disk').length).toBeGreaterThan(20);
-		for (const d of [-36, 36]) expect(meets('disk', (d * Math.PI) / 180)).toBe(null);
-	});
-	it('finds the meeting points on both lines', () => {
-		for (const d of [-70, -20, 14, 60]) {
-			const a = (d * Math.PI) / 180;
-			const p = meets('plane', a)!;
-			expect(p[1]).toBeCloseTo(-DROP);
-			expect(p[0] * Math.sin(a) - p[1] * Math.cos(a)).toBeCloseTo(0);
-			// on the sphere: some point of the great circle on our side lies there, at height 0
-			const q = meets('sphere', a)!;
-			let near = 9;
-			for (let i = 0; i < 3600; i++) {
-				const v = circle(a, (i * Math.PI) / 1800);
-				if (Math.abs(v[2]) < 0.002 && depth(v) > -0.01) near = Math.min(near, Math.hypot(look(v)[0] - q[0], look(v)[1] - q[1]));
-			}
-			expect(near).toBeLessThan(0.02);
-		}
-		const e = meets('disk', (60 * Math.PI) / 180)!;
-		expect(Math.hypot(...e)).toBeLessThan(1);
-		expect(Math.hypot(e[0], e[1] + 1.5) ** 2).toBeCloseTo(1.5 ** 2 - 1);
 	});
 });
 

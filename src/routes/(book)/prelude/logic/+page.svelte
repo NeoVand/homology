@@ -16,14 +16,21 @@
 	import FurtherReading from '$lib/components/prose/FurtherReading.svelte';
 	import Cite from '$lib/components/prose/Cite.svelte';
 	import History from '$lib/components/prose/History.svelte';
-	import FifthPostulate from '$lib/figures/prelude/logic/FifthPostulate.svelte';
+	import ThreeWorlds from '$lib/figures/prelude/logic/ThreeWorlds.svelte';
+	import HatSaddle from '$lib/figures/prelude/logic/HatSaddle.svelte';
+	import CurvedMap from '$lib/figures/prelude/logic/CurvedMap.svelte';
+	import InsideSpace from '$lib/figures/prelude/logic/InsideSpace.svelte';
+	import HouseOfReasons from '$lib/figures/prelude/logic/HouseOfReasons.svelte';
+	import Meadow from '$lib/figures/prelude/logic/Meadow.svelte';
+	import CoatsAndRain from '$lib/figures/prelude/logic/CoatsAndRain.svelte';
+	import DoorsAndKeys from '$lib/figures/prelude/logic/DoorsAndKeys.svelte';
 	import FamilyTree from '$lib/figures/prelude/logic/FamilyTree.svelte';
 	import PromiseCards from '$lib/figures/prelude/logic/PromiseCards.svelte';
 	import WasonCards from '$lib/figures/prelude/logic/WasonCards.svelte';
 	import QuantifierDuel from '$lib/figures/prelude/logic/QuantifierDuel.svelte';
 	import NegationMachine from '$lib/figures/prelude/logic/NegationMachine.svelte';
 	import WordDistance from '$lib/figures/prelude/logic/WordDistance.svelte';
-	import WhyLadder from '$lib/figures/prelude/logic/WhyLadder.svelte';
+	import WhyStairs from '$lib/figures/prelude/logic/WhyStairs.svelte';
 	import OtherSide from '$lib/figures/prelude/logic/OtherSide.svelte';
 
 	const reading = [
@@ -113,19 +120,63 @@
 
 <p>What Lobachevsky and Bolyai did was very bold and very simple. They crossed out the fifth sentence, wrote down another one, and went on.</p>
 
-<Figure title="One sentence replaced" hint="Choose a world · turn the line through P" num="0.8.1">
-	<FifthPostulate />
+<p>
+	What does "straight" mean on a saddle? Whoever walks along a straight line turns neither left nor right. With that, Euclid's words make sense on every surface, and we can simply look at what the fifth sentence does there.
+</p>
+
+<Figure title="One sentence replaced" hint="Choose a world · turn the line through P · drag to rotate" num="0.8.1">
+	<ThreeWorlds />
 	{#snippet caption()}
-		In all three worlds there is a line, a point \(P\) beside it, and a second line through \(P\). In the plane exactly one position never meets. On a sphere the lines are the great circles, and none escapes. In the disk, which Henri Poincaré liked to use, the lines are the arcs that meet the rim at right angles; whoever lives there never reaches the rim, and there are endlessly many parallels.
+		In all three worlds there is a golden line, a point \(P\) beside it, and a second line through \(P\). Each line is the straightest one its surface allows. On the flat sheet exactly one position never meets the golden line, on the saddle a whole fan of them does not, and on the ball every line meets it, twice.
 	{/snippet}
 </Figure>
 
 <p>
-	(On the sphere one has to give up a little more than the fifth sentence. Through the north pole and the south pole there is not one line, there are endlessly many. In the disk the other four can stay as they are.)
+	(On the ball one has to give up a little more than the fifth sentence. Through the north pole and the south pole there is not one line, there are endlessly many. On the saddle the other four can stay as they are.)
+</p>
+
+<h3 id="curved-worlds">Worlds that are curved</h3>
+
+<p>
+	You need a sheet of paper, scissors and some tape. In Bolyai's world it is around every single point as it is around the middle of this saddle: there is a little too much room.
+</p>
+
+<Figure title="Make a curved world yourself" hint="Pull the slider to either side · change the size of the slice" num="0.8.2">
+	<HatSaddle />
+	{#snippet caption()}
+		No length on the paper ever changes, only the angle around the middle point does. With less than \(360°\) the circle gets shorter than \(2\pi r\) and the sheet becomes a hat; with more it gets longer, and the sheet becomes a saddle.
+	{/snippet}
+</Figure>
+
+<p>
+	In Bolyai’s world there is so much room everywhere that it does not fit on a page. It does not even fit into our space as a surface: David Hilbert proved in 1901 that no surface can show all of it <Cite k="hilbert1901" />. So one draws a map of it, and every map of something curved has to cheat. Henri Poincaré liked to use this one.
+</p>
+
+<Figure title="The map of the saddle world" hint="Drag the pattern · compare two tiles · look at the lines" num="0.8.3">
+	<CurvedMap />
+	{#snippet caption()}
+		All tiles are equally large; only the map draws them smaller towards the rim, as a map of the Earth draws Greenland too large. Wherever you walk, you are in the middle again, and the rim is as far away as before. What looks like an arc here is straight for whoever lives there.
+	{/snippet}
+</Figure>
+
+<p>
+	The map also answers the old question. It is drawn in Euclid’s own plane, with Euclid’s circles, and in it his first four sentences are true and the fifth is false. So whoever could prove the fifth from the first four would have found a contradiction in Euclid’s own geometry. It cannot be proved, and it cannot be refuted either. It is a choice.
 </p>
 
 <p>
-	The disk also answers the old question. It is drawn in Euclid’s own plane, with Euclid’s circles, and in it his first four sentences are true and the fifth is false. So whoever could prove the fifth from the first four would have found a contradiction in Euclid’s own geometry. It cannot be proved, and it cannot be refuted either. It is a choice.
+	Sheets and balls can be looked at from outside. But we live inside a space, and nobody can step out of it to see whether it is curved. What would one see from in there? One can count: how many rooms fit around an edge?
+</p>
+
+<Figure title="Go inside" hint="Fly · drag to look around · count the rooms at an edge" num="0.8.4">
+	<InsideSpace />
+	{#snippet caption()}
+		Three spaces built of equal rooms, whose edges are beams. Nothing but the number of rooms around an edge is different, and the whole space changes: with four it is flat, with five there is far more room, with three there are only eight rooms and no wall.
+	{/snippet}
+</Figure>
+
+<p>
+	Bernhard Riemann asked this about our own space, in his lecture in Göttingen in 1854 <Cite k="riemann1854" />. Sixty years later Albert Einstein needed it. Near something as heavy as the sun, space is curved, so light that passes by has to take a curved way, too. In 1919, during an eclipse, people could see it: the stars beside the sun stood a little beside the places where they belonged <Cite k="dyson1920" />. (Half of that comes
+	from space, and the other half from time, which is bent there as well.) How one measures such a curvature, and what it has to do with holes, is told in <Ref to="cohomology/characteristic-classes" />.
 </p>
 
 <h3 id="rules-of-the-game">The rules of the game</h3>
@@ -135,15 +186,15 @@
 </p>
 
 <p>
-	You have already played such a game. In <Ref to="prelude/distance" hash="three-rules" /> we said that whatever keeps three rules may call itself a distance. It is never zero between different points, it is the same there and back, and a detour is never shorter. These three rules are axioms, and together they are a definition. The bird, the taxi and the king keep them all. And now comes the reward: whatever we prove from the three
+	You have already played such a game. In <Ref to="prelude/distance" hash="three-rules" /> we said that whatever satisfies three rules may call itself a distance. It is never zero between different points, it is the same there and back, and a detour is never shorter. These three rules are axioms, and together they are a definition. The bird, the taxi and the king satisfy them all. And now comes the reward: whatever we prove from the three
 	rules alone is true for the bird, the taxi and the king at once, and for every distance that somebody will invent next year.
 </p>
 
 <p>
-	There is one that you might not expect. Take two words of the same length and count the places where they differ. From <em>lemma</em> to <em>llama</em> it is two: the second letter and the third. This, too, is a distance, and it keeps all three rules. Richard Hamming used it in 1950 to find out how badly a message has been damaged on its way, and computers have done so ever since <Cite k="hamming1950" />.
+	There is one that you might not expect. Take two words of the same length and count the places where they differ. From <em>lemma</em> to <em>llama</em> it is two: the second letter and the third. This, too, is a distance, and it satisfies all three rules. Richard Hamming used it in 1950 to find out how badly a message has been damaged on its way, and computers have done so ever since <Cite k="hamming1950" />.
 </p>
 
-<Figure title="From a lemma to a llama" hint="Type your own words · go by way of a third one" num="0.8.2">
+<Figure title="From a lemma to a llama" hint="Type your own words · go by way of a third one" num="0.8.5">
 	<WordDistance />
 	{#snippet caption()}
 		The distance between two words is the number of places where they differ. It is zero only when both words are the same, it is the same there and back, and whoever goes by way of a third word never has to change fewer letters. (Why not? Every place where the two words differ must have been changed on at least one of the two parts of the way.)
@@ -155,30 +206,34 @@
 </p>
 
 <p>
-	The great definitions of this book are made in the same way. A <Ref to="foundations/groups" hash="def-group">group</Ref> is anything in which one can combine two things into one, group them with brackets as one likes, do nothing, and undo everything. The whole numbers with \(+\) keep these rules, and so do the turns of a triangle. A <Ref to="topology/spaces" hash="def-topology">space</Ref> is a collection of points in which somebody has said
-	which parts are open, and has kept three rules in doing so. Neither definition says what the things <em>are</em>. They only say how the things behave.
+	The great definitions of this book are made in the same way. A <Ref to="foundations/groups" hash="def-group">group</Ref> is anything in which one can combine two things into one, group them with brackets as one likes, do nothing, and undo everything. The whole numbers with \(+\) satisfy these rules, and so do the turns of a triangle. A <Ref to="topology/spaces" hash="def-topology">space</Ref> is a collection of points in which somebody has said
+	which parts are open, and these parts satisfy three rules. Neither definition says what the things <em>are</em>. They only say how the things behave.
 </p>
 
 <History title="Tables, chairs and beer mugs">
 	<p>
-		In 1891 David Hilbert is said to have explained it in a waiting room in Berlin. Instead of points, lines and planes, one must always be able to say tables, chairs and beer mugs <Cite k="blumenthal1935" />. If the beer mugs keep the axioms, then every theorem of geometry is true for beer mugs. (Otto Blumenthal, his first doctoral student, told the story many years later.)
+		In 1891 David Hilbert is said to have explained it in a waiting room in Berlin. Instead of points, lines and planes, one must always be able to say tables, chairs and beer mugs <Cite k="blumenthal1935" />. If the beer mugs satisfy the axioms, then every theorem of geometry is true for beer mugs. (Otto Blumenthal, his first doctoral student, told the story many years later.)
 	</p>
 </History>
 
 <KeyIdea title="What a mathematician does not have to believe" id="no-belief">
 	<p>
-		Not the axioms. A theorem never says “this is so”. It says “<em>if</em> the axioms hold, <em>then</em> this is so”, and that “if” you can check without believing anything. That is what Russell’s joke at the top is about. There is only one thing that axioms may not do: contradict each other. And the best way to show that they do not is to find something that keeps them all, as the disk does.
+		Not the axioms. A theorem never says “this is so”. It says “<em>if</em> the axioms hold, <em>then</em> this is so”, and that “if” you can check without believing anything. That is what Russell’s joke at the top is about. There is only one thing that axioms may not do: contradict each other. And the best way to show that they do not is to find something that satisfies them all. That is what the map of the saddle world did for Bolyai.
 	</p>
 </KeyIdea>
 
 <p>
-	But not every list of rules is worth a game. Good axioms are few, they are kept by many things that we care about, and much follows from them. Whether they fit the world outside is a question that a proof cannot answer. For that, somebody has to go and look. (With space it was done: Einstein’s theory of gravity uses a geometry in which the fifth sentence fails.)
+	Whether axioms fit the world outside is a question that a proof cannot answer. For that, somebody has to go and look, as in 1919.
 </p>
 
 <h3 id="trust">Why one trusts an axiom</h3>
 
 <p>
-	So could one make up any rules one likes? One could, and nobody would stop us. But most games are boring after five minutes. Good axioms were not made up just like that. Euclid had seen stretched ropes, and shadows, and the edge of a ruler. There is a great deal of experience in those five sentences.
+	So could one make up any rules one likes? One could, and nobody would stop us. But good rules are rare. They must not contradict each other, or the game is broken. There should be only a few of them, and still a great deal has to follow: the rules of chess fit on a page, and after more than a thousand years nobody has come to the end of it. And they should be good for something. Many things that we care about have to satisfy them.
+</p>
+
+<p>
+	Euclid did not pull his five out of a hat either. He had seen stretched ropes, and shadows, and the edge of a ruler. There is a great deal of experience in those sentences.
 </p>
 
 <p>
@@ -187,7 +242,7 @@
 </p>
 
 <p>
-	And it does not have to be the only ground. Most of mathematics stands on sets today, and we get to know them in <Ref to="foundations/sets-and-functions" />. But people have laid other foundations, too, and one of the newest comes straight out of topology. In <em>homotopy type theory</em> two things are equal when there is a path from one to the other <Cite k="hott2013" />. (What topology does with paths is the subject of <Ref to="topology/homotopy" />.) What lies
+	And it does not have to be the only ground. Most of mathematics stands on sets today, and we get to know them in <Ref to="foundations/sets-and-functions" />. But people have laid other foundations, too, and one of the newest comes straight out of topology. In <em>homotopy type theory</em> two things are equal when there is a path from one to the other <Cite k="hott2013" />. (What topology does with paths is the subject of <Ref to="topology/homotopy" />.) Its language, type theory, is also the one that programs like Lean understand. They check a proof line by line, down to the rules, so that nobody has to take somebody’s word for it. What lies
 	under the floor is a field of its own, the foundations of mathematics, and it is anything but finished.
 </p>
 
@@ -196,7 +251,7 @@
 <p>Now we have the ground, and we can build. On a page of mathematics nearly every sentence of importance has a name tag. These are the tags, from the bottom to the top.</p>
 
 <ul>
-	<li><strong>Axiom.</strong> We begin here. Nobody proves it. Ask: which things keep it?</li>
+	<li><strong>Axiom.</strong> We begin here. Nobody proves it. Ask: which things satisfy it?</li>
 	<li><strong>Definition.</strong> A new word, and exactly what it means. There is nothing to believe. Ask for an example, and for something that just fails.</li>
 	<li><strong>Lemma.</strong> A stepping stone: a true statement that is proved because something else needs it. Look ahead to where it is used. (Some lemmas have become more famous than any theorem that they were made for.)</li>
 	<li><strong>Proposition.</strong> A true statement of medium size, worth knowing for its own sake.</li>
@@ -211,7 +266,7 @@
 	Lemma, proposition, theorem and corollary all have proofs, and logic makes no difference between them. The tag only tells you what the author thinks of it. What really counts is what stands on what. Here are two families. The first is about triangles, and the second is the one that this book is going to build.
 </p>
 
-<Figure title="A family of statements" hint="Click a statement and see what it stands on · then take one away" num="0.8.3">
+<Figure title="A family of statements" hint="Click a statement and see what it stands on · then take one away" num="0.8.6">
 	<FamilyTree />
 	{#snippet caption()}
 		The ground is at the bottom, and every line is a real use in a real proof. Choose a corollary, and everything that it stands on lights up, down to the axioms. Then take away the axiom of the one parallel: the angle sum falls and everything above it, but the lemma beside it stays, because it never needed it.
@@ -219,12 +274,23 @@
 </Figure>
 
 <p>
-	Take away the parallel, and the \(180°\) are gone. That is what happens in the figure above, too: on a sphere a triangle has more, and in the disk it has less. But did we not prove the \(180°\) in <Ref to="prelude/addresses" hash="angles" />, without a word about parallels? We walked once round the triangle and said: now you have turned right round once. In the plane that is so. On a sphere, somebody who walks round a triangle has turned by less. The fifth sentence
+	Take away the parallel, and the \(180°\) are gone. That is what happens in the curved worlds, too: on a ball a triangle has more, and on a saddle it has less. But did we not prove the \(180°\) in <Ref to="prelude/addresses" hash="angles" />, without a word about parallels? We walked once round the triangle and said: now you have turned right round once. In the plane that is so. On a sphere, somebody who walks round a triangle has turned by less. The fifth sentence
 	had been hiding in the word “once”. This is what reading with a pencil is good for. (How much a triangle on a curved surface is off, and what that has to do with holes, is told in <Ref to="cohomology/characteristic-classes" />.)
 </p>
 
 <p>
-	In the second family, look at the definition of homology. It stands on a lemma! That does happen. The line only makes sense if every boundary is a cycle, and somebody has to prove that first. We shall do it at the end of <Ref to="prelude/proofs" />.
+	Here is the first family once more, this time the way Euclid built it, from his own five sentences. (The family tree begins with other axioms, which make the proof shorter. There is often more than one way up.) Pull out the fifth stone and see what happens. Then try the others. Does any of them turn out not to be needed?
+</p>
+
+<Figure title="Take one stone away" hint="Click a part · click a foundation stone to take it away · drag to turn" num="0.8.7">
+	<HouseOfReasons />
+	{#snippet caption()}
+		Euclid’s proof of the angle sum, as a building. Five axioms are the ground, a lemma is the arch, the theorem is the hall, and a corollary stands on top. Whatever you choose lights up together with everything it stands on. Take away any of the five stones, and only the plan is left: the definition.
+	{/snippet}
+</Figure>
+
+<p>
+	Go back to the family tree once more, to the second family, and look at the definition of homology. It stands on a lemma! That does happen. The line only makes sense if every boundary is a cycle, and somebody has to prove that first. We shall do it at the end of <Ref to="prelude/proofs" />.
 </p>
 
 <h3 id="definitions">Definitions are membership tests</h3>
@@ -329,7 +395,7 @@
 	broken in exactly one situation, when \(P\) happens and \(Q\) does not. In every other situation the promise is kept.
 </p>
 
-<Figure title="Promises kept and broken" hint="Judge each situation · then compare the columns" num="0.8.4">
+<Figure title="Promises kept and broken" hint="Judge each situation · then compare the columns" num="0.8.8">
 	<PromiseCards />
 	{#snippet caption()}
 		The promise \(P\Rightarrow Q\) in four situations. Only the second card breaks it. The last two, with no rain at all, keep it
@@ -384,6 +450,19 @@
 	<li>its <dfn>contrapositive</dfn>, \(\neg Q\Rightarrow\neg P\), which swaps them <em>and</em> negates both.</li>
 </ul>
 
+<p>
+	If it’s a llama, then it’s an animal. Nobody will argue with that. Now swap the two sides, and tell that to the cat.
+</p>
+
+<Figure title="Llamas and animals" hint="Choose a sentence · pick somebody and try to break it" num="0.8.9">
+	<Meadow />
+	{#snippet caption()}
+		To break the sentence, somebody would have to stand inside the golden curve and outside the blue one. For the contrapositive it is the same place, and it doesn’t exist. The converse is broken by everybody who stands between the two curves.
+	{/snippet}
+</Figure>
+
+<p>With numbers it is no different.</p>
+
 <Example title="One true statement, two relatives">
 	<p>
 		<strong>Statement:</strong> if \(n\) is divisible by \(4\), then \(n\) is even. True: \(n = 4k = 2(2k)\).
@@ -415,9 +494,20 @@
 	fail even when the original holds. Confusing the two is one of the commonest errors in reasoning, in and out of mathematics.
 </p>
 
+<p>
+	There is one more trap. People who teach statistics love an old story about London: on days when the cab drivers wore coats, there were far more accidents. So, away with the coats?
+</p>
+
+<Figure title="Do coats cause accidents?" hint="Make a guess · then ask about the weather" num="0.8.10">
+	<CoatsAndRain />
+	{#snippet caption()}
+		Coats and accidents come together because both come from the rain. Forbid the coats, and nothing changes; stop the rain, and both are gone. An “if” only tells you what comes along with what. It doesn’t tell you why.
+	{/snippet}
+</Figure>
+
 <p>Can you do better than somebody who looks out of the window? Try the next puzzle before you read its explanation. Most people get it wrong the first time.</p>
 
-<Figure title="Which cards must you turn over?" hint="Tap the cards you would turn · then check" num="0.8.5">
+<Figure title="Which cards must you turn over?" hint="Tap the cards you would turn · then check" num="0.8.11">
 	<WasonCards />
 	{#snippet caption()}
 		The psychologist Peter Wason tried out such cards in 1966, with letters and numbers, and hardly anybody got them right. The promise is \(P\Rightarrow Q\), with \(P\) = “it rains” and \(Q\) = “the street gets wet”. Only two cards can break it: the rain (check \(P\Rightarrow Q\)) and the dry street (check the
@@ -513,11 +603,22 @@
 </p>
 \[ \forall x\ \exists y:\ y \text{ is the mother of } x \qquad\text{versus}\qquad \exists y\ \forall x:\ y\text{ is the mother of } x. \]
 <p>
-	Read them aloud: “for every \(x\) there is a \(y\) such that \(y\) is the mother of \(x\)”, and “there is a \(y\) such that, for
+	Read them aloud: “for every \(x\) there exists a \(y\) such that \(y\) is the mother of \(x\)”, and “there exists a \(y\) such that, for
 	every \(x\), \(y\) is the mother of \(x\)”. The first is true; the second is absurd. The difference is <em>who chooses first</em>. In
 	the first, \(y\) is chosen after \(x\), so it may depend on \(x\): each person has their own mother. In the second, one \(y\) must be
 	chosen before seeing any \(x\), and it must work for all of them.
 </p>
+
+<p>
+	Here are two towns. In one of them every lock has its own key. In the other one there is also a key that opens every door. In which would you rather live?
+</p>
+
+<Figure title="A key for every lock" hint="Choose a door · swap the two · choose a key" num="0.8.12">
+	<DoorsAndKeys />
+	{#snippet caption()}
+		The same words in another order. First the lock: then the key may depend on it, and every lock may have its own. First the key: then this one key has to open whatever comes. Whoever has one key for all also has a key for each, but not the other way round.
+	{/snippet}
+</Figure>
 
 <p>
 	The best way to feel the difference is to play it as a game. You play \(\exists\): your job is to find the values that make the
@@ -525,7 +626,7 @@
 	who moves when. The statement is true exactly when you have a strategy that always wins.
 </p>
 
-<Figure title="The quantifier duel" hint="Play several rounds · then swap the order of the quantifiers" num="0.8.6">
+<Figure title="The quantifier duel" hint="Play several rounds · then swap the order of the quantifiers" num="0.8.13">
 	<QuantifierDuel />
 	{#snippet caption()}
 		The claim in play is \(x+y=0\), for integers. With \(\forall x\ \exists y\), the Sceptic chooses \(x\) first and you reply, and
@@ -558,7 +659,7 @@
 	\(\neg(P\Rightarrow Q)\equiv P\wedge\neg Q\).
 </p>
 
-<Figure title="The negation machine" hint="Step through · choose another statement" num="0.8.7">
+<Figure title="The negation machine" hint="Step through · choose another statement" num="0.8.14">
 	<NegationMachine />
 	{#snippet caption()}
 		The \(\hole{\neg}\) moves inward one step at a time; each step uses one rule (lit up below), and what just changed is shown in
@@ -569,7 +670,7 @@
 
 <Example title="A sentence about walks" id="walks-negated">
 	<p>
-		On a sphere the following is true. <em>For every closed walk there is a patch of the sphere whose whole edge it is.</em> Two quantifiers, “for every” and “there is”. Now push a “not” through them. <em>There is a closed walk that is not the whole edge of any patch.</em> On a torus, that is the true one: take the walk once around the tube.
+		On a sphere the following is true. <em>For every closed walk there exists a patch of the sphere whose whole edge it is.</em> Two quantifiers, “for every” and “there exists”. Now push a “not” through them. <em>There exists a closed walk that is not the whole edge of any patch.</em> On a torus, that is the true one: take the walk once around the tube.
 	</p>
 	<p>
 		So to show that the torus is different, one walk is enough. But you have to show that <em>every</em> patch fails for it, and there are endlessly many. That is why it takes a whole theory, and this theory is homology.
@@ -595,13 +696,13 @@
 <h2 id="all-the-way-down">All the way down</h2>
 
 <p>
-	Now we have all the words. So let us ask once more like the child at the beginning, and this time about the question of this whole course. You need not understand every answer yet. Only look at which kind of sentence it is, and what it leans on.
+	Now we have all the words. So let us ask once more like the child at the beginning, and this time about the question of this whole course. You need not understand every answer yet. Only look at which kind of sentence it is, and what it leans on. And when you have reached the ground, ask once more.
 </p>
 
-<Figure title="Asking like a child" hint="Ask “why?” until there is no more answer" num="0.8.8">
-	<WhyLadder />
+<Figure title="Asking like a child" hint="Ask “why?” until you are on the ground · then look under the floor" num="0.8.15">
+	<WhyStairs />
 	{#snippet caption()}
-		A corollary leans on a theorem, the theorem on a lemma, the lemma on a definition, and the definition on another lemma. Under every answer stands the chapter in which it is explained properly.
+		Every step carries its real formula, and every “why?” leads one step down: a corollary leans on a theorem, the theorem on lemmas, those on a definition, and at the bottom are the rules for adding. You need not be able to read the formulas yet. Under the floor there are three rules for counting, and nine for sets.
 	{/snippet}
 </Figure>
 
@@ -615,8 +716,8 @@
 
 <h2 id="exercises">Exercises</h2>
 
-<Exercise level={1} title="Keeping the rules">
-	<p>Which of the three rules for a distance (never zero between different points, the same there and back, no detour is shorter) are kept?</p>
+<Exercise level={1} title="Who satisfies the rules?">
+	<p>Which of the three rules for a distance (never zero between different points, the same there and back, no detour is shorter) are satisfied?</p>
 	<ol type="a">
 		<li>Between two towns: the price of the cheapest train ticket, where every journey may be made with several tickets, and the way back always costs the same.</li>
 		<li>Between two words with the same number of letters: the number of places at which they differ, as between “lemma” and “llama”.</li>
@@ -631,7 +732,7 @@
 
 <Exercise level={2} title="What falls?">
 	<p>
-		Use Figure 0.8.2. (a) In the first family, which statements survive if you take away the axiom about turning and flipping? (b) In the second one, which survive if you take away “the boundary of a boundary is nothing”? (c) Somebody finds a mistake in the proof of the angle sum. Is the corollary about the four corners then false?
+		Use Figure 0.8.6. (a) In the first family, which statements survive if you take away the axiom about turning and flipping? (b) In the second one, which survive if you take away “the boundary of a boundary is nothing”? (c) Somebody finds a mistake in the proof of the angle sum. Is the corollary about the four corners then false?
 	</p>
 	{#snippet solution()}
 		<p>
@@ -740,7 +841,7 @@
 <Recap>
 	<ul>
 		<li>Every “why?” leads to another one, so a theory has to begin somewhere. The first sentences are its axioms. They are agreements, not certainties: Euclid’s fifth could be replaced, and other geometries came out. We trust them for the experience behind them, and because what has grown on them is right.</li>
-		<li>Today axioms are mostly the rules of a game. Whatever keeps them is a distance, a group or a space, and everything that is proved from them holds for all of these at once.</li>
+		<li>Today axioms are mostly the rules of a game. Whatever satisfies them is a distance, a group or a space, and everything that is proved from them holds for all of these at once.</li>
 		<li>A definition gives a name (its “if” means “if and only if”). Lemmas, propositions, theorems and corollaries are proved; the words only say how they are used. A conjecture has no proof yet.</li>
 		<li>
 			\(\wedge\), \(\vee\), \(\neg\) are and, (inclusive) or, not. An implication \(P\Rightarrow Q\) is a promise, broken only when

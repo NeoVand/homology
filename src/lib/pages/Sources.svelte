@@ -90,6 +90,10 @@
 				(تاریخ ریاضیات). پس عکس نیستند و فقط شبیهِ آن آدم‌ها هستند. از فیثاغورس و لیو هویی هیچ تصویر واقعی‌ای نمانده است و نقاشی‌شان از روی
 				تصویرهای خیالیِ دوره‌های بعد کشیده شده. روی اسمِ زیرِ هر چهره بزنید تا زندگی‌نامه‌اش را بخوانید.
 			</p>
+			<p>
+				لامای سه‌بعدیِ فصلِ ۰.۸ و آلپاکای همان‌جا از روی مدلِ <a href="https://skfb.ly/pMQYt" target="_blank" rel="noopener noreferrer">Golden Alpaca LLama 3d model free</a> ساختهٔ iRahulRajput
+				درست شده‌اند، با مجوزِ <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>؛ شکل و پشم و راه رفتنش را عوض کرده‌ایم.
+			</p>
 		{:else}
 			<p>
 				Built with <a href="https://svelte.dev/docs/kit" target="_blank" rel="noopener noreferrer">SvelteKit</a>,
@@ -104,6 +108,10 @@
 				<a href="https://mathshistory.st-andrews.ac.uk/" target="_blank" rel="noopener noreferrer">MacTutor History of Mathematics</a>
 				archive. They are likenesses, not photographs. No authentic likeness of Pythagoras or Liu Hui survives, so their drawings follow
 				portraits that later ages imagined. The name under each portrait links to a biography.
+			</p>
+			<p>
+				The llama in three dimensions in 0.8, and the alpaca beside it, are made from the model <a href="https://skfb.ly/pMQYt" target="_blank" rel="noopener noreferrer">Golden Alpaca LLama 3d model free</a> by iRahulRajput,
+				licensed under <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. We have changed its shape, its wool and the way it walks.
 			</p>
 		{/if}
 	</section>

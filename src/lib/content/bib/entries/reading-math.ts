@@ -222,6 +222,26 @@ export const works: Work[] = [
 		kind: 'web'
 	},
 	{
+		key: 'hilbert1901',
+		authors: ['David Hilbert'],
+		year: 1901,
+		title: 'Ueber Flächen von constanter Gaussscher Krümmung',
+		venue: 'Transactions of the American Mathematical Society 2, 87–99',
+		doi: '10.1090/S0002-9947-1901-1500557-5',
+		free: true,
+		kind: 'paper'
+	},
+	{
+		key: 'dyson1920',
+		authors: ['Frank W. Dyson', 'Arthur S. Eddington', 'Charles Davidson'],
+		year: 1920,
+		title: 'A determination of the deflection of light by the sun’s gravitational field, from observations made at the total eclipse of May 29, 1919',
+		venue: 'Philosophical Transactions of the Royal Society A 220, 291–333',
+		doi: '10.1098/rsta.1920.0009',
+		free: true,
+		kind: 'paper'
+	},
+	{
 		key: 'euclid-elements-1',
 		authors: ['Euclid'],
 		year: 'c. 300 BC',
