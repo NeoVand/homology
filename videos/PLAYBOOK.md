@@ -58,7 +58,13 @@ so that this doesn't happen again.
 - Length: count on 30 minutes at most. After every sentence that shows something new: time to look. After a question: two to three seconds.
 - **Read it once as a stranger, once as the user with the last review in hand.** Each point of the review is looked up in the script.
 
+- **The end mentions the interactive book**, like the earlier films, in one warm sentence about what one can do there.
+- **Two readers at once**: somebody from the street understands every sentence, and a professor finds nothing wrong and something new. What is exact but would stop the first one goes into the footnote.
+
 ## 3. Pictures: what to build
+
+**Never model from memory.** First let the image model show what a really elegant, professional version of the thing could look like (several views, one style), and look at photographs for the facts. Then measure in these pictures (proportions, light, materials, where edges are round), write the numbers down, and only then build. Compare the finished model with the reference side by side. (“Use image generation for ideas and to see what really elegant, really professionally done, really beautiful things could look like, and then don't model just from memory.”)
+
 
 | Needed | How | Never |
 |---|---|---|
