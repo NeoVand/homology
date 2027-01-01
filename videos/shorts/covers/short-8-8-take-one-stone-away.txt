@@ -1,0 +1,26 @@
+TITLE
+Take One Stone Away, and the Lights Go Out
+
+DESCRIPTION
+Everybody learns that the angles of a triangle make 180 degrees. But that stands on five sentences by Euclid. Take a single one away, and there’s a very good answer to it: Where?
+
+From the full film: 8. How to Read Mathematics, Part 2: What Does It All Stand On?
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #geometry #euclid
+
+RELATED VIDEO
+8. How to Read Mathematics, Part 2: What Does It All Stand On?
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+Euclid axioms, parallel postulate, triangle angle sum, spherical triangle, three right angles, theorem, lemma
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

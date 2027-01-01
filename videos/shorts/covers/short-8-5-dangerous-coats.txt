@@ -1,0 +1,26 @@
+TITLE
+Were Coats Dangerous in London?
+
+DESCRIPTION
+On days when the cab drivers wore coats, there were far more accidents. An old story that people who teach statistics love. Nobody seems to know the real numbers, but the trap is real.
+
+From the full film: 8. How to Read Mathematics, Part 2: What Does It All Stand On?
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #statistics #logic
+
+RELATED VIDEO
+8. How to Read Mathematics, Part 2: What Does It All Stand On?
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+correlation is not causation, statistics, confounding variable, London cab drivers coats, logic, common cause
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

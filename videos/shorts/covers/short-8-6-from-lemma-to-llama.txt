@@ -1,0 +1,28 @@
+TITLE
+How Far Is It from a Lemma to a Llama?
+
+DESCRIPTION
+Exactly two. That sounds like a joke, but it’s a real distance with real rules, and a spell checker can use it to guess which word you meant.
+
+The llama: “Golden Alpaca LLama 3d model free” (https://skfb.ly/pMQYt) by iRahulRajput, CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/), changed.
+
+From the full film: 8. How to Read Mathematics, Part 2: What Does It All Stand On?
+The free interactive book: https://neovand.github.io/homology/
+
+Voices and music were made with ElevenLabs.
+
+#math #words #language
+
+RELATED VIDEO
+8. How to Read Mathematics, Part 2: What Does It All Stand On?
+
+PLAYLIST
+Homology in a Minute
+
+TAGS
+edit distance, Levenshtein distance, metric space, triangle inequality, spell checker, how autocorrect works
+
+OTHER FIELDS
+Category: Education
+Language of the video: English
+Made for kids: no

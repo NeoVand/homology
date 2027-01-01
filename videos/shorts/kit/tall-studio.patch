@@ -1,16 +1,17 @@
 diff -u film/v1/src/routes/v1/eng.ts ../shorts/film/v1/src/routes/v1/eng.ts
 --- film/v1/src/routes/v1/eng.ts	2026-12-29 07:33:03.000000000 +0000
-+++ ../shorts/film/v1/src/routes/v1/eng.ts	2026-12-31 09:24:28.597932347 +0000
-@@ -11,12 +11,14 @@
++++ ../shorts/film/v1/src/routes/v1/eng.ts	2027-01-01 18:17:39.749021006 +0000
+@@ -11,12 +11,15 @@
  import talk4 from '../v4/talk.json';
  import talk5 from '../v5/talk.json';
  import talk6 from '../v6/talk.json';
 +import talk7 from '../v7/talk.json';
++import talk8 from '../v8/talk.json';
  import talk11 from '../v11/talk.json';
 +const TK = import.meta.glob('../v*s*/talk.json', { eager: true, import: 'default' }) as Record<string, any>;
  /** every video has its own clock */
 -const at = typeof location !== 'undefined' ? location.pathname : '', talk: any = at.startsWith('/v11') ? talk11 : at.startsWith('/v6') ? talk6 : at.startsWith('/v5') ? talk5 : at.startsWith('/v4') ? talk4 : at.startsWith('/v3') ? talk3 : at.startsWith('/v2') ? talk2 : talk1;
-+const at = typeof location !== 'undefined' ? location.pathname : '', /** shorts: a tall page */ TALL = /^\/v\ds/.test(at), talk: any = TALL ? TK[`../${at.split('/')[1]}/talk.json`] : at.startsWith('/v11') ? talk11 : at.startsWith('/v7') ? talk7 : at.startsWith('/v6') ? talk6 : at.startsWith('/v5') ? talk5 : at.startsWith('/v4') ? talk4 : at.startsWith('/v3') ? talk3 : at.startsWith('/v2') ? talk2 : talk1;
++const at = typeof location !== 'undefined' ? location.pathname : '', /** shorts: a tall page */ TALL = /^\/v\ds/.test(at), talk: any = TALL ? TK[`../${at.split('/')[1]}/talk.json`] : at.startsWith('/v11') ? talk11 : at.startsWith('/v8') ? talk8 : at.startsWith('/v7') ? talk7 : at.startsWith('/v6') ? talk6 : at.startsWith('/v5') ? talk5 : at.startsWith('/v4') ? talk4 : at.startsWith('/v3') ? talk3 : at.startsWith('/v2') ? talk2 : talk1;
  
  export { THREE };
 -export const W = 1920, H = 1080, TAU = Math.PI * 2;
@@ -18,6 +19,15 @@ diff -u film/v1/src/routes/v1/eng.ts ../shorts/film/v1/src/routes/v1/eng.ts
  export const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
  export const ease = (x: number) => { x = clamp(x); return x * x * x * (x * (6 * x - 15) + 10); };
  export const lerp = (a: number, b: number, x: number) => a + (b - a) * x;
+@@ -37,7 +40,7 @@
+ // ── the clock ──────────────────────────────────────────────────────────────
+ type Turn = { scene: string; who: string; a: number; b: number; text: string; words: [string, number, number][] };
+ const TURNS = talk.turns as unknown as Turn[];
+-const norm = (s: string) => s.toLowerCase().replace(/’/g, "'").replace(/é/g, 'e').match(/[a-z0-9]+(?:'[a-z]+)?/g) ?? [];
++const norm = (s: string) => s.toLowerCase().replace(/’/g, "'").replace(/é/g, 'e').replace(/á/g, 'a').match(/[a-z0-9]+(?:'[a-z]+)?/g) ?? [];
+ /** when a phrase begins (or, with end, when it is over); it must occur exactly once in the scene */
+ export function w(scene: string, phrase: string, end = false): number {
+ 	const P = norm(phrase), hits: number[] = [];
 diff -u film/v1/src/routes/v1/ergo.ts ../shorts/film/v1/src/routes/v1/ergo.ts
 --- film/v1/src/routes/v1/ergo.ts	2026-12-27 18:07:23.000000000 +0000
 +++ ../shorts/film/v1/src/routes/v1/ergo.ts	2026-12-31 09:23:33.465172384 +0000
@@ -73,7 +83,7 @@ diff -u film/v1/src/routes/v1/thread.ts ../shorts/film/v1/src/routes/v1/thread.t
  }
 diff -u film/v1/src/routes/v1/who.ts ../shorts/film/v1/src/routes/v1/who.ts
 --- film/v1/src/routes/v1/who.ts	2026-12-30 00:23:58.000000000 +0000
-+++ ../shorts/film/v1/src/routes/v1/who.ts	2026-12-31 09:33:29.368216680 +0000
++++ ../shorts/film/v1/src/routes/v1/who.ts	2027-01-01 18:17:12.662351673 +0000
 @@ -1,8 +1,9 @@
 +import { WIN } from './tall';
  // a person who is named is seen: the portrait from the book's history boxes, the name and the dates under it, exactly as in the opening
@@ -81,7 +91,7 @@ diff -u film/v1/src/routes/v1/who.ts ../shorts/film/v1/src/routes/v1/who.ts
  import { people } from '$lib/content/people';
  /** drawn for the films, in the hand of the book's portraits */
 -const drawn: Record<string, { name: string; dates: string }> = { aryabhata: { name: 'Aryabhata', dates: '476 – around 550' }, 'al-kashi': { name: 'Jamshid al-Kashi', dates: 'around 1380 – 1429' }, euclid: { name: 'Euclid', dates: 'around 300 BC' }, 'roger-penrose': { name: 'Roger Penrose', dates: 'born 1931' }, nash: { name: 'John Nash', dates: '1928 – 2015' }, thouless: { name: 'David Thouless', dates: '1934 – 2019' }, garfield: { name: 'James A. Garfield', dates: '1831 – 1881' }, archimedes: { name: 'Archimedes', dates: 'around 287 – 212 BC' }, cicero: { name: 'Cicero', dates: '106 – 43 BC' }, fourier: { name: 'Joseph Fourier', dates: '1768 – 1830' } };
-+const drawn: Record<string, { name: string; dates: string }> = { aryabhata: { name: 'Aryabhata', dates: '476 – around 550' }, 'al-kashi': { name: 'Jamshid al-Kashi', dates: 'around 1380 – 1429' }, euclid: { name: 'Euclid', dates: 'around 300 BC' }, 'roger-penrose': { name: 'Roger Penrose', dates: 'born 1931' }, nash: { name: 'John Nash', dates: '1928 – 2015' }, thouless: { name: 'David Thouless', dates: '1934 – 2019' }, garfield: { name: 'James A. Garfield', dates: '1831 – 1881' }, archimedes: { name: 'Archimedes', dates: 'around 287 – 212 BC' }, cicero: { name: 'Cicero', dates: '106 – 43 BC' }, fourier: { name: 'Joseph Fourier', dates: '1768 – 1830' }, viete: { name: 'François Viète', dates: '1540 – 1603' }, recorde: { name: 'Robert Recorde', dates: 'around 1510 – 1558' }, hobbes: { name: 'Thomas Hobbes', dates: '1588 – 1679' }, wallis: { name: 'John Wallis', dates: '1616 – 1703' }, bowditch: { name: 'Nathaniel Bowditch', dates: '1773 – 1838' }, laplace: { name: 'Pierre-Simon Laplace', dates: '1749 – 1827' }, whitehead: { name: 'Alfred North Whitehead', dates: '1861 – 1947' }, russell: { name: 'Bertrand Russell', dates: '1872 – 1970' }, goldbach: { name: 'Christian Goldbach', dates: '1690 – 1764' }, fermat: { name: 'Pierre de Fermat', dates: '1607 – 1665' }, wiles: { name: 'Andrew Wiles', dates: 'born 1953' } };
++const drawn: Record<string, { name: string; dates: string }> = { aryabhata: { name: 'Aryabhata', dates: '476 – around 550' }, 'al-kashi': { name: 'Jamshid al-Kashi', dates: 'around 1380 – 1429' }, euclid: { name: 'Euclid', dates: 'around 300 BC' }, 'roger-penrose': { name: 'Roger Penrose', dates: 'born 1931' }, nash: { name: 'John Nash', dates: '1928 – 2015' }, thouless: { name: 'David Thouless', dates: '1934 – 2019' }, garfield: { name: 'James A. Garfield', dates: '1831 – 1881' }, archimedes: { name: 'Archimedes', dates: 'around 287 – 212 BC' }, cicero: { name: 'Cicero', dates: '106 – 43 BC' }, fourier: { name: 'Joseph Fourier', dates: '1768 – 1830' }, 'farkas-bolyai': { name: 'Farkas Bolyai', dates: '1775 – 1856' }, 'janos-bolyai': { name: 'János Bolyai', dates: '1802 – 1860' }, lobachevsky: { name: 'Nikolai Lobachevsky', dates: '1792 – 1856' }, peano: { name: 'Giuseppe Peano', dates: '1858 – 1932' }, riemann: { name: 'Bernhard Riemann', dates: '1826 – 1866' }, einstein: { name: 'Albert Einstein', dates: '1879 – 1955' }, viete: { name: 'François Viète', dates: '1540 – 1603' }, recorde: { name: 'Robert Recorde', dates: 'around 1510 – 1558' }, hobbes: { name: 'Thomas Hobbes', dates: '1588 – 1679' }, wallis: { name: 'John Wallis', dates: '1616 – 1703' }, bowditch: { name: 'Nathaniel Bowditch', dates: '1773 – 1838' }, laplace: { name: 'Pierre-Simon Laplace', dates: '1749 – 1827' }, whitehead: { name: 'Alfred North Whitehead', dates: '1861 – 1947' }, russell: { name: 'Bertrand Russell', dates: '1872 – 1970' }, goldbach: { name: 'Christian Goldbach', dates: '1690 – 1764' }, fermat: { name: 'Pierre de Fermat', dates: '1607 – 1665' }, wiles: { name: 'Andrew Wiles', dates: 'born 1953' } };
  /** the drawing is gold on black: the black becomes transparent, the edge melts into the night */
  async function drawing(key: string) {
  	const im = new Image(); im.src = `/portraits/${key}.webp`; await im.decode(); const N = Math.max(640, im.naturalWidth), cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d', { willReadFrequently: true })!; g.drawImage(im, 0, 0, N, N); const D = g.getImageData(0, 0, N, N), d = D.data;

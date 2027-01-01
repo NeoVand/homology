@@ -4,6 +4,9 @@ import { SKY, RS } from '../v5/city';
 export type Plan = { end: number; parts: { film?: [number, number]; at: [number, number] }[] };
 /** where the film's picture lies on the tall page (middle, scale), and how the paintings behind it are laid: w px wide, the point (px, py) of the painting on (x, y) of the page */
 export const WIN = { on: false, X: 480, Y: 770, z: 1, /** fit: portraits shrink with the picture; f is their scale */ f: 1, end: 0 }, BG = { w: 2900, px: 0.5, py: 0.5, x: 540, y: 960 };
+/** the same window for the shaders of film 8 */ export const WB = { value: new THREE.Vector3(480, 770, 1) };
+/** a camera that a scene has set by itself looks through the same window */ export const lens = (c: THREE.PerspectiveCamera) => { if (!WIN.on) return; c.fov = 24; c.aspect = 16 / 9; c.setViewOffset(1920, 1080, 960 - WIN.X / WIN.z, 540 - WIN.Y / WIN.z, 1080 / WIN.z, 1920 / WIN.z); };
+/** film place -> page place, and back */ export const mx = (x: number) => WIN.X + (x - 960) * WIN.z, my = (y: number) => WIN.Y + (y - 540) * WIN.z, ux = (x: number) => (x - WIN.X) / WIN.z + 960, uy = (y: number) => (y - WIN.Y) / WIN.z + 540;
 export interface Back { w?: number; px?: number; py?: number; x?: number; y?: number }
 const num = (v: number | ((t: number) => number) | undefined, t: number, d: number) => (v === undefined ? d : typeof v === 'number' ? v : v(t));
 /** short time → film time: exact while somebody speaks, and a little quicker (or slower) in the breaths between */
@@ -26,7 +29,7 @@ export function film(shot: Shot, o: FilmOpts): Shot {
 		s.orbit = (az, el, d, c = [0, 0, 0], off = [0, 0]) => { const t = F(T), z = num(o.z, t, 1); s.cam.fov = (2 * Math.atan(T0 / z) * 180) / Math.PI; if (o.cam) [az, el, d, c] = o.cam(t, az, el, d, c); s.cam.updateProjectionMatrix(); orbit(az, el, d, c, [off[0] * z + X(t) - 540, off[1] * z + Y(t) - 960]); };
 		s.tex = (src, q) => { const z = num(o.z, A, 1); const p = { ...q, x: X(A) + (q.x - 960) * z, y: Y(A) + (q.y - 540) * z, s: (q.s ?? 64) * (o.ts ?? 1.25) }; if (o.text?.(src, p) === false) { p.in = 1e9; } return tex(src, p); };
 		const word = s.word.bind(s); s.word = (src, q) => { const z = num(o.z, A, 1), p = { ...q, x: X(A) + (q.x - 960) * z, y: Y(A) + (q.y - 540) * z }; if (o.text?.(src, p) === false) p.in = 1e9; return word(src, p); };
-		const win = (x: number) => { const t = F(x); WIN.on = true; WIN.X = X(t); WIN.Y = Y(t); WIN.z = num(o.z, t, 1); WIN.f = o.fit ? WIN.z : 1; Object.assign(BG, { w: 2900, px: 0.5, py: 0.5, x: 540, y: 960 }, typeof o.bg === 'function' ? o.bg(t) : o.bg); }; win(a); await shot.make(s); const N = night(s); o.extra?.(s, F, () => T, { tex, word }); const i = o.fin ?? 0.3, e = o.fout ?? 0.3;
+		const win = (x: number) => { const t = F(x); WIN.on = true; WIN.X = X(t); WIN.Y = Y(t); WIN.z = num(o.z, t, 1); WIN.f = o.fit ? WIN.z : 1; WB.value.set(WIN.X, WIN.Y, WIN.z); Object.assign(BG, { w: 2900, px: 0.5, py: 0.5, x: 540, y: 960 }, typeof o.bg === 'function' ? o.bg(t) : o.bg); }; win(a); await shot.make(s); const N = night(s); o.extra?.(s, F, () => T, { tex, word }); const i = o.fin ?? 0.3, e = o.fout ?? 0.3;
 		s.at = (x: number) => { T = x; win(x); N((i ? seg(x, a, a + i) : 1) * (e ? 1 - seg(x, b - e, b - 0.03) : 1)); at(F(x)); };
 	} };
 }
