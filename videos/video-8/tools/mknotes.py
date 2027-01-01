@@ -14,7 +14,7 @@ N=[
  [w('son','nikolai lobachevsky was finding')+.4, w('son','about the other',True)+.8, ['He published first, in 1829. Bolyai followed in 1832.'],None],
  [w('worlds','that henri poincare')-.1, w('worlds','now a map of something')+.6, ['Eugenio Beltrami drew it first, in 1868.'],None],
  [w('worlds','nothing shrinks')+.0, w('worlds','so here\'s a line')-.4, ['All these llamas are equally tall, and equally far apart.'],None],
- [w('worlds','there is none')+.2, w('worlds','and that\'s exactly what')-.1, ['That is, if Euclid’s own geometry never contradicts itself.'],None,1060],
+ [w('worlds','there is none')+.2, w('worlds','and that\'s exactly what')-.1, ['That is, if Euclid’s own geometry never contradicts itself.'],None,1160],
  [w('worlds','but now there\'s too little')+.2, w('worlds','so one line or many')-.4, ['Here a line comes back to its start: the second sentence','has to be read in a new way as well.'],None],
  [w('worlds','in 1854 bernhard')+.6, w('worlds','back then that was')+.9, ['On 10 June 1854, in Göttingen.'],None],
  [w('worlds','and even light has')-.6, w('choose','so axioms aren\'t laws')-.9, ['In truth the light is bent far less than here.'],None],

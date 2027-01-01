@@ -1,1624 +1,2232 @@
 1
-00:00:01,520 --> 00:00:03,179
+00:00:01,500 --> 00:00:03,179
 Why is the street wet?
 
 2
-00:00:03,299 --> 00:00:05,580
+00:00:03,339 --> 00:00:05,620
 Because our neighbor is washing the car.
 
 3
-00:00:05,719 --> 00:00:07,880
+00:00:05,799 --> 00:00:07,880
 And why is the car dirty?
 
 4
-00:00:08,039 --> 00:00:10,060
+00:00:07,980 --> 00:00:10,000
 Because yesterday, it rained.
 
 5
-00:00:10,220 --> 00:00:11,960
+00:00:10,140 --> 00:00:11,839
 And why does it rain?
 
 6
-00:00:12,439 --> 00:00:15,380
+00:00:12,419 --> 00:00:15,419
 Because the sun lifts
 the water out of the sea.
 
 7
-00:00:15,539 --> 00:00:17,719
+00:00:15,660 --> 00:00:17,719
 And why does the sun do that?
 
 8
-00:00:17,940 --> 00:00:21,640
+00:00:18,160 --> 00:00:22,080
 If it's a child who's asking,
 this can go on all evening.
 
 9
-00:00:21,679 --> 00:00:24,059
-Until somebody says, because.
+00:00:22,120 --> 00:00:24,959
+Until one of the grown-ups says,
+I don't know.
 
 10
-00:00:25,199 --> 00:00:30,519
-In mathematics, it's the same game,
-only that nobody ever gets tired of it.
+00:00:26,239 --> 00:00:30,660
+Mathematicians play the same game,
+only that they don't get away with that.
 
 11
-00:00:30,719 --> 00:00:34,179
-Somebody says, however you
-bend and stretch a sphere,
+00:00:30,960 --> 00:00:32,160
+Here's a sentence.
 
 12
-00:00:34,219 --> 00:00:36,479
+00:00:32,520 --> 00:00:37,199
+However you bend and stretch a sphere,
 it never turns into a torus.
 
 13
-00:00:36,579 --> 00:00:37,500
+00:00:37,380 --> 00:00:38,380
 Why?
 
 14
-00:00:37,539 --> 00:00:41,240
-You get a reason. But the reason
-leans on another sentence,
+00:00:38,420 --> 00:00:42,079
+You get a reason. But that
+reason is a sentence, too,
 
 15
-00:00:41,280 --> 00:00:43,299
-and that one needs a reason, too.
+00:00:42,119 --> 00:00:45,799
+and it leans on another one,
+and that one leans on the next.
 
 16
-00:00:43,539 --> 00:00:45,559
-So does it ever end?
+00:00:45,939 --> 00:00:48,320
+So how far down does this go?
 
 17
-00:00:46,380 --> 00:00:48,559
+00:00:50,719 --> 00:00:52,879
 There are only three ways it can go.
 
 18
-00:00:48,700 --> 00:00:51,799
-Either it goes down and down, forever,
+00:00:53,119 --> 00:00:56,820
+Either it never ends.
+It goes down and down,
 
 19
-00:00:51,960 --> 00:00:55,117
-and then there's nothing at
+00:00:56,859 --> 00:00:59,754
+and there's nothing at
 the bottom that holds it all up.
 
 20
-00:00:55,799 --> 00:00:59,119
+00:01:00,320 --> 00:01:03,640
 Or it goes around in a circle,
 and after a while,
 
 21
-00:00:59,159 --> 00:01:02,054
+00:01:03,679 --> 00:01:06,574
 you're back at the sentence
 that you wanted to explain.
 
 22
-00:01:02,780 --> 00:01:06,460
-Or somebody puts their foot down,
-and says, here.
+00:01:07,319 --> 00:01:11,799
+Or there's a ground.
+A few sentences that carry all the others,
 
 23
-00:01:06,579 --> 00:01:08,020
-This is where we start.
+00:01:11,840 --> 00:01:14,359
+and that don't lean on
+anything themselves.
 
 24
-00:01:08,799 --> 00:01:11,420
-And that's the way that
-mathematics has chosen.
+00:01:15,060 --> 00:01:17,260
+And that's how mathematics does it.
 
 25
-00:01:11,519 --> 00:01:14,300
-Mathematicians say, because, as well.
+00:01:17,340 --> 00:01:21,800
+It picks a few sentences to start from,
+and it picks them with great care.
 
 26
-00:01:14,400 --> 00:01:17,980
-But they say it at the beginning,
-out loud, and in writing.
+00:01:21,920 --> 00:01:25,279
+And then it writes them down,
+so that everybody can see what the
 
 27
-00:01:18,079 --> 00:01:20,920
-A sentence like that is called an axiom.
+00:01:25,319 --> 00:01:27,060
+whole thing is standing on.
 
 28
-00:01:22,000 --> 00:01:25,439
-This is the second of three
-parts about reading mathematics,
+00:01:27,219 --> 00:01:30,020
+A sentence like that is called an axiom.
 
 29
-00:01:25,480 --> 00:01:29,460
-and it's about the words that stand
-on top of all those sentences.
+00:01:31,159 --> 00:01:34,719
+This is the second of three
+parts about reading mathematics.
 
 30
-00:01:29,719 --> 00:01:34,400
-Axiom, definition, lemma,
-theorem, corollary.
+00:01:34,819 --> 00:01:37,419
+The first one was about
+the symbols on a page,
 
 31
-00:01:34,640 --> 00:01:39,219
+00:01:37,459 --> 00:01:39,723
+and about the people
+who came up with them.
+
+32
+00:01:39,900 --> 00:01:43,079
+You don't need it for this one,
+but it's full of good stories,
+
+33
+00:01:43,120 --> 00:01:44,719
+so it's worth the detour.
+
+34
+00:01:45,420 --> 00:01:48,700
+This one is about the words
+that hold a page together.
+
+35
+00:01:49,019 --> 00:01:51,859
+Axiom. Definition. Lemma.
+
+36
+00:01:51,959 --> 00:01:53,880
+Theorem. Corollary.
+
+37
+00:01:54,099 --> 00:01:58,859
 And then, about the small ones,
 if, and every, and there is.
 
-32
-00:01:39,599 --> 00:01:41,640
-You don't need to have
-seen the first part.
+38
+00:01:59,079 --> 00:02:01,440
+And the third part will be about proofs.
 
-33
-00:01:41,680 --> 00:01:44,400
+39
+00:02:02,099 --> 00:02:04,840
 And at the end, we'll ask like that child.
 
-34
-00:01:44,640 --> 00:01:46,880
+40
+00:02:05,140 --> 00:02:07,400
 Why isn't a sphere a torus?
 
-35
-00:01:46,939 --> 00:01:49,060
-And we'll go all the way down.
+41
+00:02:07,640 --> 00:02:10,420
+And then we'll walk down
+all of these stairs,
 
-36
-00:01:51,519 --> 00:01:55,500
+42
+00:02:10,460 --> 00:02:12,340
+until we're standing on the ground.
+
+43
+00:02:14,560 --> 00:02:18,719
 The most famous ground is more
 than two thousand years old.
 
-37
-00:01:55,799 --> 00:02:00,259
+44
+00:02:19,000 --> 00:02:23,460
 Euclid wrote a book about geometry,
 and before he proved anything at all,
 
-38
-00:02:00,299 --> 00:02:02,560
+45
+00:02:23,500 --> 00:02:25,700
 he put down five sentences.
 
-39
-00:02:03,379 --> 00:02:07,580
+46
+00:02:26,759 --> 00:02:27,680
+One.
+
+47
+00:02:27,719 --> 00:02:31,760
 From any point to any other,
 you can draw a straight line.
 
-40
-00:02:07,920 --> 00:02:10,080
-You can make a straight line longer.
+48
+00:02:33,219 --> 00:02:34,200
+Two.
 
-41
-00:02:10,539 --> 00:02:15,039
+49
+00:02:34,240 --> 00:02:37,800
+You can make a straight line
+longer, as far as you like.
+
+50
+00:02:39,219 --> 00:02:40,200
+Three.
+
+51
+00:02:40,240 --> 00:02:44,480
 Around any point, you can draw
-a circle, as large as you like.
+a circle, with any radius.
 
-42
-00:02:15,340 --> 00:02:17,780
-And all right angles are equal.
+52
+00:02:45,840 --> 00:02:46,860
+Four.
 
-43
-00:02:18,460 --> 00:02:22,219
+53
+00:02:46,900 --> 00:02:48,939
+All right angles are equal.
+
+54
+00:02:49,120 --> 00:02:52,180
+That sounds as if it said
+nothing, but it does.
+
+55
+00:02:52,400 --> 00:02:55,580
+Draw one here,
+and draw another one far away.
+
+56
+00:02:55,620 --> 00:02:58,680
+And if you carry the first
+one over, it fits.
+
+57
+00:02:59,780 --> 00:03:03,539
 Four short sentences,
 and you'd sign every one of them.
 
-44
-00:02:22,400 --> 00:02:24,200
+58
+00:03:03,740 --> 00:03:05,500
 And then comes the fifth.
 
-45
-00:02:24,719 --> 00:02:30,099
+59
+00:03:06,219 --> 00:03:11,260
 If a line crosses two others,
 and the two angles inside, on one side,
 
-46
-00:02:30,139 --> 00:02:32,879
+60
+00:03:11,300 --> 00:03:13,980
 are together less than two right angles,
 
-47
-00:02:33,020 --> 00:02:37,700
+61
+00:03:14,039 --> 00:03:18,620
 then these two lines meet on that side,
 if you only make them long enough.
 
-48
-00:02:38,580 --> 00:02:41,379
+62
+00:03:19,860 --> 00:03:22,460
 Hang on. That's supposed to be the ground?
 
-49
-00:02:41,539 --> 00:02:44,659
+63
+00:03:22,599 --> 00:03:25,757
 That sounds like something that
 somebody should have proved.
 
-50
-00:02:44,699 --> 00:02:46,460
+64
+00:03:25,919 --> 00:03:27,560
 That's what everybody thought.
 
-51
-00:02:46,620 --> 00:02:48,200
+65
+00:03:27,680 --> 00:03:29,300
 You can say it more simply.
 
-52
-00:02:48,539 --> 00:02:51,480
+66
+00:03:29,539 --> 00:03:32,319
 Here's a line,
 and here's a point beside it.
 
-53
-00:02:51,740 --> 00:02:55,379
+67
+00:03:32,460 --> 00:03:35,960
 Then there's exactly one line
 through that point that never meets
 
-54
-00:02:55,419 --> 00:02:56,619
+68
+00:03:36,000 --> 00:03:37,199
 the first one.
 
-55
-00:02:56,740 --> 00:03:00,920
+69
+00:03:37,319 --> 00:03:41,219
 Turn it only a little,
 and somewhere far out, they do meet.
 
-56
-00:03:01,490 --> 00:03:02,710
+70
+00:03:41,750 --> 00:03:42,969
 But how would you know?
 
-57
-00:03:03,189 --> 00:03:05,550
+71
+00:03:43,430 --> 00:03:45,730
 Nobody has ever been out there to look.
 
-58
-00:03:06,509 --> 00:03:10,270
+72
+00:03:46,930 --> 00:03:50,510
 So for two thousand years,
-people tried to get the fifth sentence
+people tried to get rid of it.
 
-59
-00:03:10,310 --> 00:03:11,710
-out of the other four.
+73
+00:03:50,550 --> 00:03:54,030
+They tried to show that it already
+follows from the other four.
 
-60
-00:03:12,030 --> 00:03:16,689
+74
+00:03:54,409 --> 00:03:59,010
 Omar Khayyam worked on it, in Persia,
 and most people only know his poems.
 
-61
-00:03:16,909 --> 00:03:22,230
-In Hungary, Farkas Bolyai worked on it
-for years, and in the end, he gave up.
+75
+00:03:59,250 --> 00:04:03,930
+In Hungary, Farkas Bolyai gave it
+years of his life, and got nowhere.
 
-62
-00:03:22,430 --> 00:03:25,349
+76
+00:04:04,129 --> 00:04:07,230
 And then he heard that his
 son had started on it, too.
 
-63
-00:03:25,469 --> 00:03:27,050
+77
+00:04:07,389 --> 00:04:08,909
 So he wrote him a letter.
 
-64
-00:03:27,870 --> 00:03:30,370
+78
+00:04:09,870 --> 00:04:12,349
 I have traversed this bottomless night,
 
-65
-00:03:30,409 --> 00:03:33,909
+79
+00:04:12,389 --> 00:04:15,750
 which extinguished all
 light and joy of my life.
 
-66
-00:03:34,270 --> 00:03:38,189
+80
+00:04:16,089 --> 00:04:20,049
 I entreat you,
 leave the science of parallels alone.
 
-67
-00:03:39,370 --> 00:03:41,510
+81
+00:04:21,370 --> 00:04:23,509
 And the son did what sons do.
 
-68
-00:03:41,629 --> 00:03:42,829
+82
+00:04:23,629 --> 00:04:24,829
 He went on.
 
-69
-00:03:43,430 --> 00:03:46,270
-But János Bolyai turned
-the question around.
+83
+00:04:26,930 --> 00:04:29,969
+But János Bolyai went
+on in a different way.
 
-70
-00:03:46,490 --> 00:03:50,189
-What if you cross out the fifth sentence,
-and write down another one?
+84
+00:04:30,110 --> 00:04:32,349
+He kept the first four sentences.
 
-71
-00:03:50,449 --> 00:03:54,330
-There's more than one line through
-this point that never meets the first.
+85
+00:04:32,569 --> 00:04:36,549
+And then he crossed out the fifth,
+and wrote down the opposite.
 
-72
-00:03:54,430 --> 00:03:57,590
-And then you simply keep going,
-and see what comes out.
+86
+00:04:36,709 --> 00:04:41,029
+Through this point, there's more than
+one line that never meets the first.
 
-73
-00:03:58,270 --> 00:04:01,590
-And in 1823, he wrote home to his father.
+87
+00:04:42,029 --> 00:04:43,849
+Why would anybody do that?
 
-74
-00:04:01,909 --> 00:04:05,730
+88
+00:04:44,170 --> 00:04:49,449
+Because it's a trap. If the fifth sentence
+really follows from the other four,
+
+89
+00:04:49,490 --> 00:04:51,229
+then this can't work out.
+
+90
+00:04:51,449 --> 00:04:54,750
+Sooner or later, you'll have
+to run into something that's true
+
+91
+00:04:54,790 --> 00:04:56,909
+and false at the same time.
+
+92
+00:04:56,990 --> 00:05:01,669
+And then you've won. You've shown
+that the fifth one can't be missing.
+
+93
+00:05:02,730 --> 00:05:06,049
+So he set the trap,
+and started drawing conclusions.
+
+94
+00:05:06,290 --> 00:05:09,969
+The angles of a triangle are
+always less than half a turn.
+
+95
+00:05:10,149 --> 00:05:12,310
+There isn't a single rectangle.
+
+96
+00:05:12,449 --> 00:05:16,069
+And you can't make a triangle
+bigger without changing its shape.
+
+97
+00:05:16,529 --> 00:05:18,870
+Every one of these sounds crazy.
+
+98
+00:05:18,970 --> 00:05:21,289
+But none of them contradicts another one.
+
+99
+00:05:21,529 --> 00:05:25,049
+Page after page,
+and the trap never snapped shut.
+
+100
+00:05:26,170 --> 00:05:28,329
+And then he understood why.
+
+101
+00:05:28,509 --> 00:05:30,250
+He hadn't made a mistake.
+
+102
+00:05:30,290 --> 00:05:32,969
+He had walked into a new geometry.
+
+103
+00:05:33,290 --> 00:05:36,329
+In 1823, he wrote home to his father.
+
+104
+00:05:36,709 --> 00:05:40,569
 I have created a new and different
 world out of nothing.
 
-75
-00:04:06,009 --> 00:04:10,750
-And a few lines further down,
-he added that it wasn't quite created yet.
+105
+00:05:40,850 --> 00:05:45,989
+And far away in Russia, Nikolai Lobachevsky
+was finding the very same world,
 
-76
-00:04:10,990 --> 00:04:15,629
-And far away in Russia, Nikolai
-Lobachevsky found the very same world,
-
-77
-00:04:15,669 --> 00:04:17,827
+106
+00:05:46,029 --> 00:05:48,289
 and neither of them knew about the other.
 
-78
-00:04:20,269 --> 00:04:21,609
-And you can look at it.
+107
+00:05:50,589 --> 00:05:52,729
+So what kind of world is that?
 
-79
-00:04:21,709 --> 00:04:26,329
-This is a map of that world, and it's
+108
+00:05:52,949 --> 00:05:55,009
+It's one that isn't flat.
+
+109
+00:05:55,110 --> 00:05:57,250
+And you can make a piece of it yourself.
+
+110
+00:05:57,410 --> 00:06:01,489
+Take a round sheet of paper,
+cut it open, and take a slice out.
+
+111
+00:06:01,589 --> 00:06:04,889
+If you close the gap,
+the sheet can't stay flat.
+
+112
+00:06:04,930 --> 00:06:06,870
+It closes up, like a hat.
+
+113
+00:06:07,728 --> 00:06:09,629
+And now the other way around.
+
+114
+00:06:09,769 --> 00:06:12,849
+Cut it open, and sew an extra slice in.
+
+115
+00:06:13,069 --> 00:06:14,870
+Now there's too much paper.
+
+116
+00:06:14,970 --> 00:06:18,189
+It goes up here,
+and down there, like a saddle,
+
+117
+00:06:18,230 --> 00:06:20,469
+or like the edge of a leaf of kale.
+
+118
+00:06:20,829 --> 00:06:23,129
+That's what it's like in Bolyai's world,
+
+119
+00:06:23,170 --> 00:06:25,849
+and it's like that at every single point.
+
+120
+00:06:26,629 --> 00:06:29,469
+And now his sentence isn't crazy anymore.
+
+121
+00:06:29,790 --> 00:06:34,669
+In a world with so much room, two lines
+can simply run away from each other.
+
+122
+00:06:34,790 --> 00:06:38,329
+So there's space for many lines
+that never meet the first.
+
+123
+00:06:39,189 --> 00:06:43,769
+There's a map of that world, and it's
 one that Henri Poincaré liked to use.
 
-80
-00:04:26,509 --> 00:04:30,669
+124
+00:06:43,970 --> 00:06:48,789
+Now, a map of something curved always
+cheats, you know that from Greenland.
+
+125
+00:06:49,050 --> 00:06:52,069
+This one makes everything
+smaller on the way out.
+
+126
+00:06:52,230 --> 00:06:54,889
 For whoever lives in there,
-the edge is infinitely far away.
+nothing shrinks,
 
-81
-00:04:30,889 --> 00:04:35,609
-To us, they look smaller and smaller on
-their way out, but they don't notice.
+127
+00:06:54,930 --> 00:06:57,489
+and the edge is infinitely far away.
 
-82
-00:04:35,769 --> 00:04:39,389
+128
+00:06:57,649 --> 00:07:01,310
 And what's a straight line for
 them looks like an arc to us.
 
-83
-00:04:40,410 --> 00:04:43,889
+129
+00:07:02,310 --> 00:07:05,709
 So here's a line,
 and here's a point beside it.
 
-84
-00:04:43,990 --> 00:04:47,329
-And now look at how many
-lines go through that point,
+130
+00:07:05,769 --> 00:07:08,829
+And now look at all the lines
+that go through that point,
 
-85
-00:04:47,370 --> 00:04:49,229
+131
+00:07:08,870 --> 00:07:10,709
 and never meet the first one.
 
-86
-00:04:51,389 --> 00:04:53,409
-And here comes the best part.
+132
+00:07:13,029 --> 00:07:16,589
+And that's the answer,
+after two thousand years.
 
-87
-00:04:53,490 --> 00:04:57,689
-In this world, Euclid's first
-four sentences are all true.
+133
+00:07:16,810 --> 00:07:19,494
+Does the fifth sentence
+follow from the other four?
 
-88
-00:04:57,730 --> 00:04:59,389
-Only the fifth one isn't.
+134
+00:07:19,709 --> 00:07:20,469
+No.
 
-89
-00:04:59,529 --> 00:05:02,409
-So nobody can ever prove
-it from the other four.
+135
+00:07:20,509 --> 00:07:24,429
+In here, the first four are true,
+and the fifth one is false.
 
-90
-00:05:02,569 --> 00:05:06,089
-If that were possible, it would
-have to be true in here as well.
+136
+00:07:24,589 --> 00:07:28,116
+If it followed from them,
+it would have to be true in here as well.
 
-91
-00:05:07,189 --> 00:05:10,709
-Two thousand years of trying,
-and that was the answer.
+137
+00:07:29,129 --> 00:07:32,269
+So nobody had been too
+stupid to find the proof.
 
-92
-00:05:10,750 --> 00:05:12,169
-It can't be done.
+138
+00:07:32,310 --> 00:07:33,469
+There is none.
 
-93
-00:05:13,110 --> 00:05:15,949
-And there's a third world,
-and that one, you know.
+139
+00:07:33,509 --> 00:07:37,310
+The first four sentences don't tell
+you whether your world is flat.
 
-94
-00:05:16,110 --> 00:05:20,529
-On a sphere, the straightest lines are
+140
+00:07:37,350 --> 00:07:39,929
+And that's exactly what
+the fifth one is for.
+
+141
+00:07:41,009 --> 00:07:44,209
+And there's a third kind of world,
+and you live on it.
+
+142
+00:07:44,310 --> 00:07:48,629
+On a ball, the straightest lines are
 the great circles, like the equator.
 
-95
-00:05:20,670 --> 00:05:23,449
+143
+00:07:48,790 --> 00:07:51,589
 Here's one of them,
 and here's a point beside it.
 
-96
-00:05:23,529 --> 00:05:28,169
-And now, every line through that
-point crosses the first one, twice.
+144
+00:07:51,689 --> 00:07:53,629
+But now there's too little room.
 
-97
-00:05:28,329 --> 00:05:30,689
+145
+00:07:53,689 --> 00:07:56,949
+Every line through that point
+has to cross the first one.
+
+146
+00:07:57,089 --> 00:07:59,449
 Here, there are no parallels at all.
 
-98
-00:05:31,670 --> 00:05:34,750
-One, endlessly many, or none.
+147
+00:08:00,470 --> 00:08:03,529
+So one line, or many, or none.
 
-99
-00:05:34,930 --> 00:05:36,469
-So which one is true?
+148
+00:08:03,689 --> 00:08:06,250
+Flat, or a saddle, or a ball.
 
-100
-00:05:37,329 --> 00:05:38,849
-That's the wrong question.
+149
+00:08:06,449 --> 00:08:10,029
+Three geometries, and not one
+of them contradicts itself.
 
-101
-00:05:38,910 --> 00:05:43,810
-It's like chess. Nobody asks whether it's
-true that a bishop moves diagonally.
+150
+00:08:10,129 --> 00:08:12,029
+Then which one is the right one?
 
-102
-00:05:43,949 --> 00:05:46,430
+151
+00:08:12,889 --> 00:08:14,729
+That depends on where you are.
+
+152
+00:08:14,850 --> 00:08:17,229
+On a sheet of paper, take Euclid's.
+
+153
+00:08:17,310 --> 00:08:20,229
+On a flight from New York
+to Tokyo, take the ball,
+
+154
+00:08:20,269 --> 00:08:23,069
+or you'll wonder why the pilot
+is heading for Alaska.
+
+155
+00:08:23,850 --> 00:08:26,449
+And out there, between the stars?
+
+156
+00:08:26,769 --> 00:08:31,750
+In 1854, Bernhard Riemann asked
+what would happen if a space was
+
+157
+00:08:31,790 --> 00:08:35,029
+curved in one place,
+and nearly flat in another.
+
+158
+00:08:35,289 --> 00:08:38,009
+Back then, that was pure curiosity.
+
+159
+00:08:38,149 --> 00:08:42,409
+And sixty years later,
+Albert Einstein needed exactly that.
+
+160
+00:08:42,610 --> 00:08:47,610
+Around the sun, space isn't flat,
+and even light has to go the curved way.
+
+161
+00:08:49,830 --> 00:08:53,850
+So axioms aren't laws that
+somebody found under a stone.
+
+162
+00:08:53,990 --> 00:08:56,209
+They're more like the rules of a game.
+
+163
+00:08:56,470 --> 00:09:00,230
+Nobody asks whether it's true
+that a bishop moves diagonally.
+
+164
+00:09:00,409 --> 00:09:03,029
 If you move it straight ahead,
 you aren't wrong.
 
-103
-00:05:46,470 --> 00:05:48,289
+165
+00:09:03,070 --> 00:09:04,909
 You just aren't playing chess.
 
-104
-00:05:49,189 --> 00:05:52,609
-So an axiom isn't something
-that you have to believe.
-
-105
-00:05:52,649 --> 00:05:55,209
-It tells you which game is being played.
-
-106
-00:05:55,290 --> 00:05:58,589
-And there's only one thing
-that axioms must never do.
-
-107
-00:05:58,629 --> 00:06:00,750
-They mustn't contradict each other.
-
-108
-00:06:01,589 --> 00:06:04,849
+166
+00:09:05,750 --> 00:09:09,990
 But wait. Then I could
 make up any rules I like?
 
-109
-00:06:05,269 --> 00:06:07,750
+167
+00:09:10,429 --> 00:09:12,970
 You could, and nobody would stop you.
 
-110
-00:06:07,810 --> 00:06:10,769
+168
+00:09:13,129 --> 00:09:15,990
 But most games are boring
 after five minutes.
 
-111
-00:06:10,850 --> 00:06:15,709
-Good axioms are few. Lots of things
-keep them, and a lot follows from them.
+169
+00:09:16,190 --> 00:09:18,829
+Good axioms aren't made up just like that.
 
-112
-00:06:15,810 --> 00:06:18,250
-And whether the world outside plays along,
+170
+00:09:19,090 --> 00:09:23,549
+Euclid had seen stretched ropes,
+and shadows, and the edge of a ruler.
 
-113
-00:06:18,290 --> 00:06:20,469
-that's something no proof can tell you.
+171
+00:09:23,730 --> 00:09:26,730
+There's a lot of experience
+in those five sentences.
 
-114
-00:06:20,509 --> 00:06:22,449
-Somebody has to go and look.
+172
+00:09:27,549 --> 00:09:31,809
+And there's a second reason to trust them,
+and it comes from the other end.
 
-115
-00:06:22,649 --> 00:06:27,269
-Albert Einstein needed a geometry
-for gravity, and it wasn't Euclid's.
+173
+00:09:32,049 --> 00:09:34,129
+You look at what grows on top.
 
-116
-00:06:29,670 --> 00:06:33,370
-And ever since, that's how
-mathematics makes its words.
+174
+00:09:34,450 --> 00:09:38,750
+Bertrand Russell and Alfred North
+Whitehead said it in their Principia.
 
-117
-00:06:33,490 --> 00:06:35,649
-You don't say what a thing is.
+175
+00:09:39,129 --> 00:09:42,490
+You don't accept an axiom
+only because it looks right.
 
-118
-00:06:35,689 --> 00:06:38,250
-You say which rules it has to keep.
+176
+00:09:42,570 --> 00:09:46,629
+You accept it because so many things
+follow from it that are right,
 
-119
-00:06:38,470 --> 00:06:40,049
+177
+00:09:46,730 --> 00:09:49,990
+and because nothing ever
+follows from it that's wrong.
+
+178
+00:09:50,830 --> 00:09:53,189
+It's like the ground under a cathedral.
+
+179
+00:09:53,230 --> 00:09:55,449
+You trust it, because it holds.
+
+180
+00:09:56,210 --> 00:09:58,629
+And it doesn't have to be the only ground.
+
+181
+00:09:58,789 --> 00:10:01,490
+Most of mathematics stands on sets today,
+
+182
+00:10:01,549 --> 00:10:03,649
+and we'll get to know those very soon.
+
+183
+00:10:03,809 --> 00:10:06,429
+But people have laid
+other foundations, too.
+
+184
+00:10:06,649 --> 00:10:09,750
+And one of the newest comes
+straight out of topology.
+
+185
+00:10:09,830 --> 00:10:12,409
+It's called homotopy type theory.
+
+186
+00:10:12,629 --> 00:10:17,189
+In there, two things are equal when
+there's a path from one to the other.
+
+187
+00:10:18,049 --> 00:10:20,650
+So if you'd like to know
+what's under the floor,
+
+188
+00:10:20,690 --> 00:10:22,750
+there's a whole subject down there.
+
+189
+00:10:22,909 --> 00:10:27,490
+It's called the foundations of mathematics,
+and it's anything but finished.
+
+190
+00:10:29,690 --> 00:10:33,389
+And once you've seen how that works,
+you'll find it everywhere.
+
+191
+00:10:33,570 --> 00:10:36,370
+Mathematics doesn't tell
+you what a thing is.
+
+192
+00:10:36,450 --> 00:10:38,909
+It tells you which rules it has to keep.
+
+193
+00:10:39,070 --> 00:10:40,689
 Let's try it with an easy one.
 
-120
-00:06:40,329 --> 00:06:41,609
+194
+00:10:40,830 --> 00:10:42,090
 What's a distance?
 
-121
-00:06:42,389 --> 00:06:46,870
+195
+00:10:42,769 --> 00:10:47,329
 Three rules. Between two different
 places, it's never zero.
 
-122
-00:06:47,050 --> 00:06:49,269
+196
+00:10:47,490 --> 00:10:49,649
 It's the same there and back.
 
-123
-00:06:49,449 --> 00:06:51,769
+197
+00:10:49,769 --> 00:10:52,129
 And a detour is never shorter.
 
-124
-00:06:51,930 --> 00:06:52,889
-That's all.
+198
+00:10:52,250 --> 00:10:57,090
+That's all. Whatever keeps these three
+rules may call itself a distance.
 
-125
-00:06:52,930 --> 00:06:56,769
-Whatever keeps these three rules
-may call itself a distance.
-
-126
-00:06:57,629 --> 00:06:59,549
+199
+00:10:57,850 --> 00:10:59,769
 The way of a bird keeps them.
 
-127
-00:06:59,610 --> 00:07:03,529
+200
+00:10:59,809 --> 00:11:03,649
 And the way of a taxi, which has
 to follow the streets, keeps them, too.
 
-128
-00:07:04,069 --> 00:07:06,310
+201
+00:11:04,149 --> 00:11:06,470
 And here's one that you might not expect.
 
-129
-00:07:06,529 --> 00:07:10,969
+202
+00:11:06,649 --> 00:11:11,149
 Take two words that are equally long,
 and count the places where they differ.
 
-130
-00:07:11,290 --> 00:07:15,169
+203
+00:11:11,490 --> 00:11:15,350
 Lemma, and llama.
 The second letter, and the third.
 
-131
-00:07:15,329 --> 00:07:18,449
+204
+00:11:15,450 --> 00:11:18,370
 So from a lemma to a llama, it's two.
 
-132
-00:07:19,310 --> 00:07:20,549
+205
+00:11:19,070 --> 00:11:20,409
 Is that a joke?
 
-133
-00:07:20,870 --> 00:07:22,589
+206
+00:11:20,716 --> 00:11:22,536
 No, that's a distance.
 
-134
-00:07:22,750 --> 00:07:25,569
+207
+00:11:22,636 --> 00:11:25,456
 It's never zero between
 two different words.
 
-135
-00:07:25,610 --> 00:07:27,789
+208
+00:11:25,496 --> 00:11:27,496
 It's the same there and back.
 
-136
-00:07:27,910 --> 00:07:32,009
+209
+00:11:27,576 --> 00:11:31,636
 And if you go by way of a third word,
 you never have to change less.
 
-137
-00:07:32,230 --> 00:07:35,909
+210
+00:11:31,797 --> 00:11:35,397
 Computers use it all the time,
 to find out how badly a message
 
-138
-00:07:35,949 --> 00:07:37,209
+211
+00:11:35,437 --> 00:11:36,716
 has been damaged.
 
-139
-00:07:38,069 --> 00:07:39,929
+212
+00:11:37,537 --> 00:11:39,437
 And now comes the reward.
 
-140
-00:07:40,269 --> 00:07:44,069
+213
+00:11:39,777 --> 00:11:43,656
 Say two places are both at most
 three steps away from you.
 
-141
-00:07:44,250 --> 00:07:46,649
+214
+00:11:43,856 --> 00:11:46,356
 Then how far can they be from each other?
 
-142
-00:07:47,509 --> 00:07:48,829
+215
+00:11:47,236 --> 00:11:48,616
 At most six.
 
-143
-00:07:49,410 --> 00:07:53,169
+216
+00:11:49,157 --> 00:11:52,857
 Because you could always go from one
 to the other by way of yourself,
 
-144
-00:07:53,209 --> 00:07:56,989
+217
+00:11:52,897 --> 00:11:56,516
 and that's a detour.
 So the direct way can't be longer.
 
-145
-00:07:57,769 --> 00:07:59,529
+218
+00:11:57,277 --> 00:11:59,076
 And look at what we've used.
 
-146
-00:07:59,629 --> 00:08:03,849
+219
+00:11:59,116 --> 00:12:03,177
 Only the rules. Not a single street,
 and not a single letter.
 
-147
-00:08:04,129 --> 00:08:08,870
+220
+00:12:03,356 --> 00:12:08,216
 So we've proved it for the bird, for
 the taxi, and for the llama, all at once.
 
-148
-00:08:08,930 --> 00:08:12,209
+221
+00:12:08,277 --> 00:12:11,656
 And for every distance that
 somebody will think of next year.
 
-149
-00:08:13,250 --> 00:08:16,989
+222
+00:12:12,677 --> 00:12:16,437
 That's why nearly every big word
 in this course is made like that.
 
-150
-00:08:17,129 --> 00:08:20,089
-A group is anything that keeps four rules.
+223
+00:12:16,636 --> 00:12:19,616
+This is a group. And this is a space.
 
-151
-00:08:20,129 --> 00:08:22,509
-A space is anything that keeps three.
+224
+00:12:19,797 --> 00:12:21,586
+Don't worry about the details now.
 
-152
-00:08:22,730 --> 00:08:27,209
+225
+00:12:21,636 --> 00:12:25,917
+You'll meet every one of these lines again,
+slowly, and with pictures.
+
+226
+00:12:26,037 --> 00:12:27,496
+Just look at how it's done.
+
+227
+00:12:27,636 --> 00:12:29,456
+Nobody tells you what it is.
+
+228
+00:12:29,537 --> 00:12:32,996
+You get a few rules,
+and whatever keeps them is one.
+
+229
+00:12:34,057 --> 00:12:38,977
 And in 1945, Samuel Eilenberg
 and Norman Steenrod even wrote down
 
-153
-00:08:27,250 --> 00:08:29,370
+230
+00:12:39,017 --> 00:12:41,156
 the rules for homology itself.
 
-154
-00:08:30,069 --> 00:08:35,309
+231
+00:12:41,317 --> 00:12:46,336
 So if a book says, a space is a set,
 with this, and this, and this,
 
-155
-00:08:35,450 --> 00:08:37,629
+232
+00:12:46,436 --> 00:12:48,437
 then don't ask what it really is.
 
-156
-00:08:37,750 --> 00:08:41,069
+233
+00:12:48,557 --> 00:12:51,797
 Ask what keeps the rules,
 and what breaks one of them.
 
-157
-00:08:43,529 --> 00:08:45,449
+234
+00:12:54,037 --> 00:12:55,797
 So now we have some ground.
 
-158
-00:08:45,490 --> 00:08:48,490
-Let's build something on it,
+235
+00:12:55,836 --> 00:12:58,536
+Let's build a house on it,
 and see who's who.
 
-159
-00:08:48,850 --> 00:08:52,409
+236
+00:12:58,756 --> 00:13:02,037
 We'll take Euclid's plane,
 with all five sentences.
 
-160
-00:08:52,570 --> 00:08:54,750
+237
+00:13:02,076 --> 00:13:04,136
 And first of all, we need a word.
 
-161
-00:08:55,070 --> 00:08:58,730
+238
+00:13:04,336 --> 00:13:07,896
 Two lines in a plane are parallel,
 if they never meet.
 
-162
-00:08:58,889 --> 00:09:01,970
-That's a definition,
-and there's nothing to prove about it,
+239
+00:13:07,937 --> 00:13:10,817
+That's a definition.
+There's nothing to prove about it,
 
-163
-00:09:02,009 --> 00:09:03,529
+240
+00:13:10,856 --> 00:13:12,216
 and nothing to believe.
 
-164
-00:09:04,330 --> 00:09:06,069
+241
+00:13:12,256 --> 00:13:13,976
+It gives a name to something.
+
+242
+00:13:14,657 --> 00:13:16,456
 But there's something to try.
 
-165
-00:09:06,250 --> 00:09:09,470
-Take one of its words away,
+243
+00:13:16,557 --> 00:13:19,956
+Take a few of its words away,
 and see what slips in.
 
-166
-00:09:09,809 --> 00:09:15,079
+244
+00:13:20,277 --> 00:13:25,076
 If we leave out, in a plane,
 then these two are parallel as well.
 
-167
-00:09:15,399 --> 00:09:18,799
+245
+00:13:25,397 --> 00:13:28,856
 One runs over a bridge,
 and the other one runs under it.
 
-168
-00:09:18,899 --> 00:09:22,199
+246
+00:13:28,937 --> 00:13:32,197
 They never meet, and nobody
 would call them parallel.
 
-169
-00:09:22,279 --> 00:09:24,437
+247
+00:13:32,317 --> 00:13:34,496
 So that's what those three words are for.
 
-170
-00:09:25,299 --> 00:09:27,419
+248
+00:13:35,297 --> 00:13:37,396
 And then we'd like to know something.
 
-171
-00:09:27,679 --> 00:09:30,819
+249
+00:13:37,596 --> 00:13:40,636
 What do the three angles
 of a triangle add up to?
 
-172
-00:09:31,159 --> 00:09:33,659
+250
+00:13:40,856 --> 00:13:43,276
 For that, we need a little helper first.
 
-173
-00:09:33,960 --> 00:09:38,139
+251
+00:13:43,476 --> 00:13:47,256
 Here are two parallel lines,
 and one that crosses them both.
 
-174
-00:09:38,399 --> 00:09:40,779
+252
+00:13:47,297 --> 00:13:49,336
 Then these two angles are equal.
 
-175
-00:09:41,559 --> 00:09:43,960
+253
+00:13:49,557 --> 00:13:51,976
 By itself, that isn't very exciting.
 
-176
-00:09:44,000 --> 00:09:46,052
+254
+00:13:52,017 --> 00:13:53,956
 But we're going to need it in a moment.
 
-177
-00:09:46,100 --> 00:09:48,959
+255
+00:13:53,996 --> 00:13:56,616
 And a sentence like
 that is called a lemma.
 
-178
-00:09:49,559 --> 00:09:50,759
+256
+00:13:57,216 --> 00:13:58,417
 Not a llama.
 
-179
-00:09:51,360 --> 00:09:54,240
+257
+00:13:59,317 --> 00:14:02,096
 It's Greek, and it means
 something that you take.
 
-180
-00:09:54,279 --> 00:09:56,820
+258
+00:14:02,136 --> 00:14:04,397
 You prove it once,
 you put it in your pocket,
 
-181
-00:09:56,860 --> 00:09:59,333
+259
+00:14:04,437 --> 00:14:06,910
 and you take it out again
 whenever you need it.
 
-182
-00:09:59,779 --> 00:10:01,620
+260
+00:14:07,376 --> 00:14:09,177
 And we need it right now.
 
-183
-00:10:01,740 --> 00:10:04,100
+261
+00:14:09,356 --> 00:14:11,616
 Here's a triangle, any triangle.
 
-184
-00:10:04,259 --> 00:10:07,899
+262
+00:14:11,756 --> 00:14:15,356
 Through the top, we draw the line
 that's parallel to the bottom.
 
-185
-00:10:08,570 --> 00:10:12,069
+263
+00:14:15,576 --> 00:14:19,116
 This angle down here is equal
 to that one up there.
 
-186
-00:10:12,639 --> 00:10:16,159
+264
+00:14:19,177 --> 00:14:22,576
 That's our lemma. And this
 one is equal to that one.
 
-187
-00:10:16,669 --> 00:10:18,129
+265
+00:14:22,616 --> 00:14:24,156
 That's our lemma again.
 
-188
-00:10:18,309 --> 00:10:22,519
+266
+00:14:24,277 --> 00:14:27,997
 And now all three of them lie
 side by side, and together,
 
-189
-00:10:22,559 --> 00:10:24,139
+267
+00:14:28,037 --> 00:14:29,557
 they make a straight line.
 
-190
-00:10:24,200 --> 00:10:27,159
+268
+00:14:29,596 --> 00:14:32,496
 That's half a turn,
 a hundred and eighty degrees.
 
-191
-00:10:28,059 --> 00:10:32,120
+269
+00:14:33,336 --> 00:14:37,276
 And that's what we were after,
 so that one is called a theorem.
 
-192
-00:10:32,460 --> 00:10:34,720
+270
+00:14:37,437 --> 00:14:39,616
 And now something falls into your lap.
 
-193
-00:10:34,940 --> 00:10:38,740
+271
+00:14:39,777 --> 00:14:43,257
 Cut any shape with four
 corners into two triangles.
 
-194
-00:10:39,110 --> 00:10:40,829
+272
+00:14:43,297 --> 00:14:45,036
 That's twice half a turn.
 
-195
-00:10:40,950 --> 00:10:44,429
+273
+00:14:45,076 --> 00:14:48,297
 So its four angles always
 make one full turn.
 
-196
-00:10:44,629 --> 00:10:48,389
+274
+00:14:48,417 --> 00:14:51,956
 It cost us a single line,
 and that's called a corollary.
 
-197
-00:10:48,590 --> 00:10:52,129
+275
+00:14:52,017 --> 00:14:55,356
 In Rome, that was a little extra,
 the money for a garland.
 
-198
-00:10:52,950 --> 00:10:56,429
+276
+00:14:56,076 --> 00:14:59,396
 So the helper, the goal,
 and the present at the end.
 
-199
-00:10:56,570 --> 00:10:59,110
+277
+00:14:59,456 --> 00:15:01,877
 For logic, there's no
 difference between them.
 
-200
-00:10:59,149 --> 00:11:01,870
+278
+00:15:01,917 --> 00:15:04,557
 They're all true,
 and they all have a proof.
 
-201
-00:11:02,009 --> 00:11:05,809
+279
+00:15:04,616 --> 00:15:08,236
 The word on top only tells you what
 the author wants to do with it.
 
-202
-00:11:06,509 --> 00:11:10,090
+280
+00:15:08,836 --> 00:15:12,197
 And sometimes, the helper becomes
 more famous than anything it
 
-203
-00:11:10,129 --> 00:11:14,149
+281
+00:15:12,236 --> 00:15:15,956
 ever helped with. There's one
 from homology, the snake lemma,
 
-204
-00:11:14,190 --> 00:11:16,429
+282
+00:15:15,996 --> 00:15:18,297
 and that one has even been in the movies.
 
-205
-00:11:16,549 --> 00:11:19,169
+283
+00:15:18,336 --> 00:15:20,896
 A film from 1980 begins with it.
 
-206
-00:11:19,330 --> 00:11:22,450
+284
+00:15:20,976 --> 00:15:24,017
 A mathematician stands at
 the blackboard, and proves it,
 
-207
-00:11:22,490 --> 00:11:24,750
+285
+00:15:24,057 --> 00:15:26,197
 from the first arrow to the last.
 
-208
-00:11:25,730 --> 00:11:28,290
+286
+00:15:27,136 --> 00:15:29,757
 But what really counts isn't the word.
 
-209
-00:11:28,330 --> 00:11:30,370
+287
+00:15:29,797 --> 00:15:31,856
 It's what stands on what.
 
-210
-00:11:30,710 --> 00:11:32,569
-So here's our little family.
+288
+00:15:32,096 --> 00:15:35,016
+So here's our house,
+with all its lights on.
 
-211
-00:11:32,629 --> 00:11:34,470
-And now we take something away.
+289
+00:15:35,157 --> 00:15:37,516
+And now we pull out one stone.
 
-212
-00:11:34,529 --> 00:11:38,250
-Not all of the ground,
-only that fifth sentence.
+290
+00:15:37,657 --> 00:15:38,857
+Only the fifth.
 
-213
-00:11:39,870 --> 00:11:41,629
+291
+00:15:40,537 --> 00:15:42,417
 The lemma goes dark.
 
-214
-00:11:41,830 --> 00:11:44,990
+292
+00:15:42,716 --> 00:15:45,836
 And the theorem,
 because it stands on the lemma.
 
-215
-00:11:45,250 --> 00:11:48,529
+293
+00:15:46,096 --> 00:15:49,317
 And the corollary,
 because it stands on the theorem.
 
-216
-00:11:49,429 --> 00:11:51,129
+294
+00:15:50,197 --> 00:15:51,856
 And it's really like that.
 
-217
-00:11:51,250 --> 00:11:55,409
-On the sphere, start at the North Pole,
+295
+00:15:51,937 --> 00:15:56,197
+On a ball, start at the North Pole,
 and go down to the equator,
 
-218
-00:11:55,450 --> 00:11:58,189
+296
+00:15:56,236 --> 00:15:59,076
 a quarter of the way around,
 and back up again.
 
-219
-00:11:58,740 --> 00:12:01,919
+297
+00:15:59,256 --> 00:16:02,496
 Three right angles. That's much too much.
 
-220
-00:12:02,039 --> 00:12:05,159
-And in Poincaré's disk,
+298
+00:16:02,596 --> 00:16:05,697
+And in Bolyai's world,
 it's always too little.
 
-221
-00:12:06,100 --> 00:12:09,820
+299
+00:16:06,496 --> 00:16:10,137
 So if somebody tells you that
 the angles of a triangle make a hundred
 
-222
-00:12:09,860 --> 00:12:12,980
+300
+00:16:10,177 --> 00:16:13,356
 and eighty degrees,
 there's a very good answer.
 
-223
-00:12:13,259 --> 00:12:14,460
-In which game?
+301
+00:16:13,697 --> 00:16:14,897
+Where?
 
-224
-00:12:16,879 --> 00:12:20,819
+302
+00:16:16,677 --> 00:16:20,776
 And that means that a theorem
-never says, this is so.
+never just says, this is so.
 
-225
-00:12:20,980 --> 00:12:23,860
+303
+00:16:20,917 --> 00:16:23,797
 It says, if this, then that.
 
-226
-00:12:24,100 --> 00:12:28,860
-And if is one of those words that are
-so short that you read right over them.
+304
+00:16:24,017 --> 00:16:27,977
+And if is such a short word
+that you read right over it.
 
-227
-00:12:29,200 --> 00:12:31,480
+305
+00:16:28,017 --> 00:16:30,016
+So let's take our time with it.
+
+306
+00:16:30,817 --> 00:16:32,096
+Here's an easy one.
+
+307
+00:16:32,317 --> 00:16:35,136
+If it's a llama, then it's an animal.
+
+308
+00:16:35,996 --> 00:16:37,797
+Nobody will argue with that.
+
+309
+00:16:38,496 --> 00:16:40,697
+And now I'll swap the two halves.
+
+310
+00:16:40,917 --> 00:16:43,736
+If it's an animal, then it's a llama.
+
+311
+00:16:44,636 --> 00:16:46,177
+Tell that to the cat.
+
+312
+00:16:47,277 --> 00:16:50,937
+When you swap the two halves,
+that's called the converse.
+
+313
+00:16:51,116 --> 00:16:55,036
+It sounds nearly the same,
+but it's a completely new claim.
+
+314
+00:16:55,297 --> 00:16:59,096
+Sometimes, it's true as well,
+and sometimes, it isn't.
+
+315
+00:16:59,197 --> 00:17:00,876
+You never get it for free.
+
+316
+00:17:01,756 --> 00:17:03,817
+And now look at it from outside.
+
+317
+00:17:04,096 --> 00:17:06,537
+Here's something that isn't an animal.
+
+318
+00:17:06,676 --> 00:17:07,877
+Can it be a llama?
+
+319
+00:17:08,217 --> 00:17:12,217
+No. Because every llama is in there,
+with the animals.
+
+320
+00:17:12,396 --> 00:17:16,177
+So if it isn't an animal,
+then it isn't a llama.
+
+321
+00:17:16,396 --> 00:17:18,657
+That's called the contrapositive.
+
+322
+00:17:18,777 --> 00:17:22,637
+You swap the two halves,
+and you put a not in front of both.
+
+323
+00:17:22,777 --> 00:17:24,937
+And that isn't a new claim at all.
+
+324
+00:17:24,977 --> 00:17:27,537
+It's the same one,
+seen from the other end.
+
+325
+00:17:28,797 --> 00:17:32,417
+These two get mixed up all
+the time, by everybody.
+
+326
+00:17:32,557 --> 00:17:34,897
+So here they are, side by side.
+
+327
+00:17:35,176 --> 00:17:37,377
+If llama, then animal.
+
+328
+00:17:37,436 --> 00:17:38,636
+The converse.
+
+329
+00:17:38,836 --> 00:17:41,017
+If animal, then llama.
+
+330
+00:17:41,116 --> 00:17:42,717
+That's a different sentence.
+
+331
+00:17:42,757 --> 00:17:44,197
+The contrapositive.
+
+332
+00:17:44,477 --> 00:17:47,297
+If not an animal, then not a llama.
+
+333
+00:17:47,376 --> 00:17:49,596
+That one says exactly the same.
+
+334
+00:17:51,676 --> 00:17:54,537
+And now you're ready for
+a famous little test.
+
+335
+00:17:54,737 --> 00:17:57,177
 When it rains, the street gets wet.
 
-228
-00:12:31,600 --> 00:12:32,800
-That's a promise.
-
-229
-00:12:32,999 --> 00:12:34,959
+336
+00:17:57,257 --> 00:18:00,397
+That's the promise.
 And here are four days.
 
-230
-00:12:35,470 --> 00:12:39,289
+337
+00:18:00,576 --> 00:18:04,517
 Each card has the weather on one side,
 and the street on the other.
 
-231
-00:12:39,899 --> 00:12:41,639
+338
+00:18:04,757 --> 00:18:06,537
 Which cards do you have to turn over,
 
-232
-00:12:41,679 --> 00:12:43,980
+339
+00:18:06,576 --> 00:18:08,977
 to find out whether the promise was kept?
 
-233
-00:12:48,179 --> 00:12:49,620
-The one with the rain.
+340
+00:18:13,916 --> 00:18:15,697
+The one with the rain, of course.
 
-234
-00:12:49,840 --> 00:12:53,319
+341
+00:18:15,817 --> 00:18:19,277
 If there's a dry street behind it,
 the promise is broken.
 
-235
-00:12:53,559 --> 00:12:56,399
+342
+00:18:19,376 --> 00:18:21,997
 And then, I'd take the one
 with the wet street.
 
-236
-00:12:57,120 --> 00:12:58,799
+343
+00:18:22,757 --> 00:18:24,336
 Nearly everybody does.
 
-237
-00:12:58,899 --> 00:13:00,879
-But that one can't tell you anything.
+344
+00:18:24,376 --> 00:18:26,096
+But that's the converse.
 
-238
-00:13:01,039 --> 00:13:05,060
-Behind it, there may be rain,
+345
+00:18:26,136 --> 00:18:28,596
+Behind a wet street, there may be rain,
+
+346
+00:18:28,636 --> 00:18:30,857
 or there may be our neighbor with the car.
 
-239
-00:13:05,100 --> 00:13:06,300
-Both are fine.
+347
+00:18:30,936 --> 00:18:35,836
+Both are fine, because nobody has promised
+that only rain makes a street wet.
 
-240
-00:13:06,399 --> 00:13:10,039
-Nobody has promised that only
-rain makes a street wet.
+348
+00:18:36,757 --> 00:18:38,417
+Then it's the dry street.
 
-241
-00:13:10,240 --> 00:13:12,939
-The other one that you
-need is the dry street.
+349
+00:18:38,457 --> 00:18:40,157
+That's the contrapositive.
 
-242
-00:13:13,039 --> 00:13:16,399
-If it says rain on the back,
-the promise is broken as well.
+350
+00:18:40,277 --> 00:18:43,217
+If the street is dry,
+then it can't have rained.
 
-243
-00:13:17,399 --> 00:13:21,639
+351
+00:18:43,257 --> 00:18:46,537
+And if it says rain on the back,
+the promise is broken.
+
+352
+00:18:47,416 --> 00:18:51,096
 A psychologist tried this out
 in the sixties, with letters and numbers,
 
-244
-00:13:21,679 --> 00:13:23,959
+353
+00:18:51,136 --> 00:18:53,417
 and hardly anybody got it right.
 
-245
-00:13:24,139 --> 00:13:27,399
-So it helps that each direction
-has a name of its own.
+354
+00:18:53,457 --> 00:18:56,197
+So if you didn't either,
+you're in good company.
 
-246
-00:13:27,698 --> 00:13:30,240
-If the street is wet, then it has rained.
+355
+00:18:57,096 --> 00:18:58,797
+And there's one more trap.
 
-247
-00:13:30,299 --> 00:13:33,799
-That's the converse, and it's
-a completely different promise.
+356
+00:18:58,876 --> 00:19:03,637
+There's an old story about London,
+and people who teach statistics love it.
 
-248
-00:13:34,460 --> 00:13:37,480
-And if the street is dry,
-then it hasn't rained.
+357
+00:19:03,856 --> 00:19:07,697
+Somebody counted, and it turned out
+that on days when the cab drivers
 
-249
-00:13:37,580 --> 00:13:40,620
-That's the contrapositive,
-and it's the same promise,
+358
+00:19:07,737 --> 00:19:10,637
+wore coats, there were far more accidents.
 
-250
-00:13:40,659 --> 00:13:42,379
-only seen from the other end.
+359
+00:19:10,817 --> 00:19:12,657
+So, away with the coats?
 
-251
-00:13:42,620 --> 00:13:47,799
-And if a promise holds in both directions,
-people say, if and only if.
+360
+00:19:13,676 --> 00:19:16,157
+Of course not. It was the rain.
 
-252
-00:13:47,879 --> 00:13:52,220
-They write it as if, with two F's,
-and that isn't a typo.
+361
+00:19:16,317 --> 00:19:18,817
+When it rains, people put on a coat.
 
-253
-00:13:53,139 --> 00:13:55,659
+362
+00:19:19,037 --> 00:19:21,957
+And when it rains, the road gets slippery.
+
+363
+00:19:22,196 --> 00:19:25,656
+Both arrows come from the rain,
+and there's none at all from the
+
+364
+00:19:25,696 --> 00:19:27,217
+coat to the accident.
+
+365
+00:19:27,477 --> 00:19:31,396
+So an if only tells you
+what comes along with what.
+
+366
+00:19:31,436 --> 00:19:33,217
+It doesn't tell you why.
+
+367
+00:19:34,297 --> 00:19:38,537
+And sometimes, a promise really
+does hold in both directions.
+
+368
+00:19:38,757 --> 00:19:42,237
+In the plane, if a triangle
+has three equal sides,
+
+369
+00:19:42,277 --> 00:19:44,357
+then it has three equal angles.
+
+370
+00:19:44,537 --> 00:19:48,596
+And if it has three equal angles,
+then it has three equal sides.
+
+371
+00:19:48,916 --> 00:19:51,977
+Then people say, if and only if.
+
+372
+00:19:52,176 --> 00:19:55,876
+And because they say that so often,
+they squeeze it together,
+
+373
+00:19:55,916 --> 00:19:59,117
+until there's only an if left,
+with two F's.
+
+374
+00:19:59,237 --> 00:20:00,777
+That isn't a typo.
+
+375
+00:20:03,076 --> 00:20:05,576
 And none of this is just
-playing with words.
+playing with words,
 
-254
-00:13:55,700 --> 00:13:57,879
-This whole subject hangs on it.
+376
+00:20:05,616 --> 00:20:09,076
+because this whole
+subject hangs on one if.
 
-255
-00:13:58,120 --> 00:13:59,360
-Here's the promise.
-
-256
-00:13:59,679 --> 00:14:04,259
+377
+00:20:09,477 --> 00:20:13,937
 If you can bend one shape into another,
 then they have the same homology.
 
-257
-00:14:04,559 --> 00:14:06,059
-And now from the other end.
+378
+00:20:13,977 --> 00:20:15,197
+That's the promise.
 
-258
-00:14:06,379 --> 00:14:10,699
+379
+00:20:15,457 --> 00:20:17,557
+And now we take the contrapositive.
+
+380
+00:20:17,717 --> 00:20:22,017
 If their homology is different,
 then you can't bend one into the other.
 
-259
-00:14:11,259 --> 00:14:14,620
+381
+00:20:23,116 --> 00:20:26,437
 On a sphere, every loop
 is the edge of something.
 
-260
-00:14:14,779 --> 00:14:17,340
-On a torus, two of them are left.
+382
+00:20:26,636 --> 00:20:29,537
+On a torus, two of them are left over.
 
-261
-00:14:17,460 --> 00:14:20,919
-So nobody will ever bend
-a sphere into a torus.
+383
+00:20:29,717 --> 00:20:31,977
+So their homology is different.
 
-262
-00:14:21,899 --> 00:14:23,199
-And the other direction?
+384
+00:20:32,096 --> 00:20:35,817
+And so nobody will ever
+bend a sphere into a torus.
 
-263
-00:14:23,440 --> 00:14:26,720
-If they have the same homology,
-are they the same shape?
+385
+00:20:36,896 --> 00:20:41,637
+And the converse? If they have the same
+homology, are they the same shape?
 
-264
-00:14:27,039 --> 00:14:30,000
+386
+00:20:42,076 --> 00:20:45,117
 Take a band, and take one
 that has a twist in it.
 
-265
-00:14:30,179 --> 00:14:34,459
-For homology, they're both alike,
-there's one way around, and that's all.
+387
+00:20:45,257 --> 00:20:47,356
+For homology, they're both alike.
 
-266
-00:14:34,639 --> 00:14:36,658
-But this one has two edges.
+388
+00:20:47,396 --> 00:20:49,677
+There's one way around, and that's all.
 
-267
-00:14:36,698 --> 00:14:40,383
+389
+00:20:49,936 --> 00:20:51,957
+But this band has two edges.
+
+390
+00:20:51,997 --> 00:20:55,697
 And if you follow the edge of the other one,
 you come past everywhere.
 
-268
-00:14:40,460 --> 00:14:41,840
+391
+00:20:55,737 --> 00:20:57,137
 It has only one.
 
-269
-00:14:42,759 --> 00:14:46,059
-So homology can say no,
-and then it's certain.
+392
+00:20:58,116 --> 00:21:00,217
+So it's a bit like blood types.
 
-270
-00:14:46,240 --> 00:14:48,620
+393
+00:21:00,277 --> 00:21:04,397
+If they don't match, then it can't be
+the same person, and that's certain.
+
+394
+00:21:04,576 --> 00:21:07,517
+But if they do match,
+it could still be anybody.
+
+395
+00:21:07,797 --> 00:21:11,996
+Homology can say no.
 What it can never say is yes.
 
-271
-00:14:51,080 --> 00:14:53,620
+396
+00:21:14,237 --> 00:21:16,757
 And there are two more
 of those small words.
 
-272
-00:14:53,759 --> 00:14:56,860
+397
+00:21:16,936 --> 00:21:20,037
 For every lock,
 there's a key that opens it.
 
-273
-00:14:57,500 --> 00:14:59,459
+398
+00:21:20,676 --> 00:21:22,617
 And now I'll just change the order.
 
-274
-00:14:59,700 --> 00:15:02,379
+399
+00:21:22,856 --> 00:21:25,576
 There's a key that opens every lock.
 
-275
-00:15:03,340 --> 00:15:06,019
+400
+00:21:26,457 --> 00:21:29,096
 The first town is a nice place to live.
 
-276
-00:15:06,159 --> 00:15:08,319
+401
+00:21:29,237 --> 00:21:31,397
 In the second one, I'd move.
 
-277
-00:15:09,179 --> 00:15:12,139
+402
+00:21:32,217 --> 00:21:35,336
 And what has changed
 is only who goes first.
 
-278
-00:15:12,240 --> 00:15:16,600
+403
+00:21:35,416 --> 00:21:39,717
 In the first sentence, you show me a lock,
 and then I look for the key.
 
-279
-00:15:16,840 --> 00:15:19,800
+404
+00:21:39,896 --> 00:21:42,876
 In the second one,
 I have to choose my key first,
 
-280
-00:15:19,840 --> 00:15:22,559
+405
+00:21:42,916 --> 00:21:45,757
 and then you can come
 with any lock you like.
 
-281
-00:15:23,320 --> 00:15:27,158
+406
+00:21:46,477 --> 00:21:50,297
 That's so important that both
 words have a symbol of their own.
 
-282
-00:15:27,299 --> 00:15:30,519
+407
+00:21:50,457 --> 00:21:53,677
 For every, it's an A that
 stands on its head.
 
-283
-00:15:30,559 --> 00:15:34,360
+408
+00:21:53,717 --> 00:21:57,617
 And for there is, it's an E
 that looks the other way.
 
-284
-00:15:34,659 --> 00:15:38,379
+409
+00:21:57,817 --> 00:22:01,537
 Giuseppe Peano turned it around, in 1897.
 
-285
-00:15:38,419 --> 00:15:41,500
+410
+00:22:01,576 --> 00:22:04,497
 The A had to wait until 1935.
 
-286
-00:15:42,460 --> 00:15:44,679
+411
+00:22:05,616 --> 00:22:07,817
 So let's read one, about the sphere.
 
-287
-00:15:44,940 --> 00:15:50,199
+412
+00:22:08,416 --> 00:22:13,557
 For every loop, there is a cap,
 and the loop is the edge of that cap.
 
-288
-00:15:50,460 --> 00:15:53,280
+413
+00:22:13,757 --> 00:22:16,517
 You draw the loop,
 and then I look for the cap.
 
-289
-00:15:53,320 --> 00:15:55,000
+414
+00:22:16,557 --> 00:22:18,177
 And I always find one.
 
-290
-00:15:55,080 --> 00:15:57,480
+415
+00:22:18,277 --> 00:22:20,797
 The other way around,
 it would be nonsense.
 
-291
-00:15:57,519 --> 00:16:00,539
+416
+00:22:20,836 --> 00:22:23,777
 One cap, and it would
 have to fit every loop.
 
-292
-00:16:01,460 --> 00:16:04,220
+417
+00:22:24,696 --> 00:22:27,557
 And on the torus, that sentence is wrong.
 
-293
-00:16:04,360 --> 00:16:07,779
+418
+00:22:27,596 --> 00:22:31,096
 But what's the opposite of,
 every loop has a cap?
 
-294
-00:16:08,720 --> 00:16:10,299
+419
+00:22:32,057 --> 00:22:33,697
 No loop has a cap?
 
-295
-00:16:10,779 --> 00:16:12,420
+420
+00:22:34,176 --> 00:22:35,836
 That's much too strong.
 
-296
-00:16:12,460 --> 00:16:15,879
+421
+00:22:35,876 --> 00:22:39,336
 There are plenty of small loops
 on a torus that do have one.
 
-297
-00:16:16,019 --> 00:16:19,540
+422
+00:22:39,457 --> 00:22:42,937
 The opposite is,
 there is a loop that has no cap.
 
-298
-00:16:19,580 --> 00:16:21,179
+423
+00:22:42,977 --> 00:22:44,517
 A single one is enough.
 
-299
-00:16:22,080 --> 00:16:24,579
+424
+00:22:45,457 --> 00:22:47,997
 But listen to what that sentence asks for.
 
-300
-00:16:24,799 --> 00:16:28,940
+425
+00:22:48,176 --> 00:22:52,197
 One loop, and then,
 for every patch on the whole torus,
 
-301
-00:16:28,980 --> 00:16:31,120
+426
+00:22:52,237 --> 00:22:54,356
 you have to show that it doesn't fit.
 
-302
-00:16:31,240 --> 00:16:33,340
+427
+00:22:54,396 --> 00:22:56,417
 And there are endlessly many of them.
 
-303
-00:16:33,379 --> 00:16:35,059
+428
+00:22:56,457 --> 00:22:58,157
 You can't just try them all.
 
-304
-00:16:35,240 --> 00:16:38,240
+429
+00:22:58,317 --> 00:23:01,297
 And that's the reason why
 this whole course exists.
 
-305
-00:16:38,279 --> 00:16:42,220
+430
+00:23:01,336 --> 00:23:05,257
 Homology is a way to be certain
 about all of them at once.
 
-306
-00:16:44,679 --> 00:16:46,720
+431
+00:23:07,557 --> 00:23:09,596
 So now we have all the words.
 
-307
-00:16:46,779 --> 00:16:47,980
+432
+00:23:09,656 --> 00:23:10,856
 Then ask me.
 
-308
-00:16:48,799 --> 00:16:51,159
+433
+00:23:11,596 --> 00:23:13,977
 Why isn't a sphere a torus?
 
-309
-00:16:51,740 --> 00:16:53,820
+434
+00:23:14,477 --> 00:23:16,697
 Because their homology is different.
 
-310
-00:16:53,860 --> 00:16:55,139
+435
+00:23:16,737 --> 00:23:18,096
 That's a corollary.
 
-311
-00:16:55,879 --> 00:16:57,720
+436
+00:23:18,777 --> 00:23:20,717
 And why is that enough?
 
-312
-00:16:58,080 --> 00:17:02,000
+437
+00:23:21,116 --> 00:23:25,037
 Because if you could bend one into
 the other, it would be the same.
 
-313
-00:17:02,080 --> 00:17:05,200
+438
+00:23:25,076 --> 00:23:28,657
 That's the theorem, and we've
-read it from the other end.
+just taken its contrapositive.
 
-314
-00:17:05,900 --> 00:17:07,800
-And why is it the same?
+439
+00:23:29,237 --> 00:23:31,157
+And why would it be the same?
 
-315
-00:17:08,180 --> 00:17:11,079
+440
+00:23:31,517 --> 00:23:34,356
 Because everything bends
 along with the shape.
 
-316
-00:17:11,119 --> 00:17:14,460
+441
+00:23:34,396 --> 00:23:37,737
 The edge of a patch turns into
 the edge of the bent patch.
 
-317
-00:17:14,500 --> 00:17:15,700
+442
+00:23:37,777 --> 00:23:38,977
 That's a lemma.
 
-318
-00:17:16,140 --> 00:17:18,980
+443
+00:23:39,376 --> 00:23:42,037
 And what is homology in the first place?
 
-319
-00:17:19,420 --> 00:17:22,120
+444
+00:23:42,436 --> 00:23:45,156
 All the walks that come
 back to where they started,
 
-320
-00:17:22,160 --> 00:17:24,220
+445
+00:23:45,196 --> 00:23:47,396
 and the edges of patches don't count.
 
-321
-00:17:24,259 --> 00:17:25,540
+446
+00:23:47,436 --> 00:23:48,717
 That's a definition.
 
-322
-00:17:25,660 --> 00:17:29,100
+447
+00:23:48,936 --> 00:23:52,457
 And it only makes sense because
 the edge of a patch always comes
 
-323
-00:17:29,140 --> 00:17:30,680
+448
+00:23:52,497 --> 00:23:54,037
 back to where it started.
 
-324
-00:17:30,720 --> 00:17:32,660
+449
+00:23:54,116 --> 00:23:56,297
 The edge of an edge is nothing.
 
-325
-00:17:32,700 --> 00:17:36,060
+450
+00:23:56,336 --> 00:23:59,757
 That's another lemma, and it's
 the most important one of all.
 
-326
-00:17:36,799 --> 00:17:38,640
+451
+00:24:00,537 --> 00:24:02,257
 And why is it nothing?
 
-327
-00:17:38,980 --> 00:17:41,920
+452
+00:24:02,656 --> 00:24:05,576
 Because every corner
 is once the end of a side,
 
-328
-00:17:41,960 --> 00:17:44,039
+453
+00:24:05,616 --> 00:24:07,697
 and once the beginning of the next one.
 
-329
-00:17:44,079 --> 00:17:46,420
+454
+00:24:07,737 --> 00:24:10,057
 And one of each, that cancels out.
 
-330
-00:17:47,019 --> 00:17:49,140
+455
+00:24:10,636 --> 00:24:12,617
 And why does it cancel out?
 
-331
-00:17:49,460 --> 00:17:51,799
+456
+00:24:12,977 --> 00:24:15,437
 Because there are rules
 for adding things up.
 
-332
-00:17:51,839 --> 00:17:53,660
+457
+00:24:15,477 --> 00:24:17,297
 And those are axioms.
 
-333
-00:17:54,299 --> 00:17:56,120
-And why those rules?
+458
+00:24:18,176 --> 00:24:21,057
+So that's the ground? Just because?
 
-334
-00:17:56,859 --> 00:17:58,059
-Because.
+459
+00:24:21,916 --> 00:24:25,217
+Not just because.
+Every bill, and every clock,
 
-335
-00:18:00,000 --> 00:18:02,980
-But this time,
-everybody knows what it means.
+460
+00:24:25,257 --> 00:24:28,596
+and every bridge in the world
+is a test for these rules,
 
-336
-00:18:03,180 --> 00:18:04,880
-This is where we start.
+461
+00:24:28,636 --> 00:24:30,397
+and they've passed all of them.
 
-337
-00:18:05,140 --> 00:18:09,160
-And everything that's up there
-stands on it, light by light.
+462
+00:24:30,517 --> 00:24:33,157
+And if you still want
+to go deeper, you can dig.
 
-338
-00:18:09,440 --> 00:18:12,860
+463
+00:24:33,257 --> 00:24:35,177
+Under the numbers, there are sets.
+
+464
+00:24:35,217 --> 00:24:38,697
+And under the sets, there are
+people who are still digging.
+
+465
+00:24:40,057 --> 00:24:43,477
+But from here on up,
+there's nothing left to believe.
+
+466
+00:24:43,616 --> 00:24:46,137
+Every step stands on the one below it.
+
+467
+00:24:46,297 --> 00:24:49,557
 A mathematics book isn't
 a pile of true sentences.
 
-339
-00:18:12,900 --> 00:18:17,740
+468
+00:24:49,596 --> 00:24:54,137
 It's a building, and every sentence in it
 can tell you what it's standing on.
 
-340
-00:18:20,339 --> 00:18:23,240
+469
+00:24:56,477 --> 00:24:59,377
 So when you open one,
 you know who's talking.
 
-341
-00:18:23,359 --> 00:18:25,960
-An axiom tells you which game it is.
+470
+00:24:59,477 --> 00:25:02,257
+An axiom tells you which world you're in.
 
-342
-00:18:26,140 --> 00:18:29,900
+471
+00:25:02,396 --> 00:25:06,096
 A definition gives you a word,
 so look for an example.
 
-343
-00:18:30,079 --> 00:18:33,259
+472
+00:25:06,317 --> 00:25:09,537
 A lemma is a helper,
 so keep it in your pocket.
 
-344
-00:18:33,299 --> 00:18:37,620
+473
+00:25:09,737 --> 00:25:14,017
 A theorem is the goal,
 so ask what it needs, and what you get.
 
-345
-00:18:37,700 --> 00:18:39,720
+474
+00:25:14,217 --> 00:25:16,217
 A corollary is the present.
 
-346
-00:18:39,759 --> 00:18:42,740
+475
+00:25:16,257 --> 00:25:19,157
 And when there's an if,
 look at which way it goes.
 
-347
-00:18:43,759 --> 00:18:47,640
-What we haven't looked at yet are
-the lines between those lights.
+476
+00:25:20,217 --> 00:25:22,836
+What we haven't looked
+at yet is the mortar.
 
-348
-00:18:47,900 --> 00:18:50,300
+477
+00:25:23,037 --> 00:25:25,537
 How does one sentence hold up another?
 
-349
-00:18:50,660 --> 00:18:55,860
+478
+00:25:25,836 --> 00:25:31,137
 How can a few lines on paper be certain
 about endlessly many cases at once?
 
-350
-00:18:56,160 --> 00:18:57,740
+479
+00:25:31,436 --> 00:25:33,017
 That's what a proof does.
 
-351
-00:18:57,920 --> 00:18:59,320
+480
+00:25:33,176 --> 00:25:34,697
 And that's the third part.
 
-352
-00:19:00,339 --> 00:19:02,860
+481
+00:25:35,977 --> 00:25:38,497
 And one more thing,
 to practice on the way.
 
-353
-00:19:02,980 --> 00:19:07,560
-Three people are on a train, and out
-of the window, they see a black llama.
+482
+00:25:38,537 --> 00:25:41,596
+It's an old one.
+An astronomer, a physicist,
 
-354
-00:19:08,240 --> 00:19:11,660
-Look, says the first one,
-the llamas here are black.
+483
+00:25:41,636 --> 00:25:44,777
+and a mathematician are on
+a train through Scotland.
 
-355
-00:19:11,880 --> 00:19:15,840
-No, says the second one,
-some of the llamas here are black.
+484
+00:25:44,836 --> 00:25:47,797
+And out of the window,
+they see a black llama.
 
-356
-00:19:16,400 --> 00:19:18,800
-And the third one is a mathematician.
+485
+00:25:48,297 --> 00:25:50,357
+In the original, it's a sheep.
 
-357
-00:19:19,059 --> 00:19:21,320
-There is at least one llama here.
+486
+00:25:50,817 --> 00:25:52,457
+Today, it's a llama.
 
-358
-00:19:21,380 --> 00:19:23,720
+487
+00:25:52,676 --> 00:25:55,037
+How interesting, says the astronomer.
+
+488
+00:25:55,076 --> 00:25:57,277
+In Scotland, llamas are black.
+
+489
+00:25:57,557 --> 00:25:59,437
+No, no, says the physicist.
+
+490
+00:25:59,517 --> 00:26:01,797
+Some llamas in Scotland are black.
+
+491
+00:26:02,596 --> 00:26:06,096
+And the mathematician looks
+up to the ceiling, and sighs.
+
+492
+00:26:06,636 --> 00:26:09,757
+In Scotland, there is at least one field.
+
+493
+00:26:09,876 --> 00:26:13,076
+And in that field,
+there is at least one llama.
+
+494
+00:26:13,237 --> 00:26:15,917
 And at least one side of it is black.
 
-359
-00:19:26,880 --> 00:19:28,299
+495
+00:26:20,576 --> 00:26:22,017
 They were right.
