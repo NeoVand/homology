@@ -64,5 +64,7 @@ GATE=[
 ('The 4K film beside the draft','Every size that is given in dots grows with the picture. The 4K film is laid beside the draft, scene by scene, and then looked at in pieces of 500 dots at full size, corners first.'),
 ('Music without noise','Every piece of music is searched for hiss and for dead stretches, eighth of a second by eighth of a second, before it is used, and the finished music once more. (In video 6, five seconds of room noise from the music service went through.)'),
 ('Hands like hands','Whoever is seen has hands made of one surface, with fingers that grow out of the palm, and they are looked at enlarged while they hold something.'),
+('Between the seconds','Two sheets of the finished film: every full second, and the half seconds between. Overlaps live in the moments when one thing goes and the next one comes: nothing may cross-fade with something else in the same place.'),
+ ('A calm beginning','A scene begins with its first thing in the middle and makes room when the next comes. Never one thing at the edge beside an empty picture.'),
 ('What is new, for the last time','Every scene that was repaired is looked at again in the finished film, and not only in a single picture.'),
 ]
