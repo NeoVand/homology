@@ -1,6 +1,15 @@
 # Video 9, second version: **What Is a Proof?** (How to Read Mathematics, Part 3)
 
-Nothing of the first version is kept except the dominoes as a possible small example, and the voices of the two hosts. Status: narrative for the user's yes. Nothing is recorded or built before that.
+Nothing of the first version is kept except the dominoes as a possible small example, and the voices of the two hosts. Status: **approved** (the yes, word for word, is in FEEDBACK-1.md); script final and recorded, 34:05 (`second/talk_text.py`, `second/talk.json`).
+
+## Decided since the yes (read this first)
+- Folders: script and tools `second/`, in the studio `series/ep9b`, voices `series/v9b`, route `v9b`.
+- Implication is a **door** between two rooms, not a bridge (the bridges belong to Königsberg alone); later "the door is a machine".
+- The flood proof: every wall that is opened was part of the closed ring around a dry field, so the stone stays in one piece; no ring is left at the end, because water on both sides of it would have met. Gates = fields - 1, closed walls = corners - 1.
+  The little planet: 84 corners, 126 walls, 44 fields; 43 gates, 83 closed walls. The ring: 88, 132, 44; 43 gates, 89 closed, two more than corners - 1. `second/bl/worlds.py` builds both maps and checks the claim after every single gate.
+- Art direction: every thing in the film is a precious museum model from one cabinet: slate, walnut, brass, glass, ivory limestone, water, midnight blue, one warm lamp from the upper left, a faint cool light from behind. The bar is `second/refs/*.jpg`.
+- How it is made: bodies and baked shade from Blender (`second/bl/geo.py`, `bake.py`: every block a body of its own with rounded edges), then filmed in our studio with real light (`v9b/real.ts`), so that the camera stays free and the same models can go into the book.
+- The script promises three things in the book: walk the bridges, run Euclid's machine, flood the planet. They must be live **before** the film is published.
 
 ## The one sentence
 **A proof is a reason that is good enough for somebody who doesn't believe you.** So the whole film asks one question: *who has to be convinced?* Each part has a tougher doubter, and each doubter gives another kind of proof. (Ellie doubts, Neo claims; later they change places.)
