@@ -388,6 +388,58 @@ null,
 "III",
 "IV"
 ]
+},
+"one1": {
+"W": 1400,
+"H": 400,
+"top": 62,
+"size": 215,
+"lines": [
+"exactly one"
+]
+},
+"one2": {
+"W": 1400,
+"H": 400,
+"top": 62,
+"size": 215,
+"lines": [
+"more than one"
+]
+},
+"mi1": {
+"W": 1194,
+"H": 1920,
+"top": 620,
+"size": 168,
+"lines": [
+"$\\alpha+\\beta+\\gamma$",
+"$<180^\\circ$"
+],
+"lead": 1.5
+},
+"mi2": {
+"W": 1194,
+"H": 1920,
+"top": 640,
+"size": 158,
+"lines": [
+"no rectangle",
+"can exist"
+],
+"lead": 1.5
+},
+"mi3": {
+"W": 1194,
+"H": 1920,
+"top": 600,
+"size": 122,
+"lines": [
+"a bigger triangle",
+"has a different",
+"shape"
+],
+"lead": 1.5
 }
 },
 "strip": {
