@@ -9,6 +9,8 @@ so that this doesn't happen again.
 
 ---
 
+**Before every film, in this order:** `CANON.md` (what has been said, shown and promised), `LIBRARY.md` (everything that has been built, with pictures), the last review, then this page.
+
 ## 0. What the user wants, in ten sentences
 
 1. “I want absolute perfection. There is zero room for sloppiness.” Be pedantic, look at everything enlarged, find the faults before the user does.
@@ -31,6 +33,12 @@ so that this doesn't happen again.
 - [ ] **Look at what is happening now.** (Lean, the AI proofs of 2026.) One true sentence with a source makes the film part of this month.
 - [ ] **Find the one great picture** of this film, and plan its cost first. Then list which of our beautiful things come back: city, taxi, llama, staircase, building, flight, moor, train, Earth. “What was already beautiful has to be used again.”
 - [ ] Is something in the last review not done yet? It goes on the list of this film as item 1.
+
+- [ ] **What is it, really?** Before examples and history, the film says what its subject *is*, in one sentence that stands on its own. Film 9 showed nine proofs and never said what a proof is. (“We didn't even say what the nature of a proof is.”)
+- [ ] **Read the books about it, not only the facts for it.** The deep ideas of the last hundred years belong in, made easy. “There are deep levels of mathematics about what a proof is. That, I wish, found its way into this.”
+- [ ] **Three things that land, instead of nine that are mentioned.** Each argument says: why is this reason enough, and why is there no other case?
+- [ ] No convention is used that hasn't been taught. Not in this film and not “from the last one”.
+- [ ] A figure that worked once isn't a mascot (the llama).
 
 ## 2. The script
 
@@ -92,6 +100,9 @@ so that this doesn't happen again.
 - Nothing is cut by the edge of the picture while the camera rests.
 - Labels touch nothing: no line, no beam, no stone, no footnote. At least 39, better 44 dots high.
 - Time on the screen: 1.2 s + 0.33 s per word, a formula 2.5 s, a stone with rules 4 s, and longer if it is being talked about.
+
+- **Whatever hops, lands before it hops again**: the time of one hop is never longer than the time between two landings. In film 9 a hop of 0.52 s started every 0.34 s, so the ball jumped into the middle of its next arc each time. Half-second sheets can't show that. `workshop/motion.py` looks at every single picture.
+- **Places, not things on empty blue.** Look at `library/`: films 5 to 8 have rooms, water, streets, light. Film 9 had thin lines in the night, and “the visual quality wasn't astonishing like before”.
 
 ## 5. Sound
 
