@@ -11,9 +11,9 @@ export async function slab(s: Stage, face: string | null, order: number, kind: '
 	 vec4 stone(vec2 v){ if(v.x<0.||v.x>1.||v.y<0.||v.y>1.) return vec4(0.); vec4 c=texture2D(T,vec2(v.x,1.-v.y)); vec3 col=c.rgb*l;
 	  if(sw>=0.){ float b=exp(-pow((v.x*.8+v.y*.35-sw*1.7+.25)/.13,2.)); col+=col*b*.9+vec3(.10,.09,.06)*b*c.a; }
 	  if(has>.5){ float on=0., fr=0.; for(int i=0;i<${N};i++){ vec4 w=W[i]; if(v.y>=w.x&&v.y<w.y) on=max(on,1.-smoothstep(w.z-.012,w.z+.004,v.x)); { fr=max(fr,w.w*exp(-pow((v.x-w.z)/.040,2.))*exp(-pow((v.y-(w.x+w.y)*.5)/((w.y-w.x)*.30),2.))); } }
-	   vec2 p=vec2(v.x,1.-v.y), e=vec2(1.6/${M?.W ?? 1194}.,1.6/${M?.H ?? 1920}.); float f=texture2D(F,p).r; if(on>0.){ float gx=texture2D(F,p+vec2(e.x,0.)).r-texture2D(F,p-vec2(e.x,0.)).r, gy=texture2D(F,p-vec2(0.,e.y)).r-texture2D(F,p+vec2(0.,e.y)).r; float sh=clamp(-(gx*.55+gy*.85),-1.,1.); /* the upper edge of a cut lies in the shade, the lower one catches the light */
-	    vec3 au=vec3(.965,.770,.430)*(.86+.22*(1.-v.y))*(.92+.10*dot(c.rgb,vec3(4.)))*g; float in_=f*on; col=mix(col,au*mix(1.,l,.6),in_); col+=vec3(1.,.93,.75)*max(sh,0.)*.55*on*g; col*=1.-.75*max(-sh,0.)*on; }
-	   col+=vec3(1.,.72,.34)*fr*(.22+1.1*f)*c.a; }
+	   vec2 p=vec2(v.x,1.-v.y), e=vec2(1.6/${M?.W ?? 1194}.,1.6/${M?.H ?? 1920}.); vec3 fc=texture2D(F,p).rgb; float f=max(fc.r,max(fc.g,fc.b)); vec3 ink=fc/max(f,.02); if(on>0.){ float gx=texture2D(F,p+vec2(e.x,0.)).r-texture2D(F,p-vec2(e.x,0.)).r, gy=texture2D(F,p-vec2(0.,e.y)).r-texture2D(F,p+vec2(0.,e.y)).r; float sh=clamp(-(gx*.55+gy*.85),-1.,1.); /* the upper edge of a cut lies in the shade, the lower one catches the light */
+	    /* white, or the colour it was set in */ vec3 au=ink*vec3(.985,.985,1.0)*(.93+.09*(1.-v.y))*min(g,1.12); float in_=f*on; col=mix(col,au*mix(1.,l,.6),in_); col+=vec3(1.,.97,.92)*max(sh,0.)*.30*on*g; col*=1.-.75*max(-sh,0.)*on; }
+	   col+=vec3(1.,.90,.74)*fr*(.16+.8*f)*c.a; }
 	  return vec4(col,c.a); }
 	 void main(){ vec2 d=q-R.xy; float c0=cos(a),s0=sin(a); d=vec2(c0*d.x+s0*d.y,-s0*d.x+c0*d.y); vec2 v=vec2(d.x/R.z+.5,1.+d.y/R.w); vec4 c=vec4(0.); float cut=clamp(fl-q.y+.5,0.,1.); if(cut>0.) c=stone(v)*vec4(1.,1.,1.,cut);
 	  if(mir>0.&&q.y>fl-1.){ vec2 v2=vec2(v.x,1.+(2.*fl-q.y-R.y)/R.w); vec4 r=stone(v2); float z=(q.y-fl)/(R.w*.42); c=mix(c,vec4(r.rgb*.8,r.a*mir*exp(-z*3.2)*max(0.,1.-z)),1.-cut); }

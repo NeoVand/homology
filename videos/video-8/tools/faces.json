@@ -181,16 +181,27 @@
 "headsize": 128,
 "headtop": 330,
 "top": 560,
-"size": 92,
+"size": 80,
 "align": "left",
-"x": 190,
-"lead": 1.95,
+"x": 275,
+"nx": 135,
+"lead": 2.5,
+"nums": [
+null,
+"I",
+"II",
+"III",
+"IV"
+],
 "lines": [
 "a set $G$ and a rule $a\\cdot b$",
 "$a\\cdot b\\in G$",
 "$(a\\cdot b)\\cdot c=a\\cdot(b\\cdot c)$",
 "$e\\cdot a=a\\cdot e=a$",
 "$a\\cdot a^{-1}=a^{-1}\\!\\cdot a=e$"
+],
+"lx": [
+150
 ]
 },
 "space": {
@@ -200,39 +211,52 @@
 "headsize": 128,
 "headtop": 330,
 "top": 560,
-"size": 79,
+"size": 76,
 "align": "left",
-"x": 172,
-"lead": 2.27,
+"x": 275,
+"nx": 135,
+"lead": 2.85,
+"nums": [
+null,
+"I",
+"II",
+"III"
+],
 "lines": [
 "a set $X$ and a family $\\mathcal{T}$",
 "$\\varnothing\\in\\mathcal{T},\\;\\;X\\in\\mathcal{T}$",
 "$U,V\\in\\mathcal{T}\\,\\Rightarrow\\,U\\cap V\\in\\mathcal{T}$",
 "$U_i\\in\\mathcal{T}\\Rightarrow\\bigcup_i U_i\\in\\mathcal{T}$"
+],
+"lx": [
+150
 ]
 },
 "es": {
-"W": 875,
-"H": 3072,
+"W": 1896,
+"H": 1195,
 "head": "Homology",
-"headsize": 116,
-"headtop": 330,
-"top": 640,
-"size": 62,
-"align": "center",
-"lead": 1.88,
+"headsize": 118,
+"headtop": 205,
+"top": 392,
+"size": 57,
+"align": "left",
+"x": 300,
+"nx": 175,
+"lead": 2.15,
+"nums": [
+"I",
+"II",
+"III",
+"IV",
+"V"
+],
 "lines": [
-"$X\\xrightarrow{f}Y$",
-"gives",
-"$H_n(X)\\xrightarrow{f_*}H_n(Y)$",
-"$\\mathrm{id}_*=\\mathrm{id}$",
-"$(g\\circ f)_*=g_*\\circ f_*$",
+"$X\\xrightarrow{\\;f\\;}Y\\;\\text{ gives }\\;H_n(X)\\xrightarrow{f_*}H_n(Y),\\quad (g\\circ f)_*=g_*\\circ f_*$",
 "$f\\simeq g\\;\\Rightarrow\\;f_*=g_*$",
-"$\\cdots\\to H_n(A)\\to H_n(X)$",
-"$\\to H_n(X,A)\\to\\cdots$",
-"$H_n(X\\setminus U,A\\setminus U)$",
-"$\\cong H_n(X,A)$",
-"$H_n(\\mathrm{pt})=0\\;\\;(n\\neq0)$"
+"$\\cdots\\to H_n(A)\\to H_n(X)\\to H_n(X,A)\\to H_{n-1}(A)\\to\\cdots$",
+"$H_n(X\\setminus U,\\,A\\setminus U)\\;\\cong\\;H_n(X,A)$",
+"$H_n(\\mathrm{pt})=0\\quad(n\\neq0)$"
 ]
 },
 "n1": {
@@ -286,15 +310,21 @@
 "head": "A distance",
 "headsize": 128,
 "headtop": 330,
-"top": 620,
-"size": 100,
-"align": "center",
-"lead": 1.9,
+"top": 640,
+"size": 64,
+"align": "left",
+"x": 240,
+"nx": 120,
+"lead": 3.3,
+"nums": [
+"I",
+"II",
+"III"
+],
 "lines": [
-"$d(A,B)>0$",
-"$d(A,B)=d(B,A)$",
-"$d(A,B)\\le$",
-"$d(A,C)+d(C,B)$"
+"$d(\\textcolor{#ffcf70}{A},\\textcolor{#74e0d6}{B})>0$",
+"$d(\\textcolor{#ffcf70}{A},\\textcolor{#74e0d6}{B})=d(\\textcolor{#74e0d6}{B},\\textcolor{#ffcf70}{A})$",
+"$d(\\textcolor{#ffcf70}{A},\\textcolor{#74e0d6}{B})\\le d(\\textcolor{#ffcf70}{A},\\textcolor{#ff97c0}{C})+d(\\textcolor{#ff97c0}{C},\\textcolor{#74e0d6}{B})$"
 ]
 },
 "dist0": {
@@ -316,13 +346,22 @@
 "headsize": 128,
 "headtop": 330,
 "top": 600,
-"size": 88,
-"lead": 2.2,
+"size": 78,
+"lead": 2.6,
 "lines": [
 "$(R,+)$ is a group",
 "$a+b=b+a$",
 "$(ab)c=a(bc)$",
 "$a(b+c)=ab+ac$"
+],
+"align": "left",
+"x": 275,
+"nx": 135,
+"nums": [
+"I",
+"II",
+"III",
+"IV"
 ]
 },
 "cat": {
@@ -332,13 +371,22 @@
 "headsize": 128,
 "headtop": 330,
 "top": 600,
-"size": 88,
-"lead": 2.2,
+"size": 74,
+"lead": 2.9,
 "lines": [
 "$f\\colon X\\to Y$",
 "$g\\circ f$",
 "$h\\circ(g\\circ f)=(h\\circ g)\\circ f$",
 "$\\mathrm{id}\\circ f=f=f\\circ\\mathrm{id}$"
+],
+"align": "left",
+"x": 275,
+"nx": 135,
+"nums": [
+"I",
+"II",
+"III",
+"IV"
 ]
 }
 },
@@ -356,18 +404,31 @@
 "s11": "a+b=b+a\\,,\\qquad (a+b)+c=a+(b+c)",
 "s12": "0=\\varnothing\\,,\\qquad n+1=n\\cup\\{n\\}",
 "why": "\\text{why?}",
-"bec": "\\text{because}"
+"bec": "\\text{because}",
+"p1": "0\\in\\mathbb{N}\\,,\\qquad n\\in\\mathbb{N}\\Rightarrow n+1\\in\\mathbb{N}",
+"p2": "m+1=n+1\\Rightarrow m=n\\,,\\qquad n+1\\neq 0",
+"p3": "\\varphi(0)\\wedge\\forall n\\,(\\varphi(n)\\Rightarrow\\varphi(n+1))\\;\\Rightarrow\\;\\forall n\\;\\varphi(n)",
+"z1": "\\forall z\\,(z\\in x\\Leftrightarrow z\\in y)\\;\\Rightarrow\\;x=y",
+"z2": "\\exists z\\;(x\\in z\\wedge y\\in z)",
+"z3": "\\exists u\\;\\forall y\\in x\\;\\forall z\\in y\\;\\;z\\in u",
+"z4": "\\exists z\\;\\forall y\\;(y\\subseteq x\\Rightarrow y\\in z)",
+"z5": "\\exists y\\;\\forall z\\;(z\\in y\\Leftrightarrow z\\in x\\wedge\\varphi(z))",
+"z6": "\\exists x\\;(\\varnothing\\in x\\,\\wedge\\,\\forall y\\in x\\;\\;y\\cup\\{y\\}\\in x)",
+"z7": "\\forall y\\in x\\;\\exists!\\,z\\;\\varphi(y,z)\\;\\Rightarrow\\;\\exists w\\;\\forall y\\in x\\;\\exists z\\in w\\;\\varphi(y,z)",
+"z8": "x\\neq\\varnothing\\;\\Rightarrow\\;\\exists y\\in x\\;\\;y\\cap x=\\varnothing",
+"z9": "\\varnothing\\notin x\\;\\Rightarrow\\;\\exists f\\colon x\\to\\textstyle\\bigcup x\\;\\;\\forall y\\in x\\;\\;f(y)\\in y"
 },
 "html": {
 "khay": {
-"font": "Gulzar",
+"font": "Nasta",
 "size": 150,
 "dir": "rtl",
+"w": 2250,
 "lines": [
-"اسرارِ ازل را نه تو دانی و نه من",
-"وین حرفِ معمّا نه تو خوانی و نه من"
+"اسرار ازل را نه تو دانی و نه من",
+"وین حرف معما نه تو خوانی و نه من"
 ],
-"lead": 1.9
+"lead": 2.25
 }
 }
 }

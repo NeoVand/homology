@@ -22,3 +22,10 @@ Script: `talk_text_v3.py` (about 30 minutes). Work folder of the scenes: routes/
 - basement: the staircase goes on below the ground: counting, then the nine axioms of sets
 - animals: heads in two clean curves (2D) · London: no rain before the word rain · slippery road · the same lock as on the doors
 - Scotland as a real landscape with real (3D) llamas
+
+## Progress (kept up to date)
+- [x] Voices of all 13 sections recorded (`v8/talk/`), word for word. `inside` has to be recorded again with "upside down" (the back of one's own head is seen upside down: looking a little up, the light comes from a little below). 
+- [x] `inside.ts`: exact intersections (a beam is a quadratic equation in all three spaces). 2 s for 960×540 here; film it in small pieces.
+- [x] `llama3.ts` + `tools/llama/make.py`: 40 000 points, 24 bones, wool in shells, real eyelids. `at(t, P, yaw, scale, {way, stand, yaw, nod, blink, graze}, {coat: 0 white, 1 black, 2 half})`. CYCLE = way of one whole cycle in metres.
+- The user sent "Golden Alpaca LLama 3d model free" (https://skfb.ly/pMQYt) by iRahulRajput, CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). No bones, and an alpaca: used as a portrait among the animals that are not llamas (scene `meadow`). The credit line, word for word, goes into the YouTube description. Unpacked in the scratchpad under `dl-alpaca/`.
+- [x] `qm.ts` is one body now. [x] `building.ts` (levels, drawing of light, lamps, the fifth stone is taken away).
