@@ -56,12 +56,12 @@
 <Epigraph author="Bertrand Russell" source="Recent Work on the Principles of Mathematics (1901)">Thus mathematics may be defined as the subject in which we never know what we are talking about, nor whether what we are saying is true.</Epigraph>
 
 <p class="lead">
-	A child asks: why does it get dark? Because the earth turns round. And why does it turn round? Because nothing has stopped it. And why has nothing stopped it? After five of these questions every grown-up says the same thing: because. In <Ref to="prelude/reading-math" /> we have learned to ask like this child. Every theorem gets a “why?”, and the answer is a proof. But a proof leans
+	A child asks: why does it get dark? Because the earth turns round. And why does it turn round? Because nothing has stopped it. And why has nothing stopped it? This can go on all evening, until one of the grown-ups says: I don’t know. In <Ref to="prelude/reading-math" /> we have learned to ask like this child. Every theorem gets a “why?”, and the answer is a proof. But a proof leans
 	on other statements, and those need a proof, too. So does it ever end?
 </p>
 
 <p>
-	It does. Mathematicians also say “because” at some point, but they say it at the beginning, aloud, and in writing. Those sentences are called axioms. From there on we look at everything that can stand on a page: what each sentence is for, what holds it up, and what the smallest words in it promise.
+	It does. In mathematics nobody gets away with “I don’t know”, so one does something else. One picks a few sentences to start from, with great care, and writes them down, so that everybody can see what the whole thing is standing on. Those sentences are called axioms. From there on we look at everything that can stand on a page: what each sentence is for, what holds it up, and what the smallest words in it promise.
 </p>
 
 <Ahead>
@@ -173,6 +173,22 @@
 
 <p>
 	But not every list of rules is worth a game. Good axioms are few, they are kept by many things that we care about, and much follows from them. Whether they fit the world outside is a question that a proof cannot answer. For that, somebody has to go and look. (With space it was done: Einstein’s theory of gravity uses a geometry in which the fifth sentence fails.)
+</p>
+
+<h3 id="trust">Why one trusts an axiom</h3>
+
+<p>
+	So could one make up any rules one likes? One could, and nobody would stop us. But most games are boring after five minutes. Good axioms were not made up just like that. Euclid had seen stretched ropes, and shadows, and the edge of a ruler. There is a great deal of experience in those five sentences.
+</p>
+
+<p>
+	There is a second reason to trust them, and it comes from the other end: one looks at what grows on top. Whitehead and Russell say it in the introduction to their <em>Principia Mathematica</em> <Cite k="whitehead-russell1910" />. An axiom is not accepted only because it looks right. It is accepted because so many things follow from it that are right, and because nothing has ever followed from it that was wrong. It is like the
+	ground under a cathedral. One trusts it because it holds.
+</p>
+
+<p>
+	And it does not have to be the only ground. Most of mathematics stands on sets today, and we get to know them in <Ref to="foundations/sets-and-functions" />. But people have laid other foundations, too, and one of the newest comes straight out of topology. In <em>homotopy type theory</em> two things are equal when there is a path from one to the other <Cite k="hott2013" />. (What topology does with paths is the subject of <Ref to="topology/homotopy" />.) What lies
+	under the floor is a field of its own, the foundations of mathematics, and it is anything but finished.
 </p>
 
 <h2 id="statements">Who is who on a page</h2>
@@ -590,7 +606,7 @@
 </Figure>
 
 <p>
-	The last answer is the same as that of the tired grown-up. But now everybody knows what it means: this is where we start, and everything above stands on it. A mathematics book is not a pile of true sentences. It is a building, and every sentence in it can tell you what it is standing on.
+	The last answer is not the one of somebody who is tired of being asked. Every bill, every clock and every bridge in the world is a test for these rules, and they have passed all of them. And if you still want to go deeper, you can dig. Under the numbers there are sets, and under the sets there are people who are still digging. But from here on up there is nothing left to believe. Every step stands on the one below it. A mathematics book is not a pile of true sentences. It is a building, and every sentence in it can tell you what it is standing on.
 </p>
 
 <p>
@@ -723,7 +739,7 @@
 
 <Recap>
 	<ul>
-		<li>Every “why?” leads to another one, so a theory has to begin somewhere. The first sentences are its axioms. They are agreements, not certainties: Euclid’s fifth could be replaced, and other geometries came out.</li>
+		<li>Every “why?” leads to another one, so a theory has to begin somewhere. The first sentences are its axioms. They are agreements, not certainties: Euclid’s fifth could be replaced, and other geometries came out. We trust them for the experience behind them, and because what has grown on them is right.</li>
 		<li>Today axioms are mostly the rules of a game. Whatever keeps them is a distance, a group or a space, and everything that is proved from them holds for all of these at once.</li>
 		<li>A definition gives a name (its “if” means “if and only if”). Lemmas, propositions, theorems and corollaries are proved; the words only say how they are used. A conjecture has no proof yet.</li>
 		<li>

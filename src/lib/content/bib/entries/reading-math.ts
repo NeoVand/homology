@@ -262,6 +262,17 @@ export const works: Work[] = [
 		kind: 'paper'
 	},
 	{
+		key: 'hott2013',
+		authors: ['The Univalent Foundations Program'],
+		label: 'Univalent Foundations Program',
+		year: 2013,
+		title: 'Homotopy Type Theory: Univalent Foundations of Mathematics',
+		venue: 'Institute for Advanced Study, Princeton',
+		url: 'https://homotopytypetheory.org/book/',
+		free: true,
+		kind: 'book'
+	},
+	{
 		key: 'miller-logic',
 		authors: ['Jeff Miller'],
 		year: 2026,

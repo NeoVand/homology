@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Asking like a child: why isn’t a sphere a torus? Every answer leans on another sentence, until somebody says “because”.
+	// Asking like a child: why isn’t a sphere a torus? Every answer leans on another sentence, down to the ground that everything stands on.
 	// The end of the eighth film.
 	import { tick } from 'svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -76,7 +76,11 @@
 		{
 			ask: t('And why those rules?', 'چرا این قاعده‌ها؟'),
 			kind: '',
-			says: t('Because.', 'همین است که هست.')
+			says: t(
+				'This is the ground. Every bill, every clock and every bridge in the world has tested these rules, and they have always held.',
+				'اینجا دیگر زمین است. هر صورت‌حساب و هر ساعت و هر پلی در دنیا این قاعده‌ها را امتحان کرده، و همیشه درست از آب درآمده‌اند.'
+			),
+			where: 'foundations/sets-and-functions'
 		}
 	];
 
