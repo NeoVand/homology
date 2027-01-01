@@ -1,0 +1,5 @@
+import subprocess,concurrent.futures as cf
+R='/tmp/claude-0/s/522685247607/scratchpad/series'; L=" Stylised, elegant, high-quality 3D film still, rich fine detail, physically believable light, dark noble tones, no lettering, no numbers, no watermark. One single object, whole, with a generous empty margin on all sides, transparent background, perfectly clean cut-out edges, no shadow on the ground, no haze."
+J=[('c_till','1536x1536',"An old ornate brass cash register from 1910 with round keys and a small drawer a little open, a strip of blank paper comes out of its top."+L),('c_clock','1536x1536',"An elegant old brass wall clock with a white enamel face without any numerals, only fine black strokes for the hours, two blue steel hands, a short pendulum below."+L),('c_bridge','1920x1280',"A slender modern cable-stayed bridge with two tall pylons and many fine cables, seen from the side, lit warmly at night."+L)]
+def go(j): r=subprocess.run(['python3','ep08/art/gen.py',j[0],j[1],'high',j[2],'transparent'],capture_output=True,text=True,cwd=R); return (r.stdout+r.stderr)[-200:].strip()
+with cf.ThreadPoolExecutor(3) as ex: print(list(ex.map(go,J)))

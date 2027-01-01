@@ -1,0 +1,8 @@
+# mid3.py name x0 y0 x1 y1 "who and what" : three moments between room_a and room_b for one part of the picture, drawn → art/mid-<name>.png
+import base64,json,subprocess,sys,cv2,numpy as np
+from pathlib import Path
+n=sys.argv[1]; x0,y0,x1,y1=map(int,sys.argv[2:6]); A,B=[cv2.imread(f'art/{f}.png')[y0:y1,x0:x1] for f in('room_a','room_b')]; cv2.imwrite(f'art/I-{n}.png',np.hstack([A,B])); w,h=x1-x0,y1-y0
+q={'model':'gpt-image-2.6-sunburst','prompt':f"The picture shows two moments of one continuous movement side by side: left the beginning, right the end. {sys.argv[6]} Draw the three moments in between, as exactly three pictures side by side in one row (only these three, do not repeat the beginning and the end), each exactly {w} pixels wide and {h} pixels high, with exactly the same crop and the same zoom as the two given pictures, no gap and no line between them: first the moment after one quarter of the movement, then exactly half way, then after three quarters. Everything that does not move, furniture, lamp, curtain, wall, light, stays at exactly the same place as in the two given pictures, same person, same clothes, same size, same style.",'size':f'{3*w}x{h}','quality':'high','output_format':'png','n':1,'images':[{'image_url':'data:image/png;base64,'+base64.b64encode(Path(f'art/I-{n}.png').read_bytes()).decode()}]}
+r=Path(f'art/E-{n}.json'); r.write_text(json.dumps(q)); d=json.loads(subprocess.run(['curl','-sS','-m','400','-H','Content-Type: application/json','--data-binary',f'@{r}','https://api.openai.com/v1/images/edits'],capture_output=True,text=True).stdout or '{}'); r.unlink()
+if 'data' not in d: sys.exit(n+' '+json.dumps(d.get('error',d))[:400])
+Path(f'art/mid-{n}.png').write_bytes(base64.b64decode(d['data'][0]['b64_json'])); print(n,'ok')
