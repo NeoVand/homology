@@ -1,0 +1,18 @@
+// still dark water on a level: a true mirror image (the scene is drawn once more from below), broken by small waves, long streaks of light as at night
+import { THREE } from './kit';
+export function river(y: number, geo: THREE.BufferGeometry, o: { deep?: string; wave?: number; streak?: number; scale?: number } = {}) {
+	const M = { value: new THREE.Matrix4() }, mir = { value: null as THREE.Texture | null }, tm = { value: 0 }, cam = new THREE.PerspectiveCamera(), eye = { value: new THREE.Vector3() }; let T: THREE.WebGLRenderTarget | null = null;
+	const m = new THREE.ShaderMaterial({ uniforms: { M, mir, tm, eye, deep: { value: new THREE.Color(o.deep ?? '#04101c') }, wv: { value: o.wave ?? 1 }, st: { value: o.streak ?? 1 }, sc: { value: o.scale ?? 1 } }, vertexShader: 'uniform mat4 M; varying vec3 p; varying vec4 c; void main(){ vec4 w=modelMatrix*vec4(position,1.); p=w.xyz; c=M*w; gl_Position=projectionMatrix*viewMatrix*w; }',
+		fragmentShader: `uniform sampler2D mir; uniform vec3 eye,deep; uniform float tm,wv,st,sc; varying vec3 p; varying vec4 c; vec2 g(vec2 x){ vec2 s=vec2(0.); float a=1.,f=5.; for(int i=0;i<6;i++){ float k=float(i),an=k*2.399+.6; vec2 d=vec2(cos(an),sin(an)); s+=d*cos(dot(x,d)*f+tm*(.9+.35*k)+1.7*sin(dot(x.yx,d)*f*.53+tm*.31+k))*a; a*=.80; f*=1.62; } return s; }
+void main(){ vec2 n=g(p.xz*sc)*.011*wv; vec3 v=normalize(eye-p); float cs=clamp(v.y,0.,1.); float F=.05+.95*pow(1.-cs,3.2); F=mix(F,1.,.16); vec2 u=c.xy/c.w; vec3 a=vec3(0.); float W=0.; for(int i=0;i<7;i++){ float k=(float(i)-3.)/3.; float w=1.-.62*abs(k); vec2 o=vec2(n.x*.55,n.y*1.0+k*.0085*st*(1.+9.*abs(n.y)*10.)); a+=w*texture2D(mir,u+o).rgb; W+=w; } a/=W; vec3 col=deep*(.55+.5*cs)+a*F; gl_FragColor=vec4(col,1.); }` });
+	const mesh = new THREE.Mesh(geo, m); mesh.receiveShadow = false; const X = new THREE.Vector3(), L = new THREE.Vector3(), R = new THREE.Matrix4(), q = new THREE.Vector4();
+	return { mesh, m, /** once in every picture, after the camera is set and everything stands in its place */ at(t: number, s: { r: THREE.WebGLRenderer; scene: THREE.Scene; cam: THREE.PerspectiveCamera }) {
+		tm.value = t; const c = s.cam, z = s.r.getDrawingBufferSize(new THREE.Vector2()); if (!T || T.width !== z.x) { T?.dispose(); T = new THREE.WebGLRenderTarget(z.x, z.y, { type: THREE.HalfFloatType, samples: 2 }); mir.value = T.texture; } c.updateMatrixWorld(); eye.value.setFromMatrixPosition(c.matrixWorld);
+		// the eye below the water, looking up: everything that the surface would mirror
+		R.extractRotation(c.matrixWorld); X.copy(eye.value); X.y = 2 * y - X.y; L.set(0, 0, -1).applyMatrix4(R).add(eye.value); L.y = 2 * y - L.y; cam.position.copy(X); cam.up.set(0, 1, 0).applyMatrix4(R); cam.up.y = -cam.up.y; cam.up.negate(); cam.lookAt(L); cam.near = c.near; cam.far = c.far; cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); cam.projectionMatrix.copy(c.projectionMatrix);
+		M.value.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
+		// nothing below the water may stand in the way: the near plane lies in the surface
+		const pl = new THREE.Plane(new THREE.Vector3(0, 1, 0), -y - 0.0005).applyMatrix4(cam.matrixWorldInverse), k = new THREE.Vector4(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant), e = cam.projectionMatrix.elements; q.set((Math.sign(k.x) + e[8]) / e[0], (Math.sign(k.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); k.multiplyScalar(2 / k.dot(q)); e[2] = k.x; e[6] = k.y; e[10] = k.z + 1; e[14] = k.w;
+		mesh.visible = false; const sh = s.r.shadowMap.autoUpdate; s.r.setRenderTarget(T); s.r.render(s.scene, cam); s.r.setRenderTarget(null); s.r.shadowMap.autoUpdate = sh; mesh.visible = true;
+	} };
+}
