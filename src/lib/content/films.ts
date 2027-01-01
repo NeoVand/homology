@@ -22,7 +22,8 @@ const source: Film[] = [
 	{ num: '4', id: 'e6QmhckJ7FU', chapter: 'prelude/addresses', title: 'How Do You Tell Someone Where a Point Is? Coordinates, Graphs and Angles', seconds: 1140 },
 	{ num: '5', id: 'x0r7YciC7mA', chapter: 'prelude/distance', title: 'How Far Is It for a Bird? Distance, from Pythagoras to a Ring Nobody Drew', seconds: 1216 },
 	{ num: '6', id: 'iZpLi3ppUVs', chapter: 'prelude/circle', title: 'How Often Did You Go Around? π, Radians, Sine, Cosine and the Winding Number', seconds: 1278 },
-	{ num: '7', id: '-a4hwp3YSb0', chapter: 'prelude/reading-math', title: 'How to Read Mathematics, Part 1: Why One Page Takes an Hour', seconds: 1494 }
+	{ num: '7', id: '-a4hwp3YSb0', chapter: 'prelude/reading-math', title: 'How to Read Mathematics, Part 1: Why One Page Takes an Hour', seconds: 1494 },
+	{ num: '8', id: 'b4Hnsq60vWI', chapter: 'prelude/logic', title: 'How to Read Mathematics, Part 2: What Does It All Stand On?', seconds: 1917 }
 ];
 
 const fa: Record<string, Partial<Film>> = {
@@ -33,7 +34,8 @@ const fa: Record<string, Partial<Film>> = {
 	'4': { title: 'چطور بگوییم یک نقطه کجاست؟ مختصات، نمودار و زاویه' },
 	'5': { title: 'برای یک پرنده چقدر راه است؟ فاصله، از فیثاغورس تا حلقه‌ای که هیچ‌کس نکشیده' },
 	'6': { title: 'چند بار دور زدید؟ عددِ پی، رادیان، سینوس، کسینوس و عددِ پیچش' },
-	'7': { title: 'ریاضی را چطور بخوانیم؟ بخشِ اول: چرا یک صفحه یک ساعت طول می‌کشد' }
+	'7': { title: 'ریاضی را چطور بخوانیم؟ بخشِ اول: چرا یک صفحه یک ساعت طول می‌کشد' },
+	'8': { title: 'ریاضی را چطور بخوانیم؟ بخشِ دوم: همه‌اش روی چه ایستاده است؟' }
 };
 
 export const films: Film[] = source.map((f) => localized(f, fa[f.num]));
