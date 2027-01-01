@@ -1,5 +1,0 @@
-import { type Shot } from '../v1/eng';
-import { V } from './kit';
-import { moor, shadow } from './moor';
-import { llama3 } from './llama3';
-export const shots: Record<string, Shot> = { zg: { a: 0, b: 60, async make(s) { const M = await moor(s, { clear: [[0, -16, 1.3], [5, -24, 1]] }), A = await llama3(s, { shells: 22, order: 6 }), B = await llama3(s, { shells: 16, order: 5, small: true }), sh = [shadow(s), shadow(s)]; s.on((t) => { const v = Math.floor(t), c = s.cam as any, P = [[-6, 2.3, 0, 0, 1.2, -16], [4, 2.3, 0, 0, 1.2, -16], [-9, 1.9, -16, 0, 1.1, -16], [0, 1.8, -7, 0, 1.2, -16]][v] ?? [0, 2, 0, 0, 1, -16]; c.position.set(P[0], P[1], P[2]); c.near = 0.1; c.far = 900; c.updateProjectionMatrix(); c.lookAt(P[3], P[4], P[5]); M.at(t, 1); A.at(t, V(0, M.H(0, -16), -16), 0.0, 1, { stand: 1 }, { coat: v > 1 ? 2 : 1, lum: v > 1 ? 1 : 1.7 }); B.at(t, V(5, M.H(5, -24), -24), -2, 1, { stand: 1, graze: 0.9 }, { coat: 0 }); sh[0](0, -16, 0, 0.5, 1, 0.8); sh[1](5, -24, -2, 0.5, 1, 0.8); }); } } };

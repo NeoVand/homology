@@ -1,40 +1,9 @@
-import json
-S={n:a for n,a,b in json.load(open('ep08/scenes.json'))}; J=json.load(open('v8/talk.json'))['turns']; at=lambda sec,first,after=0:next(x[1] for q in J if q['scene']==sec for x in q['words'] if x[0].lower().startswith(first) and x[1]>after)
-T=dict(S,house=at('open','house')-1.2,count=at('page','count',735)-1.5,start=at('words','what',290) if False else S['viete'])
-C=[('two','Tea or coffee?'),('hour','Two minutes, or an hour'),('threeparts','Three parts: the page, the words, the proofs'),('line','The hardest line of the whole course'),('kitab','Baghdad, 820: a page without a single formula'),('et','How “and” became a plus sign'),('parallels','Two very long parallel lines'),('thething','“The thing”, and the first letters'),('letters','Why x is what we look for'),('wordsagain','A formula is a sentence that somebody has shortened'),('drawing','He didn’t have to guess: he drew it'),('hobbes','The philosopher who hated symbols'),('unfold','Why it takes an hour'),('ship','“Thus it plainly appears”'),('principia','What a book without gaps looks like'),('eyes','Where mathematicians really look'),('boxes','Three kinds of sentences'),('once','A definition: do I know an example?'),('promise','A theorem has two halves'),('reason','What a proof is for'),('sheet','One whole page, together'),('cake','A cake with n candles'),('count','Count them'),('choose','n choose 2 and n choose 4, slowly'),('knife','The knife explains the proof'),('thirty','And without the “if”?'),('four','Four questions for every page'),('primes','When the reason is missing'),('sentence','Goldbach writes to Euler'),('comet','Goldbach’s comet'),('names','The lights go on'),('boundary','The six that has fallen over'),('short','Kernel and image'),('modulo','What doesn’t matter'),('difference','Two walks and a patch'),('aloud','The whole line, aloud'),('onsphere','A sphere and a torus'),('weak','Everybody gets stuck'),('margin','Fermat’s margin'),('mansion','A dark mansion'),('recap','That’s reading'),('nextparts','What comes in parts 2 and 3'),('mice','The dangerous words are short')]
-m=lambda t:f'{int(t+.25)//60}:{int(t+.25)%60:02d}'
-txt='''TITLE
-7. How to Read Mathematics, Part 1: Why One Page Takes an Hour
-
-DESCRIPTION
-A page of a novel takes you two minutes. A page of mathematics can take you an hour, and nobody ever tells you whether that's normal, or what you're supposed to do in that hour. This is the first of three parts about reading mathematics, and it needs nothing but curiosity.
-
-We start with a line that looks hopeless, the definition of homology, and at the end of this part you read it aloud, from the first symbol to the last.
-
-On the way there we go back twelve hundred years to Baghdad, to a book about algebra that doesn't contain a single formula, and we watch one sentence shrink: “and” turns into a cross, “is equal to” turns into two parallel lines, and what we don't know yet is called x. We meet a philosopher who couldn't stand all these symbols, a sea captain who needed hours for the words “thus it plainly appears”, and a book that leaves nothing out, so that one plus one equals two is only proved in the second volume.
-
-Then we read one whole page together: one theorem, one proof, and a cake with candles. It shows what n choose 2 really asks, why you should always make n small, why “always, so far” isn't the same as “always”, and what goes wrong if you skip the little word “if”.
-
-What stays with you are four questions that work for every page: Who's on the stage? What happens when n is small? What's the reason? And what goes wrong without the if?
-
-THE THREE PARTS
-Part 1 (this one): how to read a page.
-Part 2: what the words mean. Axiom, definition, lemma, theorem, corollary, and the logic between them.
-Part 3: how a proof works.
-
-This is the seventh video of a series on homology and cohomology from scratch. The whole course is also a free interactive book:
-https://neovand.github.io/homology/
-
-This part goes with chapter 0.7:
-https://neovand.github.io/homology/prelude/reading-math/
-
-CHAPTERS
-'''+'\n'.join(f'{m(T[k])} {t}' for k,t in C)+'''
-
-SOURCES
-The pages of Robert Recorde (The Whetstone of Witte, 1557), Johannes Widmann (1489, in the edition of 1526), al-Khwarizmi (F. Rosen's edition, London 1831, and a manuscript of the Bodleian Library), John Wallis (Arithmetica Infinitorum, 1656), Christian Goldbach (letter to Euler, 7 June 1742) and Diophantus with Fermat's note (1670) are real. The lines of François Viète and of Descartes (1637), Laplace's page and the pages of Principia Mathematica are set anew. No portraits of Recorde, Goldbach and al-Khwarizmi are known; theirs are imagined.
-Florian Cajori, A History of Mathematical Notations; MacTutor History of Mathematics; Thomas Hobbes, Six Lessons, 1656; A. N. Whitehead and B. Russell, Principia Mathematica, 1910 to 1913; Matthew Inglis and Lara Alcock, Expert and Novice Approaches to Reading Mathematical Proofs, 2012.
-
-Voices and music were made with ElevenLabs. Portraits, places and some objects were made with an image model.
-'''
-open('/home/user/homology/videos/youtube/video7-youtube.txt','w').write(txt); L=[T[k] for k,_ in C]; assert L==sorted(L) and all(b-a>=10 for a,b in zip(L,L[1:])),[(C[i],round(b-a,1)) for i,(a,b) in enumerate(zip(L,L[1:])) if b-a<10]; print(len(txt),txt[txt.index('CHAPTERS'):txt.index('SOURCES')][:2200])
+# the YouTube text of video 8, its chapters taken from the spoken words
+import json,re
+J=json.load(open('v8/talk.json')); tok=lambda s:re.findall(r"[a-z0-9]+(?:'[a-z]+)?",s.lower().replace('’',"'").replace('é','e').replace('á','a').replace('-',' '))
+def w(sc,p):
+    A=[(t,x[1]) for q in J['turns'] if q['scene']==sc for x in q['words'] for t in tok(x[0])]; p=tok(p); H=[i for i in range(len(A)-len(p)+1) if [x[0] for x in A[i:i+len(p)]]==p]; assert len(H)==1,(sc,p,len(H)); return A[H[0]][1]
+C=[(0,'A child asks why'),(w('why','there are only three ways'),'Three ways it can go'),(w('why','this is the second of three'),'Three parts: the page, the words, the proofs'),(w('ground','the most famous ground'),'Euclid’s five sentences'),(w('ground','here it is in simpler'),'The fifth one, said more simply'),(w('ground','omar khayyam tried'),'Omar Khayyam, and two thousand years of trying'),(w('ground','and much later in hungary'),'“I have traversed this bottomless night”'),(w('son','but janos bolyai'),'The son crosses it out'),(w('son','think of a fork'),'A fork in the road: proof by contradiction'),(w('son','so he walked'),'A new world out of nothing'),(w('worlds','so what kind of world'),'Make a piece of it yourself: a hat and a saddle'),(w('worlds',"it's hard to fit such"),'Maps of a curved world'),(w('worlds','so does the fifth sentence follow'),'The answer after two thousand years'),(w('worlds',"and there's a third kind"),'The world we live on'),(w('inside','but those are only surfaces'),'Inside: four, five or three cubes around an edge'),(w('inside','three geometries and not'),'Which geometry is the right one?'),(w('inside','in 1854 bernhard'),'Riemann, Einstein, and light that takes the curved way'),(w('choose',"so axioms aren't laws"),'Axioms are like the rules of a game'),(w('choose','but wait'),'Can I make up any rules I like?'),(w('choose',"and there's one more reason"),'Why we trust an axiom'),(w('choose','one of the newest'),'Homotopy type theory, Lean, and proofs by AI'),(w('rules',"what's a distance"),'What’s a distance?'),(w('rules',"and here's one that you"),'From a lemma to a llama'),(w('rules','and now comes the reward'),'Proved for everybody at once'),(w('rules',"that's why nearly every"),'A group, a space, and homology itself'),(w('house','so now we have some'),'Let’s build a house: the definition'),(w('house',"and now we'd like to know"),'A lemma, not a llama'),(w('house',"here's a triangle any"),'A theorem: the angles of a triangle'),(w('house','and once a theorem is'),'A corollary'),(w('house','and now we take away'),'We take away one stone'),(w('if','and that means that'),'If this, then that'),(w('if','and now i\'ll swap'),'Converse and contrapositive, slowly'),(w('if',"and now you're ready"),'Four cards that nearly everybody gets wrong'),(w('if',"and there's one more trap"),'Coats and accidents in London'),(w('if','and sometimes a promise'),'If and only if, and the two f’s'),(w('promise','and none of this'),'What homology promises'),(w('promise',"so let's try it"),'Cut along a loop: the sphere and the torus'),(w('promise','and the converse'),'The band with a twist'),(w('every','and there are two more'),'A key for every lock'),(w('every',"that's so important"),'The A on its head'),(w('every',"so let's read one"),'Reading a sentence symbol by symbol'),(w('every','but listen to'),'Why this whole course exists'),(w('down','so now we have all'),'Why isn’t a sphere a torus? All the way down'),(w('down',"and if you'd like to see"),'The basement: the rules for counting and for sets'),(w('down','but from the ground floor'),'Up again'),(w('end','so when you open'),'Who’s talking'),(w('end','and one more thing'),'Three people on a train')]
+for a,b in zip(C,C[1:]): assert b[0]-a[0]>=10,(a,b)
+H=lambda t:f'{int(t)//60}:{int(t)%60:02d}'; ch='\n'.join(f'{H(t)} {x}' for t,x in C)
+T=open('ep08/yt.txt').read().replace('@@CHAPTERS@@',ch); assert '—' not in T and '<' not in T; open('/home/user/homology/videos/youtube/video8-youtube.txt','w').write(T); d=T.split('DESCRIPTION\n')[1]; print(len(C),'chapters',len(d),'characters'); assert len(d)<5000

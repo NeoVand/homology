@@ -12,14 +12,14 @@ const T = { sec: w('this is the second'), dont: w("you don't need the first"), g
 /** the three arches, in units of the 1920 picture */
 const ARCH = [[207, 620], [749, 1167], [1297, 1710]], AY = [134, 940];
 export const shots: Record<string, Shot> = {
-	three: {
+	kinds: {
 		a: T.sec - 0.35, b: T.this1 - 0.1,
 		async make(s) {
-			const F = await pic(s, 'trip', 20, { rim: 0.75 }), P1 = await pic(s, 'p_recorde', 3), W1 = await who(s, 'recorde', { x: 0, y: 0, w: 380, in: [T.ppl - 0.2, 0.8], out: T.ppl + 1.75, size: 50 }), W2 = await who(s, 'viete', { x: 0, y: 0, w: 380, in: [T.ppl + 1.9, 0.7], size: 50 }), g3 = new THREE.Group(); s.add(g3); const H = building(s, 3), DM = dominoes(g3, 15, 5, 0.11), lb = ['Part 1', 'Part 2', 'Part 3'].map((x, i) => s.word(x, { x: 0, y: 0, s: 84, c: i === 1 ? '#f3c46c' : '#e6d3ad', it: true })), FV = 540 / Math.tan((s.cam.fov * Math.PI) / 360);
+			const F = await pic(s, 'trip', 20, { rim: 0.75 }), P1 = await pic(s, 'p_recorde', 3), W1 = await who(s, 'recorde', { x: 0, y: 0, w: 380, in: [T.ppl - 0.2, 0.8], size: 50 }), g3 = new THREE.Group(); s.add(g3); const H = building(s, 3), DM = dominoes(g3, 15, 5, 0.11), lb = ['Part 1', 'Part 2', 'Part 3'].map((x, i) => s.word(x, { x: 0, y: 0, s: 84, c: i === 1 ? '#f3c46c' : '#e6d3ad', it: true })), FV = 540 / Math.tan((s.cam.fov * Math.PI) / 360);
 			s.on((t) => {
 				const z = key(t, [[s.a - 1, 1.02], [T.sec + 1.8, 1.04], [T.dont + 1.6, 1.62], [T.ppl + 1, 1.72], [s.b + 1, 1.50]]), fx = key(t, [[s.a - 1, 960], [T.sec + 1.8, 940], [T.dont + 1.6, 604], [T.ppl + 1, 600], [s.b + 1, 880]]), fy = key(t, [[s.a - 1, 540], [T.sec + 1.8, 550], [T.dont + 1.6, 560], [s.b + 1, 540]]), up = seg(t, s.a, s.a + 1.0), end = 1 - seg(t, s.b - 0.55, s.b - 0.05), k = up * end, q = (x: number, y: number): [number, number] => [960 + (x - fx) * z, 540 + (y - fy) * z];
 				F.at({ x: q(960, 540)[0], y: q(960, 540)[1], w: 1920 * z, k }); const box = ARCH.map(([a, b]) => { const A = q(a - 4, AY[0] - 4), B = q(b + 4, AY[1] + 4); return [A[0], A[1], B[0], B[1]] as [number, number, number, number]; }), mid = box.map((b) => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]);
-				/* one: the page on which the first equals signs were printed, down to the equations; then two of the people */ const pw = (box[0][2] - box[0][0]) * 1.06, sw = seg(t, T.ppl - 0.35, T.ppl + 0.55), go = seg(t, T.sec + 1.0, T.good + 1.2); P1.at({ x: mid[0][0], y: lerp(box[0][1] + (0.5 * pw * 1.28) / P1.asp - 2 * z, box[0][3] - (0.5 * pw * 1.28) / P1.asp + 2 * z, go), w: pw * 1.28, k: k * (1 - sw), l: 0.80, clip: box[0] }); [W1, W2].forEach((W) => W.forEach((o, i) => { const c = q((ARCH[0][0] + ARCH[0][1]) / 2, [480, 712, 748][i]); o.q.x = c[0]; o.q.y = c[1] + (i ? 0 : 6 * Math.sin(0.5 * t)); o.k = z / 1.66; o.o = end; }));
+				/* one: the page on which the first equals signs were printed, down to the equations; then two of the people */ const pw = (box[0][2] - box[0][0]) * 1.06, sw = seg(t, T.ppl - 0.35, T.ppl + 0.55), go = seg(t, T.sec + 1.0, T.good + 1.2); P1.at({ x: mid[0][0], y: lerp(box[0][1] + (0.5 * pw * 1.28) / P1.asp - 2 * z, box[0][3] - (0.5 * pw * 1.28) / P1.asp + 2 * z, go), w: pw * 1.28, k: k * (1 - sw), l: 0.80, clip: box[0] }); [W1].forEach((W) => W.forEach((o, i) => { const c = q((ARCH[0][0] + ARCH[0][1]) / 2, [480, 712, 748][i]); o.q.x = c[0]; o.q.y = c[1] + (i ? 0 : 6 * Math.sin(0.5 * t)); o.k = z / 1.66; o.o = end; }));
 				/* two and three: real models, seen through their arches */ s.orbit(0, 7, 40, [0, 0, 0]); const put = (px: number, py: number) => { const e = s.cam.matrixWorld.elements, ux = new THREE.Vector3(e[0], e[1], e[2]), uy = new THREE.Vector3(e[4], e[5], e[6]), m = 40 / FV; return new THREE.Vector3().addScaledVector(ux, (px - 960) * m).addScaledVector(uy, (540 - py) * m); }, unit = (z * 40) / FV;
 				H.at(t, put(mid[1][0], box[1][3] - 96 * z), -0.30 + 0.05 * Math.sin(0.2 * t), 58 * unit, { k: k * (mid[1][0] > 2100 ? 0 : 1), lit: [0.9, 0.9, 0.9], on: [0.8, 0.8, 0.8, 0.8, 0.8], mir: 0 }); H.light(s.cam);
 				g3.position.copy(put(mid[2][0], mid[2][1] + 190 * z)); g3.rotation.set(0.42, -0.62 + 0.03 * Math.sin(0.3 * t), 0); g3.scale.setScalar(39 * unit); DM.at(-1, k * (mid[2][0] > 2150 ? 0 : 1));
@@ -49,7 +49,7 @@ export const shots: Record<string, Shot> = {
 	},
 	falling: {
 		a: T.third - 0.35, b: T.ask - 0.1,
-		async make(s) { const g = new THREE.Group(); s.add(g); const M = dominoes(g, 24, 5, 0.075), G = ground(s, -0.002, 22); s.on((t) => { const up = seg(t, s.a, s.a + 0.7), end = 1 - seg(t, s.b - 0.55, s.b - 0.05), x = t - T.pr + 0.95; s.orbit(key(t, [[s.a - 1, -30], [s.b + 1, -4]]), key(t, [[s.a - 1, 19], [s.b + 1, 24]]), key(t, [[s.a - 1, 19], [s.b + 1, 22]]), [0, 0.9, 0]); G.at(0.8 * up * end, 30, 0, 0.35); M.at(x, up * end, 0.125); }); }
+		async make(s) { const g = new THREE.Group(); s.add(g); const M = dominoes(g, 20, 5, 0.085), G = ground(s, -0.002, 22); s.on((t) => { const up = seg(t, s.a, s.a + 0.7), end = 1 - seg(t, s.b - 0.55, s.b - 0.05), x = t - T.pr + 0.95; s.orbit(key(t, [[s.a - 1, -30], [s.b + 1, -4]]), key(t, [[s.a - 1, 19], [s.b + 1, 24]]), key(t, [[s.a - 1, 23.5], [s.b + 1, 25]]), [0, 0.9, 0]); G.at(0.8 * up * end, 30, 0, 0.35); M.at(x, up * end, 0.125); }); }
 	},
 	/* and at the end we will come down all of these steps */
 	whole: {

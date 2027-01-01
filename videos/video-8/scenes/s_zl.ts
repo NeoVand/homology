@@ -1,8 +1,0 @@
-import { type Shot } from '../v1/eng';
-import { THREE, V } from './kit';
-import { llama3, CYCLE } from './llama3';
-// the head from many sides. 0 front, 1 three quarters, 2 side, 3 from below like the photo, 4 right, 5 blinking, 6 black, 7 half and half; close: 8 muzzle front, 9 muzzle side, 10 eye, 11 ear
-const Q: [number, number, number, number, number, number][] = [[0, 0, 2.55, 0, 3.14, 1.30], [45, 4, 2.55, 0, 3.14, 1.30], [90, 0, 2.55, 0, 3.14, 1.30], [52, -7, 2.55, 0, 3.14, 1.30], [-45, 6, 2.55, 0, 3.14, 1.30], [30, 2, 2.55, 0, 3.14, 1.30], [20, 2, 2.55, 0, 3.14, 1.30], [0, 0, 2.55, 0, 3.14, 1.30], [0, 0, 0.95, 0, 3.08, 1.6], [90, 0, 0.95, 0, 3.08, 1.48], [70, 0, 0.72, 0.1, 3.18, 1.28], [35, 8, 1.1, 0.1, 3.38, 1.14]];
-export const shots: Record<string, Shot> = {
-	zl: { a: 0, b: 60, async make(s) { const A = await llama3(s, { shells: 40 }); s.on((t) => { const v = Math.floor(t), [az, el, d, x, y, z] = Q[v] ?? Q[0]; s.cam.near = 0.05; s.cam.updateProjectionMatrix(); s.orbit(az, el, d, [x, y, z]); if (v >= 20) { const [az, el, d, y, z] = [[52, -7, 2.0, 3.16, 1.20], [90, 0, 2.0, 3.16, 1.27], [0, 0, 2.0, 3.16, 1.27], [48, 2, 0.95, 3.10, 1.48]][v - 20]; s.orbit(az, el, d, [0, y, z]); A.at(1, V(0, 0, 0), 0, 2, { stand: 1 }, {}); return; } if (v >= 12) { const u = (t % 1) * 1.0; s.orbit([90, 40, 90, 20][v - 12] ?? 90, 5, 8.2, [0, 1.75, 0]); A.at(1, V(0, 0, 0), 0, 2, { way: u * CYCLE, stand: v === 12 || v === 15 ? 1 : 0, yaw: v === 15 ? 0.9 : 0 }, { coat: v === 15 ? 2 : 0 }); return; } A.at(1, V(0, 0, 0), 0, 2, { stand: 1, blink: v === 5 ? 1 : 0 }, { coat: v === 6 ? 1 : v === 7 ? 2 : 0 }); }); void THREE; } }
-};

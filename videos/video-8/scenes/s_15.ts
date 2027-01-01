@@ -69,7 +69,7 @@ export const shots: Record<string, Shot> = {
 	},
 	/* sets in sets; and another foundation: two points, and a path between them */
 	sets: {
-		a: C.doesnt - 0.45, b: C.ty - 0.3,
+		a: C.doesnt - 0.45, b: C.ty + 1.9,
 		async make(s) {
 			const g1 = new THREE.Group(), g2 = new THREE.Group(); s.add(g1, g2); const TN: [number, number, number][] = [[0.42, 0.55, 1], [0.40, 0.85, 0.85], [0.95, 0.60, 0.80], [0.97, 0.80, 0.45], [0.72, 0.62, 1], [0.97, 0.80, 0.45], [0.95, 0.60, 0.80]], M = TN.map((c, i) => bubble(g1, 4 + i, c)), POS: [number, number, number, number][] = [[0, 0, 0, 1.95], [-0.55, 0.15, 0.1, 1.05], [-0.80, 0.10, 0.25, 0.50], [-0.14, 0.42, 0.30, 0.34], [0.95, -0.55, 0.45, 0.62], [0.95, -0.55, 0.5, 0.26], [0.72, 0.85, 0.3, 0.42]]; const st = stars(s);
 			const T = ring(1.25, 0.52) as any, TG = new THREE.Group(); TG.add(T); g2.add(TG); const on = (a: number, b: number, o: THREE.Vector3, r = 1.0) => o.set((1.25 + 0.52 * r * Math.cos(b)) * Math.cos(a), 0.52 * r * Math.sin(b), (1.25 + 0.52 * r * Math.cos(b)) * Math.sin(a)), A = [1.05, 0.9], B = [2.55, 1.35], pa = bead(V(), 'gold', 0.075, 12), pb = bead(V(), 'teal', 0.075, 12), PT = laid(TG, 'gold', { n: 260, order: 9, w: 0.017 }), ET: Emb = (a, b, o) => on(a, b, o, 1.0), rn = bead(V(), 'gold', 0.06, 13); TG.add(pa, pb, rn); [pa, pb, rn].forEach((b: any) => b.children.forEach((m: any) => (m.material.depthTest = true)));
@@ -84,7 +84,7 @@ export const shots: Record<string, Shot> = {
 	},
 	/* a proof that a computer checks, step by step; and questions, old ones, that get an answer */
 	lean: {
-		a: C.ty - 0.35, b: C.know - 0.3,
+		a: C.ty + 1.55, b: C.know - 0.3,
 		async make(s) {
 			const N = 8, LN = await Promise.all(Array.from({ length: N }, (_, i) => pic(s, `lean${i}`, 5 + i))), ok = Array.from({ length: N }, () => s.tex('\\checkmark', { x: 0, y: 0, s: 62, c: '#5fd6cf', in: [0, 0.3] })), nm = s.word('Lean', { x: 960, y: 118, s: 96, c: '#f3c46c', in: [C.lean - 0.1, 0.6] }), Q = Array.from({ length: 24 }, (_, i) => { const c = i % 8, r = Math.floor(i / 8), z = Math.sin(i * 53.1) * 999; return { x: 260 + 200 * c + 26 * (z - Math.floor(z) - 0.5), y: 235 + 135 * r, q: s.word('?', { x: 0, y: 0, s: 108, c: '#aebbe6', in: [C.ai + 0.1 + 0.03 * i, 0.5] }), v: s.tex('\\checkmark', { x: 0, y: 0, s: 88, c: '#5fd6cf', in: [0, 0.3] }) }; }), SV = [11, 4, 17, 1, 22, 14, 7, 9, 19];
 			s.on((t) => {
