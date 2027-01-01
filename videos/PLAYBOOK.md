@@ -68,6 +68,10 @@ so that this doesn't happen again.
 - **Things are all in one style**: night, one light, thin lines. One thing per picture that one looks at.
 - **Every painted picture is checked for sense**: two handles on a lock, a slab that could never fall, a fruit cart where the road should be slippery.
 - Nothing decorative inside mathematics.
+- **No placeholders, not even on purpose.** Where something is missing in the story (a proof that was never written), real words stand in its place: the author's own excuse, not an empty frame with a dashed line.
+- Writing never lies on a pattern (a board, a city, a field of dots). The pattern gets a horizon, or the night comes up behind the line (`night.ts`).
+- A board, a count, a space with so many walls: **drawn by our own code**, also on a thumbnail. The image model can't count (its chessboard had seven rows).
+- Two rods that meet need a ball in the corner, a tube needs round ends, a smooth loop needs enough points. This shows only in 4K, so look there (`zoom`).
 - A thing keeps its look for the whole film (the same lock, the same llama, the same stones).
 
 ## 4. Movement and layout
@@ -89,6 +93,7 @@ so that this doesn't happen again.
 - Voices at −16, music at −31, notes at −41 (LUFS). A few low, soft notes. Nothing high, no wind, no chimes, no flicker of clicks.
 - The music follows the scenes, and steps back while somebody explains.
 - **`noisechk.py` on every take and on the finished music.** A take that fails is made again.
+- Where the music changes its section, a take can go silent for three or four seconds. Cut the silence out and let the two halves overlap (`ffmpeg`, two trims and `amix`), then check again.
 - `film.m4a` is encoded after the last mix. `finalsnd.py` compares the film's sound with the mix.
 
 ## 6. Checks, in this order
@@ -119,6 +124,10 @@ After filming:
 - Generators of scene files: once a scene has been edited by hand, its generator is dead.
 - An offset against flicker is a length in the world (a thousandth of the way to the eye), never a number in the depth.
 - Small scripts that change code check all places first and write at the end, or they leave half a change behind.
+- **Shaders are drawn here without a graphics card, and there an `if` saves no time**: every branch is computed. Only a loop that isn't entered is skipped. So: find out cheaply (bits in a number) what comes near at all, then loop over those few. Lists with a changing index are uniforms, never constants. Poincaré's space became five times faster that way, and the picture stayed the same. Measure one 4K picture of every shader scene (`ftime.mjs`) before the cloud gets it.
+- Never more than two browsers at once on this machine; a third one kills all of them.
+- A tool copied from the last film still points to the last film (folder, shelf, caption file). After copying: `grep v8` in everything before the first run.
+- A search through the whole work folder takes minutes, because the films lie there. Name the files.
 
 ## 8. Delivery
 

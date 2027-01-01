@@ -1,0 +1,78 @@
+TITLE
+9. How to Read Mathematics, Part 3: How Can a Few Lines Be Certain About Everything?
+
+DESCRIPTION
+Take a chessboard, saw off two opposite corners, and try to cover the rest with dominoes. You could try all evening. Or you look at the colors, and after three sentences nobody ever has to try again. How can a few lines be certain about endlessly many cases at once?
+
+This is about proofs: what they are, which shapes most of them have, and how to read one without getting lost. We go straight ahead, we take a detour through something impossible, and we line up dominoes without end. We prove that all llamas have the same color, and then we go looking for the mistake. And we read a real proof from homology, line by line, with nothing left out.
+
+At the end we fly into a space that fooled the man who invented homology. In 1900 Henri Poincaré left out a proof. Four years later he found the space that showed why he shouldn't have: one single room with twelve walls, and every wall is a door back into the same room.
+
+THE THREE PARTS
+Part 1, how to read a page: https://www.youtube.com/watch?v=-a4hwp3YSb0
+Part 2, what the words mean: https://www.youtube.com/watch?v=b4Hnsq60vWI
+Part 3, how a proof works: this video
+
+The whole course in order (playlist):
+https://www.youtube.com/playlist?list=PLAP--GTagcMM
+
+It is also a free interactive book, homology and cohomology from scratch:
+https://neovand.github.io/homology/
+This part goes with chapter 0.9:
+https://neovand.github.io/homology/prelude/proofs/
+
+CHAPTERS
+0:00 Thirty-one dominoes
+0:56 Look at the colors
+1:25 True for endlessly many boards
+1:45 The third of three parts
+2:12 So what is a proof?
+2:33 Euler, and two hundred years of good evidence
+2:54 A paper of two sentences
+3:31 Straight ahead: put in the definition
+3:50 Two taxis, two cycles
+4:57 Where is the “if” needed?
+5:47 One loop through the whole board
+6:44 The detour: suppose it isn’t true
+7:27 Why the square root of two isn’t a fraction
+8:54 Dominoes without end: induction
+10:10 All llamas have the same color
+11:17 Where’s the mistake?
+11:52 The language of proofs
+12:33 Let, it suffices, without loss of generality
+13:40 Clearly
+14:05 A line that fills a square
+14:30 Closing the gap
+15:09 The gap in Euclid’s very first proof
+16:11 Read it twice: first the idea
+16:53 Poincaré and the omnibus
+17:49 The edge of an edge is nothing: a whole proof
+19:35 What the minus is good for
+20:17 1900: a proof that was left out
+21:25 One room with twelve doors
+21:58 The flight
+22:50 Why homology misses it
+23:17 The better question, and ninety-nine years
+23:59 How to read a proof, in six lines
+24:36 What comes next
+24:55 The little black box
+
+SOURCES
+The board with two missing corners: Max Black, Critical Thinking, 1946.
+12 988 816 ways to cover the whole board: Kasteleyn; Temperley and Fisher, 1961.
+The walk through all squares: Ralph Gomory, in Ross Honsberger, Mathematical Gems, 1973.
+Euler's conjecture falls: L. J. Lander and T. R. Parkin, Bulletin of the American Mathematical Society, 1966.
+The overlapping squares: Stanley Tennenbaum, 1950s.
+All llamas have the same color: after George Pólya, 1954.
+The curve through every point: Giuseppe Peano, 1890; drawn as David Hilbert did in 1891.
+The omnibus: Henri Poincaré, Science and Method, 1908.
+The sentences of 1900 and 1904: Poincaré, Papers on Topology, translated by John Stillwell.
+The room with twelve doors: Constantin Weber and Herbert Seifert, 1933.
+Do we live in it? Jean-Pierre Luminet and others, Nature, 2003.
+Ninety-nine years later: Grigori Perelman, arXiv, 2002 and 2003.
+The black box at the end: Paul Halmos, I Want to Be a Mathematician, 1985.
+The drowned man is a legend, told by Iamblichus.
+
+CREDITS
+"Golden Alpaca LLama 3d model free" (https://skfb.ly/pMQYt) by iRahulRajput is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+Voices and music: ElevenLabs. Portraits and places: an image model.
