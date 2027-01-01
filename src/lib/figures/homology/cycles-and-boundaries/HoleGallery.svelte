@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Figure 3.1.8 — "How many holes?" Everyday objects in glass, with their rims
+	// Figure 3.1.9 — "How many holes?" Everyday objects in glass, with their rims
 	// and loops. Tap rims/loops (or the buttons with their names) to select them;
 	// the readout says whether the selection bounds something on the object, and how
 	// many independent non-bounding loops (b₁) there are. What it bounds turns teal.
@@ -10,8 +10,10 @@
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { isFa, num, t } from '$lib/i18n';
-	import { MUG, mug, mugHandle, mugHoleLoop, shirt, trousers } from '$lib/three/everyday';
+	import { MUG, mug, mugField, mugHandle, mugHoleLoop, shirt, trousers } from '$lib/three/everyday';
+	import { laidLine, on, onSurface, type Emb, type Way } from '$lib/three/lay';
 	import { faceMaterial, glassMesh, glowTube, setGlowColor } from '$lib/three/materials';
+	import { gradient, project } from '$lib/figures/topology/manifolds/implicit';
 	import { cylinder, smoothLoop, surfaceGeometry, torus } from '$lib/three/surfaces';
 
 	type Obj = 'straw' | 'trousers' | 'tshirt' | 'mug' | 'ring';
@@ -125,9 +127,13 @@
 				const s = (i / n) * 2 * Math.PI;
 				return c.clone().addScaledVector(a, Math.cos(s)).addScaledVector(b, Math.sin(s));
 			});
-		function loop(th: Thing, id: string, points: THREE_NS.Vector3[]) {
+		/** a rim is a thread along the hem; a loop that lies `inside` a surface is a line in it */
+		function loop(th: Thing, id: string, points: THREE_NS.Vector3[], inside?: [Emb, Way]) {
 			const curve = smoothLoop(points);
-			const tube = glowTube(curve, { color: DIM, radius: 0.024, segments: 220, closed: true, xray: 0.22 });
+			const tube = inside
+				? laidLine(...inside, { color: DIM, width: 0.02, n: 220, hidden: 1.4 })
+				: glowTube(curve, { color: DIM, radius: 0.024, segments: 220, closed: true, xray: 0.22 });
+			tube.userData.glow = inside ? null : tube.children[1];
 			const hit = new THREE.Mesh(new THREE.TubeGeometry(curve, 80, 0.13, 6, true), new THREE.MeshBasicMaterial({ visible: false }));
 			hit.userData.id = id;
 			th.group.add(tube, hit);
@@ -160,13 +166,7 @@
 				th.group.add(wall);
 				// candy stripes, winding up the wall
 				for (let k = 0; k < 3; k++) {
-					const pts = Array.from({ length: 90 }, (_, i) => {
-						const s = i / 89;
-						const a = 2 * Math.PI * (k / 3 + 1.5 * s);
-						return V((r + 0.004) * Math.cos(a), (s - 0.5) * (h - 0.05), (r + 0.004) * Math.sin(a));
-					});
-					const line = glowTube(smoothLoop(pts, false), { color: 'rose', radius: 0.012, segments: 160, halo: false, intensity: 0.85, xray: 0 });
-					th.group.add(line);
+					th.group.add(laidLine(on(cylinder(r, h)), (s) => [k / 3 + 1.5 * s, s], { color: 'rose', width: 0.011, n: 180, intensity: 0.85, hidden: 0 }));
 				}
 				th.parts.fabric = wall;
 				loop(th, 'top', ellipse(V(0, h / 2, 0), V(r, 0, 0), V(0, 0, r)));
@@ -209,7 +209,20 @@
 				th.parts.arm = slice(c, V(w, 0, 0), V(0, 0, w));
 				th.group.add(th.parts.arm);
 				loop(th, 'rim', ellipse(V(0, 1.056, 0), V(0.9, 0, 0), V(0, 0, 0.9)));
-				loop(th, 'arm', ellipse(c, V(w, 0, 0), V(0, 0, w), 40));
+				const q: [number, number, number] = [0, 0, 0];
+				const q2: [number, number, number] = [0, 0, 0];
+				const arm = ellipse(c, V(w, 0, 0), V(0, 0, w), 40);
+				loop(
+					th,
+					'arm',
+					arm,
+					onSurface(smoothLoop(arm), (p, n) => {
+						project(mugField, p.toArray(q) as typeof q, 5);
+						gradient(mugField, q[0], q[1], q[2], q2);
+						p.fromArray(q);
+						n.fromArray(q2).normalize();
+					})
+				);
 				loop(th, 'hole', mugHoleLoop());
 				th.group.position.x = -0.42;
 				th.group.scale.setScalar(1.18);
@@ -227,8 +240,9 @@
 				const s = r + 0.018;
 				th.parts.mer = slice(c, out.clone().multiplyScalar(r), V(0, r, 0));
 				th.group.add(th.parts.mer);
-				loop(th, 'mer', ellipse(c, out.clone().multiplyScalar(s), V(0, s, 0)));
-				loop(th, 'lon', ellipse(V(0, s, 0), V(R, 0, 0), V(0, 0, R), 120));
+				const skin = on(torus(R, r));
+				loop(th, 'mer', ellipse(c, out.clone().multiplyScalar(s), V(0, s, 0)), [skin, (x) => [a / (2 * Math.PI), x]]);
+				loop(th, 'lon', ellipse(V(0, s, 0), V(R, 0, 0), V(0, 0, R), 120), [skin, (x) => [x, 0.25]]);
 				th.group.rotation.x = 0.35;
 				return th;
 			}
@@ -241,7 +255,7 @@
 			for (const l of now.loops) {
 				const on = painted.sel.has(l.id);
 				setGlowColor(l.tube, on ? (painted.bounds ? 'teal' : 'gold') : DIM, on ? 1.1 : hover === l.id ? 1 : 0.62);
-				l.tube.children[1].visible = on || hover === l.id;
+				if (l.tube.userData.glow) l.tube.userData.glow.visible = on || hover === l.id;
 			}
 			invalidate();
 		};

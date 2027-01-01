@@ -5,11 +5,11 @@
 	import { t } from '$lib/i18n';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { glowPoint } from '$lib/three/materials';
-	import { sphere, torus, surfaceGeometry, surfaceNormal, type SurfaceFn } from '$lib/three/surfaces';
+	import { Laid, on, onBall, type Way } from '$lib/three/lay';
+	import { sphere, torus, surfaceGeometry, surfaceNormal } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
-	import { DynTube } from '$lib/three/dynTube';
 	import { glass } from './glass';
 
 	let s = $state(0);
@@ -46,10 +46,9 @@
 		gS.add(glass(surfaceGeometry(sphere(SR), 96, 48), { opacity: 0.8, grid: [24, 12], gridStrength: 0.3 }));
 		gT.add(glass(surfaceGeometry(fT, 128, 48), { opacity: 0.8, grid: [36, 14], gridStrength: 0.3 }));
 
-		const N = 260;
-		const loopS = new DynTube(N, { color: 'gold', closed: true, radius: 0.034 });
-		const loopA = new DynTube(N, { color: 'gold', closed: true, radius: 0.033 });
-		const loopB = new DynTube(N, { color: 'teal', closed: true, radius: 0.033 });
+		const loopS = new Laid({ color: 'gold', width: 0.023, n: 180 });
+		const loopA = new Laid({ color: 'gold', width: 0.022, n: 160 });
+		const loopB = new Laid({ color: 'teal', width: 0.022, n: 220, least: 1.5 });
 		gS.add(loopS.group);
 		gT.add(loopA.group, loopB.group);
 
@@ -58,14 +57,15 @@
 		const x0 = new THREE.Vector3(0.12, 0.62, 0.78).normalize();
 		const down = new THREE.Vector3(0.18, -1, 0.15).addScaledVector(x0, -new THREE.Vector3(0.18, -1, 0.15).dot(x0)).normalize();
 		const side = new THREE.Vector3().crossVectors(x0, down);
-		gS.add(glowPoint(x0.clone().multiplyScalar(SR + 0.03).toArray(), { color: 'ivory', size: 0.075 }));
-		// ── the torus: x0 on the inner equator, on the far side, where the eye can see it
+		gS.add(glowPoint(x0.clone().multiplyScalar(SR).toArray(), { color: 'ivory', size: 0.075 }));
+		// ── the torus: x0 on the inner side of the tube, on the far side, where the eye can see it. (The innermost circle of all
+		// would run along the outline: a little above it the tightened loop can be seen all round)
 		const u0 = 0.75;
+		const v0 = 0.45;
 		const p0 = new THREE.Vector3();
-		fT(u0, 0.5, p0);
+		fT(u0, v0, p0);
 		const n0 = new THREE.Vector3();
-		surfaceNormal(fT, u0, 0.5, n0);
-		p0.addScaledVector(n0, -0.03);
+		surfaceNormal(fT, u0, v0, n0);
 		gT.add(glowPoint(p0.toArray(), { color: 'ivory', size: 0.075 }));
 
 		const world = (g: InstanceType<typeof THREE.Group>, v: InstanceType<typeof THREE.Vector3>) => {
@@ -80,26 +80,10 @@
 		const lblS = ctx.label(sphereAt.clone().add(new THREE.Vector3(0, -SR - low, 0)), '', { className: 'small' });
 		const lblT = ctx.label(torusAt.clone().add(new THREE.Vector3(narrow ? -0.9 : 0, -SR - (narrow ? 0.55 : low), 0)), '', { className: 'small' });
 
-		const p = new THREE.Vector3();
 		const c = new THREE.Vector3();
 		const e = new THREE.Vector3();
-		const n = new THREE.Vector3();
 		const TAU = Math.PI * 2;
-
-		function onTorus(tube: DynTube, path: (x: number) => [number, number]) {
-			const f: SurfaceFn = fT;
-			for (let i = 0; i < N; i++) {
-				const [u, v] = path(i / N);
-				const uu = ((u % 1) + 1) % 1;
-				const vv = ((v % 1) + 1) % 1;
-				f(uu, vv, p);
-				surfaceNormal(f, uu, vv, n);
-				p.addScaledVector(n, -0.03);
-				p.toArray(tube.points, i * 3);
-				n.toArray(tube.refs, i * 3);
-			}
-			tube.update(true);
-		}
+		const onTorus = (line: Laid, way: Way) => line.lay(on(fT), way, { hidden: 1.3 });
 
 		api = {
 			set(k) {
@@ -107,31 +91,22 @@
 				// sphere: ρ from a little over a quarter turn (the loop reaches round the back) down to 0
 				const rho = 1.72 * w;
 				const gone = rho < 0.03;
-				loopS.visible = !gone;
-				if (!gone) {
-					for (let i = 0; i < N; i++) {
-						const ph = (TAU * i) / N;
+				// centre c = the point ρ away from x0 towards `down`; e, side = a frame there
+				c.copy(x0).multiplyScalar(Math.cos(rho)).addScaledVector(down, Math.sin(rho));
+				e.copy(x0).multiplyScalar(Math.sin(rho)).addScaledVector(down, -Math.cos(rho));
+				loopS.lay(
+					...onBall((x, out) => {
+						const ph = TAU * x;
 						// a wiggle that leaves the loop tied to x0 (at φ = 0)
-						const wig = 0.1 * Math.min(1, 1.6 * w) * Math.min(1, rho) * Math.sin(4 * ph) * Math.sin(ph / 2) ** 2;
-						const r = rho + wig;
-						// centre c = the point ρ away from x0 towards `down`; e, side = a frame there
-						c.copy(x0).multiplyScalar(Math.cos(rho)).addScaledVector(down, Math.sin(rho));
-						e.copy(x0).multiplyScalar(Math.sin(rho)).addScaledVector(down, -Math.cos(rho));
-						n.copy(c)
-							.multiplyScalar(Math.cos(r))
-							.addScaledVector(e, Math.sin(r) * Math.cos(ph))
-							.addScaledVector(side, Math.sin(r) * Math.sin(ph))
-							.normalize();
-						p.copy(n).multiplyScalar(SR + 0.03);
-						p.toArray(loopS.points, i * 3);
-						n.toArray(loopS.refs, i * 3);
-					}
-					loopS.update(true);
-				}
+						const r = rho + 0.1 * Math.min(1, 1.6 * w) * Math.min(1, rho) * Math.sin(4 * ph) * Math.sin(ph / 2) ** 2;
+						out.copy(c).multiplyScalar(Math.cos(r)).addScaledVector(e, Math.sin(r) * Math.cos(ph)).addScaledVector(side, Math.sin(r) * Math.sin(ph));
+					}, SR),
+					{ opacity: gone ? 0 : 1, hidden: 1.3 }
+				);
 				// torus: wiggles that vanish at x0, and b hangs out over the tube until it is pulled in
 				const tie = (x: number) => Math.sin(Math.PI * x) ** 2;
-				onTorus(loopA, (x) => [u0 + w * tie(x) * (0.05 + 0.075 * Math.sin(3 * TAU * x)), 0.5 + x]);
-				onTorus(loopB, (x) => [u0 + x, 0.5 - w * tie(x) * (0.24 + 0.07 * Math.sin(5 * TAU * x))]);
+				onTorus(loopA, (x) => [u0 + w * tie(x) * (0.05 + 0.075 * Math.sin(3 * TAU * x)), v0 + x]);
+				onTorus(loopB, (x) => [u0 + x, v0 - w * tie(x) * (0.24 + 0.07 * Math.sin(5 * TAU * x))]);
 				nameA.show(k > 0.5);
 				nameB.show(k > 0.5);
 				lblS.set(gone ? `<span class="ok">${t('shrunk to a point', 'جمع شد و یک نقطه شد')}</span>` : t('a loop on the sphere', 'حلقه‌ای روی کره'));

@@ -12,7 +12,8 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { isFa, t } from '$lib/i18n';
 	import { tex } from '$lib/katex/render';
-	import { disposeTree, glowTube, dayDefine } from '$lib/three/materials';
+	import { laidLine, on } from '$lib/three/lay';
+	import { disposeTree, dayDefine } from '$lib/three/materials';
 	import { surfaceGeometry } from '$lib/three/surfaces';
 	import { fovFitter, liftPoint, orientedTorus } from '$lib/figures/cohomology/cup-product/bands3d';
 	import { F, H_GLSL, LINES, alongA, alongB, omega } from './periods';
@@ -153,11 +154,7 @@
 		const la = label([0, 0, 0], tex('a'), { className: 'gold' });
 		const lb = label([0, 0, 0], tex('b'), { className: 'teal' });
 		const loop = (at: (u: number) => [number, number], color: 'gold' | 'teal') => {
-			const c = new THREE.CatmullRomCurve3(
-				Array.from({ length: 160 }, (_, i) => liftPoint(f3, ...at(i / 160), 0.025).P),
-				true
-			);
-			return glowTube(c, { color, radius: 0.028, closed: true, segments: 320, flow: 0.45 });
+			return laidLine(on(f3), at, { color, width: 0.022, n: 240, flow: 0.45, hidden: 1.4 });
 		};
 		api = {
 			form(p1, q1, s1) {

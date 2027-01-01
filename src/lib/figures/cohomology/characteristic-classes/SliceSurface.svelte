@@ -11,6 +11,7 @@
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
+	import { Laid, type Emb } from '$lib/three/lay';
 	import { glassMesh, glowPoint, glowTube, color } from '$lib/three/materials';
 	import { surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
@@ -92,7 +93,6 @@
 
 		// the slice, its fitting circle, and the two principal directions
 		let moving: Group | null = null;
-		let fixed: Group | null = null;
 		const drop = (g: Object3D | null) => {
 			if (!g) return;
 			scene.remove(g);
@@ -102,33 +102,29 @@
 				m.material?.dispose?.();
 			});
 		};
-		const curve = (angle: number, lift: number) =>
-			new THREE.CatmullRomCurve3(
-				Array.from({ length: 33 }, (_, i) => {
-					const s = RHO * (i / 16 - 1);
-					const x = s * Math.cos(angle);
-					const z = s * Math.sin(angle);
-					return new THREE.Vector3(x, height(a, b, x, z) + lift, z);
-				})
-			);
+		/** the line over the angle `angle`, which lies in the surface and ends at its rim */
+		const ground: Emb = (x, z, out) => out.set(x, height(a, b, x, z), z);
+		const over = (line: Laid, angle: number) =>
+			line.lay(ground, (x) => [RHO * (2 * x - 1) * Math.cos(angle), RHO * (2 * x - 1) * Math.sin(angle)], { hidden: 1.2, border: (x, z) => RHO - Math.hypot(x, z) });
+		const main = [0, 1].map(() => new Laid({ color: 'violet', width: 0.0095, n: 72, least: 0.6 }));
+		const slice = new Laid({ color: 'gold', width: 0.019, n: 96, order: 9, least: 1 });
+		scene.add(...main.map((l) => l.group), slice.group);
 		const kTags = [label([0, 0, 0], tex('k_1'), { className: 'violet' }), label([0, 0, 0], tex('k_2'), { className: 'violet' })];
 		function principal() {
-			drop(fixed);
-			fixed = new THREE.Group();
 			[0, Math.PI / 2].forEach((angle, i) => {
-				fixed!.add(glowTube(curve(angle, 0.006), { color: 'violet', radius: 0.009, segments: 64, halo: false }));
+				over(main[i], angle);
 				const x = (RHO + 0.16) * Math.cos(angle);
 				const z = (RHO + 0.16) * Math.sin(angle);
 				kTags[i].position.set(x, height(a, b, x, z), z);
 			});
-			scene.add(fixed);
 		}
 		function cut() {
 			drop(moving);
 			moving = new THREE.Group();
 			const kk = normalCurvature(a, b, th);
 			const col = kk > 0.02 ? 'gold' : kk < -0.02 ? 'teal' : 'ivory';
-			moving.add(glowTube(curve(th, 0.012), { color: col, radius: 0.026, segments: 80 }));
+			slice.setColor(col);
+			over(slice, th);
 			// the circle, or as much of it as fits in the plane
 			const far = Math.min(Math.abs(kk) > 1e-4 ? Math.PI / Math.abs(kk) : 9, 2.2);
 			const pts: Vector3[] = [];

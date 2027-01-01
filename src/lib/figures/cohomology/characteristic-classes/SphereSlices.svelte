@@ -10,7 +10,8 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glassMesh, glowPoint, glowTube, washColor } from '$lib/three/materials';
+	import { greatCircle, laidLine, onBall } from '$lib/three/lay';
+	import { glassMesh, glowPoint, washColor } from '$lib/three/materials';
 	import { sphere as sphereFn, surfaceGeometry } from '$lib/three/surfaces';
 	import { num, t } from '$lib/i18n';
 	import type * as THREE_NS from 'three';
@@ -120,23 +121,15 @@
 				const P = pts.map((p) => new THREE.Vector3(...p));
 				for (let k = 0; k < 3; k++) {
 					// the great circle through the other two corners
-					const [p, q] = [P[(k + 1) % 3], P[(k + 2) % 3]];
-					const e = q.clone().addScaledVector(p, -p.dot(q)).normalize();
-					const ring = Array.from({ length: 96 }, (_, i) => {
-						const s = (2 * Math.PI * i) / 96;
-						return p
-							.clone()
-							.multiplyScalar(Math.cos(s))
-							.addScaledVector(e, Math.sin(s))
-							.multiplyScalar(R * 1.004);
-					});
-					dyn.add(glowTube(new THREE.CatmullRomCurve3(ring, true), { color: 'ivory', radius: 0.011, segments: 160, closed: true, halo: false }));
+					const axis = P[(k + 1) % 3].clone().cross(P[(k + 2) % 3]).normalize();
+					dyn.add(laidLine(...greatCircle(axis, R), { color: 'ivory', width: 0.009, n: 180, intensity: 0.8, lift: 0.005 }));
 				}
 				// the triangle in gold, and its twin on the far side
 				for (let k = 0; k < 3; k++)
 					for (const side of [1, -1]) {
-						const arc = Array.from({ length: 33 }, (_, i) => new THREE.Vector3(...slerp(pts[k], pts[(k + 1) % 3], i / 32)).multiplyScalar(side * R * 1.02));
-						const tube = glowTube(new THREE.CatmullRomCurve3(arc), { color: 'gold', radius: 0.018, segments: 48 });
+						const [from, to] = [pts[k], pts[(k + 1) % 3]];
+						const arc = (x: number, out: THREE_NS.Vector3) => out.set(...slerp(from, to, Math.min(1, Math.max(0, x)))).multiplyScalar(side);
+						const tube = laidLine(...onBall(arc, R, false), { color: 'gold', width: 0.018, n: 72, hidden: 1.3, lift: 0.005, order: 9 });
 						tube.userData.twin = side < 0;
 						dyn.add(tube);
 					}
@@ -147,13 +140,8 @@
 					const [u, v] = [dir(P[(k + 1) % 3]), dir(P[(k + 2) % 3])];
 					const theta = sphericalAngle(pts[k], pts[(k + 1) % 3], pts[(k + 2) % 3]);
 					const axis = new THREE.Vector3().crossVectors(u, v).normalize();
-					const arc = Array.from({ length: 25 }, (_, i) =>
-						p
-							.clone()
-							.multiplyScalar(R * 1.012)
-							.addScaledVector(u.clone().applyAxisAngle(axis, (theta * i) / 24), 0.2)
-					);
-					dyn.add(glowTube(new THREE.CatmullRomCurve3(arc), { color: tones[k], radius: 0.014, segments: 32, halo: false, intensity: 1.2 }));
+					const arc = (x: number, out: THREE_NS.Vector3) => out.copy(u).applyAxisAngle(axis, theta * x).multiplyScalar(0.2).addScaledVector(p, R);
+					dyn.add(laidLine(...onBall(arc, R, false), { color: tones[k], width: 0.012, n: 32, lift: 0.005, order: 9.5 }));
 					const mid = u.clone().add(v).normalize();
 					angleLabels[k].position.copy(
 						p

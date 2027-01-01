@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Figure 3.1.9 — "Lay it flat". A straw, trousers and a T-shirt are pulled out
+	// Figure 3.1.10 — "Lay it flat". A straw, trousers and a T-shirt are pulled out
 	// flat: one rim grows into the outer edge of a disk, and the other openings
 	// are left as the holes in it. That is why there is one hole fewer than there
 	// are openings.

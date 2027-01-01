@@ -10,8 +10,9 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glassMesh, glowTube, setGlowColor, disposeTree, color } from '$lib/three/materials';
-	import { torus, surfaceGeometry, SurfaceCurve, surfaceNormal } from '$lib/three/surfaces';
+	import { laidLine, on } from '$lib/three/lay';
+	import { glassMesh, setGlowColor, disposeTree, color } from '$lib/three/materials';
+	import { torus, surfaceGeometry, surfaceNormal } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import { num, t } from '$lib/i18n';
 	import { gridPieces, gridDefects, gridLabel, binom } from './data';
@@ -90,8 +91,7 @@
 			const P = gridPieces(nn);
 			edgeObjs = P.edges.map((e) => {
 				const [a, b] = e.corners.map(([i, j]) => uv(i, j));
-				const curve = new SurfaceCurve(fn, (x) => [a[0] + (b[0] - a[0]) * x, a[1] + (b[1] - a[1]) * x], 0.016);
-				const g = glowTube(curve, { color: EDGE, radius: 0.02, segments: 48, radialSegments: 8, halo: true, haloScale: 2.6, intensity: 1.0 });
+				const g = laidLine(on(fn), (x) => [a[0] + (b[0] - a[0]) * x, a[1] + (b[1] - a[1]) * x], { color: EDGE, width: 0.015, n: 48 });
 				root!.add(g);
 				return g;
 			});

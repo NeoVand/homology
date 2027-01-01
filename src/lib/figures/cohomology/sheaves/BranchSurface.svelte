@@ -10,7 +10,8 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glassMesh, glowPoint, glowTube, growTube, color } from '$lib/three/materials';
+	import { Laid } from '$lib/three/lay';
+	import { glassMesh, glowPoint, glowTube, color } from '$lib/three/materials';
 	import { surfaceGeometry, type SurfaceFn } from '$lib/three/surfaces';
 	import type * as THREE_NS from 'three';
 	import { fmt } from './svgutil';
@@ -99,36 +100,9 @@
 		);
 		scene.add(stem);
 
-		const SEG = 320;
-		let trail: THREE_NS.Group | null = null;
-		let baseTrail: THREE_NS.Group | null = null;
-		let builtFor = '';
-		function buildTrails() {
-			const key = `${mode}:${rho.toFixed(3)}`;
-			if (key === builtFor) return;
-			builtFor = key;
-			for (const g of [trail, baseTrail]) {
-				if (!g) continue;
-				scene.remove(g);
-				g.traverse((o) => {
-					const m = o as THREE_NS.Mesh;
-					m.geometry?.dispose();
-					(m.material as THREE_NS.Material | undefined)?.dispose?.();
-				});
-			}
-			const pts: THREE_NS.Vector3[] = [];
-			const bpts: THREE_NS.Vector3[] = [];
-			for (let i = 0; i <= SEG; i++) {
-				const th = (2 * TAU * i) / SEG;
-				const y = mode === 'sqrt' ? hSqrt(rho, th) : hLog(th);
-				pts.push(new THREE.Vector3(rho * Math.cos(th), y + 0.012, -rho * Math.sin(th)));
-				bpts.push(new THREE.Vector3(rho * Math.cos(th), BASE + 0.01, -rho * Math.sin(th)));
-			}
-			trail = glowTube(new THREE.CatmullRomCurve3(pts), { color: 'gold', radius: 0.022, segments: SEG, radialSegments: 8 });
-			baseTrail = glowTube(new THREE.CatmullRomCurve3(bpts), { color: 'gold', radius: 0.012, segments: SEG, radialSegments: 6, intensity: 0.7 });
-			scene.add(trail, baseTrail);
-		}
-
+		const trail = new Laid({ color: 'gold', width: 0.017, n: 300 });
+		const baseTrail = new Laid({ color: 'gold', width: 0.01, n: 300, intensity: 0.85 });
+		scene.add(trail.group, baseTrail.group);
 		const lblStart = label([rho, 0, 0], t('start', 'شروع'), { className: 'small' });
 		const lblSheet = label([0, 0, 0], '', { className: 'gold small' });
 
@@ -136,8 +110,11 @@
 			update() {
 				groupSqrt.visible = mode === 'sqrt';
 				groupLog.visible = mode === 'log';
-				buildTrails();
 				const th = angle;
+				// both lie in their surface, and end where the walker is
+				const gone = th > 0.004 ? 1 : 0;
+				trail.lay((a, r, out) => out.set(r * Math.cos(a), mode === 'sqrt' ? hSqrt(r, a) : hLog(a), -r * Math.sin(a)), (x) => [th * x, rho], { opacity: gone, hidden: 1.2 });
+				baseTrail.lay((a, r, out) => out.set(r * Math.cos(a), BASE, -r * Math.sin(a)), (x) => [th * x, rho], { opacity: gone });
 				const y = mode === 'sqrt' ? hSqrt(rho, th) : hLog(th);
 				const y0 = mode === 'sqrt' ? hSqrt(rho, 0) : hLog(0);
 				foot.position.set(rho * Math.cos(th), BASE, -rho * Math.sin(th));
@@ -149,7 +126,6 @@
 				p.setXYZ(1, lift.position.x, y, lift.position.z);
 				p.needsUpdate = true;
 				stem.computeLineDistances();
-				for (const g of [trail, baseTrail]) if (g) growTube(g, th / (2 * TAU));
 				const lap = th < TAU - 1e-6 ? 1 : 2;
 				// further out than the trail, which stays at the walker's distance: in the picture that is lower on
 				// the near side and higher on the far side

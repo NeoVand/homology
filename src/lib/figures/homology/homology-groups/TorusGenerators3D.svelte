@@ -9,12 +9,13 @@
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { surfaceGeometry } from '$lib/three/surfaces';
-	import { ghostCore, shaderColor } from '$lib/three/materials';
+	import { Laid, on } from '$lib/three/lay';
+	import { glassMesh, shaderColor } from '$lib/three/materials';
 	import { tex } from '$lib/katex/render';
 	import { torusGrid } from './complexes';
 	import { counterclockwise, type Pt } from './flat';
-	import { buildFlat3D, mapPoint, mappedLoop, torusMap, glassUnderlay } from './surface3d';
-	import { DynamicTube, ease } from '$lib/figures/topology/gluing/sheet';
+	import { buildFlat3D, mapPoint, mappedLoop, torusMap } from './surface3d';
+	import { ease } from '$lib/figures/topology/gluing/sheet';
 	import * as THREE from 'three';
 	import { fitCamera } from '../invariance/three-fit';
 
@@ -68,7 +69,7 @@
 		// on narrow canvases pull the camera back so the whole torus stays in frame
 		const unfit = fitCamera(ctx, 1.5, 0.75);
 		const map = torusMap(1.6, 0.62);
-		const glass = glassUnderlay(surfaceGeometry(map.fn, 160, 64), { opacity: 0.55, grid: [0, 0], brightness: 0.95 });
+		const glass = glassMesh(surfaceGeometry(map.fn, 160, 64), { opacity: 0.55, grid: [0, 0], brightness: 0.95 });
 		scene.add(glass);
 		// the glass itself is painted: the strip swept by the loop, or the whole surface
 		const paint = (glass.userData.materials as THREE.ShaderMaterial[])[0].uniforms;
@@ -85,22 +86,9 @@
 		scene.add(loopA, trace, loopB);
 
 		// the sliding loop: the row y = s of the square, wrapped onto the torus
-		const N = 120;
-		const slider = new DynamicTube({ segments: N, radius: 0.032, color: 'gold', haloScale: 2.6 });
-		slider.group.add(new THREE.Mesh((slider.group.children[0] as THREE.Mesh).geometry, ghostCore('gold', 0.3)));
-		const ghost = slider.group.children[slider.group.children.length - 1] as THREE.Mesh;
-		ghost.renderOrder = 9;
-		ghost.frustumCulled = false;
+		const slider = new Laid({ color: 'gold', width: 0.025, n: 140, order: 9.5 });
 		scene.add(slider.group);
-		const pts = new Float32Array((N + 1) * 3);
-		const p = new THREE.Vector3();
-		const place = (s: number) => {
-			for (let i = 0; i <= N; i++) {
-				mapPoint(map, [(3 * (i % N)) / N, s], 0.014, p);
-				p.toArray(pts, 3 * i);
-			}
-			slider.update(pts);
-		};
+		const place = (s: number) => slider.lay(on(map.fn), (x) => map.uv([3 * x, s]), { hidden: 1.3 });
 
 		const lA = label(cx.vertexPosition(T.K.indexOf([1])).multiplyScalar(1.12), tex('a'), { className: 'gold' });
 		const pB = cx.vertexPosition(T.K.indexOf([3])).multiplyScalar(1.05);

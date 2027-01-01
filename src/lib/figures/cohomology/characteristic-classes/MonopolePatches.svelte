@@ -13,6 +13,7 @@
 	import Slider from '$lib/components/ui/Slider.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { laidLine, on } from '$lib/three/lay';
 	import { glassMesh, glowPoint, glowTube, color } from '$lib/three/materials';
 	import { surfaceGeometry, type SurfaceFn } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
@@ -57,8 +58,9 @@
 				),
 				{ closed: true, segments: 160, halo: false, ...o }
 			);
-		scene.add(ring(RS * 1.004 * Math.sin(112 * deg), RS * Math.cos(112 * deg), { color: 'violet', radius: 0.012 }));
-		scene.add(ring(RS * 1.004 * Math.sin(68 * deg), RS * Math.cos(68 * deg), { color: 'teal', radius: 0.012 }));
+		// the edges of the two patches lie in them, and stop where they stop
+		scene.add(laidLine(on(cap(0, 112 * deg)), (x) => [x, 1], { color: 'violet', width: 0.019, n: 180, least: 0.6, hidden: 1.2, border: (_, v) => 1 - v }));
+		scene.add(laidLine(on(cap(68 * deg, 180 * deg)), (x) => [x, 0], { color: 'teal', width: 0.019, n: 180, least: 0.6, hidden: 1.2, border: (_, v) => v }));
 		scene.add(ring(RE, 0, { color: 'ivory', radius: 0.008 }));
 		const tags = [
 			label([0, RS + 0.3, 0], tex('U_N'), { className: 'violet' }),

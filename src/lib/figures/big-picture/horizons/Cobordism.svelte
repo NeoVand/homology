@@ -11,9 +11,12 @@
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { PauseIcon, PlayIcon } from '$lib/icons';
 	import { tex } from '$lib/katex/render';
-	import { disposeTree, glassMesh, glowTube } from '$lib/three/materials';
+	import { gradient, project } from '$lib/figures/topology/manifolds/implicit';
+	import { laidLine, onSurface } from '$lib/three/lay';
+	import { disposeTree, glassMesh } from '$lib/three/materials';
 	import { smoothLoop } from '$lib/three/surfaces';
-	import { heightOf, mesh, saddle, sliceCurves, slices, type Kind } from './cobordism';
+	import type * as THREE_NS from 'three';
+	import { field, heightOf, mesh, saddle, sliceCurves, slices, type Kind } from './cobordism';
 
 	let kind = $state<Kind>('pants');
 	/** the height of the slice, from 0 (the bottom rims) to 1 */
@@ -29,10 +32,24 @@
 		let body = new THREE.Group();
 		let cut = new THREE.Group();
 		scene.add(body, cut);
-		const tubes = (curves: [number, number, number][][], color: 'gold' | 'teal', radius: number) => {
+		const q: [number, number, number] = [0, 0, 0];
+		const q2: [number, number, number] = [0, 0, 0];
+		/** curves that lie in the surface; a rim keeps the half of its line that is on the surface (`side`: above it or below it) */
+		const lines = (k: Kind, curves: [number, number, number][][], color: 'gold' | 'teal', width: number, side: 0 | 1 | -1 = 0) => {
 			const g = new THREE.Group();
-			for (const c of curves)
-				g.add(glowTube(smoothLoop(c.map((p) => new THREE.Vector3(...p))), { color, radius, closed: true, segments: 180, haloScale: 2.6 }));
+			const f = field(k);
+			const bring = (p: THREE_NS.Vector3, n: THREE_NS.Vector3) => {
+				project(f, p.toArray(q) as typeof q, 2);
+				gradient(f, q[0], q[1], q[2], q2);
+				p.fromArray(q);
+				n.fromArray(q2).normalize();
+			};
+			const [a, b] = [new THREE.Vector3(), new THREE.Vector3()];
+			for (const c of curves) {
+				const [surface, way] = onSurface(smoothLoop(c.map((p) => new THREE.Vector3(...p))), bring);
+				const up = surface(0, 0.01, a).y > surface(0, 0, b).y ? 1 : -1;
+				g.add(laidLine(surface, way, { color, width, n: 180, least: side ? 0.9 : 0, hidden: 1.3, border: side ? (_, s) => s * up * side : undefined, order: side ? 8 : 9 }));
+			}
 			return g;
 		};
 		const names = {
@@ -52,8 +69,8 @@
 			geo.setIndex(m.index);
 			geo.userData.oriented = true;
 			body.add(glassMesh(geo, { opacity: 0.55, grid: [0, 0], hue: 0.05, film: 1.2 }));
-			body.add(tubes(sliceCurves(k, -1), 'teal', 0.026));
-			if (k === 'pants') body.add(tubes(sliceCurves(k, 1), 'teal', 0.026));
+			body.add(lines(k, sliceCurves(k, -1), 'teal', 0.032, 1));
+			if (k === 'pants') body.add(lines(k, sliceCurves(k, 1), 'teal', 0.032, -1));
 			scene.add(body);
 			names.M.position.set(0, heightOf(k, -1) - (k === 'dome' ? 0.16 : 0), k === 'dome' ? 1.3 : 0);
 			names.N.show(k === 'pants');
@@ -67,7 +84,7 @@
 			// at the saddle itself the two circles touch in one point; draw the slice a hair above it
 			const s = saddle[k];
 			const at = s !== null && Math.abs(x - s) < 0.004 ? s + 0.004 : x;
-			cut = tubes(sliceCurves(k, Math.min(at, k === 'pants' ? 1 : 0.9995)), 'gold', 0.034);
+			cut = lines(k, sliceCurves(k, Math.min(at, k === 'pants' ? 1 : 0.9995)), 'gold', 0.024);
 			if (x >= 1 && k !== 'pants') cut.visible = false;
 			scene.add(cut);
 			invalidate();

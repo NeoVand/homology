@@ -12,7 +12,8 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import { ShuffleIcon } from '$lib/icons';
 	import { num, t } from '$lib/i18n';
-	import { glassMesh, glowPoint, glowTube } from '$lib/three/materials';
+	import { laidLine, type Emb } from '$lib/three/lay';
+	import { glassMesh, glowPoint } from '$lib/three/materials';
 	import { surfaceGeometry, type SurfaceFn } from '$lib/three/surfaces';
 	import type * as THREE_NS from 'three';
 	import { sectionValue, sectionZeros } from './geometry';
@@ -48,6 +49,8 @@
 		const dyn = new THREE.Group();
 		scene.add(dyn);
 		let builtKind: Kind | null = null;
+		/** the place in the band over the angle th, at the height s */
+		const inBand: Emb = (th, s, out) => out.set(...point(kind, th, s));
 
 		function clear(g: THREE_NS.Group) {
 			for (const c of [...g.children]) {
@@ -64,26 +67,19 @@
 			const fn: SurfaceFn = (u, v, target) => target.set(...point(kind, TAU * u, 2 * v - 1));
 			group.add(glassMesh(surfaceGeometry(fn, 200, 10), { opacity: 0.42, grid: [36, 4], gridStrength: 0.18, tint: 'blue', tintMix: 0.3 }));
 			// the zero section (the core circle)
-			const core = Array.from({ length: 160 }, (_, i) => new THREE.Vector3(...point(kind, (TAU * i) / 160, 0)));
-			group.add(glowTube(new THREE.CatmullRomCurve3(core, true), { color: 'ivory', radius: 0.008, closed: true, intensity: 0.45, halo: false }));
+			group.add(laidLine(inBand, (x) => [TAU * x, 0], { color: 'ivory', width: 0.007, n: 200, intensity: 0.35, least: 0.5 }));
 			// fibres
 			for (let i = 0; i < 36; i++) {
 				const th = (TAU * i) / 36;
-				const a = new THREE.Vector3(...point(kind, th, -1));
-				const b = new THREE.Vector3(...point(kind, th, 1));
-				group.add(glowTube(new THREE.LineCurve3(a, b), { color: 'blue', radius: 0.007, segments: 1, intensity: 0.75, halo: false }));
+				group.add(laidLine(inBand, (x) => [th, 2 * x - 1], { color: 'blue', width: 0.0065, n: 8, least: 0.5, intensity: 0.55, hidden: 0.8 }));
 			}
 			builtKind = kind;
 		}
 		function update() {
 			if (builtKind !== kind) buildBand();
 			clear(dyn);
-			const n = 240;
-			const pts = Array.from({ length: n }, (_, i) => {
-				const th = (TAU * i) / n;
-				return new THREE.Vector3(...point(kind, th, sectionValue(vals, kind === 'mobius', th)));
-			});
-			dyn.add(glowTube(new THREE.CatmullRomCurve3(pts, true), { color: 'gold', radius: 0.026, closed: true, segments: 300 }));
+			const value = (x: number): [number, number] => [TAU * x, sectionValue(vals, kind === 'mobius', TAU * x)];
+			dyn.add(laidLine(inBand, value, { color: 'gold', width: 0.022, n: 320, least: 0.9, hidden: 1.3, border: (_, s) => 1 - Math.abs(s), order: 9 }));
 			for (const z of sectionZeros(vals, kind === 'mobius')) dyn.add(glowPoint(point(kind, z, 0), { color: 'rose', size: 0.065, halo: 10 }));
 			invalidate();
 		}

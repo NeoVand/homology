@@ -4,7 +4,8 @@
 	// simplest non-orientable surfaces drawn as immersions in ℝ³, with the curves
 	// along which they cross themselves in rose (as in chapter 2.2).
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { glowTube, setGlowFade } from '$lib/three/materials';
+	import { laidLine, onSurface } from '$lib/three/lay';
+	import { setGlowFade } from '$lib/three/materials';
 	import { tex } from '$lib/katex/render';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
@@ -111,21 +112,27 @@
 			group.add(loops);
 			// a gold loop round each tube and a teal loop round each hole
 			for (const c of s.centres) {
-				const ring = (fn: (u: number) => [number, number, number], col: 'gold' | 'teal') => {
-					const pts: InstanceType<typeof THREE.Vector3>[] = [];
-					for (let i = 0; i < 96; i++) {
-						const p = fn(i / 96);
-						project(s.f, p, 6);
-						// lift slightly along the normal
-						const e = 1e-4;
-						const nx = s.f(p[0] + e, p[1], p[2]) - s.f(p[0] - e, p[1], p[2]);
-						const ny = s.f(p[0], p[1] + e, p[2]) - s.f(p[0], p[1] - e, p[2]);
-						const nz = s.f(p[0], p[1], p[2] + e) - s.f(p[0], p[1], p[2] - e);
-						const L = Math.hypot(nx, ny, nz) || 1;
-						pts.push(new THREE.Vector3(p[0] + (0.025 * nx) / L, p[1] + (0.025 * ny) / L, p[2] + (0.025 * nz) / L));
-					}
-					loops.add(glowTube(new THREE.CatmullRomCurve3(pts, true, 'centripetal'), { color: col, closed: true, radius: 0.028, segments: 200 }));
-				};
+				const q: [number, number, number] = [0, 0, 0];
+				const ring = (fn: (u: number) => [number, number, number], col: 'gold' | 'teal') =>
+					loops.add(
+						laidLine(
+							...onSurface(
+								(x, out) => out.set(...fn(x)),
+								(p, n) => {
+									p.toArray(q);
+									project(s.f, q, 6);
+									p.fromArray(q);
+									const e = 1e-4;
+									n.set(
+										s.f(q[0] + e, q[1], q[2]) - s.f(q[0] - e, q[1], q[2]),
+										s.f(q[0], q[1] + e, q[2]) - s.f(q[0], q[1] - e, q[2]),
+										s.f(q[0], q[1], q[2] + e) - s.f(q[0], q[1], q[2] - e)
+									).normalize();
+								}
+							),
+							{ color: col, width: 0.02, n: 160, hidden: 1.3 }
+						)
+					);
 				ring((u) => [c + s.R * Math.cos(2 * Math.PI * u), s.r + 0.05, s.R * Math.sin(2 * Math.PI * u)], 'teal');
 				ring((u) => [c, (s.r + 0.05) * Math.sin(2 * Math.PI * u), s.R + (s.r + 0.05) * Math.cos(2 * Math.PI * u)], 'gold');
 			}

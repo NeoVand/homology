@@ -487,7 +487,7 @@ span: KaTeX puts the space between symbols inside the span, so the highlight com
   (in materials) shows which way a curve runs.
 - Several things side by side (`$lib/three/shelf`): `shelf(ctx, n, (w, h) => places)` gives `{slots, label, update}`;
   each thing keeps its place on the plate and turns about its own centre, in one scene instead of n.
-  Use a long lens (`fov: 9`, camera about 20 away). Figures 0.9.5, 2.5.12, 3.1.7, 3.5.10.
+  Use a long lens (`fov: 9`, camera about 20 away). Figures 0.9.5, 2.5.12, 3.1.8, 3.5.10.
 - Things that are whole in space and end up flat (`$lib/three/press`): `presser(camera)` gives `at(s, whole, out)`, the
   turn of a thing that is pressed flat by `s`; whole, it turns with the drag; flat, it faces the reader and only leans.
   Figures 2.6.2, 2.6.3, 2.6.9.

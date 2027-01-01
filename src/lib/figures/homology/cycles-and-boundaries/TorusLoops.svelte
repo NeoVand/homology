@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Figure 3.1.6 — loops on a torus. A small loop bounds a disk (teal) and can
+	// Figure 3.1.7 — loops on a torus. A small loop bounds a disk (teal) and can
 	// shrink away; the meridian, the longitude and every (p, q) loop with
 	// p and q coprime bound nothing: cutting along them leaves the torus in one
 	// piece, which opens as in the first film. If g = gcd(p, q) > 1 the loop runs
@@ -12,7 +12,8 @@
 	import Stepper from '$lib/components/ui/Stepper.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glassMesh, glowPoint, glowTube, growTube, faceMaterial, setGlowFade } from '$lib/three/materials';
+	import { Laid, on, type Way } from '$lib/three/lay';
+	import { glassMesh, glowPoint, faceMaterial, setGlowFade } from '$lib/three/materials';
 	import { clamp, ease, lin, seg } from '$lib/three/motion';
 	import { torus, surfaceGeometry, SurfaceCurve, surfaceNormal } from '$lib/three/surfaces';
 	import { patchGeometry, openPatch, fitOnNarrow } from './three-extras';
@@ -58,6 +59,8 @@
 	const R = 1.6;
 	const r = 0.62;
 	const LIFT = 0.016;
+	/** half the width of a loop */
+	const WIDTH = 0.019;
 
 	function setup(ctx: SceneContext) {
 		const { scene, THREE, invalidate, onFrame, reducedMotion } = ctx;
@@ -67,19 +70,14 @@
 		const glass = glassMesh(geo, { opacity: 0.8, grid: [48, 16] });
 		scene.add(glass);
 
-		// small loop: a family of shrinking loops (built once), plus the disk it bounds
+		// the small loop, which shrinks, and the disk it bounds
 		const du = 0.034;
 		const dv = 0.088;
-		const FRAMES = 28;
-		const small: THREE_NS.Group[] = [];
-		for (let k = 0; k < FRAMES; k++) {
-			const s = 1 - (k / (FRAMES - 1)) * 0.94;
-			const curve = new SurfaceCurve(f, (a) => [U0 + s * du * Math.cos(2 * Math.PI * a), V0 + s * dv * Math.sin(2 * Math.PI * a)], 0.016);
-			const tube = glowTube(curve, { color: 'teal', closed: true, radius: 0.026 - 0.008 * (k / FRAMES), segments: 96 });
-			tube.visible = false;
-			small.push(tube);
-			scene.add(tube);
-		}
+		const ring =
+			(s: number): Way =>
+			(a) => [U0 + s * du * Math.cos(2 * Math.PI * a), V0 + s * dv * Math.sin(2 * Math.PI * a)];
+		const small = new Laid({ color: 'teal', width: WIDTH, n: 120 });
+		scene.add(small.group);
 		const disk = new THREE.Mesh(patchGeometry(f, U0, V0, du, dv, 0.009), faceMaterial('teal', 0.5));
 		disk.renderOrder = 4;
 		scene.add(disk);
@@ -88,11 +86,7 @@
 		scene.add(pierced);
 		const lifted = new THREE.Group();
 		const liftedDisk = new THREE.Mesh(patchGeometry(f, U0, V0, du, dv, 0.009), faceMaterial('teal', 0.5));
-		const liftedRim = glowTube(
-			new SurfaceCurve(f, (a) => [U0 + du * Math.cos(2 * Math.PI * a), V0 + dv * Math.sin(2 * Math.PI * a)], 0.016),
-			{ color: 'teal', closed: true, radius: 0.026, segments: 96 }
-		);
-		lifted.add(liftedDisk, liftedRim);
+		lifted.add(liftedDisk, new Laid({ color: 'teal', width: WIDTH, n: 120 }).lay(on(f), ring(1), { hidden: 0 }).group);
 		const nrm = surfaceNormal(f, U0, V0, new THREE.Vector3()).multiplyScalar(f.normalSign ?? 1); // outwards
 		scene.add(lifted);
 
@@ -100,7 +94,8 @@
 
 		// essential loops, and the torus cut open along each, built on demand and cached
 		interface Line {
-			tube: THREE_NS.Group;
+			laid: Laid;
+			/** the same, for the light on the tip of the line while it is drawn */
 			curve: SurfaceCurve;
 			open?: OpenTorus;
 		}
@@ -110,17 +105,17 @@
 			if (!lines.has(k)) {
 				const curve = new SurfaceCurve(f, (a) => [U0 + pp * a, V0 + qq * a], LIFT);
 				curve.arcLengthDivisions = 200 * (pp + qq);
-				const tube = glowTube(curve, { color: 'rose', closed: true, radius: 0.026, segments: 160 * (pp + qq) });
-				tube.visible = false;
-				lines.set(k, { tube, curve });
-				scene.add(tube);
+				const laid = new Laid({ color: 'rose', width: WIDTH, n: 180 * (pp + qq) }).lay(on(f), (a) => [U0 + pp * a, V0 + qq * a]);
+				laid.show({ opacity: 0 });
+				lines.set(k, { laid, curve });
+				scene.add(laid.group);
 			}
 			return lines.get(k)!;
 		};
 		const openFor = (pp: number, qq: number): OpenTorus => {
 			const line = lineFor(pp, qq);
 			if (!line.open) {
-				line.open = new OpenTorus(new CutOpen(R, r, pp, qq, U0, V0), { color: 'rose', radius: 0.026, lift: LIFT, opacity: 0.8, grid: [48, 16] });
+				line.open = new OpenTorus(new CutOpen(R, r, pp, qq, U0, V0), { color: 'rose', width: WIDTH, opacity: 0.8, grid: [48, 16] });
 				line.open.group.visible = false;
 				scene.add(line.open.group);
 			}
@@ -207,8 +202,7 @@
 			const x = ease(opened);
 			const k = ease(here);
 			// the small loop, its disk, and the disk lifted off
-			small.forEach((l) => (l.visible = false));
-			if (isSmall) setGlowFade(small[Math.round(size(shrink) * (FRAMES - 1))], k); // (also the rim of the opening)
+			small.lay(on(f), ring(1 - 0.94 * size(shrink)), { opacity: isSmall ? k : 0, width: WIDTH * (1 - 0.3 * size(shrink)) }); // (also the rim of the opening)
 			setGlowFade(disk, isSmall && opened === 0 ? k : 0);
 			lifted.visible = isSmall && opened > 0;
 			lifted.position.copy(nrm).multiplyScalar(0.55 * x);
@@ -219,15 +213,10 @@
 				const on = key === w;
 				const open = on && opened > 0;
 				if (open) cutting = true;
-				line.tube.visible = false;
 				if (line.open) line.open.group.visible = open;
-				if (!on || open) continue;
-				setGlowFade(line.tube, k);
-				if (pen >= 0 || still) {
-					const at = g * wander(pen < 0 ? 1 : pen, now.p + now.q);
-					const [from, to] = drawn(at);
-					growTube(line.tube, to, from);
-				} else growTube(line.tube, 1);
+				let [from, to] = [0, 1];
+				if (pen >= 0 || still) [from, to] = drawn(g * wander(pen < 0 ? 1 : pen, now.p + now.q));
+				line.laid.show({ from, to, opacity: on && !open ? k : 0, hidden: 1.3 });
 			}
 			if (cutting) openFor(now.p / g, now.q / g).open(x);
 			glass.visible = !cutting && !lifted.visible;

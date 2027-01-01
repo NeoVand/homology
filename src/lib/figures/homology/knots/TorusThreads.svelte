@@ -10,7 +10,8 @@
 	import { Follow, lerp, seg } from '$lib/three/motion';
 	import { Rope } from '$lib/three/rope';
 	import { surfaceGeometry, torus } from '$lib/three/surfaces';
-	import { Thread, type Path } from '$lib/three/thread';
+	import { Laid, on } from '$lib/three/lay';
+	import type { Path } from '$lib/three/thread';
 	import { frame, turnable } from '$lib/three/touch';
 	import { renderMathInText } from '$lib/katex/render';
 	import { num, t } from '$lib/i18n';
@@ -32,21 +33,22 @@
 		const [R, r] = [1.75, 0.78];
 		const G = new THREE.Group();
 		scene.add(G);
-		const glass = glassMesh(surfaceGeometry(torus(R, r), 160, 72), { grid: [28, 12], gridStrength: 0.12 });
+		const skin = torus(R, r);
+		const glass = glassMesh(surfaceGeometry(skin, 160, 72), { grid: [28, 12], gridStrength: 0.12 });
 		G.add(glass);
 		const above = torus(R, r + 0.03);
 
 		interface Strand {
 			path: Path;
-			own: Thread;
-			ghost: Thread;
+			/** the thread, which lies in the torus */
+			own: Laid;
 			rope: Rope;
 		}
 		let strands: Strand[] = [];
 		let shown = { p: 0, q: 0, half: 0, time: 1 };
 		const clear = () => {
 			for (const x of strands)
-				for (const m of [x.own.mesh, x.ghost.mesh, x.rope.mesh]) {
+				for (const m of [x.own.group, x.rope.mesh]) {
 					G.remove(m);
 					disposeTree(m);
 				}
@@ -63,19 +65,17 @@
 					above(u, v + 0.1, out);
 					return out;
 				};
-				const make = (behind: boolean) => {
-					const x = new Thread(240 * turns, { width: 2.1, halo: 14, waves: turns, tone: TONES[k], phase: 0.13 * k, order: behind ? 4.8 : 5 });
-					x.mesh.material.depthTest = !behind;
-					x.lay(path);
-					G.add(x.mesh);
-					return x;
-				};
+				const own = new Laid({ color: TONES[k], width: 0.019, n: 220 * turns }).lay(on(skin), (x) => {
+					const [u, v] = onThread(T, k, x);
+					return [u, v + 0.1];
+				});
+				G.add(own.group);
 				const rope = new Rope(190 * turns, 20, 0.004, { tint: TONES[k], tintMix: 0.7, hue: 0.1 + 0.17 * k });
 				// (drawn before the torus, so that it is never cut by it while the glass fades)
 				rope.mesh.children.forEach((m, i) => (m.renderOrder = 1.2 + 0.01 * k + 0.001 * i));
 				rope.mesh.visible = false;
 				G.add(rope.mesh);
-				return { path, own: make(false), ghost: make(true), rope };
+				return { path, own, rope };
 			});
 			grown = reducedMotion ? 1 : 0;
 			thick = -1;
@@ -94,8 +94,7 @@
 			const now = k * seg(grown, 0.85, 1) * there.x;
 			strands.forEach((x, i) => {
 				const to = grown >= 1 ? 1 : seg(grown, i * each * 0.85, (i + 1) * each * 0.85);
-				x.own.at(to, 1.2 * there.x * (1 - 0.85 * now));
-				x.ghost.at(to, 0.2 * there.x * (1 - k));
+				x.own.show({ to, opacity: there.x * (1 - 0.85 * now), hidden: 1.3 * (1 - k) });
 				x.rope.mesh.visible = now > 0.002;
 				if (now > 0.002 && now !== thick) {
 					x.rope.r = lerp(0.004, shown.half, now);

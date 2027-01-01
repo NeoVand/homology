@@ -3,7 +3,8 @@
 // onto a doughnut, the hexagon of ℝP² onto Boy's surface, and so on.
 import * as THREE from 'three';
 import type { FlatLayout, Pt } from './flat';
-import { ghostCore, glowCore, glowHalo, glowPoint, faceMaterial, setGlowColor, color, shaderColor, glassMesh, type PaletteName } from '$lib/three/materials';
+import { laidLine, on, type LaidOptions, type LayOptions } from '$lib/three/lay';
+import { ghostCore, glowCore, glowHalo, glowPoint, faceMaterial, setGlowColor, color, shaderColor, type PaletteName } from '$lib/three/materials';
 import { torus, kleinBottle, boy, mobius, surfaceNormal, type SurfaceFn } from '$lib/three/surfaces';
 
 type Col = PaletteName | number | string;
@@ -12,6 +13,8 @@ type Col = PaletteName | number | string;
 export interface SurfaceMap {
 	fn: SurfaceFn;
 	uv(q: Pt): [number, number];
+	/** (u, v) follow (x, y) evenly, with no jump and no kink: then a line can lie in the surface itself, and need not be a tube on top of it */
+	even?: boolean;
 }
 
 /**
@@ -20,7 +23,7 @@ export interface SurfaceMap {
  * hole). Counterclockwise in the square is counterclockwise on the torus seen from outside.
  */
 export function torusMap(R = 1.6, r = 0.62, n = 3): SurfaceMap {
-	return { fn: torus(R, r), uv: ([x, y]) => [y / n, x / n] };
+	return { fn: torus(R, r), uv: ([x, y]) => [y / n, x / n], even: true };
 }
 
 /**
@@ -30,7 +33,7 @@ export function torusMap(R = 1.6, r = 0.62, n = 3): SurfaceMap {
  * the immersion's own identification (u = 1, v) ~ (u = 0, 1/2 − v).
  */
 export function kleinMap(scale = 0.21, n = 3): SurfaceMap {
-	return { fn: kleinBottle(scale), uv: ([x, y]) => [y / n, 0.25 + x / n] };
+	return { fn: kleinBottle(scale), uv: ([x, y]) => [y / n, 0.25 + x / n], even: true };
 }
 
 /** a regular hexagon of circumradius Rh centred at 0 → the unit disk → Boy's surface */
@@ -55,35 +58,11 @@ export function boyMap(Rh: number, scale = 1.15, rot = 0): SurfaceMap {
 
 /** a strip of width ±0.75 (layout units) along x ∈ [−3W, 2W] onto a Möbius band */
 export function mobiusMap(W = 1.15, R = 1.5, width = 1.0): SurfaceMap {
-	return { fn: mobius(R, width), uv: ([x, y]) => [(x + 3 * W) / (5 * W), 0.5 + y / 1.5] };
+	return { fn: mobius(R, width), uv: ([x, y]) => [(x + 3 * W) / (5 * W), 0.5 + y / 1.5], even: true };
 }
 
 const tmp = new THREE.Vector3();
 const nrm = new THREE.Vector3();
-
-/**
- * The iridescent glass surface, pushed slightly back in the depth buffer so
- * that curves and points lying on the surface are never tinted by the very
- * sheet they lie on (whichever side of it they happen to be lifted to; on a
- * non-orientable surface there is no consistent "outside").
- */
-export function glassUnderlay(geometry: THREE.BufferGeometry, o: Parameters<typeof glassMesh>[1] = {}) {
-	const BACK = 0.045; // (in the units of the scene)
-	const g = glassMesh(geometry, o);
-	const at = new THREE.Vector3();
-	g.traverse((x) => {
-		const m = (x as THREE.Mesh).material as THREE.Material | undefined;
-		if (!m) return;
-		m.polygonOffset = true;
-		m.polygonOffsetFactor = 2;
-		// the offset is counted in steps of depth, and how long such a step is depends on the camera
-		x.onBeforeRender = (_renderer, _scene, camera) => {
-			const { near } = camera as THREE.PerspectiveCamera;
-			m.polygonOffsetUnits = (BACK * near * 2 ** 24) / at.setFromMatrixPosition(x.matrixWorld).distanceToSquared(camera.position);
-		};
-	});
-	return g;
-}
 
 /** the point for the layout point q, moved by `lift` off the surface (to its outer side, where it has one) */
 export function mapPoint(m: SurfaceMap, q: Pt, lift = 0, target = new THREE.Vector3()) {
@@ -92,6 +71,12 @@ export function mapPoint(m: SurfaceMap, q: Pt, lift = 0, target = new THREE.Vect
 	if (lift) target.addScaledVector(surfaceNormal(m.fn, Math.min(0.9999, Math.max(1e-4, u)), Math.min(0.9999, Math.max(1e-4, v)), nrm), lift * (m.fn.normalSign ?? 1));
 	return target;
 }
+
+/** A way of the layout as a line that lies in the surface, for a map that is even. */
+export const lineOn = (m: SurfaceMap, way: (x: number) => Pt, o: LaidOptions & LayOptions = {}) => laidLine(on(m.fn), (x) => m.uv(way(x)), o);
+const straight =
+	(a: Pt, b: Pt) =>
+	(x: number): Pt => [a[0] + (b[0] - a[0]) * x, a[1] + (b[1] - a[1]) * x];
 
 /** a smooth curve through mapped samples of the straight segment a→b in layout coordinates */
 export function mappedSegment(m: SurfaceMap, a: Pt, b: Pt, samples = 14, lift = 0.012): THREE.Vector3[] {
@@ -196,6 +181,8 @@ export interface Flat3D {
 	triNormal(t: number): THREE.Vector3;
 	/** the sampled curve of edge e on the surface (first drawn copy) */
 	edgePoints(e: number): THREE.Vector3[];
+	/** a line along edge e, to lay over it */
+	edgeLine(e: number, o: LaidOptions & LayOptions): THREE.Group;
 }
 
 /**
@@ -212,6 +199,8 @@ export function buildFlat3D(
 	const lift = o.lift ?? 0.014;
 	const baseEdge = o.edgeColor ?? 0xcfc6ae;
 	const er = o.edgeRadius ?? 0.011;
+	/** how strong an edge is that nobody points at */
+	const rest = m.even ? 0.55 : 0.75;
 
 	// faces
 	const faces: THREE.Mesh[] = new Array(L.K.count(2));
@@ -233,11 +222,13 @@ export function buildFlat3D(
 	const edges: THREE.Group[] = new Array(L.K.count(1));
 	const edgeMid: THREE.Vector3[] = new Array(L.K.count(1));
 	const edgePts: THREE.Vector3[][] = new Array(L.K.count(1));
+	const edgeEnds: [Pt, Pt][] = new Array(L.K.count(1));
 	for (const d of L.edges) {
 		if (edges[d.e]) continue;
 		const pts = mappedSegment(m, L.verts[d.a].q, L.verts[d.b].q, 16, lift);
 		edgePts[d.e] = pts;
-		const g = tubeAlong(pts, { color: baseEdge, radius: er, halo: false, intensity: 0.75 });
+		edgeEnds[d.e] = [L.verts[d.a].q, L.verts[d.b].q];
+		const g = m.even ? lineOn(m, straight(L.verts[d.a].q, L.verts[d.b].q), { color: baseEdge, width: 0.9 * er, n: 32, intensity: rest, hidden: 0.7, order: 9.2 }) : tubeAlong(pts, { color: baseEdge, radius: er, halo: false, intensity: 0.75 });
 		edges[d.e] = g;
 		edgeMid[d.e] = pts[Math.floor(pts.length / 2)].clone();
 		group.add(g);
@@ -271,6 +262,15 @@ export function buildFlat3D(
 		const pts: THREE.Vector3[] = [];
 		const N = 16;
 		const start = Math.PI / 2;
+		if (m.even) {
+			// the whole arrow lies in the surface, its head too
+			const turn = (x: number, rho = r): Pt => [cx + rho * Math.cos(start + s * 1.45 * Math.PI * x), cy + rho * Math.sin(start + s * 1.45 * Math.PI * x)];
+			const g = lineOn(m, turn, { color: c, width: er * 0.9, n: 40, hidden: 0.7, order: 9.3 });
+			const head = new THREE.Mesh(mappedTriangle(m, turn(1.1), turn(0.94, 1.22 * r), turn(0.94, 0.78 * r), 3, lift * 0.6), faceMaterial(c, 0.95));
+			head.renderOrder = 9.3;
+			g.add(head);
+			return g;
+		}
 		for (let k = 0; k <= N; k++) {
 			const th = start + s * 1.45 * Math.PI * (k / N);
 			pts.push(mapPoint(m, [cx + r * Math.cos(th), cy + r * Math.sin(th)], lift * 1.6));
@@ -291,7 +291,7 @@ export function buildFlat3D(
 		setEdge(e, c, intensity) {
 			const g = edges[e];
 			if (!g) return;
-			setGlowColor(g, c ?? baseEdge, intensity ?? (c ? 1.4 : 0.75));
+			setGlowColor(g, c ?? baseEdge, intensity ?? (c ? 1.4 : rest));
 			g.scale.setScalar(1);
 			g.userData.on = !!c;
 		},
@@ -352,7 +352,8 @@ export function buildFlat3D(
 			const [u, v] = m.uv([(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3]);
 			return surfaceNormal(m.fn, u, v, new THREE.Vector3()).multiplyScalar(m.fn.normalSign ?? 1);
 		},
-		edgePoints: (e) => edgePts[e]
+		edgePoints: (e) => edgePts[e],
+		edgeLine: (e, o) => (m.even ? lineOn(m, straight(...edgeEnds[e]), { n: 48, order: 9.4, ...o }) : tubeAlong(edgePts[e], { color: o.color as Col, radius: 0.024, halo: false, intensity: 1, xray: 0.6 }))
 	};
 	return api;
 }
@@ -362,6 +363,17 @@ export function mappedLoop(m: SurfaceMap, pts: Pt[], o: { color?: Col; radius?: 
 	const all: THREE.Vector3[] = [];
 	const n = pts.length;
 	const segs = o.closed === false ? n - 1 : n;
+	if (m.even) {
+		// (over the edges of the triangles, which run along the same way)
+		const look = { color: o.color ?? 'gold', width: 0.85 * (o.radius ?? 0.026), hidden: 1.3, order: 9.4 };
+		const end = pts[segs % n];
+		const d = [end[0] - pts[0][0], end[1] - pts[0][1]];
+		const inLine = o.closed === false && pts.every((p) => Math.abs((p[0] - pts[0][0]) * d[1] - (p[1] - pts[0][1]) * d[0]) < 1e-9);
+		if (inLine) return lineOn(m, straight(pts[0], end), { ...look, n: 200 });
+		const g = new THREE.Group();
+		for (let k = 0; k < segs; k++) g.add(lineOn(m, straight(pts[k], pts[(k + 1) % n]), { ...look, n: 60 }));
+		return g;
+	}
 	for (let k = 0; k < segs; k++) {
 		const a = pts[k];
 		const b = pts[(k + 1) % n];

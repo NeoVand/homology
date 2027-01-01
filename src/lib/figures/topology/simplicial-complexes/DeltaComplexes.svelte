@@ -10,6 +10,7 @@
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { t } from '$lib/i18n';
 	import { tex } from '$lib/katex/render';
+	import { laidHead, laidLine, on, type Emb, type Way } from '$lib/three/lay';
 	import { arrowHead, faceMaterial, glassMesh, glowPoint, glowTube } from '$lib/three/materials';
 	import { shelf } from '$lib/three/shelf';
 	import { curveOf, flatCircle, sphere, surfaceGeometry, torus } from '$lib/three/surfaces';
@@ -56,8 +57,9 @@
 			slot.add(g);
 			return g;
 		});
-		const edge = (g: THREE_NS.Group, c: THREE_NS.Curve<THREE_NS.Vector3>, color: 'goldBright' | 'teal' | 'violet', at: number, closed = false) =>
-			g.add(glowTube(c, { color, radius: 0.026, segments: 160, closed, haloScale: 2.6, xray: 0.34 }), arrowHead(c, at, { color, size: 0.25, xray: 0.3 }));
+		/** an edge that lies in a surface, with its arrowhead */
+		const edge = (g: THREE_NS.Group, surface: Emb, way: Way, color: 'goldBright' | 'teal' | 'violet', at: number) =>
+			g.add(laidLine(surface, way, { color, width: 0.021, n: 180, hidden: 1.3, lift: 0.001 }), laidHead(surface, way, at, { color, size: 0.27, lift: 0.001 }));
 		const vertex = (g: THREE_NS.Group, p: THREE_NS.Vector3) => g.add(glowPoint(p, { color: 0xf6efdc, size: 0.062, halo: 4.5 }));
 		/** a coloured skin on a surface: a grid of points, two triangles to each little square */
 		function skin(g: THREE_NS.Group, f: (a: number, b: number) => THREE_NS.Vector3, colour: 'blue' | 'rose', n = 64) {
@@ -79,7 +81,7 @@
 		const [circle, ball, tyre] = things;
 		// from the vertex, at the front, all the way round
 		const a0 = curveOf((s, p) => ring.getPoint(0.25 - s, p));
-		edge(circle, a0, GOLD, 0.5, true);
+		circle.add(glowTube(a0, { color: GOLD, radius: 0.026, segments: 160, closed: true, haloScale: 2.6, xray: 0.34 }), arrowHead(a0, 0.5, { color: GOLD, size: 0.25, xray: 0.3 }));
 		vertex(circle, a0.getPoint(0));
 		label(0, [0, 0, 1.4], tex('v'));
 		label(0, [0, 0, -0.68], tex('a'), { className: 'gold' });
@@ -104,7 +106,7 @@
 			[218, 322, GOLD],
 			[322, 450, TEAL],
 			[218, 90, VIOLET]
-		] as const).forEach(([from, to, colour]) => edge(ball, curveOf((s, p) => p.copy(equator(from + (to - from) * s))), colour, 0.52));
+		] as const).forEach(([from, to, colour]) => edge(ball, on(sphere(R)), (s) => [-(from + (to - from) * s) / 360, 0.5], colour, 0.52));
 		corner.forEach((deg, i) => {
 			const p = equator(deg);
 			vertex(ball, p);
@@ -124,9 +126,10 @@
 		tyre.add(glassMesh(surfaceGeometry(torus(RR, r), 128, 56), GLASS));
 		skin(tyre, (s, k) => at(s * k, k, 0.004), 'blue', 96); // U, above the diagonal
 		skin(tyre, (s, k) => at(k, s * k, 0.004), 'rose', 96); // L, below it
-		edge(tyre, curveOf((s, p) => p.copy(at(s, 0))), GOLD, 0.16, true);
-		edge(tyre, curveOf((s, p) => p.copy(at(0, s))), TEAL, 0.2, true);
-		edge(tyre, curveOf((s, p) => p.copy(at(s, s))), VIOLET, 0.24, true);
+		const square: Emb = (x, y, out) => out.copy(at(x, y));
+		edge(tyre, square, (s) => [s, 0], GOLD, 0.16);
+		edge(tyre, square, (s) => [0, s], TEAL, 0.2);
+		edge(tyre, square, (s) => [s, s], VIOLET, 0.24);
 		vertex(tyre, at(0, 0));
 		for (const [name, x, y, className] of [
 			['a', 0.2, -0.045, 'gold'],

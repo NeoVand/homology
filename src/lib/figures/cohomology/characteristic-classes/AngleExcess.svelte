@@ -8,7 +8,8 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glassMesh, glowPoint, glowTube, color, washColor } from '$lib/three/materials';
+	import { laidLine, onBall } from '$lib/three/lay';
+	import { glassMesh, glowPoint, color, washColor } from '$lib/three/materials';
 	import { sphere as sphereFn, surfaceGeometry } from '$lib/three/surfaces';
 	import { t } from '$lib/i18n';
 	import type * as THREE_NS from 'three';
@@ -79,8 +80,8 @@
 				[B, C],
 				[C, A]
 			]) {
-				const arc = Array.from({ length: 49 }, (_, i) => v(slerp(P, Q, i / 48), 1.004));
-				dyn.add(glowTube(new THREE.CatmullRomCurve3(arc), { color: 'gold', radius: 0.018, segments: 64 }));
+				const arc = (x: number, out: THREE_NS.Vector3) => out.set(...slerp(P, Q, Math.min(1, Math.max(0, x))));
+				dyn.add(laidLine(...onBall(arc, R, false), { color: 'gold', width: 0.018, n: 80, hidden: 1.3, lift: 0.004 }));
 			}
 			// the filled triangle
 			const N = 28;
@@ -121,12 +122,9 @@
 				const theta = Math.acos(Math.max(-1, Math.min(1, tq.dot(ts))));
 				const axis = new THREE.Vector3().crossVectors(tq, ts).normalize();
 				const r = 0.2;
-				const arc: THREE_NS.Vector3[] = [];
-				for (let i = 0; i <= 24; i++) {
-					const d = tq.clone().applyAxisAngle(axis, (theta * i) / 24);
-					arc.push(p.clone().multiplyScalar(R * 1.006).add(d.multiplyScalar(r)));
-				}
-				dyn.add(glowTube(new THREE.CatmullRomCurve3(arc), { color: 'teal', radius: 0.012, segments: 32, halo: false, intensity: 1.2 }));
+				// (at the distance r from the corner, and in the ball like the sides)
+				const arc = (x: number, out: THREE_NS.Vector3) => out.copy(tq).applyAxisAngle(axis, theta * x).multiplyScalar(r).addScaledVector(p, R);
+				dyn.add(laidLine(...onBall(arc, R, false), { color: 'teal', width: 0.011, n: 32, lift: 0.004, order: 9 }));
 				const mid = tq.clone().add(ts).normalize();
 				// each angle is written outside its own corner: inside a small triangle there is no room, and
 				// a label would land next to another corner

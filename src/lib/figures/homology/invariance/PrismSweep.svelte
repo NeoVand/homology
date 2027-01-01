@@ -2,13 +2,13 @@
 	// A homotopy moves a loop across a torus; the loop sweeps out a band (the
 	// "prism"), whose boundary is exactly the final loop minus the initial loop.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { glassMesh, glowTube, glowPoint, iridescent, disposeTree } from '$lib/three/materials';
-	import { outwardNormal, torus, surfaceGeometry, SurfaceCurve } from '$lib/three/surfaces';
+	import { Laid, laidLine, on, type Way } from '$lib/three/lay';
+	import { glassMesh, glowPoint, iridescent } from '$lib/three/materials';
+	import { outwardNormal, torus, surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import type * as THREE_NS from 'three';
 	import { onMount } from 'svelte';
 	import { t as say } from '$lib/i18n';
 	import { fitCamera, isNarrow } from './three-fit';
@@ -79,11 +79,15 @@
 			band.visible = T > 0.002;
 		}
 
-		const loopAt = (s: number) => new SurfaceCurve(f, (th) => [uOf(th, s), th], 0.014);
-		const start = glowTube(loopAt(0), { color: 'gold', closed: true, radius: 0.026 });
-		const finish = glowTube(loopAt(1), { color: 'teal', closed: true, radius: 0.022, intensity: 0.85 });
-		scene.add(start, finish);
-		let moving: THREE_NS.Object3D | null = null;
+		const loopAt =
+			(s: number): Way =>
+			(th) => [uOf(th, s), th];
+		const moving = new Laid({ color: 'violet', width: 0.017, n: 180, order: 9 });
+		scene.add(
+			laidLine(on(f), loopAt(0), { color: 'gold', width: 0.02, n: 180, hidden: 1.3 }),
+			laidLine(on(f), loopAt(1), { color: 'teal', width: 0.017, n: 180, hidden: 1.3 }),
+			moving.group
+		);
 		const bead = glowPoint([0, 0, 0], { color: 'violet', size: 0.05 });
 		scene.add(bead);
 
@@ -96,12 +100,8 @@
 
 		function setT(v: number) {
 			fillBand(v);
-			if (moving) {
-				scene.remove(moving);
-				disposeTree(moving);
-			}
-			moving = glowTube(loopAt(v), { color: v > 0.995 ? 'teal' : 'violet', closed: true, radius: 0.022 });
-			scene.add(moving);
+			moving.setColor(v > 0.995 ? 'teal' : 'violet');
+			moving.lay(on(f), loopAt(v), { hidden: 1.3 });
 			// bead: where the point at θ = 0.25 of the loop is now
 			f(((uOf(0.25, v) % 1) + 1) % 1, 0.25, p);
 			bead.position.copy(p).multiplyScalar(1.02);

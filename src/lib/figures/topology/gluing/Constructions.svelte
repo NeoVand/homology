@@ -8,7 +8,8 @@
 	import { t } from '$lib/i18n';
 	import { tex } from '$lib/katex/render';
 	import { glassMesh, glowCore, glowPoint, glowTube, orientOutward } from '$lib/three/materials';
-	import { curveOf, flatCircle, sphere, surfaceGeometry, type SurfaceFn } from '$lib/three/surfaces';
+	import { laidLine, on } from '$lib/three/lay';
+	import { curveOf, sphere, surfaceGeometry, type SurfaceFn } from '$lib/three/surfaces';
 
 	type Kind = 'wedge' | 'cone' | 'susp';
 	type XId = 's0' | 'i' | 's1';
@@ -118,18 +119,18 @@
 				const y = (v: number) => (2 * v - 1) * H;
 				const ends = kind === 'susp' ? [0, 1] : [1];
 				if (X === 's1') {
-					reshape(
-						wall.s1,
-						(u, v, p) => {
-							const a = 2 * Math.PI * u;
-							return p.set(width(v) * Math.cos(a), y(v), width(v) * Math.sin(a));
-						},
-						96
-					);
-					if (kind === 'cone') tube(flatCircle(wBot, -H), { color: 'blue', closed: true });
+					const round: SurfaceFn = (u, v, p) => {
+						const a = 2 * Math.PI * u;
+						return p.set(width(v) * Math.cos(a), y(v), width(v) * Math.sin(a));
+					};
+					reshape(wall.s1, round, 96);
+					// an end of the wall is its edge: the line lies in the wall, and stops where the wall stops
+					const ring = (v: number, color: 'blue' | 'goldBright') =>
+						lines.add(laidLine(on(round), (s) => [s, v], { color, width: 0.03, n: 160, least: 0.9, border: (_, w) => (v ? 1 - w : w) }));
+					if (kind === 'cone') ring(0, 'blue');
 					// the middle circle, which the suspension keeps
-					else tube(flatCircle(HALF, 0), { color: 'blue', closed: true, radius: 0.013, halo: false });
-					for (const v of ends) if (width(v) > 0.03) tube(flatCircle(width(v), y(v)), { color: 'goldBright', closed: true });
+					else lines.add(laidLine(on(round), (s) => [s, 0.5], { color: 'blue', width: 0.011, n: 160 }));
+					for (const v of ends) if (width(v) > 0.03) ring(v, 'goldBright');
 				} else {
 					if (X === 'i') reshape(wall.i, (u, v, p) => p.set((2 * u - 1) * width(v), y(v), 0), 12);
 					const bend = kind === 'susp';

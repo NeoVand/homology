@@ -1,9 +1,9 @@
-// A torus cut open along a loop, for Figure 3.1.6. Along the meridian it unbends into a tube, as in the first
+// A torus cut open along a loop, for Figure 3.1.7. Along the meridian it unbends into a tube, as in the first
 // film. Along the longitude the same thing happens the other way: the tube unrolls into a wide ring. A loop that
 // winds both ways has no such simple opening in space; there the two edges of the cut only draw apart.
 import * as THREE from 'three';
-import { DynTube } from '$lib/three/dynTube';
-import { glassMesh, setGlowFade, type PaletteName } from '$lib/three/materials';
+import { Laid, type Emb } from '$lib/three/lay';
+import { glassMesh, type PaletteName } from '$lib/three/materials';
 import { clamp, key, lerp, seg, TAU } from '$lib/three/motion';
 import { unimodularPartner } from './graphs';
 
@@ -54,8 +54,12 @@ export class CutOpen {
 	}
 	/** Where the point (a, b) is when the torus is open by x (0 to 1), `lift` above the surface; `n` points outwards. */
 	place(a: number, b: number, x: number, out: THREE.Vector3, n: THREE.Vector3, lift = 0) {
-		const { R, r } = this;
 		if (this.shape === 'both') b = clamp(b, x * this.slit, 1 - x * this.slit);
+		return this.surface(a, b, x, out, n, lift);
+	}
+	/** The same surface, going on beyond the edges of the cut: the edges are lines in it. */
+	surface(a: number, b: number, x: number, out: THREE.Vector3, n: THREE.Vector3, lift = 0) {
+		const { R, r } = this;
 		const [u, v] = this.uv(a, b);
 		if (this.shape === 'meridian') {
 			// the core circle becomes an arc of the same length, seen from its own middle
@@ -92,14 +96,14 @@ export class OpenTorus {
 	group = new THREE.Group();
 	glass: THREE.Group;
 	private geometry = new THREE.BufferGeometry();
-	private lips: DynTube[];
+	private lips: Laid[];
 	private along: number;
 	private across: number;
 	private x = -1;
 
 	constructor(
 		readonly cut: CutOpen,
-		o: { color: PaletteName; radius: number; lift: number; opacity: number; grid: [number, number] }
+		o: { color: PaletteName; width: number; opacity: number; grid: [number, number] }
 	) {
 		const turns = Math.abs(cut.p) + Math.abs(cut.q);
 		const [r2, s2] = unimodularPartner(cut.p, cut.q);
@@ -119,12 +123,10 @@ export class OpenTorus {
 		this.geometry.setIndex(index);
 		this.bend(0);
 		this.glass = glassMesh(this.geometry, { opacity: o.opacity, grid: o.grid });
-		this.lift = o.lift;
-		this.lips = [0, 1].map(() => new DynTube(cut.shape === 'both' ? 140 * turns : 200, { color: o.color, radius: o.radius, closed: true }));
+		this.lips = [0, 1].map(() => new Laid({ n: cut.shape === 'both' ? 140 * turns : 200, color: o.color, width: 1.6 * o.width, least: 0.9 }));
 		this.group.add(this.glass, ...this.lips.map((l) => l.group));
 		this.open(0);
 	}
-	private lift: number;
 	private point = new THREE.Vector3();
 	private normal = new THREE.Vector3();
 
@@ -150,16 +152,13 @@ export class OpenTorus {
 		this.bend(x);
 		this.x = x;
 		this.group.scale.setScalar(this.cut.size(x));
+		const on: Emb = (a, b, out) => this.cut.surface(a, b, x, out, this.normal);
+		const edge = this.cut.shape === 'both' ? x * this.cut.slit : 0;
+		// each edge keeps the half of its line that is on the glass: together, while the cut is closed, they are the loop
 		this.lips.forEach((lip, side) => {
-			for (let i = 0; i < lip.samples; i++) {
-				this.cut.place(i / lip.samples, side, x, this.point, this.normal, this.lift);
-				this.point.toArray(lip.points, 3 * i);
-				this.normal.toArray(lip.refs, 3 * i);
-			}
-			lip.update(true);
+			const at = side ? 1 - edge : edge;
+			lip.lay(on, (a) => [a, at], { hidden: 1.3, border: (_, b) => (side ? at - b : b - at) });
 		});
-		// one line becomes two: the second is not there before they part
-		setGlowFade(this.lips[1].group, seg(x, 0, 0.02));
 	}
 }
 

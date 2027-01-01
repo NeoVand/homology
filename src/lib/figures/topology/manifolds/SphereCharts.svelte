@@ -4,7 +4,8 @@
 	// on its flat map. Where two charts overlap, the transition map converts one
 	// set of coordinates into the other.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { glowPoint, glowTube, color, glowBlending, dayDefine } from '$lib/three/materials';
+	import { greatCircle, laidLine } from '$lib/three/lay';
+	import { glowPoint, color, glowBlending, dayDefine } from '$lib/three/materials';
 	import { sphere, surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import { isFa, num, t } from '$lib/i18n';
@@ -88,12 +89,7 @@ gl_FragColor = vec4(uColor * a, a);
 			mesh.renderOrder = 3;
 			g.add(mesh);
 			// the chart's edge: a great circle (not part of the chart)
-			const ringPts = Array.from({ length: 96 }, (_, i) => {
-				const a = (i / 96) * Math.PI * 2;
-				return new THREE.Vector3(SR * 1.01 * Math.cos(a), 0, SR * 1.01 * Math.sin(a));
-			});
-			const ring = glowTube(new THREE.CatmullRomCurve3(ringPts, true), { color: c.color, radius: 0.016, closed: true, segments: 192 });
-			g.add(ring);
+			g.add(laidLine(...greatCircle(up, SR), { color: c.color, width: 0.012, n: 200, hidden: 1.3 }));
 			g.quaternion.setFromUnitVectors(up, axisVec(c));
 			scene.add(g);
 			return { c, g };

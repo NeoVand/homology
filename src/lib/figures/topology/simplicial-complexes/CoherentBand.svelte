@@ -10,7 +10,8 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Mark from '$lib/components/ui/Mark.svelte';
-	import { faceMaterial, glassMesh, glowTube, disposeTree, color } from '$lib/three/materials';
+	import { depthOf, laidLine, on, type LaidOptions, type LayOptions } from '$lib/three/lay';
+	import { faceMaterial, glassMesh, disposeTree, color } from '$lib/three/materials';
 	import { cylinder, mobius, surfaceGeometry, type SurfaceFn } from '$lib/three/surfaces';
 	import { num, t } from '$lib/i18n';
 	import { bandClashes, bandTriangles, type V2 } from './data';
@@ -65,24 +66,9 @@
 		let marks: THREE.Group | null = null;
 		let faces: THREE.Mesh[] = [];
 
-		/** a straight line of the flat strip, laid on the band */
-		class Laid extends THREE.Curve<THREE.Vector3> {
-			fn: SurfaceFn;
-			a: V2;
-			b: V2;
-			constructor(fn: SurfaceFn, a: V2, b: V2) {
-				super();
-				[this.fn, this.a, this.b] = [fn, a, b];
-			}
-			override getPoint(x: number, target = new THREE.Vector3()) {
-				this.fn((this.a[0] + (this.b[0] - this.a[0]) * x) / 3, this.a[1] + (this.b[1] - this.a[1]) * x, target);
-				return target;
-			}
-		}
-		const tube = (g: THREE.Group, a: V2, b: V2, c: Parameters<typeof glowTube>[1], segments = 24) => {
-			const m = glowTube(new Laid(fns[built!], a, b), { radialSegments: 8, haloScale: 2.6, segments, ...c });
-			g.add(m);
-		};
+		/** a straight line of the flat strip, laid into the band; it stops where the band stops */
+		const line = (g: THREE.Group, a: V2, b: V2, c: LaidOptions & LayOptions, n = 24) =>
+			g.add(laidLine(on(fns[built!]), (x) => [(a[0] + (b[0] - a[0]) * x) / 3, a[1] + (b[1] - a[1]) * x], { n, border: (_, v) => Math.min(v, 1 - v), ...c }));
 
 		function build(s: Shape) {
 			if (glass) {
@@ -91,7 +77,8 @@
 			}
 			built = s;
 			glass = new THREE.Group();
-			glass.add(glassMesh(surfaceGeometry(fns[s], 160, 16), { opacity: 0.4, grid: [0, 0], film: 0.9, rim: 0.4, hue: 0.55, layers: 'all' }));
+			const wall = surfaceGeometry(fns[s], 160, 16);
+			glass.add(depthOf(wall, 9.1, true), glassMesh(wall, { opacity: 0.4, grid: [0, 0], film: 0.9, rim: 0.4, hue: 0.55, layers: 'all' }));
 			faces = band.map(({ corners }, i) => {
 				const [a, b, c] = corners.map(([x, y]) => [x / 3, y] as V2);
 				const m = new THREE.Mesh(surfaceTriangle((u, v, o) => fns[s](u, v, o), a, b, c, 18, 0), faceMaterial('blue', 0.1));
@@ -103,7 +90,7 @@
 			// the edges of the triangles, thin
 			for (let j = 0; j < 3; j++) {
 				for (const [a, b] of [[[j, 0], [j, 1]], [[j, 0], [j + 1, 1]], [[j, 0], [j + 1, 0]], [[j, 1], [j + 1, 1]]] as [V2, V2][])
-					tube(glass, a, b, { color: 0x9c9684, radius: 0.011, halo: false }, 32);
+					line(glass, a, b, { color: 0x9c9684, width: a[1] === b[1] ? 0.02 : 0.01, hidden: 1.2, order: 9.2, least: 0.6 }, 48);
 			}
 			scene.add(glass);
 		}
@@ -124,8 +111,8 @@
 						const e = edgeOf(i, k);
 						const color = e === null ? (f[i] ? 'violet' : 'gold') : bad[e] ? 'rose' : 'green';
 						const intensity = e === null ? 0.55 : 1.1;
-						const radius = e === null ? 0.014 : 0.022;
-						tube(marks, a, b, { color, intensity, radius });
+						const width = e === null ? 0.011 : 0.018;
+						line(marks, a, b, { color, intensity, width, order: 9.3 });
 						// the arrowhead: two short strokes back from just past the middle
 						const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
 						const d: V2 = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
@@ -133,7 +120,7 @@
 						for (const q of [1, -1]) {
 							// a unit across the band is 1.25 long and a unit along it a third of the circle
 							const n: V2 = [-d[1] * q, d[0] * q];
-							tube(marks, [tip[0] - 0.09 * d[0] + 0.06 * n[0], tip[1] - 0.12 * d[1] + 0.09 * n[1]], tip, { color, intensity, radius }, 6);
+							line(marks, [tip[0] - 0.09 * d[0] + 0.06 * n[0], tip[1] - 0.12 * d[1] + 0.09 * n[1]], tip, { color, intensity, width, order: 9.3 }, 6);
 						}
 					}
 				scene.add(marks);

@@ -7,7 +7,8 @@
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import { glassMesh, glowPoint, glowTube, setGlowColor, dotTexture, shaderColor, color, glowBlending } from '$lib/three/materials';
-	import { sphere, torus, surfaceGeometry, SurfaceCurve, loopPath } from '$lib/three/surfaces';
+	import { laidLine, on } from '$lib/three/lay';
+	import { sphere, torus, surfaceGeometry, loopPath } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import { isNarrow } from '$lib/figures/homology/invariance/three-fit';
 	import { onMount } from 'svelte';
@@ -71,8 +72,8 @@
 		const torGroup = new THREE.Group();
 		torGroup.rotation.x = 1.05;
 		torGroup.add(tor);
-		const longi = glowTube(new SurfaceCurve(tf, loopPath(1, 0, 0, 0.25), 0.02), { color: 'gold', radius: 0.03, closed: true, segments: 220 });
-		const meri = glowTube(new SurfaceCurve(tf, loopPath(0, 1, 0.12, 0), 0.02), { color: 'gold', radius: 0.03, closed: true, segments: 120 });
+		const longi = laidLine(on(tf), loopPath(1, 0, 0, 0.25), { color: 'gold', width: 0.022, n: 220 });
+		const meri = laidLine(on(tf), loopPath(0, 1, 0.12, 0), { color: 'gold', width: 0.022, n: 120, hidden: 1.4 });
 		torGroup.add(longi, meri);
 		const cavity = new THREE.Mesh(
 			surfaceGeometry(torus(1.05, 0.26), 100, 40),

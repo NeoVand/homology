@@ -7,8 +7,9 @@
 	import Scene3D, { type SceneContext, type LabelHandle } from '$lib/components/three/Scene3D.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glassMesh, glowPoint, glowTube, disposeTree } from '$lib/three/materials';
-	import { surfaceGeometry, SurfaceCurve } from '$lib/three/surfaces';
+	import { laidLine, on } from '$lib/three/lay';
+	import { glassMesh, glowPoint, disposeTree } from '$lib/three/materials';
+	import { surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import { isolateMath, num, t as say } from '$lib/i18n';
 	import { bandMesh, crossingPatch, fovFitter, liftPoint, nearestParam, orientedTorus, type UV } from '../cup-product/bands3d';
@@ -81,7 +82,7 @@
 			movers = [];
 			const s = sim;
 			if (view === 'loop') {
-				dyn.add(glowTube(new SurfaceCurve(f, s.C, 0.014), { color: 'gold', closed: true, radius: 0.03, segments: 400 }));
+				dyn.add(laidLine(on(f), s.C, { color: 'gold', width: 0.026, n: 400, hidden: 1.3 }));
 				// beads gliding along C show its direction
 				for (let k = 0; k < 4; k++) {
 					const bead = glowPoint([0, 0, 0], { color: 'gold', size: 0.03, halo: 7 });
@@ -91,9 +92,9 @@
 			} else {
 				// the fence runs along the same curve, which stays visible in the middle of the band
 				dyn.add(bandMesh(f, s.C, 0.13, 'gold', { anim, segments: 420 }));
-				dyn.add(glowTube(new SurfaceCurve(f, s.C, 0.016), { color: 'gold', closed: true, radius: 0.011, segments: 400, halo: false }));
+				dyn.add(laidLine(on(f), s.C, { color: 'gold', width: 0.01, n: 400, lift: 0.004 }));
 			}
-			dyn.add(glowTube(new SurfaceCurve(f, s.G, 0.02), { color: 'violet', closed: true, radius: 0.022, segments: 400 }));
+			dyn.add(laidLine(on(f), s.G, { color: 'violet', width: 0.022, n: 400, hidden: 1.3, lift: 0.004, order: 9 }));
 			for (let k = 0; k < 3; k++) {
 				const bead = glowPoint([0, 0, 0], { color: 'violet', size: 0.025, halo: 6 });
 				dyn.add(bead);

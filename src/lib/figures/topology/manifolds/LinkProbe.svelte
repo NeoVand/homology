@@ -7,6 +7,7 @@
 	// it and zoom in.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
+	import { depthOf, laidLine, onSurface } from '$lib/three/lay';
 	import { glowPoint, glowTube, glowBlending, dayDefine } from '$lib/three/materials';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
@@ -272,7 +273,7 @@ gl_FragColor = vec4(vec3(0.62, 0.55, 1.0) * a, a);
 			const geo = sheets.length > 1 ? joined(THREE, sheets) : sheets[0].geometry;
 			const mesh = layeredSheetMesh(geo, { opacity: 0.6, grid: k === 'planes' ? [16, 14] : [24, k === 'double' ? 14 : 8], gridStrength: 0.36 });
 			arrange[k] = () => mesh.arrange(camera);
-			groups[k].add(mesh.group);
+			groups[k].add(mesh.group, depthOf(geo, 9.1, true));
 			pickables[k].push(mesh.group);
 			const hl = new THREE.Mesh(geo, hlMat());
 			hl.renderOrder = 3;
@@ -338,6 +339,28 @@ gl_FragColor = vec4(vec3(0.8, 0.88, 1.0) * a, a);
 			}
 		};
 
+		/** a place near a patch is taken onto it, and the direction that stands on the patch there */
+		type Onto = (p: InstanceType<typeof THREE.Vector3>, n: InstanceType<typeof THREE.Vector3>) => void;
+		const coneFrom =
+			(tip: number, slope: number): Onto =>
+			(p, n) => {
+				const d = Math.hypot(p.x, p.z) || 1e-9;
+				const [x, z] = [p.x / d, p.z / d];
+				const s = Math.max(1e-4, (d + slope * (p.y - tip)) / (1 + slope * slope));
+				p.set(s * x, tip + slope * s, s * z);
+				n.set(-slope * x, 1, -slope * z).normalize();
+			};
+		const flat = (standing: InstanceType<typeof THREE.Vector3>): Onto => {
+			standing.normalize();
+			return (p, n) => void p.addScaledVector(n.copy(standing), -p.dot(standing));
+		};
+		const onto: Record<Exclude<Key, 'eight'>, Onto[]> = {
+			cone: [coneFrom(-0.85, 1.15)],
+			double: [coneFrom(0, 1), coneFrom(0, -1)],
+			planes: [A, -A].map((a) => flat(new THREE.Vector3(...LD).cross(new THREE.Vector3(Math.cos(a) * MD[0], Math.sin(a), Math.cos(a) * MD[2])))),
+			disk: [flat(new THREE.Vector3(0, 1, 0))]
+		};
+
 		api = {
 			set(k, c, r) {
 				for (const kk of Object.keys(groups) as Key[]) groups[kk].visible = kk === k;
@@ -356,14 +379,16 @@ gl_FragColor = vec4(vec3(0.8, 0.88, 1.0) * a, a);
 					beads = pts.length;
 					for (const q of pts) linkGroup.add(glowPoint(q, { color: 'teal', size: 0.06 }));
 				} else {
-					for (const pt of patches[k]) links.push(...linkOfPatch(pt, c, r, 140, 140));
-					for (const l of links) {
-						const curve = new THREE.CatmullRomCurve3(
-							l.points.map((q) => new THREE.Vector3(...q)),
-							l.closed
-						);
-						linkGroup.add(glowTube(curve, { color: 'teal', closed: l.closed, radius: 0.024, segments: Math.max(32, l.points.length * 2) }));
-					}
+					patches[k].forEach((pt, i) => {
+						for (const l of linkOfPatch(pt, c, r, 140, 140)) {
+							links.push(l);
+							const curve = new THREE.CatmullRomCurve3(
+								l.points.map((q) => new THREE.Vector3(...q)),
+								l.closed
+							);
+							linkGroup.add(laidLine(...onSurface(curve, onto[k][i], l.closed), { color: 'teal', width: 0.02, n: Math.max(32, Math.min(500, l.points.length)), order: 9.2, hidden: 1.4, lift: 0.004 }));
+						}
+					});
 				}
 				verdict = judge(k, c, r, links, beads);
 				ctx.invalidate();

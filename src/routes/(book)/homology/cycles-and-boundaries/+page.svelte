@@ -24,6 +24,7 @@
 	import CycleExplorer from '$lib/figures/homology/cycles-and-boundaries/CycleExplorer.svelte';
 	import SpanningTree from '$lib/figures/homology/cycles-and-boundaries/SpanningTree.svelte';
 	import FillIn from '$lib/figures/homology/cycles-and-boundaries/FillIn.svelte';
+	import CutLoops from '$lib/figures/homology/cycles-and-boundaries/CutLoops.svelte';
 	import TorusLoops from '$lib/figures/homology/cycles-and-boundaries/TorusLoops.svelte';
 	import HomologousBand from '$lib/figures/homology/cycles-and-boundaries/HomologousBand.svelte';
 	import SphereVoid from '$lib/figures/homology/cycles-and-boundaries/SphereVoid.svelte';
@@ -100,7 +101,7 @@
 
 <p>
 	By the end of this chapter you will be able to say how many each has (three for the shirt, two for the trousers) and, more interestingly, why the
-	shirt’s <em>four</em> openings make only three holes. Figures 3.1.8 and 3.1.9 let you check it by hand.
+	shirt’s <em>four</em> openings make only three holes. Figures 3.1.9 and 3.1.10 let you check it by hand.
 </p>
 
 <KeyIdea>
@@ -616,7 +617,18 @@
 	it stays in one piece.
 </p>
 
-<Figure num="3.1.6" title="Loops on a torus" hint="Drag to rotate · choose a loop · draw it, cut along it">
+<p>Try it out. Take the sphere first, where a piece always comes off, and then the torus. Count the pieces.</p>
+
+<Figure num="3.1.6" title="Cut along the loop" hint="Choose a surface and a loop · cut · drag to rotate">
+	<CutLoops />
+	{#snippet caption()}
+		On the sphere a piece always comes off, so every loop is the rim of something. On the torus the loop around the tube and the loop around the hole cut nothing off, not even both together. What is left is a flat sheet, and from that any further loop does cut a piece off.
+	{/snippet}
+</Figure>
+
+<p>And these are loops that go around in both ways at once.</p>
+
+<Figure num="3.1.7" title="Loops on a torus" hint="Drag to rotate · choose a loop · draw it, cut along it">
 	<TorusLoops />
 	{#snippet caption()}
 		A small loop is the rim of a teal disk; it can shrink away. The meridian and the longitude bound nothing, and neither does any \((p, q)\) loop (going
@@ -628,13 +640,13 @@
 
 <p>
 	What about the meridian and the longitude <em>together</em>? Are they homologous, two views of one hole like the two ends of the straw? The scissors answer
-	this too. Cut along both at once, and the torus opens into a single square, the very square it was glued from in <Ref to="topology/gluing" />. It is still
+	this too. Cut along both at once (“Both” in Figure 3.1.6), and the torus opens into a single square, the very square it was glued from in <Ref to="topology/gluing" />. It is still
 	one piece, so no region has been cut off, and the sum of the two loops is not a boundary. Neither is the diagonal \((1, 1)\) loop, which goes around the
 	tube and around the hole at once and is homologous to that sum. So the meridian and the longitude are two independent holes.
 </p>
 
 <p>
-	Could there be a third? The last chapter lets us settle that by counting. Cut the torus into triangles, with \(V\) vertices, \(E\) edges and \(F\)
+	Could there be a third? The scissors say no: on the flat sheet that is left, every further loop cuts something off. And the last chapter lets us settle that by counting. Cut the torus into triangles, with \(V\) vertices, \(E\) edges and \(F\)
 	triangles. By Kirchhoff there are \(E - V + 1\) independent cycles. The boundaries are built from the \(F\) rims of the triangles, and on a closed surface
 	these rims are not quite independent: all of them together add up to nothing, because every edge is a side of two triangles. No smaller collection does that, because
 	wherever a set of triangles stops, it has a rim. So the last rim is the sum of all the others and can be left out, while the \(F - 1\) that remain are independent. That makes \(F - 1\) independent boundaries, and
@@ -662,7 +674,7 @@
 </Warning>
 
 <p>
-	The torus loops in Figure 3.1.6 are drawn as smooth curves on a smooth surface, while our definitions are about edges and triangles. The two pictures agree:
+	The torus loops in Figure 3.1.7 are drawn as smooth curves on a smooth surface, while our definitions are about edges and triangles. The two pictures agree:
 	draw a fine triangulation on the torus, and any smooth loop can be nudged onto a nearby path of edges without changing which loops it is homologous to. And
 	the answer does not depend on which triangulation you draw. That is one of the main theorems of <Ref to="homology/invariance" />.
 </p>
@@ -715,7 +727,7 @@
 	same question, asked of points instead of loops.
 </p>
 
-<Figure num="3.1.7" title="Holes in dimensions 0, 1 and 2" hint="Drag to turn">
+<Figure num="3.1.8" title="Holes in dimensions 0, 1 and 2" hint="Drag to turn">
 	<HolesByDimension />
 	{#snippet caption()}
 		Dimension 0: \(p\) and \(q\) lie in different pieces, so no path has them as its ends; \(b_0\) counts the pieces. Dimension 1: a loop around an empty
@@ -753,11 +765,11 @@
 <h2 id="back-to-the-straw">Back to the straw</h2>
 
 <p>
-	Now we can finish the argument we began with. Figure 3.1.8 shows some everyday objects with their rims and loops. Select rims and ask the figure whether
+	Now we can finish the argument we began with. Figure 3.1.9 shows some everyday objects with their rims and loops. Select rims and ask the figure whether
 	they bound.
 </p>
 
-<Figure num="3.1.8" title="How many holes?" hint="Choose an object · tap rims and loops · drag to turn">
+<Figure num="3.1.9" title="How many holes?" hint="Choose an object · tap rims and loops · drag to turn">
 	<HoleGallery />
 	{#snippet caption()}
 		Each opening of a straw, trousers or T-shirt has a rim, and every rim is a cycle that bounds nothing on its own. But all the rims of an object together
@@ -788,7 +800,7 @@
 	like, and pull it wide until the trousers lie flat on the table. Nothing has been cut and nothing glued. But where is the third opening now?
 </p>
 
-<Figure num="3.1.9" title="Lay it flat" hint="Choose an object · play or drag the slider · drag to rotate">
+<Figure num="3.1.10" title="Lay it flat" hint="Choose an object · play or drag the slider · drag to rotate">
 	<LayFlat />
 	{#snippet caption()}
 		One rim is pulled wide until the cloth is a flat disk. That rim has become the outer edge of the disk; the other openings are left as the holes in it. So

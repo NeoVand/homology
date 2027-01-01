@@ -8,7 +8,8 @@
 	// nothing jumps when the scene wakes up again.
 	import { t } from '$lib/i18n';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { glassMesh, glowCore, glowHalo, ghostCore, dotTexture, color, glowBlending, glowOpacity } from '$lib/three/materials';
+	import { Laid } from '$lib/three/lay';
+	import { glassMesh, dotTexture, color, glowBlending, glowOpacity } from '$lib/three/materials';
 	import { torus, surfaceGeometry } from '$lib/three/surfaces';
 	import { ElasticTorus } from '$lib/three/elasticTorus';
 	import { tex } from '$lib/katex/render';
@@ -124,137 +125,20 @@
 			}
 		}
 
-		// ── glowing loops whose shape is recomputed every frame ────────────────
-		const inflateVertex = /* glsl */ `
-			uniform float uInflate;
-			varying vec3 vNormal;
-			varying vec3 vWorldPos;
-			void main() {
-				vec4 wp = modelMatrix * vec4(position + normal * uInflate, 1.0);
-				vWorldPos = wp.xyz;
-				vNormal = normalize(mat3(modelMatrix) * normal);
-				gl_Position = projectionMatrix * viewMatrix * wp;
-			}
-		`;
-		type Tube = {
-			segs: number;
-			geo: THREE_NS.BufferGeometry;
-			pts: Float32Array;
-			nrm: Float32Array;
-			core: THREE_NS.ShaderMaterial;
-			halo: THREE_NS.ShaderMaterial;
-			ghost: THREE_NS.ShaderMaterial;
-			group: THREE_NS.Group;
-			radius: number;
-		};
-		function makeTube(segs: number, radius: number, col: string, haloScale = 2.7, rs = 9): Tube {
-			const geo = new THREE.BufferGeometry();
-			geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(segs * rs * 3), 3));
-			geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(segs * rs * 3), 3));
-			const idx: number[] = [];
-			for (let j = 0; j < segs; j++) {
-				const j1 = (j + 1) % segs;
-				for (let i = 0; i < rs; i++) {
-					const i1 = (i + 1) % rs;
-					const a = j * rs + i;
-					const b = j1 * rs + i;
-					const c = j1 * rs + i1;
-					const d = j * rs + i1;
-					// wound so that the faces look outwards (a → d runs round the ring, a → b along the tube)
-					idx.push(a, d, b, b, d, c);
-				}
-			}
-			geo.setIndex(idx);
-			geo.userData.rs = rs;
-			const core = glowCore(col, 1.05, 1);
-			core.transparent = true;
-			const halo = glowHalo(col, 1);
-			halo.vertexShader = inflateVertex;
-			halo.uniforms.uInflate = { value: radius * (haloScale - 1) };
-			const ghost = ghostCore(col, 0.26);
-			const group = new THREE.Group();
-			for (const [m, order] of [
-				[core, 5],
-				[halo, 6],
-				[ghost, 9]
-			] as const) {
-				const mesh = new THREE.Mesh(geo, m);
-				mesh.renderOrder = order;
-				mesh.frustumCulled = false;
-				group.add(mesh);
-			}
-			root.add(group);
-			return { segs, geo, pts: new Float32Array(segs * 3), nrm: new Float32Array(segs * 3), core, halo, ghost, group, radius };
-		}
-		const P = new V3();
-		const N = new V3();
-		const T = new V3();
-		const B = new V3();
-		const D = new V3();
-		/** lay the tube along s ↦ (u, v), lifted just off the surface, and higher where `over` says so */
-		function layTube(t: Tube, path: (s: number) => [number, number], over?: (u: number, v: number) => number) {
-			const { segs, pts, nrm, radius } = t;
-			const rs = t.geo.userData.rs as number;
-			for (let j = 0; j < segs; j++) {
-				const [u, v] = path(j / segs);
-				surface(u, v, P, N);
-				P.addScaledVector(N, radius + 0.006 + (over ? over(u, v) : 0));
-				pts[j * 3] = P.x;
-				pts[j * 3 + 1] = P.y;
-				pts[j * 3 + 2] = P.z;
-				nrm[j * 3] = N.x;
-				nrm[j * 3 + 1] = N.y;
-				nrm[j * 3 + 2] = N.z;
-			}
-			const pos = t.geo.attributes.position.array as Float32Array;
-			const nor = t.geo.attributes.normal.array as Float32Array;
-			for (let j = 0; j < segs; j++) {
-				const a = ((j - 1 + segs) % segs) * 3;
-				const b = ((j + 1) % segs) * 3;
-				T.set(pts[b] - pts[a], pts[b + 1] - pts[a + 1], pts[b + 2] - pts[a + 2]).normalize();
-				N.set(nrm[j * 3], nrm[j * 3 + 1], nrm[j * 3 + 2]);
-				B.crossVectors(T, N).normalize();
-				N.crossVectors(B, T).normalize();
-				for (let i = 0; i < rs; i++) {
-					const ang = (TAU * i) / rs;
-					D.copy(N).multiplyScalar(Math.cos(ang)).addScaledVector(B, Math.sin(ang));
-					const k = (j * rs + i) * 3;
-					pos[k] = pts[j * 3] + D.x * radius;
-					pos[k + 1] = pts[j * 3 + 1] + D.y * radius;
-					pos[k + 2] = pts[j * 3 + 2] + D.z * radius;
-					nor[k] = D.x;
-					nor[k + 1] = D.y;
-					nor[k + 2] = D.z;
-				}
-			}
-			t.geo.attributes.position.needsUpdate = true;
-			t.geo.attributes.normal.needsUpdate = true;
-		}
-		/** point at fraction s of a laid tube (interpolated) */
-		function along(t: Tube, s: number, out: THREE_NS.Vector3) {
-			const x = (((s % 1) + 1) % 1) * t.segs;
-			const j = Math.floor(x) % t.segs;
-			const j1 = (j + 1) % t.segs;
-			const f = x - Math.floor(x);
-			out.set(
-				t.pts[j * 3] + (t.pts[j1 * 3] - t.pts[j * 3]) * f,
-				t.pts[j * 3 + 1] + (t.pts[j1 * 3 + 1] - t.pts[j * 3 + 1]) * f,
-				t.pts[j * 3 + 2] + (t.pts[j1 * 3 + 2] - t.pts[j * 3 + 2]) * f
+		// ── loops that lie in the rubber, and are laid again in every frame ────
+		const draw = (line: Laid, path: (s: number) => [number, number], to = 1, opacity = 1) =>
+			line.run(
+				(s, p, n) => {
+					const [u, v] = path(s);
+					surface(u, v, p, n);
+				},
+				{ to, opacity, hidden: 1.3 }
 			);
-			return out;
-		}
-		const setTubeAlpha = (t: Tube, a: number) => {
-			t.core.uniforms.uOpacity.value = a;
-			t.core.uniforms.uIntensity.value = 1.05 * a;
-			t.halo.uniforms.uIntensity.value = a;
-			t.ghost.uniforms.uOpacity.value = 0.26 * a;
-			t.group.visible = a > 0.002;
-		};
-
-		const loopA = makeTube(360, 0.034, 'gold');
-		const loopB = makeTube(180, 0.034, 'gold');
-		const knot = makeTube(960, 0.027, 'rose', 2.9, 8);
-		setTubeAlpha(knot, 0);
+		// where they cross, b is drawn over a, and the winding loop over both
+		const loopA = new Laid({ color: 'gold', width: 0.029, n: 300, order: 8 });
+		const loopB = new Laid({ color: 'gold', width: 0.029, n: 160, order: 8.3 });
+		const knot = new Laid({ color: 'rose', width: 0.025, n: 800, order: 8.6 });
+		root.add(loopA.group, loopB.group, knot.group);
 
 		// light pulses running along a and b, and a bright head on the winding loop
 		const sprite = (hex: number, size: number) => {
@@ -267,12 +151,16 @@
 			return s;
 		};
 		const pulses = [
-			{ tube: loopA, s: 0, speed: 0.07, sp: sprite(0xfff1cf, 0.3) },
-			{ tube: loopA, s: 0.5, speed: 0.07, sp: sprite(0xfff1cf, 0.3) },
-			{ tube: loopB, s: 0.25, speed: 0.15, sp: sprite(0xfff1cf, 0.3) }
+			{ line: loopA, s: 0, speed: 0.07, sp: sprite(0xfff1cf, 0.3) },
+			{ line: loopA, s: 0.5, speed: 0.07, sp: sprite(0xfff1cf, 0.3) },
+			{ line: loopB, s: 0.25, speed: 0.15, sp: sprite(0xfff1cf, 0.3) }
 		];
 		const head = sprite(0xffe2ef, 0.42);
 		head.visible = false;
+		// a light is a flat picture: it stands a little before the line, so that the surface does not cut it in half
+		const eye = new V3();
+		const towards = new V3();
+		const before = (at: THREE_NS.Vector3) => at.add(towards.subVectors(eye, at).setLength(0.1));
 
 		// ── a cloud of points orbiting in a ring: the shape of data ────────────
 		const orbit = new THREE.Group();
@@ -514,11 +402,6 @@
 		};
 		setClass(0);
 
-		/** how far apart two angles are, in turns: between 0 and 1/2 */
-		const turnsApart = (a: number, b: number) => Math.abs(a - b - Math.round(a - b));
-		/** the height of a step over a loop at this distance: a smooth little bridge */
-		const step = (d: number) => 0.082 * Math.exp(-((d / 0.15) ** 2));
-
 		const vA = { v0: 0.18 };
 		const uB = { u0: 0.07 };
 		const kp = { du: 0, dv: 0 };
@@ -595,12 +478,8 @@
 				const ubw = 0.04 * (1 - wig);
 				const aAt = (u: number) => vA.v0 + vaw * Math.sin(TAU * 3 * u + clock * 1.3);
 				const bAt = (v: number) => uB.u0 + ubw * Math.sin(TAU * 2 * v - clock * 1.1);
-				// loops of different classes must cross; at a crossing one steps over the
-				// other, b over a and the winding loop over both, so that none passes through
-				const overA = (u: number, v: number) => step(turnsApart(v, aAt(u)) * TAU * r);
-				const overBoth = (u: number, v: number) => overA(u, v) + step(turnsApart(u, bAt(v)) * TAU * (R + r * Math.cos(TAU * v)));
-				layTube(loopA, (s) => [s, aAt(s)]);
-				layTube(loopB, (s) => [bAt(s), s], overA);
+				draw(loopA, (s) => [s, aAt(s)]);
+				draw(loopB, (s) => [bAt(s), s]);
 
 				// the winding loop: grows, flows, fades; then the next class
 				if (!reducedMotion) knotT += dt * m;
@@ -618,18 +497,16 @@
 				else if (knotT > GROW + HOLD + FADE) alpha = 0;
 				else if (knotT > GROW + HOLD) alpha = 1 - (knotT - GROW - HOLD) / FADE;
 				kp.du += dt * m * 0.012;
-				layTube(knot, (s) => [kpP * s + kp.du, kpQ * s + kp.dv], overBoth);
-				const rs = knot.geo.userData.rs as number;
-				knot.geo.setDrawRange(0, Math.max(0, Math.floor(grown * knot.segs)) * rs * 6);
-				setTubeAlpha(knot, alpha);
+				draw(knot, (s) => [kpP * s + kp.du, kpQ * s + kp.dv], grown, alpha);
 				head.visible = grown < 1 && alpha > 0;
-				if (head.visible) along(knot, grown, head.position);
+				root.worldToLocal(eye.copy(camera.position));
+				if (head.visible) before(knot.at(grown, head.position));
 				const show = alpha > 0.5 && knotT > GROW * 0.6;
 				if (show !== classOn) classOn = show;
 
 				for (const p of pulses) {
 					p.s += dt * m * p.speed;
-					along(p.tube, p.s, p.sp.position);
+					before(p.line.at(p.s - Math.floor(p.s), p.sp.position));
 					p.sp.scale.setScalar(0.28 * (0.85 + 0.15 * Math.sin(clock * 6 + p.speed * 40)));
 				}
 

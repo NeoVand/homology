@@ -4,7 +4,8 @@
 	// lower half ends up inside the unit circle, the upper half outside, and the
 	// equator does not move. Drag the point P, or play the opening.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { glowPoint, glowTube, color } from '$lib/three/materials';
+	import { depthOf, Laid } from '$lib/three/lay';
+	import { glowPoint, color } from '$lib/three/materials';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
@@ -51,7 +52,7 @@
 		const mesh = layeredSheetMesh(sheet.geometry, { opacity: 0.6, grid: [24, 12], gridStrength: 0.42 });
 		mesh.setUniform('uW4', 0.85);
 		ctx.beforeRender(() => mesh.arrange(camera));
-		scene.add(mesh.group);
+		scene.add(mesh.group, depthOf(sheet.geometry, 9.1, true));
 
 		// the plane of the equator, waiting: rings and spokes, faint
 		const lines: number[] = [];
@@ -63,8 +64,9 @@
 		floorGeo.setAttribute('position', new THREE.Float32BufferAttribute(lines, 3));
 		const floorMat = new THREE.LineBasicMaterial({ color: color(0xebe5d5), transparent: true, opacity: 0.16, depthWrite: false });
 		scene.add(new THREE.LineSegments(floorGeo, floorMat));
-		const equator = Array.from({ length: 96 }, (_, i) => new THREE.Vector3(R * Math.cos((i * Math.PI) / 48), 0, R * Math.sin((i * Math.PI) / 48)));
-		scene.add(glowTube(new THREE.CatmullRomCurve3(equator, true), { color: 'blue', closed: true, radius: 0.014, segments: 240 }));
+		// the equator stays where it is, but the sheet that it lies in opens
+		const equator = new Laid({ color: 'blue', width: 0.01, n: 200, order: 9.2 });
+		scene.add(equator.group);
 
 		// N, P, the image of P and the ray
 		const north = glowPoint([0, R, 0], { color: 'gold', size: 0.05 });
@@ -91,6 +93,14 @@
 					// parallels and meridians every 15°, whatever part of the sphere is drawn
 					sheet.setUV((u, v) => [u, (v * top) / Math.PI]);
 					sheet.setW((_u, v) => -Math.cos(v * top));
+					equator.lay(
+						(u, v, out) => {
+							point(u, v, e, out);
+							return out;
+						},
+						(x) => [x, Math.PI / 2 / top],
+						{ hidden: 1.5 }
+					);
 				}
 				place(stereoSlide(qq[0], qq[1], e), A);
 				dot.position.copy(A);

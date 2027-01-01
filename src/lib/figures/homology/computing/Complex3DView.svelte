@@ -6,8 +6,9 @@
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { surfaceGeometry, mobius as mobiusFn } from '$lib/three/surfaces';
 	import { buildComplex3D, solids } from '$lib/three/complex3d';
-	import { buildFlat3D, torusMap, kleinMap, boyMap, mobiusMap, glassUnderlay, tubeAlong, type SurfaceMap } from '../homology-groups/surface3d';
-	import { disposeTree } from '$lib/three/materials';
+	import { buildFlat3D, torusMap, kleinMap, boyMap, mobiusMap, type SurfaceMap } from '../homology-groups/surface3d';
+	import { depthOf } from '$lib/three/lay';
+	import { disposeTree, glassMesh } from '$lib/three/materials';
 	import * as THREE from 'three';
 	import type { Example } from '../homology-groups/complexes';
 	import { fitCamera } from '../invariance/three-fit';
@@ -52,7 +53,7 @@
 			const map: SurfaceMap =
 				view === 'torus' ? torusMap(1.5, 0.58) : view === 'klein' ? kleinMap(0.19) : view === 'rp2' ? boyMap(2.2, 1.15) : mobiusMap(1.15, 1.5, 1.0);
 			const fn = view === 'mobius' ? mobiusFn(1.5, 1.0) : map.fn;
-			if (view === 'torus') scene.add(glassUnderlay(surfaceGeometry(fn, 180, 70), { opacity: 0.45, grid: [0, 0], brightness: 0.95 }));
+			if (view === 'torus') scene.add(glassMesh(surfaceGeometry(fn, 180, 70), { opacity: 0.45, grid: [0, 0], brightness: 0.95 }));
 			else {
 				// one-sided surfaces: glass painted from far to near
 				const sheet = new ParamSheet(180, 120);
@@ -66,6 +67,7 @@
 				const glass = layeredSheetMesh(sheet.geometry, { opacity: 0.42, grid: [0, 0] });
 				ctx.beforeRender(() => glass.arrange(camera));
 				scene.add(glass.group);
+				if (map.even) scene.add(depthOf(sheet.geometry, 9.1, true));
 			}
 			const cx = buildFlat3D(ex.L, map, { edgeRadius: 0.009, lift: 0.012, vertexSize: 0.028 });
 			scene.add(cx.group);
@@ -80,8 +82,7 @@
 					}
 					overlay = new THREE.Group();
 					e.forEach((c, i) => {
-						const pts = cx.edgePoints(i);
-						if (pts) overlay!.add(tubeAlong(pts, { color: c, radius: 0.024, halo: view === 'torus', intensity: 1, haloIntensity: 0.6, xray: 0.6 }));
+						if (cx.edgePoints(i)) overlay!.add(cx.edgeLine(i, { color: c, width: 0.019, hidden: 1.3 }));
 					});
 					scene.add(overlay);
 				}

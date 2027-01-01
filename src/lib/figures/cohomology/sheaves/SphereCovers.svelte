@@ -10,7 +10,8 @@
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import { t } from '$lib/i18n';
 	import { faceMaterial, glowPoint, glowTube, iridescent, orientOutward, setGlassFade, type IridescentOptions } from '$lib/three/materials';
-	import { surfaceGeometry, type SurfaceFn } from '$lib/three/surfaces';
+	import { depthOf, laidLine, on } from '$lib/three/lay';
+	import { sphere, surfaceGeometry, type SurfaceFn } from '$lib/three/surfaces';
 	import type * as THREE_NS from 'three';
 	import { centres, piecePoint, type CoverKind } from './sphereCovers';
 
@@ -37,6 +38,8 @@
 				mesh.renderOrder = 2 + i;
 				g.add(mesh);
 			});
+			// (for the lines that lie in it, which are dotted where a wall is in front of them)
+			g.add(depthOf(geo, 9.1, true));
 			g.userData.materials = mats;
 			return g;
 		}
@@ -58,9 +61,7 @@
 					inner: { brightness: 0.7, tint: COLOURS[i], tintMix: 0.5 }
 				});
 				// the rim, so that the pieces read as pieces
-				const rim: THREE_NS.Vector3[] = [];
-				for (let s = 0; s < 120; s++) rim.push(new THREE.Vector3(...at((2 * Math.PI * s) / 120, 1)).multiplyScalar(r));
-				m.add(glowTube(new THREE.CatmullRomCurve3(rim, true), { color: COLOURS[i], radius: 0.011, closed: true, segments: 180, halo: false, xray: 0.35 }));
+				m.add(laidLine(on(fn), (s) => [s, 1], { color: COLOURS[i], width: 0.016, n: 180, order: 9.2, least: 0.6, border: (_, v) => 1 - v }));
 				root.add(m);
 				return m;
 			});
@@ -95,9 +96,8 @@
 			}, 120, 8),
 			{ opacity: 0.24, grid: [24, 4], gridStrength: 0.08, tint: 'rose', tintMix: 0.6, brightness: 0.62 }
 		);
-		const loopPts: THREE_NS.Vector3[] = [];
-		for (let s = 0; s < 96; s++) loopPts.push(new THREE.Vector3(1.03 * R * Math.cos((s * Math.PI) / 48), 0, 1.03 * R * Math.sin((s * Math.PI) / 48)));
-		const loop = glowTube(new THREE.CatmullRomCurve3(loopPts, true), { color: 'rose', radius: 0.022, closed: true });
+		// (over both caps, the second of which is a hair larger)
+		const loop = laidLine(on(sphere(R + 0.014)), (s) => [s, 0.5], { color: 'rose', width: 0.017, n: 180, hidden: 1.3, order: 9.2 });
 		sets.caps.root.add(band, loop);
 		const bandLbl = label([1.95, 0, 0], 'U<sub>0</sub> ∩ U<sub>1</sub>', { className: 'rose small sc-ltr' });
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { hodgeDecompose } from '$lib/math/hodge';
-import { kinds, mesh, saddle, sliceCurves, slices, type V3 } from './cobordism';
+import { field, kinds, mesh, saddle, sliceCurves, slices, type V3 } from './cobordism';
 import { annulus, fence, twoHoles } from './complexes';
 import { apportion, percentages } from './hodgerank';
 import { fibrePolyline, linkingNumber } from './hopf';
@@ -35,6 +35,14 @@ describe('percentages', () => {
 });
 
 describe('the cobordisms', () => {
+	it('each surface is the set where its function is zero: every slice lies in it, the rims too', () => {
+		for (const k of kinds) {
+			const f = field(k);
+			for (const h of [-1, -0.6, -0.1, 0.2, 0.7, 0.95]) for (const c of sliceCurves(k, h)) for (const p of c) expect(Math.abs(f(...p)), `${k} at ${h}`).toBeLessThan(1e-9);
+			const { position } = mesh(k);
+			for (let i = 0; i < position.length; i += 33) expect(Math.abs(f(position[i], position[i + 1], position[i + 2]))).toBeLessThan(1e-6);
+		}
+	});
 	const span = (c: V3[]) => Math.max(...c.map((p, i) => Math.hypot(...p.map((x, k) => x - c[(i + 1) % c.length][k]))));
 	it('have the number of slices that the readout says, each a closed curve at one height', () => {
 		for (const k of kinds)

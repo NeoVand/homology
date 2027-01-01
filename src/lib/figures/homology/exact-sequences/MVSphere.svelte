@@ -4,8 +4,9 @@
 	// sphere (north cap + south cap) to the boundary of the north cap.
 	import { onMount } from 'svelte';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { iridescent, orientOutward, glowTube } from '$lib/three/materials';
-	import { sphere, surfaceGeometry, SurfaceCurve } from '$lib/three/surfaces';
+	import { depthOf, laidLine, on } from '$lib/three/lay';
+	import { iridescent, orientOutward } from '$lib/three/materials';
+	import { sphere, surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -77,14 +78,14 @@
 			const front = new THREE.Mesh(geo, iridescent({ opacity: 0.5, tint, tintMix: 0.55, grid: [24, Math.round(nv / 3)], gridStrength: 0.2, side: THREE.FrontSide, depthWrite: false }));
 			back.renderOrder = 1;
 			front.renderOrder = 2;
-			g.add(back, front);
+			g.add(back, front, depthOf(geo, 9.1, true));
 			return { g, mats: [back.material as THREE_NS.ShaderMaterial, front.material as THREE_NS.ShaderMaterial] };
 		};
 		const U = mk(cap(0, HI, RS), 'blue', 40);
 		const V = mk(cap(LO, 1, RS * 1.004), 'violet', 40);
 		const B = mk(cap(LO, HI, RS * 1.01), 'gold', 12);
 		scene.add(U.g, V.g, B.g);
-		const eq = glowTube(new SurfaceCurve(sphere(RS * 1.012), (q) => [q, 0.5], 0), { color: 'gold', closed: true, radius: 0.022 });
+		const eq = laidLine(on(sphere(RS * 1.012)), (q) => [q, 0.5], { color: 'gold', width: 0.018, n: 180, hidden: 1.3, order: 9.2 });
 		scene.add(eq);
 		const lU = label([1.25, 0, 0.4], tex('U'), { className: 'blue' });
 		const lV = label([1.25, 0, 0.4], tex('V'), { className: 'violet' });

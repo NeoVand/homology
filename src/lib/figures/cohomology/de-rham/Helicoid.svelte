@@ -6,8 +6,8 @@
 	// beside it, you come back to where you started.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
-	import type { Object3D, Vector3 } from 'three';
-	import { disposeTree, glassMesh, glowPoint, glowTube, setGlowColor, color } from '$lib/three/materials';
+	import { Laid, laidLine, type Emb } from '$lib/three/lay';
+	import { glassMesh, glowPoint, glowTube, color } from '$lib/three/materials';
 	import { surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
@@ -60,6 +60,10 @@
 		const { THREE, scene, label, invalidate } = ctx;
 		const toV = (X: number, Y: number, y: number) => new THREE.Vector3(X, y, -Y);
 
+		/** the staircase, and the floor below it: the distance from the axis and the angle give the place */
+		const stairs: Emb = (r, th, out) => out.set(r * Math.cos(th), Y0 + C * th, -r * Math.sin(th));
+		const floor: Emb = (X, Y, out) => out.set(X, YB, -Y);
+
 		// the helicoid: radius r ∈ [0.2, 2], θ ∈ [−0.6, 4π + 0.6]
 		const th0 = -0.6;
 		const th1 = 2 * TAU + 0.6;
@@ -97,21 +101,15 @@
 		// where the angle is a whole number of turns: one landing on every storey, all above the same ray of the floor
 		for (let k = 0; k <= 2; k++) {
 			const y = Y0 + C * TAU * k;
-			scene.add(
-				glowTube(new THREE.LineCurve3(new THREE.Vector3(0.2, y, 0), new THREE.Vector3(2, y, 0)), {
-					color: 'ivory',
-					radius: 0.01,
-					segments: 8,
-					intensity: 0.7
-				})
-			);
+			scene.add(laidLine(stairs, (x) => [0.2 + 1.8 * x, TAU * k], { color: 'ivory', width: 0.009, n: 24, intensity: 0.8 }));
 			label([2.38, y, 0], tex(k === 0 ? '\\theta = 0' : k === 1 ? '\\theta = 2\\pi' : '\\theta = 4\\pi'), {
 				className: 'small'
 			});
 		}
 
-		let groundLoop: Object3D | null = null;
-		let lifted: Object3D | null = null;
+		const groundLoop = new Laid({ color: 'gold', width: 0.014, n: 240, intensity: 0.85 });
+		const lifted = new Laid({ color: 'gold', width: 0.026, n: 620 });
+		scene.add(groundLoop.group, lifted.group);
 		const bead = glowPoint([0, 0, 0], { color: 'gold', size: 0.06, halo: 10 });
 		const shadow = glowPoint([0, 0, 0], { color: 'gold', size: 0.035, halo: 7 });
 		scene.add(bead, shadow);
@@ -123,43 +121,31 @@
 		scene.add(drop);
 
 		function build(m: Mode, L: number) {
-			if (groundLoop) {
-				scene.remove(groundLoop);
-				disposeTree(groundLoop);
-			}
-			if (lifted) {
-				scene.remove(lifted);
-				disposeTree(lifted);
-			}
-			const gc = new THREE.CatmullRomCurve3(
-				Array.from({ length: 120 }, (_, i) => {
-					const [X, Y] = loopXY(m, i / 120);
-					return toV(X, Y, YB + 0.01);
-				}),
-				true
-			);
-			groundLoop = glowTube(gc, { color: 'gold', radius: 0.018, closed: true, segments: 240, intensity: 0.8 });
-			scene.add(groundLoop);
+			groundLoop.lay(floor, (u) => loopXY(m, u));
 
 			// the lift onto the helicoid, for τ ∈ [0, L]
 			const n = Math.max(8, Math.ceil(L * 260));
-			const pts: Vector3[] = [];
+			const pts: [r: number, th: number][] = [];
 			let [x, y] = loopXY(m, 0);
 			let th = Math.atan2(y, x);
-			pts.push(toV(x, y, Y0 + C * th));
+			pts.push([Math.hypot(x, y), th]);
 			for (let i = 1; i <= n; i++) {
 				const [x2, y2] = loopXY(m, ((L * i) / n) % 1);
 				th += Math.atan2(x * y2 - y * x2, x * x2 + y * y2);
 				x = x2;
 				y = y2;
-				pts.push(toV(x, y, Y0 + C * th));
+				pts.push([Math.hypot(x, y), th]);
 			}
-			if (pts.length > 1) {
-				lifted = glowTube(new THREE.CatmullRomCurve3(pts), { color: 'gold', radius: 0.028, segments: Math.min(900, n * 2) });
-				setGlowColor(lifted, 'gold', 1.2);
-				scene.add(lifted);
-			}
-			const end = pts[pts.length - 1];
+			lifted.lay(
+				stairs,
+				(s) => {
+					const i = Math.min(n - 1, Math.floor(s * n));
+					const f = s * n - i;
+					return [pts[i][0] + f * (pts[i + 1][0] - pts[i][0]), pts[i][1] + f * (pts[i + 1][1] - pts[i][1])];
+				},
+				{ hidden: 1.3, opacity: L > 0.002 ? 1 : 0 }
+			);
+			const end = toV(x, y, Y0 + C * th);
 			bead.position.copy(end);
 			shadow.position.set(end.x, YB + 0.01, end.z);
 			dropGeo.setFromPoints([end, shadow.position.clone()]);

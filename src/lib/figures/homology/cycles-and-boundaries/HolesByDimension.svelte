@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Figure 3.1.7 — holes in dimensions 0, 1 and 2: points in different pieces, a
+	// Figure 3.1.8 — holes in dimensions 0, 1 and 2: points in different pieces, a
 	// loop around an empty disk, a sphere around an empty ball. The three things
 	// stand side by side in one scene (one below the other on a phone), each
 	// turning about its own centre.
@@ -7,9 +7,10 @@
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
 	import { num, t } from '$lib/i18n';
 	import { tex } from '$lib/katex/render';
+	import { depthOf, greatCircle, laidLine } from '$lib/three/lay';
 	import { color, dotTexture, faceMaterial, glassMesh, glowPoint, glowTube, glowBlending } from '$lib/three/materials';
 	import { shelf } from '$lib/three/shelf';
-	import { curveOf, flatCircle, sphere, surfaceGeometry } from '$lib/three/surfaces';
+	import { flatCircle, sphere, surfaceGeometry } from '$lib/three/surfaces';
 
 	const panels = [
 		{
@@ -65,14 +66,10 @@
 		);
 		glow.scale.setScalar(2.5);
 		glow.renderOrder = 1;
-		ball.add(glow, glassMesh(surfaceGeometry(sphere(R), 96, 64), { layers: 'all', opacity: 0.42, grid: [24, 12], gridStrength: 0.34, gridColor: 'goldPale', tint: 'gold', tintMix: 0.7, film: 0.12, brightness: 1.1 }));
+		const skin = surfaceGeometry(sphere(R), 96, 64);
+		ball.add(depthOf(skin, 9.1, true), glow, glassMesh(skin, { layers: 'all', opacity: 0.42, grid: [24, 12], gridStrength: 0.34, gridColor: 'goldPale', tint: 'gold', tintMix: 0.7, film: 0.12, brightness: 1.1 }));
 		// three hoops of gold hold the outline together from every side
-		const hoops: ((a: number, p: THREE_NS.Vector3) => THREE_NS.Vector3)[] = [
-			(a, p) => p.set(R * Math.cos(a), 0, R * Math.sin(a)),
-			(a, p) => p.set(R * Math.cos(a), R * Math.sin(a), 0),
-			(a, p) => p.set(0, R * Math.sin(a), R * Math.cos(a))
-		];
-		for (const f of hoops) ball.add(glowTube(curveOf((s, p) => f(2 * Math.PI * s, p)), { color: 'goldBright', radius: 0.016, closed: true, haloScale: 3, xray: 0 }));
+		for (const n of [V(0, 0).setY(1), V(0, 1), V(1, 0)]) ball.add(laidLine(...greatCircle(n, R), { color: 'goldBright', width: 0.017, n: 160, hidden: 1.5, lift: 0.001, order: 9.2 }));
 		label(2, [0, 0, 0], t('void', 'محفظه'), { className: 'rose' });
 
 		let time = 0;

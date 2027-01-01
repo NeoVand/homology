@@ -5,14 +5,14 @@
 	// be shrunk to a point: the hole is in the way, and in π₁ it is aba⁻¹b⁻¹ ≠ 1.
 	// Drag the loop itself to slide it, on the torus or on the flat square beside it.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { glassMesh, glowTube, glowPoint, iridescent, disposeTree } from '$lib/three/materials';
-	import { outwardNormal, torus, SurfaceCurve } from '$lib/three/surfaces';
+	import { Laid, laidLine, on } from '$lib/three/lay';
+	import { glassMesh, glowPoint, iridescent } from '$lib/three/materials';
+	import { outwardNormal, torus } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import { num, t as say } from '$lib/i18n';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import type * as THREE_NS from 'three';
 	import { onMount } from 'svelte';
 	import SvgTeX from '$lib/components/svg/SvgTeX.svelte';
 	import { windingNumber, type Pt } from './maps';
@@ -156,14 +156,14 @@
 		scene.add(shade.mesh);
 
 		// the rim of the hole
-		scene.add(glowTube(new SurfaceCurve(f, (t) => uvAt(0, PHI0 + TAU * t), 0.008), { color: 'rose', closed: true, radius: 0.016, intensity: 0.85 }));
+		scene.add(laidLine(on(f), (t) => uvAt(0, PHI0 + TAU * t), { color: 'rose', width: 0.014, n: 180 }));
 		const holeP = new THREE.Vector3();
 		f(UC, VC, holeP);
 		label(holeP, say('hole', 'سوراخ'), { className: 'rose small' });
 
 		// a and b
-		const aLoop = glowTube(new SurfaceCurve(f, (t) => [UC + 0.5, t], 0.014), { color: 'gold', closed: true, radius: 0.017, intensity: 0.95, haloScale: 2.6 });
-		const bLoop = glowTube(new SurfaceCurve(f, (t) => [t, VC + 0.5], 0.014), { color: 'violet', closed: true, radius: 0.017, intensity: 0.95, haloScale: 2.6 });
+		const aLoop = laidLine(on(f), (t) => [UC + 0.5, t], { color: 'gold', width: 0.014, n: 140, hidden: 1.3 });
+		const bLoop = laidLine(on(f), (t) => [t, VC + 0.5], { color: 'violet', width: 0.014, n: 220, hidden: 1.3 });
 		scene.add(aLoop, bLoop);
 		const pa = new THREE.Vector3();
 		f(UC + 0.5 + 0.13, VC + 0.5, pa);
@@ -171,19 +171,15 @@
 		f(UC + 0.5, 0.25, pa);
 		const la = label(pa.clone().add(new THREE.Vector3(0, 0.22, 0)), tex('a'), { className: 'gold' });
 
-		let loop: THREE_NS.Object3D | null = null;
+		const loop = new Laid({ color: 'teal', n: 280, order: 9 });
+		scene.add(loop.group);
 		const bead = glowPoint([0, 0, 0], { color: 'ivory', size: 0.05 });
 		scene.add(bead);
 		let sLevel = level(slide);
 		let hot = false; // pointer over the loop, or dragging it
 
 		function buildLoop() {
-			if (loop) {
-				scene.remove(loop);
-				disposeTree(loop);
-			}
-			loop = glowTube(new SurfaceCurve(f, (q) => uvAt(sLevel, PHI0 + TAU * q), 0.024), { color: 'teal', closed: true, radius: hot ? 0.036 : 0.03, segments: 260, intensity: hot ? 1.8 : 1.4 });
-			scene.add(loop);
+			loop.lay(on(f), (q) => uvAt(sLevel, PHI0 + TAU * q), { width: hot ? 0.03 : 0.022, hidden: 1.4 });
 			invalidate();
 		}
 		function setSlide(t: number) {

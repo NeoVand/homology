@@ -6,9 +6,10 @@
 	// Waist of a two-holed surface: no disk, but the right half is a surface whose
 	// only edge is the loop, so the loop is a boundary that cannot shrink.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { glassMesh, glowTube, glowPoint, iridescent } from '$lib/three/materials';
+	import { laidLine, on, onSurface } from '$lib/three/lay';
+	import { glassMesh, glowPoint, iridescent } from '$lib/three/materials';
 	import { cylinder, surfaceGeometry } from '$lib/three/surfaces';
-	import { genusShape, surfaceNets } from '$lib/figures/topology/manifolds/implicit';
+	import { genusShape, gradient, project, surfaceNets } from '$lib/figures/topology/manifolds/implicit';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
@@ -17,7 +18,6 @@
 	import type * as THREE_NS from 'three';
 	import { onMount } from 'svelte';
 	import { fitCamera, isNarrow } from './three-fit';
-	import { FnCurve } from './curves';
 	import { t } from '$lib/i18n';
 
 	type Space = 'plane' | 'cylinder' | 'genus2';
@@ -68,13 +68,12 @@
 		const v3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 
 		/** the three sides and three corners of a triangle, drawn along a closed curve γ(θ) */
-		function triangleEdge(gamma: (th: number, out: THREE_NS.Vector3) => void, radius = 0.03) {
+		function triangleEdge(gamma: (th: number, out: THREE_NS.Vector3) => void, bring: (p: THREE_NS.Vector3, normal: THREE_NS.Vector3) => void) {
 			const g = new THREE.Group();
 			const cols = ['amber', 'violet', 'blue'] as const;
 			for (let k = 0; k < 3; k++) {
 				const a = (k * TAU) / 3;
-				const curve = new FnCurve((s, out) => gamma(a + (s * TAU) / 3, out));
-				g.add(glowTube(curve, { color: cols[k], radius, segments: 90, intensity: 1.15 }));
+				g.add(laidLine(...onSurface((s, out) => gamma(a + (s * TAU) / 3, out), bring), { color: cols[k], width: 0.028, n: 100, least: 0.9, hidden: 1.4, lift: 0.004 }));
 				const p = v3();
 				gamma(a, p);
 				g.add(glowPoint(p, { color: 'ivory', size: 0.075 }));
@@ -140,8 +139,8 @@
 			})
 		);
 		const planeR = (th: number) => 1.15 + 0.2 * Math.sin(3 * th + 0.4) + 0.08 * Math.cos(2 * th);
-		const planeLoop = (th: number, out: THREE_NS.Vector3) => out.set(planeR(th) * Math.cos(th), 0.02, planeR(th) * Math.sin(th));
-		plane.add(triangleEdge(planeLoop));
+		const planeLoop = (th: number, out: THREE_NS.Vector3) => out.set(planeR(th) * Math.cos(th), 0, planeR(th) * Math.sin(th));
+		plane.add(triangleEdge(planeLoop, (p, n) => void (n.set(0, 1, 0), (p.y = 0))));
 		const planeFill = patch(24, 160, good);
 		plane.add(planeFill.mesh);
 		const planeAt = (s: number, th: number, out: THREE_NS.Vector3) => {
@@ -156,8 +155,8 @@
 		const cyl = new THREE.Group();
 		cyl.add(glassMesh(surfaceGeometry(cylinder(1, CYL_H), 96, 24), { opacity: 0.4, grid: [24, 8], gridStrength: 0.22, tint: 'blue', tintMix: 0.5, brightness: 0.7 }));
 		const cylH = (th: number) => 0.18 + 0.22 * Math.sin(2 * th + 0.7) + 0.08 * Math.sin(3 * th);
-		const cylLoop = (th: number, out: THREE_NS.Vector3) => out.set(1.02 * Math.cos(th), cylH(th), 1.02 * Math.sin(th));
-		cyl.add(triangleEdge(cylLoop));
+		const cylLoop = (th: number, out: THREE_NS.Vector3) => out.set(Math.cos(th), cylH(th), Math.sin(th));
+		cyl.add(triangleEdge(cylLoop, (p, n) => void (n.set(p.x, 0, p.z).normalize(), p.set(n.x, p.y, n.z))));
 		const cylDisk = patch(24, 160, bad, true);
 		const cylBand = patch(24, 160, { ...bad, opacity: 0.55 });
 		cyl.add(cylDisk.mesh, cylBand.mesh);
@@ -171,10 +170,7 @@
 			const y = cylH(th) + (BOTTOM - cylH(th)) * s;
 			out.set(1.008 * Math.cos(th), y, 1.008 * Math.sin(th));
 		};
-		const rim = glowTube(
-			new FnCurve((s, out) => out.set(1.02 * Math.cos(TAU * s), BOTTOM, 1.02 * Math.sin(TAU * s))),
-			{ color: 'rose', closed: true, radius: 0.026, segments: 120, intensity: 1.2 }
-		);
+		const rim = laidLine(on(cylinder(1, CYL_H)), (s) => [s, 0], { color: 'rose', width: 0.04, n: 160, least: 0.9, hidden: 1.3, border: (_, v) => v });
 		cyl.add(rim);
 		const rimLabel = label(v3(0, BOTTOM - 0.32, 1.1), t('a second edge', 'یک لبهٔ دیگر'), { className: 'rose small' });
 		const cylDiskLabel = label(v3(1.72, 0.1, 0), t('off the surface', 'بیرون از سطح'), { className: 'rose small' });
@@ -200,7 +196,7 @@
 		);
 		// the half to the right of the waist, lifted a hair off the surface and clipped to 0 ≤ x ≤ X
 		const lifted = new Float32Array(net.positions.length);
-		for (let i = 0; i < lifted.length; i++) lifted[i] = net.positions[i] + 0.012 * net.normals[i];
+		for (let i = 0; i < lifted.length; i++) lifted[i] = net.positions[i] + 0.006 * net.normals[i];
 		const halfGeo = new THREE.BufferGeometry();
 		halfGeo.setAttribute('position', new THREE.BufferAttribute(lifted, 3));
 		halfGeo.setAttribute('normal', new THREE.BufferAttribute(net.normals, 3));
@@ -244,10 +240,19 @@
 			return waistR[i] * (1 - f) + waistR[(i + 1) % NW] * f;
 		};
 		const genLoop = (th: number, out: THREE_NS.Vector3) => {
-			const r = waistAt(th) + 0.02;
+			const r = waistAt(th);
 			out.set(0, r * Math.sin(th), r * Math.cos(th));
 		};
-		gen.add(triangleEdge(genLoop, 0.028));
+		const q: [number, number, number] = [0, 0, 0];
+		const q2: [number, number, number] = [0, 0, 0];
+		gen.add(
+			triangleEdge(genLoop, (p, n) => {
+				project(g2.f, p.toArray(q) as typeof q, 4);
+				gradient(g2.f, q[0], q[1], q[2], q2);
+				p.fromArray(q);
+				n.fromArray(q2).normalize();
+			})
+		);
 		const genDisk = patch(24, 160, bad, true);
 		gen.add(genDisk.mesh);
 		const genDiskAt = (s: number, th: number, out: THREE_NS.Vector3) => {

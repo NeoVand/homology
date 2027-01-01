@@ -9,8 +9,9 @@
 	import Slider from '$lib/components/ui/Slider.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import { t } from '$lib/i18n';
-	import { glassMesh, glowTube, iridescent } from '$lib/three/materials';
-	import { SurfaceCurve, curveOf, loopPath, sphere, surfaceGeometry, torus } from '$lib/three/surfaces';
+	import { Laid, on, onBall } from '$lib/three/lay';
+	import { glassMesh, iridescent } from '$lib/three/materials';
+	import { loopPath, sphere, surfaceGeometry, torus } from '$lib/three/surfaces';
 	import type * as THREE_NS from 'three';
 
 	type Place = 'walks' | 'pond' | 'sphere' | 'torus';
@@ -70,11 +71,15 @@
 		ball.rotation.set(0.5, 0, -0.35);
 		const glass = { opacity: 0.45, grid: [24, 12] as [number, number], gridStrength: 0.22, tint: 'blue', tintMix: 0.5, brightness: 0.75 };
 		ball.add(glassMesh(surfaceGeometry(sphere(R), 96, 48), glass));
-		let cap: THREE_NS.Object3D[] = [];
+		let cap: THREE_NS.Object3D | null = null;
+		/** the loop, and just inside it the edge of the patch */
+		const [walk, edge] = [new Laid({ color: 'gold', width: 0.02, n: 200 }), new Laid({ color: 'rose', width: 0.014, n: 200 })];
+		ball.add(walk.group, edge.group);
 		const f = torus(1.45, 0.58);
 		ring.rotation.set(0.75, 0, 0);
 		ring.add(glassMesh(surfaceGeometry(f, 140, 60), { ...glass, grid: [36, 14] }));
-		let loop: THREE_NS.Object3D | null = null;
+		const loop = new Laid({ color: 'gold', width: 0.021, n: 140 });
+		ring.add(loop.group);
 		scene.add(ball, ring);
 		const drop = (g: THREE_NS.Object3D, x: THREE_NS.Object3D) => {
 			g.remove(x);
@@ -89,24 +94,23 @@
 				ball.visible = p === 'sphere';
 				ring.visible = p === 'torus';
 				if (p === 'sphere') {
-					cap.forEach((x) => drop(ball, x));
+					if (cap) drop(ball, cap);
 					/** how far the walk is from the top of the sphere, as an angle; it wobbles a little */
 					const at = (s: number) => 0.1 + 1.25 * v + 0.12 * v * Math.sin(3 * TAU * s);
-					const on = (s: number, q: number, r: number, o: THREE_NS.Vector3) => { const a = at(s) * q; return o.set(r * Math.sin(a) * Math.cos(TAU * s), r * Math.cos(a), r * Math.sin(a) * Math.sin(TAU * s)); };
+					const place = (s: number, q: number, r: number, o: THREE_NS.Vector3) => { const a = at(s) * q; return o.set(r * Math.sin(a) * Math.cos(TAU * s), r * Math.cos(a), r * Math.sin(a) * Math.sin(TAU * s)); };
 					const geo = new THREE.PlaneGeometry(1, 1, 120, 24);
 					const [pos, uv, o] = [geo.attributes.position, geo.attributes.uv, new THREE.Vector3()];
-					for (let i = 0; i < pos.count; i++) { on(uv.getX(i), uv.getY(i), R * 1.006, o); pos.setXYZ(i, o.x, o.y, o.z); }
+					for (let i = 0; i < pos.count; i++) { place(uv.getX(i), uv.getY(i), R * 1.003, o); pos.setXYZ(i, o.x, o.y, o.z); }
 					geo.computeVertexNormals();
 					const mesh = new THREE.Mesh(geo, iridescent({ side: THREE.DoubleSide, depthWrite: false, opacity: 0.7, tint: 'teal', tintMix: 0.85, grid: [24, 6], gridStrength: 0.25, gridColor: 'teal', rim: 0.3 }));
 					mesh.renderOrder = 4;
 					const rim = 1 - 0.052 / (0.1 + 1.25 * v);
-					cap = [mesh, glowTube(curveOf((s, q) => on(s, 1, R * 1.01, q)), { color: 'gold', closed: true, radius: 0.028 }), glowTube(curveOf((s, q) => on(s, rim, R * 1.012, q)), { color: 'rose', closed: true, radius: 0.02 })];
-					ball.add(...cap);
+					cap = mesh;
+					ball.add(mesh);
+					walk.lay(...onBall((s, q) => place(s, 1, R, q), R * 1.004));
+					edge.lay(...onBall((s, q) => place(s, rim, R, q), R * 1.004));
 				} else if (p === 'torus') {
-					if (loop) drop(ring, loop);
-					const c = loopPath(0, 1, 0.13 + 0.24 * v);
-					loop = glowTube(new SurfaceCurve(f, c, 0.012), { color: 'gold', closed: true, radius: 0.03 });
-					ring.add(loop);
+					loop.lay(on(f), loopPath(0, 1, 0.13 + 0.24 * v), { hidden: 1.3 });
 				}
 				invalidate();
 			}

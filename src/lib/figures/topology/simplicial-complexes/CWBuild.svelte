@@ -7,7 +7,7 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import StepControls from '$lib/components/ui/StepControls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glowTube, glowPoint, growTube, disposeTree } from '$lib/three/materials';
+	import { glowTube, glowPoint, growTube, disposeTree, setGlowFade } from '$lib/three/materials';
 	import { tex } from '$lib/katex/render';
 	import { isolateMath, num, t } from '$lib/i18n';
 	import { ParamSheet, layeredSheetMesh, type P3 } from '../gluing/sheet';
@@ -112,6 +112,8 @@
 			const torus = built === 'torus';
 			growTube(tube.a, torus ? ease(cur.a) : 0);
 			growTube(tube.b, torus ? ease(cur.b) : 0);
+			// once the disk is glued to them, the sheet draws the two loops itself, as lines that lie in it
+			if (torus) for (const g of [tube.a, tube.b]) if (g.visible) setGlowFade(g, 1 - ease((cur.s - 0.8) / 0.2));
 			labA.show(torus && cur.a > 0.6);
 			labB.show(torus && cur.b > 0.6);
 			const on = cur.disk > 0.01;

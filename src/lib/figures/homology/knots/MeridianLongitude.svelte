@@ -9,6 +9,7 @@
 	import Scene3D, { type SceneContext, type LabelHandle } from '$lib/components/three/Scene3D.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
+	import { laidLine, onSurface } from '$lib/three/lay';
 	import { glassMesh, glowTube, setGlassFade, tickMaterials, disposeTree } from '$lib/three/materials';
 	import { knotGaps } from '$lib/three/gaps';
 	import { tex } from '$lib/katex/render';
@@ -60,8 +61,23 @@
 			tube = glassMesh(tg, { opacity: 0.4, grid: [180, 14], gridStrength: 0.13, hue: 0.62, brightness: 0.9 });
 			root.add(tube);
 			loops = new THREE.Group();
-			loops.add(glowTube(closedCurve(m.mu), { color: 'rose', closed: true, radius: 0.03, segments: 120, xray: 0.4 }));
-			loops.add(glowTube(closedCurve(m.lam), { color: 'teal', closed: true, radius: 0.028, segments: 700, xray: 0.4 }));
+			// the two loops lie in the skin of the tube: a place near it is brought to the distance R from the nearest place of the knot
+			const spine = closedCurve(m.K).getPoints(900);
+			const near = new THREE.Vector3();
+			const bring = (p: InstanceType<typeof THREE.Vector3>, n: InstanceType<typeof THREE.Vector3>) => {
+				let best = 0;
+				for (let i = 1; i < 900; i++) if (spine[i].distanceToSquared(p) < spine[best].distanceToSquared(p)) best = i;
+				// and between the two places of the list
+				const [a, b] = [spine[best], spine[(best + 1) % 900]];
+				const o = spine[(best + 899) % 900];
+				const d = near.subVectors(b, o);
+				const t = n.subVectors(p, a).dot(d) / d.lengthSq();
+				near.multiplyScalar(t).add(a);
+				n.subVectors(p, near).normalize();
+				p.copy(near).addScaledVector(n, R);
+			};
+			loops.add(laidLine(...onSurface(closedCurve(m.mu), bring), { color: 'rose', width: 0.025, n: 90, hidden: 1.8, order: 9 }));
+			loops.add(laidLine(...onSurface(closedCurve(m.lam), bring), { color: 'teal', width: 0.024, n: 640, least: 0.8, hidden: 2 }));
 			root.add(loops);
 			// each label stands just outside the tube: μ beside its loop, λ to the left of the picture, K below it on the left
 			const beside = (p: V3, dx: number, dy: number) => {

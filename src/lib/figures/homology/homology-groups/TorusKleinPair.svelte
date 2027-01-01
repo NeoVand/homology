@@ -7,6 +7,7 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { isFa, t } from '$lib/i18n';
+	import { depthOf } from '$lib/three/lay';
 	import { surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import { torusGrid, kleinGrid } from './complexes';
@@ -31,10 +32,11 @@
 			const ex = which === 0 ? T : Kb;
 			const map: SurfaceMap = which === 0 ? torusMap(1.45, 0.58) : kleinMap(0.2);
 			// Glass painted from the farthest triangle to the nearest: the Klein bottle has no outside, and its
-			// neck passes through its own wall. Edges and loops are drawn first, so a wall in front tints them.
-			const glass = layeredSheetMesh(surfaceGeometry(map.fn, 150, 60), { opacity: 0.5, grid: [0, 0], brightness: 0.95 });
+			// neck passes through its own wall. Edges and loops lie in the glass; behind a nearer wall they are dotted.
+			const wall = surfaceGeometry(map.fn, 150, 60);
+			const glass = layeredSheetMesh(wall, { opacity: 0.5, grid: [0, 0], brightness: 0.95 });
 			beforeRender(() => glass.arrange(camera));
-			scene.add(glass.group);
+			scene.add(glass.group, depthOf(wall, 9.1, true));
 			const cx = buildFlat3D(ex.L, map, { edgeRadius: 0.0085, lift: 0.012, vertexSize: 0.028 });
 			scene.add(cx.group);
 			const row: Pt[] = [0, 1, 2, 3].map((i) => [i, 0]);

@@ -14,8 +14,9 @@
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import type * as THREE_NS from 'three';
+	import { laidHead, laidLine, on } from '$lib/three/lay';
 	import { glassMesh, glowTube, glowPoint, disposeTree, color, type PaletteName } from '$lib/three/materials';
-	import { surfaceGeometry, SurfaceCurve } from '$lib/three/surfaces';
+	import { surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import { t } from '$lib/i18n';
 	import { fovFitter, liftPoint, orientedTorus } from '$lib/figures/cohomology/cup-product/bands3d';
@@ -162,7 +163,7 @@
 			[(s: number) => [s, 0] as UV, 'gold'],
 			[(s: number) => [0, s] as UV, 'teal']
 		] as [Path, PaletteName][])
-			scene.add(glowTube(new SurfaceCurve(F, path, 0.004), { color: col, radius: 0.007, halo: false, segments: 200, closed: true }));
+			scene.add(laidLine(on(F), path, { color: col, width: 0.007, n: 200, hidden: 0.7 }));
 
 		const at = (p: UV, lift: number) => liftPoint(F, p[0], p[1], lift);
 
@@ -194,7 +195,7 @@
 			};
 			g.add(sheet(pos, idx, 0.34));
 			g.add(glowTube(new THREE.CatmullRomCurve3(top, true), { color: col, radius: 0.014, haloScale: 3, segments: 260 }));
-			g.add(glowTube(new SurfaceCurve(F, path, 0.008), { color: col, radius: 0.01, halo: false, segments: 260, closed: true }));
+			g.add(laidLine(on(F), path, { color: col, width: 0.01, n: 260 }));
 			const tri: number[] = [];
 			const [sx, sy] = [2 * Math.PI * 0.62, 2 * Math.PI * 2];
 			for (const { foot, tip } of teeth(path, many, 0.15, sx, sy)) {
@@ -247,16 +248,9 @@
 			labels = [];
 			parts = new THREE.Group();
 			parts.add(fenceRibbon(s.fence, COLOR[s.kind], s.kind === 'small' ? 14 : s.kind === 'alpha' ? 40 : 18));
-			parts.add(glowTube(new SurfaceCurve(F, s.loop, 0.022), { color: 'violet', radius: 0.028, closed: true, segments: 320 }));
+			parts.add(laidLine(on(F), s.loop, { color: 'violet', width: 0.024, n: 320, hidden: 1.4, lift: 0.004, order: 9 }));
 			// two arrowheads along the loop
-			for (const s0 of [s.arrow, s.arrow + 0.5]) {
-				const tip = at(s.loop(s0 + 1e-3), 0.03);
-				const dir = tip.P.clone().sub(at(s.loop(s0 - 1e-3), 0.03).P).normalize();
-				const cone = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.22, 20), new THREE.MeshBasicMaterial({ color: color('violet') }));
-				cone.position.copy(tip.P);
-				cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
-				parts.add(cone);
-			}
+			for (const s0 of [s.arrow, s.arrow + 0.5]) parts.add(laidHead(on(F), s.loop, s0, { color: 'violet', size: 0.24, lift: 0.004, order: 9.5 }));
 			ctx.camera.updateMatrixWorld();
 			const ink = Array.from({ length: 160 }, (_, i) => ctx.project(at(s.loop(i / 160), 0.03).P));
 			for (const x of s.xs) {

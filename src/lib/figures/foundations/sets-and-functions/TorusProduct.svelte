@@ -8,8 +8,9 @@
 	import * as THREE from 'three';
 	import Scene3D, { type SceneContext, type LabelHandle } from '$lib/components/three/Scene3D.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
-	import { glassMesh, glowTube, glowPoint, disposeTree } from '$lib/three/materials';
-	import { torus, surfaceGeometry, SurfaceCurve } from '$lib/three/surfaces';
+	import { glassMesh, glowPoint } from '$lib/three/materials';
+	import { Laid, on } from '$lib/three/lay';
+	import { torus, surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import { t, num } from '$lib/i18n';
 
@@ -28,8 +29,9 @@
 		const f = torus(1.6, 0.62);
 		scene.add(glassMesh(surfaceGeometry(f, 160, 64), { opacity: 0.55, grid: [36, 16], gridStrength: 0.22 }));
 
-		let rowTube: THREE.Object3D | null = null;
-		let colTube: THREE.Object3D | null = null;
+		const row = new Laid({ color: 'gold', width: 0.018, n: 120 });
+		const col = new Laid({ color: 'teal', width: 0.018, n: 200 });
+		scene.add(row.group, col.group);
 		const dot = glowPoint([0, 0, 0], { color: 'ivory', size: 0.08 });
 		scene.add(dot);
 		const lbl: LabelHandle = label([0, 0, 0], '', {});
@@ -39,15 +41,8 @@
 		function set(th: number, ph: number) {
 			const u = 1 - ph / 360; // anticlockwise as the camera sees it from above
 			const v = th / 360;
-			for (const old of [rowTube, colTube]) {
-				if (old) {
-					scene.remove(old);
-					disposeTree(old);
-				}
-			}
-			rowTube = glowTube(new SurfaceCurve(f, (s) => [u, s], 0.014), { color: 'gold', closed: true, radius: 0.026, segments: 90 });
-			colTube = glowTube(new SurfaceCurve(f, (s) => [s, v], 0.014), { color: 'teal', closed: true, radius: 0.026, segments: 180 });
-			scene.add(rowTube, colTube);
+			row.lay(on(f), (s) => [u, s], { hidden: 1.3 });
+			col.lay(on(f), (s) => [s, v], { hidden: 1.3 });
 			f(u, v, p);
 			dot.position.copy(p);
 			// put the label just outside the surface

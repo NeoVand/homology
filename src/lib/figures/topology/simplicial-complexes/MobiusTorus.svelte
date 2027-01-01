@@ -8,8 +8,9 @@
 	import Svg from '$lib/components/svg/Svg.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
-	import { glassMesh, glowTube, setGlowColor, disposeTree, iridescent } from '$lib/three/materials';
-	import { torus, surfaceGeometry, SurfaceCurve, surfaceNormal } from '$lib/three/surfaces';
+	import { laidLine, on } from '$lib/three/lay';
+	import { glassMesh, setGlowColor, disposeTree, iridescent } from '$lib/three/materials';
+	import { torus, surfaceGeometry, surfaceNormal } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import { num, t } from '$lib/i18n';
 	import { latticeLabel, latticePoint, latticeUV, torus7Triangles, csaszarByLabel } from './data';
@@ -148,8 +149,7 @@
 				].find(([da, db]) => latticeLabel(a + da, b + db) === e)!;
 				const A = uvOf(a, b);
 				const B = uvOf(a + d[0], b + d[1]);
-				const curve = new SurfaceCurve(fn, (x) => [A[0] + (B[0] - A[0]) * x, A[1] + (B[1] - A[1]) * x], 0.014);
-				const tube = glowTube(curve, { color: 0xe9e1cc, radius: 0.019, segments: 40, radialSegments: 8, halo: true, haloScale: 2.6, intensity: 0.85 });
+				const tube = laidLine(on(fn), (x) => [A[0] + (B[0] - A[0]) * x, A[1] + (B[1] - A[1]) * x], { color: 0xe9e1cc, width: 0.015, n: 48, intensity: 0.85 });
 				g.add(tube);
 				return tube;
 			});

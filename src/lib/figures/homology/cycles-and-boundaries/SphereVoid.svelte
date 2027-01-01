@@ -7,8 +7,9 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
-	import { glassMesh, glowTube, shaderColor, dayDefine, glowBlending } from '$lib/three/materials';
-	import { sphere, surfaceGeometry, SurfaceCurve } from '$lib/three/surfaces';
+	import { Laid, on } from '$lib/three/lay';
+	import { glassMesh, shaderColor, dayDefine, glowBlending } from '$lib/three/materials';
+	import { sphere, surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { isFa, t } from '$lib/i18n';
@@ -31,18 +32,9 @@
 		scene.add(glass);
 		const mats = glass.userData.materials as THREE_NS.ShaderMaterial[];
 
-		// latitude loops, cached by whole degrees
-		const loops = new Map<number, THREE_NS.Group>();
-		const loopAt = (d: number) => {
-			if (!loops.has(d)) {
-				const v = d / 180;
-				const tube = glowTube(new SurfaceCurve(f, (s) => [s, v], 0.014), { color: 'teal', closed: true, radius: 0.028, segments: 128 });
-				tube.visible = false;
-				loops.set(d, tube);
-				scene.add(tube);
-			}
-			return loops.get(d)!;
-		};
+		// the loop, a circle of latitude
+		const loop = new Laid({ color: 'teal', width: 0.02, n: 180 });
+		scene.add(loop.group);
 
 		// a round body seen as a soft glow (the void) or as solid stuff (the ball)
 		const body = (color: 'rose' | 'teal', solid: boolean) => {
@@ -123,11 +115,9 @@
 			}
 		};
 		function showLoop(d: number) {
-			const dd = Math.max(8, Math.min(172, Math.round(d)));
-			loopAt(lastDeg).visible = false;
-			loopAt(dd).visible = cur.mode === 'loop';
-			lastDeg = dd;
-			setCap(dd, cur.other, cur.mode === 'loop');
+			lastDeg = Math.max(8, Math.min(172, d));
+			loop.lay(on(f), (s) => [s, lastDeg / 180], { opacity: cur.mode === 'loop' ? 1 : 0, hidden: 1.3 });
+			setCap(lastDeg, cur.other, cur.mode === 'loop');
 		}
 		beforeRender(() => {
 			// γ stands at the loop's right-hand end, however the sphere has been turned

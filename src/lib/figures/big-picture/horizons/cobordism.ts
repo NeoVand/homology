@@ -111,15 +111,22 @@ const unit = (v: V3): V3 => {
 	return [v[0] / l, v[1] / l, v[2] / l];
 };
 
-/** the outward normal of the pants at a point: the gradient of |w² − 1|² − ρ(h)² */
-function pantsNormal([X, h, Y]: V3): V3 {
-	const F = (a: number, b: number, c: number) => {
+/** Each surface again as the places where a function is zero; the function goes on beyond the rims. Positive outside. */
+export function field(kind: Kind): (x: number, y: number, z: number) => number {
+	if (kind === 'dome') return (x, y, z) => (x * x + z * z) / 1.15 ** 2 + ((y + 0.7) / 1.25) ** 2 - 1;
+	if (kind === 'arch') return (x, y, z) => (Math.hypot(x, y + ARCH_DOWN) - R) ** 2 + z * z - r * r;
+	return (a, b, c) => {
 		const x = a / widthX(b);
 		const y = c / widthY(b);
 		const re = x * x - y * y - 1;
 		const im = 2 * x * y;
 		return re * re + im * im - level(b) ** 2;
 	};
+}
+
+/** the outward normal of the pants at a point: the gradient of |w² − 1|² − ρ(h)² */
+function pantsNormal([X, h, Y]: V3): V3 {
+	const F = field('pants');
 	const e = 1e-4;
 	return unit([F(X + e, h, Y) - F(X - e, h, Y), F(X, h + e, Y) - F(X, h - e, Y), F(X, h, Y + e) - F(X, h, Y - e)]);
 }

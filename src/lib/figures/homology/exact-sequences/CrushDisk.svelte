@@ -4,14 +4,14 @@
 	// fundamental 2-cycle of S² = D²/S¹.
 	import { onMount } from 'svelte';
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { iridescent, glowTube, glowPoint, disposeTree } from '$lib/three/materials';
+	import { depthOf, Laid } from '$lib/three/lay';
+	import { iridescent, glowPoint } from '$lib/three/materials';
 	import { tex } from '$lib/katex/render';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { t } from '$lib/i18n';
 	import { fitCamera, isNarrow } from '../invariance/three-fit';
-	import { FnCurve } from '../invariance/curves';
 	import type * as THREE_NS from 'three';
 
 	let crush = $state(0.55);
@@ -64,7 +64,8 @@
 		scene.add(back, front);
 
 		const tmp = new THREE.Vector3();
-		let rim: THREE_NS.Object3D | null = null;
+		const rim = new Laid({ color: 'gold', n: 180, order: 9.2, least: 0.9 });
+		scene.add(depthOf(geo, 9.1, true), rim.group);
 		const pole = glowPoint([0, 0, 0], { color: 'gold', size: 0.08, halo: 10 });
 		scene.add(pole);
 		const lblDisk = label([0, 0, 0], tex('D^2'), { className: 'violet' });
@@ -91,15 +92,8 @@
 			geo.attributes.uv.needsUpdate = true;
 			geo.computeVertexNormals();
 			geo.computeBoundingSphere();
-			if (rim) {
-				scene.remove(rim);
-				disposeTree(rim);
-				rim = null;
-			}
-			if (s < 0.985) {
-				rim = glowTube(new FnCurve((q, out) => morph(1, 2 * Math.PI * q, s, out)), { color: 'gold', closed: true, radius: 0.03 * (1 - 0.6 * s), segments: 160 });
-				scene.add(rim);
-			}
+			// the rim is the edge of the sheet: its line lies in the sheet and stops where the sheet stops
+			rim.lay((a, r, out) => morph(r, 2 * Math.PI * a, s, out), (q) => [q, 1], { opacity: s < 0.985 ? 1 : 0, width: 0.044 * (1 - 0.5 * s), hidden: 1.3, border: (_, r) => 1 - r });
 			morph(1, 0, s, tmp);
 			const rimPt = tmp.clone();
 			morph(0, 0, s, tmp);

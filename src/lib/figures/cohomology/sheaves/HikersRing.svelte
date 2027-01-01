@@ -14,6 +14,7 @@
 	import { onDestroy } from 'svelte';
 	import { num, t } from '$lib/i18n';
 	import { tex } from '$lib/katex/render';
+	import { laidHead, laidLine, on, type Way } from '$lib/three/lay';
 	import { color, glassMesh, glowCore, glowTube, setGlowColor } from '$lib/three/materials';
 	import { surfaceGeometry, type SurfaceFn } from '$lib/three/surfaces';
 	import type * as THREE_NS from 'three';
@@ -65,19 +66,9 @@
 		scene.add(water);
 
 		// the trail, and arrowheads showing which way we walk
-		const trail: THREE_NS.Vector3[] = [];
-		for (let d = 0; d < 360; d += 2) trail.push(P(d, rim(d) + 0.02));
-		scene.add(glowTube(new THREE.CatmullRomCurve3(trail, true), { color: 'ivory', radius: 0.012, closed: true, intensity: 0.75, halo: false }));
-		const cone = new THREE.ConeGeometry(0.055, 0.17, 16);
-		const coneMat = glowCore('ivory', 0.9);
-		for (const d of [90, 210, 330]) {
-			const m = new THREE.Mesh(cone, coneMat);
-			const a = P(d, rim(d) + 0.03);
-			m.position.copy(a);
-			m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), P(d + 3, rim(d + 3) + 0.03).sub(a).normalize());
-			m.renderOrder = 5;
-			scene.add(m);
-		}
+		const trail: Way = (x) => [x, (R - 0.02) / 2.68];
+		scene.add(laidLine(on(crater), trail, { color: 'ivory', width: 0.011, n: 260, intensity: 0.65 }));
+		for (const d of [90, 210, 330]) scene.add(laidHead(on(crater), trail, d / 360, { color: 'ivory', size: 0.19, intensity: 0.8 }));
 
 		// a profile: a glowing line with a curtain of light hanging from it
 		function profile(k: number, drifts: boolean) {
@@ -159,8 +150,6 @@
 			dispose() {
 				api = null;
 				unfit();
-				cone.dispose();
-				coneMat.dispose();
 				barGeo.dispose();
 			}
 		};

@@ -5,7 +5,8 @@
 	// its own mirror image. Two laps undo the flip. Play the walk, or take the
 	// creature and drag it along the band yourself.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
-	import { glowTube, color } from '$lib/three/materials';
+	import { depthOf, laidLine } from '$lib/three/lay';
+	import { color } from '$lib/three/materials';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
@@ -47,9 +48,11 @@
 			const mesh = layeredSheetMesh(sheet.geometry, { opacity: 0.6, grid: [48, 6], gridStrength: 0.36 });
 			mesh.setEdges([{ on: 0 }, { on: 0 }, { on: -1 }, { on: -1 }]);
 			ctx.beforeRender(() => bands[b].visible && mesh.arrange(ctx.camera));
-			bands[b].add(mesh.group);
-			const core = Array.from({ length: 160 }, (_, i) => new THREE.Vector3(...X(b, (TAU * i) / 160, 0)));
-			bands[b].add(glowTube(new THREE.CatmullRomCurve3(core, true), { color: 'gold', radius: 0.014, closed: true, segments: 320, intensity: 0.7 }));
+			bands[b].add(
+				mesh.group,
+				depthOf(sheet.geometry, 9.1, true),
+				laidLine((u, w, out) => out.set(...X(b, TAU * u, w)), (x) => [x, 0], { color: 'gold', width: 0.011, n: 240, intensity: 0.8, order: 9.2, least: 0.6 })
+			);
 			scene.add(bands[b]);
 		}
 

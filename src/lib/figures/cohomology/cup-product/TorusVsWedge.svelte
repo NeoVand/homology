@@ -4,7 +4,8 @@
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
 	import { glassMesh, glowPoint, glowTube } from '$lib/three/materials';
-	import { sphere, surfaceGeometry, SurfaceCurve } from '$lib/three/surfaces';
+	import { laidLine, on } from '$lib/three/lay';
+	import { sphere, surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import { bandMesh, crossingPatch, orientedTorus, type UV } from './bands3d';
 	import { t as say } from '$lib/i18n';
@@ -22,8 +23,8 @@
 		const f = orientedTorus(1.0, 0.4);
 		T.add(glassMesh(surfaceGeometry(f, 150, 60), { opacity: 0.8, grid: [40, 16], gridStrength: 0.18 }));
 		const loopsT = new THREE.Group();
-		loopsT.add(glowTube(new SurfaceCurve(f, (t) => [t, 0.34], 0.012), { color: 'gold', closed: true, radius: 0.026 }));
-		loopsT.add(glowTube(new SurfaceCurve(f, (t) => [0.14, t], 0.012), { color: 'teal', closed: true, radius: 0.026 }));
+		loopsT.add(laidLine(on(f), (t) => [t, 0.34], { color: 'gold', width: 0.019, n: 140, hidden: 1.3 }));
+		loopsT.add(laidLine(on(f), (t) => [0.14, t], { color: 'teal', width: 0.019, n: 220, hidden: 1.3 }));
 		T.add(loopsT);
 		const prodT = new THREE.Group();
 		// each fence crosses the loop of its own colour once: α runs along b, β along a

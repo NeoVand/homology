@@ -4,17 +4,16 @@
 	// punctured torus → figure eight (the rim of the puncture becomes aba⁻¹b⁻¹).
 	import Scene3D, { type SceneContext, type LabelHandle } from '$lib/components/three/Scene3D.svelte';
 	import { fitCamera } from '$lib/figures/homology/invariance/three-fit';
-	import { glowTube, glowPoint } from '$lib/three/materials';
+	import { Laid, laidLine, on, type Emb } from '$lib/three/lay';
+	import { glowPoint } from '$lib/three/materials';
 	import { glass as glassGroup } from './glass';
-	import { SurfaceCurve, surfaceNormal } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import { t as tr } from '$lib/i18n';
 	import Controls from '$lib/components/ui/Controls.svelte';
 	import Segmented from '$lib/components/ui/Segmented.svelte';
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import GluingSquare from '$lib/components/svg/GluingSquare.svelte';
-	import { DynTube } from '$lib/three/dynTube';
-	import { annulusModel, diskModel, mobiusModel, puncturedTorusModel } from './retract';
+	import { annulusModel, diskModel, mobiusModel, puncturedTorusModel, type RetractModel } from './retract';
 
 	type Mode = 'disk' | 'annulus' | 'mobius' | 'torus';
 	let mode = $state<Mode>('torus');
@@ -48,14 +47,19 @@
 		const labels: Record<Mode, LabelHandle[]> = { disk: [], annulus: [], mobius: [], torus: [] };
 		const glass = (geo: Parameters<typeof glassGroup>[0], grid: [number, number], opacity = 0.82) =>
 			glassGroup(geo, { opacity, grid, gridStrength: 0.34 });
-		const tmp = new THREE.Vector3();
-		const nrm = new THREE.Vector3();
+		// the lines lie in the spaces themselves; an edge keeps only the half of its line that is on its own space
+		const as =
+			(m: RetractModel, time: number): Emb =>
+			(a, b, out) =>
+				m.point(a, b, time, out);
+		const inside = (_a: number, b: number) => Math.min(b, 1 - b);
+		const edge = (n: number) => new Laid({ color: 'teal', width: 0.028, n, least: 0.9 });
 
 		// ── disk → point
 		const disk = diskModel();
 		const diskMesh = glass(disk.geometry, [24, 6]);
 		groups.disk.add(diskMesh);
-		const diskRim = new DynTube(160, { color: 'teal', closed: true, radius: 0.022 });
+		const diskRim = edge(160);
 		groups.disk.add(diskRim.group, glowPoint([0, 0, 0], { color: 'gold', size: 0.07 }));
 		labels.disk.push(ctx.label([0, -0.5, 0], tr('a point', 'یک نقطه'), { className: 'gold' }));
 
@@ -63,15 +67,9 @@
 		const ann = annulusModel();
 		const annMesh = glass(ann.geometry, [36, 6]);
 		groups.annulus.add(annMesh);
-		groups.annulus.add(
-			glowTube(new SurfaceCurve((u, _v, p) => p.set(ann.rc * Math.cos(2 * Math.PI * u), 0.004, ann.rc * Math.sin(2 * Math.PI * u)), (s) => [s, 0], 0), {
-				color: 'gold',
-				closed: true,
-				radius: 0.03
-			})
-		);
-		const annIn = new DynTube(200, { color: 'teal', closed: true, radius: 0.02 });
-		const annOut = new DynTube(200, { color: 'teal', closed: true, radius: 0.02 });
+		groups.annulus.add(laidLine(as(ann, 0), (s) => [s, 0.5], { color: 'gold', width: 0.021, n: 200 }));
+		const annIn = edge(200);
+		const annOut = edge(200);
 		groups.annulus.add(annIn.group, annOut.group);
 		labels.annulus.push(ctx.label([0, 0, 0], tex('S^1'), { className: 'gold' }));
 
@@ -79,14 +77,8 @@
 		const mob = mobiusModel();
 		const mobMesh = glass(mob.geometry, [48, 6]);
 		groups.mobius.add(mobMesh);
-		groups.mobius.add(
-			glowTube(new SurfaceCurve((u, _v, p) => p.set(mob.R * Math.cos(2 * Math.PI * u), 0, mob.R * Math.sin(2 * Math.PI * u)), (s) => [s, 0], 0), {
-				color: 'gold',
-				closed: true,
-				radius: 0.03
-			})
-		);
-		const mobEdge = new DynTube(400, { color: 'teal', closed: true, radius: 0.02 });
+		groups.mobius.add(laidLine(as(mob, 0), (s) => [s, 0.5], { color: 'gold', width: 0.021, n: 240, least: 0.9 }));
+		const mobEdge = edge(360);
 		groups.mobius.add(mobEdge.group);
 		labels.mobius.push(ctx.label([0, 0, 0], tr('core circle', 'دایرهٔ مرکزی'), { className: 'gold' }));
 
@@ -96,10 +88,10 @@
 		groups.torus.add(torMesh);
 		const [ou, ov] = tor.offset;
 		groups.torus.add(
-			glowTube(new SurfaceCurve(tor.f, (s) => [s + ou, ov], -0.016), { color: 'gold', closed: true, radius: 0.034, segments: 160 }),
-			glowTube(new SurfaceCurve(tor.f, (s) => [ou, s + ov], -0.016), { color: 'teal', closed: true, radius: 0.034, segments: 260 })
+			laidLine(on(tor.f), (s) => [s + ou, ov], { color: 'gold', width: 0.024, n: 160, hidden: 1.3 }),
+			laidLine(on(tor.f), (s) => [ou, s + ov], { color: 'teal', width: 0.024, n: 260, hidden: 1.3 })
 		);
-		const rim = new DynTube(320, { color: 'rose', closed: true, radius: 0.02 });
+		const rim = new Laid({ color: 'rose', width: 0.018, n: 320, least: 0.9 });
 		groups.torus.add(rim.group);
 		const ptA = new THREE.Vector3();
 		tor.f(0.75, ((ov % 1) + 1) % 1, ptA);
@@ -107,17 +99,6 @@
 		const ptB = new THREE.Vector3();
 		tor.f(((ou % 1) + 1) % 1, 0.25, ptB);
 		labels.torus.push(ctx.label([ptB.x, ptB.y - 0.42, ptB.z + 0.1], tex('b'), { className: 'teal' }));
-
-		function fillRing(tube: DynTube, fn: (s: number, target: InstanceType<typeof THREE.Vector3>) => void, lift = 0) {
-			const n = tube.samples;
-			for (let i = 0; i < n; i++) {
-				fn(i / n, tmp);
-				tube.points[i * 3] = tmp.x;
-				tube.points[i * 3 + 1] = tmp.y + lift;
-				tube.points[i * 3 + 2] = tmp.z;
-			}
-			tube.update();
-		}
 
 		api = {
 			set(m, tt) {
@@ -129,40 +110,28 @@
 				if (m === 'disk') {
 					disk.setT(tt);
 					diskMesh.visible = tt < 0.995;
-					diskRim.visible = tt < 0.985;
-					if (diskRim.visible) fillRing(diskRim, (s, p) => disk.point(s, 1, tt, p), 0.004);
+					diskRim.lay(as(disk, tt), (s) => [s, 1], { opacity: tt < 0.985 ? 1 : 0, border: (_, b) => 1 - b });
 				} else if (m === 'annulus') {
 					ann.setT(tt);
 					annMesh.visible = tt < 0.995;
 					// at the very end only the gold circle is left
-					annIn.visible = annOut.visible = tt < 0.985;
-					fillRing(annIn, (s, p) => ann.point(s, 0, tt, p), 0.006);
-					fillRing(annOut, (s, p) => ann.point(s, 1, tt, p), 0.006);
+					[annIn, annOut].forEach((l, k) => l.lay(as(ann, tt), (s) => [s, k], { opacity: tt < 0.985 ? 1 : 0, border: inside }));
 				} else if (m === 'mobius') {
 					mob.setT(tt);
 					mobMesh.visible = tt < 0.995;
-					mobEdge.visible = tt < 0.985;
-					fillRing(mobEdge, (s, p) => {
-						const x = s * 2;
-						mob.point(x < 1 ? x : x - 1, x < 1 ? 0 : 1, tt, p);
-					});
+					// (twice around, and the one edge closes up)
+					mobEdge.lay(as(mob, tt), (s) => [2 * s, 0], { opacity: tt < 0.985 ? 1 : 0, border: inside });
 				} else {
 					tor.setT(tt);
 					torMesh.visible = tt < 0.997;
-					rim.visible = tt < 0.985;
-					const n = rim.samples;
-					for (let i = 0; i < n; i++) {
-						const [u, v] = tor.square(i / n, 0, tt);
-						const uu = (((u + ou) % 1) + 1) % 1;
-						const vv = (((v + ov) % 1) + 1) % 1;
-						tor.f(uu, vv, tmp);
-						surfaceNormal(tor.f, uu, vv, nrm);
-						tmp.addScaledVector(nrm, -0.02);
-						rim.points[i * 3] = tmp.x;
-						rim.points[i * 3 + 1] = tmp.y;
-						rim.points[i * 3 + 2] = tmp.z;
-					}
-					rim.update();
+					rim.lay(
+						on(tor.f),
+						(s) => {
+							const [u, v] = tor.square(s, 0, tt);
+							return [u + ou, v + ov];
+						},
+						{ opacity: tt < 0.985 ? 1 : 0, hidden: 1.3 }
+					);
 				}
 				ctx.invalidate();
 			}

@@ -7,6 +7,7 @@
 	// The picture is turned so that θ = π, where a large wobble folds the graph back,
 	// faces the reader. The state `phiDeg` is the place of y in the picture.
 	import Scene3D, { type SceneContext } from '$lib/components/three/Scene3D.svelte';
+	import { Laid, laidLine, onSurface } from '$lib/three/lay';
 	import { glassMesh, glowTube, glowPoint, disposeTree, color } from '$lib/three/materials';
 	import { cylinder, surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
@@ -55,7 +56,13 @@
 		scene.add(glowTube(new RingCurve(R, ringY), { color: 'blue', closed: true, radius: 0.022, intensity: 0.9 }));
 		label([-R - 0.72, ringY - 0.12, 0.1], t('target circle', 'دایرهٔ مقصد'), { className: 'blue small' });
 
-		let graph: THREE_NS.Object3D | null = null;
+		const graph = new Laid({ color: 'gold', width: 0.018, n: 420 });
+		scene.add(graph.group);
+		/** onto the cylinder */
+		const bring = (p: THREE_NS.Vector3, normal: THREE_NS.Vector3) => {
+			normal.set(p.x, 0, p.z).normalize();
+			p.set(R * normal.x, p.y, R * normal.z);
+		};
 		let seam: THREE_NS.Object3D | null = null;
 
 		// target line and preimage beads
@@ -93,21 +100,16 @@
 		const botLbl = label([0, 0, 0], tex('\\theta = 0'), { className: 'small' });
 
 		function rebuild() {
-			if (graph) {
-				scene.remove(graph);
-				disposeTree(graph);
-			}
 			if (seam) {
 				scene.remove(seam);
 				disposeTree(seam);
 			}
-			graph = glowTube(new GraphOnCylinder(n, wob, R, Y0, H, base), { color: 'gold', radius: 0.024, segments: 420, radialSegments: 8 });
-			scene.add(graph);
+			graph.lay(...onSurface(new GraphOnCylinder(n, wob, R, Y0, H, base), bring, false), { hidden: 1.3 });
 			// the domain is a circle: the top end is the same point as the bottom end
 			const ang0 = base;
 			const p0 = new THREE.Vector3(R * Math.cos(ang0), Y0, R * Math.sin(ang0));
 			const p1 = new THREE.Vector3(R * Math.cos(ang0), Y0 + H, R * Math.sin(ang0));
-			seam = glowTube(new THREE.LineCurve3(p0, p1), { color: 'gold', radius: 0.006, segments: 1, intensity: 0.35, halo: false });
+			seam = laidLine(...onSurface(new THREE.LineCurve3(p0, p1), bring, false), { color: 'gold', width: 0.006, n: 2, intensity: 0.45 });
 			scene.add(seam);
 			// beside the ends of the curve, on the side it does not take
 			const side = n < 0 ? -1 : 1;

@@ -7,8 +7,9 @@
 	import Timeline from '$lib/components/ui/Timeline.svelte';
 	import Toggle from '$lib/components/ui/Toggle.svelte';
 	import TeX from '$lib/components/prose/TeX.svelte';
-	import { glassMesh, glowTube } from '$lib/three/materials';
-	import { cylinder, surfaceGeometry, SurfaceCurve } from '$lib/three/surfaces';
+	import { Laid, laidLine, on } from '$lib/three/lay';
+	import { glassMesh } from '$lib/three/materials';
+	import { cylinder, surfaceGeometry } from '$lib/three/surfaces';
 	import { tex } from '$lib/katex/render';
 	import { isFa, t } from '$lib/i18n';
 	import { bandMaterial, besideRing, fitOnNarrow } from './three-extras';
@@ -41,34 +42,25 @@
 		U.uA.value = VA;
 		U.uFreq.value = 3;
 
-		scene.add(glowTube(new SurfaceCurve(f, (s) => [s, VA], 0.012), { color: 'gold', closed: true, radius: 0.026, segments: 160 }));
+		const LINE = { color: 'gold', width: 0.019, n: 200, hidden: 1.3 } as const;
+		scene.add(laidLine(on(f), (s) => [s, VA], LINE));
 		const lblA = label([0, 0, 0], tex('A'), { className: 'gold' });
 		const lblB = label([0, 0, 0], tex('B'), { className: 'gold' });
 
-		// loop B is built at v = 0.5, straight and wiggly, and moved along the axis
-		const bGroup = new THREE.Group();
-		scene.add(bGroup);
-		const [straight, wavy] = [0, WIGGLE].map((w) => {
-			const tube = glowTube(new SurfaceCurve(f, (s) => [s, 0.5 + w * Math.sin(2 * Math.PI * 3 * s)], 0.012), {
-				color: 'gold',
-				closed: true,
-				radius: 0.026,
-				segments: 200
-			});
-			bGroup.add(tube);
-			return tube;
-		});
+		// loop B lies in the wall too, wherever it is
+		const loopB = new Laid(LINE);
+		scene.add(loopB.group);
 
 		const target = { vB, wiggle };
 		let shown = vB;
 		const place = () => {
 			const v = Math.min(shown, 0.997 - target.wiggle);
-			bGroup.position.y = (v - 0.5) * H;
 			U.uB.value = v;
+			loopB.lay(on(f), (s) => [s, v + target.wiggle * Math.sin(2 * Math.PI * 3 * s)], { hidden: 1.3, border: (_, w) => 1 - w });
 		};
 		beforeRender(() => {
 			besideRing(camera, RAD + 0.34, (VA - 0.5) * H, lblA.position);
-			besideRing(camera, RAD + 0.34, bGroup.position.y, lblB.position);
+			besideRing(camera, RAD + 0.34, (U.uB.value - 0.5) * H, lblB.position);
 		});
 		onFrame(() => {
 			if (Math.abs(target.vB - shown) < 1e-4) return false;
@@ -81,8 +73,6 @@
 			set(v, w, on) {
 				target.vB = v;
 				target.wiggle = w;
-				straight.visible = w === 0;
-				wavy.visible = w > 0;
 				U.uAmp.value = w;
 				U.uOn.value = on ? 1 : 0;
 				place();
