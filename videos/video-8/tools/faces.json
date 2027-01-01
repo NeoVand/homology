@@ -211,10 +211,10 @@ null,
 "headsize": 128,
 "headtop": 330,
 "top": 560,
-"size": 76,
+"size": 72,
 "align": "left",
-"x": 275,
-"nx": 135,
+"x": 262,
+"nx": 132,
 "lead": 2.85,
 "nums": [
 null,
@@ -229,7 +229,7 @@ null,
 "$U_i\\in\\mathcal{T}\\Rightarrow\\bigcup_i U_i\\in\\mathcal{T}$"
 ],
 "lx": [
-150
+146
 ]
 },
 "es": {
@@ -311,11 +311,11 @@ null,
 "headsize": 128,
 "headtop": 330,
 "top": 640,
-"size": 64,
+"size": 68,
 "align": "left",
-"x": 240,
-"nx": 120,
-"lead": 3.3,
+"x": 214,
+"nx": 122,
+"lead": 3.1,
 "nums": [
 "I",
 "II",
