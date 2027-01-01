@@ -81,6 +81,8 @@ so that this doesn't happen again.
 - **Same subject, same scene: the camera moves on.** The dark is only for a new subject. Never fade to black and come back to the same board.
   Between two scene files that works like this: the first one doesn't fade, the second one begins with exactly its last picture (same camera, same formulas) and moves on from there. `seam.mjs` compares the two pictures: the difference must be 0.0. Then the pair goes into `glide` in `film-vN.json`. Where only the light differs, overlap by half a second and use `same`.
 - **A name or a first thing stands in the middle and makes room** (`slide.ts`) about a second before its neighbor comes.
+- **Flat becomes curved**: one smooth map (`aroundBall` in `peano.ts`: the square laid around a ball from the front), at least three seconds, the ribbon's direction computed from the cloth itself at every moment, its far side dimmed to a sixth. A plain mix of two positions gives creases, and lines that break into dots.
+- **A normal of length nought turns the whole face black** (the middle of a round lid, the pole of a ball). Look at the lids of every new model enlarged.
 - Something that becomes visible in front of or around another thing hides it at once, even when it's still nearly transparent. So it grows (a sphere from inside the cloth, a dome from a flat disk) instead of fading in.
 - **Nothing cross-fades with something else in the same place.** First the old thing goes, then the night, then the new thing.
 - **What moves, moves continuously**: a radius goes round three times, a ball flies every jump, a slice leaves towards us and the edges close where it was.
