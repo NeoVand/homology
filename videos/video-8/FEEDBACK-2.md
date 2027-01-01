@@ -163,3 +163,60 @@
 > And for the last part, as I have already mentioned, the whole llama turning around doesn't work. Also, the llamas in the field, they're all moving with respect to the field in a weird way that doesn't work. You could use a 3D model for the landscape with llamas. I think that would work better. 
 >
 > All right, with all of this, get started with remaking the video.
+
+## Where each point is answered (third version, 31:57)
+
+| Point | Answer | Where |
+| --- | --- | --- |
+| frame sequences bend the surroundings | people: two pictures, only the head dissolves inside a soft mask; animals: 3D models with bones | 0:02, 0:23 |
+| question mark with unclean caps | one single body, round at both ends | 0:28, 3:18, 25:31 |
+| the ball jumps to the ground | every jump is flown, the code refuses two landings at once | 1:06 |
+| writing on stones white | white everywhere, colours only where they help | 1:14 and all stones |
+| part 1 shown without notation | the page with the first printed equals signs, then Robert Recorde | 1:28 |
+| the building, the plate for the definition | built from single stones, level by level; the definition is the plan, a drawing in light | 1:38, 17:11 to 20:04, 30:17 |
+| dominoes flicker, too many, too early | few, large, ivory, one body each; they fall only when looked at | 1:55, 30:56 |
+| no time to read | measured by machine for every text (`readchk.mjs`); every scene stays longer | everywhere |
+| circles discontinuous | one radius that goes round three times | 2:36 |
+| the simpler fifth sentence gone too fast | 10 s, and the long one beside it | 3:26 |
+| Khayyam: typesetting, translation, who he was | two lines of equal length, English below, his calendar with its real months | 3:57 to 4:23 |
+| the trap | a fork in the road with a wall at its end: proof by contradiction, explained | 5:11 to 5:42 |
+| "no rectangle can exist" | said and written like that | 5:52 |
+| pixels | gone | |
+| inside a three-dimensional hyperbolic space | a flight through flat, hyperbolic and closed space, computed exactly from inside | 9:45 to 11:05 |
+| slice, hat, saddle | the slice leaves towards us, the edges close where it was; a new slice comes and is set in | 6:47 to 7:12 |
+| lines on the saddle might meet | the saddle grows over the whole picture | 7:30 |
+| Greenland | 10 s, on the map, then on the globe; Africa is 14 times as large | 7:50 |
+| all tiles the same size | said, and shown on two of them | 8:07 |
+| "true here as well" | each sentence lights up while it is tried in this world | 8:42 |
+| lines stick out of surfaces | the surface draws its lines itself: they end at its edge and are dotted behind (`lay.ts`) | 8:55, 9:20 |
+| sun in the dent, bent light | real depth, a computed straightest line, the star where it is and where we see it | 11:33 |
+| chess | one board, one shot, 3D llamas, taxi and gull on it | 11:50 to 12:31 |
+| better reasons for good rules | no contradiction, few, rich, useful | 12:12 to 12:45 |
+| stones with arcs | a small, orderly tree | 12:47 |
+| homotopy type theory, Lean, AI | said and shown, with a real Lean proof | 13:30 to 13:52 |
+| distance stone empty; rules; one line | written from the start, numbered, one line each, coloured points | 14:08, 14:18 |
+| edit distance | named, slow, every step coloured | 14:46 to 15:30 |
+| gull too busy | it glides | 15:52 |
+| "whatever keeps them" | "anything that satisfies these rules" | 14:35, 16:20 |
+| rules of homology longer | large, each line read | 16:31 |
+| "this rule and this rule" | each one lights up | 16:42 |
+| circles collide | drawn exactly, nothing touches | 16:50 |
+| question mark hops | it rests | |
+| "not a llama" | a small llama walks in and looks at us | 18:24 |
+| present | "one can see a bit farther", "follows directly" | 19:13 |
+| the pulled stone stays | it leaves the picture, and what stood on it turns back into its plan | 19:43 |
+| flowers in the tiles | gone | |
+| spacing of "if this, then that" | one line of type | 20:37 |
+| animals | heads in two clean curves | 20:47 |
+| cards: what was the promise? | it stands above them all the time | 22:15 |
+| coats and rain | no rain before the word, then the slippery road | 23:18 to 23:55 |
+| "iff" with a mask | the letters themselves dissolve and move | 24:18 |
+| "the edge of something", cap | the loop is cut: on the sphere a cap comes off, on the torus nothing does | 24:48 to 25:15 |
+| "homology can say no" | "can prove that two shapes are different, can't prove that they're the same" | 26:03 |
+| another lock | the same lock as on the doors | 26:31 |
+| Peano, "at least one" | "invented that symbol", "there exists at least one" | 26:53 |
+| statements stay, read symbol by symbol | they stay, each symbol with its words below | 27:10 to 27:52 |
+| loop dotted behind | yes | 27:23 |
+| reassure before the stairs | "don't worry if you don't know every step" | 28:17 |
+| basement | the floor opens: the rules for counting, then the nine axioms of sets | 29:41 to 30:01 |
+| landscape with llamas | a real moor in 3D; the llamas stand on it, and we walk round the last one | 31:08 to the end |

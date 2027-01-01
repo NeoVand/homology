@@ -303,3 +303,12 @@ In the book since 31 December 2026 (commits 7173b48, ae90b35, a70a5af, ed4aa40, 
 | ☐ | Figure | The llama, half black and half white, seen all around | The answer to the exercise with the train | 0.8, exercises | `half_turn.webp` |
 
 - **Animals that move (video 8, `routes/v8/anim.ts`, sheets in `static/v8`)**: llamas that walk out to the edge of the hyperbolic world and never arrive (chapter 0.8, the map of the other geometry); the llama that walks up to the word “lemma” and turns its head (WordDistance, 0.8.2); the llama that looks at the reader on the other side (exercise “Three people on a train”).
+
+## From video 8, third version (into chapter 0.8 and later ones, after sign-off)
+- **Flying through a space from inside** (`routes/v8/inside.ts`): flat, hyperbolic (five cubes around an edge), closed (eight cubes). Chapter 0.8 beside the map of the other geometry; again where spaces of three dimensions come.
+- **Cut along a loop** (`s_45.ts`, `surf.ts`): on the sphere a cap comes off, on the torus it stays in one piece. The best picture so far for why H₁ counts loops: chapters 3.1 and 3.5.
+- **The building from single stones** (`building.ts`): take one axiom away and see what turns back into its plan. Chapter 0.8, in place of the house picture.
+- **The staircase with its basement** (`steps.ts`, `s_60.ts`): eleven steps from “a sphere is not a torus” to the rules of adding, then counting, then the nine axioms of sets.
+- **Hat and saddle from one sheet** (`s_12.ts`): a slice out, a slice in. Chapters 0.8 and 4.8.
+- **Lines in a surface** (`lay.ts`): for every figure of the book in which a line lies on a ball, a torus or a saddle.
+- Smaller ones: the fork in the road (proof by contradiction), the map and the globe with Greenland, lemma, comma, llama (edit distance), the four cards, reading ∀ and ∃ symbol by symbol, the Lean proof, the moor with the llama that is black on one side.
