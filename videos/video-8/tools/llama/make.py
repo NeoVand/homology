@@ -62,7 +62,7 @@ vb,fb_=keep(v,f,plane(v)<.012); vh,fh=keep(*H,plane(H[0])>-.004)   # they overla
 vb=vb.astype(np.float32); vh=vh.astype(np.float32)
 tb=int(sys.argv[2]) if len(sys.argv)>2 else 46000
 if len(fb_)>tb: vb,fb_=fs.simplify(vb,fb_.astype(np.int32),target_count=tb)
-vh,fh=fs.simplify(vh,fh.astype(np.int32),target_count=76000)
+vh,fh=fs.simplify(vh,fh.astype(np.int32),target_count=int(sys.argv[3]) if len(sys.argv)>3 else 76000)
 V=np.concatenate([vb,vh]); F=np.concatenate([fb_,fh+len(vb)]); print('all',len(V),len(F))
 # put the points back on the surface, normals from the field
 def grad(P,e=.0015):
@@ -98,6 +98,7 @@ for s_,a in((.003,.34),(.008,.34),(.02,.25)): ah-=a*np.clip(1-field(V+N*s_)/s_,0
 ao=np.where(hd,np.clip(ah,.04,1),ao)
 ao=np.clip(ao,.12,1)
 out=dict(n=len(V),f=len(F),bones=[dict(name=b[0],a=J[b[1]],b=J[b[2]],parent=(idx[b[3]] if b[3] else -1)) for b in B],joints=J)
-with open('llama3.bin','wb') as g:
+NAME=sys.argv[4] if len(sys.argv)>4 else 'llama3'
+with open(NAME+'.bin','wb') as g:
     for a,t in((V,'<f4'),(N,'<f4'),(np.stack([T,ao,hoof,photo],-1),'<f4'),(o,'u1'),(np.round(w*255),'u1'),(F,'<u4')): g.write(a.astype(t).tobytes())
-json.dump(out,open('llama3.json','w')); import os; print(os.path.getsize('llama3.bin')/1e6,'MB')
+json.dump(out,open(NAME+'.json','w')); import os; print(os.path.getsize(NAME+'.bin')/1e6,'MB')
