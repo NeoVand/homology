@@ -3,7 +3,7 @@ import { THREE, type Shot, words, seg, win, key, lerp, clamp, V, ring, ball, set
 import { pic } from './pic';
 import { reel } from './reel';
 import { sunball } from './sunball';
-import { steps, RUN, RISE } from './steps';
+import { onStairs, steps, RUN, RISE } from './steps';
 import { ground } from './stairs';
 import { qmark, hops } from './qm';
 import { slab } from './slab';
@@ -22,7 +22,7 @@ export const shots: Record<string, Shot> = {
 				/* the camera goes to the window with the child, and comes back when the grown-up has to answer */
 				const z = key(t, [[-1, 1.05], [T.dirty, 1.14], [T.sun, 1.40], [T.does + 1.2, 1.46], [T.un - 0.9, 1.01], [s.b + 1, 1.05]]), px = key(t, [[-1, 20], [T.sun, 190], [T.does + 1.2, 215], [T.un - 0.9, 0], [s.b + 1, -20]]), py = key(t, [[-1, 8], [T.sun, 205], [T.does + 1.2, 225], [T.un - 0.9, 0], [s.b + 1, 0]]), W0 = 1920 * z, cx = 960 + px, cy = 540 + py, up = seg(t, 0.05, 1.3), end = 1 - seg(t, s.b - 0.6, s.b - 0.05);
 				const q = (x: number, y: number): [number, number] => [cx + (x - 960) * z, cy + (y - 540) * z], [x0, y0] = q(WIN[0] - 3, WIN[1] - 3), [x1, y1] = q(WIN[2] + 3, WIN[3] + 3), mx = (x0 + x1) / 2, my = (y0 + y1) / 2, vw = (y1 - y0) * 1.5 * 1.1, off = seg(t, SU, SU + 1.3);
-				VW.forEach((p, i) => { const kk = i ? seg(t, IN[i], IN[i] + 1.0) : 1, zz = 1 + 0.05 * clamp((t - (i ? IN[i] : 0)) / 9); p.at({ x: mx - 0.05 * vw + 10 * Math.sin(0.12 * t), y: my + (i === 2 ? 0.55 * vw * off : 0), w: vw * zz, k: kk * up * end * (i < 2 ? 1 - off : 1 - seg(off, 0.3, 0.95)), l: 0.95, clip: [x0, y0, x1, y1] }); });
+				VW.forEach((p, i) => { const kk = i ? seg(t, IN[i], IN[i] + 1.0) : 1, zz = 1 + 0.05 * clamp((t - (i ? IN[i] : 0)) / 9); p.at({ x: mx - 0.05 * vw + 10 * Math.sin(0.12 * t), y: my + (i === 2 ? 0.55 * vw * off : 0), w: vw * zz, k: kk * up * end * (i < 2 ? (t > IN[i + 1] + 1.0 ? 0 : 1) : 1 - seg(off, 0.3, 0.95)), l: 0.95, clip: [x0, y0, x1, y1] }); });
 				SUN.at(t, mx, lerp(y1 + 150 * z, my + 4, off), 0.315 * (y1 - y0), up * end * seg(off, 0, 0.25), { clip: [x0, y0, x1, y1] });
 				const tile = (o: any, a: [number, number, number, number], i: number, k: number) => { const A = q(a[0], a[1]), B = q(a[2], a[3]); o.at({ x: (A[0] + B[0]) / 2, y: (A[1] + B[1]) / 2, w: B[0] - A[0], k: k * up * end, rim: 0.92 }, i); };
 				R.at({ x: cx, y: cy, w: W0, k: up * end }); const a = t - T.idk + 0.42, gi = a < 0 ? 0 : SEQ[Math.min(SEQ.length - 1, Math.floor(a / 0.072))], ki = clamp((t - T.un - 0.1) / 0.075, 0, 12); tile(G, [1440, 304, 1920, 944], gi, a > 0 ? 1 : 0); tile(C, [208, 288, 496, 840], Math.floor(ki), ki > 0 ? 1 : 0);
@@ -34,7 +34,7 @@ export const shots: Record<string, Shot> = {
 	descend: {
 		a: T.math - 0.25, b: T.three - 0.3,
 		async make(s) {
-			const ST = await steps(s, ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12'], { land: 4.2 }), Q = qmark(ST.F.root, 30), S = ball(1.0) as any, TT = ring(0.80, 0.34) as any, SG = new THREE.Group(), TG = new THREE.Group(); SG.add(S); TG.add(TT); ST.F.root.add(SG, TG); s.add(new THREE.Group());
+			const ST = await steps(s, ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12'], { land: 4.2 }), Q = qmark(ST.F.root, 30), S = ball(1.0) as any, TT = ring(0.80, 0.34) as any, SG = new THREE.Group(), TG = new THREE.Group(); SG.add(onStairs(S)); TG.add(onStairs(TT)); ST.F.root.add(SG, TG); s.add(new THREE.Group());
 			const QL = [T.math + 0.95, T.sent + 0.05], L = [T.why + 0.02, T.rs + 0.55, T.le + 0.95, T.nx + 0.95, T.far + 0.55, T.far + 1.25, T.far + 1.95, T.far + 2.65];
 			s.on((t) => {
 				const up = seg(t, s.a, s.a + 1.0), end = 1 - seg(t, s.b - 0.7, s.b - 0.05), x = ST.smooth(t, [T.why, ...L.slice(1)], 0, 1.1), f = Math.max(0, x);
@@ -72,8 +72,8 @@ export const shots: Record<string, Shot> = {
 	axiom: {
 		a: T.ax0 - 0.25, b: T.sec - 0.35,
 		async make(s) {
-			const SK = stars(s), F = ['add1', 'add2', 'add3', 'add4'], A = await Promise.all(F.map((f, i) => slab(s, f, 10 + i))), X = [330, 750, 1170, 1590], FL = 940, rise = (i: number) => s.a + 0.35 + 0.42 * i, cut = [T.wr + 0.1, T.wr + 0.75, T.wr + 1.4, T.wr + 2.05], ww = s.word('axiom', { x: 960, y: 168, s: 168, c: '#f3c46c', in: [T.ax - 0.15, 0.9], ls: 0.02 });
-			s.on((t) => { s.orbit(0, 0, 14); const up = seg(t, s.a, s.a + 0.9), end = 1 - seg(t, s.b - 0.7, s.b - 0.05); SK(0.7 * up * end, t); A.forEach((o, i) => { const e = seg(t, rise(i), rise(i) + 1.5), sw = (t - T.care - 0.25 * i) / 1.5, s2 = (t - T.see - 0.15 * i) / 1.3; o.at(t, { x: X[i], y: FL + 640 * (1 - e), h: 620, floor: FL, mir: 0.34, k: up * end, l: 1.15, on: [0, 1, 2].map((j) => clamp((t - cut[i] - 0.28 * j) / 0.5)), gold: 1 + 0.25 * seg(t, T.ax - 0.2, T.ax + 0.6), sweep: sw > 0 && sw < 1 ? sw : s2 > 0 && s2 < 1 ? s2 : -1 }); }); ww.o = end; ww.k = 1 + 0.012 * Math.sin(1.1 * t); });
+			const SK = stars(s), F = ['add1', 'add2', 'add3', 'add4'], A = await Promise.all(F.map((f, i) => slab(s, f, 10 + i))), X = [330, 750, 1170, 1590], FL = 940, rise = (i: number) => s.a + 0.35 + 0.42 * i, cut = [0, 1, 2, 3].map((i) => T.picks - 0.3 + 0.62 * i), ww = s.word('axiom', { x: 960, y: 168, s: 168, c: '#f3c46c', in: [T.ax - 0.15, 0.9], ls: 0.02 });
+			s.on((t) => { s.orbit(0, 0, 14); const up = seg(t, s.a, s.a + 0.9), end = 1 - seg(t, s.b - 0.7, s.b - 0.05); SK(0.7 * up * end, t); A.forEach((o, i) => { const e = seg(t, rise(i), rise(i) + 1.5), sw = (t - T.care - 0.25 * i) / 1.5, s2 = (t - T.see - 0.15 * i) / 1.3; o.at(t, { x: X[i], y: FL + 640 * (1 - e), h: 620, floor: FL, mir: 0.34, k: up * end, l: 1.15, on: [0, 1, 2].map((j) => clamp((t - cut[i] - 0.28 * j) / 0.5)), /* it is written down: now the lines shine */ gold: 0.72 + 0.45 * seg(t, T.wr + 0.35 * i, T.wr + 0.9 + 0.35 * i) + 0.20 * seg(t, T.ax - 0.2, T.ax + 0.6), sweep: sw > 0 && sw < 1 ? sw : s2 > 0 && s2 < 1 ? s2 : -1 }); }); ww.o = end; ww.k = 1 + 0.012 * Math.sin(1.1 * t); });
 			void T.like;
 		}
 	}

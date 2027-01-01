@@ -5,7 +5,7 @@ import { pic } from './pic';
 import { who } from '../v1/who';
 import { house, SPOT } from './house';
 import { spiral } from './domino';
-import { steps, RUN, RISE } from './steps';
+import { onStairs, steps, RUN, RISE } from './steps';
 import { ground } from './stairs';
 const w = words('why');
 const T = { sec: w('this is the second'), first: w('the first one was about'), ppl: w('and about the people'), dont: w("you don't need it"), worth: w("so it's worth"), this1: w('this one is about the words'), ax: w('axiom definition') , de: w('definition lemma theorem'), le: w('lemma theorem corollary'), th: w('theorem corollary'), co: w('corollary and then about'), small: w('and then about the small'), iff: w('if and every'), ev: w('every and there is'), ex: w('there is and the third'), third: w('and the third part'), pr: w('about proofs'), end: w("and at the end we'll"), why: w("why isn't a sphere"), to: w('a torus and then'), walk: w("we'll walk down"), gr: w("until we're standing") };
@@ -22,7 +22,7 @@ export const shots: Record<string, Shot> = {
 				/* one: old pages, and they turn */ const pw = (box[0][2] - box[0][0]) * 1.06, sw = seg(t, T.ppl - 0.3, T.ppl + 0.9), dr = 26 * z * Math.sin(0.16 * (t - s.a)); P1.at({ x: mid[0][0], y: mid[0][1] + dr, w: pw * 1.20, k: k * (1 - sw), l: 0.72, clip: box[0] }); [W1, W2].forEach((W) => W.forEach((o, i) => { const c = q((ARCH[0][0] + ARCH[0][1]) / 2, [480, 712, 748][i]); o.q.x = c[0]; o.q.y = c[1] + (i ? 0 : 6 * Math.sin(0.5 * t)); o.k = z / 1.66; o.o = end; }));
 				/* two: the house of this film */ H.at(t, { x: mid[1][0], y: mid[1][1] + 30 * z, w: 1120 * z, k, ax: 1, lem: 1, thm: 1, cor: 1, clip: box[1], soft: 60 * z, l: 0.95 });
 				/* three: the stones */ s.orbit(0, 48, 40, [0, 0, 0], [mid[2][0] - 960, mid[2][1] - 540 + 20 * z]); g.rotation.y = -0.35 + 0.05 * (t - s.a); g.scale.setScalar(0.47 * z); DM.at(t, t - s.a - 2.6, k * seg(mid[2][0], 2150, 1900), 0.085);
-				lb.forEach((o, i) => { const c = q((ARCH[i][0] + ARCH[i][1]) / 2, 966); o.q.x = c[0]; o.q.y = c[1]; o.k = (44 * z) / 84; o.o = k; });
+				lb.forEach((o, i) => { const c = q((ARCH[i][0] + ARCH[i][1]) / 2, 966); o.q.x = c[0]; o.q.y = c[1]; o.k = (44 * z) / 84; o.o = k * (1 - seg(c[1], 1046, 1066)); });
 			});
 			void [T.dont, win];
 		}
@@ -39,8 +39,8 @@ export const shots: Record<string, Shot> = {
 	small: {
 		a: T.small - 0.3, b: T.third - 0.1,
 		async make(s) {
-			const D = stand(s), X = [430, 960, 1490], A = [T.iff, T.ev, T.ex], it = [s.word('if', { x: X[0], y: 560, s: 300, it: true, c: '#f6efdd', in: [A[0] - 0.1, 0.5] }), s.tex('\\forall', { x: X[1], y: 560, s: 290, c: '#f3c46c', in: [A[1] - 0.1, 0.5] }), s.tex('\\exists', { x: X[2], y: 560, s: 290, c: '#5fd6cf', in: [A[2] - 0.1, 0.5] })], nm = ['if', 'for every', 'there is'].map((x, i) => s.word(x, { x: X[i], y: 800, s: 62, c: '#aab4d6', in: [A[i] + 0.15, 0.5] })), th = X.map((_, i) => line(D.g, () => {}, (['rose', 'gold', 'teal'] as const)[i], { width: 2.2, halo: 12, waves: 1.0, order: 2, depth: false }, 50)); nm[0].el.style.visibility = 'hidden';
-			/* they hang on three threads and swing a little */ s.on((t) => { s.orbit(0, 0, 14); D.at(); const end = 1 - seg(t, s.b - 0.55, s.b - 0.05); it.forEach((o, i) => { const a = 0.035 * Math.sin(1.1 * t + 1.7 * i) + 0.10 * Math.exp(-1.6 * Math.max(0, t - A[i])) * Math.sin(5 * (t - A[i])), y1 = i ? 420 : 440, x1 = X[i] + Math.tan(a) * y1; o.q.x = X[i] + Math.tan(a) * 560; o.q.y = 560 - 60 * (1 - seg(t, A[i] - 0.2, A[i] + 0.5)); o.o = end; th[i].lay((x: number, v: THREE.Vector3) => v.copy(D.P(lerp(X[i], x1, x), lerp(-20, y1, x)))); th[i].at(t, 1, 0.8 * seg(t, A[i] - 0.4, A[i] + 0.2) * end); nm[i].o = i ? end : 0; }); });
+			const D = stand(s), s0 = s.a, X = [430, 960, 1490], B = [0, 1, 2].map((i) => s0 + 0.15 + 0.32 * i), A = [T.iff, T.ev, T.ex], it = [s.word('if', { x: X[0], y: 560, s: 300, it: true, c: '#f6efdd', in: [B[0], 0.5] }), s.tex('\\forall', { x: X[1], y: 560, s: 290, c: '#f3c46c', in: [B[1], 0.5] }), s.tex('\\exists', { x: X[2], y: 560, s: 290, c: '#5fd6cf', in: [B[2], 0.5] })], nm = ['if', 'for every', 'there is'].map((x, i) => s.word(x, { x: X[i], y: 800, s: 62, c: '#aab4d6', in: [A[i] + 0.15, 0.5] })), th = X.map((_, i) => line(D.g, () => {}, (['rose', 'gold', 'teal'] as const)[i], { width: 2.2, halo: 12, waves: 1.0, order: 2, depth: false }, 50)); nm[0].el.style.visibility = 'hidden';
+			/* they hang on three threads and swing a little */ s.on((t) => { s.orbit(0, 0, 14); D.at(); const end = 1 - seg(t, s.b - 0.55, s.b - 0.05); it.forEach((o, i) => { const a = 0.035 * Math.sin(1.1 * t + 1.7 * i) + 0.10 * Math.exp(-1.2 * Math.max(0, t - B[i])) * Math.sin(5 * (t - B[i])) + (t > A[i] ? 0.05 * Math.exp(-1.6 * (t - A[i])) * Math.sin(5 * (t - A[i])) : 0), y1 = i ? 420 : 440, x1 = X[i] + Math.tan(a) * y1; o.q.x = X[i] + Math.tan(a) * 560; o.q.y = 560 - 60 * (1 - seg(t, B[i] - 0.1, B[i] + 0.6)); o.o = end * lerp(0.42, 1, seg(t, A[i] - 0.15, A[i] + 0.25)); o.k = 1 + 0.08 * win(t, A[i] - 0.1, A[i] + 0.5, 0.2, 0.4); th[i].lay((x: number, v: THREE.Vector3) => v.copy(D.P(lerp(X[i], x1, x), lerp(-20, y1, x)))); th[i].at(t, 1, (0.45 + 0.4 * seg(t, A[i] - 0.15, A[i] + 0.25)) * seg(t, B[i] - 0.1, B[i] + 0.5) * end); nm[i].o = i ? end : 0; }); });
 			void V;
 		}
 	},
@@ -52,7 +52,7 @@ export const shots: Record<string, Shot> = {
 	whole: {
 		a: T.end - 0.4, b: words('ground')('the most famous ground') - 0.3,
 		async make(s) {
-			const nm = Array.from({ length: 12 }, (_, i) => `s${i + 1}`), ST = await steps(s, nm, { land: 4.2, floor: true }), S = ball(1.0) as any, TT = ring(0.80, 0.34) as any, SG = new THREE.Group(), TG = new THREE.Group(), G = ground(s, ST.F.y0 - 0.002, 44); SG.add(S); TG.add(TT); ST.F.root.add(SG, TG); const L = [s.a - 1, ...Array.from({ length: 12 }, (_, i) => T.walk - 0.1 + 0.30 * i)];
+			const nm = Array.from({ length: 12 }, (_, i) => `s${i + 1}`), ST = await steps(s, nm, { land: 4.2, floor: true }), S = ball(1.0) as any, TT = ring(0.80, 0.34) as any, SG = new THREE.Group(), TG = new THREE.Group(), G = ground(s, ST.F.y0 - 0.002, 44); SG.add(onStairs(S)); TG.add(onStairs(TT)); ST.F.root.add(SG, TG); const L = [s.a - 1, ...Array.from({ length: 12 }, (_, i) => T.walk - 0.1 + 0.30 * i)];
 			s.on((t) => { const up = seg(t, s.a, s.a + 1.1), end = 1 - seg(t, s.b - 0.7, s.b - 0.05), f = ST.smooth(t, L, 0, 1.2); SG.position.set(-1.35, 1.02, 0.95); SG.rotation.set(0.25, 0.25 * t, 0); TG.position.set(-1.35, 1.06, -2.2); TG.rotation.set(0.8, 0.95, 0, 'YXZ'); setGlassFade(S, seg(t, T.why - 0.2, T.why + 0.8) * end * up); setGlassFade(TT, seg(t, T.to - 0.3, T.to + 0.7) * end * up);
 				s.orbit(key(t, [[s.a - 1, 46], [T.walk, 50], [s.b + 1, 60]]), key(t, [[s.a - 1, 20], [T.walk, 22], [s.b + 1, 20]]), key(t, [[s.a - 1, 18], [T.to, 22], [T.walk + 0.8, 52], [s.b + 1, 56]]), [key(t, [[s.a - 1, 0.5], [T.to, 1.6], [T.walk + 0.8, 8.6], [s.b + 1, 9.4]]), key(t, [[s.a - 1, -0.1], [T.to, -0.5], [T.walk + 0.8, -6.5], [s.b + 1, -7.0]]), 0]); ST.at(t, up * end, { L, f0: 0, D: 0.26, H: 0.9, lit: (i) => 0.30 + 0.70 * Math.exp(-((i - f) ** 2) * 1.2) }); const on = L[L.length - 1]; G.at(up * end * seg(t, T.why, T.walk), 30 * seg(t, on, on + 3), seg(t, on, on + 0.15) * (1 - seg(t, on + 0.6, on + 2.4)), seg(t, on, on + 0.6), 12.5 * RUN, ST.Z); });
 			void [RISE, T.gr, clamp];

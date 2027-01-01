@@ -21,3 +21,6 @@ export async function steps(s: Stage, names: string[], o: { n?: number; floor?: 
 			TR.forEach((s0, i) => { fly(t - 0.018 * (i + 1), L, f0, b, q.D, q.H); s0.position.copy(b); s0.position.y += 0.17; s0.scale.setScalar(0.42 * (1 - (0.7 * i) / 22)); const far = b.distanceTo(c); (s0.material as any).opacity = 0.42 * (1 - i / 22) ** 2 * bk * clamp(far * 5); s0.visible = bk > 0.01; });
 			P.forEach((p, i) => { if (!p) return; const th = q.there ? q.there(i) : 1; p.u.k.value = k * th; p.u.lit.value = clamp(q.lit ? q.lit(i) : 0.25); p.u.on.value = q.on ? q.on(i) * 1.05 : 1.05; p.m.visible = k * th > 0.003; }); return { c, x }; } };
 }
+
+/** glass on the stairs: drawn after them, its depth too, so that nothing behind it turns black while it comes and goes */
+export const onStairs = (o: any) => { o.traverse((m: any) => { if (m.isMesh) m.renderOrder += 14; const p = m.userData?.prepass; if (p) p.material.transparent = true; }); return o; };
