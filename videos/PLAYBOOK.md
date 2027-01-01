@@ -140,6 +140,7 @@ After filming:
 - 1080p copy (below 400 MB), the 4K film in parts with the join command, two thumbnails, captions, YouTube text with chapters, sources and credits.
 - Tell the user openly what is not proved, not compiled, without a source or longer than wanted.
 - After the sign-off: this page first, then the Shorts thread, then the book in both languages, then the next film.
+- The studio archive for the Shorts thread needs every folder below `static/` that the scenes load, the generated ones too (film 8's lacked `static/v8/f/`, the engraved stones). Unpack it once in an empty place and load every scene before handing it over.
 
 ## 9. What the user praised (keep doing it)
 
