@@ -1,5 +1,7 @@
 // what a proof is: every line stands on something. And what it isn't: a lot of good evidence
 import { THREE, type Shot, words, seg, win, key, lerp, clamp } from './kit';
+import { slide } from './slide';
+import { night } from './night';
 import { who } from '../v1/who';
 import { pic } from '../v8/pic';
 import { lamps } from './lamps';
@@ -24,17 +26,17 @@ export const shots: Record<string, Shot> = {
 		a: Q.not - 0.2, b: Q.y66 - 0.25,
 		async make(s) {
 			const W = await who(s, 'euler', { x: 370, y: 430, w: 500, in: [Q.eul - 0.3, 1.0], size: 56 }), X = 1290, a = s.tex('\\p{a}{3}\\p{b}{\\cdot 3}\\p{c}{\\cdot 3}\\p{d}{\\cdot 3}\\p{e}{\\cdot 3}\\p{f}{\\;=\\;3^{5}}\\p{g}{\\;=\\;243}', { x: X, y: 330, s: 88, c: IV, parts: Object.fromEntries('abcdefg'.split('').map((c, i) => [c, [Q.take + 0.3, Q.take + 1.0, Q.take + 1.4, Q.take + 1.8, Q.take + 2.2, Q.fifth + 0.2, Q.fifth + 0.9][i]])) as any }), n = s.word('a fifth power', { x: X, y: 440, s: 54, c: GOLD, it: true, in: [Q.fifth + 0.4, 0.6] });
-			const b = s.tex('\\p{a}{19^5}\\p{b}{+43^5}\\p{c}{+46^5}\\p{d}{+47^5}\\p{e}{+67^5}\\p{z}{\\;=\\;72^5}', { x: X, y: 640, s: 66, c: IV, parts: { z: Q.add + 1.0, a: Q.add + 2.4, b: Q.add + 2.7, c: Q.add + 3.0, d: Q.add + 3.3, e: Q.add + 3.6 } as any }), at = s.word('at least five', { x: X, y: 748, s: 54, c: GOLD, it: true, in: [Q.least + 0.5, 0.6] }), yr = s.word('1769', { x: X, y: 170, s: 64, c: '#c9a869', in: [Q.eul + 0.6, 0.6] }), nn = s.word('197 years, and nobody finds anything against it', { x: X, y: 905, s: 52, c: '#aab6dd', it: true, in: [Q.two + 0.2, 0.7] });
-			const ev = [s.word('a lot of good evidence', { x: 620, y: 520, s: 88, c: IV, in: [Q.not + 0.4, 0.6], out: [Q.eul - 0.7, 0.5] }), s.tex('\\neq', { x: 1140, y: 524, s: 130, c: ROSE, in: [Q.not - 0.05, 0.5], out: [Q.eul - 0.7, 0.5] }), s.word('a proof', { x: 1420, y: 520, s: 88, c: GOLD, in: [Q.not - 0.05, 0.5], out: [Q.eul - 0.7, 0.5] })]; void ev;
-			s.on((t) => { const end = 1 - seg(t, s.b - 0.7, s.b - 0.05); [...W, a, n, b, at, yr, nn].forEach((o) => (o.o = end)); });
+			const b = s.tex('\\p{a}{19^5}\\p{b}{+43^5}\\p{c}{+46^5}\\p{d}{+47^5}\\p{e}{+67^5}\\p{z}{\\;=\\;72^5}', { x: X, y: 640, s: 66, c: IV, parts: { z: Q.add + 1.0, a: Q.add + 2.4, b: Q.add + 2.7, c: Q.add + 3.0, d: Q.add + 3.3, e: Q.add + 3.6 } as any }), at = s.word('at least five', { x: X, y: 748, s: 54, c: GOLD, it: true, in: [Q.least + 0.5, 0.6] }), yr = s.word('1769', { x: X, y: 170, s: 64, c: '#c9a869', in: [Q.take - 0.4, 0.6] }), nn = s.word('197 years, and nobody finds anything against it', { x: X, y: 905, s: 52, c: '#aab6dd', it: true, in: [Q.two + 0.2, 0.7] });
+			const ev = [s.word('a lot of good evidence', { x: 620, y: 520, s: 88, c: IV, in: [Q.not - 0.1, 0.5], out: [Q.eul - 0.65, 0.5] }), s.tex('\\neq', { x: 1140, y: 524, s: 130, c: ROSE, in: [Q.not - 0.05, 0.5], out: [Q.eul - 0.7, 0.5] }), s.word('a proof', { x: 1420, y: 520, s: 88, c: GOLD, in: [Q.not - 0.05, 0.5], out: [Q.eul - 0.7, 0.5] })]; void ev;
+			slide(s, W, Q.take - 1.6); s.on((t) => { const end = 1 - seg(t, s.b - 0.7, s.b - 0.05); [...W, a, n, b, at, yr, nn].forEach((o) => (o.o = end)); });
 		}
 	},
 	/* 1966: a computer looks */
 	cdc: {
 		a: Q.y66 - 0.3, b: Q.pap - 0.1,
 		async make(s) {
-			const P = await pic(s, 'cdc', 2, { dir: 'v9', rim: 0.6 }), yr = s.word('1966', { x: 1690, y: 110, s: 96, c: GOLD, in: [Q.y66 + 0.5, 0.6] }), e = s.tex('27^5+84^5+110^5+133^5\\;=\\;144^5', { x: 960, y: 540, s: 128, c: IV, in: [Q.four + 0.75, 0.6] });
-			s.on((t) => { const z = key(t, [[s.a - 1, 1.02], [Q.comp + 1, 1.14], [Q.four + 1.2, 1.9]]), off = seg(t, Q.four - 0.1, Q.four + 0.9), end = 1 - seg(t, s.b - 0.6, s.b - 0.05); P.at({ x: 960, y: 540 + 62 * (z - 1.02) * 2, w: 1920 * z, k: seg(t, s.a, s.a + 0.9) * (1 - off) }); yr.o = 1 - off; e.o = end; });
+			const P = await pic(s, 'cdc', 2, { dir: 'v9', rim: 0.6 }), NI = night(s, 40), yr = s.word('1966', { x: 1700, y: 112, s: 96, c: GOLD, in: [Q.y66 + 0.5, 0.6] }), e = s.tex('27^5+84^5+110^5+133^5\\;=\\;144^5', { x: 960, y: 540, s: 128, c: IV, in: [Q.four + 0.75, 0.6] });
+			s.on((t) => { const z = key(t, [[s.a - 1, 1.02], [Q.comp + 1, 1.14], [Q.four + 1.2, 1.9]]), off = seg(t, Q.four - 0.1, Q.four + 0.9), end = 1 - seg(t, s.b - 0.6, s.b - 0.05); P.at({ x: 960, y: 540 + 62 * (z - 1.02) * 2, w: 1920 * z, k: seg(t, s.a, s.a + 0.9) * (1 - off) }); yr.o = 1 - off; NI.at(0, 260, 0, 820, [1700, 108, 340, 150, 0.9 * seg(t, Q.y66 + 0.1, Q.y66 + 0.9) * (1 - off)]); e.o = end; });
 		}
 	},
 	/* the whole paper, word for word; and what one single line can do */

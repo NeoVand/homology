@@ -79,6 +79,9 @@ so that this doesn't happen again.
 - **A scene begins with its first thing in the middle** and makes room when the next one comes. Never one thing at the edge and two empty thirds.
 - **The first thing is there before the voice**, unlit, and lights up when it is named. Never an empty picture while somebody speaks.
 - **Same subject, same scene: the camera moves on.** The dark is only for a new subject. Never fade to black and come back to the same board.
+  Between two scene files that works like this: the first one doesn't fade, the second one begins with exactly its last picture (same camera, same formulas) and moves on from there. `seam.mjs` compares the two pictures: the difference must be 0.0. Then the pair goes into `glide` in `film-vN.json`. Where only the light differs, overlap by half a second and use `same`.
+- **A name or a first thing stands in the middle and makes room** (`slide.ts`) about a second before its neighbor comes.
+- Something that becomes visible in front of or around another thing hides it at once, even when it's still nearly transparent. So it grows (a sphere from inside the cloth, a dome from a flat disk) instead of fading in.
 - **Nothing cross-fades with something else in the same place.** First the old thing goes, then the night, then the new thing.
 - **What moves, moves continuously**: a radius goes round three times, a ball flies every jump, a slice leaves towards us and the edges close where it was.
 - What fades away fades where it stands. What leaves, leaves the picture completely (the pulled stone).
@@ -110,7 +113,7 @@ Before filming (each takes about a minute; `workshop/`):
 After filming:
 
 7. `blink`: single wrong pictures. `flick`: lines or surfaces that fight for the same place.
-8. **Two sheets of the whole film: every full second, and the half seconds between them.** This last look at film 8 found eleven faults that everything else had let through: two words crossing, a label over two cards, a stone falling through a surface, a building shining through a bridge, a ball gone before its loop, a number on a beam, and dark bites out of a wall.
+8. **Two sheets of the whole film: every full second, and the half seconds between them.**  Do it here in the studio *before* the 4K film (`sweep.mjs`, 48 seconds per sheet, a few seconds each if nothing else runs). In film 9 it found twenty-five things. This last look at film 8 found eleven faults that everything else had let through: two words crossing, a label over two cards, a stone falling through a surface, a building shining through a bridge, a ball gone before its loop, a number on a beam, and dark bites out of a wall.
 9. All footnotes, twice each. Ten places in true 4K.
 10. The finished file: decoded once from start to end, sound compared, parts joined in a test.
 

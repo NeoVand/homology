@@ -304,7 +304,7 @@ In the book since 31 December 2026 (commits 7173b48, ae90b35, a70a5af, ed4aa40, 
 
 - **Animals that move (video 8, `routes/v8/anim.ts`, sheets in `static/v8`)**: llamas that walk out to the edge of the hyperbolic world and never arrive (chapter 0.8, the map of the other geometry); the llama that walks up to the word “lemma” and turns its head (WordDistance, 0.8.2); the llama that looks at the reader on the other side (exercise “Three people on a train”).
 
-## From video 8, third version (into chapter 0.8 and later ones, after sign-off)
+## From video 8, third version (signed off on 1 January 2027; in the book since then: chapters 0.8 and 3.1, and lines lying in the surface in more than forty figures)
 - **Flying through a space from inside** (`routes/v8/inside.ts`): flat, hyperbolic (five cubes around an edge), closed (eight cubes). Chapter 0.8 beside the map of the other geometry; again where spaces of three dimensions come.
 - **Cut along a loop** (`s_45.ts`, `surf.ts`): on the sphere a cap comes off, on the torus it stays in one piece. The best picture so far for why H₁ counts loops: chapters 3.1 and 3.5.
 - **The building from single stones** (`building.ts`): take one axiom away and see what turns back into its plan. Chapter 0.8, in place of the house picture.
@@ -312,3 +312,14 @@ In the book since 31 December 2026 (commits 7173b48, ae90b35, a70a5af, ed4aa40, 
 - **Hat and saddle from one sheet** (`s_12.ts`): a slice out, a slice in. Chapters 0.8 and 4.8.
 - **Lines in a surface** (`lay.ts`): for every figure of the book in which a line lies on a ball, a torus or a saddle.
 - Smaller ones: the fork in the road (proof by contradiction), the map and the globe with Greenland, lemma, comma, llama (edit distance), the four cards, reading ∀ and ∃ symbol by symbol, the Lean proof, the moor with the llama that is black on one side.
+
+## From video 9 (part 3 of three: proofs), for chapter 0.9 and later ones, after the sign-off
+- **The chessboard with two corners sawn off** (`s_01.ts`, `boardkit.ts`): lay dominoes oneself, then sort the squares by color. An interactive figure for the opening of 0.9.
+- **One loop through all squares** (`s_04.ts`): choose any light and any dark square, the loop falls into two pieces and the dominoes lay themselves. Belongs right after it.
+- **Two small squares in a big one** (`s_05.ts`): why the square root of two isn't a fraction, with plates that one moves. Beside the proof that the chapter already has.
+- **Dominoes with numbers and the gap between 1 and 2** (`rowdom.ts`), **all llamas have the same color** (`s_06.ts`): induction, and the mistake to look for.
+- **The sphere that opens and lies down flat** (`s_07.ts`): chapter 2.3, loops on a sphere. **The curve that fills a square and a sphere** (`peano.ts`): why “clearly” is dangerous there.
+- **Two circles in a world of fractions** (`s_08.ts`): chapters 0.3 and 1.x (the line without gaps).
+- **The third arrow that turns round** (`tri.ts`, `s_10.ts`): triangle, account book, the sign that is needed. Chapter 3.2.
+- **Poincaré's room with twelve doors** (`room.ts` from outside, `poinc.ts` from inside, both exact): chapters 2.x (spaces of three dimensions) and 3.x (homology finds nothing, and still it isn't the sphere). The proof by computation is `video-9/group.py`.
+- **The thread that is caught** and **the surface with handles on the same loop** (`handles.ts`): the difference between loops that can be pulled together and loops that are an edge. Chapter 3.x, where the first homology meets the fundamental group.

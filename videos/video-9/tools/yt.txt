@@ -1,0 +1,45 @@
+TITLE
+9. How to Read Mathematics, Part 3: How Can a Few Lines Be Certain About Everything?
+
+DESCRIPTION
+Take a chessboard, saw off two opposite corners, and try to cover the rest with dominoes. You could try all evening. Or you look at the colors, and after three sentences nobody ever has to try again. How can a few lines be certain about endlessly many cases at once?
+
+This is about proofs: what they are, which shapes most of them have, and how to read one without getting lost. We go straight ahead, we take a detour through something impossible, and we line up dominoes without end. We prove that all llamas have the same color, and then we go looking for the mistake. And we read a real proof from homology, line by line, with nothing left out.
+
+At the end we fly into a space that fooled the man who invented homology. In 1900 Henri Poincaré left out a proof. Four years later he found the space that showed why he shouldn't have: one single room with twelve walls, and every wall is a door back into the same room.
+
+THE THREE PARTS
+Part 1, how to read a page: https://www.youtube.com/watch?v=-a4hwp3YSb0
+Part 2, what the words mean: https://www.youtube.com/watch?v=b4Hnsq60vWI
+Part 3, how a proof works: this video
+
+The whole course in order (playlist):
+https://www.youtube.com/playlist?list=PLAP--GTagcMM
+
+It is also a free interactive book, homology and cohomology from scratch:
+https://neovand.github.io/homology/
+This part goes with chapter 0.9:
+https://neovand.github.io/homology/prelude/proofs/
+
+CHAPTERS
+@@CHAPTERS@@
+
+SOURCES
+The board with two missing corners: Max Black, Critical Thinking, 1946.
+12 988 816 ways to cover the whole board: Kasteleyn; Temperley and Fisher, 1961.
+The walk through all squares: Ralph Gomory, in Ross Honsberger, Mathematical Gems, 1973.
+Euler's conjecture falls: L. J. Lander and T. R. Parkin, Bulletin of the American Mathematical Society, 1966.
+The overlapping squares: Stanley Tennenbaum, 1950s.
+All llamas have the same color: after George Pólya, 1954.
+The curve through every point: Giuseppe Peano, 1890; drawn as David Hilbert did in 1891.
+The omnibus: Henri Poincaré, Science and Method, 1908.
+The sentences of 1900 and 1904: Poincaré, Papers on Topology, translated by John Stillwell.
+The room with twelve doors: Constantin Weber and Herbert Seifert, 1933.
+Do we live in it? Jean-Pierre Luminet and others, Nature, 2003.
+Ninety-nine years later: Grigori Perelman, arXiv, 2002 and 2003.
+The black box at the end: Paul Halmos, I Want to Be a Mathematician, 1985.
+The drowned man is a legend, told by Iamblichus.
+
+CREDITS
+"Golden Alpaca LLama 3d model free" (https://skfb.ly/pMQYt) by iRahulRajput is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+Voices and music: ElevenLabs. Portraits and places: an image model.

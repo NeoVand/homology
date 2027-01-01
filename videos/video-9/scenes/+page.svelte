@@ -50,4 +50,4 @@
 	/* a sign that only keeps a place free casts no shadow */ .tx :global(.it [style*='transparent']) { text-shadow: none; }
 	.tx :global(.tx-gold) { color: var(--gold); } .tx :global(.tx-teal) { color: var(--teal); } .tx :global(.tx-rose) { color: var(--rose); } .tx :global(.tx-violet) { color: var(--violet); } .tx :global(.tx-blue) { color: var(--blue); } .tx :global(.tx-green) { color: var(--green); } .tx :global(.tx-dim) { color: var(--dim); }
 </style>
-<!-- 1798440919 -->
+<!-- 1798833346 -->
