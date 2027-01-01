@@ -289,7 +289,7 @@ In the book since 31 December 2026 (commits 7173b48, ae90b35, a70a5af, ed4aa40, 
 
 | Done | Kind | What | Why | Where in the book | Made in |
 |---|---|---|---|---|---|
-| ☐ | Text | Where axioms come from, and why one trusts them: experience, and what follows from them. Sets as one foundation, homotopy type theory as another | The book still says “just because”. The user: that makes axioms look arbitrary. | 0.8, at the axioms and at the end | script, `choose` and `down` |
+| ☑ | Text (in the book since 1 January 2027, 99cf81a) | Where axioms come from, and why one trusts them: experience, and what follows from them. Sets as one foundation, homotopy type theory as another | The book still says “just because”. The user: that makes axioms look arbitrary. | 0.8, at the axioms and at the end | script, `choose` and `down` |
 | ☐ | Figure | A slab of stone for every axiom, with its real text | The picture language of axioms for the whole course | 0.8, Euclid; 1.3, 2.1, 3.6 | `slab.ts`, `faces.mjs` |
 | ☐ | Figure, to do by hand | Paper: take a slice out, sew a slice in | What “not flat” means, before any map | 0.8, before figure 0.8.1; 4.8 | `s_12.ts (paper)`, `surf.ts` |
 | ☐ | Figure | The same world in three colours, all lines through a point that never meet another | Nicer and clearer than the old disk | 0.8, figure 0.8.1 | `disk3.ts` |

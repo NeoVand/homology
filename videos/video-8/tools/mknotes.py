@@ -26,7 +26,7 @@ N=[
  [w('rules','you\'ll meet every one')-.2, w('rules','and in 1945')-.6, ['Groups and spaces:'],'Chapters 1.3 and 2.1'],
  [w('rules','and norman steenrod')-.2, w('rules','so if a book says')-.4, ['Their rules in this course:'],'Chapter 3.6'],
  [w('house','a film from 1980')-.3, w('house','but what really counts')-.6, ['The film is called *It’s My Turn*.'],'Chapter 3.6'],
- [w('if','a psychologist tried')+.4, w('if','so if you didn\'t either')+.6, ['Peter Wason, 1966. The right cards are the A and the 7.'],None],
+ [w('if','a psychologist tried')+.4, w('if','so if you didn\'t either')+.6, ['Peter Wason, 1966. The right cards are the E and the 7.'],None],
  [w('promise','then they have the same')+.2, w('promise','on a sphere every')-.5, ['H is short for homology.'],'Chapter 3.5'],
  [w('promise','and take one that has')+.2, w('promise','there\'s one way around')-.3, ['August Ferdinand Möbius and Johann Benedict Listing, 1858.'],'Chapter 2.2'],
  [w('every','giuseppe peano')+.8, w('every','so let\'s read')-.5, ['The ∀ is by Gerhard Gentzen, who put it beside Peano’s ∃.'],None],

@@ -1,0 +1,373 @@
+{
+"stone": {
+"ax1": {
+"W": 1194,
+"H": 1920,
+"num": "I",
+"top": 620,
+"size": 104,
+"lines": [
+"From any point",
+"to any other",
+"you can draw",
+"a straight line."
+]
+},
+"ax2": {
+"W": 1194,
+"H": 1920,
+"num": "II",
+"top": 620,
+"size": 104,
+"lines": [
+"You can make",
+"a straight line",
+"longer, as far",
+"as you like."
+]
+},
+"ax3": {
+"W": 1194,
+"H": 1920,
+"num": "III",
+"top": 620,
+"size": 104,
+"lines": [
+"Around any point",
+"you can draw",
+"a circle with",
+"any radius."
+]
+},
+"ax4": {
+"W": 1194,
+"H": 1920,
+"num": "IV",
+"top": 620,
+"size": 104,
+"lines": [
+"All right angles",
+"are equal."
+]
+},
+"ax5": {
+"W": 875,
+"H": 3072,
+"num": "V",
+"top": 620,
+"size": 83,
+"lines": [
+"If a line crosses",
+"two others, and the",
+"two angles inside",
+"on one side are",
+"together less than",
+"two right angles,",
+"then these two lines",
+"meet on that side,",
+"if you only make",
+"them long enough."
+],
+"lead": 1.3229
+},
+"ax5s": {
+"W": 1194,
+"H": 1920,
+"num": "V",
+"top": 600,
+"size": 98,
+"lines": [
+"Through a point",
+"beside a line there",
+"is exactly one line",
+"that never meets",
+"the first."
+]
+},
+"ax5n": {
+"W": 1194,
+"H": 1920,
+"num": "V",
+"top": 600,
+"size": 98,
+"lines": [
+"Through a point",
+"beside a line there",
+"is more than one",
+"line that never",
+"meets the first."
+]
+},
+"ax5b": {
+"W": 1194,
+"H": 1920,
+"num": "V",
+"top": 600,
+"size": 98,
+"lines": [
+"Through a point",
+"beside a line there",
+"is no line",
+"that never meets",
+"the first."
+]
+},
+"add1": {
+"W": 1194,
+"H": 1920,
+"top": 820,
+"size": 210,
+"lines": [
+"$a+b$",
+"$=$",
+"$b+a$"
+],
+"lead": 1.28
+},
+"add2": {
+"W": 1194,
+"H": 1920,
+"top": 850,
+"size": 168,
+"lines": [
+"$(a+b)+c$",
+"$=$",
+"$a+(b+c)$"
+],
+"lead": 1.4
+},
+"add3": {
+"W": 1194,
+"H": 1920,
+"top": 820,
+"size": 210,
+"lines": [
+"$a+0$",
+"$=$",
+"$a$"
+],
+"lead": 1.28
+},
+"add4": {
+"W": 1194,
+"H": 1920,
+"top": 820,
+"size": 200,
+"lines": [
+"$a+(-a)$",
+"$=$",
+"$0$"
+],
+"lead": 1.34
+},
+"dist": {
+"W": 1896,
+"H": 1195,
+"top": 300,
+"size": 112,
+"align": "left",
+"x": 300,
+"lead": 2.05,
+"lines": [
+"$d(x,y)>0\\quad\\text{if }x\\neq y$",
+"$d(x,y)=d(y,x)$",
+"$d(x,z)\\le d(x,y)+d(y,z)$"
+]
+},
+"group": {
+"W": 1194,
+"H": 1920,
+"head": "A group",
+"headsize": 128,
+"headtop": 330,
+"top": 560,
+"size": 92,
+"align": "left",
+"x": 190,
+"lead": 1.95,
+"lines": [
+"a set $G$ and a rule $a\\cdot b$",
+"$a\\cdot b\\in G$",
+"$(a\\cdot b)\\cdot c=a\\cdot(b\\cdot c)$",
+"$e\\cdot a=a\\cdot e=a$",
+"$a\\cdot a^{-1}=a^{-1}\\!\\cdot a=e$"
+]
+},
+"space": {
+"W": 1194,
+"H": 1920,
+"head": "A space",
+"headsize": 128,
+"headtop": 330,
+"top": 560,
+"size": 79,
+"align": "left",
+"x": 172,
+"lead": 2.27,
+"lines": [
+"a set $X$ and a family $\\mathcal{T}$",
+"$\\varnothing\\in\\mathcal{T},\\;\\;X\\in\\mathcal{T}$",
+"$U,V\\in\\mathcal{T}\\,\\Rightarrow\\,U\\cap V\\in\\mathcal{T}$",
+"$U_i\\in\\mathcal{T}\\Rightarrow\\bigcup_i U_i\\in\\mathcal{T}$"
+]
+},
+"es": {
+"W": 875,
+"H": 3072,
+"head": "Homology",
+"headsize": 116,
+"headtop": 330,
+"top": 640,
+"size": 62,
+"align": "center",
+"lead": 1.88,
+"lines": [
+"$X\\xrightarrow{f}Y$",
+"gives",
+"$H_n(X)\\xrightarrow{f_*}H_n(Y)$",
+"$\\mathrm{id}_*=\\mathrm{id}$",
+"$(g\\circ f)_*=g_*\\circ f_*$",
+"$f\\simeq g\\;\\Rightarrow\\;f_*=g_*$",
+"$\\cdots\\to H_n(A)\\to H_n(X)$",
+"$\\to H_n(X,A)\\to\\cdots$",
+"$H_n(X\\setminus U,A\\setminus U)$",
+"$\\cong H_n(X,A)$",
+"$H_n(\\mathrm{pt})=0\\;\\;(n\\neq0)$"
+]
+},
+"n1": {
+"W": 1194,
+"H": 1920,
+"top": 760,
+"size": 420,
+"lines": [
+"I"
+]
+},
+"n2": {
+"W": 1194,
+"H": 1920,
+"top": 760,
+"size": 420,
+"lines": [
+"II"
+]
+},
+"n3": {
+"W": 1194,
+"H": 1920,
+"top": 760,
+"size": 420,
+"lines": [
+"III"
+]
+},
+"n4": {
+"W": 1194,
+"H": 1920,
+"top": 760,
+"size": 420,
+"lines": [
+"IV"
+]
+},
+"n5": {
+"W": 1194,
+"H": 1920,
+"top": 760,
+"size": 420,
+"lines": [
+"V"
+]
+},
+"distn": {
+"W": 1194,
+"H": 1920,
+"head": "A distance",
+"headsize": 128,
+"headtop": 330,
+"top": 620,
+"size": 100,
+"align": "center",
+"lead": 1.9,
+"lines": [
+"$d(A,B)>0$",
+"$d(A,B)=d(B,A)$",
+"$d(A,B)\\le$",
+"$d(A,C)+d(C,B)$"
+]
+},
+"dist0": {
+"W": 1194,
+"H": 1920,
+"head": "A distance",
+"headsize": 128,
+"headtop": 330,
+"top": 640,
+"size": 88,
+"lines": [
+"&nbsp;"
+]
+},
+"ring": {
+"W": 1194,
+"H": 1920,
+"head": "A ring",
+"headsize": 128,
+"headtop": 330,
+"top": 600,
+"size": 88,
+"lead": 2.2,
+"lines": [
+"$(R,+)$ is a group",
+"$a+b=b+a$",
+"$(ab)c=a(bc)$",
+"$a(b+c)=ab+ac$"
+]
+},
+"cat": {
+"W": 1194,
+"H": 1920,
+"head": "A category",
+"headsize": 128,
+"headtop": 330,
+"top": 600,
+"size": 88,
+"lead": 2.2,
+"lines": [
+"$f\\colon X\\to Y$",
+"$g\\circ f$",
+"$h\\circ(g\\circ f)=(h\\circ g)\\circ f$",
+"$\\mathrm{id}\\circ f=f=f\\circ\\mathrm{id}$"
+]
+}
+},
+"strip": {
+"s1": "S^2\\;\\not\\simeq\\;T^2",
+"s2": "H_1(S^2)=0\\,,\\qquad H_1(T^2)=\\mathbb{Z}^2",
+"s3": "X\\simeq Y\\;\\Longrightarrow\\;H_n(X)\\cong H_n(Y)",
+"s4": "f\\simeq g\\;\\Longrightarrow\\;f_*=g_*",
+"s5": "\\partial P+P\\,\\partial\\;=\\;g_\\#-f_\\#",
+"s6": "f_\\#\\,\\partial\\;=\\;\\partial f_\\#",
+"s7": "H_n\\;=\\;\\ker\\partial_n\\,/\\,\\operatorname{im}\\partial_{n+1}",
+"s8": "\\partial\\,\\partial\\;=\\;0",
+"s9": "\\partial[v_0,\\ldots,v_n]=\\sum_i(-1)^i\\,[v_0,\\ldots,\\widehat{v_i},\\ldots,v_n]",
+"s10": "a+(-a)=0",
+"s11": "a+b=b+a\\,,\\qquad (a+b)+c=a+(b+c)",
+"s12": "0=\\varnothing\\,,\\qquad n+1=n\\cup\\{n\\}",
+"why": "\\text{why?}",
+"bec": "\\text{because}"
+},
+"html": {
+"khay": {
+"font": "Gulzar",
+"size": 150,
+"dir": "rtl",
+"lines": [
+"اسرارِ ازل را نه تو دانی و نه من",
+"وین حرفِ معمّا نه تو خوانی و نه من"
+],
+"lead": 1.9
+}
+}
+}
