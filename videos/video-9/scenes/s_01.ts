@@ -3,6 +3,7 @@ import { THREE, type Shot, words, seg, win, key, lerp, clamp, V, ease } from './
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { H, TH, at, isDark, ix, match, over, rng, squares, tiles, type Dom, type Sq } from './boardkit';
 import { pic } from '../v8/pic';
+import { cornerMark } from '../v1/ergo';
 import { building } from '../v8/building';
 import { dominoes } from '../v8/dominoes';
 import { stones, type Hop } from './stones';
@@ -28,7 +29,7 @@ export const shots: Record<string, Shot> = {
 	table: {
 		a: 0, b: B.proof - 0.25,
 		async make(s) {
-			const SQ = squares(s, 64, 8), T = tiles(s, 32, 12), bx = new THREE.Group(); s.add(bx);
+			cornerMark(s, 0.8); const SQ = squares(s, 64, 8), T = tiles(s, 32, 12), bx = new THREE.Group(); s.add(bx);
 			/* the box: five boards of dark wood with a golden edge */ const wood = { k: { value: 0 } }, wm = new THREE.ShaderMaterial({ transparent: true, uniforms: wood, vertexShader: 'varying vec3 N,L,E; void main(){ L=(modelMatrix*vec4(position,1.)).xyz; N=normalize(mat3(modelMatrix)*normal); E=cameraPosition-L; gl_Position=projectionMatrix*viewMatrix*vec4(L,1.); }', fragmentShader: 'uniform float k; varying vec3 N,L,E; float h1(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); } float no(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); } void main(){ vec3 n=normalize(N),K=normalize(vec3(-.42,.80,.46)); vec2 p=abs(n.y)>.6?L.xz:(abs(n.x)>.6?L.zy:L.xy); float g=no(vec2(p.x*.9,p.y*9.))*.6+no(vec2(p.x*3.,p.y*34.))*.4; vec3 c=mix(vec3(.17,.075,.045),vec3(.36,.18,.10),g)*(.22+1.0*max(0.,dot(n,K))+.22*max(0.,dot(n,normalize(vec3(.75,.3,.45))))); c+=vec3(1.,.85,.6)*pow(max(0.,dot(n,normalize(K+normalize(E)))),40.)*.16; gl_FragColor=vec4(c,k); }' });
 			const BW = 4.24, BD = 2.24, BH = 1.30, W0 = 0.14, X0 = 7.4; for (const [a, b, c, x, y, z] of [[BW, W0, BD, 0, W0 / 2, 0], [BW, BH, W0, 0, BH / 2, BD / 2 - W0 / 2], [BW, BH, W0, 0, BH / 2, -BD / 2 + W0 / 2], [W0, BH, BD - 2 * W0, BW / 2 - W0 / 2, BH / 2, 0], [W0, BH, BD - 2 * W0, -BW / 2 + W0 / 2, BH / 2, 0]]) { const m = new THREE.Mesh(new RoundedBoxGeometry(a, b, c, 3, 0.03), wm); m.position.set(x, y, z); m.renderOrder = 7; m.frustumCulled = false; bx.add(m); }
 			/* where each one lies in the box: two times two, eight layers */ const home = (i: number) => V(X0 + (i % 2 ? 0.975 : -0.975), -H + W0 + 0.004 + 0.203 * Math.floor((31 - i) / 4), (Math.floor(i / 2) % 2 ? 0.475 : -0.475));

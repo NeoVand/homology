@@ -1,0 +1,8 @@
+// readchk.mjs part n : how long does each lettering stay fully visible? At least 1.2 s and 0.33 s a word; a formula 2.5 s
+import fs from 'node:fs'; import {launch} from '../../film2/eng.mjs';
+const i=+process.argv[2], n=+process.argv[3], S=JSON.parse(fs.readFileSync('ep09/scenes.json')), b=await launch(), c=await b.newContext({viewport:{width:1920,height:1080},deviceScaleFactor:.1}); await c.addInitScript(()=>localStorage.setItem('hc-theme','night'));
+for(const [k,[name,a,z]] of S.entries()){ if(k%n!==i) continue; const p=await c.newPage(); p.on('pageerror',e=>console.log('ERR',name,e.message.slice(0,200))); await p.goto('http://localhost:5300/v9?s='+name); await p.waitForFunction(()=>window.at&&window.ready,null,{timeout:45000}).catch(()=>console.log('ERR',name,'not ready'));
+ const R=await p.evaluate(([a,z])=>{ const s=window.stage; s.r.render=()=>{}; const M=s.items.map(()=>({on:0,best:0,t0:0,max:0})); for(let t=a;t<=z;t+=.1){ window.at({t}); s.items.forEach((it,j)=>{ let o=+it.el.style.opacity||0; if(it.el.style.visibility==='hidden') o=0; const m=M[j]; m.max=Math.max(m.max,o); if(o>.6){ if(!m.on) m.s=t; m.on+=.1; if(m.on>m.best){ m.best=m.on; m.t0=m.s; } } else m.on=0; }); } return s.items.map((it,j)=>({x:it.el.textContent.replace(/\s+/g,' ').trim().slice(0,46),f:!it.el.classList.contains('wd'),n:it.el.textContent.trim().split(/\s+/).length,...M[j]})); },[a,z]);
+ for(const r of R){ if(!r.x) continue; const need=r.f?(r.x.length<5?1.5:2.5):1.2+.33*r.n; if(r.best<need) console.log(name,r.t0.toFixed(1),r.best.toFixed(1)+' s of '+need.toFixed(1),'max '+r.max.toFixed(2),r.x); }
+ await p.close(); }
+console.log('PART',i,'done'); await b.close();
