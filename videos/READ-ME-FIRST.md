@@ -68,7 +68,7 @@ handoff, and sends the shorts thread a message.
 
 ## Where things stand
 
-- **1 January 2027: video 8, part 2 of 3, THIRD VERSION (31:57).** The second version was rejected once more, word for word in `video-8/FEEDBACK-2.md` (“this is far from perfect”). Everything was rebuilt; the table at the end of that file says where each point is answered. The user's words that count from now on, for every film:
+- **1 January 2027: video 8, part 2 of 3, THIRD VERSION (31:57).** Finished and delivered for feedback (tag `video8-part2-d`); every second and every half second of the finished film was looked at. Once it is signed off: Shorts hand-over, the new pieces into the book (`FOR-THE-BOOK.md`), then video 9 (proofs). The second version was rejected once more, word for word in `video-8/FEEDBACK-2.md` (“this is far from perfect”). Everything was rebuilt; the table at the end of that file says where each point is answered. The user's words that count from now on, for every film:
   - **“Quick jumps: I absolutely hate them. … We should let the user read what's on the screen.”** Up to 30 minutes is fine. `readchk.mjs` measures every text.
   - **No picture sequences.** Whoever moves is a 3D model with bones; a person who turns is two pictures, and only the head dissolves.
   - **“Come up with a better way of drawing lines on surfaces, for God's sake.”** Lines are laid into the surface (`lay.ts`): they end at its edge, and behind it they are dotted.
