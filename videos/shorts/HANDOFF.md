@@ -21,6 +21,7 @@ Signed off and on YouTube, so you can begin with all of them:
 | 5 | how far is it for a bird? | `v5-318239a50d-full` / `video5-4k.mp4` | `stems/video-5` |
 | 6 | how often did you go around? | `v6-dc2e9726e5-full` / `video6-4k.mp4` | `stems-6.tar`: `stems/video-6` |
 | 7 | how to read mathematics, part 1: why one page takes an hour | `v7-bcc03de7e9-full` / `video7-4k.mp4` | `stems-7.tar`: `stems/video-7` |
+| 8 | how to read mathematics, part 2: what does it all stand on? | `v8-d5dcf70118-full` / `video8-4k.mp4` | `stems-8.tar`: `stems/video-8` |
 
 **Film 6** was signed off on 30 December 2026. Its stems and a new studio with all scenes of films 1 to 6 are on `shorts-shelf`: `stems-6.tar` and `studio-6.tgz`
 (unpack it into a folder of its own, so that your changes to older scenes stay). Two things about it:
@@ -35,7 +36,16 @@ Signed off and on YouTube, so you can begin with all of them:
 - The page of Viète, the page of Descartes, Laplace's page and the pages of Principia Mathematica are set anew, not scans. Never call them the original pages. Recorde, Widmann, Wallis, Goldbach's letter and Fermat's margin are real.
 - The portraits of Recorde, Goldbach and al-Khwarizmi are imagined.
 
-Film 8 and every later film: don't touch them until the film thread or the user tells you that they are signed off.
+**Film 8** (part 2 of three, 31:57) was signed off on 1 January 2027 (“Great job! This is remarkable.”). `stems-8.tar` and `studio-8.tgz` (all scenes of films 1 to 8) are on `shorts-shelf`. About it:
+
+- Read `../PLAYBOOK.md` first. It is new, and it holds everything the user loves and can't stand, in order.
+- The strongest single pieces: the flight through flat, curved and closed space (9:45 to 11:05), the son who didn't listen (4:26 to 6:36), hat and saddle from one sheet (6:45 to 7:15), the cuts on the sphere and on the torus (24:48 to 25:15), the four cards (22:12 to 23:17), the coats of London (23:18 to 23:55), the train in Scotland (31:04 to the end).
+- **The flight is very slow to film** (about 40 minutes of machine for one second in 4K, scenes `four`, `five`, `closed`, `windows`). Cut it from the master; don't film it again in another shape.
+- What the user did not like in its first two versions, so not in a short either: picture sequences that bend the surroundings, a question mark that hops all the time, anything that leaves before it can be read.
+- The model of the animal needs its credit line wherever it is seen: “Golden Alpaca LLama 3d model free” (https://skfb.ly/pMQYt) by iRahulRajput, CC BY 4.0. It is in the YouTube text of the film.
+- No source is known for the coats of London. Tell it as an old classroom story. The portraits of Euclid, Khayyam, Recorde and János Bolyai are imagined.
+
+Film 9 and every later film: don't touch them until the film thread or the user tells you that they are signed off.
 
 Exact titles, chapter times and descriptions: `../youtube/videoN-youtube.txt`. Subtitles with times: `../youtube/videoN-captions.srt`. Thumbnails: the same folder.
 

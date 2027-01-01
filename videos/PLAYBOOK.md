@@ -1,0 +1,133 @@
+# The playbook: how a film is made here, and what the user loves and can't stand
+
+Everything the user has said about films 1 to 8, and everything that went wrong on the way, in the order in which one needs it.
+Read it from top to bottom before the first line of a script, and read the part in question again before each stage. Film 8 was made three
+times. Nearly every point of its two reviews was something that had been said before, in another film, and had been forgotten. This page exists
+so that this doesn't happen again.
+
+*The user's own words are in quotation marks. The full reviews: `video-5` to `video-8`, `FEEDBACK-*.md`.*
+
+---
+
+## 0. What the user wants, in ten sentences
+
+1. “I want absolute perfection. There is zero room for sloppiness.” Be pedantic, look at everything enlarged, find the faults before the user does.
+2. **Time to read.** “Quick jumps: I absolutely hate them. … We should let the user read what's on the screen. We're not rushing to anything.” Up to 30 minutes is fine.
+3. **Explain.** Nothing terse, nothing vague, nothing clever that only we understand. “The point of a video is to really bring it home, to really make things click, and not to confuse.”
+4. **The word and the picture come together.** “That synchronicity was really delightful.” What is named lights up when it is named. Nothing gimmicky.
+5. **Clean lines.** “Come up with a better way of drawing lines on surfaces, for God's sake.” No bleeding, no stubs, no strange corners, no overlaps.
+6. **Real 3D for whatever moves or stands in a place.** “Just moving clip art is really tasteless.” No picture sequences.
+7. **Real content, never a placeholder.** No boxes with numbers, no empty stones, no “flower things”. The real formula, the real text, the real lock.
+8. **Ambition.** The flight through hyperbolic space was the user's idea of a picture that is “mind-blowing”. Every film has at least one picture nobody has seen before.
+9. **Warmth and humor, in small amounts.** A joke never cuts the thread and never blacks out the screen.
+10. **Time.** “Time is what I don't want to waste anymore.” Don't ask for permission for what is clear, don't wait for an answer, show status in one short line.
+
+## 1. Before the script
+
+- [ ] Which chapter of the book is it? What has the viewer seen before, what does this film need, which question does it leave open?
+- [ ] **One question, one line of thought.** Every idea needs the one before it. What nobody would miss goes out.
+- [ ] **Whoever comes only for this title understands everything.** Borrowed things (pond, prime, “the edge of something”, cap, loop) get two sentences and a picture of their own.
+- [ ] **Look up the history.** The user loves it: real pages, real people, real quotations, checked in the original. For each person: who were they, in one or two sentences (Khayyam: the poem *and* the calendar).
+- [ ] **Look at what is happening now.** (Lean, the AI proofs of 2026.) One true sentence with a source makes the film part of this month.
+- [ ] **Find the one great picture** of this film, and plan its cost first. Then list which of our beautiful things come back: city, taxi, llama, staircase, building, flight, moor, train, Earth. “What was already beautiful has to be used again.”
+- [ ] Is something in the last review not done yet? It goes on the list of this film as item 1.
+
+## 2. The script
+
+- Two hosts, Neo and Ellie, talk things through in whole sentences. No ping-pong, no teacher and pupil, no introductions.
+- **First say what is the case, then the joke about it.** Never the other way round.
+- **Say exactly what is true and where.** Not “it can't be done”, but “in this world the first four are true and the fifth is false”. Not “homology can say no”, but “homology can prove that two shapes are different; it can't prove that they're the same”.
+- **No vague “here”, “this”, “it”.** If a word points, the picture shows at what.
+- Say the technical word, and say it is the word (proof by contradiction, edit distance, converse). People remember names.
+- **“There exists”, “no rectangle can exist”, “satisfies the rule”, “follows directly”, “symbols”, “usually”.** Not: “there isn't a single”, “keeps the rules”, “present”, “signs”, “just because”, “turned it around”.
+- A promise, rule or sentence that is used for longer stands on the screen all that time.
+- **Reassure** before something big: “don't worry if you don't know every step, we'll get to all of it”.
+- What is easy to confuse gets four steps: a place to look at, the sentences side by side, a game, a trap. And time for each.
+- One example is not enough. One of them from everyday life, one from topology.
+- Reasons, not flattery and not a shrug: axioms come from experience and from what follows from them, never “just because”. “Most games are boring after five minutes” was wrong, and the user noticed.
+- If the film is part of a series, it says so at the start, shows all parts in real pictures, and says at the end what comes next.
+- Not in any script: holes, straw, doughnut, coffee cup, “wow”, “obviously”, “in this video”, “subscribe”, greetings, dashes, emotion tags, whisper.
+- Length: count on 30 minutes at most. After every sentence that shows something new: time to look. After a question: two to three seconds.
+- **Read it once as a stranger, once as the user with the last review in hand.** Each point of the review is looked up in the script.
+
+## 3. Pictures: what to build
+
+| Needed | How | Never |
+|---|---|---|
+| a person | a portrait; in a scene, two pictures of which only the head dissolves | picture sequences, smooth balls for heads, hands from single pieces |
+| an animal, a car | a 3D model with bones, after photographs *in numbers* (`llama3.ts`, `gull.ts`) | sliding cut-outs, heads “like a zebra” |
+| a place | painted by the image model, or a real 3D ground if the camera moves (`moor.ts`, `road.ts`) | a painted object in a real space |
+| something that gets built or taken apart | single stones, a real model (`building.ts`) | a picture cut into pieces |
+| a surface with lines | `surf.ts` + `lay.ts`: the surface draws its lines itself | tubes that lie on top of it |
+| a formula | LaTeX in one piece, then taken apart | placing letters by hand, a mask around a moving letter |
+| an axiom | dark stone, laurel, white engraved text, Roman numerals, one rule per line | gold on gold, two lines for one formula, an empty stone |
+| several rules | numbered, one line each, points in color where it helps | one long line of mathematics |
+| a name of a person | the portrait at that word | a name without a face |
+| calligraphy | the right font, lines of equal length, every mark checked enlarged, translation below | letters put together by hand |
+
+- **Things are all in one style**: night, one light, thin lines. One thing per picture that one looks at.
+- **Every painted picture is checked for sense**: two handles on a lock, a slab that could never fall, a fruit cart where the road should be slippery.
+- Nothing decorative inside mathematics.
+- A thing keeps its look for the whole film (the same lock, the same llama, the same stones).
+
+## 4. Movement and layout
+
+- **A scene begins with its first thing in the middle** and makes room when the next one comes. Never one thing at the edge and two empty thirds.
+- **The first thing is there before the voice**, unlit, and lights up when it is named. Never an empty picture while somebody speaks.
+- **Same subject, same scene: the camera moves on.** The dark is only for a new subject. Never fade to black and come back to the same board.
+- **Nothing cross-fades with something else in the same place.** First the old thing goes, then the night, then the new thing.
+- **What moves, moves continuously**: a radius goes round three times, a ball flies every jump, a slice leaves towards us and the edges close where it was.
+- What fades away fades where it stands. What leaves, leaves the picture completely (the pulled stone).
+- Nothing in a corner draws the eye: a gull glides, a question mark rests, nothing hops without reason.
+- Nothing stands still for more than two seconds, and nothing trembles.
+- Nothing is cut by the edge of the picture while the camera rests.
+- Labels touch nothing: no line, no beam, no stone, no footnote. At least 39, better 44 dots high.
+- Time on the screen: 1.2 s + 0.33 s per word, a formula 2.5 s, a stone with rules 4 s, and longer if it is being talked about.
+
+## 5. Sound
+
+- Voices at −16, music at −31, notes at −41 (LUFS). A few low, soft notes. Nothing high, no wind, no chimes, no flicker of clicks.
+- The music follows the scenes, and steps back while somebody explains.
+- **`noisechk.py` on every take and on the finished music.** A take that fails is made again.
+- `film.m4a` is encoded after the last mix. `finalsnd.py` compares the film's sound with the mix.
+
+## 6. Checks, in this order
+
+Before filming (each takes about a minute; `workshop/`):
+
+1. `mkscenes` prints no gap and no overlap. Two scenes never have the same name.
+2. `phr`: every phrase the scenes wait for exists in the recording.
+3. `loads`: every scene loads. `pure`: a picture depends only on its moment, whichever way one gets there.
+4. `readchk`: everything stays long enough to be read. `overlap`: no lettering on lettering or at the edge.
+5. Every scene enlarged, once in steps of a second. `zoom`: critical places in true 4K.
+6. **The list of the last review, point by point, with the picture in front of you.**
+
+After filming:
+
+7. `blink`: single wrong pictures. `flick`: lines or surfaces that fight for the same place.
+8. **Two sheets of the whole film: every full second, and the half seconds between them.** This last look at film 8 found eleven faults that everything else had let through: two words crossing, a label over two cards, a stone falling through a surface, a building shining through a bridge, a ball gone before its loop, a number on a beam, and dark bites out of a wall.
+9. All footnotes, twice each. Ten places in true 4K.
+10. The finished file: decoded once from start to end, sound compared, parts joined in a test.
+
+## 7. What cost the most time
+
+- **Repairing after filming.** Four rounds were needed because half seconds were looked at only at the very end. From now on sheet 8 is made from the *draft* as well (cloud, 960 px), before the 4K film.
+- **Heavy scenes** (the flight: 40 minutes for one second of film). They are filmed in slices of 10 pictures (`slices.py`), all at once. That takes 9 minutes instead of 40, and a stuck machine doesn't matter.
+- **Single pieces instead of whole scenes**: `which.py 330-334` names the pieces and the parts, `pieces.py` films only those.
+- Two processes never share a state file of the cloud.
+- A full disk cuts files. Look at the disk before every join; films that are delivered go.
+- Generators of scene files: once a scene has been edited by hand, its generator is dead.
+- An offset against flicker is a length in the world (a thousandth of the way to the eye), never a number in the depth.
+- Small scripts that change code check all places first and write at the end, or they leave half a change behind.
+
+## 8. Delivery
+
+- 1080p copy (below 400 MB), the 4K film in parts with the join command, two thumbnails, captions, YouTube text with chapters, sources and credits.
+- Tell the user openly what is not proved, not compiled, without a source or longer than wanted.
+- After the sign-off: this page first, then the Shorts thread, then the book in both languages, then the next film.
+
+## 9. What the user praised (keep doing it)
+
+The city and the taxi · the shadow of the cloud · the boiling sun · the dot of the question mark that becomes the ball · the staircase · the history of the
+symbols · the flight through the spaces · explaining with saddle, sheet and ball · the train joke (“awesome”) · jokes that are short and end in the picture ·
+“I'm honestly impressed” (6) · “Okay, this is accepted” (7) · “Great job! This is remarkable.” (8, third version)

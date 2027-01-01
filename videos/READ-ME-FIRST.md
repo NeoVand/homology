@@ -2,6 +2,9 @@
 
 A film series (channel: Ergo) and an interactive book that grow together. This file is the memory of the project.
 Read it before any work on a film or on the book. Change it whenever a decision changes.
+
+**First `PLAYBOOK.md`**: all preferences of the user and all lessons, in the order in which a film is made, with a checklist for every stage. This file here is the long memory behind it.
+
 - **No dip into the dark where the camera runs on.** Between two scenes at the same place (house, pond, table) the pair goes into `glide` in `film-vN.json`: the second scene begins with exactly the last picture of the first. Lights, signs and years are carried over by `seams.json` (`seamstate.mjs` measures them, `seampair.mjs` and `seamdiff.py` compare both sides).
 - **Nothing may stay cut by the edge of the picture while the camera rests**: no year, no portrait, no symbol. Look for it in the half-second sheets.
 
@@ -68,7 +71,7 @@ handoff, and sends the shorts thread a message.
 
 ## Where things stand
 
-- **1 January 2027: video 8, part 2 of 3, THIRD VERSION (31:57).** Finished and delivered for feedback (tag `video8-part2-d`); every second and every half second of the finished film was looked at. Once it is signed off: Shorts hand-over, the new pieces into the book (`FOR-THE-BOOK.md`), then video 9 (proofs). The second version was rejected once more, word for word in `video-8/FEEDBACK-2.md` (“this is far from perfect”). Everything was rebuilt; the table at the end of that file says where each point is answered. The user's words that count from now on, for every film:
+- **1 January 2027: video 8, part 2 of 3, THIRD VERSION (31:57).** **Signed off on 1 January 2027: “Great job! This is remarkable.”** (tag `video8-part2-d`). Every second and every half second of the finished film had been looked at. Now: Shorts hand-over, its new pieces into the book (`FOR-THE-BOOK.md`), then video 9 (proofs). Before that, the way there: The second version was rejected once more, word for word in `video-8/FEEDBACK-2.md` (“this is far from perfect”). Everything was rebuilt; the table at the end of that file says where each point is answered. The user's words that count from now on, for every film:
   - **“Quick jumps: I absolutely hate them. … We should let the user read what's on the screen.”** Up to 30 minutes is fine. `readchk.mjs` measures every text.
   - **No picture sequences.** Whoever moves is a 3D model with bones; a person who turns is two pictures, and only the head dissolves.
   - **“Come up with a better way of drawing lines on surfaces, for God's sake.”** Lines are laid into the surface (`lay.ts`): they end at its edge, and behind it they are dotted.
@@ -107,9 +110,11 @@ handoff, and sends the shorts thread a message.
 | 5 distance, “How far is it for a bird?” | third version, 20:16, **uploaded by the user**; its new ideas are in chapter 0.5, both languages; the link for the book is still missing |
 | 1.1 “How to use this course” | 4:56, the user is uploading it; new thumbnail in the common layout |
 | 6 the circle, “How often did you go around?” | first version (11:28) watched: “tons of issues”. **Second version (21:18)**, plan approved with “Go with this plan”, the joke with tea and coffee stays (“It's okay. Let's keep it.”). Filmed in 4K, checked in half-second steps, delivered (`video6-21min`) and **signed off on 30 December 2026** (“honestly impressed … 99% great”), posted as it is. Its new pieces are in the book (0.6, 2.3). Files in `video-6/` |
-| 7 “How to read mathematics, part 1” | First version (19:34) reviewed on 31 December: history and pictures praised, but too much was left out. Decision: a series of THREE parts (7 a page, 8 the words, 9 the proofs; chapters 0.7, 0.8, 0.9). Part 1 is done again with every point of `video-7/FEEDBACK-1.md`, about 25 minutes |
+| 7 “How to read mathematics, part 1” | 24:54, signed off and posted on 31 December 2026 (“Okay, this is accepted, and I posted it”) |
+| 8 “How to read mathematics, part 2” | third version, 31:57, signed off on 1 January 2027 (“remarkable”) |
+| 9 “How to read mathematics, part 3” (proofs) | being made |
 
-After 6 come: how to read mathematics (0.7, three videos: `NEXT.md`, and the script of 7 in `video-7/SCRIPT.md`), then sets (1.1). The user once spoke of five packing videos; with the circle there are six.
+After the three parts about reading come sets (1.1). The user once spoke of five packing videos; with the circle there are six.
 If that is one too many, the circle can wait until chapter 2.3, where the turns are needed for the first time.
 
 The plan of all videos (125 now) is a page for the user, made by `cloud/plan.py`, `cloud/looks.py` and `cloud/rules.py`. The same rules
