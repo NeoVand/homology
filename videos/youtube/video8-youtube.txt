@@ -9,11 +9,14 @@ It's about the words that hold a page together: axiom, definition, lemma, theore
 Then the small words: if, for every, there exists. Llamas and animals, four cards that nearly everybody gets wrong, and a street with one key for all its locks. At the end we ask like the child: why isn't a sphere a torus? And we go all the way down, step by step, even to the basement.
 
 THE THREE PARTS
-Part 1: how to read a page.
-Part 2 (this one): what the words mean.
-Part 3: how a proof works.
+Part 1, how to read a page: https://www.youtube.com/watch?v=-a4hwp3YSb0
+Part 2, what the words mean: this video
+Part 3, how a proof works: coming next
 
-The whole course, homology and cohomology from scratch, is also a free interactive book:
+The whole course in order (playlist):
+https://www.youtube.com/playlist?list=PLAP--GTagcMM
+
+It is also a free interactive book, homology and cohomology from scratch:
 https://neovand.github.io/homology/
 This part goes with chapter 0.8:
 https://neovand.github.io/homology/prelude/logic/
