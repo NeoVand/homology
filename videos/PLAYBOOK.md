@@ -27,6 +27,9 @@ so that this doesn't happen again.
 - **Two things of the same kind get two colors** (the two loops on the torus), lie where the camera sees them from the side, and go on dotted where they are hidden.
 - **Whoever looks at a page looks at the page.** (The tortoise looked at us instead of at the notebook.) Or only the page, with the pencil that writes.
 - **When something happens, say what happened** (“watch” is not enough), step by step, with numbers.
+- **One ground for the whole film.** What is filmed with the lens (town, walls of code, tablet) lies over the same night blue as everything else, like light. Nothing jumps from blue to black at a cut (`v9b/lens.ts`, `hg`).
+- **No empty seconds.** While somebody speaks there is something to see after at most 1.3 seconds: `blank.py` lists every empty stretch of the filmed pieces together with the words that are being said there.
+- **Nothing on its way out, in, or through is cut by an edge or by a line** (lists that ran through a gate of light were cut in two; now they fade before they get there).
 - **Previews are 1080p, 30 pictures a second. 4K only after the sign-off.** It was nine times more expensive to film the brown museum than our own look (36 machine hours against 4 for a whole preview). Measure a scene before filming it.
 - What was liked: the website at the end, the recent computer proof as an opening (now the Riemann hypothesis, 17 million lines), the town, the water as a picture beside the solid.
 

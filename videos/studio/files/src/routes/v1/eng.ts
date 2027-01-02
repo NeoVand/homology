@@ -14,9 +14,11 @@ import talk6 from '../v6/talk.json';
 import talk7 from '../v7/talk.json';
 import talk8 from '../v8/talk.json';
 import talk9 from '../v9/talk.json';
+import talk9b from '../v9b/talk.json';
+import talk9c from '../v9c/talk.json';
 import talk11 from '../v11/talk.json';
 /** every video has its own clock */
-const at = typeof location !== 'undefined' ? location.pathname : '', talk: any = at.startsWith('/v11') ? talk11 : at.startsWith('/v9') ? talk9 : at.startsWith('/v8') ? talk8 : at.startsWith('/v7') ? talk7 : at.startsWith('/v6') ? talk6 : at.startsWith('/v5') ? talk5 : at.startsWith('/v4') ? talk4 : at.startsWith('/v3') ? talk3 : at.startsWith('/v2') ? talk2 : talk1;
+const at = typeof location !== 'undefined' ? location.pathname : '', talk: any = at.startsWith('/v11') ? talk11 : at.startsWith('/v9c') ? talk9c : at.startsWith('/v9b') ? talk9b : at.startsWith('/v9') ? talk9 : at.startsWith('/v8') ? talk8 : at.startsWith('/v7') ? talk7 : at.startsWith('/v6') ? talk6 : at.startsWith('/v5') ? talk5 : at.startsWith('/v4') ? talk4 : at.startsWith('/v3') ? talk3 : at.startsWith('/v2') ? talk2 : talk1;
 
 export { THREE };
 export const W = 1920, H = 1080, TAU = Math.PI * 2;
@@ -72,7 +74,7 @@ export interface Part { in: number | [number, number]; out?: number | [number, n
 export const row = (s: number, cells: [number, string][]) => cells.map(([x, src], i) => (i ? `\\hspace{${((x - cells[i - 1][0]) / s).toFixed(5)}em}` : '') + `\\mathclap{${src}}`).join('');
 const span = (v: number | [number, number] | undefined, d: number): [number, number] => (v === undefined ? [-1e9, d] : Array.isArray(v) ? v : [v, d]);
 export class Item {
-	el: HTMLDivElement; dx = 0; dy = 0; k = 1; o = 1; /** see Stage.steady: this text has been drawn once on whole pixels and stays alive; sx, sy put its first place on whole pixels */ keep = false; sx = 0; sy = 0; private last = ''; private P: { el: HTMLElement[]; s: [number, number]; e: [number, number]; w: boolean; m: string }[] = []; private C: { el: HTMLElement[]; c: string; a: number; b: number }[] = [];
+	el: HTMLDivElement; dx = 0; dy = 0; k = 1; o = 1; /** for lettering that travels: turned by 0.03 degrees, which nobody can see, so that the browser sets it between the dots and it does not climb in steps */ travels = false; /** see Stage.steady: this text has been drawn once on whole pixels and stays alive; sx, sy put its first place on whole pixels */ keep = false; sx = 0; sy = 0; private last = ''; private P: { el: HTMLElement[]; s: [number, number]; e: [number, number]; w: boolean; m: string }[] = []; private C: { el: HTMLElement[]; c: string; a: number; b: number }[] = [];
 	constructor(layer: HTMLElement, html: string, public q: TexOpts) {
 		const e = (this.el = document.createElement('div')); e.className = 'it'; e.innerHTML = html; e.style.cssText = `font-size:${q.s ?? 64}px;color:${q.c ?? 'var(--ink)'};${q.w ? `font-weight:${q.w};` : ''}${q.it ? 'font-style:italic;' : ''}${q.ls ? `letter-spacing:${q.ls}em;` : ''}`; layer.append(e);
 		for (const [n, v] of Object.entries(q.parts ?? {})) { const el = [...e.querySelectorAll<HTMLElement>('.p-' + n)]; if (!el.length) throw new Error('no part ' + n + ' in ' + html.slice(0, 60)); const p: Part = typeof v === 'number' || Array.isArray(v) ? { in: v } : v; if (p.c) for (const x of el) x.style.color = p.c; if (p.write) for (const x of el) { x.style.padding = '1.2em .12em'; x.style.margin = '-1.2em -.12em'; } /* room for tall and slanted letters while the part is being written */ this.P.push({ el, s: span(p.in, p.write ? 1.1 : 0.7), e: p.out === undefined ? [1e9, 1] : span(p.out, 0.7), w: !!p.write, m: '' }); }
@@ -82,7 +84,7 @@ export class Item {
 		const q = this.q, [a, d] = span(q.in, q.how === 'write' ? 1.1 : 0.8), [b, e] = q.out === undefined ? [1e9, 1] : span(q.out, 0.7), up = lin(t, a, a + d), off = seg(t, b, b + e), o = this.o * (q.how === 'write' ? (up > 0 ? 1 : 0) : ease(up)) * (1 - off), s = this.el.style;
 		if (o < 0.002) { if (this.keep) s.opacity = '0'; else if (s.visibility !== 'hidden') s.visibility = 'hidden'; return; }
 		const tx = q.a === 'l' ? '0%' : q.a === 'r' ? '-100%' : '-50%', m = q.how === 'write' && up < 1 ? `linear-gradient(90deg,#000 ${(ease(up) * 130 - 30).toFixed(2)}%,transparent ${(ease(up) * 130).toFixed(2)}%)` : 'none';
-		s.visibility = 'visible'; s.opacity = o.toFixed(4); s.transform = `translate(${(q.x + this.dx + this.sx).toFixed(2)}px,${(q.y + this.dy + this.sy).toFixed(2)}px) scale(${this.k.toFixed(4)}) translate(${tx},-50%)`;
+		s.visibility = 'visible'; s.opacity = o.toFixed(4); s.transform = `translate(${(q.x + this.dx + this.sx).toFixed(2)}px,${(q.y + this.dy + this.sy).toFixed(2)}px) scale(${this.k.toFixed(4)}) translate(${tx},-50%)${this.travels ? ' rotate(.03deg)' : ''}`;
 		if (m !== this.last) { s.maskImage = m; this.last = m; }
 		for (const p of this.P) { const l = lin(t, p.s[0], p.s[0] + p.s[1]), v = ((p.w ? (l > 0 ? 1 : 0) : ease(l)) * (1 - seg(t, p.e[0], p.e[0] + p.e[1]))).toFixed(3), g = p.w && l < 1 ? `linear-gradient(90deg,#000 ${(ease(l) * 130 - 30).toFixed(2)}%,transparent ${(ease(l) * 130).toFixed(2)}%)` : 'none'; for (const x of p.el) x.style.opacity = v; if (g !== p.m) { p.m = g; for (const x of p.el) { x.style.maskImage = g; x.style.maskRepeat = 'no-repeat'; } } }
 		for (const c of this.C) { const v = seg(t, c.a, c.a + 0.5) * (1 - seg(t, c.b, c.b + 0.5)); for (const x of c.el) x.style.color = v > 0.001 ? `color-mix(in oklab, ${c.c} ${(v * 100).toFixed(1)}%, currentColor)` : ''; }
@@ -92,7 +94,7 @@ export class Item {
 // ── the stage ──────────────────────────────────────────────────────────────
 export type Cue = { t: number; k: string; v?: number; p?: number; x?: number; d?: number };
 export class Stage {
-	r: THREE.WebGLRenderer; scene = new THREE.Scene(); cam: THREE.PerspectiveCamera; layer: HTMLElement; svg: SVGSVGElement; items: Item[] = []; hooks: ((t: number) => void)[] = []; cues: Cue[] = []; day = theme.day; flat = false;
+	r: THREE.WebGLRenderer; scene = new THREE.Scene(); cam: THREE.PerspectiveCamera; layer: HTMLElement; svg: SVGSVGElement; items: Item[] = []; hooks: ((t: number) => void)[] = []; cues: Cue[] = []; day = theme.day; flat = false; /** a lens of its own (v9b/lens.ts): draws instead of the plain renderer */ draw?: (t: number) => void;
 	constructor(host: HTMLElement, layer: HTMLElement, svg: SVGSVGElement, public a: number, public b: number) {
 		this.layer = layer; this.svg = svg; const r = (this.r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })); r.setPixelRatio(devicePixelRatio); r.setSize(W, H); host.append(r.domElement); this.cam = new THREE.PerspectiveCamera(24, W / H, 0.05, 200);
 		// the night (or the paper) of the book, with a breath of grain so that no bands show
@@ -118,7 +120,7 @@ export class Stage {
 	draw<K extends keyof SVGElementTagNameMap>(n: K, at: Record<string, string | number> = {}, into: SVGElement = this.svg): SVGElementTagNameMap[K] { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const [k, v] of Object.entries(at)) e.setAttribute(k, String(v)); into.append(e); return e; }
 	/** the browser keeps every text as a picture of its own, made at the place where the text is first seen. Drawn once on whole pixels before the film starts, it looks the same wherever filming begins, and it still glides when it moves */
 	async steady() { const f = () => new Promise((r) => requestAnimationFrame(() => r(0))), L = this.items; for (const i of L) { const s = i.el.style; i.keep = true; s.visibility = 'visible'; s.opacity = '0.02'; s.transform = 'translate(40px,40px)'; } await f(); for (const i of L) { const r = i.el.getBoundingClientRect(), q = i.q, x = q.x - (q.a === 'l' ? 0 : q.a === 'r' ? 1 : 0.5) * r.width, y = q.y - 0.5 * r.height; i.sx = Math.round(x) - x; i.sy = Math.round(y) - y; } await f(); await f(); }
-	at(t: number) { tickMaterials(this.scene, t); for (const h of this.hooks) h(t); for (const i of this.items) i.draw(t); if (!(window as any).cullOld) this.scene.traverse((o) => { o.frustumCulled = false; }); if (!this.flat || t === this.a) this.r.render(this.scene, this.cam); }
+	at(t: number) { (window as any).__t = t; tickMaterials(this.scene, t); for (const h of this.hooks) h(t); for (const i of this.items) i.draw(t); if (!(window as any).cullOld) this.scene.traverse((o) => { o.frustumCulled = false; }); if (!this.flat || t === this.a) { if (this.draw) this.draw(t); else this.r.render(this.scene, this.cam); } }
 }
 export interface Shot { a: number; b: number; day?: boolean; make: (s: Stage) => void; }
 
