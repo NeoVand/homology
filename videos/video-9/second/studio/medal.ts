@@ -1,7 +1,7 @@
 // a person who is named is seen: the portrait of the book, set like a medal in a ring of brass, name and dates below
 import { THREE, seg, type Stage } from './kit';
 import { people } from '$lib/content/people';
-const MORE: Record<string, [string, string]> = { euclid: ['Euclid', 'around 300 BC'], godel: ['Kurt Gödel', '1906 – 1978'], tartaglia: ['Niccolò Tartaglia', '1499 – 1557'], carroll: ['Lewis Carroll', '1832 – 1898'], curry: ['Haskell Curry', '1900 – 1982'], howard: ['William Howard', '1926 – 2026'], lakatos: ['Imre Lakatos', '1922 – 1974'], thurston: ['William Thurston', '1946 – 2012'] };
+const MORE: Record<string, [string, string]> = { euclid: ['Euclid', 'around 300 BC'], godel: ['Kurt Gödel', '1906 – 1978'], tartaglia: ['Niccolò Tartaglia', '1499 – 1557'], carroll: ['Lewis Carroll', '1832 – 1898'], curry: ['Haskell Curry', '1900 – 1982'], howard: ['William Howard', '1926 – 2026'], lakatos: ['Imre Lakatos', '1922 – 1974'], thurston: ['William Thurston', '1946 – 2012'], goldwasser: ['Shafi Goldwasser', 'Turing Award 2012'] };
 export async function medal(s: Stage, key: string, q: { in: number; out?: number; name?: boolean; x?: number; y?: number; size?: number; dur?: number; src?: string }) {
 	const p = Object.values(people).find((x) => x.key === key), [name, dates] = MORE[key] ?? (p ? [p.name, p.dates] : ['', '']); if (!name) throw new Error('nobody called ' + key);
 	const im = new Image(); im.src = q.src ?? `/portraits/${key}.webp`; await im.decode(); const N = 1024, cv = document.createElement('canvas'); cv.width = cv.height = N; cv.getContext('2d')!.drawImage(im, 0, 0, N, N); const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
