@@ -7,7 +7,7 @@ Made by `workshop/catalog.py` and `catalog.mjs`; run them again after every film
 
 <img src="library/cast.jpg" width="760">
 
-The woman with the lantern, the old lady from the bench, the rower with the braid. `people()` in `v9b/people.ts`: `P.make('lena' | 'old' | 'girl' | 'green' | 'cape' | 'hood', height)`, then `at(place, angle, way walked in body heights, briskness)`. Six ways of being dressed (coat, scarf, hat), made from `v6/folk.ts` (`walker` with a `Dress`), `v6/head.ts`, `v6/hand.ts`, `v6/cloth.ts`. Many at once: the third argument (0 near, 1 at some distance, 2 tiny) shares the bodies. Turntable: scene `thead`. **Never model a new person.**
+The woman with the lantern, the old lady from the bench, the rower with the braid. `people()` in `v9b/people.ts`: `P.make('lena' | 'old' | 'girl' | 'green' | 'cape' | 'hood', height)`, then `at(place, angle, way walked in body heights, briskness)`. Six ways of being dressed (coat, scarf, hat), made from `v6/folk.ts` (`walker` with a `Dress`), `v6/head.ts`, `v6/hand.ts`, `v6/cloth.ts`. Many at once: the third argument (0 near, 1 at some distance, 2 tiny) shares the bodies. Turntable: scene `thead`. Their end of film 9 (`today` in `s_14.ts`: from the whole town down to one person who turns around) is the way to use them: close, with a place behind them. **Never model a new person.**
 
 ## Film 9, second version (the look from now on)
 

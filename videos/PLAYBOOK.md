@@ -150,7 +150,7 @@ Before filming (each takes about a minute; `workshop/`):
 
 1. `mkscenes` prints no gap and no overlap. Two scenes never have the same name.
 2. `phr`: every phrase the scenes wait for exists in the recording.
-3. `loads`: every scene loads. `pure`: a picture depends only on its moment, whichever way one gets there.
+3. `loads`: every scene loads. `pure`: a picture depends only on its moment, whichever way one gets there. (`check/pure.mjs scene@t …`, run it again after EVERY change that touches light or people: in film 9 a person's light was taken before the scene had set its lamps, so the first picture of every piece would have been lit by the picture before. Nobody sees that in a still. What depends on the scene is read at the moment of drawing, `scene.onBeforeRender`.)
 4. `readchk`: everything stays long enough to be read. `overlap`: no lettering on lettering or at the edge.
 5. Every scene enlarged, once in steps of a second. `zoom`: critical places in true 4K. `flick` belongs here too, one moment per scene, and at every moment in which a shape changes: in film 9 it found black lids on columns and a curve that broke into dots, before the cloud had to film them twice.
 6. **The list of the last review, point by point, with the picture in front of you.**
