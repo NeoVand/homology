@@ -196,7 +196,7 @@
 		crossing each of its seven bridges once and only once? He replaced the city by four land masses joined by seven bridges and noticed that a walker who
 		passes through a land mass uses two of its bridges, one in and one out. So every land mass except the start and the finish must touch an even number of
 		bridges, and a round trip needs all of them even. In Königsberg the counts were \(5, 3, 3, 3\): all odd. No such walk exists, round trip or not
-		<Cite k="euler1741" />. Euler’s paper is often called the first paper of graph theory, and its central idea is our test for being a cycle.
+		<Cite k="euler1741" />. Euler’s paper is often called the first paper of graph theory, and its central idea is our test for being a cycle. (You can take the walk yourself, in the city of 1735 and in the city of today: <Ref to="prelude/proofs" hash="bridges" />.)
 	</p>
 </History>
 

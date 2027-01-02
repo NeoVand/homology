@@ -125,9 +125,9 @@ const source: Part[] = [
 				title: 'How a Proof Works',
 				subtitle: 'The shapes of proofs, their phrases and their symbols',
 				blurb:
-					'How does a proof make sure of infinitely many cases at once? Six shapes, the phrases one meets, a dictionary of symbols and Greek letters, and at the end a first real lemma of homology, read line by line: the boundary of a boundary is nothing.',
+					'How does a proof make sure of infinitely many cases at once? Six shapes, the phrases one meets, a dictionary of symbols and Greek letters, and a first real lemma of homology, read line by line: the boundary of a boundary is nothing. At the end, three proofs to play with: the bridges of Königsberg, Euclid’s machine, and a planet under water.',
 				prereqs: ['prelude/logic'],
-				minutes: 45
+				minutes: 65
 			}
 		]
 	},

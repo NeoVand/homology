@@ -21,6 +21,9 @@
 	import SamenessLadder from '$lib/figures/prelude/proofs/SamenessLadder.svelte';
 	import PushPull from '$lib/figures/prelude/proofs/PushPull.svelte';
 	import BoundaryTwice from '$lib/figures/prelude/proofs/BoundaryTwice.svelte';
+	import WalkBridges from '$lib/figures/prelude/proofs/WalkBridges.svelte';
+	import EuclidMachine from '$lib/figures/prelude/proofs/EuclidMachine.svelte';
+	import FloodPlanet from '$lib/figures/prelude/proofs/FloodPlanet.svelte';
 	import { href } from '$lib/util/paths';
 
 	const reading = [
@@ -72,8 +75,8 @@
 </p>
 
 <p>
-	A proof is less mysterious than it looks. There are about half a dozen shapes, and nearly all proofs have one of them. There are perhaps ten phrases that come back again and again. And there are the symbols, which one can look up. When you know these three, you can read most of what comes. At the end you will read a real lemma of homology, line by line, and it is the one on which everything
-	else in this book stands.
+	A proof is less mysterious than it looks. There are about half a dozen shapes, and nearly all proofs have one of them. There are perhaps ten phrases that come back again and again. And there are the symbols, which one can look up. When you know these three, you can read most of what comes. Towards the end you will read a real lemma of homology, line by line, and it is the one on which everything
+	else in this book stands. And after that, three proofs are waiting that you can play with: a city, a machine and a planet.
 </p>
 
 <Ahead>
@@ -468,8 +471,151 @@
 	You have just read a proof in homology, and nothing was skipped. In <Ref to="homology/chains" hash="boundary-squared" /> it is done for pieces of every dimension. The account book gets longer, but the reason stays the same: every corner is the end of one step and the beginning of the next. This is why each boundary is a cycle, and only because of that does the line with the nine windows mean anything at all.
 </p>
 
+<h2 id="three-proofs">Three proofs to play with</h2>
+
 <p>
-	Two words lie underneath all of this. A shape is a <em>set</em> of points, and \(\partial\) is a <em>function</em>. We have borrowed both, a little hastily. Now the bag is packed and the language is learned, and in <Ref to="foundations/sets-and-functions" /> Part I begins by giving them back properly.
+	A proof is a reason that is good enough for somebody who doesn’t believe you. So far you have read such reasons. Here are three that you can take into your hands. The first is certain about every walk through a city, and it doesn’t look at a single one of them. The second is a machine. And the third answers a question that has been open since <Ref to="prelude/shape-of-a-question" hash="eulers-clue">the first chapter</Ref>: why do the corners, minus the edges, plus the faces always come to two?
+</p>
+
+<h3 id="bridges">Walk across the bridges</h3>
+
+<p>
+	This is Königsberg, in the year 1735. A river runs through the city, and there are two islands in it. Seven bridges connect the islands and the two banks. And when people go for a walk on Sundays, they have a riddle: can you cross all the bridges, and each of them only once? You may begin wherever you like, and you may end wherever you like. Try it.
+</p>
+
+<Figure title="Walk across the bridges" hint="Tap a piece of land to begin · then tap bridges" num="0.9.8">
+	<WalkBridges />
+	{#snippet caption()}
+		Seven bridges in 1735. Wherever you begin and whatever you choose, sooner or later there is no way on, and at least one bridge is left. Count the bridges at each place. Then switch to the city of today, where there are only five.
+	{/snippet}
+</Figure>
+
+<p>
+	Here, trying can really settle the matter, because there are only so many ways to walk. If you write down every one of them, until it gets stuck, then there are \(372\), and not one of them gets over more than six bridges. So it can’t be done. That is a proof, and nothing is missing from it. But it is not a reason that one is happy with. In the next city you would have to start all over again. And if somebody asks why it can’t be done, all that the list can say is: because it never worked.
+</p>
+
+<p>
+	Leonhard Euler found a better one <Cite k="euler1741" />. It begins with a surprising step. Let us suppose that somebody has done it.
+</p>
+
+<Theorem id="thm-bridges" title="The bridges of Königsberg">
+	<p>No walk through the city of 1735 crosses each of the seven bridges once and only once.</p>
+</Theorem>
+
+<Proof>
+	<p>
+		Suppose, for a contradiction, that somebody has done it. She comes home on Sunday evening and says: I have crossed all seven, each of them once. We don’t even ask which way she went.
+	</p>
+	<p>
+		Choose a piece of land on which she didn’t begin and didn’t end. Every time she came there, she came over a bridge. And every time she also left again, over a different one. So every visit uses up two bridges, one to come and one to go. She has used all the bridges, so at this place they come in pairs, and their number is even. In other words: where the number of bridges is odd, the walk began, or it ended.
+	</p>
+	<p>
+		Now let us count. The north bank has three bridges. The south bank has three, too. The eastern island has three, and the island with the cathedral has five. All four numbers are odd. But a walk has only one beginning and only one end, so at most two places can be odd. Four places would have to be two. So she hasn’t crossed them all, whatever she says, and nobody else will either.
+	</p>
+</Proof>
+
+<p>
+	Look at what this reason can do. It doesn’t talk about her walk, or about yours. It is about every walk, even the ones that nobody has ever thought of, because every walk has a beginning and an end, and in between you come and you go. There is no other kind.
+</p>
+
+<p>
+	And it is still true today. Königsberg is called Kaliningrad now, and in the places of the seven bridges there are five: two at each bank, and three at each of the islands. Only two numbers are odd. So Euler’s reason doesn’t forbid the walk any more, and it even tells you where to look for it: if there is one, it begins on one island and ends on the other. When we come to <Ref to="homology/cycles-and-boundaries" />, his question, even or odd, will be the test by which one recognises a loop.
+</p>
+
+<h3 id="euclids-machine">Euclid’s machine</h3>
+
+<p>
+	A <Ref to="prelude/remainders" hash="prime-numbers">prime</Ref> is a number bigger than one that you can’t get by multiplying two smaller ones, like seven, or eleven. The claim is that there is no last prime. They never end. And that is a new kind of trouble. In Königsberg there were only so many walks. But here you can show as many primes as you like, and somebody can always say: and after that? How do you prove something about endlessly many things, if you will never be done with them?
+</p>
+
+<p>
+	You let the other one begin. You don’t show her endlessly many primes. She gives you a list of primes, any list she likes, as long as it ends somewhere. And you promise to find a prime that isn’t on her list. Then no list can ever have all of them. The idea is more than two thousand years old <Cite k="euclid-elements" loc="IX.20" />, and one can build it as a machine.
+</p>
+
+<Figure title="Euclid’s machine" hint="Tap numbers for your list, or type one · then turn the crank" num="0.9.9">
+	<EuclidMachine />
+	{#snippet caption()}
+		The machine multiplies everything on your list and adds one. Lay the result in rows, as long as any number on the list: one stone is always left over. So none of your primes goes into it. But some prime does, and the machine hands it to you in gold. Put it on the list, and go again.
+	{/snippet}
+</Figure>
+
+<Theorem id="thm-primes" title="The primes never end">
+	<p>For every list of primes that ends somewhere, there is a prime that is not on the list.</p>
+</Theorem>
+
+<Proof>
+	<p>
+		Take the list, multiply all its numbers, and then add one. Every number on the list goes into the product, because the product is made of them: you can lay it in rows of this length, and it comes out even. So with the one that we have added, there is always one left over. No number on the list goes into our result.
+	</p>
+	<p>
+		But the result has to be made of something. It is bigger than one. So take it apart, into smaller and smaller pieces, until you can’t go on. What you can’t take apart any more is a prime. This prime goes into our result, and the numbers on the list don’t. So it isn’t one of them.
+	</p>
+</Proof>
+
+<p>
+	Be careful with one thing. The proof doesn’t say that the result is a prime itself. Sometimes it is: \(2\cdot3\cdot5+1 = 31\). But take \(2, 3, 5, 7, 11\) and \(13\), and the result is \(30031 = 59\cdot509\). Then the new prime is \(59\). It goes into \(30031\), and your primes don’t, since they all leave one over.
+</p>
+
+<p>
+	So a few lines can be certain about endlessly many cases. We don’t need a proof for every single list. We have one way to answer, and it works for all of them. And look at what comes out of the machine: a prime, and together with it the reason why it isn’t on the list.
+</p>
+
+<h3 id="flood">Flood the planet</h3>
+
+<p>
+	A cube has eight corners, twelve edges and six faces, and \(8 - 12 + 6 = 2\). In the first chapter we took other solids, and it was two again and again. And we never said why. So let us blow up the cube until it is round. Now it is a little planet. The edges are walls, made of stone, and the faces are fields. It can have as many fields as you like, and the walls can be as crooked as you like, as long as they all hang together. To see where the two comes from, we let the water in.
+</p>
+
+<Figure title="Flood the planet" hint="Drag to turn · tap a field, then walls between water and dry land" num="0.9.10">
+	<FloodPlanet />
+	{#snippet caption()}
+		Every gate brings the water to one new field. When everything is wet, follow the walls that are still closed: on the ball they are a tree. Then flood the torus. There two walls too many stay closed, and with them two rings that cut nothing off.
+	{/snippet}
+</Figure>
+
+<Theorem id="thm-flood">
+	{#snippet head()}Corners, walls and fields{/snippet}
+	<p>If walls divide the surface of a ball into fields, and all the walls hang together, then</p>
+	\[ \text{corners} - \text{walls} + \text{fields} = 2. \]
+</Theorem>
+
+<Proof>
+	<p>
+		<strong>The flood.</strong> We choose one field and let the water in. It can’t get out, because there are walls all around it. Now we look for a wall with water on one side and dry land on the other, and open a gate in it. The water runs through, and one more field is wet. As long as anything is dry, there is such a wall: walk from the water to any dry field, and somewhere on your way you climb over one. Only, we never open a gate between two fields that are both wet already. So we go on until everything is under water.
+	</p>
+	<p>
+		<strong>The open walls.</strong> The first field we filled ourselves. After that, every gate has brought the water to one new field. So the number of open walls is the number of fields, minus one.
+	</p>
+	<p>
+		<strong>The closed walls hang together.</strong> Go back to any of our gates, to the moment before we opened it. On the other side there was a dry field, with closed walls all the way around it. That is a ring. And if you take one wall out of a ring, the rest of it still holds everything together. So nothing has ever come apart.
+	</p>
+	<p>
+		<strong>The closed walls make no ring.</strong> If some of them did, there would be land inside the ring, and land outside. The water could never have got across, so on one of the two sides it would still be dry. But everything is wet.
+	</p>
+	<p>
+		<strong>So they are a tree,</strong> and a tree is easy to count. Begin at one corner and follow the walls. Every wall takes you to one new corner. It can’t take you to an old one, because then you would have walked in a ring. So the number of closed walls is the number of corners, minus one.
+	</p>
+	<p>
+		Every wall is either open or closed. So there are as many walls as fields, minus one, and as many as corners, minus one:
+	</p>
+	\[ \text{walls} = (\text{fields} - 1) + (\text{corners} - 1). \]
+	<p>Take the corners and the fields together, and they are always two more than the walls.</p>
+</Proof>
+
+<p>
+	That is where the two comes from. One is for the first field, and one is for the first corner. In <Ref to="topology/euler-characteristic" hash="two-trees" /> this proof comes back with two trees in place of the water. (One thing we have taken on trust: that a ring on a ball always has an inside and an outside. It is easy to believe, and hard to prove. Its time comes in <Ref to="homology/invariance" hash="dimension-and-jordan" />.)
+</p>
+
+<p>
+	The philosopher Imre Lakatos wrote a whole book about this one sentence <Cite k="lakatos1976" />, in which a class of students keeps trying to break it. Do it, too: switch to the torus. You let the water in, you open one gate for every new field, and everything is wet. But when you count, two walls too many are still closed, and corners minus walls plus fields is \(0\). So our reason must have a crack, and the figure shows you where. We said that a ring of walls has an inside and an outside, and that the water can’t get across. But here is a ring for which that isn’t true: the water simply comes around from the other side. And there is a second one.
+</p>
+
+<p>
+	A proof that holds tells you that you were right. A proof that breaks can tell you something better: it shows you exactly where there is something to discover. Those two rings are what homology counts.
+</p>
+
+<p>
+	There is one word that we have used all the time without ever looking at it. <em>Every</em> walk, <em>every</em> list, <em>every</em> wall: all of them at once. But what is that, all of them? It is called a <em>set</em>. And \(\partial\), which made an account of a triangle, is a <em>function</em>. We have borrowed both words, a little hastily. Now the bag is packed and the language is learned, and in <Ref to="foundations/sets-and-functions" /> Part I begins by giving them back properly.
 </p>
 
 <h2 id="exercises">Exercises</h2>
@@ -554,6 +700,25 @@
 	{/snippet}
 </Exercise>
 
+<Exercise level={2} title="One more bridge">
+	<p>It is 1735, and the city of Königsberg has the money for one more bridge.</p>
+	<ol type="a">
+		<li>Where do you build the eighth bridge, so that one can walk across all of them, each of them once? And where does the walk begin and end then?</li>
+		<li>Where do you build a ninth, so that the walk ends where it began?</li>
+	</ol>
+	{#snippet hint()}
+		<p>A new bridge adds one to the count at two of the places. What becomes of \(3, 3, 3\) and \(5\)?</p>
+	{/snippet}
+	{#snippet solution()}
+		<ol type="a">
+			<li>
+				Between any two of the four places. Their two numbers become even, and only the other two stay odd. The walk begins at one of those, and it ends at the other. If you build the new bridge between the two banks, for instance, then this works: cathedral island, north bank, cathedral island, south bank, cathedral island, eastern island, north bank, south bank, eastern island. Eight bridges, each of them once.
+			</li>
+			<li>Between the two places that are still odd. Then all the numbers are even, and the walk can come home.</li>
+		</ol>
+	{/snippet}
+</Exercise>
+
 <h2 id="summary">Summary</h2>
 
 <Recap>
@@ -566,6 +731,7 @@
 			push forward; superscripts pull back.
 		</li>
 		<li>\(\partial\partial = 0\): the boundary of a boundary is nothing, because every corner is the end of one step and the beginning of the next.</li>
+		<li>A good reason speaks about every case: every walk (one comes and goes, so only the beginning and the end can be odd), every list of primes (the product plus one leaves one over), every round planet (one for the first field, and one for the first corner).</li>
 	</ul>
 </Recap>
 

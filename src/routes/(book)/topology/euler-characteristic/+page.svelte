@@ -377,7 +377,7 @@
 	Flatten the polyhedron as in step 1 (or simply draw its edges on a sphere). Now choose a <Term t="spanning-tree">spanning tree</Term>:
 	a set of edges that connects all \(V\) vertices without forming any loop. A tree on \(V\) vertices always has \(V - 1\) edges: start
 	from one vertex and add the edges one at a time, and each new edge brings in one new vertex. Colour these edges teal. The cube has 8
-	corners, so its teal tree has 7 edges.
+	corners, so its teal tree has 7 edges. (You may have met this tree already: in <Ref to="prelude/proofs" hash="flood" /> it was made of the walls that stayed closed when we flooded the planet.)
 </p>
 
 <p>

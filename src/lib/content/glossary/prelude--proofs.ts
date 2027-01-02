@@ -64,5 +64,21 @@ export const entries: GlossaryEntry[] = [
 		def: 'Along a map \\(f\\colon X\\to Y\\), points travel forward and measurements travel backward (\\(g\\mapsto g\\circ f\\)). Homology uses lower indices and \\(f_*\\); cohomology uses upper indices and \\(f^*\\).',
 		chapter,
 		anchor: 'push-pull'
+	},
+	{
+		key: 'walk-over-every-bridge',
+		term: 'Walk over every bridge',
+		def: 'A walk that uses every bridge of a network once and only once. Whoever passes through a place uses up two of its bridges, one to come and one to go. So at most two places can have an odd number of bridges: the beginning and the end. In Königsberg there were four.',
+		chapter,
+		anchor: 'bridges',
+		see: ['konigsberg', 'proof-by-contradiction']
+	},
+	{
+		key: 'endlessly-many-primes',
+		term: 'Endlessly many primes',
+		def: 'Euclid’s theorem: whatever list of primes you take, there is a prime that is not on it. Multiply the whole list and add one: each prime on the list leaves one over, so the primes that go into the result are new.',
+		chapter,
+		anchor: 'euclids-machine',
+		see: ['prime-number', 'proof']
 	}
 ];
