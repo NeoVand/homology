@@ -14,4 +14,10 @@ All of this runs in the studio folder `series/` (bring it back with `workshop/st
 | `python3 workshop/motion.py film.mp4 …` | every single picture: what jumps, what stands still, what flickers |
 | `check/movie.sh v9b` | the finished clips or the film: length, black pictures, jumps |
 
+| `node check/moments.mjs OUT WIDTH cols scene@t …` | many moments in one browser, in the given order, with the time under them |
+| `node check/enter.mjs scene …` | what pops up or vanishes in the open picture |
+| `node check/clip.mjs OUT scene t pictures` | films a short stretch here, for `motion.py` and `around.py` |
+| `python check/around.py clip:picture:x:y …` | three pictures around a jump, cut out around the place |
+| `node check/fast.mjs scene@t …`, `stages.mjs`, `parts.mjs` | seconds per picture in 4K; by stage; without one body after the other |
+
 Never more than two browsers at a time.

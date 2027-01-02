@@ -71,6 +71,10 @@ handoff, and sends the shorts thread a message.
 
 ## Where things stand
 
+- **2 January 2027: video 9, second version, “What Is a Proof?”, 34:07, being filmed in 4K.** The narrative of `video-9/PLAN-2.md` was approved (“Okay, this is good. … It needs to be absolutely perfect and really cared for.”, the whole message in `video-9/FEEDBACK-1.md`). 53 scenes in the new look (real light, lens, bodies from Blender), 44 footnotes.
+  Code: `video-9/second/` (`studio/` = route `v9b`, `bl/` = bodies), tools: `workshop/check/` (one line per film in `films.json`). Filming: `cloud.py trio N` puts N browsers side by side in every cloud machine: 1.5 to 2.2 times the speed for the same money; heavy scenes (town, planets) in pieces of 60 pictures, all others 150.
+  Chapter 0.9 has three proofs to play with (bridges, Euclid's machine, flooded planet), live since today.
+  Check before publication: has anything changed about the file of Princeton (the community's audit was still open on 2 January)?
 - **1 January 2027, evening: video 9, first version, rejected** (`video-9/FEEDBACK-1.md`, word for word). Not the details, the narrative: it never said what a proof is, nine proofs and none of them lands, too much homology, the llama once more, the filled box against our empty square. The jumping ball had a cause: hops of 0.52 s started every 0.34 s.
   New narrative: `video-9/PLAN-2.md` (“What Is a Proof?”: who has to be convinced? Königsberg three times, Euclid's machine, the flooded planet). **Waiting for the user's yes; nothing recorded or built yet.**
   New memory: `CANON.md`, `LIBRARY.md` with `library/`, `studio/` with `workshop/studio.py`, `workshop/motion.py`. To do before building: all checks of films 4 to 9 into `workshop/`, one copy each, one command that runs them all.

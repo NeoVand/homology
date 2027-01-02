@@ -3,7 +3,33 @@
 Before anything new is drawn: look here first. The code lies in `video-N/scenes/` (the whole studio comes back with `python3 workshop/studio.py restore DIR`), the pictures in `video-N/pictures/`.
 Made by `workshop/catalog.py` and `catalog.mjs`; run them again after every film.
 
-## Film 9
+## Film 9, second version (the look from now on)
+
+Everything here stands in real light: dark slate, walnut, brass, ivory limestone, one warm lamp, a cool rim. Start a new scene with `real.ts` + `lens.ts` and a body from this table. The bodies themselves come from Blender scripts in `video-9/second/bl/` (`lib.py`, `shade.py`), baked with their own shade.
+
+| | module | what it is | gives |
+|---|---|---|---|
+| <img src="library/v9b-machine.jpg" width="240"> | `v9b/real.ts` | real materials and real light, for the models of film 9: one warm lamp from the upper left with a soft shadow, a cool light from behind, and a dark room with soft boxes that metal and water reflect. | `tex`, `real`, `TRI`, `body`, `bodies`, `prep`, `table`, `studio`<br>used by: s_00, s_01, s_015, s_02, s_03, s_04, s_05, s_06, s_07, s_08, s_09, s_10, s_105, s_11, s_12, s_13, s_14 |
+| <img src="library/v9b-city-now.jpg" width="240"> | `v9b/lens.ts` | the lens of film 9: the picture is taken with real light values, gets depth of field, a soft glow around bright things, film-like tones and a breath of grain | `OVER`, `lens`<br>used by: s_00, s_01, s_015, s_02, s_03, s_04, s_05, s_06, s_07, s_08, s_09, s_10, s_105, s_11, s_12, s_13, s_14 |
+| <img src="library/v9b-machine.jpg" width="240"> | `v9b/machine.ts` | Euclid's machine (bodies: ep9b/bl/machine.py), number tiles and stones | `machine`, `tile`, `stones`, `inRows`<br>used by: s_00, s_06, s_07, s_08, s_09, s_105, s_13, s_14 |
+| <img src="library/v9b-world.jpg" width="240"> | `v9b/world.ts` | the little planet (and its sister, the ring): fields between walls of stone, a brass gate in every wall, water that runs from field to field. The bodies come from Blender (ep9b/bl), the map is exact: world_ball.json, world_ring.json | `world`<br>used by: s_00, s_105, s_11, s_12, s_13 |
+| <img src="library/v9b-city.jpg" width="240"> | `v9b/city.ts` | Königsberg, as a model on a table (bodies: ep9b/bl/city.py, after the plan of 1652). age 1735, 1930 or now | `city`<br>used by: s_00, s_02, s_03, s_04, s_09, s_105, s_14 |
+| <img src="library/v9b-city.jpg" width="240"> | `v9b/walk.ts` | walks through Königsberg: along the streets, over the bridges; a light that leaves its trace | `walk`, `spark`, `pace`, `glide`, `dolly`, `along`<br>used by: s_01, s_015, s_02, s_03, s_04, s_05, s_06, s_07, s_08, s_09, s_10, s_105, s_11, s_12, s_13, s_14 |
+| <img src="library/v9b-city-now.jpg" width="240"> | `v9b/river.ts` | still dark water on a level: a true mirror image (the scene is drawn once more from below), broken by small waves, long streaks of light as at night | `river`<br>used by: all scenes |
+| <img src="library/v9b-rooms.jpg" width="240"> | `v9b/rooms.ts` | a row of rooms with doors (bodies: ep9b/bl/rooms.py). Every room has its own lamp | `rooms`<br>used by: s_00, s_05, s_08 |
+| <img src="library/v9b-rooms.jpg" width="240"> | `v9b/people.ts` | the walkers of Königsberg (bodies: ep9b/bl/people.py). Height 1 at scale 1, feet at 0, looking along +z | `people`<br>used by: s_00, s_01, s_015, s_02, s_04, s_05, s_08, s_09, s_10, s_105, s_11, s_14 |
+| <img src="library/v9b-facade.jpg" width="240"> | `v9b/facade.ts` | the house with a million rooms (one bay: ep9b/bl/facade.py): galleries above galleries, a number on every door | `facade`<br>used by: s_08 |
+| <img src="library/v9b-canyon.jpg" width="240"> | `v9b/canyon.ts` | a canyon whose walls are lines of a proof in the language Lean: slabs of slate with lines of light, still water on the ground | `canyon`<br>used by: s_01, s_08, s_09, s_105 |
+| <img src="library/v9b-counter.jpg" width="240"> | `v9b/counter.ts` | a counter with twenty-nine wheels of ivory in a case of walnut and brass | `counter`, `digits`<br>used by: s_015, s_08 |
+| <img src="library/v9b-tablet.jpg" width="240"> | `v9b/tablet.ts` | a tablet of slate in a frame of brass, with lines of a program cut into it; the line that is at work is lit | `tablet`<br>used by: s_07, s_13 |
+| <img src="library/v9b-plugs.jpg" width="240"> | `v9b/plugs.ts` | small blocks, each with a socket on its left and a plug on its right. A plug fits only into the socket of its own shape | `plugs`<br>used by: s_08 |
+| <img src="library/v9b-lanterns.jpg" width="240"> | `v9b/lanterns.ts` | a lantern in every field of a planet, and a cover of brass over every lantern | `RUBY`, `lanterns`<br>used by: s_00, s_105, s_13 |
+| <img src="library/v9b-ink.jpg" width="240"> | `v9b/ink.ts` | a drop of ink in a glass of water: every grain follows the whirls of the water; then somebody stirs | `ink`<br>used by: s_13 |
+| <img src="library/v9b-painting.jpg" width="240"> | `v9b/painting.ts` | a painted picture that fills the screen: laid over the finished film picture (layer OVER), with a slow move of the camera across it | `painting`<br>used by: s_05, s_09, s_10, s_14 |
+| <img src="library/v9b-medal.jpg" width="240"> | `v9b/medal.ts` | a person who is named is seen: the portrait of the book, set like a medal in a ring of brass, name and dates below | `medal`<br>used by: s_015, s_04, s_05, s_08, s_09, s_10, s_105, s_11, s_12 |
+|  | `v9b/notes.ts` | footnotes, drawn by the page | `notes`<br>used by: all scenes |
+
+## Film 9, first version (rejected; the parts are good)
 
 | | module | what it is | gives |
 |---|---|---|---|

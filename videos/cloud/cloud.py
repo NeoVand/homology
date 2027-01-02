@@ -65,6 +65,28 @@ if __name__=='__main__':
         pack(True); W=set(sys.argv[2:]); J=[p for p in pieces() if p[0] in W]; assert {p[0] for p in J}==W
         start('small',[job(*p) for p in J]); wait([f'{n}-{k}' for n,k in J],lambda m:start('small',[job(m.rsplit('-',1)[0],int(m.rsplit('-',1)[1]))]))
         R={k for n,a,b in json.load(open(Q['sc'])) if n in W for k in range(1,N+1) if NF*k//N>round(a*60)-60 and NF*(k-1)//N<round(b*60)+60}; print('FILMED; parts',*sorted(R)); open(EP+'/redo.txt','w').write(' '.join(map(str,sorted(R))))
+    elif c=='trio':     # trio [N=3] [scene …] : films everything that is missing, N browsers side by side in every machine (twice as quick for the same money), the heaviest scenes first. What counts is what lies on the shelf: whatever is missing there after a while is filmed again
+        A=sys.argv[2:]; N=int(A[0]) if A and A[0].isdigit() else 3; W=[a for a in A if not a.isdigit()]; HV=Q.get('heavy',[]); P=[p for p in pieces() if not W or p[0] in W]; T=time.time(); pc=lambda p:Q.get('pc',{}).get(p[0],300)
+        def shelf(): return call('GET',f"/list/{st['run']}").json()
+        def group(ps):
+            j=job(*ps[0]); pre=j['cmd'][:j['cmd'].index(f'rm -f {EP}/vseg/*.lock')]; run=' '.join(f"(PIECE={n}-{k} NW=1 node vr2c.mjs full {n}) & sleep 4;" for n,k in ps)
+            return {'name':'trio-'+'+'.join(f'{n}-{k}' for n,k in ps),'cmd':pre+f'rm -rf {EP}/vseg; mkdir -p {EP}/vseg; {run} wait; ls {EP}/vseg','out':[f'series/{EP}/vseg/full-*.mkv',f'series/{EP}/vseg/full-*.done']}
+        for rnd in range(6):
+            have=shelf(); J=[p for p in P if f'full-{p[0]}-{p[1]:02d}.done' not in have]; print('round',rnd,'missing',len(J),'of',len(P),flush=True)
+            if not J: break
+            J.sort(key=lambda p:(HV.index(p[0]) if p[0] in HV else 99)); G=[]; n2=2 if rnd>1 else N
+            for p in J:
+                if G and len(G[-1])<(2 if (p[0] in HV and Q.get('two')) else n2) and G[-1][0][0]==p[0]: G[-1].append(p)
+                else: G.append([p])
+            for i in range(0,len(G),60): start('small',[group(g) for g in G[i:i+60]])
+            last=len(P)-len(J); L0=time.time(); slow=0
+            while True:
+                time.sleep(20); 
+                try: n=(lambda H:sum(f'full-{a}-{k:02d}.done' in H for a,k in P))(shelf())
+                except Exception as e: print('shelf',str(e)[:90],flush=True); continue
+                if n!=last: slow=max(slow,time.time()-L0); last=n; L0=time.time(); print(f'{time.time()-T:.0f}s',n,'of',len(P),flush=True)
+                if n==len(P) or time.time()-L0>max(int(os.environ.get('QUIET','600')),2*slow): break
+        have=shelf(); M=[f'{n}-{k}' for n,k in P if f'full-{n}-{k:02d}.done' not in have]; print('FILMED' if not M else 'MISSING',*M)
     elif c=='join':     # every part on a machine of its own: the 4K part and, from it, the same part in 1080p. A small bundle with a new name makes warm machines look at the shelf again.
         f=f'jb{os.getpid()}.tgz'; subprocess.run(['tar','-czf',f,TR,'-C','/',*[(S0+'/'+p)[1:] for p in ('series/full2.py','series/bg-full.png','series/'+FJ,'series/'+Q['sc'],f'series/{EP}/notes-full',*([f'series/{EP}/patch'] if os.path.isdir(f'{EP}/patch') else []),f'film/v1/src/routes/{EP}/notes.json')]],check=True); b=open(f,'rb').read(); os.remove(f); B=f"{st['bundle']}-j{int(time.time())}"; call('PUT',f'/bundle/{B}/0',data=b)
         P=[k for k in range(1,N+1) if len(sys.argv)<3 or str(k) in sys.argv[2:]]

@@ -156,6 +156,9 @@ After filming:
 - **Lettering that travels** (on a page that grows, beside a walking person) gets `travels = true`: turned by 0.03°, which nobody can see. Without it the letters climb in whole dots.
 - **Nothing appears and nobody vanishes in the open picture**: `check/enter.mjs` lists every thing that becomes visible while the scene is lit. Things come from outside the picture, out of the machine, or grow from nothing; people walk in and walk off, and whoever has a place to go to is on the way already when we first see them.
 - **A page or screen inside the 3D picture** gets its own colours back with the inverse of the film's curve (`un()` in `s_14.ts`), otherwise it is too dark.
+- **Speed of a scene is part of building it.** `check/fast.mjs scene@t` says what one picture costs in 4K. Draw nothing twice: the planets were drawn once for the view under the water and once for real (now once, with the water laid over it, `plate` in `lens.ts`); a pattern that is the same everywhere is drawn once on a sheet and only read (`CAU` in `world.ts`).
+- **Whatever draws a part of the picture early** (a mirror, the view under water) **has to run after everything else has been put in its place**, otherwise a portrait is missing for one picture, or for good when somebody jumps there.
+- **Mind the crank**: a body that moves near lettering gets its room for the whole movement, not only for the moment one happens to look at.
 
 ## 7. What cost the most time
 
