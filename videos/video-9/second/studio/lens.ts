@@ -1,10 +1,12 @@
 // the lens of film 9: the picture is taken with real light values, gets depth of field, a soft glow around bright things, film-like tones and a breath of grain
 import { THREE } from './kit';
 import type { Stage } from '../v1/eng';
-export interface Lens { /** distance that is sharp */ focus: number; /** how large the blur gets, px of a 1080 picture for something infinitely far away (0: everything is sharp) */ blur: number; /** the largest blur, px */ max: number; exposure: number; glow: number; vignette: number; /** black at 0 */ fade: number; bright: number }
+export interface Lens { /** distance that is sharp */ focus: number; /** how large the blur gets, px of a 1080 picture for something infinitely far away (0: everything is sharp) */ blur: number; /** the largest blur, px */ max: number; exposure: number; glow: number; vignette: number; /** black at 0 */ fade: number; bright: number; over: boolean }
 const Q = 'varying vec2 q; void main(){ q=uv; gl_Position=vec4(position.xy,0.,1.); }';
+/** things on this layer are laid over the finished picture, without blur and film tones (the corner mark) */
+export const OVER = 1, over = <T extends THREE.Object3D>(o: T) => { o.traverse((x) => x.layers.set(OVER)); return o; };
 export function lens(s: Stage, o: Partial<Lens> = {}): Lens {
-	const L: Lens = { focus: 6, blur: 0, max: 15, exposure: 0.92, glow: 0.55, vignette: 0.28, fade: 1, bright: 1, ...o }, r = s.r, z = r.getDrawingBufferSize(new THREE.Vector2()), w = z.x, h = z.y, px = h / 1080;
+	const L: Lens = { focus: 6, blur: 0, max: 15, exposure: 0.92, glow: 0.55, vignette: 0.28, fade: 1, bright: 1, over: false, ...o }, r = s.r, z = r.getDrawingBufferSize(new THREE.Vector2()), w = z.x, h = z.y, px = h / 1080;
 	const rt = (W: number, H: number, x: object = {}) => new THREE.WebGLRenderTarget(Math.max(1, Math.round(W)), Math.max(1, Math.round(H)), { type: THREE.HalfFloatType, depthBuffer: false, ...x }), A = rt(w, h, { depthBuffer: true, samples: 4, depthTexture: new THREE.DepthTexture(w, h, THREE.FloatType) });
 	const N = Math.max(4, Math.round(Math.log2(h / 17))), D = Array.from({ length: N }, (_, i) => rt(w / 2 ** (i + 1), h / 2 ** (i + 1))), Up = Array.from({ length: N }, (_, i) => rt(w / 2 ** (i + 1), h / 2 ** (i + 1))), H1 = rt(w / 2, h / 2), H2 = rt(w / 2, h / 2);
 	const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), sc = new THREE.Scene(), sheet = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); sheet.frustumCulled = false; sc.add(sheet);
@@ -18,12 +20,13 @@ export function lens(s: Stage, o: Partial<Lens> = {}): Lens {
 	const pass = (m: THREE.ShaderMaterial, to: THREE.WebGLRenderTarget | null) => { sheet.material = m; r.setRenderTarget(to); r.render(sc, cam); };
 	r.toneMapping = THREE.NoToneMapping; r.info.autoReset = true;
 	s.draw = () => {
-		r.setRenderTarget(A); r.render(s.scene, s.cam); const sh = r.shadowMap.enabled; r.shadowMap.enabled = false;
+		s.cam.layers.set(0); r.setRenderTarget(A); r.render(s.scene, s.cam); const sh = r.shadowMap.enabled; r.shadowMap.enabled = false;
 		let t: THREE.Texture = A.texture, W = w, H = h; D.forEach((x, i) => { down.uniforms.t.value = t; down.uniforms.p.value.set(1 / W, 1 / H); down.uniforms.first.value = i ? 0 : 1; pass(down, x); t = x.texture; W = x.width; H = x.height; });
 		for (let i = N - 1; i >= 0; i--) { const from = i === N - 1 ? D[i] : Up[i + 1]; up.uniforms.t.value = from.texture; up.uniforms.b.value = D[i].texture; up.uniforms.p.value.set(1 / from.width, 1 / from.height); pass(up, Up[i]); }
 		const c = { focus: L.focus, blur: L.blur * px, mx: L.max * px, nr: s.cam.near, fr: s.cam.far }; for (const m of [pre, fin]) for (const [k, v] of Object.entries(c)) m.uniforms[k].value = v;
 		if (L.blur > 0) { pass(pre, H1); gat.uniforms.mx.value = L.max * px; pass(gat, H2); }
 		const f = fin.uniforms; f.ex.value = L.exposure * L.bright; f.gl.value = L.glow; f.vi.value = L.vignette; f.fa.value = L.fade; pass(fin, null); r.shadowMap.enabled = sh;
+		if (L.over) { s.cam.layers.set(OVER); const ac = r.autoClear; r.autoClear = false; r.clearDepth(); r.render(s.scene, s.cam); r.autoClear = ac; s.cam.layers.set(0); }
 	};
 	return L;
 }

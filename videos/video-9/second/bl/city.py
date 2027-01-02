@@ -86,7 +86,7 @@ def chimney(M,x,z,y,h=.07):
     K.box('brick',M,(.022,h,.028),0,rng.random()*.4,0,3.2,(x,y-h*.45,z)); K.box('trim',M,(.027,.006,.033),0,.4,0,1,(x,y+h*.55,z)); [K.lathe('tile',M@T(x,y+h*.55+.006,z+q*.008),[(.0052,0),(.0044,.012),(.0052,.013),(.0036,.0131)],6,.5) for q in (-1,1)]
 def house(cx,cz,a,w,d,h,style=None,along=None,lod=0):
     global LOD; LOD=0 if min(np.hypot(cx-x,cz-z)-q for x,z,q in HERO)<0 else 1; BV=0 if LOD else 1
-    M=T(cx,0,cz,ry=a); st=style or rng.choice(['step','step','bell','plain','timber'],p=[.30,.15,.20,.20,.15]); mat='brick' if st in('step','bell') and rng.random()<.8 else 'plaster' if st!='timber' else 'plaster'; tone=rng.random(); along=bool(rng.random()<.35) if along is None and st in('plain','timber') else bool(along); rise=(w/2 if not along else d/2)*rng.uniform(1.05,1.35); rp='slate' if rng.random()<.62 else 'tile'; fl=max(2,round(h/.082)); fh=h/fl; u=3.2
+    M=T(cx,0,cz,ry=a); st=style or rng.choice(['step','step','bell','plain','timber'],p=[.30,.15,.20,.20,.15]); mat='brick' if st in('step','bell') and rng.random()<.8 else 'plaster' if st!='timber' else 'plaster'; tone=rng.random(); u=5.6 if mat=='brick' else 3.2; along=bool(rng.random()<.35) if along is None and st in('plain','timber') else bool(along); rise=(w/2 if not along else d/2)*rng.uniform(1.05,1.35); rp='slate' if rng.random()<.62 else 'tile'; fl=max(2,round(h/.082)); fh=h/fl
     # walls: four sides in strips, gables
     for (ax,bx,nz) in (((-w/2,d/2),(w/2,d/2),0),((w/2,d/2),(w/2,-d/2),1),((w/2,-d/2),(-w/2,-d/2),2),((-w/2,-d/2),(-w/2,d/2),3)):
         l=np.hypot(bx[0]-ax[0],bx[1]-ax[1]); o=rng.random(); K.quad(mat,[(ax[0],0,ax[1]),(bx[0],0,bx[1]),(bx[0],h,bx[1]),(ax[0],h,ax[1])],[(o,0),(o+l*u,0),(o+l*u,h*u),(o,h*u)],tone,0,M,(1,3))
@@ -190,7 +190,7 @@ if not NOW:
     way([(2.68,3.8),(2.5,5.1)],.22)
 # ── the cathedral: brick Gothic, the tower in the west, its spire with eight sides ──
 def cathedral(cx,cz,a=0.,sc=1.,tw=.86,sp=.50):
-    M=T(cx,0,cz,ry=a,s=sc); L,w,h,rise=1.02,.36,.38,.34; u=3.2; ROWS.append(((cx,cz),((L/2+.24)*sc,(w/2+.10)*sc),a))
+    M=T(cx,0,cz,ry=a,s=sc); L,w,h,rise=1.02,.36,.38,.34; u=5.6; ROWS.append(((cx,cz),((L/2+.24)*sc,(w/2+.10)*sc),a))
     K.box('brick',M,(L,h,w),0,.35,0,u); R=M@T(ry=np.pi/2)
     for s in (1,-1): K.poly('brick',[(-s*w/2,h,s*L/2),(s*w/2,h,s*L/2),(0,h+rise,s*L/2)],(0,0,s),[(0,0),(w*u,0),(w/2*u,rise*u)],.35,0,R)
     roof(M,L,w,h,rise,'slate',.014,True)
