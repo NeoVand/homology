@@ -80,7 +80,7 @@ class Kit:
         R={}
         for k,L in s.P.items(): R[k]=dict(V=np.concatenate(L['V']),N=np.concatenate(L['N']),F=np.concatenate(L['F']),U=np.concatenate(L['U']),A=np.concatenate(L['A']),I=np.concatenate(L['I']))
         return R
-    def save(s,name,lit=(),power=1.,dist=.45,rays=128,grid=.012,fine=('ground',),skip=(),colour=(1,.62,.28),meta=None,emit=None,bounces=1,soft=2):
+    def save(s,name,lit=(),power=1.,dist=.45,rays=128,grid=.012,fine=('ground',),skip=(),colour=(1,.62,.28),meta=None,emit=None,bounces=1,soft=2,lamps=None,reach=3.):
         """lit: parts that give light (emit(val) → strength); fine: parts whose corners keep a measurement of their own; skip: parts that are not measured but still throw shade"""
         import time; from shade import shade,soften; t0=time.time(); R=s.arrays(); V=[];N=[];F=[];E=[];fi=[];n=0
         for k,a in R.items():
@@ -88,7 +88,7 @@ class Kit:
         keep=np.concatenate([np.full(len(a['V']),k not in skip) for k,a in R.items()]); V=np.concatenate(V); N=np.concatenate(N); F=np.concatenate(F); E=np.concatenate(E); fi=np.concatenate(fi); ao=np.ones(len(V)); gl=np.zeros(len(V))
         import shade as S; idx=np.flatnonzero(keep); mp_=np.full(len(V),-1); mp_[idx]=np.arange(len(idx))
         # all triangles stand in the way, only the kept corners are measured
-        full=F; A,Gl=S.shade(V,N,full,E,dist,rays,grid,fine=fi,bounces=bounces if lit else 0) if len(idx)==len(V) else S.shade_part(V,N,full,E,idx,dist,rays,grid,fi,bounces if lit else 0)
+        full=F; A,Gl=S.shade(V,N,full,E,dist,rays,grid,fine=fi,bounces=bounces if lit else 0,lamps=lamps,reach=reach) if len(idx)==len(V) else S.shade_part(V,N,full,E,idx,dist,rays,grid,fi,bounces if lit else 0,lamps,reach)
         blob=bytearray(); meta_={}; o=0
         for k,a in R.items():
             m=len(a['V']); ak,gk=A[o:o+m],Gl[o:o+m]; o+=m
@@ -98,3 +98,25 @@ class Kit:
                 blob+=b'\0'*(-len(blob)%4); meta_[k][q]=[len(blob),int(x.size),x.dtype.str]; blob+=x.tobytes()
             print(f"  {k}: {m} corners, {len(a['F'])} triangles, shade {ak.mean():.2f}, light {gk.mean():.3f}",flush=True)
         os.makedirs(OUT,exist_ok=True); json.dump(dict(parts=meta_,**(meta or {})),open(OUT+name+'.json','w')); open(OUT+name+'.bin','wb').write(bytes(blob)); print(name,len(blob)>>10,'KiB',f'{time.time()-t0:.0f}s',flush=True)
+def _inside(P,q):
+    c=np.zeros(len(q),bool)
+    for (x0,y0),(x1,y1) in zip(P,np.roll(P,-1,0)): c^=((y0>q[:,1])!=(y1>q[:,1]))&(q[:,0]<(x1-x0)*(q[:,1]-y0)/(y1-y0+1e-12)+x0)
+    return c
+def _dist(P,q):
+    d=np.full(len(q),1e9)
+    for a,b in zip(P,np.roll(P,-1,0)): e=b-a; t=np.clip(((q-a)@e)/(e@e+1e-12),0,1); d=np.minimum(d,np.linalg.norm(q-a-t[:,None]*e,axis=1))
+    return d
+def flat(K,part,M,pts,step,uvs=1.,val=.5,wid=0,holes=()):
+    """a flat outline (x,y), seen from +z, filled with a fine net (for the baked light); holes: outlines that are left out"""
+    import bpy, mathutils.geometry as G; from mathutils import Vector
+    def dense(p):
+        p=np.asarray(p,float); o=[]
+        for a,b in zip(p,np.roll(p,-1,0)): m=max(1,int(round(np.linalg.norm(b-a)/step))); o+=[a+(b-a)*t/m for t in range(m)]
+        return np.array(o)
+    p=dense(pts); H=[dense(h) for h in holes]; lo,hi=p.min(0),p.max(0); q=np.array([(x,y) for x in np.arange(lo[0]+step/2,hi[0],step) for y in np.arange(lo[1]+step/2,hi[1],step)]); q=q[_inside(p,q)]; q=q[_dist(p,q)>step*.5]
+    for h in H: q=q[~_inside(h,q)]; q=q[_dist(h,q)>step*.5]
+    al=[p]+H; e=[];o=0
+    for c in al: n=len(c); e+=[(o+i,o+(i+1)%n) for i in range(n)]; o+=n
+    P=np.concatenate(al+[q]); r=G.delaunay_2d_cdt([Vector(v) for v in P],e,[],0,1e-7); V=np.array([tuple(v) for v in r[0]]); F=np.array(r[2]); c=V[F].mean(1); k=_inside(p,c)
+    for h in H: k&=~_inside(h,c)
+    F=F[k]; cr=(V[F[:,1]]-V[F[:,0]])[:,0]*(V[F[:,2]]-V[F[:,0]])[:,1]-(V[F[:,1]]-V[F[:,0]])[:,1]*(V[F[:,2]]-V[F[:,0]])[:,0]; F[cr<0]=F[cr<0][:,::-1]; K.add(part,np.c_[V,np.zeros(len(V))],np.tile((0,0,1),(len(V),1)),F,V*uvs,val,wid,M)

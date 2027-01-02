@@ -1,0 +1,5 @@
+import subprocess,sys; from concurrent.futures import ThreadPoolExecutor
+P="Draw a portrait in exactly the style of the two engraved portraits in the first two reference pictures: a fine antique copperplate engraving in warm gold and ivory lines on a pure black background, head and shoulders, the same size of the head in the picture, the same light from the upper left, the same density of hatching. The person is the one in the photograph, the last reference picture: keep the likeness faithfully - the same face, proportions, expression, hair, glasses and clothes as in the photograph, nothing idealized, nothing added. Square picture, the background completely black, no frame, no text."
+def g(k): subprocess.run(['convert',f'../../res/ppl/{k}.jpg','-resize','1100x1400>',f'art/ph_{k}.png']); return subprocess.run([sys.executable,'art/edit.py','po_'+k,'1024x1024','high',P,'st_euler.png','st_hilbert.png',f'ph_{k}.png'],capture_output=True,text=True).stdout.strip()
+with ThreadPoolExecutor(5) as ex:
+    for r in ex.map(g,sys.argv[1:]): print(r,flush=True)

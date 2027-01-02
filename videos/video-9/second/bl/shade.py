@@ -9,12 +9,17 @@ def _work(a):
     D=(d[...,:1]*u[:,None]+d[...,1:2]*v[:,None]+d[...,2:]*N[:,None]).reshape(-1,3).astype('f4'); O=np.repeat(P+N*G['eps'],rays,0).astype('f4'); h=sc.run(O,D,output=1); pr=h['primID']; tf=h['tfar']; hit=pr>=0
     oc=np.where(hit,np.clip(1-tf/G['dist'],0,1)**.6,0).reshape(n,rays).mean(1); em=np.zeros(n*rays); em[hit]=G['emit'][pr[hit]]
     if use is not None: em[hit]+=G['alb']*np.frombuffer(use,'f8')[pr[hit]]
-    return i0,1-oc,np.minimum(em,G['top']).reshape(n,rays).mean(1)
+    L=np.minimum(em,G['top']).reshape(n,rays).mean(1)
+    for (lx,ly,lz,pw,rad) in G.get('lamps') or ():           # small lamps: measured straight, with a soft edge of their shadows
+        v=np.array([lx,ly,lz])-P; r=np.linalg.norm(v,axis=1); c=(N*v).sum(1)/r; k=np.flatnonzero((c>0)&(r<G['reach']))
+        if not len(k): continue
+        m=12; j=rng.normal(size=(len(k)*m,3)); j/=np.linalg.norm(j,axis=1)[:,None]; o=np.repeat(P[k]+N[k]*G['eps']*3,m,0); q=np.array([lx,ly,lz])+j*rad-o; l=np.linalg.norm(q,axis=1); h=sc.run(o.astype('f4'),(q/l[:,None]).astype('f4'),output=1); p=h['primID']; free=(p<0)|(h['tfar']>l*.985)|((p>=0)&(G['emit'][np.maximum(p,0)]>0))|(h['tfar']>l-rad*2.2); L[k]+=free.reshape(-1,m).mean(1)*pw*c[k]/(r[k]**2+rad**2)
+    return i0,1-oc,L
 G={}
-def shade(V,N,F,emit,dist=.45,rays=128,grid=.012,albedo=.42,bounces=1,fine=None,eps=4e-4,top=8.,procs=4,log=True,key_off=None):
+def shade(V,N,F,emit,dist=.45,rays=128,grid=.012,albedo=.42,bounces=1,fine=None,eps=4e-4,top=8.,procs=4,log=True,key_off=None,lamps=None,reach=3.):
     """V,N corners; F triangles; emit: light of every triangle; fine: corners that keep a measurement of their own. Gives ao, gl for every corner"""
     t0=time.time(); fine=np.zeros(len(V),bool) if fine is None else fine; q=np.round(V/grid).astype('i8'); nq=np.round(N*1.6).astype('i8')+2; key=((q[:,0]+5000)*10000+(q[:,1]+5000))*10000+(q[:,2]+5000); key=key*125+nq[:,0]*25+nq[:,1]*5+nq[:,2]; key[fine]=-1-np.arange(len(V))[fine]; key=key if key_off is None else np.where(np.isin(np.arange(len(V)),key_off),-10**12,key); _,first,inv=np.unique(key,return_index=True,return_inverse=True); inv=inv.ravel(); m=len(first); c=np.bincount(inv,minlength=m); nn=np.stack([np.bincount(inv,N[:,k],m) for k in range(3)],1); nn/=np.maximum(1e-9,np.linalg.norm(nn,axis=1))[:,None]
-    G.update(P=V[first],N=nn,tri=V[F].astype('f4'),emit=np.asarray(emit,float),dist=dist,alb=albedo,eps=eps,top=top); ch=max(1,int(300000/rays)); J=[(i,min(m,i+ch),i) for i in range(0,m,ch)]; use=None
+    G.update(P=V[first],N=nn,tri=V[F].astype('f4'),emit=np.asarray(emit,float),dist=dist,alb=albedo,eps=eps,top=top,lamps=lamps,reach=reach); ch=max(1,int(300000/rays)); J=[(i,min(m,i+ch),i) for i in range(0,m,ch)]; use=None
     for b in range(bounces+1):
         ao=np.zeros(m); gl=np.zeros(m)
         with mp.get_context('fork').Pool(procs) as pool:
@@ -29,6 +34,6 @@ def soften(x,F,n=1):                                        # a little smoothing
         x=s/c
     return x
 
-def shade_part(V,N,F,emit,idx,dist,rays,grid,fine,bounces):   # like shade, but corners outside idx are not measured (ao 1, no light)
+def shade_part(V,N,F,emit,idx,dist,rays,grid,fine,bounces,lamps=None,reach=3.):   # like shade, but corners outside idx are not measured (ao 1, no light)
     mp_=np.zeros(len(V),bool); mp_[idx]=True; N2=N.copy(); V2=V.copy(); W=np.flatnonzero(~mp_); V2[W]=V[W[0]]; N2[W]=N[W[0]]
-    a,g=shade(V,N,F,emit,dist,rays,grid,bounces=bounces,fine=fine&mp_,key_off=W); a[W]=1; g[W]=0; return a,g
+    a,g=shade(V,N,F,emit,dist,rays,grid,bounces=bounces,fine=fine&mp_,key_off=W,lamps=lamps,reach=reach); a[W]=1; g[W]=0; return a,g
