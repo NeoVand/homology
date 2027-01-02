@@ -23,7 +23,7 @@ export const shots: Record<string, Shot> = {
 			const v = cam(t); s.orbit(...v); L.focus = v[2]; L.blur = lerp(26, 8, seg(v[2], 6, 16)); L.fade = seg(t, B.a, B.a + 0.5) * (1 - seg(t, Z - 0.5, Z - 0.05)); R.light(new THREE.Vector3(v[3][0], v[3][1], 0), Math.min(22, v[2] * 0.95));
 			for (let i = 0; i < N; i++) { const [x, y] = pos(i), at = t0 + (t1 - t0) * (i / N) ** 0.55, on = seg(t, at, at + 0.35); let turn = (1 - on) * -1.1, drop = 0, hi = six[i] ? win(t, B.not + 0.3, B.isnt - 0.6, 0.8, 0.8) : 0, li = on * (six[i] ? 1 : 1 - 0.45 * win(t, B.not + 0.3, B.isnt - 0.6, 0.8, 0.8));
 				if (i === LOST) { const f = clamp((t - (B.forg + 0.35)) / 1.5); drop = f; li *= 1 - 0.3 * f; } const far = Math.hypot(x + 18, y * 1.5) / 38, blank = seg(t, B.next + 0.2 + far * 2.2, B.next + 0.9 + far * 2.2); turn += Math.PI * blank; if (blank > 0.5) li *= 0;
-				p.set(x, y - 3.2 * drop * drop, drop ? 0.25 + 1.6 * drop : 0); e.set(-1.3 * drop, turn, 0.7 * drop); m.compose(p, q.setFromEuler(e), one); if (i === LOST && drop >= 1) m.makeScale(0, 0, 0); frames.setMatrixAt(i, m); plate.setMatrixAt(i, m); info.set([i, li, hi, 0], 4 * i); }
+				p.set(x, y - 3.2 * drop * drop, drop ? 0.25 + 1.6 * drop : 0.57 * Math.abs(Math.sin(turn)) /* it comes forward while it turns, or the wall would cut it */); e.set(-1.3 * drop, turn, 0.7 * drop); m.compose(p, q.setFromEuler(e), one); if (i === LOST && drop >= 1) m.makeScale(0, 0, 0); frames.setMatrixAt(i, m); plate.setMatrixAt(i, m); info.set([i, li, hi, 0], 4 * i); }
 			frames.instanceMatrix.needsUpdate = plate.instanceMatrix.needsUpdate = true; ia.needsUpdate = true;
 		});
 	} }
