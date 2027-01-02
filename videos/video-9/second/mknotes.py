@@ -15,7 +15,7 @@ N=[
  n('euler','leonhard euler found',1.6,"let's suppose that somebody",-.2,'Presented in St. Petersburg in August 1735.',pad=1),
  n('euler',"that's a proof by contradiction",.3,"you don't have to trust",.6,'More about proofs by contradiction:','Chapter 0.9',pad=1),
  n('euler','today we call it topology',.1,'this is one of the places',1.9,'Bending and stretching, said exactly:','Chapter 2.1',pad=1),
- n('steps','nearly every step in a proof',.3,'if a place has an odd number of bridges then the walk begins there or it ends',-.3,'If … then …, and how to turn it around:','Chapter 0.8'),
+ n('steps','nearly every step in a proof',2.6,'if a place has an odd number of bridges then the walk begins there or it ends',2.2,'If … then …, and how to turn it around:','Chapter 0.8'),
  n('steps','it was lewis carroll',.2,'in his story achilles',-.2,'In the journal *Mind*, April 1895.'),
  n('steps','you see where you are',-.1,'and you go',1.2,'Axioms, and what happens when you change one:','Chapter 0.8'),
  n('steps','they could simply say',.1,"and see who's right",1.5,'In Latin: *calculemus*.',pad=1),
