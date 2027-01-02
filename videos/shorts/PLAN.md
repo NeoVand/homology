@@ -90,3 +90,18 @@ Signed off by the user on 31 December 2026. Eleven shorts, in this order:
 | tea | Tea or coffee? Yes. | 0:01 to 0:38 | Or means at least one of the two. |
 | margin | No room for the proof | 22:39 to 23:32 | 350 years, a dark mansion, and more than a hundred pages. |
 | hobbes | The philosopher who hated formulas | 4:59 to 5:39 | A formula is something you can take apart. |
+
+## The new round, January 2027: fewer and better
+
+The user took down a number of the shorts up to film 6: trivial, out of context, jumps in the flow. What people shared was 5-1, "One Is 5 Long, One Is 7": one question, one picture, one surprise one can see. So from now on:
+
+1. One question, one picture that keeps changing, one surprise you can see.
+2. The script is written as a whole for the short. Nothing is cut out of the film and glued together.
+3. If the surprise can't be said in one sentence, the short isn't made.
+4. The user sees one finished short before the next is made.
+
+Of the 26 shorts of films 7 and 8, none is posted as it was:
+
+- **Good, only the joins to be smoothed:** rail, cards, head.
+- **Strong idea, to be built again:** cake (scene `cake2`), comet, father, hat, and map with alaska as one short.
+- **Dropped:** street, xyz, tea, crumb, eyes, margin, plus, onep, hobbes, chess, coats, key, lemma, stone, einstein, why, iff.

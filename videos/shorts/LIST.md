@@ -49,7 +49,7 @@
 | 5 | `short-5-7-ring-nobody-drew` | `scenes/*/spec.py` | There’s a Ring in Here, and Nobody Drew It | with the user |
 | 5 | `short-5-8-who-looks-like-descartes` | `scenes/*/spec.py` | Who Looks Most Like Descartes? | with the user |
 | 5 | `short-5-9-what-a-shadow-hides` | `scenes/*/spec.py` | A Shadow Can Lie to You, but Only One Way | with the user |
-| 7 | `short-7-1-cake-with-31-pieces` | `scenes/*/spec.py` | 1, 2, 4, 8, 16, and Then? It’s Not 32. | with the user |
+| 7 | `short-7-1-cake-with-31-pieces` | `scenes/*/spec.py` | 2, 4, 8, 16. What Comes Next? | being built again (`cake2`) |
 | 7 | `short-7-2-cake-missing-a-piece` | `scenes/*/spec.py` | This Cake Is Missing a Piece, and Nobody Ate It | with the user |
 | 7 | `short-7-3-nobody-knows-if-its-true` | `scenes/*/spec.py` | Nobody Knows Whether This Sentence Is True | with the user |
 | 7 | `short-7-4-plus-is-a-tired-word` | `scenes/*/spec.py` | The Plus Sign Is a Word That Got Tired | with the user |
