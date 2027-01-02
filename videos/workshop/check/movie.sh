@@ -1,0 +1,3 @@
+#!/bin/zsh
+# movie.sh FILM [clip …] : the filmed clips: jumps and flicker, black stretches inside a scene, four at a time
+cd "${SERIES:?the folder series of the studio}"; D=$(python3 -c "import json,sys;print(json.load(open('check/films.json'))[sys.argv[1]]['clips'])" $1); shift; L=(${@:-$(ls $D/*.mp4 | grep -v -- '-s.mp4' | xargs -n1 basename | sed 's/.mp4//')}); L=(${=L}); for c in $L; do ffmpeg -hide_banner -i $D/$c.mp4 -vf scale=480:-1,blackdetect=d=0.9:pix_th=0.03 -an -f null - 2>&1 | grep -o "black_start.*" | sed "s/^/$c /"; done; ../pyv/bin/python /home/user/homology/videos/workshop/motion.py ${L/#/$D/} 2>/dev/null || for c in $L; do ../pyv/bin/python /home/user/homology/videos/workshop/motion.py $D/$c.mp4; done

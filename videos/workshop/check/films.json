@@ -1,0 +1,9 @@
+{
+ "v9b": {
+  "route": "v9b",
+  "dir": "ep9b",
+  "scenes": "ep9b/scenes.json",
+  "notes": "../film/v1/src/routes/v9b/notes.json",
+  "clips": "v9b/dr"
+ }
+}

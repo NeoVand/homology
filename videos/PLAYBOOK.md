@@ -88,6 +88,17 @@ so that this doesn't happen again.
 - Two rods that meet need a ball in the corner, a tube needs round ends, a smooth loop needs enough points. This shows only in 4K, so look there (`zoom`).
 - A thing keeps its look for the whole film (the same lock, the same llama, the same stones).
 
+### The look since film 9, and how it's made (keep it)
+Every thing is a **precious museum model from one cabinet**: slate, walnut, brass, glass, ivory limestone, water; midnight blue behind it, one warm lamp from the upper left, a faint cool light from behind. Steps:
+1. Pictures of the thing from the image model (`video-9/second/refs/`), then measured.
+2. The body in numbers with `second/bl/lib.py` (boxes with round edges, lathe, tube, extrude; real blocks, one by one, not one block with lines drawn on it).
+3. Shade and lamp light baked per corner with `second/bl/shade.py` (seconds, even for a whole city). Exported as `.bin/.json`.
+4. Lit and filmed in `v9b/real.ts` (materials with a pattern from three sides) through `v9b/lens.ts` (depth of field, glow, film tones). `v9b/river.ts` is real mirroring water, `world.ts` a planet with gates and water, `city.ts` Königsberg 1735 and today, `people.ts` six walkers with lanterns, `medal.ts` a portrait in a brass ring.
+- Painted pictures are for **one** look at a place or a joke (Venice, the tortoise), in 4K, and they move slowly (`painting.ts`).
+- **Words on a painted picture** stand in a calm zone: the foot of the picture gets dark (`P.at(…, foot)`), or the whole picture steps back to a fifth of its light and the sentence stands large in the middle. Never on faces, machines, or a candle.
+- **An idea that is listed is shown.** “There's a whole zoo of proofs” had an empty floor first. Now everything from the film stands there side by side.
+- **A number that is only a formula becomes stones**: 992 is one row short of 32 · 32, and one sees it.
+
 ## 4. Movement and layout
 
 - **A scene begins with its first thing in the middle** and makes room when the next one comes. Never one thing at the edge and two empty thirds.
@@ -109,6 +120,9 @@ so that this doesn't happen again.
 
 - **Whatever hops, lands before it hops again**: the time of one hop is never longer than the time between two landings. In film 9 a hop of 0.52 s started every 0.34 s, so the ball jumped into the middle of its next arc each time. Half-second sheets can't show that. `workshop/motion.py` looks at every single picture.
 - **Places, not things on empty blue.** Look at `library/`: films 5 to 8 have rooms, water, streets, light. Film 9 had thin lines in the night, and “the visual quality wasn't astonishing like before”.
+
+- **Two flat things never share one height** (a floor and the top of the board under it): in a still picture it looks fine, in the film it flickers. `motion.py` finds it.
+- **Every value that is mirrored or blurred has an upper limit.** One dot with an endless value made a whole reflection flash white for a single picture.
 
 ## 5. Sound
 
@@ -137,6 +151,12 @@ After filming:
 9. All footnotes, twice each. Ten places in true 4K.
 10. The finished file: decoded once from start to end, sound compared, parts joined in a test.
 
+**New since film 9, in `series/check` and `ep9b` (kept in `video-9/second`)**: `check/texts.mjs` (all lettering of a film in one go: touches, edges, reading time, footnotes; no drawing, so it's quick), `sheet.mjs` (contact sheet over any stretch of time), `crop.mjs` (a detail, at most in real 4K: more runs out of memory), `notes.mjs` (every footnote in its scene), `cpu.mjs` (processor seconds per picture, true even on a busy machine). **Look at edges, hair, cheeks and bright spots in real 4K before the first draft**: the lens had specks, a woven pattern and dotted shadows that no small picture showed.
+- **Big floors are made of many small tiles.** A plane of two triangles, or a fan from the middle, opens a black crack for a single picture whenever one of the long edges runs exactly under the camera. (`motion.py` shows it as a pair of jumps one picture apart, always at the same place.)
+- **Lettering that travels** (on a page that grows, beside a walking person) gets `travels = true`: turned by 0.03°, which nobody can see. Without it the letters climb in whole dots.
+- **Nothing appears and nobody vanishes in the open picture**: `check/enter.mjs` lists every thing that becomes visible while the scene is lit. Things come from outside the picture, out of the machine, or grow from nothing; people walk in and walk off, and whoever has a place to go to is on the way already when we first see them.
+- **A page or screen inside the 3D picture** gets its own colours back with the inverse of the film's curve (`un()` in `s_14.ts`), otherwise it is too dark.
+
 ## 7. What cost the most time
 
 - **Repairing after filming.** Four rounds were needed because half seconds were looked at only at the very end. From now on sheet 8 is made from the *draft* as well (cloud, 960 px), before the 4K film.
@@ -151,6 +171,9 @@ After filming:
 - Never more than two browsers at once on this machine; a third one kills all of them.
 - A tool copied from the last film still points to the last film (folder, shelf, caption file). After copying: `grep v8` in everything before the first run.
 - A search through the whole work folder takes minutes, because the films lie there. Name the files.
+
+- **Time per picture is measured before filming** (`cpu.mjs`), and the waste is taken out first: lookups that weigh nothing, samples where nothing is blurred, transparent sheets over the whole picture. In film 9 that was a factor of two, with exactly the same picture.
+- More than two browsers at a time slow each other down until they all time out.
 
 ## 8. Delivery
 
