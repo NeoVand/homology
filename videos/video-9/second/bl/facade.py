@@ -3,8 +3,9 @@ import sys; sys.path.insert(0,'.'); from lib import *
 K=Kit(); rng=np.random.default_rng(3); W,H=1.6,1.95; DW,DH=.62,.86; pi=np.pi; arch=lambda r,n:[(r*np.cos(t),DH+r*np.sin(t)) for t in np.linspace(0,pi,n)]
 def bay(pre,M,n,bv,full):
     hole=[(DW/2,.0)]+arch(DW/2,n)+[(-DW/2,.0)]; flat(K,pre+'lime',M,[(-W/2,0),(-DW/2,0)]+[(-a,b) for a,b in arch(DW/2,n)]+[(DW/2,0),(W/2,0),(W/2,H),(-W/2,H)],.09 if full else .5,1.,.5,0)
+    row=lambda x,y: y if y<=DH+1e-6 else DH+.837*DW/2*min(np.arctan2(y-DH,x),pi-np.arctan2(y-DH,x))      # whole stones through the thickness, their rows run on around the arch up to a keystone
     P=[(DW/2,0)]+arch(DW/2,n)+[(-DW/2,0)]                       # the soffit
-    for a,b in zip(P,P[1:]): e=np.array([b[0]-a[0],b[1]-a[1]]); nr=np.array([-e[1],e[0]])/np.linalg.norm(e); V=[(a[0],a[1],0),(b[0],b[1],0),(b[0],b[1],-.16),(a[0],a[1],-.16)]; c=np.cross(np.subtract(V[1],V[0]),np.subtract(V[2],V[0])); K.add(pre+'lime',V,[(*nr,0)]*4,[(0,1,2),(0,2,3)] if c[:2]@nr>0 else [(0,2,1),(0,3,2)],[(v[0]+v[2],v[1]) for v in V],.5,0,M)
+    for a,b in zip(P,P[1:]): e=np.array([b[0]-a[0],b[1]-a[1]]); nr=np.array([-e[1],e[0]])/np.linalg.norm(e); V=[(a[0],a[1],0),(b[0],b[1],0),(b[0],b[1],-.16),(a[0],a[1],-.16)]; c=np.cross(np.subtract(V[1],V[0]),np.subtract(V[2],V[0])); K.add(pre+'lime',V,[(*nr,0)]*4,[(0,1,2),(0,2,3)] if c[:2]@nr>0 else [(0,2,1),(0,3,2)],[(.02-v[2],row(v[0],v[1])) for v in V],.5,0,M)
     K.extrude(pre+'door',M@T(0,0,-.16),[(DW/2,0)]+arch(DW/2,n)+[(-DW/2,0)],-.03,0,0,.5,0,1.)
     if full:
         for s in (-1,1):
@@ -16,7 +17,11 @@ def bay(pre,M,n,bv,full):
     [K.box(pre+'lime2',M,(.17,.238,.07),bv,.25+.6*rng.random(),0,1,(-W/2,.07+k*.2425,.040)) for k in range(7)]; K.box(pre+'lime2',M,(.22,.08,.10),bv,.8,0,1,(-W/2,H-.28,.05)); K.box(pre+'lime2',M,(.21,.07,.09),bv,.8,0,1,(-W/2,0,.045))
     K.box(pre+'lime2',M,(W+.002,.055,.10),bv,.6,0,1,(0,H-.19,.05)); K.box(pre+'lime2',M,(W+.002,.055,.16),bv,.8,0,1,(0,H-.135,.08))
     K.box(pre+'lime2',M,(W+.002,.08,.66),bv,.7,0,1,(0,-.08,.33))                                   # the floor of the gallery, on brackets
-    if full: K.extrude(pre+'lime2',M@T(-W/2-.05,-.08,0,ry=pi/2)@T(0,0,0),[(0,0),(0,-.34),(-.05,-.32),(-.12,-.18),(-.26,-.10),(-.42,-.07),(-.44,0)],0,.10,.006,.6)
+    if full:                                                        # the bracket: a plate, under it a console in an S, rolled in at its foot
+        B=M@T(-W/2-.05,-.08,0,ry=pi/2); K.box(pre+'lime2',M,(.15,.030,.50),.005,.8,0,1,(-W/2,-.110,.25))
+        bz=lambda a,b,c,d,n:[tuple((1-t)**3*np.array(a)+3*(1-t)**2*t*np.array(b)+3*(1-t)*t*t*np.array(c)+t**3*np.array(d)) for t in np.linspace(0,1,n)]
+        foot=[(-.070+.036*np.cos(t),-.325+.036*np.sin(t)) for t in np.linspace(-.5*pi,-1.28*pi,14)]
+        C=[(0,-.030),(0,-.361)]+foot+bz(foot[-1],(-.085,-.235),(-.20,-.185),(-.315,-.155),14)[1:]+bz((-.315,-.155),(-.405,-.130),(-.455,-.095),(-.452,-.030),12)[1:]; K.extrude(pre+'lime2',B,C,0,.10,.006,.6,0,1.,tuple(range(3,len(C)-1)))
     else: K.box(pre+'lime2',M,(.10,.2,.3),0,.5,0,1,(-W/2,-.28,.15))
     ry=.40; z=.60; K.tube(pre+'brass',[(-W/2,ry,z),(W/2,ry,z)],.020,10 if full else 5,.5,0,M,False); K.tube(pre+'brass',[(-W/2,.05,z),(W/2,.05,z)],.011,8 if full else 4,.5,0,M,False)
     for k in range(10): K.tube(pre+'brass',[(-W/2+W*(k+.5)/10,.05,z),(-W/2+W*(k+.5)/10,ry,z)],.0085,8 if full else 3,.5,0,M,False)
