@@ -20,4 +20,10 @@ All of this runs in the studio folder `series/` (bring it back with `workshop/st
 | `python check/around.py clip:picture:x:y …` | three pictures around a jump, cut out around the place |
 | `node check/fast.mjs scene@t …`, `stages.mjs`, `parts.mjs` | seconds per picture in 4K; by stage; without one body after the other |
 
+| `node check/full.mjs DIR scene@t …` | whole pictures in 4K, as files |
+| `python check/spots.py DIR OUT [k]` | the most detailed places of them, dot for dot, sixteen to a sheet; remembers what has been on a sheet |
+| `node check/near.mjs OUT scene@t:x,y …` | chosen places dot for dot (430 x 240 of the 1920 picture) |
+| `python check/strip.py PIECE first count x y [w h]` | a place in pictures that follow each other, from a filmed piece |
+
+Don't change the studio while a browser photographs: the page loads again and waits for ever.
 Never more than two browsers at a time.

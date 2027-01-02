@@ -99,6 +99,12 @@ Every thing is a **precious museum model from one cabinet**: slate, walnut, bras
 - **An idea that is listed is shown.** “There's a whole zoo of proofs” had an empty floor first. Now everything from the film stands there side by side.
 - **A number that is only a formula becomes stones**: 992 is one row short of 32 · 32, and one sees it.
 
+- **The focus belongs to the people**, and it follows them (`dist` in `s_05.ts`), never to a fixed point of the room.
+- **Baked shade goes corner by corner.** A corner that lies inside another body gets none of the light, and its darkness runs over the whole face: lift the shade to a least value after loading (`city.ts`, `people.ts`), and let corners that meet share their value (`rooms.ts`).
+- **A pattern drawn from two of three directions is stretched to stripes on the third** (insides of doors and windows). Real arches have whole stones through the wall and a keystone.
+- **Numbers of fields, rooms, slabs: never interpolated.** Either `flat`, or every triangle gets corners of its own (`world.ts`): what lies in between is the number of something else, and comes out black.
+- **The lens (`lens.ts`) is finished, don't touch it without `dbg`-reading the numbers.** What it took: amount and side of the blur apart (the mean of −8 and +8 isn't sharp); the half-size pictures read dot by dot (a blend of sharp and blurred is a thing that isn't there); every edge dot belongs to one side; nearer things lay their fringe over the distance by the share of their own disc; lone dots far brighter than all eight around them are cracks and are taken out.
+
 ## 4. Movement and layout
 
 - **A scene begins with its first thing in the middle** and makes room when the next one comes. Never one thing at the edge and two empty thirds.
@@ -149,6 +155,7 @@ After filming:
 8. **Two sheets of the whole film: every full second, and the half seconds between them.**  Do it here in the studio *before* the 4K film (`sweep.mjs`, 48 seconds per sheet, a few seconds each if nothing else runs). In film 9 it found twenty-five things. This last look at film 8 found eleven faults that everything else had let through: two words crossing, a label over two cards, a stone falling through a surface, a building shining through a bridge, a ball gone before its loop, a number on a beam, and dark bites out of a wall.
    `two.sh`: two parts on one sheet, and the whole film fits on twenty. `empty.py`: is anything said while the picture is empty? (In film 9: never a sentence.) After that, look at every pair of scenes that touch: if the same formula stands in both, they belong into `glide`.
 9. All footnotes, twice each. Ten places in true 4K.
+10. **Dot for dot, BEFORE the 4K film, every scene.** `check/full.mjs DIR scene@t …` (two to five moments of each scene, two browsers, about half an hour for the whole film), then `check/spots.py DIR OUT`: it cuts out the most detailed places by itself, unreduced, sixteen to a sheet. In film 9 this found, in scenes that had passed every other check: mirrored writing in the very first scene, dark stains on the lady's white cap, black patches along the borders of the countries, a black hole at the foot of the church tower, stretched stone inside every arch, twinkling cracks on the roofs, stones that popped into the air, frames cut off by the wall behind them, people out of focus while the wall was sharp. A reduced picture shows none of this. Filming twice cost more than an hour.
 10. The finished file: decoded once from start to end, sound compared, parts joined in a test.
 
 **New since film 9, in `series/check` and `ep9b` (kept in `video-9/second`)**: `check/texts.mjs` (all lettering of a film in one go: touches, edges, reading time, footnotes; no drawing, so it's quick), `sheet.mjs` (contact sheet over any stretch of time), `crop.mjs` (a detail, at most in real 4K: more runs out of memory), `notes.mjs` (every footnote in its scene), `cpu.mjs` (processor seconds per picture, true even on a busy machine). **Look at edges, hair, cheeks and bright spots in real 4K before the first draft**: the lens had specks, a woven pattern and dotted shadows that no small picture showed.
