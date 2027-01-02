@@ -323,3 +323,20 @@ In the book since 31 December 2026 (commits 7173b48, ae90b35, a70a5af, ed4aa40, 
 - **The third arrow that turns round** (`tri.ts`, `s_10.ts`): triangle, account book, the sign that is needed. Chapter 3.2.
 - **Poincaré's room with twelve doors** (`room.ts` from outside, `poinc.ts` from inside, both exact): chapters 2.x (spaces of three dimensions) and 3.x (homology finds nothing, and still it isn't the sphere). The proof by computation is `video-9/group.py`.
 - **The thread that is caught** and **the surface with handles on the same loop** (`handles.ts`): the difference between loops that can be pulled together and loops that are an edge. Chapter 3.x, where the first homology meets the fundamental group.
+
+## From video 9, second version: What is a proof?
+
+Three pieces are in the book already (2 January 2027), because the film invites people to try them: chapter 0.9, “Three proofs to play with”.
+
+| Done | Kind | What | Why | Where in the book | Made in |
+|---|---|---|---|---|---|
+| ☑ | Figure | Walk across the bridges, in 1735 and today | One tries, gets stuck, counts, and sees why. Today it can be done, from island to island | 0.9, figure 0.9.8 | `v9b/city.ts`, `walk.ts` |
+| ☑ | Figure | Euclid's machine | Any list goes in, a new prime comes out, together with the reason | 0.9, figure 0.9.9 | `v9b/machine.ts` |
+| ☑ | Figure | Flood the planet, ball and torus | One gate for every new field; the closed walls are a tree. On the torus two rings are left over | 0.9, figure 0.9.10; linked from 2.6 and 3.1 | `v9b/world.ts` |
+| ☐ | Figure | Lanterns under covers: convince me without showing me | Zero-knowledge with three colors: choose a wall, two covers go up, the colors are shuffled. One can cheat and get caught | 0.9, new section “Proofs that answer back” | `v9b/lanterns.ts` |
+| ☐ | Figure | The two balls | Twenty rounds; the chance of luck is halved every time | the same section, before the lanterns | `v9b/s_10.ts` |
+| ☐ | Picture | What the Tortoise said to Achilles | Why a rule is not one more sentence | 0.8, next to “if … then”, as a history box | `v9b/tort_*.jpg` |
+| ☐ | Figure | There is, for every, if … then as machines | The thing and the reason; a machine that takes any; a door. Proofs are programs | 0.9 (or 0.8, quantifiers), one small table and one figure with plugs and sockets | `v9b/plugs.ts`, `tablet.ts` |
+| ☐ | History box | Königsberg, September 1930 | Gödel on the 7th, Hilbert on the radio on the 8th, in the city of the bridges | 0.8, axioms | portraits of Hilbert and Gödel |
+| ☐ | Portraits | Tartaglia, Goldwasser, Carroll, Brouwer, Lakatos, Thurston | People who are named are seen | wherever they are named in the book | `portraits/` |
+| ☐ | Film | Film 9 | embedded in the chapter it belongs to | 0.9 | once it is on YouTube |
