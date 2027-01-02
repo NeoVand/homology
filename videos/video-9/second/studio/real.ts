@@ -2,6 +2,8 @@
 // The lamps hang on the camera, so whatever it flies around, the light always comes from the same side of the picture.
 import { THREE } from './kit';
 import type { Stage } from '../v1/eng';
+/* three.js scatters five shadow samples per dot, which leaves a fine crawling pattern in every soft shadow. Here: 21 fixed samples, and the last 15 only where the first six don't agree (in the soft edge) */
+{ const C = THREE.ShaderChunk as Record<string, string>, k = 'shadowmap_pars_fragment', i = C[k].indexOf('float phi = interleavedGradientNoise( gl_FragCoord.xy ) * PI2;'), e = C[k].indexOf(') * 0.2;', i); if (i > 0 && e > 0) C[k] = C[k].slice(0, i) + `shadow = texture( shadowMap, vec3( shadowCoord.xy, shadowCoord.z ) ); for ( int i = 16; i < 21; i ++ ) shadow += texture( shadowMap, vec3( shadowCoord.xy + vogelDiskSample( i, 21, 0. ) * radius, shadowCoord.z ) ); if ( shadow < .01 || shadow > 5.99 ) shadow /= 6.; else { for ( int i = 1; i < 16; i ++ ) shadow += texture( shadowMap, vec3( shadowCoord.xy + vogelDiskSample( i, 21, 0. ) * radius, shadowCoord.z ) ); shadow /= 21.; }` + C[k].slice(e + 8); else if (!C[k].includes('vogelDiskSample( i, 21')) throw new Error('shadow chunk'); }
 const L = new THREE.TextureLoader(), T: Record<string, Promise<THREE.Texture>> = {};
 export const tex = (n: string, color = true) => (T[n] ??= L.loadAsync(`/v9b/t/${n}.jpg`).then((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.colorSpace = color ? THREE.SRGBColorSpace : THREE.NoColorSpace; return t; }));
 /** the room that is mirrored in brass and water: nearly black, a large warm soft box at the upper left, a narrow cool one on the right, a faint floor */
@@ -22,7 +24,7 @@ export function real(s: Stage, o: { shadow?: number; warm?: number } = {}): Real
 	const X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), A = new THREE.Vector3(), e = new THREE.Euler();
 	return { key, rim, fill, backdrop: b, light(at = A.set(0, 0, 0), size = 1.3) {
 		const m = s.cam.matrixWorld; m.extractBasis(X, Y, Z); const put = (l: THREE.DirectionalLight, x: number, y: number, z: number, d: number) => { l.position.copy(at).addScaledVector(X, x * d).addScaledVector(Y, y * d).addScaledVector(Z, z * d); l.target.position.copy(at); l.target.updateMatrixWorld(); l.updateMatrixWorld(); };
-		put(key, -0.60, 0.62, 0.50, size * 4); put(rim, 0.80, 0.16, -0.58, size * 4); const c = key.shadow.camera; c.left = c.bottom = -size; c.right = c.top = size; c.near = size * 1.5; c.far = size * 7; c.updateProjectionMatrix(); e.setFromRotationMatrix(new THREE.Matrix4().extractRotation(m)); s.scene.environmentRotation.copy(e);
+		put(key, -0.60, 0.62, 0.50, size * 4); put(rim, 0.80, 0.16, -0.58, size * 4); const c = key.shadow.camera; c.left = c.bottom = -size; c.right = c.top = size; key.shadow.normalBias = Math.max(0.004, size * 0.0016); c.near = size * 1.5; c.far = size * 7; c.updateProjectionMatrix(); e.setFromRotationMatrix(new THREE.Matrix4().extractRotation(m)); s.scene.environmentRotation.copy(e);
 	} };
 }
 /** GLSL: a surface pattern laid on from three sides, so that no body needs a map of its own */
@@ -43,7 +45,7 @@ export function body(o: { /** the pattern follows the uv of the body (walls, roo
 			.replace('#include <normal_fragment_maps>', o.uv ? '#include <normal_fragment_maps>' : o.nrm ? `{ vec3 q=triN(tN,P*${(o.scale ?? 4).toFixed(3)},oN,W_,${(o.relief ?? 0.6).toFixed(3)}*RK); normal=normalize(normalMatrix_*q); }` : '')
 			.replace('#include <normal_fragment_begin>', o.leaf ? '#include <normal_fragment_begin>\nnormal*=faceDirection;' : '#include <normal_fragment_begin>')
 			.replace('#include <aomap_fragment>', `reflectedLight.directSpecular=min(reflectedLight.directSpecular,vec3(${o.metal ? '7.' : '1.1'})); reflectedLight.indirectDiffuse*=AO; reflectedLight.directDiffuse*=mix(.45,1.,AO); { float nv=saturate(dot(geometryNormal,geometryViewDir)); reflectedLight.indirectSpecular*=saturate(pow(nv+AO,exp2(-16.*material.roughness-1.))-1.+AO)*mix(.35,1.,AO); reflectedLight.directSpecular*=mix(.3,1.,AO); } reflectedLight.indirectDiffuse+=vGl*vGl*4.*lampK*diffuseColor.rgb; ${o.late ?? ''}`)
-			.replace('#include <emissivemap_fragment>', o.glow ?? '');
+			.replace('#include <emissivemap_fragment>', o.glow ?? '').replace('#include <opaque_fragment>', '#include <opaque_fragment>\n { vec3 x_=gl_FragColor.rgb; gl_FragColor.rgb=vec3(x_.x<60.?x_.x:(x_.x>=60.?60.:0.),x_.y<60.?x_.y:(x_.y>=60.?60.:0.),x_.z<60.?x_.z:(x_.z>=60.?60.:0.)); }');
 		if (o.nrm && tri3) { h.fragmentShader = h.fragmentShader.replace('#include <common>', '#include <common>\nuniform mat3 normalMatrix_;'); h.uniforms.normalMatrix_ = (m.userData.nm ??= { value: new THREE.Matrix3() }); }
 	};
 	m.customProgramCacheKey = () => JSON.stringify([o.decl, o.vdecl, o.vert, o.frag, o.roughF, o.glow, o.late, o.scale, o.relief, o.aoPow, !!o.map, !!o.nrm, !!o.uv, !!o.leaf, o.warp, o.nwarp]); m.userData.nm = { value: new THREE.Matrix3() };

@@ -11,6 +11,6 @@ export async function rooms(add: (o: THREE.Object3D) => unknown) {
 		iron: body({ color: '#14161a', rough: 0.45, metal: 0.8, late: DIM }), brass: body({ color: '#e6bd72', rough: 0.25, metal: 1, env: 1.9, late: 'reflectedLight.indirectSpecular+=vGl*vGl*4.*lampK*diffuseColor.rgb*.55*ROOM();' }),
 		glass: body({ color: '#05080f', rough: 0.08, env: 0.9, glow: 'totalEmissiveRadiance+=vec3(.006,.013,.040)*(.4+vU.y);' }), pane: body({ color: '#1a1206', rough: 0.3, glow: 'totalEmissiveRadiance+=vec3(1.,.58,.22)*7.*ROOM();' })
 	};
-	for (const [k, geo] of Object.entries(parts)) { const m = new THREE.Mesh(geo, M[k]); m.castShadow = k !== 'pane'; m.receiveShadow = true; g.add(m); } add(g);
+	for (const [k, geo] of Object.entries(parts)) { const m = new THREE.Mesh(geo, M[k]); m.castShadow = k !== 'pane'; if (k === 'floor' || k === 'ceil') m.position.y = k === 'floor' ? 0.0035 : -0.0035; /* the plinth under it has its top at the same height */ m.receiveShadow = true; g.add(m); } add(g);
 	return { g, W: j.W as number, H: j.H as number, D: j.D as number, TH: j.TH as number, N, lamp: one, /** the middle of room k; the door from k to k + 1 stands at (k + 1) · W */ x: (k: number) => (k + 0.5) * j.W, at(light: (k: number) => number, k = 1) { one.value = k; for (let i = 0; i < N; i++) (on.value.image.data as Float32Array)[4 * i] = light(i); on.value.needsUpdate = true; } };
 }
