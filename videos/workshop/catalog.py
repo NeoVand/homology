@@ -26,4 +26,5 @@ else:
             p=f"library/{v}-{x['mod']}.jpg"; pic=f'<img src="{p}" width="240">' if os.path.exists('../'+p) else ''
             o.append(f"| {pic} | `{v}/{x['mod']}.ts` | {x['what'].replace('|','/')} | {', '.join('`'+e+'`' for e in x['exports'][:8])}<br>seen in: {', '.join(x['scenes'][:4])} |")
         o.append('')
+    miss=[f"{x['v']}/{x['mod']}" for x in J if not os.path.exists(f"../library/{x['v']}-{x['mod']}.jpg")]; print('WITHOUT A PICTURE (a trap, put one in):' if miss else 'every entry has a picture',*miss)
     open('../LIBRARY.md','w').write('\n'.join(o)); print('LIBRARY.md',len(J))

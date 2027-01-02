@@ -4,14 +4,14 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 type V3 = [number, number, number]; type P2 = [number, number];
-const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a: number, b: number, k: number) => a + (b - a) * k;
-const sm = (x: number) => { x = clamp(x); return x * x * x * (x * (6 * x - 15) + 10); }, lin = (x: number, a: number, b: number) => clamp((x - a) / (b - a));
+export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a: number, b: number, k: number) => a + (b - a) * k;
+export const sm = (x: number) => { x = clamp(x); return x * x * x * (x * (6 * x - 15) + 10); }, lin = (x: number, a: number, b: number) => clamp((x - a) / (b - a));
 const TAU = Math.PI * 2, frac = (x: number) => x - Math.floor(x), rnd = (i: number, s = 0) => frac(Math.sin(i * 127.1 + s * 311.7 + 17.3) * 43758.5453);
 /** a slow wander without jumps, about −1 … 1 */
-const wander = (t: number, s = 0) => 0.5 * Math.sin(t * 1.0 + s * 1.7) + 0.3 * Math.sin(t * 1.73 + s * 4.1 + 1) + 0.2 * Math.sin(t * 2.91 + s * 2.3 + 2);
+export const wander = (t: number, s = 0) => 0.5 * Math.sin(t * 1.0 + s * 1.7) + 0.3 * Math.sin(t * 1.73 + s * 4.1 + 1) + 0.2 * Math.sin(t * 2.91 + s * 2.3 + 2);
 
 // ── light and surfaces ─────────────────────────────────────────────────────
-const LIB = /* glsl */ `
+export const LIB = /* glsl */ `
 precision highp float;
 float h1(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*7.13); }
 float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
@@ -20,7 +20,7 @@ vec3 film(float t){ return .52+.48*cos(6.28318*(t+vec3(.02,.36,.62))); }
 `;
 export interface Rig { uL: { value: THREE.Vector4[] }; uC: { value: THREE.Vector3[] }; uMoon: { value: THREE.Vector3 }; uMoonC: { value: THREE.Vector3 }; uAmb: { value: THREE.Vector3 }; /** how much of the whole picture is there, 0…1 */ uK: { value: number }; /** the same for single surfaces: 1, or 0 when nothing is to be seen */ uA: { value: number }; uMir: { value: number }; uSea: { value: number }; uS: { value: number }; uRing: { value: THREE.Vector4[] }; uFilm: { value: number } }
 /** up to three small lamps (place, reach) with their colours, and the moon */
-const rig = (): Rig => ({ uL: { value: [0, 1, 2].map(() => new THREE.Vector4(0, 5, 0, 5)) }, uC: { value: [0, 1, 2].map(() => new THREE.Vector3()) }, uMoon: { value: new THREE.Vector3(0.5, 0.6, -0.6).normalize() }, uMoonC: { value: new THREE.Vector3(0.1, 0.15, 0.3) }, uAmb: { value: new THREE.Vector3(0.05, 0.075, 0.15) }, uK: { value: 1 }, uA: { value: 1 }, uMir: { value: 1 }, uSea: { value: 0 }, uS: { value: 0 }, uRing: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, -1, 0)) }, uFilm: { value: 0.8 } });
+export const rig = (): Rig => ({ uL: { value: [0, 1, 2].map(() => new THREE.Vector4(0, 5, 0, 5)) }, uC: { value: [0, 1, 2].map(() => new THREE.Vector3()) }, uMoon: { value: new THREE.Vector3(0.5, 0.6, -0.6).normalize() }, uMoonC: { value: new THREE.Vector3(0.1, 0.15, 0.3) }, uAmb: { value: new THREE.Vector3(0.05, 0.075, 0.15) }, uK: { value: 1 }, uA: { value: 1 }, uMir: { value: 1 }, uSea: { value: 0 }, uS: { value: 0 }, uRing: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, -1, 0)) }, uFilm: { value: 0.8 } });
 /** the height of the river, the same in the water and in the boat (rings: x, z, age, strength) */
 const SEA = /* glsl */ `
 uniform float uS; uniform vec4 uRing[4];
@@ -28,11 +28,11 @@ float rings(vec2 p){ float s=0.; for(int i=0;i<4;i++){ vec4 q=uRing[i]; if(q.z<=
 float swell(vec2 p){ float s=0.; s+=.030*sin(dot(p,vec2(.92,.38))*1.15+uS*1.05); s+=.022*sin(dot(p,vec2(-.45,.89))*1.7+uS*1.3+1.); s+=.014*sin(dot(p,vec2(.75,-.66))*2.9+uS*1.75+2.); s+=.010*sin(dot(p,vec2(-.85,-.52))*4.1+uS*2.1+4.); return s; }
 float sea(vec2 p){ return swell(p)+rings(p); }
 `;
-const VERT = /* glsl */ `
-uniform float uMir; attribute vec4 aB; varying vec3 vW,vN,vO; varying vec2 vU; varying vec4 vB;
-void main(){ vU=uv; vB=aB; vO=position; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vN=normalize(mat3(modelMatrix)*normal); w.y*=uMir; gl_Position=projectionMatrix*viewMatrix*w; }`;
-const LIT = /* glsl */ `
-uniform vec4 uL[3]; uniform vec3 uC[3],uMoon,uMoonC,uAmb; uniform float uK,uMir,uSea,uFilm; varying vec3 vW,vN,vO; varying vec2 vU; varying vec4 vB;
+export const VERT = /* glsl */ `
+invariant gl_Position; uniform float uMir; attribute vec4 aB; varying vec3 vW,vN,vO,vNo; varying vec2 vU; varying vec4 vB;
+void main(){ vU=uv; vB=aB; vO=position; vNo=normal; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vN=normalize(mat3(modelMatrix)*normal); w.y*=uMir; gl_Position=projectionMatrix*viewMatrix*w; }`;
+export const LIT = /* glsl */ `
+uniform vec4 uL[3]; uniform vec3 uC[3],uMoon,uMoonC,uAmb; uniform float uK,uMir,uSea,uFilm; /* vNo: the direction as the body itself has it, for patterns and seams that must turn with the body */ varying vec3 vW,vN,vO,vNo; varying vec2 vU; varying vec4 vB;
 vec3 eye(){ return normalize(cameraPosition*vec3(1.,uMir,1.)-vW); }
 // base colour, normal, gloss (sharpness of the shine), its strength, ambient occlusion, how much light goes through
 vec3 lit(vec3 b,vec3 n,float gl,float sp,vec3 sc,float ao,float thr){ vec3 v=eye(),c=b*uAmb*(.55+.45*n.y)*2.*ao,s=vec3(0.);
@@ -44,32 +44,34 @@ vec3 bump(vec3 n,float h,float k){ vec3 dx=dFdx(vW),dy=dFdy(vW); float a=dFdx(h)
 `;
 /** the first and the last place in the drawing order that a rig's things take */
 const SPAN = new WeakMap<object, [number, number]>();
-const span = (R: { uL: object }, lo: number, hi = lo) => { const s = SPAN.get(R.uL); if (!s) SPAN.set(R.uL, [lo, hi]); else { s[0] = Math.min(s[0], lo); s[1] = Math.max(s[1], hi); } };
+export const span = (R: { uL: object }, lo: number, hi = lo) => { const s = SPAN.get(R.uL); if (!s) SPAN.set(R.uL, [lo, hi]); else { s[0] = Math.min(s[0], lo); s[1] = Math.max(s[1], hi); } };
 /** The fade of a whole scene. Everything is always drawn solid; before its first thing the picture so far is kept, and after its last thing that picture is laid over it again, 1 − k strong. So no thing ever shines through another. */
-function veil(R: Rig, g: THREE.Object3D) {
+export function veil(R: Rig, g: THREE.Object3D) {
 	let tx: THREE.FramebufferTexture | null = null; const sz = new THREE.Vector2(), u = { uT: { value: null as THREE.Texture | null }, uV: { value: 0 } }, geo = new THREE.PlaneGeometry(2, 2), base = { transparent: true, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=vec4(position.xy,0.,1.); }' };
 	const a = new THREE.Mesh(geo, new THREE.ShaderMaterial({ ...base, colorWrite: false, fragmentShader: 'void main(){ gl_FragColor=vec4(0.); }' })), b = new THREE.Mesh(geo, new THREE.ShaderMaterial({ ...base, uniforms: u, blending: THREE.NormalBlending, fragmentShader: 'uniform sampler2D uT; uniform float uV; varying vec2 vU; void main(){ gl_FragColor=vec4(texture2D(uT,vU).rgb,uV); }' }));
 	a.onBeforeRender = (r) => { r.getDrawingBufferSize(sz); if (!tx || tx.image.width !== sz.x || tx.image.height !== sz.y) { tx?.dispose(); tx = new THREE.FramebufferTexture(sz.x, sz.y); u.uT.value = tx; } r.copyFramebufferToTexture(tx); };
 	a.frustumCulled = b.frustumCulled = false; g.add(a, b);
 	return (k: number) => { R.uK.value = k; R.uA.value = k > 0.002 ? 1 : 0; g.visible = k > 0.002; a.visible = b.visible = k < 0.9995; u.uV.value = 1 - k; const s = SPAN.get(R.uL) ?? [0, 0]; a.renderOrder = s[0] - 0.5; b.renderOrder = s[1] + 0.5; return g.visible; };
 }
-type Mat = { R: Rig; m: THREE.ShaderMaterial; pre: THREE.ShaderMaterial; u: Record<string, { value: any }> };
+export type Mat = { R: Rig; m: THREE.ShaderMaterial; pre: THREE.ShaderMaterial; u: Record<string, { value: any }> };
 const V0 = new THREE.Vector4();
 /** a surface: `body` sets `vec3 c` (the colour) from vU, vW, vO, vB and the normal n; drawn twice, first only into the depth, so that a fade never shows the inside */
-function stuff(R: Rig, body: string, own: Record<string, { value: any }> = {}, side: THREE.Side = THREE.DoubleSide): Mat {
-	const u = { ...R, uK: R.uA, ...own }, decl = Object.entries(own).map(([k, { value: v }]) => `uniform ${v?.isTexture || v === null ? 'sampler2D' : typeof v === 'number' ? 'float' : v.isVector2 ? 'vec2' : v.isVector3 || v.isColor ? 'vec3' : v.isVector4 ? 'vec4' : Array.isArray(v) ? (v[0].isVector4 ? 'vec4' : v[0].isVector3 ? 'vec3' : 'vec2') : 'float'} ${k}${Array.isArray(v) ? `[${v.length}]` : ''};`).join('\n');
-	const p = { uniforms: u, side, transparent: true, vertexShader: VERT, fragmentShader: LIB + SEA + LIT + WOOD + PAPER + decl + `\nvoid main(){ if(uSea>.5&&vW.y<sea(vW.xz)-.03) discard; vec3 n=normalize(vN); bool front=gl_FrontFacing; if(dot(n,eye())<0.) n=-n; float al=1.; vec3 c=vec3(0.);\n${body}\n gl_FragColor=vec4(c,al*uK); }` };
-	return { R, u, m: new THREE.ShaderMaterial(p), pre: Object.assign(new THREE.ShaderMaterial({ ...p, colorWrite: false })) };
+/** where something can be under water; everywhere else nothing is ever cut off, and only what is in front gets its light worked out (a shader with `discard` works out everything behind it, too) */
+const SEAS = new WeakSet<object>();
+export function stuff(R: Rig, body: string, own: Record<string, { value: any }> = {}, side: THREE.Side = THREE.DoubleSide): Mat {
+	const u = { ...R, uK: R.uA, ...own }, decl = Object.entries(own).map(([k, { value: v }]) => `uniform ${v?.isTexture || v === null ? 'sampler2D' : typeof v === 'number' ? 'float' : v.isVector2 ? 'vec2' : v.isVector3 || v.isColor ? 'vec3' : v.isVector4 ? 'vec4' : Array.isArray(v) ? (typeof v[0] === 'number' ? 'float' : v[0].isVector4 ? 'vec4' : v[0].isVector3 ? 'vec3' : 'vec2') : 'float'} ${k}${Array.isArray(v) ? `[${v.length}]` : ''};`).join('\n');
+	const p = { uniforms: u, side, transparent: true, vertexShader: VERT, fragmentShader: LIB + SEA + LIT + WOOD + PAPER + decl + `\nvoid main(){ ${SEAS.has(R) ? 'if(uSea>.5&&vW.y<sea(vW.xz)-.03) discard; ' : ''}vec3 n=normalize(vN); bool front=gl_FrontFacing; if(dot(n,eye())<0.) n=-n; float al=1.; vec3 c=vec3(0.);\n${body}\n gl_FragColor=vec4(c,al*uK); }` };
+	return { R, u, m: new THREE.ShaderMaterial(p), pre: new THREE.ShaderMaterial({ ...p, ...(body.includes('discard') ? {} : { /* only the depth: no need to work out a colour */ fragmentShader: LIB + SEA + `void main(){ ${SEAS.has(R) ? 'if(uSea>.5&&vW.y<sea(vW.xz)-.03) discard; ' : ''}gl_FragColor=vec4(0.); }` }), colorWrite: false }) };
 }
 /** the thing itself: depth first, then the light */
-function put(g: THREE.Object3D, geo: THREE.BufferGeometry, m: Mat, order: number, solid = true) {
+export function put(g: THREE.Object3D, geo: THREE.BufferGeometry, m: Mat, order: number, solid = true) {
 	span(m.R, order, order + 1);
 	if (!geo.attributes.aB) geo.setAttribute('aB', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count * 4), 4));
 	if (!geo.attributes.uv) geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count * 2), 2));
 	const o = new THREE.Group(); if (solid) { const a = new THREE.Mesh(geo, m.pre); a.renderOrder = order; a.frustumCulled = false; o.add(a); } const b = new THREE.Mesh(geo, m.m); b.renderOrder = order + 1; b.frustumCulled = false; o.add(b); g.add(o); return o;
 }
 /** a net of a×b points whose places are set anew for each picture */
-class Net {
+export class Net {
 	g = new THREE.BufferGeometry(); p: Float32Array; uv: Float32Array; b: Float32Array;
 	constructor(public a: number, public c: number, closed = false) {
 		const n = a * c, I: number[] = []; this.p = new Float32Array(n * 3); this.uv = new Float32Array(n * 2); this.b = new Float32Array(n * 4);
@@ -230,18 +232,18 @@ export function quill(R: Rig, o: { order?: number; len?: number } = {}) {
 // ── a candle, and the table under everything ───────────────────────────────
 const BILL = /* glsl */ `uniform float uMir,uUp; varying vec2 vU; varying vec3 vC; void main(){ vU=uv; vec4 c=modelMatrix*vec4(0.,0.,0.,1.); vC=c.xyz; vec3 r=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),u=uUp>.5?vec3(0.,1.,0.):vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]); vec3 w=c.xyz+r*position.x+u*position.y; w.y*=uMir; gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }`;
 /** a round light that ends softly inside its own picture; never cut by what stands before it when `over` */
-function halo(R: Rig, size: number, col: V3, order: number, own = 1, over = false) {
+export function halo(R: Rig, size: number, col: V3, order: number, own = 1, over = false) {
 	span(R, order); const u = { uK: R.uA, uMir: R.uMir, uUp: { value: 0 }, uCol: { value: new THREE.Vector3(...col) }, uG: { value: own } };
 	const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, depthTest: !over, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcColorFactor, vertexShader: BILL, fragmentShader: LIB + `uniform float uK,uG; uniform vec3 uCol; varying vec2 vU; void main(){ float r=length(vU-.5)*2.; float e=max(0.,1.-r); float a=(.55*pow(e,3.)+.45*pow(e,9.))*uG*uK; a+=(h1(gl_FragCoord.xy)-.5)/255.*step(.0001,a); gl_FragColor=vec4(uCol*a,a); }` })); m.renderOrder = order; m.frustumCulled = false; return { m, u };
 }
-function flame(R: Rig, order: number, w = 0.2, h = 0.62) {
+export function flame(R: Rig, order: number, w = 0.2, h = 0.62) {
 	span(R, order); const u = { uK: R.uA, uMir: R.uMir, uUp: { value: 1 }, uFl: { value: new THREE.Vector4(0, 0, 1, 1) } }, geo = new THREE.PlaneGeometry(w * 2, h * 1.25); geo.translate(0, h * 0.5, 0);
 	const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, vertexShader: BILL, fragmentShader: LIB + `uniform float uK; uniform vec4 uFl; varying vec2 vU; void main(){ vec2 p=vec2((vU.x-.5)*2.,(vU.y-.10)/.80); p.y/=uFl.z; p.x-=uFl.x*p.y*p.y+uFl.y*sin(p.y*5.)*p.y*.5; float y=clamp(p.y,0.,1.); float w=.62*pow(y+.015,.42)*pow(1.-y,.80)*1.25; float d=abs(p.x)/max(w,1e-3); float in1=step(0.,p.y)*step(p.y,1.); float a=in1*(1.-smoothstep(.55,1.,d)); float core=in1*(1.-smoothstep(0.,.75,d))*smoothstep(.10,.38,y)*(1.-smoothstep(.55,1.,y)); vec3 c=mix(vec3(1.,.50,.10),vec3(1.,.93,.72),core); c=mix(vec3(.18,.30,.85),c,smoothstep(.0,.22,y)); a*=mix(.55,1.,smoothstep(.0,.2,y)); gl_FragColor=vec4(c*a,a*.9)*uK*uFl.w; }` })); m.renderOrder = order; m.frustumCulled = false; return { m, u };
 }
-const lathe = (P: P2[], n = 64) => { const c = new THREE.SplineCurve(P.map((p) => new THREE.Vector2(...p))); void c; return new THREE.LatheGeometry(P.map((p) => new THREE.Vector2(Math.max(0.0001, p[0]), p[1])), n); };
+export const lathe = (P: P2[], n = 64) => { const c = new THREE.SplineCurve(P.map((p) => new THREE.Vector2(...p))); void c; return new THREE.LatheGeometry(P.map((p) => new THREE.Vector2(Math.max(0.0001, p[0]), p[1])), n); };
 /** rounds the corners of a profile: every corner becomes a little arc */
-const soft = (P: P2[], r = 0.02, n = 5): P2[] => { const o: P2[] = [P[0]]; for (let i = 1; i < P.length - 1; i++) { const [a, b, c] = [P[i - 1], P[i], P[i + 1]], d1 = Math.hypot(a[0] - b[0], a[1] - b[1]), d2 = Math.hypot(c[0] - b[0], c[1] - b[1]), q = Math.min(r, d1 * 0.45, d2 * 0.45), s: P2 = [b[0] + ((a[0] - b[0]) * q) / d1, b[1] + ((a[1] - b[1]) * q) / d1], e: P2 = [b[0] + ((c[0] - b[0]) * q) / d2, b[1] + ((c[1] - b[1]) * q) / d2]; for (let j = 0; j <= n; j++) { const t = j / n, m = 1 - t; o.push([m * m * s[0] + 2 * m * t * b[0] + t * t * e[0], m * m * s[1] + 2 * m * t * b[1] + t * t * e[1]]); } } o.push(P[P.length - 1]); return o; };
-const metal = (R: Rig, c: V3 = [0.36, 0.23, 0.08], gl = 40, sp = 1.5) => stuff(R, `vec2 q=vO.xz*3.+vO.yy*2.3; float f=fb(q*2.5); n=bump(n,fb(q*7.),.004); c=tone(lit(uB1*(.6+.7*f),n,uB2.x,uB2.y*(.55+.8*f),vec3(1.,.82,.48),1.,0.));`, { uB1: { value: new THREE.Vector3(...c) }, uB2: { value: new THREE.Vector2(gl, sp) } });
+export const soft = (P: P2[], r = 0.02, n = 5): P2[] => { const o: P2[] = [P[0]]; for (let i = 1; i < P.length - 1; i++) { const [a, b, c] = [P[i - 1], P[i], P[i + 1]], d1 = Math.hypot(a[0] - b[0], a[1] - b[1]), d2 = Math.hypot(c[0] - b[0], c[1] - b[1]), q = Math.min(r, d1 * 0.45, d2 * 0.45), s: P2 = [b[0] + ((a[0] - b[0]) * q) / d1, b[1] + ((a[1] - b[1]) * q) / d1], e: P2 = [b[0] + ((c[0] - b[0]) * q) / d2, b[1] + ((c[1] - b[1]) * q) / d2]; for (let j = 0; j <= n; j++) { const t = j / n, m = 1 - t; o.push([m * m * s[0] + 2 * m * t * b[0] + t * t * e[0], m * m * s[1] + 2 * m * t * b[1] + t * t * e[1]]); } } o.push(P[P.length - 1]); return o; };
+export const metal = (R: Rig, c: V3 = [0.36, 0.23, 0.08], gl = 40, sp = 1.5) => stuff(R, `vec2 q=vO.xz*3.+vO.yy*2.3; float f=fb(q*2.5); n=bump(n,fb(q*7.),.004); c=tone(lit(uB1*(.6+.7*f),n,uB2.x,uB2.y*(.55+.8*f),vec3(1.,.82,.48),1.,0.));`, { uB1: { value: new THREE.Vector3(...c) }, uB2: { value: new THREE.Vector2(gl, sp) } });
 export interface CandleOpts { h?: number; r?: number; order?: number; holder?: 'dish' | 'tall' | 'none' }
 /** a candle in a brass holder; its flame is at `top`; `at(t, k, on)` gives back how bright it burns just now */
 export function candle(R: Rig, o: CandleOpts = {}) {
@@ -258,26 +260,26 @@ export function candle(R: Rig, o: CandleOpts = {}) {
 }
 /** the table: dark polished wood in a pool of light that goes softly into the night; `box` = up to three things that throw a shadow (x0, x1, z half, height), lamp 0 throws it */
 export function table(R: Rig, o: { order?: number; r?: [number, number]; at?: V3 } = {}) {
-	const u = { uBox: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uBz: { value: new THREE.Vector4() }, uBs: { value: new THREE.Vector4(1, 1, 1, 1) }, uFm: { value: [0, 1, 2].map(() => new THREE.Vector4()) }, uRr: { value: new THREE.Vector2(...(o.r ?? [9.5, 6.4])) }, uOr: { value: new THREE.Vector3() } }, m = stuff(R, /* glsl */ `
+	const u = { uBox: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 0)) }, uBz: { value: new THREE.Vector4() }, uBs: { value: new THREE.Vector4(1, 1, 1, 1) }, uFm: { value: [0, 1, 2].map(() => new THREE.Vector4(0, 0, 0, 0)) }, uRr: { value: new THREE.Vector2(...(o.r ?? [9.5, 6.4])) }, uOr: { value: new THREE.Vector3() }, /** 1: what stands on the table is round */ uRd: { value: 0 } }, m = stuff(R, /* glsl */ `
  vec2 q=vO.xz; float h; float pl=q.y/1.55+.5; float id=floor(pl),fr=abs(fract(pl)-.5)*1.55; vec3 b=wood(vec2(q.x+id*7.3,q.y+id*3.1),vec3(.050,.026,.016),vec3(.135,.068,.034),h); float gw=fwidth(q.y)*.8+.002,gap=smoothstep(.768-gw,.768+gw,fr); b*=1.-.75*gap; n=bump(n,.5*fb(vO.xz*vec2(.9,7.))+.25*fb(vO.xz*vec2(3.,2.)),.010);
- float occ=0.,con=0.; vec3 l0=uL[0].xyz; for(int i=0;i<4;i++){ vec4 bx=uBox[i]; if(bx.w<=0.) continue; vec2 ce=vec2((bx.x+bx.y)*.5,uBz[i]),he=vec2((bx.y-bx.x)*.5,bx.z); for(int j=0;j<9;j++){ float y=bx.w*float(j)/8.; vec2 p=mix(vW.xz,l0.xz,y/l0.y); vec2 d=abs(p-ce)-he; float sd=length(max(d,0.))+min(max(d.x,d.y),0.); float w=.035+.34*y; occ=max(occ,uBs[i]*(1.-smoothstep(-w,w,sd))); if(j==0) con=max(con,uBs[i]*exp(-max(sd,0.)*7.)); } }
- bool own=uFm[0].w>0.; vec3 col=lit(b,n,70.,own?.10*(1.-gap):.55*(1.-gap),vec3(1.,.85,.6),(1.-.60*con),0.); if(own) for(int i=0;i<3;i++){ vec3 d=uFm[i].xyz-vW; float r=length(d); d/=r; vec3 hv=normalize(d+eye()); col+=vec3(1.,.50,.17)*uFm[i].w/(1.+r*r*.25)*pow(max(dot(n,hv),0.),70.)*(1.-gap)*(1.-.5*con); } float r=length(vO.xz/uRr); al=1.-smoothstep(.45,1.,r); al*=al; c=tone(col*(1.-.74*occ)+b*uAmb*.4);`, u, THREE.FrontSide);
-	const p = new THREE.PlaneGeometry(26, 18, 1, 1); p.rotateX(-Math.PI / 2); const g = put(new THREE.Group(), p, m, (o.order ?? 0) - 4, false); m.m.depthWrite = false; if (o.at) g.position.set(...o.at); return { g, box: u.uBox.value, bz: u.uBz.value, bs: u.uBs.value, /** each flame's own shine on the wood: place and strength */ fl: u.uFm.value };
+ float occ=0.,con=0.; vec3 l0=uL[0].xyz; for(int i=0;i<4;i++){ vec4 bx=uBox[i]; if(bx.w<=0.) continue; vec2 ce=vec2((bx.x+bx.y)*.5,uBz[i]),he=vec2((bx.y-bx.x)*.5,bx.z); for(int j=0;j<9;j++){ float y=bx.w*float(j)/8.; vec2 p=mix(vW.xz,l0.xz,y/l0.y); vec2 d=abs(p-ce)-he; float sd=length(max(d,0.))+min(max(d.x,d.y),0.); if(uRd>.5) sd=length(p-ce)-he.x; float w=.035+.34*y; occ=max(occ,uBs[i]*(1.-smoothstep(-w,w,sd))); if(j==0) con=max(con,uBs[i]*exp(-max(sd,0.)*7.)); } }
+ bool own=uFm[0].w>0.; vec3 col=lit(b,n,70.,(own?.10*(1.-gap):.55*(1.-gap))*(1.-.45*uRd),vec3(1.,.85,.6),(1.-.60*con),0.); if(own) for(int i=0;i<3;i++){ vec3 d=uFm[i].xyz-vW; float r=length(d); d/=r; vec3 hv=normalize(d+eye()); col+=vec3(1.,.50,.17)*uFm[i].w/(1.+r*r*.25)*pow(max(dot(n,hv),0.),70.)*(1.-gap)*(1.-.5*con); } float r=length(vO.xz/uRr); al=1.-smoothstep(.45,1.,r); al*=al; c=tone(col*(1.-.74*occ)+b*uAmb*.4);`, u, THREE.FrontSide);
+	const p = new THREE.PlaneGeometry(26, 18, 52, 36) /* many small tiles: a single one that reaches behind the camera gets a wrong light for one picture now and then */; p.rotateX(-Math.PI / 2); const g = put(new THREE.Group(), p, m, (o.order ?? 0) - 4, false); m.m.depthWrite = false; if (o.at) g.position.set(...o.at); return { g, box: u.uBox.value, bz: u.uBz.value, bs: u.uBs.value, /** each flame's own shine on the wood: place and strength */ fl: u.uFm.value, round: u.uRd };
 }
 
 // ── things of wood, iron and rope ──────────────────────────────────────────
 /** tells the wood which way its grain runs: aB = (along, across, which board, width of the boards or 0) */
-function grain(geo: THREE.BufferGeometry, ax: 0 | 1 | 2, board = 0, seed = 0) { const p = geo.attributes.position, n = geo.attributes.normal, b = new Float32Array(p.count * 4); for (let i = 0; i < p.count; i++) { const P = [p.getX(i), p.getY(i), p.getZ(i)], M = [n.getX(i), n.getY(i), n.getZ(i)].map(Math.abs); M[ax] = -1; const o = M[0] >= M[1] && M[0] >= M[2] ? 0 : M[1] >= M[2] ? 1 : 2, c = [0, 1, 2].find((k) => k !== ax && k !== o)!; b.set([P[ax], P[c], seed, board], i * 4); } geo.setAttribute('aB', new THREE.BufferAttribute(b, 4)); return geo; }
-const timber = (R: Rig, a: V3 = [0.085, 0.045, 0.025], b: V3 = [0.27, 0.145, 0.07], gl = 26, sp = 0.35) => stuff(R, /* glsl */ `
+export function grain(geo: THREE.BufferGeometry, ax: 0 | 1 | 2, board = 0, seed = 0) { const p = geo.attributes.position, n = geo.attributes.normal, b = new Float32Array(p.count * 4); for (let i = 0; i < p.count; i++) { const P = [p.getX(i), p.getY(i), p.getZ(i)], M = [n.getX(i), n.getY(i), n.getZ(i)].map(Math.abs); M[ax] = -1; const o = M[0] >= M[1] && M[0] >= M[2] ? 0 : M[1] >= M[2] ? 1 : 2, c = [0, 1, 2].find((k) => k !== ax && k !== o)!; b.set([P[ax], P[c], seed, board], i * 4); } geo.setAttribute('aB', new THREE.BufferAttribute(b, 4)); return geo; }
+export const timber = (R: Rig, a: V3 = [0.085, 0.045, 0.025], b: V3 = [0.27, 0.145, 0.07], gl = 26, sp = 0.35) => stuff(R, /* glsl */ `
  float h; vec2 q=vB.xy; float bd=vB.w,id=0.,gap=0.; if(bd>0.){ float k=q.y/bd; id=floor(k); float f=(.5-abs(fract(k)-.5))*bd,w=fwidth(q.y)*.8+.003; gap=1.-smoothstep(.004,.004+w,f); } float sd=vB.z+id*1.37; vec3 b=wood(q*1.5+vec2(sd*5.3,sd*2.1),uW1,uW2,h); b*=.86+.28*h1(vec2(sd,3.)); b*=1.-.8*gap; float nl=0.; if(uNail>.5&&vB.w<.01){ vec2 nq=vec2((fract(q.x/.31+sd*.37)-.5)*.31,abs(q.y-.034)); float nr=length(nq),nw=fwidth(q.x)*.8+.001; nl=1.-smoothstep(.0085,.0085+nw,nr); b=mix(b*(1.-.35*(1.-smoothstep(.008,.022,nr))),vec3(.10,.085,.075),nl); } bool pk=uNail>.5&&vB.w<.01; if(pk) b*=mix(.10,1.,smoothstep(0.,1.,vU.y)); float wet=uWet; float line=uSea>.5?smoothstep(.34,.0,vW.y-sea(vW.xz)+.10*(vn(vW.xz*4.)-.5)):0.; wet=max(wet,line); b*=1.-.45*wet; n=bump(n,fb(q*vec2(1.6,11.))*.7,.010); c=tone(lit(b,n,mix(uW3.x,70.,wet),uW3.y*(1.+1.9*wet+2.*nl)*(pk?smoothstep(.5,1.,vU.y)*smoothstep(.05,.38,dot(n,eye())):1.),vec3(1.,.93,.82),1.,0.));`, { uW1: { value: new THREE.Vector3(...a) }, uW2: { value: new THREE.Vector3(...b) }, uW3: { value: new THREE.Vector2(gl, sp) }, uWet: { value: 0 }, uNail: { value: 0 } });
 const ropeM = (R: Rig) => stuff(R, `float tw=sin(vU.x*uLen*150.+vU.y*6.28318); vec3 b=mix(vec3(.16,.105,.05),vec3(.50,.36,.19),.5+.5*tw*clamp(1.5-fwidth(vU.x*uLen*150.),0.,1.)); c=tone(lit(b,n,14.,.12,vec3(1.),1.,0.));`, { uLen: { value: 2 } });
-const iron = (R: Rig) => stuff(R, `float f=fb(vO.xy*9.+vO.zx*7.); n=bump(n,fb(vO.xy*16.+vO.zx*13.),.006); c=tone(lit(mix(vec3(.030,.032,.040),vec3(.085,.075,.070),f),n,28.,1.05*(.5+f),vec3(.9,.9,1.),1.,0.));`);
-const box = (w: number, h: number, d: number, r = 0.02, n = 3) => new RoundedBoxGeometry(w, h, d, n, r);
+export const iron = (R: Rig) => stuff(R, `float f=fb(vO.xy*9.+vO.zx*7.); n=bump(n,fb(vO.xy*16.+vO.zx*13.),.006); c=tone(lit(mix(vec3(.030,.032,.040),vec3(.085,.075,.070),f),n,28.,1.05*(.5+f),vec3(.9,.9,1.),1.,0.));`);
+export const box = (w: number, h: number, d: number, r = 0.02, n = 3) => new RoundedBoxGeometry(w, h, d, n, r);
 /** the grain along a tube */
-function tubed(geo: THREE.TubeGeometry, r: number, seed = 0) { const u = geo.attributes.uv, b = new Float32Array(u.count * 4), len = geo.parameters.path.getLength(); for (let i = 0; i < u.count; i++) b.set([u.getX(i) * len, Math.abs(u.getY(i) - 0.5) * TAU * r, seed, 0], i * 4); geo.setAttribute('aB', new THREE.BufferAttribute(b, 4)); return geo; }
+export function tubed(geo: THREE.TubeGeometry, r: number, seed = 0) { const u = geo.attributes.uv, b = new Float32Array(u.count * 4), len = geo.parameters.path.getLength(); for (let i = 0; i < u.count; i++) b.set([u.getX(i) * len, Math.abs(u.getY(i) - 0.5) * TAU * r, seed, 0], i * 4); geo.setAttribute('aB', new THREE.BufferAttribute(b, 4)); return geo; }
 /** a bent pole with round ends */
-function pole(g: THREE.Object3D, P: V3[], r: number, m: Mat, order: number, seed = 0, n = 70) { const c = new THREE.CatmullRomCurve3(P.map((q) => new THREE.Vector3(...q))); put(g, tubed(new THREE.TubeGeometry(c, n, r, 18), r, seed), m, order); for (const q of [P[0], P[P.length - 1]]) { const b = new THREE.SphereGeometry(r * 0.998, 24, 16); b.translate(...q); put(g, grain(b, 0, 0, seed), m, order); } }
-const moved = (g: THREE.BufferGeometry, x: number, y: number, z: number, rx = 0, ry = 0, rz = 0) => { g.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(1, 1, 1))); return g; };
+export function pole(g: THREE.Object3D, P: V3[], r: number, m: Mat, order: number, seed = 0, n = 70) { const c = new THREE.CatmullRomCurve3(P.map((q) => new THREE.Vector3(...q))); put(g, tubed(new THREE.TubeGeometry(c, n, r, 18), r, seed), m, order); for (const q of [P[0], P[P.length - 1]]) { const b = new THREE.SphereGeometry(r * 0.998, 24, 16); b.translate(...q); put(g, grain(b, 0, 0, seed), m, order); } }
+export const moved = (g: THREE.BufferGeometry, x: number, y: number, z: number, rx = 0, ry = 0, rz = 0) => { g.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(1, 1, 1))); return g; };
 
 /** a travelling chest: boards, iron bands, a domed lid that opens (`lid` 0…1), wet or dry */
 export function chest(R: Rig, o: { order?: number; w?: number } = {}) {
@@ -378,7 +380,7 @@ const MOON = { x: 15.2, y: 9.6, r: 1.25, z: -70 };
 const NIGHT = /* glsl */ `vec3 nightAt(float e){ return mix(vec3(.085,.118,.215),vec3(.030,.044,.098),smoothstep(0.,.55,e)); }`;
 export interface RiverAt { k?: number; /** the boat's place on the water */ x?: number; z?: number; /** its heading in degrees (−24: the bow comes a little towards us) */ turn?: number; wind?: number; lantern?: number; /** how fast it sails (wake), 0…1 */ speed?: number; /** seconds since it began to sink; it is gone after about 9, the water calm again after about 15; below 0: it floats */ sunk?: number; /** the direction the camera looks from, so that sky and city stand behind the boat (degrees, as in orbit) */ az?: number; boat?: boolean; /** where the moon stands behind the town, in its own plane: x −30…30, y about 9.6; below 0 it has set */ moon?: P2; /** 0…1 a first light over the roofs */ dawn?: number }
 export function river(o: { order?: number } = {}) {
-	const R = rig(), g = new THREE.Group(), ro = o.order ?? 0, back = new THREE.Group(), mir = new THREE.Group(); R.uFilm.value = 0.25; g.add(mir); mir.add(back);
+	const R = rig(), sea = SEAS.add(R), g = new THREE.Group(), ro = o.order ?? 0, back = new THREE.Group(), mir = new THREE.Group(); R.uFilm.value = 0.25; g.add(mir); mir.add(back);
 	const uMo = { value: new THREE.Vector2(MOON.x, MOON.y) }, uDawn = { value: 0 }, /** its glow over the sky: gone before the moon is as deep under the edge as it ever gets */ uMl = { value: 1 };
 	// the sky: mist over the town, stars, the moon behind thin clouds
 	const sky = new THREE.Mesh(new THREE.PlaneGeometry(240, 70), new THREE.ShaderMaterial({ uniforms: { uK: R.uA, uMir: R.uMir, uS: R.uS, uMo, uMl, uDawn }, transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, vertexShader: `uniform float uMir; varying vec2 vP; void main(){ vP=position.xy; vec4 w=modelMatrix*vec4(position,1.); w.y*=uMir; gl_Position=projectionMatrix*viewMatrix*w; }`, fragmentShader: LIB + /* glsl */ `uniform float uK,uS,uDawn,uMl; uniform vec2 uMo; varying vec2 vP;

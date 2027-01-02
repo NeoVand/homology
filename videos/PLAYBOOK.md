@@ -68,7 +68,8 @@ so that this doesn't happen again.
 
 | Needed | How | Never |
 |---|---|---|
-| a person | a portrait; in a scene, two pictures of which only the head dissolves | picture sequences, smooth balls for heads, hands from single pieces |
+| **a person in a scene** | **the three of film 6, always**: the woman with the lantern, the old lady, the rower with the braid (`library/cast.jpg`; `people.ts` of film 9 dresses them in six ways and lets all of them walk; one more way of being dressed is one line there) | **a new figure, above all no doll, no lathe, no ball for a head.** “do you remember the amount of work we put into modeling the three faces in video 6 … i'm seeing the screenshots of your characters … omfg” |
+| a person of history | a portrait; in a scene, two pictures of which only the head dissolves | picture sequences, smooth balls for heads, hands from single pieces |
 | an animal, a car | a 3D model with bones, after photographs *in numbers* (`llama3.ts`, `gull.ts`) | sliding cut-outs, heads “like a zebra” |
 | a place | painted by the image model, or a real 3D ground if the camera moves (`moor.ts`, `road.ts`) | a painted object in a real space |
 | something that gets built or taken apart | single stones, a real model (`building.ts`) | a picture cut into pieces |
@@ -79,6 +80,11 @@ so that this doesn't happen again.
 | a name of a person | the portrait at that word | a name without a face |
 | calligraphy | the right font, lines of equal length, every mark checked enlarged, translation below | letters put together by hand |
 
+- **Before anything is modelled: open `LIBRARY.md` with its pictures and `library/cast.jpg`, and write down what is taken from there.** Whatever the user has praised or gone over several times is used again, never done anew and worse. A library entry without a picture is a trap (that's how the faces of film 6 were overlooked): `catalog.py` names them now, and none may be left.
+- **The quality of a film is its weakest thing.** A town with 1400 houses doesn't help if a wooden doll walks over the bridge. Before filming, the question for every kind of thing in the picture: is this at least as good as the best one of its kind that we have ever made?
+- **People who talk are seen from about 45°**: both eyes, the nose inside the cheek. Between 65° and 85° the far cheek and the tip of the nose fall on one line, and the face looks cut off.
+- **A pattern takes its place AND its direction from the body** (`vNo` in `river.ts`), or it smears as soon as the body turns. Relief is as deep as the body is large (`uSize`): the same weave on a figure a tenth as large looks like hammered metal.
+- **Everything gets looked at from all sides before it is used from a new side** (`thead`: a turntable): the rower had no back to her cap, because film 6 only ever showed her from the front.
 - **Things are all in one style**: night, one light, thin lines. One thing per picture that one looks at.
 - **Every painted picture is checked for sense**: two handles on a lock, a slab that could never fall, a fruit cart where the road should be slippery.
 - Nothing decorative inside mathematics.

@@ -3,6 +3,12 @@
 Before anything new is drawn: look here first. The code lies in `video-N/scenes/` (the whole studio comes back with `python3 workshop/studio.py restore DIR`), the pictures in `video-N/pictures/`.
 Made by `workshop/catalog.py` and `catalog.mjs`; run them again after every film.
 
+## The cast: whenever a person is needed, it's one of these three
+
+<img src="library/cast.jpg" width="760">
+
+The woman with the lantern, the old lady from the bench, the rower with the braid. `people()` in `v9b/people.ts`: `P.make('lena' | 'old' | 'girl' | 'green' | 'cape' | 'hood', height)`, then `at(place, angle, way walked in body heights, briskness)`. Six ways of being dressed (coat, scarf, hat), made from `v6/folk.ts` (`walker` with a `Dress`), `v6/head.ts`, `v6/hand.ts`, `v6/cloth.ts`. Many at once: the third argument (0 near, 1 at some distance, 2 tiny) shares the bodies. Turntable: scene `thead`. **Never model a new person.**
+
 ## Film 9, second version (the look from now on)
 
 Everything here stands in real light: dark slate, walnut, brass, ivory limestone, one warm lamp, a cool rim. Start a new scene with `real.ts` + `lens.ts` and a body from this table. The bodies themselves come from Blender scripts in `video-9/second/bl/` (`lib.py`, `shade.py`), baked with their own shade.
@@ -113,13 +119,13 @@ Everything here stands in real light: dark slate, walnut, brass, ivory limestone
 
 | | module | what it is | gives |
 |---|---|---|---|
-|  | `v6/cloth.ts` | what the three people wear: bodies made as one form (ep06b/body3d.py), felt, knitting, collars, buttons, a braid | `BODY`, `SLEEVE`, `felt`, `knit`, `strap`, `wound`, `collar`, `braid`<br>seen in:  |
+| <img src="library/v6-cloth.jpg" width="240"> | `v6/cloth.ts` | what the three people wear: bodies made as one form (ep06b/body3d.py), felt, knitting, collars, buttons, a braid | `BODY`, `SLEEVE`, `felt`, `knit`, `strap`, `wound`, `collar`, `braid`<br>seen in:  |
 | <img src="library/v6-coil.jpg" width="240"> | `v6/coil.ts` | a spring of the film's dark glass: x is the time from 0 to 1. From its end it is the circle, from the side the sine, from above the cosine | `LEN`, `spr`, `Coil`<br>seen in: spring, sides |
 |  | `v6/crystal.ts` | the honeycomb crystal of video 1: electrons circle inside it, and skip along its edge the skipping road along the edge: half circles, one after another | `sheet`<br>seen in:  |
 | <img src="library/v6-cups.jpg" width="240"> | `v6/cups.ts` | tea in a small waisted glass, coffee in a little cup, on a wooden table at night ── tea: a waisted glass, filled to a finger's breadth below its golden rim | `cups`<br>seen in: tea |
 | <img src="library/v6-folk.jpg" width="240"> | `v6/folk.ts` | the people at the pond: one who walks with a lantern, one who sits on a bench, one who keeps a lamp in a rowing boat. Lacquer and glass, modelled after ep06/ref. Every figure is 1 high and stands at y = 0; the walker looks along +x, the bench and the boat too. | `limb`, `lacquer`, `cloth`, `lantern`, `walker`, `bench`, `boat`<br>seen in: fields, dents, twice, answer |
-|  | `v6/hand.ts` | the hands: each is one surface (palm, ball of the thumb, web, fingers, thumb, wrist), made as a distance field by series/hands (model.py, bake.py, people.py) after drawings of the same hand from four sides. Nails and the fine lines over the joints are drawn from their own frames, so they stay sharp however near one comes. | `loadHand`, `SKIN`, `skinOf`, `putHand`, `under`, `NAMES`, `HANDS`<br>seen in:  |
-|  | `v6/head.ts` | the three heads: shapes and colours made from five drawings each (front, 45°, side, 135°, back) by ep06b/head5.py; here they get the light of the scene | `PX`, `face`, `hairOf`<br>seen in:  |
+| <img src="library/v6-hand.jpg" width="240"> | `v6/hand.ts` | the hands: each is one surface (palm, ball of the thumb, web, fingers, thumb, wrist), made as a distance field by series/hands (model.py, bake.py, people.py) after drawings of the same hand from four sides. Nails and the fine lines over the joints are drawn from their own frames, so they stay sharp however near one comes. | `loadHand`, `SKIN`, `skinOf`, `putHand`, `under`, `NAMES`, `HANDS`<br>seen in:  |
+| <img src="library/v6-head.jpg" width="240"> | `v6/head.ts` | the three heads: shapes and colours made from five drawings each (front, 45°, side, 135°, back) by ep06b/head5.py; here they get the light of the scene | `PX`, `face`, `hairOf`<br>seen in:  |
 |  | `v6/night.ts` |  | `night`, `floor`<br>seen in:  |
 |  | `v6/pond.ts` | the pond at night: dark water with the moon in it, a gravel path around it, a bench, a tree, reeds, a rowing boat in the middle. Whoever walks, walks on the circle of radius W. The angle runs as in the lessons: 0 at the bench (to the right), and on against the clock as seen from above; the point (cos, sin) lies at (W cos, 0, −W sin). ── the ground: gravel, two thin edges of brass, dark grass that goes out into the night | `W`, `on`, `MOON`, `pond`<br>seen in:  |
 | <img src="library/v6-round.jpg" width="240"> | `v6/round.ts` | the circle with radius one, flat in front of the camera: how far you have walked (gold), how far to the right (violet) and how far up (teal) that brings you | `Round`<br>seen in: half, clock, again, address |
