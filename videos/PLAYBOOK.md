@@ -11,6 +11,25 @@ so that this doesn't happen again.
 
 **Before every film, in this order:** `CANON.md` (what has been said, shown and promised), `LIBRARY.md` (everything that has been built, with pictures), the last review, then this page.
 
+### What the review of film 9, second version, taught (read this before anything else)
+
+*Word for word: `video-9/FEEDBACK-3.md`. “The video was actually beautiful, but it didn't connect well to the previous videos. It used very different primitives.”*
+
+- **One series, one look: night blue, dark glass, gold lines, as in films 1 to 8.** A new film is built from the library first, and something new is made only where nothing fits. “It feels like you've got massive amnesia … you're just rebuilding everything.” The brown museum look of film 9 (walnut, brass, slate) is gone; only the town of Königsberg stays from it.
+- **People of history: the plain portrait with name and dates below (`who()` in `v1/who.ts`).** No golden rings, no medals.
+- **The simplest picture that carries the argument explains it; the rich picture stands beside it.** Counting is done on the graph, not in the city. Euler's formula is shown on the glass solid with its faces and edges lit, and the water runs *next to it*. “The number of elements on the scene is just too many.”
+- **A thing is never cut off while it is still being shown.** If seven bridges light up, the last one has been lit for at least 1.5 seconds before the picture changes. No scene ends with something still moving in or still unread.
+- **Nothing is ever cropped**: a painted picture with a figure shows the whole figure with air around it, above all at the top. “I hate clipping and cropping. It completely makes it look sloppy.”
+- **People only where a person does something that matters.** Not in every sequence. When they walk, the speed is even; patterned cloth flickers, so look at it in motion.
+- **The title is the promise.** “How to Read Mathematics” shows symbols, pages and how to read them, all the time, not only pictures about them. First complete proof after three to four minutes.
+- **Begin with what the thing is and connect it to the last film** (a proof is the way from the axioms to the theorem, step by step).
+- **Pace.** Slow is not the same as clear: after eleven minutes something must have been proved. Time to read, yes; time without a new thought, no.
+- **Two things of the same kind get two colors** (the two loops on the torus), lie where the camera sees them from the side, and go on dotted where they are hidden.
+- **Whoever looks at a page looks at the page.** (The tortoise looked at us instead of at the notebook.) Or only the page, with the pencil that writes.
+- **When something happens, say what happened** (“watch” is not enough), step by step, with numbers.
+- **Previews are 1080p, 30 pictures a second. 4K only after the sign-off.** It was nine times more expensive to film the brown museum than our own look (36 machine hours against 4 for a whole preview). Measure a scene before filming it.
+- What was liked: the website at the end, the recent computer proof as an opening (now the Riemann hypothesis, 17 million lines), the town, the water as a picture beside the solid.
+
 ## 0. What the user wants, in ten sentences
 
 1. “I want absolute perfection. There is zero room for sloppiness.” Be pedantic, look at everything enlarged, find the faults before the user does.
