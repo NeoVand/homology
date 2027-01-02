@@ -1,1 +1,291 @@
-[]
+[
+[
+10.1,
+17.4,
+[
+"“Hiervon wäre allerdings ein strenger Beweis zu wünschen.”"
+],
+null,
+92,
+1
+],
+[
+22.86,
+31.42,
+[
+"$\\zeta$ is the Greek letter zeta. The height of the land says",
+"how far $\\zeta(s)$ is from zero. It’s computed, not painted."
+],
+null,
+92,
+1
+],
+[
+44.2,
+53.44,
+[
+"Together with Claude, the AI of the company Anthropic.",
+"About 17.4 million lines, in 175 187 files."
+],
+null,
+92,
+1
+],
+[
+59.3,
+65.55,
+[
+"The lines on these walls are small proofs of our own, not the file itself."
+],
+null,
+92,
+1
+],
+[
+79.8,
+83.52,
+[
+"Quoted in <em>Scientific American</em>, November 21, 2026."
+],
+null
+],
+[
+148.58,
+154.64,
+[
+"Read it like this: from $A_1,\\dots,A_n$, you can prove $T$."
+],
+null
+],
+[
+161.68,
+168.3,
+[
+"David Platt and Timothy Trudgian, 2021."
+],
+null,
+92,
+1
+],
+[
+178.72,
+187.88,
+[
+"It’s called a Pell equation. Bhaskara II solved such equations around 1150."
+],
+null
+],
+[
+242.56,
+251.8,
+[
+"$a$ and $b$ are whole numbers, and $2a$ means two times $a$."
+],
+"Chapter 0.2"
+],
+[
+279.24,
+284.83,
+[
+"Some books write q.e.d. here: <em>quod erat demonstrandum</em>,",
+"what was to be shown."
+],
+null
+],
+[
+309.08,
+314.67,
+[
+"Built after old plans of the city. The houses are larger than life."
+],
+null,
+92,
+1
+],
+[
+355.8,
+361.39,
+[
+"Euler worked with letters. The drawing with dots and lines came much later."
+],
+null
+],
+[
+492.34,
+497.6,
+[
+"“The solution of a problem relating to the geometry of position”, 1735"
+],
+null
+],
+[
+586.8,
+592.06,
+[
+"$P(n)$ is short for the sentence about the number $n$."
+],
+"Chapter 0.8"
+],
+[
+625.96,
+629.3,
+[
+"Latin, short for <em>modus ponendo ponens</em>."
+],
+null
+],
+[
+736.44,
+741.37,
+[
+"$p\\notin L$ means: $p$ isn’t in the list $L$."
+],
+"Chapter 1.1"
+],
+[
+767.58,
+772.51,
+[
+"$\\equiv$ and mod: both sides leave the same over."
+],
+"Chapter 0.3"
+],
+[
+836.52,
+840.79,
+[
+"William Howard’s notes of 1969 were printed in 1980."
+],
+null
+],
+[
+856.32,
+863.02,
+[
+"$\\mapsto$ means: goes to. And $\\wedge$ means: and."
+],
+null
+],
+[
+888.72,
+895.96,
+[
+"This proof has really been checked, with Lean 4.33.",
+"<em>omega</em> is a helper that calculates with whole numbers."
+],
+null
+],
+[
+941.52,
+947.82,
+[
+"Word for word from Mathlib, the library of Lean."
+],
+null
+],
+[
+962.74,
+966.44,
+[
+"“Wir müssen wissen. Wir werden wissen.”"
+],
+null
+],
+[
+995.7,
+1001.96,
+[
+"This is only the idea. Gödel built his sentence out of numbers alone, in 1931."
+],
+null
+],
+[
+1106.64,
+1111.92,
+[
+"Oded Goldreich, Silvio Micali, and Avi Wigderson, 1986"
+],
+null,
+92,
+1
+],
+[
+1140.68,
+1145.04,
+[
+"Instead of covers, one uses secret codes."
+],
+null
+],
+[
+1193.76,
+1200.14,
+[
+"“On Proof and Progress in Mathematics”, 1994"
+],
+null
+],
+[
+1279.72,
+1285.86,
+[
+"This is called the Jordan curve theorem."
+],
+"Chapter 3.5"
+],
+[
+1371.74,
+1377.4,
+[
+"It came out in 1976, after his death."
+],
+null
+],
+[
+1438.0,
+1442.02,
+[
+"$H_1$ is the first homology group."
+],
+"Chapter 3.1"
+],
+[
+1452.92,
+1457.52,
+[
+"Only the places of Euler’s seven bridges are counted here."
+],
+null,
+92,
+1
+],
+[
+1467.44,
+1475.34,
+[
+"If at most two are odd, and the graph is in one piece,",
+"there’s always a walk. Carl Hierholzer, 1873."
+],
+null,
+1010,
+1
+],
+[
+1541.26,
+1545.92,
+[
+"The compact version of November 25, 2026"
+],
+null,
+92,
+1
+],
+[
+1580.64,
+1583.68,
+[
+"Sets:"
+],
+"Chapter 1.1"
+]
+]

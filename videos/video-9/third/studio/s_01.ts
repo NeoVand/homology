@@ -14,7 +14,7 @@ export const shots: Record<string, Shot> = {
 		await who(s, 'riemann', { x: 470, y: 400, w: 600, in: [B.rie - 0.5, 1.3], out: B.that - 0.1, size: 54 });
 		s.word('“One would like to have<br>a strict proof of this.”', { x: 1310, y: 420, s: 76, it: true, c: 'var(--gold)', in: [B.one - 0.1, 1.2], out: [B.that - 0.1, 0.8] }).el.style.textAlign = 'center';
 		s.word('1859', { x: 1310, y: 590, s: 48, c: 'var(--dim)', in: [B.one + 1.2, 0.8], out: [B.that - 0.1, 0.8] });
-		s.word('The Riemann<br>hypothesis', { x: 130, y: 250, s: 92, a: 'l', in: [B.that + 0.4, 1.0] });
+		s.word('The Riemann<br>hypothesis', { x: 130, y: 250, s: 92, a: 'l', in: [B.that + 1.3, 1.0] });
 		s.tex('\\zeta(s)=0', { x: 130, y: 440, s: 84, a: 'l', c: 'var(--gold)', in: [B.zer - 0.1, 0.9] });
 		s.tex('s=-2,\\,-4,\\,-6,\\,\\dots', { x: 130, y: 580, s: 62, a: 'l', c: 'var(--dim)', in: [B.easy - 0.5, 0.8] });
 		s.tex('\\p{a}{s=\\tfrac12+i\\,t}', { x: 130, y: 700, s: 76, a: 'l', c: 'var(--gold)', in: [B.line + 0.4, 0.9] });
@@ -32,7 +32,7 @@ export const shots: Record<string, Shot> = {
 		const L = lens(s, { glow: 0.55, focus: 14, blur: 8, vignette: 0.30 }), R = real(s), c = await canyon((o) => s.add(o), s); R.key.intensity = 1.6; R.rim.intensity = 1.4; R.fill.intensity = 0.2; s.scene.environmentIntensity = 0.35;
 		const T = (x: string, o: any) => { const i = s.word(x, o); i.el.style.textShadow = SH; return i; }; T('20 November 2026', { x: 960, y: 430, s: 120, c: '#ffe2ae', in: [B.then + 0.3, 1.1], out: [C.sev - 1.3, 0.8] }); T('Levent Alpöge, with the help of an AI', { x: 960, y: 560, s: 60, in: [C.lev, 1.0], out: [C.sev - 1.3, 0.8] });
 		T('17 000 000 lines', { x: 960, y: 480, s: 140, c: '#ffe2ae', in: [C.sev - 0.5, 1.0], out: [C.nob + 2.2, 0.8] });
-		T('Lean', { x: 960, y: 440, s: 130, c: '#ffe2ae', in: [C.lean - 0.1, 0.9], out: [C.world - 1.0, 0.6] }); T('a computer can check every single step', { x: 960, y: 570, s: 62, it: true, in: [C.step - 0.9, 1.0], out: [C.world - 1.0, 0.6] });
+		T('Lean', { x: 960, y: 440, s: 130, c: '#ffe2ae', in: [C.lean - 0.1, 0.9], out: [C.world - 1.0, 0.6] }); T('a computer can check every single step', { x: 960, y: 570, s: 62, it: true, in: [C.lean + 0.9, 0.9], out: [C.world - 1.0, 0.6] });
 		const cam = dolly([[Z_END, 0, 0, 1, 0, 11.5, 6], [C.sev, 0, 0, 1, 0, 7.0, -14], [C.lean, 0, 0, 1, 0, 4.6, -36], [C.world + 0.5, 0, 0, 1, 0, 3.0, -56]]);
 		s.on((t) => { const v = cam(t)[3], k = s.cam; k.position.set(0.5 * Math.sin(t * 0.21), v[1], v[2]); k.up.set(0.03 * Math.sin(t * 0.17), 1, 0); k.lookAt(0.2 * Math.sin(t * 0.3), v[1] - lerp(3.0, 0.6, seg(t, Z_END, C.lean)), v[2] - 20); k.clearViewOffset(); k.updateMatrixWorld(); L.focus = 18; L.fade = seg(t, Z_END, Z_END + 0.9) * (1 - seg(t, C.world - 0.5, C.world - 0.05)); R.light(new THREE.Vector3(0, 0.5, -64), 6); c.at(t, s, lerp(8, 60, seg(t, C.lean - 1, C.world))); });
 	} },
@@ -47,13 +47,13 @@ export const shots: Record<string, Shot> = {
 	/* the question */
 	title: { a: C.title, b: C.three, async make(s) {
 		const L = await land((s as any).scene, 1), Z = lights((s as any).scene, 44, 6, false), p = new THREE.Vector3();
-		s.word('Why is it true?', { x: 960, y: 230, s: 96, it: true, in: [C.why - 0.1, 0.9], out: [C.so - 0.3, 0.6] });
-		s.word('What Is a Proof?', { x: 960, y: 235, s: 168, w: 600, c: 'var(--gold)', in: [C.what - 0.1, 1.1], out: [C.three - 0.55, 0.45] }); s.word('Is that a proof?', { x: 960, y: 230, s: 104, in: [C.so - 0.05, 0.8], out: [C.what - 0.55, 0.45] });
-		s.word('How to Read Mathematics &nbsp;·&nbsp; Part 3', { x: 960, y: 375, s: 62, in: [C.what + 0.7, 1], out: [C.three - 0.55, 0.45] });
-		s.on((t) => { const k = seg(t, s.a, s.a + 1.0) * (1 - seg(t, s.b - 0.6, s.b - 0.05)), x = (t - s.a) / (s.b - s.a); s.orbit(lerp(-9, 7, x), 12.5, 15, [0.1, 0.4, -6 - 7 * x], [0, 300]); L.show(k); L.u.t.value = t; L.u.far.value = 34; L.line(k, 200); L.zeros.forEach((z, i) => { L.pos(0.5, z, p); const D = p.distanceTo(s.cam.position); Z.set(i, p, clamp(1500 / D, 40, 170), k * (1 - 0.5 * seg(D, 18, 40)), 'gold'); }); Z.done(s.r); });
+		s.word('Why is it true?', { x: 960, y: 200, s: 96, it: true, in: [C.why - 0.1, 0.9], out: [C.so - 0.3, 0.6] });
+		s.word('What Is a Proof?', { x: 960, y: 185, s: 168, w: 600, c: 'var(--gold)', in: [C.what - 0.1, 1.1], out: [C.three - 0.55, 0.45] }); s.word('Is that a proof?', { x: 960, y: 200, s: 104, in: [C.so - 0.05, 0.8], out: [C.what - 0.55, 0.45] });
+		s.word('How to Read Mathematics &nbsp;·&nbsp; Part 3', { x: 960, y: 318, s: 62, in: [C.what + 0.7, 1], out: [C.three - 0.55, 0.45] });
+		s.on((t) => { const k = seg(t, s.a, s.a + 1.0) * (1 - seg(t, s.b - 0.6, s.b - 0.05)), x = (t - s.a) / (s.b - s.a); s.orbit(lerp(-9, 7, x), 12.5, 15, [0.1, 0.4, -6 - 7 * x], [0, 395]); L.show(k); L.u.t.value = t; L.u.far.value = 34; L.line(k, 200); L.zeros.forEach((z, i) => { L.pos(0.5, z, p); const D = p.distanceTo(s.cam.position); Z.set(i, p, clamp(1500 / D, 40, 170), k * (1 - 0.5 * seg(D, 18, 40)), 'gold'); }); Z.done(s.r); });
 	} },
 	/* the last of three parts */
 	three: { a: C.three, b: G0, async make(s) {
-		const P = await parts(s); s.on((t) => { s.orbit(0, 0, 14); const k = seg(t, s.a, s.a + 0.9) * (1 - seg(t, s.b - 0.6, s.b - 0.05)); P.at(t, [0.45 * k, 0.45 * k, k], [1, 1, 1, 1], [0, 0, 1], t - C.when); });
+		const P = await parts(s, { stones: 0.54 }); s.on((t) => { s.orbit(0, 0, 14); const k = seg(t, s.a, s.a + 0.9) * (1 - seg(t, s.b - 0.6, s.b - 0.05)); P.at(t, [0.45 * k, 0.45 * k, k], [1, 1, 1, 1], [0, 0, 1], t - C.when); });
 	} }
 };

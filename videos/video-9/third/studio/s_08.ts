@@ -9,7 +9,7 @@ const txt = (L: number[]) => L.join(',\\,');
 export const shots: Record<string, Shot> = {
 	primes: { a: S5, b: F1, make(s) {
 		const F = s.tex('\\p{a}{\\forall\\,L}\\;\\;\\p{b}{\\exists\\,p:\\;\\;p\\notin L}', { x: 960, y: 200, s: 140, parts: { a: { in: [B.eve - 0.2, 0.8], c: '#f3c46c' }, b: { in: [B.ex - 0.1, 0.8], c: '#5fd6cf' } } }), l1 = s.word('for every list: <i>you</i> choose', { x: 560, y: 340, s: 58, c: 'var(--gold)', in: [B.f1, 0.8] }), l2 = s.word('there exists a prime: <i>I</i> show you', { x: 1330, y: 340, s: 58, c: 'var(--teal)', in: [B.f2, 0.8] }), G = gate(s, 960, 430, 940), I = LISTS.map((L) => [s.tex(txt(L), { x: 0, y: 690, s: 92, c: 'var(--gold)' }), s.tex(String(newPrime(L)), { x: 0, y: 690, s: 110, c: 'var(--teal)' })]);
-		s.on((t) => { s.orbit(0, 0, 14); const end = 1 - seg(t, s.b - 0.5, s.b - 0.05), k = seg(t, s.a + 0.2, s.a + 1.2) * end; G.at(k); I.forEach(([a, b], i) => G.pass(a, b, 760 + 250 * (t - s.a) - 640 * i, k * (Math.abs(760 + 250 * (t - s.a) - 640 * i - 960) < 1300 ? 1 : 0))); F.o = l1.o = l2.o = end; });
+		s.on((t) => { s.orbit(0, 0, 14); const end = 1 - seg(t, s.b - 0.5, s.b - 0.05), k = seg(t, s.a + 0.2, s.a + 1.2) * end; G.at(k); I.forEach(([a, b], i) => { const t0 = s.a + 0.35 + 3.2 * i, u = t0 + 4.2 < s.b ? t - t0 : -1, go = seg(u, 1.95, 2.45), out = seg(u, 2.35, 2.9); a.travels = b.travels = true; a.q.x = lerp(470, 600, clamp(u / 2.2)) + 250 * go * go; a.k = lerp(1, 0.5, go); a.o = k * seg(u, 0, 0.4) * (1 - seg(go, 0.45, 1)); b.q.x = lerp(1050, 1300, out) + 60 * clamp((u - 2.7) / 2.3); b.k = lerp(0.5, 1, out); b.o = k * out * (1 - seg(u, 5.2, 5.6)); }); F.o = l1.o = l2.o = end; });
 	} },
 	/* 31 stones, in rows of two, three, five: one is always left over */
 	rows: { a: F1, b: F2, make(s) {
