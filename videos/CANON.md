@@ -8,13 +8,16 @@ Why it exists: “I think there is a little bit of context compaction going on h
 | Thing | How it is, always | Where it comes from |
 |---|---|---|
 | End of a proof | **the empty square □.** “At the end of a proof, there's often a small square. It means that you can breathe again.” If a filled one ever appears, then with the sentence that some books print it filled. Never as if it were a different sign | film 7; film 9, first version, broke it |
-| Counting a surface | corners − edges + faces. Sphere 2, torus 0. “Why would that be?” was asked in film 1 and has **not been answered** | films 1, 2, 4 |
+| Counting a surface | corners − edges + faces. Sphere 2, torus 0. “Why would that be?” was asked in film 1 and is **answered in film 9** with the flooded planet: one for the first field, one for the first corner. Torus: two walls too many, two rings that cut nothing off | films 1, 2, 4, 9 |
 | Boundary | sums of steps with signs, one there and one back cancel | film 2 |
 | A turn | counter-clockwise, in whole turns or degrees | films 4, 6 |
 | “or” | at least one of the two | film 7 |
 | ∀, ∃ | “for every”, “there exists at least one”. Who goes first matters | film 8 |
 | Implication | promise; converse is a new claim, contrapositive is the same one. An “if” doesn't say why | film 8 |
 | Axiom, definition, lemma, theorem, corollary | ground, plan, helper, goal, follows directly | film 8 |
+| A proof | “a reason that is good enough for somebody who doesn't believe you … and for the next one, too, and for somebody who'll be born in a thousand years.” From outside: whatever keeps two promises (if it's true and you've got the reason, you can convince me; if it's false, nobody can, or only with incredible luck) | film 9 |
+| Three questions for any proof | “Does it cover every case? Could I check it myself? And does it tell me why?” | film 9 |
+| “There is”, “for every”, “if … then” as things | the thing and the reason; a machine that takes any; a door that turns a reason for this into a reason for that | film 9 |
 | Proof by contradiction | the fork in the road: take the road you believe to be a dead end, on purpose, until you stand before the wall | film 8 |
 | A definition | “only gives a name to something, so it can't be right or wrong” | film 7 |
 | Hosts | Neo and Ellie talk; no names, no introductions, no greetings | all |
@@ -24,10 +27,11 @@ Why it exists: “I think there is a little bit of context compaction going on h
 
 ### Promises that are still open
 
-1. Film 8, last minute: “**What we haven't looked at yet is the mortar. How does one sentence hold up another? How can a few lines on paper be certain about endlessly many cases at once? That's what a proof does. And that's the third part.**” → film 9
-2. Film 8: “That's called a proof by contradiction, and we'll get to know it properly in the next part.” → film 9
-3. Film 3: the primes “never run out” (said, never shown). → film 9
-4. Film 1: why corners − edges + faces is always two. → film 9 (sphere), and properly with homology
+1. Film 9: the next film builds: “*Every* walk, *every* list, *every* wall. All of them, at once. But what is that, all of them? That's called a **set**. And that's where we'll start to build, next time.” → film 10
+2. Film 9: “a closed ring always has an inside and an outside” was used for the ball without proof (Jordan; the book says so openly, 0.9 → 3.5).
+3. Film 9: “Those two rings are what homology counts. And we'll come back for them.”
+4. Film 9: the file of Princeton (December 2026): checked by a computer, not yet understood by anybody. If that changes, say so when it comes up again.
+   Kept in film 9: the mortar between the sentences, proof by contradiction “properly”, the primes that never run out, corners − edges + faces on the ball.
 5. Film 3: “However you take a number apart, you end up with the same primes. … It needs a proof, and we'll find one later, on a clock.”
 6. Film 2: the order of turns; the group. Film 5: the metric. Film 4: the homotopy as a tool for proofs. Film 4: homology gives the same answer however one cuts.
 7. Film 6: the loops of the crystal as the first thing that is calculated in homology. Film 1: curvature, crystal, data, knots, the impossible staircase.
@@ -35,7 +39,7 @@ Why it exists: “I think there is a little bit of context compaction going on h
 
 ### What has been proved on screen so far (don't prove it again, build on it)
 
-Square plus ten roots (2, 7) · angle sum of the triangle (4, 8) · Pythagoras, several ways (5) · the cake 1, 2, 4, 8, 16, 31 = 1 + C(n,2) + C(n,4) (7) · the winding number stays the same (7) · edit distance, triangle inequality (8) · the loop on the torus (1, 7, 8: three times, that is enough).
+Square plus ten roots (2, 7) · angle sum of the triangle (4, 8) · Pythagoras, several ways (5) · the cake 1, 2, 4, 8, 16, 31 = 1 + C(n,2) + C(n,4) (7) · the winding number stays the same (7) · edit distance, triangle inequality (8) · the loop on the torus (1, 7, 8: three times, that is enough) · no walk over the seven bridges (9) · the primes never end (9) · corners − walls + fields = 2 (9) · why the two London people exist (pigeonhole, 9).
 
 ---
 
@@ -61,6 +65,14 @@ Square plus ten roots (2, 7) · angle sum of the triangle (4, 8) · Pythagoras, 
 - **People**: Euclid's five sentences; Khayyam; Farkas and János Bolyai (1823); Lobachevsky; Poincaré's map; Riemann 1854; Einstein, eclipse 1919; Russell and Whitehead; Eilenberg and Steenrod 1945; Wason; Peano 1897 (∃), 1935 (∀).
 - **Objects**: fork in the road; paper hat and saddle; the three spaces from inside; building of stones with the fifth stone pulled out; staircase down to the sets (nine axioms); four cards, rain and the neighbor's car; London coats; locks and keys; the train in Scotland.
 - **Lean** is “a language for writing down a proof, so that a computer can check every single step. And now, AI systems have begun to solve problems that nobody had solved before. … That way, nobody has to take their word for it.”
+
+## Film 9 (what is a proof?, part 3)
+- **Thread**: who has to be convinced? Somebody who tries (991·n² + 1) → a whole city → somebody who wants to see every single step (the Tortoise) → somebody who brings any list (Euclid's machine) → a machine → somebody who asks questions → somebody who mustn't learn the secret → somebody who believes you and asks: but why?
+- **Proved on screen**: Königsberg (372 walks first, then Euler); primes; London's hairs; the two balls (20 rounds, one in a million); the flood. **Told**: Gödel's sentence, every proof that can be checked also works without showing it (1986), the drop of ink (1992), four colors (1976).
+- **People**: Leibniz 1714 (“and not otherwise”) and “let us calculate”; Euler 1735; Lewis Carroll 1895; Euclid; Brouwer; Curry, Howard 1969; Hilbert's radio talk of September 8, 1930, and Gödel the day before, in Königsberg; Tartaglia 1535; Goldwasser, Micali, Rackoff 1985; Lakatos; Thurston.
+- **Places and things**: the file and its canyon; the counter of wood and brass; the town of Königsberg as a model, in 1735 and today; rooms with doors; the Tortoise and Achilles in bronze with the notebook; Euclid's machine; the slate with the program; the house with a million doors; plugs and sockets; tablets inside rings of brass; two balls; planet with lanterns under covers; glass of water with ink; the little planet with stone walls, gates and water; the torus with two rings.
+- **The program**: `new_prime(primes)`: 31 for 2, 3, 5; 59 for 2, 3, 5, 7, 11, 13.
+- **Last joke**: Achilles is at two million and seven (the last picture goes on from “a thousand and one”).
 
 ## Film 1.1 (in detail)
 

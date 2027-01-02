@@ -42,7 +42,7 @@ N=[
  n('colors','every proof can be written down',.1,'even if it’s as long',1.0,['The PCP theorem, by Sanjeev Arora, Carsten Lund, Rajeev Motwani,','Madhu Sudan, and Mario Szegedy.']),
  n('why',"so let's blow up the cube",.1,'the edges are walls',1.2,'Euler’s formula, and how far it goes:','Chapter 2.6'),
  n('why','we choose one field',.5,'now look for a wall',-.3,'The idea goes back to Karl von Staudt, 1847.',pad=1),
- n('why',"so they're like a tree",.2,'begin at one corner',1.6,'Trees, and why they have one corner more:','Chapter 2.6'),
+ n('why',"so they're like a tree",.2,'begin at one corner',1.6,['Trees, and why they have','one corner more:'],'Chapter 2.6'),
  n('torus','in it a class of students',.1,"what if the planet isn't",.6,'*Proofs and Refutations* came out as a book in 1976, after his death.'),
  n('torus','two too many',.1,"it's here we said",-.4,'On a torus, corners − walls + fields is always 0.'),
  n('torus','those two rings are what',.2,"and we'll come back",1.5,'What homology counts:','Chapter 3.1'),
